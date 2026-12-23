@@ -2,8 +2,6 @@
 #include "CDataModelPropGrid.h"
 IMPLEMENT_DYNAMIC(CDataModelPropGrid, CSelectionPropGrid)
 
-CDataModelPropGrid::CDataModelPropGrid()
-{
-}
+CDataModelPropGrid::CDataModelPropGrid() {}
 
-template class RBX::Listener<RBX::Selection,RBX::SelectionChanged>;
+template class RBX::Listener<RBX::Selection, RBX::SelectionChanged>;

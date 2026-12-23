@@ -6,17 +6,12 @@
 
 namespace RBX
 {
-IEquipable::IEquipable()
-		: workspace(NULL)
-	{
-	}
+	IEquipable::IEquipable() : workspace(NULL) {}
 
-IEquipable::~IEquipable()
-	{
-	}
+	IEquipable::~IEquipable() {}
 
-void IEquipable::buildWeld(PartInstance* humanoidPart, PartInstance* gadgetPart, const G3D::CoordinateFrame& humanoidCoord,
-							   const G3D::CoordinateFrame& gadgetCoord, const std::string& name)
+	void IEquipable::buildWeld(PartInstance* humanoidPart, PartInstance* gadgetPart,
+	    const G3D::CoordinateFrame& humanoidCoord, const G3D::CoordinateFrame& gadgetCoord, const std::string& name)
 	{
 		G3D::CoordinateFrame attachmentCoordWorld = humanoidPart->getCoordinateFrame() * humanoidCoord;
 		G3D::CoordinateFrame gadgetCoordWorld = attachmentCoordWorld * gadgetCoord.inverse();

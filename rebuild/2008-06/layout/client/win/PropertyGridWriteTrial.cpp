@@ -4,10 +4,11 @@
 #include "DataModelLockInline.h"
 
 template<>
-void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::writeValue(RBX::Instance* instance, const float& value)
+void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::writeValue(
+    RBX::Instance* instance, const float& value)
 {
-    RBX::DataModel::Lock lock(grid->dataModel);
-    descriptor->setValue(instance, value);
+	RBX::DataModel::Lock lock(grid->dataModel);
+	descriptor->setValue(instance, value);
 }
 
-template class XItem<float,CXTPPropertyGridItem,RBX::Reflection::TypedPropertyDescriptor<float> >;
+template class XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >;

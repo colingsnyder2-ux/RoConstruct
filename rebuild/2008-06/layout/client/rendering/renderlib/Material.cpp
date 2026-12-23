@@ -99,24 +99,24 @@ namespace RBX
 		}
 
 		Material::Level::Level()
-			: emptyLevel(true),
-			  mColor(G3D::Color3::white()),
-			  mSpecular(0.0f),
-			  mShiny(0.0f),
-			  mReflect(0.0f),
-			  mTransparent(0.0f)
+		    : emptyLevel(true),
+		      mColor(G3D::Color3::white()),
+		      mSpecular(0.0f),
+		      mShiny(0.0f),
+		      mReflect(0.0f),
+		      mTransparent(0.0f)
 		{
 		}
 
 		Material::Level::Level(TextureProxyBaseRef baseTexture, G3D::Color3 color, float specular, float shiny,
-		                       float reflect, float transparent)
-			: emptyLevel(false),
-			  mBaseTexture(baseTexture),
-			  mColor(color),
-			  mSpecular(specular),
-			  mShiny(shiny),
-			  mReflect(reflect),
-			  mTransparent(transparent)
+		    float reflect, float transparent)
+		    : emptyLevel(false),
+		      mBaseTexture(baseTexture),
+		      mColor(color),
+		      mSpecular(specular),
+		      mShiny(shiny),
+		      mReflect(reflect),
+		      mTransparent(transparent)
 		{
 			if (baseTexture.notNull())
 				mMatte = dynamic_cast<TextureProxy*>(baseTexture.getPointer())->alphaOnlyVersion();
@@ -124,9 +124,7 @@ namespace RBX
 				mReflect = 0.0f;
 		}
 
-		Material::Level::~Level()
-		{
-		}
+		Material::Level::~Level() {}
 
 		void Material::Level::configureRenderDevice(G3D::RenderDevice* rd) const
 		{
@@ -154,13 +152,9 @@ namespace RBX
 			}
 		}
 
-		Material::Material()
-		{
-		}
+		Material::Material() {}
 
-		Material::~Material()
-		{
-		}
+		Material::~Material() {}
 
 		const RenderBase::MaterialBase::Level& Material::appendEmptyLevel()
 		{
@@ -168,14 +162,14 @@ namespace RBX
 		}
 
 		const RenderBase::MaterialBase::Level& Material::appendLevel(TextureProxyBaseRef baseTexture, G3D::Color3 color,
-			float specular, float shiny, float reflect, float transparent)
+		    float specular, float shiny, float reflect, float transparent)
 		{
 			levels.append(Level(baseTexture, color, specular, shiny, reflect, transparent));
 			return levels.last();
 		}
 
-		const RenderBase::MaterialBase::Level& Material::appendLevel(G3D::Color3 color, float specular, float shiny,
-			float reflect, float transparent)
+		const RenderBase::MaterialBase::Level& Material::appendLevel(
+		    G3D::Color3 color, float specular, float shiny, float reflect, float transparent)
 		{
 			levels.append(Level(NULL, color, specular, shiny, reflect, transparent));
 			return levels.last();
@@ -185,15 +179,16 @@ namespace RBX
 
 int __fastcall roundUpToPowerOfTwo(int value)
 {
-    if (value < 2)
-        return 2;
-    int result = 1;
-    if (value > result) {
-        do
-            result += result;
-        while (result < value);
-    }
-    return result;
+	if (value < 2)
+		return 2;
+	int result = 1;
+	if (value > result)
+	{
+		do
+			result += result;
+		while (result < value);
+	}
+	return result;
 }
 
 template class G3D::ReferenceCountedPointer<RBX::Render::TextureProxy>;

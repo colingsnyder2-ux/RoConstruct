@@ -21,17 +21,18 @@ namespace Ogre
 		(void)ver;
 
 		// Read the widths
-		for (int c = 0; c < 128; ++c) {
+		for (int c = 0; c < 128; ++c)
+		{
 			subWidth[c] = b.readUInt16();
 		}
 
 		baseline = b.readUInt16();
 		int texWidth = b.readUInt16();
-		charWidth  = texWidth / 16;
+		charWidth = texWidth / 16;
 		charHeight = texWidth / 16;
 
 		// The input may not be a power of 2
-		int width  = G3D::ceilPow2(charWidth * 16);
+		int width = G3D::ceilPow2(charWidth * 16);
 		int height = G3D::ceilPow2(charHeight * 8);
 
 		const G3D::uint8* ptr = ((G3D::uint8*)b.getCArray()) + b.getPosition();
@@ -44,15 +45,10 @@ namespace Ogre
 	}
 
 	G3D::Vector2 RbxFont::computePackedArray(
-		const std::string&  s,
-		double              x,
-		double              y,
-		double              w,
-		double              h,
-		Spacing             spacing,
-		G3D::Vector2*       array) const {
+	    const std::string& s, double x, double y, double w, double h, Spacing spacing, G3D::Vector2* array) const
+	{
 		const double propW = w / charWidth;
-		const size_t n = s.length();   // unsigned in the original (jbe/jb loop tests)
+		const size_t n = s.length(); // unsigned in the original (jbe/jb loop tests)
 
 		// Shrink the vertical texture coordinates by 1 texel to avoid
 		// bilinear interpolation interactions with mipmapping.
@@ -63,16 +59,17 @@ namespace Ogre
 		const float mwidth = subWidth[(int)'M'] * 0.85f * propW;
 
 		int count = -1;
-		for (size_t i = 0; i < n; ++i) {
+		for (size_t i = 0; i < n; ++i)
+		{
 			char c = s[i] & 127; // s[i] % 128; avoid using illegal chars
 
-			if (c != ' ') {
-				int row   = c >> 4; // fast version of c / 16
-				int col   = c & 15; // fast version of c % 16
+			if (c != ' ')
+			{
+				int row = c >> 4; // fast version of c / 16
+				int col = c & 15; // fast version of c % 16
 
 				// Fixed width
-				float sx = (spacing == PROPORTIONAL_SPACING) ?
-					(charWidth - subWidth[(int)c]) * propW * 0.5f : 0.0f;
+				float sx = (spacing == PROPORTIONAL_SPACING) ? (charWidth - subWidth[(int)c]) * propW * 0.5f : 0.0f;
 
 				float xx = x - sx;
 				// Tex, Vert
@@ -110,18 +107,15 @@ namespace Ogre
 				array[count].y = y + sy;
 			}
 
-			x += (spacing == PROPORTIONAL_SPACING) ?
-				propW * subWidth[(int)c] : mwidth;
+			x += (spacing == PROPORTIONAL_SPACING) ? propW * subWidth[(int)c] : mwidth;
 		}
 
 		return G3D::Vector2(x - x0, h);
 	}
 
 	// INFERRED: method spelling from GFont port; unique target00684640.
-	G3D::Vector2 RbxFont::get2DStringBounds(
-		const std::string&  s,
-		double              size,
-		Spacing             spacing) const {
+	G3D::Vector2 RbxFont::get2DStringBounds(const std::string& s, double size, Spacing spacing) const
+	{
 		int n = s.length();
 
 		double h = size * 1.5;
@@ -130,12 +124,16 @@ namespace Ogre
 		double x = 0;
 		double y = h;
 
-		if (spacing == PROPORTIONAL_SPACING) {
-			for (int i = 0; i < n; ++i) {
-				char c   = s[i] & 127;
+		if (spacing == PROPORTIONAL_SPACING)
+		{
+			for (int i = 0; i < n; ++i)
+			{
+				char c = s[i] & 127;
 				x += propW * subWidth[(int)c];
 			}
-		} else {
+		}
+		else
+		{
 			x = subWidth[(int)'M'] * n * 0.85 * propW;
 		}
 
@@ -144,23 +142,18 @@ namespace Ogre
 
 	// G3D GFont::draw2D with the OpenGL vertex arrays replaced by one TwoDManager::addQuad per character
 	// (outline passes at dx,dy = +-1 when outline.a > 0.05, then the color pass).
-	G3D::Vector2 RbxFont::draw2D(
-		VisualEngine*               visualEngine,
-		const std::string&          s,
-		const G3D::Vector2&         pos2D,
-		double                      size,
-		const G3D::Color4&          color,
-		const G3D::Color4&          border,
-		XAlign                      xalign,
-		YAlign                      yalign,
-		Spacing                     spacing) const {
+	G3D::Vector2 RbxFont::draw2D(VisualEngine* visualEngine, const std::string& s, const G3D::Vector2& pos2D,
+	    double size, const G3D::Color4& color, const G3D::Color4& border, XAlign xalign, YAlign yalign,
+	    Spacing spacing) const
+	{
 		float x = pos2D.x;
 		float y = pos2D.y;
 
 		float h = size * 1.5f;
 		float w = h * charWidth / charHeight;
 
-		switch (xalign) {
+		switch (xalign)
+		{
 		case XALIGN_RIGHT:
 			x -= get2DStringBounds(s, size, spacing).x;
 			break;
@@ -174,7 +167,8 @@ namespace Ogre
 		}
 
 		// Ogre's 2D space is y-up: Roblox's port shifts by h for YALIGN_TOP and leaves YALIGN_BOTTOM alone.
-		switch (yalign) {
+		switch (yalign)
+		{
 		case YALIGN_TOP:
 			y -= h;
 			break;
@@ -192,10 +186,12 @@ namespace Ogre
 		}
 
 		int numChars = 0;
-		for (unsigned int i = 0; i < s.length(); ++i) {
+		for (unsigned int i = 0; i < s.length(); ++i)
+		{
 			numChars += ((s[i] % 128) != ' ') ? 1 : 0;
 		}
-		if (numChars == 0) {
+		if (numChars == 0)
+		{
 			return G3D::Vector2(0, h);
 		}
 
@@ -206,18 +202,23 @@ namespace Ogre
 		bounds = computePackedArray(s, x, y, w, h, spacing, array);
 
 		TwoDManager* twoD = visualEngine->twoD;
-		int texWidth  = texture->getWidth();
+		int texWidth = texture->getWidth();
 		int texHeight = texture->getHeight();
 
-		if (border.a > 0.05f) {
-			for (int dy = -1; dy <= 1; dy += 2) {
-				for (int dx = -1; dx <= 1; dx += 2) {
-					if ((dx != 0) || (dy != 0)) {
+		if (border.a > 0.05f)
+		{
+			for (int dy = -1; dy <= 1; dy += 2)
+			{
+				for (int dx = -1; dx <= 1; dx += 2)
+				{
+					if ((dx != 0) || (dy != 0))
+					{
 						const G3D::Vector2* q = array;
-						for (int i = 0; i < numChars; ++i, q += 8) {
-							twoD->addQuad(texture->getName(), border,
-							              q[1].x + dx, q[1].y + dy, q[5].x + dx, q[5].y + dy,
-							              q[0].x / texWidth, q[4].y / texHeight, q[4].x / texWidth, q[0].y / texHeight);
+						for (int i = 0; i < numChars; ++i, q += 8)
+						{
+							twoD->addQuad(texture->getName(), border, q[1].x + dx, q[1].y + dy, q[5].x + dx,
+							    q[5].y + dy, q[0].x / texWidth, q[4].y / texHeight, q[4].x / texWidth,
+							    q[0].y / texHeight);
 						}
 					}
 				}
@@ -225,11 +226,11 @@ namespace Ogre
 		}
 
 		// Draw foreground
-		for (int i = 0; i < numChars; ++i) {
+		for (int i = 0; i < numChars; ++i)
+		{
 			const G3D::Vector2* q = array + i * 8;
-			twoD->addQuad(texture->getName(), color,
-			              q[1].x, q[1].y, q[5].x, q[5].y,
-			              q[0].x / texWidth, q[4].y / texHeight, q[4].x / texWidth, q[0].y / texHeight);
+			twoD->addQuad(texture->getName(), color, q[1].x, q[1].y, q[5].x, q[5].y, q[0].x / texWidth,
+			    q[4].y / texHeight, q[4].x / texWidth, q[0].y / texHeight);
 		}
 
 		free(array);
@@ -239,7 +240,8 @@ namespace Ogre
 
 	SharedPtr<RbxFont> RbxFont::fromFile(const std::string& filename)
 	{
-		if (! G3D::fileExists(filename)) {
+		if (!G3D::fileExists(filename))
+		{
 			return SharedPtr<RbxFont>();
 		}
 

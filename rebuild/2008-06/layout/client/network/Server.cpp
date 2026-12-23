@@ -22,7 +22,13 @@
 #include "v8tree/Instance.h"
 #include "script/Script.h"
 #include "v8datamodel/Message.h"
-struct __declspec(novtable) Thunk_004a1d70 : RBX::FactoryProduct<class RBX::Network::Server,class RBX::Network::Peer,RBX::Network::sServer> { ~Thunk_004a1d70(); };
+
+struct __declspec(novtable) Thunk_004a1d70
+    : RBX::FactoryProduct<class RBX::Network::Server, class RBX::Network::Peer, RBX::Network::sServer>
+{
+	~Thunk_004a1d70();
+};
+
 Thunk_004a1d70::~Thunk_004a1d70() {}
 
 namespace RBX
@@ -44,13 +50,7 @@ namespace RBX
 
 			peer->Send(&bitStream, MEDIUM_PRIORITY, RELIABLE_ORDERED, 0, remotePlayerId, false);
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Network
-	{
 		PluginReceiveResult Server::ClientProxy::OnReceive(RakPeerInterface* peer, Packet* packet)
 		{
 			const SystemAddress& systemAddress = packet->systemAddress;
@@ -59,45 +59,45 @@ namespace RBX
 
 			switch (packet->data[0])
 			{
-				case 0x4c: // ID_REQUEST_CHARACTER (2008 numbering)
+			case 0x4c: // ID_REQUEST_CHARACTER (2008 numbering)
+			{
+				try
 				{
-					try
+					RakNet::BitStream inBitstream(packet->data, packet->length, false);
+					inBitstream.IgnoreBits(8);
+
+					Instance* instance;
+					Guid::Data id;
+					if (deserializeInstanceRef(inBitstream, instance, id))
 					{
-						RakNet::BitStream inBitstream(packet->data, packet->length, false);
-						inBitstream.IgnoreBits(8);
-
-						Instance* instance;
-						Guid::Data id;
-						if (deserializeInstanceRef(inBitstream, instance, id))
+						if (NetworkSettings::singleton().printInstances)
 						{
-							if (NetworkSettings::singleton().printInstances)
-							{
-								StandardOut::singleton()->print(MESSAGE_INFO, "Received remotePlayer %s from %s", this,
-									id.readableString(4).c_str(), systemAddress.ToString());
-							}
-
-							remotePlayer = shared_from_dynamic_cast<Player>(instance);
-
-							if (!remotePlayer)
-								throw std::runtime_error("remotePlayer is NULL");
-
-							remotePlayer->loadCharacter(true);
+							StandardOut::singleton()->print(MESSAGE_INFO, "Received remotePlayer %s from %s", this,
+							    id.readableString(4).c_str(), systemAddress.ToString());
 						}
-						else
-						{
-							throw std::runtime_error(G3D::format("Couldn't resolve remotePlayer %s from %s",
-								id.readableString(4).c_str(), systemAddress.ToString()));
-						}
+
+						remotePlayer = shared_from_dynamic_cast<Player>(instance);
+
+						if (!remotePlayer)
+							throw std::runtime_error("remotePlayer is NULL");
+
+						remotePlayer->loadCharacter(true);
 					}
-					catch (std::exception& e)
+					else
 					{
-						StandardOut::singleton()->print(MESSAGE_ERROR, "Replicator::ClientProxy::OnReceive packet %d: %s",
-							packet->data[0], e.what());
+						throw std::runtime_error(G3D::format("Couldn't resolve remotePlayer %s from %s",
+						    id.readableString(4).c_str(), systemAddress.ToString()));
 					}
-					return RR_STOP_PROCESSING_AND_DEALLOCATE;
 				}
+				catch (std::exception& e)
+				{
+					StandardOut::singleton()->print(
+					    MESSAGE_ERROR, "Replicator::ClientProxy::OnReceive packet %d: %s", packet->data[0], e.what());
+				}
+				return RR_STOP_PROCESSING_AND_DEALLOCATE;
+			}
 
-				default:
+			default:
 				// BROWSER DEVIATION: a malformed packet used to crash the whole server
 				// (reportNullBinding's intentional null write). Drop this connection only.
 				try
@@ -106,8 +106,8 @@ namespace RBX
 				}
 				catch (std::exception& e)
 				{
-					StandardOut::singleton()->print(MESSAGE_ERROR, "Replicator::ClientProxy::OnReceive packet %d: %s",
-						packet->data[0], e.what());
+					StandardOut::singleton()->print(
+					    MESSAGE_ERROR, "Replicator::ClientProxy::OnReceive packet %d: %s", packet->data[0], e.what());
 					return RR_STOP_PROCESSING_AND_DEALLOCATE;
 				}
 			}
@@ -123,16 +123,17 @@ bool isReplicator(boost::shared_ptr<RBX::Instance> instance)
 
 typedef bool (*InstancePredicate)(boost::shared_ptr<RBX::Instance>);
 template std::ptrdiff_t std::_Count_if<const boost::shared_ptr<RBX::Instance>*, InstancePredicate>(
-	const boost::shared_ptr<RBX::Instance>*, const boost::shared_ptr<RBX::Instance>*, InstancePredicate);
+    const boost::shared_ptr<RBX::Instance>*, const boost::shared_ptr<RBX::Instance>*, InstancePredicate);
 
 typedef int (RBX::Network::Server::*ServerIntGetter)() const;
 template RBX::Reflection::PropDescriptor<RBX::Network::Server, int>::PropDescriptor(
-	const char*, const char*, ServerIntGetter, int, RBX::Reflection::PropertyDescriptor::Functionality);
+    const char*, const char*, ServerIntGetter, int, RBX::Reflection::PropertyDescriptor::Functionality);
 
 // 007f1cf0: the dynamic initializer of the "Port" descriptor (object 00970f78): PropDescriptor<Server, int>
 // constructor 004a3f80 with "Port" 00823c0c, category "Data" 00822490, the getter 004a1560 (Server::getPort, member
 // pointer adjustor 0), no setter and flags 5; atexit of its destructor 007fbbb0.
-static RBX::Reflection::PropDescriptor<RBX::Network::Server, int> prop_Port("Port", "Data", &RBX::Network::Server::getPort, NULL, RBX::Reflection::PropertyDescriptor::STANDARD);
+static RBX::Reflection::PropDescriptor<RBX::Network::Server, int> prop_Port(
+    "Port", "Data", &RBX::Network::Server::getPort, NULL, RBX::Reflection::PropertyDescriptor::STANDARD);
 
 namespace RBX
 {
@@ -158,26 +159,30 @@ namespace RBX
 
 // 004a40d0
 
-namespace RBX {
-namespace Network {
-bool __cdecl Server::serverIsPresent(const Instance* context, bool)
+namespace RBX
 {
-	const ServiceProvider* sp = ServiceProvider::findServiceProvider(context);
-	return (sp ? sp->find<Selection>() : 0) != 0;
-}
+	namespace Network
+	{
+		bool __cdecl Server::serverIsPresent(const Instance* context, bool)
+		{
+			const ServiceProvider* sp = ServiceProvider::findServiceProvider(context);
+			return (sp ? sp->find<Selection>() : 0) != 0;
+		}
 
-}
+	}
 }
 
 // Only getset is instantiated explicitly. GetImpl's vtable, getValue and
 // isReadOnly are then instantiated implicitly through getset's `new GetImpl`.
 // NEEDS-DECL: template<class Getter> static std::auto_ptr<TypedPropertyDescriptor<std::string>::GetSet> getset(Getter getter, int dummy);
 
-template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::string>::GetSet>
-RBX::Reflection::PropDescriptor<RBX::Instance, std::string>::getset<std::string (RBX::Instance::*)() const>(
-    std::string (RBX::Instance::*)() const, int);
+template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::string>::GetSet> RBX::Reflection::PropDescriptor<
+    RBX::Instance, std::string>::getset<std::string (RBX::Instance::*)() const>(std::string (RBX::Instance::*)() const,
+    int);
 
-template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int >::GetSet> RBX::Reflection::PropDescriptor<class RBX::Network::Server,int>::getset<int (__thiscall RBX::Network::Server::*)(void)const>(int (__thiscall RBX::Network::Server::*)(void)const, int);
+template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int>::GetSet> RBX::Reflection::
+    PropDescriptor<class RBX::Network::Server, int>::getset<int (__thiscall RBX::Network::Server::*)(void) const>(
+        int (__thiscall RBX::Network::Server::*)(void) const, int);
 
 namespace RBX
 {

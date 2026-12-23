@@ -24,35 +24,51 @@ namespace RBX
 {
 	// Template members the shared headers only declare (same definitions as ClickDetector.cpp / Team.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
+
+	namespace Reflection
+	{
+		// N=2 ctor #1 (reflection.h declares it, no shared header defines it; same body as AppLeaves2008DHTMLWindow.cpp).
+		template<typename Class, typename Function>
+		BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
+		    typename BoundFuncDesc<Class, Function, 2>::FunctionSig function, const char* name, const char* arg1Name,
+		    const char* arg2Name, Security security)
+		    : FuncDesc<Class>(name, security),
+		      function(function),
+		      default1(),
+		      default2()
+		{
+			declareSignature(arg1Name, arg2Name);
+		}
+	}
 }
 
-namespace RBX { namespace Reflection {
-	// N=2 ctor #1 (reflection.h declares it, no shared header defines it; same body as AppLeaves2008DHTMLWindow.cpp).
-	template<typename Class, typename Function>
-	BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
-		typename BoundFuncDesc<Class, Function, 2>::FunctionSig function,
-		const char* name, const char* arg1Name, const char* arg2Name, Security security)
-		: FuncDesc<Class>(name, security), function(function), default1(), default2()
-	{
-		declareSignature(arg1Name, arg2Name);
-	}
-} }
-
 // INFERRED: security value 4 is pushed by the initializers 007f5ba0 / 007f5bd0 / 007f5c00; function.h names only 0 and 1.
-static RBX::Reflection::BoundFuncDesc<RBX::Visit, void(std::string), 1> UploadUrlFunction(&RBX::Visit::setUploadUrl, "SetUploadUrl", "url", (RBX::Reflection::FunctionDescriptor::Security)4);
-static RBX::Reflection::BoundFuncDesc<RBX::Visit, std::string(void), 0> getUploadUrl(&RBX::Visit::getUploadUrl, "GetUploadUrl", (RBX::Reflection::FunctionDescriptor::Security)4);
-static RBX::Reflection::BoundFuncDesc<RBX::Visit, void(std::string, int), 2> desc_setPing(&RBX::Visit::setPing, "SetPing", "pingUrl", "interval", (RBX::Reflection::FunctionDescriptor::Security)4);
+static RBX::Reflection::BoundFuncDesc<RBX::Visit, void(std::string), 1> UploadUrlFunction(
+    &RBX::Visit::setUploadUrl, "SetUploadUrl", "url", (RBX::Reflection::FunctionDescriptor::Security)4);
+static RBX::Reflection::BoundFuncDesc<RBX::Visit, std::string(void), 0> getUploadUrl(
+    &RBX::Visit::getUploadUrl, "GetUploadUrl", (RBX::Reflection::FunctionDescriptor::Security)4);
+static RBX::Reflection::BoundFuncDesc<RBX::Visit, void(std::string, int), 2> desc_setPing(
+    &RBX::Visit::setPing, "SetPing", "pingUrl", "interval", (RBX::Reflection::FunctionDescriptor::Security)4);
 
 // 2008-06 native rows of the Creatable / FactoryProduct block 005c0a20..005c33ff and 005c3da0..005c3ecf inside the
 // application range 005bc000..005c8000. All headers are
@@ -95,17 +111,22 @@ void* sub_005c8b00();
 
 void* sub_007f5c40()
 {
-    return sub_005c8b00();
+	return sub_005c8b00();
 }
 
 // 005c4710: forwarding thunk generated from its proven jump target
 
 // INFERRED: 005c4710 is a 5-byte jump to RBX::FactoryProduct<class RBX::Visit,class RBX::Instance,RBX::sVisit>::~FactoryProduct<class RBX::Visit,class RBX::Instance,RBX::sVisit>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
-struct __declspec(novtable) Thunk_005c4710 : RBX::FactoryProduct<class RBX::Visit,class RBX::Instance,RBX::sVisit> { ~Thunk_005c4710(); };
+struct __declspec(novtable) Thunk_005c4710 : RBX::FactoryProduct<class RBX::Visit, class RBX::Instance, RBX::sVisit>
+{
+	~Thunk_005c4710();
+};
+
 Thunk_005c4710::~Thunk_005c4710() {}
 
-template class RBX::Reflection::BoundFuncDesc<RBX::Visit,void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int),2>;
-template class boost::function0<enum RBX::worker_thread::work_result,std::allocator<boost::function_base> >;
+template class RBX::Reflection::BoundFuncDesc<RBX::Visit,
+    void __cdecl(std::basic_string<char, std::char_traits<char>, std::allocator<char> >, int), 2>;
+template class boost::function0<enum RBX::worker_thread::work_result, std::allocator<boost::function_base> >;
 template class boost::scoped_ptr<RBX::worker_thread>;
 template boost::shared_ptr<RBX::ClickDetector> RBX::Creatable<RBX::Instance>::create<RBX::ClickDetector>();
 template boost::shared_ptr<RBX::Explosion> RBX::Creatable<RBX::Instance>::create<RBX::Explosion>();
@@ -121,24 +142,42 @@ template boost::shared_ptr<RBX::Rocket> RBX::Creatable<RBX::Instance>::create<RB
 template boost::shared_ptr<RBX::Seat> RBX::Creatable<RBX::Instance>::create<RBX::Seat>();
 template boost::shared_ptr<RBX::Sparkles> RBX::Creatable<RBX::Instance>::create<RBX::Sparkles>();
 template boost::shared_ptr<RBX::ObjectValue> RBX::Creatable<RBX::Instance>::create<RBX::ObjectValue>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ClickDetector, RBX::Instance, RBX::sClickDetector>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Explosion, RBX::Instance, RBX::sExplosion>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::FlagStand, RBX::PartInstance, RBX::sFlagStand>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::FlagStandService, RBX::Instance, RBX::sFlagStandService>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ForceField, RBX::Instance, RBX::sForceField>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::GeometryService, RBX::Instance, RBX::sGeometryService>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyGyro, RBX::BodyMover, RBX::sBodyGyro>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyForce, RBX::BodyMover, RBX::sBodyForce>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyThrust, RBX::BodyMover, RBX::sBodyThrust>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyPosition, RBX::BodyMover, RBX::sBodyPosition>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyVelocity, RBX::BodyMover, RBX::sBodyVelocity>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyAngularVelocity, RBX::BodyMover, RBX::sBodyAngularVelocity>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Rocket, RBX::BodyMover, RBX::sRocket>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::DebrisService, RBX::Instance, RBX::sDebrisService>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Seat, RBX::PartInstance, RBX::sSeat>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sparkles, RBX::Instance, RBX::sSparkles>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ObjectValue, RBX::Instance, RBX::sObjectValue>::Creator::create() const;
-template class RBX::Reflection::BoundFuncDesc<class RBX::Visit,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl(void),0>;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ClickDetector, RBX::Instance,
+    RBX::sClickDetector>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Explosion, RBX::Instance,
+    RBX::sExplosion>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::FlagStand, RBX::PartInstance,
+    RBX::sFlagStand>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::FlagStandService, RBX::Instance,
+    RBX::sFlagStandService>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ForceField, RBX::Instance,
+    RBX::sForceField>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::GeometryService, RBX::Instance,
+    RBX::sGeometryService>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyGyro, RBX::BodyMover,
+    RBX::sBodyGyro>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyForce, RBX::BodyMover,
+    RBX::sBodyForce>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyThrust, RBX::BodyMover,
+    RBX::sBodyThrust>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyPosition, RBX::BodyMover,
+    RBX::sBodyPosition>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyVelocity, RBX::BodyMover,
+    RBX::sBodyVelocity>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyAngularVelocity, RBX::BodyMover,
+    RBX::sBodyAngularVelocity>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Rocket, RBX::BodyMover,
+    RBX::sRocket>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::DebrisService, RBX::Instance,
+    RBX::sDebrisService>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Seat, RBX::PartInstance, RBX::sSeat>::Creator::create()
+    const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sparkles, RBX::Instance,
+    RBX::sSparkles>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ObjectValue, RBX::Instance,
+    RBX::sObjectValue>::Creator::create() const;
+template class RBX::Reflection::BoundFuncDesc<class RBX::Visit,
+    class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char> > __cdecl(void), 0>;
 
 namespace RBX
 {
@@ -190,22 +229,22 @@ namespace RBX
 
 	namespace Reflection
 	{
-		template ClassDescriptor& Described<Explosion, sExplosion, FactoryProduct<Explosion, Instance, sExplosion> >::classDescriptor();
-		template ClassDescriptor& Described<FlagStandService, sFlagStandService, FactoryProduct<FlagStandService, Instance, sFlagStandService> >::classDescriptor();
+		template ClassDescriptor& Described<Explosion, sExplosion,
+		    FactoryProduct<Explosion, Instance, sExplosion> >::classDescriptor();
+		template ClassDescriptor& Described<FlagStandService, sFlagStandService,
+		    FactoryProduct<FlagStandService, Instance, sFlagStandService> >::classDescriptor();
 		template ClassDescriptor& Described<Visit, sVisit, FactoryProduct<Visit, Instance, sVisit> >::classDescriptor();
-		template ClassDescriptor& Described<JointInstance, sJointInstance, NonFactoryProduct<Instance, sJointInstance> >::classDescriptor();
-		template ClassDescriptor& Described<ObjectValue, sObjectValue, FactoryProduct<ObjectValue, Instance, sObjectValue> >::classDescriptor();
+		template ClassDescriptor& Described<JointInstance, sJointInstance,
+		    NonFactoryProduct<Instance, sJointInstance> >::classDescriptor();
+		template ClassDescriptor& Described<ObjectValue, sObjectValue,
+		    FactoryProduct<ObjectValue, Instance, sObjectValue> >::classDescriptor();
 	}
+
 	// ---- END AppUnit5BC_2008Descriptors.cpp ----
 
 	// Template members the shared headers only declare (same definitions as ClickDetector.cpp / Team.cpp).
 
-}
-
-namespace RBX
-{
-	Visit::Visit()
-		: uploadUrl("NoVisit")
+	Visit::Visit() : uploadUrl("NoVisit")
 	{
 		setName("Visit");
 	}
@@ -225,11 +264,10 @@ namespace RBX
 	}
 
 }
+
 // ---- END AppUnit5BC_2008Visit.cpp ----
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-
-namespace RBX {
-template boost::shared_ptr<Object> FactoryProduct<Visit, Instance, sVisit>::Creator::create() const;
+namespace RBX
+{
+	template boost::shared_ptr<Object> FactoryProduct<Visit, Instance, sVisit>::Creator::create() const;
 }

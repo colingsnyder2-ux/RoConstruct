@@ -114,25 +114,19 @@ namespace RBX
 			verb->doIt(event.iDataState);
 	}
 
-	Widget::Widget()
-		: widgetState(Widget::NOTHING)
+	Widget::Widget() : widgetState(Widget::NOTHING)
 	{
 		setGuiSize(G3D::Vector2(100.0f, 24.0f));
 	}
 
-	VerbWidget::VerbWidget(Verb* verb)
-		: verb(verb)
-	{
-	}
+	VerbWidget::VerbWidget(Verb* verb) : verb(verb) {}
 
 	bool VerbWidget::isEnabled()
 	{
 		return Widget::isEnabled() && verb && verb->isEnabled();
 	}
 
-	VerbWidget::~VerbWidget()
-	{
-	}
+	VerbWidget::~VerbWidget() {}
 
 	void Widget::render2d(Adorn* adorn)
 	{
@@ -147,7 +141,8 @@ namespace RBX
 				adorn->rect2d(getMyRect2D(), G3D::Color3::yellow());
 			}
 
-			label2d(adorn, getTitle(), isEnabled() ? getFontColor() : disabledFill(), G3D::Color4(0.5f, 0.5f, 0.5f, 0.25f), Adorn::XALIGN_LEFT);
+			label2d(adorn, getTitle(), isEnabled() ? getFontColor() : disabledFill(),
+			    G3D::Color4(0.5f, 0.5f, 0.5f, 0.25f), Adorn::XALIGN_LEFT);
 		}
 	}
 }

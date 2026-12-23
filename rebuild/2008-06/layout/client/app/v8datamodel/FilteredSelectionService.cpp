@@ -4,12 +4,15 @@
 
 namespace RBX
 {
-template<> FilteredSelection<PVInstance>* ServiceProvider::create<FilteredSelection<PVInstance> >(const Instance* context) {
-    while (context) {
-        if (const ServiceProvider* service = dynamic_cast<const ServiceProvider*>(context))
-            return service->create<FilteredSelection<PVInstance> >();
-        context = context->getParent();
-    }
-    return NULL;
-}
+	template<>
+	FilteredSelection<PVInstance>* ServiceProvider::create<FilteredSelection<PVInstance> >(const Instance* context)
+	{
+		while (context)
+		{
+			if (const ServiceProvider* service = dynamic_cast<const ServiceProvider*>(context))
+				return service->create<FilteredSelection<PVInstance> >();
+			context = context->getParent();
+		}
+		return NULL;
+	}
 }

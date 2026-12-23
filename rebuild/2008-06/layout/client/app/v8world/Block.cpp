@@ -43,20 +43,20 @@ namespace RBX
 	class BlockTemplate
 	{
 	public:
-		static const G3D::Vector3* getVertices(const G3D::Vector3& corner);   // 00648f30
+		static const G3D::Vector3* getVertices(const G3D::Vector3& corner); // 00648f30
 
 	private:
-		BlockTemplate(const G3D::Vector3& _corner);                           // 00647e70
+		BlockTemplate(const G3D::Vector3& _corner); // 00647e70
 
 		class BlockTemplates : public std::map<G3D::Vector3, BlockTemplate*, myLess>
 		{
 		public:
-			~BlockTemplates();                                                 // 006490b0
+			~BlockTemplates(); // 006490b0
 		};
 
-		static BlockTemplates blockTemplates;                                  // 0097d5ec
+		static BlockTemplates blockTemplates; // 0097d5ec
 
-		G3D::Vector3 vertices[8];                                              // +0x0 .. +0x60
+		G3D::Vector3 vertices[8]; // +0x0 .. +0x60
 	};
 
 	BlockTemplate::BlockTemplates BlockTemplate::blockTemplates;
@@ -82,12 +82,8 @@ namespace RBX
 			float y = size[j];
 			float z = size[k];
 
-			float Ix = (mass / (2.0f * area)) * ((y * y * y * z / 3.0f)
-												+ (y * z * z * z / 3.0f)
-												+ (x * y * z * z)
-												+ (x * y * y * y / 3.0f)
-												+ (x * y * y * z)
-												+ (x * z * z * z / 3.0f));
+			float Ix = (mass / (2.0f * area)) * ((y * y * y * z / 3.0f) + (y * z * z * z / 3.0f) + (x * y * z * z) +
+			                                        (x * y * y * y / 3.0f) + (x * y * y * z) + (x * z * z * z / 3.0f));
 			I[i] = Ix;
 		}
 		return Math::fromDiagonal(I);
@@ -134,7 +130,8 @@ namespace RBX
 	}
 
 	// 00647a20
-	GeoPairType Block::getBallBlockInfo(int onBorder, G3D::Vector3int16 clip, const G3D::Vector3*& offset, NormalId& normalID)
+	GeoPairType Block::getBallBlockInfo(
+	    int onBorder, G3D::Vector3int16 clip, const G3D::Vector3*& offset, NormalId& normalID)
 	{
 		if (onBorder == 1)
 		{
@@ -307,30 +304,23 @@ namespace RBX
 		inside = false;
 
 		bool hit = G3D::CollisionDetection::collisionLocationForMovingPointFixedAABox(
-			rayInMe.origin,
-			rayInMe.direction,
-			G3D::AABox(-halfSize, halfSize),
-			localHitPoint,
-			inside);
+		    rayInMe.origin, rayInMe.direction, G3D::AABox(-halfSize, halfSize), localHitPoint, inside);
 
 		if (!inside)
 			return hit;
 
 		inside = false;
-		G3D::Ray outsideRay = G3D::Ray::fromOriginAndDirection(rayInMe.origin - rayInMe.direction * 1000.0f, rayInMe.direction);
+		G3D::Ray outsideRay =
+		    G3D::Ray::fromOriginAndDirection(rayInMe.origin - rayInMe.direction * 1000.0f, rayInMe.direction);
 		G3D::CollisionDetection::collisionLocationForMovingPointFixedAABox(
-			outsideRay.origin,
-			outsideRay.direction,
-			G3D::AABox(-halfSize, halfSize),
-			localHitPoint,
-			inside);
+		    outsideRay.origin, outsideRay.direction, G3D::AABox(-halfSize, halfSize), localHitPoint, inside);
 		return true;
 	}
 
 	// 00648270
 	G3D::Vector3 Block::getCenterToCorner(const G3D::Matrix3& rotation) const
 	{
-		if (cornerRadius < 3.0f)   // 00648270: constant 3.0f at 0081e380
+		if (cornerRadius < 3.0f) // 00648270: constant 3.0f at 0081e380
 			return G3D::Vector3(cornerRadius, cornerRadius, cornerRadius);
 
 		G3D::Vector3 maxValue = vector3Abs(rotation * vertices[0]);
@@ -373,38 +363,41 @@ namespace RBX
 // INFERRED: the object layout is minimal. It has a vptr at +0 and an owned pointer at +0x1c (0x97d7a0 - 0x97d784).
 // INFERRED: 0x80b730 is the base-class vtable that the inlined ~BoundProp/~PropDescriptor chain stores.
 // INFERRED: a dynamic atexit destructor can't be written under its mangled name here, so it uses the fn_ convention.
-struct PropObj {
-    void** vtbl;
-    char pad[0x18];
-    void* owned;
+struct PropObj
+{
+	void** vtbl;
+	char pad[0x18];
+	void* owned;
 };
 
-extern PropObj g_prop_SkyRt;        // 0x97d784 (Sky::prop_SkyRt)
+extern PropObj g_prop_SkyRt; // 0x97d784 (Sky::prop_SkyRt)
 extern void* g_vtbl_0080b730[];
 
 extern "C" void fn_008010c0()
 {
-    if (g_prop_SkyRt.owned)
-        operator delete(g_prop_SkyRt.owned);
-    g_prop_SkyRt.vtbl = g_vtbl_0080b730;
+	if (g_prop_SkyRt.owned)
+		operator delete(g_prop_SkyRt.owned);
+	g_prop_SkyRt.vtbl = g_vtbl_0080b730;
 }
 
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<G3D::Vector3 const ,RBX::BlockTemplate *> > >;
-template class std::_Tree<std::_Tmap_traits<G3D::Vector3,RBX::BlockTemplate *,RBX::myLess,std::allocator<std::pair<G3D::Vector3 const ,RBX::BlockTemplate *> >,0> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<G3D::Vector3,RBX::BlockTemplate *,RBX::myLess,std::allocator<std::pair<G3D::Vector3 const ,RBX::BlockTemplate *> >,0> >::_Node *>;
-template class std::allocator<std::pair<G3D::Vector3 const ,RBX::BlockTemplate *> >;
+template class std::_Container_base_aux_alloc_real<
+    std::allocator<std::pair<G3D::Vector3 const, RBX::BlockTemplate*> > >;
+template class std::_Tree<std::_Tmap_traits<G3D::Vector3, RBX::BlockTemplate*, RBX::myLess,
+    std::allocator<std::pair<G3D::Vector3 const, RBX::BlockTemplate*> >, 0> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<G3D::Vector3, RBX::BlockTemplate*, RBX::myLess,
+    std::allocator<std::pair<G3D::Vector3 const, RBX::BlockTemplate*> >, 0> >::_Node*>;
+template class std::allocator<std::pair<G3D::Vector3 const, RBX::BlockTemplate*> >;
 
 namespace RBX
 {
 	// INFERRED: name; the binary keeps no symbol for this table.
-	static const int faceVertex[6][4] =
-	{
-		{0, 2, 3, 1},
-		{0, 1, 5, 4},
-		{0, 4, 6, 2},
-		{4, 5, 7, 6},
-		{2, 6, 7, 3},
-		{1, 3, 7, 5},
+	static const int faceVertex[6][4] = {
+	    {0, 2, 3, 1},
+	    {0, 1, 5, 4},
+	    {0, 4, 6, 2},
+	    {4, 5, 7, 6},
+	    {2, 6, 7, 3},
+	    {1, 3, 7, 5},
 	};
 
 	const G3D::Vector3* Block::getEdgeVertex(int edgeId) const
@@ -426,8 +419,8 @@ namespace RBX
 namespace RBX
 {
 	const int Block::BLOCK_FACE_TO_VERTEX[6][4] = {
-		{0, 2, 3, 1}, {0, 1, 5, 4}, {0, 4, 6, 2}, {4, 5, 7, 6}, {2, 6, 7, 3}, {1, 3, 7, 5}};
+	    {0, 2, 3, 1}, {0, 1, 5, 4}, {0, 4, 6, 2}, {4, 5, 7, 6}, {2, 6, 7, 3}, {1, 3, 7, 5}};
 
 	const int Block::BLOCK_FACE_VERTEX_TO_EDGE[6][4] = {
-		{4, 11, 5, 8}, {8, 3, 9, 0}, {0, 7, 1, 4}, {9, 6, 10, 7}, {1, 10, 2, 11}, {5, 2, 6, 3}};
+	    {4, 11, 5, 8}, {8, 3, 9, 0}, {0, 7, 1, 4}, {9, 6, 10, 7}, {1, 10, 2, 11}, {5, 2, 6, 3}};
 }

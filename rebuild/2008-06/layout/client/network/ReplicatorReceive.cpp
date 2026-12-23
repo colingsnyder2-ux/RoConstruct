@@ -47,10 +47,8 @@ namespace RBX
 
 			if (NetworkSettings::singleton().printInstances)
 			{
-				StandardOut::singleton()->print(MESSAGE_INFO, "Replication: %s:%s << %s",
-					descriptor->name.c_str(),
-					id.readableString(4).c_str(),
-					remotePlayerId.ToString(true));
+				StandardOut::singleton()->print(MESSAGE_INFO, "Replication: %s:%s << %s", descriptor->name.c_str(),
+				    id.readableString(4).c_str(), remotePlayerId.ToString(true));
 			}
 
 			boost::shared_ptr<Instance> instance;
@@ -63,11 +61,8 @@ namespace RBX
 				if (instance->getDescriptor() != *descriptor)
 				{
 					StandardOut::singleton()->print(MESSAGE_ERROR, "Replication: Bad re-binding %s-%s << %s, %s-%s",
-						descriptor->name.c_str(),
-						id.readableString(4).c_str(),
-						remotePlayerId.ToString(true),
-						instance->getClassName().c_str(),
-						id.readableString(4).c_str());
+					    descriptor->name.c_str(), id.readableString(4).c_str(), remotePlayerId.ToString(true),
+					    instance->getClassName().c_str(), id.readableString(4).c_str());
 				}
 			}
 			else
@@ -75,7 +70,8 @@ namespace RBX
 				instance = Instance::create(descriptor->name);
 				if (!instance)
 				{
-					std::string message = G3D::format("Replication: Can't create object of type %s", descriptor->name.c_str());
+					std::string message =
+					    G3D::format("Replication: Can't create object of type %s", descriptor->name.c_str());
 					StandardOut::singleton()->print(MESSAGE_ERROR, message.c_str());
 					throw std::runtime_error(message);
 				}
@@ -93,9 +89,7 @@ namespace RBX
 			if (blocked)
 			{
 				StandardOut::singleton()->print(MESSAGE_WARNING, "Replication illegal instance: %s:%s << %s",
-					descriptor->name.c_str(),
-					id.readableString(4).c_str(),
-					remotePlayerId.ToString(true));
+				    descriptor->name.c_str(), id.readableString(4).c_str(), remotePlayerId.ToString(true));
 			}
 
 			if (dynamic_cast<Service*>(instance.get()))
@@ -110,7 +104,9 @@ namespace RBX
 			}
 			else
 			{
-				boost::signals::connection c = Instance::event_propertyChanged.connect(instance.get(), boost::bind(&Replicator::onPropertyChanged, this, instance, _1)); data.connection1 = c;
+				boost::signals::connection c = Instance::event_propertyChanged.connect(
+				    instance.get(), boost::bind(&Replicator::onPropertyChanged, this, instance, _1));
+				data.connection1 = c;
 				Reflection::Property property(Instance::propParent, instance.get());
 				deserializeValue(stream, property);
 			}
@@ -168,20 +164,21 @@ namespace RBX
 {
 	namespace Network
 	{
-		Replicator::ReplicationData& Replicator::addReplicationData(boost::shared_ptr<Instance> instance, bool listenChanges)
+		Replicator::ReplicationData& Replicator::addReplicationData(
+		    boost::shared_ptr<Instance> instance, bool listenChanges)
 		{
 			std::pair<std::map<const Instance*, ReplicationData>::iterator, bool> result =
-				containerConnections.insert(std::make_pair(instance.get(), ReplicationData()));
+			    containerConnections.insert(std::make_pair(instance.get(), ReplicationData()));
 			ReplicationData& data = result.first->second;
 			if (result.second)
 			{
 				data.instance = instance;
 				data.removeOnClose = false;
 				data.connection0 = Instance::event_childAdded.connect(
-					instance.get(), boost::bind(&Replicator::onDescendentAdded, this, _1));
+				    instance.get(), boost::bind(&Replicator::onDescendentAdded, this, _1));
 				if (listenChanges)
 					data.connection1 = Instance::event_propertyChanged.connect(
-					instance.get(), boost::bind(&Replicator::onPropertyChanged, this, instance, _1));
+					    instance.get(), boost::bind(&Replicator::onPropertyChanged, this, instance, _1));
 			}
 			else
 			{
@@ -189,7 +186,7 @@ namespace RBX
 					data.connection1.disconnect();
 				else if (!data.connection1.connected())
 					data.connection1 = Instance::event_propertyChanged.connect(
-					instance.get(), boost::bind(&Replicator::onPropertyChanged, this, instance, _1));
+					    instance.get(), boost::bind(&Replicator::onPropertyChanged, this, instance, _1));
 			}
 			return data;
 		}
@@ -231,9 +228,8 @@ namespace RBX
 				if (NetworkSettings::singleton().printInstances)
 				{
 					StandardOut::singleton()->print(MESSAGE_INFO, "Replication: ~%s:%d << %s",
-						instance ? instance->getClassName().c_str() : "NULL",
-						id.readableString(4).c_str(),
-						remotePlayerId.ToString(true));
+					    instance ? instance->getClassName().c_str() : "NULL", id.readableString(4).c_str(),
+					    remotePlayerId.ToString(true));
 				}
 
 				if (disconnectReplicationData(hold))

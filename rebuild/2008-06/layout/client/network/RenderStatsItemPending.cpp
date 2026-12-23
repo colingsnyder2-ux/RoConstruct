@@ -4,8 +4,7 @@
 #include <GLG3D/VARArea.h>
 #include <GLG3D/DXCaps.h>
 
-CRobloxWnd::RenderStatsItem::RenderStatsItem(RenderStats* renderStats)
-	: renderStats(renderStats)
+CRobloxWnd::RenderStatsItem::RenderStatsItem(RenderStats* renderStats) : renderStats(renderStats)
 {
 	createBoundChildItem("2D CPU Render", renderStats->render2D);
 	Item* cpu = createBoundChildItem("3D CPU Total", renderStats->cpuRenderTotal);
@@ -54,8 +53,10 @@ void CRobloxWnd::RenderStatsItem::update()
 		aggregation->formatValue(ratio, "%.0f%%, %.2g", 100.0f * ratio, before / after);
 	}
 
-	majorChanges->formatValue(renderStats->majorGLStateChanges, "%d/%d", renderStats->majorGLStateChanges, renderStats->majorStateChanges);
-	minorChanges->formatValue(renderStats->minorGLStateChanges, "%d/%d", renderStats->minorGLStateChanges, renderStats->minorStateChanges);
+	majorChanges->formatValue(
+	    renderStats->majorGLStateChanges, "%d/%d", renderStats->majorGLStateChanges, renderStats->majorStateChanges);
+	minorChanges->formatValue(
+	    renderStats->minorGLStateChanges, "%d/%d", renderStats->minorGLStateChanges, renderStats->minorStateChanges);
 
 	textureMemory->formatMem(G3D::Texture::sizeOfAllTexturesInMemory());
 	varMemory->formatMem(G3D::VARArea::sizeOfAllVARAreasInMemory());
@@ -64,13 +65,13 @@ void CRobloxWnd::RenderStatsItem::update()
 
 // Creatable<Instance>::create<RenderStatsItem> 0045f730: in the original an implicit instance of the call in
 // CRobloxWnd 0045faf8 (maintainer-owned unit), requested explicitly here.
-template boost::shared_ptr<CRobloxWnd::RenderStatsItem>
-	RBX::Creatable<RBX::Instance>::create<CRobloxWnd::RenderStatsItem, RenderStats*>(RenderStats*);
+template boost::shared_ptr<CRobloxWnd::RenderStatsItem> RBX::Creatable<RBX::Instance>::create<
+    CRobloxWnd::RenderStatsItem, RenderStats*>(RenderStats*);
 
-template class boost::_bi::list1<boost::_bi::value<G3D::Stopwatch const *> >;
-template class boost::_bi::list1<boost::_bi::value<int const *> >;
-template class boost::_bi::value<G3D::Stopwatch const *>;
-template class boost::_bi::value<int const *>;
-template class boost::function0<G3D::Stopwatch,std::allocator<boost::function_base> >;
-template class boost::function0<int,std::allocator<boost::function_base> >;
+template class boost::_bi::list1<boost::_bi::value<G3D::Stopwatch const*> >;
+template class boost::_bi::list1<boost::_bi::value<int const*> >;
+template class boost::_bi::value<G3D::Stopwatch const*>;
+template class boost::_bi::value<int const*>;
+template class boost::function0<G3D::Stopwatch, std::allocator<boost::function_base> >;
+template class boost::function0<int, std::allocator<boost::function_base> >;
 template class boost::shared_ptr<RBX::Stats::TypedStatsItem<G3D::Stopwatch> >;

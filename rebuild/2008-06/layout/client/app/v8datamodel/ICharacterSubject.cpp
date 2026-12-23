@@ -6,19 +6,20 @@
 #include "v8datamodel/Workspace.h"
 #include "v8world/ContactManager.h"
 #include "v8world/Primitive.h"
-#include "v8datamodel/Filters2008.h"   // FilterCharacterOcclusion 00660210 (testOcclusion)
+#include "v8datamodel/Filters2008.h" // FilterCharacterOcclusion 00660210 (testOcclusion)
 
 namespace RBX
 {
 	ICharacterSubject::ICharacterSubject()
-		: lastOffset(G3D::Vector3::ZERO),
-		  cursorLocked(false),
-		  wasOccluded(false),
-		  hasGoalInFocus(false)
+	    : lastOffset(G3D::Vector3::ZERO),
+	      cursorLocked(false),
+	      wasOccluded(false),
+	      hasGoalInFocus(false)
 	{
 	}
 
-	G3D::CoordinateFrame ICharacterSubject::getFocusLookingAtGoal(const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal)
+	G3D::CoordinateFrame ICharacterSubject::getFocusLookingAtGoal(
+	    const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal)
 	{
 		G3D::CoordinateFrame temp = cameraFocus;
 		temp.lookAt(cameraGoal.translation);
@@ -26,7 +27,8 @@ namespace RBX
 		return temp;
 	}
 
-	G3D::CoordinateFrame ICharacterSubject::goalFromDistance(const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, const float distance)
+	G3D::CoordinateFrame ICharacterSubject::goalFromDistance(
+	    const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, const float distance)
 	{
 		G3D::CoordinateFrame manLookCamera = getFocusLookingAtGoal(cameraFocus, cameraGoal);
 		G3D::Vector3 newCameraPt = manLookCamera.lookVector() * distance + manLookCamera.translation;
@@ -37,7 +39,8 @@ namespace RBX
 	// 00641390
 	bool ICharacterSubject::zoom(const float in, G3D::CoordinateFrame& cameraGoal, G3D::CoordinateFrame& cameraFocus)
 	{
-		G3D::CoordinateFrame goal = wasOccluded ? goalFromDistance(cameraFocus, cameraGoal, unoccludedDistance) : cameraGoal;
+		G3D::CoordinateFrame goal =
+		    wasOccluded ? goalFromDistance(cameraFocus, cameraGoal, unoccludedDistance) : cameraGoal;
 
 		G3D::Vector3 focusToGoal = goal.translation - cameraFocus.translation;
 
@@ -63,10 +66,12 @@ namespace RBX
 		return true;
 	}
 
-bool ICharacterSubject::testOcclusion(const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, float& distance)
+	bool ICharacterSubject::testOcclusion(
+	    const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, float& distance)
 	{
 		ContactManager* contactManager = getContactManager();
-		if (!contactManager) return false;
+		if (!contactManager)
+			return false;
 		{
 			std::vector<const Primitive*> ignorePrims;
 			getIgnorePrims(ignorePrims);

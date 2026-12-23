@@ -54,7 +54,8 @@ namespace RBX
 
 			if (NetworkSettings::singleton().printInstances)
 			{
-				StandardOut::singleton()->print(MESSAGE_INFO, "Received marker %d from %s", (int)markerId, remotePlayerId.ToString());
+				StandardOut::singleton()->print(
+				    MESSAGE_INFO, "Received marker %d from %s", (int)markerId, remotePlayerId.ToString());
 			}
 
 			event_Returned.fire(incomingMarkers.front().get());
@@ -74,15 +75,20 @@ void checkDisconnect(RBX::Instance* instance)
 	}
 }
 
-namespace RBX { namespace Network {
-bool Replicator::canSendItems() { return receivedGlobals; }
-Player* Replicator::findTargetPlayer() { return players ? players->getLocalPlayer() : 0; }
-} }
-
 namespace RBX
 {
 	namespace Network
 	{
+		bool Replicator::canSendItems()
+		{
+			return receivedGlobals;
+		}
+
+		Player* Replicator::findTargetPlayer()
+		{
+			return players ? players->getLocalPlayer() : 0;
+		}
+
 		// 004add50
 		void Peer::onEvent(const RunService* source, Heartbeat event)
 		{
@@ -95,8 +101,7 @@ namespace RBX
 					rakPeer->DeallocatePacket(receivedPacket);
 				else
 					break;
-			}
-			while (G3D::System::getTick() < tick);
+			} while (G3D::System::getTick() < tick);
 
 			for_eachChild(&checkDisconnect);
 		}
@@ -125,26 +130,35 @@ namespace RBX
 
 				switch (value)
 				{
-				case 1: readInstanceDelete(stream); break;
-				case 2: readInstanceNew(stream); break;
-				case 3: readChangedProperty(stream); break;
-				case 4: readMarker(stream); break;
-				case 0: done = true; break;
+				case 1:
+					readInstanceDelete(stream);
+					break;
+				case 2:
+					readInstanceNew(stream);
+					break;
+				case 3:
+					readChangedProperty(stream);
+					break;
+				case 4:
+					readMarker(stream);
+					break;
+				case 0:
+					done = true;
+					break;
 				}
 				counter0 = value;
 			} while (!done);
 		}
 	}
+	class Instance;
 }
-
-namespace RBX { class Instance; }
 
 void RBX::GuidItem<RBX::Instance>::setGuid(const RBX::Guid::Data& data)
 {
-    this->~GuidItem();
-    guid.assign(data);
-    registerGuid();
-    onGuidChanged();
+	this->~GuidItem();
+	guid.assign(data);
+	registerGuid();
+	onGuidChanged();
 }
 
 //   * callers: RoundRobinPhysicsSender::sendPhysicsData 004caaf0 (this = [sender+0x4] = Replicator*) and the
@@ -160,22 +174,24 @@ namespace RBX
 			return pendingNewInstances.find(instance) != pendingNewInstances.end();
 		}
 	}
-}
 
-namespace RBX {
-// 00568180
-Selection::Selection() : selection(std::vector<boost::shared_ptr<Instance> >()) { setName("Selection"); }
-// 00566f00
-// create<Selection> 00409620 is instantiated by its owner unit, AppUnit400_2008Creators.cpp.
+	// 00568180
+	Selection::Selection() : selection(std::vector<boost::shared_ptr<Instance> >())
+	{
+		setName("Selection");
+	}
+
+	// 00566f00
+	// create<Selection> 00409620 is instantiated by its owner unit, AppUnit400_2008Creators.cpp.
 }
 
 // 004ac330: forwarding thunk generated from its proven jump target
 
 // INFERRED: sWeld is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
-namespace RBX { const char sWeld[] = "Weld"; }
-
 namespace RBX
 {
+	const char sWeld[] = "Weld";
+
 	namespace Network
 	{
 		// 004b5700
@@ -185,7 +201,8 @@ namespace RBX
 			{
 				if (Stats::StatsService* stats = oldProvider->find<Stats::StatsService>())
 				{
-					boost::shared_ptr<Instance> network = shared_from_polymorphic_downcast<Instance>(stats->findFirstChildByName("Network"));
+					boost::shared_ptr<Instance> network =
+					    shared_from_polymorphic_downcast<Instance>(stats->findFirstChildByName("Network"));
 					if (network)
 						network->setParent(NULL);
 				}
@@ -213,35 +230,28 @@ namespace RBX
 				}
 			}
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Network
-	{
 		// slot 0x100 ApplyNetworkSimulator(double, unsigned short, unsigned short))
 		void Peer::updateNetworkSimulator()
 		{
-			rakPeer->ApplyNetworkSimulator(
-				NetworkSettings::singleton().maxSendBPS,
-				NetworkSettings::singleton().minExtraPing,
-				NetworkSettings::singleton().extraPingVariance
-			);
+			rakPeer->ApplyNetworkSimulator(NetworkSettings::singleton().maxSendBPS,
+			    NetworkSettings::singleton().minExtraPing, NetworkSettings::singleton().extraPingVariance);
 		}
 	}
 }
 
 // INFERRED: no native headers were provided, so the types below are minimal local stand-ins.
 // The shared_ptr is modelled as a plain {px, pn} pair.
-struct SharedPtrStats {
-    void* px;
-    void* pn;
+struct SharedPtrStats
+{
+	void* px;
+	void* pn;
 };
 
 // INFERRED: Creatable<Instance>::Deleter is passed by value as one 4-byte stack argument, initialised to 0.
-struct CreatableDeleter {
-    int flag;
+struct CreatableDeleter
+{
+	int flag;
 };
 
 extern "C" void __fastcall fn_00458520(void* self, int unusedEdx);
@@ -252,19 +262,21 @@ extern "C" void __fastcall fn_00456f10(SharedPtrStats* self, int unusedEdx, void
 // through a hidden return pointer, which matches the disassembly (esi = arg, eax = esi).
 extern "C" SharedPtrStats fn_00458590()
 {
-    SharedPtrStats result;
-    CreatableDeleter deleter;
-    deleter.flag = 0;
+	SharedPtrStats result;
+	CreatableDeleter deleter;
+	deleter.flag = 0;
 
-    void* mem = malloc(0x130);
-    void* obj = 0;
-    if (mem) {
-        fn_00458520(mem, 0);
-        obj = mem;
-    }
-    fn_00456f10(&result, 0, obj, deleter);
-    return result;
+	void* mem = malloc(0x130);
+	void* obj = 0;
+	if (mem)
+	{
+		fn_00458520(mem, 0);
+		obj = mem;
+	}
+	fn_00456f10(&result, 0, obj, deleter);
+	return result;
 }
+
 // Absorbs Replicator_4.cpp (twin unit, removed).
 
 namespace RBX
@@ -273,51 +285,49 @@ namespace RBX
 	{
 		// event_Disconnection). INFERRED: file-local here because Network/Replicator2008.h (not this lease) does not
 		Reflection::SignalDesc<Replicator, void(std::string, bool)> Replicator::event_Disconnection(
-			"Disconnection",
-			"peer",
-			"lostConnection");
+		    "Disconnection", "peer", "lostConnection");
 
 		Replicator::Replicator(SystemAddress remotePlayerId, RakPeerInterface* peer)
-			: lastSendTime(G3D::System::time()),
-			players(NULL),
-			sendPhysicsEnabled(false),
-			deserializeProperty(NULL),
-			removingInstance(NULL),
-			profileReplication(new Profiling::CodeProfiler("Replication")),
-			profileDataListening(new Profiling::CodeProfiler("Data Listening")),
-			profileDataIn(new Profiling::CodeProfiler("Data In")),
-			profileDataOut(new Profiling::CodeProfiler("Data Out")),
-			profilePhysicsIn(new Profiling::CodeProfiler("Physics In")),
-			profilePhysicsOut(new Profiling::CodeProfiler("Physics Out")),
-			profileStep(new Profiling::CodeProfiler("Step")),
-			profileWrite(new Profiling::CodeProfiler("Write")),
-			profileBitsReceived(new Profiling::CountProfiler("Bits Received")),
-			profileBitsSent(new Profiling::CountProfiler("Bits Sent")),
-			profileUnsplitMessagesSent(new Profiling::CountProfiler("Unsplit Messages Sent")),
-			profileSplitMessagesSent(new Profiling::CountProfiler("Split Messages Sent")),
-			receivedGlobals(false),
-			disconnected(false),
-			peer(peer),
-			remotePlayerId(remotePlayerId),
-			counter0(0),
-			lastReceivedName(NULL)
+		    : lastSendTime(G3D::System::time()),
+		      players(NULL),
+		      sendPhysicsEnabled(false),
+		      deserializeProperty(NULL),
+		      removingInstance(NULL),
+		      profileReplication(new Profiling::CodeProfiler("Replication")),
+		      profileDataListening(new Profiling::CodeProfiler("Data Listening")),
+		      profileDataIn(new Profiling::CodeProfiler("Data In")),
+		      profileDataOut(new Profiling::CodeProfiler("Data Out")),
+		      profilePhysicsIn(new Profiling::CodeProfiler("Physics In")),
+		      profilePhysicsOut(new Profiling::CodeProfiler("Physics Out")),
+		      profileStep(new Profiling::CodeProfiler("Step")),
+		      profileWrite(new Profiling::CodeProfiler("Write")),
+		      profileBitsReceived(new Profiling::CountProfiler("Bits Received")),
+		      profileBitsSent(new Profiling::CountProfiler("Bits Sent")),
+		      profileUnsplitMessagesSent(new Profiling::CountProfiler("Unsplit Messages Sent")),
+		      profileSplitMessagesSent(new Profiling::CountProfiler("Split Messages Sent")),
+		      receivedGlobals(false),
+		      disconnected(false),
+		      peer(peer),
+		      remotePlayerId(remotePlayerId),
+		      counter0(0),
+		      lastReceivedName(NULL)
 		{
 			switch (NetworkSettings::singleton().physicsSendMethod)
 			{
-				case NetworkSettings::ErrorComputation:
+			case NetworkSettings::ErrorComputation:
 				physicsSender.reset(new PhysicsSender(this));
 				break;
-				case NetworkSettings::RoundRobin:
+			case NetworkSettings::RoundRobin:
 				physicsSender.reset(new RoundRobinPhysicsSender(this));
 				break;
 			}
 
 			switch (NetworkSettings::singleton().physicsReceiveMethod)
 			{
-				case NetworkSettings::Direct:
+			case NetworkSettings::Direct:
 				physicsReceiver.reset(new DirectPhysicsReceiver(this));
 				break;
-				case NetworkSettings::Interpolation:
+			case NetworkSettings::Interpolation:
 				physicsReceiver.reset(new InterpolatingPhysicsReceiver(this));
 				break;
 			}
@@ -344,8 +354,6 @@ namespace RBX
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template class RBX::Reflection::BoundFuncDesc<RBX::Network::Replicator, void(void), 0>;
 
 namespace RBX
@@ -364,7 +372,8 @@ namespace RBX
 
 			if (NetworkSettings::singleton().printInstances)
 			{
-				StandardOut::singleton()->print(MESSAGE_INFO, "Replicator: Requesting Marker %d of %s", (int)id, remotePlayerId.ToString());
+				StandardOut::singleton()->print(
+				    MESSAGE_INFO, "Replicator: Requesting Marker %d of %s", (int)id, remotePlayerId.ToString());
 			}
 
 			incomingMarkers.push(marker);
@@ -374,18 +383,11 @@ namespace RBX
 		}
 
 		static Reflection::BoundFuncDesc<Replicator, boost::shared_ptr<Reflection::DescribedBase>(), 0> f_sendMarker(
-			&Replicator::sendMarker, "SendMarker", Reflection::FunctionDescriptor::AnyCaller);
-	}
-}
+		    &Replicator::sendMarker, "SendMarker", Reflection::FunctionDescriptor::AnyCaller);
 
-namespace RBX
-{
-	namespace Network
-	{
 		const char sPeer[] = "NetworkPeer"; // 008244d8 (classDescriptor 0049ea10)
 
-		Peer::Peer()
-			: profilePacketsThread(new Profiling::CodeProfiler("Packets Thread"))
+		Peer::Peer() : profilePacketsThread(new Profiling::CodeProfiler("Packets Thread"))
 		{
 			rakPeer.reset(new ProfiledRakPeer(profilePacketsThread.get()));
 			rakPeer->AttachPlugin(this);
@@ -424,8 +426,7 @@ FilePacketLogger::~FilePacketLogger()
 		fclose(packetLogFile);
 }
 
-FilePacketLogger::FilePacketLogger(RBX::Network::Peer* peer)
-	: packetLogFile(NULL)
+FilePacketLogger::FilePacketLogger(RBX::Network::Peer* peer) : packetLogFile(NULL)
 {
 	char filename[256];
 
@@ -470,15 +471,10 @@ namespace RBX
 
 		// 009716c8 (static initializer 007f2260: "LogPackets", "value", ctor 004b4240, AnyCaller). INFERRED: object name.
 		static Reflection::BoundFuncDesc<Peer, void(bool), 1> f_logPackets(
-			&Peer::logPackets,
-			"LogPackets",
-			"value",
-			Reflection::FunctionDescriptor::AnyCaller);
+		    &Peer::logPackets, "LogPackets", "value", Reflection::FunctionDescriptor::AnyCaller);
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template class boost::scoped_ptr<PacketLogger>;
 template class boost::scoped_ptr<RBX::Profiling::CodeProfiler>;
 
@@ -488,8 +484,8 @@ namespace RBX
 {
 	// Same inline definition as AppUnit558_2008Instance.cpp (reflection/member.h only declares it); the target inlines it.
 	template<>
-	inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator&
-	Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator::operator++()
+	inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator& Reflection::
+	    MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator::operator++()
 	{
 		++iter;
 		return *this;
@@ -511,7 +507,8 @@ namespace RBX
 
 				if (!instance)
 				{
-					StandardOut::singleton()->print(MESSAGE_ERROR, "Replication: Can't create default object of type %s", className.c_str());
+					StandardOut::singleton()->print(
+					    MESSAGE_ERROR, "Replication: Can't create default object of type %s", className.c_str());
 				}
 
 				defaultObjects[&className] = instance;
@@ -526,7 +523,8 @@ namespace RBX
 		// code folded), new(0x2a24) SharedStringDictionary 004b3d10, shared_count(SharedStringDictionary*) 004b5d20).
 		SharedStringDictionary& Replicator::getSharedDictionary(const Reflection::PropertyDescriptor& descriptor)
 		{
-			std::map<const Reflection::PropertyDescriptor*, boost::shared_ptr<SharedStringDictionary> >::iterator iter = strings.find(&descriptor);
+			std::map<const Reflection::PropertyDescriptor*, boost::shared_ptr<SharedStringDictionary> >::iterator iter =
+			    strings.find(&descriptor);
 
 			if (iter == strings.end())
 			{
@@ -600,13 +598,15 @@ namespace RBX
 					{
 						serializeValue(property, false, stream);
 						if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
-							StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, 1 bit", property.getDescriptor().type.name.c_str(), property.getDescriptor().name.c_str());
+							StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, 1 bit",
+							    property.getDescriptor().type.name.c_str(), property.getDescriptor().name.c_str());
 					}
 					else if (defaultInstance && property.getDescriptor().equalValues(instance, defaultInstance))
 					{
 						stream << true;
 						if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
-							StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, 1 bit (default)", property.getDescriptor().type.name.c_str(), property.getDescriptor().name.c_str());
+							StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, 1 bit (default)",
+							    property.getDescriptor().type.name.c_str(), property.getDescriptor().name.c_str());
 					}
 					else
 					{
@@ -614,7 +614,9 @@ namespace RBX
 						stream << false;
 						serializeValue(property, false, stream);
 						if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
-							StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, %d bits", property.getDescriptor().type.name.c_str(), property.getDescriptor().name.c_str(), stream.GetNumberOfBitsUsed() - bits);
+							StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, %d bits",
+							    property.getDescriptor().type.name.c_str(), property.getDescriptor().name.c_str(),
+							    stream.GetNumberOfBitsUsed() - bits);
 					}
 				}
 			}
@@ -627,13 +629,10 @@ namespace RBX
 		{
 			if (replicator->peer)
 			{
-				ping->formatValue(
-					replicator->peer->GetLastPing(replicator->remotePlayerId),
-					"%d avg:%d best:%d",
-					replicator->peer->GetLastPing(replicator->remotePlayerId),
-					replicator->peer->GetAveragePing(replicator->remotePlayerId),
-					replicator->peer->GetLowestPing(replicator->remotePlayerId)
-				);
+				ping->formatValue(replicator->peer->GetLastPing(replicator->remotePlayerId), "%d avg:%d best:%d",
+				    replicator->peer->GetLastPing(replicator->remotePlayerId),
+				    replicator->peer->GetAveragePing(replicator->remotePlayerId),
+				    replicator->peer->GetLowestPing(replicator->remotePlayerId));
 
 				waitingRefs->formatValue(replicator->waitItems.size());
 
@@ -646,11 +645,12 @@ namespace RBX
 		}
 
 		// 0045ebe0
-		Replicator::ReplicatorStatsItem::ReplicatorStatsItem(const boost::shared_ptr<Replicator>& replicator, const RakNetStatistics* statistics)
-			: replicator(replicator),
-			  statistics(statistics),
-			  instanceCount(0),
-			  instanceBits(0)
+		Replicator::ReplicatorStatsItem::ReplicatorStatsItem(
+		    const boost::shared_ptr<Replicator>& replicator, const RakNetStatistics* statistics)
+		    : replicator(replicator),
+		      statistics(statistics),
+		      instanceCount(0),
+		      instanceBits(0)
 		{
 			ping = createChildItem("Ping");
 			// A named item: the target calls 005ca240 before pushing the arguments of 004b60c0.
@@ -676,9 +676,9 @@ namespace RBX
 		}
 	}
 
-	template boost::shared_ptr<Network::Replicator::ReplicatorStatsItem>
-	Creatable<Instance>::create<Network::Replicator::ReplicatorStatsItem, boost::shared_ptr<Network::Replicator>,
-								RakNetStatistics*>(boost::shared_ptr<Network::Replicator>, RakNetStatistics*); // 004b7e50
+	template boost::shared_ptr<Network::Replicator::ReplicatorStatsItem> Creatable<Instance>::create<
+	    Network::Replicator::ReplicatorStatsItem, boost::shared_ptr<Network::Replicator>, RakNetStatistics*>(
+	    boost::shared_ptr<Network::Replicator>, RakNetStatistics*); // 004b7e50
 }
 
 #ifdef REPLICATOR_HEADER_DECLARES_STATS_AND_MARKER
@@ -697,11 +697,13 @@ namespace RBX
 
 			if (stats)
 			{
-				boost::shared_ptr<Stats::Item> network = shared_from_polymorphic_downcast<Stats::Item>(stats->findFirstChildByName("Network"));
+				boost::shared_ptr<Stats::Item> network =
+				    shared_from_polymorphic_downcast<Stats::Item>(stats->findFirstChildByName("Network"));
 
 				if (network)
 				{
-					statsItem = Creatable<Instance>::create<ReplicatorStatsItem>(shared_from(this), peer->GetStatistics(remotePlayerId));
+					statsItem = Creatable<Instance>::create<ReplicatorStatsItem>(
+					    shared_from(this), peer->GetStatistics(remotePlayerId));
 					statsItem->setName(getName());
 					statsItem->setParent2(network);
 				}
@@ -719,8 +721,8 @@ namespace RBX
 	// Same inline shape as the ConstIterator definition in NetworkReplicator2008StatsItem.cpp (reflection/member.h
 	// only declares it); readProperties 004b6f00 inlines the checked vector-iterator increment.
 	template<>
-	inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator&
-	Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator::operator++()
+	inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator& Reflection::
+	    MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator::operator++()
 	{
 		++iter;
 		return *this;
@@ -764,7 +766,8 @@ namespace RBX
 
 			if (NetworkSettings::singleton().printInstances)
 			{
-				StandardOut::singleton()->print(MESSAGE_INFO, "Replication: Sending marker %d to %s", id, replicator.remotePlayerId.ToString(true));
+				StandardOut::singleton()->print(
+				    MESSAGE_INFO, "Replication: Sending marker %d to %s", id, replicator.remotePlayerId.ToString(true));
 			}
 
 			replicator.onSentMarker(id);
@@ -812,10 +815,8 @@ namespace RBX
 					// INFERRED: the target registers the guid (0049bba0) inside the argument list, right before
 					// Guid::readableString reads it inline (the 2008 getGuid() registers first; util/GuidItem.h proposal).
 					StandardOut::singleton()->print(MESSAGE_INFO, "Replication: %s:%s.%s >> %s",
-						instance->getClassName().c_str(),
-						instance->getGuid().readableString(4).c_str(),
-						desc.name.c_str(),
-						replicator.remotePlayerId.ToString(true));
+					    instance->getClassName().c_str(), instance->getGuid().readableString(4).c_str(),
+					    desc.name.c_str(), replicator.remotePlayerId.ToString(true));
 				}
 
 				replicator.serializeValue(Reflection::ConstProperty(desc, instance.get()), true, bitStream);
@@ -824,17 +825,19 @@ namespace RBX
 
 		// write 004b8620, called from the descendant-added handler 004aff70 after new(0x10)). The 2008 constructor also
 		// records the instance in pendingNewInstances +0x2c90 (set insert 005e8c40, identical-code folded).
-		Replicator::NewInstanceItem::NewInstanceItem(Replicator& replicator, const boost::shared_ptr<Instance>& instance)
-			: Item(replicator),
-			  instance(instance)
+		Replicator::NewInstanceItem::NewInstanceItem(
+		    Replicator& replicator, const boost::shared_ptr<Instance>& instance)
+		    : Item(replicator),
+		      instance(instance)
 		{
 			replicator.pendingNewInstances.insert(instance.get());
 		}
 
 		// constructor records the instance in pendingDeleteInstances +0x2cb0 (same folded set insert 005e8c40).
-		Replicator::DeleteInstanceItem::DeleteInstanceItem(Replicator& replicator, const boost::shared_ptr<const Instance>& instance)
-			: Item(replicator),
-			  instance(instance)
+		Replicator::DeleteInstanceItem::DeleteInstanceItem(
+		    Replicator& replicator, const boost::shared_ptr<const Instance>& instance)
+		    : Item(replicator),
+		      instance(instance)
 		{
 			replicator.pendingDeleteInstances.insert(instance.get());
 		}
@@ -852,7 +855,8 @@ namespace RBX
 			{
 				if (!instance)
 				{
-					StandardOut::singleton()->print(MESSAGE_ERROR, "Replication: ~NULL >> %s", replicator.remotePlayerId.ToString(true));
+					StandardOut::singleton()->print(
+					    MESSAGE_ERROR, "Replication: ~NULL >> %s", replicator.remotePlayerId.ToString(true));
 					return;
 				}
 
@@ -865,17 +869,15 @@ namespace RBX
 					{
 						// INFERRED: registerGuid (0049bba0) runs right before readableString, as in ChangePropertyItem::write.
 						StandardOut::singleton()->print(MESSAGE_INFO, "Replication: ~%s:%s >> %s",
-							instance->getClassName().c_str(),
-							registeredGuidOf(instance.get()).readableString(4).c_str(),
-							replicator.remotePlayerId.ToString(true));
+						    instance->getClassName().c_str(),
+						    registeredGuidOf(instance.get()).readableString(4).c_str(),
+						    replicator.remotePlayerId.ToString(true));
 					}
 				}
 				catch (std::runtime_error& e)
 				{
 					StandardOut::singleton()->print(MESSAGE_ERROR, "Replication: ~%s >> %s, %s",
-						instance->getClassName().c_str(),
-						replicator.remotePlayerId.ToString(true),
-						e.what());
+					    instance->getClassName().c_str(), replicator.remotePlayerId.ToString(true), e.what());
 				}
 			}
 		}
@@ -898,7 +900,7 @@ namespace RBX
 
 			instance->visitChildren(boost::bind(&Replicator::disconnectReplicationData, this, _1));
 
-			closeReplicationItem(*iter);   // inlined 004ab850 (one checked dereference after the visit)
+			closeReplicationItem(*iter); // inlined 004ab850 (one checked dereference after the visit)
 			containerConnections.erase(iter);
 			return true;
 		}
@@ -910,7 +912,8 @@ namespace RBX
 		{
 			if (containerConnections.find(instance->getParent()) != containerConnections.end())
 			{
-				pendingItems.push_back(boost::shared_ptr<Item>(new ChangePropertyItem(*this, instance, Instance::propParent)));
+				pendingItems.push_back(
+				    boost::shared_ptr<Item>(new ChangePropertyItem(*this, instance, Instance::propParent)));
 			}
 			else
 			{
@@ -940,7 +943,8 @@ namespace RBX
 						if (property.getInstance())
 							property.setValue<bool>(value);
 						if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
-							StandardOut::singleton()->print(MESSAGE_INFO, "   read %s %s, 1 bit", descriptor.type.name.c_str(), descriptor.name.c_str());
+							StandardOut::singleton()->print(MESSAGE_INFO, "   read %s %s, 1 bit",
+							    descriptor.type.name.c_str(), descriptor.name.c_str());
 					}
 					else
 					{
@@ -948,15 +952,20 @@ namespace RBX
 						stream >> equalValues;
 						if (equalValues)
 						{
-							if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
-								StandardOut::singleton()->print(MESSAGE_INFO, "   read %s %s, 1 bit (default)", descriptor.type.name.c_str(), descriptor.name.c_str());
+							if (NetworkSettings::singleton().printInstances &&
+							    NetworkSettings::singleton().printProperties)
+								StandardOut::singleton()->print(MESSAGE_INFO, "   read %s %s, 1 bit (default)",
+								    descriptor.type.name.c_str(), descriptor.name.c_str());
 						}
 						else
 						{
 							int bits = stream.GetReadOffset();
 							deserializeValue(stream, property);
-							if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
-								StandardOut::singleton()->print(MESSAGE_INFO, "   read %s %s, %d bits", descriptor.type.name.c_str(), descriptor.name.c_str(), stream.GetReadOffset() - bits + 1);
+							if (NetworkSettings::singleton().printInstances &&
+							    NetworkSettings::singleton().printProperties)
+								StandardOut::singleton()->print(MESSAGE_INFO, "   read %s %s, %d bits",
+								    descriptor.type.name.c_str(), descriptor.name.c_str(),
+								    stream.GetReadOffset() - bits + 1);
 						}
 					}
 				}
@@ -1025,19 +1034,15 @@ namespace RBX
 			if (NetworkSettings::singleton().printProperties)
 			{
 				StandardOut::singleton()->print(MESSAGE_INFO, "Replication: %s-%s.%s << %s",
-					instance ? instance->getClassName().c_str() : "?",
-					id.readableString(4).c_str(),
-					descriptor->name.c_str(),
-					remotePlayerId.ToString(true));
+				    instance ? instance->getClassName().c_str() : "?", id.readableString(4).c_str(),
+				    descriptor->name.c_str(), remotePlayerId.ToString(true));
 			}
 
 			if (!replicates(instance))
 			{
 				StandardOut::singleton()->print(MESSAGE_WARNING, "Replication rejected property: %s-%s.%s << %s",
-					instance ? instance->getClassName().c_str() : "?",
-					id.readableString(4).c_str(),
-					descriptor->name.c_str(),
-					remotePlayerId.ToString(true));
+				    instance ? instance->getClassName().c_str() : "?", id.readableString(4).c_str(),
+				    descriptor->name.c_str(), remotePlayerId.ToString(true));
 				instance = NULL;
 			}
 
@@ -1086,7 +1091,8 @@ namespace RBX
 				Guid::Data id;
 				player->getGuid().extract(id);
 
-				StandardOut::singleton()->print(MESSAGE_INFO, "Replicator: Requesting character for %s", id.readableString(4).c_str());
+				StandardOut::singleton()->print(
+				    MESSAGE_INFO, "Replicator: Requesting character for %s", id.readableString(4).c_str());
 			}
 
 			peer->Send(&bitStream, MEDIUM_PRIORITY, RELIABLE_ORDERED, 0, remotePlayerId, false);
@@ -1100,7 +1106,8 @@ namespace RBX
 			bitStream.WriteBits((const unsigned char*)&index, bits, true);
 		}
 
-		template void DescriptorDictionary<Reflection::ClassDescriptor>::send(RakNet::BitStream&, const Reflection::ClassDescriptor*);
+		template void DescriptorDictionary<Reflection::ClassDescriptor>::send(
+		    RakNet::BitStream&, const Reflection::ClassDescriptor*);
 
 		// 004ab850 (static; template-instance caller: for_each over containerConnections +0x2c38)
 		void Replicator::closeReplicationItem(const std::pair<const Instance* const, ReplicationData>& item)
@@ -1113,9 +1120,12 @@ namespace RBX
 
 		// Reflected functions, initializers 007f21d0 (object 00971710, ctor 004b40a0), 007f2200 (00971750, 004b40a0) and
 		// 007f2230 (00971790, 004b4170): all AnyCaller. INFERRED: object names; the binary records none.
-		static Reflection::BoundFuncDesc<Replicator, void(), 0> f_requestCharacter(&Replicator::requestCharacter, "RequestCharacter", Reflection::FunctionDescriptor::AnyCaller);
-		static Reflection::BoundFuncDesc<Replicator, void(), 0> f_closeConnection(&Replicator::closeConnection, "CloseConnection", Reflection::FunctionDescriptor::AnyCaller);
-		static Reflection::BoundFuncDesc<Replicator, boost::shared_ptr<Instance>(), 0> f_getPlayer(&Replicator::getPlayer, "GetPlayer", Reflection::FunctionDescriptor::AnyCaller);
+		static Reflection::BoundFuncDesc<Replicator, void(), 0> f_requestCharacter(
+		    &Replicator::requestCharacter, "RequestCharacter", Reflection::FunctionDescriptor::AnyCaller);
+		static Reflection::BoundFuncDesc<Replicator, void(), 0> f_closeConnection(
+		    &Replicator::closeConnection, "CloseConnection", Reflection::FunctionDescriptor::AnyCaller);
+		static Reflection::BoundFuncDesc<Replicator, boost::shared_ptr<Instance>(), 0> f_getPlayer(
+		    &Replicator::getPlayer, "GetPlayer", Reflection::FunctionDescriptor::AnyCaller);
 	}
 }
 
@@ -1140,14 +1150,22 @@ char* FilePacketLogger::UserIDTOString(unsigned char id)
 {
 	switch (id)
 	{
-		case 0x4b: return "ID_SET_GLOBALS";
-		case 0x4c: return "ID_REQUEST_CHARACTER";
-		case 0x4e: return "ID_DATA";
-		case 0x4f: return "ID_REQUEST_MARKER";
-		case 0x50: return "ID_PHYSICS";
-		case 0x51: return "ID_CHAT_ALL";
-		case 0x52: return "ID_REPORT_ABUSE";
-		default: return "Unknown";
+	case 0x4b:
+		return "ID_SET_GLOBALS";
+	case 0x4c:
+		return "ID_REQUEST_CHARACTER";
+	case 0x4e:
+		return "ID_DATA";
+	case 0x4f:
+		return "ID_REQUEST_MARKER";
+	case 0x50:
+		return "ID_PHYSICS";
+	case 0x51:
+		return "ID_CHAT_ALL";
+	case 0x52:
+		return "ID_REPORT_ABUSE";
+	default:
+		return "Unknown";
 	}
 }
 
@@ -1157,6 +1175,7 @@ using namespace RBX::Reflection;
 namespace
 {
 	typedef void Sig3(std::string, int, std::string);
+
 	struct Fire3Access : public TSignalDesc<Sig3>
 	{
 		void fire3(SignalSource* source, std::string a, int b, std::string c) const
@@ -1168,7 +1187,8 @@ namespace
 	};
 }
 
-extern "C" void __fastcall fire3_004a0f00(TSignalDesc<Sig3>* self, int unusedEdx, SignalSource* source, std::string a, int b, std::string c)
+extern "C" void __fastcall fire3_004a0f00(
+    TSignalDesc<Sig3>* self, int unusedEdx, SignalSource* source, std::string a, int b, std::string c)
 {
 	static_cast<Fire3Access*>(self)->fire3(source, a, b, c);
 }

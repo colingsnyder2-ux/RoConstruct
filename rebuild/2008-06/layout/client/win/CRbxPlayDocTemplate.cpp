@@ -5,10 +5,10 @@
 #include <string>
 #include "CRobloxDoc.h"
 
-extern CRobloxDoc* activeRobloxDoc;                          // 0096c238 (ActiveDocumentData.cpp)
-void setActiveDocument(bool active, CRobloxDoc* document);   // 00405aa0 (ActiveDocument.cpp)
+extern CRobloxDoc* activeRobloxDoc;                        // 0096c238 (ActiveDocumentData.cpp)
+void setActiveDocument(bool active, CRobloxDoc* document); // 00405aa0 (ActiveDocument.cpp)
 
-boost::scoped_ptr<std::exception> pendingPlayError;          // 0096dcf4
+boost::scoped_ptr<std::exception> pendingPlayError; // 0096dcf4
 
 void setPendingPlayError(const std::exception& e)
 {
@@ -72,9 +72,14 @@ CDocument* CRbxPlayDocTemplate::getPlayDocument()
 }
 
 // 0044bbf0: the app forwards to its play template (CIDEDocManager +0x24, INFERRED from src/2008-06/0044bbf0.cpp).
-struct PlayApp : CWinApp { CRobloxDoc* getPlay(); };
+struct PlayApp : CWinApp
+{
+	CRobloxDoc* getPlay();
+};
+
 CRobloxDoc* PlayApp::getPlay()
 {
-	CRbxPlayDocTemplate* playTemplate = *reinterpret_cast<CRbxPlayDocTemplate**>(reinterpret_cast<char*>(m_pDocManager) + 0x24);
+	CRbxPlayDocTemplate* playTemplate =
+	    *reinterpret_cast<CRbxPlayDocTemplate**>(reinterpret_cast<char*>(m_pDocManager) + 0x24);
 	return static_cast<CRobloxDoc*>(playTemplate->getPlayDocument());
 }

@@ -25,7 +25,8 @@ namespace RBX
 		if (world && part.lock() && active && !firedEvent)
 		{
 			G3D::Vector3 pos = part.lock()->getCoordinateFrame().translation;
-			G3D::Vector3 targetWorld = target.get() ? target->getCoordinateFrame().pointToWorldSpace(targetOffset) : targetOffset;
+			G3D::Vector3 targetWorld =
+			    target.get() ? target->getCoordinateFrame().pointToWorldSpace(targetOffset) : targetOffset;
 			pos = pos - targetWorld;
 			if (pos.squaredMagnitude() <= targetRadius * targetRadius)
 			{
@@ -108,7 +109,8 @@ extern "C" char g_0084717c[];
 extern "C" char g_0084718c[];
 
 // INFERRED: no class header was available, so a file-local layout type stands in for the derived BodyMover object.
-struct Local_0062f800 {
+struct Local_0062f800
+{
 	volatile unsigned int data[82];
 };
 
@@ -161,8 +163,6 @@ namespace RBX
 // INFERRED: the vendor version is `RBXASSERT(world==NULL); RBXASSERT(part==NULL);`. Under /DNDEBUG both asserts
 // INFERRED: the 2008 Body is selected the same way as in the sibling BodyMovers.cpp. That file also adds
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Rocket, RBX::BodyMover,
     RBX::sRocket>::Creator::create() const;
 template boost::shared_ptr<RBX::BodyGyro> RBX::Creatable<RBX::Instance>::create<RBX::BodyGyro>();
@@ -194,113 +194,91 @@ extern "C" void __fastcall fn_00658d20(void* self);
 
 namespace RBX
 {
-// INFERRED: the 2008 layout differs from the header, so members are accessed at the raw offsets seen in the disassembly.
-// The adjusted 'this' of this override sits 0x130 bytes into the object, so 'force' is at +0x18 and the
-// weak_ptr is at +0x10 relative to it. Both are therefore derived from &force.
-void BodyForce::computeForce(const float dt, bool throttling)
-{
-	boost::weak_ptr<Instance>* wp = (boost::weak_ptr<Instance>*)((char*)&force - 8);
-
-	// INFERRED: Instance(+0x2c8) -> primitive, (+0x10) -> world/owner node
-	char* node = *(char**)(*(char**)((char*)wp->lock().get() + 0x2c8) + 0x10);
-
-	char* simBody = *(char**)(*(char**)(node + 0x10) + 0x2c);
-	if (simBody)
+	// INFERRED: the 2008 layout differs from the header, so members are accessed at the raw offsets seen in the disassembly.
+	// The adjusted 'this' of this override sits 0x130 bytes into the object, so 'force' is at +0x18 and the
+	// weak_ptr is at +0x10 relative to it. Both are therefore derived from &force.
+	void BodyForce::computeForce(const float dt, bool throttling)
 	{
-		if (*(char*)(simBody + 8))
-			fn_00658d20(simBody);
+		boost::weak_ptr<Instance>* wp = (boost::weak_ptr<Instance>*)((char*)&force - 8);
 
-		float* acc = (float*)(simBody + 0x84);
-		acc[0] = force.x + acc[0];
-		acc[1] = force.y + acc[1];
-		acc[2] = force.z + acc[2];
+		// INFERRED: Instance(+0x2c8) -> primitive, (+0x10) -> world/owner node
+		char* node = *(char**)(*(char**)((char*)wp->lock().get() + 0x2c8) + 0x10);
+
+		char* simBody = *(char**)(*(char**)(node + 0x10) + 0x2c);
+		if (simBody)
+		{
+			if (*(char*)(simBody + 8))
+				fn_00658d20(simBody);
+
+			float* acc = (float*)(simBody + 0x84);
+			acc[0] = force.x + acc[0];
+			acc[1] = force.y + acc[1];
+			acc[2] = force.z + acc[2];
+		}
 	}
-}
 
-}
-
-namespace RBX
-{
 	char sRocket[] = "RocketPropulsion"; // 0095c740
 
 	// Template members the shared headers only declare (same definitions as BodyMovers.cpp).
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	// DescribedCreatable(Arg0Type) is defined inline in reflection/reflection.h.
 
 	Reflection::RefPropDescriptor<Rocket, PartInstance> Rocket::prop_Target(
-		"Target",
-		"Goals",
-		&Rocket::getTarget,
-		&Rocket::setTarget,
-		Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<G3D::Vector3, 1> Rocket::prop_targetOffset(
-		"TargetOffset",
-		"Goals",
-		&Rocket::targetOffset,
-		&Rocket::onGoalChanged,
-		Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<float, 1> Rocket::prop_targetRadius(
-		"TargetRadius",
-		"Goals",
-		&Rocket::targetRadius,
-		&Rocket::onGoalChanged,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "Target", "Goals", &Rocket::getTarget, &Rocket::setTarget, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<G3D::Vector3, 1> Rocket::prop_targetOffset("TargetOffset", "Goals", &Rocket::targetOffset,
+	    &Rocket::onGoalChanged, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<float, 1> Rocket::prop_targetRadius("TargetRadius", "Goals", &Rocket::targetRadius,
+	    &Rocket::onGoalChanged, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<float, 1> Rocket::prop_MaxSpeed(
-		"MaxSpeed",
-		"Thrust",
-		&Rocket::maxSpeed,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "MaxSpeed", "Thrust", &Rocket::maxSpeed, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<float, 1> Rocket::prop_MaxThrust(
-		"MaxThrust",
-		"Thrust",
-		&Rocket::maxThrust,
-		Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<float, 1> Rocket::prop_ThrustP("ThrustP", "Thrust", &Rocket::kThrustP, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<float, 1> Rocket::prop_ThrustD("ThrustD", "Thrust", &Rocket::kThrustD, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<float, 1> Rocket::prop_TurnP("TurnP", "Turn", &Rocket::kTurnP, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<float, 1> Rocket::prop_TurnD("TurnD", "Turn", &Rocket::kTurnD, Reflection::PropertyDescriptor::STANDARD);
+	    "MaxThrust", "Thrust", &Rocket::maxThrust, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<float, 1> Rocket::prop_ThrustP(
+	    "ThrustP", "Thrust", &Rocket::kThrustP, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<float, 1> Rocket::prop_ThrustD(
+	    "ThrustD", "Thrust", &Rocket::kThrustD, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<float, 1> Rocket::prop_TurnP(
+	    "TurnP", "Turn", &Rocket::kTurnP, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<float, 1> Rocket::prop_TurnD(
+	    "TurnD", "Turn", &Rocket::kTurnD, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<G3D::Vector3, 1> Rocket::prop_MaxTorque(
-		"MaxTorque",
-		"Turn",
-		&Rocket::maxTorque,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "MaxTorque", "Turn", &Rocket::maxTorque, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<float, 1> Rocket::prop_CartoonFactor(
-		"CartoonFactor",
-		"Goals",
-		&Rocket::cartoonFactor,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "CartoonFactor", "Goals", &Rocket::cartoonFactor, Reflection::PropertyDescriptor::STANDARD);
 
 	Reflection::BoundFuncDesc<Rocket, void(void), 0> Rocket::func_Fire(
-		&Rocket::fire,
-		"Fire",
-		Reflection::FunctionDescriptor::NeedTrustedCaller);
+	    &Rocket::fire, "Fire", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	Reflection::BoundFuncDesc<Rocket, void(void), 0> Rocket::func_Abort(
-		&Rocket::abort,
-		"Abort",
-		Reflection::FunctionDescriptor::NeedTrustedCaller);
+	    &Rocket::abort, "Abort", Reflection::FunctionDescriptor::NeedTrustedCaller);
 
 	Reflection::SignalDesc<Rocket, void(void)> Rocket::event_ReachedTarget("ReachedTarget");
 
 	Rocket::Rocket()
-		: Base(sRocket),
-		active(false),
-		target(),
-		targetOffset(),
-		targetRadius(4.0f),
-		firedEvent(false),
-		maxThrust(4000.0f),
-		kThrustP(5.0f),
-		kThrustD(0.001f),
-		maxSpeed(30.0f),
-		kTurnP(3000.0f),
-		kTurnD(500.0f),
-		maxTorque(400000.0f, 400000.0f, 0.0f),
-		cartoonFactor(0.7f)
+	    : Base(sRocket),
+	      active(false),
+	      target(),
+	      targetOffset(),
+	      targetRadius(4.0f),
+	      firedEvent(false),
+	      maxThrust(4000.0f),
+	      kThrustP(5.0f),
+	      kThrustD(0.001f),
+	      maxSpeed(30.0f),
+	      kTurnP(3000.0f),
+	      kTurnD(500.0f),
+	      maxTorque(400000.0f, 400000.0f, 0.0f),
+	      cartoonFactor(0.7f)
 	{
 	}
 
@@ -324,18 +302,20 @@ namespace RBX
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template void RBX::Name::callDoDeclare<RBX::sRocket>();
 
 namespace RBX
 {
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyGyro, RBX::BodyMover, RBX::sBodyGyro>::Creator::create() const;
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyGyro, RBX::BodyMover,
+    RBX::sBodyGyro>::Creator::create() const;
 
 namespace RBX
 {
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyPosition, RBX::BodyMover, RBX::sBodyPosition>::Creator::create() const;
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyPosition, RBX::BodyMover,
+    RBX::sBodyPosition>::Creator::create() const;

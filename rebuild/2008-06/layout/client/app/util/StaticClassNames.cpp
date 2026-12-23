@@ -8,8 +8,9 @@ bool silentCrashReport;
 
 namespace RBX
 {
-	char sPart[] = "Part";                        // 0094a240
-	char sContentProvider[] = "ContentProvider";  // 009441cc
-	char sBoxSelectCommand[] = "BoxSelect";       // 0095a9b8 (INFERRED: the only "BoxSelect" string in .data, one code reference)
+	char sPart[] = "Part";                       // 0094a240
+	char sContentProvider[] = "ContentProvider"; // 009441cc
+	char sBoxSelectCommand[] =
+	    "BoxSelect"; // 0095a9b8 (INFERRED: the only "BoxSelect" string in .data, one code reference)
 
 }

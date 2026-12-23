@@ -30,30 +30,36 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as Team.cpp / DecalBases.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
 	namespace Reflection
 	{
 		template<typename Class, typename Function>
 		BoundFuncDesc<Class, Function, 1>::BoundFuncDesc(
-			typename BoundFuncDesc<Class, Function, 1>::FunctionSig function,
-			const char* name,
-			const char* arg1Name,
-			typename BoundFuncDesc<Class, Function, 1>::Arg1 default1,
-			Security security)
-			: FuncDesc<Class>(name, security),
-			function(function),
-			default1(default1)
+		    typename BoundFuncDesc<Class, Function, 1>::FunctionSig function, const char* name, const char* arg1Name,
+		    typename BoundFuncDesc<Class, Function, 1>::Arg1 default1, Security security)
+		    : FuncDesc<Class>(name, security),
+		      function(function),
+		      default1(default1)
 		{
 			declareSignature(arg1Name);
 		}
@@ -65,93 +71,55 @@ using namespace RBX::Network;
 
 static const Security::Permissions kAdministrator2008 = static_cast<Security::Permissions>(3);
 
-static Reflection::BoundFuncDesc<Player, void(bool), 1> loadCharacterFunction(
-	&Player::loadCharacter,
-	"LoadCharacter",
-	"inGame",
-	true,
-	Reflection::FunctionDescriptor::AnyCaller); // 0096fe28
-static Reflection::BoundFuncDesc<Player, void(void), 0> removeCharacterFunction(
-	&Player::removeCharacter,
-	"RemoveCharacter",
-	Reflection::FunctionDescriptor::AnyCaller); // 0096fd28
-static Reflection::BoundFuncDesc<Player, void(bool), 1> func_SetUnder13(
-	&Player::setUnder13,
-	"SetUnder13",
-	"value",
-	Reflection::FunctionDescriptor::AnyCaller); // 0096fd88
-static Reflection::BoundFuncDesc<Player, void(bool), 1> func_SetSuperSafeChat(
-	&Player::setSuperSafeChat,
-	"SetSuperSafeChat",
-	"value",
-	Reflection::FunctionDescriptor::AnyCaller); // 0096fc08
-static Reflection::RefPropDescriptor<Player, ModelInstance> prop_Character(
-	"Character",
-	"Data",
-	&Player::getCharacter,
-	&Player::setCharacter,
-	Reflection::PropertyDescriptor::STANDARD); // 0096fe70
-static Reflection::PropDescriptor<Player, std::string> prop_characterAppearance(
-	"CharacterAppearance",
-	"Data",
-	&Player::getCharacterAppearance,
-	&Player::setCharacterAppearance,
-	Reflection::PropertyDescriptor::STANDARD); // 0096fe90
-static Reflection::PropDescriptor<Player, int> prop_userId(
-	"userId",
-	"Data",
-	&Player::getUserID,
-	&Player::setUserID,
-	Reflection::PropertyDescriptor::STANDARD); // 0096fc84
-Reflection::BoundProp<bool, 1> Player::prop_Under13("Under13", "Data", &Player::under13, Reflection::PropertyDescriptor::STREAMING); // 0096fee4
-Reflection::BoundProp<bool, 1> Player::prop_SuperSafeChat(
-	"SuperSafeChat",
-	"Data",
-	&Player::superSafeChat,
-	Reflection::PropertyDescriptor::STREAMING); // 0096fcd4
-Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerRequestLow(
-	"ServerRequestLow",
-	"DPHYS",
-	&Player::serverRequestLow,
-	Reflection::PropertyDescriptor::STREAMING); // 0096fe08
-Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerRequestHigh(
-	"ServerRequestHigh",
-	"DPHYS",
-	&Player::serverRequestHigh,
-	Reflection::PropertyDescriptor::STREAMING); // 0096fdec
-Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerDemandLow(
-	"ServerDemandLow",
-	"DPHYS",
-	&Player::serverDemandLow,
-	Reflection::PropertyDescriptor::STREAMING); // 0096fd0c
-Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerDemandHigh(
-	"ServerDemandHigh",
-	"DPHYS",
-	&Player::serverDemandHigh,
-	Reflection::PropertyDescriptor::STREAMING); // 0096feac
-Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ClientSimulateLow(
-	"ClientSimulateLow",
-	"DPHYS",
-	&Player::clientSimulateLow,
-	Reflection::PropertyDescriptor::STREAMING); // 0096fdd0
-Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ClientSimulateHigh(
-	"ClientSimulateHigh",
-	"DPHYS",
-	&Player::clientSimulateHigh,
-	Reflection::PropertyDescriptor::STREAMING); // 0096fcf0
-static Reflection::PropDescriptor<Player, BrickColor> prop_teamColor(
-	"TeamColor",
-	"Team",
-	&Player::getTeamColor,
-	&Player::setTeamColor,
-	Reflection::PropertyDescriptor::STANDARD); // 0096fd68
-static Reflection::PropDescriptor<Player, bool> prop_neutral(
-	"Neutral",
-	"Team",
-	&Player::getNeutral,
-	&Player::setNeutral,
-	Reflection::PropertyDescriptor::STANDARD); // 0096fec8
-Reflection::SignalDesc<Player, void(std::string, boost::shared_ptr<Instance>)> Player::event_Chatted("Chatted", "message", "recipient"); // 0096fca0 (class static: Players::addChatMessage 0049d630 fires it)
+static Reflection::BoundFuncDesc<Player, void(bool), 1> loadCharacterFunction(&Player::loadCharacter, "LoadCharacter",
+    "inGame", true,
+    Reflection::FunctionDescriptor::AnyCaller); // 0096fe28
+static Reflection::BoundFuncDesc<Player, void(void), 0> removeCharacterFunction(&Player::removeCharacter,
+    "RemoveCharacter",
+    Reflection::FunctionDescriptor::AnyCaller); // 0096fd28
+static Reflection::BoundFuncDesc<Player, void(bool), 1> func_SetUnder13(&Player::setUnder13, "SetUnder13", "value",
+    Reflection::FunctionDescriptor::AnyCaller); // 0096fd88
+static Reflection::BoundFuncDesc<Player, void(bool), 1> func_SetSuperSafeChat(&Player::setSuperSafeChat,
+    "SetSuperSafeChat", "value",
+    Reflection::FunctionDescriptor::AnyCaller); // 0096fc08
+static Reflection::RefPropDescriptor<Player, ModelInstance> prop_Character("Character", "Data", &Player::getCharacter,
+    &Player::setCharacter,
+    Reflection::PropertyDescriptor::STANDARD); // 0096fe70
+static Reflection::PropDescriptor<Player, std::string> prop_characterAppearance("CharacterAppearance", "Data",
+    &Player::getCharacterAppearance, &Player::setCharacterAppearance,
+    Reflection::PropertyDescriptor::STANDARD); // 0096fe90
+static Reflection::PropDescriptor<Player, int> prop_userId("userId", "Data", &Player::getUserID, &Player::setUserID,
+    Reflection::PropertyDescriptor::STANDARD); // 0096fc84
+Reflection::BoundProp<bool, 1> Player::prop_Under13(
+    "Under13", "Data", &Player::under13, Reflection::PropertyDescriptor::STREAMING); // 0096fee4
+Reflection::BoundProp<bool, 1> Player::prop_SuperSafeChat("SuperSafeChat", "Data", &Player::superSafeChat,
+    Reflection::PropertyDescriptor::STREAMING); // 0096fcd4
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerRequestLow("ServerRequestLow", "DPHYS",
+    &Player::serverRequestLow,
+    Reflection::PropertyDescriptor::STREAMING); // 0096fe08
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerRequestHigh("ServerRequestHigh", "DPHYS",
+    &Player::serverRequestHigh,
+    Reflection::PropertyDescriptor::STREAMING); // 0096fdec
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerDemandLow("ServerDemandLow", "DPHYS",
+    &Player::serverDemandLow,
+    Reflection::PropertyDescriptor::STREAMING); // 0096fd0c
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerDemandHigh("ServerDemandHigh", "DPHYS",
+    &Player::serverDemandHigh,
+    Reflection::PropertyDescriptor::STREAMING); // 0096feac
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ClientSimulateLow("ClientSimulateLow", "DPHYS",
+    &Player::clientSimulateLow,
+    Reflection::PropertyDescriptor::STREAMING); // 0096fdd0
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ClientSimulateHigh("ClientSimulateHigh", "DPHYS",
+    &Player::clientSimulateHigh,
+    Reflection::PropertyDescriptor::STREAMING); // 0096fcf0
+static Reflection::PropDescriptor<Player, BrickColor> prop_teamColor("TeamColor", "Team", &Player::getTeamColor,
+    &Player::setTeamColor,
+    Reflection::PropertyDescriptor::STANDARD); // 0096fd68
+static Reflection::PropDescriptor<Player, bool> prop_neutral("Neutral", "Team", &Player::getNeutral,
+    &Player::setNeutral,
+    Reflection::PropertyDescriptor::STANDARD); // 0096fec8
+Reflection::SignalDesc<Player, void(std::string, boost::shared_ptr<Instance>)> Player::event_Chatted(
+    "Chatted", "message", "recipient"); // 0096fca0 (class static: Players::addChatMessage 0049d630 fires it)
 static Reflection::SignalDesc<Player, void(float)> event_Idled("Idled", "time"); // 0096fc50
 
 namespace RBX
@@ -162,30 +130,50 @@ namespace RBX
 		{
 			G3D::Vector2 low;
 			G3D::Vector2 high;
+
 			PlayerIdleBox(const G3D::Vector2& l, const G3D::Vector2& h) : low(l), high(h) {}
 		};
 
 		Player::Player()
-			: teamColor(BrickColor::lego_1),
-			neutral(true),
-			under13(false),
-			superSafeChat(false),
-			userId(0),
-			lastActivityTime(0.0)
+		    : teamColor(BrickColor::lego_1),
+		      neutral(true),
+		      under13(false),
+		      superSafeChat(false),
+		      userId(0),
+		      lastActivityTime(0.0)
 		{
 			Security::Context::current().requirePermission(kAdministrator2008, "create a Player");
 			setName(sPlayer);
 
 			const G3D::Vector2& center = G3D::Vector2::zero();
-			PlayerIdleBox box(G3D::Vector2(center.x - 0.5f, center.y - 0.5f), G3D::Vector2(center.x + 0.5f, center.y + 0.5f));
+			PlayerIdleBox box(
+			    G3D::Vector2(center.x - 0.5f, center.y - 0.5f), G3D::Vector2(center.x + 0.5f, center.y + 0.5f));
 			G3D::Vector2& low = box.low;
 			G3D::Vector2& high = box.high;
-			{ G3D::Vector2int16 packed(low); serverRequestLow = packed; }
-			{ G3D::Vector2int16 packed(high); serverRequestHigh = packed; }
-			{ G3D::Vector2int16 packed(low); serverDemandLow = packed; }
-			{ G3D::Vector2int16 packed(high); serverDemandHigh = packed; }
-			{ G3D::Vector2int16 packed(low); clientSimulateLow = packed; }
-			{ G3D::Vector2int16 packed(high); clientSimulateHigh = packed; }
+			{
+				G3D::Vector2int16 packed(low);
+				serverRequestLow = packed;
+			}
+			{
+				G3D::Vector2int16 packed(high);
+				serverRequestHigh = packed;
+			}
+			{
+				G3D::Vector2int16 packed(low);
+				serverDemandLow = packed;
+			}
+			{
+				G3D::Vector2int16 packed(high);
+				serverDemandHigh = packed;
+			}
+			{
+				G3D::Vector2int16 packed(low);
+				clientSimulateLow = packed;
+			}
+			{
+				G3D::Vector2int16 packed(high);
+				clientSimulateHigh = packed;
+			}
 		}
 
 		Player::~Player()
@@ -334,10 +322,11 @@ namespace RBX
 			}
 		}
 	}
-}
 
-namespace RBX { namespace Reflection {
-		template<class T> T Value::get() const
+	namespace Reflection
+	{
+		template<class T>
+		T Value::get() const
 		{
 			if (isType<T>())
 				return boost::any_cast<const T&>(value);
@@ -345,14 +334,11 @@ namespace RBX { namespace Reflection {
 			return copy.convert<T>();
 		}
 
-	} }
+	}
+}
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template void RBX::Notifier<RBX::Network::Player,
-    RBX::Network::CharacterAdded>::raise(RBX::Network::CharacterAdded,RBX::Listener<RBX::Network::Player,
-    RBX::Network::CharacterAdded> *)const;
+template void RBX::Notifier<RBX::Network::Player, RBX::Network::CharacterAdded>::raise(
+    RBX::Network::CharacterAdded, RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*) const;
 
-template void RBX::Notifier<RBX::Network::Player,
-    RBX::Network::CharacterRemoving>::raise(RBX::Network::CharacterRemoving,
-    RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *)const;
+template void RBX::Notifier<RBX::Network::Player, RBX::Network::CharacterRemoving>::raise(
+    RBX::Network::CharacterRemoving, RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*) const;

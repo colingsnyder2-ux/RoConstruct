@@ -9,4 +9,4 @@
 #include <boost/thread/tss.hpp>
 #include "reflection/signal.h"
 #include "v8tree/Instance.h"
-typedef RBX::Reflection::SignalDescImpl<1,void (boost::shared_ptr<RBX::Instance>)>::GenericSlotAdapter F;
+typedef RBX::Reflection::SignalDescImpl<1, void(boost::shared_ptr<RBX::Instance>)>::GenericSlotAdapter F;

@@ -8,14 +8,14 @@ namespace RBX
 	class Primitive
 	{
 	public:
-		const Extents& getFastFuzzyExtents() const;                                    // 005e7a50
-		__declspec(noinline) const G3D::CoordinateFrame& getCoordinateFrame() const;   // 005e82c0
+		const Extents& getFastFuzzyExtents() const;                                  // 005e7a50
+		__declspec(noinline) const G3D::CoordinateFrame& getCoordinateFrame() const; // 005e82c0
 	};
 
 	class JointBuilder
 	{
 	public:
-		static Joint* canJoin(Primitive* p0, Primitive* p1);                          // 0064d410
+		static Joint* canJoin(Primitive* p0, Primitive* p1); // 0064d410
 	};
 
 	Joint* JointBuilder::canJoin(Primitive* p0, Primitive* p1)

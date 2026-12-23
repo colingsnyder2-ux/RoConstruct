@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "v8kernel/Body2008.h"
 #include "v8kernel/Constants.h"
@@ -19,15 +16,15 @@ namespace RBX
 		{
 			for (int iCol = 0; iCol < 3; iCol++)
 			{
-				answer[iRow*3+iCol] =
-					matrix0[iRow*3+0] * matrix1[iCol*3+0] +
-					matrix0[iRow*3+1] * matrix1[iCol*3+1] +
-					matrix0[iRow*3+2] * matrix1[iCol*3+2];
+				answer[iRow * 3 + iCol] = matrix0[iRow * 3 + 0] * matrix1[iCol * 3 + 0] +
+				                          matrix0[iRow * 3 + 1] * matrix1[iCol * 3 + 1] +
+				                          matrix0[iRow * 3 + 2] * matrix1[iCol * 3 + 2];
 			}
 		}
 	}
 
-	G3D::Vector3 computeRotVel(const G3D::Matrix3& rot, const G3D::Vector3& momentRecip, const G3D::Vector3& angMomentum)
+	G3D::Vector3 computeRotVel(
+	    const G3D::Matrix3& rot, const G3D::Vector3& momentRecip, const G3D::Vector3& angMomentum)
 	{
 		G3D::Matrix3 temp;
 		G3D::Matrix3 iWorldInv;
@@ -52,14 +49,14 @@ namespace RBX
 	}
 
 	SimBody::SimBody(Body* _body)
-		: body(_body),
-		dt(0.0f),
-		dirty(true),
-		constantForceY(0.0f),
-		force(G3D::Vector3::zero()),
-		torque(G3D::Vector3::zero()),
-		impulse(G3D::Vector3::zero()),
-		rotImpulse(G3D::Vector3::zero())
+	    : body(_body),
+	      dt(0.0f),
+	      dirty(true),
+	      constantForceY(0.0f),
+	      force(G3D::Vector3::zero()),
+	      torque(G3D::Vector3::zero()),
+	      impulse(G3D::Vector3::zero()),
+	      rotImpulse(G3D::Vector3::zero())
 	{
 	}
 

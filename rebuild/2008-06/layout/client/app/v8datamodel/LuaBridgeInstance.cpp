@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "LuaBridge2008/LuaSignalBridge2008.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
@@ -21,7 +18,7 @@ using namespace RBX::Soundscape;
 
 template<>
 inline bool RBX::Reflection::TypedPropertyDescriptor<int>::equalValues(
-	const RBX::Reflection::DescribedBase* a, const RBX::Reflection::DescribedBase* b) const
+    const RBX::Reflection::DescribedBase* a, const RBX::Reflection::DescribedBase* b) const
 {
 	return getValue(a) == getValue(b);
 }
@@ -46,13 +43,10 @@ void LuaArguments2008::get(int index, Reflection::Value& value) const
 	get(L, index + offset, value, true);
 }
 
-const luaL_Reg ObjectBridge::classLibrary[] =
-{
-	{"new", ObjectBridge::newInstance},
-	{NULL, NULL}
-};
+const luaL_Reg ObjectBridge::classLibrary[] = {{"new", ObjectBridge::newInstance}, {NULL, NULL}};
 
-bool Reflection::EnumPropertyDescriptor::setEnumItem(Reflection::DescribedBase* instance, const Reflection::EnumDescriptor::Item& item) const
+bool Reflection::EnumPropertyDescriptor::setEnumItem(
+    Reflection::DescribedBase* instance, const Reflection::EnumDescriptor::Item& item) const
 {
 	if (&item.owner != &enumDescriptor)
 		return false;
@@ -157,10 +151,11 @@ static void pushLuaValue(ConstProperty p, lua_State* L)
 		return;
 	}
 
-	if (p.getDescriptor().type == Type::singleton<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >())
+	if (p.getDescriptor().type ==
+	    Type::singleton<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >())
 	{
 		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > objects =
-			p.getValue<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >();
+		    p.getValue<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >();
 		if (objects)
 		{
 			std::vector<boost::shared_ptr<Instance> >::const_iterator iter = objects->begin();
@@ -187,7 +182,8 @@ static void pushLuaValue(ConstProperty p, lua_State* L)
 	if (enumDesc)
 	{
 		int val = enumDesc->getEnumValue(p.getInstance());
-		for (std::vector<const EnumDescriptor::Item*>::const_iterator it = enumDesc->enumDescriptor.begin(); it != enumDesc->enumDescriptor.end(); ++it)
+		for (std::vector<const EnumDescriptor::Item*>::const_iterator it = enumDesc->enumDescriptor.begin();
+		    it != enumDesc->enumDescriptor.end(); ++it)
 		{
 			if ((*it)->value == val)
 			{
@@ -212,10 +208,8 @@ static void pushLuaValue(ConstProperty p, lua_State* L)
 		return;
 	}
 
-	throw std::runtime_error(G3D::format(
-		"Unable to get property %s, type %s",
-		descriptor.name.c_str(),
-		descriptor.type.name.c_str()));
+	throw std::runtime_error(
+	    G3D::format("Unable to get property %s, type %s", descriptor.name.c_str(), descriptor.type.name.c_str()));
 }
 
 template<>
@@ -385,20 +379,20 @@ static void assignLuaValue(Property p, lua_State* L, int index)
 		if (Bridge<EnumDescriptorItemPtr, false>::getValue(L, index, item))
 		{
 			if (!enumDesc->setEnumItem(p.getInstance(), *item))
-				throw std::runtime_error(G3D::format("Invalid type %s for enum %s", item->owner.name.c_str(),
-				enumDesc->name.c_str()));
+				throw std::runtime_error(
+				    G3D::format("Invalid type %s for enum %s", item->owner.name.c_str(), enumDesc->name.c_str()));
 		}
 		else if (lua_isnumber(L, index))
 		{
 			if (!enumDesc->setEnumValue(p.getInstance(), lua_tointeger(L, index)))
-				throw std::runtime_error(G3D::format("Invalid value %d for enum %s", lua_tointeger(L, index),
-				enumDesc->name.c_str()));
+				throw std::runtime_error(
+				    G3D::format("Invalid value %d for enum %s", lua_tointeger(L, index), enumDesc->name.c_str()));
 		}
 		else if (lua_isstring(L, index))
 		{
 			if (!enumDesc->setStringValue(p.getInstance(), lua_tostring(L, index)))
-				throw std::runtime_error(G3D::format("Invalid value \"%s\" for enum %s", lua_tostring(L, index),
-				enumDesc->name.c_str()));
+				throw std::runtime_error(
+				    G3D::format("Invalid value \"%s\" for enum %s", lua_tostring(L, index), enumDesc->name.c_str()));
 		}
 		else
 		{
@@ -415,13 +409,13 @@ static void assignLuaValue(Property p, lua_State* L, int index)
 	}
 
 	const PropertyDescriptor& descriptor = p.getDescriptor();
-	throw std::runtime_error(G3D::format("Unable to set property %s, type %s", descriptor.name.c_str(),
-		descriptor.type.name.c_str()));
+	throw std::runtime_error(
+	    G3D::format("Unable to set property %s, type %s", descriptor.name.c_str(), descriptor.type.name.c_str()));
 }
 
 // TODO: 91.56%
 // a lot of stack space gets wasted for some reason
-template <>
+template<>
 void ObjectBridge::on_newindex(boost::shared_ptr<DescribedBase>& object, const char* name, lua_State* L)
 {
 	// (0033F8)  S_BPREL32: [FFFFFF68], Type:             0x3058, iter
@@ -439,18 +433,16 @@ void ObjectBridge::on_newindex(boost::shared_ptr<DescribedBase>& object, const c
 			Instance* instance = dynamic_cast<Instance*>(objectPtr);
 
 			if (!instance)
-				throw std::runtime_error(G3D::format("%s is not a valid member of %s", name, object->classDescriptor().name.c_str()));
+				throw std::runtime_error(
+				    G3D::format("%s is not a valid member of %s", name, object->classDescriptor().name.c_str()));
 
 			boost::shared_ptr<Instance> parent = ObjectBridge::getInstance(L, 3);
 
 			if (instance->getParent() != parent.get())
 			{
 				if (!instance->canSetParent(parent.get()))
-					StandardOut::singleton()->print(
-					MESSAGE_WARNING,
-					"%s should not be a child of %s",
-					instance->getName().c_str(),
-					parent->getName().c_str());
+					StandardOut::singleton()->print(MESSAGE_WARNING, "%s should not be a child of %s",
+					    instance->getName().c_str(), parent->getName().c_str());
 
 				instance->setParent2(parent);
 			}
@@ -463,17 +455,22 @@ void ObjectBridge::on_newindex(boost::shared_ptr<DescribedBase>& object, const c
 		return;
 	}
 
-	throw std::runtime_error(G3D::format("%s is not a valid member of %s", name, object->classDescriptor().name.c_str()));
+	throw std::runtime_error(
+	    G3D::format("%s is not a valid member of %s", name, object->classDescriptor().name.c_str()));
 }
 
-namespace RBX { namespace Lua {
-		template bool Bridge<EnumDescriptorItemPtr, false>::getValue<EnumDescriptorItemPtr>(lua_State*, size_t,
-			EnumDescriptorItemPtr&);
+namespace RBX
+{
+	namespace Lua
+	{
+		template bool Bridge<EnumDescriptorItemPtr, false>::getValue<EnumDescriptorItemPtr>(
+		    lua_State*, size_t, EnumDescriptorItemPtr&);
 		template bool SharedPtrBridge<Reflection::DescribedBase>::getPtr<boost::shared_ptr<Reflection::DescribedBase> >(
-			lua_State*, size_t, boost::shared_ptr<Reflection::DescribedBase>&);
-}}
+		    lua_State*, size_t, boost::shared_ptr<Reflection::DescribedBase>&);
+	}
 
-namespace RBX { namespace Reflection {
+	namespace Reflection
+	{
 		template<typename T>
 		T ConstProperty::getValue() const
 		{
@@ -492,7 +489,5 @@ namespace RBX { namespace Reflection {
 			typed->setValue(getInstance(), value);
 		}
 
-		// Explicit instantiations: they give this file the same symbols as the original object,
-		// where other files used them. Likely removable once the whole client links and those users exist.
-
-}}
+	}
+}

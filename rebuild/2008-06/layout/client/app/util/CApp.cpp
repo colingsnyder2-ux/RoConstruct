@@ -43,7 +43,8 @@ CString applicationBaseUrl();
 // INFERRED: constructor at 0x004097a0 (the disassembly names it with an unrelated mangled name).
 extern "C" int __fastcall fn_004097a0(void* self, int unusedEdx, const char* host);
 // INFERRED: 0x004097c0 takes 3 stack args (std::string* result, url, ticket); the declared
-extern "C" int __fastcall fn_004097c0(void* self, int unusedEdx, void* resultString, const char* url, const char* ticket);
+extern "C" int __fastcall fn_004097c0(
+    void* self, int unusedEdx, void* resultString, const char* url, const char* ticket);
 // INFERRED: destructor of the object built by fn_004097a0; no stack arg is pushed in the disassembly.
 extern "C" int __fastcall fn_0068b7e0(void* self, int unusedEdx);
 
@@ -51,13 +52,11 @@ STDMETHODIMP CApp::RobloxAuthenticate(BSTR url, BSTR ticket)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());
 
-	RBX::StandardOut::singleton()->print(
-		RBX::MESSAGE_INFO,
-		"CApp::RobloxAuthenticate %s %s",
-		static_cast<LPCSTR>(CString(url)),
-		static_cast<LPCSTR>(CString(ticket)));
+	RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "CApp::RobloxAuthenticate %s %s",
+	    static_cast<LPCSTR>(CString(url)), static_cast<LPCSTR>(CString(ticket)));
 
-	try {
+	try
+	{
 		CUrl crackedUrl;
 		crackedUrl.CrackUrl(applicationBaseUrl(), 0);
 
@@ -70,14 +69,15 @@ STDMETHODIMP CApp::RobloxAuthenticate(BSTR url, BSTR ticket)
 			char raw[sizeof(std::string)];
 			double align;
 		} result;
-		fn_004097c0(authenticator, 0, result.raw,
-			static_cast<LPCSTR>(CString(url)),
-			static_cast<LPCSTR>(CString(ticket)));
+
+		fn_004097c0(
+		    authenticator, 0, result.raw, static_cast<LPCSTR>(CString(url)), static_cast<LPCSTR>(CString(ticket)));
 		reinterpret_cast<std::string*>(result.raw)->~basic_string();
 
 		fn_0068b7e0(authenticator, 0);
 	}
-	catch (std::exception& e) {
+	catch (std::exception& e)
+	{
 		return reportWorkspaceSiteError(CLSID_App, e);
 	}
 

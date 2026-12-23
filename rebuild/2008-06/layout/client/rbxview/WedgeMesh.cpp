@@ -7,7 +7,8 @@ namespace RBX
 	namespace ViewNew
 	{
 		template<>
-		void LevelBuilder::buildFace<NORM_Z, WedgeBuilder>(WedgeBuilder function, G3D::Rect2D rect, const float depth, G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis, G3D::Vector2int16 divisions)
+		void LevelBuilder::buildFace<NORM_Z, WedgeBuilder>(WedgeBuilder function, G3D::Rect2D rect, const float depth,
+		    G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis, G3D::Vector2int16 divisions)
 		{
 			const G3D::Vector3 size = G3D::abs(faceToObject<NORM_Z>(halfSize));
 			float pointX = 0.0f, uvX = 0.0f, pointY = 0.0f, uvY = 0.0f;
@@ -37,7 +38,8 @@ namespace RBX
 					const G3D::Vector2 tex = texCoord * 0.5f;
 					const G3D::Vector3 objectNormal = uvwToObject<NORM_Z>(normal);
 					const G3D::Vector3 objectPosition = uvwToObject<NORM_Z>(position);
-					vertices[(divisions.y + 1) * i + j] = RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
+					vertices[(divisions.y + 1) * i + j] =
+					    RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
 					pointY += stepY;
 					uvY += textureStepY;
 				}
@@ -61,7 +63,9 @@ namespace RBX
 		}
 
 		template<>
-		void LevelBuilder::buildFace<NORM_Y_NEG, WedgeBuilder>(WedgeBuilder function, G3D::Rect2D rect, const float depth, G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis, G3D::Vector2int16 divisions)
+		void LevelBuilder::buildFace<NORM_Y_NEG, WedgeBuilder>(WedgeBuilder function, G3D::Rect2D rect,
+		    const float depth, G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis,
+		    G3D::Vector2int16 divisions)
 		{
 			const G3D::Vector3 size = G3D::abs(faceToObject<NORM_Y_NEG>(halfSize));
 			float pointX = 0.0f, uvX = 0.0f, pointY = 0.0f, uvY = 0.0f;
@@ -91,7 +95,8 @@ namespace RBX
 					const G3D::Vector2 tex = texCoord * 0.5f;
 					const G3D::Vector3 objectNormal = uvwToObject<NORM_Y_NEG>(normal);
 					const G3D::Vector3 objectPosition = uvwToObject<NORM_Y_NEG>(position);
-					vertices[(divisions.y + 1) * i + j] = RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
+					vertices[(divisions.y + 1) * i + j] =
+					    RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
 					pointY += stepY;
 					uvY += textureStepY;
 				}
@@ -117,12 +122,12 @@ namespace RBX
 		class DeformFront
 		{
 			const float inset;
+
 		public:
-			DeformFront(float inset)
-				: inset(inset)
-			{
-			}
-			void operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2&, const G3D::Vector3& size, const G3D::Vector2int16&)
+			DeformFront(float inset) : inset(inset) {}
+
+			void operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2&, const G3D::Vector3& size,
+			    const G3D::Vector2int16&)
 			{
 				if (vertex.x > 0)
 					vertex.x -= inset;
@@ -141,13 +146,12 @@ namespace RBX
 		{
 			const float inset;
 			const float flip;
+
 		public:
-			DeformSide3(float inset, bool flip)
-				: inset(inset),
-				  flip(flip ? -1.0f : 1.0f)
-			{
-			}
-			void operator()(G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2&, const G3D::Vector3&, const G3D::Vector2int16&)
+			DeformSide3(float inset, bool flip) : inset(inset), flip(flip ? -1.0f : 1.0f) {}
+
+			void operator()(
+			    G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2&, const G3D::Vector3&, const G3D::Vector2int16&)
 			{
 				if (vertex.y > 0)
 				{
@@ -168,12 +172,12 @@ namespace RBX
 		class DeformTop3
 		{
 			const float inset;
+
 		public:
-			DeformTop3(float inset)
-				: inset(inset)
-			{
-			}
-			void operator()(G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2&, const G3D::Vector3&, const G3D::Vector2int16&)
+			DeformTop3(float inset) : inset(inset) {}
+
+			void operator()(
+			    G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2&, const G3D::Vector3&, const G3D::Vector2int16&)
 			{
 				if (vertex.x > 0)
 					vertex.x -= 2 * inset;
@@ -225,7 +229,8 @@ namespace RBX
 
 		WedgeMesh::WedgeMesh(const G3D::Vector3& size, NormalId decalFace)
 		{
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level = new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
+			    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
 			levels.push_back(level);
 
 			WedgeBuilder builder(level, size, RenderSurfaceTypes(), bevel);
@@ -234,7 +239,8 @@ namespace RBX
 
 		WedgeMesh::WedgeMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
 		{
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level = new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
+			    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
 			levels.push_back(level);
 
 			WedgeBuilder builder(level, size, RenderSurfaceTypes(), bevel);

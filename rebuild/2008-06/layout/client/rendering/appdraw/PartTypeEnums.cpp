@@ -4,15 +4,15 @@
 
 namespace RBX
 {
-namespace Reflection
-{
-template <>
-EnumDesc<Part::PartType>::EnumDesc() : EnumDescriptor("PartType", typeid(Part::PartType))
-{
-	addPair(Part::BALL_PART, "Ball");
-	addPair(Part::BLOCK_PART, "Block");
-	addPair(Part::CYLINDER_PART, "Cylinder");
-}
+	namespace Reflection
+	{
+		template<>
+		EnumDesc<Part::PartType>::EnumDesc() : EnumDescriptor("PartType", typeid(Part::PartType))
+		{
+			addPair(Part::BALL_PART, "Ball");
+			addPair(Part::BLOCK_PART, "Block");
+			addPair(Part::CYLINDER_PART, "Cylinder");
+		}
 
-} // namespace Reflection
+	} // namespace Reflection
 } // namespace RBX

@@ -6,7 +6,9 @@
 #include "v8datamodel/Surfaces.h"
 #include "reflection/reflection.h"
 #include "util/SurfaceTypeType.h"
-namespace RBX {
+
+namespace RBX
+{
 	namespace Reflection
 	{
 		// The same specialization as util/ControllerInputTypeType.h, which cannot be included here: its util/Controller.h
@@ -36,12 +38,18 @@ namespace RBX {
 	{
 		switch (face)
 		{
-		case NORM_Y_NEG: return Bottom;
-		case NORM_Z: return Back;
-		case NORM_Z_NEG: return Front;
-		case NORM_X: return Right;
-		case NORM_X_NEG: return Left;
-		default: return Top;
+		case NORM_Y_NEG:
+			return Bottom;
+		case NORM_Z:
+			return Back;
+		case NORM_Z_NEG:
+			return Front;
+		case NORM_X:
+			return Right;
+		case NORM_X_NEG:
+			return Left;
+		default:
+			return Top;
 		}
 	}
 
@@ -53,25 +61,18 @@ namespace RBX {
 		SetFunction set;
 
 	public:
-		SurfaceGetSet(GetFunction g, SetFunction s)
-			: get(g),
-			  set(s)
-		{
-		}
+		SurfaceGetSet(GetFunction g, SetFunction s) : get(g), set(s) {}
 
-		virtual bool isReadOnly() const
-		{
-			return false;
-		}
-		virtual bool isWriteOnly() const
-		{
-			return false;
-		}
+		virtual bool isReadOnly() const { return false; }
+
+		virtual bool isWriteOnly() const { return false; }
+
 		virtual Type getValue(const Reflection::DescribedBase* instance) const
 		{
 			PartInstance* o = (PartInstance*)instance;
 			return (o->getSurfaces()[id].*get)();
 		}
+
 		virtual void setValue(Reflection::DescribedBase* instance, const Type& value) const
 		{
 			PartInstance* o = (PartInstance*)instance;
@@ -87,49 +88,49 @@ namespace RBX {
 	{
 	public:
 		SurfaceDescriptor(const char* name)
-			: PropertyDescriptor(PartInstance::classDescriptor(), Reflection::Type::singleton<Surface>(), name, "Data", LEGACY)
+		    : PropertyDescriptor(
+		          PartInstance::classDescriptor(), Reflection::Type::singleton<Surface>(), name, "Data", LEGACY)
 		{
 		}
 
-		virtual bool isReadOnly() const
-		{
-			return false;
-		}
-		virtual bool isWriteOnly() const
-		{
-			return true;
-		}
+		virtual bool isReadOnly() const { return false; }
+
+		virtual bool isWriteOnly() const { return true; }
+
 		virtual bool equalValues(const Reflection::DescribedBase* a, const Reflection::DescribedBase* b) const
 		{
 			return false;
 		}
+
 		virtual void getVariant(const Reflection::DescribedBase* instance, Reflection::Value& value) const
 		{
 			throw std::runtime_error("SurfaceDescriptor::set not implemented");
 		}
+
 		virtual void setVariant(Reflection::DescribedBase* instance, const Reflection::Value& value) const
 		{
 			throw std::runtime_error("SurfaceDescriptor::get not implemented");
 		}
-		virtual bool hasStringValue() const
-		{
-			return false;
-		}
+
+		virtual bool hasStringValue() const { return false; }
+
 		virtual std::string getStringValue(const Reflection::DescribedBase* instance) const
 		{
 			return PropertyDescriptor::getStringValue(instance);
 		}
+
 		virtual bool setStringValue(Reflection::DescribedBase* instance, const std::string& text) const
 		{
 			return PropertyDescriptor::setStringValue(instance, text);
 		}
-		virtual void readValue(Reflection::DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+
+		virtual void readValue(
+		    Reflection::DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
 			static_cast<PartInstance*>(instance)->getSurfaces()[id].readValue(element, binder);
 		}
-		virtual void writeValue(const Reflection::DescribedBase* instance, XmlElement* element) const
-		{
-		}
+
+		virtual void writeValue(const Reflection::DescribedBase* instance, XmlElement* element) const {}
 	};
 
 	template<NormalId id, typename Type>
@@ -137,9 +138,13 @@ namespace RBX {
 	{
 	public:
 		template<typename GetFunction, typename SetFunction>
-		SurfacePropDescriptor(const char* name, const char* category, GetFunction get, SetFunction set, Functionality flags)
-			: Reflection::TypedPropertyDescriptor<Type>::TypedPropertyDescriptor(PartInstance::classDescriptor(), name, category,
-			  std::auto_ptr<Reflection::TypedPropertyDescriptor<Type>::GetSet>(new SurfaceGetSet<id, Type, GetFunction, SetFunction>(get, set)), flags)
+		SurfacePropDescriptor(
+		    const char* name, const char* category, GetFunction get, SetFunction set, Functionality flags)
+		    : Reflection::TypedPropertyDescriptor<Type>::TypedPropertyDescriptor(PartInstance::classDescriptor(), name,
+		          category,
+		          std::auto_ptr<Reflection::TypedPropertyDescriptor<Type>::GetSet>(
+		              new SurfaceGetSet<id, Type, GetFunction, SetFunction>(get, set)),
+		          flags)
 		{
 		}
 	};
@@ -152,46 +157,42 @@ namespace RBX {
 
 	public:
 		template<typename GetFunction, typename SetFunction>
-		SurfaceEnumPropDescriptor(const char* name, const char* category, GetFunction get, SetFunction set, Functionality flags)
-			: EnumPropertyDescriptor(PartInstance::classDescriptor(), Reflection::EnumDesc<Enum>::singleton(), name, category, flags),
-			  getset(new SurfaceGetSet<id, Enum, GetFunction, SetFunction>(get, set))
+		SurfaceEnumPropDescriptor(
+		    const char* name, const char* category, GetFunction get, SetFunction set, Functionality flags)
+		    : EnumPropertyDescriptor(
+		          PartInstance::classDescriptor(), Reflection::EnumDesc<Enum>::singleton(), name, category, flags),
+		      getset(new SurfaceGetSet<id, Enum, GetFunction, SetFunction>(get, set))
 		{
 		}
 
 		// 0059d490 / 00565960: forwarded to the getset (+0x1c).
-		virtual bool isReadOnly() const
-		{
-			return getset->isReadOnly();
-		}
-		virtual bool isWriteOnly() const
-		{
-			return getset->isWriteOnly();
-		}
+		virtual bool isReadOnly() const { return getset->isReadOnly(); }
+
+		virtual bool isWriteOnly() const { return getset->isWriteOnly(); }
+
 		virtual void getVariant(const Reflection::DescribedBase* instance, Reflection::Value& value) const
 		{
 			value = getset->getValue(instance);
 		}
+
 		virtual void setVariant(Reflection::DescribedBase*, const Reflection::Value&) const;
-		Enum getValue(const Reflection::DescribedBase* object) const
-		{
-			return getset->getValue(object);
-		}
-		void setValue(Reflection::DescribedBase* object, Enum value) const
-		{
-			getset->setValue(object, value);
-		}
+
+		Enum getValue(const Reflection::DescribedBase* object) const { return getset->getValue(object); }
+
+		void setValue(Reflection::DescribedBase* object, Enum value) const { getset->setValue(object, value); }
+
 		virtual bool equalValues(const Reflection::DescribedBase* a, const Reflection::DescribedBase* b) const
 		{
 			return getValue(a) == getValue(b);
 		}
-		virtual bool hasStringValue() const
-		{
-			return true;
-		}
+
+		virtual bool hasStringValue() const { return true; }
+
 		virtual std::string getStringValue(const Reflection::DescribedBase* instance) const
 		{
 			return Reflection::EnumDesc<Enum>::singleton().convertToString(getValue(instance));
 		}
+
 		virtual bool setStringValue(Reflection::DescribedBase* instance, const std::string& text) const
 		{
 			Enum val;
@@ -202,10 +203,12 @@ namespace RBX {
 			}
 			return false;
 		}
+
 		virtual void writeValue(const Reflection::DescribedBase* instance, XmlElement* element) const
 		{
 			element->setValue(getValue(instance));
 		}
+
 		virtual void readValue(Reflection::DescribedBase* instance, const XmlElement* element, IReferenceBinder&) const
 		{
 			if (!element->isXsiNil())
@@ -225,13 +228,15 @@ namespace RBX {
 				}
 				int value;
 				if (element->getValue(value))
-					getset->setValue(instance, (Enum) value);
+					getset->setValue(instance, (Enum)value);
 			}
 		}
+
 		virtual unsigned getIndexValue(const Reflection::DescribedBase* instance) const
 		{
 			return Reflection::EnumDesc<Enum>::singleton().convertToIndex(getValue(instance));
 		}
+
 		virtual bool setIndexValue(Reflection::DescribedBase* instance, unsigned index) const
 		{
 			Enum val;
@@ -242,11 +247,13 @@ namespace RBX {
 			}
 			return false;
 		}
+
 		// INFERRED: slots 16/17 (original 18-slot vtable; same pair as EnumPropDescriptor): 005edb80/005ee550 getEnumItem, 005ee970/005ee860 setStringValue(Name)
 		virtual const Reflection::EnumDescriptor::Item* getEnumItem(const Reflection::DescribedBase* instance) const
 		{
 			return Reflection::EnumDesc<Enum>::singleton().convertToItem(getValue(instance));
 		}
+
 		virtual bool setStringValue(Reflection::DescribedBase* instance, const Name& name) const
 		{
 			Enum val;
@@ -257,15 +264,14 @@ namespace RBX {
 			}
 			return false;
 		}
-		virtual int getEnumValue(const Reflection::DescribedBase* instance) const
-		{
-			return getValue(instance);
-		}
+
+		virtual int getEnumValue(const Reflection::DescribedBase* instance) const { return getValue(instance); }
+
 		virtual bool setEnumValue(Reflection::DescribedBase* instance, int intValue) const
 		{
 			if (Reflection::EnumDesc<Enum>::singleton().isValue(intValue))
 			{
-				setValue(instance, (Enum) intValue);
+				setValue(instance, (Enum)intValue);
 				return true;
 			}
 			return false;
@@ -277,14 +283,17 @@ namespace RBX {
 	// setVariant below calls them out of line. INFERRED which address is which (unit labels).
 	namespace Reflection
 	{
-		template<> SurfaceType Value::get<SurfaceType>() const
+		template<>
+		SurfaceType Value::get<SurfaceType>() const
 		{
 			if (isType<SurfaceType>())
 				return boost::any_cast<const SurfaceType&>(value);
 			Value copy(*this);
 			return copy.convert<SurfaceType>();
 		}
-		template<> Controller::InputType Value::get<Controller::InputType>() const
+
+		template<>
+		Controller::InputType Value::get<Controller::InputType>() const
 		{
 			if (isType<Controller::InputType>())
 				return boost::any_cast<const Controller::InputType&>(value);
@@ -295,7 +304,8 @@ namespace RBX {
 
 	// 005ef3a0 (SurfaceType) / 005ef3d0 (InputType): Value::get<Enum> 005ef240 / 005ef2f0, then the getset's setValue (slot 3).
 	template<NormalId id, typename Enum>
-	void SurfaceEnumPropDescriptor<id, Enum>::setVariant(Reflection::DescribedBase* instance, const Reflection::Value& value) const
+	void SurfaceEnumPropDescriptor<id, Enum>::setVariant(
+	    Reflection::DescribedBase* instance, const Reflection::Value& value) const
 	{
 		getset->setValue(instance, value.get<Enum>());
 	}
@@ -311,22 +321,52 @@ namespace RBX {
 	// Constructor instantiations (one per face): SurfaceEnumPropDescriptor 005ed6c0 005eda40 005edde0 005edf00 005ee120
 	// 005ee260 005ee4a0 005ee650 005ee7a0 005ee8c0 005eea70 005eeb20, SurfacePropDescriptor 005edd40 005ee080 005ee400
 	// 005ee700 005ee9d0 005eec20.
-	template SurfaceEnumPropDescriptor<NORM_Y, SurfaceType>::SurfaceEnumPropDescriptor(const char*, const char*, SurfaceType (Surface::*)() const, void (Surface::*)(SurfaceType), Reflection::PropertyDescriptor::Functionality);
-	template SurfaceEnumPropDescriptor<NORM_Y, Controller::InputType>::SurfaceEnumPropDescriptor(const char*, const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType), Reflection::PropertyDescriptor::Functionality);
-	template SurfacePropDescriptor<NORM_Y, float>::SurfacePropDescriptor(const char*, const char*, float (Surface::*)() const, void (Surface::*)(float), Reflection::PropertyDescriptor::Functionality);
-	template SurfaceEnumPropDescriptor<NORM_Y_NEG, SurfaceType>::SurfaceEnumPropDescriptor(const char*, const char*, SurfaceType (Surface::*)() const, void (Surface::*)(SurfaceType), Reflection::PropertyDescriptor::Functionality);
-	template SurfaceEnumPropDescriptor<NORM_Y_NEG, Controller::InputType>::SurfaceEnumPropDescriptor(const char*, const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType), Reflection::PropertyDescriptor::Functionality);
-	template SurfacePropDescriptor<NORM_Y_NEG, float>::SurfacePropDescriptor(const char*, const char*, float (Surface::*)() const, void (Surface::*)(float), Reflection::PropertyDescriptor::Functionality);
-	template SurfaceEnumPropDescriptor<NORM_X_NEG, SurfaceType>::SurfaceEnumPropDescriptor(const char*, const char*, SurfaceType (Surface::*)() const, void (Surface::*)(SurfaceType), Reflection::PropertyDescriptor::Functionality);
-	template SurfaceEnumPropDescriptor<NORM_X_NEG, Controller::InputType>::SurfaceEnumPropDescriptor(const char*, const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType), Reflection::PropertyDescriptor::Functionality);
-	template SurfacePropDescriptor<NORM_X_NEG, float>::SurfacePropDescriptor(const char*, const char*, float (Surface::*)() const, void (Surface::*)(float), Reflection::PropertyDescriptor::Functionality);
-	template SurfaceEnumPropDescriptor<NORM_X, SurfaceType>::SurfaceEnumPropDescriptor(const char*, const char*, SurfaceType (Surface::*)() const, void (Surface::*)(SurfaceType), Reflection::PropertyDescriptor::Functionality);
-	template SurfaceEnumPropDescriptor<NORM_X, Controller::InputType>::SurfaceEnumPropDescriptor(const char*, const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType), Reflection::PropertyDescriptor::Functionality);
-	template SurfacePropDescriptor<NORM_X, float>::SurfacePropDescriptor(const char*, const char*, float (Surface::*)() const, void (Surface::*)(float), Reflection::PropertyDescriptor::Functionality);
-	template SurfaceEnumPropDescriptor<NORM_Z_NEG, SurfaceType>::SurfaceEnumPropDescriptor(const char*, const char*, SurfaceType (Surface::*)() const, void (Surface::*)(SurfaceType), Reflection::PropertyDescriptor::Functionality);
-	template SurfaceEnumPropDescriptor<NORM_Z_NEG, Controller::InputType>::SurfaceEnumPropDescriptor(const char*, const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType), Reflection::PropertyDescriptor::Functionality);
-	template SurfacePropDescriptor<NORM_Z_NEG, float>::SurfacePropDescriptor(const char*, const char*, float (Surface::*)() const, void (Surface::*)(float), Reflection::PropertyDescriptor::Functionality);
-	template SurfaceEnumPropDescriptor<NORM_Z, SurfaceType>::SurfaceEnumPropDescriptor(const char*, const char*, SurfaceType (Surface::*)() const, void (Surface::*)(SurfaceType), Reflection::PropertyDescriptor::Functionality);
-	template SurfaceEnumPropDescriptor<NORM_Z, Controller::InputType>::SurfaceEnumPropDescriptor(const char*, const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType), Reflection::PropertyDescriptor::Functionality);
-	template SurfacePropDescriptor<NORM_Z, float>::SurfacePropDescriptor(const char*, const char*, float (Surface::*)() const, void (Surface::*)(float), Reflection::PropertyDescriptor::Functionality);
+	template SurfaceEnumPropDescriptor<NORM_Y, SurfaceType>::SurfaceEnumPropDescriptor(const char*, const char*,
+	    SurfaceType (Surface::*)() const, void (Surface::*)(SurfaceType),
+	    Reflection::PropertyDescriptor::Functionality);
+	template SurfaceEnumPropDescriptor<NORM_Y, Controller::InputType>::SurfaceEnumPropDescriptor(const char*,
+	    const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType),
+	    Reflection::PropertyDescriptor::Functionality);
+	template SurfacePropDescriptor<NORM_Y, float>::SurfacePropDescriptor(const char*, const char*,
+	    float (Surface::*)() const, void (Surface::*)(float), Reflection::PropertyDescriptor::Functionality);
+	template SurfaceEnumPropDescriptor<NORM_Y_NEG, SurfaceType>::SurfaceEnumPropDescriptor(const char*, const char*,
+	    SurfaceType (Surface::*)() const, void (Surface::*)(SurfaceType),
+	    Reflection::PropertyDescriptor::Functionality);
+	template SurfaceEnumPropDescriptor<NORM_Y_NEG, Controller::InputType>::SurfaceEnumPropDescriptor(const char*,
+	    const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType),
+	    Reflection::PropertyDescriptor::Functionality);
+	template SurfacePropDescriptor<NORM_Y_NEG, float>::SurfacePropDescriptor(const char*, const char*,
+	    float (Surface::*)() const, void (Surface::*)(float), Reflection::PropertyDescriptor::Functionality);
+	template SurfaceEnumPropDescriptor<NORM_X_NEG, SurfaceType>::SurfaceEnumPropDescriptor(const char*, const char*,
+	    SurfaceType (Surface::*)() const, void (Surface::*)(SurfaceType),
+	    Reflection::PropertyDescriptor::Functionality);
+	template SurfaceEnumPropDescriptor<NORM_X_NEG, Controller::InputType>::SurfaceEnumPropDescriptor(const char*,
+	    const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType),
+	    Reflection::PropertyDescriptor::Functionality);
+	template SurfacePropDescriptor<NORM_X_NEG, float>::SurfacePropDescriptor(const char*, const char*,
+	    float (Surface::*)() const, void (Surface::*)(float), Reflection::PropertyDescriptor::Functionality);
+	template SurfaceEnumPropDescriptor<NORM_X, SurfaceType>::SurfaceEnumPropDescriptor(const char*, const char*,
+	    SurfaceType (Surface::*)() const, void (Surface::*)(SurfaceType),
+	    Reflection::PropertyDescriptor::Functionality);
+	template SurfaceEnumPropDescriptor<NORM_X, Controller::InputType>::SurfaceEnumPropDescriptor(const char*,
+	    const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType),
+	    Reflection::PropertyDescriptor::Functionality);
+	template SurfacePropDescriptor<NORM_X, float>::SurfacePropDescriptor(const char*, const char*,
+	    float (Surface::*)() const, void (Surface::*)(float), Reflection::PropertyDescriptor::Functionality);
+	template SurfaceEnumPropDescriptor<NORM_Z_NEG, SurfaceType>::SurfaceEnumPropDescriptor(const char*, const char*,
+	    SurfaceType (Surface::*)() const, void (Surface::*)(SurfaceType),
+	    Reflection::PropertyDescriptor::Functionality);
+	template SurfaceEnumPropDescriptor<NORM_Z_NEG, Controller::InputType>::SurfaceEnumPropDescriptor(const char*,
+	    const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType),
+	    Reflection::PropertyDescriptor::Functionality);
+	template SurfacePropDescriptor<NORM_Z_NEG, float>::SurfacePropDescriptor(const char*, const char*,
+	    float (Surface::*)() const, void (Surface::*)(float), Reflection::PropertyDescriptor::Functionality);
+	template SurfaceEnumPropDescriptor<NORM_Z, SurfaceType>::SurfaceEnumPropDescriptor(const char*, const char*,
+	    SurfaceType (Surface::*)() const, void (Surface::*)(SurfaceType),
+	    Reflection::PropertyDescriptor::Functionality);
+	template SurfaceEnumPropDescriptor<NORM_Z, Controller::InputType>::SurfaceEnumPropDescriptor(const char*,
+	    const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType),
+	    Reflection::PropertyDescriptor::Functionality);
+	template SurfacePropDescriptor<NORM_Z, float>::SurfacePropDescriptor(const char*, const char*,
+	    float (Surface::*)() const, void (Surface::*)(float), Reflection::PropertyDescriptor::Functionality);
 }

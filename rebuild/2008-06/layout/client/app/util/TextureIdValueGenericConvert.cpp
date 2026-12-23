@@ -27,7 +27,8 @@ namespace RBX
 					return *boost::any_cast<TextureId>(&value);
 				}
 			}
-			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<ContentId>().tag.name.c_str()));
+			throw std::runtime_error(G3D::format(
+			    "Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<ContentId>().tag.name.c_str()));
 		}
 	}
 }

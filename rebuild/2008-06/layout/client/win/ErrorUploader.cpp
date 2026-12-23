@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "ErrorUploaderState.h"
 #include "util/Http.h"
@@ -11,13 +10,12 @@
 #include <sstream>
 
 ErrorUploader::ErrorUploader()
-	: state(new data()), thread(boost::bind(&ErrorUploader::upload, state), "rbx_erroruploader")
+    : state(new data()),
+      thread(boost::bind(&ErrorUploader::upload, state), "rbx_erroruploader")
 {
 }
 
-inline ErrorUploader::~ErrorUploader()
-{
-}
+inline ErrorUploader::~ErrorUploader() {}
 
 RBX::worker_thread::work_result ErrorUploader::data::uploadNext(boost::shared_ptr<data> state)
 {

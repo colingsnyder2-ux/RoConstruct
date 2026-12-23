@@ -12,7 +12,8 @@ namespace RBX
 	};
 
 	// INFERRED: the DataModel unit's "Close" signal descriptor (dword 00974fc8, vtable 008300a4
-	Reflection::SignalDesc<DataModel, void()> event_Closing("Close"); // INFERRED: defined here (no other DataModel source defines it): dword 00974fc8, dynamic initializer 007f36a0
+	Reflection::SignalDesc<DataModel, void()> event_Closing(
+	    "Close"); // INFERRED: defined here (no other DataModel source defines it): dword 00974fc8, dynamic initializer 007f36a0
 
 	void DataModel::closeDataModel(boost::shared_ptr<DataModel> dataModel, bool joinRunThread)
 	{
@@ -299,6 +300,7 @@ namespace RBX
 		}
 		return true;
 	}
+
 	template<>
 	std::string StringConverter<G3D::Vector3>::convertToString(const G3D::Vector3& value)
 	{
@@ -384,7 +386,8 @@ namespace RBX
 {
 	extern template boost::shared_ptr<DataModel> Creatable<Instance>::create<DataModel>();
 
-	boost::shared_ptr<DataModel> DataModel::createDataModel(bool start) {
+	boost::shared_ptr<DataModel> DataModel::createDataModel(bool start)
+	{
 		boost::shared_ptr<DataModel> result = Creatable<Instance>::create<DataModel>();
 		Lock lock(result);
 		result->initializeContents(start);
@@ -394,23 +397,47 @@ namespace RBX
 
 }
 
-double RBX::DataModel::getDutyCycle() const { return runService->dutyCycle(); }
+double RBX::DataModel::getDutyCycle() const
+{
+	return runService->dutyCycle();
+}
 
 namespace RBX
 {
-	inline DataModel::Lock::Lock(const DataModel* dataModel) : lock(0) { doLock(dataModel); }
-	inline DataModel::Lock::Lock(boost::shared_ptr<const DataModel> dataModel) : lock(0) { doLock(dataModel.get()); }
-	inline void DataModel::Lock::doLock(const DataModel* dataModel) {
-		if (dataModel) {
+	inline DataModel::Lock::Lock(const DataModel* dataModel) : lock(0)
+	{
+		doLock(dataModel);
+	}
+
+	inline DataModel::Lock::Lock(boost::shared_ptr<const DataModel> dataModel) : lock(0)
+	{
+		doLock(dataModel.get());
+	}
+
+	inline void DataModel::Lock::doLock(const DataModel* dataModel)
+	{
+		if (dataModel)
+		{
 			mutex = dataModel->mutex;
 			lock = new boost::recursive_mutex::scoped_lock(*mutex);
 		}
 	}
-	inline DataModel::Lock::~Lock() { delete lock; }
+
+	inline DataModel::Lock::~Lock()
+	{
+		delete lock;
+	}
 }
 
-double RBX::DataModel::getGameTime() const { return runService->gameTime(); }
-double RBX::DataModel::getFrameRate() const { return runService->frameRate(); }
+double RBX::DataModel::getGameTime() const
+{
+	return runService->gameTime();
+}
+
+double RBX::DataModel::getFrameRate() const
+{
+	return runService->frameRate();
+}
 
 namespace RBX
 {
@@ -435,14 +462,14 @@ namespace RBX
 
 		switch (event.newState)
 		{
-			case RS_NORMAL:
+		case RS_NORMAL:
 			if (event.oldState == RS_RUNNING)
 				workspace->reset();
 			break;
-			case RS_RUNNING:
+		case RS_RUNNING:
 			workspace->start();
 			break;
-			case RS_PAUSED:
+		case RS_PAUSED:
 			workspace->stop();
 			break;
 		}
@@ -476,21 +503,29 @@ namespace RBX
 
 namespace RBX
 {
-	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
-	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
+	template<class Class>
+	size_t ServiceProvider::doGetClassIndex()
+	{
+		static size_t index = newIndex();
+		return index;
+	}
+
+	template<class Class>
+	void ServiceProvider::callDoGetClassIndex()
+	{
+		doGetClassIndex<Class>();
+	}
 
 	template size_t ServiceProvider::doGetClassIndex<LocalBackpack>();
 	template void ServiceProvider::callDoGetClassIndex<LocalBackpack>();
 }
 
-typedef boost::_bi::bind_t<
-	std::string,
-	std::string (__cdecl*)(std::string),
-	boost::_bi::list1<boost::_bi::value<std::string> > > RbxBindStr1;
-typedef boost::_bi::bind_t<
-	std::string,
-	std::string (__cdecl*)(std::string, std::string),
-	boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > > RbxBindStr2;
+typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string),
+    boost::_bi::list1<boost::_bi::value<std::string> > >
+    RbxBindStr1;
+typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string, std::string),
+    boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > >
+    RbxBindStr2;
 
 #include "v8datamodel/UserController.h"
 
@@ -511,58 +546,86 @@ using namespace RBX;
 namespace RBX
 {
 	// INFERRED: 0xe bytes of state: G3D::Array<Vector4> (+0, 0xc bytes) and two flag bytes (+0xc/+0xd).
-	struct RenderArrayState {
+	struct RenderArrayState
+	{
 		char array[0xc];
 		bool flagA;
 		bool flagB;
-		void assignArray(const RenderArrayState* src);   // 00576f90 G3D::Array<Vector4>::operator=
+		void assignArray(const RenderArrayState* src); // 00576f90 G3D::Array<Vector4>::operator=
 	};
-	struct Players { void applyRenderState(RenderArrayState* s); };   // 004995d0
-	struct Player  { void applyRenderState(RenderArrayState* s); };   // 004930d0
-	struct PlayersFinder { Players* findPlayers(); };                  // 004125d0 ServiceProvider::find<Players>
-}
-extern "C" int fn_00574fe0(void* self);                      // run mode 0..4
-extern "C" RBX::Player* fn_0049ac80(void* self);
-extern "C" RBX::RenderArrayState* fn_00577690();             // shared state static
 
-struct Fn00578c20Self { void applyRenderState(RBX::RenderArrayState* arg); };
+	struct Players
+	{
+		void applyRenderState(RenderArrayState* s);
+	}; // 004995d0
+
+	struct Player
+	{
+		void applyRenderState(RenderArrayState* s);
+	}; // 004930d0
+
+	struct PlayersFinder
+	{
+		Players* findPlayers();
+	}; // 004125d0 ServiceProvider::find<Players>
+}
+
+extern "C" int fn_00574fe0(void* self); // run mode 0..4
+extern "C" RBX::Player* fn_0049ac80(void* self);
+extern "C" RBX::RenderArrayState* fn_00577690(); // shared state static
+
+struct Fn00578c20Self
+{
+	void applyRenderState(RBX::RenderArrayState* arg);
+};
 
 void Fn00578c20Self::applyRenderState(RBX::RenderArrayState* arg)
 {
-	switch (fn_00574fe0(this)) {
-		case 3:
-		case 4: {
-			RBX::RenderArrayState* src = fn_00577690();
-			arg->assignArray(src);
-			arg->flagA = src->flagA;
-			arg->flagB = src->flagB;
-			break;
-		}
-		case 0:
-		if (this) {
+	switch (fn_00574fe0(this))
+	{
+	case 3:
+	case 4: {
+		RBX::RenderArrayState* src = fn_00577690();
+		arg->assignArray(src);
+		arg->flagA = src->flagA;
+		arg->flagB = src->flagB;
+		break;
+	}
+	case 0:
+		if (this)
+		{
 			RBX::Players* players = ((RBX::PlayersFinder*)this)->findPlayers();
 			if (players)
 				players->applyRenderState(arg);
 		}
 		break;
-		case 1:
-		case 2: {
-			RBX::Player* player = fn_0049ac80(this);
-			if (player)
-				player->applyRenderState(arg);
-			break;
-		}
+	case 1:
+	case 2: {
+		RBX::Player* player = fn_0049ac80(this);
+		if (player)
+			player->applyRenderState(arg);
+		break;
+	}
 	}
 }
 
 // INFERRED: 005a0e30 is a thiscall tail thunk: forwards this->member (+0x2e4) as `this` of 0x5e9520.
-struct Fn005e9520Target { void run(); };
-struct Fn005a0e30Self {
+struct Fn005e9520Target
+{
+	void run();
+};
+
+struct Fn005a0e30Self
+{
 	char pad[0x2e4];
 	Fn005e9520Target* member;
 	void forward();
 };
-void Fn005a0e30Self::forward() { member->run(); }
+
+void Fn005a0e30Self::forward()
+{
+	member->run();
+}
 
 #include "v8datamodel/Backpack.h"
 
@@ -580,7 +643,8 @@ namespace RBX
 			runService->Notifier<RunService, RunTransition>::removeListener(this);
 	}
 
-	template<> const Name& NonFactoryProduct<ServiceProvider, sDataModel>::getClassName() const
+	template<>
+	const Name& NonFactoryProduct<ServiceProvider, sDataModel>::getClassName() const
 	{
 		return Name::declare<sDataModel>();
 	}
@@ -615,9 +679,7 @@ namespace RBX
 #include "ActiveDocView.h"
 
 template void RBX::Reflection::SignalDescImpl<2, void(boost::shared_ptr<RBX::Instance>, int)>::fire(
-	RBX::Reflection::SignalSource*,
-	boost::shared_ptr<RBX::Instance>,
-	int);
+    RBX::Reflection::SignalSource*, boost::shared_ptr<RBX::Instance>, int);
 
 namespace RBX
 {
@@ -645,16 +707,21 @@ namespace RBX
 }
 
 template class boost::shared_ptr<boost::recursive_mutex>;
-template boost::shared_ptr<RBX::Workspace> RBX::Creatable<RBX::Instance>::create<RBX::Workspace, RBX::DataModel*>(RBX::DataModel*);
+template boost::shared_ptr<RBX::Workspace> RBX::Creatable<RBX::Instance>::create<RBX::Workspace, RBX::DataModel*>(
+    RBX::DataModel*);
 template boost::shared_ptr<RBX::GuiRoot> RBX::Creatable<RBX::Instance>::create<RBX::GuiRoot>();
 template boost::shared_ptr<RBX::LocalBackpack> RBX::Creatable<RBX::Instance>::create<RBX::LocalBackpack>();
 template struct boost::detail::function::void_function_obj_invoker0<RbxBindStr1, void>;
 template struct boost::detail::function::void_function_obj_invoker0<RbxBindStr2, void>;
 template boost::shared_ptr<ControllerService> Creatable<Instance>::create<ControllerService>();
-template class boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string),boost::_bi::list1<boost::_bi::value<std::string > > >,void>;
+template class boost::detail::function::void_function_obj_invoker0<
+    boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string),
+        boost::_bi::list1<boost::_bi::value<std::string> > >,
+    void>;
 template RBX::DescribedNonCreatable<RBX::DataModel, RBX::ServiceProvider, RBX::sDataModel>::DescribedNonCreatable();
 template void RBX::Name::callDoDeclare<RBX::sBackpack>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget, RBX::sLocalBackpackItem>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget,
+    RBX::sLocalBackpackItem>::Creator::create() const;
 
 extern "C" int __fastcall fn_0045de20(void* self, int unusedEdx);
 extern "C" int __fastcall fn_005a38f0(void* self, int unusedEdx, int a1);
@@ -672,16 +739,17 @@ namespace RBX
 		tempMetric = metric;
 
 		workspace->render2d(adorn);
-		GuiRoot::render2dItem(adorn,
-			Network::Players::findLocalPlayer(this)
-			? static_cast<GuiItem*>(localBackpack.get())
-			: static_cast<GuiItem*>(starterPackService.get()));
+		GuiRoot::render2dItem(adorn, Network::Players::findLocalPlayer(this)
+		                                 ? static_cast<GuiItem*>(localBackpack.get())
+										 : static_cast<GuiItem*>(starterPackService.get()));
 		guiRoot->render2d(adorn);
 
 		Network::Players* players = create<Network::Players>();
 		Network::Player* player = players->getLocalPlayer();
-		if (player) {
-			for (unsigned i = 0; i < player->numChildren(); i++) {
+		if (player)
+		{
+			for (unsigned i = 0; i < player->numChildren(); i++)
+			{
 				IRenderable* renderable = dynamic_cast<IRenderable*>(player->getChild(i));
 				if (renderable)
 					renderable->render2d(adorn);
@@ -689,15 +757,19 @@ namespace RBX
 		}
 
 		std::string text;
-		if (uiMessage == "[[[progress]]]") {
+		if (uiMessage == "[[[progress]]]")
+		{
 			std::string joints("numJoints");
 			std::string primitives("numPrimitives");
 			text = "Bricks: " + evaluate(primitives) + " Connectors: " + evaluate(joints);
-		} else {
+		}
+		else
+		{
 			text = uiMessage;
 		}
 
-		if (text.size() > 0) {
+		if (text.size() > 0)
+		{
 			G3D::Rect2D viewport = adorn->getViewport();
 			G3D::Vector2 center = viewport.center();
 			int w = (int)viewport.width();
@@ -710,18 +782,15 @@ namespace RBX
 			adorn->rect2d(G3D::Rect2D::xyxy(lo, hi), GuiItem::translucentBackdrop());
 
 			const G3D::Vector3& m = G3D::Vector3::minFinite();
-			adorn->outlineRect2d(G3D::Rect2D::xyxy(lo, hi), 2.0f,
-				G3D::Color4(G3D::Color3(m.x, m.y, m.z), 1.0f));
+			adorn->outlineRect2d(G3D::Rect2D::xyxy(lo, hi), 2.0f, G3D::Color4(G3D::Color3(m.x, m.y, m.z), 1.0f));
 
-			adorn->drawFont2D(text, center, (double)fontSize,
-				G3D::Color4(G3D::Color3::white(), 1.0f),
-				G3D::Color4::zero(),
-				Adorn::XALIGN_CENTER, Adorn::YALIGN_CENTER,
-				Adorn::PROPORTIONAL_SPACING);
+			adorn->drawFont2D(text, center, (double)fontSize, G3D::Color4(G3D::Color3::white(), 1.0f),
+			    G3D::Color4::zero(), Adorn::XALIGN_CENTER, Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
 		}
 
 		UserInputBase* input = (UserInputBase*)(((int*)fn_0045de20(this, 0))[0x130 / 4]);
-		if (input) {
+		if (input)
+		{
 			if (forceArrowCursor)
 				input->setCursorId(adorn, ContentId::fromAssets("Textures\\ArrowCursor.png"));
 			else
@@ -732,10 +801,6 @@ namespace RBX
 		tempMetric = 0;
 	}
 
-}
-
-namespace RBX
-{
 	static std::string report(double time)
 	{
 		if (time > 0.0)
@@ -842,10 +907,7 @@ namespace RBX
 
 		return "?";
 	}
-}
 
-namespace RBX
-{
 	void DataModel::loadContent(ContentId contentId)
 	{
 		G3D::RealTime start = G3D::System::time();
@@ -867,7 +929,8 @@ namespace RBX
 		std::auto_ptr<std::istream> stream = ServiceProvider::create<ContentProvider>(this)->getContent(contentId);
 		TextXmlParser machine(stream->rdbuf());
 		std::auto_ptr<XmlElement> root = machine.parse();
-		boost::shared_ptr<std::vector<boost::shared_ptr<Instance> > > result(new std::vector<boost::shared_ptr<Instance> >);
+		boost::shared_ptr<std::vector<boost::shared_ptr<Instance> > > result(
+		    new std::vector<boost::shared_ptr<Instance> >);
 		SerializerV2 serializer;
 		serializer.loadInstances(root.get(), *result);
 		return result;
@@ -887,20 +950,31 @@ namespace RBX
 		Http(contentId.toString()).post(stream, true, response);
 	}
 
-	static Reflection::BoundFuncDesc<DataModel, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(ContentId), 1> func_get(&DataModel::get, "get", "url", Reflection::FunctionDescriptor::AnyCaller);   // 007f3470
-	static Reflection::BoundFuncDesc<DataModel, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(ContentId), 1> func_GetObjects(&DataModel::get, "GetObjects", "url", Reflection::FunctionDescriptor::AnyCaller);   // 007f34a0
-	static Reflection::BoundFuncDesc<DataModel, void(ContentId), 1> func_Load(&DataModel::loadContent, "Load", "url", Reflection::FunctionDescriptor::AnyCaller);   // 007f34d0
-	static Reflection::BoundFuncDesc<DataModel, void(ContentId), 1> func_Save(&DataModel::save, "Save", "url", static_cast<Reflection::FunctionDescriptor::Security>(4));   // 007f3500
-	static Reflection::BoundFuncDesc<DataModel, std::string(std::string, bool), 2> func_HttpGet(&DataModel::httpGet, "HttpGet", "url", "synchronous", false, static_cast<Reflection::FunctionDescriptor::Security>(4));   // 007f3530
-	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_ClearContent(&DataModel::clearContents, "ClearContent", Reflection::FunctionDescriptor::AnyCaller);   // 007f35b0
-	static Reflection::BoundFuncDesc<DataModel, void(std::string), 1> func_SetMessage(&DataModel::setUiMessage, "SetMessage", "message", Reflection::FunctionDescriptor::AnyCaller);   // 007f3610
-	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_ClearMessage(&DataModel::clearUiMessage, "ClearMessage", Reflection::FunctionDescriptor::AnyCaller);   // 007f3640
-	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_SetMessageBrickCount(&DataModel::setUiMessageBrickCount, "SetMessageBrickCount", Reflection::FunctionDescriptor::AnyCaller);   // 007f3670
+	static Reflection::BoundFuncDesc<DataModel,
+	    boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(ContentId), 1>
+	    func_get(&DataModel::get, "get", "url", Reflection::FunctionDescriptor::AnyCaller); // 007f3470
+	static Reflection::BoundFuncDesc<DataModel,
+	    boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(ContentId), 1>
+	    func_GetObjects(&DataModel::get, "GetObjects", "url", Reflection::FunctionDescriptor::AnyCaller); // 007f34a0
+	static Reflection::BoundFuncDesc<DataModel, void(ContentId), 1> func_Load(
+	    &DataModel::loadContent, "Load", "url", Reflection::FunctionDescriptor::AnyCaller); // 007f34d0
+	static Reflection::BoundFuncDesc<DataModel, void(ContentId), 1> func_Save(
+	    &DataModel::save, "Save", "url", static_cast<Reflection::FunctionDescriptor::Security>(4)); // 007f3500
+	static Reflection::BoundFuncDesc<DataModel, std::string(std::string, bool), 2> func_HttpGet(&DataModel::httpGet,
+	    "HttpGet", "url", "synchronous", false, static_cast<Reflection::FunctionDescriptor::Security>(4)); // 007f3530
+	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_ClearContent(
+	    &DataModel::clearContents, "ClearContent", Reflection::FunctionDescriptor::AnyCaller); // 007f35b0
+	static Reflection::BoundFuncDesc<DataModel, void(std::string), 1> func_SetMessage(
+	    &DataModel::setUiMessage, "SetMessage", "message", Reflection::FunctionDescriptor::AnyCaller); // 007f3610
+	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_ClearMessage(
+	    &DataModel::clearUiMessage, "ClearMessage", Reflection::FunctionDescriptor::AnyCaller); // 007f3640
+	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_SetMessageBrickCount(&DataModel::setUiMessageBrickCount,
+	    "SetMessageBrickCount", Reflection::FunctionDescriptor::AnyCaller); // 007f3670
 }
 
 boost::shared_ptr<RBX::DataModel> getActiveDataModel()
 {
-    return activeDocDataModel;
+	return activeDocDataModel;
 }
 
 template class boost::shared_ptr<RBX::DataModel>;

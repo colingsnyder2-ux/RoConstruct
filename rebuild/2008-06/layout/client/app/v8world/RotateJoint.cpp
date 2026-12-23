@@ -15,7 +15,7 @@ namespace RBX
 {
 	float RotateJoint::getChannelValue(int uiStepId)
 	{
-		NormalId axleId = getAxleId();   // Matrix3ToNormalId 005ec310 is called before the axle primitive +0xc is loaded
+		NormalId axleId = getAxleId(); // Matrix3ToNormalId 005ec310 is called before the axle primitive +0xc is loaded
 		const SurfaceData& axleSurface = getAxlePrim()->getSurfaceData(axleId);
 
 		Controller* controller = getAxlePrim()->getController();
@@ -164,7 +164,8 @@ namespace RBX
 			Point* pAxleWorld = getKernel()->newPoint(b0, pAxleWorldPos);
 			Point* pHoleWorld = getKernel()->newPoint(b1, pHoleWorldPos);
 
-			PointToPointBreakConnector* connector = new PointToPointBreakConnector(pAxleWorld, pHoleWorld, getJointK(), Math::inf());
+			PointToPointBreakConnector* connector =
+			    new PointToPointBreakConnector(pAxleWorld, pHoleWorld, getJointK(), Math::inf());
 			addToMultiJoint(pAxleWorld, pHoleWorld, connector);
 		}
 
@@ -177,13 +178,8 @@ namespace RBX
 			Point* pMarker0 = getKernel()->newPoint(b0, marker0);
 			Point* pMarker1 = getKernel()->newPoint(b1, marker0);
 
-			RotateConnector* connector = new RotateConnector(
-				getPoint(0),
-				getPoint(2),
-				pMarker0,
-				pMarker1,
-				getJointK(),
-				getTorqueArmLength());
+			RotateConnector* connector =
+			    new RotateConnector(getPoint(0), getPoint(2), pMarker0, pMarker1, getJointK(), getTorqueArmLength());
 			rotateConnector = connector;
 			addToMultiJoint(pMarker0, pMarker1, connector);
 		}

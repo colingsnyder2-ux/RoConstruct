@@ -5,6 +5,7 @@ typedef char NativeUserInputBaseSize[sizeof(RBX::UserInputBase) == 0x28 ? 1 : -1
 
 namespace RBX
 {
-UserInputBase::UserInputBase() : currentCursor(NULL) {}
-UserInputBase::~UserInputBase() {}
+	UserInputBase::UserInputBase() : currentCursor(NULL) {}
+
+	UserInputBase::~UserInputBase() {}
 }

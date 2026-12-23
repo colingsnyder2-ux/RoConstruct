@@ -14,21 +14,24 @@ static __forceinline bool isVistaOrLater()
 	return v.dwMajorVersion >= 6;
 }
 
-struct HttpNegotiation {
+struct HttpNegotiation
+{
 	std::string token;
 	std::string negotiate(const char* address, const char* suggestion);
 };
 
 std::string HttpNegotiation::negotiate(const char* address, const char* suggestion)
 {
-	try {
+	try
+	{
 		static bool vista = isVistaOrLater();
 		if (!vista)
 			return std::string("");
 		std::string result;
 		std::string url(address);
 		{
-			if (suggestion) {
+			if (suggestion)
+			{
 				url += "?suggest=";
 				url += suggestion;
 			}
@@ -39,7 +42,9 @@ std::string HttpNegotiation::negotiate(const char* address, const char* suggesti
 			http.get(result);
 		}
 		return result;
-	} catch (...) {
+	}
+	catch (...)
+	{
 		return std::string("");
 	}
 }

@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include <afxwin.h>
 #include "LoginRenewer.h"
@@ -12,6 +11,7 @@
 #include "util/standardout.h"
 
 CString applicationBaseUrl();
+
 static std::string loginRenewalUrl()
 {
 	std::string url(applicationBaseUrl());
@@ -20,8 +20,8 @@ static std::string loginRenewalUrl()
 }
 
 RBX::worker_thread::work_result renewLogin(std::string);
-LoginRenewer::LoginRenewer()
-	: RBX::worker_thread(boost::bind(renewLogin, loginRenewalUrl()), "LoginRenewer") {}
+
+LoginRenewer::LoginRenewer() : RBX::worker_thread(boost::bind(renewLogin, loginRenewalUrl()), "LoginRenewer") {}
 
 RBX::worker_thread::work_result renewLogin(std::string url)
 {

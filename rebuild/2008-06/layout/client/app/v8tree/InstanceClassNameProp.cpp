@@ -3,5 +3,5 @@
 
 namespace RBX
 {
-extern Reflection::PropDescriptor<Instance, std::string> prop_className;
+	extern Reflection::PropDescriptor<Instance, std::string> prop_className;
 }

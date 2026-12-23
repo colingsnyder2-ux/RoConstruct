@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "gui/ChatOutput.h"
 #include "gui/ScoreHud.h"
@@ -21,7 +18,7 @@ namespace RBX
 
 		if (event.message.size() > 0 && event.message[0] == '/')
 		{
-			if (ParseCommand(event) == true)   // cmp al, 1 at 00650d50 (not test al, al)
+			if (ParseCommand(event) == true) // cmp al, 1 at 00650d50 (not test al, al)
 				return;
 		}
 

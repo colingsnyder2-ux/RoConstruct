@@ -11,7 +11,7 @@
 #include "GLG3D/RenderDevice.h"
 #include "RenderLib/ViewBase2008.h"
 #include <memory>
-#include "RbxGraphics/Adorn2008.h"   // complete RBX::Adorn for the virtual delete in releaseRenderer
+#include "RbxGraphics/Adorn2008.h" // complete RBX::Adorn for the virtual delete in releaseRenderer
 #include "CRenderSettings.h"
 #include "util/Profiling.h"
 
@@ -19,15 +19,18 @@
 class StopwatchScope
 {
 	G3D::Stopwatch* watch;
+
 public:
 	explicit StopwatchScope(G3D::Stopwatch& watch) : watch(&watch) { watch.tick(); }
+
 	~StopwatchScope() { watch->tock(); }
 };
 
 // 0045b010 (INFERRED name OnSize; arguments unused by the body)
 void CRobloxWnd::OnSize(UINT, int, int)
 {
-	if (visualEngine) {
+	if (visualEngine)
+	{
 		RECT rect;
 		::GetClientRect(m_hWnd, &rect);
 		Ogre::Camera* camera = visualEngine->camera;
@@ -42,7 +45,8 @@ void CRobloxWnd::OnSize(UINT, int, int)
 
 BOOL CRobloxWnd::PreCreateWindow(CREATESTRUCT& cs)
 {
-	LPCTSTR className = AfxRegisterWndClass(CS_DBLCLKS | CS_OWNDC | CS_HREDRAW | CS_VREDRAW, ::LoadCursor(NULL, IDC_ARROW));
+	LPCTSTR className =
+	    AfxRegisterWndClass(CS_DBLCLKS | CS_OWNDC | CS_HREDRAW | CS_VREDRAW, ::LoadCursor(NULL, IDC_ARROW));
 	cs.style |= WS_CLIPSIBLINGS | WS_CLIPCHILDREN;
 	cs.lpszClass = className;
 	cs.cx = std::max(cs.cx, 100);
@@ -60,13 +64,15 @@ void CRobloxWnd::OnSetFocus(CWnd* oldWnd)
 
 void CRobloxWnd::handle(int code)
 {
-	switch (code) {
-		case 0:
+	switch (code)
+	{
+	case 0:
 		swapBuffers();
 		applyPendingThrottle();
 		break;
-		case 1:
-		if (dataModelPtr && userInput.get()) {
+	case 1:
+		if (dataModelPtr && userInput.get())
+		{
 			userInput->updateMouse();
 			Default();
 			return;
@@ -78,7 +84,8 @@ void CRobloxWnd::handle(int code)
 
 void CRobloxWnd::swapBuffers()
 {
-	if (f8a) {
+	if (f8a)
+	{
 		// INFERRED: 0xb0 holds the RBX::ViewBase (CRobloxView.h types it void*; proposal for its owner).
 		StopwatchScope scope(slot_b0->getRenderStats().swapBuffer);
 		adorn->swapGLBuffers();
@@ -91,11 +98,13 @@ void CRobloxWnd::shutdownGraphics()
 {
 	if (adorn)
 		adorn->makeCurrent();
-	if (renderDevice.get()) {
+	if (renderDevice.get())
+	{
 		renderDevice->cleanup();
 		renderDevice.reset();
 	}
-	if (adorn) {
+	if (adorn)
+	{
 		delete adorn;
 		adorn = NULL;
 	}
@@ -112,11 +121,14 @@ int CRobloxWnd::OnCreate(LPCREATESTRUCT cs)
 	slot_a0 = reinterpret_cast<void*>(::GetCurrentThreadId());
 	CRect rect;
 	GetClientRect(&rect);
-	try {
+	try
+	{
 		createRenderer(rect.Width(), rect.Height());
 		SetTimer(0, 200, NULL);
 		SetTimer(1, 100, NULL);
-	} catch (std::exception& e) {
+	}
+	catch (std::exception& e)
+	{
 		CString message;
 		message.Format("Unable to run Roblox.\n\n%s", e.what());
 		AfxMessageBox(message);
@@ -127,55 +139,60 @@ int CRobloxWnd::OnCreate(LPCREATESTRUCT cs)
 
 void CRobloxWnd::releaseRenderer()
 {
-	if (mode_5c == 2) {
+	if (mode_5c == 2)
+	{
 		shutdownGraphics();
 		return;
 	}
-	if (visualEngine) {
+	if (visualEngine)
+	{
 		// INFERRED: +0xb4 holds the RBX::Adorn (CRobloxView.h types it void*; getMetric casts it the same way).
 		// INFERRED: +0xb4 is a std::auto_ptr<RBX::Adorn> (setDataModel 0045f7b0 uses the reset shape, dtor 0045fbe0 destroys it as a member)
 		slot_b4.reset();
 		delete visualEngine;
 	}
 }
+
 BOOL CRobloxWnd::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESULT* pResult)
 {
 	bool handled;
-	switch (message) {
-		case WM_SETFOCUS:
-		case WM_KILLFOCUS:
-		case WM_MOUSEACTIVATE:
-		case WM_KEYDOWN:
-		case WM_KEYUP:
-		case WM_CHAR:
-		case WM_SYSKEYDOWN:
-		case WM_SYSKEYUP:
-		case WM_SYSCHAR:
+	switch (message)
+	{
+	case WM_SETFOCUS:
+	case WM_KILLFOCUS:
+	case WM_MOUSEACTIVATE:
+	case WM_KEYDOWN:
+	case WM_KEYUP:
+	case WM_CHAR:
+	case WM_SYSKEYDOWN:
+	case WM_SYSKEYUP:
+	case WM_SYSCHAR:
 		handled = false;
 		break;
-		case WM_LBUTTONDOWN:
-		case WM_RBUTTONDOWN:
+	case WM_LBUTTONDOWN:
+	case WM_RBUTTONDOWN:
 		SetFocus();
-		// fall through
-		case WM_MOUSEMOVE:
-		case WM_MOUSEWHEEL:
+	// fall through
+	case WM_MOUSEMOVE:
+	case WM_MOUSEWHEEL:
 		*pResult = 0;
 		handled = true;
 		break;
-		case WM_LBUTTONUP:
-		case WM_RBUTTONUP:
+	case WM_LBUTTONUP:
+	case WM_RBUTTONUP:
 		*pResult = 0;
 		handled = false;
 		break;
-		case WM_LBUTTONDBLCLK:
-		case WM_RBUTTONDBLCLK:
+	case WM_LBUTTONDBLCLK:
+	case WM_RBUTTONDBLCLK:
 		*pResult = 0;
 		handled = false;
 		break;
-		default:
+	default:
 		return CWnd::OnWndMsg(message, wParam, lParam, pResult);
 	}
-	if (dataModelPtr) {
+	if (dataModelPtr)
+	{
 		adorn->makeCurrent();
 		if (userInput.get())
 			userInput->processMessage(message, wParam, lParam);
@@ -186,10 +203,16 @@ BOOL CRobloxWnd::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESULT* p
 	return CWnd::OnWndMsg(message, wParam, lParam, pResult);
 }
 
-extern "C" int fn_00678510();   // INFERRED: available video memory in bytes
-namespace RBX { extern int renderMode; }   // 00942ec4
+extern "C" int fn_00678510(); // INFERRED: available video memory in bytes
+
+namespace RBX
+{
+	extern int renderMode;
+} // 00942ec4
+
 // INFERRED: writable float global at original VA 0x009326f8; pinned .data is 1.0f and createRenderer lowers it to 0.5f.
 extern "C" float g_009326f8 = 1.0f;
+
 void CRobloxWnd::createRenderer(int width, int height)
 {
 	if (mode_5c == 2)
@@ -228,25 +251,26 @@ BOOL CRobloxWnd::OnEraseBkgnd(CDC* pDC)
 	return TRUE;
 }
 
-void CRobloxWnd::setActive(bool)
-{
-}
+void CRobloxWnd::setActive(bool) {}
 
-IMPLEMENT_DYNAMIC(CRobloxWnd, CWnd)   // orig GetRuntimeClass 0045afd0, CRuntimeClass 0x819730
+IMPLEMENT_DYNAMIC(CRobloxWnd, CWnd) // orig GetRuntimeClass 0045afd0, CRuntimeClass 0x819730
 
-extern int nativeStartupMode;   // 0096d358
+extern int nativeStartupMode; // 0096d358
 
 CRobloxWnd::CRobloxWnd(int arg)
-	: flag_80(true), // INFERRED: member-initializer list in declaration order (ctor 0045c730 store order and EH states)
-	f88(static_cast<unsigned char>(arg)), f89(0), f8a(0), f8b(1), // INFERRED: ctor 0045c730 stores byte,0,0,1 at +0x88..+0x8b
+    : flag_80(true), // INFERRED: member-initializer list in declaration order (ctor 0045c730 store order and EH states)
+      f88(static_cast<unsigned char>(arg)),
+      f89(0),
+      f8a(0),
+      f8b(1), // INFERRED: ctor 0045c730 stores byte,0,0,1 at +0x88..+0x8b
 
-	pendingThrottle(666.0),
-	source_98(new RBX::Profiling::CodeProfiler("Render")),
-	flag_9c(false),
-	slot_a0(0),
-	adorn(0),
-	flag_a8(false),
-	visualEngine(0)
+      pendingThrottle(666.0),
+      source_98(new RBX::Profiling::CodeProfiler("Render")),
+      flag_9c(false),
+      slot_a0(0),
+      adorn(0),
+      flag_a8(false),
+      visualEngine(0)
 {
 	retries_60 = 0;
 	CRenderSettings& settings = CRenderSettings::singleton();

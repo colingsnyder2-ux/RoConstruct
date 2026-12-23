@@ -3,9 +3,9 @@
 #include "v8datamodel/Stats.h"
 
 SoundServiceStatsItem::SoundServiceStatsItem(const RBX::Soundscape::SoundService* service)
-	: service(service)
-	, currentalloced(0)
-	, maxalloced(0)
+    : service(service),
+      currentalloced(0),
+      maxalloced(0)
 {
 	setName("Sound");
 	createBoundMemChildItem("Current", currentalloced);

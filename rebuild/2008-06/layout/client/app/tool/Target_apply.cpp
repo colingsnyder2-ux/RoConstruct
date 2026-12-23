@@ -3,13 +3,15 @@ extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);
 extern "C" long __cdecl _InterlockedIncrement(volatile long*);
 extern "C" long __cdecl _InterlockedDecrement(volatile long*);
 
-struct String {
+struct String
+{
 	char data[28];
 };
 
-extern const char* (__thiscall *string_c_str)(const String*);
+extern const char*(__thiscall* string_c_str)(const String*);
 
-struct RefCount {
+struct RefCount
+{
 	virtual void unused();
 	virtual void dispose();
 	virtual void destroy();
@@ -17,7 +19,8 @@ struct RefCount {
 	volatile long weak;
 };
 
-struct Holder {
+struct Holder
+{
 	RefCount* ptr;
 	Holder& __thiscall assign(const Holder&);
 	~Holder();
@@ -25,9 +28,11 @@ struct Holder {
 
 Holder::~Holder()
 {
-	if (ptr) {
+	if (ptr)
+	{
 		RefCount* p = ptr;
-		if (_InterlockedDecrement(&p->strong) == 0) {
+		if (_InterlockedDecrement(&p->strong) == 0)
+		{
 			p->dispose();
 			if (_InterlockedDecrement(&p->weak) == 0)
 				p->destroy();
@@ -35,20 +40,23 @@ Holder::~Holder()
 	}
 }
 
-struct Document {
+struct Document
+{
 	char padding[0x110];
 	String name;
 };
 
 struct S;
-typedef void (__thiscall *NameFunction)(S*, const char*);
+typedef void(__thiscall* NameFunction)(S*, const char*);
 
-struct Table {
+struct Table
+{
 	char padding[0x58];
 	NameFunction setName;
 };
 
-struct S {
+struct S
+{
 	Table* table;
 	char padding[0x50];
 	Document* document;

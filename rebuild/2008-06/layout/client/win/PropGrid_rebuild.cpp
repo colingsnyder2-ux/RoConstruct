@@ -8,10 +8,10 @@ inline void CPropGrid::rebuild(const RBX::Reflection::ClassDescriptor* descripto
 {
 	boost::recursive_mutex::scoped_lock lock(RBX::Reflection::sync());
 	std::for_each(descriptor->derivedClasses_begin(), descriptor->derivedClasses_end(),
-		boost::bind(&CPropGrid::rebuild, this, _1));
+	    boost::bind(&CPropGrid::rebuild, this, _1));
 	std::for_each(descriptor->RBX::Reflection::PropertyContainer::descriptors_begin(),
-		descriptor->RBX::Reflection::PropertyContainer::descriptors_end(),
-		boost::bind(&CPropGrid::addProperty, this, descriptor, _1));
+	    descriptor->RBX::Reflection::PropertyContainer::descriptors_end(),
+	    boost::bind(&CPropGrid::addProperty, this, descriptor, _1));
 }
 
 // INFERRED: thiscall member (ecx=this) copying one dword from arg pointer; unknown owner class.
@@ -31,10 +31,12 @@ extern "C" int __fastcall fn_00542930(void* self, int unusedEdx);
 namespace Wml
 {
 	// INFERRED: no class header was available, so this is a minimal layout.
-	template <class Real>
-	class ConvexHull2 {
+	template<class Real>
+	class ConvexHull2
+	{
 	public:
-		class SortedVertex {
+		class SortedVertex
+		{
 		public:
 			SortedVertex();
 			// INFERRED: members are unknown; the constructor only forwards to fn_00542930.
@@ -42,7 +44,7 @@ namespace Wml
 		};
 	};
 
-	template <>
+	template<>
 	inline ConvexHull2<float>::SortedVertex::SortedVertex()
 	{
 		fn_00542930(this, 0);
@@ -51,8 +53,16 @@ namespace Wml
 } // namespace Wml
 
 // INFERRED: opaque G3D::ReferenceCountedPointer<Texture>; layout is one pointer.
-struct TexPtr { void* p; };
-struct TexOwner { char pad[0x2c]; TexPtr tex; };
+struct TexPtr
+{
+	void* p;
+};
+
+struct TexOwner
+{
+	char pad[0x2c];
+	TexPtr tex;
+};
 
 extern "C" TexPtr* __fastcall fn_004f0820(TexPtr* self, int unusedEdx, const TexPtr* src);
 
@@ -63,7 +73,5 @@ extern "C" TexPtr* __fastcall fn_00552720(TexOwner* self, int unusedEdx, TexPtr*
 	return out;
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class boost::_bi::value<CPropGrid *>;
-template class boost::_bi::value<RBX::Reflection::ClassDescriptor const *>;
+template class boost::_bi::value<CPropGrid*>;
+template class boost::_bi::value<RBX::Reflection::ClassDescriptor const*>;

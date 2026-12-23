@@ -12,12 +12,12 @@ namespace RBX
 	namespace Reflection
 	{
 		ClassDescriptor::ClassDescriptor()
-			: Descriptor("<<<ROOT>>>"),
-			PropertyContainer(NULL),
-			SignalContainer(NULL),
-			FunctionContainer(NULL),
-			derivedClasses(),
-			base(NULL)
+		    : Descriptor("<<<ROOT>>>"),
+		      PropertyContainer(NULL),
+		      SignalContainer(NULL),
+		      FunctionContainer(NULL),
+		      derivedClasses(),
+		      base(NULL)
 		{
 		}
 
@@ -29,8 +29,7 @@ namespace RBX
 				if (p == &owner)
 					return true;
 				p = p->getBase();
-			}
-			while (p != &ClassDescriptor::rootDescriptor());
+			} while (p != &ClassDescriptor::rootDescriptor());
 
 			return false;
 		}
@@ -60,30 +59,31 @@ namespace RBX
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Vector_const_iterator<RBX::Reflection::FunctionDescriptor *,
-    std::allocator<RBX::Reflection::FunctionDescriptor *> >;
-template class std::_Vector_const_iterator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::FunctionDescriptor> *,
-    std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::FunctionDescriptor> *> >;
-template class std::_Vector_const_iterator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor> *,
-    std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor> *> >;
-template class std::_Vector_const_iterator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::SignalDescriptor> *,
-    std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::SignalDescriptor> *> >;
-template class std::_Vector_const_iterator<RBX::Reflection::SignalDescriptor *,
-    std::allocator<RBX::Reflection::SignalDescriptor *> >;
-template class std::_Vector_iterator<RBX::Reflection::FunctionDescriptor *,
-    std::allocator<RBX::Reflection::FunctionDescriptor *> >;
-template class std::_Vector_iterator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::FunctionDescriptor> *,
-    std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::FunctionDescriptor> *> >;
-template class std::_Vector_iterator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor> *,
-    std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor> *> >;
-template class std::_Vector_iterator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::SignalDescriptor> *,
-    std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::SignalDescriptor> *> >;
-template class std::_Vector_iterator<RBX::Reflection::PropertyDescriptor *,
-    std::allocator<RBX::Reflection::PropertyDescriptor *> >;
-template class std::_Vector_iterator<RBX::Reflection::SignalDescriptor *,
-    std::allocator<RBX::Reflection::SignalDescriptor *> >;
+template class std::_Vector_const_iterator<RBX::Reflection::FunctionDescriptor*,
+    std::allocator<RBX::Reflection::FunctionDescriptor*> >;
+template class std::_Vector_const_iterator<
+    RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::FunctionDescriptor>*,
+    std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::FunctionDescriptor>*> >;
+template class std::_Vector_const_iterator<
+    RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>*,
+    std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>*> >;
+template class std::_Vector_const_iterator<
+    RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::SignalDescriptor>*,
+    std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::SignalDescriptor>*> >;
+template class std::_Vector_const_iterator<RBX::Reflection::SignalDescriptor*,
+    std::allocator<RBX::Reflection::SignalDescriptor*> >;
+template class std::_Vector_iterator<RBX::Reflection::FunctionDescriptor*,
+    std::allocator<RBX::Reflection::FunctionDescriptor*> >;
+template class std::_Vector_iterator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::FunctionDescriptor>*,
+    std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::FunctionDescriptor>*> >;
+template class std::_Vector_iterator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>*,
+    std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>*> >;
+template class std::_Vector_iterator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::SignalDescriptor>*,
+    std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::SignalDescriptor>*> >;
+template class std::_Vector_iterator<RBX::Reflection::PropertyDescriptor*,
+    std::allocator<RBX::Reflection::PropertyDescriptor*> >;
+template class std::_Vector_iterator<RBX::Reflection::SignalDescriptor*,
+    std::allocator<RBX::Reflection::SignalDescriptor*> >;
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sClasses>();
 
 namespace RBX
@@ -91,31 +91,22 @@ namespace RBX
 	namespace Reflection
 	{
 		bool ClassDescriptor::lockedDown = false;
-	}
-}
 
-namespace RBX { namespace Reflection {
-}}
+		template void MemberDescriptorContainer<PropertyDescriptor>::mergeMembers(
+		    const MemberDescriptorContainer<PropertyDescriptor>*);
+		template void MemberDescriptorContainer<SignalDescriptor>::mergeMembers(
+		    const MemberDescriptorContainer<SignalDescriptor>*);
+		template void MemberDescriptorContainer<FunctionDescriptor>::mergeMembers(
+		    const MemberDescriptorContainer<FunctionDescriptor>*);
+		template MemberDescriptorContainer<PropertyDescriptor>::CollectionType::const_iterator
+		MemberDescriptorContainer<PropertyDescriptor>::findDescriptor(const Name&) const;
 
-namespace RBX {
-namespace Reflection {
-template void MemberDescriptorContainer<PropertyDescriptor>::mergeMembers(const MemberDescriptorContainer<PropertyDescriptor>*);
-template void MemberDescriptorContainer<SignalDescriptor>::mergeMembers(const MemberDescriptorContainer<SignalDescriptor>*);
-template void MemberDescriptorContainer<FunctionDescriptor>::mergeMembers(const MemberDescriptorContainer<FunctionDescriptor>*);
-template MemberDescriptorContainer<PropertyDescriptor>::CollectionType::const_iterator MemberDescriptorContainer<PropertyDescriptor>::findDescriptor(const Name&) const;
-}
-}
-
-namespace RBX
-{
-	namespace Reflection
-	{
 		// INFERRED: 0056ff60, the registry of all ClassDescriptors (accessor called for begin and again for end).
 		std::vector<ClassDescriptor*>& allClassDescriptors();
 		// INFERRED: 004a7d00 once-init + 004a7ca0 accessor of the Descriptor registry (as AutoRecover_0056c170.cpp: global list
-		void initPropertyRegistry();                                             // 004a7d00
-		std::vector<PropertyDescriptor*>& allPropertyDescriptors();        // 004a7ca0
-		extern boost::once_flag propertyRegistryOnce;                            // 00971004
+		void initPropertyRegistry();                                // 004a7d00
+		std::vector<PropertyDescriptor*>& allPropertyDescriptors(); // 004a7ca0
+		extern boost::once_flag propertyRegistryOnce;               // 00971004
 	}
 
 	namespace Network
@@ -124,6 +115,7 @@ namespace RBX
 		{
 			return Reflection::allClassDescriptors();
 		}
+
 		static std::vector<Reflection::PropertyDescriptor*>& registry(const Reflection::PropertyDescriptor*)
 		{
 			boost::call_once(&Reflection::initPropertyRegistry, Reflection::propertyRegistryOnce);
@@ -147,8 +139,7 @@ namespace RBX
 					{
 						n >>= 1;
 						b++;
-					}
-					while (n > 0);
+					} while (n > 0);
 				}
 				bits = b + 1;
 			}

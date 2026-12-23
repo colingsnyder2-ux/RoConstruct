@@ -7,26 +7,62 @@
 #include <G3D/Color3.h>
 #include <G3D/Color4.h>
 #include <G3D/CoordinateFrame.h>
-namespace G3D { class GImage { public: class Error { public: char prefix[0x28]; std::string reason; }; }; }
-namespace G3D {
-class LightingParameters {
-public:
-    Color3 emissiveScale; Color3 skyAmbient; Color3 diffuseAmbient; Color3 lightColor; Color3 ambient;
-    Vector3 lightDirection;
-    enum {SUN, MOON} source;
-    bool physicallyCorrect;
-    Vector3 trueSunPosition; Vector3 sunPosition; Vector3 trueMoonPosition; Vector3 moonPosition;
-    double moonPhase;
-    CoordinateFrame starFrame; CoordinateFrame trueStarFrame;
-    Vector3 starVec;
-    float geoLatitude;
-    LightingParameters();
-};
+
+namespace G3D
+{
+	class GImage
+	{
+	public:
+		class Error
+		{
+		public:
+			char prefix[0x28];
+			std::string reason;
+		};
+	};
+
+	class LightingParameters
+	{
+	public:
+		Color3 emissiveScale;
+		Color3 skyAmbient;
+		Color3 diffuseAmbient;
+		Color3 lightColor;
+		Color3 ambient;
+		Vector3 lightDirection;
+
+		enum
+		{
+			SUN,
+			MOON
+		} source;
+
+		bool physicallyCorrect;
+		Vector3 trueSunPosition;
+		Vector3 sunPosition;
+		Vector3 trueMoonPosition;
+		Vector3 moonPosition;
+		double moonPhase;
+		CoordinateFrame starFrame;
+		CoordinateFrame trueStarFrame;
+		Vector3 starVec;
+		float geoLatitude;
+		LightingParameters();
+	};
 }
+
 namespace RBX
 {
 	using G3D::LightingParameters;
-	enum MessageType { MESSAGE_OUTPUT, MESSAGE_INFO, MESSAGE_WARNING, MESSAGE_ERROR };
+
+	enum MessageType
+	{
+		MESSAGE_OUTPUT,
+		MESSAGE_INFO,
+		MESSAGE_WARNING,
+		MESSAGE_ERROR
+	};
+
 	class StandardOut
 	{
 	public:
@@ -34,12 +70,15 @@ namespace RBX
 		void __cdecl print(MessageType type, const char* format, ...);
 	};
 	class SkyParameters;
+
 	class Sky : public G3D::ReferenceCountedObject
 	{
 	public:
 		static G3D::ReferenceCountedPointer<Sky> create(SkyParameters* parameters);
 	};
+
 	typedef G3D::ReferenceCountedPointer<Sky> SkyRef;
+
 	class Lighting
 	{
 	public:
@@ -53,19 +92,23 @@ namespace RBX
 		char pad254[0x2d4 - 0x254];
 		SkyParameters* skyParameters;
 	};
+
 	class LightingHolder
 	{
 	public:
 		Lighting* getLighting();
 	};
+
 	class Renderer
 	{
 	public:
 		virtual void v0();
-		virtual void setLighting(SkyRef sky, LightingParameters parameters, G3D::Vector3 ambientBottom, G3D::Vector3 ambientTop);
+		virtual void setLighting(
+		    SkyRef sky, LightingParameters parameters, G3D::Vector3 ambientBottom, G3D::Vector3 ambientTop);
 		char pad4[0x10];
 		G3D::Color4 clearColor;
 	};
+
 	namespace ViewNew
 	{
 		class ViewG3D
@@ -81,7 +124,18 @@ namespace RBX
 			SkyRef sky;
 			void updateLighting();
 		};
-		struct EmptyD { int v; EmptyD(int x):v(x){} ~EmptyD(){} int get() const { return v; } };
+
+		struct EmptyD
+		{
+			int v;
+
+			EmptyD(int x) : v(x) {}
+
+			~EmptyD() {}
+
+			int get() const { return v; }
+		};
+
 		void ViewG3D::updateLighting()
 		{
 			if (lightingValid)
@@ -112,5 +166,5 @@ namespace RBX
 			renderer->clearColor = G3D::Color4(lighting->clearColor);
 			lightingValid = true;
 		}
-}
+	}
 }

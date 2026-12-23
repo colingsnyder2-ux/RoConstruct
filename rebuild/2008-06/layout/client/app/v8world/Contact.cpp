@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8world/Contact2008.h"
@@ -38,6 +35,7 @@ namespace RBX
 	{
 		return static_cast<Ball*>(ballPrim()->getGeometry());
 	}
+
 	inline Block* BallBlockContact::block()
 	{
 		return static_cast<Block*>(blockPrim()->getGeometry());
@@ -60,7 +58,8 @@ namespace RBX
 		float bestEdgeLength = Math::inf();
 		float lastPlaneLength = Math::inf();
 		int lastFeature[2] = {feature[0], feature[1]};
-		bool checkLastFeature = (lastFeature[0] >= 0 && lastFeature[0] < 6) || (lastFeature[1] >= 0 && lastFeature[1] < 6);
+		bool checkLastFeature =
+		    (lastFeature[0] >= 0 && lastFeature[0] < 6) || (lastFeature[1] >= 0 && lastFeature[1] < 6);
 
 		for (int i = cachedBody; i < cachedBody + 2; i++)
 		{
@@ -79,7 +78,8 @@ namespace RBX
 			{
 				int axisId = j % 3;
 
-				float what = Math::taxiCabMagnitude(primPV0.rotation.getColumn(axisId) * primPV1.rotation * *eTest) + (*eBase)[axisId] - fabs(rotTransMul[axisId]);
+				float what = Math::taxiCabMagnitude(primPV0.rotation.getColumn(axisId) * primPV1.rotation * *eTest) +
+				             (*eBase)[axisId] - fabs(rotTransMul[axisId]);
 
 				if (what > overlapIgnored)
 				{
@@ -140,7 +140,8 @@ namespace RBX
 				G3D::Vector3 crossAxisMulPV0rot = crossAxis * primPV0.rotation;
 				G3D::Vector3 crossAxisMulPV1rot = crossAxis * primPV1.rotation;
 
-				float what = Math::taxiCabMagnitude(crossAxisMulPV0rot * *e0) + Math::taxiCabMagnitude(crossAxisMulPV1rot * *e1) - fabs(p0p1inCrossAxis);
+				float what = Math::taxiCabMagnitude(crossAxisMulPV0rot * *e0) +
+				             Math::taxiCabMagnitude(crossAxisMulPV1rot * *e1) - fabs(p0p1inCrossAxis);
 				if (what > overlapIgnored)
 				{
 					if (what < bestEdgeLength)
@@ -177,7 +178,8 @@ namespace RBX
 		return Primitive::aaBoxCollide(*getPrimitive(0), *getPrimitive(1)) && getBestPlaneEdge(overlapIgnored);
 	}
 
-	ContactConnector* BlockBlockContact::matchContactConnector(Body* b0, Body* b1, GeoPairType _pairType, int param0, int param1)
+	ContactConnector* BlockBlockContact::matchContactConnector(
+	    Body* b0, Body* b1, GeoPairType _pairType, int param0, int param1)
 	{
 		for (int i = 0; i < matched.size(); i++)
 		{
@@ -206,24 +208,15 @@ namespace RBX
 		NormalId edgeNormal0 = block(edgeBody)->getEdgeNormal(edge0);
 		NormalId edgeNormal1 = block(planeBody)->getEdgeNormal(edge1);
 
-		ContactConnector* matched = matchContactConnector(
-			getPrimitive(edgeBody)->getBody(),
-			getPrimitive(planeBody)->getBody(),
-			EDGE_EDGE_PLANE_PAIR,
-			edgeNormal0,
-			edgeNormal1);
+		ContactConnector* matched = matchContactConnector(getPrimitive(edgeBody)->getBody(),
+		    getPrimitive(planeBody)->getBody(), EDGE_EDGE_PLANE_PAIR, edgeNormal0, edgeNormal1);
 
 		const G3D::Vector3& gridSize = getPrimitive(edgeBody)->getGeometry()->getGridSize();
 		float edgeLength = gridSize[edgeNormal0 % 3];
 		NormalId plane = planeID;
 
-		matched->setEdgeEdgePlane(
-			block(edgeBody)->getEdgeVertex(edge0),
-			block(planeBody)->getEdgeVertex(edge1),
-			edgeNormal0,
-			edgeNormal1,
-			plane,
-			edgeLength);
+		matched->setEdgeEdgePlane(block(edgeBody)->getEdgeVertex(edge0), block(planeBody)->getEdgeVertex(edge1),
+		    edgeNormal0, edgeNormal1, plane, edgeLength);
 	}
 
 	int BlockBlockContact::intersectRectQuad(G3D::Vector2& planeRect, G3D::Vector2 (&otherQuad)[4])
@@ -339,13 +332,12 @@ namespace RBX
 				{
 					for (int j = 3; j >= 0; j--)
 					{
-						if (quadCrossRect[i][j] != quadCrossRect[i][(j + 3) % 4] && rectCrossQuad[j][i] != rectCrossQuad[j][(i + 1) % 4])
+						if (quadCrossRect[i][j] != quadCrossRect[i][(j + 3) % 4] &&
+						    rectCrossQuad[j][i] != rectCrossQuad[j][(i + 1) % 4])
 						{
-							loadGeoPairEdgeEdgePlane(
-								bOther,
-								bPlane,
-								block(bOther)->faceVertexToEdge(otherPlaneID, (j + 3) % 4),
-								block(bPlane)->faceVertexToEdge(planeID, i));
+							loadGeoPairEdgeEdgePlane(bOther, bPlane,
+							    block(bOther)->faceVertexToEdge(otherPlaneID, (j + 3) % 4),
+							    block(bPlane)->faceVertexToEdge(planeID, i));
 							foundCounter++;
 						}
 					}
@@ -357,11 +349,14 @@ namespace RBX
 
 	int BlockBlockContact::computePlaneContact()
 	{
-		if (feature[0] >= 0) {
+		if (feature[0] >= 0)
+		{
 			planeID = (NormalId)feature[0];
 			bPlane = 0;
 			bOther = 1;
-		} else {
+		}
+		else
+		{
 			planeID = (NormalId)feature[1];
 			bPlane = 1;
 			bOther = 0;
@@ -375,7 +370,8 @@ namespace RBX
 		otherPlaneID = Math::getClosestObjectNormalId(-n, otherFrame.rotation);
 		G3D::Vector2 planeRect = planeBlock.getProjectedVertex(*planeBlock.getFaceVertex(planeID, 0), planeID);
 		G3D::Vector2 otherQuad[4];
-		for (int i = 0; i < 4; i++) {
+		for (int i = 0; i < 4; i++)
+		{
 			const G3D::Vector3& v = *otherBlock.getFaceVertex(otherPlaneID, i);
 			G3D::Vector3 world = otherToPlane.pointToWorldSpace(v);
 			otherQuad[i] = otherBlock.getProjectedVertex(world, planeID);
@@ -409,8 +405,8 @@ namespace RBX
 		float b0Radius = ball(0)->getRadius();
 		float b1Radius = ball(1)->getRadius();
 
-		G3D::Vector3 delta = getPrimitive(1)->getBody()->getPVUnsafe().position.translation
-			- getPrimitive(0)->getBody()->getPVUnsafe().position.translation;
+		G3D::Vector3 delta = getPrimitive(1)->getBody()->getPVUnsafe().position.translation -
+		                     getPrimitive(0)->getBody()->getPVUnsafe().position.translation;
 		float b0b1RadiusSum = b0Radius + b1Radius;
 
 		if (b0b1RadiusSum > Math::longestVector3Component(delta))
@@ -441,12 +437,12 @@ namespace RBX
 	}
 
 	Contact::Contact(Primitive* prim0, Primitive* prim1)
-		: Edge(prim0, prim1),
-		lastContactStep(-1),
-		steppingIndex(-1),
-		jointK(0),
-		elasticJointK(0),
-		kFriction(0)
+	    : Edge(prim0, prim1),
+	      lastContactStep(-1),
+	      steppingIndex(-1),
+	      jointK(0),
+	      elasticJointK(0),
+	      kFriction(0)
 	{
 	}
 
@@ -457,8 +453,7 @@ namespace RBX
 		c = NULL;
 	}
 
-	ContactConnector::ContactConnector(float _k, float _kNeg, float _kFriction)
-		: geoPair()
+	ContactConnector::ContactConnector(float _k, float _kNeg, float _kFriction) : geoPair()
 	{
 		k = _k;
 		kNeg = _kNeg;
@@ -468,16 +463,14 @@ namespace RBX
 		threshold = 0;
 		forceMagLast = 0;
 	}
-}
 
-namespace RBX
-{
-float Contact::contactFeatureHitRatio()
-{
-	int n = contactFeatureMatches + contactFeatureMisses;
-	if (n == 0) return -1.0f;
-	return (float)contactFeatureMatches / n;
-}
+	float Contact::contactFeatureHitRatio()
+	{
+		int n = contactFeatureMatches + contactFeatureMisses;
+		if (n == 0)
+			return -1.0f;
+		return (float)contactFeatureMatches / n;
+	}
 }
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
@@ -486,8 +479,8 @@ namespace RBX
 {
 	// their own).
 
-	bool BallBlockContact::computeIsColliding(int& onBorder, G3D::Vector3int16& clip, G3D::Vector3& projectionInBlock,
-		float overlapIgnored)
+	bool BallBlockContact::computeIsColliding(
+	    int& onBorder, G3D::Vector3int16& clip, G3D::Vector3& projectionInBlock, float overlapIgnored)
 	{
 		Primitive* ballPrimitive = ballPrim();
 		Primitive* blockPrimitive = blockPrim();
@@ -553,28 +546,19 @@ namespace RBX
 
 namespace RBX
 {
-	void BlockBlockContact::loadGeoPairPointPlane(int pointBody, int planeBody, int pointID, NormalId pointFaceID, NormalId planeFaceID)
+	void BlockBlockContact::loadGeoPairPointPlane(
+	    int pointBody, int planeBody, int pointID, NormalId pointFaceID, NormalId planeFaceID)
 	{
-		ContactConnector* matched = matchContactConnector(
-			getPrimitive(pointBody)->getBody(),
-			getPrimitive(planeBody)->getBody(),
-			POINT_PLANE_PAIR,
-			pointID,
-			planeFaceID);
+		ContactConnector* matched = matchContactConnector(getPrimitive(pointBody)->getBody(),
+		    getPrimitive(planeBody)->getBody(), POINT_PLANE_PAIR, pointID, planeFaceID);
 
-		matched->getGeoPair().setPointPlane(
-			planeFaceID,
-			pointID,
-			static_cast<Block*>(getPrimitive(pointBody)->getGeometry())->getFaceVertex(pointFaceID, pointID),
-			static_cast<Block*>(getPrimitive(planeBody)->getGeometry())->getFaceVertex(planeFaceID, 0));
+		matched->getGeoPair().setPointPlane(planeFaceID, pointID,
+		    static_cast<Block*>(getPrimitive(pointBody)->getGeometry())->getFaceVertex(pointFaceID, pointID),
+		    static_cast<Block*>(getPrimitive(planeBody)->getGeometry())->getFaceVertex(planeFaceID, 0));
 	}
 
-}
-
-namespace RBX
-{
-	// Direct geometry-pointer load: Edge::prim0[i] (+0xc) -> Primitive::geometry (+0x9c).
-	#define GEO_BLOCK(i) ((Block*)(*(char**)(*(char**)((char*)this + 0xc + 4*(i)) + 0x9c)))
+// Direct geometry-pointer load: Edge::prim0[i] (+0xc) -> Primitive::geometry (+0x9c).
+#define GEO_BLOCK(i) ((Block*)(*(char**)(*(char**)((char*)this + 0xc + 4 * (i)) + 0x9c)))
 
 	void BlockBlockContact::loadGeoPairEdgeEdge(int b0, int b1, int edge0, int edge1)
 	{

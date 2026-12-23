@@ -46,21 +46,15 @@ namespace RBX
 		// 0056c590 (`ret 8`): Type(typeName, type, "token" 0082f650) 004897a0, vtable 0082f648, allItems / enumCount /
 		// enumCountMSB zeroed, then allEnums().push_back (004213a0) and allEnumsByName()[&name] = this (005644a0).
 		EnumDescriptor::EnumDescriptor(const char* typeName, const type_info& type)
-			: Type(typeName, type, "token"),
-			  allItems(),
-			  enumCount(0),
-			  enumCountMSB(0)
+		    : Type(typeName, type, "token"),
+		      allItems(),
+		      enumCount(0),
+		      enumCountMSB(0)
 		{
 			allEnums().push_back(this);
 			allEnumsByName()[&name] = this;
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		// 0056ca70: "Object" 00821634, type descriptor 00937010 (boost::shared_ptr<DescribedBase>)
 		template<>
 		const Type& Type::singleton<boost::shared_ptr<DescribedBase> >()
@@ -164,6 +158,7 @@ namespace RBX
 			static Type type("Table", typeid(ValueCollection));
 			return type;
 		}
+
 		// 0056d020: "Tuple" 0082f6e8, 00946340 (.?AUTuple@Reflection@RBX@@), untagged, atexit 007fd2e0.
 		// TypeSingletonsBoot2008.cpp holds an INFERRED stand-in Type("Tuple", typeid(Tuple), "Complex") that says the exe has
 		// none; this is the exe body. Guarded so the two never both define the specialization (proposal: drop the stand-in).
@@ -187,12 +182,15 @@ namespace RBX
 		// 0056bee0
 		XmlElement* PropertyDescriptor::write(const DescribedBase* instance, bool ignoreWriteProtection) const
 		{
-			if (!ignoreWriteProtection) {
-				if (isReadOnly()) {
+			if (!ignoreWriteProtection)
+			{
+				if (isReadOnly())
+				{
 					return NULL;
 				}
 
-				if (!canStreamWrite()) {
+				if (!canStreamWrite())
+				{
 					return NULL;
 				}
 			}
@@ -205,19 +203,14 @@ namespace RBX
 
 			return element;
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		// 0056c650 ??0PropertyDescriptor@Reflection@RBX@@IAE@AAVClassDescriptor@12@ABVType@12@PBD2W4Functionality@012@@Z
-		PropertyDescriptor::PropertyDescriptor(ClassDescriptor& classDescriptor, const Type& type, const char* name, const char* category, Functionality flags)
-			: MemberDescriptor(classDescriptor, name, category),
-			  bIsPublic(flags & UI),
-			  bCanStreamWrite((flags & STREAMING) >> 2),
-			  type(type)
+		PropertyDescriptor::PropertyDescriptor(ClassDescriptor& classDescriptor, const Type& type, const char* name,
+		    const char* category, Functionality flags)
+		    : MemberDescriptor(classDescriptor, name, category),
+		      bIsPublic(flags & UI),
+		      bCanStreamWrite((flags & STREAMING) >> 2),
+		      type(type)
 		{
 			classDescriptor.PropertyContainer::declare(this);
 		}
@@ -226,12 +219,16 @@ namespace RBX
 
 // body; the allItems vector and Type base destruction are inline in the target).
 
-namespace RBX { namespace Reflection {
-EnumDescriptor::~EnumDescriptor()
+namespace RBX
 {
-    allEnums().erase(std::find(allEnums().begin(), allEnums().end(), this));
+	namespace Reflection
+	{
+		EnumDescriptor::~EnumDescriptor()
+		{
+			allEnums().erase(std::find(allEnums().begin(), allEnums().end(), this));
+		}
+	}
 }
-}}
 
 // 2008-06 native RBX::Reflection::EnumDescriptor members of the reflection type unit (0056bf90..0056c520 lies
 // between the signal unit 0056a590..0056bd8f and the TypedPropertyDescriptor/Value rows of Inferred_0056f0b0.cpp).
@@ -240,13 +237,15 @@ EnumDescriptor::~EnumDescriptor()
 
 // 00491480
 
-namespace RBX {
-namespace Reflection {
-std::string PropertyDescriptor::getStringValue(const DescribedBase* instance) const
+namespace RBX
 {
-	hasStringValue();
-	return std::string("");
-}
+	namespace Reflection
+	{
+		std::string PropertyDescriptor::getStringValue(const DescribedBase* instance) const
+		{
+			hasStringValue();
+			return std::string("");
+		}
 
-}
+	}
 }

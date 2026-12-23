@@ -5,33 +5,30 @@
 
 const char* currentThreadName();
 
-LogManager::LogManager(const char* label)
-    : log(0), threadId(GetCurrentThreadId()), name(label)
-{
-}
+LogManager::LogManager(const char* label) : log(0), threadId(GetCurrentThreadId()), name(label) {}
 
-ThreadLogManager::ThreadLogManager() : LogManager(currentThreadName())
-{
-}
+ThreadLogManager::ThreadLogManager() : LogManager(currentThreadName()) {}
 
-namespace {
-boost::thread_specific_ptr<ThreadLogManager>* threadLogs;
-boost::once_flag threadLogsOnce = BOOST_ONCE_INIT;
-
-void initializeThreadLogs()
+namespace
 {
-    static boost::thread_specific_ptr<ThreadLogManager> storage;
-    threadLogs = &storage;
-}
+	boost::thread_specific_ptr<ThreadLogManager>* threadLogs;
+	boost::once_flag threadLogsOnce = BOOST_ONCE_INIT;
+
+	void initializeThreadLogs()
+	{
+		static boost::thread_specific_ptr<ThreadLogManager> storage;
+		threadLogs = &storage;
+	}
 }
 
 ThreadLogManager* currentThreadLogManager()
 {
-    boost::call_once(initializeThreadLogs, threadLogsOnce);
-    ThreadLogManager* manager = threadLogs->get();
-    if (!manager) {
-        manager = new ThreadLogManager;
-        threadLogs->reset(manager);
-    }
-    return manager;
+	boost::call_once(initializeThreadLogs, threadLogsOnce);
+	ThreadLogManager* manager = threadLogs->get();
+	if (!manager)
+	{
+		manager = new ThreadLogManager;
+		threadLogs->reset(manager);
+	}
+	return manager;
 }

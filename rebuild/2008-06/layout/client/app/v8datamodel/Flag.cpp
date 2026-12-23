@@ -65,36 +65,39 @@ namespace RBX
 		{
 			if (PartInstance* handle = getHandle())
 			{
-				flagTouched = PartInstance::event_Touched.connect(handle, boost::bind(&Flag::onEvent_flagTouched, this, _1), 10);
+				flagTouched =
+				    PartInstance::event_Touched.connect(handle, boost::bind(&Flag::onEvent_flagTouched, this, _1), 10);
 			}
 		}
 	}
-}
 
-namespace RBX
-{
 	const char sFlag[] = "Flag"; // 00843c90 (doDeclare 005a0320, classDescriptor 005c3880, constructor setName)
 
 	// Template members the shared headers only declare (same definitions as Team.cpp / SpawnLocation.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
 	static Reflection::PropDescriptor<Flag, BrickColor> prop_Color(
-		"TeamColor",
-		"Data",
-		&Flag::getTeamColor,
-		&Flag::setTeamColor,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "TeamColor", "Data", &Flag::getTeamColor, &Flag::setTeamColor, Reflection::PropertyDescriptor::STANDARD);
 
 	BrickColor Flag::getTeamColor() const
 	{
@@ -106,12 +109,9 @@ namespace RBX
 		return p->getNeutral() ? false : (p->getTeamColor() != getTeamColor());
 	}
 
-	Flag::~Flag()
-	{
-	}
+	Flag::~Flag() {}
 
-	Flag::Flag()
-		: timer(NULL)
+	Flag::Flag() : timer(NULL)
 	{
 		setName(sFlag);
 	}
@@ -121,10 +121,7 @@ namespace RBX
 		teamColor = color;
 		raisePropertyChanged(prop_Color);
 	}
-}
 
-namespace RBX
-{
 	void Flag::onEvent_flagTouched(boost::shared_ptr<Instance> other)
 	{
 		Instance* parent = other->getParent();
@@ -171,17 +168,20 @@ extern "C" void fn_00800310(void)
 }
 
 // INFERRED: type descriptors 0x92907c (source) / 0x92e15c (target) are unnamed; stand-in polymorphic classes.
-struct Node {
+struct Node
+{
 	virtual ~Node() {}
-	char pad[0x100];   // INFERRED: pad so parent sits at +0x104 (vptr at +0)
+
+	char pad[0x100]; // INFERRED: pad so parent sits at +0x104 (vptr at +0)
 	Node* parent;
 };
-struct FoundNode : Node {};
+
+struct FoundNode : Node
+{
+};
 
 // INFERRED: walks parent chain to first ancestor castable to FoundNode, returns fn_0045de20(it)
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template void RBX::Name::callDoDeclare<RBX::sFlag>();
 
 namespace RBX
@@ -193,4 +193,5 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
+
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Flag, RBX::Tool, RBX::sFlag>::Creator::create() const;

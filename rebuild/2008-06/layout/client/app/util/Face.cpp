@@ -16,15 +16,18 @@ namespace RBX
 		protected:
 			G3D::Vector2 perturbation;
 			bool bulge[2];
+
 		public:
-			Face()                                                // 004f2030
+			Face() // 004f2030
 			{
 				perturbation.x = G3D::uniformRandom(-BrickMesh::normalPerturbation, BrickMesh::normalPerturbation);
 				perturbation.y = G3D::uniformRandom(-BrickMesh::normalPerturbation, BrickMesh::normalPerturbation);
 				bulge[0] = G3D::uniformRandom() > 0.5f;
 				bulge[1] = G3D::uniformRandom() > 0.5f;
 			}
-			void operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2&, const G3D::Vector3& size, const G3D::Vector2int16&)
+
+			void operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2&, const G3D::Vector3& size,
+			    const G3D::Vector2int16&)
 			{
 				if (vertex.x > 0)
 					vertex.x -= BrickMesh::bevel;
@@ -47,7 +50,8 @@ namespace RBX
 		class Side : public Face
 		{
 		public:
-			void operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2&, const G3D::Vector3& size, const G3D::Vector2int16&)
+			void operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2&, const G3D::Vector3& size,
+			    const G3D::Vector2int16&)
 			{
 				if (vertex.x > 0)
 					vertex.x -= BrickMesh::bevel;
@@ -64,8 +68,9 @@ namespace RBX
 			}
 		};
 
-		PBBBuilder::PBBBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, G3D::Vector3 size, RenderSurfaceTypes surfaceTypes)
-			: LevelBuilder(level, size, surfaceTypes)
+		PBBBuilder::PBBBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, G3D::Vector3 size,
+		    RenderSurfaceTypes surfaceTypes)
+		    : LevelBuilder(level, size, surfaceTypes)
 		{
 			strips.x = std::max<int>(1, size.x / 6.0f);
 			strips.y = std::max<int>(1, size.y / 6.0f);
@@ -113,7 +118,8 @@ namespace RBX
 
 		PBBMesh::PBBMesh(const G3D::Vector3& size, NormalId decalFace)
 		{
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level = new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
+			    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
 			levels.push_back(level);
 
 			PBBBuilder builder(level, size, RenderSurfaceTypes());
@@ -122,7 +128,8 @@ namespace RBX
 
 		PBBMesh::PBBMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
 		{
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level = new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
+			    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
 			levels.push_back(level);
 
 			PBBBuilder builder(level, size, RenderSurfaceTypes());
@@ -132,7 +139,7 @@ namespace RBX
 	}
 }
 
-#undef _RELEASEASSERT   // the 2008 Face bodies carry no release asserts (fuzzyContainsInExtrusion 00649830, cornersAligned 006498b0, getAxis)
+#undef _RELEASEASSERT // the 2008 Face bodies carry no release asserts (fuzzyContainsInExtrusion 00649830, cornersAligned 006498b0, getAxis)
 
 namespace RBX
 {
@@ -231,7 +238,7 @@ namespace RBX
 	{
 		RBXASSERT(tolerance > 0.0);
 
-		float toleranceSquared = tolerance*tolerance;
+		float toleranceSquared = tolerance * tolerance;
 
 		for (int i = 0; i < 4; ++i)
 		{
@@ -275,11 +282,8 @@ namespace RBX
 			maxL[i] = G3D::max(f0max, f1max);
 		}
 
-		return Face(
-			(normal * minL[1]) + (v2 * minL[1]) + this->c0,
-			(normal * minL[1]) + (v2 * minL[0]) + this->c0,
-			(normal * maxL[1]) + (v2 * minL[0]) + this->c0,
-			(normal * maxL[1]) + (v2 * minL[1]) + this->c0);
+		return Face((normal * minL[1]) + (v2 * minL[1]) + this->c0, (normal * minL[1]) + (v2 * minL[0]) + this->c0,
+		    (normal * maxL[1]) + (v2 * minL[0]) + this->c0, (normal * maxL[1]) + (v2 * minL[1]) + this->c0);
 	}
 
 	Face Face::fromExtentsSide(const Extents& e, NormalId faceId)
@@ -308,8 +312,5 @@ namespace RBX
 		}
 		return face;
 	}
-}
 
-namespace RBX
-{
 }

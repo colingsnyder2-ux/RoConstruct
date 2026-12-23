@@ -22,7 +22,9 @@
 #include "util/ContentProvider.h"
 #include "lua.h"
 
-typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,DHTMLWindow,RBX::Lua::FunctionRef>,boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,boost::_bi::value<RBX::Lua::FunctionRef> > > F;
+typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, DHTMLWindow, RBX::Lua::FunctionRef>,
+    boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >, boost::_bi::value<RBX::Lua::FunctionRef> > >
+    F;
 
 namespace RBX
 {
@@ -37,11 +39,8 @@ namespace RBX
 			lua_State* L;
 
 		public:
-			LuaArguments(lua_State* L, int offset)
-				: offset(offset),
-				  L(L)
-			{
-			}
+			LuaArguments(lua_State* L, int offset) : offset(offset), L(L) {}
+
 			virtual size_t size() const;
 			virtual void get(int index, Reflection::Value& value) const;
 
@@ -67,12 +66,14 @@ namespace RBX
 		};
 	}
 }
+
 // @005aa000 pushTable<vector<Value>::const_iterator> (200 B)
 template int RBX::Lua::LuaArguments::pushTable<std::vector<RBX::Reflection::Value>::const_iterator>(
-	std::vector<RBX::Reflection::Value>::const_iterator, std::vector<RBX::Reflection::Value>::const_iterator, lua_State* const);
+    std::vector<RBX::Reflection::Value>::const_iterator, std::vector<RBX::Reflection::Value>::const_iterator,
+    lua_State* const);
 template int RBX::Lua::LuaArguments::pushTable<std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator>(
-	std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator, std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator,
-	lua_State* const);
+    std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator,
+    std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator, lua_State* const);
 
 namespace RBX
 {
@@ -158,7 +159,8 @@ namespace RBX
 
 			if (value.isType<boost::shared_ptr<Reflection::DescribedBase> >())
 			{
-				SharedPtrBridge<Reflection::DescribedBase>::push(L, value.cast<const boost::shared_ptr<Reflection::DescribedBase>&>());
+				SharedPtrBridge<Reflection::DescribedBase>::push(
+				    L, value.cast<const boost::shared_ptr<Reflection::DescribedBase>&>());
 				return 1;
 			}
 
@@ -172,7 +174,8 @@ namespace RBX
 			{
 				const Reflection::Tuple& tuple = value.cast<const Reflection::Tuple&>();
 				int count = 0;
-				for (Reflection::ValueCollection::const_iterator iter = tuple.values.begin(), end = tuple.values.end(); iter != end; ++iter)
+				for (Reflection::ValueCollection::const_iterator iter = tuple.values.begin(), end = tuple.values.end();
+				    iter != end; ++iter)
 					count += push(*iter, L);
 				return count;
 			}
@@ -180,7 +183,7 @@ namespace RBX
 			if (value.isType<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >())
 			{
 				boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > instances =
-					value.cast<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >();
+				    value.cast<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >();
 				if (instances)
 					return pushTable(instances->begin(), instances->end(), L);
 
@@ -197,11 +200,15 @@ namespace RBX
 
 // INFERRED: the exe only has Bridge<shared_ptr<Node>, true> (593be0 on_index, 005aaa30/005ab6c0 registerClass); instantiating SharedPtrBridge<Node> would add the non-existent Bridge<..., false> base members, so it is omitted.
 
-template boost::function0<void, std::allocator<boost::function_base> >::function0(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+template boost::function0<void, std::allocator<boost::function_base> >::function0(
+    F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
 template void RBX::Name::callDoDeclare<RBX::sLocalScript>();
 template class RBX::Lua::Bridge<RBX::Lua::EnumDescriptorItemPtr, true>;
-template bool RBX::Lua::Bridge<RBX::Lua::EnumDescriptorItemPtr, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+template bool RBX::Lua::Bridge<RBX::Lua::EnumDescriptorItemPtr, true>::getValue<RBX::Reflection::Value>(
+    lua_State*, size_t, RBX::Reflection::Value&);
 template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>;
-template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>::getValue<RBX::Reflection::Value>(
+    lua_State*, size_t, RBX::Reflection::Value&);
 template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>;
-template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>::getValue<RBX::Reflection::Value>(
+    lua_State*, size_t, RBX::Reflection::Value&);

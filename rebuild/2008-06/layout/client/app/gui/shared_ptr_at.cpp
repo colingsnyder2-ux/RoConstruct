@@ -9,7 +9,5 @@
 #include <boost/any.hpp>
 #include "v8tree/Instance.h"
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template boost::shared_ptr<RBX::Instance> const & std::vector<boost::shared_ptr<RBX::Instance>,
-    std::allocator<boost::shared_ptr<RBX::Instance> > >::at(unsigned int)const;
+template boost::shared_ptr<RBX::Instance> const& std::vector<boost::shared_ptr<RBX::Instance>,
+    std::allocator<boost::shared_ptr<RBX::Instance> > >::at(unsigned int) const;

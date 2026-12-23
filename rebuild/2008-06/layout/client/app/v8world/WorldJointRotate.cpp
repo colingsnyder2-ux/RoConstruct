@@ -7,22 +7,16 @@
 
 namespace RBX
 {
-	RotateJoint::RotateJoint(Primitive* axlePrim, Primitive* holePrim, const G3D::CoordinateFrame& c0,
-	                         const G3D::CoordinateFrame& c1)
-		: MultiJoint(axlePrim, holePrim, c0, c1, 2),
-		  rotateConnector(NULL)
+	RotateJoint::RotateJoint(
+	    Primitive* axlePrim, Primitive* holePrim, const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1)
+	    : MultiJoint(axlePrim, holePrim, c0, c1, 2),
+	      rotateConnector(NULL)
 	{
 	}
 
-	RotateJoint::RotateJoint()
-		: MultiJoint(2),
-		  rotateConnector(NULL)
-	{
-	}
+	RotateJoint::RotateJoint() : MultiJoint(2), rotateConnector(NULL) {}
 
-	RotateJoint::~RotateJoint()
-	{
-	}
+	RotateJoint::~RotateJoint() {}
 
 	void RotateJoint::removeFromKernel()
 	{
@@ -63,22 +57,22 @@ namespace RBX
 		}
 	}
 
-	RotatePJoint::RotatePJoint(Primitive* axlePrim, Primitive* holePrim, const G3D::CoordinateFrame& c0,
-	                           const G3D::CoordinateFrame& c1)
-		: DynamicRotateJoint(axlePrim, holePrim, c0, c1)
+	RotatePJoint::RotatePJoint(
+	    Primitive* axlePrim, Primitive* holePrim, const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1)
+	    : DynamicRotateJoint(axlePrim, holePrim, c0, c1)
 	{
 	}
 
-	RotateVJoint::RotateVJoint(Primitive* axlePrim, Primitive* holePrim, const G3D::CoordinateFrame& c0,
-	                           const G3D::CoordinateFrame& c1)
-		: DynamicRotateJoint(axlePrim, holePrim, c0, c1)
+	RotateVJoint::RotateVJoint(
+	    Primitive* axlePrim, Primitive* holePrim, const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1)
+	    : DynamicRotateJoint(axlePrim, holePrim, c0, c1)
 	{
 	}
 
 	// unit-local pattern. INFERRED: 00645e59 `sub eax, 6` (ROTATE), 00645e65 `sub eax, 1` -> new 0xc8 with EH state 2
 
 	RotateJoint* RotateJoint::surfaceTypeToJoint(SurfaceType surfaceType, Primitive* axlePrim, Primitive* holePrim,
-	                                             const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1)
+	    const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1)
 	{
 		switch (surfaceType)
 		{

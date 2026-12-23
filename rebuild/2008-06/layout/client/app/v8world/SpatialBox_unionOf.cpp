@@ -18,6 +18,7 @@ namespace RBX
 	{
 		return Vector3int32(std::min(b.x, a.x), std::min(b.y, a.y), std::min(b.z, a.z));
 	}
+
 	static __forceinline Vector3int32 vmax(const Vector3int32& a, const Vector3int32& b)
 	{
 		return Vector3int32(std::max(b.x, a.x), std::max(b.y, a.y), std::max(b.z, a.z));
@@ -73,13 +74,10 @@ namespace RBX
 namespace RBX
 {
 	// 0064d300
-	SimJobStage::SimJobStage(IStage* upstream, World* world)
-		: IWorldStage(upstream, new Kernel(this), world)
-	{
-	}
+	SimJobStage::SimJobStage(IStage* upstream, World* world) : IWorldStage(upstream, new Kernel(this), world) {}
 }
 
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::SimJob *> >;
-template class std::allocator<RBX::SimJob *>;
-template class std::allocator<std::_List_nod<RBX::SimJob *,std::allocator<RBX::SimJob *> >::_Node *>;
-template class std::allocator<std::_List_nod<RBX::SimJob *,std::allocator<RBX::SimJob *> >::_Node>;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::SimJob*> >;
+template class std::allocator<RBX::SimJob*>;
+template class std::allocator<std::_List_nod<RBX::SimJob*, std::allocator<RBX::SimJob*> >::_Node*>;
+template class std::allocator<std::_List_nod<RBX::SimJob*, std::allocator<RBX::SimJob*> >::_Node>;

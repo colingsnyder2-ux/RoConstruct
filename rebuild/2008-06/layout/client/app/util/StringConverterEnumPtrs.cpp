@@ -7,19 +7,22 @@
 namespace RBX
 {
 	template<>
-	std::string StringConverter<const Lua::AllEnumDescriptors*>::convertToString(const Lua::AllEnumDescriptors* const& value)
+	std::string StringConverter<const Lua::AllEnumDescriptors*>::convertToString(
+	    const Lua::AllEnumDescriptors* const& value)
 	{
 		return "Enums";
 	}
 
 	template<>
-	std::string StringConverter<const Reflection::EnumDescriptor*>::convertToString(const Reflection::EnumDescriptor* const& value)
+	std::string StringConverter<const Reflection::EnumDescriptor*>::convertToString(
+	    const Reflection::EnumDescriptor* const& value)
 	{
 		return value->name.c_str();
 	}
 
 	template<>
-	std::string StringConverter<const Reflection::EnumDescriptor::Item*>::convertToString(const Reflection::EnumDescriptor::Item* const& value)
+	std::string StringConverter<const Reflection::EnumDescriptor::Item*>::convertToString(
+	    const Reflection::EnumDescriptor::Item* const& value)
 	{
 		return value->name.c_str();
 	}

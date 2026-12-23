@@ -1,9 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "util/NativeContentProvider.h"
 #include "script/ScriptContext.h"
@@ -64,7 +59,8 @@ namespace RBX
 		const char* safe_lua_tostring(lua_State* thread, int index)
 		{
 			const char* value = lua_tolstring(thread, index, 0);
-			if (!value) {
+			if (!value)
+			{
 				std::string message("String expected");
 				throw std::runtime_error(message);
 			}
@@ -90,9 +86,11 @@ namespace RBX
 	int ScriptContext::printidentity(lua_State* L)
 	{
 		if (lua_isstring(L, -1))
-			StandardOut::singleton()->print(MESSAGE_OUTPUT, "%s %d", lua_tostring(L, -1), Security::Context::current().identity);
+			StandardOut::singleton()->print(
+			    MESSAGE_OUTPUT, "%s %d", lua_tostring(L, -1), Security::Context::current().identity);
 		else
-			StandardOut::singleton()->print(MESSAGE_OUTPUT, "Current identity is %d", Security::Context::current().identity);
+			StandardOut::singleton()->print(
+			    MESSAGE_OUTPUT, "Current identity is %d", Security::Context::current().identity);
 		return 0;
 	}
 
@@ -103,7 +101,8 @@ namespace RBX
 		int top = lua_gettop(thread);
 		ContentId id(path);
 		const std::string& file = ServiceProvider::create<ContentProvider>(&getContext(thread))->getFile(id);
-		if (luaL_loadfile(thread, file.c_str()) != 0) lua_error(thread);
+		if (luaL_loadfile(thread, file.c_str()) != 0)
+			lua_error(thread);
 		lua_call(thread, 0, LUA_MULTRET);
 		return lua_gettop(thread) - top;
 	}
@@ -123,16 +122,16 @@ namespace RBX
 
 		switch (n)
 		{
-			case 0:
+		case 0:
 			return Success;
 
-			case 1:
+		case 1:
 			if (!RobloxExtraSpace::get(thread)->yieldCaptured)
 				yieldEvent->queueWaiter(thread);
 
 			return Yield;
 
-			default:
+		default:
 			reportError(thread);
 			return Error;
 		}
@@ -142,7 +141,8 @@ namespace RBX
 unsigned int RBX::ScriptContext::getThreadCount() const
 {
 	void* p = globalState;
-	if (p != 0) {
+	if (p != 0)
+	{
 		return **(int**)((char*)p - 0xc);
 	}
 	return 0;
@@ -150,7 +150,9 @@ unsigned int RBX::ScriptContext::getThreadCount() const
 
 namespace RBX
 {
-	void ScriptContext::call(const Lua::FunctionRef& f, boost::function1<unsigned int, lua_State*, std::allocator<boost::function_base> > pushArguments, boost::function2<void, lua_State*, unsigned int, std::allocator<boost::function_base> > readResults)
+	void ScriptContext::call(const Lua::FunctionRef& f,
+	    boost::function1<unsigned int, lua_State*, std::allocator<boost::function_base> > pushArguments,
+	    boost::function2<void, lua_State*, unsigned int, std::allocator<boost::function_base> > readResults)
 	{
 		if (f.empty())
 			throw std::runtime_error("Cannot call a nil function");
@@ -232,20 +234,24 @@ void ScriptContext::startScript(boost::shared_ptr<Script> script)
 
 namespace RBX
 {
-	Reflection::BoundProp<bool, true> ScriptContext::propScriptsDisabled("ScriptsDisabled", "State", &ScriptContext::scriptsDisabled, &ScriptContext::onChangedScriptEnabled, Reflection::PropertyDescriptor::UI);   // 00976b7c
+	Reflection::BoundProp<bool, true> ScriptContext::propScriptsDisabled("ScriptsDisabled", "State",
+	    &ScriptContext::scriptsDisabled, &ScriptContext::onChangedScriptEnabled,
+	    Reflection::PropertyDescriptor::UI); // 00976b7c
 }
 
 RBX::ScriptContext::ScriptContext()
-	: globalState(NULL), scripts(std::less<Script*>()),
-	nextPendingScripts(boost::posix_time::second_clock::local_time()),
-	scriptsDisabled(false), exeTime0(0), exeTime1(0), exeState(0)
+    : globalState(NULL),
+      scripts(std::less<Script*>()),
+      nextPendingScripts(boost::posix_time::second_clock::local_time()),
+      scriptsDisabled(false),
+      exeTime0(0),
+      exeTime1(0),
+      exeState(0)
 {
 	setName("Script Context");
 }
-RBX::ScriptContext::~ScriptContext() {}
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
+RBX::ScriptContext::~ScriptContext() {}
 
 namespace RBX
 {
@@ -256,7 +262,8 @@ namespace RBX
 		lua_gettable(L, LUA_GLOBALSINDEX);
 		Instance* instance = (Instance*)lua_touserdata(L, -1);
 		lua_pop(L, 1);
-		Lua::SharedPtrBridge<Reflection::DescribedBase>::push(L, shared_from(ServiceProvider::create<Stats::StatsService>(instance)));
+		Lua::SharedPtrBridge<Reflection::DescribedBase>::push(
+		    L, shared_from(ServiceProvider::create<Stats::StatsService>(instance)));
 		return 1;
 	}
 
@@ -266,7 +273,7 @@ struct S;
 
 int __cdecl invoke(S* s, int x)
 {
-	return (*reinterpret_cast<int (__cdecl **)(int)>(s))(x);
+	return (*reinterpret_cast<int(__cdecl**)(int)>(s))(x);
 }
 
 using namespace RBX;
@@ -276,7 +283,7 @@ using namespace RBX::Soundscape;
 
 template<>
 inline bool RBX::Reflection::TypedPropertyDescriptor<int>::equalValues(
-	const RBX::Reflection::DescribedBase* a, const RBX::Reflection::DescribedBase* b) const
+    const RBX::Reflection::DescribedBase* a, const RBX::Reflection::DescribedBase* b) const
 {
 	return getValue(a) == getValue(b);
 }
@@ -361,10 +368,11 @@ static void pushLuaValue(ConstProperty p, lua_State* L)
 		return;
 	}
 
-	if (p.getDescriptor().type == Type::singleton<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >())
+	if (p.getDescriptor().type ==
+	    Type::singleton<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >())
 	{
 		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > objects =
-			p.getValue<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >();
+		    p.getValue<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >();
 		if (objects)
 		{
 			std::vector<boost::shared_ptr<Instance> >::const_iterator iter = objects->begin();
@@ -391,7 +399,8 @@ static void pushLuaValue(ConstProperty p, lua_State* L)
 	if (enumDesc)
 	{
 		int val = enumDesc->getEnumValue(p.getInstance());
-		for (std::vector<const EnumDescriptor::Item*>::const_iterator it = enumDesc->enumDescriptor.begin(); it != enumDesc->enumDescriptor.end(); ++it)
+		for (std::vector<const EnumDescriptor::Item*>::const_iterator it = enumDesc->enumDescriptor.begin();
+		    it != enumDesc->enumDescriptor.end(); ++it)
 		{
 			if ((*it)->value == val)
 			{
@@ -416,10 +425,8 @@ static void pushLuaValue(ConstProperty p, lua_State* L)
 		return;
 	}
 
-	throw std::runtime_error(G3D::format(
-		"Unable to get property %s, type %s",
-		descriptor.name.c_str(),
-		descriptor.type.name.c_str()));
+	throw std::runtime_error(
+	    G3D::format("Unable to get property %s, type %s", descriptor.name.c_str(), descriptor.type.name.c_str()));
 }
 
 static void assignLuaValue(Property p, lua_State* L, int index)
@@ -514,20 +521,20 @@ static void assignLuaValue(Property p, lua_State* L, int index)
 		if (Bridge<EnumDescriptorItemPtr, false>::getValue(L, index, item))
 		{
 			if (!enumDesc->setEnumItem(p.getInstance(), *item))
-				throw std::runtime_error(G3D::format("Invalid type %s for enum %s", item->owner.name.c_str(),
-				enumDesc->name.c_str()));
+				throw std::runtime_error(
+				    G3D::format("Invalid type %s for enum %s", item->owner.name.c_str(), enumDesc->name.c_str()));
 		}
 		else if (lua_isnumber(L, index))
 		{
 			if (!enumDesc->setEnumValue(p.getInstance(), lua_tointeger(L, index)))
-				throw std::runtime_error(G3D::format("Invalid value %d for enum %s", lua_tointeger(L, index),
-				enumDesc->name.c_str()));
+				throw std::runtime_error(
+				    G3D::format("Invalid value %d for enum %s", lua_tointeger(L, index), enumDesc->name.c_str()));
 		}
 		else if (lua_isstring(L, index))
 		{
 			if (!enumDesc->setStringValue(p.getInstance(), lua_tostring(L, index)))
-				throw std::runtime_error(G3D::format("Invalid value \"%s\" for enum %s", lua_tostring(L, index),
-				enumDesc->name.c_str()));
+				throw std::runtime_error(
+				    G3D::format("Invalid value \"%s\" for enum %s", lua_tostring(L, index), enumDesc->name.c_str()));
 		}
 		else
 		{
@@ -544,20 +551,24 @@ static void assignLuaValue(Property p, lua_State* L, int index)
 	}
 
 	const PropertyDescriptor& descriptor = p.getDescriptor();
-	throw std::runtime_error(G3D::format("Unable to set property %s, type %s", descriptor.name.c_str(),
-		descriptor.type.name.c_str()));
+	throw std::runtime_error(
+	    G3D::format("Unable to set property %s, type %s", descriptor.name.c_str(), descriptor.type.name.c_str()));
 }
 
 // a lot of stack space gets wasted for some reason
 
-namespace RBX { namespace Lua {
-		template bool Bridge<EnumDescriptorItemPtr, false>::getValue<EnumDescriptorItemPtr>(lua_State*, size_t,
-			EnumDescriptorItemPtr&);
+namespace RBX
+{
+	namespace Lua
+	{
+		template bool Bridge<EnumDescriptorItemPtr, false>::getValue<EnumDescriptorItemPtr>(
+		    lua_State*, size_t, EnumDescriptorItemPtr&);
 		template bool SharedPtrBridge<Reflection::DescribedBase>::getPtr<boost::shared_ptr<Reflection::DescribedBase> >(
-			lua_State*, size_t, boost::shared_ptr<Reflection::DescribedBase>&);
-}}
+		    lua_State*, size_t, boost::shared_ptr<Reflection::DescribedBase>&);
+	}
 
-namespace RBX { namespace Reflection {
+	namespace Reflection
+	{
 		template<typename T>
 		T ConstProperty::getValue() const
 		{
@@ -579,20 +590,20 @@ namespace RBX { namespace Reflection {
 		template boost::shared_ptr<Instance> ConstProperty::getValue<boost::shared_ptr<Instance> >() const;
 		template boost::shared_ptr<DescribedBase> ConstProperty::getValue<boost::shared_ptr<DescribedBase> >() const;
 		template Lua::FunctionRef ConstProperty::getValue<Lua::FunctionRef>() const;
-		template boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >
-			ConstProperty::getValue<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >() const;
+		template boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > ConstProperty::getValue<
+		    boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >() const;
 		template void Property::setValue<std::string>(const std::string&);
 		template void Property::setValue<Soundscape::SoundId>(const Soundscape::SoundId&);
 		template void Property::setValue<TextureId>(const TextureId&);
 		template void Property::setValue<Lua::FunctionRef>(const Lua::FunctionRef&);
 		template void Property::setValue<boost::shared_ptr<Instance> >(const boost::shared_ptr<Instance>&);
 		template void Property::setValue<boost::shared_ptr<DescribedBase> >(const boost::shared_ptr<DescribedBase>&);
-}}
+	}
+	class Instance;
+}
 
-namespace RBX { class Instance; }
-
-template boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > >
-	RBX::Reflection::Value::cast<boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > > >() const;
+template boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > > RBX::Reflection::Value::cast<
+    boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > > >() const;
 
 // INFERRED: the body at 0x49eef0 only runs the Network::Peer base constructor and stores vtable
 extern "C" void __fastcall fn_004b4640(void* self); // RBX::Network::Peer::Peer()
@@ -626,50 +637,59 @@ namespace RBX
 	{
 		return Creatable<Instance>::create<Class>();
 	}
-}
 
-namespace RBX
-{
 	template const Name& Name::declare<sContentProvider>();
 	template NonFactoryProduct<Instance, sContentProvider>::NonFactoryProduct();
 }
 
-template class std::_Tree<std::_Tmap_traits<RBX::ContentId, RBX::ContentProvider::CachedContent,
-	std::less<RBX::ContentId>,
-	std::allocator<std::pair<const RBX::ContentId, RBX::ContentProvider::CachedContent> >, false> >;
+template class std::_Tree<
+    std::_Tmap_traits<RBX::ContentId, RBX::ContentProvider::CachedContent, std::less<RBX::ContentId>,
+        std::allocator<std::pair<const RBX::ContentId, RBX::ContentProvider::CachedContent> >, false> >;
 
 template std::list<RBX::ContentProvider::FailedUrl>::iterator std::list<RBX::ContentProvider::FailedUrl>::erase(
-	std::list<RBX::ContentProvider::FailedUrl>::const_iterator, std::list<RBX::ContentProvider::FailedUrl>::const_iterator);
+    std::list<RBX::ContentProvider::FailedUrl>::const_iterator,
+    std::list<RBX::ContentProvider::FailedUrl>::const_iterator);
 
 template std::list<RBX::ContentRequest>::iterator std::list<RBX::ContentRequest>::erase(
-	std::list<RBX::ContentRequest>::const_iterator);
+    std::list<RBX::ContentRequest>::const_iterator);
 
 namespace RBX
 {
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() {}
+	FactoryProduct<C, D, N>::FactoryProduct()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const RBX::Name& FactoryProduct<C, D, N>::className() { return RBX::Name::declare<N>(); }
+	const RBX::Name& FactoryProduct<C, D, N>::className()
+	{
+		return RBX::Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 }
 
 namespace R = RBX::Reflection;
 
 template R::ClassDescriptor& R::Described<RBX::ScriptContext, RBX::sScriptContext,
-	RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext> >::classDescriptor();
+    RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext> >::classDescriptor();
 
 template R::BoundFuncDesc<RBX::ScriptContext, void(double), 1>::BoundFuncDesc(
-	R::BoundFuncDesc<RBX::ScriptContext, void(double), 1>::FunctionSig, const char*, const char*,
-	R::FunctionDescriptor::Security);
+    R::BoundFuncDesc<RBX::ScriptContext, void(double), 1>::FunctionSig, const char*, const char*,
+    R::FunctionDescriptor::Security);
 
 typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::ScriptContext>,
-	boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::ScriptContext> > > > ScriptContextSharedBind;
+    boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::ScriptContext> > > >
+    ScriptContextSharedBind;
 
 #ifdef SCRIPTCONTEXT_HEADER_DECLARES_ONHOOK
 // 008346a8 (runtime_error(const string&) 00409d50, _CxxThrowException with 008d1bc8). INFERRED: the name onHook.
@@ -677,7 +697,8 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::ScriptContext>,
 
 namespace RBX
 {
-	template boost::shared_ptr<Reflection::Metadata::Classes> __cdecl Creatable<Instance>::create<Reflection::Metadata::Classes>();
+	template boost::shared_ptr<Reflection::Metadata::Classes> __cdecl Creatable<Instance>::create<
+	    Reflection::Metadata::Classes>();
 
 }
 
@@ -685,14 +706,15 @@ typedef boost::shared_ptr<RBX::RunService> SA;
 typedef boost::shared_ptr<RBX::DataModel> SB;
 typedef void (*Fn)(SA, SB, int, int);
 
-template boost::_bi::bind_t<void, Fn, boost::_bi::list_av_4<SA, SB, boost::arg<1>, boost::arg<2> >::type>
-	boost::bind<void, SA, SB, int, int, SA, SB, boost::arg<1>, boost::arg<2> >(Fn, SA, SB, boost::arg<1>, boost::arg<2>);
+template boost::_bi::bind_t<void, Fn, boost::_bi::list_av_4<SA, SB, boost::arg<1>, boost::arg<2> >::type> boost::bind<
+    void, SA, SB, int, int, SA, SB, boost::arg<1>, boost::arg<2> >(Fn, SA, SB, boost::arg<1>, boost::arg<2>);
 
 namespace RBX
 {
 	template<>
 	template<>
-	inline boost::shared_ptr<Reflection::Metadata::Properties> Creatable<Instance>::create<Reflection::Metadata::Properties>() // dnr: inline (select-any) so the header-side implicit copies and this one fold (LNK4006 dup cut)
+	inline boost::shared_ptr<Reflection::Metadata::Properties> Creatable<Instance>::create<Reflection::Metadata::
+	        Properties>() // dnr: inline (select-any) so the header-side implicit copies and this one fold (LNK4006 dup cut)
 	{
 		return boost::shared_ptr<Reflection::Metadata::Properties>(new Reflection::Metadata::Properties(), Deleter());
 	}
@@ -715,8 +737,10 @@ namespace RBX
 		ContentId id(Lua::safe_lua_tostring(thread, -1));
 		const std::string& file = ServiceProvider::create<ContentProvider>(&getContext(thread))->getFile(id);
 		int results;
-		if (luaL_loadfile(thread, file.c_str()) == 0) results = 1;
-		else {
+		if (luaL_loadfile(thread, file.c_str()) == 0)
+			results = 1;
+		else
+		{
 			lua_pushnil(thread);
 			lua_insert(thread, -2);
 			results = 2;
@@ -728,15 +752,17 @@ namespace RBX
 template class boost::date_time::counted_time_rep<boost::posix_time::millisec_posix_time_system_config>;
 template class boost::scoped_ptr<RBX::Lua::YieldingThreads>;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Lua::YieldingThreads::WaitingThread> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Script *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Script*> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<boost::shared_ptr<RBX::Script> > >;
-template class std::_Tree<std::_Tset_traits<RBX::Script *,std::less<RBX::Script *>,std::allocator<RBX::Script *>,0> >;
-template class std::_Vector_val<RBX::Lua::YieldingThreads::WaitingThread,std::allocator<RBX::Lua::YieldingThreads::WaitingThread> >;
-template class std::allocator<RBX::Script *>;
-template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::Script *,std::less<RBX::Script *>,std::allocator<RBX::Script *>,0> >::_Node *>;
+template class std::_Tree<std::_Tset_traits<RBX::Script*, std::less<RBX::Script*>, std::allocator<RBX::Script*>, 0> >;
+template class std::_Vector_val<RBX::Lua::YieldingThreads::WaitingThread,
+    std::allocator<RBX::Lua::YieldingThreads::WaitingThread> >;
+template class std::allocator<RBX::Script*>;
+template class std::allocator<
+    std::_Tree_nod<std::_Tset_traits<RBX::Script*, std::less<RBX::Script*>, std::allocator<RBX::Script*>, 0> >::_Node*>;
 template ContentId Reflection::TypedPropertyDescriptor<ContentId>::getValue(const Reflection::DescribedBase*) const;
-template class RBX::Lua::Bridge<G3D::CoordinateFrame,1>;
-template class RBX::Lua::Bridge<G3D::Vector3,1>;
+template class RBX::Lua::Bridge<G3D::CoordinateFrame, 1>;
+template class RBX::Lua::Bridge<G3D::Vector3, 1>;
 template class RBX::Lua::SharedPtrBridge<RBX::Reflection::SignalInstance>;
 template class RBX::Reflection::TypedPropertyDescriptor<G3D::Color3>;
 template class RBX::Reflection::TypedPropertyDescriptor<G3D::CoordinateFrame>;
@@ -753,11 +779,14 @@ template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::Lua::
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>::GetSet>;
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId>::GetSet>;
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Instance> >::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Reflection::DescribedBase> >::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > const > >::GetSet>;
+template class std::auto_ptr<
+    RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<RBX::Reflection::DescribedBase> >::GetSet>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<boost::shared_ptr<
+    std::vector<boost::shared_ptr<RBX::Instance>, std::allocator<boost::shared_ptr<RBX::Instance> > > const> >::GetSet>;
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::string >::GetSet>;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Selection, RBX::Instance, RBX::sSelection>::Creator::create() const;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::string>::GetSet>;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Selection, RBX::Instance,
+    RBX::sSelection>::Creator::create() const;
 template class std::map<RBX::ContentId, RBX::ContentProvider::CachedContent>;
 template std::list<RBX::ContentProvider::FailedUrl>::list();
 template void std::list<RBX::ContentProvider::FailedUrl>::push_front(const RBX::ContentProvider::FailedUrl&);
@@ -772,13 +801,17 @@ template class boost::detail::sp_counted_impl_p<std::string>;
 template boost::shared_ptr<const std::string>::shared_ptr(std::string*);
 template void boost::shared_ptr<const std::string>::reset(std::string*);
 template RBX::DescribedCreatable<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext>::DescribedCreatable();
-template const RBX::Name& RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext>::getClassName() const;
+template const RBX::Name& RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext>::getClassName()
+    const;
 template boost::scoped_ptr<RBX::Lua::YieldingThreads>::~scoped_ptr();
 template struct boost::detail::function::void_function_obj_invoker0<ScriptContextSharedBind, void>;
-template struct boost::detail::function::functor_manager<ScriptContextSharedBind, std::allocator<boost::function_base> >;
-template class boost::_bi::bind_t<void,void (__cdecl*)(boost::shared_ptr<void>,boost::shared_ptr<void>),boost::_bi::list2<boost::_bi::value<boost::shared_ptr<void> >,boost::_bi::value<boost::shared_ptr<void> > > >;
+template struct boost::detail::function::functor_manager<ScriptContextSharedBind,
+    std::allocator<boost::function_base> >;
+template class boost::_bi::bind_t<void, void(__cdecl*)(boost::shared_ptr<void>, boost::shared_ptr<void>),
+    boost::_bi::list2<boost::_bi::value<boost::shared_ptr<void> >, boost::_bi::value<boost::shared_ptr<void> > > >;
 template class RBX::Lua::Bridge<RBX::BrickColor, true>;
-template bool RBX::Lua::Bridge<RBX::BrickColor, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+template bool RBX::Lua::Bridge<RBX::BrickColor, true>::getValue<RBX::Reflection::Value>(
+    lua_State*, size_t, RBX::Reflection::Value&);
 
 using namespace RBX;
 
@@ -957,7 +990,7 @@ int ScriptContext::settings(lua_State* thread)
 }
 
 ScriptContext::ScriptImpersonator::ScriptImpersonator(lua_State* thread)
-	: Security::Impersonator(getThreadIdentity(thread))
+    : Security::Impersonator(getThreadIdentity(thread))
 {
 }
 
@@ -1003,21 +1036,19 @@ namespace RBX
 		template class SingletonBridge<EnumDescriptorItemPtr>;
 		template class SharedPtrBridge<Reflection::DescribedBase>;
 		template class SharedPtrBridge<Reflection::SignalInstance>;
-		template bool Bridge<G3D::CoordinateFrame, true>::getValue<Reflection::Value>(lua_State*, size_t, Reflection::Value&);
+		template bool Bridge<G3D::CoordinateFrame, true>::getValue<Reflection::Value>(
+		    lua_State*, size_t, Reflection::Value&);
 		template bool Bridge<G3D::Vector3, true>::getValue<Reflection::Value>(lua_State*, size_t, Reflection::Value&);
 		template bool Bridge<G3D::Color3, true>::getValue<Reflection::Value>(lua_State*, size_t, Reflection::Value&);
 		template bool Bridge<BrickColor, true>::getValue<Reflection::Value>(lua_State*, size_t, Reflection::Value&);
 		template bool Bridge<boost::shared_ptr<Reflection::DescribedBase>, false>::getValue<Reflection::Value>(
-			lua_State*,
-			size_t,
-			Reflection::Value&);
-		template bool SharedPtrBridge<Reflection::DescribedBase>::getPtr<Reflection::Value>(lua_State*, size_t, Reflection::Value&);
+		    lua_State*, size_t, Reflection::Value&);
+		template bool SharedPtrBridge<Reflection::DescribedBase>::getPtr<Reflection::Value>(
+		    lua_State*, size_t, Reflection::Value&);
 	}
-}
 
-namespace RBX
-{
-	boost::function0<void> background_function(const boost::function0<void>& threadfunc, const char* name, int priority);
+	boost::function0<void> background_function(
+	    const boost::function0<void>& threadfunc, const char* name, int priority);
 
 	void ScriptContext::setTimeout(double seconds)
 	{
@@ -1030,7 +1061,8 @@ namespace RBX
 		{
 			if (!exeThread)
 			{
-				exeThread.reset(new boost::thread(background_function(boost::bind(&ScriptContext::watchdog, shared_from(this)), "ScriptContext Timeout", 0)));
+				exeThread.reset(new boost::thread(background_function(
+				    boost::bind(&ScriptContext::watchdog, shared_from(this)), "ScriptContext Timeout", 0)));
 
 				if (globalState)
 					lua_sethook(globalState, ScriptContext::scriptHook, LUA_MASKCOUNT, 1000);
@@ -1082,9 +1114,6 @@ namespace R = RBX::Reflection;
 #ifdef SCRIPTCONTEXT_HEADER_DECLARES_ONHOOK
 // 008346a8 (runtime_error(const string&) 00409d50, _CxxThrowException with 008d1bc8). INFERRED: the name onHook.
 #endif
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 
 namespace RBX
 {

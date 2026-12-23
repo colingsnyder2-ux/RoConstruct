@@ -2,7 +2,7 @@
 #include "v8datamodel/Teams.h"
 #include <algorithm>
 #include "Network/Players.h" // native Network::Players (ServiceProvider::find<Players>, 00491d50)
-#include "Network/Player.h"  // native Network::Player (getNeutral/getTeamColor, setTeamColor 00494600, setNeutral 00494620)
+#include "Network/Player.h" // native Network::Player (getNeutral/getTeamColor, setTeamColor 00494600, setNeutral 00494620)
 
 // getTeamColorForHumanoid 005d6180: native ModelInstance, Instance::findFirstChildOfType<Humanoid> (005d5f40) and the
 // native 2008 Humanoid (humanoid/Humanoid2008.h only; never together with humanoid/Humanoid.h).
@@ -17,31 +17,41 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as DecalBases.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
 	// Dynamic initializers 007f6270 (RebalanceTeams, 0097a1c8) and 007f62a0 (GetTeams, 0097a208).
-	static Reflection::BoundFuncDesc<Teams, void(void), 0> teams_rebalanceTeamsFunction(&Teams::rebalanceTeams, "RebalanceTeams", Reflection::FunctionDescriptor::NeedTrustedCaller); // 2008 pushes security 0
-	static Reflection::BoundFuncDesc<Teams, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void), 0> func_teams(&Teams::getTeams, "GetTeams", Reflection::FunctionDescriptor::NeedTrustedCaller); // 2008 pushes security 0
+	static Reflection::BoundFuncDesc<Teams, void(void), 0> teams_rebalanceTeamsFunction(&Teams::rebalanceTeams,
+	    "RebalanceTeams", Reflection::FunctionDescriptor::NeedTrustedCaller); // 2008 pushes security 0
+	static Reflection::BoundFuncDesc<Teams, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void),
+	    0>
+	    func_teams(
+	        &Teams::getTeams, "GetTeams", Reflection::FunctionDescriptor::NeedTrustedCaller); // 2008 pushes security 0
 
-	Teams::Teams()
-		: teams(std::vector<boost::shared_ptr<Instance> >())
+	Teams::Teams() : teams(std::vector<boost::shared_ptr<Instance> >())
 	{
 		setName(sTeams);
 	}
 
-	Teams::~Teams()
-	{
-	}
+	Teams::~Teams() {}
 
 	bool Teams::askAddChild(const Instance* instance) const
 	{
@@ -196,4 +206,5 @@ namespace RBX
 }
 
 template void RBX::Name::callDoDeclare<RBX::sTeams>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::DebugSettings, RBX::GlobalSettings::Item, RBX::sDebugSettings>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::DebugSettings, RBX::GlobalSettings::Item,
+    RBX::sDebugSettings>::Creator::create() const;

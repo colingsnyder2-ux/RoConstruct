@@ -11,21 +11,21 @@ namespace RBX
 
 	char sGroupDragTool[] = "GroupDragTool";
 
-	template<> struct NativeToolText<GroupDragTool>
+	template<>
+	struct NativeToolText<GroupDragTool>
 	{
 		static const char* get() { return sGroupDragTool; }
 	};
 
-	GroupDragTool::GroupDragTool(PartInstance* mousePart, const G3D::Vector3&, const std::vector<boost::weak_ptr<PartInstance> >& partArray, Workspace* workspace)
-		: Named<MouseCommand, sGroupDragTool>(workspace),
-		  dragging(false)
+	GroupDragTool::GroupDragTool(PartInstance* mousePart, const G3D::Vector3&,
+	    const std::vector<boost::weak_ptr<PartInstance> >& partArray, Workspace* workspace)
+	    : Named<MouseCommand, sGroupDragTool>(workspace),
+	      dragging(false)
 	{
 		megaDragger.reset(new MegaDragger(mousePart, partArray, static_cast<RootInstance*>(workspace)));
 	}
 
-	GroupDragTool::~GroupDragTool()
-	{
-	}
+	GroupDragTool::~GroupDragTool() {}
 
 	const std::string GroupDragTool::getCursorName() const
 	{
@@ -62,7 +62,8 @@ namespace RBX
 		G3D::Vector3 hit;
 
 		if (captured() && dragging && megaDragger->mousePartAlive() &&
-			Math::intersectRayPlane(getSearchRay(uiEvent), G3D::Plane(G3D::Vector3::unitY(), G3D::Vector3::zero()), hit))
+		    Math::intersectRayPlane(
+		        getSearchRay(uiEvent), G3D::Plane(G3D::Vector3::unitY(), G3D::Vector3::zero()), hit))
 		{
 			hit = megaDragger->hitObjectOrPlane(uiEvent);
 			megaDragger->continueDragging();
@@ -101,7 +102,8 @@ namespace RBX
 		return NULL;
 	}
 
-	template<> const Name& Named<MouseCommand, sGroupDragTool>::getName() const
+	template<>
+	const Name& Named<MouseCommand, sGroupDragTool>::getName() const
 	{
 		return NativeToolName<GroupDragTool>::get();
 	}

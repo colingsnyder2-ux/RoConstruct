@@ -18,10 +18,7 @@ private:
 	HINTERNET request;
 
 public:
-	WinHttpRequest_source(HINTERNET request)
-		: request(request)
-	{
-	}
+	WinHttpRequest_source(HINTERNET request) : request(request) {}
 
 public:
 	int read(char* s, int n)
@@ -49,10 +46,7 @@ public:
 	std::string& s;
 
 public:
-	String_sink(std::string& s)
-		: s(s)
-	{
-	}
+	String_sink(std::string& s) : s(s) {}
 
 public:
 	int write(const char* c, int n)
@@ -69,22 +63,15 @@ namespace RBX
 		HINTERNET handle;
 
 	public:
-		WinHttpHandle(HINTERNET handle)
-			: handle(handle)
-		{
-		}
-		~WinHttpHandle()
-		{
-			WinHttpCloseHandle(handle);
-		}
-		operator HINTERNET() const
-		{
-			return handle;
-		}
+		WinHttpHandle(HINTERNET handle) : handle(handle) {}
+
+		~WinHttpHandle() { WinHttpCloseHandle(handle); }
+
+		operator HINTERNET() const { return handle; }
 	};
 
-	void Http::httpGetPostWinHttp(bool isPost, std::istream& data, bool compressData, const char* additionalHeaders,
-		std::string& response)
+	void Http::httpGetPostWinHttp(
+	    bool isPost, std::istream& data, bool compressData, const char* additionalHeaders, std::string& response)
 	{
 		if (url.size() == 0)
 			throw std::runtime_error("empty url");
@@ -98,24 +85,27 @@ namespace RBX
 		{
 			throwIfFailure(session != NULL, "WinHttpOpen");
 			bool secure = crack.GetScheme() == ATL_URL_SCHEME_HTTPS;
-			WinHttpHandle connection = WinHttpConnect(session, ATL::CComBSTR(ATL::CStringA(crack.GetHostName())),
-				crack.GetPortNumber(), 0);
+			WinHttpHandle connection =
+			    WinHttpConnect(session, ATL::CComBSTR(ATL::CStringA(crack.GetHostName())), crack.GetPortNumber(), 0);
 			{
 				throwIfFailure(connection != NULL, "WinHttpConnect");
 				std::string path = crack.GetUrlPath();
 				path += crack.GetExtraInfo();
 				WinHttpHandle request = WinHttpOpenRequest(connection, isPost ? L"POST" : L"GET",
-					ATL::CComBSTR(path.c_str()), NULL, NULL, NULL, secure ? WINHTTP_FLAG_SECURE : 0);
+				    ATL::CComBSTR(path.c_str()), NULL, NULL, NULL, secure ? WINHTTP_FLAG_SECURE : 0);
 
 				throwIfFailure(request != NULL, "WinHttpOpenRequest");
 				if (additionalHeaders)
-					throwIfFailure(WinHttpAddRequestHeaders(request, ATL::CComBSTR(additionalHeaders), -1,
-						WINHTTP_ADDREQ_FLAG_ADD) == TRUE, "WinHttpAddRequestHeaders");
-				throwIfFailure(WinHttpAddRequestHeaders(request, L"Accept-Encoding: gzip\r\n", -1,
-					WINHTTP_ADDREQ_FLAG_ADD) == TRUE, "WinHttpAddRequestHeaders failed");
+					throwIfFailure(WinHttpAddRequestHeaders(
+					                   request, ATL::CComBSTR(additionalHeaders), -1, WINHTTP_ADDREQ_FLAG_ADD) == TRUE,
+					    "WinHttpAddRequestHeaders");
+				throwIfFailure(WinHttpAddRequestHeaders(
+				                   request, L"Accept-Encoding: gzip\r\n", -1, WINHTTP_ADDREQ_FLAG_ADD) == TRUE,
+				    "WinHttpAddRequestHeaders failed");
 				boost::iostreams::gzip_params gzipParams(boost::iostreams::zlib::default_compression);
 				if (!isPost)
-					throwIfFailure(WinHttpSendRequest(request, NULL, 0, NULL, 0, 0, 0) == TRUE, "WinHttpSendRequest failed");
+					throwIfFailure(
+					    WinHttpSendRequest(request, NULL, 0, NULL, 0, 0, 0) == TRUE, "WinHttpSendRequest failed");
 				else
 				{
 					std::string uploadData;
@@ -125,7 +115,8 @@ namespace RBX
 						if (compressData)
 						{
 							throwIfFailure(WinHttpAddRequestHeaders(request, L"Content-Encoding: gzip\r\n", -1,
-								WINHTTP_ADDREQ_FLAG_ADD) == TRUE, "HttpAddRequestHeaders failed");
+							                   WINHTTP_ADDREQ_FLAG_ADD) == TRUE,
+							    "HttpAddRequestHeaders failed");
 							out.push(boost::iostreams::basic_gzip_compressor<>(gzipParams));
 						}
 						out.push(String_sink(uploadData));
@@ -135,22 +126,26 @@ namespace RBX
 					{
 						int err = e.error();
 						int zerr = e.zlib_error_code();
-						throw std::runtime_error(G3D::format("Upload GZip error %d, ZLib error %d, \"%s\"", err, zerr, url.c_str()));
+						throw std::runtime_error(
+						    G3D::format("Upload GZip error %d, ZLib error %d, \"%s\"", err, zerr, url.c_str()));
 					}
 					std::string::size_type length = uploadData.size();
 					if (length > 10000)
 					{
 						std::string sizeHeader = G3D::format("Roblox-Content-Size: %d\r\n", length);
 						throwIfFailure(WinHttpAddRequestHeaders(request, ATL::CComBSTR(sizeHeader.c_str()), -1,
-							WINHTTP_ADDREQ_FLAG_ADD) == TRUE, "WinHttpAddRequestHeaders failed");
+						                   WINHTTP_ADDREQ_FLAG_ADD) == TRUE,
+						    "WinHttpAddRequestHeaders failed");
 						boost::scoped_ptr<MD5Hasher> hasher(MD5Hasher::create());
 						hasher->addData(uploadData);
 						std::string hashHeader = G3D::format("Roblox-Content-Hash: %s\r\n", hasher->c_str());
 						throwIfFailure(WinHttpAddRequestHeaders(request, ATL::CComBSTR(hashHeader.c_str()), -1,
-							WINHTTP_ADDREQ_FLAG_ADD) == TRUE, "WinHttpAddRequestHeaders failed");
+						                   WINHTTP_ADDREQ_FLAG_ADD) == TRUE,
+						    "WinHttpAddRequestHeaders failed");
 					}
-					throwIfFailure(WinHttpSendRequest(request, NULL, 0, (void*)uploadData.c_str(), length, length, 0) == TRUE,
-						"WinHttpSendRequest failed");
+					throwIfFailure(
+					    WinHttpSendRequest(request, NULL, 0, (void*)uploadData.c_str(), length, length, 0) == TRUE,
+					    "WinHttpSendRequest failed");
 				}
 				throwIfFailure(WinHttpReceiveResponse(request, NULL) == TRUE, "WinHttpReceiveResponse");
 				try
@@ -168,7 +163,8 @@ namespace RBX
 				{
 					int err = e.error();
 					int zerr = e.zlib_error_code();
-					throw std::runtime_error(G3D::format("GZip error %d, ZLib error %d, \"%s\"", err, zerr, url.c_str()));
+					throw std::runtime_error(
+					    G3D::format("GZip error %d, ZLib error %d, \"%s\"", err, zerr, url.c_str()));
 				}
 				catch (boost::iostreams::zlib_error& e)
 				{
@@ -178,8 +174,9 @@ namespace RBX
 				int status = -1;
 				{
 					DWORD length = sizeof(status);
-					throwIfFailure(WinHttpQueryHeaders(request, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER, NULL,
-						&status, &length, NULL) == TRUE, "WinHttpQueryHeaders");
+					throwIfFailure(WinHttpQueryHeaders(request, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
+					                   NULL, &status, &length, NULL) == TRUE,
+					    "WinHttpQueryHeaders");
 				}
 				if (status != 200)
 				{

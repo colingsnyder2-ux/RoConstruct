@@ -11,6 +11,7 @@ namespace
 	struct AddPrimitive
 	{
 		std::vector<RBX::Primitive*>* out;
+
 		void operator()(boost::shared_ptr<RBX::Instance> child) const
 		{
 			if (RBX::PartInstance* part = dynamic_cast<RBX::PartInstance*>(child.get()))
@@ -26,7 +27,7 @@ namespace RBX
 		if (this)
 			if (ModelInstance* model = dynamic_cast<ModelInstance*>(getParent()))
 			{
-				AddPrimitive visitor = { &primitives };
+				AddPrimitive visitor = {&primitives};
 				model->visitChildren(visitor);
 			}
 	}

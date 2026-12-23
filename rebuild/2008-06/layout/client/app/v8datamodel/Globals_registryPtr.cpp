@@ -3,5 +3,6 @@ struct Registry;
 
 Registry* g_registry = 0;
 
-extern "C" {
+extern "C"
+{
 }

@@ -6,6 +6,7 @@ namespace RBX
 {
 	class SimJob;
 	class Assembly;
+
 	SimJob* getMechanismFromPrimitive_005e50c0(const Primitive* primitive)
 	{
 		Assembly* assembly;

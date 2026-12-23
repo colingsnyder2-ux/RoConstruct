@@ -11,41 +11,40 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as Team.cpp / Sparkles.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
 	Reflection::SignalDesc<ClickDetector, void(void)> ClickDetector::event_MouseClick("MouseClick");
-	static Reflection::PropDescriptor<ClickDetector, bool> desc_FrontendMouseClick(
-		"FrontendMouseClick",
-		"Behavior",
-		&ClickDetector::getFrontendMouseClick,
-		&ClickDetector::setFrontendMouseClick,
-		Reflection::PropertyDescriptor::STREAMING);
-	Reflection::BoundProp<float, 1> ClickDetector::prop_MaxActivationDistance(
-		"MaxActivationDistance",
-		"Data",
-		&ClickDetector::maxActivationDistance,
-		Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<ClickDetector, bool> desc_FrontendMouseClick("FrontendMouseClick", "Behavior",
+	    &ClickDetector::getFrontendMouseClick, &ClickDetector::setFrontendMouseClick,
+	    Reflection::PropertyDescriptor::STREAMING);
+	Reflection::BoundProp<float, 1> ClickDetector::prop_MaxActivationDistance("MaxActivationDistance", "Data",
+	    &ClickDetector::maxActivationDistance, Reflection::PropertyDescriptor::STANDARD);
 
-	ClickDetector::ClickDetector()
-		: zeroInitialized(0),
-		  maxActivationDistance(32.0f)
+	ClickDetector::ClickDetector() : zeroInitialized(0), maxActivationDistance(32.0f)
 	{
 		setName("ClickDetector");
 	}
 
-	ClickDetector::~ClickDetector()
-	{
-	}
+	ClickDetector::~ClickDetector() {}
 
 	bool ClickDetector::askSetParent(const Instance* instance) const
 	{

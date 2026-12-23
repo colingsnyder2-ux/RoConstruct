@@ -13,28 +13,25 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as TimerService.cpp).
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 }
 
 using namespace RBX;
 
-static Reflection::PropDescriptor<DebrisService, int> prop_MaxItems(
-	"MaxItems",
-	"Data",
-	&DebrisService::getMaxItems,
-	&DebrisService::setMaxItems,
-	Reflection::PropertyDescriptor::STANDARD);
+static Reflection::PropDescriptor<DebrisService, int> prop_MaxItems("MaxItems", "Data", &DebrisService::getMaxItems,
+    &DebrisService::setMaxItems, Reflection::PropertyDescriptor::STANDARD);
 static Reflection::BoundFuncDesc<DebrisService, void(boost::shared_ptr<Instance>, double), 2> func_AddItem(
-	&DebrisService::addItem,
-	"AddItem",
-	"item",
-	"lifetime",
-	10.0,
-	Reflection::FunctionDescriptor::NeedTrustedCaller);
+    &DebrisService::addItem, "AddItem", "item", "lifetime", 10.0, Reflection::FunctionDescriptor::NeedTrustedCaller);
 
 static void cleanup(boost::weak_ptr<Instance> item)
 {
@@ -52,12 +49,7 @@ static void cleanup(boost::weak_ptr<Instance> item)
 
 namespace RBX
 {
-	DebrisService::DebrisService()
-		: Base(static_cast<const char*>(sDebrisService)),
-		maxItems(300),
-		timer(NULL)
-	{
-	}
+	DebrisService::DebrisService() : Base(static_cast<const char*>(sDebrisService)), maxItems(300), timer(NULL) {}
 
 	void DebrisService::setMaxItems(int value)
 	{
@@ -100,13 +92,7 @@ namespace RBX
 
 		timer = ServiceProvider::create<TimerService>(newProvider);
 	}
-}
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-
-namespace RBX
-{
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
@@ -118,8 +104,10 @@ namespace RBX
 template class boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::Instance> > >;
 template class boost::_bi::value<boost::shared_ptr<RBX::Instance> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<boost::weak_ptr<RBX::Instance> > >;
-template class std::_Deque_const_iterator<boost::weak_ptr<RBX::Instance>,std::allocator<boost::weak_ptr<RBX::Instance> >,1>;
-template class std::_Deque_iterator<boost::weak_ptr<RBX::Instance>,std::allocator<boost::weak_ptr<RBX::Instance> >,1>;
-template class std::deque<boost::weak_ptr<RBX::Instance>,std::allocator<boost::weak_ptr<RBX::Instance> > >;
+template class std::_Deque_const_iterator<boost::weak_ptr<RBX::Instance>,
+    std::allocator<boost::weak_ptr<RBX::Instance> >, 1>;
+template class std::_Deque_iterator<boost::weak_ptr<RBX::Instance>, std::allocator<boost::weak_ptr<RBX::Instance> >, 1>;
+template class std::deque<boost::weak_ptr<RBX::Instance>, std::allocator<boost::weak_ptr<RBX::Instance> > >;
 template void RBX::Name::callDoDeclare<RBX::sDebrisService>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::DebrisService, RBX::Instance, RBX::sDebrisService>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::DebrisService, RBX::Instance,
+    RBX::sDebrisService>::Creator::create() const;

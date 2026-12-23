@@ -8,20 +8,24 @@
 
 namespace RBX
 {
-template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const {
-    MouseCommand* command = dataModel->getWorkspace()->getCurrentMouseCommand();
-    if (command) return typeid(Tool) == typeid(*command);
-    return false;
-}
+	template<class Tool, class Base>
+	bool TToolVerb<Tool, Base>::isChecked() const
+	{
+		MouseCommand* command = dataModel->getWorkspace()->getCurrentMouseCommand();
+		if (command)
+			return typeid(Tool) == typeid(*command);
+		return false;
+	}
+
 #define RBX_TOOL_CHECKED(T) template bool TToolVerb<T, RunStateVerb>::isChecked() const;
-RBX_TOOL_CHECKED(GlueTool)
-RBX_TOOL_CHECKED(WeldTool)
-RBX_TOOL_CHECKED(StudsTool)
-RBX_TOOL_CHECKED(InletTool)
-RBX_TOOL_CHECKED(HingeTool)
-RBX_TOOL_CHECKED(RightMotorTool)
-RBX_TOOL_CHECKED(LeftMotorTool)
-RBX_TOOL_CHECKED(OscillateMotorTool)
-RBX_TOOL_CHECKED(ModelSetFrontTool)
+	RBX_TOOL_CHECKED(GlueTool)
+	RBX_TOOL_CHECKED(WeldTool)
+	RBX_TOOL_CHECKED(StudsTool)
+	RBX_TOOL_CHECKED(InletTool)
+	RBX_TOOL_CHECKED(HingeTool)
+	RBX_TOOL_CHECKED(RightMotorTool)
+	RBX_TOOL_CHECKED(LeftMotorTool)
+	RBX_TOOL_CHECKED(OscillateMotorTool)
+	RBX_TOOL_CHECKED(ModelSetFrontTool)
 #undef RBX_TOOL_CHECKED
 }

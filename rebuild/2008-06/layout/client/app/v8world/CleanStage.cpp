@@ -5,8 +5,7 @@
 
 namespace RBX
 {
-	CleanStage::CleanStage(IStage* upstream, World* world)
-		: IWorldStage(upstream, new JointStage(this, world), world)
+	CleanStage::CleanStage(IStage* upstream, World* world) : IWorldStage(upstream, new JointStage(this, world), world)
 	{
 	}
 

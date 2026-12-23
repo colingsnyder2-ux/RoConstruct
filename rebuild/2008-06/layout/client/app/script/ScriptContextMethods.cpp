@@ -27,12 +27,17 @@ boost::shared_ptr<RBX::Instance> sub_004236d0(const boost::shared_ptr<RBX::Insta
 	return boost::dynamic_pointer_cast<RBX::Script>(source);
 }
 
-struct Name {
+struct Name
+{
 	int pad;
 	std::string value;
 	const char* text() const;
 };
-const char* Name::text() const { return value.c_str(); }
+
+const char* Name::text() const
+{
+	return value.c_str();
+}
 
 using namespace RBX;
 
@@ -53,7 +58,8 @@ namespace RBX
 	template<typename U>
 	bool Association<Associated>::contains() const
 	{
-		return items.size() > AssociationItemIndex<Associated, U>::get(count()) && items[AssociationItemIndex<Associated, U>::get(count())] != NULL;
+		return items.size() > AssociationItemIndex<Associated, U>::get(count()) &&
+		       items[AssociationItemIndex<Associated, U>::get(count())] != NULL;
 	}
 
 	template<typename Associated>
@@ -111,7 +117,8 @@ void ScriptContext::closeState()
 			allocator->clearHeapMax();
 
 			if (contextCount == 0 && (heapSize > 0 || heapCount > 0))
-				StandardOut::singleton()->print(MESSAGE_ERROR, "Script memory leaks: %d bytes, %d blocks", heapSize, heapCount);
+				StandardOut::singleton()->print(
+				    MESSAGE_ERROR, "Script memory leaks: %d bytes, %d blocks", heapSize, heapCount);
 		}
 
 		globalState = NULL;
@@ -124,7 +131,8 @@ void ScriptContext::removeScript(Script* script)
 	{
 		disassociateState(script);
 
-		std::vector<boost::shared_ptr<Script> >::iterator it = std::find(pendingScripts.begin(), pendingScripts.end(), shared_from(script));
+		std::vector<boost::shared_ptr<Script> >::iterator it =
+		    std::find(pendingScripts.begin(), pendingScripts.end(), shared_from(script));
 		if (it != pendingScripts.end())
 			pendingScripts.erase(it);
 	}
@@ -153,7 +161,8 @@ void ScriptContext::reportError(lua_State* thread)
 					char source[0x40];
 					luaO_chunkid(source, ar.source, 0x40);
 					if (ar.name)
-						StandardOut::singleton()->print(MESSAGE_INFO, "%s, line %d - %s %s", source, ar.currentline, ar.namewhat, ar.name);
+						StandardOut::singleton()->print(
+						    MESSAGE_INFO, "%s, line %d - %s %s", source, ar.currentline, ar.namewhat, ar.name);
 					else
 						StandardOut::singleton()->print(MESSAGE_INFO, "%s, line %d", source, ar.currentline);
 				}
@@ -222,16 +231,12 @@ namespace RBX
 	void sub_005ad6d0(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count);
 }
 
-std::auto_ptr<Reflection::ValueCollection> ScriptContext::executeInNewThread(Security::Identities identity, const char* script, const char* name, const Reflection::ValueCollection& arguments)
+std::auto_ptr<Reflection::ValueCollection> ScriptContext::executeInNewThread(
+    Security::Identities identity, const char* script, const char* name, const Reflection::ValueCollection& arguments)
 {
 	std::auto_ptr<Reflection::ValueCollection> result;
-	executeInNewThread(
-		identity,
-		script,
-		name,
-		boost::bind(&pushArguments, boost::cref(arguments), _1),
-		boost::bind(&sub_005ad6d0, boost::ref(result), _1, _2)
-	);
+	executeInNewThread(identity, script, name, boost::bind(&pushArguments, boost::cref(arguments), _1),
+	    boost::bind(&sub_005ad6d0, boost::ref(result), _1, _2));
 	return result;
 }
 
@@ -241,9 +246,7 @@ static size_t pushNoArguments(lua_State*)
 	return 0;
 }
 
-static void readNoResults(lua_State*, size_t)
-{
-}
+static void readNoResults(lua_State*, size_t) {}
 
 void ScriptContext::executeInNewThread(Security::Identities identity, const char* script, const char* name)
 {
@@ -280,7 +283,8 @@ void ScriptContext::resume(lua_State* thread, PushArgumentsClosure pushArguments
 	}
 }
 
-void ScriptContext::executeInNewThread(Security::Identities identity, const char* script, const char* name, PushArgumentsClosure pushArguments, ReadResultsClosure readResults)
+void ScriptContext::executeInNewThread(Security::Identities identity, const char* script, const char* name,
+    PushArgumentsClosure pushArguments, ReadResultsClosure readResults)
 {
 	openState();
 
@@ -347,13 +351,11 @@ namespace RBX
 	void sub_005ad6d0(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count);
 }
 
-std::auto_ptr<Reflection::ValueCollection> ScriptContext::call(const Lua::FunctionRef& function, const Reflection::ValueCollection& arguments)
+std::auto_ptr<Reflection::ValueCollection> ScriptContext::call(
+    const Lua::FunctionRef& function, const Reflection::ValueCollection& arguments)
 {
 	std::auto_ptr<Reflection::ValueCollection> result;
-	call(
-		function,
-		boost::bind(&pushArguments, boost::cref(arguments), _1),
-		boost::bind(&sub_005ad6d0, boost::ref(result), _1, _2)
-	);
+	call(function, boost::bind(&pushArguments, boost::cref(arguments), _1),
+	    boost::bind(&sub_005ad6d0, boost::ref(result), _1, _2));
 	return result;
 }

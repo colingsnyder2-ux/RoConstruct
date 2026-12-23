@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "RbxGraphics/AdornRbxGfx2008.h"
 #include "OgreRbx/VisualEngine2008.h"
@@ -66,19 +65,14 @@ namespace RBX
 	}
 
 	G3D::Vector2 AdornRbxGfx::drawFont2D(const std::string& s, const G3D::Vector2& pos2d, double size,
-		const G3D::Color4& color, const G3D::Color4& outline, XAlign xalign,
-		YAlign yalign, Spacing spacing) const
+	    const G3D::Color4& color, const G3D::Color4& outline, XAlign xalign, YAlign yalign, Spacing spacing) const
 	{
 		G3D::Vector2 pos(pos2d.x, (getHeight() - 1) - pos2d.y);
-		G3D::Vector2 bounds = font2d->draw2D(visualEngine, s, pos, size, color, outline,
-			(Ogre::RbxFont::XAlign)xalign, (Ogre::RbxFont::YAlign)yalign,
-			(Ogre::RbxFont::Spacing)spacing);
+		G3D::Vector2 bounds = font2d->draw2D(visualEngine, s, pos, size, color, outline, (Ogre::RbxFont::XAlign)xalign,
+		    (Ogre::RbxFont::YAlign)yalign, (Ogre::RbxFont::Spacing)spacing);
 		return G3D::Vector2(bounds.x, bounds.y);
 	}
-}
 
-namespace RBX
-{
 	AdornRbxGfx::~AdornRbxGfx()
 	{
 		Ogre::SceneManager* sm;
@@ -123,10 +117,7 @@ namespace RBX
 		sparkleNodes.clear();
 		sparkles.clear();
 	}
-}
 
-namespace RBX
-{
 	G3D::Rect2D AdornRbxGfx::getTextureSize(TextureProxyBaseRef _texture) const
 	{
 		_texture->resolve(reinterpret_cast<G3D::RenderDevice*>(visualEngine));
@@ -146,7 +137,8 @@ namespace RBX
 			maxParticles = 12000;
 
 		particleCount = 0;
-		for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = explosions.begin(); it != explosions.end(); ++it)
+		for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = explosions.begin(); it != explosions.end();
+		    ++it)
 			particleCount += static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0))->getParticleQuota();
 		for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = sparkles.begin(); it != sparkles.end(); ++it)
 			particleCount += static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0))->getParticleQuota();
@@ -154,7 +146,8 @@ namespace RBX
 		if (particleCount > maxParticles)
 		{
 			float scale = (float)maxParticles / particleCount;
-			for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = explosions.begin(); it != explosions.end(); ++it)
+			for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = explosions.begin();
+			    it != explosions.end(); ++it)
 			{
 				Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0));
 				Ogre::ParticleEmitter* emitter = system->getEmitter(0);
@@ -170,7 +163,8 @@ namespace RBX
 				emitter->setMinDuration(duration);
 				emitter->setMaxDuration(duration);
 			}
-			for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = sparkles.begin(); it != sparkles.end(); ++it)
+			for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = sparkles.begin(); it != sparkles.end();
+			    ++it)
 			{
 				Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0));
 				system->getEmitter(0);
@@ -180,7 +174,8 @@ namespace RBX
 		}
 	}
 
-	void AdornRbxGfx::addMesh(const Ogre::MeshPtr& mesh, const Ogre::Matrix4& transform, const Ogre::MaterialPtr& material)
+	void AdornRbxGfx::addMesh(
+	    const Ogre::MeshPtr& mesh, const Ogre::Matrix4& transform, const Ogre::MaterialPtr& material)
 	{
 		for (int i = 0; i < mesh->getNumSubMeshes(); ++i)
 		{
@@ -202,10 +197,7 @@ namespace RBX
 		texture2d = _texture->filename;
 		_texture->resolve(reinterpret_cast<G3D::RenderDevice*>(visualEngine));
 	}
-}
 
-namespace RBX
-{
 	// INFERRED: name and the int parameter's meaning (
 	void AdornRbxGfx::setColorMaterial(const G3D::Color4& color, int variant)
 	{
@@ -230,7 +222,8 @@ namespace RBX
 void CRobloxWnd::attachRbxGfxAdorn()
 {
 	RBX::ViewBase* view = new RBX::ViewNew::ViewRbxGfx(dataModelPtr);
-	slot_b0.reset(view);   // INFERRED: slot_b0/slot_b4 are std::auto_ptr in CRobloxView.h; reset() is the compare/delete/store sequence
+	slot_b0.reset(
+	    view); // INFERRED: slot_b0/slot_b4 are std::auto_ptr in CRobloxView.h; reset() is the compare/delete/store sequence
 
 	RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(visualEngine);
 	slot_b4.reset(adorn);
@@ -242,19 +235,15 @@ namespace RBX
 
 	void AdornRbxGfx::rect2d(const G3D::Rect2D& rect, const G3D::Color4& color) const
 	{
-		visualEngine->twoD->addQuad(texture2d, color,
-			rect.x0(), (getHeight() - 1) - rect.y0(),
-			rect.x1(), (getHeight() - 1) - rect.y1(),
-			0, 0, 1, 1);
+		visualEngine->twoD->addQuad(texture2d, color, rect.x0(), (getHeight() - 1) - rect.y0(), rect.x1(),
+		    (getHeight() - 1) - rect.y1(), 0, 0, 1, 1);
 	}
 
-	static inline void outlineRectangle2d(const AdornRbxGfx* adorn, Ogre::TwoDManager* twoD,
-		float x0, float y0, float x1, float y1, const G3D::Color4& color)
+	static inline void outlineRectangle2d(const AdornRbxGfx* adorn, Ogre::TwoDManager* twoD, float x0, float y0,
+	    float x1, float y1, const G3D::Color4& color)
 	{
-		twoD->primitive(Ogre::RenderOperation::OT_LINE_LIST,
-			x0, (adorn->getHeight() - 1) - y0,
-			x1, (adorn->getHeight() - 1) - y1,
-			color);
+		twoD->primitive(Ogre::RenderOperation::OT_LINE_LIST, x0, (adorn->getHeight() - 1) - y0, x1,
+		    (adorn->getHeight() - 1) - y1, color);
 	}
 
 	void AdornRbxGfx::outlineRect2d(const G3D::Rect2D& rect, float thick, const G3D::Color4& color) const
@@ -265,16 +254,14 @@ namespace RBX
 	void AdornRbxGfx::line2d(const G3D::Vector2& p0, const G3D::Vector2& p1, const G3D::Color4& color) const
 	{
 		Ogre::TwoDManager* twoD = visualEngine->twoD;
-		twoD->outlineRectangle(p0.x, (getHeight() - 1) - p0.y,
-			p1.x, (getHeight() - 1) - p1.y,
-			color);
+		twoD->outlineRectangle(p0.x, (getHeight() - 1) - p0.y, p1.x, (getHeight() - 1) - p1.y, color);
 	}
 
 	G3D::Rect2D AdornRbxGfx::getViewport() const
 	{
 		Ogre::Viewport* viewport = visualEngine->viewport;
-		return G3D::Rect2D::xywh(viewport->getActualLeft(), viewport->getActualTop(),
-			viewport->getActualWidth(), viewport->getActualHeight());
+		return G3D::Rect2D::xywh(viewport->getActualLeft(), viewport->getActualTop(), viewport->getActualWidth(),
+		    viewport->getActualHeight());
 	}
 
 	void AdornRbxGfx::finishRenderPass()
@@ -285,10 +272,7 @@ namespace RBX
 		entity->func_0067d3d0();
 		releaseSubEntities();
 	}
-}
 
-namespace RBX
-{
 	namespace
 	{
 		void registerBounds(Ogre::MeshPtr& mesh, Ogre::RbxSceneNode* node)
@@ -299,10 +283,6 @@ namespace RBX
 		}
 	}
 
-}
-
-namespace RBX
-{
 	class AdornRbxGfx;
 }
 
@@ -314,7 +294,8 @@ extern "C" void __fastcall fn_00673a90(RBX::AdornRbxGfx* self, int unusedEdx);
 extern "C" RBX::AdornRbxGfx* __fastcall fn_006741f0(RBX::AdornRbxGfx* self, int unusedEdx, unsigned int flags)
 {
 	fn_00673a90(self, 0);
-	if (flags & 1) {
+	if (flags & 1)
+	{
 		::operator delete((void*)self);
 	}
 	return self;
@@ -339,149 +320,146 @@ namespace RBX
 		return subEntity;
 	}
 
-	namespace LDraw2Lua { std::string resolveMapPath(const char* path); }
+	namespace LDraw2Lua
+	{
+		std::string resolveMapPath(const char* path);
+	}
 
-	static std::string sparkleMaterialScript =
-		"material sparkle/sparkleMatl\n"
-		"{\n"
-		"\ttechnique\n"
-		"\t{\n"
-		"\t\tpass\n"
-		"\t\t{\n"
-		"\t\t\tlighting off\n"
-		"\t\t\tdepth_write off\n"
-		"\t\t\tscene_blend add\n"
-		"\n"
-		"\t\t\ttexture_unit\n"
-		"\t\t\t{\n"
-		"\t\t\t\ttexture sparkle.png\n"
-		"\t\t\t\tcolour_op modulate\n"
-		"\t\t\t}\n"
-		"\t\t}\n"
-		"\t}\n"
-		"}\n";
-	static std::string sparkleParticleScript =
-		"sparkle/sparkle1\n"
-		"{\n"
-		"\tquota\t40\n"
-		"\tmaterial\tsparkle/sparkleMatl\n"
-		"\tparticle_width\t1\n"
-		"\tparticle_height\t1\n"
-		"\tcull_each\tfalse\n"
-		"\trenderer\tbillboard\n"
-		"\tsorted\tfalse\n"
-		"\tlocal_space\tfalse\n"
-		"\titeration_interval\t0\n"
-		"\tnonvisible_update_timeout\t0\n"
-		"\tbillboard_type\tpoint\n"
-		"\tbillboard_origin\tcenter\n"
-		"\tbillboard_rotation_type\tvertex\n"
-		"\tcommon_up_vector\t0 1 0\n"
-		"\tpoint_rendering\tfalse\n"
-		"\taccurate_facing\tfalse\n"
-		"\n"
-		"\temitter Point\n"
-		"\t{\n"
-		"\t\tangle\t180\n"
-		"\t\tcolour\t0.3 0.3 0.3 .6\n"
-		"\t\tcolour_range_start\t0.25 0.25 0.25 1\n"
-		"\t\tcolour_range_end\t0.5 0.5 0.5 1\n"
-		"\t\tdirection\t0 -1 0\n"
-		"\t\temission_rate\t160\n"
-		"\t\tposition\t0 0 0\n"
-		"\t\tvelocity_min\t5\n"
-		"\t\tvelocity_max\t10\n"
-		"\t\tduration\t.2\n"
-		"\t\ttime_to_live\t1\n"
-		"\t}\n"
-		"\n"
-		"\taffector Rotator\n"
-		"\t{\n"
-		"\t\trotation_speed_range_end 360\n"
-		"\t\trotation_range_start 0\n"
-		"\t\trotation_range_end   360\n"
-		"\t}\n"
-		"\n"
-		"}\n"
-		;
+	static std::string sparkleMaterialScript = "material sparkle/sparkleMatl\n"
+	                                           "{\n"
+	                                           "\ttechnique\n"
+	                                           "\t{\n"
+	                                           "\t\tpass\n"
+	                                           "\t\t{\n"
+	                                           "\t\t\tlighting off\n"
+	                                           "\t\t\tdepth_write off\n"
+	                                           "\t\t\tscene_blend add\n"
+	                                           "\n"
+	                                           "\t\t\ttexture_unit\n"
+	                                           "\t\t\t{\n"
+	                                           "\t\t\t\ttexture sparkle.png\n"
+	                                           "\t\t\t\tcolour_op modulate\n"
+	                                           "\t\t\t}\n"
+	                                           "\t\t}\n"
+	                                           "\t}\n"
+	                                           "}\n";
+	static std::string sparkleParticleScript = "sparkle/sparkle1\n"
+	                                           "{\n"
+	                                           "\tquota\t40\n"
+	                                           "\tmaterial\tsparkle/sparkleMatl\n"
+	                                           "\tparticle_width\t1\n"
+	                                           "\tparticle_height\t1\n"
+	                                           "\tcull_each\tfalse\n"
+	                                           "\trenderer\tbillboard\n"
+	                                           "\tsorted\tfalse\n"
+	                                           "\tlocal_space\tfalse\n"
+	                                           "\titeration_interval\t0\n"
+	                                           "\tnonvisible_update_timeout\t0\n"
+	                                           "\tbillboard_type\tpoint\n"
+	                                           "\tbillboard_origin\tcenter\n"
+	                                           "\tbillboard_rotation_type\tvertex\n"
+	                                           "\tcommon_up_vector\t0 1 0\n"
+	                                           "\tpoint_rendering\tfalse\n"
+	                                           "\taccurate_facing\tfalse\n"
+	                                           "\n"
+	                                           "\temitter Point\n"
+	                                           "\t{\n"
+	                                           "\t\tangle\t180\n"
+	                                           "\t\tcolour\t0.3 0.3 0.3 .6\n"
+	                                           "\t\tcolour_range_start\t0.25 0.25 0.25 1\n"
+	                                           "\t\tcolour_range_end\t0.5 0.5 0.5 1\n"
+	                                           "\t\tdirection\t0 -1 0\n"
+	                                           "\t\temission_rate\t160\n"
+	                                           "\t\tposition\t0 0 0\n"
+	                                           "\t\tvelocity_min\t5\n"
+	                                           "\t\tvelocity_max\t10\n"
+	                                           "\t\tduration\t.2\n"
+	                                           "\t\ttime_to_live\t1\n"
+	                                           "\t}\n"
+	                                           "\n"
+	                                           "\taffector Rotator\n"
+	                                           "\t{\n"
+	                                           "\t\trotation_speed_range_end 360\n"
+	                                           "\t\trotation_range_start 0\n"
+	                                           "\t\trotation_range_end   360\n"
+	                                           "\t}\n"
+	                                           "\n"
+	                                           "}\n";
 
-	static std::string explosionMaterialScript =
-		"material explosion/explosionMatl\n"
-		"{\n"
-		"\ttechnique\n"
-		"\t{\n"
-		"\t\tpass\n"
-		"\t\t{\n"
-		"\t\t\tlighting off\n"
-		"\t\t\tdepth_write off\n"
-		"\t\t\tscene_blend add\n"
-		"\n"
-		"\t\t\ttexture_unit\n"
-		"\t\t\t{\n"
-		"\t\t\t\ttexture explosion.png\n"
-		"\t\t\t\tcolour_op modulate\n"
-		"\t\t\t}\n"
-		"\t\t}\n"
-		"\t}\n"
-		"}\n";
-	static std::string explosionParticleScript =
-		"explosion/explosion1\n"
-		"{\n"
-		"\tquota\t400\n"
-		"\tmaterial\texplosion/explosionMatl\n"
-		"\tparticle_width\t5\n"
-		"\tparticle_height\t5\n"
-		"\tcull_each\tfalse\n"
-		"\trenderer\tbillboard\n"
-		"\tsorted\tfalse\n"
-		"\tlocal_space\tfalse\n"
-		"\titeration_interval\t0\n"
-		"\tnonvisible_update_timeout\t0\n"
-		"\tbillboard_type\tpoint\n"
-		"\tbillboard_origin\tcenter\n"
-		"\tbillboard_rotation_type\tvertex\n"
-		"\tcommon_up_vector\t0 1 0\n"
-		"\tpoint_rendering\tfalse\n"
-		"\taccurate_facing\tfalse\n"
-		"\n"
-		"\temitter Point\n"
-		"\t{\n"
-		"\t\tangle\t180\n"
-		"\t\tcolour\t0.3 0.3 0.3 .6\n"
-		"\t\tcolour_range_start\t0.25 0.25 0.25 1\n"
-		"\t\tcolour_range_end\t0.5 0.5 0.5 1\n"
-		"\t\tdirection\t0 -1 0\n"
-		"\t\temission_rate\t20000\n"
-		"\t\tposition\t0 0 0\n"
-		"\t\tvelocity\t30\n"
-		"\t\tvelocity_min\t20\n"
-		"\t\tvelocity_max\t30\n"
-		"\t\ttime_to_live\t0.3\n"
-		"\t\ttime_to_live_min\t0.25\n"
-		"\t\ttime_to_live_max\t0.35\n"
-		"\t\tduration\t1.2\n"
-		"\t\tduration_min\t1.2\n"
-		"\t\tduration_max\t1.2\n"
-		"\t\trepeat_delay\t10000\n"
-		"\t\trepeat_delay_min\t10000\n"
-		"\t\trepeat_delay_max\t10000\n"
-		"\t}\n"
-		"\n"
-		"\taffector DeflectorPlane\n"
-		"\t{\n"
-		"\t\tplane_point\t0 0 0\n"
-		"\t\tplane_normal\t0 1 0\n"
-		"\t\tbounce\t0\n"
-		"\t}\n"
-		"\n"
-		"\taffector DirectionRandomiser\n"
-		"\t{\n"
-		"\t\trandomness\t0\n"
-		"\t\tscope\t1\n"
-		"\t\tkeep_velocity\tfalse\n"
-		"\t}\n"
-		"}\n"
-		;
+	static std::string explosionMaterialScript = "material explosion/explosionMatl\n"
+	                                             "{\n"
+	                                             "\ttechnique\n"
+	                                             "\t{\n"
+	                                             "\t\tpass\n"
+	                                             "\t\t{\n"
+	                                             "\t\t\tlighting off\n"
+	                                             "\t\t\tdepth_write off\n"
+	                                             "\t\t\tscene_blend add\n"
+	                                             "\n"
+	                                             "\t\t\ttexture_unit\n"
+	                                             "\t\t\t{\n"
+	                                             "\t\t\t\ttexture explosion.png\n"
+	                                             "\t\t\t\tcolour_op modulate\n"
+	                                             "\t\t\t}\n"
+	                                             "\t\t}\n"
+	                                             "\t}\n"
+	                                             "}\n";
+	static std::string explosionParticleScript = "explosion/explosion1\n"
+	                                             "{\n"
+	                                             "\tquota\t400\n"
+	                                             "\tmaterial\texplosion/explosionMatl\n"
+	                                             "\tparticle_width\t5\n"
+	                                             "\tparticle_height\t5\n"
+	                                             "\tcull_each\tfalse\n"
+	                                             "\trenderer\tbillboard\n"
+	                                             "\tsorted\tfalse\n"
+	                                             "\tlocal_space\tfalse\n"
+	                                             "\titeration_interval\t0\n"
+	                                             "\tnonvisible_update_timeout\t0\n"
+	                                             "\tbillboard_type\tpoint\n"
+	                                             "\tbillboard_origin\tcenter\n"
+	                                             "\tbillboard_rotation_type\tvertex\n"
+	                                             "\tcommon_up_vector\t0 1 0\n"
+	                                             "\tpoint_rendering\tfalse\n"
+	                                             "\taccurate_facing\tfalse\n"
+	                                             "\n"
+	                                             "\temitter Point\n"
+	                                             "\t{\n"
+	                                             "\t\tangle\t180\n"
+	                                             "\t\tcolour\t0.3 0.3 0.3 .6\n"
+	                                             "\t\tcolour_range_start\t0.25 0.25 0.25 1\n"
+	                                             "\t\tcolour_range_end\t0.5 0.5 0.5 1\n"
+	                                             "\t\tdirection\t0 -1 0\n"
+	                                             "\t\temission_rate\t20000\n"
+	                                             "\t\tposition\t0 0 0\n"
+	                                             "\t\tvelocity\t30\n"
+	                                             "\t\tvelocity_min\t20\n"
+	                                             "\t\tvelocity_max\t30\n"
+	                                             "\t\ttime_to_live\t0.3\n"
+	                                             "\t\ttime_to_live_min\t0.25\n"
+	                                             "\t\ttime_to_live_max\t0.35\n"
+	                                             "\t\tduration\t1.2\n"
+	                                             "\t\tduration_min\t1.2\n"
+	                                             "\t\tduration_max\t1.2\n"
+	                                             "\t\trepeat_delay\t10000\n"
+	                                             "\t\trepeat_delay_min\t10000\n"
+	                                             "\t\trepeat_delay_max\t10000\n"
+	                                             "\t}\n"
+	                                             "\n"
+	                                             "\taffector DeflectorPlane\n"
+	                                             "\t{\n"
+	                                             "\t\tplane_point\t0 0 0\n"
+	                                             "\t\tplane_normal\t0 1 0\n"
+	                                             "\t\tbounce\t0\n"
+	                                             "\t}\n"
+	                                             "\n"
+	                                             "\taffector DirectionRandomiser\n"
+	                                             "\t{\n"
+	                                             "\t\trandomness\t0\n"
+	                                             "\t\tscope\t1\n"
+	                                             "\t\tkeep_velocity\tfalse\n"
+	                                             "\t}\n"
+	                                             "}\n";
 	static Ogre::MaterialPtr explosionMaterial;
 
 }
@@ -493,8 +471,8 @@ namespace Ogre
 	ColourValue toColourValue(const G3D::Color4& color);
 }
 
-static Ogre::MeshPtr adornQuadMesh;               // 0097dacc INFERRED name
-static std::string adornQuadSuffix("q0adorn");    // 0097da68 INFERRED name/content
+static Ogre::MeshPtr adornQuadMesh;            // 0097dacc INFERRED name
+static std::string adornQuadSuffix("q0adorn"); // 0097da68 INFERRED name/content
 
 namespace RBX
 {
@@ -507,7 +485,8 @@ namespace RBX
 		IndexBox indexBox(G3D::Vector3(-1.0f, -1.0f, -1.0f), G3D::Vector3(1.0f, 1.0f, 1.0f));
 
 		char key[64];
-		_snprintf(key, sizeof(key), "c%d%d%d", (int)(solidColor.r * 255.0f), (int)(solidColor.g * 255.0f), (int)(solidColor.b * 255.0f));
+		_snprintf(key, sizeof(key), "c%d%d%d", (int)(solidColor.r * 255.0f), (int)(solidColor.g * 255.0f),
+		    (int)(solidColor.b * 255.0f));
 		Ogre::MeshPtr mesh = getMesh(std::string(key));
 		if (mesh.isNull())
 		{
@@ -524,9 +503,8 @@ namespace RBX
 				G3D::Vector3 v2;
 				G3D::Vector3 v3;
 				indexBox.getFaceCorners(face, v0, v1, v2, v3);
-				object->normal(Ogre::toVector3(
-					G3D::Vector3(IndexBox::INDEXBOX_FACE_TO_NORMAL[face][0], IndexBox::INDEXBOX_FACE_TO_NORMAL[face][1],
-					IndexBox::INDEXBOX_FACE_TO_NORMAL[face][2])));
+				object->normal(Ogre::toVector3(G3D::Vector3(IndexBox::INDEXBOX_FACE_TO_NORMAL[face][0],
+				    IndexBox::INDEXBOX_FACE_TO_NORMAL[face][1], IndexBox::INDEXBOX_FACE_TO_NORMAL[face][2])));
 				object->position(Ogre::toVector3(v0));
 				object->index(index++);
 				object->position(Ogre::toVector3(v1));
@@ -543,8 +521,9 @@ namespace RBX
 
 			object->end();
 			object->setMaterialName(0, solidMaterial->getName());
-			mesh = object->convertToMesh(visualEngine->sceneManager->getName() + "bmsh" + Ogre::StringConverter::toString(meshes.size()),
-				Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+			mesh = object->convertToMesh(
+			    visualEngine->sceneManager->getName() + "bmsh" + Ogre::StringConverter::toString(meshes.size()),
+			    Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
 			registerMesh(std::string(key), mesh);
 			Ogre::Sphere bounds(mesh->getBounds().getCenter(), mesh->getBoundingSphereRadius());
 			renderNode->setSphere(mesh->getSubMesh(0), bounds);
@@ -552,11 +531,12 @@ namespace RBX
 
 		Ogre::Matrix4 local;
 		Ogre::Matrix4 transform;
-		getObjectToWorld(transform, Ogre::Vector3(0.0f, 0.0f, 0.0f), Ogre::Vector3(1.0f, 1.0f, 1.0f), Ogre::Quaternion(1, 0, 0, 0));
-		local.makeTransform(
-			Ogre::toVector3(box.center()),
-			Ogre::Vector3((box.high().x - box.low().x) * 0.5f, (box.high().y - box.low().y) * 0.5f, (box.high().z - box.low().z) * 0.5f),
-			Ogre::Quaternion(1, 0, 0, 0));
+		getObjectToWorld(
+		    transform, Ogre::Vector3(0.0f, 0.0f, 0.0f), Ogre::Vector3(1.0f, 1.0f, 1.0f), Ogre::Quaternion(1, 0, 0, 0));
+		local.makeTransform(Ogre::toVector3(box.center()),
+		    Ogre::Vector3((box.high().x - box.low().x) * 0.5f, (box.high().y - box.low().y) * 0.5f,
+		        (box.high().z - box.low().z) * 0.5f),
+		    Ogre::Quaternion(1, 0, 0, 0));
 
 		Ogre::Matrix4 combined = transform.concatenate(local);
 		addMesh(mesh, combined, solidMaterial);
@@ -565,96 +545,150 @@ namespace RBX
 }
 
 template class std::_Tree<std::_Tmap_traits<std::string, Ogre::MeshPtr, std::less<std::string>,
-                                            std::allocator<std::pair<const std::string, Ogre::MeshPtr> >, false> >;
+    std::allocator<std::pair<const std::string, Ogre::MeshPtr> >, false> >;
 template class std::_Tree<std::_Tmap_traits<std::string, Ogre::SceneNode*, std::less<std::string>,
-                                            std::allocator<std::pair<const std::string, Ogre::SceneNode*> >, false> >;
+    std::allocator<std::pair<const std::string, Ogre::SceneNode*> >, false> >;
 
 namespace RBX
 {
-    int nameCounter;   // global 0097da58: external linkage (AdornRbxGfx2d.cpp finishRenderPass is exact only so)
+	int nameCounter; // global 0097da58: external linkage (AdornRbxGfx2d.cpp finishRenderPass is exact only so)
 
-    void AdornRbxGfx::setObjectToWorldMatrix(const G3D::CoordinateFrame& c)
-    {
-        objectToWorld = c;
-    }
+	void AdornRbxGfx::setObjectToWorldMatrix(const G3D::CoordinateFrame& c)
+	{
+		objectToWorld = c;
+	}
 
-    void AdornRbxGfx::setColor(const G3D::Color4& color)
-    {
-    }
+	void AdornRbxGfx::setColor(const G3D::Color4& color) {}
 
-    void AdornRbxGfx::lineSegment(const G3D::LineSegment& lineSegment, const G3D::Color4& color, float scale)
-    {
-    }
+	void AdornRbxGfx::lineSegment(const G3D::LineSegment& lineSegment, const G3D::Color4& color, float scale) {}
 
-    void AdornRbxGfx::axes(const G3D::Color4& xColor, const G3D::Color4& yColor, const G3D::Color4& zColor, float scale)
-    {
-    }
+	void AdornRbxGfx::axes(const G3D::Color4& xColor, const G3D::Color4& yColor, const G3D::Color4& zColor, float scale)
+	{
+	}
 
-    // G3D::Matrix3 / Vector3 and Ogre::Matrix3 / Vector3 share their float layout; the original passes the addresses of
-    // objectToWorld.rotation (+0x114) and .translation (+0x138) straight to the Ogre calls.
-    void AdornRbxGfx::getObjectToWorld(Ogre::Matrix4& transform, const Ogre::Vector3& offset, const Ogre::Vector3& scale,
-                                       const Ogre::Quaternion& rotation)
-    {
-        Ogre::Quaternion q;
-        q.FromRotationMatrix(reinterpret_cast<const Ogre::Matrix3&>(objectToWorld.rotation));
-        q = q * rotation;
-        transform.makeTransform(offset + reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation), scale, q);
-    }
+	// G3D::Matrix3 / Vector3 and Ogre::Matrix3 / Vector3 share their float layout; the original passes the addresses of
+	// objectToWorld.rotation (+0x114) and .translation (+0x138) straight to the Ogre calls.
+	void AdornRbxGfx::getObjectToWorld(Ogre::Matrix4& transform, const Ogre::Vector3& offset,
+	    const Ogre::Vector3& scale, const Ogre::Quaternion& rotation)
+	{
+		Ogre::Quaternion q;
+		q.FromRotationMatrix(reinterpret_cast<const Ogre::Matrix3&>(objectToWorld.rotation));
+		q = q * rotation;
+		transform.makeTransform(offset + reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation), scale, q);
+	}
 
-    void AdornRbxGfx::getObjectToWorld(Ogre::Matrix4& transform)
-    {
-        Ogre::Quaternion q;
-        q.FromRotationMatrix(reinterpret_cast<const Ogre::Matrix3&>(objectToWorld.rotation));
-        transform.makeTransform(reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation),
-                                Ogre::Vector3(1, 1, 1), q);
-    }
+	void AdornRbxGfx::getObjectToWorld(Ogre::Matrix4& transform)
+	{
+		Ogre::Quaternion q;
+		q.FromRotationMatrix(reinterpret_cast<const Ogre::Matrix3&>(objectToWorld.rotation));
+		transform.makeTransform(
+		    reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation), Ogre::Vector3(1, 1, 1), q);
+	}
 
-    std::string AdornRbxGfx::uniqueName()
-    {
-        int id = nameCounter++;
-        return StringConverter<int>::convertToString(id);
-    }
+	std::string AdornRbxGfx::uniqueName()
+	{
+		int id = nameCounter++;
+		return StringConverter<int>::convertToString(id);
+	}
 
-    void AdornRbxGfx::releaseSubEntities()
-    {
-        for (int i = 0; i < (int)usedSubEntities.size(); ++i)
-            freeSubEntities.push_back(usedSubEntities[i]);
-        usedSubEntities.clear();
-    }
+	void AdornRbxGfx::releaseSubEntities()
+	{
+		for (int i = 0; i < (int)usedSubEntities.size(); ++i)
+			freeSubEntities.push_back(usedSubEntities[i]);
+		usedSubEntities.clear();
+	}
 
-    TextureProxyBaseRef AdornRbxGfx::createTextureProxy(const std::string& filename)
-    {
-        return new RenderNew::TextureProxy(filename);
-    }
+	TextureProxyBaseRef AdornRbxGfx::createTextureProxy(const std::string& filename)
+	{
+		return new RenderNew::TextureProxy(filename);
+	}
 }
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 
 template class std::map<std::string, Ogre::MeshPtr>;
 template class std::map<std::string, Ogre::SceneNode*>;
 template class std::vector<Ogre::RbxSubEntity*>;
 template class std::vector<Ogre::SceneNode*>;
-template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::RbxSubEntity *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::SceneNode *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::SceneNode *> > >;
-template class std::_Revranit<std::_Vector_const_iterator<Ogre::RbxSubEntity *,std::allocator<Ogre::RbxSubEntity *> >,std::iterator<std::random_access_iterator_tag,Ogre::RbxSubEntity *,int,Ogre::RbxSubEntity * const *,Ogre::RbxSubEntity * const &> >;
-template class std::_Revranit<std::_Vector_const_iterator<Ogre::SceneNode *,std::allocator<Ogre::SceneNode *> >,std::iterator<std::random_access_iterator_tag,Ogre::SceneNode *,int,Ogre::SceneNode * const *,Ogre::SceneNode * const &> >;
-template class std::_Revranit<std::_Vector_iterator<Ogre::RbxSubEntity *,std::allocator<Ogre::RbxSubEntity *> >,std::iterator<std::random_access_iterator_tag,Ogre::RbxSubEntity *,int,Ogre::RbxSubEntity * *,Ogre::RbxSubEntity * &> >;
-template class std::_Revranit<std::_Vector_iterator<Ogre::SceneNode *,std::allocator<Ogre::SceneNode *> >,std::iterator<std::random_access_iterator_tag,Ogre::SceneNode *,int,Ogre::SceneNode * *,Ogre::SceneNode * &> >;
-template class std::_Vector_const_iterator<Ogre::RbxSubEntity *,std::allocator<Ogre::RbxSubEntity *> >;
-template class std::_Vector_const_iterator<Ogre::SceneNode *,std::allocator<Ogre::SceneNode *> >;
-template class std::_Vector_iterator<Ogre::RbxSubEntity *,std::allocator<Ogre::RbxSubEntity *> >;
-template class std::_Vector_iterator<Ogre::SceneNode *,std::allocator<Ogre::SceneNode *> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::MeshPtr,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::SceneNode *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::SceneNode *> >,0> >::_Node *>;
-template class std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> >;
-template class std::pair<std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::MeshPtr,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> >,0> >::const_iterator,std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::MeshPtr,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> >,0> >::const_iterator>;
-template class std::pair<std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::MeshPtr,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> >,0> >::iterator,std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::MeshPtr,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::MeshPtr> >,0> >::iterator>;
-template class std::pair<std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::SceneNode *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::SceneNode *> >,0> >::const_iterator,std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::SceneNode *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::SceneNode *> >,0> >::const_iterator>;
-template class std::pair<std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::SceneNode *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::SceneNode *> >,0> >::iterator,std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,Ogre::SceneNode *,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,Ogre::SceneNode *> >,0> >::iterator>;
-template class std::reverse_iterator<std::_Vector_const_iterator<Ogre::RbxSubEntity *,std::allocator<Ogre::RbxSubEntity *> > >;
-template class std::reverse_iterator<std::_Vector_const_iterator<Ogre::SceneNode *,std::allocator<Ogre::SceneNode *> > >;
-template class std::reverse_iterator<std::_Vector_iterator<Ogre::RbxSubEntity *,std::allocator<Ogre::RbxSubEntity *> > >;
-template class std::reverse_iterator<std::_Vector_iterator<Ogre::SceneNode *,std::allocator<Ogre::SceneNode *> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::RbxSubEntity*> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::SceneNode*> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<
+    std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::MeshPtr> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<
+    std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::SceneNode*> > >;
+template class std::_Revranit<std::_Vector_const_iterator<Ogre::RbxSubEntity*, std::allocator<Ogre::RbxSubEntity*> >,
+    std::iterator<std::random_access_iterator_tag, Ogre::RbxSubEntity*, int, Ogre::RbxSubEntity* const*,
+        Ogre::RbxSubEntity* const&> >;
+template class std::_Revranit<std::_Vector_const_iterator<Ogre::SceneNode*, std::allocator<Ogre::SceneNode*> >,
+    std::iterator<std::random_access_iterator_tag, Ogre::SceneNode*, int, Ogre::SceneNode* const*,
+        Ogre::SceneNode* const&> >;
+template class std::_Revranit<std::_Vector_iterator<Ogre::RbxSubEntity*, std::allocator<Ogre::RbxSubEntity*> >,
+    std::iterator<std::random_access_iterator_tag, Ogre::RbxSubEntity*, int, Ogre::RbxSubEntity**,
+        Ogre::RbxSubEntity*&> >;
+template class std::_Revranit<std::_Vector_iterator<Ogre::SceneNode*, std::allocator<Ogre::SceneNode*> >,
+    std::iterator<std::random_access_iterator_tag, Ogre::SceneNode*, int, Ogre::SceneNode**, Ogre::SceneNode*&> >;
+template class std::_Vector_const_iterator<Ogre::RbxSubEntity*, std::allocator<Ogre::RbxSubEntity*> >;
+template class std::_Vector_const_iterator<Ogre::SceneNode*, std::allocator<Ogre::SceneNode*> >;
+template class std::_Vector_iterator<Ogre::RbxSubEntity*, std::allocator<Ogre::RbxSubEntity*> >;
+template class std::_Vector_iterator<Ogre::SceneNode*, std::allocator<Ogre::SceneNode*> >;
+template class std::allocator<
+    std::_Tree_nod<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
+        Ogre::MeshPtr, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+        std::allocator<
+            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::MeshPtr> >,
+        0> >::_Node*>;
+template class std::allocator<
+    std::_Tree_nod<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
+        Ogre::SceneNode*, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+        std::allocator<
+            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::SceneNode*> >,
+        0> >::_Node*>;
+template class std::allocator<
+    std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::MeshPtr> >;
+template class std::pair<
+    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, Ogre::MeshPtr,
+        std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+        std::allocator<
+            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::MeshPtr> >,
+        0> >::const_iterator,
+    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, Ogre::MeshPtr,
+        std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+        std::allocator<
+            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::MeshPtr> >,
+        0> >::const_iterator>;
+template class std::pair<
+    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, Ogre::MeshPtr,
+        std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+        std::allocator<
+            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::MeshPtr> >,
+        0> >::iterator,
+    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, Ogre::MeshPtr,
+        std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+        std::allocator<
+            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::MeshPtr> >,
+        0> >::iterator>;
+template class std::pair<
+    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
+        Ogre::SceneNode*, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+        std::allocator<
+            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::SceneNode*> >,
+        0> >::const_iterator,
+    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
+        Ogre::SceneNode*, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+        std::allocator<
+            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::SceneNode*> >,
+        0> >::const_iterator>;
+template class std::pair<
+    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
+        Ogre::SceneNode*, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+        std::allocator<
+            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::SceneNode*> >,
+        0> >::iterator,
+    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
+        Ogre::SceneNode*, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+        std::allocator<
+            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::SceneNode*> >,
+        0> >::iterator>;
+template class std::reverse_iterator<
+    std::_Vector_const_iterator<Ogre::RbxSubEntity*, std::allocator<Ogre::RbxSubEntity*> > >;
+template class std::reverse_iterator<std::_Vector_const_iterator<Ogre::SceneNode*, std::allocator<Ogre::SceneNode*> > >;
+template class std::reverse_iterator<std::_Vector_iterator<Ogre::RbxSubEntity*, std::allocator<Ogre::RbxSubEntity*> > >;
+template class std::reverse_iterator<std::_Vector_iterator<Ogre::SceneNode*, std::allocator<Ogre::SceneNode*> > >;

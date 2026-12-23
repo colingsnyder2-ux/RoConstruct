@@ -15,8 +15,8 @@
 CString applicationBaseUrl();
 
 template<>
-inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator&
-RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator::operator++()
+inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator& RBX::Reflection::
+    MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator::operator++()
 {
 	++iter;
 	return *this;
@@ -41,6 +41,7 @@ struct HttpInlineTwin
 {
 	const std::string url;
 	std::string additionalHeaders;
+
 	explicit HttpInlineTwin(const std::string& u) : url(u) {}
 };
 
@@ -52,12 +53,11 @@ void nativeInitializeCallbacks()
 	{
 		std::stringstream stream;
 		RBX::DebugSettings& debugSettings = RBX::DebugSettings::singleton();
-		std::for_each(debugSettings.properties_begin(), debugSettings.properties_end(), boost::bind(writeCategory, "Profile", &stream, _1));
+		std::for_each(debugSettings.properties_begin(), debugSettings.properties_end(),
+		    boost::bind(writeCategory, "Profile", &stream, _1));
 		CRenderSettings& renderSettings = CRenderSettings::singleton();
-		std::for_each(
-			renderSettings.properties_begin(),
-			renderSettings.properties_end(),
-			boost::bind(writeCategory, "General", &stream, _1));
+		std::for_each(renderSettings.properties_begin(), renderSettings.properties_end(),
+		    boost::bind(writeCategory, "General", &stream, _1));
 		stream.flush();
 		HttpInlineTwin http(urlText);
 		reinterpret_cast<RBX::Http*>(&http)->post(stream, false, response);

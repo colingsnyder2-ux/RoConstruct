@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include <limits>
 #include <stdio.h>
@@ -68,9 +67,12 @@ namespace RBX
 	std::string StringConverter<double>::convertToString(const double& value)
 	{
 		char buffer[64];
-		if (value == std::numeric_limits<double>::infinity()) return "INF";
-		if (-std::numeric_limits<double>::infinity() == value) return "-INF";
-		if (!(value < 0.0 || value >= 0.0)) return "NAN";
+		if (value == std::numeric_limits<double>::infinity())
+			return "INF";
+		if (-std::numeric_limits<double>::infinity() == value)
+			return "-INF";
+		if (!(value < 0.0 || value >= 0.0))
+			return "NAN";
 		_snprintf(buffer, 64, "%.20g", value);
 		return buffer;
 	}

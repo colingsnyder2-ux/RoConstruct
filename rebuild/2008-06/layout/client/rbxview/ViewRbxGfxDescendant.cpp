@@ -6,30 +6,44 @@
 #include "ViewNew/PartChunk.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Decal.h"
-namespace RBX { namespace ViewNew {
-} }
+
+namespace RBX
+{
+	namespace ViewNew
+	{
+	}
+}
 
 // 004db7c0
-namespace RBX { namespace ViewNew {
-void ViewG3D::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> descendent)
+namespace RBX
 {
-    PartInstance* part=dynamic_cast<PartInstance*>(descendent.get());
-    if (part) {
-        new Part(shared_from(part),this);
-    }
-    else {
-        if (PartInstance* parentPart=dynamic_cast<PartInstance*>(descendent->getParent())) {
-            RBX::Texture* texture=dynamic_cast<RBX::Texture*>(descendent.get());
-            if (texture) {
-                new Texture(texture,parentPart,this);
-                return;
-            }
-        }
-        RBX::Decal* decal=dynamic_cast<RBX::Decal*>(descendent.get());
-        if (decal) {
-            new Decal(decal,dynamic_cast<PartInstance*>(decal->getParent()),this);
-            return;
-        }
-    }
+	namespace ViewNew
+	{
+		void ViewG3D::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> descendent)
+		{
+			PartInstance* part = dynamic_cast<PartInstance*>(descendent.get());
+			if (part)
+			{
+				new Part(shared_from(part), this);
+			}
+			else
+			{
+				if (PartInstance* parentPart = dynamic_cast<PartInstance*>(descendent->getParent()))
+				{
+					RBX::Texture* texture = dynamic_cast<RBX::Texture*>(descendent.get());
+					if (texture)
+					{
+						new Texture(texture, parentPart, this);
+						return;
+					}
+				}
+				RBX::Decal* decal = dynamic_cast<RBX::Decal*>(descendent.get());
+				if (decal)
+				{
+					new Decal(decal, dynamic_cast<PartInstance*>(decal->getParent()), this);
+					return;
+				}
+			}
+		}
+	}
 }
-} }

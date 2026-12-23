@@ -60,9 +60,14 @@ namespace RBX
 
 namespace
 {
-	typedef boost::_bi::bind_t<boost::shared_ptr<RBX::PartInstance>, boost::shared_ptr<RBX::PartInstance> (*)(RBX::PartInstance*),
-		boost::_bi::list1<boost::arg<1> > > SenderSharedFromPart;
-	typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::Network::PhysicsSender, boost::shared_ptr<RBX::Instance> >,
-		boost::_bi::list2<boost::_bi::value<RBX::Network::PhysicsSender*>, SenderSharedFromPart> > SenderAddPart;
+	typedef boost::_bi::bind_t<boost::shared_ptr<RBX::PartInstance>,
+	    boost::shared_ptr<RBX::PartInstance> (*)(RBX::PartInstance*), boost::_bi::list1<boost::arg<1> > >
+	    SenderSharedFromPart;
+	typedef boost::_bi::bind_t<void,
+	    boost::_mfi::mf1<void, RBX::Network::PhysicsSender, boost::shared_ptr<RBX::Instance> >,
+	    boost::_bi::list2<boost::_bi::value<RBX::Network::PhysicsSender*>, SenderSharedFromPart> >
+	    SenderAddPart;
 }
-template SenderAddPart std::for_each(std::set<RBX::PartInstance*>::iterator, std::set<RBX::PartInstance*>::iterator, SenderAddPart);
+
+template SenderAddPart std::for_each(
+    std::set<RBX::PartInstance*>::iterator, std::set<RBX::PartInstance*>::iterator, SenderAddPart);

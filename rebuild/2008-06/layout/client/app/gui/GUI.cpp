@@ -38,7 +38,10 @@ namespace RBX
 	}
 
 	PercentPanel::PercentPanel(Rect::Location xLoc, Rect::Location yLoc, const G3D::Vector2 pos)
-		: TopMenuBar(), xLocation(xLoc), yLocation(yLoc), position(pos)
+	    : TopMenuBar(),
+	      xLocation(xLoc),
+	      yLocation(yLoc),
+	      position(pos)
 	{
 	}
 
@@ -73,8 +76,7 @@ namespace RBX
 		label = text;
 	}
 
-	GuiRoot::GuiRoot()
-		: GuiItem()
+	GuiRoot::GuiRoot() : GuiItem()
 	{
 		setName("GuiRoot");
 	}
@@ -90,12 +92,28 @@ namespace RBX
 	}
 
 	class Instance;
+
 	namespace Network
 	{
 		class Player;
-		class Client { public: static bool clientIsPresent(const Instance* context, bool testInDatamodel); };
-		class Server { public: static bool serverIsPresent(const Instance* context, bool testInDatamodel); };
-		class Players { public: static Player* findLocalPlayer(const Instance* context); };
+
+		class Client
+		{
+		public:
+			static bool clientIsPresent(const Instance* context, bool testInDatamodel);
+		};
+
+		class Server
+		{
+		public:
+			static bool serverIsPresent(const Instance* context, bool testInDatamodel);
+		};
+
+		class Players
+		{
+		public:
+			static Player* findLocalPlayer(const Instance* context);
+		};
 	}
 }
 
@@ -118,8 +136,8 @@ extern "C" int fn_00574fe0(const Instance* context)
 namespace RBX
 {
 	EquationDisplay::EquationDisplay(const std::string& name, const std::string& equation)
-		: TextDisplay(name, name),
-		equation(equation)
+	    : TextDisplay(name, name),
+	      equation(equation)
 	{
 	}
 
@@ -129,22 +147,19 @@ namespace RBX
 
 		for (unsigned int i = 0; i < numChildren(); ++i)
 		{
-			Instance* instance = getChild(i);   // native Instance.h: (*children)[i].get()
+			Instance* instance = getChild(i); // native Instance.h: (*children)[i].get()
 			GuiItem* item = dynamic_cast<GuiItem*>(instance);
 
 			if (item != NULL)
 				item->render2d(adorn);
 		}
 	}
-}
 
-namespace RBX
-{
-	bool GuiRoot::askSetParent(const Instance*) const { return true; }
-}
+	bool GuiRoot::askSetParent(const Instance*) const
+	{
+		return true;
+	}
 
-namespace RBX
-{
 	// 00573250: (0.7, 0.7, 0.7, 1) from 008288b8 and fld1.
 	const G3D::Color4& GuiItem::menuSelect()
 	{
@@ -161,7 +176,7 @@ namespace RBX
 
 	// 00573360
 	void GuiItem::label2d(Adorn* adorn, const std::string& label, const G3D::Color4& fill, const G3D::Color4& border,
-		Adorn::XAlign align) const
+	    Adorn::XAlign align) const
 	{
 		if (label.size() == 0)
 			return;
@@ -186,7 +201,8 @@ namespace RBX
 			break;
 		}
 
-		adorn->drawFont2D(label, pos, getFontSize(), fill, border, align, Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
+		adorn->drawFont2D(
+		    label, pos, getFontSize(), fill, border, align, Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
 	}
 
 	// 005735a0: (0, 28.0f 0082f864).
@@ -283,19 +299,12 @@ namespace RBX
 	{
 		menuState = NOTHING;
 	}
-}
 
-namespace RBX
-{
 	void UnifiedWidget::init()
 	{
 		setGuiSize(G3D::Vector2(140.0f, 24.0f));
 		menuState = NOTHING;
 	}
 
-}
-
-namespace RBX
-{
 	G3D::Vector2 GuiRoot::canvasSize;
 }

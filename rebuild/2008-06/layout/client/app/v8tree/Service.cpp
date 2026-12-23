@@ -13,22 +13,20 @@
 boost::shared_ptr<RBX::Instance> RBX::ServiceProvider::findServiceByClassName(const Name& name) const
 {
 	std::map<const Name*, boost::shared_ptr<Instance> >::const_iterator it = serviceMap.find(&name);
-	if (it != serviceMap.end()) return it->second;
+	if (it != serviceMap.end())
+		return it->second;
 	return boost::shared_ptr<Instance>();
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Tmap_traits<RBX::Name const *,boost::shared_ptr<RBX::Instance>,
-    std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,
-    boost::shared_ptr<RBX::Instance> > >,0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const *,boost::shared_ptr<RBX::Instance>,
-    std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,
-    boost::shared_ptr<RBX::Instance> > >,0> >;
+template class std::_Tmap_traits<RBX::Name const*, boost::shared_ptr<RBX::Instance>, std::less<RBX::Name const*>,
+    std::allocator<std::pair<RBX::Name const* const, boost::shared_ptr<RBX::Instance> > >, 0>;
+template class std::_Tree<
+    std::_Tmap_traits<RBX::Name const*, boost::shared_ptr<RBX::Instance>, std::less<RBX::Name const*>,
+        std::allocator<std::pair<RBX::Name const* const, boost::shared_ptr<RBX::Instance> > >, 0> >;
 
 namespace RBX
 {
-	void ServiceProvider::onChildAdded(Instance* child)                      // 00572ca0 (272 B)
+	void ServiceProvider::onChildAdded(Instance* child) // 00572ca0 (272 B)
 	{
 		if (dynamic_cast<Service*>(child))
 		{
@@ -41,17 +39,13 @@ namespace RBX
 		}
 	}
 
-	void ServiceProvider::onChildRemoving(Instance* child)                   // 00572b40 (120 B)
+	void ServiceProvider::onChildRemoving(Instance* child) // 00572b40 (120 B)
 	{
 		std::map<const Name*, boost::shared_ptr<Instance> >::iterator iter = serviceMap.find(&child->getClassName());
 		if (iter != serviceMap.end())
 			Notifier<ServiceProvider, ServiceRemoving>::raise(ServiceRemoving(child));
 	}
 
-}
-
-namespace RBX
-{
 	Instance* ServiceProvider::create(Instance* context, const Name& name)
 	{
 		ServiceProvider* provider = NULL;
@@ -82,33 +76,36 @@ namespace RBX
 	void ServiceProvider::onAddListener(Listener<ServiceProvider, ServiceAdded>* listener) const
 	{
 		// The 2008 Instance exposes the CopyOnWrite children member (+0x108) in place of the 2007 getChildren().
-		if (children) {
+		if (children)
+		{
 			std::vector<boost::shared_ptr<Instance> >::const_iterator end = children->end();
 			for (std::vector<boost::shared_ptr<Instance> >::const_iterator iter = children->begin(); iter != end;
-			++iter) {
-				if (dynamic_cast<Service*>(iter->get())) {
+			    ++iter)
+			{
+				if (dynamic_cast<Service*>(iter->get()))
+				{
 					Notifier<ServiceProvider, ServiceAdded>::raise(iter->get(), listener);
 				}
 			}
 		}
 	}
 
-	void ServiceProvider::clearServices()                                    // 00572db0 (129 B)
+	void ServiceProvider::clearServices() // 00572db0 (129 B)
 	{
 		serviceArray.clear();
 		serviceMap.clear();
 	}
-}
 
-namespace RBX
-{
 	// Template members the shared headers only declare (the same definitions NetworkPlayer.cpp / Team.cpp use).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
 	const ServiceProvider* ServiceProvider::findServiceProvider(const Instance* context)
 	{
@@ -149,47 +146,46 @@ void setAppearanceParentNull(RBX::Instance* instance)
 		instance->setParent(NULL);
 }
 
-size_t (RBX::Instance::*const numChildrenOutOfLine)() const = &RBX::Instance::numChildren;
-void (RBX::Network::Player::*const setUnder13OutOfLine)(bool) = &RBX::Network::Player::setUnder13;
-void (RBX::Network::Player::*const setSuperSafeChatOutOfLine)(bool) = &RBX::Network::Player::setSuperSafeChat;
+size_t (RBX::Instance::* const numChildrenOutOfLine)() const = &RBX::Instance::numChildren;
+void (RBX::Network::Player::* const setUnder13OutOfLine)(bool) = &RBX::Network::Player::setUnder13;
+void (RBX::Network::Player::* const setSuperSafeChatOutOfLine)(bool) = &RBX::Network::Player::setSuperSafeChat;
 
 template<>
 inline bool RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::equalValues(
-	const RBX::Reflection::DescribedBase* a, const RBX::Reflection::DescribedBase* b) const
+    const RBX::Reflection::DescribedBase* a, const RBX::Reflection::DescribedBase* b) const
 {
 	return getValue(a) == getValue(b);
 }
 
 template RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::TypedPropertyDescriptor(
-	RBX::Reflection::ClassDescriptor&, const char*, const char*,
-	std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::GetSet>,
-	RBX::Reflection::PropertyDescriptor::Functionality);
+    RBX::Reflection::ClassDescriptor&, const char*, const char*,
+    std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::GetSet>,
+    RBX::Reflection::PropertyDescriptor::Functionality);
 template boost::shared_ptr<RBX::ModelInstance> boost::shared_dynamic_cast<RBX::ModelInstance, RBX::Instance>(
-	const boost::shared_ptr<RBX::Instance>&);
+    const boost::shared_ptr<RBX::Instance>&);
 
 template class RBX::Reflection::PropDescriptor<RBX::Network::Player, std::string>::GetSetImpl<
-	std::string (RBX::Network::Player::*)() const, void (RBX::Network::Player::*)(const std::string&)>;
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
+    std::string (RBX::Network::Player::*)() const, void (RBX::Network::Player::*)(const std::string&)>;
 
 template class boost::any::holder<RBX::BrickColor>;
 template bool RBX::Reflection::Value::isType<RBX::BrickColor>() const;
-template boost::any& boost::any::operator=<RBX::BrickColor>(const RBX::BrickColor&);
+template boost::any& boost::any::operator= <RBX::BrickColor>(const RBX::BrickColor&);
 template const RBX::BrickColor& boost::any_cast<const RBX::BrickColor&>(const boost::any&);
-template RBX::Reflection::Value& RBX::Reflection::Value::operator=<RBX::BrickColor>(const RBX::BrickColor&);
+template RBX::Reflection::Value& RBX::Reflection::Value::operator= <RBX::BrickColor>(const RBX::BrickColor&);
 template RBX::Backpack* RBX::Instance::findFirstChildOfType<RBX::Backpack>() const;
 template boost::shared_ptr<RBX::Backpack> RBX::Creatable<RBX::Instance>::create<RBX::Backpack>();
 template boost::shared_ptr<RBX::TimerService> RBX::Creatable<RBX::Instance>::create<RBX::TimerService>();
 template class RBX::DescribedCreatable<RBX::Network::Player, RBX::Instance, RBX::Network::sPlayer>;
 template class RBX::Reflection::TypedPropertyDescriptor<bool>;
-template class RBX::Reflection::TypedPropertyDescriptor<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >;
-template class boost::function0<void,std::allocator<boost::function_base> >;
-template class boost::function0<void,std::allocator<void> >;
+template class RBX::Reflection::TypedPropertyDescriptor<
+    std::basic_string<char, std::char_traits<char>, std::allocator<char> > >;
+template class boost::function0<void, std::allocator<boost::function_base> >;
+template class boost::function0<void, std::allocator<void> >;
 template class boost::shared_ptr<RBX::Backpack>;
 template class boost::shared_ptr<RBX::ModelInstance>;
 template class boost::shared_ptr<RBX::TimerService>;
 template class boost::weak_ptr<RBX::Instance>;
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::GetSet>;
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<bool>::GetSet>;
-template class std::deque<boost::function<void __cdecl(void),std::allocator<void> >,std::allocator<boost::function<void __cdecl(void),std::allocator<void> > > >;
+template class std::deque<boost::function<void __cdecl(void), std::allocator<void> >,
+    std::allocator<boost::function<void __cdecl(void), std::allocator<void> > > >;

@@ -30,7 +30,8 @@ namespace RBX
 					return *boost::any_cast<T>(&value);
 				}
 			}
-			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.c_str(), Type::singleton<T>().tag.c_str()));
+			throw std::runtime_error(
+			    G3D::format("Unable to cast %s to %s", _type->tag.c_str(), Type::singleton<T>().tag.c_str()));
 		}
 
 		template G3D::Vector2int16& Value::genericConvert<G3D::Vector2int16>();

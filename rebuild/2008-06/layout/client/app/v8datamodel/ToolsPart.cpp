@@ -5,78 +5,118 @@
 #include "StandardVerbs.h"
 #include "util/Sound.h"
 
-namespace RBX {
-char sFillTool[] = "Fill";
-char sDropperTool[] = "Dropper";
-char sModelSetPrimaryPartTool[] = "ModelSetPrimaryPart";
-void recordCameraHistory(const char*, const Instance*);
-
-const std::string FillTool::getCursorName() const { return "FillCursor"; }
-MouseCommand* FillTool::isSticky() const { return new FillTool(workspace); }
-const std::string DropperTool::getCursorName() const { return "DropperCursor"; }
-
-MouseCommand* FillTool::onMouseDown(const UIEvent& input)
+namespace RBX
 {
-    if (PartInstance* part = getPart(input, NULL)) {
-        part->setColor(color.get());
-        ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(SPLAT_SOUND);
-        recordCameraHistory(getName().c_str(), workspace);
-        workspace->getDataState().setDirty(true);
-    }
-    return NULL;
-}
+	char sFillTool[] = "Fill";
+	char sDropperTool[] = "Dropper";
+	char sModelSetPrimaryPartTool[] = "ModelSetPrimaryPart";
+	void recordCameraHistory(const char*, const Instance*);
 
-void FillToolColor::set(const BrickColor& value)
-{
-    if (color != value) {
-        color = value;
-        raise(value);
-    }
-}
+	const std::string FillTool::getCursorName() const
+	{
+		return "FillCursor";
+	}
 
-MouseCommand* DropperTool::onMouseDown(const UIEvent& input)
-{
-    if (PartInstance* part = getPart(input, NULL)) {
-        FillTool::color.set(part->getColor());
-        ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(CLICK_SOUND);
-    }
-    return NULL;
-}
+	MouseCommand* FillTool::isSticky() const
+	{
+		return new FillTool(workspace);
+	}
 
-MouseCommand* ModelSetPrimaryPartTool::onMouseDown(const UIEvent& input)
-{
-    if (PartInstance* part = getPart(input, NULL))
-        if (ModelInstance* model = dynamic_cast<ModelInstance*>(part->getTopLevelPVParent()))
-            model->setPrimaryPart(part);
-    return NULL;
-}
+	const std::string DropperTool::getCursorName() const
+	{
+		return "DropperCursor";
+	}
 
-template<> const Name& Named<PartTool, sFillTool>::getName() const { return NativeToolName<FillTool>::get(); }
-template<> const Name& Named<PartTool, sDropperTool>::getName() const { return NativeToolName<DropperTool>::get(); }
-template<> const Name& Named<PartTool, sModelSetPrimaryPartTool>::getName() const { return NativeToolName<ModelSetPrimaryPartTool>::get(); }
-}
+	MouseCommand* FillTool::onMouseDown(const UIEvent& input)
+	{
+		if (PartInstance* part = getPart(input, NULL))
+		{
+			part->setColor(color.get());
+			ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(SPLAT_SOUND);
+			recordCameraHistory(getName().c_str(), workspace);
+			workspace->getDataState().setDirty(true);
+		}
+		return NULL;
+	}
 
-namespace RBX {
-FillToolColor::FillToolColor() {}
-FillToolColor FillTool::color;
-}
+	void FillToolColor::set(const BrickColor& value)
+	{
+		if (color != value)
+		{
+			color = value;
+			raise(value);
+		}
+	}
 
-namespace RBX {
-	namespace Soundscape {
-		Reflection::BoundProp<float, 1> SoundService::prop_dopplerscale("DopplerScale", "Data", &SoundService::dopplerscale, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
-		Reflection::BoundProp<float, 1> SoundService::prop_distancefactor("DistanceFactor", "Data", &SoundService::distancefactor, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
-		Reflection::BoundProp<float, 1> SoundService::prop_rolloffscale("RolloffScale", "Data", &SoundService::rolloffscale, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
+	MouseCommand* DropperTool::onMouseDown(const UIEvent& input)
+	{
+		if (PartInstance* part = getPart(input, NULL))
+		{
+			FillTool::color.set(part->getColor());
+			ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(CLICK_SOUND);
+		}
+		return NULL;
+	}
+
+	MouseCommand* ModelSetPrimaryPartTool::onMouseDown(const UIEvent& input)
+	{
+		if (PartInstance* part = getPart(input, NULL))
+			if (ModelInstance* model = dynamic_cast<ModelInstance*>(part->getTopLevelPVParent()))
+				model->setPrimaryPart(part);
+		return NULL;
+	}
+
+	template<>
+	const Name& Named<PartTool, sFillTool>::getName() const
+	{
+		return NativeToolName<FillTool>::get();
+	}
+
+	template<>
+	const Name& Named<PartTool, sDropperTool>::getName() const
+	{
+		return NativeToolName<DropperTool>::get();
+	}
+
+	template<>
+	const Name& Named<PartTool, sModelSetPrimaryPartTool>::getName() const
+	{
+		return NativeToolName<ModelSetPrimaryPartTool>::get();
+	}
+
+	FillToolColor::FillToolColor() {}
+
+	FillToolColor FillTool::color;
+
+	namespace Soundscape
+	{
+		Reflection::BoundProp<float, 1> SoundService::prop_dopplerscale("DopplerScale", "Data",
+		    &SoundService::dopplerscale, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
+		Reflection::BoundProp<float, 1> SoundService::prop_distancefactor("DistanceFactor", "Data",
+		    &SoundService::distancefactor, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
+		Reflection::BoundProp<float, 1> SoundService::prop_rolloffscale("RolloffScale", "Data",
+		    &SoundService::rolloffscale, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
 		// 007f52b0: EnumPropDescriptor ctor 005bcb60 (name, "Data", getter, setter 005bd330, flags 5 like the three props above)
-		Reflection::EnumPropDescriptor<SoundService, ReverbType> SoundService::prop_AmbientReverb("AmbientReverb", "Data", &SoundService::getAmbientReverb, &SoundService::setAmbientReverb, Reflection::PropertyDescriptor::STANDARD);
+		Reflection::EnumPropDescriptor<SoundService, ReverbType> SoundService::prop_AmbientReverb("AmbientReverb",
+		    "Data", &SoundService::getAmbientReverb, &SoundService::setAmbientReverb,
+		    Reflection::PropertyDescriptor::STANDARD);
 
-		Reflection::BoundProp<bool, 1> SoundChannel::sound_desc_playOnRemove("PlayOnRemove", "Behavior", &SoundChannel::playOnRemove, Reflection::PropertyDescriptor::STANDARD);
-		static Reflection::BoundFuncDesc<SoundChannel, void(void), 0> sound_playFunction(&SoundChannel::play, "Play", Reflection::FunctionDescriptor::NeedTrustedCaller);
+		Reflection::BoundProp<bool, 1> SoundChannel::sound_desc_playOnRemove(
+		    "PlayOnRemove", "Behavior", &SoundChannel::playOnRemove, Reflection::PropertyDescriptor::STANDARD);
+		static Reflection::BoundFuncDesc<SoundChannel, void(void), 0> sound_playFunction(
+		    &SoundChannel::play, "Play", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	}
+
 	// 007f54b0: registry decorated name ??__EpauseFunction@RBX@@YAXXZ puts the 2008 Pause descriptor in namespace RBX
-	static Reflection::BoundFuncDesc<Soundscape::SoundChannel, void(void), 0> pauseFunction(&Soundscape::SoundChannel::pause, "Pause", Reflection::FunctionDescriptor::NeedTrustedCaller);
-	namespace Soundscape {
-		static Reflection::BoundFuncDesc<SoundChannel, void(void), 0> sound_stopFunction(&SoundChannel::stop, "Stop", Reflection::FunctionDescriptor::NeedTrustedCaller);
+	static Reflection::BoundFuncDesc<Soundscape::SoundChannel, void(void), 0> pauseFunction(
+	    &Soundscape::SoundChannel::pause, "Pause", Reflection::FunctionDescriptor::NeedTrustedCaller);
+
+	namespace Soundscape
+	{
+		static Reflection::BoundFuncDesc<SoundChannel, void(void), 0> sound_stopFunction(
+		    &SoundChannel::stop, "Stop", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	}
 }
 
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::FillToolColor,RBX::BrickColor> *> >;
+template class std::_Container_base_aux_alloc_real<
+    std::allocator<RBX::Listener<RBX::FillToolColor, RBX::BrickColor>*> >;

@@ -42,7 +42,8 @@ namespace RBX
 						vertices.push_back(allocVertex(vertex * scale, normal, tex, true));
 					}
 
-					level->indexArray.append(allocVertex(vertices[0], 1), allocVertex(vertices[1], 1), allocVertex(vertices[2], 1));
+					level->indexArray.append(
+					    allocVertex(vertices[0], 1), allocVertex(vertices[1], 1), allocVertex(vertices[2], 1));
 
 					for (int k = 0; k < 3; k++)
 						freeVertex(vertices[k]);
@@ -59,7 +60,8 @@ namespace RBX
 			return true;
 		}
 
-		G3D::ReferenceCountedPointer<RenderBase::Mesh> FileMesh::create(ContentProvider* provider, const G3D::Vector3& scale, MeshId meshFile)
+		G3D::ReferenceCountedPointer<RenderBase::Mesh> FileMesh::create(
+		    ContentProvider* provider, const G3D::Vector3& scale, MeshId meshFile)
 		{
 			FileMesh* newMesh = new FileMesh;
 			G3D::ReferenceCountedPointer<FileMesh> mesh = newMesh;

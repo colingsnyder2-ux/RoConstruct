@@ -11,35 +11,39 @@
 
 namespace RBX
 {
-    void SleepStage::stepWorld(int worldStepId, int newUiStepId, bool newThrottling, bool moveBodiesTest)
-    {
-        throttling = newThrottling;
-        uiStepId = newUiStepId;
-        if (moveBodiesTest)
-            wakeAllAssemblies();
-        else
-            stepContactsAndSleep(worldStepId);
-        getDownstream()->stepWorld(worldStepId, uiStepId, throttling, moveBodiesTest);
-    }
+	void SleepStage::stepWorld(int worldStepId, int newUiStepId, bool newThrottling, bool moveBodiesTest)
+	{
+		throttling = newThrottling;
+		uiStepId = newUiStepId;
+		if (moveBodiesTest)
+			wakeAllAssemblies();
+		else
+			stepContactsAndSleep(worldStepId);
+		getDownstream()->stepWorld(worldStepId, uiStepId, throttling, moveBodiesTest);
+	}
 
-    void SleepStage::wakeAllAssemblies()
-    {
-        wakeAssemblies(wakePending, 0, Sim::WAKE_PENDING);
-        wakeAssemblies(recursiveWakePending, 0, Sim::RECURSIVE_WAKE_PENDING);
-        wakeAssemblies(sleepingChecking, 0, Sim::SLEEPING_CHECKING);
-        wakeAssemblies(sleepingDeeply, 0, Sim::SLEEPING_DEEPLY);
-    }
+	void SleepStage::wakeAllAssemblies()
+	{
+		wakeAssemblies(wakePending, 0, Sim::WAKE_PENDING);
+		wakeAssemblies(recursiveWakePending, 0, Sim::RECURSIVE_WAKE_PENDING);
+		wakeAssemblies(sleepingChecking, 0, Sim::SLEEPING_CHECKING);
+		wakeAssemblies(sleepingDeeply, 0, Sim::SLEEPING_DEEPLY);
+	}
 
-    int SleepStage::getMetric(MetricType metricType)
-    {
-        switch (metricType)
-        {
-        case NUM_CONTACTSTAGE_CONTACTS: return numContactsInStage;
-        case NUM_STEPPING_CONTACTS: return steppingContacts.size();
-        case NUM_TOUCHING_CONTACTS: return numContactsInKernel;
-        default: return static_cast<IWorldStage*>(getDownstream())->getMetric(metricType);
-        }
-    }
+	int SleepStage::getMetric(MetricType metricType)
+	{
+		switch (metricType)
+		{
+		case NUM_CONTACTSTAGE_CONTACTS:
+			return numContactsInStage;
+		case NUM_STEPPING_CONTACTS:
+			return steppingContacts.size();
+		case NUM_TOUCHING_CONTACTS:
+			return numContactsInKernel;
+		default:
+			return static_cast<IWorldStage*>(getDownstream())->getMetric(metricType);
+		}
+	}
 }
 
 #undef _RELEASEASSERT
@@ -118,10 +122,7 @@ namespace RBX
 		toTouching.resize(0);
 		toTouchingSleeping.resize(0);
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::stepContactsAndSleep(int worldStepId)
 	{
 		{

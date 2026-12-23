@@ -1,13 +1,12 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "gui/GuiDraw.h"
 #include "AppDraw/Textures.h"
 
-namespace RBX { extern ContentProvider* guiContentProvider; }
-
 namespace RBX
 {
+	extern ContentProvider* guiContentProvider;
+
 	static G3D::ReferenceCountedPointer<TextureProxyBase> silentGetTextureProxyBase(Adorn* adorn, const ContentId& id)
 	{
 		if (guiContentProvider->hasContent(id))
@@ -33,7 +32,8 @@ namespace RBX
 		setImage(adorn, id);
 	}
 
-	void GuiDrawImage::draw(Adorn* adorn, G3D::ReferenceCountedPointer<TextureProxyBase> texture, const Rect& rect, const G3D::Color4& behind, const G3D::Color4& inFront)
+	void GuiDrawImage::draw(Adorn* adorn, G3D::ReferenceCountedPointer<TextureProxyBase> texture, const Rect& rect,
+	    const G3D::Color4& behind, const G3D::Color4& inFront)
 	{
 		G3D::Rect2D rect2D = rect.toRect2D();
 
@@ -70,9 +70,9 @@ namespace RBX
 			draw(adorn, hover, rect, G3D::Color3::yellow(), G3D::Color4::clear());
 		}
 	}
-}
 
-namespace RBX { extern ContentProvider* guiContentProvider; }   // 00974d74
+	extern ContentProvider* guiContentProvider;
+} // 00974d74
 
 namespace RBX
 {

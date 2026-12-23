@@ -6,16 +6,29 @@
 
 namespace RBX
 {
-	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
-	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
-	template<class Class> size_t ServiceProvider::getClassIndex()
+	template<class Class>
+	size_t ServiceProvider::doGetClassIndex()
+	{
+		static size_t index = newIndex();
+		return index;
+	}
+
+	template<class Class>
+	void ServiceProvider::callDoGetClassIndex()
+	{
+		doGetClassIndex<Class>();
+	}
+
+	template<class Class>
+	size_t ServiceProvider::getClassIndex()
 	{
 		static boost::once_flag flag = BOOST_ONCE_INIT;
 		boost::call_once(&callDoGetClassIndex<Class>, flag);
 		return doGetClassIndex<Class>();
 	}
 
-	template<class Class> Class* ServiceProvider::find() const
+	template<class Class>
+	Class* ServiceProvider::find() const
 	{
 		size_t index = getClassIndex<Class>();
 		Class* service;
@@ -38,7 +51,8 @@ namespace RBX
 		return service;
 	}
 
-	template<class Class> Class* ServiceProvider::create() const
+	template<class Class>
+	Class* ServiceProvider::create() const
 	{
 		Class* service = find<Class>();
 		if (service == NULL)

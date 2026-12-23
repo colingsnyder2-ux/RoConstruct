@@ -39,8 +39,8 @@ namespace RBX
 	// out-of-line descriptor operator== 0056fe10.
 	bool JointInstance::askSetParent(const Instance* instance) const
 	{
-		return instance->getDescriptor() == Instance::classDescriptor()
-			|| instance->getDescriptor() == PartInstance::classDescriptor();
+		return instance->getDescriptor() == Instance::classDescriptor() ||
+		       instance->getDescriptor() == PartInstance::classDescriptor();
 	}
 
 	// 005e2af0: assembly joints (Joint::getJointType(e) >= ANCHOR_JOINT, inline in 2008) draw a 20-wide line between
@@ -54,13 +54,9 @@ namespace RBX
 			Primitive* prim0 = getPart0() ? getPart0()->getPrimitive() : NULL;
 			Primitive* prim1 = getPart1() ? getPart1()->getPrimitive() : NULL;
 
-			G3D::Vector3 vec0 = prim0
-				? prim0->getCoordinateFrame().translation
-				: G3D::Vector3::zero();
+			G3D::Vector3 vec0 = prim0 ? prim0->getCoordinateFrame().translation : G3D::Vector3::zero();
 
-			G3D::Vector3 vec1 = prim1
-				? prim1->getCoordinateFrame().translation
-				: G3D::Vector3::zero();
+			G3D::Vector3 vec1 = prim1 ? prim1->getCoordinateFrame().translation : G3D::Vector3::zero();
 
 			if (joint->getActive())
 				color3 = G3D::Color3::green();
@@ -70,16 +66,12 @@ namespace RBX
 			adorn->setObjectToWorldMatrix(G3D::CoordinateFrame());
 
 			G3D::Color4 color4(color3);
-			adorn->lineSegment(
-				G3D::LineSegment::fromTwoPoints(vec0, vec1),
-				color4,
-				20.0);
+			adorn->lineSegment(G3D::LineSegment::fromTwoPoints(vec0, vec1), color4, 20.0);
 		}
 	}
 
 	// 005e3870
-	JointInstance::JointInstance(Joint* joint)
-		: joint(joint)
+	JointInstance::JointInstance(Joint* joint) : joint(joint)
 	{
 		joint->setJointOwner(this);
 
@@ -169,74 +161,72 @@ namespace RBX
 	{
 	public:
 		GlueJoint();
-		static void* operator new(size_t)
-		{
-			return ::operator new(0x120);
-		}
-		static void operator delete(void*)
-		{
-		}
+
+		static void* operator new(size_t) { return ::operator new(0x120); }
+
+		static void operator delete(void*) {}
 	};
 
 	// 005e49a0: vendor JointInstance.cpp default constructor.
 	// INFERRED: base ctor (005e4010) is DescribedCreatable<Glue, JointInstance, sGlue>(Joint*).
 }
 
-static RBX::Reflection::RefPropDescriptor<RBX::AutoJoint, RBX::PartInstance> prop_Part0("Part0", "Data", &RBX::AutoJoint::getPart0, &RBX::AutoJoint::setPart0, RBX::Reflection::PropertyDescriptor::STANDARD);
-static RBX::Reflection::RefPropDescriptor<RBX::AutoJoint, RBX::PartInstance> prop_Part1("Part1", "Data", &RBX::AutoJoint::getPart1, &RBX::AutoJoint::setPart1, RBX::Reflection::PropertyDescriptor::STANDARD);
+static RBX::Reflection::RefPropDescriptor<RBX::AutoJoint, RBX::PartInstance> prop_Part0("Part0", "Data",
+    &RBX::AutoJoint::getPart0, &RBX::AutoJoint::setPart0, RBX::Reflection::PropertyDescriptor::STANDARD);
+static RBX::Reflection::RefPropDescriptor<RBX::AutoJoint, RBX::PartInstance> prop_Part1("Part1", "Data",
+    &RBX::AutoJoint::getPart1, &RBX::AutoJoint::setPart1, RBX::Reflection::PropertyDescriptor::STANDARD);
 
-namespace RBX {
-void AutoJoint::setPart0(PartInstance* value)
+namespace RBX
+{
+	void AutoJoint::setPart0(PartInstance* value)
 	{
 		setPart(0, value);
 		raisePropertyChanged(prop_Part0);
 	}
 
-void AutoJoint::setPart1(PartInstance* value)
+	void AutoJoint::setPart1(PartInstance* value)
 	{
 		setPart(1, value);
 		raisePropertyChanged(prop_Part1);
 	}
 }
 
-struct AggregateChunkTail {
-    char padding0[0x24];
-    void* allocation;
-    char padding1[8];
-    void* begin;
-    void* end;
-    void* capacity;
+struct AggregateChunkTail
+{
+	char padding0[0x24];
+	void* allocation;
+	char padding1[8];
+	void* begin;
+	void* end;
+	void* capacity;
 
-    void finish();
-    void sub_004b15e0();
+	void finish();
+	void sub_004b15e0();
 };
 
 void AggregateChunkTail::sub_004b15e0()
 {
-    if (begin)
-        ::operator delete(begin);
+	if (begin)
+		::operator delete(begin);
 
-    begin = 0;
-    end = 0;
-    capacity = 0;
+	begin = 0;
+	end = 0;
+	capacity = 0;
 
-    ::operator delete(allocation);
-    finish();
+	::operator delete(allocation);
+	finish();
 }
 
-namespace RBX { template RBX::FactoryProduct<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>::FactoryProduct(Joint*); }
-
-namespace RBX { template RBX::FactoryProduct<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>::FactoryProduct(Joint*); }
-
-namespace RBX { template RBX::FactoryProduct<class RBX::Weld,class RBX::JointInstance,RBX::sWeld>::FactoryProduct(Joint*); }
-
-namespace RBX { template RBX::FactoryProduct<class RBX::Glue,class RBX::JointInstance,RBX::sGlue>::FactoryProduct(Joint*); }
-
-namespace RBX { template RBX::FactoryProduct<class RBX::Rotate,class RBX::JointInstance,RBX::sRotate>::FactoryProduct(Joint*); }
-
-namespace RBX { template RBX::FactoryProduct<class RBX::RotateP,class RBX::JointInstance,RBX::sRotateP>::FactoryProduct(Joint*); }
-
-namespace RBX { template RBX::FactoryProduct<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>::FactoryProduct(Joint*); }
+namespace RBX
+{
+	template RBX::FactoryProduct<class RBX::Motor, class RBX::JointInstance, RBX::sMotor>::FactoryProduct(Joint*);
+	template RBX::FactoryProduct<class RBX::Snap, class RBX::JointInstance, RBX::sSnap>::FactoryProduct(Joint*);
+	template RBX::FactoryProduct<class RBX::Weld, class RBX::JointInstance, RBX::sWeld>::FactoryProduct(Joint*);
+	template RBX::FactoryProduct<class RBX::Glue, class RBX::JointInstance, RBX::sGlue>::FactoryProduct(Joint*);
+	template RBX::FactoryProduct<class RBX::Rotate, class RBX::JointInstance, RBX::sRotate>::FactoryProduct(Joint*);
+	template RBX::FactoryProduct<class RBX::RotateP, class RBX::JointInstance, RBX::sRotateP>::FactoryProduct(Joint*);
+	template RBX::FactoryProduct<class RBX::RotateV, class RBX::JointInstance, RBX::sRotateV>::FactoryProduct(Joint*);
+}
 
 // (setLogProvider, formatMem, formatTime, the file-local timeStamp, Log(), ~Log(), writeEntry) and the scalar
 // deleting destructor 005a6fb0.
@@ -256,7 +246,8 @@ static void timeStamp(std::ofstream& stream, bool includeDate)
 		stream << buffer;
 	}
 
-	sprintf(buffer, "%02u:%02u:%02u.%03u ", systemTime.wHour, systemTime.wMinute, systemTime.wSecond, systemTime.wMilliseconds);
+	sprintf(buffer, "%02u:%02u:%02u.%03u ", systemTime.wHour, systemTime.wMinute, systemTime.wSecond,
+	    systemTime.wMilliseconds);
 	stream << buffer;
 
 	stream.flush();
@@ -277,12 +268,12 @@ namespace RBX
 		char buffer[64];
 		if (bytes < 1000)
 			sprintf(buffer, "%dB", bytes);
-		else if (bytes < 1000*1000)
+		else if (bytes < 1000 * 1000)
 			sprintf(buffer, "%dKB", bytes / 1000);
-		else if (bytes < 1000*1000*1000)
-			sprintf(buffer, "%dMB", bytes / (1000*1000));
+		else if (bytes < 1000 * 1000 * 1000)
+			sprintf(buffer, "%dMB", bytes / (1000 * 1000));
 		else
-			sprintf(buffer, "%dGB", bytes / (1000*1000*1000));
+			sprintf(buffer, "%dGB", bytes / (1000 * 1000 * 1000));
 
 		return buffer;
 	}
@@ -304,8 +295,8 @@ namespace RBX
 	}
 
 	static const char* information = "          ";
-	static const char* warning     = " Warning: ";
-	static const char* error       = " Error:   ";
+	static const char* warning = " Warning: ";
+	static const char* error = " Error:   ";
 
 	// 005a6ef0: the 2008 entry writes to its own stream and each severity prints one prefix (no fall-through).
 	void Log::writeEntry(Severity severity, const char* message)
@@ -331,10 +322,10 @@ namespace RBX
 	}
 
 	Log::Log(const char* logFile, const char* name)
-		: name(name),
-		  worstSeverity(Information),
-		  logFile(logFile),
-		  stream(logFile, 2, 64)
+	    : name(name),
+	      worstSeverity(Information),
+	      logFile(logFile),
+	      stream(logFile, 2, 64)
 	{
 		::timeStamp(stream, true);
 		stream << "Log \"" << name << "\"\n";
@@ -354,32 +345,43 @@ struct Matrix3;
 
 // 0040d210 ??$create@VClasses@Metadata@Reflection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VClasses@Metadata@Reflec: explicit template instantiation
 
-namespace RBX {
-// Template base follows the JointInstance.h declaration (binary RTTI binds DescribedCreatable<Snap, JointInstance, sSnap>).
-Weld::Weld(Joint* joint) : DescribedCreatable<Weld, JointInstance, sWeld>(joint) { setName(sWeld); }  // 005e4710
-Weld::Weld() : DescribedCreatable<Weld, JointInstance, sWeld>(new WeldJoint()) { setName(sWeld); }    // 005e4810
+namespace RBX
+{
+	// Template base follows the JointInstance.h declaration (binary RTTI binds DescribedCreatable<Snap, JointInstance, sSnap>).
+	Weld::Weld(Joint* joint) : DescribedCreatable<Weld, JointInstance, sWeld>(joint)
+	{
+		setName(sWeld);
+	} // 005e4710
+
+	Weld::Weld() : DescribedCreatable<Weld, JointInstance, sWeld>(new WeldJoint())
+	{
+		setName(sWeld);
+	} // 005e4810
 }
 
-template class RBX::FactoryProduct<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>;
-template class RBX::FactoryProduct<class RBX::Snap,class RBX::JointInstance,RBX::sSnap>;
-template class RBX::FactoryProduct<class RBX::Weld,class RBX::JointInstance,RBX::sWeld>;
-template class RBX::FactoryProduct<class RBX::Glue,class RBX::JointInstance,RBX::sGlue>;
-template class RBX::FactoryProduct<class RBX::Rotate,class RBX::JointInstance,RBX::sRotate>;
-template class RBX::FactoryProduct<class RBX::RotateP,class RBX::JointInstance,RBX::sRotateP>;
-template class RBX::FactoryProduct<class RBX::RotateV,class RBX::JointInstance,RBX::sRotateV>;
+template class RBX::FactoryProduct<class RBX::Motor, class RBX::JointInstance, RBX::sMotor>;
+template class RBX::FactoryProduct<class RBX::Snap, class RBX::JointInstance, RBX::sSnap>;
+template class RBX::FactoryProduct<class RBX::Weld, class RBX::JointInstance, RBX::sWeld>;
+template class RBX::FactoryProduct<class RBX::Glue, class RBX::JointInstance, RBX::sGlue>;
+template class RBX::FactoryProduct<class RBX::Rotate, class RBX::JointInstance, RBX::sRotate>;
+template class RBX::FactoryProduct<class RBX::RotateP, class RBX::JointInstance, RBX::sRotateP>;
+template class RBX::FactoryProduct<class RBX::RotateV, class RBX::JointInstance, RBX::sRotateV>;
 template void RBX::Name::callDoDeclare<RBX::sLocalBackpackItem>();
-template boost::shared_ptr<RBX::Reflection::Metadata::Classes> RBX::Creatable<RBX::Instance>::create<RBX::Reflection::Metadata::Classes>();
+template boost::shared_ptr<RBX::Reflection::Metadata::Classes> RBX::Creatable<RBX::Instance>::create<
+    RBX::Reflection::Metadata::Classes>();
 
 namespace RBX
 {
-	Snap::Snap(Joint* joint) : DescribedCreatable<Snap, JointInstance, sSnap>(joint) { setName(sSnap); }
+	Snap::Snap(Joint* joint) : DescribedCreatable<Snap, JointInstance, sSnap>(joint)
+	{
+		setName(sSnap);
+	}
 
-	Snap::Snap() : DescribedCreatable<Snap, JointInstance, sSnap>(new SnapJoint()) { setName(sSnap); }
+	Snap::Snap() : DescribedCreatable<Snap, JointInstance, sSnap>(new SnapJoint())
+	{
+		setName(sSnap);
+	}
 
-}
-
-namespace RBX
-{
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
@@ -387,28 +389,38 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Glue, RBX::JointInstance, RBX::sGlue>::Creator::create() const;
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Glue, RBX::JointInstance,
+    RBX::sGlue>::Creator::create() const;
 
 namespace RBX
 {
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Weld, RBX::JointInstance, RBX::sWeld>::Creator::create() const;
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Weld, RBX::JointInstance,
+    RBX::sWeld>::Creator::create() const;
 
 namespace RBX
 {
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Motor, RBX::JointInstance, RBX::sMotor>::Creator::create() const;
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Motor, RBX::JointInstance,
+    RBX::sMotor>::Creator::create() const;
 
 namespace RBX
 {
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateV, RBX::JointInstance, RBX::sRotateV>::Creator::create() const;
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateV, RBX::JointInstance,
+    RBX::sRotateV>::Creator::create() const;
 
 namespace RBX
 {
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateP, RBX::JointInstance, RBX::sRotateP>::Creator::create() const;
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateP, RBX::JointInstance,
+    RBX::sRotateP>::Creator::create() const;

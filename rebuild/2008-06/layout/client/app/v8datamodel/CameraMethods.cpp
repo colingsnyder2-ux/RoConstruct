@@ -11,13 +11,17 @@ namespace RBX
 {
 	char sCamera[] = "Camera";
 
-	static Reflection::EnumPropDescriptor<Camera, Camera::CameraType> desc_cameraType("CameraType", "Camera", &Camera::getCameraType, &Camera::setCameraType, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Camera, G3D::CoordinateFrame> desc_CoordFrame("CoordinateFrame", "Data", &Camera::getCameraCoordinateFrame, &Camera::setCameraCoordinateFrameNoLerp, Reflection::PropertyDescriptor::STREAMING);
-	static Reflection::PropDescriptor<Camera, G3D::CoordinateFrame> desc_Focus("Focus", "Data", &Camera::getCameraFocus, &Camera::setCameraFocus, Reflection::PropertyDescriptor::STREAMING);
-	static Reflection::RefPropDescriptor<Camera, Instance> cameraSubjectProp("CameraSubject", "Camera", &Camera::getCameraSubjectInstance, &Camera::setCameraSubject, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::EnumPropDescriptor<Camera, Camera::CameraType> desc_cameraType("CameraType", "Camera",
+	    &Camera::getCameraType, &Camera::setCameraType, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Camera, G3D::CoordinateFrame> desc_CoordFrame("CoordinateFrame", "Data",
+	    &Camera::getCameraCoordinateFrame, &Camera::setCameraCoordinateFrameNoLerp,
+	    Reflection::PropertyDescriptor::STREAMING);
+	static Reflection::PropDescriptor<Camera, G3D::CoordinateFrame> desc_Focus(
+	    "Focus", "Data", &Camera::getCameraFocus, &Camera::setCameraFocus, Reflection::PropertyDescriptor::STREAMING);
+	static Reflection::RefPropDescriptor<Camera, Instance> cameraSubjectProp("CameraSubject", "Camera",
+	    &Camera::getCameraSubjectInstance, &Camera::setCameraSubject, Reflection::PropertyDescriptor::STANDARD);
 
-	Reflection::EnumDesc<Camera::CameraType>::EnumDesc()
-		: EnumDescriptor("CameraType", typeid(Camera::CameraType))
+	Reflection::EnumDesc<Camera::CameraType>::EnumDesc() : EnumDescriptor("CameraType", typeid(Camera::CameraType))
 	{
 		addPair(Camera::FIXED_CAMERA, "Fixed");
 		addPair(Camera::WATCH_CAMERA, "Watch");
@@ -54,14 +58,14 @@ namespace RBX
 	}
 
 	Camera::Camera()
-		: Base(),
-		  cameraFocus(G3D::Vector3(0, 0, -5)),
-		  cameraType(FIXED_CAMERA),
-		  animationType(AUTO),
-		  cameraExternallyAdjusted(false)
+	    : Base(),
+	      cameraFocus(G3D::Vector3(0, 0, -5)),
+	      cameraType(FIXED_CAMERA),
+	      animationType(AUTO),
+	      cameraExternallyAdjusted(false)
 	{
 		setName("Camera");
-		gCamera.setNearPlaneZ(-1.25);   // setter stores -z: gated Camera.obj holds +1.25
+		gCamera.setNearPlaneZ(-1.25); // setter stores -z: gated Camera.obj holds +1.25
 		gCamera.setFarPlaneZ(-5000);
 		gCamera.setFieldOfView(G3D::toRadians(60));
 
@@ -71,9 +75,7 @@ namespace RBX
 		setGCameraCoordinateFrame(cameraCoord);
 	}
 
-	Camera::~Camera()
-	{
-	}
+	Camera::~Camera() {}
 
 	ICameraOwner* Camera::getCameraOwner()
 	{
@@ -212,51 +214,47 @@ namespace RBX
 	{
 		switch (cameraType)
 		{
-			case WATCH_CAMERA:
-			{
-				updateFocus();
-				break;
-			}
-			case ATTACH_CAMERA:
-			{
-				G3D::Vector3 delta = cameraGoal.translation - cameraFocus.translation;
-				float distance = delta.xz().length();
+		case WATCH_CAMERA: {
+			updateFocus();
+			break;
+		}
+		case ATTACH_CAMERA: {
+			G3D::Vector3 delta = cameraGoal.translation - cameraFocus.translation;
+			float distance = delta.xz().length();
 
-				updateFocus();
+			updateFocus();
 
-				G3D::Vector2 direction = -cameraFocus.lookVector().xz().direction() * distance;
-				cameraGoal.translation = cameraFocus.translation + G3D::Vector3(direction.x, delta.y, direction.y);
+			G3D::Vector2 direction = -cameraFocus.lookVector().xz().direction() * distance;
+			cameraGoal.translation = cameraFocus.translation + G3D::Vector3(direction.x, delta.y, direction.y);
 
-				break;
-			}
-			case TRACK_CAMERA:
-			{
-				G3D::Vector3 oldFocusPt = cameraFocus.translation;
-				updateFocus();
+			break;
+		}
+		case TRACK_CAMERA: {
+			G3D::Vector3 oldFocusPt = cameraFocus.translation;
+			updateFocus();
 
-				cameraGoal.translation += cameraFocus.translation - oldFocusPt;
-				break;
-			}
-			case FOLLOW_CAMERA:
-			{
-				G3D::Vector3 delta = cameraFocus.translation - cameraGoal.translation;
-				float distance = delta.xz().length();
+			cameraGoal.translation += cameraFocus.translation - oldFocusPt;
+			break;
+		}
+		case FOLLOW_CAMERA: {
+			G3D::Vector3 delta = cameraFocus.translation - cameraGoal.translation;
+			float distance = delta.xz().length();
 
-				updateFocus();
+			updateFocus();
 
-				G3D::Vector2 direction = (cameraFocus.translation.xz() - cameraGoal.translation.xz()).direction() * distance;
-				cameraGoal.translation = cameraFocus.translation - G3D::Vector3(direction.x, delta.y, direction.y);
+			G3D::Vector2 direction =
+			    (cameraFocus.translation.xz() - cameraGoal.translation.xz()).direction() * distance;
+			cameraGoal.translation = cameraFocus.translation - G3D::Vector3(direction.x, delta.y, direction.y);
 
-				break;
-			}
-			case CUSTOM_CAMERA:
-			{
-				if (ICameraSubject* cameraSubject = getCameraSubject())
-					cameraSubject->stepGoalAndFocus(cameraGoal, cameraFocus, cameraExternallyAdjusted);
+			break;
+		}
+		case CUSTOM_CAMERA: {
+			if (ICameraSubject* cameraSubject = getCameraSubject())
+				cameraSubject->stepGoalAndFocus(cameraGoal, cameraFocus, cameraExternallyAdjusted);
 
-				cameraExternallyAdjusted = false;
-				break;
-			}
+			cameraExternallyAdjusted = false;
+			break;
+		}
 		}
 
 		cameraGoal.lookAt(cameraFocus.translation);
@@ -295,7 +293,8 @@ namespace RBX
 		}
 	}
 
-	void Camera::tryZoomExtents(float low, float current, float high, const Extents& extents, const G3D::Rect2D& viewPort)
+	void Camera::tryZoomExtents(
+	    float low, float current, float high, const Extents& extents, const G3D::Rect2D& viewPort)
 	{
 		RBXASSERT(current >= low);
 		RBXASSERT(current <= high);

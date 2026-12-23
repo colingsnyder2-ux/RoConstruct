@@ -23,10 +23,7 @@ namespace RBX
 	{
 		init(layout);
 	}
-}
 
-namespace RBX
-{
 	inline Verb* GuiBuilder::getVerb(const std::string& name)
 	{
 		return workspace->getVerb(name);
@@ -74,7 +71,8 @@ namespace RBX
 
 	void GuiBuilder::buildRightPaletteItems(Adorn* adorn, boost::shared_ptr<TopMenuBar> palette)
 	{
-		palette->addGuiItem(Creatable<Instance>::create<ImageButton>(adorn, getVerb("FirstPersonIndicator"), "FirstPersonIndicator"));
+		palette->addGuiItem(
+		    Creatable<Instance>::create<ImageButton>(adorn, getVerb("FirstPersonIndicator"), "FirstPersonIndicator"));
 		palette->addGuiItem(Creatable<Instance>::create<ImageButton>(adorn, getVerb("ReportAbuse"), "ReportAbuse"));
 
 		boost::shared_ptr<TopMenuBar> left = Creatable<Instance>::create<TopMenuBar>("CameraLeft", Layout::VERTICAL);
@@ -85,7 +83,8 @@ namespace RBX
 		right->addGuiItem(Creatable<Instance>::create<ImageButton>(adorn, getVerb("CameraZoomIn"), "Zoom In"));
 		right->addGuiItem(Creatable<Instance>::create<ImageButton>(adorn, getVerb("CameraZoomOut"), "Zoom Out"));
 
-		boost::shared_ptr<TopMenuBar> camera = Creatable<Instance>::create<TopMenuBar>("CameraPanel", Layout::HORIZONTAL);
+		boost::shared_ptr<TopMenuBar> camera =
+		    Creatable<Instance>::create<TopMenuBar>("CameraPanel", Layout::HORIZONTAL);
 		camera->addGuiItem(left);
 		camera->addGuiItem(right);
 		palette->addGuiItem(camera);
@@ -107,7 +106,8 @@ namespace RBX
 		return panel;
 	}
 
-	void GuiBuilder::buildChatMenu(ChatOption* parentOption, std::string parentCode, boost::shared_ptr<UnifiedWidget> parentGui)
+	void GuiBuilder::buildChatMenu(
+	    ChatOption* parentOption, std::string parentCode, boost::shared_ptr<UnifiedWidget> parentGui)
 	{
 		for (size_t i = 0; i < parentOption->children.size(); ++i)
 		{
@@ -123,7 +123,8 @@ namespace RBX
 
 	boost::shared_ptr<TopMenuBar> GuiBuilder::buildChatMenu(Adorn* adorn)
 	{
-		boost::shared_ptr<PercentPanel> panel = Creatable<Instance>::create<PercentPanel>(Rect::LEFT, Rect::BOTTOM, G3D::Vector2(2.0f, 26.0f));
+		boost::shared_ptr<PercentPanel> panel =
+		    Creatable<Instance>::create<PercentPanel>(Rect::LEFT, Rect::BOTTOM, G3D::Vector2(2.0f, 26.0f));
 		panel->setName("ChatMenuPanel");
 
 		boost::shared_ptr<ChatButton> button = Creatable<Instance>::create<ChatButton>(adorn, "Chat");
@@ -244,7 +245,8 @@ namespace RBX
 		panel->setName("StatsHud2");
 
 		panel->addGuiItem(Creatable<Instance>::create<TextDisplay>("", "----- Contacts ----"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("CtctStageCtcts: ", "numContactsInCollisionStage"));
+		panel->addGuiItem(
+		    Creatable<Instance>::create<EquationDisplay>("CtctStageCtcts: ", "numContactsInCollisionStage"));
 		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("SteppingCtcts : ", "numSteppingContacts"));
 		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("TouchingCtcts : ", "numTouchingContacts"));
 		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("% Pair Hit    : ", "contactPairHitRatio"));
@@ -295,36 +297,35 @@ namespace RBX
 		dataModel->getGuiRoot()->addGuiItem(buildControlHud(adorn, 20));
 	}
 
-	template boost::shared_ptr<ChatButton> Creatable<Instance>::create<ChatButton, Adorn*, const char*>(Adorn*, const char*);
-	template boost::shared_ptr<TopMenuBar> Creatable<Instance>::create<TopMenuBar, const char*, Layout::Style>(const char*, Layout::Style);
+	template boost::shared_ptr<ChatButton> Creatable<Instance>::create<ChatButton, Adorn*, const char*>(
+	    Adorn*, const char*);
+	template boost::shared_ptr<TopMenuBar> Creatable<Instance>::create<TopMenuBar, const char*, Layout::Style>(
+	    const char*, Layout::Style);
 	template boost::shared_ptr<MenuSpacer> Creatable<Instance>::create<MenuSpacer, float, float>(float, float);
-}
 
-namespace RBX {
-// 00573cb0 (??0TopMenuBar@RBX@@QAE@ABV?$basic_string...@W4Style@Layout@1@_N@Z): GuiItem base 005739d0, the
-// init() stores inline (0x154 = 0, 0x144 = Color4::clear(), 0x158 = 1), setName 0055af90, then the style and,
-// when the flag is set, a guarded static Color4 of 0.6f (0082f838) copied into the backdrop.
-TopMenuBar::TopMenuBar(const std::string& name, Layout::Style style, bool translucent)
-{
-	layoutStyle = Layout::HORIZONTAL;
-	backdropColor = G3D::Color4::clear();
-	visible = true;
-	setName(name);
-	layoutStyle = style;
-	if (translucent) {
-		// INFERRED: guarded local static (guard 00974e50 bit 0, storage 00974e40); the same 0.6f grey as
-		// GuiItem::translucentBackdrop() may be what the original inlined here.
-		static G3D::Color4 c(0.6f, 0.6f, 0.6f, 0.6f);
-		backdropColor = c;
+	// 00573cb0 (??0TopMenuBar@RBX@@QAE@ABV?$basic_string...@W4Style@Layout@1@_N@Z): GuiItem base 005739d0, the
+	// init() stores inline (0x154 = 0, 0x144 = Color4::clear(), 0x158 = 1), setName 0055af90, then the style and,
+	// when the flag is set, a guarded static Color4 of 0.6f (0082f838) copied into the backdrop.
+	TopMenuBar::TopMenuBar(const std::string& name, Layout::Style style, bool translucent)
+	{
+		layoutStyle = Layout::HORIZONTAL;
+		backdropColor = G3D::Color4::clear();
+		visible = true;
+		setName(name);
+		layoutStyle = style;
+		if (translucent)
+		{
+			// INFERRED: guarded local static (guard 00974e50 bit 0, storage 00974e40); the same 0.6f grey as
+			// GuiItem::translucentBackdrop() may be what the original inlined here.
+			static G3D::Color4 c(0.6f, 0.6f, 0.6f, 0.6f);
+			backdropColor = c;
+		}
 	}
-}
-}
 
-namespace RBX {
-MenuSpacer::MenuSpacer(float a, float b)
-{
-	setGuiSize(G3D::Vector2(a, b));
-}
+	MenuSpacer::MenuSpacer(float a, float b)
+	{
+		setGuiSize(G3D::Vector2(a, b));
+	}
 }
 
 template class boost::shared_ptr<RBX::ChatButton>;
@@ -339,4 +340,4 @@ template class boost::shared_ptr<RBX::ScoreHud>;
 template class boost::shared_ptr<RBX::TextDisplay>;
 template class boost::shared_ptr<RBX::TopMenuBar>;
 template class boost::shared_ptr<RBX::UnifiedWidget>;
-template class std::vector<RBX::ChatOption *,std::allocator<RBX::ChatOption *> >;
+template class std::vector<RBX::ChatOption*, std::allocator<RBX::ChatOption*> >;

@@ -12,8 +12,15 @@ struct NativeDebrisForceFieldLayout
 	typedef char ForceFieldCycle[offsetof(RBX::ForceField, sparkleCycle) == 0x144 ? 1 : -1];
 };
 
-size_t nativeDebrisServiceSize() { return sizeof(RBX::DebrisService); }
-size_t nativeForceFieldSize() { return sizeof(RBX::ForceField); }
+size_t nativeDebrisServiceSize()
+{
+	return sizeof(RBX::DebrisService);
+}
+
+size_t nativeForceFieldSize()
+{
+	return sizeof(RBX::ForceField);
+}
 
 // The original emits these creators in the units that first create each class.
 template boost::shared_ptr<RBX::DebrisService> RBX::Creatable<RBX::Instance>::create<RBX::DebrisService>();

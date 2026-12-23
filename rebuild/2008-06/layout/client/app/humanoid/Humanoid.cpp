@@ -1,21 +1,18 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "humanoid/Humanoid2008.h"
 #include "v8tree/Service.h"
 #include "util/Object.h"
 #include "v8datamodel/ModelInstance.h"
 #include "AppDraw/DrawAdorn.h"
-#include "Network/Players.h"   // findLocalCharacter 0049aca0 (getLocalHumanoidFromContext 005d9bb0)
+#include "Network/Players.h" // findLocalCharacter 0049aca0 (getLocalHumanoidFromContext 005d9bb0)
 #include <G3D/g3dmath.h>
-#include "v8datamodel/PartInstance.h"   // getIntendedMovementVector(bool) 005d9a50: getCoordinateFrame 00598cb0
-#include "v8datamodel/Workspace.h"      // native (read only): getWorldIfInWorkspace 005a3390, findWorkspace 005a3380
-#include "v8datamodel/Camera.h"         // native (read only): getCameraSubject 005cc420, setCameraSubject 005cde10
+#include "v8datamodel/PartInstance.h" // getIntendedMovementVector(bool) 005d9a50: getCoordinateFrame 00598cb0
+#include "v8datamodel/Workspace.h"    // native (read only): getWorldIfInWorkspace 005a3390, findWorkspace 005a3380
+#include "v8datamodel/Camera.h"       // native (read only): getCameraSubject 005cc420, setCameraSubject 005cde10
 #include "v8kernel/Kernel.h"
-#include "v8datamodel/Teams.h"          // native (read only): getTeamColorForHumanoid 005d6180
-#include "util/Color.h"                 // Color::lightGreen 005d7560
+#include "v8datamodel/Teams.h" // native (read only): getTeamColorForHumanoid 005d6180
+#include "util/Color.h"        // Color::lightGreen 005d7560
 #include "RbxGraphics/Adorn.h"
 #include "humanoid/HumanoidState.h"
 #include <stdlib.h>
@@ -33,73 +30,76 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as Seat.cpp / NetworkPlayer.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
 	namespace Reflection
 	{
 		// Declared (not defined) in reflection/reflection.h (same definition as NetworkPlayers.cpp).
 		template<typename Class, typename Function>
 		BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
-			typename BoundFuncDesc<Class, Function, 2>::FunctionSig function,
-			const char* name,
-			const char* arg1Name,
-			const char* arg2Name,
-			Security security)
-			: FuncDesc<Class>(name, security),
-			function(function),
-			default1(),
-			default2()
+		    typename BoundFuncDesc<Class, Function, 2>::FunctionSig function, const char* name, const char* arg1Name,
+		    const char* arg2Name, Security security)
+		    : FuncDesc<Class>(name, security),
+		      function(function),
+		      default1(),
+		      default2()
 		{
 			declareSignature(arg1Name, arg2Name);
 		}
 	}
 
-	extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkToPoint; // 0097a4cc
-	extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkDirection; // 0097a4e8
+	extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkToPoint;     // 0097a4cc
+	extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkDirection;   // 0097a4e8
 	extern Reflection::PropDescriptor<Humanoid, float> propWalkRotationalVelocity; // 0097a2d8
-	extern Reflection::PropDescriptor<Humanoid, bool> propJump;                       // 0097a26c
-	extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propTargetPoint; // 0097a4b0
-	extern Reflection::PropDescriptor<Humanoid, bool> propSit;                           // 0097a3ec
-	extern Reflection::PropDescriptor<Humanoid, bool> propStrafe;               // 0097a5c0
-	extern Reflection::PropDescriptor<Humanoid, float> propHealth;   // defined in Humanoid2008
-	extern Reflection::PropDescriptor<Humanoid, float> propMaxHealth;   // defined in Humanoid2008
+	extern Reflection::PropDescriptor<Humanoid, bool> propJump;                    // 0097a26c
+	extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propTargetPoint;     // 0097a4b0
+	extern Reflection::PropDescriptor<Humanoid, bool> propSit;                     // 0097a3ec
+	extern Reflection::PropDescriptor<Humanoid, bool> propStrafe;                  // 0097a5c0
+	extern Reflection::PropDescriptor<Humanoid, float> propHealth;                 // defined in Humanoid2008
+	extern Reflection::PropDescriptor<Humanoid, float> propMaxHealth;              // defined in Humanoid2008
 
-	static Reflection::BoundFuncDesc<Humanoid, void(float), 1> func_TakeDamage(
-		&Humanoid::takeDamage,
-		"TakeDamage",
-		"amount",
-		Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097a288
-	extern Reflection::BoundFuncDesc<Humanoid, void(G3D::Vector3, boost::shared_ptr<Instance>), 2> func_MoveTo; // 0097a408
+	static Reflection::BoundFuncDesc<Humanoid, void(float), 1> func_TakeDamage(&Humanoid::takeDamage, "TakeDamage",
+	    "amount",
+	    Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097a288
+	extern Reflection::BoundFuncDesc<Humanoid, void(G3D::Vector3, boost::shared_ptr<Instance>), 2>
+	    func_MoveTo; // 0097a408
 
 	Humanoid::Humanoid()
-		: health(100.0f),
-		maxHealth(100.0f),
-		walkMode(DIRECTION_MOVE),
-		walkTimer(0),
-		walkRotationalVelocity(0.0f),
-		jump(false),
-		imDead(false),
-		hadHeadJoint(false),
-		sit(false),
-		strafe(false),
-		world(NULL)
+	    : health(100.0f),
+	      maxHealth(100.0f),
+	      walkMode(DIRECTION_MOVE),
+	      walkTimer(0),
+	      walkRotationalVelocity(0.0f),
+	      jump(false),
+	      imDead(false),
+	      hadHeadJoint(false),
+	      sit(false),
+	      strafe(false),
+	      world(NULL)
 	{
 		setName("Humanoid");
 	}
 
-	Humanoid::~Humanoid()
-	{
-	}
+	Humanoid::~Humanoid() {}
 
 	bool Humanoid::askSetParent(const Instance* instance) const
 	{
@@ -161,7 +161,8 @@ namespace RBX
 		Workspace* workspace = ServiceProvider::find<Workspace>(this);
 		if (this == modelIsCharacter(Network::Players::findLocalCharacter(this)))
 		{
-			if (workspace->getCamera()->getCameraType() == Camera::CUSTOM_CAMERA && workspace->getCamera()->getCameraSubject() != this)
+			if (workspace->getCamera()->getCameraType() == Camera::CUSTOM_CAMERA &&
+			    workspace->getCamera()->getCameraSubject() != this)
 				workspace->getCamera()->setCameraSubject(this);
 		}
 	}
@@ -341,24 +342,42 @@ namespace RBX
 		{
 			switch (event)
 			{
-				case 0:  return humanoid->imDead;
-				case 1:  return humanoid->getJump();
-				case 4:  return humanoid->getSit();
-				case 5:  return !humanoid->getSit();
-				case 6:  return tipped();
-				case 7:  return upright();
-				case 8:  return floorFound;
-				case 9:  return !floorFound;
-				case 2:  return humanoid->getStrafe();
-				case 3:  return !humanoid->getStrafe();
-				case 11: return floorPart.get() != NULL;
-				case 10: return floorPart.get() == NULL;
-				case 12: return onFloorStep();
-				case 13: return !onFloorStep();
-				case 15: return value0c <= 0.0f;
-				case 14: return flag11;
-				case 16: return hasCharacterPart();
-				default: return false;
+			case 0:
+				return humanoid->imDead;
+			case 1:
+				return humanoid->getJump();
+			case 4:
+				return humanoid->getSit();
+			case 5:
+				return !humanoid->getSit();
+			case 6:
+				return tipped();
+			case 7:
+				return upright();
+			case 8:
+				return floorFound;
+			case 9:
+				return !floorFound;
+			case 2:
+				return humanoid->getStrafe();
+			case 3:
+				return !humanoid->getStrafe();
+			case 11:
+				return floorPart.get() != NULL;
+			case 10:
+				return floorPart.get() == NULL;
+			case 12:
+				return onFloorStep();
+			case 13:
+				return !onFloorStep();
+			case 15:
+				return value0c <= 0.0f;
+			case 14:
+				return flag11;
+			case 16:
+				return hasCharacterPart();
+			default:
+				return false;
 			}
 		}
 
@@ -366,21 +385,25 @@ namespace RBX
 }
 
 // INFERRED: source/target RTTI types are unknown; polymorphic stand-ins are used
-struct FnBase005d9db0 {
+struct FnBase005d9db0
+{
 	virtual ~FnBase005d9db0();
 };
 
-struct FnDerived005d9db0 : public FnBase005d9db0 {
+struct FnDerived005d9db0 : public FnBase005d9db0
+{
 };
 
 // INFERRED: owner object with a polymorphic pointer at +0x104
-struct FnSelf005d9db0 {
+struct FnSelf005d9db0
+{
 	char pad[0x104];
 	FnBase005d9db0* obj;
 };
 
 // INFERRED: 8-byte bound callback passed by value (matches boost::bind(&collectAllDescendantCharacterPrims, _1, boost::ref(primitives))).
-struct Local_005d9db0_Bind {
+struct Local_005d9db0_Bind
+{
 	void (*fn)();
 	int arg;
 };
@@ -390,17 +413,20 @@ extern "C" void fn_005d9d10();
 
 extern "C" void __fastcall fn_005d9db0(FnSelf005d9db0* self, int unusedEdx, int arg)
 {
-	if (self) {
+	if (self)
+	{
 		FnDerived005d9db0* d = dynamic_cast<FnDerived005d9db0*>(self->obj);
-		if (d) {
-			Local_005d9db0_Bind cb = { &fn_005d9d10, arg };
+		if (d)
+		{
+			Local_005d9db0_Bind cb = {&fn_005d9d10, arg};
 			fn_005d8540(d, cb);
 		}
 	}
 }
 
 // INFERRED: Three-word values represent member-function pointers.
-struct MemberPointer {
+struct MemberPointer
+{
 	void (*function)();
 	int adjustment;
 	int virtualOffset;
@@ -411,23 +437,23 @@ extern "C" void fn_005d7510();
 extern "C" void __cdecl fn_007ff420();
 extern "C" char g_0097a4cc;
 
-extern "C" void __fastcall fn_005da640(
-	void* self, int unusedEdx, const char* name, const char* category,
-	MemberPointer first, MemberPointer second, int flags);
+extern "C" void __fastcall fn_005da640(void* self, int unusedEdx, const char* name, const char* category,
+    MemberPointer first, MemberPointer second, int flags);
 
 extern "C" void __cdecl fn_007f6450()
 {
 	// INFERRED: Member-pointer roles and object type are unknown.
-	MemberPointer second = { fn_005dc0c0, -332, 0 };
-	MemberPointer first = { fn_005d7510, -332, 0 };
+	MemberPointer second = {fn_005dc0c0, -332, 0};
+	MemberPointer first = {fn_005d7510, -332, 0};
 
 	fn_005da640(&g_0097a4cc, -332, "WalkToPoint", "Control", first, second, 4);
 	atexit(fn_007ff420);
 }
 
 // INFERRED: Three-word values represent member function pointers.
-struct MemberFunction {
-	void (__cdecl *function)();
+struct MemberFunction
+{
+	void(__cdecl* function)();
 	int adjustment;
 	int virtualBase;
 };
@@ -437,34 +463,28 @@ extern "C" void __cdecl fn_005d74d0();
 extern "C" void __cdecl fn_005dbf80();
 extern "C" void __cdecl fn_007ff400();
 
-extern "C" int __fastcall fn_005da710(
-	void* self, int unusedEdx, const char* name, const char* category,
-	MemberFunction getter, MemberFunction setter, int flags);
+extern "C" int __fastcall fn_005da710(void* self, int unusedEdx, const char* name, const char* category,
+    MemberFunction getter, MemberFunction setter, int flags);
 
 extern "C" void __cdecl fn_007f64b0()
 {
-	MemberFunction getter = { fn_005d74d0, -332, 0 };
-	MemberFunction setter = { fn_005dbf80, -332, 0 };
+	MemberFunction getter = {fn_005d74d0, -332, 0};
+	MemberFunction setter = {fn_005dbf80, -332, 0};
 	fn_005da710(&g_0097a4e8, -332, "WalkDirection", "Control", setter, getter, 4);
 	atexit(fn_007ff400);
 }
 
 // INFERRED: 12-byte by-value accessor, shaped like an MSVC member-function pointer
 // for a class with virtual inheritance: {address, this-adjust, vbtable offset}.
-struct MemberPtr12 {
+struct MemberPtr12
+{
 	void* fn;
 	int adj;
 	int vb;
 };
 
 extern "C" int __fastcall fn_005da7e0(
-	void* self,
-	int unusedEdx,
-	const char* name,
-	const char* category,
-	MemberPtr12 a,
-	MemberPtr12 b,
-	int flags);
+    void* self, int unusedEdx, const char* name, const char* category, MemberPtr12 a, MemberPtr12 b, int flags);
 
 extern "C" void fn_005dc090();
 extern "C" void fn_005d7500();
@@ -486,11 +506,12 @@ extern "C" void fn_007f6510()
 	b.vb = 0;
 
 	fn_005da7e0(g_0097a2d8, -332, "WalkRotationalVelocity", "Control", b, a, 4);
-	atexit((void (__cdecl*)())fn_007ff3e0);
+	atexit((void(__cdecl*)())fn_007ff3e0);
 }
 
 // INFERRED: 12-byte by-value descriptor (function pointer, this-adjust, zero), passed on the stack
-struct Local_007f6570 {
+struct Local_007f6570
+{
 	void* fn;
 	int adj;
 	int zero;
@@ -502,9 +523,8 @@ extern "C" void fn_007ff3c0();
 extern "C" char g_0097a26c[];
 
 // INFERRED: the 9 stack arguments are two strings, two 12-byte structs and the int 4
-extern "C" int __fastcall fn_005da8b0(void* self, int unusedEdx,
-	const char* name, const char* group,
-	Local_007f6570 b, Local_007f6570 a, int flags);
+extern "C" int __fastcall fn_005da8b0(
+    void* self, int unusedEdx, const char* name, const char* group, Local_007f6570 b, Local_007f6570 a, int flags);
 
 extern "C" void fn_007f6570()
 {
@@ -525,41 +545,60 @@ extern "C" void fn_007f6570()
 	atexit(fn_007ff3c0);
 }
 
-struct Local_005d81d0_Base {};
-struct Local_005d81d0_Obj : virtual public Local_005d81d0_Base {};
+struct Local_005d81d0_Base
+{
+};
+
+struct Local_005d81d0_Obj : virtual public Local_005d81d0_Base
+{
+};
 
 typedef int (Local_005d81d0_Obj::*Local_005d81d0_GetFn)() const;
 typedef void (Local_005d81d0_Obj::*Local_005d81d0_SetFn)(int);
 
-struct Local_005d81d0_GetSet {
+struct Local_005d81d0_GetSet
+{
 	virtual bool isReadOnly() const = 0;
 	virtual bool isWriteOnly() const = 0;
 	virtual int getValue(const void*) const = 0;
 	virtual void setValue(void*, const int&) const = 0;
 };
 
-struct Local_005d81d0_GetSetImpl : public Local_005d81d0_GetSet {
+struct Local_005d81d0_GetSetImpl : public Local_005d81d0_GetSet
+{
 	Local_005d81d0_GetFn get;
 	Local_005d81d0_SetFn set;
 
-	Local_005d81d0_GetSetImpl(Local_005d81d0_GetFn g, Local_005d81d0_SetFn s)
-		: Local_005d81d0_GetSet(), get(g), set(s) {}
+	Local_005d81d0_GetSetImpl(Local_005d81d0_GetFn g, Local_005d81d0_SetFn s) : Local_005d81d0_GetSet(), get(g), set(s)
+	{
+	}
 
 	static void* operator new(unsigned int sz) { return ::operator new(sz); }
+
 	static void operator delete(void*) {}
 
 	virtual bool isReadOnly() const { return false; }
+
 	virtual bool isWriteOnly() const { return false; }
+
 	virtual int getValue(const void* o) const { return (((const Local_005d81d0_Obj*)o)->*get)(); }
+
 	virtual void setValue(void* o, const int& v) const { (((Local_005d81d0_Obj*)o)->*set)(v); }
 };
 
-struct Local_005d81d0_AutoPtr {
+struct Local_005d81d0_AutoPtr
+{
 	Local_005d81d0_GetSet* _Myptr;
-	Local_005d81d0_AutoPtr* set(Local_005d81d0_GetSet* p) { _Myptr = p; return this; }
+
+	Local_005d81d0_AutoPtr* set(Local_005d81d0_GetSet* p)
+	{
+		_Myptr = p;
+		return this;
+	}
 };
 
-extern "C" Local_005d81d0_AutoPtr* fn_005d81d0(Local_005d81d0_AutoPtr* __restrict out, Local_005d81d0_GetFn get, Local_005d81d0_SetFn set)
+extern "C" Local_005d81d0_AutoPtr* fn_005d81d0(
+    Local_005d81d0_AutoPtr* __restrict out, Local_005d81d0_GetFn get, Local_005d81d0_SetFn set)
 {
 	int volatile dummy = 0;
 	return out->set(new Local_005d81d0_GetSetImpl(get, set));
@@ -577,7 +616,7 @@ namespace Ogre
 
 	// INFERRED: This is a thunk/import that jumps to the actual implementation
 	// The disassembly shows jmp dword ptr [0x80414c] which is an import table entry
-	extern "C" const std::vector<Light*>& (__thiscall *g_0080414c)(const Node*);
+	extern "C" const std::vector<Light*>&(__thiscall* g_0080414c)(const Node*);
 
 	// removed: Node::getLights comes from the rgmain.dll import.
 }
@@ -586,9 +625,11 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		void RefPropertyDescriptor::setVariant(RBX::Reflection::DescribedBase* instance, const RBX::Reflection::Value& value) const
+		void RefPropertyDescriptor::setVariant(
+		    RBX::Reflection::DescribedBase* instance, const RBX::Reflection::Value& value) const
 		{
-			boost::shared_ptr<RBX::Reflection::DescribedBase> ref = value.get<boost::shared_ptr<RBX::Reflection::DescribedBase> >();
+			boost::shared_ptr<RBX::Reflection::DescribedBase> ref =
+			    value.get<boost::shared_ptr<RBX::Reflection::DescribedBase> >();
 			setRefValue(instance, ref.get());
 		}
 	}
@@ -635,7 +676,8 @@ namespace RBX
 }
 
 // INFERRED: owner class is unknown; only the Instance* at offset 0x104 matters.
-struct Fn5d7a90Owner {
+struct Fn5d7a90Owner
+{
 	char pad[0x104];
 	RBX::Instance* instance;
 };
@@ -646,9 +688,7 @@ extern "C" RBX::Instance* __fastcall fn_005d7a90(Fn5d7a90Owner* self, int unused
 	// reloads it from the member after the string temporary is built. A local copy used
 	// only for the test reproduces that load pattern.
 	RBX::Instance* p = self->instance;
-	return p
-		? self->instance->findFirstChildByName(std::string("Right Arm"))
-		: 0;
+	return p ? self->instance->findFirstChildByName(std::string("Right Arm")) : 0;
 }
 
 namespace RBX
@@ -672,8 +712,9 @@ namespace RBX
 				worldPosition.x = delta.x;
 				worldPosition.y = delta.y + 3.0f;
 				worldPosition.z = delta.z;
-				float distance = (worldPosition.z * worldPosition.z + worldPosition.x * worldPosition.x) + worldPosition.y * worldPosition.y;
-				worldPosition.y = 0.0f;  // 005d9a50 exact: target stores y=0 before the single sqrtf compare
+				float distance = (worldPosition.z * worldPosition.z + worldPosition.x * worldPosition.x) +
+				                 worldPosition.y * worldPosition.y;
+				worldPosition.y = 0.0f; // 005d9a50 exact: target stores y=0 before the single sqrtf compare
 				if (sqrtf(distance) < 2.0f)
 				{
 					if (setWalkMode)
@@ -691,10 +732,6 @@ namespace RBX
 		return result;
 	}
 
-}
-
-namespace RBX
-{
 	// 005d7990
 	PartInstance* Humanoid::getLocalHeadFromContext(const Instance* context)
 	{
@@ -705,8 +742,7 @@ namespace RBX
 // 00644420
 
 template std::set<RBX::Primitive*, std::less<RBX::Primitive*>, std::allocator<RBX::Primitive*> >::set(
-    std::vector<RBX::Primitive*>::iterator,
-    std::vector<RBX::Primitive*>::iterator);
+    std::vector<RBX::Primitive*>::iterator, std::vector<RBX::Primitive*>::iterator);
 
 namespace RBX
 {
@@ -717,42 +753,32 @@ namespace RBX
 		// Declared (not defined) in reflection/reflection.h (same definition as NetworkPlayers.cpp).
 	}
 
-	Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkToPoint(
-		"WalkToPoint",
-		"Control",
-		&Humanoid::getWalkToPoint,
-		&Humanoid::setWalkToPoint,
-		Reflection::PropertyDescriptor::STREAMING); // 0097a4cc
-	Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkDirection(
-		"WalkDirection",
-		"Control",
-		&Humanoid::getWalkDirection,
-		&Humanoid::setWalkDirection,
-		Reflection::PropertyDescriptor::STREAMING); // 0097a4e8
-	Reflection::PropDescriptor<Humanoid, float> propWalkRotationalVelocity(
-		"WalkRotationalVelocity",
-		"Control",
-		&Humanoid::getWalkRotationalVelocity,
-		&Humanoid::setWalkRotationalVelocity,
-		Reflection::PropertyDescriptor::STREAMING); // 0097a2d8
-	Reflection::PropDescriptor<Humanoid, bool> propJump("Jump", "Control", &Humanoid::getJump, &Humanoid::setJump, Reflection::PropertyDescriptor::STREAMING);                       // 0097a26c
-	Reflection::PropDescriptor<Humanoid, G3D::Vector3> propTargetPoint(
-		"TargetPoint",
-		"Control",
-		&Humanoid::getTargetPoint,
-		&Humanoid::setTargetPoint,
-		Reflection::PropertyDescriptor::STREAMING); // 0097a4b0
-	Reflection::PropDescriptor<Humanoid, bool> propSit("Sit", "Control", &Humanoid::getSit, &Humanoid::setSit, Reflection::PropertyDescriptor::STREAMING);                           // 0097a3ec
-	Reflection::PropDescriptor<Humanoid, bool> propStrafe("Strafe", "Control", &Humanoid::getStrafe, &Humanoid::setStrafe, Reflection::PropertyDescriptor::STREAMING);               // 0097a5c0
-	Reflection::PropDescriptor<Humanoid, float> propHealth("Health", "Game", &Humanoid::getHealth, &Humanoid::setHealth, Reflection::PropertyDescriptor::STANDARD);                    // 0097a460
-	Reflection::PropDescriptor<Humanoid, float> propMaxHealth("MaxHealth", "Game", &Humanoid::getMaxHealth, &Humanoid::setMaxHealth, Reflection::PropertyDescriptor::STANDARD);       // 0097a3d0
+	Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkToPoint("WalkToPoint", "Control",
+	    &Humanoid::getWalkToPoint, &Humanoid::setWalkToPoint,
+	    Reflection::PropertyDescriptor::STREAMING); // 0097a4cc
+	Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkDirection("WalkDirection", "Control",
+	    &Humanoid::getWalkDirection, &Humanoid::setWalkDirection,
+	    Reflection::PropertyDescriptor::STREAMING); // 0097a4e8
+	Reflection::PropDescriptor<Humanoid, float> propWalkRotationalVelocity("WalkRotationalVelocity", "Control",
+	    &Humanoid::getWalkRotationalVelocity, &Humanoid::setWalkRotationalVelocity,
+	    Reflection::PropertyDescriptor::STREAMING); // 0097a2d8
+	Reflection::PropDescriptor<Humanoid, bool> propJump("Jump", "Control", &Humanoid::getJump, &Humanoid::setJump,
+	    Reflection::PropertyDescriptor::STREAMING); // 0097a26c
+	Reflection::PropDescriptor<Humanoid, G3D::Vector3> propTargetPoint("TargetPoint", "Control",
+	    &Humanoid::getTargetPoint, &Humanoid::setTargetPoint,
+	    Reflection::PropertyDescriptor::STREAMING); // 0097a4b0
+	Reflection::PropDescriptor<Humanoid, bool> propSit(
+	    "Sit", "Control", &Humanoid::getSit, &Humanoid::setSit, Reflection::PropertyDescriptor::STREAMING); // 0097a3ec
+	Reflection::PropDescriptor<Humanoid, bool> propStrafe("Strafe", "Control", &Humanoid::getStrafe,
+	    &Humanoid::setStrafe, Reflection::PropertyDescriptor::STREAMING); // 0097a5c0
+	Reflection::PropDescriptor<Humanoid, float> propHealth("Health", "Game", &Humanoid::getHealth, &Humanoid::setHealth,
+	    Reflection::PropertyDescriptor::STANDARD); // 0097a460
+	Reflection::PropDescriptor<Humanoid, float> propMaxHealth("MaxHealth", "Game", &Humanoid::getMaxHealth,
+	    &Humanoid::setMaxHealth, Reflection::PropertyDescriptor::STANDARD); // 0097a3d0
 
 	Reflection::BoundFuncDesc<Humanoid, void(G3D::Vector3, boost::shared_ptr<Instance>), 2> func_MoveTo(
-		&Humanoid::moveTo2,
-		"MoveTo",
-		"location",
-		"part",
-		Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097a408
+	    &Humanoid::moveTo2, "MoveTo", "location", "part",
+	    Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097a408
 
 	Reflection::SignalDesc<Humanoid, void(void)> Humanoid::event_Died("Died");
 	Reflection::SignalDesc<Humanoid, void(float)> Humanoid::event_Running("Running", "speed");
@@ -763,10 +789,7 @@ namespace RBX
 	Reflection::SignalDesc<Humanoid, void(bool)> Humanoid::event_Strafing("Strafing", "active");
 	Reflection::SignalDesc<Humanoid, void(bool)> Humanoid::event_FallingDown("FallingDown", "active");
 	Reflection::SignalDesc<Humanoid, void(bool)> Humanoid::event_Seated("Seated", "active");
-}
 
-namespace RBX
-{
 	void Humanoid::renderMultiplayer(Adorn* adorn, const G3D::GCamera& camera)
 	{
 		PartInstance* head = getHead();
@@ -789,8 +812,8 @@ namespace RBX
 				G3D::Color3 color = teams ? teams->getTeamColorForHumanoid(this) : G3D::Color3::white();
 
 				adorn->drawFont2D(getParent()->getName(), screen.xy(), fontSize, G3D::Color4(color, 1.0f),
-								  G3D::Color4(G3D::Color3::black(), 1.0f), Adorn::XALIGN_CENTER, Adorn::YALIGN_BOTTOM,
-								  Adorn::PROPORTIONAL_SPACING);
+				    G3D::Color4(G3D::Color3::black(), 1.0f), Adorn::XALIGN_CENTER, Adorn::YALIGN_BOTTOM,
+				    Adorn::PROPORTIONAL_SPACING);
 
 				float width = (float)(fontSize * 4);
 				G3D::Vector2 low(screen.x - 0.5f * width, screen.y);
@@ -805,29 +828,24 @@ namespace RBX
 			}
 		}
 	}
-}
 
-namespace RBX
-{
 	namespace HUMAN
 	{
 		const int HumanoidState::transitionTable[][18] = {
-			{11, 13, 13, 13, 10, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 1, 13, 1},
-			{11, 13, 13, 13, 10, 13, 13, 6, 13, 13, 13, 13, 13, 13, 13, 13, 13, 2},
-			{11, 13, 13, 13, 10, 13, 0, 13, 13, 13, 3, 13, 13, 13, 3, 3, 13, 3},
-			{11, 13, 13, 13, 10, 13, 0, 13, 13, 13, 13, 5, 13, 13, 13, 13, 13, 4},
-			{11, 13, 13, 13, 10, 13, 0, 13, 9, 13, 13, 6, 13, 13, 13, 13, 13, 5},
-			{11, 13, 13, 13, 10, 13, 0, 13, 9, 13, 3, 13, 13, 13, 13, 6, 13, 6},
-			{11, 2, 13, 13, 10, 13, 0, 13, 9, 13, 3, 13, 13, 13, 13, 7, 13, 7},
-			{11, 2, 8, 13, 10, 13, 13, 13, 9, 13, 3, 13, 6, 13, 13, 13, 6, 8},
-			{11, 2, 13, 6, 10, 13, 13, 13, 9, 13, 3, 13, 6, 13, 13, 13, 6, 9},
-			{11, 2, 13, 13, 10, 13, 0, 13, 13, 6, 9, 9, 13, 13, 13, 13, 13, 10},
-			{11, 2, 13, 13, 13, 6, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 11}};
+		    {11, 13, 13, 13, 10, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 1, 13, 1},
+		    {11, 13, 13, 13, 10, 13, 13, 6, 13, 13, 13, 13, 13, 13, 13, 13, 13, 2},
+		    {11, 13, 13, 13, 10, 13, 0, 13, 13, 13, 3, 13, 13, 13, 3, 3, 13, 3},
+		    {11, 13, 13, 13, 10, 13, 0, 13, 13, 13, 13, 5, 13, 13, 13, 13, 13, 4},
+		    {11, 13, 13, 13, 10, 13, 0, 13, 9, 13, 13, 6, 13, 13, 13, 13, 13, 5},
+		    {11, 13, 13, 13, 10, 13, 0, 13, 9, 13, 3, 13, 13, 13, 13, 6, 13, 6},
+		    {11, 2, 13, 13, 10, 13, 0, 13, 9, 13, 3, 13, 13, 13, 13, 7, 13, 7},
+		    {11, 2, 8, 13, 10, 13, 13, 13, 9, 13, 3, 13, 6, 13, 13, 13, 6, 8},
+		    {11, 2, 13, 6, 10, 13, 13, 13, 9, 13, 3, 13, 6, 13, 13, 13, 6, 9},
+		    {11, 2, 13, 13, 10, 13, 0, 13, 13, 6, 9, 9, 13, 13, 13, 13, 13, 10},
+		    {11, 2, 13, 13, 13, 6, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 11}};
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template G3D::Vector3 RBX::Reflection::PropDescriptor<RBX::Humanoid,
-    G3D::Vector3>::GetSetImpl<G3D::Vector3 const & ( RBX::Humanoid::*)(void)const ,
-    void ( RBX::Humanoid::*)(G3D::Vector3 const &)>::getValue(RBX::Reflection::DescribedBase const *)const;
+    G3D::Vector3>::GetSetImpl<G3D::Vector3 const& (RBX::Humanoid::*)(void) const,
+    void (RBX::Humanoid::*)(G3D::Vector3 const&)>::getValue(RBX::Reflection::DescribedBase const*) const;

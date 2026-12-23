@@ -61,12 +61,10 @@ class PluginInterfaceAdapter : public PluginInterface
 {
 private:
 	Class* c;
+
 protected:
-	PluginInterfaceAdapter(Class* c)
-		: PluginInterface(),
-		  c(c)
-	{
-	}
+	PluginInterfaceAdapter(Class* c) : PluginInterface(), c(c) {}
+
 public:
 	virtual PluginReceiveResult OnReceive(RakPeerInterface* peer, Packet* packet);
 };
@@ -87,25 +85,28 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as Feature.cpp).
 	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className() { return Name::declare<N>(); }
+	const Name& NonFactoryProduct<D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::getClassName() const { return className(); }
+	const Name& NonFactoryProduct<D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	namespace Reflection
 	{
 		// Declared (not defined) in reflection/reflection.h; ReportAbuse 0049b3b0 is its instance.
 		template<typename Class, typename Function>
 		BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
-			typename BoundFuncDesc<Class, Function, 2>::FunctionSig function,
-			const char* name,
-			const char* arg1Name,
-			const char* arg2Name,
-			Security security)
-			: FuncDesc<Class>(name, security),
-			  function(function),
-			  default1(),
-			  default2()
+		    typename BoundFuncDesc<Class, Function, 2>::FunctionSig function, const char* name, const char* arg1Name,
+		    const char* arg2Name, Security security)
+		    : FuncDesc<Class>(name, security),
+		      function(function),
+		      default1(),
+		      default2()
 		{
 			declareSignature(arg1Name, arg2Name);
 		}
@@ -118,20 +119,37 @@ using namespace RBX::Network;
 // Dynamic initializers 007f17c0..007f1a30, in this order.
 // ReportAbuse (007f18c0) and SetAbuseReportUrl (007f1980) push security level 4; the current reflection/function.h
 // FunctionDescriptor::Security names only 0 and 1, so the value is cast until that header gains the 2008 enumerator.
-static Reflection::PropDescriptor<Players, int> propPlayerCount("NumPlayers", "Data", &Players::numPlayers, NULL, Reflection::PropertyDescriptor::UI); // 009703a8
-static Reflection::PropDescriptor<Players, int> propPlayerMaxCount("MaxPlayers", "Data", &Players::getMaxPlayers, &Players::setMaxPlayers, Reflection::PropertyDescriptor::STANDARD); // 0097029c
-Reflection::RefPropDescriptor<Players, Player> Players::propLocalPlayer("LocalPlayer", "Data", &Players::getLocalPlayer, NULL, Reflection::PropertyDescriptor::STANDARD); // 00970388
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_GetPlayerByID(&Players::getPlayerByID, "GetPlayerByID", "userID", Reflection::FunctionDescriptor::AnyCaller); // 00970340
-static Reflection::BoundFuncDesc<Players, void(std::string), 1> funcChat(&Players::chat, "Chat", "message", Reflection::FunctionDescriptor::AnyCaller); // 009704d8
-static Reflection::BoundFuncDesc<Players, void(boost::shared_ptr<Instance>, std::string), 2> funcReportAbuse(&Players::reportAbuse, "ReportAbuse", "player", "message", static_cast<Reflection::FunctionDescriptor::Security>(4)); // 00970408
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void), 0> func_players(&Players::getPlayers, "players", Reflection::FunctionDescriptor::NeedTrustedCaller); // 009702b8
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void), 0> func_GetPlayers(&Players::getPlayers, "GetPlayers", Reflection::FunctionDescriptor::NeedTrustedCaller); // 009703c8
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_createLocalPlayer(&Players::createLocalPlayer, "CreateLocalPlayer", "userId", Reflection::FunctionDescriptor::AnyCaller); // 009702f8
-static Reflection::BoundFuncDesc<Players, void(std::string), 1> func_setAbuseReportUrl(&Players::setAbuseReportUrl, "SetAbuseReportUrl", "url", static_cast<Reflection::FunctionDescriptor::Security>(4)); // 00970558
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1> func_playerFromCharacterOld(&Players::playerFromCharacter, "playerFromCharacter", "character", Reflection::FunctionDescriptor::NeedTrustedCaller); // 009705a0
-static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1> func_playerFromCharacter(&Players::playerFromCharacter, "GetPlayerFromCharacter", "character", Reflection::FunctionDescriptor::NeedTrustedCaller); // 00970458
-static Reflection::SignalDesc<Players, void(boost::shared_ptr<Instance>)> event_PlayerAdded("PlayerAdded", "player"); // 009704a0
-static Reflection::SignalDesc<Players, void(boost::shared_ptr<Instance>)> event_PlayerRemoving("PlayerRemoving", "player"); // 00970520
+static Reflection::PropDescriptor<Players, int> propPlayerCount(
+    "NumPlayers", "Data", &Players::numPlayers, NULL, Reflection::PropertyDescriptor::UI); // 009703a8
+static Reflection::PropDescriptor<Players, int> propPlayerMaxCount("MaxPlayers", "Data", &Players::getMaxPlayers,
+    &Players::setMaxPlayers, Reflection::PropertyDescriptor::STANDARD); // 0097029c
+Reflection::RefPropDescriptor<Players, Player> Players::propLocalPlayer(
+    "LocalPlayer", "Data", &Players::getLocalPlayer, NULL, Reflection::PropertyDescriptor::STANDARD); // 00970388
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_GetPlayerByID(
+    &Players::getPlayerByID, "GetPlayerByID", "userID", Reflection::FunctionDescriptor::AnyCaller); // 00970340
+static Reflection::BoundFuncDesc<Players, void(std::string), 1> funcChat(
+    &Players::chat, "Chat", "message", Reflection::FunctionDescriptor::AnyCaller); // 009704d8
+static Reflection::BoundFuncDesc<Players, void(boost::shared_ptr<Instance>, std::string), 2> funcReportAbuse(
+    &Players::reportAbuse, "ReportAbuse", "player", "message",
+    static_cast<Reflection::FunctionDescriptor::Security>(4)); // 00970408
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void), 0>
+    func_players(&Players::getPlayers, "players", Reflection::FunctionDescriptor::NeedTrustedCaller); // 009702b8
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void), 0>
+    func_GetPlayers(&Players::getPlayers, "GetPlayers", Reflection::FunctionDescriptor::NeedTrustedCaller); // 009703c8
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_createLocalPlayer(
+    &Players::createLocalPlayer, "CreateLocalPlayer", "userId", Reflection::FunctionDescriptor::AnyCaller); // 009702f8
+static Reflection::BoundFuncDesc<Players, void(std::string), 1> func_setAbuseReportUrl(&Players::setAbuseReportUrl,
+    "SetAbuseReportUrl", "url", static_cast<Reflection::FunctionDescriptor::Security>(4)); // 00970558
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1>
+    func_playerFromCharacterOld(&Players::playerFromCharacter, "playerFromCharacter", "character",
+        Reflection::FunctionDescriptor::NeedTrustedCaller); // 009705a0
+static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1>
+    func_playerFromCharacter(&Players::playerFromCharacter, "GetPlayerFromCharacter", "character",
+        Reflection::FunctionDescriptor::NeedTrustedCaller); // 00970458
+static Reflection::SignalDesc<Players, void(boost::shared_ptr<Instance>)> event_PlayerAdded(
+    "PlayerAdded", "player"); // 009704a0
+static Reflection::SignalDesc<Players, void(boost::shared_ptr<Instance>)> event_PlayerRemoving(
+    "PlayerRemoving", "player"); // 00970520
 
 namespace RBX
 {
@@ -140,16 +158,10 @@ namespace RBX
 		class Players::Plugin : public PluginInterfaceAdapter<Players>
 		{
 		public:
-			Plugin(Players* players)
-				: PluginInterfaceAdapter<Players>(players)
-			{
-			}
+			Plugin(Players* players) : PluginInterfaceAdapter<Players>(players) {}
 		};
 
-		Players::Players()
-			: players(std::vector<boost::shared_ptr<Instance> >()),
-			  peer(NULL),
-			  maxPlayers(12)
+		Players::Players() : players(std::vector<boost::shared_ptr<Instance> >()), peer(NULL), maxPlayers(12)
 		{
 			setName("Players");
 			plugin.reset(new Plugin(this));
@@ -347,10 +359,7 @@ namespace RBX
 			return localPlayer;
 		}
 	}
-}
 
-namespace RBX
-{
 	void makeGuidString(std::string& result); // 005a80d0 (body in Guid.cpp / GuidGeneration.cpp)
 
 	namespace Network
@@ -375,8 +384,8 @@ namespace RBX
 		}
 
 		ChatMessage::ChatMessage(const char* message, boost::shared_ptr<Player> source)
-			: message(message),
-			  source(source)
+		    : message(message),
+		      source(source)
 		{
 			makeGuidString(time);
 		}
@@ -421,32 +430,36 @@ namespace RBX
 
 bool RBX::Network::Players::superSafeOn() const
 {
-    if (localPlayer)
-        return Player::prop_SuperSafeChat.getValue(localPlayer.get());
-    return false;
+	if (localPlayer)
+		return Player::prop_SuperSafeChat.getValue(localPlayer.get());
+	return false;
 }
 
 namespace RBX
 {
 	namespace Network
 	{
-} }
+	}
+}
 
 using namespace RBX;
 using namespace RBX::Reflection;
 
-struct Fn0049d450Self {
-    char padding[0x1ac];
-    int value; // INFERRED: field at +0x1ac compared and stored by target
+struct Fn0049d450Self
+{
+	char padding[0x1ac];
+	int value; // INFERRED: field at +0x1ac compared and stored by target
 };
 
 extern "C" void __fastcall fn_0049d450(Fn0049d450Self* self, int unusedEdx, int v)
 {
-    if (v != self->value) {
-        self->value = v;
-        // edx is passed through unchanged, so the tail call emits no "xor edx, edx"
-        ((RBX::Instance*)self)->raisePropertyChanged(*(const RBX::Reflection::PropertyDescriptor*)(reinterpret_cast<void*>(0x97029c)));
-    }
+	if (v != self->value)
+	{
+		self->value = v;
+		// edx is passed through unchanged, so the tail call emits no "xor edx, edx"
+		((RBX::Instance*)self)
+		    ->raisePropertyChanged(*(const RBX::Reflection::PropertyDescriptor*)(reinterpret_cast<void*>(0x97029c)));
+	}
 }
 
 // ---- merged from Players_backendProcessing.cpp ----
@@ -456,27 +469,32 @@ extern "C" char g_0097bf80[];
 
 extern "C" void __fastcall fn_00629ac0(RBX::ClickDetector* self, int unusedEdx, RBX::PartInstance* part, float distance)
 {
-    float& maxActivationDistance = *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x144);
-    bool& frontendMouseClick = *reinterpret_cast<bool*>(reinterpret_cast<char*>(self) + 0x148);
-    if (distance < maxActivationDistance) {
-        frontendMouseClick = !frontendMouseClick;
-        self->raisePropertyChanged(
-            *reinterpret_cast<const RBX::Reflection::PropertyDescriptor*>(g_0097bf64));
-        if (RBX::Network::Players::backendProcessing(self, true)) {
-            reinterpret_cast<RBX::Reflection::SignalDesc<RBX::ClickDetector, void(void)>*>(g_0097bf80)->fire(self);
-        }
-    }
+	float& maxActivationDistance = *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x144);
+	bool& frontendMouseClick = *reinterpret_cast<bool*>(reinterpret_cast<char*>(self) + 0x148);
+	if (distance < maxActivationDistance)
+	{
+		frontendMouseClick = !frontendMouseClick;
+		self->raisePropertyChanged(*reinterpret_cast<const RBX::Reflection::PropertyDescriptor*>(g_0097bf64));
+		if (RBX::Network::Players::backendProcessing(self, true))
+		{
+			reinterpret_cast<RBX::Reflection::SignalDesc<RBX::ClickDetector, void(void)>*>(g_0097bf80)->fire(self);
+		}
+	}
 }
 
 template void std::list<RBX::Network::ChatMessage>::_Incsize(std::list<RBX::Network::ChatMessage>::size_type);
 template class boost::scoped_ptr<RBX::Network::Players::Plugin>;
 template class boost::shared_ptr<RBX::Network::AbuseReporter::data>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Players,RBX::SuperSafeChanged> *> >;
+template class std::_Container_base_aux_alloc_real<
+    std::allocator<RBX::Listener<RBX::Network::Players, RBX::Network::ChatMessage>*> >;
+template class std::_Container_base_aux_alloc_real<
+    std::allocator<RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>*> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Network::ChatMessage> >;
 template class std::allocator<RBX::Network::ChatMessage>;
-template class std::allocator<std::_List_nod<RBX::Network::ChatMessage,std::allocator<RBX::Network::ChatMessage> >::_Node *>;
-template class std::vector<RBX::Listener<RBX::Network::Players,RBX::SuperSafeChanged> *,std::allocator<RBX::Listener<RBX::Network::Players,RBX::SuperSafeChanged> *> >;
+template class std::allocator<
+    std::_List_nod<RBX::Network::ChatMessage, std::allocator<RBX::Network::ChatMessage> >::_Node*>;
+template class std::vector<RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>*,
+    std::allocator<RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>*> >;
 template class BoundFuncDesc<Network::Server, int(void), 0>;
 template class BoundFuncDesc<Instance, bool(boost::shared_ptr<Instance>), 1>;
 template class BoundFuncDesc<Lighting, float(void), 0>;
@@ -495,7 +513,7 @@ namespace RBX
 		{
 			switch (packet->data[0])
 			{
-				case 0x51: // ID_CHAT_ALL (2008 numbering)
+			case 0x51: // ID_CHAT_ALL (2008 numbering)
 				try
 				{
 					RakNet::BitStream inBitstream(packet->data, packet->length, false);
@@ -517,24 +535,25 @@ namespace RBX
 					if (!player)
 					{
 						StandardOut::singleton()->print(MESSAGE_WARNING, "Chat message from unknown Player %s %s",
-							packet->systemAddress.ToString(true), message.c_str());
+						    packet->systemAddress.ToString(true), message.c_str());
 					}
 					else if (player->getParent() == this)
 					{
 						ChatMessage event(message.c_str(), shared_from_polymorphic_downcast<Player>(player));
 						addChatMessage(event);
 
-						peer->Send(reinterpret_cast<const char*>(packet->data), packet->length, HIGH_PRIORITY, RELIABLE, 2,
-							packet->systemAddress, true);
+						peer->Send(reinterpret_cast<const char*>(packet->data), packet->length, HIGH_PRIORITY, RELIABLE,
+						    2, packet->systemAddress, true);
 					}
 				}
 				catch (std::exception& e)
 				{
-					StandardOut::singleton()->print(MESSAGE_ERROR, "Players::OnReceive packet %d: %s", packet->data[0], e.what());
+					StandardOut::singleton()->print(
+					    MESSAGE_ERROR, "Players::OnReceive packet %d: %s", packet->data[0], e.what());
 				}
 				return false;
 
-				case 0x52: // abuse report (2008 numbering)
+			case 0x52: // abuse report (2008 numbering)
 				try
 				{
 					if (abuseReporter)
@@ -552,24 +571,20 @@ namespace RBX
 				}
 				catch (std::exception& e)
 				{
-					StandardOut::singleton()->print(MESSAGE_ERROR, "Players::OnReceive packet %d: %s", packet->data[0], e.what());
+					StandardOut::singleton()->print(
+					    MESSAGE_ERROR, "Players::OnReceive packet %d: %s", packet->data[0], e.what());
 				}
 				return false;
 
-				default:
+			default:
 				return true;
 			}
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Network
-	{
 		void AbuseReporter::add(AbuseReport& r, const std::list<ChatMessage>& chatHistory)
 		{
-			std::for_each(chatHistory.begin(), chatHistory.end(), boost::bind(&AbuseReport::addMessage, boost::ref(r), _1));
+			std::for_each(
+			    chatHistory.begin(), chatHistory.end(), boost::bind(&AbuseReport::addMessage, boost::ref(r), _1));
 
 			{
 				boost::mutex::scoped_lock lock(_data->requestSync);
@@ -583,10 +598,8 @@ namespace RBX
 		{
 			if (abuseReporter)
 			{
-				StandardOut::singleton()->print(
-					MESSAGE_INFO,
-					"Submitting abuse report from %s",
-					player ? player->getName().c_str() : "[[[anonymous]]]");
+				StandardOut::singleton()->print(MESSAGE_INFO, "Submitting abuse report from %s",
+				    player ? player->getName().c_str() : "[[[anonymous]]]");
 
 				AbuseReport r;
 				r.submitterID = localPlayer ? localPlayer->getUserID() : 0;
@@ -613,18 +626,20 @@ namespace RBX
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template std::list<RBX::Network::AbuseReport::Message,
-    std::allocator<RBX::Network::AbuseReport::Message> >::list<RBX::Network::AbuseReport::Message,
-    std::allocator<RBX::Network::AbuseReport::Message> >(std::list<RBX::Network::AbuseReport::Message,
-    std::allocator<RBX::Network::AbuseReport::Message> > const &);
+template std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::list<
+    RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >(
+    std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> > const&);
 
-template void std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Insert<std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1> >(
-	std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,
-	std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,
-	std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,
-	std::forward_iterator_tag);
+template void std::list<RBX::Network::AbuseReport::Message,
+    std::allocator<RBX::Network::AbuseReport::Message> >::_Insert<std::list<RBX::Network::AbuseReport::Message,
+    std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1> >(
+    std::list<RBX::Network::AbuseReport::Message,
+        std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,
+    std::list<RBX::Network::AbuseReport::Message,
+        std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,
+    std::list<RBX::Network::AbuseReport::Message,
+        std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,
+    std::forward_iterator_tag);
 
 namespace RBX
 {

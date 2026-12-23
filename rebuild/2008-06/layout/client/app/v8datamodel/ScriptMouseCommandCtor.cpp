@@ -5,8 +5,7 @@
 
 namespace RBX
 {
-	ScriptMouseCommand::ScriptMouseCommand(Workspace* workspace)
-		: MouseCommand(workspace)
+	ScriptMouseCommand::ScriptMouseCommand(Workspace* workspace) : MouseCommand(workspace)
 	{
 		mouse = Creatable<Instance>::create<Mouse>();
 		mouse->setCommand(this);

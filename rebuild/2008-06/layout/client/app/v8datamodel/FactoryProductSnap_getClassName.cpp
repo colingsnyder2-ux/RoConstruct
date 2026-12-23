@@ -10,12 +10,13 @@
 namespace RBX
 {
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template const Name& FactoryProduct<Camera, Instance, sCamera>::getClassName() const;
 	// PartInstance: the layout Name.cpp object folded getClassName<PartInstance> into the boost::mutex singleton getter (Insert dialog sorts by class name -> strcmp on garbage).
-	// Explicit instantiations: they give this file the same symbols as the original object,
-	// where other files used them. Likely removable once the whole client links and those users exist.
 	template const Name& FactoryProduct<PartInstance, PVInstance, sPart>::getClassName() const;
 	template const Name& FactoryProduct<Glue, JointInstance, sGlue>::getClassName() const;
 	template const Name& FactoryProduct<Motor, JointInstance, sMotor>::getClassName() const;

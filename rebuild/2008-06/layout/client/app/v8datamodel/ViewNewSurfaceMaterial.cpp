@@ -15,25 +15,39 @@ extern RBX::RenderBase::MaterialBase* createPartMaterial();
 extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
 // INFERRED: original Decal::getMaterial reads writable global 0x009326f8 (confirmed by original data-reference scan).
 extern "C" float g_009326f8;
-namespace RBX { namespace ViewNew {
-		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Texture::getMaterial() {
+
+namespace RBX
+{
+	namespace ViewNew
+	{
+		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Texture::getMaterial()
+		{
 			ContentProvider::Status status;
-			try {
-				if (materialInvalid) {
+			try
+			{
+				if (materialInvalid)
+				{
 					std::string filename;
-					if ((ServiceProvider::find<ContentProvider>(partInstance.get())->requestContentFile(decal->getTexture(), &status, filename), status == 1)) {
+					if ((ServiceProvider::find<ContentProvider>(partInstance.get())
+					            ->requestContentFile(decal->getTexture(), &status, filename),
+					        status == 1))
+					{
 						material = createPartMaterial();
 						TextureProxyBase* texture = createPartTexture(view->textureManager.get(), filename, true);
 						// INFERRED: original loads PartInstance +0x328; semantic field name unconfirmed.
 						float transparency = partInstance->getAlphaModifier();
-						material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE,
-							decal->getSpecular(), decal->getShiny(), 0.0f, 1.0f - transparency);
+						material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE, decal->getSpecular(),
+						    decal->getShiny(), 0.0f, 1.0f - transparency);
 						texture->setFloatProperty(g_009326f8);
 						materialInvalid = false;
 					}
 				}
-			} catch (...) {}
+			}
+			catch (...)
+			{
+			}
 			return material;
 		}
 
-}}
+	}
+}

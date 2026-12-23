@@ -55,16 +55,16 @@ namespace RBX
 
 			switch ((uiStepId / Constants::uiStepsPerSec()) % 4)
 			{
-				case 0:
+			case 0:
 				direction.x = 1.0f;
 				break;
-				case 1:
+			case 1:
 				direction.y = 1.0f;
 				break;
-				case 2:
+			case 2:
 				direction.x = -1.0f;
 				break;
-				case 3:
+			case 3:
 				direction.y = -1.0f;
 				break;
 			}
@@ -182,6 +182,7 @@ namespace RBX
 		if (b->simBody)
 			b->simBody->dt = 0.0f;
 	}
+
 	void KernelData::onConnectorAdded(Connector* c)
 	{
 		for (int i = 0; i < 2; i++)
@@ -335,10 +336,10 @@ namespace RBX
 namespace RBX
 {
 	Kernel::Kernel(IStage* upstream)
-		: IStage(upstream, NULL),
-		inStepCode(false),
-		kernelData(new KernelData()),
-		profilingKernel(new Profiling::CodeProfiler("Kernel"))
+	    : IStage(upstream, NULL),
+	      inStepCode(false),
+	      kernelData(new KernelData()),
+	      profilingKernel(new Profiling::CodeProfiler("Kernel"))
 	{
 		++numKernels;
 	}

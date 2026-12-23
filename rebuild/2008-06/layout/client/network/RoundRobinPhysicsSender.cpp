@@ -27,18 +27,17 @@ namespace RBX
 	namespace Network
 	{
 		RoundRobinPhysicsSender::RoundRobinPhysicsSender(Replicator* replicator)
-			: replicator(replicator)
-			, lastSendTime(G3D::System::time())
+		    : replicator(replicator),
+		      lastSendTime(G3D::System::time())
 		{
 		}
 
-		void IPhysicsSender::writePosition(RakNet::BitStream& bitStream, const G3D::Vector3& position, bool fullPrecision)
+		void IPhysicsSender::writePosition(
+		    RakNet::BitStream& bitStream, const G3D::Vector3& position, bool fullPrecision)
 		{
 			// The target's compares are the negated `>` / `<` forms (fcom; test ah,5; jnp / test ah,0x41; je).
-			if (!fullPrecision
-				&& !(position.x > 1024.0f) && !(position.x < -1024.0f)
-				&& !(position.y > 512.0f) && !(position.y < -512.0f)
-				&& !(position.z > 1024.0f) && !(position.z < -1024.0f))
+			if (!fullPrecision && !(position.x > 1024.0f) && !(position.x < -1024.0f) && !(position.y > 512.0f) &&
+			    !(position.y < -512.0f) && !(position.z > 1024.0f) && !(position.z < -1024.0f))
 			{
 				bitStream << true;
 				unsigned short x = (unsigned short)((position.x - -1024.0f) * 16.0f);
@@ -61,42 +60,41 @@ namespace RBX
 			}
 		}
 
-		void RoundRobinPhysicsSender::step()
-		{
-		}
+		void RoundRobinPhysicsSender::step() {}
 
 		class RoundRobinPhysicsSender::JobSender
 		{
 		private:
 			const Assembly* firstA;
 			const SimJob* firstM;
-			RoundRobinPhysicsSender& sender;                                      // +0x8
-			RakPeerInterface* peer;                                               // +0xc
-			bool hasOpenPacket;                                                   // +0x10
-			int maxStreamSize;                                                    // +0x14  (report: `cmp eax, [esi+0x14]; setl`)
-			RakNet::BitStream bitStream;                                          // +0x18  (BitStream(int) 004a50c0)
-			PacketPriority packetPriority;                                        // +0x12c (MEDIUM_PRIORITY)
+			RoundRobinPhysicsSender& sender; // +0x8
+			RakPeerInterface* peer;          // +0xc
+			bool hasOpenPacket;              // +0x10
+			int maxStreamSize;               // +0x14  (report: `cmp eax, [esi+0x14]; setl`)
+			RakNet::BitStream bitStream;     // +0x18  (BitStream(int) 004a50c0)
+			PacketPriority packetPriority;   // +0x12c (MEDIUM_PRIORITY)
 		public:
-			int packetCount;                                                      // +0x130
+			int packetCount; // +0x130
 
 		private:
-			void closePacket();                                                   // 004c9a10
+			void closePacket(); // 004c9a10
 		public:
-			JobSender(RoundRobinPhysicsSender& sender, RakPeerInterface* peer);   // 004cbd40
-			~JobSender();                                                         // 004c9a70
-			bool report(SimJob* job);                                             // 004cac30
+			JobSender(RoundRobinPhysicsSender& sender, RakPeerInterface* peer); // 004cbd40
+			~JobSender();                                                       // 004c9a70
+			bool report(SimJob* job);                                           // 004cac30
 		};
 
 		RoundRobinPhysicsSender::JobSender::JobSender(RoundRobinPhysicsSender& sender, RakPeerInterface* peer)
-			: firstA(NULL)
-			, firstM(NULL)
-			, sender(sender)
-			, peer(peer)
-			, hasOpenPacket(false)
-			, maxStreamSize(peer->GetMTUSize(sender.replicator->remotePlayerId) + NetworkSettings::singleton().physicsMtuAdjust)
-			, bitStream(maxStreamSize)
-			, packetPriority(MEDIUM_PRIORITY)
-			, packetCount(0)
+		    : firstA(NULL),
+		      firstM(NULL),
+		      sender(sender),
+		      peer(peer),
+		      hasOpenPacket(false),
+		      maxStreamSize(
+		          peer->GetMTUSize(sender.replicator->remotePlayerId) + NetworkSettings::singleton().physicsMtuAdjust),
+		      bitStream(maxStreamSize),
+		      packetPriority(MEDIUM_PRIORITY),
+		      packetCount(0)
 		{
 		}
 
@@ -156,9 +154,7 @@ namespace RBX
 			return jobSender.packetCount;
 		}
 
-		void DirectPhysicsReceiver::step(unsigned int)
-		{
-		}
+		void DirectPhysicsReceiver::step(unsigned int) {}
 
 		IPhysicsReceiver* nativeNetworkPhysicsNewDirectReceiver(Replicator* replicator)
 		{
@@ -190,13 +186,7 @@ namespace RBX
 			}
 			return NULL;
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Network
-	{
 		void RoundRobinPhysicsSender::sendPhysicsData(RakNet::BitStream& bitStream, const Assembly* assembly)
 		{
 			if (!assembly)
@@ -213,7 +203,7 @@ namespace RBX
 
 			Player* player = replicator->findTargetPlayer();
 			IPhysicsSender::writePosition(bitStream, cf.translation,
-				player && player->getCharacter() && player->getCharacter()->isAncestorOf(part));
+			    player && player->getCharacter() && player->getCharacter()->isAncestorOf(part));
 
 			Quaternion q(cf.rotation);
 			q.normalize();

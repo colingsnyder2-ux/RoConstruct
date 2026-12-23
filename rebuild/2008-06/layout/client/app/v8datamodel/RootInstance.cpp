@@ -21,7 +21,8 @@
 
 namespace RBX
 {
-	template<class Class> Class* ServiceProvider::create(const Instance* context)
+	template<class Class>
+	Class* ServiceProvider::create(const Instance* context)
 	{
 		for (const Instance* instance = context; instance; instance = instance->getParent())
 		{
@@ -30,13 +31,12 @@ namespace RBX
 		}
 		return NULL;
 	}
+
 	// 00590e20 is called only by insertInstances 005911d0 (now built below as well); the explicit instantiation is kept
 	// for the ordering of the earlier proof.
 	template Lighting* ServiceProvider::create<Lighting>(const Instance* context);
 
-	RootInstance::~RootInstance()
-	{
-	}
+	RootInstance::~RootInstance() {}
 
 	void RootInstance::onDescendentAdded(Instance* instance)
 	{
@@ -77,7 +77,8 @@ namespace RBX
 		megaDragger.finishDragging();
 	}
 
-	void RootInstance::moveSafe(std::vector<boost::weak_ptr<PartInstance> >& partArray, G3D::Vector3 move, MoveType moveType)
+	void RootInstance::moveSafe(
+	    std::vector<boost::weak_ptr<PartInstance> >& partArray, G3D::Vector3 move, MoveType moveType)
 	{
 		MegaDragger megaDragger(NULL, partArray, this);
 		moveSafe(megaDragger, move, moveType);
@@ -94,7 +95,8 @@ namespace RBX
 		}
 	}
 
-	void RootInstance::insertToTree(const std::vector<boost::shared_ptr<Instance> >& instances, Instance* requestedParent)
+	void RootInstance::insertToTree(
+	    const std::vector<boost::shared_ptr<Instance> >& instances, Instance* requestedParent)
 	{
 		std::vector<boost::weak_ptr<PartInstance> > partArray;
 		insertRaw(instances, requestedParent, partArray);
@@ -121,7 +123,9 @@ namespace RBX
 
 			Extents modelExtents = DragUtilities::computeExtents(partArray);
 
-			G3D::Vector3 insertPoint = modelExtents.bottomCenter() + cameraLook * 7.0f + G3D::Vector3(halfSize.x * cameraLook.x, halfSize.y * cameraLook.y, cameraLook.z * halfSize.z);
+			G3D::Vector3 insertPoint =
+			    modelExtents.bottomCenter() + cameraLook * 7.0f +
+			    G3D::Vector3(halfSize.x * cameraLook.x, halfSize.y * cameraLook.y, cameraLook.z * halfSize.z);
 			insertPoint = Dragger::toGrid(insertPoint);
 
 			return insertPoint;
@@ -132,6 +136,7 @@ namespace RBX
 			return computeIdeInsertPoint();
 		}
 	}
+
 	void RootInstance::moveToPoint(PVInstance* pv, G3D::Vector3 point)
 	{
 		if (this->contains(pv))
@@ -147,6 +152,7 @@ namespace RBX
 			moveSafe(megaDragger, move, MOVE_NO_DROP);
 		}
 	}
+
 	void RootInstance::moveToCharacterInsertPoint(std::vector<boost::weak_ptr<PartInstance> >& partArray)
 	{
 		if (partArray.size() > 0)
@@ -159,7 +165,9 @@ namespace RBX
 			moveSafe(partArray, moveToInsert, MOVE_DROP);
 		}
 	}
-	void RootInstance::insertRaw(const std::vector<boost::shared_ptr<Instance> >& instances, Instance* requestedParent, std::vector<boost::weak_ptr<PartInstance> >& partArray)
+
+	void RootInstance::insertRaw(const std::vector<boost::shared_ptr<Instance> >& instances, Instance* requestedParent,
+	    std::vector<boost::weak_ptr<PartInstance> >& partArray)
 	{
 		RBXASSERT(requestedParent && this->contains(requestedParent));
 
@@ -170,7 +178,9 @@ namespace RBX
 
 		DragUtilities::join(partArray);
 	}
-	void RootInstance::insertCharacterView(const std::vector<boost::shared_ptr<Instance> >& instances, std::vector<boost::weak_ptr<PartInstance> >& partArray)
+
+	void RootInstance::insertCharacterView(const std::vector<boost::shared_ptr<Instance> >& instances,
+	    std::vector<boost::weak_ptr<PartInstance> >& partArray)
 	{
 		RBXASSERT(instances.size() > 0);
 
@@ -191,7 +201,9 @@ namespace RBX
 		insertRaw(instances, this, partArray);
 		moveToCharacterInsertPoint(partArray);
 	}
-	void RootInstance::insertIdeView(const std::vector<boost::shared_ptr<Instance> >& instances, std::vector<boost::weak_ptr<PartInstance> >& partArray, PromptMode promptMode)
+
+	void RootInstance::insertIdeView(const std::vector<boost::shared_ptr<Instance> >& instances,
+	    std::vector<boost::weak_ptr<PartInstance> >& partArray, PromptMode promptMode)
 	{
 		RBXASSERT(instances.size() > 0);
 
@@ -205,7 +217,9 @@ namespace RBX
 			}
 			else if (dynamic_cast<Tool*>(instance))
 			{
-				if (promptMode == ALLOW_PROMPTS && MessageBoxA(NULL, "Put this tool into the starter pack (otherwise drop into the 3d view)?", "Inserting Tool", MB_YESNO) == IDYES)
+				if (promptMode == ALLOW_PROMPTS &&
+				    MessageBoxA(NULL, "Put this tool into the starter pack (otherwise drop into the 3d view)?",
+				        "Inserting Tool", MB_YESNO) == IDYES)
 				{
 					instance->setParent(ServiceProvider::create<StarterPackService>(this));
 					return;
@@ -221,6 +235,7 @@ namespace RBX
 			getCamera()->lookAt(extents.center());
 		}
 	}
+
 	void RootInstance::insert3dView(const std::vector<boost::shared_ptr<Instance> >& instances, PromptMode promptMode)
 	{
 		RBXASSERT(instances.size() > 0);
@@ -237,6 +252,7 @@ namespace RBX
 			getCamera()->zoomExtents(extents, viewPort, Camera::ZOOM_OUT_ONLY);
 		}
 	}
+
 	void RootInstance::insertSpawnLocation(SpawnLocation* s)
 	{
 		if (!s->neutral)
@@ -252,6 +268,7 @@ namespace RBX
 		}
 	}
 }
+
 // 005911d0 RootInstance::insertInstances (825 bytes, ret 0x10). The Decal branch calls the Workspace member
 // 005a3d40 (thiscall, Decal*; Selection::setSelection 00567770 on the decal, then setMouseCommand 005a1fc0 with a new
 // 0x50-byte DecalTool 005a19f0(workspace, decal)), declared in v8datamodel/Workspace.h as
@@ -260,7 +277,8 @@ namespace RBX
 {
 	void recordCameraHistory(const char* name, const Instance* context); // 0058c5c0 (CSelectionTreeCtrl.cpp pattern)
 
-	void RootInstance::insertInstances(const std::vector<boost::shared_ptr<Instance> >& instances, Instance* requestedParent, InsertMode insertMode, PromptMode promptMode)
+	void RootInstance::insertInstances(const std::vector<boost::shared_ptr<Instance> >& instances,
+	    Instance* requestedParent, InsertMode insertMode, PromptMode promptMode)
 	{
 		if (requestedParent && !this->contains(requestedParent))
 		{
@@ -298,7 +316,7 @@ namespace RBX
 				if (insertMode == INSERT_TO_3D_VIEW)
 				{
 					if (Workspace* workspace = ServiceProvider::find<Workspace>(this)) // 00491e50
-						workspace->startDecalDrag(decal);                             // 005a3d40
+						workspace->startDecalDrag(decal);                              // 005a3d40
 					return;
 				}
 			}
@@ -315,12 +333,11 @@ namespace RBX
 
 			switch (insertMode)
 			{
-			case INSERT_RAW:
-				{
-					std::vector<boost::weak_ptr<PartInstance> > partArray;
-					insertRaw(remaining, requestedParent, partArray);
-				}
-				break;
+			case INSERT_RAW: {
+				std::vector<boost::weak_ptr<PartInstance> > partArray;
+				insertRaw(remaining, requestedParent, partArray);
+			}
+			break;
 			case INSERT_TO_TREE:
 				insertToTree(remaining, requestedParent);
 				break;
@@ -331,9 +348,7 @@ namespace RBX
 			recordCameraHistory("Insert", this);
 		}
 	}
-}
-namespace RBX
-{
+
 	ControllerTypeArray RootInstance::computeControllersUsed() const
 	{
 		ControllerTypeArray array;
@@ -348,34 +363,35 @@ namespace RBX
 		}
 		return array;
 	}
-}
-namespace RBX {
-#pragma warning (push)
-#pragma warning (disable : 4355)
+
+#pragma warning(push)
+#pragma warning(disable : 4355)
+
 	// 00591580
 	RootInstance::RootInstance()
-		: ControllersUsed(this, &RootInstance::computeControllersUsed),
-		  insertPoint(G3D::Vector3::zero()),
-		  viewPort(G3D::Vector2(800.0f, 600.0f)),
-		  world(new World())
+	    : ControllersUsed(this, &RootInstance::computeControllersUsed),
+	      insertPoint(G3D::Vector3::zero()),
+	      viewPort(G3D::Vector2(800.0f, 600.0f)),
+	      world(new World())
 	{
 	}
-#pragma warning (pop)
+
+#pragma warning(pop)
 }
 
-template class boost::_bi::list1<boost::shared_ptr<RBX::Instance> const &>;
-template class boost::_bi::value<RBX::Instance *>;
+template class boost::_bi::list1<boost::shared_ptr<RBX::Instance> const&>;
+template class boost::_bi::value<RBX::Instance*>;
 template class boost::mpl::bool_<1>;
 template class boost::shared_ptr<RBX::Team>;
 template class std::_Container_base_aux_alloc_real<std::allocator<boost::weak_ptr<RBX::PartInstance> > >;
-template class std::allocator<RBX::Reflection::ClassDescriptor *>;
-template class std::allocator<RBX::Reflection::FunctionDescriptor *>;
-template class std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::FunctionDescriptor> *>;
-template class std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor> *>;
-template class std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::SignalDescriptor> *>;
-template class std::allocator<RBX::Reflection::PropertyDescriptor *>;
-template class std::allocator<RBX::Reflection::SignalDescriptor *>;
+template class std::allocator<RBX::Reflection::ClassDescriptor*>;
+template class std::allocator<RBX::Reflection::FunctionDescriptor*>;
+template class std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::FunctionDescriptor>*>;
+template class std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>*>;
+template class std::allocator<RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::SignalDescriptor>*>;
+template class std::allocator<RBX::Reflection::PropertyDescriptor*>;
+template class std::allocator<RBX::Reflection::SignalDescriptor*>;
 template class std::allocator<std::_Aux_cont>;
 template class std::auto_ptr<RBX::World>;
-template class std::vector<bool,std::allocator<bool> >;
-template class std::vector<boost::weak_ptr<RBX::PartInstance>,std::allocator<boost::weak_ptr<RBX::PartInstance> > >;
+template class std::vector<bool, std::allocator<bool> >;
+template class std::vector<boost::weak_ptr<RBX::PartInstance>, std::allocator<boost::weak_ptr<RBX::PartInstance> > >;

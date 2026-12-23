@@ -8,29 +8,36 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as Team.cpp / DecalBases.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
-	Reflection::BoundProp<bool, 1> Sparkles::prop_Enabled("Enabled", "Data", &Sparkles::enabled, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<bool, 1> Sparkles::prop_Enabled(
+	    "Enabled", "Data", &Sparkles::enabled, Reflection::PropertyDescriptor::STANDARD);
 
-	Sparkles::Sparkles()
-		: enabled(true)
+	Sparkles::Sparkles() : enabled(true)
 	{
 		setName("Sparkles");
 	}
 
-	Sparkles::~Sparkles()
-	{
-	}
+	Sparkles::~Sparkles() {}
 
 	bool Sparkles::askSetParent(const Instance* instance) const
 	{

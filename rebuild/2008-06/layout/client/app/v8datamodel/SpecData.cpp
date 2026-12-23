@@ -12,10 +12,11 @@ namespace RBX
 		static float getShaderModel()
 		{
 			if ((G3D::GLCaps::supports_GL_ARB_fragment_shader() && G3D::GLCaps::supports_GL_ARB_vertex_shader()) ||
-				(G3D::GLCaps::supports_GL_ARB_shader_objects() && G3D::GLCaps::supports_GL_ARB_shading_language_100()))
+			    (G3D::GLCaps::supports_GL_ARB_shader_objects() && G3D::GLCaps::supports_GL_ARB_shading_language_100()))
 				return 2.0f;
 
-			if (G3D::GLCaps::supports("GL_ATI_fragment_shader") || G3D::GLCaps::supports("GL_NV_fragement_program")) // yes, this is a typo. crazy, right?
+			if (G3D::GLCaps::supports("GL_ATI_fragment_shader") ||
+			    G3D::GLCaps::supports("GL_NV_fragement_program")) // yes, this is a typo. crazy, right?
 				return 2.0f;
 
 			if (G3D::GLCaps::supports("GL_ATI_texture_env_combine3") || G3D::GLCaps::supports("GL_NV_texture_shader3"))
@@ -81,8 +82,7 @@ namespace RBX
 			{
 				// Get the ending position of the counter.
 				QueryPerformanceCounter(&EndCounter);
-			}
-			while (EndCounter.QuadPart - StartCounter.QuadPart < x);
+			} while (EndCounter.QuadPart - StartCounter.QuadPart < x);
 		}
 
 		static void DelayOverhead(unsigned time)
@@ -103,8 +103,7 @@ namespace RBX
 			{
 				// Get the ending position of the counter.
 				QueryPerformanceCounter(&EndCounter);
-			}
-			while (EndCounter.QuadPart - StartCounter.QuadPart == x);
+			} while (EndCounter.QuadPart - StartCounter.QuadPart == x);
 		}
 
 		static int getCPUSpeed()
@@ -113,7 +112,8 @@ namespace RBX
 
 			// TODO: wrong version of RegistryUtil
 			// this is actually RegistryUtil::read32bitNumber, the function was renamed to readInt32 in a later G3D commit
-			if (G3D::RegistryUtil::readInt32("HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\~MHz", speed))
+			if (G3D::RegistryUtil::readInt32(
+			        "HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\~MHz", speed))
 			{
 				if (speed > 300)
 					return speed;
@@ -145,7 +145,9 @@ namespace RBX
 		static std::string getCPUMake()
 		{
 			std::string cpu_name;
-			if (G3D::RegistryUtil::readString("HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\ProcessorNameString", cpu_name))
+			if (G3D::RegistryUtil::readString(
+			        "HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\ProcessorNameString",
+			        cpu_name))
 				return cpu_name;
 			else
 				return "?";
@@ -175,7 +177,8 @@ namespace RBX
 			int count = 0;
 			for (;;)
 			{
-				std::string path = G3D::format("HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\%d", count);
+				std::string path =
+				    G3D::format("HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\%d", count);
 				if (!G3D::RegistryUtil::keyExists(path))
 					break;
 				++count;
@@ -184,15 +187,15 @@ namespace RBX
 		}
 
 		SpecData::SpecData()
-			: shaderModel(glLoaded ? getShaderModel() : 0.0f),
-			videoMemory(G3D::DXCaps::videoMemorySize() / (1 << 20)),
-			glVendor(glLoaded ? G3D::GLCaps::vendor() : "?"),
-			gfxcard(glLoaded ? G3D::GLCaps::renderer() : "?"),
-			CPUSpeed(getCPUSpeed()),
-			CPUCount(getCPUCount()),
-			cpu(getCPUMake()),
-			ram(inline_getTotalRAM() / (1 << 20)),
-			resolution(getMaxRes())
+		    : shaderModel(glLoaded ? getShaderModel() : 0.0f),
+		      videoMemory(G3D::DXCaps::videoMemorySize() / (1 << 20)),
+		      glVendor(glLoaded ? G3D::GLCaps::vendor() : "?"),
+		      gfxcard(glLoaded ? G3D::GLCaps::renderer() : "?"),
+		      CPUSpeed(getCPUSpeed()),
+		      CPUCount(getCPUCount()),
+		      cpu(getCPUMake()),
+		      ram(inline_getTotalRAM() / (1 << 20)),
+		      resolution(getMaxRes())
 		{
 		}
 

@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include <cstddef>
 #include "engine-world/v8world/World.h"
@@ -22,8 +21,13 @@
 #include "v8xml/XmlElement.h"
 #include "v8datamodel/JointInstance.h"
 
-namespace boost { class mutex; }
+namespace boost
+{
+	class mutex;
+}
+
 boost::mutex& moo2();
+
 namespace RBX
 {
 	namespace RenderBase
@@ -41,17 +45,23 @@ namespace RBX
 
 	// Template members the shared headers only declare.
 	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className() { return Name::declare<N>(); }
+	const Name& NonFactoryProduct<D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::getClassName() const { return className(); }
-
-	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventAdded("AssemblyAdded", "part");
-	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventRemoved("AssemblyRemoved", "part");
-
-	PhysicsService::~PhysicsService()
+	const Name& NonFactoryProduct<D, N>::getClassName() const
 	{
+		return className();
 	}
+
+	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventAdded(
+	    "AssemblyAdded", "part");
+	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventRemoved(
+	    "AssemblyRemoved", "part");
+
+	PhysicsService::~PhysicsService() {}
 
 	void PhysicsService::onAdded(PartInstance* part)
 	{
@@ -77,23 +87,33 @@ namespace RBX
 	}
 
 	// ServiceProvider find/create support (unsplit from PhysicsServiceFind/Allocation; pattern adapted)
-	template<class Class> size_t ServiceProvider::doGetClassIndex() {
+	template<class Class>
+	size_t ServiceProvider::doGetClassIndex()
+	{
 		static size_t index = newIndex();
 		return index;
 	}
-	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
-	template<class Class> size_t ServiceProvider::getClassIndex() {
+
+	template<class Class>
+	void ServiceProvider::callDoGetClassIndex()
+	{
+		doGetClassIndex<Class>();
+	}
+
+	template<class Class>
+	size_t ServiceProvider::getClassIndex()
+	{
 		static boost::once_flag flag = BOOST_ONCE_INIT;
 		boost::call_once(&callDoGetClassIndex<Class>, flag);
 		return doGetClassIndex<Class>();
 	}
-	template<> PhysicsService* ServiceProvider::find<PhysicsService>() const; // dnr: defined in PhysicsServiceFind.cpp (LNK4006 dup cut)
+
+	template<>
+	PhysicsService* ServiceProvider::find<PhysicsService>()
+	    const; // dnr: defined in PhysicsServiceFind.cpp (LNK4006 dup cut)
 
 	template boost::shared_ptr<PhysicsService> Creatable<Instance>::create<PhysicsService>();
 }
-
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 
 // INFERRED: the callee at 0x00401a00 is unnamed, so it is declared with the fn_ convention.
 extern "C" void fn_00401a00();
@@ -122,6 +142,7 @@ void initMoo()
 }
 
 static const RBX::Name* nullName;
+
 static void initNullName()
 {
 	nullName = &RBX::Name::declare("", 0);
@@ -142,7 +163,8 @@ namespace RBX
 		return d;
 	}
 
-	std::map<std::string, Name*>& Name::namMap()   // owner 12-13 option A: header returns the base (?namMap@Name@RBX@@CAAAV?$map@...)
+	std::map<std::string, Name*>& Name::
+	    namMap() // owner 12-13 option A: header returns the base (?namMap@Name@RBX@@CAAAV?$map@...)
 	{
 		static NamMap n;
 		return n;
@@ -208,11 +230,9 @@ namespace RBX
 
 		return lookup(std::string(sName));
 	}
-}
 
-namespace RBX
-{
-	template<class Class> Class* ServiceProvider::find() const
+	template<class Class>
+	Class* ServiceProvider::find() const
 	{
 		size_t index = getClassIndex<Class>();
 		Class* service;
@@ -235,7 +255,8 @@ namespace RBX
 		return service;
 	}
 
-	template<class Class> Class* ServiceProvider::create() const
+	template<class Class>
+	Class* ServiceProvider::create() const
 	{
 		Class* service = find<Class>();
 		if (service == NULL)
@@ -254,25 +275,26 @@ namespace RBX
 }
 
 template boost::shared_ptr<RBX::Stats::Item> boost::shared_dynamic_cast<RBX::Stats::Item, RBX::Instance>(
-	const boost::shared_ptr<RBX::Instance>&);
+    const boost::shared_ptr<RBX::Instance>&);
 
 namespace RBX
 {
 	extern const char sDataModel[] = "DataModel";
-}
 
-namespace RBX
-{
-	template<> const Name& NonFactoryProduct<Instance, Reflection::Metadata::sItem>::getClassName() const
+	template<>
+	const Name& NonFactoryProduct<Instance, Reflection::Metadata::sItem>::getClassName() const
 	{
 		return Name::declare<Reflection::Metadata::sItem>();
 	}
-	namespace Reflection { namespace Metadata {
-			Item::Item() : unknown_130(true), unknown_131(false), unknown_132(false) {}
-}}}
 
-namespace RBX
-{
+	namespace Reflection
+	{
+		namespace Metadata
+		{
+			Item::Item() : unknown_130(true), unknown_131(false), unknown_132(false) {}
+		}
+	}
+
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
@@ -282,9 +304,13 @@ namespace RBX
 }
 
 // INFERRED: the 2008 client's body looks the enum up through enumDescPtr (+0x20) with Name::lookup(const char*) 00554290
-namespace RBX { namespace Reflection {
+namespace RBX
+{
+	namespace Reflection
+	{
 		template<>
-		void EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		void EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
 			CRenderSettings::AASamples val;
 			if (!element->isXsiNil())
@@ -294,7 +320,8 @@ namespace RBX { namespace Reflection {
 					std::string text;
 					if (element->getValue(text))
 					{
-						if (static_cast<const EnumDesc<CRenderSettings::AASamples>*>(enumDescPtr)->convertToValue(Name::lookup(text.c_str()), val))
+						if (static_cast<const EnumDesc<CRenderSettings::AASamples>*>(enumDescPtr)
+						        ->convertToValue(Name::lookup(text.c_str()), val))
 						{
 							setValue(instance, val);
 							return;
@@ -310,18 +337,21 @@ namespace RBX { namespace Reflection {
 
 				int value;
 				if (element->getValue(value))
-					setValue(instance, (CRenderSettings::AASamples) value);
+					setValue(instance, (CRenderSettings::AASamples)value);
 			}
 		}
-	} }
+	}
+}
 
-struct Local_00401ab0_Iface {
+struct Local_00401ab0_Iface
+{
 	virtual void slot0() = 0;
 	virtual void slot1() = 0;
 	virtual void slot2() = 0;
 };
 
-struct Local_00401ab0 {
+struct Local_00401ab0
+{
 	unsigned long field00;
 	unsigned long field04;
 	unsigned long field08;
@@ -351,24 +381,38 @@ extern "C" void __fastcall fn_00401ab0(Local_00401ab0* self, int unusedEdx)
 	fn_0046a9b0(self);
 }
 
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::PartInstance *> >;
-template class std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >;
-template class std::allocator<RBX::PartInstance *>;
-template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >::_Node *>;
-template class std::pair<std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >::iterator,std::_Tree<std::_Tset_traits<RBX::PartInstance *,std::less<RBX::PartInstance *>,std::allocator<RBX::PartInstance *>,0> >::iterator>;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::PartInstance*> >;
+template class std::_Tree<
+    std::_Tset_traits<RBX::PartInstance*, std::less<RBX::PartInstance*>, std::allocator<RBX::PartInstance*>, 0> >;
+template class std::allocator<RBX::PartInstance*>;
+template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::PartInstance*, std::less<RBX::PartInstance*>,
+    std::allocator<RBX::PartInstance*>, 0> >::_Node*>;
+template class std::pair<std::_Tree<std::_Tset_traits<RBX::PartInstance*, std::less<RBX::PartInstance*>,
+                             std::allocator<RBX::PartInstance*>, 0> >::iterator,
+    std::_Tree<std::_Tset_traits<RBX::PartInstance*, std::less<RBX::PartInstance*>, std::allocator<RBX::PartInstance*>,
+        0> >::iterator>;
 template void RBX::Name::callDoDeclare<RBX::sPhysicsService>();
 template class boost::shared_ptr<RBX::Stats::Item>;
 template class boost::shared_ptr<RBX::Stats::StatsService>;
 template void RBX::Name::callDoDeclare<RBX::sDataModel>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Classes, RBX::Instance, RBX::Reflection::Metadata::sClasses>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Classes, RBX::Instance,
+    RBX::Reflection::Metadata::sClasses>::Creator::create() const;
 template class RBX::Reflection::EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>;
 
 // ---- merged from Name_callDoDeclare_sRotate.cpp ----
 // INFERRED: sRotate is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
-namespace RBX { const char sRotate[] = "Rotate"; }
+namespace RBX
+{
+	const char sRotate[] = "Rotate";
+}
+
 template void RBX::Name::callDoDeclare<RBX::sRotate>();
 
 // ---- merged from Name_callDoDeclare_sRotateP.cpp ----
 // INFERRED: sRotateP is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
-namespace RBX { const char sRotateP[] = "RotateP"; }
+namespace RBX
+{
+	const char sRotateP[] = "RotateP";
+}
+
 template void RBX::Name::callDoDeclare<RBX::sRotateP>();

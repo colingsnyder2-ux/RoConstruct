@@ -5,20 +5,24 @@
 #include <boost/function.hpp>
 #include <boost/signals/slot.hpp>
 
-namespace {
+namespace
+{
 	typedef CLuaHtmlView::Binder Binder;
 	typedef CLuaHtmlView::Binder::PropBinding PropBinding;
 	typedef RBX::Reflection::PropertyDescriptor PropertyDescriptor;
 
 	typedef boost::_bi::bind_t<bool, boost::_mfi::mf0<bool, Binder>, boost::_bi::list1<boost::_bi::value<Binder*> > >
-		OnChangeCall;
+	    OnChangeCall;
 	typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, Binder>,
-		boost::_bi::list1<boost::_bi::value<boost::shared_ptr<Binder> > > > UpdateCall;
+	    boost::_bi::list1<boost::_bi::value<boost::shared_ptr<Binder> > > >
+	    UpdateCall;
 	typedef boost::_bi::bind_t<void, void (*)(const PropertyDescriptor*, const PropertyDescriptor&, Binder*),
-		boost::_bi::list3<boost::arg<1>, boost::reference_wrapper<const PropertyDescriptor>,
-		boost::_bi::value<Binder*> > > PropertyChangedCall;
+	    boost::_bi::list3<boost::arg<1>, boost::reference_wrapper<const PropertyDescriptor>,
+	        boost::_bi::value<Binder*> > >
+	    PropertyChangedCall;
 	typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, PropBinding, const std::string*>,
-		boost::_bi::list2<boost::arg<1>, boost::_bi::value<std::string*> > > SetValueCall;
+	    boost::_bi::list2<boost::arg<1>, boost::_bi::value<std::string*> > >
+	    SetValueCall;
 	typedef std::list<boost::shared_ptr<PropBinding> > Bindings;
 }
 

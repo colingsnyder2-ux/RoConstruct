@@ -23,7 +23,8 @@ extern "C" void __cdecl fn_007f8fb0(void)
 }
 
 // INFERRED: derived std::exception subclass with no extra members; its dtor sets the vtable and tail-jumps to ~exception.
-struct DerivedException : public std::exception {
+struct DerivedException : public std::exception
+{
 	virtual ~DerivedException() {}
 };
 
@@ -33,7 +34,8 @@ extern "C" void __fastcall fn_00568410(DerivedException* self, int unusedEdx)
 }
 
 // INFERRED: file-local layout; offsets taken from the disassembly (multiple-inheritance vptrs at 0, 0x20, 0x10c).
-struct Local_0043d6c0 {
+struct Local_0043d6c0
+{
 	char pad[0x130];
 	int field130;
 	int field134;
@@ -42,7 +44,8 @@ struct Local_0043d6c0 {
 
 extern "C" void __fastcall fn_0043c020(Local_0043d6c0* self, int unusedEdx, int a, int b);
 
-extern "C" Local_0043d6c0* __fastcall fn_0043d6c0(Local_0043d6c0* self, int unusedEdx, int a, int b) {
+extern "C" Local_0043d6c0* __fastcall fn_0043d6c0(Local_0043d6c0* self, int unusedEdx, int a, int b)
+{
 	// edx passed through untouched: the original callee is plain __thiscall, so no edx setup is emitted.
 	fn_0043c020(self, unusedEdx, a, b);
 	self->field138 = 0;
@@ -71,7 +74,8 @@ extern "C" float* fn_004672e0(float* out, const float* in, int n)
 }
 
 // INFERRED: object with a vtable; slot 5 (+0x14) is a bool(int key) query (e.g. isKeyDown).
-struct KeyQuery {
+struct KeyQuery
+{
 	virtual void slot0();
 	virtual void slot1();
 	virtual void slot2();
@@ -82,19 +86,22 @@ struct KeyQuery {
 
 extern "C" bool __fastcall fn_004674a0(KeyQuery* self, int unusedEdx)
 {
-	return self->isKeyDown(0x77) || self->isKeyDown(0x73) ||
-		self->isKeyDown(0x61) || self->isKeyDown(0x64) ||
-		self->isKeyDown(0x111) || self->isKeyDown(0x112) ||
-		self->isKeyDown(0x114) || self->isKeyDown(0x113);
+	return self->isKeyDown(0x77) || self->isKeyDown(0x73) || self->isKeyDown(0x61) || self->isKeyDown(0x64) ||
+	       self->isKeyDown(0x111) || self->isKeyDown(0x112) || self->isKeyDown(0x114) || self->isKeyDown(0x113);
 }
 
-int keep_CComCtlWrapperRecovery_00422000() {
+int keep_CComCtlWrapperRecovery_00422000()
+{
 	CComCtlWrapper w;
 	CComCtlWrapper::ImageList_EndDrag_Type (CComCtlWrapper::*p0)() = &CComCtlWrapper::GetProcAddress_ImageList_EndDrag;
-	CComCtlWrapper::ImageList_DragEnter_Type (CComCtlWrapper::*p1)() = &CComCtlWrapper::GetProcAddress_ImageList_DragEnter;
-	CComCtlWrapper::ImageList_DragLeave_Type (CComCtlWrapper::*p2)() = &CComCtlWrapper::GetProcAddress_ImageList_DragLeave;
-	CComCtlWrapper::ImageList_DragMove_Type (CComCtlWrapper::*p3)() = &CComCtlWrapper::GetProcAddress_ImageList_DragMove;
-	CComCtlWrapper::ImageList_DragShowNolock_Type (CComCtlWrapper::*p4)() = &CComCtlWrapper::GetProcAddress_ImageList_DragShowNolock;
+	CComCtlWrapper::ImageList_DragEnter_Type (CComCtlWrapper::*p1)() =
+	    &CComCtlWrapper::GetProcAddress_ImageList_DragEnter;
+	CComCtlWrapper::ImageList_DragLeave_Type (CComCtlWrapper::*p2)() =
+	    &CComCtlWrapper::GetProcAddress_ImageList_DragLeave;
+	CComCtlWrapper::ImageList_DragMove_Type (CComCtlWrapper::*p3)() =
+	    &CComCtlWrapper::GetProcAddress_ImageList_DragMove;
+	CComCtlWrapper::ImageList_DragShowNolock_Type (CComCtlWrapper::*p4)() =
+	    &CComCtlWrapper::GetProcAddress_ImageList_DragShowNolock;
 	(w.*p0)();
 	(w.*p1)();
 	(w.*p2)();

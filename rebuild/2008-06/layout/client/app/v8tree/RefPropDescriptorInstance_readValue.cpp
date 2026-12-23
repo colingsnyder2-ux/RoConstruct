@@ -5,13 +5,14 @@
 
 namespace RBX
 {
-namespace Reflection
-{
-template<>
-void RefPropDescriptor<Instance, Instance>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-{
-	binder.announceIDREF(element, instance, this);
-}
+	namespace Reflection
+	{
+		template<>
+		void RefPropDescriptor<Instance, Instance>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		{
+			binder.announceIDREF(element, instance, this);
+		}
 
-}
+	}
 }

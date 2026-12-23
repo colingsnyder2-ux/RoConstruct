@@ -151,20 +151,17 @@ namespace RBX
 
 		setParent(NULL);
 	}
-}
 
-namespace RBX
-{
 	Clump::Clump(Primitive* root)
-		: externalEdgesDirty(true),
-		  sleepInfo(NULL),
-		  rootPrimitive(root),
-		  parent(NULL),
-		  simJob(NULL),
-		  sleepStepId(-1),
-		  sleepStepCount(-1),
-		  maxRadius(this, &Clump::computeMaxRadius),
-		  canSleep(this, &Clump::computeCanSleep)
+	    : externalEdgesDirty(true),
+	      sleepInfo(NULL),
+	      rootPrimitive(root),
+	      parent(NULL),
+	      simJob(NULL),
+	      sleepStepId(-1),
+	      sleepStepCount(-1),
+	      maxRadius(this, &Clump::computeMaxRadius),
+	      canSleep(this, &Clump::computeCanSleep)
 	{
 		assembly = static_cast<Assembly*>(this);
 		Primitive* p = rootPrimitive; // the target keeps the reloaded +0x1c in edi across setClump
@@ -333,47 +330,41 @@ namespace RBX
 		children.push_back(child);
 		std::sort(children.begin(), children.end(), lessAssembly);
 	}
-}
 
-namespace RBX
-{
-RBX::PrimIterator Assembly::assemblyPrimBegin(void) const
-{
-	return PrimIterator::begin(getRootPrimitive(), PrimIterator::IN_ASSEMBLY);
-}
-
-RBX::PrimIterator Assembly::assemblyPrimEnd(void) const
-{
-	return PrimIterator::end(PrimIterator::IN_ASSEMBLY);
-}
-
-Assembly* Assembly::otherAssembly(Edge* e) const
-{
-	Assembly* assembly0 = e->getPrimitive(0)->getAssemblyNoCheck();
-	Assembly* assembly1 = e->getPrimitive(1)->getAssemblyNoCheck();
-
-	return assembly0 != this ? assembly0 : assembly1;
-}
-}
-
-namespace RBX
-{
-RBX::Primitive* PrimIterator::findNextSibling(Primitive* parent, Primitive* child, SearchType searchType)
-{
-	Joint* found = NULL;
-	Joint* joint = parent->getFirstJoint();
-	while (joint)
+	RBX::PrimIterator Assembly::assemblyPrimBegin(void) const
 	{
-		Primitive* other = joint->otherPrimitive(parent);
-		if (isParent(parent, other, joint, searchType))
-		{
-			if (other == child)
-				found = joint;
-			else if (found)
-				return other;
-		}
-		joint = parent->getNextJoint(joint);
+		return PrimIterator::begin(getRootPrimitive(), PrimIterator::IN_ASSEMBLY);
 	}
-	return NULL;
-}
+
+	RBX::PrimIterator Assembly::assemblyPrimEnd(void) const
+	{
+		return PrimIterator::end(PrimIterator::IN_ASSEMBLY);
+	}
+
+	Assembly* Assembly::otherAssembly(Edge* e) const
+	{
+		Assembly* assembly0 = e->getPrimitive(0)->getAssemblyNoCheck();
+		Assembly* assembly1 = e->getPrimitive(1)->getAssemblyNoCheck();
+
+		return assembly0 != this ? assembly0 : assembly1;
+	}
+
+	RBX::Primitive* PrimIterator::findNextSibling(Primitive* parent, Primitive* child, SearchType searchType)
+	{
+		Joint* found = NULL;
+		Joint* joint = parent->getFirstJoint();
+		while (joint)
+		{
+			Primitive* other = joint->otherPrimitive(parent);
+			if (isParent(parent, other, joint, searchType))
+			{
+				if (other == child)
+					found = joint;
+				else if (found)
+					return other;
+			}
+			joint = parent->getNextJoint(joint);
+		}
+		return NULL;
+	}
 }

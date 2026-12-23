@@ -2,15 +2,21 @@
 #include <limits>
 #include <stdio.h>
 #include "util/Utilities.h"
+
 namespace RBX
 {
-template<> std::string StringConverter<float>::convertToString(const float& value) {
- volatile int state = 0;
- char buffer[32];
- if (std::numeric_limits<float>::infinity() == value) return "INF";
- if (-std::numeric_limits<float>::infinity() == value) return "-INF";
- if (!(value < 0.0f || value >= 0.0f)) return "NAN";
- _snprintf(buffer, 32, "%.9g", value);
- return buffer;
-}
+	template<>
+	std::string StringConverter<float>::convertToString(const float& value)
+	{
+		volatile int state = 0;
+		char buffer[32];
+		if (std::numeric_limits<float>::infinity() == value)
+			return "INF";
+		if (-std::numeric_limits<float>::infinity() == value)
+			return "-INF";
+		if (!(value < 0.0f || value >= 0.0f))
+			return "NAN";
+		_snprintf(buffer, 32, "%.9g", value);
+		return buffer;
+	}
 }

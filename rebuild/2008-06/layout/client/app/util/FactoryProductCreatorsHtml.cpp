@@ -25,7 +25,8 @@ namespace RBX
 	}
 
 	template<typename Class, typename DerivedClass, const char* ClassName>
-	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator FactoryProduct<Class, DerivedClass, ClassName>::creator;
+	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator
+	    FactoryProduct<Class, DerivedClass, ClassName>::creator;
 }
 
 // One explicit instantiation per class (getCreator() is public; creator is private): it instantiates that class's creator object, initializer and atexit destructor.

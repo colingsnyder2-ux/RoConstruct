@@ -53,8 +53,10 @@ void CChatPrompt::OnSysChar(UINT, UINT, UINT)
 
 void CChatPrompt::OnChar(UINT ch, UINT, UINT)
 {
-	if (ch != VK_RETURN) {
-		if (ch != VK_ESCAPE) {
+	if (ch != VK_RETURN)
+	{
+		if (ch != VK_ESCAPE)
+		{
 			Default();
 			return;
 		}
@@ -64,14 +66,18 @@ void CChatPrompt::OnChar(UINT ch, UINT, UINT)
 	}
 	CString text;
 	GetWindowText(text);
-	if (players && !text.IsEmpty()) {
-		try {
+	if (players && !text.IsEmpty())
+	{
+		try
+		{
 			{
 				RBX::DataModel::Lock lock(context);
 				players->chat(std::string(static_cast<const char*>(text)));
 			}
 			SetWindowText(chatPromptText);
-		} catch (const std::exception&) {
+		}
+		catch (const std::exception&)
+		{
 		}
 	}
 	hostWindow->SetFocus();
@@ -85,10 +91,13 @@ LRESULT CChatPrompt::OnFocusMessage(WPARAM, LPARAM)
 
 HBRUSH CChatPrompt::CtlColor(CDC* dc, UINT)
 {
-	if (GetFocus() == this) {
+	if (GetFocus() == this)
+	{
 		dc->SetTextColor(0);
 		dc->SetBkColor(0x00fae6e6);
-	} else {
+	}
+	else
+	{
 		dc->SetTextColor(0x00c8ffff);
 		dc->SetBkColor(0x00404040);
 	}

@@ -17,7 +17,8 @@ namespace RBX
 
 		for (Joint* j = p->getFirstJoint(); j; j = p->getNextJoint(j))
 		{
-			if (j->getJointType() != Joint::ANCHOR_JOINT && j->getJointType() != Joint::FREE_JOINT && j->downstreamOfStage(this))
+			if (j->getJointType() != Joint::ANCHOR_JOINT && j->getJointType() != Joint::FREE_JOINT &&
+			    j->downstreamOfStage(this))
 				moveJoints.push_back(j);
 		}
 

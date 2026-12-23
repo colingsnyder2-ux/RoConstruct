@@ -1,6 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
-#include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
+#include <boost/thread/once.hpp> // 00557330 boost::call_once (Boostonce.cpp exact)
 #undef _RELEASEASSERT
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Surfaces.h"
@@ -40,30 +40,39 @@ namespace RBX
 		private:
 			GetFunction get;
 			SetFunction set;
+
 		public:
 			GetSetImpl(GetFunction get, SetFunction set) : get(get), set(set) {}
+
 			virtual bool isReadOnly() const { return false; }
+
 			virtual bool isWriteOnly() const { return false; }
+
 			virtual Enum getValue(const Reflection::DescribedBase* object) const
 			{
 				PartInstance* o = (PartInstance*)object;
 				return (o->getSurfaces()[face].*get)();
 			}
+
 			virtual void setValue(Reflection::DescribedBase* object, const Enum& value) const
 			{
 				PartInstance* o = (PartInstance*)object;
 				(o->getSurfaces()[face].*set)(value);
 			}
 		};
+
 		std::auto_ptr<typename Reflection::TypedPropertyDescriptor<Enum>::GetSet> getset;
+
 	public:
 		template<typename GetFunction, typename SetFunction>
 		SurfaceEnumPropDescriptor(char const* name, char const* category, GetFunction get, SetFunction set,
-			Reflection::PropertyDescriptor::Functionality flags)
-			: Reflection::EnumPropertyDescriptor(PartInstance::classDescriptor(), Reflection::EnumDesc<Enum>::singleton(), name, category, flags),
-			  getset(new GetSetImpl<GetFunction, SetFunction>(get, set))
+		    Reflection::PropertyDescriptor::Functionality flags)
+		    : Reflection::EnumPropertyDescriptor(
+		          PartInstance::classDescriptor(), Reflection::EnumDesc<Enum>::singleton(), name, category, flags),
+		      getset(new GetSetImpl<GetFunction, SetFunction>(get, set))
 		{
 		}
+
 		virtual bool isReadOnly() const;
 		virtual int getEnumValue(const Reflection::DescribedBase*) const;
 		virtual bool setEnumValue(Reflection::DescribedBase*, int) const;
@@ -87,68 +96,106 @@ namespace RBX
 		private:
 			GetFunction get;
 			SetFunction set;
+
 		public:
 			GetSetImpl(GetFunction get, SetFunction set) : get(get), set(set) {}
+
 			virtual bool isReadOnly() const { return false; }
+
 			virtual bool isWriteOnly() const { return false; }
+
 			virtual T getValue(const Reflection::DescribedBase* object) const
 			{
 				PartInstance* o = (PartInstance*)object;
 				return (o->getSurfaces()[face].*get)();
 			}
+
 			virtual void setValue(Reflection::DescribedBase* object, const T& value) const
 			{
 				PartInstance* o = (PartInstance*)object;
 				(o->getSurfaces()[face].*set)(value);
 			}
 		};
+
 	public:
 		template<typename GetFunction, typename SetFunction>
 		SurfacePropDescriptor(char const* name, char const* category, GetFunction get, SetFunction set,
-			Reflection::PropertyDescriptor::Functionality flags)
-			: Reflection::TypedPropertyDescriptor<T>(PartInstance::classDescriptor(), name, category,
-				std::auto_ptr<typename Reflection::TypedPropertyDescriptor<T>::GetSet>(new GetSetImpl<GetFunction, SetFunction>(get, set)), flags)
+		    Reflection::PropertyDescriptor::Functionality flags)
+		    : Reflection::TypedPropertyDescriptor<T>(PartInstance::classDescriptor(), name, category,
+		          std::auto_ptr<typename Reflection::TypedPropertyDescriptor<T>::GetSet>(
+		              new GetSetImpl<GetFunction, SetFunction>(get, set)),
+		          flags)
 		{
 		}
 	};
 
 	// Dynamic initializers 007f7180..007f75d0 (in this order); data 0097b128..0097b468.
-	static SurfaceEnumPropDescriptor<NORM_Y, SurfaceType> desc_TopType("TopSurface", "Surface", &Surface::getSurfaceType, &Surface::setSurfaceType, Reflection::PropertyDescriptor::STANDARD);
-	static SurfaceEnumPropDescriptor<NORM_Y, Controller::InputType> desc_TopSurfaceInput("TopSurfaceInput", "Surface Inputs", &Surface::getInput, &Surface::setSurfaceInput, Reflection::PropertyDescriptor::STANDARD);
-	static SurfacePropDescriptor<NORM_Y, float> desc_TopParamA("TopParamA", "Surface Inputs", &Surface::getParamA, &Surface::setParamA, Reflection::PropertyDescriptor::STANDARD);
-	static SurfacePropDescriptor<NORM_Y, float> desc_TopParamB("TopParamB", "Surface Inputs", &Surface::getParamB, &Surface::setParamB, Reflection::PropertyDescriptor::STANDARD);
-	static SurfaceEnumPropDescriptor<NORM_Y_NEG, SurfaceType> desc_BottomType("BottomSurface", "Surface", &Surface::getSurfaceType, &Surface::setSurfaceType, Reflection::PropertyDescriptor::STANDARD);
-	static SurfaceEnumPropDescriptor<NORM_Y_NEG, Controller::InputType> desc_BottomSurfaceInput("BottomSurfaceInput", "Surface Inputs", &Surface::getInput, &Surface::setSurfaceInput, Reflection::PropertyDescriptor::STANDARD);
-	static SurfacePropDescriptor<NORM_Y_NEG, float> desc_BottomParamA("BottomParamA", "Surface Inputs", &Surface::getParamA, &Surface::setParamA, Reflection::PropertyDescriptor::STANDARD);
-	static SurfacePropDescriptor<NORM_Y_NEG, float> desc_BottomParamB("BottomParamB", "Surface Inputs", &Surface::getParamB, &Surface::setParamB, Reflection::PropertyDescriptor::STANDARD);
-	static SurfaceEnumPropDescriptor<NORM_X_NEG, SurfaceType> desc_LeftType("LeftSurface", "Surface", &Surface::getSurfaceType, &Surface::setSurfaceType, Reflection::PropertyDescriptor::STANDARD);
-	static SurfaceEnumPropDescriptor<NORM_X_NEG, Controller::InputType> desc_LeftSurfaceInput("LeftSurfaceInput", "Surface Inputs", &Surface::getInput, &Surface::setSurfaceInput, Reflection::PropertyDescriptor::STANDARD);
-	static SurfacePropDescriptor<NORM_X_NEG, float> desc_LeftParamA("LeftParamA", "Surface Inputs", &Surface::getParamA, &Surface::setParamA, Reflection::PropertyDescriptor::STANDARD);
-	static SurfacePropDescriptor<NORM_X_NEG, float> desc_LeftParamB("LeftParamB", "Surface Inputs", &Surface::getParamB, &Surface::setParamB, Reflection::PropertyDescriptor::STANDARD);
-	static SurfaceEnumPropDescriptor<NORM_X, SurfaceType> desc_RightType("RightSurface", "Surface", &Surface::getSurfaceType, &Surface::setSurfaceType, Reflection::PropertyDescriptor::STANDARD);
-	static SurfaceEnumPropDescriptor<NORM_X, Controller::InputType> desc_RightSurfaceInput("RightSurfaceInput", "Surface Inputs", &Surface::getInput, &Surface::setSurfaceInput, Reflection::PropertyDescriptor::STANDARD);
-	static SurfacePropDescriptor<NORM_X, float> desc_RightParamA("RightParamA", "Surface Inputs", &Surface::getParamA, &Surface::setParamA, Reflection::PropertyDescriptor::STANDARD);
-	static SurfacePropDescriptor<NORM_X, float> desc_RightParamB("RightParamB", "Surface Inputs", &Surface::getParamB, &Surface::setParamB, Reflection::PropertyDescriptor::STANDARD);
-	static SurfaceEnumPropDescriptor<NORM_Z_NEG, SurfaceType> desc_FrontType("FrontSurface", "Surface", &Surface::getSurfaceType, &Surface::setSurfaceType, Reflection::PropertyDescriptor::STANDARD);
-	static SurfaceEnumPropDescriptor<NORM_Z_NEG, Controller::InputType> desc_FrontSurfaceInput("FrontSurfaceInput", "Surface Inputs", &Surface::getInput, &Surface::setSurfaceInput, Reflection::PropertyDescriptor::STANDARD);
-	static SurfacePropDescriptor<NORM_Z_NEG, float> desc_FrontParamA("FrontParamA", "Surface Inputs", &Surface::getParamA, &Surface::setParamA, Reflection::PropertyDescriptor::STANDARD);
-	static SurfacePropDescriptor<NORM_Z_NEG, float> desc_FrontParamB("FrontParamB", "Surface Inputs", &Surface::getParamB, &Surface::setParamB, Reflection::PropertyDescriptor::STANDARD);
-	static SurfaceEnumPropDescriptor<NORM_Z, SurfaceType> desc_BackType("BackSurface", "Surface", &Surface::getSurfaceType, &Surface::setSurfaceType, Reflection::PropertyDescriptor::STANDARD);
-	static SurfaceEnumPropDescriptor<NORM_Z, Controller::InputType> desc_BackSurfaceInput("BackSurfaceInput", "Surface Inputs", &Surface::getInput, &Surface::setSurfaceInput, Reflection::PropertyDescriptor::STANDARD);
-	static SurfacePropDescriptor<NORM_Z, float> desc_BackParamA("BackParamA", "Surface Inputs", &Surface::getParamA, &Surface::setParamA, Reflection::PropertyDescriptor::STANDARD);
-	static SurfacePropDescriptor<NORM_Z, float> desc_BackParamB("BackParamB", "Surface Inputs", &Surface::getParamB, &Surface::setParamB, Reflection::PropertyDescriptor::STANDARD);
+	static SurfaceEnumPropDescriptor<NORM_Y, SurfaceType> desc_TopType("TopSurface", "Surface",
+	    &Surface::getSurfaceType, &Surface::setSurfaceType, Reflection::PropertyDescriptor::STANDARD);
+	static SurfaceEnumPropDescriptor<NORM_Y, Controller::InputType> desc_TopSurfaceInput("TopSurfaceInput",
+	    "Surface Inputs", &Surface::getInput, &Surface::setSurfaceInput, Reflection::PropertyDescriptor::STANDARD);
+	static SurfacePropDescriptor<NORM_Y, float> desc_TopParamA("TopParamA", "Surface Inputs", &Surface::getParamA,
+	    &Surface::setParamA, Reflection::PropertyDescriptor::STANDARD);
+	static SurfacePropDescriptor<NORM_Y, float> desc_TopParamB("TopParamB", "Surface Inputs", &Surface::getParamB,
+	    &Surface::setParamB, Reflection::PropertyDescriptor::STANDARD);
+	static SurfaceEnumPropDescriptor<NORM_Y_NEG, SurfaceType> desc_BottomType("BottomSurface", "Surface",
+	    &Surface::getSurfaceType, &Surface::setSurfaceType, Reflection::PropertyDescriptor::STANDARD);
+	static SurfaceEnumPropDescriptor<NORM_Y_NEG, Controller::InputType> desc_BottomSurfaceInput("BottomSurfaceInput",
+	    "Surface Inputs", &Surface::getInput, &Surface::setSurfaceInput, Reflection::PropertyDescriptor::STANDARD);
+	static SurfacePropDescriptor<NORM_Y_NEG, float> desc_BottomParamA("BottomParamA", "Surface Inputs",
+	    &Surface::getParamA, &Surface::setParamA, Reflection::PropertyDescriptor::STANDARD);
+	static SurfacePropDescriptor<NORM_Y_NEG, float> desc_BottomParamB("BottomParamB", "Surface Inputs",
+	    &Surface::getParamB, &Surface::setParamB, Reflection::PropertyDescriptor::STANDARD);
+	static SurfaceEnumPropDescriptor<NORM_X_NEG, SurfaceType> desc_LeftType("LeftSurface", "Surface",
+	    &Surface::getSurfaceType, &Surface::setSurfaceType, Reflection::PropertyDescriptor::STANDARD);
+	static SurfaceEnumPropDescriptor<NORM_X_NEG, Controller::InputType> desc_LeftSurfaceInput("LeftSurfaceInput",
+	    "Surface Inputs", &Surface::getInput, &Surface::setSurfaceInput, Reflection::PropertyDescriptor::STANDARD);
+	static SurfacePropDescriptor<NORM_X_NEG, float> desc_LeftParamA("LeftParamA", "Surface Inputs", &Surface::getParamA,
+	    &Surface::setParamA, Reflection::PropertyDescriptor::STANDARD);
+	static SurfacePropDescriptor<NORM_X_NEG, float> desc_LeftParamB("LeftParamB", "Surface Inputs", &Surface::getParamB,
+	    &Surface::setParamB, Reflection::PropertyDescriptor::STANDARD);
+	static SurfaceEnumPropDescriptor<NORM_X, SurfaceType> desc_RightType("RightSurface", "Surface",
+	    &Surface::getSurfaceType, &Surface::setSurfaceType, Reflection::PropertyDescriptor::STANDARD);
+	static SurfaceEnumPropDescriptor<NORM_X, Controller::InputType> desc_RightSurfaceInput("RightSurfaceInput",
+	    "Surface Inputs", &Surface::getInput, &Surface::setSurfaceInput, Reflection::PropertyDescriptor::STANDARD);
+	static SurfacePropDescriptor<NORM_X, float> desc_RightParamA("RightParamA", "Surface Inputs", &Surface::getParamA,
+	    &Surface::setParamA, Reflection::PropertyDescriptor::STANDARD);
+	static SurfacePropDescriptor<NORM_X, float> desc_RightParamB("RightParamB", "Surface Inputs", &Surface::getParamB,
+	    &Surface::setParamB, Reflection::PropertyDescriptor::STANDARD);
+	static SurfaceEnumPropDescriptor<NORM_Z_NEG, SurfaceType> desc_FrontType("FrontSurface", "Surface",
+	    &Surface::getSurfaceType, &Surface::setSurfaceType, Reflection::PropertyDescriptor::STANDARD);
+	static SurfaceEnumPropDescriptor<NORM_Z_NEG, Controller::InputType> desc_FrontSurfaceInput("FrontSurfaceInput",
+	    "Surface Inputs", &Surface::getInput, &Surface::setSurfaceInput, Reflection::PropertyDescriptor::STANDARD);
+	static SurfacePropDescriptor<NORM_Z_NEG, float> desc_FrontParamA("FrontParamA", "Surface Inputs",
+	    &Surface::getParamA, &Surface::setParamA, Reflection::PropertyDescriptor::STANDARD);
+	static SurfacePropDescriptor<NORM_Z_NEG, float> desc_FrontParamB("FrontParamB", "Surface Inputs",
+	    &Surface::getParamB, &Surface::setParamB, Reflection::PropertyDescriptor::STANDARD);
+	static SurfaceEnumPropDescriptor<NORM_Z, SurfaceType> desc_BackType("BackSurface", "Surface",
+	    &Surface::getSurfaceType, &Surface::setSurfaceType, Reflection::PropertyDescriptor::STANDARD);
+	static SurfaceEnumPropDescriptor<NORM_Z, Controller::InputType> desc_BackSurfaceInput("BackSurfaceInput",
+	    "Surface Inputs", &Surface::getInput, &Surface::setSurfaceInput, Reflection::PropertyDescriptor::STANDARD);
+	static SurfacePropDescriptor<NORM_Z, float> desc_BackParamA("BackParamA", "Surface Inputs", &Surface::getParamA,
+	    &Surface::setParamA, Reflection::PropertyDescriptor::STANDARD);
+	static SurfacePropDescriptor<NORM_Z, float> desc_BackParamB("BackParamB", "Surface Inputs", &Surface::getParamB,
+	    &Surface::setParamB, Reflection::PropertyDescriptor::STANDARD);
 
 	// 005ec9f0 (target decorated name returns const bool: ?isSurfaceDescriptor@Surfaces@RBX@@SA?B_N...; the read-only
 	// header declares plain bool). The if chain gives the target's mov al,1 / final sete al; an || chain and an if chain
 	// ending in "return &descriptor == &desc_BackType" do not.
 	bool Surfaces::isSurfaceDescriptor(const Reflection::PropertyDescriptor& descriptor)
 	{
-		if (&descriptor == &desc_TopType) return true;
-		if (&descriptor == &desc_BottomType) return true;
-		if (&descriptor == &desc_LeftType) return true;
-		if (&descriptor == &desc_RightType) return true;
-		if (&descriptor == &desc_FrontType) return true;
-		if (&descriptor == &desc_BackType) return true;
+		if (&descriptor == &desc_TopType)
+			return true;
+		if (&descriptor == &desc_BottomType)
+			return true;
+		if (&descriptor == &desc_LeftType)
+			return true;
+		if (&descriptor == &desc_RightType)
+			return true;
+		if (&descriptor == &desc_FrontType)
+			return true;
+		if (&descriptor == &desc_BackType)
+			return true;
 		return false;
 	}
 
@@ -238,22 +285,23 @@ namespace RBX
 
 	// 005ecbb0
 	Surfaces::Surfaces(PartInstance* partInstance)
-		: Top(partInstance, NORM_Y), Bottom(partInstance, NORM_Y_NEG), Left(partInstance, NORM_X_NEG),
-		  Right(partInstance, NORM_X), Front(partInstance, NORM_Z_NEG), Back(partInstance, NORM_Z)
+	    : Top(partInstance, NORM_Y),
+	      Bottom(partInstance, NORM_Y_NEG),
+	      Left(partInstance, NORM_X_NEG),
+	      Right(partInstance, NORM_X),
+	      Front(partInstance, NORM_Z_NEG),
+	      Back(partInstance, NORM_Z)
 	{
 	}
 
 	// 005ecc50: Bottom INLET (4), then Front / Back / Left / Right NO_SURFACE (Surface::getSurfaceType 005f1290)
 	const bool Surfaces::isStandardPart() const
 	{
-		return Bottom.getSurfaceType() == INLET && Front.getSurfaceType() == NO_SURFACE
-			&& Back.getSurfaceType() == NO_SURFACE && Left.getSurfaceType() == NO_SURFACE
-			&& Right.getSurfaceType() == NO_SURFACE;
+		return Bottom.getSurfaceType() == INLET && Front.getSurfaceType() == NO_SURFACE &&
+		       Back.getSurfaceType() == NO_SURFACE && Left.getSurfaceType() == NO_SURFACE &&
+		       Right.getSurfaceType() == NO_SURFACE;
 	}
-}
 
-namespace RBX
-{
 	namespace Reflection
 	{
 		template<>
@@ -281,39 +329,44 @@ namespace RBX
 	}
 }
 
-extern "C" char g_005ed620[];   // INFERRED: unnamed global at 0x005ed620 in the original
-extern "C" char g_0097b11c[];   // INFERRED: unnamed global at 0x0097b11c in the original
-struct Local_005ee210_Getter {
-    virtual void slot0();
-    virtual void slot1();
-    virtual int get(int value);
+extern "C" char g_005ed620[]; // INFERRED: unnamed global at 0x005ed620 in the original
+extern "C" char g_0097b11c[]; // INFERRED: unnamed global at 0x0097b11c in the original
+
+struct Local_005ee210_Getter
+{
+	virtual void slot0();
+	virtual void slot1();
+	virtual int get(int value);
 };
 
-struct Local_005ee210_EnumDesc {
-    void convert(void* result, const int* value);
+struct Local_005ee210_EnumDesc
+{
+	void convert(void* result, const int* value);
 };
 
 // INFERRED: callee types; real symbols are boost::call_once and a static enum descriptor accessor.
 extern "C" Local_005ee210_EnumDesc* __cdecl fn_005ed5c0();
 
-struct Local_005ee210_Self {
-    char padding[28];
-    Local_005ee210_Getter* getter;
+struct Local_005ee210_Self
+{
+	char padding[28];
+	Local_005ee210_Getter* getter;
 };
 
 extern "C" void* __fastcall fn_005ee210(Local_005ee210_Self* self, int unusedEdx, void* result, int value)
 {
-    volatile int state = 0;
-    value = self->getter->get(value);
-    boost::call_once(reinterpret_cast<void (*)()>(reinterpret_cast<void (__cdecl*)()>(((int)&g_005ed620))), *reinterpret_cast<long*>(reinterpret_cast<int*>(((int)&g_0097b11c))));
-    Local_005ee210_EnumDesc* descriptor = fn_005ed5c0();
-    descriptor->convert(result, &value);
-    return result;
+	volatile int state = 0;
+	value = self->getter->get(value);
+	boost::call_once(reinterpret_cast<void (*)()>(reinterpret_cast<void(__cdecl*)()>(((int)&g_005ed620))),
+	    *reinterpret_cast<long*>(reinterpret_cast<int*>(((int)&g_0097b11c))));
+	Local_005ee210_EnumDesc* descriptor = fn_005ed5c0();
+	descriptor->convert(result, &value);
+	return result;
 }
 
 // INFERRED: EnumPropDescriptor::getIndexValue analog; ecx=self (+0x1c getset ptr), 1 stack arg (object).
 
-typedef unsigned int (__thiscall* Local_005ee310_GetFn)(void*, void*);
+typedef unsigned int(__thiscall* Local_005ee310_GetFn)(void*, void*);
 extern "C" void __cdecl fn_005ed690();
 extern "C" int g_0097b120;
 extern "C" char* __cdecl fn_005ed630();
@@ -321,54 +374,54 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo();
 
 extern "C" int __fastcall fn_005ee310(void* self, int unusedEdx, void* object)
 {
-    void* source = *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x1c);
-    unsigned int index = (*reinterpret_cast<Local_005ee310_GetFn**>(source))[2](source, object);
-    boost::call_once(fn_005ed690, *reinterpret_cast<long*>(&g_0097b120));
-    char* table = fn_005ed630();
+	void* source = *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x1c);
+	unsigned int index = (*reinterpret_cast<Local_005ee310_GetFn**>(source))[2](source, object);
+	boost::call_once(fn_005ed690, *reinterpret_cast<long*>(&g_0097b120));
+	char* table = fn_005ed630();
 
-    if (index < static_cast<unsigned int>(*reinterpret_cast<int* volatile*>(table + 0xe0) - *reinterpret_cast<int**>(table + 0xdc))) {
-        if (index >= static_cast<unsigned int>(*reinterpret_cast<int* volatile*>(table + 0xe0) - *reinterpret_cast<int**>(table + 0xdc)))
-            _invalid_parameter_noinfo();
-        return (*reinterpret_cast<int**>(table + 0xdc))[index];
-    }
+	if (index < static_cast<unsigned int>(
+	                *reinterpret_cast<int* volatile*>(table + 0xe0) - *reinterpret_cast<int**>(table + 0xdc)))
+	{
+		if (index >= static_cast<unsigned int>(
+		                 *reinterpret_cast<int* volatile*>(table + 0xe0) - *reinterpret_cast<int**>(table + 0xdc)))
+			_invalid_parameter_noinfo();
+		return (*reinterpret_cast<int**>(table + 0xdc))[index];
+	}
 
-    return -1;
+	return -1;
 }
 
 namespace RBX
 {
-    template<>
-    bool StringConverter<SurfaceType>::convertToValue(const std::string& text, SurfaceType& value)
-    {
-        return Reflection::EnumDesc<SurfaceType>::singleton().convertToValue(text, value);
-    }
+	template<>
+	bool StringConverter<SurfaceType>::convertToValue(const std::string& text, SurfaceType& value)
+	{
+		return Reflection::EnumDesc<SurfaceType>::singleton().convertToValue(text, value);
+	}
 
-    template<>
-    std::string StringConverter<SurfaceType>::convertToString(const SurfaceType& value)
-    {
-        return Reflection::EnumDesc<SurfaceType>::singleton().convertToString(value);
-    }
+	template<>
+	std::string StringConverter<SurfaceType>::convertToString(const SurfaceType& value)
+	{
+		return Reflection::EnumDesc<SurfaceType>::singleton().convertToString(value);
+	}
 }
 
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sFunctions>();
 
 namespace RBX
 {
-    template<>
-    bool StringConverter<Controller::InputType>::convertToValue(const std::string& text, Controller::InputType& value)
-    {
-        return Reflection::EnumDesc<Controller::InputType>::singleton().convertToValue(text, value);
-    }
+	template<>
+	bool StringConverter<Controller::InputType>::convertToValue(const std::string& text, Controller::InputType& value)
+	{
+		return Reflection::EnumDesc<Controller::InputType>::singleton().convertToValue(text, value);
+	}
 
-    template<>
-    std::string StringConverter<Controller::InputType>::convertToString(const Controller::InputType& value)
-    {
-        return Reflection::EnumDesc<Controller::InputType>::singleton().convertToString(value);
-    }
-}
+	template<>
+	std::string StringConverter<Controller::InputType>::convertToString(const Controller::InputType& value)
+	{
+		return Reflection::EnumDesc<Controller::InputType>::singleton().convertToString(value);
+	}
 
-namespace RBX
-{
 	namespace Reflection
 	{
 		template<>
@@ -381,7 +434,8 @@ namespace RBX
 			{
 				boost::any_cast<std::string>(&value);
 			}
-			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<SurfaceType>().tag.name.c_str()));
+			throw std::runtime_error(G3D::format(
+			    "Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<SurfaceType>().tag.name.c_str()));
 		}
 	}
 }

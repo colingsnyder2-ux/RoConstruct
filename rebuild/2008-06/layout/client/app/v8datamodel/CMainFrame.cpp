@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "CMainFrame.h"
 #include "CRobloxControlColorSelector.h"
@@ -42,30 +41,18 @@ namespace RBX
 	}
 }
 
-template RBX::Reflection::EnumPropDescriptor<class RBX::Camera,enum RBX::Camera::CameraType>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Camera::CameraType (RBX::Camera::*)() const,
-	void (RBX::Camera::*)(RBX::Camera::CameraType),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Camera,enum RBX::Camera::CameraType>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Camera::CameraType (RBX::Camera::*)() const,
-	void (RBX::Camera::*)(RBX::Camera::CameraType const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Camera,enum RBX::Camera::CameraType>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Camera::CameraType (RBX::Camera::*)(),
-	void (RBX::Camera::*)(RBX::Camera::CameraType),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Camera,enum RBX::Camera::CameraType>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Camera::CameraType (RBX::Camera::*)(),
-	void (RBX::Camera::*)(RBX::Camera::CameraType const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Camera, enum RBX::Camera::CameraType>::EnumPropDescriptor(
+    char const*, char const*, RBX::Camera::CameraType (RBX::Camera::*)() const,
+    void (RBX::Camera::*)(RBX::Camera::CameraType), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Camera, enum RBX::Camera::CameraType>::EnumPropDescriptor(
+    char const*, char const*, RBX::Camera::CameraType (RBX::Camera::*)() const,
+    void (RBX::Camera::*)(RBX::Camera::CameraType const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Camera, enum RBX::Camera::CameraType>::EnumPropDescriptor(
+    char const*, char const*, RBX::Camera::CameraType (RBX::Camera::*)(),
+    void (RBX::Camera::*)(RBX::Camera::CameraType), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Camera, enum RBX::Camera::CameraType>::EnumPropDescriptor(
+    char const*, char const*, RBX::Camera::CameraType (RBX::Camera::*)(),
+    void (RBX::Camera::*)(RBX::Camera::CameraType const&), RBX::Reflection::PropertyDescriptor::Functionality);
 
 // Isolated ABI trial. Requires the 2008 property descriptor candidate header;
 // do not include in the live client until descriptor construction and slots agree.
@@ -76,30 +63,29 @@ static __forceinline RBX::HistoryItem* findHistoryItem(RBX::HistoryRecord* recor
 	return it != record->end() ? &it->second : NULL;
 }
 
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Hat, RBX::Accoutrement,
-	RBX::sHat>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Hat, RBX::Accoutrement, RBX::sHat>::Creator::create()
+    const;
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template void RBX::Name::callDoDeclare<RBX::sCamera>();
 template void RBX::Name::callDoDeclare<RBX::sFlagStand>();
-template class RBX::Reflection::EnumPropDescriptor<class RBX::Camera,enum RBX::Camera::CameraType>;
+template class RBX::Reflection::EnumPropDescriptor<class RBX::Camera, enum RBX::Camera::CameraType>;
 
 boost::shared_ptr<RBX::DataModel> getActiveDataModel();
 
 void CMainFrame::handle_431260(NMHDR* notification, LRESULT* result)
 {
-    CRobloxControlColorSelector* control = static_cast<CRobloxControlColorSelector*>(
-        reinterpret_cast<NMXTPCONTROL*>(notification)->pControl);
-    G3D::Color3uint8 color;
-    color.r = GetRValue(control->GetColor());
-    color.g = GetGValue(control->GetColor());
-    color.b = GetBValue(control->GetColor());
-    RBX::FillTool::color.set(RBX::BrickColor::closest(color));
-    if (getActiveDataModel()) {
-        RBX::DataModel::Lock lock(getActiveDataModel());
-        RBX::Verb* verb = getActiveDataModel()->getVerb("FillTool");
-        verb->doIt(getActiveDataModel().get());
-    }
-    *result = TRUE;
+	CRobloxControlColorSelector* control =
+	    static_cast<CRobloxControlColorSelector*>(reinterpret_cast<NMXTPCONTROL*>(notification)->pControl);
+	G3D::Color3uint8 color;
+	color.r = GetRValue(control->GetColor());
+	color.g = GetGValue(control->GetColor());
+	color.b = GetBValue(control->GetColor());
+	RBX::FillTool::color.set(RBX::BrickColor::closest(color));
+	if (getActiveDataModel())
+	{
+		RBX::DataModel::Lock lock(getActiveDataModel());
+		RBX::Verb* verb = getActiveDataModel()->getVerb("FillTool");
+		verb->doIt(getActiveDataModel().get());
+	}
+	*result = TRUE;
 }

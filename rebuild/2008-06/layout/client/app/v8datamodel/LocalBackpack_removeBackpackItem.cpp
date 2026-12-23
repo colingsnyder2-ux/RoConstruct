@@ -8,7 +8,9 @@ namespace RBX
 
 namespace boost
 {
-	template<class T> class shared_ptr {
+	template<class T>
+	class shared_ptr
+	{
 	public:
 		T* px;
 		void* pn;
@@ -20,44 +22,54 @@ namespace RBX
 {
 	class BackpackItem;
 
-	class Instance {
+	class Instance
+	{
 	public:
 		char padding0[0x108];
-		struct ChildrenVec {
+
+		struct ChildrenVec
+		{
 			char padding[0x0C];
 			boost::shared_ptr<Instance>* first;
 			boost::shared_ptr<Instance>* last;
 		};
+
 		ChildrenVec* children;
 		unsigned numChildren() const;
 		void setParent(Instance* parent);
 	};
 
-	class LocalBackpackItem : public Instance {
+	class LocalBackpackItem : public Instance
+	{
 	public:
 		char padding1[0x148 - 0x10C];
 		BackpackItem* key;
 	};
 
-	class LocalBackpack : public Instance {
+	class LocalBackpack : public Instance
+	{
 	public:
 		char padding1[0x1A0 - 0x10C];
 		boost::shared_ptr<Instance> selected;
 		unsigned index;
+
 	private:
 		void removeBackpackItem(BackpackItem* item);
 	};
 
 	void LocalBackpack::removeBackpackItem(BackpackItem* key)
 	{
-		do {
-			for (unsigned i = 0; i < numChildren(); ++i) {
+		do
+		{
+			for (unsigned i = 0; i < numChildren(); ++i)
+			{
 				ChildrenVec* list = children;
 				if (i >= static_cast<unsigned>(list->last - list->first))
 					_invalid_parameter_noinfo();
 
 				LocalBackpackItem* item = static_cast<LocalBackpackItem*>(list->first[i].px);
-				if (item->key == key) {
+				if (item->key == key)
+				{
 					index = i;
 					item->setParent(0);
 					if (static_cast<void*>(key) == static_cast<void*>(selected.px))

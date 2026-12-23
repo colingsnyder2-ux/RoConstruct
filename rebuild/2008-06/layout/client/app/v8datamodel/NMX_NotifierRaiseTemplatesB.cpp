@@ -9,8 +9,10 @@ namespace RBX
 {
 	inline CanAggregateChanged::CanAggregateChanged(const CanAggregateChanged& other) : canClump(other.canClump) {}
 
-	template void Notifier<Instance, PropertyChanged>::raise(PropertyChanged, Listener<Instance, PropertyChanged>*) const;
+	template void Notifier<Instance, PropertyChanged>::raise(
+	    PropertyChanged, Listener<Instance, PropertyChanged>*) const;
 	template void Notifier<Instance, PropertyChanged>::raise(PropertyChanged) const throw();
 	template void Notifier<PartInstance, CanAggregateChanged>::raise(CanAggregateChanged) const throw();
-	template void Notifier<Selection, SelectionChanged>::raise(SelectionChanged, Listener<Selection, SelectionChanged>*) const;
+	template void Notifier<Selection, SelectionChanged>::raise(
+	    SelectionChanged, Listener<Selection, SelectionChanged>*) const;
 }

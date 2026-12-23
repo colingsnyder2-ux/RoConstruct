@@ -1,14 +1,15 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/signal.h"
 #include "reflection/object.h"
+
 namespace RBX
 {
 	namespace Reflection
 	{
 		SignalDescriptor::SignalDescriptor(ClassDescriptor& classDescriptor, const char* name)
-			: MemberDescriptor(classDescriptor, name, "Signals"),
-			  signalCreatedHook(NULL),
-			  signature()
+		    : MemberDescriptor(classDescriptor, name, "Signals"),
+		      signalCreatedHook(NULL),
+		      signature()
 		{
 			classDescriptor.SignalContainer::declare(this);
 		}
@@ -19,7 +20,8 @@ namespace RBX
 				return NULL;
 			if (!source->signals)
 				return NULL;
-			std::map<const SignalDescriptor*, boost::shared_ptr<SignalInstance> >::const_iterator iter = source->signals->find(this);
+			std::map<const SignalDescriptor*, boost::shared_ptr<SignalInstance> >::const_iterator iter =
+			    source->signals->find(this);
 			if (iter == source->signals->end())
 				return NULL;
 			return iter->second.get();
@@ -33,7 +35,8 @@ namespace RBX
 			}
 			else
 			{
-				std::map<const SignalDescriptor*, boost::shared_ptr<SignalInstance> >::iterator iter = source.signals->find(this);
+				std::map<const SignalDescriptor*, boost::shared_ptr<SignalInstance> >::iterator iter =
+				    source.signals->find(this);
 				if (iter != source.signals->end())
 					return iter->second;
 			}

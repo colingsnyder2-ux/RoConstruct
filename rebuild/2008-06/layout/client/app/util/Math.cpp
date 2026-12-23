@@ -8,27 +8,23 @@
 
 namespace RBX
 {
-bool Math::isDenormal(float f)                                                   // 005dd7b0
+	bool Math::isDenormal(float f) // 005dd7b0
 	{
 		return (LODWORD(f) & 0x7F800000) == 0 && (LODWORD(f) & 0x7FFFFF) != 0;
 	}
 
-	bool Math::isNanInfDenorm(float f)                                                // 005dd7d0
+	bool Math::isNanInfDenorm(float f) // 005dd7d0
 	{
-		return f == std::numeric_limits<float>::infinity()
-			|| f == -std::numeric_limits<float>::infinity()
-			|| f == std::numeric_limits<float>::quiet_NaN()
-			|| f == std::numeric_limits<float>::signaling_NaN();
+		return f == std::numeric_limits<float>::infinity() || f == -std::numeric_limits<float>::infinity() ||
+		       f == std::numeric_limits<float>::quiet_NaN() || f == std::numeric_limits<float>::signaling_NaN();
 	}
 
-bool Math::isNanInfDenormVector3(const G3D::Vector3& v)                           // 005dd860
+	bool Math::isNanInfDenormVector3(const G3D::Vector3& v) // 005dd860
 	{
-		return Math::isNanInfDenorm(v.x)
-			|| Math::isNanInfDenorm(v.y)
-			|| Math::isNanInfDenorm(v.z);
+		return Math::isNanInfDenorm(v.x) || Math::isNanInfDenorm(v.y) || Math::isNanInfDenorm(v.z);
 	}
 
-bool Math::fixDenorm(G3D::Vector3& v)                                             // 005dd940
+	bool Math::fixDenorm(G3D::Vector3& v) // 005dd940
 	{
 		bool fixed = false;
 
@@ -56,7 +52,7 @@ bool Math::fixDenorm(G3D::Vector3& v)                                           
 		return fixed;
 	}
 
-bool Math::legalCameraCoord(const G3D::CoordinateFrame& c)                        // 005dd9b0
+	bool Math::legalCameraCoord(const G3D::CoordinateFrame& c) // 005dd9b0
 	{
 		int i = 0;
 		const float* transMatArr = (const float*)c.translation;
@@ -76,20 +72,20 @@ bool Math::legalCameraCoord(const G3D::CoordinateFrame& c)                      
 		return true;
 	}
 
-const float& segSizeRadians()
+	const float& segSizeRadians()
 	{
 		static float ssr = Math::twoPi() / 256;
 		return ssr;
 	}
 
-float Math::rotationFromByte(unsigned char byteAngle)                              // 005dda30
+	float Math::rotationFromByte(unsigned char byteAngle) // 005dda30
 	{
 		float byteAngleFloat = byteAngle;
 		return byteAngleFloat * segSizeRadians() - pi();
 	}
 
-G3D::Matrix3 Math::getIWorldAtPoint(const G3D::Vector3& cofmPos, const G3D::Vector3& worldPos,
-	                                    const G3D::Matrix3& iWorldAtCofm, float mass)   // 005dda70
+	G3D::Matrix3 Math::getIWorldAtPoint(const G3D::Vector3& cofmPos, const G3D::Vector3& worldPos,
+	    const G3D::Matrix3& iWorldAtCofm, float mass) // 005dda70
 	{
 		G3D::Vector3 delta = worldPos - cofmPos;
 		float deltaXSquared = delta.x * delta.x;
@@ -99,40 +95,32 @@ G3D::Matrix3 Math::getIWorldAtPoint(const G3D::Vector3& cofmPos, const G3D::Vect
 		float deltaZX = delta.z * delta.x;
 		float deltaZY = delta.z * delta.y;
 
-		return iWorldAtCofm + mass * G3D::Matrix3(
-				deltaZSquared + deltaYSquared,
-				-deltaYX,
-				-deltaZX,
-				-deltaYX,
-				deltaZSquared + deltaXSquared,
-				-deltaZY,
-				-deltaZX,
-				-deltaZY,
-				deltaYSquared + deltaXSquared
-				);
+		return iWorldAtCofm + mass * G3D::Matrix3(deltaZSquared + deltaYSquared, -deltaYX, -deltaZX, -deltaYX,
+		                                 deltaZSquared + deltaXSquared, -deltaZY, -deltaZX, -deltaZY,
+		                                 deltaYSquared + deltaXSquared);
 	}
 
-G3D::Matrix3 Math::momentToObjectSpace(const G3D::Matrix3& iWorld, const G3D::Matrix3& bodyRotation)  // 005ddb30
+	G3D::Matrix3 Math::momentToObjectSpace(const G3D::Matrix3& iWorld, const G3D::Matrix3& bodyRotation) // 005ddb30
 	{
 		return bodyRotation.transpose() * iWorld * bodyRotation;
 	}
 
-G3D::Matrix3 Math::momentToWorldSpace(const G3D::Matrix3& iBody, const G3D::Matrix3& bodyRotation)    // 005ddb70
+	G3D::Matrix3 Math::momentToWorldSpace(const G3D::Matrix3& iBody, const G3D::Matrix3& bodyRotation) // 005ddb70
 	{
 		return (bodyRotation * iBody) * bodyRotation.transpose();
 	}
 
-G3D::Vector3 Math::toDiagonal(const G3D::Matrix3& m)                               // 005ddbb0
+	G3D::Vector3 Math::toDiagonal(const G3D::Matrix3& m) // 005ddbb0
 	{
 		return G3D::Vector3(m[0][0], m[1][1], m[2][2]);
 	}
 
-G3D::Matrix3 Math::fromDiagonal(const G3D::Vector3& v)                             // 005ddbd0
+	G3D::Matrix3 Math::fromDiagonal(const G3D::Vector3& v) // 005ddbd0
 	{
 		return G3D::Matrix3(v.x, 0, 0, 0, v.y, 0, 0, 0, v.z);
 	}
 
-bool Math::isAxisAligned(const G3D::Matrix3& matrix)                               // 005ddc20
+	bool Math::isAxisAligned(const G3D::Matrix3& matrix) // 005ddc20
 	{
 		for (int i = 0; i < 3; ++i)
 		{
@@ -147,13 +135,13 @@ bool Math::isAxisAligned(const G3D::Matrix3& matrix)                            
 		return true;
 	}
 
-int Math::getOrientId(const G3D::Matrix3& matrix)                                  // 005ddc90
+	int Math::getOrientId(const G3D::Matrix3& matrix) // 005ddc90
 	{
 		NormalId ColumnNormId = Vector3ToNormalId(matrix.getColumn(0));
 		return Vector3ToNormalId(matrix.getColumn(1)) + 6 * ColumnNormId;
 	}
 
-void Math::idToMatrix3(int orientId, G3D::Matrix3& matrix)                         // 005ddce0
+	void Math::idToMatrix3(int orientId, G3D::Matrix3& matrix) // 005ddce0
 	{
 		NormalId norm1 = intToNormalId(orientId / 6);
 		NormalId norm2 = intToNormalId(orientId % 6);
@@ -165,7 +153,7 @@ void Math::idToMatrix3(int orientId, G3D::Matrix3& matrix)                      
 		matrix.setColumn(2, cross);
 	}
 
-G3D::Matrix3 Math::rotateAboutZ(const G3D::Matrix3& matrix, float radians)         // 005dddc0
+	G3D::Matrix3 Math::rotateAboutZ(const G3D::Matrix3& matrix, float radians) // 005dddc0
 	{
 		G3D::Matrix3 m(G3D::Matrix3::identity());
 		float sinR = sin(radians);
@@ -177,7 +165,7 @@ G3D::Matrix3 Math::rotateAboutZ(const G3D::Matrix3& matrix, float radians)      
 		return matrix * m;
 	}
 
-G3D::Matrix3 Math::snapToAxes(const G3D::Matrix3& align)                          // 005dde50
+	G3D::Matrix3 Math::snapToAxes(const G3D::Matrix3& align) // 005dde50
 	{
 		G3D::Matrix3 unkMat;
 		float aBest = 0.0f;
@@ -250,23 +238,23 @@ G3D::Matrix3 Math::snapToAxes(const G3D::Matrix3& align)                        
 		return result;
 	}
 
-G3D::Vector3 Math::iRoundVector3(const G3D::Vector3& point)                        // 005de090
+	G3D::Vector3 Math::iRoundVector3(const G3D::Vector3& point) // 005de090
 	{
 		return G3D::Vector3(Math::iRound(point.x), Math::iRound(point.y), Math::iRound(point.z));
 	}
 
-float Math::angleToE0(const G3D::Vector2& v)                                       // 005de0f0
+	float Math::angleToE0(const G3D::Vector2& v) // 005de0f0
 	{
 		G3D::Vector2 copy(v);
 		copy.unitize();
 
 		float f = acos(copy.x);
 		if (copy.y < 0)
-			return 2 * pi() - f;                 // 0x40c90fdb at 0083db44 (2 * pi()), not twoPi() 0x40c90fda
+			return 2 * pi() - f; // 0x40c90fdb at 0083db44 (2 * pi()), not twoPi() 0x40c90fda
 		return f;
 	}
 
-float Math::angle(const G3D::Vector3& v0, const G3D::Vector3& v1)                  // 005de140
+	float Math::angle(const G3D::Vector3& v0, const G3D::Vector3& v1) // 005de140
 	{
 		float f = v0.z * v1.z + v0.y * v1.y + v0.x * v1.x;
 		if (f >= 1)
@@ -278,7 +266,7 @@ float Math::angle(const G3D::Vector3& v0, const G3D::Vector3& v1)               
 
 	// 005de190 has no evidence name; elevationAngle is the util/Math.h float(const Vector3&) member whose body fits
 	// (asin of y, clamped to +-pi/2 with float constants 0081e374 / 0081e370; callers 005cc083 / 005cc8d9)
-	float Math::elevationAngle(const G3D::Vector3& v)                                  // 005de190
+	float Math::elevationAngle(const G3D::Vector3& v) // 005de190
 	{
 		if (v.y >= 1)
 			return piHalf();
@@ -287,7 +275,7 @@ float Math::angle(const G3D::Vector3& v0, const G3D::Vector3& v1)               
 		return asin(v.y);
 	}
 
-bool Math::fuzzyEq(const G3D::Vector3& v0, const G3D::Vector3& v1, float epsilon)  // 005de1d0
+	bool Math::fuzzyEq(const G3D::Vector3& v0, const G3D::Vector3& v1, float epsilon) // 005de1d0
 	{
 		for (int i = 0; i < 3; i++)
 		{
@@ -298,7 +286,7 @@ bool Math::fuzzyEq(const G3D::Vector3& v0, const G3D::Vector3& v1, float epsilon
 		return true;
 	}
 
-bool Math::fuzzyEq(const G3D::Matrix3& m0, const G3D::Matrix3& m1, float epsilon)  // 005de230
+	bool Math::fuzzyEq(const G3D::Matrix3& m0, const G3D::Matrix3& m1, float epsilon) // 005de230
 	{
 		for (int i = 0; i < 3; i++)
 		{
@@ -312,7 +300,8 @@ bool Math::fuzzyEq(const G3D::Matrix3& m0, const G3D::Matrix3& m1, float epsilon
 		return true;
 	}
 
-bool Math::fuzzyEq(const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1, float epsT, float epsR)  // 005de2a0
+	bool Math::fuzzyEq(
+	    const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1, float epsT, float epsR) // 005de2a0
 	{
 		bool tRes = Math::fuzzyEq(c0.translation, c1.translation, epsT);
 		if (!tRes)
@@ -322,7 +311,7 @@ bool Math::fuzzyEq(const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c
 		return rRes ? true : false;
 	}
 
-bool Math::fuzzyEq(float f0, float f1, float epsilon)                              // inlined into 005de1d0 / 005de230
+	bool Math::fuzzyEq(float f0, float f1, float epsilon) // inlined into 005de1d0 / 005de230
 	{
 		float num1 = fabs(f0) + 1;
 		float num2 = fabs(f0 - f1);
@@ -330,7 +319,7 @@ bool Math::fuzzyEq(float f0, float f1, float epsilon)                           
 		return (f0 == f1 || num2 <= num1 * epsilon);
 	}
 
-G3D::Matrix3 Math::alignAxesClosest(const G3D::Matrix3& align, const G3D::Matrix3& target)  // 005de2f0
+	G3D::Matrix3 Math::alignAxesClosest(const G3D::Matrix3& align, const G3D::Matrix3& target) // 005de2f0
 	{
 		float dots[3][3];
 		int maxI = -1, maxJ = -1;
@@ -393,7 +382,7 @@ G3D::Matrix3 Math::alignAxesClosest(const G3D::Matrix3& align, const G3D::Matrix
 		return result;
 	}
 
-NormalId Math::getClosestObjectNormalId(const G3D::Vector3& worldV, const G3D::Matrix3& objectR)  // 005de560
+	NormalId Math::getClosestObjectNormalId(const G3D::Vector3& worldV, const G3D::Matrix3& objectR) // 005de560
 	{
 		G3D::Vector3 worldObjMul = worldV * objectR;
 		float absX = fabs(worldObjMul.x);
@@ -417,22 +406,22 @@ NormalId Math::getClosestObjectNormalId(const G3D::Vector3& worldV, const G3D::M
 		return worldObjMul.z > 0 ? NORM_Z : NORM_Z_NEG;
 	}
 
-G3D::Vector3 Math::vector3Abs(const G3D::Vector3& v)                               // 005de630
+	G3D::Vector3 Math::vector3Abs(const G3D::Vector3& v) // 005de630
 	{
 		return G3D::Vector3(fabs(v.x), fabs(v.y), fabs(v.z));
 	}
 
-float Math::getHeading(const G3D::Vector3& look)                                   // 005de650
+	float Math::getHeading(const G3D::Vector3& look) // 005de650
 	{
 		return atan2(-look.x, -look.z);
 	}
 
-float Math::getElevation(const G3D::Vector3& look)
+	float Math::getElevation(const G3D::Vector3& look)
 	{
 		return asin(look.y);
 	}
 
-void Math::getHeadingElevation(const G3D::CoordinateFrame& c, float& heading, float& elevation)  // 005de660
+	void Math::getHeadingElevation(const G3D::CoordinateFrame& c, float& heading, float& elevation) // 005de660
 	{
 		G3D::Vector3 lookVector = c.getLookVector();
 
@@ -440,7 +429,7 @@ void Math::getHeadingElevation(const G3D::CoordinateFrame& c, float& heading, fl
 		elevation = Math::getElevation(lookVector);
 	}
 
-void Math::setHeadingElevation(G3D::CoordinateFrame& c, float heading, float elevation)  // 005de6c0
+	void Math::setHeadingElevation(G3D::CoordinateFrame& c, float heading, float elevation) // 005de6c0
 	{
 		float Y = sin(elevation);
 		float unk = sqrtf(1 - Y * Y);
@@ -449,7 +438,7 @@ void Math::setHeadingElevation(G3D::CoordinateFrame& c, float heading, float ele
 		c.lookAt(c.translation + G3D::Vector3(X, Y, Z).direction());
 	}
 
-void Math::rotateMatrixAboutY90(G3D::Matrix3& matrix, int times)                   // 005de740
+	void Math::rotateMatrixAboutY90(G3D::Matrix3& matrix, int times) // 005de740
 	{
 		static G3D::Matrix3 y90(0, 0, 1, 0, 1, 0, -1, 0, 0);
 
@@ -459,19 +448,19 @@ void Math::rotateMatrixAboutY90(G3D::Matrix3& matrix, int times)                
 		}
 	}
 
-const G3D::Matrix3& Math::matrixRotateY()                                          // 005de800
+	const G3D::Matrix3& Math::matrixRotateY() // 005de800
 	{
 		static G3D::Matrix3 rotateY(0, 0, 1, 0, 1, 0, -1, 0, 0);
 		return rotateY;
 	}
 
-const G3D::Matrix3& Math::matrixTiltZ()                                            // 005de890
+	const G3D::Matrix3& Math::matrixTiltZ() // 005de890
 	{
 		static G3D::Matrix3 tiltZ(0, 1, 0, -1, 0, 0, 0, 0, 1);
 		return tiltZ;
 	}
 
-const G3D::Matrix3& Math::matrixTiltNegativeZ()                                    // 005de910
+	const G3D::Matrix3& Math::matrixTiltNegativeZ() // 005de910
 	{
 		static G3D::Matrix3 tiltNegativeZ(0, -1, 0, 1, 0, 0, 0, 0, 1);
 		return tiltNegativeZ;
@@ -479,7 +468,7 @@ const G3D::Matrix3& Math::matrixTiltNegativeZ()                                 
 
 	// jump table 005dea48: quadrants 0 / 2 build the X tilts, 1 / 3 copy matrixTiltZ 005de890 / matrixTiltNegativeZ
 	// 005de910, default G3D::Matrix3::identity()
-	const G3D::Matrix3 Math::matrixTiltQuadrant(int quadrant)                          // 005de990
+	const G3D::Matrix3 Math::matrixTiltQuadrant(int quadrant) // 005de990
 	{
 		switch (quadrant)
 		{
@@ -497,13 +486,13 @@ const G3D::Matrix3& Math::matrixTiltNegativeZ()                                 
 	}
 
 	// floor((heading + 9pi/4) * 4 / 2pi) % 4: constants 7.0685835f (0x40e231d6, 2 * pi() + pi() / 4) 0083db50, 4.0f 00826e6c, 1/2pi (double) 0083db48
-	int Math::toYAxisQuadrant(const G3D::CoordinateFrame& c)                           // 005dea60
+	int Math::toYAxisQuadrant(const G3D::CoordinateFrame& c) // 005dea60
 	{
 		float heading = getHeading(c.lookVector());
 		return (int)floor((heading + 2 * Math::pi() + Math::pi() / 4) * 4 / G3D::twoPi()) % 4;
 	}
 
-G3D::CoordinateFrame Math::getFocusSpace(const G3D::CoordinateFrame& focus)         // 005dec60
+	G3D::CoordinateFrame Math::getFocusSpace(const G3D::CoordinateFrame& focus) // 005dec60
 	{
 		G3D::Vector3 look = focus.lookVector();
 		float heading = Math::getHeading(look);
@@ -514,7 +503,7 @@ G3D::CoordinateFrame Math::getFocusSpace(const G3D::CoordinateFrame& focus)     
 		return cf;
 	}
 
-G3D::uint8 rotationToByteBase(float angle)                                       // 005dece0
+	G3D::uint8 rotationToByteBase(float angle) // 005dece0
 	{
 		RBXASSERT(angle <= Math::pi());
 		RBXASSERT(angle >= -Math::pi());
@@ -535,33 +524,33 @@ G3D::uint8 rotationToByteBase(float angle)                                      
 		return byte;
 	}
 
-	G3D::uint8 Math::rotationToByte(float angle)                                       // 005ded60
+	G3D::uint8 Math::rotationToByte(float angle) // 005ded60
 	{
 		return rotationToByteBase(Math::radWrap(angle));
 	}
 
-G3D::Vector3 Math::toGrid(const G3D::Vector3& v, const G3D::Vector3& grid)          // 005dee10
+	G3D::Vector3 Math::toGrid(const G3D::Vector3& v, const G3D::Vector3& grid) // 005dee10
 	{
 		G3D::Vector3 units = v / grid;
 		return grid * Math::iRoundVector3(units);
 	}
 
-G3D::Vector3 Math::toGrid(const G3D::Vector3& v, float grid)                        // 005dee90
+	G3D::Vector3 Math::toGrid(const G3D::Vector3& v, float grid) // 005dee90
 	{
 		return Math::toGrid(v, G3D::Vector3(grid, grid, grid));
 	}
 
-G3D::CoordinateFrame Math::snapToGrid(const G3D::CoordinateFrame& snap, float grid)  // 005deed0
+	G3D::CoordinateFrame Math::snapToGrid(const G3D::CoordinateFrame& snap, float grid) // 005deed0
 	{
 		return G3D::CoordinateFrame(Math::snapToAxes(snap.rotation), Math::toGrid(snap.translation, grid));
 	}
 
-G3D::CoordinateFrame Math::snapToGrid(const G3D::CoordinateFrame& snap, const G3D::Vector3& grid)  // 005def40
+	G3D::CoordinateFrame Math::snapToGrid(const G3D::CoordinateFrame& snap, const G3D::Vector3& grid) // 005def40
 	{
 		return G3D::CoordinateFrame(Math::snapToAxes(snap.rotation), Math::toGrid(snap.translation, grid));
 	}
 
-bool Math::fuzzyAxisAligned(const G3D::Matrix3& m0, const G3D::Matrix3& m1, float radTolerance)  // 005defa0
+	bool Math::fuzzyAxisAligned(const G3D::Matrix3& m0, const G3D::Matrix3& m1, float radTolerance) // 005defa0
 	{
 		G3D::Vector3 vectors[3] = {G3D::Vector3(), G3D::Vector3(), G3D::Vector3()};
 
@@ -589,12 +578,12 @@ bool Math::fuzzyAxisAligned(const G3D::Matrix3& m0, const G3D::Matrix3& m1, floa
 		return true;
 	}
 
-bool Math::isOrthonormal(const G3D::Matrix3& m)
+	bool Math::isOrthonormal(const G3D::Matrix3& m)
 	{
 		return m.isOrthonormal();
 	}
 
-bool Math::orthonormalizeIfNecessary(G3D::Matrix3& m)                              // 005df0a0
+	bool Math::orthonormalizeIfNecessary(G3D::Matrix3& m) // 005df0a0
 	{
 		if (!Math::isOrthonormal(m))
 		{
@@ -605,7 +594,7 @@ bool Math::orthonormalizeIfNecessary(G3D::Matrix3& m)                           
 		return false;
 	}
 
-G3D::Vector3 Math::sortVector3(const G3D::Vector3& v)                              // 005df1b0
+	G3D::Vector3 Math::sortVector3(const G3D::Vector3& v) // 005df1b0
 	{
 		G3D::Vector3 result = v;
 
@@ -627,13 +616,13 @@ G3D::Vector3 Math::sortVector3(const G3D::Vector3& v)                           
 		return result;
 	}
 
-float Math::maxAxisLength(const G3D::Vector3& v)                                   // 005df220
+	float Math::maxAxisLength(const G3D::Vector3& v) // 005df220
 	{
 		G3D::Vector3 vAbs = G3D::Vector3(fabs(v.x), fabs(v.y), fabs(v.z));
 		return std::max(vAbs.x, std::max(vAbs.y, vAbs.z));
 	}
 
-bool Math::intersectRayPlane(const G3D::Ray& ray, const G3D::Plane& plane, G3D::Vector3& hit)  // 005df380
+	bool Math::intersectRayPlane(const G3D::Ray& ray, const G3D::Plane& plane, G3D::Vector3& hit) // 005df380
 	{
 		float dotProd = ray.direction.dot(plane.normal());
 		if (plane.halfSpaceContains(ray.origin))
@@ -654,51 +643,46 @@ bool Math::intersectRayPlane(const G3D::Ray& ray, const G3D::Plane& plane, G3D::
 		return true;
 	}
 
-}
-
-namespace RBX
-{
-G3D::Vector3 Math::closestPointOnRay(const G3D::Ray& pointOnRay, const G3D::Ray& otherRay) {
-    G3D::Vector3 pa = pointOnRay.origin;
-    G3D::Vector3 pPlane = otherRay.origin;
-    G3D::Vector3 ua = pointOnRay.direction;
-    G3D::Vector3 ub = otherRay.direction;
-    G3D::Vector3 p = pPlane - pa;
-    float uaub = ua.dot(ub);
-    float q1 = ua.dot(p);
-    float q2 = -ub.dot(p);
-    float d = 1 - uaub * uaub;
-    if (d > 1e-5) {
-        float alpha = (q1 + uaub * q2) / d;
-        return pa + alpha * ua;
-    }
-    return pa;
-}
-}
-
-namespace RBX
-{
-const G3D::Matrix3& Math::getAxisRotationMatrix(int face)
-{
-	static G3D::Matrix3 y = G3D::Matrix3::fromEulerAnglesXYZ(0, 0, G3D::halfPi());
-	static G3D::Matrix3 z = G3D::Matrix3::fromEulerAnglesXYZ(0, G3D::halfPi(), 0);
-	static G3D::Matrix3 y_neg = G3D::Matrix3(y);
-	static G3D::Matrix3 z_neg = G3D::Matrix3(z);
-
-	switch (face)
+	G3D::Vector3 Math::closestPointOnRay(const G3D::Ray& pointOnRay, const G3D::Ray& otherRay)
 	{
-	case 0:
-		return G3D::Matrix3::identity();
-	case 1:
-		return y;
-	case 2:
-		return z;
-	case 4:
-		return y_neg;
-	case 5:
-		return z_neg;
-	default:
-		return G3D::Matrix3::identity();
+		G3D::Vector3 pa = pointOnRay.origin;
+		G3D::Vector3 pPlane = otherRay.origin;
+		G3D::Vector3 ua = pointOnRay.direction;
+		G3D::Vector3 ub = otherRay.direction;
+		G3D::Vector3 p = pPlane - pa;
+		float uaub = ua.dot(ub);
+		float q1 = ua.dot(p);
+		float q2 = -ub.dot(p);
+		float d = 1 - uaub * uaub;
+		if (d > 1e-5)
+		{
+			float alpha = (q1 + uaub * q2) / d;
+			return pa + alpha * ua;
+		}
+		return pa;
 	}
-}
+
+	const G3D::Matrix3& Math::getAxisRotationMatrix(int face)
+	{
+		static G3D::Matrix3 y = G3D::Matrix3::fromEulerAnglesXYZ(0, 0, G3D::halfPi());
+		static G3D::Matrix3 z = G3D::Matrix3::fromEulerAnglesXYZ(0, G3D::halfPi(), 0);
+		static G3D::Matrix3 y_neg = G3D::Matrix3(y);
+		static G3D::Matrix3 z_neg = G3D::Matrix3(z);
+
+		switch (face)
+		{
+		case 0:
+			return G3D::Matrix3::identity();
+		case 1:
+			return y;
+		case 2:
+			return z;
+		case 4:
+			return y_neg;
+		case 5:
+			return z_neg;
+		default:
+			return G3D::Matrix3::identity();
+		}
+	}
 }

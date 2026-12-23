@@ -12,8 +12,11 @@ namespace RBX
 {
 	// INFERRED: marshal 00465110 copies the 8-byte PropertyChanged argument inline, loading both dwords before
 	inline Reflection::Property::Property(const Property& other) : ConstProperty(other) {}
+
 	inline PropertyChanged::PropertyChanged(const PropertyChanged& other)
-		: property(Reflection::Property(other.property.getDescriptor(), other.property.getInstance())) {}
+	    : property(Reflection::Property(other.property.getDescriptor(), other.property.getInstance()))
+	{
+	}
 }
 
 #define WM_SCRIPT_RELOAD (WM_USER + 0x65)
@@ -45,13 +48,7 @@ END_MESSAGE_MAP()
 int CScriptEditor::instanceCount;
 HMODULE CScriptEditor::sciLexer;
 
-CScriptEditor::CScriptEditor()
-	: frame(NULL),
-	loading(false),
-	running(false),
-	embedded(false)
-{
-}
+CScriptEditor::CScriptEditor() : frame(NULL), loading(false), running(false), embedded(false) {}
 
 CScriptEditor::~CScriptEditor()
 {
@@ -72,7 +69,8 @@ void CScriptEditor::PostNcDestroy()
 
 int CScriptEditor::OnCreate(LPCREATESTRUCT lpCreateStruct)
 {
-	if (instanceCount == 0) {
+	if (instanceCount == 0)
+	{
 		sciLexer = LoadLibrary("SciLexer.dll");
 		if (sciLexer == NULL)
 			return -1;
@@ -111,7 +109,8 @@ void CScriptEditor::OnUpdate(CView*, LPARAM lHint, CObject*)
 
 void CScriptEditor::onEvent(const RBX::Instance*, RBX::AncestorChanged event)
 {
-	if (event.newParent == NULL) {
+	if (event.newParent == NULL)
+	{
 		setScript(boost::shared_ptr<RBX::Script>());
 		::PostMessage(frame->m_hWnd, WM_CLOSE, 0, 0);
 	}
@@ -125,7 +124,8 @@ void CScriptEditor::onMarshaledEvent(const RBX::RunService*, RBX::RunState state
 
 void CScriptEditor::setScript(boost::shared_ptr<RBX::Script> value)
 {
-	if (script) {
+	if (script)
+	{
 		boost::recursive_mutex::scoped_lock lock(*mutex);
 		RBX::Notifier<RBX::Instance, RBX::AncestorChanged>::disconnect(script, this);
 		RBX::Notifier<RBX::Instance, RBX::PropertyChanged>::disconnect(script, this);
@@ -134,7 +134,8 @@ void CScriptEditor::setScript(boost::shared_ptr<RBX::Script> value)
 		runService.reset();
 		mutex.reset();
 	}
-	if (value) {
+	if (value)
+	{
 		mutex = RBX::DataModel::getMutex(value.get());
 		script = value;
 		boost::recursive_mutex::scoped_lock lock(*mutex);
@@ -297,7 +298,8 @@ void CScriptEditor::OnUpdateFold(CCmdUI* pCmdUI)
 
 void CScriptEditor::updateTitle()
 {
-	if (GetParentFrame()) {
+	if (GetParentFrame())
+	{
 		if (!script)
 			GetParentFrame()->SetWindowText("");
 		else
@@ -340,7 +342,8 @@ void CScriptEditor::OnInitialUpdate()
 
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
 	ctrl.SetLexer(SCLEX_LUA);
-	ctrl.SetKeyWords(0, "and break do else elseif end false for function if in local nil not or repeat return then true until while");
+	ctrl.SetKeyWords(0,
+	    "and break do else elseif end false for function if in local nil not or repeat return then true until while");
 
 	SetAStyle(STYLE_DEFAULT, RGB(0, 0, 0), RGB(0xff, 0xff, 0xff), 9, "Verdana");
 	ctrl.StyleClearAll();
@@ -387,7 +390,8 @@ void CScriptEditor::OnCharAdded(SCNotification*)
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
 	long start = ctrl.GetSelectionStart();
 	long end = ctrl.GetSelectionEnd();
-	if (start == end && start > 12) {
+	if (start == end && start > 12)
+	{
 		TextRange range;
 		range.chrg.cpMin = start - 13;
 		range.chrg.cpMax = end - 1;
@@ -403,7 +407,8 @@ void CScriptEditor::OnDwellStart(SCNotification* pSCNotification)
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
 	CWnd* focus = GetFocus();
-	if (focus && focus->GetSafeHwnd() == ctrl.GetSafeHwnd()) {
+	if (focus && focus->GetSafeHwnd() == ctrl.GetSafeHwnd())
+	{
 		TextRange range;
 		range.chrg.cpMin = std::max(0, pSCNotification->position - 7);
 		range.chrg.cpMax = std::min(pSCNotification->position + 7, ctrl.GetLength());
@@ -418,8 +423,10 @@ void CScriptEditor::OnDwellStart(SCNotification* pSCNotification)
 
 void CScriptEditor::saveScript()
 {
-	if (GetCtrl().GetModify() && !loading) {
-		if (script) {
+	if (GetCtrl().GetModify() && !loading)
+	{
+		if (script)
+		{
 			boost::recursive_mutex::scoped_lock lock(*mutex);
 			int length = GetCtrl().GetTextLength();
 			CString text;
@@ -437,50 +444,58 @@ void CScriptEditor::reload()
 	if (!m_hWnd)
 		return;
 	loading = true;
-	if (script) {
-		try {
+	if (script)
+	{
+		try
+		{
 			boost::recursive_mutex::scoped_lock lock(*mutex);
 			embedded = script->getScriptId().toString().size() == 0;
-			if (embedded) {
+			if (embedded)
+			{
 				GetCtrl().SetText(script->getEmbeddedCode().c_str());
-			} else {
-				std::auto_ptr<std::istream> input = RBX::ServiceProvider::create<RBX::ContentProvider>(script.get())->getContent(script->getScriptId());
+			}
+			else
+			{
+				std::auto_ptr<std::istream> input =
+				    RBX::ServiceProvider::create<RBX::ContentProvider>(script.get())->getContent(script->getScriptId());
 				std::ostringstream output;
 				boost::iostreams::copy(*input, output, 4096);
 				GetCtrl().SetText(output.str().c_str());
 			}
 			GetCtrl().SetReadOnly(running || !embedded);
-		} catch (std::exception& e) {
+		}
+		catch (std::exception& e)
+		{
 			CString message;
 			message.Format("An error occurred while getting the script\n\n%s", e.what());
 			GetCtrl().SetText(message);
 			GetCtrl().SetReadOnly(FALSE);
 		}
-	} else {
+	}
+	else
+	{
 		GetCtrl().SetText("");
 	}
 	GetCtrl().SetSavePoint();
 	loading = false;
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::MarshaledListener<RBX::Instance,
-    RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::EventData *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::MarshaledListener<RBX::RunService,
-    enum RBX::RunState,RBX::RunService,enum RBX::RunState>::EventData *> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance,RBX::AncestorChanged> *,
-    std::allocator<RBX::Listener<RBX::Instance,RBX::AncestorChanged> *> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::RunService,enum RBX::RunState> *,
-    std::allocator<RBX::Listener<RBX::RunService,enum RBX::RunState> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Instance,RBX::AncestorChanged> *,
-    std::allocator<RBX::Listener<RBX::Instance,RBX::AncestorChanged> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::RunService,enum RBX::RunState> *,
-    std::allocator<RBX::Listener<RBX::RunService,enum RBX::RunState> *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<
+    RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged, RBX::Instance, RBX::PropertyChanged>::EventData*> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<
+    RBX::MarshaledListener<RBX::RunService, enum RBX::RunState, RBX::RunService, enum RBX::RunState>::EventData*> >;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance, RBX::AncestorChanged>*,
+    std::allocator<RBX::Listener<RBX::Instance, RBX::AncestorChanged>*> >;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::RunService, enum RBX::RunState>*,
+    std::allocator<RBX::Listener<RBX::RunService, enum RBX::RunState>*> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::Instance, RBX::AncestorChanged>*,
+    std::allocator<RBX::Listener<RBX::Instance, RBX::AncestorChanged>*> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::RunService, enum RBX::RunState>*,
+    std::allocator<RBX::Listener<RBX::RunService, enum RBX::RunState>*> >;
 
-template class CArray<int,int>;
-template class RBX::Listener<RBX::Instance,RBX::AncestorChanged>;
-template class RBX::Listener<RBX::RunService,enum RBX::RunState>;
+template class CArray<int, int>;
+template class RBX::Listener<RBX::Instance, RBX::AncestorChanged>;
+template class RBX::Listener<RBX::RunService, enum RBX::RunState>;
 
 namespace RBX
 {

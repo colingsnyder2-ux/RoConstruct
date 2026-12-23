@@ -7,8 +7,8 @@ namespace RBX
 	class Primitive
 	{
 	public:
-		__declspec(noinline) const G3D::CoordinateFrame& getCoordinateFrame() const;   // 005e82c0
-		G3D::CoordinateFrame getFaceCoordInObject(NormalId objectFace);                 // 005e7680
+		__declspec(noinline) const G3D::CoordinateFrame& getCoordinateFrame() const; // 005e82c0
+		G3D::CoordinateFrame getFaceCoordInObject(NormalId objectFace);              // 005e7680
 	};
 
 	bool RigidJoint::isAligned()
@@ -26,17 +26,14 @@ namespace RBX
 		return jointWorld * cMove.inverse();
 	}
 
-	void RigidJoint::faceIdToCoords(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1,
-	                                G3D::CoordinateFrame& c0, G3D::CoordinateFrame& c1)
+	void RigidJoint::faceIdToCoords(
+	    Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1, G3D::CoordinateFrame& c0, G3D::CoordinateFrame& c1)
 	{
 		c0 = p0->getFaceCoordInObject(nId0);
 		G3D::CoordinateFrame jointInWorld = p0->getCoordinateFrame() * c0;
 		c1 = p1->getCoordinateFrame().toObjectSpace(jointInWorld);
 	}
-}
 
-namespace RBX
-{
 	G3D::CoordinateFrame RigidJoint::getChildInParent(Primitive* parent, Primitive* child)
 	{
 		const G3D::CoordinateFrame& c0 = getJointCoord(parent == getPrimitive(0) ? 0 : 1);

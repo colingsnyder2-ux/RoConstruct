@@ -40,7 +40,8 @@ namespace RBX
 		}
 	}
 
-	void Instance::signalDescendentRemoving(const boost::shared_ptr<Instance>& instance, Instance* beginParent, Instance* newParent)
+	void Instance::signalDescendentRemoving(
+	    const boost::shared_ptr<Instance>& instance, Instance* beginParent, Instance* newParent)
 	{
 		for (Instance* p = beginParent; p != NULL; p = p->parent)
 		{

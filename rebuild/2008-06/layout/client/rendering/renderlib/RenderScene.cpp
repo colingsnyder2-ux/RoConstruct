@@ -28,7 +28,7 @@ namespace RBX
 }
 
 void countSounds(const std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >& sounds,
-	size_t& numSounds, size_t& numUnusedSounds);
+    size_t& numSounds, size_t& numUnusedSounds);
 
 void SoundServiceStatsItem::update()
 {
@@ -63,7 +63,8 @@ namespace RBX
 {
 	namespace Soundscape
 	{
-		inline void SoundService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
+		inline void SoundService::onServiceProvider(
+		    const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
 			Notifier<RunService, Heartbeat>::disconnect(ServiceProvider::find<RunService>(oldProvider), this);
 
@@ -116,7 +117,8 @@ namespace RBX
 }
 
 // INFERRED: object at item+0x34 with a virtual call at vtable slot 11 (+0x2c)
-struct RenderableObj {
+struct RenderableObj
+{
 	virtual void v0();
 	virtual void v1();
 	virtual void v2();
@@ -132,17 +134,19 @@ struct RenderableObj {
 };
 
 // INFERRED: element layout; the CoordinateFrame sits at offset 0
-struct RenderItem {
+struct RenderItem
+{
 	char frame[0x34];
-	RenderableObj* object;   // +0x34
-	float polygonOffset;     // +0x38
-	void* extra;             // +0x3c
+	RenderableObj* object; // +0x34
+	float polygonOffset;   // +0x38
+	void* extra;           // +0x3c
 };
 
 extern "C" int fn_00548fe0(void* a, G3D::RenderDevice* rd);
 
 // INFERRED: owner class with a pointer array at +0x274 and a count at +0x278
-struct RenderListOwner {
+struct RenderListOwner
+{
 	char pad[0x274];
 	RenderItem** items;
 	int count;
@@ -150,7 +154,8 @@ struct RenderListOwner {
 
 extern "C" void __fastcall fn_00502370(RenderListOwner* self, int unusedEdx, G3D::RenderDevice* rd)
 {
-	for (int i = self->count - 1; i >= 0; --i) {
+	for (int i = self->count - 1; i >= 0; --i)
+	{
 		RenderItem* item = self->items[i];
 		rd->setObjectToWorldMatrix(*reinterpret_cast<const G3D::CoordinateFrame*>(item));
 		rd->setPolygonOffset((double)item->polygonOffset);
@@ -184,28 +189,40 @@ namespace RBX
 // INFERRED: no class header was available, so the layouts below are
 // reconstructed from the disassembly's offsets only.
 
-struct IFloatSource {
+struct IFloatSource
+{
 	// INFERRED: slots 0..8 are unknown virtuals; slots 9 (+0x24) and 10 (+0x28) return float.
 	virtual void v0() {}
+
 	virtual void v1() {}
+
 	virtual void v2() {}
+
 	virtual void v3() {}
+
 	virtual void v4() {}
+
 	virtual void v5() {}
+
 	virtual void v6() {}
+
 	virtual void v7() {}
+
 	virtual void v8() {}
+
 	virtual float f24();
 	virtual float f28();
 };
 
-struct Entry {
+struct Entry
+{
 	char pad0[0x34];
 	IFloatSource* src;
 	char pad1[0x44 - 0x38];
 };
 
-struct Owner {
+struct Owner
+{
 	char pad0[0x268];
 	Entry* entries;
 	int entryCount;
@@ -221,14 +238,20 @@ extern "C" void __fastcall fn_00503090(void* arr, int unusedEdx, const void* con
 extern "C" void __fastcall fn_00503540(Owner* self, int unusedEdx)
 {
 	// INFERRED: comparison constant at 0x8135c4 is 0.0f
-	for (int i = 0; i < self->entryCount; ++i) {
+	for (int i = 0; i < self->entryCount; ++i)
+	{
 		const void* e = &self->entries[i];
-		if (self->entries[i].src) {
-			if (self->entries[i].src->f28() > 0.0f) {
+		if (self->entries[i].src)
+		{
+			if (self->entries[i].src->f28() > 0.0f)
+			{
 				fn_00503090(self->arrC, 0, &e);
-			} else {
+			}
+			else
+			{
 				fn_00503090(self->arrA, 0, &e);
-				if (self->entries[i].src->f24() > 0.0f) {
+				if (self->entries[i].src->f24() > 0.0f)
+				{
 					fn_00503090(self->arrB, 0, &e);
 				}
 			}
@@ -248,20 +271,25 @@ extern G3D::VAR g_973908;
 extern "C" void fn_00548ec0(G3D::RenderDevice* rd, bool useTex0, bool useTex2)
 {
 	fn_00548cb0();
-	if (g_9738a1) {
+	if (g_9738a1)
+	{
 		return;
 	}
 	rd->beginIndexedPrimitives();
-	if (g_9738d0.valid()) {
+	if (g_9738d0.valid())
+	{
 		rd->setVertexArray(g_9738d0);
 	}
-	if (g_973940.valid()) {
+	if (g_973940.valid())
+	{
 		rd->setVertexArray(g_973940);
 	}
-	if (useTex0 && g_973960.valid()) {
+	if (useTex0 && g_973960.valid())
+	{
 		rd->setTexCoordArray(0, g_973960);
 	}
-	if (useTex2 && g_973908.valid()) {
+	if (useTex2 && g_973908.valid())
+	{
 		rd->setTexCoordArray(2, g_973908);
 	}
 }

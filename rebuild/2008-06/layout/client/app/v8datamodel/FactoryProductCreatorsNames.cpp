@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "util/RunStateOwner.h"
 #include "v8datamodel/Selection.h"
@@ -34,7 +33,8 @@ namespace RBX
 	}
 
 	template<typename Class, typename DerivedClass, const char* ClassName>
-	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator FactoryProduct<Class, DerivedClass, ClassName>::creator;
+	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator
+	    FactoryProduct<Class, DerivedClass, ClassName>::creator;
 }
 
 #define CREATOR(C, D, N) template const RBX::ICreator& RBX::FactoryProduct<C, D, N>::getCreator();
@@ -53,7 +53,7 @@ CREATOR(RBX::RotateV, RBX::JointInstance, RBX::sRotateV)
 CREATOR(RBX::Sparkles, RBX::Instance, RBX::sSparkles)
 CREATOR(RBX::Vector3Value, RBX::Instance, RBX::sVector3Value)
 CREATOR(RBX::Color3Value, RBX::Instance, RBX::sColor3Value)
-template const RBX::Name& RBX::Name::declare<RBX::sHint>();   // callDoDeclare<sHint> 004a1b60 (jmp doDeclare 004a16f0)
+template const RBX::Name& RBX::Name::declare<RBX::sHint>(); // callDoDeclare<sHint> 004a1b60 (jmp doDeclare 004a16f0)
 
 namespace RBX
 {

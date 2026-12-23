@@ -3,7 +3,10 @@
 
 namespace RBX
 {
-	inline const Name& Verb::getName() const { return name; }
+	inline const Name& Verb::getName() const
+	{
+		return name;
+	}
 
 	GuiResponse KeyButton::process(const GuiEvent& event)
 	{
@@ -42,15 +45,12 @@ namespace RBX
 			guiImageDraw.render2d(adorn, isEnabled(), getMyRect(), widgetState);
 	}
 
-	KeyButton::KeyButton(const std::string& name, SDLKey keyCode)
-		: keyCode(keyCode),
-		  keyIsDown(false)
+	KeyButton::KeyButton(const std::string& name, SDLKey keyCode) : keyCode(keyCode), keyIsDown(false)
 	{
 		setName(name);
 	}
 
-	ImageWidget::ImageWidget(Adorn* adorn, const std::string& name)
-		: guiImageDraw(adorn, name)
+	ImageWidget::ImageWidget(Adorn* adorn, const std::string& name) : guiImageDraw(adorn, name)
 	{
 		setName(name);
 	}
@@ -61,8 +61,8 @@ namespace RBX
 	}
 
 	ImageButton::ImageButton(Adorn* adorn, Verb* verb, const std::string& title)
-		: VerbWidget(verb),
-		  guiImageDraw(adorn, verb->getName().toString())
+	    : VerbWidget(verb),
+	      guiImageDraw(adorn, verb->getName().toString())
 	{
 		setName(title);
 	}
@@ -73,8 +73,8 @@ namespace RBX
 	}
 
 	ImageKeyButton::ImageKeyButton(Adorn* adorn, const std::string& name, SDLKey keyCode)
-		: KeyButton(name, keyCode),
-		  imageDraw(adorn, name)
+	    : KeyButton(name, keyCode),
+	      imageDraw(adorn, name)
 	{
 	}
 

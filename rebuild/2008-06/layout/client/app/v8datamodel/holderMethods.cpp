@@ -4,9 +4,14 @@
 #include <string>
 #include <vector>
 
-namespace RBX { namespace Reflection {
+namespace RBX
+{
+	namespace Reflection
+	{
 		template<class S>
-		SignalDescImpl<0, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper) : wrapper(wrapper) {}
+		SignalDescImpl<0, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper) : wrapper(wrapper)
+		{
+		}
 
 		template<class S>
 		void SignalDescImpl<0, S>::GenericSlotAdapter::operator()()
@@ -17,27 +22,33 @@ namespace RBX { namespace Reflection {
 
 		template<class S>
 		boost::signals::connection SignalDescImpl<0, S>::connectGeneric(
-			SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
+		    SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
 		{
-			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(GenericSlotAdapter(wrapper), pos);
+			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(
+			    GenericSlotAdapter(wrapper), pos);
 		}
 
 		template<class S>
-		SignalDescImpl<1, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper) : wrapper(wrapper) {}
+		SignalDescImpl<1, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper) : wrapper(wrapper)
+		{
+		}
 
 		template<class S>
 		boost::signals::connection SignalDescImpl<1, S>::connectGeneric(
-			SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
+		    SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
 		{
-			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(GenericSlotAdapter(wrapper), pos);
+			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(
+			    GenericSlotAdapter(wrapper), pos);
 		}
 
 		template<class S>
-		SignalDescImpl<2, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper) : wrapper(wrapper) {}
+		SignalDescImpl<2, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper) : wrapper(wrapper)
+		{
+		}
 
 		template<class S>
 		void SignalDescImpl<2, S>::GenericSlotAdapter::operator()(
-			typename boost::function_traits<S>::arg1_type a, typename boost::function_traits<S>::arg2_type b)
+		    typename boost::function_traits<S>::arg1_type a, typename boost::function_traits<S>::arg2_type b)
 		{
 			std::vector<boost::any> args(2);
 			args[0] = a;
@@ -47,13 +58,15 @@ namespace RBX { namespace Reflection {
 
 		template<class S>
 		boost::signals::connection SignalDescImpl<2, S>::connectGeneric(
-			SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
+		    SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
 		{
-			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(GenericSlotAdapter(wrapper), pos);
+			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(
+			    GenericSlotAdapter(wrapper), pos);
 		}
 
 		template class SignalDescImpl<0, void()>;
 		template class SignalDescImpl<1, void(float)>;
 		template class SignalDescImpl<2, void(std::string, bool)>;
 
-}}
+	}
+}

@@ -40,8 +40,8 @@ namespace RBX
 		{
 			bool sameClump = parentCandidate->getClump() == child->getClump();
 			return searchType == IN_CLUMP
-				? sameClump
-				: sameClump || parentCandidate->getAssemblyNoCheck() == child->getAssemblyNoCheck();
+			           ? sameClump
+					   : sameClump || parentCandidate->getAssemblyNoCheck() == child->getAssemblyNoCheck();
 		}
 		return false;
 	}

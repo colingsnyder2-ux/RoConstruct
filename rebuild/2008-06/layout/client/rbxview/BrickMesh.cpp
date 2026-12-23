@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 // constructor is declared by brickcache-profile/ViewNew/BrickMesh.h (INFERRED there from the create calls 004e5574 /
 #include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
@@ -10,7 +7,7 @@
 
 namespace RBX
 {
-	extern bool shadowsEnabled;   // 0096de64 (INFERRED name, pbb-surface-profile/RenderLib/ViewBase2008.h)
+	extern bool shadowsEnabled; // 0096de64 (INFERRED name, pbb-surface-profile/RenderLib/ViewBase2008.h)
 	// INFERRED: 00942ec4 is the render-mode int; createMaterial 00551730 builds RenderNew materials when it is 0.
 	extern int renderMode;
 
@@ -20,7 +17,7 @@ namespace RBX
 		extern float currentBevel;
 
 		BrickMesh::BrickMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color, int a, int b,
-			int c, float scale)
+		    int c, float scale)
 		{
 			meshKind = 1;
 
@@ -32,8 +29,9 @@ namespace RBX
 			if (shadowsEnabled && renderMode == 0)
 			{
 				G3D::Vector3 halfSize = size * 0.5f;
-				buildShadowBox(G3D::Vector3(halfSize.x - currentBevel, halfSize.y - currentBevel, halfSize.z - currentBevel),
-					shadowVertices, shadowIndices);
+				buildShadowBox(
+				    G3D::Vector3(halfSize.x - currentBevel, halfSize.y - currentBevel, halfSize.z - currentBevel),
+				    shadowVertices, shadowIndices);
 			}
 		}
 	}
@@ -43,17 +41,26 @@ namespace RBX
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
 
-inline bool Lookup::operator<(const Lookup& o) const {
-	if (size.x != o.size.x) return size.x < o.size.x;
-	if (size.y != o.size.y) return size.y < o.size.y;
-	if (size.z != o.size.z) return size.z < o.size.z;
-	if (surfaceTypes.data != o.surfaceTypes.data) return surfaceTypes.data < o.surfaceTypes.data;
+inline bool Lookup::operator<(const Lookup& o) const
+{
+	if (size.x != o.size.x)
+		return size.x < o.size.x;
+	if (size.y != o.size.y)
+		return size.y < o.size.y;
+	if (size.z != o.size.z)
+		return size.z < o.size.z;
+	if (surfaceTypes.data != o.surfaceTypes.data)
+		return surfaceTypes.data < o.surfaceTypes.data;
 	return color.number < o.color.number;
 }
 
-namespace RBX { namespace ViewNew {
+namespace RBX
+{
+	namespace ViewNew
+	{
 		// INFERRED: original global accesses at 009413c0 / 0097275c / 00972758.
 		extern bool useBevels;
 		extern bool buildingBevel;
 		extern float currentBevel;
-}}
+	}
+}

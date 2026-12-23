@@ -24,9 +24,12 @@ namespace RBX
 	}
 
 	template<typename Class, typename DerivedClass, const char* ClassName>
-	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator FactoryProduct<Class, DerivedClass, ClassName>::creator;
+	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator
+	    FactoryProduct<Class, DerivedClass, ClassName>::creator;
 }
 
 // One explicit instantiation per class (getCreator() is public; creator is private): it instantiates that class's creator object, initializer and atexit destructor.
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Soundscape::SoundChannel, RBX::Instance, RBX::Soundscape::sSoundChannel>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::Soundscape::SoundService, RBX::Instance, RBX::Soundscape::sSoundService>::getCreator();
+template const RBX::ICreator& RBX::FactoryProduct<RBX::Soundscape::SoundChannel, RBX::Instance,
+    RBX::Soundscape::sSoundChannel>::getCreator();
+template const RBX::ICreator& RBX::FactoryProduct<RBX::Soundscape::SoundService, RBX::Instance,
+    RBX::Soundscape::sSoundService>::getCreator();

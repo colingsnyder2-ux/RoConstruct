@@ -16,14 +16,13 @@ namespace PlayerNativeMaterial
 			Cache();
 		};
 
-		Cache::Cache()
-		{
-		}
+		Cache::Cache() {}
 
 		Cache* cache;
 
 	}
 }
+
 void __cdecl initialize(void)
 {
 	PlayerNativeMaterial::cache = new PlayerNativeMaterial::Cache;

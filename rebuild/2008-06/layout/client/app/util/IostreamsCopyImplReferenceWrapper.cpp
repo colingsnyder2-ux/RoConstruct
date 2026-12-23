@@ -5,6 +5,4 @@
 #include <boost/ref.hpp>
 
 template std::streamsize boost::iostreams::detail::copy_impl(
-    boost::reference_wrapper<std::istream>,
-    boost::reference_wrapper<std::ostream>,
-    std::streamsize);
+    boost::reference_wrapper<std::istream>, boost::reference_wrapper<std::ostream>, std::streamsize);

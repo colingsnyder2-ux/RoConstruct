@@ -10,17 +10,18 @@
 
 namespace RBX
 {
-RBX::Surface* MouseCommand::getSurface(const RBX::UIEvent& uiEvent, RBX::PartInstance*& part, int& surfaceId)
-{
-	part = getPart(uiEvent, 0);
-	if (part) {
-		G3D::Ray ray = getUnitMouseRay(uiEvent);
-		RBX::Surface* surface = part->getSurface(ray, surfaceId);
-		if (surface)
-			return surface;
+	RBX::Surface* MouseCommand::getSurface(const RBX::UIEvent& uiEvent, RBX::PartInstance*& part, int& surfaceId)
+	{
+		part = getPart(uiEvent, 0);
+		if (part)
+		{
+			G3D::Ray ray = getUnitMouseRay(uiEvent);
+			RBX::Surface* surface = part->getSurface(ray, surfaceId);
+			if (surface)
+				return surface;
+		}
+		return 0;
 	}
-	return 0;
-}
 }
 
 #undef _RELEASEASSERT
@@ -28,32 +29,30 @@ RBX::Surface* MouseCommand::getSurface(const RBX::UIEvent& uiEvent, RBX::PartIns
 
 namespace RBX
 {
-	MouseCommand::MouseCommand(Workspace* workspace)
-		: workspace(workspace),
-		  capturedMouse(false)
-	{
-	}
+	MouseCommand::MouseCommand(Workspace* workspace) : workspace(workspace), capturedMouse(false) {}
 
-	MouseCommand::~MouseCommand()
-	{
-	}
+	MouseCommand::~MouseCommand() {}
 
 	TextureId MouseCommand::getCursorId() const
 	{
 		return TextureId::fromAssets("Textures\\" + getCursorName() + ".png");
 	}
 
-	PartInstance* MouseCommand::getMousePart(const G3D::Ray& unitRay, const ContactManager& contactManager, const std::vector<const Primitive*>& ignore, const HitTestFilter* filter, G3D::Vector3& hitPoint, float maxSearchGrid)
+	PartInstance* MouseCommand::getMousePart(const G3D::Ray& unitRay, const ContactManager& contactManager,
+	    const std::vector<const Primitive*>& ignore, const HitTestFilter* filter, G3D::Vector3& hitPoint,
+	    float maxSearchGrid)
 	{
 		RBXASSERT(G3D::fuzzyEq(unitRay.direction.squaredMagnitude(), 1.0f));
 
-		G3D::Ray searchRay = G3D::Ray::fromOriginAndDirection(unitRay.origin, unitRay.direction * 2048.0f); // MouseCommand::getSearchRay inline
+		G3D::Ray searchRay = G3D::Ray::fromOriginAndDirection(
+		    unitRay.origin, unitRay.direction * 2048.0f); // MouseCommand::getSearchRay inline
 		Primitive* primitive = contactManager.getHit(searchRay, &ignore, filter, hitPoint);
 
 		return primitive ? PartInstance::fromPrimitive(primitive) : NULL;
 	}
 
-	PartInstance* MouseCommand::getMousePart(const G3D::Ray& unitRay, const ContactManager& contactManager, const Primitive* ignore, const HitTestFilter* filter, G3D::Vector3& hitPoint, float maxSearchGrid)
+	PartInstance* MouseCommand::getMousePart(const G3D::Ray& unitRay, const ContactManager& contactManager,
+	    const Primitive* ignore, const HitTestFilter* filter, G3D::Vector3& hitPoint, float maxSearchGrid)
 	{
 		std::vector<const Primitive*> ignorePrims;
 		ignorePrims.push_back(ignore);
@@ -79,11 +78,8 @@ namespace RBX
 
 	G3D::Ray MouseCommand::getUnitMouseRay(const UIEvent& uiEvent, ICameraOwner* _workspace)
 	{
-		return _workspace->getGCamera().worldRay(
-			uiEvent.mousePosition.x,
-			uiEvent.mousePosition.y,
-			G3D::Rect2D::xyxy(0.0f, 0.0f, uiEvent.windowSize.x, uiEvent.windowSize.y)
-		);
+		return _workspace->getGCamera().worldRay(uiEvent.mousePosition.x, uiEvent.mousePosition.y,
+		    G3D::Rect2D::xyxy(0.0f, 0.0f, uiEvent.windowSize.x, uiEvent.windowSize.y));
 	}
 
 	G3D::Ray MouseCommand::getUnitMouseRay(const UIEvent& uiEvent) const
@@ -141,9 +137,6 @@ namespace RBX
 
 		return top;
 	}
-}
 
-namespace RBX
-{
 	G3D::Vector3 MouseCommand::ignoreVector3;
 }

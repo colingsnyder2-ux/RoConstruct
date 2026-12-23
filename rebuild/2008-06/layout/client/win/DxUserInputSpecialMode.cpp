@@ -7,7 +7,8 @@
 struct MainFrameFlagView
 {
 	char pad[0x104];
-	bool state104;   // CMainFrame::state104
+	bool state104; // CMainFrame::state104
+
 	bool isFlag() const { return state104; }
 };
 

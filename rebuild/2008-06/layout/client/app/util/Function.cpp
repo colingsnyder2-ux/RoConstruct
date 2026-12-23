@@ -1,28 +1,32 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-typedef void (__cdecl *Manager)(const void *, void *, int);
+typedef void(__cdecl* Manager)(const void*, void*, int);
 
-struct Function {
-	Manager *manager;
+struct Function
+{
+	Manager* manager;
+
 	union Storage {
 		double alignment[3];
 		char bytes[24];
 	} storage;
 
 	Function(int, int, Function);
-	Function(const Function &);
+	Function(const Function&);
 	~Function();
 };
 
-struct Result {
-	void *value;
+struct Result
+{
+	void* value;
 	Function function;
 
-	Result(void *, const Function &);
+	Result(void*, const Function&);
 };
 
-inline Function::Function(const Function &other) : manager(0)
+inline Function::Function(const Function& other) : manager(0)
 {
-	if (other.manager) {
+	if (other.manager)
+	{
 		manager = other.manager;
 		(*other.manager)(&other.storage, &storage, 0);
 	}
@@ -30,7 +34,8 @@ inline Function::Function(const Function &other) : manager(0)
 
 inline Function::~Function()
 {
-	if (manager) {
+	if (manager)
+	{
 		Manager m = *manager;
 		if (m)
 			m(&storage, &storage, 1);
@@ -38,10 +43,7 @@ inline Function::~Function()
 	}
 }
 
-inline Result::Result(void *p, const Function &f)
-	: value(p), function(f)
-{
-}
+inline Result::Result(void* p, const Function& f) : value(p), function(f) {}
 
 Result __cdecl bindCallback(void (*p)(), int a, int b, Function f)
 {

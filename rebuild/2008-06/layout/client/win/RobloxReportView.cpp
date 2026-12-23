@@ -6,6 +6,6 @@
 // INFERRED: function-local static initialized once with ServiceProvider::newIndex()
 extern "C" unsigned int fn_00455ea0()
 {
-    static unsigned int value = (unsigned int)RBX::ServiceProvider::newIndex();
-    return value;
+	static unsigned int value = (unsigned int)RBX::ServiceProvider::newIndex();
+	return value;
 }

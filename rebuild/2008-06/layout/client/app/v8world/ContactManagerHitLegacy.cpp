@@ -3,10 +3,12 @@
 
 namespace RBX
 {
-	Primitive* ContactManager::getHitLegacy(const G3D::Ray& originDirection, const Primitive* ignorePrim, const HitTestFilter* filter,
-		G3D::Vector3& hitPointWorld, float& distanceToHit, const float& maxSearchDepth) const
+	Primitive* ContactManager::getHitLegacy(const G3D::Ray& originDirection, const Primitive* ignorePrim,
+	    const HitTestFilter* filter, G3D::Vector3& hitPointWorld, float& distanceToHit,
+	    const float& maxSearchDepth) const
 	{
-		G3D::Ray searchRay = G3D::Ray::fromOriginAndDirection(originDirection.origin, originDirection.direction * maxSearchDepth);
+		G3D::Ray searchRay =
+		    G3D::Ray::fromOriginAndDirection(originDirection.origin, originDirection.direction * maxSearchDepth);
 
 		G3D::Array<const Primitive*> ignore;
 		if (ignorePrim)

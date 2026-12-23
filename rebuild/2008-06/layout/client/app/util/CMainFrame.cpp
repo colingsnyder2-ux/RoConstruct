@@ -14,14 +14,16 @@ DEVMODEA findDisplayMode(LPCSTR deviceName, int pixels);
 
 void CMainFrame::configureFullscreen()
 {
-	if (monitor == NULL) {
+	if (monitor == NULL)
+	{
 		RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "CMainFrame::ChangeResolution hm is NULL");
 		return;
 	}
 	RBX::ScopedAssign<bool> changing(stateFA, true);
 	MONITORINFOEXA info;
 	info.cbSize = sizeof(info);
-	if (!GetMonitorInfoA(monitor, &info)) {
+	if (!GetMonitorInfoA(monitor, &info))
+	{
 		RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "GetMonitorInfo failed");
 		return;
 	}
@@ -29,14 +31,17 @@ void CMainFrame::configureFullscreen()
 	DEVMODEA mode;
 	mode = findDisplayMode(info.szDevice, resolution.x * resolution.y);
 	LONG result = ChangeDisplaySettingsExA(info.szDevice, &mode, NULL, CDS_FULLSCREEN, NULL);
-	if (result == DISP_CHANGE_SUCCESSFUL) {
+	if (result == DISP_CHANGE_SUCCESSFUL)
+	{
 		ModifyStyle(WS_CAPTION | WS_THICKFRAME, 0, 0);
 		CRect area = XTPMultiMonitor()->GetScreenArea(this);
 		int cxBorder = GetSystemMetrics(SM_CXBORDER);
 		int cyBorder = GetSystemMetrics(SM_CYBORDER);
-		SetWindowPos(NULL, area.left - cxBorder, area.top - cyBorder,
-			area.right - area.left + 2 * cxBorder, area.bottom - area.top + 2 * cyBorder, SWP_NOZORDER);
-	} else {
+		SetWindowPos(NULL, area.left - cxBorder, area.top - cyBorder, area.right - area.left + 2 * cxBorder,
+		    area.bottom - area.top + 2 * cyBorder, SWP_NOZORDER);
+	}
+	else
+	{
 		RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "ChangeDisplaySettings == %d", result);
 	}
 }
@@ -44,8 +49,16 @@ void CMainFrame::configureFullscreen()
 extern bool nativeLockA, nativeLockB, nativeLockC;
 
 CMainFrame::CMainFrame()
-	: stateF8(false), stateF9(false), stateFA(false), monitor(NULL), resource(NULL),
-	state104(false), state105(false), splitter(NULL), propertyGrid(NULL), selectionCaption(NULL)
+    : stateF8(false),
+      stateF9(false),
+      stateFA(false),
+      monitor(NULL),
+      resource(NULL),
+      state104(false),
+      state105(false),
+      splitter(NULL),
+      propertyGrid(NULL),
+      selectionCaption(NULL)
 {
 	{
 		DWORD value = 0;

@@ -17,23 +17,34 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as Explosion.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
 	// 005c0400: the Described<ForceField, sForceField, FactoryProduct<...> >::classDescriptor row called by the
 	// 005c3ca0 class-registration constructor (same static-local ClassDescriptor(parent, name) shape as the other
 	// rows in the class-registration block).  sForceField is the 2008 char[] (.data at 0095c3a8), not a QBDB array.
-	template<> Reflection::ClassDescriptor& Reflection::Described<ForceField, sForceField,
-		FactoryProduct<ForceField, Instance, sForceField> >::classDescriptor() {
+	template<>
+	Reflection::ClassDescriptor& Reflection::Described<ForceField, sForceField,
+	    FactoryProduct<ForceField, Instance, sForceField> >::classDescriptor()
+	{
 		static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), sForceField);
 		return descriptor;
 	}
@@ -50,7 +61,8 @@ static void renderPart(boost::shared_ptr<Instance> instance, Adorn* adorn, int c
 		if (part->getAlphaModifier() != 0.0f)
 		{
 			float a = (cycle < 15 ? cycle : 30 - cycle) * (1.0f / 15.0f);
-			Draw::selectionBox(part->getPart(), adorn, G3D::Color4(a, 0.0f, 1.0f - a, 0.5f)); // 00676e00 (Draw.cpp, Color4 overload)
+			Draw::selectionBox(
+			    part->getPart(), adorn, G3D::Color4(a, 0.0f, 1.0f - a, 0.5f)); // 00676e00 (Draw.cpp, Color4 overload)
 		}
 	}
 }
@@ -82,9 +94,7 @@ namespace RBX
 		return false;
 	}
 
-	ForceField::ForceField()
-		: rendered(false),
-		  sparkleCycle(0)
+	ForceField::ForceField() : rendered(false), sparkleCycle(0)
 	{
 		setName("ForceField");
 	}
@@ -112,26 +122,36 @@ namespace RBX
 
 		rendered = true;
 	}
-}
 
-namespace RBX
-{
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
 	{
 		return Creatable<Instance>::create<Class>();
 	}
 
-	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
-	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
-	template<class Class> size_t ServiceProvider::getClassIndex()
+	template<class Class>
+	size_t ServiceProvider::doGetClassIndex()
+	{
+		static size_t index = newIndex();
+		return index;
+	}
+
+	template<class Class>
+	void ServiceProvider::callDoGetClassIndex()
+	{
+		doGetClassIndex<Class>();
+	}
+
+	template<class Class>
+	size_t ServiceProvider::getClassIndex()
 	{
 		static boost::once_flag flag = BOOST_ONCE_INIT;
 		boost::call_once(&callDoGetClassIndex<Class>, flag);
 		return doGetClassIndex<Class>();
 	}
 
-	template<class Class> Class* ServiceProvider::find() const
+	template<class Class>
+	Class* ServiceProvider::find() const
 	{
 		size_t index = getClassIndex<Class>();
 		Class* service;
@@ -154,7 +174,8 @@ namespace RBX
 		return service;
 	}
 
-	template<class Class> Class* ServiceProvider::create() const
+	template<class Class>
+	Class* ServiceProvider::create() const
 	{
 		Class* service = find<Class>();
 		if (service == NULL)
@@ -172,7 +193,8 @@ namespace RBX
 	template ControllerService* ServiceProvider::create<ControllerService>() const;
 
 	template const Name& Name::declare<sCamera>();
-	template boost::shared_ptr<Object> FactoryProduct<ControllerService, Instance, sControllerService>::Creator::create() const;
+	template boost::shared_ptr<Object> FactoryProduct<ControllerService, Instance,
+	    sControllerService>::Creator::create() const;
 	template boost::shared_ptr<Object> FactoryProduct<Camera, Instance, sCamera>::Creator::create() const;
 
 	template void Instance::for_eachChild<void (*)(Instance*)>(void (*)(Instance*)) const;
@@ -195,7 +217,7 @@ namespace RBX
 
 // 0045c580 ??$create@VControllerService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VControllerService@RBX@@@boost@@XZ: explicit template instantiation
 
-template class boost::_bi::value<RBX::Adorn *>;
+template class boost::_bi::value<RBX::Adorn*>;
 template void RBX::Name::callDoDeclare<RBX::sForceField>();
 template class boost::shared_ptr<RBX::Camera>;
 template class boost::shared_ptr<RBX::ControllerService>;

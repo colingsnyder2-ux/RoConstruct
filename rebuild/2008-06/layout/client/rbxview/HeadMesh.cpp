@@ -13,45 +13,37 @@ namespace RBX
 		{
 			const float bevel;
 			const int halfVertexCount;
+
 		public:
 			// The face slots pass `elements`; the ctor halves it (2007 RenderLibNew/HeadMesh.cpp shape).
-			CylinderTransform(float bevel, int vertexCount)
-				: bevel(bevel),
-				  halfVertexCount((vertexCount + 1) / 2)
-			{
-			}
-			void operator()(
-				G3D::Vector3& vertex,
-				G3D::Vector3& normal,
-				G3D::Vector2& tex,
-				const G3D::Vector3& radius,
-				const G3D::Vector2int16& ivertex); // 004fdbd0
+			CylinderTransform(float bevel, int vertexCount) : bevel(bevel), halfVertexCount((vertexCount + 1) / 2) {}
+
+			void operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex, const G3D::Vector3& radius,
+			    const G3D::Vector2int16& ivertex); // 004fdbd0
 		};
 
 		class EndcapTransform
 		{
 			const float bevel;
+
 		public:
-			EndcapTransform(float bevel)
-				: bevel(bevel)
-			{
-			}
-			void operator()(
-				G3D::Vector3& vertex,
-				G3D::Vector3& normal,
-				G3D::Vector2& tex,
-				const G3D::Vector3& radius,
-				const G3D::Vector2int16& ivertex); // 004fdcc0
+			EndcapTransform(float bevel) : bevel(bevel) {}
+
+			void operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex, const G3D::Vector3& radius,
+			    const G3D::Vector2int16& ivertex); // 004fdcc0
 		};
 
-		HeadBuilder::HeadBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level, G3D::Vector3 size, RenderSurfaceTypes surfaceTypes, size_t elements, float bevel)
-			: LevelBuilder(level, G3D::Vector3(std::min(size.x, size.z), size.y, std::min(size.x, size.z)), surfaceTypes),
-			  bevel(bevel),
-			  elements(elements)
+		HeadBuilder::HeadBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level, G3D::Vector3 size,
+		    RenderSurfaceTypes surfaceTypes, size_t elements, float bevel)
+		    : LevelBuilder(
+		          level, G3D::Vector3(std::min(size.x, size.z), size.y, std::min(size.x, size.z)), surfaceTypes),
+		      bevel(bevel),
+		      elements(elements)
 		{
 		}
 
-		void CylinderTransform::operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex, const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
+		void CylinderTransform::operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex,
+		    const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
 		{
 			float angleX = vertex.x / radius.x * 0.7853982f;
 			float angleY = float(ivertex.y - halfVertexCount + 1) * 1.5707964f / float(halfVertexCount - 1);
@@ -72,7 +64,8 @@ namespace RBX
 				tex.y = 2.0f * radius.y - (1.0f - (tex.y - radius.y) / radius.y) * radius.y * factor;
 		}
 
-		void EndcapTransform::operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex, const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
+		void EndcapTransform::operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex,
+		    const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
 		{
 			float ratio;
 			if (fabs(vertex.y) >= fabs(vertex.x))

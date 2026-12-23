@@ -17,25 +17,39 @@
 namespace RBX
 {
 	char sGameTool[] = "GameTool";
+
 	GameTool::GameTool(Workspace* workspace) : Named<MouseCommand, sGameTool>(workspace) {}
+
 	GameTool::~GameTool() {}
 
-	template<> MouseCommand* TToolVerb<GameTool, RunStateVerb>::newMouseCommand()
+	template<>
+	MouseCommand* TToolVerb<GameTool, RunStateVerb>::newMouseCommand()
 	{
 		return new GameTool(dataModel->getWorkspace());
 	}
 
-	MouseCommand* GameTool::isSticky() const { return new GameTool(workspace); }
-	void GameTool::onMouseIdle(const UIEvent& event) { onMouseHover(event); }
+	MouseCommand* GameTool::isSticky() const
+	{
+		return new GameTool(workspace);
+	}
+
+	void GameTool::onMouseIdle(const UIEvent& event)
+	{
+		onMouseHover(event);
+	}
 
 	void GameTool::onMouseHover(const UIEvent& event)
 	{
-		if (event.windowSize.x && event.windowSize.y) {
+		if (event.windowSize.x && event.windowSize.y)
+		{
 			G3D::Vector3 point;
 			PartInstance* part = getUnlockedPartByLocalCharacter(event, point);
-			if (!part) cursor = "ArrowFarCursor";
-			else if (!canDrag(part, point)) cursor = "ArrowCursor";
-			else cursor = "DragCursor";
+			if (!part)
+				cursor = "ArrowFarCursor";
+			else if (!canDrag(part, point))
+				cursor = "ArrowCursor";
+			else
+				cursor = "DragCursor";
 		}
 	}
 
@@ -52,11 +66,9 @@ namespace RBX
 	{
 		return !part->getPartLocked() && !part->lockedInPlace() && characterCanReach(hitPoint);
 	}
-}
 
-namespace RBX
-{
-	void BoxSelectCommand::getMouseInstances(std::set<Instance*>& instances, const UIEvent& uiEvent, G3D::Rect2D& selectBox)
+	void BoxSelectCommand::getMouseInstances(
+	    std::set<Instance*>& instances, const UIEvent& uiEvent, G3D::Rect2D& selectBox)
 	{
 		Camera* camera = workspace->getCamera();
 		G3D::Rect2D viewport = G3D::Rect2D::xyxy(0.0f, 0.0f, uiEvent.windowSize.x, uiEvent.windowSize.y);
@@ -92,7 +104,8 @@ namespace RBX
 		mouseCurrentView = uiEvent.mousePosition;
 
 		std::set<Instance*> instances;
-		getMouseInstances(instances, uiEvent, G3D::Rect2D::xyxy(mouseDownView.x, mouseDownView.y, mouseCurrentView.x, mouseCurrentView.y));
+		getMouseInstances(instances, uiEvent,
+		    G3D::Rect2D::xyxy(mouseDownView.x, mouseDownView.y, mouseCurrentView.x, mouseCurrentView.y));
 
 		if (reverseSelecting)
 			selectReverse(instances);
@@ -116,28 +129,24 @@ namespace RBX
 		return this;
 	}
 
-	BoxSelectCommand::BoxSelectCommand(Workspace* workspace)
-		: Base(workspace),
-		selection(workspace)
-	{
-	}
+	BoxSelectCommand::BoxSelectCommand(Workspace* workspace) : Base(workspace), selection(workspace) {}
 
 	// INFERRED: selection.operator->() for the ServiceClient conversion: the target pushes `true` to createService before
 	void BoxSelectCommand::selectAnd(const std::set<Instance*>& newItemsInBox)
 	{
-		std::set_difference(newItemsInBox.begin(), newItemsInBox.end(), previousItemsInBox.begin(), previousItemsInBox.end(),
-			Selection::AddIterator(selection.operator->()));
-		std::set_difference(previousItemsInBox.begin(), previousItemsInBox.end(), newItemsInBox.begin(), newItemsInBox.end(),
-			Selection::RemoveIterator(selection.operator->()));
+		std::set_difference(newItemsInBox.begin(), newItemsInBox.end(), previousItemsInBox.begin(),
+		    previousItemsInBox.end(), Selection::AddIterator(selection.operator->()));
+		std::set_difference(previousItemsInBox.begin(), previousItemsInBox.end(), newItemsInBox.begin(),
+		    newItemsInBox.end(), Selection::RemoveIterator(selection.operator->()));
 		previousItemsInBox = newItemsInBox;
 	}
 
 	void BoxSelectCommand::selectReverse(const std::set<Instance*>& newItemsInBox)
 	{
-		std::set_difference(newItemsInBox.begin(), newItemsInBox.end(), previousItemsInBox.begin(), previousItemsInBox.end(),
-			Selection::ToggleIterator(selection.operator->()));
-		std::set_difference(previousItemsInBox.begin(), previousItemsInBox.end(), newItemsInBox.begin(), newItemsInBox.end(),
-			Selection::ToggleIterator(selection.operator->()));
+		std::set_difference(newItemsInBox.begin(), newItemsInBox.end(), previousItemsInBox.begin(),
+		    previousItemsInBox.end(), Selection::ToggleIterator(selection.operator->()));
+		std::set_difference(previousItemsInBox.begin(), previousItemsInBox.end(), newItemsInBox.begin(),
+		    newItemsInBox.end(), Selection::ToggleIterator(selection.operator->()));
 		previousItemsInBox = newItemsInBox;
 	}
 }

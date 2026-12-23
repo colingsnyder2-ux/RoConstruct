@@ -12,7 +12,5 @@ namespace RBX
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Network::Client,RBX::Network::Peer,
-    RBX::Network::sClient>::Creator::create(void)const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Network::Client, RBX::Network::Peer,
+    RBX::Network::sClient>::Creator::create(void) const;

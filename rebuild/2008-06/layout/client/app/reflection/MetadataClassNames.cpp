@@ -1,13 +1,18 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 // INFERRED: no exe symbol (the originals are string literals), so no byte proof; identifier == class name is the
 namespace RBX
 {
-	namespace Network { extern const char* const sPlayer = "Player"; }
-	namespace Metadata { extern const char* const sReflection = "Reflection"; }
+	namespace Network
+	{
+		extern const char* const sPlayer = "Player";
+	}
+
+	namespace Metadata
+	{
+		extern const char* const sReflection = "Reflection";
+	}
+
 	namespace Reflection
 	{
 		namespace Metadata
@@ -21,4 +26,5 @@ namespace RBX
 		}
 	}
 }
+
 extern const char* const sAuthoringSettings = "AuthoringSettings";

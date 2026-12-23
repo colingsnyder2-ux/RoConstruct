@@ -3,6 +3,7 @@
 
 namespace RBX
 {
-template<> GlobalSettingsItem<CRenderSettings, sRenderSettings>*
-GlobalSettingsItem<CRenderSettings, sRenderSettings>::sing = NULL;
+	template<>
+	GlobalSettingsItem<CRenderSettings, sRenderSettings>* GlobalSettingsItem<CRenderSettings, sRenderSettings>::sing =
+	    NULL;
 }

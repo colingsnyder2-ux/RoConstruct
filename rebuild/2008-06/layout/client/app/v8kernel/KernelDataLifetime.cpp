@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include <G3D/Array.h>
@@ -10,13 +7,12 @@
 
 namespace RBX
 {
-	KernelData::KernelData()
-	{
-	}
+	KernelData::KernelData() {}
 
-	inline KernelData::~KernelData()
+	inline KernelData::~KernelData() {}
+
+	void _force_kd_dtor(KernelData* p)
 	{
+		p->~KernelData();
 	}
 }
-
-namespace RBX { void _force_kd_dtor(KernelData* p) { p->~KernelData(); } }

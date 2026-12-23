@@ -35,7 +35,9 @@ namespace RBX
 		template void RefPropDescriptor<ModelInstance, PartInstance>::setRefValue(DescribedBase*, DescribedBase*) const;
 		template void RefPropDescriptor<Instance, Instance>::setRefValue(DescribedBase*, DescribedBase*) const;
 		template void RefPropDescriptor<Mouse, PartInstance>::setRefValue(DescribedBase*, DescribedBase*) const;
-		template void RefPropDescriptor<Network::Players, Network::Player>::setRefValue(DescribedBase*, DescribedBase*) const;
-		template void RefPropDescriptor<Network::Player, ModelInstance>::setRefValue(DescribedBase*, DescribedBase*) const;
+		template void RefPropDescriptor<Network::Players, Network::Player>::setRefValue(
+		    DescribedBase*, DescribedBase*) const;
+		template void RefPropDescriptor<Network::Player, ModelInstance>::setRefValue(
+		    DescribedBase*, DescribedBase*) const;
 	}
 }

@@ -2,7 +2,7 @@
 #include "util/DxUserInput.h"
 #include "v8datamodel/DataModel.h"
 #include "util/Object.h"
-#include "v8datamodel/Workspace.h"   // processMouse 004685b0 calls Workspace::onWrapMouse 005a0220 (through /I{headers}/variants/uievent-native)
+#include "v8datamodel/Workspace.h" // processMouse 004685b0 calls Workspace::onWrapMouse 005a0220 (through /I{headers}/variants/uievent-native)
 
 // Identity-tier placeholder helpers (bodies byte-proved in Inferred_00469f50.cpp / Inferred_00469360.cpp /
 // Inferred_00469c60.cpp), all cdecl: keyboard state -> SDLMod, DIK scan code -> SDLKey, SDLKey -> virtual key.
@@ -45,7 +45,7 @@ namespace RBX
 	{
 		check(directInput->CreateDevice(GUID_SysMouse, &mouse, NULL));
 		check(mouse->SetDataFormat(c_dfDIMouse2));
-		DxPropDword prop = { 0x14, 0x10, 0, 0, 0x800 };
+		DxPropDword prop = {0x14, 0x10, 0, 0, 0x800};
 		check(mouse->SetProperty((const GUID*)1, &prop));
 	}
 
@@ -54,7 +54,7 @@ namespace RBX
 	{
 		check(directInput->CreateDevice(GUID_SysKeyboard, &keyboard, NULL));
 		check(keyboard->SetDataFormat(c_dfDIKeyboard));
-		DxPropDword prop = { 0x14, 0x10, 0, 0, 0x800 };
+		DxPropDword prop = {0x14, 0x10, 0, 0, 0x800};
 		check(keyboard->SetProperty((const GUID*)1, &prop));
 	}
 
@@ -251,17 +251,15 @@ namespace RBX
 		{
 		case 0:
 			break;
-		case 1:
-			{
-				std::string name(device == keyboard ? "Keyboard " : "Mouse ");
-				StandardOut::singleton()->print(MESSAGE_ERROR, (name + "DI_BUFFEROVERFLOW!\n").c_str());
-			}
-			break;
-		default:
-			{
-				std::string name(device == keyboard ? "Keyboard " : "Mouse ");
-				return false;
-			}
+		case 1: {
+			std::string name(device == keyboard ? "Keyboard " : "Mouse ");
+			StandardOut::singleton()->print(MESSAGE_ERROR, (name + "DI_BUFFEROVERFLOW!\n").c_str());
+		}
+		break;
+		default: {
+			std::string name(device == keyboard ? "Keyboard " : "Mouse ");
+			return false;
+		}
 		}
 		return true;
 	}
@@ -312,7 +310,8 @@ namespace RBX
 		else if (eventType == 4)
 			dragging = false;
 		G3D::Vector2int16 mousePosition(position);
-		UIEvent event(this, (UIEvent::EventType)eventType, mousePosition, G3D::Vector2int16(0, 0), getClientSizeInt16());
+		UIEvent event(
+		    this, (UIEvent::EventType)eventType, mousePosition, G3D::Vector2int16(0, 0), getClientSizeInt16());
 		postEvent(event);
 	}
 
@@ -340,22 +339,23 @@ namespace RBX
 			case 0xc: // DIMOFS_BUTTON0
 				window->PostMessage(0x4bb);
 				postMouseEvent(data[i].dwData == 0x80 ? UIEvent::MOUSE_LEFT_BUTTON_DOWN : UIEvent::MOUSE_LEFT_BUTTON_UP,
-							   getCursorPosition());
+				    getCursorPosition());
 				break;
 			case 0xd: // DIMOFS_BUTTON1
 				window->PostMessage(0x4bb);
-				postMouseEvent(data[i].dwData == 0x80 ? UIEvent::MOUSE_RIGHT_BUTTON_DOWN : UIEvent::MOUSE_RIGHT_BUTTON_UP,
-							   getCursorPosition());
+				postMouseEvent(
+				    data[i].dwData == 0x80 ? UIEvent::MOUSE_RIGHT_BUTTON_DOWN : UIEvent::MOUSE_RIGHT_BUTTON_UP,
+				    getCursorPosition());
 				break;
-			case 0:   // DIMOFS_X
-			case 4:   // DIMOFS_Y
+			case 0: // DIMOFS_X
+			case 4: // DIMOFS_Y
 				moved = true;
 				applyMouseDelta(sub_00469340(data[i]), delta);
 				break;
-			case 8:   // DIMOFS_Z
+			case 8: // DIMOFS_Z
 				postMouseEvent((int)data[i].dwData * (1.0f / 120.0f) > 0.0f ? UIEvent::MOUSE_WHEEL_FORWARD
-																		 : UIEvent::MOUSE_WHEEL_BACKWARD,
-							   getCursorPosition());
+				                                                            : UIEvent::MOUSE_WHEEL_BACKWARD,
+				    getCursorPosition());
 				break;
 			}
 		}
@@ -393,22 +393,22 @@ namespace RBX
 
 	// 004690f0
 	DxUserInput::DxUserInput(CWnd* wnd, DataModel* dataModel)
-		: UserInputBase(),
-		  accelerators(NULL),
-		  numAccelerators(0),
-		  ignoreNextLeftClick(false),
-		  dragging(false),
-		  wrapMode(WRAP_AUTO),
-		  lastPosition(0, 0),
-		  heldKey((SDLKey)0),
-		  window(wnd),
-		  hwnd(topLevelHwnd(wnd)),
-		  dataModel(shared_from(dataModel)),
-		  runService(shared_from(dataModel ? dataModel->create<RunService>() : NULL)),
-		  mouseWanted(false),
-		  keyboardWanted(false),
-		  mouseAcquired(false),
-		  keyboardAcquired(false)
+	    : UserInputBase(),
+	      accelerators(NULL),
+	      numAccelerators(0),
+	      ignoreNextLeftClick(false),
+	      dragging(false),
+	      wrapMode(WRAP_AUTO),
+	      lastPosition(0, 0),
+	      heldKey((SDLKey)0),
+	      window(wnd),
+	      hwnd(topLevelHwnd(wnd)),
+	      dataModel(shared_from(dataModel)),
+	      runService(shared_from(dataModel ? dataModel->create<RunService>() : NULL)),
+	      mouseWanted(false),
+	      keyboardWanted(false),
+	      mouseAcquired(false),
+	      keyboardAcquired(false)
 	{
 		mainFrame = this->window->GetParentFrame();
 		while (mainFrame)
@@ -427,14 +427,16 @@ namespace RBX
 		createMouse();
 		createKeyboard();
 		if (runService)
-			runService->Notifier<RunService, Heartbeat>::addListener(static_cast<Listener<RunService, Heartbeat>*>(this));
+			runService->Notifier<RunService, Heartbeat>::addListener(
+			    static_cast<Listener<RunService, Heartbeat>*>(this));
 		if (runService)
 			runService->Notifier<RunService, Stepped>::addListener(static_cast<Listener<RunService, Stepped>*>(this));
 	}
 
 	// INFERRED helper (no address: always inlined): release through a reference so the inlined test reloads the
 	// member, which is what keeps the target's second test of +0x174 after the caller's own check.
-	template<class T> inline void releaseDxInterface(CComPtr<T>& ptr)
+	template<class T>
+	inline void releaseDxInterface(CComPtr<T>& ptr)
 	{
 		if (ptr)
 		{
@@ -447,9 +449,11 @@ namespace RBX
 	DxUserInput::~DxUserInput()
 	{
 		if (runService)
-			runService->Notifier<RunService, Heartbeat>::removeListener(static_cast<Listener<RunService, Heartbeat>*>(this));
+			runService->Notifier<RunService, Heartbeat>::removeListener(
+			    static_cast<Listener<RunService, Heartbeat>*>(this));
 		if (runService)
-			runService->Notifier<RunService, Stepped>::removeListener(static_cast<Listener<RunService, Stepped>*>(this));
+			runService->Notifier<RunService, Stepped>::removeListener(
+			    static_cast<Listener<RunService, Stepped>*>(this));
 		if (mouse)
 		{
 			mouse->Unacquire();
@@ -490,18 +494,15 @@ namespace RBX
 	{
 		lastPosition = G3D::Vector2::zero();
 	}
-}
 
-namespace RBX
-{
 	// 004672a0: eventType +0, userInput +4, mouse position and delta zero
 	// util/UIEvent.h position/size constructor writes them.
 	UIEvent::UIEvent(UserInputBase* userInput, EventType eventType, G3D::Vector2int16 windowSize)
-		: eventType(eventType),
-		  userInput(userInput),
-		  mousePosition(0, 0),
-		  mouseDelta(0, 0),
-		  windowSize(windowSize)
+	    : eventType(eventType),
+	      userInput(userInput),
+	      mousePosition(0, 0),
+	      mouseDelta(0, 0),
+	      windowSize(windowSize)
 	{
 	}
 
@@ -542,14 +543,17 @@ namespace RBX
 
 void __cdecl f(G3D::Vector2* result, const int* input)
 {
-    result->x = 0.0f;
-    if (input[0] == 0) {
-        result->y = 0.0f;
-        result->x = (float)input[1];
-    } else {
-        result->y = 0.0f;
-        result->y = (float)input[1];
-    }
+	result->x = 0.0f;
+	if (input[0] == 0)
+	{
+		result->y = 0.0f;
+		result->x = (float)input[1];
+	}
+	else
+	{
+		result->y = 0.0f;
+		result->y = (float)input[1];
+	}
 }
 
 // INFERRED: sub_004692f0 (placeholder name for 004692f0)
@@ -561,11 +565,11 @@ void __cdecl f(G3D::Vector2* result, const int* input)
 
 void sub_004692f0(const G3D::Vector2& input, G3D::Vector2& first, G3D::Vector2& second)
 {
-    const G3D::Vector2& zero = G3D::Vector2::zero();
-    first.x = zero.x;
-    first.y = zero.y;
-    second.x = input.x + second.x;
-    second.y = input.y + second.y;
+	const G3D::Vector2& zero = G3D::Vector2::zero();
+	first.x = zero.x;
+	first.y = zero.y;
+	second.x = input.x + second.x;
+	second.y = input.y + second.y;
 }
 
 // 00469320
@@ -584,43 +588,124 @@ void __cdecl Add(struct DxUserInput* a, struct DxUserInput* b)
 
 int dikToSDLKey(int key)
 {
-    static bool initialized = false;
-    static int table[256];
-    if (!initialized)
-    {
-        for (int i = 0; i < 256; ++i)
-            table[i] = 0;
-        table[1] = 0x1b;
-        table[2] = '1'; table[3] = '2'; table[4] = '3'; table[5] = '4'; table[6] = '5';
-        table[7] = '6'; table[8] = '7'; table[9] = '8'; table[10] = '9'; table[11] = '0';
-        table[12] = '-'; table[13] = '='; table[14] = 8; table[15] = 9;
-        table[16] = 'q'; table[17] = 'w'; table[18] = 'e'; table[19] = 'r'; table[20] = 't';
-        table[21] = 'y'; table[22] = 'u'; table[23] = 'i'; table[24] = 'o'; table[25] = 'p';
-        table[26] = '['; table[27] = ']'; table[28] = 0xd; table[29] = 0x132;
-        table[30] = 'a'; table[31] = 's'; table[32] = 'd'; table[33] = 'f'; table[34] = 'g';
-        table[35] = 'h'; table[36] = 'j'; table[37] = 'k'; table[38] = 'l';
-        table[39] = ';'; table[40] = '\''; table[41] = '`'; table[42] = 0x130;
-        table[43] = '\\'; table[86] = '\\';
-        table[44] = 'z'; table[45] = 'x'; table[46] = 'c'; table[47] = 'v'; table[48] = 'b';
-        table[49] = 'n'; table[50] = 'm'; table[51] = ','; table[52] = '.'; table[53] = '/';
-        table[54] = 0x12f; table[55] = 0x10c; table[56] = 0x134; table[57] = ' '; table[58] = 0x12d;
-        table[59] = 0x11a; table[60] = 0x11b; table[61] = 0x11c; table[62] = 0x11d; table[63] = 0x11e;
-        table[64] = 0x11f; table[65] = 0x120; table[66] = 0x121; table[67] = 0x122; table[68] = 0x123;
-        table[69] = 0x12c; table[70] = 0x12e;
-        table[71] = 0x107; table[72] = 0x108; table[73] = 0x109; table[74] = 0x10d;
-        table[75] = 0x104; table[76] = 0x105; table[77] = 0x106; table[78] = 0x10e;
-        table[79] = 0x101; table[80] = 0x102; table[81] = 0x103; table[82] = 0x100; table[83] = 0x10a;
-        table[87] = 0x124; table[88] = 0x125;
-        table[100] = 0x126; table[101] = 0x127; table[102] = 0x128;
-        table[141] = 0x110; table[156] = 0x10f; table[157] = 0x131;
-        table[181] = 0x10b; table[183] = 0x13d; table[184] = 0x133;
-        table[197] = 0x13; table[199] = 0x116; table[200] = 0x111; table[201] = 0x118;
-        table[203] = 0x114; table[205] = 0x113; table[207] = 0x117; table[208] = 0x112;
-        table[209] = 0x119; table[210] = 0x115; table[211] = 0x7f;
-        table[219] = 0x136; table[220] = 0x135; table[221] = 0x13f;
-        initialized = true;
-    }
-    return table[key];
+	static bool initialized = false;
+	static int table[256];
+	if (!initialized)
+	{
+		for (int i = 0; i < 256; ++i)
+			table[i] = 0;
+		table[1] = 0x1b;
+		table[2] = '1';
+		table[3] = '2';
+		table[4] = '3';
+		table[5] = '4';
+		table[6] = '5';
+		table[7] = '6';
+		table[8] = '7';
+		table[9] = '8';
+		table[10] = '9';
+		table[11] = '0';
+		table[12] = '-';
+		table[13] = '=';
+		table[14] = 8;
+		table[15] = 9;
+		table[16] = 'q';
+		table[17] = 'w';
+		table[18] = 'e';
+		table[19] = 'r';
+		table[20] = 't';
+		table[21] = 'y';
+		table[22] = 'u';
+		table[23] = 'i';
+		table[24] = 'o';
+		table[25] = 'p';
+		table[26] = '[';
+		table[27] = ']';
+		table[28] = 0xd;
+		table[29] = 0x132;
+		table[30] = 'a';
+		table[31] = 's';
+		table[32] = 'd';
+		table[33] = 'f';
+		table[34] = 'g';
+		table[35] = 'h';
+		table[36] = 'j';
+		table[37] = 'k';
+		table[38] = 'l';
+		table[39] = ';';
+		table[40] = '\'';
+		table[41] = '`';
+		table[42] = 0x130;
+		table[43] = '\\';
+		table[86] = '\\';
+		table[44] = 'z';
+		table[45] = 'x';
+		table[46] = 'c';
+		table[47] = 'v';
+		table[48] = 'b';
+		table[49] = 'n';
+		table[50] = 'm';
+		table[51] = ',';
+		table[52] = '.';
+		table[53] = '/';
+		table[54] = 0x12f;
+		table[55] = 0x10c;
+		table[56] = 0x134;
+		table[57] = ' ';
+		table[58] = 0x12d;
+		table[59] = 0x11a;
+		table[60] = 0x11b;
+		table[61] = 0x11c;
+		table[62] = 0x11d;
+		table[63] = 0x11e;
+		table[64] = 0x11f;
+		table[65] = 0x120;
+		table[66] = 0x121;
+		table[67] = 0x122;
+		table[68] = 0x123;
+		table[69] = 0x12c;
+		table[70] = 0x12e;
+		table[71] = 0x107;
+		table[72] = 0x108;
+		table[73] = 0x109;
+		table[74] = 0x10d;
+		table[75] = 0x104;
+		table[76] = 0x105;
+		table[77] = 0x106;
+		table[78] = 0x10e;
+		table[79] = 0x101;
+		table[80] = 0x102;
+		table[81] = 0x103;
+		table[82] = 0x100;
+		table[83] = 0x10a;
+		table[87] = 0x124;
+		table[88] = 0x125;
+		table[100] = 0x126;
+		table[101] = 0x127;
+		table[102] = 0x128;
+		table[141] = 0x110;
+		table[156] = 0x10f;
+		table[157] = 0x131;
+		table[181] = 0x10b;
+		table[183] = 0x13d;
+		table[184] = 0x133;
+		table[197] = 0x13;
+		table[199] = 0x116;
+		table[200] = 0x111;
+		table[201] = 0x118;
+		table[203] = 0x114;
+		table[205] = 0x113;
+		table[207] = 0x117;
+		table[208] = 0x112;
+		table[209] = 0x119;
+		table[210] = 0x115;
+		table[211] = 0x7f;
+		table[219] = 0x136;
+		table[220] = 0x135;
+		table[221] = 0x13f;
+		initialized = true;
+	}
+	return table[key];
 }
 
 // INFERRED: sdlKeyToDIK (INFERRED name for 004697e0 from its body)
@@ -750,126 +835,127 @@ int sdlKeyToDIK(int key)
 
 int __cdecl sdlKeyToVirtualKey(int index)
 {
-    static int keyMap[0x143];
-    static bool initialized = false;
+	static int keyMap[0x143];
+	static bool initialized = false;
 
-    if (!initialized)
-    {
-        for (int i = 0; i < 0x143; ++i)
-            keyMap[i] = 0;
-        keyMap[0xd] = 0xd;
-        keyMap[0x10f] = 0xd;
-        keyMap[0x13c] = 0x2a;
-        keyMap[0x13d] = 0x2c;
-        keyMap[0x1b] = 0x1b;
-        keyMap[0x8] = 0x8;
-        keyMap[0x9] = 0x9;
-        keyMap[0x132] = 0xa2;
-        keyMap[0x130] = 0xa0;
-        keyMap[0x5c] = 0xe2;
-        keyMap[0x12f] = 0xa1;
-        keyMap[0x10c] = 0x6a;
-        keyMap[0x134] = 0xa4;
-        keyMap[0x20] = 0x20;
-        keyMap[0x12d] = 0x14;
-        keyMap[0x11a] = 0x70;
-        keyMap[0x11b] = 0x71;
-        keyMap[0x11c] = 0x72;
-        keyMap[0x11d] = 0x73;
-        keyMap[0x11e] = 0x74;
-        keyMap[0x11f] = 0x75;
-        keyMap[0x120] = 0x76;
-        keyMap[0x121] = 0x77;
-        keyMap[0x122] = 0x78;
-        keyMap[0x123] = 0x79;
-        keyMap[0x12c] = 0x90;
-        keyMap[0x12e] = 0x91;
-        keyMap[0x107] = 0x67;
-        keyMap[0x108] = 0x68;
-        keyMap[0x109] = 0x69;
-        keyMap[0x10d] = 0x6d;
-        keyMap[0x104] = 0x64;
-        keyMap[0x105] = 0x65;
-        keyMap[0x106] = 0x66;
-        keyMap[0x10e] = 0x6b;
-        keyMap[0x101] = 0x61;
-        keyMap[0x102] = 0x62;
-        keyMap[0x103] = 0x63;
-        keyMap[0x100] = 0x60;
-        keyMap[0x10a] = 0x6e;
-        keyMap[0x124] = 0x7a;
-        keyMap[0x125] = 0x7b;
-        keyMap[0x126] = 0x7c;
-        keyMap[0x127] = 0x7d;
-        keyMap[0x128] = 0x7e;
-        keyMap[0x131] = 0xa3;
-        keyMap[0x10b] = 0x6f;
-        keyMap[0x133] = 0xa5;
-        keyMap[0x116] = 0x24;
-        keyMap[0x111] = 0x26;
-        keyMap[0x118] = 0x21;
-        keyMap[0x114] = 0x25;
-        keyMap[0x113] = 0x27;
-        keyMap[0x117] = 0x23;
-        keyMap[0x112] = 0x28;
-        keyMap[0x119] = 0x22;
-        keyMap[0x115] = 0x2d;
-        keyMap[0x7f] = 0x2e;
-        keyMap[0x136] = 0x5b;
-        keyMap[0x135] = 0x5c;
-        keyMap[0x13f] = 0x5d;
-        initialized = true;
-    }
-    return keyMap[index];
+	if (!initialized)
+	{
+		for (int i = 0; i < 0x143; ++i)
+			keyMap[i] = 0;
+		keyMap[0xd] = 0xd;
+		keyMap[0x10f] = 0xd;
+		keyMap[0x13c] = 0x2a;
+		keyMap[0x13d] = 0x2c;
+		keyMap[0x1b] = 0x1b;
+		keyMap[0x8] = 0x8;
+		keyMap[0x9] = 0x9;
+		keyMap[0x132] = 0xa2;
+		keyMap[0x130] = 0xa0;
+		keyMap[0x5c] = 0xe2;
+		keyMap[0x12f] = 0xa1;
+		keyMap[0x10c] = 0x6a;
+		keyMap[0x134] = 0xa4;
+		keyMap[0x20] = 0x20;
+		keyMap[0x12d] = 0x14;
+		keyMap[0x11a] = 0x70;
+		keyMap[0x11b] = 0x71;
+		keyMap[0x11c] = 0x72;
+		keyMap[0x11d] = 0x73;
+		keyMap[0x11e] = 0x74;
+		keyMap[0x11f] = 0x75;
+		keyMap[0x120] = 0x76;
+		keyMap[0x121] = 0x77;
+		keyMap[0x122] = 0x78;
+		keyMap[0x123] = 0x79;
+		keyMap[0x12c] = 0x90;
+		keyMap[0x12e] = 0x91;
+		keyMap[0x107] = 0x67;
+		keyMap[0x108] = 0x68;
+		keyMap[0x109] = 0x69;
+		keyMap[0x10d] = 0x6d;
+		keyMap[0x104] = 0x64;
+		keyMap[0x105] = 0x65;
+		keyMap[0x106] = 0x66;
+		keyMap[0x10e] = 0x6b;
+		keyMap[0x101] = 0x61;
+		keyMap[0x102] = 0x62;
+		keyMap[0x103] = 0x63;
+		keyMap[0x100] = 0x60;
+		keyMap[0x10a] = 0x6e;
+		keyMap[0x124] = 0x7a;
+		keyMap[0x125] = 0x7b;
+		keyMap[0x126] = 0x7c;
+		keyMap[0x127] = 0x7d;
+		keyMap[0x128] = 0x7e;
+		keyMap[0x131] = 0xa3;
+		keyMap[0x10b] = 0x6f;
+		keyMap[0x133] = 0xa5;
+		keyMap[0x116] = 0x24;
+		keyMap[0x111] = 0x26;
+		keyMap[0x118] = 0x21;
+		keyMap[0x114] = 0x25;
+		keyMap[0x113] = 0x27;
+		keyMap[0x117] = 0x23;
+		keyMap[0x112] = 0x28;
+		keyMap[0x119] = 0x22;
+		keyMap[0x115] = 0x2d;
+		keyMap[0x7f] = 0x2e;
+		keyMap[0x136] = 0x5b;
+		keyMap[0x135] = 0x5c;
+		keyMap[0x13f] = 0x5d;
+		initialized = true;
+	}
+	return keyMap[index];
 }
 
 // INFERRED: mouseMessageToEventType (INFERRED name for 00469f00 from its body)
 
 int __cdecl mouseMessageToEventType(int code)
 {
-    switch (code)
-    {
-    case 512:
-        return 5;
-    case 513:
-        return 3;
-    case 514:
-        return 1;
-    case 515:
-        return 4;
-    case 516:
-        return 2;
-    case 517:
-        return 0;
-    default:
-        return 0;
-    }
+	switch (code)
+	{
+	case 512:
+		return 5;
+	case 513:
+		return 3;
+	case 514:
+		return 1;
+	case 515:
+		return 4;
+	case 516:
+		return 2;
+	case 517:
+		return 0;
+	default:
+		return 0;
+	}
 }
 
 // INFERRED: getSDLModState (INFERRED name for 00469f50 from its body)
 
 int getSDLModState(const unsigned char* keys)
 {
-    int result = 0;
-    if (keys[0x2a] & 0x80)
-        result = 1;
-    if (keys[0x36] & 0x80)
-        result |= 2;
-    if (keys[0x1d] & 0x80)
-        result |= 0x40;
-    if (keys[0x9d] & 0x80)
-        result |= 0x80;
-    if (keys[0x38] & 0x80)
-        result |= 0x100;
-    if (keys[0x38] & 0x80)
-        result |= 0x200;
-    return result;
+	int result = 0;
+	if (keys[0x2a] & 0x80)
+		result = 1;
+	if (keys[0x36] & 0x80)
+		result |= 2;
+	if (keys[0x1d] & 0x80)
+		result |= 0x40;
+	if (keys[0x9d] & 0x80)
+		result |= 0x80;
+	if (keys[0x38] & 0x80)
+		result |= 0x100;
+	if (keys[0x38] & 0x80)
+		result |= 0x200;
+	return result;
 }
 
 // 0046a1b0 (caller DxUserInput::applyMouseDelta 00467f10): sub_0046a010 with
 // count 20 (0x14) and 0.05f (0081c430), then the vertical delta is dropped and the position keeps a.y + c.y.
 
-void __cdecl sub_0046a010(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int n, float f); // 0046a010 (Inferred_0046a100.cpp)
+void __cdecl sub_0046a010(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int n,
+    float f); // 0046a010 (Inferred_0046a100.cpp)
 
 void sub_0046a1b0(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
 {
@@ -882,11 +968,12 @@ void sub_0046a1b0(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const
 // ---- merged from DxUserInput_mouseDeltaFilter.cpp ----
 // INFERRED: signature spelled as DxUserInput.h declares it (callers 00467f10..: input, output, last, size); the four cdecl stack
 // dwords are identical to the former (int, int, int, int) spelling, only the decorated name differed (one-build link: unresolved).
-void __cdecl sub_0046a010(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int n, float f); // 0046a010 (Inferred_0046a010.cpp)
+void __cdecl sub_0046a010(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int n,
+    float f); // 0046a010 (Inferred_0046a010.cpp)
 
 void __cdecl sub_0046a100(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
 {
-    sub_0046a010(a, b, c, d, 6, 0.0f);
+	sub_0046a010(a, b, c, d, 6, 0.0f);
 }
 
 namespace RBX
@@ -897,30 +984,28 @@ namespace RBX
 	{
 		switch (message)
 		{
-			case WM_KEYDOWN:
-			case WM_KEYUP:
+		case WM_KEYDOWN:
+		case WM_KEYUP:
 			setKeyboardWanted(true);
 			break;
-			case WM_MOUSEACTIVATE:
+		case WM_MOUSEACTIVATE:
 			ignoreNextLeftClick = true;
 			break;
-			case WM_SETFOCUS:
-			{
-				UIEvent event(this, UIEvent::EVENT_13, getClientSizeInt16());
-				postEvent(event);
-			}
-			break;
-			case WM_KILLFOCUS:
-			{
-				UIEvent event(this, UIEvent::EVENT_12, getClientSizeInt16());
-				postEvent(event);
-			}
-			break;
-			case WM_MOUSEMOVE:
-			case WM_LBUTTONDOWN:
-			case WM_LBUTTONUP:
-			case WM_RBUTTONDOWN:
-			case WM_RBUTTONUP:
+		case WM_SETFOCUS: {
+			UIEvent event(this, UIEvent::EVENT_13, getClientSizeInt16());
+			postEvent(event);
+		}
+		break;
+		case WM_KILLFOCUS: {
+			UIEvent event(this, UIEvent::EVENT_12, getClientSizeInt16());
+			postEvent(event);
+		}
+		break;
+		case WM_MOUSEMOVE:
+		case WM_LBUTTONDOWN:
+		case WM_LBUTTONUP:
+		case WM_RBUTTONDOWN:
+		case WM_RBUTTONUP:
 			if (ignoreNextLeftClick && message == WM_LBUTTONDOWN)
 			{
 				ignoreNextLeftClick = false;
@@ -932,14 +1017,13 @@ namespace RBX
 				updateMouseWanted(position);
 			}
 			break;
-			case WM_MOUSEWHEEL:
-			{
-				G3D::Vector2 position((float)(short)(lParam & 0xffff), (float)(short)((unsigned long)lParam >> 16));
-				postMouseEvent(wParam > 0.0 ? 8 : 9, position);
-			}
-			break;
-			case WM_ENTERMENULOOP:
-			case WM_ENTERSIZEMOVE:
+		case WM_MOUSEWHEEL: {
+			G3D::Vector2 position((float)(short)(lParam & 0xffff), (float)(short)((unsigned long)lParam >> 16));
+			postMouseEvent(wParam > 0.0 ? 8 : 9, position);
+		}
+		break;
+		case WM_ENTERMENULOOP:
+		case WM_ENTERSIZEMOVE:
 			return;
 		}
 	}

@@ -14,9 +14,8 @@ IMPLEMENT_DYNCREATE(CBrowserView, CSecureHtmlView)
 IMPLEMENT_DYNCREATE(CIDEBrowserView, CBrowserView)
 IMPLEMENT_DYNCREATE(CPlayBrowserView, CBrowserView)
 
-inline CNullDoc::CNullDoc()
-{
-}
+inline CNullDoc::CNullDoc() {}
+
 CBrowserDoc::CBrowserDoc() : view(NULL) {}
 IMPLEMENT_DYNCREATE(CBrowserDoc, CNullDoc)
 
@@ -40,8 +39,7 @@ ON_XTP_EXECUTE(ID_BROWSER_ADDRESS, OnAddressExecute)
 ON_XTP_CREATECONTROL()
 END_MESSAGE_MAP()
 
-CBrowserView::CBrowserView()
-	: addressCombo(NULL), canGoBack(false), canGoForward(false)
+CBrowserView::CBrowserView() : addressCombo(NULL), canGoBack(false), canGoForward(false)
 {
 	loadBrowserIcons(XTPImageManager());
 }
@@ -79,14 +77,15 @@ HRESULT CBrowserView::OnGetHostInfo(DOCHOSTUIINFO* info)
 void CBrowserView::OnCommandStateChange(long command, BOOL enable)
 {
 	CSecureHtmlView::OnCommandStateChange(command, enable);
-	switch (command) {
-		case CSC_NAVIGATEBACK:
+	switch (command)
+	{
+	case CSC_NAVIGATEBACK:
 		canGoBack = enable != FALSE;
 		break;
-		case CSC_NAVIGATEFORWARD:
+	case CSC_NAVIGATEFORWARD:
 		canGoForward = enable != FALSE;
 		break;
-		case CSC_UPDATECOMMANDS:
+	case CSC_UPDATECOMMANDS:
 		::InvalidateRect(toolBar.m_hWnd, NULL, TRUE);
 		break;
 	}
@@ -115,7 +114,8 @@ BOOL CBrowserView::OnEraseBkgnd(CDC*)
 void CBrowserView::OnSize(UINT, int cx, int cy)
 {
 	CSize size(0, 0);
-	if (toolBar.GetSafeHwnd()) {
+	if (toolBar.GetSafeHwnd())
+	{
 		size = toolBar.CalcDockingLayout(cx, LM_STRETCH | LM_HORZ | LM_HORZDOCK | LM_COMMIT | LM_HIDEWRAP);
 		toolBar.MoveWindow(0, 0, cx, size.cy);
 		::InvalidateRect(toolBar.m_hWnd, NULL, FALSE);
@@ -130,7 +130,8 @@ int CBrowserView::OnCreate(LPCREATESTRUCT cs)
 		return -1;
 	toolBar.CreateToolBar(WS_CHILD | WS_VISIBLE | WS_TABSTOP | CBRS_TOOLTIPS, this, AFX_IDW_TOOLBAR);
 	toolBar.SetOwner(this);
-	if (XTPPaintManager()) {
+	if (XTPPaintManager())
+	{
 		XTPPaintManager()->InternalAddRef();
 		toolBar.SetPaintManager(XTPPaintManager());
 	}
@@ -195,7 +196,8 @@ void CBrowserView::OnUpdateForward(CCmdUI* ui)
 void CBrowserView::OnGo()
 {
 	CString url = addressCombo->GetEditText();
-	if (addressCombo->FindString(-1, url) == -1) {
+	if (addressCombo->FindString(-1, url) == -1)
+	{
 		addressCombo->InsertString(0, url);
 		if (addressCombo->GetCount() > 10)
 			addressCombo->DeleteItem(addressCombo->GetCount() - 1);
@@ -211,7 +213,8 @@ void CBrowserView::OnUpdateGo(CCmdUI* ui)
 
 void CBrowserView::OnAddressExecute(NMHDR* nm, LRESULT* result)
 {
-	if (((NMXTPCONTROL*)nm)->pControl->GetType() == xtpControlComboBox) {
+	if (((NMXTPCONTROL*)nm)->pControl->GetType() == xtpControlComboBox)
+	{
 		OnGo();
 		*result = 1;
 	}
@@ -219,7 +222,8 @@ void CBrowserView::OnAddressExecute(NMHDR* nm, LRESULT* result)
 
 int CBrowserView::OnCreateControl(LPCREATECONTROLSTRUCT create)
 {
-	if (create->bToolBar) {
+	if (create->bToolBar)
+	{
 		CXTPToolBar* commandBar = DYNAMIC_DOWNCAST(CXTPToolBar, create->pCommandBar);
 		if (!commandBar)
 			return FALSE;
@@ -242,12 +246,16 @@ HRESULT __cdecl createBrowserViewExternal(ATL::CComObjectNoLock<CBrowserViewExte
 {
 	HRESULT status = E_OUTOFMEMORY;
 	ATL::CComObjectNoLock<CBrowserViewExternal>* object = NULL;
-	try {
+	try
+	{
 		object = new ATL::CComObjectNoLock<CBrowserViewExternal>;
-	} catch (CException* exception) {
+	}
+	catch (CException* exception)
+	{
 		exception->Delete();
 	}
-	if (object) {
+	if (object)
+	{
 		object->InternalAddRef();
 		status = S_OK;
 		object->InternalRelease();
@@ -258,7 +266,8 @@ HRESULT __cdecl createBrowserViewExternal(ATL::CComObjectNoLock<CBrowserViewExte
 
 HRESULT CBrowserView::OnGetExternal(LPDISPATCH* dispatch)
 {
-	if (!external) {
+	if (!external)
+	{
 		ATL::CComObjectNoLock<CBrowserViewExternal>* object;
 		HRESULT hr = createBrowserViewExternal(&object, 0);
 		if (hr != S_OK)
@@ -272,25 +281,30 @@ HRESULT CBrowserView::OnGetExternal(LPDISPATCH* dispatch)
 void CBrowserView::OnNavigateComplete2(LPCTSTR url)
 {
 	CSecureHtmlView::OnNavigateComplete2(url);
-	if (addressCombo) {
+	if (addressCombo)
+	{
 		bool unvisited = std::find(history.begin(), history.end(), std::string(url)) == history.end();
-		if (unvisited) {
+		if (unvisited)
+		{
 			CString text(url);
 			addressCombo->SetEditText(text);
 		}
 	}
 }
 
-void CBrowserView::OnBeforeNavigate2(LPCTSTR url, DWORD flags, LPCTSTR targetFrameName,
-	CByteArray& postedData, LPCTSTR headers, BOOL* cancel)
+void CBrowserView::OnBeforeNavigate2(
+    LPCTSTR url, DWORD flags, LPCTSTR targetFrameName, CByteArray& postedData, LPCTSTR headers, BOOL* cancel)
 {
 	DWORD network = 0;
-	if (!IsNetworkAlive(&network) || network == 0) {
+	if (!IsNetworkAlive(&network) || network == 0)
+	{
 		char path[MAX_PATH];
-		if (GetModuleFileName(AfxGetResourceHandle(), path, MAX_PATH)) {
+		if (GetModuleFileName(AfxGetResourceHandle(), path, MAX_PATH))
+		{
 			CString offline;
 			offline.Format("res://%s/%d", path, 0xd7);
-			if (offline.Compare(url) != 0) {
+			if (offline.Compare(url) != 0)
+			{
 				Navigate(offline);
 				*cancel = TRUE;
 				return;
@@ -298,12 +312,14 @@ void CBrowserView::OnBeforeNavigate2(LPCTSTR url, DWORD flags, LPCTSTR targetFra
 		}
 	}
 	CSecureHtmlView::OnBeforeNavigate2(url, flags, targetFrameName, postedData, headers, cancel);
-	if (*cancel) {
+	if (*cancel)
+	{
 		Navigate(url, 0, "_blank");
 		return;
 	}
 	CString unused(url);
-	if (!isRobloxUrl(url)) {
+	if (!isRobloxUrl(url))
+	{
 		{
 			std::string entry(url);
 			history.push_back(entry);
@@ -333,7 +349,9 @@ CBrowserView* showBrowserPopup(RECT rect, CWnd* parent, CString url, IDispatch* 
 	CFrameWnd* frame = new CFrameWnd;
 	frame->Create(NULL, NULL, WS_OVERLAPPEDWINDOW, CRect(0, 0, 0, 0), parent, NULL, 0, NULL);
 	frame->ModifyStyleEx(WS_EX_CLIENTEDGE, WS_EX_TOOLWINDOW);
-	CBrowserView* view = dynamic_cast<CBrowserView*>(XTFuncCreateView(frame, const_cast<CRuntimeClass*>(&CBrowserView::classCBrowserView), NULL, NULL, AFX_WS_DEFAULT_VIEW, NULL, AFX_IDW_PANE_FIRST));
+	CBrowserView* view = dynamic_cast<CBrowserView*>(
+	    XTFuncCreateView(frame, const_cast<CRuntimeClass*>(&CBrowserView::classCBrowserView), NULL, NULL,
+	        AFX_WS_DEFAULT_VIEW, NULL, AFX_IDW_PANE_FIRST));
 	view->external = external;
 	const char* value = url;
 	view->homeUrl = value;
@@ -353,10 +371,7 @@ extern "C" int g_008164d4;
 extern "C" int __stdcall fn_00407d40(void* self, const int* other)
 {
 	int result;
-	if (other[0] == g_008164c8 &&
-		other[1] == g_008164cc &&
-		other[2] == g_008164d0 &&
-		other[3] == g_008164d4)
+	if (other[0] == g_008164c8 && other[1] == g_008164cc && other[2] == g_008164d0 && other[3] == g_008164d4)
 	{
 		result = 1;
 	}
@@ -370,4 +385,5 @@ extern "C" int __stdcall fn_00407d40(void* self, const int* other)
 extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 extern const CLSID browserAppClass = {0xeec6b245, 0x01be, 0x4a51, {0x92, 0xba, 0x2a, 0xfd, 0xaf, 0x97, 0x58, 0x1b}};
 extern const IID browserAppInterface = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x64, 0xb0, 0x82, 0x6a, 0x00, 0x2e}};
-extern const CLSID browserExternalErrorContext = {0x70ebd57e, 0xfd0d, 0x4032, {0xb0, 0x90, 0x92, 0x44, 0xaa, 0x7d, 0xed, 0x6e}};
+extern const CLSID browserExternalErrorContext = {
+    0x70ebd57e, 0xfd0d, 0x4032, {0xb0, 0x90, 0x92, 0x44, 0xaa, 0x7d, 0xed, 0x6e}};

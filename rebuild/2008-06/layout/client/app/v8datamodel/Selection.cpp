@@ -34,8 +34,13 @@ namespace RBX
 	}
 }
 
-static RBX::Reflection::BoundFuncDesc<RBX::Selection, boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > >(void), 0> func_getSelection(&RBX::Selection::getSelection2, "Get", RBX::Reflection::FunctionDescriptor::AnyCaller);
-static RBX::Reflection::BoundFuncDesc<RBX::Selection, void(boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > >), 1> func_setSelection(&RBX::Selection::setSelection, "Set", "selection", RBX::Reflection::FunctionDescriptor::AnyCaller);
+static RBX::Reflection::BoundFuncDesc<RBX::Selection,
+    boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > >(void), 0>
+    func_getSelection(&RBX::Selection::getSelection2, "Get", RBX::Reflection::FunctionDescriptor::AnyCaller);
+static RBX::Reflection::BoundFuncDesc<RBX::Selection,
+    void(boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > >), 1>
+    func_setSelection(
+        &RBX::Selection::setSelection, "Set", "selection", RBX::Reflection::FunctionDescriptor::AnyCaller);
 
 namespace RBX
 {
@@ -64,9 +69,7 @@ namespace RBX
 			raiseRemoved(shared);
 		}
 	}
-}
 
-namespace RBX {
 	// 00424eb0
 	bool Selection::isSelected(const Instance* instance) const
 	{
@@ -97,7 +100,8 @@ namespace RBX
 					return *boost::any_cast<T>(&value);
 				}
 			}
-			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.c_str(), Type::singleton<T>().tag.c_str()));
+			throw std::runtime_error(
+			    G3D::format("Unable to cast %s to %s", _type->tag.c_str(), Type::singleton<T>().tag.c_str()));
 		}
 
 		template int& Value::genericConvert<int>();
@@ -112,10 +116,11 @@ namespace RBX
 
 		// 0056d090 (inline any_cast, so /Ob2; the /Ob1 build calls an out-of-line any_cast and is 103 B): any_cast to the Objects type (00938950) or runtime_error("Unable to cast value to Objects")
 		template<>
-		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >& Value::convert<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >()
+		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >& Value::convert<
+		    boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >()
 		{
 			boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >* result =
-				boost::any_cast<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >(&value);
+			    boost::any_cast<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >(&value);
 			if (!result)
 			{
 				std::string message("Unable to cast value to Objects");
@@ -125,6 +130,7 @@ namespace RBX
 		}
 	}
 }
+
 // ---- END AppUnit564_2008GenericConvert.cpp ----
 
 // ---- END AppUnit564_2008Selection.cpp ----
@@ -198,6 +204,7 @@ namespace RBX
 			}
 			return genericConvert<double>();
 		}
+
 		// 0056efa0..0056efe0: one-instruction forwarders (jmp genericConvert<T> 0056d890 / 0056d9b0 / 0056dae0 /
 		// 0056dc00 / 0056dd20)
 		template<>
@@ -244,56 +251,55 @@ namespace RBX
 		}
 	}
 }
+
 // ---- END AppUnit564_2008ValueConvert.cpp ----
 
-namespace RBX {
-void Selection::onEvent(const Instance* source, AncestorChanged event)
+namespace RBX
 {
-    const Instance* sourceRoot = source->getParent() != NULL ? source->getParent()->getRootAncestor() : source;
+	void Selection::onEvent(const Instance* source, AncestorChanged event)
+	{
+		const Instance* sourceRoot = source->getParent() != NULL ? source->getParent()->getRootAncestor() : source;
 
-    if (sourceRoot != getRootAncestor()) {
-        removeFromSelection(source);
-    }
-}
-}
+		if (sourceRoot != getRootAncestor())
+		{
+			removeFromSelection(source);
+		}
+	}
 
-namespace RBX {
-boost::shared_ptr<Instance> Selection::back() const
-{
-    return selection->size() > 0 ? selection->back() : boost::shared_ptr<Instance>();
-}
+	boost::shared_ptr<Instance> Selection::back() const
+	{
+		return selection->size() > 0 ? selection->back() : boost::shared_ptr<Instance>();
+	}
 
 }
 
 boost::shared_ptr<RBX::Instance> RBX::Selection::front() const
 {
-    return selection->size() > 0 ? *selection->begin() : boost::shared_ptr<Instance>();
+	return selection->size() > 0 ? *selection->begin() : boost::shared_ptr<Instance>();
 }
 
 typedef std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator SelectionIterator;
 
 SelectionIterator RBX::Selection::begin() const
 {
-    return selection->begin();
+	return selection->begin();
 }
 
 SelectionIterator RBX::Selection::end() const
 {
-    return selection->end();
+	return selection->end();
 }
 
-namespace RBX {
-Selection::~Selection()
+namespace RBX
 {
-}
-}
+	Selection::~Selection() {}
 
-namespace RBX {
 	void Selection::raiseAdded(boost::shared_ptr<Instance> instance)
 	{
 		SelectionChanged event(instance, boost::shared_ptr<Instance>());
 
-		for (std::vector<ISelectionBase*>::iterator iter = filteredSelections.begin(); iter != filteredSelections.end(); iter++)
+		for (std::vector<ISelectionBase*>::iterator iter = filteredSelections.begin(); iter != filteredSelections.end();
+		    iter++)
 		{
 			(*iter)->onSelectionChanged(event);
 		}
@@ -308,7 +314,7 @@ namespace RBX {
 
 		boost::shared_ptr<std::vector<boost::shared_ptr<Instance> > > sel = selection.write();
 
-		std::vector<boost::shared_ptr<Instance>>::iterator found = std::find(sel->begin(), sel->end(), shared);
+		std::vector<boost::shared_ptr<Instance> >::iterator found = std::find(sel->begin(), sel->end(), shared);
 
 		if (found == sel->end())
 		{
@@ -367,12 +373,18 @@ namespace RBX {
 
 // 0055a190: explicit instantiation of the class the body at 0055a190 stores the vftable of (RTTI identity)
 
-template class std::_Vector_const_iterator<RBX::ISelectionBase *,std::allocator<RBX::ISelectionBase *> >;
-template class std::_Vector_iterator<RBX::ISelectionBase *,std::allocator<RBX::ISelectionBase *> >;
-template class std::vector<RBX::ISelectionBase *,std::allocator<RBX::ISelectionBase *> >;
-template class RBX::Reflection::BoundFuncDesc<class RBX::Selection,class boost::shared_ptr<class std::vector<class boost::shared_ptr<class RBX::Instance>,class std::allocator<class boost::shared_ptr<class RBX::Instance> > > const > __cdecl(void),0>;
+template class std::_Vector_const_iterator<RBX::ISelectionBase*, std::allocator<RBX::ISelectionBase*> >;
+template class std::_Vector_iterator<RBX::ISelectionBase*, std::allocator<RBX::ISelectionBase*> >;
+template class std::vector<RBX::ISelectionBase*, std::allocator<RBX::ISelectionBase*> >;
+template class RBX::Reflection::BoundFuncDesc<class RBX::Selection,
+    class boost::shared_ptr<class std::vector<class boost::shared_ptr<class RBX::Instance>,
+        class std::allocator<class boost::shared_ptr<class RBX::Instance> > > const> __cdecl(void),
+    0>;
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sClasses>();
-template class RBX::Reflection::BoundFuncDesc<class RBX::Instance,class boost::shared_ptr<class std::vector<class boost::shared_ptr<class RBX::Instance>,class std::allocator<class boost::shared_ptr<class RBX::Instance> > > const > __cdecl(void),0>;
+template class RBX::Reflection::BoundFuncDesc<class RBX::Instance,
+    class boost::shared_ptr<class std::vector<class boost::shared_ptr<class RBX::Instance>,
+        class std::allocator<class boost::shared_ptr<class RBX::Instance> > > const> __cdecl(void),
+    0>;
 
 namespace RBX
 {
@@ -380,7 +392,8 @@ namespace RBX
 	{
 		SelectionChanged event(boost::shared_ptr<Instance>(), source);
 
-		for (std::vector<ISelectionBase*>::iterator iter = filteredSelections.begin(); iter != filteredSelections.end(); iter++)
+		for (std::vector<ISelectionBase*>::iterator iter = filteredSelections.begin(); iter != filteredSelections.end();
+		    iter++)
 		{
 			(*iter)->onSelectionChanged(event);
 		}
@@ -394,7 +407,8 @@ namespace RBX
 
 		boost::shared_ptr<std::vector<boost::shared_ptr<Instance> > > sel = selection.write();
 
-		std::vector<boost::shared_ptr<Instance>>::iterator found = std::find(sel->begin(), sel->end(), shared_from(instance));
+		std::vector<boost::shared_ptr<Instance> >::iterator found =
+		    std::find(sel->begin(), sel->end(), shared_from(instance));
 
 		if (found != sel->end())
 		{
@@ -406,12 +420,18 @@ namespace RBX
 		}
 	}
 
-}
+	template<class Class>
+	size_t ServiceProvider::doGetClassIndex()
+	{
+		static size_t index = newIndex();
+		return index;
+	}
 
-namespace RBX
-{
-	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
-	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
+	template<class Class>
+	void ServiceProvider::callDoGetClassIndex()
+	{
+		doGetClassIndex<Class>();
+	}
 
 	template const Name& Name::declare<sModel>();
 	template const Name& Name::declare<sScript>();
@@ -419,22 +439,30 @@ namespace RBX
 	template const Name& Name::declare<sChangeHistoryService>();
 	template size_t ServiceProvider::doGetClassIndex<Selection>();
 	template void ServiceProvider::callDoGetClassIndex<Selection>();
-}
 
-namespace RBX
-{
-template<class C, class D, const char* N>
-FactoryProduct<C,D,N>::FactoryProduct() : D() {}
-template<class C, class D, const char* N>
-DescribedCreatable<C,D,N>::DescribedCreatable() : Reflection::Described<C,N,FactoryProduct<C,D,N> >() {}
-template<class C, class D, const char* N>
-const Name& FactoryProduct<C,D,N>::className() { return Name::declare<N>(); }
-template<class C, class D, const char* N>
-const Name& FactoryProduct<C,D,N>::getClassName() const { return className(); }
-}
+	template<class C, class D, const char* N>
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
-namespace RBX {
-template const Name& FactoryProduct<Selection,Instance,sSelection>::getClassName() const;
-template FactoryProduct<Selection,Instance,sSelection>::FactoryProduct();
-template DescribedCreatable<Selection,Instance,sSelection>::DescribedCreatable();
+	template<class C, class D, const char* N>
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
+
+	template<class C, class D, const char* N>
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
+
+	template<class C, class D, const char* N>
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
+
+	template const Name& FactoryProduct<Selection, Instance, sSelection>::getClassName() const;
+	template FactoryProduct<Selection, Instance, sSelection>::FactoryProduct();
+	template DescribedCreatable<Selection, Instance, sSelection>::DescribedCreatable();
 }

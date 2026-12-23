@@ -10,19 +10,18 @@
 
 namespace RBX
 {
-template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const {
-    MouseCommand* command = dataModel->getWorkspace()->getCurrentMouseCommand();
-    if (command) return typeid(Tool) == typeid(*command);
-    return false;
-}
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-}
+	template<class Tool, class Base>
+	bool TToolVerb<Tool, Base>::isChecked() const
+	{
+		MouseCommand* command = dataModel->getWorkspace()->getCurrentMouseCommand();
+		if (command)
+			return typeid(Tool) == typeid(*command);
+		return false;
+	}
 
-namespace RBX {
-template bool TToolVerb<ArrowTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<NullTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<FillTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<DropperTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<ModelSetPrimaryPartTool, RunStateVerb>::isChecked() const;
+	template bool TToolVerb<ArrowTool, RunStateVerb>::isChecked() const;
+	template bool TToolVerb<NullTool, RunStateVerb>::isChecked() const;
+	template bool TToolVerb<FillTool, RunStateVerb>::isChecked() const;
+	template bool TToolVerb<DropperTool, RunStateVerb>::isChecked() const;
+	template bool TToolVerb<ModelSetPrimaryPartTool, RunStateVerb>::isChecked() const;
 }

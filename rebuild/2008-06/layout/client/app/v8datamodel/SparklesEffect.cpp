@@ -3,11 +3,7 @@
 
 namespace RBX
 {
-	Effect::Effect()
-	{
-	}
+	Effect::Effect() {}
 
-	Effect::~Effect()
-	{
-	}
+	Effect::~Effect() {}
 }

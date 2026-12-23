@@ -2,23 +2,17 @@
 #include "v8xml/XmlSerializer.h"
 #include "AppUnit58C/base64.hpp"
 #include "reflection/type.h"
-#include "util/ContentProvider.h"   // parse (0058f6c0) calls registerImageContent/MD5Hasher::convertToLegacyHash, serializeNode calls getContent
+#include "util/ContentProvider.h" // parse (0058f6c0) calls registerImageContent/MD5Hasher::convertToLegacyHash, serializeNode calls getContent
 #include "util/ImageContent.h"
 #include <G3D/format.h>
 #include <sstream>
 #include <stdexcept>
 
 static bool whitespaces[256] = {
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	1
-};
+    0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1};
 
 // 0058f230 (stores the XmlParser vtable 00831b40)
-XmlParser::XmlParser(std::streambuf* buffer)
-	: buffer(buffer)
-{
-}
+XmlParser::XmlParser(std::streambuf* buffer) : buffer(buffer) {}
 
 // 0058cab0
 void TextXmlParser::skipWhitespace()
@@ -43,8 +37,7 @@ std::string TextXmlParser::readTag()
 	{
 		lastChar = buffer->sbumpc();
 		tag += lastChar;
-	}
-	while (lastChar != '>');
+	} while (lastChar != '>');
 
 	return tag;
 }
@@ -66,8 +59,7 @@ std::string TextXmlParser::readFirstTag()
 		c = buffer->sbumpc();
 		if (buffer->sgetc() == -1)
 			throw std::runtime_error("Expected '<' but got EOF in Xml stream");
-	}
-	while (c != '<');
+	} while (c != '<');
 
 	std::string tag;
 	tag += '<';
@@ -78,8 +70,7 @@ std::string TextXmlParser::readFirstTag()
 		if (buffer->sgetc() == -1)
 			throw std::runtime_error("Expected '>' but got EOF in Xml stream");
 		tag += c;
-	}
-	while (c != '>');
+	} while (c != '>');
 
 	return tag;
 }
@@ -224,7 +215,8 @@ XmlElement* TextXmlParser::parseAttributes(const std::string& currentTag)
 
 		size_t startQuoteMarkIndex = attribute.find('\"');
 		size_t endQuoteMarkIndex = attribute.rfind('\"');
-		std::string text = decodeString(attribute.substr(startQuoteMarkIndex + 1, endQuoteMarkIndex - startQuoteMarkIndex - 1));
+		std::string text =
+		    decodeString(attribute.substr(startQuoteMarkIndex + 1, endQuoteMarkIndex - startQuoteMarkIndex - 1));
 
 		element->addAttribute(RBX::Name::lookup(attributeName), text);
 
@@ -282,7 +274,8 @@ std::auto_ptr<XmlElement> TextXmlParser::parse()
 		if (isCloseTag(currentTag))
 		{
 			if (!currentElement)
-				throw std::runtime_error(G3D::format("TextXmlParser::parse - Got close tag %s without open tag.", currentTag.c_str()));
+				throw std::runtime_error(
+				    G3D::format("TextXmlParser::parse - Got close tag %s without open tag.", currentTag.c_str()));
 
 			elements.pop();
 			if (elements.empty())
@@ -349,12 +342,14 @@ std::auto_ptr<XmlElement> TextXmlParser::parse()
 						}
 						else
 						{
-							throw std::runtime_error(G3D::format("TextXmlParser::parse - Unknown tag '%s'.", tagName.substr(0, 32).c_str()));
+							throw std::runtime_error(
+							    G3D::format("TextXmlParser::parse - Unknown tag '%s'.", tagName.substr(0, 32).c_str()));
 						}
 
 						std::string closingTag = readTag();
 						if (!isCloseTag(closingTag))
-							throw std::runtime_error(G3D::format("TextXmlParser::parse - '%s' should be a closing tag", closingTag.substr(0, 32).c_str()));
+							throw std::runtime_error(G3D::format("TextXmlParser::parse - '%s' should be a closing tag",
+							    closingTag.substr(0, 32).c_str()));
 					}
 				}
 			}
@@ -373,10 +368,7 @@ std::auto_ptr<XmlElement> TextXmlParser::parse()
 }
 
 // 0058fff0
-XmlWriter::XmlWriter(std::ostream& stream)
-	: stream(stream)
-{
-}
+XmlWriter::XmlWriter(std::ostream& stream) : stream(stream) {}
 
 // inlined at every call (writeOpenTag 0058ebd4, serializeNode 0058edc8)
 void TextXmlWriter::encodedWrite(std::ostream& stream, const std::string& text)
@@ -392,7 +384,8 @@ void TextXmlWriter::writeOpenTag(const XmlElement* element, int depth, const Xml
 
 	stream << '<' << element->getTag().name;
 
-	for (const XmlAttribute* attribute = element->getFirstAttribute(); attribute != NULL; attribute = attribute->nextSibling())
+	for (const XmlAttribute* attribute = element->getFirstAttribute(); attribute != NULL;
+	    attribute = attribute->nextSibling())
 	{
 		stream << ' ' << attribute->getTag().name << "=\"";
 		encodedWrite(stream, attribute->toString(this));
@@ -583,7 +576,7 @@ void TextXmlWriterWithEmbeddedContent::serializeNode(const XmlElement* xmlNode, 
 				}
 				else
 				{
-hash:
+				hash:
 					embeddedContent.insert(contentId);
 
 					stream << "<hash>";

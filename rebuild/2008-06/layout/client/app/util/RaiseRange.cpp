@@ -3,17 +3,16 @@
 
 namespace RBX
 {
-void RaiseRange::removeIndex(size_t removed)
-{
-	RaiseRange* range = this;
-	do
+	void RaiseRange::removeIndex(size_t removed)
 	{
-		if (range->upper > removed)
-			--range->upper;
-		if (range->index >= removed)
-			--range->index;
-		range = range->previous;
+		RaiseRange* range = this;
+		do
+		{
+			if (range->upper > removed)
+				--range->upper;
+			if (range->index >= removed)
+				--range->index;
+			range = range->previous;
+		} while (range);
 	}
-	while (range);
-}
 }

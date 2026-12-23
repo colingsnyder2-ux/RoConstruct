@@ -5,30 +5,36 @@
 #include "util/GuidRegistry.h"
 #include <G3D/Color4.h>
 #include <G3D/System.h>
-#include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
+#include <boost/thread/once.hpp> // 00557330 boost::call_once (Boostonce.cpp exact)
 #include <limits>
 
-extern "C" {
-	void fn_004d98d0();                                                 // once-init routine
-	extern long g_once_flag_0097274c;
-	extern char* g_registry_00972734;                                   // singleton registry
+extern "C"
+{
+void fn_004d98d0(); // once-init routine
+extern long g_once_flag_0097274c;
+extern char* g_registry_00972734; // singleton registry
 
-	int  __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);
-	int  __fastcall fn_005004d0(void* self, int unusedEdx, int a1, int a2, int a3);
-	int  __fastcall fn_004ea000(void* self, int unusedEdx, int a1);
-	void __fastcall fn_00598fa0(void* self, int unusedEdx, int ptr);    // ReferenceCountedPointer<Texture>::setPointer
+int __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2);
+int __fastcall fn_005004d0(void* self, int unusedEdx, int a1, int a2, int a3);
+int __fastcall fn_004ea000(void* self, int unusedEdx, int a1);
+void __fastcall fn_00598fa0(void* self, int unusedEdx, int ptr); // ReferenceCountedPointer<Texture>::setPointer
 }
 
-namespace {
-	struct LockGuard {
+namespace
+{
+	struct LockGuard
+	{
 		void* m;
+
 		explicit LockGuard(void* mm) : m(mm) { ((RBX::GuidRegistryMutex*)m)->lock(); }
+
 		~LockGuard() { ((RBX::GuidRegistryMutex*)m)->unlock(); }
 	};
 
-	struct Key {
+	struct Key
+	{
 		float x, y, z;
-		int   i;
+		int i;
 		float u, v;
 	};
 }
@@ -56,7 +62,8 @@ extern "C" int fn_004ef7b0(const float* a, int b, const float* c)
 
 	int endMarker = *(int*)(map + 0x18);
 
-	if (range[1] == endMarker) {
+	if (range[1] == endMarker)
+	{
 		// not found: create and insert
 		int mem = (int)::operator new(0x8c);
 		int obj = 0;
@@ -74,21 +81,24 @@ extern "C" int fn_004ef7b0(const float* a, int b, const float* c)
 // INFERRED: arg1 is a render-device-like object with vtable slots 0x38 (set frame) and 0x40 (draw).
 // INFERRED: callees are named only by mangled symbol, so they use the fn_ convention.
 struct Dev;
-struct Dev {
+
+struct Dev
+{
 	void** vtbl;
 };
 
-struct Pts {
+struct Pts
+{
 	float* data; // INFERRED: array of 16-byte elements (x,y,z,w)
 	int size;
 };
 
-extern const float kA;   // 0x8249f8
-extern const float kC;   // 0x819bac
-extern const float kB;   // 0x8222f0
+extern const float kA; // 0x8249f8
+extern const float kC; // 0x819bac
+extern const float kB; // 0x8222f0
 
-typedef void (__fastcall *SetFrameFn)(Dev*, int, void*);
-typedef void (__fastcall *DrawFn)(Dev*, int, void*, void*, const void*);
+typedef void(__fastcall* SetFrameFn)(Dev*, int, void*);
+typedef void(__fastcall* DrawFn)(Dev*, int, void*, void*, const void*);
 
 extern "C" void __fastcall fn_00608890(Pts* self, int unusedEdx, Dev* dev)
 {
@@ -97,7 +107,8 @@ extern "C" void __fastcall fn_00608890(Pts* self, int unusedEdx, Dev* dev)
 	void* cf = ::new (&buf[4]) G3D::CoordinateFrame;
 	((SetFrameFn)dev->vtbl[0x38 / 4])(dev, 0, cf);
 
-	for (int i = 0; i < self->size; ++i) {
+	for (int i = 0; i < self->size; ++i)
+	{
 		const float* p = self->data + i * 4;
 		float x = p[0], y = p[1], z = p[2], w = p[3];
 		buf[0] = 1.0f;
@@ -141,9 +152,14 @@ extern "C" void fn_007f25e0()
 }
 
 // INFERRED: registry layout from offsets; globals named by address.
-struct TreeNode { TreeNode* left; TreeNode* parent; TreeNode* right; };
+struct TreeNode
+{
+	TreeNode* left;
+	TreeNode* parent;
+	TreeNode* right;
+};
 
-extern "C" void __cdecl fn_004d9870();                                   // once initializer
+extern "C" void __cdecl fn_004d9870(); // once initializer
 extern "C" int __fastcall fn_004d8f10(void* self, int unusedEdx);
 extern "C" void __fastcall fn_004d83e0(void* tree, int unusedEdx, TreeNode* root); // _Tree::_Erase (decal map)
 extern "C" void __fastcall fn_004d8470(void* tree, int unusedEdx, TreeNode* root); // _Tree::_Erase (texture map)
@@ -151,14 +167,18 @@ extern "C" void __fastcall fn_004d8470(void* tree, int unusedEdx, TreeNode* root
 extern char* g_registry_00972730;
 extern long g_onceFlag_00972748;
 
-namespace {
-	struct MutexGuard {
+namespace
+{
+	struct MutexGuard
+	{
 		void* m;
+
 		explicit MutexGuard(void* mm) : m(mm) { ((RBX::GuidRegistryMutex*)m)->lock(); }
+
 		~MutexGuard() { ((RBX::GuidRegistryMutex*)m)->unlock(); }
 	};
 
-	inline void clearTree(char* tree, void (__fastcall *erase)(void*, int, TreeNode*))
+	inline void clearTree(char* tree, void(__fastcall* erase)(void*, int, TreeNode*))
 	{
 		TreeNode* head = *(TreeNode**)(tree + 0x18);
 		erase(tree, 0, head->parent);
@@ -189,17 +209,20 @@ extern "C" void fn_004db220()
 	clearTree(reg + 0x3c, fn_004d8470);
 }
 
-struct Local_004d8700 {
+struct Local_004d8700
+{
 	int f(int a, int b, int c);
 };
 
 // INFERRED: convertToValue(const std::string&, CoordinateFrame&) takes a single stack arg here (pointer to the 2-dword local)
 extern "C" bool __cdecl fn_0060a2f0(int* p);
 
-extern "C" char g_00826be8[];   // INFERRED: unnamed global at 0x00826be8 in the original
+extern "C" char g_00826be8[]; // INFERRED: unnamed global at 0x00826be8 in the original
+
 // INFERRED: the callee takes (const std::string&, CoordinateFrame&) style args; modeled as the analog's
 // pointer-to-local with the two string-ish dwords stored in the local, matching the verified analog.
-struct Local_004d8760 {
+struct Local_004d8760
+{
 	int f(int a, int b, int c);
 };
 
@@ -211,9 +234,11 @@ extern "C" Local_004d8760* __fastcall fn_004d8760(Local_004d8760* self, int unus
 	local[0] = a;
 	local[1] = b;
 	*(int*)self = 0;
-	if (!fn_0060a2f0(local)) {
+	if (!fn_0060a2f0(local))
+	{
 		int* p = (int*)((char*)self + 8);
-		if (p) {
+		if (p)
+		{
 			p[0] = local[0];
 			p[1] = local[1];
 		}
@@ -231,10 +256,12 @@ extern "C" Local_004d8760* __fastcall fn_004d8760(Local_004d8760* self, int unus
 namespace RBX
 {
 	class RunService;
+
 	namespace Reflection
 	{
 		template<class C, class Sig>
-		class SignalDesc {
+		class SignalDesc
+		{
 		public:
 			SignalDesc(const char* name, const char* arg0);
 			~SignalDesc();

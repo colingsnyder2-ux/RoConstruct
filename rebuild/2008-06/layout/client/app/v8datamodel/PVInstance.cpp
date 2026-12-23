@@ -9,29 +9,36 @@ namespace RBX
 {
 	// 0097b9b8: initializer 007f79c0 passes "CoordinateFrame" 00832b2c, "Data" 00822490, no getter, setter 00609150,
 	// functionality 0 (LEGACY) to the PropDescriptor constructor 00609410.
-	Reflection::PropDescriptor<PVInstance, G3D::CoordinateFrame> desc_CoordFrame("CoordinateFrame", "Data", NULL, &PVInstance::setPVGridOffsetLegacy, Reflection::PropertyDescriptor::LEGACY);
+	Reflection::PropDescriptor<PVInstance, G3D::CoordinateFrame> desc_CoordFrame(
+	    "CoordinateFrame", "Data", NULL, &PVInstance::setPVGridOffsetLegacy, Reflection::PropertyDescriptor::LEGACY);
 	// 0097b9d4: the descriptor setShowControllerFlag 00609a00 raises; its getter 00608950 is emitted for it. Initializer
 	// 007f7a00 passes "ControllerFlagShown" 0084296c, "Appearance" 008329ac, getter 00608950, setter 00609a00, 5 (STANDARD).
-	Reflection::PropDescriptor<PVInstance, bool> prop_ControllerFlagShown("ControllerFlagShown", "Appearance", &PVInstance::getShowControllerFlag, &PVInstance::setShowControllerFlag, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<PVInstance, bool> prop_ControllerFlagShown("ControllerFlagShown", "Appearance",
+	    &PVInstance::getShowControllerFlag, &PVInstance::setShowControllerFlag,
+	    Reflection::PropertyDescriptor::STANDARD);
 
 	// 0097b994 (setControllerType 006099e5)
-	const Reflection::EnumPropDescriptor<PVInstance, Controller::ControllerType> PVInstance::prop_ControllerType("Controller", "Behavior", &PVInstance::getControllerType, &PVInstance::setControllerType, Reflection::PropertyDescriptor::STANDARD);
+	const Reflection::EnumPropDescriptor<PVInstance, Controller::ControllerType> PVInstance::prop_ControllerType(
+	    "Controller", "Behavior", &PVInstance::getControllerType, &PVInstance::setControllerType,
+	    Reflection::PropertyDescriptor::STANDARD);
 
-#pragma warning (push)
-#pragma warning (disable : 4355) // 'this' : used in base member initializer list
+#pragma warning(push)
+#pragma warning(disable : 4355) // 'this' : used in base member initializer list
+
 	// 006098d0: vbptr +0x134 (0x830fac) when constructing the most-derived object, Instance(name) 0055b960, the
 	// Described<PVInstance> descriptor at +0x1c (classDescriptor 00585090), then the members in declaration order.
 	PVInstance::PVInstance(const char* name)
-		: Base(name),
-		  IsControllable(this, &PVInstance::computeIsControllable),
-		  IsTopFlag(this, &PVInstance::computeIsTopFlag),
-		  TopPVController(this, &PVInstance::computeTopPVController),
-		  controllerType(Controller::NO_CONTROLLER),
-		  showControllerFlag(true),
-		  legacyOffset(NULL)
+	    : Base(name),
+	      IsControllable(this, &PVInstance::computeIsControllable),
+	      IsTopFlag(this, &PVInstance::computeIsTopFlag),
+	      TopPVController(this, &PVInstance::computeTopPVController),
+	      controllerType(Controller::NO_CONTROLLER),
+	      showControllerFlag(true),
+	      legacyOffset(NULL)
 	{
 	}
-#pragma warning (pop)
+
+#pragma warning(pop)
 
 	// 006090c0: isTopLevelPVInstance 005840a0 out of line, the raw parent (+0x104, no getTypedParent assert call) passed
 	// to getTopPVController 0059a9e0.
@@ -43,7 +50,8 @@ namespace RBX
 		if (isTopLevelPVInstance())
 			return true;
 
-		return static_cast<const PVInstance*>(getParent())->getTopPVController()->getControllerType() == Controller::NO_CONTROLLER;
+		return static_cast<const PVInstance*>(getParent())->getTopPVController()->getControllerType() ==
+		       Controller::NO_CONTROLLER;
 	}
 
 	// 00609150: new CoordinateFrame (0x30, ctor 004782d0) only while no legacy offset is stored; no RBXASSERT.
@@ -61,7 +69,7 @@ namespace RBX
 		if (!isTopLevelPVInstance())
 		{
 			G3D::ReferenceCountedPointer<Controller> parentController =
-				static_cast<const PVInstance*>(getParent())->TopPVController;
+			    static_cast<const PVInstance*>(getParent())->TopPVController;
 
 			if (parentController.notNull() && parentController->getControllerType() != Controller::NO_CONTROLLER)
 			{
@@ -83,6 +91,7 @@ namespace RBX
 			raisePropertyChanged(prop_ControllerFlagShown);
 		}
 	}
+
 	// 00608960: Workspace::findWorkspace 005a3380, RootInstance::moveToPoint 005909e0.
 	void PVInstance::moveToPoint(G3D::Vector3 point)
 	{
@@ -238,57 +247,64 @@ namespace RBX
 			raisePropertyChanged(prop_ControllerType);
 		}
 	}
-}
 
-namespace RBX
-{
 	// 00609020: the body is empty. The compiler-generated member teardown gives the disassembly:
 	//   legacyOffset (boost::scoped_ptr<CoordinateFrame>, +0x19c) -> operator delete,
 	//   TopPVController (ComputeProp holding a G3D::ReferenceCountedPointer<Controller>, +0x170) ->
 	//     InterlockedDecrement, zeroWeakPointers, virtual deleting dtor,
 	//   then Instance::~Instance (0055a540).
 	// INFERRED: no explicit statements are needed in the body; the members' destructors do the work.
-	PVInstance::~PVInstance()
-	{
-	}
-}
+	PVInstance::~PVInstance() {}
 
-namespace RBX
-{
 }
 
 // INFERRED: the vendor g3d-6.09 code was built with /fp:fast; the pragma below approximates it.
 #pragma float_control(precise, off, push)
 
-namespace {
-struct Vector3 {
-    float x, y, z;
-    Vector3() : x(0.0f), y(0.0f), z(0.0f) {}
-    Vector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-    // INFERRED: float-wise copy (the original copies via the FPU, not integer moves).
-    Vector3(const Vector3& v) : x(v.x), y(v.y), z(v.z) {}
-    Vector3& operator=(const Vector3& v) { x = v.x; y = v.y; z = v.z; return *this; }
+namespace
+{
+	struct Vector3
+	{
+		float x, y, z;
 
-    // INFERRED: Vector3::zero() is inlined with its own static guard bit.
-    static const Vector3& zero() {
-        static const Vector3 v(0.0f, 0.0f, 0.0f);
-        return v;
-    }
-};
+		Vector3() : x(0.0f), y(0.0f), z(0.0f) {}
 
-struct AABB {
-    Vector3 lo;
-    Vector3 hi;
-    AABB(const Vector3& l, const Vector3& h) : lo(l), hi(h) {}
-};
+		Vector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
+
+		// INFERRED: float-wise copy (the original copies via the FPU, not integer moves).
+		Vector3(const Vector3& v) : x(v.x), y(v.y), z(v.z) {}
+
+		Vector3& operator=(const Vector3& v)
+		{
+			x = v.x;
+			y = v.y;
+			z = v.z;
+			return *this;
+		}
+
+		// INFERRED: Vector3::zero() is inlined with its own static guard bit.
+		static const Vector3& zero()
+		{
+			static const Vector3 v(0.0f, 0.0f, 0.0f);
+			return v;
+		}
+	};
+
+	struct AABB
+	{
+		Vector3 lo;
+		Vector3 hi;
+
+		AABB(const Vector3& l, const Vector3& h) : lo(l), hi(h) {}
+	};
 
 }
 
 // INFERRED: a static AABB built from two Vector3::zero() corners (24 bytes at 0x975550).
 extern "C" const AABB* fn_00583860()
 {
-    static const AABB b(Vector3::zero(), Vector3::zero());
-    return &b;
+	static const AABB b(Vector3::zero(), Vector3::zero());
+	return &b;
 }
 
 #pragma float_control(pop)
@@ -297,21 +313,29 @@ template class G3D::ReferenceCountedPointer<RBX::Controller>;
 template class RBX::Reflection::EnumDesc<enum RBX::Controller::ControllerType>;
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Controller::ControllerType>;
 template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::Controller::ControllerType> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> > >;
-template class std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> >,0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> >,0> >;
-template class std::_Vector_val<enum RBX::Controller::ControllerType,std::allocator<enum RBX::Controller::ControllerType> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> >,0> >::_Node *>;
-template class std::map<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> > >;
-template class std::vector<enum RBX::Controller::ControllerType,std::allocator<enum RBX::Controller::ControllerType> >;
+template class std::_Container_base_aux_alloc_real<
+    std::allocator<std::pair<RBX::Name const* const, enum RBX::Controller::ControllerType> > >;
+template class std::_Tmap_traits<RBX::Name const*, enum RBX::Controller::ControllerType, std::less<RBX::Name const*>,
+    std::allocator<std::pair<RBX::Name const* const, enum RBX::Controller::ControllerType> >, 0>;
+template class std::_Tree<
+    std::_Tmap_traits<RBX::Name const*, enum RBX::Controller::ControllerType, std::less<RBX::Name const*>,
+        std::allocator<std::pair<RBX::Name const* const, enum RBX::Controller::ControllerType> >, 0> >;
+template class std::_Vector_val<enum RBX::Controller::ControllerType,
+    std::allocator<enum RBX::Controller::ControllerType> >;
+template class std::allocator<std::_Tree_nod<
+    std::_Tmap_traits<RBX::Name const*, enum RBX::Controller::ControllerType, std::less<RBX::Name const*>,
+        std::allocator<std::pair<RBX::Name const* const, enum RBX::Controller::ControllerType> >, 0> >::_Node*>;
+template class std::map<RBX::Name const*, enum RBX::Controller::ControllerType, std::less<RBX::Name const*>,
+    std::allocator<std::pair<RBX::Name const* const, enum RBX::Controller::ControllerType> > >;
+template class std::vector<enum RBX::Controller::ControllerType, std::allocator<enum RBX::Controller::ControllerType> >;
 
 namespace RBX
 {
-PVInstance* PVInstance::getTopLevelPVParent()
-{
-    PVInstance* part = this;
-    while (!part->isTopLevelPVInstance())
-        part = static_cast<PVInstance*>(part->getParent());
-    return part;
-}
+	PVInstance* PVInstance::getTopLevelPVParent()
+	{
+		PVInstance* part = this;
+		while (!part->isTopLevelPVInstance())
+			part = static_cast<PVInstance*>(part->getParent());
+		return part;
+	}
 }

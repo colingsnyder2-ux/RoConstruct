@@ -8,22 +8,39 @@
 #include <stdexcept>
 #include <boost/bind.hpp>
 
-namespace RBX {
-inline const Name& Verb::getName() const { return name; }
-void recordCameraHistory(const char*, const Instance*);
-void weldInstance(boost::shared_ptr<Instance>);
-void snapInstance(boost::shared_ptr<Instance>);
+namespace RBX
+{
+	inline const Name& Verb::getName() const
+	{
+		return name;
+	}
 
-namespace Network {
-class Client { public: static bool clientIsPresent(const Instance*, bool); };
-class Server { public: static bool serverIsPresent(const Instance*, bool); };
-}
+	void recordCameraHistory(const char*, const Instance*);
+	void weldInstance(boost::shared_ptr<Instance>);
+	void snapInstance(boost::shared_ptr<Instance>);
 
-static __declspec(noinline) void checkRunPermissions(Instance* instance) {
-    if (Network::Client::clientIsPresent(instance, true) && !Network::Server::serverIsPresent(instance, true)) {
-        std::string message("Insufficinet permissions");
-        throw std::runtime_error(message);
-    }
-}
+	namespace Network
+	{
+		class Client
+		{
+		public:
+			static bool clientIsPresent(const Instance*, bool);
+		};
+
+		class Server
+		{
+		public:
+			static bool serverIsPresent(const Instance*, bool);
+		};
+	}
+
+	static __declspec(noinline) void checkRunPermissions(Instance* instance)
+	{
+		if (Network::Client::clientIsPresent(instance, true) && !Network::Server::serverIsPresent(instance, true))
+		{
+			std::string message("Insufficinet permissions");
+			throw std::runtime_error(message);
+		}
+	}
 
 }

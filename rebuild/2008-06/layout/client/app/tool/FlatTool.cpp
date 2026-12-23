@@ -7,14 +7,25 @@
 #include "v8datamodel/Workspace.h"
 #include "StandardVerbs.h"
 
-namespace RBX {
-char sFlatTool[] = "FlatTool";
-const std::string FlatTool::getCursorName() const { return "FlatCursor"; }
-MouseCommand* FlatTool::isSticky() const { return new FlatTool(workspace); }
-void FlatTool::applyToSurface(Surface* surface) {
-    surface->getPartInstance()->destroyJoints();
-    surface->flat();
-    surface->getPartInstance()->join();
-}
+namespace RBX
+{
+	char sFlatTool[] = "FlatTool";
+
+	const std::string FlatTool::getCursorName() const
+	{
+		return "FlatCursor";
+	}
+
+	MouseCommand* FlatTool::isSticky() const
+	{
+		return new FlatTool(workspace);
+	}
+
+	void FlatTool::applyToSurface(Surface* surface)
+	{
+		surface->getPartInstance()->destroyJoints();
+		surface->flat();
+		surface->getPartInstance()->join();
+	}
 
 }

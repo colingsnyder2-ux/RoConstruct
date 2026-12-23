@@ -1,28 +1,39 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 namespace std
 {
-	template<class E> struct char_traits;
+	template<class E>
+	struct char_traits;
 
-	template<> struct __declspec(dllimport) char_traits<char> {
+	template<>
+	struct __declspec(dllimport) char_traits<char>
+	{
 		static unsigned int __cdecl length(const char*) { return 0; }
+
 		static int __cdecl eof() { return -1; }
+
 		static bool __cdecl eq_int_type(const int&, const int&) { return false; }
 	};
 
-	class __declspec(dllimport) ios_base {
+	class __declspec(dllimport) ios_base
+	{
 	public:
 		int width() const { return 0; }
+
 		int width(int);
 		int flags() const;
 	};
 
-	template<class C, class T> class basic_streambuf {
+	template<class C, class T>
+	class basic_streambuf
+	{
 	public:
 		__declspec(dllimport) int sputc(C);
 		__declspec(dllimport) int sputn(const C*, int);
 	};
 
-	template<class C, class T> class basic_ios : public ios_base {
+	template<class C, class T>
+	class basic_ios : public ios_base
+	{
 	public:
 		char reserved[48];
 		C fill_character;
@@ -31,10 +42,12 @@ namespace std
 		__declspec(dllimport) void setstate(int, bool = false);
 	};
 
-	template<class C, class T> class basic_ostream
-		: virtual public basic_ios<C, T> {
+	template<class C, class T>
+	class basic_ostream : virtual public basic_ios<C, T>
+	{
 	public:
-		class sentry {
+		class sentry
+		{
 		public:
 			basic_ostream* stream;
 			bool ready;
@@ -55,31 +68,44 @@ namespace std
 			padding = stream.width() - length;
 
 		typename basic_ostream<char, T>::sentry guard(stream);
-		if (!guard.ready) {
+		if (!guard.ready)
+		{
 			state = 4;
-		} else {
-			try {
-				if ((stream.flags() & 0x1c0) != 0x40) {
-					for (; padding > 0; --padding) {
+		}
+		else
+		{
+			try
+			{
+				if ((stream.flags() & 0x1c0) != 0x40)
+				{
+					for (; padding > 0; --padding)
+					{
 						char fill = stream.fill_character;
 						int result = stream.rdbuf()->sputc(fill);
 						int end = T::eof();
-						if (T::eq_int_type(end, result)) {
+						if (T::eq_int_type(end, result))
+						{
 							state |= 4;
 							break;
 						}
 					}
 				}
 
-				if (state == 0) {
-					if (stream.rdbuf()->sputn(text, length) != length) {
+				if (state == 0)
+				{
+					if (stream.rdbuf()->sputn(text, length) != length)
+					{
 						state = 4;
-					} else {
-						for (; padding > 0; --padding) {
+					}
+					else
+					{
+						for (; padding > 0; --padding)
+						{
 							char fill = stream.fill_character;
 							int result = stream.rdbuf()->sputc(fill);
 							int end = T::eof();
-							if (T::eq_int_type(end, result)) {
+							if (T::eq_int_type(end, result))
+							{
 								state |= 4;
 								break;
 							}
@@ -88,7 +114,9 @@ namespace std
 				}
 
 				stream.width(0);
-			} catch (...) {
+			}
+			catch (...)
+			{
 				stream.setstate(4, true);
 			}
 		}
@@ -97,7 +125,6 @@ namespace std
 		return stream;
 	}
 
-	template basic_ostream<char, char_traits<char>>& __cdecl operator<<<char_traits<char>>(
-		basic_ostream<char, char_traits<char>>&,
-		const char*);
+	template basic_ostream<char, char_traits<char> >& __cdecl operator<< <char_traits<char> >(
+	    basic_ostream<char, char_traits<char> >&, const char*);
 }

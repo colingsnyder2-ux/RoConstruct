@@ -31,16 +31,17 @@ namespace RBX
 		}
 
 		template<typename Class, typename ReturnType>
-		void RefPropDescriptor<Class, ReturnType>::assignIDREF(DescribedBase* instance, const InstanceHandle& handle) const
+		void RefPropDescriptor<Class, ReturnType>::assignIDREF(
+		    DescribedBase* instance, const InstanceHandle& handle) const
 		{
 			boost::shared_ptr<Instance> target = handle.getTarget();
 			// INFERRED: static_cast (no pointer adjustment, no RTTI): every instance is identical-code folded with the
 			getset->setValue(instance, static_cast<ReturnType*>(target.get()));
 		}
 
-#define INSTANTIATE(C, R) \
-		template DescribedBase* RefPropDescriptor<C, R>::getRefValue(const DescribedBase*) const; \
-		template void RefPropDescriptor<C, R>::assignIDREF(DescribedBase*, const InstanceHandle&) const;
+#define INSTANTIATE(C, R)                                                                                              \
+	template DescribedBase* RefPropDescriptor<C, R>::getRefValue(const DescribedBase*) const;                          \
+	template void RefPropDescriptor<C, R>::assignIDREF(DescribedBase*, const InstanceHandle&) const;
 		INSTANTIATE(AutoJoint, PartInstance)
 		INSTANTIATE(Camera, Instance)
 		INSTANTIATE(Humanoid, PartInstance)

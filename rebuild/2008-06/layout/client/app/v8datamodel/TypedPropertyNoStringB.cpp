@@ -5,26 +5,26 @@
 
 namespace RBX
 {
-namespace Reflection
-{
-template<>
-std::string TypedPropertyDescriptor<G3D::CoordinateFrame>::getStringValue(const DescribedBase* instance) const
-{
-	return PropertyDescriptor::getStringValue(instance);
-}
+	namespace Reflection
+	{
+		template<>
+		std::string TypedPropertyDescriptor<G3D::CoordinateFrame>::getStringValue(const DescribedBase* instance) const
+		{
+			return PropertyDescriptor::getStringValue(instance);
+		}
 
-template<>
-std::string TypedPropertyDescriptor<BrickColor>::getStringValue(const DescribedBase* instance) const
-{
-	return PropertyDescriptor::getStringValue(instance);
-}
+		template<>
+		std::string TypedPropertyDescriptor<BrickColor>::getStringValue(const DescribedBase* instance) const
+		{
+			return PropertyDescriptor::getStringValue(instance);
+		}
 
-template<>
-bool TypedPropertyDescriptor<BrickColor>::setStringValue(DescribedBase* instance, const std::string& text) const
-{
-	hasStringValue();
-	return false;
-}
+		template<>
+		bool TypedPropertyDescriptor<BrickColor>::setStringValue(DescribedBase* instance, const std::string& text) const
+		{
+			hasStringValue();
+			return false;
+		}
 
-}
+	}
 }

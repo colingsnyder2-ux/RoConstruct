@@ -11,12 +11,14 @@ bool XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescrip
 }
 
 template<>
-void XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::displayValue(const bool& value)
+void XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::displayValue(
+    const bool& value)
 {
 	SetBool(value);
 }
 
-typedef XItem<G3D::Color3, CXTPPropertyGridItemColor, RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> > Color3ItemBase;
+typedef XItem<G3D::Color3, CXTPPropertyGridItemColor, RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >
+    Color3ItemBase;
 
 template<>
 G3D::Color3 Color3ItemBase::readValue()
@@ -41,6 +43,4 @@ void BoolItemT::writeValue(RBX::Instance* instance, const bool& value)
 	descriptor->setValue(instance, value);
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template bool BoolItemT::emptyValue();

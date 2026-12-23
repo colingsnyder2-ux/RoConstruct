@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "v8datamodel/Camera.h"
 #include "v8datamodel/Workspace.h"
@@ -14,30 +13,15 @@
 
 namespace RBX
 {
-	Reflection::EnumPropDescriptor<Camera, Camera::CameraType> desc_cameraType(
-		"CameraType",
-		"Camera",
-		&Camera::getCameraType,
-		&Camera::setCameraType,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Camera, G3D::CoordinateFrame> desc_CoordFrame(
-		"CoordinateFrame",
-		"Data",
-		&Camera::getCameraCoordinateFrame,
-		&Camera::setCameraCoordinateFrameNoLerp,
-		Reflection::PropertyDescriptor::STREAMING);
+	Reflection::EnumPropDescriptor<Camera, Camera::CameraType> desc_cameraType("CameraType", "Camera",
+	    &Camera::getCameraType, &Camera::setCameraType, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Camera, G3D::CoordinateFrame> desc_CoordFrame("CoordinateFrame", "Data",
+	    &Camera::getCameraCoordinateFrame, &Camera::setCameraCoordinateFrameNoLerp,
+	    Reflection::PropertyDescriptor::STREAMING);
 	static Reflection::PropDescriptor<Camera, G3D::CoordinateFrame> desc_Focus(
-		"Focus",
-		"Data",
-		&Camera::getCameraFocus,
-		&Camera::setCameraFocus,
-		Reflection::PropertyDescriptor::STREAMING);
-	static Reflection::RefPropDescriptor<Camera, Instance> cameraSubjectProp(
-		"CameraSubject",
-		"Camera",
-		&Camera::getCameraSubjectInstance,
-		&Camera::setCameraSubject,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "Focus", "Data", &Camera::getCameraFocus, &Camera::setCameraFocus, Reflection::PropertyDescriptor::STREAMING);
+	static Reflection::RefPropDescriptor<Camera, Instance> cameraSubjectProp("CameraSubject", "Camera",
+	    &Camera::getCameraSubjectInstance, &Camera::setCameraSubject, Reflection::PropertyDescriptor::STANDARD);
 
 	// No out-of-line copy in the binary (inlined at every call site).
 	inline void Camera::tellCameraMoved()
@@ -120,9 +104,7 @@ namespace RBX
 				return cameraSubject->zoom(in, cameraGoal, cameraFocus);
 		}
 		else if (getCameraSubjectInstance() &&
-			(cameraType == FOLLOW_CAMERA ||
-			cameraType == ATTACH_CAMERA ||
-			cameraType == TRACK_CAMERA))
+		         (cameraType == FOLLOW_CAMERA || cameraType == ATTACH_CAMERA || cameraType == TRACK_CAMERA))
 		{
 			return characterZoom(in);
 		}
@@ -209,10 +191,7 @@ namespace RBX
 		}
 		return false;
 	}
-}
 
-namespace RBX
-{
 	void __thiscall Camera::updateFocus(void)
 	{
 		if (cameraSubject)
@@ -221,30 +200,27 @@ namespace RBX
 		}
 	}
 
-}
-
-namespace RBX
-{
 	bool Camera::isFirstPersonCamera() const
 	{
 		ICameraSubject* subject = cameraSubject.get() ? dynamic_cast<ICameraSubject*>(cameraSubject.get()) : 0;
 		ICharacterSubject* character = dynamic_cast<ICharacterSubject*>(subject);
-		if (character) return character->getCursorCenterLocked();
+		if (character)
+			return character->getCursorCenterLocked();
 		return false;
 	}
-}
 
-namespace RBX
-{
 	extern const float cameraRadiansToDegrees;
-	void Camera::panUnits(int steps) {
+
+	void Camera::panUnits(int steps)
+	{
 		G3D::Vector3 look = cameraGoal.lookVector();
 		float heading = atan2(-look.z, -look.x);
 		int current = G3D::iRound(heading * 1.2732394933700562f + steps);
 		panRadians(heading - current * 0.7853981852531433f);
 	}
 
-	bool Camera::tiltUnits(int steps) {
+	bool Camera::tiltUnits(int steps)
+	{
 		float elevation = Math::getElevation(cameraGoal.lookVector());
 		int current = G3D::iRound(elevation * cameraRadiansToDegrees * 0.1f);
 		return tiltRadians((current + steps) * 0.1745329350233078f - elevation);

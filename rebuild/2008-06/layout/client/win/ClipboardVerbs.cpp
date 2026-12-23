@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "ClipboardVerbs.h"
 #include "StandardVerbs.h"
@@ -15,13 +14,21 @@
 #include "v8xml/SerializerV2.h"
 #include "v8xml/XmlSerializer.h"
 
-void use(){CutVerb x(0);}
+void use()
+{
+	CutVerb x(0);
+}
 
 using namespace RBX;
 void __cdecl collectSelection(XmlElement*, boost::shared_ptr<Instance>);
+
 namespace RBX
 {
-	inline const Name& Verb::getName() const { return name; }
+	inline const Name& Verb::getName() const
+	{
+		return name;
+	}
+
 	void recordCameraHistory(const char*, const Instance*);
 }
 
@@ -34,7 +41,8 @@ void CopyVerb::doIt(IDataState*)
 	TextXmlWriter writer(stream);
 	writer.serialize(root);
 	delete root;
-	if (OpenClipboard(AfxGetMainWnd()->m_hWnd)) {
+	if (OpenClipboard(AfxGetMainWnd()->m_hWnd))
+	{
 		EmptyClipboard();
 		std::string text = stream.str();
 		HGLOBAL memory = GlobalAlloc(GMEM_MOVEABLE, text.length() + 1);
@@ -48,8 +56,10 @@ void CopyVerb::doIt(IDataState*)
 
 void PasteVerb::doIt(IDataState* state)
 {
-	if (dataModel->findFirstChildByName("NetworkClient")) return;
-	if (!OpenClipboard(AfxGetMainWnd()->m_hWnd)) return;
+	if (dataModel->findFirstChildByName("NetworkClient"))
+		return;
+	if (!OpenClipboard(AfxGetMainWnd()->m_hWnd))
+		return;
 	HGLOBAL data = GetClipboardData(getClipboardFormat());
 	const char* text = static_cast<const char*>(GlobalLock(data));
 	std::vector<boost::shared_ptr<Instance> > instances;
@@ -73,29 +83,25 @@ void PasteVerb::doIt(IDataState* state)
 	state->setDirty(true);
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::InstanceHandle const ,
-    int> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::string const ,
-    std::string > > >;
-template class std::_Tmap_traits<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,
-    std::allocator<std::pair<RBX::InstanceHandle const ,int> >,0>;
-template class std::_Tree<std::_Tmap_traits<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,
-    std::allocator<std::pair<RBX::InstanceHandle const ,int> >,0> >;
-template class std::_Tree<std::_Tmap_traits<std::string,std::string,std::less<std::string >,
-    std::allocator<std::pair<std::string const ,std::string > >,0> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::InstanceHandle,int,
-    std::less<RBX::InstanceHandle>,std::allocator<std::pair<RBX::InstanceHandle const ,int> >,0> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<std::string,std::string,
-    std::less<std::string >,std::allocator<std::pair<std::string const ,std::string > >,0> >::_Node *>;
-template class std::map<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,
-    std::allocator<std::pair<RBX::InstanceHandle const ,int> > >;
-template class std::map<std::string,std::string,std::less<std::string >,
-    std::allocator<std::pair<std::string const ,std::string > > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::InstanceHandle const, int> > >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::string const, std::string> > >;
+template class std::_Tmap_traits<RBX::InstanceHandle, int, std::less<RBX::InstanceHandle>,
+    std::allocator<std::pair<RBX::InstanceHandle const, int> >, 0>;
+template class std::_Tree<std::_Tmap_traits<RBX::InstanceHandle, int, std::less<RBX::InstanceHandle>,
+    std::allocator<std::pair<RBX::InstanceHandle const, int> >, 0> >;
+template class std::_Tree<std::_Tmap_traits<std::string, std::string, std::less<std::string>,
+    std::allocator<std::pair<std::string const, std::string> >, 0> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::InstanceHandle, int, std::less<RBX::InstanceHandle>,
+    std::allocator<std::pair<RBX::InstanceHandle const, int> >, 0> >::_Node*>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<std::string, std::string, std::less<std::string>,
+    std::allocator<std::pair<std::string const, std::string> >, 0> >::_Node*>;
+template class std::map<RBX::InstanceHandle, int, std::less<RBX::InstanceHandle>,
+    std::allocator<std::pair<RBX::InstanceHandle const, int> > >;
+template class std::map<std::string, std::string, std::less<std::string>,
+    std::allocator<std::pair<std::string const, std::string> > >;
 
-template class boost::_bi::value<XmlElement *>;
-template class std::_Container_base_aux_alloc_real<std::allocator<XmlElement *> >;
-template class std::_Deque_map<XmlElement *,std::allocator<XmlElement *> >;
-template class std::_Deque_val<XmlElement *,std::allocator<XmlElement *> >;
-template class std::allocator<std::pair<std::string const ,std::string > >;
+template class boost::_bi::value<XmlElement*>;
+template class std::_Container_base_aux_alloc_real<std::allocator<XmlElement*> >;
+template class std::_Deque_map<XmlElement*, std::allocator<XmlElement*> >;
+template class std::_Deque_val<XmlElement*, std::allocator<XmlElement*> >;
+template class std::allocator<std::pair<std::string const, std::string> >;

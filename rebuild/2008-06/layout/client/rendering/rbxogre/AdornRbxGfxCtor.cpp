@@ -11,13 +11,16 @@
 
 namespace RBX
 {
-	namespace LDraw2Lua { std::string resolveMapPath(const char*); }   // 0055d0b0
+	namespace LDraw2Lua
+	{
+		std::string resolveMapPath(const char*);
+	} // 0055d0b0
+
 	extern Ogre::SharedPtr<Ogre::RbxFont> font2d;
 	// INFERRED: name; 0097db28 counter behind the "a3dr%d" / "loff%d" names (post-increment, then loff uses counter - 1).
 	int adornNodeCounter;
 
-	AdornRbxGfx::AdornRbxGfx(Ogre::VisualEngine* context)
-		: texture2d(""), explosionRoot(0), sparkleRoot(0)
+	AdornRbxGfx::AdornRbxGfx(Ogre::VisualEngine* context) : texture2d(""), explosionRoot(0), sparkleRoot(0)
 	{
 		visualEngine = context;
 		if (font2d.isNull())

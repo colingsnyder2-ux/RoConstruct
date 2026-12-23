@@ -3,51 +3,18 @@
 
 namespace RBX
 {
-	const float IndexBox::INDEXBOX_FACE_TO_NORMAL[6][3] =
-	{
-		{  1.0f,  0.0f,  0.0f },
-		{  0.0f,  1.0f,  0.0f },
-		{  0.0f,  0.0f,  1.0f },
-		{ -1.0f,  0.0f,  0.0f },
-		{  0.0f, -1.0f,  0.0f },
-		{  0.0f,  0.0f, -1.0f }
-	};
+	const float IndexBox::INDEXBOX_FACE_TO_NORMAL[6][3] = {{1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 1.0f},
+	    {-1.0f, 0.0f, 0.0f}, {0.0f, -1.0f, 0.0f}, {0.0f, 0.0f, -1.0f}};
 
-	const int IndexBox::INDEXBOX_FACE_TO_VERTEX[6][4] =
-	{
-		{ 1, 0, 2, 3 },
-		{ 0, 1, 5, 4 },
-		{ 0, 4, 6, 2 },
-		{ 4, 5, 7, 6 },
-		{ 2, 6, 7, 3 },
-		{ 1, 3, 7, 5 }
-	};
+	const int IndexBox::INDEXBOX_FACE_TO_VERTEX[6][4] = {
+	    {1, 0, 2, 3}, {0, 1, 5, 4}, {0, 4, 6, 2}, {4, 5, 7, 6}, {2, 6, 7, 3}, {1, 3, 7, 5}};
 
-	const int IndexBox::INDEXBOX_EDGE_TO_VERTEX_AND_NORMALS[12][4] =
-	{
-		{ 0, 2, 0, 2 },
-		{ 2, 3, 0, 4 },
-		{ 3, 1, 0, 5 },
-		{ 1, 0, 0, 1 },
-		{ 0, 4, 2, 1 },
-		{ 2, 6, 4, 2 },
-		{ 3, 7, 5, 4 },
-		{ 1, 5, 1, 5 },
-		{ 6, 4, 3, 2 },
-		{ 4, 5, 3, 1 },
-		{ 5, 7, 3, 5 },
-		{ 7, 6, 3, 4 }
-	};
+	const int IndexBox::INDEXBOX_EDGE_TO_VERTEX_AND_NORMALS[12][4] = {{0, 2, 0, 2}, {2, 3, 0, 4}, {3, 1, 0, 5},
+	    {1, 0, 0, 1}, {0, 4, 2, 1}, {2, 6, 4, 2}, {3, 7, 5, 4}, {1, 5, 1, 5}, {6, 4, 3, 2}, {4, 5, 3, 1}, {5, 7, 3, 5},
+	    {7, 6, 3, 4}};
 
-	const int IndexBox::INDEXBOX_FACE_EDGE_TO_NORMAL[6][4] =
-	{
-		{ 1, 2, 4, 5 },
-		{ 0, 5, 3, 2 },
-		{ 1, 3, 4, 0 },
-		{ 1, 5, 4, 2 },
-		{ 2, 3, 5, 0 },
-		{ 0, 4, 3, 1 }
-	};
+	const int IndexBox::INDEXBOX_FACE_EDGE_TO_NORMAL[6][4] = {
+	    {1, 2, 4, 5}, {0, 5, 3, 2}, {1, 3, 4, 0}, {1, 5, 4, 2}, {2, 3, 5, 0}, {0, 4, 3, 1}};
 
 	IndexBox::IndexBox(const G3D::Vector3& min, const G3D::Vector3& max)
 	{

@@ -6,8 +6,7 @@
 
 namespace RBX
 {
-	BlockBlockContact::BlockBlockContact(Primitive* p0, Primitive* p1)
-		: Contact(p0, p1)
+	BlockBlockContact::BlockBlockContact(Primitive* p0, Primitive* p1) : Contact(p0, p1)
 	{
 		separation = 1e9f;
 		feature[0] = -1;
@@ -65,31 +64,34 @@ namespace RBX
 // 006087a0: inKernel compares IPipelined::currentStage->getStageType() with 7, the 2008 KERNEL_STAGE, with no assertion:
 namespace RBX
 {
-void BlockBlockContact::updateConnectors()
-{
-	if (separation <= 0.0f)
+	void BlockBlockContact::updateConnectors()
 	{
-		if (inStage((IStage::StageType)7))
+		if (separation <= 0.0f)
 		{
-			matched.resize(connectors.size(), false);
-			for (int i = 0; i < connectors.size(); ++i)
-				matched[i] = false;
+			if (inStage((IStage::StageType)7))
+			{
+				matched.resize(connectors.size(), false);
+				for (int i = 0; i < connectors.size(); ++i)
+					matched[i] = false;
 
-			if (planeContact)
-				computePlaneContact();
-			else
-				loadGeoPairEdgeEdge(0, 1, feature[0] - 6, feature[1] - 6);
+				if (planeContact)
+					computePlaneContact();
+				else
+					loadGeoPairEdgeEdge(0, 1, feature[0] - 6, feature[1] - 6);
 
-			deleteUnmatchedConnectors();
+				deleteUnmatchedConnectors();
+			}
+		}
+		else
+		{
+			deleteAllConnectors();
+			feature[0] = -1;
+			feature[1] = -1;
 		}
 	}
-	else
-	{
-		deleteAllConnectors();
-		feature[0] = -1;
-		feature[1] = -1;
-	}
-}
 }
 
-void RBX::ContactManager::doStats() { spatialHash->doStats(); }
+void RBX::ContactManager::doStats()
+{
+	spatialHash->doStats();
+}

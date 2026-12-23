@@ -4,17 +4,20 @@
 #include "AppDraw/DrawAdorn.h"
 #include <G3D/Color4.h>
 
-namespace RBX {
-const char sFaceInstance[] = "FaceInstance";
-FaceInstance::FaceInstance() : face(NORM_Z_NEG) {}
-bool FaceInstance::askSetParent(const Instance* instance) const {
-    return dynamic_cast<const PartInstance*>(instance) != NULL;
-}
-}
-
 namespace RBX
 {
-	const Reflection::EnumPropDescriptor<FaceInstance, NormalId> FaceInstance::prop_Face("Face", "Data", &FaceInstance::getFace, &FaceInstance::setFace, Reflection::PropertyDescriptor::STANDARD);   // 0097b57c (init 007f7600)
+	const char sFaceInstance[] = "FaceInstance";
+
+	FaceInstance::FaceInstance() : face(NORM_Z_NEG) {}
+
+	bool FaceInstance::askSetParent(const Instance* instance) const
+	{
+		return dynamic_cast<const PartInstance*>(instance) != NULL;
+	}
+
+	const Reflection::EnumPropDescriptor<FaceInstance, NormalId> FaceInstance::prop_Face("Face", "Data",
+	    &FaceInstance::getFace, &FaceInstance::setFace,
+	    Reflection::PropertyDescriptor::STANDARD); // 0097b57c (init 007f7600)
 
 	// 005ef400
 	void FaceInstance::render3dSelect(Adorn* adorn, SelectState selectState)

@@ -17,14 +17,16 @@ namespace RBX
 	{
 		void serializeEnum(const Reflection::ConstProperty& property, RakNet::BitStream& bitStream) // 004a5a30
 		{
-			const Reflection::EnumPropertyDescriptor& prop = static_cast<const Reflection::EnumPropertyDescriptor&>(property.getDescriptor());
+			const Reflection::EnumPropertyDescriptor& prop =
+			    static_cast<const Reflection::EnumPropertyDescriptor&>(property.getDescriptor());
 			int value = prop.getIndexValue(property.getInstance());
 			bitStream.WriteBits((unsigned char*)&value, (int)prop.enumDescriptor.getEnumCountMSB() + 1);
 		}
 
-		void deserializeEnum(Reflection::Property& property, RakNet::BitStream& bitStream)       // 004a5a70
+		void deserializeEnum(Reflection::Property& property, RakNet::BitStream& bitStream) // 004a5a70
 		{
-			const Reflection::EnumPropertyDescriptor& prop = static_cast<const Reflection::EnumPropertyDescriptor&>(property.getDescriptor());
+			const Reflection::EnumPropertyDescriptor& prop =
+			    static_cast<const Reflection::EnumPropertyDescriptor&>(property.getDescriptor());
 			int value = 0;
 			if (!bitStream.ReadBits((unsigned char*)&value, (int)prop.enumDescriptor.getEnumCountMSB() + 1))
 				throw std::runtime_error("deserializeEnum failed");
@@ -32,20 +34,20 @@ namespace RBX
 				prop.setIndexValue(property.getInstance(), value);
 		}
 
-		RakNet::BitStream& operator<<(RakNet::BitStream& stream, bool value)                    // 004a5b10
+		RakNet::BitStream& operator<<(RakNet::BitStream& stream, bool value) // 004a5b10
 		{
 			stream.Write(value);
 			return stream;
 		}
 
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, bool& value)                   // 004a5b30
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, bool& value) // 004a5b30
 		{
 			if (!stream.Read(value))
 				throw std::runtime_error("BitStream >> bool failed");
 			return stream;
 		}
 
-		bool brickEq(float a, float b)                                                          // 004a5bc0
+		bool brickEq(float a, float b) // 004a5bc0
 		{
 			return a == b || fabs(a - b) <= 0.0005f;
 		}
@@ -91,52 +93,52 @@ namespace RBX
 			return true;
 		}
 
-		RakNet::BitStream& operator<<(RakNet::BitStream& stream, int value)                     // 004a61a0
+		RakNet::BitStream& operator<<(RakNet::BitStream& stream, int value) // 004a61a0
 		{
 			stream.Write(value);
 			return stream;
 		}
 
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, long& value)                   // 004a61d0
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, long& value) // 004a61d0
 		{
 			if (!stream.Read(value))
 				throw std::runtime_error("BitStream >> long failed");
 			return stream;
 		}
 
-		RakNet::BitStream& operator<<(RakNet::BitStream& stream, unsigned char value)           // 004a6350
+		RakNet::BitStream& operator<<(RakNet::BitStream& stream, unsigned char value) // 004a6350
 		{
 			stream.Write(value);
 			return stream;
 		}
 
-		RakNet::BitStream& operator<<(RakNet::BitStream& stream, float value)                   // 004a6400
+		RakNet::BitStream& operator<<(RakNet::BitStream& stream, float value) // 004a6400
 		{
 			stream.Write(value);
 			return stream;
 		}
 
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, float& value)                  // 004a6430
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, float& value) // 004a6430
 		{
 			if (!stream.Read(value))
 				throw std::runtime_error("BitStream >> float failed");
 			return stream;
 		}
 
-		RakNet::BitStream& operator<<(RakNet::BitStream& stream, double value)                  // 004a64b0
+		RakNet::BitStream& operator<<(RakNet::BitStream& stream, double value) // 004a64b0
 		{
 			stream.Write(value);
 			return stream;
 		}
 
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, double& value)                 // 004a64e0
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, double& value) // 004a64e0
 		{
 			if (!stream.Read(value))
 				throw std::runtime_error("BitStream >> double failed");
 			return stream;
 		}
 
-		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const std::string& value)      // 004a6560
+		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const std::string& value) // 004a6560
 		{
 			if (value.size() > 200000)
 				throw std::runtime_error("BitStream string write: String too long");
@@ -145,7 +147,7 @@ namespace RBX
 			return stream;
 		}
 
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, std::string& value)            // 004a6610
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, std::string& value) // 004a6610
 		{
 			unsigned int strSize;
 			if (!stream.Read(strSize))
@@ -159,7 +161,7 @@ namespace RBX
 			return stream;
 		}
 
-		void writeBrickVector(RakNet::BitStream& stream, const G3D::Vector3& value)             // 004a6700
+		void writeBrickVector(RakNet::BitStream& stream, const G3D::Vector3& value) // 004a6700
 		{
 			short x;
 			unsigned short y;
@@ -181,7 +183,7 @@ namespace RBX
 			}
 		}
 
-		void readBrickVector(RakNet::BitStream& stream, G3D::Vector3& value)                    // 004a67c0
+		void readBrickVector(RakNet::BitStream& stream, G3D::Vector3& value) // 004a67c0
 		{
 			bool compressed;
 			stream >> compressed;
@@ -210,7 +212,7 @@ namespace RBX
 			}
 		}
 
-		void rationalize(G3D::CoordinateFrame& value)                                           // 004a6a00
+		void rationalize(G3D::CoordinateFrame& value) // 004a6a00
 		{
 			if (!value.translation.isFinite())
 			{
@@ -218,11 +220,12 @@ namespace RBX
 			}
 			else
 			{
-				value.translation = G3D::clamp(G3D::Vector3(-1e+6f, -1e+6f, -1e+6f), value.translation, G3D::Vector3(1e+6f, 1e+6f, 1e+6f));
+				value.translation = G3D::clamp(
+				    G3D::Vector3(-1e+6f, -1e+6f, -1e+6f), value.translation, G3D::Vector3(1e+6f, 1e+6f, 1e+6f));
 			}
 		}
 
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::CoordinateFrame& value)   // 004a6b80
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::CoordinateFrame& value) // 004a6b80
 		{
 			readBrickVector(stream, value.translation);
 			bool axisAligned;
@@ -245,7 +248,7 @@ namespace RBX
 			return stream;
 		}
 
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::Vector3& value)           // 004a6cd0
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::Vector3& value) // 004a6cd0
 		{
 			stream >> value.x;
 			stream >> value.y;
@@ -253,10 +256,13 @@ namespace RBX
 			return stream;
 		}
 
-		template<> void serialize<std::string>(const Reflection::ConstProperty& property, RakNet::BitStream& bitStream); // 004a6d00
-		template<> void deserialize<std::string>(Reflection::Property& property, RakNet::BitStream& bitStream); // 004a6d60
+		template<>
+		void serialize<std::string>(
+		    const Reflection::ConstProperty& property, RakNet::BitStream& bitStream); // 004a6d00
+		template<>
+		void deserialize<std::string>(Reflection::Property& property, RakNet::BitStream& bitStream); // 004a6d60
 
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, BrickColor& value)             // 004a7000
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, BrickColor& value) // 004a7000
 		{
 			int index = 0;
 			if (!stream.ReadBits((unsigned char*)&index, 5))
@@ -269,7 +275,7 @@ namespace RBX
 	namespace Reflection
 	{
 		template<typename T>
-		T ConstProperty::getValue() const                                                       // 004a7460
+		T ConstProperty::getValue() const // 004a7460
 		{
 			const TypedPropertyDescriptor<T>* typed = dynamic_cast<const TypedPropertyDescriptor<T>*>(&getDescriptor());
 			if (typed == NULL)
@@ -278,7 +284,7 @@ namespace RBX
 		}
 
 		template<typename T>
-		void Property::setValue(const T& value)                                                 // 004a74c0
+		void Property::setValue(const T& value) // 004a74c0
 		{
 			const TypedPropertyDescriptor<T>* typed = dynamic_cast<const TypedPropertyDescriptor<T>*>(&getDescriptor());
 			if (typed == NULL)

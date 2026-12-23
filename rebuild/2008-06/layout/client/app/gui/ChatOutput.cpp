@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "gui/ChatOutput.h"
 #include "v8datamodel/SafeChat.h"
@@ -42,10 +39,10 @@ namespace RBX
 				messageColor = G3D::Color3::red();
 
 			adorn->drawFont2D(user, position, 12, G3D::Color4(fifo[i]->userColor, 1.0f), G3D::Color4::clear(),
-				Adorn::XALIGN_LEFT, Adorn::YALIGN_TOP, Adorn::PROPORTIONAL_SPACING);
+			    Adorn::XALIGN_LEFT, Adorn::YALIGN_TOP, Adorn::PROPORTIONAL_SPACING);
 			adorn->drawFont2D(fifo[i]->message, G3D::Vector2(position.x + width, position.y), 12,
-				G3D::Color4(messageColor, 1.0f), G3D::Color4::clear(), Adorn::XALIGN_LEFT, Adorn::YALIGN_TOP,
-				Adorn::PROPORTIONAL_SPACING);
+			    G3D::Color4(messageColor, 1.0f), G3D::Color4::clear(), Adorn::XALIGN_LEFT, Adorn::YALIGN_TOP,
+			    Adorn::PROPORTIONAL_SPACING);
 
 			position.y += 14.0f;
 		}
@@ -74,12 +71,7 @@ namespace RBX
 		return false;
 	}
 
-	ChatOutput::ChatOutput()
-		: runService(NULL),
-		players(NULL),
-		time(0.0f)
-	{
-	}
+	ChatOutput::ChatOutput() : runService(NULL), players(NULL), time(0.0f) {}
 
 	void ChatOutput::removeOldest()
 	{
@@ -120,48 +112,46 @@ namespace RBX
 		Notifier<RunService, Heartbeat>::connect(runService, this);
 		Notifier<Network::Players, Network::ChatMessage>::connect(players, this);
 	}
-}
 
-namespace RBX
-{
 	unsigned int stringHash(const std::string&);
+
 	ChatLine::ChatLine(Network::Player* player, const std::string& text, float expiry)
-		: message(text), dieTime(expiry), profane(false)
+	    : message(text),
+	      dieTime(expiry),
+	      profane(false)
 	{
 		user = player->getName();
 		Teams* teams = ServiceProvider::find<Teams>(player);
-		if (teams && teams->isTeamGame()) {
-			if (!player->getNeutral()) {
+		if (teams && teams->isTeamGame())
+		{
+			if (!player->getNeutral())
+			{
 				Team* team = teams->getTeamFromPlayer(player);
 				userColor = team ? team->getTeamColor().color3() : G3D::Color3::black();
-			} else
+			}
+			else
 				userColor = G3D::Color3::white();
-		} else
+		}
+		else
 			userColor = Color::colorFromIndex8(stringHash(user) % 8);
 	}
 
-}
-
-namespace RBX
-{
 #ifdef DEFINE_PENDING
 #endif
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *,
-	std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *,
-	std::allocator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *,
-	std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *,
-	std::allocator<RBX::Listener<RBX::RunService,RBX::Heartbeat> *> >;
-template class std::vector<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *,
-	std::allocator<RBX::Listener<RBX::Network::Players,RBX::Network::ChatMessage> *> >;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::Network::Players, RBX::Network::ChatMessage>*,
+    std::allocator<RBX::Listener<RBX::Network::Players, RBX::Network::ChatMessage>*> >;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::RunService, RBX::Heartbeat>*,
+    std::allocator<RBX::Listener<RBX::RunService, RBX::Heartbeat>*> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::Network::Players, RBX::Network::ChatMessage>*,
+    std::allocator<RBX::Listener<RBX::Network::Players, RBX::Network::ChatMessage>*> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::RunService, RBX::Heartbeat>*,
+    std::allocator<RBX::Listener<RBX::RunService, RBX::Heartbeat>*> >;
+template class std::vector<RBX::Listener<RBX::Network::Players, RBX::Network::ChatMessage>*,
+    std::allocator<RBX::Listener<RBX::Network::Players, RBX::Network::ChatMessage>*> >;
 
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::ChatLine *> >;
-template class std::_Deque_const_iterator<RBX::ChatLine *,std::allocator<RBX::ChatLine *>,1>;
-template class std::_Deque_iterator<RBX::ChatLine *,std::allocator<RBX::ChatLine *>,1>;
-template class std::deque<RBX::ChatLine *,std::allocator<RBX::ChatLine *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::ChatLine*> >;
+template class std::_Deque_const_iterator<RBX::ChatLine*, std::allocator<RBX::ChatLine*>, 1>;
+template class std::_Deque_iterator<RBX::ChatLine*, std::allocator<RBX::ChatLine*>, 1>;
+template class std::deque<RBX::ChatLine*, std::allocator<RBX::ChatLine*> >;

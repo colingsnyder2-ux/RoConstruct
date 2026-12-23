@@ -16,6 +16,7 @@
 #include "AppUnit4BC_2008/AssociationTimeStamp.h"
 #include <BitStream.h>
 #include <stdexcept>
+
 namespace RBX
 {
 	namespace Network
@@ -36,7 +37,8 @@ namespace RBX
 				}
 				else if (NetworkSettings::singleton().printPhysicsErrors)
 				{
-					StandardOut::singleton()->print(MESSAGE_WARNING, "Physics-in of unidentified %s", id.readableString(4).c_str());
+					StandardOut::singleton()->print(
+					    MESSAGE_WARNING, "Physics-in of unidentified %s", id.readableString(4).c_str());
 				}
 
 				if (part)
@@ -45,27 +47,21 @@ namespace RBX
 					{
 						if (NetworkSettings::singleton().printPhysicsErrors)
 							StandardOut::singleton()->print(
-								MESSAGE_INFO,
-								"Physics-in of part not in workspace %s",
-								id.readableString(4).c_str());
+							    MESSAGE_INFO, "Physics-in of part not in workspace %s", id.readableString(4).c_str());
 						part.reset();
 					}
 					else if (!part->getPrimitive()->getAssembly())
 					{
 						if (NetworkSettings::singleton().printPhysicsErrors)
-							StandardOut::singleton()->print(
-								MESSAGE_INFO,
-								"Physics-in of primitive with no assembly %s",
-								id.readableString(4).c_str());
+							StandardOut::singleton()->print(MESSAGE_INFO, "Physics-in of primitive with no assembly %s",
+							    id.readableString(4).c_str());
 						part.reset();
 					}
 					else if (part->getPrimitive()->getClump()->getAnchored())
 					{
 						if (NetworkSettings::singleton().printPhysicsErrors)
 							StandardOut::singleton()->print(
-								MESSAGE_INFO,
-								"Physics-in of anchored primitive %s",
-								id.readableString(4).c_str());
+							    MESSAGE_INFO, "Physics-in of anchored primitive %s", id.readableString(4).c_str());
 						part.reset();
 					}
 					else
@@ -99,10 +95,7 @@ namespace RBX
 				bitStream >> numMotors;
 				if (numMotors > 50 && NetworkSettings::singleton().printPhysicsErrors)
 					StandardOut::singleton()->print(
-						MESSAGE_WARNING,
-						"Physics-in of %s has %d motors",
-						id.readableString(4).c_str(),
-						numMotors);
+					    MESSAGE_WARNING, "Physics-in of %s has %d motors", id.readableString(4).c_str(), numMotors);
 
 				int n = numMotors;
 				Assembly* assembly;

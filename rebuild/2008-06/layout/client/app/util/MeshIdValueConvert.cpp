@@ -13,7 +13,8 @@ namespace RBX
 			if (isType<std::string>())
 			{
 				value = MeshId(boost::any_cast<std::string>(value));
-				_type = &Type::singleton<ContentId>();   // 00615761: call 0056cd80 (registry singleton<ContentId>), not singleton<MeshId> 00615490
+				_type = &Type::singleton<
+				    ContentId>(); // 00615761: call 0056cd80 (registry singleton<ContentId>), not singleton<MeshId> 00615490
 			}
 			return genericConvert<MeshId>();
 		}

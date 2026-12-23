@@ -297,10 +297,10 @@ namespace RBX
 		elasticJointK = Constants::getElasticMultiplier(elasticity) * jointK;
 	}
 
-	int Contact::contactPairMatches;           // 0097b880 (++ by BlockBlockContact 00607d3b)
-	int Contact::contactPairMisses;            // 0097b884 (++ by 00607d07)
-	int Contact::contactFeatureMatches;        // 0097b888 (++ by 00607588)
-	int Contact::contactFeatureMisses;         // 0097b88c (++ by 00607548)
+	int Contact::contactPairMatches;    // 0097b880 (++ by BlockBlockContact 00607d3b)
+	int Contact::contactPairMisses;     // 0097b884 (++ by 00607d07)
+	int Contact::contactFeatureMatches; // 0097b888 (++ by 00607588)
+	int Contact::contactFeatureMisses;  // 0097b88c (++ by 00607548)
 
 	float Contact::contactPairHitRatio()
 	{
@@ -345,7 +345,11 @@ namespace RBX
 	}
 }
 
-void RBX::Primitive::setSurfaceType(RBX::NormalId index, RBX::SurfaceType value) { if (surfaceType[index] != value) surfaceType[index] = value; }
+void RBX::Primitive::setSurfaceType(RBX::NormalId index, RBX::SurfaceType value)
+{
+	if (surfaceType[index] != value)
+		surfaceType[index] = value;
+}
 
 #define NATIVE_CLUMP_DECL
 
@@ -377,11 +381,13 @@ namespace RBX
 
 }
 
-struct S_func_005e7440 {
+struct S_func_005e7440
+{
 	char pad0[8];
 	int m_x;
 	int* f();
 };
+
 int* S_func_005e7440::f()
 {
 	return &m_x;
@@ -389,11 +395,11 @@ int* S_func_005e7440::f()
 
 namespace RBX
 {
-// 005e7ae0 (INFERRED name, see Primitive2008.h): joints.edges[i] (data at +0x38), cast to Joint.
-Joint* Primitive::getJoint(int i) const
-{
-    return rbx_static_cast<Joint*>(joints.edges[i]);
-}
+	// 005e7ae0 (INFERRED name, see Primitive2008.h): joints.edges[i] (data at +0x38), cast to Joint.
+	Joint* Primitive::getJoint(int i) const
+	{
+		return rbx_static_cast<Joint*>(joints.edges[i]);
+	}
 
 }
 
@@ -419,21 +425,19 @@ namespace RBX
 		Geometry::GeometryType type = geometry->getGeometryType();
 		return Constants::getJointK(geometry->getGridSize(), type == Geometry::GEOMETRY_BALL);
 	}
-}
 
-namespace RBX
-{
-Geometry* Primitive::newGeometry(Geometry::GeometryType geometryType)
-{
-    switch (geometryType) {
-    case Geometry::GEOMETRY_BALL:
-        return new Ball();
-    case Geometry::GEOMETRY_BLOCK:
-        return new Block();
-    default:
-        return Geometry::nullGeometry();
-    }
-}
+	Geometry* Primitive::newGeometry(Geometry::GeometryType geometryType)
+	{
+		switch (geometryType)
+		{
+		case Geometry::GEOMETRY_BALL:
+			return new Ball();
+		case Geometry::GEOMETRY_BLOCK:
+			return new Block();
+		default:
+			return Geometry::nullGeometry();
+		}
+	}
 
 }
 

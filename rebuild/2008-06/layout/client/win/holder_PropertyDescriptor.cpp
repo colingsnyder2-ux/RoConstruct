@@ -14,11 +14,18 @@
 #include "reflection/reflection.h"
 #include "reflection/Metadata.h"
 
-typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,CLuaHtmlView::Binder>,boost::_bi::list1<boost::_bi::value<boost::shared_ptr<CLuaHtmlView::Binder> > > > F;
+typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, CLuaHtmlView::Binder>,
+    boost::_bi::list1<boost::_bi::value<boost::shared_ptr<CLuaHtmlView::Binder> > > >
+    F;
 // INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
 #pragma auto_inline(off)
 #pragma inline_depth(0)
-void c2770_FunctorInst_0042b950_1(F g) { boost::function0<void, std::allocator<boost::function_base> > f(g); }
+
+void c2770_FunctorInst_0042b950_1(F g)
+{
+	boost::function0<void, std::allocator<boost::function_base> > f(g);
+}
+
 #pragma inline_depth()
 #pragma auto_inline(on)
 
@@ -28,9 +35,10 @@ extern "C" int __fastcall fn_0041a820(void* self, int unusedEdx, int a1);
 // vtable at +0, 'held' (the boost::function) at +8. Its copy constructor is fn_0041a820,
 // a real __thiscall constructor that returns 'this'. It is declared but not defined here,
 // so the compiler emits a thiscall (no edx setup) and uses the returned this in eax.
-struct HolderFn {
-    char data[0x28];
-    HolderFn(const void* value);
+struct HolderFn
+{
+	char data[0x28];
+	HolderFn(const void* value);
 };
 
 // Alias the member-constructor symbol to the fixed-convention fn_ name.
@@ -40,133 +48,160 @@ struct HolderFn {
 // virtual placeholder* clone() const { return new holder(held); }
 extern "C" void* __fastcall fn_0041a890(void* self, int unusedEdx)
 {
-    return new HolderFn((const char*)self + 8);
+	return new HolderFn((const char*)self + 8);
 }
 
 // INFERRED: boost::shared_ptr<T> ctor(T* p): sp_counted_base_impl<T*, checked_deleter<T>> with use=1, weak=1, ptr at +0xc.
 
-struct CountedBase {
-    int use;
-    int weak;
-    void* ptr;
-    virtual ~CountedBase() {}
-    virtual void dispose() {}
-    virtual void destroy() {}
+struct CountedBase
+{
+	int use;
+	int weak;
+	void* ptr;
+
+	virtual ~CountedBase() {}
+
+	virtual void dispose() {}
+
+	virtual void destroy() {}
 };
 
-struct SharedPtrHolder {
-    CountedBase* pn;
+struct SharedPtrHolder
+{
+	CountedBase* pn;
 };
 
 extern "C" SharedPtrHolder* __fastcall fn_0041ae30(SharedPtrHolder* self, int unusedEdx, void* p)
 {
-    self->pn = 0;
-    CountedBase* c = (CountedBase*)::operator new(0x10);
-    if (c) {
-        c->use = 1;
-        c->weak = 1;
-        c->ptr = p;
-    }
-    self->pn = c;
-    return self;
+	self->pn = 0;
+	CountedBase* c = (CountedBase*)::operator new(0x10);
+	if (c)
+	{
+		c->use = 1;
+		c->weak = 1;
+		c->ptr = p;
+	}
+	self->pn = c;
+	return self;
 }
 
 // INFERRED: this is a boost::signals connect() wrapper that forwards to
 // signal_base_impl::connect_slot(slot_any, name_any, shared_ptr<data_t>, at).
 // Boost types are modelled as opaque structs because no headers were available.
 
-struct SigConnection {          // returned through the hidden pointer (arg1)
-    int pad0;
-    int body;
-    int count;
-    char controlling;
+struct SigConnection
+{ // returned through the hidden pointer (arg1)
+	int pad0;
+	int body;
+	int count;
+	char controlling;
 };
 
-struct SlotData {
-    char pad[8];
-    int  func;                  // +8: function being wrapped
+struct SlotData
+{
+	char pad[8];
+	int func; // +8: function being wrapped
 };
 
-struct SlotBase {               // boost::signals::detail::slot_base
-    struct Data { char pad[0x1c]; } *dummy;
+struct SlotBase
+{ // boost::signals::detail::slot_base
+
+	struct Data
+	{
+		char pad[0x1c];
+	}* dummy;
 };
 
-struct SlotObj {
-    char* data;                 // shared_ptr<data_t>::px, checked at +0x1c
+struct SlotObj
+{
+	char* data; // shared_ptr<data_t>::px, checked at +0x1c
 };
 
-struct SpCountBase {
-    virtual void dispose() = 0;
-    virtual void destroy() = 0;
+struct SpCountBase
+{
+	virtual void dispose() = 0;
+	virtual void destroy() = 0;
 };
 
-struct SharedPtrInt {
-    int*         px;
-    SpCountBase* pn;
+struct SharedPtrInt
+{
+	int* px;
+	SpCountBase* pn;
 };
 
-struct AnyHolder {
-    struct Placeholder { virtual ~Placeholder() {} } *content;
+struct AnyHolder
+{
+	struct Placeholder
+	{
+		virtual ~Placeholder() {}
+	}* content;
 };
 
 struct SignalImpl;
 
-struct SignalOwner {
-    SignalImpl* impl;
+struct SignalOwner
+{
+	SignalImpl* impl;
 };
 
-extern "C" void  __cdecl fn_0047d410(void* sp, void* a, void* b);
-extern "C" void  __fastcall fn_0042b220(void* anyOut, int unusedEdx, void* func);
-extern "C" void  __fastcall fn_004915b0(void* slot, int unusedEdx, void* retSharedPtr);
-extern "C" void  __fastcall fn_0056a900(SignalImpl* self, int unusedEdx,
-                                        SigConnection* result, void* slotAny,
-                                        void* nameAny, void* dataPtr0, void* dataPtr1,
-                                        int at);
+extern "C" void __cdecl fn_0047d410(void* sp, void* a, void* b);
+extern "C" void __fastcall fn_0042b220(void* anyOut, int unusedEdx, void* func);
+extern "C" void __fastcall fn_004915b0(void* slot, int unusedEdx, void* retSharedPtr);
+extern "C" void __fastcall fn_0056a900(SignalImpl* self, int unusedEdx, SigConnection* result, void* slotAny,
+    void* nameAny, void* dataPtr0, void* dataPtr1, int at);
 
-extern "C" SigConnection* __fastcall fn_0042b400(SignalOwner* self, int unusedEdx,
-                                                 SigConnection* result, int* group,
-                                                 SlotObj* slot, int at)
+extern "C" SigConnection* __fastcall fn_0042b400(
+    SignalOwner* self, int unusedEdx, SigConnection* result, int* group, SlotObj* slot, int at)
 {
-    char* d = slot->data;
-    if (d == 0 || *(int*)(d + 8) == 0) {
-        result->body = 0;
-        result->count = 0;
-        result->controlling = 0;
-        return result;
-    }
+	char* d = slot->data;
+	if (d == 0 || *(int*)(d + 8) == 0)
+	{
+		result->body = 0;
+		result->count = 0;
+		result->controlling = 0;
+		return result;
+	}
 
-    int* raw = (int*)::operator new(4);
-    if (raw) {
-        *raw = *group;
-    }
+	int* raw = (int*)::operator new(4);
+	if (raw)
+	{
+		*raw = *group;
+	}
 
-    SharedPtrInt nameSp;
-    nameSp.px = raw;
-    ::new (&nameSp.pn) boost::detail::shared_count((int*)(raw));
-    fn_0047d410(&nameSp, raw, raw);
+	SharedPtrInt nameSp;
+	nameSp.px = raw;
+	::new (&nameSp.pn) boost::detail::shared_count((int*)(raw));
+	fn_0047d410(&nameSp, raw, raw);
 
-    AnyHolder slotAny;
-    fn_0042b220(&slotAny, 0, (char*)slot + 8);
+	AnyHolder slotAny;
+	fn_0042b220(&slotAny, 0, (char*)slot + 8);
 
-    struct { void* px; void* pn; } data;
-    fn_004915b0(slot, 0, &data);
+	struct
+	{
+		void* px;
+		void* pn;
+	} data;
 
-    fn_0056a900(self->impl, 0, result, &slotAny, &nameSp, data.px, data.pn, at);
+	fn_004915b0(slot, 0, &data);
 
-    if (slotAny.content) {
-        delete slotAny.content;
-    }
+	fn_0056a900(self->impl, 0, result, &slotAny, &nameSp, data.px, data.pn, at);
 
-    if (nameSp.pn) {
-        nameSp.pn->dispose();
-        nameSp.pn->destroy();
-    }
-    return result;
+	if (slotAny.content)
+	{
+		delete slotAny.content;
+	}
+
+	if (nameSp.pn)
+	{
+		nameSp.pn->dispose();
+		nameSp.pn->destroy();
+	}
+	return result;
 }
 
 struct Flag
 {
-    bool value;
+	bool value;
 };
 
 // INFERRED: unknown global whose address is stored into *destination (vtable/type-info like object).
@@ -180,15 +215,15 @@ extern "C" int __cdecl fn_0042b550(const void* source, void* destination, int op
 // INFERRED: the target is a functor-manager style routine (source, destination, operation).
 extern "C" void __cdecl fn_0042b870(const void* source, void* destination, int operation)
 {
-    if (operation != 3)
-    {
-        Flag flag = { false };
-        fn_0042b550(source, destination, operation, flag);
-    }
-    else
-    {
-        *static_cast<const void**>(destination) = g_0092e9b8;
-    }
+	if (operation != 3)
+	{
+		Flag flag = {false};
+		fn_0042b550(source, destination, operation, flag);
+	}
+	else
+	{
+		*static_cast<const void**>(destination) = g_0092e9b8;
+	}
 }
 
-template class RBX::Reflection::BoundFuncDesc<class DHTMLWindow,void __cdecl(void),0>;
+template class RBX::Reflection::BoundFuncDesc<class DHTMLWindow, void __cdecl(void), 0>;

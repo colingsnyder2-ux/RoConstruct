@@ -11,13 +11,12 @@ namespace RBX
 		{
 			const float inset;
 			const float shoulderInset;
+
 		public:
-			DeformFrontBack(float inset, float shoulderInset)
-				: inset(inset),
-				  shoulderInset(shoulderInset)
-			{
-			}
-			void operator()(G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2& tex, const G3D::Vector3&, const G3D::Vector2int16&)
+			DeformFrontBack(float inset, float shoulderInset) : inset(inset), shoulderInset(shoulderInset) {}
+
+			void operator()(
+			    G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2& tex, const G3D::Vector3&, const G3D::Vector2int16&)
 			{
 				if (vertex.x > 0)
 					vertex.x -= inset;
@@ -46,13 +45,12 @@ namespace RBX
 		{
 			const float inset;
 			const float shoulderInset;
+
 		public:
-			DeformSide(float inset, float shoulderInset)
-				: inset(inset),
-				  shoulderInset(shoulderInset)
-			{
-			}
-			void operator()(G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2&, const G3D::Vector3&, const G3D::Vector2int16&)
+			DeformSide(float inset, float shoulderInset) : inset(inset), shoulderInset(shoulderInset) {}
+
+			void operator()(
+			    G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2&, const G3D::Vector3&, const G3D::Vector2int16&)
 			{
 				if (vertex.x > 0)
 					vertex.x -= inset;
@@ -72,13 +70,12 @@ namespace RBX
 		{
 			const float inset;
 			const float shoulderInset;
+
 		public:
-			DeformTop(float inset, float shoulderInset)
-				: inset(inset),
-				  shoulderInset(shoulderInset)
-			{
-			}
-			void operator()(G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2& tex, const G3D::Vector3&, const G3D::Vector2int16&)
+			DeformTop(float inset, float shoulderInset) : inset(inset), shoulderInset(shoulderInset) {}
+
+			void operator()(
+			    G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2& tex, const G3D::Vector3&, const G3D::Vector2int16&)
 			{
 				if (vertex.x > 0)
 				{
@@ -98,7 +95,8 @@ namespace RBX
 		};
 
 		template<>
-		void LevelBuilder::buildFace<NORM_X, DeformSide>(DeformSide function, G3D::Rect2D rect, const float depth, G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis, G3D::Vector2int16 divisions)
+		void LevelBuilder::buildFace<NORM_X, DeformSide>(DeformSide function, G3D::Rect2D rect, const float depth,
+		    G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis, G3D::Vector2int16 divisions)
 		{
 			const G3D::Vector3 size = G3D::abs(faceToObject<NORM_X>(halfSize));
 
@@ -130,7 +128,8 @@ namespace RBX
 					const G3D::Vector2 tex = texCoord * 0.5f;
 					const G3D::Vector3 objectNormal = uvwToObject<NORM_X>(normal);
 					const G3D::Vector3 objectPosition = uvwToObject<NORM_X>(position);
-					vertices[(divisions.y + 1) * i + j] = RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
+					vertices[(divisions.y + 1) * i + j] =
+					    RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
 
 					y += positionStep.y;
 					v += textureStep.y;
@@ -156,7 +155,8 @@ namespace RBX
 		}
 
 		template<>
-		void LevelBuilder::buildFace<NORM_Y, DeformTop>(DeformTop function, G3D::Rect2D rect, const float depth, G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis, G3D::Vector2int16 divisions)
+		void LevelBuilder::buildFace<NORM_Y, DeformTop>(DeformTop function, G3D::Rect2D rect, const float depth,
+		    G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis, G3D::Vector2int16 divisions)
 		{
 			const G3D::Vector3 size = G3D::abs(faceToObject<NORM_Y>(halfSize));
 
@@ -188,7 +188,8 @@ namespace RBX
 					const G3D::Vector2 tex = texCoord * 0.5f;
 					const G3D::Vector3 objectNormal = uvwToObject<NORM_Y>(normal);
 					const G3D::Vector3 objectPosition = uvwToObject<NORM_Y>(position);
-					vertices[(divisions.y + 1) * i + j] = RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
+					vertices[(divisions.y + 1) * i + j] =
+					    RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
 
 					y += positionStep.y;
 					v += textureStep.y;
@@ -214,7 +215,9 @@ namespace RBX
 		}
 
 		template<>
-		void LevelBuilder::buildFace<NORM_Z, DeformFrontBack>(DeformFrontBack function, G3D::Rect2D rect, const float depth, G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis, G3D::Vector2int16 divisions)
+		void LevelBuilder::buildFace<NORM_Z, DeformFrontBack>(DeformFrontBack function, G3D::Rect2D rect,
+		    const float depth, G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis,
+		    G3D::Vector2int16 divisions)
 		{
 			const G3D::Vector3 size = G3D::abs(faceToObject<NORM_Z>(halfSize));
 
@@ -246,7 +249,8 @@ namespace RBX
 					const G3D::Vector2 tex = texCoord * 0.5f;
 					const G3D::Vector3 objectNormal = uvwToObject<NORM_Z>(normal);
 					const G3D::Vector3 objectPosition = uvwToObject<NORM_Z>(position);
-					vertices[(divisions.y + 1) * i + j] = RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
+					vertices[(divisions.y + 1) * i + j] =
+					    RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
 
 					y += positionStep.y;
 					v += textureStep.y;
@@ -272,7 +276,8 @@ namespace RBX
 		}
 
 		template<>
-		void LevelBuilder::buildFace<NORM_X_NEG, DeformSide>(DeformSide function, G3D::Rect2D rect, const float depth, G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis, G3D::Vector2int16 divisions)
+		void LevelBuilder::buildFace<NORM_X_NEG, DeformSide>(DeformSide function, G3D::Rect2D rect, const float depth,
+		    G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis, G3D::Vector2int16 divisions)
 		{
 			const G3D::Vector3 size = G3D::abs(faceToObject<NORM_X_NEG>(halfSize));
 
@@ -304,7 +309,8 @@ namespace RBX
 					const G3D::Vector2 tex = texCoord * 0.5f;
 					const G3D::Vector3 objectNormal = uvwToObject<NORM_X_NEG>(normal);
 					const G3D::Vector3 objectPosition = uvwToObject<NORM_X_NEG>(position);
-					vertices[(divisions.y + 1) * i + j] = RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
+					vertices[(divisions.y + 1) * i + j] =
+					    RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
 
 					y += positionStep.y;
 					v += textureStep.y;
@@ -330,7 +336,9 @@ namespace RBX
 		}
 
 		template<>
-		void LevelBuilder::buildFace<NORM_Z_NEG, DeformFrontBack>(DeformFrontBack function, G3D::Rect2D rect, const float depth, G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis, G3D::Vector2int16 divisions)
+		void LevelBuilder::buildFace<NORM_Z_NEG, DeformFrontBack>(DeformFrontBack function, G3D::Rect2D rect,
+		    const float depth, G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis,
+		    G3D::Vector2int16 divisions)
 		{
 			const G3D::Vector3 size = G3D::abs(faceToObject<NORM_Z_NEG>(halfSize));
 
@@ -362,7 +370,8 @@ namespace RBX
 					const G3D::Vector2 tex = texCoord * 0.5f;
 					const G3D::Vector3 objectNormal = uvwToObject<NORM_Z_NEG>(normal);
 					const G3D::Vector3 objectPosition = uvwToObject<NORM_Z_NEG>(position);
-					vertices[(divisions.y + 1) * i + j] = RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
+					vertices[(divisions.y + 1) * i + j] =
+					    RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
 
 					y += positionStep.y;
 					v += textureStep.y;
@@ -431,7 +440,8 @@ namespace RBX
 		TorsoMesh::TorsoMesh(const G3D::Vector3& size, NormalId decalFace)
 		{
 			float shoulderInset = size.z * 0.3f;
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level = new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
+			    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
 			levels.push_back(level);
 
 			TorsoBuilder builder(level, size, RenderSurfaceTypes(), bevel, shoulderInset);
@@ -441,7 +451,8 @@ namespace RBX
 		TorsoMesh::TorsoMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
 		{
 			float shoulderInset = size.z * 0.3f;
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level = new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
+			    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
 			levels.push_back(level);
 
 			TorsoBuilder builder(level, size, RenderSurfaceTypes(), bevel, shoulderInset);

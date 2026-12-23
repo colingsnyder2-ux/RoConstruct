@@ -9,10 +9,6 @@
 #include <boost/any.hpp>
 #include "reflection/type.h"
 
-template void std::_Uninit_fill_n<RBX::Reflection::Value *,unsigned int,RBX::Reflection::Value,std::allocator<RBX::Reflection::Value> >(
-	RBX::Reflection::Value *,
-	unsigned int,
-	RBX::Reflection::Value const &,
-	std::allocator<RBX::Reflection::Value> &,
-	std::_Nonscalar_ptr_iterator_tag,
-	std::_Range_checked_iterator_tag);
+template void std::_Uninit_fill_n<RBX::Reflection::Value*, unsigned int, RBX::Reflection::Value,
+    std::allocator<RBX::Reflection::Value> >(RBX::Reflection::Value*, unsigned int, RBX::Reflection::Value const&,
+    std::allocator<RBX::Reflection::Value>&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);

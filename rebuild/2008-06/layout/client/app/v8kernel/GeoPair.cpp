@@ -121,7 +121,7 @@ namespace RBX
 		float bodyNormalDot = body0Normal.dot(body1Normal);
 		float compareResult = 1.0f - bodyNormalDot * bodyNormalDot;
 		_params.normal = -Math::getWorldNormal(this->pairData.planeID, body1PV.rotation);
-		if ( compareResult > 0.00001 )
+		if (compareResult > 0.00001)
 		{
 			float body1Dot = -bodyWorldSpaceDelta.dot(body1Normal);
 			float body0Dot = bodyWorldSpaceDelta.dot(body0Normal);
@@ -154,7 +154,7 @@ namespace RBX
 		float body0Dot = bodyWorldSpaceDelta.dot(body0Normal);
 		float body1Dot = -bodyWorldSpaceDelta.dot(body1Normal);
 		float compareResult = 1.0f - bodyNormalDot * bodyNormalDot;
-		if ( compareResult > 0.000001f )
+		if (compareResult > 0.000001f)
 		{
 			float bodyDotCalc1 = (body0Dot + body1Dot * bodyNormalDot) * (1.0f / compareResult);
 			float bodyDotCalc2 = (body1Dot + body0Dot * bodyNormalDot) * (1.0f / compareResult);
@@ -163,7 +163,6 @@ namespace RBX
 			_params.position = (body1NormalDotCalc + body0NormalDotCalc) * 0.5f;
 			_params.normal = body0NormalDotCalc - body1NormalDotCalc;
 			_params.length = -_params.normal.unitize();
-
 		}
 		else
 		{

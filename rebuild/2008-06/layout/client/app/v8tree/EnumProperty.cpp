@@ -24,56 +24,66 @@
 #include "G3D/format.h"
 #include "lua.h"
 
-namespace boost { template<> G3D::Vector3 any_cast<G3D::Vector3>(const any&); }
+namespace boost
+{
+	template<>
+	G3D::Vector3 any_cast<G3D::Vector3>(const any&);
+}
 
-namespace RBX { namespace Reflection {
-		template<> std::string& Value::convert<std::string>() {
-			if (isType<bool>()) {
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<>
+		std::string& Value::convert<std::string>()
+		{
+			if (isType<bool>())
+			{
 				value = StringConverter<bool>::convertToString(cast<bool>());
 				_type = &Type::singleton<bool>();
 			}
-			if (isType<int>()) {
+			if (isType<int>())
+			{
 				value = StringConverter<int>::convertToString(cast<int>());
 				_type = &Type::singleton<int>();
 			}
-			if (isType<float>()) {
+			if (isType<float>())
+			{
 				value = StringConverter<float>::convertToString(cast<float>());
 				_type = &Type::singleton<float>();
 			}
-			if (isType<double>()) {
+			if (isType<double>())
+			{
 				value = StringConverter<double>::convertToString(cast<double>());
 				_type = &Type::singleton<double>();
 			}
-			if (isType<G3D::Vector3>()) {
-				value = StringConverter<G3D::Vector3>::convertToString(boost::any_cast<G3D::Vector3>(static_cast<const boost::any&>(value)));
+			if (isType<G3D::Vector3>())
+			{
+				value = StringConverter<G3D::Vector3>::convertToString(
+				    boost::any_cast<G3D::Vector3>(static_cast<const boost::any&>(value)));
 				_type = &Type::singleton<G3D::Vector3>();
 			}
 			std::string* result = boost::any_cast<std::string>(&value);
-			if (!result) throw std::runtime_error("Unable to cast value to std::string");
+			if (!result)
+				throw std::runtime_error("Unable to cast value to std::string");
 			return *result;
 		}
 
-		template<class T> T Value::get() const
+		template<class T>
+		T Value::get() const
 		{
 			if (isType<T>())
 				return boost::any_cast<const T&>(value);
 			Value copy(*this);
 			return copy.convert<T>();
 		}
-		// Explicit instantiations: they give this file the same symbols as the original object,
-		// where other files used them. Likely removable once the whole client links and those users exist.
+
 		template G3D::Vector3 Value::get<G3D::Vector3>() const;
 		template double Value::get<double>() const;
 		template G3D::Vector2int16 Value::get<G3D::Vector2int16>() const;
 		template BrickColor Value::get<BrickColor>() const;
 		template boost::shared_ptr<DescribedBase> Value::get<boost::shared_ptr<DescribedBase> >() const;
 
-	} }
-
-namespace RBX
-{
-	namespace Reflection
-	{
 		template<>
 		std::string TypedPropertyDescriptor<bool>::getStringValue(const DescribedBase* instance) const
 		{
@@ -117,7 +127,8 @@ namespace RBX
 		}
 
 		template<>
-		bool TypedPropertyDescriptor<G3D::Vector3>::setStringValue(DescribedBase* instance, const std::string& text) const
+		bool TypedPropertyDescriptor<G3D::Vector3>::setStringValue(
+		    DescribedBase* instance, const std::string& text) const
 		{
 			G3D::Vector3 value;
 			if (StringConverter<G3D::Vector3>::convertToValue(text, value))
@@ -135,7 +146,8 @@ namespace RBX
 		}
 
 		template<>
-		void TypedPropertyDescriptor<float>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		void TypedPropertyDescriptor<float>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
 			if (!element->isXsiNil())
 			{
@@ -164,7 +176,8 @@ namespace RBX
 		}
 
 		template<>
-		void TypedPropertyDescriptor<BrickColor>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		void TypedPropertyDescriptor<BrickColor>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
 			if (!element->isXsiNil())
 			{
@@ -187,14 +200,12 @@ namespace RBX
 			return getValue(b) == value;
 		}
 
-		template class TypedPropertyDescriptor<float>; // emits the equalValues specialization through the vtable (as TPD_double.cpp)
+		template class TypedPropertyDescriptor<
+		    float>; // emits the equalValues specialization through the vtable (as TPD_double.cpp)
 
-	}
-
-	namespace Reflection
-	{
 		template<>
-		void TypedPropertyDescriptor<std::string>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		void TypedPropertyDescriptor<std::string>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
 			if (!element->isXsiNil())
 			{
@@ -213,14 +224,16 @@ namespace RBX
 		}
 
 		template<>
-		bool TypedPropertyDescriptor<std::string>::setStringValue(DescribedBase* instance, const std::string& text) const
+		bool TypedPropertyDescriptor<std::string>::setStringValue(
+		    DescribedBase* instance, const std::string& text) const
 		{
 			setValue(instance, text);
 			return true;
 		}
 
 		template<>
-		void TypedPropertyDescriptor<G3D::Vector3>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		void TypedPropertyDescriptor<G3D::Vector3>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
 			if (!element->isXsiNil())
 			{
@@ -240,10 +253,6 @@ namespace RBX
 			}
 		}
 
-	}
-
-	namespace Reflection
-	{
 		template<>
 		const Type& Type::singleton<DescribedBase*>()
 		{
@@ -251,13 +260,6 @@ namespace RBX
 			return type;
 		}
 
-	}
-}
-
-namespace RBX
-{
-	namespace Reflection
-	{
 		template<>
 		std::string TypedPropertyDescriptor<G3D::Color3>::getStringValue(const DescribedBase* instance) const
 		{
@@ -265,7 +267,8 @@ namespace RBX
 		}
 
 		template<>
-		bool TypedPropertyDescriptor<G3D::Color3>::setStringValue(DescribedBase* instance, const std::string& text) const
+		bool TypedPropertyDescriptor<G3D::Color3>::setStringValue(
+		    DescribedBase* instance, const std::string& text) const
 		{
 			G3D::Color3 value;
 			if (StringConverter<G3D::Color3>::convertToValue(text, value))
@@ -319,7 +322,8 @@ namespace RBX
 		}
 
 		template<>
-		bool TypedPropertyDescriptor<Soundscape::SoundId>::setStringValue(DescribedBase* instance, const std::string& text) const
+		bool TypedPropertyDescriptor<Soundscape::SoundId>::setStringValue(
+		    DescribedBase* instance, const std::string& text) const
 		{
 			Soundscape::SoundId value;
 			if (StringConverter<Soundscape::SoundId>::convertToValue(text, value))
@@ -338,7 +342,8 @@ namespace RBX
 		}
 
 		template<>
-		void TypedPropertyDescriptor<G3D::Color3>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		void TypedPropertyDescriptor<G3D::Color3>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
 			if (!element->isXsiNil())
 			{
@@ -367,7 +372,8 @@ namespace RBX
 		}
 
 		template<>
-		void TypedPropertyDescriptor<ContentId>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		void TypedPropertyDescriptor<ContentId>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
 			if (!element->isXsiNil())
 			{
@@ -378,7 +384,8 @@ namespace RBX
 		}
 
 		template<>
-		void TypedPropertyDescriptor<TextureId>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		void TypedPropertyDescriptor<TextureId>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
 			if (!element->isXsiNil())
 			{
@@ -392,7 +399,8 @@ namespace RBX
 		}
 
 		template<>
-		void TypedPropertyDescriptor<MeshId>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		void TypedPropertyDescriptor<MeshId>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
 			if (!element->isXsiNil())
 			{
@@ -405,10 +413,6 @@ namespace RBX
 			}
 		}
 
-	}
-}
-
-namespace RBX { namespace Reflection {
 		template<>
 		boost::shared_ptr<Instance>& Value::convert<boost::shared_ptr<Instance> >()
 		{
@@ -443,21 +447,34 @@ namespace RBX { namespace Reflection {
 			return *val;
 		}
 
-}}
-
-namespace RBX { namespace Reflection {
-		template<> float& Value::convert<float>() {
-			if (isType<int>()) { value = (float)boost::any_cast<int>(value); _type = &Type::singleton<float>(); }
-			if (isType<double>()) { value = (float)boost::any_cast<double>(value); _type = &Type::singleton<float>(); }
-			if (isType<bool>()) { value = (float)(int)(boost::any_cast<bool>(value) != 0); _type = &Type::singleton<float>(); }
+		template<>
+		float& Value::convert<float>()
+		{
+			if (isType<int>())
+			{
+				value = (float)boost::any_cast<int>(value);
+				_type = &Type::singleton<float>();
+			}
+			if (isType<double>())
+			{
+				value = (float)boost::any_cast<double>(value);
+				_type = &Type::singleton<float>();
+			}
+			if (isType<bool>())
+			{
+				value = (float)(int)(boost::any_cast<bool>(value) != 0);
+				_type = &Type::singleton<float>();
+			}
 			return genericConvert<float>();
 		}
-}}
+	}
+}
 
 namespace boost
 {
 	template<>
-	shared_ptr<RBX::Reflection::DescribedBase> __cdecl static_pointer_cast<RBX::Reflection::DescribedBase, RBX::Instance>(const shared_ptr<RBX::Instance>& r)
+	shared_ptr<RBX::Reflection::DescribedBase> __cdecl static_pointer_cast<RBX::Reflection::DescribedBase,
+	    RBX::Instance>(const shared_ptr<RBX::Instance>& r)
 	{
 		return shared_ptr<RBX::Reflection::DescribedBase>(r, boost::detail::static_cast_tag());
 	}
@@ -467,23 +484,23 @@ namespace boost
 namespace RBX
 {
 	class Instance;
-	namespace Reflection
-	{
-		class DescribedBase;
-	}
 
 	namespace Reflection
 	{
+		class DescribedBase;
+
 		template<>
 		boost::shared_ptr<DescribedBase>& Value::convert<boost::shared_ptr<DescribedBase> >()
 		{
 			typedef boost::shared_ptr<DescribedBase> Shared;
 			typedef boost::shared_ptr<Instance> SourceShared;
-			if (isType<void>()) {
+			if (isType<void>())
+			{
 				value = Shared();
 				_type = &Type::singleton<Shared>();
 			}
-			if (isType<SourceShared>()) {
+			if (isType<SourceShared>())
+			{
 				SourceShared* source = boost::any_cast<SourceShared>(&value);
 				if (source)
 					value = boost::static_pointer_cast<DescribedBase>(*source);
@@ -497,10 +514,6 @@ namespace RBX
 			return *result;
 		}
 
-	}
-
-	namespace Reflection
-	{
 		template<>
 		std::string TypedPropertyDescriptor<TextureId>::getStringValue(const DescribedBase* instance) const
 		{
@@ -508,38 +521,36 @@ namespace RBX
 		}
 
 		template<>
-		void TypedPropertyDescriptor<Soundscape::SoundId>::writeValue(const DescribedBase* instance, XmlElement* element) const
+		void TypedPropertyDescriptor<Soundscape::SoundId>::writeValue(
+		    const DescribedBase* instance, XmlElement* element) const
 		{
 			element->setValue(getValue(instance));
 		}
 
-	}
-}
-
-namespace RBX
-{
-	namespace Reflection
-	{
 		template<>
-		inline bool TypedPropertyDescriptor<std::string>::equalValues(const DescribedBase* a, const DescribedBase* b) const
+		inline bool TypedPropertyDescriptor<std::string>::equalValues(
+		    const DescribedBase* a, const DescribedBase* b) const
 		{
 			return getValue(a) == getValue(b);
 		}
 
 		template<>
-		inline bool TypedPropertyDescriptor<TextureId>::equalValues(const DescribedBase* a, const DescribedBase* b) const
+		inline bool TypedPropertyDescriptor<TextureId>::equalValues(
+		    const DescribedBase* a, const DescribedBase* b) const
 		{
 			return getValue(a) == getValue(b);
 		}
 
 		template<>
-		inline bool TypedPropertyDescriptor<G3D::CoordinateFrame>::equalValues(const DescribedBase* a, const DescribedBase* b) const
+		inline bool TypedPropertyDescriptor<G3D::CoordinateFrame>::equalValues(
+		    const DescribedBase* a, const DescribedBase* b) const
 		{
 			return getValue(a) == getValue(b);
 		}
 
 		template<>
-		inline bool TypedPropertyDescriptor<G3D::Vector3>::equalValues(const DescribedBase* a, const DescribedBase* b) const
+		inline bool TypedPropertyDescriptor<G3D::Vector3>::equalValues(
+		    const DescribedBase* a, const DescribedBase* b) const
 		{
 			return getValue(a) == getValue(b);
 		}
@@ -549,32 +560,28 @@ namespace RBX
 		template class TypedPropertyDescriptor<G3D::CoordinateFrame>;
 		template class TypedPropertyDescriptor<G3D::Vector3>;
 
+		template<>
+		EnumDesc<NormalId>::EnumDesc() : EnumDescriptor("NormalId", typeid(NormalId))
+		{
+			addPair(NORM_Y, "Top");
+			addPair(NORM_Y_NEG, "Bottom");
+			addPair(NORM_Z, "Back");
+			addPair(NORM_Z_NEG, "Front");
+			addPair(NORM_X, "Right");
+			addPair(NORM_X_NEG, "Left");
+		}
+
 	}
-}
-
-namespace RBX
-{
-namespace Reflection
-{
-template <>
-EnumDesc<NormalId>::EnumDesc() : EnumDescriptor("NormalId", typeid(NormalId))
-{
-	addPair(NORM_Y, "Top");
-	addPair(NORM_Y_NEG, "Bottom");
-	addPair(NORM_Z, "Back");
-	addPair(NORM_Z_NEG, "Front");
-	addPair(NORM_X, "Right");
-	addPair(NORM_X_NEG, "Left");
-}
-
-}
 }
 
 using namespace RBX;
 using namespace RBX::Lua;
 using namespace RBX::Reflection;
 
-namespace RBX { namespace Lua {
+namespace RBX
+{
+	namespace Lua
+	{
 		template<>
 		int Bridge<EnumDescriptorItemPtr, false>::on_tostring(const EnumDescriptorItemPtr& object, lua_State* L)
 		{
@@ -584,4 +591,5 @@ namespace RBX { namespace Lua {
 		}
 
 		template int Bridge<EnumDescriptorItemPtr, false>::on_tostring(lua_State*);
-}}
+	}
+}

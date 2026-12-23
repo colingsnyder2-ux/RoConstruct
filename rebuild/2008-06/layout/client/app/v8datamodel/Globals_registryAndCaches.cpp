@@ -10,5 +10,6 @@ Local_004eea30_Registry* g_00972728 = 0;
 unsigned char flag1 = 0;
 unsigned char flag2 = 0;
 
-extern "C" {
+extern "C"
+{
 }

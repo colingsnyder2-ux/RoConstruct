@@ -33,24 +33,29 @@ LONG CrashReporter::ProcessException(_EXCEPTION_POINTERS* ExceptionInfo)
 	char appDescriptor[MAX_PATH];
 	char dumpFilename[MAX_PATH];
 
-	if (!(controls.actionToTake & AOC_SILENT_MODE)) {
+	if (!(controls.actionToTake & AOC_SILENT_MODE))
+	{
 		sprintf(appDescriptor, "%s has crashed.\nGenerate a report?", controls.appName);
-		if (MessageBox(NULL, appDescriptor, "Crash Reporter", MB_YESNO) == IDNO) {
+		if (MessageBox(NULL, appDescriptor, "Crash Reporter", MB_YESNO) == IDNO)
+		{
 			return EXCEPTION_CONTINUE_SEARCH;
 		}
 	}
 
 	sprintf(appDescriptor, "%s %s", controls.appName, controls.appVersion);
 
-	if (controls.actionToTake & AOC_WRITE_TO_DISK) {
+	if (controls.actionToTake & AOC_WRITE_TO_DISK)
+	{
 		strcpy(dumpFilepath, controls.pathToMinidump);
 		WriteFileWithDirectories(dumpFilepath, NULL, 0);
 		AddSlash(dumpFilepath);
 
 		strcpy(dumpFilename, appDescriptor);
 		unsigned int length = strlen(appDescriptor);
-		for (unsigned int i = 0; i < length; i++) {
-			if (dumpFilename[i] == ':') {
+		for (unsigned int i = 0; i < length; i++)
+		{
+			if (dumpFilename[i] == ':')
+			{
 				dumpFilename[i] = '.';
 			}
 		}
@@ -59,8 +64,9 @@ LONG CrashReporter::ProcessException(_EXCEPTION_POINTERS* ExceptionInfo)
 		strcat(dumpFilepath, ".dmp");
 
 		HANDLE hFile =
-			CreateFile(dumpFilepath, GENERIC_WRITE, FILE_SHARE_READ, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
-		if (hFile == INVALID_HANDLE_VALUE) {
+		    CreateFile(dumpFilepath, GENERIC_WRITE, FILE_SHARE_READ, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
+		if (hFile == INVALID_HANDLE_VALUE)
+		{
 			return EXCEPTION_CONTINUE_SEARCH;
 		}
 
@@ -69,15 +75,9 @@ LONG CrashReporter::ProcessException(_EXCEPTION_POINTERS* ExceptionInfo)
 		eInfo.ClientPointers = FALSE;
 
 		LONG result = EXCEPTION_EXECUTE_HANDLER;
-		if (!MiniDumpWriteDump(
-				GetCurrentProcess(),
-				GetCurrentProcessId(),
-				hFile,
-				(MINIDUMP_TYPE) controls.minidumpType,
-				ExceptionInfo ? &eInfo : NULL,
-				NULL,
-				NULL
-			)) {
+		if (!MiniDumpWriteDump(GetCurrentProcess(), GetCurrentProcessId(), hFile, (MINIDUMP_TYPE)controls.minidumpType,
+		        ExceptionInfo ? &eInfo : NULL, NULL, NULL))
+		{
 			result = EXCEPTION_CONTINUE_SEARCH;
 		}
 
@@ -90,56 +90,67 @@ LONG CrashReporter::ProcessException(_EXCEPTION_POINTERS* ExceptionInfo)
 
 LPTOP_LEVEL_EXCEPTION_FILTER WINAPI MyDummySetUnhandledExceptionFilter(LPTOP_LEVEL_EXCEPTION_FILTER)
 {
-    return NULL;
+	return NULL;
 }
 
 BOOL PreventSetUnhandledExceptionFilter()
 {
-    HMODULE kernel = LoadLibraryA("kernel32.dll");
-    if (!kernel) return FALSE;
-    void* entry = GetProcAddress(kernel, "SetUnhandledExceptionFilter");
-    if (!entry) return FALSE;
-    unsigned char jump[100];
-    DWORD relative = (DWORD)&MyDummySetUnhandledExceptionFilter - ((DWORD)entry + 5);
-    jump[0] = 0xE9;
-    memcpy(&jump[1], &relative, sizeof(relative));
-    SIZE_T written;
-    return WriteProcessMemory(GetCurrentProcess(), entry, jump, sizeof(relative) + 1, &written);
+	HMODULE kernel = LoadLibraryA("kernel32.dll");
+	if (!kernel)
+		return FALSE;
+	void* entry = GetProcAddress(kernel, "SetUnhandledExceptionFilter");
+	if (!entry)
+		return FALSE;
+	unsigned char jump[100];
+	DWORD relative = (DWORD)&MyDummySetUnhandledExceptionFilter - ((DWORD)entry + 5);
+	jump[0] = 0xE9;
+	memcpy(&jump[1], &relative, sizeof(relative));
+	SIZE_T written;
+	return WriteProcessMemory(GetCurrentProcess(), entry, jump, sizeof(relative) + 1, &written);
 }
 
 namespace RBX
 {
-    bool threadNamingEnabled;   // 00949874
-    void SetThreadName(DWORD, const char*)
-    {
-        if (threadNamingEnabled) {
-            __try {
-            } __except (EXCEPTION_CONTINUE_EXECUTION) {
-            }
-        }
-    }
-}
+	bool threadNamingEnabled; // 00949874
 
-namespace RBX {
-const Name& getMimeType(const char* filename)
-{
-    switch (G3D::GImage::resolveFormat(filename)) {
-    case G3D::GImage::JPEG: return Name::declare("image/jpeg", -1);
-    case G3D::GImage::BMP: return Name::declare("image/bmp", -1);
-    case G3D::GImage::ICO: return Name::declare("image/vnd.microsoft.icon", -1);
-    case G3D::GImage::PNG: return Name::declare("image/png", -1);
-    default: return Name::getNullName();
-    }
-}
+	void SetThreadName(DWORD, const char*)
+	{
+		if (threadNamingEnabled)
+		{
+			__try
+			{
+			}
+			__except (EXCEPTION_CONTINUE_EXECUTION)
+			{
+			}
+		}
+	}
+
+	const Name& getMimeType(const char* filename)
+	{
+		switch (G3D::GImage::resolveFormat(filename))
+		{
+		case G3D::GImage::JPEG:
+			return Name::declare("image/jpeg", -1);
+		case G3D::GImage::BMP:
+			return Name::declare("image/bmp", -1);
+		case G3D::GImage::ICO:
+			return Name::declare("image/vnd.microsoft.icon", -1);
+		case G3D::GImage::PNG:
+			return Name::declare("image/png", -1);
+		default:
+			return Name::getNullName();
+		}
+	}
 }
 
 void CRobloxDoc::handle_455c30()
 {
-    CString filter;
-    filter.LoadString(0xd0);
-    CFileDialog dialog(TRUE, "lua", NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, filter);
-    if (dialog.DoModal() == IDOK)
-        loadFile((const char*)dialog.GetPathName());
+	CString filter;
+	filter.LoadString(0xd0);
+	CFileDialog dialog(TRUE, "lua", NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, filter);
+	if (dialog.DoModal() == IDOK)
+		loadFile((const char*)dialog.GetPathName());
 }
 
 CrashReporter* CrashReporter::singleton = 0;

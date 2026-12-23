@@ -47,19 +47,14 @@ bool __cdecl compareLights(const G3D::GLight& a, const G3D::GLight& b);
 
 bool __cdecl compareLights(const G3D::GLight& a, const G3D::GLight& b)
 {
-	return a.color.average() * (1.2 - a.position.w) >
-	       b.color.average() * (1.2 - b.position.w);
+	return a.color.average() * (1.2 - a.position.w) > b.color.average() * (1.2 - b.position.w);
 }
 
 namespace RBX
 {
 	namespace RenderNew
 	{
-		RenderScene::RenderScene()
-			: entity(NULL),
-			  shadows(false),
-			  cameraDistance(G3D::inf()),
-			  debugShadowVolumes(false)
+		RenderScene::RenderScene() : entity(NULL), shadows(false), cameraDistance(G3D::inf()), debugShadowVolumes(false)
 		{
 			desiredLighting = lighting = G3D::Lighting::create();
 			rootNode = NULL;
@@ -89,11 +84,11 @@ namespace RBX
 		{
 			desiredLighting = L;
 			lighting = effectSettings.update(shadingQuality, meshDetail, shadows, cameraDistance, desiredLighting,
-			                                 desiredSkyParameters, skyParameters);
+			    desiredSkyParameters, skyParameters);
 		}
 
-		void RenderScene::presetLighting(G3D::ReferenceCountedPointer<G3D::Sky> sky, G3D::LightingParameters skyParameters,
-		                                 G3D::Color3 ambientTop, G3D::Color3 ambientBottom)
+		void RenderScene::presetLighting(G3D::ReferenceCountedPointer<G3D::Sky> sky,
+		    G3D::LightingParameters skyParameters, G3D::Color3 ambientTop, G3D::Color3 ambientBottom)
 		{
 			desiredSkyParameters = skyParameters;
 
@@ -107,11 +102,10 @@ namespace RBX
 			setLighting(lighting);
 		}
 
-		G3D::ReferenceCountedPointer<G3D::Lighting> EffectSettings::update(
-			float shadingDetail, float meshDetail, bool shadows, float cameraDistanceFromCharacters,
-			const G3D::ReferenceCountedPointer<G3D::Lighting>& desiredLighting,
-			const G3D::LightingParameters& desiredSkyParameters,
-			G3D::LightingParameters& outSkyParameters)
+		G3D::ReferenceCountedPointer<G3D::Lighting> EffectSettings::update(float shadingDetail, float meshDetail,
+		    bool shadows, float cameraDistanceFromCharacters,
+		    const G3D::ReferenceCountedPointer<G3D::Lighting>& desiredLighting,
+		    const G3D::LightingParameters& desiredSkyParameters, G3D::LightingParameters& outSkyParameters)
 		{
 			int lightCount = desiredLighting->lightArray.size();
 			int shadowLightCount = desiredLighting->shadowedLightArray.size();
@@ -152,8 +146,8 @@ namespace RBX
 			if (excessShadowLights > 0)
 			{
 				for (int i = 0; i < excessShadowLights; ++i)
-					lighting->lightArray.append(lighting->shadowedLightArray[
-						lighting->shadowedLightArray.size() - excessShadowLights + i]);
+					lighting->lightArray.append(
+					    lighting->shadowedLightArray[lighting->shadowedLightArray.size() - excessShadowLights + i]);
 				lighting->shadowedLightArray.resize(lighting->shadowedLightArray.size() - excessShadowLights, true);
 			}
 			lighting->lightArray.sort(compareLights);
@@ -187,11 +181,12 @@ namespace RBX
 // 007aaa30
 RBX::RenderNew::RenderScene::~RenderScene()
 {
-    if (rootNode) {
-        rootNode->getCreator()->getRootSceneNode()->removeChild(rootNode->getName());
-        delete rootNode;
-    }
-    delete entity;
+	if (rootNode)
+	{
+		rootNode->getCreator()->getRootSceneNode()->removeChild(rootNode->getName());
+		delete rootNode;
+	}
+	delete entity;
 }
 
 namespace RBX
@@ -199,7 +194,7 @@ namespace RBX
 	namespace RenderNew
 	{
 		// 007a9d30 (thiscall, ret 8; called once from render 007ab2de as (engine, effectSettings +0x2f6)).
- // INFERRED name: the registry has only func_007a9d30; the 2007 client's same helper is
+		// INFERRED name: the registry has only func_007a9d30; the 2007 client's same helper is
 		// RenderLibNew/RenderScene.cpp RenderScene::FUN_0052c9b0(Ogre::VisualEngine*, bool) (shape source).
 		// 2008 evidence: scene manager = engine +0x4; setAmbientLight(ambient +0x354, alpha 1); colour-shift
 		// averages * 0.3333f (008749d4) of +0x344 (bottom) / +0x338 (top); brightness +0x350 clamped to
@@ -234,9 +229,10 @@ namespace RBX
 
 			float bottomAverage = (colorShiftBottom.b + colorShiftBottom.g + colorShiftBottom.r) * 0.3333f;
 			G3D::Color3 bottomShift(colorShiftBottom.r - bottomAverage, colorShiftBottom.g - bottomAverage,
-			                        colorShiftBottom.b - bottomAverage);
+			    colorShiftBottom.b - bottomAverage);
 			float topAverage = (colorShiftTop.b + colorShiftTop.g + colorShiftTop.r) * 0.3333f;
-			G3D::Color3 topShift(colorShiftTop.r - topAverage, colorShiftTop.g - topAverage, colorShiftTop.b - topAverage);
+			G3D::Color3 topShift(
+			    colorShiftTop.r - topAverage, colorShiftTop.g - topAverage, colorShiftTop.b - topAverage);
 
 			float lightBrightness = brightness;
 			if (lightBrightness > 5.0f)
@@ -257,7 +253,8 @@ namespace RBX
 					if (light)
 						Ogre::LogManager::getSingleton().logMessage(std::string("RbxGfx: created light") + name);
 					else
-						Ogre::LogManager::getSingleton().logMessage(std::string("RbxGfx : FAILED to create light") + name);
+						Ogre::LogManager::getSingleton().logMessage(
+						    std::string("RbxGfx : FAILED to create light") + name);
 				}
 				else
 				{
@@ -289,7 +286,7 @@ namespace RBX
 				diffuse = diffuse + topShift * diffuse.length();
 				light->setDiffuseColour(diffuse.r, diffuse.g, diffuse.b);
 				light->setPosition(source.position.x * radius + center.x, source.position.y * radius + center.y,
-				                   source.position.z * radius + center.z);
+				    source.position.z * radius + center.z);
 				// 007aa19b..007aa22d: the target compares &lightingTerm1 (+0x36c) with the address of a stack Color3
 				// (esp+0x118, the slot the trailing ambient average is written to after the loops); equal -> normalise the colour so its
 				// largest component (std::max by reference) is at least 0.5, else scale by Color3(lightingTerm1).
@@ -347,8 +344,8 @@ namespace RBX
 				}
 				fill->setPosition(center * 2.0f - position);
 
-				G3D::Color3 fillColor = source.color * lightBrightness * 0.4f * G3D::Color3(lightingTerm2) *
-				                        G3D::Color3(lightingTerm4);
+				G3D::Color3 fillColor =
+				    source.color * lightBrightness * 0.4f * G3D::Color3(lightingTerm2) * G3D::Color3(lightingTerm4);
 				fillColor = fillColor + bottomShift * fillColor.length();
 				fill->setDiffuseColour(Ogre::toColourValue(G3D::Color4(fillColor, 1.0f)));
 				G3D::Color3 fillSpecular = fillColor * G3D::Color3(lightingTerm3);
@@ -362,10 +359,7 @@ namespace RBX
 			}
 		}
 	}
-}
 
-namespace RBX
-{
 	namespace LDraw2Lua
 	{
 		// 0055c4c0
@@ -385,10 +379,7 @@ namespace RBX
 	{
 		// 007ab0a0
 	}
-}
 
-namespace RBX
-{
 	namespace Render
 	{
 		static float detailLevelOf(float x, float lo, float hi)
@@ -403,17 +394,20 @@ namespace RBX
 
 			float farZ = G3D::max(effectSettings.farCullZ(), camera.getFarPlaneZ());
 			float nearZ = camera.getNearPlaneZ();
-			for (int p = 0; p < chunkArray.size(); p++) {
+			for (int p = 0; p < chunkArray.size(); p++)
+			{
 				RenderBase::Chunk* chunk = chunkArray[p].getPointer();
 
-				if (chunk == NULL) {
+				if (chunk == NULL)
+				{
 					continue;
 				}
 
 				bool hasMesh = chunk->getMesh().notNull();
 				bool hasMaterial = chunk->getMaterial().notNull();
 
-				if (!hasMesh || !hasMaterial) {
+				if (!hasMesh || !hasMaterial)
+				{
 					continue;
 				}
 
@@ -423,17 +417,21 @@ namespace RBX
 				float p1 = cframe.translation.y - cameraCFrame.translation.y;
 				float p2 = cframe.translation.z - cameraCFrame.translation.z;
 				G3D::Vector3 cspace;
-				cspace.z = cameraCFrame.rotation[2][2] * p2 + cameraCFrame.rotation[1][2] * p1 + cameraCFrame.rotation[0][2] * p0;
+				cspace.z = cameraCFrame.rotation[2][2] * p2 + cameraCFrame.rotation[1][2] * p1 +
+				           cameraCFrame.rotation[0][2] * p0;
 
 				bool farCulled = cspace.z + chunk->radius < farZ && chunk->cullable();
 				bool nearCulled = cspace.z - chunk->radius > nearZ;
 				bool shadowFarCulled = cspace.z + chunk->radius < farZ * 1.2f && chunk->cullable();
 
-				if (chunk->castsShadows() && !shadowFarCulled && !chunk->getMaterial()->veryTransparent()) {
-					if (chunk->cachesShadows()) {
+				if (chunk->castsShadows() && !shadowFarCulled && !chunk->getMaterial()->veryTransparent())
+				{
+					if (chunk->cachesShadows())
+					{
 						shadowCachingChunkArray.append(chunkArray[p]);
 					}
-					else {
+					else
+					{
 						G3D::Array<RenderSurface>& sa = shadowProxyArray;
 						sa.resize(sa.size() + 1, false);
 
@@ -445,9 +443,12 @@ namespace RBX
 					}
 				}
 
-				if (!farCulled && !nearCulled) {
-					for (int level = 0; level < (int)chunk->getMaterial()->levelCount(); ++level) {
-						if (chunk->getMaterial()->getLevel(level).isEmptyLevel()) {
+				if (!farCulled && !nearCulled)
+				{
+					for (int level = 0; level < (int)chunk->getMaterial()->levelCount(); ++level)
+					{
+						if (chunk->getMaterial()->getLevel(level).isEmptyLevel())
+						{
 							continue;
 						}
 
@@ -458,7 +459,8 @@ namespace RBX
 						proxy.fullMesh = chunk->getMesh();
 						proxy.material = &chunk->getMaterial()->getLevel(level);
 
-						if (proxy.material != NULL) {
+						if (proxy.material != NULL)
+						{
 							proxy.material->baseTexture(rd);
 
 							float rawLvl = detailLevelOf(fabs(proxy.z), -nearZ, -farZ);

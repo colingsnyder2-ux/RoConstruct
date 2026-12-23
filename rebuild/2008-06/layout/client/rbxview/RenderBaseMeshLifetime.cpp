@@ -3,23 +3,30 @@
 #include "OgreRbx/GeometryCreate2008.h"
 #include "OgreRbx/RbxSubMesh2008.h"
 #include <OgreLogManager.h>
-namespace RBX { namespace RenderBase {
-// INFERRED name: original 0054ab40 accesses the shared registry/once state.
-static Ogre::GeometryContext* geometryContextForMesh()
+
+namespace RBX
 {
-	boost::call_once(Ogre::initializeGeometryContext, Ogre::geometryOnce);
-	return Ogre::geometryContext;
-}
-Mesh::~Mesh()
-{
-	if (subMesh) {
-		delete subMesh;
-		Ogre::GeometryContext* context = geometryContextForMesh();
-		boost::recursive_mutex::scoped_lock lock(context->mutex);
-		// INFERRED disabled invariant: original retains the release debugAssert loop here.
-		debugAssert(context->names.find(subMesh) != context->names.end());
-		Ogre::LogManager::getSingleton().logMessage("RBX rm " + context->names[subMesh] + " shd");
-		context->names.erase(context->names.find(subMesh));
+	namespace RenderBase
+	{
+		// INFERRED name: original 0054ab40 accesses the shared registry/once state.
+		static Ogre::GeometryContext* geometryContextForMesh()
+		{
+			boost::call_once(Ogre::initializeGeometryContext, Ogre::geometryOnce);
+			return Ogre::geometryContext;
+		}
+
+		Mesh::~Mesh()
+		{
+			if (subMesh)
+			{
+				delete subMesh;
+				Ogre::GeometryContext* context = geometryContextForMesh();
+				boost::recursive_mutex::scoped_lock lock(context->mutex);
+				// INFERRED disabled invariant: original retains the release debugAssert loop here.
+				debugAssert(context->names.find(subMesh) != context->names.end());
+				Ogre::LogManager::getSingleton().logMessage("RBX rm " + context->names[subMesh] + " shd");
+				context->names.erase(context->names.find(subMesh));
+			}
+		}
 	}
 }
-} }

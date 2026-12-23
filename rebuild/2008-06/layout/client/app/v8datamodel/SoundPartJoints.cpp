@@ -4,6 +4,6 @@
 
 namespace RBX
 {
-extern Reflection::BoundFuncDesc<PartInstance, void(), 0> desc_breakJoints;
-extern Reflection::BoundFuncDesc<PartInstance, void(), 0> desc_makeJoints;
+	extern Reflection::BoundFuncDesc<PartInstance, void(), 0> desc_breakJoints;
+	extern Reflection::BoundFuncDesc<PartInstance, void(), 0> desc_makeJoints;
 }

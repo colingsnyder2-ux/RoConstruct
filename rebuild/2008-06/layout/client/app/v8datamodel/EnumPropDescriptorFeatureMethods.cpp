@@ -8,40 +8,40 @@
 #include "v8datamodel/GlobalSettings.h"
 #include "util/Name.h"
 #include "v8datamodel/JointInstance.h"
-extern "C" char g_00845f30[];   // INFERRED: unnamed global at 0x00845f30 in the original
-extern "C" char g_00845f4c[];   // INFERRED: unnamed global at 0x00845f4c in the original
-extern "C" char g_00845f54[];   // INFERRED: unnamed global at 0x00845f54 in the original
-extern "C" char g_00845f60[];   // INFERRED: unnamed global at 0x00845f60 in the original
-extern "C" char g_00845f78[];   // INFERRED: unnamed global at 0x00845f78 in the original
-extern "C" char g_00845f84[];   // INFERRED: unnamed global at 0x00845f84 in the original
-extern "C" char g_00845f94[];   // INFERRED: unnamed global at 0x00845f94 in the original
-extern "C" char g_00845fa0[];   // INFERRED: unnamed global at 0x00845fa0 in the original
-extern "C" char g_00845fb0[];   // INFERRED: unnamed global at 0x00845fb0 in the original
-extern "C" char g_00845fc0[];   // INFERRED: unnamed global at 0x00845fc0 in the original
-extern "C" char g_00845fd0[];   // INFERRED: unnamed global at 0x00845fd0 in the original
-extern "C" char g_00845fe0[];   // INFERRED: unnamed global at 0x00845fe0 in the original
-extern "C" char g_00845ff0[];   // INFERRED: unnamed global at 0x00845ff0 in the original
-extern "C" char g_00846000[];   // INFERRED: unnamed global at 0x00846000 in the original
-extern "C" char g_00846008[];   // INFERRED: unnamed global at 0x00846008 in the original
-extern "C" char g_00846010[];   // INFERRED: unnamed global at 0x00846010 in the original
-extern "C" char g_0084601c[];   // INFERRED: unnamed global at 0x0084601c in the original
+extern "C" char g_00845f30[]; // INFERRED: unnamed global at 0x00845f30 in the original
+extern "C" char g_00845f4c[]; // INFERRED: unnamed global at 0x00845f4c in the original
+extern "C" char g_00845f54[]; // INFERRED: unnamed global at 0x00845f54 in the original
+extern "C" char g_00845f60[]; // INFERRED: unnamed global at 0x00845f60 in the original
+extern "C" char g_00845f78[]; // INFERRED: unnamed global at 0x00845f78 in the original
+extern "C" char g_00845f84[]; // INFERRED: unnamed global at 0x00845f84 in the original
+extern "C" char g_00845f94[]; // INFERRED: unnamed global at 0x00845f94 in the original
+extern "C" char g_00845fa0[]; // INFERRED: unnamed global at 0x00845fa0 in the original
+extern "C" char g_00845fb0[]; // INFERRED: unnamed global at 0x00845fb0 in the original
+extern "C" char g_00845fc0[]; // INFERRED: unnamed global at 0x00845fc0 in the original
+extern "C" char g_00845fd0[]; // INFERRED: unnamed global at 0x00845fd0 in the original
+extern "C" char g_00845fe0[]; // INFERRED: unnamed global at 0x00845fe0 in the original
+extern "C" char g_00845ff0[]; // INFERRED: unnamed global at 0x00845ff0 in the original
+extern "C" char g_00846000[]; // INFERRED: unnamed global at 0x00846000 in the original
+extern "C" char g_00846008[]; // INFERRED: unnamed global at 0x00846008 in the original
+extern "C" char g_00846010[]; // INFERRED: unnamed global at 0x00846010 in the original
+extern "C" char g_0084601c[]; // INFERRED: unnamed global at 0x0084601c in the original
 
 extern "C" void __fastcall fn_0062b970(void* self, int unusedEdx)
 {
 	int* words = (int*)self;
 	int* table = *(int**)&words[77];
 
-	words[0]   = ((int)&g_0084601c);
-	words[4]   = ((int)&g_00846010);
-	words[5]   = ((int)&g_00846008);
-	words[8]   = ((int)&g_00846000);
-	words[9]   = ((int)&g_00845ff0);
-	words[17]  = ((int)&g_00845fe0);
-	words[25]  = ((int)&g_00845fd0);
-	words[33]  = ((int)&g_00845fc0);
-	words[41]  = ((int)&g_00845fb0);
-	words[49]  = ((int)&g_00845fa0);
-	words[76]  = ((int)&g_00845f94);
+	words[0] = ((int)&g_0084601c);
+	words[4] = ((int)&g_00846010);
+	words[5] = ((int)&g_00846008);
+	words[8] = ((int)&g_00846000);
+	words[9] = ((int)&g_00845ff0);
+	words[17] = ((int)&g_00845fe0);
+	words[25] = ((int)&g_00845fd0);
+	words[33] = ((int)&g_00845fc0);
+	words[41] = ((int)&g_00845fb0);
+	words[49] = ((int)&g_00845fa0);
+	words[76] = ((int)&g_00845f94);
 	words[104] = ((int)&g_00845f84);
 	words[112] = ((int)&g_00845f78);
 	words[115] = ((int)&g_00845f60);
@@ -67,113 +67,69 @@ extern "C" void __fastcall fn_0062b970(void* self, int unusedEdx)
 	((RBX::PartInstance*)self)->RBX::PartInstance::~PartInstance();
 }
 
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::NormalId>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::NormalId (RBX::Feature::*)() const,
-	void (RBX::Feature::*)(RBX::NormalId),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::NormalId>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::NormalId (RBX::Feature::*)() const,
-	void (RBX::Feature::*)(RBX::NormalId const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::NormalId>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::NormalId (RBX::Feature::*)(),
-	void (RBX::Feature::*)(RBX::NormalId),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::NormalId>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::NormalId (RBX::Feature::*)(),
-	void (RBX::Feature::*)(RBX::NormalId const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::NormalId>::EnumPropDescriptor(char const*,
+    char const*, RBX::NormalId (RBX::Feature::*)() const, void (RBX::Feature::*)(RBX::NormalId),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::NormalId>::EnumPropDescriptor(char const*,
+    char const*, RBX::NormalId (RBX::Feature::*)() const, void (RBX::Feature::*)(RBX::NormalId const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::NormalId>::EnumPropDescriptor(char const*,
+    char const*, RBX::NormalId (RBX::Feature::*)(), void (RBX::Feature::*)(RBX::NormalId),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::NormalId>::EnumPropDescriptor(char const*,
+    char const*, RBX::NormalId (RBX::Feature::*)(), void (RBX::Feature::*)(RBX::NormalId const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
 
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::TopBottom>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Feature::TopBottom (RBX::Feature::*)() const,
-	void (RBX::Feature::*)(RBX::Feature::TopBottom),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::TopBottom>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Feature::TopBottom (RBX::Feature::*)() const,
-	void (RBX::Feature::*)(RBX::Feature::TopBottom const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::TopBottom>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Feature::TopBottom (RBX::Feature::*)(),
-	void (RBX::Feature::*)(RBX::Feature::TopBottom),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::TopBottom>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Feature::TopBottom (RBX::Feature::*)(),
-	void (RBX::Feature::*)(RBX::Feature::TopBottom const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::TopBottom>::EnumPropDescriptor(
+    char const*, char const*, RBX::Feature::TopBottom (RBX::Feature::*)() const,
+    void (RBX::Feature::*)(RBX::Feature::TopBottom), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::TopBottom>::EnumPropDescriptor(
+    char const*, char const*, RBX::Feature::TopBottom (RBX::Feature::*)() const,
+    void (RBX::Feature::*)(RBX::Feature::TopBottom const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::TopBottom>::EnumPropDescriptor(
+    char const*, char const*, RBX::Feature::TopBottom (RBX::Feature::*)(),
+    void (RBX::Feature::*)(RBX::Feature::TopBottom), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::TopBottom>::EnumPropDescriptor(
+    char const*, char const*, RBX::Feature::TopBottom (RBX::Feature::*)(),
+    void (RBX::Feature::*)(RBX::Feature::TopBottom const&), RBX::Reflection::PropertyDescriptor::Functionality);
 
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::LeftRight>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Feature::LeftRight (RBX::Feature::*)() const,
-	void (RBX::Feature::*)(RBX::Feature::LeftRight),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::LeftRight>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Feature::LeftRight (RBX::Feature::*)() const,
-	void (RBX::Feature::*)(RBX::Feature::LeftRight const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::LeftRight>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Feature::LeftRight (RBX::Feature::*)(),
-	void (RBX::Feature::*)(RBX::Feature::LeftRight),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::LeftRight>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Feature::LeftRight (RBX::Feature::*)(),
-	void (RBX::Feature::*)(RBX::Feature::LeftRight const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::LeftRight>::EnumPropDescriptor(
+    char const*, char const*, RBX::Feature::LeftRight (RBX::Feature::*)() const,
+    void (RBX::Feature::*)(RBX::Feature::LeftRight), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::LeftRight>::EnumPropDescriptor(
+    char const*, char const*, RBX::Feature::LeftRight (RBX::Feature::*)() const,
+    void (RBX::Feature::*)(RBX::Feature::LeftRight const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::LeftRight>::EnumPropDescriptor(
+    char const*, char const*, RBX::Feature::LeftRight (RBX::Feature::*)(),
+    void (RBX::Feature::*)(RBX::Feature::LeftRight), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::LeftRight>::EnumPropDescriptor(
+    char const*, char const*, RBX::Feature::LeftRight (RBX::Feature::*)(),
+    void (RBX::Feature::*)(RBX::Feature::LeftRight const&), RBX::Reflection::PropertyDescriptor::Functionality);
 
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::InOut>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Feature::InOut (RBX::Feature::*)() const,
-	void (RBX::Feature::*)(RBX::Feature::InOut),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::InOut>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Feature::InOut (RBX::Feature::*)() const,
-	void (RBX::Feature::*)(RBX::Feature::InOut const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::InOut>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Feature::InOut (RBX::Feature::*)(),
-	void (RBX::Feature::*)(RBX::Feature::InOut),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::InOut>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	RBX::Feature::InOut (RBX::Feature::*)(),
-	void (RBX::Feature::*)(RBX::Feature::InOut const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::InOut>::EnumPropDescriptor(
+    char const*, char const*, RBX::Feature::InOut (RBX::Feature::*)() const,
+    void (RBX::Feature::*)(RBX::Feature::InOut), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::InOut>::EnumPropDescriptor(
+    char const*, char const*, RBX::Feature::InOut (RBX::Feature::*)() const,
+    void (RBX::Feature::*)(RBX::Feature::InOut const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::InOut>::EnumPropDescriptor(
+    char const*, char const*, RBX::Feature::InOut (RBX::Feature::*)(), void (RBX::Feature::*)(RBX::Feature::InOut),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::InOut>::EnumPropDescriptor(
+    char const*, char const*, RBX::Feature::InOut (RBX::Feature::*)(),
+    void (RBX::Feature::*)(RBX::Feature::InOut const&), RBX::Reflection::PropertyDescriptor::Functionality);
 
 namespace RBX
 {
 	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::FactoryProduct() {}
+	FactoryProduct<Class, DerivedClass, ClassName>::FactoryProduct()
+	{
+	}
 
 	template<typename Class, typename DerivedClass, const char* ClassName>
-	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable() {}
+	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable()
+	{
+	}
 
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	inline const Name& FactoryProduct<Class, DerivedClass, ClassName>::getClassName() const
@@ -190,27 +146,22 @@ namespace RBX
 
 namespace M = RBX::Reflection::Metadata;
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Classes, RBX::Instance,
-    M::sClasses>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Classes, RBX::Instance, M::sClasses>::Creator::create()
+    const;
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Properties, M::Members,
     M::sProperties>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Functions, M::Members,
-    M::sFunctions>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Events, M::Members,
-    M::sEvents>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Functions, M::Members, M::sFunctions>::Creator::create()
+    const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Events, M::Members, M::sEvents>::Creator::create() const;
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<AuthoringSettings, RBX::GlobalSettings::Item,
     sAuthoringSettings>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Class, M::Item,
-    M::sClass>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Member, M::Item,
-    M::sMember>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Class, M::Item, M::sClass>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<M::Member, M::Item, M::sMember>::Creator::create() const;
 
-template class RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::NormalId>;
-template class RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::TopBottom>;
-template class RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::LeftRight>;
-template class RBX::Reflection::EnumPropDescriptor<class RBX::Feature,enum RBX::Feature::InOut>;
+template class RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::NormalId>;
+template class RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::TopBottom>;
+template class RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::LeftRight>;
+template class RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::InOut>;
 template RBX::FactoryProduct<M::Events, M::Members, M::sEvents>::FactoryProduct();
 template RBX::FactoryProduct<M::Class, M::Item, M::sClass>::FactoryProduct();
 template RBX::FactoryProduct<M::Member, M::Item, M::sMember>::FactoryProduct();

@@ -8,6 +8,6 @@
 namespace RBX
 {
 	World::EThrottle World::environmentalThrottle = World::DefaultAuto; // 0097ac54 (.bss, 0)
-	int SpatialHash::gridSize = 8;                                       // 009625ac (.data, initial 8)
-	bool ContactManager::ignoreBool = false;                             // INFERRED: address unknown, zero
+	int SpatialHash::gridSize = 8;                                      // 009625ac (.data, initial 8)
+	bool ContactManager::ignoreBool = false;                            // INFERRED: address unknown, zero
 }

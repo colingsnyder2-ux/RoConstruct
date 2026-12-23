@@ -56,5 +56,6 @@ template void RBX::Name::callDoDeclare<RBX::sHole>();
 template void RBX::Name::callDoDeclare<RBX::sHopperBin>();
 template void RBX::Name::callDoDeclare<RBX::sIntValue>();
 template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Snap, RBX::JointInstance, RBX::sSnap>::Creator::create() const;
-template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,float __cdecl(void),0>;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Snap, RBX::JointInstance,
+    RBX::sSnap>::Creator::create() const;
+template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting, float __cdecl(void), 0>;

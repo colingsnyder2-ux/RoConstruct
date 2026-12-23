@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "util/NativeContentProvider.h"
@@ -16,33 +13,41 @@ namespace RBX
 	{
 	public:
 		Connector() {}
+
 		int& getKernelIndex() { return kernelIndex; }
-		virtual ~Connector() {}                                         // slot 0 (??_G 006062c0)
+
+		virtual ~Connector() {} // slot 0 (??_G 006062c0)
+
 		virtual void computeForce(const float dt, bool throttling) = 0; // slot 1
-		virtual bool canThrottle() const                                // slot 2 (00565950)
+
+		virtual bool canThrottle() const // slot 2 (00565950)
 		{
 			return true;
 		}
-		virtual bool getBroken()                                        // slot 3 (0060a2f0)
+
+		virtual bool getBroken() // slot 3 (0060a2f0)
 		{
 			return false;
 		}
+
 		virtual Body* getBody(int i) = 0;
-		virtual float potentialEnergy()                                 // slot 5 (005e72c0)
+
+		virtual float potentialEnergy() // slot 5 (005e72c0)
 		{
 			return 0;
 		}
 	};
 }
+
 #define NATIVE_HUMANOID_UNIT_CONNECTOR
 #include "humanoid/Humanoid2008.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Tool.h"
 #include "v8world/Joints2008.h"
 #include "util/Math.h"
-#include "Network/Players.h"        // findLocalCharacter 0049aca0 (render3dAdorn 005d9c30)
-#include "v8datamodel/Workspace.h"  // native (read only): findWorkspace 005a3380 (render3dAdorn 005d9c30)
-#include "v8datamodel/Selection.h"  // FilteredSelection<PartInstance> (getIgnorePrims 005db9e0)
+#include "Network/Players.h"       // findLocalCharacter 0049aca0 (render3dAdorn 005d9c30)
+#include "v8datamodel/Workspace.h" // native (read only): findWorkspace 005a3380 (render3dAdorn 005d9c30)
+#include "v8datamodel/Selection.h" // FilteredSelection<PartInstance> (getIgnorePrims 005db9e0)
 #include <boost/thread/once.hpp>
 #include <boost/bind.hpp>
 #include <vector>
@@ -158,7 +163,8 @@ namespace RBX
 		{
 			if (Primitive* torsoPrimitive = getTorsoPrimitive())
 			{
-				for (Joint* current = headPrimitive->getFirstJoint(); current != NULL; current = headPrimitive->getNextJoint(current))
+				for (Joint* current = headPrimitive->getFirstJoint(); current != NULL;
+				    current = headPrimitive->getNextJoint(current))
 				{
 					if (current->otherPrimitive(headPrimitive) == torsoPrimitive)
 					{
@@ -230,19 +236,29 @@ namespace RBX
 		}
 	}
 
-	template<class Class> size_t ServiceProvider::doGetClassIndex()
+	template<class Class>
+	size_t ServiceProvider::doGetClassIndex()
 	{
 		static size_t index = newIndex();
 		return index;
 	}
-	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
-	template<class Class> size_t ServiceProvider::getClassIndex()
+
+	template<class Class>
+	void ServiceProvider::callDoGetClassIndex()
+	{
+		doGetClassIndex<Class>();
+	}
+
+	template<class Class>
+	size_t ServiceProvider::getClassIndex()
 	{
 		static boost::once_flag flag = BOOST_ONCE_INIT;
 		boost::call_once(&callDoGetClassIndex<Class>, flag);
 		return doGetClassIndex<Class>();
 	}
-	template<class Class> Class* ServiceProvider::find() const
+
+	template<class Class>
+	Class* ServiceProvider::find() const
 	{
 		size_t index = getClassIndex<Class>();
 		if (index + 1 > serviceArray.size())
@@ -261,7 +277,9 @@ namespace RBX
 		serviceArray[index] = item;
 		return static_cast<Class*>(item.get());
 	}
-	template<class Class> Class* ServiceProvider::create() const
+
+	template<class Class>
+	Class* ServiceProvider::create() const
 	{
 		Class* service = find<Class>();
 		if (!service)
@@ -274,7 +292,9 @@ namespace RBX
 		}
 		return service;
 	}
-	template<class Class> Class* ServiceProvider::create(const Instance* context)
+
+	template<class Class>
+	Class* ServiceProvider::create(const Instance* context)
 	{
 		while (context)
 		{
@@ -292,9 +312,11 @@ namespace RBX
 		if (humanoid)
 			character = dynamic_cast<ModelInstance*>(humanoid->getParent());
 		if (character)
-			character->visitDescendents(boost::bind(&collectAllDescendantCharacterPrims, _1, boost::ref((std::vector<Primitive*>&)ignore)));
+			character->visitDescendents(
+			    boost::bind(&collectAllDescendantCharacterPrims, _1, boost::ref((std::vector<Primitive*>&)ignore)));
 
-		if (FilteredSelection<PartInstance>* selection = ServiceProvider::create<FilteredSelection<PartInstance> >(this))
+		if (FilteredSelection<PartInstance>* selection =
+		        ServiceProvider::create<FilteredSelection<PartInstance> >(this))
 		{
 			const std::vector<PartInstance*>& parts = selection->items();
 			for (std::vector<PartInstance*>::const_iterator it = parts.begin(); it != parts.end(); ++it)

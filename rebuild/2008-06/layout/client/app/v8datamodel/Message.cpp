@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "v8datamodel/Message.h"
 #include "util/Object.h"
@@ -16,26 +13,32 @@ namespace RBX
 	{
 		return Creatable<Instance>::create<Class>();
 	}
-}
 
-namespace RBX
-{
 	char sMessage[] = "Message"; // 009542a0 (classDescriptor 004a3cd0)
 	char sHint[] = "Hint";       // 009542a8 (classDescriptor 004a3dd0)
 
 	// Template members the shared headers only declare (same definitions as Team.cpp / DecalBases.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
 	// DescribedCreatable(Arg0Type) is defined inline in reflection/reflection.h.
 
@@ -43,16 +46,9 @@ namespace RBX
 	template DescribedCreatable<Hint, Message, sHint>::DescribedCreatable();
 
 	static Reflection::PropDescriptor<Message, std::string> desc_Text(
-		"Text",
-		"Appearance",
-		&Message::getText,
-		&Message::setText,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "Text", "Appearance", &Message::getText, &Message::setText, Reflection::PropertyDescriptor::STANDARD);
 
-	Message::Message()
-		: Base("Message")
-	{
-	}
+	Message::Message() : Base("Message") {}
 
 	void Message::setText(const std::string& value)
 	{
@@ -70,15 +66,8 @@ namespace RBX
 		G3D::Vector2 textPos = translucentArea.center();
 
 		adorn->rect2d(translucentArea.toRect2D(), G3D::Color4(0.5f, 0.5f, 0.5f, 0.5f));
-		adorn->drawFont2D(
-			text,
-			textPos,
-			14.0,
-			G3D::Color3::white(),
-			G3D::Color3::black(),
-			Adorn::XALIGN_CENTER,
-			Adorn::YALIGN_CENTER,
-			Adorn::PROPORTIONAL_SPACING);
+		adorn->drawFont2D(text, textPos, 14.0, G3D::Color3::white(), G3D::Color3::black(), Adorn::XALIGN_CENTER,
+		    Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
 	}
 
 	void Message::renderPersonalMsg(Adorn* adorn)
@@ -92,15 +81,8 @@ namespace RBX
 		G3D::Vector2 textPos = area.center();
 
 		adorn->rect2d(area.toRect2D(), G3D::Color4(0.5f, 0.5f, 0.5f, 0.5f));
-		adorn->drawFont2D(
-			text,
-			textPos,
-			14.0,
-			G3D::Color3::white(),
-			G3D::Color3::black(),
-			Adorn::XALIGN_CENTER,
-			Adorn::YALIGN_CENTER,
-			Adorn::PROPORTIONAL_SPACING);
+		adorn->drawFont2D(text, textPos, 14.0, G3D::Color3::white(), G3D::Color3::black(), Adorn::XALIGN_CENTER,
+		    Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
 	}
 
 	void Hint::render2d(Adorn* adorn)
@@ -114,20 +96,10 @@ namespace RBX
 		G3D::Vector2 textPos = area.center();
 
 		adorn->rect2d(area.toRect2D(), G3D::Color3::black());
-		adorn->drawFont2D(
-			text,
-			textPos,
-			14.0,
-			G3D::Color3::white(),
-			G3D::Color4::clear(),
-			Adorn::XALIGN_CENTER,
-			Adorn::YALIGN_CENTER,
-			Adorn::PROPORTIONAL_SPACING);
+		adorn->drawFont2D(text, textPos, 14.0, G3D::Color3::white(), G3D::Color4::clear(), Adorn::XALIGN_CENTER,
+		    Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
 	}
-}
 
-namespace RBX
-{
 	void Message::render2d(Adorn* adorn)
 	{
 		if (text.size() > 0)
@@ -146,5 +118,6 @@ namespace RBX
 
 template boost::shared_ptr<RBX::Message> RBX::Creatable<RBX::Instance>::create<RBX::Message>();
 template boost::shared_ptr<RBX::Hint> RBX::Creatable<RBX::Instance>::create<RBX::Hint>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Message, RBX::Instance, RBX::sMessage>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Message, RBX::Instance,
+    RBX::sMessage>::Creator::create() const;
 template void RBX::Name::callDoDeclare<RBX::sMessage>();

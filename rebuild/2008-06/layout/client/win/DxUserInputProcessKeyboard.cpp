@@ -11,7 +11,7 @@ int __cdecl sdlKeyToVirtualKey(int index);
 struct MainFrameFlagView
 {
 	char pad[0x104];
-	bool state104;   // CMainFrame::state104
+	bool state104; // CMainFrame::state104
 };
 
 namespace RBX
@@ -43,10 +43,12 @@ namespace RBX
 					virtualKey = sdlKeyToVirtualKey(key);
 				if (virtualKey == VK_SNAPSHOT)
 					::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(0x80fc, 1), 0);
-				else if (virtualKey == VK_F1 || virtualKey == VK_F4 || !reinterpret_cast<MainFrameFlagView*>(AfxGetApp()->m_pMainWnd)->state104)
+				else if (virtualKey == VK_F1 || virtualKey == VK_F4 ||
+				         !reinterpret_cast<MainFrameFlagView*>(AfxGetApp()->m_pMainWnd)->state104)
 				{
 					UINT character = MapVirtualKeyEx(virtualKey, 2, layout);
-					int flags = ((mod & KMOD_ALT) ? FALT : 0) | ((mod & KMOD_CTRL) ? FCONTROL : 0) | ((mod & KMOD_SHIFT) ? FSHIFT : 0);
+					int flags = ((mod & KMOD_ALT) ? FALT : 0) | ((mod & KMOD_CTRL) ? FCONTROL : 0) |
+					            ((mod & KMOD_SHIFT) ? FSHIFT : 0);
 					bool handled = false;
 					for (unsigned int j = 0; j < numAccelerators; ++j)
 					{

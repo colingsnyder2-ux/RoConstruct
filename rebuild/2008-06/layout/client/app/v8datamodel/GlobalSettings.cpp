@@ -11,10 +11,16 @@ namespace RBX
 {
 	// Template members util/Object.h only declares (the same definitions as Hopper.cpp / PhysicsService.cpp).
 	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className() { return Name::declare<N>(); }
+	const Name& NonFactoryProduct<D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::getClassName() const { return className(); }
+	const Name& NonFactoryProduct<D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	static std::string getSettingsFileName()
 	{
@@ -27,29 +33,35 @@ namespace RBX
 	template const Name& NonFactoryProduct<Instance, sServiceProvider>::getClassName() const;
 	template const Name& NonFactoryProduct<ServiceProvider, sGlobalSettings>::getClassName() const;
 
-	ServiceProvider::ServiceProvider()
-	{
-	}
+	ServiceProvider::ServiceProvider() {}
 }
 
 // INFERRED: shared_ptr-style control block (vtable, use count, weak count, ptr) built from
 // the allocation size 0x14, the two counts set to 1, and the pointer taken from arg1.
 // INFERRED: arg2 is the empty Creatable<Instance>::Deleter, passed by value and unused here.
 
-struct SpCountedDeleter {
+struct SpCountedDeleter
+{
 	virtual void dispose();
 	int useCount;
 	int weakCount;
 	void* ptr;
+
 	SpCountedDeleter(void* p) : useCount(1), weakCount(1), ptr(p) {}
+
 	void* operator new(unsigned int size) { return ::operator new(size); }
 };
 
-struct DeleterTag { };
+struct DeleterTag
+{
+};
 
-struct SharedHolder {
+struct SharedHolder
+{
 	SpCountedDeleter* pn;
-	SharedHolder(void* p, DeleterTag d) {
+
+	SharedHolder(void* p, DeleterTag d)
+	{
 		pn = 0;
 		pn = new SpCountedDeleter(p);
 	}
@@ -104,16 +116,7 @@ namespace RBX
 		return sing;
 	}
 
-}
+	MergeBinder::MergeBinder() {}
 
-namespace RBX
-{
-	MergeBinder::MergeBinder()
-	{
-	}
-}
-
-namespace RBX
-{
 	boost::recursive_mutex GlobalSettings::mutex;
 }

@@ -80,9 +80,9 @@ namespace RBX
 	namespace Render
 	{
 		TextureProxy::TextureProxy(G3D::ReferenceCountedPointer<TextureProxy> root)
-			: loaded(false),
-			  textureManager(NULL),
-			  root(root)
+		    : loaded(false),
+		      textureManager(NULL),
+		      root(root)
 		{
 			this->filename = "";
 		}
@@ -138,8 +138,9 @@ namespace RBX
 							image.pixel3()[i] = colorTable[image.pixel3()[i].r];
 
 						texture = G3D::Texture::fromGImage(
-							G3D::format("Generated bump texture, color = (%3.1f, %3.1f, %3.1f)", shadeColor.r, shadeColor.g, shadeColor.b),
-							image, G3D::TextureFormat::RGB8, G3D::Texture::DIM_2D, G3D::Texture::Settings::defaults());
+						    G3D::format("Generated bump texture, color = (%3.1f, %3.1f, %3.1f)", shadeColor.r,
+						        shadeColor.g, shadeColor.b),
+						    image, G3D::TextureFormat::RGB8, G3D::Texture::DIM_2D, G3D::Texture::Settings::defaults());
 
 						textureManager->cacheTexture(texture, name);
 					}
@@ -152,8 +153,9 @@ namespace RBX
 						{
 							texture = G3D::Texture::createEmpty(8, 8);
 						}
-						else if ((filename.find("\\Cache\\") != std::string::npos || filename.find("\\cache\\") != std::string::npos)
-						         && floatProperty < 1.0f)
+						else if ((filename.find("\\Cache\\") != std::string::npos ||
+						             filename.find("\\cache\\") != std::string::npos) &&
+						         floatProperty < 1.0f)
 						{
 							std::string scaledName = filename + "scaled.png";
 							int size = 100000;
@@ -168,7 +170,8 @@ namespace RBX
 
 								if (image.width > 128 && image.height > 128)
 								{
-									size = std::min((int)(image.width * floatProperty), (int)(image.height * floatProperty));
+									size = std::min(
+									    (int)(image.width * floatProperty), (int)(image.height * floatProperty));
 									saveHalfSize(image, scaledName);
 								}
 								else
@@ -179,23 +182,25 @@ namespace RBX
 
 							saveScaled(scaledName, scaledName, std::min(512, size));
 							texture = textureManager->loadTexture(scaledName, G3D::TextureFormat::AUTO,
-							                                      tiled ? G3D::Texture::TILE : G3D::Texture::TRANSPARENT_BORDER);
+							    tiled ? G3D::Texture::TILE : G3D::Texture::TRANSPARENT_BORDER);
 						}
 						else
 						{
 							saveScaled(filename, filename, 512);
 							texture = textureManager->loadTexture(filename, G3D::TextureFormat::AUTO,
-							                                      tiled ? G3D::Texture::TILE : G3D::Texture::TRANSPARENT_BORDER);
+							    tiled ? G3D::Texture::TILE : G3D::Texture::TRANSPARENT_BORDER);
 						}
 					}
 					catch (std::exception& e)
 					{
-						StandardOut::singleton()->print(MESSAGE_ERROR, "Failed to load texture '%s', %s", filename.c_str(), e.what());
+						StandardOut::singleton()->print(
+						    MESSAGE_ERROR, "Failed to load texture '%s', %s", filename.c_str(), e.what());
 						texture = NULL;
 					}
 					catch (...)
 					{
-						StandardOut::singleton()->print(MESSAGE_ERROR, "Failed to load texture '%s', unknown exception", filename.c_str());
+						StandardOut::singleton()->print(
+						    MESSAGE_ERROR, "Failed to load texture '%s', unknown exception", filename.c_str());
 						texture = NULL;
 					}
 				}
@@ -237,8 +242,8 @@ namespace RBX
 		}
 
 		MegaTextureProxy::MegaTextureProxy(G3D::TextureManager& textureManager, const std::string& filename)
-			: TextureProxy(textureManager, filename, false),
-			  scalar(0.0f)
+		    : TextureProxy(textureManager, filename, false),
+		      scalar(0.0f)
 		{
 		}
 
@@ -277,7 +282,8 @@ namespace RBX
 
 				G3D::Texture::Settings settings;
 				settings.wrapMode = G3D::Texture::CLAMP;
-				self->texture = G3D::Texture::fromGImage("MegaTexture", atlas, G3D::TextureFormat::RGB8, G3D::Texture::DIM_2D, settings);
+				self->texture = G3D::Texture::fromGImage(
+				    "MegaTexture", atlas, G3D::TextureFormat::RGB8, G3D::Texture::DIM_2D, settings);
 				self->root = NULL;
 				self->loaded = true;
 			}
@@ -286,6 +292,7 @@ namespace RBX
 		}
 	}
 }
+
 // Absorbs Fn_007b8610.cpp (twin unit, removed).
 
 namespace RBX
@@ -308,16 +315,15 @@ namespace RBX
 			return out;
 		}
 
-		TextureProxy::TextureProxy(const std::string& name)
-			: loaded(false)
+		TextureProxy::TextureProxy(const std::string& name) : loaded(false)
 		{
 			filename = name;
 		}
 
 		TextureProxy::TextureProxy(G3D::ReferenceCountedPointer<TextureProxy> root)
-			: loaded(false),
-			  textureManager(NULL),
-			  root(root)
+		    : loaded(false),
+		      textureManager(NULL),
+		      root(root)
 		{
 			this->filename = "";
 		}
@@ -333,13 +339,11 @@ namespace RBX
 			return newTex;
 		}
 
-		TextureProxy::~TextureProxy()
-		{
-		}
+		TextureProxy::~TextureProxy() {}
 
 		MegaTextureProxy::MegaTextureProxy(G3D::TextureManager& textureManager, const std::string& filename)
-			: TextureProxy(textureManager, filename, false),
-			  scalar(0.0f)
+		    : TextureProxy(textureManager, filename, false),
+		      scalar(0.0f)
 		{
 		}
 	}

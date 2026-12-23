@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "CObjectBrowser.h"
 #include <algorithm>
@@ -11,13 +10,9 @@ ON_WM_SIZE()
 ON_WM_CREATE()
 END_MESSAGE_MAP()
 
-CObjectBrowser::CObjectBrowser()
-{
-}
+CObjectBrowser::CObjectBrowser() {}
 
-CObjectBrowser::~CObjectBrowser()
-{
-}
+CObjectBrowser::~CObjectBrowser() {}
 
 BOOL CObjectBrowser::PreCreateWindow(CREATESTRUCT& cs)
 {
@@ -29,9 +24,7 @@ void CObjectBrowser::OnInitialUpdate()
 	CView::OnInitialUpdate();
 }
 
-void CObjectBrowser::OnDraw(CDC* pDC)
-{
-}
+void CObjectBrowser::OnDraw(CDC* pDC) {}
 
 int CObjectBrowser::OnCreate(LPCREATESTRUCT cs)
 {
@@ -44,7 +37,8 @@ int CObjectBrowser::OnCreate(LPCREATESTRUCT cs)
 	context.m_pCurrentDoc = GetDocument();
 	if (!classSplitter.CreateView(0, 0, _RUNTIME_CLASS(CClassTreeView), CSize(200, 600), &context))
 		return -1;
-	if (!memberSplitter.CreateStatic(&classSplitter, 2, 1, WS_CHILD | WS_VISIBLE | WS_BORDER, classSplitter.IdFromRowCol(0, 1)))
+	if (!memberSplitter.CreateStatic(
+	        &classSplitter, 2, 1, WS_CHILD | WS_VISIBLE | WS_BORDER, classSplitter.IdFromRowCol(0, 1)))
 		return -1;
 	if (!memberSplitter.CreateView(0, 0, _RUNTIME_CLASS(CMemberTreeView), CSize(300, 200), &context))
 		return -1;

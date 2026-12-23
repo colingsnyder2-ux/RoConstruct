@@ -14,25 +14,31 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as Team.cpp / SpawnLocation.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
-	static Reflection::PropDescriptor<FlagStand, BrickColor> prop_Color(
-		"TeamColor",
-		"Data",
-		&FlagStand::getTeamColor,
-		&FlagStand::setTeamColor,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::SignalDesc<FlagStand, void(boost::shared_ptr<Instance>)> event_FlagCaptured("FlagCaptured", "Player");
+	static Reflection::PropDescriptor<FlagStand, BrickColor> prop_Color("TeamColor", "Data", &FlagStand::getTeamColor,
+	    &FlagStand::setTeamColor, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::SignalDesc<FlagStand, void(boost::shared_ptr<Instance>)> event_FlagCaptured(
+	    "FlagCaptured", "Player");
 
 	BrickColor FlagStand::getTeamColor() const
 	{
@@ -48,7 +54,8 @@ namespace RBX
 	{
 		Primitive* primitive = getPrimitive();
 
-		for (RigidJoint* current = primitive->getFirstRigid(); current != NULL; current = primitive->getNextRigid(current))
+		for (RigidJoint* current = primitive->getFirstRigid(); current != NULL;
+		    current = primitive->getNextRigid(current))
 		{
 			for (int i = 0; i < 2; i++)
 			{
@@ -61,23 +68,23 @@ namespace RBX
 		return NULL;
 	}
 
-void FlagStand::AffixFlag(Flag* flag)
-{
-	if (GetFlag())
-		return;
+	void FlagStand::AffixFlag(Flag* flag)
+	{
+		if (GetFlag())
+			return;
 
-	flag->setParent(getParent());
-	PartInstance* handle = flag->getHandle();
-	if (!handle)
-		return;
+		flag->setParent(getParent());
+		PartInstance* handle = flag->getHandle();
+		if (!handle)
+			return;
 
-	handle->setCoordinateFrame(G3D::CoordinateFrame());
+		handle->setCoordinateFrame(G3D::CoordinateFrame());
 
-	G3D::Vector3 position = getLocation().translation;
-	position.y += 0.5f;
-	handle->moveToPoint(position);
-	handle->join();
-}
+		G3D::Vector3 position = getLocation().translation;
+		position.y += 0.5f;
+		handle->moveToPoint(position);
+		handle->join();
+	}
 
 	void FlagStand::setTeamColor(BrickColor color)
 	{
@@ -130,7 +137,8 @@ void FlagStand::AffixFlag(Flag* flag)
 			FlagStandService* flagStandService = newProvider ? newProvider->create<FlagStandService>() : NULL;
 			flagStandService->RegisterFlagStand(this);
 
-			standTouched = PartInstance::event_Touched.connect(this, boost::bind(&FlagStand::onEvent_standTouched, this, _1), 10);
+			standTouched =
+			    PartInstance::event_Touched.connect(this, boost::bind(&FlagStand::onEvent_standTouched, this, _1), 10);
 		}
 
 		if (newProvider == NULL)
@@ -143,5 +151,5 @@ void FlagStand::AffixFlag(Flag* flag)
 	}
 }
 
-template class std::_Vector_const_iterator<RBX::Primitive const *,std::allocator<RBX::Primitive const *> >;
-template class std::_Vector_iterator<RBX::Primitive const *,std::allocator<RBX::Primitive const *> >;
+template class std::_Vector_const_iterator<RBX::Primitive const*, std::allocator<RBX::Primitive const*> >;
+template class std::_Vector_iterator<RBX::Primitive const*, std::allocator<RBX::Primitive const*> >;

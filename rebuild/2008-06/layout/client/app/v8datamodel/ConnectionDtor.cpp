@@ -3,7 +3,9 @@
 #define Connection Connection_00595370
 #define SharedCount SharedCount_00595370
 #define CountBase CountBase_00595370
-struct CountBase {
+
+struct CountBase
+{
 	virtual void unused();
 	virtual void dispose();
 	virtual void destroy();
@@ -11,13 +13,17 @@ struct CountBase {
 	long weak_count;
 };
 
-struct SharedCount {
+struct SharedCount
+{
 	CountBase* pi;
+
 	~SharedCount()
 	{
 		CountBase* p = pi;
-		if (p) {
-			if (_InterlockedDecrement(&p->use_count) == 0) {
+		if (p)
+		{
+			if (_InterlockedDecrement(&p->use_count) == 0)
+			{
 				p->dispose();
 				if (_InterlockedDecrement(&p->weak_count) == 0)
 					p->destroy();
@@ -26,7 +32,8 @@ struct SharedCount {
 	}
 };
 
-struct Connection {
+struct Connection
+{
 	int reserved[2]; // INFERRED: 8 bytes before the count (offset of count is 8 in the exe)
 	SharedCount count;
 	bool controlling;

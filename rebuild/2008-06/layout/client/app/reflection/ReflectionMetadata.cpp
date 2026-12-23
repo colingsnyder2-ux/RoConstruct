@@ -14,7 +14,8 @@ namespace RBX
 					const std::string& key = descriptor.name.name;
 					existing = findFirstChildByName(key);
 				}
-				if (existing) {
+				if (existing)
+				{
 					static_cast<Item*>(existing)->unknown_130 = false;
 					return;
 				}
@@ -24,17 +25,9 @@ namespace RBX
 				c.get()->unknown_130 = false;
 				c.get()->setParent(this);
 			}
-		}
-	}
-}
 
-namespace RBX
-{
-	namespace Reflection
-	{
-		namespace Metadata
-		{
-			RBX::Reflection::Metadata::Class* Classes::lookup(const RBX::Reflection::ClassDescriptor& descriptor, bool recursive) const
+			RBX::Reflection::Metadata::Class* Classes::lookup(
+			    const RBX::Reflection::ClassDescriptor& descriptor, bool recursive) const
 			{
 				Instance* result = findFirstChildByName(descriptor.name.toString());
 				if (result)
@@ -47,31 +40,39 @@ namespace RBX
 			}
 		}
 	}
-}
 
-namespace RBX
-{
 	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::FactoryProduct() {}
+	FactoryProduct<Class, DerivedClass, ClassName>::FactoryProduct()
+	{
+	}
+
 	template<typename Class, typename DerivedClass, const char* ClassName>
-	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable() {}
-	template<> const Name& FactoryProduct<Metadata::Reflection, Instance, Metadata::sReflection>::getClassName() const
+	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable()
+	{
+	}
+
+	template<>
+	const Name& FactoryProduct<Metadata::Reflection, Instance, Metadata::sReflection>::getClassName() const
 	{
 		return Name::declare<Metadata::sReflection>();
 	}
+
 	namespace Reflection
 	{
 		namespace Metadata
 		{
 			char sReflection[] = "ReflectionMetadata";
+
 			Reflection::Reflection() : classes(NULL) {}
+
 			Reflection::~Reflection() {}
+
 			bool Reflection::askAddChild(const Instance* child) const
 			{
 				return dynamic_cast<const RBX::Reflection::Metadata::Classes*>(child) != NULL;
 			}
-}}}
+		}
+	}
+}
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template void RBX::Name::callDoDeclare<RBX::Metadata::sReflection>();

@@ -50,21 +50,40 @@
 namespace RBX
 {
 	template<class Class, class Derived, const char* Name>
-	const RBX::Name& FactoryProduct<Class, Derived, Name>::className() { return RBX::Name::declare<Name>(); }
+	const RBX::Name& FactoryProduct<Class, Derived, Name>::className()
+	{
+		return RBX::Name::declare<Name>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
-	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
-	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
-	template<class Class> size_t ServiceProvider::getClassIndex()
+	template<class Class>
+	size_t ServiceProvider::doGetClassIndex()
+	{
+		static size_t index = newIndex();
+		return index;
+	}
+
+	template<class Class>
+	void ServiceProvider::callDoGetClassIndex()
+	{
+		doGetClassIndex<Class>();
+	}
+
+	template<class Class>
+	size_t ServiceProvider::getClassIndex()
 	{
 		static boost::once_flag flag = BOOST_ONCE_INIT;
 		boost::call_once(&callDoGetClassIndex<Class>, flag);
 		return doGetClassIndex<Class>();
 	}
 
-	template<class Class> Class* ServiceProvider::find() const
+	template<class Class>
+	Class* ServiceProvider::find() const
 	{
 		size_t index = getClassIndex<Class>();
 		Class* service;
@@ -87,7 +106,8 @@ namespace RBX
 		return service;
 	}
 
-	template<class Class> Class* ServiceProvider::create() const
+	template<class Class>
+	Class* ServiceProvider::create() const
 	{
 		Class* service = find<Class>();
 		if (service == NULL)
@@ -101,7 +121,8 @@ namespace RBX
 		return service;
 	}
 
-	template<class Class> Class* ServiceProvider::find(const Instance* context)
+	template<class Class>
+	Class* ServiceProvider::find(const Instance* context)
 	{
 		for (const Instance* instance = context; instance; instance = instance->getParent())
 		{
@@ -111,7 +132,8 @@ namespace RBX
 		return NULL;
 	}
 
-	template<class Class> Class* ServiceProvider::create(const Instance* context)
+	template<class Class>
+	Class* ServiceProvider::create(const Instance* context)
 	{
 		for (const Instance* instance = context; instance; instance = instance->getParent())
 		{
@@ -141,35 +163,29 @@ namespace RBX
 		{
 			return findFirstChildOfType<Backpack>();
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Network
-	{
 	}
 
 	// Template members the shared headers only declare (same definitions as Team.cpp / DecalBases.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
 	namespace Reflection
 	{
 		template<typename Class, typename Function>
 		BoundFuncDesc<Class, Function, 1>::BoundFuncDesc(
-			typename BoundFuncDesc<Class, Function, 1>::FunctionSig function,
-			const char* name,
-			const char* arg1Name,
-			typename BoundFuncDesc<Class, Function, 1>::Arg1 default1,
-			Security security)
-			: FuncDesc<Class>(name, security),
-			function(function),
-			default1(default1)
+		    typename BoundFuncDesc<Class, Function, 1>::FunctionSig function, const char* name, const char* arg1Name,
+		    typename BoundFuncDesc<Class, Function, 1>::Arg1 default1, Security security)
+		    : FuncDesc<Class>(name, security),
+		      function(function),
+		      default1(default1)
 		{
 			declareSignature(arg1Name);
 		}
@@ -181,56 +197,31 @@ using namespace RBX::Network;
 
 static const Security::Permissions kAdministrator2008 = static_cast<Security::Permissions>(3);
 
-static Reflection::BoundFuncDesc<Player, void(bool), 1> loadCharacterFunction(
-	&Player::loadCharacter,
-	"LoadCharacter",
-	"inGame",
-	true,
-	Reflection::FunctionDescriptor::AnyCaller); // 0096fe28
-static Reflection::BoundFuncDesc<Player, void(void), 0> removeCharacterFunction(
-	&Player::removeCharacter,
-	"RemoveCharacter",
-	Reflection::FunctionDescriptor::AnyCaller); // 0096fd28
-static Reflection::BoundFuncDesc<Player, void(bool), 1> func_SetUnder13(
-	&Player::setUnder13,
-	"SetUnder13",
-	"value",
-	Reflection::FunctionDescriptor::AnyCaller); // 0096fd88
-static Reflection::BoundFuncDesc<Player, void(bool), 1> func_SetSuperSafeChat(
-	&Player::setSuperSafeChat,
-	"SetSuperSafeChat",
-	"value",
-	Reflection::FunctionDescriptor::AnyCaller); // 0096fc08
-static Reflection::RefPropDescriptor<Player, ModelInstance> prop_Character(
-	"Character",
-	"Data",
-	&Player::getCharacter,
-	&Player::setCharacter,
-	Reflection::PropertyDescriptor::STANDARD); // 0096fe70
-static Reflection::PropDescriptor<Player, std::string> prop_characterAppearance(
-	"CharacterAppearance",
-	"Data",
-	&Player::getCharacterAppearance,
-	&Player::setCharacterAppearance,
-	Reflection::PropertyDescriptor::STANDARD); // 0096fe90
-static Reflection::PropDescriptor<Player, int> prop_userId(
-	"userId",
-	"Data",
-	&Player::getUserID,
-	&Player::setUserID,
-	Reflection::PropertyDescriptor::STANDARD); // 0096fc84
-static Reflection::PropDescriptor<Player, BrickColor> prop_teamColor(
-	"TeamColor",
-	"Team",
-	&Player::getTeamColor,
-	&Player::setTeamColor,
-	Reflection::PropertyDescriptor::STANDARD); // 0096fd68
-static Reflection::PropDescriptor<Player, bool> prop_neutral(
-	"Neutral",
-	"Team",
-	&Player::getNeutral,
-	&Player::setNeutral,
-	Reflection::PropertyDescriptor::STANDARD); // 0096fec8
+static Reflection::BoundFuncDesc<Player, void(bool), 1> loadCharacterFunction(&Player::loadCharacter, "LoadCharacter",
+    "inGame", true,
+    Reflection::FunctionDescriptor::AnyCaller); // 0096fe28
+static Reflection::BoundFuncDesc<Player, void(void), 0> removeCharacterFunction(&Player::removeCharacter,
+    "RemoveCharacter",
+    Reflection::FunctionDescriptor::AnyCaller); // 0096fd28
+static Reflection::BoundFuncDesc<Player, void(bool), 1> func_SetUnder13(&Player::setUnder13, "SetUnder13", "value",
+    Reflection::FunctionDescriptor::AnyCaller); // 0096fd88
+static Reflection::BoundFuncDesc<Player, void(bool), 1> func_SetSuperSafeChat(&Player::setSuperSafeChat,
+    "SetSuperSafeChat", "value",
+    Reflection::FunctionDescriptor::AnyCaller); // 0096fc08
+static Reflection::RefPropDescriptor<Player, ModelInstance> prop_Character("Character", "Data", &Player::getCharacter,
+    &Player::setCharacter,
+    Reflection::PropertyDescriptor::STANDARD); // 0096fe70
+static Reflection::PropDescriptor<Player, std::string> prop_characterAppearance("CharacterAppearance", "Data",
+    &Player::getCharacterAppearance, &Player::setCharacterAppearance,
+    Reflection::PropertyDescriptor::STANDARD); // 0096fe90
+static Reflection::PropDescriptor<Player, int> prop_userId("userId", "Data", &Player::getUserID, &Player::setUserID,
+    Reflection::PropertyDescriptor::STANDARD); // 0096fc84
+static Reflection::PropDescriptor<Player, BrickColor> prop_teamColor("TeamColor", "Team", &Player::getTeamColor,
+    &Player::setTeamColor,
+    Reflection::PropertyDescriptor::STANDARD); // 0096fd68
+static Reflection::PropDescriptor<Player, bool> prop_neutral("Neutral", "Team", &Player::getNeutral,
+    &Player::setNeutral,
+    Reflection::PropertyDescriptor::STANDARD);                                   // 0096fec8
 static Reflection::SignalDesc<Player, void(float)> event_Idled("Idled", "time"); // 0096fc50
 
 namespace RBX
@@ -238,24 +229,21 @@ namespace RBX
 	namespace Network
 	{
 	}
-}
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-
-namespace RBX { namespace Reflection {
-		template<class T> T Value::get() const
+	namespace Reflection
+	{
+		template<class T>
+		T Value::get() const
 		{
 			if (isType<T>())
 				return boost::any_cast<const T&>(value);
 			Value copy(*this);
 			return copy.convert<T>();
 		}
-		template boost::shared_ptr<DescribedBase> Value::get<boost::shared_ptr<DescribedBase> >() const;
-	} }
 
-namespace RBX
-{
+		template boost::shared_ptr<DescribedBase> Value::get<boost::shared_ptr<DescribedBase> >() const;
+	}
+
 	namespace Network
 	{
 		void Player::onLocalPlayerNotIdle(ServiceProvider* serviceProvider)
@@ -276,7 +264,8 @@ static void writeMessage(const RBX::Network::AbuseReport::Message& msg, XmlEleme
 	XmlElement* message = messages->addChild(RBX::Name::declare("message", -1));
 	message->setValue(msg.text);
 	message->addAttribute(RBX::Name::declare("userID", -1), msg.userID);
-	message->addAttribute(RBX::Name::declare("guid", -1), msg.guid); // "guid" 00822700, addAttribute<std::string> 00497120
+	message->addAttribute(
+	    RBX::Name::declare("guid", -1), msg.guid); // "guid" 00822700, addAttribute<std::string> 00497120
 }
 
 namespace RBX
@@ -325,7 +314,8 @@ namespace RBX
 			}
 			catch (std::exception& e)
 			{
-				StandardOut::singleton()->print(MESSAGE_WARNING, "Unable to post abuse report to %s. %s", abuseUrl.c_str(), e.what());
+				StandardOut::singleton()->print(
+				    MESSAGE_WARNING, "Unable to post abuse report to %s. %s", abuseUrl.c_str(), e.what());
 			}
 
 			{
@@ -336,10 +326,7 @@ namespace RBX
 			return worker_thread::more;
 		}
 	}
-}
 
-namespace RBX
-{
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
@@ -348,19 +335,31 @@ namespace RBX
 	}
 }
 
-template boost::_bi::bind_t<void,void (__cdecl*)(RBX::Network::AbuseReport::Message const &,XmlElement *),boost::_bi::list2<boost::arg<1>,boost::_bi::value<XmlElement *> > > std::for_each<std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,boost::_bi::bind_t<void,void (__cdecl*)(RBX::Network::AbuseReport::Message const &,XmlElement *),boost::_bi::list2<boost::arg<1>,boost::_bi::value<XmlElement *> > > >(
-	std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,
-	std::list<RBX::Network::AbuseReport::Message,std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,
-	boost::_bi::bind_t<void,void (__cdecl*)(RBX::Network::AbuseReport::Message const &,XmlElement *),boost::_bi::list2<boost::arg<1>,boost::_bi::value<XmlElement *> > >);
+template boost::_bi::bind_t<void, void(__cdecl*)(RBX::Network::AbuseReport::Message const&, XmlElement*),
+    boost::_bi::list2<boost::arg<1>, boost::_bi::value<XmlElement*> > >
+    std::for_each<std::list<RBX::Network::AbuseReport::Message,
+                      std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,
+        boost::_bi::bind_t<void, void(__cdecl*)(RBX::Network::AbuseReport::Message const&, XmlElement*),
+            boost::_bi::list2<boost::arg<1>, boost::_bi::value<XmlElement*> > > >(
+        std::list<RBX::Network::AbuseReport::Message,
+            std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,
+        std::list<RBX::Network::AbuseReport::Message,
+            std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,
+        boost::_bi::bind_t<void, void(__cdecl*)(RBX::Network::AbuseReport::Message const&, XmlElement*),
+            boost::_bi::list2<boost::arg<1>, boost::_bi::value<XmlElement*> > >);
 
 // INFERRED: callee is a true __thiscall member (no edx setup in the original); a member decl
 // avoids the fastcall dummy-edx zeroing. Mangled name aliased to the shared fn_ symbol.
-struct Chatted_Event { int run(int a1, int a2, int a3); };
+struct Chatted_Event
+{
+	int run(int a1, int a2, int a3);
+};
+
 #pragma comment(linker, "/alternatename:?run@Chatted_Event@@QAEHHHH@Z=_fn_00492890")
 
 extern "C" void fn_007fb770(void);
 extern Chatted_Event g_0096fca0_obj;
-extern "C" int __cdecl atexit(void (__cdecl *)(void));
+extern "C" int __cdecl atexit(void(__cdecl*)(void));
 
 // INFERRED: static initializer registering the "Chatted" event (message, recipient), then atexit destructor
 extern "C" void fn_007f12c0(void)
@@ -371,12 +370,14 @@ extern "C" void fn_007f12c0(void)
 
 extern "C" long __cdecl _InterlockedIncrement(volatile long*);
 
-struct RefCount {
+struct RefCount
+{
 	long unused;
 	volatile long count;
 };
 
-struct Argument {
+struct Argument
+{
 	unsigned long value1;
 	RefCount* ref1;
 	unsigned long value2;
@@ -390,7 +391,8 @@ extern "C" void __fastcall fn_00422c60(Argument* self);
 // INFERRED: unknown global at 0x00821ca0 (likely a vtable / type tag); only its address is stored
 extern "C" void* g_00821ca0;
 
-struct Payload {
+struct Payload
+{
 	unsigned long first;
 	unsigned long value1;
 	RefCount* ref1;
@@ -400,7 +402,8 @@ struct Payload {
 	__forceinline Payload(unsigned long, const Argument&);
 };
 
-__forceinline Payload::Payload(unsigned long value, const Argument& arg) {
+__forceinline Payload::Payload(unsigned long value, const Argument& arg)
+{
 	first = value;
 	value1 = arg.value1;
 	ref1 = arg.ref1;
@@ -413,16 +416,19 @@ __forceinline Payload::Payload(unsigned long value, const Argument& arg) {
 }
 
 // INFERRED: object layout (tag at +0, payload at +8)
-struct S {
+struct S
+{
 	void* tag;
 	unsigned long unused;
 	Payload payload;
 };
 
 // INFERRED: the five dwords after 'first' on the stack form a by-value Argument
-extern "C" S* __fastcall fn_00492ea0(S* self, int unusedEdx, unsigned long first, Argument arg) {
+extern "C" S* __fastcall fn_00492ea0(S* self, int unusedEdx, unsigned long first, Argument arg)
+{
 	self->tag = 0;
-	if (!fn_0060a2f0(&first)) {
+	if (!fn_0060a2f0(&first))
+	{
 		new (&self->payload) Payload(first, arg);
 		self->tag = &g_00821ca0;
 		fn_00422c60(&arg);
@@ -435,9 +441,13 @@ extern "C" S* __fastcall fn_00492ea0(S* self, int unusedEdx, unsigned long first
 
 // INFERRED: G3D-style Array<Vector4> append(const T&) with aliasing guard; layout {data,size,capacity}.
 
-struct Vec4 { float x, y, z, w; };
+struct Vec4
+{
+	float x, y, z, w;
+};
 
-struct Vec4Array {
+struct Vec4Array
+{
 	Vec4* data;
 	int size;
 	int capacity;
@@ -446,23 +456,40 @@ struct Vec4Array {
 // INFERRED: __thiscall grow helper (resize to newSize, shrink flag 0), callee-clean, args (newSize, 0)
 
 template class boost::shared_ptr<RBX::RunService>;
-template class std::_Vector_iterator<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > >;
-template class std::deque<RBX::Network::AbuseReport,std::allocator<RBX::Network::AbuseReport> >;
-template class RBX::Reflection::SignalDescImpl<2,void(std::string,boost::shared_ptr<RBX::Instance>)>;
-template class RBX::Reflection::TSignalDesc<void(std::string,boost::shared_ptr<RBX::Instance>)>;
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::ModelInstance *>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *> >;
+template class std::_Vector_iterator<boost::shared_ptr<RBX::Instance>,
+    std::allocator<boost::shared_ptr<RBX::Instance> > >;
+template class std::deque<RBX::Network::AbuseReport, std::allocator<RBX::Network::AbuseReport> >;
+template class RBX::Reflection::SignalDescImpl<2, void(std::string, boost::shared_ptr<RBX::Instance>)>;
+template class RBX::Reflection::TSignalDesc<void(std::string, boost::shared_ptr<RBX::Instance>)>;
+template class RBX::Reflection::TypedPropertyDescriptor<RBX::ModelInstance*>;
+template class std::_Container_base_aux_alloc_real<
+    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*> >;
+template class std::_Container_base_aux_alloc_real<
+    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*> >;
 template void RBX::Name::callDoDeclare<RBX::Network::sPlayer>();
-template RBX::Network::Player* boost::polymorphic_cast<RBX::Network::Player*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-template RBX::Instance* boost::polymorphic_cast<RBX::Instance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-template RBX::Camera* boost::polymorphic_cast<RBX::Camera*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-template RBX::Hole* boost::polymorphic_cast<RBX::Hole*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-template RBX::ModelInstance* boost::polymorphic_cast<RBX::ModelInstance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-template RBX::PartInstance* boost::polymorphic_cast<RBX::PartInstance*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ChangeHistoryService, RBX::Instance, RBX::sChangeHistoryService>::Creator::create() const;
+template RBX::Network::Player* boost::polymorphic_cast<RBX::Network::Player*, RBX::Reflection::DescribedBase>(
+    RBX::Reflection::DescribedBase*);
+template RBX::Instance* boost::polymorphic_cast<RBX::Instance*, RBX::Reflection::DescribedBase>(
+    RBX::Reflection::DescribedBase*);
+template RBX::Camera* boost::polymorphic_cast<RBX::Camera*, RBX::Reflection::DescribedBase>(
+    RBX::Reflection::DescribedBase*);
+template RBX::Hole* boost::polymorphic_cast<RBX::Hole*, RBX::Reflection::DescribedBase>(
+    RBX::Reflection::DescribedBase*);
+template RBX::ModelInstance* boost::polymorphic_cast<RBX::ModelInstance*, RBX::Reflection::DescribedBase>(
+    RBX::Reflection::DescribedBase*);
+template RBX::PartInstance* boost::polymorphic_cast<RBX::PartInstance*, RBX::Reflection::DescribedBase>(
+    RBX::Reflection::DescribedBase*);
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ChangeHistoryService, RBX::Instance,
+    RBX::sChangeHistoryService>::Creator::create() const;
 
-namespace { void probe0048q2(boost::shared_ptr<RBX::Instance> v) { boost::any a; a = v; } }
+namespace
+{
+	void probe0048q2(boost::shared_ptr<RBX::Instance> v)
+	{
+		boost::any a;
+		a = v;
+	}
+}
 
 namespace RBX
 {
@@ -501,9 +528,10 @@ void setAppearanceParentNull(RBX::Instance* instance);
 void setAppearanceParent(boost::shared_ptr<RBX::Instance> parent, boost::shared_ptr<RBX::Instance> instance);
 
 typedef boost::_bi::bind_t<void, void (*)(boost::shared_ptr<RBX::Instance>, boost::shared_ptr<RBX::Instance>),
-	boost::_bi::list2<boost::_bi::value<boost::shared_ptr<RBX::ModelInstance> >, boost::arg<1> > > SetAppearanceParentBinder;
+    boost::_bi::list2<boost::_bi::value<boost::shared_ptr<RBX::ModelInstance> >, boost::arg<1> > >
+    SetAppearanceParentBinder;
 template SetAppearanceParentBinder std::for_each(std::vector<boost::shared_ptr<RBX::Instance> >::iterator,
-	std::vector<boost::shared_ptr<RBX::Instance> >::iterator, SetAppearanceParentBinder);
+    std::vector<boost::shared_ptr<RBX::Instance> >::iterator, SetAppearanceParentBinder);
 
 namespace RBX
 {
@@ -542,7 +570,8 @@ namespace RBX
 				throw std::runtime_error("LoadCharacter can only be called by the backend server");
 
 			std::vector<boost::shared_ptr<Instance> > instances;
-			ServiceProvider::create<ContentProvider>(this)->load(ContentId::fromAssets("fonts\\character.rbxm"), instances);
+			ServiceProvider::create<ContentProvider>(this)->load(
+			    ContentId::fromAssets("fonts\\character.rbxm"), instances);
 
 			if (instances.size() != 1)
 				throw std::runtime_error("character.rbxm should contain a Character model");
@@ -557,17 +586,20 @@ namespace RBX
 
 			{
 				std::vector<boost::shared_ptr<Instance> > extraSound;
-				ServiceProvider::create<ContentProvider>(this)->load(ContentId::fromAssets("fonts\\humanoidSound.rbxm"), extraSound);
+				ServiceProvider::create<ContentProvider>(this)->load(
+				    ContentId::fromAssets("fonts\\humanoidSound.rbxm"), extraSound);
 				std::for_each(extraSound.begin(), extraSound.end(), boost::bind(&addChild, model, _1));
 			}
 			{
 				std::vector<boost::shared_ptr<Instance> > extraHealth;
-				ServiceProvider::create<ContentProvider>(this)->load(ContentId::fromAssets("fonts\\humanoidHealth.rbxm"), extraHealth);
+				ServiceProvider::create<ContentProvider>(this)->load(
+				    ContentId::fromAssets("fonts\\humanoidHealth.rbxm"), extraHealth);
 				std::for_each(extraHealth.begin(), extraHealth.end(), boost::bind(&addChild, model, _1));
 			}
 			{
 				std::vector<boost::shared_ptr<Instance> > extraAnimate;
-				ServiceProvider::create<ContentProvider>(this)->load(ContentId::fromAssets("fonts\\humanoidAnimate.rbxm"), extraAnimate);
+				ServiceProvider::create<ContentProvider>(this)->load(
+				    ContentId::fromAssets("fonts\\humanoidAnimate.rbxm"), extraAnimate);
 				std::for_each(extraAnimate.begin(), extraAnimate.end(), boost::bind(&addChild, model, _1));
 			}
 
@@ -580,7 +612,7 @@ namespace RBX
 			loadCharacterAppearance(!inGame);
 
 			if (SpawnerService* spawnerService = ServiceProvider::find<SpawnerService>(this))
-				spawnerService->SpawnPlayer(model, this);   // 005d2b80 (declared in v8datamodel/SpawnerService.h)
+				spawnerService->SpawnPlayer(model, this); // 005d2b80 (declared in v8datamodel/SpawnerService.h)
 			else
 				workspace->moveToPoint(model.get(), G3D::Vector3(0.0f, 20.0f, 25.0f));
 		}
@@ -595,10 +627,7 @@ namespace RBX
 		}
 
 	}
-}
 
-namespace RBX
-{
 	namespace Security
 	{
 		static const Permissions kPermission1 = static_cast<Permissions>(1);

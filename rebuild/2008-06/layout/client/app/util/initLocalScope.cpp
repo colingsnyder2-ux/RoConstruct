@@ -2,6 +2,7 @@
 #include "util/Guid.h"
 #include <string>
 extern const RBX::Name* localScope;
+
 void initLocalScope()
 {
 	std::string guid;

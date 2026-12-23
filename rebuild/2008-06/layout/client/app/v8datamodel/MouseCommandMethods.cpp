@@ -13,52 +13,56 @@
 
 void RBX::MouseCommand::capture()
 {
-    capturedMouse = (char)1;
+	capturedMouse = (char)1;
 }
 
 #undef _RELEASEASSERT
 
-namespace RBX {
-inline NormalId FaceInstance::getFace() const { return face; }
-
-Decal* MouseCommand::getDecal(PartInstance* part, const UIEvent& input)
+namespace RBX
 {
-    int normal;
-    Surface* surface = getSurface(input, part, normal);
-    if (surface && part->children) {
-        std::vector<boost::shared_ptr<Instance> >::const_iterator end = part->children->end();
-        std::vector<boost::shared_ptr<Instance> >::const_iterator it = part->children->begin();
-        for (; it != end; ++it) {
-            Decal* decal = dynamic_cast<Decal*>(it->get());
-            if (decal && decal->getFace() == surface->getNormalId()) return decal;
-        }
-    }
-    return NULL;
-}
-}
+	inline NormalId FaceInstance::getFace() const
+	{
+		return face;
+	}
 
-namespace RBX {
-UnlockedPartByLocalCharacter::UnlockedPartByLocalCharacter(Instance* root)
-    : PartByLocalCharacter(root) {}
+	Decal* MouseCommand::getDecal(PartInstance* part, const UIEvent& input)
+	{
+		int normal;
+		Surface* surface = getSurface(input, part, normal);
+		if (surface && part->children)
+		{
+			std::vector<boost::shared_ptr<Instance> >::const_iterator end = part->children->end();
+			std::vector<boost::shared_ptr<Instance> >::const_iterator it = part->children->begin();
+			for (; it != end; ++it)
+			{
+				Decal* decal = dynamic_cast<Decal*>(it->get());
+				if (decal && decal->getFace() == surface->getNormalId())
+					return decal;
+			}
+		}
+		return NULL;
+	}
 
-PartInstance* MouseCommand::getUnlockedPartByLocalCharacter(const UIEvent& event, G3D::Vector3& hitWorld)
-{
-    UnlockedPartByLocalCharacter filter(workspace);
-    return getPart(event, &filter, hitWorld);
-}
-}
+	UnlockedPartByLocalCharacter::UnlockedPartByLocalCharacter(Instance* root) : PartByLocalCharacter(root) {}
 
-namespace RBX {
-float MouseCommand::distanceFromCharacter(const G3D::Vector3& point) const
-{
-    PartInstance* head = Humanoid::getLocalHeadFromContext(workspace);
-    if (head) return (head->getCoordinateFrame().translation - point).magnitude();
-    return 0.0f;
-}
-bool MouseCommand::characterCanReach(const G3D::Vector3& point) const
-{
-    return Humanoid::getLocalHeadFromContext(workspace) && distanceFromCharacter(point) < 60.0;
-}
+	PartInstance* MouseCommand::getUnlockedPartByLocalCharacter(const UIEvent& event, G3D::Vector3& hitWorld)
+	{
+		UnlockedPartByLocalCharacter filter(workspace);
+		return getPart(event, &filter, hitWorld);
+	}
+
+	float MouseCommand::distanceFromCharacter(const G3D::Vector3& point) const
+	{
+		PartInstance* head = Humanoid::getLocalHeadFromContext(workspace);
+		if (head)
+			return (head->getCoordinateFrame().translation - point).magnitude();
+		return 0.0f;
+	}
+
+	bool MouseCommand::characterCanReach(const G3D::Vector3& point) const
+	{
+		return Humanoid::getLocalHeadFromContext(workspace) && distanceFromCharacter(point) < 60.0;
+	}
 }
 
 template void RBX::Name::callDoDeclare<RBX::sLocalScript>();

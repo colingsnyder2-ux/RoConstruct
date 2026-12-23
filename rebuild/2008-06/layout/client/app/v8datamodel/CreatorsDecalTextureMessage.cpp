@@ -1,10 +1,14 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/Message.h"
+
 namespace RBX
 {
 	template<typename Class, typename DerivedClass, const char* ClassName>
-	const Name& FactoryProduct<Class, DerivedClass, ClassName>::className() { return Name::declare<ClassName>(); }
+	const Name& FactoryProduct<Class, DerivedClass, ClassName>::className()
+	{
+		return Name::declare<ClassName>();
+	}
 
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	FactoryProduct<Class, DerivedClass, ClassName>::Creator::Creator()
@@ -14,11 +18,16 @@ namespace RBX
 	}
 
 	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::Creator::~Creator() { getCreators().erase(&className()); }
+	FactoryProduct<Class, DerivedClass, ClassName>::Creator::~Creator()
+	{
+		getCreators().erase(&className());
+	}
 
 	template<typename Class, typename DerivedClass, const char* ClassName>
-	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator FactoryProduct<Class, DerivedClass, ClassName>::creator;
+	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator
+	    FactoryProduct<Class, DerivedClass, ClassName>::creator;
 }
+
 #define CREATOR(C, D, N) template const RBX::ICreator& RBX::FactoryProduct<C, D, N>::getCreator();
 CREATOR(RBX::Decal, RBX::FaceInstance, RBX::sDecal)
 CREATOR(RBX::Texture, RBX::Decal, RBX::sTexture)

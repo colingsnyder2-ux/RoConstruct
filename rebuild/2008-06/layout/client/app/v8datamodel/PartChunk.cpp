@@ -6,8 +6,6 @@ namespace RBX
 {
 	namespace ViewNew
 	{
-		PartChunk::~PartChunk()
-		{
-		}
+		PartChunk::~PartChunk() {}
 	}
 }

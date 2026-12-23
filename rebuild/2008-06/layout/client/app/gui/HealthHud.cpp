@@ -31,7 +31,8 @@ namespace RBX
 				Rect greenBarRect = rect;
 				Rect redBarRect = rect;
 
-				greenBarRect.low.y = rect.high.y - (rect.high.y - rect.low.y) * (humanoid->getHealth() / humanoid->getMaxHealth());
+				greenBarRect.low.y =
+				    rect.high.y - (rect.high.y - rect.low.y) * (humanoid->getHealth() / humanoid->getMaxHealth());
 				redBarRect.high.y = greenBarRect.low.y;
 
 				adorn->rect2d(greenBarRect.toRect2D(), G3D::Color4(Color::lightGreen(), 1.0f));
@@ -39,8 +40,7 @@ namespace RBX
 
 				G3D::Color4 textColor(G3D::Color3::blue(), 1.0f);
 				adorn->drawFont2D("Health", rect.positionPoint(Rect::CENTER, Rect::BOTTOM), textSize, textColor,
-					G3D::Color4::clear(), Adorn::XALIGN_CENTER,
-					Adorn::YALIGN_TOP, Adorn::PROPORTIONAL_SPACING);
+				    G3D::Color4::clear(), Adorn::XALIGN_CENTER, Adorn::YALIGN_TOP, Adorn::PROPORTIONAL_SPACING);
 			}
 		}
 	}
@@ -49,14 +49,17 @@ namespace RBX
 // INFERRED: the real class names are unknown. These local stand-ins give a
 // polymorphic base (RTTI descriptor 0x92907c) and a derived type
 // (descriptor 0x92e15c). The parent pointer is at offset 0x104.
-struct InstanceBase {
-    virtual ~InstanceBase() {}
-    char pad[0x100];
-    InstanceBase* parent; // +0x104
+struct InstanceBase
+{
+	virtual ~InstanceBase() {}
+
+	char pad[0x100];
+	InstanceBase* parent; // +0x104
 };
 
-struct TargetType : public InstanceBase {
-    virtual void anchor() {}
+struct TargetType : public InstanceBase
+{
+	virtual void anchor() {}
 };
 
 // thiscall helper at 0x452b40, declared per the fixed convention.
@@ -67,11 +70,12 @@ extern "C" void* __fastcall fn_00452b40(TargetType* self, int unusedEdx);
 // that is a TargetType (tail call). Returns null if none is found.
 extern "C" void* fn_00656640(InstanceBase* node)
 {
-    while (node) {
-        TargetType* t = dynamic_cast<TargetType*>(node);
-        if (t)
-            return fn_00452b40(t, 0);
-        node = node->parent;
-    }
-    return 0;
+	while (node)
+	{
+		TargetType* t = dynamic_cast<TargetType*>(node);
+		if (t)
+			return fn_00452b40(t, 0);
+		node = node->parent;
+	}
+	return 0;
 }

@@ -15,57 +15,52 @@ namespace RBX
 
 			switch (lua_type(L, luaIndex))
 			{
-				case LUA_TNUMBER:
-				{
-					double rhs = lua_tonumber(L, luaIndex);
-					value = rhs;
-					break;
-				}
-				case LUA_TBOOLEAN:
-				{
-					bool rhs = lua_toboolean(L, luaIndex) != 0;
-					value = rhs;
-					break;
-				}
-				case LUA_TSTRING:
+			case LUA_TNUMBER: {
+				double rhs = lua_tonumber(L, luaIndex);
+				value = rhs;
+				break;
+			}
+			case LUA_TBOOLEAN: {
+				bool rhs = lua_toboolean(L, luaIndex) != 0;
+				value = rhs;
+				break;
+			}
+			case LUA_TSTRING:
 				value = std::string(lua_tostring(L, luaIndex));
 				break;
-				case LUA_TTABLE:
+			case LUA_TTABLE: {
+				const int n = static_cast<const int>(lua_objlen(L, luaIndex));
+				value = Reflection::ValueCollection(n);
+				int i = 1;
+				Reflection::ValueCollection& values = value.cast<Reflection::ValueCollection&>();
+				if (n >= 1)
 				{
-					const int n = static_cast<const int>(lua_objlen(L, luaIndex));
-					value = Reflection::ValueCollection(n);
-					int i = 1;
-					Reflection::ValueCollection& values = value.cast<Reflection::ValueCollection&>();
-					if (n >= 1)
+					do
 					{
-						do
-						{
-							Reflection::Value& ival = values[i - 1];
-							lua_rawgeti(L, luaIndex, i);
-							get(L, -1, ival, false);
-							lua_pop(L, 1);
-							i++;
-						} while (i <= n);
-					}
-					return true;
+						Reflection::Value& ival = values[i - 1];
+						lua_rawgeti(L, luaIndex, i);
+						get(L, -1, ival, false);
+						lua_pop(L, 1);
+						i++;
+					} while (i <= n);
 				}
-				case LUA_TNIL:
+				return true;
+			}
+			case LUA_TNIL:
 				if (nested)
 					return false;
 				value = Reflection::Value();
 				break;
-				case LUA_TFUNCTION:
+			case LUA_TFUNCTION:
 				value = lua_tofunction(L, luaIndex);
 				break;
-				default:
+			default:
 				value = Reflection::Value();
 				break;
-				case LUA_TUSERDATA:
-				if (CoordinateFrameBridge::getValue(L, luaIndex, value)
-					|| Vector3Bridge::getValue(L, luaIndex, value)
-					|| Color3Bridge::getValue(L, luaIndex, value)
-					|| BrickColorBridge::getValue(L, luaIndex, value)
-					|| ObjectBridge::getPtr(L, luaIndex, value))
+			case LUA_TUSERDATA:
+				if (CoordinateFrameBridge::getValue(L, luaIndex, value) ||
+				    Vector3Bridge::getValue(L, luaIndex, value) || Color3Bridge::getValue(L, luaIndex, value) ||
+				    BrickColorBridge::getValue(L, luaIndex, value) || ObjectBridge::getPtr(L, luaIndex, value))
 					break;
 				value = Reflection::Value();
 				break;

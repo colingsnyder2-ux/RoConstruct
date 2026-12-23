@@ -10,25 +10,26 @@
 
 namespace RBX
 {
-	Body* Body::worldBody;                       // 0097bec4
+	Body* Body::worldBody; // 0097bec4
 
-	static boost::once_flag worldBodyFlag = BOOST_ONCE_INIT;   // 0097bed8 (call_once flag of getWorldBody)
+	static boost::once_flag worldBodyFlag = BOOST_ONCE_INIT; // 0097bed8 (call_once flag of getWorldBody)
 
 	// 006149c0
 	Body::Body()
-		: leafBodyIndex(-1),
-		  numConnectors(0),
-		  unreadFlag(false),
-		  root(NULL),
-		  parent(NULL),
-		  index(-1),
-		  cofm(NULL),
-		  simBody(NULL),
-		  canThrottle(true),
-		  link(NULL),
-		  moment(G3D::Matrix3::identity()),   // 00614a1b calls 00513e20 Matrix3::identity (fld1 diagonal), not zero 00513dc0
-		  mass(0.0f),
-		  stateIndex(getNextStateIndex())
+	    : leafBodyIndex(-1),
+	      numConnectors(0),
+	      unreadFlag(false),
+	      root(NULL),
+	      parent(NULL),
+	      index(-1),
+	      cofm(NULL),
+	      simBody(NULL),
+	      canThrottle(true),
+	      link(NULL),
+	      moment(
+	          G3D::Matrix3::identity()), // 00614a1b calls 00513e20 Matrix3::identity (fld1 diagonal), not zero 00513dc0
+	      mass(0.0f),
+	      stateIndex(getNextStateIndex())
 	{
 		root = this;
 		simBody = new SimBody(this);
@@ -44,7 +45,7 @@ namespace RBX
 	int Body::getNextStateIndex()
 	{
 		// initializer; a zero-initialized static would be .bss and fail the referenced-data check).
-		static int p = 1;                        // 0095a898
+		static int p = 1; // 0095a898
 		if (++p == INT_MAX)
 			p = 1;
 		return p;
@@ -206,8 +207,9 @@ namespace RBX
 	float Body::kineticEnergy() const
 	{
 		// named result (the direct return schedules the matrix-row products differently; see the recorder)
-		float calc = (pv.velocity.rotational.dot(getIWorld() * pv.velocity.rotational)
-			+ pv.velocity.linear.dot(pv.velocity.linear) * mass) / 2;
+		float calc = (pv.velocity.rotational.dot(getIWorld() * pv.velocity.rotational) +
+		                 pv.velocity.linear.dot(pv.velocity.linear) * mass) /
+		             2;
 		return calc;
 	}
 
@@ -295,7 +297,7 @@ namespace RBX
 	{
 		if (parent)
 		{
-			const Body* rootNow = root;              // root read once per state-index read (edi in the target)
+			const Body* rootNow = root; // root read once per state-index read (edi in the target)
 			rootNow->updatePV();
 			if (stateIndex != rootNow->stateIndex)
 			{
@@ -308,53 +310,53 @@ namespace RBX
 			}
 		}
 	}
-}
 
-namespace RBX {
-namespace Reflection {
-// 00615070
-template <>
-EnumDesc<Controller::InputType>::EnumDesc() : EnumDescriptor("InputType", typeid(Controller::InputType))
-{
-	addPair(Controller::NO_INPUT, "NoInput");
-	addPair(Controller::LEFT_TRACK_INPUT, "LeftTread");
-	addPair(Controller::RIGHT_TRACK_INPUT, "RightTread");
-	addPair(Controller::RIGHT_LEFT_INPUT, "Steer");
-	addPair(Controller::BACK_FORWARD_INPUT, "Throtle");
-	addPair(Controller::UP_DOWN_INPUT, "UpDown");
-	addPair(Controller::BUTTON_1_INPUT, "Action1");
-	addPair(Controller::BUTTON_2_INPUT, "Action2");
-	addPair(Controller::BUTTON_3_INPUT, "Action3");
-	addPair(Controller::BUTTON_4_INPUT, "Action4");
-	addPair(Controller::BUTTON_3_4_INPUT, "Action5");
-	addPair(Controller::CONSTANT_INPUT, "Constant");
-	addPair(Controller::SIN_INPUT, "Sin");
-}
+	namespace Reflection
+	{
+		// 00615070
+		template<>
+		EnumDesc<Controller::InputType>::EnumDesc() : EnumDescriptor("InputType", typeid(Controller::InputType))
+		{
+			addPair(Controller::NO_INPUT, "NoInput");
+			addPair(Controller::LEFT_TRACK_INPUT, "LeftTread");
+			addPair(Controller::RIGHT_TRACK_INPUT, "RightTread");
+			addPair(Controller::RIGHT_LEFT_INPUT, "Steer");
+			addPair(Controller::BACK_FORWARD_INPUT, "Throtle");
+			addPair(Controller::UP_DOWN_INPUT, "UpDown");
+			addPair(Controller::BUTTON_1_INPUT, "Action1");
+			addPair(Controller::BUTTON_2_INPUT, "Action2");
+			addPair(Controller::BUTTON_3_INPUT, "Action3");
+			addPair(Controller::BUTTON_4_INPUT, "Action4");
+			addPair(Controller::BUTTON_3_4_INPUT, "Action5");
+			addPair(Controller::CONSTANT_INPUT, "Constant");
+			addPair(Controller::SIN_INPUT, "Sin");
+		}
 
-// 00615280
-template <>
-EnumDesc<Controller::ControllerType>::EnumDesc() : EnumDescriptor("ControllerType", typeid(Controller::ControllerType))
-{
-	addPair(Controller::PLAYER_CONTROLLER, "Player");
-	addPair(Controller::PRIMARY_CONTROLLER, "KeyboardRight");
-	addPair(Controller::SECONDARY_CONTROLLER, "KeyboardLeft");
-	addPair(Controller::PAD_ONE_CONTROLLER, "Joypad1");
-	addPair(Controller::PAD_TWO_CONTROLLER, "Joypad2");
-	addPair(Controller::AI_CHASE_CONTROLLER, "Chase");
-	addPair(Controller::AI_FLEE_CONTROLLER, "Flee");
-	addPair(Controller::NO_CONTROLLER, "None");
-}
+		// 00615280
+		template<>
+		EnumDesc<Controller::ControllerType>::EnumDesc()
+		    : EnumDescriptor("ControllerType", typeid(Controller::ControllerType))
+		{
+			addPair(Controller::PLAYER_CONTROLLER, "Player");
+			addPair(Controller::PRIMARY_CONTROLLER, "KeyboardRight");
+			addPair(Controller::SECONDARY_CONTROLLER, "KeyboardLeft");
+			addPair(Controller::PAD_ONE_CONTROLLER, "Joypad1");
+			addPair(Controller::PAD_TWO_CONTROLLER, "Joypad2");
+			addPair(Controller::AI_CHASE_CONTROLLER, "Chase");
+			addPair(Controller::AI_FLEE_CONTROLLER, "Flee");
+			addPair(Controller::NO_CONTROLLER, "None");
+		}
 
-}
+	}
 }
 
 // INFERRED: RBX::Body::getDepth (placeholder name for 005e7370)
 
 int RBX::Body::getDepth() const
 {
-    if (const Body* p = getParent())
-        return p->getDepth() + 1;
-    return 1;
+	if (const Body* p = getParent())
+		return p->getDepth() + 1;
+	return 1;
 }
 
 // INFERRED: object is RBX::Reflection::EnumDesc<RBX::PartType>; laid out raw here.
@@ -362,73 +364,79 @@ int RBX::Body::getDepth() const
 // five vector-like containers (proxy + first/last/end) at 0x70..0xd0 (0x18 each).
 struct EnumDescPartType;
 
-namespace RBX { enum PartType { BALL = 0, BLOCK = 1, CYLINDER = 2 }; }
+namespace RBX
+{
+	enum PartType
+	{
+		BALL = 0,
+		BLOCK = 1,
+		CYLINDER = 2
+	};
+}
 
 // INFERRED: EnumDescriptor ctor (protected member, called via thiscall)
-extern "C" void* __fastcall fn_0056c590(EnumDescPartType* self, int unusedEdx,
-                                        const char* name, const std::type_info* type);
+extern "C" void* __fastcall fn_0056c590(
+    EnumDescPartType* self, int unusedEdx, const char* name, const std::type_info* type);
 // INFERRED: std::_Tree ctor (identical-code-folded instantiation)
-extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx,
-                                        const void* comp, const void* alloc);
+extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx, const void* comp, const void* alloc);
 // operator new style allocator
 // INFERRED: EnumDesc::addPair (folded instantiation)
-extern "C" void __fastcall fn_0064d530(EnumDescPartType* self, int unusedEdx,
-                                       int value, const char* name);
+extern "C" void __fastcall fn_0064d530(EnumDescPartType* self, int unusedEdx, int value, const char* name);
 
-extern "C" char g_00832dc4;   // INFERRED: vftable of EnumDesc<PartType>
+extern "C" char g_00832dc4; // INFERRED: vftable of EnumDesc<PartType>
 
 struct VecLike
 {
-    void** proxy;
-    int    pad[2];
-    void*  first;
-    void*  last;
-    void*  end;
+	void** proxy;
+	int pad[2];
+	void* first;
+	void* last;
+	void* end;
 };
 
 struct EnumDescPartType
 {
-    void*   vfptr;
-    char    base[0x2c];
-    char    mapA[0x20];
-    char    mapB[0x20];
-    VecLike v0;
-    VecLike v1;
-    VecLike v2;
-    VecLike v3;
-    VecLike v4;
+	void* vfptr;
+	char base[0x2c];
+	char mapA[0x20];
+	char mapB[0x20];
+	VecLike v0;
+	VecLike v1;
+	VecLike v2;
+	VecLike v3;
+	VecLike v4;
 };
 
 static inline void initVec(VecLike* v)
 {
-    void** p = (void**)::operator new(4);
-    if (p != 0)
-        *p = v;
-    else
-        p = 0;
-    v->proxy = p;
-    v->first = 0;
-    v->last = 0;
-    v->end = 0;
+	void** p = (void**)::operator new(4);
+	if (p != 0)
+		*p = v;
+	else
+		p = 0;
+	v->proxy = p;
+	v->first = 0;
+	v->last = 0;
+	v->end = 0;
 }
 
 extern "C" EnumDescPartType* __fastcall fn_00614e00(EnumDescPartType* self, int unusedEdx)
 {
-    char comp;
-    char alloc;
+	char comp;
+	char alloc;
 
-    fn_0056c590(self, 0, "PartType", &typeid(RBX::PartType));
-    self->vfptr = &g_00832dc4;
-    fn_00446110(self->mapA, 0, &comp, &alloc);
-    fn_00446110(self->mapB, 0, &comp, &alloc);
-    initVec(&self->v0);
-    initVec(&self->v1);
-    initVec(&self->v2);
-    initVec(&self->v3);
-    initVec(&self->v4);
+	fn_0056c590(self, 0, "PartType", &typeid(RBX::PartType));
+	self->vfptr = &g_00832dc4;
+	fn_00446110(self->mapA, 0, &comp, &alloc);
+	fn_00446110(self->mapB, 0, &comp, &alloc);
+	initVec(&self->v0);
+	initVec(&self->v1);
+	initVec(&self->v2);
+	initVec(&self->v3);
+	initVec(&self->v4);
 
-    fn_0064d530(self, 0, RBX::BALL, "Ball");
-    fn_0064d530(self, 0, RBX::BLOCK, "Block");
-    fn_0064d530(self, 0, RBX::CYLINDER, "Cylinder");
-    return self;
+	fn_0064d530(self, 0, RBX::BALL, "Ball");
+	fn_0064d530(self, 0, RBX::BLOCK, "Block");
+	fn_0064d530(self, 0, RBX::CYLINDER, "Cylinder");
+	return self;
 }

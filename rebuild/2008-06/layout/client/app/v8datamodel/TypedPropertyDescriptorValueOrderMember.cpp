@@ -2,9 +2,12 @@
 #include "v8datamodel/PartInstance.h"
 #include <G3D/CoordinateFrame.h>
 
-namespace RBX { namespace Reflection {
+namespace RBX
+{
+	namespace Reflection
+	{
 		// INFERRED: reproduce original getValue argument order for bool.
-		template <>
+		template<>
 		bool TypedPropertyDescriptor<bool>::equalValues(const DescribedBase* a, const DescribedBase* b) const
 		{
 			return getValue(a) == getValue(b);
@@ -12,7 +15,7 @@ namespace RBX { namespace Reflection {
 		template class TypedPropertyDescriptor<bool>;
 
 		// INFERRED: reproduce original getValue argument order for float.
-		template <>
+		template<>
 		bool TypedPropertyDescriptor<float>::equalValues(const DescribedBase* a, const DescribedBase* b) const
 		{
 			return getValue(a) == getValue(b);
@@ -20,12 +23,13 @@ namespace RBX { namespace Reflection {
 		template class TypedPropertyDescriptor<float>;
 
 		// INFERRED: reproduce original getValue argument order for BrickColor.
-		template <>
+		template<>
 		bool TypedPropertyDescriptor<BrickColor>::equalValues(const DescribedBase* a, const DescribedBase* b) const
 		{
 			return getValue(a) == getValue(b);
 		}
-		template <>
+
+		template<>
 		bool TypedPropertyDescriptor<BrickColor>::hasStringValue() const
 		{
 			return false;
@@ -33,15 +37,18 @@ namespace RBX { namespace Reflection {
 		template class TypedPropertyDescriptor<BrickColor>;
 
 		// INFERRED: reproduce original getValue argument order for G3D::CoordinateFrame.
-		template <>
-		bool TypedPropertyDescriptor<G3D::CoordinateFrame>::equalValues(const DescribedBase* a, const DescribedBase* b) const
+		template<>
+		bool TypedPropertyDescriptor<G3D::CoordinateFrame>::equalValues(
+		    const DescribedBase* a, const DescribedBase* b) const
 		{
 			return getValue(a) == getValue(b);
 		}
-		template <>
+
+		template<>
 		bool TypedPropertyDescriptor<G3D::CoordinateFrame>::hasStringValue() const
 		{
 			return false;
 		}
 		template class TypedPropertyDescriptor<G3D::CoordinateFrame>;
-}}
+	}
+}

@@ -34,24 +34,21 @@ namespace RBX
 							Extents extents = hashGridToRealExtents(0, gridF + offset);
 							G3D::AABox box(extents.min(), extents.max());
 							G3D::Vector3 location;
-							if (G3D::CollisionDetection::collisionLocationForMovingPointFixedAABox(unitRay.origin, unitRay.direction, box, location))
+							if (G3D::CollisionDetection::collisionLocationForMovingPointFixedAABox(
+							        unitRay.origin, unitRay.direction, box, location))
 								if ((location - unitRay.origin).squaredLength() < maxDistanceSquared)
 								{
 									G3D::Vector3 cell = gridF + offset;
-									grid = Vector3int32((int)std::floor(cell.x), (int)std::floor(cell.y), (int)std::floor(cell.z));
+									grid = Vector3int32(
+									    (int)std::floor(cell.x), (int)std::floor(cell.y), (int)std::floor(cell.z));
 									return true;
 								}
 						}
 		return false;
 	}
 
-	void SpatialHash::onAllPrimitivesMoved()
-	{
-	}
-}
+	void SpatialHash::onAllPrimitivesMoved() {}
 
-namespace RBX
-{
 	SpatialTreeNode* SpatialHash::newTreeNode(int level, int hash, const Vector3int32& grid)
 	{
 		SpatialTreeNode* node = freeTreeNodes;
@@ -90,11 +87,9 @@ namespace RBX
 		levels[level][hash].treeNodes = node;
 		return node;
 	}
-}
 
-namespace RBX
-{
-	void SpatialHash::getPrimitivesTouchingExtents(const Extents& extents, const Primitive* ignore, G3D::Array<Primitive*>& found)
+	void SpatialHash::getPrimitivesTouchingExtents(
+	    const Extents& extents, const Primitive* ignore, G3D::Array<Primitive*>& found)
 	{
 		Vector3int32 min;
 		Vector3int32 max;
@@ -119,12 +114,9 @@ namespace RBX
 							if (p == ignore || found.contains(p))
 								continue;
 							const Extents& bounds = p->getFastFuzzyExtents();
-							if (!(bounds.max().x < extents.min().x) &&
-								!(bounds.max().y < extents.min().y) &&
-								!(bounds.max().z < extents.min().z) &&
-								!(bounds.min().y > extents.max().y) &&
-								!(bounds.min().x > extents.max().x) &&
-								!(bounds.min().z > extents.max().z))
+							if (!(bounds.max().x < extents.min().x) && !(bounds.max().y < extents.min().y) &&
+							    !(bounds.max().z < extents.min().z) && !(bounds.min().y > extents.max().y) &&
+							    !(bounds.min().x > extents.max().x) && !(bounds.min().z > extents.max().z))
 								found.append(p);
 						}
 					}

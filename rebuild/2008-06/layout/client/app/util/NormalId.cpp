@@ -16,12 +16,41 @@ namespace RBX
 
 	// per-face uvw -> object transforms; NORM_X 005ec1a0, NORM_Y 005ec1c0, NORM_X_NEG 005ec1e0, NORM_Y_NEG 005ec200,
 	// NORM_Z_NEG 005ec220 (the NORM_Z copy is folded with another Vector3 copy outside this range)
-	template<> Vector3 uvwToObject<NORM_X>(const Vector3& v)     { return Vector3(v.z, v.y, -v.x); }
-	template<> Vector3 uvwToObject<NORM_Y>(const Vector3& v)     { return Vector3(-v.x, v.z, v.y); }
-	template<> Vector3 uvwToObject<NORM_Z>(const Vector3& v)     { return Vector3(v.x, v.y, v.z); }
-	template<> Vector3 uvwToObject<NORM_X_NEG>(const Vector3& v) { return Vector3(-v.z, v.y, v.x); }
-	template<> Vector3 uvwToObject<NORM_Y_NEG>(const Vector3& v) { return Vector3(v.x, -v.z, v.y); }
-	template<> Vector3 uvwToObject<NORM_Z_NEG>(const Vector3& v) { return Vector3(-v.x, v.y, -v.z); }
+	template<>
+	Vector3 uvwToObject<NORM_X>(const Vector3& v)
+	{
+		return Vector3(v.z, v.y, -v.x);
+	}
+
+	template<>
+	Vector3 uvwToObject<NORM_Y>(const Vector3& v)
+	{
+		return Vector3(-v.x, v.z, v.y);
+	}
+
+	template<>
+	Vector3 uvwToObject<NORM_Z>(const Vector3& v)
+	{
+		return Vector3(v.x, v.y, v.z);
+	}
+
+	template<>
+	Vector3 uvwToObject<NORM_X_NEG>(const Vector3& v)
+	{
+		return Vector3(-v.z, v.y, v.x);
+	}
+
+	template<>
+	Vector3 uvwToObject<NORM_Y_NEG>(const Vector3& v)
+	{
+		return Vector3(v.x, -v.z, v.y);
+	}
+
+	template<>
+	Vector3 uvwToObject<NORM_Z_NEG>(const Vector3& v)
+	{
+		return Vector3(-v.x, v.y, -v.z);
+	}
 
 	// 005ec240
 	Vector3 normalIdToVector3Internal(NormalId normalId)
@@ -65,12 +94,18 @@ namespace RBX
 	{
 		switch (faceId)
 		{
-		case NORM_X:     return uvwToObject<NORM_X>(uvwPt);
-		case NORM_Y:     return uvwToObject<NORM_Y>(uvwPt);
-		case NORM_Z:     return uvwToObject<NORM_Z>(uvwPt);
-		case NORM_X_NEG: return uvwToObject<NORM_X_NEG>(uvwPt);
-		case NORM_Y_NEG: return uvwToObject<NORM_Y_NEG>(uvwPt);
-		case NORM_Z_NEG: return uvwToObject<NORM_Z_NEG>(uvwPt);
+		case NORM_X:
+			return uvwToObject<NORM_X>(uvwPt);
+		case NORM_Y:
+			return uvwToObject<NORM_Y>(uvwPt);
+		case NORM_Z:
+			return uvwToObject<NORM_Z>(uvwPt);
+		case NORM_X_NEG:
+			return uvwToObject<NORM_X_NEG>(uvwPt);
+		case NORM_Y_NEG:
+			return uvwToObject<NORM_Y_NEG>(uvwPt);
+		case NORM_Z_NEG:
+			return uvwToObject<NORM_Z_NEG>(uvwPt);
 		}
 		return Vector3::unitX();
 	}
@@ -80,12 +115,18 @@ namespace RBX
 	{
 		switch (faceId)
 		{
-		case NORM_X:     return Vector3(-objectPt.z, objectPt.y, objectPt.x);
-		case NORM_Y:     return Vector3(-objectPt.x, objectPt.z, objectPt.y);
-		case NORM_Z:     return Vector3(objectPt.x, objectPt.y, objectPt.z);
-		case NORM_X_NEG: return Vector3(objectPt.z, objectPt.y, -objectPt.x);
-		case NORM_Y_NEG: return Vector3(objectPt.x, objectPt.z, -objectPt.y);
-		case NORM_Z_NEG: return Vector3(-objectPt.x, objectPt.y, -objectPt.z);
+		case NORM_X:
+			return Vector3(-objectPt.z, objectPt.y, objectPt.x);
+		case NORM_Y:
+			return Vector3(-objectPt.x, objectPt.z, objectPt.y);
+		case NORM_Z:
+			return Vector3(objectPt.x, objectPt.y, objectPt.z);
+		case NORM_X_NEG:
+			return Vector3(objectPt.z, objectPt.y, -objectPt.x);
+		case NORM_Y_NEG:
+			return Vector3(objectPt.x, objectPt.z, -objectPt.y);
+		case NORM_Z_NEG:
+			return Vector3(-objectPt.x, objectPt.y, -objectPt.z);
 		}
 		return Vector3::unitX();
 	}
@@ -95,12 +136,30 @@ namespace RBX
 	{
 		switch (normalId)
 		{
-		case NORM_X:     { static const Vector3 x = normalIdToVector3Internal(NORM_X); return x; }
-		case NORM_Y:     { static const Vector3 y = normalIdToVector3Internal(NORM_Y); return y; }
-		case NORM_Z:     { static const Vector3 z = normalIdToVector3Internal(NORM_Z); return z; }
-		case NORM_X_NEG: { static const Vector3 xn = normalIdToVector3Internal(NORM_X_NEG); return xn; }
-		case NORM_Y_NEG: { static const Vector3 yn = normalIdToVector3Internal(NORM_Y_NEG); return yn; }
-		case NORM_Z_NEG: { static const Vector3 zn = normalIdToVector3Internal(NORM_Z_NEG); return zn; }
+		case NORM_X: {
+			static const Vector3 x = normalIdToVector3Internal(NORM_X);
+			return x;
+		}
+		case NORM_Y: {
+			static const Vector3 y = normalIdToVector3Internal(NORM_Y);
+			return y;
+		}
+		case NORM_Z: {
+			static const Vector3 z = normalIdToVector3Internal(NORM_Z);
+			return z;
+		}
+		case NORM_X_NEG: {
+			static const Vector3 xn = normalIdToVector3Internal(NORM_X_NEG);
+			return xn;
+		}
+		case NORM_Y_NEG: {
+			static const Vector3 yn = normalIdToVector3Internal(NORM_Y_NEG);
+			return yn;
+		}
+		case NORM_Z_NEG: {
+			static const Vector3 zn = normalIdToVector3Internal(NORM_Z_NEG);
+			return zn;
+		}
 		}
 		return Vector3::zero();
 	}
@@ -111,10 +170,8 @@ namespace RBX
 		const Vector3 uInObject = uvwToObject(Vector3::unitX(), normalId);
 		const Vector3 vInObject = uvwToObject(Vector3::unitY(), normalId);
 		const Vector3 wInObject = uvwToObject(Vector3::unitZ(), normalId);
-		return Matrix3(
-			uInObject.x, vInObject.x, wInObject.x,
-			uInObject.y, vInObject.y, wInObject.y,
-			uInObject.z, vInObject.z, wInObject.z);
+		return Matrix3(uInObject.x, vInObject.x, wInObject.x, uInObject.y, vInObject.y, wInObject.y, uInObject.z,
+		    vInObject.z, wInObject.z);
 	}
 
 	// 005ec800 (statics 0097af00.., guard 0097af24)
@@ -122,12 +179,30 @@ namespace RBX
 	{
 		switch (normalId)
 		{
-		case NORM_X:     { static const Matrix3 x = normalIdToMatrix3Internal(NORM_X); return x; }
-		case NORM_Y:     { static const Matrix3 y = normalIdToMatrix3Internal(NORM_Y); return y; }
-		case NORM_Z:     { static const Matrix3 z = normalIdToMatrix3Internal(NORM_Z); return z; }
-		case NORM_X_NEG: { static const Matrix3 xn = normalIdToMatrix3Internal(NORM_X_NEG); return xn; }
-		case NORM_Y_NEG: { static const Matrix3 yn = normalIdToMatrix3Internal(NORM_Y_NEG); return yn; }
-		case NORM_Z_NEG: { static const Matrix3 zn = normalIdToMatrix3Internal(NORM_Z_NEG); return zn; }
+		case NORM_X: {
+			static const Matrix3 x = normalIdToMatrix3Internal(NORM_X);
+			return x;
+		}
+		case NORM_Y: {
+			static const Matrix3 y = normalIdToMatrix3Internal(NORM_Y);
+			return y;
+		}
+		case NORM_Z: {
+			static const Matrix3 z = normalIdToMatrix3Internal(NORM_Z);
+			return z;
+		}
+		case NORM_X_NEG: {
+			static const Matrix3 xn = normalIdToMatrix3Internal(NORM_X_NEG);
+			return xn;
+		}
+		case NORM_Y_NEG: {
+			static const Matrix3 yn = normalIdToMatrix3Internal(NORM_Y_NEG);
+			return yn;
+		}
+		case NORM_Z_NEG: {
+			static const Matrix3 zn = normalIdToMatrix3Internal(NORM_Z_NEG);
+			return zn;
+		}
 		}
 		return Matrix3::identity();
 	}
@@ -137,18 +212,19 @@ namespace RBX
 	{
 		return uvwToObject(ptInObject, faceId);
 	}
-}
 
-namespace RBX
-{
-    NormalId intToNormalId(int value)
-    {
-        return static_cast<NormalId>(value);
-    }
+	NormalId intToNormalId(int value)
+	{
+		return static_cast<NormalId>(value);
+	}
 }
 
 #undef OGRE_NONCLIENT_BUILD
 
-namespace Ogre {
-ColourValue toColourValue(const G3D::Color4& colour) { return ColourValue(colour.r, colour.g, colour.b, colour.a); }
+namespace Ogre
+{
+	ColourValue toColourValue(const G3D::Color4& colour)
+	{
+		return ColourValue(colour.r, colour.g, colour.b, colour.a);
+	}
 }

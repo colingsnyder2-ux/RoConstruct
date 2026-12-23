@@ -21,7 +21,8 @@ namespace RBX
 	}
 
 	// 00669090
-	void TreeStage::reconcile(Primitive* left, Primitive* right, int leftDepth, int rightDepth, Joint*& lightest, int& lightestSide)
+	void TreeStage::reconcile(
+	    Primitive* left, Primitive* right, int leftDepth, int rightDepth, Joint*& lightest, int& lightestSide)
 	{
 		for (;;)
 		{
@@ -125,7 +126,8 @@ namespace RBX
 	{
 		for (Joint* j = p->getFirstJoint(); j; j = p->getNextJoint(j))
 		{
-			if (j->getActive() && static_cast<Edge*>(j)->getEdgeType() == Edge::JOINT && j->getJointType() >= Joint::ANCHOR_JOINT)
+			if (j->getActive() && static_cast<Edge*>(j)->getEdgeType() == Edge::JOINT &&
+			    j->getJointType() >= Joint::ANCHOR_JOINT)
 			{
 				Primitive* other = j->getPrimitive(0);
 				if (p == other)
@@ -148,7 +150,7 @@ namespace RBX
 	class JointSort
 	{
 	public:
-		static bool lighterJoint(const Joint* a, const Joint* b);   // 00668e20
+		static bool lighterJoint(const Joint* a, const Joint* b); // 00668e20
 	};
 
 	static Joint::JointType jointTypeOf(Edge* e)
@@ -163,6 +165,7 @@ namespace RBX
 	{
 		Primitive* p1 = j->getPrimitive(1);
 		Primitive* p0 = j->getPrimitive(0);
+
 		// INFERRED: the two reconcile outputs sit in one 8-byte local (joint +0, side +4; side is zeroed first) and
 		// depth0 takes j's home slot; separate Joint* / int locals put the joint in j's home slot instead.
 		struct
@@ -170,6 +173,7 @@ namespace RBX
 			Joint* joint;
 			int side;
 		} lightest;
+
 		lightest.side = 0;
 		lightest.joint = 0;
 		int depth0 = p0 ? p0->getBodyDepth() : 0;
@@ -196,9 +200,9 @@ namespace RBX
 
 	// 00669870
 	TreeStage::TreeStage(IStage* upstream, World* world)
-		: IWorldStage(upstream, new AssemblyStage(this, world), world)
-		, maxTreeDepth(0)
-		, dirty(false)
+	    : IWorldStage(upstream, new AssemblyStage(this, world), world),
+	      maxTreeDepth(0),
+	      dirty(false)
 	{
 	}
 
@@ -235,7 +239,8 @@ namespace RBX
 			Joint::JointType type = static_cast<Joint*>(e)->getJointType();
 			if (type == Joint::WELD_JOINT || type == Joint::SNAP_JOINT)
 			{
-				if (a == from->getClump() && other->getBody()->getParent() == from->getBody() && !other->getBody()->getLink())
+				if (a == from->getClump() && other->getBody()->getParent() == from->getBody() &&
+				    !other->getBody()->getLink())
 				{
 					Clump::updateRigidChild(from, static_cast<Joint*>(e), other);
 					return;
@@ -353,7 +358,8 @@ namespace RBX
 			Primitive* q = *it;
 			for (Joint* j = q->getFirstJoint(); j; j = q->getNextJoint(j))
 			{
-				if (!j->getActive() && static_cast<Edge*>(j)->getEdgeType() == Edge::JOINT && j->getJointType() >= Joint::ANCHOR_JOINT)
+				if (!j->getActive() && static_cast<Edge*>(j)->getEdgeType() == Edge::JOINT &&
+				    j->getJointType() >= Joint::ANCHOR_JOINT)
 				{
 					Primitive* other = j->otherPrimitive(q);
 					if (!other || reachable.find(other) == reachable.end())
@@ -443,8 +449,8 @@ namespace RBX
 	{
 		SurfaceType s0 = p0->getSurfaceType(nId0);
 		SurfaceType s1 = p1->getSurfaceType(nId1);
-		if (((s0 == STUDS && s1 == INLET) || (s0 == INLET && s1 == STUDS))
-			&& Joint::canBuildJointTight(p0, p1, nId0, nId1))
+		if (((s0 == STUDS && s1 == INLET) || (s0 == INLET && s1 == STUDS)) &&
+		    Joint::canBuildJointTight(p0, p1, nId0, nId1))
 		{
 			G3D::CoordinateFrame c0;
 			G3D::CoordinateFrame c1;

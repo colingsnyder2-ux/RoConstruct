@@ -3,5 +3,5 @@
 
 namespace RBX
 {
-ContentProvider* guiContentProvider = NULL;
+	ContentProvider* guiContentProvider = NULL;
 }

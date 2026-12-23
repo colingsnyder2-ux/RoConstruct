@@ -11,7 +11,6 @@
 #include "reflection/property.h"
 #include "util/Name.h"
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template std::_Vector_const_iterator<RBX::Reflection::PropertyDescriptor *,
-    std::allocator<RBX::Reflection::PropertyDescriptor *> > RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::findDescriptor(RBX::Name const &)const;
+template std::_Vector_const_iterator<RBX::Reflection::PropertyDescriptor*,
+    std::allocator<RBX::Reflection::PropertyDescriptor*> >
+RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::findDescriptor(RBX::Name const&) const;

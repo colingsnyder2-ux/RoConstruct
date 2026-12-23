@@ -17,27 +17,25 @@ namespace RBX
 	}
 
 	SleepStage::SleepStage(IStage* upstream, World* world)
-		: IWorldStage(upstream, new SimJobStage(this, world), world),
-		  numContactsInStage(0),
-		  numContactsInKernel(0),
-		  throttling(false),
-		  uiStepId(-1),
-		  field1d8(0),
-		  externalBodyForceAdded(false),
-		  profilingCollision(new Profiling::CodeProfiler("Collision")),
-		  profilingWake(new Profiling::CodeProfiler("Wake")),
-		  profilingSleep(new Profiling::CodeProfiler("Sleep"))
+	    : IWorldStage(upstream, new SimJobStage(this, world), world),
+	      numContactsInStage(0),
+	      numContactsInKernel(0),
+	      throttling(false),
+	      uiStepId(-1),
+	      field1d8(0),
+	      externalBodyForceAdded(false),
+	      profilingCollision(new Profiling::CodeProfiler("Collision")),
+	      profilingWake(new Profiling::CodeProfiler("Wake")),
+	      profilingSleep(new Profiling::CodeProfiler("Sleep"))
 	{
 	}
 
 	AssemblyStage::AssemblyStage(IStage* upstream, World* world)
-		: IWorldStage(upstream, new SleepStage(this, world), world)
+	    : IWorldStage(upstream, new SleepStage(this, world), world)
 	{
 	}
 
-	AssemblyStage::~AssemblyStage()
-	{
-	}
+	AssemblyStage::~AssemblyStage() {}
 
 	void AssemblyStage::stepWorld(int worldStepId, int uiStepId, bool throttling, bool moveBodiesTest)
 	{
@@ -62,10 +60,7 @@ namespace RBX
 		static_cast<SleepStage*>(getDownstream())->onAssemblyRemoving(assembly);
 		assembly->removeFromStage(this);
 	}
-}
 
-namespace RBX
-{
 	void AssemblyStage::onEdgeAdded(Edge* e)
 	{
 		// INFERRED: both assemblies' externalEdgesDirty (+0x14) is set before the edge enters the stage.
@@ -116,7 +111,7 @@ namespace RBX
 		{
 			Joint* j = static_cast<Joint*>(e);
 			joints.erase(j);
-			j->canStepWorld();   // INFERRED: slot 11 is called and its result unused
+			j->canStepWorld(); // INFERRED: slot 11 is called and its result unused
 
 			Contact* c = Primitive::getContact(e->getPrimitive(0), e->getPrimitive(1));
 			if (c && c->inStage(this))

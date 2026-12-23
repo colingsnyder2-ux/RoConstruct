@@ -25,7 +25,8 @@ namespace RBX
 }
 
 // INFERRED: ctor of DescribedCreatable<Script> derived class with one int member at 0x158; vtable pointers per disassembly.
-struct ScriptDerived {
+struct ScriptDerived
+{
 	int pad;
 };
 
@@ -70,12 +71,6 @@ RBX::DescribedCreatable<RBX::Script, RBX::Instance, RBX::sScript>::DescribedCrea
 {
 }
 
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
 extern const char pageFormat[];
 extern const char pageFormat[];
 extern const char pageFormat[];
@@ -91,7 +86,7 @@ class ProfilingItem : public RBX::DescribedNonCreatable<ProfilingItem, RBX::Stat
 
 public:
 	ProfilingItem(const RBX::Profiling::Profiler& profiler) // 005c9f70
-		: profiler(profiler)
+	    : profiler(profiler)
 	{
 	}
 
@@ -121,17 +116,23 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as Feature.cpp).
 	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className() { return Name::declare<N>(); }
+	const Name& NonFactoryProduct<D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::getClassName() const { return className(); }
+	const Name& NonFactoryProduct<D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class F>
-	Reflection::BoundFuncDesc<C, F, 1>::BoundFuncDesc(FunctionSig function, const char* name, const char* arg1Name,
-		Arg1 default1, Security security)
-		: FuncDesc<C>(name, security),
-		function(function),
-		default1(default1)
+	Reflection::BoundFuncDesc<C, F, 1>::BoundFuncDesc(
+	    FunctionSig function, const char* name, const char* arg1Name, Arg1 default1, Security security)
+	    : FuncDesc<C>(name, security),
+	      function(function),
+	      default1(default1)
 	{
 		declareSignature(arg1Name);
 	}
@@ -139,19 +140,11 @@ namespace RBX
 	namespace Stats
 	{
 		static Reflection::BoundFuncDesc<Item, std::string(), 0> func_GetValueString(
-			&Item::getStringValue2,
-			"GetValueString",
-			Reflection::FunctionDescriptor::AnyCaller);
+		    &Item::getStringValue2, "GetValueString", Reflection::FunctionDescriptor::AnyCaller);
 		static Reflection::BoundFuncDesc<Item, double(), 0> func_GetValue(
-			&Item::getValue,
-			"GetValue",
-			Reflection::FunctionDescriptor::AnyCaller);
+		    &Item::getValue, "GetValue", Reflection::FunctionDescriptor::AnyCaller);
 		static Reflection::BoundFuncDesc<ProfilingItem, Reflection::Tuple(double), 1> func_GetTimes(
-			&ProfilingItem::getTimes,
-			"GetTimes",
-			"window",
-			0.0,
-			Reflection::FunctionDescriptor::AnyCaller);
+		    &ProfilingItem::getTimes, "GetTimes", "window", 0.0, Reflection::FunctionDescriptor::AnyCaller);
 
 		double Item::getValue()
 		{
@@ -224,26 +217,21 @@ namespace RBX
 
 		Item* Item::createBoundChildItem(const Profiling::Profiler& profiler)
 		{
-			boost::shared_ptr<Item> item = Creatable<Instance>::create<ProfilingItem, const Profiling::Profiler&>(profiler);
+			boost::shared_ptr<Item> item =
+			    Creatable<Instance>::create<ProfilingItem, const Profiling::Profiler&>(profiler);
 			item->setName(profiler.name.c_str());
 			item->setParent(this);
 			return item.get();
 		}
 
-		TypedMemItem::TypedMemItem(const size_t* value)
-			: TypedStatsItem<size_t>(value)
-		{
-		}
+		TypedMemItem::TypedMemItem(const size_t* value) : TypedStatsItem<size_t>(value) {}
 
 		void TypedMemItem::update()
 		{
 			formatMem(func());
 		}
 
-		StatsService::StatsService()
-			: DescribedNonCreatable<StatsService, Instance, sStats>("Stats")
-		{
-		}
+		StatsService::StatsService() : DescribedNonCreatable<StatsService, Instance, sStats>("Stats") {}
 
 		bool StatsService::askAddChild(const Instance* instance) const
 		{
@@ -287,16 +275,15 @@ void ProfilingItem::update()
 
 #pragma comment(linker, "/alternatename:?pageFormat@@3QBDB=??_C@_02DPKJAMEF@?$CFd?$AA@")
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class boost::_bi::list1<boost::_bi::value<unsigned int const *> >;
-template class boost::_bi::value<unsigned int const *>;
+template class boost::_bi::list1<boost::_bi::value<unsigned int const*> >;
+template class boost::_bi::value<unsigned int const*>;
 template class boost::shared_ptr<RBX::Stats::TypedMemItem>;
 template void RBX::Name::callDoDeclare<RBX::Stats::sStats>();
 
 namespace RBX
 {
-	template<class Class> Class* ServiceProvider::create(const Instance* context)
+	template<class Class>
+	Class* ServiceProvider::create(const Instance* context)
 	{
 		for (const Instance* instance = context; instance; instance = instance->getParent())
 		{
@@ -308,21 +295,30 @@ namespace RBX
 
 	template boost::shared_ptr<Stats::Item> Creatable<Instance>::create<Stats::Item, const char*>(const char*);
 	template Stats::StatsService* ServiceProvider::create<Stats::StatsService>(const Instance* context);
-}
 
-namespace RBX
-{
+	template<class Class>
+	size_t ServiceProvider::doGetClassIndex()
+	{
+		static size_t index = newIndex();
+		return index;
+	}
 
-	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
-	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
-	template<class Class> size_t ServiceProvider::getClassIndex()
+	template<class Class>
+	void ServiceProvider::callDoGetClassIndex()
+	{
+		doGetClassIndex<Class>();
+	}
+
+	template<class Class>
+	size_t ServiceProvider::getClassIndex()
 	{
 		static boost::once_flag flag = BOOST_ONCE_INIT;
 		boost::call_once(&callDoGetClassIndex<Class>, flag);
 		return doGetClassIndex<Class>();
 	}
 
-	template<class Class> Class* ServiceProvider::find() const
+	template<class Class>
+	Class* ServiceProvider::find() const
 	{
 		size_t index = getClassIndex<Class>();
 		Class* service;
@@ -345,7 +341,8 @@ namespace RBX
 		return service;
 	}
 
-	template<class Class> Class* ServiceProvider::create() const
+	template<class Class>
+	Class* ServiceProvider::create() const
 	{
 		Class* service = find<Class>();
 		if (service == NULL)
@@ -362,4 +359,4 @@ namespace RBX
 }
 
 template boost::shared_ptr<RBX::Stats::Item> boost::shared_dynamic_cast<RBX::Stats::Item, RBX::Instance>(
-	const boost::shared_ptr<RBX::Instance>&);
+    const boost::shared_ptr<RBX::Instance>&);

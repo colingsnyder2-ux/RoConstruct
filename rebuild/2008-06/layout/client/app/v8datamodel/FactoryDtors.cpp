@@ -1,19 +1,67 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: each original (disassembly + RTTI of the stored vtable) re-stores ~10 vtable pointers of FactoryProduct<X,Base,...>
-namespace RBX { struct Instance { virtual ~Instance(); }; }
-static __forceinline void kill_instance(void* self) { ((RBX::Instance*)self)->RBX::Instance::~Instance(); }
+namespace RBX
+{
+	struct Instance
+	{
+		virtual ~Instance();
+	};
+}
 
-extern "C" void __fastcall fn_0040a0e0(void* self, int edx) { kill_instance(self); }
-extern "C" void __fastcall fn_005bf0d0(void* self, int edx) { kill_instance(self); }
-extern "C" void __fastcall fn_005d1cb0(void* self) { kill_instance(self); }
-extern "C" void __fastcall fn_005d3bc0(void* self) { kill_instance(self); }
-extern "C" void __fastcall fn_0062ba70(void* self) { kill_instance(self); }
-extern "C" void __fastcall fn_00563b40(void* self, int edx) { kill_instance(self); }
+static __forceinline void kill_instance(void* self)
+{
+	((RBX::Instance*)self)->RBX::Instance::~Instance();
+}
 
-struct Local_004a9d00 { void fn_004a9b70(); };
-void Local_004a9d00::fn_004a9b70() { kill_instance(this); }
-struct Local_005640a0 { void fn_00563b40(); };
-void Local_005640a0::fn_00563b40() { kill_instance(this); }
+extern "C" void __fastcall fn_0040a0e0(void* self, int edx)
+{
+	kill_instance(self);
+}
+
+extern "C" void __fastcall fn_005bf0d0(void* self, int edx)
+{
+	kill_instance(self);
+}
+
+extern "C" void __fastcall fn_005d1cb0(void* self)
+{
+	kill_instance(self);
+}
+
+extern "C" void __fastcall fn_005d3bc0(void* self)
+{
+	kill_instance(self);
+}
+
+extern "C" void __fastcall fn_0062ba70(void* self)
+{
+	kill_instance(self);
+}
+
+extern "C" void __fastcall fn_00563b40(void* self, int edx)
+{
+	kill_instance(self);
+}
+
+struct Local_004a9d00
+{
+	void fn_004a9b70();
+};
+
+void Local_004a9d00::fn_004a9b70()
+{
+	kill_instance(this);
+}
+
+struct Local_005640a0
+{
+	void fn_00563b40();
+};
+
+void Local_005640a0::fn_00563b40()
+{
+	kill_instance(this);
+}
 
 #pragma comment(linker, "/alternatename:_fn_0040a0e0=@fn_0040a0e0@8")
 #pragma comment(linker, "/alternatename:_fn_005bf0d0=@fn_005bf0d0@8")

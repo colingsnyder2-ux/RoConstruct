@@ -8,4 +8,5 @@
 #include <boost/signals/slot.hpp>
 #include <boost/thread/tss.hpp>
 #include "reflection/signal.h"
-typedef RBX::Reflection::SignalDescImpl<2,void (std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool)>::GenericSlotAdapter F;
+typedef RBX::Reflection::SignalDescImpl<2,
+    void(std::basic_string<char, std::char_traits<char>, std::allocator<char> >, bool)>::GenericSlotAdapter F;

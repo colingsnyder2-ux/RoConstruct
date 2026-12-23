@@ -10,7 +10,5 @@
 #include "util/Events.h"
 #include "v8datamodel/Workspace.h"
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template void RBX::Notifier<RBX::Workspace,RBX::DrawChanged>::raise(RBX::DrawChanged,
-    RBX::Listener<RBX::Workspace,RBX::DrawChanged> *)const;
+template void RBX::Notifier<RBX::Workspace, RBX::DrawChanged>::raise(
+    RBX::DrawChanged, RBX::Listener<RBX::Workspace, RBX::DrawChanged>*) const;

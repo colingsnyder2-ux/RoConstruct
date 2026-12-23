@@ -15,32 +15,49 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as ClickDetector.cpp / Tool.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
 	Reflection::SignalDesc<Lighting, void(bool)> Lighting::event_LightingChanged("LightingChanged", "skyboxChanged");
 
 	// Lighting.cpp): PropDescriptor<Lighting, std::string> ctor 005e1170, "TimeOfDay" 0083df58 / "Data" 00822490,
 	// getter getTimeStr 005e0be0, setter setTimeStr 005e2730, flags 5 (STANDARD).
-	Reflection::PropDescriptor<Lighting, std::string> prop_Time("TimeOfDay", "Data", &Lighting::getTimeStr, &Lighting::setTimeStr, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<Lighting, std::string> prop_Time(
+	    "TimeOfDay", "Data", &Lighting::getTimeStr, &Lighting::setTimeStr, Reflection::PropertyDescriptor::STANDARD);
 
 	// Reflected functions, initializers 007f6a50..007f6b10 (after prop_GeographicLatitude 007f6a10, before ShadowColor):
 	// BoundFuncDesc ctors 005e1560 (float), 005e1690 (Vector3), 005e1780 (double), 005e18c0 (void(double), "minutes"),
 	// all NeedTrustedCaller (push 0). INFERRED: object names; the binary records none.
-	static Reflection::BoundFuncDesc<Lighting, float(), 0> func_GetMoonPhase(&Lighting::getMoonPhase, "GetMoonPhase", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0097a8c0
-	static Reflection::BoundFuncDesc<Lighting, G3D::Vector3(), 0> func_GetMoonDirection(&Lighting::getMoonPosition, "GetMoonDirection", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0097aa18
-	static Reflection::BoundFuncDesc<Lighting, G3D::Vector3(), 0> func_GetSunDirection(&Lighting::getSunPosition, "GetSunDirection", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0097a9b8
-	static Reflection::BoundFuncDesc<Lighting, double(), 0> func_GetMinutesAfterMidnight(&Lighting::getMinutesAfterMidnight, "GetMinutesAfterMidnight", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0097aa90
-	static Reflection::BoundFuncDesc<Lighting, void(double), 1> func_SetMinutesAfterMidnight(&Lighting::setMinutesAfterMidnight, "SetMinutesAfterMidnight", "minutes", Reflection::FunctionDescriptor::NeedTrustedCaller);   // 0097a938
+	static Reflection::BoundFuncDesc<Lighting, float(), 0> func_GetMoonPhase(
+	    &Lighting::getMoonPhase, "GetMoonPhase", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097a8c0
+	static Reflection::BoundFuncDesc<Lighting, G3D::Vector3(), 0> func_GetMoonDirection(
+	    &Lighting::getMoonPosition, "GetMoonDirection", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097aa18
+	static Reflection::BoundFuncDesc<Lighting, G3D::Vector3(), 0> func_GetSunDirection(
+	    &Lighting::getSunPosition, "GetSunDirection", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097a9b8
+	static Reflection::BoundFuncDesc<Lighting, double(), 0> func_GetMinutesAfterMidnight(
+	    &Lighting::getMinutesAfterMidnight, "GetMinutesAfterMidnight",
+	    Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097aa90
+	static Reflection::BoundFuncDesc<Lighting, void(double), 1> func_SetMinutesAfterMidnight(
+	    &Lighting::setMinutesAfterMidnight, "SetMinutesAfterMidnight", "minutes",
+	    Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097a938
 
 	float Lighting::getMoonPhase()
 	{
@@ -54,26 +71,27 @@ namespace RBX
 
 	// 0097aa58, dynamic initializer 007f6b40: PropDescriptor<Lighting, G3D::Color3> ctor 005e12d0, "ShadowColor"
 	// 0083dfe4 / "Appearance" 008329ac, getter 005df4a0, setter 005e2540, flags 5 (STANDARD).
-	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ShadowColor("ShadowColor", "Appearance", &Lighting::getShadowColor3, &Lighting::setClearColor3, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ShadowColor("ShadowColor", "Appearance",
+	    &Lighting::getShadowColor3, &Lighting::setClearColor3, Reflection::PropertyDescriptor::STANDARD);
 
 	Lighting::Lighting()
-		: ambientTop(209/255.0f, 208/255.0f, 217/255.0f),
-		  ambientBottom(122/255.0f, 134/255.0f, 120/255.0f),
-		  hasSky(true),
-		  clearColor(G3D::Color3::white()),
-		  shadowColor(0.7f, 0.7f, 0.72f, 1.0f),
-		  timeOfDay(boost::posix_time::duration_from_string("14:00:00")),
-		  colorShiftTop(0.0f, 0.0f, 0.0f),
-		  colorShiftBottom(0.0f, 0.0f, 0.0f),
-		  brightness(1.0f),
-		  ambient(0.5f, 0.5f, 0.5f),
-		  mainDiffuse(1.0f, 1.0f, 1.0f),
-		  mainSpecular(1.0f, 1.0f, 1.0f),
-		  fillDiffuse(1.0f, 1.0f, 1.0f),
-		  fillSpecular(0.0f, 0.0f, 0.0f),
-		  fillScale(1.0f, 1.0f, 1.0f)
+	    : ambientTop(209 / 255.0f, 208 / 255.0f, 217 / 255.0f),
+	      ambientBottom(122 / 255.0f, 134 / 255.0f, 120 / 255.0f),
+	      hasSky(true),
+	      clearColor(G3D::Color3::white()),
+	      shadowColor(0.7f, 0.7f, 0.72f, 1.0f),
+	      timeOfDay(boost::posix_time::duration_from_string("14:00:00")),
+	      colorShiftTop(0.0f, 0.0f, 0.0f),
+	      colorShiftBottom(0.0f, 0.0f, 0.0f),
+	      brightness(1.0f),
+	      ambient(0.5f, 0.5f, 0.5f),
+	      mainDiffuse(1.0f, 1.0f, 1.0f),
+	      mainSpecular(1.0f, 1.0f, 1.0f),
+	      fillDiffuse(1.0f, 1.0f, 1.0f),
+	      fillSpecular(0.0f, 0.0f, 0.0f),
+	      fillScale(1.0f, 1.0f, 1.0f)
 	{
-		skyParameters.lightColor = G3D::Color3(152/255.0f, 137/255.0f, 102/255.0f);
+		skyParameters.lightColor = G3D::Color3(152 / 255.0f, 137 / 255.0f, 102 / 255.0f);
 		skyParameters.setTime(timeOfDay.total_seconds());
 		setName("Lighting");
 	}
@@ -111,7 +129,8 @@ namespace RBX
 	// 005e2420 (103 B, float by value, ret 4): compares with brightness +0x288 (fucom, test ah 0x44), stores, raises the
 	// Brightness descriptor 0097a980, fires event_LightingChanged(false), then RunService::invalidateRunViews 00555350.
 	// INFERRED: descriptor object name and "Appearance" category follow desc_ShadowColor above.
-	Reflection::PropDescriptor<Lighting, float> desc_Brightness("Brightness", "Appearance", &Lighting::getBrightness, &Lighting::setBrightness, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<Lighting, float> desc_Brightness("Brightness", "Appearance", &Lighting::getBrightness,
+	    &Lighting::setBrightness, Reflection::PropertyDescriptor::STANDARD);
 
 	// 005e2420
 	void Lighting::setBrightness(float value)
@@ -170,7 +189,8 @@ namespace RBX
 	// 0097a9f8, dynamic initializer 007f6a10 (??__Eprop_GeographicLatitude@RBX@@YAXXZ, a namespace-scope static as
 	// prop_Time): PropDescriptor<Lighting, float> ctor, "GeographicLatitude" 0083df64 / "Data" 00822490, getter 005df490,
 	// setter 005e2670, flags 5 (STANDARD).
-	Reflection::PropDescriptor<Lighting, float> prop_GeographicLatitude("GeographicLatitude", "Data", &Lighting::getGeographicLatitude, &Lighting::setGeographicLatitude, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<Lighting, float> prop_GeographicLatitude("GeographicLatitude", "Data",
+	    &Lighting::getGeographicLatitude, &Lighting::setGeographicLatitude, Reflection::PropertyDescriptor::STANDARD);
 
 	// 005df490: skyParameters.geoLatitude (+0x130 + 0xf4).
 	float Lighting::getGeographicLatitude() const
@@ -251,11 +271,12 @@ namespace RBX
 
 // 004d6ff0
 
-namespace RBX {
-G3D::Color3 Lighting::getAmbient() const
+namespace RBX
 {
-	return ambient;
-}
+	G3D::Color3 Lighting::getAmbient() const
+	{
+		return ambient;
+	}
 
 }
 
@@ -264,9 +285,12 @@ G3D::Color3 Lighting::getAmbient() const
 namespace RBX
 {
 	// initializer strings for ColorShift_Top / ColorShift_Bottom are not recorded in the evidence yet.
-	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ColorShiftTop("ColorShift_Top", "Appearance", &Lighting::getColorShiftTop, &Lighting::setColorShiftTop, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ColorShiftBottom("ColorShift_Bottom", "Appearance", &Lighting::getColorShiftBottom, &Lighting::setColorShiftBottom, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_Ambient("Ambient", "Appearance", &Lighting::getAmbient, &Lighting::setAmbient, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ColorShiftTop("ColorShift_Top", "Appearance",
+	    &Lighting::getColorShiftTop, &Lighting::setColorShiftTop, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ColorShiftBottom("ColorShift_Bottom", "Appearance",
+	    &Lighting::getColorShiftBottom, &Lighting::setColorShiftBottom, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_Ambient("Ambient", "Appearance", &Lighting::getAmbient,
+	    &Lighting::setAmbient, Reflection::PropertyDescriptor::STANDARD);
 
 	// 005e22c0
 	void Lighting::setColorShiftTop(G3D::Color3 value)
@@ -312,10 +336,8 @@ namespace RBX
 				runService->invalidateRunViews();
 		}
 	}
-}
 
-namespace RBX {
-std::string Lighting::getTimeStr() const
+	std::string Lighting::getTimeStr() const
 	{
 		return boost::posix_time::to_simple_string(timeOfDay);
 	}
@@ -324,17 +346,25 @@ std::string Lighting::getTimeStr() const
 // INFERRED: no headers were available, so the Lighting-like object is a local struct
 // with padding to reproduce the member offsets used by the original code.
 
-struct LightingLike {
-    char pad0[0x14];
-    char signalSource[0x130 - 0x14];    // this+0x14 (SignalSource)
-    char lightingParams[0x268 - 0x130]; // this+0x130 (G3D::LightingParameters)
-    long long timeMicro;                // this+0x268
+struct LightingLike
+{
+	char pad0[0x14];
+	char signalSource[0x130 - 0x14];    // this+0x14 (SignalSource)
+	char lightingParams[0x268 - 0x130]; // this+0x130 (G3D::LightingParameters)
+	long long timeMicro;                // this+0x268
 };
 
 // INFERRED: by-value one-dword structs are passed on the stack under __fastcall, which
 // reproduces the thiscall callees (only ecx set, no edx) without a dummy edx argument.
-struct StackPtr { void* p; };
-struct StackInt { int v; };
+struct StackPtr
+{
+	void* p;
+};
+
+struct StackInt
+{
+	int v;
+};
 
 // INFERRED: Creatable<Instance>::create-style helper returning a shared_ptr by hidden pointer (cdecl).
 // 0x5e1a40: RBX::Lighting::Lighting()
@@ -344,11 +374,11 @@ extern "C" void* __fastcall fn_004ad470(void* self, int unusedEdx, void* p, int 
 
 extern "C" void* fn_004adb60(void* ret)
 {
-    int deleter = 0; // INFERRED: one-byte Deleter flag, zero-initialised
-    void* mem = malloc(0x2e0);
-    void* obj = 0;
-    if (mem)
-        obj = fn_005e1a40(mem, 0);
-    fn_004ad470(ret, 0, obj, deleter);
-    return ret;
+	int deleter = 0; // INFERRED: one-byte Deleter flag, zero-initialised
+	void* mem = malloc(0x2e0);
+	void* obj = 0;
+	if (mem)
+		obj = fn_005e1a40(mem, 0);
+	fn_004ad470(ret, 0, obj, deleter);
+	return ret;
 }

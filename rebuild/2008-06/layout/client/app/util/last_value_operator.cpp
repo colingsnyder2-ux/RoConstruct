@@ -7,15 +7,15 @@
 #include <windows.h>
 #include <sstream>
 
-typedef boost::function<void (float, float), std::allocator<void> > RbxFloat2Slot;
+typedef boost::function<void(float, float), std::allocator<void> > RbxFloat2Slot;
 
-template class boost::signal2<void, float, float, boost::last_value<void>, int,
-	std::less<int>, RbxFloat2Slot>;
+template class boost::signal2<void, float, float, boost::last_value<void>, int, std::less<int>, RbxFloat2Slot>;
 
 // INFERRED: no class header was supplied, so the function is declared on a raw `self` pointer
 // with the member offsets taken from the disassembly. Callees use the fn_<addr> convention.
 
-struct Heartbeat {
+struct Heartbeat
+{
 	float time; // INFERRED: first pushed-last value = accumulated time
 	float step; // INFERRED: second value = the incoming step argument
 };
@@ -59,7 +59,8 @@ namespace RBX
 
 	namespace Stats
 	{
-		class Item {
+		class Item
+		{
 		public:
 			Item();
 			virtual ~Item();
@@ -67,25 +68,77 @@ namespace RBX
 		};
 	}
 
-	struct B10 { virtual void f10(); };
-	struct B14 { virtual void f14(); };
-	struct B20 { virtual void f20(); };
-	struct B24 { virtual void f24(); char p[0x1c]; };
-	struct B44 { virtual void f44(); char p[0x1c]; };
-	struct B64 { virtual void f64(); char p[0x1c]; };
-	struct B84 { virtual void f84(); char p[0x1c]; };
-	struct BA4 { virtual void fa4(); char p[0x1c]; };
-	struct BC4 { virtual void fc4(); char p[0x1c]; };
+	struct B10
+	{
+		virtual void f10();
+	};
 
-	template<class T, class Base, char*& Name>
-	class FactoryProduct : public Stats::Item {
-	protected:
-		FactoryProduct();
-		B10 b10; B14 b14; B20 b20; B24 b24; B44 b44; B64 b64; B84 b84; BA4 ba4; BC4 bc4;
+	struct B14
+	{
+		virtual void f14();
+	};
+
+	struct B20
+	{
+		virtual void f20();
+	};
+
+	struct B24
+	{
+		virtual void f24();
+		char p[0x1c];
+	};
+
+	struct B44
+	{
+		virtual void f44();
+		char p[0x1c];
+	};
+
+	struct B64
+	{
+		virtual void f64();
+		char p[0x1c];
+	};
+
+	struct B84
+	{
+		virtual void f84();
+		char p[0x1c];
+	};
+
+	struct BA4
+	{
+		virtual void fa4();
+		char p[0x1c];
+	};
+
+	struct BC4
+	{
+		virtual void fc4();
+		char p[0x1c];
 	};
 
 	template<class T, class Base, char*& Name>
-	FactoryProduct<T, Base, Name>::FactoryProduct() : Stats::Item() {}
+	class FactoryProduct : public Stats::Item
+	{
+	protected:
+		FactoryProduct();
+		B10 b10;
+		B14 b14;
+		B20 b20;
+		B24 b24;
+		B44 b44;
+		B64 b64;
+		B84 b84;
+		BA4 ba4;
+		BC4 bc4;
+	};
+
+	template<class T, class Base, char*& Name>
+	FactoryProduct<T, Base, Name>::FactoryProduct() : Stats::Item()
+	{
+	}
 
 	template class FactoryProduct<Script, Instance, sScript>;
 }

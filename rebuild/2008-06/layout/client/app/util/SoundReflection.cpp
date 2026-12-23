@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "util/Sound.h"
 #include "reflection/enumconverter.h"
@@ -30,19 +29,23 @@
 namespace RBX
 {
 	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::FactoryProduct() {}
+	FactoryProduct<Class, DerivedClass, ClassName>::FactoryProduct()
+	{
+	}
 
 	template<typename Class, typename DerivedClass, const char* ClassName>
-	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable() {}
+	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable()
+	{
+	}
 
 	namespace Soundscape
 	{
-		int SoundChannel::getPlayCount() const                     // 005b65a0
+		int SoundChannel::getPlayCount() const // 005b65a0
 		{
 			return playCount;
 		}
 
-		bool SoundChannel::isPlaying() const                       // 005b6990
+		bool SoundChannel::isPlaying() const // 005b6990
 		{
 			if (!fmod_channel)
 				return false;
@@ -52,19 +55,19 @@ namespace RBX
 			return playing;
 		}
 
-		float SoundChannel::getVolume() const                      // 005b69c0
+		float SoundChannel::getVolume() const // 005b69c0
 		{
 			return volume;
 		}
 
-		bool SoundChannel::getLooped() const                       // 005b69d0
+		bool SoundChannel::getLooped() const // 005b69d0
 		{
 			return looped;
 		}
 	}
 
-	Reflection::EnumDesc<Soundscape::ReverbType>::EnumDesc()        // 005bb330
-		: EnumDescriptor("ReverbType", typeid(Soundscape::ReverbType))
+	Reflection::EnumDesc<Soundscape::ReverbType>::EnumDesc() // 005bb330
+	    : EnumDescriptor("ReverbType", typeid(Soundscape::ReverbType))
 	{
 		addPair(Soundscape::NoReverb, "NoReverb");
 		addPair(Soundscape::GenericReverb, "GenericReverb");
@@ -97,35 +100,32 @@ namespace S = RBX::Soundscape;
 namespace R = RBX::Reflection;
 typedef R::PropertyDescriptor::Functionality F;
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-
 template R::ClassDescriptor& R::Described<S::SoundService, S::sSoundService,
-	RBX::FactoryProduct<S::SoundService, RBX::Instance, S::sSoundService> >::classDescriptor();
+    RBX::FactoryProduct<S::SoundService, RBX::Instance, S::sSoundService> >::classDescriptor();
 template R::ClassDescriptor& R::Described<S::SoundChannel, S::sSoundChannel,
-	RBX::FactoryProduct<S::SoundChannel, RBX::Instance, S::sSoundChannel> >::classDescriptor();
+    RBX::FactoryProduct<S::SoundChannel, RBX::Instance, S::sSoundChannel> >::classDescriptor();
 template R::ClassDescriptor& R::Described<StockSound, sStockSound,
-	RBX::FactoryProduct<StockSound, S::SoundChannel, sStockSound> >::classDescriptor();
+    RBX::FactoryProduct<StockSound, S::SoundChannel, sStockSound> >::classDescriptor();
 
 template boost::shared_ptr<SoundServiceStatsItem> RBX::Creatable<RBX::Instance>::create<SoundServiceStatsItem,
-	const S::SoundService*>(const S::SoundService*);
+    const S::SoundService*>(const S::SoundService*);
 template boost::shared_ptr<RBX::Stats::TypedStatsItem<unsigned> > RBX::Creatable<RBX::Instance>::create<
-	RBX::Stats::TypedStatsItem<unsigned>, const unsigned*>(const unsigned*);
+    RBX::Stats::TypedStatsItem<unsigned>, const unsigned*>(const unsigned*);
 
-template R::PropDescriptor<S::SoundChannel, S::SoundId>::PropDescriptor(const char*, const char*,
-	S::SoundId (S::SoundChannel::*)() const, void (S::SoundChannel::*)(S::SoundId), F);
-template R::PropDescriptor<S::SoundChannel, float>::PropDescriptor(const char*, const char*,
-	float (S::SoundChannel::*)() const, void (S::SoundChannel::*)(float), F);
-template R::PropDescriptor<S::SoundChannel, int>::PropDescriptor(const char*, const char*,
-	int (S::SoundChannel::*)() const, void (S::SoundChannel::*)(int), F);
-template R::PropDescriptor<S::SoundChannel, bool>::PropDescriptor(const char*, const char*,
-	bool (S::SoundChannel::*)() const, void (S::SoundChannel::*)(bool), F);
-template R::PropDescriptor<S::SoundChannel, bool>::PropDescriptor(const char*, const char*,
-	bool (S::SoundChannel::*)() const, int, F);
-template R::BoundProp<float, 1>::BoundProp(const char*, const char*, float S::SoundService::*,
-	void (S::SoundService::*)(const R::PropertyDescriptor&), F);
-template std::auto_ptr<R::TypedPropertyDescriptor<S::ReverbType>::GetSet> R::PropDescriptor<S::SoundService, S::ReverbType>::getset(
-	S::ReverbType (S::SoundService::*)() const, void (S::SoundService::*)(const S::ReverbType&));
+template R::PropDescriptor<S::SoundChannel, S::SoundId>::PropDescriptor(
+    const char*, const char*, S::SoundId (S::SoundChannel::*)() const, void (S::SoundChannel::*)(S::SoundId), F);
+template R::PropDescriptor<S::SoundChannel, float>::PropDescriptor(
+    const char*, const char*, float (S::SoundChannel::*)() const, void (S::SoundChannel::*)(float), F);
+template R::PropDescriptor<S::SoundChannel, int>::PropDescriptor(
+    const char*, const char*, int (S::SoundChannel::*)() const, void (S::SoundChannel::*)(int), F);
+template R::PropDescriptor<S::SoundChannel, bool>::PropDescriptor(
+    const char*, const char*, bool (S::SoundChannel::*)() const, void (S::SoundChannel::*)(bool), F);
+template R::PropDescriptor<S::SoundChannel, bool>::PropDescriptor(
+    const char*, const char*, bool (S::SoundChannel::*)() const, int, F);
+template R::BoundProp<float, 1>::BoundProp(
+    const char*, const char*, float S::SoundService::*, void (S::SoundService::*)(const R::PropertyDescriptor&), F);
+template std::auto_ptr<R::TypedPropertyDescriptor<S::ReverbType>::GetSet> R::PropDescriptor<S::SoundService,
+    S::ReverbType>::getset(S::ReverbType (S::SoundService::*)() const, void (S::SoundService::*)(const S::ReverbType&));
 
 StockSound::StockSound()
 {
@@ -143,7 +143,8 @@ namespace RBX
 
 	namespace Soundscape
 	{
-		inline void SoundService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
+		inline void SoundService::onServiceProvider(
+		    const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
 			Listener<RunService, Heartbeat>* listener = this;
 			if (oldProvider)
@@ -172,30 +173,22 @@ namespace RBX
 				}
 			}
 		}
-	}
 
-	namespace Soundscape
-	{
-		SoundService::~SoundService()
-		{
-		}
-	}
+		SoundService::~SoundService() {}
 
-	namespace Soundscape
-	{
 		SoundService::SoundService()
-			: system(0),
-			fmod_version(0),
-			stockSounds(),
-			dopplerscale(1.0f),
-			distancefactor(10.0f),
-			rolloffscale(1.0f),
-			statsItem(),
-			ambientReverb(NoReverb),
-			nextGarbageCollectTime(G3D::System::getTick()),
-			loadedSounds(),
-			loaded3DSounds(),
-			mySoundDisabled(false)
+		    : system(0),
+		      fmod_version(0),
+		      stockSounds(),
+		      dopplerscale(1.0f),
+		      distancefactor(10.0f),
+		      rolloffscale(1.0f),
+		      statsItem(),
+		      ambientReverb(NoReverb),
+		      nextGarbageCollectTime(G3D::System::getTick()),
+		      loadedSounds(),
+		      loaded3DSounds(),
+		      mySoundDisabled(false)
 		{
 			setName("Soundscape");
 		}
@@ -216,11 +209,12 @@ template const R::EnumDesc<S::ReverbType>& R::EnumDesc<S::ReverbType>::singleton
 template const R::EnumDesc<RBX::SoundType>& R::EnumDesc<RBX::SoundType>::singleton();
 template class boost::any::holder<S::SoundId>;
 template S::SoundId* boost::any_cast<S::SoundId>(boost::any*);
-template class RBX::Reflection::BoundFuncDesc<RBX::RunService,void(void),0>;
+template class RBX::Reflection::BoundFuncDesc<RBX::RunService, void(void), 0>;
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sFunctions>();
 
-namespace RBX {
-template DescribedCreatable<Soundscape::SoundService, Instance, Soundscape::sSoundService>::DescribedCreatable();
-template DescribedCreatable<Soundscape::SoundChannel, Instance, Soundscape::sSoundChannel>::DescribedCreatable();
-template DescribedCreatable<StockSound, Soundscape::SoundChannel, sStockSound>::DescribedCreatable();
+namespace RBX
+{
+	template DescribedCreatable<Soundscape::SoundService, Instance, Soundscape::sSoundService>::DescribedCreatable();
+	template DescribedCreatable<Soundscape::SoundChannel, Instance, Soundscape::sSoundChannel>::DescribedCreatable();
+	template DescribedCreatable<StockSound, Soundscape::SoundChannel, sStockSound>::DescribedCreatable();
 }

@@ -7,11 +7,12 @@ namespace RBX
 	namespace Reflection
 	{
 	}
+
 	float (Humanoid::* const forceGetMaxHealth)() const = &Humanoid::getMaxHealth;
 
 	Reflection::PropDescriptor<Humanoid, float>* forcePropDescriptorCtor()
 	{
-		return new Reflection::PropDescriptor<Humanoid, float>("MaxHealth", "Game", &Humanoid::getMaxHealth, &Humanoid::setMaxHealth,
-		                                                       Reflection::PropertyDescriptor::STANDARD);
+		return new Reflection::PropDescriptor<Humanoid, float>("MaxHealth", "Game", &Humanoid::getMaxHealth,
+		    &Humanoid::setMaxHealth, Reflection::PropertyDescriptor::STANDARD);
 	}
 }

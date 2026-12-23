@@ -11,7 +11,8 @@ namespace RBX
 
 	void Camera::moveWithKeys(const MovementKeys& keys, int count)
 	{
-		if (!keys.up && !keys.down && !keys.left && !keys.right && !keys.w && !keys.s && !keys.a && !keys.d && !keys.space)
+		if (!keys.up && !keys.down && !keys.left && !keys.right && !keys.w && !keys.s && !keys.a && !keys.d &&
+		    !keys.space)
 			return;
 
 		float speed = 2.0f;

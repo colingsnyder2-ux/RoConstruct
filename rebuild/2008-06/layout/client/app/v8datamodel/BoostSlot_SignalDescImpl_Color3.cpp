@@ -11,10 +11,15 @@
 #include <boost/thread/tss.hpp>
 #include "reflection/signal.h"
 #include "G3D/Color3.h"
-typedef RBX::Reflection::SignalDescImpl<1,void (G3D::Color3)>::GenericSlotAdapter F;
+typedef RBX::Reflection::SignalDescImpl<1, void(G3D::Color3)>::GenericSlotAdapter F;
 // INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
 #pragma auto_inline(off)
 #pragma inline_depth(0)
-void c2770_FunctorInst_00638f80_1(F g) { boost::function1<void, G3D::Color3, std::allocator<void> > f(g); }
+
+void c2770_FunctorInst_00638f80_1(F g)
+{
+	boost::function1<void, G3D::Color3, std::allocator<void> > f(g);
+}
+
 #pragma inline_depth()
 #pragma auto_inline(on)

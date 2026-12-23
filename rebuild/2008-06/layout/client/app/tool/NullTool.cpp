@@ -13,48 +13,69 @@
 namespace RBX
 {
 	char sNewNullTool[] = "NewNullTool";
-	NewNullTool::NewNullTool(Workspace* workspace)
-		: Base(workspace), cursor("ArrowCursor"), hasWaypoint(false) {}
+
+	NewNullTool::NewNullTool(Workspace* workspace) : Base(workspace), cursor("ArrowCursor"), hasWaypoint(false) {}
+
 	NewNullTool::~NewNullTool() {}
+
 	MouseCommand* NewNullTool::onMouseUp(const UIEvent&)
 	{
 		releaseCapture();
 		return this;
 	}
+
 	bool NewNullTool::isLocalHeadHidden() const
 	{
 		ModelInstance* character = Network::Players::findLocalCharacter(workspace);
-		if (character) {
+		if (character)
+		{
 			Humanoid* humanoid = Humanoid::modelIsCharacter(character);
-			if (humanoid) {
+			if (humanoid)
+			{
 				PartInstance* head = humanoid->getHead();
-				if (head && head->getAlphaModifier() == 0.0f) return true;
+				if (head && head->getAlphaModifier() == 0.0f)
+					return true;
 			}
 		}
 		return false;
 	}
 
 	bool queryClickDetectors(PartInstance*, float, bool);
+
 	void NewNullTool::onMouseIdle(const UIEvent& event)
 	{
 		PartInstance* part = getUnlockedPartByLocalCharacter(event, waypoint);
 		bool clickable = queryClickDetectors(part, distanceFromCharacter(waypoint), false);
-		if (part) {
-			if (clickable) { cursor = "DragCursor"; return; }
-			if (characterCanReach(waypoint) && !isLocalHeadHidden()) {
+		if (part)
+		{
+			if (clickable)
+			{
+				cursor = "DragCursor";
+				return;
+			}
+			if (characterCanReach(waypoint) && !isLocalHeadHidden())
+			{
 				cursor = "ArrowCursor";
 				return;
 			}
 		}
 		cursor = "ArrowFarCursor";
 	}
+
 	void NewNullTool::onMouseHover(const UIEvent& event)
 	{
 		PartInstance* part = getUnlockedPartByLocalCharacter(event, waypoint);
 		bool clickable = queryClickDetectors(part, distanceFromCharacter(waypoint), false);
-		if (part) {
-			if (clickable) { cursor = "DragCursor"; hasWaypoint = false; return; }
-			if (characterCanReach(waypoint) && !isLocalHeadHidden()) {
+		if (part)
+		{
+			if (clickable)
+			{
+				cursor = "DragCursor";
+				hasWaypoint = false;
+				return;
+			}
+			if (characterCanReach(waypoint) && !isLocalHeadHidden())
+			{
 				cursor = "ArrowCursor";
 				hasWaypoint = true;
 				return;
@@ -63,57 +84,77 @@ namespace RBX
 		cursor = "ArrowFarCursor";
 		hasWaypoint = false;
 	}
+
 	MouseCommand* NewNullTool::onMouseDown(const UIEvent& event)
 	{
 		G3D::Vector3 point;
 		PartInstance* part = getUnlockedPartByLocalCharacter(event, point);
-		if (queryClickDetectors(part, distanceFromCharacter(point), true)) return this;
-		if (part && characterCanReach(point) && !isLocalHeadHidden()) {
+		if (queryClickDetectors(part, distanceFromCharacter(point), true))
+			return this;
+		if (part && characterCanReach(point) && !isLocalHeadHidden())
+		{
 			ModelInstance* character = Network::Players::findLocalCharacter(workspace);
-			if (character && !character->contains(part)) {
+			if (character && !character->contains(part))
+			{
 				if (Humanoid* humanoid = Humanoid::modelIsCharacter(character))
 					humanoid->moveTo(point, part);
 			}
 		}
 		return this;
 	}
+
 	void NewNullTool::render3dAdorn(Adorn* adorn)
 	{
-		if (hasWaypoint) {
+		if (hasWaypoint)
+		{
 			ControllerService* service = ServiceProvider::find<ControllerService>(workspace);
-			if (service) {
+			if (service)
+			{
 				MovementKeys keys;
 				service->getHardwareDevice()->getMovementKeys(keys);
-				if (!keys.any()) Humanoid::renderWaypoint(adorn, waypoint);
+				if (!keys.any())
+					Humanoid::renderWaypoint(adorn, waypoint);
 			}
 		}
 	}
-	template<> const Name& Named<MouseCommand, sNewNullTool>::name()
+
+	template<>
+	const Name& Named<MouseCommand, sNewNullTool>::name()
 	{
 		static const Name& value = Name::declare(sNewNullTool, -1);
 		return value;
 	}
-	template<> const Name& Named<MouseCommand, sNewNullTool>::getName() const
+
+	template<>
+	const Name& Named<MouseCommand, sNewNullTool>::getName() const
 	{
 		return Name::declare<sNewNullTool>();
 	}
-}
 
-namespace RBX
-{
 	char sNullTool[] = "NullTool";
+
 	NullTool::NullTool(Workspace* workspace) : Named<MouseCommand, sNullTool>(workspace) {}
+
 	NullTool::~NullTool() {}
 
-	const std::string NullTool::getCursorName() const { return "ArrowFarCursor"; }
-	MouseCommand* NullTool::isSticky() const { return new NullTool(workspace); }
+	const std::string NullTool::getCursorName() const
+	{
+		return "ArrowFarCursor";
+	}
+
+	MouseCommand* NullTool::isSticky() const
+	{
+		return new NullTool(workspace);
+	}
+
 	MouseCommand* NullTool::onMouseUp(const UIEvent&)
 	{
 		releaseCapture();
 		return this;
 	}
 
-	template<> const Name& Named<MouseCommand, sNullTool>::getName() const
+	template<>
+	const Name& Named<MouseCommand, sNullTool>::getName() const
 	{
 		return NativeToolName<NullTool>::get();
 	}

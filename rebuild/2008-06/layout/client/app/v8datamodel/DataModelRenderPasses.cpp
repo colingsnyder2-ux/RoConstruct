@@ -5,30 +5,53 @@
 #include "v8datamodel/MouseCommand.h"
 
 #include <G3D/System.h>
-struct Fn0057a6c0Collector { void collect(void* out); };                      // 00578c20 DataModel render-state collector
-extern bool g_flag_00974e61;   // INFERRED: debug globals tested by 0057a6c0
+
+struct Fn0057a6c0Collector
+{
+	void collect(void* out);
+}; // 00578c20 DataModel render-state collector
+
+extern bool g_flag_00974e61; // INFERRED: debug globals tested by 0057a6c0
 extern bool g_flag_00974e62;
 
-struct Fn0057a6c0Array {   // INFERRED: store order in 0057a6c0 is +4,+8,+0,+0xc,+0xd (G3D::Array<Vector4> + two flags)
-	void* data; int size; int alloc; bool b0; bool b1;
-	Fn0057a6c0Array() { size = 0; alloc = 0; data = 0; b0 = false; b1 = true; }
+struct Fn0057a6c0Array
+{ // INFERRED: store order in 0057a6c0 is +4,+8,+0,+0xc,+0xd (G3D::Array<Vector4> + two flags)
+	void* data;
+	int size;
+	int alloc;
+	bool b0;
+	bool b1;
+
+	Fn0057a6c0Array()
+	{
+		size = 0;
+		alloc = 0;
+		data = 0;
+		b0 = false;
+		b1 = true;
+	}
+
 	~Fn0057a6c0Array() { G3D::System::alignedFree(data); }
-	void consume(RBX::Adorn* a);   // 00608890
+
+	void consume(RBX::Adorn* a); // 00608890
 };
 
 namespace RBX
 {
 	void DataModel::renderPass3dAdorn(Adorn* adorn)
 	{
-		if (renderEnabled) {
+		if (renderEnabled)
+		{
 			++drawId;
-			if (adorn) {
+			if (adorn)
+			{
 				workspace->render3dAdorn(adorn);
 				if (JointsService* joints = find<JointsService>())
 					joints->render3dAdornItems(adorn);
 				if (!forceArrowCursor)
 					workspace->peekMouseCommand()->render3dAdorn(adorn);
-				if (g_flag_00974e61 && g_flag_00974e62) {
+				if (g_flag_00974e61 && g_flag_00974e62)
+				{
 					Fn0057a6c0Array arr;
 					((Fn0057a6c0Collector*)this)->collect(&arr);
 					arr.consume(adorn);

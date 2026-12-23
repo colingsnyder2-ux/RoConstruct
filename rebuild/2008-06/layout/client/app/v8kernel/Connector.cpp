@@ -89,8 +89,8 @@ namespace RBX
 		ref1->getBody()->accumulateTorque(v2);
 	}
 
-	int ContactConnector::numActiveConnectors;      // 0097b878
-	int ContactConnector::numInactiveConnectors;    // 0097b87c
+	int ContactConnector::numActiveConnectors;   // 0097b878
+	int ContactConnector::numInactiveConnectors; // 0097b87c
 
 	float ContactConnector::percentConnectorsActive()
 	{
@@ -191,14 +191,11 @@ namespace RBX
 		}
 		else
 		{
-			return (_b0 == body0 && _b1 == body1 && param0 == pairData.normalID0 && param1 == pairData.normalID1)
-				|| (_b0 == body1 && _b1 == body0 && param0 == pairData.normalID1 && param1 == pairData.normalID0);
+			return (_b0 == body0 && _b1 == body1 && param0 == pairData.normalID0 && param1 == pairData.normalID1) ||
+			       (_b0 == body1 && _b1 == body0 && param0 == pairData.normalID1 && param1 == pairData.normalID0);
 		}
 	}
-}
 
-namespace RBX
-{
 	// 00606150
 	Body* PointToPointBreakConnector::getBody(int i)
 	{
@@ -207,13 +204,13 @@ namespace RBX
 
 	// 00606170
 	RotateConnector::RotateConnector(Point* base0, Point* ray0, Point* ref0, Point* ref1, float kValue, float armLength)
-		: k(kValue * armLength * armLength),
-		  base0(base0),
-		  ray0(ray0),
-		  ref0(ref0),
-		  ref1(ref1),
-		  lastRotation(0.0f),
-		  windings(0)
+	    : k(kValue * armLength * armLength),
+	      base0(base0),
+	      ray0(ray0),
+	      ref0(ref0),
+	      ref1(ref1),
+	      lastRotation(0.0f),
+	      windings(0)
 	{
 	}
 

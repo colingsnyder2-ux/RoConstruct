@@ -10,148 +10,171 @@
 
 namespace RBX
 {
-namespace HUMAN
-{
-const char sSeated[] = "Seated";
-const char sDead[] = "Dead";
-const char sFallingDown[] = "FallingDown";
+	namespace HUMAN
+	{
+		const char sSeated[] = "Seated";
+		const char sDead[] = "Dead";
+		const char sFallingDown[] = "FallingDown";
 
-Seated::Seated(Humanoid* humanoid)
-    : Base(humanoid)
-{
-    Humanoid::event_Seated.fire(humanoid, true);
-    setLimbFlag(true);
-}
+		Seated::Seated(Humanoid* humanoid) : Base(humanoid)
+		{
+			Humanoid::event_Seated.fire(humanoid, true);
+			setLimbFlag(true);
+		}
 
-Dead::Dead(Humanoid* humanoid)
-    : Base(humanoid)
-{
-    if (ModelInstance* character = Humanoid::getCharacterFromHumanoid(humanoid))
-        character->breakJoints();
-}
+		Dead::Dead(Humanoid* humanoid) : Base(humanoid)
+		{
+			if (ModelInstance* character = Humanoid::getCharacterFromHumanoid(humanoid))
+				character->breakJoints();
+		}
 
-Seated::~Seated()
-{
-    Humanoid::event_Seated.fire(getHumanoid(), false);
-}
+		Seated::~Seated()
+		{
+			Humanoid::event_Seated.fire(getHumanoid(), false);
+		}
 
-FallingDown::FallingDown(Humanoid* humanoid)
-    : Base(humanoid)
-{
-    Humanoid::event_FallingDown.fire(getHumanoid(), true);
-    value0c = 3.0f;
-}
+		FallingDown::FallingDown(Humanoid* humanoid) : Base(humanoid)
+		{
+			Humanoid::event_FallingDown.fire(getHumanoid(), true);
+			value0c = 3.0f;
+		}
 
-FallingDown::~FallingDown()
-{
-    Humanoid::event_FallingDown.fire(getHumanoid(), false);
-}
+		FallingDown::~FallingDown()
+		{
+			Humanoid::event_FallingDown.fire(getHumanoid(), false);
+		}
 
 #ifdef NATIVE_SIMJOB_PENDING
-const char sMovingNoPhysicsBase[] = "MovingNoPhysicsBase";
-const char sRunningNoPhysics[] = "RunningNoPhysics";
-const char sStrafingNoPhysics[] = "StrafingNoPhysics";
+		const char sMovingNoPhysicsBase[] = "MovingNoPhysicsBase";
+		const char sRunningNoPhysics[] = "RunningNoPhysics";
+		const char sStrafingNoPhysics[] = "StrafingNoPhysics";
 
-MovingNoPhysicsBase::~MovingNoPhysicsBase()
-{
-    if (torso.get())
-        release();
-}
+		MovingNoPhysicsBase::~MovingNoPhysicsBase()
+		{
+			if (torso.get())
+				release();
+		}
 
-__declspec(noinline) Assembly* MovingNoPhysicsBase::getTorsoAssembly()
-{
-    Primitive* primitive = getHumanoid()->getTorsoPrimitive();
-    return primitive ? primitive->getAssembly() : 0;
-}
+		__declspec(noinline) Assembly* MovingNoPhysicsBase::getTorsoAssembly()
+		{
+			Primitive* primitive = getHumanoid()->getTorsoPrimitive();
+			return primitive ? primitive->getAssembly() : 0;
+		}
 
-Assembly* MovingNoPhysicsBase::getAssemblyConst()
-{
-    return getTorsoAssembly();
-}
+		Assembly* MovingNoPhysicsBase::getAssemblyConst()
+		{
+			return getTorsoAssembly();
+		}
 
-Assembly* MovingNoPhysicsBase::getAssembly()
-{
-    return getTorsoAssembly();
-}
+		Assembly* MovingNoPhysicsBase::getAssembly()
+		{
+			return getTorsoAssembly();
+		}
 
-void MovingNoPhysicsBase::release()
-{
-    if (torso->getPrimitive())
-        torso->getPrimitive()->setJointAnchored(false);
-    connection.disconnect();
-    getHumanoid()->getWorld()->getSimJobStage().removeSimJob(this);
-    physicsService->onRemoved(torso.get());
-    torso.reset();
-}
+		void MovingNoPhysicsBase::release()
+		{
+			if (torso->getPrimitive())
+				torso->getPrimitive()->setJointAnchored(false);
+			connection.disconnect();
+			getHumanoid()->getWorld()->getSimJobStage().removeSimJob(this);
+			physicsService->onRemoved(torso.get());
+			torso.reset();
+		}
 
-MovingNoPhysicsBase::MovingNoPhysicsBase(Humanoid* humanoid)
-    : Base(humanoid), physicsService(0)
-{
-    torso = shared_from(humanoid->getTorsoSlow());
-    if (torso)
-    {
-        frame = torso->getCoordinateFrame();
-        torso->getPrimitive()->setJointAnchored(true);
-        connection = Instance::event_ancestryChanged.connect(torso.get(),
-            boost::bind(&MovingNoPhysicsBase::onTorsoAncestryChanged, this), 10);
-        physicsService = ServiceProvider::find<PhysicsService>(humanoid);
-        physicsService->onAdded(torso.get());
-        humanoid->getWorld()->getSimJobStage().addSimJob(this);
-    }
-    Humanoid::event_Running.fire(humanoid, 0.0f);
-}
+		MovingNoPhysicsBase::MovingNoPhysicsBase(Humanoid* humanoid) : Base(humanoid), physicsService(0)
+		{
+			torso = shared_from(humanoid->getTorsoSlow());
+			if (torso)
+			{
+				frame = torso->getCoordinateFrame();
+				torso->getPrimitive()->setJointAnchored(true);
+				connection = Instance::event_ancestryChanged.connect(
+				    torso.get(), boost::bind(&MovingNoPhysicsBase::onTorsoAncestryChanged, this), 10);
+				physicsService = ServiceProvider::find<PhysicsService>(humanoid);
+				physicsService->onAdded(torso.get());
+				humanoid->getWorld()->getSimJobStage().addSimJob(this);
+			}
+			Humanoid::event_Running.fire(humanoid, 0.0f);
+		}
 
-void MovingNoPhysicsBase::onTorsoAncestryChanged()
-{
-    PartInstance* current = getHumanoid()->getTorsoSlow();
-    if (torso.get() != current)
-        release();
-}
+		void MovingNoPhysicsBase::onTorsoAncestryChanged()
+		{
+			PartInstance* current = getHumanoid()->getTorsoSlow();
+			if (torso.get() != current)
+				release();
+		}
 
-RunningNoPhysics::RunningNoPhysics(Humanoid* humanoid)
-    : Base(humanoid)
-{
-    Humanoid::event_Running.fire(humanoid, 0.0f);
-}
+		RunningNoPhysics::RunningNoPhysics(Humanoid* humanoid) : Base(humanoid)
+		{
+			Humanoid::event_Running.fire(humanoid, 0.0f);
+		}
 
-void RunningNoPhysics::onStep(float dt, Controller* controller)
-{
-    MovingNoPhysicsBase::onStep(dt, controller);
-}
+		void RunningNoPhysics::onStep(float dt, Controller* controller)
+		{
+			MovingNoPhysicsBase::onStep(dt, controller);
+		}
 
-StrafingNoPhysics::StrafingNoPhysics(Humanoid* humanoid)
-    : Base(humanoid)
-{
-    Humanoid::event_Strafing.fire(humanoid, false);
-}
+		StrafingNoPhysics::StrafingNoPhysics(Humanoid* humanoid) : Base(humanoid)
+		{
+			Humanoid::event_Strafing.fire(humanoid, false);
+		}
 
-void StrafingNoPhysics::onStep(float dt, Controller* controller)
-{
-    MovingNoPhysicsBase::onStep(dt, controller);
-}
+		void StrafingNoPhysics::onStep(float dt, Controller* controller)
+		{
+			MovingNoPhysicsBase::onStep(dt, controller);
+		}
 #endif
 
-}
+	}
 
 #ifdef NATIVE_SIMJOB_PENDING
-template<class Class> Class* ServiceProvider::find(const Instance* context)
-{
-    while (context)
-    {
-        if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context))
-            return provider->find<Class>();
-        context = context->getParent();
-    }
-    return NULL;
-}
+	template<class Class>
+	Class* ServiceProvider::find(const Instance* context)
+	{
+		while (context)
+		{
+			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context))
+				return provider->find<Class>();
+			context = context->getParent();
+		}
+		return NULL;
+	}
 
 #endif
-template<> const Name& Named<HUMAN::HumanoidState, HUMAN::sSeated>::getName() const { return Name::declare<HUMAN::sSeated>(); }
-template<> const Name& Named<HUMAN::HumanoidState, HUMAN::sDead>::getName() const { return Name::declare<HUMAN::sDead>(); }
-template<> const Name& Named<HUMAN::HumanoidState, HUMAN::sFallingDown>::getName() const { return Name::declare<HUMAN::sFallingDown>(); }
+	template<>
+	const Name& Named<HUMAN::HumanoidState, HUMAN::sSeated>::getName() const
+	{
+		return Name::declare<HUMAN::sSeated>();
+	}
+
+	template<>
+	const Name& Named<HUMAN::HumanoidState, HUMAN::sDead>::getName() const
+	{
+		return Name::declare<HUMAN::sDead>();
+	}
+
+	template<>
+	const Name& Named<HUMAN::HumanoidState, HUMAN::sFallingDown>::getName() const
+	{
+		return Name::declare<HUMAN::sFallingDown>();
+	}
 #ifdef NATIVE_SIMJOB_PENDING
-template<> const Name& Named<HUMAN::HumanoidState, HUMAN::sMovingNoPhysicsBase>::getName() const { return Name::declare<HUMAN::sMovingNoPhysicsBase>(); }
-template<> const Name& Named<HUMAN::MovingNoPhysicsBase, HUMAN::sRunningNoPhysics>::getName() const { return Name::declare<HUMAN::sRunningNoPhysics>(); }
-template<> const Name& Named<HUMAN::MovingNoPhysicsBase, HUMAN::sStrafingNoPhysics>::getName() const { return Name::declare<HUMAN::sStrafingNoPhysics>(); }
+	template<>
+	const Name& Named<HUMAN::HumanoidState, HUMAN::sMovingNoPhysicsBase>::getName() const
+	{
+		return Name::declare<HUMAN::sMovingNoPhysicsBase>();
+	}
+
+	template<>
+	const Name& Named<HUMAN::MovingNoPhysicsBase, HUMAN::sRunningNoPhysics>::getName() const
+	{
+		return Name::declare<HUMAN::sRunningNoPhysics>();
+	}
+
+	template<>
+	const Name& Named<HUMAN::MovingNoPhysicsBase, HUMAN::sStrafingNoPhysics>::getName() const
+	{
+		return Name::declare<HUMAN::sStrafingNoPhysics>();
+	}
 #endif
 }

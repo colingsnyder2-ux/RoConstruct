@@ -10,19 +10,18 @@ namespace RBX
 	class ClumpStage : public IWorldStage
 	{
 	private:
-		std::set<Edge*> set10;                       // +0x10 INFERRED: see ClumpStage2008.h
+		std::set<Edge*> set10; // +0x10 INFERRED: see ClumpStage2008.h
 
 	public:
 		ClumpStage(IStage* upstream, World* world); // 0064cfd0
 		~ClumpStage();                              // 0064cf50
 
-		virtual StageType getStageType();           // slot 1 (CLUMP_STAGE, folded constant)
-		virtual void onEdgeAdded(Edge* e);          // slot 4 (0064cec0)
-		virtual void onEdgeRemoving(Edge* e);       // slot 5 (0064cf10)
+		virtual StageType getStageType();     // slot 1 (CLUMP_STAGE, folded constant)
+		virtual void onEdgeAdded(Edge* e);    // slot 4 (0064cec0)
+		virtual void onEdgeRemoving(Edge* e); // slot 5 (0064cf10)
 	};
 
-	JointStage::JointStage(IStage* upstream, World* world)
-		: IWorldStage(upstream, new ClumpStage(this, world), world)
+	JointStage::JointStage(IStage* upstream, World* world) : IWorldStage(upstream, new ClumpStage(this, world), world)
 	{
 	}
 
@@ -31,9 +30,7 @@ namespace RBX
 		return JOINT_STAGE;
 	}
 
-	JointStage::~JointStage()
-	{
-	}
+	JointStage::~JointStage() {}
 
 	bool JointStage::edgeHasPrimitivesDownstream(Edge* e)
 	{
@@ -56,7 +53,8 @@ namespace RBX
 
 	void JointStage::removeFromMap(Joint* j, Primitive* p)
 	{
-		do {
+		do
+		{
 			if (p == NULL)
 				break;
 			JointMap::iterator pos;
@@ -114,14 +112,16 @@ namespace RBX
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Joint *> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Primitive * const,RBX::Joint *> > >;
-template class std::_Tmap_traits<RBX::Primitive *,RBX::Joint *,std::less<RBX::Primitive *>,std::allocator<std::pair<RBX::Primitive * const,RBX::Joint *> >,1>;
-template class std::_Tree<std::_Tmap_traits<RBX::Primitive *,RBX::Joint *,std::less<RBX::Primitive *>,std::allocator<std::pair<RBX::Primitive * const,RBX::Joint *> >,1> >;
-template class std::_Tree<std::_Tset_traits<RBX::Joint *,std::less<RBX::Joint *>,std::allocator<RBX::Joint *>,0> >;
-template class std::allocator<RBX::Joint *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Primitive *,RBX::Joint *,std::less<RBX::Primitive *>,std::allocator<std::pair<RBX::Primitive * const,RBX::Joint *> >,1> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::Joint *,std::less<RBX::Joint *>,std::allocator<RBX::Joint *>,0> >::_Node *>;
-template class std::allocator<std::pair<RBX::Primitive * const,RBX::Joint *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Joint*> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Primitive* const, RBX::Joint*> > >;
+template class std::_Tmap_traits<RBX::Primitive*, RBX::Joint*, std::less<RBX::Primitive*>,
+    std::allocator<std::pair<RBX::Primitive* const, RBX::Joint*> >, 1>;
+template class std::_Tree<std::_Tmap_traits<RBX::Primitive*, RBX::Joint*, std::less<RBX::Primitive*>,
+    std::allocator<std::pair<RBX::Primitive* const, RBX::Joint*> >, 1> >;
+template class std::_Tree<std::_Tset_traits<RBX::Joint*, std::less<RBX::Joint*>, std::allocator<RBX::Joint*>, 0> >;
+template class std::allocator<RBX::Joint*>;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Primitive*, RBX::Joint*, std::less<RBX::Primitive*>,
+    std::allocator<std::pair<RBX::Primitive* const, RBX::Joint*> >, 1> >::_Node*>;
+template class std::allocator<
+    std::_Tree_nod<std::_Tset_traits<RBX::Joint*, std::less<RBX::Joint*>, std::allocator<RBX::Joint*>, 0> >::_Node*>;
+template class std::allocator<std::pair<RBX::Primitive* const, RBX::Joint*> >;

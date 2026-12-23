@@ -9,22 +9,23 @@
 #include <stdexcept>
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/JointInstance.h"
-#include "util/NormalId.h"            // normalIdToMatrix3 005ec800 (buildJoints 005d9340)
-#include "v8datamodel/Workspace.h"   // native (read only): findWorkspace 005a3380, contextInWorkspace 005a33d0
+#include "util/NormalId.h"         // normalIdToMatrix3 005ec800 (buildJoints 005d9340)
+#include "v8datamodel/Workspace.h" // native (read only): findWorkspace 005a3380, contextInWorkspace 005a33d0
 
 namespace RBX
 {
-	extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propTargetPoint;   // Humanoid2008.cpp (0097a4b0), setTargetPoint
+	extern Reflection::PropDescriptor<Humanoid, G3D::Vector3>
+	    propTargetPoint; // Humanoid2008.cpp (0097a4b0), setTargetPoint
 
-	Reflection::RefPropDescriptor<Humanoid, PartInstance> propTorso("Torso", "Data", &Humanoid::getTorso, &Humanoid::setTorso, Reflection::PropertyDescriptor::UI);                // 0097a538
-	Reflection::RefPropDescriptor<Humanoid, PartInstance> propLeftLeg("LeftLeg", "Data", &Humanoid::getLeftLeg, &Humanoid::setLeftLeg, Reflection::PropertyDescriptor::UI);        // 0097a3b0
-	Reflection::RefPropDescriptor<Humanoid, PartInstance> propRightLeg("RightLeg", "Data", &Humanoid::getRightLeg, &Humanoid::setRightLeg, Reflection::PropertyDescriptor::UI);    // 0097a5dc
-	Reflection::RefPropDescriptor<Humanoid, PartInstance> propWalkToPart(
-		"WalkToPart",
-		"Control",
-		&Humanoid::getWalkToPart,
-		&Humanoid::setWalkToPart,
-		Reflection::PropertyDescriptor::STREAMING); // 0097a328
+	Reflection::RefPropDescriptor<Humanoid, PartInstance> propTorso(
+	    "Torso", "Data", &Humanoid::getTorso, &Humanoid::setTorso, Reflection::PropertyDescriptor::UI); // 0097a538
+	Reflection::RefPropDescriptor<Humanoid, PartInstance> propLeftLeg("LeftLeg", "Data", &Humanoid::getLeftLeg,
+	    &Humanoid::setLeftLeg, Reflection::PropertyDescriptor::UI); // 0097a3b0
+	Reflection::RefPropDescriptor<Humanoid, PartInstance> propRightLeg("RightLeg", "Data", &Humanoid::getRightLeg,
+	    &Humanoid::setRightLeg, Reflection::PropertyDescriptor::UI); // 0097a5dc
+	Reflection::RefPropDescriptor<Humanoid, PartInstance> propWalkToPart("WalkToPart", "Control",
+	    &Humanoid::getWalkToPart, &Humanoid::setWalkToPart,
+	    Reflection::PropertyDescriptor::STREAMING); // 0097a328
 
 	PartInstance* Humanoid::getHead() const
 	{

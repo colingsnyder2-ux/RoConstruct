@@ -10,20 +10,23 @@
 
 namespace RBX
 {
-	char sGeometryService[] = "Geometry"; // 0095c530 (.data; doDeclare 005bfa30, classDescriptor 005c0470, ctor 0062def7)
+	char sGeometryService[] =
+	    "Geometry"; // 0095c530 (.data; doDeclare 005bfa30, classDescriptor 005c0470, ctor 0062def7)
 
 	// Template members the shared headers only declare (same definitions as DebrisService.cpp).
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
-
-	GeometryService::GeometryService()
-		: Base(static_cast<const char*>(sGeometryService)),
-		  workspace(NULL)
+	const Name& FactoryProduct<C, D, N>::getClassName() const
 	{
+		return className();
 	}
+
+	GeometryService::GeometryService() : Base(static_cast<const char*>(sGeometryService)), workspace(NULL) {}
 
 	void GeometryService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
@@ -31,7 +34,8 @@ namespace RBX
 			workspace = newProvider->create<Workspace>();
 	}
 
-	void GeometryService::getPartsTouchingExtents(const Extents& extents, const Primitive* ignore, G3D::Array<PartInstance*>& result)
+	void GeometryService::getPartsTouchingExtents(
+	    const Extents& extents, const Primitive* ignore, G3D::Array<PartInstance*>& result)
 	{
 		if (workspace)
 		{
@@ -71,4 +75,6 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::GeometryService, RBX::Instance, RBX::sGeometryService>::Creator::create() const;
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::GeometryService, RBX::Instance,
+    RBX::sGeometryService>::Creator::create() const;

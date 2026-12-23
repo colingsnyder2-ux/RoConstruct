@@ -6,32 +6,42 @@ extern "C" char g_0097a630[];
 extern "C" void __cdecl fn_0056b620();
 extern "C" void __cdecl fn_005e1f00();
 
-typedef void* (__thiscall *ThisFn_0056b620)(void*, void*);
-typedef void (__thiscall *ThisFn_005e1f00)(void*, char*, int);
+typedef void*(__thiscall* ThisFn_0056b620)(void*, void*);
+typedef void(__thiscall* ThisFn_005e1f00)(void*, char*, int);
 
-struct LocalPrimary { virtual ~LocalPrimary() {} };
-struct LocalSecondary { virtual ~LocalSecondary() {} };
+struct LocalPrimary
+{
+	virtual ~LocalPrimary() {}
+};
+
+struct LocalSecondary
+{
+	virtual ~LocalSecondary() {}
+};
+
 struct LocalBase : LocalPrimary, LocalSecondary
 {
-    int value;
-    virtual ~LocalBase() { ((RBX::HUMAN::HumanoidState*)this)->RBX::HUMAN::HumanoidState::~HumanoidState(); }
+	int value;
+
+	virtual ~LocalBase() { ((RBX::HUMAN::HumanoidState*)this)->RBX::HUMAN::HumanoidState::~HumanoidState(); }
 };
+
 struct LocalGettingUp : LocalBase
 {
-    __forceinline virtual ~LocalGettingUp()
-    {
-        void* p = ((RBX::HUMAN::HumanoidState*)this)->getHumanoid();
-        void* key = p ? static_cast<char*>(p) + 20 : 0;
-        void* found = ((ThisFn_0056b620)(void*)fn_0056b620)(g_0097a630, key);
-        if (found)
-        {
-            char tag;
-            ((ThisFn_005e1f00)(void*)fn_005e1f00)(static_cast<char*>(found) + 16, &tag, 0);
-        }
-    }
+	__forceinline virtual ~LocalGettingUp()
+	{
+		void* p = ((RBX::HUMAN::HumanoidState*)this)->getHumanoid();
+		void* key = p ? static_cast<char*>(p) + 20 : 0;
+		void* found = ((ThisFn_0056b620)(void*)fn_0056b620)(g_0097a630, key);
+		if (found)
+		{
+			char tag;
+			((ThisFn_005e1f00)(void*)fn_005e1f00)(static_cast<char*>(found) + 16, &tag, 0);
+		}
+	}
 };
 
 extern "C" void __fastcall fn_00667ec0(LocalGettingUp* self, int unusedEdx)
 {
-    self->LocalGettingUp::~LocalGettingUp();
+	self->LocalGettingUp::~LocalGettingUp();
 }

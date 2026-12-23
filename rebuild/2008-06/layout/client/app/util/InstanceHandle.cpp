@@ -4,10 +4,7 @@
 
 namespace RBX
 {
-	InstanceHandle::InstanceHandle(Instance* target)
-		: target(shared_from(target))
-	{
-	}
+	InstanceHandle::InstanceHandle(Instance* target) : target(shared_from(target)) {}
 
 	void InstanceHandle::linkTo(boost::shared_ptr<Instance> target)
 	{

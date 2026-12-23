@@ -4,7 +4,7 @@
 #include "v8world/SimJob2008.h"
 #include "v8world/Edge.h"
 #define NATIVE_IPIPELINED2008_DONOR
-#define NATIVE_CLUMP_DECL            // the native 2008 RBX::Clump / RBX::Assembly (+0x40 SimJob back-link)
+#define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly (+0x40 SimJob back-link)
 #include "v8world/AssemblyLayout.h"
 
 namespace RBX

@@ -9,7 +9,7 @@ namespace RBX
 {
 	Reflection::RefPropDescriptor<Humanoid, PartInstance>* forceRefPropDescriptorCtor()
 	{
-		return new Reflection::RefPropDescriptor<Humanoid, PartInstance>("Torso", "Data", &Humanoid::getTorso, &Humanoid::setTorso,
-		                                                                 Reflection::PropertyDescriptor::UI);
+		return new Reflection::RefPropDescriptor<Humanoid, PartInstance>(
+		    "Torso", "Data", &Humanoid::getTorso, &Humanoid::setTorso, Reflection::PropertyDescriptor::UI);
 	}
 }

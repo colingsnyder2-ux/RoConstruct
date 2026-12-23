@@ -10,28 +10,46 @@
 
 namespace RBX
 {
-	inline const Name& Verb::getName() const { return name; }
+	inline const Name& Verb::getName() const
+	{
+		return name;
+	}
+
 	void recordCameraHistory(const char*, const Instance*);
 	void weldInstance(boost::shared_ptr<Instance>);
 	void snapInstance(boost::shared_ptr<Instance>);
+
 	namespace Network
 	{
-		class Client { public: static bool clientIsPresent(const Instance*, bool); };
-		class Server { public: static bool serverIsPresent(const Instance*, bool); };
+		class Client
+		{
+		public:
+			static bool clientIsPresent(const Instance*, bool);
+		};
+
+		class Server
+		{
+		public:
+			static bool serverIsPresent(const Instance*, bool);
+		};
 	}
 
-	static void checkRunPermissions(Instance* instance) {
-		if (Network::Client::clientIsPresent(instance, true) && !Network::Server::serverIsPresent(instance, true)) {
+	static void checkRunPermissions(Instance* instance)
+	{
+		if (Network::Client::clientIsPresent(instance, true) && !Network::Server::serverIsPresent(instance, true))
+		{
 			std::string message("Insufficinet permissions");
 			throw std::runtime_error(message);
 		}
 	}
 
-	void WeldSelectionVerb::doIt(IDataState* state) {
+	void WeldSelectionVerb::doIt(IDataState* state)
+	{
 		checkRunPermissions(dataModel);
 		ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
 		std::for_each(selection->selection->begin(), selection->selection->end(), boost::bind(weldInstance, _1));
-		Soundscape::SoundService* sound = ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel));
+		Soundscape::SoundService* sound =
+		    ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel));
 		sound->playSound(PING_SOUND);
 		recordCameraHistory(getName().c_str(), workspace.get());
 		state->setDirty(true);

@@ -11,10 +11,16 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as Feature.cpp).
 	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className() { return Name::declare<N>(); }
+	const Name& NonFactoryProduct<D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::getClassName() const { return className(); }
+	const Name& NonFactoryProduct<D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	// Dynamic initializers 007f8c40..007f8f30 (in this order).
 	static Reflection::SignalDesc<Mouse, void(void)> event_Move("Move");
@@ -26,14 +32,22 @@ namespace RBX
 	static Reflection::SignalDesc<Mouse, void(void)> event_WheelForward("WheelForward");
 	static Reflection::SignalDesc<Mouse, void(void)> event_WheelBackward("WheelBackward");
 	static Reflection::SignalDesc<Mouse, void(std::string)> event_KeyDown("KeyDown", "Key");
-	static Reflection::PropDescriptor<Mouse, G3D::CoordinateFrame> prop_Hit("Hit", "Data", &Mouse::getHit, NULL, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Mouse, G3D::CoordinateFrame> prop_Origin("Origin", "Data", &Mouse::getOrigin, NULL, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::RefPropDescriptor<Mouse, PartInstance> prop_Target("Target", "Data", &Mouse::getTarget, NULL, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Mouse, int> prop_X("X", "Data", &Mouse::getX, NULL, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Mouse, int> prop_Y("Y", "Data", &Mouse::getY, NULL, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Mouse, int> prop_ViewSizeX("ViewSizeX", "Data", &Mouse::getViewSizeX, NULL, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Mouse, int> prop_ViewSizeY("ViewSizeY", "Data", &Mouse::getViewSizeY, NULL, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Mouse, TextureId> prop_Icon("Icon", "Data", &Mouse::getIcon, &Mouse::setIcon, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Mouse, G3D::CoordinateFrame> prop_Hit(
+	    "Hit", "Data", &Mouse::getHit, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Mouse, G3D::CoordinateFrame> prop_Origin(
+	    "Origin", "Data", &Mouse::getOrigin, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::RefPropDescriptor<Mouse, PartInstance> prop_Target(
+	    "Target", "Data", &Mouse::getTarget, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Mouse, int> prop_X(
+	    "X", "Data", &Mouse::getX, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Mouse, int> prop_Y(
+	    "Y", "Data", &Mouse::getY, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Mouse, int> prop_ViewSizeX(
+	    "ViewSizeX", "Data", &Mouse::getViewSizeX, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Mouse, int> prop_ViewSizeY(
+	    "ViewSizeY", "Data", &Mouse::getViewSizeY, NULL, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Mouse, TextureId> prop_Icon(
+	    "Icon", "Data", &Mouse::getIcon, &Mouse::setIcon, Reflection::PropertyDescriptor::STANDARD);
 
 	PartInstance* Mouse::getTarget() const
 	{
@@ -116,12 +130,12 @@ namespace RBX
 
 // Native template instantiations.
 
-namespace RBX {
+namespace RBX
+{
+
+	template boost::shared_ptr<Mouse> Creatable<Instance>::create<Mouse>();
+	template boost::shared_ptr<Hole> Creatable<Instance>::create<Hole>();
+	template boost::shared_ptr<Mouse> Creatable<Instance>::create<Mouse>();
 }
 
-namespace RBX {
-template boost::shared_ptr<Mouse> Creatable<Instance>::create<Mouse>();
-template boost::shared_ptr<Hole> Creatable<Instance>::create<Hole>();
-template boost::shared_ptr<Mouse> Creatable<Instance>::create<Mouse>();
-}
 template void RBX::Name::callDoDeclare<RBX::sMouse>();

@@ -1,5 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/NativeContentProvider.h"   // the 2008 service class (the 2007 util/ContentProvider.h singleton was 0x88 B)   // first: later headers include the 2007 file
+#include "util/NativeContentProvider.h" // the 2008 service class (the 2007 util/ContentProvider.h singleton was 0x88 B)   // first: later headers include the 2007 file
 #include "script/Script.h"
 #include "script/ScriptContext.h"
 #include "v8tree/Service.h"
@@ -20,68 +20,70 @@
 
 namespace RBX
 {
-	char sScript[] = "Script";             // doDeclare / getClassName 00586310
-	char sLocalScript[] = "LocalScript";   // getClassName 005863c0
+	char sScript[] = "Script";           // doDeclare / getClassName 00586310
+	char sLocalScript[] = "LocalScript"; // getClassName 005863c0
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
+
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
+
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
+
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
+
 	// DescribedCreatable(Arg0Type) is defined inline in reflection/reflection.h.
 }
 
 using namespace RBX;
 
 const Reflection::PropDescriptor<Script, std::string> Script::prop_EmbeddedSourceCode(
-	"Source",
-	"Data",
-	&Script::getEmbeddedCode,
-	&Script::setEmbeddedCode,
-	Reflection::PropertyDescriptor::LEGACY);
+    "Source", "Data", &Script::getEmbeddedCode, &Script::setEmbeddedCode, Reflection::PropertyDescriptor::LEGACY);
 const Reflection::PropDescriptor<Script, ContentId> Script::prop_SourceCodeId(
-	"LinkedSource",
-	"Data",
-	&Script::getScriptId,
-	&Script::setScriptId,
-	Reflection::PropertyDescriptor::LEGACY);
+    "LinkedSource", "Data", &Script::getScriptId, &Script::setScriptId, Reflection::PropertyDescriptor::LEGACY);
 Reflection::BoundProp<bool, true> Script::prop_Disabled(
-	"Disabled",
-	"Behavior",
-	&Script::disabled,
-	Reflection::PropertyDescriptor::STANDARD);
+    "Disabled", "Behavior", &Script::disabled, Reflection::PropertyDescriptor::STANDARD);
 
 static boost::shared_ptr<const std::string> helloWorld;
 static boost::once_flag flagInitScriptCpp = BOOST_ONCE_INIT;
 
-void initScriptCpp()   // 005862a0 (boost::call_once target)
+void initScriptCpp() // 005862a0 (boost::call_once target)
 {
 	helloWorld.reset(new std::string("print(\"Hello world!\")\r\n"));
 }
 
-Script::Script()   // 00586960
-	: DescribedCreatable("Script"),
-	disabled(false),
-	owner(NULL)
+Script::Script() // 00586960
+    : DescribedCreatable("Script"),
+      disabled(false),
+      owner(NULL)
 {
 	boost::call_once(&initScriptCpp, flagInitScriptCpp);
 	embeddedSource = helloWorld;
 }
 
-LocalScript::LocalScript()   // 00586d70
+LocalScript::LocalScript() // 00586d70
 {
 	setName("LocalScript");
 }
 
-Script::~Script()   // 00585e40
+Script::~Script() // 00585e40
 {
 }
 
-LocalScript::~LocalScript()   // 00586eb0
+LocalScript::~LocalScript() // 00586eb0
 {
 }
 
@@ -142,12 +144,12 @@ void Script::onServiceProvider(const ServiceProvider* oldProvider, const Service
 		sc->removeScript(this);
 	}
 	if (newProvider)
-		requestCode();	// prefetch the script source when entering a provider
+		requestCode(); // prefetch the script source when entering a provider
 }
 
 // INFERRED: ContentProvider::requestContentString (00562730, exact) is not declared
-extern "C" boost::shared_ptr<const std::string>* __fastcall fn_00562730(RBX::ContentProvider* self, int unusedEdx,
-	boost::shared_ptr<const std::string>* result, const RBX::ContentId& id);
+extern "C" boost::shared_ptr<const std::string>* __fastcall fn_00562730(
+    RBX::ContentProvider* self, int unusedEdx, boost::shared_ptr<const std::string>* result, const RBX::ContentId& id);
 
 CString applicationBaseUrlText;
 
@@ -164,20 +166,21 @@ STDMETHODIMP CLuaFunction::Slot8(DWORD, void** result)
 	return E_NOTIMPL;
 }
 
-namespace RBX { namespace Reflection {
-		template<class T> T Value::get() const
-		{
-			if (isType<T>()) return boost::any_cast<const T&>(value);
-			Value copy(*this);
-			return copy.convert<T>();
-		}
-		template TextureId Value::get<TextureId>() const;
-}}
-
 namespace RBX
 {
 	namespace Reflection
 	{
+		template<class T>
+		T Value::get() const
+		{
+			if (isType<T>())
+				return boost::any_cast<const T&>(value);
+			Value copy(*this);
+			return copy.convert<T>();
+		}
+
+		template TextureId Value::get<TextureId>() const;
+
 		template<>
 		void TypedPropertyDescriptor<TextureId>::setVariant(DescribedBase* instance, const Value& value) const
 		{
@@ -185,10 +188,7 @@ namespace RBX
 		}
 
 	}
-}
 
-namespace RBX
-{
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
@@ -266,8 +266,9 @@ namespace RBX
 	}
 }
 
-template class boost::function1<void,RBX::Security::Context *,std::allocator<boost::function_base> >;
-template class boost::function1<void,void *,std::allocator<boost::function_base> >;
-template class boost::shared_ptr<std::string const >;
+template class boost::function1<void, RBX::Security::Context*, std::allocator<boost::function_base> >;
+template class boost::function1<void, void*, std::allocator<boost::function_base> >;
+template class boost::shared_ptr<std::string const>;
 template void RBX::Name::callDoDeclare<RBX::sScript>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<CRenderSettings, RBX::GlobalSettings::Item, sRenderSettings>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<CRenderSettings, RBX::GlobalSettings::Item,
+    sRenderSettings>::Creator::create() const;

@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "util/Guid.h"
 #include <windows.h>
@@ -11,6 +10,7 @@
 const RBX::Name* localScope = NULL;
 LONG nextIndex = 0;
 void initLocalScope();
+
 namespace RBX
 {
 	void makeGuidString(std::string& result)
@@ -23,6 +23,7 @@ namespace RBX
 		WideCharToMultiByte(0, 0, wide, 64, ansi, 64, 0, 0);
 		result = ansi;
 	}
+
 	void Guid::generateGUID(std::string& result)
 	{
 		makeGuidString(result);
@@ -34,12 +35,14 @@ namespace RBX
 		result.erase(12, 1);
 		result.erase(3, 1);
 	}
+
 	const Name& Guid::getLocalScope()
 	{
 		static boost::once_flag flag = BOOST_ONCE_INIT;
 		boost::call_once(initLocalScope, flag);
 		return *localScope;
 	}
+
 	Guid::Guid()
 	{
 		static boost::once_flag flag = BOOST_ONCE_INIT;
@@ -55,8 +58,10 @@ namespace RBX
 		const Guid* worseA = a == 1 ? a0 : a1;
 		int order = compare(worseA, b == 1 ? b0 : b1);
 
-		if (order != -1) {
-			if (order != 0) {
+		if (order != -1)
+		{
+			if (order != 0)
+			{
 				return order == 1;
 			}
 
@@ -75,17 +80,16 @@ namespace RBX
 		int r = Name::compare(*x, *y);
 		switch (r)
 		{
-			case -1:
+		case -1:
 			return -1;
-			case 0:
-			{
-				int i = a ? a->data.index : 0;
-				int j = b ? b->data.index : 0;
-				if (i > j)
-					return 1;
-				return i < j ? -1 : 0;
-			}
-			default:
+		case 0: {
+			int i = a ? a->data.index : 0;
+			int j = b ? b->data.index : 0;
+			if (i > j)
+				return 1;
+			return i < j ? -1 : 0;
+		}
+		default:
 			return r == 1;
 		}
 	}

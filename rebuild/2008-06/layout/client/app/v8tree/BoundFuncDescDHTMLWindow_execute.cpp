@@ -22,6 +22,7 @@ namespace RBX
 			call<typename result_type>(o, arguments.returnValue, arg1, arg2, arg3);
 		}
 
-		template void BoundFuncDesc<DHTMLWindow, void(boost::shared_ptr<Instance>, std::string, std::string), 3>::execute(DescribedBase*, Arguments&) const;
+		template void BoundFuncDesc<DHTMLWindow, void(boost::shared_ptr<Instance>, std::string, std::string),
+		    3>::execute(DescribedBase*, Arguments&) const;
 	}
 }

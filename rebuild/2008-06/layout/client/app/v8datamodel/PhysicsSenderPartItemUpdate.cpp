@@ -1,6 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_PRIMITIVE_NATIVE_BODY
-#define NATIVE_CLUMP_DECL            // the 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h (getMaxRadius)
+#define NATIVE_CLUMP_DECL // the 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h (getMaxRadius)
 #include "Network/PhysicsSenders2008.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/ModelInstance.h"
@@ -11,16 +11,17 @@
 
 namespace
 {
-	float physicsMinError = 3.0f;          // 0093cc38 INFERRED name: low bound of the error clamp in 004c9e30
-	float physicsMaxError = 1000.0f;       // 0093cc3c INFERRED name: high bound of the error clamp in 004c9e30
-	float physicsMaxAccumulated = 50.0f;   // 0093cc44 INFERRED name: high bound of the accumulated clamp in 004c9e30
+	float physicsMinError = 3.0f;        // 0093cc38 INFERRED name: low bound of the error clamp in 004c9e30
+	float physicsMaxError = 1000.0f;     // 0093cc3c INFERRED name: high bound of the error clamp in 004c9e30
+	float physicsMaxAccumulated = 50.0f; // 0093cc44 INFERRED name: high bound of the accumulated clamp in 004c9e30
 }
 
 namespace RBX
 {
 	namespace Network
 	{
-		bool PhysicsSender::PartItem::update(const G3D::CoordinateFrame& reference, ModelInstance* character, int newSequence)
+		bool PhysicsSender::PartItem::update(
+		    const G3D::CoordinateFrame& reference, ModelInstance* character, int newSequence)
 		{
 			if (lastSendStep >= newSequence)
 				return false;

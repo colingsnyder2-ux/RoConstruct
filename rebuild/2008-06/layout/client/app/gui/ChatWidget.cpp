@@ -15,7 +15,8 @@ namespace RBX
 
 	GuiResponse UnifiedWidget::process(const GuiEvent& event)
 	{
-		if (isVisible() && event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN && event.eventType <= UIEvent::MOUSE_IDLE)
+		if (isVisible() && event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN &&
+		    event.eventType <= UIEvent::MOUSE_IDLE)
 		{
 			switch (menuState)
 			{
@@ -38,14 +39,14 @@ namespace RBX
 
 	GuiResponse ChatWidget::process(const GuiEvent& event)
 	{
-		if (isVisible() && event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN && event.eventType <= UIEvent::MOUSE_IDLE
-			&& event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP
-			&& getMyRect().pointInRect(event.mousePosition))
+		if (isVisible() && event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN &&
+		    event.eventType <= UIEvent::MOUSE_IDLE && event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP &&
+		    getMyRect().pointInRect(event.mousePosition))
 		{
 			if (Network::Players* players = ServiceProvider::find<Network::Players>(this))
 			{
 				ServiceProvider::create<Soundscape::SoundService>(this)->playSound(CLICK_SOUND);
-				std::string message = "/sc " + code;   // a named temporary, then copied into the by-value argument
+				std::string message = "/sc " + code; // a named temporary, then copied into the by-value argument
 				players->chat(message);
 				return GuiResponse::finished();
 			}
@@ -57,16 +58,16 @@ namespace RBX
 	{
 		if (const Evaluator* evaluator = dynamic_cast<const Evaluator*>(this ? getRootAncestor() : (const Instance*)0))
 		{
-			std::string value = evaluator->evaluate(equation);   // a named local (EH state 0 at 006569cc)
+			std::string value = evaluator->evaluate(equation); // a named local (EH state 0 at 006569cc)
 			return label + " " + value;
 		}
 		return label;
 	}
-}
 
-namespace RBX
-{
-	inline UnifiedWidget::MenuState UnifiedWidget::getMenuState() const { return menuState; }
+	inline UnifiedWidget::MenuState UnifiedWidget::getMenuState() const
+	{
+		return menuState;
+	}
 
 	void UnifiedImageWidget::render2dMe(Adorn* adorn)
 	{
@@ -102,18 +103,12 @@ namespace RBX
 		this->code = code;
 	}
 
-	UnifiedImageWidget::UnifiedImageWidget(Adorn* adorn, const std::string& name)
-		: guiImageDraw(adorn, name)
-	{
-	}
+	UnifiedImageWidget::UnifiedImageWidget(Adorn* adorn, const std::string& name) : guiImageDraw(adorn, name) {}
 
 	G3D::Vector2 UnifiedImageWidget::getSize() const
 	{
 		return guiImageDraw.getImageSize();
 	}
 
-	ChatButton::ChatButton(Adorn* adorn, const std::string& name)
-		: UnifiedImageWidget(adorn, name)
-	{
-	}
+	ChatButton::ChatButton(Adorn* adorn, const std::string& name) : UnifiedImageWidget(adorn, name) {}
 }

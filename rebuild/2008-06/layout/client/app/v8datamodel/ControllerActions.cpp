@@ -3,8 +3,13 @@
 #include "StandardVerbs.h"
 #include "v8datamodel/Workspace.h"
 
-namespace RBX {
-inline const Name& Verb::getName() const { return name; }
-void recordCameraHistory(const char*, const Instance*);
+namespace RBX
+{
+	inline const Name& Verb::getName() const
+	{
+		return name;
+	}
+
+	void recordCameraHistory(const char*, const Instance*);
 
 }

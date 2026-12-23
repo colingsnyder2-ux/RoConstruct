@@ -48,7 +48,8 @@ namespace RBX
 		Joint* freeJoint = getJoint(p, Joint::FREE_JOINT);
 		Joint* anchorJoint = new AnchorJoint(p);
 		anchorJoint->putInStage(this);
-		static_cast<IWorldStage*>(getDownstream())->onEdgeAdded(anchorJoint);   // plain cast: no rbx_static_cast check in 2008
+		static_cast<IWorldStage*>(getDownstream())
+		    ->onEdgeAdded(anchorJoint); // plain cast: no rbx_static_cast check in 2008
 		onEdgeRemoving(freeJoint);
 	}
 
@@ -61,14 +62,9 @@ namespace RBX
 		onEdgeRemoving(anchorJoint);
 	}
 
-	ClumpStage::ClumpStage(IStage* upstream, World* world)
-		: IWorldStage(upstream, new TreeStage(this, world), world)
-	{
-	}
+	ClumpStage::ClumpStage(IStage* upstream, World* world) : IWorldStage(upstream, new TreeStage(this, world), world) {}
 
-	ClumpStage::~ClumpStage()
-	{
-	}
+	ClumpStage::~ClumpStage() {}
 
 	void ClumpStage::process()
 	{
@@ -86,19 +82,13 @@ namespace RBX
 		if (before != assembly->getCanSleep())
 			static_cast<SleepStage*>(findStage(IStage::SLEEP_STAGE))->onWakeUpRequest(assembly, false);
 	}
-}
 
-namespace RBX
-{
 	// 0064a3d0
 	int IWorldStage::getMetric(MetricType metricType)
 	{
 		return getDownstreamWS()->getMetric(metricType);
 	}
-}
 
-namespace RBX
-{
 	// 0064cec0
 	void ClumpStage::onEdgeAdded(Edge* e)
 	{

@@ -11,7 +11,8 @@ namespace RBX
 	GlobalSettingsItem<Class, ClassName>::GlobalSettingsItem()
 	{
 		this->setName(ClassName);
-		if (sing) throw std::runtime_error(G3D::format("singleton %s already exists", ClassName));
+		if (sing)
+			throw std::runtime_error(G3D::format("singleton %s already exists", ClassName));
 		sing = this;
 	}
 
@@ -21,7 +22,8 @@ namespace RBX
 		sing = NULL;
 	}
 
-	template<> const Name& FactoryProduct<CRenderSettings, GlobalSettings::Item, sRenderSettings>::getClassName() const
+	template<>
+	const Name& FactoryProduct<CRenderSettings, GlobalSettings::Item, sRenderSettings>::getClassName() const
 	{
 		return Name::declare<sRenderSettings>();
 	}

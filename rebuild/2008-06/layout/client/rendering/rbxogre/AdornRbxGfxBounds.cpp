@@ -32,71 +32,71 @@ namespace RBX
 		return G3D::Vector2(bounds.x, bounds.y);
 	}
 
-	namespace LDraw2Lua { std::string resolveMapPath(const char* path); }
+	namespace LDraw2Lua
+	{
+		std::string resolveMapPath(const char* path);
+	}
 
-	static std::string sparkleMaterialScript =
-		"material sparkle/sparkleMatl\n"
-		"{\n"
-		"\ttechnique\n"
-		"\t{\n"
-		"\t\tpass\n"
-		"\t\t{\n"
-		"\t\t\tlighting off\n"
-		"\t\t\tdepth_write off\n"
-		"\t\t\tscene_blend add\n"
-		"\n"
-		"\t\t\ttexture_unit\n"
-		"\t\t\t{\n"
-		"\t\t\t\ttexture sparkle.png\n"
-		"\t\t\t\tcolour_op modulate\n"
-		"\t\t\t}\n"
-		"\t\t}\n"
-		"\t}\n"
-		"}\n";
-	static std::string sparkleParticleScript =
-		"sparkle/sparkle1\n"
-		"{\n"
-		"\tquota\t40\n"
-		"\tmaterial\tsparkle/sparkleMatl\n"
-		"\tparticle_width\t1\n"
-		"\tparticle_height\t1\n"
-		"\tcull_each\tfalse\n"
-		"\trenderer\tbillboard\n"
-		"\tsorted\tfalse\n"
-		"\tlocal_space\tfalse\n"
-		"\titeration_interval\t0\n"
-		"\tnonvisible_update_timeout\t0\n"
-		"\tbillboard_type\tpoint\n"
-		"\tbillboard_origin\tcenter\n"
-		"\tbillboard_rotation_type\tvertex\n"
-		"\tcommon_up_vector\t0 1 0\n"
-		"\tpoint_rendering\tfalse\n"
-		"\taccurate_facing\tfalse\n"
-		"\n"
-		"\temitter Point\n"
-		"\t{\n"
-		"\t\tangle\t180\n"
-		"\t\tcolour\t0.3 0.3 0.3 .6\n"
-		"\t\tcolour_range_start\t0.25 0.25 0.25 1\n"
-		"\t\tcolour_range_end\t0.5 0.5 0.5 1\n"
-		"\t\tdirection\t0 -1 0\n"
-		"\t\temission_rate\t160\n"
-		"\t\tposition\t0 0 0\n"
-		"\t\tvelocity_min\t5\n"
-		"\t\tvelocity_max\t10\n"
-		"\t\tduration\t.2\n"
-		"\t\ttime_to_live\t1\n"
-		"\t}\n"
-		"\n"
-		"\taffector Rotator\n"
-		"\t{\n"
-		"\t\trotation_speed_range_end 360\n"
-		"\t\trotation_range_start 0\n"
-		"\t\trotation_range_end   360\n"
-		"\t}\n"
-		"\n"
-		"}\n"
-		;
+	static std::string sparkleMaterialScript = "material sparkle/sparkleMatl\n"
+	                                           "{\n"
+	                                           "\ttechnique\n"
+	                                           "\t{\n"
+	                                           "\t\tpass\n"
+	                                           "\t\t{\n"
+	                                           "\t\t\tlighting off\n"
+	                                           "\t\t\tdepth_write off\n"
+	                                           "\t\t\tscene_blend add\n"
+	                                           "\n"
+	                                           "\t\t\ttexture_unit\n"
+	                                           "\t\t\t{\n"
+	                                           "\t\t\t\ttexture sparkle.png\n"
+	                                           "\t\t\t\tcolour_op modulate\n"
+	                                           "\t\t\t}\n"
+	                                           "\t\t}\n"
+	                                           "\t}\n"
+	                                           "}\n";
+	static std::string sparkleParticleScript = "sparkle/sparkle1\n"
+	                                           "{\n"
+	                                           "\tquota\t40\n"
+	                                           "\tmaterial\tsparkle/sparkleMatl\n"
+	                                           "\tparticle_width\t1\n"
+	                                           "\tparticle_height\t1\n"
+	                                           "\tcull_each\tfalse\n"
+	                                           "\trenderer\tbillboard\n"
+	                                           "\tsorted\tfalse\n"
+	                                           "\tlocal_space\tfalse\n"
+	                                           "\titeration_interval\t0\n"
+	                                           "\tnonvisible_update_timeout\t0\n"
+	                                           "\tbillboard_type\tpoint\n"
+	                                           "\tbillboard_origin\tcenter\n"
+	                                           "\tbillboard_rotation_type\tvertex\n"
+	                                           "\tcommon_up_vector\t0 1 0\n"
+	                                           "\tpoint_rendering\tfalse\n"
+	                                           "\taccurate_facing\tfalse\n"
+	                                           "\n"
+	                                           "\temitter Point\n"
+	                                           "\t{\n"
+	                                           "\t\tangle\t180\n"
+	                                           "\t\tcolour\t0.3 0.3 0.3 .6\n"
+	                                           "\t\tcolour_range_start\t0.25 0.25 0.25 1\n"
+	                                           "\t\tcolour_range_end\t0.5 0.5 0.5 1\n"
+	                                           "\t\tdirection\t0 -1 0\n"
+	                                           "\t\temission_rate\t160\n"
+	                                           "\t\tposition\t0 0 0\n"
+	                                           "\t\tvelocity_min\t5\n"
+	                                           "\t\tvelocity_max\t10\n"
+	                                           "\t\tduration\t.2\n"
+	                                           "\t\ttime_to_live\t1\n"
+	                                           "\t}\n"
+	                                           "\n"
+	                                           "\taffector Rotator\n"
+	                                           "\t{\n"
+	                                           "\t\trotation_speed_range_end 360\n"
+	                                           "\t\trotation_range_start 0\n"
+	                                           "\t\trotation_range_end   360\n"
+	                                           "\t}\n"
+	                                           "\n"
+	                                           "}\n";
 
 	void AdornRbxGfx::sparkle()
 	{
@@ -105,8 +105,10 @@ namespace RBX
 			const Ogre::Matrix3& rotation = reinterpret_cast<const Ogre::Matrix3&>(objectToWorld.rotation);
 			Ogre::Quaternion orientation(1, 0, 0, 0);
 			orientation.FromRotationMatrix(rotation);
-			pos = rootNode->createChildSceneNode(reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation), orientation)
-				->getPosition();
+			pos = rootNode
+			          ->createChildSceneNode(
+			              reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation), orientation)
+			          ->getPosition();
 		}
 		char buf[64];
 		_snprintf(buf, 64, "%.1f %.1f %.1f", pos.x, pos.y, pos.z);
@@ -132,7 +134,8 @@ namespace RBX
 		}
 		for (unsigned int j = 0; j < finished.size(); ++j)
 		{
-			Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(finished[j]->second->getAttachedObject(0));
+			Ogre::ParticleSystem* system =
+			    static_cast<Ogre::ParticleSystem*>(finished[j]->second->getAttachedObject(0));
 			system->getEmitter(0)->setEnabled(false);
 			sparkles.erase(finished[j]);
 			system->setParticleQuota(1);
@@ -160,25 +163,27 @@ namespace RBX
 			if (!Ogre::MaterialManager::getSingleton().resourceExists("sparkle/sparkleMatl"))
 			{
 				Ogre::DataStreamPtr materialStream(new Ogre::MemoryDataStream(
-					(void*)sparkleMaterialScript.c_str(), sparkleMaterialScript.size() + 1, false));
+				    (void*)sparkleMaterialScript.c_str(), sparkleMaterialScript.size() + 1, false));
 				Ogre::MaterialManager::getSingleton().parseScript(materialStream, "General");
 				Ogre::MaterialPtr material = Ogre::MaterialManager::getSingleton().getByName("sparkle/sparkleMatl");
 				material->getTechnique(0)->getPass(0)->getTextureUnitState(0)->setTextureName(
-					LDraw2Lua::resolveMapPath("textures\\sparkle.png"));
+				    LDraw2Lua::resolveMapPath("textures\\sparkle.png"));
 				if (Ogre::ParticleSystemManager::getSingleton().getTemplate("sparkle/sparkle1") == NULL)
 				{
 					Ogre::DataStreamPtr particleStream(new Ogre::MemoryDataStream(
-						(void*)sparkleParticleScript.c_str(), sparkleParticleScript.size() + 1, false));
+					    (void*)sparkleParticleScript.c_str(), sparkleParticleScript.size() + 1, false));
 					Ogre::ParticleSystemManager::getSingleton().parseScript(particleStream, "General");
 				}
 			}
 			if (sparkleRoot == NULL)
 			{
 				sparkleRoot = visualEngine->getSceneManager()->getRootSceneNode()->createChildSceneNode(
-					visualEngine->getSceneManager()->getName() + "rbxsparkle", Ogre::Vector3::ZERO, Ogre::Quaternion::IDENTITY);
+				    visualEngine->getSceneManager()->getName() + "rbxsparkle", Ogre::Vector3::ZERO,
+				    Ogre::Quaternion::IDENTITY);
 			}
 			Ogre::ParticleSystem* system = visualEngine->getSceneManager()->createParticleSystem(
-				visualEngine->getSceneManager()->getName() + "sparkle" + Ogre::StringConverter::toString(i), "sparkle/sparkle1");
+			    visualEngine->getSceneManager()->getName() + "sparkle" + Ogre::StringConverter::toString(i),
+			    "sparkle/sparkle1");
 			if (system == NULL)
 			{
 				Ogre::LogManager::getSingleton().logMessage("RBX Error creating psys. John is an idiot.");
@@ -194,83 +199,80 @@ namespace RBX
 		node->setPosition(pos.x, pos.y, pos.z);
 	}
 
-	static std::string explosionMaterialScript =
-		"material explosion/explosionMatl\n"
-		"{\n"
-		"\ttechnique\n"
-		"\t{\n"
-		"\t\tpass\n"
-		"\t\t{\n"
-		"\t\t\tlighting off\n"
-		"\t\t\tdepth_write off\n"
-		"\t\t\tscene_blend add\n"
-		"\n"
-		"\t\t\ttexture_unit\n"
-		"\t\t\t{\n"
-		"\t\t\t\ttexture explosion.png\n"
-		"\t\t\t\tcolour_op modulate\n"
-		"\t\t\t}\n"
-		"\t\t}\n"
-		"\t}\n"
-		"}\n";
-	static std::string explosionParticleScript =
-		"explosion/explosion1\n"
-		"{\n"
-		"\tquota\t400\n"
-		"\tmaterial\texplosion/explosionMatl\n"
-		"\tparticle_width\t5\n"
-		"\tparticle_height\t5\n"
-		"\tcull_each\tfalse\n"
-		"\trenderer\tbillboard\n"
-		"\tsorted\tfalse\n"
-		"\tlocal_space\tfalse\n"
-		"\titeration_interval\t0\n"
-		"\tnonvisible_update_timeout\t0\n"
-		"\tbillboard_type\tpoint\n"
-		"\tbillboard_origin\tcenter\n"
-		"\tbillboard_rotation_type\tvertex\n"
-		"\tcommon_up_vector\t0 1 0\n"
-		"\tpoint_rendering\tfalse\n"
-		"\taccurate_facing\tfalse\n"
-		"\n"
-		"\temitter Point\n"
-		"\t{\n"
-		"\t\tangle\t180\n"
-		"\t\tcolour\t0.3 0.3 0.3 .6\n"
-		"\t\tcolour_range_start\t0.25 0.25 0.25 1\n"
-		"\t\tcolour_range_end\t0.5 0.5 0.5 1\n"
-		"\t\tdirection\t0 -1 0\n"
-		"\t\temission_rate\t20000\n"
-		"\t\tposition\t0 0 0\n"
-		"\t\tvelocity\t30\n"
-		"\t\tvelocity_min\t20\n"
-		"\t\tvelocity_max\t30\n"
-		"\t\ttime_to_live\t0.3\n"
-		"\t\ttime_to_live_min\t0.25\n"
-		"\t\ttime_to_live_max\t0.35\n"
-		"\t\tduration\t1.2\n"
-		"\t\tduration_min\t1.2\n"
-		"\t\tduration_max\t1.2\n"
-		"\t\trepeat_delay\t10000\n"
-		"\t\trepeat_delay_min\t10000\n"
-		"\t\trepeat_delay_max\t10000\n"
-		"\t}\n"
-		"\n"
-		"\taffector DeflectorPlane\n"
-		"\t{\n"
-		"\t\tplane_point\t0 0 0\n"
-		"\t\tplane_normal\t0 1 0\n"
-		"\t\tbounce\t0\n"
-		"\t}\n"
-		"\n"
-		"\taffector DirectionRandomiser\n"
-		"\t{\n"
-		"\t\trandomness\t0\n"
-		"\t\tscope\t1\n"
-		"\t\tkeep_velocity\tfalse\n"
-		"\t}\n"
-		"}\n"
-		;
+	static std::string explosionMaterialScript = "material explosion/explosionMatl\n"
+	                                             "{\n"
+	                                             "\ttechnique\n"
+	                                             "\t{\n"
+	                                             "\t\tpass\n"
+	                                             "\t\t{\n"
+	                                             "\t\t\tlighting off\n"
+	                                             "\t\t\tdepth_write off\n"
+	                                             "\t\t\tscene_blend add\n"
+	                                             "\n"
+	                                             "\t\t\ttexture_unit\n"
+	                                             "\t\t\t{\n"
+	                                             "\t\t\t\ttexture explosion.png\n"
+	                                             "\t\t\t\tcolour_op modulate\n"
+	                                             "\t\t\t}\n"
+	                                             "\t\t}\n"
+	                                             "\t}\n"
+	                                             "}\n";
+	static std::string explosionParticleScript = "explosion/explosion1\n"
+	                                             "{\n"
+	                                             "\tquota\t400\n"
+	                                             "\tmaterial\texplosion/explosionMatl\n"
+	                                             "\tparticle_width\t5\n"
+	                                             "\tparticle_height\t5\n"
+	                                             "\tcull_each\tfalse\n"
+	                                             "\trenderer\tbillboard\n"
+	                                             "\tsorted\tfalse\n"
+	                                             "\tlocal_space\tfalse\n"
+	                                             "\titeration_interval\t0\n"
+	                                             "\tnonvisible_update_timeout\t0\n"
+	                                             "\tbillboard_type\tpoint\n"
+	                                             "\tbillboard_origin\tcenter\n"
+	                                             "\tbillboard_rotation_type\tvertex\n"
+	                                             "\tcommon_up_vector\t0 1 0\n"
+	                                             "\tpoint_rendering\tfalse\n"
+	                                             "\taccurate_facing\tfalse\n"
+	                                             "\n"
+	                                             "\temitter Point\n"
+	                                             "\t{\n"
+	                                             "\t\tangle\t180\n"
+	                                             "\t\tcolour\t0.3 0.3 0.3 .6\n"
+	                                             "\t\tcolour_range_start\t0.25 0.25 0.25 1\n"
+	                                             "\t\tcolour_range_end\t0.5 0.5 0.5 1\n"
+	                                             "\t\tdirection\t0 -1 0\n"
+	                                             "\t\temission_rate\t20000\n"
+	                                             "\t\tposition\t0 0 0\n"
+	                                             "\t\tvelocity\t30\n"
+	                                             "\t\tvelocity_min\t20\n"
+	                                             "\t\tvelocity_max\t30\n"
+	                                             "\t\ttime_to_live\t0.3\n"
+	                                             "\t\ttime_to_live_min\t0.25\n"
+	                                             "\t\ttime_to_live_max\t0.35\n"
+	                                             "\t\tduration\t1.2\n"
+	                                             "\t\tduration_min\t1.2\n"
+	                                             "\t\tduration_max\t1.2\n"
+	                                             "\t\trepeat_delay\t10000\n"
+	                                             "\t\trepeat_delay_min\t10000\n"
+	                                             "\t\trepeat_delay_max\t10000\n"
+	                                             "\t}\n"
+	                                             "\n"
+	                                             "\taffector DeflectorPlane\n"
+	                                             "\t{\n"
+	                                             "\t\tplane_point\t0 0 0\n"
+	                                             "\t\tplane_normal\t0 1 0\n"
+	                                             "\t\tbounce\t0\n"
+	                                             "\t}\n"
+	                                             "\n"
+	                                             "\taffector DirectionRandomiser\n"
+	                                             "\t{\n"
+	                                             "\t\trandomness\t0\n"
+	                                             "\t\tscope\t1\n"
+	                                             "\t\tkeep_velocity\tfalse\n"
+	                                             "\t}\n"
+	                                             "}\n";
 	static Ogre::MaterialPtr explosionMaterial;
 
 }

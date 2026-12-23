@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "boost/cast.hpp"
 #include "v8tree/Instance.h"
@@ -26,35 +25,34 @@ namespace RBX
 	struct ChildRemoved
 	{
 		boost::shared_ptr<Instance> child;
+
 		ChildRemoved(const ChildRemoved& other) : child(other.child) {}
 	};
 
 	inline ChildAdded::ChildAdded(const ChildAdded& other) : child(other.child) {}
+
 	ServiceRemoving::ServiceRemoving(const ServiceRemoving& other) : service(other.service) {}
+
 	ServiceAdded::ServiceAdded(const ServiceAdded& other) : service(other.service) {}
 
 	template void Notifier<Instance, ChildAdded>::raise(ChildAdded, Listener<Instance, ChildAdded>*) const;
 	template void Notifier<Instance, ChildRemoved>::raise(ChildRemoved, Listener<Instance, ChildRemoved>*) const;
-	template void Notifier<Instance, DescendantRemoving>::raise(DescendantRemoving, Listener<Instance, DescendantRemoving>*) const;
-	template void Notifier<ServiceProvider, ServiceRemoving>::raise(ServiceRemoving, Listener<ServiceProvider, ServiceRemoving>*) const;
+	template void Notifier<Instance, DescendantRemoving>::raise(
+	    DescendantRemoving, Listener<Instance, DescendantRemoving>*) const;
+	template void Notifier<ServiceProvider, ServiceRemoving>::raise(
+	    ServiceRemoving, Listener<ServiceProvider, ServiceRemoving>*) const;
 
-	template void Notifier<Instance, ChildAdded>::raise(ChildAdded) const throw();             // 005584c0
-	template void Notifier<Instance, ChildRemoved>::raise(ChildRemoved) const throw();         // 00558590
+	template void Notifier<Instance, ChildAdded>::raise(ChildAdded) const throw();            // 005584c0
+	template void Notifier<Instance, ChildRemoved>::raise(ChildRemoved) const throw();        // 00558590
 	template void Notifier<ServiceProvider, ServiceAdded>::raise(ServiceAdded) const throw(); // 005728f0
-}
 
-namespace RBX
-{
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
 	{
 		return Creatable<Instance>::create<Class>();
 	}
-}
 
-namespace RBX
-{
 	namespace Reflection
 	{
 		template class BoundFuncDesc<RBX::Instance, boost::shared_ptr<RBX::Instance>(std::string, bool), 2>;
@@ -63,35 +61,34 @@ namespace RBX
 	}
 }
 
-CRobloxModule _AtlModule;   // 0096dbb4: dynamic initializer 007ef7d0, atexit destructor 007fae10
+CRobloxModule _AtlModule; // 0096dbb4: dynamic initializer 007ef7d0, atexit destructor 007fae10
 
 namespace boost
 {
 	namespace _bi
 	{
-		template boost::shared_ptr<const RBX::Instance>
-			list1<boost::arg<1> >::operator()<
-			boost::shared_ptr<const RBX::Instance>,
-			boost::shared_ptr<RBX::Instance> (__cdecl*)(RBX::Instance*),
-			list1<RBX::Instance*&> >(
-			type<boost::shared_ptr<const RBX::Instance> >,
-			boost::shared_ptr<RBX::Instance> (__cdecl*&)(RBX::Instance*),
-			list1<RBX::Instance*&>&,
-			long);
+		template boost::shared_ptr<const RBX::Instance> list1<boost::arg<1> >::operator()<
+		    boost::shared_ptr<const RBX::Instance>, boost::shared_ptr<RBX::Instance>(__cdecl*)(RBX::Instance*),
+		    list1<RBX::Instance*&> >(type<boost::shared_ptr<const RBX::Instance> >,
+		    boost::shared_ptr<RBX::Instance>(__cdecl*&)(RBX::Instance*), list1<RBX::Instance*&>&, long);
 
 	}
 }
 
 // INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]
 
-typedef boost::_bi::bind_t<void,void (*)(boost::shared_ptr<RBX::Instance>,boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > >),boost::_bi::list2<boost::_bi::value<boost::shared_ptr<RBX::Instance> >,boost::_bi::value<boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > > > > > > F;
+typedef boost::_bi::bind_t<void,
+    void (*)(boost::shared_ptr<RBX::Instance>, boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,
+                                                   std::allocator<boost::shared_ptr<RBX::Instance> > > >),
+    boost::_bi::list2<boost::_bi::value<boost::shared_ptr<RBX::Instance> >,
+        boost::_bi::value<boost::shared_ptr<
+            std::vector<boost::shared_ptr<RBX::Instance>, std::allocator<boost::shared_ptr<RBX::Instance> > > > > > >
+    F;
 
-template RBX::Instance* __cdecl boost::polymorphic_cast<RBX::Instance*,
-	RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
+template RBX::Instance* __cdecl boost::polymorphic_cast<RBX::Instance*, RBX::Reflection::DescribedBase>(
+    RBX::Reflection::DescribedBase*);
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Class,
-	RBX::Reflection::Metadata::Item, RBX::Reflection::Metadata::sClass>::Creator::create() const;
+    RBX::Reflection::Metadata::Item, RBX::Reflection::Metadata::sClass>::Creator::create() const;
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template class ATL::CAtlModuleT<ATL::CAtlMfcModule>;
-template boost::slot<boost::function<void (), std::allocator<void> > >::slot(const F&);
+template boost::slot<boost::function<void(), std::allocator<void> > >::slot(const F&);

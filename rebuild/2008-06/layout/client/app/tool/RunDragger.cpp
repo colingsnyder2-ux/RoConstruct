@@ -58,11 +58,7 @@ namespace RBX
 	}
 
 	// 0066c900 (SnapInfo() 0066c600 inlined; the out-of-line copy is emitted for findSnap)
-	RunDragger::RunDragger()
-		: workspace(NULL),
-		  drag(NULL)
-	{
-	}
+	RunDragger::RunDragger() : workspace(NULL), drag(NULL) {}
 
 	// 0066c400
 	RunDragger::~RunDragger() {}
@@ -148,7 +144,8 @@ namespace RBX
 	}
 
 	// 0066ccc0
-	RunDragger::SnapInfo RunDragger::bestProximatePart(const G3D::Array<Primitive*>& triedSnap, bool (Contact::* proximityTest)(float))
+	RunDragger::SnapInfo RunDragger::bestProximatePart(
+	    const G3D::Array<Primitive*>& triedSnap, bool (Contact::*proximityTest)(float))
 	{
 		SnapInfo answer;
 
@@ -191,7 +188,8 @@ namespace RBX
 		RBXASSERT(part);
 
 		G3D::CoordinateFrame dragCoord = part->getCoordinateFrame();
-		G3D::Vector3 axis = Math::getWorldNormal(Math::getClosestObjectNormalId(camera.rightVector(), dragCoord.rotation), dragCoord);
+		G3D::Vector3 axis =
+		    Math::getWorldNormal(Math::getClosestObjectNormalId(camera.rightVector(), dragCoord.rotation), dragCoord);
 		G3D::Matrix3 tiltM = G3D::Matrix3::fromAxisAngle(axis, G3D::halfPi());
 
 		dragCoord.rotation = tiltM * dragCoord.rotation;
@@ -204,7 +202,8 @@ namespace RBX
 		SnapInfo answer;
 		PartByLocalCharacter filter((Instance*)workspace);
 
-		if (PartInstance* mousePart = MouseCommand::getMousePart(mouseRay, workspace->getWorld()->getContactManager(), drag, &filter, answer.hitWorld, 2048.0f))
+		if (PartInstance* mousePart = MouseCommand::getMousePart(
+		        mouseRay, workspace->getWorld()->getContactManager(), drag, &filter, answer.hitWorld, 2048.0f))
 		{
 			answer.snap = mousePart->getPrimitive();
 			if (notTried(answer.snap, triedSnap) && (!forceAdjacent || adjacent(answer.snap, drag)))
@@ -241,7 +240,8 @@ namespace RBX
 			G3D::Array<Primitive*> temp;
 			temp.push_back(part->getPrimitive());
 
-			G3D::Vector3 moved = Dragger::safeMoveNoDrop(temp, G3D::Vector3::zero(), workspace->getWorld()->getContactManager());
+			G3D::Vector3 moved =
+			    Dragger::safeMoveNoDrop(temp, G3D::Vector3::zero(), workspace->getWorld()->getContactManager());
 			RBXASSERT(moved.x == 0.0f);
 			RBXASSERT(moved.y != 0.0f);
 
@@ -302,14 +302,14 @@ namespace RBX
 	}
 
 	// 0066dc80
-void RunDragger::smartPtrHackPost()
-{
-	boost::shared_ptr<PartInstance> value = snapPart.lock();
-	if (PartInstance::nonNullInWorkspace(value))
-		snapInfo.snap = value->getPrimitive();
-	else
-		snapInfo.snap = NULL;
-}
+	void RunDragger::smartPtrHackPost()
+	{
+		boost::shared_ptr<PartInstance> value = snapPart.lock();
+		if (PartInstance::nonNullInWorkspace(value))
+			snapInfo.snap = value->getPrimitive();
+		else
+			snapInfo.snap = NULL;
+	}
 
 	// 0066d4f0
 	void RunDragger::init(Workspace* workspace, boost::weak_ptr<PartInstance> part, const G3D::Vector3& hitPoint)
@@ -412,7 +412,8 @@ void RunDragger::smartPtrHackPost()
 		G3D::CoordinateFrame dragCoord(rotation, drag->getCoordinateFrame().translation);
 		drag->setCoordinateFrame(dragCoord);
 		dragSurface = Math::getClosestObjectNormalId(-snapNormal, rotation);
-		G3D::Ray dragRay = G3D::Ray::fromOriginAndDirection(dragCoord.pointToWorldSpace(dragPointLocal), mouseRay.direction);
+		G3D::Ray dragRay =
+		    G3D::Ray::fromOriginAndDirection(dragCoord.pointToWorldSpace(dragPointLocal), mouseRay.direction);
 		G3D::Ray rayInDrag = dragCoord.toObjectSpace(dragRay);
 		Extents dragExtents = drag->getExtentsLocal();
 		G3D::Plane plane = dragExtents.getPlane(dragSurface);

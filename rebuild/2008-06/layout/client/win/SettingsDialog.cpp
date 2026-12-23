@@ -13,11 +13,7 @@ BEGIN_MESSAGE_MAP(CSettingsDialog, CDialog)
 ON_BN_CLICKED(1002, &CSettingsDialog::OnResetSettings)
 END_MESSAGE_MAP()
 
-CSettingsDialog::CSettingsDialog(CWnd* parent)
-	: CDialog(122, parent),
-	explorer(NULL)
-{
-}
+CSettingsDialog::CSettingsDialog(CWnd* parent) : CDialog(122, parent), explorer(NULL) {}
 
 CSettingsDialog::~CSettingsDialog() {}
 
@@ -34,7 +30,8 @@ BOOL CSettingsDialog::OnInitDialog()
 		return FALSE;
 	if (!splitter.CreateStatic(this, 1, 2))
 		return FALSE;
-	if (!splitter.CreateView(0, 0, const_cast<CRuntimeClass*>(&CSettingsExplorer::classCSettingsExplorer), CSize(200, 200), NULL))
+	if (!splitter.CreateView(
+	        0, 0, const_cast<CRuntimeClass*>(&CSettingsExplorer::classCSettingsExplorer), CSize(200, 200), NULL))
 		return FALSE;
 	explorer = (CSettingsExplorer*)splitter.GetPane(0, 0);
 	explorer->setRoot(RBX::GlobalSettings::singleton().get());
@@ -52,7 +49,8 @@ BOOL CSettingsDialog::OnInitDialog()
 
 // INFERRED: names sub_<addr> are the registry placeholders the header already uses.
 
-void __cdecl sub_0046a010(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int margin, float f)
+void __cdecl sub_0046a010(
+    const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int margin, float f)
 {
 	const float kx = d.x * 0.5f;
 	const float ky = 0.5f * d.y;
@@ -86,7 +84,7 @@ void __cdecl sub_0046a130(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& 
 	sub_0046a010(a, b, c, d, 6, 0.0f);
 	b.y = 0.0f;
 	c.y = t;
-	float v = -(d.y * 0.5f - 2.0f);   // 00819bac = 0.5f, 0081c434 = 2.0f
+	float v = -(d.y * 0.5f - 2.0f); // 00819bac = 0.5f, 0081c434 = 2.0f
 	if (v > c.y)
 		c.y = v;
 }
@@ -108,19 +106,23 @@ G3D::Vector2& __cdecl sub_004672e0(G3D::Vector2& out, const G3D::Vector2& in, in
 
 void showSettingsDialog(CWnd* parent)
 {
-	if (AfxMessageBox(136, MB_OKCANCEL | MB_ICONEXCLAMATION) == IDOK) {
+	if (AfxMessageBox(136, MB_OKCANCEL | MB_ICONEXCLAMATION) == IDOK)
+	{
 		CSettingsDialog dialog(parent);
-		if (dialog.DoModal() == IDOK) {
+		if (dialog.DoModal() == IDOK)
+		{
 			AfxMessageBox(142, MB_ICONINFORMATION);
 			RBX::GlobalSettings::singleton()->saveState();
 		}
 	}
 }
 
-extern "C" char g_008147a4[];   // INFERRED: unnamed global at 0x008147a4 in the original
-extern "C" char g_008147ac[];   // INFERRED: unnamed global at 0x008147ac in the original
-extern "C" char g_0081480c[];   // INFERRED: unnamed global at 0x0081480c in the original
-struct Local_0043d560 {
+extern "C" char g_008147a4[]; // INFERRED: unnamed global at 0x008147a4 in the original
+extern "C" char g_008147ac[]; // INFERRED: unnamed global at 0x008147ac in the original
+extern "C" char g_0081480c[]; // INFERRED: unnamed global at 0x0081480c in the original
+
+struct Local_0043d560
+{
 	void* vtbl;
 	char pad[0x300]; // INFERRED: size covers offsets touched (0x20, 0x118)
 };

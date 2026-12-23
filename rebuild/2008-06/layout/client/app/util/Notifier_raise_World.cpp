@@ -10,7 +10,5 @@
 #include "util/Events.h"
 #include "v8world/World.h"
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template void RBX::Notifier<RBX::World,RBX::AutoJoin>::raise(RBX::AutoJoin,RBX::Listener<RBX::World,
-    RBX::AutoJoin> *)const;
+template void RBX::Notifier<RBX::World, RBX::AutoJoin>::raise(
+    RBX::AutoJoin, RBX::Listener<RBX::World, RBX::AutoJoin>*) const;

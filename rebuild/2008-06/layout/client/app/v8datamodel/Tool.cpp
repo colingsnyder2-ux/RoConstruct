@@ -18,11 +18,11 @@
 
 namespace RBX
 {
-	extern Reflection::PropDescriptor<Tool, G3D::CoordinateFrame> prop_Grip;            // 0097b7a8
+	extern Reflection::PropDescriptor<Tool, G3D::CoordinateFrame> prop_Grip;               // 0097b7a8
 	extern Reflection::SignalDesc<Tool, void(boost::shared_ptr<Instance>)> event_Equipped; // 0097b758
-	extern Reflection::SignalDesc<Tool, void(void)> event_Unequipped;                    // 0097b708
-	extern Reflection::SignalDesc<Tool, void(void)> event_Activated;                     // 0097b818
-	extern Reflection::SignalDesc<Tool, void(void)> event_Deactivated;                   // 0097b6d4
+	extern Reflection::SignalDesc<Tool, void(void)> event_Unequipped;                      // 0097b708
+	extern Reflection::SignalDesc<Tool, void(void)> event_Activated;                       // 0097b818
+	extern Reflection::SignalDesc<Tool, void(void)> event_Deactivated;                     // 0097b6d4
 
 	// getTorso 005d8b10, findRightArm 005d7a90, findRightShoulder 005d9010; returns 2/3/4/5 (IN_WORKSPACE .. EQUIPPED).
 	Tool::ToolState Tool::computeDesiredState(Instance* testParent)
@@ -116,7 +116,7 @@ namespace RBX
 			Instance* character = other->getParent();
 
 			if (computeDesiredState(character) == EQUIPPED &&
-				characterCanUnequipTool(dynamic_cast<ModelInstance*>(character)))
+			    characterCanUnequipTool(dynamic_cast<ModelInstance*>(character)))
 			{
 				if (Network::Player* player = Network::Players::getPlayerFromCharacter(character))
 				{
@@ -238,37 +238,52 @@ namespace RBX
 				weld->setC1(grip);
 		}
 	}
-}
 
-namespace RBX
-{
 	const char sTool[] = "Tool"; // 008416d0 (classDescriptor 005c3810, constructor setName)
 
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
 	// INFERRED: prop_Grip and the four event_* descriptors have external linkage (ToolEvents.cpp, same original unit, references them by name).
 	// Dynamic initializers 007f7640, 007f76a0, 007f7700, 007f7760, 007f77c0, 007f7820, 007f7880, 007f78e0, 007f7910,
 	// 007f7930, 007f7960, 007f7990 (in this order). Grip / BackendToolState / ActivationState push STREAMING (4),
 	// GripPos / GripForward / GripUp / GripRight push UI (1).
-	Reflection::PropDescriptor<Tool, G3D::CoordinateFrame> prop_Grip("Grip", "Appearance", &Tool::getGrip, &Tool::setGrip, Reflection::PropertyDescriptor::STREAMING);
-	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripPos("GripPos", "Appearance", &Tool::getGripPos, &Tool::setGripPos, Reflection::PropertyDescriptor::UI);
-	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripForward("GripForward", "Appearance", &Tool::getGripForward, &Tool::setGripForward, Reflection::PropertyDescriptor::UI);
-	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripUp("GripUp", "Appearance", &Tool::getGripUp, &Tool::setGripUp, Reflection::PropertyDescriptor::UI);
-	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripRight("GripRight", "Appearance", &Tool::getGripRight, &Tool::setGripRight, Reflection::PropertyDescriptor::UI);
-	extern "C" Reflection::PropDescriptor<Tool, int> prop_BackendToolState("BackendToolState", "Appearance", &Tool::getBackendToolState, &Tool::setBackendToolState, Reflection::PropertyDescriptor::STREAMING);
-	Reflection::PropDescriptor<Tool, int> prop_FrontendActivationState("ActivationState", "Appearance", &Tool::getFrontendActivationState, &Tool::setFrontendActivationState, Reflection::PropertyDescriptor::STREAMING);
-	Reflection::BoundProp<bool, 1> Tool::prop_Enabled("Enabled", "State", &Tool::enabled, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<Tool, G3D::CoordinateFrame> prop_Grip(
+	    "Grip", "Appearance", &Tool::getGrip, &Tool::setGrip, Reflection::PropertyDescriptor::STREAMING);
+	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripPos(
+	    "GripPos", "Appearance", &Tool::getGripPos, &Tool::setGripPos, Reflection::PropertyDescriptor::UI);
+	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripForward(
+	    "GripForward", "Appearance", &Tool::getGripForward, &Tool::setGripForward, Reflection::PropertyDescriptor::UI);
+	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripUp(
+	    "GripUp", "Appearance", &Tool::getGripUp, &Tool::setGripUp, Reflection::PropertyDescriptor::UI);
+	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripRight(
+	    "GripRight", "Appearance", &Tool::getGripRight, &Tool::setGripRight, Reflection::PropertyDescriptor::UI);
+	extern "C" Reflection::PropDescriptor<Tool, int> prop_BackendToolState("BackendToolState", "Appearance",
+	    &Tool::getBackendToolState, &Tool::setBackendToolState, Reflection::PropertyDescriptor::STREAMING);
+	Reflection::PropDescriptor<Tool, int> prop_FrontendActivationState("ActivationState", "Appearance",
+	    &Tool::getFrontendActivationState, &Tool::setFrontendActivationState,
+	    Reflection::PropertyDescriptor::STREAMING);
+	Reflection::BoundProp<bool, 1> Tool::prop_Enabled(
+	    "Enabled", "State", &Tool::enabled, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::SignalDesc<Tool, void(boost::shared_ptr<Instance>)> event_Equipped("Equipped", "mouse");
 	Reflection::SignalDesc<Tool, void(void)> event_Unequipped("Unequipped");
 	Reflection::SignalDesc<Tool, void(void)> event_Activated("Activated");
@@ -335,9 +350,7 @@ namespace RBX
 		return handle ? handle->getCoordinateFrame() : G3D::CoordinateFrame();
 	}
 
-	Tool::~Tool()
-	{
-	}
+	Tool::~Tool() {}
 
 	void Tool::setBackendToolState(int value)
 	{
@@ -387,7 +400,8 @@ namespace RBX
 	{
 		if (const PartInstance* handle = getHandleConst())
 		{
-			handleTouched = PartInstance::event_Touched.connect(const_cast<PartInstance*>(handle), boost::bind(&Tool::onEvent_HandleTouched, this, _1), 10);
+			handleTouched = PartInstance::event_Touched.connect(
+			    const_cast<PartInstance*>(handle), boost::bind(&Tool::onEvent_HandleTouched, this, _1), 10);
 		}
 		else
 		{
@@ -469,11 +483,7 @@ namespace RBX
 		setGrip(c);
 	}
 
-	Tool::Tool()
-		: backendToolState(NOTHING),
-		  frontendActivationState(0),
-		  toolMouseCommand(NULL),
-		  enabled(true)
+	Tool::Tool() : backendToolState(NOTHING), frontendActivationState(0), toolMouseCommand(NULL), enabled(true)
 	{
 		setName(sTool);
 	}
@@ -488,7 +498,8 @@ namespace RBX
 			frontendActivationState = value;
 			raisePropertyChanged(prop_FrontendActivationState);
 
-			if (ServiceProvider::findServiceProvider(this) && Network::Players::backendProcessing(this, true) && Tool::drawSelected())
+			if (ServiceProvider::findServiceProvider(this) && Network::Players::backendProcessing(this, true) &&
+			    Tool::drawSelected())
 			{
 				if (value - 1 > prevState)
 					setBackendToolState((value - 1) % 2 == 0 ? EQUIPPED : ACTIVATED);
@@ -525,106 +536,108 @@ namespace RBX
 
 // 005fdbc0
 
-namespace RBX {
-void Tool::onEvent_AddedBackend(boost::shared_ptr<Instance> instance)
+namespace RBX
 {
-	if (instance.get() != this)
-		rebuildBackendState();
-}
+	void Tool::onEvent_AddedBackend(boost::shared_ptr<Instance> instance)
+	{
+		if (instance.get() != this)
+			rebuildBackendState();
+	}
 
 }
 
 // 005fed60
 
-namespace RBX {
-void Tool::upTo_InCharacter()
+namespace RBX
 {
-	characterChildAdded = Instance::event_childAdded.connect(getParent(), boost::bind(&Tool::onEvent_AddedBackend, this, _1), 10);
-	characterChildRemoved = Instance::event_childRemoved.connect(getParent(), boost::bind(&Tool::onEvent_RemovedBackend, this, _1), 10);
-}
+	void Tool::upTo_InCharacter()
+	{
+		characterChildAdded =
+		    Instance::event_childAdded.connect(getParent(), boost::bind(&Tool::onEvent_AddedBackend, this, _1), 10);
+		characterChildRemoved =
+		    Instance::event_childRemoved.connect(getParent(), boost::bind(&Tool::onEvent_RemovedBackend, this, _1), 10);
+	}
 
 }
 
 // 005feed0
 
-namespace RBX {
-void Tool::upTo_HasTorso()
+namespace RBX
 {
-	Humanoid* humanoid = Humanoid::modelIsCharacter(getParent());
-	PartInstance* torso = humanoid->getTorso();
+	void Tool::upTo_HasTorso()
+	{
+		Humanoid* humanoid = Humanoid::modelIsCharacter(getParent());
+		PartInstance* torso = humanoid->getTorso();
 
-	torsoChildAdded = Instance::event_childAdded.connect(torso, boost::bind(&Tool::onEvent_AddedBackend, this, _1), 10);
-	torsoChildRemoved = Instance::event_childRemoved.connect(torso, boost::bind(&Tool::onEvent_RemovedBackend, this, _1), 10);
-}
+		torsoChildAdded =
+		    Instance::event_childAdded.connect(torso, boost::bind(&Tool::onEvent_AddedBackend, this, _1), 10);
+		torsoChildRemoved =
+		    Instance::event_childRemoved.connect(torso, boost::bind(&Tool::onEvent_RemovedBackend, this, _1), 10);
+	}
 
-}
+	void Tool::setGripUp(const G3D::Vector3& v)
+	{
+		G3D::CoordinateFrame c = grip;
+		G3D::Vector3 col0 = c.rotation.getColumn(0);
+		G3D::Vector3 oldZ = c.rotation.getColumn(2);
 
-namespace RBX {
-void Tool::setGripUp(const G3D::Vector3& v)
-{
-	G3D::CoordinateFrame c = grip;
-	G3D::Vector3 col0 = c.rotation.getColumn(0);
-	G3D::Vector3 oldZ = c.rotation.getColumn(2);
+		G3D::Vector3 y = v.direction();
+		G3D::Vector3 yc = y;
+		G3D::Vector3 oldX = col0;
 
-	G3D::Vector3 y = v.direction();
-	G3D::Vector3 yc = y;
-	G3D::Vector3 oldX = col0;
+		G3D::Vector3 z = oldX.cross(yc);
+		z.unitize();
 
-	G3D::Vector3 z = oldX.cross(yc);
-	z.unitize();
+		G3D::Vector3 yy = y;
+		G3D::Vector3 zc = z;
+		G3D::Vector3 x = yy.cross(zc);
+		x.unitize();
 
-	G3D::Vector3 yy = y;
-	G3D::Vector3 zc = z;
-	G3D::Vector3 x = yy.cross(zc);
-	x.unitize();
+		c.rotation.setColumn(0, x);
+		c.rotation.setColumn(1, y);
+		c.rotation.setColumn(2, z);
 
-	c.rotation.setColumn(0, x);
-	c.rotation.setColumn(1, y);
-	c.rotation.setColumn(2, z);
+		setGrip(c);
+	}
 
-	setGrip(c);
-}
-}
+	void Tool::setGripRight(const G3D::Vector3& v)
+	{
+		G3D::CoordinateFrame c = grip;
+		G3D::Vector3 col1 = c.rotation.getColumn(1);
+		G3D::Vector3 oldZ = c.rotation.getColumn(2);
 
-namespace RBX {
-void Tool::setGripRight(const G3D::Vector3& v)
-{
-	G3D::CoordinateFrame c = grip;
-	G3D::Vector3 col1 = c.rotation.getColumn(1);
-	G3D::Vector3 oldZ = c.rotation.getColumn(2);
+		G3D::Vector3 x = v.direction();
+		G3D::Vector3 xc = x;
+		G3D::Vector3 oldY = col1;
 
-	G3D::Vector3 x = v.direction();
-	G3D::Vector3 xc = x;
-	G3D::Vector3 oldY = col1;
+		G3D::Vector3 z = xc.cross(oldY);
+		z.unitize();
 
-	G3D::Vector3 z = xc.cross(oldY);
-	z.unitize();
+		G3D::Vector3 xx = x;
+		G3D::Vector3 zc = z;
+		G3D::Vector3 y = zc.cross(xx);
+		y.unitize();
 
-	G3D::Vector3 xx = x;
-	G3D::Vector3 zc = z;
-	G3D::Vector3 y = zc.cross(xx);
-	y.unitize();
+		c.rotation.setColumn(0, x);
+		c.rotation.setColumn(1, y);
+		c.rotation.setColumn(2, z);
 
-	c.rotation.setColumn(0, x);
-	c.rotation.setColumn(1, y);
-	c.rotation.setColumn(2, z);
+		setGrip(c);
+	}
 
-	setGrip(c);
-}
-}
-
-namespace RBX {
-void Tool::dropAll(ModelInstance* character)
-{
-	Workspace* workspace = Workspace::findWorkspace(character);
-	if (workspace) {
-		Tool* tool = character->findFirstChildOfType<Tool>();
-		while (tool) {
-			tool->setParent(workspace);
-			tool = character->findFirstChildOfType<Tool>();
+	void Tool::dropAll(ModelInstance* character)
+	{
+		Workspace* workspace = Workspace::findWorkspace(character);
+		if (workspace)
+		{
+			Tool* tool = character->findFirstChildOfType<Tool>();
+			while (tool)
+			{
+				tool->setParent(workspace);
+				tool = character->findFirstChildOfType<Tool>();
+			}
 		}
 	}
-}
 }
 
 // INFERRED: layout and class names guessed from the disassembly.
@@ -633,61 +646,71 @@ void Tool::dropAll(ModelInstance* character)
 // The _invalid_parameter_noinfo calls come from checked-iterator checks (_SECURE_SCL).
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-struct SrcBase { virtual ~SrcBase() {} };
-struct DstType : SrcBase {};
-
-struct Elem8 {
-    SrcBase* ptr;
-    int      rc;
+struct SrcBase
+{
+	virtual ~SrcBase() {}
 };
 
-struct Range8 {
-    Range8* cont;       // +0: iterator-base container pointer
-    int     pad[2];
-    Elem8*  first;      // +0xc
-    Elem8*  last;       // +0x10
+struct DstType : SrcBase
+{
 };
 
-struct Owner {
-    char    pad[0x108];
-    Range8* range;
+struct Elem8
+{
+	SrcBase* ptr;
+	int rc;
+};
+
+struct Range8
+{
+	Range8* cont; // +0: iterator-base container pointer
+	int pad[2];
+	Elem8* first; // +0xc
+	Elem8* last;  // +0x10
+};
+
+struct Owner
+{
+	char pad[0x108];
+	Range8* range;
 };
 
 extern "C" DstType* __fastcall fn_005fdf00(Owner* self, int unusedEdx)
 {
-    if (!self->range)
-        return 0;
+	if (!self->range)
+		return 0;
 
-    Range8* r = self->range;
-    Elem8*  endPtr = r->last;
-    if (r->first > endPtr)
-        _invalid_parameter_noinfo();
-    Range8* endCont = r->cont;
+	Range8* r = self->range;
+	Elem8* endPtr = r->last;
+	if (r->first > endPtr)
+		_invalid_parameter_noinfo();
+	Range8* endCont = r->cont;
 
-    r = self->range;
-    Elem8* cur = r->first;
-    if (cur > r->last)
-        _invalid_parameter_noinfo();
-    Range8* curCont = r->cont;
+	r = self->range;
+	Elem8* cur = r->first;
+	if (cur > r->last)
+		_invalid_parameter_noinfo();
+	Range8* curCont = r->cont;
 
-    for (;;) {
-        if (!curCont || curCont != endCont)
-            _invalid_parameter_noinfo();
-        if (cur == endPtr)
-            return 0;
-        if (!curCont)
-            _invalid_parameter_noinfo();
-        if (!(cur < curCont->last))
-            _invalid_parameter_noinfo();
-        DstType* d = dynamic_cast<DstType*>(cur->ptr);
-        if (d)
-            return d;
-        if (!curCont)
-            _invalid_parameter_noinfo();
-        if (!(cur < curCont->last))
-            _invalid_parameter_noinfo();
-        ++cur;
-    }
+	for (;;)
+	{
+		if (!curCont || curCont != endCont)
+			_invalid_parameter_noinfo();
+		if (cur == endPtr)
+			return 0;
+		if (!curCont)
+			_invalid_parameter_noinfo();
+		if (!(cur < curCont->last))
+			_invalid_parameter_noinfo();
+		DstType* d = dynamic_cast<DstType*>(cur->ptr);
+		if (d)
+			return d;
+		if (!curCont)
+			_invalid_parameter_noinfo();
+		if (!(cur < curCont->last))
+			_invalid_parameter_noinfo();
+		++cur;
+	}
 }
 
 template void RBX::Name::callDoDeclare<RBX::sTool>();
@@ -698,14 +721,23 @@ namespace RBX
 {
 	char sDecalTool[] = "DecalTool"; // INFERRED: literal from the RTTI name .?AVDecalTool@RBX@@
 
-	template<> struct NativeToolText<DecalTool>
+	template<>
+	struct NativeToolText<DecalTool>
 	{
 		static const char* get() { return sDecalTool; }
 	};
 
 	// 005a1810
-	template<> const Name& Named<SurfaceTool, sDecalTool>::getName() const { return NativeToolName<DecalTool>::get(); }
+	template<>
+	const Name& Named<SurfaceTool, sDecalTool>::getName() const
+	{
+		return NativeToolName<DecalTool>::get();
+	}
 
 	// INFERRED: ToolMouseCommand's name is declared through Name::declare<sToolMouseCommand> (Thunk_005fd800 instantiates callDoDeclare for it)
-	template<> const Name& Named<ScriptMouseCommand, sToolMouseCommand>::getName() const { return Name::declare<sToolMouseCommand>(); }
+	template<>
+	const Name& Named<ScriptMouseCommand, sToolMouseCommand>::getName() const
+	{
+		return Name::declare<sToolMouseCommand>();
+	}
 }

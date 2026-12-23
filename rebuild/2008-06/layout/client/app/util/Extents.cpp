@@ -1,11 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "util/Extents.h"
 #include "util/Math.h"
@@ -65,48 +58,45 @@ namespace RBX
 
 	G3D::Vector3 Extents::getCorner(int i) const
 	{
-		return G3D::Vector3(
-			this->low[0 + 3 * (i / 4)],
-			this->low[1 + 3 * (i / 2 % 2)],
-			this->low[2 + 3 * (i % 2)]
-		);
+		return G3D::Vector3(this->low[0 + 3 * (i / 4)], this->low[1 + 3 * (i / 2 % 2)], this->low[2 + 3 * (i % 2)]);
 	}
 
-	void Extents::getFaceCorners(NormalId faceId, G3D::Vector3& v0, G3D::Vector3& v1, G3D::Vector3& v2, G3D::Vector3& v3) const
+	void Extents::getFaceCorners(
+	    NormalId faceId, G3D::Vector3& v0, G3D::Vector3& v1, G3D::Vector3& v2, G3D::Vector3& v3) const
 	{
 		switch (faceId)
 		{
-			case NORM_X:
+		case NORM_X:
 			v0 = getCorner(4);
 			v1 = getCorner(6);
 			v2 = getCorner(7);
 			v3 = getCorner(5);
 			break;
-			case NORM_Y:
+		case NORM_Y:
 			v0 = getCorner(2);
 			v1 = getCorner(3);
 			v2 = getCorner(7);
 			v3 = getCorner(6);
 			break;
-			case NORM_Z:
+		case NORM_Z:
 			v0 = getCorner(1);
 			v1 = getCorner(5);
 			v2 = getCorner(7);
 			v3 = getCorner(3);
 			break;
-			case NORM_X_NEG:
+		case NORM_X_NEG:
 			v0 = getCorner(0);
 			v1 = getCorner(1);
 			v2 = getCorner(3);
 			v3 = getCorner(2);
 			break;
-			case NORM_Y_NEG:
+		case NORM_Y_NEG:
 			v0 = getCorner(0);
 			v1 = getCorner(4);
 			v2 = getCorner(5);
 			v3 = getCorner(1);
 			break;
-			case NORM_Z_NEG:
+		case NORM_Z_NEG:
 			v0 = getCorner(0);
 			v1 = getCorner(2);
 			v2 = getCorner(6);
@@ -195,11 +185,9 @@ namespace RBX
 
 		return G3D::Plane(normal, point);
 	}
-}
 
-namespace RBX
-{
-	bool DragUtilities::hitObjectOrPlane(const ContactManager& contactManager, const G3D::Ray& unitSearchRay, const G3D::Array<Primitive*>* ignorePrims, G3D::Vector3& hit)
+	bool DragUtilities::hitObjectOrPlane(const ContactManager& contactManager, const G3D::Ray& unitSearchRay,
+	    const G3D::Array<Primitive*>* ignorePrims, G3D::Vector3& hit)
 	{
 		G3D::Ray ray = MouseCommand::getSearchRay(unitSearchRay);
 

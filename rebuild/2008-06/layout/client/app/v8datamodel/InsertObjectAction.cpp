@@ -9,40 +9,59 @@
 #include "v8datamodel/Workspace.h"
 
 using namespace RBX;
+
 namespace RBX
 {
-	inline const Name& Verb::getName() const { return name; }
+	inline const Name& Verb::getName() const
+	{
+		return name;
+	}
+
 	void recordCameraHistory(const char*, const Instance*);
 }
 
-Instance* InsertObject::target() const {
+Instance* InsertObject::target() const
+{
 	Selection* selected = ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
 	size_t count = selected->size();
-	if (count == 1) return selected->front().get();
-	if (count == 0) return dataModel->getWorkspace();
+	if (count == 1)
+		return selected->front().get();
+	if (count == 0)
+		return dataModel->getWorkspace();
 	return NULL;
 }
-void InsertObject::doIt(IDataState*) {
-	if (!target()) throw std::runtime_error("InsertObject: Target Instance is NULL");
+
+void InsertObject::doIt(IDataState*)
+{
+	if (!target())
+		throw std::runtime_error("InsertObject: Target Instance is NULL");
 	boost::shared_ptr<Instance> parent = shared_from(target());
 	CInsertObjectDialog dialog(parent, NULL);
 	dialog.className = AfxGetApp()->GetProfileString("InsertObject", "ClassName", NULL).GetBuffer();
-	if (dialog.DoModal() == IDOK) {
+	if (dialog.DoModal() == IDOK)
+	{
 		const char* (CString::*convert)() const = &CString::operator const char*;
 		AfxGetApp()->WriteProfileString("InsertObject", "ClassName", (dialog.className.*convert)());
 		boost::shared_ptr<Instance> instance = dialog.selected;
-		if (!instance) {
-			CString error; error.Format(133, dialog.className);
+		if (!instance)
+		{
+			CString error;
+			error.Format(133, dialog.className);
 			std::string message((error.*convert)());
 			throw std::runtime_error(message);
 		}
 		if (parent && !parent->canAddChild(instance.get()))
-			throw std::runtime_error(G3D::format("%s cannot be a child of %s", instance->getClassNameStr().c_str(), parent->getName().c_str()));
+			throw std::runtime_error(G3D::format(
+			    "%s cannot be a child of %s", instance->getClassNameStr().c_str(), parent->getName().c_str()));
 		instance->setParent(parent.get());
-		ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel))->setSelection(instance.get());
+		ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel))
+		    ->setSelection(instance.get());
 		recordCameraHistory(getName().c_str(), dataModel);
 	}
 }
 
 // INFERRED: vtable slot 2 0041f9a0 = call target(); neg; sbb; neg (bool(target()))
-bool InsertObject::isEnabled() const { return target() != NULL; }
+bool InsertObject::isEnabled() const
+{
+	return target() != NULL;
+}

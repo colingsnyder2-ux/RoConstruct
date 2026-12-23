@@ -2,7 +2,8 @@
 #include <G3D/Vector2.h>
 extern "C" double __cdecl clockSeconds();
 
-struct Event {
+struct Event
+{
 	int type;
 	int data1;
 	int data2;
@@ -11,42 +12,50 @@ struct Event {
 	short y;
 };
 
-struct Context {
+struct Context
+{
 	int value;
 };
 
-struct Input {
+struct Input
+{
 	Event event;
 	Context* context;
 };
 
 struct Handler;
 
-struct Result {
+struct Result
+{
 	int handled;
 	Handler* next;
 };
 
-struct Handler {
+struct Handler
+{
 	virtual Result* process(Result* result, const Input* input);
 };
 
-struct Service {
+struct Service
+{
 	char padding[0x130];
 	Handler handler;
 };
 
-struct FinalService {
+struct FinalService
+{
 	char padding[0x2e8];
 	Handler handler;
 };
 
-struct Statistics {
+struct Statistics
+{
 	char padding[0x1e0];
 	double elapsed;
 };
 
-struct S {
+struct S
+{
 	char padding0[0x1f0];
 	Context context;
 	char padding1[8];
@@ -68,14 +77,28 @@ struct S {
 };
 
 extern G3D::Vector2 canvasSize;
-namespace RBX { class ServiceProvider; namespace Network { class Player { public: static void __cdecl onLocalPlayerNotIdle(ServiceProvider* serviceProvider); }; } }
+
+namespace RBX
+{
+	class ServiceProvider;
+
+	namespace Network
+	{
+		class Player
+		{
+		public:
+			static void __cdecl onLocalPlayerNotIdle(ServiceProvider* serviceProvider);
+		};
+	}
+}
 
 void S::processEvent(const Event* event)
 {
 	double started = clockSeconds();
 
-	if (event->type >= 1 && event->type <= 7) {
-		canvasSize = G3D::Vector2(event->x,event->y);
+	if (event->type >= 1 && event->type <= 7)
+	{
+		canvasSize = G3D::Vector2(event->x, event->y);
 	}
 
 	Context* source = this ? &context : 0;
@@ -85,9 +108,12 @@ void S::processEvent(const Event* event)
 
 	Result temporary;
 	Result* initial;
-	if (current) {
+	if (current)
+	{
 		initial = current->process(&temporary, &input);
-	} else {
+	}
+	else
+	{
 		temporary.handled = 0;
 		temporary.next = 0;
 		initial = &temporary;
@@ -95,11 +121,14 @@ void S::processEvent(const Event* event)
 
 	Result result = *initial;
 
-	if (!result.handled) {
+	if (!result.handled)
+	{
 		result = *service3->handler.process(&temporary, &input);
-		if (!result.handled) {
+		if (!result.handled)
+		{
 			result = *service2->handler.process(&temporary, &input);
-			if (!result.handled) {
+			if (!result.handled)
+			{
 				result = *service1->handler.process(&temporary, &input);
 				if (!result.handled)
 					result = *processLocal(&temporary, &input);
@@ -107,8 +136,7 @@ void S::processEvent(const Event* event)
 		}
 	}
 
-	captured = result.handled &&
-		current != (finalService ? &finalService->handler : 0);
+	captured = result.handled && current != (finalService ? &finalService->handler : 0);
 
 	if (!result.handled)
 		result = *finalService->handler.process(&temporary, &input);

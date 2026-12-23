@@ -31,7 +31,7 @@ namespace
 	{
 		for (RBX::Instance* node = part->getParent(); node; node = node->getParent())
 			if (node == character)
-			return true;
+				return true;
 		return false;
 	}
 }
@@ -110,8 +110,8 @@ namespace RBX
 				if ((unsigned int)packet.GetNumberOfBytesUsed() > maxBytes)
 				{
 					this->replicator->serializeId(packet, 0);
-					this->replicator->peer->Send(&packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0,
-						this->replicator->remotePlayerId, false);
+					this->replicator->peer->Send(
+					    &packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0, this->replicator->remotePlayerId, false);
 					open = false;
 				}
 			}
@@ -119,8 +119,8 @@ namespace RBX
 			if (open)
 			{
 				this->replicator->serializeId(packet, 0);
-				this->replicator->peer->Send(&packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0,
-					this->replicator->remotePlayerId, false);
+				this->replicator->peer->Send(
+				    &packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0, this->replicator->remotePlayerId, false);
 			}
 			return packets;
 		}
@@ -131,10 +131,9 @@ namespace RBX
 			{
 				physicsService = shared_from(ServiceProvider::create<PhysicsService>(replicator));
 				std::for_each(physicsService->parts.begin(), physicsService->parts.end(),
-					boost::bind(&PhysicsSender::addPhysicsInstance, this,
-					boost::bind(&shared_from<Instance>, _1)));
-				partAddedConnection = PhysicsService::eventAdded.connect(physicsService.get(),
-					boost::bind(&PhysicsSender::addPhysicsInstance, this, _1), 10);
+				    boost::bind(&PhysicsSender::addPhysicsInstance, this, boost::bind(&shared_from<Instance>, _1)));
+				partAddedConnection = PhysicsService::eventAdded.connect(
+				    physicsService.get(), boost::bind(&PhysicsSender::addPhysicsInstance, this, _1), 10);
 			}
 
 			++stepCount;

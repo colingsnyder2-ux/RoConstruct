@@ -23,33 +23,43 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as TimerService.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
-
-#pragma warning (push)
-#pragma warning (disable : 4355) // warning C4355: 'this' : used in base member initializer list
-
-	ControllerService::ControllerService()
-		: playerController(NULL),
-		  hardwareDevice(NULL),
-		  keyboardPrimaryController(new KeyboardPrimaryController(this)),
-		  keyboardSecondaryController(new KeyboardSecondaryController(this)),
-		  nullController(new NullController)
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
 	{
 	}
 
-#pragma warning (pop)
+	template<class C, class D, const char* N>
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
-	G3D::ReferenceCountedPointer<Controller> ControllerService::getController(Controller::ControllerType type, const PVInstance* controlledInstance)
+	template<class C, class D, const char* N>
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
+
+	template<class C, class D, const char* N>
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
+
+#pragma warning(push)
+#pragma warning(disable : 4355) // warning C4355: 'this' : used in base member initializer list
+
+	ControllerService::ControllerService()
+	    : playerController(NULL),
+	      hardwareDevice(NULL),
+	      keyboardPrimaryController(new KeyboardPrimaryController(this)),
+	      keyboardSecondaryController(new KeyboardSecondaryController(this)),
+	      nullController(new NullController)
+	{
+	}
+
+#pragma warning(pop)
+
+	G3D::ReferenceCountedPointer<Controller> ControllerService::getController(
+	    Controller::ControllerType type, const PVInstance* controlledInstance)
 	{
 		switch (type)
 		{
@@ -195,8 +205,8 @@ namespace RBX
 	}
 
 	AIController::AIController(const PVInstance* controlledInstance)
-		: SteppingController(controlledInstance),
-		  retargetTime(0.0f)
+	    : SteppingController(controlledInstance),
+	      retargetTime(0.0f)
 	{
 		for (int i = 0; i < Controller::NUM_INPUT_TYPES; i++)
 		{
@@ -218,22 +228,22 @@ namespace RBX
 		float chaseAngle = atan2f(-localChasePoint.x, -localChasePoint.z);
 		float leftInput, rightInput;
 
-		if (chaseAngle > Math::pi() * 144.0f/360.0f)
+		if (chaseAngle > Math::pi() * 144.0f / 360.0f)
 		{
 			leftInput = -0.9f;
 			rightInput = 0.9f;
 		}
-		else if (chaseAngle < Math::pi() * -144.0f/360.0f)
+		else if (chaseAngle < Math::pi() * -144.0f / 360.0f)
 		{
 			leftInput = 0.9f;
 			rightInput = -0.9f;
 		}
-		else if (chaseAngle > Math::pi() * 54.0/360.0)
+		else if (chaseAngle > Math::pi() * 54.0 / 360.0)
 		{
 			leftInput = 0.0f;
 			rightInput = 0.9f;
 		}
-		else if (chaseAngle < Math::pi() * -54.0/360.0)
+		else if (chaseAngle < Math::pi() * -54.0 / 360.0)
 		{
 			leftInput = 0.9f;
 			rightInput = 0.0f;
@@ -246,7 +256,7 @@ namespace RBX
 
 		buffer[Controller::LEFT_TRACK_INPUT] = leftInput;
 		buffer[Controller::RIGHT_TRACK_INPUT] = rightInput;
-		buffer[Controller::RIGHT_LEFT_INPUT] = chaseAngle * (1.0f/Math::pi());
+		buffer[Controller::RIGHT_LEFT_INPUT] = chaseAngle * (1.0f / Math::pi());
 		buffer[Controller::BACK_FORWARD_INPUT] = localChasePoint.z < 0.0f ? 0.9f : 0.0f;
 	}
 
@@ -291,7 +301,7 @@ namespace RBX
 			const PVInstance* current = dynamic_cast<const PVInstance*>((*pvRoot->children)[(int)i].get());
 
 			if (current && current != pvLock.get() && current->isChaseable() &&
-				current->getTopPVController()->getControllerType() != excludeType)
+			    current->getTopPVController()->getControllerType() != excludeType)
 			{
 				float distance = (current->getLocation().translation - controlledCoord.translation).magnitude();
 				if (distance < bestDistance)
@@ -331,8 +341,8 @@ namespace RBX
 	}
 
 	SteppingController::SteppingController(const PVInstance* _controlledInstance)
-		: runService(shared_from(ServiceProvider::create<RunService>(_controlledInstance))),
-		  controlledInstance(shared_from(_controlledInstance))
+	    : runService(shared_from(ServiceProvider::create<RunService>(_controlledInstance))),
+	      controlledInstance(shared_from(_controlledInstance))
 	{
 		Notifier<RunService, Heartbeat>::connect(runService, this);
 	}
@@ -343,9 +353,9 @@ namespace RBX
 	}
 
 	PlayerController::PlayerController(ControllerService* _controllerService, const PVInstance* _controlledInstance)
-		: SteppingController(_controlledInstance),
-		  controllerService(shared_from(_controllerService)),
-		  stepsRotating(0)
+	    : SteppingController(_controlledInstance),
+	      controllerService(shared_from(_controllerService)),
+	      stepsRotating(0)
 	{
 	}
 
@@ -357,44 +367,52 @@ namespace RBX
 	}
 
 	// 005cb530
-}
 
-namespace RBX {
-class HandleHitTest {
-public:
-    static bool hitTestHandleLocal(const Extents&, const G3D::CoordinateFrame&, const G3D::Ray&, G3D::Vector3&, NormalId&);
-};
-void ResizeTool::findTargetPV(const UIEvent& inputObject) {
-    ServiceClient<Selection> selection(static_cast<Instance*>(workspace));
-    std::vector<boost::shared_ptr<Instance> >::const_iterator it;
-    for (it = selection->selection->begin(); it != selection->selection->end(); ++it) {
-        if (PartInstance* part = dynamic_cast<PartInstance*>(it->get())) {
-            G3D::Ray gridRay(getUnitMouseRay(inputObject));
-            if (HandleHitTest::hitTestHandleLocal(part->getExtentsLocal(), part->getLocation(), gridRay, hitPointGrid, localNormalId)) {
-                targetPV = shared_from(part);
-                return;
-            }
-        }
-    }
-    targetPV.reset();
-}
+	class HandleHitTest
+	{
+	public:
+		static bool hitTestHandleLocal(
+		    const Extents&, const G3D::CoordinateFrame&, const G3D::Ray&, G3D::Vector3&, NormalId&);
+	};
+
+	void ResizeTool::findTargetPV(const UIEvent& inputObject)
+	{
+		ServiceClient<Selection> selection(static_cast<Instance*>(workspace));
+		std::vector<boost::shared_ptr<Instance> >::const_iterator it;
+		for (it = selection->selection->begin(); it != selection->selection->end(); ++it)
+		{
+			if (PartInstance* part = dynamic_cast<PartInstance*>(it->get()))
+			{
+				G3D::Ray gridRay(getUnitMouseRay(inputObject));
+				if (HandleHitTest::hitTestHandleLocal(
+				        part->getExtentsLocal(), part->getLocation(), gridRay, hitPointGrid, localNormalId))
+				{
+					targetPV = shared_from(part);
+					return;
+				}
+			}
+		}
+		targetPV.reset();
+	}
 }
 
 // INFERRED: CWnd::Default is protected, and the flag at +0xa8 is a byte member of the
 // CWnd-derived class. The class is unknown, so the target is a fixed-name extern "C" helper.
 extern "C" long __fastcall fn_006a0c68(void* self);
 
-struct Fn0045aff0Self {
-    char pad[0xa8];
-    unsigned char flag; // INFERRED: byte tested at +0xa8
+struct Fn0045aff0Self
+{
+	char pad[0xa8];
+	unsigned char flag; // INFERRED: byte tested at +0xa8
 };
 
 extern "C" int __fastcall fn_0045aff0(Fn0045aff0Self* self, int unusedEdx, int arg1)
 {
-    if (self->flag != 0) {
-        return fn_006a0c68(self);
-    }
-    return 1;
+	if (self->flag != 0)
+	{
+		return fn_006a0c68(self);
+	}
+	return 1;
 }
 
 // INFERRED: operator new is really a 1-arg cdecl (only 0x28 is pushed).
@@ -410,30 +428,29 @@ extern "C" int __fastcall fn_00555f00(void* self, int unusedEdx, int a1);
 // vptr at 0, 'held' at +8, total size 0x28.
 struct HolderClone
 {
-    char data[0x28];
+	char data[0x28];
 
-    static void* operator new(unsigned size)
-    {
-        return ::operator new(size);
-    }
-    static void operator delete(void*) {}
+	static void* operator new(unsigned size) { return ::operator new(size); }
 
-    HolderClone(const void* heldSrc);   // defined elsewhere (fn_00555f00)
+	static void operator delete(void*) {}
+
+	HolderClone(const void* heldSrc); // defined elsewhere (fn_00555f00)
 };
 
 // holder::clone() const  ->  return new holder(held);
 extern "C" HolderClone* __fastcall fn_00555f70(HolderClone* self, int unusedEdx)
 {
-    return new HolderClone((const char*)self + 8);
+	return new HolderClone((const char*)self + 8);
 }
 
 // 00638d40: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<void> (signal path: caller 00639b00) over the byte-identical [('ctor', 'functionN', 'fb')]
 
-typedef RBX::Reflection::SignalDescImpl<1,void (int)>::GenericSlotAdapter F;
+typedef RBX::Reflection::SignalDescImpl<1, void(int)>::GenericSlotAdapter F;
 
-template class RBX::ComputeProp<G3D::ReferenceCountedPointer<RBX::Controller>,RBX::PVInstance>;
-template class boost::shared_ptr<RBX::PVInstance const >;
+template class RBX::ComputeProp<G3D::ReferenceCountedPointer<RBX::Controller>, RBX::PVInstance>;
+template class boost::shared_ptr<RBX::PVInstance const>;
 template class boost::weak_ptr<RBX::ControllerService>;
 template void RBX::Name::callDoDeclare<RBX::sControllerService>();
-template boost::function1<void, int, std::allocator<void> >::function1(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+template boost::function1<void, int, std::allocator<void> >::function1(
+    F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

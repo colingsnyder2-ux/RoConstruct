@@ -1,25 +1,33 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/AggregateChunk2008.h"
-#include "RenderLib/Material2008.h"   // completes RenderBase::MaterialBase (needs the Ogre 1.4.5 client headers)
+#include "RenderLib/Material2008.h" // completes RenderBase::MaterialBase (needs the Ogre 1.4.5 client headers)
 #include <GLG3D/RenderDevice.h>
 #include <GLG3D/VARArea.h>
 #include "RenderLib/TextureProxy2008.h"
 
-template void G3D::RenderDevice::sendIndices<unsigned short>(G3D::RenderDevice::Primitive,
-                                                             const G3D::Array<unsigned short>&);
+template void G3D::RenderDevice::sendIndices<unsigned short>(
+    G3D::RenderDevice::Primitive, const G3D::Array<unsigned short>&);
 
-namespace RBX { extern int renderMode; }   // 00942ec4
-namespace RBX { namespace RenderBase {
-MaterialBase* createMaterial()
+namespace RBX
 {
-	if (renderMode == 0)
-		return new RenderNew::Material();
-	else if (renderMode == 1)
-		return new Render::Material();
-	else
-		throw std::exception("Invalid factory type");
+	extern int renderMode;
+} // 00942ec4
+
+namespace RBX
+{
+	namespace RenderBase
+	{
+		MaterialBase* createMaterial()
+		{
+			if (renderMode == 0)
+				return new RenderNew::Material();
+			else if (renderMode == 1)
+				return new Render::Material();
+			else
+				throw std::exception("Invalid factory type");
+		}
+	}
 }
-} }
 
 // 1 -> Render, otherwise std::exception("Invalid factory type"), string 0082d0a0). INFERRED: descriptive names, the ones
 

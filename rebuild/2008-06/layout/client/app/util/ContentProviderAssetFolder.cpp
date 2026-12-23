@@ -8,11 +8,14 @@
 #include "util/ContentProvider.h"
 #include "util/standardout.h"
 
-namespace LDraw2Lua { std::string originalAssetFolder(); }
+namespace LDraw2Lua
+{
+	std::string originalAssetFolder();
+}
 
 namespace RBX
 {
-	std::string nativeAssetFolderPath;   // 009740f0
+	std::string nativeAssetFolderPath; // 009740f0
 
 	void ContentProvider::setAssetFolder(const char* sPath)
 	{

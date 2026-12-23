@@ -14,27 +14,84 @@
 #include "OgreInstancedGeometry.h"
 #include "OgreRbx/RbxSky2008.h"
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class Ogre::SharedPtr<Ogre::RbxSky>;     // 0068dec0 stores vtable 0084ec3c
+template class Ogre::SharedPtr<Ogre::RbxSky>; // 0068dec0 stores vtable 0084ec3c
 
 // INFERRED: the exe's callers construct and delete these imported classes locally; deleting through the exact
 // static type makes the compiler emit the local scalar deleting destructor the binary has.
-void ogre_client_delete_memory_stream(Ogre::MemoryDataStream* stream) { delete stream; }
-void ogre_client_delete_file_stream(Ogre::FileStreamDataStream* stream) { delete stream; }
-void ogre_client_delete_camera(Ogre::Camera* camera) { delete camera; }
-void ogre_client_delete_scene_node(Ogre::SceneNode* node) { delete node; }
-void ogre_client_delete_manual_object(Ogre::ManualObject* object) { delete object; }
-void ogre_client_delete_render_queue(Ogre::RenderQueue* queue) { delete queue; }
-void ogre_client_delete_rectangle(Ogre::Rectangle2D* rectangle) { delete rectangle; }
-void ogre_client_delete_animation(Ogre::Animation* animation) { delete animation; }
-void ogre_client_delete_static_geometry(Ogre::StaticGeometry* geometry) { delete geometry; }
-void ogre_client_delete_instanced_geometry(Ogre::InstancedGeometry* geometry) { delete geometry; }
-void ogre_client_delete_ray_query(Ogre::DefaultRaySceneQuery* query) { delete query; }
-void ogre_client_delete_box_query(Ogre::DefaultAxisAlignedBoxSceneQuery* query) { delete query; }
-void ogre_client_delete_sphere_query(Ogre::DefaultSphereSceneQuery* query) { delete query; }
-void ogre_client_delete_volume_query(Ogre::DefaultPlaneBoundedVolumeListSceneQuery* query) { delete query; }
-void ogre_client_delete_intersection_query(Ogre::DefaultIntersectionSceneQuery* query) { delete query; }
+void ogre_client_delete_memory_stream(Ogre::MemoryDataStream* stream)
+{
+	delete stream;
+}
+
+void ogre_client_delete_file_stream(Ogre::FileStreamDataStream* stream)
+{
+	delete stream;
+}
+
+void ogre_client_delete_camera(Ogre::Camera* camera)
+{
+	delete camera;
+}
+
+void ogre_client_delete_scene_node(Ogre::SceneNode* node)
+{
+	delete node;
+}
+
+void ogre_client_delete_manual_object(Ogre::ManualObject* object)
+{
+	delete object;
+}
+
+void ogre_client_delete_render_queue(Ogre::RenderQueue* queue)
+{
+	delete queue;
+}
+
+void ogre_client_delete_rectangle(Ogre::Rectangle2D* rectangle)
+{
+	delete rectangle;
+}
+
+void ogre_client_delete_animation(Ogre::Animation* animation)
+{
+	delete animation;
+}
+
+void ogre_client_delete_static_geometry(Ogre::StaticGeometry* geometry)
+{
+	delete geometry;
+}
+
+void ogre_client_delete_instanced_geometry(Ogre::InstancedGeometry* geometry)
+{
+	delete geometry;
+}
+
+void ogre_client_delete_ray_query(Ogre::DefaultRaySceneQuery* query)
+{
+	delete query;
+}
+
+void ogre_client_delete_box_query(Ogre::DefaultAxisAlignedBoxSceneQuery* query)
+{
+	delete query;
+}
+
+void ogre_client_delete_sphere_query(Ogre::DefaultSphereSceneQuery* query)
+{
+	delete query;
+}
+
+void ogre_client_delete_volume_query(Ogre::DefaultPlaneBoundedVolumeListSceneQuery* query)
+{
+	delete query;
+}
+
+void ogre_client_delete_intersection_query(Ogre::DefaultIntersectionSceneQuery* query)
+{
+	delete query;
+}
 
 template class Ogre::SharedPtr<Ogre::Resource>;
 template class Ogre::SharedPtr<Ogre::DataStream>;

@@ -8,14 +8,14 @@
 #include <G3D/g3dmath.h>
 #include <G3D/Sphere.h>
 #include <G3D/AABox.h>
-#include "v8world/AssemblyLayout.h"  // 2008 sleepInfo +0x18 / root primitive views (render3dAdorn)
+#include "v8world/AssemblyLayout.h" // 2008 sleepInfo +0x18 / root primitive views (render3dAdorn)
 #include "v8world/Controller.h"
 #include "AppDraw/Draw.h"
 #include "AppDraw/DrawAdorn.h"
 #include "RbxGraphics/Adorn.h"
 #include "util/Math.h"
-#include "v8world/Contact2008.h"     // 2008 Contact slot 8 numConnectors (+0x20) / slot 9 getConnector (+0x24)
-#include "v8kernel/Connector2008.h"  // ContactConnector::getGeoPair (+0x8), GeoPair2008.h computePosition 00599250
+#include "v8world/Contact2008.h"    // 2008 Contact slot 8 numConnectors (+0x20) / slot 9 getConnector (+0x24)
+#include "v8kernel/Connector2008.h" // ContactConnector::getGeoPair (+0x8), GeoPair2008.h computePosition 00599250
 #include "reflection/property.h"
 #include "G3D/CoordinateFrame.h"
 #include "v8xml/XmlElement.h"
@@ -61,33 +61,34 @@ namespace RBX
 	}
 
 	// 0097610c
-	const Reflection::PropDescriptor<PartInstance, G3D::Color3> PartInstance::prop_Color(
-		"Color", "Appearance", &PartInstance::getColor3, &PartInstance::setColor3, Reflection::PropertyDescriptor::LEGACY);
+	const Reflection::PropDescriptor<PartInstance, G3D::Color3> PartInstance::prop_Color("Color", "Appearance",
+	    &PartInstance::getColor3, &PartInstance::setColor3, Reflection::PropertyDescriptor::LEGACY);
 	// 009762d0: "BrickColor" descriptor (initializer 007f4690: getter 004e5b90 getColor, setter setColor 0059df40,
-	const Reflection::PropDescriptor<PartInstance, BrickColor> PartInstance::prop_BrickColor(
-		"BrickColor", "Appearance", &PartInstance::getColor, &PartInstance::setColor, Reflection::PropertyDescriptor::STANDARD);
+	const Reflection::PropDescriptor<PartInstance, BrickColor> PartInstance::prop_BrickColor("BrickColor", "Appearance",
+	    &PartInstance::getColor, &PartInstance::setColor, Reflection::PropertyDescriptor::STANDARD);
 	// initializers 007f45d0 / 007f4930 / 007f49f0 / 007f4a50 / 007f4ab0 load the category from it instead of pushing a
 	// literal.
 	const char* category_Part = "Part";
 	// 0097603c: file-local UI "Shape" descriptor (initializer 007f45d0: getter getPartType 005cc410, setter
-	Reflection::EnumPropDescriptor<PartInstance, Part::PartType> prop_shapeUi(
-		"Shape", category_Part, &PartInstance::getPartType, &PartInstance::setPartTypeUi, Reflection::PropertyDescriptor::UI);
-	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_SizeUi(
-		"Size", category_Part, &PartInstance::getPartSizeUi, &PartInstance::setPartSizeUi, Reflection::PropertyDescriptor::UI);
-	Reflection::PropDescriptor<PartInstance, float> prop_Friction(
-		"Friction", category_Part, &PartInstance::getFriction, &PartInstance::setFriction, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::EnumPropDescriptor<PartInstance, Part::PartType> prop_shapeUi("Shape", category_Part,
+	    &PartInstance::getPartType, &PartInstance::setPartTypeUi, Reflection::PropertyDescriptor::UI);
+	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_SizeUi("Size", category_Part,
+	    &PartInstance::getPartSizeUi, &PartInstance::setPartSizeUi, Reflection::PropertyDescriptor::UI);
+	Reflection::PropDescriptor<PartInstance, float> prop_Friction("Friction", category_Part, &PartInstance::getFriction,
+	    &PartInstance::setFriction, Reflection::PropertyDescriptor::STANDARD);
 	// 009760e8: file-local UI "formFactor" descriptor (initializer 007f49f0: getter 00598bd0, setter setFormFactorUi
-	Reflection::EnumPropDescriptor<PartInstance, PartInstance::FormFactor> prop_formFactorUi(
-		"formFactor", category_Part, &PartInstance::getFormFactor, &PartInstance::setFormFactorUi, Reflection::PropertyDescriptor::UI);
+	Reflection::EnumPropDescriptor<PartInstance, PartInstance::FormFactor> prop_formFactorUi("formFactor",
+	    category_Part, &PartInstance::getFormFactor, &PartInstance::setFormFactorUi,
+	    Reflection::PropertyDescriptor::UI);
 	// 009762ec: file-local "FormFactor" descriptor (initializer 007f4a50, setter 0059df70, getter 00598bd0, STREAMING).
-	Reflection::EnumPropDescriptor<PartInstance, PartInstance::FormFactor> prop_formFactor(
-		"FormFactor", category_Part, &PartInstance::getFormFactor, &PartInstance::setFormFactorXml, Reflection::PropertyDescriptor::STREAMING);
+	Reflection::EnumPropDescriptor<PartInstance, PartInstance::FormFactor> prop_formFactor("FormFactor", category_Part,
+	    &PartInstance::getFormFactor, &PartInstance::setFormFactorXml, Reflection::PropertyDescriptor::STREAMING);
 	// 00975f90: file-local "Elasticity" descriptor (initializer 007f4ab0, setter 0059e0f0).
-	Reflection::PropDescriptor<PartInstance, float> prop_Elasticity(
-		"Elasticity", category_Part, &PartInstance::getElasticity, &PartInstance::setElasticity, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<PartInstance, float> prop_Elasticity("Elasticity", category_Part,
+	    &PartInstance::getElasticity, &PartInstance::setElasticity, Reflection::PropertyDescriptor::STANDARD);
 	// 00975fc8: file-local "DraggingV1" descriptor (initializer 007f4bc0, setter 0059dd20).
-	Reflection::PropDescriptor<PartInstance, bool> prop_Dragging(
-		"DraggingV1", "Behavior", &PartInstance::getDragging, &PartInstance::setDragging, Reflection::PropertyDescriptor::STREAMING);
+	Reflection::PropDescriptor<PartInstance, bool> prop_Dragging("DraggingV1", "Behavior", &PartInstance::getDragging,
+	    &PartInstance::setDragging, Reflection::PropertyDescriptor::STREAMING);
 
 	// 00598d20: getter of the "CanCollide" descriptor (initializer 007f4892). Reads Primitive +0xa8 (dragging) and
 	// +0xab; the 2008 +0xab flag is the inverted collide flag (setter 0059dd80 stores !value there), which the shared
@@ -129,15 +130,8 @@ namespace RBX
 	// 8e showUnalignedParts, 8f showSpanningTree (render3dAdorn 0059e4d0 reads 8a/8b at 0059e581/0059e633).
 	bool PartInstance::shouldRender3dAdorn() const
 	{
-		return partType == Part::CYLINDER_PART ||
-			   SurfacesNeedAdorn ||
-			   showContactPoints ||
-			   highlightSleepParts ||
-			   highlightAwakeParts ||
-			   showPartCoord ||
-			   showAnchoredParts ||
-			   showUnalignedParts ||
-			   showSpanningTree;
+		return partType == Part::CYLINDER_PART || SurfacesNeedAdorn || showContactPoints || highlightSleepParts ||
+		       highlightAwakeParts || showPartCoord || showAnchoredParts || showUnalignedParts || showSpanningTree;
 	}
 
 	// 0059b4f0: Workspace::getWorldIfInWorkspace 005a3390, Array append 0059a190,
@@ -153,7 +147,7 @@ namespace RBX
 	}
 
 	// 0059c640
-	void PartInstance::findParts(Instance* instance, std::vector<boost::weak_ptr<RBX::PartInstance>>& parts)
+	void PartInstance::findParts(Instance* instance, std::vector<boost::weak_ptr<RBX::PartInstance> >& parts)
 	{
 		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
 			parts.push_back(shared_from(part));
@@ -209,7 +203,7 @@ namespace RBX
 		switch (formFactor)
 		{
 		case BRICK:
-			adjustedUiSize.y = uiSize.y * 5.0f/6.0f;
+			adjustedUiSize.y = uiSize.y * 5.0f / 6.0f;
 			break;
 		case PLATE:
 			adjustedUiSize.y = uiSize.y * 2.5f;
@@ -380,11 +374,13 @@ namespace RBX
 	void PartInstance::render3dAdorn(Adorn* adorn)
 	{
 		if (partType == Part::CYLINDER_PART || SurfacesNeedAdorn)
-			Draw::partAdorn(getPart(), adorn, Controller::controllerTypeToColor(getTopPVController()->getControllerType()));
+			Draw::partAdorn(
+			    getPart(), adorn, Controller::controllerTypeToColor(getTopPVController()->getControllerType()));
 
 		if (highlightSleepParts && primitive.getAssembly())
 		{
-			Sim::AssemblyState sleepStatus = (Sim::AssemblyState)AssemblyLayout::getSleepStatus(primitive.getAssembly());
+			Sim::AssemblyState sleepStatus =
+			    (Sim::AssemblyState)AssemblyLayout::getSleepStatus(primitive.getAssembly());
 
 			if (sleepStatus != Sim::ANCHORED && sleepStatus != Sim::AWAKE)
 			{
@@ -413,7 +409,8 @@ namespace RBX
 
 		if (highlightAwakeParts && primitive.getAssembly())
 		{
-			Sim::AssemblyState sleepStatus = (Sim::AssemblyState)AssemblyLayout::getSleepStatus(primitive.getAssembly());
+			Sim::AssemblyState sleepStatus =
+			    (Sim::AssemblyState)AssemblyLayout::getSleepStatus(primitive.getAssembly());
 
 			if (sleepStatus != Sim::ANCHORED && sleepStatus != Sim::SLEEPING_DEEPLY)
 			{
@@ -449,7 +446,8 @@ namespace RBX
 			G3D::Color4 color(G3D::Color3::gray(), transparency);
 			const G3D::CoordinateFrame& cframe = primitive.getCoordinateFrame();
 
-			DrawAdorn::partSurface(getPart(), Math::getClosestObjectNormalId(G3D::Vector3(0.0f, -1.0f, 0.0f), cframe.rotation), adorn, color);
+			DrawAdorn::partSurface(getPart(),
+			    Math::getClosestObjectNormalId(G3D::Vector3(0.0f, -1.0f, 0.0f), cframe.rotation), adorn, color);
 		}
 
 		if (showUnalignedParts && !aligned())
@@ -541,7 +539,7 @@ namespace RBX
 
 	// 0059c4a0
 	Reflection::EnumDesc<PartInstance::FormFactor>::EnumDesc()
-		: EnumDescriptor("FormFactor", typeid(PartInstance::FormFactor))
+	    : EnumDescriptor("FormFactor", typeid(PartInstance::FormFactor))
 	{
 		addPair(PartInstance::SYMETRIC, "Symmetric");
 		addPair(PartInstance::BRICK, "Brick");
@@ -552,90 +550,102 @@ namespace RBX
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 
-namespace RBX {
-// 007f4330 (static init, 0x976198): "CFrame" ("Data"), flags 5 (STANDARD), getter 00598cb0, setter 0059d8a0.
-const Reflection::PropDescriptor<PartInstance, G3D::CoordinateFrame> PartInstance::prop_CFrame(
-    "CFrame", "Data", &PartInstance::getCoordinateFrame, &PartInstance::setCoordinateFrame,
-    Reflection::PropertyDescriptor::STANDARD);
-Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_PositionUi(
-    "Position", "Data", &PartInstance::getTranslationUi, &PartInstance::setTranslationUi,
-    Reflection::PropertyDescriptor::UI);
-// flags 5 (STANDARD default), category "Data" 0x822490, getters 00599850 / 00599870.
-Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_Velocity(
-    "Velocity", "Data", &PartInstance::getLinearVelocity, &PartInstance::setLinearVelocity,
-    Reflection::PropertyDescriptor::STANDARD);
-Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_RotVelocity(
-    "RotVelocity", "Data", &PartInstance::getRotationalVelocity, &PartInstance::setRotationalVelocity,
-    Reflection::PropertyDescriptor::STANDARD);
+namespace RBX
+{
+	// 007f4330 (static init, 0x976198): "CFrame" ("Data"), flags 5 (STANDARD), getter 00598cb0, setter 0059d8a0.
+	const Reflection::PropDescriptor<PartInstance, G3D::CoordinateFrame> PartInstance::prop_CFrame("CFrame", "Data",
+	    &PartInstance::getCoordinateFrame, &PartInstance::setCoordinateFrame, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_PositionUi("Position", "Data",
+	    &PartInstance::getTranslationUi, &PartInstance::setTranslationUi, Reflection::PropertyDescriptor::UI);
+	// flags 5 (STANDARD default), category "Data" 0x822490, getters 00599850 / 00599870.
+	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_Velocity("Velocity", "Data",
+	    &PartInstance::getLinearVelocity, &PartInstance::setLinearVelocity, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_RotVelocity("RotVelocity", "Data",
+	    &PartInstance::getRotationalVelocity, &PartInstance::setRotationalVelocity,
+	    Reflection::PropertyDescriptor::STANDARD);
 
-void PartInstance::setCoordinateFrame(const G3D::CoordinateFrame& value)
-{
-    Primitive* storage = &primitive;
-    const G3D::CoordinateFrame& current = storage->getCoordinateFrame();
-    const G3D::CoordinateFrame* source = &value;
-    if (*source != current) {
-        G3D::CoordinateFrame newValue = *source;
-        Math::orthonormalizeIfNecessary(newValue.rotation);
-        if (newValue != storage->getCoordinateFrame()) {
-            storage->setCoordinateFrame(newValue);
-            PersistentPart.setDirty();
-            onExtentsChanged();
-        }
-        raisePropertyChanged(prop_CFrame);
-        raisePropertyChanged(prop_PositionUi);
-    }
-}
-void PartInstance::setTranslationUi(const G3D::Vector3& value)
-{
-    G3D::CoordinateFrame current = primitive.getCoordinateFrame();
-    if (current.translation != value) {
-        current.translation = value;
-        World* world = Workspace::getWorldIfInWorkspace(this);
-        if (world) world->destroyJoints(&primitive);
-        setCoordinateFrame(current);
-        safeMove();
-        world = Workspace::getWorldIfInWorkspace(this);
-        if (world) world->createJoints(&primitive);
-    }
-}
-float PartInstance::getMass()
-{
-    return primitive.getBody()->getMass();
-}
-// 00599830
-const G3D::Vector3& PartInstance::getTranslationUi() const
-{
-    return primitive.getBody()->getPos();
-}
-// 00599850
-const G3D::Vector3& PartInstance::getLinearVelocity() const
-{
-    return primitive.getBody()->getVelocity().linear;
-}
-// 00599870
-const G3D::Vector3& PartInstance::getRotationalVelocity() const
-{
-    return primitive.getBody()->getVelocity().rotational;
-}
-// body), updatePV 00599360, Body::setVelocity 00614040, raisePropertyChanged(prop_Velocity 0x97632c).
-void PartInstance::setLinearVelocity(const G3D::Vector3& set)
-{
-    Velocity vel = primitive.getBody()->getVelocity();
-    if (vel.linear != set) {
-        vel.linear = set;
-        primitive.getBody()->setVelocity(vel);
-        raisePropertyChanged(prop_Velocity);
-    }
-}
-void PartInstance::setRotationalVelocity(const G3D::Vector3& set)
-{
-    Velocity vel = primitive.getBody()->getVelocity();
-    if (vel.rotational != set) {
-        vel.rotational = set;
-        primitive.getBody()->setVelocity(vel);
-        raisePropertyChanged(prop_RotVelocity);
-    }
-}
+	void PartInstance::setCoordinateFrame(const G3D::CoordinateFrame& value)
+	{
+		Primitive* storage = &primitive;
+		const G3D::CoordinateFrame& current = storage->getCoordinateFrame();
+		const G3D::CoordinateFrame* source = &value;
+		if (*source != current)
+		{
+			G3D::CoordinateFrame newValue = *source;
+			Math::orthonormalizeIfNecessary(newValue.rotation);
+			if (newValue != storage->getCoordinateFrame())
+			{
+				storage->setCoordinateFrame(newValue);
+				PersistentPart.setDirty();
+				onExtentsChanged();
+			}
+			raisePropertyChanged(prop_CFrame);
+			raisePropertyChanged(prop_PositionUi);
+		}
+	}
+
+	void PartInstance::setTranslationUi(const G3D::Vector3& value)
+	{
+		G3D::CoordinateFrame current = primitive.getCoordinateFrame();
+		if (current.translation != value)
+		{
+			current.translation = value;
+			World* world = Workspace::getWorldIfInWorkspace(this);
+			if (world)
+				world->destroyJoints(&primitive);
+			setCoordinateFrame(current);
+			safeMove();
+			world = Workspace::getWorldIfInWorkspace(this);
+			if (world)
+				world->createJoints(&primitive);
+		}
+	}
+
+	float PartInstance::getMass()
+	{
+		return primitive.getBody()->getMass();
+	}
+
+	// 00599830
+	const G3D::Vector3& PartInstance::getTranslationUi() const
+	{
+		return primitive.getBody()->getPos();
+	}
+
+	// 00599850
+	const G3D::Vector3& PartInstance::getLinearVelocity() const
+	{
+		return primitive.getBody()->getVelocity().linear;
+	}
+
+	// 00599870
+	const G3D::Vector3& PartInstance::getRotationalVelocity() const
+	{
+		return primitive.getBody()->getVelocity().rotational;
+	}
+
+	// body), updatePV 00599360, Body::setVelocity 00614040, raisePropertyChanged(prop_Velocity 0x97632c).
+	void PartInstance::setLinearVelocity(const G3D::Vector3& set)
+	{
+		Velocity vel = primitive.getBody()->getVelocity();
+		if (vel.linear != set)
+		{
+			vel.linear = set;
+			primitive.getBody()->setVelocity(vel);
+			raisePropertyChanged(prop_Velocity);
+		}
+	}
+
+	void PartInstance::setRotationalVelocity(const G3D::Vector3& set)
+	{
+		Velocity vel = primitive.getBody()->getVelocity();
+		if (vel.rotational != set)
+		{
+			vel.rotational = set;
+			primitive.getBody()->setVelocity(vel);
+			raisePropertyChanged(prop_RotVelocity);
+		}
+	}
 }
 
 // TypedPropertyDescriptor<G3D::CoordinateFrame>::readValue (0059acb0) / writeValue (0059aeb0)
@@ -643,86 +653,94 @@ void PartInstance::setRotationalVelocity(const G3D::Vector3& set)
 // INFERRED: 0059aeb0 builds each child in place (tag at +0x10, FLOAT 7 at +0x14, float at +0x18) with no call and no
 // EH frame, so the (tag, float) constructor that v8xml/XmlElement.h only declares was inline in the original header.
 inline XmlNameValuePair::XmlNameValuePair(const RBX::Name& tag, float value)
-	: tag(tag),
-	  valueType(FLOAT),
-	  floatValue(value)
+    : tag(tag),
+      valueType(FLOAT),
+      floatValue(value)
 {
 }
 
-namespace RBX {
-namespace Reflection {
-template<>
-void TypedPropertyDescriptor<G3D::CoordinateFrame>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+namespace RBX
 {
-	if (!element->isXsiNil())
+	namespace Reflection
 	{
-		G3D::CoordinateFrame frame;
-		float value;
-		element->findFirstChildByTag(tag_X)->getValue(value);
-		frame.translation.x = value;
-		element->findFirstChildByTag(tag_Y)->getValue(value);
-		frame.translation.y = value;
-		element->findFirstChildByTag(tag_Z)->getValue(value);
-		frame.translation.z = value;
-		element->findFirstChildByTag(tag_R00)->getValue(value);
-		frame.rotation[0][0] = value;
-		element->findFirstChildByTag(tag_R01)->getValue(value);
-		frame.rotation[0][1] = value;
-		element->findFirstChildByTag(tag_R02)->getValue(value);
-		frame.rotation[0][2] = value;
-		element->findFirstChildByTag(tag_R10)->getValue(value);
-		frame.rotation[1][0] = value;
-		element->findFirstChildByTag(tag_R11)->getValue(value);
-		frame.rotation[1][1] = value;
-		element->findFirstChildByTag(tag_R12)->getValue(value);
-		frame.rotation[1][2] = value;
-		element->findFirstChildByTag(tag_R20)->getValue(value);
-		frame.rotation[2][0] = value;
-		element->findFirstChildByTag(tag_R21)->getValue(value);
-		frame.rotation[2][1] = value;
-		element->findFirstChildByTag(tag_R22)->getValue(value);
-		frame.rotation[2][2] = value;
-		getset->setValue(instance, frame);
+		template<>
+		void TypedPropertyDescriptor<G3D::CoordinateFrame>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		{
+			if (!element->isXsiNil())
+			{
+				G3D::CoordinateFrame frame;
+				float value;
+				element->findFirstChildByTag(tag_X)->getValue(value);
+				frame.translation.x = value;
+				element->findFirstChildByTag(tag_Y)->getValue(value);
+				frame.translation.y = value;
+				element->findFirstChildByTag(tag_Z)->getValue(value);
+				frame.translation.z = value;
+				element->findFirstChildByTag(tag_R00)->getValue(value);
+				frame.rotation[0][0] = value;
+				element->findFirstChildByTag(tag_R01)->getValue(value);
+				frame.rotation[0][1] = value;
+				element->findFirstChildByTag(tag_R02)->getValue(value);
+				frame.rotation[0][2] = value;
+				element->findFirstChildByTag(tag_R10)->getValue(value);
+				frame.rotation[1][0] = value;
+				element->findFirstChildByTag(tag_R11)->getValue(value);
+				frame.rotation[1][1] = value;
+				element->findFirstChildByTag(tag_R12)->getValue(value);
+				frame.rotation[1][2] = value;
+				element->findFirstChildByTag(tag_R20)->getValue(value);
+				frame.rotation[2][0] = value;
+				element->findFirstChildByTag(tag_R21)->getValue(value);
+				frame.rotation[2][1] = value;
+				element->findFirstChildByTag(tag_R22)->getValue(value);
+				frame.rotation[2][2] = value;
+				getset->setValue(instance, frame);
+			}
+		}
+
+		// 0059aeb0
+		template<>
+		void TypedPropertyDescriptor<G3D::CoordinateFrame>::writeValue(
+		    const DescribedBase* instance, XmlElement* element) const
+		{
+			G3D::CoordinateFrame frame = getValue(instance);
+			element->addChild(new XmlElement(tag_X, frame.translation.x));
+			element->addChild(new XmlElement(tag_Y, frame.translation.y));
+			element->addChild(new XmlElement(tag_Z, frame.translation.z));
+			element->addChild(new XmlElement(tag_R00, frame.rotation[0][0]));
+			element->addChild(new XmlElement(tag_R01, frame.rotation[0][1]));
+			element->addChild(new XmlElement(tag_R02, frame.rotation[0][2]));
+			element->addChild(new XmlElement(tag_R10, frame.rotation[1][0]));
+			element->addChild(new XmlElement(tag_R11, frame.rotation[1][1]));
+			element->addChild(new XmlElement(tag_R12, frame.rotation[1][2]));
+			element->addChild(new XmlElement(tag_R20, frame.rotation[2][0]));
+			element->addChild(new XmlElement(tag_R21, frame.rotation[2][1]));
+			element->addChild(new XmlElement(tag_R22, frame.rotation[2][2]));
+		}
+
 	}
-}
-
-// 0059aeb0
-template<>
-void TypedPropertyDescriptor<G3D::CoordinateFrame>::writeValue(const DescribedBase* instance, XmlElement* element) const
-{
-	G3D::CoordinateFrame frame = getValue(instance);
-	element->addChild(new XmlElement(tag_X, frame.translation.x));
-	element->addChild(new XmlElement(tag_Y, frame.translation.y));
-	element->addChild(new XmlElement(tag_Z, frame.translation.z));
-	element->addChild(new XmlElement(tag_R00, frame.rotation[0][0]));
-	element->addChild(new XmlElement(tag_R01, frame.rotation[0][1]));
-	element->addChild(new XmlElement(tag_R02, frame.rotation[0][2]));
-	element->addChild(new XmlElement(tag_R10, frame.rotation[1][0]));
-	element->addChild(new XmlElement(tag_R11, frame.rotation[1][1]));
-	element->addChild(new XmlElement(tag_R12, frame.rotation[1][2]));
-	element->addChild(new XmlElement(tag_R20, frame.rotation[2][0]));
-	element->addChild(new XmlElement(tag_R21, frame.rotation[2][1]));
-	element->addChild(new XmlElement(tag_R22, frame.rotation[2][2]));
-}
-
-}
 }
 
 // INFERRED: RBX::Reflection::EnumPropDescriptor::sub_00448c20 (placeholder name for 00448c20)
 
-namespace RBX { namespace Reflection {
-template<class Class, typename Enum>
-bool EnumPropDescriptor<Class, Enum>::sub_00448c20(DescribedBase* instance, int intValue) const
+namespace RBX
 {
-	if (enumDescPtr->isValue(intValue))
+	namespace Reflection
 	{
-		setValue(instance, static_cast<Enum>(intValue));
-		return true;
-	}
-	return false;
-}
+		template<class Class, typename Enum>
+		bool EnumPropDescriptor<Class, Enum>::sub_00448c20(DescribedBase* instance, int intValue) const
+		{
+			if (enumDescPtr->isValue(intValue))
+			{
+				setValue(instance, static_cast<Enum>(intValue));
+				return true;
+			}
+			return false;
+		}
 
-}}
+	}
+}
 
 #pragma float_control(precise, off)
 
@@ -730,8 +748,8 @@ bool EnumPropDescriptor<Class, Enum>::sub_00448c20(DescribedBase* instance, int 
 
 void RBX::recoveredPVLocalFrame(const PV& source, const G3D::CoordinateFrame& local, PV& result)
 {
-    recoveredFrameMultiply(source.position, local, result.position);
-    result.velocity = source.velocityAtPoint(result.position.translation);
+	recoveredFrameMultiply(source.position, local, result.position);
+	result.velocity = source.velocityAtPoint(result.position.translation);
 }
 
 namespace RBX
@@ -743,58 +761,95 @@ namespace RBX
 }
 
 template class RBX::Reflection::EnumDesc<enum RBX::PartInstance::FormFactor>;
-namespace RBX {
-namespace Reflection {
-template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::GraphicsMode>::sub_00448c20(DescribedBase* instance, int intValue) const;
-}
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::GraphicsMode>::sub_00448c20(
+		    DescribedBase* instance, int intValue) const;
+	}
 }
 
 // ---- merged from PartInstance_FormFactor.cpp ----
 // 00427720: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
 
-typedef boost::_bi::bind_t<RBX::worker_thread::work_result,RBX::worker_thread::work_result (*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > F;
+typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
+    RBX::worker_thread::work_result (*)(std::basic_string<char, std::char_traits<char>, std::allocator<char> >),
+    boost::_bi::list1<boost::_bi::value<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >
+    F;
+
 // INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
-void c2770_V8datamodelMiscS_1(F g) { boost::function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> > f(g); }
+void c2770_V8datamodelMiscS_1(F g)
+{
+	boost::function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> > f(g);
+}
 
 // 005c4b20
-typedef boost::_bi::bind_t<RBX::worker_thread::work_result,RBX::worker_thread::work_result (*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int),boost::_bi::list2<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,boost::_bi::value<int> > > PingF;
-// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
-void c2770_V8datamodelMiscS_2(PingF g) { boost::function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> > f(g); }
+typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
+    RBX::worker_thread::work_result (*)(std::basic_string<char, std::char_traits<char>, std::allocator<char> >, int),
+    boost::_bi::list2<boost::_bi::value<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+        boost::_bi::value<int> > >
+    PingF;
 
-template class RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::PartInstance::FormFactor>;
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*, RBX::PartInstance::FormFactor (RBX::PartInstance::*)() const, void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*, RBX::PartInstance::FormFactor (RBX::PartInstance::*)() const, void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor const&), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*, RBX::PartInstance::FormFactor (RBX::PartInstance::*)(), void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*, RBX::PartInstance::FormFactor (RBX::PartInstance::*)(), void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor const&), RBX::Reflection::PropertyDescriptor::Functionality);
+// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
+void c2770_V8datamodelMiscS_2(PingF g)
+{
+	boost::function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> > f(g);
+}
+
+template class RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance, enum RBX::PartInstance::FormFactor>;
+template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,
+    enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*,
+    RBX::PartInstance::FormFactor (RBX::PartInstance::*)() const,
+    void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,
+    enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*,
+    RBX::PartInstance::FormFactor (RBX::PartInstance::*)() const,
+    void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,
+    enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*,
+    RBX::PartInstance::FormFactor (RBX::PartInstance::*)(), void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,
+    enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*,
+    RBX::PartInstance::FormFactor (RBX::PartInstance::*)(),
+    void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
 template void RBX::Name::callDoDeclare<RBX::sLegacyHopperService>();
 
 namespace RBX
 {
-	const Reflection::EnumPropDescriptor<PartInstance, Part::PartType> PartInstance::prop_shapeXml(
-		"shape", "Part", &PartInstance::getPartType, &PartInstance::setPartTypeXml, Reflection::PropertyDescriptor::STREAMING);
-	const Reflection::PropDescriptor<PartInstance, G3D::Vector3> PartInstance::prop_Size(
-		"size", "Part", &PartInstance::getPartSizeXml, &PartInstance::setPartSizeXml, Reflection::PropertyDescriptor::STREAMING);   // 00976148
-	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_Anchored(
-		"Anchored", "Behavior", &PartInstance::getAnchored, &PartInstance::setAnchored, Reflection::PropertyDescriptor::STANDARD);
-	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_CanCollide(
-		"CanCollide", "Behavior", &PartInstance::getCanCollide, &PartInstance::setCanCollide, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::SignalDesc<PartInstance, void(boost::shared_ptr<Instance>)> PartInstance::event_Touched("Touched", "part");
-}
+	const Reflection::EnumPropDescriptor<PartInstance, Part::PartType> PartInstance::prop_shapeXml("shape", "Part",
+	    &PartInstance::getPartType, &PartInstance::setPartTypeXml, Reflection::PropertyDescriptor::STREAMING);
+	const Reflection::PropDescriptor<PartInstance, G3D::Vector3> PartInstance::prop_Size("size", "Part",
+	    &PartInstance::getPartSizeXml, &PartInstance::setPartSizeXml,
+	    Reflection::PropertyDescriptor::STREAMING); // 00976148
+	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_Anchored("Anchored", "Behavior",
+	    &PartInstance::getAnchored, &PartInstance::setAnchored, Reflection::PropertyDescriptor::STANDARD);
+	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_CanCollide("CanCollide", "Behavior",
+	    &PartInstance::getCanCollide, &PartInstance::setCanCollide, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::SignalDesc<PartInstance, void(boost::shared_ptr<Instance>)> PartInstance::event_Touched(
+	    "Touched", "part");
 
-namespace RBX
-{
-void PartInstance::setLocked(Instance* object, bool value) {
-	if (PartInstance* part = dynamic_cast<PartInstance*>(object)) {
-		if (value != part->locked) {
-			part->locked = value;
-			part->raisePropertyChanged(prop_Locked);
+	void PartInstance::setLocked(Instance* object, bool value)
+	{
+		if (PartInstance* part = dynamic_cast<PartInstance*>(object))
+		{
+			if (value != part->locked)
+			{
+				part->locked = value;
+				part->raisePropertyChanged(prop_Locked);
+			}
 		}
-	} else {
-		for (unsigned int i = 0; i < object->numChildren(); ++i)
-			setLocked(object->getChild(i), value);
+		else
+		{
+			for (unsigned int i = 0; i < object->numChildren(); ++i)
+				setLocked(object->getChild(i), value);
+		}
 	}
-}
 
 }
 
@@ -802,51 +857,68 @@ void PartInstance::setLocked(Instance* object, bool value) {
 
 namespace RBX
 {
-PartInstance::PartInstance()
-    : Base("Part"), partType(Part::BLOCK_PART), formFactor(BRICK),
-      color(BrickColor::lego_194), transparency(0.0f), reflectance(0.0f), locked(false),
-      surfaces(this), renderImportance(0.0f), primitive(Geometry::GEOMETRY_BLOCK),
-      myWorld(NULL), alphaModifier(1.0f),
-      PersistentPart(this, &PartInstance::computePersistentPart),
-      SurfacesNeedAdorn(this, &PartInstance::computeSurfacesNeedAdorn)
+	PartInstance::PartInstance()
+	    : Base("Part"),
+	      partType(Part::BLOCK_PART),
+	      formFactor(BRICK),
+	      color(BrickColor::lego_194),
+	      transparency(0.0f),
+	      reflectance(0.0f),
+	      locked(false),
+	      surfaces(this),
+	      renderImportance(0.0f),
+	      primitive(Geometry::GEOMETRY_BLOCK),
+	      myWorld(NULL),
+	      alphaModifier(1.0f),
+	      PersistentPart(this, &PartInstance::computePersistentPart),
+	      SurfacesNeedAdorn(this, &PartInstance::computeSurfacesNeedAdorn)
+	{
+		primitive.setSurfaceType(NORM_Y, STUDS);
+		primitive.setSurfaceType(NORM_Y_NEG, INLET);
+		primitive.setGridSize(G3D::Vector3(4.0f, 1.2f, 2.0f));
+		primitive.setFriction(0.3f);
+		primitive.setElasticity(0.5f);
+		primitive.setAnchor(false);
+		primitive.setCanSleep(false);
+		primitive.setOwner(this);
+		registerGuid();
+		primitive.setGuid(guid);
+	}
+
+	PartInstance* PartInstance::fromPrimitive(Primitive* p)
+	{
+		if (p)
+			return static_cast<PartInstance*>(p->getOwner());
+		else
+			return NULL;
+	}
+
+	void PartInstance::primitivesToParts(
+	    const G3D::Array<Primitive*>& primitives, G3D::Array<boost::shared_ptr<PartInstance> >& parts)
+	{
+		for (int i = 0; i < primitives.size(); i++)
+		{
+			PartInstance* part = fromPrimitive(primitives[i]);
+			parts.append(shared_from(part));
+		}
+	}
+
+}
+
+template class RBX::ComputeProp<RBX::Part, RBX::PartInstance>;
+template class std::_Container_base_aux_alloc_real<
+    std::allocator<RBX::Listener<RBX::PartInstance, RBX::CanAggregateChanged>*> >;
+template class std::vector<RBX::Listener<RBX::PartInstance, RBX::CanAggregateChanged>*,
+    std::allocator<RBX::Listener<RBX::PartInstance, RBX::CanAggregateChanged>*> >;
+
+namespace RBX
 {
-    primitive.setSurfaceType(NORM_Y, STUDS);
-    primitive.setSurfaceType(NORM_Y_NEG, INLET);
-    primitive.setGridSize(G3D::Vector3(4.0f, 1.2f, 2.0f));
-    primitive.setFriction(0.3f);
-    primitive.setElasticity(0.5f);
-    primitive.setAnchor(false);
-    primitive.setCanSleep(false);
-    primitive.setOwner(this);
-    registerGuid();
-    primitive.setGuid(guid);
-}
+	Reflection::SignalDesc<PartInstance, void()> PartInstance::event_OutfitChanged("OutfitChanged");
 
-PartInstance* PartInstance::fromPrimitive(Primitive* p)
-{
-    if (p)
-        return static_cast<PartInstance*>(p->getOwner());
-    else
-        return NULL;
-}
-
-void PartInstance::primitivesToParts(const G3D::Array<Primitive*>& primitives, G3D::Array<boost::shared_ptr<PartInstance> >& parts)
-{
-    for (int i = 0; i < primitives.size(); i++) {
-        PartInstance* part = fromPrimitive(primitives[i]);
-        parts.append(shared_from(part));
-    }
-}
-
-}
-
-template class RBX::ComputeProp<RBX::Part,RBX::PartInstance>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::PartInstance,RBX::CanAggregateChanged> *> >;
-template class std::vector<RBX::Listener<RBX::PartInstance,RBX::CanAggregateChanged> *,std::allocator<RBX::Listener<RBX::PartInstance,RBX::CanAggregateChanged> *> >;
-
-namespace RBX {
-Reflection::SignalDesc<PartInstance, void()> PartInstance::event_OutfitChanged("OutfitChanged");
-void PartInstance::outfitChanged() { event_OutfitChanged.fire(this); }
+	void PartInstance::outfitChanged()
+	{
+		event_OutfitChanged.fire(this);
+	}
 }
 
 // 00432520 ??$create@VAccoutrement@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VAccoutrement@RBX@@@boost@@XZ: explicit template instantiation
@@ -861,57 +933,61 @@ namespace RBX
 	{
 		return Creatable<Instance>::create<Class>();
 	}
-}
 
-namespace RBX
-{
 	// reflection/property.h declares Property(const Property&) without a body; the original copies the event's two
 	// dwords inline at 0040a1dd (same unit-local definition as AppUnit460_2008MarshaledEventData.cpp).
 	inline Reflection::Property::Property(const Property& other) : ConstProperty(other) {}
+
 	inline PropertyChanged::PropertyChanged(const PropertyChanged& other) : property(other.property) {}
+
 	inline CanAggregateChanged::CanAggregateChanged(const CanAggregateChanged& other) : canClump(other.canClump) {}
 
-	template void Notifier<Instance, PropertyChanged>::raise(PropertyChanged, Listener<Instance, PropertyChanged>*) const;
+	template void Notifier<Instance, PropertyChanged>::raise(
+	    PropertyChanged, Listener<Instance, PropertyChanged>*) const;
 	template void Notifier<Instance, PropertyChanged>::raise(PropertyChanged) const throw();
 	template void Notifier<PartInstance, CanAggregateChanged>::raise(CanAggregateChanged) const throw();
-	template void Notifier<Selection, SelectionChanged>::raise(SelectionChanged, Listener<Selection, SelectionChanged>*) const;
+	template void Notifier<Selection, SelectionChanged>::raise(
+	    SelectionChanged, Listener<Selection, SelectionChanged>*) const;
 	// Notifier<FillToolColor, BrickColor>::raise(event, listener) 004305f0 moved to FillToolColorRaise.cpp (std-noinline-string).
 }
 
-template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,class G3D::Vector3 __cdecl(void),0>;
-template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting,double __cdecl(void),0>;
+template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting, class G3D::Vector3 __cdecl(void), 0>;
+template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting, double __cdecl(void), 0>;
 template boost::shared_ptr<RBX::Accoutrement> RBX::Creatable<RBX::Instance>::create<RBX::Accoutrement>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sparkles, RBX::Instance, RBX::sSparkles>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sparkles, RBX::Instance,
+    RBX::sSparkles>::Creator::create() const;
 
 namespace RBX
 {
-	bool PartInstance::highlightSleepParts = false;  // 00975f8a
-	bool PartInstance::highlightAwakeParts = false;  // INFERRED: 00975f8b (next byte), zero
-	bool PartInstance::showAnchoredParts = false;    // 00975f8c
-	bool PartInstance::showPartCoord = false;        // INFERRED: 00975f8d/8e, zero
-	bool PartInstance::showUnalignedParts = false;   // 00975f8e
-	bool PartInstance::showSpanningTree = false;     // 00975f8f
-	bool Workspace::showWorldCoord = false;          // 00976899
-	bool Workspace::showHashGrid = false;            // INFERRED: zero
-}
+	bool PartInstance::highlightSleepParts = false; // 00975f8a
+	bool PartInstance::highlightAwakeParts = false; // INFERRED: 00975f8b (next byte), zero
+	bool PartInstance::showAnchoredParts = false;   // 00975f8c
+	bool PartInstance::showPartCoord = false;       // INFERRED: 00975f8d/8e, zero
+	bool PartInstance::showUnalignedParts = false;  // 00975f8e
+	bool PartInstance::showSpanningTree = false;    // 00975f8f
+	bool Workspace::showWorldCoord = false;         // 00976899
+	bool Workspace::showHashGrid = false;           // INFERRED: zero
 
-namespace RBX
-{
-	const Reflection::PropDescriptor<PartInstance, float> PartInstance::prop_RenderImportance("RenderImportance", "Behavior", &PartInstance::getRenderImportance, &PartInstance::setRenderImportance, Reflection::PropertyDescriptor::LEGACY);   // 0097626c
-	const Reflection::PropDescriptor<PartInstance, float> PartInstance::prop_Transparency("Transparency", "Appearance", &PartInstance::getTransparencyXml, &PartInstance::setTransparency, Reflection::PropertyDescriptor::STANDARD);   // 00976128 (init 007f46f0)
-	const Reflection::PropDescriptor<PartInstance, float> PartInstance::prop_Reflectance("Reflectance", "Appearance", &PartInstance::getReflectance, &PartInstance::setReflectance, Reflection::PropertyDescriptor::STANDARD);   // 0097601c (init 007f4750)
-	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_Locked("Locked", "Behavior", &PartInstance::getPartLocked, &PartInstance::setPartLocked, Reflection::PropertyDescriptor::STANDARD);   // 009760cc (init 007f47b0)
-}
+	const Reflection::PropDescriptor<PartInstance, float> PartInstance::prop_RenderImportance("RenderImportance",
+	    "Behavior", &PartInstance::getRenderImportance, &PartInstance::setRenderImportance,
+	    Reflection::PropertyDescriptor::LEGACY); // 0097626c
+	const Reflection::PropDescriptor<PartInstance, float> PartInstance::prop_Transparency("Transparency", "Appearance",
+	    &PartInstance::getTransparencyXml, &PartInstance::setTransparency,
+	    Reflection::PropertyDescriptor::STANDARD); // 00976128 (init 007f46f0)
+	const Reflection::PropDescriptor<PartInstance, float> PartInstance::prop_Reflectance("Reflectance", "Appearance",
+	    &PartInstance::getReflectance, &PartInstance::setReflectance,
+	    Reflection::PropertyDescriptor::STANDARD); // 0097601c (init 007f4750)
+	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_Locked("Locked", "Behavior",
+	    &PartInstance::getPartLocked, &PartInstance::setPartLocked,
+	    Reflection::PropertyDescriptor::STANDARD); // 009760cc (init 007f47b0)
 
-namespace RBX
-{
 	namespace Network
 	{
 		InterpolatingPhysicsReceiver::PartItem::PartItem(const boost::shared_ptr<PartInstance>& part)
-			: part(part),
-			interval(0.0),
-			head(0),
-			count(0)
+		    : part(part),
+		      interval(0.0),
+		      head(0),
+		      count(0)
 		{
 		}
 	}
@@ -919,7 +995,7 @@ namespace RBX
 
 namespace
 {
-	float physicsResetValue = 2.0f;   // 0093cc40 (INFERRED copy; the exe shares one mutable float with resetPhysicsItem)
+	float physicsResetValue = 2.0f; // 0093cc40 (INFERRED copy; the exe shares one mutable float with resetPhysicsItem)
 }
 
 namespace RBX
@@ -927,10 +1003,10 @@ namespace RBX
 	namespace Network
 	{
 		PhysicsSender::PartItem::PartItem(boost::shared_ptr<PartInstance> part)
-			: part(part),
-			  lastFrame(),
-			  accumulated(physicsResetValue),
-			  lastSendStep(-1)
+		    : part(part),
+		      lastFrame(),
+		      accumulated(physicsResetValue),
+		      lastSendStep(-1)
 		{
 		}
 	}

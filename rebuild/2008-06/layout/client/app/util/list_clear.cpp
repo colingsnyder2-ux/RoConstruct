@@ -10,12 +10,12 @@ namespace RBX
 	{
 		ContentId id;
 		std::vector<RequestCallback> callbacks;
+
 		bool operator==(const ContentId& other) const { return id.toString() == other.toString(); }
+
 		ContentRequest(const ContentRequest&);
 		ContentRequest();
 	};
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template void std::list<RBX::ContentRequest,std::allocator<RBX::ContentRequest> >::clear(void);
+template void std::list<RBX::ContentRequest, std::allocator<RBX::ContentRequest> >::clear(void);

@@ -34,6 +34,8 @@ namespace RBX
 	}
 }
 
-template class RBX::Reflection::BoundFuncDesc<RBX::RunService,void __cdecl(void),0>;
-template boost::shared_ptr<RBX::Reflection::Metadata::Functions> RBX::Creatable<RBX::Instance>::create<RBX::Reflection::Metadata::Functions>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<DHTMLWindowService, RBX::Instance, sDHTMLWindowService>::Creator::create() const;
+template class RBX::Reflection::BoundFuncDesc<RBX::RunService, void __cdecl(void), 0>;
+template boost::shared_ptr<RBX::Reflection::Metadata::Functions> RBX::Creatable<RBX::Instance>::create<
+    RBX::Reflection::Metadata::Functions>();
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<DHTMLWindowService, RBX::Instance,
+    sDHTMLWindowService>::Creator::create() const;

@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <stdlib.h>
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 extern "C" int __fastcall fn_0054d390(void* self, int unusedEdx, int a1, int a2);
 
@@ -12,7 +11,8 @@ extern "C" void* __fastcall fn_0054bec0(void* self, int unusedEdx)
 }
 
 // INFERRED: object has an int field at +4; unknown class, so a plain struct stands in.
-struct Obj54bf90 {
+struct Obj54bf90
+{
 	int unk0;
 	int field4;
 };
@@ -28,7 +28,8 @@ extern "C" void __fastcall fn_0054bf90(Obj54bf90* self, int unusedEdx)
 
 // INFERRED: object's first dword is a base pointer to an array of 16-byte elements; returns &base[index].
 // The two dead "xor/jne" loops in the original look like a stripped assert/debug macro; not reproduced.
-struct Array16 {
+struct Array16
+{
 	char* base;
 };
 
@@ -43,7 +44,8 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 // INFERRED: the target is a checked-iterator dereference (_SECURE_SCL style),
 // i.e. operator* / operator-> on a vector-like iterator.
 // The iterator holds a pointer at +4.
-struct CheckedIter {
+struct CheckedIter
+{
 	void* proxy;        // +0
 	unsigned char* ptr; // +4
 };
@@ -53,7 +55,8 @@ struct CheckedIter {
 // as a "has container" check.
 
 // INFERRED: returns a container-like pointer whose field at +0x10 is the end pointer.
-struct ContainerLike {
+struct ContainerLike
+{
 	int pad[4];
 	unsigned char* end; // +0x10
 };
@@ -70,7 +73,8 @@ extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 // INFERRED: no class header was found. The object has a data pointer at +0xC,
 // and 0x546320 (labelled ConvexBody::getPolygonCount) is likely an identical
 // size() routine folded together with it.
-struct ElemContainer {
+struct ElemContainer
+{
 	int pad0;
 	int pad1;
 	int pad2;
@@ -85,12 +89,13 @@ extern "C" unsigned __fastcall fn_00542a30(void* self, int unusedEdx);
 extern "C" int fn_00553270(void);
 extern "C" unsigned* __fastcall fn_00542de0(void* self, int unusedEdx, unsigned a1);
 
-struct Buf553 {
+struct Buf553
+{
 	char pad[8];
-	char sub[4];      // +8
-	unsigned* begin;  // +0xc
-	unsigned* cur;    // +0x10
-	unsigned* end;    // +0x14
+	char sub[4];     // +8
+	unsigned* begin; // +0xc
+	unsigned* cur;   // +0x10
+	unsigned* end;   // +0x14
 };
 
 extern "C" bool __fastcall fn_005530e0(Buf553* self, int unusedEdx, unsigned count)
@@ -100,9 +105,12 @@ extern "C" bool __fastcall fn_005530e0(Buf553* self, int unusedEdx, unsigned cou
 	self->end = 0;
 	if (count == 0)
 		return false;
-	if (fn_00542a30(self, 0) < count) {
+	if (fn_00542a30(self, 0) < count)
+	{
 		fn_00553270();
-	} else {
+	}
+	else
+	{
 		self->begin = fn_00542de0(self->sub, 0, count);
 		self->cur = self->begin;
 		self->end = self->begin + count;

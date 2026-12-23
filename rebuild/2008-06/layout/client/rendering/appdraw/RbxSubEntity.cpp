@@ -14,9 +14,9 @@
 namespace Ogre
 {
 	RbxSubEntity::RbxSubEntityShadowRenderable::RbxSubEntityShadowRenderable(Entity* parent,
-		HardwareIndexBufferSharedPtr* indexBuffer, const VertexData* vertexData, bool createSeparateLightCap,
-		RbxSubEntity* subEntity, bool isLightCap)
-		: mSubEntity(subEntity)
+	    HardwareIndexBufferSharedPtr* indexBuffer, const VertexData* vertexData, bool createSeparateLightCap,
+	    RbxSubEntity* subEntity, bool isLightCap)
+	    : mSubEntity(subEntity)
 	{
 		mCurrentVertexData = vertexData;
 
@@ -26,8 +26,7 @@ namespace Ogre
 
 		mRenderOp.vertexData = new VertexData();
 		mRenderOp.vertexData->vertexDeclaration->addElement(0, 0, VET_FLOAT3, VES_POSITION);
-		mOriginalPosBufferBinding =
-			vertexData->vertexDeclaration->findElementBySemantic(VES_POSITION)->getSource();
+		mOriginalPosBufferBinding = vertexData->vertexDeclaration->findElementBySemantic(VES_POSITION)->getSource();
 		mPositionBuffer = vertexData->vertexBufferBinding->getBuffer(mOriginalPosBufferBinding);
 		mRenderOp.vertexData->vertexBufferBinding->setBinding(0, mPositionBuffer);
 		if (!vertexData->hardwareShadowVolWBuffer.isNull())
@@ -85,15 +84,16 @@ namespace Ogre
 		return mSubEntity->isVisible();
 	}
 
-	RbxSubEntity::RbxSubEntity(Entity* parent)
-		: SubEntity(parent, 0), mLod(0), mCastShadows(true)
+	RbxSubEntity::RbxSubEntity(Entity* parent) : SubEntity(parent, 0), mLod(0), mCastShadows(true)
 	{
 		mShadowSubMesh = 0;
 		mLodSubMeshes[0] = 0;
 	}
 
 	RbxSubEntity::RbxSubEntity(Entity* parent, SubMesh* subMesh, int lod)
-		: SubEntity(parent, 0), mLod(lod), mCastShadows(true)
+	    : SubEntity(parent, 0),
+	      mLod(lod),
+	      mCastShadows(true)
 	{
 		mLodSubMeshes[0] = 0;
 		if (lod == 0)
@@ -224,8 +224,8 @@ namespace Ogre
 	}
 
 	ShadowCaster::ShadowRenderableListIterator RbxSubEntity::getShadowVolumeRenderableIterator(
-		ShadowTechnique shadowTechnique, const Light* light, HardwareIndexBufferSharedPtr* indexBuffer,
-		bool extrude, Real extrusionDistance, unsigned long flags)
+	    ShadowTechnique shadowTechnique, const Light* light, HardwareIndexBufferSharedPtr* indexBuffer, bool extrude,
+	    Real extrusionDistance, unsigned long flags)
 	{
 		RbxSubMesh* mesh = static_cast<RbxSubMesh*>(mShadowSubMesh ? mShadowSubMesh : getCurrentSubMesh());
 		mesh->prepareEdges();
@@ -257,7 +257,8 @@ namespace Ogre
 			HardwareVertexBufferSharedPtr positionBuffer = esr->getPositionBuffer();
 			if (extrude)
 			{
-				ShadowCaster::extrudeVertices(positionBuffer, egi->vertexData->vertexCount, lightPos, extrusionDistance);
+				ShadowCaster::extrudeVertices(
+				    positionBuffer, egi->vertexData->vertexCount, lightPos, extrusionDistance);
 			}
 			positionBuffer->suppressHardwareUpdate(false);
 		}
@@ -282,31 +283,33 @@ namespace Ogre
 			subMesh = mSubMesh;
 		return subMesh;
 	}
+
+	const AxisAlignedBox& RbxSubEntity::getWorldBoundingBox(bool derive) const
+	{
+		static AxisAlignedBox box;
+		RbxSubMesh* mesh = static_cast<RbxSubMesh*>(mShadowSubMesh ? mShadowSubMesh : getCurrentSubMesh());
+		Vector3 position = mTransform.getTrans();
+		Real radius = mesh->radius * 1.7f;
+		box.setExtents(position + Vector3(-radius, -radius, -radius), position + Vector3(radius, radius, radius));
+		return box;
+	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-
-namespace Ogre
-{
-const AxisAlignedBox& RbxSubEntity::getWorldBoundingBox(bool derive) const {
-	static AxisAlignedBox box;
-	RbxSubMesh* mesh = static_cast<RbxSubMesh*>(mShadowSubMesh ? mShadowSubMesh : getCurrentSubMesh());
-	Vector3 position = mTransform.getTrans();
-	Real radius = mesh->radius * 1.7f;
-	box.setExtents(position + Vector3(-radius, -radius, -radius), position + Vector3(radius, radius, radius));
-	return box;
-}
-}
-
-template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::ShadowRenderable *> >;
-template class std::vector<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> >;
-template class Ogre::VectorIterator<std::vector<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> > >;
-template class std::_Revranit<std::_Vector_const_iterator<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> >,std::iterator<std::random_access_iterator_tag,Ogre::ShadowRenderable *,int,Ogre::ShadowRenderable * const *,Ogre::ShadowRenderable * const &> >;
-template class std::_Revranit<std::_Vector_iterator<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> >,std::iterator<std::random_access_iterator_tag,Ogre::ShadowRenderable *,int,Ogre::ShadowRenderable * *,Ogre::ShadowRenderable * &> >;
-template class std::_Vector_const_iterator<Ogre::EdgeData::EdgeGroup,std::allocator<Ogre::EdgeData::EdgeGroup> >;
-template class std::_Vector_const_iterator<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> >;
-template class std::_Vector_iterator<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> >;
-template class std::reverse_iterator<std::_Vector_const_iterator<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> > >;
-template class std::reverse_iterator<std::_Vector_iterator<Ogre::ShadowRenderable *,std::allocator<Ogre::ShadowRenderable *> > >;
-template class std::vector<Ogre::EdgeData::EdgeGroup,std::allocator<Ogre::EdgeData::EdgeGroup> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::ShadowRenderable*> >;
+template class std::vector<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> >;
+template class Ogre::VectorIterator<std::vector<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> > >;
+template class std::_Revranit<
+    std::_Vector_const_iterator<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> >,
+    std::iterator<std::random_access_iterator_tag, Ogre::ShadowRenderable*, int, Ogre::ShadowRenderable* const*,
+        Ogre::ShadowRenderable* const&> >;
+template class std::_Revranit<std::_Vector_iterator<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> >,
+    std::iterator<std::random_access_iterator_tag, Ogre::ShadowRenderable*, int, Ogre::ShadowRenderable**,
+        Ogre::ShadowRenderable*&> >;
+template class std::_Vector_const_iterator<Ogre::EdgeData::EdgeGroup, std::allocator<Ogre::EdgeData::EdgeGroup> >;
+template class std::_Vector_const_iterator<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> >;
+template class std::_Vector_iterator<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> >;
+template class std::reverse_iterator<
+    std::_Vector_const_iterator<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> > >;
+template class std::reverse_iterator<
+    std::_Vector_iterator<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> > >;
+template class std::vector<Ogre::EdgeData::EdgeGroup, std::allocator<Ogre::EdgeData::EdgeGroup> >;

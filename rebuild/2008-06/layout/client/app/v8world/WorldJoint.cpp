@@ -6,27 +6,18 @@
 namespace RBX
 {
 	Joint::Joint(Primitive* prim0, Primitive* prim1, const G3D::CoordinateFrame& _jointCoord0,
-	             const G3D::CoordinateFrame& _jointCoord1)
-		: Edge(prim0, prim1),
-		  jointOwner(NULL),
-		  active(false)
+	    const G3D::CoordinateFrame& _jointCoord1)
+	    : Edge(prim0, prim1),
+	      jointOwner(NULL),
+	      active(false)
 	{
 		jointCoord0 = Math::snapToGrid(_jointCoord0, 0.1f);
 		jointCoord1 = Math::snapToGrid(_jointCoord1, 0.1f);
 	}
 
-	Joint::Joint()
-		: Edge(NULL, NULL),
-		  jointOwner(NULL),
-		  active(false),
-		  jointCoord0(),
-		  jointCoord1()
-	{
-	}
+	Joint::Joint() : Edge(NULL, NULL), jointOwner(NULL), active(false), jointCoord0(), jointCoord1() {}
 
-	Joint::~Joint()
-	{
-	}
+	Joint::~Joint() {}
 
 	void Joint::setPrimitive(int i, Primitive* p)
 	{

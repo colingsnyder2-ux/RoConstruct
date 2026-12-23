@@ -10,24 +10,26 @@
 namespace RBX
 {
 	// 0060e540
-	MegaDragger::MegaDragger(PartInstance* mousePartPtr, const std::vector<PVInstance*>& pvInstances, RootInstance* rootInstance)
-		: mousePart(shared_from(mousePartPtr)),
-		  dragParts(),
-		  joined(true),
-		  rootInstance(rootInstance),
-		  contactManager(rootInstance->getWorld()->getContactManager())
+	MegaDragger::MegaDragger(
+	    PartInstance* mousePartPtr, const std::vector<PVInstance*>& pvInstances, RootInstance* rootInstance)
+	    : mousePart(shared_from(mousePartPtr)),
+	      dragParts(),
+	      joined(true),
+	      rootInstance(rootInstance),
+	      contactManager(rootInstance->getWorld()->getContactManager())
 	{
 		DragUtilities::pvsToParts(pvInstances, dragParts);
 	}
 
 	// 0060e630 ??0MegaDragger@RBX@@QAE@PAVPartInstance@1@ABV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@PAVRootInstance@1@@Z
 	// (vector copy constructor 0060e450).
-	MegaDragger::MegaDragger(PartInstance* mousePartPtr, const std::vector<boost::weak_ptr<PartInstance> >& partArray, RootInstance* rootInstance)
-		: mousePart(shared_from(mousePartPtr)),
-		  dragParts(partArray),
-		  joined(true),
-		  rootInstance(rootInstance),
-		  contactManager(rootInstance->getWorld()->getContactManager())
+	MegaDragger::MegaDragger(PartInstance* mousePartPtr, const std::vector<boost::weak_ptr<PartInstance> >& partArray,
+	    RootInstance* rootInstance)
+	    : mousePart(shared_from(mousePartPtr)),
+	      dragParts(partArray),
+	      joined(true),
+	      rootInstance(rootInstance),
+	      contactManager(rootInstance->getWorld()->getContactManager())
 	{
 	}
 
@@ -77,7 +79,8 @@ namespace RBX
 		G3D::Vector3 result;
 		G3D::Array<Primitive*> primitives;
 		DragUtilities::partsToPrimitives(dragParts, primitives);
-		DragUtilities::hitObjectOrPlane(contactManager, MouseCommand::getUnitMouseRay(uiEvent, rootInstance), &primitives, result);
+		DragUtilities::hitObjectOrPlane(
+		    contactManager, MouseCommand::getUnitMouseRay(uiEvent, rootInstance), &primitives, result);
 		return result;
 	}
 
@@ -126,24 +129,26 @@ namespace RBX
 
 		Dragger::safeRotate(primitives, rotMatrix, contactManager);
 	}
-}
 
-namespace RBX {
-bool MegaDragger::mousePartAlive()
+	bool MegaDragger::mousePartAlive()
 	{
 		return PartInstance::nonNullInWorkspace(mousePart.lock());
 	}
-}
 
-namespace RBX {
-bool MegaDragger::anyDragPartAlive() { return DragUtilities::anyPartAlive(dragParts); }
-G3D::Vector3 MegaDragger::safeMoveAlongLine(const G3D::Vector3& delta) {
-    G3D::Array<Primitive*> primitives;
-    DragUtilities::partsToPrimitives(dragParts, primitives);
-    if (primitives.size() > 0) {
-        G3D::Vector3 result = Dragger::safeMoveAlongLine(primitives, delta, contactManager);
-        return result;
-    }
-    return G3D::Vector3::zero();
-}
+	bool MegaDragger::anyDragPartAlive()
+	{
+		return DragUtilities::anyPartAlive(dragParts);
+	}
+
+	G3D::Vector3 MegaDragger::safeMoveAlongLine(const G3D::Vector3& delta)
+	{
+		G3D::Array<Primitive*> primitives;
+		DragUtilities::partsToPrimitives(dragParts, primitives);
+		if (primitives.size() > 0)
+		{
+			G3D::Vector3 result = Dragger::safeMoveAlongLine(primitives, delta, contactManager);
+			return result;
+		}
+		return G3D::Vector3::zero();
+	}
 }

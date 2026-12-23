@@ -4,171 +4,133 @@
 #include "CRenderSettings.h"
 #include <stdlib.h>
 
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::GraphicsMode (CRenderSettings::*)() const,
-	void (CRenderSettings::*)(CRenderSettings::GraphicsMode),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::GraphicsMode (CRenderSettings::*)() const,
-	void (CRenderSettings::*)(CRenderSettings::GraphicsMode const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::GraphicsMode (CRenderSettings::*)(),
-	void (CRenderSettings::*)(CRenderSettings::GraphicsMode),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::GraphicsMode (CRenderSettings::*)(),
-	void (CRenderSettings::*)(CRenderSettings::GraphicsMode const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::GraphicsMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::GraphicsMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::GraphicsMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::GraphicsMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::GraphicsMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::GraphicsMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::GraphicsMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::GraphicsMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
 
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const,
-	void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const,
-	void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(),
-	void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(),
-	void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
 
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::BevelMode (CRenderSettings::*)() const,
-	void (CRenderSettings::*)(CRenderSettings::BevelMode),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::BevelMode (CRenderSettings::*)() const,
-	void (CRenderSettings::*)(CRenderSettings::BevelMode const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::BevelMode (CRenderSettings::*)(),
-	void (CRenderSettings::*)(CRenderSettings::BevelMode),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::BevelMode (CRenderSettings::*)(),
-	void (CRenderSettings::*)(CRenderSettings::BevelMode const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::BevelMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::BevelMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::BevelMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::BevelMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::BevelMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::BevelMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::BevelMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::BevelMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
 
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::ShadowMode (CRenderSettings::*)() const,
-	void (CRenderSettings::*)(CRenderSettings::ShadowMode),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::ShadowMode (CRenderSettings::*)() const,
-	void (CRenderSettings::*)(CRenderSettings::ShadowMode const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::ShadowMode (CRenderSettings::*)(),
-	void (CRenderSettings::*)(CRenderSettings::ShadowMode),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::ShadowMode (CRenderSettings::*)(),
-	void (CRenderSettings::*)(CRenderSettings::ShadowMode const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::ShadowMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::ShadowMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::ShadowMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::ShadowMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::ShadowMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::ShadowMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::ShadowMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::ShadowMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
 
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::AntialiasingMode (CRenderSettings::*)() const,
-	void (CRenderSettings::*)(CRenderSettings::AntialiasingMode),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::AntialiasingMode (CRenderSettings::*)() const,
-	void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::AntialiasingMode (CRenderSettings::*)(),
-	void (CRenderSettings::*)(CRenderSettings::AntialiasingMode),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::AntialiasingMode (CRenderSettings::*)(),
-	void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
 
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::AASamples (CRenderSettings::*)() const,
-	void (CRenderSettings::*)(CRenderSettings::AASamples),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::AASamples (CRenderSettings::*)() const,
-	void (CRenderSettings::*)(CRenderSettings::AASamples const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::AASamples (CRenderSettings::*)(),
-	void (CRenderSettings::*)(CRenderSettings::AASamples),
-	RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>::EnumPropDescriptor(
-	char const*,
-	char const*,
-	CRenderSettings::AASamples (CRenderSettings::*)(),
-	void (CRenderSettings::*)(CRenderSettings::AASamples const&),
-	RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AASamples (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::AASamples),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AASamples (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::AASamples const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AASamples (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AASamples),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AASamples (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AASamples const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
 
 // INFERRED: MSVCR90 import (called via indirect [0x802890]); not declared by the headers used here.
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 // INFERRED: this is std::vector<T*>::resize(n, val) with MSVC 2008 checked iterators.
 // Layout: +0 proxy/container, +0xc _Myfirst, +0x10 _Mylast.
-struct VecIter {
+struct VecIter
+{
 	void* proxy;
-	int*  ptr;
+	int* ptr;
 };
 
-struct PtrVector {
-	void* proxy;      // +0
-	int   pad[2];     // +4, +8
-	int*  first;      // +0xc
-	int*  last;       // +0x10
+struct PtrVector
+{
+	void* proxy; // +0
+	int pad[2];  // +4, +8
+	int* first;  // +0xc
+	int* last;   // +0x10
 };
 
 extern "C" int __fastcall fn_004c7a90(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
@@ -183,14 +145,16 @@ extern "C" void __fastcall fn_004c7d20(PtrVector* self, int unusedEdx, unsigned 
 	int* last = self->last;
 	unsigned int size = (unsigned int)(last - first);
 
-	if (newSize > size) {
+	if (newSize > size)
+	{
 		if (first > last)
 			_invalid_parameter_noinfo();
-		fn_004c7a90(self, 0, (int)self->proxy, (int)last,
-			(int)(newSize - (unsigned int)(self->last - self->first)), (int)&val);
+		fn_004c7a90(
+		    self, 0, (int)self->proxy, (int)last, (int)(newSize - (unsigned int)(self->last - self->first)), (int)&val);
 		return;
 	}
-	if (newSize < size) {
+	if (newSize < size)
+	{
 		if (first > last)
 			_invalid_parameter_noinfo();
 		void* proxy = self->proxy;
@@ -213,43 +177,61 @@ extern "C" void __fastcall fn_004c7d20(PtrVector* self, int unusedEdx, unsigned 
 // INFERRED: boost::multi_index::detail::ordered_index_node_impl::restore (+ inlined link).
 struct Local_004c9930_Node;
 
-struct Local_004c9930_ParentRef {
+struct Local_004c9930_ParentRef
+{
 	unsigned int* r;
-	operator Local_004c9930_Node*() const {
-		return (Local_004c9930_Node*)(*r & ~1u);
-	}
-	Local_004c9930_ParentRef& operator=(Local_004c9930_Node* p) {
+
+	operator Local_004c9930_Node*() const { return (Local_004c9930_Node*)(*r & ~1u); }
+
+	Local_004c9930_ParentRef& operator=(Local_004c9930_Node* p)
+	{
 		*r = (unsigned int)p | (*r & 1u);
 		return *this;
 	}
 };
 
-struct Local_004c9930_Node {
+struct Local_004c9930_Node
+{
 	unsigned int parentcolor_;
 	Local_004c9930_Node* left_;
 	Local_004c9930_Node* right_;
 
-	Local_004c9930_ParentRef parent() { Local_004c9930_ParentRef p; p.r = &parentcolor_; return p; }
+	Local_004c9930_ParentRef parent()
+	{
+		Local_004c9930_ParentRef p;
+		p.r = &parentcolor_;
+		return p;
+	}
+
 	Local_004c9930_Node*& left() { return left_; }
+
 	Local_004c9930_Node*& right() { return right_; }
 };
 
 extern "C" void fn_004c6710(Local_004c9930_Node*& x);
 extern "C" void fn_004c6870(Local_004c9930_Node* x, Local_004c9930_ParentRef root);
 
-static inline void link_node(Local_004c9930_Node* x, bool to_right, Local_004c9930_Node* position, Local_004c9930_Node* header)
+static inline void link_node(
+    Local_004c9930_Node* x, bool to_right, Local_004c9930_Node* position, Local_004c9930_Node* header)
 {
-	if (!to_right) {
+	if (!to_right)
+	{
 		position->left() = x;
-		if (position == header) {
+		if (position == header)
+		{
 			header->parent() = x;
 			header->right() = x;
-		} else if (position == header->left()) {
+		}
+		else if (position == header->left())
+		{
 			header->left() = x;
 		}
-	} else {
+	}
+	else
+	{
 		position->right() = x;
-		if (position == header->right()) {
+		if (position == header->right())
+		{
 			header->right() = x;
 		}
 	}
@@ -261,22 +243,21 @@ static inline void link_node(Local_004c9930_Node* x, bool to_right, Local_004c99
 
 extern "C" void fn_004c9930(Local_004c9930_Node* x, Local_004c9930_Node* position, Local_004c9930_Node* header)
 {
-	if (position->left() == 0 || position->left() == header) {
+	if (position->left() == 0 || position->left() == header)
+	{
 		link_node(x, false, position, header);
-	} else {
+	}
+	else
+	{
 		fn_004c6710(position);
 		link_node(x, true, position, header);
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
-    enum CRenderSettings::FrameRateManagerMode>;
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
-    enum CRenderSettings::AntialiasingMode>;
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::FrameRateManagerMode>;
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::AntialiasingMode>;
 
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::GraphicsMode>;
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::BevelMode>;
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::ShadowMode>;
-template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings,enum CRenderSettings::AASamples>;
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::GraphicsMode>;
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::BevelMode>;
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::ShadowMode>;
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::AASamples>;

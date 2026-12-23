@@ -8,7 +8,8 @@ namespace RBX
 {
 	namespace ViewNew
 	{
-		static void EndcapTransform(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex, const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
+		static void EndcapTransform(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex,
+		    const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
 		{
 			float scale;
 			if (fabs(vertex.y) >= fabs(vertex.x))
@@ -25,7 +26,8 @@ namespace RBX
 			return G3D::Vector2(v.x * invLength, v.y * invLength);
 		}
 
-		static void CylinderTransform(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex, const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
+		static void CylinderTransform(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex,
+		    const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
 		{
 			G3D::Vector2 direction = unitDirection(vertex.yz());
 			vertex.y = radius.x * direction.x;
@@ -33,9 +35,10 @@ namespace RBX
 			normal = G3D::Vector3(0.0f, direction.x, direction.y);
 		}
 
-		CylinderBuilder::CylinderBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, G3D::Vector3 size, RenderSurfaceTypes surfaceTypes, size_t slices)
-			: LevelBuilder(level, size, surfaceTypes),
-			  elements(std::max<size_t>(slices / 4, 1))
+		CylinderBuilder::CylinderBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level,
+		    G3D::Vector3 size, RenderSurfaceTypes surfaceTypes, size_t slices)
+		    : LevelBuilder(level, size, surfaceTypes),
+		      elements(std::max<size_t>(slices / 4, 1))
 		{
 		}
 
@@ -85,17 +88,20 @@ namespace RBX
 		CylinderAlongXMesh::CylinderAlongXMesh(const G3D::Vector3& size, NormalId decalFace)
 		{
 			meshKind = 3;
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level = new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
+			    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
 			levels.push_back(level);
 
 			CylinderBuilder builder(level, size, RenderSurfaceTypes(), 12);
 			builder.buildFace(decalFace, LevelBuilder::Decal);
 		}
 
-		CylinderAlongXMesh::CylinderAlongXMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
+		CylinderAlongXMesh::CylinderAlongXMesh(
+		    const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
 		{
 			meshKind = 3;
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level = new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
+			    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
 			levels.push_back(level);
 
 			CylinderBuilder builder(level, size, RenderSurfaceTypes(), 12);

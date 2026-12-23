@@ -8,22 +8,33 @@
 #include "util/Sound.h"
 #include "StandardVerbs.h"
 
-namespace RBX {
-void ShootTool::shoot(const UIEvent& input) {
- remaining=delay;
- PartInstance* head=Humanoid::getLocalHeadFromContext(workspace);
- if (head) {
-  if (!projectile) projectile=createProjectile();
-  // 0063e890 calls the release-shape shared_polymorphic_downcast wrapper.
-  boost::shared_ptr<PartInstance> part=boost::shared_polymorphic_downcast<PartInstance>(projectile->clone());
-  part->setParent(workspace);
-  part->getPrimitive()->setPV(launch(input,head->getCoordinateFrame()));
-  ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(static_cast<SoundType>(getShootSound()));
- }
-}
-}
+namespace RBX
+{
+	void ShootTool::shoot(const UIEvent& input)
+	{
+		remaining = delay;
+		PartInstance* head = Humanoid::getLocalHeadFromContext(workspace);
+		if (head)
+		{
+			if (!projectile)
+				projectile = createProjectile();
+			// 0063e890 calls the release-shape shared_polymorphic_downcast wrapper.
+			boost::shared_ptr<PartInstance> part =
+			    boost::shared_polymorphic_downcast<PartInstance>(projectile->clone());
+			part->setParent(workspace);
+			part->getPrimitive()->setPV(launch(input, head->getCoordinateFrame()));
+			ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(
+			    static_cast<SoundType>(getShootSound()));
+		}
+	}
 
-namespace RBX {
-char sSlingshotTool[] = "Slingshot";
-ShootTool::ShootTool(Workspace* w, bool enabled, int delay) : MouseCommand(w), enabled(enabled), delay(delay), remaining(0) {}
+	char sSlingshotTool[] = "Slingshot";
+
+	ShootTool::ShootTool(Workspace* w, bool enabled, int delay)
+	    : MouseCommand(w),
+	      enabled(enabled),
+	      delay(delay),
+	      remaining(0)
+	{
+	}
 }

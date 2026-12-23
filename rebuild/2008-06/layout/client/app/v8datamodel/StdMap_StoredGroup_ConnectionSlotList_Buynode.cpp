@@ -2,12 +2,54 @@
 #include "AppUnit558_2008/InstanceDescendantRemoving2008.h"
 #include "v8xml/XmlElement.h"
 #include <algorithm>
-#include "v8datamodel/MergeBinder2008.h"  // IReferenceBinder (announceID slot 0)
+#include "v8datamodel/MergeBinder2008.h" // IReferenceBinder (announceID slot 0)
 #include <boost/bind.hpp>
 
-template std::_Tree_nod<std::_Tmap_traits<boost::signals::detail::stored_group,std::list<boost::signals::detail::connection_slot_pair,std::allocator<boost::signals::detail::connection_slot_pair> >,boost::function2<bool,boost::signals::detail::stored_group,boost::signals::detail::stored_group,std::allocator<boost::function_base> >,std::allocator<std::pair<boost::signals::detail::stored_group const ,std::list<boost::signals::detail::connection_slot_pair,std::allocator<boost::signals::detail::connection_slot_pair> > > >,0> >::_Node * std::_Tree<std::_Tmap_traits<boost::signals::detail::stored_group,std::list<boost::signals::detail::connection_slot_pair,std::allocator<boost::signals::detail::connection_slot_pair> >,boost::function2<bool,boost::signals::detail::stored_group,boost::signals::detail::stored_group,std::allocator<boost::function_base> >,std::allocator<std::pair<boost::signals::detail::stored_group const ,std::list<boost::signals::detail::connection_slot_pair,std::allocator<boost::signals::detail::connection_slot_pair> > > >,0> >::_Buynode(
-	std::_Tree_nod<std::_Tmap_traits<boost::signals::detail::stored_group,std::list<boost::signals::detail::connection_slot_pair,std::allocator<boost::signals::detail::connection_slot_pair> >,boost::function2<bool,boost::signals::detail::stored_group,boost::signals::detail::stored_group,std::allocator<boost::function_base> >,std::allocator<std::pair<boost::signals::detail::stored_group const ,std::list<boost::signals::detail::connection_slot_pair,std::allocator<boost::signals::detail::connection_slot_pair> > > >,0> >::_Node *,
-	std::_Tree_nod<std::_Tmap_traits<boost::signals::detail::stored_group,std::list<boost::signals::detail::connection_slot_pair,std::allocator<boost::signals::detail::connection_slot_pair> >,boost::function2<bool,boost::signals::detail::stored_group,boost::signals::detail::stored_group,std::allocator<boost::function_base> >,std::allocator<std::pair<boost::signals::detail::stored_group const ,std::list<boost::signals::detail::connection_slot_pair,std::allocator<boost::signals::detail::connection_slot_pair> > > >,0> >::_Node *,
-	std::_Tree_nod<std::_Tmap_traits<boost::signals::detail::stored_group,std::list<boost::signals::detail::connection_slot_pair,std::allocator<boost::signals::detail::connection_slot_pair> >,boost::function2<bool,boost::signals::detail::stored_group,boost::signals::detail::stored_group,std::allocator<boost::function_base> >,std::allocator<std::pair<boost::signals::detail::stored_group const ,std::list<boost::signals::detail::connection_slot_pair,std::allocator<boost::signals::detail::connection_slot_pair> > > >,0> >::_Node *,
-	std::pair<boost::signals::detail::stored_group const ,std::list<boost::signals::detail::connection_slot_pair,std::allocator<boost::signals::detail::connection_slot_pair> > > const &,
-	char);
+template std::_Tree_nod<std::_Tmap_traits<boost::signals::detail::stored_group,
+    std::list<boost::signals::detail::connection_slot_pair,
+        std::allocator<boost::signals::detail::connection_slot_pair> >,
+    boost::function2<bool, boost::signals::detail::stored_group, boost::signals::detail::stored_group,
+        std::allocator<boost::function_base> >,
+    std::allocator<std::pair<boost::signals::detail::stored_group const,
+        std::list<boost::signals::detail::connection_slot_pair,
+            std::allocator<boost::signals::detail::connection_slot_pair> > > >,
+    0> >::_Node*
+std::_Tree<std::_Tmap_traits<boost::signals::detail::stored_group,
+    std::list<boost::signals::detail::connection_slot_pair,
+        std::allocator<boost::signals::detail::connection_slot_pair> >,
+    boost::function2<bool, boost::signals::detail::stored_group, boost::signals::detail::stored_group,
+        std::allocator<boost::function_base> >,
+    std::allocator<std::pair<boost::signals::detail::stored_group const,
+        std::list<boost::signals::detail::connection_slot_pair,
+            std::allocator<boost::signals::detail::connection_slot_pair> > > >,
+    0> >::_Buynode(std::_Tree_nod<std::_Tmap_traits<boost::signals::detail::stored_group,
+                       std::list<boost::signals::detail::connection_slot_pair,
+                           std::allocator<boost::signals::detail::connection_slot_pair> >,
+                       boost::function2<bool, boost::signals::detail::stored_group,
+                           boost::signals::detail::stored_group, std::allocator<boost::function_base> >,
+                       std::allocator<std::pair<boost::signals::detail::stored_group const,
+                           std::list<boost::signals::detail::connection_slot_pair,
+                               std::allocator<boost::signals::detail::connection_slot_pair> > > >,
+                       0> >::_Node*,
+    std::_Tree_nod<std::_Tmap_traits<boost::signals::detail::stored_group,
+        std::list<boost::signals::detail::connection_slot_pair,
+            std::allocator<boost::signals::detail::connection_slot_pair> >,
+        boost::function2<bool, boost::signals::detail::stored_group, boost::signals::detail::stored_group,
+            std::allocator<boost::function_base> >,
+        std::allocator<std::pair<boost::signals::detail::stored_group const,
+            std::list<boost::signals::detail::connection_slot_pair,
+                std::allocator<boost::signals::detail::connection_slot_pair> > > >,
+        0> >::_Node*,
+    std::_Tree_nod<std::_Tmap_traits<boost::signals::detail::stored_group,
+        std::list<boost::signals::detail::connection_slot_pair,
+            std::allocator<boost::signals::detail::connection_slot_pair> >,
+        boost::function2<bool, boost::signals::detail::stored_group, boost::signals::detail::stored_group,
+            std::allocator<boost::function_base> >,
+        std::allocator<std::pair<boost::signals::detail::stored_group const,
+            std::list<boost::signals::detail::connection_slot_pair,
+                std::allocator<boost::signals::detail::connection_slot_pair> > > >,
+        0> >::_Node*,
+    std::pair<boost::signals::detail::stored_group const,
+        std::list<boost::signals::detail::connection_slot_pair,
+            std::allocator<boost::signals::detail::connection_slot_pair> > > const&,
+    char);

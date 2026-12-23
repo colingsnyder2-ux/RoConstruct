@@ -14,7 +14,8 @@ namespace RBX
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, unsigned int value);
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const std::string& value);
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, std::string& value);
-		template<typename T> RakNet::BitStream& operator>>(RakNet::BitStream& stream, T& value);
+		template<typename T>
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, T& value);
 	}
 
 	namespace Reflection
@@ -30,17 +31,23 @@ namespace RBX
 		static int calcBits(unsigned int n)
 		{
 			int b = -1;
-			while (n > 0) { n >>= 1; ++b; }
+			while (n > 0)
+			{
+				n >>= 1;
+				++b;
+			}
 			return b + 1;
 		}
 
 		// 12-13: bodies are the real DescriptorDictionary<T> members (header Network/Replicator2008.h), no longer
 		// ClassDictionarySender/... stand-ins reached through link-line /alternatename (wasm has no such alias).
 
-		template<> void DescriptorDictionary<Reflection::ClassDescriptor>::send(RakNet::BitStream& out)
+		template<>
+		void DescriptorDictionary<Reflection::ClassDescriptor>::send(RakNet::BitStream& out)
 		{
 			out << (unsigned int)dictionary.size();
-			for (std::map<const Reflection::ClassDescriptor*, int>::const_iterator it = dictionary.begin(); it != dictionary.end(); ++it)
+			for (std::map<const Reflection::ClassDescriptor*, int>::const_iterator it = dictionary.begin();
+			    it != dictionary.end(); ++it)
 			{
 				out << (unsigned int)it->second;
 				std::string text = it->first->name.toString();
@@ -48,10 +55,12 @@ namespace RBX
 			}
 		}
 
-		template<> void DescriptorDictionary<Reflection::PropertyDescriptor>::send(RakNet::BitStream& out)
+		template<>
+		void DescriptorDictionary<Reflection::PropertyDescriptor>::send(RakNet::BitStream& out)
 		{
 			out << (unsigned int)dictionary.size();
-			for (std::map<const Reflection::PropertyDescriptor*, int>::const_iterator it = dictionary.begin(); it != dictionary.end(); ++it)
+			for (std::map<const Reflection::PropertyDescriptor*, int>::const_iterator it = dictionary.begin();
+			    it != dictionary.end(); ++it)
 			{
 				out << (unsigned int)it->second;
 				std::string text = it->first->owner.name.toString() + "." + it->first->name.toString();
@@ -59,7 +68,8 @@ namespace RBX
 			}
 		}
 
-		template<> void DescriptorDictionary<Reflection::ClassDescriptor>::Receiver::receive(RakNet::BitStream& in)
+		template<>
+		void DescriptorDictionary<Reflection::ClassDescriptor>::Receiver::receive(RakNet::BitStream& in)
 		{
 			unsigned int count = 0;
 			in >> count;
@@ -86,7 +96,8 @@ namespace RBX
 			receiveBits = calcBits((unsigned int)descriptors.size());
 		}
 
-		template<> void DescriptorDictionary<Reflection::PropertyDescriptor>::Receiver::receive(RakNet::BitStream& in)
+		template<>
+		void DescriptorDictionary<Reflection::PropertyDescriptor>::Receiver::receive(RakNet::BitStream& in)
 		{
 			unsigned int count = 0;
 			in >> count;
@@ -114,12 +125,18 @@ namespace RBX
 			receiveBits = calcBits((unsigned int)descriptors.size());
 		}
 
-		class Item { public: virtual ~Item() {} };
+		class Item
+		{
+		public:
+			virtual ~Item() {}
+		};
+
 		struct ItemPtr
 		{
 			boost::shared_ptr<Item> ptr;
 			ItemPtr(Item* p);
 		};
+
 		ItemPtr::ItemPtr(Item* p) : ptr(p) {}
 	}
 
@@ -129,5 +146,9 @@ namespace RBX
 		void* ptr;
 		bool operator!=(const InstanceIterator& other) const;
 	};
-	bool InstanceIterator::operator!=(const InstanceIterator& other) const { return ptr != other.ptr; }
+
+	bool InstanceIterator::operator!=(const InstanceIterator& other) const
+	{
+		return ptr != other.ptr;
+	}
 }

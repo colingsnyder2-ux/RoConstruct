@@ -25,10 +25,7 @@ namespace RBX
 
 		return JointKMultiplier * 960000.0f;
 	}
-}
 
-namespace RBX
-{
 	// 00649320
 	const float Constants::getElasticMultiplier(float elasticity)
 	{
@@ -87,8 +84,7 @@ namespace RBX
 				default:
 					return (float)size.z * 0.4f;
 				}
-			case 2:
-			{
+			case 2: {
 				int z = size.z;
 
 				switch (z)
@@ -121,8 +117,7 @@ namespace RBX
 
 		switch (y)
 		{
-		case 2:
-		{
+		case 2: {
 			int z = size.z;
 
 			switch (z)
@@ -140,8 +135,7 @@ namespace RBX
 				return value * 1.9f;
 			break;
 		}
-		case 3:
-		{
+		case 3: {
 			int z = size.z;
 
 			switch (z)
@@ -205,22 +199,31 @@ namespace RBX
 	{
 		return 1.0f / 30.0f;
 	}
-}
 
-namespace RBX
-{
 	const float Constants::kernelDt()
 	{
 		return 1.0f / 4560.0f;
 	}
-}
 
-namespace RBX
-{
-	const int Constants::uiStepsPerSec() { return 30; }
-	const int Constants::kernelStepsPerWorldStep() { return 19; }
-	const int Constants::kernelStepsPerUiStep() { return 152; }
-	const float Constants::worldDt() { return 1.0f / 240.0f; }
+	const int Constants::uiStepsPerSec()
+	{
+		return 30;
+	}
+
+	const int Constants::kernelStepsPerWorldStep()
+	{
+		return 19;
+	}
+
+	const int Constants::kernelStepsPerUiStep()
+	{
+		return 152;
+	}
+
+	const float Constants::worldDt()
+	{
+		return 1.0f / 240.0f;
+	}
 
 	int environmentalThrottleMode;
 }

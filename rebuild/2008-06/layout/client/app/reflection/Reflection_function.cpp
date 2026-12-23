@@ -7,8 +7,8 @@ namespace RBX
 	namespace Reflection
 	{
 		FunctionDescriptor::FunctionDescriptor(ClassDescriptor& classDescriptor, const char* name, Security security)
-			: MemberDescriptor(classDescriptor, name, "Function"),
-			  security(security)
+		    : MemberDescriptor(classDescriptor, name, "Function"),
+		      security(security)
 		{
 			classDescriptor.FunctionContainer::declare(this);
 		}

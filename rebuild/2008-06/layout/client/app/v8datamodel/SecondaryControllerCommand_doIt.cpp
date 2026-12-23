@@ -4,7 +4,11 @@
 
 namespace RBX
 {
-	inline const Name& Verb::getName() const { return name; }
+	inline const Name& Verb::getName() const
+	{
+		return name;
+	}
+
 	void recordCameraHistory(const char*, const Instance*);
 
 	void SecondaryControllerCommand::doIt(IDataState* state)

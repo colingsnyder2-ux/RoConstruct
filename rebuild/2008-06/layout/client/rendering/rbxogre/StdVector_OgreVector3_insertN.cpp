@@ -32,7 +32,5 @@
 #include <cmath>
 #include <cstdlib>
 
-template void std::vector<Ogre::Vector3,std::allocator<Ogre::Vector3> >::_Insert_n(
-	std::_Vector_const_iterator<Ogre::Vector3,std::allocator<Ogre::Vector3> >,
-	unsigned int,
-	Ogre::Vector3 const &);
+template void std::vector<Ogre::Vector3, std::allocator<Ogre::Vector3> >::_Insert_n(
+    std::_Vector_const_iterator<Ogre::Vector3, std::allocator<Ogre::Vector3> >, unsigned int, Ogre::Vector3 const&);

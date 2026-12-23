@@ -13,7 +13,7 @@ namespace RBX
 {
 	namespace LDraw2Lua
 	{
-		std::string resolveMapPath(const char*);   // 0055d0b0
+		std::string resolveMapPath(const char*); // 0055d0b0
 	}
 }
 
@@ -23,7 +23,7 @@ static const RBX::Name& utterance = RBX::Name::declare("utterance", -1);
 // 00657c40 (file-local, result in esi): the SafeChat tree file. INFERRED name: the
 static std::string safeChatFile()
 {
-	return RBX::LDraw2Lua::resolveMapPath("Fonts\\safechat.xml");   // 0084c1f0
+	return RBX::LDraw2Lua::resolveMapPath("Fonts\\safechat.xml"); // 0084c1f0
 }
 
 static boost::scoped_ptr<RBX::SafeChat> sing;
@@ -43,9 +43,7 @@ static void del(RBX::ChatOption* c)
 namespace RBX
 {
 	// 00658100
-	ChatOption::ChatOption()
-	{
-	}
+	ChatOption::ChatOption() {}
 
 	// 00658170: the text member is default-constructed (00658149-like call at 006581bd) and then assigned (006581cf)
 	ChatOption::ChatOption(std::string text)
@@ -63,7 +61,7 @@ namespace RBX
 	void SafeChat::loadChildren(ChatOption* parent, const XmlElement* parentElement)
 	{
 		for (const XmlElement* child = parentElement->findFirstChildByTag(utterance); child != NULL;
-			 child = parentElement->findNextChildWithSameTag(child))
+		    child = parentElement->findNextChildWithSameTag(child))
 		{
 			std::string text;
 			child->getValue(text);
@@ -116,21 +114,23 @@ namespace RBX
 
 // INFERRED: getSafeChatPath (name for 00657c40 chosen from the function's behavior)
 
-namespace RBX {
-namespace LDraw2Lua {
-std::string resolveMapPath(const char* path);
-}
-
-static __declspec(noinline) std::string getSafeChatPath()
+namespace RBX
 {
-    return LDraw2Lua::resolveMapPath("Fonts\\safechat.xml");
-}
+	namespace LDraw2Lua
+	{
+		std::string resolveMapPath(const char* path);
+	}
 
-void use(const char* path);
+	static __declspec(noinline) std::string getSafeChatPath()
+	{
+		return LDraw2Lua::resolveMapPath("Fonts\\safechat.xml");
+	}
 
-void loadSafeChat()
-{
-    std::string path = getSafeChatPath();
-    use(path.c_str());
-}
+	void use(const char* path);
+
+	void loadSafeChat()
+	{
+		std::string path = getSafeChatPath();
+		use(path.c_str());
+	}
 }

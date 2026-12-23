@@ -4,19 +4,22 @@
 #include <boost/shared_ptr.hpp>
 #include <G3D/System.h>
 #include <intrin.h>
-struct Table16 {
+
+struct Table16
+{
 	void* vptr;
-	int   count;
+	int count;
 	void* buffer;
-	int   capacity;
+	int capacity;
 };
 
 // INFERRED: the owning class is unknown. Layout is taken from the disassembly.
-struct Obj {
-	int     field0;   // +0x00
-	int     field4;   // +0x04
-	Table16 table;    // +0x08
-	int     field18;  // +0x18
+struct Obj
+{
+	int field0;    // +0x00
+	int field4;    // +0x04
+	Table16 table; // +0x08
+	int field18;   // +0x18
 };
 
 extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
@@ -25,46 +28,54 @@ extern "C" int __fastcall fn_004e7880(void* self, int unusedEdx, int a1);
 // INFERRED: vtable of the table type (unknown global at the original address 0x826c0c).
 
 // INFERRED: layouts reconstructed from the disassembly only; no headers were provided.
-struct SpCounted {
+struct SpCounted
+{
 	virtual void dispose();
 	virtual void destroy();
 	long use;
 	long weak;
 };
 
-struct SharedCount {
+struct SharedCount
+{
 	SpCounted* pi;
 };
 
-struct SlotImpl {
+struct SlotImpl
+{
 	char pad[0x1c];
 	struct SlotData* data;
 };
 
-struct SlotData {
+struct SlotData
+{
 	int unk0;
 	int unk4;
 	int unk8; // non-zero when the slot is still valid
 };
 
-struct Slot {
+struct Slot
+{
 	SlotImpl* impl; // [0]
 	int unk4;
 	char function[1]; // +8: the boost::function held by the slot
 };
 
-struct Connection {
+struct Connection
+{
 	int unk0;
 	void* weakPtr; // +4
 	void* weakCnt; // +8
 	bool blocked;  // +0xc
 };
 
-struct AnyHolder {
+struct AnyHolder
+{
 	virtual void destroyDeleting(int flags);
 };
 
-struct SignalOwner {
+struct SignalOwner
+{
 	void* impl; // [0]
 };
 
@@ -78,24 +89,32 @@ extern "C" int __fastcall fn_004d7e30(void* self, int unusedEdx);
 extern "C" char g_00826bfc[]; // Array<int> vtable
 
 // INFERRED: Array<int> as a 16-byte value (vtable + 3 dwords) copied via fn_004e7880
-struct Val {
+struct Val
+{
 	void* vt;
 	int a, b, c;
-	Val(const Val& o) { vt = (void*)g_00826bfc; fn_004e7880(this, 0, (int)&o); }
+
+	Val(const Val& o)
+	{
+		vt = (void*)g_00826bfc;
+		fn_004e7880(this, 0, (int)&o);
+	}
 };
 
-struct Node {
-	unsigned hash;   // +0
-	unsigned key;    // +4
-	Val value;       // +8
-	Node* next;      // +0x18
+struct Node
+{
+	unsigned hash; // +0
+	unsigned key;  // +4
+	Val value;     // +8
+	Node* next;    // +0x18
 };
 
 extern "C" int __fastcall fn_004e8a00(void* self, int unusedEdx, unsigned key, Val v, unsigned hash, Node* next);
 
 // INFERRED: exe ?malloc@System@G3D@@SAPAXI@Z: System is a class with static members
 
-struct EdgeTable {
+struct EdgeTable
+{
 	int unk0;
 	int count;         // +4
 	Node** bucket;     // +8
@@ -109,12 +128,16 @@ void EdgeTable::set(const unsigned& key, const Val& value)
 	unsigned hash = key;
 	unsigned idx = hash % nBuckets;
 	Node* n = bucket[idx];
-	if (!n) {
+	if (!n)
+	{
 		Node* nn = (Node*)G3D::System::malloc(0x1c);
-		if (nn) {
+		if (nn)
+		{
 			fn_004e8a00(nn, 0, key, value, hash, 0);
 			bucket[idx] = nn;
-		} else {
+		}
+		else
+		{
 			bucket[idx] = 0;
 		}
 		++count;
@@ -122,11 +145,14 @@ void EdgeTable::set(const unsigned& key, const Val& value)
 	}
 	int len = 1;
 	bool found = true;
-	for (;;) {
+	for (;;)
+	{
 		found = found && hash == n->hash;
-		if (hash == n->hash && n->key == hash) {
+		if (hash == n->hash && n->key == hash)
+		{
 			Val* v = &n->value;
-			if ((const Val*)v != &value) {
+			if ((const Val*)v != &value)
+			{
 				fn_004d7e30(v, 0);
 				fn_004e7880(v, 0, (int)&value);
 			}
@@ -134,14 +160,17 @@ void EdgeTable::set(const unsigned& key, const Val& value)
 		}
 		n = n->next;
 		++len;
-		if (!n) break;
+		if (!n)
+			break;
 	}
-	if (!found && len > 5 && (int)nBuckets < count * 20) {
+	if (!found && len > 5 && (int)nBuckets < count * 20)
+	{
 		resize(nBuckets * 2 + 1);
 	}
 	idx = hash % nBuckets;
 	Node* nn = (Node*)G3D::System::malloc(0x1c);
-	if (nn) {
+	if (nn)
+	{
 		fn_004e8a00(nn, 0, key, value, hash, bucket[idx]);
 	}
 	bucket[idx] = nn;
@@ -149,7 +178,8 @@ void EdgeTable::set(const unsigned& key, const Val& value)
 }
 
 // INFERRED: object layout: [0]=vptr/flag, [8..0x18) = 16-byte payload. Callee takes only a pointer to the first stack args.
-struct Fn4e9fa0Obj {
+struct Fn4e9fa0Obj
+{
 	const void* vptr;
 	int pad4;
 	int v[4];
@@ -163,14 +193,19 @@ extern "C" int fn_0060a2f0(int* out);
 extern "C" Fn4e9fa0Obj* __fastcall fn_004e9fa0(Fn4e9fa0Obj* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5)
 {
 	int buf[4];
-	buf[0] = a1; buf[1] = a2; buf[2] = a3; buf[3] = a4;
+	buf[0] = a1;
+	buf[1] = a2;
+	buf[2] = a3;
+	buf[3] = a4;
 	self->vptr = 0;
-	if ((char)fn_0060a2f0(buf) != 0) {
+	if ((char)fn_0060a2f0(buf) != 0)
+	{
 		self->vptr = 0;
 		return self;
 	}
 	int* p = self->v;
-	if (p) {
+	if (p)
+	{
 		p[0] = buf[0];
 		p[1] = buf[1];
 		p[2] = buf[2];

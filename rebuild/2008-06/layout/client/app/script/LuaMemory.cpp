@@ -9,24 +9,28 @@
 
 void LuaAllocator::getHeapStats(size_t& bytes, size_t& blocks) const
 {
-    bytes = heapSize;
-    blocks = heapCount;
+	bytes = heapSize;
+	blocks = heapCount;
 }
 
 // 005c8fa0
 
-namespace RBX {
-template<>
-void Stats::Item::formatValue<G3D::Stopwatch>(const G3D::Stopwatch& sw)
+namespace RBX
 {
-	val = sw.smoothElapsedTime();
-	if (sw.smoothElapsedTime() > 0) {
-		std::string t = Log::formatTime(sw.smoothElapsedTime());
-		sValue = G3D::format("%s (%.3gfps)", t.c_str(), 1.0 / sw.smoothElapsedTime());
-	} else {
-		sValue = Log::formatTime(sw.smoothElapsedTime());
+	template<>
+	void Stats::Item::formatValue<G3D::Stopwatch>(const G3D::Stopwatch& sw)
+	{
+		val = sw.smoothElapsedTime();
+		if (sw.smoothElapsedTime() > 0)
+		{
+			std::string t = Log::formatTime(sw.smoothElapsedTime());
+			sValue = G3D::format("%s (%.3gfps)", t.c_str(), 1.0 / sw.smoothElapsedTime());
+		}
+		else
+		{
+			sValue = Log::formatTime(sw.smoothElapsedTime());
+		}
 	}
-}
 
 }
 
@@ -49,7 +53,7 @@ void LuaAllocator::getHeapStats(size_t& heapSize, size_t& heapCount, size_t& max
 	maxHeapCount = this->maxHeapCount;
 }
 
-template <int a, int b>
+template<int a, int b>
 void* bucketRealloc(void* ptr, size_t osize, size_t nsize)
 {
 	void* result;
@@ -165,10 +169,7 @@ void* LuaAllocator::alloc(void* ptr, size_t osize, size_t nsize)
 	return result;
 }
 
-LuaAllocator::LuaAllocator()
-	: heapSize(0), heapCount(0), maxHeapSize(0), maxHeapCount(0)
-{
-}
+LuaAllocator::LuaAllocator() : heapSize(0), heapCount(0), maxHeapSize(0), maxHeapCount(0) {}
 
 void* LuaAllocator::alloc(void* ud, void* ptr, size_t osize, size_t nsize)
 {

@@ -33,9 +33,9 @@ namespace RBX
 			setRefValue(instance, sp.get());
 		}
 
-#define STG3_INST(X, Y) \
-	template bool RefPropDescriptor<X, Y>::isWriteOnly() const; \
-	template void RefPropDescriptor<X, Y>::getVariant(const DescribedBase*, Value&) const; \
+#define STG3_INST(X, Y)                                                                                                \
+	template bool RefPropDescriptor<X, Y>::isWriteOnly() const;                                                        \
+	template void RefPropDescriptor<X, Y>::getVariant(const DescribedBase*, Value&) const;                             \
 	template void RefPropDescriptor<X, Y>::setVariant(DescribedBase*, const Value&) const;
 
 		STG3_INST(Humanoid, PartInstance)

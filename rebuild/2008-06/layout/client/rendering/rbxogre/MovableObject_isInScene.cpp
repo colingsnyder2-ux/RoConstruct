@@ -3,17 +3,19 @@
 
 namespace Imp
 {
-struct MO {
-    __declspec(dllimport) virtual bool isInScene(void) const;
-};
+	struct MO
+	{
+		__declspec(dllimport) virtual bool isInScene(void) const;
+	};
 }
 
 namespace Ogre
 {
-class MovableObject {
-public:
-    virtual bool isInScene(void) const;
-};
+	class MovableObject
+	{
+	public:
+		virtual bool isInScene(void) const;
+	};
 
-// removed: MovableObject::isInScene comes from the rgmain.dll import.
+	// removed: MovableObject::isInScene comes from the rgmain.dll import.
 } // namespace Ogre

@@ -47,31 +47,27 @@ namespace RBX
 			{
 				if (lighting->ambientBottom != average)
 				{
-					rd->setLight(runningTotal, G3D::GLight::directional(direction, lighting->ambientBottom - average, false, true));
+					rd->setLight(runningTotal,
+					    G3D::GLight::directional(direction, lighting->ambientBottom - average, false, true));
 					runningTotal++;
 				}
 
 				if (lighting->ambientTop != average)
 				{
-					rd->setLight(runningTotal + 1, G3D::GLight::directional(G3D::Vector3::unitY(), lighting->ambientTop - average, false, true));
+					rd->setLight(runningTotal + 1,
+					    G3D::GLight::directional(G3D::Vector3::unitY(), lighting->ambientTop - average, false, true));
 				}
 			}
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Render
-	{
 		// 00504b60
 		void RenderScene::computeProxyArrays(G3D::RenderDevice* rd, const G3D::GCamera& camera)
 		{
 			renderStats.computeProxyArrays.tick();
 
-			clearProxyArrays();                      // 00504b00
-			allocateProxies(rd, camera);             // 00504290
-			classifyProxies();                       // 00503540
+			clearProxyArrays();          // 00504b00
+			allocateProxies(rd, camera); // 00504290
+			classifyProxies();           // 00503540
 
 			renderStats.sort.tick();
 
@@ -151,7 +147,8 @@ namespace RBX
 
 					if (effectSettings.alphaBlendShadowLights())
 					{
-						rd->setBlendFunc(G3D::RenderDevice::BLEND_ONE, G3D::RenderDevice::BLEND_ONE, G3D::RenderDevice::BLENDEQ_ADD);
+						rd->setBlendFunc(
+						    G3D::RenderDevice::BLEND_ONE, G3D::RenderDevice::BLEND_ONE, G3D::RenderDevice::BLENDEQ_ADD);
 						rd->enableLighting();
 						rd->setLight(0, current);
 					}
@@ -236,19 +233,13 @@ namespace RBX
 			renderStats.majorStateChanges = rd->debugNumMajorStateChanges();
 			renderStats.minorStateChanges = rd->debugNumMinorStateChanges();
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Render
-	{
 		bool SpecData::glLoaded = false;
 
 		static float getShaderModel()
 		{
 			if ((G3D::GLCaps::supports_GL_ARB_fragment_shader() && G3D::GLCaps::supports_GL_ARB_vertex_shader()) ||
-				(G3D::GLCaps::supports_GL_ARB_shader_objects() && G3D::GLCaps::supports_GL_ARB_shading_language_100()))
+			    (G3D::GLCaps::supports_GL_ARB_shader_objects() && G3D::GLCaps::supports_GL_ARB_shading_language_100()))
 				return 2.0f;
 
 			if (G3D::GLCaps::supports("GL_ATI_fragment_shader") || G3D::GLCaps::supports("GL_NV_fragement_program"))
@@ -314,8 +305,7 @@ namespace RBX
 			do
 			{
 				QueryPerformanceCounter(&EndCounter);
-			}
-			while (EndCounter.QuadPart - StartCounter.QuadPart < x);
+			} while (EndCounter.QuadPart - StartCounter.QuadPart < x);
 		}
 
 		void DelayOverhead(unsigned time)
@@ -333,14 +323,15 @@ namespace RBX
 			do
 			{
 				QueryPerformanceCounter(&EndCounter);
-			}
-			while (EndCounter.QuadPart - StartCounter.QuadPart == x);
+			} while (EndCounter.QuadPart - StartCounter.QuadPart == x);
 		}
 
 		std::string getCPUMake()
 		{
 			std::string cpu_name;
-			if (G3D::RegistryUtil::readString("HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\ProcessorNameString", cpu_name))
+			if (G3D::RegistryUtil::readString(
+			        "HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\ProcessorNameString",
+			        cpu_name))
 				return cpu_name;
 			else
 				return "?";
@@ -351,7 +342,8 @@ namespace RBX
 			int count = 0;
 			while (true)
 			{
-				std::string key = G3D::format("HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\%d", count);
+				std::string key =
+				    G3D::format("HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\%d", count);
 				if (!G3D::RegistryUtil::keyExists(key))
 					break;
 				++count;
@@ -363,7 +355,8 @@ namespace RBX
 		{
 			G3D::int32 speed;
 
-			if (G3D::RegistryUtil::readInt32("HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\~MHz", speed))
+			if (G3D::RegistryUtil::readInt32(
+			        "HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\~MHz", speed))
 			{
 				if (speed > 300)
 					return speed;

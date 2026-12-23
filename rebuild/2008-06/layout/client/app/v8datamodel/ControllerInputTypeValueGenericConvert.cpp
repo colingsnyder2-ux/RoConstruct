@@ -20,7 +20,8 @@ namespace RBX
 			{
 				boost::any_cast<std::string>(&value);
 			}
-			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<Controller::InputType>().tag.name.c_str()));
+			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(),
+			    Type::singleton<Controller::InputType>().tag.name.c_str()));
 		}
 	}
 }

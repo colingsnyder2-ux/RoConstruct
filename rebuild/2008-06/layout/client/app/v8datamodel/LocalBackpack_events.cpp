@@ -6,33 +6,39 @@
 
 namespace RBX
 {
-	LocalBackpack::LocalBackpack()
-		: lastRemovedIndex(-1)
+	LocalBackpack::LocalBackpack() : lastRemovedIndex(-1)
 	{
 		yLocation = Rect::BOTTOM;
 	}
-}
 
-namespace RBX
-{
 	const char sLocalBackpackItem[] = "LocalBackpackItem";
 	const char sLocalBackpack[] = "LocalBackpack";
 
 	// Template members the shared headers only declare (same definitions as Hopper.cpp / Team.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
-	template<class Class> Class* ServiceProvider::create(const Instance* context)
+	template<class Class>
+	Class* ServiceProvider::create(const Instance* context)
 	{
 		while (context)
 		{
@@ -50,9 +56,7 @@ namespace RBX
 	}
 
 	// ---- LocalBackpackItem ---------------------------------------------------------------------------------------
-	LocalBackpackItem::LocalBackpackItem()
-	{
-	}
+	LocalBackpackItem::LocalBackpackItem() {}
 
 	G3D::Vector2 LocalBackpackItem::getSize() const
 	{
@@ -65,14 +69,15 @@ namespace RBX
 		int fontSize = GuiRoot::normalizedFontSize(12);
 		Rect rect = getMyRect();
 		float side = rect.size().x * 0.2f;
-		Rect numberRect = Rect::fromLowSize(G3D::Vector2(rect.low.x + 2.0f, rect.high.y - 2.0f - side), G3D::Vector2(side, side));
+		Rect numberRect =
+		    Rect::fromLowSize(G3D::Vector2(rect.low.x + 2.0f, rect.high.y - 2.0f - side), G3D::Vector2(side, side));
 		adorn->rect2d(rect.toRect2D(), translucentBackdrop());
 		adorn->rect2d(numberRect.toRect2D(), G3D::Color3::gray());
 		{
 			G3D::Color4 fontColor(G3D::Color3::white());
 			int number = getParent()->findChildIndex(this) + 1;
 			adorn->drawFont2D(StringConverter<int>::convertToString(number), numberRect.center(), fontSize, fontColor,
-				G3D::Color4::clear(), Adorn::XALIGN_CENTER, Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
+			    G3D::Color4::clear(), Adorn::XALIGN_CENTER, Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
 		}
 		if (myItem.get())
 		{
@@ -136,7 +141,8 @@ namespace RBX
 			boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = children.read();
 			if (c)
 			{
-				for (std::vector<boost::shared_ptr<Instance> >::const_iterator iter = c->begin(); iter != c->end(); ++iter)
+				for (std::vector<boost::shared_ptr<Instance> >::const_iterator iter = c->begin(); iter != c->end();
+				    ++iter)
 				{
 					LocalBackpackItem* item = static_cast<LocalBackpackItem*>(iter->get());
 					if (item->getItem() != pendingClick.get())
@@ -305,32 +311,29 @@ namespace RBX
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *,
-    std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *,
-    std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *,
-    std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Network::Player,
-    RBX::Network::CharacterRemoving> *,std::allocator<RBX::Listener<RBX::Network::Player,
-    RBX::Network::CharacterRemoving> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *,
-    std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantAdded> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *,
-    std::allocator<RBX::Listener<RBX::Instance,RBX::DescendantRemoving> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *,
-    std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *,
-    std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *> >;
-template class std::vector<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *,
-    std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded> *> >;
-template class std::vector<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *,
-    std::allocator<RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving> *> >;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance, RBX::DescendantAdded>*,
+    std::allocator<RBX::Listener<RBX::Instance, RBX::DescendantAdded>*> >;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance, RBX::DescendantRemoving>*,
+    std::allocator<RBX::Listener<RBX::Instance, RBX::DescendantRemoving>*> >;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*,
+    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*> >;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*,
+    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::Instance, RBX::DescendantAdded>*,
+    std::allocator<RBX::Listener<RBX::Instance, RBX::DescendantAdded>*> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::Instance, RBX::DescendantRemoving>*,
+    std::allocator<RBX::Listener<RBX::Instance, RBX::DescendantRemoving>*> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*,
+    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*,
+    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*> >;
+template class std::vector<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*,
+    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*> >;
+template class std::vector<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*,
+    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*> >;
 
-template class RBX::Listener<RBX::Instance,RBX::DescendantAdded>;
-template class RBX::Listener<RBX::Instance,RBX::DescendantRemoving>;
-template class RBX::Listener<RBX::Network::Player,RBX::Network::CharacterAdded>;
-template class RBX::Listener<RBX::Network::Player,RBX::Network::CharacterRemoving>;
+template class RBX::Listener<RBX::Instance, RBX::DescendantAdded>;
+template class RBX::Listener<RBX::Instance, RBX::DescendantRemoving>;
+template class RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>;
+template class RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>;
 template class boost::shared_ptr<RBX::LocalBackpackItem>;

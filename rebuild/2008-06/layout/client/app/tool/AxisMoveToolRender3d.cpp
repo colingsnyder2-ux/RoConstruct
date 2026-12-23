@@ -8,15 +8,18 @@
 #include "v8datamodel/ICameraOwner.h"
 #include "util/Extents.h"
 #include "AppDraw/DrawAdorn.h"
+
 namespace RBX
 {
-void AxisMoveTool::render3dAdorn(Adorn* adorn) {
-    Extents box;
-    if (bounds(box)) {
-        G3D::CoordinateFrame frame(box.center());
-        G3D::Vector3 size = box.size();
-        DrawAdorn::handles3d(size, frame, adorn, HANDLE_MOVE,
-            workspace->getGCamera().getCoordinateFrame().translation);
-    }
-}
+	void AxisMoveTool::render3dAdorn(Adorn* adorn)
+	{
+		Extents box;
+		if (bounds(box))
+		{
+			G3D::CoordinateFrame frame(box.center());
+			G3D::Vector3 size = box.size();
+			DrawAdorn::handles3d(
+			    size, frame, adorn, HANDLE_MOVE, workspace->getGCamera().getCoordinateFrame().translation);
+		}
+	}
 }

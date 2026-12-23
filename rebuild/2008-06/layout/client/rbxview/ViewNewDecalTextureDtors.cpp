@@ -6,12 +6,8 @@ namespace RBX
 {
 	namespace ViewNew
 	{
-		Decal::~Decal()
-		{
-		}
+		Decal::~Decal() {}
 
-		Texture::~Texture()
-		{
-		}
+		Texture::~Texture() {}
 	}
 }

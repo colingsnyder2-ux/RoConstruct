@@ -7,18 +7,34 @@
 namespace RBX
 {
 	template<class Class, class Derived, const char* Name>
-	const RBX::Name& FactoryProduct<Class, Derived, Name>::className() { return RBX::Name::declare<Name>(); }
+	const RBX::Name& FactoryProduct<Class, Derived, Name>::className()
+	{
+		return RBX::Name::declare<Name>();
+	}
 
-	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
-	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
-	template<class Class> size_t ServiceProvider::getClassIndex()
+	template<class Class>
+	size_t ServiceProvider::doGetClassIndex()
+	{
+		static size_t index = newIndex();
+		return index;
+	}
+
+	template<class Class>
+	void ServiceProvider::callDoGetClassIndex()
+	{
+		doGetClassIndex<Class>();
+	}
+
+	template<class Class>
+	size_t ServiceProvider::getClassIndex()
 	{
 		static boost::once_flag flag = BOOST_ONCE_INIT;
 		boost::call_once(&callDoGetClassIndex<Class>, flag);
 		return doGetClassIndex<Class>();
 	}
 
-	template<class Class> Class* ServiceProvider::find() const
+	template<class Class>
+	Class* ServiceProvider::find() const
 	{
 		size_t index = getClassIndex<Class>();
 		Class* service;
@@ -41,7 +57,8 @@ namespace RBX
 		return service;
 	}
 
-	template<class Class> Class* ServiceProvider::create() const
+	template<class Class>
+	Class* ServiceProvider::create() const
 	{
 		Class* service = find<Class>();
 		if (service == NULL)
@@ -55,7 +72,8 @@ namespace RBX
 		return service;
 	}
 
-	template<class Class> Class* ServiceProvider::create(const Instance* context)
+	template<class Class>
+	Class* ServiceProvider::create(const Instance* context)
 	{
 		for (const Instance* instance = context; instance; instance = instance->getParent())
 		{
@@ -65,7 +83,7 @@ namespace RBX
 		return NULL;
 	}
 
-	template DebrisService* ServiceProvider::create<DebrisService>() const;                // 005d2670
+	template DebrisService* ServiceProvider::create<DebrisService>() const;                  // 005d2670
 	template DebrisService* ServiceProvider::create<DebrisService>(const Instance* context); // 005d2b30
-	template SpawnerService* ServiceProvider::create<SpawnerService>() const;              // 005d33a0
+	template SpawnerService* ServiceProvider::create<SpawnerService>() const;                // 005d33a0
 }

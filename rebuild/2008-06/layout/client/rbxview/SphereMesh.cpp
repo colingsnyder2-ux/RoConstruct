@@ -6,7 +6,8 @@ namespace RBX
 {
 	namespace ViewNew
 	{
-		static void SphereTransform(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex, const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
+		static void SphereTransform(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex,
+		    const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
 		{
 			G3D::Vector3 newNormal = vertex.direction();
 			normal = newNormal;
@@ -60,14 +61,17 @@ namespace RBX
 
 		SphereMesh::SphereMesh(const G3D::Vector3& size, NormalId decalFace)
 		{
-			if (false) {
-				G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> tempShadowLevel = new RenderBase::Mesh::Level(G3D::RenderDevice::TRIANGLES);
+			if (false)
+			{
+				G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> tempShadowLevel =
+				    new RenderBase::Mesh::Level(G3D::RenderDevice::TRIANGLES);
 				SphereBuilder builder(tempShadowLevel, size, RenderSurfaceTypes(), 3);
 				builder.build(LevelBuilder::Shadow);
 				computeShadowSurface(tempShadowLevel);
 			}
 
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level = new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
+			    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
 			levels.push_back(level);
 
 			SphereBuilder builder(level, size, RenderSurfaceTypes(), 6);
@@ -76,7 +80,8 @@ namespace RBX
 
 		SphereMesh::SphereMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
 		{
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level = new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
+			    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
 			levels.push_back(level);
 
 			SphereBuilder builder(level, size, RenderSurfaceTypes(), 6);

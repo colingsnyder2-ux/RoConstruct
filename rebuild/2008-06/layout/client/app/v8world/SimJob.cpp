@@ -1,19 +1,14 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
 #include "v8world/SimJob2008.h"
-#include <algorithm> // std::find for util/StlExtra.h (it does not include it)
+#include <algorithm>       // std::find for util/StlExtra.h (it does not include it)
 #include "util/StlExtra.h" // fastRemoveShort 005e5200 (registry: fastRemoveShort<Assembly*>, folded)
 
 namespace RBX
 {
-	SimJob::SimJob()
-	{
-	}
+	SimJob::SimJob() {}
 
-	AssemblySimJob::AssemblySimJob(Assembly* assembly)
-		: assembly(assembly)
-	{
-	}
+	AssemblySimJob::AssemblySimJob(Assembly* assembly) : assembly(assembly) {}
 
 	void Mechanism::stopTracking()
 	{
@@ -43,6 +38,6 @@ namespace RBX
 	}
 }
 
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Mechanism *> >;
-template class std::list<RBX::SimJob *,std::allocator<RBX::SimJob *> >;
-template class std::vector<RBX::Mechanism *,std::allocator<RBX::Mechanism *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Mechanism*> >;
+template class std::list<RBX::SimJob*, std::allocator<RBX::SimJob*> >;
+template class std::vector<RBX::Mechanism*, std::allocator<RBX::Mechanism*> >;

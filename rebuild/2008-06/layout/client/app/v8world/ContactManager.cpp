@@ -25,22 +25,23 @@ namespace RBX
 
 		switch (type0)
 		{
-			case Geometry::GEOMETRY_BALL:
+		case Geometry::GEOMETRY_BALL:
 			switch (type1)
 			{
-				case Geometry::GEOMETRY_BALL:
+			case Geometry::GEOMETRY_BALL:
 				return new BallBallContact(p0, p1);
-				case Geometry::GEOMETRY_BLOCK:
+			case Geometry::GEOMETRY_BLOCK:
 				return new BallBlockContact(p0, p1);
 			}
-			case Geometry::GEOMETRY_BLOCK:
+		case Geometry::GEOMETRY_BLOCK:
 			return new BlockBlockContact(p0, p1);
-			default:
+		default:
 			return NULL;
 		}
 	}
 
-	void ContactManager::getPrimitivesTouchingExtents(const Extents& extents, const Primitive* ignore, G3D::Array<Primitive*>& found)
+	void ContactManager::getPrimitivesTouchingExtents(
+	    const Extents& extents, const Primitive* ignore, G3D::Array<Primitive*>& found)
 	{
 		candidates.resize(0, false);
 		spatialHash->getPrimitivesTouchingExtents(extents, ignore, candidates);
@@ -48,19 +49,14 @@ namespace RBX
 		for (int i = 0; i < candidates.size(); ++i)
 		{
 			const Extents& bounds = candidates[i]->getFastFuzzyExtents();
-			if (!(extents.min().x > bounds.max().x) &&
-				!(extents.min().y > bounds.max().y) &&
-				!(extents.min().z > bounds.max().z) &&
-				!(extents.max().y < bounds.min().y) &&
-				!(extents.max().x < bounds.min().x) &&
-				!(extents.max().z < bounds.min().z))
+			if (!(extents.min().x > bounds.max().x) && !(extents.min().y > bounds.max().y) &&
+			    !(extents.min().z > bounds.max().z) && !(extents.max().y < bounds.min().y) &&
+			    !(extents.max().x < bounds.min().x) && !(extents.max().z < bounds.min().z))
 				found.append(candidates[i]);
 		}
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template void G3D::Array<RBX::Contact*>::resize(int, bool);
 template void G3D::Array<RBX::Contact*>::append(RBX::Contact* const&);
 
@@ -71,7 +67,8 @@ namespace RBX
 		spatialHash->onPrimitiveExtentsChanged(p);
 	}
 
-	bool ContactManager::intersectingOthers(Primitive* check, const std::set<Primitive*>& checkSet, float overlapIgnored)
+	bool ContactManager::intersectingOthers(
+	    Primitive* check, const std::set<Primitive*>& checkSet, float overlapIgnored)
 	{
 		for (Contact* cur = check->getFirstContact(); cur != NULL; cur = check->getNextContact(cur))
 		{
@@ -82,7 +79,7 @@ namespace RBX
 	}
 
 	Primitive* ContactManager::getHit(const G3D::Ray& worldRay, const G3D::Array<const Primitive*>* ignorePrim,
-		const HitTestFilter* filter, G3D::Vector3& hitPoint, bool& inside) const
+	    const HitTestFilter* filter, G3D::Vector3& hitPoint, bool& inside) const
 	{
 		world->update();
 
@@ -132,7 +129,7 @@ namespace RBX
 	}
 
 	Primitive* ContactManager::getHit(const G3D::Ray& worldRay, const std::vector<const Primitive*>* ignorePrim,
-		const HitTestFilter* filter, G3D::Vector3& hitPoint, bool& inside) const
+	    const HitTestFilter* filter, G3D::Vector3& hitPoint, bool& inside) const
 	{
 		G3D::Array<const Primitive*> tempIgnore;
 		tempIgnore = *ignorePrim;
@@ -158,11 +155,10 @@ namespace RBX
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-
-template class G3D::Array<RBX::Contact *>;
-template class G3D::Array<RBX::Primitive const *>;
-template class std::_Tree<std::_Tset_traits<RBX::Primitive *,std::less<RBX::Primitive *>,std::allocator<RBX::Primitive *>,0> >;
-template class std::allocator<RBX::Primitive *>;
-template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::Primitive *,std::less<RBX::Primitive *>,std::allocator<RBX::Primitive *>,0> >::_Node *>;
+template class G3D::Array<RBX::Contact*>;
+template class G3D::Array<RBX::Primitive const*>;
+template class std::_Tree<
+    std::_Tset_traits<RBX::Primitive*, std::less<RBX::Primitive*>, std::allocator<RBX::Primitive*>, 0> >;
+template class std::allocator<RBX::Primitive*>;
+template class std::allocator<std::_Tree_nod<
+    std::_Tset_traits<RBX::Primitive*, std::less<RBX::Primitive*>, std::allocator<RBX::Primitive*>, 0> >::_Node*>;

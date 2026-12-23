@@ -7,15 +7,15 @@
 
 std::string archiveFile(const char* file, std::string folder)
 {
-    ATL::CPath destination(file);
-    destination.RemoveFileSpec();
-    destination.Append(folder.c_str());
-    if (!destination.FileExists())
-        _mkdir(destination);
-    ATL::CPath filename(file);
-    filename.StripPath();
-    destination.Append(filename);
-    if (!MoveFileA(file, destination))
-        DeleteFileA(file);
-    return std::string(destination);
+	ATL::CPath destination(file);
+	destination.RemoveFileSpec();
+	destination.Append(folder.c_str());
+	if (!destination.FileExists())
+		_mkdir(destination);
+	ATL::CPath filename(file);
+	filename.StripPath();
+	destination.Append(filename);
+	if (!MoveFileA(file, destination))
+		DeleteFileA(file);
+	return std::string(destination);
 }

@@ -26,18 +26,20 @@ namespace RBX
 	namespace ViewNew
 	{
 		// 004dbbe0
-		ViewG3D::ViewG3D(boost::shared_ptr<DataModel> dataModel)
-			: ViewBase(dataModel)
+		ViewG3D::ViewG3D(boost::shared_ptr<DataModel> dataModel) : ViewBase(dataModel)
 		{
 			renderLibScene.reset(new Render::RenderScene);
 			textureManager.reset(new G3D::TextureManager(0xa00000));
 			sceneManager.reset(new RenderBase::AggregatingSceneManager(renderLibScene.get()));
 			materialFactory.reset(new MaterialFactory(textureManager.get()));
 			renderLibScene->setThrottle(0.f, 0.f, false, 0.f);
-			Lighting* lighting = ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get())); // 004b3870
-			lightingChangedConnection = Lighting::event_LightingChanged.connect(lighting, boost::bind(&ViewG3D::invalidateLighting, this, _1), 10);
+			Lighting* lighting =
+			    ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get())); // 004b3870
+			lightingChangedConnection = Lighting::event_LightingChanged.connect(
+			    lighting, boost::bind(&ViewG3D::invalidateLighting, this, _1), 10);
 			dataModel->getWorkspace()->visitDescendents(boost::bind(&ViewG3D::onWorkspaceDescendentAdded, this, _1));
-			workspaceDescendentAddedConnection = Instance::event_descendentAdded.connect(dataModel->getWorkspace(), boost::bind(&ViewG3D::onWorkspaceDescendentAdded, this, _1), 10);
+			workspaceDescendentAddedConnection = Instance::event_descendentAdded.connect(
+			    dataModel->getWorkspace(), boost::bind(&ViewG3D::onWorkspaceDescendentAdded, this, _1), 10);
 		}
 
 		// 004dc270
@@ -58,8 +60,8 @@ namespace RBX
 		void ViewG3D::suppressSkybox()
 		{
 			Lighting* lighting = ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get()));
-			renderLibScene->presetLighting(NULL, lighting->getSkyParameters(),
-			                               lighting->getAmbientTop(), lighting->getAmbientBottom());
+			renderLibScene->presetLighting(
+			    NULL, lighting->getSkyParameters(), lighting->getAmbientTop(), lighting->getAmbientBottom());
 			sky = NULL;
 			renderLibScene->colorClearValue = lighting->getClearColor();
 		}
@@ -84,7 +86,7 @@ namespace RBX
 	}
 }
 
-static int orderedCompare(const G3D::Vector3& a, const G3D::Vector3& b)   // 004dc360
+static int orderedCompare(const G3D::Vector3& a, const G3D::Vector3& b) // 004dc360
 {
 	if (a.x < b.x)
 		return -1;
@@ -115,12 +117,12 @@ inline bool Lookup::operator<(const Lookup& other) const
 		return true;
 	if (surfaceTypes.data > other.surfaceTypes.data)
 		return false;
-	if (color < other.color)       // an if statement: `return color < other.color` materializes the bool (setl)
+	if (color < other.color) // an if statement: `return color < other.color` materializes the bool (setl)
 		return true;
 	return false;
 }
 
-static void appendQuad(std::vector<unsigned short>& indices, int a, int b, int c, int d)   // 004de1d0
+static void appendQuad(std::vector<unsigned short>& indices, int a, int b, int c, int d) // 004de1d0
 {
 	indices.push_back(a);
 	indices.push_back(b);
@@ -141,14 +143,19 @@ namespace RBX
 		void BrickMesh::appendBevelQuad(RenderBase::Mesh::LevelRef& level, int a, int b, int c, int d, int* corners)
 		{
 			// The int corners bind to the unsigned append parameters through copies (the original copies all four).
-			corners[0] = allocVertex(visibleGeometry.vertexArray[a], visibleGeometry.normalArray[a], texCoordArray[a], true);
-			corners[1] = allocVertex(visibleGeometry.vertexArray[b], visibleGeometry.normalArray[b], texCoordArray[b], true);
-			corners[2] = allocVertex(visibleGeometry.vertexArray[c], visibleGeometry.normalArray[c], texCoordArray[c], true);
-			corners[3] = allocVertex(visibleGeometry.vertexArray[d], visibleGeometry.normalArray[d], texCoordArray[d], true);
+			corners[0] =
+			    allocVertex(visibleGeometry.vertexArray[a], visibleGeometry.normalArray[a], texCoordArray[a], true);
+			corners[1] =
+			    allocVertex(visibleGeometry.vertexArray[b], visibleGeometry.normalArray[b], texCoordArray[b], true);
+			corners[2] =
+			    allocVertex(visibleGeometry.vertexArray[c], visibleGeometry.normalArray[c], texCoordArray[c], true);
+			corners[3] =
+			    allocVertex(visibleGeometry.vertexArray[d], visibleGeometry.normalArray[d], texCoordArray[d], true);
 			level->indexArray.append(corners[0], corners[1], corners[2], corners[3]);
 		}
 
-		void buildShadowBox(const G3D::Vector3& halfSize, std::vector<G3D::Vector3>& vertices, std::vector<unsigned short>& indices)
+		void buildShadowBox(
+		    const G3D::Vector3& halfSize, std::vector<G3D::Vector3>& vertices, std::vector<unsigned short>& indices)
 		{
 			vertices.reserve(8);
 			indices.reserve(36);
@@ -204,14 +211,17 @@ namespace RBX
 template class G3D::ReferenceCountedPointer<G3D::Sky>;
 template Variations& std::map<Lookup, Variations>::operator[](const Lookup&);
 template class G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh>;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<Lookup const ,Variations> > >;
-template class std::_Tmap_traits<Lookup,Variations,std::less<Lookup>,std::allocator<std::pair<Lookup const ,Variations> >,0>;
-template class std::_Tree<std::_Tmap_traits<Lookup,Variations,std::less<Lookup>,std::allocator<std::pair<Lookup const ,Variations> >,0> >;
-template class std::_Vector_const_iterator<G3D::Vector3,std::allocator<G3D::Vector3> >;
-template class std::_Vector_const_iterator<unsigned short,std::allocator<unsigned short> >;
-template class std::_Vector_iterator<G3D::Vector3,std::allocator<G3D::Vector3> >;
-template class std::_Vector_iterator<unsigned short,std::allocator<unsigned short> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<Lookup,Variations,std::less<Lookup>,std::allocator<std::pair<Lookup const ,Variations> >,0> >::_Node *>;
-template class std::allocator<std::pair<Lookup const ,Variations> >;
-template class std::vector<G3D::Vector3,std::allocator<G3D::Vector3> >;
-template class std::vector<unsigned short,std::allocator<unsigned short> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<Lookup const, Variations> > >;
+template class std::_Tmap_traits<Lookup, Variations, std::less<Lookup>,
+    std::allocator<std::pair<Lookup const, Variations> >, 0>;
+template class std::_Tree<
+    std::_Tmap_traits<Lookup, Variations, std::less<Lookup>, std::allocator<std::pair<Lookup const, Variations> >, 0> >;
+template class std::_Vector_const_iterator<G3D::Vector3, std::allocator<G3D::Vector3> >;
+template class std::_Vector_const_iterator<unsigned short, std::allocator<unsigned short> >;
+template class std::_Vector_iterator<G3D::Vector3, std::allocator<G3D::Vector3> >;
+template class std::_Vector_iterator<unsigned short, std::allocator<unsigned short> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<Lookup, Variations, std::less<Lookup>,
+    std::allocator<std::pair<Lookup const, Variations> >, 0> >::_Node*>;
+template class std::allocator<std::pair<Lookup const, Variations> >;
+template class std::vector<G3D::Vector3, std::allocator<G3D::Vector3> >;
+template class std::vector<unsigned short, std::allocator<unsigned short> >;

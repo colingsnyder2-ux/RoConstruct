@@ -48,12 +48,18 @@ namespace RBX
 				for (int i = 0; i < indexArray.size(); ++i)
 				{
 					int k = indexArray[i] * 3;
-					if (minimum[0] > vertices[k]) minimum[0] = vertices[k];
-					if (minimum[1] > vertices[k + 1]) minimum[1] = vertices[k + 1];
-					if (minimum[2] > vertices[k + 2]) minimum[2] = vertices[k + 2];
-					if (maximum[0] < vertices[k]) maximum[0] = vertices[k];
-					if (maximum[1] < vertices[k + 1]) maximum[1] = vertices[k + 1];
-					if (maximum[2] < vertices[k + 2]) maximum[2] = vertices[k + 2];
+					if (minimum[0] > vertices[k])
+						minimum[0] = vertices[k];
+					if (minimum[1] > vertices[k + 1])
+						minimum[1] = vertices[k + 1];
+					if (minimum[2] > vertices[k + 2])
+						minimum[2] = vertices[k + 2];
+					if (maximum[0] < vertices[k])
+						maximum[0] = vertices[k];
+					if (maximum[1] < vertices[k + 1])
+						maximum[1] = vertices[k + 1];
+					if (maximum[2] < vertices[k + 2])
+						maximum[2] = vertices[k + 2];
 				}
 				bounds.setExtents(minimum[0], minimum[1], minimum[2], maximum[0], maximum[1], maximum[2]);
 			}
@@ -70,8 +76,8 @@ namespace RBX
 				float maximum[3];
 				float minimum[3];
 				subMesh = engine->createIndexed(&shadowVertices[0][0], shadowVertices.size(), NULL, NULL, NULL,
-				                                &shadowIndices[0], NULL, shadowIndices.size() / 3,
-				                                reinterpret_cast<Ogre::Vector3*>(minimum), reinterpret_cast<Ogre::Vector3*>(maximum));
+				    &shadowIndices[0], NULL, shadowIndices.size() / 3, reinterpret_cast<Ogre::Vector3*>(minimum),
+				    reinterpret_cast<Ogre::Vector3*>(maximum));
 			}
 		}
 
@@ -209,12 +215,11 @@ namespace RBX
 					}
 				}
 			}
-			subMesh = reinterpret_cast<Ogre::GeometryBuilder*>(engine)->createIndexed(
-				&verts[0], unique.size(), &normals[0], NULL, &texCoords[0],
-				engine->getUseLargeVertexBuffer() ? NULL : &ind16[0],
-				engine->getUseLargeVertexBuffer() ? &inds32[0] : NULL,
-				engine->getUseLargeVertexBuffer() ? inds32.size() / 3 : ind16.size() / 3,
-				reinterpret_cast<Ogre::Vector3*>(min), reinterpret_cast<Ogre::Vector3*>(max));
+			subMesh = reinterpret_cast<Ogre::GeometryBuilder*>(engine)->createIndexed(&verts[0], unique.size(),
+			    &normals[0], NULL, &texCoords[0], engine->getUseLargeVertexBuffer() ? NULL : &ind16[0],
+			    engine->getUseLargeVertexBuffer() ? &inds32[0] : NULL,
+			    engine->getUseLargeVertexBuffer() ? inds32.size() / 3 : ind16.size() / 3,
+			    reinterpret_cast<Ogre::Vector3*>(min), reinterpret_cast<Ogre::Vector3*>(max));
 			bounds.setMinimum(min[0], min[1], min[2]);
 			bounds.setMaximum(max[0], max[1], max[2]);
 			dirty = false;

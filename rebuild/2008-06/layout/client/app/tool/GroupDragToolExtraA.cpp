@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 // UNSPLIT CANDIDATE (2026-11-08): AppUnit660 tool family
 // Originals preserved.
@@ -19,30 +18,30 @@
 
 namespace RBX
 {
-	void floatERA::reset()                                   // 00666240
+	void floatERA::reset() // 00666240
 	{
 		avg = 0.0f;
 	}
 
-	float floatERA::pushAndGetAverage(float value)           // 00666250
+	float floatERA::pushAndGetAverage(float value) // 00666250
 	{
 		avg = (value - avg) * weight + avg;
 		return avg;
 	}
 
-	float floatERA::getAverage()                             // 00666270
+	float floatERA::getAverage() // 00666270
 	{
 		return avg;
 	}
 
-	void Vector3ERA::reset()                                 // 00666280: stores +0xc, +8, +4 in that order
+	void Vector3ERA::reset() // 00666280: stores +0xc, +8, +4 in that order
 	{
 		z = 0.0f;
 		y = 0.0f;
 		x = 0.0f;
 	}
 
-	G3D::Vector3 Vector3ERA::pushAndGetAverage(G3D::Vector3 value)   // 00666290
+	G3D::Vector3 Vector3ERA::pushAndGetAverage(G3D::Vector3 value) // 00666290
 	{
 		x = (value.x - x) * weight + x;
 		y = (value.y - y) * weight + y;
@@ -50,11 +49,12 @@ namespace RBX
 		return G3D::Vector3(x, y, z);
 	}
 
-	G3D::Vector3 Vector3ERA::getAverage()                    // 006662d0
+	G3D::Vector3 Vector3ERA::getAverage() // 006662d0
 	{
 		return G3D::Vector3(x, y, z);
 	}
 }
+
 // ---- END AppUnit660_2008ERA.cpp ----
 
 // ---- END AppUnit660_2008GroupDragTool.cpp ----
@@ -65,16 +65,18 @@ namespace RBX
 
 	char sPartDragTool[] = "PartDragTool";
 
-	template<> struct NativeToolText<PartDragTool>
+	template<>
+	struct NativeToolText<PartDragTool>
 	{
 		static const char* get() { return sPartDragTool; }
 	};
 
-	PartDragTool::PartDragTool(PartInstance* part, const G3D::Vector3& point, Workspace* workspace, boost::shared_ptr<Instance> decal)
-		: Named<MouseCommand, sPartDragTool>(workspace),
-		dragDecal(decal),
-		dragging(false),
-		hitWorld(point)
+	PartDragTool::PartDragTool(
+	    PartInstance* part, const G3D::Vector3& point, Workspace* workspace, boost::shared_ptr<Instance> decal)
+	    : Named<MouseCommand, sPartDragTool>(workspace),
+	      dragDecal(decal),
+	      dragging(false),
+	      hitWorld(point)
 	{
 		runDragger.reset(new RunDragger);
 		std::vector<PVInstance*> items;
@@ -82,9 +84,7 @@ namespace RBX
 		megaDragger.reset(new MegaDragger(part, items, static_cast<RootInstance*>(workspace)));
 	}
 
-	PartDragTool::~PartDragTool()
-	{
-	}
+	PartDragTool::~PartDragTool() {}
 
 	MouseCommand* PartDragTool::onMouseDown(const UIEvent& uiEvent)
 	{
@@ -132,11 +132,12 @@ namespace RBX
 			{
 				switch (uiEvent.key)
 				{
-					case SDLK_r:
+				case SDLK_r:
 					runDragger->rotatePart(megaDragger->getMousePart().lock().get());
 					break;
-					case SDLK_t:
-					runDragger->tiltPart(megaDragger->getMousePart().lock().get(), workspace->getCamera()->getCameraCoordinateFrame());
+				case SDLK_t:
+					runDragger->tiltPart(
+					    megaDragger->getMousePart().lock().get(), workspace->getCamera()->getCameraCoordinateFrame());
 					break;
 				}
 			}
@@ -152,23 +153,26 @@ namespace RBX
 	}
 #endif
 
-	template<> const Name& Named<MouseCommand, sPartDragTool>::getName() const
+	template<>
+	const Name& Named<MouseCommand, sPartDragTool>::getName() const
 	{
 		return NativeToolName<PartDragTool>::get();
 	}
 }
+
 // ---- END AppUnit660_2008PartDragTool.cpp ----
 
 namespace RBX
 {
-	G3D::Vector3 Units::kmsAccelerationToRbx(const G3D::Vector3& kmsAccel)   // 00660180
+	G3D::Vector3 Units::kmsAccelerationToRbx(const G3D::Vector3& kmsAccel) // 00660180
 	{
 		return kmsAccel * 20.0f;
 	}
 
-	float Units::kmsForceToRbx(float kmsForce)                                // 006601b0
+	float Units::kmsForceToRbx(float kmsForce) // 006601b0
 	{
 		return kmsForce * 20.0f;
 	}
 }
+
 // ---- END AppUnit660_2008Units.cpp ----

@@ -47,8 +47,8 @@ namespace RBX
 
 			ServiceClient<Selection> selection(workspace);
 
-			if (!input->keyDown(SDLK_RSHIFT) && !input->keyDown(SDLK_LSHIFT) &&
-				!input->keyDown(SDLK_RCTRL) && !input->keyDown(SDLK_LCTRL))
+			if (!input->keyDown(SDLK_RSHIFT) && !input->keyDown(SDLK_LSHIFT) && !input->keyDown(SDLK_RCTRL) &&
+			    !input->keyDown(SDLK_LCTRL))
 			{
 				boost::shared_ptr<Decal> decal;
 				if (selection->isSelected(top))
@@ -60,7 +60,7 @@ namespace RBX
 					selection->setSelection(top);
 				}
 				{
-					ServiceClient<FilteredSelection<Instance>> instanceSelection(workspace);
+					ServiceClient<FilteredSelection<Instance> > instanceSelection(workspace);
 					return DragTool::onMouseDown(part, hitWorld, instanceSelection->items(), uiEvent, workspace, decal);
 				}
 			}
@@ -81,45 +81,65 @@ namespace RBX
 		}
 	}
 
-}
+	template<class Class>
+	size_t ServiceProvider::doGetClassIndex()
+	{
+		static size_t index = newIndex();
+		return index;
+	}
 
-namespace RBX {
-template<class Class> size_t ServiceProvider::doGetClassIndex() {
-    static size_t index = newIndex();
-    return index;
-}
-template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
-template<class Class> size_t ServiceProvider::getClassIndex() {
-    static boost::once_flag flag = BOOST_ONCE_INIT;
-    boost::call_once(&callDoGetClassIndex<Class>, flag);
-    return doGetClassIndex<Class>();
-}
-template<class Class> Class* ServiceProvider::find() const {
-    size_t index = getClassIndex<Class>();
-    if (index + 1 > serviceArray.size()) serviceArray.resize(index + 1);
-    else {
-        Class* service = static_cast<Class*>(serviceArray[index].get());
-        if (service) return service;
-    }
-    if (true) return NULL;
-    boost::shared_ptr<Instance> item;
-    if (!item) return NULL;
-    serviceArray[index] = item;
-    return static_cast<Class*>(item.get());
-}
-// 00617340
-template<class Class> Class* ServiceProvider::create() const {
-    Class* service = find<Class>();
-    if (!service) {
-        boost::shared_ptr<Class> value = Creatable<Instance>::create<Class>();
-        service = value.get();
-        size_t index = getClassIndex<Class>();
-        serviceArray[index] = value;
-        service->setParent(const_cast<ServiceProvider*>(this));
-    }
-    return service;
-}
-// 006173f0
+	template<class Class>
+	void ServiceProvider::callDoGetClassIndex()
+	{
+		doGetClassIndex<Class>();
+	}
+
+	template<class Class>
+	size_t ServiceProvider::getClassIndex()
+	{
+		static boost::once_flag flag = BOOST_ONCE_INIT;
+		boost::call_once(&callDoGetClassIndex<Class>, flag);
+		return doGetClassIndex<Class>();
+	}
+
+	template<class Class>
+	Class* ServiceProvider::find() const
+	{
+		size_t index = getClassIndex<Class>();
+		if (index + 1 > serviceArray.size())
+			serviceArray.resize(index + 1);
+		else
+		{
+			Class* service = static_cast<Class*>(serviceArray[index].get());
+			if (service)
+				return service;
+		}
+		if (true)
+			return NULL;
+		boost::shared_ptr<Instance> item;
+		if (!item)
+			return NULL;
+		serviceArray[index] = item;
+		return static_cast<Class*>(item.get());
+	}
+
+	// 00617340
+	template<class Class>
+	Class* ServiceProvider::create() const
+	{
+		Class* service = find<Class>();
+		if (!service)
+		{
+			boost::shared_ptr<Class> value = Creatable<Instance>::create<Class>();
+			service = value.get();
+			size_t index = getClassIndex<Class>();
+			serviceArray[index] = value;
+			service->setParent(const_cast<ServiceProvider*>(this));
+		}
+		return service;
+	}
+
+	// 006173f0
 }
 
 // 00616da0: explicit instantiation of the class the body at 00616da0 stores the vftable of (RTTI identity)
@@ -132,7 +152,9 @@ template void RBX::Name::callDoDeclare<RBX::sGroupDragTool>();
 template class RBX::FilteredSelection<class RBX::Instance>;
 template class RBX::FilteredSelection<class RBX::Instance>;
 template void RBX::Name::callDoDeclare<RBX::sGlue>();
-namespace RBX {
-template FilteredSelection<Instance>* ServiceProvider::find<FilteredSelection<Instance> >() const;
-template FilteredSelection<Instance>* ServiceProvider::create<FilteredSelection<Instance> >() const;
+
+namespace RBX
+{
+	template FilteredSelection<Instance>* ServiceProvider::find<FilteredSelection<Instance> >() const;
+	template FilteredSelection<Instance>* ServiceProvider::create<FilteredSelection<Instance> >() const;
 }

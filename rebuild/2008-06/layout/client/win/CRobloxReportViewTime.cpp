@@ -5,15 +5,16 @@
 
 CString f(bool includeDate)
 {
-    SYSTEMTIME time;
-    char buffer[256];
-    GetLocalTime(&time);
-    CString result;
-    if (includeDate) {
-        sprintf(buffer, "%02u.%02u.%u", (unsigned)time.wDay, (unsigned)time.wMonth, (unsigned)time.wYear);
-        result = result + buffer;
-    }
-    sprintf(buffer, "%02u_%02u_%03u", (unsigned)time.wHour, (unsigned)time.wMinute, (unsigned)time.wMilliseconds);
-    result = result + buffer;
-    return result;
+	SYSTEMTIME time;
+	char buffer[256];
+	GetLocalTime(&time);
+	CString result;
+	if (includeDate)
+	{
+		sprintf(buffer, "%02u.%02u.%u", (unsigned)time.wDay, (unsigned)time.wMonth, (unsigned)time.wYear);
+		result = result + buffer;
+	}
+	sprintf(buffer, "%02u_%02u_%03u", (unsigned)time.wHour, (unsigned)time.wMinute, (unsigned)time.wMilliseconds);
+	result = result + buffer;
+	return result;
 }

@@ -5,14 +5,15 @@
 
 namespace RBX
 {
-namespace Reflection
-{
-template<>
-bool TypedPropertyDescriptor<G3D::CoordinateFrame>::setStringValue(DescribedBase* instance, const std::string& text) const
-{
-	hasStringValue();
-	return false;
-}
+	namespace Reflection
+	{
+		template<>
+		bool TypedPropertyDescriptor<G3D::CoordinateFrame>::setStringValue(
+		    DescribedBase* instance, const std::string& text) const
+		{
+			hasStringValue();
+			return false;
+		}
 
-}
+	}
 }

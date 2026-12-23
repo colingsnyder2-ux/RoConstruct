@@ -5,13 +5,14 @@
 
 namespace RBX
 {
-namespace Reflection
-{
-template<>
-std::string TypedPropertyDescriptor<boost::shared_ptr<DescribedBase> >::getStringValue(const DescribedBase* instance) const
-{
-	return PropertyDescriptor::getStringValue(instance);
-}
+	namespace Reflection
+	{
+		template<>
+		std::string TypedPropertyDescriptor<boost::shared_ptr<DescribedBase> >::getStringValue(
+		    const DescribedBase* instance) const
+		{
+			return PropertyDescriptor::getStringValue(instance);
+		}
 
-}
+	}
 }

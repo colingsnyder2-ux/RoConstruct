@@ -40,9 +40,6 @@ namespace RBX
 
 		G3D::Sphere sphere(G3D::Vector3::zero(), realRadius);
 		return G3D::CollisionDetection::collisionTimeForMovingPointFixedSphere(
-			rayInMe.origin,
-			rayInMe.direction,
-			sphere,
-			localHitPoint) != G3D::inf();
+		           rayInMe.origin, rayInMe.direction, sphere, localHitPoint) != G3D::inf();
 	}
 }

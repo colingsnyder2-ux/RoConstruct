@@ -1,9 +1,13 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: G3D-style Array<Vector4> append(const T&) with aliasing guard; layout {data,size,capacity}.
 
-struct Vec4 { float x, y, z, w; };
+struct Vec4
+{
+	float x, y, z, w;
+};
 
-struct Vec4Array {
+struct Vec4Array
+{
 	Vec4* data;
 	int size;
 	int capacity;
@@ -14,9 +18,11 @@ extern "C" void __fastcall fn_0048a7c0(Vec4Array* self, int unusedEdx, int newSi
 
 extern "C" void __fastcall fn_0048ae50(Vec4Array* self, int unusedEdx, const Vec4* v)
 {
-	if (self->size < self->capacity) {
+	if (self->size < self->capacity)
+	{
 		Vec4* slot = self->data + self->size;
-		if (slot) {
+		if (slot)
+		{
 			slot->x = v->x;
 			slot->y = v->y;
 			slot->z = v->z;
@@ -26,7 +32,8 @@ extern "C" void __fastcall fn_0048ae50(Vec4Array* self, int unusedEdx, const Vec
 		return;
 	}
 
-	if (v >= self->data && v < self->data + self->size) {
+	if (v >= self->data && v < self->data + self->size)
+	{
 		// value lives inside the buffer that is about to be reallocated: copy first
 		Vec4 tmp = *v;
 		fn_0048ae50(self, 0, &tmp);
@@ -42,12 +49,30 @@ extern "C" void __fastcall fn_0048ae50(Vec4Array* self, int unusedEdx, const Vec
 }
 
 // INFERRED: signature from the disassembly (thiscall, 3 stack args, ret 0xc); the arg types are guesses.
-struct Vec2 { float x, y; };
-struct Vec2i16 { short x, y; };
+struct Vec2
+{
+	float x, y;
+};
+
+struct Vec2i16
+{
+	short x, y;
+};
 
 // INFERRED: callee at +0xc in the vtable of the object at [arg+0x18]; takes (ptr, Vector2int16*).
-struct Target { virtual void v0(); virtual void v1(); virtual void v2(); virtual void set(void* sub, Vec2i16* v); };
-struct Holder { char pad[0x18]; Target* target; };
+struct Target
+{
+	virtual void v0();
+	virtual void v1();
+	virtual void v2();
+	virtual void set(void* sub, Vec2i16* v);
+};
+
+struct Holder
+{
+	char pad[0x18];
+	Target* target;
+};
 
 // G3D::Vector2int16::Vector2int16(const Vector2&)
 extern "C" void __fastcall fn_005122d0(Vec2i16* self, int unusedEdx, const Vec2* v);
@@ -65,7 +90,8 @@ extern "C" void __fastcall fn_0048b8a0(char* self, int unusedEdx, const Vec2* pa
 
 extern "C" long __cdecl _InterlockedDecrement(volatile long*);
 
-struct Control {
+struct Control
+{
 	virtual void unused();
 	virtual void dispose();
 	virtual void destroy();
@@ -76,14 +102,16 @@ struct Control {
 
 __forceinline void Control::release()
 {
-	if (_InterlockedDecrement(&strong) == 0) {
+	if (_InterlockedDecrement(&strong) == 0)
+	{
 		dispose();
 		if (_InterlockedDecrement(&weak) == 0)
 			destroy();
 	}
 }
 
-struct S {
+struct S
+{
 	void* pointer;
 };
 
@@ -91,9 +119,8 @@ struct S {
 extern "C" int __stdcall fn_0048e3b0(unsigned long* a1);
 
 // INFERRED: the 5 stack dwords form a record: 3 words, a ref-count control block pointer, and a trailing dword
-extern "C" S* __fastcall fn_0048e5d0(S* self, int unusedEdx,
-	unsigned long a1, unsigned long a2, unsigned long a3,
-	Control* control, unsigned long last)
+extern "C" S* __fastcall fn_0048e5d0(
+    S* self, int unusedEdx, unsigned long a1, unsigned long a2, unsigned long a3, Control* control, unsigned long last)
 {
 	self->pointer = 0;
 	fn_0048e3b0(&a1);
@@ -121,7 +148,8 @@ extern "C" void* __fastcall fn_0048e620(void* self, int unusedEdx)
 	volatile int dummy = 0; // INFERRED: dead local stored to [esp+4]
 	(void)dummy;
 	const char* p = s;
-	while (*p++ != '\0') {
+	while (*p++ != '\0')
+	{
 	}
 	const char* end = s + (p - (s + 1));
 	fn_0048d9e0(obj, 0, (int)s, (int)end);
@@ -131,12 +159,17 @@ extern "C" void* __fastcall fn_0048e620(void* self, int unusedEdx)
 // INFERRED: Src/Dst are opaque polymorphic types; real names unknown (TDs 0x92907c / 0x92e15c).
 // Src has a parent pointer at +0x104 (vptr + 0x100 bytes of unknown members).
 struct Dst;
-struct Src {
+
+struct Src
+{
 	virtual ~Src() {}
+
 	char pad[0x100];
 	Src* parent; // +0x104
 };
-struct Dst : Src {
+
+struct Dst : Src
+{
 };
 
 extern "C" void* __fastcall fn_004530f0(Dst* self, int unusedEdx);
@@ -144,7 +177,8 @@ extern "C" void* __fastcall fn_004530f0(Dst* self, int unusedEdx);
 // INFERRED: cdecl; walks the parent chain to the first Dst ancestor-or-self, then tail-calls fn_004530f0.
 extern "C" void* fn_00492e00(Src* node)
 {
-	for (; node; node = node->parent) {
+	for (; node; node = node->parent)
+	{
 		Dst* d = dynamic_cast<Dst*>(node);
 		if (d)
 			return fn_004530f0(d, 0);
@@ -157,9 +191,11 @@ extern "C" void* fn_00492e00(Src* node)
 // INFERRED: minimal stand-in for boost::any; only the templated operator= is needed.
 namespace boost
 {
-	class any {
+	class any
+	{
 	public:
-		template<class T> any& operator=(const T& rhs);
+		template<class T>
+		any& operator=(const T& rhs);
 		void* content;
 	};
 }
@@ -167,18 +203,26 @@ namespace boost
 namespace RBX
 {
 	class Instance;
+
 	namespace Reflection
 	{
-		class Type {
+		class Type
+		{
 		public:
-			template<class T> static const Type& singleton();
+			template<class T>
+			static const Type& singleton();
 		};
-		struct Value {
+
+		struct Value
+		{
 			const Type* type;
-			boost::any  value;
-			template<class T> T& convert();
+			boost::any value;
+			template<class T>
+			T& convert();
+
 			// INFERRED: inline setter storing type then value
-			template<class T> void set(const T& v)
+			template<class T>
+			void set(const T& v)
 			{
 				type = &Type::singleton<T>();
 				value = v;
@@ -192,19 +236,22 @@ using RBX::Reflection::Value;
 using RBX::Reflection::Type;
 
 // INFERRED: target object type; the bound method takes and returns shared_ptr<Instance> by value.
-struct ObjThis {
+struct ObjThis
+{
 	boost::shared_ptr<Instance> method(boost::shared_ptr<Instance> a);
 };
+
 typedef boost::shared_ptr<Instance> (ObjThis::*InstFn)(boost::shared_ptr<Instance>);
 
 // INFERRED: member-function descriptor with the method pointer at +0x38 and this-adjust at +0x3c
-struct MemberFnDesc {
-	char       pad[0x38];
-	InstFn     fn;
-	int        thisAdjust;
+struct MemberFnDesc
+{
+	char pad[0x38];
+	InstFn fn;
+	int thisAdjust;
 };
 
 extern "C" void __fastcall fn_0049b810(MemberFnDesc* self, int unusedEdx, char* obj, Value* result, Value* arg)
 {
-	result->set(((ObjThis*)(obj + self->thisAdjust)->*(self->fn))(arg->convert< boost::shared_ptr<Instance> >()));
+	result->set(((ObjThis*)(obj + self->thisAdjust)->*(self->fn))(arg->convert<boost::shared_ptr<Instance> >()));
 }

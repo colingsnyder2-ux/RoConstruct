@@ -7,9 +7,11 @@
 #include <memory>
 
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx, bool>,
-	boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > > InvalidateLightingBind;
+    boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > >
+    InvalidateLightingBind;
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx, boost::shared_ptr<RBX::Instance> >,
-	boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > > DescendantAddedBind;
+    boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > >
+    DescendantAddedBind;
 
 template std::auto_ptr<RBX::RenderBase::SceneManager>::~auto_ptr();
 template std::auto_ptr<RBX::ViewNew::MaterialFactory>::~auto_ptr();

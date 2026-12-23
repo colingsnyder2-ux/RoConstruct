@@ -1,64 +1,153 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <intrin.h>
+
 namespace boost
 {
 	namespace detail
 	{
-		struct sp_counted_base {
+		struct sp_counted_base
+		{
 			virtual ~sp_counted_base() {}
-			virtual void dispose()=0;
-			virtual void destroy(){delete this;}
-			long use_count_,weak_count_;
-			void weak_release(){if(_InterlockedDecrement(&weak_count_)==0)destroy();}
-			void release(){if(_InterlockedDecrement(&use_count_)==0){dispose();weak_release();}}
+
+			virtual void dispose() = 0;
+
+			virtual void destroy() { delete this; }
+
+			long use_count_, weak_count_;
+
+			void weak_release()
+			{
+				if (_InterlockedDecrement(&weak_count_) == 0)
+					destroy();
+			}
+
+			void release()
+			{
+				if (_InterlockedDecrement(&use_count_) == 0)
+				{
+					dispose();
+					weak_release();
+				}
+			}
 		};
-		struct shared_count {
+
+		struct shared_count
+		{
 			sp_counted_base* pi_;
-			shared_count():pi_(0){}
-			shared_count& operator=(const shared_count& r){sp_counted_base* tmp=r.pi_;if(tmp!=pi_){if(tmp)_InterlockedIncrement(&tmp->use_count_);if(pi_)pi_->release();pi_=tmp;}return *this;}
-			void swap(shared_count& r){sp_counted_base* tmp=r.pi_;r.pi_=pi_;pi_=tmp;}
-			shared_count(const shared_count& r):pi_(r.pi_){if(pi_)_InterlockedIncrement(&pi_->use_count_);}
-			~shared_count(){if(pi_)pi_->release();}
+
+			shared_count() : pi_(0) {}
+
+			shared_count& operator=(const shared_count& r)
+			{
+				sp_counted_base* tmp = r.pi_;
+				if (tmp != pi_)
+				{
+					if (tmp)
+						_InterlockedIncrement(&tmp->use_count_);
+					if (pi_)
+						pi_->release();
+					pi_ = tmp;
+				}
+				return *this;
+			}
+
+			void swap(shared_count& r)
+			{
+				sp_counted_base* tmp = r.pi_;
+				r.pi_ = pi_;
+				pi_ = tmp;
+			}
+
+			shared_count(const shared_count& r) : pi_(r.pi_)
+			{
+				if (pi_)
+					_InterlockedIncrement(&pi_->use_count_);
+			}
+
+			~shared_count()
+			{
+				if (pi_)
+					pi_->release();
+			}
 		};
 	}
-	template<class T> class shared_ptr {
+
+	template<class T>
+	class shared_ptr
+	{
 	public:
-		T* px; detail::shared_count pn;
-		shared_ptr():px(0),pn(){}
-		shared_ptr& operator=(const shared_ptr& r){px=r.px;pn=r.pn;return *this;}
-		void swap(shared_ptr& r){T* tmp=r.px;r.px=px;px=tmp;pn.swap(r.pn);}
+		T* px;
+		detail::shared_count pn;
+
+		shared_ptr() : px(0), pn() {}
+
+		shared_ptr& operator=(const shared_ptr& r)
+		{
+			px = r.px;
+			pn = r.pn;
+			return *this;
+		}
+
+		void swap(shared_ptr& r)
+		{
+			T* tmp = r.px;
+			r.px = px;
+			px = tmp;
+			pn.swap(r.pn);
+		}
+
 		void reset();
-		typedef T* shared_ptr::*unspecified_bool_type;
-		operator unspecified_bool_type()const{return px==0?0:&shared_ptr::px;}
-		shared_ptr(const shared_ptr& r):px(r.px),pn(r.pn){}
-		template<class Y> shared_ptr(const shared_ptr<Y>& r):px(r.px),pn(r.pn){}
-		T* get()const{return px;}
-		T* operator->()const{return px;}
+		typedef T* shared_ptr::* unspecified_bool_type;
+
+		operator unspecified_bool_type() const { return px == 0 ? 0 : &shared_ptr::px; }
+
+		shared_ptr(const shared_ptr& r) : px(r.px), pn(r.pn) {}
+
+		template<class Y>
+		shared_ptr(const shared_ptr<Y>& r) : px(r.px),
+		                                     pn(r.pn)
+		{
+		}
+
+		T* get() const { return px; }
+
+		T* operator->() const { return px; }
 	};
-	template<class T,class U> bool operator==(const shared_ptr<T>& a,const shared_ptr<U>& b){return a.get()==b.get();}
+
+	template<class T, class U>
+	bool operator==(const shared_ptr<T>& a, const shared_ptr<U>& b)
+	{
+		return a.get() == b.get();
+	}
 }
 
 typedef void* HWND;
 typedef unsigned int UINT_PTR;
 extern "C" __declspec(dllimport) UINT_PTR __stdcall SetTimer(
-	HWND,
-	UINT_PTR,
-	unsigned int,
-	void(__stdcall*)(HWND,unsigned int,UINT_PTR,unsigned long));
-extern "C" __declspec(dllimport) int __stdcall KillTimer(HWND,UINT_PTR);
+    HWND, UINT_PTR, unsigned int, void(__stdcall*)(HWND, unsigned int, UINT_PTR, unsigned long));
+extern "C" __declspec(dllimport) int __stdcall KillTimer(HWND, UINT_PTR);
 
 namespace RBX
 {
 	class Instance;
-	struct ChildAdded {};
-	struct ChildRemoved {};
+
+	struct ChildAdded
+	{
+	};
+
+	struct ChildRemoved
+	{
+	};
+
 	template<typename Class, typename Event>
 	class __declspec(novtable) Listener
 	{
 	protected:
 		virtual void onEvent(const Class*, Event) = 0;
+
 		virtual ~Listener() {}
 	};
+
 	template<typename Class, typename Event>
 	class Notifier
 	{
@@ -66,6 +155,7 @@ namespace RBX
 		void addListener(Listener<Class, Event>* listener) const;
 		void removeListener(Listener<Class, Event>* listener) const;
 	};
+
 	class Instance
 	{
 	public:
@@ -74,17 +164,23 @@ namespace RBX
 		char pad1[0x44 - 0x25];
 		Notifier<Instance, ChildRemoved> childRemovedNotifier;
 	};
+
 	boost::shared_ptr<Instance> shared_from(Instance* p);
 	class Stats;
+
 	class DataModel
 	{
 	public:
 		void stopStats();
 		Instance* getStats();
 		void startStats();
+
 		class scoped_write_request
 		{
-			void* a; void* b; void* c;
+			void* a;
+			void* b;
+			void* c;
+
 		public:
 			scoped_write_request(boost::shared_ptr<DataModel> dataModel);
 			~scoped_write_request();
@@ -92,8 +188,14 @@ namespace RBX
 	};
 }
 
-class CXTPReportRecords { public: void RemoveAll(); };
-class CXTPReportControl {
+class CXTPReportRecords
+{
+public:
+	void RemoveAll();
+};
+
+class CXTPReportControl
+{
 public:
 	virtual void r0();
 	virtual void r1();
@@ -186,6 +288,7 @@ public:
 	virtual void Populate();
 	char pad[0xe8 - 4];
 	CXTPReportRecords* m_pRecords;
+
 	CXTPReportRecords* GetRecords() const { return m_pRecords; }
 };
 
@@ -344,12 +447,12 @@ void CRobloxReportView::setDataModel(boost::shared_ptr<RBX::DataModel> dataModel
 		RBX::DataModel::scoped_write_request request(dataModel);
 		stats = RBX::shared_from(this->dataModel.get() ? this->dataModel->getStats() : NULL);
 		timer = ::SetTimer(m_hWnd, 1, 333, NULL);
-		RBX::Instance* removedSource=stats.get();
-		StatsListener<RBX::ChildRemoved>* removed=&childRemovedListener;
+		RBX::Instance* removedSource = stats.get();
+		StatsListener<RBX::ChildRemoved>* removed = &childRemovedListener;
 		if (removedSource)
 			removedSource->childRemovedNotifier.addListener(removed);
-		RBX::Instance* addedSource=stats.get();
-		StatsListener<RBX::ChildAdded>* added=&childAddedListener;
+		RBX::Instance* addedSource = stats.get();
+		StatsListener<RBX::ChildAdded>* added = &childAddedListener;
 		if (addedSource)
 			addedSource->childAddedNotifier.addListener(added);
 		if (this->dataModel.get())
@@ -357,7 +460,7 @@ void CRobloxReportView::setDataModel(boost::shared_ptr<RBX::DataModel> dataModel
 	}
 	else if (m_hWnd)
 	{
-		UINT_PTR activeTimer=timer;
+		UINT_PTR activeTimer = timer;
 		::KillTimer(m_hWnd, activeTimer);
 	}
 }

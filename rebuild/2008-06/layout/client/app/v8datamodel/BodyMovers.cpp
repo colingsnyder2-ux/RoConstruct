@@ -18,10 +18,16 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as Team.cpp / Message.cpp).
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	// DescribedCreatable(Arg0Type) is defined inline in reflection/reflection.h.
 
@@ -36,16 +42,9 @@ namespace RBX
 		Rocket::className();
 	}
 
-	BodyMover::BodyMover(const char* name)
-		: Instance(name),
-		  world(NULL),
-		  part()
-	{
-	}
+	BodyMover::BodyMover(const char* name) : Instance(name), world(NULL), part() {}
 
-	BodyMover::~BodyMover()
-	{
-	}
+	BodyMover::~BodyMover() {}
 
 	bool BodyMover::askSetParent(const Instance* instance) const
 	{
@@ -85,27 +84,16 @@ namespace RBX
 		return NULL;
 	}
 
-	Reflection::BoundProp<float, 1> BodyGyro::prop_kP("P", "Goals", &BodyGyro::kP, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<float, 1> BodyGyro::prop_kD("D", "Goals", &BodyGyro::kD, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<float, 1> BodyGyro::prop_kP(
+	    "P", "Goals", &BodyGyro::kP, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<float, 1> BodyGyro::prop_kD(
+	    "D", "Goals", &BodyGyro::kD, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<G3D::Vector3, 1> BodyGyro::prop_maxTorque(
-		"maxTorque",
-		"Goals",
-		&BodyGyro::maxTorque,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "maxTorque", "Goals", &BodyGyro::maxTorque, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<G3D::CoordinateFrame, 1> BodyGyro::prop_cframe(
-		"cframe",
-		"Goals",
-		&BodyGyro::cframe,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "cframe", "Goals", &BodyGyro::cframe, Reflection::PropertyDescriptor::STANDARD);
 
-	BodyGyro::BodyGyro()
-		: Base(sBodyGyro),
-		  kP(3000.0f),
-		  kD(500.0f),
-		  maxTorque(400000.0f, 0.0f, 400000.0f),
-		  cframe()
-	{
-	}
+	BodyGyro::BodyGyro() : Base(sBodyGyro), kP(3000.0f), kD(500.0f), maxTorque(400000.0f, 0.0f, 400000.0f), cframe() {}
 
 	void BodyGyro::computeForce(const float dt, bool throttling)
 	{
@@ -114,34 +102,26 @@ namespace RBX
 		computeOrientation(body);
 	}
 
-	Reflection::BoundProp<float, 1> BodyPosition::prop_kP("P", "Goals", &BodyPosition::kP, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<float, 1> BodyPosition::prop_kD("D", "Goals", &BodyPosition::kD, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<float, 1> BodyPosition::prop_kP(
+	    "P", "Goals", &BodyPosition::kP, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<float, 1> BodyPosition::prop_kD(
+	    "D", "Goals", &BodyPosition::kD, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<G3D::Vector3, 1> BodyPosition::prop_maxForce(
-		"maxForce",
-		"Goals",
-		&BodyPosition::maxForce,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "maxForce", "Goals", &BodyPosition::maxForce, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<G3D::Vector3, 1> BodyPosition::prop_position(
-		"position",
-		"Goals",
-		&BodyPosition::position,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "position", "Goals", &BodyPosition::position, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::BoundFuncDesc<BodyPosition, G3D::Vector3(void), 0> func_getLastForceOld(
-		&BodyPosition::getLastForce,
-		"lastForce",
-		Reflection::FunctionDescriptor::NeedTrustedCaller);
+	    &BodyPosition::getLastForce, "lastForce", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	static Reflection::BoundFuncDesc<BodyPosition, G3D::Vector3(void), 0> func_getLastForce(
-		&BodyPosition::getLastForce,
-		"GetLastForce",
-		Reflection::FunctionDescriptor::NeedTrustedCaller);
+	    &BodyPosition::getLastForce, "GetLastForce", Reflection::FunctionDescriptor::NeedTrustedCaller);
 
 	BodyPosition::BodyPosition()
-		: Base(sBodyPosition),
-		  kP(10000.0f),
-		  kD(1250.0f),
-		  maxForce(4000.0f, 4000.0f, 4000.0f),
-		  position(0.0f, 50.0f, 0.0f),
-		  lastForce()
+	    : Base(sBodyPosition),
+	      kP(10000.0f),
+	      kD(1250.0f),
+	      maxForce(4000.0f, 4000.0f, 4000.0f),
+	      position(0.0f, 50.0f, 0.0f),
+	      lastForce()
 	{
 	}
 
@@ -150,32 +130,23 @@ namespace RBX
 		return lastForce;
 	}
 
-	Reflection::BoundProp<float, 1> BodyVelocity::prop_kP("P", "Goals", &BodyVelocity::kP, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<float, 1> BodyVelocity::prop_kP(
+	    "P", "Goals", &BodyVelocity::kP, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<G3D::Vector3, 1> BodyVelocity::prop_maxForce(
-		"maxForce",
-		"Goals",
-		&BodyVelocity::maxForce,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "maxForce", "Goals", &BodyVelocity::maxForce, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<G3D::Vector3, 1> BodyVelocity::prop_velocity(
-		"velocity",
-		"Goals",
-		&BodyVelocity::velocity,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "velocity", "Goals", &BodyVelocity::velocity, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::BoundFuncDesc<BodyVelocity, G3D::Vector3(void), 0> func_getLastForceVOld(
-		&BodyVelocity::getLastForce,
-		"lastForce",
-		Reflection::FunctionDescriptor::NeedTrustedCaller);
+	    &BodyVelocity::getLastForce, "lastForce", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	static Reflection::BoundFuncDesc<BodyVelocity, G3D::Vector3(void), 0> func_getLastForceV(
-		&BodyVelocity::getLastForce,
-		"GetLastForce",
-		Reflection::FunctionDescriptor::NeedTrustedCaller);
+	    &BodyVelocity::getLastForce, "GetLastForce", Reflection::FunctionDescriptor::NeedTrustedCaller);
 
 	BodyVelocity::BodyVelocity()
-		: Base(sBodyVelocity),
-		  kP(1250.0f),
-		  maxForce(4000.0f, 4000.0f, 4000.0f),
-		  velocity(0.0f, 2.0f, 0.0f),
-		  lastForce()
+	    : Base(sBodyVelocity),
+	      kP(1250.0f),
+	      maxForce(4000.0f, 4000.0f, 4000.0f),
+	      velocity(0.0f, 2.0f, 0.0f),
+	      lastForce()
 	{
 	}
 
@@ -190,27 +161,18 @@ namespace RBX
 	}
 
 	Reflection::BoundProp<float, 1> BodyAngularVelocity::prop_kP(
-		"P",
-		"Goals",
-		&BodyAngularVelocity::kP,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "P", "Goals", &BodyAngularVelocity::kP, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<G3D::Vector3, 1> BodyAngularVelocity::prop_maxTorque(
-		"maxTorque",
-		"Goals",
-		&BodyAngularVelocity::maxTorque,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "maxTorque", "Goals", &BodyAngularVelocity::maxTorque, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<G3D::Vector3, 1> BodyAngularVelocity::prop_angularVelocity(
-		"angularvelocity",
-		"Goals",
-		&BodyAngularVelocity::angularVelocity,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "angularvelocity", "Goals", &BodyAngularVelocity::angularVelocity, Reflection::PropertyDescriptor::STANDARD);
 
 	BodyAngularVelocity::BodyAngularVelocity()
-		: Base(sBodyAngularVelocity),
-		  kP(1250.0f),
-		  maxTorque(4000.0f, 4000.0f, 4000.0f),
-		  angularVelocity(0.0f, 2.0f, 0.0f),
-		  lastTorque()
+	    : Base(sBodyAngularVelocity),
+	      kP(1250.0f),
+	      maxTorque(4000.0f, 4000.0f, 4000.0f),
+	      angularVelocity(0.0f, 2.0f, 0.0f),
+	      lastTorque()
 	{
 	}
 
@@ -220,16 +182,9 @@ namespace RBX
 	}
 
 	Reflection::BoundProp<G3D::Vector3, 1> BodyForce::prop_Force(
-		"force",
-		"Goals",
-		&BodyForce::force,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "force", "Goals", &BodyForce::force, Reflection::PropertyDescriptor::STANDARD);
 
-	BodyForce::BodyForce()
-		: Base(sBodyForce),
-		  force(G3D::Vector3::unitY())
-	{
-	}
+	BodyForce::BodyForce() : Base(sBodyForce), force(G3D::Vector3::unitY()) {}
 
 	bool BodyForce::preventBodySleep() const
 	{
@@ -237,22 +192,11 @@ namespace RBX
 	}
 
 	Reflection::BoundProp<G3D::Vector3, 1> BodyThrust::prop_force(
-		"force",
-		"Goals",
-		&BodyThrust::force,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "force", "Goals", &BodyThrust::force, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<G3D::Vector3, 1> BodyThrust::prop_location(
-		"location",
-		"Goals",
-		&BodyThrust::location,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "location", "Goals", &BodyThrust::location, Reflection::PropertyDescriptor::STANDARD);
 
-	BodyThrust::BodyThrust()
-		: Base(sBodyThrust),
-		  force(G3D::Vector3::unitY()),
-		  location(G3D::Vector3::zero())
-	{
-	}
+	BodyThrust::BodyThrust() : Base(sBodyThrust), force(G3D::Vector3::unitY()), location(G3D::Vector3::zero()) {}
 
 	bool BodyThrust::preventBodySleep() const
 	{
@@ -261,11 +205,11 @@ namespace RBX
 }
 
 template class boost::weak_ptr<RBX::PartInstance>;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::RunService,RBX::Stepped> *,std::allocator<RBX::Listener<RBX::RunService,RBX::Stepped> *> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::RunService,RBX::Stepped> *,std::allocator<RBX::Listener<RBX::RunService,RBX::Stepped> *> >;
+template class std::_Vector_const_iterator<RBX::Listener<RBX::RunService, RBX::Stepped>*,
+    std::allocator<RBX::Listener<RBX::RunService, RBX::Stepped>*> >;
+template class std::_Vector_iterator<RBX::Listener<RBX::RunService, RBX::Stepped>*,
+    std::allocator<RBX::Listener<RBX::RunService, RBX::Stepped>*> >;
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template void RBX::Name::callDoDeclare<RBX::sBodyGyro>();
 template void RBX::Name::callDoDeclare<RBX::sBodyForce>();
 template void RBX::Name::callDoDeclare<RBX::sBodyThrust>();

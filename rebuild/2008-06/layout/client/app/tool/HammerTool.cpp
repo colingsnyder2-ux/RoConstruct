@@ -7,37 +7,44 @@
 #include "v8datamodel/DataModel.h"
 #include "StandardVerbs.h"
 
-namespace RBX {
-char sHammerTool[] = "Hammer";
-void HammerTool::onMouseIdle(const UIEvent& input)
+namespace RBX
 {
-    partInstance = shared_from(getUnlockedPartByLocalCharacter(input));
-}
+	char sHammerTool[] = "Hammer";
 
-void HammerTool::render3dAdorn(Adorn* adorn)
-{
-    if (partInstance) partInstance->render3dSelect(adorn, static_cast<SelectState>(1));
-}
+	void HammerTool::onMouseIdle(const UIEvent& input)
+	{
+		partInstance = shared_from(getUnlockedPartByLocalCharacter(input));
+	}
 
-const std::string HammerTool::getCursorName() const
-{
-    return partInstance ? "HammerOverCursor" : "HammerCursor";
-}
+	void HammerTool::render3dAdorn(Adorn* adorn)
+	{
+		if (partInstance)
+			partInstance->render3dSelect(adorn, static_cast<SelectState>(1));
+	}
 
-MouseCommand* HammerTool::isSticky() const { return new HammerTool(workspace); }
+	const std::string HammerTool::getCursorName() const
+	{
+		return partInstance ? "HammerOverCursor" : "HammerCursor";
+	}
 
-MouseCommand* HammerTool::onMouseDown(const UIEvent&)
-{
-    if (partInstance) {
-        boost::shared_ptr<Explosion> explosion = Creatable<Instance>::create<Explosion>();
-        Explosion::propPosition.setValue(explosion.get(), partInstance->getCoordinateFrame().translation);
-        Explosion::propBlastPressure.setValue(explosion.get(), 0.0f);
-        explosion->setParent(workspace);
-        partInstance->setParent(NULL);
-        ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(BOMB_SOUND);
-    }
-    return NULL;
-}
+	MouseCommand* HammerTool::isSticky() const
+	{
+		return new HammerTool(workspace);
+	}
+
+	MouseCommand* HammerTool::onMouseDown(const UIEvent&)
+	{
+		if (partInstance)
+		{
+			boost::shared_ptr<Explosion> explosion = Creatable<Instance>::create<Explosion>();
+			Explosion::propPosition.setValue(explosion.get(), partInstance->getCoordinateFrame().translation);
+			Explosion::propBlastPressure.setValue(explosion.get(), 0.0f);
+			explosion->setParent(workspace);
+			partInstance->setParent(NULL);
+			ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(BOMB_SOUND);
+		}
+		return NULL;
+	}
 
 }
 

@@ -3,6 +3,8 @@
 #include "StandardVerbs.h"
 
 RBX::Verb::Verb(VerbContainer* container, std::string name)
-	: name(Name::declare(name.c_str(), -1)), container(container) {
+    : name(Name::declare(name.c_str(), -1)),
+      container(container)
+{
 	container->verbs[&this->name] = this;
 }

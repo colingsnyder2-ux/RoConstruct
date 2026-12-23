@@ -19,9 +19,7 @@ namespace RBX
 
 	// +0x1e0, virtual delete through slot 0), steppingJoints +0x1b8 (~_Tree 0064b230), the two IndexArrays +0x1ac /
 	// downstream +0x8 through slot 0).
-	SleepStage::~SleepStage()
-	{
-	}
+	SleepStage::~SleepStage() {}
 
 	bool SleepStage::preventNeighborSleep(Assembly* a)
 	{
@@ -81,7 +79,7 @@ namespace RBX
 		stateToSet(newState)->insert(a);
 
 		if ((oldState == Sim::SLEEPING_CHECKING || oldState == Sim::SLEEPING_DEEPLY) &&
-			newState != Sim::SLEEPING_CHECKING && newState != Sim::SLEEPING_DEEPLY)
+		    newState != Sim::SLEEPING_CHECKING && newState != Sim::SLEEPING_DEEPLY)
 		{
 			a->getRootClump()->getRootPrimitive()->getBody()->resetAccumulators();
 		}
@@ -340,6 +338,7 @@ namespace RBX
 	}
 
 }
+
 // Both bodies end in World 005e9b80 (`ret 8`, (Assembly*, bool):
 // events of engine-world v8world/World.h). With a trial World2008.h declaring
 // `void notifyAssemblyPhysics(Assembly* a, bool on);  // 005e9b80` (INFERRED name) onAssemblyAdded 0064aff0 is
@@ -474,14 +473,16 @@ namespace RBX
 		for (int i = 0; i < edges.size(); i++)
 		{
 			Edge* edge = edges[i];
-			if (!edge || !edge->inPipeline()) continue;
+			if (!edge || !edge->inPipeline())
+				continue;
 
 			if (edgeIsAwake(edge))
 			{
 				if (isAffecting(edge))
 				{
 					Assembly* other = a->otherAssembly(edge);
-					if (!other) continue;
+					if (!other)
+						continue;
 
 					if (getState(other) == Sim::AWAKE)
 					{
@@ -520,7 +521,8 @@ namespace RBX
 	{
 		G3D::CoordinateFrame cofm = a->getRootClump()->getRootPrimitive()->getBody()->getBranchCofmCoordinateFrame();
 		float radius = a->getMaxRadius();
-		bool withinTolerance = a->getSleepInfo()->runningAverageState.withinTolerance(cofm, radius, 2.0f * sleepTolerance());
+		bool withinTolerance =
+		    a->getSleepInfo()->runningAverageState.withinTolerance(cofm, radius, 2.0f * sleepTolerance());
 
 		return !withinTolerance;
 	}
@@ -532,10 +534,7 @@ namespace RBX
 
 		return a->getSleepInfo()->runningAverageState.withinTolerance(cofm, radius, sleepTolerance());
 	}
-}
 
-namespace RBX
-{
 	bool SleepStage::computeShouldSleep(Assembly* a)
 	{
 		G3D::CoordinateFrame cofm = a->getRootClump()->getRootPrimitive()->getBody()->getBranchCofmCoordinateFrame();
@@ -564,14 +563,16 @@ namespace RBX
 		for (int i = 0; i < edges.size(); i++)
 		{
 			Edge* edge = edges[i];
-			if (!edge || !edge->inPipeline()) continue;
+			if (!edge || !edge->inPipeline())
+				continue;
 
 			if (edgeIsAwake(edge))
 			{
 				if (isAffecting(edge))
 				{
 					Assembly* other = a->otherAssembly(edge);
-					if (!other) continue;
+					if (!other)
+						continue;
 
 					if (preventNeighborSleep(other))
 					{
@@ -583,10 +584,7 @@ namespace RBX
 
 		return true;
 	}
-}
 
-namespace RBX
-{
 	bool SleepStage::isMoving(Assembly* a)
 	{
 		SleepInfo* info = a->getSleepInfo();

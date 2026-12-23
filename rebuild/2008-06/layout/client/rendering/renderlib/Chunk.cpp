@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "RenderLib/SceneManager2008.h"
 #include "OgreRbx/RbxEntity2008.h"
@@ -17,10 +16,7 @@ namespace RBX
 			entity = NULL;
 		}
 
-		Chunk::Chunk(float polygonOffset)
-			: sortValue(0.0f),
-			polygonOffset(polygonOffset),
-			radius(G3D::inf())
+		Chunk::Chunk(float polygonOffset) : sortValue(0.0f), polygonOffset(polygonOffset), radius(G3D::inf())
 		{
 			RenderStats::chunkCount++;
 			subEntity = NULL;
@@ -44,14 +40,9 @@ namespace RBX
 			return sortValue;
 		}
 
-		inline SceneManager::SceneManager(RenderSceneBase* renderScene)
-			: renderScene(renderScene)
-		{
-		}
+		inline SceneManager::SceneManager(RenderSceneBase* renderScene) : renderScene(renderScene) {}
 
-		SceneManager::~SceneManager()
-		{
-		}
+		SceneManager::~SceneManager() {}
 
 		void SceneManager::clearScene()
 		{
@@ -68,10 +59,7 @@ namespace RBX
 			renderScene->chunkArray.fastRemove(renderScene->chunkArray.findIndex(chunk));
 		}
 
-		inline SimpleSceneManager::SimpleSceneManager(RenderSceneBase* renderScene)
-			: SceneManager(renderScene)
-		{
-		}
+		inline SimpleSceneManager::SimpleSceneManager(RenderSceneBase* renderScene) : SceneManager(renderScene) {}
 
 		void SimpleSceneManager::invalidateModel(const G3D::ReferenceCountedPointer<Chunk>& chunk, bool isSleeping)
 		{
@@ -93,32 +81,31 @@ namespace RBX
 			clearScene();
 		}
 
-		void SimpleSceneManager::setSleeping(const G3D::ReferenceCountedPointer<Chunk>& chunk, bool sleeping)
-		{
-		}
+		void SimpleSceneManager::setSleeping(const G3D::ReferenceCountedPointer<Chunk>& chunk, bool sleeping) {}
 
-		void SimpleSceneManager::prerender(double time)
-		{
-		}
+		void SimpleSceneManager::prerender(double time) {}
 	}
 }
 
 struct Chunk;
 
-struct ChunkVTable {
-	void *unused[10];
-	void (__thiscall *initialize)(Chunk *);
+struct ChunkVTable
+{
+	void* unused[10];
+	void(__thiscall* initialize)(Chunk*);
 };
 
-struct StrongPointer {
-	void *value;
-	void assign(void *);
+struct StrongPointer
+{
+	void* value;
+	void assign(void*);
 };
 
-struct Chunk {
-	ChunkVTable *vtable;
+struct Chunk
+{
+	ChunkVTable* vtable;
 	unsigned char padding[200];
-	void *cached;
+	void* cached;
 	StrongPointer get();
 };
 

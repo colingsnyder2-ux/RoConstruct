@@ -6,16 +6,16 @@
 
 void CMainFrame::handle_42ed20(CCmdUI* ui)
 {
-    std::string value = RBX::Log::formatMem(G3D::VARArea::sizeOfAllVARAreasInMemory());
-    CString text;
-    text.Format("VAR %s", value.c_str());
-    ui->SetText(text);
+	std::string value = RBX::Log::formatMem(G3D::VARArea::sizeOfAllVARAreasInMemory());
+	CString text;
+	text.Format("VAR %s", value.c_str());
+	ui->SetText(text);
 }
 
 void CMainFrame::handle_42edd0(CCmdUI* ui)
 {
-    std::string value = RBX::Log::formatMem(G3D::Texture::sizeOfAllTexturesInMemory());
-    CString text;
-    text.Format("TEX %s", value.c_str());
-    ui->SetText(text);
+	std::string value = RBX::Log::formatMem(G3D::Texture::sizeOfAllTexturesInMemory());
+	CString text;
+	text.Format("TEX %s", value.c_str());
+	ui->SetText(text);
 }

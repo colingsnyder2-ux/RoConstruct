@@ -10,18 +10,20 @@ namespace RBX
 	class PartInstance : public Instance
 	{
 	public:
-		static PartInstance* fromPrimitive(Primitive* primitive);   // 00599f80
-		void destroyJoints();                                       // 00598c70
+		static PartInstance* fromPrimitive(Primitive* primitive); // 00599f80
+		void destroyJoints();                                     // 00598c70
 	};
+
 	class ForceField
 	{
 	public:
-		static bool isProtected(Instance* instance);                // 0062d3d0
+		static bool isProtected(Instance* instance); // 0062d3d0
 	};
+
 	class Workspace
 	{
 	public:
-		static World* getWorldIfInWorkspace(const Instance* instance);   // 005a0560
+		static World* getWorldIfInWorkspace(const Instance* instance); // 005a0560
 	};
 
 	void Explosion::doBlast(const G3D::Array<Primitive*>& primitives)
@@ -51,7 +53,8 @@ namespace RBX
 					world->ticklePrimitive(primitive, true);
 
 					G3D::Vector3 delta = primitive->getCoordinateFrame().translation - position;
-					G3D::Vector3 direction = (delta == G3D::Vector3::zero()) ? G3D::Vector3::unitY() : delta.direction();
+					G3D::Vector3 direction =
+					    (delta == G3D::Vector3::zero()) ? G3D::Vector3::unitY() : delta.direction();
 					float radius = primitive->getRadius();
 					Body* body = primitive->getBody();
 					float radiusSquared = radius * radius;

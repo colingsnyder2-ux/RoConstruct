@@ -2,6 +2,7 @@
 #include <windows.h>
 #include <shlobj.h>
 #include <string>
+
 std::string getFolderPath(int csidl)
 {
 	std::string result;

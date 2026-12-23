@@ -7,15 +7,13 @@
 
 namespace RBX
 {
-void Debugable::dump(std::ostream& stream) {
-    const std::type_info& type = typeid(*this);
-    stream << type.name();
-}
-}
+	void Debugable::dump(std::ostream& stream)
+	{
+		const std::type_info& type = typeid(*this);
+		stream << type.name();
+	}
 
-namespace RBX
-{
 	Debugable::AssertAction Debugable::assertAction = Debugable::IgnoreAssert; // 0094627c (.data, initial 1)
-	bool Debugable::validatingDebug = false;                                    // 00974ac0 (.bss)
-	Log::Severity Log::aggregateWorstSeverity = Log::Information;               // INFERRED: address unknown, zero-initialised
+	bool Debugable::validatingDebug = false;                                   // 00974ac0 (.bss)
+	Log::Severity Log::aggregateWorstSeverity = Log::Information; // INFERRED: address unknown, zero-initialised
 }

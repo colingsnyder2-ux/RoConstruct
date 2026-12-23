@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "Network/PhysicsSenders2008.h"
 #include "Network/Replicator2008.h"
@@ -33,7 +32,7 @@ namespace
 	{
 		for (RBX::Instance* node = part->getParent(); node; node = node->getParent())
 			if (node == character)
-			return true;
+				return true;
 		return false;
 	}
 }

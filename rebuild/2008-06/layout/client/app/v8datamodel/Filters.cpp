@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "v8datamodel/Filters2008.h"
 #include "v8datamodel/PartInstance.h"
@@ -16,9 +13,7 @@ namespace RBX
 		return !PartInstance::fromPrimitiveConst(testMe)->getPartLocked();
 	}
 
-	FilterCharacterOcclusion::FilterCharacterOcclusion(int)
-	{
-	}
+	FilterCharacterOcclusion::FilterCharacterOcclusion(int) {}
 
 	HitTestFilter::Result FilterCharacterOcclusion::filterResult(const Primitive* testMe) const
 	{

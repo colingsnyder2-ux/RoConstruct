@@ -9,24 +9,21 @@ namespace RBX
 	{
 		template<typename Class, typename Function>
 		BoundFuncDesc<Class, Function, 3>::BoundFuncDesc(
-			typename BoundFuncDesc<Class, Function, 3>::FunctionSig function,
-			const char* name,
-			const char* arg1Name,
-			const char* arg2Name,
-			const char* arg3Name,
-			typename BoundFuncDesc<Class, Function, 3>::Arg3 default3,
-			Security security)
-			: FuncDesc<Class>(name, security),
-			  function(function),
-			  default1(),
-			  default2(),
-			  default3(default3)
+		    typename BoundFuncDesc<Class, Function, 3>::FunctionSig function, const char* name, const char* arg1Name,
+		    const char* arg2Name, const char* arg3Name, typename BoundFuncDesc<Class, Function, 3>::Arg3 default3,
+		    Security security)
+		    : FuncDesc<Class>(name, security),
+		      function(function),
+		      default1(),
+		      default2(),
+		      default3(default3)
 		{
 			declareSignature(arg1Name, arg2Name, arg3Name);
 		}
 
 		template<typename Class, typename Function>
-		void BoundFuncDesc<Class, Function, 3>::declareSignature(const char* arg1Name, const char* arg2Name, const char* arg3Name)
+		void BoundFuncDesc<Class, Function, 3>::declareSignature(
+		    const char* arg1Name, const char* arg2Name, const char* arg3Name)
 		{
 			signature.resultType = &Type::singleton<typename result_type>();
 			signature.addArgument(Name::declare(arg1Name, -1), Type::singleton<typename Arg1>(), default1);
@@ -56,5 +53,6 @@ namespace RBX
 
 	// 007f3570: dynamic initializer of the "HttpPost" descriptor (object 00975158; atexit 007fd4f0). INFERRED: the security value 4
 	static Reflection::BoundFuncDesc<DataModel, std::string(std::string, std::string, bool), 3> f_httpPost(
-		&DataModel::httpPost, "HttpPost", "url", "data", "synchronous", false, (Reflection::FunctionDescriptor::Security)4);
+	    &DataModel::httpPost, "HttpPost", "url", "data", "synchronous", false,
+	    (Reflection::FunctionDescriptor::Security)4);
 }

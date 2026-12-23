@@ -113,8 +113,14 @@ namespace RBX
 #endif
 
 	SpatialHash::SpatialHash(World* world, ContactManager* contactManager)
-		: field0(0), world(world), contactManager(contactManager),
-		freeNodes(0), freeNodes2(0), freeTreeNodes(0), nodesOut(0), maxBucket(0)
+	    : field0(0),
+	      world(world),
+	      contactManager(contactManager),
+	      freeNodes(0),
+	      freeNodes2(0),
+	      freeTreeNodes(0),
+	      nodesOut(0),
+	      maxBucket(0)
 	{
 		for (int i = 0; i < spatialHashLevels; i++)
 		{
@@ -306,7 +312,8 @@ namespace RBX
 				grid.x = base.x + (child & 1);
 				grid.y = base.y + ((child >> 1) & 1);
 				grid.z = base.z + ((child >> 2) & 1);
-				for (SpatialNode* node = levels[tree->level - 1][tree->children[child]].nodes; node; node = node->nextHashLink)
+				for (SpatialNode* node = levels[tree->level - 1][tree->children[child]].nodes; node;
+				    node = node->nextHashLink)
 				{
 					Primitive* other = node->primitive;
 					if (other != p && node->gridId == grid)
@@ -325,9 +332,7 @@ namespace RBX
 	}
 
 	std::pair<Vector3int32, Vector3int32> __cdecl sub_00659370(
-		int fromLevel,
-		int toLevel,
-		const std::pair<Vector3int32, Vector3int32>& source);
+	    int fromLevel, int toLevel, const std::pair<Vector3int32, Vector3int32>& source);
 
 	// (009625a8) the level grows (with an early stop through 005e5f00 / gridSize 009625ac). INFERRED: placeholder name
 	void __cdecl sub_00659b60(int& level, Primitive* p, const Extents& extents, Vector3int32& min, Vector3int32& max);
@@ -353,7 +358,7 @@ namespace RBX
 		Primitive* low = high == me ? other : me;
 
 		std::pair<Vector3int32, Vector3int32> lowBox = sub_00659370(low->spatialNodes->level, high->spatialNodes->level,
-			*reinterpret_cast<const std::pair<Vector3int32, Vector3int32>*>(&low->oldSpatialMin));
+		    *reinterpret_cast<const std::pair<Vector3int32, Vector3int32>*>(&low->oldSpatialMin));
 
 		return intersects(&high->oldSpatialMin, &lowBox.first);
 	}
@@ -395,16 +400,20 @@ namespace RBX
 		Vector3int32 newMin;
 		Vector3int32 newMax;
 		computeMinMax(level, fuzzyExtents, newMin, newMax);
-		if (newMin != p->oldSpatialMin || newMax != p->oldSpatialMax) {
+		if (newMin != p->oldSpatialMin || newMax != p->oldSpatialMax)
+		{
 			SpatialBox oldBox = *reinterpret_cast<const SpatialBox*>(&p->oldSpatialMin);
 			p->oldSpatialMin = newMin;
 			p->oldSpatialMax = newMax;
 			const SpatialBox& newBox = *reinterpret_cast<const SpatialBox*>(&p->oldSpatialMin);
-			if (oldBox.overlapsOrTouches(newBox)) {
+			if (oldBox.overlapsOrTouches(newBox))
+			{
 				SpatialBox unionBox = SpatialBox::unionOf(oldBox, newBox);
 				changeMinMax(level, p, unionBox, oldBox, newBox);
 				releaseUnsharedContacts(p);
-			} else {
+			}
+			else
+			{
 				changeMinMax(level, p, oldBox, oldBox, newBox);
 				releaseUnsharedContacts(p);
 				changeMinMax(level, p, newBox, oldBox, newBox);
@@ -417,18 +426,27 @@ namespace RBX
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 // INFERRED: checked-iterator vector<8-byte element>::erase(first, last); layout from disassembly.
-struct Elem { unsigned a, b; };
-struct Iter { void* cont; Elem* ptr; };
-struct Vec8 {
+struct Elem
+{
+	unsigned a, b;
+};
+
+struct Iter
+{
+	void* cont;
+	Elem* ptr;
+};
+
+struct Vec8
+{
 	void* proxy;
 	unsigned pad[2];
 	Elem* first;
 	Elem* last;
 };
 
-extern "C" Iter* __fastcall fn_0065aee0(Vec8* self, int unusedEdx, Iter* out,
-	void* firstCont, Elem* firstPtr,
-	void* lastCont, Elem* lastPtr)
+extern "C" Iter* __fastcall fn_0065aee0(
+    Vec8* self, int unusedEdx, Iter* out, void* firstCont, Elem* firstPtr, void* lastCont, Elem* lastPtr)
 {
 	out->cont = 0;
 	if (!self || firstPtr < self->first || firstPtr > self->last)
@@ -439,7 +457,8 @@ extern "C" Iter* __fastcall fn_0065aee0(Vec8* self, int unusedEdx, Iter* out,
 		_invalid_parameter_noinfo();
 	if (!out->cont || out->cont != self->proxy)
 		_invalid_parameter_noinfo();
-	if (out->ptr != lastPtr) {
+	if (out->ptr != lastPtr)
+	{
 		Elem* end = self->last;
 		Elem* newEnd = out->ptr + (end - lastPtr);
 		for (Elem* p = lastPtr; p != end; ++p)
@@ -450,19 +469,23 @@ extern "C" Iter* __fastcall fn_0065aee0(Vec8* self, int unusedEdx, Iter* out,
 }
 
 // INFERRED: std::_Copy_backward_opt for a vector of 8-byte POD elements, with a cdecl-style signature (first, last, destEnd).
-struct E { int v[2]; };
+struct E
+{
+	int v[2];
+};
 
 extern "C" E* fn_0065a830(E* first, E* last, E* dest)
 {
 	E* result = dest - (last - first);
-	for (; first != last; )
+	for (; first != last;)
 		*--dest = *--last;
 	return result;
 }
 
 namespace RBX
 {
-	int spatialHashAnchoredSize = 0x20; // 009625b4 INFERRED name; original initial value 0x20 (path_verify DATA_CONTENT)
+	int spatialHashAnchoredSize =
+	    0x20; // 009625b4 INFERRED name; original initial value 0x20 (path_verify DATA_CONTENT)
 
 	void sub_00659b60(int& level, Primitive* prim, const Extents& extents, Vector3int32& lo, Vector3int32& hi)
 	{
@@ -484,51 +507,60 @@ namespace RBX
 	{
 		float leftRightASDW() const;
 	};
+
 	static const float kNavLeft = -1.0f; // 0081c3b8 original data
+
 	float NavKeys::leftRightASDW() const
 	{
-		if (((const unsigned char*)this)[6]) return 1.0f;
-		if (((const unsigned char*)this)[7]) return kNavLeft;
+		if (((const unsigned char*)this)[6])
+			return 1.0f;
+		if (((const unsigned char*)this)[7])
+			return kNavLeft;
 		return 0.0f;
 	}
 }
 
 float g_0081c3b8 = -1.0f; // original data at 0081c3b8
-struct S { float f(); };
+
+struct S
+{
+	float f();
+};
 
 namespace RBX
 {
-	void SpatialHash::changeMinMax(int level, Primitive* p, const SpatialBox& change, const SpatialBox& oldBox, const SpatialBox& newBox)
+	void SpatialHash::changeMinMax(
+	    int level, Primitive* p, const SpatialBox& change, const SpatialBox& oldBox, const SpatialBox& newBox)
 	{
-		for (int i = change.low.x; i <= change.high.x; ++i) {
-			for (int j = change.low.y; j <= change.high.y; ++j) {
-				for (int k = change.low.z; k <= change.high.z; ++k) {
+		for (int i = change.low.x; i <= change.high.x; ++i)
+		{
+			for (int j = change.low.y; j <= change.high.y; ++j)
+			{
+				for (int k = change.low.z; k <= change.high.z; ++k)
+				{
 					Vector3int32 grid(i, j, k);
 					bool inNew = newBox.contains(grid);
 					bool inOld = oldBox.contains(grid);
-					if (inNew) {
+					if (inNew)
+					{
 						if (!inOld)
 							addNode(level, p, grid);
-					} else if (inOld) {
+					}
+					else if (inOld)
+					{
 						destroyNode(findNode(p, grid));
 					}
 				}
 			}
 		}
 	}
-}
 
-namespace RBX
-{
 	void SpatialHash::onPrimitiveRemoved(Primitive* p)
 	{
 		while (p->spatialNodes != NULL)
 			destroyNode(p->spatialNodes);
 	}
-}
 
-namespace RBX
-{
 	void SpatialHash::getPrimitivesAtGrid(int level, const Vector3int32& grid, G3D::Array<Primitive*>& found)
 	{
 		int hash = getHash(level, grid);
@@ -553,17 +585,11 @@ namespace RBX
 		}
 	}
 
-}
-
-namespace RBX
-{
 	Vector3int32 SpatialHash::realToHashGrid(int level, const G3D::Vector3& realPoint)
 	{
 		float recip = 1.0f / (float)(gridSize << level);
-		return Vector3int32(
-			(int)std::floor(realPoint.x * recip),
-			(int)std::floor(realPoint.y * recip),
-			(int)std::floor(realPoint.z * recip));
+		return Vector3int32((int)std::floor(realPoint.x * recip), (int)std::floor(realPoint.y * recip),
+		    (int)std::floor(realPoint.z * recip));
 	}
 
 	Extents SpatialHash::hashGridToRealExtents(int level, const G3D::Vector3& hashGrid)
@@ -581,17 +607,14 @@ namespace RBX
 	{
 		return hashGridToRealExtents(0, hashGrid);
 	}
-}
 
-namespace RBX
-{
 	Edge::Edge(Primitive* prim0, Primitive* prim1)
-		: edgeState(Sim::UNDEFINED),
-		  prim0(prim0),
-		  prim1(prim1),
-		  index0(-1),
-		  index1(-1),
-		  inEdgeList(false)
+	    : edgeState(Sim::UNDEFINED),
+	      prim0(prim0),
+	      prim1(prim1),
+	      index0(-1),
+	      index1(-1),
+	      inEdgeList(false)
 	{
 	}
 

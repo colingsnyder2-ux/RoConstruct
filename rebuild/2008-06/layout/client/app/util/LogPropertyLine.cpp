@@ -11,7 +11,9 @@ void logProperty(RBX::Reflection::ConstProperty property)
 {
 	if (property.getDescriptor().hasStringValue())
 	{
-		RBX::Log::current()->writeEntry(RBX::Log::Information,
-			G3D::format("\t\t%s.%s: %s", property.getDescriptor().category.name.c_str(), property.getDescriptor().name.name.c_str(), property.getStringValue().c_str()).c_str());
+		RBX::Log::current()->writeEntry(
+		    RBX::Log::Information, G3D::format("\t\t%s.%s: %s", property.getDescriptor().category.name.c_str(),
+		                               property.getDescriptor().name.name.c_str(), property.getStringValue().c_str())
+		                               .c_str());
 	}
 }

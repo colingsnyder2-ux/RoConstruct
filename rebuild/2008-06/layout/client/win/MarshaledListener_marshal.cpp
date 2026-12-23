@@ -13,10 +13,12 @@ namespace RBX
 {
 	// INFERRED: original copies PropertyChanged inline (see Fn_004649f0.cpp); RBXASSERT in ConstProperty(desc, inst) is empty in release flags.
 	inline Reflection::Property::Property(const Property& other) : ConstProperty(other) {}
+
 	inline PropertyChanged::PropertyChanged(const PropertyChanged& other)
-		: property(Reflection::Property(other.property.getDescriptor(), other.property.getInstance())) {}
+	    : property(Reflection::Property(other.property.getDescriptor(), other.property.getInstance()))
+	{
+	}
 }
 
-template void RBX::MarshaledListener<RBX::Instance,RBX::PropertyChanged,RBX::Instance,RBX::PropertyChanged>::marshal(
-	RBX::Instance const *,
-	RBX::PropertyChanged);
+template void RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged, RBX::Instance, RBX::PropertyChanged>::marshal(
+    RBX::Instance const*, RBX::PropertyChanged);

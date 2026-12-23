@@ -3,7 +3,7 @@
 #undef _RELEASEASSERT
 #include "v8world/MechanismTracker.h"
 #include <vector>
-#include <algorithm> // std::find for util/StlExtra.h (it does not include it)
+#include <algorithm>       // std::find for util/StlExtra.h (it does not include it)
 #include "util/StlExtra.h" // fastRemoveShort 005e5200
 
 namespace RBX
@@ -13,8 +13,8 @@ namespace RBX
 	class SimJob
 	{
 	public:
-		void* vptr;                                    // +0x0 INFERRED: not read here
-		std::vector<MechanismTracker*> mechanisms;     // +0x4
+		void* vptr;                                // +0x0 INFERRED: not read here
+		std::vector<MechanismTracker*> mechanisms; // +0x4
 	};
 
 	void MechanismTracker::stopTracking()

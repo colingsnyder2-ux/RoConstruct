@@ -2,7 +2,11 @@
 #include "v8tree/Instance.h"
 #include "reflection/signal.h"
 #include "util/Name.h"
-namespace RBX { namespace Reflection {
+
+namespace RBX
+{
+	namespace Reflection
+	{
 		template<typename CallbackSignature>
 		class SignalDescImpl<3, CallbackSignature> : public TSignalDesc<CallbackSignature>
 		{
@@ -10,43 +14,53 @@ namespace RBX { namespace Reflection {
 			class GenericSlotAdapter
 			{
 				boost::shared_ptr<GenericSlotWrapper> wrapper;
+
 			public:
 				GenericSlotAdapter(GenericSlotWrapper*);
-				void operator()(
-					typename boost::function_traits<CallbackSignature>::arg1_type,
-					typename boost::function_traits<CallbackSignature>::arg2_type,
-					typename boost::function_traits<CallbackSignature>::arg3_type);
+				void operator()(typename boost::function_traits<CallbackSignature>::arg1_type,
+				    typename boost::function_traits<CallbackSignature>::arg2_type,
+				    typename boost::function_traits<CallbackSignature>::arg3_type);
 			};
+
 		protected:
 			SignalDescImpl(ClassDescriptor& classDescriptor, const char* name) : TSignalDesc(classDescriptor, name) {}
-			virtual boost::signals::connection connectGeneric(SignalInstance*, GenericSlotWrapper*, boost::signals::connect_position) const;
+
+			virtual boost::signals::connection connectGeneric(
+			    SignalInstance*, GenericSlotWrapper*, boost::signals::connect_position) const;
 		};
+
 		template<typename Class>
-		class SignalDesc<Class, void(std::string, int, std::string)> : public SignalDescImpl<3, void(std::string, int, std::string)>
+		class SignalDesc<Class, void(std::string, int, std::string)>
+		    : public SignalDescImpl<3, void(std::string, int, std::string)>
 		{
 			typedef void CallbackSignature(std::string, int, std::string);
+
 		public:
 			SignalDesc(const char* name, const char* arg1name, const char* arg2name, const char* arg3name)
-				: SignalDescImpl<3, CallbackSignature>(Class::classDescriptor(), name)
+			    : SignalDescImpl<3, CallbackSignature>(Class::classDescriptor(), name)
 			{
-				SignatureDescriptor::Item a1 = {&Name::declare(arg1name, -1), &Type::singleton<boost::function_traits<CallbackSignature>::arg1_type>()};
+				SignatureDescriptor::Item a1 = {&Name::declare(arg1name, -1),
+				    &Type::singleton<boost::function_traits<CallbackSignature>::arg1_type>()};
 				signature.arguments.push_back(a1);
-				SignatureDescriptor::Item a2 = {&Name::declare(arg2name, -1), &Type::singleton<boost::function_traits<CallbackSignature>::arg2_type>()};
+				SignatureDescriptor::Item a2 = {&Name::declare(arg2name, -1),
+				    &Type::singleton<boost::function_traits<CallbackSignature>::arg2_type>()};
 				signature.arguments.push_back(a2);
-				SignatureDescriptor::Item a3 = {&Name::declare(arg3name, -1), &Type::singleton<boost::function_traits<CallbackSignature>::arg3_type>()};
+				SignatureDescriptor::Item a3 = {&Name::declare(arg3name, -1),
+				    &Type::singleton<boost::function_traits<CallbackSignature>::arg3_type>()};
 				signature.arguments.push_back(a3);
 			}
 		};
-	} }
-namespace RBX { namespace Reflection {
+
 		template<typename CallbackSignature>
-		SignalDescImpl<3, CallbackSignature>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* w)
-			: wrapper(w) {}
+		SignalDescImpl<3, CallbackSignature>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* w) : wrapper(w)
+		{
+		}
+
 		template<typename CallbackSignature>
 		void SignalDescImpl<3, CallbackSignature>::GenericSlotAdapter::operator()(
-			typename boost::function_traits<CallbackSignature>::arg1_type a1,
-			typename boost::function_traits<CallbackSignature>::arg2_type a2,
-			typename boost::function_traits<CallbackSignature>::arg3_type a3)
+		    typename boost::function_traits<CallbackSignature>::arg1_type a1,
+		    typename boost::function_traits<CallbackSignature>::arg2_type a2,
+		    typename boost::function_traits<CallbackSignature>::arg3_type a3)
 		{
 			std::vector<boost::any> args(3);
 			args[0] = a1;
@@ -54,13 +68,17 @@ namespace RBX { namespace Reflection {
 			args[2] = a3;
 			wrapper->execute(args);
 		}
+
 		template<typename CallbackSignature>
 		boost::signals::connection SignalDescImpl<3, CallbackSignature>::connectGeneric(
-			SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
+		    SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
 		{
-			return static_cast<typename TSignalDesc<CallbackSignature>::TSignalInstance*>(instance)->connect(GenericSlotAdapter(wrapper), pos);
+			return static_cast<typename TSignalDesc<CallbackSignature>::TSignalInstance*>(instance)->connect(
+			    GenericSlotAdapter(wrapper), pos);
 		}
-	} }
+	}
+}
+
 #include "Network/Client2008.h"
 #include "Network/Players.h"
 #include "AppLeaves2008/Exposer2008.h"
@@ -108,8 +126,8 @@ namespace RBX
 
 const char* Exposer::IDTOString(int id)
 {
-    Exposer exposer;
-    return exposer.PacketLogger::IDTOString((unsigned char)id);
+	Exposer exposer;
+	return exposer.PacketLogger::IDTOString((unsigned char)id);
 }
 
 namespace RBX
@@ -119,14 +137,11 @@ namespace RBX
 		// BoundFuncDesc<C, F, 1> constructor with a default reflection/reflection.h declares without a body (same
 		template<typename Class, typename Function>
 		BoundFuncDesc<Class, Function, 1>::BoundFuncDesc(
-			typename BoundFuncDesc<Class, Function, 1>::FunctionSig function,
-			const char* name,
-			const char* arg1Name,
-			typename BoundFuncDesc<Class, Function, 1>::Arg1 default1,
-			Security security)
-			: FuncDesc<Class>(name, security),
-			  function(function),
-			  default1(default1)
+		    typename BoundFuncDesc<Class, Function, 1>::FunctionSig function, const char* name, const char* arg1Name,
+		    typename BoundFuncDesc<Class, Function, 1>::Arg1 default1, Security security)
+		    : FuncDesc<Class>(name, security),
+		      function(function),
+		      default1(default1)
 		{
 			declareSignature(arg1Name);
 		}
@@ -134,28 +149,22 @@ namespace RBX
 		// BoundFuncDesc<C, F, 4> members reflection/reflection.h declares without a body.
 		template<typename Class, typename Function>
 		BoundFuncDesc<Class, Function, 4>::BoundFuncDesc(
-			typename BoundFuncDesc<Class, Function, 4>::FunctionSig function,
-			const char* name,
-			const char* arg1Name,
-			const char* arg2Name,
-			const char* arg3Name,
-			typename BoundFuncDesc<Class, Function, 4>::Arg3 default3,
-			const char* arg4Name,
-			typename BoundFuncDesc<Class, Function, 4>::Arg4 default4,
-			Security security)
-			: FuncDesc<Class>(name, security),
-			  function(function),
-			  default1(),
-			  default2(),
-			  default3(default3),
-			  default4(default4)
+		    typename BoundFuncDesc<Class, Function, 4>::FunctionSig function, const char* name, const char* arg1Name,
+		    const char* arg2Name, const char* arg3Name, typename BoundFuncDesc<Class, Function, 4>::Arg3 default3,
+		    const char* arg4Name, typename BoundFuncDesc<Class, Function, 4>::Arg4 default4, Security security)
+		    : FuncDesc<Class>(name, security),
+		      function(function),
+		      default1(),
+		      default2(),
+		      default3(default3),
+		      default4(default4)
 		{
 			declareSignature(arg1Name, arg2Name, arg3Name, arg4Name);
 		}
 
 		template<typename Class, typename Function>
-		void BoundFuncDesc<Class, Function, 4>::declareSignature(const char* arg1Name, const char* arg2Name,
-			const char* arg3Name, const char* arg4Name)
+		void BoundFuncDesc<Class, Function, 4>::declareSignature(
+		    const char* arg1Name, const char* arg2Name, const char* arg3Name, const char* arg4Name)
 		{
 			signature.resultType = &Type::singleton<typename result_type>();
 			signature.addArgument(Name::declare(arg1Name, -1), Type::singleton<typename Arg1>(), default1);
@@ -183,7 +192,7 @@ namespace RBX
 				throw std::bad_cast();
 
 			(o->*function)(arg1.convert<typename Arg1>(), arg2.convert<typename Arg2>(), arg3.convert<typename Arg3>(),
-				arg4.convert<typename Arg4>());
+			    arg4.convert<typename Arg4>());
 		}
 	}
 }
@@ -191,20 +200,21 @@ namespace RBX
 typedef RBX::Network::Client NetworkClient;
 
 template RBX::Reflection::SignalDesc<NetworkClient, void(std::string, boost::shared_ptr<RBX::Instance>)>::SignalDesc(
-	const char*, const char*, const char*);
+    const char*, const char*, const char*);
 template RBX::Reflection::BoundFuncDesc<NetworkClient, void(std::string, int, int, int), 4>::BoundFuncDesc(
-	void (NetworkClient::*)(std::string, int, int, int), const char*, const char*, const char*, const char*, int,
-	const char*, int, RBX::Reflection::FunctionDescriptor::Security);
+    void (NetworkClient::*)(std::string, int, int, int), const char*, const char*, const char*, const char*, int,
+    const char*, int, RBX::Reflection::FunctionDescriptor::Security);
 template void RBX::Reflection::BoundFuncDesc<NetworkClient, void(std::string, int, int, int), 4>::execute(
-	RBX::Reflection::DescribedBase*, RBX::Reflection::FunctionDescriptor::Arguments&) const;
-template RBX::Reflection::BoundFuncDesc<NetworkClient, void(int), 1>::BoundFuncDesc(void (NetworkClient::*)(int),
-	const char*, const char*, int, RBX::Reflection::FunctionDescriptor::Security);
-template void RBX::Reflection::BoundFuncDesc<NetworkClient, void(int), 1>::execute(RBX::Reflection::DescribedBase*,
-	RBX::Reflection::FunctionDescriptor::Arguments&) const;
+    RBX::Reflection::DescribedBase*, RBX::Reflection::FunctionDescriptor::Arguments&) const;
+template RBX::Reflection::BoundFuncDesc<NetworkClient, void(int), 1>::BoundFuncDesc(
+    void (NetworkClient::*)(int), const char*, const char*, int, RBX::Reflection::FunctionDescriptor::Security);
+template void RBX::Reflection::BoundFuncDesc<NetworkClient, void(int), 1>::execute(
+    RBX::Reflection::DescribedBase*, RBX::Reflection::FunctionDescriptor::Arguments&) const;
 
 // (strings at 008231f0..00823218); defaults 0 for clientPort and 30 for threadSleepTime, security AnyCaller.
-static RBX::Reflection::BoundFuncDesc<NetworkClient, void(std::string, int, int, int), 4> f_connect(&NetworkClient::connect, "Connect",
-	"server", "serverPort", "clientPort", 0, "threadSleepTime", 30, RBX::Reflection::FunctionDescriptor::AnyCaller);
+static RBX::Reflection::BoundFuncDesc<NetworkClient, void(std::string, int, int, int), 4> f_connect(
+    &NetworkClient::connect, "Connect", "server", "serverPort", "clientPort", 0, "threadSleepTime", 30,
+    RBX::Reflection::FunctionDescriptor::AnyCaller);
 
 namespace RBX
 {
@@ -217,7 +227,8 @@ namespace RBX
 			{
 				// INFERRED: the 2008 Security::Permissions value 4 (pushed as the permission argument of
 				// requirePermission 00489810); the available SecurityContext.h only names None and Administrator.
-				Security::Context::current().requirePermission((Security::Permissions)4, " connect to an extranet game");
+				Security::Context::current().requirePermission(
+				    (Security::Permissions)4, " connect to an extranet game");
 			}
 
 			SocketDescriptor socketDescriptor(clientPort, "");
@@ -247,25 +258,24 @@ namespace RBX
 			return 0;
 		}
 	}
-}
 
-namespace RBX
-{
 	namespace Reflection
 	{
 	}
 }
-static RBX::Reflection::BoundFuncDesc<RBX::Network::Client, void(int), 1> f_disconnect(&RBX::Network::Client::disconnect, "Disconnect", "blockDuration", 3000, RBX::Reflection::FunctionDescriptor::AnyCaller);   // 00970cb0
 
-RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string, boost::shared_ptr<RBX::Instance>)> RBX::Network::Client::event_ConnectionAccepted(
-	"ConnectionAccepted",
-	"peer",
-	"replicator");
+static RBX::Reflection::BoundFuncDesc<RBX::Network::Client, void(int), 1> f_disconnect(
+    &RBX::Network::Client::disconnect, "Disconnect", "blockDuration", 3000,
+    RBX::Reflection::FunctionDescriptor::AnyCaller); // 00970cb0
+
+RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string, boost::shared_ptr<RBX::Instance>)> RBX::Network::
+    Client::event_ConnectionAccepted("ConnectionAccepted", "peer", "replicator");
 
 // 00970c7c Client::event_ConnectionRejected (dynamic initializer 007f1c00: "ConnectionRejected" 0082326c, "peer" 00823258;
 // SignalDesc ctor 004a02e0; atexit 007fbae0).
-RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string)> RBX::Network::Client::event_ConnectionRejected("ConnectionRejected", "peer");
+RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string)> RBX::Network::Client::event_ConnectionRejected(
+    "ConnectionRejected", "peer");
 
 // 00970bb4 (dynamic initializer 007f1c20)
-RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string, int, std::string)> RBX::Network::Client::event_ConnectionFailed(
-	"ConnectionFailed", "peer", "code", "reason");
+RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string, int, std::string)> RBX::Network::Client::
+    event_ConnectionFailed("ConnectionFailed", "peer", "code", "reason");

@@ -8,14 +8,14 @@ namespace RBX
 	namespace RenderBase
 	{
 		RenderSceneBase::RenderSceneBase()
-			: colorClearValue(0.5f, 0.5f, 1.0f, 1.0f),
-			  shadingQuality(-1.0f),
-			  meshDetail(-1.0f)
+		    : colorClearValue(0.5f, 0.5f, 1.0f, 1.0f),
+		      shadingQuality(-1.0f),
+		      meshDetail(-1.0f)
 		{
 		}
 
-		void RenderSceneBase::presetLighting(G3D::ReferenceCountedPointer<G3D::Sky> sky, G3D::LightingParameters skyParameters,
-		                                     G3D::Color3 ambientTop, G3D::Color3 ambientBottom)
+		void RenderSceneBase::presetLighting(G3D::ReferenceCountedPointer<G3D::Sky> sky,
+		    G3D::LightingParameters skyParameters, G3D::Color3 ambientTop, G3D::Color3 ambientBottom)
 		{
 			throw std::exception("shouldn't be here");
 		}
@@ -89,7 +89,7 @@ namespace RBX
 		{
 			if (G3D::GLCaps::supports_GL_EXT_texture_cube_map() && !lighting->environmentMap.isNull() &&
 			    (lighting->environmentMap->getDimension() == G3D::Texture::DIM_CUBE_MAP ||
-			     lighting->environmentMap->getDimension() == G3D::Texture::DIM_CUBE_MAP_NPOT))
+			        lighting->environmentMap->getDimension() == G3D::Texture::DIM_CUBE_MAP_NPOT))
 			{
 				rd->pushState();
 				rd->setDepthTest(G3D::RenderDevice::DEPTH_LEQUAL);
@@ -142,8 +142,8 @@ namespace RBX
 
 #ifdef RENDERSCENE_HEADER_DECLARES_SHADOW_VOLUME
 
-		void RenderScene::renderShadowVolumeGeometry(G3D::RenderDevice* rd, const G3D::GLight& light, bool caps,
-		                                             float shadowVertexDistance)
+		void RenderScene::renderShadowVolumeGeometry(
+		    G3D::RenderDevice* rd, const G3D::GLight& light, bool caps, float shadowVertexDistance)
 		{
 			rd->beginIndexedPrimitives();
 			rd->setVertexArray(shadowVAR);
@@ -156,9 +156,9 @@ namespace RBX
 			}
 		}
 
-		void RenderScene::computeShadowVolumeGeometry(G3D::Array<int>& indexArray, G3D::Array<G3D::Vector3>& shadowVertex,
-		                                              const G3D::GLight& light, bool generateLightCap,
-		                                              float shadowVertexDistance) const
+		void RenderScene::computeShadowVolumeGeometry(G3D::Array<int>& indexArray,
+		    G3D::Array<G3D::Vector3>& shadowVertex, const G3D::GLight& light, bool generateLightCap,
+		    float shadowVertexDistance) const
 		{
 			renderStats.cpuShadow.tick();
 
@@ -174,8 +174,8 @@ namespace RBX
 			for (int i = 0; i < shadowProxyArray.size(); i++)
 			{
 				const RenderSurface& proxy = shadowProxyArray[i];
-				proxy.fullMesh->computeDirectionalShadowVolume(proxy.cframe, worldLight, indexArray, shadowVertex,
-				                                               generateLightCap);
+				proxy.fullMesh->computeDirectionalShadowVolume(
+				    proxy.cframe, worldLight, indexArray, shadowVertex, generateLightCap);
 			}
 
 			renderStats.cpuShadow.tock();
@@ -197,7 +197,8 @@ namespace RBX
 			shadowVAR = G3D::VAR(shadowVertex, shadowVARArea);
 		}
 
-		void RenderScene::markStencilShadows(G3D::RenderDevice* rd, const G3D::GCamera& camera, const G3D::GLight& light)
+		void RenderScene::markStencilShadows(
+		    G3D::RenderDevice* rd, const G3D::GCamera& camera, const G3D::GLight& light)
 		{
 			static G3D::Array<G3D::Vector3> shadowVertex;
 
@@ -228,14 +229,14 @@ namespace RBX
 				{
 					rd->setCullFace(G3D::RenderDevice::CULL_NONE);
 					rd->setStencilOp(G3D::RenderDevice::STENCIL_KEEP, G3D::RenderDevice::STENCIL_DECR_WRAP,
-					                 G3D::RenderDevice::STENCIL_KEEP, G3D::RenderDevice::STENCIL_KEEP,
-					                 G3D::RenderDevice::STENCIL_INCR_WRAP, G3D::RenderDevice::STENCIL_KEEP);
+					    G3D::RenderDevice::STENCIL_KEEP, G3D::RenderDevice::STENCIL_KEEP,
+					    G3D::RenderDevice::STENCIL_INCR_WRAP, G3D::RenderDevice::STENCIL_KEEP);
 				}
 				else
 				{
 					rd->setCullFace(G3D::RenderDevice::CULL_BACK);
 					rd->setStencilOp(G3D::RenderDevice::STENCIL_KEEP, G3D::RenderDevice::STENCIL_DECR_WRAP,
-					                 G3D::RenderDevice::STENCIL_KEEP);
+					    G3D::RenderDevice::STENCIL_KEEP);
 				}
 
 				rd->disableLighting();
@@ -249,28 +250,23 @@ namespace RBX
 			{
 				rd->setCullFace(G3D::RenderDevice::CULL_FRONT);
 				rd->setStencilOp(G3D::RenderDevice::STENCIL_KEEP, G3D::RenderDevice::STENCIL_INCR_WRAP,
-				                 G3D::RenderDevice::STENCIL_KEEP);
+				    G3D::RenderDevice::STENCIL_KEEP);
 				renderShadowVolumeGeometry(rd, light, true, shadowVertexDistance);
 				rd->setCullFace(G3D::RenderDevice::CULL_BACK);
 				rd->setStencilOp(G3D::RenderDevice::STENCIL_KEEP, G3D::RenderDevice::STENCIL_DECR_WRAP,
-				                 G3D::RenderDevice::STENCIL_KEEP);
+				    G3D::RenderDevice::STENCIL_KEEP);
 			}
 
 			rd->popState();
 		}
 #endif
 
-		RenderScene::RenderScene()
-			: shadows(false),
-			  cameraDistance(G3D::inf()),
-			  debugShadowVolumes(false)
+		RenderScene::RenderScene() : shadows(false), cameraDistance(G3D::inf()), debugShadowVolumes(false)
 		{
 			desiredLighting = lighting = G3D::Lighting::create();
 		}
 
-		RenderScene::~RenderScene()
-		{
-		}
+		RenderScene::~RenderScene() {}
 
 		void RenderScene::setThrottle(float t, float m, bool s, float c)
 		{
@@ -290,11 +286,11 @@ namespace RBX
 		{
 			desiredLighting = L;
 			lighting = effectSettings.update(shadingQuality, meshDetail, shadows, cameraDistance, desiredLighting,
-			                                 desiredSkyParameters, skyParameters);
+			    desiredSkyParameters, skyParameters);
 		}
 
-		void RenderScene::presetLighting(G3D::ReferenceCountedPointer<G3D::Sky> sky, G3D::LightingParameters skyParameters,
-		                                 G3D::Color3 ambientTop, G3D::Color3 ambientBottom)
+		void RenderScene::presetLighting(G3D::ReferenceCountedPointer<G3D::Sky> sky,
+		    G3D::LightingParameters skyParameters, G3D::Color3 ambientTop, G3D::Color3 ambientBottom)
 		{
 			this->sky = sky;
 			desiredSkyParameters = skyParameters;
@@ -317,5 +313,5 @@ namespace RBX
 }
 
 template class G3D::ReferenceCountedPointer<G3D::Lighting>;
-template class std::pair<RBX::Render::RenderSurface * *,RBX::Render::RenderSurface * *>;
+template class std::pair<RBX::Render::RenderSurface**, RBX::Render::RenderSurface**>;
 template void G3D::Array<RBX::Render::RenderSurface>::resize(int, bool);

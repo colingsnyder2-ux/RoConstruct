@@ -3,15 +3,14 @@
 
 namespace RBX
 {
-namespace RenderBase
-{
-Mesh::ShadowSurface::ShadowSurface() {}
-Mesh::ShadowSurface::~ShadowSurface() {}
-}
+	namespace RenderBase
+	{
+		Mesh::ShadowSurface::ShadowSurface() {}
+
+		Mesh::ShadowSurface::~ShadowSurface() {}
+	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template G3D::Array<G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh::Level> >::Array();
 template G3D::Array<G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh::Level> >::~Array();
 template std::vector<unsigned short>::vector();

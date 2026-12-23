@@ -9,9 +9,11 @@
 #include "RbxGraphics/Adorn.h"
 #include <G3D/Rect2D.h>
 #include <G3D/Color3.h>
+
 namespace RBX
 {
-	template<> const Name& Named<MouseCommand, sBoxSelectCommand>::getName() const
+	template<>
+	const Name& Named<MouseCommand, sBoxSelectCommand>::getName() const
 	{
 		return Name::declare<sBoxSelectCommand>();
 	}

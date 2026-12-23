@@ -14,20 +14,30 @@ namespace RBX
 {
 	// Template members the shared headers only declare (same definitions as TimerService.cpp / ClickDetector.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
 	template<>
-	inline boost::shared_ptr<Object> FactoryProduct<Network::Client, Network::Peer, Network::sClient>::Creator::create() const
+	inline boost::shared_ptr<Object> FactoryProduct<Network::Client, Network::Peer, Network::sClient>::Creator::create()
+	    const
 	{
 		return Creatable<Instance>::create<Network::Client>();
 	}
@@ -36,9 +46,9 @@ namespace RBX
 	{
 		template<int ArgCount, typename CallbackSignature>
 		void SignalDescImpl<ArgCount, CallbackSignature>::GenericSlotAdapter::operator()(
-			typename boost::function_traits<CallbackSignature>::arg1_type arg1,
-			typename boost::function_traits<CallbackSignature>::arg2_type arg2,
-			typename boost::function_traits<CallbackSignature>::arg3_type arg3)
+		    typename boost::function_traits<CallbackSignature>::arg1_type arg1,
+		    typename boost::function_traits<CallbackSignature>::arg2_type arg2,
+		    typename boost::function_traits<CallbackSignature>::arg3_type arg3)
 		{
 			std::vector<boost::any> args(3);
 			args[0] = arg1;
@@ -49,13 +59,13 @@ namespace RBX
 		}
 
 		template void SignalDescImpl<3, void(std::string, int, std::string)>::GenericSlotAdapter::operator()(
-			std::string, int, std::string);
+		    std::string, int, std::string);
 	}
 }
 
 template struct boost::detail::function::void_function_obj_invoker3<
-	RBX::Reflection::SignalDescImpl<3, void(std::string, int, std::string)>::GenericSlotAdapter,
-	void, std::string, int, std::string>;
+    RBX::Reflection::SignalDescImpl<3, void(std::string, int, std::string)>::GenericSlotAdapter, void, std::string, int,
+    std::string>;
 
 namespace RBX
 {
@@ -133,7 +143,7 @@ namespace RBX
 		}
 	}
 
-	template Network::Client* ServiceProvider::find<Network::Client>() const;   // 0049fc50
+	template Network::Client* ServiceProvider::find<Network::Client>() const; // 0049fc50
 
 	// INFERRED: the ServiceProvider Closing event, defined exactly as the unit-local class in DataModelClose.cpp
 	class Closing
@@ -147,10 +157,7 @@ namespace RBX
 			disconnect(3000);
 		}
 	}
-}
 
-namespace RBX
-{
 	template<class D, const char* N>
 	const Name& NonFactoryProduct<D, N>::className()
 	{
@@ -158,10 +165,7 @@ namespace RBX
 	}
 
 	template Network::Players* ServiceProvider::find<Network::Players>() const;
-}
 
-namespace RBX
-{
 	namespace Network
 	{
 		// INFERRED: the ID_INVALID_PASSWORD case keeps &packet->systemAddress in the dead `peer` slot ([ebp+8]) and
@@ -180,65 +184,66 @@ namespace RBX
 
 			switch (packet->data[0])
 			{
-				case ID_CONNECTION_REQUEST_ACCEPTED:
+			case ID_CONNECTION_REQUEST_ACCEPTED:
 				try
 				{
-					StandardOut::singleton()->print(MESSAGE_INFO, "Connection accepted from %s\n", packet->systemAddress.ToString());
+					StandardOut::singleton()->print(
+					    MESSAGE_INFO, "Connection accepted from %s\n", packet->systemAddress.ToString());
 					serverId = packet->systemAddress;
 
-					boost::shared_ptr<Replicator> proxy = Creatable<Instance>::create<Replicator>(packet->systemAddress, rakPeer.get());
+					boost::shared_ptr<Replicator> proxy =
+					    Creatable<Instance>::create<Replicator>(packet->systemAddress, rakPeer.get());
 					proxy->setParent(this);
 
 					event_ConnectionAccepted.fire(this, packet->systemAddress.ToString(), proxy);
 				}
 				catch (std::exception& e)
 				{
-					StandardOut::singleton()->print(MESSAGE_ERROR, "Client::OnReceive packet %d: %s", packet->data[0], e.what());
+					StandardOut::singleton()->print(
+					    MESSAGE_ERROR, "Client::OnReceive packet %d: %s", packet->data[0], e.what());
 					return RR_CONTINUE_PROCESSING;
 				}
 				break;
 
-				case ID_CONNECTION_ATTEMPT_FAILED:
-				case ID_NO_FREE_INCOMING_CONNECTIONS:
-				case ID_CONNECTION_BANNED:
+			case ID_CONNECTION_ATTEMPT_FAILED:
+			case ID_NO_FREE_INCOMING_CONNECTIONS:
+			case ID_CONNECTION_BANNED:
 				try
 				{
-					StandardOut::singleton()->print(
-						MESSAGE_ERROR,
-						"Failed to connect to %s. %s\n",
-						packet->systemAddress.ToString(),
-						Exposer::IDTOString(packet->data[0]));
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Failed to connect to %s. %s\n",
+					    packet->systemAddress.ToString(), Exposer::IDTOString(packet->data[0]));
 					event_ConnectionFailed.fire(
-						this,
-						packet->systemAddress.ToString(),
-						packet->data[0],
-						Exposer::IDTOString(packet->data[0]));
+					    this, packet->systemAddress.ToString(), packet->data[0], Exposer::IDTOString(packet->data[0]));
 				}
 				catch (std::exception& e)
 				{
-					StandardOut::singleton()->print(MESSAGE_ERROR, "Client::OnReceive packet %d: %s", packet->data[0], e.what());
+					StandardOut::singleton()->print(
+					    MESSAGE_ERROR, "Client::OnReceive packet %d: %s", packet->data[0], e.what());
 					return RR_CONTINUE_PROCESSING;
 				}
 				break;
 
-				case ID_INVALID_PASSWORD:
+			case ID_INVALID_PASSWORD:
 				try
 				{
 					const SystemAddress* volatile paddress;
-					StandardOut::singleton()->print(MESSAGE_ERROR, "Invalid version from %s", stash(paddress, &packet->systemAddress)->ToString());
+					StandardOut::singleton()->print(
+					    MESSAGE_ERROR, "Invalid version from %s", stash(paddress, &packet->systemAddress)->ToString());
 					const SystemAddress& address = *paddress;
-					event_ConnectionFailed.fire(this, address.ToString(), packet->data[0], Exposer::IDTOString(packet->data[0]));
+					event_ConnectionFailed.fire(
+					    this, address.ToString(), packet->data[0], Exposer::IDTOString(packet->data[0]));
 					event_ConnectionRejected.fire(this, address.ToString());
 				}
 				catch (std::exception& e)
 				{
-					StandardOut::singleton()->print(MESSAGE_ERROR, "Client::OnReceive packet %d: %s", packet->data[0], e.what());
+					StandardOut::singleton()->print(
+					    MESSAGE_ERROR, "Client::OnReceive packet %d: %s", packet->data[0], e.what());
 					return RR_CONTINUE_PROCESSING;
 				}
 				break;
 
-				case ID_DISCONNECTION_NOTIFICATION:
-				case ID_CONNECTION_LOST:
+			case ID_DISCONNECTION_NOTIFICATION:
+			case ID_CONNECTION_LOST:
 				serverId = UNASSIGNED_SYSTEM_ADDRESS;
 				break;
 			}

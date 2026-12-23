@@ -7,12 +7,8 @@
 namespace RBX
 {
 	void recoveredFrameMultiply(const G3D::CoordinateFrame&, const G3D::CoordinateFrame&, G3D::CoordinateFrame&);
-}
 
-namespace RBX
-{
-	Link::Link()
-		: body(NULL)
+	Link::Link() : body(NULL)
 	{
 		stateIndex = Body::getNextStateIndex();
 	}
@@ -40,20 +36,17 @@ namespace RBX
 	void RevoluteLink::computeChildInParent(G3D::CoordinateFrame& answer) const
 	{
 		G3D::CoordinateFrame rotatedParentCoord(
-			Math::rotateAboutZ(parentCoord.rotation, jointAngle),
-			parentCoord.translation);
+		    Math::rotateAboutZ(parentCoord.rotation, jointAngle), parentCoord.translation);
 
 		recoveredFrameMultiply(rotatedParentCoord, childCoordInverse, answer);
 	}
-}
 
-namespace RBX
-{
-void Link::dirty()
-{
-	if (body) {
-		body->getRoot()->advanceStateIndex();
+	void Link::dirty()
+	{
+		if (body)
+		{
+			body->getRoot()->advanceStateIndex();
+		}
 	}
-}
 
 }

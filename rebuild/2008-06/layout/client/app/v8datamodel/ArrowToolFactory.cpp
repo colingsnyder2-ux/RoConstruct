@@ -4,7 +4,8 @@
 #include "tool/ToolsArrow.h"
 #include "StandardVerbs.h"
 
-namespace RBX {
-char sArrowTool[] = "Arrow";
+namespace RBX
+{
+	char sArrowTool[] = "Arrow";
 
 }

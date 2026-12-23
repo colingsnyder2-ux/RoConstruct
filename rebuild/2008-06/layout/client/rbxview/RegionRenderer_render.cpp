@@ -5,25 +5,41 @@
 #include <G3D/CoordinateFrame.h>
 #include <G3D/Rect2D.h>
 using namespace G3D;
-class Adorn {
+
+class Adorn
+{
 public:
 	virtual ~Adorn();
-	virtual void a1(); virtual void a2(); virtual void a3(); virtual void a4(); virtual void a5();
-	virtual void a6(); virtual void a7(); virtual void a8(); virtual void a9(); virtual void a10();
-	virtual void a11(); virtual void a12(); virtual void a13();
+	virtual void a1();
+	virtual void a2();
+	virtual void a3();
+	virtual void a4();
+	virtual void a5();
+	virtual void a6();
+	virtual void a7();
+	virtual void a8();
+	virtual void a9();
+	virtual void a10();
+	virtual void a11();
+	virtual void a12();
+	virtual void a13();
 	virtual void setObjectToWorldMatrix(const CoordinateFrame& cframe);
 	virtual void a15();
 	virtual void box(const AABox& box, const Color4& solid, const Color4& wire);
 };
-class RegionRenderer {
+
+class RegionRenderer
+{
 public:
 	Array<Rect2D> regions;
 	void render(Adorn* adorn);
 };
+
 void RegionRenderer::render(Adorn* adorn)
 {
 	adorn->setObjectToWorldMatrix(CoordinateFrame());
-	for (int i = 0; i < regions.size(); ++i) {
+	for (int i = 0; i < regions.size(); ++i)
+	{
 		Vector3 lo(regions[i].x0(), 0, regions[i].y0());
 		Vector3 hi(regions[i].x1(), 20, regions[i].y1());
 		Color4 color(1, 0.2f, 0.2f, 0.5f);

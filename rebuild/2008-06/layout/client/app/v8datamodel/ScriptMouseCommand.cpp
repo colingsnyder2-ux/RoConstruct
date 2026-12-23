@@ -1,10 +1,11 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 namespace RBX
 {
-class Name {
-public:
-    static const Name& declare(const char* name, int index);
-};
+	class Name
+	{
+	public:
+		static const Name& declare(const char* name, int index);
+	};
 }
 
 // INFERRED: global holding pointer to declared Name (reference-like)
@@ -13,5 +14,5 @@ const RBX::Name* g_0097d948;
 
 extern "C" void fn_007f8f70()
 {
-    g_0097d948 = &RBX::Name::declare("utterance", -1);
+	g_0097d948 = &RBX::Name::declare("utterance", -1);
 }

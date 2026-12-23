@@ -8,14 +8,15 @@
 
 namespace RBX
 {
-template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const {
-    MouseCommand* command = dataModel->getWorkspace()->getCurrentMouseCommand();
-    if (command) return typeid(Tool) == typeid(*command);
-    return false;
-}
-}
+	template<class Tool, class Base>
+	bool TToolVerb<Tool, Base>::isChecked() const
+	{
+		MouseCommand* command = dataModel->getWorkspace()->getCurrentMouseCommand();
+		if (command)
+			return typeid(Tool) == typeid(*command);
+		return false;
+	}
 
-namespace RBX {
-template bool TToolVerb<RocketTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<SlingshotTool, RunStateVerb>::isChecked() const;
+	template bool TToolVerb<RocketTool, RunStateVerb>::isChecked() const;
+	template bool TToolVerb<SlingshotTool, RunStateVerb>::isChecked() const;
 }

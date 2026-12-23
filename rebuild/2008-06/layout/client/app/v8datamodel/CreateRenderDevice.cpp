@@ -7,19 +7,26 @@
 
 namespace G3D
 {
-	class GWindow {
+	class GWindow
+	{
 	public:
 		virtual void v00();
 	};
-	class Log {
+
+	class Log
+	{
 	public:
 		static Log* common();
 	};
-	class GLCaps {
+
+	class GLCaps
+	{
 	public:
 		static const std::string& renderer();
 	};
-	class RenderDevice {
+
+	class RenderDevice
+	{
 	public:
 		char data[0x8b0];
 		RenderDevice();
@@ -33,7 +40,8 @@ namespace G3D
 static G3D::GWindow* g_currentWindow_0045ba90 = 0;
 static bool g_renderDeviceCreated_0045ba90 = false;
 
-struct RenderOwner_0045ba90 {
+struct RenderOwner_0045ba90
+{
 	char pad0[0x88];
 	bool alphaWrite;
 	char pad1[0xa4 - 0x89];
@@ -45,12 +53,15 @@ struct RenderOwner_0045ba90 {
 extern "C" void __fastcall fn_0045ba90(RenderOwner_0045ba90* self, int unusedEdx, G3D::GWindow* window)
 {
 	self->window = window;
-	if (g_currentWindow_0045ba90 != window) {
-		(*(void (__thiscall **)(void*))(*(char**)window + 0x98))(window);
+	if (g_currentWindow_0045ba90 != window)
+	{
+		(*(void(__thiscall**)(void*))(*(char**)window + 0x98))(window);
 		g_currentWindow_0045ba90 = window;
 	}
-	if (G3D::GLCaps::renderer() == "GDI Generic") {
-		std::string msg("This computer does not have correctly installed graphics drivers and is using the default Microsoft OpenGL implementation");
+	if (G3D::GLCaps::renderer() == "GDI Generic")
+	{
+		std::string msg(
+		    "This computer does not have correctly installed graphics drivers and is using the default Microsoft OpenGL implementation");
 		throw std::runtime_error(msg);
 	}
 	{
@@ -60,7 +71,8 @@ extern "C" void __fastcall fn_0045ba90(RenderOwner_0045ba90* self, int unusedEdx
 			delete old;
 		self->renderDevice = dev;
 	}
-	if (!self->renderDevice->init(self->window, G3D::Log::common())) {
+	if (!self->renderDevice->init(self->window, G3D::Log::common()))
+	{
 		delete self->renderDevice;
 		self->renderDevice = 0;
 		std::string msg("renderDevice->init failed");
@@ -70,7 +82,8 @@ extern "C" void __fastcall fn_0045ba90(RenderOwner_0045ba90* self, int unusedEdx
 	self->renderDevice->setSwapBuffersAutomatically(false);
 	if (self->alphaWrite)
 		self->renderDevice->enableAlphaWrite();
-	if (glGetError() != 0) {
+	if (glGetError() != 0)
+	{
 		std::string msg("GL error creating RenderDevice");
 		throw std::runtime_error(msg);
 	}

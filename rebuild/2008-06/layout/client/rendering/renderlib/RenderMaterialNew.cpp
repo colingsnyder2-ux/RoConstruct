@@ -100,26 +100,26 @@ namespace RBX
 		}
 
 		Material::Level::Level()
-			: emptyLevel(true),
-			  mColor(G3D::Color3::white()),
-			  mSpecular(0.0f),
-			  mShiny(0.0f),
-			  mReflect(0.0f),
-			  mTransparent(0.0f),
-			  ogreMaterial(NULL)
+		    : emptyLevel(true),
+		      mColor(G3D::Color3::white()),
+		      mSpecular(0.0f),
+		      mShiny(0.0f),
+		      mReflect(0.0f),
+		      mTransparent(0.0f),
+		      ogreMaterial(NULL)
 		{
 		}
 
 		Material::Level::Level(TextureProxyBaseRef baseTexture, G3D::Color3 color, float specular, float shiny,
-		                       float reflect, float transparent)
-			: emptyLevel(false),
-			  mBaseTexture(baseTexture),
-			  mColor(color),
-			  mSpecular(specular),
-			  mShiny(shiny),
-			  mReflect(reflect),
-			  mTransparent(transparent),
-			  ogreMaterial(NULL)
+		    float reflect, float transparent)
+		    : emptyLevel(false),
+		      mBaseTexture(baseTexture),
+		      mColor(color),
+		      mSpecular(specular),
+		      mShiny(shiny),
+		      mReflect(reflect),
+		      mTransparent(transparent),
+		      ogreMaterial(NULL)
 		{
 		}
 
@@ -133,13 +133,9 @@ namespace RBX
 			}
 		}
 
-		Material::Material()
-		{
-		}
+		Material::Material() {}
 
-		Material::~Material()
-		{
-		}
+		Material::~Material() {}
 
 		const RenderBase::MaterialBase::Level& Material::appendEmptyLevel()
 		{
@@ -147,14 +143,14 @@ namespace RBX
 		}
 
 		const RenderBase::MaterialBase::Level& Material::appendLevel(TextureProxyBaseRef baseTexture, G3D::Color3 color,
-			float specular, float shiny, float reflect, float transparent)
+		    float specular, float shiny, float reflect, float transparent)
 		{
 			levels.append(Level(baseTexture, color, specular, shiny, reflect, transparent));
 			return levels.last();
 		}
 
-		const RenderBase::MaterialBase::Level& Material::appendLevel(G3D::Color3 color, float specular, float shiny,
-			float reflect, float transparent)
+		const RenderBase::MaterialBase::Level& Material::appendLevel(
+		    G3D::Color3 color, float specular, float shiny, float reflect, float transparent)
 		{
 			levels.append(Level(NULL, color, specular, shiny, reflect, transparent));
 			return levels.last();

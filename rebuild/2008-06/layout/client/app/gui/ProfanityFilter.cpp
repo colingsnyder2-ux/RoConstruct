@@ -22,9 +22,7 @@ namespace RBX
 	}
 
 	// 0066a060 (folded with ~ProfanityFilter)
-	WordList::~WordList()
-	{
-	}
+	WordList::~WordList() {}
 
 	// 0066a070: path "Fonts\\diogenes.fnt" (0084cfd0) through 0055d0b0, ifstream(path.c_str()), getline(file, line,
 	// '\n') loop, to_lower, trim (is_space 00657c10), blacklist.insert (004a2eb0), file.close().
@@ -45,14 +43,10 @@ namespace RBX
 	}
 
 	// 0066a340
-	ProfanityFilter::ProfanityFilter()
-	{
-	}
+	ProfanityFilter::ProfanityFilter() {}
 
 	// 0066a060
-	ProfanityFilter::~ProfanityFilter()
-	{
-	}
+	ProfanityFilter::~ProfanityFilter() {}
 
 	// 0066a350: to_lower, split into std::vector<std::string> on is_any_of(0084cfe4) (0048e620 / 004952f0), then
 	// wordList.ContainsProfanity (00669fa0) of each word by index.
@@ -71,21 +65,17 @@ namespace RBX
 
 		return false;
 	}
-}
 
-namespace RBX {
-	namespace Reflection {
+	namespace Reflection
+	{
 		// BoundFuncDesc<C, F, 1> constructor with a default: reflection/reflection.h declares it without a body (same
 		template<typename Class, typename Function>
 		BoundFuncDesc<Class, Function, 1>::BoundFuncDesc(
-			typename BoundFuncDesc<Class, Function, 1>::FunctionSig function,
-			const char* name,
-			const char* arg1Name,
-			typename BoundFuncDesc<Class, Function, 1>::Arg1 default1,
-			Security security)
-			: FuncDesc<Class>(name, security),
-			  function(function),
-			  default1(default1)
+		    typename BoundFuncDesc<Class, Function, 1>::FunctionSig function, const char* name, const char* arg1Name,
+		    typename BoundFuncDesc<Class, Function, 1>::Arg1 default1, Security security)
+		    : FuncDesc<Class>(name, security),
+		      function(function),
+		      default1(default1)
 		{
 			declareSignature(arg1Name);
 		}
@@ -96,17 +86,13 @@ namespace RBX {
 		// / +0x48, then declareSignature 00416eb0).
 		template<typename Class, typename Function>
 		BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
-			typename BoundFuncDesc<Class, Function, 2>::FunctionSig function,
-			const char* name,
-			const char* arg1Name,
-			typename BoundFuncDesc<Class, Function, 2>::Arg1 default1,
-			const char* arg2Name,
-			typename BoundFuncDesc<Class, Function, 2>::Arg2 default2,
-			Security security)
-			: FuncDesc<Class>(name, security),
-			  function(function),
-			  default1(default1),
-			  default2(default2)
+		    typename BoundFuncDesc<Class, Function, 2>::FunctionSig function, const char* name, const char* arg1Name,
+		    typename BoundFuncDesc<Class, Function, 2>::Arg1 default1, const char* arg2Name,
+		    typename BoundFuncDesc<Class, Function, 2>::Arg2 default2, Security security)
+		    : FuncDesc<Class>(name, security),
+		      function(function),
+		      default1(default1),
+		      default2(default2)
 		{
 			declareSignature(arg1Name, arg2Name);
 		}
@@ -115,71 +101,79 @@ namespace RBX {
 }
 #ifdef SERVER_HEADER_DECLARES_START
 // 00970f98
-static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int, int), 2> f_start(&RBX::Network::Server::start, "Start", "port", 0, "threadSleepTime", 20, RBX::Reflection::FunctionDescriptor::AnyCaller);
+static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int, int), 2> f_start(&RBX::Network::Server::start,
+    "Start", "port", 0, "threadSleepTime", 20, RBX::Reflection::FunctionDescriptor::AnyCaller);
 #endif
-static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int), 1> f_stop(&RBX::Network::Server::stop, "Stop", "blockDuration", 1000, RBX::Reflection::FunctionDescriptor::AnyCaller);   // 00970ef0
+static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int), 1> f_stop(&RBX::Network::Server::stop, "Stop",
+    "blockDuration", 1000, RBX::Reflection::FunctionDescriptor::AnyCaller); // 00970ef0
 
 // 00970f38 (dynamic initializer 007f1cc0: "GetClientCount", ctor 004a4930, Server::getClientCount 004a2250, AnyCaller).
 // INFERRED: object name; the binary records none.
-static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, int(), 0> f_getClientCount(&RBX::Network::Server::getClientCount, "GetClientCount", RBX::Reflection::FunctionDescriptor::AnyCaller);
+static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, int(), 0> f_getClientCount(
+    &RBX::Network::Server::getClientCount, "GetClientCount", RBX::Reflection::FunctionDescriptor::AnyCaller);
 
 // 00823c14, "peer" 00823258, "replicator" 00823260) calls SignalDesc<Server, void(std::string, shared_ptr<Instance>)>
 // constructor 004a4400 (RTTI vtable 008239c8); atexit 007fbcd0.
-RBX::Reflection::SignalDesc<RBX::Network::Server, void(std::string, boost::shared_ptr<RBX::Instance>)> RBX::Network::Server::event_IncommingConnection("IncommingConnection", "peer", "replicator");
+RBX::Reflection::SignalDesc<RBX::Network::Server, void(std::string, boost::shared_ptr<RBX::Instance>)> RBX::Network::
+    Server::event_IncommingConnection("IncommingConnection", "peer", "replicator");
 
-extern "C" char g_008233c4[];   // INFERRED: unnamed global at 0x008233c4 in the original
-extern "C" char g_008233f4[];   // INFERRED: unnamed global at 0x008233f4 in the original
-extern "C" char g_00823404[];   // INFERRED: unnamed global at 0x00823404 in the original
-extern "C" char g_00823414[];   // INFERRED: unnamed global at 0x00823414 in the original
-extern "C" char g_00823424[];   // INFERRED: unnamed global at 0x00823424 in the original
-extern "C" char g_00823434[];   // INFERRED: unnamed global at 0x00823434 in the original
-extern "C" char g_00823444[];   // INFERRED: unnamed global at 0x00823444 in the original
-extern "C" char g_00823454[];   // INFERRED: unnamed global at 0x00823454 in the original
-extern "C" char g_0082345c[];   // INFERRED: unnamed global at 0x0082345c in the original
-extern "C" char g_00823464[];   // INFERRED: unnamed global at 0x00823464 in the original
-extern "C" char g_00823474[];   // INFERRED: unnamed global at 0x00823474 in the original
+extern "C" char g_008233c4[]; // INFERRED: unnamed global at 0x008233c4 in the original
+extern "C" char g_008233f4[]; // INFERRED: unnamed global at 0x008233f4 in the original
+extern "C" char g_00823404[]; // INFERRED: unnamed global at 0x00823404 in the original
+extern "C" char g_00823414[]; // INFERRED: unnamed global at 0x00823414 in the original
+extern "C" char g_00823424[]; // INFERRED: unnamed global at 0x00823424 in the original
+extern "C" char g_00823434[]; // INFERRED: unnamed global at 0x00823434 in the original
+extern "C" char g_00823444[]; // INFERRED: unnamed global at 0x00823444 in the original
+extern "C" char g_00823454[]; // INFERRED: unnamed global at 0x00823454 in the original
+extern "C" char g_0082345c[]; // INFERRED: unnamed global at 0x0082345c in the original
+extern "C" char g_00823464[]; // INFERRED: unnamed global at 0x00823464 in the original
+extern "C" char g_00823474[]; // INFERRED: unnamed global at 0x00823474 in the original
 extern "C" long __cdecl _InterlockedDecrement(volatile long*);
 #pragma intrinsic(_InterlockedDecrement)
 
 // INFERRED: Replicator base destructor (RBX::Network::Replicator::~Replicator at 0x4b96b0)
 extern "C" void __fastcall fn_004b96b0(void* self, int unusedEdx);
 
-struct Local_004a18c0_Control {
-    virtual void unused() = 0;
-    virtual void dispose() = 0;
-    virtual void destroy() = 0;
-    volatile long strong;
-    volatile long weak;
+struct Local_004a18c0_Control
+{
+	virtual void unused() = 0;
+	virtual void dispose() = 0;
+	virtual void destroy() = 0;
+	volatile long strong;
+	volatile long weak;
 };
 
 // INFERRED: layout of the derived replicator-like object; only the touched offsets matter
-struct Local_004a18c0 {
-    volatile unsigned long words[0x2d68 / 4];
-    void* object;
-    Local_004a18c0_Control* volatile control;
+struct Local_004a18c0
+{
+	volatile unsigned long words[0x2d68 / 4];
+	void* object;
+	Local_004a18c0_Control* volatile control;
 };
 
 extern "C" void __fastcall fn_004a18c0(Local_004a18c0* self, int unusedEdx)
 {
-    self->words[0x0000 / 4] = ((int)&g_00823474);
-    self->words[0x0010 / 4] = ((int)&g_00823464);
-    self->words[0x0014 / 4] = ((int)&g_0082345c);
-    self->words[0x0020 / 4] = ((int)&g_00823454);
-    self->words[0x0024 / 4] = ((int)&g_00823444);
-    self->words[0x0044 / 4] = ((int)&g_00823434);
-    self->words[0x0064 / 4] = ((int)&g_00823424);
-    self->words[0x0084 / 4] = ((int)&g_00823414);
-    self->words[0x00a4 / 4] = ((int)&g_00823404);
-    self->words[0x00c4 / 4] = ((int)&g_008233f4);
-    self->words[0x2b74 / 4] = ((int)&g_008233c4);
+	self->words[0x0000 / 4] = ((int)&g_00823474);
+	self->words[0x0010 / 4] = ((int)&g_00823464);
+	self->words[0x0014 / 4] = ((int)&g_0082345c);
+	self->words[0x0020 / 4] = ((int)&g_00823454);
+	self->words[0x0024 / 4] = ((int)&g_00823444);
+	self->words[0x0044 / 4] = ((int)&g_00823434);
+	self->words[0x0064 / 4] = ((int)&g_00823424);
+	self->words[0x0084 / 4] = ((int)&g_00823414);
+	self->words[0x00a4 / 4] = ((int)&g_00823404);
+	self->words[0x00c4 / 4] = ((int)&g_008233f4);
+	self->words[0x2b74 / 4] = ((int)&g_008233c4);
 
-    Local_004a18c0_Control* p = self->control;
-    if (p) {
-        if (_InterlockedDecrement(&p->strong) == 0) {
-            p->dispose();
-            if (_InterlockedDecrement(&p->weak) == 0)
-                p->destroy();
-        }
-    }
-    fn_004b96b0(self, 0);
+	Local_004a18c0_Control* p = self->control;
+	if (p)
+	{
+		if (_InterlockedDecrement(&p->strong) == 0)
+		{
+			p->dispose();
+			if (_InterlockedDecrement(&p->weak) == 0)
+				p->destroy();
+		}
+	}
+	fn_004b96b0(self, 0);
 }

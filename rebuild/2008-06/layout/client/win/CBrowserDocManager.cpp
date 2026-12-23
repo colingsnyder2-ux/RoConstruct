@@ -6,8 +6,7 @@
 
 CBrowserDocManager::CBrowserDocManager()
 {
-    browserTemplate = new CSingleDocTemplate(0xb9,
-        RUNTIME_CLASS(CBrowserDoc), RUNTIME_CLASS(CBrowserFrameWnd),
-        RUNTIME_CLASS(CPlayBrowserView));
-    AddDocTemplate(browserTemplate);
+	browserTemplate = new CSingleDocTemplate(
+	    0xb9, RUNTIME_CLASS(CBrowserDoc), RUNTIME_CLASS(CBrowserFrameWnd), RUNTIME_CLASS(CPlayBrowserView));
+	AddDocTemplate(browserTemplate);
 }

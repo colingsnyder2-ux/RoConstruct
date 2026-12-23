@@ -68,7 +68,8 @@ void SerializerV2::loadInstances(XmlElement* root, std::vector<boost::shared_ptr
 				const RBX::Name* className = NULL;
 				if (itemElement->findAttributeValue(tag_class, className))
 				{
-					boost::shared_ptr<RBX::Instance> instance = RBX::AbstractFactoryProduct<RBX::Instance>::create(*className);
+					boost::shared_ptr<RBX::Instance> instance =
+					    RBX::AbstractFactoryProduct<RBX::Instance>::create(*className);
 					if (instance)
 					{
 						instance->read(itemElement, binder);
@@ -76,7 +77,8 @@ void SerializerV2::loadInstances(XmlElement* root, std::vector<boost::shared_ptr
 					}
 					else
 					{
-						RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "Unknown object class \"%s\" while reading XML", className ? className->c_str() : "");
+						RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING,
+						    "Unknown object class \"%s\" while reading XML", className ? className->c_str() : "");
 					}
 				}
 				itemElement = root->findNextChildWithSameTag(itemElement);
@@ -162,7 +164,8 @@ void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHa
 {
 	element->replaceHandles(isolationMap);
 
-	for (XmlAttribute* attribute = element->getFirstAttribute(); attribute != NULL; attribute = element->getNextAttribute(attribute))
+	for (XmlAttribute* attribute = element->getFirstAttribute(); attribute != NULL;
+	    attribute = element->getNextAttribute(attribute))
 	{
 		attribute->replaceHandles(isolationMap);
 	}
@@ -180,7 +183,8 @@ bool ArchiveBinder::resolveIDREF(IDREFBinding binding)
 
 	std::map<std::string, RBX::InstanceHandle>::iterator iter = idMap.find(s);
 
-	if (iter != idMap.end()) {
+	if (iter != idMap.end())
+	{
 		const RBX::InstanceHandle& value = iter->second;
 
 		binding.idref->assignIDREF(binding.propertyOwner, value);
@@ -196,17 +200,15 @@ bool ArchiveBinder::resolveIDREF(IDREFBinding binding)
 bool ArchiveBinder::resolveRefs()
 {
 	size_t resolvedCount = std::count_if(
-		idrefBindings.begin(),
-		idrefBindings.end(),
-		std::bind1st(std::mem_fun(&ArchiveBinder::resolveIDREF), this)
-	);
+	    idrefBindings.begin(), idrefBindings.end(), std::bind1st(std::mem_fun(&ArchiveBinder::resolveIDREF), this));
 
 	return MergeBinder::resolveRefs() && resolvedCount == idrefBindings.size();
 }
 
 bool ArchiveBinder::processID(const XmlNameValuePair* valueID, RBX::Instance* source)
 {
-	if (!MergeBinder::processID(valueID, source)) {
+	if (!MergeBinder::processID(valueID, source))
+	{
 		std::string s;
 		valueID->getValue(s);
 
@@ -216,7 +218,8 @@ bool ArchiveBinder::processID(const XmlNameValuePair* valueID, RBX::Instance* so
 	return true;
 }
 
-bool ArchiveBinder::processIDREF(const XmlNameValuePair* valueIDREF, RBX::Reflection::DescribedBase* propertyOwner, const RBX::IIDREF* idref)
+bool ArchiveBinder::processIDREF(
+    const XmlNameValuePair* valueIDREF, RBX::Reflection::DescribedBase* propertyOwner, const RBX::IIDREF* idref)
 {
 	if (!MergeBinder::processIDREF(valueIDREF, propertyOwner, idref))
 	{
@@ -254,15 +257,21 @@ void nativeInitializeTypes()
 // Not instantiated here: ~_Tree 005928c0 is byte-identical in 112 B, but the registry size 117 swallows the 5-byte
 // ~map tail-jump thunk at 00592930 and the 112-B body is a COMDAT twin of 004146d0 / 004247c0 / ... (registry).
 
-template class std::_Tree<std::_Tmap_traits<std::basic_string<char,std::char_traits<char>,std::allocator<char> >,RBX::InstanceHandle,std::less<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,RBX::InstanceHandle> >,0> >;
-template class std::_Vector_const_iterator<RBX::MergeBinder::IDREFItem,std::allocator<RBX::MergeBinder::IDREFItem> >;
-template class std::_Vector_iterator<RBX::MergeBinder::IDREFItem,std::allocator<RBX::MergeBinder::IDREFItem> >;
+template class std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
+    RBX::InstanceHandle, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+    std::allocator<
+        std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, RBX::InstanceHandle> >,
+    0> >;
+template class std::_Vector_const_iterator<RBX::MergeBinder::IDREFItem, std::allocator<RBX::MergeBinder::IDREFItem> >;
+template class std::_Vector_iterator<RBX::MergeBinder::IDREFItem, std::allocator<RBX::MergeBinder::IDREFItem> >;
 template class std::allocator<RBX::MergeBinder::IDREFItem>;
-template class std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,RBX::InstanceHandle> >;
-template class std::deque<XmlElement *,std::allocator<XmlElement *> >;
-template class std::vector<RBX::MergeBinder::IDREFItem,std::allocator<RBX::MergeBinder::IDREFItem> >;
+template class std::allocator<
+    std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, RBX::InstanceHandle> >;
+template class std::deque<XmlElement*, std::allocator<XmlElement*> >;
+template class std::vector<RBX::MergeBinder::IDREFItem, std::allocator<RBX::MergeBinder::IDREFItem> >;
 
-XmlElement* SerializerV2::newRootElement() {
+XmlElement* SerializerV2::newRootElement()
+{
 	static const RBX::Name& tag_xmlnsxmime = RBX::Name::declare("xmlns:xmime", -1);
 	XmlElement* root = new XmlElement(tag_roblox);
 	root->addAttribute(tag_xmlnsxmime, "http://www.w3.org/2005/05/xmlmime");

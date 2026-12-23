@@ -1,10 +1,12 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: minimal local declaration of RBX::Name; no header was provided for it.
-namespace RBX {
-class Name {
-public:
-    static const Name& declare(const char* name, int index);
-};
+namespace RBX
+{
+	class Name
+	{
+	public:
+		static const Name& declare(const char* name, int index);
+	};
 }
 
 // INFERRED: the global is a reference to a declared Name (stored as a pointer at 0x96ee2c).
@@ -31,18 +33,13 @@ extern const RBX::Name& tag_part;
 // a plain thiscall that returns this. The linker alias below binds it to fn_0049f5b0.
 struct FuncHolder
 {
-    char data[0x28];
+	char data[0x28];
 
-    FuncHolder(const void* srcHeld);
+	FuncHolder(const void* srcHeld);
 
-    static void* operator new(size_t n)
-    {
-        return ::operator new((unsigned)n);
-    }
-    static void operator delete(void* p)
-    {
-        ::operator delete(p);
-    }
+	static void* operator new(size_t n) { return ::operator new((unsigned)n); }
+
+	static void operator delete(void* p) { ::operator delete(p); }
 };
 
 // INFERRED: alias the undefined constructor symbol to the shared fn_0049f5b0 symbol (fastcall decoration).
@@ -50,8 +47,8 @@ struct FuncHolder
 
 extern "C" FuncHolder* __fastcall fn_0049f620(FuncHolder* self, int unusedEdx)
 {
-    // clone(): return new holder(held);  held lives at this+8
-    return new FuncHolder((const char*)self + 8);
+	// clone(): return new holder(held);  held lives at this+8
+	return new FuncHolder((const char*)self + 8);
 }
 
 // INFERRED: fn_006a0920 is the CRT allocator (operator new); the disassembly pushes one
@@ -65,24 +62,28 @@ extern "C" FuncHolder* __fastcall fn_0049f620(FuncHolder* self, int unusedEdx)
 // call is a real __thiscall.
 struct HolderFn
 {
-    char data[0x28];
-    static void* operator new(size_t) { return ::operator new(0x28); }
-    // INFERRED: the unwind path of the new-expression frees through the normal operator delete.
-    static void operator delete(void* p) { ::operator delete(p); }
-    HolderFn(const void* value);
+	char data[0x28];
+
+	static void* operator new(size_t) { return ::operator new(0x28); }
+
+	// INFERRED: the unwind path of the new-expression frees through the normal operator delete.
+	static void operator delete(void* p) { ::operator delete(p); }
+
+	HolderFn(const void* value);
 };
 
 // any::holder<function<...>>::clone() const  { return new holder(held); }
 extern "C" HolderFn* __fastcall fn_004b1e30(HolderFn* self, int unusedEdx)
 {
-    return new HolderFn((const char*)self + 8);
+	return new HolderFn((const char*)self + 8);
 }
 
 // INFERRED: stand-in for RBX::Reflection::SignalDesc<RBX::RunService, void(float)>.
 // Its constructor is a __thiscall member, so ecx = object and edx is never loaded.
-struct SignalDescStub {
-    // ??0?$SignalDesc@VRunService@RBX@@$$A6AXM@Z@Reflection@RBX@@QAE@PBD0@Z (0x0041bd20)
-    void ctor(const char* name, const char* arg);
+struct SignalDescStub
+{
+	// ??0?$SignalDesc@VRunService@RBX@@$$A6AXM@Z@Reflection@RBX@@QAE@PBD0@Z (0x0041bd20)
+	void ctor(const char* name, const char* arg);
 };
 
 // INFERRED: global object at 0x96ce90
@@ -93,41 +94,32 @@ extern "C" void fn_007fa760();
 
 extern "C" void fn_007eef20()
 {
-    g_0096ce90.ctor("DocumentComplete", "url");
-    atexit(fn_007fa760);
+	g_0096ce90.ctor("DocumentComplete", "url");
+	atexit(fn_007fa760);
 }
 
-namespace RBX {
-namespace Render {
-void DepthBlur::allocateTextures(const G3D::Rect2D& screenRect)
+namespace RBX
 {
-	if (!depth.isNull() && depth->vector2Bounds() == screenRect.wh()) {
-		return;
-	}
+	namespace Render
+	{
+		void DepthBlur::allocateTextures(const G3D::Rect2D& screenRect)
+		{
+			if (!depth.isNull() && depth->vector2Bounds() == screenRect.wh())
+			{
+				return;
+			}
 
-	depth = G3D::Texture::createEmpty(
-		"Depth Buffer",
-		(int) screenRect.width(),
-		(int) screenRect.height(),
-		G3D::TextureFormat::depth(0),
-		G3D::Texture::DIM_2D_NPOT,
-		G3D::Texture::Settings::video()
-	);
+			depth = G3D::Texture::createEmpty("Depth Buffer", (int)screenRect.width(), (int)screenRect.height(),
+			    G3D::TextureFormat::depth(0), G3D::Texture::DIM_2D_NPOT, G3D::Texture::Settings::video());
 
-	color = G3D::Texture::createEmpty(
-		"Color Buffer",
-		(int) screenRect.width(),
-		(int) screenRect.height(),
-		G3D::TextureFormat::RGB8,
-		G3D::Texture::DIM_2D_NPOT,
-		G3D::Texture::Settings::video()
-	);
+			color = G3D::Texture::createEmpty("Color Buffer", (int)screenRect.width(), (int)screenRect.height(),
+			    G3D::TextureFormat::RGB8, G3D::Texture::DIM_2D_NPOT, G3D::Texture::Settings::video());
 
-	shader->args.set("depth", depth);
-	shader->args.set("color", color);
-}
+			shader->args.set("depth", depth);
+			shader->args.set("color", color);
+		}
 
-void DepthBlur::apply(G3D::RenderDevice* rd)
+		void DepthBlur::apply(G3D::RenderDevice* rd)
 		{
 			if (!shader.isNull())
 			{
@@ -147,13 +139,7 @@ void DepthBlur::apply(G3D::RenderDevice* rd)
 				rd->pop2D();
 			}
 		}
-}
-}
 
-namespace RBX
-{
-	namespace Render
-	{
 		G3D::ToneMap* EffectSettings::getToneMap()
 		{
 			static std::auto_ptr<G3D::ToneMap> toneMap(new G3D::ToneMap());
@@ -173,5 +159,5 @@ extern const RBX::Name* g_0096ee18;
 
 extern "C" void fn_007efb40()
 {
-    g_0096ee18 = &RBX::Name::declare("LDraw2RobloxMap", -1);
+	g_0096ee18 = &RBX::Name::declare("LDraw2RobloxMap", -1);
 }

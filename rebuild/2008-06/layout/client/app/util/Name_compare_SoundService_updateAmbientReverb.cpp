@@ -27,176 +27,154 @@ namespace RBX
 
 static inline bool isNullName(const RBX::Name* name)
 {
-    return !name || name == &RBX::Name::getNullName();
+	return !name || name == &RBX::Name::getNullName();
 }
 
 int RBX::Name::compare(Name& first, Name& second)
 {
-    if (isNullName(&first)) return isNullName(&second) ? 0 : -1;
-    if (isNullName(&second)) return isNullName(&first) ? 0 : 1;
-    if (&first == &second) return 0;
-    return first.toString().compare(second.toString());
+	if (isNullName(&first))
+		return isNullName(&second) ? 0 : -1;
+	if (isNullName(&second))
+		return isNullName(&first) ? 0 : 1;
+	if (&first == &second)
+		return 0;
+	return first.toString().compare(second.toString());
 }
 
 namespace RBX
 {
-    void RunService::stop()
-    {
-        if (runThread)
-            runThread->join();
-    }
-}
+	void RunService::stop()
+	{
+		if (runThread)
+			runThread->join();
+	}
 
-namespace RBX {
-namespace Soundscape {
-void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
+	namespace Soundscape
+	{
+		void logFmodResult(FMOD_RESULT result); // 005b87a0 (non-throwing check)
 
-void SoundService::updateAmbientReverb()
+		void SoundService::updateAmbientReverb()
 		{
 			if (system)
 			{
 				switch (ambientReverb)
 				{
-				case NoReverb:
-				{
+				case NoReverb: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_OFF;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case GenericReverb:
-				{
+				case GenericReverb: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_GENERIC;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case PaddedCell:
-				{
+				case PaddedCell: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_PADDEDCELL;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case Room:
-				{
+				case Room: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_PADDEDCELL;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case Bathroom:
-				{
+				case Bathroom: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_BATHROOM;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case LivingRoom:
-				{
+				case LivingRoom: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_LIVINGROOM;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case StoneRoom:
-				{
+				case StoneRoom: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_STONEROOM;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case Auditorium:
-				{
+				case Auditorium: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_AUDITORIUM;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case ConcertHall:
-				{
+				case ConcertHall: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_CONCERTHALL;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case Cave:
-				{
+				case Cave: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_CAVE;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case Arena:
-				{
+				case Arena: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_ARENA;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case Hangar:
-				{
+				case Hangar: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_HANGAR;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case CarpettedHallway:
-				{
+				case CarpettedHallway: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_CARPETTEDHALLWAY;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case Hallway:
-				{
+				case Hallway: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_HALLWAY;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case StoneCorridor:
-				{
+				case StoneCorridor: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_STONECORRIDOR;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case Alley:
-				{
+				case Alley: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_ALLEY;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case Forest:
-				{
+				case Forest: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_FOREST;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case City:
-				{
+				case City: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_CITY;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case Mountains:
-				{
+				case Mountains: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_MOUNTAINS;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case Quarry:
-				{
+				case Quarry: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_QUARRY;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case Plain:
-				{
+				case Plain: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_PLAIN;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case ParkingLot:
-				{
+				case ParkingLot: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_PARKINGLOT;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case SewerPipe:
-				{
+				case SewerPipe: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_SEWERPIPE;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
 				}
-				case UnderWater:
-				{
+				case UnderWater: {
 					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_UNDERWATER;
 					logFmodResult(system->setReverbProperties(&p));
 					break;
@@ -205,5 +183,5 @@ void SoundService::updateAmbientReverb()
 			}
 		}
 
-}
+	}
 }

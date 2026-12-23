@@ -22,14 +22,17 @@
 
 __declspec(noinline) boost::shared_ptr<RBX::Script> RBX_Script_instantiateSharedPtrDeleterCtor(RBX::Script* p)
 {
-    return boost::shared_ptr<RBX::Script>(p, RBX::Creatable<RBX::Instance>::Deleter());
+	return boost::shared_ptr<RBX::Script>(p, RBX::Creatable<RBX::Instance>::Deleter());
 }
 
 #pragma inline_depth()
 
 // 005b7940
 
-typedef std::_Tree<std::_Tmap_traits<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound>, std::less<RBX::Soundscape::SoundId>, std::allocator<std::pair<const RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> > >, 0> >::iterator SoundIter;
-typedef void (__cdecl *SoundFn)(const std::pair<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >&);
+typedef std::_Tree<std::_Tmap_traits<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound>,
+    std::less<RBX::Soundscape::SoundId>,
+    std::allocator<std::pair<const RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> > >,
+    0> >::iterator SoundIter;
+typedef void(__cdecl* SoundFn)(const std::pair<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >&);
 
 template SoundFn __cdecl std::for_each<SoundIter, SoundFn>(SoundIter, SoundIter, SoundFn);

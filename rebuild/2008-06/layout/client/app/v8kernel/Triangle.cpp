@@ -69,10 +69,10 @@ extern "C" LogicErrorDerived* __fastcall fn_004024a0(LogicErrorDerived* self, in
 
 namespace Wml
 {
-	template <class Real>
+	template<class Real>
 	class ConvexHull2;
 
-	template <>
+	template<>
 	class ConvexHull2<float>
 	{
 	public:
@@ -83,7 +83,7 @@ namespace Wml
 
 			// INFERRED: member layout
 			float m_fPoint[2];
-			int   m_iIndex;
+			int m_iIndex;
 		};
 	};
 
@@ -111,12 +111,15 @@ extern "C" int fn_005450f0(int node)
 
 namespace Wml
 {
-	template <class Real>
-	class ConvexHull3 {
+	template<class Real>
+	class ConvexHull3
+	{
 	public:
-		class Triangle {
+		class Triangle
+		{
 		public:
 			Triangle() : m_iV0(0), m_iV1(0), m_iV2(0) {}
+
 			// INFERRED: destructor is out-of-line in the original (the deleting
 			// destructor calls it; the linker folded it with RbxSubMesh::~RbxSubMesh).
 			virtual ~Triangle();
@@ -124,7 +127,7 @@ namespace Wml
 		};
 	};
 
-	template <class Real>
+	template<class Real>
 	ConvexHull3<Real>::Triangle::~Triangle()
 	{
 	}

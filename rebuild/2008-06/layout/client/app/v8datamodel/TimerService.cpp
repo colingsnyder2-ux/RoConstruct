@@ -11,21 +11,28 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as DecalBases.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
-
-	TimerService::TimerService()
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
 	{
 	}
+
+	template<class C, class D, const char* N>
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
+
+	template<class C, class D, const char* N>
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
+
+	template<class C, class D, const char* N>
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
+
+	TimerService::TimerService() {}
 
 	void TimerService::delay(boost::function0<void> func, double seconds)
 	{
@@ -44,8 +51,7 @@ namespace RBX
 		}
 
 		items.push_back(item);
-	done:
-		;
+	done:;
 	}
 
 	void TimerService::onEvent(const RunService* source, Heartbeat event)
@@ -82,10 +88,7 @@ namespace RBX
 		runService = shared_from(ServiceProvider::create<RunService>(newProvider));
 		Notifier<RunService, Heartbeat>::connect(runService, this);
 	}
-}
 
-namespace RBX
-{
 	// util/Object.h declares Creator::create() only; the same definition as AppUnit48C_2008Creators.cpp.
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
@@ -96,8 +99,10 @@ namespace RBX
 
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::TimerService::Item> >;
 template class std::allocator<RBX::TimerService::Item>;
-template class std::allocator<std::_List_nod<RBX::TimerService::Item,std::allocator<RBX::TimerService::Item> >::_Node *>;
+template class std::allocator<
+    std::_List_nod<RBX::TimerService::Item, std::allocator<RBX::TimerService::Item> >::_Node*>;
 template void RBX::Name::callDoDeclare<RBX::sTimerService>();
 template boost::shared_ptr<RBX::Humanoid> RBX::Creatable<RBX::Instance>::create<RBX::Humanoid>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Humanoid, RBX::Instance, RBX::sHumanoid>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Humanoid, RBX::Instance,
+    RBX::sHumanoid>::Creator::create() const;
 template class boost::shared_ptr<RBX::Humanoid>;

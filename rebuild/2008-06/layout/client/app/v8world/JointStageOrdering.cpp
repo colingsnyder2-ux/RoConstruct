@@ -35,11 +35,11 @@ namespace RBX
 
 		area = other * size.x;
 
-haveArea:;
+	haveArea:;
 
 		float gridArea = floor(area);
 
-		return (float) (G3D::iRound(gridArea) * (unsigned __int64) p->getSizeMultiplier());
+		return (float)(G3D::iRound(gridArea) * (unsigned __int64)p->getSizeMultiplier());
 	}
 
 	int biggerJointGuid(const Joint* j0, const Joint* j1)
@@ -84,7 +84,7 @@ haveArea:;
 	class JointSort
 	{
 	public:
-		static bool lighterJoint(const Joint* a, const Joint* b);   // 00668e20
+		static bool lighterJoint(const Joint* a, const Joint* b); // 00668e20
 	};
 
 	bool JointSort::lighterJoint(const Joint* j0, const Joint* j1)

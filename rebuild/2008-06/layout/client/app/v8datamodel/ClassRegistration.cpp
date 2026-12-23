@@ -37,8 +37,8 @@
 
 namespace RBX
 {
-	void registerBodyMovers();     // 00630860
-	void registerValueClasses();   // 00637ae0
+	void registerBodyMovers();   // 00630860
+	void registerValueClasses(); // 00637ae0
 }
 
 class NativeClassRegistration
@@ -96,7 +96,7 @@ NativeClassRegistration::NativeClassRegistration()
 	Weld::classDescriptor();
 	MotorFeature::classDescriptor();
 	Hole::classDescriptor();
-	registerSound();               // 005bbeb0 (call at 005c3d89; AppUnit5B4SoundReflection.cpp)
+	registerSound(); // 005bbeb0 (call at 005c3d89; AppUnit5B4SoundReflection.cpp)
 	registerBodyMovers();
 	registerValueClasses();
 }

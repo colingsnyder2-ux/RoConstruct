@@ -4,16 +4,16 @@
 
 namespace RBX
 {
-    template<>
-    bool StringConverter<MeshId>::convertToValue(const std::string& text, MeshId& value)
-    {
-        value = MeshId(text);
-        return true;
-    }
+	template<>
+	bool StringConverter<MeshId>::convertToValue(const std::string& text, MeshId& value)
+	{
+		value = MeshId(text);
+		return true;
+	}
 
-    template<>
-    std::string StringConverter<MeshId>::convertToString(const MeshId& value)
-    {
-        return value.toString();
-    }
+	template<>
+	std::string StringConverter<MeshId>::convertToString(const MeshId& value)
+	{
+		return value.toString();
+	}
 }

@@ -1,11 +1,14 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <boost/shared_ptr.hpp>
 typedef boost::shared_ptr<void> Shared;
-struct Target {
+
+struct Target
+{
 	void apply(Shared value);
 };
 
-struct Interface {
+struct Interface
+{
 	virtual void slot0();
 	virtual void slot1();
 	virtual void slot2();
@@ -43,20 +46,26 @@ struct Interface {
 	virtual Target* get(int, int);
 };
 
-struct Holder {
+struct Holder
+{
 	char padding[0x28];
 	Interface* interfaceObject;
+
 	Interface* getInterface() const { return interfaceObject; }
 };
 
-struct CRobloxApp {
+struct CRobloxApp
+{
 	char padding[0x58];
 	Holder* holder;
+
 	Holder* getHolder() const { return holder; }
+
 	void apply(Shared value);
 };
 
-void CRobloxApp::apply(Shared value) {
+void CRobloxApp::apply(Shared value)
+{
 	Interface* p = getHolder()->getInterface();
 	Target* target = p->get(0, 1);
 	target->apply(value);

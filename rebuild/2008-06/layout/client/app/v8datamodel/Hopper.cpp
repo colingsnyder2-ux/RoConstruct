@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "v8datamodel/Hopper.h"
 #include "v8datamodel/Workspace.h"
@@ -26,16 +25,9 @@ namespace RBX
 			int fontSize = GuiRoot::normalizedFontSize(12);
 			G3D::Vector2 pos2d = viewPort.x0y1() + G3D::Vector2(4.0f, -4.0f);
 
-			a->drawFont2D(
-				"StarterPack - these items will be given to each new player",
-				pos2d,
-				fontSize,
-				G3D::Color3::white(),
-				G3D::Color4::zero(),
-				Adorn::XALIGN_LEFT,
-				Adorn::YALIGN_BOTTOM,
-				Adorn::PROPORTIONAL_SPACING
-			);
+			a->drawFont2D("StarterPack - these items will be given to each new player", pos2d, fontSize,
+			    G3D::Color3::white(), G3D::Color4::zero(), Adorn::XALIGN_LEFT, Adorn::YALIGN_BOTTOM,
+			    Adorn::PROPORTIONAL_SPACING);
 		}
 	}
 
@@ -108,58 +100,56 @@ namespace RBX
 	}
 
 	extern const char sBackpackItem[];        // 0083a730 (doDeclare / classDescriptor)
-	extern const char sStarterPackService[];   // 0083a74c (also the constructor's setName)
-	extern const char sLegacyHopperService[];       // 0083a758 (also the constructor's setName)
+	extern const char sStarterPackService[];  // 0083a74c (also the constructor's setName)
+	extern const char sLegacyHopperService[]; // 0083a758 (also the constructor's setName)
 
 	// Template members the shared headers only declare (same definitions as Team.cpp / Flag.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className() { return Name::declare<N>(); }
+	const Name& NonFactoryProduct<D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::getClassName() const { return className(); }
+	const Name& NonFactoryProduct<D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
-	Reflection::PropDescriptor<BackpackItem, TextureId> desc_TextureId(
-		"TextureId",
-		"Data",
-		&BackpackItem::getTextureId,
-		&BackpackItem::setTextureId,
-		Reflection::PropertyDescriptor::STANDARD);
+	Reflection::PropDescriptor<BackpackItem, TextureId> desc_TextureId("TextureId", "Data", &BackpackItem::getTextureId,
+	    &BackpackItem::setTextureId, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::EnumPropDescriptor<HopperBin, HopperBin::BinType> desc_BinType(
-		"BinType",
-		"Data",
-		&HopperBin::getBinType,
-		&HopperBin::setBinType,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "BinType", "Data", &HopperBin::getBinType, &HopperBin::setBinType, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::SignalDesc<HopperBin, void(boost::shared_ptr<Instance>)> desc_Selected("Selected", "mouse");
 	static Reflection::SignalDesc<HopperBin, void(void)> desc_Deselected("Deselected");
 	static Reflection::PropDescriptor<HopperBin, std::string> desc_legacyCommand(
-		"Command",
-		"Data",
-		NULL,
-		&HopperBin::setLegacyCommand,
-		Reflection::PropertyDescriptor::LEGACY);
+	    "Command", "Data", NULL, &HopperBin::setLegacyCommand, Reflection::PropertyDescriptor::LEGACY);
 	static Reflection::PropDescriptor<HopperBin, std::string> desc_legacyTextureName(
-		"TextureName",
-		"Data",
-		NULL,
-		&HopperBin::setLegacyTextureName,
-		Reflection::PropertyDescriptor::LEGACY);
+	    "TextureName", "Data", NULL, &HopperBin::setLegacyTextureName, Reflection::PropertyDescriptor::LEGACY);
 
-	Reflection::EnumDesc<HopperBin::BinType>::EnumDesc()
-		: EnumDescriptor("BinType", typeid(HopperBin::BinType))
+	Reflection::EnumDesc<HopperBin::BinType>::EnumDesc() : EnumDescriptor("BinType", typeid(HopperBin::BinType))
 	{
 		addPair(HopperBin::SCRIPT_BIN, "Script");
 		addPair(HopperBin::GAME_TOOL, "GameTool");
@@ -212,9 +202,7 @@ namespace RBX
 		return getParent() && dynamic_cast<Backpack*>(getParent()) != NULL;
 	}
 
-	LegacyHopperService::~LegacyHopperService()
-	{
-	}
+	LegacyHopperService::~LegacyHopperService() {}
 
 	void LegacyHopperService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
@@ -265,20 +253,15 @@ namespace RBX
 		}
 	}
 
-	HopperBin::HopperBin()
-		: binType(SCRIPT_BIN),
-		active(false)
+	HopperBin::HopperBin() : binType(SCRIPT_BIN), active(false)
 	{
 		setName("HopperBin");
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-
 // INFERRED: 0x802890 is the import slot for MSVCR90!_invalid_parameter_noinfo,
 // modelled as a function pointer variable, as in the byte-exact analog.
-extern "C" void (__cdecl *g_00802890)();
+extern "C" void(__cdecl* g_00802890)();
 
 // INFERRED: the two type descriptors passed to ___RTDynamicCast (source and target types).
 extern "C" char g_0092907c;
@@ -289,18 +272,21 @@ extern "C" void* __cdecl fn_006a17c6(void*, long, const void*, const void*, int)
 
 struct Container;
 
-struct Proxy {
+struct Proxy
+{
 	Container* container;
 };
 
-struct Container {
+struct Container
+{
 	Proxy* proxy;
 	unsigned char padding[8];
 	unsigned char* first;
 	unsigned char* last;
 };
 
-struct Service {
+struct Service
+{
 	unsigned char padding[0x108];
 	Container* items;
 };
@@ -308,9 +294,10 @@ struct Service {
 extern "C" void* __fastcall fn_005cfc30(Service* self, int unusedEdx)
 {
 	Container* c = self->items;
-	if (c) {
+	if (c)
+	{
 		unsigned char* finish = c->last;
-		void (__cdecl *report)() = g_00802890;
+		void(__cdecl * report)() = g_00802890;
 
 		if (c->first > finish)
 			report();
@@ -322,7 +309,8 @@ extern "C" void* __fastcall fn_005cfc30(Service* self, int unusedEdx)
 			report();
 		Proxy* owner = c->proxy;
 
-		for (;;) {
+		for (;;)
+		{
 			if (!owner || owner != finishOwner)
 				report();
 
@@ -335,10 +323,7 @@ extern "C" void* __fastcall fn_005cfc30(Service* self, int unusedEdx)
 			if (current >= range->last)
 				report();
 
-			void* result = fn_006a17c6(
-				*reinterpret_cast<void**>(current), 0,
-			&g_0092907c,
-				&g_00951950, 0);
+			void* result = fn_006a17c6(*reinterpret_cast<void**>(current), 0, &g_0092907c, &g_00951950, 0);
 			if (result)
 				return result;
 
@@ -355,15 +340,21 @@ extern "C" void* __fastcall fn_005cfc30(Service* self, int unusedEdx)
 }
 
 template class RBX::Reflection::EnumDesc<enum RBX::HopperBin::BinType>;
-template class RBX::Reflection::SignalDescImpl<0,void(void)>;
+template class RBX::Reflection::SignalDescImpl<0, void(void)>;
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::HopperBin::BinType>;
 template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::HopperBin::BinType> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::Name const * const,enum RBX::HopperBin::BinType> > >;
-template class std::_Tmap_traits<RBX::Name const *,enum RBX::HopperBin::BinType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::HopperBin::BinType> >,0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const *,enum RBX::HopperBin::BinType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::HopperBin::BinType> >,0> >;
-template class std::_Vector_val<enum RBX::HopperBin::BinType,std::allocator<enum RBX::HopperBin::BinType> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *,enum RBX::HopperBin::BinType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::HopperBin::BinType> >,0> >::_Node *>;
-template class std::map<RBX::Name const *,enum RBX::HopperBin::BinType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::HopperBin::BinType> > >;
-template class std::vector<enum RBX::HopperBin::BinType,std::allocator<enum RBX::HopperBin::BinType> >;
+template class std::_Container_base_aux_alloc_real<
+    std::allocator<std::pair<RBX::Name const* const, enum RBX::HopperBin::BinType> > >;
+template class std::_Tmap_traits<RBX::Name const*, enum RBX::HopperBin::BinType, std::less<RBX::Name const*>,
+    std::allocator<std::pair<RBX::Name const* const, enum RBX::HopperBin::BinType> >, 0>;
+template class std::_Tree<std::_Tmap_traits<RBX::Name const*, enum RBX::HopperBin::BinType, std::less<RBX::Name const*>,
+    std::allocator<std::pair<RBX::Name const* const, enum RBX::HopperBin::BinType> >, 0> >;
+template class std::_Vector_val<enum RBX::HopperBin::BinType, std::allocator<enum RBX::HopperBin::BinType> >;
+template class std::allocator<
+    std::_Tree_nod<std::_Tmap_traits<RBX::Name const*, enum RBX::HopperBin::BinType, std::less<RBX::Name const*>,
+        std::allocator<std::pair<RBX::Name const* const, enum RBX::HopperBin::BinType> >, 0> >::_Node*>;
+template class std::map<RBX::Name const*, enum RBX::HopperBin::BinType, std::less<RBX::Name const*>,
+    std::allocator<std::pair<RBX::Name const* const, enum RBX::HopperBin::BinType> > >;
+template class std::vector<enum RBX::HopperBin::BinType, std::allocator<enum RBX::HopperBin::BinType> >;
 template void RBX::Name::callDoDeclare<RBX::sHopperBin>();
 template void RBX::Name::callDoDeclare<RBX::sBackpackItem>();

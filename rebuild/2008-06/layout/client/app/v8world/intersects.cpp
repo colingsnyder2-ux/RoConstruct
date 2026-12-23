@@ -17,7 +17,8 @@ namespace RBX
 			Vector3int32 parentGrid(grid.x >> shift, grid.y >> shift, grid.z >> shift);
 			SpatialTreeNode* tree = findTreeNode(i, getHash(i, parentGrid), parentGrid);
 
-			int child = ((grid.x >> (shift - 1)) & 1) + ((grid.y >> (shift - 1)) & 1) * 2 + ((grid.z >> (shift - 1)) & 1) * 4;
+			int child =
+			    ((grid.x >> (shift - 1)) & 1) + ((grid.y >> (shift - 1)) & 1) * 2 + ((grid.z >> (shift - 1)) & 1) * 4;
 			tree->childMask &= ~(1 << child);
 			tree->children[child] = 0xffff;
 
@@ -55,19 +56,15 @@ namespace RBX
 		return static_cast<Block*>(getPrimitive(i)->getGeometry());
 	}
 
-	// Direct geometry-pointer load: Edge::prim0[i] (+0xc) -> Primitive::geometry (+0x9c).
-	#define GEO_BLOCK(i) ((Block*)(*(char**)(*(char**)((char*)this + 0xc + 4*(i)) + 0x9c)))
+// Direct geometry-pointer load: Edge::prim0[i] (+0xc) -> Primitive::geometry (+0x9c).
+#define GEO_BLOCK(i) ((Block*)(*(char**)(*(char**)((char*)this + 0xc + 4 * (i)) + 0x9c)))
 
 }
 
 bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b)
 {
-	if (a[0].x <= b[1].x &&
-		a[0].y <= b[1].y &&
-		a[0].z <= b[1].z &&
-		a[1].y >= b[0].y &&
-		a[1].x >= b[0].x &&
-		a[1].z >= b[0].z)
+	if (a[0].x <= b[1].x && a[0].y <= b[1].y && a[0].z <= b[1].z && a[1].y >= b[0].y && a[1].x >= b[0].x &&
+	    a[1].z >= b[0].z)
 		return true;
 	return false;
 }
@@ -77,7 +74,12 @@ bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b)
 
 namespace RBX
 {
-	struct CellBounds { G3D::Vector3 lo, hi; CellBounds(const G3D::Vector3& l, const G3D::Vector3& h) : lo(l), hi(h) {} };   // INFERRED: six floats at +0..0x14
+	struct CellBounds
+	{
+		G3D::Vector3 lo, hi;
+
+		CellBounds(const G3D::Vector3& l, const G3D::Vector3& h) : lo(l), hi(h) {}
+	}; // INFERRED: six floats at +0..0x14
 
 	CellBounds sub_006594b0(int shift, const G3D::Vector3& value)
 	{

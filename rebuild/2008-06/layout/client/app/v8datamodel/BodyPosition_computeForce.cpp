@@ -1,11 +1,13 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <intrin.h>
 
-class sp_counted_base {
+class sp_counted_base
+{
 public:
 	virtual ~sp_counted_base();
 	virtual void dispose() = 0;
 	virtual void destroy();
+
 	void release()
 	{
 		if (_InterlockedDecrement(&use_count_) == 0)
@@ -14,58 +16,111 @@ public:
 			weak_release();
 		}
 	}
+
 	void weak_release()
 	{
 		if (_InterlockedDecrement(&weak_count_) == 0)
 			destroy();
 	}
+
 	long use_count_;
 	long weak_count_;
 };
 
-class shared_count {
+class shared_count
+{
 public:
 	sp_counted_base* pi_;
-	~shared_count() { if (pi_ != 0) pi_->release(); }
+
+	~shared_count()
+	{
+		if (pi_ != 0)
+			pi_->release();
+	}
+
 	shared_count& operator=(const shared_count& r);
 };
 
-template<class T> class shared_ptr {
+template<class T>
+class shared_ptr
+{
 public:
 	T* px;
 	shared_count pn;
+
 	T* get() const { return px; }
+
 	T* operator->() const { return px; }
+
 	void reset();
+
 	operator bool() const { return px != 0; }
 };
 
-class Vector3 {
+class Vector3
+{
 public:
 	float x, y, z;
+
 	Vector3() {}
+
 	Vector3(float x, float y, float z) : x(x), y(y), z(z) {}
+
 	Vector3 operator-(const Vector3& v) const { return Vector3(x - v.x, y - v.y, z - v.z); }
+
 	Vector3 operator+(const Vector3& v) const { return Vector3(x + v.x, y + v.y, z + v.z); }
+
 	Vector3 operator*(float s) const { return Vector3(s * x, s * y, s * z); }
+
 	Vector3 operator-() const { return Vector3(-x, -y, -z); }
-	Vector3& operator=(const Vector3& v) { x = v.x; y = v.y; z = v.z; return *this; }
-	Vector3& operator+=(const Vector3& v) { x += v.x; y += v.y; z += v.z; return *this; }
+
+	Vector3& operator=(const Vector3& v)
+	{
+		x = v.x;
+		y = v.y;
+		z = v.z;
+		return *this;
+	}
+
+	Vector3& operator+=(const Vector3& v)
+	{
+		x += v.x;
+		y += v.y;
+		z += v.z;
+		return *this;
+	}
+
 	Vector3 clamp(const Vector3& low, const Vector3& high) const;
 };
 
 namespace RBX
 {
-	struct CoordinateFrame { float rotation[9]; Vector3 translation; };
-	struct Velocity { Vector3 linear; Vector3 rotational; };
-	struct PV { CoordinateFrame position; Velocity velocity; };
+	struct CoordinateFrame
+	{
+		float rotation[9];
+		Vector3 translation;
+	};
 
-	class Cofm {
+	struct Velocity
+	{
+		Vector3 linear;
+		Vector3 rotational;
+	};
+
+	struct PV
+	{
+		CoordinateFrame position;
+		Velocity velocity;
+	};
+
+	class Cofm
+	{
 	public:
 		float getMass();
 	};
 
-	class Clump {
+	class Clump
+	{
 	public:
 		char pad[8];
 		bool dirty;
@@ -75,13 +130,16 @@ namespace RBX
 	};
 
 	class Body;
-	class Assembly {
+
+	class Assembly
+	{
 	public:
 		char pad[0x2c];
 		Clump* clump;
 	};
 
-	class Body {
+	class Body
+	{
 	public:
 		char pad[0x10];
 		Body* root;
@@ -92,9 +150,17 @@ namespace RBX
 		char pad4[0x94 - 0x90];
 		PV pv;
 		void updatePV();
-		const PV& getPV() { updatePV(); return pv; }
+
+		const PV& getPV()
+		{
+			updatePV();
+			return pv;
+		}
+
 		Body* getRoot() { return root; }
+
 		float getBranchMass() { return cofm ? cofm->getMass() : mass; }
+
 		void accumulateForceAtBranchCofm(const Vector3& force)
 		{
 			Clump* c = ((Assembly*)root)->clump;
@@ -102,33 +168,41 @@ namespace RBX
 			{
 				if (c->dirty)
 					c->update();
-				c->force.x = force.x + c->force.x; c->force.y = force.y + c->force.y; c->force.z = force.z + c->force.z;
+				c->force.x = force.x + c->force.x;
+				c->force.y = force.y + c->force.y;
+				c->force.z = force.z + c->force.z;
 			}
 		}
 	};
 
-	class Primitive {
+	class Primitive
+	{
 	public:
 		Body* getBody() { return (Body*)this; }
 	};
 
-	class PartInstance {
+	class PartInstance
+	{
 	public:
 		char pad[0x2c8];
 		Primitive* primitive;
+
 		Primitive* getPrimitive() { return primitive; }
 	};
 
-	template<class T> class weak_ptr {
+	template<class T>
+	class weak_ptr
+	{
 	public:
 		T* px;
 		shared_count pn;
 		shared_ptr<T> lock() const;
 	};
 
-	class BodyPosition {
+	class BodyPosition
+	{
 	public:
-		char pad[0x0c];  // after vptr
+		char pad[0x0c]; // after vptr
 		weak_ptr<PartInstance> part;
 		float kP;
 		float kD;

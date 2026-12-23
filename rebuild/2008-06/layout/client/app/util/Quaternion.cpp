@@ -1,14 +1,14 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "util/Quaternion.h"
 #include <math.h>
 #include <algorithm>
 
 extern "C" double __cdecl sqrt(double);
+
 namespace RBX
 {
-	Quaternion& Quaternion::operator=(const Quaternion& other)               // 005dd550
+	Quaternion& Quaternion::operator=(const Quaternion& other) // 005dd550
 	{
 		this->w = other.w;
 		this->x = other.x;
@@ -17,7 +17,7 @@ namespace RBX
 		return *this;
 	}
 
-	Quaternion::Quaternion(const G3D::Matrix3& rot)                          // 005dd570
+	Quaternion::Quaternion(const G3D::Matrix3& rot) // 005dd570
 	{
 		float fTrace = rot[0][0] + rot[1][1] + rot[2][2];
 		float fRoot;
@@ -66,11 +66,11 @@ namespace RBX
 		}
 	}
 
-	void Quaternion::toRotationMatrix(G3D::Matrix3& rot) const        // 005dd6d0
+	void Quaternion::toRotationMatrix(G3D::Matrix3& rot) const // 005dd6d0
 	{
-		float fTx  = 2.0f * this->x;
-		float fTy  = 2.0f * this->y;
-		float fTz  = 2.0f * this->z;
+		float fTx = 2.0f * this->x;
+		float fTy = 2.0f * this->y;
+		float fTz = 2.0f * this->z;
 		float fTxx = fTx * this->x;
 		float fTxy = fTy * this->x;
 		float fTxz = fTz * this->x;

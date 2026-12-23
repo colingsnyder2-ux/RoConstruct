@@ -15,17 +15,26 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as Team.cpp / DecalBases.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
 	// testImage body here is INFERRED from the three size-compare throws in 005eaef0 (width, height, channels vs the first image).
 
@@ -33,9 +42,12 @@ namespace RBX
 	{
 		G3D::GImage image;
 		image.load(fileName);
-		if (image.width != first.width) throw std::runtime_error("Sky image width mismatch");
-		if (image.height != first.height) throw std::runtime_error("Sky image height mismatch");
-		if (image.channels != first.channels) throw std::runtime_error("Sky image channels mismatch");
+		if (image.width != first.width)
+			throw std::runtime_error("Sky image width mismatch");
+		if (image.height != first.height)
+			throw std::runtime_error("Sky image height mismatch");
+		if (image.channels != first.channels)
+			throw std::runtime_error("Sky image channels mismatch");
 		return fileName;
 	}
 
@@ -58,13 +70,8 @@ namespace RBX
 					filenames[5] = testImage(cp.getFile(sky->skyLf), image);
 				}
 				std::string directory = ContentProvider::singleton().assetFolder() + "Sky\\";
-				G3D::ReferenceCountedPointer<G3D::Sky> g3d = G3D::Sky::fromFile(
-					NULL,
-					directory,
-					&filenames[0],
-					sky->drawCelestialBodies,
-					1.0,
-					1);
+				G3D::ReferenceCountedPointer<G3D::Sky> g3d =
+				    G3D::Sky::fromFile(NULL, directory, &filenames[0], sky->drawCelestialBodies, 1.0, 1);
 				if (g3d.notNull())
 					g3d->setNumStars(sky->numStars);
 				return g3d;
@@ -74,31 +81,29 @@ namespace RBX
 				StandardOut::singleton()->print(MESSAGE_WARNING, e.reason.c_str());
 			}
 		}
-		return G3D::Sky::fromFile(NULL, ContentProvider::singleton().assetFolder() + "Sky\\", "null_plainsky512_*.jpg", true, 1.0, 1);
+		return G3D::Sky::fromFile(
+		    NULL, ContentProvider::singleton().assetFolder() + "Sky\\", "null_plainsky512_*.jpg", true, 1.0, 1);
 	}
-}
 
-namespace RBX
-{
 	char sSky[] = "Sky";
 
-	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyUp("SkyboxUp", "Appearance", &Sky::skyUp, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyLf("SkyboxLf", "Appearance", &Sky::skyLf, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt("SkyboxRt", "Appearance", &Sky::skyRt, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyBk("SkyboxBk", "Appearance", &Sky::skyBk, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyFt("SkyboxFt", "Appearance", &Sky::skyFt, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyDn("SkyboxDn", "Appearance", &Sky::skyDn, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<int, 1> Sky::prop_StarCount("StarCount", "Appearance", &Sky::numStars, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyUp(
+	    "SkyboxUp", "Appearance", &Sky::skyUp, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyLf(
+	    "SkyboxLf", "Appearance", &Sky::skyLf, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt(
+	    "SkyboxRt", "Appearance", &Sky::skyRt, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyBk(
+	    "SkyboxBk", "Appearance", &Sky::skyBk, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyFt(
+	    "SkyboxFt", "Appearance", &Sky::skyFt, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<TextureId, 1> Sky::prop_SkyDn(
+	    "SkyboxDn", "Appearance", &Sky::skyDn, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<int, 1> Sky::prop_StarCount(
+	    "StarCount", "Appearance", &Sky::numStars, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<bool, 1> Sky::prop_CelestialBodiesShown(
-		"CelestialBodiesShown",
-		"Appearance",
-		&Sky::drawCelestialBodies,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "CelestialBodiesShown", "Appearance", &Sky::drawCelestialBodies, Reflection::PropertyDescriptor::STANDARD);
 
-}
-
-namespace RBX
-{
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
@@ -107,17 +112,13 @@ namespace RBX
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sky, RBX::Instance,
-    RBX::sSky>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sky, RBX::Instance, RBX::sSky>::Creator::create()
+    const;
 
 namespace RBX
 {
 
-	Sky::Sky()
-		: drawCelestialBodies(true),
-		numStars(3000)
+	Sky::Sky() : drawCelestialBodies(true), numStars(3000)
 	{
 		setName("Sky");
 

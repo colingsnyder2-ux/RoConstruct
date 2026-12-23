@@ -18,19 +18,26 @@ namespace RBX
 	{
 	public:
 		Connector() {}
+
 		__declspec(noinline) int& getKernelIndex() { return kernelIndex; }
-		virtual ~Connector() {}                                         // slot 0 (??_G 006062c0)
+
+		virtual ~Connector() {} // slot 0 (??_G 006062c0)
+
 		virtual void computeForce(const float dt, bool throttling) = 0; // slot 1
-		virtual bool canThrottle() const                                // slot 2 (00565950)
+
+		virtual bool canThrottle() const // slot 2 (00565950)
 		{
 			return true;
 		}
-		virtual bool getBroken()                                        // slot 3 (0060a2f0)
+
+		virtual bool getBroken() // slot 3 (0060a2f0)
 		{
 			return false;
 		}
+
 		virtual Body* getBody(int i) = 0;
-		virtual float potentialEnergy()                                 // slot 5 (005e72c0)
+
+		virtual float potentialEnergy() // slot 5 (005e72c0)
 		{
 			return 0;
 		}
@@ -41,11 +48,13 @@ namespace RBX
 #include "humanoid/Humanoid2008.h"
 #include "AppUnit664/HumanoidForceLimits.h"
 
-namespace RBX {
-namespace HUMAN {
-// 0066e6a0
+namespace RBX
+{
+	namespace HUMAN
+	{
+		// 0066e6a0
 
-// 00666550
+		// 00666550
 
-}
+	}
 }

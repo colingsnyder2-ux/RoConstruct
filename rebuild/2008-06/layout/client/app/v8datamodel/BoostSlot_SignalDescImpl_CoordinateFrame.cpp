@@ -9,4 +9,4 @@
 #include <boost/thread/tss.hpp>
 #include "reflection/signal.h"
 #include "G3D/CoordinateFrame.h"
-typedef RBX::Reflection::SignalDescImpl<1,void (G3D::CoordinateFrame)>::GenericSlotAdapter F;
+typedef RBX::Reflection::SignalDescImpl<1, void(G3D::CoordinateFrame)>::GenericSlotAdapter F;

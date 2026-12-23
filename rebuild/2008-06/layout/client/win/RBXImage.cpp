@@ -45,15 +45,15 @@ BOOL RBXImage::Create(int nWidth, int nHeight, int nBPP, DWORD dwFlags) throw()
 	return CreateEx(nWidth, nHeight, nBPP, BI_RGB, NULL, dwFlags);
 }
 
-BOOL RBXImage::CreateEx(int nWidth, int nHeight, int nBPP, DWORD eCompression, const DWORD* pdwBitfields,
-	DWORD dwFlags) throw()
+BOOL RBXImage::CreateEx(
+    int nWidth, int nHeight, int nBPP, DWORD eCompression, const DWORD* pdwBitfields, DWORD dwFlags) throw()
 {
 	USES_ATL_SAFE_ALLOCA;
 	LPBITMAPINFO pbmi;
 	HBITMAP hBitmap;
 
-	pbmi = (LPBITMAPINFO)_ATL_SAFE_ALLOCA(sizeof(BITMAPINFOHEADER) + sizeof(RGBQUAD) * 256,
-		_ATL_SAFE_ALLOCA_DEF_THRESHOLD);
+	pbmi = (LPBITMAPINFO)_ATL_SAFE_ALLOCA(
+	    sizeof(BITMAPINFOHEADER) + sizeof(RGBQUAD) * 256, _ATL_SAFE_ALLOCA_DEF_THRESHOLD);
 	if (pbmi == NULL)
 		return FALSE;
 

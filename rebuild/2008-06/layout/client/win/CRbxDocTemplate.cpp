@@ -7,6 +7,6 @@ extern CRobloxApp theApp;
 
 CFrameWnd* CRbxDocTemplate::CreateNewFrame(CDocument* document, CFrameWnd* other)
 {
-    theApp.initializeFramework(true);
-    return CMultiDocTemplate::CreateNewFrame(document, other);
+	theApp.initializeFramework(true);
+	return CMultiDocTemplate::CreateNewFrame(document, other);
 }

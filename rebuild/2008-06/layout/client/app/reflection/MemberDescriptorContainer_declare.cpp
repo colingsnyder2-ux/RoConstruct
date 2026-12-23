@@ -7,47 +7,59 @@
 #undef _RELEASEASSERT
 #include "reflection/object.h"
 
-namespace RBX { namespace Reflection {
-static ClassDescriptor::ClassDescriptors& staticData2()
+namespace RBX
 {
-	static ClassDescriptor::ClassDescriptors result;
-	return result;
-}
-static void initStaticData2()
-{
-	staticData2();
-}
+	namespace Reflection
+	{
+		static ClassDescriptor::ClassDescriptors& staticData2()
+		{
+			static ClassDescriptor::ClassDescriptors result;
+			return result;
+		}
 
-ClassDescriptor::ClassDescriptors& ClassDescriptor::allClasses()
-{
-	static boost::once_flag flag = BOOST_ONCE_INIT;
-	boost::call_once(&initStaticData2, flag);
-	return staticData2();
-}
+		static void initStaticData2()
+		{
+			staticData2();
+		}
 
-static bool compare2(const ClassDescriptor* a, const ClassDescriptor* b) { return a->name < b->name; }
+		ClassDescriptor::ClassDescriptors& ClassDescriptor::allClasses()
+		{
+			static boost::once_flag flag = BOOST_ONCE_INIT;
+			boost::call_once(&initStaticData2, flag);
+			return staticData2();
+		}
+
+		static bool compare2(const ClassDescriptor* a, const ClassDescriptor* b)
+		{
+			return a->name < b->name;
+		}
+
 		ClassDescriptor::ClassDescriptor(ClassDescriptor& base, const char* name)
-			: Descriptor(name),
-			  PropertyContainer(&base),
-			  SignalContainer(&base),
-			  FunctionContainer(&base),
-			  derivedClasses(),
-			  base(&base)
+		    : Descriptor(name),
+		      PropertyContainer(&base),
+		      SignalContainer(&base),
+		      FunctionContainer(&base),
+		      derivedClasses(),
+		      base(&base)
 		{
 			RBXASSERT(!lockedDown);
 
 			{
 				boost::recursive_mutex::scoped_lock lock(sync());
-				ClassDescriptors::iterator bound = std::lower_bound(base.derivedClasses.begin(), base.derivedClasses.end(), this, compare2);
-                base.derivedClasses.insert(bound, this);
-                ClassDescriptors::iterator iter = allClasses().begin();
-                while (iter != allClasses().end()) {
-                    ClassDescriptor* desc = *iter;
-                    if (Name::compare(this->name, desc->name) < 0) break;
-                    ++iter;
-                }
-                allClasses().insert(iter, this);
+				ClassDescriptors::iterator bound =
+				    std::lower_bound(base.derivedClasses.begin(), base.derivedClasses.end(), this, compare2);
+				base.derivedClasses.insert(bound, this);
+				ClassDescriptors::iterator iter = allClasses().begin();
+				while (iter != allClasses().end())
+				{
+					ClassDescriptor* desc = *iter;
+					if (Name::compare(this->name, desc->name) < 0)
+						break;
+					++iter;
+				}
+				allClasses().insert(iter, this);
 			}
 		}
 
-} }
+	}
+}

@@ -13,16 +13,16 @@
 
 CIDEDocManager::CIDEDocManager(bool noStartPage)
 {
-    playTemplate = new CRbxPlayDocTemplate(0x81, RUNTIME_CLASS(CRobloxDoc), RUNTIME_CLASS(CRbxChildFrame),
-                                           noStartPage ? RUNTIME_CLASS(CRobloxReportDocView) : RUNTIME_CLASS(CRobloxView));
-    AddDocTemplate(playTemplate);
-    browserTemplate = new CRbxDocTemplate(0xb9, RUNTIME_CLASS(CBrowserDoc), RUNTIME_CLASS(CChildFrame),
-                                          RUNTIME_CLASS(CIDEBrowserView));
-    AddDocTemplate(browserTemplate);
-    scriptTemplate = new CRbxDocTemplate(0xcf, RUNTIME_CLASS(CScriptDoc), RUNTIME_CLASS(CMDIChildWnd),
-                                         RUNTIME_CLASS(CScriptEditor));
-    AddDocTemplate(scriptTemplate);
-    objectBrowserTemplate = new CRbxDocTemplate(0x8a, RUNTIME_CLASS(CNullDoc), RUNTIME_CLASS(CMDIChildWnd),
-                                                RUNTIME_CLASS(CObjectBrowser));
-    AddDocTemplate(objectBrowserTemplate);
+	playTemplate = new CRbxPlayDocTemplate(0x81, RUNTIME_CLASS(CRobloxDoc), RUNTIME_CLASS(CRbxChildFrame),
+	    noStartPage ? RUNTIME_CLASS(CRobloxReportDocView) : RUNTIME_CLASS(CRobloxView));
+	AddDocTemplate(playTemplate);
+	browserTemplate = new CRbxDocTemplate(
+	    0xb9, RUNTIME_CLASS(CBrowserDoc), RUNTIME_CLASS(CChildFrame), RUNTIME_CLASS(CIDEBrowserView));
+	AddDocTemplate(browserTemplate);
+	scriptTemplate =
+	    new CRbxDocTemplate(0xcf, RUNTIME_CLASS(CScriptDoc), RUNTIME_CLASS(CMDIChildWnd), RUNTIME_CLASS(CScriptEditor));
+	AddDocTemplate(scriptTemplate);
+	objectBrowserTemplate =
+	    new CRbxDocTemplate(0x8a, RUNTIME_CLASS(CNullDoc), RUNTIME_CLASS(CMDIChildWnd), RUNTIME_CLASS(CObjectBrowser));
+	AddDocTemplate(objectBrowserTemplate);
 }

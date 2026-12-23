@@ -13,18 +13,21 @@
 
 namespace RBX
 {
-	template<class Class> size_t ServiceProvider::doGetClassIndex()
+	template<class Class>
+	size_t ServiceProvider::doGetClassIndex()
 	{
 		static size_t index = newIndex();
 		return index;
 	}
 
-	template<class Class> void ServiceProvider::callDoGetClassIndex()
+	template<class Class>
+	void ServiceProvider::callDoGetClassIndex()
 	{
 		doGetClassIndex<Class>();
 	}
 
-	template<class Class> size_t ServiceProvider::getClassIndex()
+	template<class Class>
+	size_t ServiceProvider::getClassIndex()
 	{
 		static boost::once_flag flag = BOOST_ONCE_INIT;
 		boost::call_once(&callDoGetClassIndex<Class>, flag);
@@ -43,19 +46,17 @@ namespace RBX
 	template size_t ServiceProvider::getClassIndex<Workspace>();
 	template size_t ServiceProvider::getClassIndex<SpawnerService>();
 	template size_t ServiceProvider::getClassIndex<StarterPackService>();
-}
 
-namespace RBX
-{
 	namespace Reflection
 	{
 		template<class S>
-		SignalDescImpl<2, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper)
-			: wrapper(wrapper) {}
+		SignalDescImpl<2, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper) : wrapper(wrapper)
+		{
+		}
 
 		template<class S>
 		void SignalDescImpl<2, S>::GenericSlotAdapter::operator()(
-			typename boost::function_traits<S>::arg1_type a, typename boost::function_traits<S>::arg2_type b)
+		    typename boost::function_traits<S>::arg1_type a, typename boost::function_traits<S>::arg2_type b)
 		{
 			std::vector<boost::any> args(2);
 			args[0] = a;
@@ -65,14 +66,16 @@ namespace RBX
 
 		template<class S>
 		boost::signals::connection SignalDescImpl<2, S>::connectGeneric(
-			SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
+		    SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
 		{
-			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(GenericSlotAdapter(wrapper), pos);
+			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(
+			    GenericSlotAdapter(wrapper), pos);
 		}
 	}
 }
 
-template boost::signals::connection RBX::Reflection::SignalDescImpl<2, void(std::string, boost::shared_ptr<RBX::Instance>)>::connectGeneric(
-	RBX::Reflection::SignalInstance*, RBX::Reflection::GenericSlotWrapper*, boost::signals::connect_position) const;
+template boost::signals::connection RBX::Reflection::SignalDescImpl<2,
+    void(std::string, boost::shared_ptr<RBX::Instance>)>::connectGeneric(RBX::Reflection::SignalInstance*,
+    RBX::Reflection::GenericSlotWrapper*, boost::signals::connect_position) const;
 
 template void G3D::Array<G3D::Rect2D>::append(const G3D::Rect2D&);

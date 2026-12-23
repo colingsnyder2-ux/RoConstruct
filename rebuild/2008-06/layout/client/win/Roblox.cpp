@@ -19,11 +19,21 @@
 #include <algorithm>
 #include <ostream>
 
-int nativeDHTMLWindowServiceSize() { return sizeof(DHTMLWindowService); }
-int nativeDHTMLWindowServiceInstanceSize() { return sizeof(RBX::Instance); }
-struct IDEDocManagerLayout : CIDEDocManager {
+int nativeDHTMLWindowServiceSize()
+{
+	return sizeof(DHTMLWindowService);
+}
+
+int nativeDHTMLWindowServiceInstanceSize()
+{
+	return sizeof(RBX::Instance);
+}
+
+struct IDEDocManagerLayout : CIDEDocManager
+{
 	static void check();
 };
+
 void IDEDocManagerLayout::check()
 {
 	typedef char Base[sizeof(CDocManager) == 0x20 ? 1 : -1];
@@ -32,14 +42,18 @@ void IDEDocManagerLayout::check()
 	typedef char Script[offsetof(IDEDocManagerLayout, scriptTemplate) == 0x28 ? 1 : -1];
 	typedef char Objects[offsetof(IDEDocManagerLayout, objectBrowserTemplate) == 0x2c ? 1 : -1];
 }
-int nativeIDEDocManagerSize() { return sizeof(CIDEDocManager); }
+
+int nativeIDEDocManagerSize()
+{
+	return sizeof(CIDEDocManager);
+}
 
 IMPLEMENT_DYNAMIC(CRobloxDHtmlDialog, CDHtmlDialog)
 
 BEGIN_EVENTSINK_MAP(CRobloxDHtmlDialog, CDHtmlDialog)
 ON_EVENT(CRobloxDHtmlDialog, 102, DISPID_BEFORENAVIGATE2, BeforeNavigate2,
-	VTS_DISPATCH VTS_PVARIANT VTS_PVARIANT VTS_PVARIANT VTS_PVARIANT VTS_PVARIANT VTS_PBOOL)
-	ON_EVENT(CRobloxDHtmlDialog, 102, DISPID_WINDOWCLOSING, WindowClosing, VTS_BOOL VTS_PBOOL)
+    VTS_DISPATCH VTS_PVARIANT VTS_PVARIANT VTS_PVARIANT VTS_PVARIANT VTS_PVARIANT VTS_PBOOL)
+ON_EVENT(CRobloxDHtmlDialog, 102, DISPID_WINDOWCLOSING, WindowClosing, VTS_BOOL VTS_PBOOL)
 END_EVENTSINK_MAP()
 
 __declspec(noinline) HRESULT __cdecl checkDialogUrl(const char* url)
@@ -47,15 +61,15 @@ __declspec(noinline) HRESULT __cdecl checkDialogUrl(const char* url)
 	return RBX::Http::trustCheck(url) ? S_OK : E_FAIL;
 }
 
-CRobloxDHtmlDialog::CRobloxDHtmlDialog(UINT dialog, UINT html, CWnd* parent)
-	: CDHtmlDialog(dialog, html, parent)
+CRobloxDHtmlDialog::CRobloxDHtmlDialog(UINT dialog, UINT html, CWnd* parent) : CDHtmlDialog(dialog, html, parent)
 {
 	m_bUseHtmlTitle = TRUE;
 	SetHostFlags(m_dwHostFlags | 0x01844013);
 }
 
 CRobloxDHtmlDialog::CRobloxDHtmlDialog(UINT dialog, const char* location, CWnd* parent)
-	: CDHtmlDialog(dialog, 0x72, parent), url(location)
+    : CDHtmlDialog(dialog, 0x72, parent),
+      url(location)
 {
 	m_bUseHtmlTitle = TRUE;
 	SetHostFlags(m_dwHostFlags | 0x01844013);
@@ -78,8 +92,8 @@ BOOL CRobloxDHtmlDialog::IsExternalDispatchSafe()
 	return TRUE;
 }
 
-void CRobloxDHtmlDialog::BeforeNavigate2(LPDISPATCH browser, VARIANT* location,
-	VARIANT*, VARIANT*, VARIANT*, VARIANT*, BOOL* cancel)
+void CRobloxDHtmlDialog::BeforeNavigate2(
+    LPDISPATCH browser, VARIANT* location, VARIANT*, VARIANT*, VARIANT*, VARIANT*, BOOL* cancel)
 {
 	extern long __cdecl checkDialogUrl(const char*);
 	CString address(location->bstrVal);
@@ -102,10 +116,10 @@ void CRobloxDHtmlDialog::WindowClosing(BOOL, BOOL* cancel)
 		OnCancel();
 }
 
-void reportDocumentException(const std::exception& error);   // 00428850 (DocumentException.cpp)
+void reportDocumentException(const std::exception& error); // 00428850 (DocumentException.cpp)
 
-BOOL CIDEDocManager::DoPromptFileName(CString& fileName, UINT nIDSTitle, DWORD lFlags, BOOL bOpenFileDialog,
-	CDocTemplate* pTemplate)
+BOOL CIDEDocManager::DoPromptFileName(
+    CString& fileName, UINT nIDSTitle, DWORD lFlags, BOOL bOpenFileDialog, CDocTemplate* pTemplate)
 {
 	if (pTemplate == NULL)
 		pTemplate = playTemplate;
@@ -129,9 +143,12 @@ void CIDEDocManager::OnFileNew()
 	}
 }
 
-namespace RBX { const char* get_thread_name(); }
+namespace RBX
+{
+	const char* get_thread_name();
+}
 
-extern CRobloxApp theApp;   // 0096dbe0 (ecx of the 00449bf0 call in 0044a170)
+extern CRobloxApp theApp; // 0096dbe0 (ecx of the 00449bf0 call in 0044a170)
 
 void CRbxPlayDocTemplate::RemoveDocument(CDocument* pDoc)
 {
@@ -193,6 +210,7 @@ CDocument* CRbxPlayDocTemplate::openDocumentFile(LPCTSTR lpszPathName, BOOL bMak
 }
 
 extern CString applicationBaseUrlText;
+
 void nativeCommandLineBaseUrl(CString value)
 {
 	applicationBaseUrlText = value;
@@ -200,43 +218,70 @@ void nativeCommandLineBaseUrl(CString value)
 
 void CRobloxCommandLineInfo::ParseParam(const char* parameter, BOOL flag, BOOL last)
 {
-	if (flag28) {
+	if (flag28)
+	{
 		nativeCommandLineBaseUrl(parameter);
 		flag28 = false;
 		ParseLast(last);
 		return;
 	}
-	if (flag29) {
-		{ std::string value(parameter); files.push_back(value); }
+	if (flag29)
+	{
+		{
+			std::string value(parameter);
+			files.push_back(value);
+		}
 		flag29 = false;
 		ParseLast(last);
 		return;
 	}
-	if (flag) {
-		if (CString("No3D").CompareNoCase(parameter) == 0) {
-			noStartPage = true; ParseLast(last); return;
+	if (flag)
+	{
+		if (CString("No3D").CompareNoCase(parameter) == 0)
+		{
+			noStartPage = true;
+			ParseLast(last);
+			return;
 		}
-		if (CString("Browser").CompareNoCase(parameter) == 0) {
-			embeddedIde = true; ParseLast(last); return;
+		if (CString("Browser").CompareNoCase(parameter) == 0)
+		{
+			embeddedIde = true;
+			ParseLast(last);
+			return;
 		}
-		if (CString("BaseUrl").CompareNoCase(parameter) == 0) {
-			flag28 = true; ParseLast(last); return;
+		if (CString("BaseUrl").CompareNoCase(parameter) == 0)
+		{
+			flag28 = true;
+			ParseLast(last);
+			return;
 		}
-		if (CString("Script").CompareNoCase(parameter) == 0) {
-			flag29 = true; ParseLast(last); return;
+		if (CString("Script").CompareNoCase(parameter) == 0)
+		{
+			flag29 = true;
+			ParseLast(last);
+			return;
 		}
 	}
 	CCommandLineInfo::ParseParam(parameter, flag, last);
 }
 
 CRobloxCommandLineInfo::CRobloxCommandLineInfo()
-	: flag28(false), flag29(false), flag2a(false), flag2b(false),
-	flag2c(false), flag2d(false), embeddedIde(false), noStartPage(false)
+    : flag28(false),
+      flag29(false),
+      flag2a(false),
+      flag2b(false),
+      flag2c(false),
+      flag2d(false),
+      embeddedIde(false),
+      noStartPage(false)
 {
-	if (__argc > 0) {
+	if (__argc > 0)
+	{
 		std::string command;
-		for (int i = 0; i < __argc; ++i) {
-			if (i) command += " ";
+		for (int i = 0; i < __argc; ++i)
+		{
+			if (i)
+				command += " ";
 			command += __argv[i];
 		}
 		RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, command.c_str());
@@ -266,8 +311,7 @@ void CRobloxControlColorSelector::addColor(RBX::BrickColor color)
 	colors.push_back(info);
 }
 
-CRobloxControlColorSelector::CRobloxControlColorSelector()
-	: m_bColorPicked(false)
+CRobloxControlColorSelector::CRobloxControlColorSelector() : m_bColorPicked(false)
 {
 	if (colors.empty())
 		std::for_each(RBX::BrickColor::colorPalette().begin(), RBX::BrickColor::colorPalette().end(), &addColor);
@@ -304,7 +348,8 @@ int CRobloxControlColorSelector::HitTest(CPoint point) const
 	int nCount = (int)colors.size();
 	if (!m_rcControl.PtInRect(point))
 		return -1;
-	for (int i = 0; i < nCount; i++) {
+	for (int i = 0; i < nCount; i++)
+	{
 		if (GetRect(i).PtInRect(point))
 			return i;
 	}
@@ -314,12 +359,14 @@ int CRobloxControlColorSelector::HitTest(CPoint point) const
 void CRobloxControlColorSelector::Draw(CDC* pDC)
 {
 	int nCount = (int)colors.size();
-	for (int i = 0; i < nCount; i++) {
+	for (int i = 0; i < nCount; i++)
+	{
 		CRect rcButton = GetRect(i);
-		if (i == m_nSelected || colors[i].clrButton == m_clr) {
+		if (i == m_nSelected || colors[i].clrButton == m_clr)
+		{
 			BOOL bPressed = GetPressed() && i == m_nSelected;
 			GetPaintManager()->DrawRectangle(pDC, rcButton, i == m_nSelected, bPressed, GetEnabled(),
-				colors[i].clrButton == m_clr, FALSE, xtpBarTypeNormal, xtpBarPopup);
+			    colors[i].clrButton == m_clr, FALSE, xtpBarTypeNormal, xtpBarPopup);
 		}
 		rcButton.DeflateRect(3, 3);
 		if (GetEnabled())
@@ -331,7 +378,8 @@ void CRobloxControlColorSelector::Draw(CDC* pDC)
 void CRobloxControlColorSelector::OnMouseMove(CPoint point)
 {
 	int nHit = HitTest(point);
-	if (nHit != -1) {
+	if (nHit != -1)
+	{
 		m_nSelected = nHit;
 		RedrawParent();
 	}
@@ -346,7 +394,8 @@ BOOL CRobloxControlColorSelector::OnSetSelected(int bSelected)
 
 void CRobloxControlColorSelector::OnExecute()
 {
-	if (m_nPressed != -1) {
+	if (m_nPressed != -1)
+	{
 		m_clr = colors[m_nPressed].clrButton;
 		m_bColorPicked = true;
 	}
@@ -380,8 +429,6 @@ extern "C" void __fastcall fn_0044a3d0(std::ostream::sentry* self, int unusedEdx
 	self->~sentry();
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template class std::_Vector_const_iterator<CRobloxControlColorSelector::CColorInfo,
     std::allocator<CRobloxControlColorSelector::CColorInfo> >;
 template class std::_Vector_iterator<CRobloxControlColorSelector::CColorInfo,

@@ -3,22 +3,10 @@
 
 namespace RBX
 {
-	IMovingManager::~IMovingManager()
-	{
-	}
-}
+	IMovingManager::~IMovingManager() {}
 
-namespace RBX
-{
-	IMoving::IMoving()
-		: iMovingManager(NULL),
-		  stepsToSleep(0)
-	{
-	}
-}
+	IMoving::IMoving() : iMovingManager(NULL), stepsToSleep(0) {}
 
-namespace RBX
-{
 	// makeMoving and moved have no out-of-line copy in the image; inlined into notifyMoved / setMovingManager.
 	void IMovingManager::moved(IMoving* iMoving)
 	{
@@ -32,16 +20,18 @@ namespace RBX
 			iMovingManager->moved(this);
 	}
 
-void IMoving::notifyMoved(void)
-{
-	if (stepsToSleep == 0) {
-		stepsToSleep = 30;
-		onCanAggregateChanged(false);
-		if (iMovingManager != 0) {
-			iMovingManager->moving.insert(this);
+	void IMoving::notifyMoved(void)
+	{
+		if (stepsToSleep == 0)
+		{
+			stepsToSleep = 30;
+			onCanAggregateChanged(false);
+			if (iMovingManager != 0)
+			{
+				iMovingManager->moving.insert(this);
+			}
 		}
 	}
-}
 
 	IMovingManager::IMovingManager()
 	{
@@ -76,18 +66,21 @@ void IMoving::notifyMoved(void)
 		}
 	}
 
-void IMoving::setMovingManager(IMovingManager* _iMovingManager)
-{
-	if (iMovingManager != 0) {
-		iMovingManager->remove(this);
-	}
-	iMovingManager = _iMovingManager;
-	if (_iMovingManager != 0 && stepsToSleep > 0) {
-		onCanAggregateChanged(false);
-		if (iMovingManager != 0) {
-			IMoving* m = this;
-			iMovingManager->moving.insert(m);
+	void IMoving::setMovingManager(IMovingManager* _iMovingManager)
+	{
+		if (iMovingManager != 0)
+		{
+			iMovingManager->remove(this);
+		}
+		iMovingManager = _iMovingManager;
+		if (_iMovingManager != 0 && stepsToSleep > 0)
+		{
+			onCanAggregateChanged(false);
+			if (iMovingManager != 0)
+			{
+				IMoving* m = this;
+				iMovingManager->moving.insert(m);
+			}
 		}
 	}
-}
 }

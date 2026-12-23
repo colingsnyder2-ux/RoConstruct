@@ -17,36 +17,44 @@
 
 void CRobloxView::showToolbox(bool show, bool notify)
 {
-    bool shown = slot_1d8 != 0;   // INFERRED: bool local keeps the compare in dl (004596b5), no movzx
-    if (show == shown) return;
-    if (show) {
-        slot_1d8 = static_cast<CWebToolbox*>(CWebToolbox::GetThisClass()->CreateObject());
-        slot_1d8->external = RobloxDocument()->workspace;
-        slot_1d8->owner = &window;
-        CRect rect(0, 0, 0, 0);
-        if (!slot_1d8->Create(0, 0, WS_CHILD | WS_VISIBLE, rect, this, 0x413, 0)) {
-            slot_1d8 = 0;
-            return;
-        }
-        if (notify) ::SendMessageA(slot_1d8->m_hWnd, 0x364, 0, 0);
-    } else {
-        slot_1d8->DestroyWindow();
-        slot_1d8 = 0;
-    }
-    layout();
+	bool shown = slot_1d8 != 0; // INFERRED: bool local keeps the compare in dl (004596b5), no movzx
+	if (show == shown)
+		return;
+	if (show)
+	{
+		slot_1d8 = static_cast<CWebToolbox*>(CWebToolbox::GetThisClass()->CreateObject());
+		slot_1d8->external = RobloxDocument()->workspace;
+		slot_1d8->owner = &window;
+		CRect rect(0, 0, 0, 0);
+		if (!slot_1d8->Create(0, 0, WS_CHILD | WS_VISIBLE, rect, this, 0x413, 0))
+		{
+			slot_1d8 = 0;
+			return;
+		}
+		if (notify)
+			::SendMessageA(slot_1d8->m_hWnd, 0x364, 0, 0);
+	}
+	else
+	{
+		slot_1d8->DestroyWindow();
+		slot_1d8 = 0;
+	}
+	layout();
 }
 
 void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving event)
 {
-    if (event.service->getClassName() == "NetworkClient")
-        ::PostMessageA(m_hWnd, 0x46c, 0, 0);
-    if (event.service->getClassName() == "NetworkClient" || event.service->getClassName() == "Players")
-        ::PostMessageA(m_hWnd, 0x46b, 0, 0);
-    if (event.service->getClassName() == "Players") {
-        RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>* listener = this;
-        RBX::Network::Players* players = static_cast<RBX::Network::Players*>(event.service.get());
-        if (players) players->RBX::Notifier<RBX::Network::Players, RBX::SuperSafeChanged>::removeListener(listener);
-    }
+	if (event.service->getClassName() == "NetworkClient")
+		::PostMessageA(m_hWnd, 0x46c, 0, 0);
+	if (event.service->getClassName() == "NetworkClient" || event.service->getClassName() == "Players")
+		::PostMessageA(m_hWnd, 0x46b, 0, 0);
+	if (event.service->getClassName() == "Players")
+	{
+		RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>* listener = this;
+		RBX::Network::Players* players = static_cast<RBX::Network::Players*>(event.service.get());
+		if (players)
+			players->RBX::Notifier<RBX::Network::Players, RBX::SuperSafeChanged>::removeListener(listener);
+	}
 }
 
 // 0045d850: CRobloxWnd G3D renderer attach (mode 2): new 0x6c ViewG3D(dataModelPtr) 004dbbe0 -> +0xb0, new 0x20
@@ -55,54 +63,62 @@ void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving even
 
 void CRobloxWnd::attachG3DAdorn()
 {
-    RBX::ViewBase* view = new RBX::ViewNew::ViewG3D(dataModelPtr);
-    slot_b0.reset(view);
+	RBX::ViewBase* view = new RBX::ViewNew::ViewG3D(dataModelPtr);
+	slot_b0.reset(view);
 
-    RBX::Adorn* adorn = new RBX::AdornG3D(renderDevice.get());
-    slot_b4.reset(adorn);
+	RBX::Adorn* adorn = new RBX::AdornG3D(renderDevice.get());
+	slot_b4.reset(adorn);
 }
 
 typedef unsigned long DWORD;
 
-class CXTPDockingPanePaintManager {
+class CXTPDockingPanePaintManager
+{
 public:
-    char pad[0x2c];
-    int m_bShowCaption; // INFERRED: offset 0x2c tested by the target
+	char pad[0x2c];
+	int m_bShowCaption; // INFERRED: offset 0x2c tested by the target
 };
 
-class CXTPDockingPane {
+class CXTPDockingPane
+{
 public:
-    DWORD GetOptions() const;
+	DWORD GetOptions() const;
 };
 
-class CXTPDockingPaneBase {
+class CXTPDockingPaneBase
+{
 public:
-    CXTPDockingPanePaintManager* GetPaintManager() const;
-    char pad[0x144]; // INFERRED: fills to 0x198 in the container
+	CXTPDockingPanePaintManager* GetPaintManager() const;
+	char pad[0x144]; // INFERRED: fills to 0x198 in the container
 };
 
 // INFERRED: layout stub; the real header is not available. Base subobject sits at 0x54.
-struct TabbedContainerPrefix { char pad[0x54]; };
+struct TabbedContainerPrefix
+{
+	char pad[0x54];
+};
 
-class CXTPDockingPaneTabbedContainer : public TabbedContainerPrefix, public CXTPDockingPaneBase {
+class CXTPDockingPaneTabbedContainer : public TabbedContainerPrefix, public CXTPDockingPaneBase
+{
 public:
-    int IsTitleVisible() const;
-    int m_198;
-    char pad2[8];
-    CXTPDockingPane* m_pSelectedPane; // 0x1a4
+	int IsTitleVisible() const;
+	int m_198;
+	char pad2[8];
+	CXTPDockingPane* m_pSelectedPane; // 0x1a4
 };
 
 // n80/n81: CXTPDockingPaneTabbedContainer::IsTitleVisible cut; provider is libraries/xtp/Source/DockingPane/XTPDockingPaneTabbedContainer.cpp (XTP lib member)
 
 // 0064a4d0
 
-namespace RBX {
-void CleanStage::onEdgeAdded(Edge* edge)
+namespace RBX
 {
-	edge->putInStage(this);
-	if (edge->getPrimitive(0) && edge->getPrimitive(1) && edge->getPrimitive(0) != edge->getPrimitive(1))
-		static_cast<CleanStage*>(getDownstream())->onEdgeAdded(edge);
-}
+	void CleanStage::onEdgeAdded(Edge* edge)
+	{
+		edge->putInStage(this);
+		if (edge->getPrimitive(0) && edge->getPrimitive(1) && edge->getPrimitive(0) != edge->getPrimitive(1))
+			static_cast<CleanStage*>(getDownstream())->onEdgeAdded(edge);
+	}
 
 }
 
@@ -111,41 +127,60 @@ void CleanStage::onEdgeAdded(Edge* edge)
 // INFERRED: the real class hierarchy is unknown; only the 16-byte offset of the second
 // polymorphic base is taken from the thunk.
 
-namespace RBX {
-struct JointsServicePrimaryBase {
-    virtual ~JointsServicePrimaryBase() {}
-    int pad[3]; // INFERRED: fills the first 16 bytes (vptr + 12 bytes)
-};
+namespace RBX
+{
+	struct JointsServicePrimaryBase
+	{
+		virtual ~JointsServicePrimaryBase() {}
 
-struct JointsServiceSecondaryBase {
-    virtual ~JointsServiceSecondaryBase() {}
-};
+		int pad[3]; // INFERRED: fills the first 16 bytes (vptr + 12 bytes)
+	};
 
-class JointsService : public JointsServicePrimaryBase, public JointsServiceSecondaryBase {
-public:
-    JointsService();
-    virtual ~JointsService();
-};
+	struct JointsServiceSecondaryBase
+	{
+		virtual ~JointsServiceSecondaryBase() {}
+	};
 
-// Defining the constructor forces emission of the vtable, and with it the
-// `vector deleting destructor'`adjustor{16}' thunk for the secondary base.
-// dd: definition dropped, defined in DataModelInitialize.obj: JointsService::JointsService() {}
-// dd: definition dropped, defined in DataModelInitialize.obj: JointsService::~JointsService() {}
+	class JointsService : public JointsServicePrimaryBase, public JointsServiceSecondaryBase
+	{
+	public:
+		JointsService();
+		virtual ~JointsService();
+	};
+
+	// Defining the constructor forces emission of the vtable, and with it the
+	// `vector deleting destructor'`adjustor{16}' thunk for the secondary base.
+	// dd: definition dropped, defined in DataModelInitialize.obj: JointsService::JointsService() {}
+	// dd: definition dropped, defined in DataModelInitialize.obj: JointsService::~JointsService() {}
 
 } // namespace RBX
 
-namespace RBX { namespace Reflection {
-}}
+namespace RBX
+{
+	namespace Reflection
+	{
+	}
+}
 
 typedef boost::shared_ptr<void> Pair;
 extern Pair global_pair;
-Pair __cdecl func_004306c0() { return global_pair; }
 
-namespace RBX {
-namespace Reflection {
-template void MemberDescriptorContainer<PropertyDescriptor>::mergeMembers(const MemberDescriptorContainer<PropertyDescriptor>*);
-template void MemberDescriptorContainer<SignalDescriptor>::mergeMembers(const MemberDescriptorContainer<SignalDescriptor>*);
-template void MemberDescriptorContainer<FunctionDescriptor>::mergeMembers(const MemberDescriptorContainer<FunctionDescriptor>*);
-template MemberDescriptorContainer<PropertyDescriptor>::CollectionType::const_iterator MemberDescriptorContainer<PropertyDescriptor>::findDescriptor(const Name&) const;
+Pair __cdecl func_004306c0()
+{
+	return global_pair;
 }
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template void MemberDescriptorContainer<PropertyDescriptor>::mergeMembers(
+		    const MemberDescriptorContainer<PropertyDescriptor>*);
+		template void MemberDescriptorContainer<SignalDescriptor>::mergeMembers(
+		    const MemberDescriptorContainer<SignalDescriptor>*);
+		template void MemberDescriptorContainer<FunctionDescriptor>::mergeMembers(
+		    const MemberDescriptorContainer<FunctionDescriptor>*);
+		template MemberDescriptorContainer<PropertyDescriptor>::CollectionType::const_iterator
+		MemberDescriptorContainer<PropertyDescriptor>::findDescriptor(const Name&) const;
+	}
 }

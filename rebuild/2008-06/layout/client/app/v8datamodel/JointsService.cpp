@@ -82,12 +82,22 @@ namespace RBX
 	}
 
 	// ServiceProvider find (unsplit; uses explicit name since JointsService is NonFactoryProduct<Instance,NULL>)
-	template<class Class> size_t ServiceProvider::doGetClassIndex() {
+	template<class Class>
+	size_t ServiceProvider::doGetClassIndex()
+	{
 		static size_t index = newIndex();
 		return index;
 	}
-	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
-	template<class Class> size_t ServiceProvider::getClassIndex() {
+
+	template<class Class>
+	void ServiceProvider::callDoGetClassIndex()
+	{
+		doGetClassIndex<Class>();
+	}
+
+	template<class Class>
+	size_t ServiceProvider::getClassIndex()
+	{
 		static boost::once_flag flag = BOOST_ONCE_INIT;
 		boost::call_once(&callDoGetClassIndex<Class>, flag);
 		return doGetClassIndex<Class>();
@@ -98,67 +108,69 @@ namespace RBX
 extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);
 #pragma intrinsic(_InterlockedExchangeAdd)
 
-__forceinline void addReference(volatile long *count)
+__forceinline void addReference(volatile long* count)
 {
-    _InterlockedExchangeAdd(count, 1);
+	_InterlockedExchangeAdd(count, 1);
 }
 
-struct Control {
-    void *vtable;
-    volatile long references;
-};
-
-struct Shared {
-    void *object;
-    Control *control;
-
-    Shared(const Shared &);
-    ~Shared();
-};
-
-__forceinline Shared::Shared(const Shared &other)
-    : object(other.object), control(other.control)
+struct Control
 {
-    if (control)
-        addReference(&control->references);
+	void* vtable;
+	volatile long references;
+};
+
+struct Shared
+{
+	void* object;
+	Control* control;
+
+	Shared(const Shared&);
+	~Shared();
+};
+
+__forceinline Shared::Shared(const Shared& other) : object(other.object), control(other.control)
+{
+	if (control)
+		addReference(&control->references);
 }
 
-struct InsertResult {
-    void *node;
-    void *container;
-    bool inserted;
-};
-
-struct Tree {
-    InsertResult insert(void *const &);
-};
-
-struct Owner {
-    char padding[0x2c90];
-    Tree tree;
-};
-
-struct Base {
-    Owner *owner;
-
-    Base(Owner *);
-};
-
-__forceinline Base::Base(Owner *value)
-    : owner(value)
+struct InsertResult
 {
-}
-
-struct S : Base {
-    Shared shared;
-
-    virtual ~S();
-    S(Owner *, const Shared &);
+	void* node;
+	void* container;
+	bool inserted;
 };
 
-S::S(Owner *value, const Shared &source)
-    : Base(value), shared(source)
+struct Tree
 {
-    void *object = source.object;
-    value->tree.insert(object);
+	InsertResult insert(void* const&);
+};
+
+struct Owner
+{
+	char padding[0x2c90];
+	Tree tree;
+};
+
+struct Base
+{
+	Owner* owner;
+
+	Base(Owner*);
+};
+
+__forceinline Base::Base(Owner* value) : owner(value) {}
+
+struct S : Base
+{
+	Shared shared;
+
+	virtual ~S();
+	S(Owner*, const Shared&);
+};
+
+S::S(Owner* value, const Shared& source) : Base(value), shared(source)
+{
+	void* object = source.object;
+	value->tree.insert(object);
 }

@@ -2,21 +2,31 @@
 // INFERRED: shape from asm: accessors have no call_once inside; the property call_once is done by the callers (dictionary ctor).
 #include <vector>
 
-namespace boost { void __cdecl call_once(void (__cdecl *func)(), long& flag); }
+namespace boost
+{
+	void __cdecl call_once(void(__cdecl* func)(), long& flag);
+}
 
-namespace RBX { namespace Reflection {
+namespace RBX
+{
+	namespace Reflection
+	{
 		class ClassDescriptor;
 		class PropertyDescriptor;
 
-		long propertyRegistryOnce;                       // 00971004
-		static long classRegistryOnce;                   // 00974cb4
+		long propertyRegistryOnce;     // 00971004
+		static long classRegistryOnce; // 00974cb4
 
 		static std::vector<ClassDescriptor*>& classStorage()
 		{
 			static std::vector<ClassDescriptor*> all;
 			return all;
 		}
-		static void __cdecl initClassRegistry() { classStorage(); }
+
+		static void __cdecl initClassRegistry()
+		{
+			classStorage();
+		}
 
 		std::vector<ClassDescriptor*>& allClassDescriptors()
 		{
@@ -29,5 +39,10 @@ namespace RBX { namespace Reflection {
 			static std::vector<PropertyDescriptor*> all;
 			return all;
 		}
-		void initPropertyRegistry() { allPropertyDescriptors(); }
-}}
+
+		void initPropertyRegistry()
+		{
+			allPropertyDescriptors();
+		}
+	}
+}

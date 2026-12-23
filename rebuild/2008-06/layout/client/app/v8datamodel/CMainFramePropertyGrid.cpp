@@ -10,8 +10,10 @@ void CMainFrame::handle_431160(NMHDR*, LRESULT*)
 	unsigned long color = (((unsigned long)rgb.b << 8) | rgb.g) << 8;
 	color |= rgb.r;
 	CXTColorDialog dialog(color, color, CPS_XT_SHOW3DSELECTION, this);
-	if (dialog.DoModal() == 1) {
+	if (dialog.DoModal() == 1)
+	{
 		COLORREF selectedColor = dialog.GetColor();
-		RBX::FillTool::color.set(RBX::BrickColor::closest(G3D::Color3uint8(GetRValue(selectedColor), GetGValue(selectedColor), GetBValue(selectedColor))));
+		RBX::FillTool::color.set(RBX::BrickColor::closest(
+		    G3D::Color3uint8(GetRValue(selectedColor), GetGValue(selectedColor), GetBValue(selectedColor))));
 	}
 }

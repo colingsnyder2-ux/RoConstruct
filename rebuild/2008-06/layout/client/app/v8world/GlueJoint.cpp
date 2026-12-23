@@ -17,10 +17,11 @@ namespace RBX
 	// the two Faces zeroed (+0xc0 / +0xf0), Matrix3ToNormalId 005ec310 of jointCoord0 (+0x28) / jointCoord1 (+0x58),
 	// normalIdOpposite 005ec180, Primitive::getFaceInObject 005e76f0, Face::toObjectSpace 00649af0 /
 	// projectOverlapOnMe 00649f20 / snapToGrid 006497e0 (0.1f, 0081e704) / toWorldSpace 00649970.
-	GlueJoint::GlueJoint(Primitive* p0, Primitive* p1, const G3D::CoordinateFrame& jointCoord0, const G3D::CoordinateFrame& jointCoord1)
-		: MultiJoint(p0, p1, jointCoord0, jointCoord1, 4),
-		  overlapInP0(),
-		  overlapInP1()
+	GlueJoint::GlueJoint(
+	    Primitive* p0, Primitive* p1, const G3D::CoordinateFrame& jointCoord0, const G3D::CoordinateFrame& jointCoord1)
+	    : MultiJoint(p0, p1, jointCoord0, jointCoord1, 4),
+	      overlapInP0(),
+	      overlapInP1()
 	{
 		NormalId nId0 = Matrix3ToNormalId(this->jointCoord0.rotation);
 		Face face0inP0 = p0->getFaceInObject(nId0);
@@ -79,17 +80,9 @@ namespace RBX
 	}
 
 	// 00647190
-}
 
-namespace RBX
-{
 	// 00646b60
-	GlueJoint::GlueJoint()
-		: MultiJoint(4),
-		  overlapInP0(),
-		  overlapInP1()
-	{
-	}
+	GlueJoint::GlueJoint() : MultiJoint(4), overlapInP0(), overlapInP1() {}
 
 	// 00646c10: Face::size inline, Constants::getKmsMaxJointForce 00649670, Units::kmsForceToRbx 006601b0.
 	float GlueJoint::getMaxForce()
@@ -112,9 +105,9 @@ namespace RBX
 	__forceinline G3D::Vector3 gluePointWorld(const G3D::CoordinateFrame& f, const G3D::Vector3& v)
 	{
 		return G3D::Vector3(
-			f.rotation[0][0] * v[0] + f.rotation[0][1] * v[1] + f.rotation[0][2] * v[2] + f.translation[0],
-			f.rotation[1][0] * v[0] + f.rotation[1][1] * v[1] + f.rotation[1][2] * v[2] + f.translation[1],
-			f.rotation[2][0] * v[0] + f.rotation[2][1] * v[1] + f.rotation[2][2] * v[2] + f.translation[2]);
+		    f.rotation[0][0] * v[0] + f.rotation[0][1] * v[1] + f.rotation[0][2] * v[2] + f.translation[0],
+		    f.rotation[1][0] * v[0] + f.rotation[1][1] * v[1] + f.rotation[1][2] * v[2] + f.translation[1],
+		    f.rotation[2][0] * v[0] + f.rotation[2][1] * v[1] + f.rotation[2][2] * v[2] + f.translation[2]);
 	}
 
 	void GlueJoint::putInKernel(Kernel* _kernel)

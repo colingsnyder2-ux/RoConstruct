@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "tool/PartDragTool.h"
 #include "tool/RunDragger.h"
@@ -18,7 +15,8 @@ namespace RBX
 
 	extern char sPartDragTool[];
 
-	template<> struct NativeToolText<PartDragTool>
+	template<>
+	struct NativeToolText<PartDragTool>
 	{
 		static const char* get() { return sPartDragTool; }
 	};
@@ -44,11 +42,12 @@ namespace RBX
 			{
 				switch (uiEvent.key)
 				{
-					case SDLK_r:
+				case SDLK_r:
 					runDragger->rotatePart(megaDragger->getMousePart().lock().get());
 					break;
-					case SDLK_t:
-					runDragger->tiltPart(megaDragger->getMousePart().lock().get(), workspace->getCamera()->getCameraCoordinateFrame());
+				case SDLK_t:
+					runDragger->tiltPart(
+					    megaDragger->getMousePart().lock().get(), workspace->getCamera()->getCameraCoordinateFrame());
 					break;
 				}
 			}
@@ -74,14 +73,9 @@ namespace RBX
 		static G3D::Vector3 value(-1000.0f, 0.0f, -1000.0f);
 		return value;
 	}
-}
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-
-namespace RBX
-{
 	void recordCameraHistory(const char*, const Instance*);
+
 	MouseCommand* PartDragTool::onMouseUp(const UIEvent& uiEvent)
 	{
 		if (dragging)
@@ -104,8 +98,8 @@ namespace RBX
 	}
 }
 
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::PVInstance *> >;
-template class std::_Vector_const_iterator<RBX::PVInstance *,std::allocator<RBX::PVInstance *> >;
-template class std::_Vector_iterator<RBX::PVInstance *,std::allocator<RBX::PVInstance *> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::PVInstance*> >;
+template class std::_Vector_const_iterator<RBX::PVInstance*, std::allocator<RBX::PVInstance*> >;
+template class std::_Vector_iterator<RBX::PVInstance*, std::allocator<RBX::PVInstance*> >;
 template class std::auto_ptr<RBX::RunDragger>;
-template class std::vector<RBX::PVInstance *,std::allocator<RBX::PVInstance *> >;
+template class std::vector<RBX::PVInstance*, std::allocator<RBX::PVInstance*> >;

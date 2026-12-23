@@ -8,46 +8,37 @@ namespace RBX
 
 	// Template members the shared headers only declare (same definitions as DecalBases.cpp).
 	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
+	FactoryProduct<C, D, N>::FactoryProduct() : D()
+	{
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
+	const Name& FactoryProduct<C, D, N>::className()
+	{
+		return Name::declare<N>();
+	}
 
 	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
+	const Name& FactoryProduct<C, D, N>::getClassName() const
+	{
+		return className();
+	}
 
 	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
+	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
+	{
+	}
 
 	static Reflection::PropDescriptor<Team, int> prop_Score(
-		"Score",
-		"Data",
-		&Team::getScore,
-		&Team::setScore,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "Score", "Data", &Team::getScore, &Team::setScore, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::PropDescriptor<Team, BrickColor> prop_Color(
-		"TeamColor",
-		"Data",
-		&Team::getTeamColor,
-		&Team::setTeamColor,
-		Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<Team, bool> prop_AutoAssignable(
-		"AutoAssignable",
-		"Data",
-		&Team::getAutoAssignable,
-		&Team::setAutoAssignable,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "TeamColor", "Data", &Team::getTeamColor, &Team::setTeamColor, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Team, bool> prop_AutoAssignable("AutoAssignable", "Data",
+	    &Team::getAutoAssignable, &Team::setAutoAssignable, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<bool, 1> Team::prop_AutoColorCharacters(
-		"AutoColorCharacters",
-		"Data",
-		&Team::autoColorCharacters,
-		Reflection::PropertyDescriptor::STANDARD);
+	    "AutoColorCharacters", "Data", &Team::autoColorCharacters, Reflection::PropertyDescriptor::STANDARD);
 
-	Team::Team()
-		: score(0),
-		  autoAssignable(true),
-		  autoColorCharacters(true)
+	Team::Team() : score(0), autoAssignable(true), autoColorCharacters(true)
 	{
 		setName(sTeam);
 		color = BrickColor::lego_1;

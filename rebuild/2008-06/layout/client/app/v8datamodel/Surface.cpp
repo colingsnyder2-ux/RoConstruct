@@ -35,7 +35,8 @@ namespace RBX
 					if (child->getValue(sValue))
 					{
 						SurfaceType e;
-						if (Reflection::EnumDesc<SurfaceType>::singleton().convertToValue(Name::lookup(sValue.c_str()), e))
+						if (Reflection::EnumDesc<SurfaceType>::singleton().convertToValue(
+						        Name::lookup(sValue.c_str()), e))
 							setSurfaceType(e);
 						else
 							setSurfaceType(NO_SURFACE);
@@ -47,7 +48,8 @@ namespace RBX
 					if (child->getValue(sValue))
 					{
 						Controller::InputType e;
-						if (Reflection::EnumDesc<Controller::InputType>::singleton().convertToValue(Name::lookup(sValue.c_str()), e))
+						if (Reflection::EnumDesc<Controller::InputType>::singleton().convertToValue(
+						        Name::lookup(sValue.c_str()), e))
 							setSurfaceInput(e);
 					}
 				}
@@ -69,7 +71,8 @@ namespace RBX
 					if (child->getValue(sValue))
 					{
 						SurfaceType e;
-						if (Reflection::EnumDesc<SurfaceType>::singleton().convertToValue(sValue.c_str(), e) && e != NO_SURFACE)
+						if (Reflection::EnumDesc<SurfaceType>::singleton().convertToValue(sValue.c_str(), e) &&
+						    e != NO_SURFACE)
 							setSurfaceType(e);
 					}
 				}
@@ -77,153 +80,166 @@ namespace RBX
 			child = child->nextSibling();
 		}
 	}
-}
 
-namespace RBX {
-Surface::Surface(PartInstance* partInstance, NormalId surfId)
-		: partInstance(partInstance),
-		  surfId(surfId)
-	{
-	}
-}
+	Surface::Surface(PartInstance* partInstance, NormalId surfId) : partInstance(partInstance), surfId(surfId) {}
 
-namespace RBX {
-bool Surface::isControllable() const
+	bool Surface::isControllable() const
 	{
 		Controller::InputType inputType = getInput();
-		return inputType != Controller::NO_INPUT && inputType != Controller::CONSTANT_INPUT && inputType != Controller::SIN_INPUT;
+		return inputType != Controller::NO_INPUT && inputType != Controller::CONSTANT_INPUT &&
+		       inputType != Controller::SIN_INPUT;
 	}
 }
 
 #undef _RELEASEASSERT
 
-namespace RBX {
-void Surface::flat()
+namespace RBX
 {
-    if (partInstance->primitive.getSurfaceType(surfId) != NO_SURFACE) {
-        partInstance->primitive.setSurfaceType(surfId, NO_SURFACE);
-        partInstance->onSurfaceChanged(surfId);
-        partInstance->raisePropertyChanged(partInstance->getSurfaces().getSurfaceType(surfId));
-    }
-    setSurfaceInput(SurfaceData::empty().inputType);
-    setParamA(SurfaceData::empty().paramA);
-    setParamB(SurfaceData::empty().paramB);
-}
+	void Surface::flat()
+	{
+		if (partInstance->primitive.getSurfaceType(surfId) != NO_SURFACE)
+		{
+			partInstance->primitive.setSurfaceType(surfId, NO_SURFACE);
+			partInstance->onSurfaceChanged(surfId);
+			partInstance->raisePropertyChanged(partInstance->getSurfaces().getSurfaceType(surfId));
+		}
+		setSurfaceInput(SurfaceData::empty().inputType);
+		setParamA(SurfaceData::empty().paramA);
+		setParamB(SurfaceData::empty().paramB);
+	}
 }
 
 #undef _RELEASEASSERT
 
-namespace RBX {
-SurfaceType Surface::getSurfaceType() const
+namespace RBX
 {
-	return partInstance->primitive.getSurfaceType(surfId);
-}
-
-void Surface::setSurfaceType(SurfaceType type)
-{
-	if (type != partInstance->primitive.getSurfaceType(surfId)) {
-		partInstance->primitive.setSurfaceType(surfId, type);
-		partInstance->onSurfaceChanged(surfId);
-		partInstance->raisePropertyChanged(partInstance->getSurfaces().getSurfaceType(surfId));
+	SurfaceType Surface::getSurfaceType() const
+	{
+		return partInstance->primitive.getSurfaceType(surfId);
 	}
-}
 
-void Surface::setSurfaceInput(Controller::InputType value)
-{
-	SurfaceData data = partInstance->primitive.getSurfaceData(surfId);
-	if (value != data.inputType) {
-		data.inputType = value;
-		partInstance->primitive.setSurfaceData(surfId, data);
-		partInstance->onSurfaceChanged(surfId);
-		partInstance->raisePropertyChanged(partInstance->getSurfaces().getSurfaceInput(surfId));
+	void Surface::setSurfaceType(SurfaceType type)
+	{
+		if (type != partInstance->primitive.getSurfaceType(surfId))
+		{
+			partInstance->primitive.setSurfaceType(surfId, type);
+			partInstance->onSurfaceChanged(surfId);
+			partInstance->raisePropertyChanged(partInstance->getSurfaces().getSurfaceType(surfId));
+		}
 	}
-}
 
-void Surface::setParamA(float value)
-{
-	SurfaceData data = partInstance->primitive.getSurfaceData(surfId);
-	if (data.paramA != value) {
-		data.paramA = value;
-		partInstance->primitive.setSurfaceData(surfId, data);
-		partInstance->onSurfaceChanged(surfId);
-		partInstance->raisePropertyChanged(partInstance->getSurfaces().getParamA(surfId));
+	void Surface::setSurfaceInput(Controller::InputType value)
+	{
+		SurfaceData data = partInstance->primitive.getSurfaceData(surfId);
+		if (value != data.inputType)
+		{
+			data.inputType = value;
+			partInstance->primitive.setSurfaceData(surfId, data);
+			partInstance->onSurfaceChanged(surfId);
+			partInstance->raisePropertyChanged(partInstance->getSurfaces().getSurfaceInput(surfId));
+		}
 	}
-}
 
-void Surface::setParamB(float value)
-{
-	SurfaceData data = partInstance->primitive.getSurfaceData(surfId);
-	if (data.paramB != value) {
-		data.paramB = value;
-		partInstance->primitive.setSurfaceData(surfId, data);
-		partInstance->onSurfaceChanged(surfId);
-		partInstance->raisePropertyChanged(partInstance->getSurfaces().getParamB(surfId));
+	void Surface::setParamA(float value)
+	{
+		SurfaceData data = partInstance->primitive.getSurfaceData(surfId);
+		if (data.paramA != value)
+		{
+			data.paramA = value;
+			partInstance->primitive.setSurfaceData(surfId, data);
+			partInstance->onSurfaceChanged(surfId);
+			partInstance->raisePropertyChanged(partInstance->getSurfaces().getParamA(surfId));
+		}
 	}
-}
+
+	void Surface::setParamB(float value)
+	{
+		SurfaceData data = partInstance->primitive.getSurfaceData(surfId);
+		if (data.paramB != value)
+		{
+			data.paramB = value;
+			partInstance->primitive.setSurfaceData(surfId, data);
+			partInstance->onSurfaceChanged(surfId);
+			partInstance->raisePropertyChanged(partInstance->getSurfaces().getParamB(surfId));
+		}
+	}
 
 }
 
 // INFERRED: semaphore-guarded object; handle at +0, counter at +0x10
-struct SemaphoreGuard {
-    HANDLE handle;
-    int pad[3];
-    int count;
+struct SemaphoreGuard
+{
+	HANDLE handle;
+	int pad[3];
+	int count;
 };
 
 extern "C" void __fastcall fn_005f1dd0(SemaphoreGuard* self, int unusedEdx)
 {
-    WaitForSingleObject(self->handle, INFINITE);
-    self->count++;
-    ReleaseSemaphore(self->handle, 1, 0);
+	WaitForSingleObject(self->handle, INFINITE);
+	self->count++;
+	ReleaseSemaphore(self->handle, 1, 0);
 }
 
 // INFERRED: Terekhov-style condition variable layout (boost::thread condition_impl), from field use.
-struct CondImpl {
-    HANDLE queue;      // +0
-    HANDLE gate;       // +4
-    HANDLE mutex;      // +8
-    int blocked;       // +0xc
-    int gone;          // +0x10
-    int unblock;       // +0x14
+struct CondImpl
+{
+	HANDLE queue; // +0
+	HANDLE gate;  // +4
+	HANDLE mutex; // +8
+	int blocked;  // +0xc
+	int gone;     // +0x10
+	int unblock;  // +0x14
 };
 
 extern "C" void __fastcall fn_005f1df0(CondImpl* self, int unusedEdx)
 {
-    WaitForSingleObject(self->gate, INFINITE);
-    WaitForSingleObject(self->mutex, INFINITE);
+	WaitForSingleObject(self->gate, INFINITE);
+	WaitForSingleObject(self->mutex, INFINITE);
 
-    int signalsLeft = self->unblock;
-    int waitersWasBlocked = self->blocked;
+	int signalsLeft = self->unblock;
+	int waitersWasBlocked = self->blocked;
 
-    if (signalsLeft != 0) {
-        if (--self->unblock == 0) {
-            if (self->gone != 0) {
-                ReleaseSemaphore(self->queue, 1, 0);
-                signalsLeft = 0;
-            } else if (waitersWasBlocked != 0) {
-                self->blocked = 0;
-            }
-        }
-    } else {
-        self->blocked = waitersWasBlocked + 1;
-        if (self->blocked == 0x7fffffff) {
-            WaitForSingleObject(self->queue, INFINITE);
-            self->gone -= self->blocked;
-            ReleaseSemaphore(self->queue, 1, 0);
-            self->blocked = 0;
-        }
-    }
+	if (signalsLeft != 0)
+	{
+		if (--self->unblock == 0)
+		{
+			if (self->gone != 0)
+			{
+				ReleaseSemaphore(self->queue, 1, 0);
+				signalsLeft = 0;
+			}
+			else if (waitersWasBlocked != 0)
+			{
+				self->blocked = 0;
+			}
+		}
+	}
+	else
+	{
+		self->blocked = waitersWasBlocked + 1;
+		if (self->blocked == 0x7fffffff)
+		{
+			WaitForSingleObject(self->queue, INFINITE);
+			self->gone -= self->blocked;
+			ReleaseSemaphore(self->queue, 1, 0);
+			self->blocked = 0;
+		}
+	}
 
-    ReleaseMutex(self->mutex);
+	ReleaseMutex(self->mutex);
 
-    if (signalsLeft == 1) {
-        if (waitersWasBlocked != 0) {
-            do {
-                WaitForSingleObject(self->gate, INFINITE);
-            } while (--waitersWasBlocked != 0);
-        }
-        ReleaseSemaphore(self->queue, 1, 0);
-    }
+	if (signalsLeft == 1)
+	{
+		if (waitersWasBlocked != 0)
+		{
+			do
+			{
+				WaitForSingleObject(self->gate, INFINITE);
+			} while (--waitersWasBlocked != 0);
+		}
+		ReleaseSemaphore(self->queue, 1, 0);
+	}
 }
 
 // 2008-06 native file-cache freshness helper. 005ef7a0 (146 B): __cdecl,
@@ -254,50 +270,57 @@ namespace RBX
 }
 
 // INFERRED: image-like surface; only the fields touched by the code are named.
-struct PixelBuffer {
-    int   unk0;     // +0x00
-    int*  data;     // +0x04
-    int   stride;   // +0x08
-    int   unkC;     // +0x0c
-    int   bpp;      // +0x10 (must be 4)
+struct PixelBuffer
+{
+	int unk0;   // +0x00
+	int* data;  // +0x04
+	int stride; // +0x08
+	int unkC;   // +0x0c
+	int bpp;    // +0x10 (must be 4)
 };
 
 // INFERRED: despite the __thiscall hint, the code reads 8 stack args and returns with plain ret (cdecl).
-extern "C" bool fn_0050e280(PixelBuffer* dst, PixelBuffer* src,
-                            int dstX, int dstY, int srcX, int srcY,
-                            int w, int h, int angle)
+extern "C" bool fn_0050e280(
+    PixelBuffer* dst, PixelBuffer* src, int dstX, int dstY, int srcX, int srcY, int w, int h, int angle)
 {
-    // NOTE: argument order below follows the stack slots; angle is the slot at +0x28
-    // in the post-push frame (arg5 by slot count), so we remap in the body.
-    (void)dst; (void)src; (void)dstX; (void)dstY; (void)srcX; (void)srcY;
-    (void)w; (void)h; (void)angle;
-    return false;
+	// NOTE: argument order below follows the stack slots; angle is the slot at +0x28
+	// in the post-push frame (arg5 by slot count), so we remap in the body.
+	(void)dst;
+	(void)src;
+	(void)dstX;
+	(void)dstY;
+	(void)srcX;
+	(void)srcY;
+	(void)w;
+	(void)h;
+	(void)angle;
+	return false;
 }
 
 namespace RBX
 {
-Controller::InputType Surface::getInput() const
-{
-    const Primitive& prim = partInstance->primitive;
-    NormalId id = surfId;
-    const SurfaceData& d = prim.getSurfaceData(id);
-    return d.inputType;
-}
+	Controller::InputType Surface::getInput() const
+	{
+		const Primitive& prim = partInstance->primitive;
+		NormalId id = surfId;
+		const SurfaceData& d = prim.getSurfaceData(id);
+		return d.inputType;
+	}
 
-float Surface::getParamA() const
-{
-    const Primitive& prim = partInstance->primitive;
-    NormalId id = surfId;
-    const SurfaceData& d = prim.getSurfaceData(id);
-    return d.paramA;
-}
+	float Surface::getParamA() const
+	{
+		const Primitive& prim = partInstance->primitive;
+		NormalId id = surfId;
+		const SurfaceData& d = prim.getSurfaceData(id);
+		return d.paramA;
+	}
 
-float Surface::getParamB() const
-{
-    const Primitive& prim = partInstance->primitive;
-    NormalId id = surfId;
-    const SurfaceData& d = prim.getSurfaceData(id);
-    return d.paramB;
-}
+	float Surface::getParamB() const
+	{
+		const Primitive& prim = partInstance->primitive;
+		NormalId id = surfId;
+		const SurfaceData& d = prim.getSurfaceData(id);
+		return d.paramB;
+	}
 
 }

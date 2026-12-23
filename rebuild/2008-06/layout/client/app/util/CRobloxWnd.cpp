@@ -26,18 +26,27 @@ BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
 ON_WM_CREATE()
 ON_WM_DESTROY()
 ON_WM_ERASEBKGND()
-ON_WM_PAINT()
-{ WM_SIZE, 0, 0, 0, AfxSig_vwii, (AFX_PMSG)(AFX_PMSGW)static_cast<void (AFX_MSG_CALL CWnd::*)(UINT, int, int)>(&CRobloxWnd::OnSizeMessage) },   // 0045d7c0
-{ WM_TIMER, 0, 0, 0, AfxSig_vw, (AFX_PMSG)(AFX_PMSGW)static_cast<void (AFX_MSG_CALL CWnd::*)(UINT_PTR)>(reinterpret_cast<void (AFX_MSG_CALL CRobloxWnd::*)(UINT_PTR)>(&CRobloxWnd::handle)) },   // 0045cba0
-	ON_WM_SETFOCUS()
-ON_WM_KILLFOCUS()
-ON_MESSAGE(0x4bb, &CRobloxWnd::OnMessage4bb)
-ON_WM_WINDOWPOSCHANGING()
-ON_WM_CLOSE()
-END_MESSAGE_MAP()
 
-// INFERRED: the 2008 source used a flat 7-dword keyboard input record (the bytes write wVk and wScan as whole dwords).
-struct RbxKeyInput { DWORD type; DWORD vk; DWORD scan; DWORD flags; DWORD time; DWORD extra; DWORD pad; };
+ON_WM_PAINT(){WM_SIZE, 0, 0, 0, AfxSig_vwii,
+    (AFX_PMSG)(AFX_PMSGW) static_cast<void (AFX_MSG_CALL CWnd::*)(UINT, int, int)>(
+        &CRobloxWnd::OnSizeMessage)}, // 0045d7c0
+    {WM_TIMER, 0, 0, 0, AfxSig_vw,
+        (AFX_PMSG)(AFX_PMSGW) static_cast<void (AFX_MSG_CALL CWnd::*)(UINT_PTR)>(
+            reinterpret_cast<void (AFX_MSG_CALL CRobloxWnd::*)(UINT_PTR)>(&CRobloxWnd::handle))}, // 0045cba0
+    ON_WM_SETFOCUS() ON_WM_KILLFOCUS() ON_MESSAGE(0x4bb, &CRobloxWnd::OnMessage4bb) ON_WM_WINDOWPOSCHANGING()
+        ON_WM_CLOSE() END_MESSAGE_MAP()
+
+    // INFERRED: the 2008 source used a flat 7-dword keyboard input record (the bytes write wVk and wScan as whole dwords).
+    struct RbxKeyInput
+{
+	DWORD type;
+	DWORD vk;
+	DWORD scan;
+	DWORD flags;
+	DWORD time;
+	DWORD extra;
+	DWORD pad;
+};
 
 void CRobloxWnd::windowCommand()
 {
@@ -47,18 +56,34 @@ void CRobloxWnd::windowCommand()
 		userInput->setKeyboardWanted(false);
 
 	RbxKeyInput in[4];
-	in[0].type = 1; in[0].vk = 0x12;
+	in[0].type = 1;
+	in[0].vk = 0x12;
 	in[0].scan = MapVirtualKeyA(0x12, 0);
-	in[0].flags = 0; in[0].time = 0; in[0].extra = 0; in[0].pad = 0;
-	in[1].type = 1; in[1].vk = 0x2c;
+	in[0].flags = 0;
+	in[0].time = 0;
+	in[0].extra = 0;
+	in[0].pad = 0;
+	in[1].type = 1;
+	in[1].vk = 0x2c;
 	in[1].scan = MapVirtualKeyA(0x2a, 0);
-	in[1].flags = 0; in[1].time = 0; in[1].extra = 0; in[1].pad = 0;
-	in[2].type = 1; in[2].vk = 0x2c;
+	in[1].flags = 0;
+	in[1].time = 0;
+	in[1].extra = 0;
+	in[1].pad = 0;
+	in[2].type = 1;
+	in[2].vk = 0x2c;
 	in[2].scan = MapVirtualKeyA(0x2a, 0);
-	in[2].flags = 2; in[2].time = 0; in[2].extra = 0; in[2].pad = 0;
-	in[3].type = 1; in[3].vk = 0x12;
+	in[2].flags = 2;
+	in[2].time = 0;
+	in[2].extra = 0;
+	in[2].pad = 0;
+	in[3].type = 1;
+	in[3].vk = 0x12;
 	in[3].scan = MapVirtualKeyA(0x12, 0);
-	in[3].flags = 2; in[3].time = 0; in[3].extra = 0; in[3].pad = 0;
+	in[3].flags = 2;
+	in[3].time = 0;
+	in[3].extra = 0;
+	in[3].pad = 0;
 	SendInput(4, (LPINPUT)in, sizeof(RbxKeyInput));
 
 	if (acquired)
@@ -69,7 +94,7 @@ void CRobloxWnd::windowCommand()
 
 namespace RBX
 {
-	extern ContentProvider* guiContentProvider;   // 00974d74
+	extern ContentProvider* guiContentProvider; // 00974d74
 	class Adorn;
 	class ContentProvider;
 }
@@ -92,13 +117,14 @@ void CRobloxWnd::finishAttach()
 // 0045d7c0 (WM_SIZE, AfxSig_vwii): sane sizes only (1..0x2000), CWnd::OnSize through Default, then the mode-specific resize.
 void CRobloxWnd::OnSizeMessage(UINT type, int cx, int cy)
 {
-    if (cx > 0 && cy > 0 && cx <= 0x2000 && cy <= 0x2000) {
-        Default();
-        if (mode_5c == 2)
-            resizeG3D(type, cx, cy);
-        else
-            OnSize(type, cx, cy);
-    }
+	if (cx > 0 && cy > 0 && cx <= 0x2000 && cy <= 0x2000)
+	{
+		Default();
+		if (mode_5c == 2)
+			resizeG3D(type, cx, cy);
+		else
+			OnSize(type, cx, cy);
+	}
 }
 
 // INFERRED: global holding the currently activated GWindow (0x96eff4)
@@ -107,113 +133,148 @@ extern G3D::GWindow* g_currentWindow_0096eff4;
 // 0045d650 PARKED at 96.3% (354 = 354 B): only instruction scheduling differs (notifyResize arg regs, `mov ecx,[esi+0xac]` before `add esp,0x14`). Rejected: cached dev for notifyResize (83%), temp Rect2D (push eax), float locals.
 void CRobloxWnd::resizeG3D(UINT, int width, int height)
 {
-    if (adorn == 0 || renderDevice.get() == 0)
-        return;
+	if (adorn == 0 || renderDevice.get() == 0)
+		return;
 
-    std::string renderer(G3D::GLCaps::renderer());
-    bool isRadeon7500;
-    {
-        std::string pattern("MOBILITY RADEON 7500");
-        isRadeon7500 = G3D::beginsWith(renderer, pattern);
-    }
+	std::string renderer(G3D::GLCaps::renderer());
+	bool isRadeon7500;
+	{
+		std::string pattern("MOBILITY RADEON 7500");
+		isRadeon7500 = G3D::beginsWith(renderer, pattern);
+	}
 
-    if (isRadeon7500) {
-        releaseRenderer();
-        try {
-            createRenderer(width, height); // INFERRED: catch(...) swallows a failure to recreate (target has an empty catch funclet)
-            G3D::GWindow* eng = adorn;
-            if (g_currentWindow_0096eff4 != eng) {
-                // INFERRED: vtable slot 0x98 of the window (0045d650 loads it directly; the G3D header's makeCurrent is not virtual)
-                typedef void (__thiscall *VirtualWindowFn)(G3D::GWindow*);
-                reinterpret_cast<VirtualWindowFn*>(*reinterpret_cast<void***>(eng))[0x98 / 4](eng);
-                g_currentWindow_0096eff4 = eng;
-            }
-        } catch (...) {
-        }
-    } else {
-        renderDevice->notifyResize(width, height);
-        G3D::RenderDevice* dev = renderDevice.get();
-        G3D::Rect2D r = G3D::Rect2D::xywh(0.0f, 0.0f, (float)dev->width(), (float)dev->height());
-        renderDevice->setViewport(r);
-    }
-    f8b = true;
+	if (isRadeon7500)
+	{
+		releaseRenderer();
+		try
+		{
+			createRenderer(width,
+			    height); // INFERRED: catch(...) swallows a failure to recreate (target has an empty catch funclet)
+			G3D::GWindow* eng = adorn;
+			if (g_currentWindow_0096eff4 != eng)
+			{
+				// INFERRED: vtable slot 0x98 of the window (0045d650 loads it directly; the G3D header's makeCurrent is not virtual)
+				typedef void(__thiscall * VirtualWindowFn)(G3D::GWindow*);
+				reinterpret_cast<VirtualWindowFn*>(*reinterpret_cast<void***>(eng))[0x98 / 4](eng);
+				g_currentWindow_0096eff4 = eng;
+			}
+		}
+		catch (...)
+		{
+		}
+	}
+	else
+	{
+		renderDevice->notifyResize(width, height);
+		G3D::RenderDevice* dev = renderDevice.get();
+		G3D::Rect2D r = G3D::Rect2D::xywh(0.0f, 0.0f, (float)dev->width(), (float)dev->height());
+		renderDevice->setViewport(r);
+	}
+	f8b = true;
 }
 
-extern "C" {
-	void __fastcall fn_006a0e24(void* self, int edx);
-	extern char g_0080e684[];
-	extern char g_0081a39c[];
-	void* __cdecl fn_00412cf0() {
-		void* p = ::operator new(0xf0);
-		if (!p) return 0;
-		fn_006a0e24(p, 0);
-		*(void**)p = g_0080e684;
-		return p;
-	}
-	void* __cdecl fn_0045fe10() { return g_0081a39c; }
+extern "C"
+{
+void __fastcall fn_006a0e24(void* self, int edx);
+extern char g_0080e684[];
+extern char g_0081a39c[];
+
+void* __cdecl fn_00412cf0()
+{
+	void* p = ::operator new(0xf0);
+	if (!p)
+		return 0;
+	fn_006a0e24(p, 0);
+	*(void**)p = g_0080e684;
+	return p;
+}
+
+void* __cdecl fn_0045fe10()
+{
+	return g_0081a39c;
+}
 }
 #pragma comment(linker, "/alternatename:@fn_006a0e24@8=??0CMDIChildWnd@@QAE@XZ")
 
 extern "C" void __fastcall fn_0045b3a0(CRobloxWnd* self, int unusedEdx)
 {
-    RBX::ViewBase* view = new RBX::ViewNew::ViewRbxGfx(self->dataModelPtr);
-    self->slot_b0.reset(view);   // INFERRED: slot_b0/slot_b4 are std::auto_ptr in CRobloxView.h; reset() is the compare/delete/store sequence
+	RBX::ViewBase* view = new RBX::ViewNew::ViewRbxGfx(self->dataModelPtr);
+	self->slot_b0.reset(
+	    view); // INFERRED: slot_b0/slot_b4 are std::auto_ptr in CRobloxView.h; reset() is the compare/delete/store sequence
 
-    RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(self->visualEngine);
-    self->slot_b4.reset(adorn);
+	RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(self->visualEngine);
+	self->slot_b4.reset(adorn);
 }
 
-extern bool nativeShadowThrottle;             // 00962f64 (defined in OgreRbxEntity.cpp)
+extern bool nativeShadowThrottle; // 00962f64 (defined in OgreRbxEntity.cpp)
 
 // (the target returns "" for unknown names too). INFERRED: reduced behaviour, not byte-matched.
 std::string CRobloxWnd::getMetric(const std::string& name) const
 {
-    if (name == "graphicsMode")
-        return RBX::Reflection::EnumDesc<CRenderSettings::GraphicsMode>::singleton().convertToString(
-            reinterpret_cast<const CRenderSettings::GraphicsMode&>(mode_5c));
-    if (name == "antiAliasing") {
-        if (!visualEngine)
-            return "N/A";
-        std::string result;
-        switch (visualEngine->antialiasing) {
-        case 1: result = "On"; break;
-        case 2: result = "Off"; break;
-        }
-        return result;
-    }
-    if (name == "videoMemory") {
-        int memory = Ogre::getVideoMemory();
-        return RBX::StringConverter<int>::convertToString(memory);
-    }
-    if (name == "GfxTime") {
-        if (!visualEngine)
-            return "?";
-        float ms;
-        if (nativeShadowThrottle) {
-            if (visualEngine->frameHistory.getCount() == 0)
-                return "??";
-            ms = visualEngine->frameHistory.get(0)->time;
-        } else {
-            ms = (float)slot_b0->getRenderStats().cpuRenderTotal.elapsedTime() * 1000.0f;
-        }
-        float fps = 1000.0f;
-        if (ms >= 1.0f)
-            fps /= ms;
-        char buffer[256];
-        sprintf(buffer, "%.1fms (%.1ffps)", ms, fps);
-        return buffer;
-    }
-    return "";
+	if (name == "graphicsMode")
+		return RBX::Reflection::EnumDesc<CRenderSettings::GraphicsMode>::singleton().convertToString(
+		    reinterpret_cast<const CRenderSettings::GraphicsMode&>(mode_5c));
+	if (name == "antiAliasing")
+	{
+		if (!visualEngine)
+			return "N/A";
+		std::string result;
+		switch (visualEngine->antialiasing)
+		{
+		case 1:
+			result = "On";
+			break;
+		case 2:
+			result = "Off";
+			break;
+		}
+		return result;
+	}
+	if (name == "videoMemory")
+	{
+		int memory = Ogre::getVideoMemory();
+		return RBX::StringConverter<int>::convertToString(memory);
+	}
+	if (name == "GfxTime")
+	{
+		if (!visualEngine)
+			return "?";
+		float ms;
+		if (nativeShadowThrottle)
+		{
+			if (visualEngine->frameHistory.getCount() == 0)
+				return "??";
+			ms = visualEngine->frameHistory.get(0)->time;
+		}
+		else
+		{
+			ms = (float)slot_b0->getRenderStats().cpuRenderTotal.elapsedTime() * 1000.0f;
+		}
+		float fps = 1000.0f;
+		if (ms >= 1.0f)
+			fps /= ms;
+		char buffer[256];
+		sprintf(buffer, "%.1fms (%.1ffps)", ms, fps);
+		return buffer;
+	}
+	return "";
 }
 
-namespace RBX { extern ContentProvider* guiContentProvider; }
+namespace RBX
+{
+	extern ContentProvider* guiContentProvider;
+}
 
-namespace {
+namespace
+{
 	// INFERRED: scope guard that restores the re-entrancy flag at 0x89 (saved at [esp+0xc], restored on exit)
-	struct FlagGuard {
+	struct FlagGuard
+	{
 		unsigned char* p;
 		unsigned char saved;
+
 		explicit FlagGuard(unsigned char* f) : p(f), saved(*f) { *f = true; }
+
 		~FlagGuard() { *p = saved; }
 	};
 }
@@ -224,13 +285,18 @@ void CRobloxWnd::draw(int arg)
 		return;
 	FlagGuard guard(&f89);
 
-	if (!dataModelPtr.get()) {
+	if (!dataModelPtr.get())
+	{
 		glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 		glClear(0x4100);
-	} else if (!slot_b0.get()) {
+	}
+	else if (!slot_b0.get())
+	{
 		if (slot_78.get())
 			slot_78->runViewValid(static_cast<RBX::IRunView*>(this));
-	} else {
+	}
+	else
+	{
 		RBX::guiContentProvider = dataModelPtr->getContentProvider();
 		if (mode_5c == 2)
 			render(arg);
@@ -241,21 +307,39 @@ void CRobloxWnd::draw(int arg)
 }
 
 // INFERRED: minimal member-call shims for callees whose real classes are not recovered; each is a plain thiscall at the address given.
-struct RbxGWindowOps { void makeCurrent(); };            // 0045ad50
-struct RbxRenderDeviceOps { void beginFrame(); void endFrame(); };   // 0047ce40 / 0047cea0
-struct RbxDataModelOps { bool unknown575820(); };        // 00575820
-struct ProfilerMark {                                     // 005c3f80 ctor, 005c42d0 dtor (24-byte stack object)
+struct RbxGWindowOps
+{
+	void makeCurrent();
+}; // 0045ad50
+
+struct RbxRenderDeviceOps
+{
+	void beginFrame();
+	void endFrame();
+}; // 0047ce40 / 0047cea0
+
+struct RbxDataModelOps
+{
+	bool unknown575820();
+}; // 00575820
+
+struct ProfilerMark
+{                  // 005c3f80 ctor, 005c42d0 dtor (24-byte stack object)
 	char data[24]; // INFERRED: 24 bytes from the frame layout (rc RECT overlays it in the other branch)
 	ProfilerMark(void* profiler, bool enable);
 	~ProfilerMark();
 };
-void fn_00548cb0();                                       // RenderBaseMesh::makeVAR
+
+void fn_00548cb0(); // RenderBaseMesh::makeVAR
+
 // INFERRED: unknown global object with a vtable; slot 2 takes one pointer and returns bool.
-struct UnkIface {
+struct UnkIface
+{
 	virtual void slot0();
 	virtual void slot1();
 	virtual char slot2(void* arg);
 };
+
 extern UnkIface* g_0096d510;
 extern char g_009738a1;
 
@@ -267,31 +351,41 @@ bool CRobloxWnd::tryPaint()
 	if (adorn && dc.m_hDC && dataModelPtr.get() && !::IsRectEmpty(&dc.m_ps.rcPaint))
 	{
 		reinterpret_cast<RbxGWindowOps*>(adorn)->makeCurrent();
-		if (renderDevice.get() == 0) {
+		if (renderDevice.get() == 0)
+		{
 			RECT rc;
 			::GetClientRect(m_hWnd, &rc);
 			::DrawTextA(dc.m_hDC, "Roblox can't run with your graphics driver", -1, &rc, 0x8000);
-		} else {
-			void* prof = source_98.get(); ProfilerMark mark(prof, true);
+		}
+		else
+		{
+			void* prof = source_98.get();
+			ProfilerMark mark(prof, true);
 			swapBuffers();
 			reinterpret_cast<RbxRenderDeviceOps*>(renderDevice.get())->beginFrame();
 			draw(1);
 			drawn = true;
 			reinterpret_cast<RbxRenderDeviceOps*>(renderDevice.get())->endFrame();
 			f8a = true;
-			if (f8b == 0) {
+			if (f8b == 0)
+			{
 				char* s = (char*)&CRenderSettings::singleton();
 				void* arg = s ? s + 0x14 : 0;
 				// INFERRED: guard g_0096d510 (OneBuildDataZero=0) against WM_PAINT 0xC000041D null deref
-				if (!g_0096d510 || !g_0096d510->slot2(arg) || !reinterpret_cast<RbxDataModelOps*>(dataModelPtr.get())->unknown575820()) {
+				if (!g_0096d510 || !g_0096d510->slot2(arg) ||
+				    !reinterpret_cast<RbxDataModelOps*>(dataModelPtr.get())->unknown575820())
+				{
 					swapBuffers();
 					f8b = false;
 				}
-			} else {
+			}
+			else
+			{
 				swapBuffers();
 				f8b = false;
 			}
-			if (flag_80) {
+			if (flag_80)
+			{
 				flag_80 = false;
 				fn_00548cb0();
 				g_009738a1 = 1;
@@ -303,22 +397,27 @@ bool CRobloxWnd::tryPaint()
 
 // INFERRED: the object at this+0xb8 holds a pointer (at +0xc) to an object whose vtable slots 3 and 4 return the
 // surface width and height (draft evidence: AutoRecover_0045e7a0 byte-compared 52% before this rewrite).
-struct RbxSurfaceInner {
+struct RbxSurfaceInner
+{
 	virtual void v0();
 	virtual void v1();
 	virtual void v2();
 	virtual int getWidth();
 	virtual int getHeight();
 };
-struct RbxSurfaceHolder {
+
+struct RbxSurfaceHolder
+{
 	char pad[0xc];
 	RbxSurfaceInner* inner;
 };
+
 extern bool g_skipPaintCheck_0096df64;
 
 bool CRobloxWnd::repaintIfResized()
 {
-	if (!g_skipPaintCheck_0096df64) {
+	if (!g_skipPaintCheck_0096df64)
+	{
 		bool needInvalidate = false;
 		{
 			CPaintDC dc(this);
@@ -326,9 +425,10 @@ bool CRobloxWnd::repaintIfResized()
 			int top = dc.m_ps.rcPaint.top;
 			int right = dc.m_ps.rcPaint.right;
 			int bottom = dc.m_ps.rcPaint.bottom;
-			if (right != 0 || left != 0 || top != 0 || bottom != 0) {
+			if (right != 0 || left != 0 || top != 0 || bottom != 0)
+			{
 				if ((right - left + 1) < reinterpret_cast<RbxSurfaceHolder*>(visualEngine)->inner->getWidth() ||
-					(bottom - top + 1) < reinterpret_cast<RbxSurfaceHolder*>(visualEngine)->inner->getHeight())
+				    (bottom - top + 1) < reinterpret_cast<RbxSurfaceHolder*>(visualEngine)->inner->getHeight())
 				{
 					reinterpret_cast<RbxSurfaceHolder*>(visualEngine)->inner->getWidth();
 					reinterpret_cast<RbxSurfaceHolder*>(visualEngine)->inner->getHeight();
@@ -336,10 +436,12 @@ bool CRobloxWnd::repaintIfResized()
 				}
 			}
 		}
-		if (needInvalidate) {
+		if (needInvalidate)
+		{
 			CWnd* top = this;
 			CWnd* p = CWnd::FromHandle(::GetParent(top->m_hWnd));
-			while (p) {
+			while (p)
+			{
 				top = p;
 				p = CWnd::FromHandle(::GetParent(top->m_hWnd));
 			}
@@ -347,7 +449,9 @@ bool CRobloxWnd::repaintIfResized()
 			g_skipPaintCheck_0096df64 = true;
 			return false;
 		}
-	} else {
+	}
+	else
+	{
 		g_skipPaintCheck_0096df64 = false;
 	}
 	draw(1);

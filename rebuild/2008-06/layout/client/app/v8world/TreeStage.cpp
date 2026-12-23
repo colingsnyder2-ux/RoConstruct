@@ -11,7 +11,8 @@
 #include "AppUnit658/Edge.h"
 #include "v8kernel/IPipelined2008.h"
 
-void RBX::TreeStage::ascendToCommonAncestor(Primitive* left, Primitive* right, int leftDepth, int rightDepth, void* context0, void* context1)
+void RBX::TreeStage::ascendToCommonAncestor(
+    Primitive* left, Primitive* right, int leftDepth, int rightDepth, void* context0, void* context1)
 {
 	for (;;)
 	{
@@ -49,7 +50,7 @@ namespace RBX
 	class JointSort
 	{
 	public:
-		static bool lighterJoint(const Joint* a, const Joint* b);   // 00668e20
+		static bool lighterJoint(const Joint* a, const Joint* b); // 00668e20
 	};
 
 	// 00668ea0 (registry func_00668ea0; declared INFERRED in AppUnit668/TreeStage.h): walks p's joints
@@ -99,17 +100,18 @@ namespace RBX
 
 // INFERRED: rsHash (name for 00669f10 chosen from the function's behavior)
 
-namespace RBX {
-void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length)
+namespace RBX
 {
-    unsigned int a = 63689;
-    for (unsigned int i = 0; i < length; ++i)
-    {
-        *hash = *hash * a + data[i];
-        a *= 378551;
-    }
-    *hash &= 0x7fffffff;
-}
+	void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length)
+	{
+		unsigned int a = 63689;
+		for (unsigned int i = 0; i < length; ++i)
+		{
+			*hash = *hash * a + data[i];
+			a *= 378551;
+		}
+		*hash &= 0x7fffffff;
+	}
 
 }
 
@@ -119,122 +121,122 @@ extern "C" void __cdecl removeEdgeFromPrimitiveLists(RBX::Edge* e);
 namespace RBX
 {
 #ifdef TREE_STAGE_RECOVERY_SUPERSEDED
-// 00669c70
-void TreeStage::onEdgeRemoving(Edge* e)
-{
-    Edge::EdgeType edgeType = e->getEdgeType();
+	// 00669c70
+	void TreeStage::onEdgeRemoving(Edge* e)
+	{
+		Edge::EdgeType edgeType = e->getEdgeType();
 
-    Joint* joint = 0;
-    Primitive* topPrimitive = 0;
-    Primitive* lightestPrimitive = 0;
-    Joint* lightestJoint = 0;
-    bool callHelper = false;
-    bool skipHelper = false;
+		Joint* joint = 0;
+		Primitive* topPrimitive = 0;
+		Primitive* lightestPrimitive = 0;
+		Joint* lightestJoint = 0;
+		bool callHelper = false;
+		bool skipHelper = false;
 
-    if (edgeType != Edge::JOINT)  // JOINT = 0
-    {
-        callHelper = true;
-    }
-    else
-    {
-        // Is a JOINT - cast to Joint to access Joint-specific virtual functions
-        joint = static_cast<Joint*>(e);
+		if (edgeType != Edge::JOINT) // JOINT = 0
+		{
+			callHelper = true;
+		}
+		else
+		{
+			// Is a JOINT - cast to Joint to access Joint-specific virtual functions
+			joint = static_cast<Joint*>(e);
 
-        Joint::JointType jointType = joint->getJointType();
+			Joint::JointType jointType = joint->getJointType();
 
-        if (jointType < Joint::ANCHOR_JOINT)  // 5 = ANCHOR_JOINT
-        {
-            callHelper = true;
-        }
-        else
-        {
-            // Joint type >= ANCHOR_JOINT - check active flag
-            if (!joint->getActive())  // byte at [esi + 0x24]
-            {
-                skipHelper = true;
-            }
-            else
-            {
-                // Active and jointType >= ANCHOR_JOINT - process the joint
-                // Call getTopPrimitive(joint) - 005e7490
-                topPrimitive = getTopPrimitive(joint);
+			if (jointType < Joint::ANCHOR_JOINT) // 5 = ANCHOR_JOINT
+			{
+				callHelper = true;
+			}
+			else
+			{
+				// Joint type >= ANCHOR_JOINT - check active flag
+				if (!joint->getActive()) // byte at [esi + 0x24]
+				{
+					skipHelper = true;
+				}
+				else
+				{
+					// Active and jointType >= ANCHOR_JOINT - process the joint
+					// Call getTopPrimitive(joint) - 005e7490
+					topPrimitive = getTopPrimitive(joint);
 
-                // Call findLightestDownstream(topPrimitive, &lightestPrimitive) - 006699a0
-                // Initialize output to 0 (matches target: mov dword ptr [esp + 0x14], 0)
-                lightestPrimitive = 0;
-                lightestJoint = findLightestDownstream(topPrimitive, lightestPrimitive);
+					// Call findLightestDownstream(topPrimitive, &lightestPrimitive) - 006699a0
+					// Initialize output to 0 (matches target: mov dword ptr [esp + 0x14], 0)
+					lightestPrimitive = 0;
+					lightestJoint = findLightestDownstream(topPrimitive, lightestPrimitive);
 
-                // Call replaceLightest(oldJoint, newJoint, primitive) - 00669940
-                // oldJoint = joint, newJoint = lightestJoint, primitive = lightestPrimitive (output from findLightestDownstream)
-                replaceLightest(joint, lightestJoint, lightestPrimitive);
+					// Call replaceLightest(oldJoint, newJoint, primitive) - 00669940
+					// oldJoint = joint, newJoint = lightestJoint, primitive = lightestPrimitive (output from findLightestDownstream)
+					replaceLightest(joint, lightestJoint, lightestPrimitive);
 
-                // Set dirty flag at this + 0x14
-                dirty = true;
+					// Set dirty flag at this + 0x14
+					dirty = true;
 
-                skipHelper = true;
-            }
-        }
-    }
+					skipHelper = true;
+				}
+			}
+		}
 
-    if (callHelper)
-    {
-        // Call cleanup helper 00669710
-        onEdgeRemovingNonJoint(e);
-    }
+		if (callHelper)
+		{
+			// Call cleanup helper 00669710
+			onEdgeRemovingNonJoint(e);
+		}
 
-    // Common cleanup path (00669cd3)
-    // Call edge->removeFromStage(this) - 00645840 (IPipelined::removeFromStage)
-    e->removeFromStage(this);
+		// Common cleanup path (00669cd3)
+		// Call edge->removeFromStage(this) - 00645840 (IPipelined::removeFromStage)
+		e->removeFromStage(this);
 
-    // Call fn_005e86a0 (edge cleanup) - 005e86a0
-    // INFERRED: Global function that removes edge from primitive's lists
-    removeEdgeFromPrimitiveLists(e);
-}
+		// Call fn_005e86a0 (edge cleanup) - 005e86a0
+		// INFERRED: Global function that removes edge from primitive's lists
+		removeEdgeFromPrimitiveLists(e);
+	}
 
-// 00669710: private helper for onEdgeRemoving cleanup (non-JOINT or jointType < ANCHOR_JOINT)
-void TreeStage::onEdgeRemovingNonJoint(Edge* e)
-{
-    // INFERRED: 00669710 - cleanup for edges that don't meet the joint criteria
-    // The binary just calls this and then proceeds to common cleanup
-    (void)e;  // Suppress unused parameter warning
-}
+	// 00669710: private helper for onEdgeRemoving cleanup (non-JOINT or jointType < ANCHOR_JOINT)
+	void TreeStage::onEdgeRemovingNonJoint(Edge* e)
+	{
+		// INFERRED: 00669710 - cleanup for edges that don't meet the joint criteria
+		// The binary just calls this and then proceeds to common cleanup
+		(void)e; // Suppress unused parameter warning
+	}
 
-// 00669410
-void TreeStage::process()
-{
-    // Check dirty flag at +0x14
-    if (!dirty)
-        return;
+	// 00669410
+	void TreeStage::process()
+	{
+		// Check dirty flag at +0x14
+		if (!dirty)
+			return;
 
-    for (std::set<Assembly*>::iterator it = assemblies.begin(); it != assemblies.end(); )
-    {
-        Assembly* assembly = *it;
-        // Call cleanAssembly(assembly) - 00668f20
-        cleanAssembly(assembly);
-        // Erase and advance iterator (cleanAssembly removes from set)
-        it = assemblies.erase(it);
-    }
+		for (std::set<Assembly*>::iterator it = assemblies.begin(); it != assemblies.end();)
+		{
+			Assembly* assembly = *it;
+			// Call cleanAssembly(assembly) - 00668f20
+			cleanAssembly(assembly);
+			// Erase and advance iterator (cleanAssembly removes from set)
+			it = assemblies.erase(it);
+		}
 
-    // Iterate through edges set at +0x58
-    // Clean each edge using cleanEdge (00668fa0) while size at +0x74 is non-zero
-    // Target checks _M_size at [esi + 0x74] (edges._M_t._M_impl._M_size)
-    while (!edges.empty())
-    {
-        std::set<Edge*>::iterator it = edges.begin();
-        Edge* edge = *it;
-        // Call cleanEdge(edge) - 00668fa0
-        cleanEdge(edge);
-        // Erase the edge (cleanEdge removes from set)
-        edges.erase(it);
-    }
+		// Iterate through edges set at +0x58
+		// Clean each edge using cleanEdge (00668fa0) while size at +0x74 is non-zero
+		// Target checks _M_size at [esi + 0x74] (edges._M_t._M_impl._M_size)
+		while (!edges.empty())
+		{
+			std::set<Edge*>::iterator it = edges.begin();
+			Edge* edge = *it;
+			// Call cleanEdge(edge) - 00668fa0
+			cleanEdge(edge);
+			// Erase the edge (cleanEdge removes from set)
+			edges.erase(it);
+		}
 
-    // Clear dirty flag
-    dirty = false;
-}
+		// Clear dirty flag
+		dirty = false;
+	}
 
 #endif
 
-// 006699a0
+	// 006699a0
 
 } // namespace RBX
 
@@ -257,12 +259,12 @@ namespace RBX
 		p->removeFromStage(this);
 	}
 
-int TreeStage::getMetric(MetricType metricType)
-{
-	if (metricType != MAX_TREE_DEPTH)
-		return static_cast<IWorldStage*>(getDownstream())->getMetric(metricType);
-	return maxTreeDepth;
-}
+	int TreeStage::getMetric(MetricType metricType)
+	{
+		if (metricType != MAX_TREE_DEPTH)
+			return static_cast<IWorldStage*>(getDownstream())->getMetric(metricType);
+		return maxTreeDepth;
+	}
 
 	void TreeStage::dirtyAssemblies(Joint* j)
 	{
@@ -276,27 +278,22 @@ int TreeStage::getMetric(MetricType metricType)
 		}
 	}
 
-	TreeStage::~TreeStage()
-	{
-	}
+	TreeStage::~TreeStage() {}
 
 	void TreeStage::stepWorld(int worldStepId, int uiStepId, bool throttling, bool moveBodiesTest)
 	{
 		process();
 		IStage::stepWorld(worldStepId, uiStepId, throttling, moveBodiesTest);
 	}
-}
 
-namespace RBX
-{
-class Joint* __cdecl getJoint(class Primitive* p, enum Joint::JointType jointType)
-{
-	for (class Joint* j = p->getFirstJoint(); j; j = p->getNextJoint(j))
+	class Joint* __cdecl getJoint(class Primitive* p, enum Joint::JointType jointType)
 	{
-		if (j->getJointType() == jointType)
-			return j;
+		for (class Joint* j = p->getFirstJoint(); j; j = p->getNextJoint(j))
+		{
+			if (j->getJointType() == jointType)
+				return j;
+		}
+		return 0;
 	}
-	return 0;
-}
 
 }

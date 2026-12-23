@@ -1,11 +1,11 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "script/ScriptEvent.h"
 
-namespace RBX { namespace Lua {
-		YieldingThreads::YieldingThreads(ScriptContext* context)
-			: context(context)
-		{
-		}
+namespace RBX
+{
+	namespace Lua
+	{
+		YieldingThreads::YieldingThreads(ScriptContext* context) : context(context) {}
 
 		void YieldingThreads::queueWaiter(lua_State* L)
 		{
@@ -42,4 +42,5 @@ namespace RBX { namespace Lua {
 				lua_settop(L, oldTop);
 			}
 		}
-	} }
+	}
+}

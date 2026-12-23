@@ -8,7 +8,10 @@ extern template boost::shared_ptr<RBX::Instance>::~shared_ptr();
 namespace RBX
 {
 	template<class Class, class Derived, const char* Name>
-	const RBX::Name& FactoryProduct<Class, Derived, Name>::className() { return RBX::Name::declare<Name>(); }
+	const RBX::Name& FactoryProduct<Class, Derived, Name>::className()
+	{
+		return RBX::Name::declare<Name>();
+	}
 
 	template<class Class>
 	size_t ServiceProvider::doGetClassIndex()
@@ -57,5 +60,5 @@ namespace RBX
 		return service;
 	}
 
-	template Teams* ServiceProvider::find<Teams>() const;                     // 0049a580
+	template Teams* ServiceProvider::find<Teams>() const; // 0049a580
 }
