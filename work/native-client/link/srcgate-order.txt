@@ -50,7 +50,7 @@ client_app_script_ScriptContext_openState.cpp.obj
 client_app_tool_RunDragger.cpp.obj
 client_win_CClassImages.cpp.obj
 client_rendering_g3d_g3dcpp_G3DConvexPolyhedron.cpp.obj
-client_app_v8datamodel_HumanoidParts.cpp.obj
+client_app_humanoid_HumanoidParts.cpp.obj
 client_app_v8datamodel_TypedPropertyDescriptorValueOrderMember.cpp.obj
 client_app_util_ContentProviderServiceFind.cpp.obj
 client_app_util_Extents.cpp.obj
@@ -416,7 +416,7 @@ client_app_util_HttpTrustState.cpp.obj
 client_app_v8world_IPipelined.cpp.obj
 client_app_v8datamodel_InitStatics_AuthoringSettings.cpp.obj
 client_app_v8datamodel_InsertObjectAction.cpp.obj
-client_app_v8tree_InstanceHandle.cpp.obj
+client_app_util_InstanceHandle.cpp.obj
 client_app_v8tree_Instance_raisePropertyChanged.cpp.obj
 client_app_v8world_ContactManager_stepWorld.cpp.obj
 client_app_v8world_World_step.cpp.obj
@@ -449,7 +449,7 @@ client_win_nativeRegisterNames3.cpp.obj
 client_app_v8datamodel_WorkspaceClassNames.cpp.obj
 client_app_v8datamodel_CreatorsDecalTextureMessage.cpp.obj
 client_app_v8datamodel_DoubleValue_defaultValue.cpp.obj
-client_app_v8tree_InstanceHandle_ctor_RefIO.cpp.obj
+client_app_util_InstanceHandle_ctor_RefIO.cpp.obj
 client_app_v8datamodel_NetworkClientServerPeer.cpp.obj
 client_app_v8datamodel_NetworkReplicatorItems.cpp.obj
 client_app_v8datamodel_Globals_stringTables.cpp.obj
@@ -465,7 +465,6 @@ client_app_v8datamodel_RefPropDescriptorJointInstanceMethods.cpp.obj
 client_app_reflection_TreeMethods.cpp.obj
 client_network_RefPropDescriptorPlayersMethods.cpp.obj
 client_app_tool_findRayQuery.cpp.obj
-client_app_v8datamodel_ServiceProvider_newIndex.cpp.obj
 client_app_v8datamodel_holderMethods.cpp.obj
 client_app_v8datamodel_destroyStringImpl.cpp.obj
 client_app_v8tree_BoundFuncDescDHTMLWindow_execute.cpp.obj
@@ -975,7 +974,7 @@ client_app_v8kernel_MaterialFactoryAttributes.cpp.obj
 client_app_v8kernel_Pair.cpp.obj
 client_app_v8kernel_Point.cpp.obj
 client_app_v8kernel_RunningBaseForce.cpp.obj
-client_app_v8kernel_SceneManagerAggregating.cpp.obj
+client_rendering_renderlib_SceneManagerAggregating.cpp.obj
 client_app_v8kernel_SimBody.cpp.obj
 client_app_v8kernel_StdVector_UShort_pushBack.cpp.obj
 client_app_v8kernel_kernelExtraA.cpp.obj
