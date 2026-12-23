@@ -26232,21 +26232,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8kernel/W5_od2.cpp": {
-  "source": "rebuild/2008-06/native-classes/W5_od2.cpp",
-  "build": {
-   "flags": "/Od /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// W5: 005411c0 std::_Vector_val<unsigned short>::~_Vector_val (/Od STL instance; ICF-shared with _Tmap_traits dtor spellings)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/MechanismTrackerStop.cpp": {
   "source": "rebuild/2008-06/native-classes/MechanismTrackerStop.cpp",
   "build": {
@@ -34035,21 +34020,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
- },
- "rebuild/2008-06/layout/client/app/util/FamD_Moo2.cpp": {
-  "source": "rebuild/2008-06/native-classes/FamD_Moo2.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 00553910: function-local static boost::mutex accessor (guard bit 0x9739e0, object 0x9739d8, atexit dtor 0x7fc710)."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/G3DSkySetNumStars.cpp": {
   "source": "rebuild/2008-06/native-classes/G3DSkySetNumStars.cpp",
@@ -42686,5 +42656,35 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/prim /I{headers}/variants/part-embedded"
   }
+ },
+ "rebuild/2008-06/layout/client/app/util/StaticMutex.cpp": {
+  "source": "rebuild/2008-06/native-classes/FamD_Moo2.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 00553910: function-local static boost::mutex accessor (guard bit 0x9739e0, object 0x9739d8, atexit dtor 0x7fc710)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8kernel/StdVector_UShort_pushBack.cpp": {
+  "source": "rebuild/2008-06/native-classes/W5_od2.cpp",
+  "build": {
+   "flags": "/Od /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /Od /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// W5: 005411c0 std::_Vector_val<unsigned short>::~_Vector_val (/Od STL instance; ICF-shared with _Tmap_traits dtor spellings)."
+    ]
+   }
+  ]
  }
 }
