@@ -27985,42 +27985,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/RBX_find.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00490f10.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor",
-     "// 00490f10 hand-written: ServiceProvider templates of AppUnit48C_2008Services.cpp with only find<TimerService>() const instantiated",
-     "// read-only here.",
-     "//",
-     "//   * ServiceProvider::find<C>() const (320 B) for Workspace 00490af0, SpawnerService 00490c30, StarterPackService",
-     "//     00490d70 and TimerService 00490f10: getClassIndex<C>() (call_once 00557330 on callDoGetClassIndex<C>, then",
-     "//     doGetClassIndex<C>), serviceArray (+0x190) resize / lookup, else findServiceByClassName(C::className())",
-     "//     00572a90 and the serviceArray store;",
-     "//   * ServiceProvider::create<TimerService>() const 00492020 (228 B): find<TimerService>() 00490f10, else",
-     "//     Creatable<Instance>::create<TimerService>() 0048bcf0, the serviceArray store and setParent(this) 0055a8f0;",
-     "//   * ServiceProvider::find<C>(const Instance*) (65 B) for Workspace 00491e50, SpawnerService 00491ea0 and",
-     "//     StarterPackService 00491ef0, and create<TimerService>(const Instance*) 00492e50: the parent chain (+0x104) with",
-     "//     dynamic_cast<const ServiceProvider*> (Instance 0092907c -> ServiceProvider 0092e15c), then a tail call of the",
-     "//     member template; the same for find<Players>(const Instance*) 00491d50 (-> find<Players>() const 004125d0) and",
-     "//     create<RunService>(const Instance*) 00492e00 (-> create<RunService>() const 004530f0);",
-     "//   * FactoryProduct<Player, Instance, sPlayer>::getClassName() const 0048c480 (23 B: className(), i.e.",
-     "//     Name::declare<sPlayer>(): call_once 00557330 on callDoDeclare<sPlayer> 00406eb0, then doDeclare 00406850);",
-     "//   * Player::getPlayerBackpack() const 0048c470 (5 B: a tail jump to findFirstChildOfType<Backpack>() 0048bb80);",
-     "//     Network/Player.h declares it (\"2008 body not located\"); its evidence name is",
-     "//     ?getPlayerBackpack@Player@Network@RBX@@QBEPAVBackpack@3@XZ.",
-     "// v8tree/Service.h and util/Object.h declare these templates without bodies; the definitions below are the ones",
-     "// native-classes/ServiceProvider.cpp (find / create / getClassIndex / className) and AppUnit588_2008RootInstance.cpp",
-     "// (the const Instance* forms) use."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/external_device_closer_dtor.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_005f38e0.cpp",
   "build": {
@@ -32473,37 +32437,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/TreeMethods.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_OneBuildGuidRegister.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// One-build link TU: GuidItem<Instance>::registerGuid (exe 0049bba0), referenced by PartInstance / PartInstanceLifetime /",
-     "// Players / IdSerializer and defined by no layout or native unit. Counterpart of the GuidItem<Instance> destructor in",
-     "// native-classes/GuidItem.cpp (same registry: singleton 009705e8, once flag 009706bc, init 0049a040, mutex at +0x20).",
-     "// Body from the disassembly: unless already registered, copy the Guid::Data (scope Name*, index), call_once the registry",
-     "// init, lock the mutex, tree[key] = this, unlock, then mark registered."
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// 0049ba80: null scope gives NULL and true; else lock the registry and find the Guid::Data."
-    ]
-   },
-   {
-    "line": 54,
-    "text": [
-     "// lookup: the name StreamingExtraA.cpp uses for 0049ba80 (same map; Guid matches Guid::Data, value is the Instance*)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/Base_ctor.cpp": {
   "source": "work/native-client/layout/roclib-units/00498610.cpp",
   "build": {
@@ -33767,21 +33700,6 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
      "// 0041ce20: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
      "// INFERRED: std::allocator<void> (signal path: caller 0041cff0) over the byte-identical [('ctor', 'functionN', 'fb')]"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/TreeMethods.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005b3860.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// 005b3860 (hand-written) protected: void __thiscall std::_Tree<class std::_Tmap_traits<class Ogre::RbxSubMesh *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,struct std::less<class Ogre::RbxSubMesh *>,class std::allocator<struct std::pair<class Ogre::RbxSubMesh * const,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,0> >::_Erase(struct std::_Tree_nod<class std::_Tmap_traits<class Ogre::RbxSubMesh *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,struct std::less<class Ogre::RbxSubMesh *>,class std::allocator<struct std::pair<class Ogre::RbxSubMesh * const,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,0> >::_Node *) as its own unit (template mode, extract_fn.py; includes from machinery.cpp), no afx prelude. // PARKED: EXACT bytes+thr5; stg call-check miscounts self-recursion (ours 2 vs orig 1); needs owner insert"
     ]
    }
   ]
@@ -38919,12 +38837,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/RunningBaseForce.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n275_client_app_unclassified_RunningBaseForce2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/DepthBlurCtor.cpp": {
   "source": "rebuild/2008-06/native-classes/DepthBlurCtor2008.cpp",
   "build": {
@@ -42725,5 +42637,93 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
   }
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/RunningBase_onComputeForce.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n275_client_app_unclassified_RunningBaseForce2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/util/GuidItem.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_OneBuildGuidRegister.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// One-build link TU: GuidItem<Instance>::registerGuid (exe 0049bba0), referenced by PartInstance / PartInstanceLifetime /",
+     "// Players / IdSerializer and defined by no layout or native unit. Counterpart of the GuidItem<Instance> destructor in",
+     "// native-classes/GuidItem.cpp (same registry: singleton 009705e8, once flag 009706bc, init 0049a040, mutex at +0x20).",
+     "// Body from the disassembly: unless already registered, copy the Guid::Data (scope Name*, index), call_once the registry",
+     "// init, lock the mutex, tree[key] = this, unlock, then mark registered."
+    ]
+   },
+   {
+    "line": 33,
+    "text": [
+     "// 0049ba80: null scope gives NULL and true; else lock the registry and find the Guid::Data."
+    ]
+   },
+   {
+    "line": 54,
+    "text": [
+     "// lookup: the name StreamingExtraA.cpp uses for 0049ba80 (same map; Guid matches Guid::Data, value is the Instance*)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8tree/ServiceProvider_find.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_00490f10.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor",
+     "// 00490f10 hand-written: ServiceProvider templates of AppUnit48C_2008Services.cpp with only find<TimerService>() const instantiated",
+     "// read-only here.",
+     "//",
+     "//   * ServiceProvider::find<C>() const (320 B) for Workspace 00490af0, SpawnerService 00490c30, StarterPackService",
+     "//     00490d70 and TimerService 00490f10: getClassIndex<C>() (call_once 00557330 on callDoGetClassIndex<C>, then",
+     "//     doGetClassIndex<C>), serviceArray (+0x190) resize / lookup, else findServiceByClassName(C::className())",
+     "//     00572a90 and the serviceArray store;",
+     "//   * ServiceProvider::create<TimerService>() const 00492020 (228 B): find<TimerService>() 00490f10, else",
+     "//     Creatable<Instance>::create<TimerService>() 0048bcf0, the serviceArray store and setParent(this) 0055a8f0;",
+     "//   * ServiceProvider::find<C>(const Instance*) (65 B) for Workspace 00491e50, SpawnerService 00491ea0 and",
+     "//     StarterPackService 00491ef0, and create<TimerService>(const Instance*) 00492e50: the parent chain (+0x104) with",
+     "//     dynamic_cast<const ServiceProvider*> (Instance 0092907c -> ServiceProvider 0092e15c), then a tail call of the",
+     "//     member template; the same for find<Players>(const Instance*) 00491d50 (-> find<Players>() const 004125d0) and",
+     "//     create<RunService>(const Instance*) 00492e00 (-> create<RunService>() const 004530f0);",
+     "//   * FactoryProduct<Player, Instance, sPlayer>::getClassName() const 0048c480 (23 B: className(), i.e.",
+     "//     Name::declare<sPlayer>(): call_once 00557330 on callDoDeclare<sPlayer> 00406eb0, then doDeclare 00406850);",
+     "//   * Player::getPlayerBackpack() const 0048c470 (5 B: a tail jump to findFirstChildOfType<Backpack>() 0048bb80);",
+     "//     Network/Player.h declares it (\"2008 body not located\"); its evidence name is",
+     "//     ?getPlayerBackpack@Player@Network@RBX@@QBEPAVBackpack@3@XZ.",
+     "// v8tree/Service.h and util/Object.h declare these templates without bodies; the definitions below are the ones",
+     "// native-classes/ServiceProvider.cpp (find / create / getClassIndex / className) and AppUnit588_2008RootInstance.cpp",
+     "// (the const Instance* forms) use."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSubMeshTree.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_005b3860.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// 005b3860 (hand-written) protected: void __thiscall std::_Tree<class std::_Tmap_traits<class Ogre::RbxSubMesh *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,struct std::less<class Ogre::RbxSubMesh *>,class std::allocator<struct std::pair<class Ogre::RbxSubMesh * const,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,0> >::_Erase(struct std::_Tree_nod<class std::_Tmap_traits<class Ogre::RbxSubMesh *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,struct std::less<class Ogre::RbxSubMesh *>,class std::allocator<struct std::pair<class Ogre::RbxSubMesh * const,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,0> >::_Node *) as its own unit (template mode, extract_fn.py; includes from machinery.cpp), no afx prelude. // PARKED: EXACT bytes+thr5; stg call-check miscounts self-recursion (ours 2 vs orig 1); needs owner insert"
+    ]
+   }
+  ]
  }
 }
