@@ -411,6 +411,21 @@ namespace RBX
 	}
 }
 
+namespace RBX
+{
+namespace Soundscape
+{
+Sound::Sound(FMOD::System* system, RBX::Soundscape::SoundId id, bool is3D)
+    : fmod_sound(0),
+      system(system),
+      refCount(0),
+      id(id),
+      is3D(is3D)
+{
+}
+}
+}
+
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
 template void RBX::Name::callDoDeclare<RBX::sDebugSettings>();
