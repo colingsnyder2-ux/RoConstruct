@@ -30212,30 +30212,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/append.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_005a36d0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 005a36d0 RBX::append (v8datamodel/Workspace.cpp helper): registry decorated name",
-     "// ?append@RBX@@YAXABV?$shared_ptr@VInstance@RBX@@@boost@@PAV?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@Z;",
-     "// left external here because this unit has no caller to keep a static body alive; the target is a 15-byte",
-     "// forwarder to vector::push_back 00420110. Formerly the placeholder sub_005a36d0."
-    ]
-   },
-   {
-    "line": 12,
-    "text": [
-     "// 005a36d0"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ModelInstance_computeFlagHeight_setFrontAndTop.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_ModelInstance__modelinstance__ModelInstance.cpp",
   "build": {
@@ -33461,26 +33437,6 @@
      "// INFERRED: the disassembly pushes one stack argument for fn_0054c630 and fn_00541da0, so they",
      "// are declared with one argument each, as static cdecl accessors. This differs from the",
      "// 3-argument and thiscall declarations suggested in the task."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/machinery.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_comdat_client_templates_machinery.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
     ]
    }
   ]
@@ -42652,6 +42608,50 @@
     "text": [
      "// STOPGAP local-class-name unit for 00595370 (boost signals connection dtor: if(controlling) disconnect(); then weak/shared count release)",
      "// from server: 100% by auto (src/2008-06/00595370.cpp is a roc-lib marker only; body derived from the 2008 exe asm)"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/PropGrid_rebuild.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_comdat_client_templates_machinery.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   },
+   {
+    "line": 17,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/AppendInstance.cpp": {
+  "source": "rebuild/2008-06/native-classes/Inferred_005a36d0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
+     "// 005a36d0 RBX::append (v8datamodel/Workspace.cpp helper): registry decorated name",
+     "// ?append@RBX@@YAXABV?$shared_ptr@VInstance@RBX@@@boost@@PAV?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@@Z;",
+     "// left external here because this unit has no caller to keep a static body alive; the target is a 15-byte",
+     "// forwarder to vector::push_back 00420110. Formerly the placeholder sub_005a36d0."
+    ]
+   },
+   {
+    "line": 12,
+    "text": [
+     "// 005a36d0"
     ]
    }
   ]
