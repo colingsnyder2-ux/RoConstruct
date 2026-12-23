@@ -26178,21 +26178,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/G3D_genericConvert_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0056d9b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0056d9b0 genericConvert<G3D::CoordinateFrame> hand-written own unit; body = AppUnit564_2008GenericConvert.cpp template"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/G3D_genericConvert_3.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0056dae0.cpp",
   "build": {
@@ -26444,23 +26429,6 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/app/script/Bridge_registerClass_2.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TwinInst_005aa660.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005aad90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00541c70.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00541d90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00541da0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005423f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00542930.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00542e00.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00543630.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00543640.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   }
  },
  "rebuild/2008-06/layout/client/app/util/BoundFuncDesc_ctor.cpp": {
@@ -26943,20 +26911,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/BadCast_2.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_00584590.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00540780.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005407e0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00540ed0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005412b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00541360.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005414a0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8world/ContactManager_getFastHit.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0060d2d0.cpp",
@@ -30226,13 +30180,6 @@
    "flags": "/O2 /GS- /EHsc /MD"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/StatsItem_get_2.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_v8datamodel_UserController__005ca3e0.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD",
-   "profile": "vendor"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/EnumPropDescriptorPartInstanceMethods.cpp": {
   "source": "out/one-build/native-extras-src/overlay/V8datamodelMiscS.cpp",
   "build": {
@@ -30790,25 +30737,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CRobloxReportView_setDataModel_2.cpp": {
-  "source": "rebuild/2008-06/native-classes/ReportViewFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// ReportViewFix2008: server-exact CRobloxReportView::setDataModel (src/2008-06/00458700.cpp, 100% masked,",
-     "// canonical mangling directly). Body stripped from CRobloxReportView.cpp (live + layout snapshot).",
-     "// from server: 100% by king_originala",
-     "// roc-cl: 21022",
-     "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
     ]
    }
   ]
@@ -42652,6 +42580,78 @@
     "line": 17,
     "text": [
      "// 0065a5d0"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/script/Bridge_registerClass.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/TwinInst_005aa660.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005aad90.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00541c70.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00541d90.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00541da0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005423f0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00542930.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00542e00.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00543630.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00543640.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/BadCast.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_00584590.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00540780.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005407e0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00540ed0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005412b0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00541360.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005414a0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/G3D_genericConvert.cpp": {
+  "source": "rebuild/2008-06/native-classes/Fn_0056d9b0.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
+     "// 0056d9b0 genericConvert<G3D::CoordinateFrame> hand-written own unit; body = AppUnit564_2008GenericConvert.cpp template"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/StatsItem_get.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_v8datamodel_UserController__005ca3e0.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD",
+   "profile": "vendor"
+  }
+ },
+ "rebuild/2008-06/layout/client/win/CRobloxReportView_setDataModel.cpp": {
+  "source": "rebuild/2008-06/native-classes/ReportViewFix2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
+     "// ReportViewFix2008: server-exact CRobloxReportView::setDataModel (src/2008-06/00458700.cpp, 100% masked,",
+     "// canonical mangling directly). Body stripped from CRobloxReportView.cpp (live + layout snapshot).",
+     "// from server: 100% by king_originala",
+     "// roc-cl: 21022",
+     "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
     ]
    }
   ]
