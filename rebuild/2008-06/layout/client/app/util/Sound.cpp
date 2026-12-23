@@ -42,6 +42,8 @@
 #include <boost/thread/once.hpp>
 #include "v8datamodel/Selection.h"
 #include "util/RunStateOwner.h"
+#include "v8tree/Service.h"
+#include "v8datamodel/Visit.h"
 
 namespace RBX
 {
@@ -923,3 +925,11 @@ namespace RBX {
 template Soundscape::SoundService* ServiceProvider::create<Soundscape::SoundService>() const;
 template Soundscape::SoundService* ServiceProvider::create<Soundscape::SoundService>(const Instance*);
 }
+
+namespace RBX
+{
+
+	template Soundscape::SoundService* ServiceProvider::find<Soundscape::SoundService>() const;
+}
+
+// SoundService lookup uses the original out-of-line shared_ptr destructor.

@@ -44,6 +44,9 @@
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/ToolsPart.h"
 #include "Network/PhysicsSenders2008.h"
+#include <RakPeerInterface.h>
+#include <GetTime.h>
+#include <algorithm>
 
 namespace RBX
 {
@@ -1009,5 +1012,31 @@ namespace RBX
 		      lastSendStep(-1)
 		{
 		}
+	}
+}
+
+namespace
+{
+
+	void resetPhysicsItem(RBX::Network::PhysicsSender::PartItem& item)
+	{
+		item.lastFrame = item.part->getCoordinateFrame();
+		item.accumulated = physicsResetValue;
+		item.lastSendStep = 0;
+	}
+
+	bool isCharacterPart(const boost::shared_ptr<RBX::PartInstance>& part, RBX::ModelInstance* character)
+	{
+		for (RBX::Instance* node = part->getParent(); node; node = node->getParent())
+			if (node == character)
+				return true;
+		return false;
+	}
+}
+
+namespace RBX
+{
+	namespace Network
+	{
 	}
 }

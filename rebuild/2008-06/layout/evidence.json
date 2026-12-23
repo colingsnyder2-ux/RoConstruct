@@ -954,10 +954,11 @@
    "rebuild/2008-06/native-classes/TmplInst_0044d560.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_007fe600.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_0044bdc0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005bf1f0.cpp"
+   "rebuild/2008-06/native-classes/AutoRecover_005bf1f0.cpp",
+   "rebuild/2008-06/native-classes/GameSettingsSingleton.cpp"
   ],
   "build": {
-   "flags": ""
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/GeometryService.cpp": {
@@ -5853,10 +5854,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/GameSettingsSingleton.cpp": {
-  "source": "rebuild/2008-06/native-classes/GameSettingsSingleton.cpp",
-  "build": {}
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/GameSettingsStorage.cpp": {
   "source": "rebuild/2008-06/native-classes/GameSettingsStorage.cpp",
   "build": {}
@@ -7031,7 +7028,8 @@
    "rebuild/2008-06/native-classes/ViewNewPartMaterial.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_004ea860.cpp",
    "rebuild/2008-06/native-classes/FunctorInst_004ea540.cpp",
-   "rebuild/2008-06/native-classes/ViewNewPart.cpp"
+   "rebuild/2008-06/native-classes/ViewNewPart.cpp",
+   "rebuild/2008-06/native-classes/ViewNewPartConstructor2008.cpp"
   ],
   "build": {
    "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/partmaterial-profile /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
@@ -9823,7 +9821,9 @@
    "rebuild/2008-06/native-classes/TmplInst_00440a00.cpp",
    "rebuild/2008-06/native-classes/TmplInst_00440c70.cpp",
    "rebuild/2008-06/native-classes/SoundTypedProperties.cpp",
-   "rebuild/2008-06/native-classes/SoundServiceProvider.cpp"
+   "rebuild/2008-06/native-classes/SoundServiceProvider.cpp",
+   "rebuild/2008-06/native-classes/Fn_00452dc0.cpp",
+   "rebuild/2008-06/native-classes/SoundServiceFind.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/UserInputBase.cpp": {
@@ -9941,7 +9941,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModel.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/adorn /I{headers}/variants/datamodel-2008"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/adorn /I{headers}/variants/datamodel-2008 /I{headers}/variants/boundfunc-call3"
   },
   "notes": [
    {
@@ -10241,7 +10241,8 @@
    "rebuild/2008-06/native-classes/DataModelRenderPass2d.cpp",
    "rebuild/2008-06/native-classes/DataModelEvaluateFix.cpp",
    "rebuild/2008-06/native-classes/DataModelContentDescriptors.cpp",
-   "rebuild/2008-06/native-classes/ActiveDataModel.cpp"
+   "rebuild/2008-06/native-classes/ActiveDataModel.cpp",
+   "rebuild/2008-06/native-classes/DataModelHttpPostDescriptor.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings.cpp": {
@@ -14909,60 +14910,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/DataModelHttpPostDescriptor.cpp": {
-  "source": "rebuild/2008-06/native-classes/DataModelHttpPostDescriptor.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boundfunc-call3"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boundfunc-call3 /I{headers}/variants/std-noinline-string",
-     "// 2008-06 native BoundFuncDesc<DataModel, std::string(std::string, std::string, bool), 3> (inactive): the descriptor type",
-     "// of the DataModel.cpp static \"HttpPost\" (initializer 007f3570: this 00975158, &DataModel::httpPost 0057be10 with a zero",
-     "// adjustor, \"HttpPost\" 0083047c, \"url\" 0080f08c, \"data\" 00827a04, \"synchronous\" 00830470, default3 false, security 4;",
-     "// atexit 007fd4f0). Identity: the constructor's vtable 00830080 has the RTTI type descriptor",
-     "// .?AV?$BoundFuncDesc@VDataModel@RBX@@$$A6A?AV?$basic_string@...@V34@0_N@Z$02@Reflection@RBX@@; slot 1 is execute",
-     "// 005797b0, which calls call<std::string> 005796d0 (the boundfunc-call3 overlay's separate call member).",
-     "// The static itself is not defined here: core v8datamodel/DataModel.h declares no DataModel::httpPost."
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// 00579600 (ret 0x20): the 3-argument constructor with a default for the last argument (reflection/reflection.h",
-     "// declares it without a body): FuncDesc<DataModel> (classDescriptor 005788c0, FunctionDescriptor 00595790), the",
-     "// 8-byte member pointer at +0x38, default1/default2 Value() (00594ac0) at +0x40/+0x48, default3 Value(bool) at",
-     "// +0x50 (Type::singleton<bool> 0056cc30, new holder<bool>), then declareSignature 00575460."
-    ]
-   },
-   {
-    "line": 39,
-    "text": [
-     "// 00575460 (thiscall, ret 0xc; called only by the constructor 00579600): resultType = Type::singleton<std::string>",
-     "// 0056cdf0 into signature +0x14, then three SignatureDescriptor::addArgument 00594b40 calls with",
-     "// Name::declare(argName, -1) 00553f90 and Type::singleton<std::string> / <std::string> / <bool> 0056cc30 against",
-     "// default1 +0x40 / default2 +0x48 / default3 +0x50. reflection/reflection.h declares it without a body; the same",
-     "// template body is in AppLeaves2008DHTMLWindow.cpp for its own instantiation."
-    ]
-   },
-   {
-    "line": 53,
-    "text": [
-     "// 005797b0 (vtable 00830080 slot 1): the arguments copied from the defaults and fetched by index, the",
-     "// dynamic_cast to DataModel (bad_cast when null), then call<std::string> 005796d0."
-    ]
-   },
-   {
-    "line": 75,
-    "text": [
-     "// 007f3570: dynamic initializer of the \"HttpPost\" descriptor (object 00975158; atexit 007fd4f0). INFERRED: the security value 4",
-     "// is outside the native FunctionDescriptor::Security enum (NeedTrustedCaller 0 / AnyCaller 1); passed as a cast."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/BodyMovers.cpp": {
   "source": "rebuild/2008-06/native-classes/BodyMovers.cpp",
   "build": {
@@ -18369,25 +18316,6 @@
    "rebuild/2008-06/gated-sources/layout_n264_RakPeerUpstream.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/rbxview/ViewNewPartConstructor.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewPartConstructor2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/partchunk-profile /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Original 004ebcc0: PartChunk construction, sleeping queue, listener and outfit signal.",
-     "// The target inlines the devirtualized Chunk::getSortValue / setSortValue (fld [esi+0x14] / fstp [esi+0x14]), so this",
-     "// unit takes the inline form of RenderLib/AggregateChunk2008.h (CHUNK_HEADER_INLINES_SORT_VALUE; SceneManager2008.cpp",
-     "// still holds the out-of-line 004e5b60 / 004e5b70 copies). Rejected earlier: direct `sortValue` access (419 B, the",
-     "// compares fold the field into fcomp memory operands)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/rbxogre/OgreRbxEntityCamera.cpp": {
   "source": "rebuild/2008-06/native-classes/OgreRbxEntityCamera2008.cpp",
   "build": {
@@ -21098,7 +21026,8 @@
    "rebuild/2008-06/native-classes/ClassStaticsPart2008.cpp",
    "rebuild/2008-06/native-classes/InitStatics_PartInstance.cpp",
    "rebuild/2008-06/native-classes/ReceiverPartItemCtor.cpp",
-   "rebuild/2008-06/native-classes/PhysicsSenderPartItemCtor.cpp"
+   "rebuild/2008-06/native-classes/PhysicsSenderPartItemCtor.cpp",
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_Exact_PhysicsSenderRecovery_004cce00.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world"
@@ -22285,24 +22214,6 @@
      "// 0041dfe0); same definition as AppUnit568GlobalSettings.cpp / Feature.cpp."
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/VSoundService_find.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor",
-     "// hand-written 00452dc0 ServiceProvider::find<Soundscape::SoundService>() const: this unit alone, bodies as in AppUnit450ServiceFind.cpp"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/Fn_00452dc0.cpp",
-   "rebuild/2008-06/native-classes/SoundServiceFind.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/_N_genericConvert.cpp": {
@@ -25711,56 +25622,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/PhysicsSender_resetPartItem.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_Exact_PhysicsSenderRecovery_004cce00.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// =============================================================================",
-     "// Name__Exact_PhysicsSenderRecovery_004cce00.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/util/AddrRange_004cc000-004cdfff.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 20,
-    "text": [
-     "// 2008-06 native RBX::Network::PhysicsSender step/sendPackets recovery (inactive).",
-     "// Layout and virtual identities: native-headers/Network/PhysicsSenders2008.h.",
-     "// Statement order follows the byte-exact mined analogs; all object access uses the native classes."
-    ]
-   },
-   {
-    "line": 43,
-    "text": [
-     "// Mutable .data float 0093cc40 in the client."
-    ]
-   },
-   {
-    "line": 46,
-    "text": [
-     "// 004c9cf0: the modifier bound by sendPackets at 004cd02d."
     ]
    }
   ]
