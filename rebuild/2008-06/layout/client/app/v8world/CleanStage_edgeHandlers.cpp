@@ -387,3 +387,23 @@ extern "C" void __fastcall fn_00562670(ContentProvider* self, int unusedEdx, con
     *out = c->data;
     *result = 1;
 }
+
+// INFERRED: RBX::CleanStage::sub_0064a3e0 (placeholder name for 0064a3e0)
+
+namespace RBX {
+
+void CleanStage::sub_0064a3e0(Primitive* p)
+{
+	p->putInStage(this);
+	reinterpret_cast<JointStage*>(getDownstream())->onPrimitiveAdded(p);
+}
+
+}
+
+// INFERRED: RBX::CleanStage::sub_0064a400 (placeholder name for 0064a400)
+
+void RBX::CleanStage::sub_0064a400(RBX::Primitive* p)
+{
+	((RBX::JointStage*)getDownstream())->onPrimitiveRemoving(p);
+	p->removeFromPipeline(this);
+}

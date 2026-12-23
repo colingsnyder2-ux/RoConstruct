@@ -93,26 +93,6 @@ public:
 
 // n80/n81: CXTPDockingPaneTabbedContainer::IsTitleVisible cut; provider is libraries/xtp/Source/DockingPane/XTPDockingPaneTabbedContainer.cpp (XTP lib member)
 
-// INFERRED: RBX::CleanStage::sub_0064a3e0 (placeholder name for 0064a3e0)
-
-namespace RBX {
-
-void CleanStage::sub_0064a3e0(Primitive* p)
-{
-	p->putInStage(this);
-	reinterpret_cast<JointStage*>(getDownstream())->onPrimitiveAdded(p);
-}
-
-}
-
-// INFERRED: RBX::CleanStage::sub_0064a400 (placeholder name for 0064a400)
-
-void RBX::CleanStage::sub_0064a400(RBX::Primitive* p)
-{
-	((RBX::JointStage*)getDownstream())->onPrimitiveRemoving(p);
-	p->removeFromPipeline(this);
-}
-
 // 0064a4d0
 
 namespace RBX {
