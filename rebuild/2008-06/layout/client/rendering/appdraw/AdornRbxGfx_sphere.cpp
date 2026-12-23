@@ -1,6 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-// AdornRbxGfx::sphere (2008-06 00672ba0): exact against the shipped binary.
-// Local declarations below are the class layout this body was proved against (not the shared header's names).
 #include "RbxGraphics/Adorn2008.h"
 #include <OgreSceneManager.h>
 #include <OgreSceneNode.h>
@@ -87,4 +86,3 @@ void AdornRbxGfx::sphere(const G3D::Sphere& value,const G3D::Color4& color,const
     drawMesh(mesh,world,*(Ogre::MaterialPtr*)((char*)this+0x24));
 }
 }
-

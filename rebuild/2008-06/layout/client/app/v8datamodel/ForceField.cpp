@@ -1,8 +1,4 @@
-// (built with /fp:fast: renderPart 0062d200 reuses the 0.0f of
-// the transparency compare as the green channel).
-// askSetParent 0062d090 and the ancestor walk 0062d380 dynamic_cast to the native RBX::Workspace; render3dAdorn
-// 0062d570 uses the native Instance::visitDescendents (0062d400). renderPart 0062d200 reads the part-embedded
-// PartInstance alphaModifier (+0x328).
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/ForceField.h"
 #include "v8datamodel/PartInstance.h"
 #include "AppDraw/Draw.h"
@@ -51,7 +47,6 @@ static void renderPart(boost::shared_ptr<Instance> instance, Adorn* adorn, int c
 	if (PartInstance* part = dynamic_cast<PartInstance*>(instance.get()))
 	{
 		// 0062d241: fld [part+0x328], the part-embedded PartInstance alphaModifier (the native-flags line now selects
-		// /I{headers}/variants/part-embedded, as Explosion's unit does); the original draws when it is non-zero.
 		if (part->getAlphaModifier() != 0.0f)
 		{
 			float a = (cycle < 15 ? cycle : 30 - cycle) * (1.0f / 15.0f);
@@ -119,34 +114,8 @@ namespace RBX
 	}
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
-
-// 2008-06 native ServiceProvider / Creatable / FactoryProduct template instances in the CRobloxWnd unit (application
-// range 00454000..00460000).
-//
-// The rows lie in the COMDAT run of the CRobloxWnd unit (vtable 008199f4; its setDataModel 0045f7b0 calls
-// create<ControllerService>):
-//   * Name::doDeclare<sCamera>() 0045b240 (101 B, "Camera") and callDoDeclare<sCamera>() 0045b6f0 (5 B, a tail jump);
-//     the static initializers 007ef9f0 / 007faf40 call doDeclare;
-//   * ServiceProvider::doGetClassIndex<ControllerService>() 0045b2b0 (91 B, newIndex 00572690) and
-//     callDoGetClassIndex<ControllerService>() 0045b820 (5 B);
-//   * ServiceProvider::find<ControllerService>() const 0045dce0 (320 B) and create<ControllerService>() const 0045de20
-//     (228 B), the same bodies as the Stats::StatsService rows of AppUnit454_2008ReportStats.cpp;
-//   * Creatable<Instance>::create<C>() (120 B) and shared_ptr<C>(C*, Creatable<Instance>::Deleter) (171 B) for
-//     ControllerService 0045c580 / 0045c1a0 (malloc 0x144, ControllerService() 005cb9e0) and Camera 0045db40 /
-//     0045da90 (Camera() 005cd9a0);
-//   * FactoryProduct<C, Instance, sC>::Creator::create() const (175 B, slot 0 of the one-slot Creator vtable) for
-//     ControllerService 0045d950 (vtable 00819d8c) and Camera 0045dbc0 (vtable 00819d94);
-//   * Instance::for_eachChild<void (*)(Instance*)>(void (*)(Instance*)) const 0045c470 (260 B; inline member template
-//     of v8tree/Instance.h, first emitted here: callers 0045c600 / 0045e3f0 in this unit, 0048c3e0 / 004add50 later).
-// v8tree/Service.h and util/Object.h declare these templates without bodies; the definitions below are the ones
-// AppUnit48C_2008Services.cpp and AppUnit400_2008Creators.cpp use.
-
 namespace RBX
 {
-
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
 	{
@@ -221,8 +190,6 @@ namespace RBX
 			model->for_eachChild(&setCharacterRenderImportance);
 	}
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 // 0045d950 ?create@Creator@?$FactoryProduct@VControllerService@RBX@@VInstance@2@$1?sControllerService@2@3PADA@RBX@@UBE?AV?$shared_p: explicit template instantiation
 

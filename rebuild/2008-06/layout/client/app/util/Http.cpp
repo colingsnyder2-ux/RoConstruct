@@ -1,4 +1,4 @@
-//
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define _SCL_SECURE_NO_DEPRECATE // required to disable a warning
 #include "AppUnit5F8/HttpTransport.h"
 #include <windows.h>
@@ -68,8 +68,6 @@ public:
 
 namespace RBX
 {
-	// Handle owner (analog name): its destructor is the out-of-line row 005f9440 (InternetCloseHandle) that the transport's unwind
-	// paths call.
 	class WinInetHandle
 	{
 		HINTERNET handle;

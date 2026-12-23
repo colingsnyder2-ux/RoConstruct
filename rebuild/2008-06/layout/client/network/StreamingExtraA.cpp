@@ -1,10 +1,4 @@
-// 2008-06 native STL instances of the Network/Streaming.cpp unit on the element types of RBX::Network::IdSerializer
-//. The original emits them for IdSerializer::resolvePendingBindings / deserializeInstanceRef and
-// StringSender::send (callers 004a8110..004a9440, past this range): std::vector<IdSerializer::WaitItem> (0xc bytes:
-// desc +0, shared_ptr<Instance> +4), std::map<Guid::Data, std::vector<WaitItem> > (IdSerializer +0x2b54) and the
-// StringSender dictionary std::map<std::string, unsigned char> (+0x00). Explicit instantiations only (the usual access
-// checks do not apply to names in an explicit instantiation, so the protected WaitItem can be named).
-//
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/IdSerializer.h"
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "reflection/property.h"
@@ -13,10 +7,6 @@
 #include <algorithm>
 #include <stdexcept>
 
-// StringReceiver / StringSender members of the same Network/Streaming.cpp unit, in the original's address order.
-// IdSerializer.h). The original's `stream << (unsigned char)x` is the same unit's operator<< 004a6350
-// (AppUnit49C_2008Streaming.cpp), which it inlines to BitStream::Write<unsigned char> (WriteBits(&x, 8, true)); this
-// unit does not define that operator, so the bodies call Write directly (a codegen analog of the inlined operator).
 namespace RBX
 {
 	namespace Network
@@ -131,10 +121,6 @@ namespace RBX
 			send(bitStream, value);
 		}
 
-		// Network/IdSerializer.h). Evidence: thiscall, ret 8; a NULL instance sends Name::getNullName() 00554270 (+4 name
-		// string) through scopeNames (+0x130) StringSender::send 004a7e20; otherwise GuidItem<Instance>::registerGuid
-		// 0049bba0, the Guid::Data copied inline from +8 / +0xc, StringSender::send 004a7e20 with scope->name (+4) and
-		// WriteBits 004a5600 (&id.index, 24, true). Same shape as trySerializeId 004a8cc0 (IdSerializerTrySerializeId.cpp).
 		void IdSerializer::serializeId(RakNet::BitStream& stream, const Instance* instance)
 		{
 			if (instance)
@@ -166,8 +152,6 @@ namespace RBX
 		// `static bool lookupByGuid(const Guid::Data& id, T*& item); // INFERRED: 0049ba80` (placeholder name, the
 		// setGuid pattern); this guard's spelling of the call follows that proposal.
 
-		// ret 0xc, `this` passed through unchanged to deserializeId 004a70b0, then the registry lookup 0049ba80(id,
-		// instance) whose bool is returned; callers Replicator::readChangedProperty 004b7a30 / readInstanceDelete 004b0800).
 		bool IdSerializer::deserializeInstanceRef(RakNet::BitStream& stream, Instance*& instance, Guid::Data& id)
 		{
 			deserializeId(stream, id);
@@ -175,8 +159,6 @@ namespace RBX
 		}
 #endif
 
-		// std::for_each 004a7920 over the WaitItem vector with boost::bind(&setRefValue 004a6de0, _1, instance), then
-		// erase(iterator) 004a8d50; ret 0xc for the by-value Guid::Data).
 		void IdSerializer::resolvePendingBindings(Instance* instance, Guid::Data id)
 		{
 			std::map<Guid::Data, std::vector<WaitItem> >::iterator iter = waitItems.find(id);
@@ -188,9 +170,6 @@ namespace RBX
 		}
 
 #ifdef NATIVE_GUID_REGISTRY_LOOKUP
-		// (Ref branch), deserializeId 004a70b0, registry lookup 0049ba80, RefPropertyDescriptor slot 0x34 setRefValue,
-		// else a WaitItem {desc, shared_from<Instance> 00618a40} appended to waitItems[id] (operator[] 004a9320,
-		// push_back 004a8790)). BLOCKED on the 0049ba80 declaration (see deserializeInstanceRef above).
 		void IdSerializer::deserializeRef(Reflection::Property& property, RakNet::BitStream& stream)
 		{
 			Guid::Data id;
@@ -221,8 +200,6 @@ template class std::_Tree<std::_Tmap_traits<RBX::Guid::Data, std::vector<RBX::Ne
 	std::less<RBX::Guid::Data>, std::allocator<std::pair<const RBX::Guid::Data, std::vector<RBX::Network::IdSerializer::WaitItem> > >, false> >;
 template class std::_Tree<std::_Tmap_traits<std::string, unsigned char, std::less<std::string>,
 	std::allocator<std::pair<const std::string, unsigned char> >, false> >;
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 template class std::vector<RBX::Network::IdSerializer::WaitItem>;
 template class std::map<RBX::Guid::Data, std::vector<RBX::Network::IdSerializer::WaitItem> >;

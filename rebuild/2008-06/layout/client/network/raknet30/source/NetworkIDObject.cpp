@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 /// \file
 ///
 /// This file is part of RakNet Copyright 2003 Kevin Jenkins.

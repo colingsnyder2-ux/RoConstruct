@@ -1,22 +1,4 @@
-// 2008-06 native RBX::ViewNew::Part::getMaterial 004eb190 (inactive; Part vtable 00826f94 slot 5, 2849 bytes, ret 4,
-// EH frame 007caa1c with a catch (const std::exception&) handler 004ebc46). Flags and include profile follow the
-// /I{headers}/variants/partmaterial-profile adds the MaterialFactory lookups 004f1a60 / 004f1c60.
-// Shape: the byte-exact mining analog work/2008-06/p4-part-material.cpp (stub declarations) rewritten on the native
-// clothing branch. Evidence (original call sites):
-//   entry      the empty material 00972878 (a global RCP, no guard flag) is created once through 00551730 and given
-//              one level: appendLevel (slot 3) with a NULL texture, Color3 white (00942904..0c) and four 0.0f.
-//   attributes BrickColor PartInstance +0x1e4, alpha() (1 - (1 - [+0x1e8]) * [+0x328]), reflectance +0x1ec; colour
-//              through BrickColor::color3 005b6270.
-//   clothing   parent (+0x104) -> dynamic_cast<ModelInstance*> (00932a40) -> findModifierOfType<Clothing> 004e7ff0;
-//              two ContentIds (ctor 0043d050) filled from each Clothing child (children +0x108, end 0068ff20 /
-//              begin 0068fef0): the first from +0x134 (getOutfit1), the second from +0x154 (getOutfit2), operator=
-//              0043d0a0; Humanoid::modelIsCharacter 005d9a20; the first content dresses getLeftLeg 005d8c10 /
-//              getRightLeg 005d8d10 / getTorso 005d8b10, the second getLeftArm 005d8e10 / getRightArm 005d8f10 /
-//              getTorso; ContentProvider (ServiceProvider 00465210) requestContentFile 00562670; the clothing image
-//              helper 005ef840 (std::string by value, the mime Name, false, 1.0f); texture factory 00551920
-//              (ViewBase +0xc textureManager, name, false); the texture's float property (slot 3) = [009326f8].
-//   fallback   usesMegaTexture 004e5f80 -> getMegaMaterial 004f1a60; FILE_MESH (+0x130 == 5) special shape ->
-//              getTextureId 004e5f50 / getVertColor (+0x180) / getAlpha 0059eca0; otherwise getMaterial 004f1c60.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <new>
 #include <boost/signals/slot.hpp>
 #undef OGRE_NONCLIENT_BUILD
@@ -66,7 +48,6 @@ extern "C" float g_009326f8;
 G3D::ReferenceCountedPointer<RBX::RenderBase::MaterialBase> emptyPartMaterial;       // 00972878
 
 namespace RBX { namespace ViewNew {
-
 // 004eb190
 G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Part::getMaterial()
 {
@@ -221,7 +202,6 @@ extern "C" fn_004ea860_Self* __fastcall fn_004ea860(fn_004ea860_Self* self, int 
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,RBX::ViewNew::PartChunk>,boost::_bi::list1<boost::_bi::value<RBX::ViewNew::PartChunk *> > > F;
 
-// ---- merged from Part_PartType.cpp ----
 template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::Part::PartType>::EnumPropDescriptor(
     char const*,
     char const*,

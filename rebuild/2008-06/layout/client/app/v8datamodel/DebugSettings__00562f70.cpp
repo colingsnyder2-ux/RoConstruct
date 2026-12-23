@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 typedef void (__cdecl *Manager)(const void *, void *, int);
 
 struct Result;
@@ -55,5 +56,5 @@ void S::f(const String &s, Function function)
 {
     invoke(s, Function(bindCallback(callback, flag1, flag2, function), 0));
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

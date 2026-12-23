@@ -1,4 +1,4 @@
-// Inactive 2008-06 native recovery: RBX::Lua atomic bridges (Vector3, Color3, CoordinateFrame, BrickColor).
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "LuaBridge2008/LuaBridge2008.h"
 #include "G3D/Quat.h"
 #include "lua.h"
@@ -13,8 +13,7 @@
 using namespace RBX;
 using namespace RBX::Lua;
 
-// 0095b1cc: a constant-initialized pointer to "" in this unit's data block (after the className statics), read by
-// tostringOrEmpty 0061c790 (mov eax, [0095b1cc]).
+// 0095b1cc
 const char* RBX::Lua::emptyString2008 = "";
 
 // 0061c790: lua_tostring, or "" for a non-string (called by ScriptContext 005aec88 / 005afb7f / 005b02ff).
@@ -36,10 +35,7 @@ const char* RBX::Lua::tostringChecked(lua_State* L, int index)
     return s;
 }
 
-// 0061c830: lapi lua_tonumber (00611f60) clamped into float range: +-inf map to the float infinities (the MSVCP90 _Inf /
-// _FInf imports), NaN passes through, finite values beyond FLT_MAX clamp to +-FLT_MAX (double compare constants, float
-// results). Called by this unit's constructors / operators and by the instance bridge (0061b255, 0061b29c). It
-// returns float without a rounding store, so this unit is compiled with /fp:fast (the recorder's atomic profile).
+// 0061c830
 float RBX::Lua::tonumberClamped(lua_State* L, int index)
 {
     double value = lua_tonumber(L, index);
@@ -802,23 +798,9 @@ int CoordinateFrameBridge::on_index(const G3D::CoordinateFrame& object, const ch
     throw std::runtime_error(G3D::format("%s is not a valid member", name));
 }
 
-// 0061ca00: the generic Bridge<T>::on_newindex(T&, name, L) body ('%s cannot be assigned to'), defined inside the
-// class body of lua/LuaBridge.h. It is identical for every T and ICF-folded: the ScriptContext __newindex wrappers of
-// CFrame 005a9543, Vector3 005a9663, RBXScriptConnection 005a9783, ThreadRef::Node 005a9863, Color3 005a9903 and
-// BrickColor 005a9a13 all call 0061ca00, which lies in this unit (after Color3 on_index 0061c8c0). Instantiating the
-// Color3 wrapper emits it here; the symbol is a codegen analog of the folded body, the wrapper is not a row.
+// 0061ca00
 namespace RBX { namespace Lua {
 }}
-
-// 2008-06 Instance Lua function descriptors (file statics of v8tree/Instance.cpp).
-// Initializers (each: push security 0 / push name / push 0, push <member fn> (8-byte member pointer: Instance has
-// several bases) / mov ecx, <object> / call BoundFuncDesc ctor / atexit):
-//   007f2910 FindFirstChild("name", "recursive", default false) -> 00973f80
-//   007f2940 Clone -> 00973cd8      007f2970 Remove -> 00973ec8
-//   007f29a0 children -> 00973f08   007f29d0 GetChildren -> 00973db8   (both 005580e0)
-//   007f2a00 IsDescendantOf("ancestor") 00557890 -> 00973df8
-//   007f2a30 IsAncestorOf("descendant") 00557640 -> 00973d70
-// statics (its 2013 spelling "IsDescendentOf" / "descendent" differs from the 2008-06 literals used here).
 
 namespace RBX
 {
@@ -847,11 +829,6 @@ const RBX::Name& tag_shape = RBX::Name::declare("shape", -1);
 const RBX::Name& tag_form_factor = RBX::Name::declare("form_factor", -1);
 const RBX::Name& tag_size_vect3 = RBX::Name::declare("size_vect3", -1);
 const RBX::Name& tag_y_offset = RBX::Name::declare("y_offset", -1);
-
-// 2008-06 ServiceProvider Lua function descriptors (statics of v8tree/Service.cpp).
-//   007f33b0: push security 0 / push "name" 0081c968 / push "service" 0082f818 / push 0, push 005729c0
-//             (findServiceByClassNameString, 8-byte member pointer) / mov ecx, 00974d28 / call BoundFuncDesc ctor 00572f00
-//   007f33e0: the same with "GetService" 0082f820 -> object 00974ce0
 
 namespace RBX
 {

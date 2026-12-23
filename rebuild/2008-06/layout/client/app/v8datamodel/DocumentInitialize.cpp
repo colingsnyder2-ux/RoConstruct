@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <afxwin.h>
 #include <boost/scoped_ptr.hpp>
 #include <stdexcept>
@@ -131,7 +132,7 @@ typedef char native_doc_InsertTexture_size[(sizeof(InsertTexture)==36)?1:-1];
 typedef char native_doc_InsertObject_size[(sizeof(InsertObject)==28)?1:-1];
 typedef char native_doc_InsertService_size[(sizeof(InsertService)==28)?1:-1];
 void CRobloxDoc::initializeCommands() {
-    HRESULT hr=ATL::CComObject<CWorkspace>::CreateInstance(reinterpret_cast<ATL::CComObject<CWorkspace>**>(&workspace)); // 00450370 (was the placeholder createNativeWorkspace)
+    HRESULT hr=ATL::CComObject<CWorkspace>::CreateInstance(reinterpret_cast<ATL::CComObject<CWorkspace>**>(&workspace));
     if(hr==S_OK) {}
     else throw std::runtime_error("Unable to create CWorkspace");
     reinterpret_cast<IUnknown*>(workspace)->AddRef();
@@ -217,5 +218,4 @@ bool InsertDecal::isEnabled() const {
     return EditSelectionVerb::isEnabled() && getTarget() != NULL;
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::scoped_ptr<RBX::StandardVerbs>;

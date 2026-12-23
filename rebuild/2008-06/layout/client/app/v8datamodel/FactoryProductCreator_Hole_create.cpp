@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // 005802b0 ?create@Creator@?$FactoryProduct@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boost@@XZ: explicit template instantiation
 #include "v8datamodel/Feature.h"
 #include "util/Object.h"
@@ -15,7 +16,6 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-
 
 // INFERRED: the function is the compiler-generated atexit destructor for this
 // static, so I define the static. The destructor body deletes a heap pointer

@@ -1,4 +1,4 @@
-// 2008-06 native Minedxtp1122libstrlenrocaboutnativedhtmlhtml79ce9ad77dc69b53: exact source xtp-11.2.2-lib-strlen roc_about_native_dhtml_html_79ce9ad77dc69b53.cpp, verbatim.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <XTToolkitPro.h>
 #include <afxdhtml.h>
 #include <afxpriv.h>

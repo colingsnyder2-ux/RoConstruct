@@ -1,5 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /I{headers}/variants/runsvc /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
-// stepWorld wake / collision / sleep sections under three profiler marks; name stays the placeholder stepContactsAndSleep.
 #define RBX_PROFILING_MARK_NOINLINE
 #undef _RELEASEASSERT
 #include "v8world/SleepStage2008.h"

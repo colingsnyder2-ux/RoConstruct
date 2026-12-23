@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/prim /I{headers}/variants/part-embedded
 #pragma float_control(precise, off)
 #include "v8datamodel/MouseCommand.h"
@@ -74,10 +75,6 @@ bool PartInstance::lockedInPlace() const
 
 // PartInstance::setName 00598c20 split out of AppUnit598PartInstance.cpp: its Primitive::setUnknown0x14 declaration comes from the scratch header
 #undef _RELEASEASSERT
-// 2008-06 native recovery: v8datamodel/PartInstance.cpp rows of the application range 00598000..0059c000.
-// Built by tests/record_native_app_unit598.py against the committed read-only
-// the include path) with document-swap flags, VS2008 RTM 21022, /fp:fast and /U_RELEASEASSERT (the 2008 ~IMoving
-// Each definition names the original row it reproduces; the recorder verifies bytes and every call/data target.
 
 // INFERRED: the shared native util/SurfaceType.h currently stops at GLUE = 4 (proposal sent to its owner: add
 // computeSurfacesNeedAdorn 00599640 (cmp eax, 6 / 8 / 7 for ROTATE / ROTATE_P / ROTATE_V) and WorldJointRotate 00645e40.
@@ -85,10 +82,7 @@ bool PartInstance::lockedInPlace() const
 
 namespace RBX
 {
-	// 00598c20 ?setName@PartInstance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
-	//. Instance::setName 0055af90, then string == "Torso" (00832a1c) and
-	// primitive (+0x228) setUnknown0x14 005e7420 with 5, else 1. Guarded: part-embedded/v8world/Primitive.h does not
-	// declare setUnknown0x14 (v8world/Primitive2008.h does, line 148); header proposal filed.
+	// 00598c20
 	void PartInstance::setName(const std::string& name)
 	{
 		Instance::setName(name);

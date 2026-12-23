@@ -1,6 +1,4 @@
-// 2008-06 native RBX::Rect positioning bodies: the original util/Rect.cpp unit 005cef00..005cf000, apart
-// from the GUI.cpp panels (00573480..00574130) that call them. Moved out of GuiPanels.cpp so the panel
-// callers no longer see these bodies (flags copied from GuiPanels.cpp).
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Rect.h"
 #include <algorithm>
 
@@ -109,4 +107,3 @@ namespace RBX
 		high.y = std::max(high.y, other.high.y);
 	}
 }
-

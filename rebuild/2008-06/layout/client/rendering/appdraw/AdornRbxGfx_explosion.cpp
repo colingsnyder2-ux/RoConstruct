@@ -1,13 +1,6 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /GS- /EHsc /MD /fp:fast
-// ExplosionFix2008: AdornRbxGfx::explosion.
-// Stand-in class ExplosionAdornRecovery bridged to canonical AdornRbxGfx::explosion; statics
-// bridged to the canonical TU statics (_explosionMaterial*). Body stripped from AdornRbxGfxBounds_0066fe30.cpp.
-// roc 2008-06 00675360  unit: RBX::AdornRbxGfx  size: 4379 bytes
-// Make this compile to the exact bytes below, then: roc check 2008-06 00675360
-//
 
-// roc-cl: 21022
-// roc-flags: /O2 /GS- /EHsc /MD /fp:fast
 #include <algorithm>
 #include <cassert>
 #include <bitset>

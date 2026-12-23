@@ -1,21 +1,4 @@
-// =============================================================================
-// DataModelStep.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/DataModelStep.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // 2008-06 DataModel::step(float) 00578e50 (155 B, ret 4) and the sub-step it calls, 00578ca0 (428 B, ret 4, INFERRED name doStep).
 #define RBX_PROFILING_MARK_NOINLINE   // 2008 calls Mark::Mark 005c3f80 / ~Mark 005c42d0 out of line here
 #include "v8datamodel/DataModel.h"
@@ -39,7 +22,7 @@ struct Fn00578ca0State {   // INFERRED: copy of the shared state (array + two fl
 extern "C" Fn00578ca0State* __cdecl fn_00577690();   // INFERRED: function-local static (00577690)
 struct Fn00578ca0Collector { void collect(Fn00578ca0State* out); };                 // 00578c20
 struct Fn00578ca0WsStep { double stepWith(float dt, Fn00578ca0State* s); };          // 005a2580 (INFERRED signature)
-struct Fn00578e50Backpack { void onHeartbeat(); };                                  // 005fbd80 (LocalBackpack.h does not compile standalone)
+struct Fn00578e50Backpack { void onHeartbeat(); };
 struct Fn00578ca0Run { void stepped(float dt); void heartbeat(float dt); };          // 005571b0 / 00557150 (INFERRED names)
 
 namespace RBX

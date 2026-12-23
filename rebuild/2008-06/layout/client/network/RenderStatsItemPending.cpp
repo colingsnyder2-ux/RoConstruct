@@ -1,24 +1,4 @@
-// =============================================================================
-// RenderStatsItemPending.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/network/RenderStatsItemPending.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-// 2008-06 native CRobloxWnd::RenderStatsItem unit: the render statistics item that CRobloxWnd
-// (0045f7b0) parents under the Stats service, and the Stats::TypedStatsItem<G3D::Stopwatch> / <int> template
-// instances its constructor binds (original COMDATs 0045c250..0045f730 in the CRobloxWnd unit). Evidence in
-// native-headers/RenderStatsItem2008/RenderStatsItem2008.h.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderStatsItem2008/RenderStatsItem2008.h"
 #include <GLG3D/Texture.h>
 #include <GLG3D/VARArea.h>
@@ -32,9 +12,6 @@ namespace RBX
 {
 	namespace Stats
 	{
-		// /I{headers}/variants/boost-function-pod-vtable on the flags line inlines function0::assign_to (has_empty_target
-		// 0060a2f0, stored vtable 00819ce4 at +0x158), so both 194 B constructors are now byte-identical to 0045ecc0 /
-		// 0045eef0 (relocs masked; no exact lost). They stay unbound: twin bodies with placeholder registry names.
 		template class TypedStatsItem<G3D::Stopwatch>; // vtable 0081a08c, ctor 0045ecc0, update 0045ee30
 		template class TypedStatsItem<int>;            // vtable 0081a154, ctor 0045eef0, update 0045eff0
 		template Item* Item::createBoundChildItem<G3D::Stopwatch>(const char*, const G3D::Stopwatch&); // 0045f120
@@ -77,10 +54,7 @@ CRobloxWnd::RenderStatsItem::RenderStatsItem(RenderStats* renderStats)
 	minorChanges = changes->createChildItem("Minor");
 }
 
-// 0045f570 (slot 16). Measured against a scratch CRobloxView.h copy carrying `class RenderStatsItem;` in
-// CRobloxWnd: byte-identical (relocs masked) with /fp:fast (line 1; without it the float ratio is spilled to memory
-// and 1.0f / 100.0f become double constants, 452 vs 423 B); the constructor 0045f340 and create<> 0045f730 are
-// identical in the same build.
+// 0045f570
 void CRobloxWnd::RenderStatsItem::update()
 {
 	int chunks = RenderStats::chunkCount;
@@ -115,7 +89,6 @@ template boost::shared_ptr<CRobloxWnd::RenderStatsItem>
 
 #endif
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::_bi::list1<boost::_bi::value<G3D::Stopwatch const *> >;
 template class boost::_bi::list1<boost::_bi::value<int const *> >;
 template class boost::_bi::value<G3D::Stopwatch const *>;

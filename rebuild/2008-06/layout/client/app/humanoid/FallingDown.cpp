@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: RBX::HUMAN::Dead::sub_00666da0 (placeholder name for 00666da0)
 #include "humanoid/HumanoidState.h"
 #define NATIVE_SIMJOB_PENDING

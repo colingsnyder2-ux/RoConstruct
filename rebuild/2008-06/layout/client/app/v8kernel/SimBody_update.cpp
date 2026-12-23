@@ -1,7 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast (bare cl, no forced includes)
-// SimBody::update (2008-06 00658d20): exact against the shipped binary.
-// KernelIndex, SimBody and Body are declared locally, as the body was proved against them: KernelIndex has
-// four fields (kernelIndex, indexAt4, pointerAt8, flagAtC) and SimBody a float scalarAt4 at +4, which the shared v8kernel headers lack.
 #include <G3D/Vector3.h>
 #include <G3D/Matrix3.h>
 #include <G3D/CoordinateFrame.h>
@@ -278,7 +276,6 @@ namespace RBX {
 }
 namespace RBX
 {
-
 G3D::Vector3 vecUnkPercent(G3D::Vector3& input)
 {
 	return G3D::Vector3(1.0f / input.x, 1.0f / input.y, 1.0f / input.z);

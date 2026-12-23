@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: the original unit was built with fast floating-point semantics
 // (fcomp against memory, swaps without a stack temporary). These pragmas
 // give /fp:fast behaviour for this file.

@@ -1,9 +1,6 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
-// Rows: the scalar deleting destructor 005fb0c0 (vtable 0084105c is
-// emitted here), numBodies 005faa20, numPoints 005faa30, numConnectors 005faa40. The constructor 005fb650 and the
-// (0x20040) differ from the 2008 ones (0x3c with an out-of-line destructor 005fa970; 0xc048), see PROPOSALS.
-// stepWorld 005fb3f0 and the insert / remove rows are not built (Body / Point / Connector).
 #include "v8kernel/Kernel2008.h"
 #include "v8kernel/KernelData.h"
 #include "util/Profiling.h"
@@ -53,7 +50,6 @@ namespace RBX
 
 #pragma float_control(precise, off, push)
 
-// 1641). It compiled byte-exact here too; kept out of the build so the library body is not defined twice.
 #if defined(LINK_DUPLICATE_BODIES_ENABLED)
 // 005137f0
 void G3D::Matrix3::_mul(const Matrix3& A, const Matrix3& B, Matrix3& out) {
@@ -122,7 +118,6 @@ void recoveredFrameMultiply(const G3D::CoordinateFrame& A, const G3D::Coordinate
 }
 using namespace RBX;
 
-// DUPLICATES kept out of the build: Link() 00613d20 and RevoluteLink::computeChildInParent 00613cc0 are byte-exact in
 #if defined(LINK_DUPLICATE_BODIES_ENABLED)
 // 00613d20
 Link::Link():body(NULL) {stateIndex = Body::getNextStateIndex();}
@@ -145,7 +140,7 @@ void Link::dirty()
 }
 #endif
 
-// 00613d60: DUPLICATE. The 2008 body calls Body::updatePV 00599360 on the parent (+0x14) and then reads
+// 00613d60
 #if defined(LINK_DUPLICATE_BODIES_ENABLED)
 const G3D::CoordinateFrame& Link::getChildInParent() const
 {
@@ -180,7 +175,6 @@ void RevoluteLink::computeChildInParent(G3D::CoordinateFrame& answer) const
 
 namespace PlayerNativeMaterial {
 namespace {
-
 struct Cache
 {
 	std::map<RBX::BrickColor::Number, G3D::Color4> colors;
@@ -189,7 +183,7 @@ struct Cache
 	Cache();
 };
 
-// 004f1990: the two map ctors (_Tree ctor 004f0fc0, ICF-shared) at +0 / +0x20, then GuidRegistryMutex 00563070 at +0x40.
+// 004f1990
 Cache::Cache()
 {
 }

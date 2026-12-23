@@ -1,5 +1,4 @@
-// roc-cl: 50727
-// roc-flags: /O2 /GS- /MD
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 struct Ogre_RbxSceneManager {
     char pad0[488];
     bool m_flag : 1;
@@ -10,5 +9,5 @@ struct Ogre_RbxSceneManager {
 bool Ogre_RbxSceneManager::getFlag() {
     return this->m_flag;
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /MD
+// native-profile: vendor

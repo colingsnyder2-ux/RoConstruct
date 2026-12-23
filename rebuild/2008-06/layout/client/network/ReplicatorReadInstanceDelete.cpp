@@ -1,9 +1,6 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/repl
-// 2008-06 native RBX::Network::Replicator::readInstanceDelete 004b0800. Same body as the guarded one in
 #undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf) (as NetworkReplicator2008StatsItem.cpp)
-// 2008-06 native RBX::Network::Replicator item/sender rows: Replicator::ItemSender::~ItemSender 004aba60,
-// Replicator::MarkerItem::write 004ae9a0, Replicator::remoteDeleteOnDisconnect 004ab960, ChangePropertyItem::write
-// 004b6d10 (near miss), getPlayer 004ae860, closeConnection 004aafd0, requestCharacter 004b49e0 and the +0x2c38 map
 #include "Network/Replicator2008.h"
 #include "Network/NetworkSettings.h"
 #include "Network/Players.h"

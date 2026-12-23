@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8tree/Instance.h"
 #include "v8xml/XmlElement.h"
 #include "v8datamodel/MergeBinder2008.h"  // IReferenceBinder (announceID slot 0)
@@ -45,7 +46,6 @@ bool Instance::canSetParent(const Instance* newParent) const
 // owner adds the declarations, drop the /I flag and delete variants/instance. Without them readChildren's call to readChild is unresolved.
 
 namespace RBX {
-
 // 00557920
 void Instance::readProperties(const XmlElement* container, IReferenceBinder& binder)
 {

@@ -1,16 +1,5 @@
-﻿// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
-// 2008-06 native RBX::Value<T, sXValue> instances other than Value<double> (application range 00634000..00640000),
-// inactive. The class template, its descriptor statics and the class-name arrays are declared by the committed
-// read-only native v8datamodel/Value.h; ValueDouble2008.cpp (value-double2008-working.json) owns T = double.
-// Evidence (verified by tests/record_native_app_unit634_2008.py):
-//   * RTTI .?AV?$Value@H$1?sIntValue@RBX@@3PADA@RBX@@, _N sBoolValue, basic_string sStringValue, Vector3 sVector3Value,
-//     CoordinateFrame sCFrameValue, Color3 sColor3Value, BrickColor sBrickColorValue (non-const char arrays, 3PADA);
-//     the 2008 binary has no Value<float>.
-//   * The shared_count<Value<T>*, Deleter> instances 00635150..00636210 (creatable-shared-count) give the per-T order
-//     int, bool, double, string, Vector3, CFrame, Color3, BrickColor; the instances below follow it.
-//   * Each Value<T> body (constructor, desc_Value BoundProp<T, 1>("Value", "Data", +0x130, onValueChanged, STANDARD),
-//     desc_ValueChanged SignalDesc<Value, void(T)>("Changed", "value")) has the DoubleValue shape; the allocation
-//     sizes are read from the create<T> bodies by the recorder.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #include "v8datamodel/Value.h"
 #include "util/Object.h"
 #include "reflection/type.h"
@@ -105,10 +94,6 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 
-	// The constructors copy the class's defaultValue: a load of the constant for int / bool, a copy from the
-	// statics std::string 0097d280 (initializer 007f86a0), Vector3 009611c0 (static zero data), CoordinateFrame
-	// 0097d3a0 (initializer 007f8760), Color3 0097d320 (zero-filled, no initializer: empty Color3()) and BrickColor
-	// 0097d3ec (initializer 007f8820 calls BrickColor::random 005b5ee0).
 	template<typename ValueType, const char* ClassName>
 	Value<ValueType, ClassName>::Value()
 		: value(defaultValue)
@@ -196,7 +181,6 @@ namespace RBX
 	}
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class RBX::Reflection::TSignalDesc<void __cdecl(G3D::Color3)>;
 template class RBX::Reflection::TSignalDesc<void __cdecl(G3D::CoordinateFrame)>;
 template class RBX::Reflection::TSignalDesc<void __cdecl(G3D::Vector3)>;
@@ -238,7 +222,6 @@ template class std::allocator<std::_List_nod<boost::signals::connection,std::all
 template class std::vector<boost::any,std::allocator<boost::any> >;
 template class std::vector<boost::signals::trackable const *,std::allocator<boost::signals::trackable const *> >;
 
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 template void RBX::Name::callDoDeclare<RBX::sIntValue>();
 template void RBX::Name::callDoDeclare<RBX::sBoolValue>();
 template void RBX::Name::callDoDeclare<RBX::sStringValue>();
@@ -281,28 +264,6 @@ template float Value::get<float>() const;
 template int Value::get<int>() const;
 template Soundscape::SoundId Value::get<Soundscape::SoundId>() const;
 }}
-
-// 2008-06 native rows of the CLuaFunction translation unit of the application range 00424000..00430000.
-//; the unit map is in its receipt.
-//
-// The CLuaFunction unit (0042cf40..0042e45f: the COM object CComObject<CLuaFunction> 0080ebd8, LuaArgs::push 0042db20)
-// reaches the ScriptContext service and is, in link order, the first to emit these RBX template COMDATs:
-//   * Name::doDeclare<sScriptContext>() 0042ced0 (pushes the class-name array "ScriptContext") and its
-//     Name::callDoDeclare<sScriptContext>() 0042d090 (5-byte jmp);
-//   * ServiceProvider::doGetClassIndex<ScriptContext>() 0042d030 and callDoGetClassIndex<ScriptContext>() 0042d180;
-//   * ServiceProvider::create<ScriptContext>() const 0042dfd0 (callers: CLuaFunction 0042e229 and the app units
-//     00453f59..) and the find<ScriptContext>() const 0042de90 it calls. find is emitted here only through create and
-//     is not exact: the original calls ~shared_ptr<Instance> out of line (00600660) where the native boost header
-//     inlines it (the same open row shape as find<C>() 00490af0.. in app-unit48c-2008);
-//   * Creatable<Instance>::create<ScriptContext>() 0042d3f0 (malloc 0x1f8 = sizeof(ScriptContext), constructor
-//     005ae490) with its shared_ptr<ScriptContext>(ScriptContext*, Deleter) 0042d2c0;
-//   * FactoryProduct<ScriptContext, Instance, sScriptContext>::Creator::create() const 0042dde0, the only slot of the
-//     Creator vtable 00810710 (RTTI .?AVCreator@?$FactoryProduct@VScriptContext@RBX@@VInstance@2@$1?sScriptContext@2@
-//     3PADA@RBX@@: the class name is a non-const char array).
-// Headers are read-only here (script/ScriptContext.h, v8tree/Service.h, util/Object.h, util/Name.h). Service.h and
-// Object.h only declare the ServiceProvider index / find / create templates and Creator::create, so their template
-// definitions are given below (the same definitions as ServiceProvider.cpp, AppUnit480_2008PlayerTemplates.cpp and
-// AppUnit634_2008Value.cpp).
 
 namespace RBX
 {
@@ -369,7 +330,7 @@ namespace RBX
 extern void __cdecl valueToVariant(RBX::Reflection::Value*, VARIANT*);              // 00416370
 extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const std::exception&);   // 00429360
 
-// 0042e0c0 (ILuaFunction slot 7 of CComObject<CLuaFunction>, ret 0x48; catch funclet 0042e350).
+// 0042e0c0
 STDMETHODIMP CLuaFunction::Call(VARIANT arg1, VARIANT arg2, VARIANT arg3, VARIANT arg4, VARIANT* result)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -398,14 +359,7 @@ STDMETHODIMP CLuaFunction::Call(VARIANT arg1, VARIANT arg2, VARIANT arg3, VARIAN
 	}
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::shared_ptr<RBX::ScriptContext>;
-
-// Name registrations of the original Value unit (00634000 range) that AppUnit634_2008Value.cpp does not instantiate.
-// 00633560 'jmp 006332d0' and 00633580 'jmp 006333b0': each tail-calls the doDeclare whose .data name relocation is
-// 0095da08 ?sVector3Value@RBX@@3PADA / 0095da24 ?sColor3Value@RBX@@3PADA (registry), between callDoDeclare<sIntValue>
-// 00633520 and callDoDeclare<sDoubleValue> 00633540 (AppUnit634_2008Value.cpp / ValueDouble2008.cpp).
-// (The former sHint clone row here bound to no target: candidates 00401a00 / 00406700, identity not established.)
 
 template void RBX::Name::callDoDeclare<RBX::sVector3Value>(); // 00633560
 template void RBX::Name::callDoDeclare<RBX::sColor3Value>();  // 00633580
@@ -460,13 +414,7 @@ SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection* values) {
     return array.Detach();
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class ATL::CComSafeArray<tagVARIANT,12>;
-
-// 2008-06 native SignalDescImpl<N, S>::GenericSlotAdapter::operator() and ::fire instances of the owner
-// units listed per row below. The 1-argument operator() body is the inline one of the native reflection/signal.h; the
-// 2-argument one is declared only, so it is defined here exactly like AppUnit554RunServiceTemplates.cpp /
-// AppUnit628Explosion.cpp (vector<any>(2), args[0] = a, args[1] = b, wrapper->execute).
 
 namespace RBX
 {
@@ -501,11 +449,7 @@ template void SignalDescImpl<2, void(std::string, bool)>::GenericSlotAdapter::op
 template void SignalDescImpl<2, void(InstancePtr, const PropertyDescriptor*)>::GenericSlotAdapter::operator()(InstancePtr, const PropertyDescriptor*); // 00578670
 template void SignalDescImpl<2, void(std::string, int)>::fire(SignalSource*, std::string, int);                            // 004b6040
 
-// 004a0c90: boost::signal3<void, std::string, int, std::string>::operator()
-// (thiscall, ret 0x40: hidden unusable result + string, int, string; ecx = TSignalInstance + 0x10). Its only caller is
-// SignalDescImpl<3, void(std::string, int, std::string)>::fire 004a0f00 (Client::event_ConnectionFailed, fired by
-// Client::OnReceive 004a1070), whose body stays blocked: the core reflection/signal.h has no arity-3 fire (proposal).
-// Same explicit-instantiation pattern as the signal2 rows of AppUnit4B0_2008Signals.cpp / AppUnit48C_2008Signals.cpp.
+// 004a0c90
 template class boost::signal3<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >),std::allocator<void> > >;
 
 // 00563f60 ??$any_cast@AAN@boost@@YAAANAAVany@0@@Z: explicit template instantiation
@@ -594,7 +538,6 @@ template double & __cdecl boost::any_cast<double &>(boost::any & operand);
 
 namespace RBX {
 namespace Reflection {
-
 // 0059b650 ??$get@VColor3@G3D@@@Value@Reflection@RBX@@QBE?AVColor3@G3D@@XZ
 // Same shape as the generic get<T> in Inferred_0056f0b0.cpp (which no longer instantiates Color3, so the body is
 // defined once): the stored value when the type matches, else convert<Color3>() on a copy.
@@ -611,14 +554,8 @@ G3D::Color3 Value::get<G3D::Color3>() const
 }
 }
 
-// Reflection-unit instances of boost::any_cast<Vector3> that this file proved before it became the Color3 instance:
-// 0056dfe0 any_cast<Vector3>(const any&) by value (called from Value::convert<std::string> at 0056f2d5; that unit
-// declares the specialization out of line, so it never emits the body) and 0056c6d0 any_cast<Vector3>(any*)
-// (called from genericConvert<Vector3> at 0056d930).
 template G3D::Vector3 boost::any_cast<G3D::Vector3>(const boost::any&);
 template G3D::Vector3* boost::any_cast<G3D::Vector3>(boost::any*);
-
-// ??1PartChunk@ViewNew@RBX@@UAE@XZ (PartChunk::~PartChunk) converted from the exact server analog src/2008-06/004e8250.cpp; byte-exact vs 2008.
 
 // unit). This conversion copy is kept out of the build and reported for retirement; the Ogre include path above
 // (as ViewNewPartChunk.cpp uses) fixes the C1083 OgreMaterial.h failure of RenderLib/Material2008.h.
@@ -630,7 +567,4 @@ RBX::ViewNew::PartChunk::~PartChunk()
 }
 #endif
 
-// ---- merged from Value_ctor_float.cpp ----
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template RBX::Reflection::Value::Value(const float&);

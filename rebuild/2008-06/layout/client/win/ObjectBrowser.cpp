@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string /D__LAYOUT_OVERLAY__ /D__REGISTRY_TAG_9bf944efb9__
 #include "CDeclarationView.h"
 #include "reflection/function.h"
@@ -132,11 +133,6 @@ static void appendArgument(int& count, std::string& text, const RBX::Reflection:
     ++count;
 }
 
-// Original 00435860 (1048 B). 2026-11-13 lf02: the target calls the MSVCP90 c_str import (00435a7c, 00435b80), so this
-// unit now takes /I{headers}/variants/std-noinline-string (1079 -> 1064 B; the unit's other exact bodies are unchanged).
-// 2026-11-19 xi06: the signal branch reads SignalDescriptor::signature inline through the SignalSignature accessor
-// below (header proposal: inline getSignature in core reflection/signal.h, as FunctionDescriptor has in function.h),
-// and the enum branch formats EnumDescriptor::Item::value (+0xc); relocation-masked compare is IDENTICAL.
 namespace {
 // INFERRED: the original reads SignalDescriptor::signature inline (00435ad5..00435b10: [esi + 0x2c] / [esi + 0x18]),
 // i.e. an inline getSignature() like FunctionDescriptor's in function.h. Core reflection/signal.h declares it out of
@@ -199,6 +195,4 @@ void CDeclarationView::showDescriptor(const RBX::Reflection::Descriptor* descrip
     setContent(item, text.c_str(), ownerClass ? ownerClass->name.c_str() : NULL);
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class ATL::CComPtrBase<IHTMLStyle>;
-

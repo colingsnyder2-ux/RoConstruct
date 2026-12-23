@@ -1,7 +1,4 @@
-// 2008-06 native RBX::FlagStandService::FindClosestEmptyStandForFlag 0062c2e0, a row of the original
-// FlagStand/FlagStandService unit (0062b8f0..0062cf40). FlagStand.cpp / FlagStandService.cpp belong to other
-// Identity: Flag::onServiceProvider 006194a0 calls 0062c2e0 on the FlagStandService after FindStandWithFlag 0062bfc0
-// FindClosestEmptyStandForFlag (list walk into a vector, rand() % size).
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/FlagStandService.h"
 #include "v8datamodel/FlagStand.h"
 #include "v8datamodel/Flag.h"
@@ -28,8 +25,6 @@ namespace RBX
 
 		for (std::list<FlagStand*>::const_iterator iter = flagStands.begin(); iter != flagStands.end(); ++iter)
 		{
-			// The original unit inlines FlagStand::getTeamColor 0062b8f0 (a by-value copy of +0x3fc read before the
-			// Flag::getTeamColor call); this unit copies the field the same way.
 			BrickColor standColor = (*iter)->teamColor;
 			if (standColor == f->getTeamColor() && !(*iter)->GetFlag())
 				possibleLocations.push_back(*iter);
@@ -43,14 +38,6 @@ namespace RBX
 		return possibleLocations[index];
 	}
 }
-
-// Layout probe for the inactive native FlagStand header; tests/record_native_flag_family.py checks each function
-// body is `mov eax, imm32; ret` with the value from the binary:
-//   FlagStand fields: scoped_connection standTouched +0x3e8 and teamColor +0x3fc (constructor 0062c9c0,
-//   ~FlagStand 0062cc50, getTeamColor 0062b8f0, setTeamColor 0062cdc0), so teamColor follows the connection by 0x14
-//   and the class's own fields end 0x18 after the PartInstance base (virtual bases from +0x400 of 0x41c).
-// The absolute offsets are not asserted: the current native PartInstance.h does not have the 2008 non-virtual
-// size 0x3e8, so those asserts stay behind NATIVE_FLAGSTAND_LAYOUT until it does.
 
 struct NativeFlagFamilyLayout
 {
@@ -175,14 +162,6 @@ extern "C" FlagStandFactoryProduct* __fastcall fn_0062bc80(
     return self;
 }
 
-// 2008-06 native ServiceProvider::find<DebrisService>() const 005d2530 (placeholder func_005d2530;), emitted by
-// the original SpawnLocation unit 005d1ba0..005d39f0 with the boost::shared_ptr<Instance> destructor called out of line
-// (00600660), so it is compiled here with the boost-noinline-shared-destructor variant, the same split as
-// PlayerServiceFinds.cpp. getClassIndex: call_once 00557330 on callDoGetClassIndex<DebrisService> 005d2170,
-// doGetClassIndex 005d1d70 (index 00979d9c); className 005bfe20 (sDebrisService). Its caller create<DebrisService>()
-// const 005d2670 inlines the destructor and lives in ServiceProviderSpawnCreate.cpp. The registry's 548 B for 005d2530
-// also covers create<DebrisService>() const (005d2670 = 005d2530 + 320).
-
 namespace RBX
 {
 	template<class Class, class Derived, const char* Name>
@@ -222,12 +201,6 @@ namespace RBX
 
 	template DebrisService* ServiceProvider::find<DebrisService>() const; // 005d2530
 }
-
-// 2008-06 native RBX::FlagStandService::FlagStandService 0062ccd0, a row of the original FlagStand /
-// FlagStandService unit (0062b8f0..0062cf40). FlagStandService.cpp belongs to another contributor, so this row has
-// ??_7FlagStandService@RBX@@6B@ 008461ec at +0 after DescribedCreatable<FlagStandService, Instance,
-// sFlagStandService>() 0062c820, constructs the flagStands list at +0x130 (list ctor 0061a200), then setName
-// (0055af90) with "FlagStandService" (00845f18) and Instance::propArchivable (00973e8c) setValue false (slot 3).
 
 namespace RBX
 {

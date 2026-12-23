@@ -1,21 +1,4 @@
-// =============================================================================
-// Sky.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/Sky.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 /**
   @file Sky.cpp
 
@@ -35,7 +18,6 @@
 #include "GLG3D/getOpenGLState.h"
 
 namespace G3D {
-
 #define SHORT_TO_FLOAT(x) ((2.0f*x+1.0f)*(1.0f/65535.0f))
 
 SkyRef Sky::fromCubeMap(
@@ -44,7 +26,6 @@ SkyRef Sky::fromCubeMap(
     const std::string&                  directory,
     bool                                _drawCelestialBodies,
     double                              quality) {
-
     debugAssertM(
         (directory == "") ||
         (directory[directory.size() - 1] == '/') ||
@@ -63,7 +44,6 @@ SkyRef Sky::fromCubeMap(
     return new Sky(rd, t, directory, true, _drawCelestialBodies, quality);
 }
 
-
 SkyRef Sky::fromFile(
     RenderDevice*                       rd,
     const std::string&                  directory,
@@ -71,7 +51,6 @@ SkyRef Sky::fromFile(
     bool                                _drawCelestialBodies,
     double                              quality,
     int                                 scaleDownFactor) {
-
     std::string f[6];
     f[0] = filename;
     for (int i = 1; i < 6; ++i) {
@@ -87,7 +66,6 @@ SkyRef Sky::fromFile(
     bool                                _drawCelestialBodies,
     double                              quality,
     int                                 scaleDownFactor) {
-
     debugAssertM(
         (directory == "") ||
         (directory[directory.size() - 1] == '/') ||
@@ -129,7 +107,6 @@ SkyRef Sky::fromFile(
     bool useCubeMap;
 
     if (GLCaps::supports_GL_ARB_texture_cube_map() && ! GLCaps::hasBug_normalMapTexGen()) {
-
         if (_filename[1] == "") {
             // Specified one cube map
             faceTextures[0] = Texture::fromFile(filenameBase + "*" + filenameExt, format, Texture::CLAMP, Texture::BILINEAR_NO_MIPMAP, Texture::DIM_CUBE_MAP, 1.0, Texture::DEPTH_NORMAL, 1.0, 1.0f / scaleDownFactor);
@@ -146,7 +123,6 @@ SkyRef Sky::fromFile(
         useCubeMap = true;
 
     } else {
-
         // This card doesn't support cube maps; it probably has low memory as well, so we
         // switch to bilinear instead of trilinear to save space on the mipmaps.
 
@@ -183,7 +159,6 @@ Sky::Sky(
     double                              quality) :
     drawCelestialBodies(_drawCelestialBodies),
     renderDevice(rd) {
-
     if (useCubeMap) {
         cubeMap = textures[0];
     } else {
@@ -270,7 +245,6 @@ static void drawCelestialSphere(
     const Vector4&                      Y,
     const double                        r,
     const Color4                        color) {
-
     renderDevice->setColor(color);
     renderDevice->beginPrimitive(RenderDevice::QUADS);
 		renderDevice->setTexCoord(0, Vector2(0, 0));
@@ -285,7 +259,6 @@ static void drawCelestialSphere(
 }
 
 static void hackProjectionMatrix(RenderDevice* renderDevice) {
-
     Matrix4 P = renderDevice->getProjectionMatrix();
 
     // Set the 3rd row (2nd index) so the depth always is in the middle of the depth range.
@@ -377,7 +350,6 @@ void Sky::renderBox(RenderDevice* renderDevice) const {
         vertex(renderDevice, -s, -s, -s, 1, 1);
         vertex(renderDevice, -s, +s, -s, 1, 0);
 	renderDevice->endPrimitive();
-
 
     if (! cube) {
         renderDevice->setTexture(0, texture[FT]);
@@ -471,7 +443,6 @@ void Sky::render(
 void Sky::drawMoonAndStars(
     RenderDevice*               renderDevice,
     const LightingParameters&   lighting) {
-
     Vector3 moonPosition = lighting.physicallyCorrect ? lighting.trueMoonPosition : lighting.moonPosition;
 
     Vector4 L(moonPosition,0);
@@ -481,7 +452,6 @@ void Sky::drawMoonAndStars(
 
     // Draw stars
     if (lighting.moonPosition.y > -0.3f) {
-
         float k = (3.001 - square(lighting.skyAmbient.length()));// * renderDevice->getBrightScale();
 		float s = k;
 		k *= renderDevice->getBrightScale();
@@ -517,7 +487,6 @@ void Sky::drawMoonAndStars(
 void Sky::drawSun(
     RenderDevice*               renderDevice,
     const LightingParameters&   lighting) {
-
     Vector3 sunPosition = lighting.physicallyCorrect ? lighting.trueSunPosition : lighting.sunPosition;
 
     // Sun vector
@@ -541,7 +510,6 @@ void Sky::drawSun(
 void Sky::renderLensFlare(
     RenderDevice* renderDevice,
     const LightingParameters&           lighting) {
-
     debugAssert(renderDevice != NULL);
 
     if (! drawCelestialBodies) {
@@ -572,7 +540,6 @@ void Sky::renderLensFlare(
         Vector4 pos = renderDevice->project(Vector4(sunPosition, 0));
 
         if (sunPosition.dot(camera.getLookVector()) > 0) {
-
             // Number of visible points on the sun
             int visible = 0;
             for (int dx = -1; dx <= 1; ++dx) {
@@ -588,7 +555,6 @@ void Sky::renderLensFlare(
             double fractionOfSunVisible = visible / 9.0;
 
             if (fractionOfSunVisible > 0.0) {
-
                 // We need to switch to an infinite projection matrix
                 // to draw the flares.  Note that we must make this
                 // change *after* the depth buffer values have been
@@ -610,7 +576,6 @@ void Sky::renderLensFlare(
                 // Sun rays at dawn
                 if ((sunPosition.x > 0) &&
                     (sunPosition.y >= -.1)) {
-
                     renderDevice->setTexture(0, sunRays);
                     double occlusionAttenuation =
                         (1 - square(2*fractionOfSunVisible - 1));
@@ -645,4 +610,3 @@ void Sky::renderLensFlare(
 }
 
 } // namespace
-

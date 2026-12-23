@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 void __cdecl alignedFree(void*);
 
 struct String {
@@ -31,5 +32,5 @@ S::S(int v, int, Argument source)
     : value(v), argument(source)
 {
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

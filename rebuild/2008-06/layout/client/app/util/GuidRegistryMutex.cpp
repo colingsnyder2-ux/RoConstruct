@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 #include <windows.h>
 #include "util/GuidRegistry.h"
@@ -39,8 +40,6 @@ void GuidRegistryMutex::unlock()
 // INFERRED: partial, unverified draft. Layout and iterator types come from the disassembly only. I did not compile or diff it.
 
 extern "C" void fn_004d9930();
-extern "C" int __fastcall fn_004e6cf0(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_004e6c90(void* self, int unusedEdx, int a1, int a2);
 
 // INFERRED: refcounted holder whose slot is cleared when its count is 1
 struct RefBase {

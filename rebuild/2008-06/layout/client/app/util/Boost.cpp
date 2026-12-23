@@ -1,7 +1,4 @@
-// Thread-name storage of RBX util/boost.cpp (2008-06 client): foo 00975c90, once_init_foo 00975c94, init_foo 00596d50.
-// Flags: the previous default flags plus the boost-function-pod-vtable profile that FunctorInst_00596bd0.cpp proves for
-// thread_specific_ptr<std::string>::thread_specific_ptr() 00596bd0 and function1<void, void*>(tss_adapter) 00596b30,
-// which init_foo's static constructs here.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <string>
 #include <boost/thread/once.hpp>
 #include <boost/thread/tss.hpp>
@@ -25,10 +22,7 @@ void init_foo()
 
 namespace RBX
 {
-	// 00596e60: RBX::get_thread_name (declared by AppFramework.cpp,
-	// AppDocumentStartup.cpp, MainLogManagerState.cpp; ThreadLogManager's constructor calls it, caller 0042a4f0).
-	// Body: call_once(init_foo 00596d50, once_init_foo 00975c94), foo 00975c90 ->get() 005a7570, then name->c_str()
-	// get_thread_name (threadName() inline helper; `static const char* none`), placed after set_thread_name 00596db0.
+	// 00596e60
 	const char* get_thread_name()
 	{
 		static const char* none = "rbx_thread";
@@ -38,13 +32,6 @@ namespace RBX
 		return name ? name->c_str() : none;
 	}
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
-// its only user run_in_background 00596ea0. The other util/boost.cpp bodies (SetThreadName 00595a80,
-// worker_thread, set_thread_name 00596db0) live in ReflectionDescriptors.cpp (another owner); flags line copied from it.
-// ??1ThreadPrioritySetter 00595ae0 is out of line only for the EH unwind funclet 007d2319 (lea ecx,[ebp-0x1c]; jmp),
-// run_in_background inlines it on the normal path (00596f17..00596f21), so it needs this parent in the same unit.
 
 namespace RBX
 {
@@ -92,15 +79,6 @@ namespace RBX
 	}
 }
 
-// boost::function0<void> invoker for boost::bind(&StandardOut::print_exception 005696f0, function0<void>, MessageType,
-// bool), the background job DataModel builds in its asynchronous HTTP helpers 0057bc00 / 0057be10 (both push
-// 005696f0 into the bind constructor 00577970 and pass the 0x38-byte bind_t to function0<void>::function0 0057b760,
-// which stores the functor on the heap and the stored vtable 008302ec = { manager 0057a9b0, invoker 00577650 }).
-// The owning DataModel bodies 0057bc00 / 0057be10 are not recovered (the earlier notes list a core
-// v8datamodel/DataModel.h httpGet declaration blocker), so the boost templates they instantiate are explicit here.
-// boost-function-pod-vtable: 0057b760 stores the constant stored-vtable address 008302ec without a static-local guard;
-// with the stock boost 1.34.1 function_template.hpp the constructor is 177/184 B instead of 154 B.
-
 typedef boost::_bi::bind_t<
 	void,
 	void (__cdecl*)(const boost::function0<void>&, RBX::MessageType, bool),
@@ -109,9 +87,7 @@ typedef boost::_bi::bind_t<
 		boost::_bi::value<RBX::MessageType>,
 		boost::_bi::value<bool> > > PrintExceptionBind;
 
-// 00577650 ?invoke@?$void_function_obj_invoker0@V?$bind_t@XP6AXABV?$function0@XV?$allocator@Vfunction_base@boost@@@std@@@boost@@W4MessageType@RBX@@_N@Z...
-// (27 B: obj_ptr = buf; push bool +0x30, MessageType +0x28, &function0 +8; call f +0).
-// 0057a9b0 functor_manager<PrintExceptionBind, std::allocator<function_base> >::manage (registry name).
+// 00577650
 
 // 0057b760 function0<void>::function0<PrintExceptionBind>(PrintExceptionBind, int): new 0x38, _Construct 00577b20,
 // stores vtable 008302ec (ret 0x3c = the by-value bind_t plus the enable_if int).
@@ -132,11 +108,7 @@ typedef boost::_bi::bind_t<
 		boost::_bi::value<std::string>,
 		boost::_bi::value<std::string> > > StringPairBind;
 
-// 00577ae0 functor_manager<StringPairBind, std::allocator<function_base> >::manage (registry name) and its heap
-// manager 005778c0 (registry func_005778c0, called only from 00577ae0: clone = new 0x3c + copy 00577370, destroy =
-// ~list2 00575700 + delete, check_functor_type against typeid(StringPairBind) 00946a70).
-// 00578ad0 (registry func_00578ad0) function0<std::string>::function0<StringPairBind>(StringPairBind, int): called
-// from 0057be10 (0057befa); new 0x3c, stores the stored vtable 00830040 (ret 0x40 = the by-value bind_t plus the int).
+// 00577ae0
 void rbxMakeStringPairFn(boost::function0<std::string>* out, StringPairBind b) { new (out) boost::function0<std::string>(b); }
 #pragma inline_depth()
 
@@ -156,7 +128,6 @@ struct BindNode {
     NodeStorage storage;
 };
 
-// storage2 copy constructor (thiscall: ecx = this, one stack arg)
 extern "C" void __fastcall fn_005962d0(NodeStorage* self, int unusedEdx, const NodeStorage* src);
 
 extern "C" void fn_00596a50(BindNode* dest, const BindNode* src)

@@ -1,13 +1,10 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
-// 2008-06 v8datamodel/Surfaces.cpp per-face property templates (RTTI names): SurfaceGetSet<id, Type, Get, Set>,
-// SurfaceDescriptor<id>, SurfacePropDescriptor<id, Type>, SurfaceEnumPropDescriptor<id, Enum>.
 #undef _RELEASEASSERT
 #include <stdexcept>
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Surfaces.h"
 #include "reflection/reflection.h"
-// Type::singleton<SurfaceType> / <Controller::InputType> resolve to the call_once EnumDesc singletons in this unit:
-// Value::operator=<Enum> 005ef120 / 005ef180 inline call_once 00557330(&005ed620 / &005ed690) then 005ed5c0 / 005ed630.
 #include "util/SurfaceTypeType.h"
 namespace RBX {
 	namespace Reflection
@@ -170,20 +167,11 @@ namespace RBX {
 		{
 			return getset->isWriteOnly();
 		}
-		// Per-Enum overrides (vftable slots 4 / 5: 005ef1e0 / 005ef3a0 for SurfaceType, 005ef210 / 005ef3d0 for
-		// InputType; they read the getset at +0x1c). Bodies of the remaining overrides are not recovered in this unit.
-		// 005ef1e0 (SurfaceType) / 005ef210 (InputType): Value::operator=<Enum> 005ef120 / 005ef180 on the getset's value.
-		// (005ef120 / 005ef180 are Reflection::Value::operator=<SurfaceType> / <Controller::InputType> of reflection/type.h.)
 		virtual void getVariant(const Reflection::DescribedBase* instance, Reflection::Value& value) const
 		{
 			value = getset->getValue(instance);
 		}
 		virtual void setVariant(Reflection::DescribedBase*, const Reflection::Value&) const;
-		// The remaining overrides mirror Reflection::EnumPropDescriptor (reflection/reflection.h) on this class's own getset
-		// (+0x1c): vtable 0083fe94 (<NORM_Y, SurfaceType>) slot 3 equalValues is identical-code folded with
-		// EnumPropDescriptor::equalValues 005ee1d0, slot 6 hasStringValue with the shared `return true` 00565950 and slot 10
-		// writeValue with EnumPropDescriptor::writeValue 0059d4a0; slot 11 readValue 005ed900 and slot 12 getIndexValue
-		// 005ede90 have the EnumPropDescriptor statement shapes.
 		Enum getValue(const Reflection::DescribedBase* object) const
 		{
 			return getset->getValue(object);

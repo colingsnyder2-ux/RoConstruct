@@ -1,21 +1,4 @@
-// =============================================================================
-// Array_ctor.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/Array_ctor.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <stdlib.h>
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
@@ -68,19 +51,16 @@ struct CheckedIter {
 // INFERRED: the callee takes no stack args in the actual call (no pushes in the
 // disassembly), so it is declared with none. It most likely returns a bool, such
 // as a "has container" check.
-extern "C" unsigned char __fastcall fn_00402410(void* self, int unusedEdx);
 
 // INFERRED: returns a container-like pointer whose field at +0x10 is the end pointer.
 struct ContainerLike {
 	int pad[4];
 	unsigned char* end; // +0x10
 };
-extern "C" ContainerLike* __fastcall fn_00402400(void* self, int unusedEdx);
 
 // INFERRED: callee is std::_Iterator_base_aux::_Same_container (thiscall, 1 stack arg, bool return);
 // declared with the fn_ convention. The element pointer is passed as "this" and the third
 // argument is passed as the single stack argument.
-extern "C" bool __fastcall fn_004d71d0(void* self, int unusedEdx, int arg);
 
 // INFERRED: a find-if style loop over 4-byte elements; returns the first element for which the
 // callee returns true, or `last`.
@@ -96,8 +76,6 @@ struct ElemContainer {
 	int pad2;
 	unsigned* first; // +0xC
 };
-
-extern "C" unsigned __fastcall fn_00546320(ElemContainer* self, int unusedEdx);
 
 // INFERRED: this looks like a checked vector<T>::operator[] returning &first[index] for a 4-byte element.
 

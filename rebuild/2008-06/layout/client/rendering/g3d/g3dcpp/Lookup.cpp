@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
 
@@ -48,4 +49,3 @@ template class std::_Tree<std::_Tmap_traits<Lookup,Variations,std::less<Lookup>,
 template class std::allocator<std::_Tree_nod<std::_Tmap_traits<Lookup,Variations,std::less<Lookup>,std::allocator<std::pair<Lookup const ,Variations> >,0> >::_Node *>;
 
 template class std::allocator<std::pair<Lookup const ,Variations> >;
-

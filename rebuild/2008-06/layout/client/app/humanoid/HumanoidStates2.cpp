@@ -1,26 +1,5 @@
-// =============================================================================
-// HumanoidStates2.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/humanoid/HumanoidStates2.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded
-// Inactive native Freefall/Flying/Jumping/GettingUp methods (2008-06). Not in any build list.
-// Bodies that read the stored humanoid call the out-of-line getter 00793d50 (HumanoidState::getHumanoid).
-// the part-embedded PartInstance.h with NATIVE_PRIMITIVE_NATIVE_BODY (the HumanoidCamera.cpp context) reaches
-// setFriction 0059e090) and the Body2008 force body Freefall::onComputeForce 006675d0 share this unit again. The
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/PartInstance.h"
@@ -45,7 +24,7 @@ namespace RBX
 		{
 			return false;
 		}
-		virtual Body* getBody(int i) = 0;                               // slot 4 (analog name)
+		virtual Body* getBody(int i) = 0;
 		virtual float potentialEnergy()                                 // slot 5 (005e72c0)
 		{
 			return 0;
@@ -61,7 +40,6 @@ namespace RBX
 
 namespace RBX {
 namespace HUMAN {
-
 const char sFreefall[] = "Freefall";
 const char sFlying[] = "Flying";
 const char sJumping[] = "Jumping";
@@ -145,12 +123,8 @@ Jumping::~Jumping()
 // Jumping::onComputeForce 00667a40 stays in RunningBaseForce.cpp: it calls Flying::onComputeForce 0070bdf0 directly,
 // and with Flying's empty body visible in this unit the compiler drops that call (Trial: 322 bytes, no call).
 extern float freefallYawLimitGain;
-__forceinline G3D::Vector3 clampAcceleration(const G3D::Vector3& low, const G3D::Vector3& high, const G3D::Vector3& value) { return value.clamp(low, high); }                       // 00962aa8 (analog name)
+__forceinline G3D::Vector3 clampAcceleration(const G3D::Vector3& low, const G3D::Vector3& high, const G3D::Vector3& value) { return value.clamp(low, high); }
 
-// `const G3D::Vector3& high = maxMoveForce(); const G3D::Vector3& low = minMoveForce(); accel.clamp(low, high)`
-// reproduces the target's deferred `add esp, 8` before both pushes but pushes `lea` slot addresses instead of the kept
-// return register (520 B, rejected); `force = accel.clamp(...) * mass; force.y = 0` (522 B, rejected).
-// 006675d0
 void Freefall::onComputeForce(float dt)
 {
 	Balancing::onComputeForce(dt);
@@ -194,10 +168,3 @@ template<> const Name& Named<HUMAN::Balancing, HUMAN::sFlying>::getName() const 
 template<> const Name& Named<HUMAN::Flying, HUMAN::sJumping>::getName() const { return Name::declare<HUMAN::sJumping>(); }
 template<> const Name& Named<HUMAN::Balancing, HUMAN::sGettingUp>::getName() const { return Name::declare<HUMAN::sGettingUp>(); }
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
-
-
-

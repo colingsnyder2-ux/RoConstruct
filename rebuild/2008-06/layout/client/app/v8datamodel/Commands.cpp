@@ -1,6 +1,6 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/selection-front-size /I{headers}/variants/camera-zoom /I{headers}/engine-world
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/selection-front-size /I{headers}/variants/camera-zoom /I{headers}/engine-world
-// ??1StandardVerbs@RBX@@QAE@XZ (StandardVerbs::~StandardVerbs) converted from the exact server analog src/2008-06/00450450.cpp; byte-exact vs 2008.
 #include "StandardVerbs.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
@@ -26,18 +26,6 @@
 RBX::StandardVerbs::~StandardVerbs()
 {
 }
-
-// 2008-06 native camera verb bodies and the VerbContainer-taking EditSelectionVerb / DeleteBase constructors of the
-// StandardVerbs / command verbs translation unit (0057d250..005831ff) inside the application range 00580000..00584000,
-// inactive.
-// (StandardVerbs.h, NativeCameraCommands.h, v8datamodel/Workspace.h, Selection.h, util/Sound.h).
-//
-// (maintainer exclusion: that file is not compiled here); this unit holds only the verb rows:
-//   * EditSelectionVerb(VerbContainer*, std::string, DataModel*) 00580b50, DeleteBase(VerbContainer*, DataModel*,
-//     std::string) 00581010;
-//   * CameraVerb::doIt 005819a0 (SoundService STEP_SOUND, setDirty), CameraPanLeft / PanRight / TiltUp / TiltDown /
-//     ZoomIn / ZoomOut / ModelView doIt 005819d0..00581bc0 (vtable slot 4 of each camera verb vtable);
-//   * CameraCenterCommand::isEnabled 00582300 (slot 2).
 
 namespace RBX
 {
@@ -146,11 +134,6 @@ bool StatsCommand::isChecked() const {
 }
 }
 
-// 2008-06 native RunStateVerb / EditSelectionVerb destructors (0057dfd0, 0057e050), split out of Verb.cpp.
-// They sit beside RunStateVerb's constructor (0057e330) and the stats verbs (0057d9f0..0057db90, Commands.cpp), far
-// from Verb::~Verb (005832c0, v8tree/Verb.cpp). Each calls ~Verb out of line; in a unit that also defines ~Verb MSVC
-// inlines it in every definition order, so they were compiled in a separate original file.
-
 RBX::RunStateVerb::~RunStateVerb() {}
 RBX::EditSelectionVerb::~EditSelectionVerb() {}
 
@@ -165,7 +148,6 @@ G3D::Matrix3 RotateSelectionVerb::getRotationAxis() { return Math::matrixRotateY
 }
 
 namespace RBX {
-
 FirstPersonCommand::FirstPersonCommand(DataModel* model) : Verb(model, "FirstPersonIndicator"), dataModel(model) {}
 StatsCommand::StatsCommand(DataModel* model) : Verb(model, "Stats"), dataModel(model) {}
 EngineStatsCommand::EngineStatsCommand(DataModel* model) : Verb(model, "EngineStats"), dataModel(model) {}
@@ -202,7 +184,6 @@ bool ControllerCommand::isEnabled() const
 void __cdecl collectSelection(XmlElement*, boost::shared_ptr<RBX::Instance>);
 
 namespace RBX {
-
 inline const Name& Verb::getName() const { return name; }
 void recordCameraHistory(const char*, const Instance*);
 
@@ -242,7 +223,6 @@ EditSelectionVerb::EditSelectionVerb(std::string name, DataModel* model)
 }
 
 namespace RBX {
-
 class MotorFeature {
 public:
     static bool canJoin(Instance*, Instance*);
@@ -274,7 +254,6 @@ void JoinCommand::doIt(IDataState*)
 }
 
 namespace RBX {
-
 void SelectAllCommand::doIt(IDataState*) {
     checkRunPermissions(dataModel);
     dataModel->getWorkspace()->selectAll();
@@ -332,7 +311,6 @@ RunStateVerb::RunStateVerb(std::string name, DataModel* model)
 }
 
 namespace RBX {
-
 BoolPropertyVerb::BoolPropertyVerb(const std::string& name, DataModel* model, const char* property)
     : EditSelectionVerb(name, model), propertyName(Name::declare(property, -1)) {}
 
@@ -353,7 +331,6 @@ MoveDownSelectionVerb::MoveDownSelectionVerb(DataModel* model) : EditSelectionVe
 }
 
 namespace RBX {
-
 void AttachCameraCommand::doIt(IDataState* state) {
     PVInstance* subject = ServiceProvider::create<FilteredSelection<PVInstance> >(static_cast<const ServiceProvider*>(dataModel))->front();
     workspace->getCamera()->setCameraType(Camera::ATTACH_CAMERA);
@@ -469,7 +446,6 @@ bool RBX::Verb::isChecked() const { return false; }
 bool RBX::EditSelectionVerb::isEnabled() const { return selection->size() > 0; }
 
 namespace RBX {
-
 bool __cdecl testBooleanProperty(const Name* name, boost::shared_ptr<Instance> item) {
     Reflection::PropertyIterator iter = item->findProperty(*name);
     if (iter != item->properties_end() && dynamic_cast<const Reflection::TypedPropertyDescriptor<bool>*>(&iter.getDescriptor()))
@@ -503,8 +479,6 @@ bool BoolPropertyVerb::isChecked() const {
 }
 
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 namespace RBX {
 void CameraCenterCommand::doIt(IDataState* state) {

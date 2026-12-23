@@ -1,21 +1,4 @@
-// =============================================================================
-// Player.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/network/Player.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/NativeContentProvider.h"
 #include <stdexcept>
 #include <boost/thread/once.hpp>
@@ -401,9 +384,7 @@ struct Argument {
 	unsigned long unused;
 };
 
-// StringConverter<CoordinateFrame>::convertToValue (cdecl, returns bool)
 extern "C" bool __cdecl fn_0060a2f0(void*);
-// ContentProvider::CachedContent::~CachedContent (thiscall, ecx = &arg)
 extern "C" void __fastcall fn_00422c60(Argument* self);
 
 // INFERRED: unknown global at 0x00821ca0 (likely a vtable / type tag); only its address is stored
@@ -463,7 +444,6 @@ struct Vec4Array {
 };
 
 // INFERRED: __thiscall grow helper (resize to newSize, shrink flag 0), callee-clean, args (newSize, 0)
-extern "C" void __fastcall fn_0048a7c0(Vec4Array* self, int unusedEdx, int newSize, int flag);
 
 template class boost::shared_ptr<RBX::RunService>;
 template class std::_Vector_iterator<boost::shared_ptr<RBX::Instance>,std::allocator<boost::shared_ptr<RBX::Instance> > >;
@@ -488,7 +468,6 @@ namespace RBX
 {
 	namespace Reflection
 	{
-
 		bool RefPropertyDescriptor::isWriteOnly() const
 		{
 			// INFERRED: 2008 body forwards through the typed descriptor's GetSet interface.

@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 struct Data {
     unsigned long a, b, c, d;
 };
@@ -31,5 +32,5 @@ S::S(Argument value)
         type = 0;
     }
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

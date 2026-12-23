@@ -1,21 +1,4 @@
-// =============================================================================
-// ScriptContext.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/script/ScriptContext.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
@@ -167,7 +150,6 @@ unsigned int RBX::ScriptContext::getThreadCount() const
 
 namespace RBX
 {
-
 	void ScriptContext::call(const Lua::FunctionRef& f, boost::function1<unsigned int, lua_State*, std::allocator<boost::function_base> > pushArguments, boost::function2<void, lua_State*, unsigned int, std::allocator<boost::function_base> > readResults)
 	{
 		if (f.empty())
@@ -760,7 +742,6 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::ScriptContext>,
 
 namespace RBX
 {
-
 	template boost::shared_ptr<Reflection::Metadata::Classes> __cdecl Creatable<Instance>::create<Reflection::Metadata::Classes>();
 
 }
@@ -774,7 +755,6 @@ template boost::_bi::bind_t<void, Fn, boost::_bi::list_av_4<SA, SB, boost::arg<1
 
 namespace RBX
 {
-
 	template<>
 	template<>
 	inline boost::shared_ptr<Reflection::Metadata::Properties> Creatable<Instance>::create<Reflection::Metadata::Properties>() // dnr: inline (select-any) so the header-side implicit copies and this one fold (LNK4006 dup cut)
@@ -786,7 +766,6 @@ namespace RBX
 
 using namespace RBX;
 
-// ---- merged from ScriptContext_loadfile.cpp ----
 namespace RBX
 {
 	namespace Lua
@@ -866,7 +845,6 @@ template class boost::_bi::bind_t<void,void (__cdecl*)(boost::shared_ptr<void>,b
 template class RBX::Lua::Bridge<RBX::BrickColor, true>;
 template bool RBX::Lua::Bridge<RBX::BrickColor, true>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
 
-// ---- merged from scriptcontext_2.cpp ----
 using namespace RBX;
 
 void ScriptContext::sandboxThread(lua_State* thread)

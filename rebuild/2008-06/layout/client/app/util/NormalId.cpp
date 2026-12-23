@@ -1,4 +1,4 @@
-// 2008-06 util/NormalId.cpp (application range 005ec000..005f0000, rows 005ec180..005ec9ef). Inactive native unit.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppUnit5EC/NormalIdVector.h"
 #include <OgreColourValue.h>
 #include <G3D/Color4.h>
@@ -141,7 +141,6 @@ namespace RBX
 
 namespace RBX
 {
-
     NormalId intToNormalId(int value)
     {
         return static_cast<NormalId>(value);

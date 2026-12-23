@@ -1,6 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast (bare cl, no forced includes)
-// AdornRbxGfx::ray (2008-06 006735a0): exact against the shipped binary.
-// Local declarations below are the class layout this body was proved against (not the shared header's names).
 #include "RbxGraphics/Adorn2008.h"
 #include <OgreSceneManager.h>
 #include <OgreSceneNode.h>
@@ -172,4 +171,3 @@ void AdornRbxGfx::ray(const G3D::Ray& value,const G3D::Color4& color,float) {
     drawMesh(mesh,world,textureMaterial);
 }
 }
-

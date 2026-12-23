@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world
 #undef _RELEASEASSERT
 #include "v8world/World.h"
@@ -37,7 +38,6 @@ World::World() :
             profilingPreStep->parent = profilingWorldStep.get();
             profilingPreStepInner->parent = profilingWorldStep.get();
             profilingBroadphase->parent = profilingWorldStep.get();
-            // the exe does it through the 2008 stage/kernel layouts (Kernel2008.h profilingKernel +0x20), which this unit's headers
         }
 
 World::~World()

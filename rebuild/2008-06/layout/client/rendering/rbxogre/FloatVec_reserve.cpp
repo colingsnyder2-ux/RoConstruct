@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern "C" int __fastcall fn_00679120(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
 
 // INFERRED: std::vector<float>-like with a dword at 0 (proxy/allocator) and begin/last/end at +0xc/+0x10/+0x14
@@ -186,7 +187,6 @@ extern "C" Obj* __fastcall fn_006798b0(Obj* self, int unusedEdx, int arg1)
 // Draft file for RBX::World member functions
 
 namespace RBX {
-
 // TODO: Add function definitions here
 
 } // namespace RBX

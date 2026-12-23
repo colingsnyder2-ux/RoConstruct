@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxView.h"
 #include <algorithm>
 #include "Network/Players.h"
@@ -20,8 +21,6 @@ void CRobloxView::showHelp() {
     client.bottom = std::min(480, height) - client.top;
     showBrowserPopup(client, &window, applicationBaseUrl() + "/Game/Help.aspx", NULL);
 }
-
-// onEvent (00459d60) lives in CRobloxViewRecovery.cpp; this unit holds updateReflector only.
 
 // 0045a140: shows the reflector pane while a client is present and super-safe mode is off.
 // INFERRED: local flag layout and the inlined find<Players>(const Instance*) null check (00491d50); byte-proved (IDENTICAL).

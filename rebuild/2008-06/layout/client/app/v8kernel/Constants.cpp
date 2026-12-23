@@ -1,7 +1,4 @@
-// RBX::Constants::getJointK, 2008-06 v8kernel Constants unit (after getKmsMaxJointForce 00649670).
-// Identity: work/2008-06/identity-registry.json decorated-signature ?getJointK@Constants@RBX@@SA?BMABVVector3@G3D@@_N@Z;
-// Math::sortVector3 005df1b0, the __forceinline getClippedSortedSize (Vector3::max against (1,1,1), inlined),
-// getJointKMultiplier 00649390, scale 960000.0f (0084b038).
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8kernel/Constants.h"
 #include "util/Math.h"
 #include <G3D/Vector3int16.h>
@@ -30,16 +27,9 @@ namespace RBX
 	}
 }
 
-// RBX::Constants::getJointKMultiplier, 2008-06 v8kernel Constants unit (getElasticMultiplier 00649320,
-// getJointKMultiplier 00649390, getKmsMaxJointForce 00649670). The size is truncated to G3D::Vector3int16
-// (Vector3int16(const Vector3&) 007bbdc0); ball sizes use a jump table on x, blocks switch on x, y and z.
-
 namespace RBX
 {
-	// 00649320: identity from the decorated name ?getElasticMultiplier@Constants@RBX@@SA?BMM@Z (registry) and its
-	// only caller Contact::onPrimitiveContactParametersChanged 00607ad0 (call 00607baf, matching the
-	// ContactUnit2008Contact.cpp use). Thresholds/results read from .rdata: 0.05 0081c430, 0.26 0084afe8,
-	// 0.51 00843768, 0.76 0084afdc -> 0.28 0084afec, 0.42 0084afe4, 0.57 0084afe0, 0.8 00819b48, else 1.0 (fld1).
+	// 00649320
 	const float Constants::getElasticMultiplier(float elasticity)
 	{
 		if (elasticity < 0.05f)
@@ -227,7 +217,6 @@ namespace RBX
 
 namespace RBX
 {
-
 	const int Constants::uiStepsPerSec() { return 30; }
 	const int Constants::kernelStepsPerWorldStep() { return 19; }
 	const int Constants::kernelStepsPerUiStep() { return 152; }

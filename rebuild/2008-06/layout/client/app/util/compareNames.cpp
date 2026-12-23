@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 struct String_0041faa0
 {
     unsigned char storage[28];
@@ -35,5 +36,5 @@ int __cdecl compareNames(const Name *left, const Name *right)
 
     return stringCompare(&left->text, right->text);
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

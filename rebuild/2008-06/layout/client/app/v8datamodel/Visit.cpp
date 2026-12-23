@@ -1,14 +1,4 @@
-// 2008-06 native RBX::Visit unit rows (v8datamodel/Visit.cpp, 005c4400..005c52ff of the application range
-// 005bc000..005c8000), against the committed read-only
-// native v8datamodel/Visit.h (sizeof 0x150: uploadUrl +0x130, pingThread +0x14c, read from the constructor 005c5220,
-// the destructor 005c4790 and setPing 005c4bb0).
-// Evidence:
-//   * dynamic initializers 007f5ba0 (SetUploadUrl, "url"), 007f5bd0 (GetUploadUrl) and the SetPing descriptor
-//     ("pingUrl", "interval"), BoundFuncDesc vtables 00838ed0 / 00838edc / 00838ee8;
-//   * Visit() 005c5220: DescribedCreatable<Visit>() 005c4d10, uploadUrl("NoVisit") (literal 00817f00), pingThread = 0,
-//     setName("Visit");
-//   * setPing 005c4bb0: url != "" (operator!= import 008023cc), new worker_thread(boost::bind(&Visit::ping, url, interval),
-//     "rbx_visit") (0x14 bytes, ctor 005971d0), else pingThread.reset().
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Visit.h"
 #include "util/Http.h"
 #include <boost/thread.hpp>
@@ -64,8 +54,6 @@ static RBX::Reflection::BoundFuncDesc<RBX::Visit, void(std::string), 1> UploadUr
 static RBX::Reflection::BoundFuncDesc<RBX::Visit, std::string(void), 0> getUploadUrl(&RBX::Visit::getUploadUrl, "GetUploadUrl", (RBX::Reflection::FunctionDescriptor::Security)4);
 static RBX::Reflection::BoundFuncDesc<RBX::Visit, void(std::string, int), 2> desc_setPing(&RBX::Visit::setPing, "SetPing", "pingUrl", "interval", (RBX::Reflection::FunctionDescriptor::Security)4);
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
 // 2008-06 native rows of the Creatable / FactoryProduct block 005c0a20..005c33ff and 005c3da0..005c3ecf inside the
 // application range 005bc000..005c8000. All headers are
 // read-only here.
@@ -86,7 +74,6 @@ static RBX::Reflection::BoundFuncDesc<RBX::Visit, void(std::string, int), 2> des
 
 namespace RBX
 {
-	// util/Object.h declares Creator::create() only; this is the definition every Creator vtable slot 0 reaches.
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
 	{
@@ -153,7 +140,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sparkles, RBX::
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ObjectValue, RBX::Instance, RBX::sObjectValue>::Creator::create() const;
 template class RBX::Reflection::BoundFuncDesc<class RBX::Visit,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > __cdecl(void),0>;
 
-// ---- merged from Visit_ping.cpp ----
 namespace RBX
 {
 	namespace
@@ -196,7 +182,6 @@ namespace RBX
 
 namespace RBX
 {
-	// util/Object.h declares Creator::create() only; this is the definition every Creator vtable slot 0 reaches.
 }
 
 // ---- END AppUnit5BC_2008Creators.cpp ----

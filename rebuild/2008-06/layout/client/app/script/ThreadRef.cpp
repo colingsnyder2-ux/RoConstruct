@@ -1,10 +1,4 @@
-// 2008-06 native RBX::Lua::ThreadRef lifetime rows of the script/ThreadRef.cpp unit (application range 00593cb0..00594400,
-// inactive): ThreadRef(lua_State*) 00593e40, ThreadRef(const ThreadRef&) 00593f70, reset 00594060, operator= 00594100,
-// ~ThreadRef 00594380. Identity: decorated names in work/2008-06/identity-registry.json; vtable 0080ebc8 stored by both
-// constructors and the destructor; ThreadRef::syncSingleton 00975c6c (shared_ptr<mutex> copied into +4/+8);
-// Node::get 00593cb0 called by ThreadRef(lua_State*); boost::mutex lock/unlock 00594ce0 / 00594d00; lua_pushthread 00612430
-// and luaL_ref(L, LUA_REGISTRYINDEX) 006110c0 (addRef). Callers: WaitingThread 00620cd0 (new ThreadRef 0x20),
-// sync +4, node +0xc, previous +0x10, next +0x14, L +0x18, threadId +0x1c, sizeof 0x20).
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "script/ThreadRef.h"
 #include "script/ScriptContext.h"
 #include "lua.h"
@@ -114,11 +108,7 @@ namespace RBX
 			return *this;
 		}
 
-		// 005948f0 ?create@Node@ThreadRef@Lua@RBX@@SA?AV?$shared_ptr@VNode@ThreadRef@Lua@RBX@@@boost@@PAUlua_State@@@Z
-		// NodeBridge::pushNewObject inlined (lua_newuserdata 00612c40 of 8 bytes, getmetatable by className 00949730,
-		// lua_setmetatable 006127f0), lua_settable(LUA_GLOBALSINDEX) 00612680, new Node (0xc, sync = syncSingleton
-		// 00975c6c) into a temporary shared_ptr (shared_count 00594740) assigned through 004025b0. Called by
-		// ScriptContext (005aefa0 / 005affa0).
+		// 005948f0
 		ThreadRef::NodePtr ThreadRef::Node::create(lua_State* thread)
 		{
 			lua_pushlightuserdata(thread, RBX_LUA_GLOBAL_THREADREFNODE);
@@ -130,15 +120,6 @@ namespace RBX
 		}
 	}
 }
-
-// 2008-06 native rows at the head of the script/ThreadRef.cpp unit (application range 00593bb0..00593cb0):
-// ThreadRef::removeRef 00593bb0, NodeBridge::on_index(const NodePtr&, const char*, lua_State*) 00593be0 and
-// FunctionRef::removeRef 00593c60. They sit directly before Node::get 00593cb0 (LuaThreadRefNode.cpp / LuaThreadRef.cpp),
-// so the linker kept them with the same object. Identity: decorated names ?removeRef@ThreadRef@Lua@RBX@@MAEXXZ,
-// ?on_index@?$Bridge@V?$shared_ptr@VNode@ThreadRef@Lua@RBX@@@boost@@$00@Lua@RBX@@KAHABV?$shared_ptr@VNode@ThreadRef@Lua@RBX@@@boost@@PBDPAUlua_State@@@Z
-// and ?removeRef@FunctionRef@Lua@RBX@@MAEXXZ in work/2008-06/identity-registry.json; the generic
-// Bridge<NodePtr,1>::on_index(lua_State*) at 005a9870 (className 00949730 = "shared_ptr<ThreadRef::Node>") calls 00593be0;
-// both removeRef bodies call luaL_unref(L, LUA_REGISTRYINDEX, ref) 00611170. Layout: script/ThreadRef.h (L +0x18,
 
 namespace RBX
 {
@@ -194,20 +175,11 @@ namespace RBX {
 	}
 }
 
-// 2008-06 native RBX::Lua::ThreadRef::Node and FunctionRef rows of the script/ThreadRef.cpp unit (application range
-// 00593cb0..00594570), beside LuaThreadRef.cpp (same unit, flags copied from it): Node::eraseAllRefs 00594210,
-// Node::~Node 00594290, FunctionRef(const FunctionRef&) 005944e0, Node::get 00593cb0, FunctionRef(lua_State*, int)
-// 00594400, ~FunctionRef 00594470. Identity: decorated names in
-// work/2008-06/identity-registry.json (?eraseAllRefs@Node@ThreadRef@Lua@RBX@@QAEXXZ, ??1Node@ThreadRef@Lua@RBX@@QAE@XZ,
-// ??0FunctionRef@Lua@RBX@@QAE@ABV012@@Z); callers ScriptContext::closeState 005ae280 (eraseAllRefs) and the
-// ThreadRef: node +0xc, next +0x14, L +0x18; FunctionRef: vtable 0080ebd0, functionId +0x20).
-
 namespace RBX
 {
 	namespace Lua
 	{
-		// 00594210: lock *sync (boost::mutex lock 00594ce0 / unlock 00594d00), for each ref in the node's list call the
-		// virtual removeRef (vtable slot 0) and clear ref->node (+0xc), following ref->next (+0x14); then first = NULL.
+		// 00594210
 		void ThreadRef::Node::eraseAllRefs()
 		{
 			boost::mutex::scoped_lock lock(*sync);
@@ -243,10 +215,7 @@ namespace RBX
 			}
 		}
 
-		// 00593cb0 ?get@Node@ThreadRef@Lua@RBX@@SA?AV?$shared_ptr@VNode@ThreadRef@Lua@RBX@@@boost@@PAUlua_State@@@Z
-		// lua_gettable(LUA_GLOBALSINDEX) 00612460, NodeBridge::getObject inlined as luaL_checkudata 006115b0 at
-		// lua_gettop 00611c10 with className 00949730, lua_settop(-2) 00611c20, then the shared_ptr copy (lock xadd).
-		// Caller ThreadRef(lua_State*) 00593e40 and ScriptContext::closeState (eraseAllRefs).
+		// 00593cb0
 		ThreadRef::NodePtr ThreadRef::Node::get(lua_State* thread)
 		{
 			lua_pushlightuserdata(thread, RBX_LUA_GLOBAL_THREADREFNODE);
@@ -345,11 +314,6 @@ namespace boost {
   } // end namespace BOOST_SIGNALS_NAMESPACE
 } // end namespace boost
 
-// Inactive 2008-06 native recovery: the Lua yielding-thread queue (YieldingThreads unit 00620970..006217e2).
-// Declarations in LuaBridge2008/LuaYieldingThreads2008.h (2008 double layout); the std::vector<WaitingThread> and
-// shared_ptr<ThreadRef> instances are emitted by this unit. Counted rows are proven by
-// tests/record_native_lua_bridge2008.py.
-
 namespace RBX
 {
     namespace Lua
@@ -403,7 +367,6 @@ namespace RBX
     }
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::shared_ptr<RBX::Lua::ThreadRef>;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Lua::YieldingThreads2008::WaitingThread> >;
 template class std::_Vector_const_iterator<RBX::Lua::YieldingThreads2008::WaitingThread,std::allocator<RBX::Lua::YieldingThreads2008::WaitingThread> >;

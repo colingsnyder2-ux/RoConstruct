@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded
 #undef _RELEASEASSERT
@@ -16,7 +17,7 @@ void newTouch(Primitive* touch, Primitive* touchOther);
 // and 0064a95a. It sits right before the Primitive-unit statics from 0097abc4.
 bool Primitive::disableSleep = false;
 
-// 005e8770 (new Body: 0xdc and Body() 006149c0 with the 2008 Body of Body2008.h).
+// 005e8770
 Primitive::Primitive(Geometry::GeometryType geometryType)
     : guidSetExternally(false), edgeVersion(1), contacts(this), joints(this),
       worldIndex(-1), traverseId(-1), world(NULL), clump(NULL), clumpDepth(-1),
@@ -111,7 +112,6 @@ void Primitive::setController(Controller* _controller)
 // INFERRED: 2008-layout Primitive setters beating 2007-layout client_app_v8world_V8worldMiscI.cpp.obj
 // (whose setClump wrote to +0x2c, smashing contacts.otherPrimitives.num and leaving +0x5c clump NULL).
 
-
 void Primitive::setFriction(float _friction)
 {
     if (_friction != friction) {
@@ -136,8 +136,6 @@ void Primitive::setGuid(const Guid& g)
     guidSetExternally = true;
 }
 
-
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class G3D::Array<RBX::Edge *>;

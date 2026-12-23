@@ -1,10 +1,4 @@
-// 2008-06 native RBX::SafeChat rows of the SafeChat unit (00657c40..00658897; its 00658000.. part is in this
-// and SafeChat only by the members GuiBuilder reads.
-//   sing                     0097d944: boost::scoped_ptr<SafeChat> (SafeChat_singleton 006587e0 swaps the new object in and
-//                            deletes the old one; singleton 00658880 returns *sing)
-//   once_SafeChat_singleton  0097d940: the boost::once_flag passed to boost::call_once 00557330
-// GuiBuilder2008.h declares the inline SafeChat constructor, loadChatTree, loadChildren, getMessage and the ChatOption
-// constructors / destructor (the recorder's proposal, landed).
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "GuiHud2008/GuiBuilder2008.h"
 #include <boost/thread/once.hpp>
 #include <algorithm>
@@ -65,8 +59,7 @@ namespace RBX
 		std::for_each(children.begin(), children.end(), &del);
 	}
 
-	// 00658360 (thiscall, ret 8): one ChatOption per <utterance> child, its trimmed text (boost::algorithm::trim:
-	// SafeChat::loadChildren.
+	// 00658360
 	void SafeChat::loadChildren(ChatOption* parent, const XmlElement* parentElement)
 	{
 		for (const XmlElement* child = parentElement->findFirstChildByTag(utterance); child != NULL;
@@ -82,8 +75,7 @@ namespace RBX
 		}
 	}
 
-	// 006584e0 (thiscall, ret 0x1c: result pointer and the vector by value): walks the tree by the numeric path
-	// components after the first (lexical_cast<int> 005be120); "" (0080b716) when an index is out of range.
+	// 006584e0
 	std::string SafeChat::getMessage(std::vector<std::string> code)
 	{
 		ChatOption* option = chatRoot.get();
@@ -101,8 +93,7 @@ namespace RBX
 		return option->text;
 	}
 
-	// 00658660 (thiscall): parses the SafeChat XML (ifstream in|binary 0x21, TextXmlParser 00415350, parse 0058f6c0)
-	// into a new root ChatOption named "ROOT" (0084c204).
+	// 00658660
 	void SafeChat::loadChatTree()
 	{
 		std::string fileName = safeChatFile();

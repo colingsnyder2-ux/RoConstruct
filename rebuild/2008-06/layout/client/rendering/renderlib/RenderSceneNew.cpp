@@ -1,27 +1,5 @@
-// =============================================================================
-// RenderSceneNew.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/RenderSceneNew.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
-// 2008-06 native RBX::RenderNew::RenderScene (the Ogre render scene;). Its own optimized unit (document-swap
-// flags, /O2, /fp:fast, Ogre 1.4.5 client headers), 007aa770 .. 007ab0a0: setThrottle 007aa770, setLighting 007aa8b0,
-// presetLighting 007aacc0, ??_G 007aae20 and the ctor 007aae40 (all exact), the dtor 007aaa30 and render 007ab0a0
-// (7199 B, ?render@RenderScene@RenderNew@RBX@@UAEXPAVRenderDevice@G3D@@ABVGCamera@5@@Z; near miss). render's
-// (0052df80) and the 2008 disassembly. Declarations: RenderLib/RenderSceneNew2008.h.
 #define NOMINMAX
 #include "RenderLib/RenderSceneNew2008.h"
 #include "OgreRbxNode/RbxSceneNode2008.h"
@@ -203,7 +181,7 @@ namespace RBX
 	}
 }
 
-// 007aaa30: native destructor body from exact analog, with complete native fork classes.
+// 007aaa30
 RBX::RenderNew::RenderScene::~RenderScene()
 {
     if (rootNode) {
@@ -387,7 +365,7 @@ namespace RBX
 {
 	namespace LDraw2Lua
 	{
-		// 0055c4c0 (cdecl, hidden std::string result; registry ?originalAssetFolder@LDraw2Lua@RBX@@YA?AV?$basic_string@...@XZ).
+		// 0055c4c0
 		std::string originalAssetFolder();
 	}
 }
@@ -402,25 +380,6 @@ namespace RBX
 {
 	namespace RenderNew
 	{
-		// 007ab0a0 ?render@RenderScene@RenderNew@RBX@@UAEXPAVRenderDevice@G3D@@ABVGCamera@5@@Z (vtable 008749dc slot 5,
-		// thiscall ret 8). The RenderDevice argument is the Ogre::VisualEngine (sceneManager +0x4, camera +0x8,
-		// RenderLibNew/RenderScene.cpp RenderScene::render, 0052df80), which gives the statement shapes; 2008 adds the
-		// per-level pass loop, the reflect pass from level 0 and the RbxEntity LOD budget.
-		// NEAR MISS: 7345 B against 7199 B, frame 0x2fc vs 0x310; every call, vtable slot and constant
-		// matches. Kept: getVertex before the scaled normal, the sphere branch first, named sphere / mesh boxes and
-		// min / max corners, the lod if / else, cframe() before the quaternion, slot 54 0067c6a0 for the visibility
-		// call, one throw guarded by a ternary (7406 -> 7345 B). Rejected: the same guard as a short-circuit ||
-		// expression (7378 B). Remaining: register allocation (the target keeps engine in edi and this in ebp, the
-		// camera reference in no register), 0x14 bytes of locals, the software-path guard materialises a bool (sete),
-		// and the Sphere centre copies call the rgmain Vector3 copy constructor import (00804498) in the target.
-		// direct member access through the new friend / protected declarations (RbxEntity mBounds,
-		// mCameraNotified, mLodBudget, mMinimumLod; RbxSubMesh bounds; RenderSceneBase chunkArray) replaced the
-		// fixed-offset helpers (same object). Kept: the throw guard as a pointer-valued ternary (the software arm is a
-		// plain test/je, no sete): 7345 -> 7337 B. Rejected: two throw statements as in the 2007 analog (two throw
-		// sites, 7397 B; the target has one); the 2007 `getMinimum() + offset` operator+ mesh box (7351 B; the box
-		// constructor stays inlined). Remaining: the target calls the imported inline Vector3 copy constructor (Sphere
-		// centres) and AxisAlignedBox(min, max) (mesh box) where ours inlines them, `this` in ebp / InterlockedDecrement
-		// through memory in the target, and 0x14 bytes of locals.
-// RenderScene::render (007ab0a0): body supplied by the exact-match recovery unit.
+		// 007ab0a0
 	}
 }

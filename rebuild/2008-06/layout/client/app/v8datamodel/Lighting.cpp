@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // Original unit 005df0c0..005e2760 (constructor 005e1a40,
 // destructor 005e1d60); classDescriptor 005e1100, doDeclare 004ab0f0.
 #include "v8datamodel/Lighting2008.h"
@@ -26,7 +27,6 @@ namespace RBX
 	DescribedCreatable<C, D, N>::DescribedCreatable()
 		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
-	// Dynamic initializer 007f69b0 (the other Lighting descriptors, 007f6a50..007f6c40, are not recovered yet).
 	Reflection::SignalDesc<Lighting, void(bool)> Lighting::event_LightingChanged("LightingChanged", "skyboxChanged");
 
 	// Lighting.cpp): PropDescriptor<Lighting, std::string> ctor 005e1170, "TimeOfDay" 0083df58 / "Data" 00822490,
@@ -93,9 +93,7 @@ namespace RBX
 		return (skyParameters.physicallyCorrect) ? skyParameters.trueSunPosition : skyParameters.sunPosition;
 	}
 
-	// 005e2030: Color4 by value (ret 0x10); compares r, g, b, a with +0x254, stores, raises desc_ShadowColor 0097aa58
-	// (raisePropertyChanged 0040db00), fires event_LightingChanged(false) (findSignalInstance 0056b620, signal1
-	// operator() 005e1f00), then ServiceProvider::find<RunService> 004651c0 and invalidateRunViews 00555350.
+	// 005e2030
 	void Lighting::setShadowColor(G3D::Color4 value)
 	{
 		if (value != shadowColor)
@@ -156,7 +154,7 @@ namespace RBX
 		setTime(boost::posix_time::duration_from_string(value));
 	}
 
-	// 005e2540: by-value Color4(value, 1) (fld1 into +0xc), then setShadowColor 005e2030; ret 0xc.
+	// 005e2540
 	void Lighting::setClearColor3(G3D::Color3 value)
 	{
 		setShadowColor(G3D::Color4(value, 1.0f));
@@ -251,12 +249,9 @@ namespace RBX
 
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
 // 004d6ff0
 
 namespace RBX {
-
 G3D::Color3 Lighting::getAmbient() const
 {
 	return ambient;
@@ -264,13 +259,7 @@ G3D::Color3 Lighting::getAmbient() const
 
 }
 
-// 005e22c0 and 005e2370 write the ColorShift_Top (+0x270) and ColorShift_Bottom (+0x27c) groups; 005e2490 writes
-// Ambient (+0x28c). The descriptor objects are namespace-scope statics, as in Lighting2008.cpp (prop_Time).
-// The comparison is G3D::Color3::operator!= with the argument on the left, as in setShadowColor 005e2030 (the
-// per-component || form compiled to 158 of 172 bytes).
-// 005e2420 (103 B, float by value, ret 4) is the Brightness setter: compares/stores brightness +0x288, raises desc
-// 0097a980, fires event_LightingChanged(false) without the this-null test, then RunService::invalidateRunViews. It
-// needs a 'void setBrightness(float)' declaration in Lighting2008.h (not owned by this unit), so it is not written here.
+// 005e22c0
 
 namespace RBX
 {
@@ -279,8 +268,7 @@ namespace RBX
 	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ColorShiftBottom("ColorShift_Bottom", "Appearance", &Lighting::getColorShiftBottom, &Lighting::setColorShiftBottom, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_Ambient("Ambient", "Appearance", &Lighting::getAmbient, &Lighting::setAmbient, Reflection::PropertyDescriptor::STANDARD);
 
-	// 005e22c0: Color3 by value (ret 0xc); compares r, g, b with +0x270, stores, raises desc 0097a900, fires
-	// event_LightingChanged(false), then ServiceProvider::find<RunService> and invalidateRunViews 00555350.
+	// 005e22c0
 	void Lighting::setColorShiftTop(G3D::Color3 value)
 	{
 		if (value != colorShiftTop)
@@ -310,8 +298,7 @@ namespace RBX
 		}
 	}
 
-	// 005e2490: Color3 by value (ret 0xc); compares r, g, b with ambient +0x28c, stores, raises desc 0097aa74,
-	// fires event_LightingChanged(false), then RunService::invalidateRunViews.
+	// 005e2490
 	void Lighting::setAmbient(G3D::Color3 value)
 	{
 		if (value != ambient)
@@ -348,15 +335,6 @@ struct LightingLike {
 // reproduces the thiscall callees (only ecx set, no edx) without a dummy edx argument.
 struct StackPtr { void* p; };
 struct StackInt { int v; };
-
-extern char g_0097a91c[]; // property descriptor
-extern char g_0097a88c[]; // signal descriptor
-
-extern "C" void __fastcall fn_007b59b0(void* self, double t);                      // LightingParameters::setTime
-extern "C" void __fastcall fn_0040db00(void* self, StackPtr desc);                 // Instance::raisePropertyChanged
-extern "C" void* __fastcall fn_0056b620(void* self, StackPtr src);                 // SignalDescriptor::findSignalInstance
-extern "C" void __fastcall fn_005e1f00(void* self, StackPtr arg, StackInt zero);   // signal1::operator()
-extern "C" int fn_004651c0(int a1);
 
 // INFERRED: Creatable<Instance>::create-style helper returning a shared_ptr by hidden pointer (cdecl).
 // 0x5e1a40: RBX::Lighting::Lighting()

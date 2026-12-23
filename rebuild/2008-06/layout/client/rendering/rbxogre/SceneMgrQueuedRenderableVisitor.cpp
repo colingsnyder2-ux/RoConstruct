@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern "C" void Function_006A067A(void *);
 
 struct SceneMgrQueuedRenderableVisitor
@@ -17,5 +18,5 @@ SceneMgrQueuedRenderableVisitor::f(unsigned char flag)
         Function_006A067A(this);
     return this;
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

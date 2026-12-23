@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "humanoid/HumanoidState.h"
 #include <stdlib.h>
 #include <memory>
@@ -51,12 +52,6 @@ extern "C" Iter* __fastcall fn_00542710(Iter* self, int unusedEdx)
     self->pos += 4;
     return self;
 }
-
-// 2008-06 native FactoryProduct<C, D, N>::creator static members: their dynamic initializers (??__E?creator@...)
-// Creator()/~Creator() and `creator` in the header; the native util/Object.h only declares them, so this unit is
-// their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with
-// isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008
-// initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py.
 
 namespace RBX
 {
@@ -127,7 +122,6 @@ extern "C" void __cdecl fn_004cb170(int a, int b, int c)
 }
 
 namespace RBX {
-
 // INFERRED: base type owning a heap buffer at +0x18
 struct PropBase {
     char pad[0x14];
@@ -188,7 +182,6 @@ extern "C" Obj666da0* __fastcall fn_00666520(Obj666da0* self, int unusedEdx, uns
 template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget, RBX::sLocalBackpackItem>::getCreator();
 template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalBackpack, RBX::RelativePanel, RBX::sLocalBackpack>::getCreator();
 
-// ---- merged from ModelInstance_getCameraIgnorePrimitives.cpp ----
 namespace RBX
 {
 	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output); // 0060f340
@@ -253,7 +246,6 @@ namespace RBX
 {
 	namespace Stats
 	{
-
 		template<>
 		Item* Item::createChildItem<int>(const char* name, boost::function0<int> f)
 		{

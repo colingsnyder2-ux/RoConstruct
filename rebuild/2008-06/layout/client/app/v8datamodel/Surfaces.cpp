@@ -1,9 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
-// 2008-06 v8datamodel/Surfaces.cpp (application range 005ec000..005f0000): Surfaces members plus the 24 per-face
-// property descriptor statics they return. Inactive native unit against the read-only native v8datamodel/Surfaces.h.
-// Layout (constructor 005ecbb0): six 8-byte Surface members, Top +0x0 (NORM_Y), Bottom +0x8 (NORM_Y_NEG),
-// Left +0x10 (NORM_X_NEG), Right +0x18 (NORM_X), Front +0x20 (NORM_Z_NEG), Back +0x28 (NORM_Z), each built by
-// Surface(PartInstance*, NormalId) 005f1270.
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 #undef _RELEASEASSERT
 #include "v8datamodel/PartInstance.h"
@@ -67,7 +63,6 @@ namespace RBX
 		virtual bool isReadOnly() const;
 		virtual int getEnumValue(const Reflection::DescribedBase*) const;
 		virtual bool setEnumValue(Reflection::DescribedBase*, int) const;
-		// Remaining overrides (vtables 0083fe94 / 0083fee4): bodies not recovered in this unit.
 		virtual bool equalValues(const Reflection::DescribedBase*, const Reflection::DescribedBase*) const;
 		virtual bool hasStringValue() const;
 		virtual std::string getStringValue(const Reflection::DescribedBase*) const;
@@ -153,10 +148,6 @@ namespace RBX
 		return false;
 	}
 
-	// 005eca30, 005eca90, 005ecaf0, 005ecb50: the four lookups compile byte-identical to the target with relocations
-	// masked (jump table NORM_X..NORM_Z_NEG -> Right/Top/Back/Left/Bottom/Front; default shares the Top block). Their
-	// return targets are the descriptors constructed by the initializers 007f7180..007f75d0 (e.g. 005eca90 returns
-	// 0097b164 = desc_TopSurfaceInput for NORM_Y), which fixes which accessor each address is.
 	// 005eca30
 	const Reflection::PropertyDescriptor& Surfaces::getSurfaceType(NormalId face) const
 	{
@@ -257,11 +248,6 @@ namespace RBX
 	}
 }
 
-//  - Surface 005eccf0 (exact): function-local static Type("Surface", typeid(Surface), "Complex"), atexit 006a17af.
-//  - Tuple and PartInstance::FormFactor have NO Type::singleton in the 2008 exe: the exe registers FormFactor through
-//    EnumPropDescriptor and ChangeHistoryService::GetCanUndo through a different result signature, while the native headers
-//    still instantiate TypedPropertyDescriptor<FormFactor> / BoundFuncDesc<..., Tuple()> (queued header fix,
-
 namespace RBX
 {
 	namespace Reflection
@@ -305,7 +291,6 @@ struct Local_005ee210_EnumDesc {
 
 // INFERRED: callee types; real symbols are boost::call_once and a static enum descriptor accessor.
 extern "C" Local_005ee210_EnumDesc* __cdecl fn_005ed5c0();
-extern "C" void __cdecl fn_005ed620();
 
 struct Local_005ee210_Self {
     char padding[28];
@@ -345,9 +330,6 @@ extern "C" int __fastcall fn_005ee310(void* self, int unusedEdx, void* object)
 
     return -1;
 }
-
-// 2008-06 native StringConverter<SurfaceType>::convertToValue/convertToString.
-// Uses EnumDesc<SurfaceType>::singleton() for string<->enum conversion.
 
 namespace RBX
 {

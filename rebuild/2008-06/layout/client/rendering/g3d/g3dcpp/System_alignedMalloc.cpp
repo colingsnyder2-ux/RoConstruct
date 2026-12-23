@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <new>
 #include <boost/signals/slot.hpp>
 struct Vec3Node {

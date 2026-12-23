@@ -1,4 +1,4 @@
-// check_native_class.py (inactive range evidence, not identity/layout gated).
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/ToolMouseCommand.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Tool.h"
@@ -60,4 +60,3 @@ namespace RBX
 		humanoid->setTargetPoint(hitWorld);
 	}
 }
-

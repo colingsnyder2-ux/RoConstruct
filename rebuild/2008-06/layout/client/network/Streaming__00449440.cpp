@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 int g_value;
 
 struct S
@@ -13,5 +14,5 @@ int S::f()
         g_value = value;
     return g_value;
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 // Named<...>::getName for classes no native unit instantiated yet (live undefs: DecalTool 005a1810, ToolMouseCommand).
 // Same shape as ToolVerbFactories.cpp: a function-local Name declared once from the class-name literal.

@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: the object is a boost::signals slot-like wrapper: [0]/[4] hold a
 // shared_ptr<data_t>, and the 16-byte functor lives at +8.
 

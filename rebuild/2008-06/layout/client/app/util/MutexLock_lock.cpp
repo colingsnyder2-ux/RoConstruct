@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern "C" {
     extern void (__stdcall *EnterCriticalSection)(void *);
     extern void (__stdcall *LeaveCriticalSection)(void *);
@@ -27,5 +28,5 @@ void S::lock()
             ReleaseMutex(handle);
     }
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

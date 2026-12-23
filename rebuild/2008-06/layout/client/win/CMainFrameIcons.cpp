@@ -1,21 +1,4 @@
-// =============================================================================
-// CMainFrameIcons.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/CMainFrameIcons.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /Gy /O2 /GS- /EHsc /MD /arch:SSE2 /D_AFXDLL /D_XTP_STATICLINK /D_DLL /D_LIB /I{headers}/../native-classes/vendor/_patched/xtp-11.2.2-lib-imports /I{libs}/xtp-11.2.2 /I{libs}/xtp-11.2.2/Source /I{libs}/mfc-9.0/atlmfc/include
 // 2008-06 native CMainFrame icon loading (byte-exact, all four): loadIcon 0042f0a0, SetIcon 0042f290, InitializeIcons 0042f380 and
 // FUN_004334d0); the id/name tables are generated from the 2008-06 disassembly. INFERRED names as in the address table.
@@ -192,4 +175,3 @@ void __cdecl InitializeAllIcons(CXTPImageManager* manager)
     SetIcon(manager, 0x8039, "group", 16);
     SetIcon(manager, 0x8039, "group", 32);
 }
-

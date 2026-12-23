@@ -1,11 +1,4 @@
-// 2008-06 native RBX::Decal / RBX::Texture unit (Decal.cpp) of the application range 00594000..005a0000,
-// against the native v8datamodel/Decal.h and FaceInstance.h. Original unit 00597350..0059898c,
-// dynamic initializers 007f4190..007f42c7, atexit 007fdae0..007fdba9. Verified by
-// tests/record_native_app_unit594_2008.py.
-// Layout (constructors 00598400 / 00598870, destructor 00597d30): texture +0x144 (TextureId, 0x20), specular +0x164
-// (0.0f), shiny +0x168 (20.0f 008222f0), Texture studsPerTile +0x16c/+0x170 (2.0f 0081c434).
-// decal-lifetime-trial.json); they are defined here only so this unit emits the Decal / Texture vtables, ??_G and the
-// ??_E adjustor thunks.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <winsock2.h>
 #include "util/NativeContentProvider.h"
 #include "ViewNew/PartChunk.h"
@@ -56,7 +49,7 @@ namespace RBX
 	Decal::Decal() : specular(0.0f), shiny(20.0f) { setName("Decal"); }       // 00598400
 	Texture::Texture() : studsPerTile(2.0f, 2.0f) { setName("Texture"); }   // 00598870
 
-	void Decal::setTexture(TextureId value)   // 00598610 (ret 0x20: TextureId by value)
+	void Decal::setTexture(TextureId value)
 	{
 		if (texture != value)
 		{
@@ -101,15 +94,6 @@ namespace RBX
 		}
 	}
 }
-
-// boost::any instantiations for the TextureId property values (boost 1.34.1 any.hpp; the unit's Value helpers use them):
-//   holder<TextureId> (vtable 0083236c .?AV?$holder@VTextureId@RBX@@@any@boost@@): constructor 005973b0, type 00597410
-//   (typeid(TextureId) 00949c78), clone 00597420 (new 0x24), ??_G 0059eff0 (ICF-shared with holder<MeshId>);
-//   any(const TextureId&) 00597620, any::operator=(const TextureId&) 00597700, any_cast<TextureId>(any*) 00597370,
-//   any_cast<const TextureId&>(const any&) 00597a00 (throws bad_any_cast through 0040a3f0).
-
-// 2008-06 native Lua::ThreadRef::syncSingleton: boost::shared_ptr<boost::mutex> at 00975c6c,
-// initialized with new boost::mutex() by CRT initializer 007f4110 (orig 007f4127..007f4156).
 
 namespace RBX
 {

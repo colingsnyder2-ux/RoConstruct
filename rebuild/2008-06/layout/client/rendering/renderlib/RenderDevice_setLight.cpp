@@ -1,10 +1,10 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: this is G3D::RenderDevice::setLight(int i, const GLight* light).
 // The RenderDevice header is not available, so the object is accessed through
 // raw byte offsets. Minimal G3D types are declared locally with the layouts
 // the disassembly implies.
 
 namespace G3D {
-
 class Color3 { // INFERRED: exe mangles Color3/GLight as class (V): ?AV01@M, QAEAAV01@ABV01@
 public:
     float r, g, b;

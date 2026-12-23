@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // One-build link TU (generated shape, link_autoresolve residue class "templates"): TypedPropertyDescriptor<T> virtual members for
 // the enum and object-pointer property types whose `template class` instantiation in the layout sources emits only the vtable.
@@ -15,7 +16,6 @@
 #include "v8xml/XmlElement.h"
 
 namespace RBX { namespace Reflection {
-
 #define RBX_ENUM_TPD(E) \
 template<> bool TypedPropertyDescriptor<E>::isWriteOnly() const { return getset->isWriteOnly(); } \
 template<> void TypedPropertyDescriptor<E>::getVariant(const DescribedBase* instance, Value& value) const { value = (int)getset->getValue(instance); } \

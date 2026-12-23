@@ -1,6 +1,6 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #undef _RELEASEASSERT
-// 2008-06 native RBX::TreeStage: tree-walk helpers and the assembly-set rows.
 #include <algorithm>
 #include "AppUnit668/TreeStage.h"
 #include "AppUnit66C/AssemblyStage.h"
@@ -438,11 +438,7 @@ namespace RBX
 		}
 	}
 
-	// 00669d30 ?canBuildJoint@SnapJoint@RBX@@SAPAV12@PAVPrimitive@2@0W4NormalId@2@1@Z (Joints2008.h; registry
-	// +0xb8 + 4 * face read inline, STUDS 3 against INLET 4 either way round, Joint::canBuildJointTight 00645560,
-	// RigidJoint::faceIdToCoords 00645980 into two CoordinateFrames (004782d0), new(0x88), Joint(p0, p1, c0, c1)
-	// 006455c0 and the SnapJoint vtable 0083e0fc. It lies past the TreeStage rows (00669cf0..) in its own original
-	// object; placed here because this unit already reaches both Joints2008.h and the native Primitive2008.h.
+	// 00669d30
 	SnapJoint* SnapJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
 	{
 		SurfaceType s0 = p0->getSurfaceType(nId0);

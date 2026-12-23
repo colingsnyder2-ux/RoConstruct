@@ -1,4 +1,6 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
+// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // Ogre::VisualEngine as compiled into the June 2008 client (inactive native recovery; Roblox's exe-local owner of the
 // Ogre 1.4.5 Root / scene manager / camera / render window, image block 00678510..0067c4d0).
 //
@@ -26,7 +28,6 @@
 //     (names not in the binary), with the ResourceMapIterator::getNext COMDAT 00678dc0;
 //   * the std::vector<float> and std::sort<float*> COMDATs of this block (the frame-history median uses them).
 // VisualEngine and its frame history: declared in OgreRbx/VisualEngine2008.h (one inferred member, see that header).
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #include <windows.h>
 #include <ddraw.h>
 #include <vector>
@@ -59,7 +60,6 @@
 
 namespace Ogre
 {
-
 Root* sRoot;                          // 0097db48 (the Root the initialiser 0067a7e0 creates with new(0x1f8))
 static DWORD sVideoMemory;            // 0097db4c
 static bool sVideoMemoryQueried;      // 0097db50
@@ -158,7 +158,6 @@ void dumpResources(ResourceManager& manager, const String& type)
 
 namespace Ogre
 {
-
 // 006785b0 (VisualEngine constructor 006786dd)
 FrameHistory::FrameHistory()
 	: count(0)
@@ -487,8 +486,6 @@ void VisualEngine::initialize(int api, HWND hwnd, int width, int height, int ant
     }
 }
 } // namespace Ogre
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 template class std::vector<float>;
 template void std::sort<float*>(float*, float*);

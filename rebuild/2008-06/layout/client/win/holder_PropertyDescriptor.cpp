@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // 0042b950: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
 #include <string>
@@ -41,7 +42,6 @@ extern "C" void* __fastcall fn_0041a890(void* self, int unusedEdx)
 {
     return new HolderFn((const char*)self + 8);
 }
-
 
 // INFERRED: boost::shared_ptr<T> ctor(T* p): sp_counted_base_impl<T*, checked_deleter<T>> with use=1, weak=1, ptr at +0xc.
 

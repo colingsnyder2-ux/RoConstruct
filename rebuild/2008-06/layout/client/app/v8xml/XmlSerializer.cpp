@@ -1,14 +1,4 @@
-// 2008-06 native XmlSerializer.cpp rows of the application range 0058c000..00590000: the TextXmlParser /
-// and XmlElement.h.
-//   whitespaces  009494e0: initialised 256-byte table (.data; bytes 9, 10, 12, 13 and 32 set, no static initialiser),
-//                read by skipWhitespace 0058cac1, removeTag 0058d22f and findNextToken 0058d2f0.
-// TextXmlParser keeps a std::map<std::string, std::string> at +0x28 (declared `entities` by XmlSerializer.h; parse
-// 0058f6c0 fills it with the legacy hash of each embedded binary content and maps <hash> names through it).
-// read-only v8xml owner header declares the TextXmlWriterWithEmbeddedContent ContentProvider at +0x48, read by
-// serializeNode 0058f3e6 before the getContent call 00561f20.
-//   vtables: TextXmlWriter 0080ea1c (slot 0 serialize 0058e810, slot 1 serializeNode 0058ecb0),
-//   TextXmlWriterWithEmbeddedContent 0081c848 (slot 1 serializeNode 0058f270), TextXmlParser 0080ea28 (slot 0 parse),
-//   XmlParser 00831b40 (stored by XmlParser() 0058f230); XmlWriter is novtable.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8xml/XmlSerializer.h"
 #include "AppUnit58C/base64.hpp"
 #include "reflection/type.h"
@@ -263,11 +253,6 @@ bool endsWithClose(const std::string& test)
 }
 
 #ifndef NATIVE_APPUNIT58C_PENDING
-// Without the static registerContent declaration parse 0058f6c0 is not built; these explicit instantiations emit the
-// templates only parse instantiates in the original (the TextXmlParser +0x28 map: pair constructors 0058d3f0 /
-// 0058d450, _Lbound 0058d6a0, const_iterator::_Dec 0058d6f0, _Buynode 0058d860, _Insert 0058e820, insert 0058ea20,
-// find 0058ef70, insert(iterator, value) 0058eff0, operator[] 0058f5d0; base64<char>::get 0058d900 and _getCharType
-// 0058d530).
 template class std::_Tree<std::_Tmap_traits<std::string, std::string, std::less<std::string>,
 	std::allocator<std::pair<const std::string, std::string> >, false> >;
 template std::istreambuf_iterator<char> base64<char>::get(std::istreambuf_iterator<char>, std::istreambuf_iterator<char>,

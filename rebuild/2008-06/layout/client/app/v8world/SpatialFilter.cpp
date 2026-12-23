@@ -1,5 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
-// 2008-06 native RBX::TreeStage: tree-walk helpers and the assembly-set rows.
 #include <algorithm>
 #include "AppUnit668/TreeStage.h"
 #include "AppUnit66C/AssemblyStage.h"

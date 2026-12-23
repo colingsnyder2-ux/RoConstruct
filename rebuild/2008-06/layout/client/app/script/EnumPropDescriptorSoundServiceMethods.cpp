@@ -1,8 +1,5 @@
-// 005863e0: RBX::Reflection::Value::get<RBX::ContentId>() const.
-// Identity: thiscall ret 4 with a hidden ContentId result (std::string copy + the +0x1c word); type_info compare
-// against 0092bf44 (??_R0?AVContentId@RBX@@@8), any_cast<ContentId> 00586140 on the held any (+4); otherwise a Value
-// copy (any clone, slot 2) and convert<ContentId> 0056eff0 (AppUnit564_2008ValueConvert.cpp). Same template body as
-// ValueGetTextureId_00597e40.cpp / ValueGetMeshId.cpp.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+// 005863e0
 #include "reflection/type.h"
 #include "util/ContentProvider.h"
 #include <boost/any.hpp>
@@ -26,7 +23,6 @@ template<class T> T Value::get() const
 // 0040d290
 
 namespace RBX {
-
 template<> template<>
 inline boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWindowService>() // dnr: inline (select-any) so the header-side implicit copies and this one fold (LNK4006 dup cut)
 {
@@ -38,10 +34,7 @@ inline boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWi
 // 0040d390
 
 namespace RBX {
-
 }
-
-
 
 namespace RBX {
 namespace Reflection {

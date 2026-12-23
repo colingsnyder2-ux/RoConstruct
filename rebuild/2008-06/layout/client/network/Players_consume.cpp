@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: no class headers were provided, so every layout and callee below is reconstructed
 // from the disassembly. Exception-unwind state (the fs:[0] frame) is not reproduced.
 // INFERRED: the five 0x18-byte members at +0x70..+0xd0 are modelled as a head-node container.

@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CChatPrompt.h"
 #include "ChatEnter.h"
 #include "v8datamodel/DataModel.h"
@@ -26,8 +27,6 @@ void CChatPrompt::bind(RBX::DataModel* model, CWnd* host) {
     if (m_hWnd) EnableWindow(players != 0);
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
 CChatPrompt::~CChatPrompt()
 {
     bind(NULL, NULL);
@@ -36,13 +35,7 @@ CChatPrompt::~CChatPrompt()
 ChatEnter::ChatEnter() {}
 ChatEnter::~ChatEnter() {}
 
-// 2008-06 native ChatEnter::process, the GuiTarget::process override of the chat widget (ChatEnter.h).
-// It sits with CChatPrompt in the application range 00411000 (ChatEnter ctor / dtor in ChatEnter.cpp).
-
-// 00411300: thiscall on the GuiTarget subobject (owner at +0x14 = GuiTarget vptr +4, GuiItem focus +8, guiSize +0x10,
-// ChatEnter::owner after them), hidden GuiResponse return, `ret 8`. A KEY_DOWN (10) of SDLK_SLASH (0x2f) posts
-// WM_USER + 0x68 (0x468, CChatPrompt::OnFocusMessage in its message map) to the prompt window (m_hWnd +0x20) and
-// returns GuiResponse::used() {USED, NULL}; anything else returns notUsed() {NOT_USED, NULL}.
+// 00411300
 RBX::GuiResponse ChatEnter::process(const RBX::GuiEvent& event)
 {
 	if (event.eventType == RBX::UIEvent::KEY_DOWN && event.key == SDLK_SLASH)
@@ -52,7 +45,5 @@ RBX::GuiResponse ChatEnter::process(const RBX::GuiEvent& event)
 	}
 	return RBX::GuiResponse::notUsed();
 }
-
-// 2008-06 exact CChatPrompt destructor.
 
 template class boost::shared_ptr<RBX::GuiRoot>;

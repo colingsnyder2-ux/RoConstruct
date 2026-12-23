@@ -1,4 +1,4 @@
-// App COM registration and recovered methods, pending ABI and provider proof.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <afx.h>
 #include "CApp2008.h"
 #include "CRobloxApp.h"

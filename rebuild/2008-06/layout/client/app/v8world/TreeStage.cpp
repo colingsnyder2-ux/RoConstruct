@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNATIVE_KERNEL_STAGE_NUMBERING
 // INFERRED: RBX::TreeStage::ascendToCommonAncestor (placeholder name for 00669090)
 #define NATIVE_KERNEL_STAGE_NUMBERING
@@ -42,8 +43,6 @@ void RBX::TreeStage::ascendToCommonAncestor(Primitive* left, Primitive* right, i
 }
 
 #undef _RELEASEASSERT
-// 2008-06 native RBX::TreeStage::ascend. Flags and includes copied from AppUnit668TreeStage2.cpp, whose
-// reconcile 00669090 is the only caller (four calls); kept in its own unit so reconcile's /Ob2 build does not see it.
 
 namespace RBX
 {
@@ -94,15 +93,13 @@ namespace RBX
 
 	unsigned int stringHash(const std::string&);
 
-	// 00669f60. Target: hash local zeroed, then (&hash, c_str() [_Myres >= 0x10 selects _Ptr], size()) pushed
-	// to the cdecl 00669f10; returns the local.
+	// 00669f60
 
 }
 
 // INFERRED: rsHash (name for 00669f10 chosen from the function's behavior)
 
 namespace RBX {
-
 void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length)
 {
     unsigned int a = 63689;
@@ -116,35 +113,15 @@ void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length)
 
 }
 
-// 2008-06 native RBX::TreeStage member recovery (inactive draft)
-// Lease: family:class_RBX_TreeStage
-// Functions: 00669c70 (onEdgeRemoving), 00669410 (process), 006699a0 (findLightestDownstream)
-//
-// STATUS:
-// - 00669c70 (onEdgeRemoving): 4 variants tried. Logic matches but compiler code layout differs from target.
-//   Blocker: Target places helper call (00669710) linearly between processing path and cleanup, forcing a jump.
-//   Candidate falls through to cleanup directly. Functional behavior identical, byte layout differs (111 vs 121 bytes).
-// - 00669410 (process): 1 variant tried. std::set iterator code generation differs from target's internal _Tree iteration.
-//   Blocker: Target uses explicit _SECURE_SCL iterator validity checks with specific register allocation.
-// - 006699a0 (findLightestDownstream): Already parked (4+ LLM tries). Complex SEH frame and local std::set construction.
-//   Blocker: Target uses full SEH prologue (0x50 stack frame) vs candidate's simplified frame (0x28).
-
 // INFERRED: 005e86a0 - Global function that removes edge from primitive's lists
 extern "C" void __cdecl removeEdgeFromPrimitiveLists(RBX::Edge* e);
 
 namespace RBX
 {
-
-// Superseded drafts (b23 verify): onEdgeRemoving 00669c70, onEdgeRemovingNonJoint 00669710 and process 00669410 are
-// byte-exact in AppUnit668TreeStage2.cpp, so these non-exact copies are kept out of the build to avoid duplicate
-// definitions. Guarding them loses none of this unit's exacts (re-proved).
 #ifdef TREE_STAGE_RECOVERY_SUPERSEDED
-// 00669c70: virtual void onEdgeRemoving(Edge* e) - vftable slot 5
-// Target: 121 bytes. Candidate: 111 bytes (DIFF - layout differs)
+// 00669c70
 void TreeStage::onEdgeRemoving(Edge* e)
 {
-    // ESI = e, EDI = this
-    // Call e->getEdgeType() (vtable slot 3, offset 0xC)
     Edge::EdgeType edgeType = e->getEdgeType();
 
     Joint* joint = 0;
@@ -163,7 +140,6 @@ void TreeStage::onEdgeRemoving(Edge* e)
         // Is a JOINT - cast to Joint to access Joint-specific virtual functions
         joint = static_cast<Joint*>(e);
 
-        // Call joint->getJointType() (vtable slot 5, offset 0x14)
         Joint::JointType jointType = joint->getJointType();
 
         if (jointType < Joint::ANCHOR_JOINT)  // 5 = ANCHOR_JOINT
@@ -223,18 +199,13 @@ void TreeStage::onEdgeRemovingNonJoint(Edge* e)
     (void)e;  // Suppress unused parameter warning
 }
 
-// 00669410: void process() - callgraph-adjacency
-// Target: 323 bytes. Candidate: 210 bytes (DIFF - iterator layout differs)
+// 00669410
 void TreeStage::process()
 {
     // Check dirty flag at +0x14
     if (!dirty)
         return;
 
-    // Iterate through assemblies set at +0x38
-    // Clean each assembly using cleanAssembly (00668f20)
-    // Target uses explicit _Tree iterator with _SECURE_SCL checks:
-    //   _M_head at +0x0, _M_size at +0x4, _M_head._M_left (begin) at +0x10, _M_head._M_parent (end) at +0x14
     for (std::set<Assembly*>::iterator it = assemblies.begin(); it != assemblies.end(); )
     {
         Assembly* assembly = *it;
@@ -263,8 +234,6 @@ void TreeStage::process()
 
 #endif
 
-// 006699a0: Joint* findLightestDownstream(Primitive* p, Primitive*& outLightestPrimitive) - callgraph-adjacency
-// Target: 446 bytes. Candidate: 314 bytes (DIFF - SEH frame and local set layout differs)
-// PARKED: 4+ LLM tries. Complex SEH prologue and stack-allocated std::set.
+// 006699a0
 
 } // namespace RBX

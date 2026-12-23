@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #undef _RELEASEASSERT
 #include "util/Math.h"
@@ -12,10 +13,6 @@ bool Math::isDenormal(float f)                                                  
 		return (LODWORD(f) & 0x7F800000) == 0 && (LODWORD(f) & 0x7FFFFF) != 0;
 	}
 
-	// 2008 body: no denormal test (005dd7d0 compares with _FInf, -_FInf, _FNan and _FSnan only). The evidence names
-	// isNanInfDenorm 005dd7d0 / isNanInfDenormVector3 005dd860 are kept (record_native_app_unit609_2008.py binds
-	// searchUpFine 0061033e to 005dd860 under that name). The variants with the inlined denormal test, 005dd820 (float)
-	// and 005dd8b0 (Vector3), have no declaration in util/Math.h and are not recovered.
 	bool Math::isNanInfDenorm(float f)                                                // 005dd7d0
 	{
 		return f == std::numeric_limits<float>::infinity()
@@ -538,7 +535,6 @@ G3D::uint8 rotationToByteBase(float angle)                                      
 		return byte;
 	}
 
-	// Math::radWrap is not in this unit: 005ded68 calls 005cbec0 (ControllerService range)
 	G3D::uint8 Math::rotationToByte(float angle)                                       // 005ded60
 	{
 		return rotationToByteBase(Math::radWrap(angle));

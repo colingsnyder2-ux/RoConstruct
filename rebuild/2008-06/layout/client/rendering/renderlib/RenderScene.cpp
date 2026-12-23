@@ -1,21 +1,4 @@
-// =============================================================================
-// RenderScene.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/RenderScene.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "axis-vector-negation/G3D/Vector3.h"
 #include "util/Handle.h"
 #include "util/Sound.h"
@@ -80,7 +63,6 @@ namespace RBX
 {
 	namespace Soundscape
 	{
-
 		inline void SoundService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
 			Notifier<RunService, Heartbeat>::disconnect(ServiceProvider::find<RunService>(oldProvider), this);
@@ -157,8 +139,6 @@ struct RenderItem {
 	void* extra;             // +0x3c
 };
 
-// The disassembly shows the caller cleaning the stack (add esp, 8), so this
-// is cdecl. That overrides the __thiscall guess in the task description.
 extern "C" int fn_00548fe0(void* a, G3D::RenderDevice* rd);
 
 // INFERRED: owner class with a pointer array at +0x274 and a count at +0x278

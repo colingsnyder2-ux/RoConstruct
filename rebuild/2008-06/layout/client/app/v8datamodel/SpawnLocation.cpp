@@ -1,7 +1,4 @@
-// Flags (lf10): /I{headers}/variants/part-embedded gives PartInstance its 2008 non-virtual size 0x3e8, so teamColor sits at
-// +0x3e8 as getTeamColor 005d1ba0 / setTeamColor 005d37b0 read it (default include path compiled +0x2d0).
-// 2008-06 native RBX::SpawnLocation and RBX::SpawnerService: one original unit (005d1ba0..005d39f0,
-// SpawnLocation.h and SpawnerService.h.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/SpawnLocation.h"
 #include "v8datamodel/SpawnerService.h"
 #include "v8datamodel/Workspace.h"
@@ -50,12 +47,7 @@ namespace RBX
 	{
 	}
 
-	// 005d2b80 (1084 bytes, ret 0xc; moved from SpawnerServiceSpawnPlayer.cpp: getTeamColor 005d1ba0 is
-	// defined above in this original unit, so it is inlined as in the target; /fp:fast keeps y + 7 in a register).
-	// Player::loadCharacter 004957a0. Callees: find<Workspace> 00491e50, RootInstance::moveToPoint 005909e0
-	// (Vector3(0, 100 [008163a4], 0)), PartInstance::getCoordinateFrame 00598cb0 (+7 [00831db4] on y),
-	// create<ForceField> 005c1520, Instance::setParent 0055a8f0, ServiceProvider::create<DebrisService>(const
-	// Instance*) 005d2b30, DebrisService::addItem 0063bbc0 (fild of duration +0x404 to double).
+	// 005d2b80
 	void SpawnerService::SpawnPlayer(boost::shared_ptr<ModelInstance> model, Network::Player* p)
 	{
 		Workspace* workspace = ServiceProvider::find<Workspace>(this);
@@ -111,9 +103,7 @@ namespace RBX
 		Instance::propArchivable.setValue(this, false);
 	}
 
-	// 005d3490 (448 bytes, ret 4): teamColor +0x3e8 = 0xc2 (BrickColor default), scoped_connection +0x3ec, neutral
-	// +0x400, allowTeamChangeOnTouch +0x401, duration +0x404, then PartInstance::setName 00598c20 with a std::string
-	// built from the class-name array sSpawnLocation itself (push 0x9525cc), not a separate literal.
+	// 005d3490
 	SpawnLocation::SpawnLocation()
 		: neutral(true),
 		  allowTeamChangeOnTouch(false),
@@ -128,18 +118,6 @@ namespace RBX
 		raisePropertyChanged(prop_TeamColor);
 	}
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
-// Retired staging unit. RBX::SpawnerService::SpawnPlayer 005d2b80 now lives in its original unit,
-// inlined as in the target: byte-exact there (with /fp:fast added to that unit; SpawnLocation.cpp kept every baseline
-// exact). Every exact row this unit used to produce is also exact in SpawnLocation.cpp. This file no longer defines
-// anything; it can be removed by the owner.
-
-// 2008-06 native RBX::SpawnLocation touch/registration members of the original SpawnLocation unit 005d1ba0..005d39f0
-// SpawnLocation.h), so the /I{headers}/spawn-touched overlay is no longer used here (the overlay folder is
-// left for its owner to retire). Proposal: move both bodies into SpawnLocation.cpp, their original unit (getTeamColor
-// 005d1ba0 is then inlined through the accessor as in the original).
 
 namespace RBX
 {
@@ -167,10 +145,7 @@ namespace RBX
 		}
 	}
 
-	// 005d37d0 (placeholder func_005d37d0, vtable slot 12): the 2008 body makes no base onServiceProvider call.
-	// event_Touched 00976164 connect 004a3340 (third argument 10), slot ctor 005d2a60, scoped_connection assign
-	// 00595540; create<SpawnerService>() 005d33a0 with RegisterSpawner (list push_back) inlined; find<SpawnerService>()
-	// 00490c30 with UnregisterSpawner (list remove 0062c0c0) inlined.
+	// 005d37d0
 	void SpawnLocation::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		if (oldProvider == NULL)

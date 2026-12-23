@@ -1,6 +1,4 @@
-// 2008-06 native RBX::Workspace members, original unit v8datamodel/Workspace.cpp, 005a01e0..005a66af in
-// the application range 005a0000..005ac000. Built against the native v8datamodel/Workspace.h.
-//
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Camera.h"
 #include "v8datamodel/MouseCommand.h"
@@ -316,9 +314,6 @@ namespace RBX
 		std::for_each(instances->begin(), instances->end(), &wrapper2<false>);
 	}
 
-	// @005a4d90 ??0Workspace@RBX@@QAE@PAVIDataState@1@@Z: not a row of this unit (counted by
-	// workspace-lifetime-profiler-notifier-variant.json). Defined here so that the unit emits the Workspace vtables,
-	// their inline virtuals and adjustor thunks and the NonFactoryProduct / DescribedNonCreatable constructors, as the
 	Workspace::Workspace(IDataState* dataState)
 		: VerbContainer(NULL),
 		  dataState(dataState),
@@ -363,11 +358,7 @@ namespace RBX
 			insertInstances(instances, this, insertMode, promptMode);
 	}
 
-	// 005a3540 (placeholder func_005a3540, `ret 0x2c`: ContentId by value 0x20 + items + insertMode + promptMode; caller
-	// 005a39d0): ServiceProvider::create<ContentProvider> 00465210, getContent 00561f20, TextXmlParser 00415350 on the
-	// stream's rdbuf, parse 0058f6c0, SerializerV2::loadInstances 00593250, insertInstances 005911d0, ~XmlElement
-	// 00413a70, ~TextXmlParser 004147c0. Statement shape of the 2007 analog, which reads the ContentProvider singleton
-	// instead of the service.
+	// 005a3540
 	void Workspace::insertContent(ContentId contentId, std::vector<boost::shared_ptr<Instance>>& items, InsertMode insertMode, PromptMode promptMode)
 	{
 		std::auto_ptr<std::istream> stream = ServiceProvider::create<ContentProvider>(this)->getContent(contentId);
@@ -380,10 +371,7 @@ namespace RBX
 			insertInstances(items, this, insertMode, promptMode);
 	}
 
-	// 005a36e0 (placeholder func_005a36e0): isSimulating +0x3d0, getCamera through the ICameraOwner subobject +0x288,
-	// Camera::alwaysMode 005cc000, scriptContext +0x3f4, pendingScripts +0x3d4 copied into a vector of shared_from
-	// 00618a40 (push_back 00420110), cleared, then std::for_each 005a2800 (placeholder func_005a2800) of
-	// ScriptContext::addScript 005b06c0 over shared_ptr<Script>::get (0071f210). Statement shape of the 2007 analog.
+	// 005a36e0
 	void Workspace::start()
 	{
 		isSimulating = true;
@@ -411,9 +399,7 @@ namespace RBX
 	// (external linkage there); declared here only, the 2008 insertContent below calls it out of line.
 	void append(const boost::shared_ptr<Instance>& item, std::vector<boost::shared_ptr<Instance> >* values);
 
-	// 005a39d0 (414 B, `ret 0x24`): the "InsertContent" reflection target (static
-	// initializer 007f4d73 pushes it into BoundFuncDesc ctor 005a4420). Calls insertContent(contentId, items, 1, 1)
-	// 005a3540, new vector (0x18, 004293d0), shared_ptr ctor 0049a6c0, then append 005a36d0 per item. Statement shape
+	// 005a39d0
 	boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > Workspace::insertContent(ContentId contentId)
 	{
 		std::vector<boost::shared_ptr<Instance> > items;
@@ -433,54 +419,18 @@ namespace RBX
 		render2dItems(adorn);
 	}
 }
-// template rows emitted in this unit (address hints for the probe):
-// @005a1530 ?raise@?$Notifier@VWorkspace@RBX@@VToolChanged@2@@RBX@@IBEXVToolChanged@2@@Z
-// @005a16b0 ??$findFirstChildOfType@VPartInstance@RBX@@@Instance@RBX@@QBEPAVPartInstance@1@XZ
-// @005a1750 ??$findFirstChildOfType@VModelInstance@RBX@@@Instance@RBX@@QBEPAVModelInstance@1@XZ
-// @005a1910 ??$wrapper@$00@RBX
-// @005a1950 ??$wrapper@$0A@@RBX
-// @005a2290 ??$wrapper2@$00@RBX
-// @005a2330 ??$wrapper2@$0A@@RBX
-// @005a4280 ??0?$DescribedNonCreatable@VWorkspace@RBX
-// @005a3b70 ?classDescriptor@?$Described@VWorkspace@RBX
-// @005a07b0 ??0?$NonFactoryProduct@VRootInstance@RBX
-// @005a17f0 ?getClassName@?$NonFactoryProduct@VRootInstance@RBX
 
-// 005a0e40 (placeholder func_005a0e40, 113 B): G3D::Array<shared_ptr<PartInstance> >::~Array (8-byte elements: each
-// shared_ptr released, System::alignedFree 00507d20, data / num / numAllocated zeroed), emitted after joinAllHack
-// 005a0de0 for the three part Arrays of Workspace::step 005a2580 (005a26cb / 005a26f6 / 005a2707 and its unwind
-// funclets 007d2a40..007d2a58). step itself stays out: the 2008 body takes two arguments (`ret 8`) where the read-only
-// Workspace.h declares step(float).
+// 005a0e40
 template G3D::Array<boost::shared_ptr<RBX::PartInstance> >::~Array();
 
-// 005a31b0 (122 B, placeholder func_005a31b0): Creatable<Instance>::create<Flag>(): malloc 0x298, Flag::Flag 00619820
-// with the most-derived flag (push 1), shared_ptr<Flag>(p, Deleter) 005a3100. Only caller the FactoryProduct<Flag>
-// Creator::create 005a3230 (vtable 00833ac0, RTTI .?AVCreator@?$FactoryProduct@VFlag@RBX@@...), which sits in this
-// unit's range: the original Workspace.cpp emitted the Flag creator COMDATs (it includes v8datamodel/Flag.h).
+// 005a31b0
 template boost::shared_ptr<RBX::Flag> RBX::Creatable<RBX::Instance>::create<RBX::Flag>();
-// 005a0930 ??$singleton@PAVModelInstance@RBX@@@RefType@Reflection@RBX@@SAABV012@XZ (registry name): the function-local
-// static RefType at 00976a58 (guard 00976a68), Type constructor 004897a0 ("Object", typeid(RefType) 00934d40, "Ref"),
-// vtable 0082144c, atexit 007fe0a0. Its static and guard sit between the other Workspace-unit statics.
+// 005a0930
 template const RBX::Reflection::RefType& RBX::Reflection::RefType::singleton<RBX::ModelInstance*>();
 
-// 005a23f0: the invoker of boost::function0<double> over
-// bind(&Workspace::<double getter> const, const Workspace*): the boost::function vtable 00833908 {manager 005a1380, invoker
-// 005a23f0}, stored by function0<double>::assign_to 005a2860 (the manager compares typeid 0094ba80
-// `bind_t<double, cmf0<double, Workspace>, list1<value<const Workspace*> > >`). Its real users are the WorkspaceStatsItem
-// constructor 005a5c90 child items (FPS ...) of this unit (005a6509 .. 005a65e7 call 005a2860), not recovered yet
-// (stats/WorkspaceStatsItem.h), so the template instance is emitted by explicit instantiation. The member pointer call
-// goes through the Workspace virtual base pointer at +0x134.
+// 005a23f0
 template struct boost::detail::function::function_obj_invoker0<boost::_bi::bind_t<double, boost::_mfi::cmf0<double, RBX::Workspace>, boost::_bi::list1<boost::_bi::value<const RBX::Workspace*> > >, double>;
 
-// the two sibling invokers of the same WorkspaceStatsItem constructor 005a5c90, identified by the typeids
-// their managers compare (boost::function vtables {manager, invoker}):
-//   005a19e0 (vtable 008338d8 {005a11c0, 005a19e0}, typeid 0094b730
-//     `bind_t<double, double (*)(Profiling::CodeProfiler*), list1<value<Profiling::CodeProfiler*> > >`): the "FPS"
-//     with Workspace +0x428 and the free function 005a02e0). Body: forward the bound pointer, tail-jump the function.
-//   005a23d0 (vtable 008338f8 {005a12e0, 005a23d0}, typeid 0094b940
-//     `bind_t<int, cmf1<int, World, IWorldStage::MetricType>, list2<value<const World*>, value<MetricType> > >`): the
-//     "CtctStageCtcts" .. "MaxTreeDepth" items, `boost::bind(&World::getMetric, world, IWorldStage::...)` (function0<int>
-//     constructor 005a2f50, called at 005a60e9 / 005a613b / 005a618d / 005a61df).
 template struct boost::detail::function::function_obj_invoker0<boost::_bi::bind_t<double, double (*)(RBX::Profiling::CodeProfiler*), boost::_bi::list1<boost::_bi::value<RBX::Profiling::CodeProfiler*> > >, double>;
 template struct boost::detail::function::function_obj_invoker0<boost::_bi::bind_t<int, boost::_mfi::cmf1<int, RBX::World, RBX::IWorldStage::MetricType>, boost::_bi::list2<boost::_bi::value<const RBX::World*>, boost::_bi::value<RBX::IWorldStage::MetricType> > >, int>;
 template struct boost::detail::function::functor_manager<boost::_bi::bind_t<int, boost::_mfi::cmf1<int, RBX::World, RBX::IWorldStage::MetricType>, boost::_bi::list2<boost::_bi::value<const RBX::World*>, boost::_bi::value<RBX::IWorldStage::MetricType> > >, std::allocator<boost::function_base> >;

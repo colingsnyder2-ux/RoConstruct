@@ -1,16 +1,6 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded
 #undef _RELEASEASSERT
-// 2008-06 RBX::JointInstance IRenderable rows of the v8datamodel/JointInstance.cpp unit, built against the
-// native v8datamodel/JointInstance.h (the getset factories of the same unit are in
-// AppUnit5E0JointReflection.cpp): shouldRender3dAdorn 005e27a0.
-//
-// The 2008 JointInstance carries the AutoJoint parts (boost::weak_ptr<PartInstance> at +0x140 / +0x148, joint at
-// +0x150; see native v8datamodel/JointInstance.h): part getters 005e2a10 / 005e2a70, askSetParent 005e3790 and
-// render3dAdorn 005e2af0 (IRenderable +0x130 this; Primitive embedded in PartInstance at +0x228).
-// Lifecycle rows: setPart 005e2cd0, JointInstance(Joint*) 005e3870, ~JointInstance 005e2e10 (both byte-identical with
-// relocations masked; the identity registry names the +0 vtable 0083e354 ??_7JointInstance@RBX@@6B@, while this
-// compile gives that unqualified name to the IRenderable vtable at +0x130, 0083e2bc, as VelocityMotor's 00842cbc), and
-// onAncestorChanged 005e3a80 (the 2008 KERNEL_STAGE value through the opt-in kernel-stages IStage).
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "v8world/World.h"
@@ -87,9 +77,7 @@ namespace RBX
 		}
 	}
 
-	// 005e3870: DescribedNonCreatable() (005e37d0, ICF-shared), IRenderable, the part[] weak_ptr pair (eh vector
-	// constructor 005e27d0 / 005576e0), joint +0x150, Joint::setJointOwner 006454a0 (IJointOwner base at +0x140), then
-	// both parts from the joint primitives (+0xc / +0x10, PartInstance::fromPrimitive 00599f80, shared_from 00618a40).
+	// 005e3870
 	JointInstance::JointInstance(Joint* joint)
 		: joint(joint)
 	{
@@ -133,12 +121,8 @@ namespace RBX
 		}
 	}
 
-	// 005e3a80: Instance::onAncestorChanged 0055acc0; old world through IPipelined::getWorld (inline: currentStage +0x4,
-	// IStage slot 1 == KERNEL_STAGE 7 -> upstream +0x4, IWorldStage world +0xc); a parent that is a plain Instance
-	// (0040ad80, descriptor compare 0056fe10) uses ServiceProvider::find<Workspace> 00491e50 and its world (+0x2e4),
-	// anything else Workspace::getWorldIfInWorkspace 005a3390; then World::removeJoint 005ea3a0 / insertJoint 005ea320.
 	// Built with the 2008 StageType values of the opt-in kernel-stages IStage (native-flags): the original
-	// compares with `cmp eax, 7`.
+	// 005e3a80
 	void JointInstance::onAncestorChanged(const AncestorChanged& event)
 	{
 		Instance::onAncestorChanged(event);
@@ -239,7 +223,6 @@ void AggregateChunkTail::sub_004b15e0()
     ::operator delete(allocation);
     finish();
 }
-
 
 namespace RBX { template RBX::FactoryProduct<class RBX::Motor,class RBX::JointInstance,RBX::sMotor>::FactoryProduct(Joint*); }
 
@@ -370,9 +353,6 @@ namespace RBX
 struct Matrix3;
 
 // 0040d210 ??$create@VClasses@Metadata@Reflection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VClasses@Metadata@Reflec: explicit template instantiation
-
-// Snap/Weld constructors 005e4600, 005e4710 (Snap) and 005e4810, 005e44f0 (Weld): byte-exact. The DescribedCreatable base
-// has no body of its own in 2008; the class name is set from the ctor (setName(sX)) after the vtable chain.
 
 namespace RBX {
 // Template base follows the JointInstance.h declaration (binary RTTI binds DescribedCreatable<Snap, JointInstance, sSnap>).

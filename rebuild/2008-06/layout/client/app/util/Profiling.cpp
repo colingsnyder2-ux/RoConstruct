@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define RBX_PROFILING_MARK_NOINLINE // 2008 calls Mark::Mark 005c3f80 / ~Mark 005c42d0 out of line here
 #include "ProfiledRakPeer.h"
 #include "util/Profiling.h"
@@ -162,7 +163,6 @@ namespace RBX
 #endif
 
 namespace {
-
 typedef std::vector<void*> tss_slots;
 typedef std::vector<boost::function1<void, void*>*> tss_data_cleanup_handlers_type;
 
@@ -317,7 +317,6 @@ tss_slots* get_slots(bool alloc)
 } // namespace
 
 namespace boost {
-
 namespace detail {
 void tss::init(boost::function1<void, void*>* pcleanup)
 {

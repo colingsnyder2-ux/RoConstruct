@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
 #include "tool/ToolsArrow.h"
 #include "tool/DragTool.h"
@@ -82,20 +83,6 @@ namespace RBX
 
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
-// 2008-06 native ServiceProvider::find / create for FilteredSelection<Instance>. 00617340 (174 B, registry
-// placeholder func_00617340): the service-array lookup (call_once 00557330 with the index initializer 00616400 and its
-// once_flag 0097bf00, doGetClassIndex 00616240 guarded by 0097bef8, serviceArray +0x190 (+0x19c / +0x1a0, 8-byte
-// shared_ptr elements), resize 004124c0 when too short). Its only caller 006173f0 (create<FilteredSelection<Instance>>:
-// Creatable<Instance>::create 00616ee0 allocating 0x154 and constructing the FilteredSelection<Instance> of vtable
-// 00843b0c (RTTI .?AV?$FilteredSelection@VInstance@RBX@@@RBX@@), then Instance::setParent 0055a8f0). The template bodies
-// which instantiates the ModelInstance / PVInstance copies; no unit instantiated the Instance one.
-// find (174 B), create (228 B), doGetClassIndex (91 B), getClassIndex (23 B) and Creatable::create (120 B) compile
-// byte-identical (relocations masked) but stay uncredited: each has many relocation-masked twins and the references that
-// tell them apart (the once_flag 0097bf00, the index guard 0097bef8, the placeholders 00616240 / 00616400, and 00616ee0,
-// which the registry names create<Glue>) carry no registry names. Registry proposal in the earlier notes.
-
 namespace RBX {
 template<class Class> size_t ServiceProvider::doGetClassIndex() {
     static size_t index = newIndex();
@@ -114,8 +101,6 @@ template<class Class> Class* ServiceProvider::find() const {
         Class* service = static_cast<Class*>(serviceArray[index].get());
         if (service) return service;
     }
-    // These two original specializations have no class-name fallback.
-    // The unreachable tail preserves their original exception-handling codegen.
     if (true) return NULL;
     boost::shared_ptr<Instance> item;
     if (!item) return NULL;
@@ -136,7 +121,6 @@ template<class Class> Class* ServiceProvider::create() const {
 }
 // 006173f0
 }
-
 
 // 00616da0: explicit instantiation of the class the body at 00616da0 stores the vftable of (RTTI identity)
 

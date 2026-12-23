@@ -1,4 +1,4 @@
-// Inactive native recovery of RBX::Accoutrement and RBX::Hat.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Workspace.h"
@@ -294,12 +294,6 @@ namespace RBX
 	}
 }
 
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
-
-// 2008-06 native RBX::Accoutrement members, original unit v8datamodel/Accoutrement.cpp, 005b0820..005b2ebf in
-// the application range 005b0000..005bc000. Built against the native v8datamodel/Accoutrement.h.
-//
-
 namespace RBX
 {
 	// Property descriptors of the unit (static initializers 007f4fb0..007f5190, counted by appearance-working.json);
@@ -312,11 +306,6 @@ namespace RBX
 	extern Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentRight;
 	extern Reflection::PropDescriptor<Accoutrement, int> prop_BackendAccoutrementState;
 
-	// @005b0840: name_name 00975338, findAttribute 0057c2b0, getValue 0057c360, "BackendAccoutrementState" 00834a0c,
-	// Instance::readProperty 00559170
-	// Exact with the public Name::name member read directly: through the inline Name::toString() (marked "guess" in
-	// util/Name.h) the string pointer lands in eax and binder in edx, the original has them in edx / eax.
-	// `attrib && getValue && toString() ==` condition (identical codegen, same swap).
 	void Accoutrement::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
 	{
 		const Name* name = NULL;
@@ -476,8 +465,6 @@ namespace RBX
 	}
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
 namespace RBX
 {
 	// INFERRED: askSetParent is defined inline in Accoutrement.h (ICF-folded with askAddChild at 00565ff0).
@@ -488,7 +475,6 @@ namespace RBX
 // 005b1e50
 
 namespace RBX {
-
 // INFERRED: noinline like downFrom_InCharacter in Accoutrement.cpp; the exe calls 005b1e50 from setDesiredState, joined into one TU MSVC inlines it.
 __declspec(noinline) void Accoutrement::upTo_InCharacter()
 {
@@ -505,7 +491,6 @@ __declspec(noinline) void Accoutrement::upTo_InCharacter()
 // INFERRED: assumes the real header declares a virtual ~Accoutrement() that can be defined here.
 
 namespace RBX {
-
 } // namespace RBX
 
 // INFERRED: the target is a compiler-generated adjustor thunk
@@ -515,7 +500,6 @@ namespace RBX {
 // INFERRED: the header was not visible; I assumed it declares the destructor.
 
 namespace RBX {
-
 } // namespace RBX
 
 // INFERRED: the target is the compiler-generated adjustor{16} thunk
@@ -523,11 +507,9 @@ namespace RBX {
 // secondary-base vtable slot. Defining the real destructor out of line makes
 // the compiler emit the deleting-destructor and its adjustor thunk.
 namespace RBX {
-
 } // namespace RBX
 
 namespace RBX {
-
 } // namespace RBX
 
 // INFERRED: getActiveDocDataModel (name for 004306c0 chosen from the function's behavior)

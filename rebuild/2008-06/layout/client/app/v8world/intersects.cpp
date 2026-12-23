@@ -1,21 +1,4 @@
-// =============================================================================
-// intersects.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8world/intersects.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: the target inlines G3D::Array::append (recursive in the vendor header, so the compiler normally leaves it out of
 #define inline __forceinline
 #include <G3D/Array.h>
@@ -25,7 +8,6 @@
 
 namespace RBX
 {
-
 	// the first one that is still in use. INFERRED name (the 2007 SpatialHash has no tree levels).
 	void SpatialHash::removeTreeChild(int level, const Vector3int32& grid)
 	{
@@ -95,7 +77,6 @@ bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b)
 
 namespace RBX
 {
-
 	struct CellBounds { G3D::Vector3 lo, hi; CellBounds(const G3D::Vector3& l, const G3D::Vector3& h) : lo(l), hi(h) {} };   // INFERRED: six floats at +0..0x14
 
 	CellBounds sub_006594b0(int shift, const G3D::Vector3& value)

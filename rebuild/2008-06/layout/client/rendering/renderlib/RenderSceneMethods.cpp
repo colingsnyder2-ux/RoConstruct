@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/RenderSceneRender2008.h"
 #include <GLG3D/RenderDevice.h>
 #include "ViewNew/RenderBaseMesh.h"
@@ -58,12 +59,6 @@ namespace RBX
 		}
 	}
 }
-
-// 2008-06 native RBX::Render::RenderScene::computeProxyArrays 00504b60 and render 00504bf0 (vftable 00827454 slot 5;
-// 2008-06 bodies follow call for call: RenderStats Stopwatches at +0x30 + 0x58 * n (sort +0xe0, cpuRenderTotal +0x138,
-// cpuShadow +0x190, computeProxyArrays +0x1e8; tick 00511cf0 / tock 00511df0), diffuseProxyCount +0x250, the int
-// fastClear calls are the out-of-line clearProxyArrays 00504b00 (RenderSceneClearProxy_00504b00.cpp).
-// Declarations: RenderLib/RenderSceneRender2008.h.
 
 namespace RBX
 {
@@ -244,10 +239,6 @@ namespace RBX
 	}
 }
 
-// 2008-06 native RenderLib Profiler.cpp unit: RBX::Render::SpecData and its helpers, 00501180..00501c2f.
-// original rdtsc inline asm. Profile: document-swap flags + /fp:fast (without it the constructor spills the
-// conditional shaderModel through a stack temporary: 333 / 325 B).
-
 namespace RBX
 {
 	namespace Render
@@ -418,7 +409,6 @@ namespace RBX
 
 			return memoryStatus.dwTotalPhys;
 		}
-
 
 	}
 }

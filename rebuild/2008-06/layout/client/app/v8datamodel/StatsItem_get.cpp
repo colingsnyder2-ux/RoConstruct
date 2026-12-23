@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /GS- /EHsc /MD
 struct StatsItem
 {
@@ -14,5 +15,5 @@ float StatsItem::get() const
         return g_value;
     return 0.0f;
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

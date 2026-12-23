@@ -1,10 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast
-// RenderFix2008: RenderScene::render.
-// Stand-in callees bridged to canonical equivalents by target call-site identity (reloc alignment
-// vs target disasm). Body stripped from RenderSceneNew2008.cpp (live + layout snapshot RenderlibMiscM).
-// roc-lang: cpp
-// roc-cl: 21022
-// roc-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast
 #include <algorithm>
 #include <cassert>
 #include <bitset>
@@ -440,7 +435,6 @@ void RBX::RenderNew::RenderScene::render(VisualEngine* ctx, const GCamera* pose)
         NativeLevel* material = dynamic_cast<NativeLevel*>(&chunk->getMaterial()->getLevel(0));
  {
  if(material && nativeField<MaterialPtr>(material,0x2c).isNull()){
-
     char name[8];
     _snprintf(name, 8, "m%d", nativeMaterialId++);
     nativeField<MaterialPtr>(material, 0x2c) = MaterialManager::getSingleton().create(name, "General");

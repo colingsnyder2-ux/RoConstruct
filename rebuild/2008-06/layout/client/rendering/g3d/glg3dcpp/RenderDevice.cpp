@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: the disassembly reads [ebp+8] and [ebp+0xc], so this is a cdecl
 // function taking two stack arguments (an object and a RenderDevice*),
 // even though the task header says 0 stack dwords.
@@ -5,10 +6,8 @@
 struct RenderDeviceOpaque;
 struct IndexHolder;
 
-// DataStructures::List<RegisteredCommand>::Size (thiscall, ecx = list), 0x00442cd0
 extern "C" unsigned int __fastcall fn_00442cd0(void* list, int unusedEdx);
 
-// G3D::RenderDevice::sendIndices<int>(Primitive, const Array<int>&) (thiscall), 0x005029c0
 extern "C" void __fastcall fn_005029c0(RenderDeviceOpaque* rd, int unusedEdx, int primitive, void* indexArray);
 
 // INFERRED: global byte flag at 0x009738a1 (a skip/disable flag)

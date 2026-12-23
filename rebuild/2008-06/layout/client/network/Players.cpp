@@ -1,10 +1,4 @@
-// 2008-06 native RBX::Network::Players::chat 0049cb30. The Players unit is NetworkPlayers.cpp (its funcChat
-// BoundFuncDesc 009704d8 binds this member); this body is kept in its own unit. Declaration in
-// read from the target: runtime_error 00409d50 ("No local Player to chat from" 00822ad4), BitStream 004a5090,
-// operator<<(uchar) 004a6350 with 0x51 (2008 ID_CHAT_ALL), GuidItem<Instance>::registerGuid 0049bba0, operator<<(const
-// std::string&) 004a6560, operator<<(int) 004a61a0, peer slot 0x34 Send(HIGH_PRIORITY, RELIABLE, channel 2,
-// UNASSIGNED_SYSTEM_ADDRESS 00937854, broadcast), ChatMessage(const char*, shared_ptr<Player>) 00496c20, copy 00496480,
-// Notifier<Players, ChatMessage>::raise 00496d90, ~ChatMessage 004963c0.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8tree/Instance.h"
 #include <RakPeer.h>
 #include <PluginInterface.h>
@@ -143,7 +137,6 @@ namespace RBX
 {
 	namespace Network
 	{
-		// Players ctor 0049bdc0 allocates 8 bytes; owner pointer is at +4 and adapter OnReceive is vtable slot 5.
 		class Players::Plugin : public PluginInterfaceAdapter<Players>
 		{
 		public:
@@ -170,10 +163,7 @@ namespace RBX
 			peer = NULL;
 		}
 
-		// 00495e60 / 00495e70: 5-byte tail jumps (jmp 0049fe20 Client::clientIsPresent / jmp 004a40d0
-		// Server::serverIsPresent) in the Players unit. backendProcessing 00495eb0, frontendProcessing 00495e80,
-		// canReportAbuse 00496390 and onChildAdded 0049dc70 / onChildRemoving 0049daa0 call 0049fe20 / 004a40d0
-		// directly, as this source does.
+		// 00495e60
 		bool Players::clientIsPresent(const Instance* context, bool testInDatamodel)
 		{
 			return Client::clientIsPresent(context, testInDatamodel);
@@ -393,32 +383,6 @@ namespace RBX
 	}
 }
 
-// OnReceive 0049d770 (ID_CHAT_ALL branch) only; thiscall ret 4 (const ChatMessage&). Body read from the target: list
-// insert at begin (_Buynode 00497860, _Incsize 00496ff0) = chatHistory.push_front (+0x178), then while size (+0x190) >
-// (unsigned) GameSettings::singleton() 0044bee0 ->chatHistory (+0x130) erase(--end()) 00498870 (= pop_back), then a
-// by-value copy 00496480 for Notifier<Players, ChatMessage>::raise 00496d90 (+0x130), then the Player "Chatted" signal
-// BLOCKED (guard): native Network/Player.h (not this batch's file) does not declare the signal; NetworkPlayer.cpp
-// defines it as a file-static `event_Chatted` (0096fca0). Proposal: declare
-// `static Reflection::SignalDesc<Player, void(std::string, boost::shared_ptr<Instance>)> event_Chatted; // 0096fca0`
-// in Player (public) with the NetworkPlayer.cpp definition made the member's, and define
-// PLAYER_HEADER_DECLARES_EVENT_CHATTED. Measured (scratch copy of Network/Player.h with that declaration):
-// 318 B, byte-identical to 0049d630 (relocs masked).
-//
-// 0049d770 Players::OnReceive (Players.h; caller PluginInterfaceAdapter<Players>::OnReceive 0049df50). Body read from
-// the target (805 B): switch on packet->data[0]: 0x52 (abuse report; tested second) and 0x51 (ID_CHAT_ALL), any other id
-// returns true. Both cases are try/catch(std::exception&) blocks printing "Players::OnReceive packet %d: %s" (00822b38,
-// MESSAGE_ERROR) through StandardOut::singleton() 00569620 / print 005693a0, and return false. Chat: BitStream(data,
-// length, false) 004a5120, IgnoreBits(8) 004a5470, >> string 004a6610, Name::lookup 00554180, >> int 004a6250, the
-// GuidItem<Instance> registry lookup 0049ba80, >> message; unknown player: MESSAGE_WARNING "Chat message from unknown
-// Player %s %s" (00822b10) with systemAddress.ToString(true) 004a98b0; player->getParent() (+0x104) == this: ChatMessage
-// (message.c_str(), shared_from_polymorphic_downcast<Player>) 00496c20, addChatMessage 0049d630, peer slot 0x38
-// Send(data, length, HIGH_PRIORITY, RELIABLE, 2, systemAddress, true). Abuse report: if (abuseReporter) BitStream,
-// IgnoreBits(8), AbuseReport 00499320, >> submitterID, >> allegedAbuserID, >> comment, AbuseReporter::add 0049c710.
-// BLOCKED (guard): additionally needs the 0049ba80 declaration in core util/GuidItem.h (the NATIVE_GUID_REGISTRY_LOOKUP
-// proposal of AppUnit49C_2008IdSerializerTemplates.cpp: `static bool lookupByGuid(const Guid::Data& id, T*& item);`).
-// Measured (scratch Player.h + GuidItem.h): 805 B, same instructions; only the frame differs (sub esp 0x68 vs
-// 0x64, one extra 4-byte slot: the original reuses the dead `player` slot +0x60 for the ChatMessage argument's esp save,
-// and the catch-block StandardOut temporaries sit at +0x28/+0x20/+0x34 instead of +0x38/+0x30/+0x1c). Near miss.
 #ifdef PLAYER_HEADER_DECLARES_EVENT_CHATTED
 #include "v8datamodel/GameSettings.h"
 #include "util/standardout.h"
@@ -529,16 +493,7 @@ namespace RBX
 {
 	namespace Network
 	{
-
 } }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
-// 2008-06 native Reflection::BoundFuncDesc<Class, Function, N> explicit instances with Value::set<T> inlined (value-set-inline
-// overlay of reflection/type.h): execute() and the
-// private call<ReturnType>() members of the descriptors whose original bodies sit in the owner units
-// (Server 004a49a0, Instance 0055a300, Lighting 005e15d0/005e1700, PartInstance 0059d050, ScriptContext 005ada90,
-// ones of the native reflection/reflection.h (0..2 arguments); explicit class instantiation emits execute + call.
 
 using namespace RBX;
 using namespace RBX::Reflection;
@@ -595,7 +550,6 @@ template class BoundFuncDesc<Workspace, void(boost::shared_ptr<const std::vector
 template class BoundFuncDesc<BodyPosition, G3D::Vector3(void), 0>;
 template class BoundFuncDesc<BodyVelocity, G3D::Vector3(void), 0>;
 
-// ---- merged from Players_OnReceive.cpp ----
 namespace RBX
 {
 	namespace Network

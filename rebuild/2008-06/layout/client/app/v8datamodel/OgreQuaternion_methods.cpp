@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: no Ogre header is visible, so the types are declared opaquely here.
 namespace Ogre {
     class Radian;
@@ -34,7 +35,6 @@ extern "C" Ogre::Quaternion* __fastcall fn_00540660(AxisAngleHolder* self, int u
 extern "C" void __fastcall fn_005428f0(void* self, int unusedEdx);
 
 namespace Wml {
-
 template <class Real>
 class ConvexHull2 {
 public:

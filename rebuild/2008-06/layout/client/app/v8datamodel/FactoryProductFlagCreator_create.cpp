@@ -1,4 +1,4 @@
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // 005a3230 ?create@Creator@?$FactoryProduct@VFlag@RBX@@VTool@2@$1?sFlag@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boost@@XZ: explicit template instantiation
 #include "v8datamodel/Flag.h"
 #include "v8datamodel/Tool.h"

@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /I{headers}/../layout/client/network/raknet30/source /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../layout/libraries/raknet30-2008/Source /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../layout/libraries/raknet30-2008/Source
 #include "RakPeer.h"
 #include "RakNetDefines.h"
@@ -57,9 +58,7 @@ void RakPeer::SetPerConnectionOutgoingBandwidthLimit(unsigned maxBitsPerSecond)
 #endif
 
 #ifdef _COMPATIBILITY_1
-//
 #elif defined(_WIN32)
-//
 #elif defined(_COMPATIBILITY_2)
 #include "Compatibility2Includes.h"
 #include <stdlib.h>
@@ -300,7 +299,6 @@ Packet* RakPeer::AllocatePacket(unsigned dataSize)
 
 void RakPeer::ApplyNetworkSimulator( double maxSendBPS, unsigned short minExtraPing, unsigned short extraPingVariance)
 {
-
 	if (remoteSystemList)
 	{
 		unsigned short i;
@@ -485,7 +483,6 @@ SystemAddress RakPeer::GetInternalID( const SystemAddress systemAddress ) const
 		return mySystemAddress;
 	else
 	{
-
 #if !defined(_COMPATIBILITY_1)
 		SystemAddress returnValue;
 		RemoteSystemStruct * remoteSystem = GetRemoteSystemFromSystemAddress( systemAddress, false, true );
@@ -640,9 +637,7 @@ void RakPeer::AddPacketToProducer(Packet *p)
 #endif
 
 #ifdef _COMPATIBILITY_1
-//
 #elif defined(_WIN32)
-//
 #elif defined(_COMPATIBILITY_2)
 #else
 #endif
@@ -710,7 +705,6 @@ void* UpdateNetworkLoop( void* arguments )
 	return 0;
 }
 
-// 2008 native headers, with simulator fields; complete ABI and runtime unverified.
 #define alloca _malloca
 /// \file
 ///
@@ -738,9 +732,7 @@ void* UpdateNetworkLoop( void* arguments )
 #endif
 
 #ifdef _COMPATIBILITY_1
-//
 #elif defined(_WIN32)
-//
 #elif defined(_COMPATIBILITY_2)
 #else
 #endif
@@ -1027,9 +1019,7 @@ bool RakPeer::HandleRPCPacket( const char *data, int length, SystemAddress syste
 #endif
 
 #ifdef _COMPATIBILITY_1
-//
 #elif defined(_WIN32)
-//
 #elif defined(_COMPATIBILITY_2)
 #else
 #endif
@@ -1222,7 +1212,6 @@ bool RakPeer::RPC( const char* uniqueID, const char *data, unsigned int bitLengt
 			((reliability==RELIABLE || reliability==RELIABLE_ORDERED || reliability==RELIABLE_SEQUENCED) ||
 			RakNet::GetTime() < stopWaitingTime))
 		{
-
 			RakSleep(30);
 
 			if (routeSend==false && ValidSendTarget(systemAddress, broadcast)==false)
@@ -1269,7 +1258,6 @@ bool RakPeer::RPC( const char* uniqueID, const char *data, unsigned int bitLengt
 	return true;
 }
 
-// 2008 native headers, with simulator fields; complete ABI and runtime unverified.
 #define alloca _malloca
 /// \file
 ///
@@ -1297,9 +1285,7 @@ bool RakPeer::RPC( const char* uniqueID, const char *data, unsigned int bitLengt
 #endif
 
 #ifdef _COMPATIBILITY_1
-//
 #elif defined(_WIN32)
-//
 #elif defined(_COMPATIBILITY_2)
 #else
 #endif
@@ -1436,9 +1422,7 @@ bool RakPeer::SendImmediate( char *data, int numberOfBitsToSend, PacketPriority 
 #endif
 
 #ifdef _COMPATIBILITY_1
-//
 #elif defined(_WIN32)
-//
 #elif defined(_COMPATIBILITY_2)
 #else
 #endif
@@ -1658,7 +1642,6 @@ bool RakPeer::RunUpdateCycle( void )
 	if (rcsFirst)
 		requestedConnectionList.CancelReadLock(rcsFirst);
 
-
 	// remoteSystemList in network thread
 	for ( remoteSystemIndex = 0; remoteSystemIndex < maximumNumberOfPeers; ++remoteSystemIndex )
 	//for ( remoteSystemIndex = 0; remoteSystemIndex < remoteSystemListSize; ++remoteSystemIndex )
@@ -1696,8 +1679,6 @@ bool RakPeer::RunUpdateCycle( void )
 				}
 			}
 
-			// A separate probe, gated on the congestion control having settled: the send rate was
-			// decreased recently, has not been increased recently, and nothing is queued.
 			if (timeMS - remoteSystem->connectionTime < 60000 &&
 				timeNS - remoteSystem->reliabilityLayer.GetLastTimeBetweenPacketsDecrease() < 2000000 &&
 				timeNS - remoteSystem->reliabilityLayer.GetLastTimeBetweenPacketsIncrease() > 2000000 &&
@@ -2105,10 +2086,6 @@ bool RakPeer::RunUpdateCycle( void )
 							outBitStream.Write((MessageID)ID_NEW_INCOMING_CONNECTION);
 							outBitStream.Write(systemAddress.binaryAddress);
 							outBitStream.Write(systemAddress.port);
-							// We turned on encryption with SetEncryptionKey.  This pads packets to up to 16 bytes.
-							// As soon as a 16 byte packet arrives on the remote system, we will turn on AES.  This works because all encrypted packets are multiples of 16 and the
-							// packets I happen to be sending before this are less than 16 bytes.  Otherwise there is no way to know if a packet that arrived is
-							// encrypted or not so the other side won't know to turn on encryption or not.
 							SendImmediate( (char*)outBitStream.GetData(), outBitStream.GetNumberOfBitsUsed(), SYSTEM_PRIORITY, RELIABLE, 0, systemAddress, false, false, RakNet::GetTimeNS() );
 
 							if (alreadyConnected==false)
@@ -2152,8 +2129,6 @@ bool RakPeer::RunUpdateCycle( void )
 
 	return true;
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 void RakPeer::SecuredConnectionConfirmation( RakPeer::RemoteSystemStruct * remoteSystem, char* data )
 {
@@ -2389,8 +2364,6 @@ extern "C" void fn_004c6710(unsigned int*& x)
         x = y;
     }
 }
-
-// 2008-06 native RSACryptDtor: RakNet 3.0 big::RSACrypt<8> destructor; 004c0750 is the thunk tail-jumping to reset (004bd860).
 
 static const int MAX_OFFLINE_DATA_LENGTH=400;
 using namespace RakNet;

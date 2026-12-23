@@ -1,19 +1,4 @@
-// 2008-06 RBX::DxUserInput (004675e0..004690f0): DirectInput 8 keyboard/mouse input source. Inactive native unit.
-// Byte-exact against the target (native-asm --obj, relocations masked): 00467530 00467550 004675e0 00467720 004677f0
-// 00467a90 00467bf0 00467c50 00467cb0 00468050 004680c0 00468520 004689c0 00468a60 00468b20 00468e70 00469070 00469080
-// 00469090 and the deleting destructor 004690d0.
-// Close but not exact (see comments at each body): 00467670 00467ad0 00467b50 (the target multiplies by a dword 0.5f
-// loaded into a register; every source form tried here makes MSVC load a qword constant and fimul one operand),
-// 00467880 (target calls the imported std::string::c_str), 00467f10 (stack frame), 004684a0 (UIEvent temporaries),
-// 00468e90 (472 = 472 bytes: the redundant DirectInput test comes from the inlined by-reference release
-// helper; the only remaining difference is the Stepped removeListener offset, 0x170 in the target vs 0x150 here,
-// because the core util/RunStateOwner.h RunService places that Notifier at 0x150).
-// 00467a00 postEvent: exact (through the header's func_00577460 conduit).
-// Not recovered: 004681b0 processKeyboard (guarded), 004685b0 processMouse (near miss), 00467d50, 00468b90 window message handler,
-// 004690f0 constructor: recovered below, byte-identical to the target except the Stepped addListener offset (0x150 here
-// vs 0x170, the native RunService header places that Notifier differently); also built here: DxCriticalSection 004328c0
-// (exact). postEvent / processKeyboard (needs CMainFrame member +0x104) / processMouse / 00468b90 / 00467d50 stay open.
-// (the last two lines of the old list: 004690f0 is no longer open)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/DxUserInput.h"
 #include "v8datamodel/DataModel.h"
 #include "util/Object.h"
@@ -83,10 +68,7 @@ namespace RBX
 			{
 				G3D::Vector2 offset = position - clientRect().center();
 #ifdef DXUSERINPUT_HEADER_RETURNS_VECTOR2_004672E0
-				// 00467670 pushes (&returnSlot esp+0xc, &offset esp+4, -10) and copies the returned eax into +0x60
-				// without zeroing the slot: 004672e0 returns its Vector2 by value through the hidden pointer (header
-				// proposal for util/DxUserInput.h). Measured: 168 = 168 bytes; only the frame is left (target
-				// sub esp,0x20 keeps the Rect2D temporary at esp+0x14 apart from the return slot; here 0x18, shared).
+				// 00467670
 				lastPosition = sub_004672e0(offset, -10);
 #else
 				lastPosition = sub_004672e0(offset, offset, -10);
@@ -134,11 +116,7 @@ namespace RBX
 		return G3D::ReferenceCountedPointer<TextureProxyBase>();
 	}
 
-	// 00467ad0 (116 = 116 bytes; parked). The unit's /fp:fast (evidence: processMouse 004685b0 multiplies by the dword
-	// reciprocal 1/120 and keeps 0.0f on the x87 stack) now loads 0.5f as a dword like the target; the only remaining
-	// difference is one x87 schedule: the target finishes both multiplies (`fmulp st(1); fxch st(1)`) before the first
-	// add, this build adds x first (`fxch st(2)`, then `fmulp`). Rejected: `Vector2(w, h) * 0.5f + lastPosition` and
-	// `lastPosition + Vector2(w, h) * 0.5f` (118 B, `fld x; faddp st(2)`); the earlier per-component form (114 B, fimul).
+	// 00467ad0
 	G3D::Vector2 DxUserInput::getCenteredPosition()
 	{
 		mutex.Lock();
@@ -150,10 +128,7 @@ namespace RBX
 		return result;
 	}
 
-	// 00467b50 (open). Header proposal (util/DxUserInput.h): 004672e0 returns the Vector2 by value through the hidden
-	// pointer (`G3D::Vector2 sub_004672e0(const G3D::Vector2&, int)`; the target adds from the returned eax and never
-	// zero-initializes the temporary). Measured with a trial-only local overload and `half = Vector2(w, h) * 0.5f`:
-	// 148 = 148 bytes, one `lea edx` / `push esi` interleave left.
+	// 00467b50
 	G3D::Vector2 DxUserInput::getBiasedCenterPosition()
 	{
 		mutex.Lock();
@@ -329,15 +304,7 @@ namespace RBX
 		reinterpret_cast<DxUserInput*>(dataModel.get())->func_00577460(event);
 	}
 
-	// 004684a0: mouse button 3 / 4 toggle the drag flag, then the event goes to the DataModel.
-	// The target stores the zero mouseDelta words straight into the event (no Vector2int16 temporary) after the
-	// UIEvent(userInput, eventType, Vector2int16 position, Vector2int16 size) : ..., mouseDelta(0, 0), windowSize(size).
-	// The core util/UIEvent2008.h does not declare that constructor (proposal to its owner). Measured with
-	// a scratch copy of util/UIEvent2008.h holding it (not kept): postMouseEvent 004684a0 and its two inlined copies in
-	// processMouse 004685b0 are then byte-identical (both exact, with CWnd::PostMessage 004112a0 and the processMouse
-	// EH handler 007c36e1). Until the header has it, the five-argument constructor with a Vector2int16(0, 0)
-	// temporary is used (121 B against 113: the temporary is materialized before the window-size call).
-	// 004684a0 is this body; processMouse 004685b0 is defined further below.
+	// 004684a0
 	void DxUserInput::postMouseEvent(int eventType, const G3D::Vector2& position)
 	{
 		if (eventType == 3)
@@ -353,41 +320,9 @@ namespace RBX
 		postEvent(event);
 	}
 
-	// 004681b0 (called only by the Heartbeat poll 004689c0, which the header names
-	// processKeyboard): drain the buffered keyboard data under the DataModel lock. While the main frame exists, a key
-	// press whose virtual key (MapVirtualKeyEx type 1, else sdlKeyToVirtualKey) is PrintScreen posts WM_COMMAND 0x80fc; for
-	// F1, F4, or any key while CMainFrame::state104 is clear, a matching ACCEL entry (type 2 character for non-FVIRTKEY
-	// entries, FSHIFT/FCONTROL/FALT from the SDLMod bits) is posted to the frame as WM_COMMAND instead of a key event.
-	// PENDING (NATIVE_DXUSERINPUT_KEYBOARD_PENDING): the XTP min / max failure is fixed by including CMainFrame.h first
-	// (top of this unit). The only remaining blocker is the core util/MarshaledListener.h, which closes
-	// namespace RBX before the MarshaledListener template (the stray `}` at line 19; proposal to its owner). Batch 39
-	// measured once against a scratch copy of the header tree with that line removed: the unit compiles (101 rows,
-	// no baseline exact lost) and this body is 723 B against 738, the same as the earlier stand-in measurement. Measured with a cast stand-in for the state104 read (trial only, not
-	// kept): 723 vs 738 bytes, same frame (0xa040). Remaining diff: the target walks the DIDEVICEOBJECTDATA array
-	// through &data[i].dwData (`mov ebx,[eax]; mov ebp,[eax-4]`, this build uses the element base), keeps the virtual
-	// key in a stack slot for the accelerator compare (`cmp eax,[esp+0x14]`), and places the PrintScreen post out of
-	// line after the return. Rejected: a materialized `same` bool / BYTE flags / char character (714 B, frame
-	// 0xa03c), `accel.key == vk : accel.key == (char)ch` ternary of comparisons (756 B, sete), a found-index loop
-	// (759 B), and `if (vk != VK_SNAPSHOT) {...} else post` (723 B, more diff lines).
+	// 004681b0
 
-	// 004685b0 (header name processMouse, called only by the Heartbeat poll
-	// 004689c0): drain up to 0x800 buffered DirectInput mouse records (readDeviceData 00467880 on the mouse at +0x178;
-	// a failed read clears mouseAcquired +0x192) and dispatch on DIDEVICEOBJECTDATA::dwOfs through the jump table at
-	// 00468990: DIMOFS_X / DIMOFS_Y (0 / 4) accumulate the wrapped delta (00469340, applyMouseDelta 00467f10), DIMOFS_Z
-	// (8) posts MOUSE_WHEEL_FORWARD / BACKWARD by the sign of dwData * (1 / 120.0f) (float 0081c3e4), DIMOFS_BUTTON0 /
-	// BUTTON1 (0xc / 0xd) post message 0x4bb to the client window (+0x16c, m_hWnd +0x20) and a left / right button
-	// down (dwData 0x80) or up event (postMouseEvent 004684a0). Afterwards, under the DataModel lock, a non-zero delta
-	// goes to Workspace::onWrapMouse 005a0220 (workspace +0x204) and posts MOUSE_DELTA then MOUSE_MOVE; a move without
-	// delta posts MOUSE_MOVE only.
-	// no longer guarded. v8datamodel/Workspace.h (onWrapMouse 005a0220) now compiles here through the
-	// include-path profile /I{headers}/variants/uievent-native, whose util/UIEvent.h forwards to util/UIEvent2008.h, so the
-	// target reloads the window pointer into eax as the inline afxwin.inl body does). Remaining difference
-	// (1050 B against 1026): only the two inlined postMouseEvent copies after the loop, which materialize the
-	// Vector2int16(0, 0) delta temporary (see 004684a0 above: the core util/UIEvent2008.h lacks the
-	// position / size constructor); with that constructor in a scratch header copy this body is byte-identical.
-	// Rejected earlier: the source case order X/Y, Z, BUTTON0, BUTTON1 (1022 B, button tails merged, qword constants
-	// before /fp:fast).
-	// 004685b0 is this body (processMouse; postMouseEvent is 004684a0 above).
+	// 004685b0
 	void DxUserInput::processMouse()
 	{
 		DWORD count = 0x800;
@@ -560,12 +495,6 @@ namespace RBX
 		lastPosition = G3D::Vector2::zero();
 	}
 }
-
-// 2008-06 004672a0..00467497: the out-of-line RBX::UIEvent window-size constructor and three DxUserInput client-rect
-// helpers. Every caller (DxUserInput 00467ad0 / 00467f10 / 004684a0 / 00468b90) calls them out of line, so they come
-// from a translation unit other than DxUserInput.cpp (defined there, /Ob2 would expand them into those callers).
-// Formerly this file held a analog of 004672a0 (a volatile-field struct named CSettingsDialog); it is replaced
-// by the real constructor, identified from util/UIEvent2008.h (0x14-byte event, windowSize +0x10) and its callers.
 
 namespace RBX
 {
@@ -964,11 +893,8 @@ void __cdecl sub_0046a100(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& 
     sub_0046a010(a, b, c, d, 6, 0.0f);
 }
 
-// ---- merged from DxUserInput_processMessage.cpp ----
-
 namespace RBX
 {
-
 	// tl: RBX::DxUserInput::readDeviceData defined in layout/client/win/DxUserInput.cpp (LNK4006 dup cut)
 
 	void DxUserInput::processMessage(unsigned int message, int wParam, long lParam)

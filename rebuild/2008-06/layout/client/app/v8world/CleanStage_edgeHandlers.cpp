@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern "C" char g_0083a5d8[];   // INFERRED: unnamed global at 0x0083a5d8 in the original
 extern "C" char g_0083a5e8[];   // INFERRED: unnamed global at 0x0083a5e8 in the original
 extern "C" char g_0083a5f8[];   // INFERRED: unnamed global at 0x0083a5f8 in the original

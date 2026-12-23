@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 namespace RBX {
 class ICameraOwner { public: virtual void f(); };
 class Instance {
@@ -18,5 +19,5 @@ ICameraOwner* Camera::getCameraOwner() {
     return 0;
 }
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

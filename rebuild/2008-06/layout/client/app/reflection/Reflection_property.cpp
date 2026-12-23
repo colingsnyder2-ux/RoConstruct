@@ -1,10 +1,4 @@
-// 2008-06 native RBX::Reflection::EnumDescriptor registry members (flags copied from EnumDescriptorLifetime.cpp, the
-// sibling unit holding ~EnumDescriptor 0056c080). The core reflection/enumconverter.h declares the constructor and
-// the two private static registries out of line; none of them had a native body.
-// Identity: registry ??0EnumDescriptor@Reflection@RBX@@IAE@PBDABVtype_info@@@Z (0056c590);
-// ?allEnums@EnumDescriptor@Reflection@RBX@@CAAAV?$vector@PBVEnumDescriptor@... (0056bf90). 0056c520 carries the
-// COMDAT-folded registry name ?dictionary@Name@RBX@@ but it is the map accessor the constructor calls before
-// map<const Name*, const EnumDescriptor*>::operator[] 005644a0 (static at 00974b34, guard 00974b54).
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/enumconverter.h"
 #include <map>
 #include "reflection/reflection.h"
@@ -62,11 +56,6 @@ namespace RBX
 		}
 	}
 }
-
-// 2008-06 native reflection type singletons of the application range 00564000..00570000.
-// Type::singleton<T> 0056ca70..0056cfb0: a function-local static Type(name, typeid(T)) built through the out-of-line
-// Type(const char*, const type_info&) 0056bd90 (emitted here as the header-inline COMDAT), destroyed at exit by the
-// atexit stubs 007fd210..007fd2d0. The name strings and type descriptors are read from the pushes of each body.
 
 namespace RBX
 {
@@ -128,10 +117,7 @@ namespace RBX
 			return type;
 		}
 
-		// 0056cd80: "Content" 0082f6b0, 0092bf44 (RBX::ContentId)
-		// Identity: Type::singleton<ContentId>() 0056cd80 is the only function here; RBX::TextureId has no Type function of
-		// its own (AppUnit594_2008/TextureIdType2008.h forwards singleton<TextureId> inline to this one, and the TextureId
-		// rows 005978a0 / 00597a90 call 0056cd80 directly), so 0056cd80 never carries the singleton<TextureId> name.
+		// 0056cd80
 		template<>
 		const Type& Type::singleton<ContentId>()
 		{
@@ -198,10 +184,7 @@ namespace RBX
 			return type;
 		}
 
-		// 0056bee0 (170 B, ret 8): PropertyDescriptor::write, beside
-		// PropertyDescriptor::read 0056be00 of the same reflection unit; caller Instance::writeProperties 00558b80.
-		// isReadOnly (slot +4) and bCanStreamWrite (bit 1 of +0x10) unless ignoreWriteProtection; new XmlElement (0x28)
-		// tagged type.tag (+0x14 -> +0xc); new XmlAttribute (0x18) name_name (00975338) = &name (+4) appended to the
+		// 0056bee0
 		XmlElement* PropertyDescriptor::write(const DescribedBase* instance, bool ignoreWriteProtection) const
 		{
 			if (!ignoreWriteProtection) {
@@ -224,14 +207,6 @@ namespace RBX
 		}
 	}
 }
-
-// 2008-06 native Reflection::PropertyDescriptor constructor, reflection/property.cpp area 0056c000.
-// reflection/property.h declares the protected constructor without a body. Same shape as SignalDescriptor's
-// constructor 0056bab0 (AppUnit568Signal.cpp): the header-inline MemberDescriptor(ClassDescriptor&, name, category)
-// 0056b480, then the two flag bits merged into the bitfield word +0x10 (bIsPublic = flags & UI; bCanStreamWrite from
-// a signed shift: the target computes (flags sar 2) & 1, then add/or into bit 1; '!= 0' folds to shr 1 / and 2 and
-// was rejected, as was the same pair assigned in the body), the Type reference at +0x14, and MemberDescriptorContainer<PropertyDescriptor>::declare 0056c170 on the
-// property container at ClassDescriptor+8. The class is __declspec(novtable): no vftable store.
 
 namespace RBX
 {
@@ -267,7 +242,6 @@ EnumDescriptor::~EnumDescriptor()
 
 namespace RBX {
 namespace Reflection {
-
 std::string PropertyDescriptor::getStringValue(const DescribedBase* instance) const
 {
 	hasStringValue();

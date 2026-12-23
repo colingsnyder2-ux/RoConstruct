@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // 2008-06 native rows of the Creatable / FactoryProduct block 0048e6e0..004907ff and 00494940..00494a9f inside the
 // application range 0048c000..00498000 (Network/Player.cpp unit). Verified by
 // tests/record_native_app_unit48c_2008.py.  here.
@@ -32,7 +33,6 @@
 
 namespace RBX
 {
-	// util/Object.h declares Creator::create() only; this is the definition every Creator vtable slot 0 reaches.
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
 	{
@@ -67,7 +67,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Skin, RBX::Char
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Teams, RBX::Instance, RBX::sTeams>::Creator::create() const;
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::TimerService, RBX::Instance, RBX::sTimerService>::Creator::create() const;
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::shared_ptr<RBX::BodyColors>;
 template class boost::shared_ptr<RBX::Clothing>;
 template class boost::shared_ptr<RBX::HopperBin>;

@@ -1,7 +1,5 @@
-// 2008-06 native recovery: PartInstance property accessors/setters with no other out-of-line definition.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
-// The 2008 Body / Contact / ContactConnector / GeoPair path of part-embedded v8world/Primitive.h (render3dAdorn
-// showContactPoints loop: Contact slots 8 / 9, ContactConnector +0x8, GeoPair::computePosition 00599250).
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Workspace.h"
@@ -39,8 +37,6 @@
 
 namespace RBX
 {
-	// next to the 2008 Body2008.h this unit takes through NATIVE_PRIMITIVE_NATIVE_BODY (C2011); the 2008 values are the
-	// same (AssemblyLayout::getSleepStatus, jump tables 0059eb28 / 0059eb3c).
 	namespace Sim
 	{
 		enum AssemblyState
@@ -54,10 +50,7 @@ namespace RBX
 		};
 	}
 
-	// 0097610c: "Color" descriptor (initializer 007f4630, getter getColor3, setter setColor3 0059e3d0, LEGACY). Moved
-	// here from InitStatics_PartInstance.cpp: taking &setColor3 emits the inline setColor3 COMDAT 0059e3d0 in
-	// the unit that defines setColor 0059df40, which the original inlines into it (BrickColor::closest 005b62e0, then the
-	// color +0x1e4 compare and both raisePropertyChanged calls).
+	// 0097610c
 	const Reflection::PropDescriptor<PartInstance, G3D::Color3> PartInstance::prop_Color(
 		"Color", "Appearance", &PartInstance::getColor3, &PartInstance::setColor3, Reflection::PropertyDescriptor::LEGACY);
 	// 009762d0: "BrickColor" descriptor (initializer 007f4690: getter 004e5b90 getColor, setter setColor 0059df40,
@@ -149,9 +142,7 @@ namespace RBX
 		}
 	}
 
-	// 0059c640 ?findParts@PartInstance@RBX@@SAXPAVInstance@2@AAV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@Z
-	// (registry name; self-recursive, PartInstance unit neighbours 0059c3b0 vector<weak_ptr<PartInstance> >::push_back
-	// and setPartSizeXml 0059db90): shared_from 00618a40, weak_ptr temporary, numChildren 0048ae20 per iteration,
+	// 0059c640
 	void PartInstance::findParts(Instance* instance, std::vector<boost::weak_ptr<RBX::PartInstance>>& parts)
 	{
 		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
@@ -263,10 +254,7 @@ namespace RBX
 		}
 	}
 
-	// 0059deb0: setter of the "Transparency" descriptor (initializer 007f46fb, getter 00598be0 reads +0x1e8).
-	// The identity registry (library-replay) labels this row setAlphaModifier; the descriptor and the +0x1e8 store
-	// prove it is setTransparency (transparency +0x1e8, prop_Transparency 00976128). The real setAlphaModifier is the
-	// next row 0059dee0 (+0x328, the field onCameraNear 0059e430 writes).
+	// 0059deb0
 	void PartInstance::setTransparency(float value)
 	{
 		if (value != transparency)
@@ -379,18 +367,6 @@ namespace RBX
 		}
 	}
 
-	// The out-of-line GeoPair::computePosition 00599250 (GeoPair2008.h inline, emitted here by the showContactPoints
-	// loop) compiles byte-identical to the target, but the proof binder rejects it: its jump-table label $LN10 binds
-	// to 0064373a instead of the original 005992b1 (a tool label-identity limit, no codegen difference).
-
-	// PartInstance::render3dAdorn with the 2008 callees: getTopPVController 0059a9e0, Controller::controllerTypeToColor
-	// 00614f80, getPart 0059aa90, Draw::partAdorn 006770f0 / selectionBox(Color4) 00676e00, Primitive::getAssembly
-	// 005e7570 (called twice per sleep block), the 2008 Clump sleep state [[assembly+0x18]] (AssemblyLayout view),
-	// Color3 purple 00514940 / orange 005149b0 / yellow 00514980 / red 005148b0 (2008: AWAKE red, SLEEPING_CHECKING
-	// gray 00514a20, Math::getClosestObjectNormalId 005de560, DrawAdorn::partSurface 00677630, aligned 005994c0,
-	// setAlphaModifier(0.3f) inlined (0059e7f0..0059e821, 0082711c), main primitive [[assembly+0x24]+0x1c],
-	// Adorn slots +0x38 setObjectToWorldMatrix / +0x40 box / +0x44 sphere, Sphere 00501d10, Vector3::zero 004782a0,
-	// Vector3::one 00599190, AABox 00518ed0, Color4::clear 007baf10, green 005148e0, 0.25f 0083a3e4.
 	void PartInstance::render3dAdorn(Adorn* adorn)
 	{
 		if (partType == Part::CYLINDER_PART || SurfacesNeedAdorn)
@@ -490,11 +466,7 @@ namespace RBX
 			}
 		}
 
-		// 0059e99e..0059eb0d: per contact (Primitive::getContact 005e7af0, count at Primitive +0x20), per connector
-		// (Contact slot 8 numConnectors +0x20, slot 9 getConnector +0x24): GeoPair::computePosition 00599250 on
-		// connector +0x8, CoordinateFrame(position) through slot +0x38, then slot +0x44 with an inlined Sphere (vtable
-		// 00827404, inlined Vector3::zero static 0096f044 / guard 0096f050, radius 0.5f 00819bac), Color4(Color3::red()
-		// 005148b0) and Color4::clear() 007baf10.
+		// 0059e99e
 		if (showContactPoints)
 		{
 			for (int i = 0; i < primitive.getNumContacts(); ++i)
@@ -510,11 +482,7 @@ namespace RBX
 		}
 	}
 
-	// 0059eb50: setter of prop_shapeXml (009760a8, "shape", initializer 007f4570,
-	// Primitive::setPrimitiveType 005e86f0 (BLOCK_PART -> GEOMETRY_BLOCK 2, else GEOMETRY_BALL 1), the inlined
-	// setFormFactorXml(SYMETRIC) (formFactor +0x1e0, prop_formFactor 009762ec), prop_shapeXml then prop_shapeUi
-	// (0097603c), PersistentPart (+0x398) dirty, IRenderable::shouldRenderSetDirty 005dd540 (+0x1cc), onExtentsChanged
-	// (vtable +0x50).
+	// 0059eb50
 	void PartInstance::setPartTypeXml(Part::PartType _type)
 	{
 		if (getPartType() != _type)
@@ -561,10 +529,7 @@ namespace RBX
 		}
 	}
 
-	// 0059c4a0: EnumDesc<PartInstance::FormFactor> constructor, called by its
-	// doSingleton 0059c780 (local static 00976490, guard 00976578). EnumDescriptor("FormFactor" 00832df0, typeid
-	// 0094ab60) 0056c590, vtable 00832db8, addPair 0064d530 "Symmetric" 00832de4 / "Brick" 00832ddc / "Plate"
-	// 00832dd4, then the inline addLegacyName("Block" 00832dcc, BRICK): Name::declare 00553f90, map operator[] 005644a0.
+	// 0059c4a0
 	Reflection::EnumDesc<PartInstance::FormFactor>::EnumDesc()
 		: EnumDescriptor("FormFactor", typeid(PartInstance::FormFactor))
 	{
@@ -574,8 +539,6 @@ namespace RBX
 		addLegacyName("Block", PartInstance::BRICK);
 	}
 }
-
-// Template member emitted by this unit (0059bc70 deleting-dtor thunk 0059c0f0, body byte-identical to the 2008-06 client).
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 
@@ -625,12 +588,6 @@ void PartInstance::setTranslationUi(const G3D::Vector3& value)
         if (world) world->createJoints(&primitive);
     }
 }
-// Body getters through the embedded primitive's body (+0x2c8), each an updatePV 00599360 call then a field
-// address/value of the 2008 Body (Body2008.h: mass +0x8c, pv +0x94; pv.position.translation +0xb8, pv.velocity
-// linear +0xc4 / rotational +0xd0). Identities: 00599830 is the getter of prop_PositionUi (static init 007f4390
-// stores it), 00599850 / 00599870 the getters of prop_Velocity / prop_RotVelocity (007f43f0 / 007f4450); 00598cc0
-// "GetMass" -> getMass). Registry placeholders func_00599830/50/70, func_00598cc0.
-// 00598cc0
 float PartInstance::getMass()
 {
     return primitive.getBody()->getMass();
@@ -684,7 +641,6 @@ inline XmlNameValuePair::XmlNameValuePair(const RBX::Name& tag, float value)
 
 namespace RBX {
 namespace Reflection {
-
 template<>
 void TypedPropertyDescriptor<G3D::CoordinateFrame>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 {
@@ -745,7 +701,6 @@ void TypedPropertyDescriptor<G3D::CoordinateFrame>::writeValue(const DescribedBa
 // INFERRED: RBX::Reflection::EnumPropDescriptor::sub_00448c20 (placeholder name for 00448c20)
 
 namespace RBX { namespace Reflection {
-
 template<class Class, typename Enum>
 bool EnumPropDescriptor<Class, Enum>::sub_00448c20(DescribedBase* instance, int intValue) const
 {
@@ -760,8 +715,6 @@ bool EnumPropDescriptor<Class, Enum>::sub_00448c20(DescribedBase* instance, int 
 }}
 
 #pragma float_control(precise, off)
-// inline in the class, so a second body here was C2084. The compiler keeps the call below out of line and emits the
-// header body as a COMDAT, which is byte-exact against 00598a60 (005991c0 calls it), so no body is written here.
 
 // 005991c0: recoveredFrameMultiply 005989d0 then PV::velocityAtPoint 00598a60 (both calls).
 
@@ -771,7 +724,6 @@ void RBX::recoveredPVLocalFrame(const PV& source, const G3D::CoordinateFrame& lo
     result.velocity = source.velocityAtPoint(result.position.translation);
 }
 
-// ---- merged from PartInstance_2.cpp ----
 namespace RBX
 {
 	void PartInstance::onTouchThisStep(boost::shared_ptr<PartInstance> other)
@@ -795,10 +747,7 @@ typedef boost::_bi::bind_t<RBX::worker_thread::work_result,RBX::worker_thread::w
 // INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
 void c2770_V8datamodelMiscS_1(F g) { boost::function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> > f(g); }
 
-// 005c4b20: the same function0<work_result>(F, int) constructor for Visit::setPing 005c4bb0's
-// boost::bind(&Visit::ping, url, interval) (AppUnit5BC_2008Visit.cpp; registry decorated name, `ret 0x28` = 0x24-byte
-// bind_t by value + int). Like 00427720, it keeps the original EH frame for the by-value std::string only as this
-// plain explicit instantiation; it moves here from the throw() member specialization of BoostFunctionBindCtors2008.cpp.
+// 005c4b20
 typedef boost::_bi::bind_t<RBX::worker_thread::work_result,RBX::worker_thread::work_result (*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int),boost::_bi::list2<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,boost::_bi::value<int> > > PingF;
 // INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
 void c2770_V8datamodelMiscS_2(PingF g) { boost::function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> > f(g); }
@@ -810,7 +759,6 @@ template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::P
 template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*, RBX::PartInstance::FormFactor (RBX::PartInstance::*)(), void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor const&), RBX::Reflection::PropertyDescriptor::Functionality);
 template void RBX::Name::callDoDeclare<RBX::sLegacyHopperService>();
 
-// ---- merged from PartInstance_getPartType.cpp ----
 namespace RBX
 {
 	const Reflection::EnumPropDescriptor<PartInstance, Part::PartType> PartInstance::prop_shapeXml(

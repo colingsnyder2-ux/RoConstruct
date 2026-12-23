@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: the disassembly pushes 9 dwords (a1,a2,a3,a4f,a5f,a6,a7,0.0f,G),
 // so the callee is declared with 9 parameters rather than the 5 in the hint.
 #include "ViewNew/RenderBaseMesh.h"

@@ -1,7 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASEASSERT
-// 2008-06 native RBX::Selection rows of the application range 00564000..00570000, against the native
-// v8datamodel/Selection.h (its layout is proven by tests/NativeSelectionLayout.cpp: size 0x174,
-// selection +0x154, filteredSelections +0x15c).
 #include "v8datamodel/Selection.h"
 #include <algorithm>
 #include "reflection/type.h"
@@ -31,13 +29,6 @@ namespace RBX
 		filteredSelections.erase(std::find(filteredSelections.begin(), filteredSelections.end(), fs));
 	}
 }
-
-// Selection()/~Selection() 00568180/00566f00 (SelectionLifetime.cpp), raiseAdded 00566ba0, addToSelection 00567420,
-// clearSelection 005675d0, setSelection(Instance*) 00567770 (SelectionMutations.cpp), raiseRemoved 00566d50,
-// removeFromSelection 00567c10 (SelectionRemove.cpp), onEvent 005682e0 (SelectionAncestorListener.cpp; it still needs
-// the non-const Instance::getRootAncestor() 0042a5f0 in core v8tree/Instance.h), getSelection2 00566a80 and
-// setSelection(shared_ptr<const Instances>) 00568330 (inline in v8datamodel/Selection.h), and sSelection 0082ec58
-// (NativeClassNames.cpp).
 
 static RBX::Reflection::BoundFuncDesc<RBX::Selection, boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > >(void), 0> func_getSelection(&RBX::Selection::getSelection2, "Get", RBX::Reflection::FunctionDescriptor::AnyCaller);
 static RBX::Reflection::BoundFuncDesc<RBX::Selection, void(boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > >), 1> func_setSelection(&RBX::Selection::setSelection, "Set", "selection", RBX::Reflection::FunctionDescriptor::AnyCaller);
@@ -71,8 +62,6 @@ namespace RBX
 	}
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
 namespace RBX {
 	// 00424eb0
 	bool Selection::isSelected(const Instance* instance) const
@@ -83,11 +72,6 @@ namespace RBX {
 
 // UNSPLIT CANDIDATE (2026-11-08): AppUnit564_2008 family
 // Originals preserved; review before promotion.
-
-// ---- BEGIN AppUnit564_2008GenericConvert.cpp ----
-// 2008-06 native Value::genericConvert<T> instances of the reflection unit in 00564000..00570000.
-// Same body as the committed SoundValueGenericFloat.cpp (genericConvert<float> 0056d650, counted there): any_cast
-// to T, else a string parsed through StringConverter<T>, else runtime_error("Unable to cast %s to %s").
 
 namespace RBX
 {
@@ -139,24 +123,7 @@ namespace RBX
 }
 // ---- END AppUnit564_2008GenericConvert.cpp ----
 
-// ---- BEGIN AppUnit564_2008Selection.cpp ----
-// 2008-06 native RBX::Selection rows of the application range 00564000..00570000, against the native
-// v8datamodel/Selection.h (its layout is proven by tests/NativeSelectionLayout.cpp: size 0x174,
-// selection +0x154, filteredSelections +0x15c).
-
 // ---- END AppUnit564_2008Selection.cpp ----
-
-// ---- BEGIN AppUnit564_2008Type.cpp ----
-// 2008-06 native reflection type singletons of the application range 00564000..00570000.
-// Type::singleton<T> 0056ca70..0056cfb0: a function-local static Type(name, typeid(T)) built through the out-of-line
-// Type(const char*, const type_info&) 0056bd90 (emitted here as the header-inline COMDAT), destroyed at exit by the
-// atexit stubs 007fd210..007fd2d0. The name strings and type descriptors are read from the pushes of each body.
-
-// ---- BEGIN AppUnit564_2008ValueConvert.cpp ----
-// 2008-06 native Value::convert<T> numeric specializations of the reflection unit in 00564000..00570000.
-// Built /Ob1 like the committed SoundValueConvertFloat.cpp (convert<float> 0056ed00, counted there): each one checks
-// the held type against the other numeric types in the order the target compares type descriptors, stores the
-// converted value, sets the Type singleton and falls through to genericConvert<T> (tail call).
 
 namespace RBX
 {
@@ -287,7 +254,6 @@ void Selection::onEvent(const Instance* source, AncestorChanged event)
 }
 
 namespace RBX {
-
 boost::shared_ptr<Instance> Selection::back() const
 {
     return selection->size() > 0 ? selection->back() : boost::shared_ptr<Instance>();

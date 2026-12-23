@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/viewrbx-ctor-profile /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #include "G3D/Matrix3.h"
 #include "G3D/platform.h"
@@ -30,7 +31,6 @@
 #include "ViewNew/TorsoMesh.h"
 
 namespace G3D {
-
 }
 
 #line 1 ".\\G3Dcpp\\GImage.cpp"

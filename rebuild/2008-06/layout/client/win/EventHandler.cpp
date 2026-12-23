@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppLeaves2008/EventHandler2008.h"
 #include "util/standardout.h"
 
@@ -68,4 +69,3 @@ STDMETHODIMP EventHandler::Invoke(DISPID, REFIID, LCID, WORD, DISPPARAMS*, VARIA
         return E_FAIL;
     }
 }
-

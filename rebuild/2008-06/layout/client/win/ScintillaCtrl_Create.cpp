@@ -1,10 +1,5 @@
-// roc-lang: cpp
-// roc-cl: 21022
-// roc-flags: /O2 /GS- /MD
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 typedef void* NULLPTR;
-// roc-lang: cpp
-// roc-cl: 21022
-// roc-flags: /O2 /GS- /MD
 typedef unsigned long DWORD;
 typedef int BOOL;
 typedef unsigned int UINT;
@@ -56,5 +51,5 @@ BOOL CScintillaCtrl::Create(DWORD dwStyle, const RECT& rect, CWnd* pParentWnd, U
         SetupDirectAccess();
     return bSuccess;
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /MD
+// native-profile: vendor

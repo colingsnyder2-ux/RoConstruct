@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-import-length /I{headers}/variants/std-noinline-string
 // mfc-noinline-pcxstr: 00427ab4 calls CSimpleStringT::operator PCXSTR out of line (mfc90 #910), as in AppLeftovers.cpp.
 #include <afxwin.h>
@@ -15,10 +16,7 @@
 #include <afxdisp.h>
 #include <atlcom.h>
 
-// 00427a20 inlines the CrashReporter base constructor: its only effect is the store of this to CrashReporter::singleton
-// declares CrashReporter() out of line and no native header defines it, so this unit supplies the definition as an
-// inline member function (legal for a member declared without inline; it must precede its use). Codegen analog of
-// the original inline base constructor, not a claim about its declaration.
+// 00427a20
 inline CrashReporter::CrashReporter()
 {
     singleton = this;
@@ -88,8 +86,6 @@ HRESULT __cdecl reportWorkspaceSiteError(REFCLSID context, const std::exception&
     reportWorkspaceStatus(1, message);
     return ATL::AtlReportError(context, message, 0, NULL, IID_NULL, 0);
 }
-
-// Recovered log manager methods; pending provider and ABI proof.
 
 extern MainLogManager* mainLogManager;
 MainLogManager* LogManager::getMainLogManger() { return mainLogManager; }
@@ -255,8 +251,6 @@ bool MainLogManager::handleG3DFailure(
 	return false;
 }
 
-// getLogPath matches; logDirectory remains an inactive draft.
-
 static CString __stdcall logDirectory()
 {
     std::string directory = RBX::FileSystem::getUserAppDataDirectory(true, "logs");
@@ -286,10 +280,6 @@ RBX::Log* MainLogManager::provideLog()
         return LogManager::getLog();
     return currentThreadLogManager()->getLog();
 }
-
-// MainLogManager unit (LogManager.cpp) pure-call handler, emitted just before relocateLog 00428310.
-// MainLogManagerRecovery.cpp installs it with _set_purecall_handler and declares it with external linkage, and no
-// reports through LogManager::ReportEvent; the 2008 client calls reportWorkspaceStatus 00427c20 (push 1 / push msg).
 
 extern void __cdecl reportWorkspaceStatus(unsigned short, const char*);
 

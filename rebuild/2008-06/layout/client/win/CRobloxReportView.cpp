@@ -1,21 +1,4 @@
-// =============================================================================
-// CRobloxReportView.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/CRobloxReportView.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 #include "CRobloxReportView.h"
 #include "v8datamodel/DataModel.h"
@@ -80,17 +63,6 @@ void CRobloxReportView::OnInitialUpdate()
         setDataModel(boost::shared_ptr<RBX::DataModel>());
 }
 
-// Original 00458700 (open, 669 vs 700 bytes): every statement aligns; the original emits a separate release of
-// the argument for the early return and tail-merges it into the final release, this build jumps to the common one.
-// PARKED (measured with the MarshaledListener.h fix in a scratch copy): rejected the whole body inside
-// `if (dataModel != this->dataModel)` and the /Oi /Ot flag set (both still 669 B, same first divergence 0045872f).
-// The duplicate definition formerly in CRobloxReportViewDataModel.cpp was removed (same body, same result).
-// setDataModel (00458700): body supplied by the exact-match recovery unit.
-
-// Original 00456250 (183 B, registry placeholder; vtable of the ChildRemoved listener base, slot 2). Byte-identical
-// (relocs masked) once util/MarshaledListener.h compiles (measured against a scratch copy without its stray '}').
-// The record's item (+0xa8) is read through the inline const accessor CStatsItemRecord::getItem().
-// (The ChildAdded handler 004582f0 is in CRobloxReportViewChildAdded.cpp.)
 void CRobloxReportView::onMarshaledEvent(const RBX::Instance* source, RBX::ChildAdded event)
 {
     CXTPReportControl& control = GetReportCtrl();
@@ -101,11 +73,6 @@ void CRobloxReportView::onMarshaledEvent(const RBX::Instance* source, RBX::Child
     record->SetExpanded(TRUE);
     control.AddRecord(record);
 }
-
-// updateStats 00456c30 and logRecords 00456820 (declared in CRobloxReportView.h). Measured in
-// against a scratch header with that declaration and the util/MarshaledListener.h stray-brace fix:
-// updateStats byte-identical (relocs masked); logRecords 1038 = 1038 B. The mfc-noinline-pcxstr include (CString
-// conversions through mfc90 #910, as in the target) keeps every other body of this unit identical.
 
 // File-local helpers of the original unit, defined in other native units for now: the timestamp formatter 00456120
 // (CRobloxReportViewTime.cpp) and the wall-clock seconds 00455d70 (WF_range_00455d70_00455d70_00455d70.cpp).
@@ -120,11 +87,6 @@ static double benchmarkStart = -1.0;       // 00932028
 static float benchmarkInterval = 60.0f;    // 00931800
 static FILE* benchmarkFile = NULL;         // 0096dd84
 
-// Original 00456c30 (559 B, registry name updateStats): under the DataModel lock repopulates and redraws the report;
-// when the (disabled) benchmark log is on, the first call records the start time and every later call past
-// 1.01 * interval opens "c:\roblox_bench_<time>.txt" once (std::exception on failure) and appends the wall time and
-// the record tree. The exception message stays a CString temporary converted in the throw expression (EH state 6
-// covers it; a named const char* local was rejected: extra frame slot and early destruction).
 void CRobloxReportView::updateStats()
 {
     RBX::DataModel::Lock lock(dataModel);
@@ -176,11 +138,9 @@ void CRobloxReportView::logRecords(CXTPReportRecords* records, CString indent)
     }
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::MarshaledListener<RBX::Instance,RBX::ChildAdded,RBX::Instance,RBX::ChildAdded>::EventData *> >;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::MarshaledListener<RBX::Instance,RBX::ChildRemoved,RBX::Instance,RBX::ChildRemoved>::EventData *> >;
 
-// ---- merged from CRobloxReportViewChildRemovedV3.cpp ----
 void CRobloxReportView::onMarshaledEvent(const RBX::Instance*, RBX::ChildRemoved event)
 {
     CXTPReportRecords* records = GetReportCtrl().GetRecords();

@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: constructor signatures and callback spelling from unique RTTI, original calls, and byte/reference matches.
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
@@ -144,8 +145,6 @@ void PartChunk::onChildAdded(boost::shared_ptr<Instance> child)
     }
 }
 } }
-
-// ?getMesh@PartChunk@ViewNew@RBX@@UAE?AV?$ReferenceCountedPointer@VMesh@RenderBase@RBX@@@G3D@@XZ (PartChunk::getMesh) converted from the exact server analog src/2008-06/004e6b50.cpp; byte-exact vs 2008.
 
 // unit). This conversion copy is kept out of the build and reported for retirement; the Ogre include path above
 // (as ViewNewPartChunk.cpp uses) fixes the C1083 OgreMaterial.h failure of RenderLib/Material2008.h.

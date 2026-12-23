@@ -1,10 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded
-// 2008-06 RBX::GlueJoint members that read the native Primitive / Body: the face constructor 00646cc0, canBuildJoint 00646f60 and
-// putInKernel 00647190. The other rows of the GlueJoint unit (default constructor 00646b60, getMaxForce 00646c10,
-//
-// The 2008 Body path, as in RotateJointChannel.cpp: NATIVE_PRIMITIVE_NATIVE_BODY makes the part-embedded
-// overlapInP0 +0xc0, overlapInP1 +0xf0, size 0x120, private static compatibleSurfaces), v8kernel/Kernel2008.h
-// (newPoint 005fb260) and v8kernel/Connector2008.h (switch half: Body2008.h / Point2008.h / GeoPair2008.h).
 #undef _RELEASEASSERT
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8world/Primitive2008.h"
@@ -51,13 +46,7 @@ namespace RBX
 		return s0 == GLUE || s1 == GLUE;
 	}
 
-	// 00646f60: compatibleSurfaces inline (surfaceType +0xb8 == GLUE), canBuildJointLoose 00645590, getFaceInWorld
-	// 005e81b0, Face::projectOverlapOnMe 00649f20 / toObjectSpace 00649af0 / snapToGrid 006497e0 / toWorldSpace
-	// 00649970 / cornersAligned 006498b0, getFaceCoordInObject 005e7680, Math::snapToGrid 005deed0, new 0x120 and the
-	// face constructor 00646cc0.
-	// Not exact: 559 B both, the only difference is the GLUE constant (00646fa4 / 00646fa9 `cmp eax, 1` /
-	// STUDS, INLET, SPAWN_deprecated, ROTATE ...; RotateJoint::canBuildJoint 00645f84 tests `>= 6` = ROTATE), but the
-	// IDENTICAL (559 B). Blocked on the util/SurfaceType.h owner (proposal).
+	// 00646f60
 	GlueJoint* GlueJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
 	{
 		if (!compatibleSurfaces(p0, p1, nId0, nId1) || !canBuildJointLoose(p0, p1, nId0, nId1))
@@ -89,23 +78,8 @@ namespace RBX
 		return new GlueJoint(p0, p1, jointCoord0, jointCoord1);
 	}
 
-	// 00647190: MultiJoint::putInKernel 00646970, Matrix3ToNormalId 005ec310, Body::updatePV 00599360 (getPV inline,
-	// pv +0x94), Face::operator[] 00476570, IPipelined::getKernel 00645850, Kernel::newPoint 005fb260, new
-	// NormalBreakConnector (0x20, constructor inline, vtable 0084ae5c), getJointK 00646af0, getMaxForce 00646c10,
-	// addToMultiJoint 00646980.
-	// PARKED (x87 operand order). On the 2008 Body path (pv +0x94, translation +0xb8) every displacement
-	// matches and the size is 580 B both; the first divergence is insn 32 (006471f9): every x87 product of the two
-	// inline pointToWorldSpace blocks loads its operands in the opposite order (target `fld [esi + 0x98]; fmul [eax + 4]`,
-	// displacements +0x8c/+0xac), without /fp:fast (632 bytes, worse), getCoordinateFrame() for getPV().position (same
-	// diff). (rejected): the whole original GlueJoint unit in one file (default constructor 00646b60 and
-	// getMaxForce 00646c10 defined ahead of these bodies, as in the original object order) leaves the diff unchanged
-	// (580 B, insn 32), so the commutative x87 operand order is not driven by the unit's function order.
+	// 00647190
 }
-
-// Rows of the GlueJoint unit (00646b60..00647190): the default
-// constructor 00646b60, getMaxForce 00646c10 and the scalar deleting destructor 00646ca0 (vtable 0084ae7c is emitted
-// here). The face constructor 00646cc0, canBuildJoint 00646f60 and putInKernel 00647190 need the native Primitive /
-// Body and are not part of this unit yet.
 
 namespace RBX
 {

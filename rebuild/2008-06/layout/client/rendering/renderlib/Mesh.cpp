@@ -1,21 +1,4 @@
-// =============================================================================
-// Mesh.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/Mesh.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/RenderBaseMesh.h"
 #include "RenderLib/AggregateChunk2008.h"
 #include "RenderLib/Material2008.h"
@@ -103,7 +86,6 @@ void Mesh::freeVertex(unsigned int index)
 }
 } }
 
-// ---- merged from mesh_14.cpp ----
 namespace RBX { namespace RenderBase {
 static bool init;
 Mesh::Mesh()
@@ -118,7 +100,6 @@ Mesh::Mesh()
 }
 } }
 
-// ---- merged from mesh_2.cpp ----
 namespace RBX
 {
 	namespace RenderBase
@@ -185,7 +166,6 @@ template class G3D::ReferenceCountedPointer<RBX::RenderBase::Chunk>;
 template class G3D::ReferenceCountedPointer<RBX::RenderBase::MaterialBase>;
 template class std::_Container_base_aux_alloc_real<std::allocator<G3D::ReferenceCountedPointer<RBX::RenderBase::Chunk> > >;
 
-// ---- merged from Mesh_Level_invalidate.cpp ----
 namespace Ogre { bool eraseSphere(const void*); } // original 00682150
 namespace RBX { namespace RenderBase {
 int levelsDestroyed; // inferred name; original 009738a8
@@ -230,7 +210,6 @@ Mesh::Level::~Level()
 }
 } }
 
-// ---- merged from RenderBaseMeshBounds.cpp ----
 namespace RBX { namespace RenderBase {
 void Mesh::computeAABounds(
 	const std::vector<G3D::ReferenceCountedPointer<Chunk> >& chunkArray, G3D::Vector3& lo, G3D::Vector3& hi
@@ -337,7 +316,6 @@ ReferenceCountedPointer<Mesh> Mesh::aggregate(const std::vector<ReferenceCounted
 }
 } }
 
-// ---- merged from RenderBaseMeshUpdate.cpp ----
 namespace RBX { namespace RenderBase {
 extern int levelsDestroyed; // original 009738a8; shared with Level destructor
 void Mesh::updateGeometry(Ogre::GeometryBuilder* engine)
@@ -361,7 +339,6 @@ void Mesh::updateGeometry(Ogre::GeometryBuilder* engine)
 }
 } }
 
-// ---- merged from RenderBaseMeshVAR.cpp ----
 namespace RBX { namespace RenderBase {
 extern bool g3dVarDirty;
 G3D::VAR Mesh::vertexVAR;

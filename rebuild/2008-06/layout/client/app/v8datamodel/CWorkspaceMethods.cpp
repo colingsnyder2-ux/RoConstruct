@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <afxwin.h>
 #include <atlbase.h>
 #include <fstream>
@@ -129,8 +130,6 @@ HRESULT __stdcall CWorkspace::WriteSelection(IContent** result) {
     }
     return S_OK;
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 HRESULT __stdcall CWorkspace::ExecScript(BSTR script, VARIANT a, VARIANT b, VARIANT c, VARIANT d, SAFEARRAY** result) {
     AFX_MANAGE_STATE(AfxGetAppModuleState());

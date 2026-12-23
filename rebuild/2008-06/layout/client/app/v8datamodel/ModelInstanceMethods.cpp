@@ -1,43 +1,4 @@
-// =============================================================================
-// ModelInstanceMethods.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/ModelInstanceMethods.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
-// Inactive native 2008-06 recovery: the RBX::ModelInstance unit (v8datamodel/ModelInstance.cpp) of the application
-// range 0057c000..00588000, 005834b0..00585c56 (after Verb.cpp's VerbContainer rows, before the Script unit that starts
-// with ~FactoryProduct<Script> 00585c60).
-// Layout: the native v8datamodel/ModelInstance.h. Its constructor 00585630 and destructor
-// 00584790 are already counted by model-vector-lifetime-trial.json; they are compiled here (same bodies) only because
-// the unit emits the FactoryProduct / DescribedCreatable / ComputeProp instantiations they call.
-//   RTTI     vtable 00830dc4 .?AVModelInstance@RBX@@: FactoryProduct<ModelInstance, PVInstance, sModel> with sModel a
-//            non-const char array (mangled $1?sModel@2@3PADA); IRenderable +0x1a0; virtual bases through the vbptr
-//            at +0x134 (vtables of the IPrimaryPart / ILocation / ICameraSubject subobjects at +0x28c / +0x294 /
-//            +0x29c: getPrimaryPart thunk 00584b20, getLocation thunk 00584af0, ??_E vtordisp thunk 005849f0).
-//   size     0x2a4: Creatable<Instance>::create<ModelInstance> 00414960 mallocs 0x2a4 and calls 00585630.
-//   fields   modelInPrimary +0x1b0 (getModelInPrimary 005834b0), primaryPart +0x1e0 (updatePrimaryPart 00583a40),
-//            candidatePrimaryPart +0x1e4 (onDescendentAdded 00584620), modifiers +0x1ec (00585050 / 00584fc0),
-//            LocalGridExtents +0x228 (computeWorldGridExtents 00583c90); the ComputeProp dirty flags that
-//            onExtentsChanged 00583a20 sets are +0x240 (LocalGridExtents), +0x270 (WorldGridExtents) and +0x20c
-//            (FlagHeight).
-// Unit profile: document-swap flags, /fp:fast (x87 order of updatePrimaryPart / getPrimaryPartInternal) and
-// /U_RELEASEASSERT (rbx_static_cast and RBXASSERT compile to nothing, as in Feature.cpp).
-// against the bytes and every call / data target.
-// Prove flags: /U_RELEASEASSERT as stated above (getTypedParent's rbx_static_cast assert otherwise keeps
-// isTopLevelPVInstance out of line in 00584310 / 00584360); {headers}/variants/part-embedded for the 2008 PartInstance /
-// Primitive (005834f0, 00584d80); {headers}/variants/pv-parent for the iterative noinline getTypedRoot<PVInstance> (005836d0).
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/variants/part-embedded /I{headers}/variants/pv-parent
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/PartInstance.h"
@@ -106,11 +67,7 @@ namespace RBX
 		FlagHeight.setDirty();
 	}
 
-	// 00583860 (placeholder func_00583860) ?zero@Extents@RBX@@SAABV12@XZ and 00583920
-	// ?negativeInfiniteExtents@Extents@RBX@@SAABV12@XZ: function-local statics (guards 00975568 / 00975584) emitted in
-	// this unit; util/Extents.h declares both without a body and no native file defines them. zero() inlines
-	// G3D::Vector3::zero (guard 0096f050); negativeInfiniteExtents() calls Vector3::inf 00510960 twice (the default
-	// Extents ctor: low = inf, high = -inf).
+	// 00583860
 	const Extents& Extents::zero()
 	{
 		static Extents e(G3D::Vector3::zero(), G3D::Vector3::zero());
@@ -290,8 +247,7 @@ namespace RBX
 		return size.x * size.z;
 	}
 
-	// 00584100 (placeholder func_00584100; primaryPartProp getter of the initializer 007f3dd0, IPrimaryPart thunk
-	// 00584b10 jumps here).
+	// 00584100
 	PartInstance* ModelInstance::getPrimaryPartInternal() const
 	{
 		if (primaryPart)
@@ -326,8 +282,6 @@ namespace RBX
 	// tool/DragUtilities.h has no 2008 declaration of it.
 	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output); // 0060f340
 
-	// Extents::zero / negativeInfiniteExtents (00583860 / 00583920 are their COMDAT bodies; proposal).
-	// DragUtilities::getPrimitivesConst.
 	Extents ModelInstance::computeLocalGridExtents() const
 	{
 		std::vector<Primitive*> primitives;
@@ -434,9 +388,6 @@ namespace RBX
 		}
 	}
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-// 12-07: no `template class TypedPropertyDescriptor<PartInstance *>`: the original has only its GetSet RTTI (pointer props are RefPropDescriptor), no vtable or members.
 
 // 00584c90 (placeholder func_00584c90, 236 B, `ret 4`): Reflection::Value::get<G3D::CoordinateFrame>() const, the only
 // callee of TypedPropertyDescriptor<CoordinateFrame>::setVariant 00584f70 in this unit's range. The stored value when

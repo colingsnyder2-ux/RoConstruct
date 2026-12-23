@@ -1,6 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-// ViewNew::ViewG3D::updateLighting (2008-06 004dc040): exact against the shipped binary.
-// The classes below are the minimal layouts (padded) this body was proved against.
 #include <string>
 #include <boost/shared_ptr.hpp>
 #include <G3D/ReferenceCount.h>

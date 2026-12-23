@@ -1,8 +1,4 @@
-// roc-lang: cpp
-// roc-cl: 21022
-// roc-flags: /Od /Ob0 /GS /EHsc /MD
-// Factory analog for 00551730: global selector 00942ec4 picks between two
-// 0x18-byte material classes (ctors 007ad960 / 007b80a0) or throws.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <exception>
 
 class MaterialBase {
@@ -24,5 +20,5 @@ MaterialBase* createMaterial()
     else
         throw std::exception("Invalid factory type");
 }
-// native-profile: vendor
 // native-flags: /Od /Ob0 /GS /EHsc /MD /Gy
+// native-profile: vendor

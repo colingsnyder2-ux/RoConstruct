@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <cstddef>
 #include "script/LuaMemory.h"
 #include "Replicator.h"
@@ -15,7 +16,6 @@ void LuaAllocator::getHeapStats(size_t& bytes, size_t& blocks) const
 // 005c8fa0
 
 namespace RBX {
-
 template<>
 void Stats::Item::formatValue<G3D::Stopwatch>(const G3D::Stopwatch& sw)
 {
@@ -49,10 +49,6 @@ void LuaAllocator::getHeapStats(size_t& heapSize, size_t& heapCount, size_t& max
 	maxHeapCount = this->maxHeapCount;
 }
 
-// Original 005c8c40 (394 B): ??$bucketRealloc@$0BA@$0CA@@@YAPAXPAXII@Z.
-// Body IDENTICAL to the original (relocations masked); unproved only because its callees 005c8b60 /
-// 005c8ba0 / 005c8bd0 / 005c8c10 (singleton_pool<LuaAllocator, 32 / 16>::malloc / free) still carry placeholder
-// identities (registry rename proposal), so the binder cannot establish the call references.
 template <int a, int b>
 void* bucketRealloc(void* ptr, size_t osize, size_t nsize)
 {
@@ -151,7 +147,6 @@ void* bucketRealloc(void* ptr, size_t osize, size_t nsize)
 	return result;
 }
 
-// Original 005c8dd0 (90 B, ret 0xc): ?alloc@LuaAllocator@@QAEPAXPAXII@Z.
 void* LuaAllocator::alloc(void* ptr, size_t osize, size_t nsize)
 {
 	void* result = bucketRealloc<16, 32>(ptr, osize, nsize);

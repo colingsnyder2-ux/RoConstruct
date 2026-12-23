@@ -1,3 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
 #line 1 ".\\glg3dcpp\\Renderbuffer.cpp"
 /**
 @file Renderbuffer.cpp

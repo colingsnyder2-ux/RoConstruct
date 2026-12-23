@@ -1,21 +1,4 @@
-// =============================================================================
-// EnumProperty.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8tree/EnumProperty.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Utilities.h"
 #include "G3D/Vector3.h"
 #include "reflection/type.h"
@@ -39,7 +22,6 @@
 namespace boost { template<> G3D::Vector3 any_cast<G3D::Vector3>(const any&); }
 
 namespace RBX { namespace Reflection {
-
 		template<> std::string& Value::convert<std::string>() {
 			if (isType<bool>()) {
 				value = StringConverter<bool>::convertToString(cast<bool>());
@@ -79,7 +61,7 @@ namespace RBX { namespace Reflection {
 		template double Value::get<double>() const;
 		template G3D::Vector2int16 Value::get<G3D::Vector2int16>() const;
 		template BrickColor Value::get<BrickColor>() const;
-		template boost::shared_ptr<DescribedBase> Value::get<boost::shared_ptr<DescribedBase> >() const;   // 004917f0 (typeid 00937010, any_cast 00491690), byte-proved
+		template boost::shared_ptr<DescribedBase> Value::get<boost::shared_ptr<DescribedBase> >() const;
 
 	} }
 
@@ -87,7 +69,6 @@ namespace RBX
 {
 	namespace Reflection
 	{
-
 		template<>
 		std::string TypedPropertyDescriptor<bool>::getStringValue(const DescribedBase* instance) const
 		{
@@ -207,7 +188,6 @@ namespace RBX
 
 	namespace Reflection
 	{
-
 		template<>
 		void TypedPropertyDescriptor<std::string>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
@@ -259,7 +239,6 @@ namespace RBX
 
 	namespace Reflection
 	{
-
 		template<>
 		const Type& Type::singleton<DescribedBase*>()
 		{
@@ -274,7 +253,6 @@ namespace RBX
 {
 	namespace Reflection
 	{
-
 		template<>
 		std::string TypedPropertyDescriptor<G3D::Color3>::getStringValue(const DescribedBase* instance) const
 		{
@@ -426,7 +404,6 @@ namespace RBX
 }
 
 namespace RBX { namespace Reflection {
-
 		template<>
 		boost::shared_ptr<Instance>& Value::convert<boost::shared_ptr<Instance> >()
 		{
@@ -474,7 +451,6 @@ namespace RBX { namespace Reflection {
 
 namespace boost
 {
-
 	template<>
 	shared_ptr<RBX::Reflection::DescribedBase> __cdecl static_pointer_cast<RBX::Reflection::DescribedBase, RBX::Instance>(const shared_ptr<RBX::Instance>& r)
 	{
@@ -493,7 +469,6 @@ namespace RBX
 
 	namespace Reflection
 	{
-
 		template<>
 		boost::shared_ptr<DescribedBase>& Value::convert<boost::shared_ptr<DescribedBase> >()
 		{
@@ -521,7 +496,6 @@ namespace RBX
 
 	namespace Reflection
 	{
-
 		template<>
 		std::string TypedPropertyDescriptor<TextureId>::getStringValue(const DescribedBase* instance) const
 		{
@@ -541,7 +515,6 @@ namespace RBX
 {
 	namespace Reflection
 	{
-
 		template<>
 		inline bool TypedPropertyDescriptor<std::string>::equalValues(const DescribedBase* a, const DescribedBase* b) const
 		{

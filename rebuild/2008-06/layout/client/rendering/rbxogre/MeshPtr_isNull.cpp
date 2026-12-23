@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 typedef void (__thiscall *StrCtor)(void*, const char*);
 
 // INFERRED: imported std::string(const char*) constructor, called through the IAT
@@ -498,10 +499,10 @@ extern const double K_d2;     // 0x84e560
 
 struct LightOwner {
     char pad0[0x34];
-    void** billboards;    // +0x34 (vtable slot 0xf8: get billboard by index)
+    void** billboards;
     char pad1[4];
     void** billboards2;   // +0x3c
-    void** sink;          // +0x40 (vtable slot 0x68: take 3 floats)
+    void** sink;
     char pad2[0x7c - 0x44];
     float pad3;
     char pad4[0xbc - 0x80];

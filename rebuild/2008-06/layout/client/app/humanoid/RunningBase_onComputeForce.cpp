@@ -1,6 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-// RunningBase::onComputeForce (2008-06 00666550): exact against the shipped binary.
-// The classes below are the minimal (padded) layouts this body was proved against.
 #include <G3D/Vector3.h>
 #include <G3D/Matrix3.h>
 #include <G3D/CoordinateFrame.h>

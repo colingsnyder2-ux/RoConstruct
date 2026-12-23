@@ -1,9 +1,9 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: no project headers are available, so every type here is a local
 // stand-in and every callee is an fn_<address> extern.
 
 extern "C" __declspec(dllimport) unsigned int __stdcall glGetError(void);
 
-// Callees (the thiscall ones are declared __fastcall with a dummy edx).
 extern "C" int  __fastcall fn_00442cd0(void* self, int unusedEdx, int a1);        // List<RegisteredCommand>::Size
 extern "C" void __cdecl    fn_004763d0(void* out, unsigned int size, int hint);   // VARArea::create
 extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx);                // zeroPointer

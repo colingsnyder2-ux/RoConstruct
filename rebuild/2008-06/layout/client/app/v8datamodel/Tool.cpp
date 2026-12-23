@@ -1,4 +1,4 @@
-// 2008-06 native RBX::Tool: event, state and grip members of the original Tool unit 005fd3a0..006004d0
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/JointInstance.h"
@@ -38,8 +38,6 @@ namespace RBX
 		return EQUIPPED;
 	}
 
-	// Inlined into onLocalClicked 005fe140 / onLocalOtherClicked 005fe1d0: Humanoid::modelIsCharacter 005d9a20,
-	// findFirstChildOfType<Tool> 005fdf00, canUnequip (vtable slot 0x8c).
 	bool Tool::characterCanUnequipTool(ModelInstance* character)
 	{
 		if (character && Humanoid::modelIsCharacter(character))
@@ -109,10 +107,6 @@ namespace RBX
 		}
 	}
 
-	// IN_WORKSPACE, other->getParent() (+0x104), computeDesiredState 005fd460 == EQUIPPED, inlined
-	// characterCanUnequipTool (dynamic_cast to ModelInstance 00932a40, modelIsCharacter 005d9a20,
-	// findFirstChildOfType<Tool> 005fdf00, canUnequip slot 0x8c), getPlayerFromCharacter 0049acd0,
-	// canBePickedUpByPlayer slot 0x90, moveAllToolsToBackpack 005fdfe0, setParent 0055a8f0.
 	void Tool::onEvent_HandleTouched(boost::shared_ptr<Instance> other)
 	{
 		if (backendToolState == IN_WORKSPACE)
@@ -156,8 +150,7 @@ namespace RBX
 		buildWeld(arm, handle, humanoid->getRightArmGrip(), grip, "RightGrip");
 	}
 
-	// 005ff750: onEquipping 005ff1a0, getMouse 005ff680, SignalDesc fire 0049d200 / 0056b620 + 004b5950,
-	// Workspace::setDefaultMouseCommand 005a2730. The 2008 body has no Handle CanCollide toggle.
+	// 005ff750
 	void Tool::setBackendToolStateNoReplicate(int value)
 	{
 		ToolState state = (ToolState)value;
@@ -244,8 +237,6 @@ namespace RBX
 		}
 	}
 }
-
-// 2008-06 native RBX::Tool: the Tool part of the original Tool unit 005fd3a0..006004d0 (dynamic
 
 namespace RBX
 {
@@ -402,10 +393,7 @@ namespace RBX
 		}
 	}
 
-	// 005ff050: JointInstance::getPart0 005e2a10, Instance::setParent 0055a8f0, weld reset 00456e80, getHandleConst
-	// 005b08a0, setCanCollide 0059dd80, Humanoid::modelIsCharacter 005d9a20, ModelInstance::getLocation through ILocation,
-	// y + 4.0f (00826e6c), lookVector * 8.0f (0082ca40), moveToPoint 00608960, setRotationalVelocity 0059dad0, then a
-	// tail jump to connectTouchEvent 005fec80. The 2008 body sets CanCollide once (the 2007 analog twice).
+	// 005ff050
 	void Tool::downFrom_Equipped()
 	{
 		ModelInstance* character = NULL;
@@ -533,12 +521,9 @@ namespace RBX
 	}
 }
 
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
-
 // 005fdbc0
 
 namespace RBX {
-
 void Tool::onEvent_AddedBackend(boost::shared_ptr<Instance> instance)
 {
 	if (instance.get() != this)
@@ -550,7 +535,6 @@ void Tool::onEvent_AddedBackend(boost::shared_ptr<Instance> instance)
 // 005fed60
 
 namespace RBX {
-
 void Tool::upTo_InCharacter()
 {
 	characterChildAdded = Instance::event_childAdded.connect(getParent(), boost::bind(&Tool::onEvent_AddedBackend, this, _1), 10);
@@ -562,7 +546,6 @@ void Tool::upTo_InCharacter()
 // 005feed0
 
 namespace RBX {
-
 void Tool::upTo_HasTorso()
 {
 	Humanoid* humanoid = Humanoid::modelIsCharacter(getParent());

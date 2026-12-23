@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Teams.h"
 #include <algorithm>
 #include "Network/Players.h" // native Network::Players (ServiceProvider::find<Players>, 00491d50)
@@ -128,7 +129,7 @@ namespace RBX
 		return getTeamFromTeamColor(player->getTeamColor());
 	}
 
-	// 005d6180: byte-exact (199 bytes; all call/data references independently bound).
+	// 005d6180
 	G3D::Color3 Teams::getTeamColorForHumanoid(Humanoid* humanoid)
 	{
 		Network::Players* players = ServiceProvider::find<Network::Players>(this);
@@ -181,8 +182,6 @@ namespace RBX
 		}
 	}
 }
-
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 
 // 00408ce0 ?create@Creator@?$FactoryProduct@VDebugSettings@RBX@@VItem@GlobalSettings@2@$1?sDebugSettings@2@3QBDB@RBX@@UBE?AV?$share: explicit template instantiation
 

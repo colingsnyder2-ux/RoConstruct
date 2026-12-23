@@ -1,5 +1,4 @@
-// 2008-06 native XmlElement / XmlWriter leaves.
-// XmlNameValuePair::setValue(InstanceHandle) 004915e0, setValue(ContentId) 0056c9e0 and XmlElement::addChild(const Name&)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8xml/XmlSerializer.h"
 #include "v8xml/XmlElement.h"
 #include "util/TextureId.h"
@@ -9,9 +8,7 @@
 #include "util/Utilities.h"
 #include "util/Debug.h"
 
-// 0057c810 ?isXsiNil@XmlElement@@QBE_NXZ
-// The attribute walk (first attribute at +0x20, tag reference at +8, sibling link at +0) is findAttribute(name_xsinil)
-// inlined; findAttribute is out of line in XmlElement.cpp, so this unit spells the same loop. getValue(bool&) 0057c5b0.
+// 0057c810
 bool XmlElement::isXsiNil() const
 {
 	const XmlAttribute* xsiNilAttribute = NULL;
@@ -215,11 +212,6 @@ XmlAttribute* XmlElement::findAttribute(const RBX::Name& name)
 	return NULL;
 }
 
-// 2008-06 native XmlNameValuePair::isValueType<RBX::ContentId>(). v8xml/XmlElement.h declares the member
-// template without a body; flags line copied from XmlNameValuePair.cpp. The original sits in the XmlElement object
-// (0057c1b0..0057c250, between getValue overloads 0057c1b0 / 0057c210 and findFirstChildByTag 0057c230 of
-// XmlElement.cpp), which is not this batch's file, so the specialization is kept in its own unit.
-
 // 0057c1f0 ??$isValueType@VContentId@RBX@@@XmlNameValuePair@@QBE_NXZ (registry; callers 0058ecd6 / 0058f29e in the
 // XmlSerializer ContentId read path, AppUnit58CXmlSerializer.cpp): valueType (+4) == CONTENTID (3).
 template<>
@@ -228,13 +220,8 @@ bool XmlNameValuePair::isValueType<RBX::ContentId>() const
 	return valueType == CONTENTID;
 }
 
-// 2008-06 native TypedPropertyDescriptor<T>::writeValue for ContentId, MeshId and TextureId (00615640, identical-code
-// folded across the content-id types; SoundId's is in TypedPropertyContentIdLeftovers.cpp). Flags and includes copied
-// from that sibling unit: with /fp:fast the out-of-line getValue call is inlined away and the body is 37 bytes instead of 124.
-
 namespace RBX {
 namespace Reflection {
-
 // 00615640 (vtable 008312e0 slot 10)
 template<>
 void TypedPropertyDescriptor<ContentId>::writeValue(const DescribedBase* instance, XmlElement* element) const

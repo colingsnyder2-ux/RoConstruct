@@ -1,4 +1,4 @@
-//
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/NetworkSettings.h"
 #include "reflection/enumconverter.h"
 #include <G3D/format.h>
@@ -118,12 +118,6 @@ namespace RBX
 		}
 	}
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 
 // INFERRED: object layout unknown; only vtable slots at the offsets the code writes are modeled.
 // INFERRED: original is a __thiscall member (ecx = this, plain ret), so it is modeled as a member function, not a free __fastcall.

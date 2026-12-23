@@ -1,11 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
-// 2008-06 native RBX::PVInstance unit rows: the original PVInstance unit 00608950..006099f2 follows the
-// Contact unit (00606b00..00608945) and precedes the Feature unit (00609a30..). Declarations come from the shared
-//   IsControllable +0x140 (dirty +0x141, object +0x144, getFunc +0x148), IsTopFlag +0x158 (dirty +0x159),
-//   TopPVController +0x170 (dirty +0x174, object +0x178, getFunc +0x180), controllerType +0x194,
-//   showControllerFlag +0x198, legacyOffset +0x19c; IPrimaryPart / ILocation virtual bases through the vbptr +0x134;
-//   Instance parent +0x104, children (copy_on_write_ptr) +0x108.
-//
 #include "v8datamodel/PVInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "v8xml/XmlElement.h"
@@ -62,11 +56,6 @@ namespace RBX
 		}
 	}
 
-	// top-level test (dynamic_cast parent 006a17c6, out-of-line getTypedRoot<PVInstance> 005836d0 compared with the raw
-	// parent +0x104), copy of the ComputeProp<RCP<Controller>>::operator RCP 00608e70 temporary, and the return built
-	// from getPointer() (inline RCP(T*) ctor around setPointer 00598fa0). ControllerService::getController 005cbd10,
-	// ServiceProvider::create<ControllerService> 005a3330. Earlier near misses (571 B / 567 B / 653 B) wrote
-	// the test out in the function body or through getTypedParent.
 	G3D::ReferenceCountedPointer<Controller> PVInstance::computeTopPVController() const
 	{
 		if (!isTopLevelPVInstance())
@@ -139,7 +128,7 @@ namespace RBX
 		Instance::readProperty(propertyElement, binder);
 	}
 
-	// 00608b60: dirtyAll (+0x174, +0x141, +0x159) then the PVInstance parent (vtable slot 0x48 / 4).
+	// 00608b60
 	void PVInstance::onChildControllerChanged()
 	{
 		dirtyAll();
@@ -186,7 +175,7 @@ namespace RBX
 		Instance::onDescendentRemoving(instance);
 	}
 
-	// 00608da0: dynamic_cast<const IControllable*> (RTTI 009482a8) of each child, vtable slot 1.
+	// 00608da0
 	bool PVInstance::computeIsControllable() const
 	{
 		for (size_t i = 0; i < numChildren(); ++i)
@@ -202,7 +191,7 @@ namespace RBX
 		return false;
 	}
 
-	// 00608a60 (onChildAdded and onChildRemoving share the body: ICF)
+	// 00608a60
 	void PVInstance::onChildAdded(Instance* instance)
 	{
 		PVInstance* pvInstance = dynamic_cast<PVInstance*>(instance);
@@ -251,8 +240,6 @@ namespace RBX
 	}
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
 namespace RBX
 {
 	// 00609020: the body is empty. The compiler-generated member teardown gives the disassembly:
@@ -274,7 +261,6 @@ namespace RBX
 #pragma float_control(precise, off, push)
 
 namespace {
-
 struct Vector3 {
     float x, y, z;
     Vector3() : x(0.0f), y(0.0f), z(0.0f) {}
@@ -319,7 +305,6 @@ template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const *
 template class std::map<RBX::Name const *,enum RBX::Controller::ControllerType,std::less<RBX::Name const *>,std::allocator<std::pair<RBX::Name const * const,enum RBX::Controller::ControllerType> > >;
 template class std::vector<enum RBX::Controller::ControllerType,std::allocator<enum RBX::Controller::ControllerType> >;
 
-// ---- merged from PVInstance_getTopLevelPVParent.cpp ----
 namespace RBX
 {
 PVInstance* PVInstance::getTopLevelPVParent()

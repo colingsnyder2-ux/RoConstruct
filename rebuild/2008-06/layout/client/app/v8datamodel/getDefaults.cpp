@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: structs below are layout analogs derived from the disassembly offsets.
 #include <G3D/System.h>
 #include "G3D/Array.h"
@@ -103,7 +104,6 @@ extern "C" void __fastcall fn_00575ba0(void* self, int unusedEdx, const GuiEvent
 }
 
 namespace G3D {
-
 // INFERRED: header path "G3D/Array.h" and resize(n, shrinkIfNecessary=true) as func_0048a7c0.
 template<>
 Array<Vector4>& Array<Vector4>::operator=(const Array<Vector4>& other) {
@@ -194,7 +194,7 @@ struct IAdornSink {
     virtual void v0();
     virtual void v1();
     virtual void v2();
-    virtual void render(Adorn* a); // vtable slot 3
+    virtual void render(Adorn* a);
 };
 
 extern "C" void* __fastcall fn_004b34c0(void* self, int unusedEdx);                 // ServiceProvider::find<JointsService>
@@ -320,7 +320,7 @@ extern "C" void __fastcall fn_0063c430(Local_0063c430* self, int unusedEdx)
 // INFERRED: stand-in for the static BoundProp<TextureId,1> object layout.
 extern "C" {
     extern void* g_009745f4;   // heap pointer member (e.g. owned string buffer)
-    extern void* g_009745dc;   // vtable slot of the static prop object
+    extern void* g_009745dc;
     extern char  g_0080b730[]; // vtable of base descriptor class
 }
 

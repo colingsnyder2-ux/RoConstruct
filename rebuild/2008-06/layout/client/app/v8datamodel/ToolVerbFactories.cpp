@@ -1,5 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
-// The 2008 client was built without RBXASSERT: getCurrentMouseCommand inlines to a plain load.
 #undef _RELEASEASSERT
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
@@ -85,8 +85,6 @@ template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const {
     return false;
 }
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 namespace RBX {
 template bool TToolVerb<ArrowTool, RunStateVerb>::isChecked() const;

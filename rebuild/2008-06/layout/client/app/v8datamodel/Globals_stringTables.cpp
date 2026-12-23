@@ -1,21 +1,4 @@
-// =============================================================================
-// Globals_stringTables.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Globals_stringTables.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern "C" {
 	extern "C" char dz3t_0080ad88[]; extern "C" char dz3t_0080ad7c[]; extern "C" char dz3t_0080ad70[]; void* g_0080ad94[16] = { (void*)0x4d, (void*)0x53, (void*)0xabb1fabf, (void*)0x45b8e42e, (void*)0xb139b481, (void*)0x420116cf, 0, (void*)0x88e368f1, (void*)0x3ee4f8b5, (char*)g_0080ad94 + 4, (void*)g_0080ad94, 0, 0, (void*)dz3t_0080ad88, (void*)dz3t_0080ad7c, (void*)dz3t_0080ad70 };   // INFERRED: original words at VA 0x0080ad94; 2 pointer word(s) not defined by the link stay 0
 	unsigned char g_0080f0d0[64] = {121, 0, 0, 0, 83, 104, 111, 119, 0, 0, 0, 0, 67, 108, 111, 115, 101, 0, 0, 0, 66, 105, 110, 100, 0, 0, 0, 0, 111, 98, 106, 101, 99, 116, 0, 0, 112, 114, 111, 112, 101, 114, 116, 121, 0, 0, 0, 0, 104, 116, 109, 108, 69, 108, 101, 109, 101, 110, 116, 73, 100, 0, 0, 0};

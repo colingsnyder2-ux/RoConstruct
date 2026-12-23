@@ -1,9 +1,4 @@
-// SerializerV2 handle isolation (v8xml/SerializerV2.cpp): buildIsolationMap 00592780 and
-// SerializerV2::isolateHandles 00593480. Both lie in the ArchiveBinder / SerializerV2 object (between
-// ArchiveBinder::resolveRefs 00592720 and ArchiveBinder() 00592940; loadInstances 00593250 and load 00593730 follow
-// in SerializerV2Load.cpp, flags copied from it and ArchiveBinder.cpp). Identities: registry
-// ?buildIsolationMap@@YAXPAVXmlElement@@AAV?$map@PAVInstance@RBX@@VInstanceHandle@2@...@std@@@Z (external linkage,
-// XmlNameValuePair::replaceHandles 00591c60), so it is only declared here.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8xml/XmlElement.h"
 #include "metadata-load/v8xml/SerializerV2.h"
 #include "v8xml/XmlSerializer.h"
@@ -45,13 +40,6 @@ void SerializerV2::isolateHandles(XmlElement* root)
 	isolate(root, isolationMap);
 }
 
-// SerializerV2::loadInstances 00593250 (550 B) and SerializerV2::load(std::istream&, DataModel*) 00593730 (1142 B).
-// Both follow ~ArchiveBinder 005931e0 in the SerializerV2 / ArchiveBinder object (ArchiveBinder.cpp holds the binder
-// rows, SerializerRoot.cpp loadXML; neither is this batch's file, flags copied from them). Identities: registry
-// ?loadInstances@SerializerV2@@QAEXPAVXmlElement@@AAV?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@...@std@@@Z
-// (identity-closure, unique body) and ?load@SerializerV2@@QAEXAAV?$basic_istream@DU?$char_traits@D@std@@@std@@PAVDataModel@RBX@@@Z
-//
-// Both bodies are guarded: each needs one declaration that a core header lacks (owner proposals, measured below).
 #ifdef NATIVE_CONTENTPROVIDER_READCONTENT_DECLARED
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/DataModel.h"
@@ -70,14 +58,7 @@ void SerializerV2::load(XmlElement* root, RBX::DataModel* dataModel)
 }
 
 #ifdef NATIVE_INSTANCE_READ_DECLARED
-// 00593250 (`ret 8`). Callees: findAttribute 0057c2b0, getValue(int&) 0057c4f0, ArchiveBinder() 00592940,
-// findFirstChildByTag 0057c230, getValue(const Name*&) 0057c360, AbstractFactoryProduct<Instance>::create 00420190,
-// Instance::read 0055b6f0, vector push_back 00420110, StandardOut::singleton 00569620 / print 005693a0
-// ("Unknown object class \"%s\" while reading XML" 00831f34), findNextChildWithSameTag 0057c250,
-// resolveRefs 00592720, ~ArchiveBinder 005931e0, G3D::Log::common 00509db0 / println 00509ef0 (00831ee0).
-// BLOCKER: core v8tree/Instance.h does not declare `void read(const ::XmlElement*, IReferenceBinder&); // 0055b6f0`
-// (public; the body is in AppUnit558_2008Instance.cpp). With that one line in a scratch copy of Instance.h this body
-// compiles to 550 bytes, IDENTICAL to 00593250 (relocations masked).
+// 00593250
 void SerializerV2::loadInstances(XmlElement* root, std::vector<boost::shared_ptr<RBX::Instance> >& instances)
 {
 	if (root->getTag() == tag_roblox)
@@ -114,14 +95,7 @@ void SerializerV2::loadInstances(XmlElement* root, std::vector<boost::shared_ptr
 #endif
 
 #ifdef NATIVE_CONTENTPROVIDER_READCONTENT_DECLARED
-// 00593730 (`ret 8`). Strings 008321b8 / 0083217c / 00832150 / 00832124 and "(1)".."(6)" 008320bc / 00832088 /
-// 00832054 / 00832020 / 008320f0 / 00831fec; "RBX_" 008321b0 compared by the inline strcmp; std::runtime_error
-// 00409d50; non-"RBX_" and final paths call loadXML 00593570; the compound-file loop calls
-// ServiceProvider::create<ContentProvider> 0041eea0 (NULL-checked provider) and ContentProvider 00562a30 (hidden
-// ContentId return, destroyed at once).
-// `ContentId readContent(const char* id, std::istream& stream, unsigned long dataLength); // 00562a30`. With that line
-// (public, after getContent) in a scratch copy of the header this body compiles to 1142 bytes, IDENTICAL to 00593730
-// kept in edi (rejected); trial 2 (loadXML and return inside the non-"RBX_" branch): exact.
+// 00593730
 void SerializerV2::load(std::istream& stream, RBX::DataModel* dataModel)
 {
 	char header[5];
@@ -189,13 +163,6 @@ void SerializerV2::load(std::istream& stream, RBX::DataModel* dataModel)
 }
 #endif
 
-// isolate 00591d30 (?isolate@@YAXPAVXmlElement@@ABV?$map@PAVInstance@RBX@@VInstanceHandle@2@...@std@@@Z, registry
-// name, external linkage). It lies in the XmlElement object directly after XmlNameValuePair::replaceHandles 00591c60
-// (XmlNameValuePair.cpp, flags copied from it); its only caller is SerializerV2::isolateHandles 00593480
-// (SerializerV2Isolation.cpp). Body shape from the target: replaceHandles on the element's own XmlNameValuePair
-// (+0x10), then on every attribute (attributes list +0x20, XmlAttribute pair at +8, next sibling +0), then recursion
-// over the child elements (Parent<XmlElement> first child +4, next sibling +0).
-
 void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap);
 
 // 00591d30
@@ -256,8 +223,6 @@ bool ArchiveBinder::processID(const XmlNameValuePair* valueID, RBX::Instance* so
 
 	return true;
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 bool ArchiveBinder::processIDREF(const XmlNameValuePair* valueIDREF, RBX::Reflection::DescribedBase* propertyOwner, const RBX::IIDREF* idref)
 {

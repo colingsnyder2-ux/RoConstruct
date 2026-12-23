@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <boost/shared_ptr.hpp>
 #include "v8datamodel/Tool.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
@@ -60,8 +61,6 @@ extern "C" void __fastcall fn_005fbff0(PartHolder* self, int unusedEdx, PartArg*
     ((boost::detail::shared_count*)(&self->partCount))->operator=(*(const boost::detail::shared_count*)(&r->pn));
 }
 
-// 2008-06 native RBX::Tool: state-walk members of the original Tool unit 005fd3a0..006004d0.
-
 namespace RBX
 {
 	// 005fd3d0: single-instruction tail call. INFERRED: fn_00642fc0 is the unresolved target of the
@@ -72,7 +71,7 @@ namespace RBX
 		fn_00642fc0();
 	}
 
-	// 0097b7e0 is the C-linkage data symbol _prop_BackendToolState (identity registry), defined static in
+	// 0097b7e0
 	extern "C" { extern Reflection::PropDescriptor<Tool, int> prop_BackendToolState; }
 
 	// inline empty stand-ins reproduce the inlined-to-nothing switch cases and the original 7/6-entry
@@ -131,7 +130,6 @@ namespace RBX
 	}
 }
 
-// ---- merged from LocalBackpack_cycleUp.cpp ----
 namespace RBX
 {
 	void LocalBackpack::cycleUp() {}

@@ -1,4 +1,4 @@
-// 2008-06 native RBX::HealthHud unit: 00656490..00656940.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/HealthHud.h"
 #include "v8datamodel/Visit.h"
 #include "humanoid/Humanoid2008.h"

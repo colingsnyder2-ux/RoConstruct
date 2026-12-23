@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // Unit 00647700..00649120: Block methods, the file-local
 // RBX::myLess / RBX::BlockTemplate (0x60 bytes: BlockTemplate::getVertices 00648f30 news 0x60) and the
 // std::map<Vector3, BlockTemplate*, myLess> members it instantiates.
@@ -59,7 +60,7 @@ namespace RBX
 
 	BlockTemplate::BlockTemplates BlockTemplate::blockTemplates;
 
-	// 005e7390: vtable slot 6, tail of getMomentHollow (was inline in Block2008.h).
+	// 005e7390
 	G3D::Matrix3 Block::getMoment(float mass) const
 	{
 		return getMomentHollow(mass);
@@ -255,7 +256,6 @@ namespace RBX
 	// 00647d10
 	int Block::getClosestEdge(const G3D::Matrix3& rotation, NormalId normalID, G3D::Vector3& crossAxis)
 	{
-		// crossAxis * rotation (vector to object space). Codegen analog: the original sums the column terms z, y,
 		G3D::Vector3 axisInBody;
 		for (int r = 0; r < 3; ++r)
 		{
@@ -369,8 +369,6 @@ namespace RBX
 	}
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
 // INFERRED: the object layout is minimal. It has a vptr at +0 and an owned pointer at +0x1c (0x97d7a0 - 0x97d784).
 // INFERRED: 0x80b730 is the base-class vtable that the inlined ~BoundProp/~PropDescriptor chain stores.
 // INFERRED: a dynamic atexit destructor can't be written under its mangled name here, so it uses the fn_ convention.
@@ -397,7 +395,6 @@ template class std::allocator<std::pair<G3D::Vector3 const ,RBX::BlockTemplate *
 
 namespace RBX
 {
-
 	// INFERRED: name; the binary keeps no symbol for this table.
 	static const int faceVertex[6][4] =
 	{

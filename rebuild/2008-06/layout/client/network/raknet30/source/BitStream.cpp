@@ -1,21 +1,4 @@
-// =============================================================================
-// BitStream.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/network/raknet30/source/BitStream.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #if defined(_MSC_VER) && _MSC_VER < 1299 // VC6 doesn't support template specialization
 #include "BitStream_NoTemplate.cpp"
 #else
@@ -406,11 +389,9 @@ void BitStream::WriteCompressed( const unsigned char* input,
 		byteMatch = 0xFF;
 	}
 
-	// Write upper bytes with a single 1
-	// From high byte to low byte, if high byte is a byteMatch then write a 1 bit. Otherwise write a 0 bit and then write the remaining bytes
 	while ( currentByte > 0 )
 	{
-		if ( input[ currentByte ] == byteMatch )   // If high byte is byteMatch (0 of 0xff) then it would have the same value shifted
+		if ( input[ currentByte ] == byteMatch )
 		{
 			bool b = true;
 			Write( b );
@@ -479,7 +460,6 @@ bool BitStream::ReadBits( unsigned char* output, int numberOfBitsToRead, const b
 
 		if ( numberOfBitsToRead < 0 )   // Reading a partial byte for the last byte, shift right so the data is aligned on the right
 		{
-
 			if ( alignBitsToRight )
 				* ( output + offset ) >>= -numberOfBitsToRead;
 
@@ -516,12 +496,8 @@ bool BitStream::ReadCompressed( unsigned char* output,
 		halfByteMatch = 0xF0;
 	}
 
-	// Upper bytes are specified with a single 1 if they match byteMatch
-	// From high byte to low byte, if high byte is a byteMatch then write a 1 bit. Otherwise write a 0 bit and then write the remaining bytes
 	while ( currentByte > 0 )
 	{
-		// If we read a 1 then the data is byteMatch.
-
 		bool b;
 
 		if ( Read( b ) == false )
@@ -543,9 +519,6 @@ bool BitStream::ReadCompressed( unsigned char* output,
 		}
 	}
 
-	// All but the first bytes are byteMatch.  If the upper half of the last byte is a 0 (positive) or 16 (negative) then what we read will be a 1 and the remaining 4 bits.
-	// Otherwise we read a 0 and the 8 bytes
-	//assert(readOffset+1 <=numberOfBitsUsed); // If this assert is hit the stream wasn't long enough to read from
 	if ( readOffset + 1 > numberOfBitsUsed )
 		return false;
 
@@ -556,7 +529,6 @@ bool BitStream::ReadCompressed( unsigned char* output,
 
 	if ( b )   // Check that bit
 	{
-
 		if ( ReadBits( output + currentByte, 4 ) == false )
 			return false;
 

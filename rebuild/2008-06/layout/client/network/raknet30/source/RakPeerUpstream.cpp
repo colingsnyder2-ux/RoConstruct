@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /I{headers}/../layout/client/network/raknet30/source
 /// \file
 ///
@@ -48,9 +49,7 @@
 #endif
 
 #ifdef _CONSOLE_1
-//
 #elif defined(_WIN32)
-//
 #else
 #include <alloca.h> // Console 2
 #endif
@@ -113,7 +112,7 @@ int SystemAddressAndIndexComp( const SystemAddress &key, const SystemAddressAndI
 #endif
 
 static const unsigned int SYN_COOKIE_OLD_RANDOM_NUMBER_DURATION = 10000;
-static const int MAX_OFFLINE_DATA_LENGTH=400; // I set this because I limit ID_CONNECTION_REQUEST to 512 bytes, and the password is appended to that packet.
+static const int MAX_OFFLINE_DATA_LENGTH=400;
 
 //#define _DO_PRINTF
 

@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: minimal local declarations; the native headers are not included
 // because the previous include path did not exist. Mangled names match the
 // disassembly comments.

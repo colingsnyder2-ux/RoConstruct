@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: the two MSVCR90 imports are called through function-pointer slots
 // (0x802878 = type_info::operator==, 0x802864 = std::bad_cast ctor), as in the analog.
 extern void (__thiscall *construct_bad_cast)(void *, const char *);
@@ -163,8 +164,6 @@ extern "C" OgreQuaternion* __fastcall fn_00541360(OgreVector3* self, int unusedE
 // INFERRED: Face type opaque; only pointers passed through to the callee.
 struct ConvexClipperFace;
 
-// Callee: std::_Destroy_range<Wml::ConvexClipper<float>::Face, std::allocator<Face>>(first, last, alloc&)
-// Third arg is pointer to allocator (this+8), cdecl.
 extern "C" void fn_00545f10(ConvexClipperFace* first, ConvexClipperFace* last, void* alloc);
 
 // INFERRED: thiscall member of a std::vector-like container; self+8 is the embedded allocator.

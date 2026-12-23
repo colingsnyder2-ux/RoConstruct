@@ -1,21 +1,4 @@
-// =============================================================================
-// CRobloxWnd.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/CRobloxWnd.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <algorithm>
 #include "CRobloxView.h"
 #include "util/DxUserInput.h"
@@ -81,16 +64,6 @@ void CRobloxWnd::windowCommand()
 	if (acquired)
 		userInput->setKeyboardWanted(true);
 }
-
-// CRobloxWnd::finishAttach (0045ead0) - native 2008-06.
-// Identities (work/2008-06/identity-registry.json): 0096eff4 = G3D::GWindow::m_current, so the first block is the
-// inline gWindow->makeCurrent() (vtable +0x98 reallyMakeCurrent); 0041eea0 = ServiceProvider::create<ContentProvider>()
-// const (the null test before the call is the inline static create(const ServiceProvider*) of v8tree/Service.h);
-// 00974d74 = RBX::guiContentProvider (GuiContentProviderState.cpp); 005756e0 = DataModel::buildGui(Adorn*) on +0x70
-// with the +0xb4 word. Caller: CRobloxView::OnInitialUpdate 0045a4a0.
-// the explicit if/else (else branch `xor eax, eax`, one store after the join) is byte-exact. Rejected:
-// the inline static ServiceProvider::create<ContentProvider>(dataModelPtr.get()) (87 B, zero CSE'd into edi),
-// the same with /Oi /Ot /fp:fast (87 B), and `provider = NULL; if (...) provider = ...` (83 B, xor hoisted).
 
 // RBX::ContentProvider: only the name is needed (CRobloxView.h already sees util/ContentProvider.h).
 
@@ -166,7 +139,6 @@ void CRobloxWnd::resizeG3D(UINT, int width, int height)
     f8b = true;
 }
 
-// ---- merged from CRobloxWnd_GetMessageMap.cpp ----
 extern "C" {
 	void __fastcall fn_006a0e24(void* self, int edx);
 	extern char g_0080e684[];
@@ -182,7 +154,6 @@ extern "C" {
 }
 #pragma comment(linker, "/alternatename:@fn_006a0e24@8=??0CMDIChildWnd@@QAE@XZ")
 
-// ---- merged from CRobloxWnd_setupLegacy.cpp ----
 extern "C" void __fastcall fn_0045b3a0(CRobloxWnd* self, int unusedEdx)
 {
     RBX::ViewBase* view = new RBX::ViewNew::ViewRbxGfx(self->dataModelPtr);
@@ -192,7 +163,6 @@ extern "C" void __fastcall fn_0045b3a0(CRobloxWnd* self, int unusedEdx)
     self->slot_b4.reset(adorn);
 }
 
-// ---- merged from CRobloxWnd_getMetric.cpp ----
 extern bool nativeShadowThrottle;             // 00962f64 (defined in OgreRbxEntity.cpp)
 
 // (the target returns "" for unknown names too). INFERRED: reduced behaviour, not byte-matched.

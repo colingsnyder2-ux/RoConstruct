@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: no class header available; callees declared by address. Target is a
 // __thiscall member with one stack arg, written as __fastcall(self, edx, arg) -> ret 4.
 
@@ -17,8 +18,8 @@ struct ArrayAndFlags {
     unsigned char flagB;        // +0xd
 };
 
-extern "C" int   fn_00574fe0(void* self);                                           // cdecl, returns mode 0..4
-extern "C" ArrayAndFlags* fn_00577690();                                            // cdecl, no args
+extern "C" int   fn_00574fe0(void* self);
+extern "C" ArrayAndFlags* fn_00577690();
 extern "C" void  __fastcall fn_00576f90(void* dst, int unusedEdx, const void* src); // G3D::Array<Vector4>::operator=
 extern "C" void* __fastcall fn_004125d0(void* self, int unusedEdx);                 // ServiceProvider::find<Players>
 extern "C" void  __fastcall fn_004995d0(void* players, int unusedEdx, ArrayAndFlags* arg);
@@ -52,14 +53,12 @@ extern "C" void __fastcall fn_00578c20(void* self, int unusedEdx, ArrayAndFlags*
     }
 }
 
-
 // INFERRED: Static initialization generates the target atexit destructor.
 // removed: prop_SkyRt is initialized by its gated unit.
 
 // 0057b040
 
 namespace RBX {
-
 void __thiscall DataModel::onDescendentAdded(Instance* instance)
 {
 	ServiceProvider::onDescendentAdded(instance);
@@ -75,23 +74,6 @@ void RBX::Workspace::update()
     world->update();
 }
 
-
-// 2008-06 DataModel "HttpGet" function descriptor of the v8datamodel/DataModel.cpp object.
-//
-// 007f3530 ??__EhttpGetFunction@RBX@@YAXXZ (49 B): dynamic initializer of the static descriptor object 00974e68.
-//   push 4 (security) / push 0 (default2 = false) / push "synchronous" 00830470 / push "url" 0080f08c /
-//   push "HttpGet" 00830468 / push 0, push 0057bc00 (8-byte member pointer: DataModel has multiple bases) /
-//   mov ecx, 00974e68 / call 00579360 (BoundFuncDesc<DataModel, std::string(std::string, bool), 2> ctor with
-//   default2, 177 B, ret 0x1c) / atexit(007fd4e0 ??__FhttpGetFunction@RBX@@YAXXZ).
-// &DataModel::httpGet, "HttpGet", "url", "synchronous"); the 2008-06 binary also passes default2 = false and
-// security 4 (the Visit/Players units cast the same value), so it uses the default2 constructor.
-// synchronous first, then copies url for doHttpGet 00575060).
-//
-// BLOCKED: the core native v8datamodel/DataModel.h does not declare DataModel::httpGet (proposal:
-//   std::string httpGet(std::string url, bool synchronous);   // 0057bc00
-// ). Measured against a scratch DataModel.h with only that line added: 007f3530 and 007fd4e0 are exact, and the
-// reference 007f3530 -> 00579360 establishes the DataModel identity of the 00579360 BoundFuncDesc constructor.
-// Define RBX_NATIVE_DATAMODEL_HTTPGET (or drop the guard) once the core header declares it.
 #ifdef RBX_NATIVE_DATAMODEL_HTTPGET
 #include <string>
 
@@ -102,15 +84,7 @@ namespace RBX
 }
 #endif
 
-// 00575060 ?doHttpGet@DataModel@RBX@@CA?AV?$basic_string@...@std@@V34@@Z and 00575120 ?doHttpPost@DataModel@RBX@@CA...V34@0@Z
-// temporary Http(url.c_str()) (url +0, additionalHeaders +0x1c, both destroyed inline: /I{headers}/variants/http-native has
-// the implicit inline ctor/dtor) and Http::get 00569ae0; doHttpPost builds Http(url), an istringstream of data and
-// Http::post(istream&, true, result).
-// BLOCKED: the core v8datamodel/DataModel.h does not declare them. Proposal, in its private section:
-//     static std::string doHttpGet(std::string url);                     // 00575060
-//     static std::string doHttpPost(std::string url, std::string data);  // 00575120
-// Measured against a scratch DataModel.h with those two lines: 00575060 (180 B) and 00575120 (281 B)
-// IDENTICAL (relocs masked). Define RBX_NATIVE_DATAMODEL_DOHTTP once the header declares them.
+// 00575060
 #ifdef RBX_NATIVE_DATAMODEL_DOHTTP
 #include "util/Http.h"
 #include <sstream>

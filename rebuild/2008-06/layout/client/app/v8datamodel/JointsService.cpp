@@ -1,4 +1,4 @@
-//
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/JointsService.h"
 #include "v8datamodel/Workspace.h"
 #include "v8tree/Service.h"
@@ -47,11 +47,7 @@ namespace RBX
 		ji->setParent(this);
 	}
 
-	// 005e5b50: the util/Events.h Notifier<World, E>::disconnect / connect helpers (each tests world +0x150 itself and
-	// takes the null-checked Listener upcast of this), the same shape as the exact sibling PhysicsService::
-	// onServiceProvider 005e8ec0. Rejected: one if (world) block around both calls per phase (156 bytes, world+0x20
-	// null-check arm); a separate if (world) per call with dynamic_cast<Listener*>(this) (140 bytes, no this null
-	// check before the first world test).
+	// 005e5b50
 	void JointsService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		Notifier<World, AutoJoin>::disconnect(world, this);
@@ -98,8 +94,6 @@ namespace RBX
 	}
 
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);
 #pragma intrinsic(_InterlockedExchangeAdd)

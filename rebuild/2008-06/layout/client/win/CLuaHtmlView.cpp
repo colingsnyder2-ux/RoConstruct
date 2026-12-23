@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
 #include "AppLeaves2008/DHTMLWindowService2008.h"
@@ -10,7 +11,7 @@
 
 namespace
 {
-// 00565950 (ICF-shared): what the event handler calls once the binder is gone.
+// 00565950
 bool ignoreChange()
 {
     return true;
@@ -158,10 +159,6 @@ bool CLuaHtmlView::isSameObject(IUnknown* first, IUnknown* second)
     return false;
 }
 
-// FUN_00430c90 body: copy-initialized document, separate iter/end locals and a while loop, raw `.p` interface
-// pointers passed to isSameObject 0042a930 and `(*iter).get()`; the list iterator's operator* 0042a8f0 and the
-// shared_ptr copy for DataModel::Lock 004116f0 are then called out of line as in the target. Rejected earlier:
-// for loop with it->get() (1180 B), (*it).get() (same), break + ternary after the loop (1202 B).
 void CLuaHtmlView::bindElement(boost::shared_ptr<RBX::Instance> object,
                                const RBX::Reflection::PropertyDescriptor& property, const char* htmlElementId)
 {
@@ -203,4 +200,3 @@ void CLuaHtmlView::bindElement(boost::shared_ptr<RBX::Instance> object,
 
     binder->bind(object, property);
 }
-

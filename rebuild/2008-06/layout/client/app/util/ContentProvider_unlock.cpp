@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern "C" void __declspec(dllimport) __stdcall LeaveCriticalSection(void *);
 extern "C" int __declspec(dllimport) __stdcall ReleaseMutex(void *);
 
@@ -18,5 +19,5 @@ void ContentProvider::f()
     else
         LeaveCriticalSection((void *)value);
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

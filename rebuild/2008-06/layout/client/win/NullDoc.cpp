@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CBrowserFrameWnd.h"
 #include "CBrowserDoc.h"
 
@@ -24,8 +25,6 @@ int CBrowserFrameWnd::OnCreate(LPCREATESTRUCT lpCreateStruct)
     pane->ModifyStyleEx(WS_EX_CLIENTEDGE, 0, SWP_FRAMECHANGED);
     return 0;
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 inline CNullDoc::CNullDoc()
 {

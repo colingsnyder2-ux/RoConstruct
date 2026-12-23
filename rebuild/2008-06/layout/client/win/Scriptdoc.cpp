@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // Inactive 2008-06 recovery: the MarshaledListener<..>::EventData rows CScriptEditor.cpp instantiates
 // (application range 00460000..0046c000, between ~CScriptEditor's MarshaledListener members 00464970..00464a40
@@ -38,10 +39,6 @@ namespace RBX
 	// INFERRED: same evidence; reflection/property.h only declares Property's copy constructor (ConstProperty's is inline).
 	inline Reflection::Property::Property(const Property& other) : ConstProperty(other) {}
 #ifdef REFLECTION_CONSTPROPERTY_CTOR_UNASSERTED
-	// copying through a temporary Property(descriptor, instance) (as PropertyChanged's private ctor does) makes
-	// the Instance/PropertyChanged marshal 00464ea0 IDENTICAL (92 B, scratch compile) only when ConstProperty(const
-	// PropertyDescriptor&, const DescribedBase*) carries no RBXASSERT (118 B with it). onEvent 004649f0 stays 61 B.
-	// Enabled once the reflection/property.h owner publishes that constructor without the assert.
 	inline PropertyChanged::PropertyChanged(const PropertyChanged& other)
 		: property(Reflection::Property(other.property.getDescriptor(), other.property.getInstance())) {}
 #else
@@ -50,15 +47,6 @@ namespace RBX
 }
 
 // RunService / RunState: ctor 00464b60, dtor 00464ce0, ??_G 00464e00, execute 00464d70 (+ catch 00464dbe).
-
-// Instance / PropertyChanged: ctor 00464af0, dtor 00464bd0, ??_G 00464de0, execute 00464c60 (+ catch 00464cbd).
-// The ctor and execute copy PropertyChanged inline in the original (unit-local inline copy constructor above).
-// onEvent 004649f0 (67 B) is the util/MarshaledListener.h inline body, emitted by the explicit instantiation below.
-// 004649f0 PARKED (3 rejected): the original reserves a slot (`push ecx`), loads both event dwords before `sub esp, 8`
-// and stores the argument temporary's address (`mov [esp+0x10], esp`); rejected: inline Property/PropertyChanged copies
-// (61 B, no slot), header onEvent without throw() (same 61 B), Property copy through getDescriptor()/getInstance() (85 B).
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 // CNullDoc::CNullDoc is inline in the original: CNullDoc::CreateObject 00433310 and CScriptDoc::CreateObject
 // 004647b0 call CDocument::CDocument directly and store only the most-derived vtable. CBrowserDoc.h declares it

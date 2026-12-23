@@ -1,8 +1,4 @@
-// 2008-06 native RBX::ViewNew::ViewG3D (inactive; document-swap flags, /O2, /fp:fast). Rows: invalidateLighting
-// 004db610, render 004db690 and suppressSkybox 004dbf00 (Lighting2008.h getters; the clear colour through getClearColor()
-// by value, all four loads before the stores, needs /fp:fast). The ctor 004dbbe0 needs the
-// viewrbx-ctor-profile MaterialFactory(TextureManager*) and the partchunk-profile TextureProxyBase forwarder; dtor 004dc270 /
-// ??_G 004dc340 and updateLighting 004dc040 follow.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewG3D2008/ViewG3D2008.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
@@ -29,10 +25,7 @@ namespace RBX
 {
 	namespace ViewNew
 	{
-		// 004dbbe0 (new 0x6c at 0045d86a). The ViewRbxGfx ctor 004d9990 shape (ViewRbxGfxConstructor2008.cpp) with the old
-		// renderer: new 0x500 Render::RenderScene 00505040, new 0x18 TextureManager(0xa00000) 0047e400, new 0x68
-		// AggregatingSceneManager 0053f0d0, new 0x10 MaterialFactory 004f0920, setThrottle (slot 2), the
-		// Lighting-changed (0097a88c) and Workspace descendant-added (00973e40) connections.
+		// 004dbbe0
 		ViewG3D::ViewG3D(boost::shared_ptr<DataModel> dataModel)
 			: ViewBase(dataModel)
 		{
@@ -47,11 +40,7 @@ namespace RBX
 			workspaceDescendentAddedConnection = Instance::event_descendentAdded.connect(dataModel->getWorkspace(), boost::bind(&ViewG3D::onWorkspaceDescendentAdded, this, _1), 10);
 		}
 
-		// 004dc270 (??_G 004dc340, vtable 00826e04 slot 0). Same shape as ~ViewRbxGfx 004db4f0 (ViewRbxGfxLifecycle2008.cpp):
-		// sceneManager->clear() (slot 3), the Lighting lookup 004b3380 behind the dataModel +0x14 null test, the seven
-		// mesh-cache flushes 004db130 / 004db040 / 004daf50 / 004e5670 / 004db310 / 004db220 / 004db400, then the
-		// implicit ~map (_Tree dtor 00553d80), ~sky (+0x48 release) and ~ViewBase 004d8920. Unlike ~ViewRbxGfx it does
-		// not reset the ViewBase auto_ptrs itself.
+		// 004dc270
 		ViewG3D::~ViewG3D()
 		{
 			sceneManager->clear();
@@ -84,17 +73,7 @@ namespace RBX
 			scene->render(rd, workspace->getGCamera());
 		}
 
-		// 004dc040 (vtable 00826e04 slot 9). The static Sky factory 005ebbb0 (cdecl, hidden RCP result, one Sky*
-		// Client/RbxView/View.cpp View::updateLighting; 2008 evidence: lightingValid +0x44, dataModel +0x14 null test
-		// before 004b3870 (as in suppressSkybox 004dbf00), hasSky +0x240 == 0 releases sky +0x48, otherwise a null sky
-		// is reloaded in a try block (RCP setPointer 00598fa0 / zeroPointer 00502a70) with catch (G3D::GImage::Error& e)
-		// -> StandardOut::singleton 00569620 ->print(MESSAGE_ERROR 3, 00826dc4, e.reason.c_str() (+0x28)) and
-		// catch (...) -> print(3, 00826dac); then presetLighting (slot 1) with LightingParameters copy 004d7020, the
-		// clear colour (all four loads before the stores) and lightingValid = true.
-		// NEAR MISS (561 B vs 560 B; only the entry differs: `xor ebx,ebx; mov [ebp-0x1c],ebx`). Rejected:
-		// a named RCP local for the getG3DSky result (562 B); `sky = G3D::ReferenceCountedPointer<G3D::Sky>()` in the
-		// !hasSky branch (532 B: it does create the zeroed -0x1c temporary and the ebx zero register, but setPointer
-		// stays out of line). Parked after 3 hypotheses.
+		// 004dc040
 
 		void ViewG3D::invalidateLighting(bool updateSkybox)
 		{
@@ -104,12 +83,6 @@ namespace RBX
 		}
 	}
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
-// 2008-06 native RBX::ViewNew BrickMesh unit (pass 2): the BrickMesh static cache (Cache ctor 004e5300,
-// initCache 004e5360, flushCache 004e5670, releaseUnused 004e5710) and the shadow box helper 004e3570 with its
-// unit-local appendQuad 004de1d0. Declarations: ViewNew/BrickMesh.h and ViewNewBrickBuild2008/BrickMeshCache2008.h.
 
 static int orderedCompare(const G3D::Vector3& a, const G3D::Vector3& b)   // 004dc360
 {
@@ -227,8 +200,6 @@ namespace RBX
 		}
 	}
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 template class G3D::ReferenceCountedPointer<G3D::Sky>;
 template Variations& std::map<Lookup, Variations>::operator[](const Lookup&);

@@ -1,21 +1,4 @@
-// =============================================================================
-// GUI.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/gui/GUI.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/Gui.h"
 
 #include "RbxGraphics/Adorn.h"
@@ -169,20 +152,14 @@ namespace RBX
 		return c;
 	}
 
-	// 00573310: Rect(getPosition (slot 18), getPosition + getSize (slot 23)). Defined in this unit as in GUI.cpp: with
-	// it visible, the inline GuiItem::getMyRect2D grows past the inliner and render2dMe calls it out of line (00573960).
+	// 00573310
 	Rect GuiItem::getMyRect() const
 	{
 		G3D::Vector2 position = getPosition();
 		return Rect(position, position + getSize());
 	}
 
-	// 00573360 (203 B, ret 0x14): ?label2d@GuiItem@RBX@@IBEXPAVAdorn@2@ABV?$basic_string@...@ABVColor4@G3D@@2W4XAlign@32@@Z
-	// size/center (0.5f 00819bac); XALIGN_RIGHT high.x - 0.1f (0081e704) * size.x, XALIGN_LEFT low.x + ...;
-	// getFontSize (slot 0x50), then Adorn::drawFont2D (slot 0x34) with YALIGN_CENTER (2), PROPORTIONAL_SPACING (0).
-	// PARKED after 3 hypotheses (203 B, same size): only the x87 commutative mirror of center().x remains (target
-	// fld st(2); fadd st(1) = high.x + low.x, candidate fld st(0); fadd st(3)). Rejected: (high + low) * 0.5f inline
-	// (also mirrors y and swaps esi/edi, 201 B); center() before size() (fstp/fxch reshuffle in the switch).
+	// 00573360
 	void GuiItem::label2d(Adorn* adorn, const std::string& label, const G3D::Color4& fill, const G3D::Color4& border,
 		Adorn::XAlign align) const
 	{
@@ -218,9 +195,7 @@ namespace RBX
 		return G3D::Vector2(0.0f, 28.0f);
 	}
 
-	// 00574050: backdrop rect2d (Adorn slot 0x2c) when backdropColor != Color4::clear() 007baf10, then children.
-	// Moved from GuiPanels.cpp: byte-exact only in this unit, which also defines GuiItem::getMyRect 00573310 (the
-	// original GUI.cpp), so the inline getMyRect2D is called out of line (00573960) as in the original.
+	// 00574050
 	void TopMenuBar::render2d(Adorn* adorn)
 	{
 		if (isVisible())
@@ -246,8 +221,6 @@ namespace RBX
 		label2d(adorn, getName(), G3D::Color3::black(), G3D::Color4::clear(), Adorn::XALIGN_CENTER);
 	}
 
-	// (showChildren, then render2d of every GuiItem child) and its only caller render2d 00574300 below; numChildren
-	// 0048ae20, dynamic_cast Instance 0092907c -> GuiItem 0092b8d8, GuiItem::render2d vtable slot 0x60.
 	void UnifiedWidget::render2dChildren(Adorn* adorn)
 	{
 		if (showChildren())

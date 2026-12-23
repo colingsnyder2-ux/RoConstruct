@@ -1,4 +1,4 @@
-// Inactive native recovery of RBX::CharacterAppearance / Clothing / Shirt / Pants / ShirtGraphic / Skin.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Clothing.h"
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/Humanoid2008.h"
@@ -11,7 +11,6 @@
 
 namespace RBX
 {
-
 	const char sShirt[] = "Shirt";
 	const char sPants[] = "Pants";
 	const char sShirtGraphic[] = "ShirtGraphic";
@@ -77,8 +76,6 @@ namespace RBX
 	static Reflection::PropDescriptor<Pants, TextureId> prop_PantsTemplate("PantsTemplate", "Appearance", &Pants::getTemplate, &Pants::setTemplate, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<BrickColor, 1> Skin::prop_SkinColor("SkinColor", "Appearance", &Skin::skinColor, static_cast<void (Skin::*)(const Reflection::PropertyDescriptor&)>(&Skin::dataChanged), Reflection::PropertyDescriptor::STANDARD);
 
-	// CharacterAppearance
-	// 005d7640 (36 B; ICF-folded with ModelInstance / Humanoid / PartInstance::askSetParent).
 	bool CharacterAppearance::askSetParent(const Instance* instance) const
 	{
 		return dynamic_cast<const ModelInstance*>(instance) != NULL;
@@ -125,7 +122,6 @@ namespace RBX
 		if (PartInstance* part = humanoid->getRightArm()) part->outfitChanged();
 	}
 
-	// Limb lookups (analog names): a fresh shared_ptr each call, unlike the cached Humanoid getters.
 	PartInstance* Clothing::getTorso()      // 005d4510
 	{
 		boost::shared_ptr<PartInstance> part;
@@ -179,8 +175,7 @@ namespace RBX
 	// Shirt / Pants
 	// Shirt() 004939b0 / Pants() 00493920 are inline in Clothing.h (emitted by the Network/Player.cpp unit).
 	TextureId Shirt::getTemplate() const { return outfit2; }
-	// 005d40c0 calls GetSet::setValue through vtable slot 3: the 2008 TypedPropertyDescriptor::GetSet has two
-	// bool virtuals before getValue (every GetSet vtable here starts 0060a2f0, 0060a2f0 = `xor al,al; ret`).
+	// 005d40c0
 	void Shirt::setTemplate(TextureId value) { prop_Outfit2.setValue(this, value); }
 
 	TextureId Pants::getTemplate() const { return outfit1; }
@@ -216,8 +211,6 @@ namespace RBX
 		if (PartInstance* part = humanoid->getRightArm()) part->setColor(skinColor);
 	}
 }
-
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 
 extern "C" void __fastcall fn_005d3bc0(void* self);
 

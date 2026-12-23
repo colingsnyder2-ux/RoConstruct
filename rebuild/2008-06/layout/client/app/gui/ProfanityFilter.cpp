@@ -1,6 +1,4 @@
-// 2008-06 native RBX::WordList / RBX::ProfanityFilter (gui/ProfanityFilter.cpp), unit 00669fa0..0066a56e in
-// source order: WordList::ContainsProfanity 00669fa0, ~WordList/~ProfanityFilter 0066a060 (folded), WordList()
-// 0066a070, ProfanityFilter() 0066a340, ProfanityFilter::ContainsProfanity 0066a350 (called by ChatOutput::onEvent
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/ProfanityFilter.h"
 #include <boost/algorithm/string.hpp>
 #include <fstream>
@@ -12,7 +10,7 @@ namespace RBX
 {
 	namespace LDraw2Lua
 	{
-		// 0055d0b0 (registry name; asset folder + path, the helper LDrawParser.cpp / FontsGetFont.cpp declare). The
+		// 0055d0b0
 		std::string resolveMapPath(const char*);
 	}
 
@@ -75,9 +73,6 @@ namespace RBX
 	}
 }
 
-// 2008-06 Network/Server.cpp reflection static: dynamic initializer 007f1c90 ("Stop", "blockDuration", default 1000,
-// Network/Server.cpp (f_stop); the default argument and the security value are the 2008 initializer's.
-
 namespace RBX {
 	namespace Reflection {
 		// BoundFuncDesc<C, F, 1> constructor with a default: reflection/reflection.h declares it without a body (same
@@ -119,8 +114,7 @@ namespace RBX {
 	}
 }
 #ifdef SERVER_HEADER_DECLARES_START
-// 00970f98 (dynamic initializer 007f1c50: "Start", "port" default 0, "threadSleepTime" default 20, security 1;
-// Server::start 004a1d80; atexit 007fbcc0). BLOCKED: Network/Server2008.h does not declare Server::start.
+// 00970f98
 static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int, int), 2> f_start(&RBX::Network::Server::start, "Start", "port", 0, "threadSleepTime", 20, RBX::Reflection::FunctionDescriptor::AnyCaller);
 #endif
 static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int), 1> f_stop(&RBX::Network::Server::stop, "Stop", "blockDuration", 1000, RBX::Reflection::FunctionDescriptor::AnyCaller);   // 00970ef0

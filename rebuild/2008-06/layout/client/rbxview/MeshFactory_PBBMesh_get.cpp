@@ -1,11 +1,10 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: layouts guessed from the disassembly; the registry is a singleton with a mutex
 // at +0x10, a hash container at +8/+0xc, and two std::map-like trees at +0x34 and +0x54.
 #include "util/GuidRegistry.h"
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
 #include <windows.h>
 
-extern "C" int __fastcall fn_004e6c30(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_004e6c90(void* self, int unusedEdx, int a1, int a2);
 extern "C" void fn_004d9750();
 
 struct RefBase { virtual void destroy(int del) = 0; };
@@ -81,7 +80,6 @@ extern "C" int __fastcall fn_004e8720(void* self, int unusedEdx, int a1, int a2)
 extern "C" void* __fastcall fn_004ea000(void* self, int unusedEdx, int a1);
 extern "C" void* __fastcall fn_004f4b20(void* self, int unusedEdx, Vec3* v, int n, Vec2* uv);
 extern "C" void __fastcall fn_00598fa0(void* self, int unusedEdx, void* p);
-extern "C" void* fn_00972724_ptr;
 extern long g_once_flag_00972738;
 
 struct Cache { char pad[0x10]; char mutex[0x2c]; char map[1]; };

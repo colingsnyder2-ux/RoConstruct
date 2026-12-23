@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: boost::signals::detail::signal_base_impl::empty() (named_slot_map at this+8):
 // true when no slot is still connected. The iterator is a checked-iterator
 // wrapper (0x1c bytes), laid out from the disassembly.
@@ -79,7 +80,6 @@ struct Fn571540Obj {
 // INFERRED: operator new-like allocator; the disassembly pushes one argument (4)
 // and pops 4 bytes, so it is declared with one parameter here.
 
-// list<connection_slot_pair,...>::_Buynode (thiscall, no stack args)
 extern "C" void* __fastcall fn_00570d40(void* self, int unusedEdx);
 
 extern "C" Fn571540Obj* __fastcall fn_00571540(Fn571540Obj* self, int unusedEdx)

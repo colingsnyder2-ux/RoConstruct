@@ -1,8 +1,6 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DREPLICATOR_HEADER_DECLARES_SEND_BY_POINTER
 #undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf) (as NetworkReplicator2008StatsItem.cpp)
-// 2008-06 native RBX::Network::Replicator item/sender rows: Replicator::ItemSender::~ItemSender 004aba60,
-// Replicator::MarkerItem::write 004ae9a0, Replicator::remoteDeleteOnDisconnect 004ab960, ChangePropertyItem::write
-// 004b6d10 (near miss), getPlayer 004ae860, closeConnection 004aafd0, requestCharacter 004b49e0 and the +0x2c38 map
 #include "Network/Replicator2008.h"
 #include "Network/NetworkSettings.h"
 #include "Network/Players.h"
@@ -77,15 +75,6 @@ namespace RBX { namespace Network {
 bool Replicator::canSendItems() { return receivedGlobals; }
 Player* Replicator::findTargetPlayer() { return players ? players->getLocalPlayer() : 0; }
 } }
-
-// RBX::Network::Peer::~Peer() 004ac830 (rakPeer->DetachPlugin(this); __ehhandler 007c8420) is exact in
-// NetworkClientServer2008Peer.cpp. The duplicate was removed so the body is kept only once; this unit previously
-// failed to compile (no flags line: ReliabilityLayer.h could not find DS_LinkedList.h).
-
-// RBX::Network::Peer::Peer() 004b4640 (and its __ehhandler 007c888e) is exact in NetworkClientServer2008Peer.cpp,
-// with the same body this unit held (profilePacketsThread(new CodeProfiler("Packets Thread")), rakPeer.reset(new
-// ProfiledRakPeer(...)), rakPeer->AttachPlugin(this)). The duplicate was removed so the body is kept only once;
-// this unit previously failed to compile (no flags line: ReliabilityLayer.h could not find DS_LinkedList.h).
 
 namespace RBX
 {
@@ -182,14 +171,6 @@ Selection::Selection() : selection(std::vector<boost::shared_ptr<Instance> >()) 
 // INFERRED: sWeld is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 namespace RBX { const char sWeld[] = "Weld"; }
 
-// 2008-06 native RBX::Network::Peer::onServiceProvider 004b5700 and Peer::updateNetworkSimulator 004ae950. The Peer unit (NetworkClientServer2008Peer.cpp)
-// Statement order follows the server-verified analog src/2008-06/004b5700.cpp; callees read from the target:
-// ServiceProvider::find<StatsService>() 00457b60, Instance::findFirstChildByName 00557950, shared_from_polymorphic_downcast
-// 004c7530 (the caller converts to enable_shared_from_this<Instance> +0xe4 with a NULL test), Instance::setParent 0055a8f0,
-// ServiceProvider::find<RunService>() 00452c80, Notifier<RunService, Heartbeat>::removeListener 005e5a80 / addListener
-// 004218a0 (identical-code folded), Creatable<Instance>::create<Stats::Item> 004b4e50, "Network" 00824384,
-// Stats::Item::createBoundChildItem(const Profiler&) 005ca240 with profilePacketsThread (+0x13c).
-
 namespace RBX
 {
 	namespace Network
@@ -260,11 +241,8 @@ struct CreatableDeleter {
     int flag;
 };
 
-// RBX::Stats::StatsService::StatsService() at 0x00458520 (thiscall)
 extern "C" void __fastcall fn_00458520(void* self, int unusedEdx);
 
-// boost::shared_ptr<...>::shared_ptr<..., Creatable<Instance>::Deleter>(T*, Deleter) at 0x00456f10
-// (thiscall, callee pops the 8 bytes of stack args)
 extern "C" void __fastcall fn_00456f10(SharedPtrStats* self, int unusedEdx, void* p, CreatableDeleter d);
 
 // INFERRED: the target is unnamed, so it uses the fn_ convention. It returns the shared_ptr
@@ -286,7 +264,6 @@ extern "C" SharedPtrStats fn_00458590()
 }
 // Absorbs Replicator_4.cpp (twin unit, removed).
 
-// ---- merged from Replicator_dtor_ctor.cpp ----
 namespace RBX
 {
 	namespace Network
@@ -503,14 +480,6 @@ template class boost::scoped_ptr<PacketLogger>;
 template class boost::scoped_ptr<RBX::Profiling::CodeProfiler>;
 
 #undef _RELEASEASSERT // 004b7f20 builds its ConstProperty without RBXASSERT(isMemberOf): 00570c40 has one caller in the exe
-// 2008-06 native RBX::Network::Replicator::ReplicatorStatsItem rows that do not depend on the (partial) Replicator
-// tests/record_native_network_replicator2008.py. Original bodies: Creatable<Instance>::create<ReplicatorStatsItem,
-// shared_ptr<Replicator>, RakNetStatistics*> 004b7e50 (Replicator::createStatsItems 004b82d0 calls it) and
-// shared_ptr<ReplicatorStatsItem>(ReplicatorStatsItem*, Creatable<Instance>::Deleter) 004acf50. The constructor
-// 004b62c0 and update 004b6530 read Replicator members past +0x2b90 and stay open; the implicit destructor 004b6690,
-// deleting destructor 004b6710 and its thunks are only emitted with the constructor's vtable.
-// Replicator members here: getDefault 004b4bb0, getSharedDictionary 004b6730, writeProperties 004b7f20 (parked);
-// serializeValue 004b6890.
 
 namespace RBX
 {
@@ -569,15 +538,7 @@ namespace RBX
 			}
 		}
 
-		// 004a8b90 are in AppUnit49C_2008IdSerializerTemplates.cpp. Branch order and callees read from the target:
-		// singleton<std::string> 0056cdf0 -> getSharedDictionary 004b6730 + serializeString; <bool> 0056cc30 ->
-		// getValue<bool> 004ad000 + operator<<(bool) 004a5b10; <int> 0056cbc0 -> 004ad060 + 004a61a0; <float> 0056cca0
-		// -> 004ad0c0 + 004a6400; <double> 0056cd10 -> serialize<double> 004ae7b0; <BrickColor> 0056d120 -> 004a7570;
-		// <Color3> 0056cf40 -> 004ada80; <Vector3> 0056ce60 -> PartInstance::prop_Size 00976148 ? writeBrickVector
-		// 004a6700 (getValue<Vector3> 004accd0) : serialize<Vector3> 004acd30; <CoordinateFrame> 00599a00 -> 004adaa0;
-		// dynamic_cast EnumPropertyDescriptor (0092fea4) -> serializeEnum 004a5a30; RefPropertyDescriptor (0092fe70) ->
-		// serializeRef; <ContentId> 0056cd80 -> 004a6d00 (serialize<std::string>: the ContentId instance is identical-code
-		// folded or the 2008 source streams the content string). The bool argument is never read in 2008.
+		// 004a8b90
 		void Replicator::serializeValue(const Reflection::ConstProperty& property, bool, RakNet::BitStream& stream)
 		{
 			if (property.getDescriptor().type == Reflection::Type::singleton<std::string>())
@@ -681,11 +642,7 @@ namespace RBX
 			}
 		}
 
-		// 0045ebe0, createChildItem 005c9c70 ("Ping" 00824f34, "Packet Loss" 00824f14, "Instance size (In)" 00824f00,
-		// "Waiting Refs" 00824ef0), createBoundChildItem(const Profiler&) 005ca240 on the Replicator profilers
-		// +0x2d1c..+0x2d48 (read through the argument), createBoundChildItem<bool> 004b60c0 ("Bandwidth Exceeded"
-		// 00824f20, statistics->bandwidthExceeded +0xc4). Emitting it also emits the implicit destructor 004b6690 and
-		// the deleting destructor 004b6710 with the vtable 00824fbc.
+		// 0045ebe0
 		Replicator::ReplicatorStatsItem::ReplicatorStatsItem(const boost::shared_ptr<Replicator>& replicator, const RakNetStatistics* statistics)
 			: replicator(replicator),
 			  statistics(statistics),
@@ -721,26 +678,12 @@ namespace RBX
 								RakNetStatistics*>(boost::shared_ptr<Network::Replicator>, RakNetStatistics*); // 004b7e50
 }
 
-// REPLICATOR_HEADER_DECLARES_STATS_AND_MARKER (header proposals): needs
-//   Network/Replicator2008.h  (Replicator, private, after readInstanceDelete):
-//       void createStatsItems(Stats::StatsService* stats);                     // 004b82d0
-//       void readMarker(RakNet::BitStream& inBitstream);                       // 004b8490
-//   Network/ReplicatorMarker.h (Marker, public; #include "reflection/signal.h"):
-//       static Reflection::SignalDesc<Marker, void(void)> event_Returned;     // 00971690
-//       void setParent2(boost::shared_ptr<Instance> instance) { setParent(instance.get()); } // out of line 004ab530
-// Measured with those three lines in scratch header copies: 004b82d0, 004b8490 and 004ab530 byte-identical
-// (relocations masked). The native RakPeerInterface.h (/I{headers} first on the flags line) supplies the 2008
-// SetPerConnectionOutgoingBandwidthLimit slot, which puts GetStatistics at +0x10c as in 004b8384.
 #ifdef REPLICATOR_HEADER_DECLARES_STATS_AND_MARKER
 
 namespace RBX
 {
 	namespace Network
 	{
-		// findFirstChildByName 00557950 ("Network" 00824384), shared_from_polymorphic_downcast 004c7530 (from the
-		// enable_shared_from_this base +0xe4), shared_from 00618a40, peer->GetStatistics (slot +0x10c),
-		// Creatable<Instance>::create<ReplicatorStatsItem> 004b7e50, setName (slot 1) with the name +0x110,
-		// Instance::setParent2 004ab530.
 		void Replicator::createStatsItems(Stats::StatsService* stats)
 		{
 			if (statsItem)
@@ -784,12 +727,7 @@ namespace RBX
 }
 #endif
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
 #undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf) (as NetworkReplicator2008StatsItem.cpp)
-// 2008-06 native RBX::Network::Replicator item/sender rows: Replicator::ItemSender::~ItemSender 004aba60,
-// Replicator::MarkerItem::write 004ae9a0, Replicator::remoteDeleteOnDisconnect 004ab960, ChangePropertyItem::write
-// 004b6d10 (near miss), getPlayer 004ae860, closeConnection 004aafd0, requestCharacter 004b49e0 and the +0x2c38 map
 
 namespace RBX
 {
@@ -875,15 +813,6 @@ namespace RBX
 			return false;
 		}
 
-		// src/2008-06/004b6d10.cpp). The 2008 replication-scope test is a lookup of the instance in the +0x2c38 map
-		// propNames.send 004aeba0, NetworkSettings printProperties (+0x132), registerGuid 0049bba0,
-		// Guid::readableString 004aadd0, "Replication: %s:%s.%s >> %s" 0082501c, serializeValue 004b6890.
-		// NEAR MISS (nw04 b23, parked after 3 hypotheses): 491 B vs 490 B. The target loads the instance pointer once into
-		// edi before registerGuid and keeps it (lea ebp,[edi+0x10] for getClassName, lea ecx,[edi+8] for the guid); this
-		// compile reloads [esi+0xc] after the call. Rejected: (1) separate registerGuid statement on instance.get()
-		// (515 B, plus an RBXASSERT compare fixed by the #undef above); (2) a local Instance* for registerGuid /
-		// getClassName / getGuid (482 B, lea ebp computed after the call); (3) this comma form inside the argument list.
-		// Likely needs the 2008 GuidItem::getGuid() that registers itself (util/GuidItem.h proposal).
 		void Replicator::ChangePropertyItem::write(RakNet::BitStream& bitStream)
 		{
 			if (replicator.containerConnections.find(instance.get()) != replicator.containerConnections.end())
@@ -932,10 +861,6 @@ namespace RBX
 			return instance->getGuid();
 		}
 
-		// funclet 004b4965 returns to 004b486c). Identity: pendingDeleteInstances +0x2cb0 erase 005e9f60,
-		// "Replication: ~NULL >> %s" 00824d24 (MESSAGE_ERROR), writeItemType 004ab5d0 (ItemTypeDelete), serializeId
-		// 004a8ae0, printInstances +0x131, registerGuid 0049bba0, Guid::readableString 004aadd0,
-		// "Replication: ~%s:%s >> %s" 00824d08, catch print "Replication: ~%s >> %s, %s" 00824cec (MESSAGE_ERROR,
 		void Replicator::DeleteInstanceItem::write(RakNet::BitStream& bitStream)
 		{
 			if (replicator.pendingDeleteInstances.erase(instance.get()))
@@ -977,10 +902,6 @@ namespace RBX
 			return removed;
 		}
 
-		// containerConnections (+0x2c38) find 004adfd0, the recursive visitChildren instance 004ae690 over a
-		// bind(&Replicator::disconnectReplicationData, this, _1) (the bound pointer is 004afd00 itself), both
-		// connection disconnects 00595230 on node +0x18 / +0x28, the removeOnClose test with setParent(NULL) 0055a8f0
-		// and the map erase 004aed00; callers onParentChanged 004b01e0 and the delete reader 004b0800.
 		bool Replicator::disconnectReplicationData(boost::shared_ptr<Instance> instance)
 		{
 			if (!instance)
@@ -1017,14 +938,6 @@ namespace RBX
 			}
 		}
 
-		// "   read %s %s, 1 bit" 00825070, "   read %s %s, 1 bit (default)" 00825050, "   read %s %s, %d bits"
-		// 00825038; operator>>(bool) 004a5b30, setValue<bool> 004ad1e0, deserializeValue 004b6ab0, NetworkSettings
-		// printInstances +0x131 / printProperties +0x132, StandardOut::print 005693a0). Every streamed property except
-		// Instance::propParent: a bool is read in place, any other first reads the "equals default" bit.
-		// NEAR MISS (nw01 b26, parked): 791 of 846 bytes, identical except that the target expands the StandardOut
-		// shared_ptr release after the "1 bit" print (lock xadd pair) where this compile calls ~shared_ptr 00600660,
-		// the same residual as writeProperties 004b7f20. Rejected: (1) every read through property.getDescriptor()
-		// (815 B, frame 4 bytes short, stream kept in ebx); (2) the named descriptor reference below fixed the frame.
 		void Replicator::readProperties(RakNet::BitStream& stream, Instance* instance)
 		{
 			Reflection::PropertyIterator iter = instance->properties_begin();
@@ -1065,14 +978,6 @@ namespace RBX
 			}
 		}
 
-		// Type::singleton order 0056cdf0 .. 0056cd80, reading through operator>> 004a5b30 / 004a6250 and the
-		// deserialize<T> instances 004adac0 (float), 004ae7d0 (double), 004a75b0 (BrickColor), 004adaf0 (Color3),
-		// 004acdb0 (Vector3), 004adb20 (CoordinateFrame), deserializeEnum 004a5a70, StringReceiver::deserializeString
-		// 004a7150 at SharedStringDictionary +0xe24, readBrickVector 004a67c0 for PartInstance::prop_Size 00976148 and
-		// deserialize<std::string> 004a6d60 for ContentId). ScopedAssign<const Property*> over deserializeProperty
-		// +0x2cd4 (restored at the shared exit). bool / int are expanded in place (setValue<bool> 004ad1e0, <int>
-		// 004ad240 behind the property.getInstance() test), the other types call their deserialize<T>.
-		// The Ref branch calls IdSerializer::deserializeRef (thiscall 004a9440, declared in Network/IdSerializer.h).
 		void Replicator::deserializeValue(RakNet::BitStream& stream, Reflection::Property& property)
 		{
 			ScopedAssign<const Reflection::Property*> assign(deserializeProperty, &property);
@@ -1123,10 +1028,6 @@ namespace RBX
 				deserialize<std::string>(property, stream);
 		}
 
-		// and "Replication rejected property: %s-%s.%s << %s" 0082512c, deserializeInstanceRef 004a8b60, the inline
-		// propNames receive (+0x2c30 bits, +0x2c24 descriptors), printProperties +0x132, Guid::Data::readableString
-		// 005a8440, SystemAddress::ToString 004a98b0, virtual slot 16 (replicates) on the instance, deserializeValue
-		// 004b6ab0). The 2008 body reads a rejected property into a property without instance (the value is still
 		void Replicator::readChangedProperty(RakNet::BitStream& stream)
 		{
 			Instance* instance;
@@ -1179,10 +1080,6 @@ namespace RBX
 			setParent(NULL);
 		}
 
-		// "Attempting to send a Character request without a connection" 00824da8 / "... without a local Player"
-		// 00824d68, operator<<(uchar) 004a6350 with 0x4c (2008 ID_REQUEST_CHARACTER), serializeId 004a8ae0,
-		// printInstances (+0x131), registerGuid 0049bba0, Guid::Data::readableString 005a8440,
-		// "Replicator: Requesting character for %s" 00824d40, Send(MEDIUM_PRIORITY, RELIABLE_ORDERED, 0).
 		void Replicator::requestCharacter()
 		{
 			if (!peer)
@@ -1210,15 +1107,7 @@ namespace RBX
 			peer->Send(&bitStream, MEDIUM_PRIORITY, RELIABLE_ORDERED, 0, remotePlayerId, false);
 		}
 
-		// 004aeba0 (102 B, thiscall ret 8): DescriptorDictionary<Descriptor>::send,
-		// declared by Network/Replicator2008.h; called by ChangePropertyItem::write 004b6d10 on propNames (+0x2bf4) and by
-		// 004b8781. Body: map::find 00451600 (COMDAT) keyed by the descriptor address, the checked iterator ->second
-		// (two _invalid_parameter_noinfo tests), then BitStream::WriteBits 004a5600 of `bits` (+0x20), right aligned.
-		// r02pn: the target passes the address of the incoming argument slot itself as the map::find key
-		// (`lea eax,[esp+0x20]`, no temporary), so the parameter is the key type `const Descriptor*`, not a reference
-		// (a reference needs a spilled &descriptor temporary: 110 B). With the pointer parameter this body measured
-		// 102 B, IDENTICAL (relocs masked) against 004aeba0 (scratch header copy). Guarded until
-		// Network/Replicator2008.h declares `void send(RakNet::BitStream&, const Descriptor* descriptor);` (proposal).
+		// 004aeba0
 		template<class Descriptor>
 		void DescriptorDictionary<Descriptor>::send(RakNet::BitStream& bitStream, const Descriptor* descriptor)
 		{
@@ -1226,8 +1115,6 @@ namespace RBX
 			bitStream.WriteBits((const unsigned char*)&index, bits, true);
 		}
 
-		// Explicit instantiation so ReplicatorUpdate2008's classNames.send (pointer form) links;
-		// the ClassDescriptor body is the same 102 B template body (004aeba0, ICF-folded in the client).
 		template void DescriptorDictionary<Reflection::ClassDescriptor>::send(RakNet::BitStream&, const Reflection::ClassDescriptor*);
 
 		// 004ab850 (static; template-instance caller: for_each over containerConnections +0x2c38)
@@ -1247,6 +1134,4 @@ namespace RBX
 	}
 }
 
-// Template members emitted by this unit: the containerConnections (+0x2c38) map, whose node destruction emits the
-// implicit Replicator::ReplicationData destructor 004ab8c0 (two ~connection 00595370, then the shared_ptr release).
 template class std::map<const RBX::Instance*, RBX::Network::Replicator::ReplicationData>;

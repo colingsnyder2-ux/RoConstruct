@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "tool/ResizeTool.h"
@@ -17,17 +18,12 @@ void ResizeTool::capturedDrag(int axisDelta) {
 }
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
 namespace RBX {
 char sResizeTool[] = "Resize";
 ResizeTool::ResizeTool(Workspace* w) : Named<ArrowToolBase, sResizeTool>(w), overHandle(false), moveAxis(0), movePerp(0) {}
 
-
-
 }
 
-// ---- merged from ResizeTool_onMouseUp.cpp ----
 namespace RBX
 {
 	void recordCameraHistory(const char*, const Instance*);

@@ -1,20 +1,4 @@
-// 2008-06 native RBX::ArrowPanel / RBX::ArrowButton unit, second part: 00656c30..00657c00 (the rows that
-//
-//   ArrowButton::isEnabled 00657be0 (slot 30 of 0084bffc): dataModel (+0x188) -> ServiceProvider::create<RunService>
-//   004530f0, then RunService::runState (+0x1b4) == RS_RUNNING.
-//   The create<...> / shared_ptr<...> template instances that only ArrowPanel::init 00657240 calls:
-//   create<ImageWidget>(Adorn*, std::string) 00656f60 (call 00657295), create<TopMenuBar>(std::string, Layout::Style)
-//   00657000 (call 00657504) are instantiated explicitly so that the main build compiles them from the current
-//   headers; shared_ptr<ImageWidget>(ImageWidget*, Deleter) 00656e00 (call 00656fce) follows from create<ImageWidget>.
-//   shared_ptr<ArrowButton>(ArrowButton*, Deleter) 00656eb0 (call 0065720d) follows only from the pending
-//   create<ArrowButton>.
-//
-// NATIVE_GUIWIDGETS_PENDING bodies need declarations the owners' headers lack (the generated overlay under
-// out/native-layouts/gui-widgets2008-pending supplies them; see the recorder):
-//   * gui/ArrowPanel.h  ArrowPanel::init(Adorn*, five const std::string&, four SDLKey) (the constructor 00657780 calls
-//                       00657240 with ten arguments, ret 0x28);
-//   * util/Object.h     Creatable<T>::create with five parameters (create<ArrowButton> 00657190 forwards five
-//                       arguments to the ArrowButton constructor 006570a0 at 006571f3).
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/ArrowPanel.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
@@ -33,10 +17,7 @@ namespace RBX
 		return dataModel->getWorkspace()->getControllersUsed().hasController(controller);
 	}
 
-	// 00657240: ArrowPanel::init (ret 0x28). Panel names "LeftPanel" 0084c08c / "ForwardBackPanel" 0084c078, the
-	// right panel is named after `right` (create<TopMenuBar, std::string, Layout::Style> 00657000), MenuSpacer(32, 32)
-	// from 00833eac. The five-parameter create<ArrowButton> 00657190 comes from the creatable-n-params overlay of
-	// util/Object.h (flags line), the same overlay CreatableGuiTemplates2008.cpp uses.
+	// 00657240
 	void ArrowPanel::init(Adorn* adorn, const std::string& title, const std::string& up, const std::string& down,
 						  const std::string& left, const std::string& right, SDLKey upKey, SDLKey downKey, SDLKey leftKey,
 						  SDLKey rightKey)
@@ -82,10 +63,6 @@ namespace RBX
 
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
-// 2008-06 native RBX::ArrowPanel / RBX::ArrowButton unit: 00656bf0..00657c00.
-
 namespace RBX
 {
 	G3D::Vector2 ArrowPanel::getSize() const
@@ -104,8 +81,6 @@ namespace RBX
 	{
 	}
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 namespace RBX {
 ArrowPanel::ArrowPanel(Adorn* adorn, DataModel* model, Controller::ControllerType type)

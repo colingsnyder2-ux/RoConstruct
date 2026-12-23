@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <afxwin.h>
 #include <afxdlgs.h>
 #include <afxpriv.h>
@@ -30,7 +31,6 @@
 
 IMPLEMENT_DYNCREATE(CRobloxDoc, CDocument)
 
-// Original 00817f18 message entries; handler implementations remain under recovery.
 BEGIN_MESSAGE_MAP(CRobloxDoc, CDocument)
     ON_COMMAND(0x8025, handle_44f7c0)
     ON_UPDATE_COMMAND_UI(0x8025, handle_453af0)
@@ -73,7 +73,6 @@ BEGIN_MESSAGE_MAP(CRobloxDoc, CDocument)
     ON_UPDATE_COMMAND_UI(0x8109, OnUpdateAlwaysEnable)
 END_MESSAGE_MAP()
 
-// Original 00428850 logs std::exception::what(); recovery/linking remains open.
 void reportDocumentException(const std::exception&);
 CString applicationBaseUrl();
 static CString copyDocument(CRobloxDoc* doc, const char* suffix)
@@ -118,7 +117,6 @@ inline bool canSaveDocument(RBX::DataModel* model) {
     return true;
 }
 
-// Existing recovered 00451ac0, expressed through the shared native fields.
 CRobloxDoc::CRobloxDoc() : standardVerbs(0), workspace(0) {}
 
 // 00451940: DeleteContents owns the workspace/verb cleanup before destruction.
@@ -545,8 +543,6 @@ BOOL VerbBinder<CRobloxDoc, CDocument>::OnCmdMsg(UINT id, int code, void* extra,
     }
     return CDocument::OnCmdMsg(id, code, extra, info);
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 void CRobloxDoc::handle_454c90()
 {

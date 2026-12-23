@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: layout from the disassembly. Members at 0x0 (base, filled by fn_0054bf50),
 // 0xc list, 0x18 (fn_0054bfe0), 0x24 list, 0x30 HuffmanEncodingTree.
 struct Fn54A9F0Obj;

@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 void __cdecl alignedFree(void*);
 
 struct Array {
@@ -32,5 +33,5 @@ S::S(volatile int a, volatile int b, Payload payload)
     : Base(a, b, payload)
 {
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

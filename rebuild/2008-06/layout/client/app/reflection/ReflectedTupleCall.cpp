@@ -1,7 +1,5 @@
-// native-profile: vendor
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /GS- /EHsc /MD /I{headers} /I{libs}/boost_1_34_1 /I{libs}/g3d-6.09/source/include
-// Descriptor::call: invokes a Tuple-returning member function pointer with one double argument (2008-06 005c9950,
-// from the server's espeon reflectedtuplecall unit). Exact against the shipped binary.
 #include "reflection/type.h"
 #include <vector>
 namespace RBX {namespace Reflection {struct Tuple:std::vector<Value> {};}}

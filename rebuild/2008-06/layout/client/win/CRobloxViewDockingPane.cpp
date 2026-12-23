@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxView.h"
 #include "CRobloxDoc.h"
 #include "CWorkspace.h"
@@ -96,7 +97,6 @@ public:
 // 0064a4d0
 
 namespace RBX {
-
 void CleanStage::onEdgeAdded(Edge* edge)
 {
 	edge->putInStage(this);
@@ -112,7 +112,6 @@ void CleanStage::onEdgeAdded(Edge* edge)
 // polymorphic base is taken from the thunk.
 
 namespace RBX {
-
 struct JointsServicePrimaryBase {
     virtual ~JointsServicePrimaryBase() {}
     int pad[3]; // INFERRED: fills the first 16 bytes (vptr + 12 bytes)

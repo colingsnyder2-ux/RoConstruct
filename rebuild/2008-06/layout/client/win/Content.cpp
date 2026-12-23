@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <afxwin.h>
 #include "CContent.h"
 #include "LogManager.h"
@@ -24,15 +25,6 @@ HRESULT __stdcall CContent::Upload(BSTR url) {
     return S_OK;
 }
 
-// 2008-06 native ContentProvider template instances of the application range 00418000..00424000.
-//  here.
-// Separate unit: util/NativeContentProvider.h fails after the main unit's headers (C2011 'RBX::ContentProvider' :
-// CreatableSharedCount2008Content.cpp.
-//   * boost::shared_ptr<ContentProvider>(ContentProvider*, Creatable<Instance>::Deleter) 0041e420 (171 B);
-//   * Creatable<Instance>::create<ContentProvider>() 0041e5d0 (120 B; ServiceProvider::create reaches it, there is no
-//     Creator: ContentProvider is DescribedNonCreatable);
-//   * Name::doDeclare<sContentProvider>() 0041dfe0 and callDoDeclare 0041e0f0.
-
 namespace RBX
 {
 	template const Name& Name::declare<sContentProvider>();
@@ -40,5 +32,4 @@ namespace RBX
 
 template boost::shared_ptr<RBX::ContentProvider> RBX::Creatable<RBX::Instance>::create<RBX::ContentProvider>();
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::shared_ptr<RBX::ContentProvider>;

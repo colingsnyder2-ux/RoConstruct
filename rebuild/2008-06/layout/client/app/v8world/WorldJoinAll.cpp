@@ -1,6 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /DNDEBUG /D_MBCS /I{headers}/engine-world
-// RBX::World::joinAll 005ea880 as its own unit, no afx prelude. The mined fresh/AppUnit5E8_2008World unit is the first definer in canonical.
-// Body identical to AppUnit5E8_2008World.cpp (exact at 005ea880).
 #undef _RELEASEASSERT
 #include "v8world/World.h"
 #include "v8world/ContactManager.h"

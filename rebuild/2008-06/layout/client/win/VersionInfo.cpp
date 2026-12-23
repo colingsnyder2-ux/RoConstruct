@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CFileVersionInfo.h"
 #include <afxwin.h>
 #include "VersionInfo.h"
@@ -72,8 +73,6 @@ CString CFileVersionInfo::GetFileVersion()
     return GetVersionInfo(name);
 }
 
-// Recovered against 2008-06, based on available PJ Naughter implementation.
-
 CVersionInfo::CVersionInfo()
     : m_wLangID(0), m_pVerData(NULL)
 {
@@ -144,13 +143,3 @@ CString CVersionInfo::GetFileVersionAsString()
     CString key("FileVersion");
     return GetValue(key);
 }
-
-// Inactive 2008-06 native unit: CFileVersionInfo, the version-resource reader unit 0046a200..0046a57f of the
-// application range 00468000..00474000 (verified by tests/record_native_app_unit468_2008.py).
-// The class is declared by the native CFileVersionInfo.h; its layout (0x14) is proven by the bodies:
-// ctor 0046a200 / Reset 0046a4b0 store m_wLang +0, m_wCodePage +2 (1252 = 0x4e4), m_lpVersionData +4 (delete[] 006a094a),
-// m_lpTranslation +8, m_nTranslations +0xc and m_pFixedInfo +0x10.
-// Create(HMODULE) 0046a4f0 (GetModuleFileName into a 500-char buffer, then Create(CString)) is not declared by
-// CFileVersionInfo.h: it is built only with NATIVE_APPUNIT468_PENDING against a generated header copy (proposal).
-// A codegen analog: names follow the native header, not the original source.
-

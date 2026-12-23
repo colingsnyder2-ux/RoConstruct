@@ -1,8 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
-// 2008-06 native recovery: v8datamodel/PartInstance.cpp rows of the application range 00598000..0059c000.
-// Built by tests/record_native_app_unit598.py against the committed read-only
-// the include path) with document-swap flags, VS2008 RTM 21022, /fp:fast and /U_RELEASEASSERT (the 2008 ~IMoving
-// Each definition names the original row it reproduces; the recorder verifies bytes and every call/data target.
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "v8world/World.h"
@@ -37,10 +34,7 @@ namespace RBX
 	}
 
 #ifdef PRIMITIVE_HEADER_DECLARES_SET_UNKNOWN0X14
-	// 00598c20 ?setName@PartInstance@RBX@@UAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z
-	//. Instance::setName 0055af90, then string == "Torso" (00832a1c) and
-	// primitive (+0x228) setUnknown0x14 005e7420 with 5, else 1. Guarded: part-embedded/v8world/Primitive.h does not
-	// declare setUnknown0x14 (v8world/Primitive2008.h does, line 148); header proposal filed.
+	// 00598c20
 	void PartInstance::setName(const std::string& name)
 	{
 		Instance::setName(name);
@@ -195,7 +189,7 @@ namespace RBX
 		return Math::fuzzyEq(myCoord, myCoordSnapped, 0.00001, 0.00001);
 	}
 
-	// 00599220: Surfaces::surf6 (COMDAT placed in this unit; the native Surfaces.h declares it without a body)
+	// 00599220
 	Vector6<SurfaceType> Surfaces::surf6() const
 	{
 		Vector6<SurfaceType> answer;
@@ -346,11 +340,6 @@ namespace RBX
 		return !event_Touched.empty(this);
 	}
 
-	// Workspace double getters (registry placeholders func_005a00f0 / func_005a0100 / func_005a0110 / func_005a0120):
-	// `fld qword ptr [ecx + 0x410/0x418/0x420]; ret` and the sum in the order 0x420 + 0x418 + 0x410.
-	// WorkspaceStatsItem::WorkspaceStatsItem 005a5c90 binds 005a00f0 / 005a0100 / 005a0110 (data refs 005a6532,
-	// Workspace unit (005a....); no Workspace unit is assigned to this batch, so they are drafted here.
-	// 005a00f0
 	double Workspace::getUnknown0x410() const
 	{
 		return unknown0x410;
@@ -378,7 +367,6 @@ namespace RBX
 
 // INFERRED: sSnap is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 namespace RBX { const char sSnap[] = "Snap"; }
-
 
 // 005c0be0 ?create@Creator@?$FactoryProduct@VClickDetector@RBX@@VInstance@2@$1?sClickDetector@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObje: explicit template instantiation
 

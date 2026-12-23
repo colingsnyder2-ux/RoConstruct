@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 struct S {
     float f0;
     float f4;
@@ -28,5 +29,5 @@ S* S::init(const float* src) {
     f14 = g_96f04c;
     return this;
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

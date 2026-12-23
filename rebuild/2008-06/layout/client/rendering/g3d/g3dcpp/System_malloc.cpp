@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: this is G3D::Table<Vector3, Array<int>>::set(const Vector3& key, const Array<int>& value).
 // Node layout: +0 hash, +4 Vector3 key, +0x10 value (Array<int>), +0x14 next.
 // Table layout: +4 numElements, +8 bucket array, +0xc numBuckets.

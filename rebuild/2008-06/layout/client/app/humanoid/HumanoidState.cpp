@@ -1,20 +1,4 @@
-// =============================================================================
-// HumanoidState.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/humanoid/HumanoidState.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_HUMANOID2008_DONOR_CONNECTOR
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/HumanoidState.h"
@@ -32,7 +16,6 @@
 
 namespace RBX {
 namespace HUMAN {
-
 // 00643e00: setJump 005dc270(false), setStrafe 005dc230(false) (bit 4 of +0x1e8), setLimbFlag(false).
 HumanoidState::HumanoidState(Humanoid* humanoid)
     : humanoid(humanoid), value0c(0.0f), flag10(false), flag11(false),
@@ -55,7 +38,7 @@ Humanoid* HumanoidState::getHumanoid() const
     return humanoid;
 }
 
-// 00643d30 (16 bytes): floorPart +0x24, then its embedded Primitive (part + 0x228) or NULL.
+// 00643d30
 Primitive* HumanoidState::getFloorPrimitive() const
 {
     PartInstance* part = floorPart.get();
@@ -68,11 +51,7 @@ bool HumanoidState::speedSettled() const
     return (speed38 < speed3c * 0.5f) || (speed38 > speed3c * 2.0f);
 }
 
-// 00643b60. The callee 005d9c10 is Humanoid::updateWalkDirection: its body calls getIntendedMovementVector(true)
-// 005d9a50 (Humanoid2008.h/.cpp). The registry currently names 005d9c10 G3D::CoordinateFrame::upVector, which that body
-// contradicts; updateWalkDirection is listed there only as a folded/conflicting candidate (registry proposal);
-// the earlier overlay called it getIntendedMovementVector, which Humanoid.h declares private (005d9bf0 is the
-// virtual of that name).
+// 00643b60
 G3D::Vector3 HumanoidState::computeWalkVelocity()
 {
     G3D::Vector3 velocity = humanoid->updateWalkDirection() * 16.0f;
@@ -126,12 +105,7 @@ void HumanoidState::setTorsoHeadFlag(bool value)
     }
 }
 
-// 00643f10 (237 bytes, thiscall `ret 0xc`: hidden shared_ptr return, const Ray&, float; registry placeholder
-// func_00643f10, analog name; callers findFloor 00644000 only, same HumanoidState unit). Placed here, not beside
-// only diff there); humanoid/Humanoid2008.h has the binary's +0x21c. ContactManager (humanoid
-// world +0x21c, contactManager +0x84) getHitLegacy 0060da00 with this HitTestFilter (+4), hit point into
-// floorTouchInWorld +0x2c, then PartInstance::fromPrimitive 00599f80 and shared_from 00618a40. The distance local
-// shares the dead ray argument slot.
+// 00643f10
 boost::shared_ptr<PartInstance> HumanoidState::floorPartFromRay(const G3D::Ray& ray, float maxDistance)
 {
 	float distance;
@@ -142,12 +116,7 @@ boost::shared_ptr<PartInstance> HumanoidState::floorPartFromRay(const G3D::Ray& 
 	return result;
 }
 
-// 006444f0 (374 bytes, plain `ret`): moved here from HumanoidStateFloor.cpp, because this unit reaches
-// humanoid/Humanoid2008.h (world +0x21c, HumanoidState a friend) where humanoid/Humanoid.h has world at +0x218.
-// world (Humanoid +0x21c) tested first (shared epilogue); Humanoid::getPrimitives 005d9db0 into a local vector,
-// std::set range constructor 00644420, getTorsoPrimitive 005d90a0 / getHeadPrimitive 005d9100 (each called twice),
-// World contactManager +0x84, ContactManager::intersectingOthers(Primitive*, const set&, float) 0060d630 with 0.0f;
-// set destructor 0064b230 and vector destructor 0067fb10.
+// 006444f0
 bool HumanoidState::onFloorStep()
 {
     if (World* world = humanoid->getWorld())
@@ -165,24 +134,7 @@ bool HumanoidState::onFloorStep()
     return false;
 }
 
-// 006451c0 (472 bytes, thiscall `ret 4`; analog name preStep, declared in humanoid/HumanoidState.h; called by
-// old floorPart pointer kept in esi, floorFound +0x20 = false, floorPart.reset() 00456e80, floorTouchInWorld =
-// Vector3::inf() 00510960, value0c -= dt; setArmsFlag(query3()) 00643c20 (slot 3 +0xc), setLegsFlag(query4())
-// 00643bc0 (slot 4 +0x10), setTorsoHeadFlag(query5()) 00643c80 (slot 5 +0x14); transitionTable 0084a92c columns
-// 10 / 11 (0084a954 / 0084a958) compared with 13 -> findFloor 00644000, World::ticklePrimitive(prim, 0) 005e9410
-// through world +0x21c, then previous (+0x40) / current (+0x70) from Primitive::getCoordinateFrame 005e82c0 of the
-// embedded floor Primitive (+0x228, inline getFloorPrimitive); columns 8 / 9 (0084a94c / 0084a950) ->
-// floorFound = 00644c80(NULL).
-// humanoid/HumanoidState.h declares findFloor / findClimbable and engine-world v8world/World.h declares
-// ticklePrimitive(Primitive*, int).
-// PARKED (472/472 bytes, first divergence insn 66 00645281): the only diff is the scheduling of the
-// ticklePrimitive arguments (target `mov ecx, [edx+0x21c]; add eax, 0x228; push 0; push eax`, candidate pushes 0 before
-// the add). Rejected: getFloorPrimitive() as the argument, a bool second parameter (false), a named Primitive* local.
-// Rejected (measured with a scratch engine-world v8world/World.h): an inline one-argument
-// `ticklePrimitive(Primitive* p) { ticklePrimitive(p, 0); }` called as ticklePrimitive(floorPart->getPrimitive())
-// (472 B, the same insn-66 diff).
-// Rejected: `if (PartInstance* floor = floorPart.get())` with floor->getPrimitive() as the argument: identical
-// (472 B, the same insn-66 `push 0` / `add eax, 0x228` order).
+// 006451c0
 void HumanoidState::preStep(float dt)
 {
     PartInstance* oldFloor = floorPart.get();
@@ -218,9 +170,7 @@ void HumanoidState::preStep(float dt)
         floorFound = findClimbable(NULL);
 }
 
-// 00643660 (836 bytes, cdecl; analog name): the state factory. Jump table 00643974 for cases 0..11 in getStateType order
-// (tests/record_native_humanoid_factory.py: allocation sizes 0xa0..0x114 and constructor RTTI per case); every case
-// news its state with EH state = case index, and the default (EH state 0xc) news Running, whose tail case 6 shares.
+// 00643660
 HumanoidState* HumanoidState::create(int stateType, Humanoid* humanoid)
 {
     switch (stateType)
@@ -241,8 +191,7 @@ HumanoidState* HumanoidState::create(int stateType, Humanoid* humanoid)
     }
 }
 
-// 00643280 (94 bytes, cdecl; analog name): new Running(humanoid) (0xcc, constructor 00666ac0). Caller
-// Humanoid::onAncestorChanged 005db560 stores the result in currentState (+0x220) when the humanoid enters a world.
+// 00643280
 HumanoidState* HumanoidState::createDefault(Humanoid* humanoid)
 {
     return new Running(humanoid);
@@ -257,7 +206,6 @@ namespace RBX
 {
 namespace HUMAN
 {
-
 bool HumanoidState::tipped() const
 {
     if (getRatio() < 0.85f)
@@ -290,7 +238,6 @@ namespace RBX
 {
 	namespace HUMAN
 	{
-
 		void HumanoidState::transition(std::auto_ptr<HumanoidState>& state, float dt)
 		{
 			int current = state->getStateType();

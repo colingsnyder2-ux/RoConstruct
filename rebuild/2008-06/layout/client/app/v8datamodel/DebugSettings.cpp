@@ -1,8 +1,4 @@
-// 2008-06 native RBX::DebugSettings: the "Throttle" / "Profiling" accessors and setShowWorldCoordinateFrames
-// of the original DebugSettings unit (getters 00563170..005631a0, setters 005639f0 / 00563a20 / 00565cb0..00565d10).
-//   The setters for the bool properties are `if (value != global) { global = value; raisePropertyChanged(prop); }`
-//   (the tail-jump to Instance::raisePropertyChanged 0040db00 pushes the descriptor), exactly like the sibling
-//   setShowModelCoordinateFrames 00565c80. The double setters clamp at 0.001 (.rdata 00827988) and fire no event.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/DebugSettings.h"
 #include "v8datamodel/Workspace.h"
 #include <algorithm>
@@ -35,7 +31,6 @@
 
 namespace RBX
 {
-	// Proposal: drop `static` there so this unit can link to them.
 	extern Reflection::PropDescriptor<DebugSettings, bool> prop_ShowWorldCoords;      // 009746a8
 	extern Reflection::PropDescriptor<DebugSettings, bool> prop_30FpsThrottle;        // 009746fc
 	extern Reflection::PropDescriptor<DebugSettings, bool> prop_DistributedPhysics;   // 009745f8
@@ -340,10 +335,6 @@ namespace RBX
 	}
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
-// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
-
 namespace RBX {
 float DebugSettings::shaderModel() const
 {
@@ -490,7 +481,6 @@ bool DebugSettings::getShowWorldCoordinateFrames() const
 
 namespace RBX {
 namespace Reflection {
-
 template<>
 std::string TypedPropertyDescriptor<double>::getStringValue(const DescribedBase* instance) const
 {
@@ -504,7 +494,6 @@ std::string TypedPropertyDescriptor<double>::getStringValue(const DescribedBase*
 
 namespace RBX {
 namespace Reflection {
-
 template<>
 bool TypedPropertyDescriptor<double>::setStringValue(DescribedBase* instance, const std::string& text) const
 {

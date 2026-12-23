@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // 004471e0, FrameRateManagerMode 00447380, AntialiasingMode 00447500, BevelMode 00447680, ShadowMode 00447800, and
 // SurfaceType 0064d750. Names and values are read from each body's EnumDescriptor ctor 0056c590 / addPair 0064d530 pushes
 // (Name::declare 00553f90 then a map slot set to 1, i.e. nameToEnumLegacy). Flags line copied from ControllerEnums.cpp.
@@ -11,7 +12,6 @@
 
 namespace RBX {
 namespace Reflection {
-
 // 00447060
 template <>
 EnumDesc<CRenderSettings::AASamples>::EnumDesc() : EnumDescriptor("AASamples", typeid(CRenderSettings::AASamples))
@@ -87,10 +87,6 @@ EnumDesc<SurfaceType>::EnumDesc() : EnumDescriptor("SurfaceType", typeid(Surface
 }
 }
 
-// 2008-06 native CRobloxWnd::RenderStatsItem unit: the render statistics item that CRobloxWnd
-// (0045f7b0) parents under the Stats service, and the Stats::TypedStatsItem<G3D::Stopwatch> / <int> template
-// instances its constructor binds (original COMDATs 0045c250..0045f730 in the CRobloxWnd unit). Evidence in
-
 #ifndef NATIVE_RENDERSTATSITEM_PENDING
 // Without the RenderStatsItem constructor (it needs CRobloxWnd::RenderStatsItem in CRobloxView.h) the bound-item
 // instances it uses are requested explicitly; in the pending build they are implicit instances of the constructor's
@@ -99,9 +95,6 @@ namespace RBX
 {
 	namespace Stats
 	{
-		// /I{headers}/variants/boost-function-pod-vtable on the flags line inlines function0::assign_to (has_empty_target
-		// 0060a2f0, stored vtable 00819ce4 at +0x158), so both 194 B constructors are now byte-identical to 0045ecc0 /
-		// 0045eef0 (relocs masked; no exact lost). They stay unbound: twin bodies with placeholder registry names.
 		template class TypedStatsItem<G3D::Stopwatch>; // vtable 0081a08c, ctor 0045ecc0, update 0045ee30
 		template class TypedStatsItem<int>;            // vtable 0081a154, ctor 0045eef0, update 0045eff0
 		template Item* Item::createBoundChildItem<G3D::Stopwatch>(const char*, const G3D::Stopwatch&); // 0045f120
@@ -144,10 +137,7 @@ CRobloxWnd::RenderStatsItem::RenderStatsItem(RenderStats* renderStats)
 	minorChanges = changes->createChildItem("Minor");
 }
 
-// 0045f570 (slot 16). Measured against a scratch CRobloxView.h copy carrying `class RenderStatsItem;` in
-// CRobloxWnd: byte-identical (relocs masked) with /fp:fast (line 1; without it the float ratio is spilled to memory
-// and 1.0f / 100.0f become double constants, 452 vs 423 B); the constructor 0045f340 and create<> 0045f730 are
-// identical in the same build.
+// 0045f570
 void CRobloxWnd::RenderStatsItem::update()
 {
 	int chunks = RenderStats::chunkCount;
@@ -182,7 +172,6 @@ template boost::shared_ptr<CRobloxWnd::RenderStatsItem>
 
 #endif
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::_bi::list1<boost::_bi::value<G3D::Stopwatch const *> >;
 template class boost::_bi::list1<boost::_bi::value<int const *> >;
 template class boost::_bi::value<G3D::Stopwatch const *>;

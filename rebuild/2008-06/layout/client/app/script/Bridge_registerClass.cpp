@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "lua/LuaBridge.h"
 #include <boost/signals/connection.hpp>
 #include "reflection/reflection.h"
@@ -5,7 +6,6 @@
 #include <boost/shared_ptr.hpp>
 #include "reflection/Metadata.h"
 #include <stdlib.h>
-
 
 struct TreeSelf;
 struct TreeOut;

@@ -1,4 +1,5 @@
-// 00615820 ?capture@MouseCommand@RBX@@MAEXXZ: mechanical analog rewrite (analog_convert2.py), byte-proved standalone
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+// 00615820
 #include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Surface.h"

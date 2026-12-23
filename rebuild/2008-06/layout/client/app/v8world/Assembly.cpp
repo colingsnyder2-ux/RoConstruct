@@ -1,6 +1,4 @@
-// 2008-06 RBX::SleepInfo constructor. It sits in the v8world Assembly unit range (005e5f30, between
-// therefore out of line for SleepStage::onAssemblyAdded 0064aff0 (call at 0064b034). Defining it in
-// SleepStage2008.cpp inlines it there and loses 0064aff0, so it lives in its own unit. Declaration:
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/SleepStage2008.h"
 #include <algorithm>
 #include <G3D/Array.h>
@@ -16,14 +14,6 @@ namespace RBX
 	}
 }
 
-// 2008-06 Roblox-instantiated templates of the v8world/Assembly.cpp (Clump) unit 005e5f00..005e729f, application range
-// 005e4000..005e8000 (inactive native unit). /fp:fast.
-//  * std::sort over MotorJoint* with a bool (*)(const MotorJoint*, const MotorJoint*) comparator (VS2008 RTM <algorithm>):
-//    the helpers _Push_heap 005e61e0, _Med3 005e66b0, _Adjust_heap 005e6720, _Median 005e6830, _Make_heap 005e68e0,
-//    _Insertion_sort1 005e6920, _Unguarded_partition 005e69d0, _Sort_heap 005e6ca0 and _Sort 005e6e90; std::sort itself
-//    is inlined into its only caller 005e6f70 (push_back, then sort), so the explicit instantiation is of std::_Sort.
-//  * G3D::Array<Edge*>::resize 005e6540 and append 005e6640 (G3D 6.09 Array.h; EdgeList::insertEdge 005e8990 and the
-//    Assembly rows 005e6ba0 / 005e6c70 call them).
 #undef _RELEASEASSERT
 
 namespace RBX

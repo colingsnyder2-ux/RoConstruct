@@ -1,4 +1,4 @@
-// Inactive 2008-06 native recovery: RBX::Lua signal bridge and script slots.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <boost/signals/connection.hpp>
 #include "LuaBridge2008/LuaSignalBridge2008.h"
 #include "G3D/format.h"
@@ -247,8 +247,6 @@ int SignalConnectionBridge::disconnect(lua_State* L)
     cnction.disconnect();
     return 0;
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 // INFERRED: layouts guessed from the disassembly; boost::signals internals are reached through fn_ externs.
 extern "C" void __fastcall fn_00591e00(void* list, int unusedEdx);

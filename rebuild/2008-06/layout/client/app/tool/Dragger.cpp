@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "tool/Dragger.h"
 #include "util/Math.h"
 #include "v8world/ContactManager.h"
@@ -37,17 +38,6 @@ void Dragger::safePlaceAlongLine(const G3D::Array<Primitive*>& primitives, const
 }
 }
 
-// Inactive native 2008-06 recovery: rows of the RBX::Dragger unit 0060fea0..00610bee (after the Extents unit
-// tool/Dragger.h (no native header shadows it). Bodies written here:
-//   toGrid 0060fea0, intersectingWorldOrOthers 00610130, movePrimitivesDelta 00610270, searchUpFine 00610310,
-//   searchDownFine 006103a0, searchUpGross 00610440, searchDownGross 006104e0, safeMoveYDrop 00610830,
-//   safeMoveNoDrop 00610930.
-// movePrimitives 0060fef0 (calls DragUtilities::moveAndClean 0060e840, DragUtilitiesMoveAndClean.cpp) and computeExtents(Array) 00610070 (bound by the
-// recorder at the original call sites). Step constants from .rdata: 0.1f 0081e704, -0.1f 00843764, 1.2f 00827278,
-// -1.2f 00830b6c; the world floor -0.01f 00843760 and the overlap 0.01f 0082748c (intersectingWorldOrOthers).
-// the moved vector is finite and the intersection test keeps the same answer; a Gross search hands over to the
-// Fine search in the opposite direction).
-
 namespace RBX
 {
 	G3D::Vector3 Dragger::toGrid(const G3D::Vector3& v)
@@ -55,9 +45,7 @@ namespace RBX
 		return Math::toGrid(v, dragSnap());
 	}
 
-	// 0060fef0 (?movePrimitives@Dragger@RBX@@CAXABV?$Array@PAVPrimitive@RBX@@@G3D@@ABVVector3@4@@Z): skip a zero
-	// delta (Vector3::zero 0096f044 inline, three fcomp), then per primitive PartInstance::fromPrimitive 00599f80 and
-	// DragUtilities::moveAndClean 0060e840. The inactive lifetime trial recorded the same body exact as applyMove.
+	// 0060fef0
 	void Dragger::movePrimitives(const G3D::Array<Primitive*>& primitives, const G3D::Vector3& delta)
 	{
 		if (delta != G3D::Vector3::zero())
@@ -71,11 +59,7 @@ namespace RBX
 		}
 	}
 
-	// 00610070 (?computeExtents@Dragger@RBX@@SA?AVExtents@2@ABV?$Array@PAVPrimitive@RBX@@@G3D@@@Z, inside this unit's
-	// range between toGrid 0060fea0 and intersectingWorldOrOthers 00610130). Extents::negativeInfiniteExtents 00583920
-	// copied into the result, then per primitive: Primitive geometry (+0x9c) gridSize (+4) times 0.5f (00819bac), the
-	// Extents(-half, half) local, Primitive::getCoordinateFrame 005e82c0, Extents::toWorldSpace 0060fc20 and
-	// Extents::unionWith 0057dee0. Same shape as the std::vector overload in DragPrimitiveBounds.cpp.
+	// 00610070
 	Extents Dragger::computeExtents(const G3D::Array<Primitive*>& primitives)
 	{
 		Extents result = Extents::negativeInfiniteExtents();
@@ -217,5 +201,4 @@ namespace RBX
 	}
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class G3D::Array<RBX::Primitive *>;

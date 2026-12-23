@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: Ogre headers not locatable by include path; minimal dllimport declarations
 // give the same import symbol ?setBackgroundColour@Viewport@Ogre@@QAEXABVColourValue@2@@Z.
 #include <G3D/ReferenceCountedObject.h>

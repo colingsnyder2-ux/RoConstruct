@@ -1,10 +1,4 @@
-// 2008-06 native RBX::World rows that touch World fields past +0xb8: createJoints(Primitive*, set*) 005ea4d0
-// and destroyJoints(Primitive*, set*) 005ea3f0, rows of the World.cpp unit 005e9150..005eaeef.
-// Rewritten. The earlier draft of this file (get_78 / get_7c / stepPhysics / processGeometry) did not compile;
-// These two bodies cannot be built against engine-world v8world/World.h: there numLinkCalls / tempPrimitives sit 0xc
-// Primitive of v8world/Primitive2008.h and the native Joint of v8world/Joints2008.h; ContactManager is the native
-// v8world/ContactManager2008.h (getPrimitivesTouchingExtents 0060d140 / onPrimitiveExtentsChanged 0060cc50 declared
-// there) and the assembly is the 2008 Clump-based Assembly of v8world/AssemblyLayout.h (NATIVE_CLUMP_DECL).
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
 #define NATIVE_WORLD_LAYOUT
 #include <set>
@@ -40,22 +34,12 @@ namespace RBX
 		static Joint* canJoin(Primitive* p0, Primitive* p1);
 	};
 
-	// function there; inline at every site, no code of its own in the 2008 binary). Hypothesis for the register
-	// residuals of 005ea4d0 / 005ea3f0: the ignore-group test as a helper holding its own null check.
 	static bool inIgnoreGroup(std::set<Primitive*>* ignoreGroup, Primitive* p)
 	{
 		return ignoreGroup != NULL && ignoreGroup->find(p) != ignoreGroup->end();
 	}
 
-	// 005ea4d0 ?createJoints@World@RBX@@AAEXPAVPrimitive@2@PAV?$set@PAVPrimitive@RBX@@U?$less@PAVPrimitive@RBX@@@std@@V?$allocator@PAVPrimitive@RBX@@@4@@std@@@Z
-	// ++numLinkCalls (+0xec), tempPrimitives (+0xf0) resize(0, false) 00599a70, Primitive::getFastFuzzyExtents 005e7a50,
-	// ContactManager::getPrimitivesTouchingExtents 0060d140, then per found primitive: set find 004ae060 against end(),
-	// Primitive::getJoint(p0, p1) 005e7ce0, JointBuilder::canJoin 0064d410, insertJoint 005ea320 and the AutoJoin raise
-	// 005e9940 under inJointNotification (+0xa5).
-	// IDENTICAL to 005ea4d0 (252 B, relocations masked) with the inIgnoreGroup helper (near miss 256 B:
-	// p kept in ebx). Remaining blocker is registry only: the tempPrimitives resize call binds
-	// ?resize@?$Array@PAVPrimitive@RBX@@@G3D@@QAEXH_N@Z to 005025c0 while the original calls 00599a70 (COMDAT twin; alias
-	// proposal).
+	// 005ea4d0
 	void World::createJoints(Primitive* p, std::set<Primitive*>* ignoreGroup)
 	{
 		this->numLinkCalls++;
@@ -83,11 +67,7 @@ namespace RBX
 		}
 	}
 
-	// 005ea3f0 ?destroyJoints@World@RBX@@AAEXPAVPrimitive@2@PAV?$set@PAVPrimitive@RBX@@U?$less@PAVPrimitive@RBX@@@std@@V?$allocator@PAVPrimitive@RBX@@@4@@std@@@Z
-	// (registry, reference vote). 2008 walks the joint array backwards by index (+0x3c size, Primitive 005e7ae0 per
-	// virtual getJointType (slot 5), otherPrimitive inline (+0xc / +0x10), set find 004ae060, then the AutoDestroy
-	// raise 005e99d0 on the +0x20 base under inJointNotification (+0xa5).
-	// exact with the inIgnoreGroup helper (near miss: end() register choice in the find block).
+	// 005ea3f0
 	void World::destroyJoints(Primitive* p, std::set<Primitive*>* ignoreGroup)
 	{
 		for (int i = p->getNumJoints() - 1; i >= 0; i--)
@@ -220,11 +200,6 @@ namespace RBX
 		}
 	}
 
-	// v8world/Primitive2008.h (worldIndexFunc, friend World) and v8world/ContactManager2008.h (onPrimitiveAdded 0060cc30
-	// / onPrimitiveRemoved 0060cc40, `mov ecx, [ecx]` spatialHash, tail jumps). Measured with
-	// scratch copies: both IDENTICAL (005e98f0 69 B, 005ea8b0 99 B). The first stage (+0x88) is the CleanStage
-	// (CleanStage2008.h: onPrimitiveAdded 0064a3e0 / onPrimitiveRemoving 0064a400, called directly, not through IStage).
-
 	// PartInstance::onAncestorChanged 0059aae0, call at 0059ab3a): primitives.fastAppend (worldIndex +0x50 = size,
 	// Array::append 0059a190), world +0x58 = this, then the first stage and the ContactManager.
 		void World::insertPrimitive(Primitive* p)
@@ -294,9 +269,6 @@ namespace RBX
 
 }
 
-// 2008-06 native RBX::World::removeJoint 005ea3a0 (inactive; World.cpp unit 005e9150..005eaeef). Flags and the
-// NATIVE_WORLD_LAYOUT include profile are copied from RBXWorldRecovery_005e9170.cpp (same unit); the
-// kernel-stages IStage (WorldJoint.cpp) gives IWorldStage::onEdgeRemoving its 2008 slot 5.
 #undef _RELEASEASSERT
 #define NATIVE_WORLD_LAYOUT
 
@@ -311,10 +283,7 @@ namespace RBX
 			breakableJoints.erase(j);
 	}
 
-	// 005ea3a0: callers JointInstance::onAncestorChanged 005e3a80,
-	// VelocityMotor::onAncestorChanged 0060a0f0 and Joint::setJointCoord 00645750 (WorldJoint.cpp names it). Openrbx
-	// 2007 World.cpp shape with the inline removeFromBreakable: Joint::isBreakable (slot 6) -> breakableJoints (+0xc4)
-	// erase 005e9f60, jointStage (+0x88) onEdgeRemoving (slot 5), --numJoints (+0xe4).
+	// 005ea3a0
 	void World::removeJoint(Joint* j)
 	{
 		removeFromBreakable(breakableJoints, j);
@@ -326,7 +295,6 @@ namespace RBX
 	}
 }
 
-// 2008-06 native RBX::World::ticklePrimitive (005e9410); includes as RBXWorldRecovery_005e9170.cpp.
 #undef _RELEASEASSERT
 #define NATIVE_WORLD_LAYOUT
 #define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly (assemblyPrimBegin 005e5fa0 / End 005e5fc0)
@@ -343,15 +311,6 @@ namespace RBX
 	}
 
 }
-
-// 2008-06 native row of the physics-replication sender unit inside 004c8000..004d4000: the static
-// ServiceProvider::create<PhysicsService>(const Instance*) 004cd8d0 that PhysicsSender::step 004cd920 calls
-// (004cd94f) before shared_from 00618a40.
-//
-// 004cd8d0 (65 B, cdecl): walks the context up through Instance::getParent (+0x104) until __RTDynamicCast(context,
-// 0, Instance 0092907c, ServiceProvider 0092e15c, 0) succeeds, then tail-jumps to the member create<PhysicsService>()
-// const 004cd7e0 (counted by world-service-actions-secure-trial.json); NULL when no provider is found. Same definition
-// as LocalBackpack2008.cpp / SoundServiceProvider.cpp use for their own service types. Headers are read-only here.
 
 namespace RBX
 {
@@ -371,7 +330,6 @@ namespace RBX
 
 template void RBX::Name::callDoDeclare<RBX::sLocalBackpack>();
 
-// ---- merged from World_EThrottle.cpp ----
 template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,enum RBX::World::EThrottle>::EnumPropDescriptor(
     char const*,
     char const*,

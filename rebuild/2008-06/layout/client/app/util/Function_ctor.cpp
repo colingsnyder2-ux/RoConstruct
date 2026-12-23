@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 struct Table {
     void (__cdecl *manage)(void*, void*, int);
 };
@@ -41,5 +42,5 @@ S::S(void* first, void* second, Function function)
     : Base(first, second, function)
 {
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

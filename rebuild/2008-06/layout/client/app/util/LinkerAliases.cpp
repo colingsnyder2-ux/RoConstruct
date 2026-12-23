@@ -1,21 +1,4 @@
-// =============================================================================
-// LinkerAliases.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/util/LinkerAliases.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma comment(linker, "/alternatename:??$singleton@VSoundId@Soundscape@RBX@@@Type@Reflection@RBX@@SAABV012@XZ=??$singleton@VContentId@RBX@@@Type@Reflection@RBX@@SAABV012@XZ")
 #pragma comment(linker, "/alternatename:??0Tuple@Reflection@RBX@@QAE@I@Z=??0?$vector@VValue@Reflection@RBX@@V?$allocator@VValue@Reflection@RBX@@@std@@@std@@QAE@I@Z")
 #pragma comment(linker, "/alternatename:??1Reference@@QAE@XZ=??1?$ReferenceCountedPointer@VTexture@G3D@@@G3D@@QAE@XZ")
@@ -339,7 +322,6 @@
 #pragma comment(linker, "/alternatename:_g_00849e04=??_7?$DescribedCreatable@VSeat@RBX@@VPartInstance@2@$1?sSeat@2@3PADA@RBX@@6B?$GuidItem@VInstance@RBX@@@1@@")
 #pragma comment(linker, "/alternatename:_g_0084cc30=??_7RunningBase@HUMAN@RBX@@6BHitTestFilter@2@@")
 #pragma comment(linker, "/alternatename:_g_0084cc38=??_7RunningBase@HUMAN@RBX@@6BINamed@2@@")
-// Address-proven: canonical.rsp target == address-table name of the fn_ address.
 #pragma comment(linker, "/alternatename:@fn_00402420@12=??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z")
 #pragma comment(linker, "/alternatename:@fn_004077d0@4=?_Tidy@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ")
 #pragma comment(linker, "/alternatename:@fn_004077d0@8=?_Tidy@?$vector@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ")
@@ -470,7 +452,6 @@
 #pragma comment(linker, "/alternatename:_fn_00678880=??$_Median@PAM@std@@YAXPAM00@Z")
 #pragma comment(linker, "/alternatename:_fn_00678910=??$_Make_heap@PAMHM@std@@YAXPAM0PAH0@Z")
 #pragma comment(linker, "/alternatename:_fn_0067ca50=??$_Median@PAN@std@@YAXPAN00@Z")
-// Gated-build bindings (bdiff bridge-missing-aliases.txt: canonical.rsp / n81 same-address; abi and toy rows left out).
 #pragma comment(linker, "/alternatename:??0Array@@QAE@ABU0@@Z=?_copy@?$Array@VVector4@G3D@@@G3D@@AAEXABV12@@Z")
 #pragma comment(linker, "/alternatename:??0Base@@QAE@HHUPayload@@@Z=??0S@@QAE@HHUArgument@@@Z")
 #pragma comment(linker, "/alternatename:??0Fn00578ca0Array@@QAE@ABU0@@Z=?_copy@?$Array@VVector4@G3D@@@G3D@@AAEXABV12@@Z")
@@ -1062,8 +1043,6 @@
 #pragma comment(linker, "/alternatename:?setupStatsGui@CRobloxWnd@@QAEXXZ=?applyPendingThrottle@CRobloxWnd@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?singleton@GameSettings@RBX@@SAAAV12@XZ=?singleton@?$GlobalSettingsItem@VCRenderSettings@@$1?sRenderSettings@@3QBDB@RBX@@SAAAVCRenderSettings@@XZ")
 #pragma comment(linker, "/alternatename:?torso@Human@@QAEPAUBody@@XZ=?getRootBody@Humanoid@RBX@@QAEPAVBody@2@XZ")
-// bdiff gated-aliases-t39.txt,canonical-aliases-still-unresolved.txt
-// bdiff aliases-b57.txt
 #pragma comment(linker, "/alternatename:_clockSeconds=?getRealTime@RBX@@YANXZ")
 #pragma comment(linker, "/alternatename:?canvasSize@@3VVector2@G3D@@A=?canvasSize@GuiRoot@RBX@@0VVector2@G3D@@A")
 #pragma comment(linker, "/alternatename:?processLocal@S@@QAEPAUResult@@PAU2@PBUInput@@@Z=?processAccelerators@DataModel@RBX@@QAE?AVGuiResponse@2@ABVGuiEvent@2@@Z")

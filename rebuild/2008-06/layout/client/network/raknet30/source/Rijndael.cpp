@@ -1,21 +1,4 @@
-// =============================================================================
-// Rijndael.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/network/raknet30/source/Rijndael.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 /*
  *  taken from the 'aescrypt' project: www.sf.net/projects/aescrypt
  *  See LICENSE-EST for the license applicable to this file
@@ -564,7 +547,6 @@ int blockEncrypt(cipherInstance *cipher,
 	switch (cipher->mode) {
 	case MODE_ECB:
 		for (i = numBlocks; i > 0; i--) {
-
 			rijndaelEncrypt (input, outBuffer, key->keySched);
 
 			input += 16;
@@ -658,7 +640,6 @@ int blockDecrypt(cipherInstance *cipher,
 	switch (cipher->mode) {
 	case MODE_ECB:
 		for (i = numBlocks; i > 0; i--) {
-
 			rijndaelDecrypt (input, outBuffer, key->keySched);
 
 			input += 16;
@@ -686,7 +667,6 @@ int blockDecrypt(cipherInstance *cipher,
 
 		// next blocks
 		for (i = numBlocks-1; i > 0; i--) {
-
 			rijndaelDecrypt (input, block, key->keySched);
 
 			*((word32*)(outBuffer+16)) = *((word32*)block) ^

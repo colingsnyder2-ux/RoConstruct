@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef OGRE_NONCLIENT_BUILD
 #include "OgreRbx/RbxEntity2008.h"
 #include "AppUnit67C_2008/RbxSubEntity2008.h"
@@ -56,9 +57,7 @@ namespace Ogre
 		mSubEntityList.clear();
 	}
 
-	// 0067c6a0: slot 54 of vtable 0084e45c.  The name remains an address
-	// placeholder; receiver, bool argument, base SubEntityList iteration and
-	// virtual setVisible call are all target-derived.
+	// 0067c6a0
 	void RbxEntity::func_0067c6a0(bool visible)
 	{
 		for (int i = 0; i < (int)mSubEntityList.size(); ++i)
@@ -260,8 +259,6 @@ void RbxEntity::_notifyCurrentCamera(Camera* camera)
 
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
 #undef OGRE_NONCLIENT_BUILD
 namespace Ogre {
 // INFERRED: member name from original assignment at 0067c520 and callers.
@@ -274,8 +271,6 @@ namespace Ogre {
 void RbxEntity::func_0067d3d0() { mSubEntityList.clear(); }
 }
 
-// 2008-06 native Ogre::RbxEntity::removeSubEntity 0067d2d0 (241 B, ret 4): find the sub entity in mSubEntityList (+0xd8),
-// erase it when present and delete it either way (virtual deleting destructor). Called by AggregateChunk's destructor 004e81d0.
 #undef OGRE_NONCLIENT_BUILD
 namespace Ogre {
 void RbxEntity::removeSubEntity(RbxSubEntity* subEntity)
@@ -290,7 +285,6 @@ void RbxEntity::removeSubEntity(RbxSubEntity* subEntity)
 }
 }
 
-// ---- merged from RbxEntity_mergeBounds.cpp ----
 void Ogre::RbxEntity::mergeBounds(Ogre::AxisAlignedBox box)
 {
 	mBounds = box;

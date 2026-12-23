@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #include "G3D/platform.h"
 #include "G3D/Rect2D.h"
@@ -62,7 +63,6 @@ void Draw::axes(
     const Color4&       yColor,
     const Color4&       zColor,
     float               scale) {
-
     axes(CoordinateFrame(), renderDevice, xColor, yColor, zColor, scale);
 }
 
@@ -82,7 +82,6 @@ void Draw::axes(
     const Color4&       yColor,
     const Color4&       zColor,
     float               scale) {
-
     Vector3 c = cframe.translation;
     Vector3 x = cframe.rotation.getColumn(0).direction() * 2 * scale;
     Vector3 y = cframe.rotation.getColumn(1).direction() * 2 * scale;
@@ -149,7 +148,6 @@ void Draw::ray(
     RenderDevice*       renderDevice,
     const Color4&       color,
     float               scale) {
-
     Vector3 tip = ray.origin + ray.direction;
     // Create a coordinate frame at the tip
     Vector3 u = ray.direction.direction();
@@ -212,7 +210,6 @@ void Draw::plane(
     RenderDevice*        renderDevice,
     const Color4&        solidColor,
     const Color4&        wireColor) {
-
     renderDevice->pushState();
     CoordinateFrame cframe0 = renderDevice->getObjectToWorldMatrix();
 
@@ -336,7 +333,6 @@ void Draw::capsule(
     RenderDevice*        renderDevice,
     const Color4&        solidColor,
     const Color4&        wireColor) {
-
     CoordinateFrame cframe(capsule.getPoint1());
 
     Vector3 Y = (capsule.getPoint2() - capsule.getPoint1()).direction();
@@ -439,7 +435,6 @@ void Draw::cylinder(
     RenderDevice*        renderDevice,
     const Color4&        solidColor,
     const Color4&        wireColor) {
-
     CoordinateFrame cframe;
 
     cylinder.getReferenceFrame(cframe);
@@ -469,7 +464,6 @@ void Draw::cylinder(
 
             renderDevice->setColor(solidColor);
             for (int k = 0; k < numPasses; ++k) {
-
                 // Top
                 renderDevice->beginPrimitive(RenderDevice::TRIANGLE_FAN);
                     renderDevice->setNormal(Vector3::unitY());
@@ -567,7 +561,6 @@ void Draw::vertexNormals(
     RenderDevice*               renderDevice,
     const Color4&               color,
     float                       scale) {
-
     renderDevice->pushState();
         renderDevice->setColor(color);
         renderDevice->setBlendFunc(RenderDevice::BLEND_SRC_ALPHA, RenderDevice::BLEND_ONE_MINUS_SRC_ALPHA);
@@ -609,7 +602,6 @@ void Draw::vertexVectors(
     RenderDevice*               renderDevice,
     const Color4&               color,
     float                       scale) {
-
     renderDevice->pushState();
         renderDevice->setColor(color);
         renderDevice->setBlendFunc(RenderDevice::BLEND_SRC_ALPHA, RenderDevice::BLEND_ONE_MINUS_SRC_ALPHA);
@@ -646,7 +638,6 @@ void Draw::line(
     const Line&         line,
     RenderDevice*       renderDevice,
     const Color4&       color) {
-
     renderDevice->pushState();
         renderDevice->setShadeMode(RenderDevice::SHADE_SMOOTH);
         renderDevice->setColor(color);
@@ -675,7 +666,6 @@ void Draw::lineSegment(
     RenderDevice*       renderDevice,
     const Color4&       color,
     float               scale) {
-
     renderDevice->pushState();
 
         renderDevice->setShadeMode(RenderDevice::SHADE_SMOOTH);
@@ -723,7 +713,6 @@ void Draw::box(
     RenderDevice*       renderDevice,
     const Color4&       solidColor,
     const Color4&       wireColor) {
-
     box(_box.toBox(), renderDevice, solidColor, wireColor);
 }
 
@@ -732,7 +721,6 @@ void Draw::box(
     RenderDevice*       renderDevice,
     const Color4&       solidColor,
     const Color4&       wireColor) {
-
     renderDevice->pushState();
         renderDevice->setShadeMode(RenderDevice::SHADE_SMOOTH);
 
@@ -816,7 +804,6 @@ void Draw::wireSphereSection(
     const Color4&       color,
     bool                top,
     bool                bottom) {
-
     int sections = WIRE_SPHERE_SECTIONS;
     int start = top ? 0 : (sections / 2);
     int stop = bottom ? sections : (sections / 2);
@@ -873,7 +860,6 @@ void Draw::sphereSection(
     const Color4&       color,
     bool                top,
     bool                bottom) {
-
     // The first time this is invoked we create a series of quad strips in a vertex array.
     // Future calls then render from the array.
 
@@ -976,7 +962,6 @@ void Draw::sphere(
     RenderDevice*       renderDevice,
     const Color4&       solidColor,
     const Color4&       wireColor) {
-
     if (solidColor.a > 0) {
         renderDevice->pushState();
 
@@ -1031,7 +1016,6 @@ void Draw::rect2D(
     const Vector2& texCoord1,
     const Vector2& texCoord2,
     const Vector2& texCoord3) {
-
     Draw::rect2D(rect, rd, color,
         Rect2D::xywh(0,0,texCoord0.x, texCoord0.y),
         Rect2D::xywh(0,0,texCoord1.x, texCoord1.y),
@@ -1047,7 +1031,6 @@ void Draw::rect2D(
     const Rect2D& texCoord1,
     const Rect2D& texCoord2,
     const Rect2D& texCoord3) {
-
     const Rect2D* tx[4];
     tx[0] = &texCoord0;
     tx[1] = &texCoord1;
@@ -1073,7 +1056,6 @@ void Draw::fastRect2D(
     const Rect2D&       rect,
     RenderDevice*       rd,
     const Color4&       color) {
-
     rd->setColor(color);
     // Use begin primitive in case there are any
     // lazy state changes pending.
@@ -1103,7 +1085,6 @@ void Draw::rect2DBorder(
     const Color4& color,
     float outerBorder,
     float innerBorder) {
-
     //
     //
     //   **************************************
@@ -1135,7 +1116,6 @@ void Draw::frustum(
     RenderDevice* rd,
     const Color4& color,
     const Color4& wire) {
-
     // Draw edges
     rd->pushState();
 

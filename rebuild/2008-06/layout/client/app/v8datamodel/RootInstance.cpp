@@ -1,33 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNOMINMAX /fp:fast /U_RELEASEASSERT /I{headers}/engine-world /I{headers}/variants/part-embedded
-// Flags: document-swap profile, VS2008 RTM 21022, /fp:fast
-// /U_RELEASEASSERT, as tests/record_native_app_unit588_2008.py builds it. The earlier flags line spelled the profile as
-// words, so prove.py compiled this unit with no /O2 (47 -> 131 exact with the explicit flags; 32 /Od-only Wml/STL COMDAT matches lost).
-// 2008-06 RBX::RootInstance unit 00590030..005917bb, against the committed native
-//   * RootInstance layout (from the bytes, matched by the native header): ICameraOwner at +0x288 (vtable 00831c94,
-//     its weak_ptr vector destroyed at +0x28c by ~RootInstance 00590630), ControllersUsed ComputeProp +0x2a8..+0x2c7
-//     (dirty flag +0x2b0, object +0x2b4, computeControllersUsed 00590300 at +0x2b8), insertPoint +0x2c8, viewPort
-//     +0x2d4 (800 x 600, 00831e24 / 00831e20), world auto_ptr +0x2e4.
-//   * moveToIdeInsertPoint 00590240, moveToCharacterInsertPoint 00590b50 and insert3dView 00590f90 test
-//     `size() > 0` (sar / test); insertToTree 00590c10 and insertIdeView 00590e70 test `!empty()` (test 0xfffffff8).
-//   * computeCharacterInsertPoint 00590800 reads the camera through ICameraOwner slot 2 (getGCamera, then
-//     GCamera::getCoordinateFrame 005107b0), zeroes look.y and halfSize.y and multiplies componentwise; the reads of
-//     the zeroed components into named locals fix the x87 schedule of the bytes (without them: 478 B, lookVector
-//     product order differs).
-//   * RootInstance() 00591580: `new World` allocates 0x114, the size of the 2008 World of
-//   * insertSpawnLocation 005910a0 reads SpawnLocation::neutral at +0x400, which needs the 2008 PartInstance of
-//   * insertInstances 005911d0 (decoded 2026-11-19, 825 bytes, ret 0x10): if requestedParent is set and
-//     !contains(requestedParent) 005574b0, only std::for_each 005903f0 with boost::bind(&Instance::setParent 0055a8f0,
-//     _1, requestedParent) and return. Otherwise a local vector<shared_ptr<Instance>> (push_back 00420110, dtor
-//     005a2fe0) collects instances[i] by index: Sky -> create<Lighting>(this) 00590e20 ->replaceSky 005e0650; Team ->
-//     setParent(create<Teams>(this) 00590dd0); HopperBin -> setParent(Players::findLocalPlayer 0049ac80 ?
-//     getPlayerBackpack 0048c470 : create<StarterPackService>(this) 00590d80); SpawnLocation -> insertSpawnLocation
-//     005910a0 then collected; Decal -> only for insertMode == 2: ServiceProvider::find<Workspace>(this) 00491e50 and,
-//     when found, the Workspace member 005a3d40(Decal*) (Selection::setSelection 00567770 on the decal, then
-//     setMouseCommand 005a1fc0(new 0x50-byte command 005a19f0(workspace, decal))), then return with no waypoint;
-//     anything else is collected. If the collection is not empty (test 0xfffffff8): requestedParent defaults to this;
-//     insertMode 0 -> insertRaw 00590440 with a local vector<weak_ptr<PartInstance>>, 1 -> insertToTree 00590c10,
-//     2 -> insert3dView 00590f90 (promptMode); then recordCameraHistory("Insert" 00831e18, this) 0058c5c0 (local
-//     declaration pattern of CSelectionTreeCtrl.cpp). 005a3d40 is Workspace::startDecalDrag (Workspace.h).
 #include "v8datamodel/RootInstance.h"
 #include "v8datamodel/PartInstance.h"
 #include "tool/Dragger.h"
@@ -49,9 +21,6 @@
 
 namespace RBX
 {
-	// ServiceProvider::create<T>(const Instance*) is declared by v8tree/Service.h without a body; the 2008 bodies
-	// 00590d80 (StarterPackService), 00590dd0 (Teams) and 00590e20 (Lighting) walk the parent chain (+0x104) with
-	// dynamic_cast<const ServiceProvider*> and tail-call create<T>() (same definition as LocalBackpack2008.cpp).
 	template<class Class> Class* ServiceProvider::create(const Instance* context)
 	{
 		for (const Instance* instance = context; instance; instance = instance->getParent())
@@ -383,7 +352,7 @@ namespace RBX
 namespace RBX {
 #pragma warning (push)
 #pragma warning (disable : 4355)
-	// 00591580 (572 bytes): operator new(0x114) for the engine-world World.
+	// 00591580
 	RootInstance::RootInstance()
 		: ControllersUsed(this, &RootInstance::computeControllersUsed),
 		  insertPoint(G3D::Vector3::zero()),
@@ -394,7 +363,6 @@ namespace RBX {
 #pragma warning (pop)
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class boost::_bi::list1<boost::shared_ptr<RBX::Instance> const &>;
 template class boost::_bi::value<RBX::Instance *>;
 template class boost::mpl::bool_<1>;

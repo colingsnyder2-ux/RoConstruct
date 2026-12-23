@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // 0041c860: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
 #include <string>
@@ -22,13 +23,6 @@
 #include "lua.h"
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,DHTMLWindow,RBX::Lua::FunctionRef>,boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,boost::_bi::value<RBX::Lua::FunctionRef> > > F;
-
-
-// LuaArguments::pushTable instances of the ScriptContext / Lua bridge range. Identity: the registry decorated names
-// ??$pushTable@V?$_Vector_const_iterator@VValue@Reflection@RBX@@...@LuaArguments@Lua@RBX@@SAH... (005aa000) and
-// ...shared_ptr@VInstance...@LuaArguments@Lua@RBX@@SAH... (005ac2f0) and the RTTI .?AVLuaArguments@Lua@RBX@@ of vtable
-// 00844174 name the class RBX::Lua::LuaArguments. The shared LuaBridge2008/LuaArguments2008.h declares the same shape
-// declares the class under its RTTI name, member for member as LuaArguments2008 (header proposal: rename the analog).
 
 namespace RBX
 {
@@ -76,10 +70,6 @@ namespace RBX
 // @005aa000 pushTable<vector<Value>::const_iterator> (200 B)
 template int RBX::Lua::LuaArguments::pushTable<std::vector<RBX::Reflection::Value>::const_iterator>(
 	std::vector<RBX::Reflection::Value>::const_iterator, std::vector<RBX::Reflection::Value>::const_iterator, lua_State* const);
-// @005ac2f0 pushTable<vector<shared_ptr<Instance> >::const_iterator> (350 B)
-// Exact (with LuaArguments::push below in the same unit). Earlier note: PARKED (3 hypotheses): built 356 B. Same calls and block order, but the target keeps the counter i in ebp,
-// the any holder in esi across the push call (its delete reads esi, not the Value's memory) and reloads L from its
-// `first++` (kept), `++first` (same 356 B), a named `const Value value(*first)` local (367 B; Value instance 303 B).
 template int RBX::Lua::LuaArguments::pushTable<std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator>(
 	std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator, std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator,
 	lua_State* const);
@@ -88,9 +78,7 @@ namespace RBX
 {
 	namespace Lua
 	{
-		// 005aba50 (registry placeholder; cdecl, the static push called by pushArguments 005abf90, the pushTable
-		// LuaArguments.h push with the 2008 Tuple case (cast 005ab1b0, every value pushed and the counts summed) before the
-		// shared_ptr<const Instances> case (cast 005ab9e0 into a local; pushTable 005ac2f0, or lua_createtable(L, 0, 0)).
+		// 005aba50
 		int LuaArguments::push(const Reflection::Value& value, lua_State* const L)
 		{
 			if (value.isType<void>())

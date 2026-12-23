@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <G3D/System.h>
 #include <windows.h>
 #include <typeinfo>
@@ -146,12 +147,6 @@ extern "C" void fn_0045c410(void** in, void** out, int op)
         in[0] = 0;
 }
 
-// 2008-06 native FactoryProduct<C, D, N>::creator static members: their dynamic initializers (??__E?creator@...)
-// Creator()/~Creator() and `creator` in the header; the native util/Object.h only declares them, so this unit is
-// their definition (the pattern of AppUnit400_2008Creators.cpp for Creator::create()). Creator() ends with
-// isConstructed = 666: iOS 2013 Object.h asserts Creator::wasConstructed() (isConstructed == 0x29a) and each 2008
-// initializer stores 0x29a to its own instantiation. Byte-proved per class by native_creator_gate.py.
-
 namespace RBX
 {
 	template<typename Class, typename DerivedClass, const char* ClassName>
@@ -188,7 +183,7 @@ struct jpeg_decompress_struct_min {
     char pad1[0x68 - 0x5C];
     unsigned output_width;                // +0x68
     unsigned output_height;               // +0x6c
-    unsigned output_components;           // +0x70 (placeholder)
+    unsigned output_components;
     char pad2[0x1b0 - 0x74];
 };
 

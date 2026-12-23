@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/ToolsPart.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ModelInstance.h"
@@ -60,10 +61,6 @@ FillToolColor::FillToolColor() {}
 FillToolColor FillTool::color;
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
-// 2008-06 util/Sound.cpp reflection statics: dynamic initializers 007f5220, 007f5250, 007f5280 (SoundService), 007f52b0 (AmbientReverb),
-// strings, members, callbacks and flags read from the 2008 initializers (all three SoundService props push 5).
 namespace RBX {
 	namespace Soundscape {
 		Reflection::BoundProp<float, 1> SoundService::prop_dopplerscale("DopplerScale", "Data", &SoundService::dopplerscale, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);

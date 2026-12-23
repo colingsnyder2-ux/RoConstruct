@@ -1,21 +1,4 @@
-// =============================================================================
-// CRobloxWndInitRbxGfxRenderer.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/CRobloxWndInitRbxGfxRenderer.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <GLG3D/GWindow.h>
 #include "CRobloxView.h"
 #include "LogManager.h"
@@ -50,13 +33,7 @@ namespace Ogre
 }
 
 extern "C" unsigned long fn_00678510(void);                                   // getVideoMemory
-extern "C" void* __fastcall fn_006786c0(void* self, int unusedEdx);           // VisualEngine::VisualEngine
-extern "C" void* fn_00407be0(void* out);                                      // DebugSettings singleton
-extern "C" void* __fastcall fn_005634b0(void* self, int unusedEdx, std::string* ret); // gfxcard()
 extern "C" char* fn_00412d50(void);                                           // CRenderSettings singleton
-extern "C" int fn_00427b60(void);                                             // G3D::assertionHook
-extern "C" int __fastcall fn_00428050(void* self, int unusedEdx, int a1, int a2);
-extern "C" int __fastcall fn_0067a7e0(void* ve, int unusedEdx, int api, int hwnd, int width, int height, int aa, std::string logFile);
 extern "C" void fn_004d71a0(bool value);
 extern "C" int __fastcall fn_00449440(void* self, int unusedEdx);
 extern "C" int fn_0045b0d0(void);

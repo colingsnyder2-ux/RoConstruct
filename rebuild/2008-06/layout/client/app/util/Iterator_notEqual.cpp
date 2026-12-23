@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern "C" {
     extern void (__cdecl* _imp___invalid_parameter_noinfo)();
 }
@@ -39,5 +40,5 @@ bool S::f(unsigned int key)
     last.owner = container.owner;
     return container.find(&key) != last;
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern "C" void __cdecl register_value(void (__cdecl *)(), void *);
 extern void __cdecl initialize_first();
 extern void __cdecl initialize_second();
@@ -75,5 +76,5 @@ void *S::f()
     entry.control = value.control;
     return result;
 }
-// native-profile: vendor
 // native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

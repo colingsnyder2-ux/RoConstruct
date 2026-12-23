@@ -1,21 +1,4 @@
-// =============================================================================
-// G3DPosedModel.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/G3DPosedModel.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 /**
   @file PosedModel.cpp
 
@@ -32,7 +15,6 @@
 
 namespace G3D
 {
-
 class ModelSorter {
 public:
 	double                  sortKey;
@@ -60,7 +42,6 @@ void PosedModel::sort(
 	const Vector3&              wsLook,
 	Array<PosedModelRef>&       opaque,
 	Array<PosedModelRef>&       transparent) {
-
 	Array<ModelSorter> op;
 	Array<ModelSorter> tr;
 
@@ -91,7 +72,6 @@ void PosedModel::sort(
 	const Array<PosedModelRef>& inModels,
 	const Vector3&              wsLook,
 	Array<PosedModelRef>&       opaque) {
-
 	if (&inModels == &opaque) {
 		// The user is trying to sort in place.  Make a separate array for them.
 		Array<PosedModelRef> temp = inModels;
@@ -186,7 +166,6 @@ void PosedModel::getWorldSpaceFaceNormals(Array<Vector3>& faceNormals, bool norm
 void PosedModel::renderNonShadowed(
 	RenderDevice* rd,
 	const LightingRef& lighting) const {
-
 	rd->pushState();
 		if (rd->colorWrite()) {
 			rd->setAmbientLightColor(lighting->ambientTop);
@@ -210,7 +189,6 @@ void PosedModel::renderNonShadowed(
 void PosedModel::renderShadowedLightPass(
 	RenderDevice* rd,
 	const GLight& light) const {
-
 	rd->pushState();
 		rd->enableLighting();
 		rd->setBlendFunc(RenderDevice::BLEND_ONE, RenderDevice::BLEND_ONE);
@@ -225,7 +203,6 @@ void PosedModel::renderShadowMappedLightPass(
 	const GLight& light,
 	const Matrix4& lightMVP,
 	const TextureRef& shadowMap) const {
-
 	rd->pushState();
 		rd->setBlendFunc(RenderDevice::BLEND_ONE, RenderDevice::BLEND_ONE);
 		rd->configureShadowMap(1, lightMVP, shadowMap);
@@ -254,8 +231,6 @@ void PosedModel::defaultRender(RenderDevice* rd) const {
 void PosedModel::render(RenderDevice* rd) const {
 	defaultRender(rd);
 }
-
-////////////////////////////////////////////////////////////////////////////////////////
 
 std::string PosedModelWrapper::name() const {
 	return model->name();
@@ -368,8 +343,6 @@ int PosedModelWrapper::numBoundaryEdges() const {
 int PosedModelWrapper::numWeldedBoundaryEdges() const {
 	return model->numWeldedBoundaryEdges();
 }
-
-////////////////////////////////////////////////////
 
 static bool depthGreaterThan(const PosedModel2DRef& a, const PosedModel2DRef& b) {
 	return a->depth() > b->depth();

@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/logfix /I{headers}/variants/mfc-import-length /I{headers}/variants/std-noinline-string /I{headers}
 #include <afxwin.h>
 namespace RBX { const char* get_thread_name(); }
@@ -72,7 +73,6 @@ MainLogManager::MainLogManager(const char* productName) : LogManager(productName
     _set_purecall_handler(purecallHandler);
 }
 
-// ---- merged from MainLogManager_startCrashReporter.cpp ----
 void MainLogManager::startCrashReporter()
 {
     std::string appName("log_");

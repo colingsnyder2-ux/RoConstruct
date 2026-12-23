@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/Client2008.h"
 #include "Network/Players.h"
 #include "AppLeaves2008/Exposer2008.h"
@@ -47,21 +48,6 @@ const char* Exposer::IDTOString(int id)
     Exposer exposer;
     return exposer.PacketLogger::IDTOString((unsigned char)id);
 }
-
-// 2008-06 native rows of the event and bound-function descriptor instances of the Network::Client unit
-// (Network/Client.cpp, 0049ed30..004a156f) inside the application range 004a0000..004a4000. Verified by
-// network-client-server owner; descriptors: reflection/signal.h and reflection/reflection.h, core owner).
-//
-// Original descriptor classes (RTTI of the vtables the constructors store):
-//   * SignalDesc<Client, void(std::string, shared_ptr<Instance>)> vtable 008230b0, constructor 004a0020 (static
-//     initializer 007f1bd0; three names, ret 0xc);
-//   * SignalDesc<Client, void(std::string)> vtable 008230d0, constructor 004a02e0 (007f1c00; two names, ret 8);
-//   * BoundFuncDesc<Client, void(std::string, int, int, int), 4> vtable 008230e0, constructor 004a03b0 (007f1b60;
-//     defaults for the third and fourth arguments, ret 0x28) with declareSignature 0049ee50 and execute 004a04b0;
-//   * BoundFuncDesc<Client, void(int), 1> vtable 008230ec, constructor 004a06b0 (007f1ba0; with a default for the
-//     argument, ret 0x18) and execute 004a0780;
-//   * the deleting destructor 004a0690 both BoundFuncDesc vtables share (identical-code folded).
-// The member functions they bind are not needed here: only the descriptor templates are instantiated.
 
 namespace RBX
 {
@@ -157,12 +143,6 @@ template void RBX::Reflection::BoundFuncDesc<NetworkClient, void(int), 1>::execu
 static RBX::Reflection::BoundFuncDesc<NetworkClient, void(std::string, int, int, int), 4> f_connect(&NetworkClient::connect, "Connect",
 	"server", "serverPort", "clientPort", 0, "threadSleepTime", 30, RBX::Reflection::FunctionDescriptor::AnyCaller);
 
-// 2008-06 native RBX::Network::Client::connect 004a0a70. The Client unit is NetworkClientServer2008Client.cpp;
-// callees read from the target: operator!=(string, const char*) "localhost" 0082316c, find_first_of("192.168", 0, 7)
-// 00823164, Security::Context::current 00493760 / requirePermission 00489810 (" connect to an extranet game" 00823144),
-// SocketDescriptor(unsigned short, const char*) 004a97e0, rakPeer slot 1 Startup / slot 9 Connect with API::version
-// 00970b8c, runtime_error 00409d50, StandardOut::print "Connecting to %s:%d" 008230f4, updateNetworkSimulator 004ae950.
-
 namespace RBX
 {
 	namespace Network
@@ -199,7 +179,6 @@ namespace RBX
 {
 	namespace Network
 	{
-
 		XmlElement* Client::write()
 		{
 			return 0;

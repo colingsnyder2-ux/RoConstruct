@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: minimal local declaration of RBX::Name; no header was provided for it.
 namespace RBX {
 class Name {
@@ -148,8 +149,6 @@ void DepthBlur::apply(G3D::RenderDevice* rd)
 		}
 }
 }
-
-// 2008-06 native EffectSettings static accessors.
 
 namespace RBX
 {

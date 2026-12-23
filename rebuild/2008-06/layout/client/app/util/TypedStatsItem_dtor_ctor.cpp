@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "stats/Stats.h"
 
 template class RBX::Stats::TypedStatsItem<float>;
@@ -7,6 +8,5 @@ template boost::shared_ptr<RBX::Stats::TypedStatsItem<float>> RBX::Creatable<RBX
 template class RBX::Stats::TypedStatsItem<int>;
 template boost::shared_ptr<RBX::Stats::TypedStatsItem<int>> RBX::Creatable<RBX::Instance>::create<RBX::Stats::TypedStatsItem<int>, boost::function0<int, std::allocator<boost::function_base> >>(boost::function0<int, std::allocator<boost::function_base> >);
 
-// ---- merged from TypedStatsItem_dtor_ctor_2.cpp ----
 template class RBX::Stats::TypedStatsItem<double>;
 template boost::shared_ptr<RBX::Stats::TypedStatsItem<double>> RBX::Creatable<RBX::Instance>::create<RBX::Stats::TypedStatsItem<double>, boost::function0<double, std::allocator<boost::function_base> >>(boost::function0<double, std::allocator<boost::function_base> >);

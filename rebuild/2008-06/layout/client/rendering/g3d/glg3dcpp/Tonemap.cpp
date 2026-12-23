@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #include <GLG3D/ToneMap.h>
 #include <GLG3D/Draw.h>
@@ -127,7 +128,6 @@ TextureRef ToneMap::getBloomMap(RenderDevice* rd) const {
 }
 
 void ToneMap::applyPS14ATI(RenderDevice* rd) {
-
     // TODO: obey viewport
 
     // TODO: gamma correct
@@ -261,7 +261,6 @@ void ToneMap::makeGammaCorrectionTextures() {
 }
 
 void ToneMap::makeShadersPS14ATI() {
-
     // Really slow--appears to be implemented in software!
     gammaShaderPS14ATI = glGenFragmentShadersATI(1);
     glBindFragmentShaderATI(gammaShaderPS14ATI);
@@ -325,7 +324,6 @@ void ToneMap::makeShadersPS20() {
         }
 
         void main() {
-
             vec2 direction = vec2(1.0, 0.0);
             vec2 pixelSize = g3d_sampler2DInvSize(screenImage);
             vec2 stride    = pixelSize * 2.0 * direction;
@@ -358,7 +356,6 @@ void ToneMap::makeShadersPS20() {
         }
 
         void main() {
-
             vec2 direction = vec2(0.0, 1.0);
             vec2 pixelSize = g3d_sampler2DInvSize(bloomImage);
             vec2 stride    = 2.0 * pixelSize * direction;
@@ -385,7 +382,6 @@ void ToneMap::makeShadersPS20() {
         uniform sampler2D gamma;
 
         void main() {
-
             // Use a 3-vector so that swizzles give us the 4-neighbors
             vec3 s = vec3(g3d_sampler2DInvSize(bloomImage) * 2.0, 0.0);
 
@@ -419,12 +415,10 @@ void ToneMap::makeShadersPS20() {
 }
 
 void ToneMap::resizeImages(RenderDevice* rd) {
-
     const Rect2D viewport = rd->getViewport();
 
     if (screenImage.isNull() ||
         (viewport.wh() != screenImage->vector2Bounds())) {
-
         screenImage = Texture::createEmpty(viewport.width(), viewport.height(),
             "Copied Screen Image", TextureFormat::RGB8,
             Texture::CLAMP, Texture::BILINEAR_NO_MIPMAP, Texture::DIM_2D_NPOT,

@@ -1,8 +1,4 @@
-// 2008-06 native RBX::Network::serialize<T> / deserialize<T> generic instances of the Replicator unit
-// operator<<(stream, property.getValue<T>()); deserialize = T value; operator>>(stream, value); setValue<T>.
-// The 2008 deserialize guards the setValue with property.getInstance() (cmp [ecx+4],0 in 004adac0), as the
-// BrickColor specialization 004a75b0 does. ConstProperty::getValue<T> / Property::setValue<T> are separate bodies
-// (004accd0, 004ad2a0, ...) with the checked dynamic_cast shape of AppUnit49C_2008Streaming.cpp.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <boost/signals/connection.hpp>
 #include "util/GuidRegistry.h"
 #include <boost/thread/once.hpp>   // 00557330 boost::call_once (Boostonce.cpp exact)
@@ -127,11 +123,6 @@ G3D::Vector3 CSHA1::getVector() const
     return result;
 }
 
-// 2008-06 native RBX::ViewNew::MeshFactory<Mesh, numMeshes> static caches: the per-mesh cache constructors
-// 004d91f0..004d9560, initCache 004d9750..004d9930, flushCache 004daf50..004db400 and the create / createDecal /
-// createTexture / releaseUnused instances 004ec220..004ef7b0 (bodies in ViewNewPartMesh2008/MeshFactoryCache2008.h).
-// PBBMesh::create 004edb20 calls the PBBMesh surface constructor 004f4cb0 declared in ViewNew/PBBMesh.h.
-
 namespace RBX
 {
 	namespace ViewNew
@@ -144,8 +135,6 @@ namespace RBX
 		template class MeshFactory<PBBMesh, 4>;
 	}
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 namespace RBX {
 PV RocketTool::launch(const UIEvent& event, const G3D::CoordinateFrame& frame) {
@@ -192,7 +181,6 @@ namespace G3D {
 // n80/n81: Vector3::xy cut; provider is client/rendering/g3d/g3dcpp/G3DVector3.cpp
 }
 
-// Original 00405aa0, cdecl; historical function name remains unknown.
 extern CRobloxDoc* activeRobloxDoc;
 void setActiveDocument(bool active, CRobloxDoc* document)
 {
@@ -209,8 +197,6 @@ void setActiveDocument(bool active, CRobloxDoc* document)
             (*it)->update(activeDocDataModel, previous);
     }
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 // INFERRED: two bool globals set from one argument; addresses fixed by link layout
 extern "C" bool g_flag_0094065c;
@@ -261,13 +247,6 @@ call_6740:
     return;
 }
 
-// 2008-06 native RBX::ViewNew::ViewRbxGfx leaves (inactive; document-swap flags, /O2). Rows: getMeshDetail 004d76d0,
-// updateSettings 004db660, getRenderStats 004db6f0 (all three shared with ViewG3D by ICF), invalidateLighting 004d7180;
-// getWorkspace 004d7370 (shared with ViewG3D by ICF; dataModel->workspace +0x204 through the committed native
-// DataModel.h / Workspace.h). getShadingQuality 0064a390 and updateLighting 0047d410 are ICF-folded with unrelated
-// code and recorded as folded. The ctor / dtor (Lighting and workspace connections, mesh-cache flushes), render (its
-// 004dab50 lighting helper) and onWorkspaceDescendentAdded need declarations owned elsewhere and are not built.
-// suppressSkybox 004d9c90 uses the Lighting2008.h getters and the RenderNew::RenderScene shadowColor (+0x328).
 #define NOMINMAX
 
 namespace RBX
@@ -289,10 +268,7 @@ namespace RBX
 			renderLibScene->setThrottle(shadingQuality, meshDetail, shadows, cameraDistance);
 		}
 
-		// 004d9c90: Lighting from ServiceProvider::create<Lighting>() 004b3870 on dataModel (+0x14, null-checked);
-		// renderLibScene (+0x8) slot 1 presetLighting(NULL sky, skyParameters +0x130 (copy 004d7020), ambientTop +0x228,
-		// ambientBottom +0x234); colorClearValue (+0x14) = clearColor +0x244; then __RTDynamicCast RenderSceneBase
-		// 00941194 -> RenderNew::RenderScene 009411c4 and shadowColor (+0x328) = Lighting shadowColor +0x254.
+		// 004d9c90
 		void ViewRbxGfx::suppressSkybox()
 		{
 			Lighting* lighting = ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get()));
@@ -324,8 +300,6 @@ namespace RBX
 		}
 	}
 }
-
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 // 004e9e80: boost machinery instantiated for the functor whose typeid the binary names here
 
@@ -496,12 +470,7 @@ struct SlotImpl_4e8e70 { char pad[0x1c]; SlotData_4e8e70* data; };
 struct Slot_4e8e70 { SlotImpl_4e8e70* impl; int unk4; char function[1]; };
 struct Connection_4e8e70 { int unk0; void* weakPtr; void* weakCnt; bool blocked; };
 struct AnyHolder_4e8e70 { virtual void destroyDeleting(int flags); };
-// 0042a800: boost::detail::shared_count ctor template<int>(int*) (registry pdb mangling).
-// 0047d410: RBX::IRenderable::~IRenderable (registry pdb mangling; the sketch's p, p
-// arguments are dropped - the real callee is thiscall with no parameters; IRenderable is
-// already declared in this TU).
-// 004b1aa0: boost::any ctor from boost::function<void(float,float)> (registry pdb mangling).
-// 004915b0: boost::signals::detail::slot_base::get_data() const (boost 1.34 slot.hpp:36, public).
+// 0042a800
 extern "C" Connection_4e8e70* __fastcall fn_0056a900(void* self, int unusedEdx, Connection_4e8e70* ret, void* slotData, void* any, void* group);
 // INFERRED: signal connect returning Connection (body AutoRecover_004e8e70.cpp, adapted signature).
 extern "C" int __fastcall fn_004e8e70(void* selfPtr, int unusedEdx, void* a1, void* a2, void* a3, int a4)
@@ -600,8 +569,7 @@ extern "C" void __fastcall fn_004e7880(HashTable47880* self, int unusedEdx, Hash
 }
 // 006a165b: compiler helper __ehvec_dtor(ptr, size, count, dtor) - expanded to an explicit loop.
 namespace G3D { class VertexAndPixelShader; }
-// 00502a70: G3D::ReferenceCountedPointer<VertexAndPixelShader>::zeroPointer (registry mangled
-// name; defined via qualified destructor call, cf. fn_00540370 recovery in Pair.cpp).
+// 00502a70
 extern "C" void __fastcall fn_00502a70(void* self, int unusedEdx)
 {
     reinterpret_cast<G3D::ReferenceCountedPointer<G3D::VertexAndPixelShader>*>(self)->~ReferenceCountedPointer();

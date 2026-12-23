@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: std::make_heap loop over 8-byte elements; callee is the adjust-heap helper, cdecl with 5 stack args (add esp,0x14).
 struct HeapElem { int a; int b; };
 
@@ -65,7 +66,6 @@ static inline bool lessE(const Elem& x, const Elem& y) { return x.key < y.key; }
 
 extern "C" void fn_0067ca50(Elem* a, Elem* b, Elem* c); // ?$_Median@PAN@std@@YAXPAN00@Z
 
-// std::_Unguarded_partition(first, last) with hidden pair return (cdecl).
 extern "C" ElemPair fn_0067cc00(Elem* first, Elem* last)
 {
     Elem* mid = first + (last - first) / 2;

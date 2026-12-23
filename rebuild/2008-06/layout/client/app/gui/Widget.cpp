@@ -1,4 +1,4 @@
-// 2008-06 native RBX::Widget / RBX::VerbWidget unit: the original gui/Widget.cpp, 00641ff0..006426f0.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/widget-rect-2008
 #include "gui/Widget.h"
@@ -101,10 +101,6 @@ namespace RBX
 
 	GuiResponse Widget::process(const GuiEvent& event)
 	{
-		// The 2008 build tests the mouse event range directly (cmp 1 / jl, cmp 7 / jg at 0064222e), not the chain of
-		// 00642210: exact with two separate tests, each with its own notUsed() return (MSVC tail-merges
-		// event.isMouseEvent() chain (107 bytes); (2) one combined early return "if (!isEnabled() || out of range)"
-		// and the if/else form (both store [eax] first); (3) "return GuiTarget::process(event);" (same order).
 		if (!isEnabled())
 			return GuiResponse::notUsed();
 		if (event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN && event.eventType <= UIEvent::MOUSE_IDLE)

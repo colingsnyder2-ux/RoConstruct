@@ -1,21 +1,4 @@
-// =============================================================================
-// CPropGridMethods.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/win/CPropGridMethods.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
@@ -38,7 +21,6 @@
 #include <algorithm>
 #include <functional>
 #include <boost/bind.hpp>
-// inline copy of DataModelLock.cpp; the out-of-line copies come from Fn_0043f1c0.obj (identical code); inline keeps the TU codegen while ctor(shared_ptr) folds away
 
 namespace RBX
 {
@@ -142,8 +124,6 @@ LRESULT CPropGrid::OnUpdate(WPARAM, LPARAM)
 		}
 		category->SetHidden(hidden);
 	}
-	// The original calls 0x6fb910, CXTPPropertyGrid::Refresh (the XTP recipe body is exact there), not
-	// RedrawControl: both are 5-byte calls, so a relocation-masked compare cannot tell them apart.
 	Refresh();
 	return 0;
 }
@@ -238,7 +218,7 @@ inline void XItem<T, GridItem, Descriptor>::update(RBX::SelectionGroup* group)
 	SetHidden(!found);
 }
 
-template RBX::Soundscape::SoundId XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::getValue(RBX::Instance*);   // 0043cb00, byte-proved
+template RBX::Soundscape::SoundId XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::getValue(RBX::Instance*);
 
 template<>
 void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::update(RBX::SelectionGroup* group)

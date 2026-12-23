@@ -1,5 +1,4 @@
-// 2008-06 native RBX::helpers of SpatialHash::onPrimitiveExtentsChanged: unionOf 006595d0, floorCells 006592b0, computeMinMax 00659510 (skeletons: analogs src/2008-06/0065a950.cpp / 0065a5d0.cpp / 006595d0.cpp).
-// SpatialHash2008.h is read-only and lacks SpatialBox / changeMinMax / computeMinMax, so this unit includes the copy in
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/SpatialHash2008.h"
 #include "v8world/Primitive2008.h"
 #include "v8world/Contact2008.h"
@@ -36,7 +35,7 @@ namespace RBX
 		return Vector3int32(G3D::iRound(std::floor(v.x)), G3D::iRound(std::floor(v.y)), G3D::iRound(std::floor(v.z)));
 	}
 
-	// 00659510 (cdecl): the extents' min / max scaled by 1 / (gridSize << level) and floored to int cells.
+	// 00659510
 	void __cdecl SpatialHash::computeMinMax(int level, const Extents& extents, Vector3int32& min, Vector3int32& max)
 	{
 		float scale = 1.0f / (float)(gridSize << level);
@@ -50,16 +49,11 @@ namespace RBX
 	}
 }
 
-// Draft of RBX::Primitive::getJoint (005e7ce0), the joint sibling of Contact rows (005e7d30).
-// Verified via agent_prove.py against the native header; the declaration landed in v8world/Primitive2008.h.
 #undef _RELEASEASSERT
 
 namespace RBX
 {
-	// 005e7ce0: pick the primitive whose joint list is smaller and walk it; the joint is the edge whose other
-	// primitive is the other argument. Edge and joint lists are the EdgeList at Primitive +0x34
-	// (owner +0x34, G3D::Array<Edge*> edges +0x38 (data +0x38, num +0x3c), G3D::Array<Primitive*> otherPrimitives
-	// +0x44, sizes num at +0x48).
+	// 005e7ce0
 	Joint* Primitive::getJoint(Primitive* p0, Primitive* p1)
 	{
 		Primitive* smaller = p0->joints.edges.size() < p1->joints.edges.size() ? p0 : p1;
@@ -85,7 +79,6 @@ namespace RBX
 	}
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::SimJob *> >;
 template class std::allocator<RBX::SimJob *>;
 template class std::allocator<std::_List_nod<RBX::SimJob *,std::allocator<RBX::SimJob *> >::_Node *>;

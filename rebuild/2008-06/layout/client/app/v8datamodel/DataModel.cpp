@@ -1,21 +1,4 @@
-// =============================================================================
-// DataModel.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/DataModel.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "util/RunStateOwner.h"
@@ -71,7 +54,6 @@ namespace RBX
 
 namespace RBX
 {
-
 	boost::shared_ptr<boost::recursive_mutex> __cdecl DataModel::getMutex(Instance* context)
 	{
 		if (!context)
@@ -153,7 +135,6 @@ namespace RBX
 
 namespace RBX
 {
-
 	void DataModel::buildGui(Adorn* adorn)
 	{
 		GuiBuilder builder;
@@ -370,7 +351,6 @@ namespace RBX
 {
 	namespace Render
 	{
-
 		static std::string getMaxRes()
 		{
 			int width = GetSystemMetrics(SM_CXSCREEN);
@@ -554,7 +534,7 @@ namespace RBX
 	struct PlayersFinder { Players* findPlayers(); };                  // 004125d0 ServiceProvider::find<Players>
 }
 extern "C" int fn_00574fe0(void* self);                      // run mode 0..4
-extern "C" RBX::Player* fn_0049ac80(void* self);             // local player (cdecl)
+extern "C" RBX::Player* fn_0049ac80(void* self);
 extern "C" RBX::RenderArrayState* fn_00577690();             // shared state static
 
 struct Fn00578c20Self { void applyRenderState(RBX::RenderArrayState* arg); };
@@ -646,7 +626,6 @@ template void RBX::Reflection::SignalDescImpl<2, void(boost::shared_ptr<RBX::Ins
 	boost::shared_ptr<RBX::Instance>,
 	int);
 
-// ---- merged from DataModel_clearContents.cpp ----
 namespace RBX
 {
 	void DataModel::clearContents()
@@ -689,7 +668,6 @@ extern "C" int __fastcall fn_005a38f0(void* self, int unusedEdx, int a1);
 
 namespace RBX
 {
-
 	// INFERRED: renderPass2d body follows 0057a1b0 disassembly and the 2007 analog.
 	void DataModel::renderPass2d(Adorn* adorn, IMetric* metric)
 	{

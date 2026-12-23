@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <stddef.h>
 #include <typeinfo>
 
@@ -96,7 +97,6 @@ extern "C" void __fastcall fn_00598710(Local_00598710* self, int unusedEdx, floa
     }
 }
 
-extern "C" char g_0040db00[];
 extern "C" char g_00975f4c[];
 
 struct Local_00598750 {

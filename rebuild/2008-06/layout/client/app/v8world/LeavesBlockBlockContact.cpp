@@ -1,8 +1,4 @@
-//: constructor 0060d500, destructor 0060d5a0 (??_G 0060d610),
-// deleteAllConnectors 00607c60, numConnectors 0060d580, getConnector 0060d590. stepContact 00608830 and
-// computeIsColliding 00607c20 test the primitives' fuzzy extents at Primitive +0x80 (Extents::overlapsOrTouches
-// 00606b60), which needs a 2008 Primitive declaration that can share a unit with Contact2008.h; they are not
-// defined here (see the recorder's blocked list).
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "leaves2008/BlockBlockContact2008.h"
 #include "v8kernel/Kernel.h"
 #include "v8world/ContactManager.h"
@@ -65,8 +61,8 @@ namespace RBX
 	}
 }
 
-// 006087a0: inKernel compares IPipelined::currentStage->getStageType() with 7, the 2008 KERNEL_STAGE, with no assertion:
 // the IPipelined2008.h inKernel inline (no RBXASSERT) under the opt-in kernel-stages IStage (native-flags).
+// 006087a0: inKernel compares IPipelined::currentStage->getStageType() with 7, the 2008 KERNEL_STAGE, with no assertion:
 namespace RBX
 {
 void BlockBlockContact::updateConnectors()

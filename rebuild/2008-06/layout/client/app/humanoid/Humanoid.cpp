@@ -1,21 +1,4 @@
-// =============================================================================
-// Humanoid.cpp
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/humanoid/Humanoid.cpp
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
-
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
@@ -354,7 +337,6 @@ namespace RBX
 {
 	namespace HUMAN
 	{
-
 		bool HumanoidState::canTransition(int event)
 		{
 			switch (event)
@@ -644,7 +626,6 @@ extern "C" void __fastcall fn_005d7d20(RBX::Humanoid* self, int unusedEdx)
 
 namespace RBX
 {
-
 	inline RBX::Primitive* Humanoid::getTorsoPrimitive() const
 	{
 		PartInstance* part = getTorso();
@@ -670,7 +651,6 @@ extern "C" RBX::Instance* __fastcall fn_005d7a90(Fn5d7a90Owner* self, int unused
 		: 0;
 }
 
-// ---- merged from Humanoid_getIntendedMovementVector.cpp ----
 namespace RBX
 {
 	G3D::Vector3 Humanoid::getIntendedMovementVector(bool setWalkMode)
@@ -715,9 +695,7 @@ namespace RBX
 
 namespace RBX
 {
-	// 005d7990: Network::Players::findLocalCharacter 0049aca0 (cdecl, context), then a tail jump to
-	// getHeadFromCharacter 005d75a0 with the result. Callers: MouseCommand::distanceFromCharacter 00615830 /
-	// characterCanReach 00615880, ShootTool::shoot 0063e890, LaserTool::onMouseDown 0063f970.
+	// 005d7990
 	PartInstance* Humanoid::getLocalHeadFromContext(const Instance* context)
 	{
 		return getHeadFromCharacter(Network::Players::findLocalCharacter(context));
@@ -732,7 +710,6 @@ template std::set<RBX::Primitive*, std::less<RBX::Primitive*>, std::allocator<RB
 
 namespace RBX
 {
-
 	// Template members the shared headers only declare (same definitions as Seat.cpp / NetworkPlayer.cpp).
 
 	namespace Reflection
@@ -788,7 +765,6 @@ namespace RBX
 	Reflection::SignalDesc<Humanoid, void(bool)> Humanoid::event_Seated("Seated", "active");
 }
 
-// ---- merged from Humanoid_renderMultiplayer.cpp ----
 namespace RBX
 {
 	void Humanoid::renderMultiplayer(Adorn* adorn, const G3D::GCamera& camera)

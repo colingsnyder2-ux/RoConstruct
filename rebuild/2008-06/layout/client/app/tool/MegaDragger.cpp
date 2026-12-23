@@ -1,7 +1,4 @@
-// MegaDragger drag/move methods (2008-06). Identities from work/2008-06/identity-registry.json
-// (decorated-signature + identity-closure votes); callees: DragUtilities 0060eb30/0060ead0/0060f2d0,
-// Dragger::safeMoveYDrop 00610830, Dragger::safeMoveNoDrop 00610930, MouseCommand::getUnitMouseRay 00615c30,
-// ICameraOwner::setCameraIgnoreParts 00641f40, RootInstance::setInsertPoint 00590030.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "tool/MegaDragger.h"
 #include "tool/DragUtilities.h"
 #include "tool/Dragger.h"
@@ -12,10 +9,7 @@
 
 namespace RBX
 {
-	// 0060e540 ??0MegaDragger@RBX@@QAE@PAVPartInstance@1@ABV?$vector@PAVPVInstance@RBX@@...@PAVRootInstance@1@@Z
-	// (shared_from<PartInstance> 00618a40; new(4) vector proxy; joined +0x20, rootInstance +0x24, contactManager
-	// +0x28 = world (+0x2e4) ->contactManager (+0x84); then pvsToParts 0060e920, which the registry names
-	// collectDragParts after an identical folded body).
+	// 0060e540
 	MegaDragger::MegaDragger(PartInstance* mousePartPtr, const std::vector<PVInstance*>& pvInstances, RootInstance* rootInstance)
 		: mousePart(shared_from(mousePartPtr)),
 		  dragParts(),

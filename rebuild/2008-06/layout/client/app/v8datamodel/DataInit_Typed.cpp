@@ -1,5 +1,6 @@
-// INFERRED: typed data definitions with original values, from exe .data/.rdata
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
+// INFERRED: typed data definitions with original values, from exe .data/.rdata
 // Original values of globals the toy objects (OneBuildDataZero/OneBuildDataGaps) define as zero.
 // Mangled-name rows: C++ char arrays mangle as ?x@@3PADA; float as ?x@@3MA.
 #include <windows.h>

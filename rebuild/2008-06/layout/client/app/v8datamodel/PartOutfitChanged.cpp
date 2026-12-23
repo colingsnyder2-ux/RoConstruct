@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // Original descriptor initializer 007f4b90; signal dispatcher 0059e3a0.
 #include "v8datamodel/PartInstance.h"
 #include <G3D/Vector3.h>
@@ -17,8 +18,6 @@ Reflection::SignalDesc<PartInstance, void()> PartInstance::event_OutfitChanged("
 void PartInstance::outfitChanged() { event_OutfitChanged.fire(this); }
 }
 
-
-
 // 00432520 ??$create@VAccoutrement@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VAccoutrement@RBX@@@boost@@XZ: explicit template instantiation
 
 // 005c3370 ?create@Creator@?$FactoryProduct@VSparkles@RBX@@VInstance@2@$1?sSparkles@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@b: explicit template instantiation
@@ -32,14 +31,6 @@ namespace RBX
 		return Creatable<Instance>::create<Class>();
 	}
 }
-
-// 2008-06 native Notifier<Class, Event>::raise instances, second batch; companion of NotifierRaiseTemplates2008.cpp.
-// The bodies are the read-only util/Events.h templates (listener loop with RaiseRange; try/catch of std::exception in the
-// listener overload). Event copies are inline, so the shared headers' declared-only copy constructors are defined here.
-//   Notifier<Instance, PropertyChanged>::raise(event, listener) 0040a1c0 (197) and raise(event) 0040a530 (143)
-//   Notifier<PartInstance, CanAggregateChanged>::raise(event) 0059b220 (122)
-//   Notifier<Selection, SelectionChanged>::raise(event, listener) 00566960 (171)
-//   (Notifier<FillToolColor, BrickColor>::raise(event, listener) 004305f0 moved to FillToolColorRaise.cpp)
 
 namespace RBX
 {

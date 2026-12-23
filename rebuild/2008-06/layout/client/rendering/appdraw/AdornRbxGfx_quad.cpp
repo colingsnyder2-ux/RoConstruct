@@ -1,6 +1,5 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-// AdornRbxGfx::quad (2008-06 00672f50): exact against the shipped binary.
-// Local declarations below are the class layout this body was proved against (not the shared header's names).
 #include <OgrePrerequisites.h>
 #include <OgreMath.h>
 #include <OgreQuaternion.h>

@@ -1,5 +1,6 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
-#undef _RELEASEASSERT   // the 2008 bodies carry no release asserts (IndexArray fastAppend / fastRemove)
+#undef _RELEASEASSERT
 #include "v8world/SleepStage2008.h"
 #include "v8world/SimJobStage2008.h"
 #include "v8kernel/Body2008.h"
@@ -72,18 +73,6 @@ namespace RBX
 	}
 
 	// 0064ae90
-	// PARKED (2 hypotheses + the onAssemblyRemoving trial): 325 B against 337. The first getState expansion evaluates this->getStageType()
-	// first (`mov edi, [ebx + 4]` preloaded, this call, then the assembly's stage) where the target calls the
-	// assembly's stage first (0064aea3..0064aeba); in the REMOVED test the order is the other way round (target this
-	// first and a spill to [esp + 0x20], 0064af9e..0064afbd). Same calls, constants and stores otherwise. The same
-	// one-expansion order flip keeps wakeEvent 0064b5e0 / recursiveWakeEvent 0064b6d0 (inlined changeAssemblyState) and
-	// onAssemblyRemoving 0064b0a0 from matching. Rejected: getState as if / return instead of the ternary (unchanged),
-	// inOrDownstreamOfStage spelled `stage->getStageType() <= currentStage->getStageType()` in a shadow
-	// v8kernel/IPipelined2008.h trial (unchanged: still this first, only the jump sense flips).
-	// (header owner) rejected, all three bodies 325 / 263 / 543 B unchanged: inOrDownstreamOfStage /
-	// three inlines non-const. The target order is context-dependent (cs first here and in the exact 0064a740 / 0064b890,
-	// this first in 0064b0a0 / 0064c470 and this body's REMOVED test), so a fixed order inside the inline cannot fit all.
-	// Rejected (header owner): a plain signed `enum StageType` in kernel-stages v8kernel/IStage.h with the
 	void SleepStage::changeAssemblyState(Assembly* a, Sim::AssemblyState newState)
 	{
 		Sim::AssemblyState oldState = getState(a);
@@ -386,15 +375,6 @@ namespace RBX
 // the 2008 wake pass and computeAssemblyState (identity: SleepStage unit 0064a550..0064ca5f; callers and
 namespace RBX
 {
-	// getState inline, changeAssemblyState 0064ae90 to AWAKE, getExternalEdges 005e6c70, wakeEdge 0064c1d0,
-	// otherAssembly 005e61b0, getState 0064a5b0 out of line for the neighbour, deque push_back 00589330, and
-	// changeAssemblyState(other, SLEEPING_CHECKING) inline at the depth limit.
-	// PARKED (543 B against 568): same calls, constants and control flow. Residuals: (1) the inline
-	// edgeIsAwake and the inline getState(other) of the SLEEPING_DEEPLY test evaluate this->getStageType() first in the
-	// target (edge / other currentStage preloaded into ebp, this call, spill, then the other call), the same one-expansion
-	// order flip as changeAssemblyState 0064ae90; computeAssemblyState 0064a790 expands the same inlines
-	// edge first and matches; (2) the target materialises `getState(other) != AWAKE` (setne al / test al, al).
-	// Rejected: a named bool for the `externalBodyForceAdded || getState(other) != AWAKE` test (unchanged).
 	void SleepStage::wakeAssemblyAndNeighbors(Assembly* a, std::deque<Assembly*>& toWake, int recurseDepth)
 	{
 		Sim::AssemblyState state = getState(a);
@@ -525,10 +505,6 @@ namespace RBX
 	}
 }
 
-// order forceNeighborAwake 0064a5f0, okNeighborSleep 0064a660, computeShouldSleep 0064a6c0, preventNeighborSleep
-// 0064a740, computeAssemblyState 0064a790, shouldSleep 0064a950). Each loads the root body's
-// getBranchCofmCoordinateFrame 006144e0 (Assembly +0x24 -> Clump +0x1c -> Primitive +0xa0), the maxRadius ComputeProp
-// (+0x50 inline), then SleepInfo +0x8 RunningAverageState update 00668a20 / withinTolerance 00668af0.
 namespace
 {
 	// 0084b080 holds the folded 2.0f * 0.02f (0.04f) read by 0064a5f0.
@@ -558,8 +534,6 @@ namespace RBX
 	}
 }
 
-// inline (0097abc1, canSleep ComputeProp +0x68), computeShouldSleep 0064a6c0 and preventNeighborSleep 0064a740 out of
-// (Measured against a scratch header: both bodies byte-exact, 0064a6c0 122 B, 0064a950 194 B). shouldSleep needs the named `other` local (inline call argument 220 B; one combined && test 230 B).
 namespace RBX
 {
 	bool SleepStage::computeShouldSleep(Assembly* a)
@@ -611,14 +585,6 @@ namespace RBX
 	}
 }
 
-// vectors as members and clears them after the change call (resize(0, T()) 005e6de0 last, push_back 004213a0):
-// stepJoints uses the vector at +0xb8 for changeJointState(vector) 0064b7f0 (SLEEPING 2), stepAssembliesAwake +0x40
-// for changeAssemblyState(vector) 0064b840 (SLEEPING_CHECKING 4), stepAssembliesSleepingChecking +0x28 (WAKE_PENDING
-// 2) and +0x10 (SLEEPING_DEEPLY 5). isMoving reads SleepInfo +0x18 behind a NULL test (states 3 / 1 / 2 in that
-// order) and atLeastOneAssemblyMoving takes getAssemblyNoCheck 005e7560 of both primitives. The vector element types
-// declared before the loop: the for-init form swaps ebx / ebp, 281 B), and changeJointState(vector) 0064b7f0 /
-// changeAssemblyState(vector) 0064b840 become credited with the corrected element types. stepContacts 0064c280 is
-// getCanCollide +0xac), and Primitive2008.h has no accessor for +0xab whose meaning is evidenced (setter 005e75e0).
 namespace RBX
 {
 	bool SleepStage::isMoving(Assembly* a)

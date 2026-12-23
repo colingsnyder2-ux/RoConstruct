@@ -1,5 +1,4 @@
-// 2008-06 native RBX::Body: rows of the original Body unit (00613e80..00614bc7) against the Body / Cofm /
-// insertBody 005fb0e0).
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
 #include <boost/thread/once.hpp>
 #include <limits.h>
@@ -291,11 +290,7 @@ namespace RBX
 //   accumulateTorque 006060b0 and getBranchMass 00613f00 are the out-of-line COMDATs of the in-class inline bodies in
 namespace RBX
 {
-	// 00599360 (?updatePV@Body@RBX@@ABEXXZ). Evidence from the target body: parent +0x14 tested first; the root
-	// (+0x10) is brought up to date (recursive call) before its stateIndex +0x90 is compared with ours; the parent is
-	// updated, the frame in parent is Link::getChildInParent 00613d60 when link +0x34 is set, else meInParent +0x38;
-	// the parent pv +0x94 is re-read through getPV (second parent updatePV call) and transformed into pv +0x94 by the
-	// cdecl helper 005991c0 (PVFrameOps.h, descriptive name); finally stateIndex = root stateIndex (root updated again).
+	// 00599360
 	void Body::updatePV() const
 	{
 		if (parent)
@@ -315,18 +310,8 @@ namespace RBX
 	}
 }
 
-// 2008-06 native Reflection::EnumDesc<Controller::InputType>::EnumDesc() 00615070 and
-// EnumDesc<Controller::ControllerType>::EnumDesc() 00615280 (registry placeholders func_00615070 / func_00615280),
-// Identity: both follow Controller::controllerTypeToColor 00614f80 in the Controller unit (v8world/Controller.cpp of the
-// 2007 analog, which defines both specializations there) and call the EnumDescriptor(name, type_info) ctor 0056c590 with
-// "InputType" 00843960 / "ControllerType" 008439b4, then addPair 0064d530 with the values and names read from the
-// pushes: InputType 0 "NoInput" .. 4 "Throtle", 6 "UpDown" .. 13 "Sin" (no STRAFE_INPUT entry, as in the 2007 analog);
-// ControllerType 7 "Player", 1 "KeyboardRight" .. 6 "Flee", 0 "None" (00815f14). Flags line copied from the sibling
-// EnumDesc unit PartTypeEnums.cpp. The Controller unit itself has no native home yet.
-
 namespace RBX {
 namespace Reflection {
-
 // 00615070
 template <>
 EnumDesc<Controller::InputType>::EnumDesc() : EnumDescriptor("InputType", typeid(Controller::InputType))

@@ -1,3 +1,4 @@
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CMainFrame.h"
 #include "CPatchedControlComboBox.h"
 #include "CRobloxControlColorSelector.h"
@@ -452,8 +453,6 @@ void CMainFrame::handle_4300d0(CCmdUI* ui)
     ui->Enable(TRUE);
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
 void InitializeAllIcons(CXTPImageManager*);
 UINT nativeStatusIndicators[] = {0, 0xbb, 0xbe, 0xd1, 0xbc, 0xbd};
 
@@ -513,9 +512,6 @@ CMainFrame::~CMainFrame()
     RBX::FillTool::color.removeListener(this);
 }
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
-
-// Hidden-command table recovered from original data.
 UINT nativeHiddenCommands[26] = {
     0xe100, 0xe102, 0x8025, 0x80b7, 0xe123, 0xe120, 0x8005, 0x8010,
     0x8011, 0x805d, 0x805e, 0xe800, 0x88b9, 0xe801, 0x8042, 0x8018,
