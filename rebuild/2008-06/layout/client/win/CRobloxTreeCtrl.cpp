@@ -13,6 +13,7 @@
 #include "CRobloxDoc.h"
 #include "util/Object.h"
 #include "v8datamodel/Workspace.h"
+#include "CRobloxApp.h"
 
 namespace RBX
 {
@@ -823,5 +824,38 @@ void CSelectionTreeCtrl::OnLButtonUp(UINT flags, CPoint point)
             }
         }
         SelectDropTarget(NULL);
+    }
+}
+
+void CRobloxTreeCtrlNode::refreshText()
+{
+    if (textDirty) {
+        if (item && item != TVI_ROOT) {
+            CRect rect;
+            if (tree->GetItemRect(item, &rect, FALSE))
+                tree->InvalidateRect(&rect, TRUE);
+        }
+        textDirty = false;
+    }
+}
+
+// INFERRED: 004236d0 (cdecl, hidden return slot): returns a shared_ptr<Instance> for the node's stored instance.
+boost::shared_ptr<RBX::Instance> sub_004236d0(const boost::shared_ptr<RBX::Instance>& source);
+
+void CRobloxTreeCtrl::OnLButtonDblClk(UINT flags, CPoint point)
+{
+    Default();
+    if (flags & (MK_SHIFT | MK_CONTROL))
+        return;
+    HTREEITEM hitItem = HitTest(point, &flags);   // the target reuses the flags argument slot for the hit-test result
+    if (!hitItem || !(flags & TVHT_ONITEM))
+        return;
+    CRobloxTreeCtrlNode* node = reinterpret_cast<CRobloxTreeCtrlNode*>(GetItemData(hitItem));
+    if (!node)
+        return;
+    boost::shared_ptr<RBX::Instance> instance = sub_004236d0(node->instance);
+    if (instance) {
+        RBX::DataModel::Lock lock(getDataModel());
+        static_cast<CRobloxApp*>(AfxGetApp())->apply(instance);
     }
 }

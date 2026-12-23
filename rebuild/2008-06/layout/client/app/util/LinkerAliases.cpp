@@ -1022,7 +1022,6 @@
 #pragma comment(linker, "/alternatename:?transpose@Matrix3@G3D@@QBE?AU12@XZ=?transpose@Matrix3@G3D@@QBE?AV12@XZ")
 #pragma comment(linker, "/alternatename:?update@SimBody@RBX@@QAEXXZ=?update@SimBody@RBX@@AAEXXZ")
 #pragma comment(linker, "/alternatename:@fn_005122d0@12=??0Vector2int16@G3D@@QAE@ABVVector2@1@@Z")
-#pragma comment(linker, "/alternatename:?event_ConnectionFailed@Client@Network@RBX@@2V?$SignalDesc@VClient@Network@RBX@@$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H0@Z@Reflection@3@A=?dummyString@RenderDevice@G3D@@0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@A")
 // bdiff bridge-missing-aliases-t36.txt
 #pragma comment(linker, "/alternatename:??$create@VControllerService@RBX@@@DataModel@RBX@@QBEPAVControllerService@1@XZ=??$create@VControllerService@RBX@@@ServiceProvider@RBX@@QBEPAVControllerService@1@XZ")
 #pragma comment(linker, "/alternatename:??$create@VRunService@RBX@@@DataModel@RBX@@QBEPAVRunService@1@XZ=??$create@VRunService@RBX@@@ServiceProvider@RBX@@QBEPAVRunService@1@XZ")

@@ -58,3 +58,11 @@ void CPropertyGridItemBrickColor::OnInplaceButtonDown(CXTPPropertyGridInplaceBut
         OnValueChanged(brickColorName(pSelector->GetColor()));
     pPopup->InternalRelease();
 }
+
+CString CPropertyGridItemBrickColor::brickColorName(COLORREF clr)
+{
+	const float scale = 1.0f / 255.0f;
+	RBX::BrickColor color = RBX::BrickColor::closest(G3D::Color3(GetRValue(clr) * scale, GetGValue(clr) * scale,
+		GetBValue(clr) * scale));
+	return color.name().c_str();
+}

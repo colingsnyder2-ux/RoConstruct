@@ -151,3 +151,5 @@ void CRobloxReportView::onMarshaledEvent(const RBX::Instance*, RBX::ChildRemoved
         }
     }
 }
+
+namespace RBX { class RunService; }

@@ -4,7 +4,7 @@
 #include "util/Name.h"
 
 namespace RBX { namespace Reflection {
-		// INFERRED: 004a0150 names SignalDesc3 with arity-3 SignalDescImpl; headers stop at arity 2, so supply the arity-3 impl and
+		// INFERRED: reflection/signal.h stops at two arguments; the binary's RTTI names SignalDescImpl<3, void(std::string, int, std::string)>.
 		template<typename CallbackSignature>
 		class SignalDescImpl<3, CallbackSignature> : public TSignalDesc<CallbackSignature>
 		{
@@ -24,11 +24,13 @@ namespace RBX { namespace Reflection {
 			virtual boost::signals::connection connectGeneric(SignalInstance*, GenericSlotWrapper*, boost::signals::connect_position) const;
 		};
 
-		template<typename Class, typename CallbackSignature>
-		class SignalDesc3 : public SignalDescImpl<3, CallbackSignature>
+		// 004a0150 constructor: name and three argument names
+		template<typename Class>
+		class SignalDesc<Class, void(std::string, int, std::string)> : public SignalDescImpl<3, void(std::string, int, std::string)>
 		{
+			typedef void CallbackSignature(std::string, int, std::string);
 		public:
-			SignalDesc3(const char* name, const char* arg1name, const char* arg2name, const char* arg3name)
+			SignalDesc(const char* name, const char* arg1name, const char* arg2name, const char* arg3name)
 				: SignalDescImpl<3, CallbackSignature>(Class::classDescriptor(), name)
 			{
 				SignatureDescriptor::Item a1 = {&Name::declare(arg1name, -1), &Type::singleton<boost::function_traits<CallbackSignature>::arg1_type>()};
@@ -40,7 +42,6 @@ namespace RBX { namespace Reflection {
 			}
 		};
 
-		static SignalDesc3<Instance, void(std::string, int, std::string)> sig_ConnectionFailed("ConnectionFailed", "peer", "code", "reason");
 	} }
 
 namespace RBX { namespace Reflection {
@@ -70,3 +71,9 @@ namespace RBX { namespace Reflection {
 			return static_cast<typename TSignalDesc<CallbackSignature>::TSignalInstance*>(instance)->connect(GenericSlotAdapter(wrapper), pos);
 		}
 	} }
+
+#include "Network/Client2008.h"
+
+// 00970bb4 (dynamic initializer 007f1c20)
+RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string, int, std::string)> RBX::Network::Client::event_ConnectionFailed(
+	"ConnectionFailed", "peer", "code", "reason");
