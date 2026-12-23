@@ -17658,50 +17658,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/Sky.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim3_client_rendering_g3d_glg3dcpp_Sky.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/sky /I{headers}/variants/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/sky /I{headers}/variants/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/include",
-     "// 2008-06 native RBX::Sky (inactive); evidence in native-headers/v8datamodel/Sky.h.",
-     "// Verified by tests/record_native_effects.py."
-    ]
-   },
-   {
-    "line": 24,
-    "text": [
-     "// Dynamic initializers 007f6e80..007f6fd0 (in this order).",
-     "// removed: prop_SkyUp is initialized by its gated unit.",
-     "// removed: prop_SkyLf is initialized by its gated unit.",
-     "// removed: prop_SkyRt is initialized by its gated unit.",
-     "// removed: prop_SkyBk is initialized by its gated unit.",
-     "// removed: prop_SkyFt is initialized by its gated unit.",
-     "// removed: prop_SkyDn is initialized by its gated unit.",
-     "// removed: prop_StarCount is initialized by its gated unit.",
-     "// removed: prop_CelestialBodiesShown is initialized by its gated unit."
-    ]
-   },
-   {
-    "line": 52,
-    "text": [
-     "// STOPGAP, NOT BYTE-EXACT (never census): RBX::Sky::getG3DSky 005ebbb0 (1460 B). Same behaviour as the exe:",
-     "//   vector<string> filenames(6); filenames[0] = ContentProvider::getFile(skyFt); GImage::load(filenames[0]);",
-     "//   filenames[1..5] = testImage(getFile(Bk, Up, Dn, Rt, Lf), image); dir = assetFolder() + \"Sky\\\\\";",
-     "//   g3d = G3D::Sky::fromFile(NULL, dir, &filenames[0], drawCelestialBodies, 1.0, 1); g3d->setNumStars(numStars);",
-     "//   catch (GImage::Error&) -> StandardOut print(MESSAGE_WARNING 2, e.reason); fallback (sky == NULL or error) =",
-     "//   fromFile(NULL, assetFolder() + \"Sky\\\\\", \"null_plainsky512_*.jpg\", true, 1.0, 1).",
-     "// Why not exact: the exe's testImage 005eaef0 takes (const string& in esi, GImage& in edi) and returns by hidden pointer:",
-     "// a /GL register convention (same dead end as InitializeAllIcons), so the five call sites cannot be reproduced.",
-     "// testImage body here is INFERRED from the three size-compare throws in 005eaef0 (width, height, channels vs the first image)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/RenderMaterialNew.cpp": {
   "source": "rebuild/2008-06/native-classes/RenderMaterialNew.cpp",
   "build": {
@@ -37215,98 +37171,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/humanoid/ClumpStage.cpp": {
-  "source": "rebuild/2008-06/native-classes/ClumpStage2008.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 native RBX::ClumpStage (inactive); evidence in native-headers/v8world/ClumpStage2008.h.",
-     "// Rows: constructor 0064cfd0, destructor 0064cf50, onPrimitiveAddedAnchor 0064cc40, onPrimitiveRemovedAnchor 0064ccf0."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// AnchorJoint / FreeJoint (size 0x88, vtables 0084b0cc / 0084b10c) are declared by v8world/Joints2008.h (batch 28;",
-     "// they were unit-local here)."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 0064ca60 ?getJoint@RBX@@YAPAVJoint@1@PAVPrimitive@1@W4JointType@21@@Z (body in native-classes/Inferred_0064ca60.cpp)."
-    ]
-   },
-   {
-    "line": 19,
-    "text": [
-     "// 0064cbf0: remove the primitive's first joint from the downstream TreeStage,",
-     "// then remove that joint and the primitive from this stage (donor ClumpStage name).",
-     "// Declared in v8world/ClumpStage2008.h (batch 39; caller JointStage 00668850). Registry row is the placeholder",
-     "// func_0064cbf0."
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// 0064cae0 (registry placeholder func_0064cae0; caller JointStage::onPrimitiveAdded 006685e2): native-world",
-     "// ClumpStage.cpp onPrimitiveAdded shape in 2008 form: IPipelined::putInStage 00645830, TreeStage::onPrimitiveAdded",
-     "// 00668d30 on the downstream (+0x8), then new(0x88) AnchorJoint (vtable 0084b0cc) when the anchored state",
-     "// (+0xa8 / +0xa9 / +0xaa) is set, else FreeJoint (0084b10c), putInStage(this) and downstream slot 4 onEdgeAdded."
-    ]
-   },
-   {
-    "line": 53,
-    "text": [
-     "// 0064ce40 (caller World::step 005ea137): donor ClumpStage::stepUi, Joint slot 14 on every edge of set10 (+0x10)."
-    ]
-   },
-   {
-    "line": 60,
-    "text": [
-     "// AnchorJoint(p), IPipelined::putInStage 00645830, downstream slot 4 onEdgeAdded, then this slot 5 onEdgeRemoving",
-     "// on the free joint."
-    ]
-   },
-   {
-    "line": 72,
-    "text": [
-     "// 0064ccf0: the same with ANCHOR_JOINT found and a new FreeJoint (vtable 0084b10c)."
-    ]
-   },
-   {
-    "line": 82,
-    "text": [
-     "// 0064cfd0"
-    ]
-   },
-   {
-    "line": 88,
-    "text": [
-     "// 0064cf50"
-    ]
-   },
-   {
-    "line": 93,
-    "text": [
-     "// 0064cad0: tail call of the downstream TreeStage::process (00669410)."
-    ]
-   },
-   {
-    "line": 99,
-    "text": [
-     "// 0064cda0: process the tree, then re-read the assembly's canSleep (the cached bool behind the dirty flag) around",
-     "// Assembly::onPrimitiveCanSleepChanged 005e6530; when it flipped, wake the assembly through the SleepStage",
-     "// (IStage::findStage inline: the stage walk starts at this stage)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/script/EnumItemToString.cpp": {
   "source": "rebuild/2008-06/native-classes/EnumItemToString2008.cpp",
   "build": {
@@ -37416,21 +37280,6 @@
      "// were dup rows. Flags and headers as Feature.cpp (the unit's other rows); /MD defines _DLL, so the STL is msvcp90 imports.",
      "// Body: the roc_trial shape (INSET as a two-iteration loop over uv[i] with the 2016 sign helper), which compiled to the",
      "// 625 B the n55 extract supplied; Feature.cpp's two-statement spelling is the 627 B near miss documented there."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/G3DSky.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DSky2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// Compiled against 2008-06 RenderDevice.h (without g3d-6.09 +8-byte generation/stencilBits/depthBits shift)."
     ]
    }
   ]
@@ -41857,20 +41706,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/GetLocalTimeOfDay.cpp": {
-  "source": "rebuild/2008-06/native-classes/WF_range_00455d70_00455d70_00455d70.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/AggregatingSceneManagerBucket.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8kernel_AggregatingSceneManagerBucket.cpp",
   "build": {
@@ -42683,6 +42518,171 @@
     "text": [
      "// native-flags: /Od /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
      "// W5: 005411c0 std::_Vector_val<unsigned short>::~_Vector_val (/Od STL instance; ICF-shared with _Tmap_traits dtor spellings)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Sky.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_trim3_client_rendering_g3d_glg3dcpp_Sky.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/sky /I{headers}/variants/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/sky /I{headers}/variants/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/include",
+     "// 2008-06 native RBX::Sky (inactive); evidence in native-headers/v8datamodel/Sky.h.",
+     "// Verified by tests/record_native_effects.py."
+    ]
+   },
+   {
+    "line": 24,
+    "text": [
+     "// Dynamic initializers 007f6e80..007f6fd0 (in this order).",
+     "// removed: prop_SkyUp is initialized by its gated unit.",
+     "// removed: prop_SkyLf is initialized by its gated unit.",
+     "// removed: prop_SkyRt is initialized by its gated unit.",
+     "// removed: prop_SkyBk is initialized by its gated unit.",
+     "// removed: prop_SkyFt is initialized by its gated unit.",
+     "// removed: prop_SkyDn is initialized by its gated unit.",
+     "// removed: prop_StarCount is initialized by its gated unit.",
+     "// removed: prop_CelestialBodiesShown is initialized by its gated unit."
+    ]
+   },
+   {
+    "line": 52,
+    "text": [
+     "// STOPGAP, NOT BYTE-EXACT (never census): RBX::Sky::getG3DSky 005ebbb0 (1460 B). Same behaviour as the exe:",
+     "//   vector<string> filenames(6); filenames[0] = ContentProvider::getFile(skyFt); GImage::load(filenames[0]);",
+     "//   filenames[1..5] = testImage(getFile(Bk, Up, Dn, Rt, Lf), image); dir = assetFolder() + \"Sky\\\\\";",
+     "//   g3d = G3D::Sky::fromFile(NULL, dir, &filenames[0], drawCelestialBodies, 1.0, 1); g3d->setNumStars(numStars);",
+     "//   catch (GImage::Error&) -> StandardOut print(MESSAGE_WARNING 2, e.reason); fallback (sky == NULL or error) =",
+     "//   fromFile(NULL, assetFolder() + \"Sky\\\\\", \"null_plainsky512_*.jpg\", true, 1.0, 1).",
+     "// Why not exact: the exe's testImage 005eaef0 takes (const string& in esi, GImage& in edi) and returns by hidden pointer:",
+     "// a /GL register convention (same dead end as InitializeAllIcons), so the five call sites cannot be reproduced.",
+     "// testImage body here is INFERRED from the three size-compare throws in 005eaef0 (width, height, channels vs the first image)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/Sky.cpp": {
+  "source": "rebuild/2008-06/native-classes/G3DSky2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
+     "// Compiled against 2008-06 RenderDevice.h (without g3d-6.09 +8-byte generation/stencilBits/depthBits shift)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/ClumpStage.cpp": {
+  "source": "rebuild/2008-06/native-classes/ClumpStage2008.cpp",
+  "build": {
+   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// 2008-06 native RBX::ClumpStage (inactive); evidence in native-headers/v8world/ClumpStage2008.h.",
+     "// Rows: constructor 0064cfd0, destructor 0064cf50, onPrimitiveAddedAnchor 0064cc40, onPrimitiveRemovedAnchor 0064ccf0."
+    ]
+   },
+   {
+    "line": 13,
+    "text": [
+     "// AnchorJoint / FreeJoint (size 0x88, vtables 0084b0cc / 0084b10c) are declared by v8world/Joints2008.h (batch 28;",
+     "// they were unit-local here)."
+    ]
+   },
+   {
+    "line": 16,
+    "text": [
+     "// 0064ca60 ?getJoint@RBX@@YAPAVJoint@1@PAVPrimitive@1@W4JointType@21@@Z (body in native-classes/Inferred_0064ca60.cpp)."
+    ]
+   },
+   {
+    "line": 19,
+    "text": [
+     "// 0064cbf0: remove the primitive's first joint from the downstream TreeStage,",
+     "// then remove that joint and the primitive from this stage (donor ClumpStage name).",
+     "// Declared in v8world/ClumpStage2008.h (batch 39; caller JointStage 00668850). Registry row is the placeholder",
+     "// func_0064cbf0."
+    ]
+   },
+   {
+    "line": 33,
+    "text": [
+     "// 0064cae0 (registry placeholder func_0064cae0; caller JointStage::onPrimitiveAdded 006685e2): native-world",
+     "// ClumpStage.cpp onPrimitiveAdded shape in 2008 form: IPipelined::putInStage 00645830, TreeStage::onPrimitiveAdded",
+     "// 00668d30 on the downstream (+0x8), then new(0x88) AnchorJoint (vtable 0084b0cc) when the anchored state",
+     "// (+0xa8 / +0xa9 / +0xaa) is set, else FreeJoint (0084b10c), putInStage(this) and downstream slot 4 onEdgeAdded."
+    ]
+   },
+   {
+    "line": 53,
+    "text": [
+     "// 0064ce40 (caller World::step 005ea137): donor ClumpStage::stepUi, Joint slot 14 on every edge of set10 (+0x10)."
+    ]
+   },
+   {
+    "line": 60,
+    "text": [
+     "// AnchorJoint(p), IPipelined::putInStage 00645830, downstream slot 4 onEdgeAdded, then this slot 5 onEdgeRemoving",
+     "// on the free joint."
+    ]
+   },
+   {
+    "line": 72,
+    "text": [
+     "// 0064ccf0: the same with ANCHOR_JOINT found and a new FreeJoint (vtable 0084b10c)."
+    ]
+   },
+   {
+    "line": 82,
+    "text": [
+     "// 0064cfd0"
+    ]
+   },
+   {
+    "line": 88,
+    "text": [
+     "// 0064cf50"
+    ]
+   },
+   {
+    "line": 93,
+    "text": [
+     "// 0064cad0: tail call of the downstream TreeStage::process (00669410)."
+    ]
+   },
+   {
+    "line": 99,
+    "text": [
+     "// 0064cda0: process the tree, then re-read the assembly's canSleep (the cached bool behind the dirty flag) around",
+     "// Assembly::onPrimitiveCanSleepChanged 005e6530; when it flipped, wake the assembly through the SleepStage",
+     "// (IStage::findStage inline: the stage walk starts at this stage)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/Log.cpp": {
+  "source": "rebuild/2008-06/native-classes/WF_range_00455d70_00455d70_00455d70.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast"
     ]
    }
   ]
