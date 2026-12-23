@@ -399,7 +399,7 @@ client_app_v8datamodel_LuaArgs.cpp.obj
 libraries_xtp_RobloxBuild_PropertyGrid_CXTPPropertyGridItemMethods.cpp.obj
 libraries_xtp_RobloxBuild_ReportControl_CXTPReportInplaceEditMethods.cpp.obj
 client_app_util_Extents_express.cpp.obj
-client_app_util_FamD_Moo2.cpp.obj
+client_app_util_StaticMutex.cpp.obj
 client_app_v8datamodel_FeatureLocalFrame.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DSkySetNumStars.cpp.obj
 client_rendering_g3d_g3dcpp_G3DVector3Subtract.cpp.obj
@@ -977,7 +977,7 @@ client_app_v8kernel_Point.cpp.obj
 client_app_v8kernel_RunningBaseForce.cpp.obj
 client_app_v8kernel_SceneManagerAggregating.cpp.obj
 client_app_v8kernel_SimBody.cpp.obj
-client_app_v8kernel_W5_od2.cpp.obj
+client_app_v8kernel_StdVector_UShort_pushBack.cpp.obj
 client_app_v8kernel_kernelExtraA.cpp.obj
 client_app_v8kernel_Link_ctor_dtor.cpp.obj
 libraries_boost_libs_signals_src_signal_base.cpp.obj
