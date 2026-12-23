@@ -87,7 +87,7 @@ client_rendering_g3d_g3dcpp_System.cpp.obj
 client_app_script_LuaAtomicClasses.cpp.obj
 client_app_v8world_RenderBaseMeshShadowVolume.cpp.obj
 client_rendering_g3d_g3dcpp_Vector3.cpp.obj
-client_rendering_g3d_glg3dcpp_Draw.cpp.obj
+client_rendering_appdraw_Draw.cpp.obj
 client_rendering_g3d_glg3dcpp_Texture.cpp.obj
 client_rendering_g3d_glg3dcpp_TextureManager.cpp.obj
 client_rendering_rbxogre_OgreRbxSceneManagerSkybox.cpp.obj
@@ -136,7 +136,7 @@ client_app_util_RunServiceMethods.cpp.obj
 libraries_crt_StdSet_int.cpp.obj
 client_rbxview_ViewRbxGfxConstructor.cpp.obj
 client_rbxview_createClothed.cpp.obj
-client_app_v8datamodel_G3DSky.cpp.obj
+client_rendering_g3d_glg3dcpp_Sky.cpp.obj
 client_app_util_CRobloxWndDraw.cpp.obj
 client_app_v8datamodel_sp_counted_impl_pdStatsServiceMethods.cpp.obj
 client_rbxview_PartChunkMethods.cpp.obj
@@ -382,7 +382,7 @@ client_app_v8world_CleanStage.cpp.obj
 client_network_Client_OnReceive.cpp.obj
 client_network_ClientProxySendTop.cpp.obj
 client_network_ClientWriteNull.cpp.obj
-client_app_humanoid_ClumpStage.cpp.obj
+client_app_v8world_ClumpStage.cpp.obj
 client_app_v8world_ContactManagerHit.cpp.obj
 client_app_v8datamodel_CreateRenderDevice.cpp.obj
 client_win_DataGaps_Scalars.cpp.obj
@@ -601,7 +601,7 @@ client_app_v8datamodel_LocalBackpack_scrollRight_scrollLeft.cpp.obj
 client_app_util_LDraw2Lua.cpp.obj
 client_app_util_LDrawModel.cpp.obj
 client_app_util_HttpNegotiation_negotiate.cpp.obj
-client_app_util_GetLocalTimeOfDay.cpp.obj
+client_app_util_Log.cpp.obj
 client_app_util_MD5Hasher.cpp.obj
 client_app_util_Math.cpp.obj
 client_app_util_MathAxisRotation.cpp.obj
@@ -1291,7 +1291,7 @@ client_rendering_g3d_glg3dcpp_LightingParameters.cpp.obj
 client_rendering_g3d_glg3dcpp_Manualcameracontroller.cpp.obj
 client_rendering_g3d_glg3dcpp_Milestone.cpp.obj
 client_rendering_g3d_glg3dcpp_Pixelprogram.cpp.obj
-client_rendering_g3d_glg3dcpp_Sky.cpp.obj
+client_app_v8datamodel_Sky.cpp.obj
 client_rendering_g3d_glg3dcpp_TextureFormat.cpp.obj
 client_rendering_g3d_glg3dcpp_Userinput.cpp.obj
 client_rendering_g3d_glg3dcpp_VAR.cpp.obj
