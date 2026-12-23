@@ -28278,20 +28278,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/func_005d2670.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_005d2670.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/func_005e2420.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_005e2420.cpp",
@@ -37950,35 +37936,6 @@
   "source": "src/2008-06/0044a9c0.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/util/Exact2_0044a450.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_exact_0044a450.cpp",
-  "build": {
-   "flags": "/O2 /Ob0 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD",
-     "// Canonicalized exact 0044a450 (std::operator<< <std::char_traits<char>>)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/func_004db700.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004db700.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/StdMap_InstancePtr_HistoryItem.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/TmplInst_0058a310.cpp",
@@ -42734,5 +42691,48 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
   }
+ },
+ "rebuild/2008-06/layout/client/app/util/StdOstreamInsert.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_exact_0044a450.cpp",
+  "build": {
+   "flags": "/O2 /Ob0 /Oy /GF /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD",
+     "// Canonicalized exact 0044a450 (std::operator<< <std::char_traits<char>>)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/ServiceProvider_createDebrisService.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_005d2670.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/FunctorManager_004db700.cpp": {
+  "source": "rebuild/2008-06/native-classes/AutoRecover_004db700.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
  }
 }
