@@ -29072,20 +29072,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/Creator/Creator_create.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CloneProp_004ac600.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_004b1690.cpp",
-   "rebuild/2008-06/native-classes/OwnerlessRecovery_004b1690.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_004b2430.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007ff6e0.cpp",
-   "rebuild/2008-06/native-classes/Inferred_004d6fb0.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005e1560.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  }
- },
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidState_2.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_HumanoidState.cpp",
   "build": {
@@ -42725,5 +42711,19 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/app/util/NameCallDoDeclareInstances.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/CloneProp_004ac600.cpp",
+   "rebuild/2008-06/native-classes/CloneProp_004b1690.cpp",
+   "rebuild/2008-06/native-classes/OwnerlessRecovery_004b1690.cpp",
+   "rebuild/2008-06/native-classes/TmplInst_004b2430.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007ff6e0.cpp",
+   "rebuild/2008-06/native-classes/Inferred_004d6fb0.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005e1560.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+  }
  }
 }
