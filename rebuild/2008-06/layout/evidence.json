@@ -37790,12 +37790,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/NetworkReplicatorItems.cpp": {
-  "source": "rebuild/2008-06/native-classes/NetworkReplicator2008Items.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/network/NetworkClientServerClient.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_flags_NetworkClient.cpp",
   "build": {
@@ -42655,5 +42649,11 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/network/ReplicatorItems.cpp": {
+  "source": "rebuild/2008-06/native-classes/NetworkReplicator2008Items.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
  }
 }
