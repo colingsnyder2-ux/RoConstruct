@@ -131,7 +131,6 @@ client_app_gui_GuiItem.cpp.obj
 client_app_v8datamodel_Humanoid.cpp.obj
 client_app_v8datamodel_StatsService.cpp.obj
 client_network_NetworkPhysicsSenders.cpp.obj
-client_app_v8kernel_AggregatingSceneManager.cpp.obj
 client_app_util_ContentProviderAssetFolder.cpp.obj
 client_app_util_RunServiceMethods.cpp.obj
 libraries_crt_StdSet_int.cpp.obj
@@ -602,7 +601,7 @@ client_app_util_LocalBackpack_scrollRight_scrollLeft.cpp.obj
 client_app_util_LDraw2Lua.cpp.obj
 client_app_util_LDrawModel.cpp.obj
 client_app_util_HttpNegotiation_negotiate.cpp.obj
-client_app_util_Log.cpp.obj
+client_app_util_GetLocalTimeOfDay.cpp.obj
 client_app_util_MD5Hasher.cpp.obj
 client_app_util_Math.cpp.obj
 client_app_util_MathAxisRotation.cpp.obj
