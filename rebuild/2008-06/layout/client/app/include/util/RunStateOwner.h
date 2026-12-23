@@ -188,6 +188,6 @@ namespace RBX
 	public:
 		void adjustThrottle(double throttle);   // INFERRED: name from the function's behavior (005550a0)
 	public:
-		void sub_00554460();   // INFERRED: 00554460, placeholder name (identity tier), body byte-proved (Inferred_00554460.cpp)
+		void sub_00554460();   // INFERRED: 00554460, placeholder name
 	};
 }

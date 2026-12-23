@@ -271,7 +271,7 @@ namespace RBX
 
 // 00499050 ??$_Construct@U?$pair@QAVInstance@RBX@@UHistoryItem@2@@std@@U12@@std@@YAXPAU?$pair@QAVInstance@RBX@@UHistoryIt: explicit template instantiation (generic_templates.py, function form, byte-proved standalone)
 
-// 0041a1d0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// 0041a1d0: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,DHTMLWindow,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > F;

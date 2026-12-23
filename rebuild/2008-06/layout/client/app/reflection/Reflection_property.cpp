@@ -263,7 +263,7 @@ EnumDescriptor::~EnumDescriptor()
 // reflection/enumconverter.h (core, read-only) declares ~EnumDescriptor out of line; allEnums() 0056bf90 is the
 // out-of-line private static accessor it calls three times.
 
-// 00491480: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 00491480
 
 namespace RBX {
 namespace Reflection {

@@ -36,7 +36,7 @@ extern "C" SlotObj* __fastcall fn_004ea490(SlotObj* self, int unusedEdx, const F
     return self;
 }
 
-// 004eaa40: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// 004eaa40: boost machinery instantiated for the functor whose typeid the binary names here
 #include <string>
 #include <vector>
 #include <boost/shared_ptr.hpp>

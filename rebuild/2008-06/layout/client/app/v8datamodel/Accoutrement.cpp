@@ -485,7 +485,7 @@ namespace RBX
 	bool (Accoutrement::* const accoutrementAskSetParentAnchor)(const Instance*) const = (bool (Accoutrement::*)(const Instance*) const)0;
 }
 
-// 005b1e50: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 005b1e50
 
 namespace RBX {
 

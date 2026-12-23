@@ -135,7 +135,7 @@ HRESULT CWorkspace::FinalConstruct() {
 
 CLuaFunction::CLuaFunction() : identity() {}
 
-// 0042b330: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 0042b330
 
 void __cdecl f(void *a, void *b)
 {
@@ -145,7 +145,7 @@ void __cdecl f(void *a, void *b)
 	fn(b, p[1], p[2]);
 }
 
-// 0042a3d0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// 0042a3d0: boost machinery instantiated for the functor whose typeid the binary names here
 typedef boost::detail::tss_adapter<ThreadLogManager> F;
 
 template HRESULT WINAPI ATL::CComCreator<ATL::CComObject<CLuaFunction> >::CreateInstance(void*, REFIID, LPVOID*);

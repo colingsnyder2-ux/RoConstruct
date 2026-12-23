@@ -12,7 +12,7 @@ void LuaAllocator::getHeapStats(size_t& bytes, size_t& blocks) const
     blocks = heapCount;
 }
 
-// 005c8fa0: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 005c8fa0
 
 namespace RBX {
 

@@ -93,7 +93,7 @@ public:
 
 // n80/n81: CXTPDockingPaneTabbedContainer::IsTitleVisible cut; provider is libraries/xtp/Source/DockingPane/XTPDockingPaneTabbedContainer.cpp (XTP lib member)
 
-// INFERRED: RBX::CleanStage::sub_0064a3e0 (placeholder name for 0064a3e0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: RBX::CleanStage::sub_0064a3e0 (placeholder name for 0064a3e0)
 
 namespace RBX {
 
@@ -105,7 +105,7 @@ void CleanStage::sub_0064a3e0(Primitive* p)
 
 }
 
-// INFERRED: RBX::CleanStage::sub_0064a400 (placeholder name for 0064a400 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: RBX::CleanStage::sub_0064a400 (placeholder name for 0064a400)
 
 void RBX::CleanStage::sub_0064a400(RBX::Primitive* p)
 {
@@ -113,7 +113,7 @@ void RBX::CleanStage::sub_0064a400(RBX::Primitive* p)
 	p->removeFromPipeline(this);
 }
 
-// 0064a4d0: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 0064a4d0
 
 namespace RBX {
 

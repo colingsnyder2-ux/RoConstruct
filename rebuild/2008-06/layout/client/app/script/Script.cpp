@@ -215,7 +215,7 @@ namespace RBX
 	}
 }
 
-// INFERRED: sub_0049a260 (placeholder name for 0049a260 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+// INFERRED: sub_0049a260 (placeholder name for 0049a260)
 
 namespace RBX
 {
@@ -227,7 +227,7 @@ namespace RBX
 
 }
 
-// INFERRED: sub_005c0e50 (placeholder name for 005c0e50 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: sub_005c0e50 (placeholder name for 005c0e50)
 
 namespace RBX
 {

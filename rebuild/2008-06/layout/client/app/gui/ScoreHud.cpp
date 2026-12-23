@@ -329,7 +329,7 @@ namespace RBX
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
 
-// INFERRED: sub_005ad6d0 (placeholder name for 005ad6d0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: sub_005ad6d0 (placeholder name for 005ad6d0)
 
 namespace RBX
 {

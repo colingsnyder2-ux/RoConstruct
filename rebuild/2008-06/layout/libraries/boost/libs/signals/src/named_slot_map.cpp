@@ -1,4 +1,4 @@
-// 0056ab60: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
+// 0056ab60: forwarding thunk generated from its proven jump target
 #include "Boostnamed_slot_map.impl.h"
 struct __declspec(novtable) Thunk_0056ab60 : std::_Tmap_traits<class boost::signals::detail::stored_group,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> >,class boost::function2<bool,class boost::signals::detail::stored_group,class boost::signals::detail::stored_group,class std::allocator<class boost::function_base> >,class std::allocator<struct std::pair<class boost::signals::detail::stored_group const ,class std::list<struct boost::signals::detail::connection_slot_pair,class std::allocator<struct boost::signals::detail::connection_slot_pair> > > >,0> { ~Thunk_0056ab60(); };
 Thunk_0056ab60::~Thunk_0056ab60() {}

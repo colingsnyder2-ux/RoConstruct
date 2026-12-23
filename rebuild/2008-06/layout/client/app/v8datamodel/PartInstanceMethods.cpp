@@ -372,9 +372,9 @@ namespace RBX
 	}
 }
 
-// 0048ad70: ServiceProvider::callDoGetClassIndex<RBX::SpawnerService>, a 5-byte jump to 0048a4c0. The functions that pass this thunk to call_once then declare the class name "SpawnerService", the name of RBX::SpawnerService (thunk_lane.py, no model)
+// 0048ad70: ServiceProvider::callDoGetClassIndex<RBX::SpawnerService>, a 5-byte jump to 0048a4c0. The functions that pass this thunk to call_once then declare the class name "SpawnerService", the name of RBX::SpawnerService
 
-// 004ac320: forwarding thunk generated from its proven jump target (thunk_lane.py, no model)
+// 004ac320: forwarding thunk generated from its proven jump target
 
 // INFERRED: sSnap is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 namespace RBX { const char sSnap[] = "Snap"; }

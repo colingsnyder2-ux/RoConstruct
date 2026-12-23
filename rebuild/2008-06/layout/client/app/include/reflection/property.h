@@ -189,7 +189,7 @@ namespace RBX
 			virtual void readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const;
 			virtual void writeValue(const DescribedBase* instance, XmlElement* element) const;
 	public:
-		void sub_00564290(DescribedBase* instance, const Value& value) const;   // INFERRED: 00564290, placeholder name (identity tier), body byte-proved (Inferred_00564290.cpp)
+		void sub_00564290(DescribedBase* instance, const Value& value) const;   // INFERRED: 00564290, placeholder name
 		};
 
 		class RefPropertyDescriptor : public PropertyDescriptor
@@ -236,9 +236,9 @@ namespace RBX
 			{
 			}
 	public:
-		void sub_00448b10(RBX::Reflection::DescribedBase* instance, const RBX::Reflection::Value& value) const;   // INFERRED: 00448b10, placeholder name (identity tier), body byte-proved (Inferred_00448b10.cpp)
+		void sub_00448b10(RBX::Reflection::DescribedBase* instance, const RBX::Reflection::Value& value) const;   // INFERRED: 00448b10, placeholder name
 		public:
-			void sub_004485b0(const DescribedBase* instance, Value& value) const;   // INFERRED: 004485b0, placeholder name (identity tier), body byte-proved (Inferred_004485b0.cpp)
+			void sub_004485b0(const DescribedBase* instance, Value& value) const;   // INFERRED: 004485b0, placeholder name
 		};
 	}
 }

@@ -1,4 +1,4 @@
-// INFERRED: RBX::HUMAN::Dead::sub_00666da0 (placeholder name for 00666da0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: RBX::HUMAN::Dead::sub_00666da0 (placeholder name for 00666da0)
 #include "humanoid/HumanoidState.h"
 #define NATIVE_SIMJOB_PENDING
 #include "humanoid/HumanoidStates3.h"

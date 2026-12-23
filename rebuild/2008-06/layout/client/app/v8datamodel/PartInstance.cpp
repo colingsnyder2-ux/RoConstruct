@@ -742,7 +742,7 @@ void TypedPropertyDescriptor<G3D::CoordinateFrame>::writeValue(const DescribedBa
 }
 }
 
-// INFERRED: RBX::Reflection::EnumPropDescriptor::sub_00448c20 (placeholder name for 00448c20 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: RBX::Reflection::EnumPropDescriptor::sub_00448c20 (placeholder name for 00448c20)
 
 namespace RBX { namespace Reflection {
 
@@ -788,7 +788,7 @@ template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::GraphicsMode>
 }
 
 // ---- merged from PartInstance_FormFactor.cpp ----
-// 00427720: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// 00427720: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
 
 typedef boost::_bi::bind_t<RBX::worker_thread::work_result,RBX::worker_thread::work_result (*)(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),boost::_bi::list1<boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > F;

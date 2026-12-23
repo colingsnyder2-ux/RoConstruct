@@ -1,4 +1,4 @@
-// 0041c860: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// 0041c860: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
 #include <string>
 #include <vector>

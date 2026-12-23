@@ -581,7 +581,7 @@ extern "C" SlotResult* __fastcall fn_004d8390(void* self, int unusedEdx, SlotRes
     return out;
 }
 
-// 00563f60: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 00563f60
 
 template double & __cdecl boost::any_cast<double &>(boost::any & operand);
 

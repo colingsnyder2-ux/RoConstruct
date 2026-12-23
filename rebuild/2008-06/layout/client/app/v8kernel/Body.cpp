@@ -363,7 +363,7 @@ EnumDesc<Controller::ControllerType>::EnumDesc() : EnumDescriptor("ControllerTyp
 }
 }
 
-// INFERRED: RBX::Body::sub_005e7370 (placeholder name for 005e7370 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: RBX::Body::sub_005e7370 (placeholder name for 005e7370)
 
 int RBX::Body::sub_005e7370() const
 {

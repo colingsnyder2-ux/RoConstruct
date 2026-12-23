@@ -1,4 +1,4 @@
-// 00638e60: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// 00638e60: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<void> (signal path: caller 00639c60) over the byte-identical [('ctor', 'functionN', 'fb')]
 #include <string>
 #include <vector>

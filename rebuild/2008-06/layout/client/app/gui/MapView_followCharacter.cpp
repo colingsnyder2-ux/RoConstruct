@@ -94,7 +94,7 @@ extern "C" void __fastcall fn_004930d0(MapView* self, int unusedEdx, void* targe
     fn_0048ae50(target, 0, rect);
 }
 
-// 00493590: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// 00493590: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<void> (signal path: caller 00493a90) over the byte-identical [('ctor', 'functionN', 'fb')]
 #include <string>
 #include <vector>

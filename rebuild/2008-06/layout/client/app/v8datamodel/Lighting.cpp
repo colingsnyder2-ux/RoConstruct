@@ -253,7 +253,7 @@ namespace RBX
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
-// 004d6ff0: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 004d6ff0
 
 namespace RBX {
 

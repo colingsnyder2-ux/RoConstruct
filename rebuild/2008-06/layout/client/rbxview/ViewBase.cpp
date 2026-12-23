@@ -34,7 +34,7 @@ namespace RBX
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
-// 004d8760: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// 004d8760: boost machinery instantiated for the functor whose typeid the binary names here
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewRbxGfx,boost::shared_ptr<RBX::Instance> >,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx *>,boost::arg<1> > > F;
 

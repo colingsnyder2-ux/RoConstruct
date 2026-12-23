@@ -108,7 +108,7 @@ namespace RBX
 		protected:
 			static void setRefValue(WaitItem& wi, Instance* instance);              // 004a6de0
 		public:
-			void sub_004a8b60(RakNet::BitStream& stream, unsigned int* out, RBX::Guid::Data& id);   // INFERRED: 004a8b60, placeholder name (identity tier), body byte-proved (Inferred_004a8b60.cpp)
+			void sub_004a8b60(RakNet::BitStream& stream, unsigned int* out, RBX::Guid::Data& id);   // INFERRED: 004a8b60, placeholder name
 		};
 	}
 }

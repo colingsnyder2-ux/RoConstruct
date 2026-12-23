@@ -69,7 +69,7 @@ public:
     Humanoid* getHumanoid() const;                                    // 00793d50
     Primitive* getFloorPrimitive() const;                             // 00643d30: floorPart +0x24 ? part + 0x228 (embedded
                                                                       //   Primitive) : NULL (analog name)
-    bool hasCharacterPart() const;   // INFERRED: 00643eb0, placeholder name (identity tier), body byte-proved (Inferred_00643eb0.cpp)
+    bool hasCharacterPart() const;   // INFERRED: 00643eb0, placeholder name
     void render3dAdorn(Adorn* adorn);                                 // 00645060 (thiscall; called by Humanoid::render3dAdorn
     static void stepState(std::auto_ptr<HumanoidState>& state, float dt, Controller* controller);
     // State factories of the HumanoidState unit (cdecl statics; analog names: the registry has placeholders only).

@@ -1,5 +1,5 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNATIVE_KERNEL_STAGE_NUMBERING
-// INFERRED: RBX::TreeStage::sub_00669090 (placeholder name for 00669090 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: RBX::TreeStage::sub_00669090 (placeholder name for 00669090)
 #define NATIVE_KERNEL_STAGE_NUMBERING
 #include "AppUnit668/TreeStage.h"
 #include "v8kernel/Body2008.h"

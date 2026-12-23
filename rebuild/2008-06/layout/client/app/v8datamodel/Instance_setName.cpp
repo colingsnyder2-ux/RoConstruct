@@ -69,7 +69,7 @@ extern "C" RBX::Color3Value* __fastcall fn_006388b0(
     return self;
 }
 
-// 00638dd0: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// 00638dd0: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<void> (signal path: caller 00639bb0) over the byte-identical [('ctor', 'functionN', 'fb')]
 
 typedef RBX::Reflection::SignalDescImpl<1,void (double)>::GenericSlotAdapter F;

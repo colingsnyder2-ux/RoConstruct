@@ -486,7 +486,7 @@ bool DebugSettings::getShowWorldCoordinateFrames() const
 }
 }
 
-// 0056e200: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 0056e200
 
 namespace RBX {
 namespace Reflection {
@@ -500,7 +500,7 @@ std::string TypedPropertyDescriptor<double>::getStringValue(const DescribedBase*
 }
 }
 
-// 0056e240: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 0056e240
 
 namespace RBX {
 namespace Reflection {

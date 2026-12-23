@@ -686,7 +686,7 @@ void __cdecl f(G3D::Vector2* result, const int* input)
     }
 }
 
-// INFERRED: sub_004692f0 (placeholder name for 004692f0 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: sub_004692f0 (placeholder name for 004692f0)
 #include "util/Name.h"
 #include <afxwin.h>
 #include "util/Events.h"
@@ -702,7 +702,7 @@ void sub_004692f0(const G3D::Vector2& input, G3D::Vector2& first, G3D::Vector2& 
     second.y = input.y + second.y;
 }
 
-// 00469320: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 00469320
 
 struct DxUserInput;
 

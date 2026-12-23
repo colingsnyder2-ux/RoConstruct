@@ -535,7 +535,7 @@ namespace RBX
 
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 
-// 005fdbc0: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 005fdbc0
 
 namespace RBX {
 
@@ -547,7 +547,7 @@ void Tool::onEvent_AddedBackend(boost::shared_ptr<Instance> instance)
 
 }
 
-// 005fed60: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 005fed60
 
 namespace RBX {
 
@@ -559,7 +559,7 @@ void Tool::upTo_InCharacter()
 
 }
 
-// 005feed0: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 005feed0
 
 namespace RBX {
 

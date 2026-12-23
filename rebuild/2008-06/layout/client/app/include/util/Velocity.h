@@ -46,6 +46,6 @@ namespace RBX
 				return v;
 			}
 	public:
-		Velocity& sub_0066eb30(const G3D::Vector3& _linear);   // INFERRED: 0066eb30, placeholder name (identity tier), body byte-proved (Inferred_0066eb30.cpp)
+		Velocity& sub_0066eb30(const G3D::Vector3& _linear);   // INFERRED: 0066eb30, placeholder name
 	};
 }

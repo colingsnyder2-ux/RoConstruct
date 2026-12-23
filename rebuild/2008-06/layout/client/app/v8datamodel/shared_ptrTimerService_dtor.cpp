@@ -98,9 +98,9 @@ template class RBX::FilteredSelection<class RBX::PartInstance>;
 // 005d88d0: explicit instantiation of the class the body at 005d88d0 stores the vftable of (RTTI identity)
 template class RBX::FilteredSelection<class RBX::PartInstance>;
 
-// 0045b820: ServiceProvider::callDoGetClassIndex<RBX::ControllerService>, a 5-byte jump to 0045b2b0. The functions that pass this thunk to call_once then declare the class name "ControllerService", the name of RBX::ControllerService (thunk_lane.py, no model)
+// 0045b820: ServiceProvider::callDoGetClassIndex<RBX::ControllerService>, a 5-byte jump to 0045b2b0. The functions that pass this thunk to call_once then declare the class name "ControllerService", the name of RBX::ControllerService
 
 template void RBX::ServiceProvider::callDoGetClassIndex<RBX::ControllerService>();
 
-// 004969f0: ServiceProvider::callDoGetClassIndex<RBX::Teams>, a 5-byte jump to 004962f0. The functions that pass this thunk to call_once then declare the class name "Teams", the name of RBX::Teams (thunk_lane.py, no model)
+// 004969f0: ServiceProvider::callDoGetClassIndex<RBX::Teams>, a 5-byte jump to 004962f0. The functions that pass this thunk to call_once then declare the class name "Teams", the name of RBX::Teams
 template void RBX::ServiceProvider::callDoGetClassIndex<RBX::Teams>();

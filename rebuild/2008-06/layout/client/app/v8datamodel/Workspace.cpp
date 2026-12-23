@@ -253,7 +253,7 @@ void __cdecl destroyJointsInTreeShared(boost::shared_ptr<Instance> instance)
 
 }
 
-// 005a3cb0: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 005a3cb0
 
 namespace boost {
 

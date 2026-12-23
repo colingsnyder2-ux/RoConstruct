@@ -23,7 +23,7 @@ template<class T> T Value::get() const
 }
 }}
 
-// 0040d290: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 0040d290
 
 namespace RBX {
 
@@ -35,7 +35,7 @@ inline boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWi
 
 }
 
-// 0040d390: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 0040d390
 
 namespace RBX {
 

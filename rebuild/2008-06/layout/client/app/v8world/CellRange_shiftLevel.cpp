@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: sub_00659370 (placeholder name for 00659370 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: sub_00659370 (placeholder name for 00659370)
 #include <v8world/SpatialHash.h>
 #include <utility>
 #include "util/Name.h"

@@ -56,7 +56,7 @@ extern "C" void __fastcall fn_00578c20(void* self, int unusedEdx, ArrayAndFlags*
 // INFERRED: Static initialization generates the target atexit destructor.
 // removed: prop_SkyRt is initialized by its gated unit.
 
-// 0057b040: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 0057b040
 
 namespace RBX {
 
@@ -68,7 +68,7 @@ void __thiscall DataModel::onDescendentAdded(Instance* instance)
 
 }
 
-// INFERRED: RBX::Workspace::sub_005a0e30 (placeholder name for 005a0e30 from the identity tier; body byte-proved against the native headers by the placeholder lane)
+// INFERRED: RBX::Workspace::sub_005a0e30 (placeholder name for 005a0e30)
 
 void RBX::Workspace::sub_005a0e30()
 {

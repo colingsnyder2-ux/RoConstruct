@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// INFERRED: sub_005bc6c0 (placeholder name for 005bc6c0 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+// INFERRED: sub_005bc6c0 (placeholder name for 005bc6c0)
 #include "util/Name.h"
 #include "SoundChannel/SoundChannel.h"
 

@@ -443,7 +443,7 @@ extern "C" HolderClone* __fastcall fn_00555f70(HolderClone* self, int unusedEdx)
     return new HolderClone((const char*)self + 8);
 }
 
-// 00638d40: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// 00638d40: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<void> (signal path: caller 00639b00) over the byte-identical [('ctor', 'functionN', 'fb')]
 
 typedef RBX::Reflection::SignalDescImpl<1,void (int)>::GenericSlotAdapter F;

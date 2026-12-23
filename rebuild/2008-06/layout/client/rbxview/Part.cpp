@@ -216,7 +216,7 @@ extern "C" fn_004ea860_Self* __fastcall fn_004ea860(fn_004ea860_Self* self, int 
     return self;
 }
 
-// 004ea540: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)
+// 004ea540: boost machinery instantiated for the functor whose typeid the binary names here
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf0<void,RBX::ViewNew::PartChunk>,boost::_bi::list1<boost::_bi::value<RBX::ViewNew::PartChunk *> > > F;
 

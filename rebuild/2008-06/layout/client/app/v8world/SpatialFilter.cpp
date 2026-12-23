@@ -11,7 +11,7 @@
 #include "util/Name.h"
 #include "v8world/Contact2008.h"
 
-// 005e6040: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 005e6040
 
 void __cdecl update(struct Body* a, struct Joint* j, struct Body* c)
 {
@@ -21,7 +21,7 @@ void __cdecl update(struct Body* a, struct Joint* j, struct Body* c)
 	childPrim->getBody()->setMeInParent(joint->getChildInParent(parentPrim, childPrim));
 }
 
-// INFERRED: sub_005e7490 (placeholder name for 005e7490 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)
+// INFERRED: sub_005e7490 (placeholder name for 005e7490)
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 

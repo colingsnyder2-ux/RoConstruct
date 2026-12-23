@@ -64,7 +64,7 @@ namespace RBX
 	}
 }
 
-// 004a40d0: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 004a40d0
 
 namespace RBX {
 namespace Network {

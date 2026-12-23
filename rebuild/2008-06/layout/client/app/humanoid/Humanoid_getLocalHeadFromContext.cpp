@@ -17,7 +17,7 @@ namespace RBX
 	}
 }
 
-// 00644420: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 00644420
 
 template std::set<RBX::Primitive*, std::less<RBX::Primitive*>, std::allocator<RBX::Primitive*> >::set(
     std::vector<RBX::Primitive*>::iterator,

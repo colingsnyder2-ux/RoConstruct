@@ -365,7 +365,7 @@ namespace RBX
 	}
 }
 
-// 005df140: real name from the identity registry; body byte-proved against the native headers (named lane)
+// 005df140
 
 struct Matrix3;
 
