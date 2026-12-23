@@ -82,7 +82,7 @@ client_network_Server.cpp.obj
 client_rbxview_ViewG3D.cpp.obj
 libraries_crt_StdAllocate_int.cpp.obj
 client_rendering_g3d_g3dcpp_BinaryInput.cpp.obj
-client_rendering_g3d_g3dcpp_G3DNetworkDevice.cpp.obj
+client_rendering_g3d_g3dcpp_NetworkDevice.cpp.obj
 client_rendering_g3d_g3dcpp_System.cpp.obj
 client_app_script_LuaAtomicClasses.cpp.obj
 client_app_v8world_RenderBaseMeshShadowVolume.cpp.obj
@@ -525,7 +525,7 @@ client_rendering_g3d_g3dcpp_Vector3Subtract.cpp.obj
 client_rbxview_ViewNewCharacterMeshTables.cpp.obj
 client_rbxview_ViewNewPartChunkChildRemoved.cpp.obj
 client_rbxview_ViewNewQuadVolume.cpp.obj
-client_rbxview_ViewNewSphereMesh.cpp.obj
+client_rbxview_SphereMesh.cpp.obj
 client_rbxview_ViewNew_LevelBuilder.cpp.obj
 client_rbxview_ViewRbxGfxDescendant.cpp.obj
 client_app_util_W2_FactoryDeletingDtors.cpp.obj
@@ -1000,7 +1000,7 @@ client_app_v8tree_InstanceTreeQueries.cpp.obj
 client_app_v8tree_InstanceTreeSignals.cpp.obj
 client_app_v8tree_LuaObjectBridgeToString.cpp.obj
 client_app_v8tree_MetadataReflectionLoad.cpp.obj
-client_app_v8datamodel_ModelInstanceCreator.cpp.obj
+client_app_v8datamodel_ModelInstance.cpp.obj
 client_app_v8tree_PhysicsServiceFind.cpp.obj
 client_app_v8tree_PropDescriptorInstanceStringCtor.cpp.obj
 client_app_v8tree_ReflectionTypedProperties.cpp.obj
@@ -1195,7 +1195,7 @@ client_network_raknet30_source_StringTable.cpp.obj
 client_network_raknet30_source_Systemaddresslist.cpp.obj
 client_network_raknet30_source_ds_huffmanencodingtree.cpp.obj
 libraries_boost_libs_regex_src_instances.cpp.obj
-client_rbxview_BrickMesh_ctor.cpp.obj
+client_rbxview_BrickMesh.cpp.obj
 client_rbxview_ClassStaticsView.cpp.obj
 client_rbxview_FileMesh.cpp.obj
 client_rbxview_Mesh.cpp.obj
@@ -1209,7 +1209,7 @@ client_rbxview_ViewNewDecalTextureDtors.cpp.obj
 client_rbxview_ViewNewPart.cpp.obj
 client_rbxview_ViewNewPartConstructor.cpp.obj
 client_rbxview_ViewNewPartUpdateMesh.cpp.obj
-client_rbxview_ViewNewWedgeMesh.cpp.obj
+client_rbxview_WedgeMesh.cpp.obj
 client_rbxview_SignalSlotWrapper.cpp.obj
 client_rbxview_materialfactory.cpp.obj
 client_rbxview_ViewBase.cpp.obj
@@ -1218,7 +1218,7 @@ client_rendering_appdraw_AdornRbxGfx.cpp.obj
 client_rendering_appdraw_AdornRbxGfxExtraA.cpp.obj
 client_rendering_appdraw_DrawAdorn.cpp.obj
 client_rendering_appdraw_DrawPartAdorn.cpp.obj
-client_rendering_appdraw_FontsGetFont.cpp.obj
+client_rendering_appdraw_Fonts.cpp.obj
 client_rendering_appdraw_HitTest.cpp.obj
 client_rendering_appdraw_PartTypeEnums.cpp.obj
 client_rendering_appdraw_RbxSubEntity.cpp.obj
@@ -1270,9 +1270,9 @@ client_rendering_g3d_g3dcpp_Vector2.cpp.obj
 client_rendering_g3d_g3dcpp_Vector2int16.cpp.obj
 client_rendering_g3d_g3dcpp_Vector3int16.cpp.obj
 client_rendering_g3d_g3dcpp_Vector4.cpp.obj
-client_rbxview_ViewNewBevelMesh.cpp.obj
-client_rbxview_ViewNewCylinderMesh.cpp.obj
-client_rbxview_ViewNewHeadMesh.cpp.obj
+client_rbxview_BevelMesh.cpp.obj
+client_rbxview_CylinderMesh.cpp.obj
+client_rbxview_HeadMesh.cpp.obj
 client_rbxview_ViewRbxGfxLighting.cpp.obj
 client_rbxview_ViewRbxGfxSkybox.cpp.obj
 client_rbxview_MeshFactory_PBBMesh_get.cpp.obj
@@ -1477,7 +1477,7 @@ libraries_scintilla_CScintillaViewPrint.cpp.obj
 libraries_scintilla_ScintillaCtrl.cpp.obj
 libraries_scintilla_ScintillaDocView.cpp.obj
 libraries_zlib_crc32.cpp.obj
-client_rendering_renderlib_EffectSettingsUpdate.cpp.obj
+client_rendering_renderlib_EffectSettings.cpp.obj
 client_app_util_Name_doDeclare_sStats.cpp.obj
 client_app_v8datamodel_getDefaults.cpp.obj
 client_network_Players_consume.cpp.obj
