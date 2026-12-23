@@ -20,7 +20,7 @@ client_rendering_appdraw_AdornRbxGfx_quad.cpp.obj
 client_rendering_appdraw_AdornRbxGfx_ray.cpp.obj
 client_app_v8datamodel_Feature_getRenderCoord.cpp.obj
 client_app_v8datamodel_Rocket_computeForce.cpp.obj
-client_rendering_renderlib_RunningBaseForce.cpp.obj
+client_app_humanoid_RunningBase_onComputeForce.cpp.obj
 client_app_v8datamodel_FactoryProduct_LocalBackpackItem.cpp.obj
 client_app_v8tree_Instance_contains_setParent.cpp.obj
 client_network_SimBody_step.cpp.obj
@@ -458,7 +458,7 @@ client_app_v8datamodel_Globals_registryAndCaches.cpp.obj
 client_app_v8datamodel_Globals_registryPtr.cpp.obj
 client_app_v8datamodel_FactoryProductSnap_getClassName.cpp.obj
 client_app_v8datamodel_FrameMultiply.cpp.obj
-client_network_TreeMethods.cpp.obj
+client_app_util_GuidItem.cpp.obj
 client_win_ComGuids.cpp.obj
 client_app_script_Bridge_on_newindex.cpp.obj
 client_app_v8world_Primitive_getContact.cpp.obj
@@ -944,7 +944,7 @@ client_app_v8datamodel_WorkspaceXmlWriter.cpp.obj
 client_app_v8datamodel_WorldServiceFactories.cpp.obj
 client_app_v8datamodel_Z3_SharedPtrDeleterInst.cpp.obj
 client_app_v8datamodel__N_genericConvert.cpp.obj
-client_app_v8datamodel_TreeMethods.cpp.obj
+client_rendering_rbxogre_RbxSubMeshTree.cpp.obj
 client_app_v8datamodel_StdMap_StoredGroup_ConnectionSlotList_Buynode.cpp.obj
 client_app_v8datamodel_StdMap_String_OgreMeshPtr_Buynode.cpp.obj
 client_app_v8datamodel__Vector_iterator_erase.cpp.obj
@@ -1143,7 +1143,7 @@ client_network_PlayersAbuseReport.cpp.obj
 client_network_PlayersAbuseReporterCtor.cpp.obj
 client_network_PlayersServiceCreate.cpp.obj
 client_network_PlayersServiceFind.cpp.obj
-client_network_RBX_find.cpp.obj
+client_app_v8tree_ServiceProvider_find.cpp.obj
 client_network_ReceiverPartItemCtor.cpp.obj
 client_network_RefPropDescriptorTemplates.cpp.obj
 client_network_RenderStatsItemPending.cpp.obj
