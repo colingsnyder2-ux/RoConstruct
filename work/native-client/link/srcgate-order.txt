@@ -788,7 +788,7 @@ client_app_v8datamodel_ICameraOwner.cpp.obj
 client_app_v8datamodel_ICharacterSubject.cpp.obj
 client_app_v8datamodel_IEquipable.cpp.obj
 client_app_v8datamodel_FactoryProductFlagCreator_create.cpp.obj
-client_app_v8datamodel_append.cpp.obj
+client_app_v8datamodel_AppendInstance.cpp.obj
 client_app_v8datamodel_InitStatics_PartInstance.cpp.obj
 client_app_v8tree_Instance_setName.cpp.obj
 client_app_v8datamodel_JointInstance.cpp.obj
@@ -1353,7 +1353,7 @@ client_rendering_rbxogre_OgreGeometryContext.cpp.obj
 client_app_v8datamodel_StdMap_InstancePtr_HistoryItem.cpp.obj
 client_app_v8kernel_Triangle.cpp.obj
 client_rendering_renderlib_func_0054c000.cpp.obj
-client_app_v8datamodel_machinery.cpp.obj
+client_win_PropGrid_rebuild.cpp.obj
 client_win_ActiveDocView.cpp.obj
 client_win_AppDocumentStartup.cpp.obj
 client_win_CIDEDocManager_ctor.cpp.obj
