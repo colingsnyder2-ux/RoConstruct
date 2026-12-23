@@ -145,7 +145,7 @@ void Link::dirty()
 }
 #endif
 
-// 00613d60: DUPLICATE (batch 39). The 2008 body calls Body::updatePV 00599360 on the parent (+0x14) and then reads
+// 00613d60: DUPLICATE. The 2008 body calls Body::updatePV 00599360 on the parent (+0x14) and then reads
 #if defined(LINK_DUPLICATE_BODIES_ENABLED)
 const G3D::CoordinateFrame& Link::getChildInParent() const
 {

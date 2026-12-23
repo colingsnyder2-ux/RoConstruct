@@ -285,7 +285,7 @@ namespace RBX
 }
 // 005911d0 RootInstance::insertInstances (825 bytes, ret 0x10). The Decal branch calls the Workspace member
 // 005a3d40 (thiscall, Decal*; Selection::setSelection 00567770 on the decal, then setMouseCommand 005a1fc0 with a new
-// 0x50-byte DecalTool 005a19f0(workspace, decal)), declared in v8datamodel/Workspace.h (batch 27) as
+// 0x50-byte DecalTool 005a19f0(workspace, decal)), declared in v8datamodel/Workspace.h as
 // startDecalDrag(Decal*) (INFERRED name, later Roblox Workspace::startDecalDrag; body in WorkspaceUpdate.cpp).
 namespace RBX
 {

@@ -77,7 +77,7 @@ namespace RBX
 template int RBX::Lua::LuaArguments::pushTable<std::vector<RBX::Reflection::Value>::const_iterator>(
 	std::vector<RBX::Reflection::Value>::const_iterator, std::vector<RBX::Reflection::Value>::const_iterator, lua_State* const);
 // @005ac2f0 pushTable<vector<shared_ptr<Instance> >::const_iterator> (350 B)
-// Exact since batch 43 (with LuaArguments::push below in the same unit). Earlier note: PARKED (batch 28, 3 hypotheses): built 356 B. Same calls and block order, but the target keeps the counter i in ebp,
+// Exact (with LuaArguments::push below in the same unit). Earlier note: PARKED (batch 28, 3 hypotheses): built 356 B. Same calls and block order, but the target keeps the counter i in ebp,
 // the any holder in esi across the push call (its delete reads esi, not the Value's memory) and reloads L from its
 // `first++` (kept), `++first` (same 356 B), a named `const Value value(*first)` local (367 B; Value instance 303 B).
 template int RBX::Lua::LuaArguments::pushTable<std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator>(

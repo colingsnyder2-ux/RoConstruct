@@ -131,13 +131,13 @@ namespace RBX
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
-// Retired staging unit (batch 27). RBX::SpawnerService::SpawnPlayer 005d2b80 now lives in its original unit,
+// Retired staging unit. RBX::SpawnerService::SpawnPlayer 005d2b80 now lives in its original unit,
 // inlined as in the target: byte-exact there (with /fp:fast added to that unit; SpawnLocation.cpp kept every baseline
 // exact). Every exact row this unit used to produce is also exact in SpawnLocation.cpp. This file no longer defines
 // anything; it can be removed by the owner.
 
 // 2008-06 native RBX::SpawnLocation touch/registration members of the original SpawnLocation unit 005d1ba0..005d39f0
-// SpawnLocation.h) since batch 46, so the /I{headers}/spawn-touched overlay is no longer used here (the overlay folder is
+// SpawnLocation.h), so the /I{headers}/spawn-touched overlay is no longer used here (the overlay folder is
 // left for its owner to retire). Proposal: move both bodies into SpawnLocation.cpp, their original unit (getTeamColor
 // 005d1ba0 is then inlined through the accessor as in the original).
 
@@ -148,7 +148,7 @@ namespace RBX
 	// directly (INFERRED: calls getTeamColor, which the original unit inlines; it is out of line here),
 	// NEAR MISS (190 B vs 222 B): identical instruction stream except that the original keeps a separate partial copy
 	// of the shared_ptr parameter release on the early-return path (laid out first, tail-merged at its lock xadd) where
-	// this build merges both exits. Rejected (batch 42): early return + combined test; nested if with a named Humanoid*;
+	// this build merges both exits. Rejected: early return + combined test; nested if with a named Humanoid*;
 	// positive if wrapping the body with an inner return. Parked.
 	void SpawnLocation::onEvent_spawnerTouched(boost::shared_ptr<Instance> other)
 	{

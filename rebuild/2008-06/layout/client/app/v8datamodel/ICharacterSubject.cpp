@@ -171,5 +171,5 @@ bool ICharacterSubject::testOcclusion(const G3D::CoordinateFrame& cameraFocus, c
 	// (005cbe70, placeholder COMDAT) where this unit inlines it, and the getLocation return slots (0xbc / 0x8c) are
 	// swapped. Rejected alone: Camera::updateGoal forms (`goal += focus - old`, `.direction() * distance`): frame unchanged;
 	// `.fastDirection()`: still inlined.
-// stepGoalAndFocus body removed: exact copy provided by StepGoalFix2008.obj (server src/2008-06/00641800.cpp)
+// stepGoalAndFocus (00641800): body supplied by the exact-match recovery unit.
 }

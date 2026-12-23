@@ -39,7 +39,7 @@ namespace RBX
 	// edgeHasPrimitivesDownstream(it->second)): 703 B, the multimap lower_bound / upper_bound stay out of line there
 	// (the target expands them, 006685ff..) and the frame grows by 0x10. The same one-expansion stage-type evaluation-order
 	// flip keeps SleepStage::changeAssemblyState 0064ae90 from matching (see SleepStage2008.cpp).
-// onPrimitiveAdded body removed: exact copy provided by JointStageFix2008.obj (server src/2008-06/006685b0.cpp)
+// onPrimitiveAdded (006685b0): body supplied by the exact-match recovery unit.
 
 	void JointStage::onPrimitiveRemoving(Primitive* p)
 	{

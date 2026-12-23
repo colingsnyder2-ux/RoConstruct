@@ -224,7 +224,7 @@ bool RakPeer::IsActive( void ) const
 // 008266e8 / 008266c0 / 00826694 / 00826708 (NetworkSettings 0049e890 printPhysicsErrors gates, Guid readable
 // strings 004a98b0); PartInstance 005995f0, Primitive::getAssembly 005e7570, Clump::getAnchored 005e60e0, then the
 // items multi_index hashed find 004c72b0 / insert 004c8da0 of PartItem(part) 004c7a10, PartItem::receive 004c8150 and
-// the ordered-index modify 004c8ef0. Not attempted in batch 29 (1641 B; no analog).
+// the ordered-index modify 004c8ef0. Not attempted (1641 B; no analog).
 //
 
 namespace RBX
@@ -385,8 +385,8 @@ namespace RBX
 
 // InterpolatingPhysicsReceiver::step 004c8fa0 and the PartItem helpers it reaches (004c6dc0 / 004c6ed0 / 004c6f70, all
 // registry placeholders between the Association rows 004c6d30.. and PartItem::PartItem 004c7a10 of this unit).
-// The three PartItem members are declared in Network/PhysicsSenders2008.h since batch 46 (measured against a scratch
-// copy in batch 43 nr03).
+// The three PartItem members are declared in Network/PhysicsSenders2008.h (measured against a scratch
+// copy nr03).
 
 namespace RBX
 {

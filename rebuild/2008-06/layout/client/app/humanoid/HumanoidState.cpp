@@ -138,7 +138,7 @@ boost::shared_ptr<PartInstance> HumanoidState::floorPartFromRay(const G3D::Ray& 
 	return result;
 }
 
-// 006444f0 (374 bytes, plain `ret`): moved here from HumanoidStateFloor.cpp in batch 25, because this unit reaches
+// 006444f0 (374 bytes, plain `ret`): moved here from HumanoidStateFloor.cpp, because this unit reaches
 // humanoid/Humanoid2008.h (world +0x21c, HumanoidState a friend) where humanoid/Humanoid.h has world at +0x218.
 // world (Humanoid +0x21c) tested first (shared epilogue); Humanoid::getPrimitives 005d9db0 into a local vector,
 // std::set range constructor 00644420, getTorsoPrimitive 005d90a0 / getHeadPrimitive 005d9100 (each called twice),

@@ -221,7 +221,7 @@ namespace RBX
 	}
 
 	// v8world/Primitive2008.h (worldIndexFunc, friend World) and v8world/ContactManager2008.h (onPrimitiveAdded 0060cc30
-	// / onPrimitiveRemoved 0060cc40, `mov ecx, [ecx]` spatialHash, tail jumps) since batch 46. Measured batch 44 with
+	// / onPrimitiveRemoved 0060cc40, `mov ecx, [ecx]` spatialHash, tail jumps). Measured batch 44 with
 	// scratch copies: both IDENTICAL (005e98f0 69 B, 005ea8b0 99 B). The first stage (+0x88) is the CleanStage
 	// (CleanStage2008.h: onPrimitiveAdded 0064a3e0 / onPrimitiveRemoving 0064a400, called directly, not through IStage).
 

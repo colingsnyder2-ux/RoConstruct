@@ -8,7 +8,7 @@
 // 00468e90 (472 = 472 bytes since batch 25: the redundant DirectInput test comes from the inlined by-reference release
 // helper; the only remaining difference is the Stepped removeListener offset, 0x170 in the target vs 0x150 here,
 // because the core util/RunStateOwner.h RunService places that Notifier at 0x150).
-// 00467a00 postEvent: exact since batch 25 (through the header's func_00577460 conduit).
+// 00467a00 postEvent: exact (through the header's func_00577460 conduit).
 // Not recovered: 004681b0 processKeyboard (guarded), 004685b0 processMouse (near miss, batch 39), 00467d50, 00468b90 window message handler,
 // 004690f0 constructor: recovered below, byte-identical to the target except the Stepped addListener offset (0x150 here
 // vs 0x170, the native RunService header places that Notifier differently); also built here: DxCriticalSection 004328c0
@@ -338,7 +338,7 @@ namespace RBX
 	// 004684a0: mouse button 3 / 4 toggle the drag flag, then the event goes to the DataModel.
 	// The target stores the zero mouseDelta words straight into the event (no Vector2int16 temporary) after the
 	// UIEvent(userInput, eventType, Vector2int16 position, Vector2int16 size) : ..., mouseDelta(0, 0), windowSize(size).
-	// The core util/UIEvent2008.h does not declare that constructor (proposal to its owner). Measured in batch 39 with
+	// The core util/UIEvent2008.h does not declare that constructor (proposal to its owner). Measured with
 	// a scratch copy of util/UIEvent2008.h holding it (not kept): postMouseEvent 004684a0 and its two inlined copies in
 	// processMouse 004685b0 are then byte-identical (both exact, with CWnd::PostMessage 004112a0 and the processMouse
 	// EH handler 007c36e1). Until the header has it, the five-argument constructor with a Vector2int16(0, 0)

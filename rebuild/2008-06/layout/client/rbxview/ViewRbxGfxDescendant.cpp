@@ -24,7 +24,7 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Decal.h"
 namespace RBX { namespace ViewNew {
-// ViewRbxGfx::onWorkspaceDescendentAdded body removed: exact copy provided by DescendantFix2008.obj (server src/2008-06/004db7c0.cpp)
+// ViewRbxGfx::onWorkspaceDescendentAdded (004db7c0): body supplied by the exact-match recovery unit.
 } }
 
 // 004db7c0: ViewG3D vtable 00826e04 slot 8. The identity registry names the folded (ICF) body

@@ -223,7 +223,7 @@ namespace RBX
 		}
 	}
 
-	// INFERRED: newJoint returns shared_ptr<JointInstance> here (batch 27) while the target calls the AutoJoint setters
+	// INFERRED: newJoint returns shared_ptr<JointInstance> here while the target calls the AutoJoint setters
 	// on the same pointers; a no-op downcast (AutoJoint base at offset 0) keeps the limb pointers in registers.
 	static inline AutoJoint* asAutoJoint(const boost::shared_ptr<JointInstance>& joint)
 	{

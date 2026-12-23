@@ -60,7 +60,7 @@ void CRobloxReportView::CStatsItemRecord::onMarshaledEvent(const RBX::Instance*,
     }
 }
 
-// The two bodies below use the declarations added to CRobloxReportView.h in batch 30 (~CStatsItemRecord,
+// The two bodies below use the declarations added to CRobloxReportView.h (~CStatsItemRecord,
 // CNameItem::GetCaption). This unit compiles only once util/MarshaledListener.h loses its stray '}'.
 
 CRobloxReportView::CStatsItemRecord::~CStatsItemRecord()

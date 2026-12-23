@@ -123,7 +123,7 @@ Jumping::~Jumping()
     Humanoid::event_Jumping.fire(getHumanoid(), false);
 }
 
-// Freefall::onComputeForce 006675d0 (moved back from RunningBaseForce.cpp in batch 15; this unit now reaches Body2008.h).
+// Freefall::onComputeForce 006675d0 (moved back from RunningBaseForce.cpp; this unit now reaches Body2008.h).
 // It inlines the Body branch getters (moment copy 00513220 + Math::toDiagonal 005ddbb0, branch torque +0x90 / static
 // zero 0096f044 under guard 0096f050, branch velocity +0x3c / static 0097d568, branch mass), and calls accumulateTorque
 // 006060b0 and accumulateForceAtBranchCofm 0062e140 out of line.

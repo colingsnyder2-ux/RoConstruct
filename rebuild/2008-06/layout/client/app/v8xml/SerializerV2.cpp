@@ -18,7 +18,7 @@ void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHa
 // shared_ptr count assignment 004025b0. The RBXASSERTs compile out in release.
 // BLOCKER (core util/Handle.h, header owner): it declares `~InstanceHandle(void);` out of line (INFERRED header-gap
 // row), while the client inlines the shared_ptr release of h and drops the dtor of the null temporary. With that one
-// line removed in a scratch copy of util/Handle.h this body is EXACT (measured batch 32).
+// line removed in a scratch copy of util/Handle.h this body is EXACT.
 void buildIsolationMap(XmlElement* element, std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap)
 {
 	XmlAttribute* referent = element->findAttribute(name_referent);

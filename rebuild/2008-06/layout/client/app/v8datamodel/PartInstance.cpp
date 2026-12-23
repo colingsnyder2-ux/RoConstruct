@@ -55,7 +55,7 @@ namespace RBX
 	}
 
 	// 0097610c: "Color" descriptor (initializer 007f4630, getter getColor3, setter setColor3 0059e3d0, LEGACY). Moved
-	// here from InitStatics_PartInstance.cpp (batch 28): taking &setColor3 emits the inline setColor3 COMDAT 0059e3d0 in
+	// here from InitStatics_PartInstance.cpp: taking &setColor3 emits the inline setColor3 COMDAT 0059e3d0 in
 	// the unit that defines setColor 0059df40, which the original inlines into it (BrickColor::closest 005b62e0, then the
 	// color +0x1e4 compare and both raisePropertyChanged calls).
 	const Reflection::PropDescriptor<PartInstance, G3D::Color3> PartInstance::prop_Color(
@@ -795,7 +795,7 @@ typedef boost::_bi::bind_t<RBX::worker_thread::work_result,RBX::worker_thread::w
 // INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF), see fix_c2770.py
 void c2770_V8datamodelMiscS_1(F g) { boost::function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> > f(g); }
 
-// 005c4b20 (batch 32): the same function0<work_result>(F, int) constructor for Visit::setPing 005c4bb0's
+// 005c4b20: the same function0<work_result>(F, int) constructor for Visit::setPing 005c4bb0's
 // boost::bind(&Visit::ping, url, interval) (AppUnit5BC_2008Visit.cpp; registry decorated name, `ret 0x28` = 0x24-byte
 // bind_t by value + int). Like 00427720, it keeps the original EH frame for the by-value std::string only as this
 // plain explicit instantiation; it moves here from the throw() member specialization of BoostFunctionBindCtors2008.cpp.

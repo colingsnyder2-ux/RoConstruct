@@ -58,7 +58,7 @@ const G3D::CoordinateFrame& Primitive::getCoordinateFrame() const
 }
 // two getCoordinateFrame inlines (updatePV 00599360 twice), geometry (+0x9c) slot 5 getCenterToCorner, expand(0.01f
 // 0082748c). NEAR MISS (197 B, same size): only the x87 operand order of the three c + r adds differs (target x: r + c,
-// y/z: c + r); writing r + c, a named corner local, or a file-local helper did not change it (batch 43, parked).
+// y/z: c + r); writing r + c, a named corner local, or a file-local helper did not change it.
 Extents Primitive::computeFuzzyExtents() const
 {
     const G3D::Matrix3& rotation = body->getCoordinateFrame().rotation;

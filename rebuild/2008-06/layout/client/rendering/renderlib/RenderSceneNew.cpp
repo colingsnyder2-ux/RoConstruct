@@ -313,7 +313,7 @@ namespace RBX
 				// (esp+0x118, the slot the trailing ambient average is written to after the loops); equal -> normalise the colour so its
 				// largest component (std::max by reference) is at least 0.5, else scale by Color3(lightingTerm1).
 				G3D::Color3 specular = source.color;
-				// INFERRED (batch 36): a never-written loop-scope Color3 whose address is compared below; the target's
+				// INFERRED: a never-written loop-scope Color3 whose address is compared below; the target's
 				// compared slot (esp+0x118) is only written after the loops (by the trailing ambient average), which fits
 				// a block-scope object sharing its slot with that later local. Function-scope spelling: 2633 B, this: 2620 B.
 				G3D::Color3 specularTag;
@@ -406,7 +406,7 @@ namespace RBX
 		// thiscall ret 8). The RenderDevice argument is the Ogre::VisualEngine (sceneManager +0x4, camera +0x8,
 		// RenderLibNew/RenderScene.cpp RenderScene::render, 0052df80), which gives the statement shapes; 2008 adds the
 		// per-level pass loop, the reflect pass from level 0 and the RbxEntity LOD budget.
-		// NEAR MISS (batch 38): 7345 B against 7199 B, frame 0x2fc vs 0x310; every call, vtable slot and constant
+		// NEAR MISS: 7345 B against 7199 B, frame 0x2fc vs 0x310; every call, vtable slot and constant
 		// matches. Kept: getVertex before the scaled normal, the sphere branch first, named sphere / mesh boxes and
 		// min / max corners, the lod if / else, cframe() before the quaternion, slot 54 0067c6a0 for the visibility
 		// call, one throw guarded by a ternary (7406 -> 7345 B). Rejected: the same guard as a short-circuit ||
@@ -421,6 +421,6 @@ namespace RBX
 		// constructor stays inlined). Remaining: the target calls the imported inline Vector3 copy constructor (Sphere
 		// centres) and AxisAlignedBox(min, max) (mesh box) where ours inlines them, `this` in ebp / InterlockedDecrement
 		// through memory in the target, and 0x14 bytes of locals.
-// RenderScene::render body removed: exact copy provided by RenderFix2008.obj (server src/2008-06/007ab0a0.cpp)
+// RenderScene::render (007ab0a0): body supplied by the exact-match recovery unit.
 	}
 }

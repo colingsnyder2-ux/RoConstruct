@@ -85,7 +85,7 @@ void CRobloxReportView::OnInitialUpdate()
 // PARKED (batch 29, measured with the MarshaledListener.h fix in a scratch copy): rejected the whole body inside
 // `if (dataModel != this->dataModel)` and the /Oi /Ot flag set (both still 669 B, same first divergence 0045872f).
 // The duplicate definition formerly in CRobloxReportViewDataModel.cpp was removed (same body, same result).
-// setDataModel body removed: exact copy provided by ReportViewFix2008.obj (server src/2008-06/00458700.cpp)
+// setDataModel (00458700): body supplied by the exact-match recovery unit.
 
 // Original 00456250 (183 B, registry placeholder; vtable of the ChildRemoved listener base, slot 2). Byte-identical
 // (relocs masked) once util/MarshaledListener.h compiles (measured against a scratch copy without its stray '}').
@@ -102,7 +102,7 @@ void CRobloxReportView::onMarshaledEvent(const RBX::Instance* source, RBX::Child
     control.AddRecord(record);
 }
 
-// updateStats 00456c30 and logRecords 00456820 (declared in CRobloxReportView.h since batch 30). Measured in
+// updateStats 00456c30 and logRecords 00456820 (declared in CRobloxReportView.h). Measured in
 // batch 29 against a scratch header with that declaration and the util/MarshaledListener.h stray-brace fix:
 // updateStats byte-identical (relocs masked); logRecords 1038 = 1038 B. The mfc-noinline-pcxstr include (CString
 // conversions through mfc90 #910, as in the target) keeps every other body of this unit identical.

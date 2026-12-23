@@ -1,6 +1,6 @@
 // 2008-06 native RBX::ViewNew::ViewG3D (inactive; document-swap flags, /O2, /fp:fast). Rows: invalidateLighting
 // 004db610, render 004db690 and suppressSkybox 004dbf00 (Lighting2008.h getters; the clear colour through getClearColor()
-// by value, all four loads before the stores, needs /fp:fast). The ctor 004dbbe0 (batch 42) needs the
+// by value, all four loads before the stores, needs /fp:fast). The ctor 004dbbe0 needs the
 // viewrbx-ctor-profile MaterialFactory(TextureManager*) and the partchunk-profile TextureProxyBase forwarder; dtor 004dc270 /
 // ??_G 004dc340 and updateLighting 004dc040 follow.
 #include "ViewG3D2008/ViewG3D2008.h"

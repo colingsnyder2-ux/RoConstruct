@@ -45,6 +45,6 @@ namespace RBX
 	// 005d05d0. PARKED: a trial build with the findChildIndex declaration gave 840 of 830 bytes with the same calls,
 	// branches and arithmetic; only the frame (0x8c vs 0x84) and the slots of rect / the getMyRect temporary differ
 	// (tried the ternary with the flag set inside it and the flag set by a separate if: identical code).
-// render2d body removed: exact copy provided by BackpackItemFix2008.obj (server src/2008-06/005d05d0.cpp)
+// render2d (005d05d0): body supplied by the exact-match recovery unit.
 #endif
 }

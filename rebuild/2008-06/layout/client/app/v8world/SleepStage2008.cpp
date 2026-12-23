@@ -392,7 +392,7 @@ namespace RBX
 	// PARKED (batch 28, 543 B against 568): same calls, constants and control flow. Residuals: (1) the inline
 	// edgeIsAwake and the inline getState(other) of the SLEEPING_DEEPLY test evaluate this->getStageType() first in the
 	// target (edge / other currentStage preloaded into ebp, this call, spill, then the other call), the same one-expansion
-	// order flip as changeAssemblyState 0064ae90 (parked batch 25); computeAssemblyState 0064a790 expands the same inlines
+	// order flip as changeAssemblyState 0064ae90; computeAssemblyState 0064a790 expands the same inlines
 	// edge first and matches; (2) the target materialises `getState(other) != AWAKE` (setne al / test al, al).
 	// Rejected: a named bool for the `externalBodyForceAdded || getState(other) != AWAKE` test (unchanged).
 	void SleepStage::wakeAssemblyAndNeighbors(Assembly* a, std::deque<Assembly*>& toWake, int recurseDepth)

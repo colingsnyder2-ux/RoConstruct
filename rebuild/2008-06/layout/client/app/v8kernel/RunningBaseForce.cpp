@@ -39,13 +39,13 @@
 //   The Body getters are called out of line here (COMDAT copies in the BodyMover range 0062e100..0062e2e0), as the
 //   trial compile below also does.
 //
-// The batch-11 header proposals are landed (batch 12): Body2008.h has the inline branch members (getBranchIBodyV3,
+// The batch-11 header proposals are landed: Body2008.h has the inline branch members (getBranchIBodyV3,
 // getBranchForce, getBranchTorque, getBranchVelocity, accumulateForceAtBranchCofm / SimBody::accumulateForceCofm),
 // HumanoidState.h declares getFloorPrimitive 00643d30, Humanoid2008.h declares getTorsoBody / getRootBody, and this
 // unit reaches Humanoid2008.h through NATIVE_HUMANOID_UNIT_CONNECTOR with the unit-local Connector below.
 // PARKED near miss: 1066 bytes against 1061. Residual differences are x87 scheduling only: the negated floor force
 // (0066679b..006667b6) is stored after the floor-body loads in the target, and the move block keeps desired x / z as
-// separate spills and evaluates z after the y select. Rejected variant (batch 12): building desiredAccel with the
+// separate spills and evaluates z after the y select. Rejected variant: building desiredAccel with the
 // three-argument Vector3 constructor (x, y-select, z) -> 1068 bytes, same divergences. All calls, constants and
 // field offsets agree.
 #include <G3D/Vector3.h>
@@ -103,19 +103,19 @@ namespace HUMAN {
 // the desired torque when |desired - current| < diag * 4000.0f [00847b7c]; minus (diag * kD (+0xa4)) * angular velocity;
 // back to world space, minus the old torque, inline Body::accumulateTorque (root +0x10 -> simBody +0x2c, SimBody::update
 // 00658d20 when dirty, torque +0x90).
-// PARKED near miss (batch 23): 1003 bytes = target size, two x87 operand-order residuals only: the first
+// PARKED near miss: 1003 bytes = target size, two x87 operand-order residuals only: the first
 // vectorToObjectSpace row 0 (0066e7de: target `fld axis.x; fld st(0); fmul m00`, this compile `fld m00; fld axis.x;
 // fmul st(1), st(0)`) and the inline SimBody::accumulateTorque x add (0066ea4f: target `fld added.x; fadd torque.x`,
 // this compile `fld torque.x; fadd added.x`; Rocket::turn 0062e530 has the opposite residual, so not a header shape).
 // Accepted steps: a separate `up` local (getColumn before the unitY guard; frame 0x90 -> 0x9c) and an explicit
 // Math::toDiagonal(getBranchIBody()) (the out-of-line getBranchIBodyV3 0062e100 is inlined in the target). Rejected:
 // reusing `axis` for the object-space result (1009 B); a const `axis` (no change).
-// Balancing::onComputeForce body removed: exact copy provided by BalancingFix2008.obj (server src/2008-06/0066e6a0.cpp)
+// Balancing::onComputeForce (0066e6a0): body supplied by the exact-match recovery unit.
 
 // 00666550
-// RunningBase::onComputeForce body removed: exact copy provided by RunBaseFix2008.obj (2008-06 00666550)
+// RunningBase::onComputeForce (00666550): body supplied by the exact-match recovery unit.
 
-// Freefall::onComputeForce 006675d0 moved back to HumanoidStates2.cpp in batch 15 (that unit now reaches Body2008.h
+// Freefall::onComputeForce 006675d0 moved back to HumanoidStates2.cpp (that unit now reaches Body2008.h
 // through NATIVE_PRIMITIVE_NATIVE_BODY). Jumping::onComputeForce 00667a40 stays here: it calls Flying::onComputeForce
 // 0070bdf0 directly, and HumanoidStates2.cpp defines Flying's empty body, which makes the compiler drop that call.
 // 00667a40: Flying::onComputeForce 0070bdf0 called directly; flag11 (+0x11) set when there is no root body or the
@@ -132,7 +132,7 @@ namespace HUMAN {
 // accumulateForce tests and calls `root->simBody` without the local (identical, simBody load still after the stores).
 // RunningBase 00666550 batch 36: file-local inline maxMoveForce/minMoveForce with their static locals (not inlined,
 // clamp argument pushes unchanged).
-// Jumping::onComputeForce body removed: exact copy provided by JumpingFix2008.obj (2008-06 00667a40)
+// Jumping::onComputeForce (00667a40): body supplied by the exact-match recovery unit.
 
 }
 }
