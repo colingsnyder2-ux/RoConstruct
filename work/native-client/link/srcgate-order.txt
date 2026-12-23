@@ -56,7 +56,7 @@ client_app_util_ContentProviderServiceFind.cpp.obj
 client_app_util_Extents.cpp.obj
 client_app_util_FileSystem.cpp.obj
 client_app_util_list_clear.cpp.obj
-client_app_util_Irenderable.cpp.obj
+client_app_util_IRenderable.cpp.obj
 client_app_util_Profiling.cpp.obj
 client_app_util_ReflectionDescriptors.cpp.obj
 client_app_v8tree_ServiceFind.cpp.obj
@@ -181,7 +181,7 @@ client_app_script_ScriptContext.cpp.obj
 client_app_util_Http.cpp.obj
 client_rendering_g3d_glg3dcpp_Shader.cpp.obj
 client_win_CChatPromptWindow.cpp.obj
-client_app_reflection_Reflectionmetadata.cpp.obj
+client_app_reflection_ReflectionMetadata.cpp.obj
 client_app_v8datamodel_CRenderSettingsDescribed.cpp.obj
 client_app_v8datamodel_GlobalSettingsItem.cpp.obj
 client_win_App.cpp.obj
@@ -724,7 +724,7 @@ client_app_v8datamodel_ControllerInputTypeStringConverter.cpp.obj
 client_app_v8datamodel_ControllerInputTypeValueGenericConvert.cpp.obj
 client_app_util_NameCallDoDeclareInstances.cpp.obj
 client_app_v8datamodel_Creators.cpp.obj
-client_app_v8datamodel_Custommesh.cpp.obj
+client_app_v8datamodel_CustomMesh.cpp.obj
 client_app_v8datamodel_DataModelCtor.cpp.obj
 client_app_v8datamodel_DataModelEvaluateFix.cpp.obj
 client_app_v8datamodel_DataModel_processUIEvent.cpp.obj
@@ -786,7 +786,7 @@ client_app_v8datamodel_HumanoidRefPropCtor.cpp.obj
 client_app_humanoid_HumanoidState_2.cpp.obj
 client_app_v8datamodel_ICameraOwner.cpp.obj
 client_app_v8datamodel_ICharacterSubject.cpp.obj
-client_app_v8datamodel_Iequipable.cpp.obj
+client_app_v8datamodel_IEquipable.cpp.obj
 client_app_v8datamodel_FactoryProductFlagCreator_create.cpp.obj
 client_app_v8datamodel_append.cpp.obj
 client_app_v8datamodel_InitStatics_PartInstance.cpp.obj
@@ -985,7 +985,7 @@ client_app_v8tree_CRenderSettings.cpp.obj
 client_app_v8tree_CSelectionPropGridSelection.cpp.obj
 client_app_v8tree_CValueItem.cpp.obj
 client_app_v8tree_CWorkspaceInsert.cpp.obj
-client_app_v8tree_Enumproperty.cpp.obj
+client_app_v8tree_EnumProperty.cpp.obj
 client_win_ErrorUploader.cpp.obj
 client_app_v8tree_FlagStandServiceFind.cpp.obj
 client_app_v8tree_G3DTypedProperties.cpp.obj
@@ -1043,7 +1043,7 @@ client_app_v8world_Joint.cpp.obj
 client_app_v8world_JointBuilder.cpp.obj
 client_app_v8world_JointStageEvents.cpp.obj
 client_app_v8world_JointStageOrdering.cpp.obj
-client_app_v8world_Jointstage.cpp.obj
+client_app_v8world_JointStage.cpp.obj
 client_app_v8world_LeavesBlockBlockContact.cpp.obj
 client_app_v8world_GridAndRakNetStatics.cpp.obj
 client_app_v8world_getMechanismFromPrimitive.cpp.obj
@@ -1172,7 +1172,7 @@ client_network_gregorian_calendar_base_end_of_month_day.cpp.obj
 client_network_list_ctor.cpp.obj
 client_network_raknet30_source_CheckSum.cpp.obj
 client_network_raknet30_source_DataBlockEncryptor.cpp.obj
-client_network_raknet30_source_Filelist.cpp.obj
+client_network_raknet30_source_FileList.cpp.obj
 client_network_raknet30_source_GetTime.cpp.obj
 client_network_raknet30_source_NetworkIDManager.cpp.obj
 client_network_raknet30_source_NetworkIDObject.cpp.obj
@@ -1191,7 +1191,7 @@ client_network_raknet30_source_SimpleMutex.cpp.obj
 client_network_raknet30_source_SocketLayer.cpp.obj
 client_network_raknet30_source_StringCompressor.cpp.obj
 client_network_raknet30_source_StringTable.cpp.obj
-client_network_raknet30_source_Systemaddresslist.cpp.obj
+client_network_raknet30_source_SystemAddressList.cpp.obj
 client_network_raknet30_source_ds_huffmanencodingtree.cpp.obj
 libraries_boost_libs_regex_src_instances.cpp.obj
 client_rbxview_BrickMesh.cpp.obj
@@ -1200,7 +1200,7 @@ client_rbxview_FileMesh.cpp.obj
 client_rbxview_Mesh.cpp.obj
 client_rbxview_PBBMesh.cpp.obj
 client_rbxview_Part.cpp.obj
-client_rbxview_Quadvolume.cpp.obj
+client_rbxview_QuadVolume.cpp.obj
 client_rbxview_RenderBaseMeshLifetime.cpp.obj
 client_rbxview_ShadowSurface.cpp.obj
 client_rbxview_TorsoMesh.cpp.obj
@@ -1232,7 +1232,7 @@ client_rendering_g3d_g3dcpp_Color3.cpp.obj
 client_rendering_g3d_g3dcpp_Color3uint8.cpp.obj
 client_rendering_g3d_g3dcpp_Color4.cpp.obj
 client_rendering_g3d_g3dcpp_Crypto.cpp.obj
-client_rendering_g3d_g3dcpp_Fileutils.cpp.obj
+client_rendering_g3d_g3dcpp_FileUtils.cpp.obj
 client_rendering_g3d_g3dcpp_Format.cpp.obj
 client_rendering_g3d_g3dcpp_G3DGImage_jpeg.cpp.obj
 client_rendering_g3d_g3dcpp_G3DVector3.cpp.obj
@@ -1250,7 +1250,7 @@ client_rendering_g3d_g3dcpp_MeshAlg.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgAdjacency.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgWeld.cpp.obj
 client_win_CRobloxTreeCtrlNode_findChild.cpp.obj
-client_rendering_g3d_g3dcpp_Netaddress.cpp.obj
+client_rendering_g3d_g3dcpp_NetAddress.cpp.obj
 client_rendering_g3d_g3dcpp_Plane.cpp.obj
 client_rendering_g3d_g3dcpp_Prompt.cpp.obj
 client_rendering_g3d_g3dcpp_Quat.cpp.obj
@@ -1258,7 +1258,7 @@ client_rendering_g3d_g3dcpp_GModuleManager.cpp.obj
 client_rendering_g3d_g3dcpp_RegistryUtil.cpp.obj
 client_rendering_g3d_g3dcpp_Sphere.cpp.obj
 client_rendering_g3d_g3dcpp_Stopwatch.cpp.obj
-client_rendering_g3d_g3dcpp_Stringutils.cpp.obj
+client_rendering_g3d_g3dcpp_StringUtils.cpp.obj
 client_rendering_g3d_g3dcpp_System_alignedMalloc_2.cpp.obj
 client_rendering_g3d_g3dcpp_System_malloc.cpp.obj
 client_app_reflection_TPD_cframe_string.cpp.obj
@@ -1287,15 +1287,15 @@ client_rendering_g3d_glg3dcpp_GLcalls.cpp.obj
 client_rendering_g3d_glg3dcpp_GWindow.cpp.obj
 client_app_util_LDrawStringCompare.cpp.obj
 client_rendering_g3d_glg3dcpp_LightingParameters.cpp.obj
-client_rendering_g3d_glg3dcpp_Manualcameracontroller.cpp.obj
+client_rendering_g3d_glg3dcpp_ManualCameraController.cpp.obj
 client_rendering_g3d_glg3dcpp_Milestone.cpp.obj
-client_rendering_g3d_glg3dcpp_Pixelprogram.cpp.obj
+client_rendering_g3d_glg3dcpp_PixelProgram.cpp.obj
 client_app_v8datamodel_Sky.cpp.obj
 client_rendering_g3d_glg3dcpp_TextureFormat.cpp.obj
-client_rendering_g3d_glg3dcpp_Userinput.cpp.obj
+client_rendering_g3d_glg3dcpp_UserInput.cpp.obj
 client_rendering_g3d_glg3dcpp_VAR.cpp.obj
 client_rendering_g3d_glg3dcpp_VARArea.cpp.obj
-client_rendering_g3d_glg3dcpp_Vertexprogram.cpp.obj
+client_rendering_g3d_glg3dcpp_VertexProgram.cpp.obj
 client_rendering_g3d_glg3dcpp_getOpenGLState.cpp.obj
 client_rendering_g3d_glg3dcpp_renderdevice.cpp.obj
 client_rendering_rbxogre_AdornRbxGfxCtor.cpp.obj
@@ -1319,7 +1319,7 @@ client_rendering_rbxogre_StdMedian_float.cpp.obj
 client_rendering_rbxogre_StdAdjustHeap_8ByteElement.cpp.obj
 client_rendering_rbxogre_StdVector_OgreVector3_insertN.cpp.obj
 client_rendering_renderlib_AggregatingSceneManagerOptimize.cpp.obj
-client_rendering_renderlib_Aggregatingscenemanager.cpp.obj
+client_rendering_renderlib_AggregatingSceneManager.cpp.obj
 client_rendering_renderlib_ClassStaticsChunk.cpp.obj
 client_rendering_renderlib_ClassStaticsRenderStats.cpp.obj
 client_rendering_renderlib_Clusterer.cpp.obj
