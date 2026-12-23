@@ -363,12 +363,12 @@ EnumDesc<Controller::ControllerType>::EnumDesc() : EnumDescriptor("ControllerTyp
 }
 }
 
-// INFERRED: RBX::Body::sub_005e7370 (placeholder name for 005e7370)
+// INFERRED: RBX::Body::getDepth (placeholder name for 005e7370)
 
-int RBX::Body::sub_005e7370() const
+int RBX::Body::getDepth() const
 {
     if (const Body* p = getParent())
-        return p->sub_005e7370() + 1;
+        return p->getDepth() + 1;
     return 1;
 }
 

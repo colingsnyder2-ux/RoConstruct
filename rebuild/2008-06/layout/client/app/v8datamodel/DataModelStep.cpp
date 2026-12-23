@@ -80,7 +80,7 @@ namespace RBX
 			}
 		} else {
 			Profiling::Mark mark(*workspace->profileWorkspaceAssemble, true);
-			workspace->sub_005a0e30();
+			workspace->update();
 		}
 		{
 			Profiling::Mark mark(*workspace->profileRunServiceHeartbeat, true);

@@ -68,9 +68,9 @@ void __thiscall DataModel::onDescendentAdded(Instance* instance)
 
 }
 
-// INFERRED: RBX::Workspace::sub_005a0e30 (placeholder name for 005a0e30)
+// INFERRED: RBX::Workspace::update (placeholder name for 005a0e30)
 
-void RBX::Workspace::sub_005a0e30()
+void RBX::Workspace::update()
 {
     world->update();
 }

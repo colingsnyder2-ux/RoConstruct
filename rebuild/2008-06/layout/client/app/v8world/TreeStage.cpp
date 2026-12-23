@@ -1,5 +1,5 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNATIVE_KERNEL_STAGE_NUMBERING
-// INFERRED: RBX::TreeStage::sub_00669090 (placeholder name for 00669090)
+// INFERRED: RBX::TreeStage::ascendToCommonAncestor (placeholder name for 00669090)
 #define NATIVE_KERNEL_STAGE_NUMBERING
 #include "AppUnit668/TreeStage.h"
 #include "v8kernel/Body2008.h"
@@ -10,7 +10,7 @@
 #include "AppUnit658/Edge.h"
 #include "v8kernel/IPipelined2008.h"
 
-void RBX::TreeStage::sub_00669090(Primitive* left, Primitive* right, int leftDepth, int rightDepth, void* context0, void* context1)
+void RBX::TreeStage::ascendToCommonAncestor(Primitive* left, Primitive* right, int leftDepth, int rightDepth, void* context0, void* context1)
 {
 	for (;;)
 	{
