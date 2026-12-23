@@ -1,4 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#define RBX_PROFILING_MARK_NOINLINE
+#undef _RELEASEASSERT
 #include "v8world/SleepStage2008.h"
 #include "v8world/SimJobStage2008.h"
 #include "v8kernel/Body2008.h"
@@ -115,5 +117,34 @@ namespace RBX
 		toStepping.resize(0);
 		toTouching.resize(0);
 		toTouchingSleeping.resize(0);
+	}
+}
+
+namespace RBX
+{
+	void SleepStage::stepContactsAndSleep(int worldStepId)
+	{
+		{
+			Profiling::Mark mark(*profilingWake, false);
+			wakeAssemblies(recursiveWakePending, 8, Sim::RECURSIVE_WAKE_PENDING);
+			wakeAssemblies(wakePending, 0, Sim::WAKE_PENDING);
+		}
+		{
+			Profiling::Mark mark(*profilingCollision, false);
+			stepContacts(steppingContacts);
+			wakeAssemblies(recursiveWakePending, 8, Sim::RECURSIVE_WAKE_PENDING);
+			wakeAssemblies(wakePending, 0, Sim::WAKE_PENDING);
+		}
+		{
+			Profiling::Mark mark(*profilingSleep, false);
+			stepAssembliesAwake();
+			if (worldStepId % 4 == 0)
+				stepAssembliesSleepingChecking();
+			wakeAssemblies(wakePending, 0, Sim::WAKE_PENDING);
+		}
+		stepContacts(touchingContacts);
+		wakeAssemblies(recursiveWakePending, 8, Sim::RECURSIVE_WAKE_PENDING);
+		wakeAssemblies(wakePending, 0, Sim::WAKE_PENDING);
+		stepJoints();
 	}
 }

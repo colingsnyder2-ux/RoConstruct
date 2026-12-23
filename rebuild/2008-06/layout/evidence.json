@@ -6402,7 +6402,7 @@
  },
  "rebuild/2008-06/layout/client/network/RoundRobinPhysicsSender.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
   },
   "notes": [
    {
@@ -6491,7 +6491,8 @@
   ],
   "sources": [
    "rebuild/2008-06/native-classes/NetworkPhysics.cpp",
-   "rebuild/2008-06/native-classes/RoundRobinFindTarget.cpp"
+   "rebuild/2008-06/native-classes/RoundRobinFindTarget.cpp",
+   "rebuild/2008-06/gated-sources/layout_trim_RoundRobinSendPhysicsData.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/rbxogre/RbxSubMesh.cpp": {
@@ -9671,7 +9672,8 @@
    "rebuild/2008-06/gated-sources/layout_n262_client_app_script_ScriptContext.cpp",
    "rebuild/2008-06/native-classes/ScriptContextSetTimeout.cpp",
    "rebuild/2008-06/native-classes/Fn_005a9320.cpp",
-   "rebuild/2008-06/gated-sources/layout_ScriptContextHook.cpp"
+   "rebuild/2008-06/gated-sources/layout_ScriptContextHook.cpp",
+   "rebuild/2008-06/native-classes/ScriptContextRecovery_005aefa0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/script/ThreadRef.cpp": {
@@ -10505,7 +10507,8 @@
   "sources": [
    "rebuild/2008-06/gated-sources/layout_comdat_DataModel.cpp",
    "rebuild/2008-06/native-classes/DataModelRenderPass2d.cpp",
-   "rebuild/2008-06/native-classes/DataModelEvaluateFix.cpp"
+   "rebuild/2008-06/native-classes/DataModelEvaluateFix.cpp",
+   "rebuild/2008-06/native-classes/DataModelContentDescriptors.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings.cpp": {
@@ -11031,7 +11034,8 @@
   ],
   "sources": [
    "rebuild/2008-06/gated-sources/layout_trim_Gyro.cpp",
-   "rebuild/2008-06/native-classes/BodyThrustForce2008.cpp"
+   "rebuild/2008-06/native-classes/BodyThrustForce2008.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00630570.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Hopper.cpp": {
@@ -13061,7 +13065,9 @@
    "rebuild/2008-06/native-classes/ReplicatorSendMarker.cpp",
    "rebuild/2008-06/native-classes/NetworkClientServer2008Peer.cpp",
    "rebuild/2008-06/native-classes/NetworkReplicator2008StatsItem.cpp",
-   "rebuild/2008-06/native-classes/NetworkReplicator2008Items.cpp"
+   "rebuild/2008-06/native-classes/NetworkReplicator2008Items.cpp",
+   "rebuild/2008-06/native-classes/FilePacketLoggerOnAttach_004aae80.cpp",
+   "rebuild/2008-06/native-classes/FilePacketLoggerRecovery_004aae00.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/network/Streaming.cpp": {
@@ -19486,41 +19492,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/RoundRobinSendPhysicsData.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim_RoundRobinSendPhysicsData.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Network::RoundRobinPhysicsSender::sendPhysicsData 004caaf0 (inactive), declared in",
-     "// Network/PhysicsReplication.h. The body belongs to the RoundRobinPhysicsSender unit (NetworkPhysics.cpp); it has its",
-     "// own file because it needs the native Clump / Joint headers (NATIVE_CLUMP_DECL, part-embedded native-body Primitive),",
-     "// so NetworkPhysics.cpp's flags and includes stay unchanged. Flags follow the sender units (/fp:fast).",
-     "//",
-     "// Both former blockers are resolved: core v8tree/Instance.h declares Instance::isAncestorOf 004c9c50",
-     "// (?isAncestorOf@Instance@RBX@@QBE_NPBV12@@Z, thiscall, ret 4) and Network/Replicator2008.h has",
-     "// `friend class RoundRobinPhysicsSender;` for findTargetPlayer (slot 17, `call [edx+0x44]`). The registry row is still",
-     "// the placeholder func_004caaf0 (no candidate name)."
-    ]
-   },
-   {
-    "line": 30,
-    "text": [
-     "// 004caaf0 (registry placeholder func_004caaf0; thiscall, ret 8; INFERRED name after the donor",
-     "// Replicator::sendPhysicsData(BitStream&, const Assembly&)). Evidence: NULL assembly returns; root clump",
-     "// (+0x24) -> root primitive (+0x1c) -> PartInstance::fromPrimitive 00599f80; isSerializePending 004aeac0 and",
-     "// trySerializeId 004a8cc0 on the replicator (+0x4); getCoordinateFrame 00598cb0; findTargetPlayer slot 17,",
-     "// its character (+0x170) and isAncestorOf 004c9c50 select full precision for writePosition 004ca7b0;",
-     "// Quaternion(const Matrix3&) 005dd570, normalize 004c9d40, WriteNormQuat 004a5dd0 (w, x, y, z); numMotors",
-     "// 005e62d0, operator<<(uchar) 004a6350, per motor Assembly::getMotor 005e6400 -> currentAngle +0x8c (0 when",
-     "// NULL) -> Math::rotationToByte 005ded60."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/StreamingExtraA.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AppUnit49C_2008IdSerializerTemplates.cpp",
@@ -20657,7 +20628,8 @@
   "sources": [
    "rebuild/2008-06/native-classes/SleepStageRecovery_0064a740.cpp",
    "rebuild/2008-06/native-classes/Recovery_0064a740_SleepStageRecovery_0064a740.cpp",
-   "rebuild/2008-06/native-classes/SleepStageStepContacts.cpp"
+   "rebuild/2008-06/native-classes/SleepStageStepContacts.cpp",
+   "rebuild/2008-06/native-classes/SleepStageSub0064c8a0.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/kernel-stages /I{headers}/variants/repl /I{headers}/variants/runsvc"
@@ -20976,7 +20948,7 @@
  },
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidState.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world /I{headers}/../native-classes"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/floorvel /I{headers}/variants/part-embedded /I{headers}/engine-world /I{headers}/../native-classes"
   },
   "notes": [
    {
@@ -20997,7 +20969,9 @@
    "rebuild/2008-06/native-classes/Thunk_0066ea90.cpp",
    "rebuild/2008-06/native-classes/Exact_HumanoidStateLandedRatio.cpp",
    "rebuild/2008-06/native-classes/Inferred_00643eb0.cpp",
-   "rebuild/2008-06/gated-sources/layout_trim_HumanoidState.cpp"
+   "rebuild/2008-06/gated-sources/layout_trim_HumanoidState.cpp",
+   "rebuild/2008-06/native-classes/HumanoidStateFloorVelocity.cpp",
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_HumanoidState.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Camera.cpp": {
@@ -22627,28 +22601,6 @@
    "flags": "/O2 /GS- /EHsc /MD"
   }
  },
- "rebuild/2008-06/layout/client/app/humanoid/HumanoidStateFloorVelocity.cpp": {
-  "source": "rebuild/2008-06/native-classes/HumanoidStateFloorVelocity.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/floorvel /I{headers}/variants/part-embedded /I{headers}/engine-world"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/floorvel /I{headers}/variants/part-embedded /I{headers}/engine-world",
-     "// Inactive native HumanoidState::getFloorVelocity 00643a70 (2008-06). Not in any build list."
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// 00643a70: floorPart (+0x24) ? floor Primitive body PV at floorTouchInWorld (+0x2c), all six floats scaled by",
-     "// world->throttlePercentage (+0x80) : static Velocity::zero() (0097d568)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/ContentRequestLifetime.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_ContentRequestLifetime.cpp",
   "build": {
@@ -24217,26 +24169,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /IC:/Users/colin/RoConstruct/2008-06/src/Client/App/include"
   }
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/BodyForce_computeForce.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00630570.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 5,
-    "text": [
-     "// INFERRED: SimBody::update is private; declared as an extern \"C\" fastcall helper (0x00658d20)."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/GlobalSettingsItem.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n267_client_app_unclassified_GlobalSettingsItem.cpp",
@@ -26542,35 +26474,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/script/ScriptContext_openState.cpp": {
-  "source": "rebuild/2008-06/native-classes/ScriptContextRecovery_005aefa0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 28,
-    "text": [
-     "// 005aa5b0 (registry placeholder func_005aa5b0; the lua_atpanic handler openState pushes at 005af0d3). 2008 shape:",
-     "// lua_tostring(L, -1) 00612010 passed straight to StandardOut::print 005693a0 (no std::string copy, unlike the",
-     "// donor), \"Unprotected error in call to Lua API (%s)\\n\" 00834520, then the donor RBXCRASH() (mov ecx,[4];",
-     "// mov [0],ecx) and return 0."
-    ]
-   },
-   {
-    "line": 136,
-    "text": [
-     "// INFERRED: target tests the member at +0x1cc (exeThread in script/ScriptContext.h) and calls lua_sethook(L, hook 005ae230, LUA_MASKCOUNT, 1000)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/script/sp_counted_impl_pdPropertiesMethods.cpp": {
   "source": "rebuild/2008-06/native-classes/TmplInst_0040d690.cpp",
   "build": {
@@ -27617,41 +27520,6 @@
    "profile": "vendor",
    "flags": "/O2 /GS- /EHsc /MD"
   }
- },
- "rebuild/2008-06/layout/client/network/FilePacketLogger_OnAttach.cpp": {
-  "source": "rebuild/2008-06/native-classes/FilePacketLoggerOnAttach_004aae80.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
-     "// 004aae80 (26 B): FilePacketLogger::OnAttach(RakPeerInterface*) = PacketLogger::OnAttach(peer) [call 0x645830] then the virtual at vftable"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/FilePacketLogger_WriteLog_UserIDTOString.cpp": {
-  "source": "rebuild/2008-06/native-classes/FilePacketLoggerRecovery_004aae00.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// ~FilePacketLogger (004ab7f0) now defined in NetworkClientServer2008Peer.cpp (inlines into the deleting dtor)."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/network/PlayersFinder_findPlayers.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_004125d0.cpp",
@@ -31199,41 +31067,6 @@
     "text": [
      "// STOPGAP: CRobloxWnd::createRenderDevice (fn_0045ba90) with defined state globals (fixes cmp [0], edi crash)",
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/DataModelContentDescriptors.cpp": {
-  "source": "rebuild/2008-06/native-classes/DataModelContentDescriptors.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/datamodel-2008 /I{headers}/variants/instance-ancestor-inline /I{headers}/variants/slingshot-load"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/datamodel-2008 /I{headers}/variants/instance-ancestor-inline /I{headers}/variants/slingshot-load",
-     "// 2008-06 DataModel content functions and their reflection descriptors, initializers 007f3470 get, 007f34a0 GetObjects,",
-     "// 007f34d0 Load, 007f3500 Save, 007f3530 HttpGet, 007f35b0 ClearContent, 007f3610 SetMessage, 007f3640 ClearMessage, 007f3670 SetMessageBrickCount (push order right to left = security, \"url\", name, 8-byte member pointer). AnyCaller = 1.",
-     "// from DataModelRecovery_00579c10.cpp."
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// 00579db0"
-    ]
-   },
-   {
-    "line": 35,
-    "text": [
-     "// 00579f70"
-    ]
-   },
-   {
-    "line": 47,
-    "text": [
-     "// 00579c10"
     ]
    }
   ]
@@ -35374,12 +35207,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/SleepStage_stepWorldBody.cpp": {
-  "source": "rebuild/2008-06/native-classes/SleepStageSub0064c8a0.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/runsvc /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModel_onDescendentAdded.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_00578c20.cpp",
@@ -39198,49 +39025,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /U_RELEASEASSERT"
   }
- },
- "rebuild/2008-06/layout/client/app/humanoid/HumanoidStateColors.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_HumanoidState.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world",
-     "// =============================================================================",
-     "// HumanoidState.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/HumanoidState.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 54,
-    "text": [
-     "// 006439b0 (registry func_006439b0; declared INFERRED in humanoid/HumanoidState.h; callers tipped 00643a30 and"
-    ]
-   },
-   {
-    "line": 86,
-    "text": [
-     "// INFERRED: the donor v8tree/Instance.h defines isDescendentOf inline (first level `ancestor == parent`, then the"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/System_alignedMalloc.cpp": {
   "sources": [
