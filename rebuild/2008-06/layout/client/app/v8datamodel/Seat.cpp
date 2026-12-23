@@ -9,6 +9,7 @@
 #include <G3D/System.h>
 #include <boost/bind.hpp>
 #include "v8datamodel/SpawnerService.h"
+#include "v8datamodel/Workspace.h"
 
 namespace RBX
 {
@@ -226,4 +227,27 @@ extern "C" Local_0063c870* fn_0063c870(Local_0063c870* out, int a, int b, int c,
     out->d = tmp.pad[3];
     out->e = d;
     return out;
+}
+
+// ---- merged from SeatTouched.cpp ----
+namespace RBX
+{
+	void Seat::onEvent_seatTouched(boost::shared_ptr<Instance> other)
+	{
+		if (G3D::System::getLocalTime() - sleepTime > 3.0 && !weld)
+		{
+			if (Instance* parent = other->getParent())
+			{
+				Humanoid* humanoid = Humanoid::modelIsCharacter(parent);
+				if (humanoid && humanoid->getTorso() && !humanoid->getDead() && !humanoid->getSit()
+					&& Workspace::contextInWorkspace(humanoid->getTorso()) && Workspace::contextInWorkspace(this))
+				{
+					humanoidSeated.disconnect();
+					seatCharacter(humanoid);
+					humanoid->setSit(true);
+					humanoidSeated = Humanoid::event_Seated.connect(humanoid, boost::bind(&Seat::onEvent_humanoidSeated, this, _1), 10);
+				}
+			}
+		}
+	}
 }
