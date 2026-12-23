@@ -20,9 +20,9 @@ overlay it at compile time.
 
 ## Names and paths
 
-No 2008 PDB exists, so folder and file names are inferred. A name that rests on evidence outside the
+No 2008 PDB exists, so folder and file names are inferred. Where a 2007 client PDB lists a source file, the unit
+follows that path and file name. A name that rests on evidence outside the
 binary is marked `// INFERRED:`. Hex numbers in comments are addresses in the 2008-06 binary.
-Units whose only evidence is an address keep a temporary name (`func_<addr>`, `AutoRecover_<addr>`,
-`...ExtraA`) until their role is known.
+Units whose only evidence is an address keep a temporary name (`func_<addr>`, `Class__<addr>`) until their role is known.
 
 This is a recovery of the shipped binary, not the original repository.
