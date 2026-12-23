@@ -7,7 +7,7 @@
 //   Path    : rebuild/2008-06/layout/client/app/v8datamodel/MetadataContainersLifetime.cpp
 //
 // Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an
+// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
 // original source file. Each function in it compiles to bytes identical to the 2008-06
 // binary (same compiler and flags, relocations compared). Not a source-only client, a
 // server match or a runtime gate.
