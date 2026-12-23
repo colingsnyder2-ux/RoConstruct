@@ -198,9 +198,7 @@ client_app_gui_MenuItem.cpp.obj
 client_app_gui_ProfanityFilter.cpp.obj
 client_app_gui_ScoreHud.cpp.obj
 client_app_gui_Widget.cpp.obj
-client_app_gui_StdMap_String_MapStringInt_Buynode.cpp.obj
 client_app_gui_shared_ptr_at.cpp.obj
-client_app_gui_StdVector_VectorString_insertN.cpp.obj
 client_app_humanoid_FallingDown.cpp.obj
 client_app_humanoid_GettingUp.cpp.obj
 client_app_humanoid_HumanoidCamera.cpp.obj
@@ -226,7 +224,6 @@ client_app_script_BoostThreadStartup.cpp.obj
 client_app_script_Bridge_registerClass.cpp.obj
 client_app_script_CRobloxApp.cpp.obj
 client_app_util_Creator_create.cpp.obj
-client_app_script_FunctionRef.cpp.obj
 client_app_script_FunctionRef_ctor.cpp.obj
 client_app_script_LuaArguments_push.cpp.obj
 client_app_script_LuaBridgeClassNames.cpp.obj
@@ -353,7 +350,6 @@ client_app_v8datamodel_LuaPush.cpp.obj
 client_app_v8datamodel_MetadataClassesLifetime.cpp.obj
 client_win_MetadataMemberLookup.cpp.obj
 client_app_util_FileVersionInfo.cpp.obj
-client_rendering_rbxogre_MovableObject_isInScene.cpp.obj
 client_app_v8datamodel_NamMap_dtor.cpp.obj
 client_app_v8datamodel_NameConstants.cpp.obj
 client_app_v8datamodel_NameConstantsB.cpp.obj
@@ -414,7 +410,6 @@ client_app_reflection_SignalMap.cpp.obj
 client_app_util_SoundClassNames.cpp.obj
 client_app_v8datamodel_SparklesEffect.cpp.obj
 client_app_v8datamodel_SubchatC.cpp.obj
-client_app_util_MoveRelative.cpp.obj
 libraries_xtp_RobloxBuild_ReportControl_CXTPReportRowsMethods.cpp.obj
 client_app_reflection_TypedPropertyDescribedBaseString.cpp.obj
 client_app_reflection_TypedPropertyDescriptor.cpp.obj
@@ -835,7 +830,6 @@ client_app_v8world_Mechanism.cpp.obj
 client_app_v8world_MechanismTrackerStop.cpp.obj
 client_app_v8world_MotorJoint.cpp.obj
 client_app_v8world_MultiJoint.cpp.obj
-client_app_util_Notifier_raise.cpp.obj
 client_app_util_Notifier_raise_World.cpp.obj
 client_app_v8world_Primitive.cpp.obj
 client_app_v8world_PrimitiveMethods.cpp.obj
@@ -1158,7 +1152,6 @@ client_win_StdList_SignatureDescriptorItem_Buynode.cpp.obj
 client_win_BoostSlot_String.cpp.obj
 client_win_CRobloxWnd_notifyResize.cpp.obj
 client_win_RBX_0DxUserInput.cpp.obj
-client_win_StdVector_NativeRobloxPart_insertN.cpp.obj
 libraries_g3d_source_contrib_ifsbuilder_ifsmodel.cpp.obj
 client_app_util_HttpTransportState.cpp.obj
 libraries_g3d_source_g3dcpp_vector3.cpp.obj
