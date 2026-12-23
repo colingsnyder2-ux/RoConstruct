@@ -134,24 +134,6 @@ namespace RBX
 			signature.addArgument(Name::declare(arg3Name, -1), Type::singleton<typename Arg3>(), default3);
 		}
 
-#ifdef NATIVE_DHTMLWINDOW_PENDING
-		template<typename Class, typename Function>
-		void BoundFuncDesc<Class, Function, 3>::execute(DescribedBase* instance, Arguments& arguments) const
-		{
-			Value arg1 = default1;
-			arguments.get(1, arg1);
-			Value arg2 = default2;
-			arguments.get(2, arg2);
-			Value arg3 = default3;
-			arguments.get(3, arg3);
-
-			Class* o = dynamic_cast<Class*>(instance);
-			if (!o)
-				throw std::bad_cast();
-
-			call<typename result_type>(o, arguments.returnValue, arg1, arg2, arg3);
-		}
-#endif
 	}
 }
 

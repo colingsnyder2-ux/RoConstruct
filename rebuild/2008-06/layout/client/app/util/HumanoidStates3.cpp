@@ -126,49 +126,6 @@ void MovingNoPhysicsBase::onTorsoAncestryChanged()
         release();
 }
 
-#ifdef NATIVE_MOVING_NO_PHYSICS_ONSTEP_PENDING
-void MovingNoPhysicsBase::applyFloorImpulse(float dt)
-{
-    Body* body = getHumanoid()->getRootBody();
-    if (!body)
-        return;
-    Primitive* floor = getFloorPrimitive();
-    if (!floor)
-        return;
-    float mass = std::min(body->getBranchMass(), floor->getBody()->getBranchMass());
-    static const G3D::Vector3 kmsGravity(0.0f, -9.81f, 0.0f);
-    G3D::Vector3 impulse(0.0f, Units::kmsAccelerationToRbx(kmsGravity).y * mass * dt * 0.5f, 0.0f);
-    floor->getBody()->accumulateImpulse(impulse, floorTouchInWorld);
-}
-
-void MovingNoPhysicsBase::onStep(float dt, Controller* controller)
-{
-    Primitive* primitive = getHumanoid()->getTorsoPrimitive();
-    if (!primitive)
-        return;
-    Velocity floorVelocity = getFloorVelocity(dt);
-    G3D::Vector3 walk = computeWalkVelocity();
-    float altitude = getDesiredAltitude() - 0.1f;
-    G3D::Vector3 velocity = floorVelocity.linear + walk;
-    float error = altitude - frame.translation.y;
-    if (fabs(error) > 0.025f)
-        velocity.y += G3D::sign(error);
-    frame.translation += velocity * dt;
-    if (getHumanoid()->getStrafe())
-        Math::rotateAboutYLocal(frame, getHumanoid()->getWalkRotationalVelocity() * 16.0f * dt); // getter 005d7500 (Humanoid2008.h)
-    else if (velocity.xz() != G3D::Vector2(0.0f, 0.0f))
-    {
-        Humanoid* humanoid = getHumanoid();
-        Math::rotateAboutYLocal(frame, Math::radWrap(Math::getHeading(velocity) - humanoid->getTorsoHeading()) * 8.0f * dt);
-    }
-    primitive->setCoordinateFrame(frame);
-    if (!velocity.isZero())
-        primitive->setVelocity(Velocity(velocity));
-    if (speedSettled())
-        Humanoid::event_Running.fire(getHumanoid(), velocity.length());
-    applyFloorImpulse(dt);
-}
-#endif
 
 RunningNoPhysics::RunningNoPhysics(Humanoid* humanoid)
     : Base(humanoid)

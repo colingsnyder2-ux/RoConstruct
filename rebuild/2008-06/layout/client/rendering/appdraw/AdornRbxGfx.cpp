@@ -353,20 +353,6 @@ namespace RBX
 		return subEntity;
 	}
 
-#ifdef NATIVE_ADORN_ADDMESH_PENDING
-	// The body below is the evidence-backed shape for when both land (names INFERRED: setSubMesh / mTransform).
-	void AdornRbxGfx::addMesh(const Ogre::MeshPtr& mesh, const Ogre::Matrix4& transform, const Ogre::MaterialPtr& material)
-	{
-		for (int i = 0; i < mesh->getNumSubMeshes(); ++i)
-		{
-			Ogre::RbxSubEntity* subEntity = allocateSubEntity();
-			subEntity->setSubMesh(mesh->getSubMesh(i));
-			subEntity->mTransform = transform;
-			subEntity->setMaterial(material);
-			entity->func_0067da50(subEntity);
-		}
-	}
-#endif
 
 	namespace LDraw2Lua { std::string resolveMapPath(const char* path); }
 

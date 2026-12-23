@@ -154,13 +154,3 @@ CString CVersionInfo::GetFileVersionAsString()
 // CFileVersionInfo.h: it is built only with NATIVE_APPUNIT468_PENDING against a generated header copy (proposal).
 // A codegen analog: names follow the native header, not the original source.
 
-#ifdef NATIVE_APPUNIT468_PENDING
-// @0046a4f0 ?Create@CFileVersionInfo@@QAEHPAUHINSTANCE__@@@Z
-BOOL CFileVersionInfo::Create(HMODULE hModule)
-{
-    TCHAR szPath[500];
-    GetModuleFileName(hModule, szPath, 500);
-    CString strPath(szPath);
-    return Create(strPath);
-}
-#endif

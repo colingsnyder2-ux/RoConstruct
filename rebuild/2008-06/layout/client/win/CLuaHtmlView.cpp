@@ -23,10 +23,6 @@ CLuaHtmlView::Binder::PropBinding::PropBinding(boost::shared_ptr<RBX::Instance> 
 {
     // 0042c630: slot 0042b9a0, SignalDesc connect 0042b680 with group 10,
     // scoped_connection assignment 00595540.
-#ifdef NATIVE_LUAHTMLBINDER2008_PENDING
-    connection = RBX::Instance::event_propertyChanged.connect(
-        instance.get(), boost::bind(&Binder::onPropertyChanged, _1, boost::cref(descriptor), binder), 10);
-#endif
 }
 
 std::string CLuaHtmlView::Binder::PropBinding::getValue() const

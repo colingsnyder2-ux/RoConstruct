@@ -30,22 +30,6 @@
 #include <memory>
 #include "RbxGraphics/Adorn2008.h"   // complete RBX::Adorn for the virtual delete in releaseRenderer
 
-#ifdef NATIVE_CROBLOXWND_GETMETRIC_PENDING
-#include <OgreSceneManager.h>
-#include <OgreStringConverter.h>
-#include <OgreEntity.h>
-#include "OgreRbxNode/RbxSceneNode2008.h"
-#include "OgreRbx/RbxEntity2008.h"
-#include "RbxGraphics/AdornRbxGfx2008.h"
-#include "CRenderSettings.h"
-#include "reflection/enumconverter.h"
-#include "util/Utilities.h"
-#include <stdio.h>
-extern bool nativeShadowThrottle;             // 00962f64 (defined in OgreRbxEntity.cpp)
-namespace RBX { extern bool shadowsEnabled; } // 0096de64 (INFERRED name, pbb-surface-profile/RenderLib/ViewBase2008.h)
-// INFERRED placeholder: 004d71b0 (`mov al, [0094065c]; ret`), the getter paired with the ViewRbxGfx setter 004d71a0
-bool sub_004d71b0();
-#endif
 
 // INFERRED: a scope object of one Stopwatch pointer. 0045beb0 stores the stopwatch address in its frame, ticks it
 class StopwatchScope
@@ -133,89 +117,6 @@ void CRobloxWnd::shutdownGraphics()
 	}
 }
 
-#ifdef NATIVE_CROBLOXWND_GETMETRIC_PENDING
-std::string CRobloxWnd::getMetric(const std::string& name) const
-{
-	if (name == "graphicsMode")
-		return RBX::Reflection::EnumDesc<CRenderSettings::GraphicsMode>::singleton().convertToString(
-		reinterpret_cast<const CRenderSettings::GraphicsMode&>(mode_5c));
-	if (name == "FRM") {
-		if (!visualEngine)
-			return "N/A";
-		if (!nativeShadowThrottle)
-			return "Off";
-		if (visualEngine->frameHistory.getCount() < 30)
-			return "Pending";
-		std::string unused1, unused2, unused3; // three locals the target constructs and destroys unused
-		Ogre::FrameHistory::Frame* frame = visualEngine->frameHistory.get(0);
-		int visible = (int)frame->values[0];
-		int rendered = (int)frame->values[1];
-		int reduction = visible > 0 ? (int)((1.0f - (float)rendered / visible) * 100.0f) : 0;
-		int subEntities = 0;
-		Ogre::SceneNode* root = visualEngine->sceneManager->getRootSceneNode();
-		for (int i = 0; i < root->numChildren(); ++i) {
-			if (Ogre::RbxSceneNode* node = dynamic_cast<Ogre::RbxSceneNode*>(root->getChild(i)))
-				subEntities += dynamic_cast<Ogre::RbxEntity*>(node->getAttachedObject(0))->getNumSubEntities();
-		}
-		char buffer[128];
-		sprintf(buffer, "On  %2d%% r=%d v=%d w=%d", reduction, rendered, visible, subEntities);
-		return buffer;
-	}
-	if (name == "Shadows") {
-		if (!visualEngine)
-			return "?";
-		if (!RBX::shadowsEnabled)
-			return "Off";
-		return "On  #casters=" + Ogre::StringConverter::toString((int)visualEngine->sceneManager->mShadowCasterList.size());
-	}
-	if (name == "antiAliasing") {
-		if (!visualEngine)
-			return "N/A";
-		std::string result;
-		switch (visualEngine->antialiasing) {
-			case 1: result = "On"; break;
-			case 2: result = "Off"; break;
-		}
-		return result;
-	}
-	if (name == "bevels") {
-		if (!visualEngine)
-			return "N/A";
-		return sub_004d71b0() ? "On" : "Off";
-	}
-	if (name == "videoMemory") {
-		int memory = Ogre::getVideoMemory();
-		return RBX::StringConverter<int>::convertToString(memory);
-	}
-	if (name == "GfxTime") {
-		if (!visualEngine)
-			return "?";
-		float ms;
-		if (nativeShadowThrottle) {
-			if (visualEngine->frameHistory.getCount() == 0)
-				return "??";
-			ms = visualEngine->frameHistory.get(0)->time;
-		} else {
-			ms = (float)slot_b0->getRenderStats().cpuRenderTotal.elapsedTime() * 1000.0f;
-		}
-		float fps = 1000.0f;
-		if (ms >= 1.0f)
-			fps /= ms;
-		char buffer[256];
-		sprintf(buffer, "%.1fms (%.1ffps)", ms, fps);
-		return buffer;
-	}
-	if (name == "Particles") {
-		if (!visualEngine)
-			return "N/A";
-		RBX::AdornRbxGfx* adorn = dynamic_cast<RBX::AdornRbxGfx*>(slot_b4.get());
-		if (!adorn)
-			return "N/A";
-		return Ogre::StringConverter::toString(adorn->particleCount);
-	}
-	return "";
-}
-#endif
 
 // (was NATIVE_CROBLOXWND_MEMBER_DECLS_PENDING: CRobloxView.h now declares these members)
 // Proposal for its owner, inside CRobloxWnd (names INFERRED from the bodies; measured against a scratch header copy

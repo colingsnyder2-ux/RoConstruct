@@ -35,6 +35,4 @@ namespace RBX
 		&Sky::drawCelestialBodies,
 		Reflection::PropertyDescriptor::STANDARD);
 
-#ifdef NATIVE_SKY_PENDING
-#endif
 }

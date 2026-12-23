@@ -58,8 +58,6 @@ void PartInstance::primitivesToParts(const G3D::Array<Primitive*>& primitives, G
     }
 }
 
-#ifndef NATIVE_PART_INSTANCE_EXTERNAL_DESTRUCTOR
-#endif
 }
 
 template class RBX::ComputeProp<RBX::Part,RBX::PartInstance>;

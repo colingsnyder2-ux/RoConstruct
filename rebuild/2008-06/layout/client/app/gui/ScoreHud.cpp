@@ -49,11 +49,6 @@ namespace RBX
 	{
 	}
 
-#ifdef NATIVE_SCOREHUD_PENDING
-	void ScoreHud::onEvent(const Instance*, ChildRemoved)
-	{
-	}
-#endif
 
 	void ScoreHud::onEvent(const Instance*, ChildAdded)
 	{

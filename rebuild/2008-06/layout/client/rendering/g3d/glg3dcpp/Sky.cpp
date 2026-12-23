@@ -43,22 +43,6 @@ namespace RBX
 	DescribedCreatable<C, D, N>::DescribedCreatable()
 		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
-#ifdef NATIVE_SKY_PENDING
-	// Needs ContentId::fromAssets(const char*) (proposal for util/ContentProvider.h).
-	Sky::Sky()
-		: drawCelestialBodies(true),
-		numStars(3000)
-	{
-		setName("Sky");
-
-		skyUp = ContentId::fromAssets("Sky\\null_plainsky512_up.jpg");
-		skyLf = ContentId::fromAssets("Sky\\null_plainsky512_lf.jpg");
-		skyRt = ContentId::fromAssets("Sky\\null_plainsky512_rt.jpg");
-		skyBk = ContentId::fromAssets("Sky\\null_plainsky512_bk.jpg");
-		skyFt = ContentId::fromAssets("Sky\\null_plainsky512_ft.jpg");
-		skyDn = ContentId::fromAssets("Sky\\null_plainsky512_dn.jpg");
-	}
-#endif
 
 	// testImage body here is INFERRED from the three size-compare throws in 005eaef0 (width, height, channels vs the first image).
 

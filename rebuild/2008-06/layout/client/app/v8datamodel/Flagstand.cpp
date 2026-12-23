@@ -59,11 +59,6 @@ struct NativeFlagFamilyLayout
 		return offsetof(RBX::FlagStand, teamColor) - offsetof(RBX::FlagStand, standTouched);
 	}
 	static size_t connectionSize() { return sizeof(boost::signals::scoped_connection); }
-#ifdef NATIVE_FLAGSTAND_LAYOUT
-	typedef char StandTouched[offsetof(RBX::FlagStand, standTouched) == 0x3e8 ? 1 : -1];
-	typedef char TeamColor[offsetof(RBX::FlagStand, teamColor) == 0x3fc ? 1 : -1];
-	typedef char Size[sizeof(RBX::FlagStand) == 0x41c ? 1 : -1];
-#endif
 };
 
 size_t nativeFlagStandTeamColorAfterConnection() { return NativeFlagFamilyLayout::teamColorAfterConnection(); }

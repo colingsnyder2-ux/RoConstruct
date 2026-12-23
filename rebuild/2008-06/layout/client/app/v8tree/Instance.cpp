@@ -56,96 +56,7 @@
 #include "script/Script.h"
 #include "v8datamodel/Camera.h"
 
-#ifdef NATIVE_INSTANCE_FROMXMLROOT_DECLARED
-namespace RBX
-{
-	static inline XmlElement* toNewXmlRoot(Instance* instance)
-	{
-		XmlElement* root = SerializerV2::newRootElement();
-		root->addChild(instance->write());
-		return root;
-	}
 
-	boost::shared_ptr<Instance> Instance::clone()
-	{
-		boost::scoped_ptr<XmlElement> root(toNewXmlRoot(this));
-		return fromXmlRoot(root.get());
-	}
-}
-#endif
-
-#ifdef NATIVE_INSTANCE_SETPARENT_DECLARED
-#include <G3D/format.h>
-#include <stdexcept>
-#include <algorithm>
-
-namespace RBX
-{
-
-	// INFERRED: 0055a8f0 raises ChildAdded; mirror of the canonical layout.
-	struct ChildAdded {
-		const boost::shared_ptr<Instance> child;
-		ChildAdded(Instance* value) : child(shared_from_out_of_line(value)) {}
-		ChildAdded(const ChildAdded&); // 004116f0
-	};
-
-	// INFERRED: 0055a8f0 raises ChildRemoved; same single-shared_ptr layout.
-	struct ChildRemoved {
-		const boost::shared_ptr<Instance> child;
-		ChildRemoved(Instance* value) : child(shared_from_out_of_line(value)) {}
-		ChildRemoved(const ChildRemoved&); // 004116f0
-	};
-
-	// INFERRED: the original TU had this inline; defining it here lets the optimizer
-	// keep oldParent in ECX across the `contains` call in setParent (byte-exact codegen).
-
-	void Instance::setParent(Instance* newParent)
-	{
-		Instance* previousParent = parent;
-		if (newParent == previousParent)
-			return;
-		if (this == newParent) {
-			std::string message = G3D::format("Attempt to set %s as its own parent", getFullName().c_str());
-			throw std::runtime_error(message);
-		}
-		if (isAncestorOf(newParent)) {
-			std::string message = G3D::format("Attempt to set parent of %s to %s results in circular reference",
-				getFullName().c_str(), newParent->getFullName().c_str());
-			throw std::runtime_error(message);
-		}
-		boost::shared_ptr<Instance> oldParent = shared_from_out_of_line(previousParent);
-		boost::shared_ptr<Instance> self = shared_from_this();
-		if (oldParent) {
-			if (!oldParent->contains(newParent))
-				signalDescendentRemoving(self, oldParent.get(), newParent);
-			oldParent->onChildRemoving(this);
-			boost::shared_ptr<std::vector<boost::shared_ptr<Instance> > >& c = oldParent->children.write();
-			c->erase(std::find(c->begin(), c->end(), self));
-			if (c->size() == 0)
-				oldParent->children.reset();
-			parent = 0;
-			event_childRemoved.fire(oldParent.get(), self);
-			oldParent->Notifier<Instance, ChildRemoved>::raise(ChildRemoved(this));
-			oldParent->onChildRemoved(this);
-			if (oldParent->numChildren() == 0)
-				oldParent->onLastChildRemoved();
-		}
-		if (newParent)
-			newParent->children.write()->push_back(self);
-		parent = newParent;
-		if (newParent) {
-			newParent->onChildAdded(this);
-			if (!newParent->contains(oldParent.get()))
-				signalDescendentAdded(this, newParent, oldParent.get());
-			newParent->Notifier<Instance, ChildAdded>::raise(ChildAdded(this));
-			event_childAdded.fire(newParent, self);
-		}
-		onAncestorChanged(AncestorChanged(this, oldParent.get(), newParent));
-		raisePropertyChanged(propParent);
-	}
-
-} // namespace RBX
-#endif
 
 #ifdef DEFINE_PENDING
 #include "v8datamodel/MergeBinder2008.h"  // IReferenceBinder (announceID slot 0)
@@ -344,13 +255,6 @@ namespace RBX
 
 struct NativeSeatLayout
 {
-#ifdef NATIVE_SEAT_LAYOUT
-	typedef char SeatTouched[offsetof(RBX::Seat, seatTouched) == 0x3e8 ? 1 : -1];
-	typedef char HumanoidSeated[offsetof(RBX::Seat, humanoidSeated) == 0x3fc ? 1 : -1];
-	typedef char SleepTime[offsetof(RBX::Seat, sleepTime) == 0x410 ? 1 : -1];
-	typedef char Weld[offsetof(RBX::Seat, weld) == 0x418 ? 1 : -1];
-	typedef char Size[sizeof(RBX::Seat) == 0x43c ? 1 : -1];
-#endif
 	static size_t partSize() { return sizeof(RBX::PartInstance); }
 };
 
@@ -480,13 +384,11 @@ namespace RBX
 
 }
 
-#ifndef NATIVE_INSTANCE_EXTERNAL_CREATE_CHILD
 boost::shared_ptr<RBX::Instance> RBX::Instance::createChild(const Name& className)
 {
 	return AbstractFactoryProduct::create(className);
 }
 
-#endif
 
 namespace RBX
 {
@@ -566,7 +468,6 @@ namespace RBX
 	}
 }
 
-#ifndef NATIVE_INSTANCE_EXTERNAL_BASE_CALLBACKS
 void RBX::Instance::setName(const std::string& value) {
 	if (name != value) {
 		name = value;
@@ -574,7 +475,6 @@ void RBX::Instance::setName(const std::string& value) {
 	}
 }
 
-#endif
 
 bool RBX::Instance::askAddChild(const Instance*) const { return false; }
 bool RBX::Instance::askSetParent(const Instance*) const { return false; }
@@ -583,9 +483,7 @@ void RBX::Instance::onChildAdded(Instance*) {}
 void RBX::Instance::onChildRemoving(Instance*) {}
 void RBX::Instance::onChildRemoved(Instance*) {}
 void RBX::Instance::onLastChildRemoved() {}
-#ifndef NATIVE_INSTANCE_EXTERNAL_BASE_CALLBACKS
 void RBX::Instance::onServiceProvider(const ServiceProvider*, const ServiceProvider*) {}
-#endif
 
 void RBX::Instance::onChildChanged(Instance* instance, const PropertyChanged& event)
 {

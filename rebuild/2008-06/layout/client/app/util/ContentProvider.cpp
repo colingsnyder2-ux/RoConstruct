@@ -111,7 +111,6 @@ namespace RBX
 
 namespace RBX
 {
-#ifndef NATIVE_CONTENT_PROVIDER_TYPES_ONLY
 	void readContent(RequestCallback, RequestResult, boost::shared_ptr<const std::string>);
 	worker_thread::work_result ContentProvider::processRequests()
 	{
@@ -161,7 +160,6 @@ namespace RBX
 	{
 		requestProcessor->join();
 	}
-#endif
 }
 
 // Explicit instantiations: they give this file the same symbols as the original object,

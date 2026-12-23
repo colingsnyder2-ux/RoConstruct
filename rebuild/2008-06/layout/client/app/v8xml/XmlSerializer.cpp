@@ -630,12 +630,5 @@ hash:
 // util/Handle.h owner removes the declaration.
 // Not instantiated here: the other copies (_Lbound 0057c270, insert 0057cc20 / 0057cb30) are COMDAT twins of
 // 00496560 / 00498b20 / 00498300, already exact in GuidRegistryConstructor.cpp (registry twin naming).
-#ifdef NATIVE_INSTANCEHANDLE_IMPLICIT_DTOR
-#include <map>
-#include "util/Handle.h"
-
-template std::_Tree<std::_Tmap_traits<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,std::allocator<std::pair<RBX::InstanceHandle const ,int> >,0> >::iterator std::_Tree<std::_Tmap_traits<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,std::allocator<std::pair<RBX::InstanceHandle const ,int> >,0> >::erase(std::_Tree<std::_Tmap_traits<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,std::allocator<std::pair<RBX::InstanceHandle const ,int> >,0> >::const_iterator); // 00413d70
-template void std::_Tree<std::_Tmap_traits<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,std::allocator<std::pair<RBX::InstanceHandle const ,int> >,0> >::_Erase(std::_Tree<std::_Tmap_traits<RBX::InstanceHandle,int,std::less<RBX::InstanceHandle>,std::allocator<std::pair<RBX::InstanceHandle const ,int> >,0> >::_Nodeptr); // 00414370
-#endif
 
 template class std::map<std::string, std::string>;

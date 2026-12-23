@@ -78,7 +78,6 @@ namespace RBX
 
 #pragma warning (push)
 #pragma warning (disable : 4355) // 'this' : used in base member initializer list
-#ifndef NATIVE_MODELINSTANCE_SPLIT_DEFS // tl: ModelInstance::ModelInstance() defined in its per-function obj / modelinstance_2.cpp (LNK4006 dup cut)
 	ModelInstance::ModelInstance()   // 00585630 (counted by model-vector-lifetime-trial.json)
 		: Base("Model"),
 		  modelInPrimary(),
@@ -94,7 +93,6 @@ namespace RBX
 			physicalCharacterHacked = true;
 		}
 	}
-#endif
 #pragma warning (pop)
 
 	ModelInstance::~ModelInstance()   // 00584790 (counted by model-vector-lifetime-trial.json)
@@ -119,13 +117,11 @@ namespace RBX
 		return e;
 	}
 
-#ifndef NATIVE_MODELINSTANCE_SPLIT_DEFS // tl: Extents::negativeInfiniteExtents defined in its per-function obj / modelinstance_2.cpp (LNK4006 dup cut)
 	const Extents& Extents::negativeInfiniteExtents()
 	{
 		static Extents e;
 		return e;
 	}
-#endif
 
 	void ModelInstance::onExtentsChanged() const   // 00583a20
 	{
@@ -183,7 +179,6 @@ namespace RBX
 		return NULL;
 	}
 
-#ifndef NATIVE_MODELINSTANCE_SPLIT_DEFS // tl: ModelInstance::updatePrimaryPart defined in its per-function obj / modelinstance_2.cpp (LNK4006 dup cut)
 	void ModelInstance::updatePrimaryPart(PartInstance* set) const   // 00583a40
 	{
 		if (primaryPart == set)
@@ -209,7 +204,6 @@ namespace RBX
 			primaryPart = NULL;
 		}
 	}
-#endif
 
 	// inline (tail-recursive) Instance::isDescendentOf (set->parent compared with this as `cmp ebp, ecx`, parent NULL
 	// test, then the out-of-line 00422ae0), reproduced by the file-local helper below.
@@ -298,7 +292,6 @@ namespace RBX
 
 	// 00584100 (placeholder func_00584100; primaryPartProp getter of the initializer 007f3dd0, IPrimaryPart thunk
 	// 00584b10 jumps here).
-#ifndef NATIVE_MODELINSTANCE_SPLIT_DEFS // tl: ModelInstance::getPrimaryPartInternal defined in its per-function obj / modelinstance_2.cpp (LNK4006 dup cut)
 	PartInstance* ModelInstance::getPrimaryPartInternal() const
 	{
 		if (primaryPart)
@@ -329,14 +322,12 @@ namespace RBX
 		updatePrimaryPart(biggestPart);
 		return biggestPart;
 	}
-#endif
 
 	// tool/DragUtilities.h has no 2008 declaration of it.
 	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output); // 0060f340
 
 	// Extents::zero / negativeInfiniteExtents (00583860 / 00583920 are their COMDAT bodies; proposal).
 	// DragUtilities::getPrimitivesConst.
-#ifndef NATIVE_MODELINSTANCE_SPLIT_DEFS // tl: ModelInstance::computeLocalGridExtents defined in its per-function obj / modelinstance_2.cpp (LNK4006 dup cut)
 	Extents ModelInstance::computeLocalGridExtents() const
 	{
 		std::vector<Primitive*> primitives;
@@ -354,7 +345,6 @@ namespace RBX
 
 		return primitives.size() > 0 ? answer : Extents::zero();
 	}
-#endif
 
 	Extents ModelInstance::computeWorldGridExtents() const   // 00583c90
 	{
@@ -423,7 +413,6 @@ namespace RBX
 		}
 	}
 
-#ifndef NATIVE_MODELINSTANCE_SPLIT_DEFS // tl: ModelInstance::render3dSelect defined in its per-function obj / modelinstance_2.cpp (LNK4006 dup cut)
 	void ModelInstance::render3dSelect(Adorn* adorn, SelectState selectState)   // 00583da0 (Part ctor 00583980)
 	{
 		Extents localExtents = getExtentsLocal();
@@ -433,7 +422,6 @@ namespace RBX
 		Part part(Part::BLOCK_PART, localExtents.size(), G3D::Color3::white(), location);
 		Draw::selectionBox(part, adorn, selectState);
 	}
-#endif
 
 	void ModelInstance::onCameraNear(float distance)   // 005843c0
 	{

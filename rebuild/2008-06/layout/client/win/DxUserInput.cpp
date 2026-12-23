@@ -14,12 +14,6 @@
 // vs 0x170, the native RunService header places that Notifier differently); also built here: DxCriticalSection 004328c0
 // (exact). postEvent / processKeyboard (needs CMainFrame member +0x104) / processMouse / 00468b90 / 00467d50 stay open.
 // (the last two lines of the old list: 004690f0 is no longer open)
-#ifdef NATIVE_DXUSERINPUT_KEYBOARD_PENDING
-// processKeyboard 004681b0 reads CMainFrame::state104 (+0x104) of the application main window. Included first, as
-// the CMainFrame units do: the XTP headers need the windows.h min / max macros, which G3D/g3dmath.h (48, `#undef min`)
-// and G3D/platform.h (NOMINMAX around windows.h) remove (XTPVC50Helpers.h 542 C3861 'min' / 'max' gone).
-#include "CMainFrame.h"
-#endif
 #include "util/DxUserInput.h"
 #include "v8datamodel/DataModel.h"
 #include "util/Object.h"
@@ -375,59 +369,6 @@ namespace RBX
 	// line after the return. Rejected: a materialized `same` bool / BYTE flags / char character (714 B, frame
 	// 0xa03c), `accel.key == vk : accel.key == (char)ch` ternary of comparisons (756 B, sete), a found-index loop
 	// (759 B), and `if (vk != VK_SNAPSHOT) {...} else post` (723 B, more diff lines).
-#ifdef NATIVE_DXUSERINPUT_KEYBOARD_PENDING
-	void DxUserInput::processKeyboard()
-	{
-		DWORD count = 0x800;
-		DxDeviceObjectData data[0x800];
-		{
-			CComCritSecLock<DxCriticalSection> lock(mutex);
-			if (!readDeviceData(data, &count, keyboard))
-			{
-				keyboardAcquired = false;
-				return;
-			}
-		}
-		DataModel::Lock lock(dataModel);
-		for (DWORD i = 0; i < count; ++i)
-		{
-			bool down = (data[i].dwData & 0x80) != 0;
-			UINT scanCode = data[i].dwOfs;
-			SDLMod mod = (SDLMod)getSDLModState(keyState);
-			SDLKey key = (SDLKey)dikToSDLKey(scanCode);
-			if (down && mainFrame)
-			{
-				static HKL layout = GetKeyboardLayout(0);
-				UINT virtualKey = MapVirtualKeyEx(scanCode, 1, layout);
-				if (!virtualKey)
-					virtualKey = sdlKeyToVirtualKey(key);
-				if (virtualKey == VK_SNAPSHOT)
-					::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(0x80fc, 1), 0);
-				else if (virtualKey == VK_F1 || virtualKey == VK_F4 || !static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd)->state104)
-				{
-					UINT character = MapVirtualKeyEx(virtualKey, 2, layout);
-					int flags = ((mod & KMOD_ALT) ? FALT : 0) | ((mod & KMOD_CTRL) ? FCONTROL : 0) | ((mod & KMOD_SHIFT) ? FSHIFT : 0);
-					bool handled = false;
-					for (unsigned int j = 0; j < numAccelerators; ++j)
-					{
-						const ACCEL& accel = accelerators[j];
-						if (accel.key == ((accel.fVirt & FVIRTKEY) ? virtualKey : (char)character)
-							&& (accel.fVirt & (FSHIFT | FCONTROL | FALT)) == flags)
-						{
-							::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(accelerators[j].cmd, 1), 0);
-							handled = true;
-							break;
-						}
-					}
-					if (handled)
-						continue;
-				}
-			}
-			UIEvent event(this, down ? UIEvent::KEY_DOWN : UIEvent::KEY_UP, key, mod);
-			postEvent(event);
-		}
-	}
-#endif
 
 	// 004685b0 (header name processMouse, called only by the Heartbeat poll
 	// 004689c0): drain up to 0x800 buffered DirectInput mouse records (readDeviceData 00467880 on the mouse at +0x178;
@@ -1024,8 +965,6 @@ void __cdecl sub_0046a100(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& 
 }
 
 // ---- merged from DxUserInput_processMessage.cpp ----
-#ifdef NATIVE_DXUSERINPUT_TOOLBOX_PENDING
-#endif
 
 namespace RBX
 {
@@ -1083,17 +1022,4 @@ namespace RBX
 		}
 	}
 
-#ifdef NATIVE_DXUSERINPUT_TOOLBOX_PENDING
-	bool DxUserInput::isToolboxEnabled()
-	{
-		CMainFrame* mainFrame = static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd);
-		if (mainFrame->state104 && getActiveDocDataModel())
-		{
-			DataModel::Lock lock(getActiveDocDataModel());
-			if (Verb* verb = getActiveDocDataModel()->getVerb("ToggleToolbox"))
-				return verb->isEnabled();
-		}
-		return true;
-	}
-#endif
 }

@@ -312,8 +312,6 @@ void RefItem::update(RBX::SelectionGroup* group)
 	SetHidden(!found);
 }
 
-#ifdef NATIVE_SCRIPTITEM_OPEN_PENDING
-#endif
 
 template<>
 std::string XItem<std::string, CXTPPropertyGridItem, RBX::Reflection::PropertyDescriptor>::readValue()

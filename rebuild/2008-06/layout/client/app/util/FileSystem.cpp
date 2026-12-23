@@ -90,7 +90,6 @@ HRESULT VistaAPIs::SHGetKnownFolderPath(REFKNOWNFOLDERID folder, DWORD flags, HA
  if(getKnownFolderPath==NULL) return E_NOTIMPL;
  return getKnownFolderPath(folder,flags,token,path);
 }
-#ifndef NATIVE_FILE_SYSTEM_APPDATA_ONLY
 std::string FileSystem::getCacheDirectory(bool create) {
  VistaAPIs apis;
  UCHAR integrity;
@@ -120,7 +119,6 @@ std::string FileSystem::getCacheDirectory(bool create) {
  if(result==S_OK) return path;
  else return "";
 }
-#endif
 std::string FileSystem::getUserAppDataDirectory(bool create, const char* subDirectory) {
  VistaAPIs apis;
  UCHAR integrity;

@@ -150,13 +150,6 @@ namespace RBX { const char* get_thread_name(); }
 
 extern CRobloxApp theApp;   // 0096dbe0 (ecx of the 00449bf0 call in 0044a170)
 
-#ifdef NATIVE_APPLEAVES2008_PENDING
-CFrameWnd* CRbxDocTemplate::CreateNewFrame(CDocument* pDoc, CFrameWnd* pOther)
-{
-	theApp.initializeFramework(true);
-	return CMultiDocTemplate::CreateNewFrame(pDoc, pOther);
-}
-#endif
 
 void CRbxPlayDocTemplate::RemoveDocument(CDocument* pDoc)
 {
