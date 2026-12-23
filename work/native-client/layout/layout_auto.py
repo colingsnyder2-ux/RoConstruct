@@ -30,6 +30,8 @@ def touched(op):
         return [op['path']]
     if op['op'] == 'merge':
         return [op['into'], op['from']]
+    if op['op'] == 'fold':
+        return [op['into'], *op['from']]
     return [f[len('rebuild/2008-06/layout/'):] if f.startswith('rebuild/2008-06/layout/') else f for f in op['files']]
 
 
@@ -53,6 +55,8 @@ def apply(op):
         run(sys.executable, str(HERE / 'layout_delete.py'), op['path'])
     elif op['op'] == 'merge':
         run(sys.executable, str(HERE / 'layout_merge.py'), op['into'], op['from'])
+    elif op['op'] == 'fold':
+        t = Path(tempfile.mkdtemp()) / 'op.json'; t.write_text(json.dumps(op)); run(sys.executable, str(HERE / 'layout_fold.py'), str(t))
     else:
         for f in op['files']:
             p = fp(f)
@@ -94,6 +98,9 @@ def blamed_objs(tag, last):
             s = str(v.get('source', k)).replace('\\', '/')
             if 'layout/' in s:
                 objs.add(on(s.split('layout/', 1)[1]))
+    lk = SG / tag / 'link.log'
+    for m in re.finditer(r'(\S+\.obj) : (?:warning LNK4006|error LNK2005).*? already defined in (\S+\.obj)', lk.read_text(errors='ignore') if lk.exists() else ''):
+        objs |= set(m.groups())
     bd = run(sys.executable, str(LK / 'bodydiff_check.py'), str(SG / tag / 'srcgate.exe'), str(SG / tag / 'srcgate.map'), timeout=1800).stdout
     new, old = providers(tag), providers(last) if last else {}
     for l in bd.splitlines():
@@ -126,6 +133,101 @@ def unresolved_owners(tag, last, live):
     return out or names
 
 
+def compile_bad():
+    """units whose compile failed in the last compile-layout report (obj names)."""
+    rep = json.loads((SG / 'compile-layout/report.json').read_text()); fs = rep.get('files', {}); bad = set()
+    for k, v in (fs.items() if isinstance(fs, dict) else enumerate(fs)):
+        if isinstance(v, dict) and not v.get('ok', True):
+            s = str(v.get('source', k)).replace('\\', '/')
+            bad.add(on(s.split('layout/', 1)[1] if 'layout/' in s else s))
+    return bad
+
+
+def precompile(live, snap):
+    """compile-only screen: ~1-2 min per round instead of a full ~8 min gate; reverts ops whose unit fails to compile."""
+    for _ in range(6):
+        with open(SG / 'precompile.log', 'w') as fh:
+            subprocess.run([sys.executable, str(LK / 'srcgate_compile.py')], cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, timeout=3000,
+                           env={**__import__('os').environ, 'SRCGATE_WORKERS': '6'})
+        bad = compile_bad()
+        drop = [op for op in live if any(on(x) in bad for x in touched(op))]
+        if not drop:
+            return live
+        live = revert(live, drop, snap)
+        print('AUTO precompile reverted %d ops: %s' % (len(drop), ', '.join(Path(touched(o)[0]).name for o in drop)[:300]), flush=True)
+    return live
+
+
+def revert(live, drop, snap):
+    # restore everything to the snapshot, then re-apply the surviving ops (lists stay consistent)
+    for op in reversed(live):
+        for x in touched(op):
+            p, s = fp(x), snap / 'files' / x
+            if s.exists():
+                p.parent.mkdir(parents=True, exist_ok=True); shutil.copy(s, p)
+            elif p.exists():
+                p.unlink()
+    for f in LISTS:
+        shutil.copy(snap / f.name, f)
+    live = [op for op in live if op not in drop]
+    for op in live:
+        apply(op)
+    return live
+
+
+def coffhash(b):
+    # hash of a COFF object ignoring .debug sections, timestamp and symbol-table indices (line numbers/paths change with comments)
+    import hashlib, struct
+    nsec, symptr, nsyms = struct.unpack_from('<HxxxxII', b, 2)[0], struct.unpack_from('<I', b, 8)[0], struct.unpack_from('<I', b, 12)[0]
+    strtab = symptr + 18 * nsyms
+    def sname(i):
+        o = symptr + 18 * i
+        if b[o:o+4] == b'\0\0\0\0': n = struct.unpack_from('<I', b, o + 4)[0]; e = b.index(b'\0', strtab + n); return bytes(b[strtab+n:e])
+        return bytes(b[o:o+8]).rstrip(b'\0')
+    h = hashlib.sha1()
+    for s in range(nsec):
+        o = 20 + 40 * s
+        name = bytes(b[o:o+8]); rsz, rptr, relp = struct.unpack_from('<IIII', b, o + 16)[0:1][0], struct.unpack_from('<I', b, o + 20)[0], struct.unpack_from('<I', b, o + 24)[0]
+        nrel = struct.unpack_from('<H', b, o + 32)[0]; chars = struct.unpack_from('<I', b, o + 36)[0]
+        if name.startswith(b'.debug'): continue
+        h.update(name + struct.pack('<II', rsz, chars)); h.update(bytes(b[rptr:rptr+rsz]) if rptr else b'')
+        for r in range(nrel):
+            ro = relp + 10 * r; va, si, ty = struct.unpack_from('<IIH', b, ro)
+            h.update(struct.pack('<IH', va, ty) + sname(si))
+    for i in range(nsyms):
+        o = symptr + 18 * i
+        sc = b[o + 16]
+        if sc == 2: h.update(sname(i))   # external symbols
+    return h.hexdigest()
+
+
+def undefs():
+    # {obj: set(undefined external symbols)}, {defined external symbols}
+    import struct
+    u, d = {}, set()
+    for f in (SG / 'compile-layout' / 'obj').glob('*.obj'):
+        b = f.read_bytes(); symptr, nsyms = struct.unpack_from('<II', b, 8); strtab = symptr + 18 * nsyms
+        s = set(); i = 0
+        while i < nsyms:
+            o = symptr + 18 * i; sec = struct.unpack_from('<h', b, o + 12)[0]; sc = b[o + 16]
+            if b[o:o+4] == b'\0\0\0\0':
+                n = struct.unpack_from('<I', b, o + 4)[0]; nm = bytes(b[strtab+n:b.index(b'\0', strtab+n)])
+            else: nm = bytes(b[o:o+8]).rstrip(b'\0')
+            if sc == 2:
+                if sec == 0: s.add(nm)
+                else: d.add(nm)
+            i += 1 + b[o + 17]
+        u[f.name] = s
+    return u, d
+
+
+def objhashes():
+    h = {}
+    for f in (SG / 'compile-layout' / 'obj').glob('*.obj'):
+        h[f.name] = coffhash(f.read_bytes())
+    return h
+
+
 def main():
     ops = json.loads(Path(sys.argv[1]).read_text()); tag = sys.argv[2]; msg = sys.argv[3]
     rounds = int(sys.argv[sys.argv.index('--rounds') + 1]) if '--rounds' in sys.argv else 3
@@ -142,8 +244,35 @@ def main():
     for op in ops:
         if op not in live:
             print('AUTO skip (header shadowed in destination: %s): %s' % (shadowed(op), op['from']))
+    fast = '--objfast' in sys.argv
+    before = objhashes() if fast else None
+    u0, d0 = undefs()
+    miss0 = set().union(*u0.values()) - d0
     for op in live:
         apply(op)
+    if '--no-precompile' not in sys.argv:
+        live = precompile(live, snap)
+    u1, d1 = undefs()
+    new = {n: s - d1 - miss0 for n, s in u1.items()}
+    bad = {n for n, s in new.items() if s}
+    if bad:
+        drop = [op for op in live if any(on(x) in bad for x in touched(op))]
+        print('AUTO undef screen: %d objs with new unresolved symbols, e.g. %s' % (len(bad), sorted(next(iter(new[n] for n in bad)))[:2]), flush=True)
+        if drop:
+            live = revert(live, drop, snap)
+            print('AUTO undef reverted %d ops: %s' % (len(drop), ', '.join(Path(touched(o)[0]).name for o in drop)[:300]), flush=True)
+            run(sys.executable, str(LK / 'srcgate_compile.py'))
+    if fast and live:
+        run(sys.executable, str(LK / 'srcgate_compile.py'))
+        after = objhashes()
+        diff = sorted(k for k in set(before) | set(after) if before.get(k) != after.get(k))
+        print('AUTO objfast: %d units differ' % len(diff), flush=True)
+        if not diff:   # every object identical => link, bdiff, datascan, probe are unchanged; skip the gate
+            (SG / 'last-clean.txt').open('a').write('clean %s-objfast\n' % tag)
+            run(sys.executable, str(HERE / 'layout_commit_disk.py'), '%s (objects identical to srcgate clean, no gate needed)' % msg)
+            if '--no-push' not in sys.argv:
+                run('git', 'push', '-q', 'origin', 'refs/heads/layout/2008-06:refs/heads/layout/2008-06')
+            print('AUTO done: %d/%d ops kept, objfast %s' % (len(live), len(ops), tag)); return
     for r in range(rounds):
         t = tag if r == 0 else '%s%c' % (tag, 'abcdefgh'[r])
         ok, v, line = gate(t)
@@ -153,7 +282,7 @@ def main():
             if '--no-commit' not in sys.argv:
                 run(sys.executable, str(HERE / 'layout_commit_disk.py'), '%s (srcgate %s clean, Play Solo pass)' % (msg, t))
                 run('git', 'add', '-f', *[str(f.relative_to(ROOT)) for f in LISTS[:3]])
-                run('git', 'commit', '-q', '-m', '%s: srcgate lists (%s clean)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>' % (msg[:60], t))
+                run('git', 'commit', '-q', '-m', '%s: srcgate lists (%s clean)\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>' % (msg[:60], t))
                 if '--no-push' not in sys.argv:
                     run('git', 'push', '-q', 'origin', 'refs/heads/layout/2008-06:refs/heads/layout/2008-06'); run('git', 'push', '-q', 'origin', 'HEAD')
             print('AUTO done: %d/%d ops kept, gate %s' % (len(live), len(ops), t)); return
@@ -163,19 +292,7 @@ def main():
         drop = [op for op in live if any(on(x) in bad for x in touched(op))]
         if not drop:   # not attributable: bisect (revert the later half, keep the earlier half)
             drop = live[len(live) // 2:] if len(live) > 1 else list(live)
-        # revert: restore everything to the snapshot, then re-apply the surviving ops (lists stay consistent)
-        for op in reversed(live):
-            for x in touched(op):
-                p, s = fp(x), snap / 'files' / x
-                if s.exists():
-                    p.parent.mkdir(parents=True, exist_ok=True); shutil.copy(s, p)
-                elif p.exists():
-                    p.unlink()
-        for f in LISTS:
-            shutil.copy(snap / f.name, f)
-        live = [op for op in live if op not in drop]
-        for op in live:
-            apply(op)
+        live = revert(live, drop, snap)
         print('AUTO reverted %d ops: %s' % (len(drop), ', '.join(Path(touched(o)[0]).name for o in drop)[:300]), flush=True)
     print('AUTO gave up after %d rounds; tree left with %d ops applied' % (rounds, len(live)))
 

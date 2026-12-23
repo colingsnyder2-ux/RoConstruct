@@ -138,9 +138,16 @@ def seed_cache(cl, dst):
     return len(keep)
 
 
+def _mtime(f):
+    try:
+        return f.stat().st_mtime
+    except OSError:      # a merge test's temp file that just went away
+        return 0
+
+
 def layout_freshness(rep):
     """(newest layout source mtime, report mtime, stale?). A report older than the tree is a silent-staleness bug (12-13 base0)."""
-    newest = max((f.stat().st_mtime for f in LAYOUT_TREE.rglob('*') if f.suffix.lower() in ('.cpp', '.h', '.hpp', '.inl', '.c')), default=0)
+    newest = max((_mtime(f) for f in LAYOUT_TREE.rglob('*') if f.suffix.lower() in ('.cpp', '.h', '.hpp', '.inl', '.c') and not f.name.startswith('ABSORB_')), default=0)
     rm = Path(rep).stat().st_mtime
     return newest, rm, rm < newest
 
@@ -150,7 +157,7 @@ def pragma_aliases():
     n = files = 0
     rx = re.compile(r'#\s*pragma\s+comment\s*\(\s*linker\s*,[^\n]*alternatename', re.I)
     for f in LAYOUT_TREE.rglob('*'):
-        if f.suffix.lower() in ('.cpp', '.h', '.hpp', '.inl', '.c'):
+        if f.suffix.lower() in ('.cpp', '.h', '.hpp', '.inl', '.c') and not f.name.startswith('ABSORB_'):
             k = len(rx.findall(f.read_text(encoding='latin-1')))
             n += k; files += bool(k)
     return n, files

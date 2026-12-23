@@ -24,13 +24,13 @@ def main():
     g('read-tree', base, env=env)
     old = g('ls-files', '--', PREFIX, env=env).splitlines()   # git rm refuses ignored paths: drop the entries with mode-0 index-info lines
     g('update-index', '--index-info', env=env, inp=''.join('0 %s\t%s\n' % ('0' * 40, f) for f in old))
-    files = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / PREFIX).rglob('*') if p.is_file())
+    files = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / PREFIX).rglob('*') if p.is_file() and not p.name.startswith('ABSORB_'))
     blobs = g('hash-object', '-w', '--stdin-paths', inp='\n'.join(files) + '\n').split()
     g('update-index', '--add', '--index-info', env=env, inp=''.join('100644 %s\t%s\n' % (b, f) for b, f in zip(blobs, files)))
     tree = g('write-tree', env=env)
     if tree == g('rev-parse', base + '^{tree}'):
         print('no change'); return
-    new = g('commit-tree', tree, '-p', base, '-m', msg + '\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>')
+    new = g('commit-tree', tree, '-p', base, '-m', msg + '\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>')
     g('update-ref', 'refs/heads/layout/2008-06', new)
     print(new)
     print(g('diff', '--shortstat', base, new))

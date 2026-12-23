@@ -254,6 +254,7 @@ def r0records(b, base, secs):  # 12-17: {decorated name: [va]} TypeDescriptor re
 # 12-17: pair EH/RTTI records by TYPE IDENTITY, not by votes: ehhandler funclets reference unwind tables, not these records,
 # so their abs-operand votes land on neighbours (a __CT pair was proven to point at the record AFTER the true one).
 def assign(o, g):  # type identity overrides an earlier vote/graph pairing
+    if o % 4 == 0 and g % 4 and not names.get(o, ['??_C@'])[0].startswith('??_C@'): return  # 12-23: aligned data has no odd-address original
     if o in names: RP[o] = g; vmap[o] = g; conflict.discard(o); votes.setdefault(o, collections.Counter())[g] += 1
 g0 = r0records(gb, gbase, gsec)
 for nm_, l in r0records(ob, obase, osec).items():
