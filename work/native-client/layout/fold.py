@@ -13,6 +13,7 @@ OBJ = SG / 'compile-layout/obj'; EV = 'rebuild/2008-06/layout/'
 on = lambda rel: re.sub(r'[^\w.]', '_', rel) + '.obj'
 PDBMODS = ROOT / 'work/native-client/layout/pdb2007-modules.json'
 
+GENERIC = {'Instance', 'Name', 'Vector3', 'CoordinateFrame', 'BrickColor', 'Color3', 'Reflection', 'DescribedBase', 'PropertyDescriptor', 'Creatable', 'FactoryProduct', 'ServiceProvider', 'EnumDesc', 'Primitive'}
 NAMESPACES = {'RBX', 'RBX::Network', 'RBX::Reflection', 'RBX::ViewNew', 'RBX::Render', 'RBX::HUMAN', 'RBX::Soundscape', 'G3D', 'Ogre', 'std', 'boost'}
 
 
@@ -167,6 +168,16 @@ def plan(out):
                 if k2 * 2 > len(smem[u]) and t2 not in NAMESPACES:
                     mod = st if st.casefold() in known or not bycls.get(t2) else bycls[t2].most_common(1)[0][0]
                     hs = [(x, 'static-member') for x in near(mod, u) if x != u]
+            if not hs:         # every template here is instantiated for one class: it belongs with that class
+                own = [x for x in inst[u] if not re.match(r'(std|stdext)::', x)]; fa = collections.Counter()
+                for x in own:
+                    for a in dict.fromkeys(re.findall(r'<(?:const )?(?:RBX::)((?:\w+::)*\w+)(?=[,>* ])', x)): fa[a] += 1
+                fa = collections.Counter({a: k for a, k in fa.items() if a.split('::')[-1] not in GENERIC})
+                if fa:
+                    a, k = fa.most_common(1)[0]; st = a.split('::')[-1]; second = fa.most_common(2)[1][1] if len(fa) > 1 else 0
+                    if k > second and k * 5 >= 3 * sum(fa.values()):
+                        m2 = bycls.get('RBX::' + a) or {}; mod = st if st.casefold() in known else (max(m2, key=m2.get) if m2 else st)
+                        hs = [(x, 'template-class') for x in near(mod, u) if x != u]
             if hs: rows.append({'from': u, 'class': '', 'n': 0, 'homes': hs})
             continue
         if not named: continue

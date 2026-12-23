@@ -71,7 +71,7 @@ def gate(tag):
     out = SG / (tag + '.log')
     with open(out, 'w') as fh:
         subprocess.run([sys.executable, str(LK / 'srcgate.py'), tag, '--compile', '--srcgate-libs', '--checks', '--probe'],
-                       cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, timeout=3500, env={**__import__('os').environ, 'SRCGATE_WORKERS': '6'})
+                       cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, timeout=3500, env={**__import__('os').environ, 'SRCGATE_WORKERS': '16'})
     line = next((l for l in out.read_text(errors='ignore').splitlines() if l.startswith('SRCGATE')), 'SRCGATE %s none' % tag)
     v = dict(re.findall(r'(\w+)=(\S+)', line))
     ok = v.get('unresolved') == '0' and v.get('dups') == '0' and v.get('bdiff') == '0' and v.get('datascan') == '0' and 'PLAYSOLO_REGRESSION_PASS' in line
@@ -155,7 +155,7 @@ def precompile(live, snap):
     for _ in range(6):
         with open(SG / 'precompile.log', 'w') as fh:
             subprocess.run([sys.executable, str(LK / 'srcgate_compile.py')], cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, timeout=3000,
-                           env={**__import__('os').environ, 'SRCGATE_WORKERS': '6'})
+                           env={**__import__('os').environ, 'SRCGATE_WORKERS': '16'})
         bad = compile_bad()
         drop = [op for op in live if any(on(x) in bad for x in touched(op))]
         if not drop:
