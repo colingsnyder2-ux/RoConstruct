@@ -368,3 +368,33 @@ template class boost::shared_ptr<RBX::Workspace>;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Primitive *> >;
 template class std::auto_ptr<RBX::MegaDragger>;
 template class std::vector<RBX::Primitive *,std::allocator<RBX::Primitive *> >;
+
+namespace RBX
+{
+	void recordCameraHistory(const char*, const Instance*);
+	MouseCommand* AxisMoveTool::onMouseUp(const UIEvent&) {
+		if (dragging) {
+			megaDragger->finishDragging();
+			megaDragger.release();
+			dragging = false;
+			recordCameraHistory(getName().c_str(), workspace);
+		}
+		releaseCapture();
+		return NULL;
+	}
+}
+
+namespace RBX
+{
+	void recordCameraHistory(const char*, const Instance*);
+	MouseCommand* SurfaceTool::onMouseDown(const UIEvent& input) {
+		onMouseHover(input);
+		if (surface) {
+			applyToSurface(surface);
+			ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))->playSound(PING_SOUND);
+			recordCameraHistory(cursor.c_str(), reinterpret_cast<Instance*>(workspace));
+			workspace->getDataState().setDirty(true);
+		}
+		return NULL;
+	}
+}

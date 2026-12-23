@@ -37,6 +37,7 @@
 #include <string>
 #include <cstddef>
 #include "util/Name.h"
+#include "v8datamodel/GameSettings.h"
 
 namespace RBX
 {
@@ -284,4 +285,69 @@ void destroyJointsInTree(Instance* instance)
 
 namespace boost {
 template RBX::Camera* polymorphic_cast<RBX::Camera*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
+}
+
+#undef _RELEASEASSERT
+
+namespace RBX
+{
+	float Workspace::step(float timeInterval, int n)
+	{
+		timeInterval = world->step(timeInterval, n, GameSettings::singleton().funnyPhysics);
+
+		G3D::Array<boost::shared_ptr<PartInstance> > touchParts;
+		G3D::Array<boost::shared_ptr<PartInstance> > touchOtherParts;
+		G3D::Array<Primitive*> fallen;
+		G3D::Array<boost::shared_ptr<PartInstance> > fallenParts;
+
+		PartInstance::primitivesToParts(world->getTouch(), touchParts);
+		PartInstance::primitivesToParts(world->getTouchOther(), touchOtherParts);
+
+		world->computeFallen(fallen);
+		PartInstance::primitivesToParts(fallen, fallenParts);
+		handleFallenParts(fallenParts);
+
+		for (int i = 0; i < touchParts.size(); ++i)
+			touchParts[i]->onTouchThisStep(touchOtherParts[i]);
+
+		raiseDrawChanged();
+		return timeInterval;
+	}
+}
+
+namespace RBX
+{
+void __declspec(noinline) Workspace::setThrottleEnabled(bool)
+{
+}
+}
+
+namespace RBX
+{
+
+	void append(const boost::shared_ptr<Instance>& item, std::vector<boost::shared_ptr<Instance> >* values)
+	{
+		values->push_back(item);
+	}
+
+}
+
+namespace RBX
+{
+	void Workspace::verifyCamera()
+	{
+		if (currentCamera)
+		{
+			Instance* parent = currentCamera->getParent();
+			if (parent == this || isAncestorOf(parent))
+				return;
+		}
+		boost::shared_ptr<Camera> camera = shared_from(findFirstChildOfType<Camera>());
+		if (!camera)
+		{
+			camera = boost::shared_polymorphic_downcast<Camera>(cameraTemplate->clone()); // exe 005a1680 = shared_polymorphic_downcast<Camera,Instance>
+			camera->setParent(this);
+		}
+		setCamera(camera.get());
+	}
 }

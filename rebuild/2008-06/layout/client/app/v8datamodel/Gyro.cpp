@@ -23,6 +23,7 @@
 #include <math.h>
 #include "util/Object.h"
 #include "v8datamodel/Sky.h"
+#include "v8datamodel/BodyMovers.h"
 
 namespace RBX
 {
@@ -181,3 +182,24 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Rocket, RBX::Bo
     RBX::sRocket>::Creator::create() const;
 template boost::shared_ptr<RBX::BodyGyro> RBX::Creatable<RBX::Instance>::create<RBX::BodyGyro>();
 template boost::shared_ptr<RBX::BodyThrust> RBX::Creatable<RBX::Instance>::create<RBX::BodyThrust>();
+
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+
+namespace RBX
+{
+	inline void SimBody::accumulateForce(const G3D::Vector3& _force, const G3D::Vector3& worldPos)
+	{
+		updateIfDirty();
+		force += _force;
+		torque += (worldPos - pv.position.translation).cross(_force);
+	}
+
+	void BodyThrust::computeForce(const float dt, bool throttling)
+	{
+		Body* body = part.lock()->getPrimitive()->getBody();
+
+		G3D::Vector3 worldForce = body->getCoordinateFrame().vectorToWorldSpace(force);
+		G3D::Vector3 worldPos = body->getCoordinateFrame().pointToWorldSpace(location);
+		body->accumulateForce(worldForce, worldPos);
+	}
+}

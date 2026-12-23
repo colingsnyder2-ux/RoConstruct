@@ -631,6 +631,15 @@ namespace RBX
 }
 
 #include "v8tree/Instance.h"
+#include "network/Players.h"
+#include "network/Player.h"
+#include "util/IMetric.h"
+#include "util/Log.h"
+#include "v8world/World.h"
+#include "v8kernel/Kernel.h"
+#include "v8world/Contact.h"
+#include "v8kernel/Connector.h"
+#include <G3D/format.h>
 
 template void RBX::Reflection::SignalDescImpl<2, void(boost::shared_ptr<RBX::Instance>, int)>::fire(
 	RBX::Reflection::SignalSource*,
@@ -674,3 +683,192 @@ template class boost::detail::function::void_function_obj_invoker0<boost::_bi::b
 template RBX::DescribedNonCreatable<RBX::DataModel, RBX::ServiceProvider, RBX::sDataModel>::DescribedNonCreatable();
 template void RBX::Name::callDoDeclare<RBX::sBackpack>();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget, RBX::sLocalBackpackItem>::Creator::create() const;
+
+extern "C" int __fastcall fn_0045de20(void* self, int unusedEdx);
+extern "C" int __fastcall fn_005a38f0(void* self, int unusedEdx, int a1);
+
+namespace RBX
+{
+
+	// INFERRED: renderPass2d body follows 0057a1b0 disassembly and the 2007 analog.
+	void DataModel::renderPass2d(Adorn* adorn, IMetric* metric)
+	{
+		if (!renderEnabled)
+			return;
+		if (!adorn || !metric)
+			return;
+
+		tempMetric = metric;
+
+		workspace->render2d(adorn);
+		GuiRoot::render2dItem(adorn,
+			Network::Players::findLocalPlayer(this)
+			? static_cast<GuiItem*>(localBackpack.get())
+			: static_cast<GuiItem*>(starterPackService.get()));
+		guiRoot->render2d(adorn);
+
+		Network::Players* players = create<Network::Players>();
+		Network::Player* player = players->getLocalPlayer();
+		if (player) {
+			for (unsigned i = 0; i < player->numChildren(); i++) {
+				IRenderable* renderable = dynamic_cast<IRenderable*>(player->getChild(i));
+				if (renderable)
+					renderable->render2d(adorn);
+			}
+		}
+
+		std::string text;
+		if (uiMessage == "[[[progress]]]") {
+			std::string joints("numJoints");
+			std::string primitives("numPrimitives");
+			text = "Bricks: " + evaluate(primitives) + " Connectors: " + evaluate(joints);
+		} else {
+			text = uiMessage;
+		}
+
+		if (text.size() > 0) {
+			G3D::Rect2D viewport = adorn->getViewport();
+			G3D::Vector2 center = viewport.center();
+			int w = (int)viewport.width();
+			int fontSize = (int)(w * 0.02f);
+			float halfW = viewport.width() * 0.3f;
+			G3D::Vector2 halfSize(halfW, halfW * 0.3f);
+
+			G3D::Vector2 lo = center - halfSize;
+			G3D::Vector2 hi = center + halfSize;
+			adorn->rect2d(G3D::Rect2D::xyxy(lo, hi), GuiItem::translucentBackdrop());
+
+			const G3D::Vector3& m = G3D::Vector3::minFinite();
+			adorn->outlineRect2d(G3D::Rect2D::xyxy(lo, hi), 2.0f,
+				G3D::Color4(G3D::Color3(m.x, m.y, m.z), 1.0f));
+
+			adorn->drawFont2D(text, center, (double)fontSize,
+				G3D::Color4(G3D::Color3::white(), 1.0f),
+				G3D::Color4::zero(),
+				Adorn::XALIGN_CENTER, Adorn::YALIGN_CENTER,
+				Adorn::PROPORTIONAL_SPACING);
+		}
+
+		UserInputBase* input = (UserInputBase*)(((int*)fn_0045de20(this, 0))[0x130 / 4]);
+		if (input) {
+			if (forceArrowCursor)
+				input->setCursorId(adorn, ContentId::fromAssets("Textures\\ArrowCursor.png"));
+			else
+				fn_005a38f0(workspace.get(), 0, (int)adorn);
+			input->renderGameCursor(adorn);
+		}
+
+		tempMetric = 0;
+	}
+
+}
+
+namespace RBX
+{
+	static std::string report(double time)
+	{
+		if (time > 0.0)
+		{
+			std::string t = Log::formatTime(time);
+			int percent = (int)(time * 3000.0);
+			char buffer[256];
+			sprintf(buffer, "%i %%  %s (%.3gfps)", percent, t.c_str(), 1.0 / time);
+			return std::string(buffer);
+		}
+		else
+		{
+			return Log::formatTime(time);
+		}
+	}
+
+	std::string DataModel::evaluate(const std::string& valueName) const
+	{
+		World* world = workspace->getWorld();
+
+		if (valueName == "SimCpu")
+			return report(runService->unknown0x1c8);
+		if (valueName == "GfxCpu")
+			return report(runService->unknown0x1d0);
+		if (valueName == "UiCpu")
+			return report(runService->unknown0x1d8);
+		if (valueName == "IdleCpu")
+			return G3D::format("%.2g %%", runService->getIdleCpuPercent());
+		if (valueName == "FPS")
+			return G3D::format("%.3g", runService->frameRate());
+		if (valueName == "drawId")
+			return StringConverter<int>::convertToString(drawId);
+		if (valueName == "graphicsMode")
+			return tempMetric->getMetric(valueName);
+		if (valueName == "FRM")
+			return tempMetric->getMetric(valueName);
+		if (valueName == "Particles")
+			return tempMetric->getMetric(valueName);
+		if (valueName == "Shadows")
+			return tempMetric->getMetric(valueName);
+		if (valueName == "antiAliasing")
+			return tempMetric->getMetric(valueName);
+		if (valueName == "bevels")
+			return tempMetric->getMetric(valueName);
+		if (valueName == "videoMemory")
+			return tempMetric->getMetric(valueName);
+		if (valueName == "GfxTime")
+			return tempMetric->getMetric(valueName);
+		if (valueName == "numPrimitives")
+			return StringConverter<int>::convertToString(world->getNumPrimitives());
+		if (valueName == "numJoints")
+			return StringConverter<int>::convertToString(world->getNumJoints());
+		if (valueName == "numContacts")
+			return StringConverter<int>::convertToString(world->getNumContacts());
+		if (valueName == "numContactsInCollisionStage")
+			return StringConverter<int>::convertToString(world->getMetric(IWorldStage::NUM_CONTACTSTAGE_CONTACTS));
+		if (valueName == "numSteppingContacts")
+			return StringConverter<int>::convertToString(world->getMetric(IWorldStage::NUM_STEPPING_CONTACTS));
+		if (valueName == "numTouchingContacts")
+			return StringConverter<int>::convertToString(world->getMetric(IWorldStage::NUM_TOUCHING_CONTACTS));
+		if (valueName == "maxTreeDepth")
+			return StringConverter<int>::convertToString(world->getMetric(IWorldStage::MAX_TREE_DEPTH));
+		if (valueName == "contactPairHitRatio")
+			return StringConverter<float>::convertToString(BlockBlockContact::contactPairHitRatio());
+		if (valueName == "contactFeatureHitRatio")
+			return StringConverter<float>::convertToString(BlockBlockContact::contactFeatureHitRatio());
+		if (valueName == "numLinkCalls")
+			return StringConverter<int>::convertToString(world->getNumLinkCalls());
+		if (valueName == "numHashNodes")
+			return StringConverter<int>::convertToString(world->getNumHashNodes());
+		if (valueName == "maxBucketSize")
+			return StringConverter<int>::convertToString(world->getMaxBucketSize());
+		// World +0x80 float (getter name provisional, see Blockers).
+		if (valueName == "eThrottle")
+			return StringConverter<float>::convertToString(world->getThrottlePercentage());
+		if (valueName == "solverIterations")
+			return StringConverter<int>::convertToString(world->getKernel().solverIterations());
+		if (valueName == "matrixSize")
+			return StringConverter<int>::convertToString(world->getKernel().matrixSize());
+
+		int numGroupJobs = world->getKernel().numBodies();
+		int numProjectileJobs = 0;
+
+		if (valueName == "numBodies")
+			return StringConverter<int>::convertToString(numGroupJobs + numProjectileJobs);
+		if (valueName == "numLeafBodies")
+			return StringConverter<int>::convertToString(world->getKernel().numLeafBodies());
+		if (valueName == "numGroupJobs")
+			return StringConverter<int>::convertToString(numGroupJobs);
+		if (valueName == "numProjectileJobs")
+			return StringConverter<int>::convertToString(numProjectileJobs);
+		if (valueName == "numConstraints")
+			return StringConverter<int>::convertToString(world->getKernel().numConnectors());
+		if (valueName == "numPoints")
+			return StringConverter<int>::convertToString(world->getKernel().numPoints());
+		if (valueName == "percentConnectorsActive")
+			return StringConverter<float>::convertToString(ContactConnector::percentConnectorsActive());
+		if (valueName == "energyBody")
+			return StringConverter<float>::convertToString(world->getKernel().bodyKineticEnergy());
+		if (valueName == "energyConnector")
+			return StringConverter<float>::convertToString(world->getKernel().connectorSpringEnergy());
+		if (valueName == "energyTotal")
+			return StringConverter<float>::convertToString(world->getKernel().totalKineticEnergy());
+
+		return "?";
+	}
+}

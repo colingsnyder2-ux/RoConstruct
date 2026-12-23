@@ -56,8 +56,6 @@
 #include "script/Script.h"
 #include "v8datamodel/Camera.h"
 
-
-
 #ifdef DEFINE_PENDING
 #include "v8datamodel/MergeBinder2008.h"  // IReferenceBinder (announceID slot 0)
 #endif
@@ -389,7 +387,6 @@ boost::shared_ptr<RBX::Instance> RBX::Instance::createChild(const Name& classNam
 	return AbstractFactoryProduct::create(className);
 }
 
-
 namespace RBX
 {
 	const Reflection::PropDescriptor<Instance, std::string> Instance::desc_Name(
@@ -475,7 +472,6 @@ void RBX::Instance::setName(const std::string& value) {
 	}
 }
 
-
 bool RBX::Instance::askAddChild(const Instance*) const { return false; }
 bool RBX::Instance::askSetParent(const Instance*) const { return false; }
 
@@ -507,10 +503,6 @@ namespace RBX
 				Notifier<Instance, ChildAdded>::raise(ChildAdded(it->get()), listener);
 		}
 	}
-}
-
-namespace RBX
-{
 }
 
 namespace RBX
@@ -906,10 +898,6 @@ boost::shared_ptr<RBX::Script> Local_00456f10_make(RBX::Script* s)
 
 namespace RBX
 {
-}
-
-namespace RBX
-{
 	std::string Instance::getClassNameStr() const
 	{
 		return getClassName().toString();
@@ -999,4 +987,29 @@ namespace RBX
 		boost::scoped_ptr<XmlElement> root(top);
 		return fromXmlRoot(root.get());
 	}
+}
+
+namespace RBX
+{
+XmlElement* Instance::write() {
+    if (archivable && getClassName() != Name::getNullName()) {
+        XmlElement* element = new XmlElement(tag_Item);
+        element->addAttribute(tag_class, &getClassName());
+        element->addAttribute(name_referent, InstanceHandle(this));
+        writeProperties(element->addChild(tag_Properties));
+        writeChildren(element);
+        return element;
+    }
+    return new XmlElement(tag_External, InstanceHandle(this));
+}
+
+void Instance::writeChildren(XmlElement* container) {
+    if (children) {
+        const std::vector<boost::shared_ptr<Instance> >& list = *children;
+        for (std::vector<boost::shared_ptr<Instance> >::const_iterator it = list.begin(); it != list.end(); ++it) {
+            XmlElement* element = (*it)->write();
+            if (element) container->pushBackChild(element);
+        }
+    }
+}
 }

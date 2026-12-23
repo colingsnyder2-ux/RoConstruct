@@ -46,11 +46,6 @@ namespace RBX { extern char sContentProvider[]; }
 #undef isAsset
 #undef isHttp
 
-namespace RBX
-{
-
-}
-
 // INFERRED: RBX::ContentProvider::sub_00562730 (placeholder name for 00562730 from the identity tier; body from assembly)
 
 namespace RBX
@@ -235,7 +230,6 @@ namespace RBX
 	}
 }
 
-
 namespace RBX
 {
 	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
@@ -381,3 +375,48 @@ template class boost::scoped_ptr<XmlElement>;
 template class boost::scoped_ptr<std::basic_istream<char,std::char_traits<char> > >;
 template class std::auto_ptr<std::basic_istream<char,std::char_traits<char> > >;
 template void RBX::ServiceProvider::callDoGetClassIndex<RBX::ContentProvider>();
+
+bool RBX::ContentProvider::isUrl(const std::string& value)
+{
+	if (value.find("http://") == 0)
+	return true;
+	bool https = value.find("https://") == 0;
+	return https;
+}
+
+namespace RBX
+{
+#if 1 // util/ContentProvider.h now declares MD5Hasher::convertToLegacyHash (INFERRED), so the body is enabled
+	std::string MD5Hasher::convertToLegacyHash(std::string hash)
+	{
+		std::string result;
+		for (int i = 0; i < 32; i += 2)
+		{
+			if (hash[i] != '0')
+				result += hash[i];
+			result += hash[i + 1];
+		}
+		return result;
+	}
+#endif
+}
+
+namespace RBX
+{
+	std::auto_ptr<std::istream> ContentProvider::getContent(ContentId id)
+	{
+		CachedContent* content = loadContent(id, 2, 0);
+		if (!content)
+			throw std::runtime_error(G3D::format("Unable to load %s", id.c_str()));
+		if (content->data)
+			return std::auto_ptr<std::istream>(new std::istringstream(*content->data, std::ios::in));
+		return std::auto_ptr<std::istream>(new std::ifstream(content->filename->c_str(), std::ios::in | std::ios::binary));
+	}
+}
+
+namespace RBX
+{
+	ContentId ContentId::fromAssets(const std::string& filePath) {
+		return fromAssets(filePath.c_str());
+	}
+}

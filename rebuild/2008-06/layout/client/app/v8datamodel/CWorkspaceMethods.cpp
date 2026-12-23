@@ -14,6 +14,9 @@
 #include <boost/iostreams/copy.hpp>
 #include <G3D/format.h>
 #include "CWebToolbox.h"
+#include "script/ScriptContext.h"
+#include "reflection/type.h"
+#include "LuaArgs.h"
 
 extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 extern const CLSID workspaceSiteErrorContext;
@@ -177,3 +180,39 @@ void CWebToolbox::showPage(int page)
 }
 
 template class ATL::CComPtrBase<IContent>;
+
+typedef char LuaArgsSizeCheck[sizeof(LuaArgs) == 24 ? 1 : -1];
+typedef char LuaValueSizeCheck[sizeof(RBX::Reflection::Value) == 8 ? 1 : -1];
+
+extern SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection*);
+
+HRESULT CWorkspace::execScript(const char* script, VARIANT a, VARIANT b, VARIANT c, VARIANT d, SAFEARRAY** result) {
+    HRESULT hr = checkSite();
+    if (hr)
+        return hr;
+    try {
+        RBX::DataModel::Lock lock(dataModel);
+        LuaArgs args;
+        args.push(a);
+        args.push(b);
+        args.push(c);
+        args.push(d);
+        std::auto_ptr<RBX::Reflection::ValueCollection> ret = getDataModel()->create<RBX::ScriptContext>()->executeInNewThread(
+            RBX::Security::TrustedCOM,
+            script,
+            0,
+            args.values);
+        if (result)
+            *result = makeSafeArray(ret.get());
+        return S_OK;
+    } catch (std::exception& e) {
+        std::string s(script);
+        std::string msg = G3D::format("DoExecScript failed because %s.  %s", e.what(), s.substr(0, 64).c_str());
+        hr = reportWorkspaceSiteError(workspaceSiteErrorContext, msg.c_str(), 0);
+    }
+    return hr;
+}
+
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Reflection::Value> >;
+template class std::auto_ptr<std::vector<RBX::Reflection::Value,std::allocator<RBX::Reflection::Value> > >;
+template class std::vector<RBX::Reflection::Value,std::allocator<RBX::Reflection::Value> >;

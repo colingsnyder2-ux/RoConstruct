@@ -344,10 +344,6 @@ int RBX::Kernel::getUnknownKernelData0x28() const
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 
-namespace RBX
-{
-}
-
 // ---- merged from Kernel_stepWorld.cpp ----
 namespace RBX
 {
@@ -425,4 +421,44 @@ namespace RBX
 			inStepCode = false;
 		}
 	}
+}
+
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+#define NATIVE_KERNEL_STAGE_NUMBERING
+
+namespace RBX
+{
+
+	Kernel::Kernel(IStage* upstream)
+		: IStage(upstream, NULL),
+		inStepCode(false),
+		kernelData(new KernelData()),
+		profilingKernel(new Profiling::CodeProfiler("Kernel"))
+	{
+		++numKernels;
+	}
+
+#ifdef KERNEL_HEADER_DECLARES_SOLVERITERATIONS
+	int Kernel::solverIterations() const
+	{
+		return (int)sqrt(sqrt((double)(6 * kernelData->bodies.size() + kernelData->connectors.size() + 4))) + 1;
+	}
+#endif
+
+	// INFERRED: the fourth argument convention and moveBodiesTest path are inferred from the binary;
+}
+
+// include its native header; add missing declarations to that header under lease as // INFERRED: lines.
+
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+#define NATIVE_KERNEL_STAGE_NUMBERING
+
+namespace RBX
+{
+
+#ifdef KERNEL_HEADER_DECLARES_SOLVERITERATIONS
+#endif
+
+	// INFERRED: the fourth argument convention and moveBodiesTest path are inferred from the binary;
+
 }

@@ -262,3 +262,43 @@ int CRobloxApp::ExitInstance()
 	ATL::AtlComModuleRevokeClassObjects(&ATL::_AtlComModule);
 	return CWinApp::ExitInstance();
 }
+
+namespace RBX { const char* get_thread_name(); }
+
+void CRobloxApp::initializeEmptyDocument()
+{
+    static_cast<CIDEDocManager*>(m_pDocManager)->templates[0]->OpenDocumentFile(NULL, TRUE);
+}
+
+BOOL CRobloxApp::openFile(std::string file)
+{
+    CIDEDocManager* manager = static_cast<CIDEDocManager*>(m_pDocManager);
+    CDocTemplate* documents = manager->templates[1];
+    for (POSITION position = documents->GetFirstDocPosition(); position;) {
+        CRobloxDoc* document = static_cast<CRobloxDoc*>(documents->GetNextDoc(position));
+        if (!document->loadFromString(file)) return FALSE;
+    }
+    return TRUE;
+}
+
+namespace RBX { const char* get_thread_name(); }
+
+BOOL CRobloxApp::initializeFramework(bool fullscreen)
+{
+    if (m_pMainWnd) {
+        if (!m_pMainWnd->IsWindowVisible())
+            static_cast<CMainFrame*>(m_pMainWnd)->showFrame(m_nCmdShow);
+        return m_pMainWnd->m_hWnd != NULL;
+    }
+    CMainFrame* frame = new CMainFrame;
+    if (!frame) return FALSE;
+    if (!frame->LoadFrame(0x80, WS_OVERLAPPEDWINDOW | FWS_ADDTOTITLE, NULL, NULL))
+        return FALSE;
+    if (fullscreen) frame->hideEditorChrome();
+    else frame->showEditorChrome(false);
+    frame->DragAcceptFiles();
+    frame->showFrame(m_nCmdShow);
+    m_pMainWnd = frame;
+    if (!m_atomApp && !m_atomSystemTopic) EnableShellOpen();
+    return TRUE;
+}

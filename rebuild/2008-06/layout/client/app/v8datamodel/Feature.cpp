@@ -498,3 +498,69 @@ template class boost::shared_ptr<RBX::ChangeHistoryService>;
 template class boost::shared_ptr<RBX::GameSettings>;
 template class boost::shared_ptr<RBX::Soundscape::SoundService>;
 template class boost::shared_ptr<RBX::Visit>;
+
+namespace { inline float sign2016(float value) { return (value > 0.0f) ? 1.0f : (value < 0.0f ? -1.0f : 0.0f); } }
+
+namespace RBX
+{
+	G3D::CoordinateFrame Feature::computeLocalCoordinateFrame() const
+	{
+		PartInstance* part = dynamic_cast<PartInstance*>(getParent());
+
+		if (!part)
+			return G3D::CoordinateFrame();
+
+		Extents extents = part->getPrimitive()->getExtentsLocal();
+
+		G3D::Vector3 corner = extents.max();
+		G3D::Vector3 uv = Math::vector3Abs(RBX::objectToUvw(corner, faceId));
+
+		uv.z = 0.0f;
+
+		switch (leftRight)
+		{
+			case LEFT:
+			uv.x = -uv.x;
+			break;
+
+			case CENTER_LR:
+			uv.x = 0.0f;
+			break;
+		}
+
+		switch (topBottom)
+		{
+			case CENTER_TB:
+			uv.y = 0.0f;
+			break;
+
+			case BOTTOM:
+			uv.y = -uv.y;
+			break;
+		}
+
+		switch (inOut)
+		{
+			case INSET:
+			for (int i = 0; i < 2; ++i)
+			{
+				uv[i] = sign2016(uv[i]) * std::max(0.0f, static_cast<float>(fabs(uv[i]) - 1.0f));
+			}
+			break;
+
+			case CENTER_IO:
+			uv.x = 0.0f;
+			uv.y = 0.0f;
+			break;
+		}
+
+		G3D::Vector3 uvInObject = RBX::uvwToObject(uv, faceId);
+		G3D::Vector3 ptInObject = extents.faceCenter(faceId) + uvInObject;
+
+		RBX::NormalId face = getCoordOrientation() == Z_OUT
+			? faceId
+			: RBX::intToNormalId((faceId + NORM_X_NEG) % NORM_UNDEFINED);
+
+		return G3D::CoordinateFrame(RBX::normalIdToMatrix3(face), ptInObject);
+	}
+}

@@ -422,6 +422,8 @@ namespace RBX
 #ifdef PLAYER_HEADER_DECLARES_EVENT_CHATTED
 #include "v8datamodel/GameSettings.h"
 #include "util/standardout.h"
+#include <algorithm>
+#include <boost/bind.hpp>
 
 namespace RBX
 {
@@ -665,6 +667,56 @@ namespace RBX
 
 				default:
 				return true;
+			}
+		}
+	}
+}
+
+namespace RBX
+{
+	namespace Network
+	{
+		void AbuseReporter::add(AbuseReport& r, const std::list<ChatMessage>& chatHistory)
+		{
+			std::for_each(chatHistory.begin(), chatHistory.end(), boost::bind(&AbuseReport::addMessage, boost::ref(r), _1));
+
+			{
+				boost::mutex::scoped_lock lock(_data->requestSync);
+				_data->queue.push(r);
+			}
+
+			requestProcessor->wake();
+		}
+
+		void Players::reportAbuse(Player* player, std::string comment)
+		{
+			if (abuseReporter)
+			{
+				StandardOut::singleton()->print(
+					MESSAGE_INFO,
+					"Submitting abuse report from %s",
+					player ? player->getName().c_str() : "[[[anonymous]]]");
+
+				AbuseReport r;
+				r.submitterID = localPlayer ? localPlayer->getUserID() : 0;
+				r.allegedAbuserID = player ? player->getUserID() : 0;
+				r.comment = comment;
+				abuseReporter->add(r, chatHistory);
+			}
+			else
+			{
+				StandardOut::singleton()->print(MESSAGE_INFO, "Sending abuse report to game server via Raknet");
+
+				if (!peer)
+					throw std::runtime_error("Can't report abuse: Not in a networked game");
+
+				RakNet::BitStream bitStream;
+				bitStream << (unsigned char)0x52; // ID_REPORT_ABUSE (2008 numbering, FilePacketLogger 004aae00)
+				bitStream << (localPlayer ? localPlayer->getUserID() : 0);
+				bitStream << (player ? player->getUserID() : 0);
+				bitStream << comment;
+
+				peer->Send(&bitStream, HIGH_PRIORITY, RELIABLE, 2, UNASSIGNED_SYSTEM_ADDRESS, true);
 			}
 		}
 	}

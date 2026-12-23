@@ -672,11 +672,6 @@ namespace RBX { namespace Reflection {
 		template void Property::setValue<boost::shared_ptr<DescribedBase> >(const boost::shared_ptr<DescribedBase>&);
 }}
 
-namespace RBX
-{
-
-}
-
 namespace RBX { class Instance; }
 
 template boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > >
@@ -761,10 +756,6 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::ScriptContext>,
 
 #ifdef SCRIPTCONTEXT_HEADER_DECLARES_ONHOOK
 // 008346a8 (runtime_error(const string&) 00409d50, _CxxThrowException with 008d1bc8). INFERRED: the name onHook.
-namespace RBX
-{
-
-}
 #endif
 
 namespace RBX
@@ -1108,5 +1099,88 @@ namespace RBX
 			size_t,
 			Reflection::Value&);
 		template bool SharedPtrBridge<Reflection::DescribedBase>::getPtr<Reflection::Value>(lua_State*, size_t, Reflection::Value&);
+	}
+}
+
+namespace RBX
+{
+	boost::function0<void> background_function(const boost::function0<void>& threadfunc, const char* name, int priority);
+
+	void ScriptContext::setTimeout(double seconds)
+	{
+		boost::mutex::scoped_lock lock(exeMutex);
+
+		exeTime0 = seconds;
+		exeTime1 = (exeTime0 != 0) ? G3D::System::getLocalTime() + exeTime0 : 0.0;
+
+		if (exeTime0 != 0)
+		{
+			if (!exeThread)
+			{
+				exeThread.reset(new boost::thread(background_function(boost::bind(&ScriptContext::watchdog, shared_from(this)), "ScriptContext Timeout", 0)));
+
+				if (globalState)
+					lua_sethook(globalState, ScriptContext::scriptHook, LUA_MASKCOUNT, 1000);
+			}
+			else
+			{
+				exeCondition.notify_one();
+			}
+		}
+	}
+}
+
+int ScriptContext::print(lua_State* L)
+{
+	std::string msg;
+	int top = lua_gettop(L);
+
+	lua_getglobal(L, "tostring");
+
+	for (int i = 1; i <= top; i++)
+	{
+		if (i > 1)
+			msg += ' ';
+
+		lua_pushvalue(L, -1);
+		lua_pushvalue(L, i);
+		lua_call(L, 1, 1);
+
+		const char* str = lua_tostring(L, -1);
+
+		if (!str)
+			throw std::runtime_error("'tostring' must return a string to 'print'");
+
+		msg += str;
+
+		if (i > 1)
+			fputs("\t", stdout);
+
+		lua_pop(L, 1);
+	}
+
+	StandardOut::singleton()->print(MESSAGE_OUTPUT, msg.c_str());
+
+	return 0;
+}
+
+namespace R = RBX::Reflection;
+
+#ifdef SCRIPTCONTEXT_HEADER_DECLARES_ONHOOK
+// 008346a8 (runtime_error(const string&) 00409d50, _CxxThrowException with 008d1bc8). INFERRED: the name onHook.
+#endif
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+
+namespace RBX
+{
+	void ScriptContext::onHook(lua_State* L, lua_Debug* ar)
+	{
+		if (exeState)
+		{
+			if (Security::Context::current().identity == Security::GameScript)
+				throw std::runtime_error("Game script timout");
+		}
 	}
 }

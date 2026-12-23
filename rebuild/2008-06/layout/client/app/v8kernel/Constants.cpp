@@ -216,3 +216,22 @@ namespace RBX
 		return 1.0f / 30.0f;
 	}
 }
+
+namespace RBX
+{
+	const float Constants::kernelDt()
+	{
+		return 1.0f / 4560.0f;
+	}
+}
+
+namespace RBX
+{
+
+	const int Constants::uiStepsPerSec() { return 30; }
+	const int Constants::kernelStepsPerWorldStep() { return 19; }
+	const int Constants::kernelStepsPerUiStep() { return 152; }
+	const float Constants::worldDt() { return 1.0f / 240.0f; }
+
+	int environmentalThrottleMode;
+}

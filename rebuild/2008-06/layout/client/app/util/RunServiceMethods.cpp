@@ -22,6 +22,7 @@
 #include "v8datamodel/DataModel.h"
 #include "AppUnit5F0_2008/RealTime2008.h"
 #include <algorithm>
+#include <boost/thread/xtime.hpp>
 
 namespace RBX
 {
@@ -270,3 +271,54 @@ template class boost::function<void(void),std::allocator<void> >;
 template class boost::scoped_ptr<boost::thread>;
 template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::IRunView * const,bool> > >;
 template class std::allocator<std::pair<RBX::IRunView * const,bool> >;
+
+namespace RBX
+{
+	void RunService::raiseHeartbeat(float step)
+	{
+		drainTasks();
+		Notifier<RunService, Heartbeat>::raise(Heartbeat(gameTime(), step));
+		event_Heartbeat.fire(this, step);
+	}
+}
+
+namespace RBX
+{
+	void RunService::stepDataModel(boost::shared_ptr<DataModel> dataModel)
+	{
+		double start = getRealTime();
+		{
+			DataModel::Lock lock(dataModel);
+			dataModel->step(framePeriod);
+			unknown0x1c8 = getRealTime() - start;
+		}
+	}
+
+	bool RunService::waitForRunViews()
+	{
+		double start = getRealTime();
+		boost::xtime xt;
+		boost::xtime_get(&xt, 1);
+		xt.sec += 1;
+		bool result = false;
+		{
+			boost::mutex::scoped_lock lock(runMutex);
+			if (invalidRunViewCount == 0 || runViewsDoneCondition.timed_wait(lock, xt))
+				result = true;
+			unknown0x1d0 = getRealTime() - start;
+		}
+		return result;
+	}
+
+	void RunService::sleepFor(double throttle)
+	{
+		double zero = 0.0;
+		const double& t = (zero > throttle) ? zero : throttle;
+		throttle = t;
+		boost::xtime xt;
+		boost::xtime_get(&xt, 1);
+		xt.nsec += (int)(throttle * 1000000000.0); // INFERRED: scale from the 00554e10 asm
+		boost::mutex::scoped_lock lock(runMutex);
+		stateChangedCondition.timed_wait(lock, xt);
+	}
+}

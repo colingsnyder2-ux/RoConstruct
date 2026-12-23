@@ -486,3 +486,83 @@ namespace RBX
 		forceMagLast = 0;
 	}
 }
+
+namespace RBX
+{
+float Contact::contactFeatureHitRatio()
+{
+	int n = contactFeatureMatches + contactFeatureMisses;
+	if (n == 0) return -1.0f;
+	return (float)contactFeatureMatches / n;
+}
+}
+
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+
+namespace RBX
+{
+
+	// their own).
+
+	bool BallBlockContact::computeIsColliding(int& onBorder, G3D::Vector3int16& clip, G3D::Vector3& projectionInBlock,
+		float overlapIgnored)
+	{
+		Primitive* ballPrimitive = ballPrim();
+		Primitive* blockPrimitive = blockPrim();
+
+		if (Primitive::aaBoxCollide(*ballPrimitive, *blockPrimitive))
+		{
+			Body* ballBody = ballPrimitive->getBody();
+			Body* blockBody = blockPrimitive->getBody();
+
+			const PV& ballPV = ballBody->getPVUnsafe();
+			const PV& blockPV = blockBody->getPVUnsafe();
+
+			G3D::Vector3 blockToBall = ballPV.position.translation - blockPV.position.translation;
+
+			projectionInBlock = blockPV.position.rotation.transpose() * blockToBall;
+
+			block()->projectToFace(projectionInBlock, clip, onBorder);
+
+			G3D::Vector3 blockPtWorld = blockPV.position.pointToWorldSpace(projectionInBlock);
+
+			return (blockPtWorld - ballPV.position.translation).magnitude() < ball()->getRadius() - overlapIgnored;
+		}
+
+		return false;
+	}
+
+	bool BallBlockContact::stepContact()
+	{
+		G3D::Vector3int16 clip(0, 0, 0);
+		G3D::Vector3 projectionInBlock(0.0f, 0.0f, 0.0f);
+		int onBorder;
+
+		if (BallBlockContact::computeIsColliding(onBorder, clip, projectionInBlock, 0.0f))
+		{
+			if (inStage(kernelStageType))
+			{
+				if (!ballBlockConnector)
+					ballBlockConnector = createConnector(ballPrim()->getBody(), blockPrim()->getBody());
+
+				const G3D::Vector3* offset;
+				NormalId normId;
+				GeoPairType ballInsideType;
+
+				if (onBorder)
+					ballInsideType = block()->getBallBlockInfo(onBorder, clip, offset, normId);
+				else
+					ballInsideType = block()->getBallInsideInfo(projectionInBlock, offset, normId);
+
+				ballBlockConnector->setBallBlock(ball()->getRadius(), offset, normId, ballInsideType);
+			}
+			return true;
+		}
+		else
+		{
+			deleteAllConnectors();
+		}
+
+		return false;
+	}
+}

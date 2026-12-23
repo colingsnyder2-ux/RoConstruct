@@ -6,6 +6,14 @@
 // (0.0f), shiny +0x168 (20.0f 008222f0), Texture studsPerTile +0x16c/+0x170 (2.0f 0081c434).
 // decal-lifetime-trial.json); they are defined here only so this unit emits the Decal / Texture vtables, ??_G and the
 // ??_E adjustor thunks.
+#include <winsock2.h>
+#include "util/NativeContentProvider.h"
+#include "ViewNew/PartChunk.h"
+#include "v8tree/Service.h"
+#include "RenderLib/ViewBase2008.h"
+#include "RenderLib/Material2008.h"
+#include "v8datamodel/PartInstance.h"
+#include "RbxGraphics/TextureProxyBase2008.h"
 #include "AppUnit594_2008/TextureIdType2008.h"   // Type::singleton<TextureId> = singleton<ContentId> (005978a0)
 #include "v8datamodel/Decal.h"
 #include "script/ThreadRef.h"
@@ -211,3 +219,39 @@ template boost::any::any(const RBX::TextureId&);
 template boost::any& boost::any::operator=(const RBX::TextureId&);
 template RBX::TextureId* boost::any_cast<RBX::TextureId>(boost::any*);
 template const RBX::TextureId& boost::any_cast<const RBX::TextureId&>(const boost::any&);
+
+#undef OGRE_NONCLIENT_BUILD
+#define NOMINMAX
+
+extern RBX::RenderBase::MaterialBase* createPartMaterial();
+extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
+extern "C" float g_009326f8;
+namespace RBX
+{
+	namespace ViewNew
+	{
+		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Decal::getMaterial() {
+			ContentProvider::Status status;
+			try {
+				if (materialInvalid && partInstance) {
+					std::string filename;
+					ServiceProvider::find<ContentProvider>(partInstance.get())->requestContentFile(decal->getTexture(), &status, filename);
+					if (status == 1) {
+						material = createPartMaterial();
+						TextureProxyBase* texture = createPartTexture(view->textureManager.get(), filename, false);
+						// INFERRED: original loads PartInstance +0x328; semantic field name unconfirmed.
+						float transparency = partInstance->getAlphaModifier();
+						material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE,
+							decal->getSpecular(), decal->getShiny(), 0.0f, 1.0f - transparency);
+						texture->setFloatProperty(g_009326f8);
+						materialInvalid = false;
+					} else if (status == 2) {
+						material = NULL;
+						materialInvalid = false;
+					}
+				}
+			} catch (...) {}
+			return material;
+		}
+	}
+}

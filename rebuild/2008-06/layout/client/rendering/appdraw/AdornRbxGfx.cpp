@@ -58,6 +58,10 @@
 #include <stdlib.h>
 #include <cmath>
 #include <G3D/Sphere.h>
+#include <OgreColourValue.h>
+#include <OgreCamera.h>
+#include <stdexcept>
+#include "leaves2008/IndexBox2008.h"
 
 namespace RBX
 {
@@ -234,10 +238,6 @@ namespace RBX
 	}
 }
 
-namespace RBX
-{
-}
-
 // INFERRED: name attachRbxGfxAdorn (CRobloxView.h); member form of AutoRecover_0045b3a0.cpp (was extern "C" fn_0045b3a0).
 
 void CRobloxWnd::attachRbxGfxAdorn()
@@ -352,7 +352,6 @@ namespace RBX
 		usedSubEntities.push_back(subEntity);
 		return subEntity;
 	}
-
 
 	namespace LDraw2Lua { std::string resolveMapPath(const char* path); }
 
@@ -498,5 +497,83 @@ namespace RBX
 		"}\n"
 		;
 	static Ogre::MaterialPtr explosionMaterial;
+
+}
+
+namespace Ogre
+{
+	// INFERRED: 006784d0 (Vector3) / 006784f0 (ColourValue) converters, cdecl by-value returns (see RenderSceneNew2008.cpp).
+	Vector3 toVector3(const G3D::Vector3& vector);
+	ColourValue toColourValue(const G3D::Color4& color);
+}
+
+static Ogre::MeshPtr adornQuadMesh;               // 0097dacc INFERRED name
+static std::string adornQuadSuffix("q0adorn");    // 0097da68 INFERRED name/content
+
+namespace RBX
+{
+	namespace
+	{
+	}
+
+	void AdornRbxGfx::box(const G3D::AABox& box, const G3D::Color4& solidColor, const G3D::Color4& wireColor)
+	{
+		IndexBox indexBox(G3D::Vector3(-1.0f, -1.0f, -1.0f), G3D::Vector3(1.0f, 1.0f, 1.0f));
+
+		char key[64];
+		_snprintf(key, sizeof(key), "c%d%d%d", (int)(solidColor.r * 255.0f), (int)(solidColor.g * 255.0f), (int)(solidColor.b * 255.0f));
+		Ogre::MeshPtr mesh = getMesh(std::string(key));
+		if (mesh.isNull())
+		{
+			Ogre::SceneManager* manager = visualEngine->sceneManager;
+			Ogre::ManualObject* object = manager->createManualObject("box" + uniqueName());
+			object->begin("", Ogre::RenderOperation::OT_TRIANGLE_LIST);
+			object->colour(Ogre::toColourValue(solidColor));
+
+			int index = 0;
+			for (int face = 0; face < 6; ++face)
+			{
+				G3D::Vector3 v0;
+				G3D::Vector3 v1;
+				G3D::Vector3 v2;
+				G3D::Vector3 v3;
+				indexBox.getFaceCorners(face, v0, v1, v2, v3);
+				object->normal(Ogre::toVector3(
+					G3D::Vector3(IndexBox::INDEXBOX_FACE_TO_NORMAL[face][0], IndexBox::INDEXBOX_FACE_TO_NORMAL[face][1],
+					IndexBox::INDEXBOX_FACE_TO_NORMAL[face][2])));
+				object->position(Ogre::toVector3(v0));
+				object->index(index++);
+				object->position(Ogre::toVector3(v1));
+				object->index(index++);
+				object->position(Ogre::toVector3(v2));
+				object->index(index++);
+				object->position(Ogre::toVector3(v0));
+				object->index(index++);
+				object->position(Ogre::toVector3(v2));
+				object->index(index++);
+				object->position(Ogre::toVector3(v3));
+				object->index(index++);
+			}
+
+			object->end();
+			object->setMaterialName(0, solidMaterial->getName());
+			mesh = object->convertToMesh(visualEngine->sceneManager->getName() + "bmsh" + Ogre::StringConverter::toString(meshes.size()),
+				Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+			registerMesh(std::string(key), mesh);
+			Ogre::Sphere bounds(mesh->getBounds().getCenter(), mesh->getBoundingSphereRadius());
+			renderNode->setSphere(mesh->getSubMesh(0), bounds);
+		}
+
+		Ogre::Matrix4 local;
+		Ogre::Matrix4 transform;
+		getObjectToWorld(transform, Ogre::Vector3(0.0f, 0.0f, 0.0f), Ogre::Vector3(1.0f, 1.0f, 1.0f), Ogre::Quaternion(1, 0, 0, 0));
+		local.makeTransform(
+			Ogre::toVector3(box.center()),
+			Ogre::Vector3((box.high().x - box.low().x) * 0.5f, (box.high().y - box.low().y) * 0.5f, (box.high().z - box.low().z) * 0.5f),
+			Ogre::Quaternion(1, 0, 0, 0));
+
+		Ogre::Matrix4 combined = transform.concatenate(local);
+		addMesh(mesh, combined, solidMaterial);
+	}
 
 }

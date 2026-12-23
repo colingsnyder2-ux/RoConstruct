@@ -25,6 +25,10 @@
 #define NATIVE_SIMJOB_PENDING  // RunningNoPhysics / StrafingNoPhysics (humanoid/HumanoidStates3.h, v8world/SimJob.h)
 #include "humanoid/HumanoidStates3.h"
 #include "v8world/ContactManager2008.h"   // onFloorStep 006444f0: intersectingOthers 0060d630 (engine-world header)
+#include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/GameSettings.h"
+#include "Replicator.h"
+#include "util/Name.h"
 
 namespace RBX {
 namespace HUMAN {
@@ -248,3 +252,77 @@ HumanoidState* HumanoidState::createDefault(Humanoid* humanoid)
 }
 struct __declspec(novtable) Thunk_0066ea90 : RBX::HUMAN::HumanoidState { ~Thunk_0066ea90(); };
 Thunk_0066ea90::~Thunk_0066ea90() {}
+
+namespace RBX
+{
+namespace HUMAN
+{
+
+bool HumanoidState::tipped() const
+{
+    if (getRatio() < 0.85f)
+        return true;
+    return false;
+}
+
+bool HumanoidState::upright() const
+{
+    if (getRatio() > 0.9f)
+        return true;
+    return false;
+}
+
+}
+}
+
+bool RBX::HUMAN::HumanoidState::hasCharacterPart() const
+{
+	return RBX::Humanoid::getCharacterFromHumanoid(humanoid)->findFirstChildOfType<RBX::PartInstance>() != NULL;
+}
+
+#define NATIVE_HUMANOID2008_DONOR_CONNECTOR
+
+#define NATIVE_SIMJOB_PENDING  // RunningNoPhysics / StrafingNoPhysics (humanoid/HumanoidStates3.h, v8world/SimJob.h)
+
+#define NATIVE_HUMANOID2008_DONOR_CONNECTOR
+
+namespace RBX
+{
+	namespace HUMAN
+	{
+
+		void HumanoidState::transition(std::auto_ptr<HumanoidState>& state, float dt)
+		{
+			int current = state->getStateType();
+			for (int i = 0; i < 17; ++i)
+			{
+				int next;
+				if (GameSettings::singleton().funnyPhysics)
+					next = 7;
+				else
+				{
+					next = transitionTable[current][i];
+					if (next == 13)
+						continue;
+				}
+				if (next != current && state->canTransition(i))
+				{
+					Humanoid* owner = state->humanoid;
+					state.reset();
+					HumanoidState* created = create(next, owner);
+					state.reset(created);
+					created->preStep(dt);
+					return;
+				}
+			}
+		}
+
+		void HumanoidState::stepState(std::auto_ptr<HumanoidState>& state, float dt, Controller* controller)
+		{
+			state->preStep(dt);
+			transition(state, dt);
+			state->onStep(dt, controller);
+		}
+
+	}
+}

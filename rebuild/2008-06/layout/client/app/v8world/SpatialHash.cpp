@@ -28,6 +28,8 @@
 #include "util/Extents.h"
 #include <cmath>
 #include <G3D/g3dmath.h>
+#include <G3D/Vector3.h>
+#include "AppUnit658/Edge.h"
 #endif
 
 namespace RBX
@@ -571,3 +573,128 @@ namespace RBX
 		}
 	}
 }
+
+namespace RBX
+{
+	void SpatialHash::onPrimitiveRemoved(Primitive* p)
+	{
+		while (p->spatialNodes != NULL)
+			destroyNode(p->spatialNodes);
+	}
+}
+
+namespace RBX
+{
+	void SpatialHash::getPrimitivesAtGrid(int level, const Vector3int32& grid, G3D::Array<Primitive*>& found)
+	{
+		int hash = getHash(level, grid);
+		SpatialNode* node = levels[level][hash].nodes;
+		while (node)
+		{
+			if (node->gridId == grid)
+				found.append(node->primitive);
+			node = node->nextHashLink;
+		}
+	}
+
+	void SpatialHash::getPrimitivesAtAllLevels(const Vector3int32& grid, G3D::Array<Primitive*>& found)
+	{
+		Vector3int32 levelGrid = grid;
+		for (int level = 0; level < spatialHashLevels; ++level)
+		{
+			getPrimitivesAtGrid(level, levelGrid, found);
+			levelGrid.x >>= 1;
+			levelGrid.y >>= 1;
+			levelGrid.z >>= 1;
+		}
+	}
+
+}
+
+namespace RBX
+{
+	Vector3int32 SpatialHash::realToHashGrid(int level, const G3D::Vector3& realPoint)
+	{
+		float recip = 1.0f / (float)(gridSize << level);
+		return Vector3int32(
+			(int)std::floor(realPoint.x * recip),
+			(int)std::floor(realPoint.y * recip),
+			(int)std::floor(realPoint.z * recip));
+	}
+
+	Extents SpatialHash::hashGridToRealExtents(int level, const G3D::Vector3& hashGrid)
+	{
+		float size = (float)(gridSize << level);
+		return Extents(hashGrid * size, G3D::Vector3(hashGrid.x + 1.0f, hashGrid.y + 1.0f, hashGrid.z + 1.0f) * size);
+	}
+
+	// Level-free spellings used by some analog callers (level 0).
+	Vector3int32 SpatialHash::realToHashGrid(const G3D::Vector3& realPoint)
+	{
+		return realToHashGrid(0, realPoint);
+	}
+
+	Extents SpatialHash::hashGridToRealExtents(const G3D::Vector3& hashGrid)
+	{
+		return hashGridToRealExtents(0, hashGrid);
+	}
+}
+
+namespace RBX
+{
+	Edge::Edge(Primitive* prim0, Primitive* prim1)
+		: edgeState(Sim::UNDEFINED),
+		  prim0(prim0),
+		  prim1(prim1),
+		  index0(-1),
+		  index1(-1),
+		  inEdgeList(false)
+	{
+	}
+
+	void Edge::setPrimitive(int i, Primitive* p)
+	{
+		if (i == 0)
+			prim0 = p;
+		else
+			prim1 = p;
+	}
+}
+
+#ifdef SPATIALHASH_HEADER_DECLARES_NODE_HELPERS
+
+namespace RBX
+{
+	void SpatialHash::releaseTreeNode(SpatialTreeNode* node)
+	{
+		SpatialTreeNode** temp = &levels[node->level][node->hashId].treeNodes;
+		while (*temp != node)
+			temp = &(*temp)->next;
+		*temp = node->next;
+		node->next = freeTreeNodes;
+		freeTreeNodes = node;
+	}
+
+	void SpatialHash::removeNodeFromHash(SpatialNode* remove)
+	{
+		SpatialNode** temp = &levels[remove->level][remove->hashId].nodes;
+		while (*temp != remove)
+			temp = &(*temp)->nextHashLink;
+		*temp = remove->nextHashLink;
+	}
+
+	SpatialNode* SpatialHash::findNode(Primitive* p, const Vector3int32& grid)
+	{
+		int level = p->spatialNodes->level;
+		int hash = getHash(level, grid);
+		SpatialNode* result = levels[level][hash].nodes;
+		while (result->primitive != p || result->gridId != grid)
+		{
+			result = result->nextHashLink;
+			if (!result)
+				break;
+		}
+		return result;
+	}
+}
+#endif
