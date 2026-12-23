@@ -1,7 +1,7 @@
 client_app_util_LinkerAliases.cpp.obj
 client_app_v8kernel_KernelDataLifetime.cpp.obj
 libraries_crt___ftol2_sse.cpp.obj
-client_app_util_Exact2_0044a450.cpp.obj
+client_app_util_StdOstreamInsert.cpp.obj
 client_app_tool_Dragger.cpp.obj
 client_app_util_HumanoidStates2.cpp.obj
 client_win_CLuaHtmlView.cpp.obj
@@ -543,7 +543,7 @@ libraries_xtp_RobloxBuild_PropertyGrid_XTPPropertyGridInplaceEdit.cpp.obj
 client_app_v8datamodel_Y1_HumanoidPropCtorsGetset.cpp.obj
 client_app_v8tree_Instance_setClampedFloat.cpp.obj
 client_win_RobloxWnd_drawWithContentProvider.cpp.obj
-client_rbxview_func_004db700.cpp.obj
+client_rbxview_FunctorManager_004db700.cpp.obj
 client_app_util_ViewG3D_functorManager.cpp.obj
 client_rendering_g3d_g3dcpp_Vector3HashTable_get.cpp.obj
 client_rbxview_StringConverter_CoordinateFrame_convertToValue.cpp.obj
@@ -954,7 +954,7 @@ client_app_v8datamodel_connection.cpp.obj
 client_app_v8datamodel_FlagStand_AffixFlag.cpp.obj
 client_app_v8datamodel_MemberAddressGetters.cpp.obj
 client_app_v8datamodel_sp_counted_base.cpp.obj
-client_app_v8datamodel_func_005d2670.cpp.obj
+client_app_v8datamodel_ServiceProvider_createDebrisService.cpp.obj
 client_app_v8datamodel_func_005e2420.cpp.obj
 client_app_v8datamodel_func_005ee120.cpp.obj
 client_app_v8datamodel_mousecommand_2.cpp.obj
