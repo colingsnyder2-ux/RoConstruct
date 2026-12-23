@@ -1210,7 +1210,7 @@ client_rbxview_ViewNewPartConstructor.cpp.obj
 client_rbxview_ViewNewPartUpdateMesh.cpp.obj
 client_rbxview_WedgeMesh.cpp.obj
 client_rbxview_SignalSlotWrapper.cpp.obj
-client_rbxview_materialfactory.cpp.obj
+client_rbxview_MaterialFactory.cpp.obj
 client_rbxview_ViewBase.cpp.obj
 client_rendering_appdraw_AdornG3D.cpp.obj
 client_rendering_appdraw_AdornRbxGfx.cpp.obj
@@ -1297,7 +1297,7 @@ client_rendering_g3d_glg3dcpp_VAR.cpp.obj
 client_rendering_g3d_glg3dcpp_VARArea.cpp.obj
 client_rendering_g3d_glg3dcpp_VertexProgram.cpp.obj
 client_rendering_g3d_glg3dcpp_getOpenGLState.cpp.obj
-client_rendering_g3d_glg3dcpp_renderdevice.cpp.obj
+client_rendering_g3d_glg3dcpp_RenderDevice.cpp.obj
 client_rendering_rbxogre_AdornRbxGfxCtor.cpp.obj
 client_rendering_rbxogre_OgreClientHeaderInstances.cpp.obj
 client_rendering_rbxogre_OgreRbxEntityCamera.cpp.obj
@@ -1343,7 +1343,7 @@ client_rendering_renderlib_TextureProxyRender.cpp.obj
 client_rendering_renderlib_TextureProxyRenderNew.cpp.obj
 client_rendering_renderlib_ViewTemplates.cpp.obj
 client_rendering_renderlib_W5_od.cpp.obj
-client_rendering_renderlib_depthblur.cpp.obj
+client_rendering_renderlib_DepthBlur.cpp.obj
 client_rendering_renderlib_VARAreaRef.cpp.obj
 client_rendering_renderlib_G3D_ArrayVector3_clear.cpp.obj
 client_app_v8datamodel_OgreQuaternion_methods.cpp.obj
