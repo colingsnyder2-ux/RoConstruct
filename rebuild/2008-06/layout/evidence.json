@@ -21256,45 +21256,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8kernel/AggregatingSceneManager.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit540_2008AggregatingSceneManager.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// 2008-06 native RBX::RenderBase::AggregatingSceneManager members (inactive), the RenderBase AggregatingSceneManager.cpp",
-     "// unit 0053f0d0..005473ff. Built by tests/record_native_app_unit540_2008.py with the RenderBase library profile of",
-     "// tests/record_native_render_scene.py (/Od /Ob0 /GS plus the Ogre 1.4.5 client headers) against the read-only",
-     "// native RenderLib/SceneManager2008.h. native-classes/SceneManagerAggregating2008.cpp (render-scene owner) holds the",
-     "// ctor / dtor / addModel / invalidateModel / removeModel / clear / setSleeping and the Bucket ctor; this file holds",
-     "// the members that file does not define:",
-     "//   BucketKey::operator<            0053f280 (material, castsShadows, polygonOffset, cullable; donor order, but a",
-     "//                                             final `return false` after the last if: the donor's else costs a",
-     "//                                             second jmp, 190 vs 188 B)",
-     "//   queueSleepingChunk              0053f340 (new 0x24 Bucket at 0053f3b9; map find 005409e0 / operator[] 00540830)",
-     "//   dequeueSleepingChunk            0053f470 (a while loop with prefix ++ 00540eb0 at its end: the call at 0053f4d3",
-     "//                                             pushes no int argument; the donor for loop is 114 vs 112 B)",
-     "//   Bucket::dequeueSleepingChunk    0053f4e0 (std::find 00545d40, vector::erase 00540710)",
-     "//   deconstructAggregate            005400f0 (components +0xf0 begin / end once, aggregate weak pointer reset through a",
-     "//                                             NULL RCP temporary 004e6030 / 00540530, aggregatedChunkCount 00972890 -=",
-     "//                                             1 per component, addToScene 004d7db0, setSleeping slot 4 (+0x10) with",
-     "//                                             true, then removeFromScene(RCP<Chunk>(aggregate)) 00545e30 / 004d8320",
-     "//                                             and components.clear() 00540780)",
-     "//   Bucket::clear                   005404b0 (queue.clear() 00540780)"
-    ]
-   },
-   {
-    "line": 129,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8kernel/kernelExtraA.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8kernel_kernelExtraA.cpp",
   "build": {
@@ -24294,20 +24255,6 @@
     "line": 4,
     "text": [
      "// INFERRED: 0066ea90 is a 5-byte jump to RBX::HUMAN::HumanoidState::~HumanoidState: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/Log.cpp": {
-  "source": "rebuild/2008-06/native-classes/WF_range_00455d70_00455d70_00455d70.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast"
     ]
    }
   ]
@@ -42722,6 +42669,20 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
      "// 005b3860 (hand-written) protected: void __thiscall std::_Tree<class std::_Tmap_traits<class Ogre::RbxSubMesh *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,struct std::less<class Ogre::RbxSubMesh *>,class std::allocator<struct std::pair<class Ogre::RbxSubMesh * const,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,0> >::_Erase(struct std::_Tree_nod<class std::_Tmap_traits<class Ogre::RbxSubMesh *,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> >,struct std::less<class Ogre::RbxSubMesh *>,class std::allocator<struct std::pair<class Ogre::RbxSubMesh * const,class std::basic_string<char,struct std::char_traits<char>,class std::allocator<char> > > >,0> >::_Node *) as its own unit (template mode, extract_fn.py; includes from machinery.cpp), no afx prelude. // PARKED: EXACT bytes+thr5; stg call-check miscounts self-recursion (ours 2 vs orig 1); needs owner insert"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/GetLocalTimeOfDay.cpp": {
+  "source": "rebuild/2008-06/native-classes/WF_range_00455d70_00455d70_00455d70.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast"
     ]
    }
   ]
