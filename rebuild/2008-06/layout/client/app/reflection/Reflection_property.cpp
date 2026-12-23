@@ -63,7 +63,7 @@ namespace RBX
 	}
 }
 
-// 2008-06 native reflection type singletons of the application range 00564000..00570000 (inactive).
+// 2008-06 native reflection type singletons of the application range 00564000..00570000.
 // Type::singleton<T> 0056ca70..0056cfb0: a function-local static Type(name, typeid(T)) built through the out-of-line
 // Type(const char*, const type_info&) 0056bd90 (emitted here as the header-inline COMDAT), destroyed at exit by the
 // atexit stubs 007fd210..007fd2d0. The name strings and type descriptors are read from the pushes of each body.
@@ -225,7 +225,7 @@ namespace RBX
 	}
 }
 
-// 2008-06 native Reflection::PropertyDescriptor constructor (inactive), reflection/property.cpp area 0056c000.
+// 2008-06 native Reflection::PropertyDescriptor constructor, reflection/property.cpp area 0056c000.
 // reflection/property.h declares the protected constructor without a body. Same shape as SignalDescriptor's
 // constructor 0056bab0 (AppUnit568Signal.cpp): the header-inline MemberDescriptor(ClassDescriptor&, name, category)
 // 0056b480, then the two flag bits merged into the bitfield word +0x10 (bIsPublic = flags & UI; bCanStreamWrite from

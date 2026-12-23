@@ -1,7 +1,7 @@
 // native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded
 #undef _RELEASEASSERT
-// 2008-06 RBX::JointInstance IRenderable rows of the v8datamodel/JointInstance.cpp unit (inactive), built against the
-// committed native v8datamodel/JointInstance.h (read-only; the getset factories of the same unit are in
+// 2008-06 RBX::JointInstance IRenderable rows of the v8datamodel/JointInstance.cpp unit, built against the
+// native v8datamodel/JointInstance.h (the getset factories of the same unit are in
 // AppUnit5E0JointReflection.cpp): shouldRender3dAdorn 005e27a0.
 //
 // The 2008 JointInstance carries the AutoJoint parts (boost::weak_ptr<PartInstance> at +0x140 / +0x148, joint at

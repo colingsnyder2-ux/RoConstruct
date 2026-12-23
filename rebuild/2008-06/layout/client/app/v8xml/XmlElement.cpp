@@ -1,4 +1,4 @@
-// 2008-06 native XmlElement / XmlWriter leaves (inactive).
+// 2008-06 native XmlElement / XmlWriter leaves.
 // XmlNameValuePair::setValue(InstanceHandle) 004915e0, setValue(ContentId) 0056c9e0 and XmlElement::addChild(const Name&)
 #include "v8xml/XmlSerializer.h"
 #include "v8xml/XmlElement.h"
@@ -213,7 +213,7 @@ XmlAttribute* XmlElement::findAttribute(const RBX::Name& name)
 	return NULL;
 }
 
-// 2008-06 native XmlNameValuePair::isValueType<RBX::ContentId>() (inactive). v8xml/XmlElement.h declares the member
+// 2008-06 native XmlNameValuePair::isValueType<RBX::ContentId>(). v8xml/XmlElement.h declares the member
 // template without a body; flags line copied from XmlNameValuePair.cpp. The original sits in the XmlElement object
 // (0057c1b0..0057c250, between getValue overloads 0057c1b0 / 0057c210 and findFirstChildByTag 0057c230 of
 // XmlElement.cpp), which is not this batch's file, so the specialization is kept in its own unit.

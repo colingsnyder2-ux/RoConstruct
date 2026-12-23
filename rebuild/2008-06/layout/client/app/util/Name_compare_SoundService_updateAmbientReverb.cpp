@@ -1,6 +1,6 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc /I{headers}/../layout/libraries/fmod/inc
 #undef _RELEASEASSERT
-// 2008-06 native RBX::Math::radWrap (inactive). Flags copied from AppUnit5DC_2008Math.cpp (the util/Math.cpp rows).
+// 2008-06 native RBX::Math::radWrap. Flags copied from AppUnit5DC_2008Math.cpp (the util/Math.cpp rows).
 // Identity: registry ?radWrap@Math@RBX@@SAMM@Z 005cbec0 (identity-closure); its row sits between the ControllerService
 // rows (005cbe70) and Camera::askSetParent 005cbf20, away from the other Math rows 005dd780..005df47f; callers include
 // Math::rotationToByte 005ded68 and the Humanoid/Camera bodies. Declaration: util/Math.h (static float radWrap(float)).
@@ -41,7 +41,7 @@ int RBX::Name::compare(Name& first, Name& second)
     return first.toString().compare(second.toString());
 }
 
-// 2008-06 RunService::stop (00554460, 16 B, inactive): joins the run thread (boost::thread::join 005a6850) when RunService::runThread (+0x27c) is set.
+// 2008-06 RunService::stop (00554460, 16 B): joins the run thread (boost::thread::join 005a6850) when RunService::runThread (+0x27c) is set.
 
 namespace RBX
 {

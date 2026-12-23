@@ -1862,7 +1862,7 @@ void GImage::decodeTGA(
 
 }
 
-// 2008-06 native 0050d3c0 (inactive), g3dcpp/gimage.cpp unit: per-channel lerp of two packed Color4uint8 values,
+// 2008-06 native 0050d3c0, g3dcpp/gimage.cpp unit: per-channel lerp of two packed Color4uint8 values,
 // result returned through a hidden pointer (Color4uint8 has constructors), a/b by value, t on the stack. The first term is
 // truncated through _ftol (006a17f0), the sum through an inline fistp with the truncating control word.
 // INFERRED: name, free-function form and the (a * t) + (b * (1 - t)) arithmetic come from the disassembly only; no

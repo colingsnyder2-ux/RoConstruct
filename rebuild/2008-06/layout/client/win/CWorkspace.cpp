@@ -131,7 +131,7 @@ HRESULT CWorkspace::FinalConstruct() {
     return S_OK;
 }
 
-// 2008-06 native LuaFunctionCreator2008 (inactive): ATL CComCreator<CComObjectNoLock<CLuaFunction>>::CreateInstance (004186d0).
+// 2008-06 native LuaFunctionCreator2008: ATL CComCreator<CComObjectNoLock<CLuaFunction>>::CreateInstance (004186d0).
 
 CLuaFunction::CLuaFunction() : identity() {}
 

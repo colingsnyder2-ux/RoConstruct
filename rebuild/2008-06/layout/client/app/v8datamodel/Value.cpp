@@ -282,7 +282,7 @@ template int Value::get<int>() const;
 template Soundscape::SoundId Value::get<Soundscape::SoundId>() const;
 }}
 
-// 2008-06 native rows of the CLuaFunction translation unit of the application range 00424000..00430000 (inactive).
+// 2008-06 native rows of the CLuaFunction translation unit of the application range 00424000..00430000.
 //; the unit map is in its receipt.
 //
 // The CLuaFunction unit (0042cf40..0042e45f: the COM object CComObject<CLuaFunction> 0080ebd8, LuaArgs::push 0042db20)
@@ -410,7 +410,7 @@ template class boost::shared_ptr<RBX::ScriptContext>;
 template void RBX::Name::callDoDeclare<RBX::sVector3Value>(); // 00633560
 template void RBX::Name::callDoDeclare<RBX::sColor3Value>();  // 00633580
 
-// 006154e0: Value::genericConvert<MeshId> (inactive)
+// 006154e0: Value::genericConvert<MeshId>
 
 namespace RBX
 {
@@ -463,7 +463,7 @@ SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection* values) {
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 template class ATL::CComSafeArray<tagVARIANT,12>;
 
-// 2008-06 native SignalDescImpl<N, S>::GenericSlotAdapter::operator() and ::fire instances (inactive) of the owner
+// 2008-06 native SignalDescImpl<N, S>::GenericSlotAdapter::operator() and ::fire instances of the owner
 // units listed per row below. The 1-argument operator() body is the inline one of the native reflection/signal.h; the
 // 2-argument one is declared only, so it is defined here exactly like AppUnit554RunServiceTemplates.cpp /
 // AppUnit628Explosion.cpp (vector<any>(2), args[0] = a, args[1] = b, wrapper->execute).
@@ -555,7 +555,7 @@ extern "C" int __fastcall fn_004d7c00(void* self, int unusedEdx, int a1, int a2)
     return 0;
 }
 
-// 006154e0: Value::genericConvert<MeshId> (inactive, draft)
+// 006154e0: Value::genericConvert<MeshId> (draft)
 
 struct SlotResult {
     int a0;

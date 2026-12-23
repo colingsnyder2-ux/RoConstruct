@@ -1,6 +1,6 @@
 // Flags (lf10): /I{headers}/variants/part-embedded gives PartInstance its 2008 non-virtual size 0x3e8, so teamColor sits at
 // +0x3e8 as getTeamColor 005d1ba0 / setTeamColor 005d37b0 read it (default include path compiled +0x2d0).
-// 2008-06 native RBX::SpawnLocation and RBX::SpawnerService (inactive): one original unit (005d1ba0..005d39f0,
+// 2008-06 native RBX::SpawnLocation and RBX::SpawnerService: one original unit (005d1ba0..005d39f0,
 // SpawnLocation.h and SpawnerService.h.
 #include "v8datamodel/SpawnLocation.h"
 #include "v8datamodel/SpawnerService.h"

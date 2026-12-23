@@ -41,7 +41,7 @@ namespace RBX
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
-// its only user run_in_background 00596ea0 (inactive). The other util/boost.cpp bodies (SetThreadName 00595a80,
+// its only user run_in_background 00596ea0. The other util/boost.cpp bodies (SetThreadName 00595a80,
 // worker_thread, set_thread_name 00596db0) live in ReflectionDescriptors.cpp (another owner); flags line copied from it.
 // ??1ThreadPrioritySetter 00595ae0 is out of line only for the EH unwind funclet 007d2319 (lea ecx,[ebp-0x1c]; jmp),
 // run_in_background inlines it on the normal path (00596f17..00596f21), so it needs this parent in the same unit.

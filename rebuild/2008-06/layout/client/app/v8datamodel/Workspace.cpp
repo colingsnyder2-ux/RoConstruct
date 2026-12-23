@@ -3,8 +3,8 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #undef _RELEASEASSERT
 // 2008-06 native rows of the v8datamodel/Workspace.cpp unit inside the application range 005a4000..005a8000
-// (inactive). Built against the
-// committed native v8datamodel/Workspace.h, v8datamodel/Camera.h and reflection/*.h, all read-only.
+//. Built against the
+// native v8datamodel/Workspace.h, v8datamodel/Camera.h and reflection/*.h, all read-only.
 //
 // Evidence: the static initializers 007f4d60 / 007f4da0 / 007f4de0 / 007f4e20 / 007f4e60 / 007f4ea0 of this unit
 // construct one reflection descriptor each, in this order, with the member-function address as an immediate:

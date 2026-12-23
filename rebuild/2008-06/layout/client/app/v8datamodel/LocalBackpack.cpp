@@ -60,7 +60,7 @@ extern "C" void __fastcall fn_005fbff0(PartHolder* self, int unusedEdx, PartArg*
     ((boost::detail::shared_count*)(&self->partCount))->operator=(*(const boost::detail::shared_count*)(&r->pn));
 }
 
-// 2008-06 native RBX::Tool (inactive): state-walk members of the original Tool unit 005fd3a0..006004d0.
+// 2008-06 native RBX::Tool: state-walk members of the original Tool unit 005fd3a0..006004d0.
 
 namespace RBX
 {

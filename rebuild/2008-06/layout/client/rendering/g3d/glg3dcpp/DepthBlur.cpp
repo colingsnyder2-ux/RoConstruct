@@ -149,7 +149,7 @@ void DepthBlur::apply(G3D::RenderDevice* rd)
 }
 }
 
-// 2008-06 native EffectSettings static accessors (inactive).
+// 2008-06 native EffectSettings static accessors.
 
 namespace RBX
 {

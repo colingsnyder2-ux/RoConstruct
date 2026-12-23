@@ -87,7 +87,7 @@ HRESULT __cdecl reportWorkspaceSiteError(REFCLSID context, const std::exception&
     return ATL::AtlReportError(context, message, 0, NULL, IID_NULL, 0);
 }
 
-// Recovered OpenRBX log manager methods; inactive pending provider and ABI proof.
+// Recovered OpenRBX log manager methods; pending provider and ABI proof.
 
 extern MainLogManager* mainLogManager;
 MainLogManager* LogManager::getMainLogManger() { return mainLogManager; }

@@ -1,4 +1,4 @@
-// 2008-06 native RBX::Body (inactive): rows of the original Body unit (00613e80..00614bc7) against the Body / Cofm /
+// 2008-06 native RBX::Body: rows of the original Body unit (00613e80..00614bc7) against the Body / Cofm /
 // insertBody 005fb0e0).
 #undef _RELEASEASSERT
 #include <boost/thread/once.hpp>
@@ -316,7 +316,7 @@ namespace RBX
 }
 
 // 2008-06 native Reflection::EnumDesc<Controller::InputType>::EnumDesc() 00615070 and
-// EnumDesc<Controller::ControllerType>::EnumDesc() 00615280 (registry placeholders func_00615070 / func_00615280), inactive.
+// EnumDesc<Controller::ControllerType>::EnumDesc() 00615280 (registry placeholders func_00615070 / func_00615280),
 // Identity: both follow Controller::controllerTypeToColor 00614f80 in the Controller unit (v8world/Controller.cpp of the
 // 2007 analog, which defines both specializations there) and call the EnumDescriptor(name, type_info) ctor 0056c590 with
 // "InputType" 00843960 / "ControllerType" 008439b4, then addPair 0064d530 with the values and names read from the

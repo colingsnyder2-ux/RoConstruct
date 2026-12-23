@@ -107,7 +107,7 @@ namespace RBX
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
-// 2008-06 native RBX::ViewNew BrickMesh unit (inactive, pass 2): the BrickMesh static cache (Cache ctor 004e5300,
+// 2008-06 native RBX::ViewNew BrickMesh unit (pass 2): the BrickMesh static cache (Cache ctor 004e5300,
 // initCache 004e5360, flushCache 004e5670, releaseUnused 004e5710) and the shadow box helper 004e3570 with its
 // unit-local appendQuad 004de1d0. Declarations: ViewNew/BrickMesh.h and ViewNewBrickBuild2008/BrickMeshCache2008.h.
 

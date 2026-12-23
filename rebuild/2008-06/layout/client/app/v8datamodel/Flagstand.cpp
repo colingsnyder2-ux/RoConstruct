@@ -1,4 +1,4 @@
-// 2008-06 native RBX::FlagStandService::FindClosestEmptyStandForFlag 0062c2e0 (inactive), a row of the original
+// 2008-06 native RBX::FlagStandService::FindClosestEmptyStandForFlag 0062c2e0, a row of the original
 // FlagStand/FlagStandService unit (0062b8f0..0062cf40). FlagStand.cpp / FlagStandService.cpp belong to other
 // Identity: Flag::onServiceProvider 006194a0 calls 0062c2e0 on the FlagStandService after FindStandWithFlag 0062bfc0
 // FindClosestEmptyStandForFlag (list walk into a vector, rand() % size).
@@ -175,7 +175,7 @@ extern "C" FlagStandFactoryProduct* __fastcall fn_0062bc80(
     return self;
 }
 
-// 2008-06 native ServiceProvider::find<DebrisService>() const 005d2530 (placeholder func_005d2530; inactive), emitted by
+// 2008-06 native ServiceProvider::find<DebrisService>() const 005d2530 (placeholder func_005d2530;), emitted by
 // the original SpawnLocation unit 005d1ba0..005d39f0 with the boost::shared_ptr<Instance> destructor called out of line
 // (00600660), so it is compiled here with the boost-noinline-shared-destructor variant, the same split as
 // PlayerServiceFinds.cpp. getClassIndex: call_once 00557330 on callDoGetClassIndex<DebrisService> 005d2170,
@@ -223,7 +223,7 @@ namespace RBX
 	template DebrisService* ServiceProvider::find<DebrisService>() const; // 005d2530
 }
 
-// 2008-06 native RBX::FlagStandService::FlagStandService 0062ccd0 (inactive), a row of the original FlagStand /
+// 2008-06 native RBX::FlagStandService::FlagStandService 0062ccd0, a row of the original FlagStand /
 // FlagStandService unit (0062b8f0..0062cf40). FlagStandService.cpp belongs to another contributor, so this row has
 // ??_7FlagStandService@RBX@@6B@ 008461ec at +0 after DescribedCreatable<FlagStandService, Instance,
 // sFlagStandService>() 0062c820, constructs the flagStands list at +0x130 (list ctor 0061a200), then setName

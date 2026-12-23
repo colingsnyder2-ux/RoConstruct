@@ -1,5 +1,5 @@
-// 2008-06 native RBX::Workspace members (inactive), original unit v8datamodel/Workspace.cpp, 005a01e0..005a66af in
-// the application range 005a0000..005ac000. Built against the committed native v8datamodel/Workspace.h (read-only).
+// 2008-06 native RBX::Workspace members, original unit v8datamodel/Workspace.cpp, 005a01e0..005a66af in
+// the application range 005a0000..005ac000. Built against the native v8datamodel/Workspace.h.
 //
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Camera.h"

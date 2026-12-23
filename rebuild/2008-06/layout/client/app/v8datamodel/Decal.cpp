@@ -1,7 +1,7 @@
-// 2008-06 native RBX::Decal / RBX::Texture unit (Decal.cpp) of the application range 00594000..005a0000 (inactive),
-// against the committed native v8datamodel/Decal.h and FaceInstance.h (read-only). Original unit 00597350..0059898c,
+// 2008-06 native RBX::Decal / RBX::Texture unit (Decal.cpp) of the application range 00594000..005a0000,
+// against the native v8datamodel/Decal.h and FaceInstance.h. Original unit 00597350..0059898c,
 // dynamic initializers 007f4190..007f42c7, atexit 007fdae0..007fdba9. Verified by
-// tests/record_native_app_unit594_2008.py (receipt work/2008-06/shared-layouts/app-unit594-2008-working.json).
+// tests/record_native_app_unit594_2008.py.
 // Layout (constructors 00598400 / 00598870, destructor 00597d30): texture +0x144 (TextureId, 0x20), specular +0x164
 // (0.0f), shiny +0x168 (20.0f 008222f0), Texture studsPerTile +0x16c/+0x170 (2.0f 0081c434).
 // decal-lifetime-trial.json); they are defined here only so this unit emits the Decal / Texture vtables, ??_G and the

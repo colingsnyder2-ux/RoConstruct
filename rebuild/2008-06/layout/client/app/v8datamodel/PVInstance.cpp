@@ -1,5 +1,5 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
-// 2008-06 native RBX::PVInstance unit rows (inactive): the original PVInstance unit 00608950..006099f2 follows the
+// 2008-06 native RBX::PVInstance unit rows: the original PVInstance unit 00608950..006099f2 follows the
 // Contact unit (00606b00..00608945) and precedes the Feature unit (00609a30..). Declarations come from the shared
 //   IsControllable +0x140 (dirty +0x141, object +0x144, getFunc +0x148), IsTopFlag +0x158 (dirty +0x159),
 //   TopPVController +0x170 (dirty +0x174, object +0x178, getFunc +0x180), controllerType +0x194,

@@ -36,7 +36,7 @@ CChatPrompt::~CChatPrompt()
 ChatEnter::ChatEnter() {}
 ChatEnter::~ChatEnter() {}
 
-// 2008-06 native ChatEnter::process (inactive), the GuiTarget::process override of the chat widget (ChatEnter.h).
+// 2008-06 native ChatEnter::process, the GuiTarget::process override of the chat widget (ChatEnter.h).
 // It sits with CChatPrompt in the application range 00411000 (ChatEnter ctor / dtor in ChatEnter.cpp).
 
 // 00411300: thiscall on the GuiTarget subobject (owner at +0x14 = GuiTarget vptr +4, GuiItem focus +8, guiSize +0x10,

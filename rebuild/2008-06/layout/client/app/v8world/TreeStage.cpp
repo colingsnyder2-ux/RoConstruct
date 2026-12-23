@@ -42,7 +42,7 @@ void RBX::TreeStage::sub_00669090(Primitive* left, Primitive* right, int leftDep
 }
 
 #undef _RELEASEASSERT
-// 2008-06 native RBX::TreeStage::ascend (inactive). Flags and includes copied from AppUnit668TreeStage2.cpp, whose
+// 2008-06 native RBX::TreeStage::ascend. Flags and includes copied from AppUnit668TreeStage2.cpp, whose
 // reconcile 00669090 is the only caller (four calls); kept in its own unit so reconcile's /Ob2 build does not see it.
 
 namespace RBX

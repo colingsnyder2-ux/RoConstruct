@@ -17,7 +17,7 @@
 // =============================================================================
 
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
-// 2008-06 native RBX::JointStage primitive events (inactive).
+// 2008-06 native RBX::JointStage primitive events.
 #undef _RELEASEASSERT
 #include "v8world/JointStage2008.h"
 #include "v8world/ClumpStage.h"

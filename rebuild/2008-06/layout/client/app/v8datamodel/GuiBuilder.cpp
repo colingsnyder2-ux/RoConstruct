@@ -1,4 +1,4 @@
-// 2008-06 native RBX::RelativePanel(const Layout&) (inactive), the out-of-line copy emitted in the GuiBuilder range
+// 2008-06 native RBX::RelativePanel(const Layout&), the out-of-line copy emitted in the GuiBuilder range
 // (neighbours GuiItem::addGuiItem 00600f10, PercentPanel ctor 00601050, shared_ptr<RelativePanel> ctor 00601280).
 #include "gui/Gui.h"
 #include "GuiHud2008/GuiBuilder2008.h"
@@ -26,7 +26,7 @@ namespace RBX
 	}
 }
 
-// 2008-06 native RBX::GuiBuilder unit (inactive): 006023d0..00606100 (the player GUI hud builder).
+// 2008-06 native RBX::GuiBuilder unit: 006023d0..00606100 (the player GUI hud builder).
 // Unit profile + /fp:fast (the Layout / Vector2 x87 stores of every build method).
 //
 // NATIVE_GUIHUD_PENDING bodies need a declaration the core header lacks (the generated overlay under
@@ -322,7 +322,7 @@ namespace RBX
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
-// RBX::TopMenuBar constructors (2008-06 native, inactive). Sibling methods live in TopMenuBar.cpp.
+// RBX::TopMenuBar constructors (2008-06 native). Sibling methods live in TopMenuBar.cpp.
 
 namespace RBX {
 // 00573cb0 (??0TopMenuBar@RBX@@QAE@ABV?$basic_string...@W4Style@Layout@1@_N@Z): GuiItem base 005739d0, the

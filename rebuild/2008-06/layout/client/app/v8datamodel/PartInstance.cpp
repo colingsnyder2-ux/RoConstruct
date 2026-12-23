@@ -1,4 +1,4 @@
-// 2008-06 native recovery (inactive): PartInstance property accessors/setters with no other out-of-line definition.
+// 2008-06 native recovery: PartInstance property accessors/setters with no other out-of-line definition.
 #undef _RELEASEASSERT
 // The 2008 Body / Contact / ContactConnector / GeoPair path of part-embedded v8world/Primitive.h (render3dAdorn
 // showContactPoints loop: Contact slots 8 / 9, ContactConnector +0x8, GeoPair::computePosition 00599250).

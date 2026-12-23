@@ -1,8 +1,8 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNOMINMAX /fp:fast /U_RELEASEASSERT /I{headers}/engine-world /I{headers}/variants/part-embedded
-// Flags: document-swap profile (work/2008-06/shared-layouts/document-swap-current.json), VS2008 RTM 21022, /fp:fast
+// Flags: document-swap profile, VS2008 RTM 21022, /fp:fast
 // /U_RELEASEASSERT, as tests/record_native_app_unit588_2008.py builds it. The earlier flags line spelled the profile as
 // words, so prove.py compiled this unit with no /O2 (47 -> 131 exact with the explicit flags; 32 /Od-only Wml/STL COMDAT matches lost).
-// 2008-06 RBX::RootInstance unit 00590030..005917bb (inactive), against the committed native
+// 2008-06 RBX::RootInstance unit 00590030..005917bb, against the committed native
 //   * RootInstance layout (from the bytes, matched by the native header): ICameraOwner at +0x288 (vtable 00831c94,
 //     its weak_ptr vector destroyed at +0x28c by ~RootInstance 00590630), ControllersUsed ComputeProp +0x2a8..+0x2c7
 //     (dirty flag +0x2b0, object +0x2b4, computeControllersUsed 00590300 at +0x2b8), insertPoint +0x2c8, viewPort

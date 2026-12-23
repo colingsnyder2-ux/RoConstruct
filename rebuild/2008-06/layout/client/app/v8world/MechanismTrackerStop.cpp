@@ -1,5 +1,5 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
-// 2008-06 native RBX::MechanismTracker::stopTracking 005e5320 (private; inactive). Same body as the analog
+// 2008-06 native RBX::MechanismTracker::stopTracking 005e5320 (private;). Same body as the analog
 // Mechanism::stopTracking in SimJob2008.cpp, written on the MechanismTracker header: the tracker removes itself from the
 // tracked job's +0x4 vector (fastRemoveShort 005e5200, ICF-folded template) and clears the pointer.
 #undef _RELEASEASSERT

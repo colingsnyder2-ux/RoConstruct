@@ -1,4 +1,4 @@
-// App COM registration and recovered methods, inactive pending ABI and provider proof.
+// App COM registration and recovered methods, pending ABI and provider proof.
 #include <afx.h>
 #include "CApp2008.h"
 #include "CRobloxApp.h"
@@ -85,6 +85,6 @@ STDMETHODIMP CApp::ClearFileCache()
 
 OBJECT_ENTRY_AUTO(CLSID_App, CApp)
 
-// Workspace COM object map entry, inactive pending object-map and provider selection proof.
+// Workspace COM object map entry, pending object-map and provider selection proof.
 
 OBJECT_ENTRY_AUTO(CLSID_Workspace, CWorkspace)

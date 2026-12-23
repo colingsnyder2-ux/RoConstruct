@@ -51,7 +51,7 @@ namespace G3D {
 }
 
 // 2008-06 native rows of the reflection-signal instances of Network/Replicator.cpp inside 004b0000..004bc000
-// (inactive). All headers are read-only here.
+//.  here.
 //
 // The Replicator unit instantiates two signal signatures (original RTTI): void() (TSignalInstance vtable 00824b8c,
 // boost::any::holder<function<void()> > vtable 00824b7c) and void(std::string, bool) (TSignalInstance 00824ba4,

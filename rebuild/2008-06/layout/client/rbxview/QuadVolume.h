@@ -17,7 +17,7 @@
 // =============================================================================
 
 #pragma once
-// 2008-06 native RBX::ViewNew::LevelBuilder / RenderSurfaceTypes (inactive).
+// 2008-06 native RBX::ViewNew::LevelBuilder / RenderSurfaceTypes.
 //   LevelBuilder  vtable 008270c8 .?AVLevelBuilder@ViewNew@RBX@@ (no bases); 7 slots: 0 build 00500d30, 1..6 the
 //                 pure buildTop / buildBottom / buildLeft / buildRight / buildFront / buildBack (_purecall).
 //                 Not novtable: the ctor 00500d80 stores 008270c8.

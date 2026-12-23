@@ -1,4 +1,4 @@
-// 2008-06 native RBX::WordList / RBX::ProfanityFilter (gui/ProfanityFilter.cpp, inactive), unit 00669fa0..0066a56e in
+// 2008-06 native RBX::WordList / RBX::ProfanityFilter (gui/ProfanityFilter.cpp), unit 00669fa0..0066a56e in
 // source order: WordList::ContainsProfanity 00669fa0, ~WordList/~ProfanityFilter 0066a060 (folded), WordList()
 // 0066a070, ProfanityFilter() 0066a340, ProfanityFilter::ContainsProfanity 0066a350 (called by ChatOutput::onEvent
 #include "gui/ProfanityFilter.h"

@@ -346,7 +346,7 @@ extern "C" int __fastcall fn_005ee310(void* self, int unusedEdx, void* object)
     return -1;
 }
 
-// 2008-06 native StringConverter<SurfaceType>::convertToValue/convertToString (inactive).
+// 2008-06 native StringConverter<SurfaceType>::convertToValue/convertToString.
 // Uses EnumDesc<SurfaceType>::singleton() for string<->enum conversion.
 
 namespace RBX

@@ -1,7 +1,7 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /fp:fast
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // 2008-06 v8world/Primitive.cpp rows of the application range 005e4000..005e8000 (inactive native unit) that the native
-// v8world/Primitive2008.h declares (read-only; the Body/Primitive owner's 0xfc layout). Built next to v8world/Contact2008.h on the
+// v8world/Primitive2008.h declares (the Body/Primitive owner's 0xfc layout). Built next to v8world/Contact2008.h on the
 //
 #undef _RELEASEASSERT
 #include "v8world/Contact2008.h"

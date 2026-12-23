@@ -2390,7 +2390,7 @@ extern "C" void fn_004c6710(unsigned int*& x)
     }
 }
 
-// 2008-06 native RSACryptDtor (inactive): RakNet 3.0 big::RSACrypt<8> destructor; 004c0750 is the thunk tail-jumping to reset (004bd860).
+// 2008-06 native RSACryptDtor: RakNet 3.0 big::RSACrypt<8> destructor; 004c0750 is the thunk tail-jumping to reset (004bd860).
 
 static const int MAX_OFFLINE_DATA_LENGTH=400;
 using namespace RakNet;

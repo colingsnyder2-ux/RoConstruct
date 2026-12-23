@@ -1,5 +1,5 @@
 // 2008-06 native STL instances of the Network/Streaming.cpp unit on the element types of RBX::Network::IdSerializer
-// (inactive). The original emits them for IdSerializer::resolvePendingBindings / deserializeInstanceRef and
+//. The original emits them for IdSerializer::resolvePendingBindings / deserializeInstanceRef and
 // StringSender::send (callers 004a8110..004a9440, past this range): std::vector<IdSerializer::WaitItem> (0xc bytes:
 // desc +0, shared_ptr<Instance> +4), std::map<Guid::Data, std::vector<WaitItem> > (IdSerializer +0x2b54) and the
 // StringSender dictionary std::map<std::string, unsigned char> (+0x00). Explicit instantiations only (the usual access

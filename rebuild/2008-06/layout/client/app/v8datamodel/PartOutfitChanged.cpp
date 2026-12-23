@@ -33,7 +33,7 @@ namespace RBX
 	}
 }
 
-// 2008-06 native Notifier<Class, Event>::raise instances, second batch (inactive); companion of NotifierRaiseTemplates2008.cpp.
+// 2008-06 native Notifier<Class, Event>::raise instances, second batch; companion of NotifierRaiseTemplates2008.cpp.
 // The bodies are the read-only util/Events.h templates (listener loop with RaiseRange; try/catch of std::exception in the
 // listener overload). Event copies are inline, so the shared headers' declared-only copy constructors are defined here.
 //   Notifier<Instance, PropertyChanged>::raise(event, listener) 0040a1c0 (197) and raise(event) 0040a530 (143)

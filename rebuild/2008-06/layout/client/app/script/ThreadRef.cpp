@@ -131,7 +131,7 @@ namespace RBX
 	}
 }
 
-// 2008-06 native rows at the head of the script/ThreadRef.cpp unit (application range 00593bb0..00593cb0, inactive):
+// 2008-06 native rows at the head of the script/ThreadRef.cpp unit (application range 00593bb0..00593cb0):
 // ThreadRef::removeRef 00593bb0, NodeBridge::on_index(const NodePtr&, const char*, lua_State*) 00593be0 and
 // FunctionRef::removeRef 00593c60. They sit directly before Node::get 00593cb0 (LuaThreadRefNode.cpp / LuaThreadRef.cpp),
 // so the linker kept them with the same object. Identity: decorated names ?removeRef@ThreadRef@Lua@RBX@@MAEXXZ,
@@ -176,7 +176,7 @@ namespace RBX
 	}
 }
 
-// 2008-06 native RBX::Lua::lua_pushfunction (script/ThreadRef.cpp, inactive). Flags copied from LuaThreadRef.cpp
+// 2008-06 native RBX::Lua::lua_pushfunction (script/ThreadRef.cpp). Flags copied from LuaThreadRef.cpp
 // (same compilation unit, application range 00593bb0..00594400).
 // Identity: 00593c40 ?lua_pushfunction@Lua@RBX@@YAXPAUlua_State@@ABVFunctionRef@12@@Z (identity-registry.json), between
 // ThreadRef::removeRef 00593bb0 / Bridge<NodePtr>::on_index 00593be0 and FunctionRef::removeRef 00593c60; callers in the
@@ -195,7 +195,7 @@ namespace RBX {
 }
 
 // 2008-06 native RBX::Lua::ThreadRef::Node and FunctionRef rows of the script/ThreadRef.cpp unit (application range
-// 00593cb0..00594570, inactive), beside LuaThreadRef.cpp (same unit, flags copied from it): Node::eraseAllRefs 00594210,
+// 00593cb0..00594570), beside LuaThreadRef.cpp (same unit, flags copied from it): Node::eraseAllRefs 00594210,
 // Node::~Node 00594290, FunctionRef(const FunctionRef&) 005944e0, Node::get 00593cb0, FunctionRef(lua_State*, int)
 // 00594400, ~FunctionRef 00594470. Identity: decorated names in
 // work/2008-06/identity-registry.json (?eraseAllRefs@Node@ThreadRef@Lua@RBX@@QAEXXZ, ??1Node@ThreadRef@Lua@RBX@@QAE@XZ,

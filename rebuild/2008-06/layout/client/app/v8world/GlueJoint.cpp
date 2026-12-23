@@ -1,5 +1,5 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded
-// 2008-06 RBX::GlueJoint members that read the native Primitive / Body (inactive): the face constructor 00646cc0, canBuildJoint 00646f60 and
+// 2008-06 RBX::GlueJoint members that read the native Primitive / Body: the face constructor 00646cc0, canBuildJoint 00646f60 and
 // putInKernel 00647190. The other rows of the GlueJoint unit (default constructor 00646b60, getMaxForce 00646c10,
 //
 // The 2008 Body path, as in RotateJointChannel.cpp: NATIVE_PRIMITIVE_NATIVE_BODY makes the part-embedded
@@ -93,7 +93,7 @@ namespace RBX
 	// pv +0x94), Face::operator[] 00476570, IPipelined::getKernel 00645850, Kernel::newPoint 005fb260, new
 	// NormalBreakConnector (0x20, constructor inline, vtable 0084ae5c), getJointK 00646af0, getMaxForce 00646c10,
 	// addToMultiJoint 00646980.
-	// PARKED (x87 operand order). On the 2008 Body path (; pv +0x94, translation +0xb8) every displacement
+	// PARKED (x87 operand order). On the 2008 Body path (pv +0x94, translation +0xb8) every displacement
 	// matches and the size is 580 B both; the first divergence is insn 32 (006471f9): every x87 product of the two
 	// inline pointToWorldSpace blocks loads its operands in the opposite order (target `fld [esi + 0x98]; fmul [eax + 4]`,
 	// displacements +0x8c/+0xac), without /fp:fast (632 bytes, worse), getCoordinateFrame() for getPV().position (same

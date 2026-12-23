@@ -1,4 +1,4 @@
-// 2008-06 native RBX::Network::Players::chat 0049cb30 (inactive). The Players unit is NetworkPlayers.cpp (its funcChat
+// 2008-06 native RBX::Network::Players::chat 0049cb30. The Players unit is NetworkPlayers.cpp (its funcChat
 // BoundFuncDesc 009704d8 binds this member); this body is kept in its own unit. Declaration in
 // read from the target: runtime_error 00409d50 ("No local Player to chat from" 00822ad4), BitStream 004a5090,
 // operator<<(uchar) 004a6350 with 0x51 (2008 ID_CHAT_ALL), GuidItem<Instance>::registerGuid 0049bba0, operator<<(const
@@ -533,7 +533,7 @@ namespace RBX
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 // 2008-06 native Reflection::BoundFuncDesc<Class, Function, N> explicit instances with Value::set<T> inlined (value-set-inline
-// overlay of reflection/type.h) (inactive): execute() and the
+// overlay of reflection/type.h): execute() and the
 // private call<ReturnType>() members of the descriptors whose original bodies sit in the owner units
 // (Server 004a49a0, Instance 0055a300, Lighting 005e15d0/005e1700, PartInstance 0059d050, ScriptContext 005ada90,
 // ones of the native reflection/reflection.h (0..2 arguments); explicit class instantiation emits execute + call.

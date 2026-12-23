@@ -124,7 +124,7 @@ namespace RBX
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 
 // 2008-06 native ServiceProvider / Creatable / FactoryProduct template instances in the CRobloxWnd unit (application
-// range 00454000..00460000, inactive). All headers are read-only.
+// range 00454000..00460000).
 //
 // The rows lie in the COMDAT run of the CRobloxWnd unit (vtable 008199f4; its setDataModel 0045f7b0 calls
 // create<ControllerService>):

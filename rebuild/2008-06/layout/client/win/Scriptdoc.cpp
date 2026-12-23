@@ -7,7 +7,7 @@
 // and MarshaledListener<RunService, RunState> at +0x114; their marshal bodies allocate the EventData objects
 // (00464ea0 new(0x18) for Instance / PropertyChanged, 00464f80 new(0x14) for RunService / RunState; checked by the
 // recorder's layout probe). Vtables 0081b390 / 0081b39c (RTTI), base EventDataBase (vtable 0080f860).
-// The template bodies come from the native util/MarshaledListener.h (read-only); this unit only names the two
+// The template bodies come from the native util/MarshaledListener.h; this unit only names the two
 // specialisations the binary emits here.
 // BLOCKED (whole unit, compiler error since the auto-save commit 742ee5c22a): util/MarshaledListener.h has a stray
 // `}` (plus a duplicated INFERRED comment) after releaseMarshalWindow that closes namespace RBX before the

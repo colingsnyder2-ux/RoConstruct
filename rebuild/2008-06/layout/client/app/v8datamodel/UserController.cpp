@@ -1,4 +1,4 @@
-// 2008-06 native RBX::ControllerService and controllers (inactive); evidence in
+// 2008-06 native RBX::ControllerService and controllers; evidence in
 // Unit profile: document-swap flags plus /fp:fast (x87 constant folding in chaseTarget/updateTarget and the keyboard
 // getValue bodies).
 #include "v8datamodel/UserController.h"

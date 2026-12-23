@@ -296,8 +296,8 @@ namespace RBX
 
 // Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client).
 
-// 2008-06 native RBX::Accoutrement members (inactive), original unit v8datamodel/Accoutrement.cpp, 005b0820..005b2ebf in
-// the application range 005b0000..005bc000. Built against the committed native v8datamodel/Accoutrement.h (read-only).
+// 2008-06 native RBX::Accoutrement members, original unit v8datamodel/Accoutrement.cpp, 005b0820..005b2ebf in
+// the application range 005b0000..005bc000. Built against the native v8datamodel/Accoutrement.h.
 //
 
 namespace RBX

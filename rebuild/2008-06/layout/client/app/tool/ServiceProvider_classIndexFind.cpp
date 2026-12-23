@@ -84,7 +84,7 @@ namespace RBX
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
-// 2008-06 native ServiceProvider::find / create for FilteredSelection<Instance> (inactive). 00617340 (174 B, registry
+// 2008-06 native ServiceProvider::find / create for FilteredSelection<Instance>. 00617340 (174 B, registry
 // placeholder func_00617340): the service-array lookup (call_once 00557330 with the index initializer 00616400 and its
 // once_flag 0097bf00, doGetClassIndex 00616240 guarded by 0097bef8, serviceArray +0x190 (+0x19c / +0x1a0, 8-byte
 // shared_ptr elements), resize 004124c0 when too short). Its only caller 006173f0 (create<FilteredSelection<Instance>>:

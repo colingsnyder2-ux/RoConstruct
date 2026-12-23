@@ -1,4 +1,4 @@
-// 2008-06 native RBX::Seat (inactive): one original unit (0063c430..0063d710; classDescriptor 005c3a40, doDeclare
+// 2008-06 native RBX::Seat: one original unit (0063c430..0063d710; classDescriptor 005c3a40, doDeclare
 //
 #include "v8datamodel/Seat.h"
 #include "v8datamodel/JointInstance.h"

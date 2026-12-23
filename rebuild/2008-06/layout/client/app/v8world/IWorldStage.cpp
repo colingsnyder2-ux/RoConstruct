@@ -1,4 +1,4 @@
-// 2008-06 IWorldStage::getMetric (inactive): slot 6 of every 2008 world-stage vtable that does not override it
+// 2008-06 IWorldStage::getMetric: slot 6 of every 2008 world-stage vtable that does not override it
 // (CleanStage 0084b05c, JointStage 0084cf64, ClumpStage, AssemblyStage, SimJobStage 0084b174) holds 0064a3d0, a tail
 // supplies it (in 2008 the body sits among the CleanStage COMDATs, so it is header-inline there: see PROPOSALS in
 // tests/record_native_kernel_stages.py). Verified by that recorder.
@@ -15,7 +15,7 @@ namespace RBX
 	}
 }
 
-// 2008-06 native RBX::ClumpStage::onEdgeAdded 0064cec0 and onEdgeRemoving 0064cf10 (inactive). Evidence in
+// 2008-06 native RBX::ClumpStage::onEdgeAdded 0064cec0 and onEdgeRemoving 0064cf10. Evidence in
 // (Edge::getEdgeType, JOINT == 0) and, for joints, the edge's slot 12 (Joint::canStepUi, offset 0x30), maintain the
 // 00669cf0 onEdgeAdded / 00669d10 onEdgeRemoving) through a qualified non-virtual call. The call order differs per
 // slot: onEdgeAdded forwards to the base first and then maintains the set; onEdgeRemoving erases from the set first

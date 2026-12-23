@@ -87,7 +87,7 @@ EnumDesc<SurfaceType>::EnumDesc() : EnumDescriptor("SurfaceType", typeid(Surface
 }
 }
 
-// 2008-06 native CRobloxWnd::RenderStatsItem unit (inactive): the render statistics item that CRobloxWnd
+// 2008-06 native CRobloxWnd::RenderStatsItem unit: the render statistics item that CRobloxWnd
 // (0045f7b0) parents under the Stats service, and the Stats::TypedStatsItem<G3D::Stopwatch> / <int> template
 // instances its constructor binds (original COMDATs 0045c250..0045f730 in the CRobloxWnd unit). Evidence in
 

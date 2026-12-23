@@ -76,7 +76,7 @@ void RBX::Workspace::sub_005a0e30()
 }
 
 
-// 2008-06 DataModel "HttpGet" function descriptor of the v8datamodel/DataModel.cpp object (inactive).
+// 2008-06 DataModel "HttpGet" function descriptor of the v8datamodel/DataModel.cpp object.
 //
 // 007f3530 ??__EhttpGetFunction@RBX@@YAXXZ (49 B): dynamic initializer of the static descriptor object 00974e68.
 //   push 4 (security) / push 0 (default2 = false) / push "synchronous" 00830470 / push "url" 0080f08c /

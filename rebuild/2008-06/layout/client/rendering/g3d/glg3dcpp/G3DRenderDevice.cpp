@@ -1,5 +1,5 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-// 2008-06 native G3DRenderDevice (inactive): G3D 6.09 source with observed 2008 reset behavior.
+// 2008-06 native G3DRenderDevice: G3D 6.09 source with observed 2008 reset behavior.
 #line 1 ".\\glg3dcpp\\RenderDevice.cpp"
 /**
  @file RenderDevice.cpp

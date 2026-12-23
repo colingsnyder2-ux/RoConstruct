@@ -1,4 +1,4 @@
-// 2008-06 native RBX::DebugSettings (inactive): the "Throttle" / "Profiling" accessors and setShowWorldCoordinateFrames
+// 2008-06 native RBX::DebugSettings: the "Throttle" / "Profiling" accessors and setShowWorldCoordinateFrames
 // of the original DebugSettings unit (getters 00563170..005631a0, setters 005639f0 / 00563a20 / 00565cb0..00565d10).
 //   The setters for the bool properties are `if (value != global) { global = value; raisePropertyChanged(prop); }`
 //   (the tail-jump to Instance::raisePropertyChanged 0040db00 pushes the descriptor), exactly like the sibling

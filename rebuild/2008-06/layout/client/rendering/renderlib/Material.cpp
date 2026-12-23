@@ -1,6 +1,6 @@
 // roc-cl: 21022
 // roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-// RBX::Render::Material / Material::Level, optimized RenderLib unit (2008-06, inactive native recovery). Image block
+// RBX::Render::Material / Material::Level, optimized RenderLib unit (2008-06, native recovery). Image block
 // 007b7540..007b80ef. Several bodies compile to the same bytes as the RenderNew ones and are folded with them in the
 // image (levelCount 007acda0, veryTransparent 007acd70, isEmptyLevel 007acef0, baseTexture(rd) 007ad0a0,
 // setBaseTexture 007ad0e0, matte 007ad160); the accessor bodies of this unit (007b76a0..007b76d0, 007b7810, and the

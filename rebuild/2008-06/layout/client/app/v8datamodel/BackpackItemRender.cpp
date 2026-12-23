@@ -17,7 +17,7 @@
 // =============================================================================
 
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
-// 2008-06 native RBX::BackpackItem::render2d 005d05d0 (inactive), a row of the Hopper unit (class in the read-only
+// 2008-06 native RBX::BackpackItem::render2d 005d05d0, a row of the Hopper unit (class in the read-only
 // native v8datamodel/Hopper.h: guiImageDraw +0x148, textureId +0x180; Widget::widgetState +0x144).
 // Evidence (original 005d05d0, 830 bytes):
 //   ServiceProvider::find<Workspace>(this) 00491e50; when it is set and its int at +0x43c (the native Workspace.h

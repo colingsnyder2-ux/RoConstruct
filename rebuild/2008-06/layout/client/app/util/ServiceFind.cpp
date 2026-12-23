@@ -1,7 +1,7 @@
 // 2008-06 native ServiceProvider::find<C>() const instances of the CRobloxDoc translation unit (RobloxDoc.cpp) in the
-// application range 00450000..00454000, inactive. CRobloxDoc's own members are a maintainer exclusion; only these RBX
+// application range 00450000..00454000, CRobloxDoc's own members are a maintainer exclusion; only these RBX
 // template instances are built here. Every header is a committed
-// native header, read-only here.
+// native header.
 //
 //   * ServiceProvider::find<ChangeHistoryService>() const 00452a00, find<Visit>() const 00452b40,
 //     find<RunService>() const 00452c80 and find<Soundscape::SoundService>() const 00452dc0 (320 B each):
@@ -66,8 +66,8 @@ namespace RBX
 }
 
 // 2008-06 native ServiceProvider::find<Network::Server>() const instance of the Network::Server unit (Network/Server.cpp)
-// inside the application range 004a0000..004a4000 (inactive). Every
-// header is a committed native header, read-only here.
+// inside the application range 004a0000..004a4000. Every
+// header is a native header.
 //
 //   * ServiceProvider::find<Server>() const 004a3e40 (320 B; reached from Server::serverIsPresent 004a40d0):
 //     getClassIndex<Server>() (call_once 00557330 on callDoGetClassIndex<Server> 004a1d00 with the flag 00970d18, then

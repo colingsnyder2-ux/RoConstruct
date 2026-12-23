@@ -1,7 +1,7 @@
 // DragUtilities::moveAndClean (2008-06), between MegaDragger::finishDragging 0060e780 and DragUtilities::pvsToParts
 // 0060e920. Identity: work/2008-06/identity-registry.json ?moveAndClean@DragUtilities@RBX@@SAXPAVPartInstance@2@ABVVector3@G3D@@@Z;
 // the only caller is Dragger::movePrimitives 0060fef0 (via PartInstance::fromPrimitive 00599f80). The inactive
-// lifetime trial (work/2008-06/shared-layouts/axis-move-tool-lifetime-trial.json) recorded this body exact as movePart.
+// lifetime trial recorded this body exact as movePart.
 // Callees: PartInstance::getCoordinateFrame 00598cb0, CoordinateFrame copy 00513220, PartInstance::aligned 005994c0,
 // Math::snapToGrid(CoordinateFrame, float) 005deed0 with 0.1f (0081e704), PartInstance::setCoordinateFrame 0059d8a0.
 #include "tool/DragUtilities.h"

@@ -49,7 +49,7 @@ const char* Exposer::IDTOString(int id)
 }
 
 // 2008-06 native rows of the event and bound-function descriptor instances of the Network::Client unit
-// (Network/Client.cpp, 0049ed30..004a156f) inside the application range 004a0000..004a4000 (inactive). Verified by
+// (Network/Client.cpp, 0049ed30..004a156f) inside the application range 004a0000..004a4000. Verified by
 // network-client-server owner; descriptors: reflection/signal.h and reflection/reflection.h, core owner).
 //
 // Original descriptor classes (RTTI of the vtables the constructors store):
@@ -157,7 +157,7 @@ template void RBX::Reflection::BoundFuncDesc<NetworkClient, void(int), 1>::execu
 static RBX::Reflection::BoundFuncDesc<NetworkClient, void(std::string, int, int, int), 4> f_connect(&NetworkClient::connect, "Connect",
 	"server", "serverPort", "clientPort", 0, "threadSleepTime", 30, RBX::Reflection::FunctionDescriptor::AnyCaller);
 
-// 2008-06 native RBX::Network::Client::connect 004a0a70 (inactive). The Client unit is NetworkClientServer2008Client.cpp;
+// 2008-06 native RBX::Network::Client::connect 004a0a70. The Client unit is NetworkClientServer2008Client.cpp;
 // callees read from the target: operator!=(string, const char*) "localhost" 0082316c, find_first_of("192.168", 0, 7)
 // 00823164, Security::Context::current 00493760 / requirePermission 00489810 (" connect to an extranet game" 00823144),
 // SocketDescriptor(unsigned short, const char*) 004a97e0, rakPeer slot 1 Startup / slot 9 Connect with API::version

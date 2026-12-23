@@ -1,5 +1,5 @@
 #undef _RELEASEASSERT
-// 2008-06 native RBX::Surface::readValue (inactive), the legacy per-surface XML reader.
+// 2008-06 native RBX::Surface::readValue, the legacy per-surface XML reader.
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Surface.h"
 #include "v8xml/XmlElement.h"
@@ -237,7 +237,7 @@ extern "C" void __fastcall fn_005f1df0(CondImpl* self, int unusedEdx)
     }
 }
 
-// 2008-06 native file-cache freshness helper (inactive). 005ef7a0 (146 B): __cdecl,
+// 2008-06 native file-cache freshness helper. 005ef7a0 (146 B): __cdecl,
 // two const std::string& arguments; _stat64i32 (0x802770) on the first path (returns false when it fails), _stat on the
 // second, compares the two st_mtime values (64-bit) and returns true while the first file is not older than the second;
 // otherwise _unlink(first) (0x802634) and returns false. Only caller 005ef840 (6698 B, the image converter that

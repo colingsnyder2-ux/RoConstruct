@@ -1,4 +1,4 @@
-// 2008-06 native RBX::ArrowPanel / RBX::ArrowButton unit, second part (inactive): 00656c30..00657c00 (the rows that
+// 2008-06 native RBX::ArrowPanel / RBX::ArrowButton unit, second part: 00656c30..00657c00 (the rows that
 //
 //   ArrowButton::isEnabled 00657be0 (slot 30 of 0084bffc): dataModel (+0x188) -> ServiceProvider::create<RunService>
 //   004530f0, then RunService::runState (+0x1b4) == RS_RUNNING.
@@ -84,7 +84,7 @@ namespace RBX
 
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
-// 2008-06 native RBX::ArrowPanel / RBX::ArrowButton unit (inactive): 00656bf0..00657c00.
+// 2008-06 native RBX::ArrowPanel / RBX::ArrowButton unit: 00656bf0..00657c00.
 
 namespace RBX
 {

@@ -74,7 +74,7 @@ bool PartInstance::lockedInPlace() const
 
 // PartInstance::setName 00598c20 split out of AppUnit598PartInstance.cpp: its Primitive::setUnknown0x14 declaration comes from the scratch header
 #undef _RELEASEASSERT
-// 2008-06 native recovery (inactive): v8datamodel/PartInstance.cpp rows of the application range 00598000..0059c000.
+// 2008-06 native recovery: v8datamodel/PartInstance.cpp rows of the application range 00598000..0059c000.
 // Built by tests/record_native_app_unit598.py against the committed read-only
 // the include path) with document-swap flags, VS2008 RTM 21022, /fp:fast and /U_RELEASEASSERT (the 2008 ~IMoving
 // Each definition names the original row it reproduces; the recorder verifies bytes and every call/data target.

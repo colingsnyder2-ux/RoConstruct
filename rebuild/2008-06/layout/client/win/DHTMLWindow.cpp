@@ -154,7 +154,7 @@ void Marshaller::OnFinalMessage(HWND)
 // Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
 
 // Inactive native 2008-06 recovery: the ATL template instances of the CContent COM unit inside the application range
-// 00414000..00418000 (tests/record_native_app_unit414.py, receipt app-unit414-working.json).
+// 00414000..00418000 (tests/record_native_app_unit414.py).
 //
 // Only ATL templates whose arguments name CContent (or its IID_IContent / LIBID_RobloxLib interface map) are
 // instantiated here, so no other translation unit can emit them. The class comes from the committed
@@ -177,7 +177,7 @@ template HRESULT WINAPI ATL::CComCreator2<ATL::CComCreator<ATL::CComObject<CCont
                                                                                                           LPVOID*);
 
 // 2008-06 native template instances of the Network/Replicator.cpp unit inside the application range 004b4000..004b8000
-// (inactive). Explicit instantiations only, against the read-only native headers stats/Stats.h and
+//. Explicit instantiations only, against the read-only native headers stats/Stats.h and
 // Network/IdSerializer.h; the Replicator members that use them in the original (the ReplicatorStatsItem constructor
 // 004b62c0 and the signal-instance lookup 004b6730) read Replicator members past +0x2b90 that Network/Replicator2008.h
 // leaves pending, so the instances are requested here instead of being implied by those bodies.
@@ -370,7 +370,7 @@ EventHandler* EventHandler::attach(Triple value, unsigned int unused)
     return this;
 }
 
-// Content COM object map entry, inactive pending provider and ABI proof.
+// Content COM object map entry, pending provider and ABI proof.
 
 OBJECT_ENTRY_AUTO(CLSID_Content, CContent)
 

@@ -38,7 +38,7 @@ void Dragger::safePlaceAlongLine(const G3D::Array<Primitive*>& primitives, const
 }
 
 // Inactive native 2008-06 recovery: rows of the RBX::Dragger unit 0060fea0..00610bee (after the Extents unit
-// tool/Dragger.h (read-only; no native header shadows it). Bodies written here:
+// tool/Dragger.h (no native header shadows it). Bodies written here:
 //   toGrid 0060fea0, intersectingWorldOrOthers 00610130, movePrimitivesDelta 00610270, searchUpFine 00610310,
 //   searchDownFine 006103a0, searchUpGross 00610440, searchDownGross 006104e0, safeMoveYDrop 00610830,
 //   safeMoveNoDrop 00610930.

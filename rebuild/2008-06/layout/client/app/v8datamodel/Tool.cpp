@@ -1,4 +1,4 @@
-// 2008-06 native RBX::Tool (inactive): event, state and grip members of the original Tool unit 005fd3a0..006004d0
+// 2008-06 native RBX::Tool: event, state and grip members of the original Tool unit 005fd3a0..006004d0
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/JointInstance.h"
@@ -245,7 +245,7 @@ namespace RBX
 	}
 }
 
-// 2008-06 native RBX::Tool (inactive): the Tool part of the original Tool unit 005fd3a0..006004d0 (dynamic
+// 2008-06 native RBX::Tool: the Tool part of the original Tool unit 005fd3a0..006004d0 (dynamic
 
 namespace RBX
 {

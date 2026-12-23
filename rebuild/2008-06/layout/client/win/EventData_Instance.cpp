@@ -12,7 +12,7 @@ extern "C" void fn_007f2bf0()
     g_00973cd4 = &RBX::Name::declare("Parent", 3001);
 }
 
-// 2008-06 native RBX::MarshaledListener<Instance, PropertyChanged> rows 004649f0 / 00464af0 (inactive): no bodies here.
+// 2008-06 native RBX::MarshaledListener<Instance, PropertyChanged> rows 004649f0 / 00464af0: no bodies here.
 // Both are template bodies of the native util/MarshaledListener.h and are emitted by the explicit instantiations in
 // AppUnit460_2008MarshaledEventData.cpp (the CScriptEditor range 00460000..0046c000), so this unit does not repeat them:
 //   004649f0 ?onEvent@?$MarshaledListener@VInstance@RBX@@VPropertyChanged@2@V12@V32@@RBX@@UAEXPBVInstance@2@VPropertyChanged@2@@Z

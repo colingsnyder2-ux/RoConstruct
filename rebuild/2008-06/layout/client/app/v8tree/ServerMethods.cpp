@@ -1,5 +1,5 @@
 // 2008-06 native rows of the Network::Server unit (Network/Server.cpp, 004a1570..) inside the application range
-// 004a0000..004a4000 (inactive). All headers are read-only here
+// 004a0000..004a4000.  here
 // network-replicator owner; descriptors: reflection/reflection.h, core owner).
 //
 // Rows:

@@ -1,6 +1,6 @@
 // 2008-06 native rows of the Creatable / FactoryProduct block 0048e6e0..004907ff and 00494940..00494a9f inside the
-// application range 0048c000..00498000 (Network/Player.cpp unit, inactive). Verified by
-// tests/record_native_app_unit48c_2008.py. All headers are read-only here.
+// application range 0048c000..00498000 (Network/Player.cpp unit). Verified by
+// tests/record_native_app_unit48c_2008.py.  here.
 //
 // The block is one run of compiler-emitted template instances. Each class has up to four bodies:
 //   * FactoryProduct<C, D, N>::Creator::create() const (175 B, slot 0 of the Creator vtable 00821768..00821b30):

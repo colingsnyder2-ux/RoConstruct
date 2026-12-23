@@ -16,7 +16,7 @@
 // rebuild/2008-06/layout/evidence.json.
 // =============================================================================
 
-// 2008-06 native RBX::Network::PhysicsSender::writePhysicsSnapshot (inactive), declared (INFERRED name) in
+// 2008-06 native RBX::Network::PhysicsSender::writePhysicsSnapshot, declared (INFERRED name) in
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #define NATIVE_CLUMP_DECL
 #define NATIVE_REPLICATOR_NO_STATS_ITEM

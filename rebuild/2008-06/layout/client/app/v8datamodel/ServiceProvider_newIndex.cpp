@@ -18,7 +18,7 @@
 
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
-// compiled against the committed native v8tree/Service.h + Instance.h (the overrides are INFERRED-declared there).
+// compiled against the native v8tree/Service.h + Instance.h (the overrides are INFERRED-declared there).
 #include <windows.h>
 #include <stdexcept>
 #include <stdio.h>

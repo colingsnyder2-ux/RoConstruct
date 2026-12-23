@@ -244,7 +244,7 @@ namespace RBX
 	}
 }
 
-// 2008-06 native RenderLib Profiler.cpp unit (inactive): RBX::Render::SpecData and its helpers, 00501180..00501c2f.
+// 2008-06 native RenderLib Profiler.cpp unit: RBX::Render::SpecData and its helpers, 00501180..00501c2f.
 // original rdtsc inline asm. Profile: document-swap flags + /fp:fast (without it the constructor spills the
 // conditional shaderModel through a stack temporary: 333 / 325 B).
 

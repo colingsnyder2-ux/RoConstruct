@@ -127,7 +127,7 @@ G3D::Vector3 CSHA1::getVector() const
     return result;
 }
 
-// 2008-06 native RBX::ViewNew::MeshFactory<Mesh, numMeshes> static caches (inactive): the per-mesh cache constructors
+// 2008-06 native RBX::ViewNew::MeshFactory<Mesh, numMeshes> static caches: the per-mesh cache constructors
 // 004d91f0..004d9560, initCache 004d9750..004d9930, flushCache 004daf50..004db400 and the create / createDecal /
 // createTexture / releaseUnused instances 004ec220..004ef7b0 (bodies in ViewNewPartMesh2008/MeshFactoryCache2008.h).
 // PBBMesh::create 004edb20 calls the PBBMesh surface constructor 004f4cb0 declared in ViewNew/PBBMesh.h.

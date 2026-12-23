@@ -1,4 +1,4 @@
-// 2008-06 native RBX::SafeChat rows (inactive) of the SafeChat unit (00657c40..00658897; its 00658000.. part is in this
+// 2008-06 native RBX::SafeChat rows of the SafeChat unit (00657c40..00658897; its 00658000.. part is in this
 // and SafeChat only by the members GuiBuilder reads.
 //   sing                     0097d944: boost::scoped_ptr<SafeChat> (SafeChat_singleton 006587e0 swaps the new object in and
 //                            deletes the old one; singleton 00658880 returns *sing)

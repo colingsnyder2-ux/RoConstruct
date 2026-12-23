@@ -1,4 +1,4 @@
-// 2008-06 native RBX::World rows that touch World fields past +0xb8 (inactive): createJoints(Primitive*, set*) 005ea4d0
+// 2008-06 native RBX::World rows that touch World fields past +0xb8: createJoints(Primitive*, set*) 005ea4d0
 // and destroyJoints(Primitive*, set*) 005ea3f0, rows of the World.cpp unit 005e9150..005eaeef.
 // Rewritten. The earlier draft of this file (get_78 / get_7c / stepPhysics / processGeometry) did not compile;
 // These two bodies cannot be built against engine-world v8world/World.h: there numLinkCalls / tempPrimitives sit 0xc
@@ -295,7 +295,7 @@ namespace RBX
 }
 
 // 2008-06 native RBX::World::removeJoint 005ea3a0 (inactive; World.cpp unit 005e9150..005eaeef). Flags and the
-// NATIVE_WORLD_LAYOUT include profile are copied from RBXWorldRecovery_005e9170.cpp (same unit, read-only here); the
+// NATIVE_WORLD_LAYOUT include profile are copied from RBXWorldRecovery_005e9170.cpp (same unit); the
 // kernel-stages IStage (WorldJoint.cpp) gives IWorldStage::onEdgeRemoving its 2008 slot 5.
 #undef _RELEASEASSERT
 #define NATIVE_WORLD_LAYOUT
@@ -344,7 +344,7 @@ namespace RBX
 
 }
 
-// 2008-06 native row of the physics-replication sender unit inside 004c8000..004d4000 (inactive): the static
+// 2008-06 native row of the physics-replication sender unit inside 004c8000..004d4000: the static
 // ServiceProvider::create<PhysicsService>(const Instance*) 004cd8d0 that PhysicsSender::step 004cd920 calls
 // (004cd94f) before shared_from 00618a40.
 //
