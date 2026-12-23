@@ -275,7 +275,6 @@ client_app_script_sp_counted_impl_pdBodyPositionMethods.cpp.obj
 client_app_script_sp_counted_impl_pdObjectValueMethods.cpp.obj
 client_app_script_YieldingThreadsResume.cpp.obj
 client_app_script_getVersion.cpp.obj
-client_app_security_SecurityContext.cpp.obj
 client_app_tool_AxisMoveToolBounds.cpp.obj
 client_app_tool_AxisMoveToolRender3d.cpp.obj
 client_app_tool_CloneTool.cpp.obj
@@ -368,7 +367,7 @@ client_app_util_StaticMutex.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DSkySetNumStars.cpp.obj
 client_rendering_g3d_g3dcpp_G3DVector3Subtract.cpp.obj
 client_app_v8datamodel_FactoryProduct_className_instantiations.cpp.obj
-client_app_v8datamodel_TSignalInstance_ctor_dtor.cpp.obj
+client_network_InitStatics_ClientConnectionFailed.cpp.obj
 client_app_v8datamodel_GeneratedUnfold.cpp.obj
 client_app_script_GenericSlotWrapperDtor.cpp.obj
 client_rendering_rbxogre_OgreGeometryCreate.cpp.obj
@@ -462,7 +461,6 @@ libraries_xtp_RobloxBuild_ReportControl_CXTPReportRowsMethods.cpp.obj
 client_app_v8datamodel_FactoryProductSoundServiceCreator_create.cpp.obj
 client_app_v8datamodel_shared_ptrSoundChannel_dtor.cpp.obj
 client_app_v8datamodel_FactoryProductSkyCreator_create.cpp.obj
-client_win_TreeNodeRefresh.cpp.obj
 client_app_reflection_TypedPropertyDescribedBaseString.cpp.obj
 client_app_reflection_TypedPropertyDescriptor.cpp.obj
 client_app_v8datamodel_TypedPropertyNoStringB.cpp.obj
@@ -1097,7 +1095,6 @@ client_rbxview_MaterialFactory.cpp.obj
 client_rbxview_ViewBase.cpp.obj
 client_rendering_appdraw_AdornG3D.cpp.obj
 client_rendering_appdraw_AdornRbxGfx.cpp.obj
-client_rendering_appdraw_AdornRbxGfxAxes.cpp.obj
 client_rendering_appdraw_DrawAdorn.cpp.obj
 client_rendering_appdraw_Fonts.cpp.obj
 client_rendering_appdraw_HitTest.cpp.obj
@@ -1159,7 +1156,6 @@ client_rbxview_ViewRbxGfxSkybox.cpp.obj
 client_rbxview_MeshFactory_PBBMesh_get.cpp.obj
 client_rendering_g3d_glg3dcpp_DDSTexture.cpp.obj
 client_rendering_g3d_glg3dcpp_DXCaps.cpp.obj
-client_rendering_g3d_glg3dcpp_DrawSelectionBox.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DGApp.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DIFSModel.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DPosedModel.cpp.obj
@@ -1251,12 +1247,10 @@ client_win_CPatchedControlComboBox.cpp.obj
 client_win_CPropGrid.cpp.obj
 client_win_XItem_EnumPropertyDescriptor_ctor.cpp.obj
 client_win_CPropertyGridItemBrickColor.cpp.obj
-client_win_CPropertyGridItemBrickColorName.cpp.obj
 client_win_CRbxDocTemplate.cpp.obj
 client_win_CRobloxApp.cpp.obj
 client_win_CRobloxReportSubViews.cpp.obj
 client_win_CRobloxReportViewStatsItemRecord.cpp.obj
-client_win_CRobloxTreeCtrlDblClk.cpp.obj
 client_win_CRobloxWndRenderMembers.cpp.obj
 client_win_CRobloxWndRenderSettings.cpp.obj
 client_win_CScintillaView_PrintFooter.cpp.obj
