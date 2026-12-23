@@ -35,7 +35,7 @@
 #include <stdexcept>
 #include "CMainFrame.h"
 #include "CRenderSettings.h"
-#include "VersionInfo.h" // PJ Naughter CVersionInfo (OpenRBX declaration)
+#include "VersionInfo.h" // PJ Naughter CVersionInfo
 
 CString applicationBaseUrl();
 

@@ -72,7 +72,7 @@ CString CFileVersionInfo::GetFileVersion()
     return GetVersionInfo(name);
 }
 
-// Recovered against 2008-06, based on available PJ Naughter/OpenRBX implementation.
+// Recovered against 2008-06, based on available PJ Naughter implementation.
 
 CVersionInfo::CVersionInfo()
     : m_wLangID(0), m_pVerData(NULL)

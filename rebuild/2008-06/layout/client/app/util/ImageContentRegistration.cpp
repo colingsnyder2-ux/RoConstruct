@@ -42,7 +42,7 @@ static ATL::CPath getLocalCachePath(bool createPath)
     return path;
 }
 
-// AFX_MANAGE_STATE). INFERRED name after the 2007 OpenRBX ContentProvider::clearFileCache (a free function here, like
+// AFX_MANAGE_STATE). INFERRED name after the 2007 client ContentProvider::clearFileCache (a free function here, like
 void clearFileCache()
 {
     ATL::CPath path = getLocalCachePath(false);

@@ -137,8 +137,8 @@ namespace RBX
 	// IStage slot 1 == KERNEL_STAGE 7 -> upstream +0x4, IWorldStage world +0xc); a parent that is a plain Instance
 	// (0040ad80, descriptor compare 0056fe10) uses ServiceProvider::find<Workspace> 00491e50 and its world (+0x2e4),
 	// anything else Workspace::getWorldIfInWorkspace 005a3390; then World::removeJoint 005ea3a0 / insertJoint 005ea320.
-	// Built with the 2008 StageType values of the opt-in kernel-stages IStage (native-flags): the donor
-	// `cmp eax, 7`; ji03 found every other byte and relocation of the default build matching).
+	// Built with the 2008 StageType values of the opt-in kernel-stages IStage (native-flags): the original
+	// compares with `cmp eax, 7`.
 	void JointInstance::onAncestorChanged(const AncestorChanged& event)
 	{
 		Instance::onAncestorChanged(event);

@@ -578,7 +578,6 @@ static void assignLuaValue(Property p, lua_State* L, int index)
 		descriptor.type.name.c_str()));
 }
 
-// TODO: 91.56%
 // a lot of stack space gets wasted for some reason
 
 #ifdef NATIVE_LUABRIDGE_PENDING
