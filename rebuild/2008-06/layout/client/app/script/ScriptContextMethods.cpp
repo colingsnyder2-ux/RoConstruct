@@ -13,6 +13,26 @@
 #include "AppUnit4BC_2008/AssociationTimeStamp.h"
 #include "lua/lua.hpp"
 #include "lauxlib.h"
+#include <string>
+
+void RBX::ScriptContext::onChangedScriptEnabled(const Reflection::PropertyDescriptor&)
+{
+	if (scriptsDisabled)
+		startPendingScripts();
+}
+
+// INFERRED: caller (CRobloxTreeCtrl::OnLButtonDblClk) declares the result as shared_ptr<Instance>; Script* converts implicitly.
+boost::shared_ptr<RBX::Instance> sub_004236d0(const boost::shared_ptr<RBX::Instance>& source)
+{
+	return boost::dynamic_pointer_cast<RBX::Script>(source);
+}
+
+struct Name {
+	int pad;
+	std::string value;
+	const char* text() const;
+};
+const char* Name::text() const { return value.c_str(); }
 
 using namespace RBX;
 
@@ -320,4 +340,20 @@ void ScriptContext::executeInNewThread(Security::Identities identity, const char
 	}
 
 	resume(newThread, pushArguments, readResults);
+}
+
+namespace RBX
+{
+	void sub_005ad6d0(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count);
+}
+
+std::auto_ptr<Reflection::ValueCollection> ScriptContext::call(const Lua::FunctionRef& function, const Reflection::ValueCollection& arguments)
+{
+	std::auto_ptr<Reflection::ValueCollection> result;
+	call(
+		function,
+		boost::bind(&pushArguments, boost::cref(arguments), _1),
+		boost::bind(&sub_005ad6d0, boost::ref(result), _1, _2)
+	);
+	return result;
 }

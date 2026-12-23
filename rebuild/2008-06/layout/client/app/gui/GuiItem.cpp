@@ -1,6 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/Gui.h"
 #include "util/Name.h"
+#include "util/object.h"
 namespace RBX
 {
 	GuiItem::GuiItem() : guiSize(0, 0) { setName("Unnamed GuiItem"); }
@@ -181,4 +182,84 @@ namespace RBX
 	void GuiItem::addGuiItem(boost::shared_ptr<GuiItem> item) {
 		item->setParent(this);
 	}
+}
+
+namespace RBX
+{
+void TopMenuBar::init()
+{
+	layoutStyle = Layout::HORIZONTAL;
+	backdropColor = G3D::Color4::clear();
+	visible = true;
+}
+}
+
+namespace RBX
+{
+G3D::Vector2 TopMenuBar::getSize() const
+{
+	G3D::Vector2 result(0.0f, 0.0f);
+	for (size_t i = 0; i < numChildren(); ++i) {
+		const GuiItem* item = dynamic_cast<const GuiItem*>(getChild(i));
+		if (item) {
+			G3D::Vector2 size = item->getSize();
+			switch (layoutStyle) {
+			case Layout::HORIZONTAL:
+				result.x += size.x;
+				result.y = G3D::max(result.y, size.y);
+				break;
+			case Layout::VERTICAL:
+				result.x = G3D::max(result.x, size.x);
+				result.y += size.y;
+				break;
+			}
+		}
+	}
+	return result;
+}
+}
+
+namespace RBX
+{
+G3D::Vector2 TopMenuBar::getChildPosition(const GuiItem* child) const
+{
+	G3D::Vector2 position = getPosition();
+	G3D::Vector2 size = getSize();
+	for (size_t i = 0; i < numChildren(); ++i) {
+		const GuiItem* item = dynamic_cast<const GuiItem*>(getChild(i));
+		if (item) {
+			G3D::Vector2 childSize = item->getSize();
+			if (item == child) {
+				int crossAxis = (layoutStyle + 1) % 2;
+				position[crossAxis] += (size[crossAxis] - childSize[crossAxis]) * 0.5f;
+				return position;
+			}
+			switch (layoutStyle) {
+			case Layout::HORIZONTAL:
+			case Layout::VERTICAL:
+				position[layoutStyle] += item->getSize()[layoutStyle];
+				break;
+			}
+		}
+	}
+	return position;
+}
+}
+
+namespace RBX
+{
+GuiResponse TopMenuBar::process(const GuiEvent& event)
+{
+	if (isVisible()) {
+		{
+			GuiResponse response = GuiItem::process(event);
+			if (response.wasUsed())
+				return response;
+		}
+		if (backdropColor.a > 0.0f && event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN
+			&& event.eventType <= UIEvent::MOUSE_IDLE && getMyRect().pointInRect(event.mousePosition))
+			return GuiResponse::used();
+	}
+	return GuiResponse::notUsed();
+}
 }

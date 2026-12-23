@@ -218,3 +218,9 @@ template class boost::any::holder<S::SoundId>;
 template S::SoundId* boost::any_cast<S::SoundId>(boost::any*);
 template class RBX::Reflection::BoundFuncDesc<RBX::RunService,void(void),0>;
 template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sFunctions>();
+
+namespace RBX {
+template DescribedCreatable<Soundscape::SoundService, Instance, Soundscape::sSoundService>::DescribedCreatable();
+template DescribedCreatable<Soundscape::SoundChannel, Instance, Soundscape::sSoundChannel>::DescribedCreatable();
+template DescribedCreatable<StockSound, Soundscape::SoundChannel, sStockSound>::DescribedCreatable();
+}

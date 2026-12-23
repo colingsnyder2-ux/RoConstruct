@@ -81,3 +81,50 @@ namespace RBX
 	}
 
 } // namespace RBX
+
+#define Edge EdgeAlt
+#define EdgeState EdgeStateAlt
+#define UNDEFINED UNDEFINED_ALT
+#define STEPPING STEPPING_ALT
+#define SLEEPING SLEEPING_ALT
+#define TOUCHING TOUCHING_ALT
+#define TOUCHING_SLEEPING TOUCHING_SLEEPING_ALT
+#define Joint JointAlt
+#define RigidJoint RigidJointAlt
+#undef RigidJoint
+#undef Edge
+#undef EdgeState
+#undef UNDEFINED
+#undef STEPPING
+#undef SLEEPING
+#undef TOUCHING
+#undef TOUCHING_SLEEPING
+#undef Joint
+
+#define NATIVE_IPIPELINED2008_DONOR
+
+static RBX::Reflection::PropDescriptor<RBX::Motor, float> prop_MaxVelocity(
+	"MaxVelocity",
+	"Data",
+	&RBX::Motor::getMaxVelocity,
+	&RBX::Motor::setMaxVelocity,
+	RBX::Reflection::PropertyDescriptor::STANDARD);
+
+namespace RBX
+{
+	Motor::Motor(Joint* joint) : DescribedCreatable<Motor, JointInstance, sMotor>(joint) { }
+
+	float Motor::getMaxVelocity() const
+	{
+		return static_cast<MotorJoint*>(joint)->maxVelocity;
+	}
+
+	void Motor::setMaxVelocity(float value)
+	{
+		if (value != getMaxVelocity())
+		{
+			static_cast<MotorJoint*>(joint)->maxVelocity = value;
+			raisePropertyChanged(prop_MaxVelocity);
+		}
+	}
+}

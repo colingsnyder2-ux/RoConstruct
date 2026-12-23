@@ -12,6 +12,8 @@
 #include "v8world/SimJobStage2008.h"
 #include "v8world/SleepStage.h"
 #include "v8world/ClumpStage.h"
+#include "util/Debug.h"
+#include "v8world/JointBuilder.h"
 
 namespace RBX
 {
@@ -177,4 +179,55 @@ namespace RBX
 		Notifier<World, AutoDestroy>::raise(AutoDestroy(j));
 		inJointNotification = false;
 	}
+}
+
+#undef _RELEASEASSERT
+
+namespace RBX
+{
+	void World::joinAll()
+	{
+		for (int i = 0; i < primitives.size(); i++)
+			createJoints(primitives[i], NULL); // = createJoints(Primitive*) inlined (it is a tail call into the two-argument overload)
+	}
+}
+
+#undef _RELEASEASSERT
+
+namespace RBX {
+World::World() :
+		throttlePercentage(100.0f),
+        contactManager(new ContactManager(this)),
+		jointStage(new CleanStage(NULL, this)), // 005ea920: first 2008 stage is a CleanStage 0064a310 (new 0x10); it news the JointStage
+		inStepCode(false),
+		inJointNotification(false),
+		worldStepId(0),
+		numJoints(0),
+		numContacts(0),
+		numLinkCalls(0),
+		profilingWorldStep(new Profiling::CodeProfiler("World Step")),
+		profilingPreStep(new Profiling::CodeProfiler("Pre Step")),
+        profilingAssemblyStep(new Profiling::CodeProfiler("Assembly Step")),
+        profilingUiStep(new Profiling::CodeProfiler("UI Step")),
+        profilingPreStepInner(new Profiling::CodeProfiler("Pre Step 8 Inner")),
+		profilingBroadphase(new Profiling::CodeProfiler("Broadphase"))
+		{
+            profilingAssemblyStep->parent = profilingWorldStep.get();
+            profilingUiStep->parent = profilingWorldStep.get();
+            profilingPreStep->parent = profilingWorldStep.get();
+            profilingPreStepInner->parent = profilingWorldStep.get();
+            profilingBroadphase->parent = profilingWorldStep.get();
+        }
+
+World::~World()
+	{
+		RBXASSERT(numJoints == 0);
+		RBXASSERT(numContacts == 0);
+		RBXASSERT(primitives.size() == 0);
+		RBXASSERT(breakableJoints.size() == 0);
+
+		delete jointStage;
+		delete contactManager;
+	}
+
 }

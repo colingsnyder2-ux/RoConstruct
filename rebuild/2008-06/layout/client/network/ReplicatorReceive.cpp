@@ -20,6 +20,14 @@
 #include "util/Guid.h"
 #include <stdexcept>
 #include <boost/bind.hpp>
+#include "util/Profiling.h"
+#include "v8tree/Instance.h"
+#include "Network/Players.h"
+#include "Network/Player.h"
+#include <typeinfo>
+#include "v8datamodel/PartInstance.h" // PartInstance::prop_Size (deserializeValue 004b6ab0)
+#include "util/scopedassign.h"
+#include "v8datamodel/Camera.h" // wantReplicate 004aaf90
 
 namespace RBX
 {
@@ -116,6 +124,132 @@ namespace RBX
 				statsItem->instanceBits += stream.GetReadOffset() - startBits;
 			}
 			lastReceivedName = &descriptor->name;
+		}
+	}
+}
+
+#define NATIVE_REPLICATOR_NO_STATS_ITEM
+
+namespace RBX
+{
+	namespace Network
+	{
+		void Replicator::OnReceive_ID_TIMESTAMP(Packet* packet)
+		{
+			Profiling::Mark mark(*profileDataIn, false);
+			RakNet::BitStream stream(packet->data, packet->length, false);
+			stream.IgnoreBits(8);
+			readItems(stream);
+		}
+	}
+}
+
+#define NATIVE_REPLICATOR_NO_STATS_ITEM
+
+namespace RBX
+{
+	namespace Network
+	{
+		void Replicator::addReplicationContainer(Instance* container, bool flag)
+		{
+			if (container)
+			{
+				replicationContainers.push_back(container);
+				addReplicationData(shared_from(container), flag);
+				container->visitDescendents(boost::bind(&Replicator::onDescendentAdded, this, _1));
+			}
+		}
+	}
+}
+
+#define NATIVE_REPLICATOR_NO_STATS_ITEM
+
+namespace RBX
+{
+	namespace Network
+	{
+		Replicator::ReplicationData& Replicator::addReplicationData(boost::shared_ptr<Instance> instance, bool listenChanges)
+		{
+			std::pair<std::map<const Instance*, ReplicationData>::iterator, bool> result =
+				containerConnections.insert(std::make_pair(instance.get(), ReplicationData()));
+			ReplicationData& data = result.first->second;
+			if (result.second)
+			{
+				data.instance = instance;
+				data.removeOnClose = false;
+				data.connection0 = Instance::event_childAdded.connect(
+					instance.get(), boost::bind(&Replicator::onDescendentAdded, this, _1));
+				if (listenChanges)
+					data.connection1 = Instance::event_propertyChanged.connect(
+					instance.get(), boost::bind(&Replicator::onPropertyChanged, this, instance, _1));
+			}
+			else
+			{
+				if (!listenChanges)
+					data.connection1.disconnect();
+				else if (!data.connection1.connected())
+					data.connection1 = Instance::event_propertyChanged.connect(
+					instance.get(), boost::bind(&Replicator::onPropertyChanged, this, instance, _1));
+			}
+			return data;
+		}
+
+		void Replicator::onDescendentAdded(boost::shared_ptr<Instance> instance)
+		{
+			if (!instance || !wantReplicate(instance.get()))
+				return;
+			if (containerConnections.find(instance.get()) == containerConnections.end())
+			{
+				addReplicationData(instance, true);
+				pendingItems.push_back(boost::shared_ptr<Item>(new NewInstanceItem(*this, instance)));
+				instance->visitChildren(boost::bind(&Replicator::onDescendentAdded, this, _1));
+			}
+		}
+	}
+}
+
+#undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf) (as NetworkReplicator2008StatsItem.cpp)
+
+namespace RBX
+{
+	namespace Network
+	{
+		inline bool Replicator::removeFromPendingNewInstances(const Instance* instance)
+		{
+			bool removed = pendingNewInstances.erase(instance) != 0;
+			return removed;
+		}
+
+		void Replicator::readInstanceDelete(RakNet::BitStream& stream)
+		{
+			Instance* instance;
+			Guid::Data id;
+			if (deserializeInstanceRef(stream, instance, id))
+			{
+				boost::shared_ptr<Instance> hold = shared_from(instance);
+
+				if (NetworkSettings::singleton().printInstances)
+				{
+					StandardOut::singleton()->print(MESSAGE_INFO, "Replication: ~%s:%d << %s",
+						instance ? instance->getClassName().c_str() : "NULL",
+						id.readableString(4).c_str(),
+						remotePlayerId.ToString(true));
+				}
+
+				if (disconnectReplicationData(hold))
+				{
+					removeFromPendingNewInstances(instance);
+
+					ScopedAssign<Instance*> assign(removingInstance, instance);
+					instance->setParent(NULL);
+				}
+			}
+			else if (NetworkSettings::singleton().printInstances)
+			{
+				StandardOut::singleton()->print(MESSAGE_INFO, "Replication ~??? << %s", remotePlayerId.ToString(true));
+			}
+
+			resolvePendingBindings(NULL, id);
 		}
 	}
 }

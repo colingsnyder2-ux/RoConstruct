@@ -16,6 +16,9 @@
 #include <boost/iostreams/filtering_stream.hpp>
 #include <boost/iostreams/copy.hpp>
 #include <boost/iostreams/filter/gzip.hpp>
+#include <atlstr.h>
+#include <stdexcept>
+#include <boost/thread/once.hpp>
 
 class WiniInetRequest_source : public boost::iostreams::device<boost::iostreams::input>
 {
@@ -180,3 +183,132 @@ void Http::httpRequest(bool isPost,std::istream& data,bool compressData,const ch
 }
 
 namespace RBX { char nativeAcceptEncodingHeader[]="Accept-Encoding: gzip\r\n"; }
+
+bool RBX::Http::isRobloxSite(const char* url)
+{
+    ATL::CUrl parsed;
+    parsed.CrackUrl(url);
+    ATL::ATL_URL_SCHEME scheme = parsed.GetScheme();
+    if (scheme != ATL::ATL_URL_SCHEME_FTP && (scheme <= ATL::ATL_URL_SCHEME_GOPHER || scheme > ATL::ATL_URL_SCHEME_HTTPS))
+        return false;
+    ATL::CString host(parsed.GetHostName());
+    host.MakeLower();
+    if (host.Right(10) == "roblox.com")
+        return true;
+    return false;
+}
+
+void RBX::Http::checkHttpResult(bool success, const char* message)
+{
+	if (!success) {
+		DWORD error = GetLastError();
+		char text[256];
+		if (!FormatMessageA(FORMAT_MESSAGE_FROM_SYSTEM, NULL, error, MAKELANGID(LANG_NEUTRAL, SUBLANG_SYS_DEFAULT), text, sizeof(text), NULL))
+			throw std::runtime_error(G3D::format("%s: %s, err=0x%X", url.c_str(), message, error));
+		throw std::runtime_error(G3D::format("%s: %s, %s", url.c_str(), message, text));
+	}
+}
+
+bool RBX::Http::isScript(const char* url)
+{
+    ATL::CUrl parsed;
+    parsed.CrackUrl(url);
+    ATL::ATL_URL_SCHEME scheme = parsed.GetScheme();
+    if (scheme == ATL::ATL_URL_SCHEME_FTP || (scheme > ATL::ATL_URL_SCHEME_GOPHER && scheme <= ATL::ATL_URL_SCHEME_HTTPS))
+        return false;
+    ATL::CString text(url);
+    if (text.Find("javascript:") == 0)
+        return true;
+    if (text.Find("jscript:") == 0)
+        return true;
+    return false;
+}
+
+namespace RBX
+{
+	extern int httpTransportMode;
+
+	void Http::post(std::istream& input, bool compress, std::string& response)
+	{
+		if (additionalHeaders.empty()) {
+			if (httpTransportMode == 0) httpRequest(true, input, compress, NULL, response);
+			else if (httpTransportMode == 1) httpRequestAlternate(true, input, compress, NULL, response);
+		} else {
+			const char* headers = additionalHeaders.c_str();
+			if (httpTransportMode == 0) httpRequest(true, input, compress, headers, response);
+			else if (httpTransportMode == 1) httpRequestAlternate(true, input, compress, headers, response);
+		}
+	}
+}
+
+namespace RBX
+{
+	void Http::get(std::string& response)
+	{
+		const char* headers = NULL;
+		if (!additionalHeaders.empty()) headers = additionalHeaders.c_str();
+		std::istringstream input;
+		try {
+			if (httpTransportMode == 0) httpRequest(false, input, false, headers, response);
+			else if (httpTransportMode == 1) httpRequestAlternate(false, input, false, headers, response);
+		} catch (...) {
+			if (httpTransportMode == 0) httpRequest(false, input, false, headers, response);
+			else if (httpTransportMode == 1) httpRequestAlternate(false, input, false, headers, response);
+		}
+	}
+}
+
+#define _SCL_SECURE_NO_DEPRECATE
+
+namespace RBX
+{
+extern bool skipTrustCheck;
+extern boost::once_flag trustCheckOnce;
+void initializeTrustCheck();
+
+	bool Http::trustCheck(const char* url)
+	{
+		boost::call_once(&initializeTrustCheck, trustCheckOnce);
+		if (skipTrustCheck)
+			return true;
+
+		if (ATL::CString("about:blank") == url)
+			return true;
+
+		if (isRobloxSite(url))
+			return true;
+
+		if (isScript(url))
+			return true;
+
+		ATL::CUrl crack;
+		crack.CrackUrl(url);
+		switch (crack.GetScheme())
+		{
+		case ATL_URL_SCHEME_FTP:
+		case ATL_URL_SCHEME_HTTP:
+		case ATL_URL_SCHEME_HTTPS:
+			return false;
+		default:
+		{
+			ATL::CString sUrl = url;
+			sUrl.Replace("%20", " ");
+			if (sUrl.Find("res://") == 0)
+			{
+				if (sUrl.Find("res://mshtml.dll") == 0) return true;
+				if (sUrl.Find("res://ieframe.dll") == 0) return true;
+				if (sUrl.Find("res://shdoclc.dll") == 0) return true;
+				TCHAR module[_MAX_PATH];
+				if (GetModuleFileName(NULL, module, _MAX_PATH))
+				{
+					ATL::CString strResourceURL;
+					strResourceURL.Format(_T("res://%s"), module);
+					if (sUrl.Find(strResourceURL) == 0) return true;
+				}
+			}
+			return false;
+		}
+		}
+	}
+
+}
