@@ -68,7 +68,6 @@ client_app_v8datamodel_Lighting.cpp.obj
 client_app_v8datamodel_PVInstance.cpp.obj
 client_app_v8datamodel_SurfacePropDescriptor.cpp.obj
 client_app_v8datamodel_Surfaces.cpp.obj
-client_app_v8datamodel_ModelInstanceMethods.cpp.obj
 client_app_v8datamodel_WorkspaceMethods.cpp.obj
 client_app_v8datamodel_ServiceEvents_copyCtors.cpp.obj
 client_app_v8datamodel_MouseCommandMethods.cpp.obj
@@ -201,7 +200,6 @@ client_rendering_g3d_glg3dcpp_G3DMD2Model.cpp.obj
 client_app_util_Name_compare_SoundService_updateAmbientReverb.cpp.obj
 client_rendering_g3d_g3dcpp_debugAssert.cpp.obj
 client_app_v8datamodel_WeakReferenceCountedPointer_AggregateChunk.cpp.obj
-client_app_gui_UnifiedWidget_init.cpp.obj
 client_app_gui_ArrowPanel.cpp.obj
 client_app_gui_Button.cpp.obj
 client_app_gui_ChatOutput_onEvent.cpp.obj
@@ -328,7 +326,6 @@ client_app_v8datamodel_CRenderSettingsSingleton.cpp.obj
 client_app_v8tree_CRenderSettingsSingletonState.cpp.obj
 client_win_CRobloxAppInstance.cpp.obj
 client_win_CRobloxReportViewTime.cpp.obj
-client_win_CRobloxView_insertFromFile.cpp.obj
 client_win_CRobloxWnd_setDataModel_setDocument.cpp.obj
 client_win_CRobloxWndInitG3DRenderer.cpp.obj
 client_win_CRobloxWndInitRbxGfxRenderer.cpp.obj
@@ -451,7 +448,6 @@ client_network_ReplicatorOnReceive.cpp.obj
 client_network_ReplicatorReportNullBinding.cpp.obj
 client_win_CRobloxApp_getHolder.cpp.obj
 client_app_v8datamodel_RootDescriptor.cpp.obj
-client_network_RoundRobinFindTarget.cpp.obj
 client_app_util_RunServiceClassName.cpp.obj
 client_app_v8datamodel_S_processEvent.cpp.obj
 client_app_v8datamodel_ScriptMouseCommandBodies.cpp.obj
@@ -751,11 +747,8 @@ client_app_v8datamodel_StdUninitFillN_ReflectionValue.cpp.obj
 client_app_v8datamodel_PartByLocalCharacter_filterResult.cpp.obj
 client_app_v8datamodel_PartChunk.cpp.obj
 client_app_v8datamodel_PartInstance.cpp.obj
-client_app_v8datamodel_PartInstanceLifetime.cpp.obj
-client_app_v8datamodel_PartInstanceLocked.cpp.obj
 client_app_v8datamodel_PartInstancePropCtors.cpp.obj
 client_app_v8datamodel_PartInstanceResize.cpp.obj
-client_app_v8datamodel_PartOutfitChanged.cpp.obj
 client_app_v8datamodel_PartTool.cpp.obj
 client_app_v8datamodel_PhysicsSenderPartItemUpdate.cpp.obj
 client_app_v8datamodel_PhysicsService.cpp.obj
@@ -885,7 +878,6 @@ client_app_v8kernel_Connector.cpp.obj
 client_app_v8kernel_Constants.cpp.obj
 client_app_v8kernel_GeoPair.cpp.obj
 client_app_v8kernel_Kernel.cpp.obj
-client_app_v8kernel_KernelLeafGetters.cpp.obj
 client_app_v8kernel_Link.cpp.obj
 client_app_v8kernel_MaterialFactoryAttributes.cpp.obj
 client_app_v8kernel_Pair.cpp.obj
@@ -939,7 +931,6 @@ client_app_v8world_BlockBlockContact.cpp.obj
 client_app_v8world_BlockFaceTables.cpp.obj
 client_app_v8world_ClassStaticsWorld.cpp.obj
 client_app_v8world_Clump.cpp.obj
-client_app_v8world_TreeStageVirtuals.cpp.obj
 client_app_v8world_ContactManagerHitLegacy.cpp.obj
 client_app_v8world_ContactManagerLifetime.cpp.obj
 client_app_v8world_ContactManager_getFastHit.cpp.obj
@@ -993,7 +984,6 @@ client_app_v8xml_SerializerV2.cpp.obj
 client_app_v8xml_XmlElement.cpp.obj
 client_app_v8xml_XmlNameValuePair.cpp.obj
 client_app_v8xml_XmlSerializer.cpp.obj
-client_network_setAppearanceParentNull.cpp.obj
 client_network_ClassStaticsCrashReporter.cpp.obj
 client_network_Client.cpp.obj
 client_network_Client_staticValue.cpp.obj
@@ -1267,7 +1257,6 @@ client_win_CRobloxApp.cpp.obj
 client_win_CRobloxReportSubViews.cpp.obj
 client_win_CRobloxReportViewStatsItemRecord.cpp.obj
 client_win_CRobloxTreeCtrlDblClk.cpp.obj
-client_win_CRobloxViewHelp.cpp.obj
 client_win_CRobloxWndRenderMembers.cpp.obj
 client_win_CRobloxWndRenderSettings.cpp.obj
 client_win_CScintillaView_PrintFooter.cpp.obj
