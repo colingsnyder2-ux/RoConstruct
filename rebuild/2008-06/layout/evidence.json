@@ -21011,22 +21011,10 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/PrimitiveExtraA.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_PrimitiveExtraA.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8world/PrimitiveLifetime.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_PrimitiveLifetime.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
-  }
- },
- "rebuild/2008-06/layout/client/app/v8world/WorldExtraA.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit5E8_2008World.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world"
   }
  },
  "rebuild/2008-06/layout/client/app/v8world/JointStageEvents.cpp": {
@@ -21256,61 +21244,6 @@
      "// unit takes the inline form of RenderLib/AggregateChunk2008.h (CHUNK_HEADER_INLINES_SORT_VALUE; SceneManager2008.cpp",
      "// still holds the out-of-line 004e5b60 / 004e5b70 copies). Rejected earlier: direct `sortValue` access (419 B, the",
      "// compares fold the field into fcomp memory operands)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfxExtraA.cpp": {
-  "source": "rebuild/2008-06/native-classes/AdornRbxGfx.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// RBX::AdornRbxGfx bodies as compiled into the June 2008 client (inactive native recovery).",
-     "// Declarations: native-headers/RbxGraphics/AdornRbxGfx2008.h. Verified by tests/record_native_adorn.py (VS2008 RTM",
-     "// 21022, document-swap flags + Ogre 1.4.5 client headers + /fp:fast).",
-     "//",
-     "// Only bodies that need nothing beyond the AdornRbxGfx layout and the Ogre / std headers are built here. Everything",
-     "// that reads the Ogre::VisualEngine (+0x4: scene manager +0x4, 2D manager +0x14, viewport +0x10) or calls the exe-local",
-     "// RbxSceneNode / RbxEntity / RbxSubEntity / RbxFont methods waits for those declarations (see the recorder receipt).",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// The AdornRbxGfx image block (0066fc30..00671d5f) holds the out-of-line members of its four containers. Explicit",
-     "// instantiation emits the same COMDATs here: std::map<std::string, Ogre::MeshPtr> (+0x78), std::map<std::string,",
-     "// Ogre::SceneNode*> (+0xb8 / +0xf4), std::vector<Ogre::RbxSubEntity*> (+0x48 / +0x60), std::vector<Ogre::SceneNode*>",
-     "// (+0xa0 / +0xdc)."
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// 0097da58: incremented by uniqueName 0066fc00, reset to 0 by finishRenderPass 00671f90."
-    ]
-   },
-   {
-    "line": 41,
-    "text": [
-     "// Slots 15 / 22 / 23 are empty: the image folds them onto the shared `ret 4` / `ret 0xc` / `ret 0x10` bodies",
-     "// 0070bdf0 / 006ad2a0 / 004e83a0."
-    ]
-   },
-   {
-    "line": 87,
-    "text": [
-     "// RenderNew::TextureProxy(const std::string&) is out of line at 0066ffb0 (native-classes/TextureProxyRenderNew.cpp)."
-    ]
-   },
-   {
-    "line": 94,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
     ]
    }
   ]
@@ -42652,6 +42585,73 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/PrimitiveQueries.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_PrimitiveExtraA.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8world/WorldJoints.cpp": {
+  "source": "rebuild/2008-06/native-classes/AppUnit5E8_2008World.cpp",
+  "build": {
+   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world"
+  }
+ },
+ "rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfxAxes.cpp": {
+  "source": "rebuild/2008-06/native-classes/AdornRbxGfx.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// RBX::AdornRbxGfx bodies as compiled into the June 2008 client (inactive native recovery).",
+     "// Declarations: native-headers/RbxGraphics/AdornRbxGfx2008.h. Verified by tests/record_native_adorn.py (VS2008 RTM",
+     "// 21022, document-swap flags + Ogre 1.4.5 client headers + /fp:fast).",
+     "//",
+     "// Only bodies that need nothing beyond the AdornRbxGfx layout and the Ogre / std headers are built here. Everything",
+     "// that reads the Ogre::VisualEngine (+0x4: scene manager +0x4, 2D manager +0x14, viewport +0x10) or calls the exe-local",
+     "// RbxSceneNode / RbxEntity / RbxSubEntity / RbxFont methods waits for those declarations (see the recorder receipt).",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+    ]
+   },
+   {
+    "line": 18,
+    "text": [
+     "// The AdornRbxGfx image block (0066fc30..00671d5f) holds the out-of-line members of its four containers. Explicit",
+     "// instantiation emits the same COMDATs here: std::map<std::string, Ogre::MeshPtr> (+0x78), std::map<std::string,",
+     "// Ogre::SceneNode*> (+0xb8 / +0xf4), std::vector<Ogre::RbxSubEntity*> (+0x48 / +0x60), std::vector<Ogre::SceneNode*>",
+     "// (+0xa0 / +0xdc)."
+    ]
+   },
+   {
+    "line": 33,
+    "text": [
+     "// 0097da58: incremented by uniqueName 0066fc00, reset to 0 by finishRenderPass 00671f90."
+    ]
+   },
+   {
+    "line": 41,
+    "text": [
+     "// Slots 15 / 22 / 23 are empty: the image folds them onto the shared `ret 4` / `ret 0xc` / `ret 0x10` bodies",
+     "// 0070bdf0 / 006ad2a0 / 004e83a0."
+    ]
+   },
+   {
+    "line": 87,
+    "text": [
+     "// RenderNew::TextureProxy(const std::string&) is out of line at 0066ffb0 (native-classes/TextureProxyRenderNew.cpp)."
+    ]
+   },
+   {
+    "line": 94,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
     ]
    }
   ]
