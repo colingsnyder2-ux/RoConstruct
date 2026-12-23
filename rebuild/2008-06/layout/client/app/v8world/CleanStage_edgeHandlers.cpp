@@ -135,43 +135,6 @@ public:
 Reflection::BoundProp<TextureId, 1> Sky::prop_SkyRt;
 }
 
-// 2008-06 native RBX::CleanStage recovery, addresses 0064a420 / 0064a460 / 0064a510 (inactive draft).
-// Statement order from the byte-exact analogs src/2008-06/0064a420.cpp, 0064a460.cpp, 0064a510.cpp.
-// The 2008 bodies have no rbx_static_cast assertion, so the downstream stage is reached with a plain
-
-namespace RBX
-{
-	// 0064a420
-	void CleanStage::sub_0064a420(Joint* j, Primitive* nulling)
-	{
-		if (j->downstreamOfStage(this))
-			static_cast<IWorldStage*>(getDownstream())->onEdgeRemoving(j);
-	}
-
-	// 0064a460
-	void CleanStage::sub_0064a460(Joint* j, Primitive* p)
-	{
-		if (j->getPrimitive(0) && j->getPrimitive(1) && j->getPrimitive(0) != j->getPrimitive(1))
-		{
-			if (!j->downstreamOfStage(this))
-				static_cast<IWorldStage*>(getDownstream())->onEdgeAdded(j);
-		}
-		else
-		{
-			if (j->downstreamOfStage(this))
-				static_cast<IWorldStage*>(getDownstream())->onEdgeRemoving(j);
-		}
-	}
-
-	// 0064a510
-	void CleanStage::sub_0064a510(Edge* e)
-	{
-		if (e->downstreamOfStage(this))
-			static_cast<IWorldStage*>(getDownstream())->onEdgeRemoving(e);
-		e->removeFromPipeline(this);
-	}
-}
-
 // INFERRED: all type layouts are local; the originals are not in the headers.
 struct Local_00607f90_Vec3 {
     float x, y, z;
@@ -386,24 +349,4 @@ extern "C" void __fastcall fn_00562670(ContentProvider* self, int unusedEdx, con
     }
     *out = c->data;
     *result = 1;
-}
-
-// INFERRED: RBX::CleanStage::sub_0064a3e0 (placeholder name for 0064a3e0)
-
-namespace RBX {
-
-void CleanStage::sub_0064a3e0(Primitive* p)
-{
-	p->putInStage(this);
-	reinterpret_cast<JointStage*>(getDownstream())->onPrimitiveAdded(p);
-}
-
-}
-
-// INFERRED: RBX::CleanStage::sub_0064a400 (placeholder name for 0064a400)
-
-void RBX::CleanStage::sub_0064a400(RBX::Primitive* p)
-{
-	((RBX::JointStage*)getDownstream())->onPrimitiveRemoving(p);
-	p->removeFromPipeline(this);
 }
