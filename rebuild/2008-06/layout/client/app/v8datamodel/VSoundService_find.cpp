@@ -6,6 +6,7 @@
 #include "util/Sound.h"
 #include "v8datamodel/Visit.h"
 #include "util/Object.h"
+#include "v8datamodel/Selection.h"
 
 namespace RBX
 {
@@ -46,3 +47,5 @@ namespace RBX
 
 	template Soundscape::SoundService* ServiceProvider::find<Soundscape::SoundService>() const;
 }
+
+// SoundService lookup uses the original out-of-line shared_ptr destructor.

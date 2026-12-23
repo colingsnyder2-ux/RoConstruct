@@ -1,4 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "reflection/reflection.h"
 #include "v8tree/Instance.h"
 #include "v8xml/XmlElement.h"
 #include "v8datamodel/MergeBinder2008.h"  // IReferenceBinder (announceID slot 0)
@@ -156,3 +157,24 @@ Instance* Instance::findFirstChildByNameRecursive(const std::string& findName) c
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf3<void,DHTMLWindow,boost::shared_ptr<RBX::Instance>,RBX::Reflection::PropertyDescriptor const &,std::basic_string<char,std::char_traits<char>,std::allocator<char> > >,boost::_bi::list4<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,boost::_bi::value<boost::shared_ptr<RBX::Instance> >,boost::reference_wrapper<RBX::Reflection::PropertyDescriptor const >,boost::_bi::value<std::basic_string<char,std::char_traits<char>,std::allocator<char> > > > > F;
 template boost::function0<void, std::allocator<boost::function_base> >::function0(F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<typename Class, typename ReturnType>
+		ReturnType* RefPropDescriptor<Class, ReturnType>::getValue(const DescribedBase* instance) const
+		{
+			return getset->getValue(instance); // as RefPropDescriptorMembers.cpp; no unit emitted the <Instance, Instance> getValue
+		}
+
+		template<typename Class, typename ReturnType>
+		bool RefPropDescriptor<Class, ReturnType>::equalValues(const DescribedBase* a, const DescribedBase* b) const
+		{
+			return getValue(a) == getValue(b);
+		}
+
+		template Instance* RefPropDescriptor<Instance, Instance>::getValue(const DescribedBase*) const;
+		template bool RefPropDescriptor<Instance, Instance>::equalValues(const DescribedBase*, const DescribedBase*) const;
+	}
+}

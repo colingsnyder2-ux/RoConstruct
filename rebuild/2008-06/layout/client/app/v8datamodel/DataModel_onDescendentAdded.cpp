@@ -1,4 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Workspace.h"
+#include "gui/Gui.h"
+#include "util/Object.h"
 // INFERRED: no class header available; callees declared by address. Target is a
 // __thiscall member with one stack arg, written as __fastcall(self, edx, arg) -> ret 4.
 
@@ -6,9 +10,7 @@
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Sky.h"
-#include "v8datamodel/DataModel.h"
 #include "util/Name.h"
-#include "v8datamodel/Workspace.h"
 #include "v8world/World2008.h"
 #include "reflection/Metadata.h"
 #include "reflection/reflection.h"
@@ -111,3 +113,23 @@ namespace RBX
 
 template class RBX::FilteredSelection<class RBX::ModelInstance>;
 template class RBX::Reflection::BoundFuncDesc<class RBX::DataModel,void __cdecl(void),0>;
+
+namespace RBX
+{
+	DataModel::DataModel()
+		: VerbContainer(NULL),
+		  workspace(Creatable<Instance>::create<Workspace>(this)),
+		  guiRoot(Creatable<Instance>::create<GuiRoot>()),
+		  guiHooks(Creatable<Instance>::create<GuiRoot>()),
+		  guiTarget(NULL),
+		  forceArrowCursor(true),
+		  drawId(0),
+		  dirty(false),
+		  renderEnabled(false),
+		  mutex(new boost::recursive_mutex)
+	{
+		setName("Level");
+	}
+}
+
+template boost::shared_ptr<RBX::DataModel> RBX::Creatable<RBX::Instance>::create<RBX::DataModel>();
