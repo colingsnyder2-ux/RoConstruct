@@ -35,7 +35,7 @@ namespace RBX { namespace ViewNew {
 // passes pointers), 536 B against 541 B. The Part branch (inlined ~shared_ptr, private `ret 8`) now matches. Remaining:
 // the shared out-of-line ~shared_ptr tail (00600660) is laid out after the Texture branch (target: after the Decal ctor
 // call, 004db9b8, with Texture `jmp`ing forward) and the Decal-null test jumps to the inline Part-path exit (target: to the
-// out-of-line tail). Rejected batch 36: the same shape without the Decal `return` (548 B, the original layout) and with a
+// out-of-line tail). Rejected: the same shape without the Decal `return` (548 B, the original layout) and with a
 // trailing `return;` at the end of the else block (548 B).
 // Earlier NEAR MISS (parked after 3 trials): the previous shape compiled to 548 B against 541 B. The target gives the Part branch its own
 // epilogue (inlined ~shared_ptr of the shared_from temporary and of `descendent`, `ret 8` at 004db8e3) while the Texture

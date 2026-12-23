@@ -228,7 +228,7 @@ namespace RBX
 								RakNetStatistics*>(boost::shared_ptr<Network::Replicator>, RakNetStatistics*); // 004b7e50
 }
 
-// REPLICATOR_HEADER_DECLARES_STATS_AND_MARKER (header proposals, batch 47 nr01): needs
+// REPLICATOR_HEADER_DECLARES_STATS_AND_MARKER (header proposals): needs
 //   Network/Replicator2008.h  (Replicator, private, after readInstanceDelete):
 //       void createStatsItems(Stats::StatsService* stats);                     // 004b82d0
 //       void readMarker(RakNet::BitStream& inBitstream);                       // 004b8490

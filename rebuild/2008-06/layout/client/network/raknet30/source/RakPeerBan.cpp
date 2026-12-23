@@ -210,7 +210,7 @@ bool RakPeer::IsActive( void ) const
 // (004b58f0) followed by operator delete (006a067a) when the flags byte has bit 0.
 // It is emitted here by deleting an instance of the real class; no stand-in type is defined.
 //
-// 004c8150 (602 bytes, PartItem::receive) is written below (batch 24 proved it byte-identical with these declarations).
+// 004c8150 (602 bytes, PartItem::receive) is written below (an earlier trial proved it byte-identical with these declarations).
 //
 // 004c9120 (1641 bytes, receivePacket) is NOT yet recovered. Blocker recorded in the lane receipt:
 // the analog's statement order calls Replicator::deserializeInstanceRef, Player::character (+0x170),
@@ -218,7 +218,7 @@ bool RakPeer::IsActive( void ) const
 // and PartItem::receive (004c8150). PartItem::receive is undeclared in the leased header; the remaining
 // APIs live in headers owned by other leases (Replicator.h, Network/Player.h, util/Settings*, util/StandardOut),
 // so they cannot be declared here without cross-lease header edits. Parked pending owner header proposals.
-// Batch 29 note: deserializeInstanceRef 004a8b60 is now declared in Network/IdSerializer.h. Remaining shape read from
+// Note: deserializeInstanceRef 004a8b60 is now declared in Network/IdSerializer.h. Remaining shape read from
 // the binary: character = findTargetPlayer() (slot 17) ? player+0x170 : NULL; loop deserializeInstanceRef; the part
 // shared_ptr from instance+0xe4 (004c7530); "Physics-in" error prints through StandardOut 005693a0 with strings
 // 008266e8 / 008266c0 / 00826694 / 00826708 (NetworkSettings 0049e890 printPhysicsErrors gates, Guid readable

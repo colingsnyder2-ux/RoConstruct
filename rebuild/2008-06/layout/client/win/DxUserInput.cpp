@@ -5,7 +5,7 @@
 // Close but not exact (see comments at each body): 00467670 00467ad0 00467b50 (the target multiplies by a dword 0.5f
 // loaded into a register; every source form tried here makes MSVC load a qword constant and fimul one operand),
 // 00467880 (target calls the imported std::string::c_str), 00467f10 (stack frame), 004684a0 (UIEvent temporaries),
-// 00468e90 (472 = 472 bytes since batch 25: the redundant DirectInput test comes from the inlined by-reference release
+// 00468e90 (472 = 472 bytes: the redundant DirectInput test comes from the inlined by-reference release
 // helper; the only remaining difference is the Stepped removeListener offset, 0x170 in the target vs 0x150 here,
 // because the core util/RunStateOwner.h RunService places that Notifier at 0x150).
 // 00467a00 postEvent: exact (through the header's func_00577460 conduit).
@@ -91,7 +91,7 @@ namespace RBX
 #ifdef DXUSERINPUT_HEADER_RETURNS_VECTOR2_004672E0
 				// 00467670 pushes (&returnSlot esp+0xc, &offset esp+4, -10) and copies the returned eax into +0x60
 				// without zeroing the slot: 004672e0 returns its Vector2 by value through the hidden pointer (header
-				// proposal for util/DxUserInput.h). Measured batch 47: 168 = 168 bytes; only the frame is left (target
+				// proposal for util/DxUserInput.h). Measured: 168 = 168 bytes; only the frame is left (target
 				// sub esp,0x20 keeps the Rect2D temporary at esp+0x14 apart from the return slot; here 0x18, shared).
 				lastPosition = sub_004672e0(offset, -10);
 #else

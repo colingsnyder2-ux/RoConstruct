@@ -109,7 +109,7 @@ void G3D::Matrix3::_mul(const Matrix3& A, const Matrix3& B, Matrix3& out) {
 namespace RBX {
 // 005989d0 (registry ?recoveredFrameMultiply@RBX@@YAXABVCoordinateFrame@G3D@@0AAV23@@Z, a synthetic descriptive name).
 // GUARDED: the target calls the private static G3D::Matrix3::_mul 005137f0 directly (no alias check), so the real
-// Remaining blocker: the original declaration of 005989d0 (batch 32 park note). Enable once a header grants access.
+// Remaining blocker: the original declaration of 005989d0 (parked note). Enable once a header grants access.
 void recoveredFrameMultiply(const G3D::CoordinateFrame& A, const G3D::CoordinateFrame& B, G3D::CoordinateFrame& out);
 #if defined(LINK_MATRIX3_GRANTS_MUL_ACCESS)
 #pragma float_control(precise, off, push)

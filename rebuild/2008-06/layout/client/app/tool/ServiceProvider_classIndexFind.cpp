@@ -94,7 +94,7 @@ namespace RBX
 // find (174 B), create (228 B), doGetClassIndex (91 B), getClassIndex (23 B) and Creatable::create (120 B) compile
 // byte-identical (relocations masked) but stay uncredited: each has many relocation-masked twins and the references that
 // tell them apart (the once_flag 0097bf00, the index guard 0097bef8, the placeholders 00616240 / 00616400, and 00616ee0,
-// which the registry names create<Glue>) carry no registry names. Registry proposal in the batch 44 notes.
+// which the registry names create<Glue>) carry no registry names. Registry proposal in the earlier notes.
 
 namespace RBX {
 template<class Class> size_t ServiceProvider::doGetClassIndex() {

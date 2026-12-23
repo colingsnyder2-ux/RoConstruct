@@ -93,11 +93,11 @@ namespace RBX
 	// pv +0x94), Face::operator[] 00476570, IPipelined::getKernel 00645850, Kernel::newPoint 005fb260, new
 	// NormalBreakConnector (0x20, constructor inline, vtable 0084ae5c), getJointK 00646af0, getMaxForce 00646c10,
 	// addToMultiJoint 00646980.
-	// PARKED (x87 operand order). On the 2008 Body path (batch 16; pv +0x94, translation +0xb8) every displacement
+	// PARKED (x87 operand order). On the 2008 Body path (; pv +0x94, translation +0xb8) every displacement
 	// matches and the size is 580 B both; the first divergence is insn 32 (006471f9): every x87 product of the two
 	// inline pointToWorldSpace blocks loads its operands in the opposite order (target `fld [esi + 0x98]; fmul [eax + 4]`,
 	// displacements +0x8c/+0xac), without /fp:fast (632 bytes, worse), getCoordinateFrame() for getPV().position (same
-	// diff). Batch 27 (rejected): the whole original GlueJoint unit in one file (default constructor 00646b60 and
+	// diff). (rejected): the whole original GlueJoint unit in one file (default constructor 00646b60 and
 	// getMaxForce 00646c10 defined ahead of these bodies, as in the original object order) leaves the diff unchanged
 	// (580 B, insn 32), so the commutative x87 operand order is not driven by the unit's function order.
 }

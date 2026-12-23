@@ -12,7 +12,7 @@
 // BLOCKED (whole unit, compiler error since the auto-save commit 742ee5c22a): util/MarshaledListener.h has a stray
 // `}` (plus a duplicated INFERRED comment) after releaseMarshalWindow that closes namespace RBX before the
 // MarshaledListener template (C2143 at its line 26). Proposal to the util/ header owner: delete those added lines.
-// Batch 26 trial with that one fix in a scratch copy: EventData ctor 00464af0 IDENTICAL (with the inline copy
+// Trial with that one fix in a scratch copy: EventData ctor 00464af0 IDENTICAL (with the inline copy
 // constructors below); onEvent 004649f0 parked (see the instantiation comment).
 // line 1 now carries the CScriptEditor.cpp flags (the unit had prose there, which builds without /O2).
 // Scratch build with the MarshaledListener.h fix and these flags: RunService EventData execute 00464d70 and ctor

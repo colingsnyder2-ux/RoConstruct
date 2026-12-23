@@ -32,7 +32,7 @@
 #include "v8datamodel/Workspace.h"
 
 // Unit-local redeclaration (exactly as in CRobloxReportView.h): including CRobloxReportView.h pulls in core
-// util/MarshaledListener.h, whose stray '}' stops this unit compiling (batch 26/29/41 core blocker), and no other
+// util/MarshaledListener.h, whose stray '}' stops this unit compiling (core blocker), and no other
 // header defines the ChildRemoved payload.
 namespace RBX
 {

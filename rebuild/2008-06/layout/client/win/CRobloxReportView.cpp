@@ -103,7 +103,7 @@ void CRobloxReportView::onMarshaledEvent(const RBX::Instance* source, RBX::Child
 }
 
 // updateStats 00456c30 and logRecords 00456820 (declared in CRobloxReportView.h). Measured in
-// batch 29 against a scratch header with that declaration and the util/MarshaledListener.h stray-brace fix:
+// against a scratch header with that declaration and the util/MarshaledListener.h stray-brace fix:
 // updateStats byte-identical (relocs masked); logRecords 1038 = 1038 B. The mfc-noinline-pcxstr include (CString
 // conversions through mfc90 #910, as in the target) keeps every other body of this unit identical.
 

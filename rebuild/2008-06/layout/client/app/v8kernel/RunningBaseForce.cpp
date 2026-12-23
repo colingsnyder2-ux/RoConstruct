@@ -39,7 +39,7 @@
 //   The Body getters are called out of line here (COMDAT copies in the BodyMover range 0062e100..0062e2e0), as the
 //   trial compile below also does.
 //
-// The batch-11 header proposals are landed: Body2008.h has the inline branch members (getBranchIBodyV3,
+// The header proposals are landed: Body2008.h has the inline branch members (getBranchIBodyV3,
 // getBranchForce, getBranchTorque, getBranchVelocity, accumulateForceAtBranchCofm / SimBody::accumulateForceCofm),
 // HumanoidState.h declares getFloorPrimitive 00643d30, Humanoid2008.h declares getTorsoBody / getRootBody, and this
 // unit reaches Humanoid2008.h through NATIVE_HUMANOID_UNIT_CONNECTOR with the unit-local Connector below.
@@ -128,9 +128,9 @@ namespace HUMAN {
 // (the same x87/load scheduling residual as RunningBase above). Accepted steps: early returns setting flag11 (draft:
 // nested ifs -> 343 bytes, `test ah, 5; jp` and the flag11 block moved to the end), and holding getBranchForce().y as a
 // const float& (draft: Vector3 reference -> `fsub [ecx + 4]` without `add ecx, 4`).
-// Batch 36 rejected: `-G3D::Vector3(0, delta, 0)` for the floor force (identical); a scratch Body2008.h whose
+// Rejected: `-G3D::Vector3(0, delta, 0)` for the floor force (identical); a scratch Body2008.h whose
 // accumulateForce tests and calls `root->simBody` without the local (identical, simBody load still after the stores).
-// RunningBase 00666550 batch 36: file-local inline maxMoveForce/minMoveForce with their static locals (not inlined,
+// RunningBase 00666550 : file-local inline maxMoveForce/minMoveForce with their static locals (not inlined,
 // clamp argument pushes unchanged).
 // Jumping::onComputeForce (00667a40): body supplied by the exact-match recovery unit.
 

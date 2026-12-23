@@ -41,7 +41,7 @@ bool Instance::canSetParent(const Instance* newParent) const
 }
 
 // readProperties 00557920, readChild 0055b5a0, read 0055b6f0 of v8tree/Instance.cpp. Bodies moved out of the
-// NATIVE_APPUNIT558_PENDING block of AppUnit558_2008Instance.cpp (batch 32 measured them IDENTICAL against a header
+// NATIVE_APPUNIT558_PENDING block of AppUnit558_2008Instance.cpp (measured them IDENTICAL against a header
 // owner adds the declarations, drop the /I flag and delete variants/instance. Without them readChildren's call to readChild is unresolved.
 
 namespace RBX {

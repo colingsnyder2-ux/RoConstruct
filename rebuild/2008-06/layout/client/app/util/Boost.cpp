@@ -96,7 +96,7 @@ namespace RBX
 // bool), the background job DataModel builds in its asynchronous HTTP helpers 0057bc00 / 0057be10 (both push
 // 005696f0 into the bind constructor 00577970 and pass the 0x38-byte bind_t to function0<void>::function0 0057b760,
 // which stores the functor on the heap and the stored vtable 008302ec = { manager 0057a9b0, invoker 00577650 }).
-// The owning DataModel bodies 0057bc00 / 0057be10 are not recovered (the batch 30 notes list a core
+// The owning DataModel bodies 0057bc00 / 0057be10 are not recovered (the earlier notes list a core
 // v8datamodel/DataModel.h httpGet declaration blocker), so the boost templates they instantiate are explicit here.
 // boost-function-pod-vtable: 0057b760 stores the constant stored-vtable address 008302ec without a static-local guard;
 // with the stock boost 1.34.1 function_template.hpp the constructor is 177/184 B instead of 154 B.
