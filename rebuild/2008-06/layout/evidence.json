@@ -20329,12 +20329,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/MouseCommand.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim_MouseCommand.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/prim /I{headers}/variants/part-embedded"
-  }
- },
  "rebuild/2008-06/layout/client/win/CPropGridInstances.cpp": {
   "source": "rebuild/2008-06/native-classes/CPropGridInstances.cpp",
   "build": {},
@@ -23301,23 +23295,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8tree/Modelinstance.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/WF_range_005a4af0_005a4cb0_005a4af0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00542710.cpp",
-   "rebuild/2008-06/native-classes/FactoryProductCreators2008Backpack.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00442fc0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00443020.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004cb170.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004aa2c0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007fbdd0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007fbed0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00666520.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8world/Assemblystage2.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit66CAssemblyStage.cpp",
@@ -37488,37 +37465,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Humanoid.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim_Humanoid2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT",
-     "// =============================================================================",
-     "// Humanoid2008.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/Humanoid2008.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/NMX_NotifierRaiseTemplatesB.cpp": {
   "source": "rebuild/2008-06/native-classes/NMX_NotifierRaiseTemplatesB2008.cpp",
   "build": {
@@ -42686,5 +42632,59 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceStatus.cpp": {
   "source": "rebuild/2008-06/native-classes/WorkspaceStatus.cpp",
   "build": {}
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/Humanoid2008.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_trim_Humanoid2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT",
+     "// =============================================================================",
+     "// Humanoid2008.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/Humanoid2008.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/ModelInstanceCreator.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/WF_range_005a4af0_005a4cb0_005a4af0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00542710.cpp",
+   "rebuild/2008-06/native-classes/FactoryProductCreators2008Backpack.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00442fc0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00443020.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004cb170.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004aa2c0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007fbdd0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007fbed0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00666520.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/PartInstanceSurface.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_trim_MouseCommand.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/prim /I{headers}/variants/part-embedded"
+  }
  }
 }
