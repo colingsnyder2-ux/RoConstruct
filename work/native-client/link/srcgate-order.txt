@@ -466,7 +466,6 @@ client_app_util_Creators.cpp.obj
 client_app_util_Data_readableString.cpp.obj
 client_app_util_Debug.cpp.obj
 client_app_util_DocumentException.cpp.obj
-client_network_PhysicsSender_resetPartItem.cpp.obj
 client_app_util_Face.cpp.obj
 client_app_util_FactoryProductCreatorsHtml.cpp.obj
 client_app_util_Function.cpp.obj
@@ -581,7 +580,6 @@ client_app_v8datamodel_ControllerInputTypeValueGenericConvert.cpp.obj
 client_app_util_NameCallDoDeclareInstances.cpp.obj
 client_app_v8datamodel_Creators.cpp.obj
 client_app_v8datamodel_CustomMesh.cpp.obj
-client_app_v8datamodel_DataModelHttpPostDescriptor.cpp.obj
 client_app_v8datamodel_DataModelRenderPasses.cpp.obj
 client_app_v8datamodel_DataModelStep.cpp.obj
 client_app_v8datamodel_DebrisService.cpp.obj
@@ -614,7 +612,6 @@ client_app_v8datamodel_BoostSlot_SignalDescImpl_BrickColor.cpp.obj
 client_app_v8datamodel_G3D_genericConvert.cpp.obj
 client_app_v8datamodel_G3D_genericConvert_format.cpp.obj
 client_app_v8datamodel_GameSettings.cpp.obj
-client_app_v8datamodel_GameSettingsSingleton.cpp.obj
 client_app_v8datamodel_GameSettingsStorage.cpp.obj
 client_app_util_sp_counted_base_release.cpp.obj
 client_app_v8datamodel_LuaAllocatorPools.cpp.obj
@@ -730,7 +727,6 @@ client_app_v8datamodel_UngroupSelectionVerb_doIt.cpp.obj
 client_app_v8datamodel_UserController.cpp.obj
 client_app_v8datamodel_NavKeys_hasASDW.cpp.obj
 client_app_v8datamodel_StatsItem_get.cpp.obj
-client_app_v8datamodel_VSoundService_find.cpp.obj
 client_app_v8datamodel_ValueConverter.cpp.obj
 client_app_v8datamodel_ValueDouble.cpp.obj
 client_app_v8datamodel_VehicleSeat_returnFalse.cpp.obj
@@ -943,7 +939,6 @@ client_rbxview_RenderBaseMeshLifetime.cpp.obj
 client_rbxview_ShadowSurface.cpp.obj
 client_rbxview_TorsoMesh.cpp.obj
 client_rbxview_ViewNewDecalTextureDtors.cpp.obj
-client_rbxview_ViewNewPartConstructor.cpp.obj
 client_rbxview_ViewNewPartUpdateMesh.cpp.obj
 client_rbxview_WedgeMesh.cpp.obj
 client_rbxview_SignalSlotWrapper.cpp.obj
