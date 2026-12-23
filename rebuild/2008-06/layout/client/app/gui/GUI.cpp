@@ -284,3 +284,13 @@ namespace RBX
 		menuState = NOTHING;
 	}
 }
+
+namespace RBX
+{
+	void UnifiedWidget::init()
+	{
+		setGuiSize(G3D::Vector2(140.0f, 24.0f));
+		menuState = NOTHING;
+	}
+
+}

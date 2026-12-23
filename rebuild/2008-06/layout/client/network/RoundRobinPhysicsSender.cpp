@@ -1,11 +1,13 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_REPLICATOR_NO_STATS_ITEM // Network/Replicator2008.h: v8datamodel/Workspace.h brings its own Stats::Item
+#include "Network/Player.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/ModelInstance.h"
 #include "Network/PhysicsReplication.h"
 #include "Network/Replicator2008.h"
 #include "Network/NetworkSettings.h"
 #include "v8world/SimJob2008.h"
 #include "v8world/SimJobStage2008.h" // SimJobStage::reportMechanisms 004cbad0 (sendPackets)
-#include "v8world/World2008.h"       // World::getSimJobStage 005e93b0
 #include "v8datamodel/Workspace.h"   // Workspace::getWorld (+0x2e4)
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "BitStream.h"
@@ -153,6 +155,32 @@ namespace RBX
 		IPhysicsReceiver* nativeNetworkPhysicsNewDirectReceiver(Replicator* replicator)
 		{
 			return new DirectPhysicsReceiver(replicator);
+		}
+	}
+}
+
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+#define NATIVE_CLUMP_DECL
+#define NATIVE_REPLICATOR_NO_STATS_ITEM
+
+namespace RBX
+{
+	class Primitive;
+	// INFERRED: 005e50c0 ?getMechanismFromPrimitive@Mechanism@RBX@@SAPAV12@PBVPrimitive@2@@Z (static; the 2008 Mechanism is the
+	SimJob* getMechanismFromPrimitive_005e50c0(const Primitive* primitive);
+
+	namespace Network
+	{
+		SimJob* RoundRobinPhysicsSender::findTargetPlayerCharacterMechanism()
+		{
+			Player* player = replicator->findTargetPlayer();
+			if (player && player->getCharacter())
+			{
+				PartInstance* part = player->getCharacter()->getPrimaryPart();
+				if (part)
+					return getMechanismFromPrimitive_005e50c0(part->getPrimitive());
+			}
+			return NULL;
 		}
 	}
 }

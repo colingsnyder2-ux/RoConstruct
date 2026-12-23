@@ -442,3 +442,18 @@ namespace RBX
 	// INFERRED: the fourth argument convention and moveBodiesTest path are inferred from the binary;
 
 }
+
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+
+namespace RBX
+{
+	int Kernel::numLeafBodies() const
+	{
+		return kernelData->leafBodies.size();
+	}
+
+	float Kernel::totalKineticEnergy() const
+	{
+		return connectorSpringEnergy() + bodyKineticEnergy();
+	}
+}
