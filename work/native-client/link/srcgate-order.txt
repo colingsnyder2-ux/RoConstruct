@@ -75,7 +75,7 @@ client_app_v8datamodel_modelinstance_2.cpp.obj
 client_app_v8datamodel_WorkspaceMethods.cpp.obj
 client_app_v8datamodel_ServiceEvents_copyCtors.cpp.obj
 client_app_v8datamodel_MouseCommandMethods.cpp.obj
-client_win_CRobloxReportView_setDataModel_2.cpp.obj
+client_win_CRobloxReportView_setDataModel.cpp.obj
 client_network_raknet30_source_RakPeerBan.cpp.obj
 client_app_v8datamodel_ToolVerbFactories.cpp.obj
 client_network_Server.cpp.obj
@@ -261,7 +261,7 @@ client_app_reflection_Reflection_property.cpp.obj
 client_app_reflection_Signal.cpp.obj
 client_app_reflection_Type.cpp.obj
 client_app_script_BoostThreadStartup.cpp.obj
-client_app_script_Bridge_registerClass_2.cpp.obj
+client_app_script_Bridge_registerClass.cpp.obj
 client_app_script_CRobloxApp.cpp.obj
 client_app_util_Creator_create.cpp.obj
 client_app_script_EnumItemToString.cpp.obj
@@ -684,7 +684,7 @@ client_app_v8datamodel_AutoJoint.cpp.obj
 client_app_tool_AxisMoveTool_onMouseUp.cpp.obj
 client_app_v8datamodel_Backpack.cpp.obj
 client_app_v8datamodel_BackpackItemRender.cpp.obj
-client_app_v8datamodel_BadCast_2.cpp.obj
+client_app_v8datamodel_BadCast.cpp.obj
 client_app_v8datamodel_BodyColors.cpp.obj
 client_app_v8datamodel_BodyForce_computeForce.cpp.obj
 client_app_v8datamodel_BodyMovers.cpp.obj
@@ -763,7 +763,7 @@ client_app_v8datamodel_BoostSlot_SignalDescImpl_Vector3.cpp.obj
 client_app_v8datamodel_BoostSlot_SignalDescImpl_CoordinateFrame.cpp.obj
 client_app_v8datamodel_BoostSlot_SignalDescImpl_Color3.cpp.obj
 client_app_v8datamodel_BoostSlot_SignalDescImpl_BrickColor.cpp.obj
-client_app_v8datamodel_G3D_genericConvert_2.cpp.obj
+client_app_v8datamodel_G3D_genericConvert.cpp.obj
 client_app_v8datamodel_G3D_genericConvert_3.cpp.obj
 client_app_v8datamodel_GameSettings.cpp.obj
 client_app_v8datamodel_GameSettingsSingleton.cpp.obj
@@ -918,7 +918,7 @@ client_app_v8datamodel_UngroupOperation.cpp.obj
 client_app_v8datamodel_UngroupSelectionVerb_doIt.cpp.obj
 client_app_v8datamodel_UserController.cpp.obj
 client_app_v8datamodel_NavKeys_hasASDW.cpp.obj
-client_app_v8datamodel_StatsItem_get_2.cpp.obj
+client_app_v8datamodel_StatsItem_get.cpp.obj
 client_app_v8datamodel_VSoundService_find.cpp.obj
 client_app_v8datamodel_ValueConverter.cpp.obj
 client_app_v8datamodel_ValueDouble.cpp.obj
