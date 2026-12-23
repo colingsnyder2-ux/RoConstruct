@@ -1541,95 +1541,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/Clump2.cpp": {
-  "source": "rebuild/2008-06/native-classes/PrimIterator.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native RBX::PrimIterator / RBX::EdgeIterator (inactive), the v8world clump-iterator unit 006473e0..0064775f",
-     "// native-headers/v8world/AssemblyLayout.h (NATIVE_CLUMP_DECL part); flags and includes follow native-classes/Clump.cpp.",
-     "// Identity: registry names ?getNextExternalUtil@EdgeIterator 006473e0, ?findParent@PrimIterator 006474e0,",
-     "// ?findFirstChild@PrimIterator 00647540, ?findNextRelative@PrimIterator 00647600, ??EPrimIterator 00647640,",
-     "// ?findEdgeOnNextPrimitive@EdgeIterator 00647680, ??EEdgeIterator 00647700, ?begin@EdgeIterator 00647730; the",
-     "// placeholders func_00647430 (called with (parentCandidate, child, joint, searchType) by findParent / findFirstChild /",
-     "// 006475a0) and func_006475a0 (called by findNextRelative 00647600 and findEdgeOnNextPrimitive 00647680) are the donor",
-     "// isParent and findNextSibling. Primitive calls: getFirstJoint 005e7b90, getNextJoint 005e7ba0, getFirstEdge 005e7b00,",
-     "// getNextEdge 005e7b20, the unchecked getAssembly 005e7560 (Primitive2008.h getAssemblyNoCheck)."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// 006473e0 ?getNextExternalUtil@EdgeIterator@RBX@@CAPAVEdge@2@PAVPrimitive@2@PAV32@@Z"
-    ]
-   },
-   {
-    "line": 39,
-    "text": [
-     "// 00647430 PrimIterator::isParent (func_00647430). It calls RigidJoint::isRigidJoint 00599300",
-     "// (?isRigidJoint@RigidJoint@RBX@@SA_NPAVEdge@2@@Z) and MotorJoint::isMotorJoint 00599330",
-     "// (?isMotorJoint@MotorJoint@RBX@@SA_NPAVEdge@2@@Z), declared inline in native-headers/v8world/Joints2008.h",
-     "// (batch 36). Target shape: NULL checks of both primitives, joint->active (+0x24), isRigidJoint",
-     "// then (IN_ASSEMBLY only) isMotorJoint, child body (+0xa0) parent (+0x14) == parentCandidate body, clump (+0x5c)",
-     "// compare, then (IN_ASSEMBLY) the unchecked getAssembly 005e7560 of parentCandidate before child's."
-    ]
-   },
-   {
-    "line": 66,
-    "text": [
-     "// 006474e0 ?findParent@PrimIterator@RBX@@SAPAVPrimitive@2@PAV32@W4SearchType@12@@Z"
-    ]
-   },
-   {
-    "line": 81,
-    "text": [
-     "// 00647540 ?findFirstChild@PrimIterator@RBX@@CAPAVPrimitive@2@PAV32@W4SearchType@12@@Z"
-    ]
-   },
-   {
-    "line": 96,
-    "text": [
-     "// 006475a0 (func_006475a0) PrimIterator::findNextSibling: defined in native-classes/Clump.cpp (byte-identical,",
-     "// relocs masked); not repeated here, which would be a duplicate definition in the same link."
-    ]
-   },
-   {
-    "line": 99,
-    "text": [
-     "// 00647600 ?findNextRelative@PrimIterator@RBX@@CAPAVPrimitive@2@PAV32@0W4SearchType@12@@Z"
-    ]
-   },
-   {
-    "line": 113,
-    "text": [
-     "// 00647640 ??EPrimIterator@RBX@@QAEAAV01@XZ"
-    ]
-   },
-   {
-    "line": 131,
-    "text": [
-     "// 00647680 ?findEdgeOnNextPrimitive@EdgeIterator@RBX@@AAEXXZ"
-    ]
-   },
-   {
-    "line": 145,
-    "text": [
-     "// 00647700 ??EEdgeIterator@RBX@@QAEAAV01@XZ"
-    ]
-   },
-   {
-    "line": 155,
-    "text": [
-     "// 00647730 ?begin@EdgeIterator@RBX@@SA?AV12@PAVPrimitive@2@@Z"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/gui/ProfanityFilter.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/ProfanityFilter.cpp",
@@ -5004,15 +4915,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8world/Assembly2.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AssemblySleepInfo.cpp",
-   "rebuild/2008-06/native-classes/AppUnit5E4AssemblyTemplates.cpp"
-  ],
-  "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
  },
  "rebuild/2008-06/layout/client/app/tool/AxisMoveToolBounds.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n259_client_app_tool_AxisMoveToolBounds.cpp",
@@ -14993,243 +14895,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/HumanoidStates2.cpp": {
-  "source": "rebuild/2008-06/native-classes/HumanoidStates2.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded",
-     "// Inactive native Freefall/Flying/Jumping/GettingUp methods (2008-06). Not in any build list.",
-     "// Bodies that read the stored humanoid call the out-of-line getter 00793d50 (HumanoidState::getHumanoid).",
-     "// Batch 15: the part-embedded PartInstance.h with NATIVE_PRIMITIVE_NATIVE_BODY (the HumanoidCamera.cpp context) reaches",
-     "// native-headers/v8kernel/Body2008.h instead of the donor v8kernel/Body.h, so the constructors (getFriction 00598d50 /",
-     "// setFriction 0059e090) and the Body2008 force body Freefall::onComputeForce 006675d0 share this unit again. The",
-     "// Humanoid base takes the unit-local Connector (Connector2008.h reaches the donor Body.h), exactly as",
-     "// native-headers/v8kernel/Connector2008.h declares it; no Humanoid vtable is emitted here."
-    ]
-   },
-   {
-    "line": 88,
-    "text": [
-     "// Jumping's constructor 00667c40 calls 006674b0 and its onComputeForce 00667a40 calls 0070bdf0:",
-     "// Flying was a separate translation unit in the original. noinline keeps that boundary here."
-    ]
-   },
-   {
-    "line": 111,
-    "text": [
-     "// Freefall::onComputeForce 006675d0 (moved back from RunningBaseForce.cpp in batch 15; this unit now reaches Body2008.h).",
-     "// It inlines the Body branch getters (moment copy 00513220 + Math::toDiagonal 005ddbb0, branch torque +0x90 / static",
-     "// zero 0096f044 under guard 0096f050, branch velocity +0x3c / static 0097d568, branch mass), and calls accumulateTorque",
-     "// 006060b0 and accumulateForceAtBranchCofm 0062e140 out of line.",
-     "// 00962aa8: writable .data float 120000.0f without a symbol; the yaw-torque limit gain.",
-     "// PARKED near miss (515 bytes against 514). Batch 15 kept form: each toDiagonal result is a named local in its own block,",
-     "// so both share one stack Vector3 (the target reads .y from [esp + 0x1c] / [esp + 0x24] for both) and the frame is",
-     "// sub esp 0x54 as in the target (the batch-13 form, one function-scope iBody plus a temporary, had 0x60 and read the",
-     "// second .y through [eax + 4]). Remaining differences: the limit product loads the gain first (`fld [00962aa8]; fmul",
-     "// [esp + 0x24]`, target `fld [esp + 0x24]; fmul [gain]`), G3D::clamp pops st(2) instead of st(0), Vector3::clamp's",
-     "// arguments are pushed as each of maxMoveForce 00666350 / minMoveForce 006663a0 returns (target: max result kept in edi,",
-     "// both pushed after the second call), and the final (x * mass, 0, z * mass) stores 0 before z. The last two were already",
-     "// present in the batch-13 form.",
-     "// Rejected: batch 13 (1) both toDiagonal calls inline in the expressions -> 513 bytes, updatePV 00599360 before the",
-     "// first moment copy; (2) one named iBody assigned twice -> three-float copy of the second result. Batch 14 (a)",
-     "// getBranchIBodyV3() for both -> 515 bytes, frame 0x60; (b) a float local `iBodyY = Math::toDiagonal(...).y` -> 521",
-     "// bytes, .y copied to a float spill; (c) `Math::toDiagonal(...).y * (desired - rotational.y) * 7500` -> 513 bytes,",
-     "// updatePV between the moment copy and toDiagonal. Batch 15 (d) `freefallYawLimitGain * iBody.y` -> identical output.",
-     "// Batch 16 (e) the gain as a function-local `static float yawLimitGain = 120000.0f` -> still 515 bytes, no new exact.",
-     "// Jumping::onComputeForce 00667a40 stays in RunningBaseForce.cpp: it calls Flying::onComputeForce 0070bdf0 directly,",
-     "// and with Flying's empty body visible in this unit the compiler drops that call (batch 15 trial: 322 bytes, no call)."
-    ]
-   },
-   {
-    "line": 134,
-    "text": [
-     "// Batch 36: `const G3D::Vector3& high = maxMoveForce(); const G3D::Vector3& low = minMoveForce(); accel.clamp(low, high)`",
-     "// reproduces the target's deferred `add esp, 8` before both pushes but pushes `lea` slot addresses instead of the kept",
-     "// return register (520 B, rejected); `force = accel.clamp(...) * mass; force.y = 0` (522 B, rejected).",
-     "// 006675d0"
-    ]
-   },
-   {
-    "line": 180,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 183,
-    "text": [
-     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/HumanoidStates3.cpp": {
-  "source": "rebuild/2008-06/native-classes/HumanoidStates3.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world",
-     "// Inactive native Seated/Dead/FallingDown and MovingNoPhysicsBase/RunningNoPhysics/StrafingNoPhysics",
-     "// methods (2008-06). Not in any build list.",
-     "// Bodies that read the stored humanoid call the out-of-line getter 00793d50 (HumanoidState::getHumanoid);",
-     "// the MovingNoPhysicsBase family needs the proposed SimJob declaration (NATIVE_SIMJOB_PENDING).",
-     "// v8world/SimJob2008.h is the native SimJob header (SimJob vptr, noncopyable, vector +4, list iterator +0x1c), so the",
-     "// MovingNoPhysicsBase block is enabled here. Flags follow the sibling HumanoidStateFloor.cpp: getTorsoAssembly needs",
-     "// the complete part-embedded Primitive (Primitive::getAssembly 005e7570); Dead needs ModelInstance::breakJoints."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// humanoid/Humanoid2008.h, not the donor-shaped humanoid/Humanoid.h: MovingNoPhysicsBase::release 0066ed50 reads the",
-     "// 2008 Humanoid world at +0x21c (humanoid/Humanoid.h has it at +0x218). The part-embedded PartInstance chain reaches the",
-     "// donor v8kernel/Connector.h, so the donor Connector is selected for the Humanoid base (as Humanoid2008Parts.cpp does)."
-    ]
-   },
-   {
-    "line": 70,
-    "text": [
-     "// The SimJob overrides 00667160 tail-call 0066eaa0 out of line ('add ecx,-0xa0; jmp'), so the",
-     "// helper was not inlined in the original; noinline keeps that boundary here."
-    ]
-   },
-   {
-    "line": 78,
-    "text": [
-     "// 00667160 (SimJob slot 1; `add ecx,-0xa0; jmp 0066eaa0`)"
-    ]
-   },
-   {
-    "line": 84,
-    "text": [
-     "// 00667160 (SimJob slot 2; identical code, folded)"
-    ]
-   },
-   {
-    "line": 90,
-    "text": [
-     "// 0066ed50 (103 bytes, called by the destructor 0066ee10 when torso +0xc4 is set; not inlined there).",
-     "// Evidence: torso->getPrimitive() (PartInstance +0x228, lea + test: the primitive is fetched twice, as Humanoid::onEvent",
-     "// 005dc740 does with getTorsoPrimitive) -> Primitive::setJointAnchored 005e8140 (the +0xaa anchor-flag setter, analog",
-     "// name, `ret 4`, called with false); connection.disconnect() 00595230 (+0xd0); getHumanoid() 00793d50 -> Humanoid2008",
-     "// world +0x21c -> World::getSimJobStage 005e93b0 -> SimJobStage::removeSimJob 0064d1f0 (`jmp 0064d180`) with the SimJob",
-     "// base (this +0xa0); physicsService (+0xcc)->onRemoved(torso.get()) 005e9040 (private: PhysicsService.h befriends",
-     "// HUMAN::MovingNoPhysicsBase); torso.reset() tail-jumps 00456e80 (shared_ptr<Instance>::reset, identical-code folded).",
-     "// Trials: (1) `if (Primitive* primitive = torso->getPrimitive()) primitive->...` with humanoid/Humanoid.h: add ecx,",
-     "// 0x228 + je instead of lea + test, and world read at +0x218 (rejected); (2) Humanoid2008.h (world +0x21c): world fixed,",
-     "// the add/lea difference remained (rejected); (3) the primitive fetched twice: identical with relocations masked."
-    ]
-   },
-   {
-    "line": 110,
-    "text": [
-     "// 0066f070 (589 bytes; decorated ??0MovingNoPhysicsBase@HUMAN@RBX@@QAE@PAVHumanoid@2@@Z in the identity registry).",
-     "// Decoded order: HumanoidState(humanoid) 00643e00; SimJob() 005e50f0 at +0xa0; vtables 0084d168/0084d160/0084d150;",
-     "// torso/physicsService/connection zeroed; CoordinateFrame() 004782d0 at +0xe4. Then torso = shared_from(",
-     "// humanoid->005d76d0()) (00618a40; shared_count assignment 004025b0); if (torso): frame = torso->getCoordinateFrame()",
-     "// (00598cb0, rep movsd 9 dwords + 3 fld/fstp), torso->getPrimitive() (lea +0x228, no null test)->setJointAnchored(true)",
-     "// 005e8140; connection = Instance::event_ancestryChanged (00973c38).connect(torso, boost::bind(&0066edc0, this), 10)",
-     "// (function ctor 0066ef70, TSignalDesc::connect 004a3340, scoped_connection::operator= 00595540); physicsService =",
-     "// ServiceProvider::find<PhysicsService>(humanoid) 0066f020; physicsService->onAdded(torso) 005e8f70; humanoid world",
-     "// +0x21c ->getSimJobStage() 005e93b0 ->addSimJob(this +0xa0) 0064d1e0. Always: Humanoid::event_Running.fire(humanoid,",
-     "// 0.0f) (0097a504). getTorsoSlow 005d76d0 (Humanoid2008.h) and onTorsoAncestryChanged 0066edc0 are analog names."
-    ]
-   },
-   {
-    "line": 137,
-    "text": [
-     "// 0066edc0 (33 bytes, no arguments; bound by the constructor 0066f070 to event_ancestryChanged). The target calls",
-     "// getHumanoid 00793d50 / getTorsoSlow 005d76d0 before it reads torso +0xc4 (`cmp [esi + 0xc4], eax`). Trial 1,",
-     "// `torso.get() != getHumanoid()->getTorsoSlow()`: torso loaded into edi before the calls (rejected, 37 B); trial 2,",
-     "// operands swapped: same edi preload (rejected, 37 B); trial 3, this local: 33 B, only `cmp eax, [esi + 0xc4]` where the",
-     "// target has `cmp [esi + 0xc4], eax` (rejected); trial 4, the same local with `torso.get() != current`: exact."
-    ]
-   },
-   {
-    "line": 150,
-    "text": [
-     "// Not compiled: three declarations outside this unit's files are missing (see below). No trials yet.",
-     "// Re-checked batch 23: Body2008.h now declares SimBody::accumulateImpulse 00629bb0 and the inline Body wrapper, but this",
-     "// unit reaches the donor v8kernel/Body.h (NATIVE_HUMANOID2008_DONOR_CONNECTOR), so it would also need the unit-local",
-     "// Connector pattern of RunningBaseForce.cpp before including Body2008.h. 0066eb30 (dumped again: copies the linear",
-     "// Vector3, then the guarded static zero 0096f044..0096f04c into +0xc..+0x14) still needs a one-argument",
-     "// `Velocity(const G3D::Vector3& linear)` in core util/Velocity.h (owner proposal), so onStep stays guarded.",
-     "// 0066eb90 (259 bytes, `ret 4`; analog name applyFloorImpulse). getHumanoid 00793d50 -> getRootBody 005d9180 (early out",
-     "// on NULL), getFloorPrimitive 00643d30 (early out on NULL); masses: root body first (Cofm::getMass 0065ff10 or +0x8c),",
-     "// then the floor primitive's body (+0xa0) branch mass, std::min(root, floor) (`fcomp; test ah, 5; jnp` keeps the floor",
-     "// mass only when it is smaller); the guarded static (0, -9.81f [008438c0], 0) at 0097bec8 is initialised after the",
-     "// min; Units::kmsAccelerationToRbx 00660180 (20.0f [008222f0]) .y * mass * dt * 0.5f [00819bac]; Vector3(0, y, 0); the",
-     "// floor primitive body is reloaded (+0xa0) -> root +0x10 -> simBody +0x2c, tested, then 00629bb0(&impulse,",
-     "// &floorTouchInWorld). 00629bb0 (167 bytes) is a second SimBody accumulator with the accumulateForce shape that adds",
-     "// to the impulse accumulators +0x9c / +0xa8 (Body2008.h analog names) instead of force +0x84 / torque +0x90.",
-     "// BLOCKER: v8kernel/Body2008.h declares neither SimBody 00629bb0 (e.g. `void accumulateImpulse(const G3D::Vector3&",
-     "// impulse, const G3D::Vector3& worldPos); // 00629bb0`) nor the inline Body wrapper (root->simBody test, as the inline",
-     "// Body::accumulateForce does), and this unit does not include Body2008.h / util/Units.h."
-    ]
-   },
-   {
-    "line": 181,
-    "text": [
-     "// 0066f2c0 (581 bytes, vtable 0084d168 slot 1, `ret 8`; RunningNoPhysics / StrafingNoPhysics forward to it 006672b0).",
-     "// getHumanoid()->getTorsoPrimitive() 005d90a0 (early out on NULL); getFloorVelocity 00643a70 (linear only),",
-     "// computeWalkVelocity 00643b60, getDesiredAltitude 00643360 - 0.1f [0081e704]; the sum floor + walk is formed after the",
-     "// altitude call; error = altitude - frame.translation.y (+0x10c); if fabs(error) > 0.025f [00837878] the inline",
-     "// G3D::sign(error) (fld1 / -1.0f [0081c3b8] / 0) is added to v.y; frame.translation (+0x108..+0x110) += v * dt.",
-     "// Humanoid strafe bit (+0x1e8 bit 4): 005df0c0(&frame, walkRotationalVelocity +0x1b0 * 16.0f [00826918] * dt); else when",
-     "// Vector3::xz 005185f0 is not (0, 0) (fldz compares): getHumanoid() kept in ebx, Math::getHeading 005de650(v),",
-     "// Humanoid::getTorsoHeading 005d91a0, Math::radWrap 005cbec0, * 8.0f [0082ca40] * dt, 005df0c0(&frame, ...).",
-     "// primitive->setCoordinateFrame(frame) 005e8200; if (!v.isZero()) 006662f0: primitive->setVelocity 005e7760 with",
-     "// 0066eb30(v); if speedSettled 00643330: Humanoid::event_Running (0097a504) fired with v.length(); applyFloorImpulse(dt).",
-     "// 005df0c0 (120 bytes, cdecl (CoordinateFrame&, float)) lies in the Math unit (between orthonormalizeIfNecessary",
-     "// 005df0a0 and sortVector3 005df1b0, followed by 005df140 = rotation = fromAxisAngle(unitY, a) * rotation); in the",
-     "// donor Math.h order (rotateAboutYLocal, rotateAboutYGlobal) it is Math::rotateAboutYLocal (lookAt 00518e20 of",
-     "// translation + lookVector (getColumn(2) * -1.0f [00828b60]) turned by the angle).",
-     "// BLOCKERS: 0066eb30 (91 bytes, thiscall, `ret 4`) is a one-argument Velocity(const G3D::Vector3& linear) constructor",
-     "// (rotational from the function-local static Vector3::zero() 0096f044, guard 0096f050) that the donor util/Velocity.h",
-     "// (core) does not declare; applyFloorImpulse 0066eb90 above; the registry names 005df0c0 func_005df0c0.",
-     "// Measured batch 28 (scratch copies only): with `Velocity(const G3D::Vector3& _linear) : linear(_linear),",
-     "// rotational(G3D::Vector3::zero()) {}` added to a copy of util/Velocity.h, this onStep (compiled with applyFloorImpulse",
-     "// still guarded) emits ??0Velocity@RBX@@QAE@ABVVector3@G3D@@@Z out of line, IDENTICAL to 0066eb30 (91 B, relocations",
-     "// masked). onStep itself also needs Humanoid::walkRotationalVelocity (+0x1b0) readable here (private in",
-     "// humanoid/Humanoid2008.h) and then reaches 581 B with first divergence at 0066f2f1: the floorVelocity / walk locals",
-     "// trade stack slots (target sums `fld [esp+0x2c]; fadd [esp+0x14]` into +0x20, candidate the mirror) and the target",
-     "// loads the G3D::sign fldz before `test ah, 0x41`. Not tried further (blocked on the two headers above)."
-    ]
-   },
-   {
-    "line": 245,
-    "text": [
-     "// 00667210: MovingNoPhysicsBase(humanoid) 0066f070, then event_Strafing (0097a348, declared by humanoid/Humanoid2008.h,",
-     "// which this unit includes) fired with false through the argument."
-    ]
-   },
-   {
-    "line": 262,
-    "text": [
-     "// 0066f020 (65 bytes, cdecl): ServiceProvider::find<PhysicsService>(const Instance*), emitted in this unit for the",
-     "// MovingNoPhysicsBase constructor 0066f070 (0066f23e, called with the humanoid). Walks the context up through",
-     "// getParent (+0x104) until __RTDynamicCast(context, 0, Instance 0092907c, ServiceProvider 0092e15c, 0) succeeds,",
-     "// then tail-jumps to the member find<PhysicsService>() const 004ccca0; NULL when no provider is found. Same shape as",
-     "// the create<PhysicsService>(const Instance*) 004cd8d0 in AppUnit4C8_2008PhysicsServiceCreate.cpp."
-    ]
-   },
-   {
-    "line": 290,
-    "text": [
-     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/SoundChannel.cpp": {
   "source": "rebuild/2008-06/native-classes/SoundChannelSession.cpp",
   "build": {
@@ -22412,94 +22077,6 @@
      "// 2008-06 native RBX::KernelData destructor 005fa970 (inactive); layout and evidence in native-headers/v8kernel/KernelData2008.h:",
      "// the five G3D::Array members are destroyed in reverse order (alignedFree 00507d20 on the data, then the triple zeroed).",
      "// The destructor is out of line (called by ~Kernel 005faca0 before operator delete)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/Assemblystage2.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit66CAssemblyStage.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 3,
-    "text": [
-     "// 2008-06 native RBX::AssemblyStage (inactive); layout evidence in native-headers/AppUnit66C/AssemblyStage.h.",
-     "// Verified by tests/record_native_app_unit66c.py. Built here: stepWorld 0066f570, the destructor 0066f790 and the scalar",
-     "// deleting destructor 0066f8b0 (vtable 0084d1a4 is emitted here).",
-     "// Built since batch 24: AssemblyStage() 0066f800 and the SleepStage(IStage*, World*) 0064b8e0 it news (0x1ec).",
-     "// Built since batch 25: wakeAssembly 0066f510 / onAssemblyAdded 0066f530 / onAssemblyRemoving 0066f550 (SleepStage members",
-     "// 0064b890 / 0064aff0 / 0064b0a0 declared in v8world/SleepStage2008.h). Not built: onEdgeAdded 0066f5f0 / onEdgeRemoving 0066f6e0 write the 2008 Assembly +0x14 flag and call the",
-     "// 2008 Primitive::getContact / getJoint (005e7ce0 / 005e7d30) on the Edge primitives (see the recorder's proposals);",
-     "// getStageType 006fa3f0 (ASSEMBLY_STAGE 4) is built through the kernel-stages opt-in (the donor IStage.h numbers it 3)."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// SleepStage(IStage*, World*) 0064b8e0 (batch 24): the only stage AssemblyStage() 0066f800 creates; its own unit",
-     "// native-classes/SleepStage2008.cpp was read-only this batch, so the body is drafted here on the same headers."
-    ]
-   },
-   {
-    "line": 21,
-    "text": [
-     "// 006fa3f0 (folded `mov eax, 4`): ASSEMBLY_STAGE of the 2008 StageType (opt-in native-headers/variants/kernel-stages v8kernel/IStage.h",
-     "// through the native-flags line)."
-    ]
-   },
-   {
-    "line": 28,
-    "text": [
-     "// 0064b8e0 (`ret 8`; native-headers/v8world/SleepStage2008.h): downstream = new(0x2c) SimJobStage(this, world)",
-     "// 0064d300, upstream +0x4, world +0xc, vtable 0084b088; the eight vectors (4-byte proxy each), the counters +0xd0 /",
-     "// +0xd4 = 0, +0xd8 = false, uiStepId +0xdc = -1, the six assembly sets (_Tree ctor 0064b2a0), both IndexArrays",
-     "// zeroed, steppingJoints +0x1b8, +0x1d8 = 0, +0x1dc = false, then three new(0xc048) CodeProfiler 005c43a0 named",
-     "// \"Collision\" 0084b0b4, \"Wake\" 0084b0ac and \"Sleep\" 0084b0a4 (donor SleepStage2.cpp names and member order)."
-    ]
-   },
-   {
-    "line": 47,
-    "text": [
-     "// 0066f800 (`ret 8`): downstream = new(0x1ec) SleepStage(this, world) 0064b8e0, upstream +0x4, world +0xc, vtable",
-     "// 0084d1a4, then the two sets +0x10 / +0x30 (_Tree ctor 0064b2a0)."
-    ]
-   },
-   {
-    "line": 54,
-    "text": [
-     "// 0066f790"
-    ]
-   },
-   {
-    "line": 59,
-    "text": [
-     "// 0066f570: every joint's slot 13 (Joints2008.h stepWorld), then the downstream stage (IStage::stepWorld inline)"
-    ]
-   },
-   {
-    "line": 67,
-    "text": [
-     "// 0066f510 (`ret 4`): donor AssemblyStage::wakeAssembly -> SleepStage::onWakeUpRequest(a, false) 0064b890."
-    ]
-   },
-   {
-    "line": 73,
-    "text": [
-     "// 0066f530 (`ret 4`): IPipelined::putInStage 00645830, then SleepStage::onAssemblyAdded 0064aff0."
-    ]
-   },
-   {
-    "line": 80,
-    "text": [
-     "// 0066f550 (`ret 4`): SleepStage::onAssemblyRemoving 0064b0a0, then IPipelined::removeFromStage 00645840."
     ]
    }
   ]
@@ -42652,6 +42229,429 @@
      "// from server: 100% by king_originala",
      "// roc-cl: 21022",
      "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/Assembly.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AssemblySleepInfo.cpp",
+   "rebuild/2008-06/native-classes/AppUnit5E4AssemblyTemplates.cpp"
+  ],
+  "build": {
+   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8world/AssemblyStage.cpp": {
+  "source": "rebuild/2008-06/native-classes/AppUnit66CAssemblyStage.cpp",
+  "build": {
+   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+    ]
+   },
+   {
+    "line": 3,
+    "text": [
+     "// 2008-06 native RBX::AssemblyStage (inactive); layout evidence in native-headers/AppUnit66C/AssemblyStage.h.",
+     "// Verified by tests/record_native_app_unit66c.py. Built here: stepWorld 0066f570, the destructor 0066f790 and the scalar",
+     "// deleting destructor 0066f8b0 (vtable 0084d1a4 is emitted here).",
+     "// Built since batch 24: AssemblyStage() 0066f800 and the SleepStage(IStage*, World*) 0064b8e0 it news (0x1ec).",
+     "// Built since batch 25: wakeAssembly 0066f510 / onAssemblyAdded 0066f530 / onAssemblyRemoving 0066f550 (SleepStage members",
+     "// 0064b890 / 0064aff0 / 0064b0a0 declared in v8world/SleepStage2008.h). Not built: onEdgeAdded 0066f5f0 / onEdgeRemoving 0066f6e0 write the 2008 Assembly +0x14 flag and call the",
+     "// 2008 Primitive::getContact / getJoint (005e7ce0 / 005e7d30) on the Edge primitives (see the recorder's proposals);",
+     "// getStageType 006fa3f0 (ASSEMBLY_STAGE 4) is built through the kernel-stages opt-in (the donor IStage.h numbers it 3)."
+    ]
+   },
+   {
+    "line": 13,
+    "text": [
+     "// SleepStage(IStage*, World*) 0064b8e0 (batch 24): the only stage AssemblyStage() 0066f800 creates; its own unit",
+     "// native-classes/SleepStage2008.cpp was read-only this batch, so the body is drafted here on the same headers."
+    ]
+   },
+   {
+    "line": 21,
+    "text": [
+     "// 006fa3f0 (folded `mov eax, 4`): ASSEMBLY_STAGE of the 2008 StageType (opt-in native-headers/variants/kernel-stages v8kernel/IStage.h",
+     "// through the native-flags line)."
+    ]
+   },
+   {
+    "line": 28,
+    "text": [
+     "// 0064b8e0 (`ret 8`; native-headers/v8world/SleepStage2008.h): downstream = new(0x2c) SimJobStage(this, world)",
+     "// 0064d300, upstream +0x4, world +0xc, vtable 0084b088; the eight vectors (4-byte proxy each), the counters +0xd0 /",
+     "// +0xd4 = 0, +0xd8 = false, uiStepId +0xdc = -1, the six assembly sets (_Tree ctor 0064b2a0), both IndexArrays",
+     "// zeroed, steppingJoints +0x1b8, +0x1d8 = 0, +0x1dc = false, then three new(0xc048) CodeProfiler 005c43a0 named",
+     "// \"Collision\" 0084b0b4, \"Wake\" 0084b0ac and \"Sleep\" 0084b0a4 (donor SleepStage2.cpp names and member order)."
+    ]
+   },
+   {
+    "line": 47,
+    "text": [
+     "// 0066f800 (`ret 8`): downstream = new(0x1ec) SleepStage(this, world) 0064b8e0, upstream +0x4, world +0xc, vtable",
+     "// 0084d1a4, then the two sets +0x10 / +0x30 (_Tree ctor 0064b2a0)."
+    ]
+   },
+   {
+    "line": 54,
+    "text": [
+     "// 0066f790"
+    ]
+   },
+   {
+    "line": 59,
+    "text": [
+     "// 0066f570: every joint's slot 13 (Joints2008.h stepWorld), then the downstream stage (IStage::stepWorld inline)"
+    ]
+   },
+   {
+    "line": 67,
+    "text": [
+     "// 0066f510 (`ret 4`): donor AssemblyStage::wakeAssembly -> SleepStage::onWakeUpRequest(a, false) 0064b890."
+    ]
+   },
+   {
+    "line": 73,
+    "text": [
+     "// 0066f530 (`ret 4`): IPipelined::putInStage 00645830, then SleepStage::onAssemblyAdded 0064aff0."
+    ]
+   },
+   {
+    "line": 80,
+    "text": [
+     "// 0066f550 (`ret 4`): SleepStage::onAssemblyRemoving 0064b0a0, then IPipelined::removeFromStage 00645840."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/Clump.cpp": {
+  "source": "rebuild/2008-06/native-classes/PrimIterator.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
+     "// 2008-06 native RBX::PrimIterator / RBX::EdgeIterator (inactive), the v8world clump-iterator unit 006473e0..0064775f",
+     "// native-headers/v8world/AssemblyLayout.h (NATIVE_CLUMP_DECL part); flags and includes follow native-classes/Clump.cpp.",
+     "// Identity: registry names ?getNextExternalUtil@EdgeIterator 006473e0, ?findParent@PrimIterator 006474e0,",
+     "// ?findFirstChild@PrimIterator 00647540, ?findNextRelative@PrimIterator 00647600, ??EPrimIterator 00647640,",
+     "// ?findEdgeOnNextPrimitive@EdgeIterator 00647680, ??EEdgeIterator 00647700, ?begin@EdgeIterator 00647730; the",
+     "// placeholders func_00647430 (called with (parentCandidate, child, joint, searchType) by findParent / findFirstChild /",
+     "// 006475a0) and func_006475a0 (called by findNextRelative 00647600 and findEdgeOnNextPrimitive 00647680) are the donor",
+     "// isParent and findNextSibling. Primitive calls: getFirstJoint 005e7b90, getNextJoint 005e7ba0, getFirstEdge 005e7b00,",
+     "// getNextEdge 005e7b20, the unchecked getAssembly 005e7560 (Primitive2008.h getAssemblyNoCheck)."
+    ]
+   },
+   {
+    "line": 22,
+    "text": [
+     "// 006473e0 ?getNextExternalUtil@EdgeIterator@RBX@@CAPAVEdge@2@PAVPrimitive@2@PAV32@@Z"
+    ]
+   },
+   {
+    "line": 39,
+    "text": [
+     "// 00647430 PrimIterator::isParent (func_00647430). It calls RigidJoint::isRigidJoint 00599300",
+     "// (?isRigidJoint@RigidJoint@RBX@@SA_NPAVEdge@2@@Z) and MotorJoint::isMotorJoint 00599330",
+     "// (?isMotorJoint@MotorJoint@RBX@@SA_NPAVEdge@2@@Z), declared inline in native-headers/v8world/Joints2008.h",
+     "// (batch 36). Target shape: NULL checks of both primitives, joint->active (+0x24), isRigidJoint",
+     "// then (IN_ASSEMBLY only) isMotorJoint, child body (+0xa0) parent (+0x14) == parentCandidate body, clump (+0x5c)",
+     "// compare, then (IN_ASSEMBLY) the unchecked getAssembly 005e7560 of parentCandidate before child's."
+    ]
+   },
+   {
+    "line": 66,
+    "text": [
+     "// 006474e0 ?findParent@PrimIterator@RBX@@SAPAVPrimitive@2@PAV32@W4SearchType@12@@Z"
+    ]
+   },
+   {
+    "line": 81,
+    "text": [
+     "// 00647540 ?findFirstChild@PrimIterator@RBX@@CAPAVPrimitive@2@PAV32@W4SearchType@12@@Z"
+    ]
+   },
+   {
+    "line": 96,
+    "text": [
+     "// 006475a0 (func_006475a0) PrimIterator::findNextSibling: defined in native-classes/Clump.cpp (byte-identical,",
+     "// relocs masked); not repeated here, which would be a duplicate definition in the same link."
+    ]
+   },
+   {
+    "line": 99,
+    "text": [
+     "// 00647600 ?findNextRelative@PrimIterator@RBX@@CAPAVPrimitive@2@PAV32@0W4SearchType@12@@Z"
+    ]
+   },
+   {
+    "line": 113,
+    "text": [
+     "// 00647640 ??EPrimIterator@RBX@@QAEAAV01@XZ"
+    ]
+   },
+   {
+    "line": 131,
+    "text": [
+     "// 00647680 ?findEdgeOnNextPrimitive@EdgeIterator@RBX@@AAEXXZ"
+    ]
+   },
+   {
+    "line": 145,
+    "text": [
+     "// 00647700 ??EEdgeIterator@RBX@@QAEAAV01@XZ"
+    ]
+   },
+   {
+    "line": 155,
+    "text": [
+     "// 00647730 ?begin@EdgeIterator@RBX@@SA?AV12@PAVPrimitive@2@@Z"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/HumanoidStates2.cpp": {
+  "source": "rebuild/2008-06/native-classes/HumanoidStates2.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded",
+     "// Inactive native Freefall/Flying/Jumping/GettingUp methods (2008-06). Not in any build list.",
+     "// Bodies that read the stored humanoid call the out-of-line getter 00793d50 (HumanoidState::getHumanoid).",
+     "// Batch 15: the part-embedded PartInstance.h with NATIVE_PRIMITIVE_NATIVE_BODY (the HumanoidCamera.cpp context) reaches",
+     "// native-headers/v8kernel/Body2008.h instead of the donor v8kernel/Body.h, so the constructors (getFriction 00598d50 /",
+     "// setFriction 0059e090) and the Body2008 force body Freefall::onComputeForce 006675d0 share this unit again. The",
+     "// Humanoid base takes the unit-local Connector (Connector2008.h reaches the donor Body.h), exactly as",
+     "// native-headers/v8kernel/Connector2008.h declares it; no Humanoid vtable is emitted here."
+    ]
+   },
+   {
+    "line": 88,
+    "text": [
+     "// Jumping's constructor 00667c40 calls 006674b0 and its onComputeForce 00667a40 calls 0070bdf0:",
+     "// Flying was a separate translation unit in the original. noinline keeps that boundary here."
+    ]
+   },
+   {
+    "line": 111,
+    "text": [
+     "// Freefall::onComputeForce 006675d0 (moved back from RunningBaseForce.cpp in batch 15; this unit now reaches Body2008.h).",
+     "// It inlines the Body branch getters (moment copy 00513220 + Math::toDiagonal 005ddbb0, branch torque +0x90 / static",
+     "// zero 0096f044 under guard 0096f050, branch velocity +0x3c / static 0097d568, branch mass), and calls accumulateTorque",
+     "// 006060b0 and accumulateForceAtBranchCofm 0062e140 out of line.",
+     "// 00962aa8: writable .data float 120000.0f without a symbol; the yaw-torque limit gain.",
+     "// PARKED near miss (515 bytes against 514). Batch 15 kept form: each toDiagonal result is a named local in its own block,",
+     "// so both share one stack Vector3 (the target reads .y from [esp + 0x1c] / [esp + 0x24] for both) and the frame is",
+     "// sub esp 0x54 as in the target (the batch-13 form, one function-scope iBody plus a temporary, had 0x60 and read the",
+     "// second .y through [eax + 4]). Remaining differences: the limit product loads the gain first (`fld [00962aa8]; fmul",
+     "// [esp + 0x24]`, target `fld [esp + 0x24]; fmul [gain]`), G3D::clamp pops st(2) instead of st(0), Vector3::clamp's",
+     "// arguments are pushed as each of maxMoveForce 00666350 / minMoveForce 006663a0 returns (target: max result kept in edi,",
+     "// both pushed after the second call), and the final (x * mass, 0, z * mass) stores 0 before z. The last two were already",
+     "// present in the batch-13 form.",
+     "// Rejected: batch 13 (1) both toDiagonal calls inline in the expressions -> 513 bytes, updatePV 00599360 before the",
+     "// first moment copy; (2) one named iBody assigned twice -> three-float copy of the second result. Batch 14 (a)",
+     "// getBranchIBodyV3() for both -> 515 bytes, frame 0x60; (b) a float local `iBodyY = Math::toDiagonal(...).y` -> 521",
+     "// bytes, .y copied to a float spill; (c) `Math::toDiagonal(...).y * (desired - rotational.y) * 7500` -> 513 bytes,",
+     "// updatePV between the moment copy and toDiagonal. Batch 15 (d) `freefallYawLimitGain * iBody.y` -> identical output.",
+     "// Batch 16 (e) the gain as a function-local `static float yawLimitGain = 120000.0f` -> still 515 bytes, no new exact.",
+     "// Jumping::onComputeForce 00667a40 stays in RunningBaseForce.cpp: it calls Flying::onComputeForce 0070bdf0 directly,",
+     "// and with Flying's empty body visible in this unit the compiler drops that call (batch 15 trial: 322 bytes, no call)."
+    ]
+   },
+   {
+    "line": 134,
+    "text": [
+     "// Batch 36: `const G3D::Vector3& high = maxMoveForce(); const G3D::Vector3& low = minMoveForce(); accel.clamp(low, high)`",
+     "// reproduces the target's deferred `add esp, 8` before both pushes but pushes `lea` slot addresses instead of the kept",
+     "// return register (520 B, rejected); `force = accel.clamp(...) * mass; force.y = 0` (522 B, rejected).",
+     "// 006675d0"
+    ]
+   },
+   {
+    "line": 180,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   },
+   {
+    "line": 183,
+    "text": [
+     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/HumanoidStates3.cpp": {
+  "source": "rebuild/2008-06/native-classes/HumanoidStates3.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world",
+     "// Inactive native Seated/Dead/FallingDown and MovingNoPhysicsBase/RunningNoPhysics/StrafingNoPhysics",
+     "// methods (2008-06). Not in any build list.",
+     "// Bodies that read the stored humanoid call the out-of-line getter 00793d50 (HumanoidState::getHumanoid);",
+     "// the MovingNoPhysicsBase family needs the proposed SimJob declaration (NATIVE_SIMJOB_PENDING).",
+     "// v8world/SimJob2008.h is the native SimJob header (SimJob vptr, noncopyable, vector +4, list iterator +0x1c), so the",
+     "// MovingNoPhysicsBase block is enabled here. Flags follow the sibling HumanoidStateFloor.cpp: getTorsoAssembly needs",
+     "// the complete part-embedded Primitive (Primitive::getAssembly 005e7570); Dead needs ModelInstance::breakJoints."
+    ]
+   },
+   {
+    "line": 13,
+    "text": [
+     "// humanoid/Humanoid2008.h, not the donor-shaped humanoid/Humanoid.h: MovingNoPhysicsBase::release 0066ed50 reads the",
+     "// 2008 Humanoid world at +0x21c (humanoid/Humanoid.h has it at +0x218). The part-embedded PartInstance chain reaches the",
+     "// donor v8kernel/Connector.h, so the donor Connector is selected for the Humanoid base (as Humanoid2008Parts.cpp does)."
+    ]
+   },
+   {
+    "line": 70,
+    "text": [
+     "// The SimJob overrides 00667160 tail-call 0066eaa0 out of line ('add ecx,-0xa0; jmp'), so the",
+     "// helper was not inlined in the original; noinline keeps that boundary here."
+    ]
+   },
+   {
+    "line": 78,
+    "text": [
+     "// 00667160 (SimJob slot 1; `add ecx,-0xa0; jmp 0066eaa0`)"
+    ]
+   },
+   {
+    "line": 84,
+    "text": [
+     "// 00667160 (SimJob slot 2; identical code, folded)"
+    ]
+   },
+   {
+    "line": 90,
+    "text": [
+     "// 0066ed50 (103 bytes, called by the destructor 0066ee10 when torso +0xc4 is set; not inlined there).",
+     "// Evidence: torso->getPrimitive() (PartInstance +0x228, lea + test: the primitive is fetched twice, as Humanoid::onEvent",
+     "// 005dc740 does with getTorsoPrimitive) -> Primitive::setJointAnchored 005e8140 (the +0xaa anchor-flag setter, analog",
+     "// name, `ret 4`, called with false); connection.disconnect() 00595230 (+0xd0); getHumanoid() 00793d50 -> Humanoid2008",
+     "// world +0x21c -> World::getSimJobStage 005e93b0 -> SimJobStage::removeSimJob 0064d1f0 (`jmp 0064d180`) with the SimJob",
+     "// base (this +0xa0); physicsService (+0xcc)->onRemoved(torso.get()) 005e9040 (private: PhysicsService.h befriends",
+     "// HUMAN::MovingNoPhysicsBase); torso.reset() tail-jumps 00456e80 (shared_ptr<Instance>::reset, identical-code folded).",
+     "// Trials: (1) `if (Primitive* primitive = torso->getPrimitive()) primitive->...` with humanoid/Humanoid.h: add ecx,",
+     "// 0x228 + je instead of lea + test, and world read at +0x218 (rejected); (2) Humanoid2008.h (world +0x21c): world fixed,",
+     "// the add/lea difference remained (rejected); (3) the primitive fetched twice: identical with relocations masked."
+    ]
+   },
+   {
+    "line": 110,
+    "text": [
+     "// 0066f070 (589 bytes; decorated ??0MovingNoPhysicsBase@HUMAN@RBX@@QAE@PAVHumanoid@2@@Z in the identity registry).",
+     "// Decoded order: HumanoidState(humanoid) 00643e00; SimJob() 005e50f0 at +0xa0; vtables 0084d168/0084d160/0084d150;",
+     "// torso/physicsService/connection zeroed; CoordinateFrame() 004782d0 at +0xe4. Then torso = shared_from(",
+     "// humanoid->005d76d0()) (00618a40; shared_count assignment 004025b0); if (torso): frame = torso->getCoordinateFrame()",
+     "// (00598cb0, rep movsd 9 dwords + 3 fld/fstp), torso->getPrimitive() (lea +0x228, no null test)->setJointAnchored(true)",
+     "// 005e8140; connection = Instance::event_ancestryChanged (00973c38).connect(torso, boost::bind(&0066edc0, this), 10)",
+     "// (function ctor 0066ef70, TSignalDesc::connect 004a3340, scoped_connection::operator= 00595540); physicsService =",
+     "// ServiceProvider::find<PhysicsService>(humanoid) 0066f020; physicsService->onAdded(torso) 005e8f70; humanoid world",
+     "// +0x21c ->getSimJobStage() 005e93b0 ->addSimJob(this +0xa0) 0064d1e0. Always: Humanoid::event_Running.fire(humanoid,",
+     "// 0.0f) (0097a504). getTorsoSlow 005d76d0 (Humanoid2008.h) and onTorsoAncestryChanged 0066edc0 are analog names."
+    ]
+   },
+   {
+    "line": 137,
+    "text": [
+     "// 0066edc0 (33 bytes, no arguments; bound by the constructor 0066f070 to event_ancestryChanged). The target calls",
+     "// getHumanoid 00793d50 / getTorsoSlow 005d76d0 before it reads torso +0xc4 (`cmp [esi + 0xc4], eax`). Trial 1,",
+     "// `torso.get() != getHumanoid()->getTorsoSlow()`: torso loaded into edi before the calls (rejected, 37 B); trial 2,",
+     "// operands swapped: same edi preload (rejected, 37 B); trial 3, this local: 33 B, only `cmp eax, [esi + 0xc4]` where the",
+     "// target has `cmp [esi + 0xc4], eax` (rejected); trial 4, the same local with `torso.get() != current`: exact."
+    ]
+   },
+   {
+    "line": 150,
+    "text": [
+     "// Not compiled: three declarations outside this unit's files are missing (see below). No trials yet.",
+     "// Re-checked batch 23: Body2008.h now declares SimBody::accumulateImpulse 00629bb0 and the inline Body wrapper, but this",
+     "// unit reaches the donor v8kernel/Body.h (NATIVE_HUMANOID2008_DONOR_CONNECTOR), so it would also need the unit-local",
+     "// Connector pattern of RunningBaseForce.cpp before including Body2008.h. 0066eb30 (dumped again: copies the linear",
+     "// Vector3, then the guarded static zero 0096f044..0096f04c into +0xc..+0x14) still needs a one-argument",
+     "// `Velocity(const G3D::Vector3& linear)` in core util/Velocity.h (owner proposal), so onStep stays guarded.",
+     "// 0066eb90 (259 bytes, `ret 4`; analog name applyFloorImpulse). getHumanoid 00793d50 -> getRootBody 005d9180 (early out",
+     "// on NULL), getFloorPrimitive 00643d30 (early out on NULL); masses: root body first (Cofm::getMass 0065ff10 or +0x8c),",
+     "// then the floor primitive's body (+0xa0) branch mass, std::min(root, floor) (`fcomp; test ah, 5; jnp` keeps the floor",
+     "// mass only when it is smaller); the guarded static (0, -9.81f [008438c0], 0) at 0097bec8 is initialised after the",
+     "// min; Units::kmsAccelerationToRbx 00660180 (20.0f [008222f0]) .y * mass * dt * 0.5f [00819bac]; Vector3(0, y, 0); the",
+     "// floor primitive body is reloaded (+0xa0) -> root +0x10 -> simBody +0x2c, tested, then 00629bb0(&impulse,",
+     "// &floorTouchInWorld). 00629bb0 (167 bytes) is a second SimBody accumulator with the accumulateForce shape that adds",
+     "// to the impulse accumulators +0x9c / +0xa8 (Body2008.h analog names) instead of force +0x84 / torque +0x90.",
+     "// BLOCKER: v8kernel/Body2008.h declares neither SimBody 00629bb0 (e.g. `void accumulateImpulse(const G3D::Vector3&",
+     "// impulse, const G3D::Vector3& worldPos); // 00629bb0`) nor the inline Body wrapper (root->simBody test, as the inline",
+     "// Body::accumulateForce does), and this unit does not include Body2008.h / util/Units.h."
+    ]
+   },
+   {
+    "line": 181,
+    "text": [
+     "// 0066f2c0 (581 bytes, vtable 0084d168 slot 1, `ret 8`; RunningNoPhysics / StrafingNoPhysics forward to it 006672b0).",
+     "// getHumanoid()->getTorsoPrimitive() 005d90a0 (early out on NULL); getFloorVelocity 00643a70 (linear only),",
+     "// computeWalkVelocity 00643b60, getDesiredAltitude 00643360 - 0.1f [0081e704]; the sum floor + walk is formed after the",
+     "// altitude call; error = altitude - frame.translation.y (+0x10c); if fabs(error) > 0.025f [00837878] the inline",
+     "// G3D::sign(error) (fld1 / -1.0f [0081c3b8] / 0) is added to v.y; frame.translation (+0x108..+0x110) += v * dt.",
+     "// Humanoid strafe bit (+0x1e8 bit 4): 005df0c0(&frame, walkRotationalVelocity +0x1b0 * 16.0f [00826918] * dt); else when",
+     "// Vector3::xz 005185f0 is not (0, 0) (fldz compares): getHumanoid() kept in ebx, Math::getHeading 005de650(v),",
+     "// Humanoid::getTorsoHeading 005d91a0, Math::radWrap 005cbec0, * 8.0f [0082ca40] * dt, 005df0c0(&frame, ...).",
+     "// primitive->setCoordinateFrame(frame) 005e8200; if (!v.isZero()) 006662f0: primitive->setVelocity 005e7760 with",
+     "// 0066eb30(v); if speedSettled 00643330: Humanoid::event_Running (0097a504) fired with v.length(); applyFloorImpulse(dt).",
+     "// 005df0c0 (120 bytes, cdecl (CoordinateFrame&, float)) lies in the Math unit (between orthonormalizeIfNecessary",
+     "// 005df0a0 and sortVector3 005df1b0, followed by 005df140 = rotation = fromAxisAngle(unitY, a) * rotation); in the",
+     "// donor Math.h order (rotateAboutYLocal, rotateAboutYGlobal) it is Math::rotateAboutYLocal (lookAt 00518e20 of",
+     "// translation + lookVector (getColumn(2) * -1.0f [00828b60]) turned by the angle).",
+     "// BLOCKERS: 0066eb30 (91 bytes, thiscall, `ret 4`) is a one-argument Velocity(const G3D::Vector3& linear) constructor",
+     "// (rotational from the function-local static Vector3::zero() 0096f044, guard 0096f050) that the donor util/Velocity.h",
+     "// (core) does not declare; applyFloorImpulse 0066eb90 above; the registry names 005df0c0 func_005df0c0.",
+     "// Measured batch 28 (scratch copies only): with `Velocity(const G3D::Vector3& _linear) : linear(_linear),",
+     "// rotational(G3D::Vector3::zero()) {}` added to a copy of util/Velocity.h, this onStep (compiled with applyFloorImpulse",
+     "// still guarded) emits ??0Velocity@RBX@@QAE@ABVVector3@G3D@@@Z out of line, IDENTICAL to 0066eb30 (91 B, relocations",
+     "// masked). onStep itself also needs Humanoid::walkRotationalVelocity (+0x1b0) readable here (private in",
+     "// humanoid/Humanoid2008.h) and then reaches 581 B with first divergence at 0066f2f1: the floorVelocity / walk locals",
+     "// trade stack slots (target sums `fld [esp+0x2c]; fadd [esp+0x14]` into +0x20, candidate the mirror) and the target",
+     "// loads the G3D::sign fldz before `test ah, 0x41`. Not tried further (blocked on the two headers above)."
+    ]
+   },
+   {
+    "line": 245,
+    "text": [
+     "// 00667210: MovingNoPhysicsBase(humanoid) 0066f070, then event_Strafing (0097a348, declared by humanoid/Humanoid2008.h,",
+     "// which this unit includes) fired with false through the argument."
+    ]
+   },
+   {
+    "line": 262,
+    "text": [
+     "// 0066f020 (65 bytes, cdecl): ServiceProvider::find<PhysicsService>(const Instance*), emitted in this unit for the",
+     "// MovingNoPhysicsBase constructor 0066f070 (0066f23e, called with the humanoid). Walks the context up through",
+     "// getParent (+0x104) until __RTDynamicCast(context, 0, Instance 0092907c, ServiceProvider 0092e15c, 0) succeeds,",
+     "// then tail-jumps to the member find<PhysicsService>() const 004ccca0; NULL when no provider is found. Same shape as",
+     "// the create<PhysicsService>(const Instance*) 004cd8d0 in AppUnit4C8_2008PhysicsServiceCreate.cpp."
+    ]
+   },
+   {
+    "line": 290,
+    "text": [
+     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
     ]
    }
   ]
