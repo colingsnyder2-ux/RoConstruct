@@ -20918,37 +20918,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8kernel/SceneManagerAggregating.cpp": {
-  "source": "rebuild/2008-06/native-classes/SceneManagerAggregating2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// 2008-06 native RBX::RenderBase::AggregatingSceneManager / Bucket (inactive): RenderBase library unit, built with the",
-     "// /Od profile of tests/record_native_render_scene.py. Rows: Bucket ctor 00540390 / dtor 00540440 / ??_G 00540410,",
-     "// AggregatingSceneManager::addModel 0053f1e0, ctor 0053f0d0 / dtor 0053f160 / ??_G 00540300 and the BucketKey ctor",
-     "// 0053f200 (these use the complete RenderBase::MaterialBase from RenderLib/Material2008.h)."
-    ]
-   },
-   {
-    "line": 44,
-    "text": [
-     "// two empty loops follow each insert in the /Od original (xor / jne pairs 005402a5 / 005402a9 and",
-     "// 005402e4 / 005402e8): statements compiled out in this build, kept as empty statements"
-    ]
-   },
-   {
-    "line": 113,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8kernel/kernelExtraA.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8kernel_kernelExtraA.cpp",
   "build": {
@@ -29093,37 +29062,6 @@
     "line": 15,
     "text": [
      "// 004e73b0"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ServiceProvider_newIndex.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_app_unclassified_OneBuildServiceProviderOverrides.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// =============================================================================",
-     "// OneBuildServiceProviderOverrides.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/OneBuildServiceProviderOverrides.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
     ]
    }
   ]
@@ -37371,20 +37309,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8tree/InstanceHandle.cpp": {
-  "source": "rebuild/2008-06/native-classes/InstanceHandle2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/AssemblyAnchored.cpp": {
   "source": "rebuild/2008-06/gated-sources/AssemblyAnchored2008.cpp",
   "build": {
@@ -39560,63 +39484,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/HumanoidParts.cpp": {
-  "source": "rebuild/2008-06/native-classes/Humanoid2008Parts.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world /I{headers}-parent /U_RELEASEASSERT"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Humanoid (inactive), second translation unit of the original Humanoid unit: the bodies that",
-     "// need a complete PartInstance. The native v8datamodel/PartInstance.h reaches the donor v8kernel/Connector.h (through",
-     "// v8world/Primitive.h), which cannot share a translation unit with v8kernel/Connector2008.h, so this file selects the",
-     "// donor Connector for the Humanoid base (NATIVE_HUMANOID2008_DONOR_CONNECTOR, see Humanoid2008.h). Only bodies and the",
-     "// four reference-property descriptors live here (no constructor, so no vtable is emitted): the Humanoid layout is the",
-     "// same with either Connector (vptr + KernelIndex), and every vtable is built and checked from Humanoid2008.cpp. The two",
-     "// virtual bodies here (getContactManager, getLocation) do not depend on Connector slot order. The recorder builds this unit",
-     "// with native-headers/engine-world ahead of the donor dirs (the 2008 World: contactManager at +0x84).",
-     "// Verified by tests/record_native_humanoid2008.py.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world /I{headers}-parent /U_RELEASEASSERT"
-    ]
-   },
-   {
-    "line": 174,
-    "text": [
-     "// 005d79b0: Workspace::findWorkspace 005a3380 / contextInWorkspace 005a33d0 (native v8datamodel/Workspace.h)."
-    ]
-   },
-   {
-    "line": 199,
-    "text": [
-     "// 005d8420. Free helper of the original unit (buildJoints 005d9340 calls it five times); name and linkage after the",
-     "// donor. Batch 27: returns shared_ptr<JointInstance> because v8datamodel/JointInstance.h now derives Motor and Snap",
-     "// from JointInstance (2008 RTTI), so the donor's shared_ptr<AutoJoint> return no longer compiles (the whole unit",
-     "// failed with C2440). The body has no pointer adjustment either way (bases at offset 0); the registry's",
-     "// decorated name ?newJoint@RBX@@YA?AV?$shared_ptr@VAutoJoint@RBX@@@boost@@_N@Z comes from the donor signature."
-    ]
-   },
-   {
-    "line": 226,
-    "text": [
-     "// buildJoints without the RBXASSERTs and without the six Body::setCanThrottle(false) calls (the 2008 body goes from",
-     "// the limb getters 005d8a10 / 005d8b10 / 005d8f10 / 005d8e10 / 005d8d10 / 005d8c10 straight to newJoint 005d8420).",
-     "// getCharacterFromHumanoid 005d7670 is inlined in the target (this != NULL, dynamic_cast of parent +0x104 to",
-     "// ModelInstance) while this header declares it out of line: the inline test below copies that body (INFERRED).",
-     "// newJoint returns shared_ptr<JointInstance> here (batch 27); the target calls AutoJoint::setPart0 005e4450,",
-     "// setPart1 005e4470, setC0 005e4490, setC1 005e44c0 on the same pointers (static_cast, base at offset 0), the",
-     "// virtual setName (Instance slot 1) and Instance::setParent 0055a8f0; normalIdToMatrix3 005ec800 into Matrix3 copies."
-    ]
-   },
-   {
-    "line": 310,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/LuaBridgeInstance.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n262_client_app_unclassified_LuaBridge2008Instance.cpp",
   "build": {
@@ -41569,23 +41436,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
   }
  },
- "rebuild/2008-06/layout/client/app/v8tree/InstanceHandle_ctor_RefIO.cpp": {
-  "source": "rebuild/2008-06/native-classes/Native_LocalRefIOHandle.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
-     "// STOPGAP (2026-12-01): the layout object client_app_util_ContentProvider.cpp.obj binds Local_RefIO_Handle::Local_RefIO_Handle(Instance*) to boost's",
-     "// counted_time_system::get_time_rep (stale registry name for original 0x618a40, now shared_from<PartInstance>): InstanceHandle writes (RefProp serialization on Run, e.g.",
-     "// Workspace.CurrentCamera) then fault in XmlNameValuePair::setValue. Forward to the real InstanceHandle ctor until layout-compile regenerates ContentProvider.cpp.obj."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8tree/Instance_raisePropertyChanged.cpp": {
   "source": "rebuild/2008-06/native-classes/NMX_FamA_RaisePropertyChanged_0040db00.cpp",
   "build": {
@@ -42686,5 +42536,124 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/HumanoidParts.cpp": {
+  "source": "rebuild/2008-06/native-classes/Humanoid2008Parts.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world /I{headers}-parent /U_RELEASEASSERT"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::Humanoid (inactive), second translation unit of the original Humanoid unit: the bodies that",
+     "// need a complete PartInstance. The native v8datamodel/PartInstance.h reaches the donor v8kernel/Connector.h (through",
+     "// v8world/Primitive.h), which cannot share a translation unit with v8kernel/Connector2008.h, so this file selects the",
+     "// donor Connector for the Humanoid base (NATIVE_HUMANOID2008_DONOR_CONNECTOR, see Humanoid2008.h). Only bodies and the",
+     "// four reference-property descriptors live here (no constructor, so no vtable is emitted): the Humanoid layout is the",
+     "// same with either Connector (vptr + KernelIndex), and every vtable is built and checked from Humanoid2008.cpp. The two",
+     "// virtual bodies here (getContactManager, getLocation) do not depend on Connector slot order. The recorder builds this unit",
+     "// with native-headers/engine-world ahead of the donor dirs (the 2008 World: contactManager at +0x84).",
+     "// Verified by tests/record_native_humanoid2008.py.",
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world /I{headers}-parent /U_RELEASEASSERT"
+    ]
+   },
+   {
+    "line": 174,
+    "text": [
+     "// 005d79b0: Workspace::findWorkspace 005a3380 / contextInWorkspace 005a33d0 (native v8datamodel/Workspace.h)."
+    ]
+   },
+   {
+    "line": 199,
+    "text": [
+     "// 005d8420. Free helper of the original unit (buildJoints 005d9340 calls it five times); name and linkage after the",
+     "// donor. Batch 27: returns shared_ptr<JointInstance> because v8datamodel/JointInstance.h now derives Motor and Snap",
+     "// from JointInstance (2008 RTTI), so the donor's shared_ptr<AutoJoint> return no longer compiles (the whole unit",
+     "// failed with C2440). The body has no pointer adjustment either way (bases at offset 0); the registry's",
+     "// decorated name ?newJoint@RBX@@YA?AV?$shared_ptr@VAutoJoint@RBX@@@boost@@_N@Z comes from the donor signature."
+    ]
+   },
+   {
+    "line": 226,
+    "text": [
+     "// buildJoints without the RBXASSERTs and without the six Body::setCanThrottle(false) calls (the 2008 body goes from",
+     "// the limb getters 005d8a10 / 005d8b10 / 005d8f10 / 005d8e10 / 005d8d10 / 005d8c10 straight to newJoint 005d8420).",
+     "// getCharacterFromHumanoid 005d7670 is inlined in the target (this != NULL, dynamic_cast of parent +0x104 to",
+     "// ModelInstance) while this header declares it out of line: the inline test below copies that body (INFERRED).",
+     "// newJoint returns shared_ptr<JointInstance> here (batch 27); the target calls AutoJoint::setPart0 005e4450,",
+     "// setPart1 005e4470, setC0 005e4490, setC1 005e44c0 on the same pointers (static_cast, base at offset 0), the",
+     "// virtual setName (Instance slot 1) and Instance::setParent 0055a8f0; normalIdToMatrix3 005ec800 into Matrix3 copies."
+    ]
+   },
+   {
+    "line": 310,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/SceneManagerAggregating.cpp": {
+  "source": "rebuild/2008-06/native-classes/SceneManagerAggregating2008.cpp",
+  "build": {
+   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// 2008-06 native RBX::RenderBase::AggregatingSceneManager / Bucket (inactive): RenderBase library unit, built with the",
+     "// /Od profile of tests/record_native_render_scene.py. Rows: Bucket ctor 00540390 / dtor 00540440 / ??_G 00540410,",
+     "// AggregatingSceneManager::addModel 0053f1e0, ctor 0053f0d0 / dtor 0053f160 / ??_G 00540300 and the BucketKey ctor",
+     "// 0053f200 (these use the complete RenderBase::MaterialBase from RenderLib/Material2008.h)."
+    ]
+   },
+   {
+    "line": 44,
+    "text": [
+     "// two empty loops follow each insert in the /Od original (xor / jne pairs 005402a5 / 005402a9 and",
+     "// 005402e4 / 005402e8): statements compiled out in this build, kept as empty statements"
+    ]
+   },
+   {
+    "line": 113,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/InstanceHandle.cpp": {
+  "source": "rebuild/2008-06/native-classes/InstanceHandle2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/app/util/InstanceHandle_ctor_RefIO.cpp": {
+  "source": "rebuild/2008-06/native-classes/Native_LocalRefIOHandle.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
+     "// STOPGAP (2026-12-01): the layout object client_app_util_ContentProvider.cpp.obj binds Local_RefIO_Handle::Local_RefIO_Handle(Instance*) to boost's",
+     "// counted_time_system::get_time_rep (stale registry name for original 0x618a40, now shared_from<PartInstance>): InstanceHandle writes (RefProp serialization on Run, e.g.",
+     "// Workspace.CurrentCamera) then fault in XmlNameValuePair::setValue. Forward to the real InstanceHandle ctor until layout-compile regenerates ContentProvider.cpp.obj."
+    ]
+   }
+  ]
  }
 }
