@@ -17366,24 +17366,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CPropertyGridItemBrickColor.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 44,
-    "text": [
-     "// 004382b0: reads CRobloxControlColorSelector::m_bColorPicked (+0x17c) through the friend declaration in",
-     "// CRobloxControlColorSelector.h."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/CPropertyGridItemBrickColor.cpp",
-   "rebuild/2008-06/native-classes/Fn_00437a20.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/win/CRobloxReportSubViews.cpp": {
   "source": "rebuild/2008-06/native-classes/CRobloxReportSubViews.cpp",
   "build": {},
@@ -25227,7 +25209,9 @@
   "sources": [
    "rebuild/2008-06/native-classes/XItemBoolColor3.cpp",
    "rebuild/2008-06/native-classes/CPropGrid_enum_recovery.cpp",
-   "rebuild/2008-06/native-classes/PropertyGridNumericValues.cpp"
+   "rebuild/2008-06/native-classes/PropertyGridNumericValues.cpp",
+   "rebuild/2008-06/native-classes/CPropertyGridItemBrickColor.cpp",
+   "rebuild/2008-06/native-classes/Fn_00437a20.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/gui/ChatOutputOnEvent.cpp": {
