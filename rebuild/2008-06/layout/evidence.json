@@ -6688,104 +6688,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbCheckedAxis.cpp": {
-  "source": "rebuild/2008-06/native-classes/ToolVerbCheckedAxis.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbCheckedBasic.cpp": {
-  "source": "rebuild/2008-06/native-classes/ToolVerbCheckedBasic.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbCheckedExisting.cpp": {
-  "source": "rebuild/2008-06/native-classes/ToolVerbCheckedExisting.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbCheckedModel.cpp": {
-  "source": "rebuild/2008-06/native-classes/ToolVerbCheckedModel.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbCheckedResize.cpp": {
-  "source": "rebuild/2008-06/native-classes/ToolVerbCheckedResize.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbCheckedShoot.cpp": {
-  "source": "rebuild/2008-06/native-classes/ToolVerbCheckedShoot.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ToolVerbCheckedSurface.cpp": {
-  "source": "rebuild/2008-06/native-classes/ToolVerbCheckedSurface.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/ValueGetMeshId.cpp": {
   "source": "rebuild/2008-06/native-classes/ValueGetMeshId.cpp",
   "build": {
@@ -10828,7 +10730,14 @@
    "rebuild/2008-06/native-classes/AutoRecover_005fdf00.cpp",
    "rebuild/2008-06/native-classes/Inferred_00618cd0.cpp",
    "rebuild/2008-06/native-classes/LiveANamedGetName.cpp",
-   "rebuild/2008-06/native-classes/ToolVerbCore.cpp"
+   "rebuild/2008-06/native-classes/ToolVerbCore.cpp",
+   "rebuild/2008-06/native-classes/ToolVerbCheckedResize.cpp",
+   "rebuild/2008-06/native-classes/ToolVerbCheckedAxis.cpp",
+   "rebuild/2008-06/native-classes/ToolVerbCheckedModel.cpp",
+   "rebuild/2008-06/native-classes/ToolVerbCheckedShoot.cpp",
+   "rebuild/2008-06/native-classes/ToolVerbCheckedExisting.cpp",
+   "rebuild/2008-06/native-classes/ToolVerbCheckedSurface.cpp",
+   "rebuild/2008-06/native-classes/ToolVerbCheckedBasic.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
