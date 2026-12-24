@@ -8,7 +8,6 @@ RobloxView.cpp
 CRobloxViewDockingPane.cpp
 CRobloxTreeCtrl.cpp
 CPropertyGridItemBrickColor.cpp
-WorkspaceSiteTrust.cpp
 COutputView.cpp
 AggregateChunkBuild.cpp
 CPropGridMethods.cpp

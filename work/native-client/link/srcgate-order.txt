@@ -437,7 +437,6 @@ client_app_util_Utilities.cpp.obj
 client_app_util_VInstanceCtor.cpp.obj
 client_app_util_ValueGetMeshId.cpp.obj
 client_app_util_WinHttp.cpp.obj
-client_app_v8datamodel_WorkspaceSiteTrust.cpp.obj
 libraries_zlib_zutil.cpp.obj
 client_app_util_StdMapContentIdCachedContentBuynode.cpp.obj
 client_app_util_ExternalDeviceCloserDtor.cpp.obj
@@ -564,7 +563,6 @@ client_app_v8datamodel_SpawnLocation.cpp.obj
 client_app_v8datamodel_SpecialShape.cpp.obj
 client_app_v8datamodel_Stats.cpp.obj
 client_app_v8datamodel_StatsCreateChildItems.cpp.obj
-client_app_v8datamodel_StatsFPS.cpp.obj
 client_app_v8datamodel_StatsViewGetters.cpp.obj
 client_app_v8datamodel_Surface.cpp.obj
 client_app_v8datamodel_SurfaceToolSiblings.cpp.obj
