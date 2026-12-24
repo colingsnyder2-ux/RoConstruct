@@ -405,3 +405,6 @@ namespace RBX
 	    const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType),
 	    Reflection::PropertyDescriptor::Functionality);
 }
+
+#undef _RELEASEASSERT
+

@@ -826,3 +826,39 @@ namespace RBX
 template G3D::Vector3 RBX::Reflection::PropDescriptor<RBX::Humanoid,
     G3D::Vector3>::GetSetImpl<G3D::Vector3 const& (RBX::Humanoid::*)(void) const,
     void (RBX::Humanoid::*)(G3D::Vector3 const&)>::getValue(RBX::Reflection::DescribedBase const*) const;
+
+namespace RBX
+{
+	namespace Reflection
+	{
+	}
+
+	float (Humanoid::* const forceGetMaxHealth)() const = &Humanoid::getMaxHealth;
+
+	Reflection::PropDescriptor<Humanoid, float>* forcePropDescriptorCtor()
+	{
+		return new Reflection::PropDescriptor<Humanoid, float>("MaxHealth", "Game", &Humanoid::getMaxHealth,
+		    &Humanoid::setMaxHealth, Reflection::PropertyDescriptor::STANDARD);
+	}
+}
+
+namespace RBX
+{
+	Reflection::PropDescriptor<Humanoid, G3D::Vector3>* forcePropVector3RefCtor()
+	{
+		return new Reflection::PropDescriptor<Humanoid, G3D::Vector3>("WalkToPoint", "Control",
+		    &Humanoid::getWalkToPoint, &Humanoid::setWalkToPoint, Reflection::PropertyDescriptor::STREAMING);
+	}
+
+	Reflection::PropDescriptor<Humanoid, G3D::Vector3>* forcePropVector3ValueCtor()
+	{
+		return new Reflection::PropDescriptor<Humanoid, G3D::Vector3>("WalkDirection", "Control",
+		    &Humanoid::getWalkDirection, &Humanoid::setWalkDirection, Reflection::PropertyDescriptor::STREAMING);
+	}
+
+	Reflection::PropDescriptor<Humanoid, bool>* forcePropBoolCtor()
+	{
+		return new Reflection::PropDescriptor<Humanoid, bool>(
+		    "Jump", "Control", &Humanoid::getJump, &Humanoid::setJump, Reflection::PropertyDescriptor::STREAMING);
+	}
+}

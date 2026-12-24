@@ -5750,31 +5750,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/humanoid/HumanoidMaxHealthProp.cpp": {
-  "source": "rebuild/2008-06/native-classes/HumanoidMaxHealthProp.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /Ob0"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /Ob0",
-     "// NOTE: the PropDescriptor ctor instance (005da980) is a functional near miss (getset auto_ptr handling differs), not exact; getMaxHealth 005d74c0 is exact.",
-     "// Out-of-line instances the exe's 'propMaxHealth' dynamic initializer (007f6750, PropMaxHealthT ctor in the layout object)",
-     "// calls by address: PropDescriptor<Humanoid, float> constructor 005da980 and Humanoid::getMaxHealth 005d74c0 (address taken",
-     "// as the property getter; inline in the header, so its out-of-line copy is forced by taking its address)."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// Forces the out-of-line (/Ob0) PropDescriptor<Humanoid, float> constructor instance 005da980 (a member template, so an",
-     "// explicit class instantiation emits nothing). Never called."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/humanoid/RunningBase.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
@@ -10788,7 +10763,8 @@
    "rebuild/2008-06/native-classes/Inferred_0050e280.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_0050e280.cpp",
    "rebuild/2008-06/native-classes/SurfaceGetInput.cpp",
-   "rebuild/2008-06/native-classes/SurfaceEnumPropDescriptor_setIndexValue.cpp"
+   "rebuild/2008-06/native-classes/SurfaceEnumPropDescriptor_setIndexValue.cpp",
+   "rebuild/2008-06/native-classes/Exact_SurfaceEnumPropDescriptor_setIndexValue.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
@@ -13715,7 +13691,9 @@
    "rebuild/2008-06/native-classes/Inferred_00644420.cpp",
    "rebuild/2008-06/gated-sources/layout_trim_Humanoid2008.cpp",
    "rebuild/2008-06/native-classes/ClassStaticsHumanoid2008.cpp",
-   "rebuild/2008-06/native-classes/Fn_005d7b60.cpp"
+   "rebuild/2008-06/native-classes/Fn_005d7b60.cpp",
+   "rebuild/2008-06/native-classes/HumanoidMaxHealthProp.cpp",
+   "rebuild/2008-06/native-classes/HumanoidPropCtors.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/ContentProvider.cpp": {
@@ -13819,24 +13797,6 @@
     "line": 68,
     "text": [
      "// 0045c600: defined in AppUnit454_2008WndServices.cpp (INFERRED name; registry placeholder func_0045c600)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/humanoid/HumanoidPropCtors.cpp": {
-  "source": "rebuild/2008-06/native-classes/HumanoidPropCtors.cpp",
-  "build": {
-   "flags": "/O2 /Ob0 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// Out-of-line PropDescriptor<Humanoid, T> constructor instances called by the Humanoid property initializers (same family as",
-     "// HumanoidMaxHealthProp.cpp 005da980): 005da640 (Vector3, const& getter: WalkToPoint 007f6494, TargetPoint 007f6614), 005da710",
-     "// (Vector3, by-value getter: WalkDirection 007f64f4) and 005da8b0 (bool getter: Jump 007f65b4, Sit 007f6674 ...). The ctor is a member",
-     "// template, so a never-called function that constructs one keeps the out-of-line (/Ob0) copy."
     ]
    }
   ]
@@ -17218,24 +17178,6 @@
     "line": 16,
     "text": [
      "// INFERRED: original Decal::getMaterial reads writable global 0x009326f8 (confirmed by original data-reference scan)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/SurfaceEnumPropDescriptor_setIndexValueExtraA.cpp": {
-  "source": "rebuild/2008-06/native-classes/Exact_SurfaceEnumPropDescriptor_setIndexValue.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// ownerless:005ee970 - SurfaceEnumPropDescriptor setIndexValue implementation",
-     "// draft for identity-session function at 005ee970",
-     "// Related to: RBX::Controller::$00W4InputType::?$SurfaceEnumPropDescriptor",
-     "// Uses call_once with EnumDesc singleton at 0x5ed690, flag at 0x97b120"
     ]
    }
   ]
