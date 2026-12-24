@@ -579,7 +579,6 @@ client_app_v8world_Ball.cpp.obj
 client_app_v8world_Block.cpp.obj
 client_app_v8world_ClassStaticsWorld.cpp.obj
 client_app_v8world_Clump.cpp.obj
-client_app_v8world_ContactManagerHitLegacy.cpp.obj
 client_app_v8world_ContactManagerLifetime.cpp.obj
 client_app_v8world_ContactManagerGetFastHit.cpp.obj
 client_app_v8world_Controller.cpp.obj
