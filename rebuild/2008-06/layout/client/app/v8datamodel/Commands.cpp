@@ -11,6 +11,8 @@
 #include "Network/Players.h"
 #include "v8xml/SerializerV2.h"
 #include "v8world/ContactManager.h"
+#include "v8tree/Instance.h"
+#include "v8datamodel/PartInstance.h"
 
 RBX::StandardVerbs::~StandardVerbs() {}
 
@@ -730,4 +732,337 @@ namespace RBX
 {
 	template ModelInstance* FilteredSelection<ModelInstance>::findFirst(bool (*)(ModelInstance*));
 	template PVInstance* FilteredSelection<PVInstance>::findFirst(bool (*)(PVInstance*));
+}
+
+namespace RBX
+{
+	struct UngroupOperation
+	{
+		std::vector<Instance*>* children;
+		bool* changed;
+
+		UngroupOperation(std::vector<Instance*>& c, bool& b) : children(&c), changed(&b) {}
+
+		void operator()(const boost::shared_ptr<Instance>&) const;
+	};
+
+	void UngroupOperation::operator()(const boost::shared_ptr<Instance>& item) const
+	{
+		if (item->numChildren() > 0)
+		{
+			for (unsigned int i = 0; i < item->numChildren(); ++i)
+			{
+				Instance* child = item->getChild(i);
+				children->push_back(child);
+			}
+			item->removeAllChildren();
+			item->setParent(NULL);
+			*changed = true;
+		}
+	}
+
+}
+
+namespace RBX
+{
+	void weldInstance(boost::shared_ptr<Instance> value)
+	{
+		PartInstance* part = dynamic_cast<PartInstance*>(value.get());
+		if (part)
+		{
+			Surfaces& surfaces = part->getSurfaces();
+			for (int i = 0; i < 6; ++i)
+				if (surfaces[static_cast<NormalId>(i)].getSurfaceType() == GLUE)
+					surfaces[static_cast<NormalId>(i)].setSurfaceType(WELD);
+		}
+		if (value->children)
+			std::for_each(value->children->begin(), value->children->end(), boost::bind(weldInstance, _1));
+	}
+
+	void snapInstance(boost::shared_ptr<Instance> value)
+	{
+		PartInstance* part = dynamic_cast<PartInstance*>(value.get());
+		if (part)
+		{
+			Surfaces& surfaces = part->getSurfaces();
+			for (int i = 0; i < 6; ++i)
+				if (surfaces[static_cast<NormalId>(i)].getSurfaceType() == WELD)
+					surfaces[static_cast<NormalId>(i)].setSurfaceType(STUDS);
+		}
+		if (value->children)
+			std::for_each(value->children->begin(), value->children->end(), boost::bind(snapInstance, _1));
+	}
+
+}
+
+namespace RBX
+{
+
+	void recordCameraHistory(const char*, const Instance*);
+
+	void recordCameraHistory(const char*, const Instance*);
+
+	void GroupSelectionVerb::doIt(IDataState* state)
+	{
+		checkRunPermissions(dataModel);
+		Selection* current = ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
+		Instance* group = workspace->group(current->selection->begin(), current->selection->end()).get();
+		current->setSelection(group);
+		Soundscape::SoundService* sound =
+		    ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel));
+		sound->playSound(PING_SOUND);
+		recordCameraHistory(getName().c_str(), workspace.get());
+		state->setDirty(true);
+	}
+
+}
+
+namespace RBX
+{
+
+	void recordCameraHistory(const char*, const Instance*);
+	void weldInstance(boost::shared_ptr<Instance>);
+	void snapInstance(boost::shared_ptr<Instance>);
+
+	void WeldSelectionVerb::doIt(IDataState* state)
+	{
+		checkRunPermissions(dataModel);
+		ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
+		std::for_each(selection->selection->begin(), selection->selection->end(), boost::bind(weldInstance, _1));
+		Soundscape::SoundService* sound =
+		    ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel));
+		sound->playSound(PING_SOUND);
+		recordCameraHistory(getName().c_str(), workspace.get());
+		state->setDirty(true);
+	}
+
+}
+
+namespace RBX
+{
+
+	void recordCameraHistory(const char*, const Instance*);
+	void weldInstance(boost::shared_ptr<Instance>);
+	void snapInstance(boost::shared_ptr<Instance>);
+
+	void SnapSelectionVerb::doIt(IDataState* state)
+	{
+		checkRunPermissions(dataModel);
+		ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
+		std::for_each(selection->selection->begin(), selection->selection->end(), boost::bind(snapInstance, _1));
+		Soundscape::SoundService* sound =
+		    ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel));
+		sound->playSound(PING_SOUND);
+		recordCameraHistory(getName().c_str(), workspace.get());
+		state->setDirty(true);
+	}
+
+}
+
+#include "StandardVerbs.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Selection.h"
+#include "Network/Players.h"
+#include "util/Sound.h"
+#include "tool/MegaDragger.h"
+
+namespace RBX
+{
+
+	void recordCameraHistory(const char*, const Instance*);
+
+	void MoveUpSelectionVerb::doIt(IDataState* state)
+	{
+		checkRunPermissions(dataModel);
+		FilteredSelection<PVInstance>* selected =
+		    ServiceProvider::create<FilteredSelection<PVInstance> >(static_cast<const ServiceProvider*>(dataModel));
+		if (selected->size() > 0)
+		{
+			MegaDragger dragger(NULL, selected->items(), workspace.get());
+			dragger.startDragging();
+			dragger.safeMoveNoDrop(G3D::Vector3(0.0f, moveUpHeight, 0.0f));
+			dragger.finishDragging();
+			ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel))
+			    ->playSound(CLICK_SOUND);
+			workspace->raiseDrawChanged();
+			recordCameraHistory(getName().c_str(), workspace.get());
+			state->setDirty(true);
+		}
+	}
+
+}
+
+#include "StandardVerbs.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Selection.h"
+#include "Network/Players.h"
+#include "util/Sound.h"
+#include "tool/MegaDragger.h"
+
+namespace RBX
+{
+
+	void recordCameraHistory(const char*, const Instance*);
+
+	void recordCameraHistory(const char*, const Instance*);
+
+	void MoveDownSelectionVerb::doIt(IDataState* state)
+	{
+		checkRunPermissions(dataModel);
+		FilteredSelection<PVInstance>* selected =
+		    ServiceProvider::create<FilteredSelection<PVInstance> >(static_cast<const ServiceProvider*>(dataModel));
+		if (selected->size() > 0)
+		{
+			MegaDragger dragger(NULL, selected->items(), workspace.get());
+			dragger.startDragging();
+			G3D::Vector3 moved = dragger.safeMoveNoDrop(G3D::Vector3(0.0f, -1.2f, 0.0f));
+			dragger.finishDragging();
+			ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel))
+			    ->playSound(moved.y != 0 ? CLICK_SOUND : BOING_SOUND);
+			workspace->raiseDrawChanged();
+			recordCameraHistory(getName().c_str(), workspace.get());
+			state->setDirty(true);
+		}
+	}
+}
+
+#include "StandardVerbs.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Selection.h"
+#include "util/Sound.h"
+#include "tool/MegaDragger.h"
+
+namespace RBX
+{
+
+	void recordCameraHistory(const char*, const Instance*);
+
+	void RotateAxisCommand::rotateAboutAxis(const G3D::Matrix3& axis, const std::vector<PVInstance*>& items)
+	{
+		if (!items.empty())
+		{
+			MegaDragger dragger(NULL, items, workspace.get());
+			dragger.startDragging();
+			dragger.safeRotate(axis);
+			dragger.finishDragging();
+			workspace->raiseDrawChanged();
+		}
+	}
+
+	void recordCameraHistory(const char*, const Instance*);
+
+	void RotateAxisCommand::doIt(IDataState* state)
+	{
+		checkRunPermissions(dataModel);
+		FilteredSelection<PVInstance>* selected =
+		    ServiceProvider::create<FilteredSelection<PVInstance> >(static_cast<const ServiceProvider*>(dataModel));
+		rotateAboutAxis(getRotationAxis(), selected->items());
+		ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel))
+		    ->playSound(CLICK_SOUND);
+		workspace->raiseDrawChanged();
+		recordCameraHistory(getName().c_str(), dataModel);
+		state->setDirty(true);
+	}
+}
+
+namespace RBX
+{
+
+	void recordCameraHistory(const char*, const Instance*);
+
+	// INFERRED: implementation shape consistent with ungroup semantics (move children up, clear model, mark changed); see experiments/overlays/studio-verbs-ungroup evidence copy.
+
+	void UngroupSelectionVerb::doIt(IDataState* state)
+	{
+		checkRunPermissions(dataModel);
+		FilteredSelection<ModelInstance>* models =
+		    ServiceProvider::create<FilteredSelection<ModelInstance> >(static_cast<const ServiceProvider*>(dataModel));
+		std::vector<boost::shared_ptr<Instance> > stable;
+		for (std::vector<ModelInstance*>::const_iterator iter = models->items().begin(); iter != models->items().end();
+		    ++iter)
+		{
+			Instance* current = *iter;
+			stable.push_back(current->shared_from_this());
+		}
+		std::vector<Instance*> children;
+		bool changed = false;
+		std::for_each(stable.begin(), stable.end(), UngroupOperation(children, changed));
+		if (changed)
+		{
+			models->rootSelection->setSelection(children.begin(), children.end());
+			ServiceProvider::create<Soundscape::SoundService>(static_cast<const ServiceProvider*>(dataModel))
+			    ->playSound(PING_SOUND);
+		}
+		recordCameraHistory(getName().c_str(), workspace.get());
+		state->setDirty(true);
+	}
+}
+
+namespace RBX
+{
+	struct DifferentController
+	{
+		Controller::ControllerType value;
+
+		explicit DifferentController(Controller::ControllerType value) : value(value) {}
+
+		bool operator()(PVInstance* item) const { return item->getControllerType() != value; }
+	};
+
+	static __declspec(noinline) void setController(Controller::ControllerType value, PVInstance* item)
+	{
+		item->setControllerType(value);
+	}
+
+	struct ApplyController
+	{
+		void (*fn)(Controller::ControllerType, PVInstance*);
+		Controller::ControllerType value;
+
+		explicit ApplyController(Controller::ControllerType value) : fn(setController), value(value) {}
+
+		void operator()(PVInstance* item) const { fn(value, item); }
+	};
+
+	template<class T>
+	T* FilteredSelection<T>::findDifferent(Controller::ControllerType value)
+	{
+		typename std::vector<T*>::iterator found =
+		    std::find_if(filteredSelection.begin(), filteredSelection.end(), DifferentController(value));
+		return found != filteredSelection.end() ? *found : NULL;
+	}
+
+	void ControllerCommand::applyController(int type)
+	{
+		FilteredSelection<PVInstance>* selected =
+		    ServiceProvider::create<FilteredSelection<PVInstance> >(static_cast<const ServiceProvider*>(dataModel));
+		Controller::ControllerType desired = static_cast<Controller::ControllerType>(type);
+		Controller::ControllerType value = selected->findDifferent(desired) ? desired : Controller::NO_CONTROLLER;
+		std::for_each(selected->items().begin(), selected->items().end(), ApplyController(value));
+	}
+
+	template PVInstance* FilteredSelection<PVInstance>::findDifferent(Controller::ControllerType);
+
+	void recordCameraHistory(const char*, const Instance*);
+
+	void recordCameraHistory(const char*, const Instance*);
+
+	void PrimaryControllerCommand::doIt(IDataState* state)
+	{
+		applyController(1);
+		recordCameraHistory(getName().c_str(), workspace.get());
+		state->setDirty(true);
+	}
+
+	void recordCameraHistory(const char*, const Instance*);
+
+	void SecondaryControllerCommand::doIt(IDataState* state)
+	{
+		applyController(2);
+		recordCameraHistory(getName().c_str(), workspace.get());
+		state->setDirty(true);
+	}
 }

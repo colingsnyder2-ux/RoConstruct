@@ -4,6 +4,7 @@
 #include <RenderLib/RenderSceneRender2008.h>
 #include "AppUnit500/RenderSpecData.h"
 #include <G3D/RegistryUtil.h>
+#include "ViewNew/RenderBaseMesh.h"
 
 namespace RBX
 {
@@ -687,5 +688,16 @@ namespace RBX
 			return memoryStatus.dwTotalPhys;
 		}
 
+	}
+}
+
+namespace RBX
+{
+	namespace RenderBase
+	{
+		G3D::ReferenceCountedPointer<Mesh::Level> Mesh::dropShadowMesh() const
+		{
+			return shadowSurface.dropShadowGeometry;
+		}
 	}
 }

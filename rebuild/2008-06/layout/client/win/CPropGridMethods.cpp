@@ -146,10 +146,6 @@ void CPropGrid::Item::addClass(const RBX::Reflection::ClassDescriptor* descripto
 	    descriptor->derivedClasses_begin(), descriptor->derivedClasses_end(), boost::bind(&Item::addClass, this, _1));
 }
 
-namespace RBX
-{
-}
-
 template XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::XItem(
     const RBX::Reflection::TypedPropertyDescriptor<bool>*, CPropGrid*);
 template XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::XItem(
@@ -363,3 +359,13 @@ template PropGridSoundWriteList::list3(
 
 template class boost::shared_ptr<boost::recursive_mutex>;
 template void CPropGrid::addItem(XBoolItem*);
+
+template<>
+void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::writeValue(
+    RBX::Instance* instance, const float& value)
+{
+	RBX::DataModel::Lock lock(grid->dataModel);
+	descriptor->setValue(instance, value);
+}
+
+template class XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >;

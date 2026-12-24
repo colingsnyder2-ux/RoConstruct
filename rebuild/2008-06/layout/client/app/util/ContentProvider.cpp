@@ -13,6 +13,10 @@ namespace RBX { extern char sContentProvider[]; }
 #include "v8xml/SerializerV2.h"
 #include "util/ImageContent.h"
 #include <boost/iostreams/copy.hpp>
+#include <shlobj.h>
+#include <boost/thread/once.hpp>
+#include "util/StandardOut.h"
+#include "util/LDrawMapRoot.h"
 #undef isAsset
 #undef isHttp
 
@@ -392,3 +396,24 @@ namespace RBX
 {
 	template const Name& NonFactoryProduct<Instance, sContentProvider>::getClassName() const;
 }
+
+namespace RBX
+{
+	namespace LDraw2Lua
+	{
+		std::auto_ptr<LDraw2RobloxMapRoot> currentMap;
+		boost::once_flag assetFolderOnce = BOOST_ONCE_INIT;
+		std::string assetFolder;
+
+		void initializeAssetFolder()
+		{
+			char path[MAX_PATH];
+			if (SHGetFolderPathAndSubDirA(NULL, CSIDL_COMMON_APPDATA, NULL, 0, "Roblox\\content\\", path) == S_OK)
+				assetFolder = path;
+			else
+				StandardOut::singleton()->print(MESSAGE_WARNING, "Failed to get asset folder from registry");
+		}
+	}
+}
+
+template class std::auto_ptr<RBX::LDraw2Lua::LDraw2RobloxMapRoot>;

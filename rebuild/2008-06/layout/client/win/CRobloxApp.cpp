@@ -16,6 +16,15 @@
 #include "v8datamodel/GameSettings.h"
 #include "CRobloxCommandLineInfo.h"
 #include "CBrowserDocManager.h"
+#include "AppLeaves2008/RbxDocTemplates2008.h"
+#include <afxpriv.h>
+#include <afxwin.h>
+#include <algorithm>
+#include <sstream>
+#include <boost/bind.hpp>
+#include "util/Http.h"
+#include "reflection/reflection.h"
+#include "AppLeaves2008/EventHandler2008.h"
 
 CString applicationBaseUrl();
 
@@ -380,3 +389,250 @@ CRobloxApp theApp;
 
 #pragma comment(linker, "/alternatename:?nativeAtlModule@@3VNativeAtlModule@@A=?_AtlModule@@3VCRobloxModule@@A")
 #pragma comment(linker, "/alternatename:?RegisterServer@NativeAtlModule@@QAEJHPBU_GUID@@@Z=?RegisterServer@?$CAtlModuleT@VCAtlMfcModule@ATL@@@ATL@@QAEJHPBU_GUID@@@Z")
+
+typedef unsigned int size_t;
+void* __cdecl operator new(size_t);
+void __cdecl operator delete(void*);
+
+extern void(__thiscall* stringConstruct)(void*, const char*);
+extern void(__thiscall* stringDestroy)(void*);
+
+struct String
+{
+	char storage[28];
+
+	String(const char* text) { stringConstruct(this, text); }
+
+	~String() { stringDestroy(this); }
+};
+
+struct Source
+{
+	virtual void slot0() = 0;
+	virtual const char* text() = 0;
+};
+
+struct Product
+{
+	virtual ~Product();
+	char storage[36];
+
+	Product(const String&);
+};
+
+struct Holder
+{
+	Product* value;
+
+	void replace(Product* p)
+	{
+		Product* old = value;
+		value = p;
+		if (old)
+			delete old;
+	}
+};
+
+extern Holder current;
+
+void __cdecl update(Source* source)
+{
+	current.replace(new Product(String(source->text())));
+}
+
+extern CRobloxDoc* activeRobloxDoc;                        // 0096c238 (ActiveDocumentData.cpp)
+void setActiveDocument(bool active, CRobloxDoc* document); // 00405aa0 (ActiveDocument.cpp)
+
+boost::scoped_ptr<std::exception> pendingPlayError; // 0096dcf4
+
+void setPendingPlayError(const std::exception& e)
+{
+	pendingPlayError.reset(new std::runtime_error(e.what()));
+}
+
+void throwPendingPlayError()
+{
+	if (pendingPlayError)
+	{
+		std::runtime_error error(pendingPlayError->what());
+		pendingPlayError.reset();
+		throw error;
+	}
+}
+
+CDocument* CRbxPlayDocTemplate::getPlayDocument()
+{
+	if (playDocument == NULL)
+	{
+		pendingPlayError.reset();
+		CDocument* document = openDocumentFile(NULL, TRUE);
+		try
+		{
+			throwPendingPlayError();
+		}
+		catch (...)
+		{
+			AfxMessageBox(AFX_IDP_FAILED_TO_CREATE_DOC);
+			if (document)
+				document->OnCloseDocument();
+			throw;
+		}
+		if (document == NULL)
+		{
+			if (!lastError.IsEmpty())
+				throw std::runtime_error((LPCTSTR)lastError);
+			throw std::runtime_error("OpenDocumentFile returned NULL");
+		}
+		playDocument = document;
+		return document;
+	}
+	else
+	{
+		if (!playDocument->SaveModified())
+			throw std::runtime_error("User cancelled");
+		SetDefaultTitle(playDocument);
+		if (!playDocument->OnNewDocument())
+			throw std::runtime_error("CDocument::OnNewDocument returned FALSE");
+		if (activeRobloxDoc == playDocument)
+			setActiveDocument(true, activeRobloxDoc);
+		POSITION pos = playDocument->GetFirstViewPosition();
+		while (pos)
+		{
+			CView* view = playDocument->GetNextView(pos);
+			pendingPlayError.reset();
+			::SendMessage(view->m_hWnd, WM_INITIALUPDATE, 0, 0);
+		}
+		return playDocument;
+	}
+}
+
+// 0044bbf0: the app forwards to its play template (CIDEDocManager +0x24, INFERRED from src/2008-06/0044bbf0.cpp).
+struct PlayApp : CWinApp
+{
+	CRobloxDoc* getPlay();
+};
+
+CRobloxDoc* PlayApp::getPlay()
+{
+	CRbxPlayDocTemplate* playTemplate =
+	    *reinterpret_cast<CRbxPlayDocTemplate**>(reinterpret_cast<char*>(m_pDocManager) + 0x24);
+	return static_cast<CRobloxDoc*>(playTemplate->getPlayDocument());
+}
+
+#undef _RELEASEASSERT // 0044bff0 builds each Property without RBXASSERT(isMemberOf) (as NetworkReplicator2008StatsItem.cpp)
+
+CString applicationBaseUrl();
+
+template<>
+inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator& RBX::Reflection::
+    MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator::operator++()
+{
+	++iter;
+	return *this;
+}
+
+namespace
+{
+	void writeCategory(const char* category, std::stringstream* stream, const RBX::Reflection::ConstProperty& property)
+	{
+		if (property.getDescriptor().category == category)
+		{
+			*stream << property.getDescriptor().name.c_str();
+			*stream << ':';
+			*stream << property.getStringValue();
+			*stream << ';';
+		}
+	}
+}
+
+// INFERRED: in this unit the Http temporary's destructor is inline (0044cda2: additionalHeaders then url destroyed in place,
+struct HttpInlineTwin
+{
+	const std::string url;
+	std::string additionalHeaders;
+
+	explicit HttpInlineTwin(const std::string& u) : url(u) {}
+};
+
+void nativeInitializeCallbacks()
+{
+	std::string urlText(applicationBaseUrl() + "/Game/MachineConfiguration.ashx");
+	std::string response;
+	try
+	{
+		std::stringstream stream;
+		RBX::DebugSettings& debugSettings = RBX::DebugSettings::singleton();
+		std::for_each(debugSettings.properties_begin(), debugSettings.properties_end(),
+		    boost::bind(writeCategory, "Profile", &stream, _1));
+		CRenderSettings& renderSettings = CRenderSettings::singleton();
+		std::for_each(renderSettings.properties_begin(), renderSettings.properties_end(),
+		    boost::bind(writeCategory, "General", &stream, _1));
+		stream.flush();
+		HttpInlineTwin http(urlText);
+		reinterpret_cast<RBX::Http*>(&http)->post(stream, false, response);
+	}
+	catch (std::exception&)
+	{
+	}
+}
+
+struct RbxPlayDocTemplateLayout : CRbxPlayDocTemplate
+{
+	static void check();
+};
+
+void RbxPlayDocTemplateLayout::check()
+{
+	typedef char DocSize[sizeof(CRbxDocTemplate) == 0x90 ? 1 : -1];
+	typedef char MultiSize[sizeof(CMultiDocTemplate) == 0x90 ? 1 : -1];
+	typedef char PlaySize[sizeof(CRbxPlayDocTemplate) == 0x98 ? 1 : -1];
+	typedef char PlayDocument[offsetof(RbxPlayDocTemplateLayout, playDocument) == 0x90 ? 1 : -1];
+	typedef char LastError[offsetof(RbxPlayDocTemplateLayout, lastError) == 0x94 ? 1 : -1];
+	typedef char Untitled[offsetof(RbxPlayDocTemplateLayout, m_nUntitledCount) == 0x8c ? 1 : -1];
+}
+
+CDocTemplate* NativeAppLeaves2008MakeDocTemplate(UINT id, CRuntimeClass* doc, CRuntimeClass* frame, CRuntimeClass* view)
+{
+	return new CRbxDocTemplate(id, doc, frame, view);
+}
+
+CDocTemplate* NativeAppLeaves2008MakePlayDocTemplate(
+    UINT id, CRuntimeClass* doc, CRuntimeClass* frame, CRuntimeClass* view)
+{
+	return new CRbxPlayDocTemplate(id, doc, frame, view);
+}
+
+struct EventHandlerLayout : EventHandler
+{
+	static void check();
+};
+
+void EventHandlerLayout::check()
+{
+	typedef char Size[sizeof(EventHandler) == 0x30 ? 1 : -1];
+	typedef char Handler[offsetof(EventHandlerLayout, handler) == 0x08 ? 1 : -1];
+	typedef char RefCount[offsetof(EventHandlerLayout, refCount) == 0x28 ? 1 : -1];
+}
+
+struct RobloxCrashReporterLayout : RobloxCrashReporter
+{
+	static void check();
+};
+
+void RobloxCrashReporterLayout::check()
+{
+	typedef char Size[sizeof(RobloxCrashReporter) == 0x7d0 ? 1 : -1];
+	typedef char Controls[offsetof(RobloxCrashReporterLayout, controls) == 0x04 ? 1 : -1];
+	typedef char AppName[offsetof(RobloxCrashReporterLayout, controls.appName) == 0x08 ? 1 : -1];
+	typedef char AppVersion[offsetof(RobloxCrashReporterLayout, controls.appVersion) == 0x88 ? 1 : -1];
+	typedef char Path[offsetof(RobloxCrashReporterLayout, controls.pathToMinidump) == 0x108 ? 1 : -1];
+	typedef char Type[offsetof(RobloxCrashReporterLayout, controls.minidumpType) == 0x7cc ? 1 : -1];
+}
+
+extern CRobloxApp theApp;
+
+CFrameWnd* CRbxDocTemplate::CreateNewFrame(CDocument* document, CFrameWnd* other)
+{
+	theApp.initializeFramework(true);
+	return CMultiDocTemplate::CreateNewFrame(document, other);
+}

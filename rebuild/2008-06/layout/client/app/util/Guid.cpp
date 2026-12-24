@@ -190,3 +190,12 @@ namespace RBX
 		return buf;
 	}
 }
+
+extern const RBX::Name* localScope;
+
+void initLocalScope()
+{
+	std::string guid;
+	RBX::Guid::generateGUID(guid);
+	localScope = &RBX::Name::declare(guid.c_str(), -1);
+}

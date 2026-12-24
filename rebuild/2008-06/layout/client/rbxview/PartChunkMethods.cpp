@@ -234,3 +234,11 @@ namespace RBX
 		}
 	}
 }
+
+namespace RBX
+{
+	namespace ViewNew
+	{
+		PartChunk::~PartChunk() {}
+	}
+}

@@ -401,3 +401,8 @@ HRESULT LogManager::ReportExceptionAsCOMError(const GUID& guid, const std::excep
 }
 
 bool loggingEnabled = true;
+
+void reportDocumentException(const std::exception& error)
+{
+	RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, error.what());
+}

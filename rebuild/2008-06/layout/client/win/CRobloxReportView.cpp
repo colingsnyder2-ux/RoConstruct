@@ -247,3 +247,23 @@ CString CRobloxReportView::CStatsItemRecord::CNameItem::GetCaption(CXTPReportCol
 	RBX::DataModel::Lock lock(dataModel);
 	return CString(item->getName().c_str());
 }
+
+CRobloxReportView::CStatsItemRecord::CValueItem::~CValueItem() {}
+
+namespace RBX
+{
+	namespace Stats
+	{
+		const std::string& Item::getStringValue()
+		{
+			update();
+			return sValue;
+		}
+	}
+}
+
+CString CRobloxReportView::CStatsItemRecord::CValueItem::GetCaption(CXTPReportColumn*)
+{
+	RBX::DataModel::Lock lock(dataModel);
+	return CString(item->getStringValue().c_str());
+}
