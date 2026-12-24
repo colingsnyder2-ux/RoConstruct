@@ -1,6 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/SceneManager2008.h"
 #include "RenderLib/Material2008.h"
+#include "RenderLib/Clusterer2008.h"
 
 namespace RBX
 {
@@ -221,3 +222,183 @@ namespace RBX
 
 	}
 }
+
+namespace RBX
+{
+	namespace RenderBase
+	{
+		void AggregatingSceneManager::Bucket::optimize(AggregatingSceneManager& sceneManager, double maxTime)
+		{
+			if (queue.size() * 4 < aggregationSize)
+			{
+				return;
+			}
+
+			unsigned int clusterCount = std::max(1U, queue.size() / aggregationSize);
+			Clusterer clusterer(clusterCount);
+
+			clusterer.addSamples(queue.begin(), queue.end());
+			queue.clear();
+
+			Clusterer::Clusters* clusters = clusterer.go(5);
+
+			Clusterer::Clusters::iterator iter = clusters->begin();
+			Clusterer::Clusters::iterator end = clusters->end();
+			for (; iter != end; ++iter)
+			{
+				Clusterer::Samples::iterator iter2 = iter->samples.begin();
+				Clusterer::Samples::iterator end2 = iter->samples.end();
+
+				if (end2 - iter2 >= 4)
+				{
+					G3D::ReferenceCountedPointer<AggregateChunk> aggregateChunk;
+
+					for (; iter2 != end2; ++iter2)
+					{
+						G3D::ReferenceCountedPointer<Chunk> chunkToAggregate = *iter2;
+						if (aggregateChunk.isNull())
+						{
+							aggregateChunk = new AggregateChunk(chunkToAggregate);
+						}
+
+						aggregateChunk->components.push_back(chunkToAggregate);
+						chunkToAggregate->aggregate = aggregateChunk;
+						RenderStats::aggregatedChunkCount++;
+						sceneManager.removeFromScene(chunkToAggregate);
+					}
+
+					if (aggregateChunk.notNull())
+					{
+						aggregateChunk->makeMesh();
+						sceneManager.addToScene(aggregateChunk);
+					}
+				}
+			}
+		}
+
+	}
+}
+
+namespace RBX
+{
+	namespace RenderBase
+	{
+		AggregatingSceneManager::AggregatingSceneManager(RenderSceneBase* renderScene) : SceneManager(renderScene) {}
+
+		AggregatingSceneManager::~AggregatingSceneManager() {}
+
+		AggregatingSceneManager::BucketKey::BucketKey(const G3D::ReferenceCountedPointer<Chunk>& that)
+		    : castsShadows(that->castsShadows()),
+		      cullable(that->cullable()),
+		      polygonOffset(that->polygonOffset),
+		      material(that->getMaterial())
+		{
+		}
+
+		AggregatingSceneManager::Bucket::Bucket() {}
+
+		void AggregatingSceneManager::addModel(const G3D::ReferenceCountedPointer<Chunk>& chunk)
+		{
+			addToScene(chunk);
+		}
+
+		void AggregatingSceneManager::invalidateModel(const G3D::ReferenceCountedPointer<Chunk>& chunk, bool isSleeping)
+		{
+			if (isSleeping)
+			{
+				invalidSleepingModels.insert(chunk);
+				do
+				{
+				} while (0);
+				do
+				{
+				} while (0);
+			}
+			else
+			{
+				invalidMovingModels.insert(chunk);
+				do
+				{
+				} while (0);
+				do
+				{
+				} while (0);
+			}
+		}
+
+		void AggregatingSceneManager::removeModel(const G3D::ReferenceCountedPointer<Chunk>& chunk)
+		{
+			invalidSleepingModels.erase(chunk);
+			invalidMovingModels.erase(chunk);
+
+			G3D::ReferenceCountedPointer<AggregateChunk> aggregate = chunk->aggregate.createStrongPtr();
+			if (aggregate.notNull())
+			{
+				deconstructAggregate(aggregate);
+				removeFromScene(chunk);
+			}
+			else
+				removeFromScene(chunk);
+
+			dequeueSleepingChunk(chunk);
+		}
+
+		void AggregatingSceneManager::clear()
+		{
+			invalidSleepingModels.clear();
+			invalidMovingModels.clear();
+
+			std::map<BucketKey, G3D::ReferenceCountedPointer<Bucket> >::iterator iter = buckets.begin();
+			std::map<BucketKey, G3D::ReferenceCountedPointer<Bucket> >::iterator end = buckets.end();
+
+			while (iter != end)
+			{
+				iter->second->clear();
+				++iter;
+			}
+
+			clearScene();
+		}
+
+		void AggregatingSceneManager::setSleeping(const G3D::ReferenceCountedPointer<Chunk>& chunk, bool sleeping)
+		{
+			if (sleeping)
+			{
+				if (invalidMovingModels.erase(chunk) == 1)
+					invalidSleepingModels.insert(chunk);
+
+				queueSleepingChunk(chunk);
+			}
+			else
+			{
+				if (invalidSleepingModels.erase(chunk) == 1)
+					invalidMovingModels.insert(chunk);
+
+				G3D::ReferenceCountedPointer<AggregateChunk> aggregate = chunk->aggregate.createStrongPtr();
+				if (aggregate.notNull())
+					deconstructAggregate(aggregate);
+
+				dequeueSleepingChunk(chunk);
+			}
+		}
+	}
+}
+
+template class std::_Container_base_aux_alloc_real<
+    std::allocator<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> > >;
+template class std::_Container_base_aux_alloc_real<
+    std::allocator<std::pair<RBX::RenderBase::AggregatingSceneManager::BucketKey const,
+        G3D::ReferenceCountedPointer<RBX::RenderBase::AggregatingSceneManager::Bucket> > > >;
+template class std::_Tree<std::_Tset_traits<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>,
+    std::less<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> >,
+    std::allocator<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> >, 0> >;
+template class std::allocator<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> >;
+template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::RenderBase::AggregatingSceneManager::BucketKey,
+    G3D::ReferenceCountedPointer<RBX::RenderBase::AggregatingSceneManager::Bucket>,
+    std::less<RBX::RenderBase::AggregatingSceneManager::BucketKey>,
+    std::allocator<std::pair<RBX::RenderBase::AggregatingSceneManager::BucketKey const,
+        G3D::ReferenceCountedPointer<RBX::RenderBase::AggregatingSceneManager::Bucket> > >,
+    0> >::_Node*>;
+template class std::allocator<std::_Tree_nod<std::_Tset_traits<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk>,
+    std::less<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> >,
+    std::allocator<G3D::WeakReferenceCountedPointer<RBX::RenderBase::Chunk> >, 0> >::_Node*>;

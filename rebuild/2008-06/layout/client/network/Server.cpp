@@ -4,6 +4,7 @@
 #include "Network/NetworkSettings.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/Message.h"
+#include "Network/ClientProxy2008.h"
 
 struct __declspec(novtable) Thunk_004a1d70
     : RBX::FactoryProduct<class RBX::Network::Server, class RBX::Network::Peer, RBX::Network::sServer>
@@ -194,6 +195,22 @@ namespace RBX
 		void Server::ClientProxy::onSentMarker(long id)
 		{
 			sendPhysicsEnabled = true;
+		}
+	}
+}
+
+namespace RBX
+{
+	namespace Network
+	{
+		bool Peer::askAddChild(const Instance* instance) const // 0049ee20
+		{
+			return dynamic_cast<const Replicator*>(instance) != NULL;
+		}
+
+		bool Server::askAddChild(const Instance* instance) const // 004a3640
+		{
+			return dynamic_cast<const ClientProxy*>(instance) != NULL;
 		}
 	}
 }

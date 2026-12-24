@@ -5,6 +5,7 @@
 #include <OgreStringConverter.h>
 #include "OgreRbx/GeometryCreate2008.h"
 #include "OgreRbx/RbxSubMesh2008.h"
+#include "ViewNew/RenderBaseMesh.h"
 
 namespace RBX
 {
@@ -110,62 +111,6 @@ namespace RBX
 			debugBoundingRadius = 0.0f;
 			subMesh = NULL;
 			meshKind = 0;
-		}
-
-		AggregateChunk::AggregateChunk(const G3D::ReferenceCountedPointer<Chunk>& firstChunk)
-		    : Chunk(firstChunk->polygonOffset),
-		      _castsShadows(firstChunk->castsShadows()),
-		      _cullable(firstChunk->cullable())
-		{
-			if (!randomColors)
-				material = firstChunk->getMaterial();
-
-			RenderStats::aggregateChunkCount++;
-			RenderStats::chunkCount--;
-
-			if (randomColors)
-			{
-				material = createMaterial();
-				material->appendLevel(
-				    NULL, (G3D::Color3::wheelRandom() + G3D::Color3::white()) / 2.0f, 0.0f, 50.0f, 0.0f, 0.0f);
-			}
-		}
-
-		AggregateChunk::~AggregateChunk()
-		{
-			RenderStats::chunkCount++;
-			RenderStats::aggregateChunkCount--;
-			RenderStats::aggregatedChunkCount -= components.size();
-		}
-
-		bool AggregateChunk::cachesShadows() const
-		{
-			return true;
-		}
-
-		bool AggregateChunk::castsShadows() const
-		{
-			return _castsShadows;
-		}
-
-		bool AggregateChunk::cullable() const
-		{
-			return _cullable;
-		}
-
-		G3D::ReferenceCountedPointer<MaterialBase> AggregateChunk::getMaterial()
-		{
-			return material;
-		}
-
-		G3D::ReferenceCountedPointer<Mesh> AggregateChunk::getMesh()
-		{
-			return mesh;
-		}
-
-		const G3D::CoordinateFrame& AggregateChunk::cframe()
-		{
-			return _cframe;
 		}
 	}
 }
@@ -432,3 +377,173 @@ namespace RBX
 		}
 	}
 }
+
+namespace RBX
+{
+	namespace RenderBase
+	{
+
+		void Mesh::sendGeometry(const Level* level, G3D::RenderDevice* rd)
+		{
+			debugAssert(rd); // INFERRED disabled invariant in original release code.
+			if (g3dVarDirty)
+				return;
+			if (!level)
+				return;
+			int size = level->indexArray.size();
+			if (size > 0)
+				rd->sendIndices(level->primitive, level->indexArray);
+		}
+
+		void Mesh::endRender(G3D::RenderDevice* rd)
+		{
+			if (g3dVarDirty)
+				return;
+			rd->endIndexedPrimitives();
+			debugAssert(rd); // INFERRED disabled invariant in original release code.
+		}
+	}
+}
+
+namespace RBX
+{
+	namespace RenderBase
+	{
+		// INFERRED name: original 0054ab40 accesses the shared registry/once state.
+		static Ogre::GeometryContext* geometryContextForMesh()
+		{
+			boost::call_once(Ogre::initializeGeometryContext, Ogre::geometryOnce);
+			return Ogre::geometryContext;
+		}
+
+		Mesh::~Mesh()
+		{
+			if (subMesh)
+			{
+				delete subMesh;
+				Ogre::GeometryContext* context = geometryContextForMesh();
+				boost::recursive_mutex::scoped_lock lock(context->mutex);
+				// INFERRED disabled invariant: original retains the release debugAssert loop here.
+				debugAssert(context->names.find(subMesh) != context->names.end());
+				Ogre::LogManager::getSingleton().logMessage("RBX rm " + context->names[subMesh] + " shd");
+				context->names.erase(context->names.find(subMesh));
+			}
+		}
+	}
+}
+
+namespace RBX
+{
+	namespace RenderBase
+	{
+		const G3D::ReferenceCountedPointer<Mesh::Level> Mesh::detailLevel(float detail) const
+		{
+			int index = detailIndex(detail);
+			return levels[index].getPointer();
+		}
+	}
+}
+
+namespace RBX
+{
+	namespace RenderBase
+	{
+		void Mesh::computeDirectionalShadowVolume(const G3D::CoordinateFrame& cframe, const G3D::Vector3& wsLightVector,
+		    G3D::Array<int>& indexArray, G3D::Array<G3D::Vector3>& shadowVertex, bool generateLightCap) const
+		{
+			G3D::Vector3 objectLight = cframe.vectorToObjectSpace(wsLightVector);
+
+			static G3D::Array<bool> backface;
+			backface.resize(shadowSurface.faceNormalArray.size(), false);
+
+			for (int f = 0; f < shadowSurface.faceNormalArray.size(); f++)
+			{
+				backface[f] = shadowSurface.faceNormalArray[f].dot(objectLight) < 0;
+			}
+
+			if (generateLightCap)
+			{
+				for (int f = 0; f < backface.size(); f++)
+				{
+					if (!backface[f])
+					{
+						unsigned int n =
+						    shadowVertex.size(); // 00549050 copies n into a conversion temporary before append
+						indexArray.append(n, n + 1, n + 2);
+
+						const G3D::MeshAlg::Face& face = shadowSurface.faceArray[f];
+						const G3D::Vector3& v0 = shadowSurface.geometry[face.vertexIndex[0]];
+						const G3D::Vector3& v1 = shadowSurface.geometry[face.vertexIndex[1]];
+						const G3D::Vector3& v2 = shadowSurface.geometry[face.vertexIndex[2]];
+
+						shadowVertex.append(
+						    cframe.pointToWorldSpace(v0), cframe.pointToWorldSpace(v1), cframe.pointToWorldSpace(v2));
+					}
+				}
+			}
+
+			for (int e = 0; e < shadowSurface.edgeArray.size(); e++)
+			{
+				const G3D::MeshAlg::Edge& edge = shadowSurface.edgeArray[e];
+				debugAssert(edge.faceIndex[0] >= 0); // inferred disabled invariant
+				debugAssert(edge.faceIndex[1] >= 0); // inferred disabled invariant
+				bool b0 = backface[edge.faceIndex[0]];
+				bool b1 = backface[edge.faceIndex[1]];
+
+				if (b0 != b1)
+				{
+					const G3D::Vector3& first = shadowSurface.geometry[edge.vertexIndex[0]];
+					const G3D::Vector3& v0 = shadowSurface.geometry[edge.vertexIndex[1]]; // second edge vertex
+
+					G3D::Vector3 wvertex0 = cframe.pointToWorldSpace(first), wvertex1 = cframe.pointToWorldSpace(v0);
+
+					int v1 = shadowVertex.size(); // first new vertex index
+					shadowVertex.append(wvertex0, wvertex1);
+
+					int A; // int with the Array<int> index type: no conversion temporaries at 00549050
+					int B;
+
+					if (b0)
+					{
+						A = v1;
+						B = v1 + 1;
+					}
+					else
+					{
+						A = v1 + 1;
+						B = v1;
+					}
+
+					indexArray.append(A, B, 0);
+				}
+			}
+		}
+
+	}
+}
+
+namespace RBX
+{
+	namespace RenderBase
+	{
+		Mesh::ShadowSurface::ShadowSurface() {}
+
+		Mesh::ShadowSurface::~ShadowSurface() {}
+	}
+}
+
+template G3D::Array<G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh::Level> >::Array();
+template G3D::Array<G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh::Level> >::~Array();
+template std::vector<unsigned short>::vector();
+template std::vector<unsigned short>::~vector();
+template std::vector<G3D::Vector3>::vector();
+template std::vector<G3D::Vector3>::~vector();
+template void G3D::Array<int>::append(const int&);
+template void G3D::Array<int>::push(const int&);
+template int G3D::Array<int>::pop(bool);
+template int& G3D::Array<int>::operator[](int);
+template int& G3D::Array<int>::operator[](unsigned int);
+template int G3D::Array<int>::length() const;
+template void G3D::Array<int>::clear();
+template void G3D::Array<G3D::Vector2>::resize(int);
+template void G3D::Array<G3D::Vector2>::append(const G3D::Vector2&);

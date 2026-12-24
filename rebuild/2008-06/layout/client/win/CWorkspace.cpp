@@ -1,9 +1,14 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "CUploadPlaceDialog.h"
+#include "CRobloxDoc.h"
+#include "CMainFrame.h"
+#include "StandardVerbs.h"
+#include "NativeExitCommand.h"
 #include "CWorkspace.h"
 #include "v8datamodel/DataModel.h"
-#include "v8datamodel/Selection.h"
 #include "v8datamodel/Workspace.h"
 #include "v8xml/SerializerV2.h"
+#include "v8datamodel/Selection.h"
 #include "LogManager.h"
 #include "LuaFunctionCom2008.h"
 
@@ -184,3 +189,34 @@ void CWorkspace::insert(std::istream& stream, bool tree)
 extern const IID IID_IWorkspace = {0x0730c3c6, 0x092d, 0x4f45, {0xb8, 0xb9, 0xbd, 0xeb, 0x82, 0xde, 0x1c, 0x7b}};
 extern const IID LIBID_RobloxLib = {0x03e1c8ed, 0xc1c6, 0x47bf, {0xb9, 0xb9, 0xa3, 0x7b, 0x67, 0x73, 0x18, 0xdd}};
 extern const CLSID CLSID_Workspace = {0xabb1fabf, 0xe42e, 0x45b8, {0x81, 0xb4, 0x39, 0xb1, 0xcf, 0x16, 0x01, 0x42}};
+
+CString applicationBaseUrl();
+
+CUploadPlaceDialog::CUploadPlaceDialog(IDispatch* dispatch, CWnd* parent)
+    : CSaveToRobloxDialog(dispatch, applicationBaseUrl() + "/Game/Upload.aspx", parent)
+{
+}
+
+void ExitCommand::doIt(RBX::IDataState*)
+{
+	CMainFrame* frame = static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd);
+	if (frame->state104)
+	{
+		::PostMessage(frame->m_hWnd, WM_CLOSE, 0, 0);
+		return;
+	}
+	POSITION position = doc->GetFirstViewPosition();
+	if (position)
+	{
+		CView* view = doc->GetNextView(position);
+		::PostMessage(view->m_hWnd, WM_COMMAND, ID_FILE_CLOSE, 0);
+	}
+}
+
+void CWorkspace::load(std::istream& stream)
+{
+	RBX::DataModel::Lock lock(dataModel);
+	SerializerV2 serializer;
+	serializer.load(stream, dataModel.get());
+	(dataModel ? dataModel->getWorkspace() : NULL)->joinAllHack();
+}

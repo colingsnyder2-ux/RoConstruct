@@ -869,3 +869,9 @@ void CMainFrame::handle_42ee80()
 bool nativeLockA;
 bool nativeLockB;
 bool nativeLockC;
+
+IMPLEMENT_DYNAMIC(CDataModelPropGrid, CSelectionPropGrid)
+
+CDataModelPropGrid::CDataModelPropGrid() {}
+
+template class RBX::Listener<RBX::Selection, RBX::SelectionChanged>;

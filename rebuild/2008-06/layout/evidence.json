@@ -4561,20 +4561,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rbxview/ShadowSurface.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit548Mesh.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/Timer.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit5F0_2008Timer.cpp",
   "build": {
@@ -4662,10 +4648,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8world/SpatialFilter.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim_SpatialFilter.cpp",
-  "build": {}
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/RbxSubEntity.cpp": {
   "build": {
@@ -6172,21 +6154,6 @@
   "build": {
    "flags": "/O2 /GS- /EHsc /MD /fp:fast /D_AFXDLL /GS-"
   }
- },
- "rebuild/2008-06/layout/client/rbxview/Mesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/RenderBaseMeshRender2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Donor RenderLib methods; original 00548fe0 and 00549030 guard dirty G3D arrays."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/util/SoundWorld.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n270_client_app_util_SoundWorld.cpp",
@@ -8847,7 +8814,8 @@
    "rebuild/2008-06/native-classes/GuidReadableString.cpp",
    "rebuild/2008-06/gated-sources/layout_OneBuildGuidRegister.cpp",
    "rebuild/2008-06/gated-sources/layout_n273_client_app_util_Fn_005a8440.cpp",
-   "rebuild/2008-06/native-classes/Fn_005a8260.cpp"
+   "rebuild/2008-06/native-classes/Fn_005a8260.cpp",
+   "rebuild/2008-06/native-classes/AliasAbiBoostStubs20261206.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/Http.cpp": {
@@ -11307,7 +11275,8 @@
    "rebuild/2008-06/native-classes/Fn_005e7bd0.cpp",
    "rebuild/2008-06/native-classes/Fn_005e7580.cpp",
    "rebuild/2008-06/native-classes/PrimitiveNewGeometry.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_PrimitiveExtraA.cpp"
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_PrimitiveExtraA.cpp",
+   "rebuild/2008-06/gated-sources/layout_trim_SpatialFilter.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/RigidJoint.cpp": {
@@ -11794,7 +11763,10 @@
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_SpatialHashGridQueries.cpp",
    "rebuild/2008-06/native-classes/SpatialHashGridHelpers.cpp",
    "rebuild/2008-06/native-classes/AppUnit658Edge.cpp",
-   "rebuild/2008-06/native-classes/SpatialHashChangeMinMax_WIP.cpp"
+   "rebuild/2008-06/native-classes/SpatialHashChangeMinMax_WIP.cpp",
+   "rebuild/2008-06/native-classes/SpatialHashHelpers_00659510.cpp",
+   "rebuild/2008-06/native-classes/Exact_PrimitiveGetJoint_005e7ce0.cpp",
+   "rebuild/2008-06/native-classes/SimJobStage2008Ctor.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/World.cpp": {
@@ -12812,32 +12784,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/RobloxDoc.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_win_RobloxDoc.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr"
-    ]
-   },
-   {
-    "line": 4,
-    "text": [
-     "// Original 004060d0 returns the application-owned base URL CString."
-    ]
-   },
-   {
-    "line": 7,
-    "text": [
-     "// Original 0044f5c0; only caller 004553b2 constructs it on the stack."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/RobloxView.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
@@ -13555,10 +13501,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/CWorkspaceSelection.cpp": {
-  "source": "rebuild/2008-06/native-classes/CWorkspaceSelection.cpp",
-  "build": {}
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/SurfaceToolSiblings.cpp": {
   "source": "rebuild/2008-06/native-classes/SurfaceToolSiblings.cpp",
@@ -14538,7 +14480,7 @@
  },
  "rebuild/2008-06/layout/client/win/CWorkspace.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /I{headers}/variants/writer-2008 /I{headers}/variants/ios-import-rdbuf"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /I{headers}/variants/writer-2008 /I{headers}/variants/ios-import-rdbuf /I{headers}/variants/mfc-noinline-pcxstr"
   },
   "notes": [
    {
@@ -14582,7 +14524,8 @@
    "rebuild/2008-06/native-classes/CWorkspace.cpp",
    "rebuild/2008-06/native-classes/WorkspaceXmlWriter.cpp",
    "rebuild/2008-06/native-classes/CWorkspaceInsert.cpp",
-   "rebuild/2008-06/native-classes/WorkspaceGuids.cpp"
+   "rebuild/2008-06/native-classes/WorkspaceGuids.cpp",
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_win_RobloxDoc.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/ThreadLogFactory.cpp": {
@@ -15616,21 +15559,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world"
   }
- },
- "rebuild/2008-06/layout/client/app/v8world/RenderBaseMeshShadowVolume.cpp": {
-  "source": "rebuild/2008-06/native-classes/RenderBaseMeshShadowVolume2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Donor shadow-volume method; 2008 original 00549050."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8world/WorldJoint.cpp": {
   "source": "rebuild/2008-06/native-classes/WorldJoint.cpp",
@@ -17168,7 +17096,8 @@
    "rebuild/2008-06/native-classes/Inferred_004a40d0.cpp",
    "rebuild/2008-06/native-classes/TwinInst_004a2030.cpp",
    "rebuild/2008-06/native-classes/WF_RBX_Reflection_PropDescriptor_RBX_Instance_std_bas_004a2030.cpp",
-   "rebuild/2008-06/native-classes/ClientProxyRecovery_004a1570.cpp"
+   "rebuild/2008-06/native-classes/ClientProxyRecovery_004a1570.cpp",
+   "rebuild/2008-06/native-classes/NetworkReplicator2008AskAddChild.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/Mesh.cpp": {
@@ -17176,7 +17105,12 @@
    "rebuild/2008-06/native-classes/RenderBaseMeshVertices2008.cpp",
    "rebuild/2008-06/native-classes/RenderBaseMeshBounds2008.cpp",
    "rebuild/2008-06/native-classes/RenderBaseMeshUpdate2008.cpp",
-   "rebuild/2008-06/native-classes/RenderBaseMeshVAR2008.cpp"
+   "rebuild/2008-06/native-classes/RenderBaseMeshVAR2008.cpp",
+   "rebuild/2008-06/native-classes/RenderBaseMeshRender2008.cpp",
+   "rebuild/2008-06/native-classes/RenderBaseMeshLifetime2008.cpp",
+   "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp",
+   "rebuild/2008-06/native-classes/RenderBaseMeshShadowVolume2008.cpp",
+   "rebuild/2008-06/native-classes/AppUnit548Mesh.cpp"
   ],
   "build": {
    "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
@@ -17438,24 +17372,6 @@
   "build": {
    "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
   }
- },
- "rebuild/2008-06/layout/client/network/Peer.cpp": {
-  "source": "rebuild/2008-06/native-classes/NetworkReplicator2008AskAddChild.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native Peer::askAddChild / Server::askAddChild (inactive): the two dynamic_cast checks that need the",
-     "// native 2008 Replicator / Server::ClientProxy type (their RTTI type descriptors 00938db4 / 009398dc). Peer and",
-     "// Server are declared in native-headers/Network/{Peer,Server}2008.h (record_native_network_client_server2008.py,",
-     "// which leaves these two bodies open); the definitions live here because they need Replicator2008.h /",
-     "// ClientProxy2008.h. Verified by tests/record_native_network_replicator2008.py."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/ds_huffmanencodingtree.cpp": {
   "sources": [
@@ -19588,16 +19504,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/MetadataMemberLookup.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-metadata /I{headers}/metadata-load /I{headers}/variants/std-noinline-string"
-  },
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_n268_client_app_unclassified_MetadataMemberLookup.cpp",
-   "rebuild/2008-06/gated-sources/layout_n268_client_clientbase_MetadataReflectionSingleton.cpp",
-   "rebuild/2008-06/gated-sources/layout_n268_client_app_v8tree_MetadataReflectionLoad.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/rbxogre/VideoMemoryData.cpp": {
   "source": "out/one-build/native-extras-src/OneBuildVideoMemoryData.cpp",
   "build": {
@@ -20738,27 +20644,6 @@
    "rebuild/2008-06/native-classes/ReplicatorUpdate2008.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/rbxview/RenderBaseMeshLifetime.cpp": {
-  "source": "rebuild/2008-06/native-classes/RenderBaseMeshLifetime2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Mesh lifetime: original 00548a90; native fields from original RTTI/member accesses."
-    ]
-   },
-   {
-    "line": 8,
-    "text": [
-     "// INFERRED name: original 0054ab40 accesses the shared registry/once state."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/TextureProxyResolve.cpp": {
   "source": "rebuild/2008-06/native-classes/TextureProxyResolve2008.cpp",
   "build": {
@@ -21041,36 +20926,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/AggregatingSceneManagerOptimize.cpp": {
-  "source": "rebuild/2008-06/native-classes/AggregatingSceneManagerOptimize2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Authentic donor body; original prerender calls 0053fe10."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/RenderBaseMeshMethods.cpp": {
-  "source": "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Authentic Mesh declarations and donor access/lifetime methods, checked against 2008 originals."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/rbxview/ViewBase.cpp": {
   "sources": [
@@ -22348,7 +22203,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/rbxview/TextureProxyBase.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_TextureProxyBase.cpp",
   "build": {
    "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
@@ -22376,6 +22230,10 @@
      "// ============================================================================="
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_TextureProxyBase.cpp",
+   "rebuild/2008-06/native-classes/AppUnit550AggregateChunk.cpp"
   ]
  },
  "rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/CXTPCommandBar_ProcessSpecialKey.cpp": {
@@ -23573,37 +23431,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/SceneManagerAggregating.cpp": {
-  "source": "rebuild/2008-06/native-classes/SceneManagerAggregating2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// 2008-06 native RBX::RenderBase::AggregatingSceneManager / Bucket (inactive): RenderBase library unit, built with the",
-     "// /Od profile of tests/record_native_render_scene.py. Rows: Bucket ctor 00540390 / dtor 00540440 / ??_G 00540410,",
-     "// AggregatingSceneManager::addModel 0053f1e0, ctor 0053f0d0 / dtor 0053f160 / ??_G 00540300 and the BucketKey ctor",
-     "// 0053f200 (these use the complete RenderBase::MaterialBase from RenderLib/Material2008.h)."
-    ]
-   },
-   {
-    "line": 44,
-    "text": [
-     "// two empty loops follow each insert in the /Od original (xor / jne pairs 005402a5 / 005402a9 and",
-     "// 005402e4 / 005402e8): statements compiled out in this build, kept as empty statements"
-    ]
-   },
-   {
-    "line": 113,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/FileUtils.cpp": {
   "source": "rebuild/2008-06/native-classes/G3Dfileutils.cpp",
   "build": {
@@ -23895,7 +23722,7 @@
  },
  "rebuild/2008-06/layout/client/app/reflection/ReflectionMetadata.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /I{headers}/variants/mfc-metadata /I{headers}/metadata-load /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -23913,7 +23740,10 @@
   ],
   "sources": [
    "rebuild/2008-06/gated-sources/layout_n268_client_clientbase_Reflectionmetadata.cpp",
-   "rebuild/2008-06/native-classes/MetadataClassesLifetime.cpp"
+   "rebuild/2008-06/native-classes/MetadataClassesLifetime.cpp",
+   "rebuild/2008-06/gated-sources/layout_n268_client_app_unclassified_MetadataMemberLookup.cpp",
+   "rebuild/2008-06/gated-sources/layout_n268_client_clientbase_MetadataReflectionSingleton.cpp",
+   "rebuild/2008-06/gated-sources/layout_n268_client_app_v8tree_MetadataReflectionLoad.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rbxview/QuadVolume.cpp": {
@@ -23947,7 +23777,9 @@
   ],
   "sources": [
    "rebuild/2008-06/native-classes/AggregatingSceneManagerPrerender2008.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8kernel_AggregatingSceneManagerBucket.cpp"
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8kernel_AggregatingSceneManagerBucket.cpp",
+   "rebuild/2008-06/native-classes/AggregatingSceneManagerOptimize2008.cpp",
+   "rebuild/2008-06/native-classes/SceneManagerAggregating2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/IRenderable.cpp": {
@@ -25161,26 +24993,6 @@
    "rebuild/2008-06/native-classes/CRobloxWndCtor2008.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/win/CDataModelPropGrid.cpp": {
-  "source": "rebuild/2008-06/native-classes/CDataModelPropGrid.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 9,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CRobloxDocMethods.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/CRobloxDoc.cpp",
@@ -25256,7 +25068,8 @@
    "rebuild/2008-06/native-classes/CWorkspaceExecScript.cpp",
    "rebuild/2008-06/native-classes/WorkspaceExecUrl.cpp",
    "rebuild/2008-06/native-classes/CWebToolboxPage.cpp",
-   "rebuild/2008-06/native-classes/CWorkspaceExecScriptHelper.cpp"
+   "rebuild/2008-06/native-classes/CWorkspaceExecScriptHelper.cpp",
+   "rebuild/2008-06/native-classes/CWorkspaceSelection.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
@@ -25368,7 +25181,8 @@
    "rebuild/2008-06/native-classes/Inferred_00432520.cpp",
    "rebuild/2008-06/native-classes/CMainFrameMap.cpp",
    "rebuild/2008-06/native-classes/CMainFrameSettingsCommand.cpp",
-   "rebuild/2008-06/native-classes/NativeMainFrameLocks.cpp"
+   "rebuild/2008-06/native-classes/NativeMainFrameLocks.cpp",
+   "rebuild/2008-06/native-classes/CDataModelPropGrid.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CSelectionPropGrid.cpp": {
@@ -26273,45 +26087,6 @@
  "rebuild/2008-06/layout/client/app/tool/TargetApply.cpp": {
   "source": "src/2008-06/0044a9c0.cpp",
   "build": {}
- },
- "rebuild/2008-06/layout/client/app/util/BoostFunctionManage.cpp": {
-  "source": "rebuild/2008-06/native-classes/AliasAbiBoostStubs20261206.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
-     "// 2008-06 native defs for callees that /alternatename bound to a wrong-ABI or wrong-body function (alias-audit \"abi\" rows).",
-     "// Inactive. Each body is read from the original at the address named; no donor/analog names are reused."
-    ]
-   },
-   {
-    "line": 5,
-    "text": [
-     "// 004b3dd0 calls 005a8200 (thiscall, ret 8): [ecx] = a; [ecx+4] = b. The alias to Guid::assign (005a83b0, 140 bytes) was wrong.",
-     "// INFERRED: the owner is a Guid::Data-like pair at this+8 of the BoundFuncDesc; only the two stores are observable."
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// 005b03b0 (ScriptContext::execute) binds two no-op callbacks: 00416690 (xor eax,eax; ret) and 0047d410 (ret).",
-     "// INFERRED names noArguments/noResults from the existing 005b03b0 unit; bodies are exactly the original bytes' behavior."
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// 0055db60 (called from 0055e270): ctor taking (first, second, boost::function-like by value). It stores the table at +0 and",
-     "// clones the stored functor into +8 through table->manage(src, dst, 0); the by-value parameter is destroyed on exit",
-     "// (manage(data, data, 1)). The two leading pointers are unused by the body.",
-     "// The alias to ??0S@@QAE@UArgument@@@Z bound this to 004af9d0 (a 0x14-byte-pop ctor), a collision of analog names."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/util/CompareNames.cpp": {
   "source": "work/native-client/layout/roclib-units/0041faa0.cpp",
@@ -28628,16 +28403,6 @@
    "rebuild/2008-06/native-classes/JointStageEvents.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/SpatialBoxUnionOf.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/SpatialHashHelpers_00659510.cpp",
-   "rebuild/2008-06/native-classes/Exact_PrimitiveGetJoint_005e7ce0.cpp",
-   "rebuild/2008-06/native-classes/SimJobStage2008Ctor.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8world/WorldStep.cpp": {
   "source": "rebuild/2008-06/native-classes/L2_WorldStep_005e9fd0.cpp",
   "build": {
@@ -29716,75 +29481,6 @@
      "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
      "// rebuild/2008-06/layout/evidence.json.",
      "// ============================================================================="
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/G3DArrayVector3Clear.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit550AggregateChunk.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// 2008-06 native RBX::RenderBase AggregateChunk.cpp template members (inactive), the application range 00550000..00554000.",
-     "// Built by tests/record_native_app_unit550.py with the RenderBase library profile of tests/record_native_render_scene.py",
-     "// and tests/record_native_app_unit540_2008.py (/Od /Ob0 /GS plus the Ogre 1.4.5 client headers) against the read-only",
-     "// RenderLib/AggregateChunk2008.h (render-scene owner) and ViewNew/RenderBaseMesh.h (ViewNew owner).",
-     "// No class is declared here and no header is created.",
-     "//",
-     "// Main build (counted when the recorder proves them): explicit instantiations of the COMDAT template members the",
-     "// AggregateChunk.cpp unit (AggregateChunk ctor 00551f30 / dtor 00552160 / renderShadows 00552300) and the Mesh.cpp",
-     "// statics reference, each bound by its original call site in the recorder (the std::set / std::map allocator and",
-     "// _Tree rows the recorder also counts are implicit instantiations of the read-only app-unit540 sources):",
-     "//   G3D::Array<Vector3>::clear              005527b0 (renderShadows 005523f9 on the function-local static shadowVertex",
-     "//                                                     009739bc, Array<Vector3> ctor 00481520 under guard 009739c8)",
-     "//   G3D::Array<unsigned int>::clear         005527d0 (renderShadows 0055236e / 00552533 on shadowIndexArray +0xd8)",
-     "//   G3D::Array<unsigned short>::clear       00552810 (renderShadows 0055237f on shadowIndexArray16 +0xe4)",
-     "//   RenderDevice::sendIndices<unsigned short>(Primitive, const Array<unsigned short>&)",
-     "//                                           00552830 (renderShadows 00552665: push +0xe4, push 2) and its",
-     "//                                           (Primitive, int, const unsigned short*) overload 00552860",
-     "//   G3D::Array<Vector2>::Array()            00551600 (dynamic initializer 007f26e0 on Mesh texCoordArray 00973934)",
-     "//   G3D::Array<Vector2>::init(int, int)     00551620 (00551600: push 0, push 0; resize 0054bda0)",
-     "//   G3D::Array<MeshAlg::Edge / Face>::~Array 005516d0 (ShadowSurface dtor 0054aad1 / 0054aaef, one folded body)",
-     "//   G3D::VAR::VAR(const Array<Vector2>&, VARAreaRef) 00551400 (Mesh.cpp VAR static 00548df7 on texCoordArray",
-     "//                                           00973934, element size 8) and _GLFormat<Vector2>::x 005514a0",
-     "// AggregateChunk::makeMesh 00552270 and renderShadows 00552300 are defined (unguarded) in AggregateChunkBuild2008.cpp;",
-     "// the former NATIVE_APPUNIT550_PENDING copy of both bodies was removed so the two units never define them twice."
-    ]
-   },
-   {
-    "line": 41,
-    "text": [
-     "// 00551730: RenderBase::createMaterial (cdecl, no arguments; callers AggregateChunk ctor 005520b5, Part::getMaterial",
-     "// 004eb190, Decal::getMaterial 004ebe70, 004f1a60 / 004f1c60). Render-mode global 00942ec4 selects the material family:",
-     "// 0 -> new RenderNew::Material (0x18, ctor 007ad960), 1 -> new Render::Material (0x18, ctor 007b80a0), otherwise it",
-     "// throws std::exception(\"Invalid factory type\") (string 0082d058). Name 00942ec4 as declared in CRobloxWndWindow.cpp."
-    ]
-   },
-   {
-    "line": 58,
-    "text": [
-     "// Texture-proxy factories beside createMaterial, same /Od shape and render-mode global 00942ec4 (0 -> RenderNew,",
-     "// 1 -> Render, otherwise std::exception(\"Invalid factory type\"), string 0082d0a0). INFERRED: descriptive names, the ones",
-     "// the callers already declare (ViewRbxGfxConstructor2008.cpp MaterialFactory ctor, ViewNewPartMaterial.cpp,",
-     "// ViewNewSurfaceMaterial2008.cpp); the original names are not in the binary."
-    ]
-   },
-   {
-    "line": 64,
-    "text": [
-     "// 00551920: new RenderNew::TextureProxy (0x60, ctor 00551e30) or Render::TextureProxy (0x54, ctor 00551b30)."
-    ]
-   },
-   {
-    "line": 75,
-    "text": [
-     "// 00551a30: new RenderNew::MegaTextureProxy (0x64, ctor 007ae4b0) or Render::MegaTextureProxy (0x58, ctor 007b8fb0);",
-     "// caller MaterialFactory::MaterialFactory (megaTexture, \"textures\\\\SurfacesStrip.png\")."
     ]
    }
   ]
