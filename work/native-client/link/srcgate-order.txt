@@ -75,7 +75,6 @@ client_rendering_g3d_g3dcpp_BinaryInput.cpp.obj
 client_rendering_g3d_g3dcpp_NetworkDevice.cpp.obj
 client_rendering_g3d_g3dcpp_System.cpp.obj
 client_app_script_LuaAtomicClasses.cpp.obj
-client_app_v8world_RenderBaseMeshShadowVolume.cpp.obj
 client_rendering_g3d_g3dcpp_Vector3.cpp.obj
 client_rendering_appdraw_Draw.cpp.obj
 client_rendering_g3d_glg3dcpp_Texture.cpp.obj
@@ -297,7 +296,6 @@ client_win_LogArchive.cpp.obj
 client_app_util_LogPropertyLine.cpp.obj
 client_rendering_g3d_g3dcpp_Lookup.cpp.obj
 client_app_v8datamodel_LuaPush.cpp.obj
-client_win_MetadataMemberLookup.cpp.obj
 client_app_util_FileVersionInfo.cpp.obj
 client_app_v8datamodel_NamMapDtor.cpp.obj
 client_win_AppStartupState.cpp.obj
@@ -360,7 +358,6 @@ client_rendering_g3d_g3dcpp_Vector3HashTableGet.cpp.obj
 client_app_util_StaticStringQ0adornDtor.cpp.obj
 libraries_crt_operator_new.cpp.obj
 client_app_util_DataLt.cpp.obj
-client_app_util_BoostFunctionManage.cpp.obj
 client_app_util_Boost.cpp.obj
 libraries_boost_libs_thread_src_mutex.cpp.obj
 client_win_CApp.cpp.obj
@@ -431,11 +428,9 @@ libraries_boost_libs_regex_src_cregex.cpp.obj
 libraries_boost_libs_thread_src_recursive_mutex.cpp.obj
 libraries_boost_libs_thread_src_tss_hooks.cpp.obj
 client_app_reflection_BoundProp.cpp.obj
-client_win_CDataModelPropGrid.cpp.obj
 client_app_v8datamodel_CPropGridRefresh.cpp.obj
 client_win_CRobloxWndDoRender.cpp.obj
 client_win_CSelectionCaption.cpp.obj
-client_app_v8datamodel_CWorkspaceSelection.cpp.obj
 client_app_v8datamodel_Camera.cpp.obj
 client_app_v8datamodel_ChangeHistoryService.cpp.obj
 client_app_v8datamodel_ChangeHistorySlotCtors.cpp.obj
@@ -580,7 +575,6 @@ client_app_v8kernel_Link.cpp.obj
 client_app_v8kernel_MaterialFactoryAttributes.cpp.obj
 client_app_v8kernel_Pair.cpp.obj
 client_app_v8kernel_Point.cpp.obj
-client_rendering_renderlib_SceneManagerAggregating.cpp.obj
 client_app_v8kernel_SimBody.cpp.obj
 client_app_v8kernel_StdVectorUShortPushBack.cpp.obj
 client_app_v8kernel_LinkCtorDtor.cpp.obj
@@ -639,8 +633,6 @@ client_app_v8world_RotateJoint.cpp.obj
 client_app_v8world_SimJob.cpp.obj
 client_app_v8world_SimJobStage.cpp.obj
 client_app_v8world_SleepStage.cpp.obj
-client_app_v8world_SpatialBoxUnionOf.cpp.obj
-client_app_v8world_SpatialFilter.cpp.obj
 client_app_v8world_SpatialHash.cpp.obj
 client_app_v8world_SpatialHashGrid.cpp.obj
 client_app_v8world_TreeStage.cpp.obj
@@ -669,7 +661,6 @@ client_network_NetworkAPI.cpp.obj
 client_network_API.cpp.obj
 client_network_NetworkCharacterEventsV3.cpp.obj
 client_network_NetworkSettings.cpp.obj
-client_network_Peer.cpp.obj
 client_network_Player.cpp.obj
 client_network_PlayerTemplates.cpp.obj
 client_network_BaseCtor.cpp.obj
@@ -712,12 +703,9 @@ libraries_boost_libs_regex_src_instances.cpp.obj
 client_rbxview_BrickMesh.cpp.obj
 client_rbxview_ClassStaticsView.cpp.obj
 client_rbxview_FileMesh.cpp.obj
-client_rbxview_Mesh.cpp.obj
 client_rbxview_PBBMesh.cpp.obj
 client_rbxview_Part.cpp.obj
 client_rbxview_QuadVolume.cpp.obj
-client_rbxview_RenderBaseMeshLifetime.cpp.obj
-client_rbxview_ShadowSurface.cpp.obj
 client_rbxview_TorsoMesh.cpp.obj
 client_rbxview_WedgeMesh.cpp.obj
 client_rbxview_SignalSlotWrapper.cpp.obj
@@ -819,7 +807,6 @@ client_rendering_rbxogre_StdMap.cpp.obj
 client_rendering_rbxogre_StdMedianFloat.cpp.obj
 client_rendering_rbxogre_StdAdjustHeap8ByteElement.cpp.obj
 client_rendering_rbxogre_StdVectorOgreVector3InsertN.cpp.obj
-client_rendering_renderlib_AggregatingSceneManagerOptimize.cpp.obj
 client_rendering_renderlib_AggregatingSceneManager.cpp.obj
 client_rendering_renderlib_Clusterer.cpp.obj
 client_rendering_renderlib_ElementVector.cpp.obj
@@ -827,7 +814,6 @@ client_rendering_renderlib_RenderSceneVertexList.cpp.obj
 client_rendering_renderlib_Material.cpp.obj
 client_rendering_renderlib_Mesh.cpp.obj
 client_rendering_renderlib_PlayerLighting.cpp.obj
-client_rendering_renderlib_RenderBaseMeshMethods.cpp.obj
 client_rendering_renderlib_RenderMaterialNew.cpp.obj
 client_rendering_renderlib_RenderNew.cpp.obj
 client_rendering_renderlib_RenderScene.cpp.obj
@@ -837,7 +823,6 @@ client_rendering_renderlib_TextureProxyRender.cpp.obj
 client_rendering_renderlib_ContainerHelpers.cpp.obj
 client_rendering_renderlib_DepthBlur.cpp.obj
 client_rendering_renderlib_VARAreaRef.cpp.obj
-client_rendering_renderlib_G3DArrayVector3Clear.cpp.obj
 client_app_v8datamodel_OgreQuaternionMethods.cpp.obj
 client_win_LDrawPart.cpp.obj
 client_rendering_rbxogre_OgreGeometryContext.cpp.obj
@@ -888,7 +873,6 @@ client_win_ObjectBrowser.cpp.obj
 client_app_v8datamodel_FactoryProductScriptCtor.cpp.obj
 client_win_RBXImage.cpp.obj
 client_win_Roblox.cpp.obj
-client_win_RobloxDoc.cpp.obj
 client_win_RobloxReportView.cpp.obj
 client_win_RobloxView.cpp.obj
 client_win_RobloxWnd.cpp.obj
