@@ -28,6 +28,8 @@
 #include "tool/SurfaceTools.h"
 #include "tool/BasicMouseTools.h"
 #include "tool/FlatTool.h"
+#include <boost/shared_ptr.hpp>
+#include "LocalBackpack2008/LocalBackpack2008.h"
 
 namespace RBX
 {
@@ -838,4 +840,86 @@ namespace RBX
 	template bool TToolVerb<GrabTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<HammerTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<LaserTool, RunStateVerb>::isChecked() const;
+}
+
+struct CountBase
+{
+	virtual void dispose() = 0;
+	virtual void destroy() = 0;
+	long use_count_;
+	long weak_count_;
+
+	void weak_release()
+	{
+		if (_InterlockedDecrement(&weak_count_) == 0)
+			destroy();
+	}
+
+	void release()
+	{
+		if (_InterlockedDecrement(&use_count_) == 0)
+		{
+			dispose();
+			weak_release();
+		}
+	}
+};
+
+struct SharedCount
+{
+	CountBase* pi;
+
+	SharedCount() : pi(0) {}
+
+	~SharedCount()
+	{
+		if (pi)
+			pi->release();
+	}
+};
+
+struct SharedPartPtr
+{
+	void* px;
+	SharedCount pn;
+};
+
+struct PartInstance;
+
+struct PartHolder
+{
+	char pad0[0x1a0];
+	void* part;
+	SharedCount partCount;
+};
+
+struct PartArg
+{
+	char pad0[0x148];
+	PartInstance* part;
+};
+
+extern "C" SharedPartPtr* fn_00618a40(SharedPartPtr* ret, PartInstance* p) throw(...);
+
+namespace RBX
+{
+	extern void fn_00642fc0();
+}
+
+namespace RBX
+{
+	void Tool::sub_005fd3d0()
+	{
+		fn_00642fc0();
+	}
+}
+
+namespace RBX
+{
+	void LocalBackpack::cycleUp() {}
+}
+
+namespace RBX
+{
+	void LocalBackpack::cycleDown() {}
 }

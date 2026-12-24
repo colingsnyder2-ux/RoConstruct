@@ -11,11 +11,6 @@ namespace RBX
 {
 	namespace Network
 	{
-		// both Instance pointers converted to DescribedBase (NULL-checked +0x14). Bound by resolvePendingBindings 004a9250.
-		void IdSerializer::setRefValue(WaitItem& wi, Instance* instance) // 004a6de0
-		{
-			wi.desc->setRefValue(wi.instance.get(), instance);
-		}
 
 		void StringReceiver::receive(RakNet::BitStream& stream, std::string& value) // 004a6e20
 		{
@@ -45,153 +40,12 @@ namespace RBX
 			value = &Name::declare(s.c_str(), -1); // 00553f90
 		}
 
-		// 004a6f70 on scopeNames' StringReceiver (+0x130 + 0xe24 = +0xf54), Name::getNullName 00554270, then
-		// BitStream::ReadBits 004a5210 (24 bits, right-aligned). 2008 throws on a short read: string 00823e90
-		// "BitStream >> RBX::Guid::Data failed" (std::runtime_error, throw info 008d1bc8).
-		void IdSerializer::deserializeId(RakNet::BitStream& stream, Guid::Data& id)
-		{
-			scopeNames.receive(stream, id.scope);
-			if (id.scope != &Name::getNullName())
-			{
-				id.index = 0;
-				if (!stream.ReadBits((unsigned char*)&id.index, 24))
-					throw std::runtime_error("BitStream >> RBX::Guid::Data failed");
-			}
-			else
-			{
-				id.index = 0;
-			}
-		}
-
-		bool StringSender::trySend(RakNet::BitStream& stream, const std::string& value) // 004a7ba0
-		{
-			if (value == "")
-			{
-				stream.Write((unsigned char)0);
-				return true;
-			}
-
-			std::map<std::string, unsigned char>::const_iterator iter = dictionary.find(value);
-
-			if (iter == dictionary.end())
-			{
-				return false;
-			}
-			else
-			{
-				stream.Write(iter->second);
-				return true;
-			}
-		}
-
-		// erased afterwards (map erase(key) 004a7d30) and lastIndex advances last.
-		void StringSender::send(RakNet::BitStream& stream, const std::string& value) // 004a7e20
-		{
-			if (value == "")
-			{
-				stream.Write((unsigned char)0);
-				return;
-			}
-
-			std::pair<std::map<std::string, unsigned char>::iterator, bool> pair = dictionary.insert(
-			    std::pair<const std::string, unsigned char>(value, (unsigned char)lastIndex)); // 004a7a30
-
-			if (!pair.second)
-			{
-				stream.Write(pair.first->second);
-			}
-			else
-			{
-				dictionary.erase(strings[lastIndex]);
-				strings[lastIndex] = value;
-
-				stream.Write((unsigned char)(lastIndex | 0x80));
-				stream << value; // 004a6560
-				lastIndex = lastIndex % 127 + 1;
-			}
-		}
-
-		// (two NULL-checked +-0x14 adjustments before descriptor slot 0x1c getStringValue), then send 004a7e20.
-		void StringSender::serializeString(
-		    const Reflection::ConstProperty& property, RakNet::BitStream& bitStream) // 004a83e0
-		{
-			const Instance* instance = static_cast<const Instance*>(property.getInstance());
-			const Reflection::PropertyDescriptor& desc = property.getDescriptor();
-
-			std::string value = desc.getStringValue(instance);
-			send(bitStream, value);
-		}
-
-		void IdSerializer::serializeId(RakNet::BitStream& stream, const Instance* instance)
-		{
-			if (instance)
-			{
-				// INFERRED: the 2008 getGuid() registers first (util/GuidItem.h proposal); registerGuid is non-const.
-				const_cast<Instance*>(instance)->registerGuid();
-				Guid::Data id;
-				instance->getGuid().extract(id);
-				scopeNames.send(stream, id.scope->name);
-				stream.WriteBits((unsigned char*)&id.index, 24);
-			}
-			else
-			{
-				scopeNames.send(stream, Name::getNullName().name);
-			}
-		}
-
-		// to Instance, then serializeId 004a8ae0.
-		void IdSerializer::serializeRef(
-		    const Reflection::ConstProperty& property, RakNet::BitStream& bitStream) // 004a8b90
-		{
-			const Reflection::RefPropertyDescriptor& prop =
-			    static_cast<const Reflection::RefPropertyDescriptor&>(property.getDescriptor());
-			serializeId(bitStream, (Instance*)prop.getRefValue(property.getInstance()));
-		}
-
 		// BLOCKED: both bodies call the static GuidItem<Instance> registry lookup 0049ba80 (cdecl, ret 0: returns true
 		// with NULL for the null scope Name 00554270, else locks the registry mutex at singleton 009705e8 +0x20 and finds
 		// the Guid::Data), which core util/GuidItem.h does not declare. Proposal: declare it there as
 		// `static bool lookupByGuid(const Guid::Data& id, T*& item); // INFERRED: 0049ba80` (placeholder name, the
 		// setGuid pattern); this guard's spelling of the call follows that proposal.
 
-		bool IdSerializer::deserializeInstanceRef(RakNet::BitStream& stream, Instance*& instance, Guid::Data& id)
-		{
-			deserializeId(stream, id);
-			return GuidItem<Instance>::lookupByGuid(id, instance);
-		}
-
-		void IdSerializer::resolvePendingBindings(Instance* instance, Guid::Data id)
-		{
-			std::map<Guid::Data, std::vector<WaitItem> >::iterator iter = waitItems.find(id);
-			if (iter != waitItems.end())
-			{
-				std::for_each(
-				    iter->second.begin(), iter->second.end(), boost::bind(&IdSerializer::setRefValue, _1, instance));
-				waitItems.erase(iter);
-			}
-		}
-
-		void IdSerializer::deserializeRef(Reflection::Property& property, RakNet::BitStream& stream)
-		{
-			Guid::Data id;
-			deserializeId(stream, id);
-
-			if (Instance* instance = static_cast<Instance*>(property.getInstance()))
-			{
-				const Reflection::RefPropertyDescriptor& desc =
-				    static_cast<const Reflection::RefPropertyDescriptor&>(property.getDescriptor());
-				Instance* target;
-				if (GuidItem<Instance>::lookupByGuid(id, target))
-				{
-					desc.setRefValue(instance, target);
-				}
-				else
-				{
-					WaitItem item = {&desc, shared_from(instance)};
-					waitItems[id].push_back(item);
-				}
-			}
-		}
 	}
 }
 

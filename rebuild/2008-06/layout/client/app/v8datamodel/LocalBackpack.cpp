@@ -82,11 +82,6 @@ namespace RBX
 	// original 5-byte jmp; the name is not in the identity registry, so the member is kept as sub_005fd3d0.
 	extern void fn_00642fc0();
 
-	void Tool::sub_005fd3d0()
-	{
-		fn_00642fc0();
-	}
-
 	// 0097b7e0
 	extern "C"
 	{
@@ -179,7 +174,4 @@ namespace RBX
 		} while ((int)desiredState != (int)backendToolState);
 	}
 
-	void LocalBackpack::cycleUp() {}
-
-	void LocalBackpack::cycleDown() {}
 }
