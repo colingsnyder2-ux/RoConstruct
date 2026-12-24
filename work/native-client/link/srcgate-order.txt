@@ -401,7 +401,6 @@ client_app_util_ImageContentRegistration.cpp.obj
 client_app_util_IndexBox.cpp.obj
 client_app_util_isDenormal.cpp.obj
 client_app_util_IostreamsCopyImplReferenceWrapper.cpp.obj
-client_app_v8datamodel_LocalBackpack_scrollRight_scrollLeft.cpp.obj
 client_app_util_LDraw2Lua.cpp.obj
 client_app_util_LDrawModel.cpp.obj
 client_app_util_HttpNegotiation_negotiate.cpp.obj
