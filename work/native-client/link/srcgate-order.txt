@@ -115,7 +115,6 @@ client_network_NetworkPhysicsSenders.cpp.obj
 client_app_util_ContentProviderAssetFolder.cpp.obj
 client_app_util_RunServiceMethods.cpp.obj
 libraries_crt_StdSet_int.cpp.obj
-client_rbxview_ViewRbxGfxConstructor.cpp.obj
 client_rbxview_createClothed.cpp.obj
 client_rendering_g3d_glg3dcpp_Sky.cpp.obj
 client_rbxview_PartChunkMethods.cpp.obj
@@ -337,7 +336,6 @@ client_network_PeerUpdate.cpp.obj
 client_network_raknet30_source_PluginInterface_ctor.cpp.obj
 libraries_scintilla_CTempBufferMethods.cpp.obj
 client_app_v8datamodel_R2_RunServiceDescriptor.cpp.obj
-client_app_reflection_RefPropDescriptor.cpp.obj
 client_app_reflection_RefPropDescriptorMembers.cpp.obj
 client_app_reflection_ReflectionRegistry.cpp.obj
 client_app_v8datamodel_ReflectionTypeSingletonLeftovers.cpp.obj
@@ -360,9 +358,7 @@ client_rendering_rbxogre_V3_bevelPlain.cpp.obj
 client_app_humanoid_Moving_baseStep.cpp.obj
 client_rendering_g3d_g3dcpp_Vector3Subtract.cpp.obj
 client_rbxview_ViewNewCharacterMeshTables.cpp.obj
-client_rbxview_ViewNewVolumes.cpp.obj
 client_rbxview_SphereMesh.cpp.obj
-client_rbxview_ViewRbxGfxDescendant.cpp.obj
 libraries_crt_WinOstream.cpp.obj
 client_app_v8datamodel_WorkspaceStatsNativeUnit.cpp.obj
 client_app_util_XBoolItem.cpp.obj
@@ -543,7 +539,6 @@ client_app_v8datamodel_PhysicsService.cpp.obj
 client_app_v8datamodel_PlayerController_onEvent.cpp.obj
 client_network_PlayerServiceFinds.cpp.obj
 client_app_v8datamodel_DataModel_onDescendentAdded.cpp.obj
-client_app_v8datamodel_StdUninitCopy_FunctionRequestResult.cpp.obj
 client_app_v8datamodel_StdUninitFillN.cpp.obj
 client_app_v8datamodel_RBX_create.cpp.obj
 client_app_v8datamodel_RBX_find.cpp.obj
@@ -669,7 +664,6 @@ client_app_v8world_IMoving.cpp.obj
 client_app_v8world_CellRange_shiftLevel.cpp.obj
 client_app_v8world_Joint.cpp.obj
 client_app_v8world_JointBuilder.cpp.obj
-client_app_v8world_JointStageEvents.cpp.obj
 client_app_v8world_JointStageOrdering.cpp.obj
 client_app_v8world_JointStage.cpp.obj
 client_app_v8world_LeavesBlockBlockContact.cpp.obj
@@ -731,7 +725,6 @@ client_network_ReplicatorReceive.cpp.obj
 client_network_Replicator__0049f200.cpp.obj
 client_app_util_Iterator_notEqual.cpp.obj
 client_network_RoundRobinPhysicsSender.cpp.obj
-client_app_reflection_RefPropDescriptor_JointPart.cpp.obj
 client_app_reflection_RefPropDescriptor_Instances.cpp.obj
 client_network_Streaming.cpp.obj
 client_network_StreamingExtraA.cpp.obj
@@ -802,7 +795,6 @@ client_rendering_g3d_g3dcpp_Line.cpp.obj
 client_rendering_g3d_g3dcpp_LineSegment.cpp.obj
 client_rendering_g3d_g3dcpp_Log.cpp.obj
 client_rendering_g3d_g3dcpp_Matrix3.cpp.obj
-client_rbxview_ViewRbxGfx_dtor.cpp.obj
 client_rendering_g3d_g3dcpp_Matrix4.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlg.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgAdjacency.cpp.obj
@@ -830,7 +822,6 @@ client_rendering_g3d_g3dcpp_Vector4.cpp.obj
 client_rbxview_BevelMesh.cpp.obj
 client_rbxview_CylinderMesh.cpp.obj
 client_rbxview_HeadMesh.cpp.obj
-client_rbxview_ViewRbxGfxLighting.cpp.obj
 client_rbxview_ViewRbxGfxSkybox.cpp.obj
 client_rbxview_MeshFactory_PBBMesh_get.cpp.obj
 client_rendering_g3d_glg3dcpp_DDSTexture.cpp.obj
