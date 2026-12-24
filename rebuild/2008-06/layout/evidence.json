@@ -15218,53 +15218,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/ViewTemplates.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit4D4ViewTemplates.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// Inactive 2008-06 native template rows of the ViewRbxGfx unit (ViewNew/ViewRbxGfx.cpp, original 004d6f50..004d8000+)",
-     "// inside the application range 004d4000..004d8000, recorded by tests/record_native_app_unit4d4.py.",
-     "// Built against the read-only native RenderLib/ViewNew2008.h / ViewBase2008.h (render-scene owner) and",
-     "// v8tree/Instance.h (core owner) with the ViewRbxGfx unit profile of tests/record_native_render_scene.py (document-swap",
-     "// flags, VS2008 RTM 21022, /fp:fast). The ViewRbxGfx members themselves are recovered by the render-scene recorder;",
-     "// this unit holds only explicit instantiations of the templates the unit emits (row evidence in the recorder)."
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// The ViewBase auto_ptr members (+0x4 sceneManager, +0x10 materialFactory): their out-of-line destructors are the",
-     "// unwind actions of the ViewRbxGfx ctor (funclets 007c9c96 / 007c9cb7)."
-    ]
-   },
-   {
-    "line": 20,
-    "text": [
-     "// The ViewRbxGfx ctor binds invalidateLighting(bool) (Lighting::event_LightingChanged) and",
-     "// onWorkspaceDescendentAdded(shared_ptr<Instance>) (the workspace descendant visit and Instance::event_descendentAdded)",
-     "// to `this`: the functor types are the RTTI type descriptors 00940b90 / 00940c30 compared by the managers."
-    ]
-   },
-   {
-    "line": 31,
-    "text": [
-     "// workspace->visitDescendents(boost::bind(&ViewRbxGfx::onWorkspaceDescendentAdded, this, _1)) in the ctor (004d9bba)."
-    ]
-   },
-   {
-    "line": 34,
-    "text": [
-     "// boost::any holding a boost::function<void(bool)> (vtable 00826bd4): the signal slot of the Lighting-changed connection."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/humanoid/FallingDown.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/Inferred_00666da0.cpp",
@@ -15305,7 +15258,6 @@
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ScriptMouseCommand.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_007f8f70.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
@@ -15316,6 +15268,11 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_007f8f70.cpp",
+   "rebuild/2008-06/native-classes/ScriptMouseCommandBodies2008.cpp",
+   "rebuild/2008-06/native-classes/ScriptMouseCommandCtor.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/DocumentInitialize.cpp": {
@@ -27085,53 +27042,6 @@
    "rebuild/2008-06/native-classes/AdornRbxGfxCtor.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ScriptMouseCommandMethods.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native RBX::ScriptMouseCommand destructor (inactive), flags copied from Mouse.cpp (same subsystem)."
-    ]
-   },
-   {
-    "line": 9,
-    "text": [
-     "// 00642fc0 (registry func_00642fc0): RTTI of the vtables it stores (0084a894 / 0084a87c) is",
-     "// .?AVScriptMouseCommand@RBX@@; its deleting destructor is 006430c0 (vtable slot 0084a8c4). The inline",
-     "// Mouse::setCommand(NULL) is the +0x164 store, SignalSource::disconnect_all_slots 0056bd60 runs on the Mouse's",
-     "// SignalSource base (+0x14), then ~shared_ptr<Mouse> and ~MouseCommand 00615780."
-    ]
-   },
-   {
-    "line": 20,
-    "text": [
-     "// 00643070 (registry func_00643070; ScriptMouseCommand vtable 0084a894 slot at 0084a8cc, the MouseCommand",
-     "// getCursorId slot beside getCursorName 005a0f80): returns mouse (+0x1c)->getIcon() (Mouse::getIcon 00642f80,"
-    ]
-   },
-   {
-    "line": 28,
-    "text": [
-     "// 00643090 (registry func_00643090; ScriptMouseCommand vtable 0084a894 slots 2/3, onMouseHover and onMouseIdle fold to"
-    ]
-   },
-   {
-    "line": 40,
-    "text": [
-     "// 006430a0 (registry func_006430a0; slots 1/5 here and ToolMouseCommand 0084183c slot 5; onMouseDown, onMouseUp and",
-     "// onPeekKeyDown fold to it): mouse->update(uiEvent) (call 0064e660), return this."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/ScriptMouseCommandBodies2008.cpp",
-   "rebuild/2008-06/native-classes/ScriptMouseCommandCtor.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/StdUninitFillN.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
@@ -31418,7 +31328,8 @@
    "rebuild/2008-06/native-classes/ViewRbxGfxDescendant2008.cpp",
    "rebuild/2008-06/native-classes/ViewRbxGfxConstructor2008.cpp",
    "rebuild/2008-06/native-classes/ViewRbxGfxLighting2008.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_Matrix3ExtraA.cpp"
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_Matrix3ExtraA.cpp",
+   "rebuild/2008-06/native-classes/AppUnit4D4ViewTemplates.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfxExplosion.cpp": {

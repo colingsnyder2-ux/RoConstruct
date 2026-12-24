@@ -54,6 +54,8 @@
 #include "ViewNew/WedgeMesh.h"
 #include "ViewNew/HeadMesh.h"
 #include "ViewNew/TorsoMesh.h"
+#include "v8tree/Instance.h"
+#include <memory>
 
 // INFERRED: path-helper spellings; original direct callees 0055d0b0/0055c4c0.
 namespace RBX
@@ -364,3 +366,18 @@ template class boost::function2<void,std::basic_string<char,std::char_traits<cha
 template class boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool),std::allocator<void> >;
 template class boost::signal0<void,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(void),std::allocator<void> > >;
 template class boost::signal2<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool),std::allocator<void> > >;
+
+typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx, bool>,
+    boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > >
+    InvalidateLightingBind;
+typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx, boost::shared_ptr<RBX::Instance> >,
+    boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > >
+    DescendantAddedBind;
+
+template std::auto_ptr<RBX::RenderBase::SceneManager>::~auto_ptr();
+template std::auto_ptr<RBX::ViewNew::MaterialFactory>::~auto_ptr();
+template struct boost::detail::function::functor_manager<InvalidateLightingBind, std::allocator<boost::function_base> >;
+template struct boost::detail::function::functor_manager<DescendantAddedBind, std::allocator<boost::function_base> >;
+template void RBX::Instance::visitDescendents<DescendantAddedBind>(DescendantAddedBind) const;
+template class boost::any::holder<boost::function<void(bool)> >;
+template boost::any::any(const boost::function<void(bool)>&);
