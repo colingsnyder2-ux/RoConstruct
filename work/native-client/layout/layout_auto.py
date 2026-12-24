@@ -61,6 +61,9 @@ def apply(op):
         run(sys.executable, str(HERE / 'layout_merge.py'), op['into'], op['from'])
     elif op['op'] == 'text':
         (L / op['into']).write_bytes(Path(op['text']).read_bytes())
+        if op.get('flags'):
+            ev = json.loads((L / 'evidence.json').read_text(encoding='utf-8')); ev.setdefault('rebuild/2008-06/layout/' + op['into'], {}).setdefault('build', {})['flags'] = op['flags']
+            (L / 'evidence.json').write_text(json.dumps(ev, indent=1), encoding='utf-8', newline='\r\n')
     elif op['op'] == 'split':
         for x in op['parts']:
             if x['rest']: (L / x['from']).write_bytes(Path(x['rest']).read_bytes())
