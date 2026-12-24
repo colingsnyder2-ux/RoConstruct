@@ -15595,54 +15595,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CRobloxWndRenderSettings.cpp": {
-  "source": "rebuild/2008-06/native-classes/CRobloxWndRenderSettings.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// CRobloxWnd render-quality throttle (2008-06 native, inactive). Layout: native-headers/CRobloxView.h. A separate unit",
-     "// from CRobloxWndWindow.cpp because v8datamodel/Workspace.h (donor util/UIEvent.h through gui/GuiEvent.h) cannot be",
-     "// included beside util/DxUserInput.h (util/UIEvent2008.h), which that unit needs."
-    ]
-   },
-   {
-    "line": 19,
-    "text": [
-     "// INFERRED: the global CRITICAL_SECTION at 0096df6c (static init/term 007ef980 / 007faf20) that AdjustThrottle 0045ba60",
-     "// takes around the pendingThrottle store. CRobloxWndThrottle.cpp defines it in an anonymous namespace; proposal there:",
-     "// give it external linkage so both bodies of the original unit share the one object."
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// 0045c890 (registry placeholder func_0045c890; CRobloxView.h name sub_0045c890, called by handle(0) 0045cba0 after",
-     "// sub_0045beb0 and by setDataModel 0045f7b0): consume the throttle AdjustThrottle stored (666.0, double 008199d0,",
-     "// means none pending), then under the DataModel lock scale the view's shading quality and mesh detail (ViewBase",
-     "// slots 2 / 3: 0.8f below -0.01, `x * 1.05f + 1` above 0.002), clamp them to the RenderSettings ranges (+0x144..+0x150)",
-     "// and hand them to ViewBase::updateSettings (slot 4) with the shadow flag 0096de64 and the camera-to-focus distance.",
-     "// Shadows are switched off for the OpenGL / Direct3D9 modes (3 / 4) when the Ogre render system lacks vertex programs",
-     "// (RSC_VERTEX_PROGRAM 0x200 of the capabilities at RenderSystem +0x64).",
-     "// `const G3D::CoordinateFrame&` local before the focus operand, and the view tested through its smart pointer's",
-     "// get() == NULL (the target's `mov eax,[esi+0xb0]; test eax,eax`). Rejected earlier: a `RBX::ViewBase* view` local",
-     "// (776 B), a named CoordinateFrame value local (786 B, operator- inlined), a scoped_ptr bool test of +0xb0 (no change)."
-    ]
-   },
-   {
-    "line": 47,
-    "text": [
-     "// INFERRED: 0xb0 holds the RBX::ViewBase in a std::auto_ptr (CRobloxView.h types it void*; proposal for its owner:",
-     "// RobloxWnd.cpp tests `m_unk0xa8.get() == NULL`). The cast stands in for that member type until the header has it.",
-     "// The target reloads the member before every use, so no local copy is kept."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CRobloxApp.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
@@ -34371,9 +34323,8 @@
   }
  },
  "rebuild/2008-06/layout/client/win/CRobloxWndDoRender.cpp": {
-  "source": "rebuild/2008-06/native-classes/CRobloxWndDoRender.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": [
    {
@@ -34396,6 +34347,10 @@
      "// 0045e5a6 calls the same slot again and uses the result directly (no +0x108), as run (0045bc80) does."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/CRobloxWndDoRender.cpp",
+   "rebuild/2008-06/native-classes/CRobloxWndRenderSettings.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CSelectionCaption.cpp": {
