@@ -20522,7 +20522,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/win/CMainFrameIcons.cpp": {
-  "source": "rebuild/2008-06/native-classes/CMainFrameIcons.cpp",
   "build": {
    "flags": "/Gy /O2 /GS- /EHsc /MD /arch:SSE2 /D_AFXDLL /D_XTP_STATICLINK /D_DLL /D_LIB /I{headers}/../native-classes/vendor/_patched/xtp-11.2.2-lib-imports /I{libs}/xtp-11.2.2 /I{libs}/xtp-11.2.2/Source /I{libs}/mfc-9.0/atlmfc/include"
   },
@@ -20553,6 +20552,11 @@
      "// 0042f290 SetIcon, 0042f380 InitializeIcons, 0042f490 InitializeAllIcons: bodies as the server-exact mined unit roc_claudeM_55bb15a72a4fb4db"
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/CMainFrameIcons.cpp",
+   "rebuild/2008-06/gated-sources/layout_n261_client_app_v8datamodel_AddrRange_00432000_00433fff.cpp",
+   "rebuild/2008-06/native-classes/CMainFrameColorSelection.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8tree/CRenderSettingsSingletonState.cpp": {
@@ -26477,40 +26481,6 @@
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CMainFrameMethods.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// =============================================================================",
-     "// AddrRange_00432000-00433fff.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AddrRange_00432000-00433fff.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_n261_client_app_v8datamodel_AddrRange_00432000_00433fff.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameColorSelection.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CRobloxDocMethods.cpp": {
