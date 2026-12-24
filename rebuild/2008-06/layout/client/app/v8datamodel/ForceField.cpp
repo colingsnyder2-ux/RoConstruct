@@ -10,33 +10,12 @@
 #include "v8datamodel/Camera.h"
 #include "util/Object.h"
 #include "v8datamodel/ModelInstance.h"
+#include "reflection/reflection.inl"
+#include "v8tree/Service.inl"
 
 namespace RBX
 {
 	char sForceField[] = "ForceField"; // 0095c3a8 (.data; doDeclare 005bf9c0, classDescriptor 005c0400)
-
-	// Template members the shared headers only declare (same definitions as Explosion.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	// 005c0400: the Described<ForceField, sForceField, FactoryProduct<...> >::classDescriptor row called by the
 	// 005c3ca0 class-registration constructor (same static-local ClassDescriptor(parent, name) shape as the other
@@ -121,72 +100,6 @@ namespace RBX
 		}
 
 		rendered = true;
-	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-
-	template<class Class>
-	size_t ServiceProvider::doGetClassIndex()
-	{
-		static size_t index = newIndex();
-		return index;
-	}
-
-	template<class Class>
-	void ServiceProvider::callDoGetClassIndex()
-	{
-		doGetClassIndex<Class>();
-	}
-
-	template<class Class>
-	size_t ServiceProvider::getClassIndex()
-	{
-		static boost::once_flag flag = BOOST_ONCE_INIT;
-		boost::call_once(&callDoGetClassIndex<Class>, flag);
-		return doGetClassIndex<Class>();
-	}
-
-	template<class Class>
-	Class* ServiceProvider::find() const
-	{
-		size_t index = getClassIndex<Class>();
-		Class* service;
-		if (index + 1 > serviceArray.size())
-		{
-			serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
-			service = NULL;
-		}
-		else
-		{
-			service = static_cast<Class*>(serviceArray[index].get());
-			if (service != NULL)
-				return service;
-		}
-		boost::shared_ptr<Instance> item = findServiceByClassName(Class::className());
-		if (!item)
-			return NULL;
-		service = static_cast<Class*>(item.get());
-		serviceArray[index] = item;
-		return service;
-	}
-
-	template<class Class>
-	Class* ServiceProvider::create() const
-	{
-		Class* service = find<Class>();
-		if (service == NULL)
-		{
-			boost::shared_ptr<Class> value = Creatable<Instance>::create<Class>();
-			service = value.get();
-			size_t index = getClassIndex<Class>();
-			serviceArray[index] = value;
-			service->setParent(const_cast<ServiceProvider*>(this));
-		}
-		return service;
 	}
 
 	template ControllerService* ServiceProvider::find<ControllerService>() const;

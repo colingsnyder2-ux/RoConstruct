@@ -15,6 +15,7 @@
 #include "util/Name.h"
 #include "StandardVerbs.h"
 #include "tool/DecalTool.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
@@ -240,28 +241,6 @@ namespace RBX
 	}
 
 	const char sTool[] = "Tool"; // 008416d0 (classDescriptor 005c3810, constructor setName)
-
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	// INFERRED: prop_Grip and the four event_* descriptors have external linkage (ToolEvents.cpp, same original unit, references them by name).
 	// Dynamic initializers 007f7640, 007f76a0, 007f7700, 007f7760, 007f77c0, 007f7820, 007f7880, 007f78e0, 007f7910,

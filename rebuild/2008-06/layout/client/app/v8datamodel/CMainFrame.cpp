@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "CMainFrame.h"
 #include "CRobloxControlColorSelector.h"
 #include "v8datamodel/ToolsPart.h"
@@ -21,6 +20,7 @@
 #include "v8datamodel/HistoryRecord.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "v8tree/Instance.h"
+#include "util/Object.inl"
 
 namespace RBX
 {
@@ -33,12 +33,6 @@ namespace RBX
 		return boost::shared_ptr<Hat>(new Hat(), Creatable<Instance>::Deleter());
 	}
 
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
 }
 
 template RBX::Reflection::EnumPropDescriptor<class RBX::Camera, enum RBX::Camera::CameraType>::EnumPropDescriptor(

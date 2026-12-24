@@ -8,33 +8,11 @@
 #include <string>
 #include <vector>
 #include "util/Object.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
 	extern char sSky[]; // 00955bd4 (classDescriptor 005eb290)
-
-	// Template members the shared headers only declare (same definitions as Team.cpp / DecalBases.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	// testImage body here is INFERRED from the three size-compare throws in 005eaef0 (width, height, channels vs the first image).
 
@@ -104,12 +82,6 @@ namespace RBX
 	Reflection::BoundProp<bool, 1> Sky::prop_CelestialBodiesShown(
 	    "CelestialBodiesShown", "Appearance", &Sky::drawCelestialBodies, Reflection::PropertyDescriptor::STANDARD);
 
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
 }
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sky, RBX::Instance, RBX::sSky>::Creator::create()
@@ -117,7 +89,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sky, RBX::Insta
 
 namespace RBX
 {
-
 	Sky::Sky() : drawCelestialBodies(true), numStars(3000)
 	{
 		setName("Sky");

@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include <string>
 #include <new>
 #include <stdlib.h>

@@ -25,6 +25,8 @@
 #include <algorithm>
 #include "v8datamodel/PVInstance.h"
 #include "util/Object.h"
+#include "util/Object.inl"
+#include "reflection/type.inl"
 
 // 005a4af0
 template boost::shared_ptr<RBX::Stats::TypedStatsItem<int> > RBX::Creatable<RBX::Instance>::create<
@@ -67,25 +69,6 @@ extern "C" Iter* __fastcall fn_00542710(Iter* self, int unusedEdx)
 
 namespace RBX
 {
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	const Name& FactoryProduct<Class, DerivedClass, ClassName>::className()
-	{
-		return Name::declare<ClassName>();
-	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::Creator::Creator()
-	{
-		getCreators()[&className()] = this;
-		isConstructed = 666;
-	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::Creator::~Creator()
-	{
-		getCreators().erase(&className());
-	}
-
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator
 	    FactoryProduct<Class, DerivedClass, ClassName>::creator;
@@ -394,12 +377,6 @@ namespace RBX
 	char sModel[] = "Model";
 
 	// Template members the shared headers only declare (same definitions as Feature.cpp / Hopper.cpp).
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	} // 00584c10
 
 	// DescribedCreatable(Arg0Type) 00585520 is defined inline by reflection/reflection.h (an out-of-line copy here is C2995).
 
@@ -786,15 +763,6 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		template<class T>
-		T Value::get() const
-		{
-			if (isType<T>())
-				return boost::any_cast<const T&>(value);
-			Value copy(*this);
-			return copy.convert<T>();
-		}
-
 		template G3D::CoordinateFrame Value::get<G3D::CoordinateFrame>() const;
 	}
 }
@@ -823,16 +791,6 @@ template class std::allocator<
 template class std::allocator<std::pair<RBX::Name const* const, RBX::ICreator const*> >;
 template class std::vector<RBX::IModelModifier*, std::allocator<RBX::IModelModifier*> >;
 template class std::vector<RBX::Primitive const*, std::allocator<RBX::Primitive const*> >;
-
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ModelInstance, RBX::PVInstance,
     RBX::sModel>::Creator::create() const;

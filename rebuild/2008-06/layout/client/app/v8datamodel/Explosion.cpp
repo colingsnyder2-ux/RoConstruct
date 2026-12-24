@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "v8datamodel/Explosion.h"
 
 #include "v8datamodel/PartInstance.h"
@@ -17,32 +16,12 @@
 #include <boost/thread/tss.hpp>
 #include "reflection/signal.h"
 #include "v8tree/Instance.h"
+#include "reflection/reflection.inl"
+#include "reflection/signal.inl"
 
 namespace RBX
 {
 	char sExplosion[] = "Explosion";
-
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	Explosion::Explosion() : blastRadius(4.0f), blastPressure(500000.0f), age(0.0f)
 	{
@@ -69,32 +48,6 @@ Thunk_0062a290::~Thunk_0062a290() {}
 
 namespace RBX
 {
-	namespace Reflection
-	{
-		template<class S>
-		SignalDescImpl<2, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper) : wrapper(wrapper)
-		{
-		}
-
-		template<class S>
-		void SignalDescImpl<2, S>::GenericSlotAdapter::operator()(
-		    typename boost::function_traits<S>::arg1_type a, typename boost::function_traits<S>::arg2_type b)
-		{
-			std::vector<boost::any> args(2);
-			args[0] = a;
-			args[1] = b;
-			wrapper->execute(args);
-		}
-
-		template<class S>
-		boost::signals::connection SignalDescImpl<2, S>::connectGeneric(
-		    SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
-		{
-			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(
-			    GenericSlotAdapter(wrapper), pos);
-		}
-	}
-
 	static Reflection::PropDescriptor<Explosion, float> propBlastRadius("BlastRadius", "Data",
 	    &Explosion::getBlastRadius, &Explosion::setBlastRadius, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<float, 1> Explosion::propBlastPressure(

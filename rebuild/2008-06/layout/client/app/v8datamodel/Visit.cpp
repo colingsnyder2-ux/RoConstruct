@@ -19,32 +19,10 @@
 #include "reflection/Metadata.h"
 #include "reflection/reflection.h"
 #include "v8datamodel/JointInstance.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
-	// Template members the shared headers only declare (same definitions as ClickDetector.cpp / Team.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
-
 	namespace Reflection
 	{
 		// N=2 ctor #1 (reflection.h declares it, no shared header defines it; same body as AppLeaves2008DHTMLWindow.cpp).
@@ -87,15 +65,6 @@ static RBX::Reflection::BoundFuncDesc<RBX::Visit, void(std::string, int), 2> des
 // ObjectValue (shared_ptr 005c2b90, create 005c3da0, Creator 005c3e20). The ForceField, GeometryService and
 // DebrisService shared_ptr / create rows are counted by their own receipts; only their Creator rows are built here.
 // sizeof(C) comes from the native headers and is checked by the malloc size each create<C> passes.
-
-namespace RBX
-{
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
 
 // 007f5c40 (5 bytes): `jmp fn_005c8b00`.
 // Original assembly (roc native-asm 2008-06 007f5c40):

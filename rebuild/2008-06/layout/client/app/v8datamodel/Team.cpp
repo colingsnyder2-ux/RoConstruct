@@ -1,33 +1,11 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Team.h"
 #include "v8datamodel/Teams.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
 	const char sTeam[] = "Team"; // 0082e8e8 (pushed by doDeclare<sTeam> 004067e0 and classDescriptor 005661b0)
-
-	// Template members the shared headers only declare (same definitions as DecalBases.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	static Reflection::PropDescriptor<Team, int> prop_Score(
 	    "Score", "Data", &Team::getScore, &Team::setScore, Reflection::PropertyDescriptor::STANDARD);

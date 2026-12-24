@@ -10,33 +10,11 @@
 #include "humanoid/Humanoid2008.h"
 #include "v8datamodel/DebugSettings.h"
 #include "util/Object.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
 	const char sTeams[] = "Teams"; // 0083cd08 (constructor 005d6850, classDescriptor 005d6000)
-
-	// Template members the shared headers only declare (same definitions as DecalBases.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	// Dynamic initializers 007f6270 (RebalanceTeams, 0097a1c8) and 007f62a0 (GetTeams, 0097a208).
 	static Reflection::BoundFuncDesc<Teams, void(void), 0> teams_rebalanceTeamsFunction(&Teams::rebalanceTeams,
@@ -194,16 +172,6 @@ namespace RBX
 }
 
 // 00408ce0 ?create@Creator@?$FactoryProduct@VDebugSettings@RBX@@VItem@GlobalSettings@2@$1?sDebugSettings@2@3QBDB@RBX@@UBE?AV?$share: explicit template instantiation
-
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
 
 template void RBX::Name::callDoDeclare<RBX::sTeams>();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::DebugSettings, RBX::GlobalSettings::Item,

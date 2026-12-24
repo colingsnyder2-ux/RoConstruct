@@ -20,35 +20,14 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/any.hpp>
 #include "util/Events.h"
+#include "reflection/reflection.inl"
+#include "reflection/type.inl"
 
 namespace RBX
 {
 	namespace Network
 	{
 		char sPlayer[] = "Player"; // 00934d38 (.data; setName in the constructor 00493da0)
-	}
-
-	// Template members the shared headers only declare (same definitions as Team.cpp / DecalBases.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
 	}
 
 	namespace Reflection
@@ -323,18 +302,6 @@ namespace RBX
 		}
 	}
 
-	namespace Reflection
-	{
-		template<class T>
-		T Value::get() const
-		{
-			if (isType<T>())
-				return boost::any_cast<const T&>(value);
-			Value copy(*this);
-			return copy.convert<T>();
-		}
-
-	}
 }
 
 template void RBX::Notifier<RBX::Network::Player, RBX::Network::CharacterAdded>::raise(

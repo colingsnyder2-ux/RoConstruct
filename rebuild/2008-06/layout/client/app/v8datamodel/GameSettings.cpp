@@ -4,6 +4,7 @@
 #include <boost/thread/recursive_mutex.hpp>
 #include <stdexcept>
 #include "util/Object.h"
+#include "v8datamodel/GlobalSettings.inl"
 
 namespace RBX
 {
@@ -35,35 +36,11 @@ namespace RBX
 	GlobalSettingsItem<Class, ClassName>* GlobalSettingsItem<Class, ClassName>::sing = NULL; // 0096dd10
 
 	// 005bf580: the 2008 item names itself after its class and refuses a second instance.
-	template<typename Class, const char* ClassName>
-	GlobalSettingsItem<Class, ClassName>::GlobalSettingsItem()
-	{
-		setName(ClassName);
-		if (sing)
-			throw std::runtime_error(G3D::format("singleton %s already exists", ClassName));
-		sing = this;
-	}
 
 	// 005bf1f0 (deleting 005bf7e0).
-	template<typename Class, const char* ClassName>
-	GlobalSettingsItem<Class, ClassName>::~GlobalSettingsItem()
-	{
-		sing = NULL;
-	}
 
 	// 0044bee0 (emitted with the application module that first asks for the item): create the item on first use and
 	// parent it to the GlobalSettings service; the item's constructor publishes itself through sing.
-	template<typename Class, const char* ClassName>
-	Class& GlobalSettingsItem<Class, ClassName>::singleton()
-	{
-		boost::recursive_mutex::scoped_lock lock(GlobalSettings::mutex);
-		if (!sing)
-		{
-			boost::shared_ptr<Class> item = Creatable<Instance>::create<Class>();
-			item->setParent(GlobalSettings::singleton().get());
-		}
-		return *static_cast<Class*>(sing);
-	}
 
 	// Dynamic initializers 007f5560..007f5620, in this order (Functionality 5 = STANDARD).
 	static Reflection::BoundProp<bool, 1> prop_FunnyPhysics(
@@ -175,6 +152,5 @@ template boost::shared_ptr<RBX::GameSettings> RBX::Creatable<RBX::Instance>::cre
 
 namespace RBX
 {
-
 	template GameSettings& GlobalSettingsItem<GameSettings, sGameSettings>::singleton();
 }

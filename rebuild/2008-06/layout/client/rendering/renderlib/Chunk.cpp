@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "RenderLib/SceneManager2008.h"
 #include "OgreRbx/RbxEntity2008.h"
 #include "RenderLib/RenderScene2008.h"

@@ -7,34 +7,13 @@
 #include "util/standardout.h"
 #include <MessageIdentifiers.h>
 #include <stdexcept>
+#include "reflection/reflection.inl"
+#include "v8tree/Service.inl"
 
 extern template boost::shared_ptr<RBX::Instance>::~shared_ptr();
 
 namespace RBX
 {
-	// Template members the shared headers only declare (same definitions as TimerService.cpp / ClickDetector.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
-
 	template<>
 	inline boost::shared_ptr<Object> FactoryProduct<Network::Client, Network::Peer, Network::sClient>::Creator::create()
 	    const
@@ -69,53 +48,6 @@ template struct boost::detail::function::void_function_obj_invoker3<
 
 namespace RBX
 {
-	template<class Class>
-	size_t ServiceProvider::doGetClassIndex()
-	{
-		static size_t index = newIndex();
-		return index;
-	}
-
-	template<class Class>
-	void ServiceProvider::callDoGetClassIndex()
-	{
-		doGetClassIndex<Class>();
-	}
-
-	template<class Class>
-	size_t ServiceProvider::getClassIndex()
-	{
-		static boost::once_flag flag = BOOST_ONCE_INIT;
-		boost::call_once(&callDoGetClassIndex<Class>, flag);
-		return doGetClassIndex<Class>();
-	}
-
-	template<class Class>
-	Class* ServiceProvider::find() const
-	{
-		size_t index = getClassIndex<Class>();
-		Class* service;
-		if (index + 1 > serviceArray.size())
-		{
-			serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
-			service = NULL;
-		}
-		else
-		{
-			service = static_cast<Class*>(serviceArray[index].get());
-			if (service)
-				return service;
-		}
-
-		boost::shared_ptr<Instance> item = findServiceByClassName(Class::className());
-		if (!item)
-			return NULL;
-
-		service = static_cast<Class*>(item.get());
-		serviceArray[index] = item;
-		return service;
-	}
-
 	namespace Network
 	{
 		char sClient[] = "NetworkClient"; // 00938c88 (classDescriptor 0049eb30, constructor setName)
@@ -156,12 +88,6 @@ namespace RBX
 		{
 			disconnect(3000);
 		}
-	}
-
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className()
-	{
-		return Name::declare<N>();
 	}
 
 	template Network::Players* ServiceProvider::find<Network::Players>() const;

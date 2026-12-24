@@ -2,6 +2,7 @@
 
 
 
+
 #line 1 ".\\glg3dcpp\\DXCaps.cpp"
 /**
  @file DXCaps.cpp

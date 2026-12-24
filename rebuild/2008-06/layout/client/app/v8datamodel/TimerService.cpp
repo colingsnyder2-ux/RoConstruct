@@ -4,33 +4,11 @@
 #include <G3D/System.h>
 #include "humanoid/Humanoid2008.h"
 #include "util/Object.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
 	char sTimerService[] = "Timer"; // 00953654: the 2008 class name is "Timer" (doDeclare 0048a250)
-
-	// Template members the shared headers only declare (same definitions as DecalBases.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	TimerService::TimerService() {}
 
@@ -89,12 +67,6 @@ namespace RBX
 		Notifier<RunService, Heartbeat>::connect(runService, this);
 	}
 
-	// util/Object.h declares Creator::create() only; the same definition as AppUnit48C_2008Creators.cpp.
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
 }
 
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::TimerService::Item> >;

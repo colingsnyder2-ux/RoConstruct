@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "tool/PartDragTool.h"
 #include "tool/RunDragger.h"
 #include "tool/MegaDragger.h"

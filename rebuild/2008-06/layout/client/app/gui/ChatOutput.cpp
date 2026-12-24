@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "gui/ChatOutput.h"
 #include "v8datamodel/SafeChat.h"
 #include <boost/tokenizer.hpp>

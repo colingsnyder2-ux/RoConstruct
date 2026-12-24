@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "boost/cast.hpp"
 #include "v8tree/Instance.h"
 
@@ -18,6 +17,7 @@
 #include <boost/function.hpp>
 #include <boost/signals/slot.hpp>
 #include <boost/thread/tss.hpp>
+#include "util/Object.inl"
 
 namespace RBX
 {
@@ -45,13 +45,6 @@ namespace RBX
 	template void Notifier<Instance, ChildAdded>::raise(ChildAdded) const throw();            // 005584c0
 	template void Notifier<Instance, ChildRemoved>::raise(ChildRemoved) const throw();        // 00558590
 	template void Notifier<ServiceProvider, ServiceAdded>::raise(ServiceAdded) const throw(); // 005728f0
-
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
 
 	namespace Reflection
 	{

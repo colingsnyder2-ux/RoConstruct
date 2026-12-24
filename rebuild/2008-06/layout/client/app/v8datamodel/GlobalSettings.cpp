@@ -6,22 +6,10 @@
 #include "util/standardout.h"
 #include <fstream>
 #include "v8tree/Service.h"
+#include "util/Object.inl"
 
 namespace RBX
 {
-	// Template members util/Object.h only declares (the same definitions as Hopper.cpp / PhysicsService.cpp).
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::getClassName() const
-	{
-		return className();
-	}
-
 	static std::string getSettingsFileName()
 	{
 		std::string result = FileSystem::getUserAppDataDirectory(true, NULL);

@@ -29,6 +29,7 @@
 #include <fmod.h>
 #include <fmod_errors.h>
 #include <boost/thread/recursive_mutex.hpp>
+#include "v8datamodel/GlobalSettings.inl"
 
 namespace RBX
 {
@@ -148,21 +149,8 @@ namespace RBX
 	GlobalSettingsItem<Class, ClassName>* GlobalSettingsItem<Class, ClassName>::sing = NULL; // 0096c318
 
 	// 005655b0: the 2008 item names itself after its class and refuses a second instance.
-	template<typename Class, const char* ClassName>
-	GlobalSettingsItem<Class, ClassName>::GlobalSettingsItem()
-	{
-		setName(ClassName);
-		if (sing)
-			throw std::runtime_error(G3D::format("singleton %s already exists", ClassName));
-		sing = this;
-	}
 
 	// 005640a0 (deleting 00565bd0).
-	template<typename Class, const char* ClassName>
-	GlobalSettingsItem<Class, ClassName>::~GlobalSettingsItem()
-	{
-		sing = NULL;
-	}
 
 	Reflection::EnumDesc<DebugSettings::ErrorReporting>::EnumDesc() // 00564a60
 	    : EnumDescriptor("ErrorReporting", typeid(DebugSettings::ErrorReporting))
@@ -771,18 +759,6 @@ namespace RBX
 	std::string DebugSettings::resolution() const
 	{
 		return Render::SpecData().resolution;
-	}
-
-	template<typename Class, const char* ClassName>
-	Class& GlobalSettingsItem<Class, ClassName>::singleton()
-	{
-		boost::recursive_mutex::scoped_lock lock(GlobalSettings::mutex);
-		if (!sing)
-		{
-			boost::shared_ptr<Class> item = Creatable<Instance>::create<Class>();
-			item->setParent(GlobalSettings::singleton().get());
-		}
-		return *static_cast<Class*>(sing);
 	}
 
 	template DebugSettings& GlobalSettingsItem<DebugSettings, sDebugSettings>::singleton();

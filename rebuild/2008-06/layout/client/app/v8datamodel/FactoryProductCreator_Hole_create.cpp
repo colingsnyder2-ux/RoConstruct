@@ -6,16 +6,7 @@
 #include "reflection/reflection.h"
 #include "v8datamodel/FaceInstance.h"
 #include "v8datamodel/Sky.h"
-
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
+#include "util/Object.inl"
 
 // INFERRED: the function is the compiler-generated atexit destructor for this
 // static, so I define the static. The destructor body deletes a heap pointer

@@ -8,33 +8,11 @@
 #include "util/Name.h"
 #include "util/Object.h"
 #include "v8datamodel/Workspace.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
 	char sSpecialShape[] = "SpecialMesh"; // 0094afac (pushed by classDescriptor 0059f7e0)
-
-	// Template members the shared headers only declare (same definitions as Team.cpp / Feature.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	Reflection::EnumDesc<SpecialShape::MeshType>::EnumDesc() // 0059f630
 	    : EnumDescriptor("MeshType", typeid(SpecialShape::MeshType))
@@ -142,12 +120,6 @@ namespace RBX
 
 	}
 
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
 }
 
 //   double unknown0x410, unknown0x418, unknown0x420;   (INFERRED names; read at +0x410/+0x418/+0x420)

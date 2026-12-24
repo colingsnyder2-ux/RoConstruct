@@ -18,20 +18,11 @@
 #include "v8datamodel/Sky.h"
 #include "reflection/reflection.h"
 #include "v8datamodel/Lighting2008.h"
+#include "util/Object.inl"
 
 // Name::callDoDeclare<sX>() tail-jump thunks (5 B) for names registered by their owner class; native util/Name.h.
 
 // 004b2430 ?create@Creator@?$FactoryProduct@VSnap@RBX@@VJointInstance@2@$1?sSnap@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boos: explicit template instantiation
-
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
 
 // INFERRED: Instructions match with relocations masked; relocation targets remain unverified.
 // removed: prop_SkyRt is initialized by its gated unit.

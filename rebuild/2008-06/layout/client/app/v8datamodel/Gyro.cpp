@@ -9,6 +9,7 @@
 #include "v8datamodel/BodyMovers.h"
 #include "v8datamodel/Workspace.h"
 #include "Network/Players.h"
+#include "util/Object.inl"
 
 namespace RBX
 {
@@ -148,16 +149,6 @@ extern "C" bool __fastcall fn_006662f0(const float* self, int unusedEdx)
 	return (d == 0.0) || (fabs(d - 0.0) <= G3D::eps(d, 0.0));
 }
 
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
-
 // removed: prop_SkyRt is initialized by its gated unit.
 
 // INFERRED: the vendor version is `RBXASSERT(world==NULL); RBXASSERT(part==NULL);`. Under /DNDEBUG both asserts
@@ -218,19 +209,6 @@ namespace RBX
 	}
 
 	char sRocket[] = "RocketPropulsion"; // 0095c740
-
-	// Template members the shared headers only declare (same definitions as BodyMovers.cpp).
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
 
 	// DescribedCreatable(Arg0Type) is defined inline in reflection/reflection.h.
 

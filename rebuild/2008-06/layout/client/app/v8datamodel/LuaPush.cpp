@@ -217,12 +217,6 @@ namespace RBX
 
 	// INFERRED: missing getClassName() vtable slots (0x0 in dev-lua161v)
 	template<>
-	const Name& FactoryProduct<FlagStandService, Instance, sFlagStandService>::getClassName() const
-	{
-		return Name::declare<sFlagStandService>();
-	}
-
-	template<>
 	const Name& NonFactoryProduct<Instance, sJointInstance>::getClassName() const
 	{
 		return Name::declare<sJointInstance>();

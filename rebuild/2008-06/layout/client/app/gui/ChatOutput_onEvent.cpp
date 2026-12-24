@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "gui/ChatOutput.h"
 #include "gui/ScoreHud.h"
 #include "Network/Player.h"

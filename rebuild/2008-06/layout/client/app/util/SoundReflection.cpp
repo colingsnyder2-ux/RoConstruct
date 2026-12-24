@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "util/Sound.h"
 #include "reflection/enumconverter.h"
 #include "v8datamodel/Stats.h"
@@ -25,19 +24,10 @@
 #include "util/RunStateOwner.h"
 #include "reflection/function.h"
 #include "reflection/Metadata.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::FactoryProduct()
-	{
-	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable()
-	{
-	}
-
 	namespace Soundscape
 	{
 		int SoundChannel::getPlayCount() const // 005b65a0

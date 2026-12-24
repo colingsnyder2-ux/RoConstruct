@@ -2,6 +2,7 @@
 
 
 
+
 #line 1 ".\\glg3dcpp\\LightingParameters.cpp"
 /*
  @file LightingParameters.cpp

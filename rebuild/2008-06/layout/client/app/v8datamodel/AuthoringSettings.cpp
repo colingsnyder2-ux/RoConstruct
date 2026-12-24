@@ -1,9 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "AuthoringSettings.h"
 #include <boost/thread/recursive_mutex.hpp>
 #include <G3D/format.h>
 #include <stdexcept>
+#include "v8datamodel/GlobalSettings.inl"
 
 extern const char sAuthoringSettings[];
 
@@ -32,37 +32,10 @@ namespace RBX
 	GlobalSettingsItem<AuthoringSettings, sAuthoringSettings>*
 	    GlobalSettingsItem<AuthoringSettings, sAuthoringSettings>::sing = NULL;
 
-	template<typename Class, const char* ClassName>
-	GlobalSettingsItem<Class, ClassName>::GlobalSettingsItem()
-	{
-		this->setName(ClassName);
-		if (sing)
-			throw std::runtime_error(G3D::format("singleton %s already exists", ClassName));
-		sing = this;
-	}
-
 	template<>
 	const Name& FactoryProduct<AuthoringSettings, GlobalSettings::Item, sAuthoringSettings>::getClassName() const
 	{
 		return Name::declare<sAuthoringSettings>();
-	}
-
-	template<typename Class, const char* ClassName>
-	Class& GlobalSettingsItem<Class, ClassName>::singleton()
-	{
-		boost::recursive_mutex::scoped_lock lock(GlobalSettings::mutex);
-		if (!sing)
-		{
-			boost::shared_ptr<Class> item = Creatable<Instance>::create<Class>();
-			item->setParent(GlobalSettings::singleton().get());
-		}
-		return *static_cast<Class*>(sing);
-	}
-
-	template<typename Class, const char* ClassName>
-	GlobalSettingsItem<Class, ClassName>::~GlobalSettingsItem()
-	{
-		sing = NULL;
 	}
 
 } // namespace RBX

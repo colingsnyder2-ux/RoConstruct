@@ -10,31 +10,12 @@
 #include "v8datamodel/BrickColor.h"
 #include "v8tree/Instance.h"
 #include <stdexcept>
+#include "reflection/type.inl"
 
 namespace RBX
 {
 	namespace Reflection
 	{
-		template<class T>
-		T& Value::genericConvert()
-		{
-			T* id = boost::any_cast<T>(&value);
-			if (id)
-				return *id;
-			if (isType<std::string>())
-			{
-				T v;
-				if (StringConverter<T>::convertToValue(*boost::any_cast<std::string>(&value), v))
-				{
-					value = v;
-					_type = &Type::singleton<T>();
-					return *boost::any_cast<T>(&value);
-				}
-			}
-			throw std::runtime_error(
-			    G3D::format("Unable to cast %s to %s", _type->tag.c_str(), Type::singleton<T>().tag.c_str()));
-		}
-
 		template bool& Value::genericConvert<bool>();
 	}
 }

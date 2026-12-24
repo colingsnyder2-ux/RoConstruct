@@ -19,6 +19,8 @@
 #include "v8datamodel/Visit.h"
 #include "v8datamodel/GameSettings.h"
 #include "util/Object.h"
+#include "reflection/reflection.inl"
+#include "v8tree/Service.inl"
 
 namespace RBX
 {
@@ -26,41 +28,6 @@ namespace RBX
 	const char sHole[] = "Hole";                   // 008429a0 (doDeclare<sHole> 0057d6e0)
 	const char sMotorFeature[] = "MotorFeature";   // 008429a8 (doDeclare<sMotorFeature> 0057d670)
 	const char sVelocityMotor[] = "VelocityMotor"; // 008429b8 (doDeclare<sVelocityMotor> 0057d750)
-
-	// Template members the shared headers only declare (same definitions as Team.cpp / ServiceChangeHistory.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	static Reflection::RefPropDescriptor<VelocityMotor, Hole> prop_Hole(
 	    "Hole", "Data", &VelocityMotor::getHole, &VelocityMotor::setHole, Reflection::PropertyDescriptor::STANDARD);
@@ -332,72 +299,6 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::VelocityMotor>,
 
 namespace RBX
 {
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-
-	template<class Class>
-	size_t ServiceProvider::doGetClassIndex()
-	{
-		static size_t index = newIndex();
-		return index;
-	}
-
-	template<class Class>
-	void ServiceProvider::callDoGetClassIndex()
-	{
-		doGetClassIndex<Class>();
-	}
-
-	template<class Class>
-	size_t ServiceProvider::getClassIndex()
-	{
-		static boost::once_flag flag = BOOST_ONCE_INIT;
-		boost::call_once(&callDoGetClassIndex<Class>, flag);
-		return doGetClassIndex<Class>();
-	}
-
-	template<class Class>
-	Class* ServiceProvider::find() const
-	{
-		size_t index = getClassIndex<Class>();
-		Class* service;
-		if (index + 1 > serviceArray.size())
-		{
-			serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
-			service = NULL;
-		}
-		else
-		{
-			service = static_cast<Class*>(serviceArray[index].get());
-			if (service != NULL)
-				return service;
-		}
-		boost::shared_ptr<Instance> item = findServiceByClassName(Class::className());
-		if (!item)
-			return NULL;
-		service = static_cast<Class*>(item.get());
-		serviceArray[index] = item;
-		return service;
-	}
-
-	template<class Class>
-	Class* ServiceProvider::create() const
-	{
-		Class* service = find<Class>();
-		if (service == NULL)
-		{
-			boost::shared_ptr<Class> value = Creatable<Instance>::create<Class>();
-			service = value.get();
-			size_t index = getClassIndex<Class>();
-			serviceArray[index] = value;
-			service->setParent(const_cast<ServiceProvider*>(this));
-		}
-		return service;
-	}
-
 	template ChangeHistoryService* ServiceProvider::find<ChangeHistoryService>() const;
 	template Visit* ServiceProvider::find<Visit>() const;
 	template RunService* ServiceProvider::find<RunService>() const;

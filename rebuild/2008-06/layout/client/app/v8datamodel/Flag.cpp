@@ -13,6 +13,7 @@
 #include <new>
 #include "v8datamodel/Tool.h"
 #include "util/Object.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
@@ -72,29 +73,6 @@ namespace RBX
 	}
 
 	const char sFlag[] = "Flag"; // 00843c90 (doDeclare 005a0320, classDescriptor 005c3880, constructor setName)
-
-	// Template members the shared headers only declare (same definitions as Team.cpp / SpawnLocation.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	static Reflection::PropDescriptor<Flag, BrickColor> prop_Color(
 	    "TeamColor", "Data", &Flag::getTeamColor, &Flag::setTeamColor, Reflection::PropertyDescriptor::STANDARD);
@@ -183,15 +161,5 @@ struct FoundNode : Node
 // INFERRED: walks parent chain to first ancestor castable to FoundNode, returns fn_0045de20(it)
 
 template void RBX::Name::callDoDeclare<RBX::sFlag>();
-
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Flag, RBX::Tool, RBX::sFlag>::Creator::create() const;

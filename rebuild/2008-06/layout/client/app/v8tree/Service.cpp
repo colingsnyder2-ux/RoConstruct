@@ -9,6 +9,7 @@
 #include "v8datamodel/Backpack.h"
 #include "v8datamodel/TimerService.h"
 #include "reflection/reflection.h"
+#include "reflection/reflection.inl"
 
 boost::shared_ptr<RBX::Instance> RBX::ServiceProvider::findServiceByClassName(const Name& name) const
 {
@@ -94,17 +95,6 @@ namespace RBX
 	{
 		serviceArray.clear();
 		serviceMap.clear();
-	}
-
-	// Template members the shared headers only declare (the same definitions NetworkPlayer.cpp / Team.cpp use).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
 	}
 
 	const ServiceProvider* ServiceProvider::findServiceProvider(const Instance* context)

@@ -44,6 +44,10 @@
 #include "RenderLib/Material2008.h"
 #include "ViewNew/RenderBaseMesh.h"
 #include "ViewNew/PartChunk.h"
+#include "reflection/reflection.inl"
+#include "v8tree/Service.inl"
+#include "reflection/signal.inl"
+#include "reflection/type.inl"
 
 namespace RBX
 {
@@ -56,43 +60,8 @@ namespace RBX
 	char sBrickColorValue[] = "BrickColorValue";
 	char sObjectValue[] = "ObjectValue";
 
-	// Template members the shared headers only declare (same definitions as ValueDouble2008.cpp / ClickDetector.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
-
-	namespace Reflection
-	{
-		// SignalDescImpl<1, S> members reflection/signal.h only declares (as in ValueDouble2008.cpp).
-		template<typename S>
-		SignalDescImpl<1, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper)
-			: wrapper(wrapper)
-		{
-		}
-
-		template<typename S>
-		boost::signals::connection SignalDescImpl<1, S>::connectGeneric(SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
-		{
-			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(GenericSlotAdapter(wrapper), pos);
-		}
-	}
-
 	// util/Object.h declares Creator::create() only (same definition as AppUnit48C_2008Creators.cpp): slot 0 of
 	// each Value Creator vtable, 00639f20..0063a3f0 (175 B each).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
 
 	template<typename ValueType, const char* ClassName>
 	Value<ValueType, ClassName>::Value()
@@ -237,28 +206,10 @@ ObjectValue::ObjectValue()
 }
 
 namespace RBX { namespace Reflection {
-template<class T> T& Value::genericConvert() {
-    T* id = boost::any_cast<T>(&value);
-    if (id) return *id;
-    if (isType<std::string>()) {
-        T v;
-        if (StringConverter<T>::convertToValue(*boost::any_cast<std::string>(&value),v)) {
-            value = v;
-            _type = &Type::singleton<T>();
-            return *boost::any_cast<T>(&value);
-        }
-    }
-    throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.c_str(), Type::singleton<T>().tag.c_str()));
-}
 template float& Value::genericConvert<float>();
 }}
 
 namespace RBX { namespace Reflection {
-template<class T> T Value::get() const {
-    if (isType<T>()) return boost::any_cast<const T&>(value);
-    Value copy(*this);
-    return copy.convert<T>();
-}
 template bool Value::get<bool>() const;
 template float Value::get<float>() const;
 template int Value::get<int>() const;
@@ -267,61 +218,6 @@ template Soundscape::SoundId Value::get<Soundscape::SoundId>() const;
 
 namespace RBX
 {
-	template<class Class> size_t ServiceProvider::doGetClassIndex()
-	{
-		static size_t index = newIndex();
-		return index;
-	}
-
-	template<class Class> void ServiceProvider::callDoGetClassIndex()
-	{
-		doGetClassIndex<Class>();
-	}
-
-	template<class Class> size_t ServiceProvider::getClassIndex()
-	{
-		static boost::once_flag flag = BOOST_ONCE_INIT;
-		boost::call_once(&callDoGetClassIndex<Class>, flag);
-		return doGetClassIndex<Class>();
-	}
-
-	template<class Class> Class* ServiceProvider::find() const
-	{
-		size_t index = getClassIndex<Class>();
-		Class* service;
-		if (index + 1 > serviceArray.size())
-		{
-			serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
-			service = NULL;
-		}
-		else
-		{
-			service = static_cast<Class*>(serviceArray[index].get());
-			if (service != NULL)
-				return service;
-		}
-		boost::shared_ptr<Instance> item = findServiceByClassName(Class::className());
-		if (!item)
-			return NULL;
-		service = static_cast<Class*>(item.get());
-		serviceArray[index] = item;
-		return service;
-	}
-
-	template<class Class> Class* ServiceProvider::create() const
-	{
-		Class* service = find<Class>();
-		if (service == NULL)
-		{
-			boost::shared_ptr<Class> value = Creatable<Instance>::create<Class>();
-			service = value.get();
-			size_t index = getClassIndex<Class>();
-			serviceArray[index] = value;
-			service->setParent(const_cast<ServiceProvider*>(this));
-		}
-		return service;
-	}
-
 	template const Name& Name::declare<sScriptContext>();
 	template ScriptContext* ServiceProvider::create<ScriptContext>() const;
 	template boost::shared_ptr<Object> FactoryProduct<ScriptContext, Instance, sScriptContext>::Creator::create() const;
@@ -415,22 +311,6 @@ SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection* values) {
 }
 
 template class ATL::CComSafeArray<tagVARIANT,12>;
-
-namespace RBX
-{
-	namespace Reflection
-	{
-		template<class S>
-		void SignalDescImpl<2, S>::GenericSlotAdapter::operator()(
-			typename boost::function_traits<S>::arg1_type a, typename boost::function_traits<S>::arg2_type b)
-		{
-			std::vector<boost::any> args(2);
-			args[0] = a;
-			args[1] = b;
-			wrapper->execute(args);
-		}
-	}
-}
 
 using namespace RBX;
 using namespace RBX::Reflection;

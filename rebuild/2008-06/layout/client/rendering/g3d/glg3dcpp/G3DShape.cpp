@@ -2,6 +2,7 @@
 
 
 
+
 #line 1 ".\\glg3dcpp\\Shape.cpp"
 /**
  @file GLG3D/Shape.cpp

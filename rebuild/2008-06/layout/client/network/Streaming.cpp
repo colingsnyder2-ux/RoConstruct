@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "AppUnit49C_2008/Streaming2008.h"
 #include <BitStream.h>
 #include <StringCompressor.h>

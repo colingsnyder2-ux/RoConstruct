@@ -1,36 +1,12 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/RunStateOwner.h"
 #include <boost/bind.hpp>
+#include "reflection/signal.inl"
 
 namespace RBX
 {
 	class DataModel;
 
-	namespace Reflection
-	{
-		template<class S>
-		SignalDescImpl<2, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper) : wrapper(wrapper)
-		{
-		}
-
-		template<class S>
-		void SignalDescImpl<2, S>::GenericSlotAdapter::operator()(
-		    typename boost::function_traits<S>::arg1_type a, typename boost::function_traits<S>::arg2_type b)
-		{
-			std::vector<boost::any> args(2);
-			args[0] = a;
-			args[1] = b;
-			wrapper->execute(args);
-		}
-
-		template<class S>
-		boost::signals::connection SignalDescImpl<2, S>::connectGeneric(
-		    SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
-		{
-			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(
-			    GenericSlotAdapter(wrapper), pos);
-		}
-	}
 }
 
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::RunService, boost::shared_ptr<RBX::DataModel> >,

@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "v8datamodel/Hopper.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ScriptMouseCommand.h"
@@ -8,6 +7,7 @@
 #include "v8tree/Verb.h"
 #include "v8datamodel/Backpack.h"
 #include "util/Name.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
@@ -102,41 +102,6 @@ namespace RBX
 	extern const char sBackpackItem[];        // 0083a730 (doDeclare / classDescriptor)
 	extern const char sStarterPackService[];  // 0083a74c (also the constructor's setName)
 	extern const char sLegacyHopperService[]; // 0083a758 (also the constructor's setName)
-
-	// Template members the shared headers only declare (same definitions as Team.cpp / Flag.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	Reflection::PropDescriptor<BackpackItem, TextureId> desc_TextureId("TextureId", "Data", &BackpackItem::getTextureId,
 	    &BackpackItem::setTextureId, Reflection::PropertyDescriptor::STANDARD);

@@ -2,15 +2,7 @@
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Lighting2008.h"
 #include "util/Object.h"
-
-namespace RBX
-{
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
+#include "util/Object.inl"
 
 template boost::shared_ptr<RBX::Weld> RBX::Creatable<RBX::Instance>::create<RBX::Weld>();
 template boost::shared_ptr<RBX::Glue> RBX::Creatable<RBX::Instance>::create<RBX::Glue>();

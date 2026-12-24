@@ -47,6 +47,7 @@
 #include <RakPeerInterface.h>
 #include <GetTime.h>
 #include <algorithm>
+#include "util/Object.inl"
 
 namespace RBX
 {
@@ -930,13 +931,6 @@ namespace RBX
 
 namespace RBX
 {
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-
 	// reflection/property.h declares Property(const Property&) without a body; the original copies the event's two
 	// dwords inline at 0040a1dd (same unit-local definition as AppUnit460_2008MarshaledEventData.cpp).
 	inline Reflection::Property::Property(const Property& other) : ConstProperty(other) {}
@@ -1017,7 +1011,6 @@ namespace RBX
 
 namespace
 {
-
 	void resetPhysicsItem(RBX::Network::PhysicsSender::PartItem& item)
 	{
 		item.lastFrame = item.part->getCoordinateFrame();
@@ -1031,12 +1024,5 @@ namespace
 			if (node == character)
 				return true;
 		return false;
-	}
-}
-
-namespace RBX
-{
-	namespace Network
-	{
 	}
 }

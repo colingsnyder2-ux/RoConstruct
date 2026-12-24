@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #define Edge EdgeAlt
 #define EdgeState EdgeStateAlt
 #define UNDEFINED UNDEFINED_ALT

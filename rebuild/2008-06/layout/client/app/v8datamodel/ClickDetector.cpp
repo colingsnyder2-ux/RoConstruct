@@ -4,33 +4,11 @@
 #include "Network/Players.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Workspace.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
 	char sClickDetector[] = "ClickDetector"; // 0095b3c8 (doDeclare 005bf800, classDescriptor 005c02b0)
-
-	// Template members the shared headers only declare (same definitions as Team.cpp / Sparkles.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	Reflection::SignalDesc<ClickDetector, void(void)> ClickDetector::event_MouseClick("MouseClick");
 	static Reflection::PropDescriptor<ClickDetector, bool> desc_FrontendMouseClick("FrontendMouseClick", "Behavior",

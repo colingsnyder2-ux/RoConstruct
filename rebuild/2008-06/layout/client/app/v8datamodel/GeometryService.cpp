@@ -7,24 +7,12 @@
 #include "v8datamodel/Filters2008.h"
 #include <vector>
 #include "util/Object.h"
+#include "util/Object.inl"
 
 namespace RBX
 {
 	char sGeometryService[] =
 	    "Geometry"; // 0095c530 (.data; doDeclare 005bfa30, classDescriptor 005c0470, ctor 0062def7)
-
-	// Template members the shared headers only declare (same definitions as DebrisService.cpp).
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
 
 	GeometryService::GeometryService() : Base(static_cast<const char*>(sGeometryService)), workspace(NULL) {}
 
@@ -65,16 +53,6 @@ namespace RBX
 }
 
 template void RBX::Name::callDoDeclare<RBX::sGeometryService>();
-
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::GeometryService, RBX::Instance,
     RBX::sGeometryService>::Creator::create() const;

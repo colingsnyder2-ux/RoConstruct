@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "v8tree/Instance.h"
 #include "v8xml/SerializerV2.h"
 #include <boost/scoped_ptr.hpp>
@@ -41,6 +40,10 @@
 #ifdef DEFINE_PENDING
 #include "v8datamodel/MergeBinder2008.h" // IReferenceBinder (announceID slot 0)
 #endif
+#include "util/Object.inl"
+#include "v8tree/Service.inl"
+#include "reflection/signal.inl"
+#include "v8datamodel/GlobalSettings.inl"
 
 namespace RBX
 {
@@ -189,21 +192,6 @@ namespace RBX
 	}
 #endif
 
-	namespace Reflection
-	{
-		template<typename S>
-		SignalDescImpl<1, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper) : wrapper(wrapper)
-		{
-		}
-
-		template<typename S>
-		boost::signals::connection SignalDescImpl<1, S>::connectGeneric(
-		    SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
-		{
-			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(
-			    GenericSlotAdapter(wrapper), pos);
-		}
-	}
 }
 
 bool RBX::Instance::isDescendentOf(RBX::Instance const* node) const
@@ -290,31 +278,6 @@ namespace RBX
 	Reflection::SignalDesc<Instance, void(const Reflection::PropertyDescriptor*)> Instance::event_propertyChanged(
 	    "Changed", "property");
 
-	namespace Reflection
-	{
-		template<class S>
-		SignalDescImpl<2, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper) : wrapper(wrapper)
-		{
-		}
-
-		template<class S>
-		void SignalDescImpl<2, S>::GenericSlotAdapter::operator()(
-		    typename boost::function_traits<S>::arg1_type a, typename boost::function_traits<S>::arg2_type b)
-		{
-			std::vector<boost::any> args(2);
-			args[0] = a;
-			args[1] = b;
-			wrapper->execute(args);
-		}
-
-		template<class S>
-		boost::signals::connection SignalDescImpl<2, S>::connectGeneric(
-		    SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
-		{
-			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(
-			    GenericSlotAdapter(wrapper), pos);
-		}
-	}
 }
 
 RBX::Reflection::SignalDesc<RBX::Instance,
@@ -414,21 +377,6 @@ BOOL CRobloxApp::openFiles(std::vector<std::string>::iterator first, std::vector
 int CRobloxApp::openFileFailed(std::string file)
 {
 	return !openFile(file);
-}
-
-namespace RBX
-{
-	template<typename Class, const char* ClassName>
-	Class& GlobalSettingsItem<Class, ClassName>::singleton()
-	{
-		boost::recursive_mutex::scoped_lock lock(GlobalSettings::mutex);
-		if (!sing)
-		{
-			boost::shared_ptr<Class> item = Creatable<Instance>::create<Class>();
-			item->setParent(GlobalSettings::singleton().get());
-		}
-		return *static_cast<Class*>(sing);
-	}
 }
 
 ErrorUploader::data::data() {}
@@ -613,72 +561,6 @@ namespace RBX
 		}
 	}
 
-	template<class Class, class Derived, const char* Name>
-	const RBX::Name& FactoryProduct<Class, Derived, Name>::className()
-	{
-		return RBX::Name::declare<Name>();
-	}
-
-	template<class Class>
-	size_t ServiceProvider::doGetClassIndex()
-	{
-		static size_t index = newIndex();
-		return index;
-	}
-
-	template<class Class>
-	void ServiceProvider::callDoGetClassIndex()
-	{
-		doGetClassIndex<Class>();
-	}
-
-	template<class Class>
-	size_t ServiceProvider::getClassIndex()
-	{
-		static boost::once_flag flag = BOOST_ONCE_INIT;
-		boost::call_once(&callDoGetClassIndex<Class>, flag);
-		return doGetClassIndex<Class>();
-	}
-
-	template<class Class>
-	Class* ServiceProvider::find() const
-	{
-		size_t index = getClassIndex<Class>();
-		Class* service;
-		if (index + 1 > serviceArray.size())
-		{
-			serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
-			service = NULL;
-		}
-		else
-		{
-			service = static_cast<Class*>(serviceArray[index].get());
-			if (service != NULL)
-				return service;
-		}
-		boost::shared_ptr<Instance> item = findServiceByClassName(Class::className());
-		if (!item)
-			return NULL;
-		service = static_cast<Class*>(item.get());
-		serviceArray[index] = item;
-		return service;
-	}
-
-	template<class Class>
-	Class* ServiceProvider::create() const
-	{
-		Class* service = find<Class>();
-		if (service == NULL)
-		{
-			boost::shared_ptr<Class> value = Creatable<Instance>::create<Class>();
-			service = value.get();
-			size_t index = getClassIndex<Class>();
-			serviceArray[index] = value;
-			service->setParent(const_cast<ServiceProvider*>(this));
-		}
-		return service;
-	}
-
 	template Teams* ServiceProvider::create<Teams>() const;              // 004b3b40
 	template void ServiceProvider::callDoGetClassIndex<JointsService>(); // 004ac610
 }
@@ -686,16 +568,6 @@ namespace RBX
 template RBX::Reflection::SignalDesc<RBX::Instance,
     void(boost::shared_ptr<RBX::Instance>, const RBX::Reflection::PropertyDescriptor*)>::SignalDesc(const char*,
     const char*, const char*);
-
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
 
 // INFERRED: the caller pushes four stack args and pops 0x10 afterwards, so the callee is plain cdecl.
 extern "C" void __cdecl fn_005a0a30(int a1, int a2, int a3, int a4);

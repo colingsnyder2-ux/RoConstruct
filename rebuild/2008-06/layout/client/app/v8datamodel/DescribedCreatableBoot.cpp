@@ -2,19 +2,10 @@
 #include "v8datamodel/Camera.h"
 #include "util/RunStateOwner.h"
 #include "v8datamodel/FlagStandService.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
-
 	template FactoryProduct<Camera, Instance, sCamera>::FactoryProduct();
 	template DescribedCreatable<Camera, Instance, sCamera>::DescribedCreatable();
 	template FactoryProduct<RunService, Instance, sRunService>::FactoryProduct();

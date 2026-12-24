@@ -1,44 +1,15 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "v8datamodel/Message.h"
 #include "util/Object.h"
 #include "util/Rect.h"
 #include "Network/Player.h" // native Network::Player (render2d dynamic_casts the parent to it)
 #include "Network/Players.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-
 	char sMessage[] = "Message"; // 009542a0 (classDescriptor 004a3cd0)
 	char sHint[] = "Hint";       // 009542a8 (classDescriptor 004a3dd0)
-
-	// Template members the shared headers only declare (same definitions as Team.cpp / DecalBases.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	// DescribedCreatable(Arg0Type) is defined inline in reflection/reflection.h.
 

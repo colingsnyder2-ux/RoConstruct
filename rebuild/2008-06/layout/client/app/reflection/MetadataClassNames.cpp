@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 // INFERRED: no exe symbol (the originals are string literals), so no byte proof; identifier == class name is the
 namespace RBX
 {

@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "util/RunStateOwner.h"
 #include "v8datamodel/Selection.h"
 #include "AuthoringSettings.h"

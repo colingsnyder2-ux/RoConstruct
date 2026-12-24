@@ -12,34 +12,12 @@
 #include "util/Name.h"
 #include "v8datamodel/DataModel.h"
 #include "util/Object.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
 	const char sAccoutrement[] = "Accoutrement";
 	const char sHat[] = "Hat";
-
-	// Factory/reflection template members (the generic definitions are not in the shared headers yet;
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	template<>
 	Reflection::ClassDescriptor& Reflection::Described<Accoutrement, sAccoutrement,

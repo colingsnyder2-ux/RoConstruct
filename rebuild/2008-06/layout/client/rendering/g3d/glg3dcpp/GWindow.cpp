@@ -2,6 +2,7 @@
 
 
 
+
 #line 1 ".\\glg3dcpp\\GWindow.cpp"
 /**
  @file GWindow.cpp

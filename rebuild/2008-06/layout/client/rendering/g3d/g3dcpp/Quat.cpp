@@ -2,6 +2,7 @@
 
 
 
+
 #line 1 ".\\G3Dcpp\\Quat.cpp"
 /**
   @file Quat.cpp

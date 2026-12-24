@@ -1,4 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "util/Object.inl"
+#include "v8tree/Service.inl"
 namespace RBX { extern char sContentProvider[]; }
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
@@ -214,12 +216,6 @@ namespace RBX
 
 namespace RBX
 {
-	template<class Class> size_t ServiceProvider::doGetClassIndex() { static size_t index = newIndex(); return index; }
-	template<class Class> void ServiceProvider::callDoGetClassIndex() { doGetClassIndex<Class>(); }
-}
-
-namespace RBX
-{
 	boost::shared_ptr<const std::string> ContentProvider::requestContentString(ContentId id) {
 		CachedContent* content = loadContent(id, 1, NULL);
 		if (!content)
@@ -404,52 +400,5 @@ namespace RBX
 
 namespace RBX
 {
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className() { return Name::declare<N>(); }
-
-	template<class Class> size_t ServiceProvider::getClassIndex()
-	{
-		static boost::once_flag flag = BOOST_ONCE_INIT;
-		boost::call_once(&callDoGetClassIndex<Class>, flag);
-		return doGetClassIndex<Class>();
-	}
-
-	template<class Class> Class* ServiceProvider::find() const
-	{
-		size_t index = getClassIndex<Class>();
-		Class* service;
-		if (index + 1 > serviceArray.size())
-		{
-			serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
-			service = NULL;
-		}
-		else
-		{
-			service = static_cast<Class*>(serviceArray[index].get());
-			if (service != NULL)
-				return service;
-		}
-		boost::shared_ptr<Instance> item = findServiceByClassName(Class::className());
-		if (!item)
-			return NULL;
-		service = static_cast<Class*>(item.get());
-		serviceArray[index] = item;
-		return service;
-	}
-
-	template<class Class> Class* ServiceProvider::create() const
-	{
-		Class* service = find<Class>();
-		if (service == NULL)
-		{
-			boost::shared_ptr<Class> value = Creatable<Instance>::create<Class>();
-			service = value.get();
-			size_t index = getClassIndex<Class>();
-			serviceArray[index] = value;
-			service->setParent(const_cast<ServiceProvider*>(this));
-		}
-		return service;
-	}
-
 	template ContentProvider* ServiceProvider::create<ContentProvider>() const; // 0041eea0
 }

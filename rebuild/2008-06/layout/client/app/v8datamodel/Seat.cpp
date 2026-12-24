@@ -9,24 +9,11 @@
 #include <boost/bind.hpp>
 #include "v8datamodel/SpawnerService.h"
 #include "v8datamodel/Workspace.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
 	char sSeat[] = "Seat"; // 00961598 (doDeclare 005bfe90, classDescriptor 005c3a40, Seat::Seat 0063d515)
-
-	// Template members the shared headers only declare (same definitions as SpawnLocation.cpp / Team.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
 	// 0063d0d0
 	void Seat::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)

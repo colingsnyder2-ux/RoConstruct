@@ -4,6 +4,7 @@
 #include <G3D/format.h>
 #include <stdexcept>
 #include <deque> // INFERRED: explicit std::deque<char> instantiation below no longer reaches <deque> through the shared headers
+#include "v8datamodel/GlobalSettings.inl"
 
 namespace RBX
 {
@@ -36,21 +37,8 @@ namespace RBX
 	GlobalSettingsItem<Class, ClassName>* GlobalSettingsItem<Class, ClassName>::sing = NULL; // 009706d0
 
 	// 004aa8a0: the 2008 item names itself after its class and refuses a second instance.
-	template<typename Class, const char* ClassName>
-	GlobalSettingsItem<Class, ClassName>::GlobalSettingsItem()
-	{
-		setName(ClassName);
-		if (sing)
-			throw std::runtime_error(G3D::format("singleton %s already exists", ClassName));
-		sing = this;
-	}
 
 	// 004a9d00 (deleting 004aa880).
-	template<typename Class, const char* ClassName>
-	GlobalSettingsItem<Class, ClassName>::~GlobalSettingsItem()
-	{
-		sing = NULL;
-	}
 
 	Reflection::EnumDesc<NetworkSettings::PhysicsSendMethod>::EnumDesc() // 004aa150
 	    : EnumDescriptor("PhysicsSendMethod", typeid(NetworkSettings::PhysicsSendMethod))

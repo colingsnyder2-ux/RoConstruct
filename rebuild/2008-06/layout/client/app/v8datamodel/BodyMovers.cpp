@@ -6,6 +6,7 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "v8kernel/Kernel2008.h"
+#include "util/Object.inl"
 
 namespace RBX
 {
@@ -15,19 +16,6 @@ namespace RBX
 	char sBodyAngularVelocity[] = "BodyAngularVelocity"; // 0095c714
 	char sBodyForce[] = "BodyForce";                     // 0095c728
 	char sBodyThrust[] = "BodyThrust";                   // 0095c734
-
-	// Template members the shared headers only declare (same definitions as Team.cpp / Message.cpp).
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
 
 	// DescribedCreatable(Arg0Type) is defined inline in reflection/reflection.h.
 

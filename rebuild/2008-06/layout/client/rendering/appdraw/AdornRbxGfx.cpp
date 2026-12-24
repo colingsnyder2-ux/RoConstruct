@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "RbxGraphics/AdornRbxGfx2008.h"
 #include "OgreRbx/VisualEngine2008.h"
 #include "OgreRbx/VRbxFont2008.h"

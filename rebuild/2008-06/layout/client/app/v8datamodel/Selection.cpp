@@ -24,6 +24,9 @@
 #include "v8datamodel/ModelInstance.h"
 #include "script/Script.h"
 #include "v8datamodel/ChangeHistoryService.h"
+#include "reflection/reflection.inl"
+#include "v8tree/Service.inl"
+#include "reflection/type.inl"
 
 namespace RBX
 {
@@ -84,26 +87,6 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		template<class T>
-		T& Value::genericConvert()
-		{
-			T* id = boost::any_cast<T>(&value);
-			if (id)
-				return *id;
-			if (isType<std::string>())
-			{
-				T v;
-				if (StringConverter<T>::convertToValue(*boost::any_cast<std::string>(&value), v))
-				{
-					value = v;
-					_type = &Type::singleton<T>();
-					return *boost::any_cast<T>(&value);
-				}
-			}
-			throw std::runtime_error(
-			    G3D::format("Unable to cast %s to %s", _type->tag.c_str(), Type::singleton<T>().tag.c_str()));
-		}
-
 		template int& Value::genericConvert<int>();
 		template bool& Value::genericConvert<bool>();
 		template double& Value::genericConvert<double>();
@@ -420,47 +403,12 @@ namespace RBX
 		}
 	}
 
-	template<class Class>
-	size_t ServiceProvider::doGetClassIndex()
-	{
-		static size_t index = newIndex();
-		return index;
-	}
-
-	template<class Class>
-	void ServiceProvider::callDoGetClassIndex()
-	{
-		doGetClassIndex<Class>();
-	}
-
 	template const Name& Name::declare<sModel>();
 	template const Name& Name::declare<sScript>();
 	template const Name& Name::declare<sLocalScript>();
 	template const Name& Name::declare<sChangeHistoryService>();
 	template size_t ServiceProvider::doGetClassIndex<Selection>();
 	template void ServiceProvider::callDoGetClassIndex<Selection>();
-
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
 
 	template const Name& FactoryProduct<Selection, Instance, sSelection>::getClassName() const;
 	template FactoryProduct<Selection, Instance, sSelection>::FactoryProduct();

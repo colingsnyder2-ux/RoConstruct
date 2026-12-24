@@ -30,15 +30,7 @@
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/UserController.h"
-
-namespace RBX
-{
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
+#include "util/Object.inl"
 
 template boost::shared_ptr<RBX::HopperBin> RBX::Creatable<RBX::Instance>::create<RBX::HopperBin>();
 template boost::shared_ptr<RBX::StarterPackService> RBX::Creatable<RBX::Instance>::create<RBX::StarterPackService>();

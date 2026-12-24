@@ -5,6 +5,7 @@
 #include "Network/Players.h"
 #include "v8datamodel/Hopper.h"
 #include "util/Object.h"
+#include "reflection/reflection.inl"
 extern "C" char g_0083ba4c[]; // INFERRED: unnamed global at 0x0083ba4c in the original
 extern "C" char g_0083ba68[]; // INFERRED: unnamed global at 0x0083ba68 in the original
 extern "C" char g_0083ba70[]; // INFERRED: unnamed global at 0x0083ba70 in the original
@@ -67,28 +68,6 @@ namespace RBX
 {
 	const char sBackpack[] = "Backpack"; // 0083b738 (doDeclare 00489e1b, classDescriptor 005c0189)
 
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
-
 	// Names the Hopper.cpp descriptor object (00979cf4, dynamic initializer 007f5e30). INFERRED: external linkage; in
 	// Hopper.cpp it is still `static` (proposal to its owner), so this declaration only fixes the relocation identity.
 	extern Reflection::EnumPropDescriptor<HopperBin, HopperBin::BinType> desc_BinType;
@@ -138,16 +117,6 @@ namespace RBX
 }
 
 template class boost::shared_ptr<RBX::GuiItem>;
-
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Backpack, RBX::Hopper,
     RBX::sBackpack>::Creator::create() const;

@@ -14,25 +14,12 @@
 #include <boost/bind.hpp>
 #include "v8datamodel/PartInstance.h"
 #include "util/Object.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
 	char sSpawnLocation[] = "SpawnLocation";         // 009525cc (doDeclare 00489e60)
 	const char sSpawnerService[] = "SpawnerService"; // 0083ba38 (doDeclare 00489ed0)
-
-	// Template members the shared headers only declare (same definitions as Team.cpp / DecalBases.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D() {}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className() { return Name::declare<N>(); }
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const { return className(); }
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-		: Reflection::Described<C, N, FactoryProduct<C, D, N> >() {}
 
 	// Dynamic initializers 007f5f20, 007f5f50, 007f5f80, 007f5fb0 (in this order).
 	Reflection::BoundProp<int, 1> SpawnLocation::prop_Duration("Duration", "Forcefield", &SpawnLocation::duration, Reflection::PropertyDescriptor::STANDARD);
@@ -303,13 +290,4 @@ template class std::allocator<std::_List_nod<RBX::SpawnLocation *,std::allocator
 template class std::allocator<std::_List_nod<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >::_Node>;
 template class std::list<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;
 
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::SpawnLocation, RBX::PartInstance, RBX::sSpawnLocation>::Creator::create() const;

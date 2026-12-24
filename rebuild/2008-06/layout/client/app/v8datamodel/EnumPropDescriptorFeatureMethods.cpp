@@ -8,6 +8,7 @@
 #include "v8datamodel/GlobalSettings.h"
 #include "util/Name.h"
 #include "v8datamodel/JointInstance.h"
+#include "reflection/reflection.inl"
 extern "C" char g_00845f30[]; // INFERRED: unnamed global at 0x00845f30 in the original
 extern "C" char g_00845f4c[]; // INFERRED: unnamed global at 0x00845f4c in the original
 extern "C" char g_00845f54[]; // INFERRED: unnamed global at 0x00845f54 in the original
@@ -118,31 +119,6 @@ template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Featu
 template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::Feature::InOut>::EnumPropDescriptor(
     char const*, char const*, RBX::Feature::InOut (RBX::Feature::*)(),
     void (RBX::Feature::*)(RBX::Feature::InOut const&), RBX::Reflection::PropertyDescriptor::Functionality);
-
-namespace RBX
-{
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::FactoryProduct()
-	{
-	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable()
-	{
-	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	inline const Name& FactoryProduct<Class, DerivedClass, ClassName>::getClassName() const
-	{
-		return Name::declare<ClassName>();
-	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
 
 namespace M = RBX::Reflection::Metadata;
 

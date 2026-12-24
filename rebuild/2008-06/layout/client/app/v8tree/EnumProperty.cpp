@@ -23,6 +23,7 @@
 #include "LuaBridge2008/LuaEnumBridge2008.h"
 #include "G3D/format.h"
 #include "lua.h"
+#include "reflection/type.inl"
 
 namespace boost
 {
@@ -67,15 +68,6 @@ namespace RBX
 			if (!result)
 				throw std::runtime_error("Unable to cast value to std::string");
 			return *result;
-		}
-
-		template<class T>
-		T Value::get() const
-		{
-			if (isType<T>())
-				return boost::any_cast<const T&>(value);
-			Value copy(*this);
-			return copy.convert<T>();
 		}
 
 		template G3D::Vector3 Value::get<G3D::Vector3>() const;

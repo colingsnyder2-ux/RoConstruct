@@ -4,23 +4,11 @@
 #include "v8datamodel/PartInstance.h"
 #include <G3D/Ray.h>
 #include "v8datamodel/Feature.h"
+#include "util/Object.inl"
 
 namespace RBX
 {
 	const char sMouse[] = "Mouse"; // 0084b260 (classDescriptor 005fe7f0)
-
-	// Template members the shared headers only declare (same definitions as Feature.cpp).
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::getClassName() const
-	{
-		return className();
-	}
 
 	// Dynamic initializers 007f8c40..007f8f30 (in this order).
 	static Reflection::SignalDesc<Mouse, void(void)> event_Move("Move");
@@ -132,7 +120,6 @@ namespace RBX
 
 namespace RBX
 {
-
 	template boost::shared_ptr<Mouse> Creatable<Instance>::create<Mouse>();
 	template boost::shared_ptr<Hole> Creatable<Instance>::create<Hole>();
 	template boost::shared_ptr<Mouse> Creatable<Instance>::create<Mouse>();

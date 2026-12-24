@@ -1,5 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/IdSerializer.h"
+#include "util/Object.inl"
 
 namespace RBX
 {
@@ -9,18 +10,6 @@ namespace RBX
 		extern const char sReplicator[];
 		const char sReplicator[] =
 		    "NetworkReplicator"; // 008244e4 (RTTI $1?sReplicator@23@3QBDB; classDescriptor 004b3800)
-	}
-
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::getClassName() const
-	{
-		return className();
 	}
 
 	template class DescribedNonCreatable<Network::Replicator, Network::IdSerializer, Network::sReplicator>;

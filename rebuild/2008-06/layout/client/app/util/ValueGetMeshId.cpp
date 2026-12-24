@@ -3,20 +3,12 @@
 #include "util/MeshId.h"
 #include "util/MeshIdType.h"
 #include <boost/any.hpp>
+#include "reflection/type.inl"
 
 namespace RBX
 {
 	namespace Reflection
 	{
-		template<class T>
-		T Value::get() const
-		{
-			if (isType<T>())
-				return boost::any_cast<const T&>(value);
-			Value copy(*this);
-			return copy.convert<T>();
-		}
-
 		template MeshId Value::get<MeshId>() const;
 	}
 }

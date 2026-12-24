@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include <typeinfo>
 #include <boost/bind.hpp>
 #include <boost/shared_ptr.hpp>

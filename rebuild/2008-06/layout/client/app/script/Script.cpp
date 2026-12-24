@@ -17,33 +17,13 @@
 #include "v8datamodel/Feature.h"
 #include "v8datamodel/Explosion.h"
 #include "v8datamodel/Sky.h"
+#include "reflection/reflection.inl"
+#include "reflection/type.inl"
 
 namespace RBX
 {
 	char sScript[] = "Script";           // doDeclare / getClassName 00586310
 	char sLocalScript[] = "LocalScript"; // getClassName 005863c0
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	// DescribedCreatable(Arg0Type) is defined inline in reflection/reflection.h.
 }
@@ -170,15 +150,6 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		template<class T>
-		T Value::get() const
-		{
-			if (isType<T>())
-				return boost::any_cast<const T&>(value);
-			Value copy(*this);
-			return copy.convert<T>();
-		}
-
 		template TextureId Value::get<TextureId>() const;
 
 		template<>
@@ -189,12 +160,6 @@ namespace RBX
 
 	}
 
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
 }
 
 // INFERRED: sub_0049a260 (placeholder name for 0049a260)

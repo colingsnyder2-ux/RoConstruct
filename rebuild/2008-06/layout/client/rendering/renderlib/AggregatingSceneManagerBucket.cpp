@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "RenderLib/SceneManager2008.h"
 #include <G3D/g3dmath.h>
 #include <algorithm>

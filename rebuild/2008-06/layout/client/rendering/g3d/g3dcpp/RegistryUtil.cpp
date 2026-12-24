@@ -2,6 +2,7 @@
 
 
 
+
 #line 1 ".\\G3Dcpp\\RegistryUtil.cpp"
 /**
  @file RegistryUtil.cpp

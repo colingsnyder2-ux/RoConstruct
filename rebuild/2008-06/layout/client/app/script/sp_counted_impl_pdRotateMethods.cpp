@@ -103,16 +103,7 @@
 #include "v8tree/Instance.h"
 #include "util/RunStateOwner.h"
 #include "reflection/reflection.h"
-
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
+#include "util/Object.inl"
 
 extern "C" char g_00846144[]; // INFERRED: unnamed global at 0x00846144 in the original
 extern "C" char g_00849d14[]; // INFERRED: unnamed global at 0x00849d14 in the original

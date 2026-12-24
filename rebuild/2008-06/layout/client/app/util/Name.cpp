@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include <cstddef>
 #include "engine-world/v8world/World.h"
 #include "v8datamodel/PhysicsService.h"
@@ -20,6 +19,8 @@
 #include "reflection/enumconverter.h"
 #include "v8xml/XmlElement.h"
 #include "v8datamodel/JointInstance.h"
+#include "util/Object.inl"
+#include "v8tree/Service.inl"
 
 namespace boost
 {
@@ -42,19 +43,6 @@ namespace RBX
 namespace RBX
 {
 	const char sPhysicsService[] = "PhysicsService"; // 0083f858
-
-	// Template members the shared headers only declare.
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::getClassName() const
-	{
-		return className();
-	}
 
 	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventAdded(
 	    "AssemblyAdded", "part");
@@ -87,26 +75,6 @@ namespace RBX
 	}
 
 	// ServiceProvider find/create support (unsplit from PhysicsServiceFind/Allocation; pattern adapted)
-	template<class Class>
-	size_t ServiceProvider::doGetClassIndex()
-	{
-		static size_t index = newIndex();
-		return index;
-	}
-
-	template<class Class>
-	void ServiceProvider::callDoGetClassIndex()
-	{
-		doGetClassIndex<Class>();
-	}
-
-	template<class Class>
-	size_t ServiceProvider::getClassIndex()
-	{
-		static boost::once_flag flag = BOOST_ONCE_INIT;
-		boost::call_once(&callDoGetClassIndex<Class>, flag);
-		return doGetClassIndex<Class>();
-	}
 
 	template<>
 	PhysicsService* ServiceProvider::find<PhysicsService>()
@@ -231,45 +199,6 @@ namespace RBX
 		return lookup(std::string(sName));
 	}
 
-	template<class Class>
-	Class* ServiceProvider::find() const
-	{
-		size_t index = getClassIndex<Class>();
-		Class* service;
-		if (index + 1 > serviceArray.size())
-		{
-			serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
-			service = NULL;
-		}
-		else
-		{
-			service = static_cast<Class*>(serviceArray[index].get());
-			if (service != NULL)
-				return service;
-		}
-		boost::shared_ptr<Instance> item = findServiceByClassName(Class::className());
-		if (!item)
-			return NULL;
-		service = static_cast<Class*>(item.get());
-		serviceArray[index] = item;
-		return service;
-	}
-
-	template<class Class>
-	Class* ServiceProvider::create() const
-	{
-		Class* service = find<Class>();
-		if (service == NULL)
-		{
-			boost::shared_ptr<Class> value = Creatable<Instance>::create<Class>();
-			service = value.get();
-			size_t index = getClassIndex<Class>();
-			serviceArray[index] = value;
-			service->setParent(const_cast<ServiceProvider*>(this));
-		}
-		return service;
-	}
-
 	template Stats::StatsService* ServiceProvider::find<Stats::StatsService>() const;
 	template Stats::StatsService* ServiceProvider::create<Stats::StatsService>() const;
 }
@@ -295,12 +224,6 @@ namespace RBX
 		}
 	}
 
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
 }
 
 // INFERRED: the 2008 client's body looks the enum up through enumDescPtr (+0x20) with Name::lookup(const char*) 00554290

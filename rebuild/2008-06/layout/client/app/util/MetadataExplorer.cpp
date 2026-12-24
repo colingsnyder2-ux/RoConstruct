@@ -1,7 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "reflection/Metadata.h"
 #include <algorithm>
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
@@ -35,16 +35,6 @@ int RBX::Reflection::Metadata::Class::explorerOrder() const
 
 namespace RBX
 {
-	template<typename C, typename B, const char* N>
-	FactoryProduct<C, B, N>::FactoryProduct()
-	{
-	}
-
-	template<typename C, typename B, const char* N>
-	DescribedCreatable<C, B, N>::DescribedCreatable()
-	{
-	}
-
 	template<>
 	inline const Name& FactoryProduct<Reflection::Metadata::Class, Reflection::Metadata::Item,
 	    Reflection::Metadata::sClass>::getClassName() const

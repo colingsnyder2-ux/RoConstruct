@@ -13,15 +13,7 @@
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Visit.h"
 #include "util/Object.h"
-
-namespace RBX
-{
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
+#include "util/Object.inl"
 
 template boost::shared_ptr<ChatEnter> RBX::Creatable<RBX::Instance>::create<ChatEnter>();
 template boost::shared_ptr<RBX::Network::Players> RBX::Creatable<RBX::Instance>::create<RBX::Network::Players>();

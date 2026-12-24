@@ -46,6 +46,7 @@
 #include "v8datamodel/Visit.h"
 #include <string>
 #include <exception>
+#include "util/Object.inl"
 extern "C" char g_0080b730[]; // INFERRED: unnamed global at 0x0080b730 in the original
 // INFERRED: static BoundProp<TextureId,1> destructor frees a heap pointer member
 // (global at 0x97be78), then resets a vtable pointer (global at 0x97be5c = ((int)&g_0080b730)).
@@ -169,25 +170,6 @@ extern "C" void fn_0045c410(void** in, void** out, int op)
 
 namespace RBX
 {
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	const Name& FactoryProduct<Class, DerivedClass, ClassName>::className()
-	{
-		return Name::declare<ClassName>();
-	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::Creator::Creator()
-	{
-		getCreators()[&className()] = this;
-		isConstructed = 666;
-	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::Creator::~Creator()
-	{
-		getCreators().erase(&className());
-	}
-
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator
 	    FactoryProduct<Class, DerivedClass, ClassName>::creator;

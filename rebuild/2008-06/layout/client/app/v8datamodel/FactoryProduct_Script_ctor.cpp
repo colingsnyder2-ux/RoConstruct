@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 // INFERRED: no native header for FactoryProduct/Instance/Script was provided. The
 
 namespace RBX

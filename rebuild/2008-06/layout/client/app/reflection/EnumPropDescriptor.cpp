@@ -14,6 +14,7 @@
 #include <boost/function.hpp>
 #include <boost/signals/slot.hpp>
 #include "v8datamodel/Tool.h"
+#include "util/Object.inl"
 
 namespace RBX
 {
@@ -79,16 +80,6 @@ extern "C" bool __fastcall fn_005ee970(Local_005ee970_Self* self, int unusedEdx,
 // 005c3da0 ??$create@VObjectValue@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VObjectValue@RBX@@@boost@@XZ: explicit template instantiation
 
 // 00490580 ?create@Creator@?$FactoryProduct@VTimerService@RBX@@VInstance@2@$1?sTimerService@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObject: explicit template instantiation
-
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
 
 // 005fe440
 

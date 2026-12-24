@@ -6,23 +6,11 @@
 #include "util/Object.h"
 #include "util/Name.h"
 #include "script/Script.h"
+#include "util/Object.inl"
 
 namespace RBX
 {
 	char sDebrisService[] = "Debris"; // 009611f0 (.data; doDeclare 005bfe20, classDescriptor 005c06a0)
-
-	// Template members the shared headers only declare (same definitions as TimerService.cpp).
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
 
 }
 
@@ -93,12 +81,6 @@ namespace RBX
 		timer = ServiceProvider::create<TimerService>(newProvider);
 	}
 
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
 }
 
 template class boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::Instance> > >;

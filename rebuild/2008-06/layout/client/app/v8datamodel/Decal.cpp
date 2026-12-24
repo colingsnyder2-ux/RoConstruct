@@ -18,34 +18,12 @@
 #include <string>
 #include <typeinfo>
 #include <new>
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
 	char sDecal[] = "Decal";     // 00949c68 (pushed by classDescriptor 00598020)
 	char sTexture[] = "Texture"; // 00949c70 (pushed by classDescriptor 00598090)
-
-	// Template members the shared headers only declare (same definitions as SpecialShape.cpp / Team.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
 
 	// Dynamic initializers 007f4190, 007f41d0, 007f4210, 007f4250, 007f4290 (this order; "Appearance" 008329ac,
 	// Functionality 5 = STANDARD).

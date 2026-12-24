@@ -34,6 +34,7 @@
 #include <new>
 #include <afx.h>
 #include "util/Name.h"
+#include "reflection/reflection.inl"
 
 // DHTMLWindow: members right after Instance (sizeof 0x130). Every worker (00417a10..004185c0) locks the
 // recursive_mutex at this + 0x130 and reads the CLuaHtmlView* at this + 0x13c.
@@ -74,32 +75,6 @@ int nativeDHTMLWindowMemberPointerSize()
 }
 
 char sDHTMLWindowService[] = "HtmlService"; // 0092c1f8
-
-namespace RBX
-{
-	// Template members the shared headers only declare (same definitions as Hopper.cpp).
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
-}
 
 static std::map<DWORD, Marshaller*> marshallers; // 0096cec4 (initializer 007eef40, atexit 007fa640)
 static boost::recursive_mutex marshallersLock;   // 0096cee4 (initializer 007eef70, atexit 007fa610)
@@ -244,13 +219,6 @@ void __cdecl nativeSetVersion(const char* version)
 // Explicit class instantiation emits the constructor; no hand-written bodies here.
 // MFC/ATL must be included before anything that pulls in windows.h.
 
-namespace RBX
-{
-	namespace Reflection
-	{
-	}
-}
-
 // 00499050 ??$_Construct@U?$pair@QAVInstance@RBX@@UHistoryItem@2@@std@@U12@@std@@YAXPAU?$pair@QAVInstance@RBX@@UHistoryIt: explicit template instantiation
 
 // 0041a1d0: boost machinery instantiated for the functor whose typeid the binary names here
@@ -390,18 +358,6 @@ namespace RBX
 	{
 		template class BoundFuncDesc<RBX::Network::Client, void(int), 1>;
 		template class BoundFuncDesc< ::DHTMLWindow, void(int), 1>;
-	}
-
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::getClassName() const
-	{
-		return className();
 	}
 
 	template const Name& NonFactoryProduct<Instance, sDHTMLWindow>::getClassName() const;

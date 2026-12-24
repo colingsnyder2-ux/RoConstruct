@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include "util/NativeContentProvider.h"
 #include "script/ScriptContext.h"
 #include "lauxlib.h"
@@ -51,6 +50,7 @@
 #include "v8datamodel/GlobalSettings.h"
 #include "G3D/System.h"
 #include "lua.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
@@ -631,13 +631,6 @@ extern "C" Local_0049eef0* __fastcall fn_0049eef0(Local_0049eef0* self, int unus
 
 namespace RBX
 {
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-
 	template const Name& Name::declare<sContentProvider>();
 	template NonFactoryProduct<Instance, sContentProvider>::NonFactoryProduct();
 }
@@ -652,31 +645,6 @@ template std::list<RBX::ContentProvider::FailedUrl>::iterator std::list<RBX::Con
 
 template std::list<RBX::ContentRequest>::iterator std::list<RBX::ContentRequest>::erase(
     std::list<RBX::ContentRequest>::const_iterator);
-
-namespace RBX
-{
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	const RBX::Name& FactoryProduct<C, D, N>::className()
-	{
-		return RBX::Name::declare<N>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-}
 
 namespace R = RBX::Reflection;
 

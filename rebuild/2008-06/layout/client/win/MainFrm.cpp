@@ -22,6 +22,7 @@
 #include "util/Object.h"
 #include "CRobloxApp.h"
 #include "util/Name.h"
+#include "util/Object.inl"
 
 extern bool nativeLockA, nativeLockB, nativeLockC;
 
@@ -679,16 +680,6 @@ bool CMainFrame::initializeToolbars(bool loadIcons)
 }
 
 // 004325a0 ?create@Creator@?$FactoryProduct@VAccoutrement@RBX@@VInstance@2@$1?sAccoutrement@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject: explicit template instantiation
-
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-}
 
 void CMainFrame::handle_42ecf0()
 {

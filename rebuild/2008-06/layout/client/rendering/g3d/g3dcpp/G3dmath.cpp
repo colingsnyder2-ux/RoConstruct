@@ -2,6 +2,7 @@
 
 
 
+
 #line 1 ".\\G3Dcpp\\g3dmath.cpp"
 /**
  @file g3dmath.cpp

@@ -25,6 +25,8 @@
 #include "v8datamodel/DataModel.h"
 #include "util/Http.h"
 #include <sstream>
+#include "util/Object.inl"
+#include "reflection/signal.inl"
 
 RBX::Reflection::Tuple RBX::ChangeHistoryService::getCanUndo()
 {
@@ -585,35 +587,6 @@ void RBX::ChangeHistoryService::onServiceProvider(
 		context = const_cast<ServiceProvider*>(newProvider);
 }
 
-namespace RBX
-{
-	namespace Reflection
-	{
-		template<class S>
-		SignalDescImpl<2, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper) : wrapper(wrapper)
-		{
-		}
-
-		template<class S>
-		void SignalDescImpl<2, S>::GenericSlotAdapter::operator()(
-		    typename boost::function_traits<S>::arg1_type a, typename boost::function_traits<S>::arg2_type b)
-		{
-			std::vector<boost::any> args(2);
-			args[0] = a;
-			args[1] = b;
-			wrapper->execute(args);
-		}
-
-		template<class S>
-		boost::signals::connection SignalDescImpl<2, S>::connectGeneric(
-		    SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
-		{
-			return static_cast<typename TSignalDesc<S>::TSignalInstance*>(instance)->connect(
-			    GenericSlotAdapter(wrapper), pos);
-		}
-	}
-}
-
 void RBX::ChangeHistoryService::start()
 {
 	current = new HistoryRecord(this);
@@ -649,12 +622,6 @@ namespace RBX
 	HistoryRecord::~HistoryRecord() {}
 
 	HistoryItem::~HistoryItem() {}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
 
 	template const Name& Name::declare<sDecal>();
 	template const Name& Name::declare<sTexture>();
