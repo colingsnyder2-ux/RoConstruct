@@ -58,24 +58,33 @@ class Coff:
             va, si, ty = struct.unpack_from('<IIH', s.b, relp + 10 * r); out.append((va, si, ty))
         return out
 
-    def sechash(s, k, depth=3):
+    def sechash(s, k, depth=3, at=None):
         m = s.__dict__.setdefault('_h', {})
-        if (k, depth) not in m: m[k, depth] = s._sechash(k, depth)
-        return m[k, depth]
+        if (k, depth, at) not in m: m[k, depth, at] = s._sechash(k, depth, at)
+        return m[k, depth, at]
 
-    def _sechash(s, k, depth):
-        """content of a section with its relocations; local targets are compared by content, not by generated name."""
-        nm, rsz, rptr, _, _, ch, _ = s.secs[k]
+    def slice(s, k, v):
+        """(start, end) of the function at offset v in a section that holds the whole file's code (no /Gy)"""
+        ends = [w for n, w, sec, sc in s.syms.values() if sec == k + 1 and sc in (2, 3) and w > v and n[0] not in '$.']
+        e = min(ends, default=s.secs[k][1]); p = s.secs[k][2]
+        while e > v + 1 and s.b[p + e - 1] == 0xCC: e -= 1
+        return v, e
+
+    def _sechash(s, k, depth, at=None):
+        """content of a section with its relocations; local targets are compared by content, not by generated name.
+        at: only the function at that offset."""
+        nm, rsz, rptr, _, _, ch, _ = s.secs[k]; lo, hi = (0, rsz) if at is None else s.slice(k, at); rptr = rptr and rptr + lo; rsz = hi - lo
         d = bytearray(s.b[rptr:rptr + rsz]) if rptr else bytearray(); h = hashlib.sha1(('%s %d' % (nm, rsz)).encode()); t = []
         for va, si, ty in s.rel(k):
-            n, v, sec, sc = s.syms[si]
+            if not lo <= va < hi: continue
+            va -= lo; n, v, sec, sc = s.syms[si]
             if sc == 2 or sec <= 0:
                 t.append((va, ty, s.norm(n)))
             else:
                 add = struct.unpack_from('<i', d, va)[0] if va + 4 <= len(d) else 0
                 sn = s.secs[sec - 1]
                 if sec - 1 == k:
-                    t.append((va, ty, 'self', v + add))
+                    t.append((va, ty, 'self', v + add - lo) if lo <= v + add < hi or at is None else (va, ty, 'static', s.norm(n)))
                 elif depth and sn[5] & 0x1000:
                     t.append((va, ty, 'comdat', s.sechash(sec - 1, depth - 1), v + add))
                 else:      # a file-local datum: its place in the section depends on what else is in the file
@@ -90,7 +99,8 @@ class Coff:
         """external name -> (content hash, comdat selection) for code and data the unit defines"""
         out = {}
         for n, (k, v) in s.defs.items():
-            if s.secs[k][5] & 0x1000 or s.secs[k][5] & 0x20: out[n] = (s.sechash(k), s.secs[k][6], s.secs[k][0])
+            if s.secs[k][5] & 0x20 and not s.secs[k][5] & 0x1000: out[n] = (s.sechash(k, 3, v), s.secs[k][6], s.secs[k][0])
+            elif s.secs[k][5] & 0x1000 or s.secs[k][5] & 0x20: out[n] = (s.sechash(k), s.secs[k][6], s.secs[k][0])
             else: out[n] = ('data', 0, s.secs[k][0])      # file-level variable: its section also holds the file's other variables
         return out
 
@@ -465,7 +475,7 @@ FC = ROOT / 'out/one-build/fold/funcs'
 def ofuncs(rel):
     """functions of a unit's current object: (funcs, weak names), cached on disk by the object's mtime and size"""
     import pickle
-    o = OBJ / on(rel); st = o.stat(); f = FC / (o.name + '.pkl'); tag = (st.st_mtime_ns, st.st_size, 4)
+    o = OBJ / on(rel); st = o.stat(); f = FC / (o.name + '.pkl'); tag = (st.st_mtime_ns, st.st_size, 5)
     try:
         t, v = pickle.loads(f.read_bytes())
         if t == tag: return v
@@ -507,6 +517,20 @@ def known(n, h):
     clashes({}); return h in STRONG[1].get(n, ())
 
 
+WIN = None
+
+
+def winner(n):
+    """content hash of the copy of n in the last clean link (out/one-build/addr.json: addrmap.py), or None"""
+    global WIN
+    if WIN is None:
+        f = ROOT / 'out/one-build/addr.json'; WIN = ({Coff.norm(k): v[1] for k, v in json.loads(f.read_text()).items()} if f.exists() else {}), {on(u): u for u in units()}, {}
+    o = WIN[1].get(WIN[0].get(n))
+    if not o: return None
+    if o not in WIN[2]: WIN[2][o] = {Coff.norm(k): v[0] for k, v in ofuncs(o)[0].items()}
+    return WIN[2][o].get(n)
+
+
 def differs(m, parts):
     """names whose definition in the merged object is not one of the originals' definitions"""
     got = m.funcs(); bad = []
@@ -515,10 +539,11 @@ def differs(m, parts):
         for n, (h, sel, sec) in p.items(): want[Coff.norm(n)].add(h)
     g = {Coff.norm(n): v[0] for n, v in got.items()}
     for n, hs in want.items():
+        if len(hs) > 1 and winner(n) in hs: hs = {winner(n)}      # the parts disagree on an inline: keep the copy the last clean link kept
         if n not in g and all(v[1] > 1 for p in parts for x, v in p.items() if Coff.norm(x) == n) and weak_elsewhere(n, parts): continue
         if g.get(n) not in hs:
-            # a library inline (std, boost) that other units already emit in this very form: the linker keeps one copy either way
-            if n in g and re.search(r'@(std|boost)@@', n) and all(v[1] > 1 for p in parts for x, v in p.items() if Coff.norm(x) == n) and known(n, g[n]): continue
+            # an inline that other units already emit in this very form: the linker keeps one copy either way (the gate compares it)
+            if n in g and all(v[1] > 1 for p in parts for x, v in p.items() if Coff.norm(x) == n) and known(n, g[n]): continue
             bad.append(n)
     ex = {n: h for n, h in g.items() if n not in want}
     return bad + ['clash ' + n for n in clashes(ex)], list(ex)
