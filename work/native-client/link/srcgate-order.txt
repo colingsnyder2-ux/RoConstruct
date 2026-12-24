@@ -346,7 +346,6 @@ client_network_ReplicatorOnReceive.cpp.obj
 client_win_CRobloxAppGetHolder.cpp.obj
 client_app_v8datamodel_RootDescriptor.cpp.obj
 client_app_v8datamodel_SProcessEvent.cpp.obj
-client_app_v8datamodel_ScriptMouseCommandMethods.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DShape.cpp.obj
 client_app_v8datamodel_SparklesEffect.cpp.obj
 client_app_v8datamodel_SubchatC.cpp.obj
@@ -875,7 +874,6 @@ client_rendering_renderlib_RenderScene.cpp.obj
 client_rendering_renderlib_RenderSceneNew.cpp.obj
 client_rendering_renderlib_TextureProxy.cpp.obj
 client_rendering_renderlib_TextureProxyRender.cpp.obj
-client_rendering_renderlib_ViewTemplates.cpp.obj
 client_rendering_renderlib_ContainerHelpers.cpp.obj
 client_rendering_renderlib_DepthBlur.cpp.obj
 client_rendering_renderlib_VARAreaRef.cpp.obj
