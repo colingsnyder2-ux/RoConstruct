@@ -20416,7 +20416,6 @@
   "build": {}
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/LocalBackpack_removeBackpackItem.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_exact_005fbc80.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
   },
@@ -20428,6 +20427,10 @@
      "// Canonicalized exact 005fbc80 (RBX::LocalBackpack::removeBackpackItem)."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_exact_005fbc80.cpp",
+   "work/native-client/layout/roclib-units/0047d410.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CObjectBrowser_OnSize.cpp": {
@@ -28294,13 +28297,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/LocalBackpack_scrollRight_scrollLeft.cpp": {
-  "source": "work/native-client/layout/roclib-units/0047d410.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ICharacterSubject_stepGoalAndFocus.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_StepGoal.cpp",

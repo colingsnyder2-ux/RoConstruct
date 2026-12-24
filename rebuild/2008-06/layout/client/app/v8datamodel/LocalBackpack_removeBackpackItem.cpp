@@ -80,3 +80,8 @@ namespace RBX
 		} while (0);
 	}
 }
+
+void func_0047d410() {}
+
+// native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor
