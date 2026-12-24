@@ -1015,7 +1015,6 @@ client_win_CPropertyGridItemBrickColor.cpp.obj
 client_win_CRbxDocTemplate.cpp.obj
 client_win_CRobloxApp.cpp.obj
 client_win_CRobloxReportSubViews.cpp.obj
-client_win_CRobloxWndRenderSettings.cpp.obj
 client_win_CScintillaView_PrintFooter.cpp.obj
 client_win_CSettingsPropGrid.cpp.obj
 client_win_CWorkspace.cpp.obj
