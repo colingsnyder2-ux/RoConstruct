@@ -13376,28 +13376,6 @@
    "rebuild/2008-06/native-classes/LogManagerCOM.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/win/MainFrm.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CMainFrameWindow.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameXtp.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameCommands.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameColor.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameCreate.cpp",
-   "rebuild/2008-06/native-classes/CDataModelPropGridUpdate.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameDestructor.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameToolbars.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_004325a0.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameNewDocument.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameShow.cpp",
-   "rebuild/2008-06/native-classes/OgreAuto_CMainFrame.cpp",
-   "rebuild/2008-06/native-classes/Inferred_00432520.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameMap.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameSettingsCommand.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr"
-  }
- },
  "rebuild/2008-06/layout/client/win/ObjectBrowser.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string /D__LAYOUT_OVERLAY__ /D__REGISTRY_TAG_9bf944efb9__"
@@ -13674,15 +13652,6 @@
    "rebuild/2008-06/gated-sources/layout_n258_client_win_RobloxWnd.cpp",
    "rebuild/2008-06/native-classes/CRobloxWndInitG3DRenderer.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/win/SelectionCaption.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CSelectionCaption.cpp",
-   "rebuild/2008-06/native-classes/CSelectionCaptionUpdate.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  }
  },
  "rebuild/2008-06/layout/client/win/VersionInfo.cpp": {
   "sources": [
@@ -20821,24 +20790,7 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/DataModelRenderPasses.cpp": {
-  "source": "rebuild/2008-06/native-classes/DataModelRenderPasses.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/wnd"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/wnd",
-     "// 2008-06 DataModel::renderPass3dAdorn 0057a6c0 (239 B, ret 4) on the real DataModel/Workspace/JointsService headers.",
-     "// DataModel members (renderEnabled +0x259, drawId +0x250, forceArrowCursor +0x230, workspace +0x204) come from DataModel.h."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModelStep.cpp": {
-  "source": "rebuild/2008-06/native-classes/DataModelStep.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/wnd"
   },
@@ -20851,6 +20803,10 @@
      "// Uses the real DataModel/Workspace headers (scratch DataModel.h adds the two declarations)."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/DataModelStep.cpp",
+   "rebuild/2008-06/native-classes/DataModelRenderPasses.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/GetFolderPath.cpp": {
@@ -35544,7 +35500,22 @@
   "sources": [
    "rebuild/2008-06/gated-sources/layout_n266_CMainFrame.cpp",
    "rebuild/2008-06/native-classes/CMainFrameMemoryLabels.cpp",
-   "rebuild/2008-06/native-classes/Fn_00431160.cpp"
+   "rebuild/2008-06/native-classes/Fn_00431160.cpp",
+   "rebuild/2008-06/native-classes/CMainFrameWindow.cpp",
+   "rebuild/2008-06/native-classes/CMainFrameXtp.cpp",
+   "rebuild/2008-06/native-classes/CMainFrameCommands.cpp",
+   "rebuild/2008-06/native-classes/CMainFrameColor.cpp",
+   "rebuild/2008-06/native-classes/CMainFrameCreate.cpp",
+   "rebuild/2008-06/native-classes/CDataModelPropGridUpdate.cpp",
+   "rebuild/2008-06/native-classes/CMainFrameDestructor.cpp",
+   "rebuild/2008-06/native-classes/CMainFrameToolbars.cpp",
+   "rebuild/2008-06/native-classes/TmplInst_004325a0.cpp",
+   "rebuild/2008-06/native-classes/CMainFrameNewDocument.cpp",
+   "rebuild/2008-06/native-classes/CMainFrameShow.cpp",
+   "rebuild/2008-06/native-classes/OgreAuto_CMainFrame.cpp",
+   "rebuild/2008-06/native-classes/Inferred_00432520.cpp",
+   "rebuild/2008-06/native-classes/CMainFrameMap.cpp",
+   "rebuild/2008-06/native-classes/CMainFrameSettingsCommand.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CRobloxWnd.cpp": {
@@ -35678,7 +35649,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/win/CSelectionCaption.cpp": {
-  "source": "rebuild/2008-06/native-classes/CSelectionCaptionText.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
   },
@@ -35695,6 +35665,11 @@
      "// Original 00465e40. Name access identified through AbstractFactoryProduct RTTI."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/CSelectionCaptionText.cpp",
+   "rebuild/2008-06/native-classes/CSelectionCaption.cpp",
+   "rebuild/2008-06/native-classes/CSelectionCaptionUpdate.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CSelectionPropGrid_onEvent.cpp": {
