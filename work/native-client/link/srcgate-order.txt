@@ -807,7 +807,6 @@ client_win_CMemberTreeView.cpp.obj
 client_win_COutputView.cpp.obj
 client_win_CPatchedControlComboBox.cpp.obj
 client_win_CPropGrid.cpp.obj
-client_win_CPropertyGridItemBrickColor.cpp.obj
 client_win_CRobloxApp.cpp.obj
 client_win_CRobloxReportSubViews.cpp.obj
 client_win_CScintillaViewPrintFooter.cpp.obj

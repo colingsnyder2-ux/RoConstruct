@@ -6,7 +6,6 @@ PropertyGridItems2008.cpp
 RobloxView.cpp
 CRobloxViewDockingPane.cpp
 CRobloxTreeCtrl.cpp
-CPropertyGridItemBrickColor.cpp
 COutputView.cpp
 AggregateChunk.cpp
 CPropGridMethods.cpp
