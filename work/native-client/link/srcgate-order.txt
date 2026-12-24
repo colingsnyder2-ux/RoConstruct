@@ -453,7 +453,6 @@ libraries_boost_libs_thread_src_recursive_mutex.cpp.obj
 libraries_boost_libs_thread_src_tss_hooks.cpp.obj
 client_app_reflection_BoundProp.cpp.obj
 client_win_CDataModelPropGrid.cpp.obj
-client_win_CMainFrameMethods.cpp.obj
 client_app_v8datamodel_CPropGridRefresh.cpp.obj
 client_win_CRobloxWndDoRender.cpp.obj
 client_win_CSelectionCaption.cpp.obj
