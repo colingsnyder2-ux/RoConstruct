@@ -224,10 +224,7 @@ namespace RBX
 		int current = G3D::iRound(elevation * cameraRadiansToDegrees * 0.1f);
 		return tiltRadians((current + steps) * 0.1745329350233078f - elevation);
 	}
-}
 
-namespace RBX
-{
 	void Camera::moveWithKeys(const MovementKeys& keys, int count)
 	{
 		if (!keys.up && !keys.down && !keys.left && !keys.right && !keys.w && !keys.s && !keys.a && !keys.d &&

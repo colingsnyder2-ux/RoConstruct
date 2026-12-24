@@ -11,7 +11,6 @@ namespace RBX
 {
 	namespace Network
 	{
-
 		void StringReceiver::receive(RakNet::BitStream& stream, std::string& value) // 004a6e20
 		{
 			unsigned char id;

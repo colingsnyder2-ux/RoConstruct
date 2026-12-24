@@ -42,10 +42,7 @@ namespace RBX
 		return G3D::CollisionDetection::collisionTimeForMovingPointFixedSphere(
 		           rayInMe.origin, rayInMe.direction, sphere, localHitPoint) != G3D::inf();
 	}
-}
 
-namespace RBX
-{
 	G3D::Matrix3 Ball::getMoment(float mass) const
 	{
 		return getMomentSolid(mass);

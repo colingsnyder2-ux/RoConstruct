@@ -296,10 +296,6 @@ namespace RBX
 		return 0;
 	}
 
-}
-
-namespace RBX
-{
 	void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length);
 
 	unsigned int stringHash(const std::string& s)

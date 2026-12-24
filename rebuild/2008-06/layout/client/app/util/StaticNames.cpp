@@ -39,10 +39,7 @@ namespace RBX
 	{
 		char sPeer[] = "NetworkPeer";
 	}
-}
 
-namespace RBX
-{
 	char sAnchorTool[] = "Anchor";
 	char sLockTool[] = "Lock";
 }
@@ -83,10 +80,6 @@ namespace RBX
 	char sBoxSelectCommand[] =
 	    "BoxSelect"; // 0095a9b8 (INFERRED: the only "BoxSelect" string in .data, one code reference)
 
-}
-
-namespace RBX
-{
 	namespace Reflection
 	{
 		namespace Metadata
@@ -177,10 +170,7 @@ namespace RBX
 {
 	static Reflection::BoundFuncDesc<Workspace, void(), 0> desc_zoomToExtents(
 	    &Workspace::zoomToExtents, "ZoomToExtents", Reflection::FunctionDescriptor::AnyCaller);
-}
 
-namespace RBX
-{
 	extern const char sGlobalSettings[];
 	const char sGlobalSettings[] = "GlobalSettings"; // 0082ef38
 	extern const char sGlue[];

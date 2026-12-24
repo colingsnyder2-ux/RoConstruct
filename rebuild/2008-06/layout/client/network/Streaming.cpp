@@ -218,24 +218,12 @@ namespace RBX
 				return true;
 			}
 		}
-	}
-}
 
-namespace RBX
-{
-namespace Network
-{
 		void IdSerializer::setRefValue(WaitItem& wi, Instance* instance) // 004a6de0
 		{
 			wi.desc->setRefValue(wi.instance.get(), instance);
 		}
-}
-}
 
-namespace RBX
-{
-namespace Network
-{
 		void IdSerializer::deserializeId(RakNet::BitStream& stream, Guid::Data& id)
 		{
 			scopeNames.receive(stream, id.scope);
@@ -250,13 +238,7 @@ namespace Network
 				id.index = 0;
 			}
 		}
-}
-}
 
-namespace RBX
-{
-namespace Network
-{
 		bool StringSender::trySend(RakNet::BitStream& stream, const std::string& value) // 004a7ba0
 		{
 			if (value == "")
@@ -277,13 +259,7 @@ namespace Network
 				return true;
 			}
 		}
-}
-}
 
-namespace RBX
-{
-namespace Network
-{
 		void StringSender::send(RakNet::BitStream& stream, const std::string& value) // 004a7e20
 		{
 			if (value == "")
@@ -309,13 +285,7 @@ namespace Network
 				lastIndex = lastIndex % 127 + 1;
 			}
 		}
-}
-}
 
-namespace RBX
-{
-namespace Network
-{
 		void StringSender::serializeString(
 		    const Reflection::ConstProperty& property, RakNet::BitStream& bitStream) // 004a83e0
 		{
@@ -325,13 +295,7 @@ namespace Network
 			std::string value = desc.getStringValue(instance);
 			send(bitStream, value);
 		}
-}
-}
 
-namespace RBX
-{
-namespace Network
-{
 		void IdSerializer::serializeId(RakNet::BitStream& stream, const Instance* instance)
 		{
 			if (instance)
@@ -348,13 +312,7 @@ namespace Network
 				scopeNames.send(stream, Name::getNullName().name);
 			}
 		}
-}
-}
 
-namespace RBX
-{
-namespace Network
-{
 		void IdSerializer::serializeRef(
 		    const Reflection::ConstProperty& property, RakNet::BitStream& bitStream) // 004a8b90
 		{
@@ -362,25 +320,13 @@ namespace Network
 			    static_cast<const Reflection::RefPropertyDescriptor&>(property.getDescriptor());
 			serializeId(bitStream, (Instance*)prop.getRefValue(property.getInstance()));
 		}
-}
-}
 
-namespace RBX
-{
-namespace Network
-{
 		bool IdSerializer::deserializeInstanceRef(RakNet::BitStream& stream, Instance*& instance, Guid::Data& id)
 		{
 			deserializeId(stream, id);
 			return GuidItem<Instance>::lookupByGuid(id, instance);
 		}
-}
-}
 
-namespace RBX
-{
-namespace Network
-{
 		void IdSerializer::resolvePendingBindings(Instance* instance, Guid::Data id)
 		{
 			std::map<Guid::Data, std::vector<WaitItem> >::iterator iter = waitItems.find(id);
@@ -391,13 +337,7 @@ namespace Network
 				waitItems.erase(iter);
 			}
 		}
-}
-}
 
-namespace RBX
-{
-namespace Network
-{
 		void IdSerializer::deserializeRef(Reflection::Property& property, RakNet::BitStream& stream)
 		{
 			Guid::Data id;
@@ -419,7 +359,7 @@ namespace Network
 				}
 			}
 		}
-}
+	}
 }
 
 template class std::_Tree<

@@ -152,10 +152,7 @@ namespace RBX
 	{
 		return name;
 	}
-}
 
-namespace RBX
-{
 	void recordCameraHistory(const char*, const Instance*);
 }
 

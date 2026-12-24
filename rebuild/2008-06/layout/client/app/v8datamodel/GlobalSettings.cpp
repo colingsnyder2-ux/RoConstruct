@@ -141,10 +141,6 @@ namespace RBX
 
 	template GlobalSettingsItem<CRenderSettings, sRenderSettings>::~GlobalSettingsItem();
 
-}
-
-namespace RBX
-{
 	bool distributedPhysics = false;      // 00974e61 (.bss)
 	bool throttleAt30Fps = true;          // 00946790 (.data, initial 1)
 	double profilerBucketTimeSpan = 0.01; // 0094f638 (.data)

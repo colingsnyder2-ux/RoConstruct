@@ -777,7 +777,6 @@ namespace RBX
 
 namespace RBX
 {
-
 	template bool TToolVerb<AxisMoveTool, RunStateVerb>::isChecked() const;
 }
 
@@ -785,7 +784,6 @@ namespace RBX
 
 namespace RBX
 {
-
 	template bool TToolVerb<AnchorTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<LockTool, RunStateVerb>::isChecked() const;
 }
@@ -794,7 +792,6 @@ namespace RBX
 
 namespace RBX
 {
-
 	template bool TToolVerb<RocketTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<SlingshotTool, RunStateVerb>::isChecked() const;
 }
@@ -803,7 +800,6 @@ namespace RBX
 
 namespace RBX
 {
-
 	template bool TToolVerb<ArrowTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<NullTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<FillTool, RunStateVerb>::isChecked() const;
@@ -815,7 +811,6 @@ namespace RBX
 
 namespace RBX
 {
-
 #define RBX_TOOL_CHECKED(T) template bool TToolVerb<T, RunStateVerb>::isChecked() const;
 	RBX_TOOL_CHECKED(GlueTool)
 	RBX_TOOL_CHECKED(WeldTool)
@@ -833,7 +828,6 @@ namespace RBX
 
 namespace RBX
 {
-
 	template bool TToolVerb<CloneTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<FlatTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<GameTool, RunStateVerb>::isChecked() const;

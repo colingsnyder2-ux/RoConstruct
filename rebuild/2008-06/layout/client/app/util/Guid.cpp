@@ -104,10 +104,7 @@ namespace RBX
 	{
 		return this->data.readableString(4);
 	}
-}
 
-namespace RBX
-{
 	extern GuidRegistry* guidRegistry;
 	extern boost::once_flag guidRegistryInitialized;
 	extern void initializeGuidRegistry();

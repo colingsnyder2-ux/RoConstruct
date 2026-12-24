@@ -957,10 +957,7 @@ namespace RBX
 			}
 		}
 	}
-}
 
-namespace RBX
-{
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator
 	    FactoryProduct<Class, DerivedClass, ClassName>::creator;

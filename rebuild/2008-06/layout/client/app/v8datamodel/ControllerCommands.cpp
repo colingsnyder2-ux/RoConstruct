@@ -49,21 +49,13 @@ namespace RBX
 	}
 
 	template PVInstance* FilteredSelection<PVInstance>::findDifferent(Controller::ControllerType);
-}
 
-namespace RBX
-{
 	inline const Name& Verb::getName() const
 	{
 		return name;
 	}
 
 	void recordCameraHistory(const char*, const Instance*);
-
-}
-
-namespace RBX
-{
 
 	void recordCameraHistory(const char*, const Instance*);
 
@@ -73,10 +65,6 @@ namespace RBX
 		recordCameraHistory(getName().c_str(), workspace.get());
 		state->setDirty(true);
 	}
-}
-
-namespace RBX
-{
 
 	void recordCameraHistory(const char*, const Instance*);
 

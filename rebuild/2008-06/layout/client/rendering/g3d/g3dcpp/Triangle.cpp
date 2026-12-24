@@ -3,6 +3,7 @@
 
 
 
+
 #line 1 ".\\G3Dcpp\\Triangle.cpp"
 /**
  @file Triangle.cpp

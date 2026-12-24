@@ -3,6 +3,7 @@
 
 
 
+
 #line 1 ".\\glg3dcpp\\TextureFormat.cpp"
 /**
  @file TextureFormat.cpp

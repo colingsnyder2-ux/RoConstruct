@@ -34,7 +34,7 @@ template void std::_Sort<RBX::MotorJoint**, int, MotorJointLess>(
 template void G3D::Array<RBX::Edge*>::resize(int, bool);
 template void G3D::Array<RBX::Edge*>::append(RBX::Edge* const&);
 
-#undef _RELEASEASSERT // INFERRED: 005e5200 fastRemoveShort has no assert code in the 2008 binary
+#undef _RELEASEASSERT     // INFERRED: 005e5200 fastRemoveShort has no assert code in the 2008 binary
 #define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h
 
 namespace RBX

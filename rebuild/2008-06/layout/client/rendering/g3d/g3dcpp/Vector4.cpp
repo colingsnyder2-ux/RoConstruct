@@ -3,6 +3,7 @@
 
 
 
+
 #line 1 ".\\G3Dcpp\\Vector4.cpp"
 /**
  @file Vector4.cpp

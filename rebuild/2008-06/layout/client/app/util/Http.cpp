@@ -248,16 +248,10 @@ namespace RBX
 	{
 		httpTransportMode = mode;
 	}
-}
 
-namespace RBX
-{
 	bool skipTrustCheck;
 	boost::once_flag trustCheckOnce = BOOST_ONCE_INIT;
-}
 
-namespace RBX
-{
 	extern bool skipTrustCheck;
 
 	void initializeTrustCheck()

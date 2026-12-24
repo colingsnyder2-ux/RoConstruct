@@ -281,44 +281,29 @@ namespace RBX
 		boost::mutex::scoped_lock lock(runMutex);
 		stateChangedCondition.timed_wait(lock, xt);
 	}
-}
 
-namespace RBX
-{
 	double RunService::getPhysicsCpuPercent() const
 	{
 		return (1.0 / framePeriod) * unknown0x1c8 * 100.0;
 	}
-}
 
-namespace RBX
-{
 	double RunService::getRenderCpuPercent() const
 	{
 		return (1.0 / framePeriod) * unknown0x1d0 * 100.0;
 	}
-}
 
-namespace RBX
-{
 	double RunService::getUiCpuPercent() const
 	{
 		return (1.0 / framePeriod) * unknown0x1d8 * 100.0;
 	}
-}
 
-namespace RBX
-{
 	void RunService::raiseStepped(float step)
 	{
 		float time = static_cast<float>(unknown0x1b8 += step);
 		Notifier<RunService, Stepped>::raise(Stepped(time, step));
 		event_Stepped.fire(this, time, step);
 	}
-}
 
-namespace RBX
-{
 	void RunService::requestStop()
 	{
 		stopRequested = true;

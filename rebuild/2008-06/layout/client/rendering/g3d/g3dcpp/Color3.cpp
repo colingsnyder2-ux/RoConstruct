@@ -3,6 +3,7 @@
 
 
 
+
 #line 1 ".\\G3Dcpp\\Color3.cpp"
 /**
  @file Color3.cpp

@@ -12,7 +12,6 @@
 
 namespace RBX
 {
-
 	// +0x1e0, virtual delete through slot 0), steppingJoints +0x1b8 (~_Tree 0064b230), the two IndexArrays +0x1ac /
 	// downstream +0x8 through slot 0).
 	SleepStage::~SleepStage() {}

@@ -840,10 +840,7 @@ namespace RBX
 		return new Reflection::PropDescriptor<Humanoid, float>("MaxHealth", "Game", &Humanoid::getMaxHealth,
 		    &Humanoid::setMaxHealth, Reflection::PropertyDescriptor::STANDARD);
 	}
-}
 
-namespace RBX
-{
 	Reflection::PropDescriptor<Humanoid, G3D::Vector3>* forcePropVector3RefCtor()
 	{
 		return new Reflection::PropDescriptor<Humanoid, G3D::Vector3>("WalkToPoint", "Control",

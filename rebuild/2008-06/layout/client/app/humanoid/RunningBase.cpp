@@ -33,10 +33,7 @@ namespace RBX
 		}
 
 	}
-}
 
-namespace RBX
-{
 	class Body;
 
 }

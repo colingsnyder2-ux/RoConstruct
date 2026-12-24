@@ -114,10 +114,7 @@ namespace RBX
 	{
 		return NativeToolName<GroupDragTool>::get();
 	}
-}
 
-namespace RBX
-{
 	void floatERA::reset() // 00666240
 	{
 		avg = 0.0f;

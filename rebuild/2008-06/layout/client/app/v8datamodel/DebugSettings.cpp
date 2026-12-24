@@ -762,10 +762,7 @@ namespace RBX
 	}
 
 	template DebugSettings& GlobalSettingsItem<DebugSettings, sDebugSettings>::singleton();
-}
 
-namespace RBX
-{
 	template<>
 	GlobalSettingsItem<DebugSettings, sDebugSettings>* GlobalSettingsItem<DebugSettings, sDebugSettings>::sing = NULL;
 }

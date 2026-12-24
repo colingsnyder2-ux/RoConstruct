@@ -2,6 +2,7 @@
 
 
 
+
 #line 1 ".\\glg3dcpp\\edgeFeatures.cpp"
 /**
  @file edgeFeatures.cpp

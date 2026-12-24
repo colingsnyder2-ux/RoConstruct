@@ -489,12 +489,9 @@ namespace RBX
 		}
 
 	}
-}
 
-namespace RBX
-{
-namespace Lua
-{
+	namespace Lua
+	{
 		bool LuaArguments2008::get(lua_State* L, int luaIndex, Reflection::Value& value, bool nested)
 		{
 			if (luaIndex > lua_gettop(L))
@@ -554,5 +551,5 @@ namespace Lua
 			}
 			return true;
 		}
-}
+	}
 }

@@ -161,9 +161,9 @@ OBJECT_ENTRY_AUTO(CLSID_App, CApp)
 
 OBJECT_ENTRY_AUTO(CLSID_Workspace, CWorkspace)
 
-extern const CLSID browserAppClass;                                               // 00816508
+extern const CLSID browserAppClass; // 00816508
 
-extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);  // 00429330
+extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT); // 00429330
 
 HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnknown* outer);
 

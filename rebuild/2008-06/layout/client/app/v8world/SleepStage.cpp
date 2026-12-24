@@ -149,18 +149,12 @@ namespace RBX
 		wakeAssemblies(wakePending, 0, Sim::WAKE_PENDING);
 		stepJoints();
 	}
-}
 
-namespace RBX
-{
 	Sim::AssemblyState SleepStage::getState(Assembly* a)
 	{
 		return a->inPipeline() && a->inOrDownstreamOfStage(this) ? a->getSleepInfo()->state : Sim::ANCHORED;
 	}
-}
 
-namespace RBX
-{
 	bool SleepStage::preventNeighborSleep(Assembly* a)
 	{
 		if (getState(a) == Sim::AWAKE)
@@ -173,10 +167,7 @@ namespace RBX
 
 		return false;
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::onWakeUpRequest(Assembly* a, bool recursive)
 	{
 		if (a->inPipeline() && a->inOrDownstreamOfStage(this))
@@ -192,10 +183,7 @@ namespace RBX
 			}
 		}
 	}
-}
 
-namespace RBX
-{
 	SleepStage::AssemblySet* SleepStage::stateToSet(Sim::AssemblyState state)
 	{
 		switch (state)
@@ -214,10 +202,7 @@ namespace RBX
 			return &awake;
 		}
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::changeAssemblyState(Assembly* a, Sim::AssemblyState newState)
 	{
 		Sim::AssemblyState oldState = getState(a);
@@ -254,10 +239,7 @@ namespace RBX
 		resetSleepCount(a);
 		a->getSleepInfo()->state = newState;
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::changeJointState(Joint* j, Sim::EdgeState newState)
 	{
 		bool wasStepping = j->getEdgeState() == Sim::STEPPING, isStepping = newState == Sim::STEPPING;
@@ -278,10 +260,7 @@ namespace RBX
 
 		j->setEdgeState(newState);
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::changeJointState(const std::vector<Joint*>& joints, Sim::EdgeState newState)
 	{
 		for (unsigned int i = 0; i < joints.size(); i++)
@@ -289,10 +268,7 @@ namespace RBX
 			changeJointState(joints[i], newState);
 		}
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::changeContactState(const std::vector<Contact*>& contacts, Sim::EdgeState newState)
 	{
 		for (unsigned int i = 0; i < contacts.size(); i++)
@@ -300,10 +276,7 @@ namespace RBX
 			changeContactState(contacts[i], newState);
 		}
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::changeAssemblyState(const std::vector<Assembly*>& assemblies, Sim::AssemblyState newState)
 	{
 		for (unsigned int i = 0; i < assemblies.size(); i++)
@@ -311,10 +284,7 @@ namespace RBX
 			changeAssemblyState(assemblies[i], newState);
 		}
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::wakeEvent(Assembly* a)
 	{
 		Sim::AssemblyState state = getState(a);
@@ -324,10 +294,7 @@ namespace RBX
 			changeAssemblyState(a, Sim::WAKE_PENDING);
 		}
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::recursiveWakeEvent(Assembly* a)
 	{
 		Sim::AssemblyState state = getState(a);
@@ -337,10 +304,7 @@ namespace RBX
 			changeAssemblyState(a, Sim::RECURSIVE_WAKE_PENDING);
 		}
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::touchEvent(Contact* c)
 	{
 		for (int i = 0; i < 2; i++)
@@ -349,10 +313,7 @@ namespace RBX
 			recursiveWakeEvent(assembly);
 		}
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::wakeEvent(Edge* e)
 	{
 		for (int i = 0; i < 2; i++)
@@ -360,10 +321,7 @@ namespace RBX
 			wakeEvent(e->getPrimitive(i)->getAssembly());
 		}
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::wakeEdge(Edge* e)
 	{
 		Sim::EdgeState state = e->getEdgeState();
@@ -384,10 +342,7 @@ namespace RBX
 			changeJointState(static_cast<Joint*>(e), Sim::STEPPING);
 		}
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::changeContactState(Contact* c, Sim::EdgeState newState)
 	{
 		Sim::EdgeState currentState = c->getEdgeState();
@@ -454,10 +409,7 @@ namespace RBX
 
 		c->setEdgeState(newState);
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::onEdgeAdded(Edge* e)
 	{
 		Assembly* a0 = e->getPrimitive(0)->getAssemblyNoCheck();
@@ -477,10 +429,7 @@ namespace RBX
 			changeJointState(static_cast<Joint*>(e), Sim::STEPPING);
 		}
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::onEdgeRemoving(Edge* e)
 	{
 		if (e->getEdgeType() == Edge::CONTACT)
@@ -509,10 +458,7 @@ namespace RBX
 		e->setEdgeState(Sim::UNDEFINED);
 		e->removeFromStage(this);
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::onAssemblyAdded(Assembly* a)
 	{
 		a->putInStage(this);
@@ -521,10 +467,7 @@ namespace RBX
 		wakePending.insert(a);
 		getWorld()->notifyAssemblyPhysics(a, true);
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::onAssemblyRemoving(Assembly* a)
 	{
 		changeAssemblyState(a, Sim::REMOVED);
@@ -534,10 +477,7 @@ namespace RBX
 		a->setSleepInfo(NULL);
 		a->removeFromStage(this);
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::wakeAssemblyAndNeighbors(Assembly* a, std::deque<Assembly*>& toWake, int recurseDepth)
 	{
 		Sim::AssemblyState state = getState(a);
@@ -584,10 +524,7 @@ namespace RBX
 			}
 		}
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::wakeAssemblies(const AssemblySet& assemblies, int recurseDepth, Sim::AssemblyState state)
 	{
 		std::deque<Assembly*> toWake;
@@ -612,18 +549,12 @@ namespace RBX
 
 		externalBodyForceAdded = false;
 	}
-}
 
-namespace RBX
-{
 	bool SleepStage::computeCanSleep(Assembly* a)
 	{
 		return !Primitive::disableSleep && a->getCanSleep();
 	}
-}
 
-namespace RBX
-{
 	Sim::AssemblyState SleepStage::computeAssemblyState(Assembly* a)
 	{
 		if (!computeCanSleep(a))
@@ -668,10 +599,7 @@ namespace RBX
 
 		return Sim::SLEEPING_CHECKING;
 	}
-}
 
-namespace RBX
-{
 	bool SleepStage::shouldSleep(Assembly* a)
 	{
 		if (!computeCanSleep(a))
@@ -710,10 +638,7 @@ namespace RBX
 
 		return true;
 	}
-}
 
-namespace RBX
-{
 	bool SleepStage::isMoving(Assembly* a)
 	{
 		SleepInfo* info = a->getSleepInfo();
@@ -723,26 +648,17 @@ namespace RBX
 		Sim::AssemblyState state = info->state;
 		return state == Sim::AWAKE || state == Sim::RECURSIVE_WAKE_PENDING || state == Sim::WAKE_PENDING;
 	}
-}
 
-namespace RBX
-{
 	bool SleepStage::atLeastOneAssemblyMoving(Assembly* a0, Assembly* a1)
 	{
 		return isMoving(a0) || isMoving(a1);
 	}
-}
 
-namespace RBX
-{
 	bool SleepStage::canThrottle(Assembly* a)
 	{
 		return a->getRootClump()->getRootPrimitive()->getBody()->getCanThrottle();
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::stepJoints()
 	{
 		JointSet::iterator it;
@@ -766,10 +682,7 @@ namespace RBX
 		changeJointState(toSleepingJoints, Sim::SLEEPING);
 		toSleepingJoints.resize(0);
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::stepAssembliesAwake()
 	{
 		for (AssemblySet::iterator it = awake.begin(); it != awake.end(); ++it)
@@ -797,10 +710,7 @@ namespace RBX
 		changeAssemblyState(toSleepingChecking, Sim::SLEEPING_CHECKING);
 		toSleepingChecking.resize(0);
 	}
-}
 
-namespace RBX
-{
 	void SleepStage::stepAssembliesSleepingChecking()
 	{
 		for (AssemblySet::iterator it = sleepingChecking.begin(); it != sleepingChecking.end(); ++it)

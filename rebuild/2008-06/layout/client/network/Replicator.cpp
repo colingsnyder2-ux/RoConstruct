@@ -1209,13 +1209,7 @@ namespace RBX
 
 		extern boost::shared_ptr<Marker> (*nativeReplicatorNewMarker)();
 		boost::shared_ptr<Marker> (*nativeReplicatorNewMarker)() = &Marker::newMarker;
-	}
-}
 
-namespace RBX
-{
-	namespace Network
-	{
 		void reportNullBinding(Guid::Data id, int counter, const Name* lastName)
 		{
 			StandardOut::singleton()->print(
@@ -1227,13 +1221,7 @@ namespace RBX
 			// whole server process. A malformed or hostile client packet must not be a DoS.
 			throw std::runtime_error(std::string("Replicator: Can't find object for ") + id.scope->c_str());
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Network
-	{
 		class Replicator;
 		extern const char sReplicator[];
 		const char sReplicator[] =

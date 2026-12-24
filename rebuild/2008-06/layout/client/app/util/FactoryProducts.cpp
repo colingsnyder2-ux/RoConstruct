@@ -162,10 +162,7 @@ template RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance, enum RBX::
 namespace RBX
 {
 	template class FactoryProduct<Network::Player, Instance, Network::sPlayer>;
-}
 
-namespace RBX
-{
 	char sArrowTool[] = "Arrow";
 
 }
@@ -177,20 +174,14 @@ namespace RBX
 {
 	template class FactoryProduct<Lighting, Instance, sLighting>;
 	template class FactoryProduct<Soundscape::SoundChannel, Instance, Soundscape::sSoundChannel>;
-}
 
-namespace RBX
-{
 	template FactoryProduct<Camera, Instance, sCamera>::FactoryProduct();
 	template DescribedCreatable<Camera, Instance, sCamera>::DescribedCreatable();
 	template FactoryProduct<RunService, Instance, sRunService>::FactoryProduct();
 	template DescribedCreatable<RunService, Instance, sRunService>::DescribedCreatable();
 	template FactoryProduct<FlagStandService, Instance, sFlagStandService>::FactoryProduct();
 	template DescribedCreatable<FlagStandService, Instance, sFlagStandService>::DescribedCreatable();
-}
 
-namespace RBX
-{
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator
 	    FactoryProduct<Class, DerivedClass, ClassName>::creator;
