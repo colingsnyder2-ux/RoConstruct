@@ -11928,7 +11928,8 @@
    "rebuild/2008-06/native-classes/ClientRecovery_004a0a70.cpp",
    "rebuild/2008-06/native-classes/ClientWriteNull2008.cpp",
    "rebuild/2008-06/native-classes/InitStatics_NetworkClient.cpp",
-   "rebuild/2008-06/native-classes/GeneratedInit_Reflection3.cpp"
+   "rebuild/2008-06/native-classes/GeneratedInit_Reflection3.cpp",
+   "rebuild/2008-06/native-classes/Fn_004125d0.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/onrecv"
@@ -30564,21 +30565,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
- },
- "rebuild/2008-06/layout/client/network/PlayersFinderFindPlayers.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_004125d0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor",
-     "// hand-written 004125d0 RBX::ServiceProvider::find<Network::Players>() const: template body from AppUnit48C_2008Services.cpp (header declares it without a body)"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/network/SerializeEnum.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit49C_2008Streaming.cpp",
