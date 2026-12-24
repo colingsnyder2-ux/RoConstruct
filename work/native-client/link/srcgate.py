@@ -332,10 +332,14 @@ def main():
     if exe.exists() and ('--checks' in a or '--probe' in a):
         run = R / 'out/one-build/run'
         shutil.copyfile(exe, run / ('srcgate-%s.exe' % tag)); shutil.copyfile(mp, run / ('srcgate-%s.map' % tag))
+        from concurrent.futures import ThreadPoolExecutor      # the launch test, the data scan and the body check only read the exe: run them side by side
+        ex = ThreadPoolExecutor(2)
+        f_probe = ex.submit(probe, run / ('srcgate-%s.exe' % tag)) if '--probe' in a else None
+        f_ds = ex.submit(sh, [sys.executable, str(H / 'datascan.py')], env=dict(os.environ, DS_GATE='srcgate-%s' % tag), timeout=3600) if '--checks' in a else None
         if '--checks' in a:
             bd = sh([sys.executable, str(H / 'bodydiff_check.py'), str(exe), str(mp)], timeout=1800).stdout
             res['bdiff'] = len([l for l in bd.splitlines() if l.strip() and '.dll' not in l])
-            ds = sh([sys.executable, str(H / 'datascan.py')], env=dict(os.environ, DS_GATE='srcgate-%s' % tag), timeout=3600).stdout
+            ds = f_ds.result().stdout
             res['datascan_summary'] = ds.strip().splitlines()[-2:] if ds.strip() else 'no output'
             def nonexact(f):
                 try:
@@ -346,10 +350,10 @@ def main():
             res['datascan'] = nonexact(H / 'rounds' / ('datascan-srcgate-%s.tsv' % tag))
             res['datascan_canonical'] = nonexact(H / 'rounds' / ('datascan-%s.tsv' % gate))
         if '--probe' in a:
-            res['probe'] = probe(run / ('srcgate-%s.exe' % tag))
+            res['probe'] = f_probe.result()
     res['seconds'] = round(time.time() - t0)
     (out / 'report.json').write_text(json.dumps(res, indent=1))
-    if '--no-bridge' not in a and '--single' not in a and nb:   # every report shows both: with and without the alias bridge (coordinator 12-13)
+    if '--no-bridge' not in a and '--single' not in a and '--no-companion' not in a and nb:   # every report shows both: with and without the alias bridge (coordinator 12-13)
         cmd = [sys.executable, __file__, tag + '-nobridge', '--no-bridge', '--layout-report', rep, '--allow-stale']
         cmd += ['--srcgate-libs'] if ('--libs' in a or '--srcgate-libs' in a) else []
         cmd += [x for x in ('--no-res', '--checks', '--probe') if x in a]

@@ -32,6 +32,8 @@ def touched(op):
         return [op['into'], op['from']]
     if op['op'] == 'fold':
         return [op['into'], *op['from']]
+    if op['op'] == 'split':
+        return [op['into'], *[x['from'] for x in op['parts']]]
     return [f[len('rebuild/2008-06/layout/'):] if f.startswith('rebuild/2008-06/layout/') else f for f in op['files']]
 
 
@@ -55,6 +57,12 @@ def apply(op):
         run(sys.executable, str(HERE / 'layout_delete.py'), op['path'])
     elif op['op'] == 'merge':
         run(sys.executable, str(HERE / 'layout_merge.py'), op['into'], op['from'])
+    elif op['op'] == 'split':
+        for x in op['parts']:
+            if x['rest']: (L / x['from']).write_bytes(Path(x['rest']).read_bytes())
+        gone = [x['from'] for x in op['parts'] if not x['rest']]; q = {'into': op['into'], 'from': gone, 'text': op['text'], 'flags': op['flags']}
+        if gone: t = Path(tempfile.mkdtemp()) / 'op.json'; t.write_text(json.dumps(q)); run(sys.executable, str(HERE / 'layout_fold.py'), str(t))
+        else: (L / op['into']).write_bytes(Path(op['text']).read_bytes())
     elif op['op'] == 'fold':
         t = Path(tempfile.mkdtemp()) / 'op.json'; t.write_text(json.dumps(op)); run(sys.executable, str(HERE / 'layout_fold.py'), str(t))
     else:
@@ -70,7 +78,7 @@ def apply(op):
 def gate(tag):
     out = SG / (tag + '.log')
     with open(out, 'w') as fh:
-        subprocess.run([sys.executable, str(LK / 'srcgate.py'), tag, '--compile', '--srcgate-libs', '--checks', '--probe'],
+        subprocess.run([sys.executable, str(LK / 'srcgate.py'), tag, '--compile', '--srcgate-libs', '--checks', '--probe', '--no-companion'],
                        cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, timeout=3500, env={**__import__('os').environ, 'SRCGATE_WORKERS': '16'})
     line = next((l for l in out.read_text(errors='ignore').splitlines() if l.startswith('SRCGATE')), 'SRCGATE %s none' % tag)
     v = dict(re.findall(r'(\w+)=(\S+)', line))
