@@ -19,6 +19,8 @@
 #include "util/RunStateOwner.h"
 #include "LuaFunctionCom2008.h"
 #include "util/Name.h"
+#include "v8xml/XmlSerializer.h"
+#include <algorithm>
 
 // 0046ab60: ATL/base constructors and both shared owners initialize themselves.
 CWorkspace::CWorkspace() {}
@@ -130,3 +132,66 @@ typedef boost::detail::tss_adapter<ThreadLogManager> F;
 template HRESULT WINAPI ATL::CComCreator<ATL::CComObject<CLuaFunction> >::CreateInstance(void*, REFIID, LPVOID*);
 template class ATL::CComObject<CLuaFunction>;
 template boost::thread_specific_ptr<ThreadLogManager>::thread_specific_ptr();
+
+struct LaneDummy
+{
+	~LaneDummy();
+	void g();
+}; // defs in LaneDummy.cpp (separate TU: defining here perturbs write() EH numbering)
+
+__forceinline void lane_swallow(bool b)
+{
+	if (b)
+	{
+		LaneDummy d;
+		d.g();
+	}
+}
+
+HRESULT CWorkspace::write(XmlElement* element, std::ostream& stream)
+{
+	lane_swallow(false);
+	TextXmlWriterWithEmbeddedContent writer(
+	    dataModel ? RBX::ServiceProvider::create<RBX::ContentProvider>(dataModel.get()) : 0, stream);
+	writer.serialize(element);
+	return S_OK;
+}
+
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::ContentId> >;
+template class std::_Tree<
+    std::_Tset_traits<RBX::ContentId, std::less<RBX::ContentId>, std::allocator<RBX::ContentId>, 0> >;
+template class std::allocator<RBX::ContentId>;
+template class std::allocator<std::_Tree_nod<
+    std::_Tset_traits<RBX::ContentId, std::less<RBX::ContentId>, std::allocator<RBX::ContentId>, 0> >::_Node*>;
+
+void CWorkspace::insert(std::istream& stream, bool tree)
+{
+	if (dataModel->findFirstChildByClassName("NetworkClient"))
+		return;
+	RBX::DataModel::Lock lock(dataModel);
+	RBX::Selection* selection =
+	    RBX::ServiceProvider::create<RBX::Selection>(dataModel ? dataModel->getWorkspace() : NULL);
+	RBX::Instance* parent =
+	    tree && selection->size() == 1 ? selection->front().get() : (dataModel ? dataModel->getWorkspace() : NULL);
+	RBX::InsertMode mode = tree ? RBX::INSERT_TO_TREE : RBX::INSERT_TO_3D_VIEW;
+	RBX::PromptMode prompts = tree ? RBX::SUPPRESS_PROMPTS : RBX::ALLOW_PROMPTS;
+	std::vector<boost::shared_ptr<RBX::Instance> > instances;
+	try
+	{
+		{
+			TextXmlParser parser(stream.rdbuf());
+			std::auto_ptr<XmlElement> root(parser.parse());
+			SerializerV2 serializer;
+			serializer.loadInstances(root.get(), instances);
+		}
+		(dataModel ? dataModel->getWorkspace() : NULL)->insertInstances(instances, parent, mode, prompts);
+		if (runService->getRunState() == RBX::RS_NORMAL)
+			selection->setSelection(instances.begin(), instances.end());
+	}
+	catch (std::exception&)
+	{
+		std::for_each(instances.begin(), instances.end(),
+		    boost::bind(&RBX::Instance::setParent, _1, static_cast<RBX::Instance*>(NULL)));
+		throw;
+	}
+}

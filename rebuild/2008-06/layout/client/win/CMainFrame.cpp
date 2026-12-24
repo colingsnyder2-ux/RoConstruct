@@ -9,6 +9,11 @@
 #include "v8datamodel/ToolsPart.h"
 #include "util/FileSystem.h"
 #include <atlbase.h>
+#include "util/Log.h"
+#include <GLG3D/Texture.h>
+#include <GLG3D/VARArea.h>
+#include <Controls/XTColorDialog.h>
+#include <G3D/Color3uint8.h>
 
 DEVMODEA findDisplayMode(LPCSTR deviceName, int pixels);
 
@@ -78,4 +83,34 @@ CMainFrame::CMainFrame()
 void CMainFrame::ActivateFrame(int nCmdShow)
 {
 	CFrameWnd::ActivateFrame(nCmdShow);
+}
+
+void CMainFrame::handle_42ed20(CCmdUI* ui)
+{
+	std::string value = RBX::Log::formatMem(G3D::VARArea::sizeOfAllVARAreasInMemory());
+	CString text;
+	text.Format("VAR %s", value.c_str());
+	ui->SetText(text);
+}
+
+void CMainFrame::handle_42edd0(CCmdUI* ui)
+{
+	std::string value = RBX::Log::formatMem(G3D::Texture::sizeOfAllTexturesInMemory());
+	CString text;
+	text.Format("TEX %s", value.c_str());
+	ui->SetText(text);
+}
+
+void CMainFrame::handle_431160(NMHDR*, LRESULT*)
+{
+	G3D::Color3uint8 rgb(RBX::FillTool::color.get().color3());
+	unsigned long color = (((unsigned long)rgb.b << 8) | rgb.g) << 8;
+	color |= rgb.r;
+	CXTColorDialog dialog(color, color, CPS_XT_SHOW3DSELECTION, this);
+	if (dialog.DoModal() == 1)
+	{
+		COLORREF selectedColor = dialog.GetColor();
+		RBX::FillTool::color.set(RBX::BrickColor::closest(
+		    G3D::Color3uint8(GetRValue(selectedColor), GetGValue(selectedColor), GetBValue(selectedColor))));
+	}
 }

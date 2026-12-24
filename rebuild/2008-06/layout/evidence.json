@@ -15477,9 +15477,8 @@
   ]
  },
  "rebuild/2008-06/layout/client/win/CInsertObjectDialog.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_win_CInsertObjectDialog.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-inline-nothrow /I{headers}/variants/std-noinline-dialog"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-inline-nothrow /I{headers}/variants/std-noinline-dialog /I{headers}/variants/mfc-noinline-pcxstr"
   },
   "notes": [
    {
@@ -15505,6 +15504,10 @@
      "// ============================================================================="
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_win_CInsertObjectDialog.cpp",
+   "rebuild/2008-06/native-classes/CInsertObjectDialogAction.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/LDrawMapOperations.cpp": {
@@ -15554,20 +15557,6 @@
      "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
      "// rebuild/2008-06/layout/evidence.json.",
      "// ============================================================================="
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CMainFrameMemoryLabels.cpp": {
-  "source": "rebuild/2008-06/native-classes/CMainFrameMemoryLabels.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
     ]
    }
   ]
@@ -15753,7 +15742,8 @@
    "rebuild/2008-06/native-classes/CRobloxTreeCtrl.cpp",
    "rebuild/2008-06/native-classes/CSelectionTreeCtrl.cpp",
    "rebuild/2008-06/native-classes/TreeNodeRefresh.cpp",
-   "rebuild/2008-06/native-classes/CRobloxTreeCtrlDblClk.cpp"
+   "rebuild/2008-06/native-classes/CRobloxTreeCtrlDblClk.cpp",
+   "rebuild/2008-06/native-classes/TreeNodeRemoveChildren.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -15982,7 +15972,7 @@
  },
  "rebuild/2008-06/layout/client/win/CRobloxApp.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -16117,13 +16107,13 @@
    "rebuild/2008-06/gated-sources/layout_autotrim_client_win_CRobloxApp.cpp",
    "rebuild/2008-06/native-classes/AppDocumentStartup.cpp",
    "rebuild/2008-06/native-classes/AppOpenFile.cpp",
-   "rebuild/2008-06/native-classes/AppFramework.cpp"
+   "rebuild/2008-06/native-classes/AppFramework.cpp",
+   "rebuild/2008-06/native-classes/InitializeSettings2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CWorkspace.cpp": {
-  "source": "rebuild/2008-06/native-classes/CWorkspace.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /I{headers}/variants/writer-2008 /I{headers}/variants/ios-import-rdbuf"
   },
   "notes": [
    {
@@ -16162,6 +16152,11 @@
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/CWorkspace.cpp",
+   "rebuild/2008-06/native-classes/WorkspaceXmlWriter.cpp",
+   "rebuild/2008-06/native-classes/CWorkspaceInsert.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/MainLogManagerState.cpp": {
@@ -27068,206 +27063,6 @@
   "source": "rebuild/2008-06/native-classes/CRenderSettingsSingleton.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/win/CRobloxWndWindow.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// CRobloxWnd window-message handlers (2008-06 native, inactive). Layout: native-headers/CRobloxView.h."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// getMetric (0045df10) stays guarded; blockers are listed at its body. Includes it needs:"
-    ]
-   },
-   {
-    "line": 29,
-    "text": [
-     "// INFERRED placeholder: 004d71b0 (`mov al, [0094065c]; ret`), the getter paired with the ViewRbxGfx setter 004d71a0",
-     "// that stores its argument into 0094065c and 009413c0; its real name/owner is not proven."
-    ]
-   },
-   {
-    "line": 34,
-    "text": [
-     "// INFERRED: a scope object of one Stopwatch pointer. 0045beb0 stores the stopwatch address in its frame, ticks it",
-     "// (G3D::Stopwatch::tick 00511cf0) and registers unwind state 0, whose funclet 007c2c00 calls this unit's out-of-line",
-     "// destructor 0045afe0 (`mov ecx, [ecx]; jmp Stopwatch::tock 00511df0`); the normal path inlines the same tock."
-    ]
-   },
-   {
-    "line": 45,
-    "text": [
-     "// 0045b010 (INFERRED name OnSize; arguments unused by the body)"
-    ]
-   },
-   {
-    "line": 61,
-    "text": [
-     "// 0045b330"
-    ]
-   },
-   {
-    "line": 72,
-    "text": [
-     "// 0045b5d0 (INFERRED name OnSetFocus)"
-    ]
-   },
-   {
-    "line": 80,
-    "text": [
-     "// 0045cba0 (registry name handle(int); the 0 and 1 cases are the only ones the body distinguishes)"
-    ]
-   },
-   {
-    "line": 99,
-    "text": [
-     "// 0045beb0 (registry placeholder; CRobloxView.h name sub_0045beb0, called by handle(0) 0045cba0): when the swap flag",
-     "// at 0x8a is set, swaps the GL buffers under RenderStats::swapBuffer (+0x58 of the view's getRenderStats(), slot 7",
-     "// [vtbl+0x1c] of the object at 0xb0; GWindow::swapGLBuffers is slot 16 [vtbl+0x40] of the adorn at 0xa4)."
-    ]
-   },
-   {
-    "line": 112,
-    "text": [
-     "// 0045bde0 (INFERRED name shutdownGraphics)"
-    ]
-   },
-   {
-    "line": 128,
-    "text": [
-     "// 0045df10 (IMetric::getMetric override; IMetric vtable 008199dc): render metrics by name for the stats display.",
-     "// PENDING (batch 23). Measured with a scratch-only access shim (not landed): 1254 candidate bytes vs 1244 target, same",
-     "// control flow, strings, calls and EH states. Remaining differences: `add eax,0x18; mov ecx,eax` vs `lea ecx,[eax+0x18]`",
-     "// before both FrameHistory::getCount calls; an extra `add ecx,0x8ac4` beside the shadow-caster size(); the GfxTime fps",
-     "// keeps an extra x87 copy (`fld st(0)` / `fstp`); the Particles dynamic_cast source register (esi in the target) and a",
-     "// 0x1e0 vs 0x1dc frame. Blockers (owners of read-only headers):",
-     "//   * Ogre::SceneManager::mShadowCasterList (+0x8acc, read as +0x8ad0/+0x8ad4) is protected: RbxSceneManager2008.h /",
-     "//     Ogre owner would need `friend class ::CRobloxWnd;` (as it already befriends ViewRbxGfx) or an accessor.",
-     "//   * RBX::AdornRbxGfx::particleCount (+0x44) is private: AdornRbxGfx2008.h owner (friend or accessor).",
-     "//   * AdornRbxGfx2008.h's TextureProxyBase2008.h redefines the donor TextureProxyBase this unit sees via DxUserInput.h.",
-     "//   * 004d71b0 has no proven name (placeholder above); CRobloxView.h types mode_5c as int (CRenderSettings::GraphicsMode).",
-     "// Verified pieces: the FRM entity count does not null-check the RbxEntity dynamic_cast; constants are float",
-     "// (100.0f, 1000.0f); GfxTime keeps 1000.0f when ms < 1."
-    ]
-   },
-   {
-    "line": 227,
-    "text": [
-     "// PENDING (batch 29): CRobloxWnd members the maintainer-owned native-headers/CRobloxView.h does not declare yet.",
-     "// Proposal for its owner, inside CRobloxWnd (names INFERRED from the bodies; measured against a scratch header copy",
-     "// with exactly these lines added):",
-     "//     afx_msg int OnCreate(LPCREATESTRUCT);   // 0045d550",
-     "//     void createRenderer(int width, int height);  // 0045d4c0 (mode 2: 0045d280, otherwise 0045cbf0)",
-     "//     void releaseRenderer();                 // 0045be60",
-     "//     virtual BOOL OnWndMsg(UINT, WPARAM, LPARAM, LRESULT*);   // 0045b4a0 (CWnd virtual override)",
-     "// Also for that owner: the real WM_SIZE handler is 0045d7c0 (bounds 1..0x2000, CWnd::OnSize = Default, then 0045d650",
-     "// in mode 2 or 0045b010 otherwise), so the header's OnSize name for 0045b010 is a resize helper, not the afx_msg."
-    ]
-   },
-   {
-    "line": 237,
-    "text": [
-     "// 0045d550 (registry placeholder; WM_CREATE handler): CWnd::OnCreate (Default), then in a try block records the",
-     "// creating thread (+0xa0), creates the renderer for the client size and starts timers 0 (200 ms) and 1 (100 ms).",
-     "// A std::exception shows \"Unable to run Roblox.\\n\\n%s\" (00819cec) and fails the creation. Byte-identical (relocs",
-     "// masked) in the scratch build; AfxMessageBox's CString conversion goes through mfc90 #910 as in the target, hence",
-     "// the mfc-noinline-pcxstr include on line 1 (the unit's other bodies are unchanged by it). The try starts after the",
-     "// thread id / client rect (EH state 0 is stored just before createRenderer in the target)."
-    ]
-   },
-   {
-    "line": 264,
-    "text": [
-     "// 0045be60 (registry placeholder): in G3D mode (2) tail-calls shutdownGraphics 0045bde0; otherwise, when a visual",
-     "// engine exists, deletes the adorn at +0xb4 (cleared) and the visual engine at +0xb8 (left as is) through their",
-     "// virtual destructors. Open (72 = 72 B): this form loads +0xb8 before clearing +0xb4. Byte-identical when +0xb4 is a",
-     "// std::auto_ptr<RBX::Adorn> and the body reads `adorn.reset(); delete visualEngine;` (measured through a scratch",
-     "// cast). Layout evidence for that type (proposal for the CRobloxView.h owner): setDataModel 0045f7b0 assigns +0xb0",
-     "// and +0xb4 with the auto_ptr::reset shape (`if (p != old) delete old; member = p`) and the destructor 0045fbe0",
-     "// destroys them as members (EH states 8 / 7) while +0xb8 is never destroyed there."
-    ]
-   },
-   {
-    "line": 278,
-    "text": [
-     "// INFERRED: +0xb4 holds the RBX::Adorn (CRobloxView.h types it void*; getMetric casts it the same way).",
-     "// INFERRED: +0xb4 is a std::auto_ptr<RBX::Adorn> (setDataModel 0045f7b0 uses the reset shape, dtor 0045fbe0 destroys it as a member)"
-    ]
-   },
-   {
-    "line": 284,
-    "text": [
-     "// 0045b4a0 (registry placeholder; CWnd::OnWndMsg override in vtable 008199f4): focus, keyboard and mouse messages are",
-     "// forwarded to the DxUserInput (processMessage 00468b90) with the window's GWindow made current and the view",
-     "// invalidated; mouse moves, the wheel and button-downs (which also take the focus) are consumed (*pResult = 0,",
-     "// TRUE), the rest continue to CWnd::OnWndMsg. Jump table 0045b5b0 / index bytes 0045b5c4 for 0x201..0x20a:",
-     "// down -> SetFocus + consumed, up / double-click -> *pResult = 0 but not consumed, middle button -> default.",
-     "// PARKED (302 = 302 B, measured in the scratch header build): same control flow, calls and jump table; the target",
-     "// keeps the message in edi and this in esi (this build swaps them) and gives the keyboard cases their own",
-     "// `xor bl,bl` block. Rejected: `handled = true` before `*pResult = 0`, `bool handled = false` initialised at the top",
-     "// (334 B, flag spilled to the frame), the unit flags without /Oi /Ot (no change)."
-    ]
-   },
-   {
-    "line": 341,
-    "text": [
-     "// 0045d4c0: creates the renderer for the given client size (mode 2: G3D 0045d280, otherwise RbxGfx 0045cbf0), sets the",
-     "// render-mode global 00942ec4 (1 in G3D mode) and halves the 009326f8 scale (0.5f from 00819bac) when 00678510 reports",
-     "// less than 0x1ab3f00 (28 MB) of video memory."
-    ]
-   },
-   {
-    "line": 346,
-    "text": [
-     "// INFERRED: writable float global at original VA 0x009326f8; pinned .data is 1.0f and createRenderer lowers it to 0.5f."
-    ]
-   },
-   {
-    "line": 359,
-    "text": [
-     "// 0045bf60 (WM_WINDOWPOSCHANGING; identity registry ICF-folds this with CXTPSyntaxEditColorSampleText::OnEnable)"
-    ]
-   },
-   {
-    "line": 366,
-    "text": [
-     "// 0045bf80 (WM_CLOSE)"
-    ]
-   },
-   {
-    "line": 373,
-    "text": [
-     "// 0045bf30 (WM_KILLFOCUS)"
-    ]
-   },
-   {
-    "line": 382,
-    "text": [
-     "// 0045aff0 (WM_ERASEBKGND)"
-    ]
-   },
-   {
-    "line": 390,
-    "text": [
-     "// Message map 0081a398: entries 0081a3a8 in this order in the target (11 entries). Handlers without native bodies are",
-     "// declared in CRobloxView.h with their addresses; the link binds them to the converted exact functions.",
-     "// dedup (ss): CRobloxWnd message map 0081a398 (GetThisMessageMap/GetMessageMap) defined in dup5_client_app_util_CRobloxWnd.obj (layout CRobloxWnd.cpp, byte-identical)"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/CRobloxWndWindow.cpp",
-   "rebuild/2008-06/native-classes/CRobloxWndActive.cpp",
-   "rebuild/2008-06/native-classes/CRobloxWndCtor2008.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/DepthBlur.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_007efbe0.cpp",
@@ -35696,25 +35491,6 @@
    "rebuild/2008-06/native-classes/ScriptContextCall.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/win/CRobloxAppMethods.cpp": {
-  "source": "rebuild/2008-06/native-classes/InitializeSettings2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr-len"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string",
-     "// 2008-06 native CRobloxApp::initializeSettings 0044c760 (inactive). Structure from the 2007 OpenRBX Roblox.cpp",
-     "// FUN_004509e0 (read for evidence), checked against the 2008 disassembly: registry key and profile settings, the Settings",
-     "// XML exchange (AppSettings.xml next to the exe: SilentCrashReport, BaseUrl, ContentFolder with HKLM Software\\Roblox",
-     "// BaseUrl as the fallback), the content asset folder, then the four GlobalSettings items and GlobalSettings::loadState.",
-     "// INFERRED: local names, CPath use and the helper at 0044c620 (GlobalSettings state dump, called last) from the disassembly."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CApp.cpp": {
   "source": "rebuild/2008-06/native-classes/CAppGetID.cpp",
   "build": {
@@ -35741,9 +35517,8 @@
   ]
  },
  "rebuild/2008-06/layout/client/win/CMainFrame.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n266_CMainFrame.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/fillcolor-inline"
   },
   "notes": [
    {
@@ -35765,11 +35540,16 @@
      "// 004318b0: switch the frame's monitor to the configured fullscreen resolution."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_n266_CMainFrame.cpp",
+   "rebuild/2008-06/native-classes/CMainFrameMemoryLabels.cpp",
+   "rebuild/2008-06/native-classes/Fn_00431160.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CRobloxWnd.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/mfc-noinline-pcxstr"
   },
   "notes": [
    {
@@ -35798,7 +35578,10 @@
   "sources": [
    "rebuild/2008-06/gated-sources/layout_trim_CRobloxWnd.cpp",
    "rebuild/2008-06/native-classes/CRobloxWndDraw.cpp",
-   "rebuild/2008-06/native-classes/CRobloxWndPaint.cpp"
+   "rebuild/2008-06/native-classes/CRobloxWndPaint.cpp",
+   "rebuild/2008-06/native-classes/CRobloxWndWindow.cpp",
+   "rebuild/2008-06/native-classes/CRobloxWndActive.cpp",
+   "rebuild/2008-06/native-classes/CRobloxWndCtor2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CDataModelPropGrid.cpp": {
@@ -35853,22 +35636,6 @@
   "sources": [
    "rebuild/2008-06/gated-sources/layout_n261_client_app_v8datamodel_AddrRange_00432000_00433fff.cpp",
    "rebuild/2008-06/native-classes/CMainFrameColorSelection.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/win/CMainFramePropertyGrid.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00431160.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string /I{headers}/variants/fillcolor-inline"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/fillcolor-inline",
-     "// was-PARKED (thr5 extra-COMDAT now allowed when unreferenced): body bytes match (247 B); thr5 fails only: 1 extra COMDAT FillToolColor::set (inline/__forceinline both emit it).",
-     "// hand-written: 00431160 CMainFrame::handle_431160 as its own unit (body from CMainFramePropertyGrid.cpp)"
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/win/CRobloxDocMethods.cpp": {
@@ -35931,7 +35698,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/win/CSelectionPropGrid_onEvent.cpp": {
-  "source": "rebuild/2008-06/native-classes/CSelectionPropGrid.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
@@ -35942,6 +35708,10 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/CSelectionPropGrid.cpp",
+   "rebuild/2008-06/native-classes/CSelectionPropGridSelection.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CWorkspaceMethods.cpp": {
@@ -35958,52 +35728,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
   }
- },
- "rebuild/2008-06/layout/client/win/WorkspaceXmlWriter.cpp": {
-  "source": "rebuild/2008-06/native-classes/WorkspaceXmlWriter.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/writer-2008"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/writer-2008"
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CInsertObjectDialogAction.cpp": {
-  "source": "rebuild/2008-06/native-classes/CInsertObjectDialogAction.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-inline-nothrow /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-dialog"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-inline-nothrow /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-dialog"
-    ]
-   },
-   {
-    "line": 12,
-    "text": [
-     "// Recovered 004202b0; pointer recursion and explicit list insertion arguments."
-    ]
-   },
-   {
-    "line": 48,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/win/CRenderSettings.cpp": {
   "build": {
@@ -36051,40 +35775,6 @@
    "rebuild/2008-06/native-classes/CRenderSettingsDefaults.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/win/CSelectionPropGridSelection.cpp": {
-  "source": "rebuild/2008-06/native-classes/CSelectionPropGridSelection.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 26,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CWorkspaceInsert.cpp": {
-  "source": "rebuild/2008-06/native-classes/CWorkspaceInsert.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/ios-import-rdbuf"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/ios-import-rdbuf",
-     "// 0046b9d0: CWorkspace::insert(std::istream&, bool) (registry decorated name). stream.rdbuf() is the imported",
-     "// msvcp90 basic_ios<char>::rdbuf (IAT 008023c4), hence the ios-import-rdbuf overlay."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// 0046b9d0"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/RenderStatsItemPending.cpp": {
   "source": "rebuild/2008-06/native-classes/RenderStatsItemPending2008.cpp",
   "build": {
@@ -36096,18 +35786,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable /I{headers}/../native-headers-shadow/render-stats-item /DNATIVE_RENDERSTATSITEM_PENDING",
      "// CRobloxWnd::RenderStatsItem (0045f340 ctor, 0045f570 update, create<> 0045f730) compiled from RenderStatsItem2008.cpp with its PENDING section against a shadow copy of CRobloxView.h that carries the nested `class RenderStatsItem;` declaration (the maintainer-owned header is untouched). Stats.h already has Item::createBoundChildItem<T>."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/TreeNodeRemoveChildren.cpp": {
-  "source": "rebuild/2008-06/native-classes/TreeNodeRemoveChildren.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 27,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
     ]
    }
   ]
