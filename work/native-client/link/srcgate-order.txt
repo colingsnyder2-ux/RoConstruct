@@ -461,7 +461,6 @@ client_app_util_Data_readableString.cpp.obj
 client_app_util_Debug.cpp.obj
 client_app_util_DocumentException.cpp.obj
 client_app_util_Face.cpp.obj
-client_app_util_FactoryProductCreatorsHtml.cpp.obj
 client_app_util_Function.cpp.obj
 client_app_util_GuiContentProviderState.cpp.obj
 client_app_util_Guid.cpp.obj
@@ -501,7 +500,6 @@ client_app_util_Rect.cpp.obj
 client_app_util_RunServiceCreate.cpp.obj
 client_app_util_RunServiceTemplates.cpp.obj
 client_app_v8tree_ServiceChangeHistory.cpp.obj
-client_app_v8tree_ServiceSelection.cpp.obj
 client_app_util_SlingshotBallistic.cpp.obj
 client_app_util_Sound.cpp.obj
 client_app_util_SoundReflection.cpp.obj
@@ -534,7 +532,6 @@ client_app_util_StringConverter_convertToString.cpp.obj
 client_app_util_initLocalScope.cpp.obj
 client_app_util_last_value_operator.cpp.obj
 client_app_v8datamodel_CSelectionPropGrid_onEvent.cpp.obj
-client_app_v8datamodel_EnumPropDescriptorFeatureMethods.cpp.obj
 client_app_v8datamodel_shared_ptrTimerService_dtor.cpp.obj
 client_app_v8datamodel_ArrowToolFactory.cpp.obj
 client_app_v8datamodel_AuthoringSettings.cpp.obj
@@ -803,7 +800,6 @@ client_app_v8world_Assembly.cpp.obj
 client_app_v8world_Assembly_assemblyPrimIterators.cpp.obj
 client_app_v8world_AssemblyStage.cpp.obj
 client_app_v8world_Ball.cpp.obj
-client_app_v8world_Ball_getMoment.cpp.obj
 client_app_v8world_Block.cpp.obj
 client_app_v8world_ClassStaticsWorld.cpp.obj
 client_app_v8world_Clump.cpp.obj
@@ -849,7 +845,6 @@ client_app_v8world_WorldJointRotate.cpp.obj
 client_app_v8world_CXTPControlWindowList_ConstructCaption.cpp.obj
 client_app_v8xml_SerializerV2.cpp.obj
 client_app_v8xml_XmlElement.cpp.obj
-client_app_v8xml_XmlNameValuePair.cpp.obj
 client_app_v8xml_XmlSerializer.cpp.obj
 client_network_Client.cpp.obj
 client_network_Client_staticValue.cpp.obj
