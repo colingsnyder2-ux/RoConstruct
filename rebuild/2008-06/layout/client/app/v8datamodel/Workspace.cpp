@@ -469,3 +469,8 @@ namespace RBX
 	template boost::shared_ptr<WorkspaceStatsItem>
 		Creatable<Instance>::create<WorkspaceStatsItem, Workspace*, World*, RunService*>(Workspace*, World*, RunService*);
 }
+
+namespace RBX
+{
+	template Selection* ServiceProvider::find<Selection>() const;
+}
