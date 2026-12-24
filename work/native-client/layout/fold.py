@@ -396,6 +396,8 @@ class Compiler:
     def pch(s, runner, tc, args, d, pre):
         """snapshot of a home's leading include block (90% of a compile is header parsing); shared by all workers"""
         a = [x for x in args[:-1] if not x.startswith(('/Fo', '/Fd', '/showIncludes'))]; k = hashlib.sha1('\0'.join(a + [pre, str(Path(args[-1]).parent)]).encode('latin-1')).hexdigest()[:16]
+        import shutil
+        if shutil.disk_usage(s.cl.OUT).free < 5 << 30: return None      # snapshots are 20-60 MB each
         q = s.cl.OUT / 'home-pch'; q.mkdir(exist_ok=True); f, ok, bad, lock = q / (k + '.pch'), q / (k + '.ok'), q / (k + '.bad'), q / (k + '.lock')
         for _ in range(600):
             if ok.exists(): return f
@@ -484,6 +486,10 @@ def clashes(extra):
     return [n for n, h in extra.items() if n in STRONG[0] or n in STRONG[1] and h not in STRONG[1][n]]
 
 
+def known(n, h):
+    clashes({}); return h in STRONG[1].get(n, ())
+
+
 def differs(m, parts):
     """names whose definition in the merged object is not one of the originals' definitions"""
     got = m.funcs(); bad = []
@@ -493,7 +499,10 @@ def differs(m, parts):
     g = {Coff.norm(n): v[0] for n, v in got.items()}
     for n, hs in want.items():
         if n not in g and all(v[1] > 1 for p in parts for x, v in p.items() if Coff.norm(x) == n) and weak_elsewhere(n, parts): continue
-        if g.get(n) not in hs: bad.append(n)
+        if g.get(n) not in hs:
+            # a library inline (std, boost) that other units already emit in this very form: the linker keeps one copy either way
+            if n in g and re.search(r'@(std|boost)@@', n) and all(v[1] > 1 for p in parts for x, v in p.items() if Coff.norm(x) == n) and known(n, g[n]): continue
+            bad.append(n)
     ex = {n: h for n, h in g.items() if n not in want}
     return bad + ['clash ' + n for n in clashes(ex)], list(ex)
 
@@ -573,6 +582,7 @@ def try_all(planf, outd):
             if n % 20 == 19: print('%d tried, %d fit, %ds' % (n + 1, sum(map(len, good.values())), time.time() - t0), flush=True); REJ.write_text(json.dumps(rej))
         for op, fa in ex.map(join, [(h, fr, str(outd)) for h, fr in good.items()]):
             fails.update(fa); ops += [op] if op else []
+    import shutil; shutil.rmtree(ROOT / 'out/one-build/fold/home-pch', ignore_errors=True)
     REJ.write_text(json.dumps(rej)); (outd / 'ops.json').write_text(json.dumps(ops, indent=1)); (outd / 'fail.json').write_text(json.dumps(fails, indent=1))
     print('FOLD done: %d homes, %d files merged, %d rejected, %ds' % (len(ops), sum(len(o['from']) for o in ops), len(fails), time.time() - t0))
 

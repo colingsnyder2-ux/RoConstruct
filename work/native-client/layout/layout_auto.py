@@ -235,6 +235,17 @@ def objhashes():
     return h
 
 
+def prune(keep=3):
+    """gate outputs are ~100 MB each: keep the newest few of this tool's own numbered tags (n9540 on)"""
+    tag = lambda n: (lambda m: int(m[1]) if m and int(m[1]) >= 9540 else None)(re.match(r'(?:srcgate-)?n(\d+)[a-h]?(?:\.(?:exe|map))?$', n))
+    ds = [p for p in SG.iterdir() if p.is_dir() and tag(p.name)]; fs = [p for p in (ROOT / 'out/one-build/run').iterdir() if p.is_file() and tag(p.name)]
+    last = {l.split()[1] for l in (SG / 'last-clean.txt').read_text().splitlines()[-2:]}
+    old = [t for t in sorted({tag(p.name) for p in ds + fs}, reverse=True)][keep:]
+    for p in ds + fs:
+        if tag(p.name) in old and p.name not in last and not any(x in p.name for x in last):
+            shutil.rmtree(p, ignore_errors=True) if p.is_dir() else p.unlink()
+
+
 def main():
     ops = json.loads(Path(sys.argv[1]).read_text()); tag = sys.argv[2]; msg = sys.argv[3]
     rounds = int(sys.argv[sys.argv.index('--rounds') + 1]) if '--rounds' in sys.argv else 3
@@ -292,7 +303,7 @@ def main():
                 run('git', 'commit', '-q', '-m', '%s: srcgate lists (%s clean)\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>' % (msg[:60], t))
                 if '--no-push' not in sys.argv:
                     run('git', 'push', '-q', 'origin', 'refs/heads/layout/2008-06:refs/heads/layout/2008-06'); run('git', 'push', '-q', 'origin', 'HEAD')
-            print('AUTO done: %d/%d ops kept, gate %s' % (len(live), len(ops), t)); return
+            prune(); print('AUTO done: %d/%d ops kept, gate %s' % (len(live), len(ops), t)); return
         bad = blamed_objs(t, last)
         if v.get('unresolved', '0') != '0':
             bad |= unresolved_owners(t, last, live)
