@@ -16827,26 +16827,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/OgreRbxSceneManagerSkybox.cpp": {
-  "source": "rebuild/2008-06/native-classes/OgreRbxSceneManagerSkybox2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-    ]
-   },
-   {
-    "line": 6,
-    "text": [
-     "// INFERRED: fork field names from documented native offsets; source location from exact donor."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/RenderSceneNew.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/mesh"
@@ -22528,7 +22508,10 @@
   "sources": [
    "rebuild/2008-06/native-classes/AppUnit54C_2008RunService.cpp",
    "rebuild/2008-06/native-classes/Q3_RaiseHeartbeat.cpp",
-   "rebuild/2008-06/native-classes/RunServiceSubs.cpp"
+   "rebuild/2008-06/native-classes/RunServiceSubs.cpp",
+   "rebuild/2008-06/native-classes/Exact_RunServiceCpuStats2008.cpp",
+   "rebuild/2008-06/native-classes/Q5_RaiseStepped.cpp",
+   "rebuild/2008-06/native-classes/Exact_RunServiceRequestStop.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/StandardOutMethods.cpp": {
@@ -22702,45 +22685,6 @@
    "profile": "vendor",
    "flags": "/Od /Ob0 /GS /EHsc /MD /Gy"
   }
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/RunService_requestStop.cpp": {
-  "source": "rebuild/2008-06/native-classes/Exact_RunServiceRequestStop.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /fp:fast",
-     "// Ownerless investigation ownerless:005faa90 (second candidate, 00554330).",
-     "// Real owner recovered from the call chain and byte offsets:",
-     "//   - Caller 0057b800 loads esi = the object stored in this+0x20c (a boost::shared_ptr<RunService>; its",
-     "//     shared_count at +0x210 is move-assigned just before) and does `mov ecx, esi; call 00554330`, then calls",
-     "//     00554460 (native RunService::stop, reads workspace +0x27c) on the same esi.",
-     "//   - Sibling 00554440 (unit RBX::RunService) is the same shape with a guard:",
-     "//     cmp dword ptr [ecx+0x104], 0 / jne / mov byte ptr [ecx+0x248], 1 / add ecx, 0x264 / call 005f1d30 / ret 4.",
-     "//   - 00554330 is the unconditional no-argument form: byte[ecx+0x248] = 1; add ecx,0x264; jmp 005f1d30 (tail call).",
-     "//   - fn_005f1d30 is boost::detail::condition_impl::notify_all (boost 1.34 condition.cpp: WaitForSingleObject(m_mutex",
-     "//     +0x8); if m_waiting != 0 { if m_blocked == 0 { ReleaseMutex; return; } m_waiting += (signals = m_blocked);",
-     "//     m_blocked = 0; } else { WaitForSingleObject(m_gate +0x0); if (m_blocked > m_gone) { ... signals = m_waiting =",
-     "//     m_blocked; m_blocked = 0; } else ReleaseSemaphore(m_gate,1,0); } ReleaseMutex(m_mutex); if (signals)",
-     "//     ReleaseSemaphore(m_queue +4). A boost::condition is 0x18 bytes (m_gate/m_queue/m_mutex/m_gone/m_blocked/m_waiting).",
-     "//   - The RunService ctor 00556b00 zeroes byte +0x248, initializes conditions at +0x24c and +0x264, and zeroes",
-     "//     the workspace pointer at +0x27c; AppUnit54C_2008RunService.cpp implements the guarded sibling 00554440 as",
-     "//     onAncestorChanged (stopRequested + stateChangedCondition.notify_all).",
-     "//   - 00554330 therefore: stopRequested(+0x248) = true; stateChangedCondition(+0x264).notify_all().",
-     "// The mined Emscripten-ish Tail/dirty-owner stand-in is not used. Method name is an INFERRED placeholder",
-     "// (identity tier); only the body is byte-proved."
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// 00554330"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Feature_getRenderCoord.cpp": {
   "source": "rebuild/2008-06/native-classes/RenderCoordFix2008.cpp",
@@ -23252,67 +23196,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/RunService_raiseStepped.cpp": {
-  "source": "rebuild/2008-06/native-classes/Q5_RaiseStepped.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/q5"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/q5",
-     "// 2008-06 native RunService::raiseStepped(float) 005571b0 (one-float form; scratch RunStateOwner.h declares it) and",
-     "// the Notifier<RunService,Stepped>::raise 005549e0 it calls. gameTime accumulates in double +0x1b8."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/RunService_cpuStatsCallbacks.cpp": {
-  "source": "rebuild/2008-06/native-classes/Exact_RunServiceCpuStats2008.cpp",
-  "build": {
-   "flags": "/O2 /GS- /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /MD /fp:fast",
-     "// 2008-06 native RBX::RunService CPU-percent getters (draft, lane ownerless:005a00b0).",
-     "// Real ownership: RBX::RunService, not the mined \"RBX::SpecialShape\" stand-in.",
-     "//   Evidence:",
-     "//   - The real native SpecialShape is 0x18c bytes (native-headers/v8datamodel/SpecialShape.h) and ends at",
-     "//     +0x188, so a getter reading [ecx+0x1c0], [ecx+0x1d0], [ecx+0x1d8] cannot be a SpecialShape method.",
-     "//   - RBX::RunService (native-headers/util/RunStateOwner.h) has framePeriod at +0x1c0 and the accumulated",
-     "//     time doubles unknown0x1c8/+0x1d0/+0x1d8 at exactly those offsets (record_native_run_service.py",
-     "//     asserts the offsets 0x1b4,0x1b8,0x1c0,0x1c8,0x1d0,0x1d8,0x1e0,...). dutyCycle() uses the same",
-     "//     (1.0 / framePeriod) * time formula.",
-     "//   - The WorkspaceStatsItem constructor 005a5c90 binds these callbacks to \"Physics CPU %\", \"Render CPU %\"",
-     "//     and \"Ui CPU %\" with a const RunService* (see",
-     "//     work/big-mining-2008-20261020/workspace-stats-native-constructor-contract.json).",
-     "//   - mined 100% statement-order analog: (1.0 / m_1c0) * m_time * 100.0; compiler 50727, /O2 /GS- /MD /fp:fast."
-    ]
-   },
-   {
-    "line": 19,
-    "text": [
-     "// INFERRED: 005a0090 is the \"Physics CPU %\" callback; field +0x1c8 from the stats contract above."
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// INFERRED: 005a00b0 is the \"Render CPU %\" callback; field +0x1d0 from the stats contract above."
-    ]
-   },
-   {
-    "line": 31,
-    "text": [
-     "// INFERRED: 005a00d0 is the \"Ui CPU %\" callback; field +0x1d8 from the stats contract above."
     ]
    }
   ]
@@ -28217,24 +28100,7 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/reflection/LuaArguments_get.cpp": {
-  "source": "rebuild/2008-06/native-classes/LuaArguments2008Recovery_005ad380.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native RBX::Lua::LuaArguments2008::get 005ad380 (static; the 2008 shape of donor script/LuaArguments.h get with",
-     "// a fourth nilIsMissing argument and a bool result). Statement order follows the byte-exact analog src/2008-06/005ad380.cpp."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/LuaBridgeInstance.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n262_client_app_unclassified_LuaBridge2008Instance.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
@@ -28262,6 +28128,10 @@
      "// ============================================================================="
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_n262_client_app_unclassified_LuaBridge2008Instance.cpp",
+   "rebuild/2008-06/native-classes/LuaArguments2008Recovery_005ad380.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/SkyPropAtexitStubs.cpp": {
@@ -29156,7 +29026,8 @@
    "rebuild/2008-06/native-classes/OgreRbxSceneManager.cpp",
    "work/native-client/layout/roclib-units/005d7520.cpp",
    "work/native-client/layout/roclib-units/005d7500.cpp",
-   "work/native-client/layout/roclib-units/005d7510.cpp"
+   "work/native-client/layout/roclib-units/005d7510.cpp",
+   "rebuild/2008-06/native-classes/OgreRbxSceneManagerSkybox2008.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/OgreLightInline /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
