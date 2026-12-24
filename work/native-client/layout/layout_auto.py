@@ -32,6 +32,8 @@ def touched(op):
         return [op['into'], op['from']]
     if op['op'] == 'fold':
         return [op['into'], *op['from']]
+    if op['op'] == 'text':
+        return [op['into']]
     if op['op'] == 'split':
         return [op['into'], *[x['from'] for x in op['parts']]]
     return [f[len('rebuild/2008-06/layout/'):] if f.startswith('rebuild/2008-06/layout/') else f for f in op['files']]
@@ -57,6 +59,8 @@ def apply(op):
         run(sys.executable, str(HERE / 'layout_delete.py'), op['path'])
     elif op['op'] == 'merge':
         run(sys.executable, str(HERE / 'layout_merge.py'), op['into'], op['from'])
+    elif op['op'] == 'text':
+        (L / op['into']).write_bytes(Path(op['text']).read_bytes())
     elif op['op'] == 'split':
         for x in op['parts']:
             if x['rest']: (L / x['from']).write_bytes(Path(x['rest']).read_bytes())
