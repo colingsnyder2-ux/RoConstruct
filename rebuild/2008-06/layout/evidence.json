@@ -14495,7 +14495,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/AuthoringSettings.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -14524,7 +14524,8 @@
   ],
   "sources": [
    "rebuild/2008-06/gated-sources/layout_trim3_client_app_v8datamodel_AuthoringSettings.cpp",
-   "rebuild/2008-06/native-classes/InitStatics_AuthoringSettings.cpp"
+   "rebuild/2008-06/native-classes/InitStatics_AuthoringSettings.cpp",
+   "rebuild/2008-06/native-classes/GlobalSettingsLog2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/LuaArgs.cpp": {
@@ -31579,31 +31580,6 @@
     "text": [
      "// The functor type is the boost::bind expression over RBX::ViewNew::ViewG3D::onWorkspaceDescendentAdded",
      "// (true R0 name recovered from the original throw site 004db790/004db7ae)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/GlobalSettingsLog.cpp": {
-  "source": "rebuild/2008-06/native-classes/GlobalSettingsLog2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string",
-     "// 2008-06 native (inactive): the settings dump CRobloxApp::initializeSettings ends with, 0044c620 (OpenRBX Roblox.cpp",
-     "// FUN_004500e0): log \"GlobalSettings ---\", visit every child writing \"\\t<name>\" and each string-valued property as",
-     "// \"\\t\\t<category>.<name>: <value>\" (callback 0044c4d0, property helper inlined), then \"End GlobalSettings ---\".",
-     "// The exe symbol is unknown (nativeLogGlobalSettings stands in for it)."
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// The property for_each increments inline (add 4 after the checked-iterator compare, as 0044bff0): unit-local inline",
-     "// specialization, the HistoryItemState.cpp pattern."
     ]
    }
   ]
