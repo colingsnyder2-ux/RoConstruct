@@ -57,7 +57,6 @@ client_app_util_Profiling.cpp.obj
 client_app_util_ReflectionDescriptors.cpp.obj
 client_app_v8tree_ServiceFind.cpp.obj
 client_app_v8datamodel_Accoutrement.cpp.obj
-client_win_CMainFramePropertyGrid.cpp.obj
 client_app_v8datamodel_DataModel.cpp.obj
 client_app_v8datamodel_DataModelInitialize.cpp.obj
 client_app_v8datamodel_Decal.cpp.obj
@@ -222,7 +221,6 @@ client_app_reflection_Signal.cpp.obj
 client_app_reflection_Type.cpp.obj
 client_app_script_BoostThreadStartup.cpp.obj
 client_app_script_Bridge_registerClass.cpp.obj
-client_win_CRobloxAppMethods.cpp.obj
 client_app_util_Creator_create.cpp.obj
 client_app_script_FunctionRef_ctor.cpp.obj
 client_app_script_LuaArguments_push.cpp.obj
@@ -290,7 +288,6 @@ client_win_CRobloxAppInstance.cpp.obj
 client_win_CRobloxReportViewTime.cpp.obj
 client_win_CRobloxWnd_setDataModel_setDocument.cpp.obj
 client_win_CRobloxWndInitRbxGfxRenderer.cpp.obj
-client_win_CRobloxWndWindow.cpp.obj
 client_win_CScriptEditor.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTButtonTheme_DrawButtonThemeBackground_2.cpp.obj
 libraries_xtp_Source_CommandBars_CXTDisabledButtonTheme.cpp.obj
@@ -729,7 +726,6 @@ client_app_v8datamodel_Workspace.cpp.obj
 client_app_v8datamodel_WorkspaceClassName.cpp.obj
 client_app_v8datamodel_WorkspaceHResult.cpp.obj
 client_app_v8datamodel_Workspace_getCurrentCameraField.cpp.obj
-client_win_WorkspaceXmlWriter.cpp.obj
 client_app_v8datamodel_WorldServiceFactories.cpp.obj
 client_app_v8datamodel_Z3_SharedPtrDeleterInst.cpp.obj
 client_app_v8datamodel__N_genericConvert.cpp.obj
@@ -765,11 +761,8 @@ client_app_v8kernel_SimBody.cpp.obj
 client_app_v8kernel_StdVector_UShort_pushBack.cpp.obj
 client_app_v8kernel_Link_ctor_dtor.cpp.obj
 libraries_boost_libs_signals_src_signal_base.cpp.obj
-client_win_CInsertObjectDialogAction.cpp.obj
 client_win_CRenderSettings.cpp.obj
-client_win_CSelectionPropGridSelection.cpp.obj
 client_app_v8tree_CValueItem.cpp.obj
-client_win_CWorkspaceInsert.cpp.obj
 client_app_v8tree_EnumProperty.cpp.obj
 client_win_ErrorUploader.cpp.obj
 client_app_v8tree_FlagStandServiceFind.cpp.obj
@@ -889,7 +882,6 @@ client_app_reflection_RefPropDescriptor_Instances.cpp.obj
 client_network_Streaming.cpp.obj
 client_network_StreamingExtraA.cpp.obj
 client_network_Streaming__00449440.cpp.obj
-client_win_TreeNodeRemoveChildren.cpp.obj
 client_network_Vec4Result.cpp.obj
 client_app_v8datamodel_DataModel_getStats.cpp.obj
 client_network_gregorian_calendar_base_end_of_month_day.cpp.obj
@@ -1073,7 +1065,6 @@ client_win_CAppObjectSafety.cpp.obj
 client_win_CBrowserDocManager.cpp.obj
 client_win_CInsertObjectDialog.cpp.obj
 client_win_CInstanceExplorer.cpp.obj
-client_win_CMainFrameMemoryLabels.cpp.obj
 client_win_CMemberTreeView.cpp.obj
 client_win_CObjectBrowser.cpp.obj
 client_win_COutputView.cpp.obj
