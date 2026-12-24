@@ -1,4 +1,0 @@
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <guiddef.h>
-
-extern const CLSID CLSID_LuaFunction = {0x7fd4f714, 0x8ba6, 0x47d0, {0xab, 0xbf, 0x0d, 0x6f, 0x11, 0x63, 0x52, 0x1a}};

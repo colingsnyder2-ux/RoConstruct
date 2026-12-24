@@ -1,4 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
+#include "v8datamodel/DataModel.h"
+#include "script/ScriptContext.h"
+#include "v8datamodel/Stats.h"
+#include "v8datamodel/Selection.h"
 // INFERRED: boost::signals::detail::signal_base_impl::empty() (named_slot_map at this+8):
 // true when no slot is still connected. The iterator is a checked-iterator
 // wrapper (0x1c bytes), laid out from the disassembly.
@@ -7,6 +12,26 @@
 #include <string>
 #include <stdlib.h>
 #include "CRobloxView.h"
+#include "v8datamodel/Clothing.h"
+#include "util/Object.h"
+#include "util/Object.inl"
+#include "v8datamodel/Value.h"
+#include "reflection/Metadata.h"
+#include <vector>
+#include <memory>
+#include <map>
+#include <set>
+#include <algorithm>
+#include <boost/shared_ptr.hpp>
+#include <boost/any.hpp>
+#include "v8tree/Instance.h"
+#include "v8datamodel/ModelInstance.h"
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/signals/slot.hpp>
+#include <boost/thread/tss.hpp>
+#include "reflection/signal.h"
+#include "G3D/CoordinateFrame.h"
 
 struct SlotConnection
 {
@@ -242,5 +267,157 @@ extern "C" void* fn_005ca1c0(void* ret, void* arg)
 	if (p)
 		fn_005c9f70(p, 0, arg);
 	fn_005c92e0(ret, 0, p, deleter);
+	return ret;
+}
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Pants, RBX::Clothing, RBX::sPants>::Creator::create()
+    const;
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ObjectValue, RBX::Instance,
+    RBX::sObjectValue>::Creator::create() const;
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Member,
+    RBX::Reflection::Metadata::Item, RBX::Reflection::Metadata::sMember>::Creator::create() const;
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Properties,
+    RBX::Reflection::Metadata::Members, RBX::Reflection::Metadata::sProperties>::Creator::create() const;
+
+template boost::shared_ptr<RBX::Instance> const& std::vector<boost::shared_ptr<RBX::Instance>,
+    std::allocator<boost::shared_ptr<RBX::Instance> > >::at(unsigned int) const;
+
+namespace boost
+{
+	template<class Target, class Source>
+	Target polymorphic_cast(Source* x)
+	{
+		Target tmp = dynamic_cast<Target>(x);
+		if (tmp == 0)
+			throw std::bad_cast("bad cast");
+		return tmp;
+	}
+
+	template RBX::ModelInstance* polymorphic_cast<RBX::ModelInstance*, RBX::Reflection::DescribedBase>(
+	    RBX::Reflection::DescribedBase*);
+}
+
+typedef RBX::Reflection::SignalDescImpl<1, void(G3D::CoordinateFrame)>::GenericSlotAdapter F;
+
+typedef RBX::Creatable<RBX::Instance>::Deleter D_;
+template<class T> boost::shared_ptr<T> mk_(T* s) { return boost::shared_ptr<T>(s, D_()); }
+#define MK(T, N) boost::shared_ptr<T> mkA##N(T* s) { return mk_<T>(s); } boost::shared_ptr<T> mkB##N(T* s) { return mk_<T>(s); } boost::shared_ptr<T> mkC##N(T* s) { return mk_<T>(s); }
+MK(RBX::ScriptContext, 1)
+MK(RBX::Stats::TypedStatsItem<bool>, 2)
+MK(RBX::FilteredSelection<RBX::Instance>, 3)
+
+struct sp_counted_base
+{
+	virtual void dispose() = 0; // vtbl+0 (dispose)
+	virtual void destroy() = 0; // vtbl+4
+	virtual void unused() = 0;  // vtbl+8
+	int use_count;              // +4
+	int weak_count;             // +8
+};
+
+struct SlotData
+{
+	int pad0;
+	int pad1;
+	int connectionState; // +8, tested for non-zero
+};
+
+struct SlotBase
+{
+	int pad[7];
+	SlotData* data; // +0x1c
+};
+
+struct SignalImpl;
+
+struct Connection
+{
+	int pad0;
+	int p1;             // +4
+	int p2;             // +8
+	unsigned char flag; // +0xc
+};
+
+struct AnyHolder
+{
+	struct Vt
+	{
+		void(__fastcall* dtor)(AnyHolder*, int, int);
+	};
+
+	Vt* vt;
+};
+
+struct Owner
+{
+	SignalImpl* signal; // [this]
+};
+
+struct SharedCount
+{
+	int* px;
+	sp_counted_base* pn;
+};
+
+// INFERRED: the disassembly pushes a single stack argument (4) and cleans it
+// up with "add esp, 4", so this is really an allocator, i.e. operator new.
+// The brief's declaration of this callee as a __fastcall helper with 7 args
+// does not match the call site.
+
+extern "C" void __cdecl fn_0047d410(SharedCount* a, int* b, int* c);
+extern "C" void __fastcall fn_004d7d50(void* self, int unusedEdx, void* func);
+extern "C" void __fastcall fn_004915b0(SlotBase* self, int unusedEdx, void* outSharedPtr, void* a);
+extern "C" void __fastcall fn_0056a900(SignalImpl* self, int unusedEdx, void* ret, void* slotData, void* any);
+
+extern "C" Connection* __fastcall fn_004d81c0(
+    Owner* self, int unusedEdx, Connection* ret, int* value, SlotBase* slot, void* unused4)
+{
+	SlotData* d = slot->data;
+	if (!d || d->connectionState == 0)
+	{
+		ret->p1 = 0;
+		ret->p2 = 0;
+		ret->flag = 0;
+		return ret;
+	}
+
+	int* p = (int*)::operator new(4);
+	if (p)
+		*p = *value;
+
+	SharedCount sc;
+	::new (&sc) boost::detail::shared_count((int*)(p));
+	SharedCount tmp;
+	fn_0047d410(&tmp, p, p);
+
+	AnyHolder* any = 0;
+	fn_004d7d50(&any, 0, (char*)slot + 8);
+
+	struct
+	{
+		void* a;
+		void* b;
+	} sharedData;
+
+	fn_004915b0(slot, 0, &sharedData, &sharedData);
+
+	fn_0056a900(self->signal, 0, ret, sharedData.a, &sc);
+
+	if (any)
+		any->vt->dtor(any, 0, 1);
+
+	sp_counted_base* pn = sc.pn;
+	if (pn)
+	{
+		if (--pn->use_count == 0)
+		{
+			pn->dispose();
+			if (--pn->weak_count == 0)
+				pn->unused();
+		}
+	}
 	return ret;
 }

@@ -3,6 +3,7 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/PVInstance.h"
+#include "v8datamodel/Workspace.h"
 
 namespace RBX
 {
@@ -48,4 +49,41 @@ namespace RBX
 	}
 
 	template PVInstance* FilteredSelection<PVInstance>::findDifferent(Controller::ControllerType);
+}
+
+namespace RBX
+{
+	inline const Name& Verb::getName() const
+	{
+		return name;
+	}
+
+	void recordCameraHistory(const char*, const Instance*);
+
+}
+
+namespace RBX
+{
+
+	void recordCameraHistory(const char*, const Instance*);
+
+	void PrimaryControllerCommand::doIt(IDataState* state)
+	{
+		applyController(1);
+		recordCameraHistory(getName().c_str(), workspace.get());
+		state->setDirty(true);
+	}
+}
+
+namespace RBX
+{
+
+	void recordCameraHistory(const char*, const Instance*);
+
+	void SecondaryControllerCommand::doIt(IDataState* state)
+	{
+		applyController(2);
+		recordCameraHistory(getName().c_str(), workspace.get());
+		state->setDirty(true);
+	}
 }
