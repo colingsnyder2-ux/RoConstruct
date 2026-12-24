@@ -209,12 +209,29 @@ def plan(out):
 
 
 # ---------------------------------------------------------------- merge text
+def nslevel(ls):
+    """for each line: does it start at file or namespace level (not inside a function, class or initialiser)?"""
+    t = '\n'.join(ls); t = re.sub(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', lambda m: re.sub(r'[^\n]', ' ', m[0]), t, flags=re.S); out, st, last = [], [], ''
+    for l in t.split('\n'):
+        out.append(all(st)); 
+        if l.lstrip().startswith('#'): continue
+        for c in l:
+            if c == '{': st.append(bool(re.search(r'(\bnamespace(\s+\w+)?|\bextern\s+"?\s*C?\s*"?)\s*$', last))); last = ''
+            elif c == '}':
+                if st: st.pop()
+                last = ''
+            elif c == ';': last = ''
+            else: last = (last + c)[-80:]
+        last += ' '
+    return out
+
+
 def blocks(ls):
     """top-level (brace depth relative) declarations in a list of lines: [(start, end, normalised text)]"""
-    out, i, n = [], 0, len(ls)
+    out, i, n = [], 0, len(ls); top = nslevel(ls)
     while i < n:
         s = ls[i]
-        if re.match(r'\s*(typedef|struct|class|enum|union|inline|static|extern|template|using|const)\b', s) and not re.match(r'\s*extern\s+"C"\s*\{?\s*$', s):
+        if top[i] and re.match(r'\s*(typedef|struct|class|enum|union|inline|static|extern|template|using|const)\b', s) and not re.match(r'\s*extern\s+"C"\s*\{?\s*$', s):
             d = 0; j = i; seen = False
             while j < n:
                 t = re.sub(r'//.*', '', ls[j]); t = re.sub(r'"(\\.|[^"\\])*"', '""', t)
@@ -508,7 +525,7 @@ def differs(m, parts):
 
 
 REJ = ROOT / 'out/one-build/fold/rejects.json'      # (home text, FROM text, tool revision) -> reason: a pair that failed is not compiled again
-REV = '5'
+REV = '6'
 
 
 def pair_key(home, text, ft): return hashlib.sha1('\0'.join((REV, home, text, ft)).encode('latin-1')).hexdigest()
