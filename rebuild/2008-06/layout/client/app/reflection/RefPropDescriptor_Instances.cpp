@@ -8,6 +8,9 @@
 #include "Network/Player.h"
 #include "Network/Players.h"
 #include "util/Object.h"
+#include <boost/cast.hpp>
+#include "v8datamodel/JointInstance.h"
+#include "v8datamodel/Mouse.h"
 
 namespace RBX
 {
@@ -42,6 +45,38 @@ namespace RBX
 		STG3_INST(Camera, Instance)
 		STG3_INST(Network::Players, Network::Player)
 		STG3_INST(Network::Player, ModelInstance)
+
+	}
+}
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<typename Class, typename ReturnType>
+		void RefPropDescriptor<Class, ReturnType>::setValue(DescribedBase* object, ReturnType* value) const
+		{
+			getset->setValue(object, value);
+		}
+
+		template<typename Class, typename ReturnType>
+		void RefPropDescriptor<Class, ReturnType>::setRefValue(DescribedBase* object, DescribedBase* value) const
+		{
+			ReturnType* typed = value ? boost::polymorphic_cast<ReturnType*>(value) : NULL;
+			setValue(object, typed);
+		}
+
+	}
+}
+
+namespace RBX
+{
+	namespace Reflection
+	{
+
+		template bool RefPropDescriptor<JointInstance, PartInstance>::isWriteOnly() const;
+		template void RefPropDescriptor<JointInstance, PartInstance>::getVariant(const DescribedBase*, Value&) const;
+		template void RefPropDescriptor<JointInstance, PartInstance>::setVariant(DescribedBase*, const Value&) const;
 
 	}
 }

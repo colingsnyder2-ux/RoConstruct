@@ -13970,7 +13970,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/JointStageOrdering.cpp": {
-  "source": "rebuild/2008-06/native-classes/JointStageOrdering.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
@@ -14018,6 +14017,10 @@
      "// biggerJointGuid 00668c60, then the pointer order (cmp/sbb/neg). Donor shape: native-world ClumpStage.cpp."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/JointStageOrdering.cpp",
+   "rebuild/2008-06/native-classes/JointStageEvents.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/ContactManagerHitLegacy.cpp": {
@@ -16158,62 +16161,6 @@
     "line": 88,
     "text": [
      "// 00645560"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/JointStageEvents.cpp": {
-  "source": "rebuild/2008-06/native-classes/JointStageEvents.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 native RBX::JointStage primitive events (inactive)."
-    ]
-   },
-   {
-    "line": 12,
-    "text": [
-     "// 006685b0: IPipelined::putInStage 00645830, ClumpStage::onPrimitiveAdded 0064cae0, jointMap (+0x30)",
-     "// lower_bound / upper_bound inline, vector<Joint*>::push_back 004213a0, incompleteJoints (+0x10) erase by key",
-     "// (equal_range 004ad8b0 + erase range 0064ad30), removeFromMap 00668280, downstream slot 4 onEdgeAdded.",
-     "// PARKED (3 hypotheses): 667 vs 671 bytes. Remaining diff: the target keeps `this` in edi (candidate ebx) and in the",
-     "// first downstreamOfStage test calls this->getStageType() before p0's stage (spilling it to [esp + 0xc]), while the",
-     "// second test calls p1's stage first, the order of the edgeHasPrimitivesDownstream 00667f70 body. Most likely the",
-     "// original called edgeHasPrimitivesDownstream(it->second) and it was inlined in the original single unit; that",
-     "// member is defined out of line in JointStage2008.cpp and cannot be repeated here.",
-     "// Batch 25 rejected: this body moved into JointStage2008.cpp (static_cast, condition through",
-     "// edgeHasPrimitivesDownstream(it->second)): 703 B, the multimap lower_bound / upper_bound stay out of line there",
-     "// (the target expands them, 006685ff..) and the frame grows by 0x10. The same one-expansion stage-type evaluation-order",
-     "// flip keeps SleepStage::changeAssemblyState 0064ae90 from matching (see SleepStage2008.cpp)."
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// Batch 36 rejected (target computes both bounds once before the loop, 006685ff..0066866c, `cmp [esp + 0x1c], ebx`",
-     "// per pass): jointMap.equal_range(p) (619 B, equal_range called out of line) and lower_bound / upper_bound into",
-     "// two locals before the loop (659 B, upper_bound inline but lower_bound 00667fd0 still called out of line).",
-     "// Batch 37: the tree lower_bound is now called through Base:: (the noinline JointMap::lower_bound wrapper had kept it",
-     "// out of line), so both bounds expand inline and the body builds to 667 B against 671. Remaining diff: `this` in ebx",
-     "// (target edi) and the first downstreamOfStage test still evaluated p0's stage first (target this first with the",
-     "// [esp + 0xc] spill, 006686c2..006686df), hence the 4-byte frame-slot shift. Batch 37 rejected: the body moved into",
-     "// JointStage2008.cpp with an inline edgeHasPrimitivesDownstream(it->second) condition (735 B, frame 0x50, EH state",
-     "// push order differs), and a file-local inline copy of the edgeHasPrimitivesDownstream body here (unchanged, 667 B).",
-     "// Batch 38: the signed-enum / cast-free compare form was byte-neutral in SleepStage2008.cpp; this unit uses the",
-     "// The tree's lower_bound is expanded inline here (006685ff..00668637), so the call bypasses the noinline",
-     "// JointMap::lower_bound wrapper of JointStage2008.h (that wrapper is removeFromMap's call 006682a1)."
-    ]
-   },
-   {
-    "line": 47,
-    "text": [
-     "// The iterator is checked and dereferenced twice (00668694 and 0066870c): once for the test (the",
-     "// edgeHasPrimitivesDownstream 00667f70 condition, inline here) and again for push_back(it->second)."
     ]
    }
   ]
@@ -20351,34 +20298,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/reflection/RefPropDescriptor.cpp": {
-  "source": "rebuild/2008-06/layout/client/app/reflection/RefPropDescriptor.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-    ]
-   },
-   {
-    "line": 44,
-    "text": [
-     "// 0049ab10: vtable 0082288c slot 13 (RTTI RefPropDescriptor<Network::Players, Network::Player>, Players::propLocalPlayer",
-     "// 00970388); polymorphic_cast<Player*> 00492a90 (__RTDynamicCast to .?AVPlayer@Network@RBX@@ 00937460)."
-    ]
-   },
-   {
-    "line": 48,
-    "text": [
-     "// 00491720: vtable 00821b50 slot 13 (RTTI RefPropDescriptor<Network::Player, ModelInstance>, Player prop_Character",
-     "// 0096fe70); polymorphic_cast<ModelInstance*> 004914f0."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/reflection/TypedPropertyDescriptor.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/boundfunc-call3 /I{headers} /I{headers}/variants/boost-function-pod-vtable-memptr"
@@ -21059,41 +20978,6 @@
     "line": 46,
     "text": [
      "// INFERRED: vtable slot 2 0041f9a0 = call target(); neg; sbb; neg (bool(target()))"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/ViewRbxGfxDescendant.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewRbxGfxDescendant2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/partchunk-profile /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/partchunk-profile /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Original 004db7c0: real Workspace descendant -> native render chunk registration."
-    ]
-   },
-   {
-    "line": 27,
-    "text": [
-     "// 004db7c0: ViewG3D vtable 00826e04 slot 8. The identity registry names the folded (ICF) body",
-     "// ?onWorkspaceDescendentAdded@ViewG3D@ViewNew@RBX@@EAEXV?$shared_ptr@VInstance@RBX@@@boost@@@Z; the ViewRbxGfx copy above",
-     "// is the byte-identical sibling in vtable 00826c70 slot 8 (same `ret 8`, new 0xf0 Part 004ebcc0 / Texture 004eafd0 /",
-     "// Decal 004eae10 with `this` as the ViewBase*).",
-     "// `if (part) .. else { .. Texture: return; .. Decal: return; }`, 2008 moves the Decal test out of the parent branch and",
-     "// passes pointers), 536 B against 541 B. The Part branch (inlined ~shared_ptr, private `ret 8`) now matches. Remaining:",
-     "// the shared out-of-line ~shared_ptr tail (00600660) is laid out after the Texture branch (target: after the Decal ctor",
-     "// call, 004db9b8, with Texture `jmp`ing forward) and the Decal-null test jumps to the inline Part-path exit (target: to the",
-     "// out-of-line tail). Rejected batch 36: the same shape without the Decal `return` (548 B, the original layout) and with a",
-     "// trailing `return;` at the end of the else block (548 B).",
-     "// Earlier NEAR MISS (parked after 3 trials): the previous shape compiled to 548 B against 541 B. The target gives the Part branch its own",
-     "// epilogue (inlined ~shared_ptr of the shared_from temporary and of `descendent`, `ret 8` at 004db8e3) while the Texture",
-     "// branch `jmp`s to the shared tail 004db9b8 (out-of-line ~shared_ptr 00600660); this spelling puts the private epilogue on",
-     "// the Texture branch instead. Rejected: if/else nesting with no returns (513 B, all branches share the tail); early Part",
-     "// return followed by an `if (parent && texture) .. else if (decal)` chain (513 B)."
     ]
    }
   ]
@@ -22766,21 +22650,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/StdUninitCopy_FunctionRequestResult.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0055ed20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0055ed20 class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > * __cdecl std::_Uninit_copy<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > const *,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > *,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > >(class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > const *,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > const *,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > *,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > &,struct std::_Nonscalar_ptr_iterator_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ContentProvider.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/StdMap_StoredGroup_ConnectionSlotList_Buynode.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_005717d0.cpp",
   "build": {
@@ -23824,7 +23693,6 @@
   }
  },
  "rebuild/2008-06/layout/client/app/reflection/RefPropDescriptor_Instances.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stg3RefPropInstances.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}-parent"
   },
@@ -23839,31 +23707,11 @@
      "// three bodies (identical code), see Stg1RefPropJointPart.cpp for the evidence of each body."
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/app/reflection/RefPropDescriptor_JointPart.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stg1RefPropJointPart.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}-parent"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /I{headers}-parent",
-     "// stg1: RefPropDescriptor<JointInstance,PartInstance> getVariant 00585420 / setVariant 005da5b0 (vftable 0x0083a4d0).",
-     "// Replaces the RefPropertyDescriptor base drafts that the identity registry's vote-name pointed at (33% / 19%): the",
-     "// original bodies are the template overrides instantiated for <JointInstance, PartInstance> (Part0/Part1 props):",
-     "// getVariant = Value(shared_ptr<Instance>(shared_from<PartInstance>(getset->getValue(instance)))), setVariant =",
-     "// setRefValue(instance, value.cast<shared_ptr<Instance>>().get()) (vtable +0x34)."
-    ]
-   },
-   {
-    "line": 30,
-    "text": [
-     "// 00565960: shared by every RefPropDescriptor<X,Y> in the original vtables."
-    ]
-   }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/Stg3RefPropInstances.cpp",
+   "rebuild/2008-06/layout/client/app/reflection/RefPropDescriptor.cpp",
+   "rebuild/2008-06/native-classes/Stg1RefPropJointPart.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/DerivedException.cpp": {
@@ -25427,7 +25275,10 @@
   ],
   "sources": [
    "rebuild/2008-06/native-classes/ViewNewPartMesh2008.cpp",
-   "rebuild/2008-06/native-classes/ViewNewPartUpdateMesh.cpp"
+   "rebuild/2008-06/native-classes/ViewNewPartUpdateMesh.cpp",
+   "rebuild/2008-06/native-classes/ViewNewQuadVolume.cpp",
+   "rebuild/2008-06/native-classes/Fn_00500ca0.cpp",
+   "rebuild/2008-06/native-classes/ViewNewDecalTextureDtors.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/script/YieldingThreadsResume.cpp": {
@@ -27682,51 +27533,9 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
   }
  },
- "rebuild/2008-06/layout/client/rbxview/ViewRbxGfxConstructor.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewRbxGfxConstructor2008.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /I{headers}/viewrbx-ctor-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// INFERRED: constructor identity from unique exact candidate, RTTI vtable and original caller.",
-     "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/viewrbx-ctor-profile /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// INFERRED: original relocations 0055d0b0 / 00551920 / 00551a30; descriptive names only."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/ViewRbxGfxLighting.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewRbxGfxLighting2008.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// 004dab50: native field/call recovery; method/access spellings remain inferred."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/ViewRbxGfxSkybox.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewRbxGfxSkybox2008.cpp",
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/viewrbx-ctor-profile"
   },
   "notes": [
    {
@@ -27741,13 +27550,14 @@
      "// INFERRED: path-helper spellings; original direct callees 0055d0b0/0055c4c0."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/ViewRbxGfxSkybox2008.cpp",
+   "rebuild/2008-06/native-classes/ViewRbxGfxDescendant2008.cpp",
+   "rebuild/2008-06/native-classes/ViewRbxGfxConstructor2008.cpp",
+   "rebuild/2008-06/native-classes/ViewRbxGfxLighting2008.cpp",
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_Matrix3ExtraA.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/rbxview/ViewRbxGfx_dtor.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_Matrix3ExtraA.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/viewrbx-ctor-profile /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  }
  },
  "rebuild/2008-06/layout/client/rbxview/ViewRbxGfx_onWorkspaceDescendentAdded.cpp": {
   "source": "rebuild/2008-06/native-classes/DescendantFix2008.cpp",
@@ -31985,7 +31795,8 @@
   ],
   "sources": [
    "rebuild/2008-06/native-classes/Fn_0055f5f0.cpp",
-   "rebuild/2008-06/native-classes/Fn_0042d470.cpp"
+   "rebuild/2008-06/native-classes/Fn_0042d470.cpp",
+   "rebuild/2008-06/native-classes/Fn_0055ed20.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CRbxDocTemplate.cpp": {
@@ -32062,31 +31873,6 @@
    "rebuild/2008-06/native-classes/TwoDManagerRenderFix2008.cpp",
    "rebuild/2008-06/native-classes/OgreRbxNodeTwoDManager.cpp",
    "rebuild/2008-06/native-classes/OgreTwoDVertexBuffer2008.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/ViewNewVolumes.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::ViewNew::LevelBuilder (inactive): the QuadVolume unit 00500ca0..0050103f (+ Array<unsigned>::append 00500690).",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 84,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/ViewNewQuadVolume.cpp",
-   "rebuild/2008-06/native-classes/Fn_00500ca0.cpp",
-   "rebuild/2008-06/native-classes/ViewNewDecalTextureDtors.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/FilteredSelection.cpp": {

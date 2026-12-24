@@ -1,14 +1,20 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef OGRE_NONCLIENT_BUILD
+#include "OgreRbx/OgreException2008.h"
 #define NOMINMAX
 #include <winsock2.h>
-#include "util/NativeContentProvider.h"
 #include "RenderLib/ViewNew2008.h"
+#include "RenderLib/RenderSceneNew2008.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Lighting2008.h"
-#include "v8datamodel/Sky.h"
+#include "util/standardout.h"
 #include "OgreRbx/VisualEngine2008.h"
 #include "OgreRbx/RbxSceneManager2008.h"
+#include <OgreException.h>
+#undef OGRE_NONCLIENT_BUILD
+#define NOMINMAX
+#include "util/NativeContentProvider.h"
+#include "v8datamodel/Sky.h"
 #include <OgreMaterialManager.h>
 #include <OgreDataStream.h>
 #include <OgreLogManager.h>
@@ -16,6 +22,38 @@
 #include <OgreSceneManager.h>
 #include <G3D/GImage.h>
 #include <windows.h>
+#include "ViewG3D2008/ViewG3D2008.h"
+#include "ViewNew/PartChunk.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Decal.h"
+#include "v8datamodel/Workspace.h"
+#include "v8tree/Service.h"
+#include <boost/bind.hpp>
+#include "G3D/Matrix3.h"
+#include "G3D/platform.h"
+#include "G3D/GImage.h"
+#include "G3D/debug.h"
+#include "G3D/stringutils.h"
+#include "G3D/TextInput.h"
+#include "G3D/TextOutput.h"
+#include "G3D/BinaryInput.h"
+#include "G3D/BinaryOutput.h"
+#include "G3D/Log.h"
+#include "../png/png.h"
+#include <sys/stat.h>
+#include <assert.h>
+#include <sys/types.h>
+#include "reflection/signal.h"
+#include <boost/any.hpp>
+#include <boost/function.hpp>
+#include <string>
+#include "ViewNew/CylinderMesh.h"
+#include "ViewNew/SphereMesh.h"
+#include "ViewNew/PBBMesh.h"
+#include "ViewNew/BrickMesh.h"
+#include "ViewNew/WedgeMesh.h"
+#include "ViewNew/HeadMesh.h"
+#include "ViewNew/TorsoMesh.h"
 
 // INFERRED: path-helper spellings; original direct callees 0055d0b0/0055c4c0.
 namespace RBX
@@ -134,3 +172,195 @@ void RBX::ViewNew::ViewRbxGfx::updateSkybox(Ogre::VisualEngine* engine)
 			MoveFileExA(originalNames[i].c_str(), filenames[i].c_str(), MOVEFILE_REPLACE_EXISTING);
 	}
 }
+
+namespace RBX
+{
+	namespace ViewNew
+	{
+	}
+}
+
+// 004db7c0
+namespace RBX
+{
+	namespace ViewNew
+	{
+		void ViewG3D::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> descendent)
+		{
+			PartInstance* part = dynamic_cast<PartInstance*>(descendent.get());
+			if (part)
+			{
+				new Part(shared_from(part), this);
+			}
+			else
+			{
+				if (PartInstance* parentPart = dynamic_cast<PartInstance*>(descendent->getParent()))
+				{
+					RBX::Texture* texture = dynamic_cast<RBX::Texture*>(descendent.get());
+					if (texture)
+					{
+						new Texture(texture, parentPart, this);
+						return;
+					}
+				}
+				RBX::Decal* decal = dynamic_cast<RBX::Decal*>(descendent.get());
+				if (decal)
+				{
+					new Decal(decal, dynamic_cast<PartInstance*>(decal->getParent()), this);
+					return;
+				}
+			}
+		}
+	}
+}
+
+#undef OGRE_NONCLIENT_BUILD
+#define NOMINMAX
+
+namespace RBX
+{
+	namespace ViewNew
+	{
+		ViewRbxGfx::ViewRbxGfx(boost::shared_ptr<DataModel> dm) : ViewBase(dm), skyValid(false)
+		{
+			renderLibScene.reset(new RenderNew::RenderScene);
+			textureManager.reset(new G3D::TextureManager(0xa00000));
+			sceneManager.reset(new RenderBase::SimpleSceneManager(renderLibScene.get()));
+			materialFactory.reset(new MaterialFactory(textureManager.get()));
+			renderLibScene->setThrottle(0.f, 0.f, false, 0.f);
+			Lighting* lighting = ServiceProvider::create<Lighting>(dm.get());
+			lightingChangedConnection = Lighting::event_LightingChanged.connect(
+			    lighting, boost::bind(&ViewRbxGfx::invalidateLighting, this, _1), 10);
+			dm->getWorkspace()->visitDescendents(boost::bind(&ViewRbxGfx::onWorkspaceDescendentAdded, this, _1));
+			workspaceDescendentAddedConnection = Instance::event_descendentAdded.connect(
+			    dm->getWorkspace(), boost::bind(&ViewRbxGfx::onWorkspaceDescendentAdded, this, _1), 10);
+		}
+	}
+}
+
+// INFERRED: original relocations 0055d0b0 / 00551920 / 00551a30; descriptive names only.
+extern std::string makeAssetPath(const char*);
+extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
+extern RBX::TextureProxyBase* createStripTexture(G3D::TextureManager*, const std::string&);
+
+namespace RBX
+{
+	namespace ViewNew
+	{
+		MaterialFactory::MaterialFactory(G3D::TextureManager* textureManager)
+		{
+			surfacesTexture = createPartTexture(textureManager, makeAssetPath("textures\\surfaces.png"), true);
+			fileMeshTexture = createPartTexture(textureManager, makeAssetPath("textures\\JohnTex.png"), false);
+			megaTexture = createStripTexture(textureManager, makeAssetPath("textures\\SurfacesStrip.png"));
+		}
+	}
+}
+
+void RBX::ViewNew::ViewRbxGfx::updateLighting(Ogre::VisualEngine* engine)
+{
+	if (lightingValid)
+		return;
+	Lighting* lighting = ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get()));
+	if (!lighting->hasSky)
+		engine->sceneManager->setSkyBox(false, "", 5000.0f);
+	else if (!skyValid)
+	{
+		try
+		{
+			updateSkybox(engine);
+			skyValid = true;
+		}
+		catch (Ogre::Exception& error)
+		{
+			// Original catch reads the base description without virtual dispatch.
+			StandardOut::singleton()->print(
+			    MESSAGE_ERROR, "Failed to load sky box. %s", error.Ogre::Exception::getDescription().c_str());
+		}
+		catch (...)
+		{
+			StandardOut::singleton()->print(MESSAGE_ERROR, "Failed to load sky box");
+		}
+	}
+	renderLibScene->presetLighting(G3D::ReferenceCountedPointer<G3D::Sky>(), lighting->skyParameters,
+	    lighting->ambientTop, lighting->ambientBottom);
+	RenderNew::RenderScene* scene = dynamic_cast<RenderNew::RenderScene*>(renderLibScene.get());
+	scene->colorClearValue = G3D::Color4(lighting->clearColor);
+	scene->shadowColor = G3D::Color4(lighting->shadowColor);
+	scene->colorShiftTop = G3D::Color3(lighting->colorShiftTop);
+	scene->colorShiftBottom = G3D::Color3(lighting->colorShiftBottom);
+	scene->brightness = lighting->brightness;
+	scene->ambient = G3D::Color3(lighting->ambient);
+	scene->lightingTerm0 = G3D::Vector3(lighting->mainDiffuse.r, lighting->mainDiffuse.g, lighting->mainDiffuse.b);
+	scene->lightingTerm1 = G3D::Vector3(lighting->mainSpecular.r, lighting->mainSpecular.g, lighting->mainSpecular.b);
+	scene->lightingTerm2 = G3D::Vector3(lighting->fillDiffuse.r, lighting->fillDiffuse.g, lighting->fillDiffuse.b);
+	scene->lightingTerm3 = G3D::Vector3(lighting->fillSpecular.r, lighting->fillSpecular.g, lighting->fillSpecular.b);
+	scene->lightingTerm4 = G3D::Vector3(lighting->fillScale.r, lighting->fillScale.g, lighting->fillScale.b);
+	if (!static_cast<Ogre::RbxSceneManager*>(engine->sceneManager)->mRbxSky.isNull())
+		static_cast<Ogre::RbxSceneManager*>(engine->sceneManager)
+		    ->mRbxSky->setLighting(engine, lighting->skyParameters);
+	lightingValid = true;
+}
+
+#line 1 ".\\G3Dcpp\\GImage.cpp"
+/**
+  @file GImage.cpp
+  @author Morgan McGuire, morgan@graphics3d.com
+  @created 2002-05-27
+  @edited  2006-02-10
+ */
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+namespace G3D {
+
+// GImage::flipRGBAVertical and GImage::convertToRGB: duplicates; the linked definitions come from
+// the gimage.cpp unit (Unit_0050eef0.obj). Cut 12-13 (owner option a).
+
+}
+
+// 2008-06 native rows of the reflection-signal instances of Network/Replicator.cpp inside 004b0000..004bc000
+//.  here.
+//
+// The Replicator unit instantiates two signal signatures (original RTTI): void() (TSignalInstance vtable 00824b8c,
+// boost::any::holder<function<void()> > vtable 00824b7c) and void(std::string, bool) (TSignalInstance 00824ba4,
+// holder 00824b94; SignalDesc<Replicator, void(std::string, bool)> vtable 00824c98). Rows built here:
+//   * boost::any::holder<function<Sig> >: constructor 004b1940 / 004b1dc0, type() 004b19a0 / 004b1e20,
+//     clone() 004b19b0 / 004b1e30; boost::any::any(const function<Sig>&) 004b1aa0 / 004b1f20;
+//   * boost::signal0 / signal2 ::connect(slot) 004b1b00 / 004b1f80;
+//   * TSignalDesc<void(std::string, bool)>: TSignalInstance constructor 004b20e0, newSignalInstance 004b2150
+//     (the void() pair 004b1c60 / 004b1d50 is counted by humanoid2008);
+//   * SignalDescImpl<0, void()>::fire 004b5f40, SignalDescImpl<2, void(std::string, bool)>::fire 004b6040 and the
+//     signal2 slot_call_iterator caller 004b4fb0.
+
+// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+
+// Original 004db4f0 (destructor). suppressSkybox 004d9c90 is defined (exact) in RenderSceneViewRbxGfx2008.cpp.
+
+namespace RBX { namespace ViewNew {
+ViewRbxGfx::~ViewRbxGfx()
+{
+    sceneManager->clear();
+    renderLibScene.reset();
+    materialFactory.reset();
+    textureManager.reset();
+    ServiceProvider::find<Lighting>(dataModel.get()); // 004db574..004db578: call 004b3380 (find; it calls findServiceByClassName 00572a90, and create 004b3870 calls it)
+    CylinderAlongXMesh::flushCache();
+    SphereMesh::flushCache();
+    PBBMesh::flushCache();
+    BrickMesh::flushCache();
+    WedgeMesh::flushCache();
+    HeadMesh::flushCache();
+    TorsoMesh::flushCache();
+}
+} }
+
+template class boost::any::holder<boost::function<void()> >;
+template class boost::any::holder<boost::function<void(std::string, bool)> >;
+template class RBX::Reflection::TSignalDesc<void()>;
+template class RBX::Reflection::TSignalDesc<void(std::string, bool)>;
+template class RBX::Reflection::SignalDescImpl<0, void()>;
+template class RBX::Reflection::SignalDescImpl<2, void(std::string, bool)>;
+template class boost::function2<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool,std::allocator<void> >;
+template class boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool),std::allocator<void> >;
+template class boost::signal0<void,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(void),std::allocator<void> > >;
+template class boost::signal2<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool),std::allocator<void> > >;
