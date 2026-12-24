@@ -197,8 +197,6 @@ client_app_gui_shared_ptr_at.cpp.obj
 client_app_humanoid_FallingDown.cpp.obj
 client_app_humanoid_GettingUp.cpp.obj
 client_app_humanoid_HumanoidCamera.cpp.obj
-client_app_humanoid_HumanoidMaxHealthProp.cpp.obj
-client_app_humanoid_HumanoidPropCtors.cpp.obj
 client_app_humanoid_HumanoidState.cpp.obj
 client_app_humanoid_HumanoidState_detectClimb.cpp.obj
 client_app_humanoid_HumanoidStates1Leaves.cpp.obj
@@ -650,7 +648,6 @@ client_app_v8datamodel_StatsCreateChildItems.cpp.obj
 client_app_v8datamodel_statsFPS.cpp.obj
 client_app_v8datamodel_StatsViewGetters.cpp.obj
 client_app_v8datamodel_Surface.cpp.obj
-client_app_v8datamodel_SurfaceEnumPropDescriptor_setIndexValueExtraA.cpp.obj
 client_app_v8datamodel_SurfaceToolSiblings.cpp.obj
 client_app_v8datamodel_SurfaceVisitors.cpp.obj
 client_app_v8datamodel_Surfaces__005ed620.cpp.obj
