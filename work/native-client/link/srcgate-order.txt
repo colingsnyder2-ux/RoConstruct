@@ -341,7 +341,6 @@ client_app_util_StaticNames.cpp.obj
 client_rbxview_Part_updateMesh.cpp.obj
 client_network_PeerUpdate.cpp.obj
 client_network_raknet30_source_PluginInterface_ctor.cpp.obj
-client_app_v8kernel_Constants_worldStepsPerSec.cpp.obj
 libraries_scintilla_CTempBufferMethods.cpp.obj
 client_app_v8datamodel_R2_RunServiceDescriptor.cpp.obj
 client_app_reflection_RefPropDescriptor.cpp.obj
@@ -480,8 +479,6 @@ client_win_CRobloxWndDoRender.cpp.obj
 client_win_CSelectionCaption.cpp.obj
 client_app_v8datamodel_CWorkspaceSelection.cpp.obj
 client_app_v8datamodel_Camera.cpp.obj
-client_app_v8datamodel_CameraMoveWithKeys.cpp.obj
-client_app_v8datamodel_Camera_getCameraOwner.cpp.obj
 client_app_v8datamodel_ChangeHistoryService.cpp.obj
 client_app_v8datamodel_ChangeHistorySlotCtors.cpp.obj
 client_app_v8datamodel_CharacterAppearance.cpp.obj
