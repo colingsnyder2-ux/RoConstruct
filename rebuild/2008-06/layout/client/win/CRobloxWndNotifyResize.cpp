@@ -1,27 +1,13 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxView.h"
 #include <G3D/Rect2D.h>
+#include "GLG3D/RenderDevice.h"
 
 // INFERRED: no G3D header was reachable, so the G3D types the target uses are
 // declared locally. Only the signatures needed for the mangled names to match
 // are given.
 namespace G3D
 {
-
-	class RenderDevice
-	{
-	public:
-		void notifyResize(int w, int h);
-		int height() const;
-		int width() const;
-		void setViewport(const Rect2D& r);
-	};
-
-	class GLCaps
-	{
-	public:
-		static const std::string& renderer();
-	};
 
 	bool beginsWith(const std::string& test, const std::string& pattern);
 

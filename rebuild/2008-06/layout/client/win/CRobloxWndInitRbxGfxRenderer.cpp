@@ -4,27 +4,18 @@
 #include "v8datamodel/DataModel.h"
 #include "GLG3D/RenderDevice.h"
 #include "v8datamodel/GlobalSettings.h"
+#include "OgreRbx/VisualEngine2008.h"
+#include "v8datamodel/DebugSettings.h"
 
 // INFERRED: Ogre imports declared locally (VisualEngine2008.h needs OgrePrerequisites.h, not on the include path).
 namespace Ogre
 {
-	class VisualEngine
-	{
-	public:
-		VisualEngine();
-		void initialize(int api, HWND hwnd, int width, int height, int antialiasMode, std::string logFile);
-	};
 
 	class ColourValue
 	{
 	public:
 		float r, g, b, a;
 	}; // class, not struct: Ogre exports mangle it as V (ABVColourValue)
-
-	struct StringUtil
-	{
-		static __declspec(dllimport) bool match(const std::string& str, const std::string& pattern, bool caseSensitive);
-	};
 
 	struct Animation
 	{
@@ -78,12 +69,6 @@ namespace RBX
 {
 	extern bool shadowsEnabled; // 0096de64 (the draft called it RBX::shadowsEnabled)
 	extern const char sDebugSettings[];
-
-	class DebugSettings
-	{
-	public:
-		std::string gfxcard() const;
-	};
 
 }
 

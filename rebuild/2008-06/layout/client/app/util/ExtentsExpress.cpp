@@ -1,58 +1,11 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <limits>
 #include <algorithm>
+#include <G3D/Vector3.h>
+#include <G3D/Matrix3.h>
 
 namespace G3D
 {
-	template<class T>
-	inline T min(const T& x, const T& y)
-	{
-		return std::min<T>(x, y);
-	}
-
-	template<class T>
-	inline T max(const T& x, const T& y)
-	{
-		return std::max<T>(x, y);
-	}
-
-	class Vector3
-	{
-	public:
-		float x, y, z;
-
-		Vector3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-		Vector3(float fX, float fY, float fZ) : x(fX), y(fY), z(fZ) {}
-
-		Vector3(const Vector3& V) : x(V.x), y(V.y), z(V.z) {}
-
-		Vector3& operator=(const Vector3& r)
-		{
-			x = r.x;
-			y = r.y;
-			z = r.z;
-			return *this;
-		}
-
-		const float& operator[](int i) const { return ((float*)this)[i]; }
-
-		float& operator[](int i) { return ((float*)this)[i]; }
-
-		Vector3 min(const Vector3& v) const { return Vector3(G3D::min(v.x, x), G3D::min(v.y, y), G3D::min(v.z, z)); }
-
-		Vector3 max(const Vector3& v) const { return Vector3(G3D::max(v.x, x), G3D::max(v.y, y), G3D::max(v.z, z)); }
-	};
-
-	class Matrix3
-	{
-	public:
-		float elt[3][3];
-
-		float* operator[](int iRow) { return (float*)&elt[iRow][0]; }
-
-		const float* operator[](int iRow) const { return (const float*)&elt[iRow][0]; }
-	};
 
 	class CoordinateFrame
 	{

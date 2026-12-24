@@ -3,15 +3,10 @@
 #include "v8kernel/Cofm.h"
 #include "humanoid/HumanoidState.h"
 #include "util/Velocity.h"
+#include "v8world/Primitive2008.h"
 
 namespace RBX
 {
-
-	struct PV
-	{
-		G3D::CoordinateFrame position;
-		Velocity velocity;
-	};
 
 	struct SimBody
 	{
@@ -63,18 +58,6 @@ namespace RBX
 		}
 
 		Body* getRoot() const { return root; }
-	};
-
-	struct Primitive
-	{
-		char opaque[0xa0];
-		Body* body;
-		char opaquea4[12];
-		float friction;
-
-		Body* getBody() const { return body; }
-
-		float getFriction() const { return friction; }
 	};
 
 	struct Humanoid

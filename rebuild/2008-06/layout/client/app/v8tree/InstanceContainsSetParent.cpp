@@ -1,142 +1,11 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <algorithm>
 #include "util/Association.h"
+#include "util/Utilities.h"
+#include "util/Guid.h"
 
 namespace boost
 {
-	namespace detail
-	{
-		struct sp_counted_base
-		{
-			sp_counted_base() : use_count_(1), weak_count_(1) {}
-
-			virtual ~sp_counted_base() {}
-
-			virtual void dispose() = 0;
-
-			virtual void destroy() { delete this; }
-
-			long use_count_, weak_count_;
-
-			void weak_release()
-			{
-				if (_InterlockedDecrement(&weak_count_) == 0)
-					destroy();
-			}
-
-			void release()
-			{
-				if (_InterlockedDecrement(&use_count_) == 0)
-				{
-					dispose();
-					weak_release();
-				}
-			}
-		};
-
-		template<class Y>
-		struct sp_counted_impl_p : sp_counted_base
-		{
-			Y* pointer;
-
-			explicit sp_counted_impl_p(Y* p) : pointer(p) {}
-
-			void dispose() { delete pointer; }
-		};
-
-		struct shared_count
-		{
-			sp_counted_base* pi_;
-
-			shared_count() : pi_(0) {}
-
-			shared_count& operator=(const shared_count& r)
-			{
-				sp_counted_base* tmp = r.pi_;
-				if (tmp != pi_)
-				{
-					if (tmp)
-						_InterlockedIncrement(&tmp->use_count_);
-					if (pi_)
-						pi_->release();
-					pi_ = tmp;
-				}
-				return *this;
-			}
-
-			void swap(shared_count& r)
-			{
-				sp_counted_base* tmp = r.pi_;
-				r.pi_ = pi_;
-				pi_ = tmp;
-			}
-
-			shared_count(const shared_count& r) : pi_(r.pi_)
-			{
-				if (pi_)
-					_InterlockedIncrement(&pi_->use_count_);
-			}
-
-			~shared_count()
-			{
-				if (pi_)
-					pi_->release();
-			}
-		};
-
-		inline void sp_enable_shared_from_this(const shared_count&, ...) {}
-	}
-
-	template<class T>
-	class shared_ptr
-	{
-	public:
-		T* px;
-		detail::shared_count pn;
-
-		shared_ptr() : px(0), pn() {}
-
-		shared_ptr& operator=(const shared_ptr& r)
-		{
-			px = r.px;
-			pn = r.pn;
-			return *this;
-		}
-
-		void swap(shared_ptr& r)
-		{
-			std::swap(px, r.px);
-			pn.swap(r.pn);
-		}
-
-		void reset() { shared_ptr().swap(*this); }
-
-		typedef T* shared_ptr::* unspecified_bool_type;
-
-		operator unspecified_bool_type() const { return px == 0 ? 0 : &shared_ptr::px; }
-
-		__declspec(noinline) shared_ptr(const shared_ptr& r) : px(r.px), pn(r.pn) {}
-
-		template<class Y>
-		shared_ptr(const shared_ptr<Y>& r) : px(r.px),
-		                                     pn(r.pn)
-		{
-		}
-
-		T* get() const { return px; }
-
-		T* operator->() const { return px; }
-	};
-
-	template<class T, class U>
-	bool operator==(const shared_ptr<T>& a, const shared_ptr<U>& b)
-	{
-		return a.get() == b.get();
-	}
-
-	struct noncopyable
-	{
-	};
 
 	template<class T>
 	struct weak_ptr
@@ -165,12 +34,6 @@ namespace RBX
 	struct XmlElement;
 	struct IReferenceBinder;
 	struct ServiceProvider;
-
-	struct Guid : boost::noncopyable
-	{
-		const Name* scope;
-		int index;
-	};
 
 	template<class T>
 	struct GuidItem
@@ -305,19 +168,6 @@ namespace RBX
 		Instance* const newParent;
 
 		AncestorChanged(Instance* c, Instance* o, Instance* n) : child(c), oldParent(o), newParent(n) {}
-	};
-
-	template<class T>
-	struct CopyOnWrite : boost::noncopyable
-	{
-		boost::shared_ptr<T> object;
-
-		operator typename boost::shared_ptr<T>::unspecified_bool_type() const { return object; }
-
-		const T* operator->() const { return object.get(); }
-
-		boost::shared_ptr<T>& write();
-		void reset();
 	};
 
 	class Instance : GuidItem<Instance>,

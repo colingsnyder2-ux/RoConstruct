@@ -2,6 +2,7 @@
 #include <intrin.h>
 #include <string>
 #include <memory>
+#include "ViewBase.h"
 
 struct HWND__;
 typedef HWND__* HWND;
@@ -67,93 +68,6 @@ namespace ATL
 
 namespace boost
 {
-	namespace detail
-	{
-		class sp_counted_base
-		{
-		public:
-			virtual ~sp_counted_base() {}
-
-			virtual void dispose() = 0;
-
-			virtual void destroy() { delete this; }
-
-			void add_ref_copy() { _InterlockedIncrement(&use_count_); }
-
-			void release()
-			{
-				if (_InterlockedDecrement(&use_count_) == 0)
-				{
-					dispose();
-					weak_release();
-				}
-			}
-
-			void weak_release()
-			{
-				if (_InterlockedDecrement(&weak_count_) == 0)
-					destroy();
-			}
-
-			long use_count_;
-			long weak_count_;
-		};
-
-		class shared_count
-		{
-		public:
-			sp_counted_base* pi_;
-
-			shared_count() : pi_(0) {}
-
-			shared_count(const shared_count& r) : pi_(r.pi_)
-			{
-				if (pi_ != 0)
-					pi_->add_ref_copy();
-			}
-
-			~shared_count()
-			{
-				if (pi_ != 0)
-					pi_->release();
-			}
-
-			shared_count& operator=(const shared_count& r);
-		};
-	}
-
-	template<class T>
-	class shared_ptr
-	{
-	public:
-		typedef T* shared_ptr::* unspecified_bool_type;
-		T* px;
-		detail::shared_count pn;
-
-		shared_ptr() : px(0), pn() {}
-
-		template<class Y>
-		shared_ptr(const shared_ptr<Y>& r) : px(r.px),
-		                                     pn(r.pn)
-		{
-		}
-
-		template<class Y>
-		shared_ptr& operator=(const shared_ptr<Y>& r)
-		{
-			px = r.px;
-			pn = r.pn;
-			return *this;
-		}
-
-		void reset();
-
-		T* operator->() const { return px; }
-
-		T* get() const { return px; }
-
-		operator unspecified_bool_type() const { return px == 0 ? 0 : &shared_ptr::px; }
-	};
 
 	template<class T>
 	class scoped_ptr
@@ -368,19 +282,6 @@ namespace RBX
 	public:
 		static GameSettings& singleton();
 		void apply(bool b);
-	};
-
-	class ViewBase
-	{
-	public:
-		virtual ~ViewBase();
-		virtual void v1();
-		virtual void v2();
-		virtual void v3();
-		virtual void v4();
-		virtual void v5();
-		virtual void v6();
-		virtual RenderStats& getRenderStats() = 0;
 	};
 
 	class NativeDocument : public IUnknown

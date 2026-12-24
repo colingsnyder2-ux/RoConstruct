@@ -1,32 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <GL/gl.h>
 #include <G3D/Log.h>
-
-namespace G3D
-{
-	class GWindow
-	{
-	public:
-		virtual void v00();
-	};
-
-	class GLCaps
-	{
-	public:
-		static const std::string& renderer();
-	};
-
-	class RenderDevice
-	{
-	public:
-		char data[0x8b0];
-		RenderDevice();
-		~RenderDevice();
-		bool init(GWindow* window, Log* log);
-		void setSwapBuffersAutomatically(bool b);
-		void enableAlphaWrite();
-	};
-}
+#include "GLG3D/RenderDevice.h"
 
 static G3D::GWindow* g_currentWindow_0045ba90 = 0;
 static bool g_renderDeviceCreated_0045ba90 = false;

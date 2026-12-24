@@ -4,6 +4,7 @@
 #include <G3D/ReferenceCount.h>
 #include <G3D/Color4.h>
 #include <G3D/CoordinateFrame.h>
+#include "util/standardout.h"
 
 namespace G3D
 {
@@ -52,20 +53,6 @@ namespace RBX
 {
 	using G3D::LightingParameters;
 
-	enum MessageType
-	{
-		MESSAGE_OUTPUT,
-		MESSAGE_INFO,
-		MESSAGE_WARNING,
-		MESSAGE_ERROR
-	};
-
-	class StandardOut
-	{
-	public:
-		static boost::shared_ptr<StandardOut> singleton();
-		void __cdecl print(MessageType type, const char* format, ...);
-	};
 	class SkyParameters;
 
 	class Sky : public G3D::ReferenceCountedObject

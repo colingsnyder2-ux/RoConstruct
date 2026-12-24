@@ -1,6 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/HitTestFilter.h"
 #include <G3D/Vector3.h>
+#include <G3D/Ray.h>
 
 extern void alignedFree(void*);
 
@@ -37,16 +38,6 @@ namespace G3D
 		void resize(int n, bool shrinkIfNecessary);
 	};
 
-	class Ray
-	{
-	public:
-		virtual void dummy();
-		Vector3 origin;
-		Vector3 direction;
-		Ray unit() const;
-
-		~Ray() {}
-	};
 }
 
 using namespace G3D;

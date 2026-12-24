@@ -3,23 +3,11 @@
 #include <set>
 #include <intrin.h>
 #include <G3D/Vector2.h>
+#include "util/ContentId.h"
+#include <G3D/Vector3.h>
 
 namespace boost
 {
-	namespace noncopyable_
-	{
-		class noncopyable
-		{
-		protected:
-			noncopyable() {}
-
-			~noncopyable() {}
-
-		private:
-			noncopyable(const noncopyable&);
-			const noncopyable& operator=(const noncopyable&);
-		};
-	}
 
 	typedef noncopyable_::noncopyable noncopyable;
 
@@ -407,14 +395,6 @@ namespace RBX
 {
 	class Name;
 
-	class ContentId
-	{
-		std::string id;
-		const Name* mimeTypePtr;
-
-	public:
-		ContentId(const std::string&);
-	};
 	template<class T>
 	boost::shared_ptr<T> shared_from(T*);
 	RunService* findAppearanceRunService(const Instance*);           //004651c0
@@ -515,13 +495,6 @@ typedef char appearance_countbase_size[sizeof(boost::detail::sp_counted_base) ==
 
 namespace G3D
 {
-
-	class Vector3
-	{
-	public:
-		float x, y, z;
-		Vector2 xz() const;
-	};
 
 	class CoordinateFrame
 	{

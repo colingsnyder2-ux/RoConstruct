@@ -7,6 +7,7 @@
 #include "v8tree/Instance.h"
 #include "v8tree/VerbContainer.h"
 #include "util/UIEvent.h"
+#include "gui/GuiEvent.h"
 
 namespace RBX
 {
@@ -24,32 +25,6 @@ namespace RBX
 		virtual bool isEnabled() const;
 		virtual bool isChecked() const;
 		virtual void doIt(IDataState*) = 0;
-	};
-
-	class GuiResponse
-	{
-		enum ResponseType
-		{
-			NOT_USED,
-			USED,
-			USED_AND_FINISHED
-		};
-
-		ResponseType response;
-		void* target;
-
-		GuiResponse(ResponseType response) : response(response), target(0) {}
-
-	public:
-		static GuiResponse notUsed() { return GuiResponse(NOT_USED); }
-
-		static GuiResponse used() { return GuiResponse(USED); }
-	};
-
-	class GuiEvent : public UIEvent
-	{
-	public:
-		void* iDataState;
 	};
 
 	namespace Network

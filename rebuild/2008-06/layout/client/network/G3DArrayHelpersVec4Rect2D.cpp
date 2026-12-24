@@ -1,4 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "v8datamodel/Value.h"
 // INFERRED: G3D-style Array<Vector4> append(const T&) with aliasing guard; layout {data,size,capacity}.
 
 struct Vec4
@@ -189,46 +190,11 @@ extern "C" void* fn_00492e00(Src* node)
 #include <boost/shared_ptr.hpp>
 
 // INFERRED: minimal stand-in for boost::any; only the templated operator= is needed.
-namespace boost
-{
-	class any
-	{
-	public:
-		template<class T>
-		any& operator=(const T& rhs);
-		void* content;
-	};
-}
 
 namespace RBX
 {
 	class Instance;
 
-	namespace Reflection
-	{
-		class Type
-		{
-		public:
-			template<class T>
-			static const Type& singleton();
-		};
-
-		struct Value
-		{
-			const Type* type;
-			boost::any value;
-			template<class T>
-			T& convert();
-
-			// INFERRED: inline setter storing type then value
-			template<class T>
-			void set(const T& v)
-			{
-				type = &Type::singleton<T>();
-				value = v;
-			}
-		};
-	}
 }
 
 using RBX::Instance;
