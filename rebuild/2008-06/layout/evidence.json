@@ -30103,23 +30103,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/CleanStageEdgeHandlers.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_005cdbf0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007ff1c0.cpp",
-   "rebuild/2008-06/native-classes/CleanStageRecovery_0064a420.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00607f90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0055d670.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0055edd0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00560f00.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005613b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00562670.cpp",
-   "rebuild/2008-06/native-classes/CleanStage2008.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/kernel-stages"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8world/ContactManagerGetFastHit.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0060d2d0.cpp",
   "build": {
@@ -31947,5 +31930,22 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/app/v8world/CleanStage.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_005cdbf0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007ff1c0.cpp",
+   "rebuild/2008-06/native-classes/CleanStageRecovery_0064a420.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00607f90.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0055d670.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0055edd0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00560f00.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005613b0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00562670.cpp",
+   "rebuild/2008-06/native-classes/CleanStage2008.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/kernel-stages"
+  }
  }
 }
