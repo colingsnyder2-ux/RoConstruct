@@ -10,7 +10,6 @@ client_app_humanoid_Balancing.cpp.obj
 client_app_v8datamodel_BodyGyroComputeBalance.cpp.obj
 client_app_v8datamodel_BodyPositionComputeForce.cpp.obj
 client_network_BrickMapInsert.cpp.obj
-client_rbxview_ViewRbxGfxOnWorkspaceDescendentAdded.cpp.obj
 client_rbxview_AtomicInt32Decrement.cpp.obj
 libraries_xtp_RobloxBuild_Common_XTPEnumFontFamExProc.cpp.obj
 client_rendering_appdraw_AdornRbxGfxExplosion.cpp.obj
@@ -31,7 +30,6 @@ client_rbxview_ViewG3DUpdateLighting.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DRenderDevice.cpp.obj
 client_win_CRobloxTreeCtrl.cpp.obj
 client_win_CRobloxDocMethods.cpp.obj
-client_app_v8datamodel_MachineConfiguration.cpp.obj
 libraries_boost_libs_thread_src_once.cpp.obj
 client_network_raknet30_source_BitStream.cpp.obj
 client_app_humanoid_Humanoid.cpp.obj
@@ -231,10 +229,8 @@ client_app_tool_PartDragTool.cpp.obj
 client_app_tool_ServiceProviderClassIndexFind.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
 client_app_tool_TargetApply.cpp.obj
-client_rbxview_ReportViewException.cpp.obj
 client_network_PlayerAppearance.cpp.obj
 client_app_v8datamodel_DataModelSettings.cpp.obj
-client_app_v8tree_SpCountedBaseControl.cpp.obj
 client_rbxview_QueryClickDetectors.cpp.obj
 client_app_util_MovingNoPhysicsBaseOnStep.cpp.obj
 libraries_mfc_atl_atlmfc_src_atl_AtlThrowImpl.cpp.obj
@@ -304,7 +300,6 @@ client_app_v8datamodel_LuaPush.cpp.obj
 client_win_MetadataMemberLookup.cpp.obj
 client_app_util_FileVersionInfo.cpp.obj
 client_app_v8datamodel_NamMapDtor.cpp.obj
-client_win_CRbxDocTemplate.cpp.obj
 client_win_AppStartupState.cpp.obj
 client_app_util_ClassNameStrings.cpp.obj
 client_win_CrashReportState.cpp.obj
@@ -324,7 +319,6 @@ client_app_tool_FindRayQuery.cpp.obj
 client_app_v8datamodel_HolderMethods.cpp.obj
 client_app_v8datamodel_DestroyStringImpl.cpp.obj
 client_rendering_rbxogre_VideoMemoryData.cpp.obj
-client_app_util_StaticNames.cpp.obj
 client_rbxview_PartUpdateMesh.cpp.obj
 client_network_PeerUpdate.cpp.obj
 client_network_raknet30_source_PluginInterface_ctor.cpp.obj
@@ -375,9 +369,7 @@ client_app_util_CRobloxWndSetDataModel.cpp.obj
 client_app_util_Color.cpp.obj
 client_app_util_ContentProviderWorkerBinding.cpp.obj
 client_app_v8datamodel_ValueDtor.cpp.obj
-client_app_util_ContentRequestLifetime.cpp.obj
 client_app_util_Debug.cpp.obj
-client_app_util_DocumentException.cpp.obj
 client_app_util_Face.cpp.obj
 client_app_util_Function.cpp.obj
 client_app_util_GuiContentProviderState.cpp.obj
@@ -388,11 +380,9 @@ client_app_util_SetCodePage.cpp.obj
 client_app_util_HttpWinHttp.cpp.obj
 client_app_util_HttpRequest.cpp.obj
 client_app_humanoid_MovingNoPhysicsBase.cpp.obj
-client_app_util_ImageContentRegistration.cpp.obj
 client_app_util_IndexBox.cpp.obj
 client_app_util_IsDenormal.cpp.obj
 client_app_util_IostreamsCopyImplReferenceWrapper.cpp.obj
-client_app_util_LDraw2Lua.cpp.obj
 client_app_util_LDrawModel.cpp.obj
 client_app_util_HttpNegotiationNegotiate.cpp.obj
 client_app_util_Log.cpp.obj
@@ -410,13 +400,11 @@ client_app_util_RaiseRange.cpp.obj
 client_app_util_Rect.cpp.obj
 client_app_util_RunServiceTemplates.cpp.obj
 client_app_v8tree_ServiceChangeHistory.cpp.obj
-client_app_util_SlingshotBallistic.cpp.obj
 client_app_util_Sound.cpp.obj
 client_app_util_SoundReflection.cpp.obj
 client_app_util_SoundServiceStatsItemCtor.cpp.obj
 client_app_util_Sound_2.cpp.obj
 client_app_util_CreateObject.cpp.obj
-client_app_util_Soundscape.cpp.obj
 client_app_v8datamodel_Sparkles.cpp.obj
 client_app_util_StandardOutSingleton.cpp.obj
 client_app_util_ThreadName.cpp.obj
@@ -432,7 +420,6 @@ libraries_zlib_zutil.cpp.obj
 client_app_util_StdMapContentIdCachedContentBuynode.cpp.obj
 client_app_util_ExternalDeviceCloserDtor.cpp.obj
 client_app_util_TypedStatsItemStopwatch.cpp.obj
-client_app_util_InitLocalScope.cpp.obj
 client_app_util_LastValueOperator.cpp.obj
 client_win_CSelectionPropGrid.cpp.obj
 client_app_v8datamodel_SharedPtrTimerServiceDtor.cpp.obj
@@ -459,7 +446,6 @@ client_app_v8datamodel_ClickDetector.cpp.obj
 client_app_v8datamodel_ClothingThunks.cpp.obj
 client_app_v8datamodel_CollectDragParts.cpp.obj
 client_app_v8datamodel_Commands.cpp.obj
-client_app_v8datamodel_ControllerCommands.cpp.obj
 client_app_v8datamodel_ControllerInputTypeValueGenericConvert.cpp.obj
 client_app_v8datamodel_CustomMesh.cpp.obj
 client_app_v8datamodel_DataModelStep.cpp.obj
@@ -491,7 +477,6 @@ client_app_v8datamodel_ReflectionStaticInit.cpp.obj
 client_app_v8datamodel_GeometryService.cpp.obj
 client_app_v8datamodel_GetFolderPath.cpp.obj
 client_app_v8datamodel_GlobalSettings.cpp.obj
-client_app_v8datamodel_GroupSelectionVerb.cpp.obj
 client_app_v8datamodel_GuiBuilder.cpp.obj
 client_app_v8datamodel_Gyro.cpp.obj
 client_app_v8datamodel_Hopper.cpp.obj
@@ -512,13 +497,10 @@ client_app_v8datamodel_ModelSetFrontTool.cpp.obj
 client_app_v8datamodel_Motor.cpp.obj
 client_app_v8datamodel_Mouse.cpp.obj
 client_app_v8datamodel_MouseCommand.cpp.obj
-client_app_v8datamodel_MoveDownSelectionVerb.cpp.obj
-client_app_v8datamodel_MoveUpSelectionVerb.cpp.obj
 client_app_v8datamodel_ExplosionBlast.cpp.obj
 client_app_util_NotifierRaise.cpp.obj
 client_app_v8datamodel_ClassRegistration.cpp.obj
 client_app_v8datamodel_PartByLocalCharacterFilterResult.cpp.obj
-client_app_v8datamodel_PartChunk.cpp.obj
 client_app_v8datamodel_PartInstance.cpp.obj
 client_app_v8datamodel_PartTool.cpp.obj
 client_app_v8datamodel_PhysicsSenderPartItemUpdate.cpp.obj
@@ -533,7 +515,6 @@ client_app_v8datamodel_RefPropDescriptorBatchB.cpp.obj
 client_app_tool_ResizeTool.cpp.obj
 client_app_v8datamodel_RocketTool.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
-client_app_v8datamodel_RotateAxisCommand.cpp.obj
 client_app_v8datamodel_RunServiceIdleCpu.cpp.obj
 client_app_v8datamodel_SafeChat.cpp.obj
 client_app_v8datamodel_ScriptMouseCommand.cpp.obj
@@ -545,7 +526,6 @@ client_app_v8tree_ServiceProviderSpawnCreate.cpp.obj
 client_app_v8tree_ServiceProviderMethods.cpp.obj
 client_app_tool_ShootTool.cpp.obj
 client_app_v8datamodel_SlingshotTool.cpp.obj
-client_app_v8datamodel_SnapSelectionVerb.cpp.obj
 client_app_v8datamodel_SoundPartJoints.cpp.obj
 client_app_v8datamodel_SpawnLocation.cpp.obj
 client_app_v8datamodel_SpecialShape.cpp.obj
@@ -554,7 +534,6 @@ client_app_v8datamodel_StatsCreateChildItems.cpp.obj
 client_app_v8datamodel_StatsViewGetters.cpp.obj
 client_app_v8datamodel_Surface.cpp.obj
 client_app_v8datamodel_SurfaceToolSiblings.cpp.obj
-client_app_v8datamodel_SurfaceVisitors.cpp.obj
 client_app_v8datamodel_Surfaces__005ed620.cpp.obj
 client_app_v8datamodel_Surfaces__005ed690.cpp.obj
 client_app_v8datamodel_TPDDouble.cpp.obj
@@ -567,8 +546,6 @@ client_app_v8datamodel_Tool.cpp.obj
 client_app_v8datamodel_ToolMouseCommand.cpp.obj
 client_app_v8datamodel_ToolDropAll.cpp.obj
 client_app_v8datamodel_ToolsPart.cpp.obj
-client_app_v8datamodel_UngroupOperation.cpp.obj
-client_app_v8datamodel_UngroupSelectionVerb.cpp.obj
 client_app_v8datamodel_UserController.cpp.obj
 client_app_v8datamodel_NavKeys.cpp.obj
 client_app_v8datamodel_StatsItemGet.cpp.obj
@@ -577,7 +554,6 @@ client_app_v8datamodel_ValueDouble.cpp.obj
 client_app_v8datamodel_VehicleSeatReturnFalse.cpp.obj
 client_app_v8datamodel_ViewNewSurface.cpp.obj
 client_app_v8datamodel_Visit.cpp.obj
-client_app_v8datamodel_WeldSelectionVerb.cpp.obj
 client_app_v8datamodel_WeldSnapActions.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
 client_app_v8datamodel_WorldServiceFactories.cpp.obj
@@ -610,7 +586,6 @@ client_app_v8kernel_StdVectorUShortPushBack.cpp.obj
 client_app_v8kernel_LinkCtorDtor.cpp.obj
 libraries_boost_libs_signals_src_signal_base.cpp.obj
 client_win_CRenderSettings.cpp.obj
-client_app_v8tree_CValueItem.cpp.obj
 client_app_v8tree_EnumProperty.cpp.obj
 client_win_ErrorUploader.cpp.obj
 client_app_v8tree_FlagStandServiceFind.cpp.obj
@@ -851,7 +826,6 @@ client_rendering_renderlib_ElementVector.cpp.obj
 client_rendering_renderlib_RenderSceneVertexList.cpp.obj
 client_rendering_renderlib_Material.cpp.obj
 client_rendering_renderlib_Mesh.cpp.obj
-client_rendering_renderlib_MeshDropShadowMesh.cpp.obj
 client_rendering_renderlib_PlayerLighting.cpp.obj
 client_rendering_renderlib_RenderBaseMeshMethods.cpp.obj
 client_rendering_renderlib_RenderMaterialNew.cpp.obj
@@ -871,7 +845,6 @@ client_app_v8datamodel_StdMapInstancePtrHistoryItem.cpp.obj
 client_app_v8kernel_Triangle.cpp.obj
 client_win_ActiveDocView.cpp.obj
 client_win_CIDEDocManagerCtor.cpp.obj
-client_win_CRbxPlayDocTemplate.cpp.obj
 client_win_BinderTemplates.cpp.obj
 client_win_BrowserExternal.cpp.obj
 client_win_BrowserView.cpp.obj
@@ -913,7 +886,6 @@ client_win_DescribedDHTMLWindow.cpp.obj
 client_win_NullDoc.cpp.obj
 client_win_ObjectBrowser.cpp.obj
 client_app_v8datamodel_FactoryProductScriptCtor.cpp.obj
-client_win_PropertyGridWriteTrial.cpp.obj
 client_win_RBXImage.cpp.obj
 client_win_Roblox.cpp.obj
 client_win_RobloxDoc.cpp.obj
@@ -926,9 +898,7 @@ client_win_ScriptItemOnInplaceButtonDown.cpp.obj
 client_win_Scriptdoc.cpp.obj
 client_win_SecureHtmlView.cpp.obj
 client_win_ThreadLogFactory.cpp.obj
-client_win_ToggleFullscreenVerb.cpp.obj
 client_win_VersionInfo.cpp.obj
-client_win_ViewCommandRouting.cpp.obj
 client_win_W5CArrayInt.cpp.obj
 client_win_StdListSignatureDescriptorItemBuynode.cpp.obj
 client_win_BoostSlotString.cpp.obj
