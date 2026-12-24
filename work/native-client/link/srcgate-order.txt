@@ -269,7 +269,6 @@ libraries_xtp_RobloxBuild_Common_CXTToolbarButtonTheme.cpp.obj
 client_app_v8datamodel_Cache.cpp.obj
 client_app_v8world_CleanStageEdgeHandlers.cpp.obj
 client_app_v8datamodel_CameraConstants.cpp.obj
-client_app_v8world_CleanStage.cpp.obj
 client_app_v8world_ClumpStage.cpp.obj
 client_app_v8world_ContactManagerHit.cpp.obj
 client_app_v8datamodel_CreateRenderDevice.cpp.obj
