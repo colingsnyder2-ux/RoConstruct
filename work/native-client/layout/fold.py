@@ -227,6 +227,18 @@ def blocks(ls):
     return out
 
 
+def leading(t):
+    """the directive block a file starts with, up to its last leading #include"""
+    ls = t.replace('\r\n', '\n').split('\n'); z = 0; d = 0
+    for i, l in enumerate(ls):
+        x = l.strip()
+        if x and not x.startswith(('//', '#')): break
+        if re.match(r'#\s*if', x): d += 1
+        if re.match(r'#\s*endif', x): d -= 1
+        if (INC.match(l) or x.startswith('#')) and d == 0: z = i + 1
+    return '\n'.join(ls[:z]) + '\n' if z else ''
+
+
 INC = re.compile(r'\s*#\s*include\b')
 key = lambda l: re.sub(r'\s+', '', l.split('//')[0]).casefold()
 
@@ -328,25 +340,35 @@ def prefer_from(C, home, ti, fi, fl):
 def repair(C, home, ti, fi, fl, order, tries=8):
     """compile; while the only problem is something declared twice, drop FROM's copy (an include or a declaration) and retry.
     The byte compare afterwards is what makes this safe."""
-    skip, err = set(), ''; body_drop = set(); f = fi.replace('\r\n', '\n').split('\n')
+    pre = leading(ti) if order in (0, 5) else None; skip, err = set(), ''; body_drop = set(); f = fi.replace('\r\n', '\n').split('\n')
     incl = {key(l): re.sub(r'.*[<"]([^>"]+)[>"].*', r'\1', l).replace('\\', '/').casefold() for l in f if INC.match(l)}
     for _ in range(tries):
         nt = merge_text(ti, '\n'.join(l for i, l in enumerate(f) if i not in body_drop), order, skip)
-        m, err = C(home, nt, fl)
+        m, err = C(home, nt, fl, pre)
+        if m is not None and pre: m, err = C(home, nt, fl)      # the snapshot changes a few inlining choices: it only screens errors
         if m is not None: return nt, m, ''
-        done = False; nl = nt.replace('\r\n', '\n').split('\n')
-        for x in err.splitlines():
+        done = False; nl = nt.replace('\r\n', '\n').split('\n'); live = [i for i in range(len(f)) if i not in body_drop]; S = [f[i].strip() for i in live]
+        sig = lambda ls: re.sub(r'\s+', '', ' '.join(re.sub(r'//.*', '', l) for l in ls).split('{')[0]); own = None
+        for x in err.splitlines():          # every duplicate the compiler reports, in one go
             g = re.match(r'\s*(.*?)\((\d+)\) : (?:fatal )?error (C\d+)', x)
             if not g or g[3] not in REDEF: continue
             fn = g[1].replace('\\', '/').casefold()
             if 'absorb_' in fn:
                 r = enclosing(nl, min(int(g[2]), len(nl)) - 1)
                 if not r: continue
-                t = [l.strip() for l in nl[r[0]:r[1] + 1]]; n = len(t); live = [i for i in range(len(f)) if i not in body_drop]
-                hit = next((live[k:k + n] for k in range(len(live) - n + 1) if [f[i].strip() for i in live[k:k + n]] == t), None)
-                if hit: body_drop.update(hit); done = True; break
+                t = [l.strip() for l in nl[r[0]:r[1] + 1]]; n = len(t)
+                hit = next((live[k:k + n] for k in range(len(live) - n + 1) if S[k:k + n] == t), None)
+                if not hit and '{' in ''.join(t):      # the compiler names INTO's copy: find FROM's by signature
+                    if own is None:
+                        own = {}
+                        for k in range(len(live)):
+                            if '{' in S[k]:
+                                e = enclosing(S, k)
+                                if e: own.setdefault(sig(S[e[0]:e[1] + 1]), live[e[0]:e[1] + 1])
+                    hit = own.get(sig(t)) if len(sig(t)) > 8 else None
+                if hit: body_drop.update(hit); done = True; continue
             h = [k for k, v in incl.items() if k not in skip and (fn.endswith('/' + v))]
-            if h: skip.update(h); done = True; break
+            if h: skip.update(h); done = True
         if not done:
             q = [k for k in incl if '"' in k and k not in skip]    # a nested header clashes: go without FROM's own project headers
             if any(c in err for c in REDEF) and q: skip.update(q); continue
@@ -363,15 +385,36 @@ class Compiler:
         cl._MEMO_FILE = cl.OUT / 'stat-memo.json'; cl.STAGE = SG / 'layout-stage/overlay'; assert cl.STAGE.exists()
         cl.OUT.joinpath('pch').mkdir(exist_ok=True)
         cl.RBXGS_LAST = True; s.want = set((LK / 'srcgate-pch.txt').read_text().split())
-        cl.run_cl = lambda runner, tc, args, d: runner.rebuild.run(tc, 'cl', args, d)      # one attempt: most merge tests are meant to fail
+        def run_cl(runner, tc, args, d):      # one attempt: most merge tests are meant to fail
+            pre = getattr(s.tls, 'pre', None); pch = pre and s.pch(runner, tc, args, d, pre)
+            return runner.rebuild.run(tc, 'cl', args[:-1] + ['/Zm400', '/Yu', '/Fp' + str(pch), args[-1]] if pch else args, d)
+        cl.run_cl = run_cl
         s.tls = threading.local(); ep = cl.ensure_pch
         cl.ensure_pch = lambda *a: ep(*a) if getattr(s.tls, 'on', False) else None
         s.tc = runner.selected_toolchain({}); s.ev = json.loads((L / 'evidence.json').read_text(encoding='utf-8')); s.n = 0; s.lock = threading.Lock()
 
+    def pch(s, runner, tc, args, d, pre):
+        """snapshot of a home's leading include block (90% of a compile is header parsing); shared by all workers"""
+        a = [x for x in args[:-1] if not x.startswith(('/Fo', '/Fd', '/showIncludes'))]; k = hashlib.sha1('\0'.join(a + [pre, str(Path(args[-1]).parent)]).encode('latin-1')).hexdigest()[:16]
+        q = s.cl.OUT / 'home-pch'; q.mkdir(exist_ok=True); f, ok, bad, lock = q / (k + '.pch'), q / (k + '.ok'), q / (k + '.bad'), q / (k + '.lock')
+        for _ in range(600):
+            if ok.exists(): return f
+            if bad.exists(): return None
+            try: os.close(os.open(lock, os.O_CREAT | os.O_EXCL)); break
+            except OSError: time.sleep(0.3)
+        else: return None
+        c = Path(args[-1]).parent / ('ABSORB_pch_%s.cpp' % k); c.write_bytes((pre + '#pragma hdrstop\n').encode('latin-1'))
+        try: code, _ = runner.rebuild.run(tc, 'cl', a + ['/Zm400', '/Yc', '/Fp' + str(f), '/Fo' + str(q / (k + '.obj')), '/Fd' + str(q / (k + '.pdb')), str(c)], d)
+        finally: c.unlink()
+        (ok if code == 0 else bad).write_text(''); lock.unlink(missing_ok=True); return f if code == 0 else None
+
     def flags(s, rel):
         return ((s.ev.get(EV + rel) or {}).get('build') or {}).get('flags') or s.cl.DEFAULT
 
-    def __call__(s, rel, text, flags):
+    def __call__(s, rel, text, flags, pre=None):
+        s.tls.pre = None
+        if pre and text.replace('\r\n', '\n').startswith(pre):
+            s.tls.pre = pre; text = pre + '#pragma hdrstop\n' + text.replace('\r\n', '\n')[len(pre):]
         with s.lock: s.n += 1; n = s.n
         p = (L / rel).parent / ('ABSORB_%d_%d_%s' % (os.getpid(), n, Path(rel).name)); s.tls.on = Path(rel).name in s.want
         p.write_bytes(text.encode('latin-1'))
@@ -425,6 +468,22 @@ def weak_elsewhere(n, parts):
     return WEAK[n] > sum(any(Coff.norm(x) == n for x in p) for p in parts)
 
 
+STRONG = None
+
+
+def clashes(extra):
+    """newly emitted {name: hash} that would collide at link time: another unit defines it as its own (explicit specialisation), or the
+    copies the other units emit are all different from this one (whichever object comes first would win)"""
+    global STRONG
+    if STRONG is None:
+        STRONG = (set(), collections.defaultdict(set))
+        for u in units():
+            for n, v in ofuncs(u)[0].items():
+                n = Coff.norm(n); STRONG[1][n].add(v[0])
+                if v[1] <= 1: STRONG[0].add(n)
+    return [n for n, h in extra.items() if n in STRONG[0] or n in STRONG[1] and h not in STRONG[1][n]]
+
+
 def differs(m, parts):
     """names whose definition in the merged object is not one of the originals' definitions"""
     got = m.funcs(); bad = []
@@ -435,11 +494,12 @@ def differs(m, parts):
     for n, hs in want.items():
         if n not in g and all(v[1] > 1 for p in parts for x, v in p.items() if Coff.norm(x) == n) and weak_elsewhere(n, parts): continue
         if g.get(n) not in hs: bad.append(n)
-    return bad, [n for n in g if n not in want]
+    ex = {n: h for n, h in g.items() if n not in want}
+    return bad + ['clash ' + n for n in clashes(ex)], list(ex)
 
 
 REJ = ROOT / 'out/one-build/fold/rejects.json'      # (home text, FROM text, tool revision) -> reason: a pair that failed is not compiled again
-REV = '4'
+REV = '5'
 
 
 def pair_key(home, text, ft): return hashlib.sha1('\0'.join((REV, home, text, ft)).encode('latin-1')).hexdigest()
@@ -474,6 +534,9 @@ def solo(it):
     home, f = it; C = comp(); fs = flagsets(C.flags(home), C.flags(f))
     plans = [(fs[0], 0), (fs[0], 4)] + [(x, o) for x in fs[1:] for o in (0, 4)] + [(fs[0], o) for o in (5, 3, 1, 2)]
     t, a, b = one(home, (L / home).read_bytes().decode('latin-1'), C.flags(home), [ofuncs(home)[0]], f, plans)
+    g = re.match(r'bytes: (\d+)', a or '')
+    if t is None and g and int(g[1]) <= 5:      # a now visible function got inlined: try inlining only what is declared inline
+        x = fs[0].replace('/Ob2', '/Ob1'); t, a2, b = one(home, (L / home).read_bytes().decode('latin-1'), C.flags(home), [ofuncs(home)[0]], f, [(x, 0), (x, 4)]); a = a2 if t is not None else a
     return home, f, t is not None, (a, b) if t is not None else a
 
 
