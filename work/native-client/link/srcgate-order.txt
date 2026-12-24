@@ -196,8 +196,6 @@ client_app_humanoid_HumanoidCamera.cpp.obj
 client_app_humanoid_HumanoidState.cpp.obj
 client_app_humanoid_HumanoidState_detectClimb.cpp.obj
 client_app_humanoid_HumanoidStates1Leaves.cpp.obj
-client_rendering_appdraw_RbxSceneManager_getInt452.cpp.obj
-client_rendering_appdraw_RbxSceneManager_getFlag488.cpp.obj
 client_app_humanoid_Jumping.cpp.obj
 client_app_humanoid_Velocity_ctor.cpp.obj
 client_app_humanoid_RunningBase.cpp.obj
@@ -625,7 +623,6 @@ client_app_v8datamodel_Visit.cpp.obj
 client_app_v8datamodel_WeldSelectionVerb_doIt.cpp.obj
 client_app_v8datamodel_WeldSnapActions.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
-client_app_v8datamodel_Workspace_getCurrentCameraField.cpp.obj
 client_app_v8datamodel_WorldServiceFactories.cpp.obj
 client_app_v8datamodel_StdMap_StoredGroup_ConnectionSlotList_Buynode.cpp.obj
 client_app_v8datamodel_StdMap_String_OgreMeshPtr_Buynode.cpp.obj
@@ -758,7 +755,6 @@ client_network_Replicator.cpp.obj
 client_network_ReplicatorReceive.cpp.obj
 client_network_Replicator__0049f200.cpp.obj
 client_app_util_Iterator_notEqual.cpp.obj
-client_network_Replicator__004af9d0.cpp.obj
 client_network_RoundRobinPhysicsSender.cpp.obj
 client_app_reflection_RefPropDescriptor_JointPart.cpp.obj
 client_app_reflection_RefPropDescriptor_Instances.cpp.obj
@@ -896,7 +892,6 @@ client_rendering_rbxogre_RBXmaterialgenerator.cpp.obj
 client_rendering_appdraw_RbxEntity.cpp.obj
 client_rendering_appdraw_RbxFont.cpp.obj
 client_rendering_rbxogre_RbxGeometryGenerator.cpp.obj
-client_rendering_appdraw_RbxSceneManager_getFloat432.cpp.obj
 client_rendering_rbxogre_SceneMgrQueuedRenderableVisitor.cpp.obj
 client_rendering_appdraw_RbxSceneManager__008015a0.cpp.obj
 client_rendering_appdraw_RbxSceneNode.cpp.obj
@@ -965,7 +960,6 @@ client_win_DHTMLWindow_functorManager.cpp.obj
 client_win_DxUserInputProcessKeyboard.cpp.obj
 client_win_FindContentProviderFromInstance.cpp.obj
 client_win_holder_PropertyDescriptor.cpp.obj
-client_win_InstanceExplorer.cpp.obj
 client_win_LDraw2RobloxMapRoot.cpp.obj
 client_win_LDrawEntityLifetime.cpp.obj
 client_win_LDrawMapOperations.cpp.obj
