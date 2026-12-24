@@ -172,6 +172,7 @@ namespace RBX
 		bool isMoving(Assembly* a);
 		bool atLeastOneAssemblyMoving(Assembly* a0, Assembly* a1);
 		bool canThrottle(Assembly* a);
+		void stepContacts(ContactList& contacts);   // INFERRED: 0064c280 (this, IndexArray*)
 		void stepJoints();                                                      // 0064bc60
 		void stepAssembliesAwake();                                             // 0064bd80
 		void stepAssembliesSleepingChecking();                                  // 0064be80

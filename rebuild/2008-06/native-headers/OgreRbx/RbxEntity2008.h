@@ -7,6 +7,10 @@
 #include <OgreEntity.h>
 #include <OgreAxisAlignedBox.h>
 #include <vector>
+namespace RBX
+{
+	class AdornRbxGfx;
+}
 
 namespace RBX
 {
@@ -26,6 +30,7 @@ namespace Ogre
 		// RenderScene::render 007ab0a0 reads mBounds (007ab594 / 007ac658 / 007ac6f0) and writes mCameraNotified,
 		// mLodBudget and mMinimumLod (007acbfb / 007acc29 / 007acc35); updateLights 007a9d30 reads mBounds.
 		friend class RBX::RenderNew::RenderScene;
+		friend class RBX::AdornRbxGfx;   // INFERRED: ctor 00674210 writes +0x278 / +0x27a
 
 		FrameHistory* mHistory;                 // +0x274, non-owning; INFERRED type: collect 0067e2f0 calls FrameHistory::get 00678630 on it
 		bool mVisibilityCulling;                // +0x278

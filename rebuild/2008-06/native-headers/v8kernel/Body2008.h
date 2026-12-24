@@ -107,6 +107,11 @@ namespace RBX
 		// pv.position.translation).cross(_impulse) after updateIfDirty 00658d20. Caller: MovingNoPhysicsBase 0066eb90
 		// (0066ec85) through the inline Body::accumulateImpulse. No donor or registry name (placeholder func_00629bb0).
 		void accumulateImpulse(const G3D::Vector3& _impulse, const G3D::Vector3& worldPos);   // 00629bb0 (INFERRED: analog name)
+		void accumulateRotImpulse(const G3D::Vector3& v)
+		{
+			updateIfDirty();
+			rotImpulse += v;
+		}
 		void accumulateTorque(const G3D::Vector3& _torque)   // inline in Body::accumulateTorque 006060b0
 		{
 			updateIfDirty();
@@ -329,6 +334,12 @@ namespace RBX
 			if (simBody)
 				simBody->accumulateImpulse(impulse, worldPos);
 		}
+		void accumulateRotImpulse(const G3D::Vector3& v)
+		{
+			SimBody* simBody = root->simBody;
+			if (simBody)
+				simBody->accumulateRotImpulse(v);
+		}
 		// Inline in SleepStage::changeAssemblyState 0064ae90 (0064af0a..0064af20) / onAssemblyAdded 0064aff0 / wakeEvent
 		// 0064b5e0 / recursiveWakeEvent 0064b6d0: root +0x10 -> simBody +0x2c, null test, then SimBody::resetAccumulators
 		// 00613e80 (the accumulateForce wrapper shape above). INFERRED: analog name (donor Body::resetAccumulators).
@@ -379,6 +390,6 @@ namespace RBX
 		G3D::Matrix3 getBranchIWorldAtPoint(const G3D::Vector3& point) const;   // 006145e0
 		float kineticEnergy() const;                      // 00614670
 	public:
-		int sub_005e7370() const;   // INFERRED: 005e7370, placeholder name (identity tier), body byte-proved (Inferred_005e7370.cpp)
+		int getDepth() const;   // INFERRED: 005e7370, placeholder name (identity tier), body byte-proved (Inferred_005e7370.cpp)
 	};
 }

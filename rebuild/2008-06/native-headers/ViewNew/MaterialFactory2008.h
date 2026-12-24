@@ -12,9 +12,14 @@
 //   the ViewRbxGfx / ViewG3D ctors, stay blocked on the Lighting service).
 
 #include "v8datamodel/BrickColor.h"
+#include <G3D/ReferenceCount.h>
 
 namespace RBX
 {
+	namespace RenderBase
+	{
+		class MaterialBase;
+	}
 	namespace ViewNew
 	{
 		class MaterialFactory
@@ -29,6 +34,8 @@ namespace RBX
 				bool operator<(const Attributes& other) const;
 			};
 			~MaterialFactory();                                          // 004d7460
+			G3D::ReferenceCountedPointer<RenderBase::MaterialBase> getMegaMaterial(Attributes attributes); // 004f1a60
+			G3D::ReferenceCountedPointer<RenderBase::MaterialBase> getMaterial(Attributes attributes);     // 004f1c60
 		};
 	}
 }

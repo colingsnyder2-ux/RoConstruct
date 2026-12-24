@@ -34,6 +34,7 @@ struct NativeRenderSceneLayout;
 
 namespace RBX
 {
+	extern bool shadowsEnabled;
 	class Instance;
 	class DataModel;
 
@@ -53,6 +54,7 @@ namespace RBX
 
 		ViewBase(boost::shared_ptr<DataModel> dataModel);               // 004d8a20
 	public:
+		static bool getShadowsEnabled() { return shadowsEnabled; }
 		virtual ~ViewBase();                                            // 004d8920 (??_G 004d8ac0)
 		virtual void render(G3D::RenderDevice* rd) = 0;             // rd goes to renderLibScene slot 5 (004daf44)
 		virtual float getShadingQuality() const = 0;

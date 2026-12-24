@@ -41,6 +41,33 @@ public:
     void toggleSelection(Instance*);                            // 00567210
     void raiseAdded(boost::shared_ptr<Instance>);               // 00566ba0
     void raiseRemoved(boost::shared_ptr<Instance>);             // 00566d50
+    class AddIterator : public std::_Outit {
+        Selection* selection;
+    public:
+        AddIterator(Selection* selection) : selection(selection) {}
+        AddIterator& operator*() { return *this; }
+        AddIterator& operator++() { return *this; }
+        AddIterator operator++(int) { return *this; }
+        template <class T> AddIterator& operator=(T* instance) { selection->addToSelection(instance); return *this; }
+    };
+    class RemoveIterator : public std::_Outit {
+        Selection* selection;
+    public:
+        RemoveIterator(Selection* selection) : selection(selection) {}
+        RemoveIterator& operator*() { return *this; }
+        RemoveIterator& operator++() { return *this; }
+        RemoveIterator operator++(int) { return *this; }
+        template <class T> RemoveIterator& operator=(T* instance) { selection->removeFromSelection(instance); return *this; }
+    };
+    class ToggleIterator : public std::_Outit {
+        Selection* selection;
+    public:
+        ToggleIterator(Selection* selection) : selection(selection) {}
+        ToggleIterator& operator*() { return *this; }
+        ToggleIterator& operator++() { return *this; }
+        ToggleIterator operator++(int) { return *this; }
+        template <class T> ToggleIterator& operator=(T* instance) { selection->toggleSelection(instance); return *this; }
+    };
     virtual void onEvent(const Instance*, AncestorChanged);     // 005682e0 (Listener<Instance, AncestorChanged>)
     // 00566a80: out-of-line copy emitted for the "Get" BoundFuncDesc (007f3330); calls CopyOnWrite::read 004915b0
     boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > getSelection2() { return selection.read(); }

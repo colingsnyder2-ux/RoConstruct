@@ -165,6 +165,7 @@ namespace RBX
 
 			// Donor signature; 0053f828 calls 00548f80 with hidden return and float argument.
 			const G3D::ReferenceCountedPointer<Level> detailLevel(float detail) const; // 00548f80
+			G3D::ReferenceCountedPointer<Level> dropShadowMesh() const; // INFERRED: 00502a40 (donor Mesh::dropShadowMesh, hidden-return thiscall)
 
 			static unsigned int allocVertex(unsigned int i, unsigned int count);   // 00547fc0
 			// cdecl statics the LevelBuilder grid template calls (004fac10..: push 4 arguments, add esp 0x10 / 4)

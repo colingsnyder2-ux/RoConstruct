@@ -106,6 +106,8 @@ namespace RBX
 		// num +0x4, connectors IndexArray at +0x24 -> num +0x28). 6 * 6-DOF bodies plus one row per constraint.
 		int matrixSize() const;                                      // 005faa90
 		float bodyKineticEnergy() const;                              // 005faa50 (`?bodyKineticEnergy@Kernel@RBX@@QBEMXZ`)
+		int numLeafBodies() const;                                    // 005faa30 (INFERRED: leafBodies.num, kernelData +0x10; the 'numLeafBodies' stat; 'numPoints' above is the same body)
+		float totalKineticEnergy() const;                             // 00575040 (INFERRED: connectorSpringEnergy + bodyKineticEnergy, the 'energyTotal' stat)
 		void insertConnector(Connector* connector);                    // 005fb160
 		// Callers: Contact::deleteConnector 00606d10, BlockBlockContact::deleteAllConnectors 00607c60 /
 		// deleteUnmatchedConnectors 00607e00 (thiscall `ret 4`; body native-classes/KernelStep.cpp, pending).

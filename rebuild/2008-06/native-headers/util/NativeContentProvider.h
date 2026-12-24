@@ -50,6 +50,7 @@ public:
     worker_thread::work_result processRequests();
     std::auto_ptr<std::istream> getContent(ContentId);
     ContentId readContent(const char* id, std::istream& stream, unsigned long dataLength); // 00562a30 (donor name; INFERRED signature, called by SerializerV2::load 00593730)
+    boost::shared_ptr<const std::string> requestContentString(ContentId id); // 00562730 (INFERRED donor name; scratch header add)
     CachedContent* loadContent(ContentId, int, const RequestCallback*);
     std::string getFile(ContentId);
     bool isUrlBad(const char*);

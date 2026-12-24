@@ -12,6 +12,7 @@
 //   +0x6c / +0x70 / +0x74 / +0x78 / +0x7c: free node lists (next at +4, +4, +0x28) and the live node count / max
 //   +0x80 G3D::Array (data/num/numAllocated, released with G3D::System::alignedFree 00507d20 and cleared).
 //   Bucket (8 bytes): heads of two singly linked chains (first through node +4, second through node +0x28).
+namespace G3D { class Ray; }
 namespace RBX
 {
 	class Primitive;
@@ -26,6 +27,27 @@ namespace RBX
 namespace RBX
 {
 	struct SpatialTreeNode;
+
+	// INFERRED: the int box (min, max) as one value: oldSpatialMin +0x68 / oldSpatialMax +0x74 of Primitive are contiguous.
+	struct SpatialBox
+	{
+		Vector3int32 low;
+		Vector3int32 high;
+		SpatialBox() {}
+		SpatialBox(int lx, int ly, int lz, int hx, int hy, int hz) : low(lx, ly, lz), high(hx, hy, hz) {}
+		SpatialBox(const Vector3int32& l, const Vector3int32& h) : low(l), high(h) {}
+		bool contains(const Vector3int32& p) const
+		{
+			return p.x >= low.x && p.y >= low.y && p.z >= low.z
+				&& p.x <= high.x && p.y <= high.y && p.z <= high.z;
+		}
+		bool overlapsOrTouches(const SpatialBox& o) const
+		{
+			return low.x <= o.high.x && low.y <= o.high.y && low.z <= o.high.z
+				&& high.y >= o.low.y && high.x >= o.low.x && high.z >= o.low.z;
+		}
+		static SpatialBox __cdecl unionOf(const SpatialBox& a, const SpatialBox& b);   // 006595d0 (INFERRED name)
+	};
 
 	// Hash node, 0x24 bytes at level 0 (00659f90: `push 0x24` / free list +0x6c) and 0x28 above it (SpatialLevelNode,
 	// `push 0x28` / free list +0x70). Offsets from the node insert 0065a220: primitive +0, bucket chain +4 (dtor 0065b1b0
@@ -124,7 +146,7 @@ namespace RBX
 		SpatialTreeNode* newTreeNode(int level, int hash, const Vector3int32& grid);      // 006596d0
 		void addTreePairs(SpatialTreeNode* tree, Primitive* p);                          // 00659a10
 		// 0065a220 (registry func_0065a220; donor SpatialHash::addNode extended to the 2008 grid levels).
-		void addNode(int level, Primitive* p, const Vector3int32& grid);
+		__declspec(noalias) void addNode(int level, Primitive* p, const Vector3int32& grid);
 		// 006593d0 (registry placeholder func_006593d0; thiscall `ret 8`, this unread; donor SpatialHash::shareCommonGrid
 		// in its 2008 grid-level form): compares the node levels (+0x20) of both primitives' first nodes (+0x64) and tests
 		// the old spatial boxes (+0x68 / +0x74) for overlap (00659330), the lower-level box first shifted to the other
@@ -136,14 +158,27 @@ namespace RBX
 		void getPrimitivesAtAllLevels(const Vector3int32& grid, G3D::Array<Primitive*>& found);          // 0065a7d0
 		// INFERRED name: 0065a870 (`ret 4`) releases the contact of every partner of p that no longer shares a grid cell with p.
 		void releaseUnsharedContacts(Primitive* p);   // 0065a870
+		void getPrimitivesTouchingExtents(const Extents& extents, const Primitive* ignore, G3D::Array<Primitive*>& found);   // 0065ac60 (INFERRED name)
+		friend void sub_00659b60(int&, Primitive*, const Extents&, Vector3int32&, Vector3int32&); // INFERRED: scratch friend so the free function 00659b60 can call computeMinMax
+		static __declspec(noalias) void __cdecl computeMinMax(int level, const Extents& extents, Vector3int32& min, Vector3int32& max);   // 00659510 (INFERRED name)
+		void changeMinMax(int level, Primitive* p, const SpatialBox& change, const SpatialBox& oldBox, const SpatialBox& newBox);   // 0065a5d0 (INFERRED name)
 		// INFERRED names/signatures (not in the image): 0065a080 destroyNode (`ret 4`) with the helpers it calls.
-		void destroyNode(SpatialNode* destroy);                            // 0065a080
+		__declspec(noalias) void destroyNode(SpatialNode* destroy);                            // 0065a080
 		void removeNodeFromHash(SpatialNode* node);                        // 00659830
 		void releaseTreeNode(SpatialTreeNode* node);                       // 006597d0
-		SpatialNode* findNode(Primitive* p, const Vector3int32& grid);     // 00659890
+		__declspec(noalias) SpatialNode* findNode(Primitive* p, const Vector3int32& grid);     // 00659890
 		void removeTreeChild(int level, const Vector3int32& grid);         // 00659920
 
 	public:
+		// INFERRED: level-free helpers called by the mined analogs (SpatialHashGridHelpers.cpp, non-exact).
+		static Vector3int32 realToHashGrid(int level, const G3D::Vector3& realPoint);
+		static Vector3int32 realToHashGrid(const G3D::Vector3& realPoint);
+		static Extents hashGridToRealExtents(int level, const G3D::Vector3& hashGrid);
+		static Extents hashGridToRealExtents(const G3D::Vector3& hashGrid);
+		// 00659c20 (INFERRED name from the donor): next grid cell along a unit ray.
+		bool getNextGrid(Vector3int32& grid, const G3D::Ray& unitRay, float maxDistance);
+		// INFERRED: donor-only name (no 2008 exe function): analog callers reference it.
+		void onAllPrimitivesMoved();
 		static int gridSize;   // INFERRED (header-add): evidence: asm dword ptr [0x9625ac] loaded and shifted left by cl - byte-proved by 00659460
 	};
 }

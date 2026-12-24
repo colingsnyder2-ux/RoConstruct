@@ -116,5 +116,6 @@ namespace RBX
 		BlockBlockContact(Primitive* p0, Primitive* p1);
 		virtual ~BlockBlockContact();
 		static float contactPairHitRatio();
+		static float contactFeatureHitRatio();              // 00606bf0 (INFERRED: sibling of contactPairHitRatio)
 	};
 }

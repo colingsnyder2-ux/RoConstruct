@@ -71,6 +71,18 @@ namespace RBX
 		{
 			return boost::shared_ptr<Class>(new Class(p1, p2), Deleter());
 		}
+		// 3 and 5 parameter forms: create<ArrowPanel> 00602650, create<PercentPanel> 006021e0, create<ImageButton> 00601f00
+		// (three by-value arguments) and create<ArrowButton> 00657190 (five), declared by the pending GUI units.
+		template<typename Class, typename Parameter1, typename Parameter2, typename Parameter3>
+		static boost::shared_ptr<Class> create(Parameter1 p1, Parameter2 p2, Parameter3 p3)
+		{
+			return boost::shared_ptr<Class>(new Class(p1, p2, p3), Deleter());
+		}
+		template<typename Class, typename Parameter1, typename Parameter2, typename Parameter3, typename Parameter4, typename Parameter5>
+		static boost::shared_ptr<Class> create(Parameter1 p1, Parameter2 p2, Parameter3 p3, Parameter4 p4, Parameter5 p5)
+		{
+			return boost::shared_ptr<Class>(new Class(p1, p2, p3, p4, p5), Deleter());
+		}
 	private:
 		static void* operator new(size_t size)
 		{

@@ -44,8 +44,10 @@ namespace RBX
 		friend struct ::NativeContactUnit2008Layout;
 
 	private:
+		static bool ignoreBool;                                                                // getHitLegacy 0060da00 passes it as `inside`
 		SpatialHash* spatialHash;                                                              // +0x0
 		World* world;                                                                          // +0x4
+		G3D::Array<Primitive*> candidates;                                                     // +0x8 (INFERRED name; 0060d140 resize/append)
 
 	private:
 		Contact* createContact(Primitive* p0, Primitive* p1);                                  // 0060d770 (evidence name)

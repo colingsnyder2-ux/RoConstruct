@@ -42,5 +42,8 @@ class Kernel : public IStage {
 		int numBodies() const;
 		int numPoints() const;
 		int numConnectors() const;
+		int numLeafBodies() const;     // 005faa30 (INFERRED: names from evaluate keys)
+		int matrixSize() const;        // 005faa90
+		int solverIterations() const;  // 005fadd0
 };
 }

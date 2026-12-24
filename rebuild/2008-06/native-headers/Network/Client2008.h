@@ -48,6 +48,7 @@ namespace RBX
 			// string, int packet id, string Exposer::IDTOString(id) -- three arguments, unlike the donor's two), 0042ce50
 			// (string). Constructors 004a0020 (static initializer 007f1bd0) / 004a02e0 (007f1c00).
 			static Reflection::SignalDesc<Client, void(std::string, boost::shared_ptr<Instance>)> event_ConnectionAccepted; // 00970c48
+			static Reflection::SignalDesc<Client, void(std::string, int, std::string)> event_ConnectionFailed; // 00970bb4
 			// 00970bb4 event_ConnectionFailed: SignalDesc<Client, void(std::string, int, std::string)> is not declared:
 			// the core reflection/signal.h has no SignalDescImpl<3, ...> (the arity-3 primary template is abstract,
 			// C2259). Pending a core-header proposal.
