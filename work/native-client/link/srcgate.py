@@ -88,7 +88,7 @@ def layout_objects(out, compile_now, report=None):
             print('seeded', seed_cache(cl, cl.OUT / 'cache.json'), 'objects from the gate compile cache', flush=True)
         # 12-16: no one_cl() wait here or before link: a cached compile and a 13s link were stalling up to 10 min each behind other sessions' cl.exe
         argv = sys.argv
-        sys.argv = ['compile_layout.py', '--live', '--workers', os.environ.get('SRCGATE_WORKERS', '1')] 
+        sys.argv = ['compile_layout.py', '--live', '--workers', os.environ.get('SRCGATE_WORKERS', '16')] 
         try:
             cl.main()
         finally:
@@ -333,11 +333,15 @@ def main():
         run = R / 'out/one-build/run'
         shutil.copyfile(exe, run / ('srcgate-%s.exe' % tag)); shutil.copyfile(mp, run / ('srcgate-%s.map' % tag))
         from concurrent.futures import ThreadPoolExecutor      # the launch test, the data scan and the body check only read the exe: run them side by side
-        ex = ThreadPoolExecutor(2)
+        ex = ThreadPoolExecutor(2); bd = None
+        if '--fail-fast' in a and '--checks' in a:      # a link or body failure already rejects the build: do not spend 80 s on the scan and the launch
+            bd = sh([sys.executable, str(H / 'bodydiff_check.py'), str(exe), str(mp)], timeout=1800).stdout
+            if res['unresolved'] or res['dups'] or [l for l in bd.splitlines() if l.strip() and '.dll' not in l]:
+                res['bdiff'] = len([l for l in bd.splitlines() if l.strip() and '.dll' not in l]); a = [x for x in a if x not in ('--checks', '--probe')]
         f_probe = ex.submit(probe, run / ('srcgate-%s.exe' % tag)) if '--probe' in a else None
         f_ds = ex.submit(sh, [sys.executable, str(H / 'datascan.py')], env=dict(os.environ, DS_GATE='srcgate-%s' % tag), timeout=3600) if '--checks' in a else None
         if '--checks' in a:
-            bd = sh([sys.executable, str(H / 'bodydiff_check.py'), str(exe), str(mp)], timeout=1800).stdout
+            bd = bd if bd is not None else sh([sys.executable, str(H / 'bodydiff_check.py'), str(exe), str(mp)], timeout=1800).stdout
             res['bdiff'] = len([l for l in bd.splitlines() if l.strip() and '.dll' not in l])
             ds = f_ds.result().stdout
             res['datascan_summary'] = ds.strip().splitlines()[-2:] if ds.strip() else 'no output'

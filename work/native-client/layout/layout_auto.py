@@ -82,7 +82,7 @@ def apply(op):
 def gate(tag):
     out = SG / (tag + '.log')
     with open(out, 'w') as fh:
-        subprocess.run([sys.executable, str(LK / 'srcgate.py'), tag, '--compile', '--srcgate-libs', '--checks', '--probe', '--no-companion'],
+        subprocess.run([sys.executable, str(LK / 'srcgate.py'), tag, '--compile', '--srcgate-libs', '--checks', '--probe', '--no-companion', '--fail-fast'],
                        cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, timeout=3500, env={**__import__('os').environ, 'SRCGATE_WORKERS': '16'})
     line = next((l for l in out.read_text(errors='ignore').splitlines() if l.startswith('SRCGATE')), 'SRCGATE %s none' % tag)
     v = dict(re.findall(r'(\w+)=(\S+)', line))
