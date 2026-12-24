@@ -82,7 +82,6 @@ client_rendering_g3d_g3dcpp_Vector3.cpp.obj
 client_rendering_appdraw_Draw.cpp.obj
 client_rendering_g3d_glg3dcpp_Texture.cpp.obj
 client_rendering_g3d_glg3dcpp_TextureManager.cpp.obj
-client_rendering_rbxogre_OgreRbxSceneManagerSkybox.cpp.obj
 client_rendering_appdraw_RbxSceneManager.cpp.obj
 client_rendering_appdraw_VisualEngine.cpp.obj
 client_rendering_renderlib_RenderSceneBase.cpp.obj
@@ -202,7 +201,6 @@ client_app_humanoid_RunningBase.cpp.obj
 client_app_humanoid_Running_staticValue.cpp.obj
 client_app_v8datamodel_FilteredSelection_ctor.cpp.obj
 client_app_humanoid_PropDescriptor_Humanoid_ctor.cpp.obj
-client_app_reflection_LuaArguments_get.cpp.obj
 client_app_reflection_Reflection_function.cpp.obj
 client_app_reflection_Reflection_property.cpp.obj
 client_app_reflection_Signal.cpp.obj
@@ -427,7 +425,6 @@ client_app_util_compareNames.cpp.obj
 client_app_util_NormalId.cpp.obj
 client_app_util_StdUninitCopy_ReflectionValue.cpp.obj
 client_win_PropertyGridNumericValues.cpp.obj
-client_app_v8datamodel_RunService_raiseStepped.cpp.obj
 client_app_util_Quaternion.cpp.obj
 client_app_util_RBX_LDraw2Lua_LDrawModel.cpp.obj
 client_app_util_RaiseRange.cpp.obj
@@ -499,8 +496,6 @@ client_app_util_MutexLock_lock.cpp.obj
 client_app_util_ContentProvider_unlock.cpp.obj
 client_app_v8datamodel_createPartMaterial.cpp.obj
 client_app_v8datamodel_DocumentInitialize.cpp.obj
-client_app_v8datamodel_RunService_cpuStatsCallbacks.cpp.obj
-client_app_v8datamodel_RunService_requestStop.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
 client_app_v8datamodel_FaceInstance.cpp.obj
 client_app_v8datamodel_FactoryProductCreatorsNames.cpp.obj
