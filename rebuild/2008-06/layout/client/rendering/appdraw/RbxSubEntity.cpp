@@ -310,3 +310,11 @@ template class std::reverse_iterator<
 template class std::reverse_iterator<
     std::_Vector_iterator<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> > >;
 template class std::vector<Ogre::EdgeData::EdgeGroup, std::allocator<Ogre::EdgeData::EdgeGroup> >;
+
+namespace Ogre
+{
+	void RbxSubEntity::setSubMesh(SubMesh* subMesh)
+	{
+		mSubMesh = subMesh;
+	}
+}

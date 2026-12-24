@@ -4668,7 +4668,6 @@
   "build": {}
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/RbxSubEntity.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit67C_2008SubEntity.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
@@ -4858,6 +4857,10 @@
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/AppUnit67C_2008SubEntity.cpp",
+   "rebuild/2008-06/native-classes/RbxSubEntitySetSubMesh.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/tool/AxisMoveToolBounds.cpp": {
@@ -5563,34 +5566,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/G3DPosedModel.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DPosedModel.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/G3DShape.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DShape.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Sphere.cpp": {
   "source": "rebuild/2008-06/native-classes/G3DSphere.cpp",
   "build": {
@@ -5647,20 +5622,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/G3Dglenumtostring.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3Dglenumtostring.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/GuiContentProviderState.cpp": {
   "source": "rebuild/2008-06/native-classes/GuiContentProviderState.cpp",
   "build": {},
@@ -5692,25 +5653,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/HumanoidGetPrimitives.cpp": {
-  "source": "rebuild/2008-06/native-classes/HumanoidGetPrimitives.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// RBX::Humanoid::getPrimitives 005d9db0 (thiscall, one vector reference, ret 4). STOPGAP, NOT BYTE-EXACT (never census).",
-     "// Exe: this null test, dynamic_cast<ModelInstance*>(parent +0x104), then the child visitor template instance 005d8540",
-     "// (children +0x108, checked iterators, fn + one argument) with the static callback 005d9d10, which dynamic_casts each child",
-     "// to PartInstance and push_back()s its embedded Primitive (+0x228). Written here as a plain functor over visitChildren;",
-     "// INFERRED from that asm, the visitor/callback pair is not reproduced as separate functions."
     ]
    }
   ]
@@ -8941,7 +8883,8 @@
   "sources": [
    "rebuild/2008-06/gated-sources/layout_n259_client_app_util_Guid.cpp",
    "rebuild/2008-06/native-classes/GuidReadableString.cpp",
-   "rebuild/2008-06/gated-sources/layout_OneBuildGuidRegister.cpp"
+   "rebuild/2008-06/gated-sources/layout_OneBuildGuidRegister.cpp",
+   "rebuild/2008-06/gated-sources/layout_n273_client_app_util_Fn_005a8440.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/Http.cpp": {
@@ -12358,7 +12301,8 @@
   "sources": [
    "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_appdraw_AdornRbxGfx.cpp",
    "rebuild/2008-06/native-classes/AdornRbxGfxShapes.cpp",
-   "rebuild/2008-06/native-classes/AdornRbxGfx.cpp"
+   "rebuild/2008-06/native-classes/AdornRbxGfx.cpp",
+   "rebuild/2008-06/native-classes/AdornRbxGfxCylX_006726a0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/HitTest.cpp": {
@@ -13092,7 +13036,8 @@
    "rebuild/2008-06/native-classes/ClassStaticsHumanoid2008.cpp",
    "rebuild/2008-06/native-classes/Fn_005d7b60.cpp",
    "rebuild/2008-06/native-classes/HumanoidMaxHealthProp.cpp",
-   "rebuild/2008-06/native-classes/HumanoidPropCtors.cpp"
+   "rebuild/2008-06/native-classes/HumanoidPropCtors.cpp",
+   "rebuild/2008-06/native-classes/HumanoidGetPrimitives.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/ContentProvider.cpp": {
@@ -13921,37 +13866,6 @@
      "// 00613080 (placeholder func_00613080; GeoPair2008.h): same 95 bytes, but the original schedules the inline",
      "// Body::accumulateForce root +0x10 -> simBody +0x2c loads between the y load and its fchs (0061309e); here they",
      "// follow the third fstp. A named negated local did not move them (batch 44)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8tree/MetadataReflectionLoad.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n268_client_app_v8tree_MetadataReflectionLoad.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/metadata-load /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/metadata-load /I{headers}/variants/writer-2008 /I{headers}/variants/std-noinline-string",
-     "// =============================================================================",
-     "// Instance__MetadataReflectionLoad.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8tree/MetadataReflectionLoad.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
     ]
    }
   ]
@@ -18806,22 +18720,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/RbxSubEntitySetSubMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/RbxSubEntitySetSubMesh.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// 2008-06 Ogre::RbxSubEntity::setSubMesh(SubMesh*) 004208f0: mov [ecx+0x54], arg; ret 4 (inactive evidence).",
-     "// INFERRED: +0x54 is the imported SubEntity::mSubMesh (lod 0), see RbxSubEntity2008.h."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/RunServiceIdleCpu.cpp": {
   "source": "rebuild/2008-06/native-classes/RunServiceIdleCpu.cpp",
   "build": {
@@ -19784,25 +19682,6 @@
    "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/AdornRbxGfxCylX.cpp": {
-  "source": "rebuild/2008-06/native-classes/AdornRbxGfxCylX_006726a0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// EXACT shape transplant (2026-12-12 n50): setSphereParam Vector4 tail + cylSceneManager accessor scheduling; 100% masked.",
-     "// 006726a0 AdornRbxGfx::cylinderAlongX recovered from the exe asm (not the old stopgap in AdornRbxGfxShapes.cpp).",
-     "// The exe caches the unit cylinder in a file-level MeshPtr at 0097dabc (not the meshes map) and names the mesh",
-     "// sceneManager name + the \"q0adorn\" string at 0097dad4 (dynamic initializer 007f8fb0). Culling: bounding Sphere vs camera.",
-     "// INFERRED: global names; the 1.4f / 0.5f constants are 00827298 / 00819bac."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CRobloxWndInitRbxGfxRenderer.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/wnd"
@@ -20440,13 +20319,15 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/MetadataClassesLifetime.cpp": {
-  "source": "rebuild/2008-06/native-classes/MetadataClassesLifetime.cpp",
-  "build": {}
- },
  "rebuild/2008-06/layout/client/win/MetadataMemberLookup.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n268_client_app_unclassified_MetadataMemberLookup.cpp",
-  "build": {}
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-metadata /I{headers}/metadata-load /I{headers}/variants/std-noinline-string"
+  },
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_n268_client_app_unclassified_MetadataMemberLookup.cpp",
+   "rebuild/2008-06/gated-sources/layout_n268_client_clientbase_MetadataReflectionSingleton.cpp",
+   "rebuild/2008-06/gated-sources/layout_n268_client_app_v8tree_MetadataReflectionLoad.cpp"
+  ]
  },
  "rebuild/2008-06/layout/client/rendering/rbxogre/VideoMemoryData.cpp": {
   "source": "out/one-build/native-extras-src/OneBuildVideoMemoryData.cpp",
@@ -20495,20 +20376,6 @@
     "text": [
      "// 2008-06 native RBX::Effect (inactive): its own unit 00665670..006656ac; evidence in",
      "// native-headers/v8datamodel/Sparkles.h. Verified by tests/record_native_effects.py."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/G3DConvexPolyhedron.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DConvexPolyhedron.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
     ]
    }
   ]
@@ -21058,12 +20925,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/G3DWin32Window.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DWin32Window.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /FI{headers}/variants/g3d-image-2008/G3D/GImage.h /I{headers}/variants/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/include /I{headers}/../../../tools/libs/g3d-6.09/source/boost/include /I{headers}/../../../tools/libs/SDL-1.2.11/include /I{headers}/../../../tools/libs/g3d-6.09/source/GLG3Dcpp"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/CreateRenderDevice.cpp": {
   "source": "rebuild/2008-06/native-classes/StopgapCreateRenderDevice2008.cpp",
@@ -22028,37 +21889,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   }
- },
- "rebuild/2008-06/layout/client/app/reflection/MetadataReflectionSingleton.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n268_client_clientbase_MetadataReflectionSingleton.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-metadata"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-metadata",
-     "// =============================================================================",
-     "// reflectionmetadata__MetadataReflectionSingleton.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/clientbase/MetadataReflectionSingleton.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/libraries/crt/StdPair_int_string_copy.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_00550f60.cpp",
@@ -24908,7 +24738,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/reflection/ReflectionMetadata.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n268_client_clientbase_Reflectionmetadata.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
   },
@@ -24925,6 +24754,10 @@
      "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_n268_client_clientbase_Reflectionmetadata.cpp",
+   "rebuild/2008-06/native-classes/MetadataClassesLifetime.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rbxview/QuadVolume.cpp": {
@@ -27191,59 +27024,6 @@
    "src/2008-06/007ad9b0.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/network/PhysicsSenderSnapshot.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Network::PhysicsSender::writePhysicsSnapshot (inactive), declared (INFERRED name) in",
-     "// Network/PhysicsSenders2008.h. The body belongs to the PhysicsSender unit (NetworkPhysicsSenders2008.cpp); like",
-     "// RoundRobinSendPhysicsData.cpp it has its own file because it needs the native PartInstance / Assembly / Joint",
-     "// headers (part-embedded Primitive), so the sender unit's flags and includes stay unchanged."
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// 004ca980 (registry placeholder func_004ca980; thiscall, ret 8; INFERRED name in PhysicsSenders2008.h). Evidence:",
-     "// item.part (+0) -> isSerializePending 004aeac0 and trySerializeId 004a8cc0 on replicator (+0x3c), both returning",
-     "// false; getCoordinateFrame 00598cb0; writePosition 004ca7b0 with full precision when 20.0f (008222f0) > item.error",
-     "// (+0x48); Quaternion(const Matrix3&) 005dd570, inline normalization, WriteNormQuat 004a5dd0 (w, x, y, z); the",
-     "// part's Primitive (+0x228) getAssembly 005e7570, numMotors 005e62d0 (0 without an assembly), operator<<(uchar)",
-     "// 004a6350, per motor getMotor 005e6400 -> currentAngle +0x8c (0.0f when NULL) -> Math::rotationToByte 005ded60.",
-     "// NEAR MISS (batch 42): 352 of 362 bytes, identical through the inline normalization's sum; the remaining",
-     "// difference is the x87 scheduling of the four products (target `fld st(0); fmulp st(3)` ... `fst`) and the",
-     "// branch offsets after it. Rejected: a file-local inline helper (not inlined), `q *= inverse`, `(float)sqrt`."
-    ]
-   },
-   {
-    "line": 47,
-    "text": [
-     "// INFERRED: the target expands the normalization inline (fsqrt, fld1/fdivrp, products stored back into q),",
-     "// while core util/Quaternion.h declares Quaternion::normalize out of line (copies 004c9d40 /",
-     "// AppUnit5DC_2008Quaternion.cpp); a file-local inline helper was not inlined by /Ob2 (measured)."
-    ]
-   },
-   {
-    "line": 74,
-    "text": [
-     "// 004cc720 (registry placeholder func_004cc720; cdecl, hidden functor return): std::for_each over the PhysicsService",
-     "// parts set (std::set<PartInstance*> +0x138, head +0x150; const_iterator::_Inc 005e9340) that PhysicsSender::step",
-     "// 004cd920 runs with boost::bind(&PhysicsSender::addPhysicsInstance 004cd170, this, boost::bind(&shared_from<",
-     "// PartInstance> 00618a40, _1)): the 0x18-byte functor built at 004cd9f4..004cda12 (pmf 004cd170 + adjustment 0, this,",
-     "// 00618a40), its call operator 004cbb60 (inner bind 004cb3c0, mf1 call 00587420). step itself is not recovered, so the",
-     "// algorithm is instantiated explicitly here."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/PhysicsSenderWriteSnapshot.cpp",
-   "rebuild/2008-06/native-classes/PhysicsSenderReadPosition.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ViewNewSurface.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/partsurface-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded"
@@ -27872,42 +27652,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/DataReadableString.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n273_client_app_util_Fn_005a8440.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 6,
-    "text": [
-     "// =============================================================================",
-     "// Fn_005a8440.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/util/Fn_005a8440.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/ExtentsExpress.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_unclassified_Exact_0060f9b0.cpp",
   "build": {
@@ -28137,34 +27881,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/PhysicsSenderSendPacketsStep.cpp": {
-  "source": "out/one-build/native-extras-src/overlay/UtilMiscAN.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Network::PhysicsSender step/sendPackets recovery (inactive).",
-     "// Layout and virtual identities: native-headers/Network/PhysicsSenders2008.h.",
-     "// Statement order follows the byte-exact mined analogs; all object access uses the native classes."
-    ]
-   },
-   {
-    "line": 24,
-    "text": [
-     "// Mutable .data float 0093cc40 in the client."
-    ]
-   },
-   {
-    "line": 27,
-    "text": [
-     "// 004c9cf0: the modifier bound by sendPackets at 004cd02d."
     ]
    }
   ]
@@ -31933,5 +31649,99 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/kernel-stages"
   }
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ConvexPolyhedron.cpp": {
+  "source": "rebuild/2008-06/native-classes/G3DConvexPolyhedron.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/glenumtostring.cpp": {
+  "source": "rebuild/2008-06/native-classes/G3Dglenumtostring.cpp",
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/PosedModel.cpp": {
+  "source": "rebuild/2008-06/native-classes/G3DPosedModel.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/Shape.cpp": {
+  "source": "rebuild/2008-06/native-classes/G3DShape.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/Win32Window.cpp": {
+  "source": "rebuild/2008-06/native-classes/G3DWin32Window.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /FI{headers}/variants/g3d-image-2008/G3D/GImage.h /I{headers}/variants/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/include /I{headers}/../../../tools/libs/g3d-6.09/source/boost/include /I{headers}/../../../tools/libs/SDL-1.2.11/include /I{headers}/../../../tools/libs/g3d-6.09/source/GLG3Dcpp"
+  }
+ },
+ "rebuild/2008-06/layout/client/network/PhysicsSender.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// 2008-06 native RBX::Network::PhysicsSender step/sendPackets recovery (inactive).",
+     "// Layout and virtual identities: native-headers/Network/PhysicsSenders2008.h.",
+     "// Statement order follows the byte-exact mined analogs; all object access uses the native classes."
+    ]
+   },
+   {
+    "line": 24,
+    "text": [
+     "// Mutable .data float 0093cc40 in the client."
+    ]
+   },
+   {
+    "line": 27,
+    "text": [
+     "// 004c9cf0: the modifier bound by sendPackets at 004cd02d."
+    ]
+   }
+  ],
+  "sources": [
+   "out/one-build/native-extras-src/overlay/UtilMiscAN.cpp",
+   "rebuild/2008-06/native-classes/PhysicsSenderWriteSnapshot.cpp",
+   "rebuild/2008-06/native-classes/PhysicsSenderReadPosition.cpp"
+  ]
  }
 }

@@ -67,3 +67,21 @@ namespace RBX
 }
 
 template void RBX::Name::callDoDeclare<RBX::Metadata::sReflection>();
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		namespace Metadata
+		{
+			Classes::Classes() {}
+
+			Classes::~Classes() {}
+
+			bool Classes::askAddChild(const Instance* child) const
+			{
+				return dynamic_cast<const Class*>(child) != NULL;
+			}
+		}
+	}
+}

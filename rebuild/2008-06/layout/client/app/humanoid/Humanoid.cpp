@@ -8,6 +8,9 @@
 #include "util/Color.h"        // Color::lightGreen 005d7560
 #include "util/Rect.h"
 #include "reflection/reflection.inl"
+#include "util/Object.h"
+#include "v8datamodel/ModelInstance.h"
+#include <vector>
 
 namespace RBX
 {
@@ -842,5 +845,32 @@ namespace RBX
 	{
 		return new Reflection::PropDescriptor<Humanoid, bool>(
 		    "Jump", "Control", &Humanoid::getJump, &Humanoid::setJump, Reflection::PropertyDescriptor::STREAMING);
+	}
+}
+
+namespace
+{
+	struct AddPrimitive
+	{
+		std::vector<RBX::Primitive*>* out;
+
+		void operator()(boost::shared_ptr<RBX::Instance> child) const
+		{
+			if (RBX::PartInstance* part = dynamic_cast<RBX::PartInstance*>(child.get()))
+				out->push_back(part->getPrimitive());
+		}
+	};
+}
+
+namespace RBX
+{
+	void Humanoid::getPrimitives(std::vector<Primitive*>& primitives)
+	{
+		if (this)
+			if (ModelInstance* model = dynamic_cast<ModelInstance*>(getParent()))
+			{
+				AddPrimitive visitor = {&primitives};
+				model->visitChildren(visitor);
+			}
 	}
 }
