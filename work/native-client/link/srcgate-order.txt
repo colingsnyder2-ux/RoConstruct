@@ -401,7 +401,6 @@ client_network_ReplicatorOnReceive.cpp.obj
 client_network_ReplicatorReportNullBinding.cpp.obj
 client_win_CRobloxApp_getHolder.cpp.obj
 client_app_v8datamodel_RootDescriptor.cpp.obj
-client_app_util_RunServiceClassName.cpp.obj
 client_app_v8datamodel_S_processEvent.cpp.obj
 client_app_v8datamodel_ScriptMouseCommandBodies.cpp.obj
 client_app_v8tree_ServiceProvider_newIndex.cpp.obj
@@ -505,7 +504,6 @@ client_app_v8tree_ServiceChangeHistory.cpp.obj
 client_app_v8tree_ServiceSelection.cpp.obj
 client_app_util_SlingshotBallistic.cpp.obj
 client_app_util_Sound.cpp.obj
-client_app_util_SoundClassName.cpp.obj
 client_app_util_SoundReflection.cpp.obj
 client_app_util_SoundServiceStatsItemCtor.cpp.obj
 client_app_util_Sound_2.cpp.obj
