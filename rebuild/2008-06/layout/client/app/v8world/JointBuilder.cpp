@@ -2,15 +2,10 @@
 #include "v8world/Joints2008.h"
 #include "util/Extents.h"
 #include "util/Math.h"
+#include "v8world/Primitive2008.h"
 
 namespace RBX
 {
-	class Primitive
-	{
-	public:
-		const Extents& getFastFuzzyExtents() const;                                  // 005e7a50
-		__declspec(noinline) const G3D::CoordinateFrame& getCoordinateFrame() const; // 005e82c0
-	};
 
 	class JointBuilder
 	{

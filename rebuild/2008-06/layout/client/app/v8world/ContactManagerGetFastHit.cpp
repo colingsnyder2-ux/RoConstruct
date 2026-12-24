@@ -1,58 +1,14 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <algorithm>
 #include <math.h>
+#include "util/HitTestFilter.h"
+#include <G3D/Array.h>
+#include <G3D/Vector3.h>
 
 extern void alignedFree(void*);
 
 namespace G3D
 {
-	class Vector3
-	{
-	public:
-		float x, y, z;
-
-		Vector3() {}
-
-		Vector3(float _x, float _y, float _z) : x(_x), y(_y), z(_z) {}
-
-		Vector3(const Vector3& v) : x(v.x), y(v.y), z(v.z) {}
-
-		float magnitude() const { return sqrtf(x * x + y * y + z * z); }
-
-		Vector3& operator=(const Vector3& v)
-		{
-			x = v.x;
-			y = v.y;
-			z = v.z;
-			return *this;
-		}
-
-		Vector3 operator-(const Vector3& v) const { return Vector3(x - v.x, y - v.y, z - v.z); }
-
-		Vector3 operator+(const Vector3& v) const { return Vector3(x + v.x, y + v.y, z + v.z); }
-
-		Vector3 operator*(float s) const { return Vector3(x * s, y * s, z * s); }
-	};
-
-	template<class T>
-	class Array
-	{
-	public:
-		T* data;
-		int num;
-		int numAllocated;
-
-		Array()
-		{
-			num = 0;
-			numAllocated = 0;
-			data = 0;
-		}
-
-		~Array() { alignedFree(data); }
-
-		void resize(int n, bool shrinkIfNecessary);
-	};
 
 	class Ray
 	{
@@ -82,36 +38,12 @@ namespace RBX
 	};
 	class Primitive;
 
-	class HitTestFilter
-	{
-	public:
-		enum Result
-		{
-			STOP_TEST = 0,
-			IGNORE_PRIM = 1,
-			INCLUDE_PRIM = 2
-		}; // INFERRED: 0060cd60 switch (0 stop, 1 skipped, 2 default when no filter)
-
-		virtual Result filterResult(const Primitive* p) const = 0;
-	};
-
 	class CoordinateFrame
 	{
 	public:
 		float rot[9];
 		Vector3 translation;
 	}; // INFERRED: translation at +0x24 (0060ce20)
-
-	class Primitive
-	{
-	public:
-		virtual ~Primitive();
-		virtual void v1();
-		virtual void v2();
-		virtual float getRadius() const;                                // slot 3
-		const CoordinateFrame& getCoordinateFrame() const;              // 005e82c0
-		bool hitTest(const Ray& ray, Vector3& hit, bool& inside) const; // 005e7f20
-	};
 
 	class Extents
 	{

@@ -50,11 +50,6 @@ Result __cdecl bindCallback(void (*p)(), int a, int b, Function f)
 	return Result((void*)p, Function(a, b, f));
 }
 
-struct Table
-{
-	void(__cdecl* manage)(void*, void*, int);
-};
-
 struct Base
 {
 	Base(void*, void*, Function);

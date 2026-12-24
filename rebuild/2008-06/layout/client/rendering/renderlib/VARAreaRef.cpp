@@ -1,4 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "GLG3D/RenderDevice.h"
 // INFERRED: no project headers are available, so every type here is a local
 // stand-in and every callee is an fn_<address> extern.
 
@@ -93,15 +94,6 @@ extern "C" void fn_00548cb0()
 	}
 
 	g_renderBatchDirty = 0;
-}
-
-namespace G3D
-{
-	class RenderDevice
-	{
-	public:
-		void endIndexedPrimitives();
-	};
 }
 
 // INFERRED: global byte flag at 0x009738a1, name invented

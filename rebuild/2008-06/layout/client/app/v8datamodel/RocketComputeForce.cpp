@@ -3,6 +3,7 @@
 #include <stddef.h>
 #include <intrin.h>
 #include <utility>
+#include "v8kernel/KernelIndex.h"
 
 namespace boost
 {
@@ -357,11 +358,6 @@ namespace RBX
 	{
 		virtual ~Instance();
 		char unobserved[0x130 - 4];
-	};
-
-	struct KernelIndex
-	{
-		int kernelIndex;
 	};
 
 	struct Connector : KernelIndex

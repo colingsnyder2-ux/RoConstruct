@@ -7,6 +7,8 @@
 #include "util/Sound.h"
 #include <stdexcept>
 #include <boost/bind.hpp>
+#include "Network/Client2008.h"
+#include "Network/Server2008.h"
 
 namespace RBX
 {
@@ -18,21 +20,6 @@ namespace RBX
 	void recordCameraHistory(const char*, const Instance*);
 	void weldInstance(boost::shared_ptr<Instance>);
 	void snapInstance(boost::shared_ptr<Instance>);
-
-	namespace Network
-	{
-		class Client
-		{
-		public:
-			static bool clientIsPresent(const Instance*, bool);
-		};
-
-		class Server
-		{
-		public:
-			static bool serverIsPresent(const Instance*, bool);
-		};
-	}
 
 	static __declspec(noinline) void checkRunPermissions(Instance* instance)
 	{

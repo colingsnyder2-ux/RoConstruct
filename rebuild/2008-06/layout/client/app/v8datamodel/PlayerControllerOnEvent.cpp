@@ -1,5 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <intrin.h>
+#include "G3D/ReferenceCountedObject.h"
+#include <G3D/Vector3.h>
 
 namespace boost
 {
@@ -69,31 +71,6 @@ namespace boost
 
 namespace G3D
 {
-	struct Vector3
-	{
-		float x, y, z;
-
-		Vector3(float a, float b, float c) : x(a), y(b), z(c) {}
-
-		Vector3(const Vector3& r) : x(r.x), y(r.y), z(r.z) {}
-
-		Vector3 operator*(float s) const { return Vector3(x * s, y * s, z * s); }
-
-		Vector3 operator+(const Vector3& r) const { return Vector3(x + r.x, y + r.y, z + r.z); }
-
-		Vector3& operator+=(const Vector3& r)
-		{
-			x += r.x;
-			y += r.y;
-			z += r.z;
-			return *this;
-		}
-
-		float squaredLength() const { return x * x + y * y + z * z; }
-
-		float unitize(float);
-		static const Vector3& zero();
-	};
 
 	struct CoordinateFrame
 	{
@@ -105,12 +82,6 @@ namespace G3D
 		Vector3 lookVector() const;
 	};
 
-	struct ReferenceCountedObject
-	{
-		virtual ~ReferenceCountedObject();
-		long count;
-		void* weakPointers;
-	};
 }
 
 namespace RBX

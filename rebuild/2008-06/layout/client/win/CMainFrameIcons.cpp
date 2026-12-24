@@ -11,41 +11,10 @@
 #include <algorithm>
 
 // Interface subset of native G3D/GImage.h and Color4uint8.h (as the unit roc_espeon_nativepngrowsource). Layout and ctor verified by 005105b0.
-namespace G3D
-{
-	struct Color4uint8
-	{
-		unsigned char r, g, b, a;
-	};
-
-	class GImage
-	{
-		unsigned char* _byte;
-
-	public:
-		enum Format
-		{
-			JPEG,
-			BMP,
-			TGA,
-			PCX,
-			ICO,
-			PNG,
-			PPM_ASCII,
-			PPM,
-			AUTODETECT,
-			UNKNOWN
-		};
-
-		int width, height, channels;
-		GImage(const unsigned char*, int, Format = AUTODETECT);
-		virtual ~GImage();
-
-		Color4uint8* pixel4() { return reinterpret_cast<Color4uint8*>(_byte); }
-	};
-}
 
 #undef FreeResource
+#include <G3D/Color4uint8.h>
+#include <G3D/GImage.h>
 extern "C" __declspec(dllimport) BOOL WINAPI FreeResource(HGLOBAL);
 static __declspec(noinline) bool loadIcon(
     CXTPImageManager* imageManager, UINT id, const char* name, XTPImageState state);

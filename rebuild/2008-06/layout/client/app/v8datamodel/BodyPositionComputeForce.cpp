@@ -1,5 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <intrin.h>
+#include "v8kernel/Cofm.h"
 
 class sp_counted_base
 {
@@ -111,12 +112,6 @@ namespace RBX
 	{
 		CoordinateFrame position;
 		Velocity velocity;
-	};
-
-	class Cofm
-	{
-	public:
-		float getMass();
 	};
 
 	class Clump

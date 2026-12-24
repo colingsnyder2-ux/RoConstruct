@@ -1,40 +1,13 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <algorithm>
 #include <math.h>
+#include "util/HitTestFilter.h"
+#include <G3D/Vector3.h>
 
 extern void alignedFree(void*);
 
 namespace G3D
 {
-	class Vector3
-	{
-	public:
-		float x, y, z;
-
-		Vector3() {}
-
-		Vector3(float _x, float _y, float _z) : x(_x), y(_y), z(_z) {}
-
-		Vector3(const Vector3& v) : x(v.x), y(v.y), z(v.z) {}
-
-		float dot(const Vector3& v) const { return x * v.x + y * v.y + z * v.z; }
-
-		float magnitude() const { return sqrtf(x * x + y * y + z * z); }
-
-		Vector3& operator=(const Vector3& v)
-		{
-			x = v.x;
-			y = v.y;
-			z = v.z;
-			return *this;
-		}
-
-		Vector3 operator-(const Vector3& v) const { return Vector3(x - v.x, y - v.y, z - v.z); }
-
-		Vector3 operator+(const Vector3& v) const { return Vector3(x + v.x, y + v.y, z + v.z); }
-
-		Vector3 operator*(float s) const { return Vector3(x * s, y * s, z * s); }
-	};
 
 	class Vector3int32
 	{
@@ -83,19 +56,6 @@ using namespace G3D;
 namespace RBX
 {
 	class Primitive;
-
-	class HitTestFilter
-	{
-	public:
-		enum Result
-		{
-			STOP_TEST = 0,
-			IGNORE_PRIM = 1,
-			INCLUDE_PRIM = 2
-		}; // INFERRED: 0060cd60 switch (0 stop, 1 skipped, 2 default when no filter)
-
-		virtual Result filterResult(const Primitive* p) const = 0;
-	};
 
 	class CoordinateFrame
 	{

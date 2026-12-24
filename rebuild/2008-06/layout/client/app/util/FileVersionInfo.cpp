@@ -117,11 +117,6 @@ namespace Ogre
 		__declspec(dllimport) const Quaternion& getWorldOrientation() const;
 	};
 
-	class Node
-	{
-	public:
-		virtual const Quaternion& getWorldOrientation() const;
-	};
 }
 
 // removed: Node::getWorldOrientation comes from the rgmain.dll import.

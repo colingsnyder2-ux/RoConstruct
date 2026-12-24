@@ -25,6 +25,8 @@
 #include <string>
 #include <vector>
 #define _OgreExport __declspec(dllimport)
+#include <G3D/Color4.h>
+#include <G3D/Vector3.h>
 
 // Full explosion source attempt; genuine used Ogre andG3D interfaces.
 namespace Ogre
@@ -4133,41 +4135,6 @@ namespace Ogre
 	typedef TRect<float> FloatRect;
 	typedef TRect<long> Rect;
 
-	struct Box
-	{
-		size_t left, top, right, bottom, front, back;
-
-		Box() {}
-
-		Box(size_t l, size_t t, size_t r, size_t b) : left(l), top(t), right(r), bottom(b), front(0), back(1)
-		{
-			((void)0);
-		}
-
-		Box(size_t l, size_t t, size_t ff, size_t r, size_t b, size_t bb)
-		    : left(l),
-		      top(t),
-		      right(r),
-		      bottom(b),
-		      front(ff),
-		      back(bb)
-		{
-			((void)0);
-		}
-
-		bool contains(const Box& def) const
-		{
-			return (def.left >= left && def.top >= top && def.front >= front && def.right <= right &&
-			        def.bottom <= bottom && def.back <= back);
-		}
-
-		size_t getWidth() const { return right - left; }
-
-		size_t getHeight() const { return bottom - top; }
-
-		size_t getDepth() const { return back - front; }
-	};
-
 	int __declspec(dllimport) findCommandLineOpts(
 	    int numargs, char** argv, UnaryOptionList& unaryOptList, BinaryOptionList& binOptList);
 
@@ -7636,25 +7603,6 @@ namespace Ogre
 
 namespace G3D
 {
-	class Vector3
-	{
-	public:
-		float x, y, z;
-
-		Vector3() : x(0), y(0), z(0) {}
-
-		Vector3(float a, float b, float c) : x(a), y(b), z(c) {}
-
-		Vector3(const Vector3& v) : x(v.x), y(v.y), z(v.z) {}
-
-		Vector3& operator=(const Vector3& v)
-		{
-			x = v.x;
-			y = v.y;
-			z = v.z;
-			return *this;
-		}
-	};
 
 	class Sphere
 	{
@@ -7665,11 +7613,6 @@ namespace G3D
 		virtual ~Sphere() {}
 	};
 
-	class Color4
-	{
-	public:
-		float r, g, b, a;
-	};
 }
 
 using namespace Ogre;

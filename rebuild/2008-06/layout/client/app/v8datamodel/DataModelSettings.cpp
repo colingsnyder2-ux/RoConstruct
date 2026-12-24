@@ -4,6 +4,9 @@
 #include <intrin.h>
 #include <stdlib.h>
 #define NULL 0
+#include "v8tree/Instance.h"
+#include "v8tree/VerbContainer.h"
+#include "util/UIEvent.h"
 
 namespace RBX
 {
@@ -21,14 +24,6 @@ namespace RBX
 		virtual bool isEnabled() const;
 		virtual bool isChecked() const;
 		virtual void doIt(IDataState*) = 0;
-	};
-
-	class VerbContainer
-	{
-	public:
-		virtual ~VerbContainer();
-		Verb* getVerb(std::string name);
-		char vcpad[0x24];
 	};
 
 	class GuiResponse
@@ -49,31 +44,6 @@ namespace RBX
 		static GuiResponse notUsed() { return GuiResponse(NOT_USED); }
 
 		static GuiResponse used() { return GuiResponse(USED); }
-	};
-
-	class UIEvent
-	{
-	public:
-		enum EventType
-		{
-			NO_EVENT,
-			MOUSE_RIGHT_BUTTON_DOWN,
-			MOUSE_RIGHT_BUTTON_UP,
-			MOUSE_LEFT_BUTTON_DOWN,
-			MOUSE_LEFT_BUTTON_UP,
-			MOUSE_MOVE,
-			MOUSE_DELTA,
-			MOUSE_IDLE,
-			MOUSE_WHEEL_FORWARD,
-			MOUSE_WHEEL_BACKWARD,
-			KEY_DOWN,
-			KEY_UP
-		};
-
-		EventType eventType;
-		void* userInput;
-		int key;
-		int mod;
 	};
 
 	class GuiEvent : public UIEvent
@@ -296,14 +266,6 @@ void DataModel::getRenderSettings(Settings& out)
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 // INFERRED: minimal local stand-ins for the types used, since no header excerpt was provided.
-namespace RBX
-{
-	class Instance
-	{
-	public:
-		void setParent(Instance* parent);
-	};
-}
 
 namespace boost
 {

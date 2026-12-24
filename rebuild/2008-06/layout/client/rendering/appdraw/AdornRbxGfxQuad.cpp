@@ -4,6 +4,7 @@
 #include <OgreMath.h>
 #include <OgreQuaternion.h>
 #define __Vector3_H__ // local copy of the declaration this body was proved against (the shared header differs)
+#include "OgreRbx/VRbxFont2008.h"
 
 namespace Ogre
 {
@@ -496,12 +497,6 @@ namespace Ogre
 		void setContext18(void*);
 		RbxSubEntity* addSubEntity(SubMesh*, unsigned int);
 		void mergeBounds(AxisAlignedBox);
-	};
-
-	class RbxFont
-	{
-	public:
-		~RbxFont();
 	};
 
 	SharedPtr<RbxFont> loadRbxFont(const std::string&);

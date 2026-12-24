@@ -3,6 +3,9 @@
 
 #include "RbxGraphics/Adorn.h"
 #include "gui/EquationDisplay.h"
+#include "Network/Client2008.h"
+#include "Network/Server2008.h"
+#include "Network/Players.h"
 
 namespace RBX
 {
@@ -97,23 +100,6 @@ namespace RBX
 	{
 		class Player;
 
-		class Client
-		{
-		public:
-			static bool clientIsPresent(const Instance* context, bool testInDatamodel);
-		};
-
-		class Server
-		{
-		public:
-			static bool serverIsPresent(const Instance* context, bool testInDatamodel);
-		};
-
-		class Players
-		{
-		public:
-			static Player* findLocalPlayer(const Instance* context);
-		};
 	}
 }
 

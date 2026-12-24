@@ -7,6 +7,7 @@
 #include <utility>
 #include <stddef.h>
 #include <ostream>
+#include "util/Association.h"
 
 namespace boost
 {
@@ -311,13 +312,6 @@ namespace RBX
 		Instance* const newParent;
 
 		AncestorChanged(Instance* c, Instance* o, Instance* n) : child(c), oldParent(o), newParent(n) {}
-	};
-
-	template<class T>
-	struct Association
-	{
-		struct Item;
-		std::vector<Item*> items;
 	};
 
 	template<class T>

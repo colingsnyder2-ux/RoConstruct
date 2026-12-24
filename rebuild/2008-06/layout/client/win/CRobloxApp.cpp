@@ -22,6 +22,8 @@
 #include "AppLeaves2008/RobloxCrashReporter2008.h"
 #include "util/ContentProvider.h"
 #include "v8datamodel/GameSettings.h"
+#include "CRobloxCommandLineInfo.h"
+#include "CBrowserDocManager.h"
 
 CString applicationBaseUrl();
 
@@ -120,22 +122,6 @@ int CRobloxApp::Run()
 	RBX::Security::Impersonator impersonator(RBX::Security::LocalGUI);
 	return CWinApp::Run();
 }
-
-class CRobloxCommandLineInfo : public CCommandLineInfo
-{
-public:
-	bool flag28, flag29, flag2a, flag2b, flag2c, flag2d, embeddedIde, noStartPage; // +28..+2f
-	std::vector<std::string> files;                                                // +30
-	CRobloxCommandLineInfo();                                                      // 0044c1b0 (sizeof 72)
-	virtual ~CRobloxCommandLineInfo();                                             // 0044c360
-};
-
-class CBrowserDocManager : public CDocManager
-{
-	CDocTemplate* browserTemplate; // +20
-public:
-	CBrowserDocManager(); // 00449650 (sizeof 36)
-};
 
 class NativeAtlModule
 {

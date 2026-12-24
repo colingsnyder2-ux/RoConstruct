@@ -1,5 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <intrin.h>
+#include "v8tree/Instance.h"
 
 namespace RBX
 {
@@ -47,28 +48,6 @@ namespace RBX
 		static GuiResponse used() { return GuiResponse(USED); }
 
 		static GuiResponse notUsed() { return GuiResponse(NOT_USED); }
-	};
-
-	class Instance
-	{
-	public:
-		virtual ~Instance();
-		virtual void v1();
-		virtual void v2();
-		virtual void v3();
-		virtual void v4();
-		virtual void v5();
-		virtual void v6();
-		virtual void v7();
-		virtual void v8();
-		virtual void v9();
-		virtual void v10();
-		virtual void v11();
-		virtual void v12();
-		virtual void v13();
-		virtual void v14();
-		virtual void v15();
-		char pad[0x12c];
 	};
 
 	class GuiTarget

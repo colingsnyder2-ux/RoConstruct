@@ -3,22 +3,12 @@
 #include <G3D/Vector3.h>
 #include <G3D/Matrix3.h>
 #include <G3D/CoordinateFrame.h>
+#include "v8kernel/Cofm.h"
+#include "humanoid/HumanoidState.h"
+#include "util/Velocity.h"
 
 namespace RBX
 {
-	class Velocity
-	{
-	public:
-		G3D::Vector3 linear, rotational;
-
-		__declspec(noinline) Velocity() : linear(G3D::Vector3::zero()), rotational(G3D::Vector3::zero()) {}
-
-		static const Velocity& zero()
-		{
-			static Velocity v;
-			return v;
-		}
-	};
 
 	struct PV
 	{
@@ -31,11 +21,6 @@ namespace RBX
 		char opaque[12];
 		PV pv;
 		void accumulateForce(const G3D::Vector3&, const G3D::Vector3&);
-	};
-
-	struct Cofm
-	{
-		float getMass() const;
 	};
 
 	struct Body
@@ -110,15 +95,6 @@ namespace RBX
 	{
 		G3D::Vector3 maxMoveAcceleration();
 		G3D::Vector3 minMoveAcceleration();
-
-		struct HumanoidState
-		{
-			char opaque[0x2c];
-			G3D::Vector3 floorTouchInWorld;
-			char opaque38[0xa0 - 0x38];
-			Humanoid* getHumanoid() const;
-			Primitive* getFloorPrimitive() const;
-		};
 
 		struct Balancing : HumanoidState
 		{

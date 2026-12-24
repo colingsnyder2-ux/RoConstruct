@@ -4,6 +4,7 @@
 #include <new>
 #include <windows.h>
 #include <GL/gl.h>
+#include <G3D/Log.h>
 
 namespace G3D
 {
@@ -11,12 +12,6 @@ namespace G3D
 	{
 	public:
 		virtual void v00();
-	};
-
-	class Log
-	{
-	public:
-		static Log* common();
 	};
 
 	class GLCaps

@@ -1299,34 +1299,6 @@ namespace Ogre
 		    int number, const String& description, const String& source, const char* file, long line);
 	};
 
-	class ExceptionFactory
-	{
-	private:
-		ExceptionFactory();
-
-	public:
-		static UnimplementedException create(ExceptionCodeType<Exception::ERR_NOT_IMPLEMENTED> code, const String& desc,
-		    const String& src, const char* file, long line);
-		static FileNotFoundException create(ExceptionCodeType<Exception::ERR_FILE_NOT_FOUND> code, const String& desc,
-		    const String& src, const char* file, long line);
-		static IOException create(ExceptionCodeType<Exception::ERR_CANNOT_WRITE_TO_FILE> code, const String& desc,
-		    const String& src, const char* file, long line);
-		static InvalidStateException create(ExceptionCodeType<Exception::ERR_INVALID_STATE> code, const String& desc,
-		    const String& src, const char* file, long line);
-		static InvalidParametersException create(ExceptionCodeType<Exception::ERR_INVALIDPARAMS> code,
-		    const String& desc, const String& src, const char* file, long line);
-		static ItemIdentityException create(ExceptionCodeType<Exception::ERR_ITEM_NOT_FOUND> code, const String& desc,
-		    const String& src, const char* file, long line);
-		static ItemIdentityException create(ExceptionCodeType<Exception::ERR_DUPLICATE_ITEM> code, const String& desc,
-		    const String& src, const char* file, long line);
-		static InternalErrorException create(ExceptionCodeType<Exception::ERR_INTERNAL_ERROR> code, const String& desc,
-		    const String& src, const char* file, long line);
-		static RenderingAPIException create(ExceptionCodeType<Exception::ERR_RENDERINGAPI_ERROR> code,
-		    const String& desc, const String& src, const char* file, long line);
-		static RuntimeAssertionException create(ExceptionCodeType<Exception::ERR_RT_ASSERTION_FAILED> code,
-		    const String& desc, const String& src, const char* file, long line);
-	};
-
 	class Any
 	{
 	public:
@@ -6060,21 +6032,6 @@ namespace G3D
 	std::string license();
 	uint32 __declspec(deprecated) crc32(const void* bytes, size_t numBytes);
 
-	class System
-	{
-	public:
-		static void* alignedMalloc(size_t bytes, size_t alignment);
-		typedef bool (*OutOfMemoryCallback)(size_t size, bool recoverable);
-		static OutOfMemoryCallback outOfMemoryCallback;
-		static void* realloc(void* block, size_t bytes);
-		static void alignedFree(void* ptr);
-		static void memcpy(void* dst, const void* src, size_t numBytes);
-		static const std::string& build();
-		static void describeSystem(class TextOutput& t);
-
-	private:
-	};
-
 	const bool DONT_SHRINK_UNDERLYING_ARRAY = false;
 	const int SORT_INCREASING = 1;
 	const int SORT_DECREASING = -1;
@@ -6718,81 +6675,6 @@ namespace G3D
 		inline bool isNull() const { return (m_pointer == 0); }
 
 		inline bool notNull() const { return (m_pointer != 0); }
-	};
-
-	template<class T>
-	class WeakReferenceCountedPointer : public _WeakPtr
-	{
-	private:
-		T* pointer;
-
-	public:
-		ReferenceCountedPointer<T> createStrongPtr() const { return ReferenceCountedPointer<T>(pointer); }
-
-	private:
-		void setPointer(T* p)
-		{
-			zeroPointer();
-			pointer = p;
-			if (pointer != 0)
-			{
-				_WeakPtrLinkedList* head = new _WeakPtrLinkedList(this, pointer->ReferenceCountedObject_weakPointer);
-				pointer->ReferenceCountedObject_weakPointer = head;
-			}
-			else
-			{
-			}
-		}
-
-		void zeroPointer()
-		{
-			ReferenceCountedPointer<T> strong = createStrongPtr();
-			if (strong.notNull())
-			{
-				do
-				{
-				} while (0);
-				_WeakPtrLinkedList** node = &pointer->ReferenceCountedObject_weakPointer;
-				while ((*node)->weakPtr != this)
-				{
-					node = &((*node)->next);
-					do
-					{
-					} while (0);
-				}
-				_WeakPtrLinkedList* temp = *node;
-				*node = temp->next;
-				delete temp;
-			}
-			pointer = 0;
-		}
-
-	public:
-		WeakReferenceCountedPointer();
-		template<class S>
-		inline WeakReferenceCountedPointer(const WeakReferenceCountedPointer<S>& p);
-		template<class S>
-		inline WeakReferenceCountedPointer(const ReferenceCountedPointer<S>& p);
-		WeakReferenceCountedPointer(const WeakReferenceCountedPointer<T>& weakPtr);
-		WeakReferenceCountedPointer(const ReferenceCountedPointer<T>& strongPtr);
-		~WeakReferenceCountedPointer();
-		WeakReferenceCountedPointer<T>& operator=(const WeakReferenceCountedPointer<T>& other);
-		WeakReferenceCountedPointer<T>& operator=(const ReferenceCountedPointer<T>& other);
-		bool operator==(const WeakReferenceCountedPointer<T>& other) const;
-		bool operator!=(const WeakReferenceCountedPointer<T>& other) const;
-		bool operator<(const WeakReferenceCountedPointer<T>& y) const;
-		bool operator>(const WeakReferenceCountedPointer<T>& y) const;
-		bool operator<=(const WeakReferenceCountedPointer<T>& y) const;
-		bool operator>=(const ReferenceCountedPointer<T>& y) const;
-
-	protected:
-		virtual void objectCollected()
-		{
-			do
-			{
-			} while (0);
-			pointer = 0;
-		}
 	};
 
 	class Color3

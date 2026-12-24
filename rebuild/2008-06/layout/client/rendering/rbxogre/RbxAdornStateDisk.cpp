@@ -28,10 +28,6 @@ struct Vec3
 	float x, y, z;
 };
 
-struct Rect2D
-{
-	Vec2 lo, hi;
-};
 struct UIntArray;
 
 extern "C" Vec3* __cdecl fn_005ec220(Vec3* out, const Vec3* uvw);

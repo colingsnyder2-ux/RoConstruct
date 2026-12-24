@@ -7,6 +7,7 @@
 #include <windows.h>
 #include <boost/shared_ptr.hpp>
 #include <boost/any.hpp>
+#include "util/Name.h"
 
 struct HeadNode
 {
@@ -108,16 +109,6 @@ extern "C" float __fastcall fn_0059eca0(RbxOwner* self, int unusedEdx)
 		}
 	}
 	return 0.0f;
-}
-
-namespace RBX
-{
-	class Name
-	{
-	public:
-		// INFERRED: minimal declaration; real header not available.
-		static const Name& declare(const char* name, int index);
-	};
 }
 
 // INFERRED: unknown global holding the declared 'Position' name.

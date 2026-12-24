@@ -4,6 +4,8 @@
 #include "v8world/Primitive2008.h"
 #include "v8world/World2008.h"
 #include "v8kernel/Body2008.h"
+#include "v8datamodel/ForceField.h"
+#include "v8datamodel/Workspace.h"
 
 namespace RBX
 {
@@ -12,18 +14,6 @@ namespace RBX
 	public:
 		static PartInstance* fromPrimitive(Primitive* primitive); // 00599f80
 		void destroyJoints();                                     // 00598c70
-	};
-
-	class ForceField
-	{
-	public:
-		static bool isProtected(Instance* instance); // 0062d3d0
-	};
-
-	class Workspace
-	{
-	public:
-		static World* getWorldIfInWorkspace(const Instance* instance); // 005a0560
 	};
 
 	void Explosion::doBlast(const G3D::Array<Primitive*>& primitives)

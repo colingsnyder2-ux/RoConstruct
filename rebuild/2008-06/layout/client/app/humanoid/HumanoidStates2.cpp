@@ -4,39 +4,12 @@
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8kernel/KernelIndex.h"
+#include "v8kernel/Connector2008.h"
 
 namespace RBX
 {
 	class Body;
 
-	class Connector : public KernelIndex
-	{
-	public:
-		Connector() {}
-
-		__declspec(noinline) int& getKernelIndex() { return kernelIndex; }
-
-		virtual ~Connector() {} // slot 0 (??_G 006062c0)
-
-		virtual void computeForce(const float dt, bool throttling) = 0; // slot 1
-
-		virtual bool canThrottle() const // slot 2 (00565950)
-		{
-			return true;
-		}
-
-		virtual bool getBroken() // slot 3 (0060a2f0)
-		{
-			return false;
-		}
-
-		virtual Body* getBody(int i) = 0;
-
-		virtual float potentialEnergy() // slot 5 (005e72c0)
-		{
-			return 0;
-		}
-	};
 }
 
 #define NATIVE_HUMANOID_UNIT_CONNECTOR

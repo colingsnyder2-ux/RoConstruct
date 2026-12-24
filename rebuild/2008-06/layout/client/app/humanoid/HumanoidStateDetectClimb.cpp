@@ -6,6 +6,10 @@
 #include "G3D/Ray.h"
 #include "G3D/LineSegment.h"
 #include <string>
+#include "util/Name.h"
+#include "v8tree/Instance.h"
+#include "util/HitTestFilter.h"
+#include "v8kernel/Body2008.h"
 
 namespace G3D
 {
@@ -75,30 +79,6 @@ namespace RBX
 		virtual void lineSegment(const G3D::LineSegment&, const G3D::Color4&, float) = 0;
 	};
 
-	class Instance
-	{
-	public:
-		virtual ~Instance();
-		char opaque[0x104 - 4];
-		Instance* parent;
-
-		Instance* getParent() const { return parent; }
-	};
-
-	class Body
-	{
-	public:
-		char opaque[0x94];
-		G3D::CoordinateFrame frame;
-		void updatePV() const;
-
-		const G3D::CoordinateFrame& getCoordinateFrame() const
-		{
-			updatePV();
-			return frame;
-		}
-	};
-
 	class Humanoid : public Instance
 	{
 	public:
@@ -121,25 +101,6 @@ namespace RBX
 	};
 	class Name;
 	class Primitive;
-
-	class INamed
-	{
-	public:
-		virtual const Name& getName() const = 0;
-	};
-
-	class HitTestFilter
-	{
-	public:
-		enum Result
-		{
-			STOP_TEST,
-			IGNORE_PRIM,
-			INCLUDE_PRIM
-		};
-
-		virtual Result filterResult(const Primitive*) const = 0;
-	};
 
 	namespace HUMAN
 	{

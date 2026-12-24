@@ -54,10 +54,4 @@ namespace RBX
 		virtual Kernel& getKernel();
 	}; // INFERRED: slot 3 (+0xc)
 
-	struct World
-	{
-		char pad[0x88];
-		KernelOwner* owner;
-		Kernel& getKernel(); // 005e9150
-	};
 }

@@ -1,12 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-namespace RBX
-{
-	class Name
-	{
-	public:
-		static const Name& declare(const char* name, int index);
-	};
-}
+#include "util/Name.h"
 
 // INFERRED: global holding pointer to declared Name (reference-like)
 extern const RBX::Name* g_0097d948;

@@ -141,26 +141,12 @@ namespace RBX
 		virtual ~JointsServiceSecondaryBase() {}
 	};
 
-	class JointsService : public JointsServicePrimaryBase, public JointsServiceSecondaryBase
-	{
-	public:
-		JointsService();
-		virtual ~JointsService();
-	};
-
 	// Defining the constructor forces emission of the vtable, and with it the
 	// `vector deleting destructor'`adjustor{16}' thunk for the secondary base.
 	// dd: definition dropped, defined in DataModelInitialize.obj: JointsService::JointsService() {}
 	// dd: definition dropped, defined in DataModelInitialize.obj: JointsService::~JointsService() {}
 
 } // namespace RBX
-
-namespace RBX
-{
-	namespace Reflection
-	{
-	}
-}
 
 typedef boost::shared_ptr<void> Pair;
 extern Pair global_pair;

@@ -1,4 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "util/HitTestFilter.h"
 namespace RBX
 {
 	class Instance
@@ -22,19 +23,6 @@ namespace RBX
 		float alphaModifier;
 		static PartInstance* fromPrimitive(Primitive* p);
 		bool getIsTransparent() const;
-	};
-
-	class HitTestFilter
-	{
-	public:
-		enum Result
-		{
-			STOP_TEST = 0,
-			IGNORE_PRIM = 1,
-			INCLUDE_PRIM = 2
-		};
-
-		virtual Result filterResult(const Primitive* testMe) const = 0;
 	};
 
 	class PartByLocalCharacter : public HitTestFilter

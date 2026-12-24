@@ -1,6 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <stddef.h>
 #include <typeinfo>
+#include "util/Name.h"
 
 // INFERRED: String stands in for the 28-byte std::string; its destructor is the
 // MSVCP90 import called through the pointer at 0x802468.
@@ -117,15 +118,6 @@ extern "C" void __fastcall fn_00598750(Local_00598750* self, int unusedEdx, floa
 		self->value = v;
 		self->changed(reinterpret_cast<const void*>(g_00975f4c));
 	}
-}
-
-namespace RBX
-{
-	class Name
-	{
-	public:
-		static const Name& declare(const char* name, int index);
-	};
 }
 
 // INFERRED: global at 0x976038 holds a pointer to a declared Name; string literal at 0x94a240

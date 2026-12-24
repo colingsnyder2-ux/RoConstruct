@@ -31,6 +31,7 @@
 #include "CRobloxApp.h"
 #include "util/Name.h"
 #include "util/Object.inl"
+#include "CRobloxReportSubViews.h"
 
 DEVMODEA findDisplayMode(LPCSTR deviceName, int pixels);
 
@@ -163,12 +164,6 @@ void CMainFrame::handle_430bd0()
 		hideEditorChrome();
 	}
 }
-
-// Report pane view (docking pane 0x8c): only its runtime class is used here.
-class CRobloxReportPaneView : public CRobloxReportView
-{
-	DECLARE_DYNCREATE(CRobloxReportPaneView)
-};
 
 IMPLEMENT_DYNCREATE(CWrapperView, CView)
 

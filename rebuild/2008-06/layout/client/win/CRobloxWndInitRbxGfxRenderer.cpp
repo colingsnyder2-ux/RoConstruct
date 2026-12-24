@@ -10,6 +10,7 @@
 #include "GLG3D/RenderDevice.h"
 #include "util/RunStateOwner.h"
 #include <G3D/Stopwatch.h>
+#include "v8datamodel/GlobalSettings.h"
 
 // INFERRED: Ogre imports declared locally (VisualEngine2008.h needs OgrePrerequisites.h, not on the include path).
 namespace Ogre
@@ -91,12 +92,6 @@ namespace RBX
 		std::string gfxcard() const;
 	};
 
-	template<class T, const char* sName>
-	class GlobalSettingsItem
-	{
-	public:
-		static T& singleton();
-	};
 }
 
 void CRobloxWnd::initRbxGfxRenderer(int width, int height)

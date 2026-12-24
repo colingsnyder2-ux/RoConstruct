@@ -7,6 +7,7 @@
 #include <typeinfo>
 #include <cstddef>
 #include <intrin.h>
+#include <G3D/Vector2.h>
 
 namespace boost
 {
@@ -519,13 +520,6 @@ typedef char appearance_countbase_size[sizeof(boost::detail::sp_counted_base) ==
 
 namespace G3D
 {
-	class Vector2
-	{
-	public:
-		float x, y;
-
-		Vector2() {}
-	};
 
 	class Vector3
 	{

@@ -12,6 +12,9 @@
 #include <OgreResourceGroupManager.h>
 #include <OgreSphere.h>
 #include <OgreMaterial.h>
+#include "OgreRbx/VRbxFont2008.h"
+#include "AppUnit67C_2008/RbxSubEntity2008.h"
+#include "OgreRbx/RbxEntity2008.h"
 
 namespace Ogre
 {
@@ -32,17 +35,6 @@ namespace Ogre
 
 	class VisualEngine;
 
-	class RbxSubEntity : public SubEntity, public ShadowCaster
-	{
-	public:
-		virtual ~RbxSubEntity();
-		virtual void setFloat138(float);
-		virtual float getFloat138() const;
-		void setLodMesh(unsigned int, SubMesh*);
-		SubMesh* getLodMesh(unsigned int);
-		void setLod(unsigned int);
-	};
-
 	class RbxSceneNode : public SceneNode
 	{
 		typedef std::map<unsigned long, Matrix4*> TransformMap;
@@ -58,30 +50,6 @@ namespace Ogre
 		virtual const Sphere& getSphere(unsigned long) const;
 	};
 	class RbxEntityEntry;
-
-	class RbxEntity : public Entity
-	{
-		void* field274;
-		bool field278, field279, field27a;
-		AxisAlignedBox field27c;
-		float field29c;
-		int field2a0;
-		std::vector<RbxEntityEntry> field2a4;
-
-	public:
-		RbxEntity();
-		virtual ~RbxEntity();
-		void setMesh(MeshPtr);
-		void setContext18(void*);
-		RbxSubEntity* addSubEntity(SubMesh*, unsigned int);
-		void mergeBounds(AxisAlignedBox);
-	};
-
-	class RbxFont
-	{
-	public:
-		~RbxFont();
-	};
 
 	SharedPtr<RbxFont> loadRbxFont(const std::string&);
 }

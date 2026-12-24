@@ -8,6 +8,7 @@
 #include "util/Utilities.h"
 #include <G3D/Vector2int16.h>
 #include <cstdio>
+#include "v8kernel/SimBody.h"
 
 namespace RBX
 {
@@ -75,7 +76,6 @@ template<> void TypedPropertyDescriptor<E>::readValue(DescribedBase* instance, c
 
 namespace RBX
 {
-	class SimBody { public: ~SimBody(); };
 	SimBody::~SimBody() {}
 }
 

@@ -1,20 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <G3D/Color3.h>
+#include "util/Color.h"
 
 namespace RBX
 {
-	// INFERRED: class shape from the decorated names only (static members, no instances observed).
-	class Color
-	{
-	public:
-		static const G3D::Color3& red();
-		static const G3D::Color3& blue();
-		static const G3D::Color3& green();
-		static const G3D::Color3& purple();
-		static const G3D::Color3& orange();
-		static const G3D::Color3& yellow();
-		static const G3D::Color3& pink();
-	};
 
 	const G3D::Color3& Color::red()
 	{

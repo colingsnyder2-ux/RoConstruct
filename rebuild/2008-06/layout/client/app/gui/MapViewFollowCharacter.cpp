@@ -1,47 +1,17 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include <G3D/Vector2.h>
+#include <G3D/Vector3.h>
+#include <G3D/CoordinateFrame.h>
+#include "v8datamodel/PartInstance.h"
+#include "humanoid/Humanoid2008.h"
 // INFERRED: minimal local declarations; the native headers are not included
 // because the previous include path did not exist. Mangled names match the
 // disassembly comments.
-namespace G3D
-{
-	class Vector2
-	{
-	public:
-		float x, y;
-
-		Vector2() {}
-	};
-
-	class Vector3
-	{
-	public:
-		float x, y, z;
-		Vector2 xz() const;
-	};
-
-	class CoordinateFrame
-	{
-	public:
-		float rotation[9];
-		Vector3 translation;
-	};
-}
 
 namespace RBX
 {
 	class ModelInstance;
 
-	class PartInstance
-	{
-	public:
-		const G3D::CoordinateFrame& getCoordinateFrame() const;
-	};
-
-	class Humanoid
-	{
-	public:
-		static PartInstance* getHeadFromCharacter(const ModelInstance* character);
-	};
 }
 
 // INFERRED: owner object type unknown; accessed by offset, as in the disassembly.

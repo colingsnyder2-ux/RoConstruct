@@ -1,15 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/Joints2008.h"
 #include "util/Math.h"
+#include "v8world/Primitive2008.h"
 
 namespace RBX
 {
-	class Primitive
-	{
-	public:
-		__declspec(noinline) const G3D::CoordinateFrame& getCoordinateFrame() const; // 005e82c0
-		G3D::CoordinateFrame getFaceCoordInObject(NormalId objectFace);              // 005e7680
-	};
 
 	bool RigidJoint::isAligned()
 	{

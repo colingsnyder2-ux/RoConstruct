@@ -1,18 +1,13 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxView.h"
 #include <string>
+#include <G3D/Rect2D.h>
 
 // INFERRED: no G3D header was reachable, so the G3D types the target uses are
 // declared locally. Only the signatures needed for the mangled names to match
 // are given.
 namespace G3D
 {
-	class Rect2D
-	{
-	public:
-		float x0, y0, x1, y1;
-		static Rect2D xywh(float x, float y, float w, float h);
-	};
 
 	class RenderDevice
 	{

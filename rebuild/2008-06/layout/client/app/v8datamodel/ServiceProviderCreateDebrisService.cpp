@@ -2,19 +2,12 @@
 #include <boost/shared_ptr.hpp>
 #include <intrin.h>
 #include <stdlib.h>
+#include "v8tree/Instance.h"
 
 // INFERRED: the CRT header does not declare this here, so declare it locally as an imported function.
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 // INFERRED: minimal local stand-ins for the types used, since no header excerpt was provided.
-namespace RBX
-{
-	class Instance
-	{
-	public:
-		void setParent(Instance* parent);
-	};
-}
 
 namespace boost
 {

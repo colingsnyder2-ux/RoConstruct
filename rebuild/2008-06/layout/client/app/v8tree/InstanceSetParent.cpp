@@ -9,13 +9,3 @@
 #include <algorithm>
 #include <stdexcept>
 
-namespace RBX
-{
-	struct ChildRemoved
-	{
-		boost::shared_ptr<Instance> child;
-
-		ChildRemoved(Instance* value) : child(shared_from(value)) {}
-	};
-
-}

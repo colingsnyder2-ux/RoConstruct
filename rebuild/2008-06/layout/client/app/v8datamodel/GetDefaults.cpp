@@ -3,6 +3,7 @@
 #include <G3D/System.h>
 #include "G3D/Array.h"
 #include "G3D/Vector4.h"
+#include "v8datamodel/Camera.h"
 
 namespace RBX
 {
@@ -186,11 +187,6 @@ namespace RBX
 		};
 	}
 
-	class Camera
-	{
-	public:
-		void onHeartbeat();
-	};
 }
 
 // INFERRED: the object embedded at +0x288 has a vtable whose slot 1 returns the Camera.

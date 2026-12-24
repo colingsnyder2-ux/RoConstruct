@@ -1,5 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <G3D/Vector2.h>
+#include "Network/Player.h"
 extern "C" double __cdecl clockSeconds();
 
 struct Event
@@ -82,14 +83,6 @@ namespace RBX
 {
 	class ServiceProvider;
 
-	namespace Network
-	{
-		class Player
-		{
-		public:
-			static void __cdecl onLocalPlayerNotIdle(ServiceProvider* serviceProvider);
-		};
-	}
 }
 
 void S::processEvent(const Event* event)

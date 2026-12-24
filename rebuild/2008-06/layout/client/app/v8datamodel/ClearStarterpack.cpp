@@ -3,23 +3,11 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Hopper.h"
 #include <stdexcept>
+#include "Network/Client2008.h"
+#include "Network/Server2008.h"
 
 namespace RBX
 {
-	namespace Network
-	{
-		class Client
-		{
-		public:
-			static bool clientIsPresent(const Instance*, bool);
-		};
-
-		class Server
-		{
-		public:
-			static bool serverIsPresent(const Instance*, bool);
-		};
-	}
 
 	static __declspec(noinline) void checkRunPermissions(Instance* instance)
 	{
