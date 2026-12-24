@@ -402,3 +402,8 @@ namespace RBX
 {
 	template ContentProvider* ServiceProvider::create<ContentProvider>() const; // 0041eea0
 }
+
+namespace RBX
+{
+	template const Name& NonFactoryProduct<Instance, sContentProvider>::getClassName() const;
+}

@@ -154,3 +154,9 @@ namespace RBX
 {
 	template GameSettings& GlobalSettingsItem<GameSettings, sGameSettings>::singleton();
 }
+
+namespace RBX
+{
+	template<>
+	GlobalSettingsItem<GameSettings, sGameSettings>* GlobalSettingsItem<GameSettings, sGameSettings>::sing = 0;
+}

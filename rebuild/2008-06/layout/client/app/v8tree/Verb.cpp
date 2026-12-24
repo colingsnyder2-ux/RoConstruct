@@ -63,3 +63,10 @@ template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const*,
     std::less<RBX::Name const*>, std::allocator<std::pair<RBX::Name const* const, RBX::Verb*> >, 0> >::_Node*>;
 template class std::map<RBX::Name const*, RBX::Verb*, std::less<RBX::Name const*>,
     std::allocator<std::pair<RBX::Name const* const, RBX::Verb*> > >;
+
+RBX::Verb::Verb(VerbContainer* container, std::string name)
+    : name(Name::declare(name.c_str(), -1)),
+      container(container)
+{
+	container->verbs[&this->name] = this;
+}

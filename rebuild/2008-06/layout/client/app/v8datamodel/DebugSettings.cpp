@@ -1,5 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/DebugSettings.h"
+#include "v8tree/Instance.h"
+#include "util/Object.h"
 #include "v8datamodel/Workspace.h"
 #include <algorithm>
 #include "v8datamodel/PartInstance.h"
@@ -21,10 +23,8 @@
 #include "v8datamodel/Camera.h"
 #include "reflection/Metadata.h"
 #include "CRenderSettings.h"
-#include "v8tree/Instance.h"
 #include <string.h>
 #include <boost/shared_ptr.hpp>
-#include "util/Object.h"
 #include "util/StandardOut.h"
 #include <fmod.h>
 #include <fmod_errors.h>
@@ -762,4 +762,10 @@ namespace RBX
 	}
 
 	template DebugSettings& GlobalSettingsItem<DebugSettings, sDebugSettings>::singleton();
+}
+
+namespace RBX
+{
+	template<>
+	GlobalSettingsItem<DebugSettings, sDebugSettings>* GlobalSettingsItem<DebugSettings, sDebugSettings>::sing = NULL;
 }

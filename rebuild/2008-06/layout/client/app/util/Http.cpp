@@ -12,6 +12,8 @@
 #include <boost/iostreams/filter/gzip.hpp>
 #include "util/ContentProvider.h"
 #include <boost/iostreams/stream_buffer.hpp>
+#include <boost/thread/once.hpp>
+#include <atlbase.h>
 
 // Device class names from the RTTI of their boost.iostreams buffers: .?AV?$indirect_streambuf@VWiniInetRequest_source@@ / .?AV?$stream_buffer@VWiniInetRequest_source@@ (sic) and
 // .?AV?$stream_buffer@UString_sink@@. read() shares one failure block for both early exits (hence the goto) and
@@ -237,3 +239,35 @@ template class boost::iostreams::stream_buffer<boost::iostreams::basic_gzip_deco
 // Boost 1.34.1 filtering streams; pending source identity and ABI proof.
 template class boost::iostreams::filtering_stream<boost::iostreams::output>;
 template class boost::iostreams::filtering_stream<boost::iostreams::input>;
+
+namespace RBX
+{
+	int httpTransportMode = -1;
+
+	void setHttpTransportMode(int mode)
+	{
+		httpTransportMode = mode;
+	}
+}
+
+namespace RBX
+{
+	bool skipTrustCheck;
+	boost::once_flag trustCheckOnce = BOOST_ONCE_INIT;
+}
+
+namespace RBX
+{
+	extern bool skipTrustCheck;
+
+	void initializeTrustCheck()
+	{
+		DWORD value = 0;
+		ATL::CRegKey key;
+		if (key.Open(HKEY_CURRENT_USER, "Software\\ROBLOX Corporation\\Roblox", KEY_READ) == ERROR_SUCCESS)
+			key.QueryDWORDValue("SkipTrustCheck", value);
+		else if (key.Open(HKEY_LOCAL_MACHINE, "Software\\Roblox", KEY_READ) == ERROR_SUCCESS)
+			key.QueryDWORDValue("SkipTrustCheck", value);
+		skipTrustCheck = value != 0;
+	}
+}

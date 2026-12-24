@@ -35,6 +35,9 @@
 #include "v8datamodel/Stats.h"
 #include "util/Object.inl"
 #include "v8tree/Service.inl"
+#include <afxwin.h>
+#include <afxdisp.h>
+#include "util/standardout.h"
 
 namespace RBX
 {
@@ -473,4 +476,75 @@ namespace RBX
 namespace RBX
 {
 	template Selection* ServiceProvider::find<Selection>() const;
+}
+
+namespace RBX
+{
+	char sWorkspace[] = "Workspace";
+	char sRootInstance[] = "RootInstance";
+
+	extern const char sPVInstance[] = "PVInstance";
+}
+
+namespace RBX
+{
+	template<>
+	const Name& NonFactoryProduct<RootInstance, sWorkspace>::getClassName() const
+	{
+		return className();
+	}
+
+	template const Name& NonFactoryProduct<RootInstance, sWorkspace>::className();
+}
+
+#pragma comment(linker, "/alternatename:??$create@VWorkspace@RBX@@@ServiceProvider@RBX@@QBEPAVWorkspace@1@XZ=??$find@VWorkspace@RBX@@@ServiceProvider@RBX@@QBEPAVWorkspace@1@XZ")
+
+namespace ATL
+{
+	HRESULT __stdcall AtlReportError(REFCLSID, const char*, DWORD, const char*, REFIID, HRESULT);
+}
+
+__declspec(noreturn) void __cdecl raiseWorkspaceError(HRESULT hr, REFCLSID context)
+{
+	char buffer[1024];
+	COleException* e = new COleException;
+	e->m_sc = E_NOTIMPL;
+	e->GetErrorMessage(buffer, 1024, 0);
+	ATL::AtlReportError(context, buffer, 0, NULL, IID_NULL, hr);
+	throw e;
+}
+
+extern void __cdecl reportWorkspaceStatus(unsigned short, const char*);
+
+void __cdecl reportWorkspaceHResult(int severity, HRESULT code, const char* file, int line)
+{
+	COleException error;
+	char buffer[1024];
+	error.m_sc = code;
+	error.COleException::GetErrorMessage(buffer, 1024, 0);
+	CStringA message;
+	message.Format("HRESULT = %d: %s\n%s(%d)", code, buffer, file, line);
+	reportWorkspaceStatus((unsigned short)severity, message);
+}
+
+void __cdecl reportWorkspaceStatus(unsigned short status, const char* message)
+{
+	switch (status)
+	{
+	case 0:
+		RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
+		break;
+	case 1:
+		RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
+		break;
+	case 4:
+		RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
+		break;
+	case 8:
+		RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
+		break;
+	case 16:
+		RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
+		break;
+	}
 }

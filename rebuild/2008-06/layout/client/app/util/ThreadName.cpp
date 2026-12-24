@@ -23,3 +23,5 @@ const char* currentThreadName()
 }
 
 template class boost::thread_specific_ptr<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >;
+
+const char* defaultThreadName = "rbx_thread";

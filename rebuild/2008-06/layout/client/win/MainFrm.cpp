@@ -870,3 +870,7 @@ void CMainFrame::handle_42ee80()
 {
 	showSettingsDialog(this);
 }
+
+bool nativeLockA;
+bool nativeLockB;
+bool nativeLockC;

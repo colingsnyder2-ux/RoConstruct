@@ -19,3 +19,11 @@ namespace RBX
 		template G3D::CoordinateFrame& Value::genericConvert<G3D::CoordinateFrame>();
 	}
 }
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template G3D::Vector2int16& Value::genericConvert<G3D::Vector2int16>();
+	}
+}

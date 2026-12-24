@@ -39,6 +39,10 @@
 #include "reflection/property.h"
 #include "v8tree/Instance.h"
 #include <string>
+#include "util/Guid.h"
+#include "util/Name.h"
+#include "Network/IdSerializer.h"
+#include "util/Object.inl"
 
 namespace RBX
 {
@@ -1207,3 +1211,55 @@ namespace RBX
 		boost::shared_ptr<Marker> (*nativeReplicatorNewMarker)() = &Marker::newMarker;
 	}
 }
+
+namespace RBX
+{
+	namespace Network
+	{
+		void reportNullBinding(Guid::Data id, int counter, const Name* lastName)
+		{
+			StandardOut::singleton()->print(
+			    MESSAGE_INFO, "Replicator: Last item %d, Last name %s", counter, lastName ? lastName->c_str() : "NULL");
+			StandardOut::singleton()->print(
+			    MESSAGE_ERROR, "Replicator: Can't find object for %s:%d", id.scope->c_str(), id.index);
+			// BROWSER DEVIATION (was RBXCRASH, an intentional null write): throw so the
+			// replicator's OnReceive can drop this one connection instead of killing the
+			// whole server process. A malformed or hostile client packet must not be a DoS.
+			throw std::runtime_error(std::string("Replicator: Can't find object for ") + id.scope->c_str());
+		}
+	}
+}
+
+namespace RBX
+{
+	namespace Network
+	{
+		class Replicator;
+		extern const char sReplicator[];
+		const char sReplicator[] =
+		    "NetworkReplicator"; // 008244e4 (RTTI $1?sReplicator@23@3QBDB; classDescriptor 004b3800)
+	}
+
+	template class DescribedNonCreatable<Network::Replicator, Network::IdSerializer, Network::sReplicator>;
+}
+
+template class std::_Tree<std::_Tmap_traits<RBX::Guid::Data,
+    std::vector<RBX::Network::IdSerializer::WaitItem, std::allocator<RBX::Network::IdSerializer::WaitItem> >,
+    std::less<RBX::Guid::Data>,
+    std::allocator<std::pair<RBX::Guid::Data const,
+        std::vector<RBX::Network::IdSerializer::WaitItem, std::allocator<RBX::Network::IdSerializer::WaitItem> > > >,
+    0> >;
+template class std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
+    unsigned char, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+    std::allocator<
+        std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, unsigned char> >,
+    0> >;
+template class std::_Vector_val<RBX::Network::IdSerializer::WaitItem,
+    std::allocator<RBX::Network::IdSerializer::WaitItem> >;
+template class std::allocator<RBX::Network::IdSerializer::WaitItem>;
+template class std::map<RBX::Guid::Data,
+    std::vector<RBX::Network::IdSerializer::WaitItem, std::allocator<RBX::Network::IdSerializer::WaitItem> >,
+    std::less<RBX::Guid::Data>,
+    std::allocator<std::pair<RBX::Guid::Data const,
+        std::vector<RBX::Network::IdSerializer::WaitItem, std::allocator<RBX::Network::IdSerializer::WaitItem> > > > >;
+template class std::vector<RBX::Network::IdSerializer::WaitItem, std::allocator<RBX::Network::IdSerializer::WaitItem> >;

@@ -7,6 +7,9 @@
 #include <fstream>
 #include "v8tree/Service.h"
 #include "util/Object.inl"
+#include "CRenderSettings.h"
+#include <G3D/format.h>
+#include <stdexcept>
 
 namespace RBX
 {
@@ -107,4 +110,64 @@ namespace RBX
 	MergeBinder::MergeBinder() {}
 
 	boost::recursive_mutex GlobalSettings::mutex;
+}
+
+extern const char sRenderSettings[] = "RenderSettings";
+
+namespace RBX
+{
+	template<typename Class, const char* ClassName>
+	GlobalSettingsItem<Class, ClassName>::GlobalSettingsItem()
+	{
+		this->setName(ClassName);
+		if (sing)
+			throw std::runtime_error(G3D::format("singleton %s already exists", ClassName));
+		sing = this;
+	}
+
+	template<typename Class, const char* ClassName>
+	GlobalSettingsItem<Class, ClassName>::~GlobalSettingsItem()
+	{
+		sing = NULL;
+	}
+
+	template<>
+	const Name& FactoryProduct<CRenderSettings, GlobalSettings::Item, sRenderSettings>::getClassName() const
+	{
+		return Name::declare<sRenderSettings>();
+	}
+
+	template GlobalSettingsItem<CRenderSettings, sRenderSettings>::GlobalSettingsItem();
+
+	template GlobalSettingsItem<CRenderSettings, sRenderSettings>::~GlobalSettingsItem();
+
+}
+
+namespace RBX
+{
+	bool distributedPhysics = false;      // 00974e61 (.bss)
+	bool throttleAt30Fps = true;          // 00946790 (.data, initial 1)
+	double profilerBucketTimeSpan = 0.01; // 0094f638 (.data)
+	double profilerWindow = 3.0;          // 0094f640 (.data)
+	long instanceCount = 0;               // 0096df94 (.bss)
+	bool shadowsEnabled = false;          // 0096de64 (.bss; INFERRED name, ViewBase2008.h)
+	int spatialHashLevels = 4;            // 009625a8 (.data, initial 4; INFERRED name, SpatialHash2008.h)
+	int renderMode = 0;                   // INFERRED: address unknown, zero-initialised
+
+	namespace HUMAN
+	{
+		float freefallYawLimitGain = 120000.0f;
+	}
+
+	namespace ViewNew
+	{
+		bool useBevels = true;      // 009413c0 (.data, initial 1)
+		bool buildingBevel = false; // 0097275c (.bss)
+		float currentBevel = 0.0f;  // 00972758 (.bss)
+	}
+
+	namespace RenderNew
+	{
+		bool shadeGroupCreated = false; // INFERRED: address unknown, zero-initialised
+	}
 }

@@ -14,6 +14,8 @@
 #include "v8datamodel/Visit.h"
 #include "util/Object.h"
 #include "util/Object.inl"
+#include "v8datamodel/Decal.h"
+#include "v8datamodel/Message.h"
 
 template boost::shared_ptr<ChatEnter> RBX::Creatable<RBX::Instance>::create<ChatEnter>();
 template boost::shared_ptr<RBX::Network::Players> RBX::Creatable<RBX::Instance>::create<RBX::Network::Players>();
@@ -60,3 +62,15 @@ template class boost::shared_ptr<ChatEnter>;
 template class boost::shared_ptr<RBX::LocalScript>;
 template class boost::shared_ptr<RBX::Network::Players>;
 template class boost::shared_ptr<RBX::Script>;
+
+namespace RBX
+{
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator
+	    FactoryProduct<Class, DerivedClass, ClassName>::creator;
+}
+
+#define CREATOR(C, D, N) template const RBX::ICreator& RBX::FactoryProduct<C, D, N>::getCreator();
+CREATOR(RBX::Decal, RBX::FaceInstance, RBX::sDecal)
+CREATOR(RBX::Texture, RBX::Decal, RBX::sTexture)
+CREATOR(RBX::Message, RBX::Instance, RBX::sMessage)

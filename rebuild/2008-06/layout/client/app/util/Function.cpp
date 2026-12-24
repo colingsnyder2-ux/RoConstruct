@@ -49,3 +49,23 @@ Result __cdecl bindCallback(void (*p)(), int a, int b, Function f)
 {
 	return Result((void*)p, Function(a, b, f));
 }
+
+struct Table
+{
+	void(__cdecl* manage)(void*, void*, int);
+};
+
+struct Base
+{
+	Base(void*, void*, Function);
+};
+
+struct S : Base
+{
+	S(void*, void*, Function);
+};
+
+S::S(void* first, void* second, Function function) : Base(first, second, function) {}
+
+// native-flags: /O2 /GS- /EHsc /MD
+// native-profile: vendor

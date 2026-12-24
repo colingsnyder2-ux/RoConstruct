@@ -60,3 +60,12 @@ namespace RBX
 		return keyDown(SDLK_RCTRL) || keyDown(SDLK_LCTRL);
 	}
 }
+
+typedef char NativeUserInputBaseSize[sizeof(RBX::UserInputBase) == 0x28 ? 1 : -1];
+
+namespace RBX
+{
+	UserInputBase::UserInputBase() : currentCursor(NULL) {}
+
+	UserInputBase::~UserInputBase() {}
+}

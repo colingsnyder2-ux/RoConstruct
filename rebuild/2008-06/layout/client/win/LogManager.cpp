@@ -405,3 +405,5 @@ HRESULT LogManager::ReportExceptionAsCOMError(const GUID& guid, const std::excep
 {
 	return ReportCOMError(guid, e.what(), S_OK);
 }
+
+bool loggingEnabled = true;

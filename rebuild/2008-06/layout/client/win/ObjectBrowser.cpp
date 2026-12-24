@@ -13,6 +13,7 @@
 #include <string>
 #include "reflection/type.h"
 #include "reflection/type.inl"
+#include "CObjectBrowser.h"
 
 IMPLEMENT_DYNCREATE(CDeclarationView, CHtmlView)
 
@@ -206,3 +207,53 @@ void CDeclarationView::showDescriptor(const RBX::Reflection::Descriptor* descrip
 }
 
 template class ATL::CComPtrBase<IHTMLStyle>;
+
+IMPLEMENT_DYNCREATE(CObjectBrowser, CView)
+
+BEGIN_MESSAGE_MAP(CObjectBrowser, CView)
+ON_WM_SIZE()
+ON_WM_CREATE()
+END_MESSAGE_MAP()
+
+CObjectBrowser::CObjectBrowser() {}
+
+CObjectBrowser::~CObjectBrowser() {}
+
+BOOL CObjectBrowser::PreCreateWindow(CREATESTRUCT& cs)
+{
+	return CView::PreCreateWindow(cs) != FALSE;
+}
+
+void CObjectBrowser::OnInitialUpdate()
+{
+	CView::OnInitialUpdate();
+}
+
+void CObjectBrowser::OnDraw(CDC* pDC) {}
+
+int CObjectBrowser::OnCreate(LPCREATESTRUCT cs)
+{
+	if (CView::OnCreate(cs) == -1)
+		return -1;
+	if (!classSplitter.CreateStatic(this, 1, 2))
+		return -1;
+	classSplitter.SetSplitterStyle(XT_SPLIT_NOBORDER);
+	CCreateContext context;
+	context.m_pCurrentDoc = GetDocument();
+	if (!classSplitter.CreateView(0, 0, _RUNTIME_CLASS(CClassTreeView), CSize(200, 600), &context))
+		return -1;
+	if (!memberSplitter.CreateStatic(
+	        &classSplitter, 2, 1, WS_CHILD | WS_VISIBLE | WS_BORDER, classSplitter.IdFromRowCol(0, 1)))
+		return -1;
+	if (!memberSplitter.CreateView(0, 0, _RUNTIME_CLASS(CMemberTreeView), CSize(300, 200), &context))
+		return -1;
+	if (!memberSplitter.CreateView(1, 0, _RUNTIME_CLASS(CDeclarationView), CSize(100, 190), &context))
+		return -1;
+	CClassTreeView* classView = static_cast<CClassTreeView*>(classSplitter.GetPane(0, 0));
+	CMemberTreeView* memberView = static_cast<CMemberTreeView*>(memberSplitter.GetPane(0, 0));
+	CDeclarationView* declarationView = static_cast<CDeclarationView*>(memberSplitter.GetPane(1, 0));
+	classView->memberView = memberView;
+	classView->declarationView = declarationView;
+	memberView->declarationView = declarationView;
+	return 0;
+}

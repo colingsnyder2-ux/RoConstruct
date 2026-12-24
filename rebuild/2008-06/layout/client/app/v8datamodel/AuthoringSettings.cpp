@@ -4,6 +4,7 @@
 #include <G3D/format.h>
 #include <stdexcept>
 #include "v8datamodel/GlobalSettings.inl"
+#include "reflection/reflection.h"
 
 extern const char sAuthoringSettings[];
 
@@ -48,3 +49,7 @@ static RBX::Reflection::BoundProp<bool, 1> prop_ShowDepricatedObjects("ShowDepri
 template AuthoringSettings& RBX::GlobalSettingsItem<AuthoringSettings, sAuthoringSettings>::singleton();
 template class boost::shared_ptr<RBX::GlobalSettings>;
 template void RBX::Name::callDoDeclare< ::sAuthoringSettings>();
+
+// INFERRED: object name (not in the binary).
+static RBX::Reflection::BoundProp<bool, 1> prop_ShowPreliminaryObjects("ShowPreliminaryObjects", "Browsing",
+    &AuthoringSettings::showPreliminaryObjects, RBX::Reflection::PropertyDescriptor::STANDARD); // 0096cb90

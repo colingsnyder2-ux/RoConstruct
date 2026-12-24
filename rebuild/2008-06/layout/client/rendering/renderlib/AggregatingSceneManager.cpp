@@ -3,6 +3,7 @@
 #include "RenderLib/Material2008.h"
 #include <G3D/System.h>
 #include <algorithm>
+#include <G3D/g3dmath.h>
 
 namespace RBX
 {
@@ -177,3 +178,49 @@ template class std::allocator<std::pair<RBX::RenderBase::AggregatingSceneManager
     G3D::ReferenceCountedPointer<RBX::RenderBase::AggregatingSceneManager::Bucket> > >;
 template class std::vector<G3D::ReferenceCountedPointer<RBX::RenderBase::Chunk>,
     std::allocator<G3D::ReferenceCountedPointer<RBX::RenderBase::Chunk> > >;
+
+namespace RBX
+{
+	namespace RenderBase
+	{
+		static bool isFinite(const G3D::Matrix3& m)
+		{
+			for (int i = 0; i < 3; ++i)
+			{
+				for (int j = 0; j < 3; ++j)
+				{
+					if (!G3D::isFinite(m[i][j]))
+					{
+						return false;
+					}
+				}
+			}
+
+			return true;
+		}
+
+		static bool isReasonable(const G3D::Vector3& v)
+		{
+			if (!v.isFinite())
+			{
+				return false;
+			}
+
+			for (int i = 0; i < 3; ++i)
+			{
+				if (G3D::abs(v[i]) > 1e10)
+				{
+					return false;
+				}
+			}
+
+			return true;
+		}
+
+		static bool isReasonable(const G3D::CoordinateFrame& cframe)
+		{
+			return isReasonable(cframe.translation) && isFinite(cframe.rotation);
+		}
+
+	}
+}

@@ -397,3 +397,8 @@ void CRobloxApp::initializeSettings()
 	RBX::GlobalSettings::singleton()->loadState();
 	nativeLogGlobalSettings();
 }
+
+CRobloxApp theApp;
+
+#pragma comment(linker, "/alternatename:?nativeAtlModule@@3VNativeAtlModule@@A=?_AtlModule@@3VCRobloxModule@@A")
+#pragma comment(linker, "/alternatename:?RegisterServer@NativeAtlModule@@QAEJHPBU_GUID@@@Z=?RegisterServer@?$CAtlModuleT@VCAtlMfcModule@ATL@@@ATL@@QAEJHPBU_GUID@@@Z")

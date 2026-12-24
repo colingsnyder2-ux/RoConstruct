@@ -25,3 +25,17 @@ extern char sStockSound[];
 char sStockSound[] = "StockSound"; // 0094d304
 extern const float toleranceScale;
 const float toleranceScale = 0.03490658504f; // 0083f6d4, 2 degrees in radians
+
+namespace RBX
+{
+	extern const char sBackpackItem[];
+	const char sBackpackItem[] = "BackpackItem"; // 0083a730
+	extern const char sHopperBin[];
+	const char sHopperBin[] = "HopperBin"; // 0083a740
+	extern const char sStarterPackService[];
+	const char sStarterPackService[] = "StarterPack"; // 0083a74c
+	extern const char sLegacyHopperService[];
+	const char sLegacyHopperService[] = "Hopper"; // 0083a758
+	extern char sScriptContext[];
+	char sScriptContext[] = "ScriptContext"; // 0094c440
+}

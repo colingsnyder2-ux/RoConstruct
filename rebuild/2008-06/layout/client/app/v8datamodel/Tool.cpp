@@ -16,6 +16,7 @@
 #include "StandardVerbs.h"
 #include "tool/DecalTool.h"
 #include "reflection/reflection.inl"
+#include "v8datamodel/DataModel.h"
 
 namespace RBX
 {
@@ -719,4 +720,26 @@ namespace RBX
 	{
 		return Name::declare<sToolMouseCommand>();
 	}
+}
+
+namespace RBX
+{
+template<class Tool, class Base> void TToolVerb<Tool, Base>::doIt(IDataState*)
+{
+    if (isChecked()) this->dataModel->getWorkspace()->setDefaultMouseCommand();
+    else this->dataModel->getWorkspace()->setMouseCommand(newMouseCommand());
+}
+
+#define TOOL_VERBS(M) \
+    M(ArrowTool) M(ResizeTool) M(AxisMoveTool) M(FlatTool) M(GlueTool) M(WeldTool) \
+    M(StudsTool) M(InletTool) M(HingeTool) M(RightMotorTool) M(LeftMotorTool) \
+    M(OscillateMotorTool) M(ModelSetFrontTool) M(ModelSetPrimaryPartTool) M(AnchorTool) \
+    M(LockTool) M(FillTool) M(DropperTool) M(NullTool) M(GameTool) M(GrabTool) \
+    M(CloneTool) M(HammerTool) M(SlingshotTool) M(RocketTool) M(LaserTool)
+
+#define INSTANTIATE(T) \
+    template void TToolVerb<T, RunStateVerb>::doIt(IDataState*);
+TOOL_VERBS(INSTANTIATE)
+#undef INSTANTIATE
+#undef TOOL_VERBS
 }
