@@ -567,7 +567,6 @@ client_app_v8datamodel_ControllerInputTypeValueGenericConvert.cpp.obj
 client_app_util_NameCallDoDeclareInstances.cpp.obj
 client_app_v8datamodel_Creators.cpp.obj
 client_app_v8datamodel_CustomMesh.cpp.obj
-client_app_v8datamodel_DataModelRenderPasses.cpp.obj
 client_app_v8datamodel_DataModelStep.cpp.obj
 client_app_v8datamodel_DebrisService.cpp.obj
 client_app_v8datamodel_DebugSettings.cpp.obj
@@ -1100,7 +1099,6 @@ client_win_LDrawMapOperations.cpp.obj
 client_win_LDrawParser.cpp.obj
 client_win_LogManager.cpp.obj
 client_win_LuaFunctionAggCreator.cpp.obj
-client_win_MainFrm.cpp.obj
 client_win_MainLogManager.cpp.obj
 client_win_MainLogManagerState.cpp.obj
 client_win_MarshalWindow.cpp.obj
@@ -1125,7 +1123,6 @@ client_win_ScriptItem_OnInplaceButtonDown.cpp.obj
 client_win_Scriptdoc.cpp.obj
 client_win_SecureHtmlAdSyndicator.cpp.obj
 client_win_SecureHtmlView.cpp.obj
-client_win_SelectionCaption.cpp.obj
 client_win_ThreadLogFactory.cpp.obj
 client_win_ToggleFullscreenVerb.cpp.obj
 client_win_VersionInfo.cpp.obj
