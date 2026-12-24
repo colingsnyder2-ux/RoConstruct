@@ -548,3 +548,15 @@ void __cdecl reportWorkspaceStatus(unsigned short status, const char* message)
 		break;
 	}
 }
+
+struct S_func_005a05c0
+{
+	char pad0[1020];
+	int m_x;
+	int f();
+};
+
+int S_func_005a05c0::f()
+{
+	return m_x;
+}

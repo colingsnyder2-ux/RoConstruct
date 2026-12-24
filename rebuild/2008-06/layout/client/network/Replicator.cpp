@@ -1263,3 +1263,43 @@ template class std::map<RBX::Guid::Data,
     std::allocator<std::pair<RBX::Guid::Data const,
         std::vector<RBX::Network::IdSerializer::WaitItem, std::allocator<RBX::Network::IdSerializer::WaitItem> > > > >;
 template class std::vector<RBX::Network::IdSerializer::WaitItem, std::allocator<RBX::Network::IdSerializer::WaitItem> >;
+
+struct Data
+{
+	unsigned long a, b, c, d;
+};
+
+struct Argument
+{
+	Data data;
+	unsigned long extra;
+};
+
+extern bool __cdecl func_0060a2f0();
+
+extern unsigned char tag;
+
+struct S
+{
+	const void* type;
+	unsigned long unused;
+	Data data;
+
+	S(Argument value);
+};
+
+S::S(Argument value)
+{
+	type = 0;
+	if (!reinterpret_cast<bool(__cdecl*)(Argument*)>(&func_0060a2f0)(&value))
+	{
+		Data* destination = &data;
+		if (destination)
+			*destination = value.data;
+		type = &tag;
+	}
+	else
+	{
+		type = 0;
+	}
+}

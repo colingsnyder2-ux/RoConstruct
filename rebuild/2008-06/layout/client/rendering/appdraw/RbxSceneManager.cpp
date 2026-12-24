@@ -5317,3 +5317,40 @@ template class std::vector<Ogre::ShadowCaster *,std::allocator<Ogre::ShadowCaste
 template class std::vector<Ogre::ShadowListener *,std::allocator<Ogre::ShadowListener *> >;
 template class std::vector<Ogre::ShadowTextureConfig,std::allocator<Ogre::ShadowTextureConfig> >;
 template class std::vector<Ogre::TexturePtr,std::allocator<Ogre::TexturePtr> >;
+
+struct Ogre_RbxSceneManager
+{
+	char pad0[488];
+	bool m_flag : 1;
+
+	bool getFlag();
+};
+
+bool Ogre_RbxSceneManager::getFlag()
+{
+	return this->m_flag;
+}
+
+struct S_func_005d7500
+{
+	char pad[432];
+	float m_x;
+	float f();
+};
+
+float S_func_005d7500::f()
+{
+	return m_x;
+}
+
+struct S_func_005d7510
+{
+	char pad0[452];
+	int m_x;
+	int* f();
+};
+
+int* S_func_005d7510::f()
+{
+	return &m_x;
+}
