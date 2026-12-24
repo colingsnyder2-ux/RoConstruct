@@ -146,7 +146,6 @@ client_app_util_ContentProvider.cpp.obj
 client_app_script_ScriptContext.cpp.obj
 client_app_util_Http.cpp.obj
 client_rendering_g3d_glg3dcpp_Shader.cpp.obj
-client_win_CChatPromptWindow.cpp.obj
 client_app_reflection_ReflectionMetadata.cpp.obj
 client_app_v8datamodel_CRenderSettingsDescribed.cpp.obj
 client_win_App.cpp.obj
@@ -390,7 +389,6 @@ client_app_util_Name.cpp.obj
 client_app_util_CompareNames.cpp.obj
 client_app_util_NormalId.cpp.obj
 client_app_util_StdUninitCopyReflectionValue.cpp.obj
-client_win_PropertyGridNumericValues.cpp.obj
 client_app_util_Quaternion.cpp.obj
 client_app_util_RBXLDraw2LuaLDrawModel.cpp.obj
 client_app_util_RaiseRange.cpp.obj
