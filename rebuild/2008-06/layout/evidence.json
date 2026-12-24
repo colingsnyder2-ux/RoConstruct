@@ -10279,7 +10279,8 @@
    "rebuild/2008-06/gated-sources/layout_trim_Stats.cpp",
    "rebuild/2008-06/gated-sources/layout_n273_client_app_unclassified_StatsService.cpp",
    "rebuild/2008-06/native-classes/AppUnit5ACStatsItem.cpp",
-   "rebuild/2008-06/native-classes/AppUnit454_2008ReportStats.cpp"
+   "rebuild/2008-06/native-classes/AppUnit454_2008ReportStats.cpp",
+   "rebuild/2008-06/native-classes/StatsFPSRecovery.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Surface.cpp": {
@@ -16958,7 +16959,8 @@
    "rebuild/2008-06/native-classes/WorkspaceRaiseError.cpp",
    "rebuild/2008-06/native-classes/WorkspaceHResult.cpp",
    "rebuild/2008-06/native-classes/WorkspaceStatus.cpp",
-   "work/native-client/layout/roclib-units/005a05c0.cpp"
+   "work/native-client/layout/roclib-units/005a05c0.cpp",
+   "rebuild/2008-06/native-classes/WorkspaceSiteTrust.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8kernel/Kernel.cpp": {
@@ -24114,10 +24116,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceSiteTrust.cpp": {
-  "source": "rebuild/2008-06/native-classes/WorkspaceSiteTrust.cpp",
-  "build": {}
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceStatsNativeUnit.cpp": {
   "source": "rebuild/2008-06/native-classes/WorkspaceStatsNativeUnit.cpp",
   "build": {
@@ -29869,27 +29867,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
      "// hand-written 00582a70 SnapSelectionVerb::doIt: from WeldSnapActions.cpp as its own unit; checkRunPermissions static noinline as in the original unit"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/StatsFPS.cpp": {
-  "source": "rebuild/2008-06/native-classes/StatsFPSRecovery.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}",
-     "// 005a02e0 RBX::statsFPS: FPS of the profiler over the process-wide profilerWindow (.data 0094f640, initial 3.0)."
-    ]
-   },
-   {
-    "line": 6,
-    "text": [
-     "// INFERRED: process-wide window, see DebugSettingsProfiler.cpp (0094f640)"
     ]
    }
   ]

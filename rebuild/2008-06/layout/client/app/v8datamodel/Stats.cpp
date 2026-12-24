@@ -289,3 +289,13 @@ namespace RBX
 
 template boost::shared_ptr<RBX::Stats::Item> boost::shared_dynamic_cast<RBX::Stats::Item, RBX::Instance>(
     const boost::shared_ptr<RBX::Instance>&);
+
+namespace RBX
+{
+	// INFERRED: process-wide window, see DebugSettingsProfiler.cpp (0094f640)
+
+	double statsFPS(Profiling::CodeProfiler* p)
+	{
+		return p->getData(profilerWindow).getActualFPS();
+	}
+}

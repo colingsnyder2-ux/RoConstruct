@@ -38,6 +38,8 @@
 #include <afxwin.h>
 #include <afxdisp.h>
 #include "util/standardout.h"
+#include "util/Http.h"
+#include <urlmon.h>
 
 namespace RBX
 {
@@ -559,4 +561,16 @@ struct S_func_005a05c0
 int S_func_005a05c0::f()
 {
 	return m_x;
+}
+
+HRESULT validateWorkspaceSiteUrl(const wchar_t* url)
+{
+	return RBX::Http::trustCheck(CString(url)) ? S_OK : E_FAIL;
+}
+
+HRESULT validateWorkspaceSiteZone(const wchar_t* url, DWORD zone)
+{
+	if (zone == URLZONE_UNTRUSTED)
+		return E_FAIL;
+	return validateWorkspaceSiteUrl(url);
 }
