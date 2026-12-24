@@ -21857,64 +21857,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/CleanStage.cpp": {
-  "source": "rebuild/2008-06/native-classes/CleanStage2008.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASEASSERT"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASEASSERT",
-     "// 2008-06 native RBX::CleanStage (inactive); evidence in native-headers/v8world/CleanStage2008.h.",
-     "// Verified by tests/record_native_kernel_stages.py. Rows of the CleanStage unit (0064a310..0064a510): the constructor",
-     "// 0064a310, the header-inline COMDATs IStage::stepWorld 0064a380 / IStage::getKernel 0064a390, the scalar deleting",
-     "// destructor 0064a3a0 (vtable 0084b05c is emitted here), onPrimitiveAdded 0064a3e0, onPrimitiveRemoving 0064a400,",
-     "// onJointPrimitiveNulling 0064a420, onJointPrimitiveSet 0064a460, onEdgeAdded 0064a4d0, onEdgeRemoving 0064a510.",
-     "// The IPipelined calls bind to the 2008 bodies: putInStage 00645830 (`currentStage = stage`),",
-     "// removeFromPipeline 00645820 (`currentStage = NULL`)."
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// 0064a310"
-    ]
-   },
-   {
-    "line": 21,
-    "text": [
-     "// 00416690 (folded `xor eax, eax`): CLEAN_STAGE 0 of the 2008 StageType (opt-in native-headers/variants/kernel-stages",
-     "// v8kernel/IStage.h through the native-flags line; the default flags of this file plus that overlay)."
-    ]
-   },
-   {
-    "line": 28,
-    "text": [
-     "// 0064a3e0"
-    ]
-   },
-   {
-    "line": 35,
-    "text": [
-     "// 0064a400"
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// 0064a420"
-    ]
-   },
-   {
-    "line": 49,
-    "text": [
-     "// 0064a460"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/ContactManagerHit.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_fix_ContactManagerHit2008.cpp",
   "build": {
@@ -30171,10 +30113,11 @@
    "rebuild/2008-06/native-classes/AutoRecover_0055edd0.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_00560f00.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_005613b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00562670.cpp"
+   "rebuild/2008-06/native-classes/AutoRecover_00562670.cpp",
+   "rebuild/2008-06/native-classes/CleanStage2008.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/kernel-stages"
   }
  },
  "rebuild/2008-06/layout/client/app/v8world/ContactManagerGetFastHit.cpp": {
