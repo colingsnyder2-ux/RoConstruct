@@ -9,7 +9,7 @@ CRobloxViewDockingPane.cpp
 CRobloxTreeCtrl.cpp
 CPropertyGridItemBrickColor.cpp
 COutputView.cpp
-AggregateChunkBuild.cpp
+AggregateChunk.cpp
 CPropGridMethods.cpp
 CInstanceExplorer.cpp
 ObjectBrowser.cpp
