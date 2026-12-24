@@ -4957,10 +4957,11 @@
    "rebuild/2008-06/native-classes/CChatPrompt.cpp",
    "rebuild/2008-06/native-classes/ChatEnter.cpp",
    "rebuild/2008-06/native-classes/ChatEnterProcess.cpp",
-   "rebuild/2008-06/native-classes/AppUnit410ChatPrompt.cpp"
+   "rebuild/2008-06/native-classes/AppUnit410ChatPrompt.cpp",
+   "rebuild/2008-06/native-classes/CChatPromptWindow.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-browser"
   }
  },
  "rebuild/2008-06/layout/client/win/ChildFrm.cpp": {
@@ -18346,27 +18347,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CChatPromptWindow.cpp": {
-  "source": "rebuild/2008-06/native-classes/CChatPromptWindow.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-browser"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-browser /I{headers}/variants/std-noinline-string"
-    ]
-   },
-   {
-    "line": 39,
-    "text": [
-     "// 00411640 (118 B): CChatPrompt::OnCreate (message-map ON_WM_CREATE entry). The binary reads the XTP paint",
-     "// manager's bold font: XTPPaintManager() then &m_fontRegularBold (+0xf8), CFont::GetSafeHandle (+4), WM_SETFONT."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/MetadataExplorer.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -22082,38 +22062,6 @@
    "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/win/PropertyGridNumericValues.cpp": {
-  "source": "rebuild/2008-06/native-classes/PropertyGridNumericValues.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// 004380c0: CXTPPropertyGridItem::GetValue temporary -> std::string -> StringConverter<float> (005be790)."
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// 00438160: same shape through StringConverter<int> (005be5a0)."
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/GModuleManager.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_ReferenceCount.cpp",
   "build": {
@@ -25701,7 +25649,7 @@
  },
  "rebuild/2008-06/layout/client/win/XItem.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -25750,7 +25698,8 @@
   ],
   "sources": [
    "rebuild/2008-06/native-classes/XItemBoolColor3.cpp",
-   "rebuild/2008-06/native-classes/CPropGrid_enum_recovery.cpp"
+   "rebuild/2008-06/native-classes/CPropGrid_enum_recovery.cpp",
+   "rebuild/2008-06/native-classes/PropertyGridNumericValues.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/gui/ChatOutputOnEvent.cpp": {
