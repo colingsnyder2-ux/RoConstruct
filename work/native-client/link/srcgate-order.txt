@@ -272,7 +272,6 @@ client_app_v8world_ContactManagerHit.cpp.obj
 client_app_v8datamodel_CreateRenderDevice.cpp.obj
 client_app_v8datamodel_DataInitTyped.cpp.obj
 client_rendering_g3d_glg3dcpp_DepthBlur.cpp.obj
-client_rendering_g3d_glg3dcpp_DepthBlurCtor.cpp.obj
 client_network_DescriptorDictionarySendRecv.cpp.obj
 client_app_reflection_EnumPropDescriptor.cpp.obj
 client_app_reflection_EnumPropertyDescriptor.cpp.obj
@@ -284,7 +283,6 @@ libraries_xtp_RobloxBuild_ReportControl_CXTPReportInplaceEditMethods.cpp.obj
 client_app_util_ExtentsExpress.cpp.obj
 client_app_util_StaticMutex.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DSkySetNumStars.cpp.obj
-client_rendering_g3d_g3dcpp_G3DVector3Subtract.cpp.obj
 client_app_v8datamodel_GeneratedUnfold.cpp.obj
 client_app_script_GenericSlotWrapperDtor.cpp.obj
 client_rendering_rbxogre_OgreGeometryCreate.cpp.obj
@@ -351,7 +349,6 @@ client_app_v8datamodel_SkyPropAtexitStubs.cpp.obj
 client_rendering_rbxogre_V3BevelFull.cpp.obj
 client_rendering_rbxogre_V3BevelPlain.cpp.obj
 client_app_humanoid_MovingBaseStep.cpp.obj
-client_rendering_g3d_g3dcpp_Vector3Subtract.cpp.obj
 client_rbxview_ViewNewCharacterMeshTables.cpp.obj
 client_rbxview_SphereMesh.cpp.obj
 libraries_crt_WinOstream.cpp.obj
