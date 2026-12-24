@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "gui/Gui.h"
 
-#include "RbxGraphics/Adorn.h"
 #include "gui/EquationDisplay.h"
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"

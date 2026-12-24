@@ -4,9 +4,7 @@
 #include <windows.h>
 #include <atlutil.h>
 #include <winhttp.h>
-#include <sstream>
 #include <G3D/format.h>
-#include <boost/scoped_ptr.hpp>
 #include <boost/iostreams/filtering_stream.hpp>
 #include <boost/iostreams/copy.hpp>
 #include <boost/iostreams/filter/gzip.hpp>

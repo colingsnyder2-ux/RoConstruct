@@ -2,7 +2,6 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /U_RELEASEASSERT
 
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /U_RELEASEASSERT
-#include "v8datamodel/Camera.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ICharacterSubject.h"
 #include "util/Math.h"

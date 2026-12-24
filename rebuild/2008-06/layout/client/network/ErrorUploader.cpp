@@ -1,10 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "CRobloxApp.h"
 #include "ErrorUploaderState.h"
-#include <algorithm>
 #include "util/Http.h"
 #include "util/standardout.h"
-#include <fstream>
 #include <sstream>
 
 ErrorUploader::~ErrorUploader() {}

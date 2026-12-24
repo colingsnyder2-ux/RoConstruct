@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxView.h"
-#include <string>
 #include <G3D/Rect2D.h>
 
 // INFERRED: no G3D header was reachable, so the G3D types the target uses are

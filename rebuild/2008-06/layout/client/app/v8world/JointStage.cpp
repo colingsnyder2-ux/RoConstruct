@@ -1,9 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/JointStage2008.h"
 #include "v8world/Primitive.h"
-#include "v8world/Joint.h"
-#include "util/RunningAverage.h"
-#include "util/Math.h"
 
 namespace RBX
 {

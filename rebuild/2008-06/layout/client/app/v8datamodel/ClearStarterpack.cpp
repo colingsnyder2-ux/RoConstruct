@@ -2,7 +2,6 @@
 #include "StandardVerbs.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Hopper.h"
-#include <stdexcept>
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
 

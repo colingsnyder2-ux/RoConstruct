@@ -6,13 +6,9 @@
 //  - RBX::SetThreadName 00595a80: a flag byte (00949874) guards an empty __try/__except(CONTINUE_EXECUTION) body; the usual
 //    RaiseException(0x406D1388) thread-name notification is compiled out in this build.
 // INFERRED: the dummy filter and the empty-body SetThreadName shape follow the disassembly; no original source.
-#include <windows.h>
-#include <stdio.h>
-#include <string.h>
 #include "Network/CrashReporter.h"
 #include <G3D/GImage.h>
 #include "util/ImageContent.h"
-#include <afxwin.h>
 #include <afxdlgs.h>
 #include "CRobloxDoc.h"
 

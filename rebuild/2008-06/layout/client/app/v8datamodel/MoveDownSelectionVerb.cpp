@@ -3,11 +3,9 @@
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Selection.h"
-#include "v8datamodel/PVInstance.h"
 #include "Network/Players.h"
 #include "util/Sound.h"
 #include "tool/MegaDragger.h"
-#include <stdexcept>
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
 

@@ -259,5 +259,3 @@ namespace RBX
 	}
 }
 
-#pragma comment(linker, "/alternatename:??0Local_RefIO_Handle@RBX@@QAE@PAVInstance@1@@Z=_fn_00594e00")
-#pragma comment(linker, "/alternatename:?setValue@Local_RefIO_NameValue@RBX@@QAEXULocal_RefIO_Handle@2@@Z=_fn_004915e0")

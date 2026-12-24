@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Sound.h"
-#include "v8datamodel/Stats.h"
 
 SoundServiceStatsItem::SoundServiceStatsItem(const RBX::Soundscape::SoundService* service)
     : service(service),

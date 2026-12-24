@@ -2,7 +2,6 @@
 #include "CChatPrompt.h"
 #include "ChatEnter.h"
 #include "v8datamodel/DataModel.h"
-#include <afxext.h>
 
 IMPLEMENT_DYNCREATE(CChatPrompt, CEditView)
 

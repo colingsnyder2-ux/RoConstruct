@@ -3,17 +3,10 @@
 #include "CRobloxDoc.h"
 #include "CWorkspace.h"
 #include "Network/Players.h"
-#include "v8datamodel/DataModel.h"
 #include "ViewG3D2008/ViewG3D2008.h"
 #include "AppDraw/AdornG3D2008.h"
 #include "v8world/CleanStage2008.h"
-#include "v8world/Primitive2008.h"
-#include "v8world/JointStage2008.h"
 #include "AppUnit658/Edge.h"
-#include "util/Name.h"
-#include "reflection/reflection.h"
-#include "reflection/property.h"
-#include <boost/shared_ptr.hpp>
 
 void CRobloxView::showToolbox(bool show, bool notify)
 {

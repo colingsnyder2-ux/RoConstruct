@@ -22,14 +22,10 @@
 // as the parked onEvent 004649f0. TmplInst_00464d70.cpp, which repeated the RunService EventData instantiation, now
 // only points here.
 #include "util/MarshaledListener.h"
-#include "v8tree/Instance.h"
 #include "v8tree/PropertyChanged.h"
 #include "util/RunStateOwner.h"
 #include "CScriptDoc.h"
 #include "util/NativeContentProvider.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
-#include "tool/ShootTools.h"
 
 namespace RBX
 {

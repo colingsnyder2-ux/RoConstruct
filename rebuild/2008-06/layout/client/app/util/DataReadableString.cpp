@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <algorithm>
-#include <stdio.h>
-#include <string>
 #include "util/Guid.h"
 
 extern const char pageFormat[];
@@ -24,4 +21,3 @@ namespace RBX
 	}
 }
 
-#pragma comment(linker, "/alternatename:?pageFormat@@3QBDB=??_C@_02DPKJAMEF@?$CFd?$AA@")

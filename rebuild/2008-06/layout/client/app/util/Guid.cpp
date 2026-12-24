@@ -1,10 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/Guid.h"
-#include <windows.h>
-#include <objbase.h>
-#include <boost/thread/once.hpp>
-#include <algorithm>
-#include <stdio.h>
 #include "v8tree/Instance.h"
 #include "util/GuidRegistry.h"
 

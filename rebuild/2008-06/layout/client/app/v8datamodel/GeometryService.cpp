@@ -2,11 +2,8 @@
 #include "v8datamodel/GeometryService.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/PartInstance.h"
-#include "v8world/World.h"
 #include "v8world/ContactManager.h"
 #include "v8datamodel/Filters2008.h"
-#include <vector>
-#include "util/Object.h"
 #include "util/Object.inl"
 
 namespace RBX

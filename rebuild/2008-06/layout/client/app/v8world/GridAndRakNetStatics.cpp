@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/Vector3int32.h"
 #include "v8world/SpatialHash2008.h"
-#include <math.h>
 
 struct SystemAddress
 {

@@ -1,16 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <vector>
-#include <string>
-#include <memory>
-#include <map>
-#include <set>
-#include <algorithm>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
 #include "reflection/property.h"
-#include "reflection/type.h"
 #include "util/LDrawMapRoot.h"
-#include <list>
 
 template std::_Tree_nod<std::_Tmap_traits<RBX::Reflection::PropertyDescriptor const*, RBX::Reflection::Value,
     std::less<RBX::Reflection::PropertyDescriptor const*>,

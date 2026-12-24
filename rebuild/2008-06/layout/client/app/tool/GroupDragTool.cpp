@@ -1,15 +1,12 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "tool/GroupDragTool.h"
 #include "v8datamodel/Workspace.h"
-#include "util/Math.h"
 #include "tool/Dragger.h"
 #include "StandardVerbs.h"
 #include "util/ExponentialRunningAverage.h"
 #include "tool/PartDragTool.h"
 #include "tool/RunDragger.h"
-#include "tool/MegaDragger.h"
 #include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Selection.h"
 #include "util/Units.h"
 
 namespace RBX

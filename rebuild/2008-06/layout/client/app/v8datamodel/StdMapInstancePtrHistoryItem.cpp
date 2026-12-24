@@ -1,21 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // 0058a310 ?_Buynode@?$_Tree@V?$_Tmap_traits@PAVInstance@RBX@@UHistoryItem@2@U?$less@PAVInstance@RBX@@@std@@V?$allocator@: explicit template instantiation
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <string>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
-#include <boost/any.hpp>
 #include "v8tree/Instance.h"
 #include "v8datamodel/HistoryRecord.h"
-#include "util/Object.h"
 
 // INFERRED: no class headers were provided, so the layout is reconstructed from the disassembly offsets.
 // Unwind state numbers and exact byte output have not been checked against the original.

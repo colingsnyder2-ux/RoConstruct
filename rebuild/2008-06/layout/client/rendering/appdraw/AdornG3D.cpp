@@ -3,10 +3,8 @@
 #include "AppDraw/DrawPrimitives.h"
 #include "AppDraw/Fonts.h"
 #include "GLG3D/Draw.h"
-#include "GLG3D/Texture.h"
 #include "RenderLib/TextureProxy2008.h"
 #include "leaves2008/IndexBox2008.h"
-#include <GL/GLU.h>
 
 namespace RBX
 {

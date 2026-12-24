@@ -1,11 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: the target is the stock boost 1.34 signal2<void,float,float>::operator().
-#include <functional>
-#include <memory>
-#include <boost/function.hpp>
 #include <boost/signal.hpp>
-#include <windows.h>
-#include <sstream>
 
 typedef boost::function<void(float, float), std::allocator<void> > RbxFloat2Slot;
 

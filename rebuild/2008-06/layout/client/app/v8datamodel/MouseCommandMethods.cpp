@@ -1,14 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // 00615820
 #include "v8datamodel/MouseCommand.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Surface.h"
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/Filters.h"
 #include "v8datamodel/Workspace.h"
 #include "humanoid/Humanoid2008.h"
-#include "script/Script.h"
-#include "util/Name.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
 
 void RBX::MouseCommand::capture()

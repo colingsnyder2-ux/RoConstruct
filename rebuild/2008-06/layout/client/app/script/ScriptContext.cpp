@@ -1,55 +1,15 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/NativeContentProvider.h"
-#include "script/ScriptContext.h"
-#include "lauxlib.h"
-#include "script/ScriptEvent.h"
-#include "util/RunStateOwner.h"
-#include "util/StandardOut.h"
-#include "util/Name.h"
-#include "script/Script.h"
-#include "LuaBridge2008/LuaBridge2008.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-#include "script/ThreadRef.h"
 #include "lua/lua.hpp"
 #include "lualib.h"
-#include <stdexcept>
-#include <G3D/format.h>
-#include "reflection/reflection.h"
-#include <boost/date_time/posix_time/posix_time.hpp>
 #include "LuaBridge2008/LuaSignalBridge2008.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
-#include "LuaBridge2008/LuaArguments2008.h"
 #include "util/Sound.h"
 #include "util/TextureId.h"
-#include "v8tree/Instance.h"
-#include "G3D/Vector3.h"
-#include "Network/API.h"
-#include "reflection/type.h"
-#include <boost/any.hpp>
-#include <boost/shared_ptr.hpp>
-#include <vector>
 #include "v8datamodel/Selection.h"
-#include "util/Object.h"
 #include "content-cache-inline/util/NativeContentProvider.h"
-#include <boost/thread/once.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
 #include "reflection/Metadata.h"
-#include <map>
-#include <set>
-#include <list>
-#include <string>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/weak_ptr.hpp>
-#include "lua/LuaBridge.h"
-#include "v8datamodel/BrickColor.h"
-#include "script/LuaAtomicClasses.h"
 #include "v8datamodel/DebugSettings.h"
-#include "v8datamodel/GlobalSettings.h"
-#include "G3D/System.h"
-#include "lua.h"
 #include "reflection/reflection.inl"
 
 namespace RBX
@@ -1095,18 +1055,7 @@ namespace RBX
 	}
 }
 
-#include "script/ScriptContext.h"
-#include "script/Script.h"
-#include "script/LuaMemory.h"
-#include "LuaBridge2008/LuaEnumBridge2008.h"
-#include "script/LuaAtomicClasses.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-#include "LuaBridge2008/LuaSignalBridge2008.h"
-#include "script/ThreadRef.h"
 #include "v8datamodel/Workspace.h"
-#include "util/standardout.h"
-#include "lualib.h"
-#include "util/Debug.h"
 
 static int contextCount = 0;
 bool vvvvv;

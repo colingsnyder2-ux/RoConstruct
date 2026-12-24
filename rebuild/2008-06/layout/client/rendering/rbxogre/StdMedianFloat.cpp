@@ -5,8 +5,6 @@
 #pragma float_control(except, off)
 #pragma float_control(precise, off)
 #include <algorithm>
-#include <utility>
-#include <stdlib.h>
 
 // INFERRED: func_00678880 is std::_Median(first, mid, last) on float*; the
 // 7-arg signature in the prompt is replaced by the 3 args the call site pushes.

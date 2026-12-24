@@ -1,10 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8tree/Instance.h"
-#include "v8tree/Service.h"
 #include "v8datamodel/Stats.h"
-#include "util/Profiling.h"
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
 
 namespace RBX
 {

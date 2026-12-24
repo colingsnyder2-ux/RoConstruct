@@ -4,10 +4,6 @@
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/Sky.h"
 #include "util/RunStateOwner.h"
-#include "util/Name.h"
-#include <boost/date_time/posix_time/time_formatters.hpp>
-#include "v8datamodel/Value.h"
-#include <stdlib.h>
 #include "reflection/reflection.inl"
 
 namespace RBX

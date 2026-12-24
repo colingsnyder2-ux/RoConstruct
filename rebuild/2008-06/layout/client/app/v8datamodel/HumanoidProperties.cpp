@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "humanoid/Humanoid2008.h"
-#include "util/Object.h"
 
 namespace RBX
 {

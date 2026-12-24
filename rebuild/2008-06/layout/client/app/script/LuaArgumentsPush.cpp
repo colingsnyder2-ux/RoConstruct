@@ -1,26 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // 0041c860: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
 #include <boost/thread/tss.hpp>
 #include "AppLeaves2008/DHTMLWindow2008.h"
-#include "script/ThreadRef.h"
 #include "script/Script.h"
-#include "util/Name.h"
-#include "lua/LuaBridge.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
-#include "reflection/reflection.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
-#include "reflection/function.h"
-#include "script/LuaAtomicClasses.h"
-#include "v8tree/Instance.h"
-#include "util/ContentProvider.h"
-#include "lua.h"
 
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, DHTMLWindow, RBX::Lua::FunctionRef>,
     boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >, boost::_bi::value<RBX::Lua::FunctionRef> > >

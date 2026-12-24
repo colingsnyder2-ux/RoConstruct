@@ -1,30 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "humanoid/HumanoidState.h"
-#include <stdlib.h>
-#include <memory>
-#include "v8tree/Instance.h"
-#include "v8datamodel/Stats.h"
-#include "G3D/Stopwatch.h"
-#include <boost/function.hpp>
-#include <boost/shared_ptr.hpp>
 #include "LocalBackpack2008/LocalBackpack2008.h"
-#include "gui/Widget.h"
-#include "gui/Gui.h"
-#include "Network/NetworkSettings.h"
-#include "reflection/enumconverter.h"
-#include <new>
 #include "humanoid/Humanoid2008.h"
 #include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/PartInstance.h"
-#include "util/Name.h"
 #include "util/Sound.h"
-#include "v8world/Primitive.h"
-#include "tool/DragUtilities.h"
 #include "AppDraw/Draw.h"
-#include "v8datamodel/Clothing.h" // IModelModifier (defined there)
-#include <algorithm>
-#include "v8datamodel/PVInstance.h"
-#include "util/Object.h"
 #include "util/Object.inl"
 #include "reflection/type.inl"
 

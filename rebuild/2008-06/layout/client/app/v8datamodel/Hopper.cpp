@@ -1,12 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8datamodel/Hopper.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ScriptMouseCommand.h"
 #include "v8datamodel/Mouse.h"
 #include "v8datamodel/DataModel.h"
-#include "v8tree/Verb.h"
 #include "v8datamodel/Backpack.h"
-#include "util/Name.h"
 #include "reflection/reflection.inl"
 
 namespace RBX

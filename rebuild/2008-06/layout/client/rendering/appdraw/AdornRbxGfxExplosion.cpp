@@ -1,29 +1,11 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /GS- /EHsc /MD /fp:fast
 
-#include <algorithm>
-#include <cassert>
-#include <bitset>
-#include <cfloat>
-#include <cmath>
-#include <cstddef>
-#include <ctime>
-#include <deque>
 #include <fstream>
-#include <functional>
 #include <hash_map>
-#include <hash_set>
-#include <iomanip>
-#include <iostream>
-#include <limits>
-#include <list>
 #include <map>
-#include <queue>
 #include <set>
 #include <sstream>
-#include <stdexcept>
-#include <string>
-#include <vector>
 #define _OgreExport __declspec(dllimport)
 #include <G3D/Color4.h>
 #include <G3D/Vector3.h>

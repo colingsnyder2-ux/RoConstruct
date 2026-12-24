@@ -1,40 +1,12 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CMainFrame.h"
 #include "ViewVerbs.h"
-#include "CRobloxView.h"
-#include <G3D/System.h>
 #include "ClipboardVerbs.h"
-#include "StandardVerbs.h"
-#include <string>
-#include <afxwin.h>
-#include <sstream>
-#include <algorithm>
-#include <boost/bind.hpp>
 #include <intrin.h>
 #include "v8datamodel/DataModel.h"
-#include "v8datamodel/Selection.h"
 #include "v8datamodel/Workspace.h"
 #include "v8xml/SerializerV2.h"
-#include "v8xml/XmlSerializer.h"
 #include "tool/ToolsArrow.h"
-#include "../../../../tests/NativeAxisMoveToolTrial.h"
-#include "../../../../tests/NativeCloneToolTrial.h"
-#include "../../../../tests/NativeFlatToolTrial.h"
-#include "../../../../tests/NativeGameToolTrial.h"
-#include "../../../../tests/NativeSurfaceSiblingsTrial.h"
-#include "../../../../tests/NativeGrabToolTrial.h"
-#include "../../../../tests/NativeHammerWorkerTrial.h"
-#include "../../../../tests/NativeLaserTrial.h"
-#include "../../../../tests/NativeModelToolsTrial.h"
-#include "tool/NullTool.h"
-#include "v8datamodel/ToolsPart.h"
-#include "../../../../tests/NativeResizeToolTrial.h"
-#include "../../../../tests/NativeRocketWorkerTrial.h"
-#include "../../../../tests/NativeSlingshotWorkerTrial.h"
-#include "tool/GroupDragTool.h"
-#include "v8datamodel/PartInstance.h"
-#include "tool/PartDragTool.h"
-#include <typeinfo>
 
 void use()
 {

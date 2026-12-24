@@ -1,10 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "BrickMesh.h"
-#include "ViewBase.h"
-#include <vector>
-#include <algorithm>
-#include <stdlib.h>
-#include <math.h>
 extern bool buildingShadowMesh;
 extern const G3D::Vector2 flatTextureOrigin;
 

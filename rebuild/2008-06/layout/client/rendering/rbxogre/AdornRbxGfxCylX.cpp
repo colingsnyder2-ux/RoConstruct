@@ -4,17 +4,8 @@
 #include "OgreRbx/VisualEngine2008.h"
 #include "OgreRbx/RbxAdornState2008.h"
 #include "OgreRbxNode/RbxSceneNode2008.h"
-#include "OgreRbx/RbxEntity2008.h"
-#include "AppUnit67C_2008/RbxSubEntity2008.h"
 #include <OgreSceneManager.h>
-#include <OgreCamera.h>
 #include <OgreManualObject.h>
-#include <OgreMesh.h>
-#include <OgreSubMesh.h>
-#include <OgreResourceGroupManager.h>
-#include <OgreSphere.h>
-#include <OgreQuaternion.h>
-#include <OgreMatrix4.h>
 
 static Ogre::MeshPtr adornCylinderMesh;         // 0097dabc
 static std::string adornMeshSuffix("c01adorn"); // 0097dad4 (orig string; distinct from quad suffix q0adorn at 0097da68)

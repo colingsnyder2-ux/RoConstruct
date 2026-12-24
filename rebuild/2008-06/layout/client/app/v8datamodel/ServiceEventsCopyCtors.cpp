@@ -1,22 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "boost/cast.hpp"
-#include "v8tree/Instance.h"
 
-#include "v8tree/InstanceEvents.h"
-#include "v8tree/Service.h"
 #include "AppUnit558_2008/InstanceDescendantRemoving2008.h"
 #include "reflection/Metadata.h"
-#include "util/Object.h"
-#include "reflection/reflection.h"
 #include "v8datamodel/DataModel.h"
-#include <boost/shared_ptr.hpp>
-#include <string>
 #include "AppLeaves2008/RobloxModule2008.h"
-#include <vector>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
 #include "util/Object.inl"
 
 namespace RBX

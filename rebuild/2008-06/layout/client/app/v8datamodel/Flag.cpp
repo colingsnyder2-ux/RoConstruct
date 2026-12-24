@@ -2,17 +2,9 @@
 #include "v8datamodel/Flag.h"
 #include "v8datamodel/FlagStand.h"
 #include "v8datamodel/FlagStandService.h"
-#include "v8datamodel/PartInstance.h"
 #include "v8datamodel/TimerService.h"
-#include "util/RunStateOwner.h"
-#include <boost/bind.hpp>
-#include "Network/Player.h"
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
-#include "util/Name.h"
-#include <new>
-#include "v8datamodel/Tool.h"
-#include "util/Object.h"
 #include "reflection/reflection.inl"
 
 namespace RBX

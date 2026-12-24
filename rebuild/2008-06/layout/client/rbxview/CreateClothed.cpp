@@ -3,8 +3,6 @@
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
 #include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
-#include <G3D/g3dmath.h>
-#include <algorithm>
 
 // inline (tl lane, 12-13): still emitted (map<Lookup> uses it) with identical bytes, now select-any, so the
 // ViewNewBrickMeshBuild2008 inline copy no longer clashes with a nodup copy; this obj links first and keeps the body.

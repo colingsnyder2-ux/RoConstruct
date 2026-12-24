@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: sub_00659370 (placeholder name for 00659370)
 #include <v8world/SpatialHash.h>
-#include <utility>
-#include "util/Name.h"
 
 namespace RBX
 {

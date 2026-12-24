@@ -522,6 +522,3 @@ extern "C" char g_00823244[] = "ConnectionAccepted"; // INFERRED: pinned VA 0x00
 extern "C" char g_00823258[] = "peer";               // INFERRED: pinned VA 0x00823258 string literal
 extern "C" char g_00823260[] = "replicator";         // INFERRED: pinned VA 0x00823260 string literal
 }
-#pragma comment(linker, "/alternatename:?heightOffset@@3MA=__real@3dcccccd")
-#pragma comment(linker, "/alternatename:?headingFactor@@3MA=__real@41000000")
-#pragma comment(linker, "/alternatename:?threshold@@3MA=__real@3ccccccd")

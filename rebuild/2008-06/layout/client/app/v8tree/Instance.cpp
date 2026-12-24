@@ -1,39 +1,18 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8tree/Instance.h"
 #include "v8xml/SerializerV2.h"
-#include <boost/scoped_ptr.hpp>
 #include "AppUnit558_2008/InstanceDescendantRemoving2008.h"
-#include "v8xml/XmlElement.h"
-#include <boost/bind.hpp>
-#include "v8tree/PropertyChanged.h"
-#include "v8tree/InstanceEvents.h"
-#include <stddef.h>
 #include "v8datamodel/Seat.h"
 #include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/HistoryRecord.h"
-#include "v8datamodel/PartInstance.h"
-#include <windows.h>
-#include "CRobloxApp.h"
 #include "v8datamodel/DebugSettings.h"
-#include "util/Object.h"
 #include "ErrorUploaderState.h"
 #include "util/GuidRegistry.h"
-#include <boost/thread/once.hpp>
-#include "reflection/reflection.h"
-#include "util/Handle.h"
 #include "SelectionGroup.h"
-#include "v8tree/Service.h"
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/JointsService.h"
-#include "reflection/signal.h"
 #include "AuthoringSettings.h"
-#include <new>
-#include <stdlib.h>
-#include <string>
 #include "reflection/Metadata.h"
 #include "humanoid/HumanoidStates3.h"
-#include <boost/shared_ptr.hpp>
-#include <boost/enable_shared_from_this.hpp>
 #include "script/Script.h"
 #include "v8datamodel/Camera.h"
 
@@ -44,7 +23,6 @@
 #include "v8tree/Service.inl"
 #include "reflection/signal.inl"
 #include "v8datamodel/GlobalSettings.inl"
-#include <afxwin.h>
 #include "AppLeaves2008/DHTMLWindowService2008.h"
 
 namespace RBX

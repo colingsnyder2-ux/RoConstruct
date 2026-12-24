@@ -2,12 +2,7 @@
 #include "stats/Stats.h"
 #include "util/Log.h"
 #include "util/Profiling.h"
-#include <G3D/format.h>
-#include <stdarg.h>
-#include <stdio.h>
 #include "script/Script.h"
-#include <boost/thread/once.hpp>
-#include "v8tree/Service.h"
 #include "util/Object.inl"
 #include "v8tree/Service.inl"
 
@@ -261,8 +256,6 @@ void ProfilingItem::update()
 		sValue = "?";
 	}
 }
-
-#pragma comment(linker, "/alternatename:?pageFormat@@3QBDB=??_C@_02DPKJAMEF@?$CFd?$AA@")
 
 template class boost::_bi::list1<boost::_bi::value<unsigned int const*> >;
 template class boost::_bi::value<unsigned int const*>;

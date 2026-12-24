@@ -4,18 +4,8 @@
 #include "CRenderSettings.h"
 #include "util/Profiling.h"
 #include "util/DxUserInput.h"
-#include "GLG3D/GWindow.h"
-#include "GLG3D/RenderDevice.h"
 #include "RenderLib/ViewBase2008.h"
 #include "RbxGraphics/Adorn2008.h"
-#include "v8datamodel/DataModel.h"
-#include <afxwin.h>
-#include <windows.h>
-#include <new>
-#include <GLG3D/GWindow.h>
-#include "v8datamodel/GlobalSettings.h"
-#include <stdexcept>
-#include <string>
 
 ATL::CCriticalSection throttleCriticalSection;
 

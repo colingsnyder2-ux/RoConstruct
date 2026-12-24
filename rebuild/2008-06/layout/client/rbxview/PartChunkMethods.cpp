@@ -5,14 +5,10 @@
 #include "ViewNew/PartChunk.h"
 #include "RenderLib/Material2008.h"
 #include "RenderLib/ViewBase2008.h"
-#include "RenderLib/SceneManager2008.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/SpecialShape.h"
 #include "v8datamodel/Workspace.h"
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include "ViewNew/RenderBaseMesh.h"
 
 namespace RBX
 {

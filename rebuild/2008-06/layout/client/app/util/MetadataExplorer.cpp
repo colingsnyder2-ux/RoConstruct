@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/Metadata.h"
-#include <algorithm>
 #include "reflection/reflection.inl"
 
 namespace RBX

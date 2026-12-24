@@ -2,35 +2,20 @@
 #undef OGRE_NONCLIENT_BUILD
 #define CHUNK_HEADER_INLINES_SORT_VALUE
 #define NOMINMAX
-#include <boost/bind.hpp>
-#include <new>
-#include <boost/signals/slot.hpp>
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
 #define NATIVE_HUMANOID2008_DONOR_CONNECTOR
-#include <winsock2.h>
 
 // The file-mesh-provider NativeContentProvider.h copy wraps ContentRequest in the RBX_CONTENT_REQUEST_DEFINED guard that
 // util/ContentProvider.h also uses, so whichever header comes first defines it once (no per-source workaround).
 #include "util/NativeContentProvider.h"
 #include "ViewNew/PartChunk.h"
-#include "v8tree/Service.h"
 #include "RenderLib/ViewBase2008.h"
 #include "RenderLib/Material2008.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/Clothing.h"
 #include "v8datamodel/custommesh.h"
 #include "humanoid/Humanoid2008.h"
-#include "RbxGraphics/TextureProxyBase2008.h"
-#include "util/StandardOut.h"
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/thread/tss.hpp>
-#include "reflection/reflection.h"
-#include "reflection/Metadata.h"
 #include "v8datamodel/Decal.h"
 
 // INFERRED: descriptive helper/global names (same externs as ViewNewSurfaceMaterial2008.cpp), target calls

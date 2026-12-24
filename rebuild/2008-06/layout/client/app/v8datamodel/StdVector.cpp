@@ -1,22 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/DebugSettings.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/ModelInstance.h" // showModelCoord for setShowModelCoordinateFrames (same include as DebugSettingsCoordinateGetters.cpp)
-#include "reflection/enumconverter.h"
-#include <G3D/format.h>
-#include <stdexcept>
-#include "AppUnit500/RenderSpecData.h"
 #include "util/NativeContentProvider.h"
-#include "util/Http.h"
-#include "util/standardout.h"
-#include <algorithm>
-#include <vector>
-#include <string>
-#include <memory>
-#include <map>
-#include <set>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
 
 template void std::vector<RBX::DebugSettings::ErrorReporting, std::allocator<RBX::DebugSettings::ErrorReporting> >::
     _Insert_n(std::_Vector_const_iterator<RBX::DebugSettings::ErrorReporting,

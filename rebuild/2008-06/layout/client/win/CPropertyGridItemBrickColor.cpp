@@ -2,7 +2,6 @@
 #include "CPropertyGridItemBrickColor.h"
 #include "CRobloxControlColorSelector.h"
 #include "v8datamodel/BrickColor.h"
-#include <G3D/Color3uint8.h>
 
 // dd: definition dropped, defined in Fn_00437a20.obj: CString CPropertyGridItemBrickColor::brickColorName(COLORREF clr)
 

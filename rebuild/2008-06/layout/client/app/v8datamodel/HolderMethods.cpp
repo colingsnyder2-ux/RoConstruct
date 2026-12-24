@@ -1,8 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // same shape (INFERRED: execute() with an empty vector<any>; no exe address for these instances, no byte proof).
-#include "reflection/signal.h"
-#include <string>
-#include <vector>
 #include "reflection/signal.inl"
 
 namespace RBX

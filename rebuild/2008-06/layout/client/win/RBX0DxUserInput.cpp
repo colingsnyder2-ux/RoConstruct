@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/RunStateOwner.h"
-#include <windows.h>
-#include <new>
 
 // INFERRED: no class header is available, so the object is accessed through raw offsets.
 

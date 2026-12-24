@@ -2,7 +2,6 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #undef _RELEASEASSERT
 #include "v8world/MechanismTracker.h"
-#include <vector>
 #include <algorithm>       // std::find for util/StlExtra.h (it does not include it)
 #include "util/StlExtra.h" // fastRemoveShort 005e5200
 

@@ -1,15 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc /I{headers}/../layout/libraries/fmod/inc
 #undef _RELEASEASSERT
-#include "util/Math.h"
-#include <cmath>
-#include "util/Name.h"
-#include "util/RunStateOwner.h"
-#include <boost/thread/thread.hpp>
 #include "util/Sound.h"
-#include <G3D/System.h>
 #include <fmod.hpp>
-#include <stdlib.h>
 
 namespace RBX
 {

@@ -1,16 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/NativeContentProvider.h"
-#include "util/Http.h"
-#include "util/standardout.h"
-#include <algorithm>
-#include <vector>
-#include <string>
-#include <memory>
-#include <map>
-#include <set>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
-#include "reflection/type.h"
 
 template void std::_Uninit_fill_n<
     boost::function<void(RBX::RequestResult, std::basic_istream<char, std::char_traits<char> >&),

@@ -1,12 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "RenderLib/ViewBase2008.h"
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
 #include "RenderLib/ViewNew2008.h"
 #include "v8tree/Instance.h"
 

@@ -1,26 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASEASSERT
 #include "v8datamodel/Selection.h"
-#include <algorithm>
-#include "reflection/type.h"
-#include "util/Utilities.h"
-#include "util/ContentProvider.h"
-#include "G3D/format.h"
-#include "G3D/Vector3.h"
-#include "G3D/Color3.h"
-#include "G3D/CoordinateFrame.h"
-#include "G3D/Vector2int16.h"
 #include "v8datamodel/BrickColor.h"
-#include "v8tree/Instance.h"
-#include <stdexcept>
-#include "reflection/reflection.h"
-#include "G3D/g3dmath.h"
-#include "util/Debug.h"
-#include <boost/shared_ptr.hpp>
-#include <vector>
 #include "reflection/Metadata.h"
-#include "util/Name.h"
-#include "v8tree/Service.h"
 #include "v8datamodel/ModelInstance.h"
 #include "script/Script.h"
 #include "v8datamodel/ChangeHistoryService.h"

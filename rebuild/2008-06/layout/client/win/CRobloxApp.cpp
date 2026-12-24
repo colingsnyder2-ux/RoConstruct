@@ -1,23 +1,15 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxApp.h"
-#include <atlbase.h>
-#include "util/standardout.h"
 #include "security/SecurityContext.h"
 #include "Network/API.h"
 #include "CAboutRobloxDialog.h"
-#include "CRobloxDHtmlDialog.h"
 #include "CIDEDocManager.h"
 #include "CRobloxDoc.h"
 #include "CApp2008.h"
 #include "v8datamodel/DebugSettings.h"
-#include <afxpriv.h>
-#include <afxole.h>
-#include <afxdisp.h>
-#include <stdexcept>
 #include "CMainFrame.h"
 #include "CRenderSettings.h"
 #include "VersionInfo.h" // PJ Naughter CVersionInfo
-#include <atlpath.h>
 #include "AuthoringSettings.h"
 #include "AppLeaves2008/RobloxCrashReporter2008.h"
 #include "util/ContentProvider.h"

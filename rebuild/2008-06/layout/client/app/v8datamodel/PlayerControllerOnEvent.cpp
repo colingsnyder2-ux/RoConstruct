@@ -265,4 +265,3 @@ namespace RBX
 	}
 }
 
-#pragma comment(linker, "/alternatename:?zero@Vector3@G3D@@SAABU12@XZ=?zero@Vector3@G3D@@SAABV12@XZ")

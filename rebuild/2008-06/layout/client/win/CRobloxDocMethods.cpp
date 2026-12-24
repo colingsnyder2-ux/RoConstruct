@@ -1,33 +1,18 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afxwin.h>
-#include <afxdlgs.h>
-#include <afxpriv.h>
-#include "v8xml/XmlElement.h"
 #include "v8xml/SerializerV2.h"
-#include "v8tree/Verb.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/Visit.h"
 #include "script/ScriptContext.h"
 #include "CRobloxDoc.h"
 #include "CSaveToRobloxDialog.h"
 #include "StandardVerbs.h"
 #include "CWorkspace.h"
-#include "util/RunStateOwner.h"
 #include "util/FileSystem.h"
 #include "util/Log.h"
-#include "util/StandardOut.h"
 #include "Network/Players.h"
-#include <exception>
-#include <fstream>
-#include <shlobj.h>
-#include <shlwapi.h>
-#include <sstream>
-#include "reflection/type.h"
 #include "util/LDrawParser.h"
-#include "util/ContentProvider.h"
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
 

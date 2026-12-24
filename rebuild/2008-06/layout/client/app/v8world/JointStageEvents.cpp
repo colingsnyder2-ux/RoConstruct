@@ -1,16 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
-#include <algorithm>
-#include <G3D/g3dmath.h>
-#include "AppUnit668/TreeStage.h"
-#include "AppUnit66C/AssemblyStage.h"
-#include "v8kernel/Body2008.h"
 #include "v8world/Joints2008.h"
 #include "v8world/Primitive2008.h"
-#include "util/Guid.h"
 #include "v8world/JointStage2008.h"
 #include "v8world/ClumpStage.h"
-#include <vector>
 
 namespace RBX
 {

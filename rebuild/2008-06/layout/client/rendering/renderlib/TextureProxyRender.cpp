@@ -1,15 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/TextureProxy2008.h"
 #include "v8datamodel/BrickColor.h"
-#include <G3D/GImage.h>
-#include <GLG3D/TextureFormat.h>
-#include <G3D/format.h>
 #include <leaves2008/StandardOut2008.h>
-#include <algorithm>
-#include <cstdio>
-#include <sys/stat.h>
-#include <io.h>
-#include <sstream>
 
 // INFERRED: names of the three unit-local helpers below are descriptive (no symbols); bodies from 007b80f0 /
 

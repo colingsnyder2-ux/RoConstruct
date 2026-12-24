@@ -10,13 +10,8 @@ namespace RBX
 }
 
 #include "v8datamodel/LocalBackpack.h"
-#include "v8datamodel/Hopper.h"
 #include "v8datamodel/JointsService.h"
-#include "gui/Gui.h"
-#include "util/RunStateOwner.h"
 #include "util/Sound.h"
-#include <boost/thread/once.hpp>
-#include "util/UIEvent2008.h"
 
 namespace RBX
 {

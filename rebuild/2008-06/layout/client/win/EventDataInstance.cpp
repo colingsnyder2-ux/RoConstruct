@@ -8,10 +8,7 @@ extern "C" void fn_007f2bf0()
 	g_00973cd4 = &RBX::Name::declare("Parent", 3001);
 }
 
-#include <windows.h>
-#include <math.h>
 #include <afxwin.h>
-#include <boost/thread/mutex.hpp>
 #include <boost/thread/condition.hpp>
 #include <boost/thread/xtime.hpp>
 

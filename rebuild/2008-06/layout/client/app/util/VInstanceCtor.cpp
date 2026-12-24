@@ -1,6 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <boost/shared_ptr.hpp>
-#include <boost/enable_shared_from_this.hpp>
 #include "script/Script.h"
 #include "SoundChannel/SoundChannel.h"
 

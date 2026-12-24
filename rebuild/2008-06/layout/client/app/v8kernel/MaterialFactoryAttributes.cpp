@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/MaterialFactory2008.h"
 #include "RenderLib/Material2008.h"
-#include <map>
 
 bool RBX::ViewNew::MaterialFactory::Attributes::operator<(const Attributes& other) const
 {

@@ -2,8 +2,6 @@
 #include "v8kernel/Constants.h"
 #include "util/Math.h"
 #include <G3D/Vector3int16.h>
-#include <G3D/g3dmath.h>
-#include <algorithm>
 
 namespace RBX
 {

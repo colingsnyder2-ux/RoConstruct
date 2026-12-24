@@ -4,7 +4,6 @@
 #include "v8world/SleepStage2008.h"
 #include "v8world/SimJobStage2008.h"
 #include "v8kernel/Body2008.h"
-#include "v8world/Contact2008.h"
 #include "v8world/Joints2008.h"
 #include "v8world/Primitive2008.h"
 #include "util/Profiling.h"

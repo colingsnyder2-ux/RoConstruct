@@ -2,8 +2,6 @@
 #include "ViewNew/PBBMesh.h"
 #include "ViewNew/QuadVolumeFace.h"
 #include "ViewNew/BrickMesh.h"
-#include <G3D/g3dmath.h>
-#include <algorithm>
 #include "util/Face.h"
 #include "util/Math.h"
 

@@ -2,7 +2,6 @@
 #include "RenderLib/SceneManager2008.h"
 #include "OgreRbx/RbxEntity2008.h"
 #include "RenderLib/RenderScene2008.h"
-#include "RenderLib/AggregateChunk2008.h"
 
 namespace RBX
 {

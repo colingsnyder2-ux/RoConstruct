@@ -1,8 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <boost/signals/connection.hpp>
 #include "LuaBridge2008/LuaSignalBridge2008.h"
-#include "G3D/format.h"
-#include "util/standardout.h"
 
 using namespace RBX;
 using namespace RBX::Lua;

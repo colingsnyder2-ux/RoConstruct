@@ -64,7 +64,6 @@ TYPEDESC(g_0093a918, ".?AW4PhysicsReceiveMethod@NetworkSettings@RBX@@")
 TYPEDESC(g_00946380, ".?AVCoordinateFrame@G3D@@")
 TYPEDESC(g_00937010, ".?AV?$shared_ptr@VDescribedBase@Reflection@RBX@@@boost@@")
 TYPEDESC(g_009452c4, ".?AW4AssertAction@Debugable@RBX@@")
-#pragma comment(linker, "/alternatename:?g_009452c4@@3PADA=_g_009452c4")
 
 extern "C" const int g_00849e6c = -308; // 0x849e6c .rdata
 extern "C" const int g_00846144 = -4;   // 0x846144 .rdata

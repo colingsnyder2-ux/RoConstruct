@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/TextureProxy2008.h"
-#include "RbxGraphics/TextureProxyBase2008.h"
-#include "util/Name.h"
 
 namespace RBX
 {

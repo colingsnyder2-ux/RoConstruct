@@ -8,19 +8,11 @@
 #include "v8datamodel/Selection.h"
 #include "tool/Dragger.h"
 #include "tool/DragUtilities.h"
-#include "v8datamodel/ICameraOwner.h"
-#include "util/Extents.h"
-#include "util/Math.h"
 #include "AppDraw/DrawAdorn.h"
-#include <algorithm>
-#include "tool/ModelTool.h"
-#include "v8datamodel/PartInstance.h"
 #include "tool/ModelTools.h"
 #include "util/Sound.h"
 #include "tool/ResizeTool.h"
-#include <cmath>
 #include "tool/ShootTools.h"
-#include "tool/SurfaceTool.h"
 #include "tool/DecalTool.h"
 
 namespace RBX

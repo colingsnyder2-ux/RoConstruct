@@ -2,14 +2,8 @@
 #include "v8datamodel/ForceField.h"
 #include "v8datamodel/PartInstance.h"
 #include "AppDraw/Draw.h"
-#include <boost/bind.hpp>
 #include "v8datamodel/Workspace.h"
-#include <boost/thread/once.hpp>
-#include "v8tree/Service.h"
 #include "v8datamodel/UserController.h"
-#include "v8datamodel/Camera.h"
-#include "util/Object.h"
-#include "v8datamodel/ModelInstance.h"
 #include "reflection/reflection.inl"
 #include "v8tree/Service.inl"
 

@@ -1,11 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/SpatialHash2008.h"
-#include "util/Extents.h"
 #include <G3D/AABox.h>
-#include <G3D/Ray.h>
 #include <G3D/CollisionDetection.h>
-#include <cstdlib>
-#include <cmath>
 #include "v8world/Primitive2008.h"
 
 namespace RBX

@@ -1,15 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "PropertyGridItems2008.h"
-#include <stdio.h>
-#include "util/Utilities.h"
-#include "v8tree/Instance.h"
 #include "v8datamodel/DataModel.h"
-#include <algorithm>
-#include <boost/bind.hpp>
 #include "script/Script.h"
-#include "SelectionGroup.h"
-#include "CPropGrid.h"
-#include "reflection/object.h"
 
 namespace RBX
 {

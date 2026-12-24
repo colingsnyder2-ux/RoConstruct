@@ -1,31 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "axis-vector-negation/G3D/Vector3.h"
-#include "util/Handle.h"
 #include "util/Sound.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/Camera.h"
-#include "v8datamodel/PVInstance.h"
-#include "v8datamodel/Stats.h"
-#include <G3D/System.h>
 #include <fmod.hpp>
-#include "ViewNew/RenderBaseMesh.h"
-#include <exception>
 #include <RenderLib/RenderSceneRender2008.h>
-#include <GLG3D/RenderDevice.h>
-#include <G3D/GCamera.h>
-#include <GLG3D/LightingParameters.h>
-#include <GLG3D/Sky.h>
-#include <GLG3D/VAR.h>
-#include <GLG3D/VARArea.h>
-#include <GLG3D/Texture.h>
-#include "RenderLib/RenderSceneRender2008.h"
 #include "AppUnit500/RenderSpecData.h"
-#include <GLG3D/GLCaps.h>
-#include <GLG3D/DXCaps.h>
 #include <G3D/RegistryUtil.h>
-#include <G3D/format.h>
-#include <boost/lexical_cast.hpp>
-#include <windows.h>
 
 namespace RBX
 {

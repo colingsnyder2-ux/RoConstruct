@@ -2,9 +2,6 @@
 // INFERRED: the disassembly pushes 9 dwords (a1,a2,a3,a4f,a5f,a6,a7,0.0f,G),
 // so the callee is declared with 9 parameters rather than the 5 in the hint.
 #include "ViewNew/RenderBaseMesh.h"
-#include <G3D/Array.h>
-#include <stdlib.h>
-#include <math.h>
 extern "C" int fn_00687860(int a1, int a2, int a3, float a4, float a5, int a6, int a7, float a8, float a9);
 
 // INFERRED: global float read from 0x84e97c

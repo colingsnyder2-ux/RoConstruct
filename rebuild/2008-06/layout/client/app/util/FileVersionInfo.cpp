@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <XTToolkitPro.h>
 #include <afxdhtml.h>
-#include <afxpriv.h>
 #include <string>
 #include <gl/gl.h>
 

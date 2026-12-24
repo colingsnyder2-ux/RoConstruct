@@ -2,23 +2,15 @@
 // Request and read bodies match; other stream helpers and runtime ABI remain unverified.
 #define NDEBUG 1
 #define _CPPUNWIND 1
-#include <shlwapi.h>
 #include "util/ContentProvider.h"
 #define _SCL_SECURE_NO_DEPRECATE // required to disable a warning
 #include "util/Http.h"
-#include <windows.h>
 #include <atlutil.h>
 #include <wininet.h>
-#include <sstream>
 #include <G3D/format.h>
-#include <boost/scoped_ptr.hpp>
-#include <boost/thread/mutex.hpp>
 #include <boost/iostreams/filtering_stream.hpp>
 #include <boost/iostreams/copy.hpp>
 #include <boost/iostreams/filter/gzip.hpp>
-#include <atlstr.h>
-#include <stdexcept>
-#include <boost/thread/once.hpp>
 
 class WiniInetRequest_source : public boost::iostreams::device<boost::iostreams::input>
 {

@@ -9,25 +9,11 @@
 // non-service the parent property or, for a service / illegal instance, just the parent id; resolvePendingBindings
 // 004a9250 and the stats counters (+0x2b88 item +0x174 / +0x178).
 #include "Network/Replicator2008.h"
-#include "Network/IdSerializer.h"
 #include "Network/NetworkSettings.h"
-#include "util/standardout.h"
-#include "RakPeerInterface.h"
-#include "v8datamodel/ModelInstance.h"
-#include "reflection/property.h"
-#include "BitStream.h"
 #include "AppUnit49C_2008/Streaming2008.h"
-#include "util/Guid.h"
-#include <stdexcept>
-#include <boost/bind.hpp>
 #include "util/Profiling.h"
-#include "v8tree/Instance.h"
 #include "Network/Players.h"
-#include "Network/Player.h"
-#include <typeinfo>
-#include "v8datamodel/PartInstance.h" // PartInstance::prop_Size (deserializeValue 004b6ab0)
 #include "util/scopedassign.h"
-#include "v8datamodel/Camera.h" // wantReplicate 004aaf90
 
 namespace RBX
 {

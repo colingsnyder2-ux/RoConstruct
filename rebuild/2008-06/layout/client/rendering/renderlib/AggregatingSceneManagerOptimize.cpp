@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/SceneManager2008.h"
 #include "RenderLib/Clusterer2008.h"
-#include <algorithm>
 
 namespace RBX
 {

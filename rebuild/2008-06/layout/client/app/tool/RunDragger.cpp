@@ -3,13 +3,9 @@
 #undef _RELEASEASSERT
 #include "tool/RunDragger.h"
 #include "tool/Dragger.h"
-#include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Filters.h"
-#include "v8datamodel/Surfaces.h"
 #include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/Workspace.h"
-#include "v8world/Primitive.h"
-#include "v8world/Contact.h"
 #include "v8world/ContactManager.h"
 
 namespace RBX

@@ -1,9 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/GuidRegistry.h"
-#include <boost/thread/once.hpp> // 00557330 boost::call_once (Boostonce.cpp exact)
 
 // INFERRED: structure is a loose analog; the real types are nested hash tables of
-#include <windows.h>
 
 extern "C" void fn_004d9810();
 extern "C" long g_00972744;

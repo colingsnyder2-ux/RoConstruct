@@ -1,9 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppLeaves2008/DHTMLWindow2008.h"
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h" // CLuaHtmlView (CHtmlView base, CLuaFunction pointer +0xfc)
-#include <boost/bind.hpp>
-#include <stdexcept>
-#include <G3D/format.h>
 
 char sDHTMLWindow[] = "HtmlWindow"; // 0092c204
 

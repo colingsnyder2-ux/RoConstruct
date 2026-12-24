@@ -1,9 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppUnit558_2008/InstanceDescendantRemoving2008.h"
-#include "v8xml/XmlElement.h"
-#include <algorithm>
-#include "v8datamodel/MergeBinder2008.h" // IReferenceBinder (announceID slot 0)
-#include <boost/bind.hpp>
 
 template std::_Tree_nod<std::_Tmap_traits<boost::signals::detail::stored_group,
     std::list<boost::signals::detail::connection_slot_pair,

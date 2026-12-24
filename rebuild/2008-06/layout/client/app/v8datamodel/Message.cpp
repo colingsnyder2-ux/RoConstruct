@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Message.h"
-#include "util/Object.h"
 #include "util/Rect.h"
-#include "Network/Player.h" // native Network::Player (render2d dynamic_casts the parent to it)
 #include "Network/Players.h"
 #include "reflection/reflection.inl"
 

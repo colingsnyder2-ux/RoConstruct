@@ -1,23 +1,17 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT
-#include "v8datamodel/RootInstance.h"
-#include "v8datamodel/PartInstance.h"
 #include "tool/Dragger.h"
 #include "tool/MegaDragger.h"
 #include "tool/DragUtilities.h"
 #include "v8datamodel/SpawnLocation.h"
-#include "v8datamodel/Camera.h"
 #include "v8datamodel/Teams.h"
-#include "v8datamodel/Hopper.h"
 #include "v8datamodel/Backpack.h"
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/Sky.h"
 #include "Network/Players.h"
-#include <boost/bind.hpp>
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/Workspace.h"
-#include "v8world/World.h"
 
 namespace RBX
 {

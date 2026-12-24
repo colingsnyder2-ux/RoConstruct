@@ -1,15 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "script/Script.h"
 #include "v8datamodel/Value.h"
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "reflection/signal.h"
-#include "v8tree/Instance.h"
 
 extern "C" const unsigned int g_0084978c[];
 extern "C" const unsigned int g_00849780[];

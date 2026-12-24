@@ -4,11 +4,7 @@
 // (Name::declare 00553f90 then a map slot set to 1, i.e. nameToEnumLegacy). Flags line copied from ControllerEnums.cpp.
 #include "CRenderSettings.h"
 #include "util/SurfaceType.h"
-#include "reflection/enumconverter.h"
 #include "RenderStatsItem2008/RenderStatsItem2008.h"
-#include <GLG3D/Texture.h>
-#include <GLG3D/VARArea.h>
-#include <GLG3D/DXCaps.h>
 
 namespace RBX
 {

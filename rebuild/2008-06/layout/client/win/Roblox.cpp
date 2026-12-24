@@ -1,23 +1,13 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <stddef.h>
 #include "AppLeaves2008/DHTMLWindowService2008.h"
 #include "AppLeaves2008/IDEDocManager2008.h"
 #include "CRobloxDHtmlDialog.h"
 #include "util/Http.h"
 #include <exdispid.h>
-#include <afxpriv.h>
-#include <stdexcept>
-#include "AppLeaves2008/RbxDocTemplates2008.h"
 #include "CRobloxApp.h"
 #include "CRobloxCommandLineInfo.h"
-#include "util/standardout.h"
-#include <stdlib.h>
-#include <string>
 #include "CRobloxControlColorSelector.h"
 #include "v8datamodel/BrickColor.h"
-#include <G3D/Color3uint8.h>
-#include <algorithm>
-#include <ostream>
 
 int nativeDHTMLWindowServiceSize()
 {

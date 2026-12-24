@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "tool/SurfaceTools.h"
-#include "v8datamodel/Surface.h"
-#include "v8datamodel/PartInstance.h"
 #include "util/Sound.h"
 
 namespace RBX

@@ -1,14 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8tree/Service.h"
-#include <G3D/format.h>
-#include <stdexcept>
 #include "Network/Player.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Clothing.h"
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/Backpack.h"
 #include "v8datamodel/TimerService.h"
-#include "reflection/reflection.h"
 #include "reflection/reflection.inl"
 
 boost::shared_ptr<RBX::Instance> RBX::ServiceProvider::findServiceByClassName(const Name& name) const

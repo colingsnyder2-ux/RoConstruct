@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/RenderSceneRender2008.h"
-#include <exception>
-#include <GLG3D/GLCaps.h>
 
 namespace RBX
 {

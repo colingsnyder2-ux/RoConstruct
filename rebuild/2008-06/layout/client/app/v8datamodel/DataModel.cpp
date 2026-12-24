@@ -145,14 +145,7 @@ namespace RBX
 }
 
 #include <limits>
-#include <boost/lexical_cast.hpp>
-#include "util/Utilities.h"
 #include "v8datamodel/BrickColor.h"
-#include "G3D/Vector2int16.h"
-#include "G3D/Color3.h"
-#include "G3D/Vector3.h"
-#include <stdlib.h>
-#include <stdio.h>
 
 namespace RBX
 {
@@ -346,9 +339,6 @@ namespace RBX
 	}
 }
 
-#include <string>
-#include <windows.h>
-
 namespace RBX
 {
 	namespace Render
@@ -371,8 +361,6 @@ std::string Local_005019f0_keep()
 {
 	return RBX::Render::getMaxRes();
 }
-
-#include <sstream>
 
 // INFERRED: this is boost::lexical_cast<unsigned short>(const std::string&) instantiated out of line.
 // The disassembly shows the usual steps: stringstream, unsetf(skipws), precision(5),
@@ -496,10 +484,7 @@ namespace RBX
 
 }
 
-#include <boost/thread/once.hpp>
 #include "LocalBackpack2008/LocalBackpack2008.h"
-#include "gui/Gui.h"
-#include "util/Object.h"
 
 namespace RBX
 {
@@ -530,17 +515,6 @@ typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string, std::
 #include "v8datamodel/UserController.h"
 
 using namespace RBX;
-
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/any.hpp>
 
 // player, 3-4 = server/standalone). All class and member names below are INFERRED from the call shapes only.
 namespace RBX
@@ -629,7 +603,6 @@ void Fn005a0e30Self::forward()
 
 #include "v8datamodel/Backpack.h"
 
-#include "v8datamodel/Hopper.h"
 #include "v8datamodel/Lighting2008.h"
 #include "script/ScriptContext.h"
 #include "v8datamodel/Teams.h"
@@ -650,8 +623,6 @@ namespace RBX
 	}
 }
 
-#include "gui/Widget.h"
-
 namespace RBX
 {
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
@@ -662,22 +633,13 @@ namespace RBX
 	}
 }
 
-#include "v8tree/Instance.h"
 #include "network/Players.h"
-#include "network/Player.h"
 #include "util/IMetric.h"
 #include "util/Log.h"
 #include "v8world/World.h"
-#include "v8kernel/Kernel.h"
-#include "v8world/Contact.h"
-#include "v8kernel/Connector.h"
-#include <G3D/format.h>
-#include "util/ContentProvider.h"
 #include "metadata-load/v8xml/SerializerV2.h"
 #include "util/Http.h"
-#include <G3D/System.h>
 #include "ActiveDocView.h"
-#include "reflection/reflection.h"
 
 template void RBX::Reflection::SignalDescImpl<2, void(boost::shared_ptr<RBX::Instance>, int)>::fire(
     RBX::Reflection::SignalSource*, boost::shared_ptr<RBX::Instance>, int);

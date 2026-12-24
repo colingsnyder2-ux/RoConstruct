@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxView.h"
 #include <GL/gl.h>
-#include "util/RunStateOwner.h"
 
 extern "C" void* __fastcall fn_0041eea0(void* serviceProvider, int unusedEdx);
 extern "C" void __fastcall fn_0045bc80(CRobloxWnd* self, int unusedEdx, int arg);

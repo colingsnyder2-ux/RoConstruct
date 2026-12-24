@@ -8,20 +8,9 @@
 #include "util/Sound.h"
 #include "NativeCameraCommands.h"
 #include "gui/Gui.h"
-#include "v8tree/Verb.h"
-#include "util/Math.h"
-#include "v8datamodel/PVInstance.h"
-#include "util/RunStateOwner.h"
-#include "v8datamodel/ModelInstance.h"
 #include "Network/Players.h"
 #include "v8xml/SerializerV2.h"
-#include <stdexcept>
-#include <boost/bind.hpp>
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/ICameraOwner.h"
-#include "v8world/World.h"
 #include "v8world/ContactManager.h"
-#include "v8world/SpatialHash.h"
 
 RBX::StandardVerbs::~StandardVerbs() {}
 

@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // and stores setae through a register. INFERRED: class/method names for exe 004097c0 (identity registry: placeholder func_004097c0, no owner class).
 #include "util/Http.h"
-#include <string>
-#include <string.h>
 #include <windows.h>
 
 static __forceinline bool isVistaOrLater()

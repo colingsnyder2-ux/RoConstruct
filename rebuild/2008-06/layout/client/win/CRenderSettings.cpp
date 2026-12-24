@@ -1,18 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRenderSettings.h"
-#include "reflection/enumconverter.h"
 #include <GLG3D/DXCaps.h>
-#include <boost/thread/recursive_mutex.hpp>
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include <algorithm>
 #include "Network/NetworkSettings.h"
-#include <windows.h>
-#include <string.h>
-#include <stdlib.h>
-#include <math.h>
-#include <boost/shared_ptr.hpp>
-#include "util/standardout.h"
 
 namespace RBX
 {

@@ -2,8 +2,6 @@
 // INFERRED: Ogre headers not locatable by include path; minimal dllimport declarations
 // give the same import symbol ?setBackgroundColour@Viewport@Ogre@@QAEXABVColourValue@2@@Z.
 #include <G3D/ReferenceCountedObject.h>
-#include <string>
-#include <stdlib.h>
 
 namespace Ogre
 {

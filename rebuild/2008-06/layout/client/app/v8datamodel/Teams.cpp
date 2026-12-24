@@ -1,15 +1,12 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Teams.h"
-#include <algorithm>
 #include "Network/Players.h" // native Network::Players (ServiceProvider::find<Players>, 00491d50)
-#include "Network/Player.h" // native Network::Player (getNeutral/getTeamColor, setTeamColor 00494600, setNeutral 00494620)
 
 // getTeamColorForHumanoid 005d6180: native ModelInstance, Instance::findFirstChildOfType<Humanoid> (005d5f40) and the
 // native 2008 Humanoid (humanoid/Humanoid2008.h only; never together with humanoid/Humanoid.h).
 #include "v8datamodel/ModelInstance.h"
 #include "humanoid/Humanoid2008.h"
 #include "v8datamodel/DebugSettings.h"
-#include "util/Object.h"
 #include "reflection/reflection.inl"
 
 namespace RBX

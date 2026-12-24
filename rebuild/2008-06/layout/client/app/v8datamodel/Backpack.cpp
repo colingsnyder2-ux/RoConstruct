@@ -3,8 +3,6 @@
 #include "v8datamodel/Backpack.h"
 #include "v8datamodel/Workspace.h"
 #include "Network/Players.h"
-#include "v8datamodel/Hopper.h"
-#include "util/Object.h"
 #include "reflection/reflection.inl"
 extern "C" char g_0083ba4c[]; // INFERRED: unnamed global at 0x0083ba4c in the original
 extern "C" char g_0083ba68[]; // INFERRED: unnamed global at 0x0083ba68 in the original

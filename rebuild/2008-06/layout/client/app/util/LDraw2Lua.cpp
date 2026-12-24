@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <shlobj.h>
-#include <string>
 #include <boost/thread/once.hpp>
-#include <memory>
 #include "util/StandardOut.h"
 #include "util/LDrawMapRoot.h"
 

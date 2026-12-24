@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Lighting2008.h"
-#include "util/Object.h"
 #include "util/Object.inl"
 
 template boost::shared_ptr<RBX::Weld> RBX::Creatable<RBX::Instance>::create<RBX::Weld>();

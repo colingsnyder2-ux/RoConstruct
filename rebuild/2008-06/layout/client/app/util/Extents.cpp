@@ -1,11 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/Extents.h"
 #include "util/Math.h"
 #include "tool/DragUtilities.h"
 #include "tool/Dragger.h"
 #include "v8datamodel/MouseCommand.h"
 #include "v8world/ContactManager.h"
-#include <G3D/Plane.h>
 
 namespace RBX
 {

@@ -6,7 +6,6 @@
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include <math.h>
-#include <stddef.h>
 #include <intrin.h>
 namespace G3D
 {

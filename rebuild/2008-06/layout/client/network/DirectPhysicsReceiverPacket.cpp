@@ -8,14 +8,8 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8world/AssemblyLayout.h"
 #include "v8world/Joints2008.h"
-#include "util/Quaternion.h"
-#include "util/Math.h"
-#include "util/standardout.h"
-#include "util/Object.h"
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "AppUnit4BC_2008/AssociationTimeStamp.h"
-#include <BitStream.h>
-#include <stdexcept>
 
 namespace RBX
 {

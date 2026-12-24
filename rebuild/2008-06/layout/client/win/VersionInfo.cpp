@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CFileVersionInfo.h"
-#include <afxwin.h>
 #include "VersionInfo.h"
 
 // Create reuses roc_espclaude_43f0d040995d240c.cpp (0046a220).

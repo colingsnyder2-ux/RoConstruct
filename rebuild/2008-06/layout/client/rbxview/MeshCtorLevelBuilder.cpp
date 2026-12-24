@@ -3,7 +3,6 @@
 // INFERRED: this is a Mesh-derived constructor that builds one Level via a LevelBuilder.
 // INFERRED: the exact LevelBuilder layout and the mapToUvw_Legacy signature are guesses.
 #include <G3D/ReferenceCountedObject.h>
-#include <windows.h>
 
 struct Vec3
 {

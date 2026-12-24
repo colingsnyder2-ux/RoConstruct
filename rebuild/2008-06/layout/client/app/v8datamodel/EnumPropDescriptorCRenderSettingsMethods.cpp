@@ -1,8 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
 #include "CRenderSettings.h"
-#include <stdlib.h>
 
 template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
     enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(char const*, char const*,

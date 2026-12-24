@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CPropGrid.h"
 #include "v8datamodel/DataModel.h"
-#include <algorithm>
-#include <functional>
 
 template class std::_Tree<
     std::_Tset_traits<CPropGrid::Item*, std::less<CPropGrid::Item*>, std::allocator<CPropGrid::Item*>, 0> >;

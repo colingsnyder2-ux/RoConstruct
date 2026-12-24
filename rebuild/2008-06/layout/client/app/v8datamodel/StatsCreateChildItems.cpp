@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Stats.h"
-#include "util/Name.h"
 
 namespace RBX
 {

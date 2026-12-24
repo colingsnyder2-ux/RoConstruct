@@ -4,7 +4,6 @@
 #include "LogManager.h"
 #include "util/Http.h"
 #include "util/NativeContentProvider.h"
-#include <guiddef.h>
 
 typedef char HttpSizeCheck[sizeof(RBX::Http) == 0x38 ? 1 : -1];
 

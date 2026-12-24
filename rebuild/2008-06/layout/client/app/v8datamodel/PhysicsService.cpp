@@ -2,9 +2,6 @@
 #include "v8world/World.h"
 #include "v8datamodel/PhysicsService.h"
 #include "v8datamodel/Workspace.h"
-#include <boost/thread/once.hpp>
-#include "v8tree/Service.h"
-#include "util/Object.h"
 #include "util/Object.inl"
 #include "v8tree/Service.inl"
 

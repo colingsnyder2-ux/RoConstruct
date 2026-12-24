@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef OGRE_NONCLIENT_BUILD
 #include "PlayerLighting.h"
-#include <algorithm>
-#include <cstddef>
 
 namespace PlayerLighting
 {

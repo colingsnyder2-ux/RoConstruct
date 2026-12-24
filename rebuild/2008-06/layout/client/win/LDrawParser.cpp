@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/LDrawParser.h"
-#include "util/LDrawMapRoot.h"
-#include <memory>
 #include "util/LDrawEntities.h"
 #include <fstream>
 

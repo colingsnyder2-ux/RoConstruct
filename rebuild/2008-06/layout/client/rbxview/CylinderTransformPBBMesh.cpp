@@ -1,15 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreAuto/CylinderTransform2008.h"
-#include <OgreVector2.h>
-#include <OgreVector3.h>
-#include "G3D/Vector2.h"
-#include "G3D/Vector2int16.h"
-#include "G3D/Vector3.h"
-#include <stddef.h>
-#include <cmath>
-#include "ViewNew/PBBMesh.h"
-#include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
-#include "RenderLib/ViewBase2008.h"
 
 void CylinderTransform::operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex,
     const G3D::Vector3& radius, const G3D::Vector2int16& index) const

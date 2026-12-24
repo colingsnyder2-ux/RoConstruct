@@ -13,17 +13,10 @@ namespace Ogre
 }
 
 #define NOMINMAX // VisualEngine2008.h pulls <windows.h>; std::max below
-#include <OgreSubEntity.h>
-#include <OgreSubMesh.h>
 #include "OgreRbx/RbxSubMesh2008.h"
 #include "OgreRbx/VisualEngine2008.h"
 #include <OgreCamera.h>
-#include <OgreLight.h>
-#include "OgreRbxNode/RbxSceneNode2008.h"
 #include <OgreTechnique.h>
-#include <OgrePass.h>
-#include <algorithm>
-#include <math.h>
 
 // INFERRED names; initial values and references match original shadow settings.
 // Original runtime writers still require integration.

@@ -1,15 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/SleepStage2008.h"
-#include <algorithm>
-#include <G3D/Array.h>
-#include <G3D/CoordinateFrame.h>
 #include "v8world/Primitive2008.h"
 #include "v8kernel/Body2008.h"
 #include "v8world/Joints2008.h"
-#include "v8world/AssemblyLayout.h"
 #include "v8world/IMoving.h"
 #include "util/StlExtra.h"
-#include "util/Math.h"
 
 namespace RBX
 {

@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <string>
-#include <new>
-#include <stdlib.h>
 
 // INFERRED: global std::string at 0x97da68 literal fixed from the exe initializer; storage defined elsewhere
 extern std::string g_0097dad4;

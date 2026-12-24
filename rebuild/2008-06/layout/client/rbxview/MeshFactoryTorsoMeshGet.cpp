@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/GuidRegistry.h"
-#include <boost/thread/once.hpp> // 00557330 boost::call_once (Boostonce.cpp exact)
 
 // INFERRED: all callees are raw externs; the registry layout is read from the disassembly only.
 struct Vec3

@@ -1,11 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "PropertyGridItems2008.h"
 #include "script/Script.h"
-#include "v8datamodel/DataModel.h"
-#include <algorithm>
-#include <functional>
-#include "CPropGrid.h"
-#include "v8tree/Instance.h"
 
 void CPropGrid::addProperty(
     const RBX::Reflection::ClassDescriptor* descriptor, const RBX::Reflection::PropertyDescriptor* property)

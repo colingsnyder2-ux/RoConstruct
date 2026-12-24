@@ -1,12 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CClassTreeView.h"
-#include "reflection/object.h"
-#include "reflection/enumconverter.h"
 #include "reflection/Metadata.h"
 #include "AuthoringSettings.h"
-#include <boost/bind.hpp>
-#include <boost/ref.hpp>
-#include <algorithm>
 
 IMPLEMENT_DYNCREATE(CMemberTreeView, CXTTreeView)
 

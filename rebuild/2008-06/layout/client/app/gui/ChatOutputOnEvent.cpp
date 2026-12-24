@@ -1,12 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/ChatOutput.h"
-#include "gui/ScoreHud.h"
-#include "Network/Player.h"
-#include "v8datamodel/Teams.h"
-#include "v8datamodel/Team.h"
 #include "v8datamodel/GameSettings.h"
-#include "v8tree/Service.h"
-#include "util/Color.h"
 
 namespace RBX
 {

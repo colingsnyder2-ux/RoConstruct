@@ -1,31 +1,15 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Workspace.h"
-#include "v8datamodel/Camera.h"
-#include "v8datamodel/MouseCommand.h"
 #include "tool/NullTool.h"
 #include "tool/ToolsArrow.h"
-#include "v8datamodel/PVInstance.h"
-#include "v8datamodel/PartInstance.h"
 #include "Network/Players.h"
-#include "script/Script.h"
 #include "script/ScriptContext.h"
 #include "v8datamodel/Flag.h"
 #include "humanoid/Humanoid2008.h"
-#include "v8world/World.h"
 #include "v8xml/SerializerV2.h"
-#include "v8xml/XmlSerializer.h"
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
-#include "util/Profiling.h"
-#include "v8datamodel/Hopper.h"
 #include "v8datamodel/Selection.h"
 #include "tool/DecalTool.h"
 #include "v8datamodel/UserController.h"
-#include "v8datamodel/Stats.h"
-#include "RbxGraphics/Adorn.h"
-#include "util/ILocation.h"
-#include "util/MovementKeys.h"
-#include <G3D/AABox.h>
 
 namespace RBX
 {

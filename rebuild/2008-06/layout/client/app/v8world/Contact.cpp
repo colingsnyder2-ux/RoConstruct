@@ -1,29 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_PRIMITIVE_NATIVE_BODY
-#include "v8world/Contact2008.h"
 #include "v8world/Primitive2008.h"
-#include "v8kernel/Connector2008.h"
 #include "v8world/Ball2008.h"
 #include "v8world/Block2008.h"
-#include "v8kernel/Body2008.h"
-#include <G3D/Vector3int16.h>
-#include <G3D/Array.h>
-#include <G3D/CoordinateFrame.h>
-#include <G3D/Vector2.h>
-#include "AppUnit658/Edge.h"
-#include "v8kernel/KernelIndex.h"
-#include "v8world/Geometry2008.h"
-#include "util/Guid.h"
-#include "util/Vector3int32.h"
-#include "util/Extents.h"
-#include "util/SurfaceType.h"
-#include "util/ComputeProp.h"
-#include "util/NormalId.h"
 #include "leaves2008/BlockBlockContact2008.h"
-#include <math.h>
-#include "util/Math.h"
 #include "v8kernel/Kernel2008.h"
-#include <utility>
 
 namespace RBX
 {

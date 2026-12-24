@@ -2,17 +2,8 @@
 #include "util/NativeContentProvider.h"
 #include "util/ImageContent.h"
 #include "util/Http.h"
-#include <algorithm>
-#include "util/standardout.h"
-#include <windows.h>
-#include <atlbase.h>
-#include <atlstr.h>
 #include <atlpath.h>
-#include <atlutil.h>
-#include <fstream>
-#include <boost/scoped_ptr.hpp>
 #include "util/FileSystem.h"
-#include "util/ContentProvider.h"
 #include "util/MD5Hasher2008.h"
 
 namespace RBX

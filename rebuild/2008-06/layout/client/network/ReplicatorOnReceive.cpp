@@ -2,27 +2,15 @@
 #define NATIVE_REPLICATOR_NO_STATS_ITEM // Workspace.h brings v8datamodel/Stats.h (redefines Stats::Item)
 #include "Network/Replicator2008.h"
 #include "Network/Players.h"
-#include "v8tree/Service.h"
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/Hopper.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/JointsService.h"
 #include "v8datamodel/Teams.h"
 #include "RakPeerInterface.h"
-#include <algorithm>
-#include <boost/bind.hpp>
-#include "util/standardout.h"
-#include "util/Guid.h"
-#include "util/Profiling.h"
 #include "MessageIdentifiers.h"
 #include "AppUnit49C_2008/Streaming2008.h"
-#include "BitStream.h"
-#include <stdexcept>
-#include "Network/Player.h"
-#include "v8datamodel/ModelInstance.h"
-#include "reflection/property.h"
 #include "Network/NetworkSettings.h"
-#include "G3D/System.h"
 
 namespace RBX
 {

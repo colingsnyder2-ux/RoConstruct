@@ -1,16 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8xml/XmlElement.h"
-#include "tool/ModelTools.h"
-#include "StandardVerbs.h"
-#include "v8datamodel/DataModel.h"
-#include "reflection/reflection.h"
-#include "reflection/Metadata.h"
-#include "LuaBridge2008/LuaBridge2008.h"
 #include "script/ThreadRef.h"
-#include "reflection/signal.h"
-#include <boost/signals/connection.hpp>
 #include "v8datamodel/Workspace.h"
-#include "util/Name.h"
 
 const RBX::Name& name_xsinil = RBX::Name::declare("xsi:nil", 3); // 007f3800
 const RBX::Name& tag_X = RBX::Name::declare("X", 23);            // 007f3980

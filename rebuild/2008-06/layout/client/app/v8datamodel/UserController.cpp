@@ -1,20 +1,11 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/UserController.h"
 #include "v8datamodel/PVInstance.h"
-#include "util/Math.h"
-#include <G3D/Vector3.h>
-#include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "tool/ResizeTool.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/PartInstance.h"
 #include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
 #include "reflection/signal.h"
 #include "reflection/reflection.inl"
 

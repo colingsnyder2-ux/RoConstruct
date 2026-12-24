@@ -2,8 +2,6 @@
 // INFERRED: buildFace EndcapTransform spelling at004ff1e0; unique714B body and original references verified.
 #include "ViewNew/HeadMesh.h"
 #include "ViewNew/QuadVolumeFace.h"
-#include <algorithm>
-#include <math.h>
 
 namespace RBX
 {

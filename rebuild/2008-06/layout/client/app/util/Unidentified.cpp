@@ -1,14 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <boost/thread/once.hpp> // 00557330 boost::call_once (Boostonce.cpp exact)
 #include "reflection/type.h"
-#include "reflection/reflection.h"
-#include <boost/any.hpp>
 #include "util/SurfaceType.h"
-#include <typeinfo>
-#include <string>
 #include <G3D/CoordinateFrame.h>
 #include <G3D/VAR.h>
-#include <windows.h>
 extern "C" char g_0083fd8c[];
 extern "C" char g_00840034[];
 extern "C" char g_0097b11c[];

@@ -4,9 +4,6 @@
 #include "v8datamodel/DataModel.h"
 #include "util/ContentProvider.h"
 #include <boost/iostreams/copy.hpp>
-#include <algorithm>
-#include <memory>
-#include <sstream>
 
 namespace RBX
 {

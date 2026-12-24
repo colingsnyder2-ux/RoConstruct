@@ -1,16 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
 #include "util/NativeContentProvider.h"
 #include "util/RunStateOwner.h"
 #include "v8datamodel/ModelInstance.h"
-#include "Network/Player.h"
 #include "Network/Players.h"
 
 typedef boost::_bi::bind_t<void,

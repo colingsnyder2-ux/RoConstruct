@@ -2,7 +2,6 @@
 #include "v8datamodel/FaceInstance.h"
 #include "v8datamodel/PartInstance.h"
 #include "AppDraw/DrawAdorn.h"
-#include <G3D/Color4.h>
 
 namespace RBX
 {

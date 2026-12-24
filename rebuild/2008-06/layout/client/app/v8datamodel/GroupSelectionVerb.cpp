@@ -4,7 +4,6 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Selection.h"
 #include "util/Sound.h"
-#include <stdexcept>
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
 

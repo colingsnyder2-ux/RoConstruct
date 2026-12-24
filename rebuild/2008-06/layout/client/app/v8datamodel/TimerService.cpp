@@ -1,9 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/TimerService.h"
-#include "util/standardout.h"
-#include <G3D/System.h>
 #include "humanoid/Humanoid2008.h"
-#include "util/Object.h"
 #include "reflection/reflection.inl"
 
 namespace RBX

@@ -1,28 +1,13 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <algorithm>
 #include "CRobloxView.h"
 #include "util/DxUserInput.h"
 #include "OgreRbx/VisualEngine2008.h"
 #include <OgreCamera.h>
-#include <OgreRenderTarget.h>
 #include <OgreRenderWindow.h>
-#include <OgreMath.h>
-#include "GLG3D/GWindow.h"
-#include "GLG3D/RenderDevice.h"
-#include "RenderLib/ViewBase2008.h"
-#include <afxwin.h>
 #include "v8datamodel/DataModel.h"
-#include "GLG3D/glcalls.h"
-#include <new>
 #include "RenderLib/ViewNew2008.h"
 #include "RbxGraphics/AdornRbxGfx2008.h"
 #include "CRenderSettings.h"
-#include "reflection/enumconverter.h"
-#include "util/Utilities.h"
-#include <stdio.h>
-#include <GL/gl.h>
-#include <memory>
-#include "RbxGraphics/Adorn2008.h" // complete RBX::Adorn for the virtual delete in releaseRenderer
 #include "util/Profiling.h"
 
 BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)

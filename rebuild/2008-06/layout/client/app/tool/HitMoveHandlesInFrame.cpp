@@ -1,9 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Extents.h"
-#include <G3D/Ray.h>
 #include <G3D/Sphere.h>
 #include <G3D/CollisionDetection.h>
-#include <G3D/Vector3.h>
 
 namespace RBX
 {

@@ -1,20 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "PropertyGridItems2008.h"
-#include "CPropertyGridItemBrickColor.h"
-#include "v8datamodel/BrickColor.h"
-#include "util/TextureId.h"
-#include "util/Sound.h"
-#include "SelectionGroup.h"
-#include "reflection/object.h"
-#include "util/Name.h"
-#include "v8tree/Instance.h"
 #include "v8tree/PropertyChanged.h"
 #include "v8datamodel/DataModel.h"
-#include <G3D/Color3.h>
-#include <G3D/Vector3.h>
-#include <algorithm>
-#include <functional>
-#include <boost/bind.hpp>
 
 namespace RBX
 {

@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <cstddef>
-#include "v8tree/Instance.h"
-#include "v8datamodel/Stats.h"
 #include "util/Sound.h"
 
 static char check_instance[sizeof(RBX::Instance) == 0x130 ? 1 : -1];

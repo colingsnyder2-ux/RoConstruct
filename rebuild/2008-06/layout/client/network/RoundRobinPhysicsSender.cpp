@@ -2,23 +2,16 @@
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #define NATIVE_CLUMP_DECL
 #define NATIVE_REPLICATOR_NO_STATS_ITEM
-#include "Network/PhysicsReplication.h"
 #include "Network/Replicator2008.h"
 #include "Network/Player.h"
 #include "v8datamodel/PartInstance.h"
-#include "v8datamodel/ModelInstance.h"
 #include "v8world/AssemblyLayout.h"
 #include "v8world/Joints2008.h"
-#include "util/Quaternion.h"
-#include "util/Math.h"
 #include "AppUnit49C_2008/Streaming2008.h"
-#include <BitStream.h>
 #define NATIVE_REPLICATOR_NO_STATS_ITEM // Network/Replicator2008.h: v8datamodel/Workspace.h brings its own Stats::Item
 #include "Network/NetworkSettings.h"
-#include "v8world/SimJob2008.h"
 #include "v8world/SimJobStage2008.h" // SimJobStage::reportMechanisms 004cbad0 (sendPackets)
 #include "v8datamodel/Workspace.h"   // Workspace::getWorld (+0x2e4)
-#include "BitStream.h"
 #include <RakPeerInterface.h>
 #include <GetTime.h>
 

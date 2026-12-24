@@ -1,23 +1,12 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-#include "G3D/platform.h"
-#include "G3D/Rect2D.h"
-#include "G3D/AABox.h"
 #include "G3D/Box.h"
-#include "G3D/Ray.h"
-#include "G3D/Sphere.h"
-#include "G3D/Line.h"
-#include "G3D/LineSegment.h"
 #include "G3D/Capsule.h"
 #include "G3D/Cylinder.h"
 #include "GLG3D/Draw.h"
 #include "GLG3D/RenderDevice.h"
-#include "GLG3D/GLCaps.h"
-#include "G3D/MeshAlg.h"
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 #include "AppDraw/Draw.h"
-#include "AppDraw/DrawAdorn.h"
-#include "AppDraw/HitTest.h"
 #include "util/Math.h"
 
 namespace G3D

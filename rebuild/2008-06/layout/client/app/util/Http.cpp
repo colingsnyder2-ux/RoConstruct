@@ -4,16 +4,11 @@
 #include <windows.h>
 #include <atlutil.h>
 #include <wininet.h>
-#include <sstream>
 #include <G3D/format.h>
-#include <boost/scoped_ptr.hpp>
 #include <boost/iostreams/filtering_stream.hpp>
 #include <boost/iostreams/copy.hpp>
 #include <boost/iostreams/filter/gzip.hpp>
 #include "util/ContentProvider.h"
-#include <boost/iostreams/stream_buffer.hpp>
-#include <boost/thread/once.hpp>
-#include <atlbase.h>
 
 // Device class names from the RTTI of their boost.iostreams buffers: .?AV?$indirect_streambuf@VWiniInetRequest_source@@ / .?AV?$stream_buffer@VWiniInetRequest_source@@ (sic) and
 // .?AV?$stream_buffer@UString_sink@@. read() shares one failure block for both early exits (hence the goto) and

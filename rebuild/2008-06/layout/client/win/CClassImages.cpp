@@ -2,7 +2,6 @@
 #include "CClassImages.h"
 #include <XTToolkitPro.h>
 #include <stdexcept>
-#include <string>
 
 CClassImages::CClassImages()
 {

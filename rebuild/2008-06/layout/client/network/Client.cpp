@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8tree/Instance.h"
-#include "reflection/signal.h"
-#include "util/Name.h"
 
 namespace RBX
 {
@@ -82,14 +80,8 @@ namespace RBX
 #include "Network/Client2008.h"
 #include "Network/Players.h"
 #include "AppLeaves2008/Exposer2008.h"
-#include <boost/shared_ptr.hpp>
-#include <string>
-#include <typeinfo>
 #include "Network/API.h"
 #include "security/SecurityContext.h"
-#include "util/standardout.h"
-#include <stdexcept>
-#include "reflection/reflection.h"
 
 namespace RBX
 {

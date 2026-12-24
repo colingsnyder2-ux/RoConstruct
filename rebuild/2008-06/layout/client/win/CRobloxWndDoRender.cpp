@@ -6,20 +6,11 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/UserController.h"
 #include "network/Players.h"
-#include "v8datamodel/ModelInstance.h"
-#include <OgreTimer.h>
-#include <OgreRenderTarget.h>
-#include "util/UserInputBase.h"
-#include <string>
-#include <algorithm>
-#include <memory>
 #include <atlsync.h>
 #include "RenderLib/ViewBase2008.h"
 #include "v8datamodel/Workspace.h"
-#include "v8datamodel/Camera.h"
 #include <OgreRoot.h>
 #include <OgreRenderSystem.h>
-#include <OgreRenderSystemCapabilities.h>
 
 namespace RBX
 {

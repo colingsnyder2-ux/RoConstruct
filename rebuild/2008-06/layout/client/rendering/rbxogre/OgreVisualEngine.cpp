@@ -28,35 +28,19 @@
 //     (names not in the binary), with the ResourceMapIterator::getNext COMDAT 00678dc0;
 //   * the std::vector<float> and std::sort<float*> COMDATs of this block (the frame-history median uses them).
 // VisualEngine and its frame history: declared in OgreRbx/VisualEngine2008.h (one inferred member, see that header).
-#include <windows.h>
 #include <ddraw.h>
-#include <vector>
-#include <algorithm>
 #include <OgreRoot.h>
-#include <OgreResourceManager.h>
-#include <OgreResourceGroupManager.h>
 #include <OgreStringConverter.h>
-#include <OgreString.h>
 #include <OgreLogManager.h>
 #include "OgreRbx/VisualEngine2008.h"
-#include <OgreSceneManager.h>
-#include <OgreRenderTarget.h>
 #include <OgreMaterialManager.h>
-#include <OgreTextureManager.h>
 #include <OgreMeshManager.h>
-#include <OgreMesh.h>
-#include <OgreSubMesh.h>
 #include "OgreRbxNode/RbxSceneNode2008.h"
 #include "OgreRbxNode/TwoDManager2008.h"
 #include "OgreRbx/RbxSceneManager2008.h"
 #include <OgreRenderWindow.h>
-#include <OgreViewport.h>
-#include <OgreCamera.h>
-#include <OgreConfigOptionMap.h>
 #include <OgreRenderSystem.h>
 #include <d3d9.h>
-#include <stdexcept>
-#include <stdio.h>
 
 namespace Ogre
 {

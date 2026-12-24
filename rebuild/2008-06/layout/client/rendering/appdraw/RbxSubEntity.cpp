@@ -3,13 +3,10 @@
 #include "OgreRbxNode/RbxSceneNode2008.h"
 #include "OgreRbx/RbxSubMesh2008.h"
 #include <OgreEntity.h>
-#include <OgreSubMesh.h>
 #include <OgreCamera.h>
 #include <OgreLight.h>
 #include <OgreLogManager.h>
-#include <OgreHardwareBufferManager.h>
 #include <OgreEdgeListBuilder.h>
-#include <exception>
 
 namespace Ogre
 {

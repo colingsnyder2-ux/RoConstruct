@@ -8,12 +8,6 @@
 #include "v8datamodel/DebugSettings.h"
 #include "v8datamodel/Feature.h"
 #include "v8datamodel/SpecialShape.h"
-#include "v8datamodel/PartInstance.h"
-#include "util/Debug.h"
-#include "util/NormalId.h"
-#include "reflection/property.h"
-#include "reflection/enumconverter.h"
-#include "v8xml/XmlElement.h"
 
 namespace RBX { namespace Reflection {
 #define RBX_ENUM_TPD(E) \

@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afxwin.h>
 #include "CWorkspace.h"
 
 typedef HRESULT(WINAPI* WorkspaceFactory)(ATL::CComObject<CWorkspace>**);

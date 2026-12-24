@@ -1,10 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afxwin.h>
 #include "LoginRenewer.h"
 #include <boost/bind.hpp>
 #include <boost/thread/xtime.hpp>
-#include <string>
-#include <stdlib.h>
 #include <G3D/format.h>
 #include "util/Http.h" // datamodel-2008 copy: implicit ~Http (url / additionalHeaders destroyed inline, see 00427480)
 #include "util/standardout.h"

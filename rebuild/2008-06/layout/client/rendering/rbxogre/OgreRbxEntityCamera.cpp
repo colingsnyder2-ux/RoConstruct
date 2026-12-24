@@ -4,16 +4,9 @@
 #define NOMINMAX // VisualEngine2008.h pulls <windows.h>; std::max below
 #include "OgreRbx/RbxEntity2008.h"
 #include "AppUnit67C_2008/RbxSubEntity2008.h"
-#include <OgreSubEntity.h>
-#include <OgreSubMesh.h>
-#include "OgreRbx/RbxSubMesh2008.h"
 #include "OgreRbx/VisualEngine2008.h"
 #include <OgreCamera.h>
-#include <OgreLight.h>
 #include "OgreRbxNode/RbxSceneNode2008.h"
-#include <OgreTechnique.h>
-#include <OgrePass.h>
-#include <algorithm>
 
 // INFERRED placeholder names (owner rule 2026-11-11): globals read by RbxEntity::collect 0067e2f0.
 extern bool nativeShadowThrottle;

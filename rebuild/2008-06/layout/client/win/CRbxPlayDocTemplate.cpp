@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppLeaves2008/RbxDocTemplates2008.h"
 #include <afxpriv.h>
-#include <stdexcept>
-#include <string>
 #include "CRobloxDoc.h"
 
 extern CRobloxDoc* activeRobloxDoc;                        // 0096c238 (ActiveDocumentData.cpp)

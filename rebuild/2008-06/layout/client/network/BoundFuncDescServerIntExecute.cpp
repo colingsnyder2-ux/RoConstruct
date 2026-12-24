@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/Server2008.h"
-#include "reflection/reflection.h"
-#include <typeinfo>
 
 // INFERRED: mirrors BoundFuncDesc<RBX::Network::Server, void(int), 1>::execute (004a0780 analog);
 extern "C" void __fastcall fn_004a4830(const char* self, int unusedEdx, RBX::Reflection::DescribedBase* instance,

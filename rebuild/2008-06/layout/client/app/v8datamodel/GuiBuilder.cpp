@@ -1,19 +1,14 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "gui/Gui.h"
 #include "GuiHud2008/GuiBuilder2008.h"
 #include "gui/HealthHud.h"
 #include "gui/ScoreHud.h"
 #include "gui/ChatOutput.h"
 #include "gui/WidgetChat.h"
 #include "gui/WidgetMenuItem.h"
-#include "gui/WidgetButtons.h"
 #include "gui/EquationDisplay.h"
 #include "gui/ArrowPanel.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
-#include <G3D/Color3.h>
-#include <boost/lexical_cast.hpp>
-#include "util/object.h"
 
 namespace RBX
 {

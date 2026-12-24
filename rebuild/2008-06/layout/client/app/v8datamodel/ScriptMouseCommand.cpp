@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/Name.h"
 #include "v8datamodel/ScriptMouseCommand.h"
 #include "v8datamodel/Mouse.h"
-#include "util/Object.h"
 
 // INFERRED: global holding pointer to declared Name (reference-like)
 extern const RBX::Name* g_0097d948;

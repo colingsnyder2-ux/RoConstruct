@@ -1,12 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <boost/thread/once.hpp>
 #include "Network/Client2008.h"
 #include "Network/Players.h"
 #include "Network/Replicator2008.h"
 #include "AppLeaves2008/Exposer2008.h"
-#include "util/standardout.h"
 #include <MessageIdentifiers.h>
-#include <stdexcept>
 #include "reflection/reflection.inl"
 #include "v8tree/Service.inl"
 

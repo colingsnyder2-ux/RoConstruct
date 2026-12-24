@@ -1,12 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "G3D/Vector3.h"
-#include "G3D/Color3.h"
 #include "G3D/Color4.h"
-#include "G3D/CoordinateFrame.h"
-#include "G3D/Ray.h"
 #include "G3D/LineSegment.h"
-#include <string>
-#include "util/Name.h"
 #include "v8tree/Instance.h"
 #include "util/HitTestFilter.h"
 #include "v8kernel/Body2008.h"

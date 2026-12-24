@@ -3,13 +3,10 @@
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8world/Primitive.h"
 #include "v8world/Joints2008.h"
-#include "v8world/SurfaceData.h"
 #include "v8world/Tolerance.h"
 #include "v8kernel/Constants.h"
 #include "v8kernel/Kernel2008.h"
 #include "v8kernel/Connector2008.h"
-#include "util/Face.h"
-#include "util/Math.h"
 
 namespace RBX
 {

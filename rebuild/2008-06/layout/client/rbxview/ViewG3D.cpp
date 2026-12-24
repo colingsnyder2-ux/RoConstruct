@@ -3,22 +3,13 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Lighting2008.h"
-#include "v8tree/Service.h"
-#include "RenderLib/RenderScene2008.h"
-#include "v8datamodel/Sky.h"
-#include "util/StandardOut.h"
-#include <G3D/GImage.h>
 #include "ViewNew/CylinderMesh.h"
 #include "ViewNew/SphereMesh.h"
 #include "ViewNew/PBBMesh.h"
-#include "ViewNew/BrickMesh.h"
 #include "ViewNew/WedgeMesh.h"
 #include "ViewNew/HeadMesh.h"
 #include "ViewNew/TorsoMesh.h"
 #include "RenderLib/RenderSceneRender2008.h"
-#include "RenderLib/SceneManager2008.h"
-#include <GLG3D/TextureManager.h>
-#include <boost/bind.hpp>
 #include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
 
 namespace RBX

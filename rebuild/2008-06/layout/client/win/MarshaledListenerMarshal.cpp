@@ -1,12 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CScriptEditor.h"
-#include "script/Script.h"
-#include "v8datamodel/DataModel.h"
-#include "util/ContentProvider.h"
-#include <boost/iostreams/copy.hpp>
-#include <algorithm>
-#include <memory>
-#include <sstream>
 #define WM_SCRIPT_RELOAD (WM_USER + 0x65)
 
 namespace RBX

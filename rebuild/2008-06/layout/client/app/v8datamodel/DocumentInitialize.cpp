@@ -1,19 +1,14 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afxwin.h>
-#include <boost/scoped_ptr.hpp>
-#include <stdexcept>
 #include "CRobloxDoc.h"
 #include "CInsertObjectDialog.h"
 #include "CWorkspace.h"
 #include "v8datamodel/DataModel.h"
-#include "StandardVerbs.h"
 #include "Network/Players.h"
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/custommesh.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Selection.h"
 #include "util/Sound.h"
-#include <atlcom.h>
 #include "NativeExitCommand.h"
 #include "NativeCameraCommands.h"
 #include "ClipboardVerbs.h"

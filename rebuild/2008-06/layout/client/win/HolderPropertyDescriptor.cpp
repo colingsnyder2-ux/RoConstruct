@@ -1,18 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // 0042b950: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
-#include <new>
 #include "AppLeaves2008/DHTMLWindow2008.h"
-#include "reflection/reflection.h"
-#include "reflection/Metadata.h"
 
 typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, CLuaHtmlView::Binder>,
     boost::_bi::list1<boost::_bi::value<boost::shared_ptr<CLuaHtmlView::Binder> > > >

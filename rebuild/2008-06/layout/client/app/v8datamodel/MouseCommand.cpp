@@ -1,11 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/MouseCommand.h"
-#include "G3D/Ray.h"
-#include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Filters.h"
 #include "v8world/ContactManager.h"
-#include "v8world/Primitive.h"
 #include "humanoid/Humanoid2008.h"
 
 namespace RBX

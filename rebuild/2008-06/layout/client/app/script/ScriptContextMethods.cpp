@@ -1,19 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "script/Script.h"
 #include "script/ScriptContext.h"
-#include "script/ThreadRef.h"
-#include "util/StandardOut.h"
 #include "v8datamodel/DebugSettings.h"
 #include "lobject.h"
 #include "LuaBridge2008/LuaArguments2008.h"
-#include "v8datamodel/Stats.h"
-#include "boost/bind.hpp"
-#include "script/LuaMemory.h"
-#include <algorithm>
 #include "AppUnit4BC_2008/AssociationTimeStamp.h"
 #include "lua/lua.hpp"
-#include "lauxlib.h"
-#include <string>
 
 void RBX::ScriptContext::onChangedScriptEnabled(const Reflection::PropertyDescriptor&)
 {

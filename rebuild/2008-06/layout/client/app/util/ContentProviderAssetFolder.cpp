@@ -1,12 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: ContentProvider::setAssetFolder is static here and the target string a namespace-scope global (nativeAssetFolderPath);
-#include <atlbase.h>
 #include <atlpath.h>
-#include <shlwapi.h>
 #include <G3D/format.h>
-#include <stdexcept>
 #include "util/ContentProvider.h"
-#include "util/standardout.h"
 
 namespace LDraw2Lua
 {

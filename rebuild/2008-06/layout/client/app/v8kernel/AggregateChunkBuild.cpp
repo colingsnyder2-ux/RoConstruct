@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/AggregateChunk2008.h"
 #include "RenderLib/Material2008.h"
-#include <GLG3D/RenderDevice.h>
 
 namespace RBX
 {

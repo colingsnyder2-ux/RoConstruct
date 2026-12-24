@@ -2,17 +2,9 @@
 #include "LuaBridge2008/LuaSignalBridge2008.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
 #include "LuaBridge2008/LuaArguments2008.h"
-#include "script/ThreadRef.h"
 #include "util/Sound.h"
-#include "util/TextureId.h"
-#include "util/standardout.h"
-#include "v8tree/Instance.h"
-#include "G3D/format.h"
-#include "G3D/Vector3.h"
 #include "v8datamodel/DataModel.h"
 #include "gui/Gui.h"
-#include "v8datamodel/Stats.h"
-#include "security/SecurityContext.h"
 
 using namespace RBX;
 using namespace RBX::Lua;

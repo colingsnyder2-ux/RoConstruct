@@ -2,9 +2,6 @@
 //    layout objects (client_app_unclassified_scriptcontext_13 etc.) reference Bridge<T,true>. INFERRED: same bodies (exe-proven
 #include "LuaBridge2008/LuaEnumBridge2008.h"
 #include "LuaBridge2008/LuaSignalBridge2008.h"
-#include "script/ThreadRef.h"
-#include "G3D/format.h"
-#include <string.h>
 
 using namespace RBX;
 using namespace RBX::Lua;

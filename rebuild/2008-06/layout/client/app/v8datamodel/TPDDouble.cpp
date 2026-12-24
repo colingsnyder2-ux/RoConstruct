@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/property.h"
-#include "v8xml/XmlElement.h"
 
 namespace RBX
 {

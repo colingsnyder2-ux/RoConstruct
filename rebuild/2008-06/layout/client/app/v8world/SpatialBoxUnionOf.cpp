@@ -1,15 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/SpatialHash2008.h"
 #include "v8world/Primitive2008.h"
-#include "v8world/Contact2008.h"
-#include "v8world/ContactManager2008.h"
-#include "util/Extents.h"
-#include <algorithm>
-#include <cmath>
-#include <G3D/g3dmath.h>
 #include "v8world/Joints2008.h"
 #include "v8world/SimJobStage2008.h"
-#include "v8world/SimJob2008.h"
 #include "v8kernel/Kernel2008.h"
 
 namespace RBX

@@ -1,11 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "tool/FlatTool.h"
-#include "v8datamodel/Surface.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
-#include "StandardVerbs.h"
 
 namespace RBX
 {

@@ -1,19 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <math.h>
-#include <G3D/Array.h>
-#include <G3D/Vector3.h>
-#include <G3D/CoordinateFrame.h>
-#include "v8kernel/IPipelined2008.h"
 #include "v8kernel/Body2008.h"
-#include "v8world/Geometry2008.h"
-#include "util/Guid.h"
-#include "util/Vector3int32.h"
-#include "util/Extents.h"
-#include "util/SurfaceType.h"
-#include "util/ComputeProp.h"
-#include "util/NormalId.h"
-#include "util/PV.h"
-#include "AppUnit658/Edge.h"
 #include "v8world/Joints2008.h"
 #include "v8world/Contact2008.h"
 #define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h
@@ -270,8 +256,6 @@ namespace RBX
 #include "v8kernel/Connector2008.h"
 #include "v8kernel/Kernel2008.h"
 #include "v8kernel/Constants.h"
-#include <G3D/Vector3int16.h>
-#include <algorithm>
 #include "v8world/Ball2008.h"
 #include "v8world/Block2008.h"
 

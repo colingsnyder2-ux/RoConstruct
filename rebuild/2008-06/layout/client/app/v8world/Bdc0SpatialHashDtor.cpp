@@ -1,8 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: global 009625a8 is RBX::spatialHashLevels in NativeGlobalData2008.cpp (unit called it numSpatialLevels).
-#include <vector>
-#include <utility>
-#include <cstring>
 #include <G3D/Array.h>
 
 namespace RBX

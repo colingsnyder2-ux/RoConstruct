@@ -5,9 +5,7 @@
 #include "OgreRbx/VisualEngine2008.h"
 #include "OgreRbxNode/TwoDManager2008.h"
 #include <OgreTextureManager.h>
-#include <OgreDataStream.h>
 #include "G3D/BinaryInput.h"
-#include "G3D/g3dmath.h"
 #include "G3D/fileutils.h"
 
 namespace Ogre

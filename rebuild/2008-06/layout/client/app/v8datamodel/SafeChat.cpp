@@ -1,12 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "GuiHud2008/GuiBuilder2008.h"
-#include <boost/thread/once.hpp>
-#include <algorithm>
-#include <fstream>
 #include <boost/algorithm/string/trim.hpp>
-#include <boost/lexical_cast.hpp>
-#include "util/Name.h"
-#include "v8xml/XmlElement.h"
 #include "v8xml/XmlSerializer.h"
 
 namespace RBX

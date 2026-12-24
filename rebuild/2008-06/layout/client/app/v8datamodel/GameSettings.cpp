@@ -1,9 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/GameSettings.h"
-#include <G3D/format.h>
-#include <boost/thread/recursive_mutex.hpp>
-#include <stdexcept>
-#include "util/Object.h"
 #include "v8datamodel/GlobalSettings.inl"
 
 namespace RBX

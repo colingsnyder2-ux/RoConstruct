@@ -1,12 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8xml/XmlSerializer.h"
-#include "v8xml/XmlElement.h"
 #include "util/TextureId.h"
 #include "util/MeshId.h"
-#include "reflection/reflection.h"
-#include "util/Name.h"
-#include "util/Utilities.h"
-#include "util/Debug.h"
 
 // 0057c810
 bool XmlElement::isXsiNil() const

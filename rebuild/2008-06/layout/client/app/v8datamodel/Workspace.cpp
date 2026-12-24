@@ -4,42 +4,22 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #undef _RELEASEASSERT
 #include "v8datamodel/Workspace.h"
-#include "v8datamodel/Camera.h"
-#include "v8world/World.h"
 #include "v8datamodel/DataModel.h"
-#include "tool/MegaDragger.h"
-#include "tool/AxisMoveTool.h"
-#include "tool/AxisMoveGrid.h"
 #include "StandardVerbs.h"
 #include "tool/ModelTools.h"
 #include "v8datamodel/ToolsPart.h"
-#include "tool/SurfaceTool.h"
 #include "tool/SurfaceTools.h"
 #include "tool/BasicMouseTools.h"
 #include "tool/FlatTool.h"
-#include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Selection.h"
-#include "v8datamodel/PartInstance.h"
-#include <string>
-#include <cstddef>
-#include "util/Name.h"
 #include "v8datamodel/GameSettings.h"
-#include <boost/thread/once.hpp>
-#include "tool/ToolsArrow.h"
-#include <typeinfo>
 #include "tool/NullTool.h"
 #include "tool/ResizeTool.h"
 #include "tool/ShootTools.h"
-#include "tool/GroupDragTool.h"
-#include "tool/PartDragTool.h"
-#include "v8datamodel/Stats.h"
 #include "util/Object.inl"
 #include "v8tree/Service.inl"
-#include <afxwin.h>
 #include <afxdisp.h>
-#include "util/standardout.h"
 #include "util/Http.h"
-#include <urlmon.h>
 
 namespace RBX
 {
@@ -498,8 +478,6 @@ namespace RBX
 
 	template const Name& NonFactoryProduct<RootInstance, sWorkspace>::className();
 }
-
-#pragma comment(linker, "/alternatename:??$create@VWorkspace@RBX@@@ServiceProvider@RBX@@QBEPAVWorkspace@1@XZ=??$find@VWorkspace@RBX@@@ServiceProvider@RBX@@QBEPAVWorkspace@1@XZ")
 
 namespace ATL
 {

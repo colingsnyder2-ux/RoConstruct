@@ -1,15 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/Name.h"
-#include "v8tree/Service.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Clothing.h"
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/TimerService.h"
 #include "v8datamodel/SpawnerService.h"
 #include "v8datamodel/Hopper.h"
-#include <G3D/Rect2D.h>
-#include <G3D/Array.h>
-#include "reflection/signal.h"
 #include "v8tree/Service.inl"
 #include "reflection/signal.inl"
 

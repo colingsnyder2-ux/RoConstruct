@@ -3,13 +3,7 @@
 #undef _RELEASEASSERT
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Workspace.h"
-#include "v8world/World.h"
-#include <new>
-#include "util/Object.h"
 #include "leaves2008/Log2008.h"
-#include <windows.h>
-#include "G3D/Matrix3.h"
-#include "AppUnit49C_2008/Streaming2008.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
 #include "reflection/Metadata.h"
 #include "v8world/SnapJoint.h"

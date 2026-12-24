@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxView.h"
 #include "v8datamodel/DataModel.h"
-#include "v8tree/Verb.h"
-#include <exception>
 
 template<>
 BOOL VerbBinder<CRobloxView, CView>::OnCmdMsg(UINT id, int code, void* extra, AFX_CMDHANDLERINFO* info)

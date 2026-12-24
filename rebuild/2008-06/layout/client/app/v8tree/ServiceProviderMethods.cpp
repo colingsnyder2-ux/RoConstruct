@@ -1,19 +1,12 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8tree/Service.h"
 #include "v8datamodel/Teams.h"
 #include "script/ScriptContext.h"
 #include "v8datamodel/UserController.h"
-#include "util/ContentProvider.h"
 #include "v8datamodel/GeometryService.h"
-#include "util/RunStateOwner.h"
 #include "v8datamodel/Visit.h"
 #include "v8datamodel/FlagStandService.h"
 #include "v8datamodel/PhysicsService.h"
-#include <string>
-#include <windows.h>
 #include <shlobj.h>
-#include <stdexcept>
-#include <stdio.h>
 
 namespace RBX
 {

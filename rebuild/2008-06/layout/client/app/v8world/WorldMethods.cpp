@@ -3,17 +3,11 @@
 #undef _RELEASEASSERT
 #include "v8world/World.h"
 #include "v8world/ContactManager.h"
-#include "v8world/Contact.h"
-#include "v8world/IWorldStage.h"
-#include "v8world/JointStage2008.h"
 #include "v8world/CleanStage2008.h"
 #include "v8world/SpatialHash2008.h"
-#include "v8world/Assembly.h"
 #include "v8world/SimJobStage2008.h"
 #include "v8world/SleepStage.h"
 #include "v8world/ClumpStage.h"
-#include "util/Debug.h"
-#include "v8world/JointBuilder.h"
 
 namespace RBX
 {

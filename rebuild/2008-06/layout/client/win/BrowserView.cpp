@@ -3,8 +3,6 @@
 #include "CBrowserDoc.h"
 #include "CBrowserViewExternal.h"
 #include <SensAPI.h>
-#include <Controls/XTFunctions.h>
-#include <afxwin.h>
 
 CString applicationBaseUrl();
 void __cdecl loadBrowserIcons(CXTPImageManager* imageManager);

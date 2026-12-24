@@ -3,13 +3,8 @@
 // INFERRED: RBX::TreeStage::ascendToCommonAncestor (placeholder name for 00669090)
 #define NATIVE_KERNEL_STAGE_NUMBERING
 #include "AppUnit668/TreeStage.h"
-#include "v8kernel/Body2008.h"
 #include "v8world/Joints2008.h"
 #include "v8world/Primitive2008.h"
-#include <string>
-#include "util/Name.h"
-#include "AppUnit658/Edge.h"
-#include "v8kernel/IPipelined2008.h"
 
 void RBX::TreeStage::ascendToCommonAncestor(
     Primitive* left, Primitive* right, int leftDepth, int rightDepth, void* context0, void* context1)

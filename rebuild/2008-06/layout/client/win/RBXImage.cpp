@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppLeaves2008/RBXImage2008.h"
 #include <atlbase.h>
-#include <atlalloc.h>
-#include <stdlib.h>
 
 RBXImage::RBXImage() throw()
 {

@@ -2,14 +2,7 @@
 #include "v8datamodel/FlagStandService.h"
 #include "v8datamodel/FlagStand.h"
 #include "v8datamodel/Flag.h"
-#include <vector>
-#include <stdlib.h>
-#include <stddef.h>
-#include "reflection/property.h"
-#include <boost/thread/once.hpp>
-#include "v8tree/Service.h"
 #include "v8datamodel/DebrisService.h"
-#include "util/Name.h"
 #include "util/Object.inl"
 #include "v8tree/Service.inl"
 

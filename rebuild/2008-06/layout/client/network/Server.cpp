@@ -1,26 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "NetworkClientServer2008Server.impl.h"
-#include "Network/ClientProxy2008.h"
-#include "Network/Player.h"
-#include "util/Guid.h"
 #include "AppUnit49C_2008/Streaming2008.h"
-#include "BitStream.h"
-#include "RakPeerInterface.h"
 #include "Network/NetworkSettings.h"
-#include "util/standardout.h"
-#include <G3D/format.h>
-#include <stdexcept>
-#include "Network/Server2008.h"
-#include "Network/Replicator2008.h"
-#include <algorithm>
 #include "v8datamodel/Selection.h"
-#include "util/Name.h"
-#include "reflection/reflection.h"
-#include "reflection/Metadata.h"
-#include <memory>
-#include <string>
-#include "v8tree/Instance.h"
-#include "script/Script.h"
 #include "v8datamodel/Message.h"
 
 struct __declspec(novtable) Thunk_004a1d70

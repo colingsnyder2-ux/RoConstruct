@@ -1,15 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <GLG3D/GWindow.h>
 #include "CRobloxView.h"
 #include "LogManager.h"
-#include <new>
-#include <string>
-#include <stdexcept>
-#include <afxwin.h>
 #include "v8datamodel/DataModel.h"
 #include "GLG3D/RenderDevice.h"
-#include "util/RunStateOwner.h"
-#include <G3D/Stopwatch.h>
 #include "v8datamodel/GlobalSettings.h"
 
 // INFERRED: Ogre imports declared locally (VisualEngine2008.h needs OgrePrerequisites.h, not on the include path).

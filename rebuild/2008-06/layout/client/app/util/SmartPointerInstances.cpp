@@ -1,37 +1,16 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
-#include "v8datamodel/DataModel.h"
 #include "script/ScriptContext.h"
-#include "v8datamodel/Stats.h"
 #include "v8datamodel/Selection.h"
 // INFERRED: boost::signals::detail::signal_base_impl::empty() (named_slot_map at this+8):
 // true when no slot is still connected. The iterator is a checked-iterator
 // wrapper (0x1c bytes), laid out from the disassembly.
 #include "CRenderSettings.h"
-#include <new>
-#include <string>
-#include <stdlib.h>
 #include "CRobloxView.h"
 #include "v8datamodel/Clothing.h"
-#include "util/Object.h"
 #include "util/Object.inl"
 #include "v8datamodel/Value.h"
 #include "reflection/Metadata.h"
-#include <vector>
-#include <memory>
-#include <map>
-#include <set>
-#include <algorithm>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
-#include "v8tree/Instance.h"
 #include "v8datamodel/ModelInstance.h"
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "reflection/signal.h"
-#include "G3D/CoordinateFrame.h"
 
 struct SlotConnection
 {

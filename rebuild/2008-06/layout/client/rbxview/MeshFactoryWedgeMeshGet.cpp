@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/GuidRegistry.h"
-#include <boost/thread/once.hpp> // 00557330 boost::call_once (Boostonce.cpp exact)
 
 // INFERRED: header-free sketch; types are opaque, layouts taken from the disassembly.
 struct Vec3

@@ -1,8 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Surfaces.h"
-#include <boost/bind.hpp>
-#include <algorithm>
 
 namespace RBX
 {

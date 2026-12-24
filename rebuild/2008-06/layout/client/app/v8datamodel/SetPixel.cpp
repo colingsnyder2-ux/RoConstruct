@@ -19,19 +19,14 @@
 #include "v8datamodel/Explosion.h"
 #include "v8datamodel/FlagStandService.h"
 #include "v8datamodel/FlagStand.h"
-#include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Flag.h"
-#include "v8datamodel/Tool.h"
 #include "v8datamodel/ForceField.h"
 #include "v8datamodel/GameSettings.h"
 #include "v8datamodel/GeometryService.h"
 #include "v8datamodel/Feature.h"
 #include "humanoid/Humanoid2008.h"
 #include "v8datamodel/Lighting2008.h"
-#include "script/Script.h"
 #include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/PVInstance.h"
-#include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Value.h"
 #include "v8datamodel/Rocket.h"
 #include "script/ScriptContext.h"
@@ -40,12 +35,9 @@
 #include "v8datamodel/SpawnLocation.h"
 #include "v8datamodel/SpawnerService.h"
 #include "v8datamodel/SpecialShape.h"
-#include "v8datamodel/Team.h"
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/TimerService.h"
 #include "v8datamodel/Visit.h"
-#include <string>
-#include <exception>
 #include "util/Object.inl"
 extern "C" char g_0080b730[]; // INFERRED: unnamed global at 0x0080b730 in the original
 // INFERRED: static BoundProp<TextureId,1> destructor frees a heap pointer member

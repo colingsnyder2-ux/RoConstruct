@@ -1,9 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CSelectionPropGrid.h"
-#include "v8datamodel/SelectionChanged.h"
 #include "v8datamodel/Selection.h"
-#include <algorithm>
-#include <boost/bind.hpp>
 
 IMPLEMENT_DYNAMIC(CSelectionPropGrid, CPropGrid)
 

@@ -1,8 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/Debug.h"
-#include <typeinfo>
-#include <string>
-#include <fstream>
 #include "util/Log.h"
 
 namespace RBX

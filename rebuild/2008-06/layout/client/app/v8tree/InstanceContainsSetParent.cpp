@@ -1,12 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <string>
-#include <vector>
 #include <algorithm>
-#include <stdexcept>
-#include <intrin.h>
-#include <utility>
-#include <stddef.h>
-#include <ostream>
 #include "util/Association.h"
 
 namespace boost

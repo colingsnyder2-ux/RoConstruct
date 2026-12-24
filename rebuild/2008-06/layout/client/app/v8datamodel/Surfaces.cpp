@@ -1,19 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
-#include <boost/thread/once.hpp> // 00557330 boost::call_once (Boostonce.cpp exact)
 #undef _RELEASEASSERT
 #include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Surfaces.h"
-#include "reflection/reflection.h"
-#include "v8datamodel/Surface.h"
 #include "reflection/Metadata.h"
-#include "util/SurfaceType.h"
-#include "util/Utilities.h"
-#include "reflection/enumconverter.h"
-#include "reflection/type.h"
-#include "G3D/format.h"
 #include "util/SurfaceTypeType.h"
-#include <stdexcept>
 
 namespace RBX
 {

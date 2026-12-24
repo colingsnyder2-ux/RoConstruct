@@ -1,17 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef OGRE_NONCLIENT_BUILD
 #include "OgreRbx/GeometryCreate2008.h"
-#include <OgreSubMesh.h>
 #include <OgreHardwareBufferManager.h>
 #include "OgreRbx/GeometryBuilder2008.h"
 #include <OgreRoot.h>
 #include <OgreRenderSystem.h>
-#include <vector>
-#include <OgreVertexIndexData.h>
-#include <OgreAxisAlignedBox.h>
-#include <cmath>
-#include <OgrePrerequisites.h>
-#include <OgreVector3.h>
 #include "OgreRbx/RbxSubMesh2008.h"
 #include <OgreLogManager.h>
 #include <OgreStringConverter.h>

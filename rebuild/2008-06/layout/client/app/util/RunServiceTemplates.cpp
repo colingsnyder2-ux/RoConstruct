@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/RunStateOwner.h"
-#include <boost/bind.hpp>
 #include "reflection/signal.inl"
 
 namespace RBX

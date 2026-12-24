@@ -23,10 +23,7 @@ extern "C" void __fastcall fn_00679920(FloatVec* self, int unusedEdx, const floa
 	fn_00679120(self, 0, (int)out, self->proxy, (int)self->last, (int)val);
 }
 
-#include <windows.h>
-#include <objbase.h>
 #include <string>
-#include "engine-world/v8world/World.h"
 
 // INFERRED: globals at 0x97db4c (result) / 0x97db50 (initialized flag); GUIDs at 0x81e448 / 0x81e458.
 extern void* g_cachedResult;

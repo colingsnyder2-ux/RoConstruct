@@ -2,14 +2,11 @@
 #include "AppUnit49C_2008/Streaming2008.h"
 #include <BitStream.h>
 #include <StringCompressor.h>
-#include <G3D/CoordinateFrame.h>
 #include <G3D/vectorMath.h>
 #include "util/Math.h"
 #include "util/Quaternion.h"
 #include "v8datamodel/BrickColor.h"
 #include "reflection/property.h"
-#include <typeinfo>
-#include <stdexcept>
 
 namespace RBX
 {

@@ -1,12 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/FlagStand.h"
-#include "reflection/signal.h"
 #include "v8datamodel/Flag.h"
 #include "v8datamodel/FlagStandService.h"
 #include "humanoid/Humanoid2008.h"
-#include "Network/Player.h"
 #include "Network/Players.h"
-#include <boost/bind.hpp>
 #include "reflection/reflection.inl"
 
 namespace RBX

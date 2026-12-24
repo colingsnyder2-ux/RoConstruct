@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CSecureHtmlView.h"
 #include <mshtmdid.h>
-#include <afxwin.h>
 #include <atlutil.h>
 #include "util/Http.h"
 #include <G3D/format.h>

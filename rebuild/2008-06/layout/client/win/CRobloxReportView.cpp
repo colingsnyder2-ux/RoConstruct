@@ -4,8 +4,6 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Stats.h"
 #include "CRobloxDoc.h"
-#include <afxwin.h>
-#include <stdio.h>
 
 namespace RBX
 {

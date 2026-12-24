@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <G3D/Color3.h>
 #include "util/Color.h"
 
 namespace RBX

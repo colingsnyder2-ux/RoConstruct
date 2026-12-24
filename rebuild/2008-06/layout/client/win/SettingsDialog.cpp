@@ -1,10 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CSettingsDialog.h"
-#include "CSettingsExplorer.h"
 #include "v8datamodel/GlobalSettings.h"
-#include "v8datamodel/Selection.h"
 #include "util/Rect.h"
-#include "util/DxUserInput.h"
 
 IMPLEMENT_DYNCREATE(CSettingsDialog, CDialog)
 IMPLEMENT_DYNCREATE(CSettingsExplorer, CInstanceExplorer)

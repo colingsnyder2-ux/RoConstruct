@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: the target inlines G3D::Array::append (recursive in the vendor header, so the compiler normally leaves it out of
 #define inline __forceinline
-#include <G3D/Array.h>
 #undef inline
 #include "v8world/SpatialHash2008.h"
 #include "v8world/Primitive2008.h"
@@ -31,21 +30,6 @@ namespace RBX
 }
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
-#include <utility>
-#include <G3D/CoordinateFrame.h>
-#include <G3D/Vector2.h>
-#include <G3D/Vector3int16.h>
-#include "AppUnit658/Edge.h"
-#include "v8kernel/KernelIndex.h"
-#include "v8world/Geometry2008.h"
-#include "util/Guid.h"
-#include "util/Vector3int32.h"
-#include "util/Extents.h"
-#include "util/SurfaceType.h"
-#include "util/ComputeProp.h"
-#include "util/NormalId.h"
-#include "v8kernel/Connector2008.h"
-#include "v8world/Contact2008.h"
 #include "v8world/Block2008.h"
 #include "leaves2008/BlockBlockContact2008.h"
 
@@ -70,7 +54,6 @@ bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b)
 }
 
 // INFERRED: free helper next to Inferred_00659460.cpp (cell index of a point at a hash level): 006594b0 (94 B, cdecl,
-#include <G3D/Vector3.h>
 
 namespace RBX
 {

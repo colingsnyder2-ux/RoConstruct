@@ -1,11 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/IdSerializer.h"
 #include "AppUnit49C_2008/Streaming2008.h"
-#include "reflection/property.h"
 #include <BitStream.h>
-#include <boost/bind.hpp>
-#include <algorithm>
-#include <stdexcept>
 
 namespace RBX
 {

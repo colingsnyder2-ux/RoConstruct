@@ -1,27 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "Network/Player.h"
 #include "Network/Players.h"
-#include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Workspace.h"
-#include "v8datamodel/Camera.h"
 #include "v8datamodel/TimerService.h"
 #include "humanoid/Humanoid2008.h"
-#include "v8tree/Service.h"
 #include "security/SecurityContext.h"
-#include "reflection/signal.h"
-#include <G3D/System.h>
-#include <G3D/Vector2.h>
-#include <vector>
-#include <string>
-#include <memory>
-#include <map>
-#include <set>
-#include <algorithm>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
-#include "util/Events.h"
 #include "reflection/reflection.inl"
-#include "reflection/type.inl"
 
 namespace RBX
 {

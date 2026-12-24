@@ -3,11 +3,8 @@
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Selection.h"
-#include "v8datamodel/ModelInstance.h"
 #include "Network/Players.h"
 #include "util/Sound.h"
-#include <boost/bind.hpp>
-#include <stdexcept>
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
 

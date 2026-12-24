@@ -1,28 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Sound.h"
-#include "reflection/enumconverter.h"
-#include "v8datamodel/Stats.h"
 #include <fmod.hpp>
-#include "v8datamodel/BodyMovers.h"
-#include "v8tree/Instance.h"
-#include "util/Object.h"
-#include "boost/shared_ptr.hpp"
-#include "util/Name.h"
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <string>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
-#include <boost/any.hpp>
-#include "reflection/reflection.h"
-#include "util/RunStateOwner.h"
-#include "reflection/function.h"
 #include "reflection/Metadata.h"
 #include "reflection/reflection.inl"
 

@@ -1,19 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
 #include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Surface.h"
-#include "v8xml/XmlElement.h"
-#include "reflection/enumconverter.h"
-#include "util/Name.h"
-#include "v8datamodel/Surfaces.h"
-#include <windows.h>
-#include <string>
-#include <sys/types.h>
 #include <sys/stat.h>
-#include <stdio.h>
-#include "util/SurfaceType.h"
-#include "util/NormalId.h"
-#include "reflection/reflection.h"
 
 namespace RBX
 {

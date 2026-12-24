@@ -1,14 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "LuaBridge2008/LuaBridge2008.h"
 #include "G3D/Quat.h"
-#include "lua.h"
-#include <float.h>
-#include <limits>
-#include "v8tree/Instance.h"
-#include "reflection/function.h"
-#include <vector>
 #include "v8tree/Service.h"
-#include "reflection/property.h"
 
 using namespace RBX;
 using namespace RBX::Lua;

@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "COutputView.h"
 #include <atlenc.h>
-#include <time.h>
 
 #define WM_STANDARD_OUT_MESSAGE (WM_USER + 0x65)
 

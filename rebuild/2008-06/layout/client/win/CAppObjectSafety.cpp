@@ -1,10 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afx.h>
 #include "CApp2008.h"
-#include <servprov.h>
-#include <exdisp.h>
 #include <shlguid.h>
-#include <urlmon.h>
 
 template<class T, DWORD Supported>
 HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DWORD& zone)

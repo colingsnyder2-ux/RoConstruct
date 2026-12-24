@@ -1,17 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "OgreDataStream.h"
-#include "OgreResource.h"
-#include "OgreGpuProgram.h"
-#include "OgreShadowCameraSetup.h"
-#include "OgreCamera.h"
-#include "OgreSceneNode.h"
 #include "OgreManualObject.h"
-#include "OgreRenderQueue.h"
 #include "OgreSceneManager.h"
-#include "OgreRectangle2D.h"
 #include "OgreAnimation.h"
 #include "OgreStaticGeometry.h"
-#include "OgreInstancedGeometry.h"
 #include "OgreRbx/RbxSky2008.h"
 
 template class Ogre::SharedPtr<Ogre::RbxSky>; // 0068dec0 stores vtable 0084ec3c

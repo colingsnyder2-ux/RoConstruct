@@ -2,11 +2,7 @@
 #include "v8datamodel/Seat.h"
 #include "v8datamodel/JointInstance.h"
 #include "humanoid/Humanoid2008.h"
-#include "v8world/Primitive.h"
-#include "v8world/Assembly.h"
 #include "v8world/AssemblyLayout.h"
-#include <G3D/System.h>
-#include <boost/bind.hpp>
 #include "v8datamodel/SpawnerService.h"
 #include "v8datamodel/Workspace.h"
 #include "reflection/reflection.inl"

@@ -7,10 +7,7 @@
 #include "v8world/Primitive.h"
 #include "v8world/Contact2008.h"
 #include "v8world/Joints2008.h"
-#include "v8kernel/Constants.h"
-#include "v8world/Controller.h"
 #include "v8world/World2008.h"
-#include "util/NormalId.h"
 
 namespace RBX
 {

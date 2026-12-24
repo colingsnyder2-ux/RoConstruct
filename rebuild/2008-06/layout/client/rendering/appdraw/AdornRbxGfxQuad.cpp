@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-#include <OgrePrerequisites.h>
-#include <OgreMath.h>
 #include <OgreQuaternion.h>
 #define __Vector3_H__ // local copy of the declaration this body was proved against (the shared header differs)
 #include "OgreRbx/VRbxFont2008.h"
@@ -437,18 +435,9 @@ namespace Ogre
 
 #include "RbxGraphics/Adorn2008.h"
 #include <OgreSceneManager.h>
-#include <OgreSceneNode.h>
 #include <OgreEntity.h>
 #include <OgreSubEntity.h>
 #include <OgreManualObject.h>
-#include <OgreMesh.h>
-#include <OgreSubMesh.h>
-#include <OgreStringConverter.h>
-#include <OgreResourceGroupManager.h>
-#include <OgreSphere.h>
-#include <OgreMaterial.h>
-#include <OgreCamera.h>
-#include <stdexcept>
 
 namespace Ogre
 {

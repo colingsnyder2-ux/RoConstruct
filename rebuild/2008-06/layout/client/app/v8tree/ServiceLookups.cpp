@@ -2,7 +2,6 @@
 #include "v8datamodel/UserController.h"
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/GeometryService.h"
-#include "util/RunStateOwner.h"
 
 extern "C" RBX::ControllerService* __fastcall fn_0045de20(const RBX::ServiceProvider* self, int)
 {

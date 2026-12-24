@@ -1,14 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8datamodel/Camera.h"
 #include "v8datamodel/Workspace.h"
-#include "v8datamodel/ICameraOwner.h"
-#include "util/ICameraSubject.h"
 #include "util/Math.h"
-#include "util/Object.h"
-#include "util/Name.h"
 #include "v8datamodel/ICharacterSubject.h"
-#include "G3D/g3dmath.h"
-#include <math.h>
 
 namespace RBX
 {

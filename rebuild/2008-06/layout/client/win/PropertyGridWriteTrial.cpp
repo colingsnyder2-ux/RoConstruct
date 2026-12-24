@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "PropertyGridItems2008.h"
-#include "v8tree/Instance.h"
 #include "DataModelLockInline.h"
 
 template<>

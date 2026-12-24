@@ -110,12 +110,7 @@ extern "C" void __fastcall fn_005cdbf0(Local_005cdbf0* self, int unusedEdx)
 }
 
 // INFERRED: minimal stand-ins; real headers not available.
-#include <new>
 #include "v8world/CleanStage2008.h"
-#include "v8world/JointStage2008.h"
-#include "v8world/Joints2008.h"
-#include <typeinfo>
-#include <string>
 
 namespace RBX
 {

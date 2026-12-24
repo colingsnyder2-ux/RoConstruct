@@ -1,8 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8kernel/Link.h"
 #include "v8kernel/Body2008.h"
-#include "util/Math.h"
-#include "util/Name.h"
 
 namespace RBX
 {

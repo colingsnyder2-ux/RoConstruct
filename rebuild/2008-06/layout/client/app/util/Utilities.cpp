@@ -1,6 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <limits>
-#include <stdio.h>
 #include <boost/lexical_cast.hpp>
 #include "util/Utilities.h"
 

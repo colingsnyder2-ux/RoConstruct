@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreRbx/RbxSubMesh2008.h"
 #include <OgreEdgeListBuilder.h>
-#include "OgreRbx/GeometryCreate2008.h"
 
 namespace Ogre
 {

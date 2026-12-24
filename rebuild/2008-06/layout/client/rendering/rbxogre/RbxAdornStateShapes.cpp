@@ -3,9 +3,6 @@
 #include "OgreRbx/RbxAdornState2008.h"
 #include <OgreManualObject.h>
 #include <OgreSceneManager.h>
-#include <OgreMath.h>
-#include <vector>
-#include <cmath>
 
 namespace Ogre
 {

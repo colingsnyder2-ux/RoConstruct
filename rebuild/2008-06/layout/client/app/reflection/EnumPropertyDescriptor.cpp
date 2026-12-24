@@ -1,13 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "reflection/property.h"
-#include "reflection/enumconverter.h"
 #include "CRenderSettings.h"
-#include "reflection/reflection.h"
-#include "reflection/signal.h"
-#include "v8xml/XmlElement.h"
-#include "util/Utilities.h"
-#include <G3D/Vector2int16.h>
-#include <cstdio>
 #include "v8kernel/SimBody.h"
 
 namespace RBX

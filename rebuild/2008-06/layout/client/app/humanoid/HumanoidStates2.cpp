@@ -3,7 +3,6 @@
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/PartInstance.h"
-#include "v8kernel/KernelIndex.h"
 #include "v8kernel/Connector2008.h"
 
 namespace RBX
@@ -15,9 +14,7 @@ namespace RBX
 #define NATIVE_HUMANOID_UNIT_CONNECTOR
 #include "humanoid/Humanoid2008.h"
 #include "humanoid/HumanoidStates2.h"
-#include "v8world/Controller.h"
 #include "AppUnit664/HumanoidForceLimits.h"
-#include <G3D/g3dmath.h>
 
 namespace RBX
 {

@@ -1,11 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/Replicator2008.h"
-#include "reflection/object.h"
-#include "reflection/property.h"
-#include <boost/thread/once.hpp>
-#include <map>
-#include <vector>
-#include <string>
 
 namespace RBX
 {

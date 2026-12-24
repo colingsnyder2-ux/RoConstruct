@@ -1,18 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "reflection/reflection.h"
-#include "CRenderSettings.h"
-#include "reflection/enumconverter.h"
-#include <boost/thread/once.hpp>
-#include "v8datamodel/Sky.h"
 #include "v8datamodel/Value.h"
-#include "util/Object.h"
 #include "v8datamodel/TimerService.h"
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
 #include "v8datamodel/Tool.h"
 #include "util/Object.inl"
 

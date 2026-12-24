@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/ToolsPart.h"
 #include "v8datamodel/Workspace.h"
-#include "v8datamodel/ModelInstance.h"
 #include "StandardVerbs.h"
 #include "util/Sound.h"
 

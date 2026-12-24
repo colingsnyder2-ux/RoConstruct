@@ -1,15 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
-#include <list>
 #include <OgreRoot.h>
 #include <OgreRenderSystem.h>
-#include <OgreRenderOperation.h>
-#include <OgreVertexIndexData.h>
 #include <OgreHardwareBufferManager.h>
-#include <OgreHardwareVertexBuffer.h>
-#include <OgreTextureManager.h>
-#include <OgreTexture.h>
-#include <OgreCommon.h>
 #include <OgreLogManager.h>
 using namespace Ogre;
 
@@ -315,15 +308,6 @@ void TwoDManager::draw()
 }
 
 #include "OgreRbxNode/TwoDManager2008.h"
-#include <OgreRoot.h>
-#include <OgreRenderSystem.h>
-#include <OgreSceneManager.h>
-#include <OgreTextureManager.h>
-#include <OgreLogManager.h>
-#include <OgreHardwareBufferManager.h>
-#include <OgreTextureUnitState.h>
-#include <OgreMatrix4.h>
-#include <OgreVertexIndexData.h>
 
 namespace Ogre
 {

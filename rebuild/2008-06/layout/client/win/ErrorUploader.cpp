@@ -3,10 +3,6 @@
 #include "util/Http.h"
 #include "util/standardout.h"
 #include <boost/bind.hpp>
-#include <boost/thread/recursive_mutex.hpp>
-#include <fstream>
-#include <queue>
-#include <sstream>
 
 ErrorUploader::ErrorUploader()
     : state(new data()),

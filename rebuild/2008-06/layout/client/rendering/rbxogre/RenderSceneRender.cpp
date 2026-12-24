@@ -1,31 +1,11 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast
-#include <algorithm>
-#include <cassert>
 #include <bitset>
-#include <cfloat>
 #include <cmath>
-#include <cstddef>
 #include <ctime>
-#include <deque>
-#include <fstream>
-#include <functional>
 #include <hash_map>
-#include <hash_set>
-#include <iomanip>
-#include <iostream>
-#include <limits>
-#include <list>
 #include <map>
-#include <queue>
 #include <set>
-#include <sstream>
-#include <stdexcept>
-#include <string>
-#include <vector>
-#include <cstdio>
-#include <cstring>
-#include <exception>
 typedef unsigned long DWORD;
 typedef long LONG;
 typedef __int64 LONGLONG;

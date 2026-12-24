@@ -1,15 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/NativeContentProvider.h"
 #include <boost/cast.hpp>
-#include "reflection/reflection.h"
-#include "v8tree/Instance.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/Camera.h"
-#include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Mouse.h"
 #include "humanoid/Humanoid2008.h"
-#include "Network/Player.h"
 #include "Network/Players.h"
 
 namespace RBX

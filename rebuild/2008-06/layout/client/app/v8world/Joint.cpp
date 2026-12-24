@@ -1,24 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/Joint.h"
 #include "util/Face.h"
-#include "util/Math.h"
-#include <boost/program_options/config.hpp>
-#include <boost/config.hpp>
 #include <boost/program_options/detail/cmdline.hpp>
-#include <boost/program_options/errors.hpp>
-#include <boost/program_options/value_semantic.hpp>
-#include <boost/program_options/options_description.hpp>
-#include <boost/program_options/positional_options.hpp>
-#include <boost/throw_exception.hpp>
 #include <boost/bind.hpp>
-#include <string>
-#include <utility>
-#include <vector>
-#include <cassert>
-#include <cstring>
-#include <cctype>
-#include <cstdio>
-#include <iostream>
 
 namespace RBX
 {

@@ -5,8 +5,6 @@
 #include "v8datamodel/Explosion.h"
 #include "humanoid/Humanoid2008.h"
 #include "util/Sound.h"
-#include "v8datamodel/DataModel.h"
-#include "StandardVerbs.h"
 
 namespace RBX
 {

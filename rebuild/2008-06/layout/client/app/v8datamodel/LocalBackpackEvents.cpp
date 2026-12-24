@@ -2,7 +2,6 @@
 #include "LocalBackpack2008/LocalBackpack2008.h"
 #include "v8datamodel/Backpack.h"
 #include "Network/Players.h"
-#include "util/Utilities.h"
 #include "reflection/reflection.inl"
 
 namespace RBX

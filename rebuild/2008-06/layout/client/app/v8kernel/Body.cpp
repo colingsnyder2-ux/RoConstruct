@@ -1,12 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
-#include <boost/thread/once.hpp>
-#include <limits.h>
 #include "v8kernel/Body2008.h"
 #include "PVFrameOps.h"
 #include "util/Controller.h"
 #include "reflection/enumconverter.h"
-#include <typeinfo>
 
 namespace RBX
 {

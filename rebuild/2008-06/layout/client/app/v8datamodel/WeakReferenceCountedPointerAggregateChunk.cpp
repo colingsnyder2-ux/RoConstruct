@@ -1,6 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <stddef.h>
-#include <typeinfo>
 #include "util/Name.h"
 
 // INFERRED: String stands in for the 28-byte std::string; its destructor is the

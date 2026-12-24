@@ -2,11 +2,7 @@
 #include "ViewNew/RenderBaseMesh.h"
 #include "OgreRbx/GeometryCreate2008.h"
 #include "OgreRbx/VisualEngine2008.h"
-#include <OgreAxisAlignedBox.h>
 #include <OgreLogManager.h>
-#include <vector>
-#include <map>
-#include <stdio.h>
 
 namespace RBX
 {

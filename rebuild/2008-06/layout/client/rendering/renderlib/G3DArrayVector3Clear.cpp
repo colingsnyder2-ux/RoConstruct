@@ -1,8 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "RenderLib/AggregateChunk2008.h"
 #include "RenderLib/Material2008.h" // completes RenderBase::MaterialBase (needs the Ogre 1.4.5 client headers)
-#include <GLG3D/RenderDevice.h>
-#include <GLG3D/VARArea.h>
 #include "RenderLib/TextureProxy2008.h"
 
 template void G3D::RenderDevice::sendIndices<unsigned short>(

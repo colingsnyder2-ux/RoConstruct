@@ -1,13 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Sky.h"
-#include "util/ContentProvider.h"
-#include "util/standardout.h"
 #include <GLG3D/Sky.h>
-#include <G3D/GImage.h>
-#include <stdexcept>
-#include <string>
-#include <vector>
-#include "util/Object.h"
 #include "reflection/reflection.inl"
 
 namespace RBX

@@ -2,9 +2,7 @@
 #include "gui/ProfanityFilter.h"
 #include <boost/algorithm/string.hpp>
 #include <fstream>
-#include <vector>
 #include "Network/Server2008.h"
-#include "reflection/reflection.h"
 
 namespace RBX
 {

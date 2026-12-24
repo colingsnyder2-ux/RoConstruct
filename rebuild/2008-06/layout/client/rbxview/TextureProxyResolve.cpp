@@ -4,23 +4,13 @@
 #define NOMINMAX
 #include "RenderLib/TextureProxy2008.h"
 #include "OgreRbx/VisualEngine2008.h"
-#include <G3D/GImage.h>
-#include <OgreImage.h>
 #include <OgreTextureManager.h>
-#include <OgreResourceGroupManager.h>
 #include <OgreBitwise.h>
 #include <OgreLogManager.h>
 #include <OgreStringConverter.h>
 #include <OgreException.h>
-#include <algorithm>
-#include <vector>
-#include <cstdio>
-#include <cstring>
 // INFERRED: helper names/signatures from resolve analog; require original reference proof.
 #define NDEBUG 1
-#include <assert.h>
-#include <windows.h>
-#include <GL/gl.h>
 
 static void halve1Dimage_ubyte(GLint components, GLuint width, GLuint height, const GLubyte* dataIn, GLubyte* dataOut,
     GLint element_size, GLint ysize, GLint group_size)

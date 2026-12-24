@@ -58,13 +58,6 @@ extern "C" void* __fastcall fn_005da7e0(Local_005da7e0_Base* self, int unusedEdx
 }
 
 // 005dbc70
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
 #include "reflection/signal.h"
 
 typedef RBX::Reflection::SignalDescImpl<1, void(bool)>::GenericSlotAdapter F;

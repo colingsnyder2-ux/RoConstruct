@@ -1,11 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <string>
 #include <vector>
 #include <set>
-#include <stdexcept>
-#include <memory>
-#include <typeinfo>
-#include <cstddef>
 #include <intrin.h>
 #include <G3D/Vector2.h>
 

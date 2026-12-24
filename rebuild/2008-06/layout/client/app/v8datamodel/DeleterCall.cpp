@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/ArrowPanel.h"
-#include "util/Object.h"
-#include <boost/shared_ptr.hpp>
 #include "v8datamodel/Value.h"
 
 namespace RBX

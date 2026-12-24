@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/RenderStats.h"
 #include "v8datamodel/Stats.h"
-#include <G3D/Stopwatch.h>
 
 RenderStats::RenderStats() {}
 

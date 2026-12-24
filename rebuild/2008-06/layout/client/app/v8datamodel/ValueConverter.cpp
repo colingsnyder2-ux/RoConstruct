@@ -1,8 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afxwin.h>
 #include <atlbase.h>
-#include <atlsafe.h>
-#include "reflection/type.h"
 #include "util/ContentProvider.h"
 
 extern template const char* std::basic_string<char>::c_str() const;

@@ -1,14 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "humanoid/HumanoidStates1.h"
 #include "humanoid/Humanoid2008.h"
-#include <G3D/Vector3.h>
-#include <G3D/g3dmath.h>
-#include <algorithm>
-#include "util/Velocity.h"
-#include "v8world/Primitive2008.h"
-#include "v8kernel/KernelIndex.h"
-#include "humanoid/HumanoidStates2.h"
-#include "AppUnit664/HumanoidForceLimits.h"
 
 namespace RBX
 {

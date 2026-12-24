@@ -14,21 +14,16 @@
 // create / Creator at 004941d0..004949ff), BodyColors, Skin, Teams, TimerService (Creator only; create<TimerService>
 // 0048bcf0 is counted by app-unit480). Humanoid is in AppUnit48C_2008CreatorsHumanoid.cpp (humanoid/Humanoid2008.h).
 // sizeof(C) comes from the native headers and is checked by the malloc size each create<C> passes.
-#include "v8datamodel/Hopper.h"
 #include "v8datamodel/Backpack.h"
 #include "v8datamodel/SpawnLocation.h"
 #include "v8datamodel/SpawnerService.h"
-#include "v8datamodel/Clothing.h"
 #include "v8datamodel/BodyColors.h"
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/TimerService.h"
-#include "util/Object.h"
 #include "v8datamodel/FlagStand.h"
-#include "util/Name.h"
 #include "v8datamodel/FlagStandService.h"
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Selection.h"
-#include "v8datamodel/PartInstance.h"
 #include "v8datamodel/UserController.h"
 #include "util/Object.inl"
 

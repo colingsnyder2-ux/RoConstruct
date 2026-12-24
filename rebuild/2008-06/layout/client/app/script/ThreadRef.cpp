@@ -1,11 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "script/ThreadRef.h"
-#include "script/ScriptContext.h"
-#include "lua.h"
-#include "lauxlib.h"
-#include "G3D/format.h"
-#include <stdexcept>
-#include <boost/signals/slot.hpp>
 #include "LuaBridge2008/LuaYieldingThreads2008.h"
 
 namespace RBX

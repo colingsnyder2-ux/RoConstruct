@@ -3,39 +3,22 @@
 // 2008-06 native CMainFrame icon loading (byte-exact, all four): loadIcon 0042f0a0, SetIcon 0042f290, InitializeIcons 0042f380 and
 // FUN_004334d0); the id/name tables are generated from the 2008-06 disassembly. INFERRED names as in the address table.
 
-#include "Common/XTPDLLExports.h"
-#include <afxwin.h>
 #include "AppLeaves2008/RBXImage2008.h"
 #include <XTToolkitPro.h>
-#include <cstring>
-#include <algorithm>
 
 // Interface subset of native G3D/GImage.h and Color4uint8.h (as the unit roc_espeon_nativepngrowsource). Layout and ctor verified by 005105b0.
 
 #undef FreeResource
-#include <G3D/Color4uint8.h>
 #include <G3D/GImage.h>
 #include "CMainFrame.h"
 #include "CRobloxControlColorSelector.h"
 #include "v8datamodel/ToolsPart.h"
 #include "v8datamodel/DataModel.h"
 #include "v8tree/Verb.h"
-#include <G3D/Color3uint8.h>
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/JointInstance.h"
-#include "v8datamodel/PartInstance.h"
-#include "boost/shared_ptr.hpp"
-#include "util/Name.h"
-#include "util/Object.h"
-#include "v8datamodel/Camera.h"
 #include "v8datamodel/FlagStand.h"
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
 #include "v8datamodel/HistoryRecord.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "v8tree/Instance.h"
 #include "util/Object.inl"
 extern "C" __declspec(dllimport) BOOL WINAPI FreeResource(HGLOBAL);
 static __declspec(noinline) bool loadIcon(

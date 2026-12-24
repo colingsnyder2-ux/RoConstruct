@@ -1,39 +1,12 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/NetworkSettings.h"
-#include <stddef.h>
 #include "AppLeaves2008/DHTMLWindow2008.h"
-#include "AppLeaves2008/DHTMLWindowService2008.h"
-#include "AppLeaves2008/Marshaller2008.h"
-#include "util/standardout.h"
-#include <afxwin.h>
 #include "CContent.h"
 #include "Network/IdSerializer.h"
 #include "stats/Stats.h"
-#include <boost/shared_ptr.hpp>
-#include <string>
-#include "util/RunStateOwner.h"
 #include "Network/Client2008.h"
-#include "reflection/reflection.h"
 #include "reflection/BoundFuncDesc.h"
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/bind.hpp>
-#include <boost/any.hpp>
-#include "v8tree/Instance.h"
 #include "v8datamodel/HistoryRecord.h"
-#include "util/Object.h"
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include <new>
-#include <afx.h>
-#include "util/Name.h"
 #include "reflection/reflection.inl"
 
 // DHTMLWindow: members right after Instance (sizeof 0x130). Every worker (00417a10..004185c0) locks the

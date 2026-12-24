@@ -1,11 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <cstddef>
 #include "script/LuaMemory.h"
 #include "Replicator.h"
 #include "util/Log.h"
-#include "util/Name.h"
 #include <boost/pool/singleton_pool.hpp>
-#include <algorithm>
 
 void LuaAllocator::getHeapStats(size_t& bytes, size_t& blocks) const
 {

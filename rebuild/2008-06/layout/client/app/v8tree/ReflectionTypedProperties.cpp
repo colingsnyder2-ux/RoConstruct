@@ -4,9 +4,6 @@
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "util/TextureId.h"
-#include "reflection/type.h"
-#include "reflection/property.h"
-#include <string>
 namespace RBX { namespace Reflection {
 		template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
 		template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }

@@ -2,18 +2,9 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #include "RbxGraphics/Adorn2008.h"
 #include <OgreSceneManager.h>
-#include <OgreSceneNode.h>
 #include <OgreEntity.h>
-#include <OgreSubEntity.h>
 #include <OgreManualObject.h>
-#include <OgreMesh.h>
-#include <OgreSubMesh.h>
 #include <OgreStringConverter.h>
-#include <OgreResourceGroupManager.h>
-#include <OgreSphere.h>
-#include <OgreMaterial.h>
-#include <OgreCamera.h>
-#include <stdexcept>
 
 namespace Ogre
 {

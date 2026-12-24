@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /GS- /EHsc /MD /I{headers} /I{libs}/boost_1_34_1 /I{libs}/g3d-6.09/source/include
 #include "reflection/type.h"
-#include <vector>
 
 namespace RBX
 {

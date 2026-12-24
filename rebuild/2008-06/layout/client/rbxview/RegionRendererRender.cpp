@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <G3D/Array.h>
 #include <G3D/AABox.h>
 #include <G3D/Color4.h>
 #include <G3D/CoordinateFrame.h>

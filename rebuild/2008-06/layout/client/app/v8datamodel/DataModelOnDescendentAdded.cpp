@@ -2,18 +2,12 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "gui/Gui.h"
-#include "util/Object.h"
 // INFERRED: no class header available; callees declared by address. Target is a
 // __thiscall member with one stack arg, written as __fastcall(self, edx, arg) -> ret 4.
 
 #include "Network/Players.h"
 #include "v8datamodel/Selection.h"
-#include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/Sky.h"
-#include "util/Name.h"
 #include "v8world/World2008.h"
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
 
 struct ArrayAndFlags
 {

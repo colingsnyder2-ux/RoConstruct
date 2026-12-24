@@ -1,11 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NOMINMAX
-#include <winsock2.h>
 #include "ViewNew/FileMesh.h"
-#include <stdio.h>
-#include <exception>
-#include <string>
-#include <vector>
 
 namespace RBX
 {

@@ -3,7 +3,6 @@
 #include <XTToolkitPro.h>
 #include "Network/Players.h"
 #include "v8datamodel/DataModel.h"
-#include <exception>
 
 const char* chatPromptText = "To chat click here or press the \"/\" key";
 

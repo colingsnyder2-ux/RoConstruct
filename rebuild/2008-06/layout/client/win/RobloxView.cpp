@@ -8,11 +8,6 @@
 #include "v8datamodel/ChangeHistoryService.h"
 #include "ViewVerbs.h"
 #include "Network/Players.h"
-#include <afxwin.h>
-#include <G3D/System.h>
-#include <afxdlgs.h>
-#include <fstream>
-#include <algorithm>
 
 // Inline in the original, as in CRobloxDoc.cpp.
 inline const RBX::Name& RBX::Verb::getName() const

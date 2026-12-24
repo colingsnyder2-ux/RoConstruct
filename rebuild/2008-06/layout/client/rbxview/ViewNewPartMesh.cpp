@@ -6,19 +6,8 @@
 #include "ViewNew/TorsoMesh.h"
 #include "ViewNew/PBBMesh.h"
 #include "ViewNewPartMesh2008/MeshFactoryCache2008.h"
-#include <winsock2.h>
 #include "util/NativeContentProvider.h"
 #include "ViewNew/PartChunk.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/SpecialShape.h"
-#include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/Clothing.h"
-#include "humanoid/Humanoid2008.h"
-#include "ViewNew/BrickMesh.h"
-#include "ViewNew/FileMesh.h"
-#include <cmath>
-#include "ViewNew/QuadVolume.h"
-#include "RenderLib/Material2008.h"
 
 namespace RBX
 {

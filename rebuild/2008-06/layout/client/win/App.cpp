@@ -1,13 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afx.h>
 #include "CApp2008.h"
 #include "CRobloxApp.h"
-#include "ErrorUploaderState.h"
 #include "v8datamodel/DebugSettings.h"
-#include "CWorkspace.h"
 #include "CRobloxDoc.h"
-#include "CRobloxView.h"
-#include <exception>
 
 extern CRobloxApp theApp;
 

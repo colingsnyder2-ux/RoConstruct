@@ -1,21 +1,14 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8datamodel/PartInstance.h"
-#include "humanoid/HumanoidState.h"
 #include "humanoid/Humanoid2008.h"
 #include "v8datamodel/GeometryService.h" // getPartsTouchingExtents 0062db60 (00644a30)
 #include "AppDraw/Draw.h"                // Draw::selectionBox(const Part&, Adorn*, const Color4&) 00676e00
 #include "AppDraw/DrawAdorn.h"           // DrawAdorn::cylinder 006773f0 (findClimbable 00644c80)
-#include "RbxGraphics/Adorn.h"
-#include <G3D/AABox.h>
-#include <G3D/Ray.h>
 #define NATIVE_HUMANOID2008_DONOR_CONNECTOR
 #define NATIVE_PRIMITIVE_NATIVE_BODY
-#include "v8world/World.h"
-#include "util/Velocity.h"
 #define NATIVE_HUMANOID2008_DONOR_CONNECTOR
 // The state factories 00643660 / 00643280 construct every leaf state (constructors out of line in their own units).
-#include "humanoid/HumanoidStates1.h"
 #include "humanoid/HumanoidStates2.h"
 #define NATIVE_SIMJOB_PENDING // RunningNoPhysics / StrafingNoPhysics (humanoid/HumanoidStates3.h, v8world/SimJob.h)
 #include "humanoid/HumanoidStates3.h"
@@ -23,7 +16,6 @@
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/GameSettings.h"
 #include "Replicator.h"
-#include "util/Name.h"
 
 namespace RBX
 {

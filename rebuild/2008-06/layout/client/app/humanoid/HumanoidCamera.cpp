@@ -2,7 +2,6 @@
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/PartInstance.h"
-#include "v8kernel/KernelIndex.h"
 #include "v8kernel/Connector2008.h"
 
 namespace RBX
@@ -13,16 +12,11 @@ namespace RBX
 
 #define NATIVE_HUMANOID_UNIT_CONNECTOR
 #include "humanoid/Humanoid2008.h"
-#include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Tool.h"
 #include "v8world/Joints2008.h"
-#include "util/Math.h"
 #include "Network/Players.h"       // findLocalCharacter 0049aca0 (render3dAdorn 005d9c30)
 #include "v8datamodel/Workspace.h" // native (read only): findWorkspace 005a3380 (render3dAdorn 005d9c30)
 #include "v8datamodel/Selection.h" // FilteredSelection<PartInstance> (getIgnorePrims 005db9e0)
-#include <boost/thread/once.hpp>
-#include <boost/bind.hpp>
-#include <vector>
 
 namespace RBX
 {

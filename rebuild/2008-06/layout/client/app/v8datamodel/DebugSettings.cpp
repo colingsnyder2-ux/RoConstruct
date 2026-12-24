@@ -1,34 +1,13 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/DebugSettings.h"
-#include "v8tree/Instance.h"
-#include "util/Object.h"
 #include "v8datamodel/Workspace.h"
-#include <algorithm>
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/ModelInstance.h" // showModelCoord for setShowModelCoordinateFrames (same include as DebugSettingsCoordinateGetters.cpp)
-#include "reflection/enumconverter.h"
-#include <G3D/format.h>
-#include <stdexcept>
 #include "AppUnit500/RenderSpecData.h"
-#include <string>
 #include <G3D/RegistryUtil.h>
-#include <windows.h>
 #include <setupapi.h>
-#include <cstring>
 #include "tool/ToolsArrow.h"
-#include "util/Name.h"
-#include "reflection/reflection.h"
-#include "reflection/Property.h"
 #include "util/Sound.h"
-#include "v8datamodel/Camera.h"
-#include "reflection/Metadata.h"
 #include "CRenderSettings.h"
-#include <string.h>
-#include <boost/shared_ptr.hpp>
-#include "util/StandardOut.h"
-#include <fmod.h>
 #include <fmod_errors.h>
-#include <boost/thread/recursive_mutex.hpp>
 #include "v8datamodel/GlobalSettings.inl"
 
 namespace RBX

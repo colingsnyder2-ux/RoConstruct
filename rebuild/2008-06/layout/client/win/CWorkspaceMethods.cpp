@@ -1,22 +1,11 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afxwin.h>
-#include <atlbase.h>
-#include <fstream>
 #include "CWorkspace.h"
 #include "v8datamodel/DataModel.h"
-#include "v8xml/XmlElement.h"
 #include "util/NativeContentProvider.h"
-#include <afxdisp.h>
 #include "CContent.h"
-#include <atlstr.h>
-#include <string>
-#include "util/ContentProvider.h"
-#include <sstream>
 #include <boost/iostreams/copy.hpp>
-#include <G3D/format.h>
 #include "CWebToolbox.h"
 #include "script/ScriptContext.h"
-#include "reflection/type.h"
 #include "LuaArgs.h"
 
 extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);

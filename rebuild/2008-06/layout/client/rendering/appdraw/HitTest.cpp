@@ -4,7 +4,6 @@
 #include "G3D/AABox.h"
 #include "G3D/Capsule.h"
 #include "G3D/Sphere.h"
-#include <G3D/Vector3.h>
 
 namespace RBX
 {

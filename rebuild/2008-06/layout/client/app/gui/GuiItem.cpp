@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/Gui.h"
-#include "util/Name.h"
-#include "util/object.h"
 
 namespace RBX
 {

@@ -4,14 +4,10 @@
 #endif
 #define _AFXDLL 1
 #define _XTP_STATICLINK 1
-#include <afxwin.h>
-#include <afxext.h>
 #include <XTToolkitPro.h>
 #include <map>
 #include <set>
-#include <intrin.h>
 #include <typeinfo>
-#include <stdexcept>
 
 namespace boost
 {

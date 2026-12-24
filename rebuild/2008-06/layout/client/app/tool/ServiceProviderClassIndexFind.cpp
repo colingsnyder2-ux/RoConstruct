@@ -2,15 +2,10 @@
 #undef _RELEASEASSERT
 #include "tool/ToolsArrow.h"
 #include "tool/DragTool.h"
-#include "v8datamodel/Camera.h"
-#include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/Workspace.h"
-#include <G3D/Rect2D.h>
-#include <boost/thread/once.hpp>
 #include "tool/GroupDragTool.h"
-#include "v8tree/Instance.h"
 #include "v8datamodel/JointInstance.h"
 
 namespace RBX

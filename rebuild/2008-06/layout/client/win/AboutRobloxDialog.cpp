@@ -1,10 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CAboutRobloxDialog.h"
 #include "VersionInfo.h"
-#include <afxpriv.h>
-#include <G3D/System.h>
 #include <GLG3D/GLCaps.h>
-#include <gl/gl.h>
 
 void CAboutRobloxDialog::DoDataExchange(CDataExchange* pDX)
 {

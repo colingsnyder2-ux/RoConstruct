@@ -2,8 +2,6 @@
 #include "tool/DragTool.h"
 #include "tool/PartDragTool.h"
 #include "tool/GroupDragTool.h"
-#include "v8datamodel/PartInstance.h"
-#include <boost/weak_ptr.hpp>
 
 namespace RBX
 {

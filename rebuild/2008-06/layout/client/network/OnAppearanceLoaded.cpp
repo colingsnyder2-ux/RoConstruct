@@ -2,10 +2,6 @@
 // INFERRED: name onAppearanceLoaded is the toy caller's symbol (src/2008-06/00495380.cpp:136); identity of the real
 #include "util/NativeContentProvider.h"
 #include "util/RunStateOwner.h"
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <algorithm>
-#include <vector>
 
 void setAppearanceParent(boost::shared_ptr<RBX::Instance> parent, boost::shared_ptr<RBX::Instance> instance);
 

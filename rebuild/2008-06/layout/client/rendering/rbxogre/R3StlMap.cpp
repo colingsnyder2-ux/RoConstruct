@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <map>
 #include <string>
-#include <utility>
 typedef std::map<std::string, unsigned char> M1;
 typedef std::map<unsigned short, unsigned char> M2;
 

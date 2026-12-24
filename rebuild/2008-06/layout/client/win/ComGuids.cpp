@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <guiddef.h>
 
 // C linkage names the exe's BrowserViewExternalApp code uses (_IID_IApp, _CLSID_App)
 extern "C" const IID IID_IApp = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x64, 0xb0, 0x82, 0x6a, 0x00, 0x2e}};
@@ -18,15 +17,8 @@ extern "C" const IID IID_IBrowserViewExternal = {
 extern "C" const CLSID CLSID_BrowserViewExternal = {
     0x70ebd57e, 0xfd0d, 0x4032, {0xb0, 0x90, 0x92, 0x44, 0xaa, 0x7d, 0xed, 0x6e}};
 
-#include <afx.h>
 #include "CApp2008.h"
-#include "CWorkspace.h"
-#include <afxwin.h>
-#include <servprov.h>
-#include <exdisp.h>
 #include <shlguid.h>
-#include <urlmon.h>
-#include <objsafe.h>
 
 template<class T, DWORD Supported>
 HRESULT __stdcall IObjectSafetyRobloxImpl<T, Supported>::GetInterfaceSafetyOptions(

@@ -3,8 +3,6 @@
 // from the disassembly. Exception-unwind state (the fs:[0] frame) is not reproduced.
 // INFERRED: the five 0x18-byte members at +0x70..+0xd0 are modelled as a head-node container.
 #include <G3D/System.h>
-#include <stdlib.h>
-#include <windows.h>
 #include <boost/shared_ptr.hpp>
 #include <boost/any.hpp>
 #include "util/Name.h"

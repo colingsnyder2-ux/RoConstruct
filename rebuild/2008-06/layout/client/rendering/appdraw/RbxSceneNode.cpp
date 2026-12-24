@@ -1,9 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreRbxNode/RbxSceneNode2008.h"
-#include <OgreCamera.h>
-#include <OgreRenderQueue.h>
 #include <OgreSceneManager.h>
-#include <stdexcept>
 
 namespace Ogre
 {

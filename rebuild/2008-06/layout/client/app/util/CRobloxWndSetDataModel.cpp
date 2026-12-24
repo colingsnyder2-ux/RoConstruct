@@ -1,17 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxView.h"
-#include "CWorkspace.h"
-#include "CRenderSettings.h"
-#include "util/DxUserInput.h"
-#include "GLG3D/GWindow.h"
-#include "GLG3D/RenderDevice.h"
-#include "RenderLib/ViewBase2008.h"
-#include "RbxGraphics/Adorn2008.h"
-#include "util/Profiling.h"
-#include "util/RunStateOwner.h"
-#include "v8datamodel/DataModel.h"
 #include "v8datamodel/UserController.h"
-#include "v8datamodel/Stats.h"
 
 // INFERRED: callees whose real declarations are not recovered, as plain thiscall shims at the addresses given.
 struct SharedPtrResetShim

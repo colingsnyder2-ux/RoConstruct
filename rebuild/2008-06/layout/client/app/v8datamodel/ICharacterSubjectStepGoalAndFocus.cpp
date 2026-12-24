@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <math.h>
-#include <string.h>
-#include <stddef.h>
 #include <vector>
 
 namespace G3D

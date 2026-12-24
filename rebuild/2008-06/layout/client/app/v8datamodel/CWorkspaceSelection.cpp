@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afxwin.h>
-#include <algorithm>
-#include <boost/bind.hpp>
 #include "CWorkspace.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"

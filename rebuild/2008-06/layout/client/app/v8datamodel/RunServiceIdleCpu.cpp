@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: idle = max(0, 1 - (1/framePeriod) * (t1d8 + t1d0 + t1c8), 0) * 100 (the dutyCycle() sum, name provisional).
 #include "util/RunStateOwner.h"
-#include "util/Math.h"
 
 namespace RBX
 {

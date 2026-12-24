@@ -1,18 +1,12 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // mfc-noinline-pcxstr: 00427ab4 calls CSimpleStringT::operator PCXSTR out of line (mfc90 #910), as in AppLeftovers.cpp.
-#include <afxwin.h>
-#include <string.h>
-#include <atlbase.h>
 #include "AppLeaves2008/RobloxCrashReporter2008.h"
 #include "VersionInfo.h"
 #include "CRobloxApp.h"
-#include <exception>
 #include "util/FileSystem.h"
 #include "util/standardout.h"
 #include <direct.h>
-#include <shlwapi.h>
-#include <windows.h>
 #include <afxdisp.h>
 #include <atlcom.h>
 

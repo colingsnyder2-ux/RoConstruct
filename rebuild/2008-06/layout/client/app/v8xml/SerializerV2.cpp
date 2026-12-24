@@ -1,9 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8xml/XmlElement.h"
 #include "metadata-load/v8xml/SerializerV2.h"
-#include "v8xml/XmlSerializer.h"
 #include <G3D/Log.h>
-#include "v8tree/Instance.h"
 #include "reflection/Metadata.h"
 
 void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap); // 00591d30

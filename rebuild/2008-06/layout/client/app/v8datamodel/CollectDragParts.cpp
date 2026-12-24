@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/PartInstance.h"
-#include <boost/weak_ptr.hpp>
-#include <vector>
 
 namespace RBX
 {

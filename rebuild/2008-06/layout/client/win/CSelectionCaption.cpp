@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CSelectionCaption.h"
 #include "v8datamodel/DataModel.h"
-#include "v8datamodel/Selection.h"
-#include "v8datamodel/SelectionChanged.h"
 
 void CSelectionCaption::updateCaption()
 {

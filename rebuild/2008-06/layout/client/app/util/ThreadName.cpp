@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <string>
 #include <boost/thread/once.hpp>
 #include <boost/thread/tss.hpp>
 

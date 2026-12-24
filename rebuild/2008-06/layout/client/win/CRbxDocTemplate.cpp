@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <stddef.h>
 #include "AppLeaves2008/RbxDocTemplates2008.h"
 #include "AppLeaves2008/EventHandler2008.h"
 #include "AppLeaves2008/RobloxCrashReporter2008.h"

@@ -1,15 +1,11 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast (bare cl, no forced includes)
-#include <G3D/Vector3.h>
-#include <G3D/Matrix3.h>
-#include <G3D/CoordinateFrame.h>
 #include "util/indexarray.h"
 #include "util/Quaternion.h"
 #include "v8kernel/Link.h"
 #include "util/PV.h"
 #include "v8kernel/Cofm.h"
 #include "util/math.h"
-#include "util/debug.h"
 #include "v8kernel/Constants.h"
 #include "util/Units.h"
 

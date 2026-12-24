@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <typeinfo>
-#include <exception>
 
 // INFERRED: this is boost::any_cast<T&>(any*) for some held type T (unknown
 // from the disassembly; typeid at 0x935398). It throws boost::bad_any_cast.

@@ -2,8 +2,6 @@
 #include "util/LDrawMapRoot.h"
 #include "v8xml/XmlSerializer.h"
 #include <fstream>
-#include <memory>
-#include <cstdlib>
 
 extern "C" int __stdcall g(int);
 

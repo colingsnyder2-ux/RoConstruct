@@ -3,7 +3,6 @@
 // INFERRED: 00499430 is cdecl, returns a 0x20-byte pair through a hidden pointer; 004984d0 takes that pair by value (ret 0x20).
 // INFERRED: the byte at 0x970298 is a TU-static (read-only flag argument); an extern global compiles to different scheduling.
 #include "Network/Players.h"
-#include <boost/bind.hpp>
 
 struct Core
 {

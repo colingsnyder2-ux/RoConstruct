@@ -67,10 +67,7 @@ extern "C" {
 }
 #pragma comment(linker, "/alternatename:_g_0080b730=??_7Descriptor@Reflection@RBX@@6B@")
 #pragma comment(linker, "/alternatename:_g_float_008163a4=__real@42c80000")
-#pragma comment(linker, "/alternatename:_g_00819bac=__real@3f000000")
-#pragma comment(linker, "/alternatename:_g_0081c434=__real@40000000")
 #pragma comment(linker, "/alternatename:_g_typeinfo_009329e0=??_R0?AV?$bind_t@ABHP6AABHPBH@ZV?$list1@V?$value@PBH@_bi@boost@@@_bi@boost@@@_bi@boost@@@8")
-#pragma comment(linker, "/alternatename:_g_0094b940=??_R0?AV?$bind_t@HV?$cmf1@HVWorld@RBX@@W4MetricType@IWorldStage@2@@_mfi@boost@@V?$list2@V?$value@PBVWorld@RBX@@@_bi@boost@@V?$value@W4MetricType@IWorldStage@RBX@@@23@@_bi@3@@_bi@boost@@@8")
 #pragma comment(linker, "/alternatename:_g_0096c268=?_pAtlModule@ATL@@3PAVCAtlModule@1@A")
 #pragma comment(linker, "/alternatename:_g_0096dd10=?sing@?$GlobalSettingsItem@VGameSettings@RBX@@$1?sGameSettings@2@3QBDB@RBX@@0PAV12@A")
 #pragma comment(linker, "/alternatename:_g_registry_0097272c=_g_0097272c")

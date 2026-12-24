@@ -2,7 +2,6 @@
 #include "StandardVerbs.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Selection.h"
-#include "v8datamodel/PVInstance.h"
 #include "v8datamodel/Workspace.h"
 
 namespace RBX

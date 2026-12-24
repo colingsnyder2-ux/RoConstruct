@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "reflection/type.h"
 #include "reflection/property.h"
 #include "luafunction-threadref/script/ThreadRef.h"
-#include <G3D/CoordinateFrame.h>
 
 namespace RBX
 {

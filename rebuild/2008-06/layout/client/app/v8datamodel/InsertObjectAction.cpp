@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afxwin.h>
-#include <stdexcept>
-#include <G3D/format.h>
 #include "InsertObject.h"
 #include "CInsertObjectDialog.h"
 #include "v8datamodel/DataModel.h"

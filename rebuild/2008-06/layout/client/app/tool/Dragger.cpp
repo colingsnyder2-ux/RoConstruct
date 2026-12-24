@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "tool/Dragger.h"
-#include "util/Math.h"
 #include "v8world/ContactManager.h"
-#include "v8world/Primitive.h"
 #include "v8datamodel/PartInstance.h"
 #include "tool/DragUtilities.h"
 

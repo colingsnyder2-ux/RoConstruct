@@ -1,17 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/ScoreHud.h"
-#include "v8tree/Service.h"
 #include "v8tree/InstanceEvents.h"
 #include "Network/Players.h"
-#include "Network/Player.h"
 #include "v8datamodel/Value.h"
 #include "v8datamodel/Teams.h"
-#include "v8datamodel/Team.h"
 #include "util/Color.h"
-#include <boost/lexical_cast.hpp>
-#include <vector>
-#include <memory>
-#include "util/Name.h"
 #include "LuaBridge2008/LuaArguments2008.h"
 
 template class std::_Tree<std::_Tmap_traits<RBX::Team*, std::vector<std::string>, std::less<RBX::Team*>,

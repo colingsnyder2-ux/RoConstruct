@@ -1,13 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "lua/LuaBridge.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
-#include "reflection/reflection.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
 
-#include <string>
-#include <new>
-#include <stdlib.h>
-#include <exception>
 #include <afxwin.h>
 
 // INFERRED: global std::string at 0x97da68 holding "q0adorn"; storage defined elsewhere

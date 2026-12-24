@@ -1,15 +1,12 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
-#include <winsock2.h>
 #include "util/NativeContentProvider.h"
 #include "ViewNew/PartChunk.h"
-#include "v8tree/Service.h"
 #include "RenderLib/ViewBase2008.h"
 #include "RenderLib/Material2008.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Decal.h"
-#include "RbxGraphics/TextureProxyBase2008.h"
 // INFERRED: inline accessors from 004f0390 and 004f0605; Mesh member access from 004f0511.
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
@@ -20,7 +17,6 @@
 #include "ViewNew/HeadMesh.h"
 #include "ViewNew/TorsoMesh.h"
 #include "ViewNew/WedgeMesh.h"
-#include <cmath>
 
 namespace RBX
 {

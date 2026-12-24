@@ -3,7 +3,6 @@
 #undef _RELEASEASSERT
 #include "util/Math.h"
 #include "util/Debug.h"
-#include <cmath>
 #define LODWORD(x) (*(DWORD*)(&x))
 
 namespace RBX

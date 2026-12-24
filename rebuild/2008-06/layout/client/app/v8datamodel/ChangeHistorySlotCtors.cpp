@@ -1,8 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/ChangeHistoryService.h"
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
 
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ChangeHistoryService, boost::shared_ptr<RBX::Instance> >,
     boost::_bi::list2<boost::_bi::value<RBX::ChangeHistoryService*>, boost::arg<1> > >

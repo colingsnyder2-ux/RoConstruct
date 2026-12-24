@@ -1,27 +1,11 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afxwin.h>
 #include "CWorkspace.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/Workspace.h"
-#include "v8xml/XmlElement.h"
 #include "v8xml/SerializerV2.h"
-#include "security/SecurityContext.h"
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
 #include "LogManager.h"
-#include "v8datamodel/SelectionChanged.h"
-#include "util/RunStateOwner.h"
 #include "LuaFunctionCom2008.h"
-#include "util/Name.h"
-#include "v8xml/XmlSerializer.h"
-#include <algorithm>
-#include <guiddef.h>
 
 // 0046ab60: ATL/base constructors and both shared owners initialize themselves.
 CWorkspace::CWorkspace() {}

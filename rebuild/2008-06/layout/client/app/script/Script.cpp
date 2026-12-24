@@ -1,22 +1,11 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/NativeContentProvider.h" // the 2008 service class (the 2007 util/ContentProvider.h singleton was 0x88 B)   // first: later headers include the 2007 file
-#include "script/Script.h"
 #include "script/ScriptContext.h"
-#include "v8tree/Service.h"
-#include "boost/thread/once.hpp"
-#include <afxwin.h>
-#include <afxstat_.h>
 #include "LuaFunctionCom2008.h"
-#include "reflection/type.h"
 #include "util/TextureId.h"
-#include <boost/any.hpp>
-#include "reflection/reflection.h"
-#include "util/Name.h"
 #include "CRenderSettings.h"
-#include "util/Object.h"
 #include "v8datamodel/Feature.h"
 #include "v8datamodel/Explosion.h"
-#include "v8datamodel/Sky.h"
 #include "reflection/reflection.inl"
 #include "reflection/type.inl"
 

@@ -2,7 +2,6 @@
 #include "leaves2008/StandardOut2008.h"
 #include "leaves2008/Log2008.h"
 #include <G3D/format.h>
-#include <new>
 
 namespace RBX
 {

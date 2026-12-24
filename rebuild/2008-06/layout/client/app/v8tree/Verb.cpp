@@ -1,8 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8tree/Verb.h"
-#include "util/Name.h"
 #include "StandardVerbs.h"
-#include "v8tree/VerbContainer.h"
 
 namespace RBX
 {

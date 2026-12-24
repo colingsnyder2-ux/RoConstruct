@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/Joints2008.h"
-#include "util/Extents.h"
 #include "util/Math.h"
 #include "v8world/Primitive2008.h"
 

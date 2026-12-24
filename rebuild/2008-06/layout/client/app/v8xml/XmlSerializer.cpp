@@ -1,12 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8xml/XmlSerializer.h"
 #include "AppUnit58C/base64.hpp"
-#include "reflection/type.h"
 #include "util/ContentProvider.h" // parse (0058f6c0) calls registerImageContent/MD5Hasher::convertToLegacyHash, serializeNode calls getContent
 #include "util/ImageContent.h"
 #include <G3D/format.h>
-#include <sstream>
-#include <stdexcept>
 
 static bool whitespaces[256] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1};

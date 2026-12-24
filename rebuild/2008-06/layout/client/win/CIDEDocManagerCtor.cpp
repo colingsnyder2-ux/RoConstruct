@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afxwin.h>
 #include <Platform.h>
 #include "CBrowserView.h"
 #include "CScriptEditor.h"

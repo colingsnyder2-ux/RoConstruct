@@ -1,9 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afxwin.h>
-#include <afxole.h>
-#include <afxcmn.h>
-#include <afxext.h>
-#include <afxmt.h>
 #include "MyXTPCommandBars.h"
 IMPLEMENT_DYNCREATE(MyXTPCommandBars, CXTPCommandBars)
 

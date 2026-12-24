@@ -1,10 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/DataModel.h"
 #include "Network/Players.h"
-#include "Network/Player.h"
 #include "v8datamodel/Backpack.h"
 #include "StandardVerbs.h"
-#include <stdexcept>
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
 

@@ -1,28 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/Utilities.h"
-#include "G3D/Vector3.h"
-#include "reflection/type.h"
-#include "reflection/member.h"
-#include "util/Name.h"
-#include "G3D/Color3.h"
-#include "G3D/Vector2int16.h"
-#include "v8datamodel/BrickColor.h"
-#include "reflection/property.h"
-#include "v8xml/XmlElement.h"
-#include "util/ContentProvider.h"
 #include "util/MeshId.h"
-#include <G3D/Color3uint8.h>
 #include "util/TextureId.h"
 #include "util/Sound.h"
-#include "v8tree/Instance.h"
-#include "reflection/reflection.h"
-#include "G3D/CoordinateFrame.h"
-#include <string>
-#include "util/NormalId.h"
-#include "reflection/enumconverter.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
-#include "G3D/format.h"
-#include "lua.h"
 #include "reflection/type.inl"
 
 namespace boost

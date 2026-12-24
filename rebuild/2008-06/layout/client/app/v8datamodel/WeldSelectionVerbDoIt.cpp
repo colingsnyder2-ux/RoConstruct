@@ -5,8 +5,6 @@
 #include "v8datamodel/Selection.h"
 #include "Network/Players.h"
 #include "util/Sound.h"
-#include <stdexcept>
-#include <boost/bind.hpp>
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
 

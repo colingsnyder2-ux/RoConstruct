@@ -1,23 +1,14 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8tree/Instance.h"
-#include <RakPeer.h>
-#include <PluginInterface.h>
 #include "Network/Players.h"
-#include "Network/Player.h"
 #include "AppUnit49C_2008/Streaming2008.h"
-#include "BitStream.h"
-#include <stdexcept>
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
-#include "v8datamodel/ModelInstance.h"
 #include "v8tree/PropertyChanged.h"
-#include "security/SecurityContext.h"
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/BodyMovers.h"
-#include "v8datamodel/DataModel.h"
 #include "script/ScriptContext.h"
 #include "v8datamodel/ClickDetector.h"
 

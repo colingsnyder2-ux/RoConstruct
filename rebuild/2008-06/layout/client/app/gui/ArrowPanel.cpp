@@ -2,7 +2,6 @@
 #include "gui/ArrowPanel.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
-#include "util/RunStateOwner.h"
 
 namespace RBX
 {

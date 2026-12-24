@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "reflection/signal.h"
 #include "reflection/object.h"
 
 namespace RBX

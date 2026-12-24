@@ -2,9 +2,7 @@
 // INFERRED: call order and the duplicated Instance descriptor calls follow the disassembly; no original source.
 #include "Network/API.h"
 #include "Network/NetworkSettings.h"
-#include "Network/Player.h"
 #include "Network/Players.h"
-#include "v8tree/Instance.h"
 
 namespace RBX
 {

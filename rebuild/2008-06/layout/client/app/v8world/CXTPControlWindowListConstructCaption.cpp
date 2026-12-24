@@ -1,6 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afx.h>
-#include <mbctype.h>
 
 #pragma inline_depth(0)
 

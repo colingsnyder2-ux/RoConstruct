@@ -2,7 +2,6 @@
 #include "v8datamodel/ClickDetector.h"
 #include "v8datamodel/PartInstance.h"
 #include "Network/Players.h"
-#include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "reflection/reflection.inl"
 

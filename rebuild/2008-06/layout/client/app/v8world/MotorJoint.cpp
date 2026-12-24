@@ -2,7 +2,6 @@
 #undef _RELEASEASSERT
 #include "v8world/Joints2008.h"
 #include "v8world/Primitive2008.h"
-#include "util/Math.h"
 
 #include "v8kernel/Body2008.h"
 

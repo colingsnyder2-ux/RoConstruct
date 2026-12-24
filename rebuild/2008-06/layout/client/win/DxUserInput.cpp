@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/DxUserInput.h"
 #include "v8datamodel/DataModel.h"
-#include "util/Object.h"
 #include "v8datamodel/Workspace.h" // processMouse 004685b0 calls Workspace::onWrapMouse 005a0220 (through /I{headers}/variants/uievent-native)
 
 // Identity-tier placeholder helpers (bodies byte-proved in Inferred_00469f50.cpp / Inferred_00469360.cpp /
@@ -539,8 +538,6 @@ namespace RBX
 	}
 }
 
-#include <G3D/Vector2.h>
-
 void __cdecl f(G3D::Vector2* result, const int* input)
 {
 	result->x = 0.0f;
@@ -557,11 +554,6 @@ void __cdecl f(G3D::Vector2* result, const int* input)
 }
 
 // INFERRED: sub_004692f0 (placeholder name for 004692f0)
-#include "util/Name.h"
-#include <afxwin.h>
-#include "util/Events.h"
-#include "v8tree/Verb.h"
-#include "util/standardout.h"
 
 void sub_004692f0(const G3D::Vector2& input, G3D::Vector2& first, G3D::Vector2& second)
 {

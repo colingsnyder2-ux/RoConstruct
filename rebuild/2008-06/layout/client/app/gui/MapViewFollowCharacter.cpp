@@ -1,7 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <G3D/Vector2.h>
-#include <G3D/Vector3.h>
-#include <G3D/CoordinateFrame.h>
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/Humanoid2008.h"
 // INFERRED: minimal local declarations; the native headers are not included
@@ -84,15 +81,6 @@ extern "C" void __fastcall fn_004930d0(MapView* self, int unusedEdx, void* targe
 
 // 00493590: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<void> (signal path: caller 00493a90) over the byte-identical [('ctor', 'functionN', 'fb')]
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "reflection/signal.h"
-#include "v8tree/Instance.h"
 
 typedef RBX::Reflection::SignalDescImpl<2, void(std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
                                                boost::shared_ptr<RBX::Instance>)>::GenericSlotAdapter F;

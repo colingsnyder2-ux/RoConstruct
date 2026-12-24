@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CUploadPlaceDialog.h"
-#include <afxwin.h>
 #include "CRobloxDoc.h"
 #include "CMainFrame.h"
 #include "StandardVerbs.h"

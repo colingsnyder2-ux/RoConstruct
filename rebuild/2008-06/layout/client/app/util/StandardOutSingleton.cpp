@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <exception>
 #include <string>
 
 // INFERRED: the third stack argument is an object whose first vtable slot is a

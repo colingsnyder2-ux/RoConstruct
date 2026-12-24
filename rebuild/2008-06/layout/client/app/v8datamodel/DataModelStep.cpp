@@ -3,10 +3,6 @@
 #define RBX_PROFILING_MARK_NOINLINE // 2008 calls Mark::Mark 005c3f80 / ~Mark 005c42d0 out of line here
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
-#include "v8datamodel/ICameraOwner.h"
-#include "util/Profiling.h"
-#include "util/RunStateOwner.h"
-#include <G3D/System.h>
 #include "v8datamodel/JointsService.h"
 #include "v8datamodel/MouseCommand.h"
 

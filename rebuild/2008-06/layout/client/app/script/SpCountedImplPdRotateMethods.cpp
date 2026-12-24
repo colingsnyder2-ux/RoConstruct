@@ -8,7 +8,6 @@
 #define TOUCHING_SLEEPING TOUCHING_SLEEPING_ALT
 #define Joint JointAlt
 #define RigidJoint RigidJointAlt
-#include "v8world/Joint.h"
 #include "v8world/RigidJoint.h"
 #undef RigidJoint
 #undef Edge
@@ -99,10 +98,7 @@
 #undef Joint
 #define NATIVE_IPIPELINED2008_DONOR
 // 004b2b80 ?create@Creator@?$FactoryProduct@VRotate@RBX@@VJointInstance@2@$1?sRotate@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@: explicit template instantiation
-#include "util/Object.h"
-#include "v8tree/Instance.h"
 #include "util/RunStateOwner.h"
-#include "reflection/reflection.h"
 #include "util/Object.inl"
 
 extern "C" char g_00846144[]; // INFERRED: unnamed global at 0x00846144 in the original

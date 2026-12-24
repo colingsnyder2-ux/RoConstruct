@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppUnit55CContentTemplates.impl.h"
-#include "util/ContentProvider.h"
 
 struct __declspec(novtable) Thunk_00561320
     : std::_Tree<class std::_Tmap_traits<class RBX::ContentId, struct RBX::ContentProvider::CachedContent,

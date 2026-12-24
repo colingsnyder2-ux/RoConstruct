@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <windows.h>
 #include <boost/thread/exceptions.hpp>
 
 namespace RBX

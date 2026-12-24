@@ -1,14 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <windows.h>
-#include <atlbase.h>
-#include <atlstr.h>
 #include <atlpath.h>
-#include <atlutil.h>
-#include <fstream>
-#include <boost/scoped_ptr.hpp>
 #include "util/FileSystem.h"
 #include "util/ContentProvider.h"
-#include "util/ImageContent.h"
 
 namespace RBX
 {

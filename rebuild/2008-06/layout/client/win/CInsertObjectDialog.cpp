@@ -1,13 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CInsertObjectDialog.h"
-#include "v8tree/Instance.h"
-#include "v8tree/Service.h"
 #include "v8datamodel/DataModel.h"
 #include "reflection/Metadata.h"
 #include "AuthoringSettings.h"
-#include <boost/bind.hpp>
-
-#include <algorithm>
 
 IMPLEMENT_DYNAMIC(CInsertObjectDialog, CDialog)
 

@@ -1,6 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <windows.h>
-#include "AppUnit5F0_2008/RealTime2008.h"
 
 namespace RBX
 {

@@ -1,9 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
-#include <algorithm>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
 
 namespace
 {

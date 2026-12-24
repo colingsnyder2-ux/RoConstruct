@@ -1,30 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
-#include "v8datamodel/BrickColor.h"
-#include <cstdlib>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/shared_ptr.hpp>
-#include "util/Name.h"
 #include "v8datamodel/Accoutrement.h"
-#include "v8datamodel/Tool.h"
 #include "v8datamodel/Flag.h"
 #include "v8datamodel/Seat.h"
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <string>
-#include <algorithm>
-#include <functional>
-#include <memory>
-#include <boost/weak_ptr.hpp>
-#include "util/Object.h"
-#include "reflection/reflection.h"
 #include "util/RunStateOwner.h"
-#include "reflection/function.h"
 #include "reflection/Metadata.h"
 
 namespace RBX

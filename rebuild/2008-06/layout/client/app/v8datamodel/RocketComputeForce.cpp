@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <math.h>
-#include <stddef.h>
 #include <intrin.h>
-#include <utility>
 #include "v8kernel/KernelIndex.h"
 
 namespace boost

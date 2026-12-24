@@ -1,28 +1,11 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <cstddef>
-#include "engine-world/v8world/World.h"
 #include "v8datamodel/PhysicsService.h"
-#include "v8datamodel/PartInstance.h"
-#include "reflection/signal.h"
-#include "v8tree/Service.h"
-#include <boost/thread/once.hpp>
-#include "util/Name.h"
-#include "util/Debug.h"
 #include "stats/Stats.h"
-#include "v8datamodel/DataModel.h"
-#include <boost/thread/mutex.hpp>
 #include "reflection/Metadata.h"
-#include "util/Object.h"
 #include "CRenderSettings.h"
-#include "reflection/reflection.h"
-#include "reflection/property.h"
-#include "reflection/enumconverter.h"
-#include "v8xml/XmlElement.h"
-#include "v8datamodel/JointInstance.h"
 #include "util/Object.inl"
 #include "v8tree/Service.inl"
 #include "v8datamodel/Backpack.h"
-#include "v8datamodel/Hopper.h"
 #include "v8datamodel/Camera.h"
 #include "v8datamodel/DebugSettings.h"
 #include "v8datamodel/Feature.h"
@@ -30,10 +13,8 @@
 #include "v8datamodel/FlagStand.h"
 #include "v8datamodel/FlagStandService.h"
 #include "v8datamodel/GameSettings.h"
-#include "v8datamodel/GlobalSettings.h"
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/Value.h"
-#include "v8datamodel/Sky.h"
 #include "v8datamodel/Lighting2008.h"
 
 namespace boost

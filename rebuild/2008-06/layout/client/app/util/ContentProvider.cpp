@@ -8,26 +8,11 @@ namespace RBX { extern char sContentProvider[]; }
 #define isAsset isAsset() const; bool unitInlineIsAsset
 #define isHttp isHttp() const; bool unitInlineIsHttp
 #include "util/NativeContentProvider.h"
-#include <fstream>
-#include <sstream>
-#include "util/Name.h"
 #include "util/Http.h"
-#include "util/standardout.h"
-#include <algorithm>
 #include <G3D/format.h>
-#include <stdexcept>
-#include "v8xml/XmlSerializer.h"
 #include "v8xml/SerializerV2.h"
-#include <boost/scoped_ptr.hpp>
-#include <istream>
 #include "util/ImageContent.h"
-#include "util/ContentProvider.h"
-#include <boost/thread/once.hpp>
-#include "v8tree/Service.h"
 #include <boost/iostreams/copy.hpp>
-#include "util/ContentRequest.h"
-#include <string>
-#include <typeinfo>
 #undef isAsset
 #undef isHttp
 

@@ -1,8 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: structs below are layout analogs derived from the disassembly offsets.
-#include <G3D/System.h>
-#include "G3D/Array.h"
-#include "G3D/Vector4.h"
 #include "v8datamodel/Camera.h"
 
 namespace RBX

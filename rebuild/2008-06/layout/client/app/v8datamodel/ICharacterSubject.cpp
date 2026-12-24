@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #include "v8datamodel/ICharacterSubject.h"
-#include "v8datamodel/Camera.h"
-#include "v8datamodel/UserController.h"
 #include "v8datamodel/Workspace.h"
 #include "v8world/ContactManager.h"
 #include "v8world/Primitive.h"

@@ -2,10 +2,6 @@
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Camera.h"
 #include "v8datamodel/ScriptMouseCommand.h"
-#include "tool/SurfaceTool.h"
-#include "tool/DecalTool.h"
-#include "v8datamodel/PartInstance.h"
-#include "util/Name.h"
 
 namespace RBX
 {

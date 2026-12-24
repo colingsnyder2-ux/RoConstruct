@@ -8,7 +8,6 @@
 #define TOUCHING_SLEEPING TOUCHING_SLEEPING_ALT
 #define Joint JointAlt
 #define RigidJoint RigidJointAlt
-#include "v8world/Joint.h"
 #include "v8world/RigidJoint.h"
 #undef RigidJoint
 #undef Edge

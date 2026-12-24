@@ -58,8 +58,6 @@ extern "C" void fn_0067cb30(SortElem8* first, SortElem8* last)
 	}
 }
 
-#include <algorithm>
-#include <string>
 #include "G3D/BinaryInput.h"
 
 // INFERRED: 8-byte element ordered by the float at +4 (fld dword [e+4]); the

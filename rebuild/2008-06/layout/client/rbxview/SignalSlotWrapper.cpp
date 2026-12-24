@@ -40,15 +40,9 @@ extern "C" SlotObj* __fastcall fn_004ea490(SlotObj* self, int unusedEdx, const F
 }
 
 // 004eaa40: boost machinery instantiated for the functor whose typeid the binary names here
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
 #include <boost/bind.hpp>
-#include <boost/function.hpp>
 #include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
 #include "ViewNew/PartChunk.h"
-#include "reflection/property.h"
 
 typedef boost::_bi::bind_t<void,
     boost::_mfi::mf1<void, RBX::ViewNew::Texture, RBX::Reflection::PropertyDescriptor const*>,

@@ -1,10 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Sound.h"
-#include "reflection/type.h"
-#include <G3D/Vector2int16.h>
-#include <G3D/Vector3.h>
-#include <G3D/Color3.h>
-#include <G3D/CoordinateFrame.h>
 namespace RBX { namespace Reflection {
 template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
 template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }

@@ -3,16 +3,8 @@
 // RBX::myLess / RBX::BlockTemplate (0x60 bytes: BlockTemplate::getVertices 00648f30 news 0x60) and the
 // std::map<Vector3, BlockTemplate*, myLess> members it instantiates.
 #include "v8world/Block2008.h"
-#include "util/Math.h"
 #include <G3D/AABox.h>
 #include <G3D/CollisionDetection.h>
-#include <functional>
-#include <map>
-#include "v8world/Geometry2008.h"
-#include "util/NormalId.h"
-#include <G3D/Vector2.h>
-#include <G3D/Vector3int16.h>
-#include "v8world/Contact2008.h"
 
 namespace RBX
 {

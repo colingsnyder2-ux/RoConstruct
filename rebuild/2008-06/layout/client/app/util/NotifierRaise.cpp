@@ -1,25 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8tree/Instance.h"
 #include "v8tree/PropertyChanged.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Selection.h"
-#include "v8datamodel/ToolsPart.h"
-#include <vector>
-#include <string>
-#include <memory>
-#include <map>
-#include <set>
-#include <algorithm>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
-#include "util/Events.h"
-#include "v8world/World.h"
-#include "util/RunStateOwner.h"
 #include "v8datamodel/Workspace.h"
 #include "AppUnit558_2008/InstanceDescendantRemoving2008.h"
-#include "v8xml/XmlElement.h"
-#include "v8datamodel/MergeBinder2008.h" // IReferenceBinder (announceID slot 0)
-#include <boost/bind.hpp>
 
 namespace RBX
 {

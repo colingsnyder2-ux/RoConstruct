@@ -2,11 +2,6 @@
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8datamodel/Rocket.h"
 #include "v8datamodel/PartInstance.h"
-#include "util/Math.h"
-#include <math.h>
-#include "util/Object.h"
-#include "v8datamodel/Sky.h"
-#include "v8datamodel/BodyMovers.h"
 #include "v8datamodel/Workspace.h"
 #include "Network/Players.h"
 #include "util/Object.inl"

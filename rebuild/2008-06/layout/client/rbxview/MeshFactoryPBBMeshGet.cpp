@@ -2,8 +2,6 @@
 // INFERRED: layouts guessed from the disassembly; the registry is a singleton with a mutex
 // at +0x10, a hash container at +8/+0xc, and two std::map-like trees at +0x34 and +0x54.
 #include "util/GuidRegistry.h"
-#include <boost/thread/once.hpp> // 00557330 boost::call_once (Boostonce.cpp exact)
-#include <windows.h>
 
 extern "C" void fn_004d9750();
 

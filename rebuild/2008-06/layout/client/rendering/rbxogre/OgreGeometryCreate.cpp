@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef OGRE_NONCLIENT_BUILD
-#include <OgrePrerequisites.h>
 // INFERRED: target inlines explicit math methods but imports AxisAlignedBox destructor; test historical inline policy.
 #pragma push_macro("inline")
 #define inline __forceinline
@@ -8,11 +7,6 @@
 #pragma pop_macro("inline")
 #include "OgreRbx/GeometryCreate2008.h"
 #include <OgreMeshManager.h>
-#include <cmath>
-#include "OgreRbx/RbxSubMesh2008.h"
-#include <OgreHardwareBufferManager.h>
-#include <OgreLogManager.h>
-#include <OgreStringConverter.h>
 
 namespace Ogre
 {

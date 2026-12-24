@@ -8,17 +8,7 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8world/AssemblyLayout.h"
 #include "v8world/Joints2008.h"
-#include "util/Quaternion.h"
-#include "util/Math.h"
 #include "AppUnit49C_2008/Streaming2008.h"
-#include <BitStream.h>
-#include <boost/bind.hpp>
-#include <algorithm>
-#include <set>
-#include <stdexcept>
-#include <string>
-#include "Network/PhysicsReplication.h"
-#include "BitStream.h"
 
 namespace RBX
 {

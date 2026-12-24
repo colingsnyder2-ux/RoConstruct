@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/CylinderMesh.h"
 #include "ViewNew/QuadVolumeFace.h"
-#include <algorithm>
-#include <math.h>
 
 namespace RBX
 {

@@ -1,6 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <algorithm>
-#include <math.h>
 #include "util/HitTestFilter.h"
 #include <G3D/Vector3.h>
 

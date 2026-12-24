@@ -1,23 +1,12 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <winsock2.h>
 #include "util/NativeContentProvider.h"
 #include "ViewNew/PartChunk.h"
-#include "v8tree/Service.h"
 #include "RenderLib/ViewBase2008.h"
 #include "RenderLib/Material2008.h"
-#include "v8datamodel/PartInstance.h"
-#include "RbxGraphics/TextureProxyBase2008.h"
 #include "AppUnit594_2008/TextureIdType2008.h" // Type::singleton<TextureId> = singleton<ContentId> (005978a0)
 #include "v8datamodel/Decal.h"
-#include "script/ThreadRef.h"
 #include "script/ScriptContext.h"
 #include "util/Sound.h"
-#include "util/Utilities.h"
-#include "reflection/type.h"
-#include <exception>
-#include <string>
-#include <typeinfo>
-#include <new>
 #include "reflection/reflection.inl"
 
 namespace RBX

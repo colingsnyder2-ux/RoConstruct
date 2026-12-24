@@ -2,8 +2,6 @@
 // INFERRED: partial recovery. The disassembly was truncated at 0x4e1f64, so the tail of the function is missing.
 // INFERRED: all types are local stand-ins because no header excerpt was available.
 #include "ViewNew/RenderBaseMesh.h"
-#include <stdlib.h>
-#include <math.h>
 
 struct Vec2
 {
