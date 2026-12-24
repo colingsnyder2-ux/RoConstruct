@@ -692,7 +692,6 @@ client_network_ClientStaticValue.cpp.obj
 client_network_SourceNext.cpp.obj
 client_network_CrashReporter.cpp.obj
 client_network_DirectPhysicsReceiverPacket.cpp.obj
-client_network_PlayersFinderFindPlayers.cpp.obj
 client_network_FunctorInst.cpp.obj
 client_network_FunctorManagerManagerManage.cpp.obj
 client_network_BoostFunction1InstancePtr.cpp.obj
