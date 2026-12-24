@@ -1508,3 +1508,13 @@ template class std::_Tree<
 template class std::auto_ptr<RBX::RenderBase::RenderSceneBase>;
 template class std::deque<G3D::Token, std::allocator<G3D::Token> >;
 template boost::slot<boost::function<void(boost::shared_ptr<RBX::Instance>), std::allocator<void> > >::slot(const F&);
+
+typedef G3D::Vector3 (G3D::Vector3::*VectorSubtract)(const G3D::Vector3&) const;
+VectorSubtract keepVectorSubtract = &G3D::Vector3::operator-;
+
+namespace G3D
+{
+
+	typedef Vector3 (Vector3::*VectorSubtract)(const Vector3&) const;
+	VectorSubtract keepVectorSubtract = &Vector3::operator-;
+}

@@ -1,13 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include <G3D/Vector3.h>
 // INFERRED: no headers were provided, so G3D::Vector3 and the table layout are declared locally.
-namespace G3D
-{
-	struct Vector3
-	{
-		float x, y, z;
-		unsigned int hashCode() const; // resolves to ?hashCode@Vector3@G3D@@QBEIXZ
-	};
-}
 
 // INFERRED: value payload is 16 bytes (node +0x10..+0x20), contents unknown.
 struct Vector3HashValue

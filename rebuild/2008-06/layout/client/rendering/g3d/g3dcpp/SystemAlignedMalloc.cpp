@@ -1,6 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <new>
 #include <boost/signals/slot.hpp>
+#include <G3D/System.h>
 
 struct Vec3Node
 {
@@ -66,17 +67,6 @@ extern "C" SlotLike* __fastcall fn_004d96b0(SlotLike* self, int unusedEdx, const
 	    ->reset((boost::signals::detail::slot_base::data_t*)(data));
 	fn_00595840(self, 0);
 	return self;
-}
-
-namespace G3D
-{
-	class System
-	{
-	public:
-		static void* alignedMalloc(unsigned int bytes, unsigned int alignment);
-		static void memset(void* dst, unsigned char value, unsigned int numBytes);
-		static void alignedFree(void* ptr);
-	};
 }
 
 // INFERRED: node layout of a G3D-style hash table node (hash code first, chain link at +0x20)

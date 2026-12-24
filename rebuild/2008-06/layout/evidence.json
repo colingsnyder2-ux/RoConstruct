@@ -12363,7 +12363,9 @@
    "rebuild/2008-06/native-classes/AutoRecover_004e9c50.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_004e9e80.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_004edb20.cpp",
-   "rebuild/2008-06/native-classes/ViewRbxGfxRender2008.cpp"
+   "rebuild/2008-06/native-classes/ViewRbxGfxRender2008.cpp",
+   "rebuild/2008-06/native-classes/Vector3Subtract.cpp",
+   "rebuild/2008-06/gated-sources/layout_n255_client_app_unclassified_G3DVector3Subtract.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
@@ -20876,7 +20878,8 @@
    "rebuild/2008-06/native-classes/AutoRecover_007eef20.cpp",
    "rebuild/2008-06/native-classes/AppUnit504DepthBlur.cpp",
    "rebuild/2008-06/native-classes/AppUnit504EffectSettings.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007efb40.cpp"
+   "rebuild/2008-06/native-classes/AutoRecover_007efb40.cpp",
+   "rebuild/2008-06/native-classes/DepthBlurCtor2008.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -20997,41 +21000,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/G3DVector3Subtract.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n255_client_app_unclassified_G3DVector3Subtract.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// =============================================================================",
-     "// G3DVector3Subtract.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/G3DVector3Subtract.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector3Subtract.cpp": {
-  "source": "rebuild/2008-06/native-classes/Vector3Subtract.cpp",
-  "build": {}
  },
  "rebuild/2008-06/layout/client/rendering/rbxogre/SceneMgrQueuedRenderableVisitor.cpp": {
   "source": "work/native-client/layout/roclib-units/0068b6a0.cpp",
@@ -21861,20 +21829,6 @@
     "text": [
      "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
      "// Authentic Mesh declarations and donor access/lifetime methods, checked against 2008 originals."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/DepthBlurCtor.cpp": {
-  "source": "rebuild/2008-06/native-classes/DepthBlurCtor2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
