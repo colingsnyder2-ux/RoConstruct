@@ -44,3 +44,6 @@ void BoolItemT::writeValue(RBX::Instance* instance, const bool& value)
 }
 
 template bool BoolItemT::emptyValue();
+
+template XItem<int, CXTPPropertyGridItemEnum, RBX::Reflection::EnumPropertyDescriptor>::XItem(
+    const RBX::Reflection::EnumPropertyDescriptor*, CPropGrid*);

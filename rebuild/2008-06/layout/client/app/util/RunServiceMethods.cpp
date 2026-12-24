@@ -6,6 +6,9 @@
 #include "AppUnit5F0_2008/RealTime2008.h"
 #include <algorithm>
 #include <boost/thread/xtime.hpp>
+#include <boost/thread/once.hpp>
+#include "util/Object.inl"
+#include "v8tree/Service.inl"
 
 namespace RBX
 {
@@ -309,4 +312,9 @@ namespace RBX
 		stopRequested = true;
 		stateChangedCondition.notify_all();
 	}
+}
+
+namespace RBX
+{
+	template RunService* ServiceProvider::create<RunService>() const;
 }

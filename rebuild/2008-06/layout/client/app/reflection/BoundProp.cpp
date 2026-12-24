@@ -18,5 +18,8 @@
 #include <G3D/Color3.h>
 #include <G3D/ReferenceCount.h>
 
+template void RBX::Reflection::BoundProp<double, 1>::BoundPropGetSet<RBX::Value<double, RBX::sDoubleValue> >::setValue(
+    RBX::Reflection::DescribedBase*, double const&) const;
+
 template double RBX::Reflection::BoundProp<double,
     1>::BoundPropGetSet<RBX::Value<double, RBX::sDoubleValue> >::getValue(RBX::Reflection::DescribedBase const*) const;

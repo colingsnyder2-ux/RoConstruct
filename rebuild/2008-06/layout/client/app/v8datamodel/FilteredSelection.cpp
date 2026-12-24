@@ -85,3 +85,18 @@ template class std::_Container_base_aux_alloc_real<std::allocator<RBX::ModelInst
 template class std::_Vector_const_iterator<RBX::ModelInstance*, std::allocator<RBX::ModelInstance*> >;
 template class std::_Vector_iterator<RBX::ModelInstance*, std::allocator<RBX::ModelInstance*> >;
 template class std::vector<RBX::ModelInstance*, std::allocator<RBX::ModelInstance*> >;
+
+namespace RBX
+{
+	template<>
+	FilteredSelection<PVInstance>* ServiceProvider::create<FilteredSelection<PVInstance> >(const Instance* context)
+	{
+		while (context)
+		{
+			if (const ServiceProvider* service = dynamic_cast<const ServiceProvider*>(context))
+				return service->create<FilteredSelection<PVInstance> >();
+			context = context->getParent();
+		}
+		return NULL;
+	}
+}

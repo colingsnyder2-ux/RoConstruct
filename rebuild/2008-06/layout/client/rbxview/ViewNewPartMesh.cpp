@@ -6,6 +6,17 @@
 #include "ViewNew/TorsoMesh.h"
 #include "ViewNew/PBBMesh.h"
 #include "ViewNewPartMesh2008/MeshFactoryCache2008.h"
+#include <winsock2.h>
+#include "util/NativeContentProvider.h"
+#include "ViewNew/PartChunk.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/SpecialShape.h"
+#include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/Clothing.h"
+#include "humanoid/Humanoid2008.h"
+#include "ViewNew/BrickMesh.h"
+#include "ViewNew/FileMesh.h"
+#include <cmath>
 
 namespace RBX
 {
@@ -307,3 +318,9 @@ template class std::allocator<std::pair<RBX::ViewNew::MeshFactory<RBX::ViewNew::
     G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh> > >;
 template class std::allocator<std::pair<RBX::ViewNew::MeshFactory<RBX::ViewNew::WedgeMesh, 1>::TextureKey const,
     G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh> > >;
+
+#undef OGRE_NONCLIENT_BUILD
+#define NOMINMAX
+#define NATIVE_HUMANOID2008_DONOR_CONNECTOR
+
+// Pending guard: define to compile the parked draft once blockers 1-5 above are resolved in their owning headers.

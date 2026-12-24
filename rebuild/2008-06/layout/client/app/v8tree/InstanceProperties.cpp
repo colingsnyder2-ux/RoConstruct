@@ -9,6 +9,7 @@
 #include <boost/signals/slot.hpp>
 #include <boost/thread/tss.hpp>
 #include "reflection/signal.h"
+#include "v8tree/Instance.h"
 
 extern "C" const unsigned int g_0084978c[];
 extern "C" const unsigned int g_00849780[];
@@ -83,3 +84,31 @@ void c2770_FunctorInst_00638dd0_1(F g)
 
 #pragma inline_depth()
 #pragma auto_inline(on)
+
+struct ClampedFloatObject
+{
+	char pad[0x14c];
+	float minValue; // +0x14c
+	float value;    // +0x150
+};
+
+// INFERRED: global float upper bound at 0x8163a4
+extern "C" float g_float_008163a4;
+// INFERRED: property descriptor at 0x96d49c, passed to the change notifier
+extern "C" char g_desc_0096d49c[];
+
+// INFERRED: tail-called thiscall helper (property-changed raise) taking a descriptor pointer
+
+extern "C" void __fastcall fn_004490c0(ClampedFloatObject* self, int unusedEdx, float v)
+{
+	float upper = g_float_008163a4;
+	const float* p = (v > self->minValue) ? &v : &self->minValue;
+	if (!(upper > *p))
+		p = &upper;
+	float result = *p;
+	if (self->value != result)
+	{
+		self->value = result;
+		((RBX::Instance*)self)->raisePropertyChanged(*(const RBX::Reflection::PropertyDescriptor*)(g_desc_0096d49c));
+	}
+}

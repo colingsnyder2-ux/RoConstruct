@@ -300,3 +300,8 @@ namespace RBX
 			Widget::render2d(adorn);
 	}
 }
+
+namespace RBX
+{
+	// 005d05d0
+}
