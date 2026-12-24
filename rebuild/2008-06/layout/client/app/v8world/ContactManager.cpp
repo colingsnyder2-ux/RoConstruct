@@ -159,3 +159,22 @@ template class std::_Tree<
 template class std::allocator<RBX::Primitive*>;
 template class std::allocator<std::_Tree_nod<
     std::_Tset_traits<RBX::Primitive*, std::less<RBX::Primitive*>, std::allocator<RBX::Primitive*>, 0> >::_Node*>;
+
+namespace RBX
+{
+	Primitive* ContactManager::getHitLegacy(const G3D::Ray& originDirection, const Primitive* ignorePrim,
+	    const HitTestFilter* filter, G3D::Vector3& hitPointWorld, float& distanceToHit,
+	    const float& maxSearchDepth) const
+	{
+		G3D::Ray searchRay =
+		    G3D::Ray::fromOriginAndDirection(originDirection.origin, originDirection.direction * maxSearchDepth);
+
+		G3D::Array<const Primitive*> ignore;
+		if (ignorePrim)
+			ignore.append(ignorePrim);
+
+		Primitive* hit = getHit(searchRay, &ignore, filter, hitPointWorld, ignoreBool);
+		distanceToHit = hit ? (hitPointWorld - searchRay.origin).length() : 0.0f;
+		return hit;
+	}
+}

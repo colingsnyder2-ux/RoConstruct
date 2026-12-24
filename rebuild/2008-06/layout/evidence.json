@@ -6078,7 +6078,7 @@
    "rebuild/2008-06/native-classes/ViewNewPartConstructor2008.cpp"
   ],
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/partmaterial-profile /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   }
  },
  "rebuild/2008-06/layout/client/app/gui/Button.cpp": {
@@ -7915,7 +7915,7 @@
    "rebuild/2008-06/native-classes/AutoRecover_00656c30.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/creatable-n-params"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/gui/ChatOutput.cpp": {
@@ -9621,7 +9621,7 @@
    "rebuild/2008-06/native-classes/OgreAuto_RBX_MenuSpacer.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/object"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Gyro.cpp": {
@@ -10572,7 +10572,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8world/ContactManager.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/cm /I{headers}/variants/spatial"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -10625,7 +10625,8 @@
   ],
   "sources": [
    "rebuild/2008-06/gated-sources/layout_trim_ContactManager.cpp",
-   "rebuild/2008-06/native-classes/ContactUnit2008Manager.cpp"
+   "rebuild/2008-06/native-classes/ContactUnit2008Manager.cpp",
+   "rebuild/2008-06/native-classes/ContactManagerHitLegacy.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/GlueJoint.cpp": {
@@ -11294,7 +11295,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8world/SpatialHash.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -12742,7 +12743,7 @@
  },
  "rebuild/2008-06/layout/client/app/util/ContentProvider.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/cp"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -13439,20 +13440,6 @@
      "// 00613080 (placeholder func_00613080; GeoPair2008.h): same 95 bytes, but the original schedules the inline",
      "// Body::accumulateForce root +0x10 -> simBody +0x2c loads between the y load and its fchs (0061309e); here they",
      "// follow the third fstp. A named negated local did not move them (batch 44)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/ContactManagerHitLegacy.cpp": {
-  "source": "rebuild/2008-06/native-classes/ContactManagerHitLegacy.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world"
     ]
    }
   ]
@@ -16089,7 +16076,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8kernel/Kernel.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/variants/kernel-stages /I{headers}/variants/reg"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/variants/kernel-stages"
   },
   "notes": [
    {
@@ -17742,7 +17729,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/RunServiceIdleCpu.cpp": {
   "source": "rebuild/2008-06/native-classes/RunServiceIdleCpu.cpp",
   "build": {
-   "flags": "/I{headers}/variants/reg /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": " /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -21607,7 +21594,7 @@
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/GModuleManager.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_ReferenceCount.cpp",
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/variants/pbb-surface-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   }
  },
  "rebuild/2008-06/layout/libraries/boost/libs/regex/src/instances.cpp": {
@@ -23728,7 +23715,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceMethods.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/variants/creatable-n-params"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world"
   },
   "sources": [
    "rebuild/2008-06/native-classes/AppUnit5A0_2008Workspace.cpp",
@@ -24083,7 +24070,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8world/SpatialHashGrid.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -26397,7 +26384,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ExplosionBlast.cpp": {
   "source": "rebuild/2008-06/native-classes/NMX_ExplosionDoBlast.cpp",
   "build": {
-   "flags": "/I{headers}/variants/misc /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": " /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -29788,7 +29775,7 @@
  "rebuild/2008-06/layout/client/app/tool/ToolsArrow.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_tool_GameTool.cpp",
   "build": {
-   "flags": "/I{headers}/variants/selection-iterators /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": " /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
