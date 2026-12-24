@@ -7,6 +7,44 @@
 #include "v8datamodel/FaceInstance.h"
 #include "v8datamodel/Sky.h"
 #include "util/Object.inl"
+#include "Network/Player.h"
+#include "reflection/reflection.inl"
+#include "v8datamodel/DataModel.h"
+#include "tool/ToolsArrow.h"
+#include "StandardVerbs.h"
+#include "Network/Client2008.h"
+#include "v8datamodel/Lighting2008.h"
+#include "SoundChannel/SoundChannel.h"
+#include "v8datamodel/Camera.h"
+#include "util/RunStateOwner.h"
+#include "v8datamodel/FlagStandService.h"
+#include "v8tree/Instance.h"
+#include "Network/Server2008.h"
+#include "Network/ClientProxy2008.h"
+#include <stddef.h>
+#include "v8datamodel/DebrisService.h"
+#include "v8datamodel/ForceField.h"
+#include "v8datamodel/BodyMovers.h"
+#include "v8datamodel/Rocket.h"
+#include "v8datamodel/Seat.h"
+#include "v8datamodel/Sparkles.h"
+#include "v8datamodel/Value.h"
+#include "v8datamodel/DebugSettings.h"
+#include "CRenderSettings.h"
+#include "v8datamodel/Team.h"
+#include "v8datamodel/Selection.h"
+#include "ChatEnter.h"
+#include "Network/Players.h"
+#include "v8datamodel/ModelInstance.h"
+#include "script/Script.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "v8datamodel/BodyColors.h"
+#include "v8datamodel/Clothing.h"
+#include "v8datamodel/SpawnerService.h"
+#include "v8datamodel/JointInstance.h"
+#include "v8datamodel/Visit.h"
+#include "v8datamodel/Decal.h"
+#include "v8datamodel/Message.h"
 
 // INFERRED: the function is the compiler-generated atexit destructor for this
 // static, so I define the static. The destructor body deletes a heap pointer
@@ -120,3 +158,226 @@ template RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance, enum RBX::
 template RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance, enum RBX::NormalId>::EnumPropDescriptor(
     char const*, char const*, RBX::NormalId (RBX::FaceInstance::*)(), void (RBX::FaceInstance::*)(RBX::NormalId const&),
     RBX::Reflection::PropertyDescriptor::Functionality);
+
+namespace RBX
+{
+	template class FactoryProduct<Network::Player, Instance, Network::sPlayer>;
+}
+
+namespace RBX
+{
+	char sArrowTool[] = "Arrow";
+
+}
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Network::Client, RBX::Network::Peer,
+    RBX::Network::sClient>::Creator::create(void) const;
+
+namespace RBX
+{
+	template class FactoryProduct<Lighting, Instance, sLighting>;
+	template class FactoryProduct<Soundscape::SoundChannel, Instance, Soundscape::sSoundChannel>;
+}
+
+namespace RBX
+{
+	template FactoryProduct<Camera, Instance, sCamera>::FactoryProduct();
+	template DescribedCreatable<Camera, Instance, sCamera>::DescribedCreatable();
+	template FactoryProduct<RunService, Instance, sRunService>::FactoryProduct();
+	template DescribedCreatable<RunService, Instance, sRunService>::DescribedCreatable();
+	template FactoryProduct<FlagStandService, Instance, sFlagStandService>::FactoryProduct();
+	template DescribedCreatable<FlagStandService, Instance, sFlagStandService>::DescribedCreatable();
+}
+
+namespace RBX
+{
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator
+	    FactoryProduct<Class, DerivedClass, ClassName>::creator;
+}
+
+// One explicit instantiation per class (getCreator() is public; creator is private): it instantiates that class's creator object, initializer and atexit destructor.
+template const RBX::ICreator& RBX::FactoryProduct<RBX::Soundscape::SoundChannel, RBX::Instance,
+    RBX::Soundscape::sSoundChannel>::getCreator();
+template const RBX::ICreator& RBX::FactoryProduct<RBX::Soundscape::SoundService, RBX::Instance,
+    RBX::Soundscape::sSoundService>::getCreator();
+
+typedef RBX::Creatable<RBX::Instance>::Deleter CreatableInstanceDeleter;
+
+template boost::detail::shared_count::shared_count(RBX::Network::Client*, CreatableInstanceDeleter);     // 0049a0a0
+template boost::detail::shared_count::shared_count(RBX::Network::Server*, CreatableInstanceDeleter);     // 0049a310
+template boost::detail::shared_count::shared_count(RBX::Network::Replicator*, CreatableInstanceDeleter); // 0049e590
+template boost::detail::shared_count::shared_count(
+    RBX::Network::Server::ClientProxy*, CreatableInstanceDeleter); // 004a1be0
+template boost::detail::shared_count::shared_count(RBX::Network::Replicator::ReplicatorStatsItem*,
+    CreatableInstanceDeleter); // 004ac3a0
+
+struct NativeDebrisForceFieldLayout
+{
+	typedef char DebrisQueue[offsetof(RBX::DebrisService, queue) == 0x130 ? 1 : -1];
+	typedef char DebrisMaxItems[offsetof(RBX::DebrisService, maxItems) == 0x150 ? 1 : -1];
+	typedef char DebrisTimer[offsetof(RBX::DebrisService, timer) == 0x154 ? 1 : -1];
+	typedef char ForceFieldRendered[offsetof(RBX::ForceField, rendered) == 0x140 ? 1 : -1];
+	typedef char ForceFieldCycle[offsetof(RBX::ForceField, sparkleCycle) == 0x144 ? 1 : -1];
+};
+
+size_t nativeDebrisServiceSize()
+{
+	return sizeof(RBX::DebrisService);
+}
+
+size_t nativeForceFieldSize()
+{
+	return sizeof(RBX::ForceField);
+}
+
+// The original emits these creators in the units that first create each class.
+template boost::shared_ptr<RBX::DebrisService> RBX::Creatable<RBX::Instance>::create<RBX::DebrisService>();
+template boost::shared_ptr<RBX::ForceField> RBX::Creatable<RBX::Instance>::create<RBX::ForceField>();
+
+static __forceinline void kill_instance(void* self)
+{
+	((RBX::Instance*)self)->RBX::Instance::~Instance();
+}
+
+extern "C" void __fastcall fn_0040a0e0(void* self, int edx)
+{
+	kill_instance(self);
+}
+
+extern "C" void __fastcall fn_005bf0d0(void* self, int edx)
+{
+	kill_instance(self);
+}
+
+extern "C" void __fastcall fn_005d1cb0(void* self)
+{
+	kill_instance(self);
+}
+
+extern "C" void __fastcall fn_005d3bc0(void* self)
+{
+	kill_instance(self);
+}
+
+extern "C" void __fastcall fn_0062ba70(void* self)
+{
+	kill_instance(self);
+}
+
+extern "C" void __fastcall fn_00563b40(void* self, int edx)
+{
+	kill_instance(self);
+}
+
+struct Local_004a9d00
+{
+	void fn_004a9b70();
+};
+
+void Local_004a9d00::fn_004a9b70()
+{
+	kill_instance(this);
+}
+
+struct Local_005640a0
+{
+	void fn_00563b40();
+};
+
+void Local_005640a0::fn_00563b40()
+{
+	kill_instance(this);
+}
+
+#pragma comment(linker, "/alternatename:_fn_0040a0e0=@fn_0040a0e0@8")
+#pragma comment(linker, "/alternatename:_fn_005bf0d0=@fn_005bf0d0@8")
+
+#define CREATOR(C, D, N) template const RBX::ICreator& RBX::FactoryProduct<C, D, N>::getCreator();
+CREATOR(RBX::BodyAngularVelocity, RBX::BodyMover, RBX::sBodyAngularVelocity)
+CREATOR(RBX::Rocket, RBX::BodyMover, RBX::sRocket)
+CREATOR(RBX::ObjectValue, RBX::Instance, RBX::sObjectValue)
+CREATOR(RBX::DebrisService, RBX::Instance, RBX::sDebrisService)
+CREATOR(RBX::Seat, RBX::PartInstance, RBX::sSeat)
+CREATOR(RBX::Sparkles, RBX::Instance, RBX::sSparkles)
+CREATOR(RBX::IntValue, RBX::Instance, RBX::sIntValue)
+CREATOR(RBX::BoolValue, RBX::Instance, RBX::sBoolValue)
+CREATOR(RBX::DoubleValue, RBX::Instance, RBX::sDoubleValue)
+CREATOR(RBX::StringValue, RBX::Instance, RBX::sStringValue)
+CREATOR(RBX::Vector3Value, RBX::Instance, RBX::sVector3Value)
+CREATOR(RBX::CFrameValue, RBX::Instance, RBX::sCFrameValue)
+CREATOR(RBX::Color3Value, RBX::Instance, RBX::sColor3Value)
+CREATOR(RBX::BrickColorValue, RBX::Instance, RBX::sBrickColorValue)
+
+template boost::shared_ptr<RBX::RunService> RBX::Creatable<RBX::Instance>::create<RBX::RunService>();
+template boost::shared_ptr<RBX::DebugSettings> RBX::Creatable<RBX::Instance>::create<RBX::DebugSettings>();
+template boost::shared_ptr<CRenderSettings> RBX::Creatable<RBX::Instance>::create<CRenderSettings>();
+template boost::shared_ptr<RBX::Team> RBX::Creatable<RBX::Instance>::create<RBX::Team>();
+template boost::shared_ptr<RBX::Network::Player> RBX::Creatable<RBX::Instance>::create<RBX::Network::Player>();
+template boost::shared_ptr<RBX::Selection> RBX::Creatable<RBX::Instance>::create<RBX::Selection>();
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RunService, RBX::Instance,
+    RBX::sRunService>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::DebugSettings, RBX::GlobalSettings::Item,
+    RBX::sDebugSettings>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<CRenderSettings, RBX::GlobalSettings::Item,
+    sRenderSettings>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Team, RBX::Instance, RBX::sTeam>::Creator::create()
+    const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Network::Player, RBX::Instance,
+    RBX::Network::sPlayer>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Selection, RBX::Instance,
+    RBX::sSelection>::Creator::create() const;
+
+template class boost::shared_ptr<CRenderSettings>;
+template class boost::shared_ptr<RBX::DebugSettings>;
+template class boost::shared_ptr<RBX::Network::Player>;
+
+template boost::shared_ptr<ChatEnter> RBX::Creatable<RBX::Instance>::create<ChatEnter>();
+template boost::shared_ptr<RBX::Network::Players> RBX::Creatable<RBX::Instance>::create<RBX::Network::Players>();
+template boost::shared_ptr<RBX::ModelInstance> RBX::Creatable<RBX::Instance>::create<RBX::ModelInstance>();
+template boost::shared_ptr<RBX::Script> RBX::Creatable<RBX::Instance>::create<RBX::Script>();
+template boost::shared_ptr<RBX::LocalScript> RBX::Creatable<RBX::Instance>::create<RBX::LocalScript>();
+template boost::shared_ptr<RBX::ChangeHistoryService> RBX::Creatable<RBX::Instance>::create<
+    RBX::ChangeHistoryService>();
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ModelInstance, RBX::PVInstance,
+    RBX::sModel>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Script, RBX::Instance, RBX::sScript>::Creator::create()
+    const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalScript, RBX::Script,
+    RBX::sLocalScript>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ChangeHistoryService, RBX::Instance,
+    RBX::sChangeHistoryService>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyAngularVelocity, RBX::BodyMover,
+    RBX::sBodyAngularVelocity>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyColors, RBX::CharacterAppearance,
+    RBX::sBodyColors>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyForce, RBX::BodyMover,
+    RBX::sBodyForce>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyThrust, RBX::BodyMover,
+    RBX::sBodyThrust>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyVelocity, RBX::BodyMover,
+    RBX::sBodyVelocity>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::MotorFeature, RBX::Feature,
+    RBX::sMotorFeature>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ShirtGraphic, RBX::CharacterAppearance,
+    RBX::sShirtGraphic>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Skin, RBX::CharacterAppearance,
+    RBX::sSkin>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::SpawnerService, RBX::Instance,
+    RBX::sSpawnerService>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::VelocityMotor, RBX::JointInstance,
+    RBX::sVelocityMotor>::Creator::create() const;
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Visit, RBX::Instance, RBX::sVisit>::Creator::create()
+    const;
+
+template class boost::shared_ptr<ChatEnter>;
+template class boost::shared_ptr<RBX::LocalScript>;
+template class boost::shared_ptr<RBX::Network::Players>;
+template class boost::shared_ptr<RBX::Script>;
+
+#define CREATOR(C, D, N) template const RBX::ICreator& RBX::FactoryProduct<C, D, N>::getCreator();
+CREATOR(RBX::Decal, RBX::FaceInstance, RBX::sDecal)
+CREATOR(RBX::Texture, RBX::Decal, RBX::sTexture)
+CREATOR(RBX::Message, RBX::Instance, RBX::sMessage)
