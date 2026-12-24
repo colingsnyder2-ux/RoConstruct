@@ -227,3 +227,8 @@ namespace RBX
 
 	int environmentalThrottleMode;
 }
+
+namespace RBX
+{
+const int Constants::worldStepsPerSec() {return 240;}
+}

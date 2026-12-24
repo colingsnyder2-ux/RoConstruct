@@ -57,7 +57,7 @@ namespace RBX
 
 	struct Constants
 	{
-		static int worldStepsPerSec();
+		static const int worldStepsPerSec();
 		static int worldStepsPerUiStep();
 		static float worldDt();
 	};

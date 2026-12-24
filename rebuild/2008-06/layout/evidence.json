@@ -10767,7 +10767,8 @@
    "rebuild/2008-06/native-classes/ConstantsJoint.cpp",
    "rebuild/2008-06/native-classes/ConstantsUiDt.cpp",
    "rebuild/2008-06/native-classes/ConstantsKernelDt.cpp",
-   "rebuild/2008-06/native-classes/ConstantsRunPath.cpp"
+   "rebuild/2008-06/native-classes/ConstantsRunPath.cpp",
+   "rebuild/2008-06/native-classes/Q3_WorldStepsPerSec.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -18221,7 +18222,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Camera.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n252_client_app_v8datamodel_Camera.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
@@ -18249,6 +18249,10 @@
      "// ============================================================================="
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_n252_client_app_v8datamodel_Camera.cpp",
+   "rebuild/2008-06/native-classes/CameraMoveWithKeys.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/Sound_2.cpp": {
@@ -19535,32 +19539,6 @@
      "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
      "// rebuild/2008-06/layout/evidence.json.",
      "// ============================================================================="
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/CameraMoveWithKeys.cpp": {
-  "source": "rebuild/2008-06/native-classes/CameraMoveWithKeys.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /U_RELEASEASSERT /I{headers}/variants/adorn"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /U_RELEASEASSERT /I{headers}/variants/adorn",
-     "// 2008-06 native RBX::Camera::moveWithKeys(const MovementKeys&, int) 005ce6e0 (640 B), inactive recovery.",
-     "// Scratch Camera.h (native-headers/variants/adorn/v8datamodel/Camera.h) only turns `private:` into `public:`.",
-     "// Body: any key held -> speed 2 / 4 (count > 0x3c) / 8 (count > 0x78); the camera coordinate frame moves along its look and",
-     "// right vectors (up|w forward, down|s back, right|d right, left|a left); the camera type is forced to FIXED (setCameraType",
-     "// inline), the goal takes the frame (cameraGoal +0x174), goalToCamera 005cdf70, and the focus becomes translation + look * 20",
-     "// (setCameraFocus 005cdf00)."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 00979ab0 (defined in Camera.cpp)"
     ]
    }
   ]
@@ -22716,13 +22694,6 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Camera_getCameraOwner.cpp": {
-  "source": "work/native-client/layout/roclib-units/005cbf50.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/createPartMaterial.cpp": {
@@ -29616,22 +29587,6 @@
      "// v8tree/Service.h and util/Object.h declare these templates without bodies; the definitions below are the ones",
      "// native-classes/ServiceProvider.cpp (find / create / getClassIndex / className) and AppUnit588_2008RootInstance.cpp",
      "// (the const Instance* forms) use."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8kernel/Constants_worldStepsPerSec.cpp": {
-  "source": "rebuild/2008-06/native-classes/Q3_WorldStepsPerSec.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native RBX::Constants::worldStepsPerSec 006492e0 (mov eax, 0xf0; ret). Standalone declaration: the core",
-     "// Constants2008.h keeps the donor-only statics commented out. INFERRED: 240 from the binary's immediate."
     ]
    }
   ]
