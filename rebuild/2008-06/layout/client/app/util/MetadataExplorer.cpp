@@ -1,4 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "util/Events.h"
 #include "reflection/Metadata.h"
 #include "reflection/reflection.inl"
 
@@ -52,5 +53,21 @@ namespace RBX
 				return dynamic_cast<const Members*>(child) != NULL;
 			}
 		}
+	}
+}
+
+namespace RBX
+{
+	void RaiseRange::removeIndex(size_t removed)
+	{
+		RaiseRange* range = this;
+		do
+		{
+			if (range->upper > removed)
+				--range->upper;
+			if (range->index >= removed)
+				--range->index;
+			range = range->previous;
+		} while (range);
 	}
 }

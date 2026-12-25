@@ -11,6 +11,7 @@
 #include "v8datamodel/Selection.h"
 #include "tool/DecalTool.h"
 #include "v8datamodel/UserController.h"
+#include "v8datamodel/Stats.h"
 
 namespace RBX
 {
@@ -693,4 +694,39 @@ namespace RBX
 		}
 	}
 #endif // NATIVE_WORKSPACE_STATSCREATE_PENDING
+}
+
+namespace RBX
+{
+	namespace Stats
+	{
+		template<>
+		Item* Item::createChildItem<float>(const char* name, boost::function0<float> f)
+		{
+			boost::shared_ptr<Instance> item =
+			    Creatable<Instance>::create<TypedStatsItem<float>, boost::function0<float> >(f);
+			Instance* p = item.get();
+			{
+				std::string s(name);
+				p->setName(s);
+			}
+			p->setParent(this);
+			return static_cast<Item*>(p);
+		}
+
+		template<>
+		Item* Item::createChildItem<double>(const char* name, boost::function0<double> f)
+		{
+			boost::shared_ptr<Instance> item =
+			    Creatable<Instance>::create<TypedStatsItem<double>, boost::function0<double> >(f);
+			Instance* p = item.get();
+			{
+				std::string s(name);
+				p->setName(s);
+			}
+			p->setParent(this);
+			return static_cast<Item*>(p);
+		}
+
+	}
 }

@@ -16,6 +16,11 @@
 #include "tool/DecalTool.h"
 #include "tool/SurfaceTools.h"
 #include "tool/FlatTool.h"
+#include "tool/BasicMouseTools.h"
+#include "tool/PartDragTool.h"
+#include "tool/DragTool.h"
+#include "v8datamodel/Explosion.h"
+#include "humanoid/Humanoid2008.h"
 
 namespace RBX
 {
@@ -515,4 +520,300 @@ namespace RBX
 		surface->getPartInstance()->join();
 	}
 
+}
+
+namespace RBX
+{
+	char sCloneTool[] = "Clone";
+
+	CloneTool::CloneTool(Workspace* workspace) : Named<MouseCommand, sCloneTool>(workspace) {}
+
+	MouseCommand* CloneTool::isSticky() const
+	{
+		return new CloneTool(workspace);
+	}
+
+	void CloneTool::onMouseIdle(const UIEvent& input)
+	{
+		partInstance = shared_from(getUnlockedPartByLocalCharacter(input));
+	}
+
+	const std::string CloneTool::getCursorName() const
+	{
+		if (partInstance)
+			return "CloneOverCursor";
+		return "CloneCursor";
+	}
+
+	MouseCommand* CloneTool::onMouseDown(const UIEvent& input)
+	{
+		if (partInstance)
+		{
+			partInstance->getCoordinateFrame();
+			boost::shared_ptr<PartInstance> part = boost::static_pointer_cast<PartInstance>(partInstance->clone());
+			std::vector<boost::shared_ptr<Instance> > instances;
+			instances.push_back(part);
+			workspace->insertInstances(instances, workspace, INSERT_TO_TREE, SUPPRESS_PROMPTS);
+			ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(PING_SOUND);
+			return (new PartDragTool(
+			            part.get(), part->getCoordinateFrame().translation, workspace, boost::shared_ptr<Instance>()))
+			    ->onMouseDown(input);
+		}
+		return NULL;
+	}
+
+}
+
+namespace RBX
+{
+	char sGrabTool[] = "Grab";
+
+	GrabTool::GrabTool(Workspace* workspace) : Named<MouseCommand, sGrabTool>(workspace), cursor("ArrowCursor") {}
+
+	GrabTool::~GrabTool() {}
+
+	void GrabTool::onMouseIdle(const UIEvent& input)
+	{
+		onMouseHover(input);
+	}
+
+	void GrabTool::onMouseHover(const UIEvent& input)
+	{
+		PartInstance* part = getUnlockedPartByLocalCharacter(input);
+		if (!part)
+			cursor = "ArrowFarCursor";
+		else if (part->getPartLocked())
+			cursor = "ArrowCursor";
+		else
+			cursor = "DragCursor";
+	}
+
+	MouseCommand* GrabTool::onMouseDown(const UIEvent& input)
+	{
+		G3D::Vector3 point;
+		PartInstance* part = getUnlockedPartByLocalCharacter(input, point);
+		if (part)
+		{
+			std::vector<Instance*> dragInstances;
+			dragInstances.push_back(getTopSelectable3d(part));
+			return DragTool::onMouseDown(part, point, dragInstances, input, workspace, boost::shared_ptr<Instance>());
+		}
+		return NULL;
+	}
+
+	MouseCommand* GrabTool::isSticky() const
+	{
+		return new GrabTool(workspace);
+	}
+
+}
+
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Instance*> >;
+template class std::_Vector_const_iterator<RBX::Instance*, std::allocator<RBX::Instance*> >;
+template class std::_Vector_iterator<RBX::Instance*, std::allocator<RBX::Instance*> >;
+
+namespace RBX
+{
+	char sHammerTool[] = "Hammer";
+
+	void HammerTool::onMouseIdle(const UIEvent& input)
+	{
+		partInstance = shared_from(getUnlockedPartByLocalCharacter(input));
+	}
+
+	void HammerTool::render3dAdorn(Adorn* adorn)
+	{
+		if (partInstance)
+			partInstance->render3dSelect(adorn, static_cast<SelectState>(1));
+	}
+
+	const std::string HammerTool::getCursorName() const
+	{
+		return partInstance ? "HammerOverCursor" : "HammerCursor";
+	}
+
+	MouseCommand* HammerTool::isSticky() const
+	{
+		return new HammerTool(workspace);
+	}
+
+	MouseCommand* HammerTool::onMouseDown(const UIEvent&)
+	{
+		if (partInstance)
+		{
+			boost::shared_ptr<Explosion> explosion = Creatable<Instance>::create<Explosion>();
+			Explosion::propPosition.setValue(explosion.get(), partInstance->getCoordinateFrame().translation);
+			Explosion::propBlastPressure.setValue(explosion.get(), 0.0f);
+			explosion->setParent(workspace);
+			partInstance->setParent(NULL);
+			ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(BOMB_SOUND);
+		}
+		return NULL;
+	}
+
+}
+
+template class RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3>;
+template class RBX::Reflection::TypedPropertyDescriptor<float>;
+template class boost::shared_ptr<RBX::Explosion>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3>::GetSet>;
+template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<float>::GetSet>;
+
+namespace RBX
+{
+	char sLaserTool[] = "Laser";
+
+	const std::string LaserTool::getCursorName() const
+	{
+		return "GunCursor";
+	}
+
+	MouseCommand* LaserTool::isSticky() const
+	{
+		return new LaserTool(workspace);
+	}
+
+	void LaserTool::render3dAdorn(Adorn* adorn)
+	{
+		if (frames > 0)
+		{
+			--frames;
+			adorn->setObjectToWorldMatrix(G3D::CoordinateFrame());
+			G3D::Color4 color(G3D::Color3::red(), 1.0f);
+			adorn->lineSegment(G3D::LineSegment::fromTwoPoints(origin, target), color, 5.0f);
+		}
+	}
+
+	MouseCommand* LaserTool::onMouseDown(const UIEvent& input)
+	{
+		PartInstance* torso = Humanoid::getLocalHeadFromContext(workspace);
+		if (torso)
+		{
+			origin = torso->getCoordinateFrame().translation;
+			G3D::Vector3 hit(0, 0, 0);
+			PartInstance* part = getPart(input, NULL, hit);
+			if (part)
+			{
+				boost::shared_ptr<Explosion> explosion = Creatable<Instance>::create<Explosion>();
+				Explosion::propPosition.setValue(explosion.get(), hit);
+				Explosion::propBlastPressure.setValue(explosion.get(), 0.0f);
+				explosion->setParent(workspace);
+				if (!part->getPartLocked())
+					part->remove();
+				ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(SNAP_SOUND);
+			}
+			frames = 4;
+		}
+		return this;
+	}
+
+}
+
+namespace RBX
+{
+	void ResizeTool::capturedDrag(int axisDelta)
+	{
+		if (!targetPV.expired())
+		{
+			PartInstance* part = static_cast<PartInstance*>(targetPV.lock().get());
+			part->destroyJoints();
+			if (part->resize(localNormalId, axisDelta))
+				ServiceProvider::create<Soundscape::SoundService>(static_cast<Instance*>(workspace))
+				    ->playSound(CLICK_SOUND);
+			part->join();
+		}
+	}
+
+	char sResizeTool[] = "Resize";
+
+	ResizeTool::ResizeTool(Workspace* w)
+	    : Named<ArrowToolBase, sResizeTool>(w),
+	      overHandle(false),
+	      moveAxis(0),
+	      movePerp(0)
+	{
+	}
+
+	void recordCameraHistory(const char*, const Instance*);
+
+	MouseCommand* ResizeTool::onMouseUp(const UIEvent&)
+	{
+		if (captured())
+		{
+			releaseCapture();
+			if (!targetPV.expired())
+			{
+				recordCameraHistory(getName().c_str(), workspace);
+				workspace->getDataState().setDirty(true);
+			}
+		}
+		return NULL;
+	}
+}
+
+template class boost::shared_ptr<RBX::PVInstance>;
+template class boost::weak_ptr<RBX::PVInstance>;
+
+namespace RBX
+{
+	void ShootTool::shoot(const UIEvent& input)
+	{
+		remaining = delay;
+		PartInstance* head = Humanoid::getLocalHeadFromContext(workspace);
+		if (head)
+		{
+			if (!projectile)
+				projectile = createProjectile();
+			// 0063e890 calls the release-shape shared_polymorphic_downcast wrapper.
+			boost::shared_ptr<PartInstance> part =
+			    boost::shared_polymorphic_downcast<PartInstance>(projectile->clone());
+			part->setParent(workspace);
+			part->getPrimitive()->setPV(launch(input, head->getCoordinateFrame()));
+			ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(
+			    static_cast<SoundType>(getShootSound()));
+		}
+	}
+
+	char sSlingshotTool[] = "Slingshot";
+
+	ShootTool::ShootTool(Workspace* w, bool enabled, int delay)
+	    : MouseCommand(w),
+	      enabled(enabled),
+	      delay(delay),
+	      remaining(0)
+	{
+	}
+}
+
+namespace RBX
+{
+	char sRocketTool[] = "Rocket";
+
+	MouseCommand* RocketTool::isSticky() const
+	{
+		return new RocketTool(workspace);
+	}
+
+	int RocketTool::getShootSound()
+	{
+		return 8;
+	}
+
+	boost::shared_ptr<PartInstance> RocketTool::createProjectile()
+	{
+		std::vector<boost::shared_ptr<Instance> > result;
+		ServiceProvider::create<ContentProvider>(workspace)->load(ContentId::fromAssets("Fonts\\Rocket.rbxm"), result);
+		return boost::shared_static_cast<PartInstance>(result.front());
+	}
+}
+
+namespace RBX
+{
+	boost::shared_ptr<PartInstance> SlingshotTool::createProjectile()
+	{
+		std::vector<boost::shared_ptr<Instance> > result;
+		ServiceProvider::create<ContentProvider>(workspace)->load(
+		    ContentId::fromAssets("Fonts\\SlingshotPellet.rbxm"), result);
+		return boost::shared_static_cast<PartInstance>(result.front());
+	}
 }

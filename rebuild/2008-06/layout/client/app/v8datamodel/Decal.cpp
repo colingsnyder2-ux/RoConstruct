@@ -8,6 +8,7 @@
 #include "script/ScriptContext.h"
 #include "util/Sound.h"
 #include "reflection/reflection.inl"
+#include "util/TextureId.h"
 
 namespace RBX
 {
@@ -262,6 +263,23 @@ namespace RBX
 			{
 			}
 			return material;
+		}
+	}
+}
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<>
+		TextureId& Value::convert<TextureId>()
+		{
+			if (isType<std::string>())
+			{
+				value = TextureId(boost::any_cast<std::string>(value));
+				_type = &Type::singleton<ContentId>();
+			}
+			return genericConvert<TextureId>();
 		}
 	}
 }
