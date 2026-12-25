@@ -437,7 +437,7 @@ void ObjectBridge::on_newindex(boost::shared_ptr<DescribedBase>& object, const c
 			{
 				if (!instance->canSetParent(parent.get()))
 					StandardOut::singleton()->print(MESSAGE_WARNING, "%s should not be a child of %s",
-					    instance->getName().c_str(), parent->getName().c_str());
+					    instance->getFullName().c_str(), parent->getFullName().c_str());
 
 				instance->setParent2(parent);
 			}

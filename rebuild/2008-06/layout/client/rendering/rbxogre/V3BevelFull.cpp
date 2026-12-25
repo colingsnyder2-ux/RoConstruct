@@ -17,10 +17,10 @@ void recoveredMeshFace(const G3D::Vector3& size,float inset,RBX::View::RenderSur
 	Vector2 step(0,0),origin(0,0);
 	switch(surface) {
 		case 0: origin=flatTextureOrigin;step=half.xy()*2.0f;break;
-		case 1: step=Vector2(2,2);origin.y=5.0f/6.0f;break;
-		case 2: step=Vector2(2,2);origin.y=2.0f/3.0f;break;
 		case 3: step=Vector2(2,4);break;
 		case 4: step=Vector2(2,4);origin.y=1.0f/3.0f;break;
+		case 2: step=Vector2(2,2);origin.y=2.0f/3.0f;break;
+		case 1: step=Vector2(2,2);origin.y=5.0f/6.0f;break;
 	}
 	origin.x+=color*(1.0f/32.0f);
 	static Vector2 first(0,0);

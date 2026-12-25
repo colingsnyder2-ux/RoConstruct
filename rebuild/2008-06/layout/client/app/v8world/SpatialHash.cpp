@@ -544,6 +544,21 @@ namespace RBX
 	{
 		while (p->spatialNodes != NULL)
 			destroyNode(p->spatialNodes);
+
+		// 0065aac0: the box becomes empty and every pair the primitive still has is released
+		p->oldSpatialMin = Vector3int32(0x7fffffff, 0x7fffffff, 0x7fffffff);
+		p->oldSpatialMax = Vector3int32(-0x7fffffff, -0x7fffffff, -0x7fffffff);
+
+		extraNodes.clear();
+		Contact* contact = p->getFirstContact();
+		while (contact)
+		{
+			Primitive* other = contact->otherPrimitive(p);
+			contact = p->getNextContact(contact);
+			extraNodes.append(other);
+		}
+		for (int i = 0; i < extraNodes.size(); ++i)
+			contactManager->onReleasePair(p, extraNodes[i]);
 	}
 
 	void SpatialHash::getPrimitivesAtGrid(int level, const Vector3int32& grid, G3D::Array<Primitive*>& found)

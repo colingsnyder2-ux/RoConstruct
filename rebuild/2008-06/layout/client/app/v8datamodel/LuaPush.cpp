@@ -3,6 +3,7 @@
 #include "LuaBridge2008/LuaEnumBridge2008.h"
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Value.h"
+#include "script/ThreadRef.h"
 
 namespace RBX
 {
@@ -13,14 +14,14 @@ namespace RBX
 			if (value.isVoid())
 				return 0;
 
-			if (value.isType<bool>())
-			{
-				lua_pushboolean(L, value.cast<bool>() ? 1 : 0);
-				return 1;
-			}
 			if (value.isType<int>())
 			{
 				lua_pushinteger(L, value.cast<int>());
+				return 1;
+			}
+			if (value.isType<bool>())
+			{
+				lua_pushboolean(L, value.cast<bool>());
 				return 1;
 			}
 			if (value.isType<float>())
@@ -33,52 +34,63 @@ namespace RBX
 				lua_pushnumber(L, value.cast<double>());
 				return 1;
 			}
+			if (value.isType<FunctionRef>())
+			{
+				lua_pushfunction(L, value.cast<const FunctionRef&>());
+				return 1;
+			}
 			if (value.isType<std::string>())
 			{
-				const std::string& s = value.cast<std::string>();
-				lua_pushlstring(L, s.c_str(), s.size());
-				return 1;
-			}
-			if (value.isType<ContentId>())
-			{
-				const std::string& s = value.cast<ContentId>().toString();
-				lua_pushlstring(L, s.c_str(), s.size());
-				return 1;
-			}
-			if (value.isType<boost::shared_ptr<Instance> >())
-			{
-				ObjectBridge::push(L, value.cast<boost::shared_ptr<Instance> >());
-				return 1;
-			}
-			if (value.isType<boost::shared_ptr<Reflection::DescribedBase> >())
-			{
-				ObjectBridge::push(L, value.cast<boost::shared_ptr<Reflection::DescribedBase> >());
+				lua_pushstring(L, value.cast<const std::string&>().c_str());
 				return 1;
 			}
 			if (value.isType<G3D::Vector3>())
 			{
-				Vector3Bridge::pushVector3(L, value.cast<G3D::Vector3>());
+				Vector3Bridge::pushVector3(L, value.cast<const G3D::Vector3&>());
 				return 1;
 			}
 			if (value.isType<G3D::CoordinateFrame>())
 			{
-				CoordinateFrameBridge::pushCoordinateFrame(L, value.cast<G3D::CoordinateFrame>());
+				CoordinateFrameBridge::pushCoordinateFrame(L, value.cast<const G3D::CoordinateFrame&>());
 				return 1;
 			}
 			if (value.isType<G3D::Color3>())
 			{
-				Color3Bridge::pushColor3(L, value.cast<G3D::Color3>());
+				Color3Bridge::pushColor3(L, value.cast<const G3D::Color3&>());
 				return 1;
 			}
 			if (value.isType<BrickColor>())
 			{
-				BrickColorBridge::pushNewObject(L, value.cast<BrickColor>());
+				BrickColorBridge::pushNewObject(L, value.cast<const BrickColor&>());
 				return 1;
 			}
-			if (value.isType<const Reflection::EnumDescriptor::Item*>())
+			if (value.isType<ContentId>())
 			{
-				EnumItem::push(L, value.cast<const Reflection::EnumDescriptor::Item*>());
+				lua_pushstring(L, value.cast<const ContentId&>().toString().c_str());
 				return 1;
+			}
+			if (value.isType<boost::shared_ptr<Instance> >())
+			{
+				ObjectBridge::push(L, value.cast<const boost::shared_ptr<Instance> &>());
+				return 1;
+			}
+			if (value.isType<boost::shared_ptr<Reflection::DescribedBase> >())
+			{
+				ObjectBridge::push(L, value.cast<const boost::shared_ptr<Reflection::DescribedBase> &>());
+				return 1;
+			}
+			if (value.isType<Reflection::ValueCollection>())
+			{
+				const Reflection::ValueCollection& v = value.cast<const Reflection::ValueCollection&>();
+				return pushTable(v.begin(), v.end(), L);
+			}
+			if (value.isType<Reflection::Tuple>())
+			{
+				const Reflection::Tuple& tuple = value.cast<const Reflection::Tuple&>();
+				int count = 0;
+				for (Reflection::ValueCollection::const_iterator it = tuple.values.begin(), end = tuple.values.end(); it != end; ++it)
+					count += push(*it, L);
+				return count;
 			}
 			if (value.isType<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >())
 			{
@@ -98,19 +110,7 @@ namespace RBX
 				}
 				return 1;
 			}
-			if (value.isType<boost::shared_ptr<const std::vector<Reflection::Value> > >())
-			{
-				boost::shared_ptr<const std::vector<Reflection::Value> > v =
-				    value.cast<boost::shared_ptr<const std::vector<Reflection::Value> > >();
-				if (!v)
-				{
-					lua_createtable(L, 0, 0);
-					return 1;
-				}
-				return pushTable(v->begin(), v->end(), L);
-			}
-			lua_pushnil(L);
-			return 1;
+			return 0;
 		}
 
 	} // namespace Lua
@@ -184,7 +184,7 @@ extern "C" void* __cdecl stopgap_null_mesh_ref(void* sret, const G3D::Vector3& s
 }
 
 // INFERRED: flat face UV origin in 32-column brick palette texture (used by V2_bevelPlain / V2_bevelFull)
-extern const G3D::Vector2 flatTextureOrigin(0.015625f, 0.0f);
+extern const G3D::Vector2 flatTextureOrigin(0.015625f, 8.0f / 9.0f);
 
 extern "C" void __fastcall fn_0054ad30(void*, void*) {}
 

@@ -135,9 +135,9 @@ void BinaryOutput::reallocBuffer(size_t bytes, size_t oldBufferLen) {
 
 void BinaryOutput::reserveBytesWhenOutOfMemory(size_t bytes) {
     if (filename == "<memory>") {
-        throw "Out of memory while writing to memory in BinaryOutput (no RAM left).";
+        throw std::exception("Out of memory while writing to memory in BinaryOutput (no RAM left).");
     } else if ((int)bytes > (int)maxBufferLen) {
-        throw "Out of memory while writing to disk in BinaryOutput (could not create a large enough buffer).";
+        throw std::exception("Out of memory while writing to disk in BinaryOutput (could not create a large enough buffer).");
     } else {
 
         // Dump the contents to disk.  In order to enable seeking backwards,
@@ -247,7 +247,7 @@ void BinaryOutput::setEndian(G3DEndian fileEndian) {
 
 void BinaryOutput::compress() {
     if (alreadyWritten > 0) {
-        throw "Cannot compress huge files (part of this file has already been written to disk).";
+        throw std::exception("Cannot compress huge files (part of this file has already been written to disk).");
     }
 
     // Old buffer size

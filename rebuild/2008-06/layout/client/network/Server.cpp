@@ -37,7 +37,8 @@ namespace RBX
 		PluginReceiveResult Server::ClientProxy::OnReceive(RakPeerInterface* peer, Packet* packet)
 		{
 			const SystemAddress& systemAddress = packet->systemAddress;
-			if (systemAddress == remotePlayerId)
+			// 004a2c20 calls operator!= (004a9850): packets from another address are only passed on
+			if (systemAddress != remotePlayerId)
 				return Replicator::OnReceive(peer, packet);
 
 			switch (packet->data[0])
@@ -81,6 +82,9 @@ namespace RBX
 			}
 
 			default:
+#ifndef __EMSCRIPTEN__
+				return Replicator::OnReceive(peer, packet);
+#else
 				// BROWSER DEVIATION: a malformed packet used to crash the whole server
 				// (reportNullBinding's intentional null write). Drop this connection only.
 				try
@@ -93,6 +97,7 @@ namespace RBX
 					    MESSAGE_ERROR, "Replicator::ClientProxy::OnReceive packet %d: %s", packet->data[0], e.what());
 					return RR_STOP_PROCESSING_AND_DEALLOCATE;
 				}
+#endif
 			}
 		}
 	}
