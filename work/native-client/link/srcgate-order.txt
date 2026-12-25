@@ -80,7 +80,6 @@ client_rendering_renderlib_Chunk.cpp.obj
 client_rendering_renderlib_MeshAlg.cpp.obj
 client_app_v8datamodel_TmplMachineryIntTrees.cpp.obj
 client_app_v8tree_Instance.cpp.obj
-client_app_v8datamodel_EnumPropDescriptorCRenderSettingsMethods.cpp.obj
 client_app_v8kernel_RenderBaseIsFiniteIsReasonable.cpp.obj
 client_network_PhysicsSender.cpp.obj
 client_app_util_DerivedException.cpp.obj
@@ -146,7 +145,6 @@ client_app_v8datamodel_BrickColor.cpp.obj
 libraries_jpeg_jerror.cpp.obj
 client_app_v8datamodel_ValueCtorVariants.cpp.obj
 client_app_v8datamodel_Value.cpp.obj
-client_app_v8datamodel_EnumDescriptorsCRenderSettings.cpp.obj
 client_app_v8datamodel_WorkspaceFactory.cpp.obj
 client_app_v8datamodel_SetPixel.cpp.obj
 client_rendering_g3d_glg3dcpp_GLCaps.cpp.obj
@@ -219,7 +217,6 @@ libraries_boost_libs_date_time_src_gregorian_greg_month.cpp.obj
 libraries_boost_libs_filesystem_src_operations.cpp.obj
 client_win_CMainFrameIcons.cpp.obj
 client_win_CObjectBrowserOnSize.cpp.obj
-client_app_v8tree_CRenderSettingsSingletonState.cpp.obj
 client_win_CRobloxWndSetDataModelSetDocument.cpp.obj
 client_win_CRobloxWndInitRbxGfxRenderer.cpp.obj
 client_win_CScriptEditor.cpp.obj
@@ -278,14 +275,12 @@ client_win_ComGuids.cpp.obj
 client_app_script_BridgeOnNewindex.cpp.obj
 client_app_reflection_TreeMethods.cpp.obj
 client_app_reflection_RefPropDescriptorMethods.cpp.obj
-client_app_tool_FindRayQuery.cpp.obj
 client_app_v8datamodel_HolderMethods.cpp.obj
 client_app_v8datamodel_DestroyStringImpl.cpp.obj
 client_rendering_rbxogre_VideoMemoryData.cpp.obj
 client_rbxview_PartUpdateMesh.cpp.obj
 client_network_raknet30_source_PluginInterface_ctor.cpp.obj
 libraries_scintilla_CTempBufferMethods.cpp.obj
-client_app_v8datamodel_RunServiceDescriptor.cpp.obj
 client_app_reflection_ReflectionRegistry.cpp.obj
 client_app_v8datamodel_ReflectionTypeSingletonLeftovers.cpp.obj
 client_rbxview_RegionRendererRender.cpp.obj
@@ -348,12 +343,10 @@ client_app_util_Quaternion.cpp.obj
 client_app_util_RBXLDraw2LuaLDrawModel.cpp.obj
 client_app_util_RaiseRange.cpp.obj
 client_app_util_Rect.cpp.obj
-client_app_util_RunServiceTemplates.cpp.obj
 client_app_util_Sound.cpp.obj
 client_app_util_SoundReflection.cpp.obj
 client_app_util_Sound_2.cpp.obj
 client_app_v8datamodel_Sparkles.cpp.obj
-client_app_util_ThreadName.cpp.obj
 client_app_util_ContentId.cpp.obj
 client_app_util_Timer.cpp.obj
 client_app_util_UserInputBase.cpp.obj
