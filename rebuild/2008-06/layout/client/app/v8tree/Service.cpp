@@ -6,6 +6,14 @@
 #include "v8datamodel/Backpack.h"
 #include "v8datamodel/TimerService.h"
 #include "reflection/reflection.inl"
+#include "v8datamodel/FlagStandService.h"
+#include "v8datamodel/GeometryService.h"
+#include "v8datamodel/Lighting2008.h"
+#include "v8datamodel/Workspace.h"
+#include "v8tree/Service.inl"
+#include "v8datamodel/DebrisService.h"
+#include "v8datamodel/SpawnerService.h"
+#include "util/Object.inl"
 
 boost::shared_ptr<RBX::Instance> RBX::ServiceProvider::findServiceByClassName(const Name& name) const
 {
@@ -175,3 +183,39 @@ template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::Brick
 template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<bool>::GetSet>;
 template class std::deque<boost::function<void __cdecl(void), std::allocator<void> >,
     std::allocator<boost::function<void __cdecl(void), std::allocator<void> > > >;
+
+// ---- merged from ServiceProviderMembersBoot.cpp ----
+namespace RBX
+{
+	template FlagStandService* ServiceProvider::create<FlagStandService>() const;
+	template Lighting* ServiceProvider::create<Lighting>() const;
+
+	// INFERRED: Workspace has no default constructor (Workspace(IDataState*)); create<Workspace>() can only find the existing one.
+	template<>
+	Workspace* ServiceProvider::create<Workspace>() const
+	{
+		return find<Workspace>();
+	}
+
+	template GeometryService* ServiceProvider::find<GeometryService>() const;
+	template Lighting* ServiceProvider::find<Lighting>() const;
+}
+
+// ---- merged from ServiceProviderSpawnCreate.cpp ----
+namespace RBX
+{
+	template<class Class>
+	Class* ServiceProvider::create(const Instance* context)
+	{
+		for (const Instance* instance = context; instance; instance = instance->getParent())
+		{
+			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(instance))
+				return provider->create<Class>();
+		}
+		return NULL;
+	}
+
+	template DebrisService* ServiceProvider::create<DebrisService>() const;                  // 005d2670
+	template DebrisService* ServiceProvider::create<DebrisService>(const Instance* context); // 005d2b30
+	template SpawnerService* ServiceProvider::create<SpawnerService>() const;                // 005d33a0
+}

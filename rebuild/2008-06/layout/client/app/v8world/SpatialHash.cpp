@@ -734,3 +734,23 @@ template class std::_Container_base_aux_alloc_real<std::allocator<RBX::SimJob*> 
 template class std::allocator<RBX::SimJob*>;
 template class std::allocator<std::_List_nod<RBX::SimJob*, std::allocator<RBX::SimJob*> >::_Node*>;
 template class std::allocator<std::_List_nod<RBX::SimJob*, std::allocator<RBX::SimJob*> >::_Node>;
+
+// ---- merged from GridAndRakNetStatics.cpp ----
+struct SystemAddress
+{
+	unsigned int binaryAddress;
+	unsigned short port;
+};
+
+extern const SystemAddress UNASSIGNED_SYSTEM_ADDRESS;
+const SystemAddress UNASSIGNED_SYSTEM_ADDRESS = {0xFFFFFFFF, 0xFFFF};
+
+namespace RBX
+{
+	// INFERRED: scalar analog of sub_00659460's per-axis math; the caller (ExSpatialHash::computeMinMax) has no recovered source.
+	int exToGrid(float value, int level)
+	{
+		double scale = 1.0 / (double)(SpatialHash::gridSize << level);
+		return (int)floor((float)(value * scale));
+	}
+}

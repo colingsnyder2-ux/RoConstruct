@@ -27,6 +27,10 @@
 #include "util/Http.h"
 #include "reflection/reflection.h"
 #include "AppLeaves2008/EventHandler2008.h"
+#include <shlwapi.h>
+#include <atlpath.h>
+#include <direct.h>
+#include <string>
 
 CString applicationBaseUrl();
 
@@ -663,3 +667,19 @@ CString nativeCrashReportText;
 // ---- merged from DhtmlDescriptorAliases.cpp ----
 #pragma comment(linker, "/alternatename:?nativeRegisterNames1@@YAXXZ=?classDescriptor@?$Described@VDHTMLWindow@@$1?sDHTMLWindow@@3PADAV?$NonFactoryProduct@VInstance@RBX@@$1?sDHTMLWindow@@3PADA@RBX@@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ")
 #pragma comment(linker, "/alternatename:?nativeRegisterNames2@@YAXXZ=?classDescriptor@?$Described@VDHTMLWindowService@@$1?sDHTMLWindowService@@3PADAV?$FactoryProduct@VDHTMLWindowService@@VInstance@RBX@@$1?sDHTMLWindowService@@3PADA@RBX@@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ")
+
+// ---- merged from LogArchive.cpp ----
+std::string archiveFile(const char* file, std::string folder)
+{
+	ATL::CPath destination(file);
+	destination.RemoveFileSpec();
+	destination.Append(folder.c_str());
+	if (!destination.FileExists())
+		_mkdir(destination);
+	ATL::CPath filename(file);
+	filename.StripPath();
+	destination.Append(filename);
+	if (!MoveFileA(file, destination))
+		DeleteFileA(file);
+	return std::string(destination);
+}

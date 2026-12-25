@@ -380,3 +380,16 @@ namespace RBX
 		return connectorSpringEnergy() + bodyKineticEnergy();
 	}
 }
+
+// ---- merged from KernelDataLifetime.cpp ----
+namespace RBX
+{
+	KernelData::KernelData() {}
+
+	inline KernelData::~KernelData() {}
+
+	void _force_kd_dtor(KernelData* p)
+	{
+		p->~KernelData();
+	}
+}

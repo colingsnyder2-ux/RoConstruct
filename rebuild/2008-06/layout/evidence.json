@@ -14238,43 +14238,6 @@
   "source": "rebuild/2008-06/native-classes/ThreadLogFactory.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/JointReflection.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit5E0JointReflection.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native rows of the v8datamodel/JointInstance.cpp unit inside the application range 005e0000..005e4000",
-     "// (inactive). Verified by tests/record_native_app_unit5e0.py (receipt app-unit5e0-working.json). Built against the",
-     "// committed native v8datamodel/JointInstance.h and reflection/*.h, all read-only.",
-     "//",
-     "// Only the property getset factories are built: their bodies and symbols depend on the member-pointer types alone,",
-     "// which the GetSetImpl RTTI names (vtables 0083e280 / 0083e294 / 0083e2a8):",
-     "//   PropDescriptor<JointInstance, PartInstance*>  PartInstance* () const, void (PartInstance*)   005e2920",
-     "//       (called by the RefPropDescriptor<JointInstance, PartInstance> constructor 005e3540)",
-     "//   PropDescriptor<JointInstance, CoordinateFrame> const CoordinateFrame& () const, void (const CoordinateFrame&)",
-     "//       005e2970 (called by the PropDescriptor constructor 005e3630)",
-     "//   PropDescriptor<Motor, float>                  float () const, void (float)                  005e29c0",
-     "//       (called by the PropDescriptor constructor 005e36e0)",
-     "// JointInstance has non-virtual multiple inheritance (IRenderable +0x130, IJointOwner +0x140), so the member pointers",
-     "// are 8 bytes (new(0x18), stores at +8..+0x14). The descriptor constructors, the JointInstance members and the joint",
-     "// classes are not built: in 2008 Snap .. Motor derive from DescribedCreatable<C, JointInstance, sC> and the class",
-     "// names are const char arrays (RTTI $1?sWeld@2@3QBDB, vtable 0083f24c), which the native JointInstance.h does not",
-     "// declare (proposal in the receipt)."
-    ]
-   },
-   {
-    "line": 31,
-    "text": [
-     "// 005e3540 (169 B, ret 0x1c): RefPropDescriptor<JointInstance, PartInstance> constructor. Seven argument dwords",
-     "// (name, category, two 8-byte JointInstance member pointers, flags), RefPropertyDescriptor base 0056c650, vtables",
-     "// 0083e988 / IIDREF 0083e980 at +0x18, getset factory 005e2920 stored at +0x1c. The registry names it with 4-byte",
-     "// Instance member pointers (RefPropDescriptor<Instance, Instance>), which would be ret 0x14."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/FactoryProductCreatorsNames.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_CreatorsNames.cpp",
   "build": {
@@ -17503,22 +17466,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/NetworkCharacterEventsV3.cpp": {
-  "source": "rebuild/2008-06/native-classes/NetworkCharacterEventsV3.cpp",
-  "build": {
-   "flags": "/O2 /Ob0 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}",
-     "// 00594e00: out-of-line CharacterAdded(Instance*) (header inline, shared_from 00618a40; ICF with CharacterRemoving).",
-     "// /Ob0 + a never-called user keeps the inline ctor as its own COMDAT."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/DxUserInputProcessKeyboard.cpp": {
   "source": "rebuild/2008-06/native-classes/DxUserInputProcessKeyboard.cpp",
   "build": {
@@ -18496,36 +18443,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/GridAndRakNetStatics.cpp": {
-  "source": "rebuild/2008-06/native-classes/LiveAGridAndRakStatics.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Live-undef providers:",
-     "//  * UNASSIGNED_SYSTEM_ADDRESS (RakNetTypes.h: {0xFFFFFFFF, 0xFFFF}); the 2008 build references it as an exported const.",
-     "//    Local struct with the RakNet SystemAddress layout (binaryAddress, port) so this unit stays independent of the RakNet headers,",
-     "//    whose own `const SystemAddress UNASSIGNED_SYSTEM_ADDRESS` has internal linkage.",
-     "//  * RBX::exToGrid(float, int): scalar form of the 00659460 / 00659510 cell index (floor(value / (gridSize << level)))."
-    ]
-   },
-   {
-    "line": 11,
-    "text": [
-     "// INFERRED: layout of RakNet SystemAddress (tools/raknet30 RakNetTypes.h): uint32 binaryAddress, uint16 port."
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// INFERRED: scalar analog of sub_00659460's per-axis math; the caller (ExSpatialHash::computeMinMax) has no recovered source."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/LinkerAliases.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n268_client_app_util_AliasBridge_TEMP.cpp",
   "build": {}
@@ -18780,20 +18697,6 @@
     "text": [
      "// STOPGAP: functional rewrites of class-name accessors (literals/bases decoded from the original exe bytes), not exact",
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/LogArchive.cpp": {
-  "source": "rebuild/2008-06/native-classes/LogArchive.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-import-length /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-import-length /I{headers}/variants/std-noinline-string"
     ]
    }
   ]
@@ -19800,37 +19703,6 @@
     "line": 42,
     "text": [
      "// dsfix2: original vtable slot 6 for this type is `xor al,al; ret` (0060a2f0): no string form."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8kernel/KernelDataLifetime.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n263_client_app_unclassified_KernelDataLifetime2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT",
-     "// =============================================================================",
-     "// KernelDataLifetime2008.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/KernelDataLifetime2008.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
     ]
    }
   ]
@@ -21789,46 +21661,6 @@
     "text": [
      "// STOPGAP: typed ServiceProvider lookups replacing folded ?get@S@@QAEPAXXZ and stale AutoRecover_0045de20",
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8tree/ServiceProviderMembersBoot.cpp": {
-  "source": "rebuild/2008-06/native-classes/ServiceProviderMembersBoot2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// instances the donor-free boot reaches (bodies as AppUnit448_2008Services.cpp). Regenerate after new stubs appear."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8tree/ServiceProviderSpawnCreate.cpp": {
-  "source": "rebuild/2008-06/native-classes/ServiceProviderSpawnCreate.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 native ServiceProvider service-template rows the original SpawnLocation unit 005d1ba0..005d39f0 emits",
-     "// (inactive); the SpawnLocation members themselves are in SpawnLocation.cpp / SpawnLocationTouched.cpp:",
-     "//   * doGetClassIndex<DebrisService>() 005d1d70 (index static 00979d9c, guard 00979da0) and its call_once thunk",
-     "//     callDoGetClassIndex<DebrisService>() 005d2170 (5 B tail jump);",
-     "//   * find<DebrisService>() const 005d2530 calls the shared_ptr destructor out of line: ServiceProviderDebrisFind.cpp;",
-     "//   * create<DebrisService>() const 005d2670 (find above, Creatable<Instance>::create<DebrisService> 005c2e10,",
-     "//     setParent 0055a8f0) and create<DebrisService>(const Instance*) 005d2b30 (dynamic_cast parent walk, tail jump),",
-     "//     called by SpawnerService::SpawnPlayer 005d2b80;",
-     "//   * create<SpawnerService>() const 005d33a0 (called by SpawnLocation::onServiceProvider 005d37d0; find 00490c30).",
-     "// v8tree/Service.h declares these templates without bodies; the definitions are the ones ServiceProviderTeamsCreate.cpp",
-     "// and AppUnit48C_2008Services.cpp use."
     ]
    }
   ]
@@ -26195,39 +26027,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/OnAppearanceLoaded.cpp": {
-  "source": "rebuild/2008-06/native-classes/PlayerAppearanceLoaded_00492360.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native file-local callback 00492360 of Network/Player.cpp (inactive until linked): the ContentProvider",
-     "// appearance-load completion that loadCharacterAppearance 00495380 binds (character, runService, _1, _2).",
-     "// INFERRED: name onAppearanceLoaded is the toy caller's symbol (src/2008-06/00495380.cpp:136); identity of the real",
-     "// static is unrecorded. Evidence 00492360: `cmp result,1; je` then boost::bind(0048d630, character, instances) ->",
-     "// boost::function<void()> (491da0) -> RunService::enqueueTask 00555900 (this = runService, ret 0x20); else only the",
-     "// by-value shared_ptrs are released. 0048d630 = std::for_each(instances, bind(&setAppearanceParent 0048a690,",
-     "// character, _1)) (body 0048d645..)."
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// 0048d630"
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// 00492360"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/PlayersConsume.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_0059c4a0.cpp",
@@ -27168,26 +26967,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/ScriptItemOnInplaceButtonDown.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0043e140.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
-     "// 0043e140 ScriptItem::OnInplaceButtonDown hand-written unit (needs /D_AFXDLL); body = PropGridScriptItemInplace.cpp",
-     "// EXACT (near2, 2026-12-06): outer-loop `it++` (post-increment) fixed the esi/edi reload order that parked it at 99.34%.",
-     "// Rejected: end-before-begin, groupEnd after classes end, inner end hoisted (all worse); `groups` reference + `!= groupEnd` fixed the first swap.",
-     "// 2008-06 ScriptItem::OnInplaceButtonDown 0043e140 (603 B). Body from the guarded draft in PropertyGridItems2008.cpp.",
-     "// INFERRED: 0044ae00 is a CRobloxApp member (thiscall on AfxGetApp(), ret 8, one shared_ptr<Script> by value); CRobloxApp.h",
-     "// does not declare it, so a local stand-in class supplies the declaration (name openScript provisional)."
     ]
    }
   ]
