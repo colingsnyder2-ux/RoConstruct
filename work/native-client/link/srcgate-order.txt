@@ -349,7 +349,6 @@ client_app_util_RBXLDraw2LuaLDrawModel.cpp.obj
 client_app_util_RaiseRange.cpp.obj
 client_app_util_Rect.cpp.obj
 client_app_util_RunServiceTemplates.cpp.obj
-client_app_v8tree_ServiceChangeHistory.cpp.obj
 client_app_util_Sound.cpp.obj
 client_app_util_SoundReflection.cpp.obj
 client_app_util_Sound_2.cpp.obj
@@ -445,7 +444,6 @@ client_app_v8datamodel_SafeChat.cpp.obj
 client_app_v8datamodel_ScriptMouseCommand.cpp.obj
 client_app_v8datamodel_Seat.cpp.obj
 client_app_v8datamodel_Selection.cpp.obj
-client_app_v8tree_ServiceLookups.cpp.obj
 client_app_v8tree_ServiceProviderMethods.cpp.obj
 client_app_tool_ShootTool.cpp.obj
 client_app_v8datamodel_SlingshotTool.cpp.obj
@@ -505,7 +503,6 @@ client_app_v8tree_InstanceTree.cpp.obj
 client_app_v8datamodel_ModelInstance.cpp.obj
 client_app_v8tree_ReflectionTypedProperties.cpp.obj
 client_app_v8tree_Service.cpp.obj
-client_app_v8tree_ServiceCreateGeometryService.cpp.obj
 client_app_v8tree_Verb.cpp.obj
 client_app_v8world_IWorldStage.cpp.obj
 client_app_v8world_Assembly.cpp.obj
@@ -543,7 +540,6 @@ client_app_v8world_TreeStage.cpp.obj
 client_app_v8world_World.cpp.obj
 client_app_v8world_WorldMethods.cpp.obj
 client_app_v8world_WorldJoint.cpp.obj
-client_app_v8world_WorldJointRotate.cpp.obj
 client_app_v8world_CXTPControlWindowListConstructCaption.cpp.obj
 client_app_v8xml_SerializerV2.cpp.obj
 client_app_v8xml_XmlElement.cpp.obj
