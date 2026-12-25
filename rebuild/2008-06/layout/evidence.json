@@ -15119,8 +15119,9 @@
   ]
  },
  "rebuild/2008-06/layout/client/win/CClassTreeView.cpp": {
-  "source": "rebuild/2008-06/native-classes/CClassTreeView.cpp",
-  "build": {},
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
   "notes": [
    {
     "line": 45,
@@ -15141,105 +15142,10 @@
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CMemberTreeView.cpp": {
-  "source": "rebuild/2008-06/native-classes/CMemberTreeView.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /I{headers}/variants/std-noinline-string",
-     "// The original calls basic_string::c_str through msvcp90 (addEnumItem 00433eae, addSignal 004354b3, addProperty,",
-     "// addFunction): same out-of-line std::string overlay as the CRobloxApp / CMainFrame units."
-    ]
-   },
-   {
-    "line": 34,
-    "text": [
-     "// Same body as CClassTreeView.cpp's 00433ab0 (the original binds both views' OnCreate to one body)."
-    ]
-   },
-   {
-    "line": 81,
-    "text": [
-     "// 004352a0. The original tests the bIsPublic bit inline (test byte ptr [ebp + 0x10], 1 at 0043536d), while core",
-     "// reflection/property.h declares PropertyDescriptor::isPublic out of line and the identity registry has no",
-     "// out-of-line isPublic (proposal: \"bool isPublic() const { return bIsPublic; }\" for the core header owner).",
-     "// Same inline test as CPropGrid::addProperty 00440e30 (CPropGridRecovery_00439d70.cpp) and the exact copy in",
-     "// CMemberTreeViewRecovery_004352a0.cpp, which this class unit now supersedes."
-    ]
-   },
-   {
-    "line": 100,
-    "text": [
-     "// INFERRED: inline bIsPublic test (bit 0 of the byte at descriptor + 0x10, 0043536d); see the comment above."
-    ]
-   },
-   {
-    "line": 127,
-    "text": [
-     "// Original 00435510: appends one argument name to a function's label, comma-separated."
-    ]
-   },
-   {
-    "line": 136,
-    "text": [
-     "// 00435680: exact with the imported std::string::c_str (std-noinline-string flags)."
-    ]
-   },
-   {
-    "line": 184,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CRobloxReportSubViews.cpp": {
-  "source": "rebuild/2008-06/native-classes/CRobloxReportSubViews.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 4,
-    "text": [
-     "// Original 00405aa0 (cdecl), recovered in ActiveDocument.cpp; historical name unknown."
-    ]
-   },
-   {
-    "line": 9,
-    "text": [
-     "// Original 00456310."
-    ]
-   },
-   {
-    "line": 24,
-    "text": [
-     "// Original 00458c80."
-    ]
-   },
-   {
-    "line": 29,
-    "text": [
-     "// Original 00458a00: the base OnInitialUpdate body, then ActiveDocView::refresh inline (virtual update through",
-     "// the ActiveDocView vptr at +0x3d4 with the shared model 0096c25c and an empty previous model)."
-    ]
-   },
-   {
-    "line": 43,
-    "text": [
-     "// Original 00458a90."
-    ]
-   },
-   {
-    "line": 49,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/CClassTreeView.cpp",
+   "rebuild/2008-06/native-classes/CMemberTreeView.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CRobloxReportView.cpp": {
@@ -15370,31 +15276,11 @@
    "rebuild/2008-06/native-classes/CRobloxReportViewTime.cpp",
    "rebuild/2008-06/native-classes/CRobloxReportViewStatsItemRecord.cpp",
    "rebuild/2008-06/native-classes/CValueItemRecovery_004566f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00455ea0.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/win/CPatchedControlComboBox.cpp": {
-  "source": "rebuild/2008-06/native-classes/CPatchedControlComboBox.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-    ]
-   },
-   {
-    "line": 6,
-    "text": [
-     "// 0042eac0: the stock comparison plus equal list counts (LB_GETCOUNT on both list bars)."
-    ]
-   }
+   "rebuild/2008-06/native-classes/AutoRecover_00455ea0.cpp",
+   "rebuild/2008-06/native-classes/CRobloxReportSubViews.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/MyXTPCommandBars.cpp": {
-  "source": "rebuild/2008-06/native-classes/MyXTPCommandBars.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
   },
@@ -15405,6 +15291,10 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/MyXTPCommandBars.cpp",
+   "rebuild/2008-06/native-classes/CPatchedControlComboBox.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/Boost.cpp": {
@@ -22873,20 +22763,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/RbxAdornStateDisk.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0068b5c0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e2040.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004c6770.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004c67f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004c6980.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067c640.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067c800.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/rendering/rbxogre/V3BevelFull.cpp": {
   "source": "rebuild/2008-06/native-classes/V3_bevelFull.cpp",
   "build": {
@@ -23518,7 +23394,14 @@
  "rebuild/2008-06/layout/client/rendering/rbxogre/RbxAdornState.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/OgreRbxAdornOffset2008.cpp",
-   "rebuild/2008-06/native-classes/OgreRbxAdornState.cpp"
+   "rebuild/2008-06/native-classes/OgreRbxAdornState.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0068b5c0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e2040.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004c6770.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004c67f0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004c6980.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0067c640.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0067c800.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
