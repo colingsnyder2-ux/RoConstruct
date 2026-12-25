@@ -41,6 +41,7 @@ namespace RBX
 	class SimJob : public boost::noncopyable
 	{
 		friend struct ::NativeKernelStagesLayout; // tests/NativeKernelStagesLayout.cpp offset asserts
+		friend class MechanismTracker;            // stopTracking 005e5320 edits mechanisms
 		friend class Mechanism;                   // setSimJob / stopTracking edit mechanisms (005e5350, 005e5320)
 
 	private:

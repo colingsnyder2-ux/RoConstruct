@@ -167,11 +167,11 @@ namespace RBX
 		}
 		float getTransparencyUi() const
 		{
-			return 1.0f - (1.0f - transparency) * alphaModifier;   // 006601c0 getIsTransparent
+			return (1.0f - transparency) * alphaModifier;
 		}
 		bool getIsTransparent() const
 		{
-			return getTransparencyUi() > 0.1f;
+			return (1.0f - getTransparencyUi()) > 0.1f;   // 006601c0
 		}
 		void setTransparency(float value);
 		float getAlphaModifier() const { return alphaModifier; }

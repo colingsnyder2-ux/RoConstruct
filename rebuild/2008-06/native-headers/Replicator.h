@@ -214,7 +214,7 @@ namespace RBX
 
 		private:
 			G3D::RealTime lastSendTime;
-			MechanismTracker jobStagePos;
+			::MechanismTracker jobStagePos;
 			G3D::RealTime lastCharacterSendTime;
 			boost::shared_ptr<ReplicatorStatsItem> statsItem;
 			std::map<const Reflection::PropertyDescriptor*, boost::shared_ptr<SharedStringDictionary>> strings;

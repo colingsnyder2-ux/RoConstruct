@@ -17,6 +17,8 @@ def dis(b):
 
 
 def place(th, body):
+    m = re.match(r'(?s)//< ([^\n]*)\n(.*)', body)      # '//< TEXT': goes before the home's line that starts with TEXT, not at the end
+    if m: k = th.index('\n' + m[1]) + 1; return th[:k] + m[2] + '\n' + th[k:]
     """home text with BODY's `//+` includes in its include block and the rest at its end"""
     ls = body.split('\n'); inc = [l[3:].strip() for l in ls if l.startswith('//+')]; rest = '\n'.join(l for l in ls if not l.startswith('//+')).strip('\n')
     q = th.split('\n'); have = {l.strip() for l in q}; z = fold.leading(th).count('\n')
@@ -34,9 +36,10 @@ def one(p):
 
 
 def attempt(p, s):
-    head, body = s.split('\n', 1); f, h = ['client/%s.cpp' % x for x in head[3:].split()]; C = fold.comp()
+    head, body = s.split('\n', 1); f, h = ['client/%s.cpp' % x for x in head[3:].split()]; C = fold.comp(); fl = C.flags(h); x = re.match(r'//! (.*)\n', body)
+    if x: fl += ' ' + x[1]; body = body[x.end():]      # '//! FLAGS': the home gets these extra flags
     if not (fold.L / f).exists(): return p, None, 'gone'
-    t = place((fold.L / h).read_bytes().decode('latin-1').replace('\r\n', '\n'), body); m, e = C(h, t, C.flags(h))
+    t = place((fold.L / h).read_bytes().decode('latin-1').replace('\r\n', '\n'), body); m, e = C(h, t, fl)
     if m is None: return p, None, 'compile\n    ' + '\n    '.join(re.sub(r'^.*?\((\d+)\) : ', r'\1: ', x)[:230] for x in e.splitlines() if 'error' in x)[:1500]
     O = fold.Coff(fold.OBJ / fold.on(f)); msg = []; bad = 0
     for x in O.strong():
@@ -50,7 +53,7 @@ def attempt(p, s):
     g = {N(n): v for n, v in m.funcs().items()}; hs = fold.ofuncs(h)[0]
     ch = [n for n, v in hs.items() if (N(n) in g and g[N(n)][0] != v[0] and not (v[1] > 1 and fold.known(N(n), g[N(n)][0]))) or (N(n) not in g and v[1] <= 1)]
     if ch: bad += 1; msg.append('home changes %s' % ch[:3])
-    return p, None if bad else (h, f, t, C.flags(h), body), '\n    '.join(msg)
+    return p, None if bad else (h, f, t, fl, body), '\n    '.join(msg)
 
 
 if __name__ == '__main__':
