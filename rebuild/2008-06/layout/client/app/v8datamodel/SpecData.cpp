@@ -5,6 +5,7 @@
 #include <G3D/RegistryUtil.h>
 #include <boost/lexical_cast.hpp>
 #include <windows.h>
+#include "v8datamodel/Workspace.h"
 
 namespace RBX
 {
@@ -289,3 +290,71 @@ extern "C" const char* g_0081a8c8 = "CScintillaView"; // -> 0x81a8b8 ??_C@_0P@HE
 // 0x8164c8: unnamed target, a 16-byte GUID (neighbours at 0x8164b8 are GUIDs)
 extern "C" const GUID g_008164c8 = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x64, 0xb0, 0x82, 0x6a, 0x00, 0x2e}};
 extern "C" const GUID* g_00928bd8 = &g_008164c8;
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
+using namespace RBX;
+using RBX::Reflection::ClassDescriptor;
+
+extern "C"
+{
+ClassDescriptor& fn_0040ad20();
+ClassDescriptor& fn_0040ad80();
+ClassDescriptor& fn_0045dc70();
+ClassDescriptor& fn_00556430();
+ClassDescriptor& fn_00585090();
+ClassDescriptor& fn_00585100();
+ClassDescriptor& fn_005ad200();
+ClassDescriptor& fn_005c95e0();
+ClassDescriptor& fn_005cd590();
+
+ClassDescriptor& fn_0040ad80()
+{
+	static ClassDescriptor d(fn_0040ad20(), "Instance");
+	return d;
+}
+
+ClassDescriptor& fn_0045dc70()
+{
+	static ClassDescriptor d(fn_0040ad80(), "StatsItem");
+	return d;
+}
+
+ClassDescriptor& fn_00556430()
+{
+	static ClassDescriptor d(fn_0040ad80(), "RunService");
+	return d;
+}
+
+ClassDescriptor& fn_00585090()
+{
+	static ClassDescriptor d(fn_0040ad80(), "PVInstance");
+	return d;
+}
+
+ClassDescriptor& fn_00585100()
+{
+	static ClassDescriptor d(fn_00585090(), "Model");
+	return d;
+}
+
+ClassDescriptor& fn_005ad200()
+{
+	static ClassDescriptor d(fn_0040ad80(), "ScriptContext");
+	return d;
+}
+
+ClassDescriptor& fn_005c95e0()
+{
+	static ClassDescriptor d(fn_0045dc70(), "ProfilingItem");
+	return d;
+}
+
+ClassDescriptor& fn_005cd590()
+{
+	static ClassDescriptor d(fn_0040ad80(), "Camera");
+	return d;
+}
+}
+#pragma float_control(pop)

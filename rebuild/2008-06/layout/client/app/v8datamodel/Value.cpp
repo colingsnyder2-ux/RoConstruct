@@ -15,6 +15,7 @@
 #include "reflection/type.inl"
 #include "util/ContentProvider.h"
 #include "G3D/CoordinateFrame.h"
+#include "util/MeshId.h"
 
 namespace RBX
 {
@@ -437,6 +438,28 @@ namespace RBX
 		template G3D::CoordinateFrame& Value::genericConvert<G3D::CoordinateFrame>();
 
 		template G3D::Vector2int16& Value::genericConvert<G3D::Vector2int16>();
+	}
+}
+#pragma float_control(pop)
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<>
+		MeshId& Value::convert<MeshId>()
+		{
+			if (isType<std::string>())
+			{
+				value = MeshId(boost::any_cast<std::string>(value));
+				_type = &Type::singleton<
+				    ContentId>(); // 00615761: call 0056cd80 (registry singleton<ContentId>), not singleton<MeshId> 00615490
+			}
+			return genericConvert<MeshId>();
+		}
 	}
 }
 #pragma float_control(pop)
