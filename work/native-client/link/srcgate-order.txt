@@ -529,12 +529,9 @@ client_win_CIDEDocManagerCtor.cpp.obj
 client_win_BrowserView.cpp.obj
 client_win_CInsertObjectDialog.cpp.obj
 client_win_CInstanceExplorer.cpp.obj
-client_win_CMemberTreeView.cpp.obj
 client_win_COutputView.cpp.obj
-client_win_CPatchedControlComboBox.cpp.obj
 client_win_CPropGrid.cpp.obj
 client_win_CRobloxApp.cpp.obj
-client_win_CRobloxReportSubViews.cpp.obj
 client_win_CScintillaViewPrintFooter.cpp.obj
 client_win_CWorkspace.cpp.obj
 libraries_xtp_Source_CommandBars_CXTPCommandBar_ProcessSpecialKey.cpp.obj
@@ -595,6 +592,5 @@ client_rendering_renderlib_EffectSettings.cpp.obj
 client_rbxview_MeshFactoryWedgeMeshInitCache.cpp.obj
 client_rendering_g3d_g3dcpp_LevelBuilder.cpp.obj
 client_rbxview_MeshCtorLevelBuilder.cpp.obj
-client_rendering_rbxogre_RbxAdornStateDisk.cpp.obj
 client_rendering_renderlib_ArrayCtor.cpp.obj
 libraries_crt_StdPair_int_string_copy.cpp.obj
