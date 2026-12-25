@@ -180,7 +180,6 @@ client_app_tool_ToolsArrow.cpp.obj
 client_app_tool_GroupDragTool.cpp.obj
 client_app_tool_MegaDragger.cpp.obj
 client_app_tool_NullTool.cpp.obj
-client_app_tool_PartDragTool.cpp.obj
 client_app_tool_ServiceProviderClassIndexFind.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
 client_network_PlayerAppearance.cpp.obj
@@ -253,7 +252,6 @@ libraries_scintilla_CTempBufferMethods.cpp.obj
 client_app_v8datamodel_ReflectionTypeSingletonLeftovers.cpp.obj
 client_rbxview_RegionRendererRender.cpp.obj
 client_rendering_renderlib_RenderStats.cpp.obj
-client_network_ReplicatorOnReceive.cpp.obj
 client_app_v8datamodel_RootDescriptor.cpp.obj
 client_app_v8datamodel_SProcessEvent.cpp.obj
 client_rendering_g3d_glg3dcpp_Shape.cpp.obj
@@ -278,7 +276,6 @@ client_rbxview_ViewG3DFunctorManager.cpp.obj
 client_rendering_g3d_g3dcpp_Vector3HashTableGet.cpp.obj
 client_app_util_StaticStringQ0adornDtor.cpp.obj
 libraries_crt_operator_new.cpp.obj
-client_app_util_DataLt.cpp.obj
 client_app_util_Boost.cpp.obj
 libraries_boost_libs_thread_src_mutex.cpp.obj
 client_win_CApp.cpp.obj
@@ -605,7 +602,6 @@ client_app_v8datamodel_OgreQuaternionMethods.cpp.obj
 client_win_LDrawPart.cpp.obj
 client_app_v8datamodel_StdMapInstancePtrHistoryItem.cpp.obj
 client_app_v8kernel_Triangle.cpp.obj
-client_win_ActiveDocView.cpp.obj
 client_win_CIDEDocManagerCtor.cpp.obj
 client_win_BinderTemplates.cpp.obj
 client_win_BrowserView.cpp.obj
