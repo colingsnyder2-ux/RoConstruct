@@ -32,6 +32,65 @@ namespace RBX
 		}
 	}
 
+	void BodyPosition::computeForce(const float dt, bool throttling)
+	{
+		Body* body = part.lock()->getPrimitive()->getBody();
+
+		G3D::Vector3 pAccel = (position - body->getCoordinateFrame().translation) * kP;
+		pAccel = pAccel + (body->getVelocity().linear * -kD);
+		Body* root = body->getRoot();
+		lastForce = pAccel * root->getBranchMass();
+		lastForce = lastForce.clamp(-maxForce, maxForce);
+
+		body->getRoot()->accumulateForceAtBranchCofm(lastForce);
+	}
+
+	void Rocket::computeForce(const float dt, bool throttling)
+	{
+		if (!active)
+			return;
+
+		Body* body = part.lock()->getPrimitive()->getBody();
+
+		G3D::Vector3 targetPos = target.get() ? target->getCoordinateFrame().pointToWorldSpace(targetOffset) : targetOffset;
+		G3D::Vector3 targetDelta = targetPos - body->getCoordinateFrame().translation;
+		G3D::Vector3 pAccel, targetDir;
+		targetDir = targetDelta.direction();
+		pAccel = targetDelta * kThrustP;
+		Body* root = body->getRoot();
+
+		G3D::Vector3 force = root->getBranchMass() * pAccel;
+
+		if (root->getVelocity().linear.squaredMagnitude() > maxSpeed * maxSpeed)
+		{
+			G3D::Vector3 dir = root->getVelocity().linear.direction();
+			float dotProduct;
+			dotProduct = dir.dot(force);
+			if (dotProduct > 0.0f)
+			{
+				force -= dotProduct * dir;
+				force -= root->getBranchMass() * (root->getVelocity().linear - maxSpeed * dir) / dt;
+			}
+		}
+
+		G3D::Vector3 adjustedVelocity = (root->getBranchMass() * kThrustD) * root->getVelocity().linear;
+		force -= adjustedVelocity;
+
+		force -= body->getBranchForce();
+
+		Math::fixDenorm(force);
+
+		force = force.clamp(
+		    G3D::Vector3(-maxThrust, -maxThrust, -maxThrust), G3D::Vector3(maxThrust, maxThrust, maxThrust));
+
+		root->accumulateForceAtBranchCofm(force);
+
+		G3D::Vector3 unitForce = force.squaredMagnitude() > 0.000001f ? force.fastDirection() : G3D::Vector3::zero();
+		G3D::Vector3 forceCartoon = (1.0f - cartoonFactor) * unitForce;
+		G3D::Vector3 newDirection = forceCartoon + (targetDir * cartoonFactor);
+		turn(body, newDirection.direction());
+	}
+
 	void BodyVelocity::computeForce(const float dt, bool throttling)
 	{
 		Body* body = part.lock()->getPrimitive()->getBody();

@@ -572,7 +572,6 @@
 #pragma comment(linker, "/alternatename:?reset@?$shared_ptr@VGuiItem@RBX@@@RBX@@QAEXXZ=?reset@?$shared_ptr@VBackpack@RBX@@@boost@@QAEXXZ")
 #pragma comment(linker, "/alternatename:?resize@Vector@@QAEXIUValue@@@Z=?resize@?$vector@V?$shared_ptr@VInstance@RBX@@@boost@@V?$allocator@V?$shared_ptr@VInstance@RBX@@@boost@@@std@@@std@@QAEXIV?$shared_ptr@VInstance@RBX@@@boost@@@Z")
 #pragma comment(linker, "/alternatename:?resolveMapPath@LDraw2Lua@RBX@@YA?AUString@@PBD@Z=?resolveMapPath@LDraw2Lua@RBX@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD@Z")
-#pragma comment(linker, "/alternatename:?rotateAboutYGlobal@Math@RBX@@SAXAAVCoordinateFrame@G3D@@M@Z=?rotate@@YAXAAUMatrix3@@M@Z")
 #pragma comment(linker, "/alternatename:?rotateRegion@@YAXAAVGImage@G3D@@HHHHH@Z=?smoothRegion@G3D@@YAXAAVGImage@1@HHHHH@Z")
 #pragma comment(linker, "/alternatename:?runScript@IScriptOwner@RBX@@MAEXPAVScript@2@PAVScriptContext@2@@Z=?GetItemMetrics@CXTPReportRecord@@UAEXPAUXTP_REPORTRECORDITEM_DRAWARGS@@PAUXTP_REPORTRECORDITEM_METRICS@@@Z")
 #pragma comment(linker, "/alternatename:?segmentFrom@RBX@@YA?AVLineSegment@G3D@@ABVVector3@3@0@Z=?fromOriginAndDirection@Ray@G3D@@SA?AV12@ABVVector3@2@0@Z")

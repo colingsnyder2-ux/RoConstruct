@@ -153,6 +153,12 @@ namespace RBX
 		matrix.setColumn(2, cross);
 	}
 
+	void Math::rotateAboutYGlobal(G3D::CoordinateFrame& frame, float radians) // 005df140
+	{
+		G3D::Matrix3 rotation = G3D::Matrix3::fromAxisAngle(G3D::Vector3::unitY(), radians);
+		frame.rotation = rotation * frame.rotation;
+	}
+
 	G3D::Matrix3 Math::rotateAboutZ(const G3D::Matrix3& matrix, float radians) // 005dddc0
 	{
 		G3D::Matrix3 m(G3D::Matrix3::identity());
