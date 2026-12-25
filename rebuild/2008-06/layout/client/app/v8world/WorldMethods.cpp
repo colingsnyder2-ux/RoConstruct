@@ -1,5 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS
+#define RBX_PROFILING_MARK_NOINLINE
 #undef _RELEASEASSERT
 #include "v8world/World.h"
 #include "v8world/ContactManager.h"
@@ -176,6 +177,70 @@ namespace RBX
 
 namespace RBX
 {
+	// 005e9fd0
+	float World::step(float desiredInterval, unsigned int unused, bool moveBodiesTest)
+	{
+		inStepCode = true;
+		Profiling::Mark mark(*profilingWorldStep, true);
+		double startTick = G3D::System::getTick();
+		int steps = G3D::max(1, G3D::iRound(floorf(desiredInterval * Constants::worldStepsPerSec())));
+		int uiStep = worldStepId / Constants::worldStepsPerUiStep();
+		{
+			Profiling::Mark markAssembly(*profilingAssemblyStep, false);
+			rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->process();
+		}
+		{
+			Profiling::Mark markUi(*profilingUiStep, false);
+			inStepCode = false;
+			doBreakJoints();
+			inStepCode = true;
+			touch.fastClear();
+			touchOther.fastClear();
+			rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->stepUi(uiStep);
+			getSimJobStage().notifyMovingPrimitives();
+		}
+		{
+			Profiling::Mark markPreStep(*profilingPreStep, false);
+			sub_005e9550(unused);
+		}
+		bool throttling = false;
+		int unthrottled = 0;
+		for (int i = 0; i < steps; ++i)
+		{
+			{
+				Profiling::Mark markInner(*profilingPreStepInner, false);
+				sub_005e9bb0();
+			}
+			{
+				Profiling::Mark markBroadphase(*profilingBroadphase, false);
+				if (!moveBodiesTest)
+					contactManager->stepWorld(unknownB8);
+			}
+			jointStage->stepWorld(worldStepId, uiStep, throttling, moveBodiesTest);
+			unthrottled += !throttling;
+			switch (environmentalThrottle)
+			{
+			case DefaultAuto: {
+				double elapsed = G3D::System::getTick() - startTick;
+				throttling = elapsed > (i + 1) * Constants::worldDt();
+				break;
+			}
+			case Random:
+				throttling = i % 2 == 0;
+				break;
+			case Always:
+				throttling = true;
+				break;
+			default:
+				throttling = false;
+			}
+			++worldStepId;
+		}
+		inStepCode = false;
+		throttlePercentage = (float)unthrottled / (float)steps;
+		return Constants::worldDt() * steps;
+	}
+
 	void World::joinAll()
 	{
 		for (int i = 0; i < primitives.size(); i++)

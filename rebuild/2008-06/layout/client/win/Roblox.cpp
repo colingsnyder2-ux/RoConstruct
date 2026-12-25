@@ -8,6 +8,7 @@
 #include "CRobloxCommandLineInfo.h"
 #include "CRobloxControlColorSelector.h"
 #include "v8datamodel/BrickColor.h"
+#include <atlbase.h>
 
 int nativeDHTMLWindowServiceSize()
 {
@@ -426,3 +427,15 @@ template class std::_Vector_iterator<CRobloxControlColorSelector::CColorInfo,
 
 template class boost::scoped_ptr<std::exception>;
 template class std::_Container_base_aux_alloc_real<std::allocator<CRobloxControlColorSelector::CColorInfo> >;
+
+#define _ATL_SINGLE_THREADED // n23 bdiff 00403f40/00402d20: target has no m_csMap lock calls
+
+// Application registration helper called by CRobloxApp::InitInstance for AppRegister/AppUnregister.
+// The target passes ATL::_pAtlModule, resource 103, and this two-entry APPID replacement map
+// to CAtlModule::UpdateRegistryFromResourceS (004057f0).
+void __stdcall nativeSetRegistrationMode(bool bRegister)
+{
+	ATL::_ATL_REGMAP_ENTRY regMapEntries[] = {{L"APPID", L"{A40F941A-3670-40DA-85B9-39A7F53511B9}"}, {NULL, NULL}};
+	// INFERRED: the target forwards the full 32-bit bool argument slot without movzx.
+	ATL::_pAtlModule->UpdateRegistryFromResourceS(103, *(BOOL*)&bRegister, regMapEntries);
+}

@@ -22,3 +22,12 @@ namespace RBX
 		spatialHash->onPrimitiveRemoved(p);
 	}
 }
+
+namespace RBX
+{
+	// 0060cc60
+	void ContactManager::stepWorld(const G3D::Array<Primitive*>& primitives)
+	{
+		spatialHash->onPrimitivesExtentsChanged(primitives);
+	}
+}

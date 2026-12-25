@@ -114,6 +114,12 @@ namespace RBX
 		return clump ? clump->getAssembly() : NULL;
 	}
 
+	// 005e7560: getAssembly without the NULL check
+	Assembly* Primitive::getAssemblyNoCheck() const
+	{
+		return clump->getAssembly();
+	}
+
 	void Primitive::setPrimitiveType(Geometry::GeometryType geometryType)
 	{
 		if (geometry->getGeometryType() != geometryType)
@@ -339,7 +345,6 @@ void RBX::Primitive::setSurfaceType(RBX::NormalId index, RBX::SurfaceType value)
 
 namespace RBX
 {
-	// 005e7560 (placeholder func_005e7560; INFERRED name): clump->assembly without the NULL check of getAssembly 005e7570
 }
 
 #define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h

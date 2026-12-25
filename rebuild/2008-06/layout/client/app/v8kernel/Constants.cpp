@@ -223,8 +223,6 @@ namespace RBX
 		return 1.0f / 240.0f;
 	}
 
-	int environmentalThrottleMode;
-
 	const int Constants::worldStepsPerSec()
 	{
 		return 240;

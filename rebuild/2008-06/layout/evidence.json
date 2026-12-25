@@ -12459,7 +12459,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/win/Roblox.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim3_client_win_Roblox.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
   },
@@ -12546,6 +12545,10 @@
      "// 0044a2c0 ?initializeEmptyDocument@CRobloxApp@@QAEXXZ: mechanical analog rewrite (analog_convert2.py), byte-proved standalone"
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_trim3_client_win_Roblox.cpp",
+   "rebuild/2008-06/native-classes/Exact_RegistrationMode.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/RobloxView.cpp": {
@@ -19010,28 +19013,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/RegistrationMode.cpp": {
-  "source": "rebuild/2008-06/native-classes/Exact_RegistrationMode.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 4,
-    "text": [
-     "// Application registration helper called by CRobloxApp::InitInstance for AppRegister/AppUnregister.",
-     "// The target passes ATL::_pAtlModule, resource 103, and this two-entry APPID replacement map",
-     "// to CAtlModule::UpdateRegistryFromResourceS (004057f0)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/SparklesEffect.cpp": {
   "source": "rebuild/2008-06/native-classes/SparklesEffect.cpp",
   "build": {},
@@ -23979,7 +23960,8 @@
   "sources": [
    "rebuild/2008-06/native-classes/AppUnit5E8_2008World.cpp",
    "rebuild/2008-06/native-classes/WorldJoinAll.cpp",
-   "rebuild/2008-06/native-classes/WorldLifetime.cpp"
+   "rebuild/2008-06/native-classes/WorldLifetime.cpp",
+   "rebuild/2008-06/native-classes/L2_WorldStep_005e9fd0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/network/ClientMethods.cpp": {
@@ -26838,21 +26820,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/ContactManagerStepWorld.cpp": {
-  "source": "rebuild/2008-06/native-classes/L2_Tiny_Forwarders.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG",
-     "// L2 queue: three tiny forwarders (unit-local stubs; layouts INFERRED from the asm, owner adds aliases/real headers)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/CXTPControlWindowListConstructCaption.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_006f4e60.cpp",
   "build": {
@@ -27042,20 +27009,6 @@
   "sources": [
    "rebuild/2008-06/native-classes/JointStageOrdering.cpp",
    "rebuild/2008-06/native-classes/JointStageEvents.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/WorldStep.cpp": {
-  "source": "rebuild/2008-06/native-classes/L2_WorldStep_005e9fd0.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /Gy"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: server-exact mined unit roc_espclaude_26d965918fecb544 copied for L2 queue"
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/network/BaseCtor.cpp": {
