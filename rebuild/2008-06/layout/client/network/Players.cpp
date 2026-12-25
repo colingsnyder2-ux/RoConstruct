@@ -1,5 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/Players.h"
+#include "util/Region2.h"
+#include <boost/bind.hpp>
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
@@ -676,59 +678,28 @@ namespace RBX
 	template Network::Players* ServiceProvider::create<Network::Players>() const;
 }
 
-// INFERRED: arg2 is a by-value boost::shared_ptr-style handle; the epilogue releases use/weak counts via vtable slots 1 and 2.
-struct CountedBase
+template G3D::Array<G3D::Vector4>& G3D::Array<G3D::Vector4>::operator=(const G3D::Array<G3D::Vector4>&);
+
+namespace RBX
 {
-	virtual ~CountedBase() {}
-
-	virtual void dispose() = 0;
-	virtual void destroy() = 0;
-	volatile long useCount;
-	volatile long weakCount;
-};
-
-struct CountedRef
-{
-	CountedBase* pi;
-
-	~CountedRef()
+	namespace Network
 	{
-		if (pi && _InterlockedDecrement(&pi->useCount) == 0)
+		// 004974f0
+		void Players::addClientRegion(boost::shared_ptr<Instance> child, Region2& region)
 		{
-			pi->dispose();
-			if (_InterlockedDecrement(&pi->weakCount) == 0)
-				pi->destroy();
+			if (Player* player = dynamic_cast<Player*>(child.get()))
+			{
+				G3D::Vector4 r((float)player->clientSimulateLow.x, (float)player->clientSimulateLow.y,
+				    (float)player->clientSimulateHigh.x, (float)player->clientSimulateHigh.y);
+				region.regions.append(r);
+			}
 		}
-	}
-};
 
-// INFERRED: source/target class types are not known; local polymorphic stand-ins.
-struct SrcBase
-{
-	virtual ~SrcBase() {}
-};
-
-struct RectHolder : SrcBase
-{
-	char pad[0x1c8 - 4]; // INFERRED: padding to reach the rect fields
-	short left;
-	short top;
-	short right;
-	short bottom;
-};
-
-extern "C" void __fastcall fn_0048ae50(void* self, int unusedEdx, const float* rect);
-
-extern "C" void __stdcall fn_004974f0(SrcBase* obj, CountedRef ref, void* target)
-{
-	RectHolder* h = dynamic_cast<RectHolder*>(obj);
-	if (h)
-	{
-		float r[4];
-		r[0] = (float)h->left;
-		r[1] = (float)h->top;
-		r[2] = (float)h->right;
-		r[3] = (float)h->bottom;
-		fn_0048ae50(target, 0, r);
+		// 004995d0
+		void Players::buildClientRegion(Region2& region)
+		{
+			region.invert = true;
+			visitChildren(boost::bind(&Players::addClientRegion, this, _1, region));
+		}
 	}
 }

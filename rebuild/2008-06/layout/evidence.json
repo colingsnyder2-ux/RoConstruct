@@ -14565,22 +14565,6 @@
   "source": "rebuild/2008-06/gated-sources/layout_trim_DocumentInitialize.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/network/Vec4Result.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00499430.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: header paths, struct shapes and the signature are reconstructed from the disassembly alone.",
-     "// INFERRED: unverified against the headers or the compiler. Call order and copies follow the asm."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/rbxogre/OgreClientHeaderInstances.cpp": {
   "source": "rebuild/2008-06/native-classes/OgreClientHeaderInstances.cpp",
   "build": {
@@ -17593,13 +17577,6 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Surfaces__005ed690.cpp": {
   "source": "work/native-client/layout/roclib-units/005ed690.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/network/Player__00498e80.cpp": {
-  "source": "work/native-client/layout/roclib-units/00498e80.cpp",
   "build": {
    "profile": "vendor",
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
