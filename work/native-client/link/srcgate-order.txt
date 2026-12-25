@@ -235,7 +235,6 @@ client_app_v8datamodel_GlobalsRegistryAndCaches.cpp.obj
 client_app_v8datamodel_GlobalsRegistryPtr.cpp.obj
 client_app_v8datamodel_FrameMultiply.cpp.obj
 client_win_ComGuids.cpp.obj
-client_app_reflection_TreeMethods.cpp.obj
 client_app_reflection_RefPropDescriptorMethods.cpp.obj
 client_app_v8datamodel_HolderMethods.cpp.obj
 client_app_v8datamodel_DestroyStringImpl.cpp.obj
@@ -367,7 +366,6 @@ client_app_v8datamodel_StatsViewGetters.cpp.obj
 client_app_v8datamodel_Surface.cpp.obj
 client_app_v8datamodel_Surfaces__005ed620.cpp.obj
 client_app_v8datamodel_Surfaces__005ed690.cpp.obj
-client_app_v8datamodel_TPDDouble.cpp.obj
 client_app_v8datamodel_Team.cpp.obj
 client_app_v8datamodel_Teams.cpp.obj
 client_app_v8datamodel_TimerService.cpp.obj
@@ -405,7 +403,6 @@ client_app_v8tree_G3DTypedProperties.cpp.obj
 client_app_v8tree_InstanceChildAcceptance.cpp.obj
 client_app_v8tree_InstanceTree.cpp.obj
 client_app_v8datamodel_ModelInstance.cpp.obj
-client_app_v8tree_ReflectionTypedProperties.cpp.obj
 client_app_v8tree_Service.cpp.obj
 client_app_v8tree_Verb.cpp.obj
 client_app_v8world_IWorldStage.cpp.obj
