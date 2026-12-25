@@ -79,7 +79,6 @@ client_rendering_renderlib_MeshAlg.cpp.obj
 client_app_v8datamodel_TmplMachineryIntTrees.cpp.obj
 client_app_v8tree_Instance.cpp.obj
 client_network_PhysicsSender.cpp.obj
-client_app_util_DerivedException.cpp.obj
 client_app_util_BoostNullStreams.cpp.obj
 client_win_CRobloxDocMethods.cpp.obj
 client_rbxview_TextureProxyResolve.cpp.obj
@@ -211,7 +210,6 @@ libraries_xtp_RobloxBuild_PropertyGrid_CXTPPropertyGridItemMethods.cpp.obj
 libraries_xtp_RobloxBuild_ReportControl_CXTPReportInplaceEditMethods.cpp.obj
 client_app_util_ExtentsExpress.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DSkySetNumStars.cpp.obj
-client_app_v8datamodel_GeneratedUnfold.cpp.obj
 client_app_v8world_IPipelined.cpp.obj
 client_app_v8datamodel_InsertObjectAction.cpp.obj
 client_app_util_Handle.cpp.obj
@@ -272,7 +270,6 @@ client_app_humanoid_MovingNoPhysicsBase.cpp.obj
 client_app_util_IndexBox.cpp.obj
 client_app_util_Log.cpp.obj
 client_app_util_Math.cpp.obj
-client_app_util_MeshIdValueConvert.cpp.obj
 client_app_util_Name.cpp.obj
 client_app_util_NormalId.cpp.obj
 client_app_util_Rect.cpp.obj
@@ -283,8 +280,6 @@ client_app_v8datamodel_Sparkles.cpp.obj
 client_app_util_Timer.cpp.obj
 client_app_util_Utilities.cpp.obj
 libraries_zlib_zutil.cpp.obj
-client_app_util_TypedStatsItemStopwatch.cpp.obj
-client_app_v8datamodel_SharedPtrTimerServiceDtor.cpp.obj
 client_app_v8datamodel_AuthoringSettings.cpp.obj
 client_app_v8datamodel_BadCast.cpp.obj
 client_app_v8datamodel_BodyMovers.cpp.obj
@@ -314,7 +309,6 @@ client_app_v8datamodel_Flag.cpp.obj
 client_app_v8datamodel_Flagstand.cpp.obj
 client_app_v8datamodel_ForceField.cpp.obj
 client_app_v8datamodel_GameSettings.cpp.obj
-client_app_util_SpCountedBaseRelease.cpp.obj
 client_app_v8datamodel_ReflectionStaticInit.cpp.obj
 client_app_v8datamodel_GeometryService.cpp.obj
 client_app_v8datamodel_GlobalSettings.cpp.obj
@@ -364,7 +358,6 @@ client_app_v8datamodel_ViewNewSurface.cpp.obj
 client_app_v8datamodel_Visit.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
 client_app_v8datamodel_WorldServiceFactories.cpp.obj
-client_app_v8datamodel_ConnectionDtor.cpp.obj
 client_app_util_Unidentified.cpp.obj
 client_app_v8datamodel_StdVector.cpp.obj
 client_app_v8kernel_AggregateChunk.cpp.obj
@@ -464,7 +457,6 @@ client_rbxview_Part.cpp.obj
 client_rbxview_TorsoMesh.cpp.obj
 client_rbxview_WedgeMesh.cpp.obj
 client_rbxview_MaterialFactory.cpp.obj
-client_rbxview_ViewBase.cpp.obj
 client_rendering_appdraw_AdornG3D.cpp.obj
 client_rendering_appdraw_AdornRbxGfx.cpp.obj
 client_rendering_appdraw_DrawAdorn.cpp.obj
@@ -554,7 +546,6 @@ client_rendering_renderlib_TextureProxy.cpp.obj
 client_rendering_renderlib_TextureProxyRender.cpp.obj
 client_rendering_renderlib_VARAreaRef.cpp.obj
 client_app_v8datamodel_OgreQuaternionMethods.cpp.obj
-client_app_v8datamodel_StdMapInstancePtrHistoryItem.cpp.obj
 client_app_v8kernel_Triangle.cpp.obj
 client_win_CIDEDocManagerCtor.cpp.obj
 client_win_BrowserView.cpp.obj
@@ -624,7 +615,6 @@ libraries_scintilla_ScintillaCtrl.cpp.obj
 libraries_scintilla_ScintillaDocView.cpp.obj
 libraries_zlib_crc32.cpp.obj
 client_rendering_renderlib_EffectSettings.cpp.obj
-client_app_util_SmartPointerInstances.cpp.obj
 client_rbxview_MeshFactoryWedgeMeshInitCache.cpp.obj
 client_rendering_g3d_g3dcpp_LevelBuilder.cpp.obj
 client_rbxview_MeshCtorLevelBuilder.cpp.obj
