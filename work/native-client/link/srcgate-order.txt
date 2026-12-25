@@ -159,11 +159,8 @@ client_app_reflection_Reflection_property.cpp.obj
 client_app_reflection_Signal.cpp.obj
 client_app_reflection_Type.cpp.obj
 client_app_script_BoostThreadStartup.cpp.obj
-client_app_script_BridgeRegisterClass.cpp.obj
 client_app_script_FunctionRefCtor.cpp.obj
-client_app_script_LuaInstanceBridge.cpp.obj
 client_app_script_LuaMemory.cpp.obj
-client_app_script_LuaSignalBridge.cpp.obj
 client_app_script_Script.cpp.obj
 client_app_script_ScriptContext_loadfile.cpp.obj
 client_app_script_ThreadRef.cpp.obj
@@ -207,7 +204,6 @@ client_app_v8datamodel_CameraConstants.cpp.obj
 client_app_v8world_ClumpStage.cpp.obj
 client_app_v8datamodel_CreateRenderDevice.cpp.obj
 client_rendering_g3d_glg3dcpp_DepthBlur.cpp.obj
-client_app_reflection_EnumPropertyDescriptor.cpp.obj
 client_network_ErrorUploader.cpp.obj
 client_win_EventHandler.cpp.obj
 client_app_v8datamodel_LuaArgs.cpp.obj
@@ -237,7 +233,6 @@ client_network_raknet30_source_PluginInterface_ctor.cpp.obj
 libraries_scintilla_CTempBufferMethods.cpp.obj
 client_app_v8datamodel_ReflectionTypeSingletonLeftovers.cpp.obj
 client_rbxview_RegionRendererRender.cpp.obj
-client_rendering_renderlib_RenderStats.cpp.obj
 client_app_v8datamodel_RootDescriptor.cpp.obj
 client_app_v8datamodel_SProcessEvent.cpp.obj
 client_rendering_g3d_glg3dcpp_Shape.cpp.obj
