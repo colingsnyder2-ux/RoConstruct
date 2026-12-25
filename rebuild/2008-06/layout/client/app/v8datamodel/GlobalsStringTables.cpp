@@ -66,7 +66,6 @@ extern "C" {
 	unsigned char g_0097e174[64];
 }
 #pragma comment(linker, "/alternatename:_g_0080b730=??_7Descriptor@Reflection@RBX@@6B@")
-#pragma comment(linker, "/alternatename:_g_float_008163a4=__real@42c80000")
 #pragma comment(linker, "/alternatename:_g_typeinfo_009329e0=??_R0?AV?$bind_t@ABHP6AABHPBH@ZV?$list1@V?$value@PBH@_bi@boost@@@_bi@boost@@@_bi@boost@@@8")
 #pragma comment(linker, "/alternatename:_g_0096c268=?_pAtlModule@ATL@@3PAVCAtlModule@1@A")
 #pragma comment(linker, "/alternatename:_g_0096dd10=?sing@?$GlobalSettingsItem@VGameSettings@RBX@@$1?sGameSettings@2@3QBDB@RBX@@0PAV12@A")

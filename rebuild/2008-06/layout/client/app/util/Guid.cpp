@@ -270,3 +270,22 @@ Base::Base(void*, void*, Function function) : table(0)
 		function.table->manage(function.data, data, 0);
 	}
 }
+
+// ---- merged from DataLt.cpp ----
+namespace RBX
+{
+	__declspec(noinline) bool Guid::Data::operator<(const Data& other) const
+	{
+		const Name* o = other.scope;
+		const Name* s = scope;
+		switch (s == o ? 0 : s->toString().compare(o->toString()))
+		{
+		case -1:
+			return true;
+		case 0:
+			return index < other.index;
+		default:
+			return false;
+		}
+	}
+}

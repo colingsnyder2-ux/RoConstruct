@@ -84,7 +84,6 @@ struct ClampedFloatObject
 };
 
 // INFERRED: global float upper bound at 0x8163a4
-extern "C" float g_float_008163a4;
 // INFERRED: property descriptor at 0x96d49c, passed to the change notifier
 extern "C" char g_desc_0096d49c[];
 
@@ -92,7 +91,7 @@ extern "C" char g_desc_0096d49c[];
 
 extern "C" void __fastcall fn_004490c0(ClampedFloatObject* self, int unusedEdx, float v)
 {
-	float upper = g_float_008163a4;
+	float upper = 100.0f;
 	const float* p = (v > self->minValue) ? &v : &self->minValue;
 	if (!(upper > *p))
 		p = &upper;

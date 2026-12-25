@@ -4520,16 +4520,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/ActiveDocView.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/ActiveDocView.cpp",
-   "rebuild/2008-06/native-classes/ActiveDocViewRefresh.cpp",
-   "rebuild/2008-06/native-classes/ActiveDocumentData.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  }
- },
  "rebuild/2008-06/layout/client/win/RBXImage.cpp": {
   "source": "rebuild/2008-06/native-classes/AppLeaves2008RBXImage.cpp",
   "build": {
@@ -4605,38 +4595,8 @@
   ],
   "sources": [
    "rebuild/2008-06/native-classes/AppUnit660_2008GroupDragTool.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_tool_GroupDragToolExtraA.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/tool/PartDragTool.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_tool_PartDragTool.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// =============================================================================",
-     "// PartDragTool.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/tool/PartDragTool.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_tool_GroupDragToolExtraA.cpp",
+   "rebuild/2008-06/gated-sources/layout_n256_client_app_tool_PartDragTool.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/RbxSubEntity.cpp": {
@@ -8280,7 +8240,8 @@
    "rebuild/2008-06/gated-sources/layout_OneBuildGuidRegister.cpp",
    "rebuild/2008-06/gated-sources/layout_n273_client_app_util_Fn_005a8440.cpp",
    "rebuild/2008-06/native-classes/Fn_005a8260.cpp",
-   "rebuild/2008-06/native-classes/AliasAbiBoostStubs20261206.cpp"
+   "rebuild/2008-06/native-classes/AliasAbiBoostStubs20261206.cpp",
+   "rebuild/2008-06/gated-sources/layout_GuidLess.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/Http.cpp": {
@@ -11436,7 +11397,11 @@
    "rebuild/2008-06/native-classes/ReplicatorBases.cpp",
    "work/native-client/layout/roclib-units/004af9d0.cpp",
    "rebuild/2008-06/native-classes/Fn_0061ba10.cpp",
-   "rebuild/2008-06/native-classes/SubchatRecovery2008C.cpp"
+   "rebuild/2008-06/native-classes/SubchatRecovery2008C.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorOnReceive2008.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorOnServiceProvider_004b87f0.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorOnPropertyChanged_004b0540.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorUpdate2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/network/Streaming.cpp": {
@@ -18099,30 +18064,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/ReplicatorOnReceive.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mark-outofline"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Network::Replicator::OnReceive 004b8c20 (inactive). Replaces the mined analog src/2008-06/004b8c20.cpp",
-     "// Client/Network/Replicator.cpp OnReceive. Branches (jump table 004b90f8/004b90d4, ids 0x0d..0x4f): 0x18 ID_TIMESTAMP 004abc00,",
-     "// 0x0d/0x10 connection accepted/new incoming -> send dictionaries (ID 0x4d), 0x4d ID_DICTIONARIES receive, 0x13 lost, 0x12",
-     "// disconnect notification, 0x4e ID_DATA 004b8b60, 0x4f ID_REQUEST_MARKER, 0x4b ID_SET_GLOBALS.",
-     "// Uses Network/Replicator2008.h (OnReceive_ID_TIMESTAMP 004abc00, receiveData 004b8b60, DescriptorDictionary::send /",
-     "// ::Receiver::receive) and reflection/signal.h (arity-3 fire), folded in from variants/onrecv (lane dr, 2026-12-13)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/ReplicatorOnReceive2008.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorOnServiceProvider_004b87f0.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorOnPropertyChanged_004b0540.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorUpdate2008.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/TextureProxyResolve.cpp": {
   "source": "rebuild/2008-06/native-classes/TextureProxyResolve2008.cpp",
   "build": {
@@ -21952,7 +21893,10 @@
    "rebuild/2008-06/native-classes/DocumentLoadFile.cpp",
    "rebuild/2008-06/native-classes/DocumentLoadFromString.cpp",
    "rebuild/2008-06/native-classes/DocumentExecute.cpp",
-   "rebuild/2008-06/native-classes/SaveToRobloxSubDialogs.cpp"
+   "rebuild/2008-06/native-classes/SaveToRobloxSubDialogs.cpp",
+   "rebuild/2008-06/native-classes/ActiveDocView.cpp",
+   "rebuild/2008-06/native-classes/ActiveDocViewRefresh.cpp",
+   "rebuild/2008-06/native-classes/ActiveDocumentData.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -22655,20 +22599,6 @@
    "profile": "vendor",
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
- },
- "rebuild/2008-06/layout/client/app/util/DataLt.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_GuidLess.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/util/ExtentsExpress.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_unclassified_Exact_0060f9b0.cpp",
