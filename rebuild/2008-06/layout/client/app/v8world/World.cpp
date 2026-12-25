@@ -12,6 +12,7 @@
 #include "v8datamodel/PhysicsService.h"
 #include "v8datamodel/DebugSettings.h"
 #include "v8kernel/Connector2008.h"
+#include "v8world/SpatialHash2008.h"
 
 namespace RBX
 {
@@ -413,4 +414,13 @@ namespace RBX
 			return NULL;
 		}
 	}
+}
+
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+
+namespace RBX
+{
+	World::EThrottle World::environmentalThrottle = World::DefaultAuto; // 0097ac54 (.bss, 0)
+	int SpatialHash::gridSize = 8;                                      // 009625ac (.data, initial 8)
+	bool ContactManager::ignoreBool = false;                            // INFERRED: address unknown, zero
 }

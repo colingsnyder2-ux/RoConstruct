@@ -3,6 +3,8 @@
 #include <boost/thread/tss.hpp>
 #include "util/standardout.h"
 #include <boost/bind.hpp>
+#include <boost/iostreams/copy.hpp>
+#include <boost/thread/mutex.hpp>
 
 namespace RBX
 {
@@ -189,3 +191,12 @@ const char* currentThreadName()
 template class boost::thread_specific_ptr<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >;
 
 const char* defaultThreadName = "rbx_thread";
+
+template std::streamsize boost::iostreams::detail::copy_impl(
+    boost::reference_wrapper<std::istream>, boost::reference_wrapper<std::ostream>, std::streamsize);
+
+boost::mutex& __cdecl moo2()
+{
+	static boost::mutex m;
+	return m;
+}

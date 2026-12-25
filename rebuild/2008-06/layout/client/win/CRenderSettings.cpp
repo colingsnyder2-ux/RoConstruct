@@ -929,3 +929,13 @@ template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum C
 template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::BevelMode>;
 template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::ShadowMode>;
 template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::AASamples>;
+
+namespace RBX
+{
+	template<typename Class, typename DerivedClass, const char* ClassName>
+	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable()
+	{
+	}
+
+	template DescribedCreatable<CRenderSettings, GlobalSettings::Item, sRenderSettings>::DescribedCreatable();
+}

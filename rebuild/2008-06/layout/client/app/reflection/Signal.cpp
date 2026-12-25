@@ -323,3 +323,11 @@ extern "C" void* __fastcall fn_004d7a80(char* self, int unusedEdx)
 	}
 	return 0;
 }
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		GenericSlotWrapper::~GenericSlotWrapper() {}
+	}
+}

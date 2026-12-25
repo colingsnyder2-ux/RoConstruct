@@ -12,6 +12,8 @@
 #include "v8datamodel/DataModel.h"
 #include "RenderLib/ViewNew2008.h"
 #include "RbxGraphics/AdornRbxGfx2008.h"
+#include <shlobj.h>
+#include <string>
 
 BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
 ON_WM_CREATE()
@@ -916,4 +918,19 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
 			throw std::runtime_error(std::string("Graphics failed to initialize"));
 		}
 	}
+}
+
+namespace RBX
+{
+	ContentProvider* guiContentProvider = NULL;
+}
+
+std::string getFolderPath(int csidl)
+{
+	std::string result;
+	LPITEMIDLIST pidl;
+	char path[MAX_PATH];
+	if (SUCCEEDED(SHGetSpecialFolderLocation(0, csidl, &pidl)) && SHGetPathFromIDListA(pidl, path))
+		result = path;
+	return result;
 }

@@ -31,6 +31,9 @@
 #include <atlpath.h>
 #include <direct.h>
 #include <string>
+#include "CBrowserDoc.h"
+#include "CBrowserFrameWnd.h"
+#include "CBrowserView.h"
 
 CString applicationBaseUrl();
 
@@ -682,4 +685,11 @@ std::string archiveFile(const char* file, std::string folder)
 	if (!MoveFileA(file, destination))
 		DeleteFileA(file);
 	return std::string(destination);
+}
+
+CBrowserDocManager::CBrowserDocManager()
+{
+	browserTemplate = new CSingleDocTemplate(
+	    0xb9, RUNTIME_CLASS(CBrowserDoc), RUNTIME_CLASS(CBrowserFrameWnd), RUNTIME_CLASS(CPlayBrowserView));
+	AddDocTemplate(browserTemplate);
 }

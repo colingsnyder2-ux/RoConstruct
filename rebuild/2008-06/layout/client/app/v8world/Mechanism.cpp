@@ -24,3 +24,17 @@ namespace RBX
 		return false;
 	}
 }
+
+namespace RBX
+{
+	class SimJob;
+	class Assembly;
+
+	SimJob* getMechanismFromPrimitive_005e50c0(const Primitive* primitive)
+	{
+		Assembly* assembly;
+		if (primitive && (assembly = primitive->getAssembly()))
+			return *(SimJob**)((char*)assembly + 0x40); // INFERRED: 005e6110 `mov eax, [ecx+0x40]`
+		return 0;
+	}
+}
