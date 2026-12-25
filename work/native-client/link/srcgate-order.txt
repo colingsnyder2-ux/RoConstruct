@@ -301,7 +301,6 @@ client_app_util_MetadataExplorer.cpp.obj
 client_app_util_Name.cpp.obj
 client_app_util_CompareNames.cpp.obj
 client_app_util_NormalId.cpp.obj
-client_app_util_Quaternion.cpp.obj
 client_app_util_Rect.cpp.obj
 client_app_util_Sound.cpp.obj
 client_app_util_SoundReflection.cpp.obj
@@ -335,7 +334,6 @@ client_app_util_ContentProviderUnlock.cpp.obj
 client_app_v8datamodel_CreatePartMaterial.cpp.obj
 client_app_v8datamodel_DocumentInitialize.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
-client_app_v8datamodel_FaceInstance.cpp.obj
 client_app_v8datamodel_FactoryProductCreatorsNames.cpp.obj
 client_app_v8datamodel_Feature.cpp.obj
 client_app_v8datamodel_FilteredSelection.cpp.obj
