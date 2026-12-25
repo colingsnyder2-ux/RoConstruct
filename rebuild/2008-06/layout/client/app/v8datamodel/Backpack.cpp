@@ -4,6 +4,11 @@
 #include "v8datamodel/Workspace.h"
 #include "Network/Players.h"
 #include "reflection/reflection.inl"
+#include "v8datamodel/DataModel.h"
+#include "StandardVerbs.h"
+#include "Network/Client2008.h"
+#include "Network/Server2008.h"
+#include "v8datamodel/Hopper.h"
 extern "C" char g_0083ba4c[]; // INFERRED: unnamed global at 0x0083ba4c in the original
 extern "C" char g_0083ba68[]; // INFERRED: unnamed global at 0x0083ba68 in the original
 extern "C" char g_0083ba70[]; // INFERRED: unnamed global at 0x0083ba70 in the original
@@ -118,3 +123,68 @@ template class boost::shared_ptr<RBX::GuiItem>;
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Backpack, RBX::Hopper,
     RBX::sBackpack>::Creator::create() const;
+
+namespace RBX
+{
+
+	static __declspec(noinline) void checkRunPermissions(Instance* instance)
+	{
+		if (Network::Client::clientIsPresent(instance, true) && !Network::Server::serverIsPresent(instance, true))
+		{
+			std::string message("Insufficinet permissions");
+			throw std::runtime_error(message);
+		}
+	}
+
+	bool ClearBackpack::isEnabled() const
+	{
+		Network::Player* player = Network::Players::findLocalPlayer(dataModel);
+		if (player)
+		{
+			Backpack* backpack = player->getPlayerBackpack();
+			if (backpack)
+				return backpack->numChildren() > 0;
+		}
+		return false;
+	}
+
+	void ClearBackpack::doIt(IDataState*)
+	{
+		checkRunPermissions(dataModel);
+		if (Network::Player* player = Network::Players::findLocalPlayer(dataModel))
+			player->getPlayerBackpack()->removeAllChildren();
+	}
+
+	ClearBackpack::ClearBackpack(DataModel* dm)
+	    : Verb(dm ? static_cast<VerbContainer*>(dm) : 0, std::string("ClearBackpack")),
+	      dataModel(dm)
+	{
+	}
+}
+
+namespace RBX
+{
+
+	bool ClearStarterpack::isEnabled() const
+	{
+		if (dataModel)
+		{
+			StarterPackService* starter =
+			    ServiceProvider::find<StarterPackService>(static_cast<const ServiceProvider*>(dataModel));
+			if (starter)
+				return starter->numChildren() > 0;
+		}
+		return false;
+	}
+
+	void ClearStarterpack::doIt(IDataState*)
+	{
+		checkRunPermissions(dataModel);
+		StarterPackService* starter =
+		    ServiceProvider::find<StarterPackService>(static_cast<const ServiceProvider*>(dataModel));
+		if (starter)
+			starter->removeAllChildren();
+	}
+
+	ClearStarterpack::ClearStarterpack(RBX::DataModel* dm) : Verb(dm, std::string("ClearStarterpack")), dataModel(dm) {}
+}

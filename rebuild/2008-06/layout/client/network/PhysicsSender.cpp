@@ -20,6 +20,9 @@
 #include <GetTime.h>
 #include <boost/bind.hpp>
 #include <algorithm>
+#include "util/Math.h"
+#include <G3D/g3dmath.h>
+#include <float.h>
 
 namespace
 {
@@ -272,6 +275,55 @@ namespace RBX
 				if (!bitStream.ReadVector(position.x, position.y, position.z))
 					throw std::runtime_error("IPhysicsSender::readPosition failed reading vector");
 			}
+		}
+	}
+}
+
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+#define NATIVE_CLUMP_DECL // the 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h (getMaxRadius)
+
+namespace
+{
+	float physicsMinError = 3.0f;        // 0093cc38 INFERRED name: low bound of the error clamp in 004c9e30
+	float physicsMaxError = 1000.0f;     // 0093cc3c INFERRED name: high bound of the error clamp in 004c9e30
+	float physicsMaxAccumulated = 50.0f; // 0093cc44 INFERRED name: high bound of the accumulated clamp in 004c9e30
+}
+
+namespace RBX
+{
+	namespace Network
+	{
+		bool PhysicsSender::PartItem::update(
+		    const G3D::CoordinateFrame& reference, ModelInstance* character, int newSequence)
+		{
+			if (lastSendStep >= newSequence)
+				return false;
+
+			Assembly* assembly = part->getPrimitive()->getAssembly();
+			if (assembly)
+				accumulated = G3D::clamp(assembly->getMaxRadius() * 2.0f, accumulated, physicsMaxAccumulated);
+			float radius = assembly ? assembly->getMaxRadius() : 0.0f;
+
+			error = Math::taxiCabMagnitude(part->getCoordinateFrame().translation - reference.translation) - radius;
+			error = G3D::clamp(error, physicsMinError, physicsMaxError);
+
+			if (lastSendStep == -1)
+			{
+				priority = accumulated * accumulated / error;
+				lastFrame = part->getCoordinateFrame();
+			}
+			else if (part->isDescendentOf(character))
+			{
+				priority = DBL_MAX;
+			}
+			else
+			{
+				float delta = Math::taxiCabMagnitude(part->getCoordinateFrame().translation - lastFrame.translation);
+				float rotation = (part->getCoordinateFrame().rotation != lastFrame.rotation) ? 1.0f : 0.0f;
+				priority = (rotation + delta) / error * accumulated * accumulated;
+			}
+			lastSendStep = newSequence;
+			return true;
 		}
 	}
 }

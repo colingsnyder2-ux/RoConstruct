@@ -2,6 +2,7 @@
 #include "util/LDrawMapRoot.h"
 #include "v8xml/XmlSerializer.h"
 #include <fstream>
+#include "util/LDrawEntities.h"
 
 extern "C" int __stdcall g(int);
 
@@ -217,3 +218,21 @@ template class std::map<std::basic_string<char, std::char_traits<char>, std::all
         RBX::LDraw2Lua::LDraw2RobloxPartMap*> > >;
 template class std::map<int, RBX::LDraw2Lua::LDraw2RobloxColorMap*, std::less<int>,
     std::allocator<std::pair<int const, RBX::LDraw2Lua::LDraw2RobloxColorMap*> > >;
+
+namespace RBX
+{
+	namespace LDraw2Lua
+	{
+		LuaWriter::~LuaWriter()
+		{
+			unsigned int count = items.size();
+			for (unsigned int i = 0; i < count; ++i)
+			{
+				LuaObjectWriter* p = items.at(i);
+				if (p)
+					delete p;
+			}
+			items.erase(items.begin(), items.end());
+		}
+	}
+}

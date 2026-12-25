@@ -15,6 +15,7 @@
 #include "tool/ShootTools.h"
 #include "tool/DecalTool.h"
 #include "tool/SurfaceTools.h"
+#include "tool/FlatTool.h"
 
 namespace RBX
 {
@@ -491,4 +492,27 @@ RBX_MOTOR_TOOL(RightMotorTool, Controller::RIGHT_TRACK_INPUT)
 RBX_MOTOR_TOOL(LeftMotorTool, Controller::LEFT_TRACK_INPUT)
 RBX_MOTOR_TOOL(OscillateMotorTool, Controller::SIN_INPUT)
 #undef RBX_MOTOR_TOOL
+}
+
+namespace RBX
+{
+	char sFlatTool[] = "FlatTool";
+
+	const std::string FlatTool::getCursorName() const
+	{
+		return "FlatCursor";
+	}
+
+	MouseCommand* FlatTool::isSticky() const
+	{
+		return new FlatTool(workspace);
+	}
+
+	void FlatTool::applyToSurface(Surface* surface)
+	{
+		surface->getPartInstance()->destroyJoints();
+		surface->flat();
+		surface->getPartInstance()->join();
+	}
+
 }

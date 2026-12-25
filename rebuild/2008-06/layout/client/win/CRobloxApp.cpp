@@ -34,6 +34,8 @@
 #include "CBrowserDoc.h"
 #include "CBrowserFrameWnd.h"
 #include "CBrowserView.h"
+#include <boost/thread/once.hpp>
+#include <boost/thread/tss.hpp>
 
 CString applicationBaseUrl();
 
@@ -692,4 +694,34 @@ CBrowserDocManager::CBrowserDocManager()
 	browserTemplate = new CSingleDocTemplate(
 	    0xb9, RUNTIME_CLASS(CBrowserDoc), RUNTIME_CLASS(CBrowserFrameWnd), RUNTIME_CLASS(CPlayBrowserView));
 	AddDocTemplate(browserTemplate);
+}
+
+const char* currentThreadName();
+
+LogManager::LogManager(const char* label) : log(0), threadId(GetCurrentThreadId()), name(label) {}
+
+ThreadLogManager::ThreadLogManager() : LogManager(currentThreadName()) {}
+
+namespace
+{
+	boost::thread_specific_ptr<ThreadLogManager>* threadLogs;
+	boost::once_flag threadLogsOnce = BOOST_ONCE_INIT;
+
+	void initializeThreadLogs()
+	{
+		static boost::thread_specific_ptr<ThreadLogManager> storage;
+		threadLogs = &storage;
+	}
+}
+
+ThreadLogManager* currentThreadLogManager()
+{
+	boost::call_once(initializeThreadLogs, threadLogsOnce);
+	ThreadLogManager* manager = threadLogs->get();
+	if (!manager)
+	{
+		manager = new ThreadLogManager;
+		threadLogs->reset(manager);
+	}
+	return manager;
 }

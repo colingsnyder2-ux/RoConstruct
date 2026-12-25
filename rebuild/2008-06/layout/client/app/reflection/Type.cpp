@@ -1,6 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CPropGrid.h"
 #include "reflection/object.h"
+#include <vector>
 
 namespace RBX
 {
@@ -60,3 +61,48 @@ template class std::vector<RBX::Reflection::ClassDescriptor const*,
 template class boost::_bi::value<CPropGrid::Item*>;
 template class boost::_mfi::mf1<void, CPropGrid::Item, RBX::Reflection::ClassDescriptor const*>;
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Reflection::ClassDescriptor const*> >;
+
+namespace boost
+{
+	void __cdecl call_once(void(__cdecl* func)(), long& flag);
+}
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		class ClassDescriptor;
+		class PropertyDescriptor;
+
+		long propertyRegistryOnce;     // 00971004
+		static long classRegistryOnce; // 00974cb4
+
+		static std::vector<ClassDescriptor*>& classStorage()
+		{
+			static std::vector<ClassDescriptor*> all;
+			return all;
+		}
+
+		static void __cdecl initClassRegistry()
+		{
+			classStorage();
+		}
+
+		std::vector<ClassDescriptor*>& allClassDescriptors()
+		{
+			boost::call_once(&initClassRegistry, classRegistryOnce);
+			return classStorage();
+		}
+
+		std::vector<PropertyDescriptor*>& allPropertyDescriptors()
+		{
+			static std::vector<PropertyDescriptor*> all;
+			return all;
+		}
+
+		void initPropertyRegistry()
+		{
+			allPropertyDescriptors();
+		}
+	}
+}
