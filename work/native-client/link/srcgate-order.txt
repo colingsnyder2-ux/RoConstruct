@@ -95,7 +95,6 @@ client_app_v8datamodel_LuaBridgeInstance.cpp.obj
 client_app_gui_GuiItem.cpp.obj
 client_app_util_RunStateOwner.cpp.obj
 libraries_crt_StdSet_int.cpp.obj
-client_rbxview_CreateClothed.cpp.obj
 client_rendering_g3d_glg3dcpp_Sky.cpp.obj
 client_win_CPropGridMethods.cpp.obj
 client_network_NetworkCtor.cpp.obj
@@ -231,8 +230,6 @@ libraries_crt_LocaleId.cpp.obj
 client_app_v8datamodel_LuaPush.cpp.obj
 client_app_util_FileVersionInfo.cpp.obj
 client_app_util_ClassNameStrings.cpp.obj
-client_app_v8datamodel_DoubleValueDefaultValue.cpp.obj
-client_app_util_InstanceHandleCtorRefIO.cpp.obj
 client_app_v8datamodel_GlobalsStringTables.cpp.obj
 client_app_v8datamodel_GlobalsRegistryAndCaches.cpp.obj
 client_app_v8datamodel_GlobalsRegistryPtr.cpp.obj
@@ -301,7 +298,6 @@ client_app_util_Timer.cpp.obj
 client_app_util_Utilities.cpp.obj
 libraries_zlib_zutil.cpp.obj
 client_app_util_TypedStatsItemStopwatch.cpp.obj
-client_win_CSelectionPropGrid.cpp.obj
 client_app_v8datamodel_SharedPtrTimerServiceDtor.cpp.obj
 client_app_v8datamodel_AuthoringSettings.cpp.obj
 client_app_v8datamodel_BadCast.cpp.obj
@@ -322,7 +318,6 @@ client_app_v8datamodel_DebrisService.cpp.obj
 client_app_v8datamodel_DebugSettings.cpp.obj
 client_app_util_MutexLockLock.cpp.obj
 client_app_util_ContentProviderUnlock.cpp.obj
-client_app_v8datamodel_CreatePartMaterial.cpp.obj
 client_app_v8datamodel_DocumentInitialize.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
 client_app_v8datamodel_FactoryProductCreatorsNames.cpp.obj
@@ -389,7 +384,6 @@ client_app_v8datamodel_Visit.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
 client_app_v8datamodel_WorldServiceFactories.cpp.obj
 client_app_v8datamodel_ConnectionDtor.cpp.obj
-client_app_v8datamodel_ServiceProviderCreateDebrisService.cpp.obj
 client_app_util_Unidentified.cpp.obj
 client_app_v8datamodel_StdVector.cpp.obj
 client_app_v8kernel_AggregateChunk.cpp.obj
@@ -498,7 +492,6 @@ client_rendering_appdraw_AdornRbxGfx.cpp.obj
 client_rendering_appdraw_DrawAdorn.cpp.obj
 client_rendering_appdraw_Fonts.cpp.obj
 client_rendering_appdraw_HitTest.cpp.obj
-client_rendering_appdraw_PartTypeEnums.cpp.obj
 client_rendering_appdraw_RbxSubEntity.cpp.obj
 client_rendering_appdraw_Textures.cpp.obj
 client_rendering_g3d_g3dcpp_Aabox.cpp.obj
@@ -573,7 +566,6 @@ client_rendering_rbxogre_StdMap.cpp.obj
 client_rendering_rbxogre_StdMedianFloat.cpp.obj
 client_rendering_renderlib_AggregatingSceneManager.cpp.obj
 client_rendering_renderlib_Clusterer.cpp.obj
-client_rendering_renderlib_ElementVector.cpp.obj
 client_rendering_renderlib_RenderSceneVertexList.cpp.obj
 client_rendering_renderlib_Material.cpp.obj
 client_rendering_renderlib_Mesh.cpp.obj
@@ -586,7 +578,6 @@ client_rendering_renderlib_TextureProxy.cpp.obj
 client_rendering_renderlib_TextureProxyRender.cpp.obj
 client_rendering_renderlib_VARAreaRef.cpp.obj
 client_app_v8datamodel_OgreQuaternionMethods.cpp.obj
-client_win_LDrawPart.cpp.obj
 client_app_v8datamodel_StdMapInstancePtrHistoryItem.cpp.obj
 client_app_v8kernel_Triangle.cpp.obj
 client_win_CIDEDocManagerCtor.cpp.obj
