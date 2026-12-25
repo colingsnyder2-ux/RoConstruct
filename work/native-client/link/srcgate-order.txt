@@ -179,7 +179,6 @@ client_app_humanoid_HumanoidState.cpp.obj
 client_app_humanoid_HumanoidStateDetectClimb.cpp.obj
 client_app_humanoid_HumanoidStates1Leaves.cpp.obj
 client_app_humanoid_Jumping.cpp.obj
-client_app_humanoid_VelocityCtor.cpp.obj
 client_app_humanoid_RunningBase.cpp.obj
 client_app_v8datamodel_FilteredSelectionCtor.cpp.obj
 client_app_humanoid_PropDescriptorHumanoidCtor.cpp.obj
@@ -216,8 +215,6 @@ client_app_tool_ServiceProviderClassIndexFind.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
 client_network_PlayerAppearance.cpp.obj
 client_app_v8datamodel_DataModelSettings.cpp.obj
-client_rbxview_QueryClickDetectors.cpp.obj
-client_app_util_MovingNoPhysicsBaseOnStep.cpp.obj
 libraries_mfc_atl_atlmfc_src_atl_AtlThrowImpl.cpp.obj
 client_rendering_rbxogre_AdornRbxGfxShapes.cpp.obj
 client_win_DHTMLWindowMethods.cpp.obj
@@ -372,7 +369,6 @@ client_app_util_RunServiceTemplates.cpp.obj
 client_app_v8tree_ServiceChangeHistory.cpp.obj
 client_app_util_Sound.cpp.obj
 client_app_util_SoundReflection.cpp.obj
-client_app_util_SoundServiceStatsItemCtor.cpp.obj
 client_app_util_Sound_2.cpp.obj
 client_app_util_CreateObject.cpp.obj
 client_app_v8datamodel_Sparkles.cpp.obj
@@ -409,7 +405,6 @@ client_app_v8datamodel_ClearBackpack.cpp.obj
 client_app_v8datamodel_ClearStarterpack.cpp.obj
 client_app_v8datamodel_ClickDetector.cpp.obj
 client_app_v8datamodel_ClothingThunks.cpp.obj
-client_app_v8datamodel_CollectDragParts.cpp.obj
 client_app_v8datamodel_Commands.cpp.obj
 client_app_v8datamodel_ControllerInputTypeValueGenericConvert.cpp.obj
 client_app_v8datamodel_CustomMesh.cpp.obj
@@ -479,7 +474,6 @@ client_app_v8datamodel_RefPropDescriptorBatchB.cpp.obj
 client_app_tool_ResizeTool.cpp.obj
 client_app_v8datamodel_RocketTool.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
-client_app_v8datamodel_RunServiceIdleCpu.cpp.obj
 client_app_v8datamodel_SafeChat.cpp.obj
 client_app_v8datamodel_ScriptMouseCommand.cpp.obj
 client_app_v8datamodel_Seat.cpp.obj
