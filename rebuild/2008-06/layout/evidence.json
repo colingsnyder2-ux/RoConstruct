@@ -5478,20 +5478,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/HandleHitTest.cpp": {
-  "source": "rebuild/2008-06/native-classes/HandleHitTest.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/humanoid/RunningBase.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -5941,10 +5927,6 @@
    "flags": "/O2 /GS- /EHsc /MD /fp:fast /D_AFXDLL /GS-"
   }
  },
- "rebuild/2008-06/layout/client/app/util/SoundWorld.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n270_client_app_util_SoundWorld.cpp",
-  "build": {}
- },
  "rebuild/2008-06/layout/client/app/v8world/SimJob.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -6034,10 +6016,14 @@
    "rebuild/2008-06/native-classes/AutoRecover_004ea860.cpp",
    "rebuild/2008-06/native-classes/FunctorInst_004ea540.cpp",
    "rebuild/2008-06/native-classes/ViewNewPart.cpp",
-   "rebuild/2008-06/native-classes/ViewNewPartConstructor2008.cpp"
+   "rebuild/2008-06/native-classes/ViewNewPartConstructor2008.cpp",
+   "rebuild/2008-06/native-classes/ViewNewPartChunkRecovery2008.cpp",
+   "rebuild/2008-06/native-classes/Conv2008_PartChunk_getMesh_004e6b50.cpp",
+   "rebuild/2008-06/native-classes/ViewNewPartChunkChildRemoved.cpp",
+   "rebuild/2008-06/native-classes/Fn_004e8250.cpp"
   ],
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/partchunk-profile"
   }
  },
  "rebuild/2008-06/layout/client/app/gui/Button.cpp": {
@@ -8549,7 +8535,8 @@
    "rebuild/2008-06/native-classes/BoostFilteringStreams2008.cpp",
    "rebuild/2008-06/native-classes/HttpTransportState.cpp",
    "rebuild/2008-06/native-classes/HttpTrustState.cpp",
-   "rebuild/2008-06/native-classes/HttpTrustInitialize.cpp"
+   "rebuild/2008-06/native-classes/HttpTrustInitialize.cpp",
+   "rebuild/2008-06/native-classes/Live3_Negotiate.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -8756,7 +8743,8 @@
    "rebuild/2008-06/native-classes/Fn_00452dc0.cpp",
    "rebuild/2008-06/native-classes/SoundServiceFind.cpp",
    "rebuild/2008-06/native-classes/Inferred_005bc6c0.cpp",
-   "src/2008-06/005bca50.cpp"
+   "src/2008-06/005bca50.cpp",
+   "rebuild/2008-06/gated-sources/layout_n270_client_app_util_SoundWorld.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/UserInputBase.cpp": {
@@ -11810,10 +11798,14 @@
   }
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeer.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n261_client_network_raknet30_source_RakPeer.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../layout/libraries/raknet30-2008/Source"
-  }
+  },
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_n261_client_network_raknet30_source_RakPeer.cpp",
+   "rebuild/2008-06/native-classes/RakPeerBan2008.cpp",
+   "rebuild/2008-06/native-classes/InterpolatingPhysicsReceiverRecovery_004b6290.cpp"
+  ]
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/SocketLayer.cpp": {
   "sources": [
@@ -13558,60 +13550,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CAppObjectSafety.cpp": {
-  "source": "rebuild/2008-06/native-classes/CAppObjectSafety.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include",
-     "// IObjectSafetyRobloxImpl<CApp, 1> IObjectSafety slots (2008-06 native, inactive). CApp2008.h declares both members as",
-     "// explicit specializations, so they are defined here as such. Identity: vftable owner unit VCApp (native-asm), the",
-     "// same shape as the CWorkspace instance 00404d20 / 00404db0 (CWorkspaceObjectSafety.cpp) with the CApp layout:",
-     "// IObjectSafety at CApp+4 (`lea eax, [ebx - 4]`), QueryInterface through GetUnknown() (the first COM map entry,",
-     "// IApp at CApp+0x14, folded to a constant offset without a null test, as in ATL's IObjectSafetyImpl; a plain",
-     "// owner->QueryInterface goes through +0 and static_cast<IApp*> adds a null test: both rejected), and checkSite for CApp at 00407500 (registry placeholder func_00407500, the CApp instance of 00403b60).",
-     "// Replaces IObjectSafetyRobloxImplRecovery_00407690.cpp, whose bodies use nullptr (C2065 under VC9) and an invented",
-     "// FinalConstruct call."
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// 00407180 (505 B): getSiteUrl for the CApp instance (placeholder func_00407180). The shared template member,",
-     "// identical to the CWorkspaceSiteUrl.cpp definition (CWorkspace instance 00403210); the CApp instance differs only",
-     "// in the base offsets (IObjectSafety at +4, IObjectWithSite at +0xc). Repeated here because the template body",
-     "// lives in a .cpp rather than CWorkspace.h, so this unit can instantiate it for CApp (see header proposal)."
-    ]
-   },
-   {
-    "line": 46,
-    "text": [
-     "// 00407500 (399 B): checkSite for the CApp instance (registry ?checkSite@?$IObjectSafetyRobloxImpl@VCApp@@$00@@QAEJXZ",
-     "// in reference bindings; placeholder func_00407500). Instruction-for-instruction the CWorkspace instance 00403b60",
-     "// (CWorkspaceSiteCheck.cpp) with the CApp layout (IObjectSafety at +4, IObjectWithSite at +0xc), getSiteUrl 00407180",
-     "// and the error context 00816508 instead of 008164f8.",
-     "// INFERRED: written as a member specialization following the CApp2008.h pattern for the other two slots, because",
-     "// the per-class error GUID differs while the shared template body lives in CWorkspaceSiteCheck.cpp."
-    ]
-   },
-   {
-    "line": 73,
-    "text": [
-     "// 00407690 (137 B): GetInterfaceSafetyOptions."
-    ]
-   },
-   {
-    "line": 98,
-    "text": [
-     "// 00407720 (119 B): SetInterfaceSafetyOptions."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CInsertObjectDialog.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-inline-nothrow /I{headers}/variants/std-noinline-dialog /I{headers}/variants/mfc-noinline-pcxstr"
@@ -14872,15 +14810,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/network/raknet30/source/RakPeerBan.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/RakPeerBan2008.cpp",
-   "rebuild/2008-06/native-classes/InterpolatingPhysicsReceiverRecovery_004b6290.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeerLifecycle.cpp": {
   "build": {
@@ -16444,7 +16373,8 @@
    "rebuild/2008-06/native-classes/AutoRecover_0042b080.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_0042b680.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_0042b800.cpp",
-   "rebuild/2008-06/native-classes/CContentRegistration.cpp"
+   "rebuild/2008-06/native-classes/CContentRegistration.cpp",
+   "work/native-client/layout/roclib-units/0042b550.cpp"
   ],
   "build": {
    "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
@@ -17904,17 +17834,6 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/prim /I{headers}/variants/part-embedded /I{headers}/variants/boost-function-pod-vtable /I{headers}/variants/part-resize"
-  }
- },
- "rebuild/2008-06/layout/client/rbxview/PartChunkMethods.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/ViewNewPartChunkRecovery2008.cpp",
-   "rebuild/2008-06/native-classes/Conv2008_PartChunk_getMesh_004e6b50.cpp",
-   "rebuild/2008-06/native-classes/ViewNewPartChunkChildRemoved.cpp",
-   "rebuild/2008-06/native-classes/Fn_004e8250.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/partchunk-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   }
  },
  "rebuild/2008-06/layout/client/win/CPropGridMethods.cpp": {
@@ -22988,7 +22907,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/win/CApp.cpp": {
-  "source": "rebuild/2008-06/native-classes/CAppGetID.cpp",
   "build": {
    "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
   },
@@ -23010,6 +22928,10 @@
      "// 00406f60"
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/CAppGetID.cpp",
+   "rebuild/2008-06/native-classes/CAppObjectSafety.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CRobloxWnd.cpp": {
@@ -23977,24 +23899,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
      "// 0059b5b0 FactoryProduct<PartInstance,PVInstance,sPart>::getClassName as its own unit (hand-written: local template definition, as Accoutrement.cpp)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/HttpNegotiationNegotiate.cpp": {
-  "source": "rebuild/2008-06/native-classes/Live3_Negotiate.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// Live3: url declared in the same scope as result (stack layout closer to 004097c0), /Oy for the biased frame (lea ebp,[esp-0x40]).",
-     "// Remaining diff (82%): original keeps url at [ebp+0x1c] and the 4-byte flag at [ebp+0x38]; ours puts the flag at +0x1c and url at +0x20,",
-     "// and stores setae through a register. INFERRED: class/method names for exe 004097c0 (identity registry: placeholder func_004097c0, no owner class).",
-     "// this=ecx is the negotiation token string; callers reach it as @fn_004097c0@20 (fastcall, edx unused)."
     ]
    }
   ]
@@ -26061,13 +25965,6 @@
   "source": "rebuild/2008-06/gated-sources/layout_n274_client_win_Stopgap6_004622e0.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/win/DHTMLWindowFunctorManager.cpp": {
-  "source": "work/native-client/layout/roclib-units/0042b550.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/win/EventDataInstance.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_007f2bf0.cpp",
@@ -26636,9 +26533,8 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/util/Handle.cpp": {
-  "source": "rebuild/2008-06/native-classes/InstanceHandle2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -26647,6 +26543,10 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/InstanceHandle2008.cpp",
+   "rebuild/2008-06/native-classes/HandleHitTest.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/rbxogre/RbxAdornState.cpp": {

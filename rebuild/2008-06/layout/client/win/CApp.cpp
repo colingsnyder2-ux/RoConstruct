@@ -7,6 +7,7 @@
 #include "CRobloxDoc.h"
 #include "CRobloxView.h"
 #include <guiddef.h>
+#include <shlguid.h>
 
 STDMETHODIMP CApp::get_ID(BSTR* pVal)
 {
@@ -224,3 +225,108 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 // ---- merged from CAppGuids.cpp ----
 extern const IID IID_IApp = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x64, 0xb0, 0x82, 0x6a, 0x00, 0x2e}};
 extern const CLSID CLSID_App = {0xeec6b245, 0x01be, 0x4a51, {0x92, 0xba, 0x2a, 0xfd, 0xaf, 0x97, 0x58, 0x1b}};
+
+template<class T, DWORD Supported>
+HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DWORD& zone)
+{
+	ATL::CComPtr<IServiceProvider> provider;
+	T* owner = static_cast<T*>(this);
+	HRESULT result = owner->GetSite(IID_IServiceProvider, reinterpret_cast<void**>(&provider));
+	if (FAILED(result))
+		return result;
+	ATL::CComPtr<IWebBrowser2> browser;
+	result = provider->QueryService(SID_SWebBrowserApp, IID_IWebBrowser2, reinterpret_cast<void**>(&browser));
+	if (FAILED(result))
+		return result;
+	if (FAILED(browser->get_LocationURL(&url)))
+		return result;
+	ATL::CComPtr<IInternetSecurityManager> security;
+	result = provider->QueryService(
+	    SID_SInternetSecurityManager, IID_IInternetSecurityManager, reinterpret_cast<void**>(&security));
+	if (FAILED(result))
+		return result;
+	result = security->MapUrlToZone(url, &zone, 0);
+	if (FAILED(result))
+		return result;
+	return S_OK;
+}
+
+HRESULT validateWorkspaceSiteZone(const wchar_t*, DWORD);         // 0041dd40
+HRESULT reportWorkspaceSiteError(REFCLSID, const char*, HRESULT); // 00429330
+
+// INFERRED: written as a member specialization following the CApp2008.h pattern for the other two slots, because
+template<>
+HRESULT IObjectSafetyRobloxImpl<CApp, 1>::checkSite()
+{
+	CApp* owner = static_cast<CApp*>(this);
+	ATL::CComPtr<IUnknown> site;
+	if (owner->GetSite(IID_IUnknown, reinterpret_cast<void**>(&site)) == S_OK && site)
+	{
+		ATL::CComBSTR url;
+		DWORD zone;
+		HRESULT result = owner->getSiteUrl(url, zone);
+		if (result)
+			return reportWorkspaceSiteError(browserAppClass, "Failed to get SiteUrl", result);
+		result = validateWorkspaceSiteZone(url, zone);
+		if (result)
+		{
+			CString message;
+			{
+				message.Format("Untrusted Site: %s", CString(url));
+			}
+			const char* (CString::*convert)() const = &CString::operator const char*;
+			return reportWorkspaceSiteError(browserAppClass, (message.*convert)(), result);
+		}
+	}
+	return S_OK;
+}
+
+template<>
+HRESULT __stdcall IObjectSafetyRobloxImpl<CApp, 1>::GetInterfaceSafetyOptions(
+    REFIID iid, DWORD* supported, DWORD* enabled)
+{
+	CApp* owner = static_cast<CApp*>(this);
+	if (!supported || !enabled)
+		return E_POINTER;
+	IUnknown* object;
+	HRESULT result = owner->GetUnknown()->QueryInterface(iid, reinterpret_cast<void**>(&object));
+	if (SUCCEEDED(result))
+	{
+		object->Release();
+		if (checkSite())
+		{
+			*supported = 1;
+			*enabled = 0;
+		}
+		else
+		{
+			*supported = 1;
+			*enabled = currentSafety;
+		}
+	}
+	else
+	{
+		*supported = 0;
+		*enabled = 0;
+	}
+	return result;
+}
+
+template<>
+HRESULT __stdcall IObjectSafetyRobloxImpl<CApp, 1>::SetInterfaceSafetyOptions(REFIID iid, DWORD mask, DWORD enabled)
+{
+	CApp* owner = static_cast<CApp*>(this);
+	IUnknown* object;
+	if (FAILED(owner->GetUnknown()->QueryInterface(iid, reinterpret_cast<void**>(&object))))
+		return E_NOINTERFACE;
+	object->Release();
+	if (mask & ~1)
+		return E_FAIL;
+	HRESULT result = checkSite();
+	if (result != S_OK)
+		return result;
+	currentSafety = (currentSafety & ~mask) | (mask & enabled);
+	return S_OK;
+}
+
+template HRESULT IObjectSafetyRobloxImpl<CApp, 1>::getSiteUrl(ATL::CComBSTR&, DWORD&);
