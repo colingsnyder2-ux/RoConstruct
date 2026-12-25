@@ -581,7 +581,6 @@ client_app_v8datamodel_OgreQuaternionMethods.cpp.obj
 client_app_v8datamodel_StdMapInstancePtrHistoryItem.cpp.obj
 client_app_v8kernel_Triangle.cpp.obj
 client_win_CIDEDocManagerCtor.cpp.obj
-client_win_BinderTemplates.cpp.obj
 client_win_BrowserView.cpp.obj
 client_win_CInsertObjectDialog.cpp.obj
 client_win_CInstanceExplorer.cpp.obj
@@ -658,4 +657,3 @@ client_rendering_rbxogre_RbxAdornStateDisk.cpp.obj
 client_rendering_renderlib_RenderDeviceSetLight.cpp.obj
 client_rendering_renderlib_ArrayCtor.cpp.obj
 libraries_crt_StdPair_int_string_copy.cpp.obj
-client_win_EventDataInstance.cpp.obj
