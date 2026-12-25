@@ -1,7 +1,6 @@
 client_app_util_LinkerAliases.cpp.obj
 libraries_crt___ftol2_sse.cpp.obj
 client_app_util_StdOstreamInsert.cpp.obj
-client_app_tool_Dragger.cpp.obj
 client_app_humanoid_Freefall.cpp.obj
 client_win_CLuaHtmlView.cpp.obj
 client_network_Replicator.cpp.obj
@@ -319,7 +318,6 @@ client_app_util_TypedStatsItemStopwatch.cpp.obj
 client_win_CSelectionPropGrid.cpp.obj
 client_app_v8datamodel_SharedPtrTimerServiceDtor.cpp.obj
 client_app_v8datamodel_AuthoringSettings.cpp.obj
-client_app_v8datamodel_Backpack.cpp.obj
 client_app_v8datamodel_BadCast.cpp.obj
 client_app_v8datamodel_BodyMovers.cpp.obj
 libraries_boost_libs_regex_src_cregex.cpp.obj
@@ -430,7 +428,6 @@ client_app_v8kernel_LinkCtorDtor.cpp.obj
 libraries_boost_libs_signals_src_signal_base.cpp.obj
 client_win_CRenderSettings.cpp.obj
 client_app_v8tree_EnumProperty.cpp.obj
-client_win_ErrorUploader.cpp.obj
 client_app_v8tree_G3DTypedProperties.cpp.obj
 client_app_v8tree_InstanceChildAcceptance.cpp.obj
 client_app_v8tree_InstanceTree.cpp.obj
