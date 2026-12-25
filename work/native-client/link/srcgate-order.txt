@@ -92,7 +92,6 @@ client_win_CRobloxDocMethods.cpp.obj
 client_rbxview_TextureProxyResolve.cpp.obj
 client_win_PropGrid.cpp.obj
 client_app_v8world_SleepStage2008.cpp.obj
-client_network_SerializeEnum.cpp.obj
 client_app_v8datamodel_LocalBackpackItems.cpp.obj
 client_rendering_g3d_glg3dcpp_GFont.cpp.obj
 client_app_v8world_TreeStageMethods.cpp.obj
@@ -325,7 +324,6 @@ client_rbxview_ViewNewCharacterMeshTables.cpp.obj
 client_rbxview_SphereMesh.cpp.obj
 libraries_crt_WinOstream.cpp.obj
 client_app_v8datamodel_WorkspaceStatsNativeUnit.cpp.obj
-client_app_util_XBoolItem.cpp.obj
 client_win_XItem.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_XTPCommandBar.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_XTPControlGallery.cpp.obj
@@ -620,7 +618,6 @@ client_network_Replicator__0049f200.cpp.obj
 client_network_RoundRobinPhysicsSender.cpp.obj
 client_app_reflection_RefPropDescriptor.cpp.obj
 client_network_Streaming.cpp.obj
-client_network_StreamingExtraA.cpp.obj
 client_network_Streaming__00449440.cpp.obj
 client_network_Vec4Result.cpp.obj
 client_network_raknet30_source_CheckSum.cpp.obj
