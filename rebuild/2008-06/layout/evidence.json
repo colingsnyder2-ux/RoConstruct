@@ -1028,45 +1028,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ICameraOwner.cpp": {
-  "source": "rebuild/2008-06/native-classes/ICameraOwner.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded",
-     "// 2008-06 native RBX::ICameraOwner (inactive): the original unit 00641d20..00641fef (between the ICharacterSubject",
-     "// donor ICameraOwner.h (vtable at +0, cameraIgnoreParts vector at +4). Identities from",
-     "// work/2008-06/identity-registry.json; the only known caller of 00641f40 is MegaDragger::startDragging 0060de5f.",
-     "// PartInstance embeds its Primitive (+0x228 in getCameraIgnorePrimitives), hence the part-embedded headers."
-    ]
-   },
-   {
-    "line": 12,
-    "text": [
-     "// 00641d20: weak_ptr<Instance>::lock 005cab00 (folded), PartInstance::getPrimitive (inline, +0x228),",
-     "// vector<const Primitive*>::push_back 004213a0 (folded)."
-    ]
-   },
-   {
-    "line": 28,
-    "text": [
-     "// 00641f40: vector<PartInstance*> temporary (new(4) _Aux_cont proxy), push_back 004213a0 (folded), then",
-     "// setCameraIgnoreParts(const vector&) 00641e00."
-    ]
-   },
-   {
-    "line": 38,
-    "text": [
-     "// 00641e00: clear() through vector::erase 0060e390 (folded), shared_from<PartInstance> 00618a40, weak_ptr",
-     "// push_back 0059c3b0."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ICharacterSubject.cpp": {
   "source": "rebuild/2008-06/native-classes/ICharacterSubject.cpp",
   "build": {
@@ -11401,7 +11362,8 @@
    "rebuild/2008-06/native-classes/ReplicatorOnReceive2008.cpp",
    "rebuild/2008-06/native-classes/ReplicatorOnServiceProvider_004b87f0.cpp",
    "rebuild/2008-06/native-classes/ReplicatorOnPropertyChanged_004b0540.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorUpdate2008.cpp"
+   "rebuild/2008-06/native-classes/ReplicatorUpdate2008.cpp",
+   "rebuild/2008-06/native-classes/DescriptorDictionarySendRecv2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/network/Streaming.cpp": {
@@ -15397,7 +15359,8 @@
   "sources": [
    "rebuild/2008-06/gated-sources/layout_n252_client_app_v8datamodel_Camera.cpp",
    "rebuild/2008-06/native-classes/CameraMoveWithKeys.cpp",
-   "rebuild/2008-06/gated-sources/layout_trim_camera_2.cpp"
+   "rebuild/2008-06/gated-sources/layout_trim_camera_2.cpp",
+   "rebuild/2008-06/native-classes/ICameraOwner.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/Sound_2.cpp": {
@@ -16282,41 +16245,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/MetadataExplorer.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// =============================================================================",
-     "// MetadataExplorer.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/util/MetadataExplorer.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_trim_MetadataExplorer.cpp",
-   "rebuild/2008-06/gated-sources/layout_n261_client_app_util_MetadataClassesRegister.cpp",
-   "rebuild/2008-06/native-classes/RaiseRange.cpp"
-  ]
- },
  "rebuild/2008-06/layout/libraries/xtp/Source/Common/CXTPToolTipContext.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0070b8e0.cpp",
   "build": {
@@ -17113,7 +17041,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/SpecData.cpp": {
-  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n279_client_app_unclassified_SpecData.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
@@ -17131,6 +17058,10 @@
      "// multiplies t1Hi through _allmul (006a16d0) by 0x100000000 and shift-subtracts t0Hi."
     ]
    }
+  ],
+  "sources": [
+   "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n279_client_app_unclassified_SpecData.cpp",
+   "rebuild/2008-06/native-classes/DataInit_Typed.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/LaneDummy.cpp": {
@@ -18018,33 +17949,6 @@
     "line": 19,
     "text": [
      "// 004f1990: the two map ctors (_Tree ctor 004f0fc0, ICF-shared) at +0 / +0x20, then GuidRegistryMutex 00563070 at +0x40."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/DescriptorDictionarySendRecv.cpp": {
-  "source": "rebuild/2008-06/native-classes/DescriptorDictionarySendRecv2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Real 2008-06 DescriptorDictionary<Class/PropertyDescriptor>::send and ::Receiver::receive",
-     "// (replaces 0x0 and \"bad allocation\" aliases in Replicator::OnReceive 004b8c20.obj)."
-    ]
-   },
-   {
-    "line": 120,
-    "text": [
-     "// Used by 004b8c20.obj (Replicator::OnReceive) when wrapping a newly allocated Replicator::Item"
-    ]
-   },
-   {
-    "line": 130,
-    "text": [
-     "// Used by 004b8c20.obj (Replicator::OnReceive) when iterating replicationContainers (MSVC9 checked vector iterator)"
     ]
    }
   ]
@@ -19239,54 +19143,6 @@
    "rebuild/2008-06/native-classes/LuaBridgeCallMember.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/SkyPropAtexitStubs.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapFuncsD.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 5,
-    "text": [
-     "// ---- scalar deleting destructors (orig: thiscall; push esi; call baseDtor; if(flags&1) free(this); return this; ret 4)",
-     "// STOPGAP: base dtors (005b0da0, 005b6a40) not called: not recovered. Fastcall w/ dummy edx == same ABI as thiscall+1 stack arg."
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// wanted @fn_005e1de0@8: two-arg fastcall decoration; orig is (this, flags) thiscall deleting dtor (base 005e1d60).",
-     "// STOPGAP-NULL: decoration has no stack arg slot for flags, so no free; returns self."
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// wanted _fn_005a3050 (cdecl): orig is thiscall deleting dtor of RBX::Workspace-unit class (base 005a28c0).",
-     "// STOPGAP-NULL: does nothing, returns 0."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// ---- STOPGAP-NULL: wanted @fn_00699c60@24. Orig: std::vector<12-byte Vec3>::_Insert_n(pos, count, const Vec3& val)",
-     "// (EH frame, grows/relocates buffer via 0068d4b0/68e350/693eb0 helpers; begin=[this+0xc], end=[this+0x10], cap=[this+0x14])."
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// ---- STOPGAP-NULL: 0065a5d0 (RBX::BallBallContact unit, not an unresolved name). Orig: iterates a 3D integer box",
-     "// ([ax,ay,az]..[bx,by,bz]) and for cells inside/outside two other boxes dispatches to 0065a220 / 659890+65a080. Unbound."
-    ]
-   },
-   {
-    "line": 30,
-    "text": [
-     "// ---- STOPGAP-NULL: static initializers. Orig: SEH frame, call ctor 004199e0 on global (007fb770: 0x96fcb8,",
-     "// 007fcac0: 0x973cb8, 007ff500: 0x97a360), then store vtable 0x80b730 at 0x96fca0 / 0x973ca0 / 0x97a348. Not constructed here."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/NetworkPlayer.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}-parent"
@@ -20036,7 +19892,8 @@
    "rebuild/2008-06/gated-sources/layout_trim3_client_rendering_g3d_glg3dcpp_Sky.cpp",
    "rebuild/2008-06/native-classes/Unit_007ff320.cpp",
    "rebuild/2008-06/native-classes/TmplInst_004d8d10.cpp",
-   "rebuild/2008-06/native-classes/SkyCtor.cpp"
+   "rebuild/2008-06/native-classes/SkyCtor.cpp",
+   "rebuild/2008-06/native-classes/StopgapFuncsD.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/Sky.cpp": {
@@ -20726,7 +20583,10 @@
    "rebuild/2008-06/gated-sources/layout_n268_client_app_unclassified_MetadataMemberLookup.cpp",
    "rebuild/2008-06/gated-sources/layout_n268_client_clientbase_MetadataReflectionSingleton.cpp",
    "rebuild/2008-06/gated-sources/layout_n268_client_app_v8tree_MetadataReflectionLoad.cpp",
-   "rebuild/2008-06/native-classes/MetadataContainersLifetime.cpp"
+   "rebuild/2008-06/native-classes/MetadataContainersLifetime.cpp",
+   "rebuild/2008-06/gated-sources/layout_trim_MetadataExplorer.cpp",
+   "rebuild/2008-06/gated-sources/layout_n261_client_app_util_MetadataClassesRegister.cpp",
+   "rebuild/2008-06/native-classes/RaiseRange.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/AggregatingSceneManager.cpp": {
@@ -22759,12 +22619,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/DataInitTyped.cpp": {
-  "source": "rebuild/2008-06/native-classes/DataInit_Typed.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModelOnDescendentAdded.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_00578c20.cpp",
@@ -24087,15 +23941,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rbxview/MeshFactoryPBBMeshGet.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004ec220.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004edeb0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/rbxview/MeshFactoryTorsoMeshGet.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_004ee8b0.cpp",
   "build": {
@@ -24701,7 +24546,8 @@
    "out/one-build/native-extras-src/overlay/UtilMiscAN.cpp",
    "rebuild/2008-06/native-classes/PhysicsSenderWriteSnapshot.cpp",
    "rebuild/2008-06/native-classes/PhysicsSenderReadPosition.cpp",
-   "rebuild/2008-06/native-classes/PhysicsSenderPartItemUpdate.cpp"
+   "rebuild/2008-06/native-classes/PhysicsSenderPartItemUpdate.cpp",
+   "rebuild/2008-06/native-classes/DirectPhysicsReceiverPacket.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/tool/AxisMoveTool.cpp": {
@@ -25333,39 +25179,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/DirectPhysicsReceiver.cpp": {
-  "source": "rebuild/2008-06/native-classes/DirectPhysicsReceiverPacket.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Network::DirectPhysicsReceiver::receivePacket 004c83b0 (inactive), declared in",
-     "// Network/PhysicsReplication.h. The body belongs to the physics receiver unit (004c6d30..004c9790: AppUnit4BC_2008Receiver.cpp,",
-     "// InterpolatingPhysicsReceiverRecovery_004b6290.cpp); like PhysicsSenderWriteSnapshot.cpp it has its own file because it",
-     "// needs the native PartInstance / Clump / Joint headers (part-embedded native-body Primitive, NATIVE_CLUMP_DECL: the clump's",
-     "// getAnchored is the out-of-line 005e60e0), so the receiver units' flags and includes stay unchanged."
-    ]
-   },
-   {
-    "line": 28,
-    "text": [
-     "// 004c83b0 (1890 bytes, DirectPhysicsReceiver vtable slot 2, thiscall ret 8; registry placeholder",
-     "// func_004c83b0, declared in Network/PhysicsReplication.h). Shape: the 2007 OpenRBX Replicator physics-in loop",
-     "// (Replicator.cpp) without its RakNet framing, with the binary's 2008 differences: an unidentified or rejected",
-     "// part only clears the part (the sample is still read), strings 008266e8 / 008266c0 / 00826694 / 00826670 /",
-     "// 00826658 / 00826638 / 0082661c; part->assoc (+0xec) get<TimeStamp> 004c7ef0 (`cmp [eax], ecx` / jbe: the",
-     "// unsigned time); CoordinateFrame() (Matrix3::identity 00513e20 copied by 00513220, Vector3::zero guard 0096f050);",
-     "// readPosition 004ca5c0; Quaternion(0, 0, 0, 1) then ReadNormQuat 004a5f20 (throw runtime_error on failure);",
-     "// toRotationMatrix 005dd6d0; setPhysics 005997f0 unless the clump (+0x228 + 0x5c) is anchored (005e60e0); the",
-     "// motor angles go to Assembly::getMotor 005e6400 -> setCurrentAngle 005e5da0 when numMotors 005e62d0 matches,",
-     "// otherwise they are only read."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/tool/ToolsArrow.cpp": {
   "build": {
    "flags": " /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -25575,5 +25388,14 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/rbxview/PBBMesh.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_004ec220.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004edeb0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
  }
 }
