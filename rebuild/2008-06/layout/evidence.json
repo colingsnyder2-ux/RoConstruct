@@ -14024,37 +14024,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8tree/ReflectionTypedProperties.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n255_client_app_v8tree_ReflectionTypedProperties.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// =============================================================================",
-     "// ReflectionTypedProperties.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8tree/ReflectionTypedProperties.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/LeavesBlockBlockContact.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/Leaves2008BlockBlockContact.cpp",
@@ -16366,7 +16335,9 @@
    "rebuild/2008-06/native-classes/Inferred_005c2440.cpp",
    "rebuild/2008-06/native-classes/Inferred_005c26b0.cpp",
    "rebuild/2008-06/native-classes/ReflectionDescriptors.cpp",
-   "rebuild/2008-06/native-classes/TPD_cframe_string.cpp"
+   "rebuild/2008-06/native-classes/TPD_cframe_string.cpp",
+   "rebuild/2008-06/native-classes/TPD_double.cpp",
+   "rebuild/2008-06/gated-sources/layout_n255_client_app_v8tree_ReflectionTypedProperties.cpp"
   ]
  },
  "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/mfc/afxacceleratorkeyassignctrl.cpp": {
@@ -17706,12 +17677,6 @@
    "rebuild/2008-06/gated-sources/layout_n267_client_app_unclassified_NameConstants.cpp",
    "rebuild/2008-06/native-classes/NameConstants2008B.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/app/reflection/TreeMethods.cpp": {
-  "source": "rebuild/2008-06/native-classes/OneBuildReflectionEnums.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
  },
  "rebuild/2008-06/layout/client/app/util/SetCodePage.cpp": {
   "source": "rebuild/2008-06/native-classes/HttpRecovery_007bca0b.cpp",
@@ -22971,21 +22936,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/TPDDouble.cpp": {
-  "source": "rebuild/2008-06/native-classes/TPD_double.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// TypedPropertyDescriptor<double> equalValues / writeValue / readValue (00563ff0, 0056e720, 0056e760)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ValueCtorVariants.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00638380.cpp",
   "build": {
@@ -25020,7 +24970,8 @@
    "rebuild/2008-06/gated-sources/layout_n260_client_app_reflection_Reflection_object.cpp",
    "rebuild/2008-06/native-classes/ClassStaticsReflection2008.cpp",
    "rebuild/2008-06/native-classes/MemberDescriptorContainer_recovery.cpp",
-   "rebuild/2008-06/native-classes/DescriptorDictionaryCtors.cpp"
+   "rebuild/2008-06/native-classes/DescriptorDictionaryCtors.cpp",
+   "rebuild/2008-06/native-classes/OneBuildReflectionEnums.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/reflection/Reflection_property.cpp": {

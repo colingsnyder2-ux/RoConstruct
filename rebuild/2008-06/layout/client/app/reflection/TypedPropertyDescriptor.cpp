@@ -492,3 +492,50 @@ namespace RBX
 
 	}
 }
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<>
+		bool TypedPropertyDescriptor<double>::equalValues(const DescribedBase* a, const DescribedBase* b) const
+		{
+			const double value = getValue(a);
+			return getValue(b) == value;
+		}
+
+		template<>
+		void TypedPropertyDescriptor<double>::writeValue(const DescribedBase* instance, XmlElement* element) const
+		{
+			element->setValue(getValue(instance));
+		}
+
+		template<>
+		void TypedPropertyDescriptor<double>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		{
+			if (!element->isXsiNil())
+			{
+				double value;
+				if (element->getValue(value))
+					getset->setValue(instance, value);
+			}
+		}
+
+		template class TypedPropertyDescriptor<
+		    double>; // emits the in-class equalValues specialization through the vtable
+
+	}
+}
+
+namespace RBX { namespace Reflection {
+#define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
+		INSTANTIATE(std::string)
+		INSTANTIATE(double)
+#undef INSTANTIATE
+}}
+
+// Explicit instantiations: they give this file the same symbols as the original object,
+// where other files used them. Likely removable once the whole client links and those users exist.
+template bool RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId>::isWriteOnly() const;
+template bool RBX::Reflection::TypedPropertyDescriptor<RBX::ContentId>::isWriteOnly() const;
