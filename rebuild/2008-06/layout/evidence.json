@@ -12812,7 +12812,9 @@
    "rebuild/2008-06/native-classes/ContentProviderReadContent.cpp",
    "rebuild/2008-06/native-classes/MD5Hasher.cpp",
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_ContentRequestLifetime.cpp",
-   "rebuild/2008-06/native-classes/ImageContentRegistration.cpp"
+   "rebuild/2008-06/native-classes/ImageContentRegistration.cpp",
+   "rebuild/2008-06/native-classes/Stopgap_0055f3b0.cpp",
+   "work/native-client/layout/roclib-units/0055e270.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidCamera.cpp": {
@@ -18111,24 +18113,6 @@
    "rebuild/2008-06/native-classes/GuiItem.cpp",
    "rebuild/2008-06/native-classes/TopMenuBar.cpp",
    "rebuild/2008-06/native-classes/UnifiedWidgetConstructor.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/Function.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// EXACT (nc_build 0055f3b0 ?bindCallback 100.00; analog, link name bindCallback). Former STOPGAP: functional rewrite.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/Stopgap_0055f3b0.cpp",
-   "work/native-client/layout/roclib-units/0055e270.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Sparkles.cpp": {
@@ -26651,13 +26635,6 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ValueDtor.cpp": {
   "source": "work/native-client/layout/roclib-units/00562670.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/VehicleSeatReturnFalse.cpp": {
-  "source": "work/native-client/layout/roclib-units/0060a2f0.cpp",
   "build": {
    "profile": "vendor",
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"

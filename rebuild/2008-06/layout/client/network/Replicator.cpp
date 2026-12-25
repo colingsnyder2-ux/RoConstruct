@@ -1263,8 +1263,6 @@ struct Argument
 	unsigned long extra;
 };
 
-extern bool __cdecl func_0060a2f0();
-
 extern unsigned char tag;
 
 struct S
@@ -1279,7 +1277,7 @@ struct S
 S::S(Argument value)
 {
 	type = 0;
-	if (!reinterpret_cast<bool(__cdecl*)(Argument*)>(&func_0060a2f0)(&value))
+	if (!boost::detail::function::has_empty_target(&value))
 	{
 		Data* destination = &data;
 		if (destination)
