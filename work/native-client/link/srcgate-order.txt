@@ -1,5 +1,4 @@
 client_app_util_LinkerAliases.cpp.obj
-client_app_v8kernel_KernelDataLifetime.cpp.obj
 libraries_crt___ftol2_sse.cpp.obj
 client_app_util_StdOstreamInsert.cpp.obj
 client_app_tool_Dragger.cpp.obj
@@ -106,7 +105,6 @@ client_rbxview_CreateClothed.cpp.obj
 client_rendering_g3d_glg3dcpp_Sky.cpp.obj
 client_rbxview_PartChunkMethods.cpp.obj
 client_win_CPropGridMethods.cpp.obj
-client_network_OnAppearanceLoaded.cpp.obj
 client_network_NetworkCtor.cpp.obj
 client_network_ClientMethods.cpp.obj
 client_rendering_g3d_g3dcpp_GImageFormats.cpp.obj
@@ -264,7 +262,6 @@ client_app_v8tree_InstanceRaisePropertyChanged.cpp.obj
 client_app_v8datamodel_LaneDummy.cpp.obj
 client_app_util_StandardOut.cpp.obj
 libraries_crt_LocaleId.cpp.obj
-client_win_LogArchive.cpp.obj
 client_app_util_LogPropertyLine.cpp.obj
 client_rendering_g3d_g3dcpp_Lookup.cpp.obj
 client_app_v8datamodel_LuaPush.cpp.obj
@@ -418,7 +415,6 @@ client_app_v8datamodel_ICharacterSubject.cpp.obj
 client_app_v8datamodel_IEquipable.cpp.obj
 client_app_v8tree_InstanceProperties.cpp.obj
 client_app_v8datamodel_JointInstance.cpp.obj
-client_app_v8datamodel_JointReflection.cpp.obj
 client_app_v8datamodel_JointsService.cpp.obj
 client_app_v8datamodel_LocakBackpack.cpp.obj
 client_app_v8datamodel_LocalBackpack.cpp.obj
@@ -450,8 +446,6 @@ client_app_v8datamodel_ScriptMouseCommand.cpp.obj
 client_app_v8datamodel_Seat.cpp.obj
 client_app_v8datamodel_Selection.cpp.obj
 client_app_v8tree_ServiceLookups.cpp.obj
-client_app_v8tree_ServiceProviderMembersBoot.cpp.obj
-client_app_v8tree_ServiceProviderSpawnCreate.cpp.obj
 client_app_v8tree_ServiceProviderMethods.cpp.obj
 client_app_tool_ShootTool.cpp.obj
 client_app_v8datamodel_SlingshotTool.cpp.obj
@@ -532,7 +526,6 @@ client_app_v8world_JointBuilder.cpp.obj
 client_app_v8world_JointStageEvents.cpp.obj
 client_app_v8world_JointStage.cpp.obj
 client_app_v8world_LeavesBlockBlockContact.cpp.obj
-client_app_v8world_GridAndRakNetStatics.cpp.obj
 client_app_v8world_GetMechanismFromPrimitive.cpp.obj
 client_app_v8world_Mechanism.cpp.obj
 client_app_v8world_MotorJoint.cpp.obj
@@ -565,7 +558,6 @@ client_app_reflection_ReflectedTupleCall.cpp.obj
 client_network_LoginRenewer.cpp.obj
 client_network_Msvcp90Inf.cpp.obj
 client_network_API.cpp.obj
-client_network_NetworkCharacterEventsV3.cpp.obj
 client_network_NetworkSettings.cpp.obj
 client_network_Player.cpp.obj
 client_network_PlayerTemplates.cpp.obj
@@ -760,7 +752,6 @@ client_win_RobloxView.cpp.obj
 client_win_RobloxWnd.cpp.obj
 client_win_SaveToRobloxSubDialogs.cpp.obj
 client_win_ScintillaCtrl.cpp.obj
-client_win_ScriptItemOnInplaceButtonDown.cpp.obj
 client_win_Scriptdoc.cpp.obj
 client_win_SecureHtmlView.cpp.obj
 client_win_ThreadLogFactory.cpp.obj
