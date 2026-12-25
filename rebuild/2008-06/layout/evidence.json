@@ -12966,23 +12966,6 @@
   "source": "rebuild/2008-06/native-classes/HttpWinHttp.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/util/ThreadName.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 20,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/ThreadName.cpp",
-   "rebuild/2008-06/native-classes/ThreadNameState.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/MarshalWindowGlobals.cpp": {
   "source": "rebuild/2008-06/native-classes/MarshalWindowGlobals.cpp",
   "build": {
@@ -14680,27 +14663,6 @@
      "// (0061f080, 110 B, emitted out of line here: allEnumsByName() twice, map find 00451600 with &name, iter->second or",
      "// NULL). Batch 44: measured against a scratch enumconverter.h with that inline, 0061f080 and 0061f0f0 are exact and",
      "// the unit goes 12 -> 22 exact, no loss."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/RunServiceTemplates.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit554RunServiceTemplates.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// start() 00556520: boost::bind(&RunService::runProc, shared_from(this), dataModel) (bind 00555470), stored",
-     "// in a function0<void> (ctor 005564a0) for the run thread."
     ]
    }
   ]
@@ -18526,10 +18488,6 @@
    "rebuild/2008-06/native-classes/CMainFrameColorSelection.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8tree/CRenderSettingsSingletonState.cpp": {
-  "source": "rebuild/2008-06/native-classes/CRenderSettingsSingletonState.cpp",
-  "build": {}
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/CameraConstants.cpp": {
   "source": "rebuild/2008-06/native-classes/CameraConstants.cpp",
   "build": {}
@@ -18967,50 +18925,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   }
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/EnumPropDescriptorCRenderSettingsMethods.cpp": {
-  "source": "out/one-build/native-extras-src/overlay/UnclassifiedMiscBA.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 00448220: explicit instantiation of the class the body at 00448220 stores the vftable of (RTTI identity, twin_lane.py, no model)"
-    ]
-   },
-   {
-    "line": 12,
-    "text": [
-     "// 004484d0: explicit instantiation of the class the body at 004484d0 stores the vftable of (RTTI identity, twin_lane.py, no model)"
-    ]
-   },
-   {
-    "line": 19,
-    "text": [
-     "// 00448660: explicit instantiation of the class the body at 00448660 stores the vftable of (RTTI identity, twin_lane.py, no model)"
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// 00448950: explicit instantiation of the class the body at 00448950 stores the vftable of (RTTI identity, twin_lane.py, no model)"
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// 00448a30: explicit instantiation of the class the body at 00448a30 stores the vftable of (RTTI identity, twin_lane.py, no model)"
-    ]
-   },
-   {
-    "line": 40,
-    "text": [
-     "// 00448b40: explicit instantiation of the class the body at 00448b40 stores the vftable of (RTTI identity, twin_lane.py, no model)"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/CreateRenderDevice.cpp": {
   "source": "rebuild/2008-06/native-classes/StopgapCreateRenderDevice2008.cpp",
@@ -24342,29 +24256,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/tool/FindRayQuery.cpp": {
-  "source": "work/native-client/one-build-extras/OneBuildServiceCreate.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// One-build link TU: static ServiceProvider::create<T>(const Instance* context) copies the layout objects call.",
-     "// v8tree/Service.h declares `template<class Class> static Class* create(const Instance* context)` without a body; each",
-     "// service has its own exe copy (same walk-up-to-ServiceProvider body as AppUnit4C8_2008PhysicsServiceCreate.cpp,",
-     "// AppUnit588_2008RootInstance.cpp, FilteredSelectionService.cpp, ...).",
-     "//  * create<FilteredSelection<Instance>>(const Instance*) 006174e0: registry name in tests/record_native_app_unit614.py",
-     "//    (sole caller ServiceClient<FilteredSelection<Instance>>::createService 00617530); it tail-calls the member",
-     "//    create<FilteredSelection<Instance>>() const 006173f0 (FilteredSelectionInstanceService.cpp). Wanted by ToolsArrow.",
-     "//  * create<GeometryService>(const Instance*): called by HumanoidState climbableInFront/findClimbable and HumanoidStateFloor.cpp;",
-     "//    tail-calls member create<GeometryService>() const 006448f0. No exe address is known for this copy (no byte proof)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/tool/HitMoveHandlesInFrame.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_NativeDragProviders.cpp",
   "build": {
@@ -24728,15 +24619,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/EnumDescriptorsCRenderSettings.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/EnumDescCtors2008.cpp",
-   "rebuild/2008-06/native-classes/RenderStatsItem2008.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/FactoryProductLocalBackpackItem.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit578_2008Creators.cpp",
   "build": {
@@ -25074,29 +24956,6 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
      "// Canonicalized exact 00660260 (PartByLocalCharacter::filterResult), 006602b0 (UnlockedPartByLocalCharacter::filterResult),",
      "// and 006601c0 (PartInstance::getIsTransparent)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/RunServiceDescriptor.cpp": {
-  "source": "rebuild/2008-06/native-classes/R2_RunServiceDescriptor.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/q3 /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/q3 /I{headers}",
-     "// R2: Described<RunService, sRunService, FactoryProduct<RunService, Instance, sRunService>>::classDescriptor() 00556430 (same shape as Z3_CameraDescriptor.cpp)."
-    ]
-   },
-   {
-    "line": 9,
-    "text": [
-     "// INFERRED: 0x7f2830 is the RunStateOwner.cpp initializer of the single exported RunService::event_Heartbeat (object 00973b40, ctor 00556960,",
-     "// signal1<void(float)>). Defined here, beside event_Stepped and the real RunService::classDescriptor, so raiseHeartbeat (Q3_RaiseHeartbeat.obj)",
-     "// fires the same object Lua connects to. The file-local copy in UnclassifiedMiscCB.cpp was removed. variants/q3 header declares the member."
     ]
    }
   ]

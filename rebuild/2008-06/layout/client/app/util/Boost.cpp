@@ -165,3 +165,27 @@ template class boost::function1<void, std::basic_string<char, std::char_traits<c
 template struct boost::detail::function::void_function_obj_invoker0<PrintExceptionBind, void>;
 template struct boost::detail::function::functor_manager<PrintExceptionBind, std::allocator<boost::function_base> >;
 template struct boost::detail::function::functor_manager<StringPairBind, std::allocator<boost::function_base> >;
+
+// ---- merged from ThreadName.cpp ----
+namespace RBX
+{
+	namespace boost_detail
+	{
+		extern boost::thread_specific_ptr<std::string>* foo;
+		extern boost::once_flag once_init_foo;
+		void init_foo();
+	}
+}
+
+extern const char* defaultThreadName;
+
+const char* currentThreadName()
+{
+	boost::call_once(&RBX::boost_detail::init_foo, RBX::boost_detail::once_init_foo);
+	std::string* name = RBX::boost_detail::foo->get();
+	return name ? name->c_str() : defaultThreadName;
+}
+
+template class boost::thread_specific_ptr<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >;
+
+const char* defaultThreadName = "rbx_thread";
