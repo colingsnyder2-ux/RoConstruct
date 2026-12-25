@@ -649,7 +649,7 @@ def try_all(planf, outd):
         if pk[f] in rej: fails[f] = [h[0], h[1], rej[pk[f]]]
         else: jobs.append((h[0], f))
     good = collections.defaultdict(list)
-    with ProcessPoolExecutor(int(os.environ.get('FOLD_WORKERS', '2'))) as ex:
+    with ProcessPoolExecutor(int(os.environ.get('FOLD_WORKERS', '6'))) as ex:
         list(ex.map(ofuncs, list(units()), chunksize=40)); print('%d pairs, %d known rejects, objects read %ds' % (len(jobs), len(fails), time.time() - t0), flush=True)
         for n, r in enumerate(as_completed([ex.submit(solo, j) for j in jobs])):
             home, f, ok, x = r.result()

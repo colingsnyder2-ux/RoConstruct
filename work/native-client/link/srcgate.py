@@ -88,7 +88,7 @@ def layout_objects(out, compile_now, report=None):
             print('seeded', seed_cache(cl, cl.OUT / 'cache.json'), 'objects from the gate compile cache', flush=True)
         # 12-16: no one_cl() wait here or before link: a cached compile and a 13s link were stalling up to 10 min each behind other sessions' cl.exe
         argv = sys.argv
-        sys.argv = ['compile_layout.py', '--live', '--workers', os.environ.get('SRCGATE_WORKERS', '2')] 
+        sys.argv = ['compile_layout.py', '--live', '--workers', os.environ.get('SRCGATE_WORKERS', '6')] 
         try:
             cl.main()
         finally:
