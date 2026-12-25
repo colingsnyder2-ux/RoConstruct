@@ -28,7 +28,7 @@ def main(tag, out):
     cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     def dis(im, a, n): return [(i.mnemonic, i.op_str) for i in cs.disasm(bytes(im[0][a - im[1]:a - im[1] + n]), a)]
     def dword(im, a): return int.from_bytes(im[0][a - im[1]:a - im[1] + 4], 'little')
-    pair, back, seed = {}, {}, set(); todo = []; data = set(); bad = set(); differ = 0; wrong = {}
+    pair, back, seed = {}, {}, set(); todo = []; data = set(); bad = set(); differ = 0; wrong = {}; src = {}
     for a in starts:
         c = {reg[n][0] for n in names[a] if len(reg.get(n, ())) == 1}
         if len(c) == 1: todo.append((a, c.pop())); seed.add(a)
@@ -51,16 +51,18 @@ def main(tag, out):
             refs += zip([int(h, 16) for h in HEX.findall(p[1])], [int(h, 16) for h in HEX.findall(q[1])])
         while refs:
             p, q = refs.pop()
-            if p in names and orig[2] <= q < orig[3]: todo.append((p, q))
+            if p in names and orig[2] <= q < orig[3]: todo.append((p, q)); src.setdefault((p, q), a)
             elif ours[3] <= p < ours[4] - 4 and orig[3] <= q < orig[4] - 4 and (p, q) not in data:
                 data.add((p, q)); i = 0      # a table of function pointers: pair the slots while both sides point at code
                 while i < 400 and dword(ours, p + i) in names and orig[2] <= dword(orig, q + i) < orig[3]:
-                    todo.append((dword(ours, p + i), dword(orig, q + i))); i += 4
+                    todo.append((dword(ours, p + i), dword(orig, q + i))); src.setdefault(todo[-1], a); i += 4
     res = {n: ['%08x' % b, obj[a]] for a, b in pair.items() if a not in bad for n in names[a]}
     agree = sum(a in pair for a in seed); print('functions %d seeds %d (agree %d) paired %d conflicts %d body mismatches %d' % (len(starts), len(seed), agree, len(pair) - len(bad & set(pair)), len(bad), differ))
     Path(out).write_text(json.dumps(res))
     # an exact caller reaches our function a where the shipped caller reaches b, and the bodies differ: wrong stand-ins hide here
     done = set(back); Path(out).with_name('addr_wrong.json').write_text(json.dumps([[names[a][:3], obj[a], '%08x' % b, a in seed, *v] for (a, b), v in sorted(wrong.items(), key=lambda i: i[0][1]) if a not in pair and b not in done], indent=0))
+    # our function a matches shipped address pair[a], yet an exact caller uses it where the shipped caller uses b: a linker alias points at the wrong function
+    Path(out).with_name('addr_target.json').write_text(json.dumps([[names[a][:3], '%08x' % pair[a], '%08x' % b, b in done, names[src[a, b]][:2], obj[src[a, b]]] for (a, b) in sorted(wrong) if a in pair and (a, b) in src], indent=0))
 
 
 if __name__ == '__main__': main(*sys.argv[1:3])

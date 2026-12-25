@@ -54,6 +54,8 @@ public:
     CachedContent* loadContent(ContentId, int, const RequestCallback*);
     std::string getFile(ContentId);
     bool isUrlBad(const char*);
+		static void setAssetFolder(const char* sPath);
+		std::string assetFolder() const;
     static bool isUrl(const std::string&);
 private:
     bool registerFile(CachedContent*);
@@ -71,6 +73,7 @@ public:
 	// (typeinfo string W4RequestResult@ContentProvider@RBX@@ at 00935650, referenced by 0048e470). A nested
 	// declaration is required: a typedef to RBX::RequestResult keeps the outer mangling W4RequestResult@RBX@@.
 	enum RequestResult { RequestResultNested };
+	void load(const ContentId& id, boost::function<void(RequestResult, boost::shared_ptr<std::vector<boost::shared_ptr<Instance> > >)> callback);   // 00562f70
 };
 typedef char ProviderSize[sizeof(ContentProvider) == 0x19c ? 1 : -1];
 typedef char ProviderRequestSize[sizeof(ContentRequest) == 0x38 ? 1 : -1];
