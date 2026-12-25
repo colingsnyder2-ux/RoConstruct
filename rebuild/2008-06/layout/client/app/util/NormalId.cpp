@@ -2,6 +2,8 @@
 #include "AppUnit5EC/NormalIdVector.h"
 #include <OgreColourValue.h>
 #include <G3D/Color4.h>
+#include <boost/thread/once.hpp>
+#include <boost/thread/tss.hpp>
 
 using G3D::Vector3;
 using G3D::Matrix3;
@@ -228,3 +230,27 @@ namespace Ogre
 		return ColourValue(colour.r, colour.g, colour.b, colour.a);
 	}
 }
+
+// ---- merged from ThreadName.cpp ----
+namespace RBX
+{
+	namespace boost_detail
+	{
+		extern boost::thread_specific_ptr<std::string>* foo;
+		extern boost::once_flag once_init_foo;
+		void init_foo();
+	}
+}
+
+extern const char* defaultThreadName;
+
+const char* currentThreadName()
+{
+	boost::call_once(&RBX::boost_detail::init_foo, RBX::boost_detail::once_init_foo);
+	std::string* name = RBX::boost_detail::foo->get();
+	return name ? name->c_str() : defaultThreadName;
+}
+
+template class boost::thread_specific_ptr<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >;
+
+const char* defaultThreadName = "rbx_thread";

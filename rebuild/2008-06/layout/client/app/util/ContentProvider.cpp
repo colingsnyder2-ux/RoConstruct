@@ -25,6 +25,8 @@ namespace RBX { extern char sContentProvider[]; }
 #include "v8datamodel/PartInstance.h"
 #include "util/Events.h"
 #include <string>
+#include "reflection/Metadata.h"
+#include "reflection/reflection.inl"
 #undef isAsset
 #undef isHttp
 
@@ -828,4 +830,58 @@ extern std::string g_0097dad4;
 extern "C" void __cdecl fn_00801450(void)
 {
 	g_0097dad4.~basic_string();
+}
+
+// ---- merged from MetadataExplorer.cpp ----
+namespace RBX
+{
+	namespace Reflection
+	{
+		namespace Metadata
+		{
+			int Class::getImageIndex() const
+			{
+				if (unknown_154 == -1)
+					return dynamic_cast<const Class*>(getParent()) &&
+					       dynamic_cast<const Class*>(getParent())->getImageIndex();
+				return (std::max)(unknown_154, 0);
+			}
+
+		} // namespace Metadata
+	} // namespace Reflection
+} // namespace RBX
+
+int RBX::Reflection::Metadata::Class::explorerOrder() const
+{
+	if (unknown_150)
+		return unknown_150;
+	if (dynamic_cast<Class*>(getParent()))
+	{
+		if (dynamic_cast<Class*>(getParent())->explorerOrder())
+			return 1;
+	}
+	return 0;
+}
+
+namespace RBX
+{
+	template<>
+	inline const Name& FactoryProduct<Reflection::Metadata::Class, Reflection::Metadata::Item,
+	    Reflection::Metadata::sClass>::getClassName() const
+	{
+		return Name::declare<Reflection::Metadata::sClass>();
+	}
+
+	namespace Reflection
+	{
+		namespace Metadata
+		{
+			Class::Class() : unknown_150(-1), unknown_154(0) {}
+
+			bool Class::askAddChild(const Instance* child) const
+			{
+				return dynamic_cast<const Members*>(child) != NULL;
+			}
+		}
+	}
 }
