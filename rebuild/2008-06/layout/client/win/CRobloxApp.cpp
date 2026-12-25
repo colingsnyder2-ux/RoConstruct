@@ -4,6 +4,8 @@
 #include "Network/API.h"
 #include "CAboutRobloxDialog.h"
 #include "CIDEDocManager.h"
+#include "CScriptDoc.h"
+#include "script/Script.h"
 #include "CRobloxDoc.h"
 #include "CApp2008.h"
 #include "v8datamodel/DebugSettings.h"
@@ -278,6 +280,20 @@ namespace RBX
 void CRobloxApp::initializeEmptyDocument()
 {
 	static_cast<CIDEDocManager*>(m_pDocManager)->templates[0]->OpenDocumentFile(NULL, TRUE);
+}
+
+void CScriptDoc::setScript(boost::shared_ptr<RBX::Script> value) // 0044a9c0
+{
+	script = value;
+	SetTitle(value->getName().c_str());
+	UpdateAllViews(NULL, 1, NULL);
+}
+
+void CRobloxApp::openScript(boost::shared_ptr<RBX::Script> script) // 0044ae00
+{
+	CIDEDocManager* manager = static_cast<CIDEDocManager*>(m_pDocManager);
+	CScriptDoc* document = static_cast<CScriptDoc*>(manager->templates[2]->OpenDocumentFile(NULL, TRUE));
+	document->setScript(script);
 }
 
 BOOL CRobloxApp::openFile(std::string file)

@@ -1,5 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Workspace.h"
+#include "util/MovementKeys.h"
 #include "tool/NullTool.h"
 #include "tool/ToolsArrow.h"
 #include "Network/Players.h"
@@ -13,6 +14,16 @@
 
 namespace RBX
 {
+	bool MovementKeys::sub_005a0160() const // 005a0160
+	{
+		return w || s || a || d;
+	}
+
+	bool MovementKeys::any() const // 005a0190
+	{
+		return up || down || left || right || w || s || a || d || space;
+	}
+
 	// @005a01e0 ?askAddChild@Workspace
 	bool Workspace::askAddChild(const Instance* instance) const
 	{

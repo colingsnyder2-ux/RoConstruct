@@ -9774,7 +9774,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Hopper.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n275_client_app_v8datamodel_Hopper.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
@@ -9808,6 +9807,11 @@
      "// INFERRED: sub_0048e810 (placeholder name for 0048e810 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_n275_client_app_v8datamodel_Hopper.cpp",
+   "rebuild/2008-06/gated-sources/layout_fp_005d05d0.cpp",
+   "rebuild/2008-06/native-classes/BackpackItemRender.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/JointInstance.cpp": {
@@ -13015,20 +13019,6 @@
      "// SoundServiceStatsItem::SoundServiceStatsItem 005bcc40 (util/Sound.h declaration; service +0x158,",
      "// currentalloced +0x15c, maxalloced +0x160, numSounds +0x164 and numUnusedSounds +0x168 are bound by the",
      "// child items \"Current\" 00837fc8, \"Max\" 00837fc4, \"# Sounds\" 00837fb8, \"# Unused\" 00837fac; name \"Sound\" 00818748)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/UserInputMovement.cpp": {
-  "source": "rebuild/2008-06/native-classes/UserInputMovement.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -24892,50 +24882,6 @@
    "rebuild/2008-06/gated-sources/layout_n255_client_app_util_ContentIdCompare.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/BackpackItem.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// =============================================================================",
-     "// BackpackItemFix2008.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/BackpackItemFix2008.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_fp_005d05d0.cpp",
-   "rebuild/2008-06/native-classes/BackpackItemRender.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/NavKeys.cpp": {
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "sources": [
-   "work/native-client/layout/roclib-units/005a0160.cpp",
-   "src/2008-06/005ca400.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8tree/InstanceTree.cpp": {
   "build": {
    "flags": "/O2 /Ob1 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -25366,10 +25312,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-explicit-shared-assignment"
   }
- },
- "rebuild/2008-06/layout/client/app/tool/TargetApply.cpp": {
-  "source": "src/2008-06/0044a9c0.cpp",
-  "build": {}
  },
  "rebuild/2008-06/layout/client/app/util/CompareNames.cpp": {
   "source": "work/native-client/layout/roclib-units/0041faa0.cpp",
@@ -26245,37 +26187,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/PlayerControllerOnEvent.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n274_client_app_unclassified_Exact_005cb530.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /fp:fast",
-     "// =============================================================================",
-     "// Exact_005cb530.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/Exact_005cb530.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/RunServiceDescriptor.cpp": {
   "source": "rebuild/2008-06/native-classes/R2_RunServiceDescriptor.cpp",
   "build": {
@@ -26426,20 +26337,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/RotateY.cpp": {
-  "source": "rebuild/2008-06/native-classes/V2_pan_005df0c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// EXACT 005df0c0 nc_build 100.00 (was STOPGAP label; server-exact unit roc_mutsearch_005df0c0)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/SProcessEvent.cpp": {
   "source": "rebuild/2008-06/native-classes/Unit_00575ba0.cpp",
   "build": {
@@ -26542,13 +26439,6 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/StatsItemGet.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_v8datamodel_UserController__005ca3e0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-   "profile": "vendor"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/StdMapInstancePtrHistoryItem.cpp": {
@@ -28074,20 +27964,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
      "// Canonicalized exact 004339d0 (CObjectBrowser::OnSize)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CRobloxAppGetHolder.cpp": {
-  "source": "rebuild/2008-06/gated-sources/roclib_0044ae00.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD"
     ]
    }
   ]

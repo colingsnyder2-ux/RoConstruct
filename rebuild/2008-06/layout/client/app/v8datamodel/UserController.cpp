@@ -5,6 +5,11 @@
 #include "tool/ResizeTool.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Camera.h"
+#include "humanoid/Humanoid2008.h"
+#include "Network/Players.h"
+#include "util/MovementKeys.h"
+#include "util/UserInputBase.h"
 #include <string>
 #include "reflection/signal.h"
 #include "reflection/reflection.inl"
@@ -335,7 +340,63 @@ namespace RBX
 		return controllerService.expired() ? NULL : controllerService.lock()->getHardwareDevice();
 	}
 
-	// 005cb530
+	void PlayerController::onEvent(const RunService*, Heartbeat event) // 005cb530
+	{
+		const UserInputBase* hardware = getHardwareDevice();
+		Humanoid* humanoid = 0;
+		const PVInstance* controlled = controlledInstance.lock().get();
+		ModelInstance* character = Network::Players::findLocalCharacter(controlled);
+		if (controlled == character)
+			humanoid = Humanoid::modelIsCharacter(character);
+		Workspace* workspace = Workspace::findWorkspace(character);
+		if (hardware && humanoid && workspace)
+		{
+			Camera* camera = workspace->getCamera();
+			MovementKeys keys;
+			hardware->getMovementKeys(keys);
+			if (keys.arrowKeyDown())
+			{
+				if (keys.left || keys.right)
+				{
+					camera->panRadians(keys.leftRightArrow() * event.step * 1.8f);
+					++stepsRotating;
+				}
+				else
+					stepsRotating = 0;
+				float amount = keys.up ? 1.f : (keys.down ? -1.f : 0.f);
+				G3D::Vector3 forward = camera->getCameraCoordinateFrame().lookVector();
+				forward.y = 0.f;
+				forward.unitize(.000001f);
+				G3D::Vector3 walk = G3D::Vector3(forward.x, 0.f, forward.z) * amount;
+				humanoid->setWalkDirection(walk);
+			}
+			else if (keys.sub_005a0160())
+			{
+				float forwardAmount = keys.forwardBackwardASDW();
+				float leftAmount = keys.leftRightASDW();
+				G3D::Vector3 forward = camera->getCameraCoordinateFrame().lookVector();
+				forward.y = 0.f;
+				forward.unitize(.000001f);
+				G3D::Vector3 walk = G3D::Vector3(forward.x, 0.f, forward.z) * forwardAmount;
+				walk += G3D::Vector3(forward.z, 0.f, -forward.x) * leftAmount;
+				if (walk.squaredLength() > 1.f)
+					walk.unitize(.000001f);
+				humanoid->setWalkDirection(walk);
+				if (camera->isFirstPersonCamera())
+					humanoid->setStrafe(true);
+				else
+					humanoid->setStrafe(false);
+			}
+			else
+				humanoid->setWalkDirection(G3D::Vector3::zero());
+			if (keys.space)
+			{
+				humanoid->setSit(false);
+				humanoid->setJump(true);
+			}
+			hardware->ctrlKeyDown();
+		}
+	}
 
 	class HandleHitTest
 	{

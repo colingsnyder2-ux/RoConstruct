@@ -4,6 +4,19 @@
 
 namespace RBX
 {
+	void UserInputBase::getMovementKeys(MovementKeys& keys) const
+	{
+		keys.up = keyDown(SDLK_UP);
+		keys.down = keyDown(SDLK_DOWN);
+		keys.left = keyDown(SDLK_LEFT);
+		keys.right = keyDown(SDLK_RIGHT);
+		keys.w = keyDown(SDLK_w);
+		keys.s = keyDown(SDLK_s);
+		keys.a = keyDown(SDLK_a);
+		keys.d = keyDown(SDLK_d);
+		keys.space = keyDown(SDLK_SPACE);
+	}
+
 	void UserInputBase::init(Adorn* adorn)
 	{
 		setCursorId(adorn, TextureId(ContentId::fromAssets("Textures\\ArrowCursor.png")));

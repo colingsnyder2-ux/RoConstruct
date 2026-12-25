@@ -144,6 +144,40 @@ namespace RBX
 		return true;
 	}
 
+	void BackpackItem::render2d(Adorn* adorn) // 005d05d0
+	{
+		bool overlay = false;
+		Workspace* workspace = Workspace::findWorkspace(this);
+		if (workspace && workspace->imageServerViewHack)
+			overlay = true;
+		Rect rect = overlay ? Rect(GuiRoot::getCanvasSize()) : getMyRect();
+		int fontSize = GuiRoot::normalizedFontSize(12);
+
+		float side = rect.size().x * 0.2f;
+		Rect numberRect =
+		    Rect::fromLowSize(G3D::Vector2(rect.low.x + 2, rect.high.y - 2 - side), G3D::Vector2(side, side));
+		if (!overlay)
+			adorn->rect2d(rect.toRect2D(), translucentBackdrop());
+		if (isEnabled())
+		{
+			adorn->rect2d(numberRect.toRect2D(), G3D::Color3::gray());
+			{
+				G3D::Color4 fontColor(G3D::Color3::white());
+				int number = (getParent() ? getParent()->findChildIndex(this) : -1) + 1;
+				adorn->drawFont2D(StringConverter<int>::convertToString(number), numberRect.center(), fontSize,
+				    fontColor, G3D::Color4::zero(), Adorn::XALIGN_CENTER, Adorn::YALIGN_CENTER,
+				    Adorn::PROPORTIONAL_SPACING);
+			}
+		}
+
+		if (drawSelected())
+			adorn->outlineRect2d(rect.toRect2D(), 3, G3D::Color3::green());
+		if (guiImageDraw.setImage(adorn, textureId))
+			guiImageDraw.render2d(adorn, isEnabled() || overlay, rect.inset(fontSize), widgetState);
+		else
+			Widget::render2d(adorn);
+	}
+
 	bool BackpackItem::askSetParent(const Instance* instance) const
 	{
 		return true;

@@ -505,25 +505,7 @@ namespace RBX
 			SpatialHash::computeMinMax(l, extents, lo, hi);
 		}
 	}
-
-	struct NavKeys
-	{
-		float leftRightASDW() const;
-	};
-
-	static const float kNavLeft = -1.0f; // 0081c3b8 original data
-
-	float NavKeys::leftRightASDW() const
-	{
-		if (((const unsigned char*)this)[6])
-			return 1.0f;
-		if (((const unsigned char*)this)[7])
-			return kNavLeft;
-		return 0.0f;
-	}
 }
-
-float g_0081c3b8 = -1.0f; // original data at 0081c3b8
 
 struct S
 {

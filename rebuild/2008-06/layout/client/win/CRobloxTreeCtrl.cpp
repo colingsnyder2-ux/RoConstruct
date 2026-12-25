@@ -14,6 +14,7 @@
 #include "util/Object.h"
 #include "v8datamodel/Workspace.h"
 #include "CRobloxApp.h"
+#include "script/Script.h"
 
 namespace RBX
 {
@@ -896,9 +897,6 @@ void CRobloxTreeCtrlNode::refreshText()
 	}
 }
 
-// INFERRED: 004236d0 (cdecl, hidden return slot): returns a shared_ptr<Instance> for the node's stored instance.
-boost::shared_ptr<RBX::Instance> sub_004236d0(const boost::shared_ptr<RBX::Instance>& source);
-
 void CRobloxTreeCtrl::OnLButtonDblClk(UINT flags, CPoint point)
 {
 	Default();
@@ -910,11 +908,11 @@ void CRobloxTreeCtrl::OnLButtonDblClk(UINT flags, CPoint point)
 	CRobloxTreeCtrlNode* node = reinterpret_cast<CRobloxTreeCtrlNode*>(GetItemData(hitItem));
 	if (!node)
 		return;
-	boost::shared_ptr<RBX::Instance> instance = sub_004236d0(node->instance);
-	if (instance)
+	boost::shared_ptr<RBX::Script> script = boost::dynamic_pointer_cast<RBX::Script>(node->instance);
+	if (script)
 	{
 		RBX::DataModel::Lock lock(getDataModel());
-		static_cast<CRobloxApp*>(AfxGetApp())->apply(instance);
+		static_cast<CRobloxApp*>(AfxGetApp())->openScript(script);
 	}
 }
 

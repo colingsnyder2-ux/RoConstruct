@@ -404,14 +404,6 @@ void XItem<T, GridItem, Descriptor>::applyValue(const T& value)
 	}
 }
 
-// INFERRED: 0044ae00 is a CRobloxApp member (thiscall on AfxGetApp(), ret 8, one shared_ptr<Script> by value); CRobloxApp.h
-
-class CRobloxAppOpenScript : public CWinApp
-{
-public:
-	void openScript(boost::shared_ptr<RBX::Script> script); // 0044ae00
-};
-
 template class std::_Vector_val<RBX::Reflection::ClassDescriptor const*,
     std::allocator<RBX::Reflection::ClassDescriptor const*> >;
 template void XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::applyValue(
