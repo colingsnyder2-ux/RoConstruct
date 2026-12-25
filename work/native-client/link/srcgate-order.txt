@@ -515,7 +515,6 @@ client_app_v8world_SimJob.cpp.obj
 client_app_v8world_SimJobStage.cpp.obj
 client_app_v8world_SleepStage.cpp.obj
 client_app_v8world_SpatialHash.cpp.obj
-client_app_v8world_SpatialHashGrid.cpp.obj
 client_app_v8world_TreeStage.cpp.obj
 client_app_v8world_World.cpp.obj
 client_app_v8world_WorldMethods.cpp.obj
