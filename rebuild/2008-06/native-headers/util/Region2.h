@@ -5,6 +5,8 @@
 
 namespace RBX
 {
+	class Adorn;
+
 	class Region2
 	{
 	public:
@@ -15,5 +17,6 @@ namespace RBX
 		Region2() : invert(false), infinite(true) {}
 
 		static const Region2& getInfinite(); // 00577690
+		void render3dAdorn(Adorn* adorn);    // 00608890
 	};
 }
