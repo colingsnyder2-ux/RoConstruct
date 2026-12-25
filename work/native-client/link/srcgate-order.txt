@@ -84,7 +84,6 @@ client_app_v8tree_Instance.cpp.obj
 client_app_v8datamodel_EnumPropDescriptorCRenderSettingsMethods.cpp.obj
 client_app_v8kernel_RenderBaseIsFiniteIsReasonable.cpp.obj
 client_network_PhysicsSender.cpp.obj
-client_network_G3DArrayHelpersVec4Rect2D.cpp.obj
 client_app_util_DerivedException.cpp.obj
 client_app_script_LuaBridgeEnum.cpp.obj
 client_app_util_BoostNullStreams.cpp.obj
@@ -589,7 +588,6 @@ client_network_SourceNext.cpp.obj
 client_network_CrashReporter.cpp.obj
 client_network_DirectPhysicsReceiver.cpp.obj
 client_network_FunctorManagerManagerManage.cpp.obj
-client_app_gui_MapViewFollowCharacter.cpp.obj
 client_app_reflection_ReflectedTupleCall.cpp.obj
 client_network_LoginRenewer.cpp.obj
 client_network_Msvcp90Inf.cpp.obj
@@ -839,7 +837,6 @@ libraries_scintilla_ScintillaCtrl.cpp.obj
 libraries_scintilla_ScintillaDocView.cpp.obj
 libraries_zlib_crc32.cpp.obj
 client_rendering_renderlib_EffectSettings.cpp.obj
-client_app_v8datamodel_GetDefaults.cpp.obj
 client_network_PlayersConsume.cpp.obj
 client_app_util_SmartPointerInstances.cpp.obj
 client_rbxview_RefCountedReleaseSlot.cpp.obj
