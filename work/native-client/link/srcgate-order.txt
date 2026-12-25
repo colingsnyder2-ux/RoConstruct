@@ -448,7 +448,6 @@ client_app_v8tree_ServiceProviderMethods.cpp.obj
 client_app_tool_ShootTool.cpp.obj
 client_app_v8datamodel_SlingshotTool.cpp.obj
 client_app_v8datamodel_SpawnLocation.cpp.obj
-client_app_v8datamodel_SpecialShape.cpp.obj
 client_app_v8datamodel_Stats.cpp.obj
 client_app_v8datamodel_StatsCreateChildItems.cpp.obj
 client_app_v8datamodel_StatsViewGetters.cpp.obj
