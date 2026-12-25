@@ -32,6 +32,7 @@ struct NativeNetworkPlayerLayout;
 namespace RBX
 {
 	class ModelInstance;
+	class Rect;
 	class Backpack;
 
 	namespace Network
@@ -67,6 +68,7 @@ namespace RBX
 					   public Notifier<Player, CharacterRemoving>
 		{
 			friend struct ::NativeNetworkPlayerLayout; // tests/NativeNetworkPlayerLayout.cpp offset asserts
+			friend class Players;
 		private:
 			boost::shared_ptr<ModelInstance> character;               // +0x170
 			BrickColor teamColor;                                     // +0x178
@@ -154,6 +156,8 @@ namespace RBX
 				prop_SuperSafeChat.setValue(this, value);
 			}
 			Backpack* getPlayerBackpack() const;                      // donor declaration (used by native ClearBackpack.cpp); 2008 body not located
+			Rect getClientSimulateRegion() const;                     // 00489910
+			void setClientSimulateRegion(const Rect& value);          // 0048b8a0
 			void loadCharacter(bool inGame);                          // 004957a0
 			void removeCharacter();                                   // 004947b0
 			void rebuildBackpack();                                   // 004925c0

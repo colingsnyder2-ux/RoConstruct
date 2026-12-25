@@ -10,9 +10,10 @@ REL = path under rebuild/2008-06/layout.
 Blame: compile failures name their unit; each bodydiff function maps (via srcgate.map) to its provider object in the new link
 and in the last clean link; unresolved symbols blame every delete op. An op is reverted when any unit it touched is blamed.
 Revert = restore the touched files and the working-branch lists from the state before the batch (a snapshot taken first)."""
-import json, re, shutil, subprocess, sys, tempfile
+import json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]
+WORKERS = os.environ.get('SRCGATE_WORKERS', str(min(16, max(6, (os.cpu_count() or 6) - 2))))
 L = ROOT / 'rebuild/2008-06/layout'; LK = ROOT / 'work/native-client/link'; SG = ROOT / 'out/one-build/srcgate'
 LISTS = [LK / 'srcgate-order.txt', LK / 'srcgate-exclude.txt', LK / 'srcgate-pch.txt', L / 'evidence.json']
 on = lambda rel: re.sub(r'[^\w.]', '_', rel) + '.obj'
@@ -84,11 +85,12 @@ def apply(op):
                 p.write_bytes(nb.encode('latin-1'))
 
 
-def gate(tag):
+def gate(tag, compiled=False):
     out = SG / (tag + '.log')
+    cflag = ['--layout-report', str(SG / 'compile-layout/report.json')] if compiled else ['--compile']
     with open(out, 'w') as fh:
-        subprocess.run([sys.executable, str(LK / 'srcgate.py'), tag, '--compile', '--srcgate-libs', '--checks', '--probe', '--no-companion', '--fail-fast'],
-                       cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, timeout=3500, env={**__import__('os').environ, 'SRCGATE_WORKERS': '6'})
+        subprocess.run([sys.executable, str(LK / 'srcgate.py'), tag, *cflag, '--srcgate-libs', '--checks', '--probe', '--no-companion', '--fail-fast'],
+                       cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, timeout=3500, env={**os.environ, 'SRCGATE_WORKERS': WORKERS})
     line = next((l for l in out.read_text(errors='ignore').splitlines() if l.startswith('SRCGATE')), 'SRCGATE %s none' % tag)
     v = dict(re.findall(r'(\w+)=(\S+)', line))
     ok = v.get('unresolved') == '0' and v.get('dups') == '0' and v.get('bdiff') == '0' and v.get('datascan') == '0' and 'PLAYSOLO_REGRESSION_PASS' in line
@@ -172,7 +174,7 @@ def precompile(live, snap):
     for _ in range(6):
         with open(SG / 'precompile.log', 'w') as fh:
             subprocess.run([sys.executable, str(LK / 'srcgate_compile.py')], cwd=ROOT, stdout=fh, stderr=subprocess.STDOUT, timeout=3000,
-                           env={**__import__('os').environ, 'SRCGATE_WORKERS': '6'})
+                           env={**os.environ, 'SRCGATE_WORKERS': WORKERS})
         bad = compile_bad()
         drop = [op for op in live if any(on(x) in bad for x in touched(op))]
         if not drop:
@@ -309,9 +311,10 @@ def main():
             if '--no-push' not in sys.argv:
                 run('git', 'push', '-q', 'origin', 'refs/heads/layout/2008-06:refs/heads/layout/2008-06')
             print('AUTO done: %d/%d ops kept, objfast %s' % (len(live), len(ops), tag)); return
+    compiled = '--no-precompile' not in sys.argv
     for r in range(rounds):
         t = tag if r == 0 else '%s%c' % (tag, 'abcdefgh'[r])
-        ok, v, line = gate(t)
+        ok, v, line = gate(t, compiled=compiled and r == 0)
         print(line, flush=True)
         if ok:
             (SG / 'last-clean.txt').open('a').write('clean %s\n' % t)

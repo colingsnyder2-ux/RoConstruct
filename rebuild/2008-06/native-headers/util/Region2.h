@@ -1,0 +1,17 @@
+#pragma once
+
+#include <G3D/Array.h>
+#include <G3D/Vector4.h>
+
+namespace RBX
+{
+	class Region2
+	{
+	public:
+		G3D::Array<G3D::Vector4> regions; // +0x00 (x0, y0, x1, y1)
+		bool invert;                      // +0x0c
+		bool infinite;                    // +0x0d
+
+		Region2() : invert(false), infinite(true) {}
+	};
+}

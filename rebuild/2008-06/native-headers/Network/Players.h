@@ -31,6 +31,7 @@ struct NativeNetworkPlayersLayout;
 namespace RBX
 {
 	class ModelInstance;
+	class Region2;
 
 	namespace Network
 	{
@@ -163,6 +164,8 @@ namespace RBX
 			void addChatMessage(const ChatMessage& message);                          // donor declaration; 2008 body not located
 
 		public:
+			void buildClientRegion(Region2& region);                                  // 004995d0
+			void addClientRegion(boost::shared_ptr<Instance> child, Region2& region); // 004974f0
 			static Player* getPlayerFromCharacter(Instance* character);               // donor declaration; 2008 body not located
 			static ModelInstance* findLocalCharacter(const Instance* context);        // 0049aca0
 			static Player* findLocalPlayer(const Instance* context);                  // inlined into 0049aca0

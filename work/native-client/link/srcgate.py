@@ -88,7 +88,7 @@ def layout_objects(out, compile_now, report=None):
             print('seeded', seed_cache(cl, cl.OUT / 'cache.json'), 'objects from the gate compile cache', flush=True)
         # 12-16: no one_cl() wait here or before link: a cached compile and a 13s link were stalling up to 10 min each behind other sessions' cl.exe
         argv = sys.argv
-        sys.argv = ['compile_layout.py', '--live', '--workers', os.environ.get('SRCGATE_WORKERS', '6')] 
+        sys.argv = ['compile_layout.py', '--live', '--workers', os.environ.get('SRCGATE_WORKERS', str(min(16, max(6, (os.cpu_count() or 6) - 2))))]
         try:
             cl.main()
         finally:
@@ -333,15 +333,14 @@ def main():
         run = R / 'out/one-build/run'
         shutil.copyfile(exe, run / ('srcgate-%s.exe' % tag)); shutil.copyfile(mp, run / ('srcgate-%s.map' % tag))
         from concurrent.futures import ThreadPoolExecutor      # the launch test, the data scan and the body check only read the exe: run them side by side
-        ex = ThreadPoolExecutor(2); bd = None
-        if '--fail-fast' in a and '--checks' in a:      # a link or body failure already rejects the build: do not spend 80 s on the scan and the launch
-            bd = sh([sys.executable, str(H / 'bodydiff_check.py'), str(exe), str(mp)], timeout=1800).stdout
-            if res['unresolved'] or res['dups'] or [l for l in bd.splitlines() if l.strip() and '.dll' not in l]:
-                res['bdiff'] = len([l for l in bd.splitlines() if l.strip() and '.dll' not in l]); a = [x for x in a if x not in ('--checks', '--probe')]
+        if '--fail-fast' in a and (res['unresolved'] or res['dups']):      # a link failure already rejects the build: skip checks and launch
+            a = [x for x in a if x not in ('--checks', '--probe')]
+        ex = ThreadPoolExecutor(3)
+        f_bd = ex.submit(sh, [sys.executable, str(H / 'bodydiff_check.py'), str(exe), str(mp)], timeout=1800) if '--checks' in a else None
         f_probe = ex.submit(probe, run / ('srcgate-%s.exe' % tag)) if '--probe' in a else None
         f_ds = ex.submit(sh, [sys.executable, str(H / 'datascan.py')], env=dict(os.environ, DS_GATE='srcgate-%s' % tag), timeout=3600) if '--checks' in a else None
         if '--checks' in a:
-            bd = bd if bd is not None else sh([sys.executable, str(H / 'bodydiff_check.py'), str(exe), str(mp)], timeout=1800).stdout
+            bd = f_bd.result().stdout
             res['bdiff'] = len([l for l in bd.splitlines() if l.strip() and '.dll' not in l])
             ds = f_ds.result().stdout
             res['datascan_summary'] = ds.strip().splitlines()[-2:] if ds.strip() else 'no output'
@@ -387,13 +386,14 @@ def probe(exe):
     cmd = ('until mkdir /tmp/roc_walk.lock 2>/dev/null; do sleep 5; done; trap "rmdir /tmp/roc_walk.lock" EXIT; '
            'python work/donorfree-route/test_play_solo_character.py "%s" "%s" 2>&1 | grep -E "EXEC_PROBE|FAIL|Traceback|rror|crash" | tail -3') % (
         str(exe).replace('\\', '/'), P.replace('\\', '/'))
-    r = sh([GITBASH, '-c', cmd], cwd=str(R), timeout=900)
+    env = dict(os.environ, PATH=r'C:\Program Files\Git\usr\bin;' + os.environ.get('PATH', ''))
+    r = sh([GITBASH, '-c', cmd], cwd=str(R), env=env, timeout=900)
     o = r.stdout.strip() or r.stderr.strip()[-300:]
     if 'Animate_moves=true;Health_regen=true;Sound_creates_sounds=true' in o:   # probe ok -> walk (as gate.sh: Room Environment map)
         W = str(R / 'out/one-build/extracted-zip-maps/map-2006e-room-environment__map.rbxl').replace('\\', '/')
         w = sh([GITBASH, '-c', 'until mkdir /tmp/roc_walk.lock 2>/dev/null; do sleep 5; done; trap "rmdir /tmp/roc_walk.lock" EXIT; '
                 'WALK_ALLOW=work/native-client/link/roomenv.allow.txt python work/donorfree-route/walk_test.py "%s" "%s" 2>&1 | grep -o "WALK_TEST [A-Z]*" | head -1'
-                % (str(exe).replace('\\', '/'), W)], cwd=str(R), timeout=900)
+                % (str(exe).replace('\\', '/'), W)], cwd=str(R), env=env, timeout=900)
         o += ' | ' + (w.stdout.strip() or 'walk: no verdict')
     return o
 
