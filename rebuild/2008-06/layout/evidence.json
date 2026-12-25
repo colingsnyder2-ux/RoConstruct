@@ -1973,15 +1973,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ToolMouseCommand.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/ToolMouseCommand.cpp",
-   "rebuild/2008-06/native-classes/Inferred_0064dee0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/UserController.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/UserController.cpp",
@@ -9297,7 +9288,9 @@
    "rebuild/2008-06/native-classes/ToolVerbCheckedBasic.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_005fbff0.cpp",
    "rebuild/2008-06/native-classes/ToolRecovery_005fd3d0.cpp",
-   "work/native-client/layout/roclib-units/005fdfa0.cpp"
+   "work/native-client/layout/roclib-units/005fdfa0.cpp",
+   "rebuild/2008-06/native-classes/ToolMouseCommand.cpp",
+   "rebuild/2008-06/native-classes/Inferred_0064dee0.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -12023,7 +12016,8 @@
    "rebuild/2008-06/native-classes/HumanoidMaxHealthProp.cpp",
    "rebuild/2008-06/native-classes/HumanoidPropCtors.cpp",
    "rebuild/2008-06/native-classes/HumanoidGetPrimitives.cpp",
-   "rebuild/2008-06/native-classes/Humanoid2008Parts.cpp"
+   "rebuild/2008-06/native-classes/Humanoid2008Parts.cpp",
+   "rebuild/2008-06/native-classes/HumanoidStates1Leaves.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/ContentProvider.cpp": {
@@ -12138,60 +12132,6 @@
     "line": 68,
     "text": [
      "// 0045c600: defined in AppUnit454_2008WndServices.cpp (INFERRED name; registry placeholder func_0045c600)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/humanoid/HumanoidStates1Leaves.cpp": {
-  "source": "rebuild/2008-06/native-classes/HumanoidStates1Leaves.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// Inactive native Balancing constructor and Running/Landed/Climbing (Named<RunningBase>) methods (2008-06).",
-     "// Not in any build list.",
-     "// Separate unit: the leaves' deleting destructor 00643580 calls ~RunningBase 006663f0 out of line,",
-     "// so RunningBase's destructor body is not visible here (it is in HumanoidStates1.cpp, where the",
-     "// RunningBase deleting destructor 00666520 inlines it)."
-    ]
-   },
-   {
-    "line": 46,
-    "text": [
-     "// onStep bodies use the base getHumanoid() (folded getter 00793d50), bool speedSettled() and the",
-     "// bool floor query 006444f0 (onFloorStep) declared in HumanoidState.h."
-    ]
-   },
-   {
-    "line": 50,
-    "text": [
-     "// 00666410 (vtable 0084cc38 slot 1; Landed inherits it). Callees: getDesiredAltitude 00643360,",
-     "// getFloorVelocity 00643a70 (linear -> +0xa8, rotational.y -> +0xb4), computeWalkVelocity 00643b60,",
-     "// Vector3::isZero 006662f0 (out-of-line G3D inline), getHumanoid 00793d50, Math::getHeading 005de650,",
-     "// Humanoid::getTorsoHeading 005d91a0, Math::radWrap 005cbec0, 8.0f [0082ca40], 0.7f [008288b8];",
-     "// floorFound is HumanoidState +0x20.",
-     "// Batch 23: byte-exact with per-component scaling of the floorFound tail (x *= 0.7f; y = length * 0.7f; z *= 0.7f),",
-     "// which reproduces the target's x reload/store, sqrt * 0.7 into +0xbc and `fmul [esi+0xc0]` for z. The earlier notes",
-     "// below are kept as the trial record. Side effect: G3D::Vector3::operator*(float) 00485360 is no longer emitted in this",
-     "// unit (the old Vector3(...) * 0.7f form called it out of line); it stays exact in RocketControl.cpp,",
-     "// RunningBaseForce.cpp and ICharacterSubject.cpp.",
-     "// Earlier record (batch 14), PARKED: all calls, stores and the getHumanoid-before-getHeading order match (the local",
-     "// Humanoid* reproduces 00666493 push ebx / 0066649c mov ebx,eax). The only remaining difference is the",
-     "// floorFound tail: the original 006664d4 loads z,y,x for the length, then reloads x, stores x*0.7, stores",
-     "// sqrt*0.7 to y and multiplies z from memory (fmul [esi+0xc0]); this body loads x before the length and",
-     "// stores all three from the stack. Rejected tail variants (one per trial):",
-     "//   1. desiredVelocity = Vector3(desiredVelocity.x, desiredVelocity.length(), desiredVelocity.z) * 0.7f",
-     "//      (x loaded first, fxch-ordered stores; same bytes as variant 3);",
-     "//   2. desiredVelocity.y = desiredVelocity.length(); desiredVelocity *= 0.7f (stores the unscaled length to",
-     "//      +0xbc and reloads y);",
-     "//   3. float speed = length(); desiredVelocity = Vector3(x, speed, z) * 0.7f (identical to variant 1).",
-     "// Unit placement: the original body lies between ~RunningBase 006663f0 and the RunningBase deleting",
-     "// destructor 00666520, i.e. RunningBase's own unit (HumanoidStates1.cpp); kept here only because that file",
-     "// is not in this assignment. Running::onStep 00666b20 / Climbing::onStep 00666bc0 stay exact (not inlined)."
     ]
    }
   ]
@@ -20302,7 +20242,11 @@
    "rebuild/2008-06/native-classes/AutoRecover_004781d0.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_004781e0.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_00476a70.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_0079a850.cpp"
+   "rebuild/2008-06/native-classes/CloneProp_0079a850.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00478a00.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f2760.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f2720.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007f2740.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -23041,17 +22985,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/RenderDeviceSetLight.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_00478a00.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f2760.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f2720.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f2740.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/win/CIDEDocManagerCtor.cpp": {
   "source": "rebuild/2008-06/native-classes/AppLeaves2008IDEDocManagerCtor.cpp",
