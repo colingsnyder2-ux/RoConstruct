@@ -61,7 +61,6 @@ client_app_v8datamodel_WorkspaceMethods.cpp.obj
 client_app_v8datamodel_ServiceEventsCopyCtors.cpp.obj
 client_app_v8datamodel_MouseCommandMethods.cpp.obj
 client_win_CRobloxReportViewSetDataModel.cpp.obj
-client_network_raknet30_source_RakPeerBan.cpp.obj
 client_network_Server.cpp.obj
 client_rbxview_ViewG3D.cpp.obj
 libraries_crt_StdAllocate_int.cpp.obj
@@ -100,7 +99,6 @@ client_app_util_RunStateOwner.cpp.obj
 libraries_crt_StdSet_int.cpp.obj
 client_rbxview_CreateClothed.cpp.obj
 client_rendering_g3d_glg3dcpp_Sky.cpp.obj
-client_rbxview_PartChunkMethods.cpp.obj
 client_win_CPropGridMethods.cpp.obj
 client_network_NetworkCtor.cpp.obj
 client_network_ClientMethods.cpp.obj
@@ -123,7 +121,6 @@ client_win_SaveToRobloxDialog.cpp.obj
 client_win_WebToolbox.cpp.obj
 client_network_NetworkPlayer.cpp.obj
 libraries_jpeg_jmemmgr.cpp.obj
-client_app_util_SoundWorld.cpp.obj
 client_app_v8datamodel_PartInstanceMethods.cpp.obj
 client_rendering_g3d_glg3dcpp_GPUProgram.cpp.obj
 client_app_script_ScriptContext.cpp.obj
@@ -314,7 +311,6 @@ client_app_util_Debug.cpp.obj
 client_app_util_Face.cpp.obj
 client_app_util_GuiContentProviderState.cpp.obj
 client_app_util_Guid.cpp.obj
-client_app_util_HandleHitTest.cpp.obj
 client_app_util_SetCodePage.cpp.obj
 client_app_util_HttpWinHttp.cpp.obj
 client_app_util_HttpRequest.cpp.obj
@@ -322,7 +318,6 @@ client_app_humanoid_MovingNoPhysicsBase.cpp.obj
 client_app_util_IndexBox.cpp.obj
 client_app_util_IostreamsCopyImplReferenceWrapper.cpp.obj
 client_app_util_LDrawModel.cpp.obj
-client_app_util_HttpNegotiationNegotiate.cpp.obj
 client_app_util_Log.cpp.obj
 client_app_util_Math.cpp.obj
 client_app_util_MeshIdValueConvert.cpp.obj
@@ -679,7 +674,6 @@ client_win_CIDEDocManagerCtor.cpp.obj
 client_win_BinderTemplates.cpp.obj
 client_win_BrowserExternal.cpp.obj
 client_win_BrowserView.cpp.obj
-client_win_CAppObjectSafety.cpp.obj
 client_win_CBrowserDocManager.cpp.obj
 client_win_CInsertObjectDialog.cpp.obj
 client_win_CInstanceExplorer.cpp.obj
@@ -698,7 +692,6 @@ client_win_ChildFrm.cpp.obj
 client_win_AppVerbs.cpp.obj
 client_win_Content.cpp.obj
 client_win_DHTMLWindow.cpp.obj
-client_win_DHTMLWindowFunctorManager.cpp.obj
 client_win_HolderPropertyDescriptor.cpp.obj
 client_win_LDraw2RobloxMapRoot.cpp.obj
 client_win_LDrawMapOperations.cpp.obj
