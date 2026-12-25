@@ -5,7 +5,7 @@
                                      layout_auto.py ("fold" ops) and OUT_DIR/fail.json with the reason for every rejected pair
 Evidence for a home, best first: the 2007 PDB module that holds the same Class::method; the PDB module that holds most of the class;
 the layout file named after the class; the layout file that defines most of the class."""
-import collections, hashlib, inspect, json, os, re, struct, sys, threading, time
+import shutil, collections, hashlib, inspect, json, os, re, struct, sys, threading, time
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; ROOT = HERE.parents[2]
 L = ROOT / 'rebuild/2008-06/layout'; LK = ROOT / 'work/native-client/link'; SG = ROOT / 'out/one-build/srcgate'
@@ -408,13 +408,19 @@ class Compiler:
     def __init__(s):
         sys.path[:0] = [str(HERE), str(LK), str(ROOT / 'rebuild/2008-06/tests')]
         import compile_layout as cl, native_check_runner as runner
-        s.cl, s.runner = cl, runner; cl.OUT = ROOT / 'out/one-build/fold'; (cl.OUT / 'obj').mkdir(parents=True, exist_ok=True)
+        s.cl, s.runner = cl, runner; s.out = ROOT / 'out/one-build/fold'; cl.OUT = s.out / ('w%d' % os.getpid())      # own folder per worker: they used to overwrite one shared .pch
+        for d in s.out.glob('w*'):
+            if time.time() - d.stat().st_mtime > 10800: shutil.rmtree(d, ignore_errors=True)
+        (cl.OUT / 'obj').mkdir(parents=True, exist_ok=True)
         cl._MEMO_FILE = cl.OUT / 'stat-memo.json'; cl.STAGE = SG / 'layout-stage/overlay'; assert cl.STAGE.exists()
         cl.OUT.joinpath('pch').mkdir(exist_ok=True)
         cl.RBXGS_LAST = True; s.want = set((LK / 'srcgate-pch.txt').read_text().split())
         def run_cl(runner, tc, args, d):      # one attempt: most merge tests are meant to fail
             pre = getattr(s.tls, 'pre', None); pch = pre and s.pch(runner, tc, args, d, pre)
-            return runner.rebuild.run(tc, 'cl', args[:-1] + ['/Zm400', '/Yu', '/Fp' + str(pch), args[-1]] if pch else args, d)
+            for _ in range(8):     # C3190 / C2770 on boost::function explicit instantiations come and go for the same input
+                r = runner.rebuild.run(tc, 'cl', args[:-1] + ['/Zm400', '/Yu', '/Fp' + str(pch), args[-1]] if pch else args, d)
+                if r[0] == 0 or not ('C3190' in r[1] or 'C2770' in r[1]): break
+            return r
         cl.run_cl = run_cl
         s.tls = threading.local(); ep = cl.ensure_pch
         cl.ensure_pch = lambda *a: ep(*a) if getattr(s.tls, 'on', False) else None
@@ -423,9 +429,8 @@ class Compiler:
     def pch(s, runner, tc, args, d, pre):
         """snapshot of a home's leading include block (90% of a compile is header parsing); shared by all workers"""
         a = [x for x in args[:-1] if not x.startswith(('/Fo', '/Fd', '/showIncludes'))]; k = hashlib.sha1('\0'.join(a + [pre, str(Path(args[-1]).parent)]).encode('latin-1')).hexdigest()[:16]
-        import shutil
-        if shutil.disk_usage(s.cl.OUT).free < 5 << 30: return None      # snapshots are 20-60 MB each
-        q = s.cl.OUT / 'home-pch'; q.mkdir(exist_ok=True); f, ok, bad, lock = q / (k + '.pch'), q / (k + '.ok'), q / (k + '.bad'), q / (k + '.lock')
+        if shutil.disk_usage(s.out).free < 5 << 30: return None      # snapshots are 20-60 MB each
+        q = s.out / 'home-pch'; q.mkdir(exist_ok=True); f, ok, bad, lock = q / (k + '.pch'), q / (k + '.ok'), q / (k + '.bad'), q / (k + '.lock')
         for _ in range(600):
             if ok.exists(): return f
             if bad.exists(): return None
@@ -472,7 +477,14 @@ WEAK = None
 FC = ROOT / 'out/one-build/fold/funcs'
 
 
+class Fns(dict): unit = None
+
+
 def ofuncs(rel):
+    v = _ofuncs(rel); f = Fns(v[0]); f.unit = rel; return f, v[1]
+
+
+def _ofuncs(rel):
     """functions of a unit's current object: (funcs, weak names), cached on disk by the object's mtime and size"""
     import pickle
     o = OBJ / on(rel); st = o.stat(); f = FC / (o.name + '.pkl'); tag = (st.st_mtime_ns, st.st_size, 5)
@@ -517,40 +529,59 @@ def known(n, h):
     clashes({}); return h in STRONG[1].get(n, ())
 
 
-WIN = None
+COP = None
 
 
-def winner(n):
-    """content hash of the copy of n in the last clean link (out/one-build/addr.json: addrmap.py), or None"""
-    global WIN
-    if WIN is None:
-        f = ROOT / 'out/one-build/addr.json'; WIN = ({Coff.norm(k): v[1] for k, v in json.loads(f.read_text()).items()} if f.exists() else {}), {on(u): u for u in units()}, {}
-    o = WIN[1].get(WIN[0].get(n))
-    if not o: return None
-    if o not in WIN[2]: WIN[2][o] = {Coff.norm(k): v[0] for k, v in ofuncs(o)[0].items()}
-    return WIN[2][o].get(n)
+def copies(n):
+    """(copies of n as [(link position, unit, hash)] first one wins, object that supplied it in the last clean link, its hash)"""
+    global COP
+    if COP is None:
+        a = json.loads((ROOT / 'out/one-build/addr.json').read_text()); tag = sorted(SG.glob('*/srcgate.rsp'), key=lambda f: f.stat().st_mtime)
+        pos, c = {}, collections.defaultdict(list)
+        for l in tag[-1].read_text(errors='replace').splitlines(): pos.setdefault(l.strip().strip('"').replace(chr(92), '/').rsplit('/', 1)[-1], len(pos))
+        for u in units():
+            for x, v in ofuncs(u)[0].items(): c[Coff.norm(x)].append((pos.get(on(u), 1 << 30), u, v[0]))
+        for x in c.values(): x.sort()
+        COP = c, {Coff.norm(k): v[1] for k, v in a.items()}, {on(u): u for u in units()}, pos
+    o = COP[1].get(n); c = COP[0].get(n, []); u = COP[2].get(o)
+    return c, o, next((h for _, x, h in c if x == u), None)
+
+
+AT = None
 
 
 def differs(m, parts):
-    """names whose definition in the merged object is not one of the originals' definitions"""
-    got = m.funcs(); bad = []
-    want = collections.defaultdict(set)
+    """names whose definition in the merged object is not one of the originals' definitions, or for an inline: names where the
+    linker would keep another copy than it does now. AT: the object the merged unit must be linked before so that every inline keeps
+    its present copy (None: the home's own place is fine)"""
+    global AT
+    got = m.funcs(); bad = []; us = {p.unit for p in parts}; home = parts[0].unit; rules = []; none = re.compile(r'@@2[HI_][BNI]|^__real@')
+    want = collections.defaultdict(set); weak = collections.defaultdict(lambda: True)
     for p in parts:
-        for n, (h, sel, sec) in p.items(): want[Coff.norm(n)].add(h)
-    g = {Coff.norm(n): v[0] for n, v in got.items()}
-    for n, hs in want.items():
-        if len(hs) > 1 and winner(n) in hs: hs = {winner(n)}      # the parts disagree on an inline: keep the copy the last clean link kept
-        if n not in g and all(v[1] > 1 for p in parts for x, v in p.items() if Coff.norm(x) == n) and weak_elsewhere(n, parts): continue
-        if g.get(n) not in hs:
-            # an inline that other units already emit in this very form: the linker keeps one copy either way (the gate compares it)
-            if n in g and all(v[1] > 1 for p in parts for x, v in p.items() if Coff.norm(x) == n) and known(n, g[n]): continue
-            bad.append(n)
-    ex = {n: h for n, h in g.items() if n not in want}
-    return bad + ['clash ' + n for n in clashes(ex)], list(ex)
+        for n, (h, sel, sec) in p.items(): n = Coff.norm(n); want[n].add(h); weak[n] &= sel > 1
+    g = {Coff.norm(n): v[0] for n, v in got.items()}; ex = [n for n in g if n not in want]; clash = set(clashes({n: g[n] for n in ex}))
+    for n in [*want, *ex]:
+        if n in want and not weak[n] or n in ex and n in STRONG[0]:
+            if n in clash or n in want and g.get(n) not in want[n]: bad.append(n)
+            continue
+        c, o, h = copies(n); left = [x for x in c if x[1] not in us]
+        if o and o not in COP[2] or n not in want and not c: continue                       # a library supplies it / nobody else has it
+        if h is None:
+            if n in clash or n in want and g.get(n) not in want[n] and (n in g and not known(n, g[n]) or n not in g and not weak_elsewhere(n, parts)): bad.append(n)
+            continue
+        mine, other = g.get(n) == h, bool(left) and left[0][2] == h
+        if n not in g: bad += [n] * (not other and (bool(left) or not none.search(n)))
+        elif not left: bad += [n] * (not mine)
+        elif not mine and not other: bad.append(n)
+        elif mine != other: rules.append((n, left[0][0], mine))      # mine: link before that copy; other: after it
+    at = COP[3].get(on(home), 1 << 30); fails = lambda a: [n for n, q, first in rules if (a < q) != first]
+    best = min([at] + [q + 0.5 for _, q, first in rules if not first], key=lambda a: (len(fails(a)), abs(a - at)))
+    AT = None if best == at else min((q, o) for o, q in COP[3].items() if q > best and COP[2].get(o) not in us)[1] if best < max(COP[3].values()) else ''
+    return bad + fails(best), ex
 
 
 REJ = ROOT / 'out/one-build/fold/rejects.json'      # (home text, FROM text, tool revision) -> reason: a pair that failed is not compiled again
-REV = '6'
+REV = '8'
 
 
 def pair_key(home, text, ft): return hashlib.sha1('\0'.join((REV, home, text, ft)).encode('latin-1')).hexdigest()
@@ -598,10 +629,10 @@ def join(it):
         fs = list(dict.fromkeys([flags, fl] + flagsets(flags, fl)))
         t, a, b = one(home, text, flags, parts, f, [(x, o) for x in fs for o in dict.fromkeys((order, 0, 4))])
         if t is None: fails[f] = [home, why, 'with others: ' + a]; continue
-        text, flags = t, a; parts.append(ofuncs(f)[0]); ok.append((f, why))
+        text, flags, at = t, a, AT; parts.append(ofuncs(f)[0]); ok.append((f, why))
     if not ok: return None, fails
     tf = Path(outd) / 'text' / on(home).replace('.obj', ''); tf.write_bytes(text.encode('latin-1'))
-    return {'op': 'fold', 'into': home, 'from': [f for f, _ in ok], 'why': dict(ok), 'text': str(tf), 'flags': flags}, fails
+    return {'op': 'fold', 'into': home, 'from': [f for f, _ in ok], 'why': dict(ok), 'text': str(tf), 'flags': flags, **({'before': at} if at else {})}, fails
 
 
 def try_all(planf, outd):
@@ -615,7 +646,7 @@ def try_all(planf, outd):
         if pk[f] in rej: fails[f] = [h[0], h[1], rej[pk[f]]]
         else: jobs.append((h[0], f))
     good = collections.defaultdict(list)
-    with ProcessPoolExecutor(int(os.environ.get('FOLD_WORKERS', '18'))) as ex:
+    with ProcessPoolExecutor(int(os.environ.get('FOLD_WORKERS', '8'))) as ex:
         list(ex.map(ofuncs, list(units()), chunksize=40)); print('%d pairs, %d known rejects, objects read %ds' % (len(jobs), len(fails), time.time() - t0), flush=True)
         for n, r in enumerate(as_completed([ex.submit(solo, j) for j in jobs])):
             home, f, ok, x = r.result()

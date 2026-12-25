@@ -72,6 +72,8 @@ def apply(op):
         else: (L / op['into']).write_bytes(Path(op['text']).read_bytes())
     elif op['op'] == 'fold':
         t = Path(tempfile.mkdtemp()) / 'op.json'; t.write_text(json.dumps(op)); run(sys.executable, str(HERE / 'layout_fold.py'), str(t))
+        if op.get('before'):      # link place that keeps the present copy of every shared inline (fold.differs)
+            o = LISTS[0].read_text().split(); me = op['into'].replace('/', '_') + '.obj'; o.remove(me); o.insert(o.index(op['before']), me); LISTS[0].write_text('\n'.join(o) + '\n')
     else:
         for f in op['files']:
             p = fp(f)
