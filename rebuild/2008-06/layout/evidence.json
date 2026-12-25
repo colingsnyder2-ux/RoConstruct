@@ -5475,15 +5475,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/GuidRegistryMutex.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/GuidRegistryMutex.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004ec630.cpp"
-  ],
-  "build": {
-   "flags": ""
-  }
- },
  "rebuild/2008-06/layout/client/app/util/HandleHitTest.cpp": {
   "source": "rebuild/2008-06/native-classes/HandleHitTest.cpp",
   "build": {
@@ -18673,13 +18664,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/prim /I{headers}/variants/part-embedded /I{headers}/variants/boost-function-pod-vtable /I{headers}/variants/part-resize"
   }
  },
- "rebuild/2008-06/layout/client/app/v8world/S_func_005e7760_f.cpp": {
-  "source": "work/native-client/layout/roclib-units/005e7760.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/rbxview/PartChunkMethods.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/ViewNewPartChunkRecovery2008.cpp",
@@ -19878,10 +19862,6 @@
    "rebuild/2008-06/gated-sources/layout_n267_client_app_unclassified_NameConstants.cpp",
    "rebuild/2008-06/native-classes/NameConstants2008B.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/app/v8tree/GuidRegistryCriticalSection.cpp": {
-  "source": "rebuild/2008-06/native-classes/GuidRegistryCriticalSection.cpp",
-  "build": {}
  },
  "rebuild/2008-06/layout/client/app/util/LogPropertyLine.cpp": {
   "source": "rebuild/2008-06/native-classes/LogPropertyLine2008.cpp",
@@ -25570,13 +25550,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/util/IteratorNotEqual.cpp": {
-  "source": "work/native-client/layout/roclib-units/004aeac0.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/util/LastValueOperator.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_util_AutoRecover_00556eb0.cpp",
