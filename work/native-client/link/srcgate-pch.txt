@@ -11,4 +11,3 @@ AggregateChunk.cpp
 CPropGridMethods.cpp
 CInstanceExplorer.cpp
 ObjectBrowser.cpp
-CRobloxDoc.cpp

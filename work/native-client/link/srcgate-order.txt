@@ -29,10 +29,8 @@ client_rendering_appdraw_TwoDManager.cpp.obj
 client_rbxview_ViewG3DUpdateLighting.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DRenderDevice.cpp.obj
 client_win_CRobloxTreeCtrl.cpp.obj
-client_win_CRobloxDocMethods.cpp.obj
 libraries_boost_libs_thread_src_once.cpp.obj
 client_network_raknet30_source_BitStream.cpp.obj
-client_app_humanoid_Humanoid.cpp.obj
 client_win_CClassTreeView.cpp.obj
 client_app_v8datamodel_RotateY.cpp.obj
 client_app_v8datamodel_LightingCharSeparator.cpp.obj
@@ -44,7 +42,6 @@ client_app_reflection_Reflection_object.cpp.obj
 client_app_tool_RunDragger.cpp.obj
 client_win_CClassImages.cpp.obj
 client_rendering_g3d_g3dcpp_ConvexPolyhedron.cpp.obj
-client_app_humanoid_HumanoidParts.cpp.obj
 client_app_v8datamodel_TypedPropertyDescriptorValueOrderMember.cpp.obj
 client_app_util_ContentProviderServiceFind.cpp.obj
 client_app_util_Extents.cpp.obj
@@ -54,6 +51,7 @@ client_app_util_IRenderable.cpp.obj
 client_app_util_Profiling.cpp.obj
 client_app_v8tree_ServiceFind.cpp.obj
 client_app_v8datamodel_Accoutrement.cpp.obj
+client_app_humanoid_Humanoid.cpp.obj
 client_app_v8datamodel_DataModel.cpp.obj
 client_app_v8datamodel_DataModelInitialize.cpp.obj
 client_app_v8datamodel_Decal.cpp.obj
@@ -94,7 +92,7 @@ client_rendering_g3d_g3dcpp_CoordinateFrame.cpp.obj
 client_app_util_DerivedException.cpp.obj
 client_app_script_LuaBridgeEnum.cpp.obj
 client_app_util_BoostNullStreams.cpp.obj
-client_win_CRobloxDoc.cpp.obj
+client_win_CRobloxDocMethods.cpp.obj
 client_rbxview_TextureProxyResolve.cpp.obj
 client_win_PropGrid.cpp.obj
 client_app_v8world_SleepStage2008.cpp.obj
@@ -140,9 +138,8 @@ libraries_jpeg_jmemmgr.cpp.obj
 client_app_util_SoundWorld.cpp.obj
 client_app_v8datamodel_PartInstanceMethods.cpp.obj
 client_rendering_g3d_glg3dcpp_GPUProgram.cpp.obj
-client_app_util_ContentProviderContent.cpp.obj
-client_app_util_ContentProvider.cpp.obj
 client_app_script_ScriptContext.cpp.obj
+client_app_util_ContentProvider.cpp.obj
 client_app_util_Http.cpp.obj
 client_rendering_g3d_glg3dcpp_Shader.cpp.obj
 client_app_reflection_ReflectionMetadata.cpp.obj
