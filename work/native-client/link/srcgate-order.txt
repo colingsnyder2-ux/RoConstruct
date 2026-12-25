@@ -150,7 +150,6 @@ client_app_gui_Widget.cpp.obj
 client_app_humanoid_FallingDown.cpp.obj
 client_app_humanoid_HumanoidCamera.cpp.obj
 client_app_humanoid_HumanoidState.cpp.obj
-client_app_humanoid_HumanoidStates1Leaves.cpp.obj
 client_app_humanoid_RunningBase.cpp.obj
 client_app_reflection_Reflection_function.cpp.obj
 client_app_reflection_Reflection_property.cpp.obj
@@ -337,7 +336,6 @@ client_app_v8datamodel_Teams.cpp.obj
 client_app_v8datamodel_TimerService.cpp.obj
 client_app_util_FactoryProducts.cpp.obj
 client_app_v8datamodel_Tool.cpp.obj
-client_app_v8datamodel_ToolMouseCommand.cpp.obj
 client_app_v8datamodel_ToolsPart.cpp.obj
 client_app_v8datamodel_UserController.cpp.obj
 client_app_v8datamodel_ValueConverter.cpp.obj
@@ -598,6 +596,5 @@ client_rbxview_MeshFactoryWedgeMeshInitCache.cpp.obj
 client_rendering_g3d_g3dcpp_LevelBuilder.cpp.obj
 client_rbxview_MeshCtorLevelBuilder.cpp.obj
 client_rendering_rbxogre_RbxAdornStateDisk.cpp.obj
-client_rendering_renderlib_RenderDeviceSetLight.cpp.obj
 client_rendering_renderlib_ArrayCtor.cpp.obj
 libraries_crt_StdPair_int_string_copy.cpp.obj
