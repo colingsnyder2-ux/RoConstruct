@@ -82,6 +82,7 @@ namespace RBX
 #include "AppLeaves2008/Exposer2008.h"
 #include "Network/API.h"
 #include "security/SecurityContext.h"
+#include "Network/NetworkSettings.h"
 
 namespace RBX
 {
@@ -329,5 +330,23 @@ namespace RBX
 	namespace Network
 	{
 		std::string API::version;
+	}
+}
+
+namespace RBX
+{
+	namespace Network
+	{
+		void API::init(const char* v)
+		{
+			version = v;
+			Instance::classDescriptor();
+			Instance::classDescriptor();
+			Player::classDescriptor();
+			Players::classDescriptor();
+			Instance::classDescriptor();
+			NetworkSettings::classDescriptor();
+			NetworkSettings::singleton();
+		}
 	}
 }
