@@ -5,6 +5,7 @@
 #include "AppUnit500/RenderSpecData.h"
 #include <G3D/RegistryUtil.h>
 #include "ViewNew/RenderBaseMesh.h"
+#include "RenderLib/TextureProxy2008.h"
 
 namespace RBX
 {
@@ -701,3 +702,37 @@ namespace RBX
 		}
 	}
 }
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
+namespace RBX
+{
+	namespace RenderNew
+	{
+		std::string stringify(double x)
+		{
+			std::ostringstream o;
+			if (!(o << x))
+				throw BadConversion("stringify(double)");
+			return o.str();
+		}
+	}
+}
+
+namespace RBX
+{
+	namespace RenderNew
+	{
+		int __fastcall nextPowerOfTwo(int n)
+		{
+			if (n < 2)
+				return 2;
+			int result = 1;
+			while (result < n)
+				result += result;
+			return result;
+		}
+	}
+}
+#pragma float_control(pop)

@@ -1,5 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/object.h"
+#include "reflection/type.h"
 
 namespace RBX
 {
@@ -13,3 +14,30 @@ namespace RBX
 		}
 	}
 }
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		struct Tuple : std::vector<Value>
+		{
+		};
+	}
+}
+struct __multiple_inheritance Object;
+
+struct Descriptor
+{
+	char prefix[56];
+	RBX::Reflection::Tuple (Object::*method)(double);
+	void call(Object*, RBX::Reflection::Value&, RBX::Reflection::Value&) const;
+};
+
+void Descriptor::call(Object* o, RBX::Reflection::Value& result, RBX::Reflection::Value& arg) const
+{
+	result = (o->*method)(arg.convert<double>());
+}
+#pragma float_control(pop)

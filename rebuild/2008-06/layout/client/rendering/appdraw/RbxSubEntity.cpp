@@ -318,3 +318,35 @@ namespace Ogre
 		mSubMesh = subMesh;
 	}
 }
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
+namespace Ogre
+{
+	RbxSubMesh::RbxSubMesh() : rbxFlag(false), edgeData(0), bounds() {}
+
+	RbxSubMesh::~RbxSubMesh()
+	{
+		delete edgeData;
+	}
+
+	void RbxSubMesh::prepareEdges()
+	{
+		if (!rbxFlag)
+		{
+			vertexData->prepareForShadowVolume();
+			rbxFlag = true;
+			EdgeListBuilder builder;
+			builder.addVertexData(vertexData);
+			builder.addIndexData(indexData, 0, operationType);
+			edgeData = builder.build();
+		}
+	}
+}
+
+template void std::_Tree<std::_Tmap_traits<Ogre::RbxSubMesh*, std::string, std::less<Ogre::RbxSubMesh*>,
+    std::allocator<std::pair<Ogre::RbxSubMesh* const, std::string> >,
+    0> >::_Erase(std::_Tree_nod<std::_Tmap_traits<Ogre::RbxSubMesh*, std::string, std::less<Ogre::RbxSubMesh*>,
+        std::allocator<std::pair<Ogre::RbxSubMesh* const, std::string> >, 0> >::_Node*);
+#pragma float_control(pop)

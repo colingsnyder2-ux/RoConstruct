@@ -6,6 +6,7 @@
 #include "AppDraw/Draw.h"
 #include "util/Object.inl"
 #include "reflection/type.inl"
+#include "tool/SurfaceTools.h"
 
 // 005a4af0
 template boost::shared_ptr<RBX::Stats::TypedStatsItem<int> > RBX::Creatable<RBX::Instance>::create<
@@ -773,3 +774,26 @@ template class std::vector<RBX::Primitive const*, std::allocator<RBX::Primitive 
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ModelInstance, RBX::PVInstance,
     RBX::sModel>::Creator::create() const;
+
+namespace RBX
+{
+	char sModelSetFrontTool[] = "ModelSetFront";
+
+	const std::string ModelSetFrontTool::getCursorName() const
+	{
+		return "DirectionCursor";
+	}
+
+	MouseCommand* ModelSetFrontTool::isSticky() const
+	{
+		return NULL;
+	}
+
+	void ModelSetFrontTool::applyToSurface(Surface* surface)
+	{
+		PartInstance* part = surface->getPartInstance();
+		if (ModelInstance* model = dynamic_cast<ModelInstance*>(part->getTopLevelPVParent()))
+			model->setFrontAndTop(Math::getWorldNormal(surface->getNormalId(), part->getCoordinateFrame()));
+	}
+
+}

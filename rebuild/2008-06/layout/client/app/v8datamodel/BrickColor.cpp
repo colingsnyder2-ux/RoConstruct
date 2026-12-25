@@ -6,6 +6,7 @@
 #include "v8datamodel/Seat.h"
 #include "util/RunStateOwner.h"
 #include "reflection/Metadata.h"
+#include "util/Color.h"
 
 namespace RBX
 {
@@ -409,3 +410,49 @@ template class boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string
 template class boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string),boost::_bi::list1<boost::_bi::value<std::string > > >,void>;
 template class RBX::Reflection::BoundFuncDesc<RBX::RunService,void(void),0>;
 template void boost::function0<void, std::allocator<void> >::assign_to<StringBind>(const StringBind&);
+
+namespace RBX
+{
+
+	const G3D::Color3& Color::red()
+	{
+		static G3D::Color3 c(173 / 255.0f, 35 / 255.0f, 35 / 255.0f);
+		return c;
+	}
+
+	const G3D::Color3& Color::blue()
+	{
+		static G3D::Color3 c(42 / 255.0f, 75 / 255.0f, 215 / 255.0f);
+		return c;
+	}
+
+	const G3D::Color3& Color::green()
+	{
+		static G3D::Color3 c(29 / 255.0f, 105 / 255.0f, 20 / 255.0f);
+		return c;
+	}
+
+	const G3D::Color3& Color::purple()
+	{
+		static G3D::Color3 c(129 / 255.0f, 38 / 255.0f, 192 / 255.0f);
+		return c;
+	}
+
+	const G3D::Color3& Color::orange()
+	{
+		static G3D::Color3 c(255 / 255.0f, 146 / 255.0f, 51 / 255.0f);
+		return c;
+	}
+
+	const G3D::Color3& Color::yellow()
+	{
+		static G3D::Color3 c(255 / 255.0f, 238 / 255.0f, 51 / 255.0f);
+		return c;
+	}
+
+	const G3D::Color3& Color::pink()
+	{
+		static G3D::Color3 c(255 / 255.0f, 205 / 255.0f, 243 / 255.0f);
+		return c;
+	}
+}

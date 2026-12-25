@@ -13,6 +13,8 @@
 #include "v8tree/Service.inl"
 #include "reflection/signal.inl"
 #include "reflection/type.inl"
+#include "util/ContentProvider.h"
+#include "G3D/CoordinateFrame.h"
 
 namespace RBX
 {
@@ -422,5 +424,19 @@ namespace RBX
 	extern char sDoubleValue[];
 	template<>
 	const double Value<double, sDoubleValue>::defaultValue = 0.0;
+}
+#pragma float_control(pop)
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template G3D::CoordinateFrame& Value::genericConvert<G3D::CoordinateFrame>();
+
+		template G3D::Vector2int16& Value::genericConvert<G3D::Vector2int16>();
+	}
 }
 #pragma float_control(pop)
