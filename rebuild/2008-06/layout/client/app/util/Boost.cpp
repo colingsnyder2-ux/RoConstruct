@@ -15,6 +15,7 @@
 #include "v8datamodel/Value.h"
 #include "reflection/Metadata.h"
 #include "v8datamodel/ModelInstance.h"
+#include <mbctype.h>
 
 namespace RBX
 {
@@ -897,3 +898,28 @@ void* __cdecl f()
 	}
 	return *reinterpret_cast<void**>(0x0096dd10);
 }
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+// util/http.cpp; it is MFC library code. Names/layout INFERRED from the body.
+
+struct Fn007bca0bModuleState
+{
+	char pad0[0x14];
+	unsigned char mbEnabled;
+	char pad1[0x44 - 0x15];
+	int codePage;
+};
+
+Fn007bca0bModuleState* __stdcall Fn007bca0bGetModuleState(); // 006a0926 AfxGetModuleState (static thunk, direct call)
+
+int __stdcall Fn007bca0bSetCodePage(int enabled, int codePage)
+{
+	Fn007bca0bModuleState* state = Fn007bca0bGetModuleState();
+	state->mbEnabled = enabled;
+	state->codePage = codePage;
+	if (!enabled)
+		_setmbcp(_MB_CP_ANSI);
+	return 1;
+}
+#pragma float_control(pop)

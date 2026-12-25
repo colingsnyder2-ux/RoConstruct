@@ -496,7 +496,6 @@ template class std::_Tree<
 template class std::_Tree<std::_Tmap_traits<RBX::Guid::Data, RBX::Instance*, std::less<RBX::Guid::Data>,
     std::allocator<std::pair<const RBX::Guid::Data, RBX::Instance*> >, false> >;
 
-
 template class std::_Tmap_traits<RBX::Guid::Data, RBX::Instance*, std::less<RBX::Guid::Data>,
     std::allocator<std::pair<RBX::Guid::Data const, RBX::Instance*> >, 0>;
 template class std::_Tree<std::_Tmap_traits<RBX::Guid::Data, RBX::Instance*, std::less<RBX::Guid::Data>,
@@ -802,3 +801,23 @@ template class std::reverse_iterator<std::_Vector_const_iterator<RBX::Network::I
 
 template class std::reverse_iterator<std::_Vector_iterator<RBX::Network::IdSerializer::WaitItem,
     std::allocator<RBX::Network::IdSerializer::WaitItem> > >;
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+int g_value;
+
+struct S
+{
+	int f();
+	char padding[0x130];
+	int value;
+};
+
+int S::f()
+{
+	if (!g_value)
+		g_value = value;
+	return g_value;
+}
+
+#pragma float_control(pop)

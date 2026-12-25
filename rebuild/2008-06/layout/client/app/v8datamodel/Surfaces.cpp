@@ -449,3 +449,21 @@ namespace RBX
 		}
 	}
 }
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+extern void G1_func_005ed620();
+
+void func_005ed620()
+{
+	G1_func_005ed620();
+}
+
+#pragma float_control(pop)
+
+extern void G1_func_005ed690();
+
+void func_005ed690()
+{
+	G1_func_005ed690();
+}
