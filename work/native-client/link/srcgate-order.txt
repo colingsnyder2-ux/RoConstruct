@@ -5,7 +5,6 @@ client_app_util_StdOstreamInsert.cpp.obj
 client_app_tool_Dragger.cpp.obj
 client_app_humanoid_Freefall.cpp.obj
 client_win_CLuaHtmlView.cpp.obj
-client_app_v8datamodel_BackpackItem.cpp.obj
 client_app_humanoid_Balancing.cpp.obj
 client_app_v8datamodel_BodyGyroComputeBalance.cpp.obj
 client_network_BrickMapInsert.cpp.obj
@@ -30,7 +29,7 @@ client_win_CRobloxTreeCtrl.cpp.obj
 libraries_boost_libs_thread_src_once.cpp.obj
 client_network_raknet30_source_BitStream.cpp.obj
 client_win_CClassTreeView.cpp.obj
-client_app_v8datamodel_RotateY.cpp.obj
+client_rendering_g3d_g3dcpp_CoordinateFrame.cpp.obj
 client_app_v8datamodel_LightingCharSeparator.cpp.obj
 client_app_gui_ChatOutput.cpp.obj
 client_app_script_VectorConstIteratorFindDescriptor.cpp.obj
@@ -86,7 +85,6 @@ client_app_v8datamodel_EnumPropDescriptorCRenderSettingsMethods.cpp.obj
 client_app_v8kernel_RenderBaseIsFiniteIsReasonable.cpp.obj
 client_network_PhysicsSender.cpp.obj
 client_network_G3DArrayHelpersVec4Rect2D.cpp.obj
-client_rendering_g3d_g3dcpp_CoordinateFrame.cpp.obj
 client_app_util_DerivedException.cpp.obj
 client_app_script_LuaBridgeEnum.cpp.obj
 client_app_util_BoostNullStreams.cpp.obj
@@ -217,7 +215,6 @@ client_app_tool_NullTool.cpp.obj
 client_app_tool_PartDragTool.cpp.obj
 client_app_tool_ServiceProviderClassIndexFind.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
-client_app_tool_TargetApply.cpp.obj
 client_network_PlayerAppearance.cpp.obj
 client_app_v8datamodel_DataModelSettings.cpp.obj
 client_rbxview_QueryClickDetectors.cpp.obj
@@ -313,7 +310,6 @@ client_app_v8datamodel_ReflectionTypeSingletonLeftovers.cpp.obj
 client_rbxview_RegionRendererRender.cpp.obj
 client_rendering_renderlib_RenderStats.cpp.obj
 client_network_ReplicatorOnReceive.cpp.obj
-client_win_CRobloxAppGetHolder.cpp.obj
 client_app_v8datamodel_RootDescriptor.cpp.obj
 client_app_v8datamodel_SProcessEvent.cpp.obj
 client_rendering_g3d_glg3dcpp_Shape.cpp.obj
@@ -387,7 +383,6 @@ client_app_util_ThreadName.cpp.obj
 client_app_util_ContentId.cpp.obj
 client_app_util_Timer.cpp.obj
 client_app_util_UserInputBase.cpp.obj
-client_app_util_UserInputMovement.cpp.obj
 client_app_util_Utilities.cpp.obj
 client_app_util_VInstanceCtor.cpp.obj
 client_app_util_ValueGetMeshId.cpp.obj
@@ -477,7 +472,6 @@ client_app_v8datamodel_PartInstance.cpp.obj
 client_app_v8datamodel_PartTool.cpp.obj
 client_app_v8datamodel_PhysicsSenderPartItemUpdate.cpp.obj
 client_app_v8datamodel_PhysicsService.cpp.obj
-client_app_v8datamodel_PlayerControllerOnEvent.cpp.obj
 client_network_PlayerServiceFinds.cpp.obj
 client_app_v8datamodel_DataModelOnDescendentAdded.cpp.obj
 client_app_v8datamodel_StdUninitFillN.cpp.obj
@@ -518,8 +512,6 @@ client_app_v8datamodel_ToolMouseCommand.cpp.obj
 client_app_v8datamodel_ToolDropAll.cpp.obj
 client_app_v8datamodel_ToolsPart.cpp.obj
 client_app_v8datamodel_UserController.cpp.obj
-client_app_v8datamodel_NavKeys.cpp.obj
-client_app_v8datamodel_StatsItemGet.cpp.obj
 client_app_v8datamodel_ValueConverter.cpp.obj
 client_app_v8datamodel_ValueDouble.cpp.obj
 client_app_v8datamodel_ViewNewSurface.cpp.obj
