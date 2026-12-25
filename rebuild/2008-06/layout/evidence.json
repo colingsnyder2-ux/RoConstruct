@@ -1342,19 +1342,27 @@
    "rebuild/2008-06/gated-sources/layout_n262_client_app_unclassified_LuaBridge2008Instance.cpp",
    "rebuild/2008-06/native-classes/LuaArguments2008Recovery_005ad380.cpp",
    "rebuild/2008-06/native-classes/LuaBridgeCallMember.cpp",
-   "rebuild/2008-06/native-classes/LuaBridge2008Enum.cpp"
+   "rebuild/2008-06/native-classes/LuaBridge2008Enum.cpp",
+   "rebuild/2008-06/native-classes/FunctorInst_0041c860.cpp",
+   "rebuild/2008-06/native-classes/CloneProp_00771690.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005a9c70.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005aaa30.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005ab6c0.cpp",
+   "rebuild/2008-06/native-classes/LuaBridge2008Signal.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00595840.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005aa660.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_005aad90.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00541c70.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00541d90.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00541da0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005423f0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00542930.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00542e00.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00543630.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00543640.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
- "rebuild/2008-06/layout/client/app/script/LuaSignalBridge.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/LuaBridge2008Signal.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00595840.cpp"
-  ],
-  "build": {
-   "flags": ""
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Mouse.cpp": {
@@ -11634,7 +11642,9 @@
    "rebuild/2008-06/gated-sources/layout_n262_client_rendering_renderlib_RenderScene.cpp",
    "rebuild/2008-06/native-classes/MeshDropShadowMesh.cpp",
    "rebuild/2008-06/native-classes/Fn_007adbe0.cpp",
-   "src/2008-06/007ad9b0.cpp"
+   "src/2008-06/007ad9b0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00501c30.cpp",
+   "rebuild/2008-06/native-classes/ClassStaticsRenderStats2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/TextureProxy.cpp": {
@@ -16003,23 +16013,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/reflection/EnumPropertyDescriptor.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/layout/client/app/reflection/EnumPropertyDescriptor.cpp",
-   "rebuild/2008-06/layout/client/app/reflection/EnumPropDescriptor.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/reflection/TypedPropertyDescriptor.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/boundfunc-call3 /I{headers} /I{headers}/variants/boost-function-pod-vtable-memptr"
@@ -16896,23 +16889,6 @@
      "// 00599a00: \"CoordinateFrame\" 00832b2c, type descriptor 00946380 (.?AVCoordinateFrame@G3D@@), atexit 007fdbb0."
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/RenderStats.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_00501c30.cpp",
-   "rebuild/2008-06/native-classes/ClassStaticsRenderStats2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/RootDescriptor.cpp": {
@@ -21798,23 +21774,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/script/BridgeRegisterClass.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TwinInst_005aa660.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005aad90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00541c70.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00541d90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00541da0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005423f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00542930.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00542e00.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00543630.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00543640.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  }
- },
  "rebuild/2008-06/layout/client/app/script/FunctionRefCtor.cpp": {
   "source": "rebuild/2008-06/native-classes/Inferred_005947f0.cpp",
   "build": {
@@ -24045,18 +24004,6 @@
    "rebuild/2008-06/native-classes/Fn_005693a0.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/script/LuaInstanceBridge.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/FunctorInst_0041c860.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_00771690.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005a9c70.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005aaa30.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005ab6c0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  }
- },
  "rebuild/2008-06/layout/client/app/util/Handle.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -24547,7 +24494,9 @@
    "rebuild/2008-06/native-classes/Inferred_00491480.cpp",
    "work/native-client/one-build-extras/OneBuildReflectionInst.cpp",
    "rebuild/2008-06/native-classes/Inferred_004914b0.cpp",
-   "work/native-client/one-build-extras/OneBuildRefProps.cpp"
+   "work/native-client/one-build-extras/OneBuildRefProps.cpp",
+   "rebuild/2008-06/layout/client/app/reflection/EnumPropertyDescriptor.cpp",
+   "rebuild/2008-06/layout/client/app/reflection/EnumPropDescriptor.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"

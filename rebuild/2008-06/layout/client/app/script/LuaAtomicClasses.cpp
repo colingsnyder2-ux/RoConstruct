@@ -8,6 +8,10 @@
 #include "util/Sound.h"
 #include "v8datamodel/DataModel.h"
 #include "gui/Gui.h"
+#include <boost/thread/tss.hpp>
+#include "AppLeaves2008/DHTMLWindow2008.h"
+#include "script/Script.h"
+#include "LuaBridge2008/LuaInstanceBridge2008.h"
 
 using namespace RBX;
 using namespace RBX::Lua;
@@ -1606,3 +1610,616 @@ template int Bridge<AllEnumDescriptorsPtr, false>::on_newindex(lua_State*);
 template int Bridge<EnumDescriptorPtr, false>::on_newindex(lua_State*);
 template int Bridge<EnumDescriptorItemPtr, false>::on_newindex(lua_State*);
 #pragma float_control(pop)
+
+typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, DHTMLWindow, RBX::Lua::FunctionRef>,
+    boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >, boost::_bi::value<RBX::Lua::FunctionRef> > >
+    F;
+
+namespace RBX
+{
+	namespace Lua
+	{
+		// INFERRED: unit-local declaration; layout and members copied from LuaBridge2008/LuaArguments2008.h (vtable
+		// 00844174: size() 0061a5f0, get(int, Value&) 0061bcb0; offset +0xc, L +0x10).
+		class LuaArguments : public Reflection::FunctionDescriptor::Arguments
+		{
+		private:
+			const int offset;
+			lua_State* L;
+
+		public:
+			LuaArguments(lua_State* L, int offset) : offset(offset), L(L) {}
+
+			virtual size_t size() const;
+			virtual void get(int index, Reflection::Value& value) const;
+
+		public:
+			static bool get(lua_State* L, int luaIndex, Reflection::Value& value, bool nested); // 005ad380
+			static int push(const Reflection::Value& value, lua_State* const L);                // 005aba50
+
+			// lua_rawseti(L, -2, ++i) 00612780, return 1.
+			template<typename T>
+			static int pushTable(T first, T last, lua_State* const L)
+			{
+				lua_createtable(L, last - first, 0);
+
+				int i = 0;
+				for (; first != last; first++)
+				{
+					push(*first, L);
+					lua_rawseti(L, -2, ++i);
+				}
+
+				return 1;
+			}
+		};
+	}
+}
+
+// @005aa000 pushTable<vector<Value>::const_iterator> (200 B)
+template int RBX::Lua::LuaArguments::pushTable<std::vector<RBX::Reflection::Value>::const_iterator>(
+    std::vector<RBX::Reflection::Value>::const_iterator, std::vector<RBX::Reflection::Value>::const_iterator,
+    lua_State* const);
+template int RBX::Lua::LuaArguments::pushTable<std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator>(
+    std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator,
+    std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator, lua_State* const);
+
+namespace RBX
+{
+	namespace Lua
+	{
+		// 005aba50
+		int LuaArguments::push(const Reflection::Value& value, lua_State* const L)
+		{
+			if (value.isType<void>())
+				return 0;
+
+			if (value.isType<int>())
+			{
+				lua_pushinteger(L, value.cast<int>());
+				return 1;
+			}
+
+			if (value.isType<bool>())
+			{
+				lua_pushboolean(L, value.cast<bool>());
+				return 1;
+			}
+
+			if (value.isType<float>())
+			{
+				lua_pushnumber(L, value.cast<float>());
+				return 1;
+			}
+
+			if (value.isType<double>())
+			{
+				lua_pushnumber(L, value.cast<double>());
+				return 1;
+			}
+
+			if (value.isType<FunctionRef>())
+			{
+				lua_pushfunction(L, value.cast<const FunctionRef&>());
+				return 1;
+			}
+
+			if (value.isType<std::string>())
+			{
+				lua_pushstring(L, value.cast<const std::string&>().c_str());
+				return 1;
+			}
+
+			if (value.isType<G3D::Vector3>())
+			{
+				Vector3Bridge::pushVector3(L, value.cast<const G3D::Vector3&>());
+				return 1;
+			}
+
+			if (value.isType<G3D::CoordinateFrame>())
+			{
+				CoordinateFrameBridge::pushCoordinateFrame(L, value.cast<const G3D::CoordinateFrame&>());
+				return 1;
+			}
+
+			if (value.isType<G3D::Color3>())
+			{
+				Color3Bridge::pushColor3(L, value.cast<const G3D::Color3&>());
+				return 1;
+			}
+
+			if (value.isType<BrickColor>())
+			{
+				Bridge<BrickColor, true>::pushNewObject(L, value.cast<const BrickColor&>());
+				return 1;
+			}
+
+			if (value.isType<ContentId>())
+			{
+				lua_pushstring(L, value.cast<const ContentId&>().c_str());
+				return 1;
+			}
+
+			if (value.isType<boost::shared_ptr<Instance> >())
+			{
+				SharedPtrBridge<Reflection::DescribedBase>::push(L, value.cast<const boost::shared_ptr<Instance>&>());
+				return 1;
+			}
+
+			if (value.isType<boost::shared_ptr<Reflection::DescribedBase> >())
+			{
+				SharedPtrBridge<Reflection::DescribedBase>::push(
+				    L, value.cast<const boost::shared_ptr<Reflection::DescribedBase>&>());
+				return 1;
+			}
+
+			if (value.isType<Reflection::ValueCollection>())
+			{
+				const Reflection::ValueCollection& values = value.cast<const Reflection::ValueCollection&>();
+				return pushTable(values.begin(), values.end(), L);
+			}
+
+			if (value.isType<Reflection::Tuple>())
+			{
+				const Reflection::Tuple& tuple = value.cast<const Reflection::Tuple&>();
+				int count = 0;
+				for (Reflection::ValueCollection::const_iterator iter = tuple.values.begin(), end = tuple.values.end();
+				    iter != end; ++iter)
+					count += push(*iter, L);
+				return count;
+			}
+
+			if (value.isType<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >())
+			{
+				boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > instances =
+				    value.cast<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >();
+				if (instances)
+					return pushTable(instances->begin(), instances->end(), L);
+
+				lua_newtable(L);
+				return 1;
+			}
+
+			return 0;
+		}
+	}
+}
+
+// INFERRED: the exe only has Bridge<shared_ptr<Node>, true> (593be0 on_index, 005aaa30/005ab6c0 registerClass); instantiating SharedPtrBridge<Node> would add the non-existent Bridge<..., false> base members, so it is omitted.
+
+// INFERRED: the exe only has Bridge<shared_ptr<Node>, true> (593be0 on_index, 005aaa30/005ab6c0 registerClass); instantiating SharedPtrBridge<Node> would add the non-existent Bridge<..., false> base members, so it is omitted.
+
+template boost::function0<void, std::allocator<boost::function_base> >::function0(
+    F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
+template void RBX::Name::callDoDeclare<RBX::sLocalScript>();
+template class RBX::Lua::Bridge<RBX::Lua::EnumDescriptorItemPtr, true>;
+template bool RBX::Lua::Bridge<RBX::Lua::EnumDescriptorItemPtr, true>::getValue<RBX::Reflection::Value>(
+    lua_State*, size_t, RBX::Reflection::Value&);
+template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>;
+template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>::getValue<RBX::Reflection::Value>(
+    lua_State*, size_t, RBX::Reflection::Value&);
+template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>;
+template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>::getValue<RBX::Reflection::Value>(
+    lua_State*, size_t, RBX::Reflection::Value&);
+
+template<>
+int SignalBridge::on_index(const boost::shared_ptr<Reflection::SignalInstance>& object, const char* name, lua_State* L)
+{
+	if (!object.get())
+		throw std::runtime_error(G3D::format("The %s event has been deleted", name));
+
+	if (strcmp(name, "connect") == 0)
+	{
+		lua_pushcfunction(L, SignalBridge::connect);
+		return 1;
+	}
+
+	if (strcmp(name, "wait") == 0)
+	{
+		lua_pushcfunction(L, SignalBridge::wait);
+		return 1;
+	}
+
+	if (strcmp(name, "disconnect") == 0)
+		throw std::runtime_error(
+		    G3D::format("Event:disconnect() has been deprecated. Use connection object returned by connect()"));
+
+	throw std::runtime_error(G3D::format("%s is not a valid member", name));
+}
+
+template<>
+void SignalBridge::on_newindex(boost::shared_ptr<Reflection::SignalInstance>& object, const char* name, lua_State* L)
+{
+	if (!object.get())
+		throw std::runtime_error(G3D::format("The %s event has been deleted", name));
+
+	throw std::runtime_error(G3D::format("%s cannot be assigned to", name));
+}
+
+// The specialization above is of a member lua/LuaBridge.h defines inside the class body, which MSVC emits only when
+// referenced (it is treated as inline): the __newindex wrapper that calls it (ScriptContext unit) is instantiated here
+// so that 0061f220 is emitted. The wrapper instance itself is not a row.
+namespace RBX
+{
+	namespace Lua
+	{
+	}
+}
+
+static size_t pushArgs(lua_State* L, const Arguments& arguments)
+{
+	Arguments::const_iterator iter = arguments.begin();
+	Arguments::const_iterator end = arguments.end();
+
+	for (; iter != end; iter++)
+	{
+		const type_info& argType = iter->type();
+
+		if (argType == typeid(std::string))
+		{
+			lua_pushstring(L, boost::any_cast<std::string>(*iter).c_str());
+		}
+		else if (argType == typeid(int))
+		{
+			lua_pushinteger(L, boost::any_cast<int>(*iter));
+		}
+		else if (argType == typeid(size_t))
+		{
+			lua_pushinteger(L, boost::any_cast<size_t>(*iter));
+		}
+		else if (argType == typeid(float))
+		{
+			lua_pushnumber(L, boost::any_cast<float>(*iter));
+		}
+		else if (argType == typeid(double))
+		{
+			lua_pushnumber(L, boost::any_cast<double>(*iter));
+		}
+		else if (argType == typeid(bool))
+		{
+			lua_pushboolean(L, boost::any_cast<bool>(*iter));
+		}
+		else if (argType == typeid(boost::shared_ptr<Instance>))
+		{
+			ObjectBridge::push(L, boost::any_cast<boost::shared_ptr<Instance> >(*iter));
+		}
+		else if (argType == typeid(const Reflection::PropertyDescriptor*))
+		{
+			lua_pushstring(L, boost::any_cast<const Reflection::PropertyDescriptor*>(*iter)->name.c_str());
+		}
+		else if (argType == typeid(const char*))
+		{
+			lua_pushstring(L, boost::any_cast<const char*>(*iter));
+		}
+		else
+		{
+			// 2008: the unknown argument type's name is taken (unused) and nil is pushed in its place
+			// (lua_pushnil 006121e0 at 0061fe48).
+			argType.name();
+			lua_pushnil(L);
+		}
+	}
+
+	return arguments.size();
+}
+
+FunctionScriptSlot::FunctionScriptSlot(lua_State* thread, int functionIndex)
+    : context(ScriptContext::getContext(thread)),
+      function(FunctionRef(thread, functionIndex)),
+      cachedSlotThread(ThreadRef()),
+      callDepth(0)
+{
+}
+
+void FunctionScriptSlot::operator()(const Arguments& arguments)
+{
+	bool reentrant = callDepth > 0;
+	const int depth = callDepth + 1;
+	ScopedAssign2008 depthScope(callDepth, depth);
+
+	if (callDepth > 6)
+	{
+		StandardOut::singleton()->print(MESSAGE_ERROR, "maximum event re-entrancy depth exceeded");
+		return;
+	}
+
+	lua_State* mainThread = function.thread();
+
+	if (!mainThread)
+	{
+		cnction->disconnect();
+		return;
+	}
+
+	lua_State* newThread = reentrant ? NULL : cachedSlotThread.thread();
+	bool createdThread;
+
+	if (newThread)
+		createdThread = false;
+	else
+	{
+		newThread = lua_newthread(mainThread);
+
+		if (!newThread)
+			throw std::runtime_error("Unable to create a new event handler thread");
+
+		createdThread = true;
+	}
+
+	lua_pushfunction(mainThread, function);
+	lua_xmove(mainThread, newThread, 1);
+	int narg = static_cast<int>(pushArgs(newThread, arguments));
+	ScriptContext::Result resumeResult = context.resume(newThread, narg);
+
+	switch (resumeResult)
+	{
+	case ScriptContext::Yield:
+		if (!reentrant)
+			cachedSlotThread.reset();
+		break;
+
+	case ScriptContext::Error:
+		if (!reentrant)
+			cachedSlotThread.reset();
+		cnction->disconnect();
+		break;
+	}
+
+	if (!function.thread())
+		cnction->disconnect();
+
+	if (createdThread)
+	{
+		if (!reentrant && resumeResult == ScriptContext::Success && function.thread())
+			cachedSlotThread = ThreadRef(newThread);
+
+		lua_pop(mainThread, 1);
+	}
+
+	lua_settop(newThread, 0);
+}
+
+WaitScriptSlot::WaitScriptSlot(lua_State* thread) : waitThread(ThreadRef(thread)) {}
+
+void WaitScriptSlot::operator()(const Arguments& arguments)
+{
+	Slot::cnction->disconnect();
+
+	if (lua_State* state = waitThread.thread())
+	{
+		int top = lua_gettop(state);
+		ScriptContext::getContext(state).resume(state, pushArgs(state, arguments));
+		lua_settop(state, top);
+	}
+}
+
+int SignalBridge::connect(lua_State* L)
+{
+	boost::shared_ptr<Reflection::SignalInstance> si = getObject(L, 1);
+
+	FunctionScriptSlot slot(L, 2);
+	*(slot.cnction) = si->connectGeneric(slot, boost::signals::at_front);
+
+	SignalConnectionBridge::pushNewObject(L, *(slot.cnction));
+
+	return 1;
+}
+
+int SignalBridge::wait(lua_State* L)
+{
+	// what's with the scope? connect probably does the same thing
+	{
+		boost::shared_ptr<Reflection::SignalInstance> si = getObject(L, 1);
+
+		WaitScriptSlot slot(L);
+		*(slot.cnction) = si->connectGeneric(slot, boost::signals::at_front);
+
+		RobloxExtraSpace::get(L)->yieldCaptured = true;
+	}
+
+	return lua_yield(L, 0);
+}
+
+template<>
+int SignalConnectionBridge::on_index(const boost::signals::connection& object, const char* name, lua_State* L)
+{
+	if (strcmp(name, "disconnect") == 0)
+	{
+		lua_pushcfunction(L, SignalConnectionBridge::disconnect);
+		return 1;
+	}
+	else if (strcmp(name, "connected") == 0)
+	{
+		lua_pushboolean(L, object.connected());
+		return 1;
+	}
+
+	throw std::runtime_error(G3D::format("%s is not a valid member", name));
+}
+
+int SignalConnectionBridge::disconnect(lua_State* L)
+{
+	boost::signals::connection& cnction = getObject(L, 1);
+	cnction.disconnect();
+	return 0;
+}
+
+// INFERRED: layouts guessed from the disassembly; boost::signals internals are reached through fn_ externs.
+extern "C" void __fastcall fn_00591e00(void* list, int unusedEdx);
+extern "C" void __fastcall fn_00595780(void* self, int unusedEdx, void* node);
+extern "C" void __fastcall fn_00595470(void* sc, int unusedEdx, void* conn);
+extern "C" void __fastcall fn_005950f0(void* dst, int unusedEdx, void* src);
+extern "C" void __fastcall fn_00595020(void* trackable, int unusedEdx, void* conn, void* bound);
+extern "C" void* __fastcall fn_00595140(void* list, int unusedEdx, void* a, void* b, void* c);
+extern "C" void __fastcall fn_00595190(void* list, int unusedEdx, int n);
+extern "C" void __fastcall fn_00595500(void* sc, int unusedEdx, void* out);
+extern "C" void __fastcall fn_00595370(void* conn, int unusedEdx);
+
+// INFERRED: unknown global at 0x47d410 (binder vtable)
+extern "C" char g_0047d410[];
+
+struct Slots
+{
+	void** begin; // +0
+	int pad[2];
+	void** cur; // +0xc
+	void** end; // +0x10
+};
+
+struct Owner
+{
+	Slots* slots; // +0
+};
+
+struct Binder
+{
+	Owner* owner; // +0
+	int zero;     // +4
+	void* vtbl;   // +8
+	char flag;    // +0xc
+	int pad;
+	char list[0x1c]; // +0x10
+};
+
+extern "C" void __fastcall fn_00595840(Owner* self, int unusedEdx)
+{
+	Binder* b = (Binder*)::operator new(0x2c);
+	if (b)
+		fn_00591e00(b->list, 0);
+	b->owner = self;
+	b->zero = 0;
+	b->flag = 0;
+	b->vtbl = (void*)g_0047d410;
+	fn_00595780((char*)self->slots + 0x18, 0, b);
+
+	char sc[12];
+	fn_00595470(sc, 0, (char*)self->slots + 0x18);
+
+	// INFERRED: iterate slot vector, re-connecting each trackable into the binder's list
+	void** it = self->slots->cur;
+	while (it != self->slots->end)
+	{
+		char conn[12];
+		char bound[12];
+		fn_005950f0(conn, 0, (char*)self->slots + 0x18);
+		fn_00595020(*it, 0, conn, bound);
+		void* n = fn_00595140(b->list, 0, 0, 0, bound);
+		fn_00595190(b->list, 0, 1);
+		(void)n;
+		++it;
+	}
+
+	char out[12];
+	fn_00595500(sc, 0, out);
+	fn_00595370(out, 0);
+	*((char*)self->slots + 0x24) = 1;
+	((boost::signals::scoped_connection*)sc)->~scoped_connection();
+}
+
+template int Bridge<boost::shared_ptr<Reflection::SignalInstance>, false>::on_newindex(lua_State*);
+template class RBX::Lua::Bridge<boost::signals::connection, 1>;
+template class RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>;
+template class boost::shared_ptr<boost::mutex>;
+template class boost::shared_ptr<boost::signals::connection>;
+template class std::_Vector_const_iterator<boost::any, std::allocator<boost::any> >;
+
+struct TreeSelf;
+struct TreeOut;
+
+// INFERRED: types opaque; names from callee conventions in the disassembly.
+extern "C" void* __fastcall fn_00543580(TreeSelf* self, int unusedEdx, TreeSelf* arg1, int arg2);
+extern "C" void __fastcall fn_0054e320(TreeOut* self, int unusedEdx, void* arg1);
+
+extern "C" TreeOut* __fastcall fn_00541c70(TreeSelf* self, int unusedEdx, TreeOut* out, int key)
+{
+	fn_0054e320(out, 0, fn_00543580(self, 0, self, key));
+	return out;
+}
+
+// INFERRED: takes one int argument and returns it plus 0x15 (cdecl)
+extern "C" int fn_00541d90(int value)
+{
+	return value + 0x15;
+}
+
+// INFERRED: returns arg + 8 (cdecl, pointer-offset accessor); argument type unknown.
+extern "C" char* fn_00541da0(char* self)
+{
+	return self + 8;
+}
+
+// INFERRED: the call site pushes one argument and cleans it with "add esp, 4",
+// so the callee behaves as a cdecl function taking one argument. This differs
+// from the 3-stack-arg __thiscall declaration given in the prompt.
+extern "C" int fn_0054c640(void* a1);
+
+extern "C" int __fastcall fn_005423f0(void* self, int unusedEdx)
+{
+	// INFERRED: the field at +0x18 is a pointer; its real type is unknown.
+	void* field = *(void**)((char*)self + 0x18);
+	return fn_0054c640(field);
+}
+
+// INFERRED: the CRT header did not declare this, so declare it as a dllimport (the call goes through an IAT slot).
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+// INFERRED: this is a checked-iterator operator++ (element size 0x28).
+// Layout: [0] = container pointer, [4] = current element pointer.
+struct FnCont_00542930
+{
+	int pad[4];
+	char* endPtr; // +0x10
+};
+
+struct FnIter_00542930
+{
+	void* cont;
+	char* ptr;
+};
+
+// INFERRED: the call-site pushes no stack args, so the declared stack params are dropped.
+extern "C" unsigned char __fastcall fn_00402410(void* self, int unusedEdx);
+extern "C" FnCont_00542930* __fastcall fn_00402400(void* self, int unusedEdx);
+
+extern "C" FnIter_00542930* __fastcall fn_00542930(FnIter_00542930* self, int unusedEdx)
+{
+	if (!fn_00402410(self, 0))
+	{
+		_invalid_parameter_noinfo();
+	}
+	if (!(self->ptr < fn_00402400(self, 0)->endPtr))
+	{
+		_invalid_parameter_noinfo();
+	}
+	self->ptr += 0x28;
+	return self;
+}
+
+// INFERRED: the function takes one int-sized argument and returns it plus 0x1d (cdecl).
+extern "C" int fn_00542e00(int value)
+{
+	return value + 0x1d;
+}
+
+// INFERRED: takes a pointer argument and returns it offset by 0x14 bytes (cdecl).
+extern "C" char* fn_00543630(char* base)
+{
+	return base + 0x14;
+}
+
+// INFERRED: the target takes one pointer argument and returns the address
+// of the member at offset 0xc. The real types are unknown, so it is typed
+// as a byte pointer.
+extern "C" char* fn_00543640(char* self)
+{
+	return self + 0xc;
+}
+
+template class RBX::Lua::Bridge<boost::signals::connection, true>;
+template bool RBX::Lua::Bridge<boost::signals::connection, true>::getValue<RBX::Reflection::Value>(
+    lua_State*, size_t, RBX::Reflection::Value&);
+template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>;
+template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>,
+    false>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
+template bool RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>::getPtr<RBX::Reflection::Value>(
+    lua_State*, size_t, RBX::Reflection::Value&);
