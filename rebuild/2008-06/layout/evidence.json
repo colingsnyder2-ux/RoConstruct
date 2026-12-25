@@ -9424,159 +9424,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Gyro.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/engine-world"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/engine-world",
-     "// 2008-06 native RBX::Rocket control path (inactive): onEvent 00632e10 (Listener<RunService, Stepped> slot 0, `this`",
-     "// is the Listener subobject at +0x138), computeForce 0062fc00 and turn 0062e530, plus the BodyMover computeForce slots",
-     "// that read the 2008 Body (BodyPosition 00630140, BodyVelocity 006302d0, BodyAngularVelocity 00630420, BodyForce",
-     "// 00630570, BodyThrust 00630610). Same original unit as native-classes/Rocket.cpp / BodyMovers.cpp",
-     "// v8datamodel/Gyro.cpp. onGoalChanged 0062e0f0 is already inline in native-headers/v8datamodel/Rocket.h (not",
-     "// duplicated here).",
-     "// Batch 15: this unit defines NATIVE_PRIMITIVE_NATIVE_BODY, so the part-embedded Primitive.h and v8kernel/Connector2008.h",
-     "// (through BodyMovers.h -> v8kernel/Connector.h) reach native-headers/v8kernel/Body2008.h (root +0x10, cofm +0x28,",
-     "// simBody +0x2c, moment +0x68, mass +0x8c, pv +0x94; SimBody force +0x84 / torque +0x90) instead of the donor Body.",
-     "// The computeForce slots were placed here while BodyMovers.cpp had to stay on the donor Body (Kernel2008.h lacked",
-     "// insertConnector2ndPass 005fad50 / removeConnector2ndPass 005fad80). Since batch 16 BodyMovers.cpp also defines",
-     "// NATIVE_PRIMITIVE_NATIVE_BODY, so the slots could move back there (consolidation only).",
-     "// Byte-exact (batch 15): BodyVelocity 006302d0, BodyAngularVelocity 00630420, and the Body2008.h COMDATs they pull in.",
-     "// PARKED (x87 / stack-slot near misses, donor shapes kept; trials in the batch 15 result):",
-     "//   BodyPosition 00630140: equal size; donor `pAccel = pAccel + vel * -kD` differs first in the -kD product operand",
-     "//     order (insn 53); `pAccel += vel * -kD` fixes that but keeps the sum in pAccel's slot (target stores it to a new",
-     "//     slot +0x20); `(pAccel + vel * -kD) * mass` evaluates getBranchMass first; a named `accel` local is as the donor.",
-     "//   BodyForce 00630570: equal size; only the inline SimBody::accumulateForceCofm fadd operand order differs (target",
-     "//     `fld force +0x148; fadd simBody->force`); a `body` local with getRoot at the call loads root after the release.",
-     "//   BodyThrust 00630610: the first vectorToWorldSpace keeps the Matrix3 * Vector3 kProd zero stores and takes the lower",
-     "//     stack slot (target: no zero stores, worldForce at +0x20 above worldPos +0x14); a single-expression call computes",
-     "//     pointToWorldSpace first, a named worldForce with an inline worldPos temporary still zero-stores.",
-     "//   Rocket::turn 0062e530: equal size (992 B); differs only in the angVelBody row sums (target e02*vz + e01*vy first)",
-     "//     and the inline accumulateTorque fadd operand order.",
-     "//     Verified again (2008-11-17): the standalone donor Gyro.cpp stubs (own G3D Matrix3 operator* double row sum",
-     "//     (p2+p1)+p0 and Vector3 operator+= with a read barrier) are byte-IDENTICAL (992 B) but their stub Body/SimBody",
-     "//     references are 'unproven reference identity' (updatePV 00599360, SimBody::update 00658d20) so prove.py rejects",
-     "//     them; with the real headers the only diffs are exactly those two inline shapes (Matrix3 * Vector3 row order at",
-     "//     0062e783 and SimBody::accumulateTorque `fld torque; fadd added` at 0062e8c0). Fix needs additive header edits",
-     "//     (G3D Matrix3::operator*, Body2008.h SimBody::accumulateTorque), not done: shared by exact BodyGyro rows.",
-     "//   Rocket::computeForce 0062fc00: same calls and shape; the frame is 0xc bytes smaller than the target (one Vector3",
-     "//     temporary fewer) and the maxSpeed block's fsub operand order differs.",
-     "//     Batch 23 (rejected, no change at all: 1223 B, same diff): a separate `maxVelocity = dir * maxSpeed` local instead of",
-     "//     reassigning pAccel; a named `lowForce = low * mass` before `/ dt`. Target slots: force +0x14, pAccel +0x20, low",
-     "//     +0x2c, targetDir +0x38; the low*mass temporary +0x44 and its quotient +0x50 sit above them, where the candidate",
-     "//     packs the product into pAccel's dead slot. Other diffs: `fld st(0); fmulp st(4)` (kThrustP) and the dot sum order.",
-     "//   BodyPosition 00630140, batch 23 (rejected): `Vector3 accel = vel * -kD + pAccel` (396 B) loses the -kD product",
-     "//     order again (insn 53, `fld st(0); fmul vel.x`) as well as the mass products."
-    ]
-   },
-   {
-    "line": 48,
-    "text": [
-     "// 0062fae0 (Listener<RunService, Stepped> slot 0; `this` is the Listener subobject at +0x138): world +0x13c,",
-     "// weak_ptr<PartInstance>::lock 005cab00 on part +0x140 (twice), preventBodySleep (Instance slot 16), then",
-     "// World::ticklePrimitive 005e9410 (native v8world/World2008.h) with the embedded Primitive (PartInstance +0x228) and 1.",
-     "// Batch 28: this unit now puts native-headers/engine-world first, so part-embedded v8datamodel/PartInstance.h reaches",
-     "// the 2008 engine-world v8world/World.h, which declares ticklePrimitive(Primitive*, int) 005e9410 (`ret 8`)."
-    ]
-   },
-   {
-    "line": 60,
-    "text": [
-     "// 00632e10: BodyMover::onEvent 0062fae0, then weak_ptr<PartInstance>::lock 005cab00 on part +0x140 (twice),",
-     "// PartInstance::getCoordinateFrame 00598cb0, CoordinateFrame::pointToWorldSpace 004766a0 for the target,",
-     "// SignalDescriptor::findSignalInstance 0056b620 and signal0::operator() 004b5950 (event_ReachedTarget 0097c81c)."
-    ]
-   },
-   {
-    "line": 80,
-    "text": [
-     "// 0062e530 (called by computeForce 0062fc00, `ret 0xc`): Body::updatePV 00599360, Matrix3::transpose 00513510 and",
-     "// Matrix3 * Vector3 00476580 (CoordinateFrame::vectorToObjectSpace) into the return slot, the inline",
-     "// Body::getBranchTorque (root +0x10 -> simBody +0x2c -> torque +0x90, else the Vector3::zero() static 0096f044),",
-     "// the inline Body::getBranchIBodyV3 (Cofm::getMoment 00660170 or moment +0x68, Matrix3 copy 00513220,",
-     "// Math::toDiagonal 005ddbb0) and the inline Body::accumulateTorque (SimBody::update 00658d20 when dirty)."
-    ]
-   },
-   {
-    "line": 98,
-    "text": [
-     "// 00630420: as BodyVelocity on pv.velocity.rotational (+0xd0), clamped by maxTorque into lastTorque +0x164 and",
-     "// added to SimBody torque +0x90 (inline Body::accumulateTorque)."
-    ]
-   },
-   {
-    "line": 112,
-    "text": [
-     "// 00630570: force +0x148 added at the branch cofm of the root (no updatePV).",
-     "// Batch 27 (rejected): Body2008.h SimBody::accumulateForceCofm as `force = _force + force` loads all three",
-     "// operands before the stores (fxch) here and breaks the exact COMDAT 0062e140; header kept as `force += _force`.",
-     "// Only the x component's fadd operand order differs (target `fld [edi+0x18]; fadd [esi+0x84]`)."
-    ]
-   },
-   {
-    "line": 147,
-    "text": [
-     "// 0062e290 ?abort@Rocket@RBX@@QAEXXZ: mechanical analog rewrite (analog_convert2.py), byte-proved standalone"
-    ]
-   },
-   {
-    "line": 171,
-    "text": [
-     "// RBX::BodyMover::BodyMover(const char*) at 0x0062e320 (thiscall)"
-    ]
-   },
-   {
-    "line": 207,
-    "text": [
-     "// 005c2920 ?create@Creator@?$FactoryProduct@VRocket@RBX@@VBodyMover@2@$1?sRocket@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boos: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   },
-   {
-    "line": 223,
-    "text": [
-     "// The native map places Sky's atexit thunk at 0x007ffa70.",
-     "// The supplied 0x008007d0 disassembly uses Rocket::prop_targetRadius storage.",
-     "// This definition emits the requested Sky symbol."
-    ]
-   },
-   {
-    "line": 229,
-    "text": [
-     "// 005c1a00 ??$create@VBodyGyro@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyGyro@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   },
-   {
-    "line": 233,
-    "text": [
-     "// 005c1ee0 ??$create@VBodyThrust@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VBodyThrust@RBX@@@boost@@XZ: explicit template instantiation (template_instances.py, byte-proved standalone)"
-    ]
-   },
-   {
-    "line": 237,
-    "text": [
-     "// INFERRED: the vendor version is `RBXASSERT(world==NULL); RBXASSERT(part==NULL);`. Under /DNDEBUG both asserts",
-     "// compile away, so the body is empty. The compiler generates the teardown: the vtable stores, the",
-     "// weak_ptr<PartInstance> release at +0x144, the Connector base vtable store and the Instance::~Instance call.",
-     "// INFERRED: the 2008 Body is selected the same way as in the sibling BodyMovers.cpp. That file also adds",
-     "// -I<headers>/part-embedded through its native-flags, which this file does not."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_trim_Gyro.cpp",
-   "rebuild/2008-06/native-classes/BodyThrustForce2008.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00630570.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_Rocket.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_005c1a80.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_005c21d0.cpp",
-   "rebuild/2008-06/native-classes/BodyPosFix2008.cpp",
-   "rebuild/2008-06/native-classes/RocketFix2008.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Hopper.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -12952,9 +12799,8 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/BodyMovers.cpp": {
-  "source": "rebuild/2008-06/native-classes/BodyMovers.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/engine-world"
   },
   "notes": [
    {
@@ -13056,6 +12902,17 @@
      "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/BodyMovers.cpp",
+   "rebuild/2008-06/gated-sources/layout_trim_Gyro.cpp",
+   "rebuild/2008-06/native-classes/BodyThrustForce2008.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00630570.cpp",
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_Rocket.cpp",
+   "rebuild/2008-06/native-classes/TmplInst_005c1a80.cpp",
+   "rebuild/2008-06/native-classes/TmplInst_005c21d0.cpp",
+   "rebuild/2008-06/native-classes/BodyPosFix2008.cpp",
+   "rebuild/2008-06/native-classes/RocketFix2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/network/LoginRenewer.cpp": {
@@ -20524,7 +20381,17 @@
   "sources": [
    "rebuild/2008-06/native-classes/ClumpStage2008.cpp",
    "rebuild/2008-06/native-classes/IWorldStage2008.cpp",
-   "rebuild/2008-06/native-classes/ClumpStageRecovery_0064cec0.cpp"
+   "rebuild/2008-06/native-classes/ClumpStageRecovery_0064cec0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005cdbf0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007ff1c0.cpp",
+   "rebuild/2008-06/native-classes/CleanStageRecovery_0064a420.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00607f90.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0055d670.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0055edd0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00560f00.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005613b0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00562670.cpp",
+   "rebuild/2008-06/native-classes/CleanStage2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/Log.cpp": {
@@ -25022,23 +24889,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8world/CleanStage.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_005cdbf0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007ff1c0.cpp",
-   "rebuild/2008-06/native-classes/CleanStageRecovery_0064a420.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00607f90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0055d670.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0055edd0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00560f00.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005613b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00562670.cpp",
-   "rebuild/2008-06/native-classes/CleanStage2008.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/kernel-stages"
-  }
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ConvexPolyhedron.cpp": {
   "source": "rebuild/2008-06/native-classes/G3DConvexPolyhedron.cpp",
