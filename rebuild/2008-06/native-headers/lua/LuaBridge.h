@@ -9,6 +9,7 @@
 #include "util/Utilities.h"
 #include "G3D/format.h"
 #include <stdexcept>
+#include "boost/type_traits/is_pointer.hpp"
 
 namespace RBX
 {
@@ -49,7 +50,8 @@ namespace RBX
                 lua_pushcfunction(L, on_gc);
                 lua_settable(L, -3);
 
-                if (isComparable)
+                // INFERRED: 005a9c70/005aabf0/005aacc0 register __eq for the pointer-valued enum bridges too
+                if (isComparable || boost::is_pointer<T>::value)
                 {
                     lua_pushstring(L, "__eq");
                     lua_pushcfunction(L, on_eq);
