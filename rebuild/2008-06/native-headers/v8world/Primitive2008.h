@@ -308,5 +308,6 @@ namespace RBX
 // Declarations proven by closure symbols of byte-exact recovered methods.
 public:
     void setCanSleep(bool);
+    bool hitTest(const G3D::Ray& ray, G3D::Vector3& hit, bool& inside) const; // 005e7f20
 	};
 }
