@@ -28,7 +28,7 @@ def main(tag, out):
     cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     def dis(im, a, n): return [(i.mnemonic, i.op_str) for i in cs.disasm(bytes(im[0][a - im[1]:a - im[1] + n]), a)]
     def dword(im, a): return int.from_bytes(im[0][a - im[1]:a - im[1] + 4], 'little')
-    pair, back, seed = {}, {}, set(); todo = []; data = set(); bad = set(); differ = 0
+    pair, back, seed = {}, {}, set(); todo = []; data = set(); bad = set(); differ = 0; wrong = {}
     for a in starts:
         c = {reg[n][0] for n in names[a] if len(reg.get(n, ())) == 1}
         if len(c) == 1: todo.append((a, c.pop())); seed.add(a)
@@ -40,7 +40,8 @@ def main(tag, out):
         while x and x[-1][0] in ('int3', 'nop'): x.pop()
         y = y[:len(x)]; refs = []
         ok = len(x) == len(y) and all(p[0] == q[0] and HEX.sub('@', p[1]) == HEX.sub('@', q[1]) for p, q in zip(x, y))
-        if not ok: differ += 1; continue
+        if not ok:
+            differ += 1; j = next((i for i, (p, q) in enumerate(zip(x, y)) if p[0] != q[0] or HEX.sub('@', p[1]) != HEX.sub('@', q[1])), min(len(x), len(y))); wrong[a, b] = len(x), j, ' '.join(x[j]) if j < len(x) else '-', ' '.join(y[j]) if j < len(y) else '-'; continue
         if a in pair or b in back:
             bad.add(a); bad.add(back.get(b, a)); continue
         pair[a] = b; back[b] = a
@@ -56,6 +57,8 @@ def main(tag, out):
     res = {n: ['%08x' % b, obj[a]] for a, b in pair.items() if a not in bad for n in names[a]}
     agree = sum(a in pair for a in seed); print('functions %d seeds %d (agree %d) paired %d conflicts %d body mismatches %d' % (len(starts), len(seed), agree, len(pair) - len(bad & set(pair)), len(bad), differ))
     Path(out).write_text(json.dumps(res))
+    # an exact caller reaches our function a where the shipped caller reaches b, and the bodies differ: wrong stand-ins hide here
+    done = set(back); Path(out).with_name('addr_wrong.json').write_text(json.dumps([[names[a][:3], obj[a], '%08x' % b, a in seed, *v] for (a, b), v in sorted(wrong.items(), key=lambda i: i[0][1]) if a not in pair and b not in done], indent=0))
 
 
 if __name__ == '__main__': main(*sys.argv[1:3])
