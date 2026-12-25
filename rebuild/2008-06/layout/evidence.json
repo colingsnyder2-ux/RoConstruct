@@ -11501,7 +11501,10 @@
    "rebuild/2008-06/native-classes/SpatialHashChangeMinMax_WIP.cpp",
    "rebuild/2008-06/native-classes/SpatialHashHelpers_00659510.cpp",
    "rebuild/2008-06/native-classes/Exact_PrimitiveGetJoint_005e7ce0.cpp",
-   "rebuild/2008-06/native-classes/SimJobStage2008Ctor.cpp"
+   "rebuild/2008-06/native-classes/SimJobStage2008Ctor.cpp",
+   "rebuild/2008-06/native-classes/SpatialHashGetNextGrid.cpp",
+   "rebuild/2008-06/native-classes/SpatialHashNewTreeNode.cpp",
+   "rebuild/2008-06/native-classes/SpatialHashTouchingExtents.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/World.cpp": {
@@ -22783,35 +22786,6 @@
    "work/native-client/one-build-extras/OneBuildPrimitiveGetContact.cpp",
    "rebuild/2008-06/native-classes/PrimitiveSurfaceData.cpp",
    "rebuild/2008-06/native-classes/AppUnit5E4PrimitiveParts.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/SpatialHashGrid.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial",
-     "// STOPGAP, NOT BYTE-EXACT (never census): RBX::SpatialHash::getNextGrid 00659c20 (829 B). Body after the donor",
-     "// on the ray's octant, first one the ray enters within (maxDistance + 2 * gridSize) is returned. The exe asm has the same",
-     "// sign tests (fcom against direction, 009625ac gridSize doubled)."
-    ]
-   },
-   {
-    "line": 51,
-    "text": [
-     "// STOPGAP NO-OP: donor SpatialHash::onAllPrimitivesMoved re-notifies every awake primitive's extents; the 2008 exe has no such",
-     "// function (World::step 005e9fd0 walks primitives itself), so mined analog callers get a defined symbol that does nothing.",
-     "// World::primitives is private here. NOT a recovery of any exe function."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/SpatialHashGetNextGrid.cpp",
-   "rebuild/2008-06/native-classes/SpatialHashNewTreeNode.cpp",
-   "rebuild/2008-06/native-classes/SpatialHashTouchingExtents.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/WorldMethods.cpp": {
