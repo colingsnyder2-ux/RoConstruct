@@ -212,9 +212,7 @@ client_app_v8datamodel_Cache.cpp.obj
 client_app_v8datamodel_CameraConstants.cpp.obj
 client_app_v8world_ClumpStage.cpp.obj
 client_app_v8datamodel_CreateRenderDevice.cpp.obj
-client_app_v8datamodel_DataInitTyped.cpp.obj
 client_rendering_g3d_glg3dcpp_DepthBlur.cpp.obj
-client_network_DescriptorDictionarySendRecv.cpp.obj
 client_app_reflection_EnumPropertyDescriptor.cpp.obj
 client_network_ErrorUploader.cpp.obj
 client_win_EventHandler.cpp.obj
@@ -257,7 +255,6 @@ client_rendering_g3d_glg3dcpp_Shape.cpp.obj
 client_app_v8datamodel_SparklesEffect.cpp.obj
 libraries_xtp_RobloxBuild_ReportControl_CXTPReportRowsMethods.cpp.obj
 client_app_reflection_TypedPropertyDescriptor.cpp.obj
-client_app_v8datamodel_SkyPropAtexitStubs.cpp.obj
 client_rendering_rbxogre_V3BevelFull.cpp.obj
 client_rendering_rbxogre_V3BevelPlain.cpp.obj
 client_app_humanoid_MovingBaseStep.cpp.obj
@@ -293,7 +290,6 @@ client_app_util_IndexBox.cpp.obj
 client_app_util_Log.cpp.obj
 client_app_util_Math.cpp.obj
 client_app_util_MeshIdValueConvert.cpp.obj
-client_app_util_MetadataExplorer.cpp.obj
 client_app_util_Name.cpp.obj
 client_app_util_CompareNames.cpp.obj
 client_app_util_NormalId.cpp.obj
@@ -345,7 +341,6 @@ client_app_v8datamodel_GeometryService.cpp.obj
 client_app_v8datamodel_GlobalSettings.cpp.obj
 client_app_v8datamodel_GuiBuilder.cpp.obj
 client_app_v8datamodel_Hopper.cpp.obj
-client_app_v8datamodel_ICameraOwner.cpp.obj
 client_app_v8datamodel_ICharacterSubject.cpp.obj
 client_app_v8datamodel_IEquipable.cpp.obj
 client_app_v8tree_InstanceProperties.cpp.obj
@@ -458,7 +453,6 @@ client_network_Client.cpp.obj
 client_network_ClientStaticValue.cpp.obj
 client_network_SourceNext.cpp.obj
 client_network_CrashReporter.cpp.obj
-client_network_DirectPhysicsReceiver.cpp.obj
 client_network_FunctorManagerManagerManage.cpp.obj
 client_app_reflection_ReflectedTupleCall.cpp.obj
 client_network_LoginRenewer.cpp.obj
@@ -552,7 +546,6 @@ client_rbxview_BevelMesh.cpp.obj
 client_rbxview_CylinderMesh.cpp.obj
 client_rbxview_HeadMesh.cpp.obj
 client_rbxview_ViewRbxGfx.cpp.obj
-client_rbxview_MeshFactoryPBBMeshGet.cpp.obj
 client_rendering_g3d_glg3dcpp_DDSTexture.cpp.obj
 client_rendering_g3d_glg3dcpp_DXCaps.cpp.obj
 client_rendering_g3d_glg3dcpp_IFSModel.cpp.obj
