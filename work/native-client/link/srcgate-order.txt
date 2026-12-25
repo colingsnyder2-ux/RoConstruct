@@ -275,8 +275,6 @@ client_app_v8world_IPipelined.cpp.obj
 client_app_v8datamodel_InsertObjectAction.cpp.obj
 client_app_util_Handle.cpp.obj
 client_app_v8tree_InstanceRaisePropertyChanged.cpp.obj
-client_app_v8world_ContactManagerStepWorld.cpp.obj
-client_app_v8world_WorldStep.cpp.obj
 client_app_v8datamodel_LaneDummy.cpp.obj
 client_app_util_StandardOut.cpp.obj
 client_network_PlayersAbuseReport.cpp.obj
@@ -313,7 +311,6 @@ client_app_v8datamodel_RunServiceDescriptor.cpp.obj
 client_app_reflection_ReflectionRegistry.cpp.obj
 client_app_v8datamodel_ReflectionTypeSingletonLeftovers.cpp.obj
 client_rbxview_RegionRendererRender.cpp.obj
-client_win_RegistrationMode.cpp.obj
 client_rendering_renderlib_RenderStats.cpp.obj
 client_network_ReplicatorOnReceive.cpp.obj
 client_win_CRobloxAppGetHolder.cpp.obj
