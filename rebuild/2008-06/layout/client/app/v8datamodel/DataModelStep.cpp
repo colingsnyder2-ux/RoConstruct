@@ -1,42 +1,19 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// 2008-06 DataModel::step(float) 00578e50 (155 B, ret 4) and the sub-step it calls, 00578ca0 (428 B, ret 4, INFERRED name doStep).
+// 2008-06 DataModel::step(float) 00578e50, doStep(float) 00578ca0, buildClientRegion(Region2&) 00578c20, renderPass3dAdorn(Adorn*) 0057a6c0.
 #define RBX_PROFILING_MARK_NOINLINE // 2008 calls Mark::Mark 005c3f80 / ~Mark 005c42d0 out of line here
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/JointsService.h"
 #include "v8datamodel/MouseCommand.h"
+#include "Network/Players.h"
+#include "util/Region2.h"
 
-extern "C" int __cdecl fn_00574fe0(void* self); // run mode 0..4
-extern bool g_flag_00974e61;                    // INFERRED: debug global
-
-struct Fn00578ca0Array
-{ // INFERRED: G3D::Array<Vector4> copy; copy constructor is 00496ef0, destructor frees the data
-	void* data;
-	char rest[8];
-	Fn00578ca0Array(const Fn00578ca0Array& src); // 00496ef0
-
-	~Fn00578ca0Array() { G3D::System::alignedFree(data); }
-};
-
-struct Fn00578ca0State
-{ // INFERRED: copy of the shared state (array + two flags), copy constructor inline in 00578ca0
-	Fn00578ca0Array array;
-	bool flagA;
-	bool flagB;
-
-	Fn00578ca0State(const Fn00578ca0State& s) : array(s.array), flagA(s.flagA), flagB(s.flagB) {}
-};
-
-extern "C" Fn00578ca0State* __cdecl fn_00577690(); // INFERRED: function-local static (00577690)
-
-struct Fn00578ca0Collector
-{
-	void collect(Fn00578ca0State* out);
-}; // 00578c20
+extern bool g_flag_00974e61; // INFERRED: distributed physics enabled
+extern bool g_flag_00974e62; // INFERRED: draw simulation regions
 
 struct Fn00578ca0WsStep
 {
-	double stepWith(float dt, Fn00578ca0State* s);
+	double stepWith(float dt, RBX::Region2* s);
 }; // 005a2580 (INFERRED signature)
 
 struct Fn00578e50Backpack
@@ -52,6 +29,29 @@ struct Fn00578ca0Run
 
 namespace RBX
 {
+	void DataModel::buildClientRegion(Region2& region)
+	{
+		switch (Network::Players::getGameMode(this))
+		{
+		case 3:
+		case 4:
+			region = Region2::getInfinite();
+			break;
+		case 0:
+			if (this)
+			{
+				if (Network::Players* players = find<Network::Players>())
+					players->buildClientRegion(region);
+			}
+			break;
+		case 1:
+		case 2:
+			if (Network::Player* player = Network::Players::findLocalPlayer(this))
+				player->buildClientRegion(region);
+			break;
+		}
+	}
+
 	void DataModel::step(float dt)
 	{
 		if (renderEnabled)
@@ -65,7 +65,7 @@ namespace RBX
 
 	void DataModel::doStep(float dt)
 	{
-		int mode = fn_00574fe0(this);
+		int mode = Network::Players::getGameMode(this);
 		bool simulate = false;
 		switch (mode)
 		{
@@ -79,9 +79,9 @@ namespace RBX
 			simulate = g_flag_00974e61;
 			break;
 		}
-		Fn00578ca0State state(*fn_00577690());
+		Region2 state(Region2::getInfinite());
 		if (g_flag_00974e61)
-			((Fn00578ca0Collector*)this)->collect(&state);
+			buildClientRegion(state);
 		if (simulate)
 		{
 			{
@@ -103,39 +103,7 @@ namespace RBX
 			((Fn00578ca0Run*)runService.get())->heartbeat(dt);
 		}
 	}
-}
 
-struct Fn0057a6c0Collector
-{
-	void collect(void* out);
-}; // 00578c20 DataModel render-state collector
-
-extern bool g_flag_00974e62;
-
-struct Fn0057a6c0Array
-{ // INFERRED: store order in 0057a6c0 is +4,+8,+0,+0xc,+0xd (G3D::Array<Vector4> + two flags)
-	void* data;
-	int size;
-	int alloc;
-	bool b0;
-	bool b1;
-
-	Fn0057a6c0Array()
-	{
-		size = 0;
-		alloc = 0;
-		data = 0;
-		b0 = false;
-		b1 = true;
-	}
-
-	~Fn0057a6c0Array() { G3D::System::alignedFree(data); }
-
-	void consume(RBX::Adorn* a); // 00608890
-};
-
-namespace RBX
-{
 	void DataModel::renderPass3dAdorn(Adorn* adorn)
 	{
 		if (renderEnabled)
@@ -150,9 +118,9 @@ namespace RBX
 					workspace->peekMouseCommand()->render3dAdorn(adorn);
 				if (g_flag_00974e61 && g_flag_00974e62)
 				{
-					Fn0057a6c0Array arr;
-					((Fn0057a6c0Collector*)this)->collect(&arr);
-					arr.consume(adorn);
+					Region2 region;
+					buildClientRegion(region);
+					region.render3dAdorn(adorn);
 				}
 			}
 		}

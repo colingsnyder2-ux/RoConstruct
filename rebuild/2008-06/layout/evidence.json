@@ -6039,32 +6039,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/draw-handles"
   }
  },
- "rebuild/2008-06/layout/client/app/util/ValueGetMeshId.cpp": {
-  "source": "rebuild/2008-06/native-classes/ValueGetMeshId.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 native RBX::Reflection::Value::get<RBX::MeshId>() const 0059f310 (inactive), the MeshId twin of",
-     "// Value::get<TextureId> 00597e40 (ValueGetTextureId_00597e40.cpp). Identity: ret 4 with a hidden MeshId result;",
-     "// isType<MeshId> (Type +8 type_info against 0094b368), any_cast<MeshId> 0059f1d0 and the std::string copy plus the",
-     "// +0x1c word; otherwise a Value copy (any clone, slot 2) and convert<MeshId> 006156c0 (MeshIdValueConvert.cpp).",
-     "// Caller 0059f400 (the SpecialShape unit's TypedPropertyDescriptor<MeshId> helpers 0059eec0..0059f400). Flags and",
-     "// includes from MeshIdValueConvert.cpp."
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// 0059f310 (template body as in ValueGetTextureId_00597e40.cpp)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/Part.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/ViewNewPartMaterial.cpp",
@@ -14264,41 +14238,6 @@
   "source": "rebuild/2008-06/native-classes/ThreadLogFactory.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ClothingThunks.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit48C_2008ClothingThunks.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native rows of the clothing adjustor-thunk runs inside the application range 0048c000..00498000 (Network/",
-     "// Player.cpp unit, inactive). Verified by tests/record_native_app_unit48c_2008.py. All headers are read-only here.",
-     "//",
-     "// The unit emits the Clothing / Pants / Shirt vtables (it creates those classes), and with them the vector deleting",
-     "// destructor thunks of their non-primary bases (`sub ecx, N; jmp ??_G`):",
-     "//   * FactoryProduct<Clothing, CharacterAppearance, sClothing>: 0048f890 (-0x10), 0048f8a0 (-0x130), 0048f8b0 (-0x64),",
-     "//     0048f8c0 (-0x84), 0048f8d0 (-0xa4), each jumping to its ??_G 0048f8e0 (counted by clothing-working.json);",
-     "//   * Pants: 0048fb30 (-0x44), 0048fb40 (-0xa4), 0048fb50 (-0xc4), 00493360 (-0x64), 00493370 (-0x84), 00493380 (-0x10),",
-     "//     00493390 (-0x14), 00493990 (-0x24), 004939a0 (-0x130) -> ??_GPants 004933a0 (clothing-working.json);",
-     "//   * Shirt: 00493460 (-0x130), 00493470 (-0x24), 00493480 (-0x44), 00493490 (-0xa4), 00493a20 (-0x64), 00493a30",
-     "//     (-0x84), 00493a40 (-0xc4), 00493a50 (-0x10), 00493a60 (-0x14) -> ??_GShirt 00493a70 (clothing-working.json;",
-     "//     evidence names ??_EShirt@RBX@@W...). The Pants / Shirt thunks come with the inline constructors (below).",
-     "// The adjustments are the base offsets of the native Clothing.h hierarchy (RTTI of the FactoryProduct<Clothing>",
-     "// vtables 008218c8..00821850 at +0x10/+0x64/+0x84/+0xa4/+0x130)."
-    ]
-   },
-   {
-    "line": 27,
-    "text": [
-     "// Pants() 00493920 / Shirt() 004939b0 are the inline constructors of v8datamodel/Clothing.h; the original emitted them as",
-     "// COMDATs in this unit (create<Pants> 004941d0 / create<Shirt> 00494250 call them out of line), and with them the",
-     "// Pants / Shirt vtables and the thunks above. Their DescribedCreatable bases are 004932c0 (Pants) / 004933c0 (Shirt).",
-     "// The two create<> instantiations live here (not in AppUnit48C_2008Creators.cpp) so that this unit, which defines the",
-     "// DescribedCreatable constructor, emits the whole Pants / Shirt construction chain."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/JointReflection.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit5E0JointReflection.cpp",
   "build": {},
@@ -14564,29 +14503,6 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/DocumentInitialize.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_DocumentInitialize.cpp",
   "build": {}
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/OgreClientHeaderInstances.cpp": {
-  "source": "rebuild/2008-06/native-classes/OgreClientHeaderInstances.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Ogre 1.4.5 client-import header code the June 2008 exe compiled locally (inactive native recovery).",
-     "//",
-     "// Evidence (original Roblox.exe):",
-     "//   * SharedPtr<T> scalar deleting destructors, 55 bytes each, release() inlined (vptr reset, --*pUseCount, virtual",
-     "//     destroy, optional operator delete): 004d73e0 SharedPtr<Resource>, 004d7420 SharedPtr<DataStream>,",
-     "//     0068de40 SharedPtr<GpuProgramParameters>, 0068de80 SharedPtr<ShadowCameraSetup>.",
-     "//   * 31-byte local scalar deleting destructors that call the rgmain.dll-imported destructor, e.g. 004dab30",
-     "//     (MemoryDataStream, __imp_??1MemoryDataStream@Ogre@@UAE@XZ), 006700c0 FileStreamDataStream, 0069a220 Camera,",
-     "//     0069a2e0 SceneNode: the exe deletes objects of these imported classes through their static type."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/ElementVector.cpp": {
   "source": "rebuild/2008-06/native-classes/MeshRecovery_0054c120.cpp",
@@ -14939,43 +14855,6 @@
      "// (0061f080, 110 B, emitted out of line here: allEnumsByName() twice, map find 00451600 with &name, iter->second or",
      "// NULL). Batch 44: measured against a scratch enumconverter.h with that inline, 0061f080 and 0061f0f0 are exact and",
      "// the unit goes 12 -> 22 exact, no loss."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/WinHttp.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit5F8WinHttp.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 native WinHttp transport of util/Http.cpp (inactive); declarations in native-headers/AppUnit5F8/HttpTransport.h.",
-     "// Verified by tests/record_native_app_unit5f8.py."
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// Device class names from the RTTI of their boost.iostreams buffers: .?AV?$indirect_streambuf@VWinHttpRequest_source@@ / .?AV?$stream_buffer@VWinHttpRequest_source@@ and",
-     "// .?AV?$stream_buffer@UString_sink@@. read() shares one failure block for both early exits (hence the goto) and",
-     "// throws through a named message string; the WinHttp source reuses the WinINet message text (string bytes in the image)."
-    ]
-   },
-   {
-    "line": 72,
-    "text": [
-     "// Handle owner (analog name): its destructor is the out-of-line row 005f20e0 (WinHttpCloseHandle) that the transport's unwind",
-     "// paths call."
-    ]
-   },
-   {
-    "line": 93,
-    "text": [
-     "// 005f8b60"
     ]
    }
   ]
@@ -17033,29 +16912,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/HumanoidRefPropCtor.cpp": {
-  "source": "rebuild/2008-06/native-classes/HumanoidRefPropCtor.cpp",
-  "build": {
-   "flags": "/O2 /Ob0 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 3,
-    "text": [
-     "// Out-of-line RefPropDescriptor<Humanoid, PartInstance> constructor instance 005da4e0 (called by the four reference-property",
-     "// initializers 007f6314/6374/63d4/6434: Torso, LeftLeg, RightLeg, WalkToPart). It is a member template, so no explicit",
-     "// instantiation emits it; /Ob0 plus a never-called function that constructs one keeps the out-of-line copy (same trick as",
-     "// HumanoidMaxHealthProp.cpp for 005da980). Includes copied from Humanoid2008Parts.cpp (donor Connector selection)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/SpecialShape.cpp": {
   "source": "rebuild/2008-06/native-classes/SpecialShapeGetAlpha.cpp",
   "build": {
@@ -18615,10 +18471,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/DhtmlDescriptorAliases.cpp": {
-  "source": "rebuild/2008-06/native-classes/NativeDhtmlDescriptorAliases.cpp",
-  "build": {}
- },
  "rebuild/2008-06/layout/client/app/reflection/MetadataClassNames.cpp": {
   "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_unclassified_NativeLinkClassNames.cpp",
   "build": {
@@ -19550,32 +19402,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/LuaAllocatorPools.cpp": {
-  "source": "rebuild/2008-06/native-classes/GeneratedInit_LuaPools.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: dynamic initializers 007f5c30 / 007f5c40 = boost::details::pool::singleton_default<pool_type>::create_object (its body is `jmp instance()`)",
-     "// for the two singleton_pool<LuaAllocator,...> pool types (RequestedSize 16 and 32, NextSize 32, win32_mutex). Explicitly instantiating the",
-     "// static data member makes the compiler emit the ??__E initializer (.CRT$XCU slot) the original has; an alias cannot add a table slot.",
-     "// INFERRED: template args from the exe's mangled instance() names ($0CA@ = 0x20, $0BA@ = 0x10).",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 10,
-    "text": [
-     "// 007f5c30 -> instance() 0050e3b0 ($0CA@ variant), 007f5c40 -> instance() 0050e410 ($0BA@ variant)",
-     "// pool_type and object_creator are private, so neither can be named. singleton_pool::malloc() is public and goes through",
-     "// singleton_default<pool_type>::instance(), which odr-uses create_object and so instantiates the member and its dynamic initializer."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CRobloxViewDockingPane.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/CRobloxViewRecovery.cpp",
@@ -19772,25 +19598,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/MemberAddressGetters.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stopgap2_004117b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// EXACT 100.00: fn_004117b0, fn_0045aef0, fn_005834b0, fn_004d6fe0. NEAR 87.88: fn_004d6f80 (target loads eax=[esp+4] before first fld; 5 variants tried). Opaque-blob analogs.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: 004117b0 / 0045aef0 / 005834b0 are anonymous member-address getters (lea eax,[ecx+N]; ret);",
-     "//   004d6fe0 returns the float at +0x288 (fld); 004d6f80 copies 3 floats at +0x270 to *out (ret 4).",
-     "//   Owning classes are unknown, so the objects are opaque byte blobs.",
-     "// The link may ask for a narrower fastcall decoration than the true (this, edx, ...) form; alias those."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/VARAreaRef.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_00548cb0.cpp",
@@ -19798,15 +19605,6 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/rbxview/SignalSlotWrapper.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004ea490.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_004eaa40.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   }
  },
  "rebuild/2008-06/layout/libraries/crt/WinOstream.cpp": {
@@ -22010,26 +21808,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/script/ScriptContextServiceFind.cpp": {
-  "source": "rebuild/2008-06/native-classes/ScriptContextServiceFind.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor",
-     "// 2008-06 native ServiceProvider::find<ScriptContext>() const 0042de90 (320 B; registry placeholder func_0042de90).",
-     "// Identity: called by ServiceProvider::create<ScriptContext>() const 0042dfd0 (AppUnit424_2008ScriptContextTemplates.cpp,",
-     "// the CLuaFunction unit) and by Script::... 00586bf0 (AppUnit57C_2008Script.cpp note); body: getClassIndex<ScriptContext>,",
-     "// serviceArray.resize 004124c0, findServiceByClassName 00572a90 with FactoryProduct<ScriptContext>::className, shared_ptr",
-     "// assign 004025b0 and the out-of-line ~shared_ptr<Instance> 00600660. The AppUnit424 copy inlines that destructor (404 B),",
-     "// so this template body uses the same noinline-destructor profile as TeamsServiceFind.cpp / PlayersServiceFind.cpp."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8tree/ServiceChangeHistory.cpp": {
   "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_util_ServiceChangeHistory.cpp",
   "build": {
@@ -22963,22 +22741,6 @@
    "rebuild/2008-06/gated-sources/layout_n268_client_app_unclassified_MetadataMemberLookup.cpp",
    "rebuild/2008-06/gated-sources/layout_n268_client_clientbase_MetadataReflectionSingleton.cpp",
    "rebuild/2008-06/gated-sources/layout_n268_client_app_v8tree_MetadataReflectionLoad.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/QuadVolume.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004e1410.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: partial recovery. The disassembly was truncated at 0x4e1f64, so the tail of the function is missing.",
-     "// INFERRED: all types are local stand-ins because no header excerpt was available."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/AggregatingSceneManager.cpp": {
@@ -24660,25 +24422,6 @@
    "rebuild/2008-06/native-classes/AdornRbxGfxCtor.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/StdUninitFillN.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0055f5f0 void __cdecl std::_Uninit_fill_n<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > *,unsigned int,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> >,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > >(class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > *,unsigned int,class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > const &,class std::allocator<class boost::function<void __cdecl(enum RBX::RequestResult,class std::basic_istream<char,struct std::char_traits<char> > &),class std::allocator<void> > > &,struct std::_Nonscalar_ptr_iterator_tag,struct std::_Range_checked_iterator_tag) as its own unit (template mode, extract_fn.py; includes from ContentProvider.cpp), no afx prelude."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/Fn_0055f5f0.cpp",
-   "rebuild/2008-06/native-classes/Fn_0042d470.cpp",
-   "rebuild/2008-06/native-classes/Fn_0055ed20.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8tree/ServiceProviderMethods.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -24910,12 +24653,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/humanoid/HumanoidStateDetectClimb.cpp": {
-  "source": "rebuild/2008-06/native-classes/Unit_00644c80.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/g3d-6.09/source /I{headers}/../../../tools/libs/g3d-6.09/source"
-  }
  },
  "rebuild/2008-06/layout/client/app/humanoid/MovingBaseStep.cpp": {
   "source": "rebuild/2008-06/native-classes/V4_0066eb90.cpp",
@@ -25231,21 +24968,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/ExternalDeviceCloserDtor.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005f38e0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 005f38e0 public: __thiscall boost::iostreams::detail::external_device_closer<class boost::reference_wrapper<class boost::iostreams::filtering_stream<struct boost::iostreams::output,char,struct std::char_traits<char>,class std::allocator<char>,struct boost::iostreams::public_> > >::~external_device_closer<class boost::reference_wrapper<class boost::iostreams::filtering_stream<struct boost::iostreams::output,char,struct std::char_traits<char>,class std::allocator<char>,struct boost::iostreams::public_> > >(void) as its own unit (template mode, extract_fn.py; includes from Http.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/FactoryProductGetClassName.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0059b5b0.cpp",
   "build": {
@@ -25292,44 +25014,6 @@
      "// STOPGAP (2026-12-01): the layout object client_app_util_ContentProvider.cpp.obj binds Local_RefIO_Handle::Local_RefIO_Handle(Instance*) to boost's",
      "// counted_time_system::get_time_rep (stale registry name for original 0x618a40, now shared_from<PartInstance>): InstanceHandle writes (RefProp serialization on Run, e.g.",
      "// Workspace.CurrentCamera) then fault in XmlNameValuePair::setValue. Forward to the real InstanceHandle ctor until layout-compile regenerates ContentProvider.cpp.obj."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/IsDenormal.cpp": {
-  "source": "rebuild/2008-06/native-classes/Inferred_005dd820.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// INFERRED: sub_005dd820 (placeholder name for 005dd820 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/LastValueOperator.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_util_AutoRecover_00556eb0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: the target is the stock boost 1.34 signal2<void,float,float>::operator().",
-     "// Explicit instantiation emits it. The disassembly shows the usual call_notification,",
-     "// slot_call_iterator begin/end construction and combiner (last_value<void>) call."
-    ]
-   },
-   {
-    "line": 46,
-    "text": [
-     "// 00557330 boost::call_once (boost 1.34 win32 once, named-mutex variant)"
     ]
    }
   ]
@@ -25383,15 +25067,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/util/StandardOutSingleton.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_005545d0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00554ed0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/util/StaticStringQ0adornDtor.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n255_client_app_unclassified_AutoRecover_007f8fb0.cpp",
   "build": {
@@ -25423,21 +25098,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/StdMapContentIdCachedContentBuynode.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0055e010.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 0055e010 protected: struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Buynode(struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::ContentId,struct RBX::ContentProvider::CachedContent,struct std::less<class RBX::ContentId>,class std::allocator<struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> >,0> >::_Node *,struct std::pair<class RBX::ContentId const ,struct RBX::ContentProvider::CachedContent> const &,char) as its own unit (template mode, extract_fn.py; includes from ContentProvider.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/TypedStatsItemStopwatch.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_0045eef0.cpp",
@@ -25448,15 +25108,6 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /I{headers}/../../../tools/libs/boost_1_35_0"
-  }
- },
- "rebuild/2008-06/layout/client/app/util/VInstanceCtor.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_005b7f50.cpp",
-   "rebuild/2008-06/native-classes/Inferred_005b7940.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/BodyGyroComputeBalance.cpp": {
@@ -25486,38 +25137,6 @@
      "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
      "// rebuild/2008-06/layout/evidence.json.",
      "// ============================================================================="
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/BoostSlotSignalDescImplBrickColor.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_00639010.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 00639010: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<void> (signal path: caller 00639e70) over the byte-identical [('ctor', 'functionN', 'fb')]"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/BoostSlotSignalDescImplColor3.cpp": {
-  "source": "rebuild/2008-06/native-classes/FunctorInst_00638f80.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 00638f80: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<void> (signal path: caller 00639dc0) over the byte-identical [('ctor', 'functionN', 'fb')]"
     ]
    }
   ]
@@ -25699,20 +25318,6 @@
      "// localTransform->computeLocalCoordinateFrame, convert->getCoordinateFrame,",
      "// get->CoordinateFrame::operator*, RTTI type descriptors). Body stripped from layout Feature.cpp (snapshot only).",
      "// from server: 100% by king_originala"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/FilteredSelectionCtor.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_005d8740.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -26333,23 +25938,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/HumanoidProperties.cpp": {
-  "source": "rebuild/2008-06/native-classes/Y1_HumanoidPropCtorsGetset.cpp",
-  "build": {
-   "flags": "/O2 /Ob1 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob1 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// Humanoid PropDescriptor instances: getset 005d8170/005d81d0/005d8290/005d82f0 (explicit instantiation keeps the out-of-line copy)",
-     "// and the constructors 005da640 (Vector3 const&), 005da710 (Vector3 by value), 005da8b0 (bool), 005da980 (float; the sibling",
-     "// HumanoidMaxHealthProp.cpp /Ob0 file is a near miss). Constructors are member templates, forced by never-called functions. Inactive."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8kernel/LinkCtorDtor.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8kernel_kernelExtraB.cpp",
   "build": {
@@ -26707,13 +26295,6 @@
    "rebuild/2008-06/native-classes/JointStageOrdering.cpp",
    "rebuild/2008-06/native-classes/JointStageEvents.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/network/BaseCtor.cpp": {
-  "source": "work/native-client/layout/roclib-units/00498610.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/network/BrickMapInsert.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n264_BrickMapFix2008.cpp",
@@ -27284,22 +26865,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rbxview/RefCountedReleaseSlot.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004ed2c0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: structure is a loose analog; the real types are nested hash tables of",
-     "// ref-counted pointers plus two std::map-like trees, all cleared under a registry mutex."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/RegionRendererRender.cpp": {
   "source": "rebuild/2008-06/native-classes/RegionRendererRect2D_00608890.cpp",
   "build": {
@@ -27410,20 +26975,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/rendering/appdraw/StdMapSoundIdSoundPtrConstIteratorDec.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0066ff20.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 0066ff20 public: void __thiscall std::_Tree<class std::_Tmap_traits<class RBX::Soundscape::SoundId,class boost::shared_ptr<class RBX::Soundscape::Sound>,struct std::less<class RBX::Soundscape::SoundId>,class std::allocator<struct std::pair<class RBX::Soundscape::SoundId const ,class boost::shared_ptr<class RBX::Soundscape::Sound> > >,0> >::const_iterator::_Dec(void) as its own unit (template mode, extract_fn.py; includes from SoundServiceFmod.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/SystemAlignedMalloc.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_004e5c70.cpp",
@@ -27480,21 +27031,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/R3StlMap.cpp": {
-  "source": "rebuild/2008-06/native-classes/R3_StlMap.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// R3 std::map library COMDATs: _Tree::find<string,uchar> 00696f30, pair<iterator,bool> ctor<ushort,uchar> 00550b20."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/rbxogre/RbxAdornStateDisk.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_0068b5c0.cpp",
@@ -27504,36 +27040,6 @@
    "rebuild/2008-06/native-classes/AutoRecover_004c6980.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_0067c640.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_0067c800.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/StdAdjustHeap8ByteElement.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0067c780.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/StdMakeHeap8ByteElement.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0067cae0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067cb30.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067cc00.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067da50.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_006843f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00684640.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00684eb0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0068fff0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_006939b0.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -27811,15 +27317,6 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  }
- },
- "rebuild/2008-06/layout/client/win/RBX0DxUserInput.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004690f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004697e0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/win/RobloxWndDrawWithContentProvider.cpp": {
@@ -28943,5 +28440,9 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/win/DhtmlDescriptorAliases.cpp": {
+  "source": "rebuild/2008-06/native-classes/NativeDhtmlDescriptorAliases.cpp",
+  "build": {}
  }
 }
