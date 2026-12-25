@@ -8147,16 +8147,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/tool/Dragger.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/DraggerLineMove.cpp",
-   "rebuild/2008-06/native-classes/DraggerPlacement.cpp",
-   "rebuild/2008-06/native-classes/AppUnit609_2008Dragger.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
-  }
- },
  "rebuild/2008-06/layout/client/app/tool/MegaDragger.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/MegaDraggerMoves.cpp",
@@ -9625,7 +9615,11 @@
   "sources": [
    "rebuild/2008-06/gated-sources/layout_n275_client_app_v8datamodel_Hopper.cpp",
    "rebuild/2008-06/gated-sources/layout_fp_005d05d0.cpp",
-   "rebuild/2008-06/native-classes/BackpackItemRender.cpp"
+   "rebuild/2008-06/native-classes/BackpackItemRender.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005d1bb0.cpp",
+   "rebuild/2008-06/native-classes/TmplInst_0048eda0.cpp",
+   "rebuild/2008-06/native-classes/ClearBackpack.cpp",
+   "rebuild/2008-06/native-classes/ClearStarterpack.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/JointInstance.cpp": {
@@ -12319,7 +12313,7 @@
  },
  "rebuild/2008-06/layout/client/win/Roblox.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": [
    {
@@ -12407,7 +12401,8 @@
   ],
   "sources": [
    "rebuild/2008-06/gated-sources/layout_trim3_client_win_Roblox.cpp",
-   "rebuild/2008-06/native-classes/Exact_RegistrationMode.cpp"
+   "rebuild/2008-06/native-classes/Exact_RegistrationMode.cpp",
+   "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8tree_ErrorUploader.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/RobloxView.cpp": {
@@ -15019,7 +15014,10 @@
    "rebuild/2008-06/native-classes/DragUtilitiesAlive.cpp",
    "rebuild/2008-06/native-classes/DragUtilitiesExtents.cpp",
    "rebuild/2008-06/native-classes/DragUtilitiesSetDragging.cpp",
-   "rebuild/2008-06/native-classes/DragPrimitiveBounds.cpp"
+   "rebuild/2008-06/native-classes/DragPrimitiveBounds.cpp",
+   "rebuild/2008-06/native-classes/DraggerLineMove.cpp",
+   "rebuild/2008-06/native-classes/DraggerPlacement.cpp",
+   "rebuild/2008-06/native-classes/AppUnit609_2008Dragger.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
@@ -15091,25 +15089,6 @@
      "// ============================================================================="
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Backpack.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_005d1bb0.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_0048eda0.cpp",
-   "rebuild/2008-06/native-classes/ClearBackpack.cpp",
-   "rebuild/2008-06/native-classes/ClearStarterpack.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Flagstand.cpp": {
@@ -19999,37 +19978,6 @@
     "line": 77,
     "text": [
      "// 005e5e70"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/ErrorUploader.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8tree_ErrorUploader.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable",
-     "// =============================================================================",
-     "// DebrisService__ErrorUploader2008.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8tree/instance_8.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
     ]
    }
   ]

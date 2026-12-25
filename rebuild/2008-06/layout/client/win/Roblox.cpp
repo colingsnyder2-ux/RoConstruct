@@ -9,6 +9,9 @@
 #include "CRobloxControlColorSelector.h"
 #include "v8datamodel/BrickColor.h"
 #include <atlbase.h>
+#include "ErrorUploaderState.h"
+#include "util/standardout.h"
+#include <boost/bind.hpp>
 
 int nativeDHTMLWindowServiceSize()
 {
@@ -438,4 +441,41 @@ void __stdcall nativeSetRegistrationMode(bool bRegister)
 	ATL::_ATL_REGMAP_ENTRY regMapEntries[] = {{L"APPID", L"{A40F941A-3670-40DA-85B9-39A7F53511B9}"}, {NULL, NULL}};
 	// INFERRED: the target forwards the full 32-bit bool argument slot without movzx.
 	ATL::_pAtlModule->UpdateRegistryFromResourceS(103, *(BOOL*)&bRegister, regMapEntries);
+}
+
+ErrorUploader::ErrorUploader()
+    : state(new data()),
+      thread(boost::bind(&ErrorUploader::upload, state), "rbx_erroruploader")
+{
+}
+
+inline ErrorUploader::~ErrorUploader() {}
+
+RBX::worker_thread::work_result ErrorUploader::data::uploadNext(boost::shared_ptr<data> state)
+{
+	{
+		std::string file;
+		{
+			boost::recursive_mutex::scoped_lock lock(state->sync);
+			if (state->files.empty())
+				return RBX::worker_thread::done;
+			file = state->files.front();
+		}
+		try
+		{
+			std::string url = state->url + "?filename=" + file;
+			std::fstream data(file.c_str(), std::ios_base::in | std::ios_base::binary);
+			std::string response;
+			RBX::Http(url).post(data, true, response);
+		}
+		catch (std::exception& e)
+		{
+			RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, e);
+		}
+		{
+			boost::recursive_mutex::scoped_lock lock(state->sync);
+			state->files.pop();
+		}
+		return RBX::worker_thread::more;
+	}
 }
