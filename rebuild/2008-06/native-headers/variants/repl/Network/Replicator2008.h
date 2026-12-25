@@ -456,6 +456,7 @@ namespace RBX
 			void onDescendentAdded(boost::shared_ptr<Instance> instance);
 			// scratch: 004b8b60 (thiscall (Packet*), ret 4) INFERRED name: Profiling Mark on profileDataIn, BitStream over the packet, skip 8 bits, readItems.
 			void OnReceive_ID_TIMESTAMP(Packet* packet);
+			void receiveData(Packet* packet); // 004b8b60
 		};
 
 #ifndef NATIVE_REPLICATOR_NO_STATS_ITEM
