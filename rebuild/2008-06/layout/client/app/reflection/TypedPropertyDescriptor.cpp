@@ -7,6 +7,8 @@
 #include "AppLeaves2008/DHTMLWindow2008.h"
 #include "reflection/Metadata.h"
 #include "util/Object.inl"
+#include "G3D/CoordinateFrame.h"
+#include "reflection/property.h"
 
 namespace RBX
 {
@@ -473,5 +475,20 @@ namespace RBX
 		boost::call_once(&boost_detail::init_foo, boost_detail::once_init_foo);
 		boost_detail::foo->reset(value);
 		SetThreadName(GetCurrentThreadId(), name);
+	}
+}
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<>
+		bool TypedPropertyDescriptor<G3D::CoordinateFrame>::setStringValue(
+		    DescribedBase* instance, const std::string& text) const
+		{
+			hasStringValue();
+			return false;
+		}
+
 	}
 }

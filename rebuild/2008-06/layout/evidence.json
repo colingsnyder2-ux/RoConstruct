@@ -18266,7 +18266,8 @@
    "rebuild/2008-06/native-classes/Inferred_005c1f60.cpp",
    "rebuild/2008-06/native-classes/Inferred_005c2440.cpp",
    "rebuild/2008-06/native-classes/Inferred_005c26b0.cpp",
-   "rebuild/2008-06/native-classes/ReflectionDescriptors.cpp"
+   "rebuild/2008-06/native-classes/ReflectionDescriptors.cpp",
+   "rebuild/2008-06/native-classes/TPD_cframe_string.cpp"
   ]
  },
  "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/mfc/afxacceleratorkeyassignctrl.cpp": {
@@ -25214,22 +25215,6 @@
    "rebuild/2008-06/native-classes/Stg3RefPropInstances.cpp",
    "rebuild/2008-06/layout/client/app/reflection/RefPropDescriptor.cpp",
    "rebuild/2008-06/native-classes/Stg1RefPropJointPart.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/reflection/TPDCframeString.cpp": {
-  "source": "rebuild/2008-06/native-classes/TPD_cframe_string.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// TypedPropertyDescriptor<G3D::CoordinateFrame>::setStringValue (005eedf0): CoordinateFrame has no string form.",
-     "// INFERRED: the asm only calls vtable slot 6 (no arguments, hasStringValue in the declared order) and returns false."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/app/script/VectorConstIteratorFindDescriptor.cpp": {
