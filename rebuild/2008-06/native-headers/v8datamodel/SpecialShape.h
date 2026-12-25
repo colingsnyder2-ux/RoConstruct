@@ -81,6 +81,7 @@ namespace RBX
 			return textureId;
 		}
 		void setTextureId(const TextureId& value);  // 005a0030
+		const float getAlpha() const;
 
 	protected:
 		virtual bool askSetParent(const Instance* instance) const; // 0062e190 (ICF-shared)
