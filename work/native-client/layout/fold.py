@@ -410,7 +410,9 @@ class Compiler:
         import compile_layout as cl, native_check_runner as runner
         s.cl, s.runner = cl, runner; s.out = ROOT / 'out/one-build/fold'; cl.OUT = s.out / ('w%d' % os.getpid())      # own folder per worker: they used to overwrite one shared .pch
         for d in s.out.glob('w*'):
-            if time.time() - d.stat().st_mtime > 10800: shutil.rmtree(d, ignore_errors=True)
+            try:
+                if time.time() - d.stat().st_mtime > 10800: shutil.rmtree(d, ignore_errors=True)
+            except FileNotFoundError: pass      # another worker removed it first
         (cl.OUT / 'obj').mkdir(parents=True, exist_ok=True)
         cl._MEMO_FILE = cl.OUT / 'stat-memo.json'; cl.STAGE = SG / 'layout-stage/overlay'; assert cl.STAGE.exists()
         cl.OUT.joinpath('pch').mkdir(exist_ok=True)

@@ -52,6 +52,7 @@ namespace RBX
 		void onPrimitiveExtentsChanged(Primitive* p);
 		void onPrimitiveGeometryTypeChanged(Primitive* p);
 		void stepWorld();
+		void stepWorld(const G3D::Array<Primitive*>& primitives); // 0060cc60
 		RBX::Primitive* getHitLegacy(const G3D::Ray& originDirection, const Primitive* ignorePrim, const HitTestFilter* filter, G3D::Vector3& hitPointWorld, float& distanceToHit, const float& maxSearchDepth) const;
 	};
 }

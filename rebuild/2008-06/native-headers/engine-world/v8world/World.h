@@ -87,6 +87,20 @@ namespace RBX
 		void destroyJoint(Joint*);
 		void removeFromBreakable(Joint* j);
 		void doBreakJoints();
+		void sub_005e9550(int unused); // INFERRED: placeholder names, as in v8world/World2008.h
+		void sub_005e9bb0();
+
+	public:
+		enum EThrottle
+		{
+			DefaultAuto,
+			Disabled,
+			Random,
+			Always
+		};
+		static EThrottle environmentalThrottle; // 0097ac54
+
+	private:
 	public:
 		World();
 		virtual ~World();
@@ -126,7 +140,8 @@ namespace RBX
 		{
 			return this->primitives.underlyingArray();
 		}
-		float step(float desiredInterval);
+		float step(float desiredInterval); // the browser build defines this form
+		float step(float desiredInterval, unsigned int unused, bool moveBodiesTest); // 005e9fd0 (`ret 0xc`); INFERRED: names of the last two
 		void update();
 		void reset()
 		{

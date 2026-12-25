@@ -42,7 +42,9 @@ def attempt(p, s):
     t = place((fold.L / h).read_bytes().decode('latin-1').replace('\r\n', '\n'), body); m, e = C(h, t, fl)
     if m is None: return p, None, 'compile\n    ' + '\n    '.join(re.sub(r'^.*?\((\d+)\) : ', r'\1: ', x)[:230] for x in e.splitlines() if 'error' in x)[:1500]
     O = fold.Coff(fold.OBJ / fold.on(f)); msg = []; bad = 0
+    fold.copies('')
     for x in O.strong():
+        if N(x) not in fold.LIVE: continue      # the link drops it: nobody calls it
         ys = finish.find(m, x) or [y for y in m.defs if y == x]
         if not ys: msg.append('not emitted ' + x); bad += 1; continue
         a, b = trysrc.body(O, x), trysrc.body(m, ys[0])
