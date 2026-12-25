@@ -24,6 +24,7 @@
 #include "reflection/signal.inl"
 #include "v8datamodel/GlobalSettings.inl"
 #include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "v8tree/PropertyChanged.h"
 
 namespace RBX
 {
@@ -950,3 +951,17 @@ namespace RBX
 
 // One explicit instantiation per class (getCreator() is public; creator is private): it instantiates that class's creator object, initializer and atexit destructor.
 template const RBX::ICreator& RBX::FactoryProduct<DHTMLWindowService, RBX::Instance, sDHTMLWindowService>::getCreator();
+
+namespace RBX
+{
+	void Instance::raisePropertyChanged(const Reflection::PropertyDescriptor& descriptor)
+	{
+		PropertyChanged event(Reflection::Property(descriptor, this));
+		Notifier<Instance, PropertyChanged>::raise(event);
+		if (!event_propertyChanged.empty(this))
+			event_propertyChanged.fire(this, &descriptor);
+		Instance* p = parent;
+		if (p)
+			p->onChildChanged(this, event);
+	}
+}

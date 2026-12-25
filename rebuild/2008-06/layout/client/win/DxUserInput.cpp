@@ -1045,3 +1045,70 @@ bool sub_00467d50()
 	}
 	return true;
 }
+
+int getSDLModState(const unsigned char* keys);
+int dikToSDLKey(int key);
+int __cdecl sdlKeyToVirtualKey(int index);
+
+namespace RBX
+{
+	void DxUserInput::processKeyboard()
+	{
+		DWORD count = 0x800;
+		DxDeviceObjectData data[0x800];
+		{
+			CComCritSecLock<DxCriticalSection> lock(mutex);
+			if (!readDeviceData(data, &count, keyboard))
+			{
+				keyboardAcquired = false;
+				return;
+			}
+		}
+		DataModel::Lock lock(dataModel);
+		for (DWORD i = 0; i < count; ++i)
+		{
+			bool down = (data[i].dwData & 0x80) != 0;
+			UINT scanCode = data[i].dwOfs;
+			SDLMod mod = (SDLMod)getSDLModState(keyState);
+			SDLKey key = (SDLKey)dikToSDLKey(scanCode);
+			if (down && mainFrame)
+			{
+				static HKL layout = GetKeyboardLayout(0);
+				UINT virtualKey = MapVirtualKeyEx(scanCode, 1, layout);
+				if (!virtualKey)
+					virtualKey = sdlKeyToVirtualKey(key);
+				if (virtualKey == VK_SNAPSHOT)
+					::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(0x80fc, 1), 0);
+				else if (virtualKey == VK_F1 || virtualKey == VK_F4 ||
+				         !reinterpret_cast<MainFrameFlagView*>(AfxGetApp()->m_pMainWnd)->state104)
+				{
+					UINT character = MapVirtualKeyEx(virtualKey, 2, layout);
+					int flags = ((mod & KMOD_ALT) ? FALT : 0) | ((mod & KMOD_CTRL) ? FCONTROL : 0) |
+					            ((mod & KMOD_SHIFT) ? FSHIFT : 0);
+					bool handled = false;
+					for (unsigned int j = 0; j < numAccelerators; ++j)
+					{
+						const ACCEL& accel = accelerators[j];
+						if (accel.fVirt & FVIRTKEY)
+						{
+							if (accel.key != virtualKey)
+								continue;
+						}
+						else if (accel.key != (char)character)
+							continue;
+						if (flags == (accel.fVirt & (FSHIFT | FCONTROL | FALT)))
+						{
+							::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(accelerators[j].cmd, 1), 0);
+							handled = true;
+							break;
+						}
+					}
+					if (handled)
+						continue;
+				}
+			}
+			UIEvent event(this, down ? UIEvent::KEY_DOWN : UIEvent::KEY_UP, key, mod);
+			postEvent(event);
+		}
+	}
+}

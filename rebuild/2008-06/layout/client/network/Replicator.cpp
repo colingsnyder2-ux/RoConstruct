@@ -1289,3 +1289,7 @@ S::S(Argument value)
 		type = 0;
 	}
 }
+
+template std::_Vector_const_iterator<RBX::Reflection::PropertyDescriptor*,
+    std::allocator<RBX::Reflection::PropertyDescriptor*> >
+RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::findDescriptor(RBX::Name const&) const;

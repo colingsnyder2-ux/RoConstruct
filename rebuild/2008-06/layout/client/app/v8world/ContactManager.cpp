@@ -178,3 +178,152 @@ namespace RBX
 		return hit;
 	}
 }
+
+// ---- merged from ContactManagerLifetime.cpp, ContactManagerGetFastHit.cpp, ContactManagerHit.cpp ----
+namespace RBX
+{
+	ContactManager::ContactManager(World* value) : spatialHash(new SpatialHash(value, this)), world(value) {}
+
+	ContactManager::~ContactManager()
+	{
+		delete spatialHash;
+	}
+
+	void ContactManager::onPrimitiveAdded(Primitive* p)
+	{
+		spatialHash->onPrimitiveAdded(p);
+	}
+
+	void ContactManager::onPrimitiveRemoved(Primitive* p)
+	{
+		spatialHash->onPrimitiveRemoved(p);
+	}
+
+	void ContactManager::stepWorld(const G3D::Array<Primitive*>& primitives)
+	{
+		spatialHash->onPrimitivesExtentsChanged(primitives);
+	}
+
+	Primitive* ContactManager::getFastHit(const G3D::Ray& ray, const G3D::Array<const Primitive*>* ignore,
+	    const HitTestFilter* filter, G3D::Vector3& hitPoint, bool& hitSurface, bool& blocked) const
+	{
+		G3D::Array<Primitive*> found;
+
+		Vector3int32 grid = SpatialHash::realToHashGrid(0, ray.origin);
+
+		float length = ray.direction.magnitude();
+		float maxDistance = (std::min)(5000.0f, length);
+
+		G3D::Ray unitRay = ray.unit();
+
+		do
+		{
+			found.resize(0, false);
+			spatialHash->getPrimitivesAtAllLevels(grid, found);
+
+			Primitive* hit = getSlowHit(found, unitRay, ignore, filter, hitPoint, maxDistance, hitSurface, blocked);
+
+			if (hit != 0)
+			{
+				G3D::Vector3 gridCenter((float)grid.x, (float)grid.y, (float)grid.z);
+				Extents extents = SpatialHash::hashGridToRealExtents(0, gridCenter);
+
+				if (extents.min().x - 0.001f <= hitPoint.x && extents.min().y - 0.001f <= hitPoint.y && extents.min().z - 0.001f <= hitPoint.z && hitPoint.x <= extents.max().x + 0.001f && hitPoint.y <= extents.max().y + 0.001f && hitPoint.z <= 0.001f + extents.max().z)
+				{
+					return hit;
+				}
+			}
+		} while (spatialHash->getNextGrid(grid, unitRay, maxDistance));
+
+		return 0;
+	}
+
+	static inline const Primitive* const* findIgnored(const G3D::Array<const Primitive*>& a, const Primitive* p)
+	{
+		for (int i = 0; i < a.size(); ++i)
+		{
+			if (a[i] == p)
+				return &a[0] + i;
+		}
+		return &a[0] + a.size();
+	}
+
+	Primitive* ContactManager::getSlowHit(const G3D::Array<Primitive*>& primitives, const G3D::Ray& unitRay,
+	    const G3D::Array<const Primitive*>* ignorePrim, const HitTestFilter* filter, G3D::Vector3& hitPoint, float maxDistance,
+	    bool& inside, bool& stopped) const
+	{
+		float bestOffset = maxDistance;
+		float stopOffset = maxDistance;
+		Primitive* bestPrimitive = 0;
+
+		stopped = false;
+		inside = false;
+
+		for (int i = 0; i < primitives.size(); ++i)
+		{
+			Primitive* primitive = primitives[i];
+
+			bool notIgnored;
+			if (ignorePrim != 0)
+				notIgnored = findIgnored(*ignorePrim, primitive) == &(*ignorePrim)[0] + ignorePrim->size();
+			else
+				notIgnored = true;
+
+			HitTestFilter::Result result;
+			if (filter != 0)
+				result = filter->filterResult(primitive);
+			else
+				result = HitTestFilter::INCLUDE_PRIM;
+
+			if (notIgnored && result != HitTestFilter::IGNORE_PRIM)
+			{
+				G3D::Vector3 worldPos = primitive->getCoordinateFrame().translation;
+				float radius = primitive->getRadius();
+
+				float along = (worldPos - unitRay.origin).dot(unitRay.direction);
+
+				if ((worldPos - (unitRay.origin + unitRay.direction * along)).magnitude() <= radius)
+				{
+					G3D::Vector3 thisHitPoint(0.0f, 0.0f, 0.0f);
+					bool thisInside;
+
+					if (primitive->hitTest(unitRay, thisHitPoint, thisInside))
+					{
+						float distance = (thisHitPoint - unitRay.origin).dot(unitRay.direction);
+
+						if (distance > 0.0f)
+						{
+							switch (result)
+							{
+							case HitTestFilter::STOP_TEST:
+								if (distance < stopOffset)
+								{
+									stopped = true;
+									stopOffset = distance;
+								}
+								break;
+
+							case HitTestFilter::INCLUDE_PRIM:
+								if (distance < bestOffset)
+								{
+									inside = thisInside;
+									bestOffset = distance;
+									hitPoint = thisHitPoint;
+									bestPrimitive = primitive;
+								}
+								break;
+							}
+						}
+					}
+				}
+			}
+		}
+
+		if (stopped && bestPrimitive != 0 && bestOffset < stopOffset)
+		{
+			stopped = false;
+		}
+
+		return bestPrimitive;
+	}
+}
