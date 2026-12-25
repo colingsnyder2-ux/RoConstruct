@@ -734,65 +734,51 @@ namespace RBX
 
 template class boost::scoped_ptr<RBX::MD5Hasher>;
 
-typedef void(__cdecl* Manager)(const void*, void*, int);
-
-struct Function
+namespace RBX
 {
-	Manager* manager;
+	typedef std::vector<boost::shared_ptr<Instance> > LoadedInstances;
+	typedef boost::function<void(ContentProvider::RequestResult, boost::shared_ptr<LoadedInstances>)> LoadedCallback;
 
-	union Storage {
-		double alignment[3];
-		char bytes[24];
-	} storage;
-
-	Function(int, int, Function);
-	Function(const Function&);
-	~Function();
-};
-
-struct Result
-{
-	void* value;
-	Function function;
-
-	Result(void*, const Function&);
-};
-
-inline Function::Function(const Function& other) : manager(0)
-{
-	if (other.manager)
+	// 00561530
+	static void loadInstances(::RBX::RequestResult result, std::istream& stream, LoadedCallback callback)
 	{
-		manager = other.manager;
-		(*other.manager)(&other.storage, &storage, 0);
+		boost::shared_ptr<LoadedInstances> instances(new LoadedInstances());
+		if (result == Succeeded)
+		{
+			TextXmlParser machine(stream.rdbuf());
+			boost::scoped_ptr<XmlElement> root(machine.parse());
+			SerializerV2().loadInstances(root.get(), *instances);
+		}
+		callback(static_cast<ContentProvider::RequestResult>(result), instances);
+	}
+
+	// 00562f70
+	void ContentProvider::load(const ContentId& id, LoadedCallback callback)
+	{
+		sub_00562530(id, boost::bind(&loadInstances, _1, _2, callback));
 	}
 }
 
-inline Function::~Function()
+namespace RBX
 {
-	if (manager)
+	std::string nativeAssetFolderPath; // 009740f0
+
+	void ContentProvider::setAssetFolder(const char* sPath)
 	{
-		Manager m = *manager;
-		if (m)
-			m(&storage, &storage, 1);
-		manager = 0;
+		LDraw2Lua::originalAssetFolder();
+		StandardOut::singleton()->print(MESSAGE_INFO, "setAssetFolder %s", sPath);
+		ATL::CPath path(sPath);
+		if (PathIsRelative(path))
+			throw std::runtime_error(G3D::format("The path '%s' is a relative path", (const char*)path));
+		if (!PathIsDirectory(path))
+			throw std::runtime_error(G3D::format("The path '%s' does not exist", (const char*)path));
+		path.AddBackslash();
+		nativeAssetFolderPath = path;
+	}
+
+	std::string ContentProvider::assetFolder() const
+	{
+		return nativeAssetFolderPath;
 	}
 }
 
-inline Result::Result(void* p, const Function& f) : value(p), function(f) {}
-
-Result __cdecl bindCallback(void (*p)(), int a, int b, Function f)
-{
-	return Result((void*)p, Function(a, b, f));
-}
-
-struct Base
-{
-	Base(void*, void*, Function);
-};
-
-struct S : Base
-{
-	S(void*, void*, Function);
-};
-
-S::S(void* first, void* second, Function function) : Base(first, second, function) {}

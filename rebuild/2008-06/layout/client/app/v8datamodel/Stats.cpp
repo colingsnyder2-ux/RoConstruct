@@ -292,3 +292,11 @@ namespace RBX
 		return p->getData(profilerWindow).getActualFPS();
 	}
 }
+
+namespace RBX
+{
+	namespace Stats
+	{
+		template Item* Item::createBoundChildItem<unsigned int>(const char*, const unsigned int&); // 005bca50
+	}
+}

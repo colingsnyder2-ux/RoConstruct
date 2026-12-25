@@ -17584,13 +17584,6 @@
    "rebuild/2008-06/native-classes/MouseCommandStatics2008.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings__00562f70.cpp": {
-  "source": "work/native-client/layout/roclib-units/00562f70.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Surfaces__005ed620.cpp": {
   "source": "work/native-client/layout/roclib-units/005ed620.cpp",
   "build": {
@@ -20068,26 +20061,6 @@
    "rebuild/2008-06/native-classes/ViewNewQuadVolume.cpp",
    "rebuild/2008-06/native-classes/Fn_00500ca0.cpp",
    "rebuild/2008-06/native-classes/ViewNewDecalTextureDtors.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/ContentProviderAssetFolder.cpp": {
-  "source": "rebuild/2008-06/native-classes/ContentProviderAssetFolder2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-string",
-     "// 2008-06 native (inactive): setAssetFolder 00560590, called with no this pointer from CRobloxApp::initializeSettings.",
-     "// Evidence: LDraw2Lua::originalAssetFolder() 0055c4c0 (result dropped), StandardOut \"setAssetFolder %s\", CPath checks",
-     "// (\"The path '%s' is a relative path\" / \"does not exist\" through G3D::format + std::runtime_error), AddBackslash, then the",
-     "// std::string at 009740f0 is assigned from the path.",
-     "// INFERRED: ContentProvider::setAssetFolder is static here and the target string a namespace-scope global (nativeAssetFolderPath);",
-     "// the exe's own symbol for either is unknown."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/RootInstance.cpp": {
@@ -25240,13 +25213,6 @@
  },
  "rebuild/2008-06/layout/client/app/util/ContentProviderUnlock.cpp": {
   "source": "work/native-client/layout/roclib-units/005630e0.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/app/util/CreateObject.cpp": {
-  "source": "work/native-client/layout/roclib-units/005bc9d0.cpp",
   "build": {
    "profile": "vendor",
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
