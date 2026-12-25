@@ -215,7 +215,6 @@ client_app_v8datamodel_CreateRenderDevice.cpp.obj
 client_app_v8datamodel_DataInitTyped.cpp.obj
 client_rendering_g3d_glg3dcpp_DepthBlur.cpp.obj
 client_network_DescriptorDictionarySendRecv.cpp.obj
-client_app_reflection_EnumPropDescriptor.cpp.obj
 client_app_reflection_EnumPropertyDescriptor.cpp.obj
 client_network_ErrorUploader.cpp.obj
 client_win_EventHandler.cpp.obj
@@ -354,7 +353,6 @@ client_app_v8datamodel_JointInstance.cpp.obj
 client_app_v8datamodel_JointsService.cpp.obj
 client_app_v8datamodel_MarshalWindowGlobals.cpp.obj
 client_app_v8datamodel_Message.cpp.obj
-client_app_v8datamodel_MetadataContainersLifetime.cpp.obj
 client_app_v8datamodel_ModelSetFrontTool.cpp.obj
 client_app_v8datamodel_Motor.cpp.obj
 client_app_v8datamodel_Mouse.cpp.obj
