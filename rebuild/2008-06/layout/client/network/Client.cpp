@@ -322,3 +322,12 @@ namespace RBX
 
 	template Network::Players* ServiceProvider::find<Network::Players>() const;
 }
+
+// ---- merged from NetworkAPI.cpp ----
+namespace RBX
+{
+	namespace Network
+	{
+		std::string API::version;
+	}
+}

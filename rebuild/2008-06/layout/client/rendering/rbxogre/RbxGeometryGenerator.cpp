@@ -273,3 +273,15 @@ namespace Ogre
 		return vd;
 	}
 }
+
+// ---- merged from OgreGeometryContext.cpp ----
+namespace Ogre
+{
+	GeometryContext* geometryContext;
+	boost::once_flag geometryOnce = BOOST_ONCE_INIT;
+
+	void initializeGeometryContext()
+	{
+		geometryContext = new GeometryContext;
+	}
+}

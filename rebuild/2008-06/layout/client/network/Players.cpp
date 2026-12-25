@@ -730,3 +730,16 @@ namespace RBX
 		}
 	}
 }
+
+// ---- merged from PlayersAbuseReport.cpp ----
+namespace RBX
+{
+	namespace Network
+	{
+		AbuseReporter::AbuseReporter(std::string abuseUrl) : _data(new data())
+		{
+			requestProcessor.reset(
+			    new worker_thread(boost::bind(&AbuseReporter::processRequests, _data, abuseUrl), "rbx_abusereporter"));
+		}
+	}
+}

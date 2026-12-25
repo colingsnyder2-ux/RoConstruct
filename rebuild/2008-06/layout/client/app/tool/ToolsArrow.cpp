@@ -143,3 +143,13 @@ namespace RBX
 		previousItemsInBox = newItemsInBox;
 	}
 }
+
+// ---- merged from NamedMouseCommandGetName.cpp ----
+namespace RBX
+{
+	template<>
+	const Name& Named<MouseCommand, sBoxSelectCommand>::getName() const
+	{
+		return Name::declare<sBoxSelectCommand>();
+	}
+}

@@ -652,3 +652,14 @@ CFrameWnd* CRbxDocTemplate::CreateNewFrame(CDocument* document, CFrameWnd* other
 	theApp.initializeFramework(true);
 	return CMultiDocTemplate::CreateNewFrame(document, other);
 }
+
+// ---- merged from AppStartupState.cpp ----
+int nativeStartupMode;
+long(__stdcall* nativeRegistrationCallback)();
+
+// ---- merged from CrashReportState.cpp ----
+CString nativeCrashReportText;
+
+// ---- merged from DhtmlDescriptorAliases.cpp ----
+#pragma comment(linker, "/alternatename:?nativeRegisterNames1@@YAXXZ=?classDescriptor@?$Described@VDHTMLWindow@@$1?sDHTMLWindow@@3PADAV?$NonFactoryProduct@VInstance@RBX@@$1?sDHTMLWindow@@3PADA@RBX@@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ")
+#pragma comment(linker, "/alternatename:?nativeRegisterNames2@@YAXXZ=?classDescriptor@?$Described@VDHTMLWindowService@@$1?sDHTMLWindowService@@3PADAV?$FactoryProduct@VDHTMLWindowService@@VInstance@RBX@@$1?sDHTMLWindowService@@3PADA@RBX@@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ")

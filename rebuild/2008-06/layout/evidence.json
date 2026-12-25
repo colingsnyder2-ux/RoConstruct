@@ -14360,36 +14360,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/NetworkAPI.cpp": {
-  "source": "rebuild/2008-06/native-classes/NetworkAPI2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/ClassStaticsView.cpp": {
-  "source": "rebuild/2008-06/native-classes/ClassStaticsView2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native BrickMesh const floats (inactive): normalPerturbation 00826e3c = 0.05f, bevel 00826e38 = 0.0f.",
-     "// Header: native-headers/ViewNew/BrickMesh.h."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/png/png.c": {
   "source": "rebuild/2008-06/native-classes/Png6png.cpp",
   "build": {
@@ -18443,33 +18413,9 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/win/AppStartupState.cpp": {
-  "source": "rebuild/2008-06/native-classes/NativeAppStartupState.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Original startup state is zero-initialized at 0096d358 and 0096dd00."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/ClassNameStrings.cpp": {
   "source": "rebuild/2008-06/native-classes/NativeClassNames.cpp",
   "build": {}
- },
- "rebuild/2008-06/layout/client/win/CrashReportState.cpp": {
-  "source": "rebuild/2008-06/native-classes/NativeCrashReportState.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// CString storage at 0096dcf0 is zero-initialized before its ATL constructor."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/reflection/MetadataClassNames.cpp": {
   "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_unclassified_NativeLinkClassNames.cpp",
@@ -18647,18 +18593,6 @@
     "text": [
      "// 00501400 (reconciled with AppUnit500Profiler.cpp, which builds it with external linkage): the target",
      "// multiplies t1Hi through _allmul (006a16d0) by 0x100000000 and shift-subtracts t0Hi."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CAppGuids.cpp": {
-  "source": "rebuild/2008-06/native-classes/CAppGuids.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// App COM identities, inactive pending provider selection."
     ]
    }
   ]
@@ -20008,21 +19942,6 @@
     "line": 31,
     "text": [
      "// 00645860"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/OgreGeometryContext.cpp": {
-  "source": "rebuild/2008-06/native-classes/OgreGeometryContext2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Original registry initializer 0054ab60; names and types inferred from member accesses."
     ]
    }
   ]
@@ -23700,29 +23619,6 @@
    "rebuild/2008-06/native-classes/ReplicatorReadInstanceDelete.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/network/PlayersAbuseReport.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// 2008-06 Players::apply(Settings&) 004995d0 (tail-jmp target of DataModel::getRenderSettings 00578c6f), no afx prelude.",
-     "// INFERRED: Settings = G3D::Array<Vector4> (12-byte core, copied by 00496ef0) + two bool flags at +0xc/+0xd; empty inline dtors",
-     "// (the original's esp bookkeeping stores come from by-value temps with dtors). 004974f0 is passed as a member function pointer",
-     "// (ptr + adj 0 pushed from registers), so Players has multiple inheritance (__multiple_inheritance).",
-     "// INFERRED: 00499430 is cdecl, returns a 0x20-byte pair through a hidden pointer; 004984d0 takes that pair by value (ret 0x20).",
-     "// INFERRED: the byte at 0x970298 is a TU-static (read-only flag argument); an extern global compiles to different scheduling."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/Live2_PlayersApply.cpp",
-   "rebuild/2008-06/native-classes/PlayersAbuseReporterCtor.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/GImageFormats.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/bmp /I{headers}/variants/g3d-image-2008"
@@ -24788,28 +24684,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/script/GetVersion.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_005a8720.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 005a8720 hand-written: RBX::getVersion (root referrer recovery for openState 005aefa0)",
-     "// roc-sym: ?getVersion@RBX@@YAHPAUlua_State@@@Z"
-    ]
-   },
-   {
-    "line": 9,
-    "text": [
-     "// 005a8720"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/script/SpCountedImplPdRotateMethods.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/TmplInst_004b2b80.cpp",
@@ -24870,27 +24744,6 @@
     "text": [
      "// ---- BEGIN MoveHandleRadius.cpp ----",
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/tool/NamedMouseCommandGetName.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit614BoxSelect.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /I{headers}/variants/selection-iterators /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 37,
-    "text": [
-     "// dedup: BoxSelectCommand::selectReverse defined in client_app_tool_ToolMiscA.cpp.obj",
-     "// 00616d80: Named<MouseCommand, sBoxSelectCommand>::getName call_once's callDoDeclare 006162a0 then returns doDeclare 006161d0."
     ]
    }
   ]
@@ -25532,20 +25385,6 @@
   "sources": [
    "rebuild/2008-06/gated-sources/layout_exact_005fbc80.cpp",
    "work/native-client/layout/roclib-units/0047d410.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/NamMapDtor.cpp": {
-  "source": "rebuild/2008-06/native-classes/Nam_00553e60.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 RBX::Name::NamMap::~NamMap 00553e60. Scratch header variants/nam/util/Name.h: NamMap is a nested class deriving std::map (core header has a typedef + TODO)."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ExplosionBlast.cpp": {
@@ -28440,9 +28279,5 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/win/DhtmlDescriptorAliases.cpp": {
-  "source": "rebuild/2008-06/native-classes/NativeDhtmlDescriptorAliases.cpp",
-  "build": {}
  }
 }

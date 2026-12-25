@@ -16,6 +16,7 @@
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/Value.h"
 #include "v8datamodel/Lighting2008.h"
+#include "util/Name.h"
 
 namespace boost
 {
@@ -365,3 +366,15 @@ template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Snap, RBX::JointInstance,
     RBX::sSnap>::Creator::create() const;
 template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting, float __cdecl(void), 0>;
+
+// ---- merged from NamMapDtor.cpp ----
+namespace RBX
+{
+	Name::NamMap::~NamMap()
+	{
+		for (std::map<std::string, Name*>::iterator iter = this->begin(); iter != this->end(); iter++)
+		{
+			delete iter->second;
+		}
+	}
+}

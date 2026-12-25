@@ -6,6 +6,7 @@
 #include "ErrorUploaderState.h"
 #include "CRobloxDoc.h"
 #include "CRobloxView.h"
+#include <guiddef.h>
 
 STDMETHODIMP CApp::get_ID(BSTR* pVal)
 {
@@ -219,3 +220,7 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 		return reportWorkspaceSiteError(browserAppClass, e);
 	}
 }
+
+// ---- merged from CAppGuids.cpp ----
+extern const IID IID_IApp = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x64, 0xb0, 0x82, 0x6a, 0x00, 0x2e}};
+extern const CLSID CLSID_App = {0xeec6b245, 0x01be, 0x4a51, {0x92, 0xba, 0x2a, 0xfd, 0xaf, 0x97, 0x58, 0x1b}};

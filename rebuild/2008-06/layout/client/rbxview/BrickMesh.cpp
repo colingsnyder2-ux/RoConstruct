@@ -1,6 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // constructor is declared by brickcache-profile/ViewNew/BrickMesh.h (INFERRED there from the create calls 004e5574 /
 #include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
+#include "ViewNew/BrickMesh.h"
 
 namespace RBX
 {
@@ -59,5 +60,15 @@ namespace RBX
 		extern bool useBevels;
 		extern bool buildingBevel;
 		extern float currentBevel;
+	}
+}
+
+// ---- merged from ClassStaticsView.cpp ----
+namespace RBX
+{
+	namespace ViewNew
+	{
+		const float BrickMesh::normalPerturbation = 0.05f;
+		const float BrickMesh::bevel = 0.0f;
 	}
 }

@@ -1056,6 +1056,8 @@ namespace RBX
 }
 
 #include "v8datamodel/Workspace.h"
+#include "script/ScriptContext.h"
+#include "Network/API.h"
 
 static int contextCount = 0;
 bool vvvvv;
@@ -1174,5 +1176,15 @@ void ScriptContext::openState()
 		// INFERRED: target tests the member at +0x1cc (exeThread in script/ScriptContext.h) and calls lua_sethook(L, hook 005ae230, LUA_MASKCOUNT, 1000)
 		if (exeThread)
 			lua_sethook(globalState, ScriptContext::scriptHook, LUA_MASKCOUNT, 1000);
+	}
+}
+
+// ---- merged from GetVersion.cpp ----
+namespace RBX
+{
+	int getVersion(lua_State* L)
+	{
+		lua_pushstring(L, Network::API::version.c_str());
+		return 1;
 	}
 }
