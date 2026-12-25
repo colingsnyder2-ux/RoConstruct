@@ -1135,3 +1135,5 @@
 #pragma comment(linker, "/alternatename:?fire@?$SignalDescImpl@$02$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H0@Z@Reflection@RBX@@QAEXPAVSignalSource@23@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H1@Z=@fire3_004a0f00@72")
 // bdiff aliases-b169.txt
 #pragma comment(linker, "/alternatename:?brighter@@YA_NABVGLight@G3D@@0@Z=?compareLights@@YA_NABVGLight@G3D@@0@Z")
+
+#pragma comment(linker, "/alternatename:??4Matrix3@G3D@@QAEAAU01@ABU01@@Z=??4Matrix3@G3D@@QAEAAV01@ABV01@@Z")
