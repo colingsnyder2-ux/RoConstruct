@@ -581,7 +581,7 @@ def differs(m, parts):
 
 
 REJ = ROOT / 'out/one-build/fold/rejects.json'      # (home text, FROM text, tool revision) -> reason: a pair that failed is not compiled again
-REV = '8'
+REV = '9'
 
 
 def pair_key(home, text, ft): return hashlib.sha1('\0'.join((REV, home, text, ft)).encode('latin-1')).hexdigest()
@@ -599,7 +599,7 @@ def comp():
 
 def one(home, text, flags, parts, f, plans):
     """try to add FROM to a home text: (text, flags, plan) or (None, reason)"""
-    C = comp(); ft = (L / f).read_bytes().decode('latin-1'); fp = ofuncs(f)[0]; note = ''; n0 = C.n; errs = set()
+    C = comp(); ft = re.sub(r'(?m)^// native-(?:flags|profile): .*\r?\n?', '', (L / f).read_bytes().decode('latin-1')); fp = ofuncs(f)[0]; note = ''; n0 = C.n; errs = set()
     for fl, order in plans:
         if C.n - n0 >= BUDGET: break
         nt, m, err = repair(C, home, text, ft, fl, order) if order != 3 else prefer_from(C, home, text, ft, fl)
