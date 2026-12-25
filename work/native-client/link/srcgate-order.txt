@@ -101,7 +101,6 @@ client_rbxview_ViewNewPartMesh.cpp.obj
 client_app_v8datamodel_LuaBridgeInstance.cpp.obj
 client_app_gui_GuiItem.cpp.obj
 client_network_NetworkPhysicsSenders.cpp.obj
-client_app_util_ContentProviderAssetFolder.cpp.obj
 client_app_util_RunStateOwner.cpp.obj
 libraries_crt_StdSet_int.cpp.obj
 client_rbxview_CreateClothed.cpp.obj
@@ -370,7 +369,6 @@ client_app_v8tree_ServiceChangeHistory.cpp.obj
 client_app_util_Sound.cpp.obj
 client_app_util_SoundReflection.cpp.obj
 client_app_util_Sound_2.cpp.obj
-client_app_util_CreateObject.cpp.obj
 client_app_v8datamodel_Sparkles.cpp.obj
 client_app_util_StandardOutSingleton.cpp.obj
 client_app_util_ThreadName.cpp.obj
@@ -411,7 +409,6 @@ client_app_v8datamodel_CustomMesh.cpp.obj
 client_app_v8datamodel_DataModelStep.cpp.obj
 client_app_v8datamodel_DebrisService.cpp.obj
 client_app_v8datamodel_DebugSettings.cpp.obj
-client_app_v8datamodel_DebugSettings__00562f70.cpp.obj
 client_app_util_MutexLockLock.cpp.obj
 client_app_util_ContentProviderUnlock.cpp.obj
 client_app_v8datamodel_CreatePartMaterial.cpp.obj
