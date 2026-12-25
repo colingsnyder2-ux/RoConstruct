@@ -271,7 +271,6 @@ client_rendering_g3d_glg3dcpp_G3DSkySetNumStars.cpp.obj
 client_app_v8datamodel_GeneratedUnfold.cpp.obj
 client_app_script_GenericSlotWrapperDtor.cpp.obj
 client_rendering_rbxogre_OgreGeometryCreate.cpp.obj
-client_app_v8tree_GuidRegistryCriticalSection.cpp.obj
 client_app_v8world_IPipelined.cpp.obj
 client_app_v8datamodel_InsertObjectAction.cpp.obj
 client_app_util_Handle.cpp.obj
@@ -358,7 +357,6 @@ client_app_util_Face.cpp.obj
 client_app_util_Function.cpp.obj
 client_app_util_GuiContentProviderState.cpp.obj
 client_app_util_Guid.cpp.obj
-client_app_util_GuidRegistryMutex.cpp.obj
 client_app_util_HandleHitTest.cpp.obj
 client_app_util_SetCodePage.cpp.obj
 client_app_util_HttpWinHttp.cpp.obj
@@ -578,7 +576,6 @@ client_app_v8world_ContactManagerLifetime.cpp.obj
 client_app_v8world_ContactManagerGetFastHit.cpp.obj
 client_app_v8world_Controller.cpp.obj
 client_app_v8world_GlueJoint.cpp.obj
-client_app_v8world_S_func_005e7760_f.cpp.obj
 libraries_xtp_RobloxBuild_Common_XTPPrintingDialog_SetPos.cpp.obj
 client_app_v8world_IMoving.cpp.obj
 client_app_v8world_CellRangeShiftLevel.cpp.obj
@@ -633,7 +630,6 @@ client_win_RenderStatsItemPending.cpp.obj
 client_network_Replicator.cpp.obj
 client_network_ReplicatorReceive.cpp.obj
 client_network_Replicator__0049f200.cpp.obj
-client_app_util_IteratorNotEqual.cpp.obj
 client_network_RoundRobinPhysicsSender.cpp.obj
 client_app_reflection_RefPropDescriptor.cpp.obj
 client_network_Streaming.cpp.obj
