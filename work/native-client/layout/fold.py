@@ -529,7 +529,7 @@ def known(n, h):
     clashes({}); return h in STRONG[1].get(n, ())
 
 
-COP = None
+COP = None; LIVE = set()
 
 
 def copies(n):
@@ -543,6 +543,7 @@ def copies(n):
             for x, v in ofuncs(u)[0].items(): c[Coff.norm(x)].append((pos.get(on(u), 1 << 30), u, v[0]))
         for x in c.values(): x.sort()
         COP = c, {Coff.norm(k): v[1] for k, v in a.items()}, {on(u): u for u in units()}, pos
+        live = max((ROOT / 'out/one-build/run').glob('srcgate-n*.map'), key=lambda f: f.stat().st_mtime).read_text(errors='ignore'); LIVE.update(Coff.norm(x) for x in re.findall(r'(?m)^ [0-9a-f]{4}:[0-9a-f]{8}\s+(\S+)', live))
     o = COP[1].get(n); c = COP[0].get(n, []); u = COP[2].get(o)
     return c, o, next((h for _, x, h in c if x == u), None)
 
@@ -567,10 +568,10 @@ def differs(m, parts):
         c, o, h = copies(n); left = [x for x in c if x[1] not in us]
         if o and o not in COP[2] or n not in want and not c: continue                       # a library supplies it / nobody else has it
         if h is None:
-            if n in clash or n in want and g.get(n) not in want[n] and (n in g and not known(n, g[n]) or n not in g and not weak_elsewhere(n, parts)): bad.append(n)
+            if n in clash or n in want and g.get(n) not in want[n] and (n in g and not known(n, g[n]) or n not in g and n in LIVE and not weak_elsewhere(n, parts)): bad.append(n)
             continue
         mine, other = g.get(n) == h, bool(left) and left[0][2] == h
-        if n not in g: bad += [n] * (not other and (bool(left) or not none.search(n)))
+        if n not in g: bad += [n] * (n in LIVE and not other and (bool(left) or not none.search(n)))      # not in the link's map: /OPT:REF dropped it, nobody calls it
         elif not left: bad += [n] * (not mine)
         elif not mine and not other: bad.append(n)
         elif mine != other: rules.append((n, left[0][0], mine))      # mine: link before that copy; other: after it
@@ -581,7 +582,7 @@ def differs(m, parts):
 
 
 REJ = ROOT / 'out/one-build/fold/rejects.json'      # (home text, FROM text, tool revision) -> reason: a pair that failed is not compiled again
-REV = '9'
+REV = '11'
 
 
 def pair_key(home, text, ft): return hashlib.sha1('\0'.join((REV, home, text, ft)).encode('latin-1')).hexdigest()
@@ -646,7 +647,7 @@ def try_all(planf, outd):
         if pk[f] in rej: fails[f] = [h[0], h[1], rej[pk[f]]]
         else: jobs.append((h[0], f))
     good = collections.defaultdict(list)
-    with ProcessPoolExecutor(int(os.environ.get('FOLD_WORKERS', '8'))) as ex:
+    with ProcessPoolExecutor(int(os.environ.get('FOLD_WORKERS', '2'))) as ex:
         list(ex.map(ofuncs, list(units()), chunksize=40)); print('%d pairs, %d known rejects, objects read %ds' % (len(jobs), len(fails), time.time() - t0), flush=True)
         for n, r in enumerate(as_completed([ex.submit(solo, j) for j in jobs])):
             home, f, ok, x = r.result()

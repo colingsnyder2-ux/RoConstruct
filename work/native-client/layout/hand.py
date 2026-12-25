@@ -58,7 +58,7 @@ def attempt(p, s):
 
 if __name__ == '__main__':
     fs = sorted(str(x) for x in Path(sys.argv[1]).glob('*.txt') if len(sys.argv) < 4 or x.stem in sys.argv[3:]); ops = {}
-    with ProcessPoolExecutor(10) as ex:
+    with ProcessPoolExecutor(2) as ex:
         for p, r, msg in ex.map(one, fs):
             print('%-4s %s %s' % ('OK' if r else 'no', Path(p).stem, msg), flush=True)
             if not r: continue

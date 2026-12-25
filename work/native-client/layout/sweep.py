@@ -48,7 +48,7 @@ def auto(s):
 def climb(s, k):
     """random samples, then keep changing one or two choices of the best one"""
     cs = [x.split('|||') for x in re.findall(r'<<<(.*?)>>>', s, re.S)]; rnd = random.Random(1); seen = {}; first = tuple(c[0] for c in cs)
-    with ProcessPoolExecutor(10) as ex:
+    with ProcessPoolExecutor(2) as ex:
         while len(seen) < k:
             b = sorted(seen.items(), key=lambda x: x[1][0])[:6]; new = {first} if not seen else set()
             for _ in range(2000):

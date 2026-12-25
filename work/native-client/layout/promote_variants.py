@@ -26,7 +26,7 @@ if __name__ == '__main__':
         if not base or len(base) < len(own): print('%-32s adds a header the main tree lacks (%s)' % (v, own[:2])); continue
         us = [u for u in U if any(d.endswith(tuple(base)) for d in D.get(u, ()))]
         jobs.append((v, sorted(us, key=lambda u: __import__('zlib').crc32(u.encode()))))      # stable shuffle
-    with ProcessPoolExecutor(12, max_tasks_per_child=40) as ex:
+    with ProcessPoolExecutor(2, max_tasks_per_child=40) as ex:
         for v, us in sorted(jobs, key=lambda j: len(j[1])):
             b = []; n = 0
             for i in range(0, len(us), 24):

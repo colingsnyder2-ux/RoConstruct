@@ -22,7 +22,7 @@ def one(u):
 
 if __name__ == '__main__':
     C = fold.comp(); us = [u for u in fold.units() if re.search(RX, C.flags(u))]; out = {}
-    with ProcessPoolExecutor(14) as ex:
+    with ProcessPoolExecutor(2) as ex:
         for u, f, g in ex.map(one, us):
             if f: out[u] = f; print(u[7:], g, flush=True)
     Path(sys.argv[1]).write_text(json.dumps(out, indent=1)); print('%d of %d units need fewer include folders' % (len(out), len(us)))
