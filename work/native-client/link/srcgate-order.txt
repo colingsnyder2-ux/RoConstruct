@@ -8,7 +8,6 @@ client_win_CLuaHtmlView.cpp.obj
 client_app_v8datamodel_BackpackItem.cpp.obj
 client_app_humanoid_Balancing.cpp.obj
 client_app_v8datamodel_BodyGyroComputeBalance.cpp.obj
-client_app_v8datamodel_BodyPositionComputeForce.cpp.obj
 client_network_BrickMapInsert.cpp.obj
 client_rbxview_AtomicInt32Decrement.cpp.obj
 libraries_xtp_RobloxBuild_Common_XTPEnumFontFamExProc.cpp.obj
@@ -17,7 +16,6 @@ client_app_v8world_JointStageOnPrimitiveAdded.cpp.obj
 client_rendering_appdraw_AdornRbxGfxQuad.cpp.obj
 client_rendering_appdraw_AdornRbxGfxRay.cpp.obj
 client_app_v8datamodel_FeatureGetRenderCoord.cpp.obj
-client_app_v8datamodel_RocketComputeForce.cpp.obj
 client_app_humanoid_RunningBaseOnComputeForce.cpp.obj
 client_app_v8datamodel_FactoryProductLocalBackpackItem.cpp.obj
 client_app_v8tree_InstanceContainsSetParent.cpp.obj
@@ -592,7 +590,6 @@ client_app_v8world_LeavesBlockBlockContact.cpp.obj
 client_app_v8world_GridAndRakNetStatics.cpp.obj
 client_app_v8world_GetMechanismFromPrimitive.cpp.obj
 client_app_v8world_Mechanism.cpp.obj
-client_app_v8world_MechanismTrackerStop.cpp.obj
 client_app_v8world_MotorJoint.cpp.obj
 client_app_v8world_MutilJoint.cpp.obj
 client_app_v8world_Primitive.cpp.obj
