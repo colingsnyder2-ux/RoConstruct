@@ -242,7 +242,6 @@ client_app_reflection_TreeMethods.cpp.obj
 client_app_reflection_RefPropDescriptorMethods.cpp.obj
 client_app_v8datamodel_HolderMethods.cpp.obj
 client_app_v8datamodel_DestroyStringImpl.cpp.obj
-client_rendering_rbxogre_VideoMemoryData.cpp.obj
 client_rbxview_PartUpdateMesh.cpp.obj
 client_network_raknet30_source_PluginInterface_ctor.cpp.obj
 libraries_scintilla_CTempBufferMethods.cpp.obj
@@ -404,7 +403,6 @@ client_app_v8kernel_MaterialFactoryAttributes.cpp.obj
 client_app_v8kernel_Pair.cpp.obj
 client_app_v8kernel_Point.cpp.obj
 client_app_v8kernel_SimBody.cpp.obj
-client_app_v8kernel_StdVectorUShortPushBack.cpp.obj
 client_app_v8kernel_LinkCtorDtor.cpp.obj
 libraries_boost_libs_signals_src_signal_base.cpp.obj
 client_win_CRenderSettings.cpp.obj
@@ -562,7 +560,6 @@ client_rendering_g3d_glg3dcpp_VAR.cpp.obj
 client_rendering_g3d_glg3dcpp_VARArea.cpp.obj
 client_rendering_g3d_glg3dcpp_getOpenGLState.cpp.obj
 client_rendering_g3d_glg3dcpp_RenderDevice.cpp.obj
-client_rendering_rbxogre_OgreRbxEntityCamera.cpp.obj
 client_rendering_rbxogre_RbxAdornState.cpp.obj
 client_rendering_rbxogre_RBXmaterialgenerator.cpp.obj
 client_rendering_appdraw_RbxEntity.cpp.obj
@@ -587,7 +584,6 @@ client_rendering_renderlib_RenderScene.cpp.obj
 client_rendering_renderlib_RenderSceneNew.cpp.obj
 client_rendering_renderlib_TextureProxy.cpp.obj
 client_rendering_renderlib_TextureProxyRender.cpp.obj
-client_rendering_renderlib_ContainerHelpers.cpp.obj
 client_rendering_renderlib_VARAreaRef.cpp.obj
 client_app_v8datamodel_OgreQuaternionMethods.cpp.obj
 client_win_LDrawPart.cpp.obj
@@ -630,7 +626,6 @@ client_win_ScintillaCtrl.cpp.obj
 client_win_Scriptdoc.cpp.obj
 client_win_SecureHtmlView.cpp.obj
 client_win_VersionInfo.cpp.obj
-client_win_W5CArrayInt.cpp.obj
 libraries_g3d_source_contrib_ifsbuilder_ifsmodel.cpp.obj
 libraries_g3d_source_g3dcpp_vector3.cpp.obj
 libraries_jpeg_jccoefct.cpp.obj
@@ -664,8 +659,6 @@ libraries_scintilla_ScintillaDocView.cpp.obj
 libraries_zlib_crc32.cpp.obj
 client_rendering_renderlib_EffectSettings.cpp.obj
 client_app_util_SmartPointerInstances.cpp.obj
-client_rbxview_MeshFactoryWedgeMeshGet.cpp.obj
-client_rbxview_MeshFactoryTorsoMeshGet.cpp.obj
 client_rbxview_MeshFactoryWedgeMeshInitCache.cpp.obj
 client_rendering_g3d_g3dcpp_LevelBuilder.cpp.obj
 client_rbxview_MeshCtorLevelBuilder.cpp.obj
