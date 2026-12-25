@@ -15369,15 +15369,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/StreamingExtraA.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AppUnit49C_2008IdSerializerTemplates.cpp",
-   "rebuild/2008-06/native-classes/Inferred_004a8b60.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeerBan.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/RakPeerBan2008.cpp",
@@ -17938,21 +17929,6 @@
    "rebuild/2008-06/gated-sources/layout_n261_client_app_util_MetadataClassesRegister.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/util/XBoolItem.cpp": {
-  "source": "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native XBoolItem editor row (inactive until owner integration)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/xtp/Source/Common/CXTPToolTipContext.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0070b8e0.cpp",
   "build": {
@@ -18683,7 +18659,8 @@
   ],
   "sources": [
    "rebuild/2008-06/gated-sources/layout_n261_client_win_AppUnit438PropGrid.cpp",
-   "rebuild/2008-06/native-classes/PropertyGridWriteTrial.cpp"
+   "rebuild/2008-06/native-classes/PropertyGridWriteTrial.cpp",
+   "rebuild/2008-06/native-classes/XBoolItemRecovery_0043d330.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/reflection/MemberDescriptorContainer_declare.cpp": {
@@ -27021,64 +26998,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
- },
- "rebuild/2008-06/layout/client/network/SerializeEnum.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppUnit49C_2008Streaming.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Network streaming rows of the Network/Streaming.cpp unit inside the application range",
-     "// 0049c000..004a8000 (inactive). Declarations: native-headers/AppUnit49C_2008/Streaming2008.h. RakNet::BitStream and",
-     "// Bodies are in address order of the original. Verified by tests/record_native_app_unit49c_2008.py."
-    ]
-   },
-   {
-    "line": 35,
-    "text": [
-     "// 004a5ae8: the setter is skipped for a null instance"
-    ]
-   },
-   {
-    "line": 58,
-    "text": [
-     "// Internal linkage: the original passes v in esi (writeBrickVector 004a6700 pushes only x, y, z), the custom",
-     "// convention MSVC gives a static function of the unit."
-    ]
-   },
-   {
-    "line": 257,
-    "text": [
-     "// G3D::clamp(v, low, high) is v.clamp(low, high): the first argument is the vector clamped (004a6a92 calls",
-     "// Vector3::clamp 004a6100 on the (-1e6) temporary)."
-    ]
-   },
-   {
-    "line": 314,
-    "text": [
-     "// dedup (ss): serialize/deserialize<std::string> defined in dup5_client_network_Streaming.obj (layout Streaming.cpp, byte-identical)"
-    ]
-   },
-   {
-    "line": 341,
-    "text": [
-     "// Declared in the read-only native reflection/property.h and defined in no native header (same definition as",
-     "// native-classes/LuaBridge2008Instance.cpp): checked dynamic_cast of the descriptor to TypedPropertyDescriptor<T>",
-     "// (type descriptor 0092ff20 in both bodies), std::bad_cast on failure, then the getset slot."
-    ]
-   },
-   {
-    "line": 365,
-    "text": [
-     "// INFERRED: an inline by-value BrickColor writer. 004a7570 copies the getValue<BrickColor> 004a7460 result into a",
-     "// second local before getClosestPaletteIndex 005b5c90 and loads the stream after it, the shape of a by-value",
-     "// parameter of an inlined helper (the out-of-line reader is operator>> 004a7000)."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/network/SourceNext.cpp": {
   "source": "work/native-client/layout/roclib-units/0049fc50.cpp",

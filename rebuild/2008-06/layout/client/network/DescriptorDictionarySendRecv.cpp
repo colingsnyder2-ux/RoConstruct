@@ -8,8 +8,7 @@ namespace RBX
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, unsigned int value);
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const std::string& value);
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, std::string& value);
-		template<typename T>
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, T& value);
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, unsigned int& value); // 004a62d0
 	}
 
 	namespace Reflection
