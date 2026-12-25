@@ -5173,7 +5173,14 @@
   "sources": [
    "rebuild/2008-06/native-classes/DebugableDump.cpp",
    "rebuild/2008-06/native-classes/ClassStaticsDebug2008.cpp",
-   "out/one-build/native-extras-src/overlay/UnclassifiedMiscBO.cpp"
+   "out/one-build/native-extras-src/overlay/UnclassifiedMiscBO.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00584590.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00540780.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005407e0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00540ed0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005412b0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00541360.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005414a0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Color3uint8.cpp": {
@@ -7544,7 +7551,11 @@
    "rebuild/2008-06/gated-sources/layout_trim3_client_app_gui_AddrRange_00572000_00573fff.cpp",
    "rebuild/2008-06/native-classes/ClassStaticsGui2008.cpp",
    "rebuild/2008-06/native-classes/GuiWidgets2008Chat.cpp",
-   "rebuild/2008-06/native-classes/WidgetChat.cpp"
+   "rebuild/2008-06/native-classes/WidgetChat.cpp",
+   "rebuild/2008-06/native-classes/RelativePanelLayoutCtor.cpp",
+   "rebuild/2008-06/native-classes/GuiHudBuilder2008.cpp",
+   "rebuild/2008-06/native-classes/TopMenuBarLifetime.cpp",
+   "rebuild/2008-06/native-classes/OgreAuto_RBX_MenuSpacer.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/gui/GuiDraw.cpp": {
@@ -8309,7 +8320,8 @@
    "rebuild/2008-06/native-classes/AutoRecover_005d5690.cpp",
    "rebuild/2008-06/native-classes/Inferred_0048f510.cpp",
    "rebuild/2008-06/native-classes/BodyColors.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_004949f0.cpp"
+   "rebuild/2008-06/native-classes/TmplInst_004949f0.cpp",
+   "C:/Users/colin/RoConstruct/rebuild/2008-06/layout/client/app/unclassified/Cache.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -9011,17 +9023,6 @@
    "rebuild/2008-06/native-classes/TmplInst_005a3230.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/GuiBuilder.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/RelativePanelLayoutCtor.cpp",
-   "rebuild/2008-06/native-classes/GuiHudBuilder2008.cpp",
-   "rebuild/2008-06/native-classes/TopMenuBarLifetime.cpp",
-   "rebuild/2008-06/native-classes/OgreAuto_RBX_MenuSpacer.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Hopper.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -9295,7 +9296,8 @@
    "rebuild/2008-06/native-classes/ToolVerbCheckedSurface.cpp",
    "rebuild/2008-06/native-classes/ToolVerbCheckedBasic.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_005fbff0.cpp",
-   "rebuild/2008-06/native-classes/ToolRecovery_005fd3d0.cpp"
+   "rebuild/2008-06/native-classes/ToolRecovery_005fd3d0.cpp",
+   "work/native-client/layout/roclib-units/005fdfa0.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -11418,7 +11420,11 @@
    "rebuild/2008-06/native-classes/OgreGeometryUpdate2008.cpp",
    "rebuild/2008-06/native-classes/OgreGeometryIndexed2008.cpp",
    "rebuild/2008-06/native-classes/OgreGeometryVertexProvider2008.cpp",
-   "rebuild/2008-06/native-classes/OgreGeometryCreate2008.cpp"
+   "rebuild/2008-06/native-classes/OgreGeometryCreate2008.cpp",
+   "rebuild/2008-06/native-classes/Fn_00588190.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_006789e0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00679120.cpp",
+   "rebuild/2008-06/native-classes/InitStatics_Metadata.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
@@ -14688,23 +14694,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/RBXmaterialgenerator.cpp": {
-  "source": "rebuild/2008-06/native-classes/InitStatics_Metadata.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 Reflection::Metadata reflection statics: dynamic initializers 007ef310, 007ef340, 007ef370, 007ef3a0 (Item) and",
-     "// 007ef3d0, 007ef400 (Class): name strings, category \"Reflection\", member offsets +0x130 / +0x131 / +0x132 / +0x134 / +0x150 / +0x154",
-     "// read from the initializers; constructors by RTTI (BoundProp<T,1>::BoundPropGetSet<Item / Class>)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/Clusterer.cpp": {
   "source": "rebuild/2008-06/native-classes/Clusterer2008.cpp",
   "build": {
@@ -14918,27 +14907,6 @@
     "line": 11,
     "text": [
      "// INFERRED name: original 009738a1 marks the G3D vertex arrays dirty."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/RobloxReportView.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00455ea0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 3,
-    "text": [
-     "// INFERRED: RBX::ServiceProvider::newIndex() is a static member (SAIXZ, no this), so a plain cdecl extern stands in for it.",
-     "// The header 'v8datamodel/ServiceProvider.h' does not exist in native-headers, so I declare it directly."
     ]
    }
   ]
@@ -15461,7 +15429,8 @@
    "rebuild/2008-06/native-classes/CRobloxReportViewChildRemovedV3.cpp",
    "rebuild/2008-06/native-classes/CRobloxReportViewTime.cpp",
    "rebuild/2008-06/native-classes/CRobloxReportViewStatsItemRecord.cpp",
-   "rebuild/2008-06/native-classes/CValueItemRecovery_004566f0.cpp"
+   "rebuild/2008-06/native-classes/CValueItemRecovery_004566f0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00455ea0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CPatchedControlComboBox.cpp": {
@@ -15532,7 +15501,8 @@
    "rebuild/2008-06/native-classes/Z3_SharedPtrDeleterInst.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_004d81c0.cpp",
    "work/native-client/layout/roclib-units/0044bee0.cpp",
-   "rebuild/2008-06/native-classes/HttpRecovery_007bca0b.cpp"
+   "rebuild/2008-06/native-classes/HttpRecovery_007bca0b.cpp",
+   "work/native-client/one-build-extras/OneBuildStringPtrs.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
@@ -16516,21 +16486,8 @@
   "sources": [
    "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n279_client_app_unclassified_SpecData.cpp",
    "rebuild/2008-06/native-classes/DataInit_Typed.cpp",
-   "rebuild/2008-06/native-classes/GeneratedUnfold.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/LaneDummy.cpp": {
-  "source": "rebuild/2008-06/native-classes/LaneDummy.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// n23: out-of-line LaneDummy definitions for WorkspaceXmlWriter.cpp's EH-state",
-     "// placeholder (bdiff 0046b860). Kept in a separate TU so write() keeps its",
-     "// exact EH numbering (defining the members in the writer TU drops it to 99)."
-    ]
-   }
+   "rebuild/2008-06/native-classes/GeneratedUnfold.cpp",
+   "rebuild/2008-06/native-classes/LaneDummy.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/LuaPush.cpp": {
@@ -17070,13 +17027,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/SceneMgrQueuedRenderableVisitor.cpp": {
-  "source": "work/native-client/layout/roclib-units/0068b6a0.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/win/CRobloxViewDockingPane.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/CRobloxViewRecovery.cpp",
@@ -17269,20 +17219,6 @@
     "text": [
      "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /D_MBCS",
      "// 2008-06 00550c00: std::allocator<std::set<int>::_Node>::allocate (VS2008 xmemory), /Od STL instance (ICF'd with 00545b50, 00550e10)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Cache.cpp": {
-  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/layout/client/app/unclassified/Cache.cpp",
-  "build": {
-   "flags": "/O2 /EHsc /GS- /MD /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 19,
-    "text": [
-     "// 004f1990: the two map ctors (_Tree ctor 004f0fc0, ICF-shared) at +0 / +0x20, then GuidRegistryMutex 00563070 at +0x40."
     ]
    }
   ]
@@ -18671,21 +18607,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/StdMap.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00588190.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /GS-",
-     "// 00588190 protected: struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Node * __thiscall std::_Tree<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Copy(struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Node *,struct std::_Tree_nod<class std::_Tmap_traits<class RBX::Reflection::PropertyDescriptor const *,class RBX::Reflection::Value,struct std::less<class RBX::Reflection::PropertyDescriptor const *>,class std::allocator<struct std::pair<class RBX::Reflection::PropertyDescriptor const * const,class RBX::Reflection::Value> >,0> >::_Node *) as its own unit (template mode, extract_fn.py; includes from AppUnit588_2008ChangeHistory.cpp), no afx prelude."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/MotorJoint.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AppUnit5E4MotorJoint.cpp",
@@ -18797,7 +18718,8 @@
    "work/native-client/layout/roclib-units/005d7520.cpp",
    "work/native-client/layout/roclib-units/005d7500.cpp",
    "work/native-client/layout/roclib-units/005d7510.cpp",
-   "rebuild/2008-06/native-classes/OgreRbxSceneManagerSkybox2008.cpp"
+   "rebuild/2008-06/native-classes/OgreRbxSceneManagerSkybox2008.cpp",
+   "work/native-client/layout/roclib-units/0068b6a0.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/OgreLightInline /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
@@ -20405,20 +20327,6 @@
    "work/native-client/layout/roclib-units/00551730.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/BadCast.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_00584590.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00540780.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005407e0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00540ed0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005412b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00541360.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005414a0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8world/AssemblyStage.cpp": {
   "build": {
    "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -21738,24 +21646,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/DestroyStringImpl.cpp": {
-  "source": "work/native-client/one-build-extras/OneBuildStringPtrs.cpp",
-  "build": {
-   "flags": "/O2 /Ob0 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob0 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// UnclassifiedMiscU (and AutoRecover_004f0920) call std::string's destructor through a toy function-pointer variable `destroyString`",
-     "// (the original calls through the MSVCP90 IAT slot at 0x802468). A link alias made that variable the absolute address 0 => `call [0]`.",
-     "// Define the variable for real, pointing at a thunk to the std::string destructor (same mangled name as the extern in the layout unit).",
-     "// STOPGAP: caller bytes stay `call [destroyString]`; the callee is the library destructor."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/FactoryProductLocalBackpackItem.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit578_2008Creators.cpp",
   "build": {
@@ -22155,13 +22045,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ToolDropAll.cpp": {
-  "source": "work/native-client/layout/roclib-units/005fdfa0.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ValueCtorVariants.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00638380.cpp",
@@ -23058,15 +22941,6 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/StdMedianFloat.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_006789e0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00679120.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/rendering/rbxogre/V3BevelFull.cpp": {

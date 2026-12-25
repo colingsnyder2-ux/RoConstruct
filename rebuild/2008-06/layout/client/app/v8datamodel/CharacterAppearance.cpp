@@ -1,4 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include <map>
+#include "v8datamodel/BrickColor.h"
+#include "G3D/Color4.h"
+#include "util/GuidRegistry.h"
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
@@ -352,3 +356,31 @@ template void RBX::Name::callDoDeclare<RBX::sBodyColors>();
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Shirt, RBX::Clothing, RBX::sShirt>::Creator::create()
     const;
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
+namespace PlayerNativeMaterial
+{
+	namespace
+	{
+		struct Cache
+		{
+			std::map<RBX::BrickColor::Number, G3D::Color4> colors;
+			std::map<RBX::BrickColor::Number, G3D::Color4> specular;
+			RBX::GuidRegistryMutex mutex;
+			Cache();
+		};
+
+		Cache::Cache() {}
+
+		Cache* cache;
+
+	}
+}
+
+void __cdecl initialize(void)
+{
+	PlayerNativeMaterial::cache = new PlayerNativeMaterial::Cache;
+}
+#pragma float_control(pop)

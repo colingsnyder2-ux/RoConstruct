@@ -10,6 +10,10 @@
 #include <OgreStringConverter.h>
 #include <OgreAxisAlignedBox.h>
 #include <OgreMeshManager.h>
+#include "reflection/property.h"
+#include "util/LDrawMapRoot.h"
+#include <algorithm>
+#include "reflection/Metadata.h"
 
 namespace Ogre
 {
@@ -346,5 +350,228 @@ namespace Ogre
 		mesh->_setBoundingSphereRadius(radius * 0.5f);
 		mesh->load(false);
 		return mesh;
+	}
+}
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
+template std::_Tree_nod<std::_Tmap_traits<RBX::Reflection::PropertyDescriptor const*, RBX::Reflection::Value,
+    std::less<RBX::Reflection::PropertyDescriptor const*>,
+    std::allocator<std::pair<RBX::Reflection::PropertyDescriptor const* const, RBX::Reflection::Value> >, 0> >::_Node*
+std::_Tree<std::_Tmap_traits<RBX::Reflection::PropertyDescriptor const*, RBX::Reflection::Value,
+    std::less<RBX::Reflection::PropertyDescriptor const*>,
+    std::allocator<std::pair<RBX::Reflection::PropertyDescriptor const* const, RBX::Reflection::Value> >, 0> >::
+    _Copy(std::_Tree_nod<std::_Tmap_traits<RBX::Reflection::PropertyDescriptor const*, RBX::Reflection::Value,
+              std::less<RBX::Reflection::PropertyDescriptor const*>,
+              std::allocator<std::pair<RBX::Reflection::PropertyDescriptor const* const, RBX::Reflection::Value> >,
+              0> >::_Node*,
+        std::_Tree_nod<std::_Tmap_traits<RBX::Reflection::PropertyDescriptor const*, RBX::Reflection::Value,
+            std::less<RBX::Reflection::PropertyDescriptor const*>,
+            std::allocator<std::pair<RBX::Reflection::PropertyDescriptor const* const, RBX::Reflection::Value> >,
+            0> >::_Node*);
+
+template std::_Tree_nod<std::_Tmap_traits<std::string, RBX::LDraw2Lua::LDraw2RobloxPartMap*, std::less<std::string>,
+    std::allocator<std::pair<std::string const, RBX::LDraw2Lua::LDraw2RobloxPartMap*> >, 0> >::_Node*
+std::_Tree<std::_Tmap_traits<std::string, RBX::LDraw2Lua::LDraw2RobloxPartMap*, std::less<std::string>,
+    std::allocator<std::pair<std::string const, RBX::LDraw2Lua::LDraw2RobloxPartMap*> >, 0> >::
+    _Buynode(std::_Tree_nod<std::_Tmap_traits<std::string, RBX::LDraw2Lua::LDraw2RobloxPartMap*, std::less<std::string>,
+                 std::allocator<std::pair<std::string const, RBX::LDraw2Lua::LDraw2RobloxPartMap*> >, 0> >::_Node*,
+        std::_Tree_nod<std::_Tmap_traits<std::string, RBX::LDraw2Lua::LDraw2RobloxPartMap*, std::less<std::string>,
+            std::allocator<std::pair<std::string const, RBX::LDraw2Lua::LDraw2RobloxPartMap*> >, 0> >::_Node*,
+        std::_Tree_nod<std::_Tmap_traits<std::string, RBX::LDraw2Lua::LDraw2RobloxPartMap*, std::less<std::string>,
+            std::allocator<std::pair<std::string const, RBX::LDraw2Lua::LDraw2RobloxPartMap*> >, 0> >::_Node*,
+        std::pair<std::string const, RBX::LDraw2Lua::LDraw2RobloxPartMap*> const&, char);
+
+namespace RBX
+{
+	struct HistoryRecord;
+}
+
+typedef std::map<unsigned short, unsigned char> M1;
+typedef std::map<unsigned char, std::string> M2;
+
+bool rbx_sg_less(int a, int b)
+{
+	return std::less<int>()(a, b);
+}
+
+M1::iterator rbx_sg_begin(M1& m)
+{
+	return m.begin();
+}
+
+void rbx_sg_inc(M2::const_iterator& i)
+{
+	++i;
+}
+
+bool rbx_sg_leq(
+    const std::list<RBX::HistoryRecord*>::const_iterator& a, const std::list<RBX::HistoryRecord*>::const_iterator& b)
+{
+	return a != b;
+}
+#pragma float_control(pop)
+
+#pragma float_control(except, off)
+#pragma float_control(precise, off)
+
+// INFERRED: func_00678880 is std::_Median(first, mid, last) on float*; the
+// 7-arg signature in the prompt is replaced by the 3 args the call site pushes.
+extern "C" int fn_00678880(float* a, float* b, float* c);
+
+// INFERRED: this is VS2008 std::_Unguarded_partition<float*>. The pair is
+// returned through a hidden first pointer argument (out), then _First, _Last.
+extern "C" void fn_006789e0(std::pair<float*, float*>* out, float* _First, float* _Last)
+{
+	float* _Mid = _First + (_Last - _First) / 2;
+	fn_00678880(_First, _Mid, _Last - 1);
+	float* _Pfirst = _Mid;
+	float* _Plast = _Pfirst + 1;
+
+	while (_First < _Pfirst && !(*(_Pfirst - 1) < *_Pfirst) && !(*_Pfirst < *(_Pfirst - 1)))
+		--_Pfirst;
+	while (_Plast < _Last && !(*_Plast < *_Pfirst) && !(*_Pfirst < *_Plast))
+		++_Plast;
+
+	float* _Gfirst = _Plast;
+	float* _Glast = _Pfirst;
+
+	for (;;)
+	{
+		for (; _Gfirst < _Last; ++_Gfirst)
+		{
+			if (*_Pfirst < *_Gfirst)
+				;
+			else if (*_Gfirst < *_Pfirst)
+				break;
+			else
+				std::iter_swap(_Plast++, _Gfirst);
+		}
+		for (; _First < _Glast; --_Glast)
+		{
+			if (*(_Glast - 1) < *_Pfirst)
+				;
+			else if (*_Pfirst < *(_Glast - 1))
+				break;
+			else
+				std::iter_swap(--_Pfirst, _Glast - 1);
+		}
+		if (_Glast == _First && _Gfirst == _Last)
+		{
+			out->first = _Pfirst;
+			out->second = _Plast;
+			return;
+		}
+
+		if (_Glast == _First)
+		{
+			if (_Plast != _Gfirst)
+				std::iter_swap(_Pfirst, _Plast);
+			++_Plast;
+			std::iter_swap(_Pfirst++, _Gfirst++);
+		}
+		else if (_Gfirst == _Last)
+		{
+			if (--_Glast != --_Pfirst)
+				std::iter_swap(_Glast, _Pfirst);
+			std::iter_swap(_Pfirst, --_Plast);
+		}
+		else
+			std::iter_swap(_Gfirst++, --_Glast);
+	}
+}
+
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+struct T;
+typedef T* E;
+
+extern "C" int __fastcall fn_004c7a90(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+
+// INFERRED: layout of the checked std::vector<T*> (secure-SCL iterators hold container ptr + element ptr)
+struct VecLayout
+{
+	VecLayout* cont; // +0x00 : container proxy / self reference used by checked iterators
+	int pad[2];      // +0x04
+	E* first;        // +0x0c
+	E* last;         // +0x10
+};
+
+struct IterLayout
+{
+	VecLayout* cont;
+	E* ptr;
+};
+
+// INFERRED: std::vector<T*>::insert(const_iterator where, const value_type& val)
+// returning an 8-byte checked iterator through a hidden return pointer; the
+// inner insert(where, 1, val) (_Insert_n) is the out-of-line fn_004c7a90.
+extern "C" IterLayout* __fastcall fn_00679120(
+    VecLayout* self, int unusedEdx, IterLayout* ret, VecLayout* whereCont, E* wherePtr, const E* val)
+{
+	E* first = self->first;
+	E* last = self->last;
+	int off;
+	if ((((char*)last - (char*)first) & 0xfffffffc) == 0)
+	{
+		off = 0;
+	}
+	else
+	{
+		if (first > last)
+			_invalid_parameter_noinfo();
+		if (!whereCont || whereCont != self->cont)
+			_invalid_parameter_noinfo();
+		off = (int)((char*)wherePtr - (char*)first) >> 2;
+	}
+
+	fn_004c7a90(self, 0, (int)whereCont, (int)wherePtr, 1, (int)val);
+
+	E* nfirst = self->first;
+	if (nfirst > self->last)
+		_invalid_parameter_noinfo();
+	VecLayout* cont = self->cont;
+	VecLayout* c = cont;
+	if (!c)
+		_invalid_parameter_noinfo();
+	E* p = nfirst + off;
+	if (p > c->last || p < (c ? c->first : ((VecLayout*)0)->first))
+		_invalid_parameter_noinfo();
+
+	ret->ptr = p;
+	ret->cont = cont;
+	return ret;
+}
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		namespace Metadata
+		{
+			static BoundProp<bool, 1> prop_Browsable(
+			    "Browsable", "Reflection", &Item::unknown_130, PropertyDescriptor::STANDARD); // 0096d2ac
+			static BoundProp<bool, 1> prop_Deprecated(
+			    "Deprecated", "Reflection", &Item::unknown_131, PropertyDescriptor::STANDARD); // 0096d2c8
+			static BoundProp<bool, 1> prop_Preliminary(
+			    "Preliminary", "Reflection", &Item::unknown_132, PropertyDescriptor::STANDARD); // 0096d2e4
+			static BoundProp<std::string, 1> prop_summary(
+			    "summary", "Reflection", &Item::unknown_134, PropertyDescriptor::STANDARD); // 0096d300
+			static BoundProp<int, 1> prop_ExplorerOrder(
+			    "ExplorerOrder", "Reflection", &Class::unknown_150, PropertyDescriptor::STANDARD); // 0096d31c
+			static BoundProp<int, 1> prop_ExplorerImageIndex(
+			    "ExplorerImageIndex", "Reflection", &Class::unknown_154, PropertyDescriptor::STANDARD); // 0096d338
+
+			void initMetadataStatics()
+			{
+				(void)&prop_Browsable;
+				(void)&prop_Deprecated;
+				(void)&prop_Preliminary;
+				(void)&prop_summary;
+				(void)&prop_ExplorerOrder;
+				(void)&prop_ExplorerImageIndex;
+			}
+		}
 	}
 }

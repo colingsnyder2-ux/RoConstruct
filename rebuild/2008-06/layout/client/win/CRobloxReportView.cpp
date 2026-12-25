@@ -4,6 +4,7 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Stats.h"
 #include "CRobloxDoc.h"
+#include "v8tree/Service.h"
 
 namespace RBX
 {
@@ -267,3 +268,16 @@ CString CRobloxReportView::CStatsItemRecord::CValueItem::GetCaption(CXTPReportCo
 	RBX::DataModel::Lock lock(dataModel);
 	return CString(item->getStringValue().c_str());
 }
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
+// INFERRED: RBX::ServiceProvider::newIndex() is a static member (SAIXZ, no this), so a plain cdecl extern stands in for it.
+
+// INFERRED: function-local static initialized once with ServiceProvider::newIndex()
+extern "C" unsigned int fn_00455ea0()
+{
+	static unsigned int value = (unsigned int)RBX::ServiceProvider::newIndex();
+	return value;
+}
+#pragma float_control(pop)
