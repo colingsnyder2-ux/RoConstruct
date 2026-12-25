@@ -16737,33 +16737,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/SpecialShape.cpp": {
-  "source": "rebuild/2008-06/native-classes/SpecialShapeGetAlpha.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded",
-     "// 2008-06 native SpecialShape::getAlpha (inactive). Flags copied from SpecialShape.cpp (the SpecialShape unit). Its",
-     "// declaration `const float getAlpha() const;` is in v8datamodel/custommesh.h (the header its caller",
-     "// ViewNewPartMaterial.cpp uses), not yet in native-headers/v8datamodel/SpecialShape.h, so the body lives in this small",
-     "// unit on custommesh.h instead of SpecialShape.cpp (whose guarded SPECIALSHAPE_HEADER_DECLARES_GETALPHA copy was moved here)."
-    ]
-   },
-   {
-    "line": 11,
-    "text": [
-     "// 0059eca0 (registry placeholder func_0059eca0): donor custommesh.cpp getAlpha, the first body of the SpecialShape unit",
-     "// (just before the FactoryProduct<SpecialShape> destructor 0059ece0). Parent +0x104, dynamic_cast to PartInstance",
-     "// (??_R0 0092dd50), then PartInstance::alpha() = 1 - (1 - transparency +0x1e8) * alphaModifier +0x328 (the",
-     "// part-embedded PartInstance layout)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/TextureIdValueConvert.cpp": {
   "source": "rebuild/2008-06/native-classes/TextureIdValueConvert.cpp",
   "build": {

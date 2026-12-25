@@ -139,3 +139,17 @@ template class std::vector<enum RBX::SpecialShape::MeshType, std::allocator<enum
 template void RBX::Name::callDoDeclare<RBX::sSpecialShape>();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::SpecialShape, RBX::Instance,
     RBX::sSpecialShape>::Creator::create() const;
+
+
+namespace RBX
+{
+	const float SpecialShape::getAlpha() const
+	{
+		Instance* parent = getParent();
+		if (!parent)
+			return 0.0f;
+		if (PartInstance* part = dynamic_cast<PartInstance*>(parent))
+			return part->alpha();
+		return 0.0f;
+	}
+}
