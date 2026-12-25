@@ -251,7 +251,6 @@ libraries_xtp_RobloxBuild_PropertyGrid_XTPPropertyGridInplaceEdit.cpp.obj
 client_win_RobloxWndDrawWithContentProvider.cpp.obj
 client_rbxview_ViewG3DFunctorManager.cpp.obj
 client_rendering_g3d_g3dcpp_Vector3HashTableGet.cpp.obj
-client_app_util_StaticStringQ0adornDtor.cpp.obj
 libraries_crt_operator_new.cpp.obj
 client_app_util_Boost.cpp.obj
 libraries_boost_libs_thread_src_mutex.cpp.obj
@@ -262,7 +261,6 @@ client_app_v8datamodel_ValueDtor.cpp.obj
 client_app_util_Debug.cpp.obj
 client_app_util_Face.cpp.obj
 client_app_util_Guid.cpp.obj
-client_app_util_SetCodePage.cpp.obj
 client_app_util_HttpWinHttp.cpp.obj
 client_app_util_HttpRequest.cpp.obj
 client_app_humanoid_MovingNoPhysicsBase.cpp.obj
@@ -276,7 +274,6 @@ client_app_util_Sound.cpp.obj
 client_app_util_SoundReflection.cpp.obj
 client_app_util_Sound_2.cpp.obj
 client_app_v8datamodel_Sparkles.cpp.obj
-client_app_util_Timer.cpp.obj
 client_app_util_Utilities.cpp.obj
 libraries_zlib_zutil.cpp.obj
 client_app_v8datamodel_AuthoringSettings.cpp.obj
@@ -340,8 +337,6 @@ client_app_v8datamodel_SpawnLocation.cpp.obj
 client_app_v8datamodel_Stats.cpp.obj
 client_app_v8datamodel_StatsViewGetters.cpp.obj
 client_app_v8datamodel_Surface.cpp.obj
-client_app_v8datamodel_Surfaces__005ed620.cpp.obj
-client_app_v8datamodel_Surfaces__005ed690.cpp.obj
 client_app_v8datamodel_Team.cpp.obj
 client_app_v8datamodel_Teams.cpp.obj
 client_app_v8datamodel_TimerService.cpp.obj
@@ -414,7 +409,6 @@ client_app_v8xml_SerializerV2.cpp.obj
 client_app_v8xml_XmlElement.cpp.obj
 client_app_v8xml_XmlSerializer.cpp.obj
 client_network_Client.cpp.obj
-client_network_ClientStaticValue.cpp.obj
 client_network_SourceNext.cpp.obj
 client_network_CrashReporter.cpp.obj
 client_network_FunctorManagerManagerManage.cpp.obj
@@ -425,9 +419,7 @@ client_network_Player.cpp.obj
 client_network_RefPropDescriptorTemplates.cpp.obj
 client_win_RenderStatsItemPending.cpp.obj
 client_network_ReplicatorReceive.cpp.obj
-client_network_Replicator__0049f200.cpp.obj
 client_network_Streaming.cpp.obj
-client_network_Streaming__00449440.cpp.obj
 client_network_raknet30_source_CheckSum.cpp.obj
 client_network_raknet30_source_DataBlockEncryptor.cpp.obj
 client_network_raknet30_source_FileList.cpp.obj
@@ -544,7 +536,6 @@ client_rendering_renderlib_RenderSceneNew.cpp.obj
 client_rendering_renderlib_TextureProxy.cpp.obj
 client_rendering_renderlib_TextureProxyRender.cpp.obj
 client_rendering_renderlib_VARAreaRef.cpp.obj
-client_app_v8datamodel_OgreQuaternionMethods.cpp.obj
 client_app_v8kernel_Triangle.cpp.obj
 client_win_CIDEDocManagerCtor.cpp.obj
 client_win_BrowserView.cpp.obj
