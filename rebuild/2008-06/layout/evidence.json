@@ -14383,22 +14383,6 @@
    "rebuild/2008-06/native-classes/CPropGridInstances.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/AddrRange_004e8000-004e9fff.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim3_client_rendering_g3d_g3dcpp_AddrRange_004e8000_004e9fff.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: the by-value 16-byte argument and the embedded member at +8 are the same",
-     "// container type (vptr, count, buffer, capacity). Its real name is unknown."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/scintilla/CScintillaViewPrint.cpp": {
   "source": "rebuild/2008-06/native-classes/CScintillaViewPrint.cpp",
   "build": {
@@ -15921,20 +15905,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Triangle.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DTriangle.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/GLcalls.cpp": {
   "source": "rebuild/2008-06/native-classes/G3Dglcalls.cpp",
   "build": {
@@ -16517,20 +16487,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/AutoRecover_004ef2b0.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004ef2b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -18693,19 +18649,6 @@
   "build": {
    "profile": "vendor",
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/ColourValue.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_0067f7f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067f850.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067fc70.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067fd60.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004fd960.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00478690.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/win/CRobloxViewDockingPane.cpp": {
@@ -20930,13 +20873,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/appdraw/RbxSceneManager__008015a0.cpp": {
-  "source": "work/native-client/layout/roclib-units/008015a0.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/util/StdOstreamInsert.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_0044a450.cpp",
   "build": {
@@ -21533,64 +21469,8 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/NetAddress.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DNetAddress.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/StringUtils.cpp": {
   "source": "rebuild/2008-06/native-classes/G3Dstringutils.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/PixelProgram.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DPixelProgram.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/VertexProgram.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DVertexProgram.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/ManualCameraController.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DManualCameraController.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
   },
@@ -24383,21 +24263,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/RBXCreate.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004b3870.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: layout of the 8-byte (Instance*, shared_count) vector element and the call_once flag/init names come from the disassembly only."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ServiceLookup.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0041ed60.cpp",
   "build": {
@@ -25670,18 +25535,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/SystemMalloc.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004e7630.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e8550.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004d9990.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e8880.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e8a00.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector3HashTableGet.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_004e5c10.cpp",
   "build": {
@@ -25695,22 +25548,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/MeshPtrIsNull.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_007f9100.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0068bfe0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0068c410.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0068c480.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0068d120.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0068d210.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0068e0b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067f230.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0067f550.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/rendering/rbxogre/RbxAdornStateDisk.cpp": {
   "sources": [
@@ -26063,20 +25900,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /GS- /EHsc /MD"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/PosedModel.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DPosedModel.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
     ]
    }
   ]
