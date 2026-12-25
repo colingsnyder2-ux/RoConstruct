@@ -5941,21 +5941,6 @@
   "source": "rebuild/2008-06/gated-sources/layout_n270_client_app_util_SoundWorld.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/v8tree/ServiceCreateGeometryService.cpp": {
-  "source": "rebuild/2008-06/native-classes/ServiceCreateGeometryService.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native rows of the RBX template instances the CRobloxDoc translation unit (RobloxDoc.cpp, 0044f1a0..",
-     "// 2008-06 native ServiceProvider::create<GeometryService>() const 006448f0 (228 B; callers 0064491f ... in the HUMAN unit): the same",
-     "// template body as AppUnit448_2008Services.cpp (find<C>(), else Creatable<Instance>::create<C>() 005c1790, serviceArray store,",
-     "// setParent(this)), instantiated for GeometryService (v8datamodel/GeometryService.h: size 0x140, RTTI 00846a84)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/SimJob.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -13398,99 +13383,6 @@
      "// 00613080 (placeholder func_00613080; GeoPair2008.h): same 95 bytes, but the original schedules the inline",
      "// Body::accumulateForce root +0x10 -> simBody +0x2c loads between the y load and its fchs (0061309e); here they",
      "// follow the third fstp. A named negated local did not move them (batch 44)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/WorldJointRotate.cpp": {
-  "source": "rebuild/2008-06/native-classes/WorldJointRotate.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native RBX::RotateJoint / DynamicRotateJoint / RotatePJoint / RotateVJoint (inactive); evidence in",
-     "// native-headers/v8world/Joints2008.h. Verified by tests/record_native_world_joints.py. Rows of the RotateJoint unit",
-     "// (00645a70..00646550): both RotateJoint constructors, the destructor, removeFromKernel, the RotateP / RotateV",
-     "// stepWorld bodies and constructors, the RotateJoint scalar deleting destructor (vtable 0084adc4 is emitted here) and",
-     "// surfaceTypeToJoint. getChannelValue 00645af0, canBuildJoint 00645f60, getTorqueArmLength and putInKernel 00646550",
-     "// need the native Primitive / Body; DynamicRotateJoint::stepUi 006463f0 uses World::ticklePrimitive",
-     "// (v8world/World2008.h) and the 2008 IPipelined::getWorld (opt-in kernel-stages IStage, KERNEL_STAGE 7)."
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// 00645a90"
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// 00645a70"
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// 00645ad0 (vtable store, tail jump to ~MultiJoint 00646960)"
-    ]
-   },
-   {
-    "line": 37,
-    "text": [
-     "// 00645ae0 (tail jump to MultiJoint::removeFromKernel 006469e0)"
-    ]
-   },
-   {
-    "line": 44,
-    "text": [
-     "// 00645cb0: KernelInput::setGoalCalc on the connector's input (+0x24 of RotateConnector 00606170); the step count",
-     "// is the call at 00645ce4 (006492d0, `mov eax, 0x13`)."
-    ]
-   },
-   {
-    "line": 58,
-    "text": [
-     "// 00645d00: Constants::worldStepsPerUiStep (call 00645d11 -> 0063e420, `mov eax, 8`) and",
-     "// Constants::kernelStepsPerWorldStep (call 00645d28 -> 006492d0, `mov eax, 0x13`), then KernelInput::setDelta."
-    ]
-   },
-   {
-    "line": 70,
-    "text": [
-     "// 006463f0 (slot 14 of RotatePJoint and RotateVJoint): getChannelValue 00645af0, IPipelined::getWorld inline",
-     "// (IPipelined2008.h, KERNEL_STAGE 7 of the opt-in kernel-stages IStage), World::ticklePrimitive 005e9410",
-     "// (v8world/World2008.h) for both primitives."
-    ]
-   },
-   {
-    "line": 84,
-    "text": [
-     "// 00645d90"
-    ]
-   },
-   {
-    "line": 91,
-    "text": [
-     "// 00645dd0"
-    ]
-   },
-   {
-    "line": 98,
-    "text": [
-     "// Core util/SurfaceType.h stops at GLUE = 4; the rotate surface values follow the RotateJointChannel.cpp",
-     "// unit-local pattern. INFERRED: 00645e59 `sub eax, 6` (ROTATE), 00645e65 `sub eax, 1` -> new 0xc8 with EH state 2",
-     "// (ROTATE_V = 7), 00645e6a `sub eax, 1` -> new 0xc8 + call 00645d90 RotatePJoint with EH state 1 (ROTATE_P = 8)."
-    ]
-   },
-   {
-    "line": 102,
-    "text": [
-     "// 00645e40: news 0xc4 (ROTATE), 0xc8 (ROTATE_P -> 00645d90, EH state 1; ROTATE_V -> 00645dd0, EH state 2)."
     ]
    }
   ]
@@ -21599,48 +21491,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8tree/ServiceChangeHistory.cpp": {
-  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_util_ServiceChangeHistory.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor /DSERVICE_HISTORY_FIND_ONLY"
-    ]
-   },
-   {
-    "line": 3,
-    "text": [
-     "// =============================================================================",
-     "// Name__ServiceChangeHistory.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/util/ServiceChangeHistory.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 27,
-    "text": [
-     "// dsw: inline = select-any COMDAT like every header instantiation of Name::doDeclare (004137a0 is one folded copy)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8tree/ServiceFind.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AppUnit450ServiceFind.cpp",
@@ -21649,21 +21499,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
   }
- },
- "rebuild/2008-06/layout/client/app/v8tree/ServiceLookups.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapServiceLookups2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: typed ServiceProvider lookups replacing folded ?get@S@@QAEPAXXZ and stale AutoRecover_0045de20",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceFactory.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_WorkspaceFactory.cpp",

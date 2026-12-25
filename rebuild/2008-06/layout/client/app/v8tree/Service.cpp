@@ -14,6 +14,8 @@
 #include "v8datamodel/DebrisService.h"
 #include "v8datamodel/SpawnerService.h"
 #include "util/Object.inl"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "v8datamodel/UserController.h"
 
 boost::shared_ptr<RBX::Instance> RBX::ServiceProvider::findServiceByClassName(const Name& name) const
 {
@@ -218,4 +220,62 @@ namespace RBX
 	template DebrisService* ServiceProvider::create<DebrisService>() const;                  // 005d2670
 	template DebrisService* ServiceProvider::create<DebrisService>(const Instance* context); // 005d2b30
 	template SpawnerService* ServiceProvider::create<SpawnerService>() const;                // 005d33a0
+}
+
+// ---- merged from ServiceCreateGeometryService.cpp ----
+namespace RBX
+{
+	template GeometryService* ServiceProvider::create<GeometryService>() const;
+}
+
+// ---- merged from ServiceChangeHistory.cpp ----
+namespace RBX
+{
+	extern char sChangeHistoryService[];
+
+#ifndef SERVICE_HISTORY_CREATE_ONLY
+	template<>
+	inline const Name& Name::doDeclare<sChangeHistoryService>()
+	{
+		static const Name& name = declare(RBX::sChangeHistoryService, -1);
+		return name;
+	}
+#endif
+#ifndef SERVICE_HISTORY_CREATE_ONLY
+#endif
+
+#ifndef SERVICE_HISTORY_CREATE_ONLY
+
+	template ChangeHistoryService* ServiceProvider::find<ChangeHistoryService>() const;
+#endif
+#ifndef SERVICE_HISTORY_FIND_ONLY
+
+	template ChangeHistoryService* ServiceProvider::create<ChangeHistoryService>() const;
+#endif
+}
+
+// ---- merged from ServiceLookups.cpp ----
+extern "C" RBX::ControllerService* __fastcall fn_0045de20(const RBX::ServiceProvider* self, int)
+{
+	return self->create<RBX::ControllerService>();
+}
+
+extern "C" RBX::Lighting* __fastcall fn_004b3380(const RBX::ServiceProvider* self, int)
+{
+	return self->find<RBX::Lighting>();
+}
+
+extern "C" RBX::RunService* __fastcall fn_00452c80(const RBX::ServiceProvider* self)
+{
+	return self->find<RBX::RunService>();
+}
+
+extern "C" RBX::GeometryService* __fastcall fn_006447b0(const RBX::ServiceProvider* self)
+{
+	return self->find<RBX::GeometryService>();
+}
+
+extern "C" RBX::ControllerService* fn_005a3330(const RBX::Instance* context)
+{
+	return RBX::ServiceProvider::create<RBX::ControllerService>(context);
 }
