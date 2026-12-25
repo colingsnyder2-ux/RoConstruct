@@ -43,6 +43,7 @@ namespace RBX
 			static bool isDenormal(float f);
 			static bool isNanInfDenorm(float f);
 			static bool isNanInfDenormVector3(const G3D::Vector3& v);
+			static bool isInvalidVector3(const G3D::Vector3& v); // 005dd8b0
 			static bool isNanInfDenormMatrix3(const G3D::Matrix3&);
 			static bool fixDenorm(G3D::Vector3& v);
 			static bool fixDenorm(float&);

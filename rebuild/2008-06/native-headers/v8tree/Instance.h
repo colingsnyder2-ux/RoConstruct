@@ -136,6 +136,17 @@ public:
         }
         return NULL;
     }
+    template<class Type> Type* findFirstDescendantOfType() const {
+        if (children) {
+            std::vector<boost::shared_ptr<Instance> >::const_iterator end = children->end();
+            std::vector<boost::shared_ptr<Instance> >::const_iterator it = children->begin();
+            for (; it != end; ++it) {
+                if (Type* result = dynamic_cast<Type*>(it->get())) return result;
+                if (Type* result = (*it)->findFirstDescendantOfType<Type>()) return result;
+            }
+        }
+        return NULL;
+    }
     template<class Function> void for_eachChild(Function func) const {
         if (children) {
             boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > values = children.read();
@@ -166,6 +177,7 @@ public:
     static void signalDescendentRemoving(const boost::shared_ptr<Instance>&, Instance*, Instance*);   // 00558370
     static void signalDescendentAdded(Instance*, Instance*, Instance*);   // 00558220
     bool contains(const Instance*) const;
+    void promoteChildren();
     void removeAllChildren();
     boost::shared_ptr<Instance> clone();  // ?clone@Instance@RBX@@QAE?AV?$shared_ptr@VInstance@RBX@@@boost@@XZ
     void remove();  // ?remove@Instance@RBX@@QAEXXZ

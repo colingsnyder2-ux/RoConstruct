@@ -78,6 +78,7 @@ namespace RBX
 		// Helpers read from the 2008 binary; names are INFERRED (registry has no names for them).
 		Primitive* ascend(int side, Primitive* p, Joint*& lightest, int& lightestSide);   // INFERRED: 00668ea0 (follows p's top joint)
 		void reconcile(Primitive* left, Primitive* right, int leftDepth, int rightDepth, Joint*& lightest, int& lightestSide);   // INFERRED: 00669090
+		void ascendToCommonAncestor(Primitive* left, Primitive* right, int leftDepth, int rightDepth, void* context0, void* context1); // 00669090
 		void collectTopJoints(Primitive* p, std::set<Primitive*>* out);   // INFERRED: 00669150
 		static Primitive* getTopPrimitive(Joint* j);       // INFERRED: 005e7490 (cdecl, Joint*; picks prim0 or prim1 by their +0xa0 owner's +0x14)
 		void addJointEdge(Joint* j);                        // INFERRED: 00669b60

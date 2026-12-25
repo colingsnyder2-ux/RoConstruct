@@ -117,6 +117,7 @@ namespace RBX
 		{
 			return world.get();
 		}
+		void update(); // 005a0e30
 		IDataState& getDataState() const
 		{
 			return *dataState;
