@@ -547,3 +547,19 @@ template int G3D::Array<int>::length() const;
 template void G3D::Array<int>::clear();
 template void G3D::Array<G3D::Vector2>::resize(int);
 template void G3D::Array<G3D::Vector2>::append(const G3D::Vector2&);
+
+namespace Wml
+{
+	class MTVertex
+	{
+	public:
+		virtual ~MTVertex();
+		int GetLabel() const;
+		int m_iLabel;
+	};
+
+	int MTVertex::GetLabel() const
+	{
+		return m_iLabel;
+	}
+}

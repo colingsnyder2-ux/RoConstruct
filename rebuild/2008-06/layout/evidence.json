@@ -2011,7 +2011,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/rbxview/TorsoMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewTorsoMesh.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
@@ -2026,6 +2025,10 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/ViewNewTorsoMesh.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004ee8b0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/include/appdraw/DrawAdorn.h": {
@@ -13365,7 +13368,8 @@
    "rebuild/2008-06/native-classes/Exact_NativeAppLeaves2008Layout.cpp",
    "rebuild/2008-06/native-classes/CRbxDocTemplate.cpp",
    "rebuild/2008-06/native-classes/CBrowserDocManager.cpp",
-   "rebuild/2008-06/native-classes/ThreadLogFactory.cpp"
+   "rebuild/2008-06/native-classes/ThreadLogFactory.cpp",
+   "rebuild/2008-06/native-classes/W5_CArrayInt.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CWorkspace.cpp": {
@@ -14213,27 +14217,6 @@
    "rebuild/2008-06/gated-sources/layout_n264_RakPeerUpstream.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/OgreRbxEntityCamera.cpp": {
-  "source": "rebuild/2008-06/native-classes/OgreRbxEntityCamera2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// INFERRED: imported declarations match original 0067daf0 calls."
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// INFERRED placeholder names (owner rule 2026-11-11): globals read by RbxEntity::collect 0067e2f0."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/RenderSceneNew.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/mesh"
@@ -15008,7 +14991,8 @@
   "sources": [
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8kernel_Kernel.cpp",
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8kernel_kernelExtraA.cpp",
-   "rebuild/2008-06/native-classes/KernelLeafGetters.cpp"
+   "rebuild/2008-06/native-classes/KernelLeafGetters.cpp",
+   "rebuild/2008-06/native-classes/W5_od2.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/SleepStage.cpp": {
@@ -15436,7 +15420,8 @@
    "rebuild/2008-06/native-classes/RenderBaseMeshLifetime2008.cpp",
    "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp",
    "rebuild/2008-06/native-classes/RenderBaseMeshShadowVolume2008.cpp",
-   "rebuild/2008-06/native-classes/AppUnit548Mesh.cpp"
+   "rebuild/2008-06/native-classes/AppUnit548Mesh.cpp",
+   "rebuild/2008-06/native-classes/W5_od.cpp"
   ],
   "build": {
    "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
@@ -17131,22 +17116,6 @@
     "line": 232,
     "text": [
      "// STOPGAP: beats mis-aliased 0049fc50.obj (ServiceProvider::find<Client>) called by 00629b20.obj on NewNullTool::onMouseHover"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/VideoMemoryData.cpp": {
-  "source": "out/one-build/native-extras-src/OneBuildVideoMemoryData.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL",
-     "// One-build: data the layout's getVideoMemory (AutoRecover_00678510, 0x678510) references but nothing defined (the 4 symbols resolved to address 0 -> `cmp byte ptr [0],bl` null read in initRbxGfxRenderer).",
-     "// Original addresses and values read from the 2008-06 exe: g_cachedInit 0x97db50 (bss byte, 0), g_cachedResult 0x97db4c (bss dword, 0), g_clsid 0x81e448, g_iid 0x81e458 (16-byte GUIDs, .rdata)."
     ]
    }
   ]
@@ -19726,7 +19695,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/VisualEngine.cpp": {
-  "source": "rebuild/2008-06/native-classes/OgreSubMeshNames2008.cpp",
   "build": {
    "flags": "/Od /Ob0 /GS /EHsc /MD /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
@@ -19743,6 +19711,10 @@
      "// INFERRED: map base, zero-initialized counter and recursive mutex from constructor 0054abe0."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/OgreSubMeshNames2008.cpp",
+   "out/one-build/native-extras-src/OneBuildVideoMemoryData.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/StdOstreamInsert.cpp": {
@@ -20156,7 +20128,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/rbxview/WedgeMesh.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewWedgeMesh.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
@@ -20177,6 +20148,10 @@
      "// STOPGAP: Wedge strip targets 004f66d0/004f6a80 match this scalar-local order; other functors keep the shared template."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/ViewNewWedgeMesh.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004ee3b0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rbxview/BrickMesh.cpp": {
@@ -23268,21 +23243,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/v8kernel/StdVectorUShortPushBack.cpp": {
-  "source": "rebuild/2008-06/native-classes/W5_od2.cpp",
-  "build": {
-   "flags": "/Od /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// W5: 005411c0 std::_Vector_val<unsigned short>::~_Vector_val (/Od STL instance; ICF-shared with _Tmap_traits dtor spellings)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8tree/InstanceContainsSetParent.cpp": {
   "source": "rebuild/2008-06/native-classes/SetParentFix2008.cpp",
   "build": {},
@@ -23941,36 +23901,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rbxview/MeshFactoryTorsoMeshGet.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004ee8b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: all callees are raw externs; the registry layout is read from the disassembly only."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/MeshFactoryWedgeMeshGet.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004ee3b0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: header-free sketch; types are opaque, layouts taken from the disassembly."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/MeshFactoryWedgeMeshInitCache.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_AutoRecover_004ef7b0.cpp",
   "build": {
@@ -24291,21 +24221,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/ContainerHelpers.cpp": {
-  "source": "rebuild/2008-06/native-classes/W5_od.cpp",
-  "build": {
-   "flags": "/Od /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// W5: 0054bf70 Wml::MTVertex::GetLabel (/Od-compiled unit, ICF-shared with std checked-iterator getters). Class stub: label at +4 (INFERRED: asm [this+4])."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CIDEDocManagerCtor.cpp": {
   "source": "rebuild/2008-06/native-classes/AppLeaves2008IDEDocManagerCtor.cpp",
   "build": {
@@ -24449,21 +24364,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/W5CArrayInt.cpp": {
-  "source": "rebuild/2008-06/native-classes/W5_CArrayInt.cpp",
-  "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars",
-     "// W5: 0077bc00 CArray<int,int>::InsertAt (ICF with CArray<UINT,UINT> etc.); instantiated by a never-called function under the XTP unit flags."
     ]
    }
   ]
@@ -25393,6 +25293,14 @@
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_004ec220.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_004edeb0.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
+ },
+ "rebuild/2008-06/layout/client/rendering/rbxogre/OgreVisualEngine.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/OgreRbxEntityCamera2008.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"

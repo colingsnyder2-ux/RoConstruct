@@ -36,6 +36,7 @@
 #include "CBrowserView.h"
 #include <boost/thread/once.hpp>
 #include <boost/thread/tss.hpp>
+#include <afxtempl.h>
 
 CString applicationBaseUrl();
 
@@ -724,4 +725,9 @@ ThreadLogManager* currentThreadLogManager()
 		threadLogs->reset(manager);
 	}
 	return manager;
+}
+
+void w5_carray_insert(CArray<int, int>& a)
+{
+	a.InsertAt(1, 2, 3);
 }

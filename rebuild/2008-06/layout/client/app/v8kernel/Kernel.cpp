@@ -5,6 +5,7 @@
 #include "util/Profiling.h"
 #include "v8kernel/Kernel2008.h"
 #include "v8kernel/KernelData2008.h"
+#include <vector>
 
 namespace RBX
 {
@@ -392,4 +393,10 @@ namespace RBX
 	{
 		p->~KernelData();
 	}
+}
+
+void w5_use()
+{
+	std::vector<unsigned short> v;
+	v.push_back(1);
 }
