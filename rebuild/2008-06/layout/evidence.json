@@ -24911,15 +24911,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/gui/MapViewFollowCharacter.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004930d0.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_00493590.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidStateDetectClimb.cpp": {
   "source": "rebuild/2008-06/native-classes/Unit_00644c80.cpp",
   "build": {
@@ -25825,20 +25816,6 @@
    "rebuild/2008-06/native-classes/Fn_0056d9b0.cpp",
    "rebuild/2008-06/native-classes/Fn_0056dae0.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/GetDefaults.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_00575ba0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00576f90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00577690.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00578e50.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0057a6c0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0063c430.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007fcdd0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/GlobalsNameConstantsAndStatics.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n276_client_app_unclassified_OneBuildDataZero_dz8_noatl.cpp",
@@ -26782,12 +26759,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/network/G3DArrayHelpersVec4Rect2D.cpp": {
-  "source": "out/one-build/native-extras-src/overlay/UnclassifiedMiscBC.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/network/NetworkCtor.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_0048e5d0.cpp",

@@ -9,50 +9,6 @@
 #include "v8datamodel/Selection.h"
 #include "v8world/World2008.h"
 
-struct ArrayAndFlags
-{
-	unsigned char array[0xc]; // G3D::Array<Vector4>
-	unsigned char flagA;      // +0xc
-	unsigned char flagB;      // +0xd
-};
-
-extern "C" int fn_00574fe0(void* self);
-extern "C" ArrayAndFlags* fn_00577690();
-extern "C" void __fastcall fn_00576f90(void* dst, int unusedEdx, const void* src); // G3D::Array<Vector4>::operator=
-extern "C" void* __fastcall fn_004125d0(void* self, int unusedEdx);                // ServiceProvider::find<Players>
-extern "C" void __fastcall fn_004995d0(void* players, int unusedEdx, ArrayAndFlags* arg);
-extern "C" void __fastcall fn_004930d0(void* player, int unusedEdx, ArrayAndFlags* arg);
-
-extern "C" void __fastcall fn_00578c20(void* self, int unusedEdx, ArrayAndFlags* arg)
-{
-	switch (fn_00574fe0(self))
-	{
-	case 0:
-		if (self)
-		{
-			void* players = fn_004125d0(self, 0);
-			if (players)
-				fn_004995d0(players, 0, arg);
-		}
-		break;
-	case 1:
-	case 2: {
-		void* player = RBX::Network::Players::findLocalPlayer((const RBX::Instance*)self);
-		if (player)
-			fn_004930d0(player, 0, arg);
-		break;
-	}
-	case 3:
-	case 4: {
-		ArrayAndFlags* src = fn_00577690();
-		fn_00576f90(arg, 0, src);
-		arg->flagA = src->flagA;
-		arg->flagB = src->flagB;
-		break;
-	}
-	}
-}
-
 // INFERRED: Static initialization generates the target atexit destructor.
 // removed: prop_SkyRt is initialized by its gated unit.
 

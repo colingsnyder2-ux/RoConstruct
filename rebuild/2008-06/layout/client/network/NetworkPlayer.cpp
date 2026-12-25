@@ -1,5 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/Players.h"
+#include "util/Region2.h"
+#include "util/RunStateOwner.h"
+#include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/TimerService.h"
 #include "humanoid/Humanoid2008.h"
@@ -292,3 +295,57 @@ template void RBX::Notifier<RBX::Network::Player, RBX::Network::CharacterAdded>:
 
 template void RBX::Notifier<RBX::Network::Player, RBX::Network::CharacterRemoving>::raise(
     RBX::Network::CharacterRemoving, RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*) const;
+
+
+namespace RBX
+{
+	namespace Network
+	{
+		// 00489910
+		G3D::Vector4 Player::getClientSimulateRegion() const
+		{
+			return G3D::Vector4((float)clientSimulateLow.x, (float)clientSimulateLow.y,
+			    (float)clientSimulateHigh.x, (float)clientSimulateHigh.y);
+		}
+
+		// 0048b8a0
+		void Player::setRegion(const G3D::Vector4& r, Reflection::BoundProp<G3D::Vector2int16, 1>& low,
+		    Reflection::BoundProp<G3D::Vector2int16, 1>& high)
+		{
+			low.setValue(this, G3D::Vector2int16(r.xy()));
+			high.setValue(this, G3D::Vector2int16(r.zw()));
+		}
+
+		// 004930d0
+		void Player::buildClientRegion(Region2& region)
+		{
+			RunService* rs = ServiceProvider::create<RunService>(this);
+			if (!rs || !character)
+				return;
+			PartInstance* head = Humanoid::getHeadFromCharacter(character.get());
+			if (!head)
+				return;
+			G3D::Vector4 cur = getClientSimulateRegion();
+			float w = cur.z - cur.x;
+			float h = cur.w - cur.y;
+			G3D::Vector2 pos = head->getCoordinateFrame().translation.xz();
+			double scale = rs->physicsDutyCycle();
+			if (scale > 0.3f)
+			{
+				w *= 0.5f;
+				h *= 0.5f;
+			}
+			else if (scale < 0.2f)
+			{
+				w += 2.0f;
+				h += 2.0f;
+			}
+			G3D::Vector2 half(w * 0.5f, h * 0.5f);
+			G3D::Vector2 hi = pos + half;
+			G3D::Vector2 lo = pos - half;
+			G3D::Vector4 r(lo.x, lo.y, hi.x, hi.y);
+			setRegion(r, prop_ClientSimulateLow, prop_ClientSimulateHigh);
+			region.regions.append(r);
+		}
+	}
+}

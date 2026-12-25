@@ -104,19 +104,6 @@ namespace RBX
 using namespace RBX;
 using namespace RBX::Network;
 
-// INFERRED: ABI is cdecl with one Instance* arg (arg read at [esp+0x10] after 3 pushes, plain ret)
-extern "C" int fn_00574fe0(const Instance* context)
-{
-	bool client = Client::clientIsPresent(context, true);
-	bool server = Server::serverIsPresent(context, true);
-	bool hasPlayer = Players::findLocalPlayer(context) != 0;
-	if (server)
-		return 0;
-	if (client)
-		return hasPlayer ? 1 : 2;
-	return hasPlayer ? 3 : 4;
-}
-
 namespace RBX
 {
 	EquationDisplay::EquationDisplay(const std::string& name, const std::string& equation)
