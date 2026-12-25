@@ -72,3 +72,77 @@ namespace RBX
 		const float BrickMesh::bevel = 0.0f;
 	}
 }
+
+#undef OGRE_NONCLIENT_BUILD
+#define NOMINMAX
+
+// inline (tl lane, 12-13): still emitted (map<Lookup> uses it) with identical bytes, now select-any, so the
+// ViewNewBrickMeshBuild2008 inline copy no longer clashes with a nodup copy; this obj links first and keeps the body.
+
+namespace RBX
+{
+	namespace ViewNew
+	{
+		// INFERRED: original global accesses at 009413c0 / 0097275c / 00972758.
+
+		G3D::ReferenceCountedPointer<RenderBase::Mesh> BrickMesh::create(
+		    const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color)
+		{
+			Lookup lookup = {size, surfaceTypes, color};
+			boost::call_once(initCache, cacheFlag);
+			Cache* c = cache;
+			boost::recursive_mutex::scoped_lock lock(c->mutex);
+			Variations& variation = c->meshes[lookup];
+			size_t index = variation.count == 4 ? G3D::iRandom(0, 3) : std::min(3, G3D::iRandom(0, 8));
+			G3D::ReferenceCountedPointer<RenderBase::Mesh> thisMesh = variation.meshes[index];
+			if (thisMesh.isNull())
+			{
+				buildingBevel = false;
+				if (useBevels)
+				{
+					currentBevel = 0.065f;
+					thisMesh = new BrickMesh(size, surfaceTypes, color, 0, 0, 0, 0.0f);
+					currentBevel = 0.0f;
+					buildingBevel = true;
+					dynamic_cast<BrickMesh*>(thisMesh.getPointer())->buildBevel(size, surfaceTypes, color);
+					buildingBevel = false;
+				}
+				else
+				{
+					currentBevel = 0.0f;
+					thisMesh = new BrickMesh(size, surfaceTypes, color, 0, 0, 0, 0.0f);
+				}
+				variation.meshes[index] = thisMesh;
+				variation.count++;
+				if (++c->count % 100 == 0)
+				{
+					G3D::ReferenceCountedPointer<RenderBase::Mesh> keep = variation.meshes[index];
+					releaseUnused();
+				}
+			}
+			return thisMesh;
+		}
+
+		G3D::ReferenceCountedPointer<RenderBase::Mesh> createSpecialBrick(const G3D::Vector3& size,
+		    RenderSurfaceTypes surfaceTypes, BrickColor color, int a, int b, int c, float scale)
+		{
+			G3D::ReferenceCountedPointer<RenderBase::Mesh> result;
+			buildingBevel = false;
+			if (useBevels)
+			{
+				currentBevel = 0.065f;
+				result = new BrickMesh(size, surfaceTypes, color, a, b, c, scale);
+				currentBevel = 0.0f;
+				buildingBevel = true;
+				dynamic_cast<BrickMesh*>(result.getPointer())->buildBevel(size, surfaceTypes, color, a, b, c, scale);
+				buildingBevel = false;
+			}
+			else
+			{
+				currentBevel = 0.0f;
+				result = new BrickMesh(size, surfaceTypes, color, a, b, c, scale);
+			}
+			return result;
+		}
+	}
+}

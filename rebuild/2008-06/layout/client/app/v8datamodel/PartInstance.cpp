@@ -48,6 +48,7 @@
 #include <GetTime.h>
 #include <algorithm>
 #include "util/Object.inl"
+#include "AppDraw/Part.h"
 
 namespace RBX
 {
@@ -1051,3 +1052,22 @@ namespace RBX
 		    Reflection::PropertyDescriptor::STANDARD);
 	}
 }
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<>
+		EnumDesc<Part::PartType>::EnumDesc() : EnumDescriptor("PartType", typeid(Part::PartType))
+		{
+			addPair(Part::BALL_PART, "Ball");
+			addPair(Part::BLOCK_PART, "Block");
+			addPair(Part::CYLINDER_PART, "Cylinder");
+		}
+
+	} // namespace Reflection
+} // namespace RBX
+#pragma float_control(pop)

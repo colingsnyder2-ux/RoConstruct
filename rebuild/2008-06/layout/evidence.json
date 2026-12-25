@@ -5638,31 +5638,6 @@
    "rebuild/2008-06/native-classes/Fn_005b3860.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/rendering/appdraw/PartTypeEnums.cpp": {
-  "source": "rebuild/2008-06/native-classes/PartTypeEnums.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /U_RELEASEASSERT",
-     "// 2008-06 native v8datamodel/Enums.cpp (inactive): Reflection::EnumDesc<Part::PartType>::EnumDesc() 00614e00",
-     "// (registry placeholder func_00614e00), between the IMoving unit (00614be0..00614dfa) and Controller 00614f80.",
-     "// Identity: the stored vftable 00832dc4 is RTTI .?AV?$EnumDesc@W4PartType@Part@RBX@@@Reflection@RBX@@, the",
-     "// EnumDescriptor(name, type_info) ctor 0056c590 gets \"PartType\" 008438d8 and the PartType type_info 0095a8a4, and the",
-     "// Client/App/v8datamodel/Enums.cpp; flags line copied from the sibling EnumDesc unit Camera.cpp)."
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// 00614e00"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/PhysicsService.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world /I{headers}/variants/boost-noinline-shared-destructor"
@@ -9944,7 +9919,8 @@
    "rebuild/2008-06/native-classes/Fn_00576450.cpp",
    "rebuild/2008-06/native-classes/Fn_00557d60.cpp",
    "rebuild/2008-06/native-classes/Fn_00554690.cpp",
-   "rebuild/2008-06/native-classes/Fn_00557780.cpp"
+   "rebuild/2008-06/native-classes/Fn_00557780.cpp",
+   "rebuild/2008-06/native-classes/Native_LocalRefIOHandle.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8tree/Service.cpp": {
@@ -9974,7 +9950,8 @@
    "rebuild/2008-06/gated-sources/layout_trim_Service.cpp",
    "rebuild/2008-06/native-classes/ServiceProviderChildHandlers.cpp",
    "rebuild/2008-06/native-classes/ServiceProviderMembers.cpp",
-   "rebuild/2008-06/native-classes/AppUnit480_2008Player.cpp"
+   "rebuild/2008-06/native-classes/AppUnit480_2008Player.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005d2670.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8tree/Verb.cpp": {
@@ -11909,7 +11886,15 @@
  "rebuild/2008-06/layout/client/win/LDrawParser.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/LDrawParser.cpp",
-   "rebuild/2008-06/native-classes/LDrawParserParse.cpp"
+   "rebuild/2008-06/native-classes/LDrawParserParse.cpp",
+   "rebuild/2008-06/native-classes/LDrawPartWrite.cpp",
+   "rebuild/2008-06/native-classes/LDrawPartColor.cpp",
+   "rebuild/2008-06/native-classes/LDrawPartParent.cpp",
+   "rebuild/2008-06/native-classes/LDrawPartShape.cpp",
+   "rebuild/2008-06/native-classes/Inferred_005e6e90.cpp",
+   "rebuild/2008-06/native-classes/CloneProp_00793b20.cpp",
+   "rebuild/2008-06/native-classes/CloneProp_00793b30.cpp",
+   "rebuild/2008-06/native-classes/LDrawPartTransform.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/variants/std-noinline-ldraw-parse"
@@ -13582,23 +13567,6 @@
   "source": "rebuild/2008-06/gated-sources/layout_trim_DocumentInitialize.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/ElementVector.cpp": {
-  "source": "rebuild/2008-06/native-classes/MeshRecovery_0054c120.cpp",
-  "build": {
-   "flags": "/Od /Oy- /GF /GS- /EHsc /MD /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Oy- /GF /GS- /EHsc /MD /D_MBCS",
-     "// 2008-06 checked vector element access (0054c120): _Pos >= size() calls _invalid_parameter_noinfo through the",
-     "// MSVCR90 import pointer. Element is 12 bytes (three floats), the vector's _Myfirst sits at +0xc.",
-     "// INFERRED: owner type unknown; analog from server donor 0054c120 (S with 12 byte header then first pointer)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/XTPControlButtonDtor.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_007457e0.cpp",
   "build": {
@@ -13792,7 +13760,9 @@
    "rebuild/2008-06/gated-sources/layout_autotrim_client_win_CPropGrid.cpp",
    "rebuild/2008-06/native-classes/CPropGridInstances.cpp",
    "rebuild/2008-06/native-classes/CSettingsPropGridProperties.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_CPropGridRefresh.cpp"
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_CPropGridRefresh.cpp",
+   "rebuild/2008-06/native-classes/CSelectionPropGrid.cpp",
+   "rebuild/2008-06/native-classes/CSelectionPropGridSelection.cpp"
   ]
  },
  "rebuild/2008-06/layout/libraries/scintilla/CScintillaViewPrint.cpp": {
@@ -15421,7 +15391,8 @@
    "rebuild/2008-06/native-classes/RenderBaseMeshMethods2008.cpp",
    "rebuild/2008-06/native-classes/RenderBaseMeshShadowVolume2008.cpp",
    "rebuild/2008-06/native-classes/AppUnit548Mesh.cpp",
-   "rebuild/2008-06/native-classes/W5_od.cpp"
+   "rebuild/2008-06/native-classes/W5_od.cpp",
+   "rebuild/2008-06/native-classes/MeshRecovery_0054c120.cpp"
   ],
   "build": {
    "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
@@ -16044,7 +16015,8 @@
    "rebuild/2008-06/native-classes/ReceiverPartItemCtor.cpp",
    "rebuild/2008-06/native-classes/PhysicsSenderPartItemCtor.cpp",
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_Exact_PhysicsSenderRecovery_004cce00.cpp",
-   "rebuild/2008-06/native-classes/PartInstancePropCtors.cpp"
+   "rebuild/2008-06/native-classes/PartInstancePropCtors.cpp",
+   "rebuild/2008-06/native-classes/PartTypeEnums.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world"
@@ -17498,21 +17470,6 @@
    "rebuild/2008-06/native-classes/BallBlockContactStep.cpp",
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_BlockBlockContact.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/win/LDrawPart.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/LDrawPartWrite.cpp",
-   "rebuild/2008-06/native-classes/LDrawPartColor.cpp",
-   "rebuild/2008-06/native-classes/LDrawPartParent.cpp",
-   "rebuild/2008-06/native-classes/LDrawPartShape.cpp",
-   "rebuild/2008-06/native-classes/Inferred_005e6e90.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_00793b20.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_00793b30.cpp",
-   "rebuild/2008-06/native-classes/LDrawPartTransform.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-ldraw-shape"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8kernel/Triangle.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim3_client_templates_AddrRange_00544000_00545fff.cpp",
@@ -20155,7 +20112,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/rbxview/BrickMesh.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n260_client_rbxview_BrickMesh__brickmesh__BrickMesh.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/brickcache-profile"
   },
@@ -20213,6 +20169,10 @@
      "// INFERRED: helper name from donor; original uses seven-argument factory at 004e54e0."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_n260_client_rbxview_BrickMesh__brickmesh__BrickMesh.cpp",
+   "rebuild/2008-06/native-classes/ViewNewBrickCacheRecovery2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/Fonts.cpp": {
@@ -21079,7 +21039,6 @@
   }
  },
  "rebuild/2008-06/layout/client/rbxview/MaterialFactory.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewMaterialFactory2008.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
@@ -21092,6 +21051,10 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/ViewNewMaterialFactory2008.cpp",
+   "work/native-client/layout/roclib-units/00551730.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/BadCast.cpp": {
@@ -21906,23 +21869,6 @@
    "rebuild/2008-06/native-classes/CDataModelPropGrid.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/win/CSelectionPropGrid.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/CSelectionPropGrid.cpp",
-   "rebuild/2008-06/native-classes/CSelectionPropGridSelection.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/reflection/RefPropDescriptorMethods.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -22467,23 +22413,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/InstanceHandleCtorRefIO.cpp": {
-  "source": "rebuild/2008-06/native-classes/Native_LocalRefIOHandle.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
-     "// STOPGAP (2026-12-01): the layout object client_app_util_ContentProvider.cpp.obj binds Local_RefIO_Handle::Local_RefIO_Handle(Instance*) to boost's",
-     "// counted_time_system::get_time_rep (stale registry name for original 0x618a40, now shared_from<PartInstance>): InstanceHandle writes (RefProp serialization on Run, e.g.",
-     "// Workspace.CurrentCamera) then fault in XmlNameValuePair::setValue. Forward to the real InstanceHandle ctor until layout-compile regenerates ContentProvider.cpp.obj."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/ListClear.cpp": {
   "source": "rebuild/2008-06/native-classes/Fn_00561850.cpp",
   "build": {
@@ -22587,13 +22516,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/CreatePartMaterial.cpp": {
-  "source": "work/native-client/layout/roclib-units/00551730.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModelOnDescendentAdded.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AutoRecover_00578c20.cpp",
@@ -22642,22 +22564,6 @@
      "// (the original calls through the MSVCP90 IAT slot at 0x802468). A link alias made that variable the absolute address 0 => `call [0]`.",
      "// Define the variable for real, pointing at a thunk to the std::string destructor (same mangled name as the extern in the layout unit).",
      "// STOPGAP: caller bytes stay `call [destroyString]`; the callee is the library destructor."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/DoubleValueDefaultValue.cpp": {
-  "source": "rebuild/2008-06/native-classes/Native_DoubleValueDefault.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// Value<double, sDoubleValue>::defaultValue: the layout Value.cpp object references it (fld qword ptr [defaultValue] in the Value<double> constructor)",
-     "// but nothing defined it (abs-0 -> access violation on every NumberValue construction, e.g. the Insert dialog's per-class temp). Zero, like the int/bool/Vector3 defaults."
     ]
    }
   ]
@@ -23070,20 +22976,6 @@
     "line": 100,
     "text": [
      "// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ServiceProviderCreateDebrisService.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_005d2670.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -23853,33 +23745,6 @@
      "// RTTI tables8270c8/827088/8270a8 prove the native three-level hierarchy.",
      "// Native AtomicInt32 imports and weak-list invalidation account for every cleanup call.",
      "// Remaining local storage/FP differences are retained as partial, not exact."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/CreateClothed.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewBrickCacheRecovery2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /I{headers}/variants/brickcache-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// INFERRED: method/global names and constructor argument types, evidenced by original calls.",
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /I{headers}/variants/brickcache-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-    ]
-   },
-   {
-    "line": 20,
-    "text": [
-     "// INFERRED: original global accesses at 009413c0 / 0097275c / 00972758."
-    ]
-   },
-   {
-    "line": 54,
-    "text": [
-     "// INFERRED: helper name from donor; original uses seven-argument factory at 004e54e0."
     ]
    }
   ]
@@ -25301,6 +25166,14 @@
  "rebuild/2008-06/layout/client/rendering/rbxogre/OgreVisualEngine.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/OgreRbxEntityCamera2008.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Value.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/Native_DoubleValueDefault.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"

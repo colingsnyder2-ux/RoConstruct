@@ -998,3 +998,23 @@ template void RBX::Notifier<RBX::RunService, RBX::RunTransition>::raise(
 
 template void RBX::Notifier<RBX::Instance, RBX::DescendantAdded>::raise(
     RBX::DescendantAdded, RBX::Listener<RBX::Instance, RBX::DescendantAdded>*) const;
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
+namespace RBX
+{
+	class Instance;
+
+	struct Local_RefIO_Handle
+	{
+		char d[8];
+		Local_RefIO_Handle(Instance* i);
+	};
+
+	Local_RefIO_Handle::Local_RefIO_Handle(Instance* i)
+	{
+		new (this) InstanceHandle(i);
+	}
+}
+#pragma float_control(pop)

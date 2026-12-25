@@ -413,3 +413,14 @@ RBX::ViewNew::PartChunk::~PartChunk()
 #endif
 
 template RBX::Reflection::Value::Value(const float&);
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
+namespace RBX
+{
+	extern char sDoubleValue[];
+	template<>
+	const double Value<double, sDoubleValue>::defaultValue = 0.0;
+}
+#pragma float_control(pop)
