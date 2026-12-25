@@ -278,7 +278,7 @@ inline bool RBX::ScriptContext::hasState() const
 void CRobloxDoc::handle_454490(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
-	RBX::ScriptContext* context = RBX::ServiceProvider::create<RBX::ScriptContext>(getDataModel().get());
+	RBX::ScriptContext* context = RBX::ServiceProvider::find<RBX::ScriptContext>(getDataModel().get());
 	ui->Enable(context && context->hasState());
 }
 
@@ -286,7 +286,7 @@ void CRobloxDoc::handle_454490(CCmdUI* ui)
 void CRobloxDoc::handle_4547b0(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
-	RBX::ScriptContext* context = RBX::ServiceProvider::create<RBX::ScriptContext>(getDataModel().get());
+	RBX::ScriptContext* context = RBX::ServiceProvider::find<RBX::ScriptContext>(getDataModel().get());
 	if (context && context->allocator)
 	{
 		char text[32];
@@ -318,7 +318,7 @@ void CRobloxDoc::handle_450d90(CCmdUI* ui)
 void CRobloxDoc::handle_454920(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
-	RBX::ScriptContext* context = RBX::ServiceProvider::create<RBX::ScriptContext>(getDataModel().get());
+	RBX::ScriptContext* context = RBX::ServiceProvider::find<RBX::ScriptContext>(getDataModel().get());
 	if (context && context->allocator)
 	{
 		size_t bytes, blocks;
@@ -338,7 +338,7 @@ void CRobloxDoc::handle_454920(CCmdUI* ui)
 void CRobloxDoc::handle_4545d0()
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
-	RBX::ScriptContext* context = RBX::ServiceProvider::create<RBX::ScriptContext>(getDataModel().get());
+	RBX::ScriptContext* context = RBX::ServiceProvider::find<RBX::ScriptContext>(getDataModel().get());
 	if (context && context->allocator)
 	{
 		context->gc();

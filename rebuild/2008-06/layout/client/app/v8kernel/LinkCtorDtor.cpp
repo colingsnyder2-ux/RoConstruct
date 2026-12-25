@@ -35,13 +35,13 @@ namespace RBX
 		return kernelData->bodies.size();
 	}
 
-	// 005faa30
+	// 005faa40
 	int Kernel::numPoints() const
 	{
 		return kernelData->points.size();
 	}
 
-	// 005faa40
+	// 005fa620
 	int Kernel::numConnectors() const
 	{
 		return kernelData->connectors.size();

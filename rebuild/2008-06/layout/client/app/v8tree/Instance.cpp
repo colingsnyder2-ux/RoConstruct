@@ -40,6 +40,13 @@ namespace RBX
 		return NULL;
 	}
 
+	// 0055b360
+	void Instance::promoteChildren()
+	{
+		while (numChildren())
+			getChild(0)->setParent(getParent());
+	}
+
 	void Instance::removeAllChildren()
 	{
 		while (children)

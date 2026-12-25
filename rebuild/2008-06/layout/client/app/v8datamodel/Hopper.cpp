@@ -147,7 +147,7 @@ namespace RBX
 	void BackpackItem::render2d(Adorn* adorn) // 005d05d0
 	{
 		bool overlay = false;
-		Workspace* workspace = Workspace::findWorkspace(this);
+		Workspace* workspace = ServiceProvider::find<Workspace>(this);
 		if (workspace && workspace->imageServerViewHack)
 			overlay = true;
 		Rect rect = overlay ? Rect(GuiRoot::getCanvasSize()) : getMyRect();
@@ -204,7 +204,7 @@ namespace RBX
 	{
 		if (newProvider)
 		{
-			StarterPackService* starterPack = ServiceProvider::create<StarterPackService>(newProvider);
+			StarterPackService* starterPack = ServiceProvider::find<StarterPackService>(newProvider);
 			while (numChildren() > 0)
 				getChild(0)->setParent(starterPack);
 			setParent(NULL);

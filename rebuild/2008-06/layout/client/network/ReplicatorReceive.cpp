@@ -116,7 +116,7 @@ namespace RBX
 {
 	namespace Network
 	{
-		void Replicator::OnReceive_ID_TIMESTAMP(Packet* packet)
+		void Replicator::receiveData(Packet* packet) // 004b8b60
 		{
 			Profiling::Mark mark(*profileDataIn, false);
 			RakNet::BitStream stream(packet->data, packet->length, false);

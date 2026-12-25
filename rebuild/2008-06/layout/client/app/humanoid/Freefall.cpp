@@ -110,7 +110,7 @@ namespace RBX
 		void Freefall::onComputeForce(float dt)
 		{
 			Balancing::onComputeForce(dt);
-			Body* body = getHumanoid()->getTorsoBody();
+			Body* body = getHumanoid()->getRootBody();
 			if (body)
 			{
 				float torqueY;

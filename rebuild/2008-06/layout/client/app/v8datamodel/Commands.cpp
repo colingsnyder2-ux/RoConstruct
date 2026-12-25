@@ -755,7 +755,7 @@ namespace RBX
 				Instance* child = item->getChild(i);
 				children->push_back(child);
 			}
-			item->removeAllChildren();
+			item->promoteChildren();
 			item->setParent(NULL);
 			*changed = true;
 		}

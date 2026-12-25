@@ -62,14 +62,10 @@ namespace RBX
 		return controllerService ? controllerService->getHardwareDevice() : NULL;
 	}
 
-	// Both keyboard getValue bodies inline UserInputBase::altKeyDown (keyDown RALT 0x133 / LALT 0x134 through the
-	// cached device) and call the out-of-line ctrlKeyDown (0045aec0) on a re-fetched device. The out-of-line
-	// altKeyDown copy 005ca390 of this unit shows altKeyDown was an inline header member in 2008, while the core
-	// util/UserInputBase.h declares it out of line (proposal); this file-local helper copies that inline body.
-	// INFERRED: 005ca390 body (keyDown(0x133) || keyDown(0x134)) and the inlined copies in 005ca500 / 005ca760.
-	static inline bool inlineAltKeyDown(const UserInputBase* device)
+	// 005ca390: header inline in the original (inlined in both keyboard getValue bodies, out of line for onEvent)
+	inline bool UserInputBase::altKeyDown() const
 	{
-		return device->keyDown(SDLK_RALT) || device->keyDown(SDLK_LALT);
+		return keyDown(SDLK_RALT) || keyDown(SDLK_LALT);
 	}
 
 	// 005ca500
@@ -97,7 +93,7 @@ namespace RBX
 			break;
 		}
 
-		if (inlineAltKeyDown(hardware))
+		if (hardware->altKeyDown())
 			return 0.0f;
 		if (getHardwareDevice()->ctrlKeyDown())
 			return 0.0f;
@@ -145,7 +141,7 @@ namespace RBX
 			break;
 		}
 
-		if (inlineAltKeyDown(hardware))
+		if (hardware->altKeyDown())
 			return 0.0f;
 		if (getHardwareDevice()->ctrlKeyDown())
 			return 0.0f;
@@ -348,7 +344,7 @@ namespace RBX
 		ModelInstance* character = Network::Players::findLocalCharacter(controlled);
 		if (controlled == character)
 			humanoid = Humanoid::modelIsCharacter(character);
-		Workspace* workspace = Workspace::findWorkspace(character);
+		Workspace* workspace = ServiceProvider::find<Workspace>(character);
 		if (hardware && humanoid && workspace)
 		{
 			Camera* camera = workspace->getCamera();
@@ -394,7 +390,7 @@ namespace RBX
 				humanoid->setSit(false);
 				humanoid->setJump(true);
 			}
-			hardware->ctrlKeyDown();
+			hardware->altKeyDown();
 		}
 	}
 

@@ -24,6 +24,12 @@ namespace RBX
 		return Math::isNanInfDenorm(v.x) || Math::isNanInfDenorm(v.y) || Math::isNanInfDenorm(v.z);
 	}
 
+	bool Math::isInvalidVector3(const G3D::Vector3& v) // 005dd8b0
+	{
+		return Math::isNanInfDenorm(v.x) || Math::isDenormal(v.x) || Math::isNanInfDenorm(v.y) || Math::isDenormal(v.y) ||
+		       Math::isNanInfDenorm(v.z) || Math::isDenormal(v.z);
+	}
+
 	bool Math::fixDenorm(G3D::Vector3& v) // 005dd940
 	{
 		bool fixed = false;

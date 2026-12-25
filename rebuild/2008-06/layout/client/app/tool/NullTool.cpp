@@ -41,7 +41,7 @@ namespace RBX
 
 	void NewNullTool::onMouseIdle(const UIEvent& event)
 	{
-		PartInstance* part = getUnlockedPartByLocalCharacter(event, waypoint);
+		PartInstance* part = getPartByLocalCharacter(event, waypoint);
 		bool clickable = ClickDetector::isClickable(part, distanceFromCharacter(waypoint), false);
 		if (part)
 		{
@@ -61,7 +61,7 @@ namespace RBX
 
 	void NewNullTool::onMouseHover(const UIEvent& event)
 	{
-		PartInstance* part = getUnlockedPartByLocalCharacter(event, waypoint);
+		PartInstance* part = getPartByLocalCharacter(event, waypoint);
 		bool clickable = ClickDetector::isClickable(part, distanceFromCharacter(waypoint), false);
 		if (part)
 		{
@@ -85,7 +85,7 @@ namespace RBX
 	MouseCommand* NewNullTool::onMouseDown(const UIEvent& event)
 	{
 		G3D::Vector3 point;
-		PartInstance* part = getUnlockedPartByLocalCharacter(event, point);
+		PartInstance* part = getPartByLocalCharacter(event, point);
 		if (ClickDetector::isClickable(part, distanceFromCharacter(point), true))
 			return this;
 		if (part && characterCanReach(point) && !isLocalHeadHidden())

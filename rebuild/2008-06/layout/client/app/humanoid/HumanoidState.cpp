@@ -14,6 +14,7 @@
 #include "humanoid/HumanoidStates3.h"
 #include "v8world/ContactManager2008.h" // onFloorStep 006444f0: intersectingOthers 0060d630 (engine-world header)
 #include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/BodyMovers.h"
 #include "v8datamodel/GameSettings.h"
 #include "Replicator.h"
 
@@ -259,7 +260,7 @@ namespace RBX
 
 bool RBX::HUMAN::HumanoidState::hasCharacterPart() const
 {
-	return RBX::Humanoid::getCharacterFromHumanoid(humanoid)->findFirstChildOfType<RBX::PartInstance>() != NULL;
+	return RBX::Humanoid::getCharacterFromHumanoid(humanoid)->findFirstDescendantOfType<RBX::BodyMover>() != NULL;
 }
 
 #define NATIVE_HUMANOID2008_DONOR_CONNECTOR

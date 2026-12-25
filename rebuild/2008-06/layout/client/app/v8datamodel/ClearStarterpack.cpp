@@ -22,7 +22,7 @@ namespace RBX
 		if (dataModel)
 		{
 			StarterPackService* starter =
-			    ServiceProvider::create<StarterPackService>(static_cast<const ServiceProvider*>(dataModel));
+			    ServiceProvider::find<StarterPackService>(static_cast<const ServiceProvider*>(dataModel));
 			if (starter)
 				return starter->numChildren() > 0;
 		}
@@ -33,7 +33,7 @@ namespace RBX
 	{
 		checkRunPermissions(dataModel);
 		StarterPackService* starter =
-		    ServiceProvider::create<StarterPackService>(static_cast<const ServiceProvider*>(dataModel));
+		    ServiceProvider::find<StarterPackService>(static_cast<const ServiceProvider*>(dataModel));
 		if (starter)
 			starter->removeAllChildren();
 	}

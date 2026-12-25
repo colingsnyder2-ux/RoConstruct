@@ -722,7 +722,7 @@ namespace RBX
 {
 template<class Tool, class Base> void TToolVerb<Tool, Base>::doIt(IDataState*)
 {
-    if (isChecked()) this->dataModel->getWorkspace()->setDefaultMouseCommand();
+    if (isChecked()) this->dataModel->getWorkspace()->setNullMouseCommand();
     else this->dataModel->getWorkspace()->setMouseCommand(newMouseCommand());
 }
 

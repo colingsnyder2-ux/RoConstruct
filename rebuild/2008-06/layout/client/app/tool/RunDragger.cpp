@@ -300,11 +300,10 @@ namespace RBX
 	// 0066dc80
 	void RunDragger::smartPtrHackPost()
 	{
-		boost::shared_ptr<PartInstance> value = snapPart.lock();
-		if (PartInstance::nonNullInWorkspace(value))
-			snapInfo.snap = value->getPrimitive();
+		if (snapInfo.snap)
+			snapPart = shared_from(PartInstance::fromPrimitive(snapInfo.snap));
 		else
-			snapInfo.snap = NULL;
+			snapPart.reset();
 	}
 
 	// 0066d4f0

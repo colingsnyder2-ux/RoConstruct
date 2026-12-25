@@ -24,6 +24,22 @@ namespace RBX
 			ID_REQUEST_MARKER = 0x4f
 		};
 
+		// 004abc00
+		PluginReceiveResult Replicator::OnReceive_ID_TIMESTAMP(Packet* packet)
+		{
+			RakNet::BitStream bitStream(packet->data, packet->length, false);
+			bitStream.IgnoreBits(8);
+			int timeStamp;
+			bitStream >> timeStamp;
+			unsigned char id;
+			bitStream >> id;
+			if (id != 0x50) // physics packet
+				return RR_CONTINUE_PROCESSING;
+			Profiling::Mark mark(*profilePhysicsIn, false);
+			physicsReceiver->receivePacket(bitStream, timeStamp);
+			return RR_STOP_PROCESSING_AND_DEALLOCATE;
+		}
+
 		PluginReceiveResult Replicator::OnReceive(RakPeerInterface* peer, Packet* packet)
 		{
 			if (packet->systemAddress == remotePlayerId)

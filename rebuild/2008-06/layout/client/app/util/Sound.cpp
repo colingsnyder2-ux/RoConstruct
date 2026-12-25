@@ -542,7 +542,7 @@ bool toFmodVector(const G3D::Vector3& src, FMOD_VECTOR& dst)
 	if (Math::isDenormal(filter.z))
 		filter.z = 0.0f;
 
-	if (Math::isNanInfDenormVector3(filter))
+	if (Math::isInvalidVector3(filter))
 		return false;
 
 	filter = filter.clamp(-5000.0f, 5000.0f);
