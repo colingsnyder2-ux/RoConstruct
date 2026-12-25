@@ -186,3 +186,16 @@ namespace RBX
 	template DescribedCreatable<Soundscape::SoundChannel, Instance, Soundscape::sSoundChannel>::DescribedCreatable();
 	template DescribedCreatable<StockSound, Soundscape::SoundChannel, sStockSound>::DescribedCreatable();
 }
+
+SoundServiceStatsItem::SoundServiceStatsItem(const RBX::Soundscape::SoundService* service)
+    : service(service),
+      currentalloced(0),
+      maxalloced(0)
+{
+	setName("Sound");
+	createBoundMemChildItem("Current", currentalloced);
+	createBoundMemChildItem("Max", maxalloced);
+	createBoundChildItem("# Sounds", numSounds);
+	createBoundChildItem("# Unused", numUnusedSounds);
+}
+

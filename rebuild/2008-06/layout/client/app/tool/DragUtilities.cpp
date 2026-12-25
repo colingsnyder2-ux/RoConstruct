@@ -194,3 +194,19 @@ namespace RBX
 
 template class std::_Vector_const_iterator<RBX::Primitive*, std::allocator<RBX::Primitive*> >;
 template class std::_Vector_iterator<RBX::Primitive*, std::allocator<RBX::Primitive*> >;
+
+namespace RBX
+{
+	// 0060e920: the two functions share one body in the shipped code
+	void DragUtilities::pvsToParts(const std::vector<PVInstance*>& pvInstances, std::vector<boost::weak_ptr<PartInstance> >& parts)
+	{
+		for (unsigned int i = 0; i < pvInstances.size(); ++i)
+			PartInstance::findParts(pvInstances[i], parts);
+	}
+
+	void DragUtilities::instancesToParts(const std::vector<Instance*>& instances, std::vector<boost::weak_ptr<PartInstance> >& parts)
+	{
+		for (unsigned int i = 0; i < instances.size(); ++i)
+			PartInstance::findParts(instances[i], parts);
+	}
+}

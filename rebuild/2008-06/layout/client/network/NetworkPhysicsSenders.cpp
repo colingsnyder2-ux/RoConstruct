@@ -27,12 +27,6 @@ namespace RBX
 
 		inline InterpolatingPhysicsReceiver::InterpolatingPhysicsReceiver(Replicator* replicator)
 		    : replicator(replicator)
-#ifdef __EMSCRIPTEN__
-		      ,
-		      clockSynced(false),
-		      clockOffsetMs(0),
-		      clockSamples(0)
-#endif
 		{
 		}
 	}

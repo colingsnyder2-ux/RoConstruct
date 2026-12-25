@@ -1,4 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "v8datamodel/ClickDetector.h"
 #include "tool/NullTool.h"
 #include "v8datamodel/UserController.h"
 #include "Network/Players.h"
@@ -37,12 +38,11 @@ namespace RBX
 		return false;
 	}
 
-	bool queryClickDetectors(PartInstance*, float, bool);
 
 	void NewNullTool::onMouseIdle(const UIEvent& event)
 	{
 		PartInstance* part = getUnlockedPartByLocalCharacter(event, waypoint);
-		bool clickable = queryClickDetectors(part, distanceFromCharacter(waypoint), false);
+		bool clickable = ClickDetector::isClickable(part, distanceFromCharacter(waypoint), false);
 		if (part)
 		{
 			if (clickable)
@@ -62,7 +62,7 @@ namespace RBX
 	void NewNullTool::onMouseHover(const UIEvent& event)
 	{
 		PartInstance* part = getUnlockedPartByLocalCharacter(event, waypoint);
-		bool clickable = queryClickDetectors(part, distanceFromCharacter(waypoint), false);
+		bool clickable = ClickDetector::isClickable(part, distanceFromCharacter(waypoint), false);
 		if (part)
 		{
 			if (clickable)
@@ -86,7 +86,7 @@ namespace RBX
 	{
 		G3D::Vector3 point;
 		PartInstance* part = getUnlockedPartByLocalCharacter(event, point);
-		if (queryClickDetectors(part, distanceFromCharacter(point), true))
+		if (ClickDetector::isClickable(part, distanceFromCharacter(point), true))
 			return this;
 		if (part && characterCanReach(point) && !isLocalHeadHidden())
 		{

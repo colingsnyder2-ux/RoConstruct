@@ -995,3 +995,13 @@ namespace RBX
 	    &DataModel::httpPost, "HttpPost", "url", "data", "synchronous", false,
 	    (Reflection::FunctionDescriptor::Security)4);
 }
+
+namespace RBX
+{
+	double RunService::getIdleCpuPercent() const
+	{
+		double idle = 1.0 - (1.0 / framePeriod) * (unknown0x1d8 + unknown0x1d0 + unknown0x1c8);
+		return std::max(0.0, idle) * 100.0;
+	}
+}
+

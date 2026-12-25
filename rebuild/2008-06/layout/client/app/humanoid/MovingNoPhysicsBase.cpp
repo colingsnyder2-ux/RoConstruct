@@ -5,6 +5,7 @@
 #include "humanoid/HumanoidStates3.h"
 #define NATIVE_HUMANOID2008_DONOR_CONNECTOR
 #include "humanoid/Humanoid2008.h"
+#include "util/Math.h"
 #include "v8datamodel/PhysicsService.h"
 #include "v8world/SimJobStage2008.h" // SimJobStage::removeSimJob 0064d1f0 (MovingNoPhysicsBase::release 0066ed50)
 
@@ -95,6 +96,43 @@ namespace RBX
 				humanoid->getWorld()->getSimJobStage().addSimJob(this);
 			}
 			Humanoid::event_Running.fire(humanoid, 0.0f);
+		}
+
+		void MovingNoPhysicsBase::onStep(float dt, Controller* controller) // 0066f2c0
+		{
+			Primitive* body = getHumanoid()->getTorsoPrimitive();
+			if (!body)
+				return;
+			Velocity floor = getFloorVelocity(dt);
+			G3D::Vector3 desired = computeWalkVelocity();
+			float base = getDesiredAltitude() - 0.1f;
+			G3D::Vector3 velocity = desired + floor.linear;
+			float difference = base - frame.translation.y;
+			if (fabs(difference) > 0.025f)
+				velocity.y += Math::sign(difference);
+			frame.translation += dt * velocity;
+			if (getHumanoid()->getStrafe())
+			{
+				float rate = getHumanoid()->getWalkRotationalVelocity() * 16.0f;
+				Math::rotateAboutYLocal(frame, rate * dt);
+			}
+			else if (desired.xz() != G3D::Vector2(0.0f, 0.0f))
+			{
+				Humanoid* humanoid = getHumanoid();
+				float desiredHeading = Math::getHeading(velocity);
+				float currentHeading = humanoid->getTorsoHeading();
+				float rate = Math::radWrap(desiredHeading - currentHeading) * 8.0f;
+				Math::rotateAboutYLocal(frame, rate * dt);
+			}
+			body->setCoordinateFrame(frame);
+			if (!velocity.isZero())
+				body->setVelocity(Velocity(velocity));
+			if (speedSettled())
+			{
+				Humanoid* humanoid = getHumanoid();
+				Humanoid::event_Running.fire(humanoid, desired.length());
+			}
+			applyFloorImpulse(dt);
 		}
 
 		void MovingNoPhysicsBase::onTorsoAncestryChanged()

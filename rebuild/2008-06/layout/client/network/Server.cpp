@@ -82,22 +82,7 @@ namespace RBX
 			}
 
 			default:
-#ifndef __EMSCRIPTEN__
 				return Replicator::OnReceive(peer, packet);
-#else
-				// BROWSER DEVIATION: a malformed packet used to crash the whole server
-				// (reportNullBinding's intentional null write). Drop this connection only.
-				try
-				{
-					return Replicator::OnReceive(peer, packet);
-				}
-				catch (std::exception& e)
-				{
-					StandardOut::singleton()->print(
-					    MESSAGE_ERROR, "Replicator::ClientProxy::OnReceive packet %d: %s", packet->data[0], e.what());
-					return RR_STOP_PROCESSING_AND_DEALLOCATE;
-				}
-#endif
 			}
 		}
 	}
