@@ -36,7 +36,9 @@ def main(tag, out):
         a, b = todo.pop()
         if pair.get(a) == b: continue
         k = bisect.bisect(starts, a); n = min((starts[k] if k < len(starts) else ours[3]) - a, 0x4000)
-        x, y = dis(ours, a, n), dis(orig, b, n)
+        x = dis(ours, a, n); t = [int(h, 16) - a for i in x for h in re.findall(r'\+ 0x([0-9a-f]+)\]', i[1]) if a < int(h, 16) < a + n]
+        if t: n = min(t); x = dis(ours, a, n)      # switch tables behind the code are data
+        y = dis(orig, b, n)
         while x and x[-1][0] in ('int3', 'nop'): x.pop()
         y = y[:len(x)]; refs = []
         ok = len(x) == len(y) and all(p[0] == q[0] and HEX.sub('@', p[1]) == HEX.sub('@', q[1]) for p, q in zip(x, y))
