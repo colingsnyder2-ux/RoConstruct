@@ -166,6 +166,7 @@ namespace RBX
 		public:
 			void buildClientRegion(Region2& region);                                  // 004995d0
 			void addClientRegion(boost::shared_ptr<Instance> child, Region2& region); // 004974f0
+			static int getGameMode(const Instance* context);                          // 00574fe0
 			static Player* getPlayerFromCharacter(Instance* character);               // donor declaration; 2008 body not located
 			static ModelInstance* findLocalCharacter(const Instance* context);        // 0049aca0
 			static Player* findLocalPlayer(const Instance* context);                  // inlined into 0049aca0

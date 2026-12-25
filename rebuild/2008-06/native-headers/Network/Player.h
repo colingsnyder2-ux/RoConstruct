@@ -29,10 +29,16 @@
 
 struct NativeNetworkPlayerLayout;
 
+namespace G3D
+{
+	class Vector4;
+}
+
 namespace RBX
 {
 	class ModelInstance;
 	class Rect;
+	class Region2;
 	class Backpack;
 
 	namespace Network
@@ -156,8 +162,9 @@ namespace RBX
 				prop_SuperSafeChat.setValue(this, value);
 			}
 			Backpack* getPlayerBackpack() const;                      // donor declaration (used by native ClearBackpack.cpp); 2008 body not located
-			Rect getClientSimulateRegion() const;                     // 00489910
-			void setClientSimulateRegion(const Rect& value);          // 0048b8a0
+			G3D::Vector4 getClientSimulateRegion() const;             // 00489910
+			void setRegion(const G3D::Vector4& value, Reflection::BoundProp<G3D::Vector2int16, 1>& low, Reflection::BoundProp<G3D::Vector2int16, 1>& high); // 0048b8a0
+			void buildClientRegion(Region2& region);                  // 004930d0
 			void loadCharacter(bool inGame);                          // 004957a0
 			void removeCharacter();                                   // 004947b0
 			void rebuildBackpack();                                   // 004925c0

@@ -140,6 +140,7 @@ namespace RBX
 		double frameRate() const { return stopwatch.smoothFPS(); }
 		double getIdleCpuPercent() const;   // INFERRED: 00575690
 		double dutyCycle() const { return (unknown0x1d8 + unknown0x1d0 + unknown0x1c8) * (1.0 / framePeriod); }
+		double physicsDutyCycle() const { return (double)(1.0f / framePeriod) * unknown0x1c8; }
 		// INFERRED: 005a0090/005a00b0/005a00d0 are the RunService CPU-percent callbacks bound by the
 		// WorkspaceStatsItem constructor 005a5c90 ("Physics CPU %" / "Render CPU %" / "Ui CPU %"; see
 		// work/big-mining-2008-20261020/workspace-stats-native-constructor-contract.json). Each is a

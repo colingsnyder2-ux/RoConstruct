@@ -13,5 +13,7 @@ namespace RBX
 		bool infinite;                    // +0x0d
 
 		Region2() : invert(false), infinite(true) {}
+
+		static const Region2& getInfinite(); // 00577690
 	};
 }
