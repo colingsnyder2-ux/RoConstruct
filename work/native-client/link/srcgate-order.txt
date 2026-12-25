@@ -100,7 +100,6 @@ client_win_DxUserInput.cpp.obj
 client_rendering_rbxogre_RenderSceneRender.cpp.obj
 client_rendering_rbxogre_OgreVisualEngine.cpp.obj
 client_app_v8world_Contact.cpp.obj
-client_rendering_renderlib_RenderBaseMeshLevelSubMesh.cpp.obj
 client_network_raknet30_source_RakPeer.cpp.obj
 client_rendering_g3d_glg3dcpp_Win32Window.cpp.obj
 client_app_v8world_Intersects.cpp.obj
