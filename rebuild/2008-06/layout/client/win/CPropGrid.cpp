@@ -7,6 +7,7 @@
 #include "v8datamodel/DataModel.h"
 #include "CSelectionPropGrid.h"
 #include "v8datamodel/Selection.h"
+#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
 
 void CPropGrid::addProperty(
     const RBX::Reflection::ClassDescriptor* descriptor, const RBX::Reflection::PropertyDescriptor* property)
@@ -236,4 +237,40 @@ template class std::_Vector_iterator<RBX::Listener<RBX::Selection, RBX::Selectio
     std::allocator<RBX::Listener<RBX::Selection, RBX::SelectionChanged>*> >;
 template class std::vector<RBX::Listener<RBX::Selection, RBX::SelectionChanged>*,
     std::allocator<RBX::Listener<RBX::Selection, RBX::SelectionChanged>*> >;
+#pragma float_control(pop)
+
+#pragma float_control(precise, on, push)
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
+namespace
+{
+	typedef CLuaHtmlView::Binder Binder;
+	typedef CLuaHtmlView::Binder::PropBinding PropBinding;
+	typedef RBX::Reflection::PropertyDescriptor PropertyDescriptor;
+
+	typedef boost::_bi::bind_t<bool, boost::_mfi::mf0<bool, Binder>, boost::_bi::list1<boost::_bi::value<Binder*> > >
+	    OnChangeCall;
+	typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, Binder>,
+	    boost::_bi::list1<boost::_bi::value<boost::shared_ptr<Binder> > > >
+	    UpdateCall;
+	typedef boost::_bi::bind_t<void, void (*)(const PropertyDescriptor*, const PropertyDescriptor&, Binder*),
+	    boost::_bi::list3<boost::arg<1>, boost::reference_wrapper<const PropertyDescriptor>,
+	        boost::_bi::value<Binder*> > >
+	    PropertyChangedCall;
+	typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, PropBinding, const std::string*>,
+	    boost::_bi::list2<boost::arg<1>, boost::_bi::value<std::string*> > >
+	    SetValueCall;
+	typedef std::list<boost::shared_ptr<PropBinding> > Bindings;
+}
+
+void AppUnit428_instantiateFunction0Ctors(const void* onChange, const void* update)
+{
+	boost::function0<bool, std::allocator<boost::function_base> > a(*static_cast<const OnChangeCall*>(onChange));
+	boost::function0<void, std::allocator<boost::function_base> > b(*static_cast<const UpdateCall*>(update));
+}
+
+template boost::slot<boost::function<void(const PropertyDescriptor*)> >::slot(const PropertyChangedCall&);
+template SetValueCall std::for_each(Bindings::iterator, Bindings::iterator, SetValueCall);
+template boost::detail::shared_count::shared_count(PropBinding*);
+template boost::shared_ptr<Binder>::shared_ptr(Binder*);
 #pragma float_control(pop)
