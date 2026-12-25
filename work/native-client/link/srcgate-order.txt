@@ -193,7 +193,6 @@ client_app_script_ScriptContext_loadfile.cpp.obj
 client_app_script_ThreadRef.cpp.obj
 client_app_script_SpCountedImplPdRotateMethods.cpp.obj
 client_app_script_ScriptEvent.cpp.obj
-client_app_script_GetVersion.cpp.obj
 client_app_tool_AxisMoveTool.cpp.obj
 client_app_tool_CloneTool.cpp.obj
 client_app_tool_DragTool.cpp.obj
@@ -215,13 +214,11 @@ libraries_mfc_atl_atlmfc_src_atl_AtlThrowImpl.cpp.obj
 client_rendering_rbxogre_AdornRbxGfxShapes.cpp.obj
 client_win_DHTMLWindowMethods.cpp.obj
 client_app_v8datamodel_RootInstance.cpp.obj
-client_app_tool_NamedMouseCommandGetName.cpp.obj
 client_app_v8world_AssemblyAnchored.cpp.obj
 client_app_v8world_Bdc0SpatialHashDtor.cpp.obj
 libraries_boost_libs_regex_src_cpp_regex_traits.cpp.obj
 libraries_boost_libs_date_time_src_gregorian_greg_month.cpp.obj
 libraries_boost_libs_filesystem_src_operations.cpp.obj
-client_win_CAppGuids.cpp.obj
 client_win_CMainFrameIcons.cpp.obj
 client_win_CObjectBrowserOnSize.cpp.obj
 client_app_v8tree_CRenderSettingsSingletonState.cpp.obj
@@ -266,17 +263,13 @@ client_app_util_Handle.cpp.obj
 client_app_v8tree_InstanceRaisePropertyChanged.cpp.obj
 client_app_v8datamodel_LaneDummy.cpp.obj
 client_app_util_StandardOut.cpp.obj
-client_network_PlayersAbuseReport.cpp.obj
 libraries_crt_LocaleId.cpp.obj
 client_win_LogArchive.cpp.obj
 client_app_util_LogPropertyLine.cpp.obj
 client_rendering_g3d_g3dcpp_Lookup.cpp.obj
 client_app_v8datamodel_LuaPush.cpp.obj
 client_app_util_FileVersionInfo.cpp.obj
-client_app_v8datamodel_NamMapDtor.cpp.obj
-client_win_AppStartupState.cpp.obj
 client_app_util_ClassNameStrings.cpp.obj
-client_win_CrashReportState.cpp.obj
 client_app_v8datamodel_DoubleValueDefaultValue.cpp.obj
 client_app_util_InstanceHandleCtorRefIO.cpp.obj
 client_app_v8datamodel_GlobalsStringTables.cpp.obj
@@ -571,7 +564,6 @@ client_network_FunctorManagerManagerManage.cpp.obj
 client_app_reflection_ReflectedTupleCall.cpp.obj
 client_network_LoginRenewer.cpp.obj
 client_network_Msvcp90Inf.cpp.obj
-client_network_NetworkAPI.cpp.obj
 client_network_API.cpp.obj
 client_network_NetworkCharacterEventsV3.cpp.obj
 client_network_NetworkSettings.cpp.obj
@@ -608,7 +600,6 @@ client_network_raknet30_source_SystemAddressList.cpp.obj
 client_network_raknet30_source_ds_huffmanencodingtree.cpp.obj
 libraries_boost_libs_regex_src_instances.cpp.obj
 client_rbxview_BrickMesh.cpp.obj
-client_rbxview_ClassStaticsView.cpp.obj
 client_rbxview_FileMesh.cpp.obj
 client_rbxview_PBBMesh.cpp.obj
 client_rbxview_Part.cpp.obj
@@ -723,7 +714,6 @@ client_rendering_renderlib_ContainerHelpers.cpp.obj
 client_rendering_renderlib_VARAreaRef.cpp.obj
 client_app_v8datamodel_OgreQuaternionMethods.cpp.obj
 client_win_LDrawPart.cpp.obj
-client_rendering_rbxogre_OgreGeometryContext.cpp.obj
 client_app_v8datamodel_StdMapInstancePtrHistoryItem.cpp.obj
 client_app_v8kernel_Triangle.cpp.obj
 client_win_ActiveDocView.cpp.obj
