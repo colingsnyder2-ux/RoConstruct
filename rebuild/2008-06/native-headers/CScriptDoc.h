@@ -16,4 +16,5 @@ class CScriptDoc : public CNullDoc {
     DECLARE_DYNCREATE(CScriptDoc)
 public:
     boost::shared_ptr<RBX::Script> script;   // +0x54
+    void setScript(boost::shared_ptr<RBX::Script> value);   // 0044a9c0 (name INFERRED: CScriptEditor::setScript 00465260 is the view side)
 };

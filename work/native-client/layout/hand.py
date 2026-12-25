@@ -45,7 +45,7 @@ def attempt(p, s):
     fold.copies('')
     for x in O.strong():
         if N(x) not in fold.LIVE: continue      # the link drops it: nobody calls it
-        ys = finish.find(m, x) or [y for y in m.defs if y == x]
+        ys = [y for y in m.defs if y == x] or finish.find(m, x)
         if not ys: msg.append('not emitted ' + x); bad += 1; continue
         a, b = trysrc.body(O, x), trysrc.body(m, ys[0])
         if a[0] != b[0]:

@@ -25,6 +25,8 @@ public:
     static RBX::worker_thread::work_result upload(boost::shared_ptr<data>); // 0041d760
 };
 
+namespace RBX { class Script; }
+
 // No DECLARE_DYNAMIC: original vtable 00816a64 slot 0 is the imported CWinApp::GetRuntimeClass (mfc90 #3659); 0044d440 is GetMessageMap. Constructor 0044c3d0:
 // CWinApp(NULL) (sizeof 0xa4), MainLogManager("Roblox") at +0xa4, std::string at +0xf0,
 // scoped_ptr<ErrorUploader> at +0x10c; vptr 00816a64.
@@ -48,6 +50,7 @@ public:
     BOOL initializeFramework(bool);                // 00449bf0
     void initializeSettings();                     // 0044c760
     void initializeEmptyDocument();                // 0044a2c0
+    void openScript(boost::shared_ptr<RBX::Script>); // 0044ae00 (INFERRED name)
     BOOL openFile(std::string);                    // 0044a1f0
     int openFileFailed(std::string);               // 0044a950
     BOOL openFiles(std::vector<std::string>::iterator, std::vector<std::string>::iterator); // 0044d1b0

@@ -34,8 +34,8 @@ def one(home, frags, edit, outd, extra):
     for f in [h, *fs]:
         O = fold.Coff(fold.OBJ / fold.on(f))
         for x in O.strong():
-            if f != h and fold.Coff.norm(x) not in fold.LIVE: continue      # the link drops it: nobody calls the fragment's copy
-            ys = finish.find(m, x) or [y for y in m.defs if y == x]
+            if fold.Coff.norm(x) not in fold.LIVE: continue      # the link drops it: nobody calls the fragment's copy
+            ys = [y for y in m.defs if y == x] or finish.find(m, x)
             if not ys: print('not emitted', x[:120]); bad += 1; continue
             a, b = trysrc.body(O, x), trysrc.body(m, ys[0]); mm[x] = ys[0]
             if a[0] != b[0]:
