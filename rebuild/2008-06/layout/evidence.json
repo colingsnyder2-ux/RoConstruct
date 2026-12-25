@@ -1335,7 +1335,10 @@
    "rebuild/2008-06/native-classes/AutoRecover_007efca0.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_007efce0.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_007efd00.cpp",
-   "work/native-client/one-build-extras/OneBuildLuaBridgeMembers.cpp"
+   "work/native-client/one-build-extras/OneBuildLuaBridgeMembers.cpp",
+   "rebuild/2008-06/gated-sources/layout_n262_client_app_unclassified_LuaBridge2008Instance.cpp",
+   "rebuild/2008-06/native-classes/LuaArguments2008Recovery_005ad380.cpp",
+   "rebuild/2008-06/native-classes/LuaBridgeCallMember.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -4901,7 +4904,8 @@
  "rebuild/2008-06/layout/client/win/MarshalWindow.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/CMarshalWindow.cpp",
-   "rebuild/2008-06/native-classes/MarshalWindowRegistry.cpp"
+   "rebuild/2008-06/native-classes/MarshalWindowRegistry.cpp",
+   "rebuild/2008-06/native-classes/MarshalWindowGlobals.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
@@ -12384,26 +12388,6 @@
   "source": "rebuild/2008-06/native-classes/HttpWinHttp.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/MarshalWindowGlobals.cpp": {
-  "source": "rebuild/2008-06/native-classes/MarshalWindowGlobals.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-    ]
-   },
-   {
-    "line": 10,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModelInitialize.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/dxinput"
@@ -18922,41 +18906,6 @@
      "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/date_time/src/gregorian"
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/LuaBridgeInstance.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// =============================================================================",
-     "// LuaBridge2008Instance.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/LuaBridge2008Instance.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_n262_client_app_unclassified_LuaBridge2008Instance.cpp",
-   "rebuild/2008-06/native-classes/LuaArguments2008Recovery_005ad380.cpp",
-   "rebuild/2008-06/native-classes/LuaBridgeCallMember.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/network/NetworkPlayer.cpp": {
