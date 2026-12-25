@@ -20,6 +20,16 @@
 #include "reflection/reflection.h"
 #include "v8datamodel/JointInstance.h"
 #include "reflection/reflection.inl"
+#include "reflection/property.h"
+#include "humanoid/Humanoid2008.h"
+#include "v8datamodel/Mouse.h"
+#include "Network/Players.h"
+#include "v8datamodel/Feature.h"
+#include "v8datamodel/Workspace.h"
+#include "v8tree/Instance.h"
+#include "v8datamodel/HistoryRecord.h"
+#include <G3D/ReferenceCount.h>
+#include "CRenderSettings.h"
 
 namespace RBX
 {
@@ -240,3 +250,464 @@ namespace RBX
 {
 	template boost::shared_ptr<Object> FactoryProduct<Visit, Instance, sVisit>::Creator::create() const;
 }
+
+// ---- merged from TPDDouble.cpp ----
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<>
+		bool TypedPropertyDescriptor<double>::equalValues(const DescribedBase* a, const DescribedBase* b) const
+		{
+			const double value = getValue(a);
+			return getValue(b) == value;
+		}
+
+		template<>
+		void TypedPropertyDescriptor<double>::writeValue(const DescribedBase* instance, XmlElement* element) const
+		{
+			element->setValue(getValue(instance));
+		}
+
+		template<>
+		void TypedPropertyDescriptor<double>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		{
+			if (!element->isXsiNil())
+			{
+				double value;
+				if (element->getValue(value))
+					getset->setValue(instance, value);
+			}
+		}
+
+		template class TypedPropertyDescriptor<
+		    double>; // emits the in-class equalValues specialization through the vtable
+
+	}
+}
+
+// ---- merged from RefPropDescriptorBatchB.cpp ----
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<typename Class, typename ReturnType>
+		ReturnType* RefPropDescriptor<Class, ReturnType>::getValue(const DescribedBase* object) const
+		{
+			return getset->getValue(object);
+		}
+
+		template<typename Class, typename ReturnType>
+		DescribedBase* RefPropDescriptor<Class, ReturnType>::getRefValue(const DescribedBase* object) const
+		{
+			return getValue(object);
+		}
+
+		template<typename Class, typename ReturnType>
+		void RefPropDescriptor<Class, ReturnType>::assignIDREF(
+		    DescribedBase* instance, const InstanceHandle& handle) const
+		{
+			boost::shared_ptr<Instance> target = handle.getTarget();
+			// INFERRED: static_cast (no pointer adjustment, no RTTI): every instance is identical-code folded with the
+			getset->setValue(instance, static_cast<ReturnType*>(target.get()));
+		}
+
+#define INSTANTIATE(C, R)                                                                                              \
+	template DescribedBase* RefPropDescriptor<C, R>::getRefValue(const DescribedBase*) const;                          \
+	template void RefPropDescriptor<C, R>::assignIDREF(DescribedBase*, const InstanceHandle&) const;
+		INSTANTIATE(AutoJoint, PartInstance)
+		INSTANTIATE(Camera, Instance)
+		INSTANTIATE(Humanoid, PartInstance)
+		INSTANTIATE(ModelInstance, PartInstance)
+		INSTANTIATE(Mouse, PartInstance)
+		INSTANTIATE(ObjectValue, Instance)
+		INSTANTIATE(Network::Player, ModelInstance)
+		INSTANTIATE(Network::Players, Network::Player)
+		INSTANTIATE(Rocket, PartInstance)
+		INSTANTIATE(VelocityMotor, Hole)
+		INSTANTIATE(Workspace, Camera)
+#undef INSTANTIATE
+	}
+}
+
+// ---- merged from StdMapInstancePtrHistoryItem.cpp ----
+// INFERRED: no class headers were provided, so the layout is reconstructed from the disassembly offsets.
+// Unwind state numbers and exact byte output have not been checked against the original.
+
+struct type_info;
+
+struct GraphicsModeDesc
+{
+	void* vtbl;          // 0x00 (set after the EnumDescriptor base ctor)
+	char base[0x2c];     // EnumDescriptor base remainder
+	char mapA[0x20];     // 0x30 std::map-like tree
+	char mapB[0x20];     // 0x50 std::map-like tree
+	char lists[5][0x18]; // 0x70, 0x88, 0xa0, 0xb8, 0xd0
+};
+
+extern "C" void __fastcall fn_0056c590(void* self, int unusedEdx, const char* name, const type_info* ti);
+extern "C" void __fastcall fn_00446110(void* self, int unusedEdx, char* a, char* b);
+extern "C" void __fastcall fn_0064d530(void* self, int unusedEdx, int value, const char* name);
+
+extern "C" char g_00815ed4[];          // vtable
+extern "C" const type_info g_00931434; // INFERRED: typeid(GraphicsMode)
+
+// INFERRED: 5 small list-like members, each with a 4-byte sentinel node pointing back at the owner
+static inline void initList(char* p)
+{
+	int* node = (int*)::operator new(4);
+	int* head;
+	if (node != 0)
+	{
+		*node = (int)p;
+		head = node;
+	}
+	else
+	{
+		head = 0;
+	}
+	int* L = (int*)p;
+	L[0] = (int)head;
+	L[3] = 0;
+	L[4] = 0;
+	L[5] = 0;
+}
+
+extern "C" GraphicsModeDesc* __fastcall fn_004471e0(GraphicsModeDesc* self, int unusedEdx)
+{
+	char t1, t2;
+	fn_0056c590(self, 0, "GraphicsMode", &g_00931434);
+	self->vtbl = g_00815ed4;
+	fn_00446110(self->mapA, 0, &t2, &t1);
+	fn_00446110(self->mapB, 0, &t2, &t1);
+	for (int i = 0; i < 5; ++i)
+		initList(self->lists[i]);
+	fn_0064d530(self, 0, 1, "Automatic");
+	fn_0064d530(self, 0, 2, "OpenGL stable");
+	fn_0064d530(self, 0, 3, "Direct3D experimental");
+	fn_0064d530(self, 0, 4, "OpenGL experimental");
+	fn_0064d530(self, 0, 5, "No Graphics");
+	return self;
+}
+
+// INFERRED: callee is Ogre::Quaternion(const Radian&, const Vector3&); no native def, declared as fn_ extern.
+// INFERRED: self+0xc holds a pointer to the Radian; self itself is the axis Vector3.
+struct Fn540630Self
+{
+	int pad[3];
+	void* radian; // +0xc
+};
+
+extern "C" void* __fastcall fn_005426f0(void* out, int unusedEdx, void* radian, void* axis);
+
+extern "C" void* __fastcall fn_00540630(Fn540630Self* self, int unusedEdx, void* out)
+{
+	fn_005426f0(out, 0, self->radian, self);
+	return out;
+}
+
+extern "C" int __fastcall fn_00540ed0(void* self, int unusedEdx, int a1);
+
+namespace Wml
+{
+	template<class Real>
+	class ConvexHull2
+	{
+	public:
+		struct SortedVertex
+		{
+			bool operator!=(const SortedVertex& rhs) const;
+		};
+	};
+
+	// INFERRED: operator!= is !(*this == rhs); fn_00540ed0 is operator==.
+	template<>
+	bool ConvexHull2<float>::SortedVertex::operator!=(const SortedVertex& rhs) const
+	{
+		return !(fn_00540ed0((void*)this, 0, (int)&rhs) & 0xFF);
+	}
+}
+
+// INFERRED: mangled name puts the class under PlayerNativeMaterial, not RBX::ViewNew; layout follows 004d7460.
+// INFERRED: self-contained G3D refcount stand-ins; the header chain needs OgreMaterial.h, which is not on the include path.
+extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
+
+namespace PlayerNativeMaterial
+{
+	class MaterialFactory
+	{
+		// INFERRED: pointee type only affects the shared refcount-release code, so one stand-in covers all four.
+		G3D::ReferenceCountedPointer<G3D::ReferenceCountedObject> megaTexture;
+		G3D::ReferenceCountedPointer<G3D::ReferenceCountedObject> surfacesTexture;
+		G3D::ReferenceCountedPointer<G3D::ReferenceCountedObject> fileMeshTexture;
+		G3D::ReferenceCountedPointer<G3D::ReferenceCountedObject> fileMeshMaterial;
+
+	public:
+		~MaterialFactory();
+	};
+
+	MaterialFactory::~MaterialFactory() {}
+}
+
+template class std::_Tree<std::_Tmap_traits<RBX::Instance*, RBX::HistoryItem, std::less<RBX::Instance*>,
+    std::allocator<std::pair<RBX::Instance* const, RBX::HistoryItem> >, 0> >;
+
+// ---- merged from EnumPropDescriptorCRenderSettingsMethods.cpp ----
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::GraphicsMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::GraphicsMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::GraphicsMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::GraphicsMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::GraphicsMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::GraphicsMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::GraphicsMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::GraphicsMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::FrameRateManagerMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::FrameRateManagerMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::FrameRateManagerMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::BevelMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::BevelMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::BevelMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::BevelMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::BevelMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::BevelMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::BevelMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::BevelMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::BevelMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::ShadowMode (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::ShadowMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::ShadowMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::ShadowMode const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::ShadowMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::ShadowMode),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::ShadowMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::ShadowMode (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::ShadowMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AntialiasingMode>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AntialiasingMode (CRenderSettings::*)(),
+    void (CRenderSettings::*)(CRenderSettings::AntialiasingMode const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AASamples (CRenderSettings::*)() const, void (CRenderSettings::*)(CRenderSettings::AASamples),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AASamples (CRenderSettings::*)() const,
+    void (CRenderSettings::*)(CRenderSettings::AASamples const&), RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AASamples (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AASamples),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
+    enum CRenderSettings::AASamples>::EnumPropDescriptor(char const*, char const*,
+    CRenderSettings::AASamples (CRenderSettings::*)(), void (CRenderSettings::*)(CRenderSettings::AASamples const&),
+    RBX::Reflection::PropertyDescriptor::Functionality);
+
+// INFERRED: MSVCR90 import (called via indirect [0x802890]); not declared by the headers used here.
+extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
+
+// INFERRED: this is std::vector<T*>::resize(n, val) with MSVC 2008 checked iterators.
+// Layout: +0 proxy/container, +0xc _Myfirst, +0x10 _Mylast.
+struct VecIter
+{
+	void* proxy;
+	int* ptr;
+};
+
+struct PtrVector
+{
+	void* proxy; // +0
+	int pad[2];  // +4, +8
+	int* first;  // +0xc
+	int* last;   // +0x10
+};
+
+extern "C" int __fastcall fn_004c7a90(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
+// INFERRED: iterator operator+(ptrdiff_t)
+extern "C" VecIter* __fastcall fn_0064a900(VecIter* self, int unusedEdx, VecIter* ret, int n);
+// INFERRED: vector::erase(first, last)
+extern "C" void __fastcall fn_00445dc0(PtrVector* self, int unusedEdx, VecIter* ret, VecIter f, VecIter l);
+
+extern "C" void __fastcall fn_004c7d20(PtrVector* self, int unusedEdx, unsigned int newSize, int val)
+{
+	int* first = self->first;
+	int* last = self->last;
+	unsigned int size = (unsigned int)(last - first);
+
+	if (newSize > size)
+	{
+		if (first > last)
+			_invalid_parameter_noinfo();
+		fn_004c7a90(
+		    self, 0, (int)self->proxy, (int)last, (int)(newSize - (unsigned int)(self->last - self->first)), (int)&val);
+		return;
+	}
+	if (newSize < size)
+	{
+		if (first > last)
+			_invalid_parameter_noinfo();
+		void* proxy = self->proxy;
+		int* b = self->first;
+		if (b > self->last)
+			_invalid_parameter_noinfo();
+		VecIter it;
+		it.proxy = self->proxy;
+		it.ptr = b;
+		VecIter tmp;
+		VecIter* r = fn_0064a900(&it, 0, &tmp, (int)newSize);
+		VecIter lastIt;
+		lastIt.proxy = proxy;
+		lastIt.ptr = last;
+		VecIter out;
+		fn_00445dc0(self, 0, &out, *r, lastIt);
+	}
+}
+
+// INFERRED: boost::multi_index::detail::ordered_index_node_impl::restore (+ inlined link).
+struct Local_004c9930_Node;
+
+struct Local_004c9930_ParentRef
+{
+	unsigned int* r;
+
+	operator Local_004c9930_Node*() const { return (Local_004c9930_Node*)(*r & ~1u); }
+
+	Local_004c9930_ParentRef& operator=(Local_004c9930_Node* p)
+	{
+		*r = (unsigned int)p | (*r & 1u);
+		return *this;
+	}
+};
+
+struct Local_004c9930_Node
+{
+	unsigned int parentcolor_;
+	Local_004c9930_Node* left_;
+	Local_004c9930_Node* right_;
+
+	Local_004c9930_ParentRef parent()
+	{
+		Local_004c9930_ParentRef p;
+		p.r = &parentcolor_;
+		return p;
+	}
+
+	Local_004c9930_Node*& left() { return left_; }
+
+	Local_004c9930_Node*& right() { return right_; }
+};
+
+extern "C" void fn_004c6710(Local_004c9930_Node*& x);
+extern "C" void fn_004c6870(Local_004c9930_Node* x, Local_004c9930_ParentRef root);
+
+static inline void link_node(
+    Local_004c9930_Node* x, bool to_right, Local_004c9930_Node* position, Local_004c9930_Node* header)
+{
+	if (!to_right)
+	{
+		position->left() = x;
+		if (position == header)
+		{
+			header->parent() = x;
+			header->right() = x;
+		}
+		else if (position == header->left())
+		{
+			header->left() = x;
+		}
+	}
+	else
+	{
+		position->right() = x;
+		if (position == header->right())
+		{
+			header->right() = x;
+		}
+	}
+	x->parent() = position;
+	x->left() = 0;
+	x->right() = 0;
+	fn_004c6870(x, header->parent());
+}
+
+extern "C" void fn_004c9930(Local_004c9930_Node* x, Local_004c9930_Node* position, Local_004c9930_Node* header)
+{
+	if (position->left() == 0 || position->left() == header)
+	{
+		link_node(x, false, position, header);
+	}
+	else
+	{
+		fn_004c6710(position);
+		link_node(x, true, position, header);
+	}
+}
+
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::FrameRateManagerMode>;
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::AntialiasingMode>;
+
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::GraphicsMode>;
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::BevelMode>;
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::ShadowMode>;
+template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::AASamples>;

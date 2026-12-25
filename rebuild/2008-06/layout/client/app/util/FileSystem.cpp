@@ -1,6 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <atlpath.h>
 #include "util/FileSystem.h"
+#include "util/NativeContentProvider.h"
 
 namespace ATL
 {
@@ -178,3 +179,20 @@ template class ATL::CPathT<ATL::CStringT<char, ATL::StrTraitATL<char, ATL::ChTra
 template class ATL::CSimpleStringT<char, 0>;
 template class ATL::CStringT<char, ATL::StrTraitATL<char, ATL::ChTraitsCRT<char> > >;
 template class ATL::ChTraitsCRT<char>;
+
+// ---- merged from GuiContentProviderState.cpp ----
+namespace RBX
+{
+	ContentProvider* guiContentProvider = NULL;
+}
+
+// ---- merged from ClassNameStrings.cpp ----
+namespace RBX
+{
+	extern const char sInstance[] = "Instance";
+	extern const char sSelection[];
+	const char sSelection[] = "Selection";
+	extern char sTexture[];
+	extern const char sRunService[];
+	const char sRunService[] = "RunService";
+}

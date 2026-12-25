@@ -6,6 +6,16 @@
 #include "v8datamodel/Seat.h"
 #include "util/RunStateOwner.h"
 #include "reflection/Metadata.h"
+#include "v8datamodel/FlagStand.h"
+#include "v8datamodel/FlagStandService.h"
+#include "humanoid/Humanoid2008.h"
+#include "Network/Players.h"
+#include "reflection/reflection.inl"
+#include "CRenderSettings.h"
+#include "util/SurfaceType.h"
+#include "RenderStatsItem2008/RenderStatsItem2008.h"
+#include "reflection/signal.h"
+#include "G3D/Vector3.h"
 
 namespace RBX
 {
@@ -409,3 +419,495 @@ template class boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string
 template class boost::detail::function::void_function_obj_invoker0<boost::_bi::bind_t<std::string,std::string (__cdecl*)(std::string),boost::_bi::list1<boost::_bi::value<std::string > > >,void>;
 template class RBX::Reflection::BoundFuncDesc<RBX::RunService,void(void),0>;
 template void boost::function0<void, std::allocator<void> >::assign_to<StringBind>(const StringBind&);
+
+// ---- merged from FlagStandAffixFlag.cpp ----
+namespace RBX
+{
+	char sFlagStand[] = "FlagStand"; // 0095be6c (doDeclare 005bf8e0, classDescriptor 005c38f0, constructor setName)
+
+	static Reflection::PropDescriptor<FlagStand, BrickColor> prop_Color("TeamColor", "Data", &FlagStand::getTeamColor,
+	    &FlagStand::setTeamColor, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::SignalDesc<FlagStand, void(boost::shared_ptr<Instance>)> event_FlagCaptured(
+	    "FlagCaptured", "Player");
+
+	BrickColor FlagStand::getTeamColor() const
+	{
+		return teamColor;
+	}
+
+	FlagStand::FlagStand()
+	{
+		setName(sFlagStand);
+	}
+
+	Flag* FlagStand::GetFlag()
+	{
+		Primitive* primitive = getPrimitive();
+
+		for (RigidJoint* current = primitive->getFirstRigid(); current != NULL;
+		    current = primitive->getNextRigid(current))
+		{
+			for (int i = 0; i < 2; i++)
+			{
+				Flag* flag = dynamic_cast<Flag*>(PartInstance::fromPrimitive(current->getPrimitive(i))->getParent());
+				if (flag)
+					return flag;
+			}
+		}
+
+		return NULL;
+	}
+
+	void FlagStand::AffixFlag(Flag* flag)
+	{
+		if (GetFlag())
+			return;
+
+		flag->setParent(getParent());
+		PartInstance* handle = flag->getHandle();
+		if (!handle)
+			return;
+
+		handle->setCoordinateFrame(G3D::CoordinateFrame());
+
+		G3D::Vector3 position = getLocation().translation;
+		position.y += 0.5f;
+		handle->moveToPoint(position);
+		handle->join();
+	}
+
+	void FlagStand::setTeamColor(BrickColor color)
+	{
+		teamColor = color;
+		raisePropertyChanged(PartInstance::prop_Color);
+	}
+
+	// INFERRED: FlagStand.h defines RegisterFlagStand / UnregisterFlagStand inline in the class
+	inline void FlagStandService::RegisterFlagStand(FlagStand* flagStand)
+	{
+		flagStands.push_back(flagStand);
+	}
+
+	inline void FlagStandService::UnregisterFlagStand(FlagStand* flagStand)
+	{
+		flagStands.remove(flagStand);
+	}
+
+	void FlagStand::onEvent_standTouched(boost::shared_ptr<Instance> other)
+	{
+		Instance* character = other->getParent();
+		if (!Humanoid::modelIsCharacter(character))
+			return;
+
+		Flag* flag = character->findFirstChildOfType<Flag>();
+		if (!flag)
+			return;
+
+		Network::Player* player = Network::Players::getPlayerFromCharacter(character);
+		if (!player)
+			return;
+		if (player->getNeutral())
+			return;
+
+		if (player->getTeamColor() == getTeamColor() && flag->getTeamColor() != getTeamColor())
+		{
+			event_FlagCaptured.fire(this, shared_from(player));
+
+			FlagStandService* flagStandService = ServiceProvider::create<FlagStandService>(this);
+			FlagStand* stand = flagStandService->FindClosestEmptyStandForFlag(flag);
+			if (stand)
+				stand->AffixFlag(flag);
+		}
+	}
+
+	void FlagStand::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
+	{
+		if (oldProvider == NULL)
+		{
+			FlagStandService* flagStandService = newProvider ? newProvider->create<FlagStandService>() : NULL;
+			flagStandService->RegisterFlagStand(this);
+
+			standTouched =
+			    PartInstance::event_Touched.connect(this, boost::bind(&FlagStand::onEvent_standTouched, this, _1), 10);
+		}
+
+		if (newProvider == NULL)
+		{
+			FlagStandService* flagStandService = oldProvider ? oldProvider->create<FlagStandService>() : NULL;
+			flagStandService->UnregisterFlagStand(this);
+
+			standTouched.disconnect();
+		}
+	}
+}
+
+template class std::_Vector_const_iterator<RBX::Primitive const*, std::allocator<RBX::Primitive const*> >;
+template class std::_Vector_iterator<RBX::Primitive const*, std::allocator<RBX::Primitive const*> >;
+
+// ---- merged from EnumDescriptorsCRenderSettings.cpp ----
+namespace RBX
+{
+	namespace Reflection
+	{
+		// 00447060
+		template<>
+		EnumDesc<CRenderSettings::AASamples>::EnumDesc()
+		    : EnumDescriptor("AASamples", typeid(CRenderSettings::AASamples))
+		{
+			addPair(CRenderSettings::NONE, "None");
+			addPair(CRenderSettings::AA4, "4");
+			addPair(CRenderSettings::AA8, "8");
+		}
+
+		// 004471e0
+		template<>
+		EnumDesc<CRenderSettings::GraphicsMode>::EnumDesc()
+		    : EnumDescriptor("GraphicsMode", typeid(CRenderSettings::GraphicsMode))
+		{
+			addPair(CRenderSettings::AutoGraphicsMode, "Automatic");
+			addPair(CRenderSettings::Direct3D11, "OpenGL stable");
+			addPair(CRenderSettings::Direct3D9, "Direct3D experimental");
+			addPair(CRenderSettings::OpenGL, "OpenGL experimental");
+			addPair(CRenderSettings::NoGraphics, "No Graphics");
+		}
+
+		// 00447380
+		template<>
+		EnumDesc<CRenderSettings::FrameRateManagerMode>::EnumDesc()
+		    : EnumDescriptor("Framerate Manager", typeid(CRenderSettings::FrameRateManagerMode))
+		{
+			addPair(CRenderSettings::FrameRateManagerAuto, "Automatic");
+			addPair(CRenderSettings::FrameRateManagerOn, "On");
+			addPair(CRenderSettings::FrameRateManagerOff, "Off");
+		}
+
+		// 00447500: Off is added before On.
+		template<>
+		EnumDesc<CRenderSettings::AntialiasingMode>::EnumDesc()
+		    : EnumDescriptor("Antialiasing", typeid(CRenderSettings::AntialiasingMode))
+		{
+			addPair(CRenderSettings::AntialiasingAuto, "Automatic");
+			addPair(CRenderSettings::AntialiasingOff, "Off");
+			addPair(CRenderSettings::AntialiasingOn, "On");
+		}
+
+		// 00447680
+		template<>
+		EnumDesc<CRenderSettings::BevelMode>::EnumDesc() : EnumDescriptor("Bevels", typeid(CRenderSettings::BevelMode))
+		{
+			addPair(CRenderSettings::BevelModeAuto, "Automatic");
+			addPair(CRenderSettings::BevelModeOn, "On");
+			addPair(CRenderSettings::BevelModeOff, "Off");
+		}
+
+		// 00447800
+		template<>
+		EnumDesc<CRenderSettings::ShadowMode>::EnumDesc()
+		    : EnumDescriptor("Shadow", typeid(CRenderSettings::ShadowMode))
+		{
+			addPair(CRenderSettings::ShadowModeAuto, "Automatic");
+			addPair(CRenderSettings::ShadowModeOn, "On");
+			addPair(CRenderSettings::ShadowModeOff, "Off");
+		}
+
+		// 0064d750
+		template<>
+		EnumDesc<SurfaceType>::EnumDesc() : EnumDescriptor("SurfaceType", typeid(SurfaceType))
+		{
+			addPair(NO_SURFACE, "Smooth");
+			addPair(GLUE, "Glue");
+			addPair(WELD, "Weld");
+			addPair(STUDS, "Studs");
+			addPair(INLET, "Inlet");
+			addPair(SPAWN_deprecated, "Spawn");
+			addPair(ROTATE, "Hinge");
+			addPair(ROTATE_V, "Motor");
+			addPair(ROTATE_P, "SteppingMotor");
+			addLegacyName("Bumps", GLUE);
+		}
+
+	}
+}
+
+// Without the RenderStatsItem constructor (it needs CRobloxWnd::RenderStatsItem in CRobloxView.h) the bound-item
+// instances it uses are requested explicitly; in the pending build they are implicit instances of the constructor's
+// createBoundChildItem<G3D::Stopwatch> / <int> calls.
+namespace RBX
+{
+	namespace Stats
+	{
+		template class TypedStatsItem<G3D::Stopwatch>; // vtable 0081a08c, ctor 0045ecc0, update 0045ee30
+		template class TypedStatsItem<int>;            // vtable 0081a154, ctor 0045eef0, update 0045eff0
+		template Item* Item::createBoundChildItem<G3D::Stopwatch>(const char*, const G3D::Stopwatch&); // 0045f120
+		template Item* Item::createBoundChildItem<int>(const char*, const int&);                       // 0045f230
+	}
+
+	template boost::shared_ptr<Stats::TypedStatsItem<G3D::Stopwatch> > Creatable<Instance>::create<
+	    Stats::TypedStatsItem<G3D::Stopwatch>, const G3D::Stopwatch*>(const G3D::Stopwatch*); // 0045f020
+	template boost::shared_ptr<Stats::TypedStatsItem<int> > Creatable<Instance>::create<Stats::TypedStatsItem<int>,
+	    const int*>(const int*); // 0045f0a0
+}
+
+template class boost::_bi::list1<boost::_bi::value<G3D::Stopwatch const*> >;
+template class boost::_bi::list1<boost::_bi::value<int const*> >;
+template class boost::_bi::value<G3D::Stopwatch const*>;
+template class boost::_bi::value<int const*>;
+template class boost::function0<G3D::Stopwatch, std::allocator<boost::function_base> >;
+template class boost::function0<int, std::allocator<boost::function_base> >;
+template class boost::shared_ptr<RBX::Stats::TypedStatsItem<G3D::Stopwatch> >;
+template class boost::shared_ptr<RBX::Stats::TypedStatsItem<int> >;
+
+// ---- merged from BoostSlotSignalDescImplVector3.cpp ----
+typedef RBX::Reflection::SignalDescImpl<1, void(G3D::Vector3)>::GenericSlotAdapter F;
+
+// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
+void c2770_FunctorInst_00638e60_1(F g)
+{
+	boost::function1<void, G3D::Vector3, std::allocator<void> > f(g);
+}
+
+extern "C" int __fastcall fn_0040a1c0(void* self, int unusedEdx, int a1, int a2, int a3);
+
+// INFERRED: layout from disassembly; vector of dwords at +0x10/+0x14, iteration-state pointer at +0x1c
+struct IterState
+{
+	unsigned index;
+	unsigned count;
+	void* saved;
+};
+
+struct Obj40a530
+{
+	char pad0[0x10];
+	int* begin;
+	int* end;
+	char pad18[4];
+	IterState* iter;
+};
+
+extern "C" void __fastcall fn_0040a530(Obj40a530* self, int unusedEdx, int a1, int a2)
+{
+	IterState st;
+	st.index = 0;
+	st.count = (unsigned)(self->end - self->begin);
+	st.saved = self->iter;
+	self->iter = &st;
+	if (st.count != 0)
+	{
+		do
+		{
+			fn_0040a1c0(self, 0, a1, a2, self->begin[st.index]);
+			++st.index;
+		} while (st.index < st.count);
+	}
+	self->iter = (IterState*)st.saved;
+}
+
+extern "C" char g_0080ba94[];
+extern "C" char g_0080baa4[];
+extern "C" char g_0080bab4[];
+extern "C" char g_0080bac4[];
+extern "C" char g_0080bad4[];
+extern "C" char g_0080bae4[];
+extern "C" char g_0080baf4[];
+extern "C" char g_0080bafc[];
+extern "C" char g_0080bb04[];
+extern "C" char g_0080bb14[];
+
+// INFERRED: object with vtable-like pointer slots at 0x00,0x10,0x14,0x20,0x24,0x44,0x64,0x84,0xa4,0xc4;
+// file-local layout, matches the server-verified analog.
+struct Local_0040a6c0
+{
+	char pad0[0x10];
+	void* p10;
+	void* p14;
+	char pad18[0x8];
+	void* p20;
+	void* p24;
+	char pad28[0x1c];
+	void* p44;
+	char pad48[0x1c];
+	void* p64;
+	char pad68[0x1c];
+	void* p84;
+	char pad88[0x1c];
+	void* pa4;
+	char pada8[0x1c];
+	void* pc4;
+};
+
+// INFERRED: original is __thiscall (ecx = this) but the target ends in a plain jmp with no stack args;
+// __fastcall self-in-ecx is the cdecl-compatible form the checker requires.
+extern "C" void fn_0040a0e0();
+extern "C" int g_0096c39c;
+
+extern "C" void __cdecl fn_0040a6c0(Local_0040a6c0* self)
+{
+	*(void**)self = (void*)(unsigned)g_0080bb14;
+	self->p10 = (void*)(unsigned)g_0080bb04;
+	self->p14 = (void*)(unsigned)g_0080bafc;
+	self->p20 = (void*)(unsigned)g_0080baf4;
+	self->p24 = (void*)(unsigned)g_0080bae4;
+	self->p44 = (void*)(unsigned)g_0080bad4;
+	self->p64 = (void*)(unsigned)g_0080bac4;
+	self->p84 = (void*)(unsigned)g_0080bab4;
+	self->pa4 = (void*)(unsigned)g_0080baa4;
+	self->pc4 = (void*)(unsigned)g_0080ba94;
+	g_0096c39c = 0;
+	fn_0040a0e0();
+}
+
+// Reconstruction of boost::signal1<void, shared_ptr<Instance>, ...>::connect(const slot_type&, connect_position).
+// No native headers were available to include, so this file uses file-local layout structs.
+// The stack layout could not be fully resolved from the disassembly, so several parts are guesses (marked INFERRED).
+
+// INFERRED: layout of the slot's shared data block (data_t); +0x1c -> object with a flag at +8.
+struct SlotActiveInfo
+{
+	int pad0;
+	int pad1;
+	int connectedFlag; // +8
+};
+
+struct SlotData
+{
+	char pad[0x1c];
+	SlotActiveInfo* active; // +0x1c
+};
+
+// INFERRED: slot = slot_base (shared_ptr<data_t>) followed by the boost::function at +8
+struct SlotType
+{
+	SlotData* data;  // +0
+	void* dataCount; // +4
+	int function;    // +8: boost::function<void(shared_ptr<Instance>)>
+};
+
+// INFERRED: result connection written at +4/+8/+0xc of the first stack argument
+struct ConnectionRet
+{
+	int pad;
+	void* px;
+	void* pn;
+	bool controlling;
+};
+// INFERRED: signal object whose first member is the impl pointer
+struct SignalImpl;
+
+struct SignalType
+{
+	SignalImpl* impl;
+};
+
+struct SharedPtrPair
+{
+	void* px;
+	void* pn;
+};
+
+struct AnyHolder
+{ // boost::any
+	void* content;
+};
+
+struct StoredGroup
+{ // INFERRED: 3 dwords zeroed (group_key: enum + optional<int>)
+	int a;
+	int b;
+	int c;
+};
+
+// boost::any::any(const boost::function<void(float,float)>&) in the symbol; used here for the slot function
+extern "C" AnyHolder* __fastcall fn_0048e110(AnyHolder* self, int unusedEdx, void* function);
+// slot_base::get_data() const -> shared_ptr<data_t>
+extern "C" SharedPtrPair* __fastcall fn_004915b0(SlotType* self, int unusedEdx, SharedPtrPair* ret);
+// signal_base_impl::connect_slot(...)
+extern "C" void __fastcall fn_0056a900(
+    SignalImpl* self, int unusedEdx, ConnectionRet* ret, void* groupArg, StoredGroup* group);
+
+extern "C" ConnectionRet* __fastcall fn_0048e170(
+    SignalType* self, int unusedEdx, ConnectionRet* ret, SlotType* in_slot, int at)
+{
+	// if (!in_slot.is_active()) return connection();
+	SlotActiveInfo* a = in_slot->data->active;
+	if (a == 0 || a->connectedFlag == 0)
+	{
+		ret->px = 0;
+		ret->pn = 0;
+		ret->controlling = false;
+		return ret;
+	}
+
+	AnyHolder slotFunction;
+	fn_0048e110(&slotFunction, 0, &in_slot->function);
+
+	SharedPtrPair data;
+	fn_004915b0(in_slot, 0, &data);
+
+	StoredGroup group;
+	group.a = 0;
+	group.b = 0;
+	group.c = 0;
+
+	fn_0056a900(self->impl, 0, ret, &in_slot, &group);
+	// temporaries (shared_ptr<data_t> release, any delete) are destroyed here by the compiler
+	return ret;
+}
+
+// INFERRED: this looks like a boost::function functor manager for an 8-byte,
+// trivially copyable functor stored in the function buffer.
+// op 0 = clone, 1 = destroy (no-op), 2 = check type, 3 = get type.
+
+// INFERRED: the type_info object at 0x00940b90 is referenced as an external symbol.
+extern "C" const std::type_info ti_00940b90;
+
+struct fn_buf_004d77b0
+{
+	union {
+		struct
+		{
+			unsigned int a;
+			unsigned int b;
+		} data;
+
+		const std::type_info* type;
+		const void* obj_ptr;
+	};
+};
+
+extern "C" void fn_004d77b0(const fn_buf_004d77b0* in, fn_buf_004d77b0* out, int op)
+{
+	if (op == 3)
+	{
+		out->type = &ti_00940b90;
+		return;
+	}
+	if (op == 0)
+	{
+		if (out)
+		{
+			out->data.a = in->data.a;
+			out->data.b = in->data.b;
+		}
+		return;
+	}
+	if (op == 1)
+		return;
+	// check type
+	bool same = (*out->type == ti_00940b90);
+	out->obj_ptr = same ? (const void*)in : (const void*)0;
+}
+
+// INFERRED: fn_006a0920 is an allocator (operator new style); only the size is pushed.
+extern "C" void* __fastcall fn_004d7a10(void* self, int unusedEdx, int a1);
+
+// INFERRED: the code does `new T(this + 8)`, where T is a 0x28-byte object, and returns null if allocation fails.
+extern "C" void* __fastcall fn_004d7a80(char* self, int unusedEdx)
+{
+	void* mem = ::operator new(0x28);
+	if (mem)
+	{
+		return fn_004d7a10(mem, 0, (int)(self + 8));
+	}
+	return 0;
+}

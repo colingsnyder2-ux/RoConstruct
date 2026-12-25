@@ -21,6 +21,10 @@ namespace RBX { extern char sContentProvider[]; }
 #include "util/FileSystem.h"
 #include "util/MD5Hasher2008.h"
 #include "util/ContentProvider.h"
+#include <boost/thread/mutex.hpp>
+#include "v8datamodel/PartInstance.h"
+#include "util/Events.h"
+#include <string>
 #undef isAsset
 #undef isHttp
 
@@ -782,3 +786,46 @@ namespace RBX
 	}
 }
 
+// ---- merged from StaticMutex.cpp ----
+boost::mutex& __cdecl moo2()
+{
+	static boost::mutex m;
+	return m;
+}
+
+// ---- merged from FactoryProductGetClassName.cpp ----
+namespace RBX
+{
+	template const Name& FactoryProduct<PartInstance, PVInstance, sPart>::getClassName() const;
+}
+
+// ---- merged from IostreamsCopyImplReferenceWrapper.cpp ----
+template std::streamsize boost::iostreams::detail::copy_impl(
+    boost::reference_wrapper<std::istream>, boost::reference_wrapper<std::ostream>, std::streamsize);
+
+// ---- merged from RaiseRange.cpp ----
+namespace RBX
+{
+	void RaiseRange::removeIndex(size_t removed)
+	{
+		RaiseRange* range = this;
+		do
+		{
+			if (range->upper > removed)
+				--range->upper;
+			if (range->index >= removed)
+				--range->index;
+			range = range->previous;
+		} while (range);
+	}
+}
+
+// ---- merged from StaticStringQ0adornDtor.cpp ----
+// INFERRED: global std::string at 0x97da68 literal fixed from the exe initializer; storage defined elsewhere
+extern std::string g_0097dad4;
+
+// INFERRED: atexit destructor stub for g_0097dad4 at 0x801470
+extern "C" void __cdecl fn_00801450(void)
+{
+	g_0097dad4.~basic_string();
+}
