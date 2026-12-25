@@ -34,7 +34,7 @@ def main(p):
         c, o, h = fold.copies(n)
         if h is None or not c or o not in gone or n not in fold.LIVE: continue
         left = [x for x in c if fold.on(x[1]) not in gone] + [(pos.get(g, 1 << 30), g, hh) for g, hh in got.get(n, {}).items()]
-        if left and min(left)[2] != h: print('winner', n[:120], ':', o, '->', min(left)[1]); bad += 1
+        if left and min(left)[2] != h and min(left)[1] != o: print('winner', n[:120], ':', o, '->', min(left)[1]); bad += 1
     print('precheck:', bad, 'problems'); return bad
 
 

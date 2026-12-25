@@ -11,6 +11,7 @@ namespace RBX {
 			bool operator==(const Velocity&) const;
 			bool operator!=(const Velocity&) const;
 			Velocity(const G3D::Vector3& _linear, const G3D::Vector3& _rotational) : linear(_linear), rotational(_rotational) {}
+			explicit Velocity(const G3D::Vector3& _linear) : linear(_linear), rotational(G3D::Vector3::zero()) {} // 0066eb30
 			Velocity():linear(G3D::Vector3::zero()),rotational(G3D::Vector3::zero()) {}
 			Velocity operator+(const Velocity&) const;
 			Velocity operator-() const;

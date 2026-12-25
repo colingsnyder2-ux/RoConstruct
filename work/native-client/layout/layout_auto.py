@@ -288,6 +288,7 @@ def main():
     if '--no-precompile' not in sys.argv:
         live = precompile(live, snap)
     u1, d1 = undefs()
+    d1 |= {m.encode() for m in re.findall(r'/alternatename:([^=\s"]+)=', (L / 'client/app/util/LinkerAliases.cpp').read_text(encoding='latin-1'))}
     new = {n: s - d1 - miss0 for n, s in u1.items()}
     bad = {n for n, s in new.items() if s}
     if bad:
