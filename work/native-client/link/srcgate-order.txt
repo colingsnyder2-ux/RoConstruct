@@ -600,7 +600,6 @@ client_network_NetworkSettings.cpp.obj
 client_network_Player.cpp.obj
 client_network_PlayerTemplates.cpp.obj
 client_network_BaseCtor.cpp.obj
-client_network_Player__00498e80.cpp.obj
 client_network_RefPropDescriptorTemplates.cpp.obj
 client_win_RenderStatsItemPending.cpp.obj
 client_network_Replicator.cpp.obj
@@ -610,7 +609,6 @@ client_network_RoundRobinPhysicsSender.cpp.obj
 client_app_reflection_RefPropDescriptor.cpp.obj
 client_network_Streaming.cpp.obj
 client_network_Streaming__00449440.cpp.obj
-client_network_Vec4Result.cpp.obj
 client_network_raknet30_source_CheckSum.cpp.obj
 client_network_raknet30_source_DataBlockEncryptor.cpp.obj
 client_network_raknet30_source_FileList.cpp.obj
