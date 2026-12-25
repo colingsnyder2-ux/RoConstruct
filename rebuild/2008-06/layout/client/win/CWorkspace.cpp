@@ -220,3 +220,11 @@ void CWorkspace::load(std::istream& stream)
 	serializer.load(stream, dataModel.get());
 	(dataModel ? dataModel->getWorkspace() : NULL)->joinAllHack();
 }
+
+typedef HRESULT(WINAPI* WorkspaceFactory)(ATL::CComObject<CWorkspace>**);
+WorkspaceFactory nativeWorkspaceFactory = &ATL::CComObject<CWorkspace>::CreateInstance;
+
+HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnknown*)
+{
+	return ATL::CComObject<CWorkspace>::CreateInstance(result);
+}

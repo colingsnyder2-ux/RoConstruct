@@ -4866,7 +4866,6 @@
   }
  },
  "rebuild/2008-06/layout/client/win/BrowserView.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_win_BrowserView.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
@@ -4919,6 +4918,10 @@
      "// with this non-static definition visible: the isIDE store then cannot alias the address-taken object local."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_win_BrowserView.cpp",
+   "rebuild/2008-06/native-classes/BrowserViewExternalRegistration.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/ChatPrompt.cpp": {
@@ -9991,7 +9994,9 @@
    "rebuild/2008-06/native-classes/ToolVerbCheckedShoot.cpp",
    "rebuild/2008-06/native-classes/ToolVerbCheckedExisting.cpp",
    "rebuild/2008-06/native-classes/ToolVerbCheckedSurface.cpp",
-   "rebuild/2008-06/native-classes/ToolVerbCheckedBasic.cpp"
+   "rebuild/2008-06/native-classes/ToolVerbCheckedBasic.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005fbff0.cpp",
+   "rebuild/2008-06/native-classes/ToolRecovery_005fd3d0.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -10214,7 +10219,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/v8kernel/Pair.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n254_client_app_v8kernel_Pair.cpp",
   "build": {
    "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
@@ -10284,6 +10288,10 @@
      "// 00552e90: std::deque<Wml::EMesh::Edge>::back (registry mangled name; Edge layout INFERRED 4-byte)."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_n254_client_app_v8kernel_Pair.cpp",
+   "rebuild/2008-06/native-classes/GeoPair.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8kernel/Point.cpp": {
@@ -11833,7 +11841,8 @@
    "rebuild/2008-06/native-classes/ReplicatorReportNullBinding.cpp",
    "rebuild/2008-06/native-classes/ReplicatorBases.cpp",
    "work/native-client/layout/roclib-units/004af9d0.cpp",
-   "rebuild/2008-06/native-classes/Fn_0061ba10.cpp"
+   "rebuild/2008-06/native-classes/Fn_0061ba10.cpp",
+   "rebuild/2008-06/native-classes/SubchatRecovery2008C.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/network/Streaming.cpp": {
@@ -13291,28 +13300,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8kernel/GeoPair.cpp": {
-  "source": "rebuild/2008-06/native-classes/GeoPair.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 27,
-    "text": [
-     "// 00613080 (placeholder func_00613080; GeoPair2008.h): same 95 bytes, but the original schedules the inline",
-     "// Body::accumulateForce root +0x10 -> simBody +0x2c loads between the y load and its fchs (0061309e); here they",
-     "// follow the third fstp. A named negated local did not move them (batch 44)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/LoginRenewer.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_fix_LoginRenewer.cpp",
   "build": {
@@ -14049,7 +14036,8 @@
    "rebuild/2008-06/native-classes/WorkspaceXmlWriter.cpp",
    "rebuild/2008-06/native-classes/CWorkspaceInsert.cpp",
    "rebuild/2008-06/native-classes/WorkspaceGuids.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_win_RobloxDoc.cpp"
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_win_RobloxDoc.cpp",
+   "rebuild/2008-06/gated-sources/layout_WorkspaceFactory.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/ThreadLogFactory.cpp": {
@@ -14222,15 +14210,6 @@
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  }
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/LocalBackpack.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_005fbff0.cpp",
-   "rebuild/2008-06/native-classes/ToolRecovery_005fd3d0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ScriptMouseCommand.cpp": {
@@ -16622,21 +16601,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/BrowserViewExternalRegistration.cpp": {
-  "source": "rebuild/2008-06/native-classes/BrowserViewExternalRegistration.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include",
-     "// BrowserViewExternal COM object map entry, inactive pending provider and ABI proof."
     ]
    }
   ]
@@ -19094,23 +19058,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/SubchatC.cpp": {
-  "source": "rebuild/2008-06/native-classes/SubchatRecovery2008C.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor",
-     "// 2008-06 subchat_2 recoveries (inactive). 00457b60: ServiceProvider::find<Stats::StatsService>() const. Same template",
-     "// body as AppUnit454_2008ReportStats.cpp, built with the out-of-line shared_ptr<Instance> destructor (00600660) the",
-     "// original calls, as the find<C>() rows of AppUnit450ServiceFind.cpp are."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/network/DescriptorDictionarySendRecv.cpp": {
   "source": "rebuild/2008-06/native-classes/DescriptorDictionarySendRecv2008.cpp",
   "build": {
@@ -21157,24 +21104,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceFactory.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_WorkspaceFactory.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Native ATL CWorkspace factory instantiation: 00450370 and 00401910."
-    ]
-   },
-   {
-    "line": 8,
-    "text": [
-     "// 00406da0: cdecl CreateInstance wrapper used by CAppCreateGame; the second argument is unused."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceStatsNativeUnit.cpp": {
   "source": "rebuild/2008-06/native-classes/WorkspaceStatsNativeUnit.cpp",
   "build": {
@@ -22529,16 +22458,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/v8world/Assembly.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AssemblySleepInfo.cpp",
-   "rebuild/2008-06/native-classes/AppUnit5E4AssemblyTemplates.cpp",
-   "rebuild/2008-06/native-classes/Clump.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8world/AssemblyStage.cpp": {
   "build": {
    "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -22632,7 +22551,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/Clump.cpp": {
-  "source": "rebuild/2008-06/native-classes/PrimIterator.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
@@ -22718,6 +22636,12 @@
      "// 00647730 ?begin@EdgeIterator@RBX@@SA?AV12@PAVPrimitive@2@@Z"
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/PrimIterator.cpp",
+   "rebuild/2008-06/native-classes/AssemblySleepInfo.cpp",
+   "rebuild/2008-06/native-classes/AppUnit5E4AssemblyTemplates.cpp",
+   "rebuild/2008-06/native-classes/Clump.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/MeshAlg.cpp": {
