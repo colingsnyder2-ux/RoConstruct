@@ -15414,10 +15414,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/MetadataContainersLifetime.cpp": {
-  "source": "rebuild/2008-06/native-classes/MetadataContainersLifetime.cpp",
-  "build": {}
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Decal.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AppUnit594_2008Decal.cpp",
@@ -16507,22 +16503,7 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/reflection/EnumPropDescriptor.cpp": {
-  "source": "rebuild/2008-06/layout/client/app/reflection/EnumPropDescriptor.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/reflection/EnumPropertyDescriptor.cpp": {
-  "source": "rebuild/2008-06/layout/client/app/reflection/EnumPropertyDescriptor.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   },
@@ -16533,6 +16514,10 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/layout/client/app/reflection/EnumPropertyDescriptor.cpp",
+   "rebuild/2008-06/layout/client/app/reflection/EnumPropDescriptor.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/reflection/TypedPropertyDescriptor.cpp": {
@@ -20740,7 +20725,8 @@
    "rebuild/2008-06/native-classes/MetadataClassesLifetime.cpp",
    "rebuild/2008-06/gated-sources/layout_n268_client_app_unclassified_MetadataMemberLookup.cpp",
    "rebuild/2008-06/gated-sources/layout_n268_client_clientbase_MetadataReflectionSingleton.cpp",
-   "rebuild/2008-06/gated-sources/layout_n268_client_app_v8tree_MetadataReflectionLoad.cpp"
+   "rebuild/2008-06/gated-sources/layout_n268_client_app_v8tree_MetadataReflectionLoad.cpp",
+   "rebuild/2008-06/native-classes/MetadataContainersLifetime.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/AggregatingSceneManager.cpp": {
