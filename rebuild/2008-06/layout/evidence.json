@@ -5230,20 +5230,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector2int16.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DVector2int16.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector3int16.cpp": {
   "source": "rebuild/2008-06/native-classes/G3DVector3int16.cpp",
   "build": {
@@ -14158,20 +14144,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/g3d/source/g3dcpp/textinput.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DTextInput.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/g3d/source/g3dcpp/vector3.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/G3DCrypto_md5.cpp",
@@ -15736,15 +15708,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/atl/CWin32HeapMethods.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/007a5d44_ATL_CWin32Heap_Free.cpp",
-   "rebuild/2008-06/native-classes/WF_ATL_CWin32Heap_007a5d12.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /GS- /MD /hotpatch"
-  }
  },
  "rebuild/2008-06/layout/libraries/crt/onexit.cpp": {
   "source": "work/native-client/layout/roclib-units/006a170a.cpp",
@@ -20646,20 +20609,6 @@
     "line": 1,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/ConvexPolyhedron.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DConvexPolyhedron.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
     ]
    }
   ]
