@@ -298,7 +298,6 @@ client_app_v8datamodel_Selection.cpp.obj
 client_app_v8tree_ServiceProviderMethods.cpp.obj
 client_app_v8datamodel_SpawnLocation.cpp.obj
 client_app_v8datamodel_Stats.cpp.obj
-client_app_v8datamodel_StatsViewGetters.cpp.obj
 client_app_v8datamodel_Surface.cpp.obj
 client_app_v8datamodel_Team.cpp.obj
 client_app_v8datamodel_Teams.cpp.obj
