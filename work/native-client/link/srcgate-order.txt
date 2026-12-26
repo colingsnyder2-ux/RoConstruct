@@ -207,7 +207,6 @@ client_app_v8datamodel_SparklesEffect.cpp.obj
 libraries_xtp_RobloxBuild_ReportControl_CXTPReportRowsMethods.cpp.obj
 client_app_reflection_TypedPropertyDescriptor.cpp.obj
 client_rendering_rbxogre_V3BevelFull.cpp.obj
-client_rendering_rbxogre_V3BevelPlain.cpp.obj
 client_app_humanoid_MovingBaseStep.cpp.obj
 client_rbxview_SphereMesh.cpp.obj
 client_app_v8datamodel_WorkspaceStatsNativeUnit.cpp.obj
