@@ -8116,7 +8116,9 @@
    "rebuild/2008-06/native-classes/Inferred_005bc6c0.cpp",
    "src/2008-06/005bca50.cpp",
    "rebuild/2008-06/gated-sources/layout_n270_client_app_util_SoundWorld.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_MathRadWrap.cpp"
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_util_MathRadWrap.cpp",
+   "rebuild/2008-06/gated-sources/layout_n261_client_app_util_SoundReflection.cpp",
+   "rebuild/2008-06/native-classes/SoundConstructors.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Accoutrement.cpp": {
@@ -13142,45 +13144,6 @@
    "rebuild/2008-06/gated-sources/layout_n258_libraries_scintilla_ScintillaDocView.cpp",
    "rebuild/2008-06/native-classes/CScintillaViewPrint.cpp",
    "rebuild/2008-06/gated-sources/layout_n274_client_win_Stopgap6_004622e0.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/SoundReflection.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// =============================================================================",
-     "// SoundReflection.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/util/SoundReflection.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 178,
-    "text": [
-     "// INFERRED: sub_005bda60 (placeholder name for 005bda60 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_n261_client_app_util_SoundReflection.cpp",
-   "rebuild/2008-06/native-classes/SoundConstructors.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ValueDouble.cpp": {
@@ -19385,7 +19348,7 @@
  },
  "rebuild/2008-06/layout/client/win/CRobloxWnd.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/mfc-noinline-pcxstr"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/mfc-noinline-pcxstr /DNATIVE_RENDERSTATSITEM_PENDING"
   },
   "notes": [
    {
@@ -19421,7 +19384,8 @@
    "rebuild/2008-06/gated-sources/layout_n258_client_win_RobloxWnd.cpp",
    "rebuild/2008-06/native-classes/CRobloxWndInitG3DRenderer.cpp",
    "rebuild/2008-06/native-classes/GuiContentProviderState.cpp",
-   "rebuild/2008-06/native-classes/GetFolderPath.cpp"
+   "rebuild/2008-06/native-classes/GetFolderPath.cpp",
+   "rebuild/2008-06/native-classes/RenderStatsItemPending2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CRobloxDocMethods.cpp": {
@@ -19558,21 +19522,6 @@
    "rebuild/2008-06/native-classes/SettingsItemInstances2008.cpp",
    "rebuild/2008-06/native-classes/CRenderSettingsDescribed.cpp",
    "rebuild/2008-06/native-classes/CRenderSettingsSingleton.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/win/RenderStatsItemPending.cpp": {
-  "source": "rebuild/2008-06/native-classes/RenderStatsItemPending2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable /I{headers}/../native-headers-shadow/render-stats-item /DNATIVE_RENDERSTATSITEM_PENDING"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable /I{headers}/../native-headers-shadow/render-stats-item /DNATIVE_RENDERSTATSITEM_PENDING",
-     "// CRobloxWnd::RenderStatsItem (0045f340 ctor, 0045f570 update, create<> 0045f730) compiled from RenderStatsItem2008.cpp with its PENDING section against a shadow copy of CRobloxView.h that carries the nested `class RenderStatsItem;` declaration (the maintainer-owned header is untouched). Stats.h already has Item::createBoundChildItem<T>."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/win/MainFrm.cpp": {
