@@ -25,6 +25,9 @@ namespace RBX
 		void checkHttpResult(bool, const char*);
 		void httpRequest(bool, std::istream&, bool, const char*, std::string&);
 		void httpRequestAlternate(bool, std::istream&, bool, const char*, std::string&);
+		void httpGetPostWinHttp(bool, std::istream&, bool, const char*, std::string&);
+		void httpGetPostWinInet(bool, std::istream&, bool, const char*, std::string&);
+		void throwIfFailure(bool, const char*);
 
 	public:
 		static bool trustCheck(const char*);
