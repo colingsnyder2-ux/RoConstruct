@@ -230,7 +230,6 @@ client_app_util_Name.cpp.obj
 client_app_util_NormalId.cpp.obj
 client_app_util_Rect.cpp.obj
 client_app_util_Sound.cpp.obj
-client_app_util_SoundReflection.cpp.obj
 client_app_util_Sound_2.cpp.obj
 client_app_v8datamodel_Sparkles.cpp.obj
 client_app_util_Utilities.cpp.obj
@@ -353,7 +352,6 @@ client_network_CrashReporter.cpp.obj
 client_network_LoginRenewer.cpp.obj
 client_network_NetworkSettings.cpp.obj
 client_network_Player.cpp.obj
-client_win_RenderStatsItemPending.cpp.obj
 client_network_Streaming.cpp.obj
 client_network_raknet30_source_CheckSum.cpp.obj
 client_network_raknet30_source_DataBlockEncryptor.cpp.obj
