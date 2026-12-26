@@ -13000,7 +13000,8 @@
    "rebuild/2008-06/native-classes/CRbxDocTemplate.cpp",
    "rebuild/2008-06/native-classes/CBrowserDocManager.cpp",
    "rebuild/2008-06/native-classes/ThreadLogFactory.cpp",
-   "rebuild/2008-06/native-classes/W5_CArrayInt.cpp"
+   "rebuild/2008-06/native-classes/W5_CArrayInt.cpp",
+   "rebuild/2008-06/native-classes/NativeClassRegistration2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CWorkspace.cpp": {
@@ -15706,10 +15707,6 @@
    "rebuild/2008-06/gated-sources/layout_n255_client_app_v8tree_ReflectionTypedProperties.cpp"
   ]
  },
- "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/mfc/afxacceleratorkeyassignctrl.cpp": {
-  "source": "rebuild/2008-06/native-classes/CReflectorWnd.cpp",
-  "build": {}
- },
  "rebuild/2008-06/layout/client/win/CScriptEditor.cpp": {
   "source": "rebuild/2008-06/native-classes/CScriptEditor.cpp",
   "build": {
@@ -16180,26 +16177,6 @@
    "rebuild/2008-06/native-classes/LuaFunctionGuids2008.cpp",
    "rebuild/2008-06/native-classes/BrowserViewExternalGuids.cpp",
    "rebuild/2008-06/gated-sources/layout_n254_client_win_IObjectSafetyRobloxImpl.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ClassRegistration.cpp": {
-  "source": "rebuild/2008-06/native-classes/NativeClassRegistration2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 native NativeClassRegistration::NativeClassRegistration() 005c3ca0 (inactive; InitInstance's function-local static",
-     "// `classes`). The body is only calls: every registered class's Described<>::classDescriptor() accessor in a fixed order (it",
-     "// creates the function-local ClassDescriptor, which links it under its base), then RBX::registerSound()",
-     "// (005bbeb0, the Sound unit's SoundChannel/StockSound/SoundService accessors, called out of line), registerBodyMovers 00630860 and registerValueClasses 00637ae0. Call order and class list were",
-     "// read from the 2008 disassembly (class names from each accessor's descriptor string / mangled name).",
-     "// INFERRED: the registrar class name and that the three trailing registration functions are plain free functions."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/app/util/LinkerAliases.cpp": {
@@ -18662,26 +18639,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/LevelBuilder.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004fdaf0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// INFERRED: vtable of the derived builder class (unknown global at 0x00827194)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/LightingCharSeparator.cpp": {
   "source": "rebuild/2008-06/native-classes/LightingCharSeparator.cpp",
   "build": {
@@ -19495,7 +19452,8 @@
    "rebuild/2008-06/native-classes/AggregatingSceneManagerPrerender2008.cpp",
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8kernel_AggregatingSceneManagerBucket.cpp",
    "rebuild/2008-06/native-classes/AggregatingSceneManagerOptimize2008.cpp",
-   "rebuild/2008-06/native-classes/SceneManagerAggregating2008.cpp"
+   "rebuild/2008-06/native-classes/SceneManagerAggregating2008.cpp",
+   "rebuild/2008-06/native-classes/AggregateChunkBuild2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/IRenderable.cpp": {
@@ -22339,7 +22297,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/rbxview/MeshFactoryWedgeMeshInitCache.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_AutoRecover_004ef7b0.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
@@ -22354,6 +22311,10 @@
      "// cached pointer."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_AutoRecover_004ef7b0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004fdaf0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rbxview/PartUpdateMesh.cpp": {
@@ -22509,25 +22470,12 @@
    "rebuild/2008-06/native-classes/AutoRecover_004e61e0.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_004e6220.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_004e6c30.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e6c90.cpp"
+   "rebuild/2008-06/native-classes/AutoRecover_004e6c90.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004e5c10.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Vector3HashTableGet.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_004e5c10.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/rendering/rbxogre/V3BevelFull.cpp": {
   "source": "rebuild/2008-06/native-classes/V3_bevelFull.cpp",
@@ -22831,35 +22779,6 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS",
      "// 00641040 AxisMoveTool::render3dAdorn alone (render2d stays in the layout ToolsSurface unit). Exact only with the",
      "// axis-vector-negation profile (codegen analog: Extents() high(-inf()) negates per component into high)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8kernel/AggregateChunk.cpp": {
-  "source": "rebuild/2008-06/native-classes/AggregateChunkBuild2008.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Native 00552270 / 00552300. Original assembly and donor RenderLib/Chunk.cpp.",
-     "// Inactive until dependency, ABI and runtime gates pass."
-    ]
-   },
-   {
-    "line": 9,
-    "text": [
-     "// 00552270 (Bucket::optimize call 00540087): cdecl Mesh::aggregate 00547610 with hidden RCP<Mesh> return,",
-     "// assigned to mesh +0x2c through RCP<Mesh>::operator= (original reference 004d7560)."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 00552300 (vtable 0082d258 slot 2, ret 0x10). shadowIndexArray is Array<int>: 00552612 calls sendIndices<int> 005029c0."
     ]
    }
   ]
