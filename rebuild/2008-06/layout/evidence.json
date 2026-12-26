@@ -11981,7 +11981,7 @@
  },
  "rebuild/2008-06/layout/client/app/util/ContentProvider.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": [
    {
@@ -12055,7 +12055,8 @@
    "rebuild/2008-06/native-classes/Stopgap_0055f3b0.cpp",
    "work/native-client/layout/roclib-units/0055e270.cpp",
    "rebuild/2008-06/native-classes/Thunk_00561320.cpp",
-   "rebuild/2008-06/gated-sources/layout_n255_client_app_util_ContentIdCompare.cpp"
+   "rebuild/2008-06/gated-sources/layout_n255_client_app_util_ContentIdCompare.cpp",
+   "rebuild/2008-06/gated-sources/layout_n259_client_network_FunctorInst_00493210.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidCamera.cpp": {
@@ -21017,40 +21018,6 @@
  "rebuild/2008-06/layout/client/network/BrickMapInsert.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n264_BrickMapFix2008.cpp",
   "build": {}
- },
- "rebuild/2008-06/layout/client/network/FunctorManagerManagerManage.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n259_client_network_FunctorInst_00493210.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// 00493210: boost machinery instantiated for the functor whose typeid the binary names here (functor_lane.py, no model)",
-     "// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]"
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// 00492a90: real name from the identity registry; body byte-proved against the native headers (named lane)"
-    ]
-   },
-   {
-    "line": 29,
-    "text": [
-     "// 00496f50: real name from the identity registry; body byte-proved against the native headers (named lane)"
-    ]
-   },
-   {
-    "line": 34,
-    "text": [
-     "// 004992e0: real name from the identity registry; body byte-proved against the native headers (named lane)"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/network/SourceNext.cpp": {
   "source": "work/native-client/layout/roclib-units/0049fc50.cpp",
