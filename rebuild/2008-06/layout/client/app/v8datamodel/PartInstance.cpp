@@ -1071,3 +1071,8 @@ namespace RBX
 	} // namespace Reflection
 } // namespace RBX
 #pragma float_control(pop)
+
+namespace RBX
+{
+	template const Name& FactoryProduct<PartInstance, PVInstance, sPart>::getClassName() const;
+}
