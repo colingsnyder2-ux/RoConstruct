@@ -144,7 +144,6 @@ client_app_reflection_Reflection_function.cpp.obj
 client_app_reflection_Reflection_property.cpp.obj
 client_app_reflection_Signal.cpp.obj
 client_app_reflection_Type.cpp.obj
-client_app_script_BoostThreadStartup.cpp.obj
 client_app_script_FunctionRefCtor.cpp.obj
 client_app_script_LuaMemory.cpp.obj
 client_app_script_Script.cpp.obj
@@ -470,7 +469,6 @@ client_rendering_renderlib_Clusterer.cpp.obj
 client_rendering_renderlib_RenderSceneVertexList.cpp.obj
 client_rendering_renderlib_Material.cpp.obj
 client_rendering_renderlib_Mesh.cpp.obj
-client_rendering_renderlib_RenderMaterialNew.cpp.obj
 client_rendering_renderlib_RenderScene.cpp.obj
 client_rendering_renderlib_TextureProxy.cpp.obj
 client_rendering_renderlib_TextureProxyRender.cpp.obj
