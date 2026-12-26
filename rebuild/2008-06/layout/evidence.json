@@ -9711,7 +9711,9 @@
    "rebuild/2008-06/native-classes/Fn_00557d60.cpp",
    "rebuild/2008-06/native-classes/Fn_00554690.cpp",
    "rebuild/2008-06/native-classes/Fn_00557780.cpp",
-   "rebuild/2008-06/native-classes/Native_LocalRefIOHandle.cpp"
+   "rebuild/2008-06/native-classes/Native_LocalRefIOHandle.cpp",
+   "rebuild/2008-06/native-classes/FamA_TreeSignals.cpp",
+   "rebuild/2008-06/native-classes/InstanceTreeQueries.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8tree/Service.cpp": {
@@ -20663,26 +20665,6 @@
   "sources": [
    "rebuild/2008-06/native-classes/FilteredSelectionFactory.cpp",
    "rebuild/2008-06/native-classes/FilteredSelectionService.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8tree/InstanceTree.cpp": {
-  "build": {
-   "flags": "/O2 /Ob1 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob1 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 native (inactive): Instance::isAncestorOf 004c9c50, signalDescendentAdded 00558220 and signalDescendentRemoving",
-     "// 00558370. Same shape as the 2007 donor Instance.cpp:343/364 (read for evidence only): walk from the new/old parent up to the",
-     "// first ancestor that is also an ancestor of the other parent, notifying each, then recurse into the children."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/FamA_TreeSignals.cpp",
-   "rebuild/2008-06/native-classes/InstanceTreeQueries.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ViewNewSurface.cpp": {
