@@ -9424,7 +9424,8 @@
  "rebuild/2008-06/layout/client/app/v8kernel/Link.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/Leaves2008RevoluteLink.cpp",
-   "rebuild/2008-06/native-classes/Inferred_00613cb0.cpp"
+   "rebuild/2008-06/native-classes/Inferred_00613cb0.cpp",
+   "work/native-client/one-build-extras/OneBuildFrameMultiply.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -13694,7 +13695,8 @@
   ],
   "sources": [
    "rebuild/2008-06/gated-sources/layout_comdat_client_app_reflection_Type.cpp",
-   "rebuild/2008-06/native-classes/ReflectionRegistry.cpp"
+   "rebuild/2008-06/native-classes/ReflectionRegistry.cpp",
+   "rebuild/2008-06/native-classes/ReflectionTypeSingletonLeftovers.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/tool/DragUtilities.cpp": {
@@ -15971,68 +15973,6 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/CameraConstants.cpp": {
   "source": "rebuild/2008-06/native-classes/CameraConstants.cpp",
   "build": {}
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/FrameMultiply.cpp": {
-  "source": "work/native-client/one-build-extras/OneBuildFrameMultiply.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// One-build link TU: RBX::recoveredFrameMultiply (exe 005989d0). The layout copy (v8kernel/Link_2.cpp) keeps the body",
-     "// behind LINK_MATRIX3_GRANTS_MUL_ACCESS because the exe calls the G3D::Matrix3::_mul static 005137f0 directly with the",
-     "// out-param, which the installed Matrix3.h keeps private. Body is the same as native-classes/accepted/App/v8kernel/Link.cpp.",
-     "// INFERRED: the original translation unit saw Matrix3::_mul (a direct call to the out-of-line static, no operator* wrapper);",
-     "// access is granted here by opening `private` while the G3D headers are read."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ReflectionTypeSingletonLeftovers.cpp": {
-  "source": "rebuild/2008-06/native-classes/ReflectionTypeSingletonLeftovers.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native Reflection::Type::singleton<T> specializations that no other native unit defines (inactive).",
-     "// Each body is the same shape as AppUnit564_2008Type.cpp: a function-local static Type(name, typeid(T)) built through",
-     "// the header-inline Type(const char*, const type_info&) 0056bd90, registered for destruction with atexit 006a17af.",
-     "// The name string and the type descriptor are read from the two pushes of each original body; the registry names",
-     "// every address (decorated ??$singleton@...@Type@Reflection@RBX@@SAABV012@XZ)."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 0056be70: \"Property\" 0082f638, type descriptor 00943aa0 (.PBVPropertyDescriptor@Reflection@RBX@@),",
-     "// static 00974b04 guarded by bit 0 of 00974b14, atexit 007fd1b0."
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// 00593d20: \"Function\" 00832268, type descriptor 0092c2d0 (.?AVFunctionRef@Lua@RBX@@), atexit 007fda70."
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// 00594a50: \"void\" 008322c0, type descriptor 00929614 (.X), static 00975c74 (guard 00975c84), atexit 007fdac0."
-    ]
-   },
-   {
-    "line": 41,
-    "text": [
-     "// 00599a00: \"CoordinateFrame\" 00832b2c, type descriptor 00946380 (.?AVCoordinateFrame@G3D@@), atexit 007fdbb0."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/RootDescriptor.cpp": {
   "source": "rebuild/2008-06/native-classes/Stopgap8_RootDescriptor.cpp",

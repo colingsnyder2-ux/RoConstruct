@@ -1,3 +1,6 @@
+#define private public
+#include <G3D/Matrix3.h>
+#undef private
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8kernel/Body2008.h"
 
@@ -47,3 +50,14 @@ namespace RBX
 	}
 
 }
+
+// ---- merged from FrameMultiply.cpp ----
+namespace RBX
+{
+	void recoveredFrameMultiply(const G3D::CoordinateFrame& A, const G3D::CoordinateFrame& B, G3D::CoordinateFrame& out)
+	{
+		G3D::Matrix3::_mul(A.rotation, B.rotation, out.rotation);
+		out.translation = A.pointToWorldSpace(B.translation);
+	}
+}
+
