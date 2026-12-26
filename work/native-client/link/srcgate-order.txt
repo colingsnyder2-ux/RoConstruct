@@ -18,7 +18,6 @@ client_app_v8datamodel_FactoryProductLocalBackpackItem.cpp.obj
 client_app_v8tree_InstanceContainsSetParent.cpp.obj
 client_app_v8kernel_SimBodyStep.cpp.obj
 client_app_v8kernel_SimBodyUpdate.cpp.obj
-client_rendering_appdraw_AdornRbxGfxSphere.cpp.obj
 client_app_v8datamodel_ICharacterSubjectStepGoalAndFocus.cpp.obj
 client_rendering_appdraw_TwoDManager.cpp.obj
 client_rbxview_ViewG3DUpdateLighting.cpp.obj
