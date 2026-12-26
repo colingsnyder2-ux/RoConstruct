@@ -7633,7 +7633,7 @@
  },
  "rebuild/2008-06/layout/client/app/script/ScriptContext.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": [
    {
@@ -7701,7 +7701,10 @@
    "rebuild/2008-06/native-classes/ScriptContextSetTimeout.cpp",
    "rebuild/2008-06/native-classes/Fn_005a9320.cpp",
    "rebuild/2008-06/gated-sources/layout_ScriptContextHook.cpp",
-   "rebuild/2008-06/native-classes/ScriptContextRecovery_005aefa0.cpp"
+   "rebuild/2008-06/native-classes/ScriptContextRecovery_005aefa0.cpp",
+   "rebuild/2008-06/native-classes/ScriptContext2008State.cpp",
+   "rebuild/2008-06/native-classes/LiveB_PartAb.cpp",
+   "rebuild/2008-06/native-classes/ScriptContextCall.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/script/ThreadRef.cpp": {
@@ -13611,7 +13614,8 @@
    "rebuild/2008-06/native-classes/AutoRecover_004d77b0.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_004d7a80.cpp",
    "rebuild/2008-06/native-classes/GenericSlotWrapperDtor.cpp",
-   "rebuild/2008-06/native-classes/Unit_00595370.cpp"
+   "rebuild/2008-06/native-classes/Unit_00595370.cpp",
+   "work/native-client/one-build-extras/OneBuildSignalConnect.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/reflection/Type.cpp": {
@@ -19574,152 +19578,6 @@
    "rebuild/2008-06/native-classes/G3DGImage_jpeg.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/script/ScriptContextMethods.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable",
-     "// 2008-06 native RBX::ScriptContext script bookkeeping rows (inactive): removeScript 005ad030 (with disassociateState"
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// INFERRED: the per-type item index of Association<Associated>. util/Association.h has a private member",
-     "// template `index<U>()` holding `static const unsigned int i = count()++;`, shared by contains/remove/get of one U",
-     "// (005aae90, 005aaf20 and get 005acd70 all use guard 00976be4 / value 00976be0 and bump count() 00971a80). The",
-     "// read-only donor util/Association.h declares no index(), so this file-local helper keeps one static per U and",
-     "// returns it by const reference (the guard is re-tested at every use, as in the target)."
-    ]
-   },
-   {
-    "line": 38,
-    "text": [
-     "// 005aae90 (registry placeholder func_005aae90): Association<Instance>::contains<Lua::ThreadRef::NodePtr>, called by"
-    ]
-   },
-   {
-    "line": 47,
-    "text": [
-     "// 005aaf20 (registry placeholder func_005aaf20): Association<Instance>::remove<Lua::ThreadRef::NodePtr> (virtual"
-    ]
-   },
-   {
-    "line": 61,
-    "text": [
-     "// disassociateState (inlined into removeScript 005ad030: ThreadRef node association at Script +0xec)"
-    ]
-   },
-   {
-    "line": 73,
-    "text": [
-     "// INFERRED: the file-static context counter of the original ScriptContext unit (dword 00976b74; decremented by",
-     "// closeState 005ae280, incremented by openState 005aefa0, which keeps its own copy in ScriptContextRecovery_005aefa0.cpp)."
-    ]
-   },
-   {
-    "line": 77,
-    "text": [
-     "// 005ae280 (registry placeholder func_005ae280, 524 B; catch funclet prints the std::exception text): identity from",
-     "// 00594060 on commandLineSandbox +0x13c, ThreadRef::Node::get 00593cb0 + eraseAllRefs 00594210, std::set<Script*> copy",
-     "// 005aca50 of scripts +0x15c, for_each 005ac450 with bind(&disassociateState 005ad000, this, _1), scoped_ptr reset of",
-     "// yieldEvent +0x1a8 (~vector<WaitingThread> 005ad190), \"Exception thrown while cleaning up Lua: %s\" 00834728,",
-     "// lua_close 00623e30, contextCount 00976b74, LuaAllocator::getHeapStats 005c8960 / clearHeapMax 005c8930 on",
-     "// allocator +0x1f0 and \"Script memory leaks...\" 008346fc. 2008 difference: no \"Script Heap Stats\" info line."
-    ]
-   },
-   {
-    "line": 120,
-    "text": [
-     "// 005ad030"
-    ]
-   },
-   {
-    "line": 133,
-    "text": [
-     "// 005ac610 (donor reportError with the 2008 differences: the \"%s\" error line is printed first; with stack tracing off",
-     "// it is printed once more (jump 005ac84f); at most 12 levels, \"%s, line %d[ - %s %s]\" per level, \"   stack end\" only",
-     "// when the walk ran out of levels before the cap)."
-    ]
-   },
-   {
-    "line": 175,
-    "text": [
-     "// 005afd60 (donor onServiceProvider without the Instance::onServiceProvider call: the original has none between the",
-     "// statsItem release (00456e80 at 005afdf5) and the newProvider test (005afdfa), as in Script::onServiceProvider 00586bf0).",
-     "// Calls: removeListener 005e5a80 (+0x170 RunTransition, +0x130 Heartbeat), closeState 005ae280, setParent 0055a8f0,",
-     "// create<StatsService> 00458610, create<Stats::Item, const char*> 005adb70 (\"Lua\" 0083498c),",
-     "// createBoundChildItem<bool> 004b60c0 (\"disabled\" 00834980, scriptsDisabled +0x1ac), createChildItem<int> 005a55a0",
-     "// (\"threads\" 00834978, getThreadCount 005a9120), create<RunService> 004530f0, shared_from 00618a40, addListener 004218a0."
-    ]
-   },
-   {
-    "line": 220,
-    "text": [
-     "// 005abf90 (static pushArguments of the donor; bound by executeInNewThread 005b0480 through function_obj vtable",
-     "// 008345ac): checked vector iteration calling LuaArguments::push 005aba50 per value, summing the pushed counts."
-    ]
-   },
-   {
-    "line": 231,
-    "text": [
-     "// readResults of the donor is the existing native body 005ad6d0 (Inferred_005ad6d0.cpp, placeholder name",
-     "// sub_005ad6d0, bound through function_obj vtable 008345b4); referenced here rather than duplicated."
-    ]
-   },
-   {
-    "line": 238,
-    "text": [
-     "// 005b0480: auto_ptr result cleared first (005b04a9), readResults bound with boost::ref(result) constructed before the",
-     "// pushArguments bind (right-to-left argument order), then executeInNewThread(..., closures) 005af940."
-    ]
-   },
-   {
-    "line": 253,
-    "text": [
-     "// INFERRED: 005b03b0 binds two trivial free functions, identical-code folded in the client: readResults 0047d410",
-     "// (a bare ret, void(lua_State*, size_t), function_obj vtable 00834564) and pushArguments 00416690 (xor eax,eax; ret:",
-     "// size_t(lua_State*) returning 0, function_obj vtable 0083456c). The names are not in the client."
-    ]
-   },
-   {
-    "line": 265,
-    "text": [
-     "// 005b03b0"
-    ]
-   },
-   {
-    "line": 271,
-    "text": [
-     "// 005aeb80 (registry placeholder func_005aeb80, 323 B, ret 0x44 = thread + two boost::function closures by",
-     "// (lua_gettop 00611c10; PushArgumentsClosure operator() 00595b90; resume(thread, narg) 005ae0d0 compared with Error 2;",
-     "// ReadResultsClosure operator() 005aae30 inside try with a catch(...) funclet that pops and rethrows; lua_settop",
-     "// 00611c20 with -1 - returnCount). 2008 difference: the error text comes from Lua::LuaArguments(thread, -1) 0061c790",
-     "// (script/ScriptContext.h) instead of lua_tostring; then lua_settop(thread, 0) and std::runtime_error 00409d50."
-    ]
-   },
-   {
-    "line": 307,
-    "text": [
-     "// 005af940 (registry placeholder func_005af940, 1049 B, ret 0x4c = identity, script, name + two boost::function closures",
-     "// openState 005aefa0; CmdLine (3) builds commandLineSandbox (+0x13c, thread at +0x154) from lua_newthread(globalState",
-     "// +0x138) 00612f60 via ThreadRef 00593e40 / operator= 00594100 / ~ThreadRef 00594380, sandboxThread 005a8660,",
-     "// setThreadIdentity 005aeaf0, lua_settop(-2) 00611c20; \"Unable to create ...\" through StandardOut print 005693a0 and",
-     "// std::runtime_error 00409d50; ScopedPopper(L, 1); \"=\" + (name or \"Script\"); luaL_loadbuffer 006114a0; the 2008 error",
-     "// text comes from Lua::LuaArguments(newThread, -1) 0061c790 (as in resume 005aeb80); resume(newThread, closures) 005aeb80."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/ScriptContext2008State.cpp",
-   "rebuild/2008-06/native-classes/LiveB_PartAb.cpp",
-   "rebuild/2008-06/native-classes/ScriptContextCall.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/win/CApp.cpp": {
   "build": {
    "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
@@ -20572,26 +20430,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /MD /D_AFXDLL /DNDEBUG /D_MBCS",
      "// generated by datagaps.py: data stand-ins named by their 2008 address (see docstring)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/HolderMethods.cpp": {
-  "source": "work/native-client/one-build-extras/OneBuildSignalConnect.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// One-build link TU (tier-2 startup rows): SignalDescImpl<0, void()>, <1, void(float)>, <2, void(std::string, bool)>",
-     "// ::connectGeneric (+ adapter ctor / operator()). Humanoid.cpp, Player.cpp and Replicator.cpp emit the SignalDesc vtables with",
-     "// `template class SignalDescImpl<..>`, but reflection/signal.h only declares these bodies, so the explicit instantiations emit",
-     "// no connectGeneric and the vtable slot is unresolved. Bodies copied from the native units that define the other arities",
-     "// (AppUnit554RunServiceTemplates.cpp <2>, AppUnit634_2008Value.cpp <1>); the 0-arg adapter has no unit yet and follows the",
-     "// same shape (INFERRED: execute() with an empty vector<any>; no exe address for these instances, no byte proof)."
     ]
    }
   ]
