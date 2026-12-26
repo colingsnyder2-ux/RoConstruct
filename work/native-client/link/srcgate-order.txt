@@ -212,7 +212,6 @@ libraries_xtp_RobloxBuild_CommandBars_XTPControlGallery.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_XTPDockBar.cpp.obj
 libraries_xtp_RobloxBuild_PropertyGrid_XTPPropertyGridInplaceEdit.cpp.obj
 client_win_RobloxWndDrawWithContentProvider.cpp.obj
-client_rbxview_ViewG3DFunctorManager.cpp.obj
 client_app_util_Boost.cpp.obj
 libraries_boost_libs_thread_src_mutex.cpp.obj
 client_win_CApp.cpp.obj
@@ -339,7 +338,6 @@ client_app_v8world_Primitive.cpp.obj
 client_app_v8world_PrimitiveMethods.cpp.obj
 client_app_v8world_RigidJoint.cpp.obj
 client_app_v8world_RotateJoint.cpp.obj
-client_app_v8world_SimJob.cpp.obj
 client_app_v8world_SimJobStage.cpp.obj
 client_app_v8world_SleepStage.cpp.obj
 client_app_v8world_SpatialHash.cpp.obj
@@ -385,7 +383,6 @@ client_rbxview_WedgeMesh.cpp.obj
 client_rbxview_MaterialFactory.cpp.obj
 client_rendering_appdraw_AdornG3D.cpp.obj
 client_rendering_appdraw_AdornRbxGfx.cpp.obj
-client_rendering_appdraw_DrawAdorn.cpp.obj
 client_rendering_appdraw_Fonts.cpp.obj
 client_rendering_appdraw_HitTest.cpp.obj
 client_rendering_appdraw_RbxSubEntity.cpp.obj
