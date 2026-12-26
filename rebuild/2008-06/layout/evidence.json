@@ -21499,16 +21499,13 @@
   }
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfxRay.cpp": {
-  "source": "rebuild/2008-06/native-classes/RayFix2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfxSphere.cpp": {
-  "source": "rebuild/2008-06/native-classes/SphereFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast (bare cl, no forced includes)"
+  },
+  "sources": [
+   "rebuild/2008-06/native-classes/RayFix2008.cpp",
+   "rebuild/2008-06/native-classes/SphereFix2008.cpp"
+  ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/SystemAlignedMalloc.cpp": {
   "sources": [

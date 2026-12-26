@@ -19,6 +19,7 @@ namespace Ogre
 		ColourValue colour;
 		Vector3 offset;
 		AdornQuadric();
+		ManualObject* sphere(SceneManager*, const String&, ManualObject*, float, int, int);
 		void setOffset(const Vector3&);
 		ManualObject* cylinder(SceneManager*, const String&, ManualObject*, float, float, float, int, int);
 		ManualObject* disk(SceneManager*, const String&, ManualObject*, float, float, int, int);
@@ -114,9 +115,10 @@ namespace RBX
 		virtual void quad(const G3D::Vector3& v0, const G3D::Vector3& v1, const G3D::Vector3& v2,
 		    const G3D::Vector3& v3, const G3D::Color4& color);
 		Ogre::MeshPtr findMesh(std::string);
-		void localMatrix(Ogre::Matrix4&, const Ogre::Vector3&, const Ogre::Vector3&, const Ogre::Quaternion&);
+		__declspec(noalias) void localMatrix(Ogre::Matrix4&, const Ogre::Vector3&, const Ogre::Vector3&, const Ogre::Quaternion&);
 		std::string uniqueName();
 		void updateColor(const G3D::Color4&, bool);
+		__declspec(noinline) void updateColor(const G3D::Color4&, int);
 		void worldMatrix(Ogre::Matrix4&);
 		void drawMesh(const Ogre::MeshPtr&, const Ogre::Matrix4&, const Ogre::MaterialPtr&);
 
@@ -168,3 +170,52 @@ namespace RBX
 		drawMesh(mesh, world, textureMaterial);
 	}
 }
+
+// ---- merged from AdornRbxGfxSphere.cpp ----
+namespace RBX {
+class AdornMeshCache
+	{
+	public:
+		Ogre::MeshPtr& operator[](const std::string&);
+	};
+
+	static inline Ogre::ManualObject* emitUnitSphere(
+	    Ogre::SceneManager* scene, const std::string& name, Ogre::AdornQuadric& quadric)
+	{
+		return quadric.sphere(scene, name, 0, 1, 17, 17);
+	}
+
+	void AdornRbxGfx::sphere(const G3D::Sphere& value, const G3D::Color4& color, const G3D::Color4&)
+	{
+		Ogre::AdornQuadric quadric;
+		int section = 0;
+		updateColor(G3D::Color4(color.r * 0.8f, color.g * 0.8f, color.b * 0.8f, color.a * 0.8f), 0);
+		std::string key("sph0001");
+		Ogre::MeshPtr mesh = findMesh(key);
+		if (mesh.isNull())
+		{
+			Ogre::ManualObject* object = emitUnitSphere(
+			    (*(Ogre::SceneManager**)((char*)(*(void**)((char*)this + 4)) + 4)), "sph" + uniqueName(), quadric);
+			for (; section < (int)object->getNumSections(); ++section)
+				object->setMaterialName(section, (*(Ogre::MaterialPtr*)((char*)this + 0x24))->getName());
+			const unsigned int meshCounter = *(unsigned int*)((char*)this + 0x94);
+			mesh = object->convertToMesh((*(Ogre::SceneManager**)((char*)(*(void**)((char*)this + 4)) + 4))->getName() +
+			                                 "smsh" + Ogre::StringConverter::toString(meshCounter),
+			    Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+			(*(AdornMeshCache*)((char*)this + 0x78))[key] = mesh;
+			Ogre::Mesh* sphereMesh = mesh.getPointer();
+			float radius = sphereMesh->getBoundingSphereRadius();
+			Ogre::Sphere parameter(sphereMesh->getBounds().getCenter(), radius);
+			for (int i = 0; i < mesh->getNumSubMeshes(); ++i)
+			{
+				(*(Ogre::RbxSceneNode**)((char*)this + 0x34))
+				    ->setSphere((unsigned long)mesh->getSubMesh((unsigned short)i), parameter);
+			}
+		}
+		Ogre::Matrix4 world;
+		localMatrix(world, Ogre::Vector3(value.center.x, value.center.y, value.center.z),
+		    Ogre::Vector3(value.radius, value.radius, value.radius), Ogre::Quaternion(1, 0, 0, 0));
+		drawMesh(mesh, world, *(Ogre::MaterialPtr*)((char*)this + 0x24));
+	}
+}
+
