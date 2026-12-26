@@ -11098,16 +11098,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/value-set-inline"
   }
  },
- "rebuild/2008-06/layout/client/network/raknet30/source/RakPeer.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../layout/libraries/raknet30-2008/Source"
-  },
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_n261_client_network_raknet30_source_RakPeer.cpp",
-   "rebuild/2008-06/native-classes/RakPeerBan2008.cpp",
-   "rebuild/2008-06/native-classes/InterpolatingPhysicsReceiverRecovery_004b6290.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/network/raknet30/source/SocketLayer.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/SocketLayer.cpp",
@@ -11485,7 +11475,7 @@
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/RenderScene.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/../layout/libraries/fmod/inc"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/mesh"
   },
   "notes": [
    {
@@ -11613,7 +11603,9 @@
    "rebuild/2008-06/native-classes/Fn_007adbe0.cpp",
    "src/2008-06/007ad9b0.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_00501c30.cpp",
-   "rebuild/2008-06/native-classes/ClassStaticsRenderStats2008.cpp"
+   "rebuild/2008-06/native-classes/ClassStaticsRenderStats2008.cpp",
+   "rebuild/2008-06/native-classes/RenderSceneNew2008.cpp",
+   "rebuild/2008-06/native-classes/RenderSceneAllocateProxies.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/TextureProxy.cpp": {
@@ -13600,193 +13592,6 @@
      "// 00645560"
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/network/raknet30/source/RakPeerLifecycle.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
-  },
-  "sources": [
-   "rebuild/2008-06/native-classes/RakPeerLifecycle2008.cpp",
-   "rebuild/2008-06/native-classes/RakPeerSend2008.cpp",
-   "rebuild/2008-06/gated-sources/layout_n264_RakPeerUpstream.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/RenderSceneNew.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/mesh"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// 2008-06 native RBX::RenderNew::RenderScene (the Ogre render scene; inactive). Its own optimized unit (document-swap",
-     "// flags, /O2, /fp:fast, Ogre 1.4.5 client headers), 007aa770 .. 007ab0a0: setThrottle 007aa770, setLighting 007aa8b0,",
-     "// presetLighting 007aacc0, ??_G 007aae20 and the ctor 007aae40 (all exact), the dtor 007aaa30 and render 007ab0a0",
-     "// (7199 B, ?render@RenderScene@RenderNew@RBX@@UAEXPAVRenderDevice@G3D@@ABVGCamera@5@@Z; near miss, batch 38). render's",
-     "// (0052df80) and the 2008 disassembly. Declarations: RenderLib/RenderSceneNew2008.h."
-    ]
-   },
-   {
-    "line": 41,
-    "text": [
-     "// 006784f0 (cdecl, hidden ColourValue result, one const G3D::Color4&; copies r, g, b, a). INFERRED name: the",
-     "// registry has only func_006784f0; it sits just before VisualEngine's getVideoMemory 00678510 and the 2007"
-    ]
-   },
-   {
-    "line": 47,
-    "text": [
-     "// Exact target 005058f0 takes two GLight references (pointer ABI) and is",
-     "// passed directly to G3D::Array<GLight>::sort by 007afce0."
-    ]
-   },
-   {
-    "line": 70,
-    "text": [
-     "// The clear colour goes through the out-of-line G3D Color4(const Vector4&) (Color4.cpp; call 007ab068 ->",
-     "// 00476550, ret 4) into a named local, then the inline operator= copies it from the stack to +0x14.",
-     "// (A Color4 copy ctor would be inline: G3D Color4.inl.)"
-    ]
-   },
-   {
-    "line": 190,
-    "text": [
-     "// 007aaa30: native destructor body from exact analog, with complete native fork classes."
-    ]
-   },
-   {
-    "line": 204,
-    "text": [
-     "// 007a9d30 (thiscall, ret 8; called once from render 007ab2de as (engine, effectSettings +0x2f6)).",
-     "// INFERRED name: the registry has only func_007a9d30; the 2007 client's same helper is",
-     "// RenderLibNew/RenderScene.cpp RenderScene::FUN_0052c9b0(Ogre::VisualEngine*, bool) (shape source).",
-     "// 2008 evidence: scene manager = engine +0x4; setAmbientLight(ambient +0x354, alpha 1); colour-shift",
-     "// averages * 0.3333f (008749d4) of +0x344 (bottom) / +0x338 (top); brightness +0x350 clamped to",
-     "// [0.05, 5]; per shadowed light (Lighting +0x4c / +0x50, GLight stride 0x50, colour +0x40) \"rbxlight\"",
-     "// 008749c8 + StringConverter<int> 005bdef0, hasLight / getLight / createLight (SceneManager slots +0x8c /",
-     "// +0x88 / +0x84), the log strings 008749b0 / 00874990, setCastShadows inline (+0xa4), RbxEntity bounds",
-     "// (+0x27c, extent +0x294) radius * 0.8585f * 1.3f, setType(LT_POINT), setDiffuseColour / setPosition /",
-     "// setSpecularColour; stale \"rbxlight<n>\" destroyed (slot +0x90); with one shadowed light the \"rbxfl\"",
-     "// 00874980 fill light (0.4f 00832a18, 2000.0f 00874988, converter 006784f0); the trailing ambient average",
-     "// (Color3::operator/ 00514c40) and the first light's position.xyz() (00514890) results are unused.",
-     "// The second argument (EffectSettings::_useAllLightsInUnshadowedPass) is not read.",
-     "// NEAR MISS (batch 30: 2446 B -> 2633 B against 2616 B). Kept: the address-compare specular block, the",
-     "// create-first hasLight branch, the named specularScale copy. Rejected: r+g+b sum spelling (no change, /fp:fast",
-     "// reorders), a named diffuseScale copy before the diffuse product (2585 B), `specular = specular * (0.5f/peak)`",
-     "// (no change). Remaining: frame 0x118 vs 0x130 (the target has 0x18 more bytes of locals), the destroy loop is",
-     "// rotated/duplicated in ours, setCastShadows is `cmp [+0x2f4],0; setne` (a non-bool source) and the colour-shift",
-     "// sums load b, g, r.",
-     "// Batch 36: 2620 B against 2616 B (frame 0x124 vs 0x130). Kept: the compared Color3 is a block-scope local in the",
-     "// light loop and the ambient average a separate end-of-function local (2633 -> 2620 B, frame 0x118 -> 0x124); the",
-     "// ambient average sums ambientTop + ambientBottom (the target adds bottom.g+top.g, bottom.b+top.b, top.r+bottom.r,",
-     "// which the 2007 bottom + top spelling mirrors; that block now matches). Rejected: dropping /fp:fast from the unit",
-     "// (motivated by the target's two separate fmul 0.8585f / 1.3f, ours folds them into one constant): 3143 B and nine",
-     "// exact siblings lost. Remaining: the radius constant product is folded in ours, setCastShadows `cmp/setne`, the",
-     "// colour-shift sums' operand order, and the stack-slot assignment (0xc bytes of locals still missing)."
-    ]
-   },
-   {
-    "line": 296,
-    "text": [
-     "// 007aa19b..007aa22d: the target compares &lightingTerm1 (+0x36c) with the address of a stack Color3",
-     "// (esp+0x118, the slot the trailing ambient average is written to after the loops); equal -> normalise the colour so its",
-     "// largest component (std::max by reference) is at least 0.5, else scale by Color3(lightingTerm1)."
-    ]
-   },
-   {
-    "line": 374,
-    "text": [
-     "// 0055c4c0 (cdecl, hidden std::string result; registry ?originalAssetFolder@LDraw2Lua@RBX@@YA?AV?$basic_string@...@XZ).",
-     "// Body: native-classes/LDrawPath.cpp (declared ad hoc the same way in ImageContentRegistration.cpp)."
-    ]
-   },
-   {
-    "line": 382,
-    "text": [
-     "// 0097f36c: the \"m%d\" (00874a68) Ogre material name counter (zero-initialised .bss). INFERRED name; the 2007"
-    ]
-   },
-   {
-    "line": 391,
-    "text": [
-     "// 007ab0a0 ?render@RenderScene@RenderNew@RBX@@UAEXPAVRenderDevice@G3D@@ABVGCamera@5@@Z (vtable 008749dc slot 5,",
-     "// thiscall ret 8). The RenderDevice argument is the Ogre::VisualEngine (sceneManager +0x4, camera +0x8,",
-     "// RenderLibNew/RenderScene.cpp RenderScene::render, 0052df80), which gives the statement shapes; 2008 adds the",
-     "// per-level pass loop, the reflect pass from level 0 and the RbxEntity LOD budget.",
-     "// NEAR MISS (batch 38): 7345 B against 7199 B, frame 0x2fc vs 0x310; every call, vtable slot and constant",
-     "// matches. Kept: getVertex before the scaled normal, the sphere branch first, named sphere / mesh boxes and",
-     "// min / max corners, the lod if / else, cframe() before the quaternion, slot 54 0067c6a0 for the visibility",
-     "// call, one throw guarded by a ternary (7406 -> 7345 B). Rejected: the same guard as a short-circuit ||",
-     "// expression (7378 B). Remaining: register allocation (the target keeps engine in edi and this in ebp, the",
-     "// camera reference in no register), 0x14 bytes of locals, the software-path guard materialises a bool (sete),",
-     "// and the Sphere centre copies call the rgmain Vector3 copy constructor import (00804498) in the target.",
-     "// Batch 39: direct member access through the new friend / protected declarations (RbxEntity mBounds,",
-     "// mCameraNotified, mLodBudget, mMinimumLod; RbxSubMesh bounds; RenderSceneBase chunkArray) replaced the",
-     "// fixed-offset helpers (same object). Kept: the throw guard as a pointer-valued ternary (the software arm is a",
-     "// plain test/je, no sete): 7345 -> 7337 B. Rejected: two throw statements as in the 2007 analog (two throw",
-     "// sites, 7397 B; the target has one); the 2007 `getMinimum() + offset` operator+ mesh box (7351 B; the box",
-     "// constructor stays inlined). Remaining: the target calls the imported inline Vector3 copy constructor (Sphere",
-     "// centres) and AxisAlignedBox(min, max) (mesh box) where ours inlines them, `this` in ebp / InterlockedDecrement",
-     "// through memory in the target, and 0x14 bytes of locals."
-    ]
-   },
-   {
-    "line": 501,
-    "text": [
-     "// 007ab823 / 007ab867: lod = 0 is stored again before the compare, and the compare is the negated",
-     "// `<` (test ah, 5; jnp), i.e. an if / else on -z < 80."
-    ]
-   },
-   {
-    "line": 520,
-    "text": [
-     "// The 2007 analog's getVertex returns a writable reference; the native header declares it const.",
-     "// The target calls getVertex 007a9c90 before scaling the normal (007ab911 / 007ab916)."
-    ]
-   },
-   {
-    "line": 655,
-    "text": [
-     "// One shared throw site (007acb93) for both the hardware and the software checks."
-    ]
-   },
-   {
-    "line": 689,
-    "text": [
-     "// 007ac6b7: the sphere branch is laid out first (je to the mesh-bounds branch 007ac7f6)."
-    ]
-   },
-   {
-    "line": 696,
-    "text": [
-     "// The sphere box (007ac788, esp+0x188) is destroyed after the 007a9c40 call: a named local.",
-     "// The minimum corner is computed and stored first (007ac703..007ac74f), then the maximum."
-    ]
-   },
-   {
-    "line": 709,
-    "text": [
-     "// The offset box (007ac872, esp+0x78) is destroyed after the 007a9c40 call: a named local."
-    ]
-   },
-   {
-    "line": 746,
-    "text": [
-     "// cframe() is called before the quaternion is initialised (007ac9c5)."
-    ]
-   },
-   {
-    "line": 771,
-    "text": [
-     "// vtable +0xd8 (007acc0a): RbxEntity slot 54 0067c6a0, not MovableObject::setVisible (+0x74)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/RenderSceneNew2008.cpp",
-   "rebuild/2008-06/native-classes/RenderSceneAllocateProxies.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/RenderSceneBase.cpp": {
@@ -23158,5 +22963,18 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
+ },
+ "rebuild/2008-06/layout/client/network/raknet30/source/RakPeer.cpp": {
+  "build": {
+   "flags": null
+  },
+  "sources": [
+   "rebuild/2008-06/native-classes/RakPeerLifecycle2008.cpp",
+   "rebuild/2008-06/native-classes/RakPeerSend2008.cpp",
+   "rebuild/2008-06/gated-sources/layout_n264_RakPeerUpstream.cpp",
+   "rebuild/2008-06/gated-sources/layout_n261_client_network_raknet30_source_RakPeer.cpp",
+   "rebuild/2008-06/native-classes/RakPeerBan2008.cpp",
+   "rebuild/2008-06/native-classes/InterpolatingPhysicsReceiverRecovery_004b6290.cpp"
+  ]
  }
 }
