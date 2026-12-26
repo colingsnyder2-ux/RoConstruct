@@ -313,7 +313,6 @@ client_app_v8datamodel_Visit.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
 client_app_v8datamodel_WorldServiceFactories.cpp.obj
 client_app_util_Unidentified.cpp.obj
-client_app_v8datamodel_StdVector.cpp.obj
 client_app_v8kernel_Body.cpp.obj
 client_app_v8kernel_Cofm.cpp.obj
 client_app_v8kernel_Connector.cpp.obj
