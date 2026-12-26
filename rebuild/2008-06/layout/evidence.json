@@ -7962,7 +7962,14 @@
    "rebuild/2008-06/native-classes/HttpTransportState.cpp",
    "rebuild/2008-06/native-classes/HttpTrustState.cpp",
    "rebuild/2008-06/native-classes/HttpTrustInitialize.cpp",
-   "rebuild/2008-06/native-classes/Live3_Negotiate.cpp"
+   "rebuild/2008-06/native-classes/Live3_Negotiate.cpp",
+   "rebuild/2008-06/native-classes/HttpWinInet.cpp",
+   "rebuild/2008-06/native-classes/HttpRobloxSite.cpp",
+   "rebuild/2008-06/native-classes/Fn_00569920.cpp",
+   "rebuild/2008-06/native-classes/HttpScriptCheck.cpp",
+   "rebuild/2008-06/native-classes/Fn_00569a40.cpp",
+   "rebuild/2008-06/native-classes/Fn_00569ae0.cpp",
+   "rebuild/2008-06/native-classes/HttpTrustCheck.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -19322,20 +19329,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
- },
- "rebuild/2008-06/layout/client/app/util/HttpRequest.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "sources": [
-   "rebuild/2008-06/native-classes/HttpWinInet.cpp",
-   "rebuild/2008-06/native-classes/HttpRobloxSite.cpp",
-   "rebuild/2008-06/native-classes/Fn_00569920.cpp",
-   "rebuild/2008-06/native-classes/HttpScriptCheck.cpp",
-   "rebuild/2008-06/native-classes/Fn_00569a40.cpp",
-   "rebuild/2008-06/native-classes/Fn_00569ae0.cpp",
-   "rebuild/2008-06/native-classes/HttpTrustCheck.cpp"
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModelSettings.cpp": {
   "build": {
