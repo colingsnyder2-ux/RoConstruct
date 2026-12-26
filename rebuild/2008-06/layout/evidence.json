@@ -8848,7 +8848,8 @@
   "sources": [
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_Feature.cpp",
    "rebuild/2008-06/native-classes/FeatureLocalFrame2008.cpp",
-   "rebuild/2008-06/gated-sources/layout_n260_client_app_v8datamodel_AddrRange_0060a000_0060bfff.cpp"
+   "rebuild/2008-06/gated-sources/layout_n260_client_app_v8datamodel_AddrRange_0060a000_0060bfff.cpp",
+   "rebuild/2008-06/native-classes/RenderCoordFix2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Flag.cpp": {
@@ -20076,22 +20077,6 @@
      "// out-of-line callee 00576510, the storage2<value<string>, value<string>> copy constructor (two basic_string copy",
      "// ctors at +0 / +0x1c). Used by the DataModel asynchronous HTTP helper 0057be10 (not recovered); instantiated here",
      "// so both bodies are emitted."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/FeatureGetRenderCoord.cpp": {
-  "source": "rebuild/2008-06/native-classes/RenderCoordFix2008.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// RenderCoordFix2008: server-exact Feature::getRenderCoord (src/2008-06/0060a490.cpp, 100% masked).",
-     "// Stand-in callees bridged by target call-site identity (runtimeCast->__RTDynamicCast,",
-     "// localTransform->computeLocalCoordinateFrame, convert->getCoordinateFrame,",
-     "// get->CoordinateFrame::operator*, RTTI type descriptors). Body stripped from layout Feature.cpp (snapshot only).",
-     "// from server: 100% by king_originala"
     ]
    }
   ]
