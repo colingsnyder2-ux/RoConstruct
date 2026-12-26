@@ -117,7 +117,6 @@ client_app_reflection_ReflectionMetadata.cpp.obj
 client_win_App.cpp.obj
 libraries_xtp_RobloxBuild_Common_XTPImageManager_fr.cpp.obj
 client_win_SettingsDialog.cpp.obj
-client_app_reflection_MetadataClassNames.cpp.obj
 client_app_v8datamodel_GlobalsNameConstantsAndStatics.cpp.obj
 client_win_CWorkspaceMethods.cpp.obj
 client_app_v8datamodel_BrickColor.cpp.obj
@@ -317,7 +316,6 @@ client_app_util_FactoryProducts.cpp.obj
 client_app_v8datamodel_Tool.cpp.obj
 client_app_v8datamodel_ToolsPart.cpp.obj
 client_app_v8datamodel_UserController.cpp.obj
-client_app_v8datamodel_ValueConverter.cpp.obj
 client_app_v8datamodel_ValueDouble.cpp.obj
 client_app_v8datamodel_ViewNewSurface.cpp.obj
 client_app_v8datamodel_Visit.cpp.obj
@@ -382,7 +380,6 @@ client_network_FunctorManagerManagerManage.cpp.obj
 client_network_LoginRenewer.cpp.obj
 client_network_NetworkSettings.cpp.obj
 client_network_Player.cpp.obj
-client_network_RefPropDescriptorTemplates.cpp.obj
 client_win_RenderStatsItemPending.cpp.obj
 client_network_ReplicatorReceive.cpp.obj
 client_network_Streaming.cpp.obj
