@@ -477,7 +477,6 @@ client_win_NullDoc.cpp.obj
 client_win_ObjectBrowser.cpp.obj
 client_win_RBXImage.cpp.obj
 client_win_RobloxView.cpp.obj
-client_win_Scriptdoc.cpp.obj
 client_win_SecureHtmlView.cpp.obj
 client_win_VersionInfo.cpp.obj
 libraries_g3d_source_contrib_ifsbuilder_ifsmodel.cpp.obj
