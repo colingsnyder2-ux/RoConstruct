@@ -46,7 +46,6 @@ client_app_humanoid_Humanoid.cpp.obj
 client_app_v8datamodel_DataModel.cpp.obj
 client_app_v8datamodel_DataModelInitialize.cpp.obj
 client_app_v8datamodel_Decal.cpp.obj
-client_app_util_FactoryProductGetClassName.cpp.obj
 client_network_Players.cpp.obj
 client_app_v8datamodel_Lighting.cpp.obj
 client_app_v8datamodel_PVInstance.cpp.obj
@@ -101,6 +100,7 @@ client_win_SaveToRobloxDialog.cpp.obj
 client_win_WebToolbox.cpp.obj
 libraries_jpeg_jmemmgr.cpp.obj
 client_app_v8datamodel_PartInstanceMethods.cpp.obj
+client_app_v8datamodel_PartInstance.cpp.obj
 client_rendering_g3d_glg3dcpp_GPUProgram.cpp.obj
 client_app_script_ScriptContext.cpp.obj
 client_app_util_ContentProvider.cpp.obj
@@ -196,7 +196,6 @@ client_app_v8datamodel_GlobalsRegistryPtr.cpp.obj
 client_rbxview_PartUpdateMesh.cpp.obj
 client_rbxview_RegionRendererRender.cpp.obj
 client_app_v8datamodel_RootDescriptor.cpp.obj
-client_rendering_g3d_glg3dcpp_Shape.cpp.obj
 client_app_v8datamodel_SparklesEffect.cpp.obj
 libraries_xtp_RobloxBuild_ReportControl_CXTPReportRowsMethods.cpp.obj
 client_app_reflection_TypedPropertyDescriptor.cpp.obj
@@ -272,7 +271,6 @@ client_app_v8datamodel_Mouse.cpp.obj
 client_app_v8datamodel_MouseCommand.cpp.obj
 client_app_v8datamodel_ExplosionBlast.cpp.obj
 client_app_v8datamodel_PartByLocalCharacterFilterResult.cpp.obj
-client_app_v8datamodel_PartInstance.cpp.obj
 client_app_v8datamodel_PhysicsService.cpp.obj
 client_app_v8datamodel_DataModelOnDescendentAdded.cpp.obj
 client_app_v8datamodel_RefPropDescriptorBatchB.cpp.obj
@@ -433,7 +431,6 @@ client_rendering_g3d_glg3dcpp_LightingParameters.cpp.obj
 client_rendering_g3d_glg3dcpp_Milestone.cpp.obj
 client_app_v8datamodel_Sky.cpp.obj
 client_rendering_g3d_glg3dcpp_TextureFormat.cpp.obj
-client_rendering_g3d_glg3dcpp_UserInput.cpp.obj
 client_rendering_g3d_glg3dcpp_VAR.cpp.obj
 client_rendering_g3d_glg3dcpp_VARArea.cpp.obj
 client_rendering_g3d_glg3dcpp_getOpenGLState.cpp.obj
