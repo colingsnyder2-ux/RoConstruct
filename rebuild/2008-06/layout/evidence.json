@@ -10223,7 +10223,11 @@
    "rebuild/2008-06/native-classes/Fn_005e7580.cpp",
    "rebuild/2008-06/native-classes/PrimitiveNewGeometry.cpp",
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_PrimitiveExtraA.cpp",
-   "rebuild/2008-06/gated-sources/layout_trim_SpatialFilter.cpp"
+   "rebuild/2008-06/gated-sources/layout_trim_SpatialFilter.cpp",
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_PrimitiveLifetime.cpp",
+   "work/native-client/one-build-extras/OneBuildPrimitiveGetContact.cpp",
+   "rebuild/2008-06/native-classes/PrimitiveSurfaceData.cpp",
+   "rebuild/2008-06/native-classes/AppUnit5E4PrimitiveParts.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/RigidJoint.cpp": {
@@ -18717,17 +18721,6 @@
    "src/2008-06/00575890.cpp",
    "rebuild/2008-06/native-classes/DataModelGetRenderSettings_00578c20.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_00458610.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/PrimitiveMethods.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
-  },
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_PrimitiveLifetime.cpp",
-   "work/native-client/one-build-extras/OneBuildPrimitiveGetContact.cpp",
-   "rebuild/2008-06/native-classes/PrimitiveSurfaceData.cpp",
-   "rebuild/2008-06/native-classes/AppUnit5E4PrimitiveParts.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/network/ClientMethods.cpp": {
