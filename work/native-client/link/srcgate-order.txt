@@ -81,7 +81,6 @@ client_win_PropGrid.cpp.obj
 client_app_v8datamodel_LocalBackpackItems.cpp.obj
 client_rendering_g3d_glg3dcpp_GFont.cpp.obj
 client_app_gui_UnifiedWidget.cpp.obj
-client_app_script_ScriptContextMethods.cpp.obj
 client_rbxview_ViewNewPartMesh.cpp.obj
 client_app_gui_GuiItem.cpp.obj
 client_app_util_RunStateOwner.cpp.obj
@@ -195,7 +194,6 @@ client_app_v8datamodel_LuaPush.cpp.obj
 client_app_v8datamodel_GlobalsStringTables.cpp.obj
 client_app_v8datamodel_GlobalsRegistryAndCaches.cpp.obj
 client_app_v8datamodel_GlobalsRegistryPtr.cpp.obj
-client_app_v8datamodel_HolderMethods.cpp.obj
 client_rbxview_PartUpdateMesh.cpp.obj
 client_rbxview_RegionRendererRender.cpp.obj
 client_app_v8datamodel_RootDescriptor.cpp.obj
