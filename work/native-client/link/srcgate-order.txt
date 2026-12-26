@@ -132,7 +132,6 @@ client_app_gui_ProfanityFilter.cpp.obj
 client_app_gui_ScoreHud.cpp.obj
 client_app_gui_Widget.cpp.obj
 client_app_humanoid_FallingDown.cpp.obj
-client_app_humanoid_HumanoidCamera.cpp.obj
 client_app_humanoid_HumanoidState.cpp.obj
 client_app_humanoid_RunningBase.cpp.obj
 client_app_reflection_Reflection_function.cpp.obj
