@@ -357,7 +357,6 @@ client_network_LoginRenewer.cpp.obj
 client_network_NetworkSettings.cpp.obj
 client_network_Player.cpp.obj
 client_win_RenderStatsItemPending.cpp.obj
-client_network_ReplicatorReceive.cpp.obj
 client_network_Streaming.cpp.obj
 client_network_raknet30_source_CheckSum.cpp.obj
 client_network_raknet30_source_DataBlockEncryptor.cpp.obj
