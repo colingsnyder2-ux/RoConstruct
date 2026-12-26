@@ -473,6 +473,8 @@ namespace RBX
 			// appends to replicationContainers (+0x2c58), calls 004b52b0 with shared_from(container) and the bool, then visits the
 			// descendents with the bound onDescendentAdded 004aff70 (visitDescendents 004ae570). Body not recovered.
 			void addReplicationContainer(Instance* container, bool flag);
+			ReplicationData& addReplicationData(boost::shared_ptr<Instance> instance, bool flag);
+			void onDescendentAdded(boost::shared_ptr<Instance> instance);
 		};
 
 #ifndef NATIVE_REPLICATOR_NO_STATS_ITEM
