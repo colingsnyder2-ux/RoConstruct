@@ -89,7 +89,6 @@ client_app_gui_GuiItem.cpp.obj
 client_app_util_RunStateOwner.cpp.obj
 client_rendering_g3d_glg3dcpp_Sky.cpp.obj
 client_win_CPropGridMethods.cpp.obj
-client_network_NetworkCtor.cpp.obj
 client_network_ClientMethods.cpp.obj
 client_rendering_g3d_g3dcpp_GImageFormats.cpp.obj
 client_win_DxUserInput.cpp.obj
@@ -159,7 +158,6 @@ client_app_tool_ToolsArrow.cpp.obj
 client_app_tool_GroupDragTool.cpp.obj
 client_app_tool_MegaDragger.cpp.obj
 client_app_tool_NullTool.cpp.obj
-client_app_tool_ServiceProviderClassIndexFind.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
 client_network_PlayerAppearance.cpp.obj
 client_app_v8datamodel_DataModelSettings.cpp.obj
@@ -366,7 +364,6 @@ client_app_v8world_SpatialHash.cpp.obj
 client_app_v8world_TreeStage.cpp.obj
 client_app_v8world_World.cpp.obj
 client_app_v8world_WorldMethods.cpp.obj
-client_app_v8world_WorldJoint.cpp.obj
 client_app_v8xml_SerializerV2.cpp.obj
 client_app_v8xml_XmlElement.cpp.obj
 client_app_v8xml_XmlSerializer.cpp.obj
