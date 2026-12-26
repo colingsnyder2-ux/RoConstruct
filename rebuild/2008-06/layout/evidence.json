@@ -8635,7 +8635,8 @@
    "rebuild/2008-06/native-classes/AutoRecover_00448fd0.cpp",
    "rebuild/2008-06/native-classes/DebugSettingsSpecData.cpp",
    "rebuild/2008-06/native-classes/DebugSettingsSingleton.cpp",
-   "rebuild/2008-06/native-classes/DebugSettingsSing.cpp"
+   "rebuild/2008-06/native-classes/DebugSettingsSing.cpp",
+   "rebuild/2008-06/native-classes/Fn_00446290.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNATIVE_DEBUGSETTINGS_PENDING /GS-"
@@ -17622,21 +17623,6 @@
   "build": {
    "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /D_WIN32_WINNT=0x0400 /D_WIN32_IE=0x0400 /DWINVER=0x0400 /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
   }
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/StdVector.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00446290.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNATIVE_DEBUGSETTINGS_PENDING /GS- /U_RELEASEASSERT",
-     "// 00446290 protected: void __thiscall std::vector<enum RBX::DebugSettings::ErrorReporting,class std::allocator<enum RBX::DebugSettings::ErrorReporting> >::_Insert_n(class std::_Vector_const_iterator<enum RBX::DebugSettings::ErrorReporting,class std::allocator<enum RBX::DebugSettings::ErrorReporting> >,unsigned int,enum RBX::DebugSettings::ErrorReporting const &) as its own unit (template mode, extract_fn.py; includes from DebugSettings.cpp), no afx prelude."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8world/MotorJoint.cpp": {
   "sources": [
