@@ -345,7 +345,6 @@ client_app_v8world_Joint.cpp.obj
 client_app_v8world_JointBuilder.cpp.obj
 client_app_v8world_JointStageEvents.cpp.obj
 client_app_v8world_JointStage.cpp.obj
-client_app_v8world_LeavesBlockBlockContact.cpp.obj
 client_app_v8world_Mechanism.cpp.obj
 client_app_v8world_MotorJoint.cpp.obj
 client_app_v8world_MutilJoint.cpp.obj
