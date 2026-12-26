@@ -48,7 +48,6 @@ client_app_v8datamodel_Decal.cpp.obj
 client_network_Players.cpp.obj
 client_app_v8datamodel_Lighting.cpp.obj
 client_app_v8datamodel_PVInstance.cpp.obj
-client_app_v8datamodel_SurfacePropDescriptor.cpp.obj
 client_app_v8datamodel_Surfaces.cpp.obj
 client_app_v8datamodel_ServiceEventsCopyCtors.cpp.obj
 client_app_v8datamodel_MouseCommandMethods.cpp.obj
