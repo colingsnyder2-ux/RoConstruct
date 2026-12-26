@@ -490,7 +490,6 @@ client_win_MyXTPCommandBars.cpp.obj
 client_win_NullDoc.cpp.obj
 client_win_ObjectBrowser.cpp.obj
 client_win_RBXImage.cpp.obj
-client_win_Roblox.cpp.obj
 client_win_RobloxView.cpp.obj
 client_win_Scriptdoc.cpp.obj
 client_win_SecureHtmlView.cpp.obj
