@@ -471,7 +471,6 @@ libraries_xtp_Source_CommandBars_CXTPCommandBar_ProcessSpecialKey.cpp.obj
 client_win_ChatPrompt.cpp.obj
 client_win_ChildFrm.cpp.obj
 client_win_DHTMLWindow.cpp.obj
-client_win_HolderPropertyDescriptor.cpp.obj
 client_win_LDraw2RobloxMapRoot.cpp.obj
 client_win_LDrawMapOperations.cpp.obj
 client_win_LDrawParser.cpp.obj
