@@ -870,3 +870,27 @@ S::S(const char* text, Shared value) : first(), second(text), owner(value), empt
 template void std::list<RBX::Network::AbuseReport::Message,
     std::allocator<RBX::Network::AbuseReport::Message> >::_Incsize(std::list<RBX::Network::AbuseReport::Message,
     std::allocator<RBX::Network::AbuseReport::Message> >::size_type);
+
+
+// ---- merged from ContentProviderUnlock.cpp ----
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
+struct ContentProvider
+{
+	int value;
+	unsigned char flag;
+	int count;
+	void f();
+};
+
+void ContentProvider::f()
+{
+	if (--count != 0)
+		return;
+
+	if (flag)
+		ReleaseMutex((void*)value);
+	else
+		LeaveCriticalSection((LPCRITICAL_SECTION)value);
+}
+
