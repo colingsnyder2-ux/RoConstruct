@@ -10817,7 +10817,8 @@
    "rebuild/2008-06/native-classes/SpatialHashGetNextGrid.cpp",
    "rebuild/2008-06/native-classes/SpatialHashNewTreeNode.cpp",
    "rebuild/2008-06/native-classes/SpatialHashTouchingExtents.cpp",
-   "rebuild/2008-06/native-classes/Inferred_00659370.cpp"
+   "rebuild/2008-06/native-classes/Inferred_00659370.cpp",
+   "rebuild/2008-06/gated-sources/layout_trim3_client_app_v8world_AddrRange_00606000_00607fff.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/World.cpp": {
@@ -16184,7 +16185,6 @@
   "build": {}
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/RenderSceneVertexList.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n257_client_rendering_renderlib_AddrRange_00546000_00547fff.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
@@ -16227,6 +16227,10 @@
      "// 0054ae90: element accessor - returns self->data + index (body AutoRecover_0054ae90.cpp)."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_n257_client_rendering_renderlib_AddrRange_00546000_00547fff.cpp",
+   "rebuild/2008-06/gated-sources/layout_n256_client_rendering_renderlib_AutoRecover_0054bec0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/SpecData.cpp": {
@@ -21738,94 +21742,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/Intersects.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim3_client_app_v8world_AddrRange_00606000_00607fff.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native SpatialHash grid lookups 0065a6f0 and 0065a7d0 (inactive).",
-     "// INFERRED: the target inlines G3D::Array::append (recursive in the vendor header, so the compiler normally leaves it out of",
-     "// line; its recursive inner call is the separate instance 0059a190). Forcing the inline expansion reproduces 0065a6f0."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// 0065a6f0"
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 0065a7d0"
-    ]
-   },
-   {
-    "line": 19,
-    "text": [
-     "// 00659920 (`ret 8`; caller destroyNode 0065a080): clears the child bit (x + 2y + 4z of the original grid at each depth) in",
-     "// the tree node of every level above `level` and releases tree nodes that end up unreferenced and childless, stopping at",
-     "// the first one that is still in use. INFERRED name (the 2007 SpatialHash has no tree levels).",
-     "// PARKED: 231 B vs 231 B, 96.1%: only the scheduling of the hash xor chain vs the pushes of the &parentGrid argument differs",
-     "// (target pushes &parentGrid before finishing the hash). Rejected: hash in a local before the call, member-wise",
-     "// parentGrid assignment."
-    ]
-   },
-   {
-    "line": 45,
-    "text": [
-     "// 2008-06 native RBX::BlockBlockContact loadGeoPairEdgeEdge 00607ea0 / loadGeoPairEdgeEdgePlane 00608030.",
-     "// Statement order from the byte-exact mined analogs src/2008-06/00607ea0.cpp and src/2008-06/00608030.cpp.",
-     "// Real declarations: native-headers/leaves2008/BlockBlockContact2008.h and its included 2008 engine headers.",
-     "// Both functions proved byte-exact (238 B / 296 B) with identity by agent_prove.py 2026-11-19.",
-     "//",
-     "// GEO_BLOCK(i) loads Primitive::geometry (Primitive +0x9c, documented in Primitive2008.h) from the Edge's",
-     "// prim0/prim1 array (Edge +0xc, documented in Edge.h). The byte-exact analogs use the direct field chain",
-     "// `bodies[i]->faces`; the public inline accessors getPrimitive(i)->getGeometry() carry an inline-call",
-     "// boundary that makes MSVC evaluate the getEdgeVertex argument before the object pointer, changing the",
-     "// register/spill plan. The direct field access reproduces the original schedule. No struct is defined here.",
-     "//",
-     "// The std::pair<int,float> scratch reproduces the analog's `struct Saved { int value; float extent; }`",
-     "// stack layout (int in the lower slot +0x10, float in +0x14) without defining a type in this unit."
-    ]
-   },
-   {
-    "line": 79,
-    "text": [
-     "// donor v8world/Contact.h inline (declared in BlockBlockContact2008.h); needs the complete 2008 Block."
-    ]
-   },
-   {
-    "line": 88,
-    "text": [
-     "// 00607ea0: the analog loads the two bodies (second/b1 then first/b0) into locals before create, then",
-     "// computes mappedSecond (b1) before mappedFirst (b0). Match that statement order with real classes."
-    ]
-   },
-   {
-    "line": 91,
-    "text": [
-     "// 00608030: analog loads primitive1 (b1) / primitive0 (b0) bodies before create, computes saved.extent",
-     "// from geometry0 (b0) first, then id1 (b1) before id0 (b0), then stores in setEdgeEdgePlane order."
-    ]
-   },
-   {
-    "line": 109,
-    "text": [
-     "// INFERRED: free helper next to Inferred_00659460.cpp (cell index of a point at a hash level): 006594b0 (94 B, cdecl,",
-     "// hidden result pointer, shift, point) writes six floats. Name and AABox result type inferred from the +0..0x14 store layout.",
-     "// NEAR MISS (92 of 94 B): target prefix through the (value + 1) sums matches; the target multiplies the three sums by one",
-     "// shared `fld st(0)`-duplicated cell (fld st0, fld st0, fmulp st5, fld st0, fmulp st3, fmulp st3) where this form emits",
-     "// two fewer dups. Rejected: AABox result (zero-inits the output), named cell float, per-component multiplies."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/JointStageOnPrimitiveAdded.cpp": {
   "source": "rebuild/2008-06/native-classes/JointStageFix2008.cpp",
   "build": {},
@@ -22279,23 +22195,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rbxview/MeshCtorLevelBuilder.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_005004d0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: no native headers were visible, so all types and callees are declared locally.",
-     "// INFERRED: this is a Mesh-derived constructor that builds one Level via a LevelBuilder.",
-     "// INFERRED: the exact LevelBuilder layout and the mapToUvw_Legacy signature are guesses."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/MeshFactoryWedgeMeshInitCache.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -22314,7 +22213,8 @@
   ],
   "sources": [
    "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_AutoRecover_004ef7b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004fdaf0.cpp"
+   "rebuild/2008-06/native-classes/AutoRecover_004fdaf0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_005004d0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rbxview/PartUpdateMesh.cpp": {
@@ -22536,42 +22436,6 @@
     "line": 151,
     "text": [
      "// Plain 004e2c80 sibling: same faces, flat UVs on bevel joins."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/renderlib/ArrayCtor.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n256_client_rendering_renderlib_AutoRecover_0054bec0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 3,
-    "text": [
-     "// =============================================================================",
-     "// AutoRecover_0054bec0.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/rendering/renderlib/AutoRecover_0054bec0.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
     ]
    }
   ]
