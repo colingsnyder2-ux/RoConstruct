@@ -353,3 +353,27 @@ template class std::_Vector_const_iterator<RBX::Lua::YieldingThreads2008::Waitin
     std::allocator<RBX::Lua::YieldingThreads2008::WaitingThread> >;
 template class std::_Vector_iterator<RBX::Lua::YieldingThreads2008::WaitingThread,
     std::allocator<RBX::Lua::YieldingThreads2008::WaitingThread> >;
+
+#include "reflection/type.h"
+namespace RBX { namespace Lua { FunctionRef::FunctionRef() : functionId(0) {} } }
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<>
+		Lua::FunctionRef& Value::convert<Lua::FunctionRef>()
+		{
+			if (isType<void>())
+			{
+				value = Lua::FunctionRef();
+				_type = &Type::singleton<Lua::FunctionRef>();
+			}
+			Lua::FunctionRef* result = boost::any_cast<Lua::FunctionRef>(&value);
+			if (!result)
+				throw std::runtime_error("Unable to cast value to RBX::Lua::FunctionRef");
+			return *result;
+		}
+
+	}
+}
