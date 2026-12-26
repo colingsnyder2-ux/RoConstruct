@@ -37,7 +37,6 @@ client_app_tool_RunDragger.cpp.obj
 client_win_CClassImages.cpp.obj
 client_rendering_g3d_g3dcpp_ConvexPolyhedron.cpp.obj
 client_app_v8datamodel_TypedPropertyDescriptorValueOrderMember.cpp.obj
-client_app_util_ContentProviderServiceFind.cpp.obj
 client_app_util_Extents.cpp.obj
 client_app_util_FileSystem.cpp.obj
 client_app_util_ListClear.cpp.obj
@@ -203,7 +202,6 @@ client_app_v8datamodel_InsertObjectAction.cpp.obj
 client_app_util_Handle.cpp.obj
 client_app_util_StandardOut.cpp.obj
 client_app_v8datamodel_LuaPush.cpp.obj
-client_app_util_ClassNameStrings.cpp.obj
 client_app_v8datamodel_GlobalsStringTables.cpp.obj
 client_app_v8datamodel_GlobalsRegistryAndCaches.cpp.obj
 client_app_v8datamodel_GlobalsRegistryPtr.cpp.obj
@@ -301,7 +299,6 @@ client_app_v8datamodel_ExplosionBlast.cpp.obj
 client_app_v8datamodel_PartByLocalCharacterFilterResult.cpp.obj
 client_app_v8datamodel_PartInstance.cpp.obj
 client_app_v8datamodel_PhysicsService.cpp.obj
-client_network_PlayerServiceFinds.cpp.obj
 client_app_v8datamodel_DataModelOnDescendentAdded.cpp.obj
 client_app_v8datamodel_RefPropDescriptorBatchB.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
@@ -342,7 +339,6 @@ client_app_v8kernel_LinkCtorDtor.cpp.obj
 libraries_boost_libs_signals_src_signal_base.cpp.obj
 client_win_CRenderSettings.cpp.obj
 client_app_v8tree_EnumProperty.cpp.obj
-client_app_v8tree_G3DTypedProperties.cpp.obj
 client_app_v8tree_InstanceChildAcceptance.cpp.obj
 client_app_v8tree_InstanceTree.cpp.obj
 client_app_v8datamodel_ModelInstance.cpp.obj
