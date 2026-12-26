@@ -11668,7 +11668,7 @@
  },
  "rebuild/2008-06/layout/client/win/PropGrid.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": [
    {
@@ -11703,7 +11703,13 @@
   ],
   "sources": [
    "rebuild/2008-06/gated-sources/layout_n266_PropGrid.cpp",
-   "rebuild/2008-06/gated-sources/layout_comdat_client_templates_machinery.cpp"
+   "rebuild/2008-06/gated-sources/layout_comdat_client_templates_machinery.cpp",
+   "rebuild/2008-06/native-classes/FunctorInst_0042b950.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0041a890.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_0041c3e0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0041ae30.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0042b400.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0042b870.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/RobloxView.cpp": {
@@ -21171,19 +21177,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/win/HolderPropertyDescriptor.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/FunctorInst_0042b950.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0041a890.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_0041c3e0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0041ae30.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0042b400.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0042b870.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
-  }
  },
  "rebuild/2008-06/layout/client/win/RobloxWndDrawWithContentProvider.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0045e6c0.cpp",
