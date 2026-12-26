@@ -9162,7 +9162,8 @@
    "rebuild/2008-06/native-classes/TwinInst_0045ecc0.cpp",
    "rebuild/2008-06/native-classes/TwinInst_0045eef0.cpp",
    "rebuild/2008-06/native-classes/TwinInst_005a4bd0.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005a4cb0.cpp"
+   "rebuild/2008-06/native-classes/TwinInst_005a4cb0.cpp",
+   "rebuild/2008-06/native-classes/StatsViewGetters.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Surface.cpp": {
@@ -15015,22 +15016,6 @@
   "sources": [
    "rebuild/2008-06/native-classes/DataModelStep.cpp",
    "rebuild/2008-06/native-classes/DataModelRenderPasses.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/StatsViewGetters.cpp": {
-  "source": "rebuild/2008-06/native-classes/StatsViewGetters.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// Stats view getters (WorkspaceStatsNativeUnit closure). Views are pure offset reads on exe objects.",
-     "// INFERRED: view class bodies/offsets from asm only (005a0090..005a0120, 005faa20..005fadd0, 00574fa0..00574fd0, 005e9160..005e9180, 005a0490)."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/XTPCommandBars.cpp": {
