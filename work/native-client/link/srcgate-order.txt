@@ -90,7 +90,6 @@ client_app_script_ScriptContextMethods.cpp.obj
 client_rbxview_ViewNewPartMesh.cpp.obj
 client_app_gui_GuiItem.cpp.obj
 client_app_util_RunStateOwner.cpp.obj
-libraries_crt_StdSet_int.cpp.obj
 client_rendering_g3d_glg3dcpp_Sky.cpp.obj
 client_win_CPropGridMethods.cpp.obj
 client_network_NetworkCtor.cpp.obj
@@ -171,7 +170,6 @@ client_app_tool_ServiceProviderClassIndexFind.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
 client_network_PlayerAppearance.cpp.obj
 client_app_v8datamodel_DataModelSettings.cpp.obj
-libraries_mfc_atl_atlmfc_src_atl_AtlThrowImpl.cpp.obj
 client_rendering_rbxogre_AdornRbxGfxShapes.cpp.obj
 client_win_DHTMLWindowMethods.cpp.obj
 client_app_v8datamodel_RootInstance.cpp.obj
@@ -194,7 +192,6 @@ libraries_xtp_RobloxBuild_CommandBars_CXTPNewToolbarDlg.cpp.obj
 libraries_xtp_RobloxBuild_ReportControl_CXTPReportSelectedRows.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTShellTreeView.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTSplitPath.cpp.obj
-libraries_xtp_RobloxBuild_Common_CXTToolbarButtonTheme.cpp.obj
 client_app_v8datamodel_CameraConstants.cpp.obj
 client_app_v8world_ClumpStage.cpp.obj
 client_app_v8datamodel_CreateRenderDevice.cpp.obj
@@ -210,9 +207,7 @@ client_app_v8world_IPipelined.cpp.obj
 client_app_v8datamodel_InsertObjectAction.cpp.obj
 client_app_util_Handle.cpp.obj
 client_app_util_StandardOut.cpp.obj
-libraries_crt_LocaleId.cpp.obj
 client_app_v8datamodel_LuaPush.cpp.obj
-client_app_util_FileVersionInfo.cpp.obj
 client_app_util_ClassNameStrings.cpp.obj
 client_app_v8datamodel_GlobalsStringTables.cpp.obj
 client_app_v8datamodel_GlobalsRegistryAndCaches.cpp.obj
@@ -222,7 +217,6 @@ client_win_ComGuids.cpp.obj
 client_app_v8datamodel_HolderMethods.cpp.obj
 client_rbxview_PartUpdateMesh.cpp.obj
 client_network_raknet30_source_PluginInterface_ctor.cpp.obj
-libraries_scintilla_CTempBufferMethods.cpp.obj
 client_app_v8datamodel_ReflectionTypeSingletonLeftovers.cpp.obj
 client_rbxview_RegionRendererRender.cpp.obj
 client_app_v8datamodel_RootDescriptor.cpp.obj
@@ -236,7 +230,6 @@ client_rendering_rbxogre_V3BevelPlain.cpp.obj
 client_app_humanoid_MovingBaseStep.cpp.obj
 client_rbxview_ViewNewCharacterMeshTables.cpp.obj
 client_rbxview_SphereMesh.cpp.obj
-libraries_crt_WinOstream.cpp.obj
 client_app_v8datamodel_WorkspaceStatsNativeUnit.cpp.obj
 client_win_XItem.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_XTPCommandBar.cpp.obj
@@ -246,7 +239,6 @@ libraries_xtp_RobloxBuild_PropertyGrid_XTPPropertyGridInplaceEdit.cpp.obj
 client_win_RobloxWndDrawWithContentProvider.cpp.obj
 client_rbxview_ViewG3DFunctorManager.cpp.obj
 client_rendering_g3d_g3dcpp_Vector3HashTableGet.cpp.obj
-libraries_crt_operator_new.cpp.obj
 client_app_util_Boost.cpp.obj
 libraries_boost_libs_thread_src_mutex.cpp.obj
 client_win_CApp.cpp.obj
@@ -372,7 +364,6 @@ client_app_v8world_Block.cpp.obj
 client_app_v8world_Clump.cpp.obj
 client_app_v8world_Controller.cpp.obj
 client_app_v8world_GlueJoint.cpp.obj
-libraries_xtp_RobloxBuild_Common_XTPPrintingDialog_SetPos.cpp.obj
 client_app_v8world_IMoving.cpp.obj
 client_app_v8world_Joint.cpp.obj
 client_app_v8world_JointBuilder.cpp.obj
@@ -584,4 +575,3 @@ client_rbxview_MeshFactoryWedgeMeshInitCache.cpp.obj
 client_rendering_g3d_g3dcpp_LevelBuilder.cpp.obj
 client_rbxview_MeshCtorLevelBuilder.cpp.obj
 client_rendering_renderlib_ArrayCtor.cpp.obj
-libraries_crt_StdPair_int_string_copy.cpp.obj
