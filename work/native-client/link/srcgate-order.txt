@@ -327,7 +327,6 @@ client_app_v8world_Mechanism.cpp.obj
 client_app_v8world_MotorJoint.cpp.obj
 client_app_v8world_MutilJoint.cpp.obj
 client_app_v8world_Primitive.cpp.obj
-client_app_v8world_PrimitiveMethods.cpp.obj
 client_app_v8world_RigidJoint.cpp.obj
 client_app_v8world_RotateJoint.cpp.obj
 client_app_v8world_SimJobStage.cpp.obj
