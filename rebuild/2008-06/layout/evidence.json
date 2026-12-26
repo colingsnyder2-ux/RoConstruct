@@ -13396,23 +13396,6 @@
    "rebuild/2008-06/native-classes/AppUnit428BinderTemplates.cpp"
   ]
  },
- "rebuild/2008-06/layout/libraries/scintilla/CScintillaViewPrint.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /DNDEBUG /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/../layout/libraries/scintilla /I{headers}/../layout/libraries/scintilla/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native Scintilla::CScintillaView print/replace members (inactive): ScintillaDocView.cpp subset, variant file."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/CScintillaViewPrint.cpp",
-   "rebuild/2008-06/gated-sources/layout_n274_client_win_Stopgap6_004622e0.cpp"
-  ]
- },
  "rebuild/2008-06/layout/libraries/scintilla/ScintillaCtrl.cpp": {
   "source": "rebuild/2008-06/native-classes/ScintillaCtrl.cpp",
   "build": {
@@ -13420,10 +13403,14 @@
   }
  },
  "rebuild/2008-06/layout/libraries/scintilla/ScintillaDocView.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n258_libraries_scintilla_ScintillaDocView.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-isempty /I{headers}/../layout/libraries/scintilla /I{headers}/../layout/libraries/scintilla/include"
-  }
+  },
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_n258_libraries_scintilla_ScintillaDocView.cpp",
+   "rebuild/2008-06/native-classes/CScintillaViewPrint.cpp",
+   "rebuild/2008-06/gated-sources/layout_n274_client_win_Stopgap6_004622e0.cpp"
+  ]
  },
  "rebuild/2008-06/layout/client/app/script/BoostThreadStartup.cpp": {
   "source": "rebuild/2008-06/native-classes/BoostThreadStartup2008.cpp",
