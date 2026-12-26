@@ -11106,7 +11106,7 @@
  },
  "rebuild/2008-06/layout/client/network/Replicator.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DREPLICATOR_HEADER_DECLARES_SEND_BY_POINTER /I{headers}/variants/find-descriptor-loop"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /fp:fast /DREPLICATOR_HEADER_DECLARES_SEND_BY_POINTER /I{headers}/variants/find-descriptor-loop"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_trim_Replicator.cpp",
@@ -11128,7 +11128,12 @@
    "rebuild/2008-06/native-classes/ReplicatorOnPropertyChanged_004b0540.cpp",
    "rebuild/2008-06/native-classes/ReplicatorUpdate2008.cpp",
    "rebuild/2008-06/native-classes/DescriptorDictionarySendRecv2008.cpp",
-   "work/native-client/layout/roclib-units/0049f200.cpp"
+   "work/native-client/layout/roclib-units/0049f200.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorReadInstanceNew.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorOnReceiveTimestamp.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorAddReplicationContainer.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorTracking2008.cpp",
+   "rebuild/2008-06/native-classes/ReplicatorReadInstanceDelete.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/network/Streaming.cpp": {
@@ -19457,18 +19462,6 @@
   "sources": [
    "src/2008-06/00495380.cpp",
    "rebuild/2008-06/native-classes/Live2_PlayerApply.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/network/ReplicatorReceive.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/repl /I{headers}/variants/mark-outofline"
-  },
-  "sources": [
-   "rebuild/2008-06/native-classes/ReplicatorReadInstanceNew.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorOnReceiveTimestamp.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorAddReplicationContainer.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorTracking2008.cpp",
-   "rebuild/2008-06/native-classes/ReplicatorReadInstanceDelete.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/GImageFormats.cpp": {
