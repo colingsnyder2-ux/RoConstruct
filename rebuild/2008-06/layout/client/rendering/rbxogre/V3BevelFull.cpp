@@ -458,3 +458,147 @@ void BrickMeshRecovery::populate(const Vector3& size,RenderSurfaceTypes surfaces
 		for(int i=0;i<24;++i) Mesh::allocVertex(copies[i],static_cast<unsigned>(-1));
 	}
 }
+
+// ---- merged from V3BevelPlain.cpp ----
+
+
+typedef char LevelSizeProof[sizeof(Level2008) == 0x28 ? 1 : -1];
+typedef RBX::View::RenderSurfaceTypes RenderSurfaceTypes;
+extern float meshBevel;
+extern Array<Vector3> meshPositions;
+extern Array<Vector3> meshNormals;
+extern void __stdcall cloneMeshQuad(LevelRef&, unsigned, unsigned, unsigned, unsigned, unsigned*);
+
+class BrickMeshPlainRecovery : public Mesh
+{
+public:
+	void populate(const Vector3&, RenderSurfaceTypes, RBX::BrickColor);
+};
+
+void BrickMeshPlainRecovery::populate(const Vector3& size, RenderSurfaceTypes surfaces, RBX::BrickColor color)
+{
+	LevelRef level = new Level2008(RenderDevice::QUADS);
+	Mesh::Level* nativeLevel = level.getPointer();
+	levels.append(level);
+	Vector3 half = size * 0.5f;
+	float palette = static_cast<float>(color.getClosestPaletteIndex());
+	unsigned face[24];
+	recoveredMeshFace<RBX::NORM_X>(half, meshBevel, surfaces, palette, level, face);
+	recoveredMeshFace<RBX::NORM_Y>(half, meshBevel, surfaces, palette, level, face + 4);
+	recoveredMeshFace<RBX::NORM_Z>(half, meshBevel, surfaces, palette, level, face + 8);
+	recoveredMeshFace<RBX::NORM_X_NEG>(half, meshBevel, surfaces, palette, level, face + 12);
+	recoveredMeshFace<RBX::NORM_Y_NEG>(half, meshBevel, surfaces, palette, level, face + 16);
+	recoveredMeshFace<RBX::NORM_Z_NEG>(half, meshBevel, surfaces, palette, level, face + 20);
+	if (!(meshBevel > 0))
+		goto done;
+	Vector2 uv;
+	uv.y = flatTextureOrigin.y;
+	uv.x = palette * (1.0f / 32.0f) + flatTextureOrigin.x;
+	unsigned copies[24];
+	for (int i = 0; i < 24; ++i)
+		copies[i] = Mesh::allocVertex(meshPositions[face[i]], (&meshPositions)[1][face[i]], uv, true);
+	nativeLevel->indexArray.append(copies[3], copies[2], copies[4], copies[7]);
+	nativeLevel->indexArray.append(copies[11], copies[10], copies[7], copies[6]);
+	nativeLevel->indexArray.append(copies[6], copies[5], copies[15], copies[14]);
+	nativeLevel->indexArray.append(copies[5], copies[4], copies[23], copies[22]);
+	nativeLevel->indexArray.append(copies[10], copies[9], copies[0], copies[3]);
+	nativeLevel->indexArray.append(copies[2], copies[1], copies[20], copies[23]);
+	nativeLevel->indexArray.append(copies[12], copies[15], copies[22], copies[21]);
+	nativeLevel->indexArray.append(copies[14], copies[13], copies[8], copies[11]);
+	nativeLevel->indexArray.append(copies[17], copies[16], copies[21], copies[20]);
+	nativeLevel->indexArray.append(copies[13], copies[12], copies[16], copies[19]);
+	nativeLevel->indexArray.append(copies[9], copies[8], copies[19], copies[18]);
+	nativeLevel->indexArray.append(copies[1], copies[0], copies[18], copies[17]);
+	nativeLevel->indexArray.append(copies[7], copies[10], copies[3], copies[3]);
+	nativeLevel->indexArray.append(copies[4], copies[2], copies[23], copies[23]);
+	nativeLevel->indexArray.append(copies[5], copies[22], copies[15], copies[15]);
+	nativeLevel->indexArray.append(copies[11], copies[6], copies[14], copies[14]);
+	nativeLevel->indexArray.append(copies[16], copies[12], copies[21], copies[21]);
+	nativeLevel->indexArray.append(copies[13], copies[19], copies[8], copies[8]);
+	nativeLevel->indexArray.append(copies[0], copies[9], copies[18], copies[18]);
+	nativeLevel->indexArray.append(copies[17], copies[20], copies[1], copies[1]);
+	Mesh::allocVertex(copies[3], 1);
+	Mesh::allocVertex(copies[2], 1);
+	Mesh::allocVertex(copies[4], 1);
+	Mesh::allocVertex(copies[7], 1);
+	Mesh::allocVertex(copies[11], 1);
+	Mesh::allocVertex(copies[10], 1);
+	Mesh::allocVertex(copies[7], 1);
+	Mesh::allocVertex(copies[6], 1);
+	Mesh::allocVertex(copies[6], 1);
+	Mesh::allocVertex(copies[5], 1);
+	Mesh::allocVertex(copies[15], 1);
+	Mesh::allocVertex(copies[14], 1);
+	Mesh::allocVertex(copies[5], 1);
+	Mesh::allocVertex(copies[4], 1);
+	Mesh::allocVertex(copies[23], 1);
+	Mesh::allocVertex(copies[22], 1);
+	Mesh::allocVertex(copies[10], 1);
+	Mesh::allocVertex(copies[9], 1);
+	Mesh::allocVertex(copies[0], 1);
+	Mesh::allocVertex(copies[3], 1);
+	Mesh::allocVertex(copies[2], 1);
+	Mesh::allocVertex(copies[1], 1);
+	Mesh::allocVertex(copies[20], 1);
+	Mesh::allocVertex(copies[23], 1);
+	Mesh::allocVertex(copies[12], 1);
+	Mesh::allocVertex(copies[15], 1);
+	Mesh::allocVertex(copies[22], 1);
+	Mesh::allocVertex(copies[21], 1);
+	Mesh::allocVertex(copies[14], 1);
+	Mesh::allocVertex(copies[13], 1);
+	Mesh::allocVertex(copies[8], 1);
+	Mesh::allocVertex(copies[11], 1);
+	Mesh::allocVertex(copies[17], 1);
+	Mesh::allocVertex(copies[16], 1);
+	Mesh::allocVertex(copies[21], 1);
+	Mesh::allocVertex(copies[20], 1);
+	Mesh::allocVertex(copies[13], 1);
+	Mesh::allocVertex(copies[12], 1);
+	Mesh::allocVertex(copies[16], 1);
+	Mesh::allocVertex(copies[19], 1);
+	Mesh::allocVertex(copies[9], 1);
+	Mesh::allocVertex(copies[8], 1);
+	Mesh::allocVertex(copies[19], 1);
+	Mesh::allocVertex(copies[18], 1);
+	Mesh::allocVertex(copies[1], 1);
+	Mesh::allocVertex(copies[0], 1);
+	Mesh::allocVertex(copies[18], 1);
+	Mesh::allocVertex(copies[17], 1);
+	Mesh::allocVertex(copies[7], 1);
+	Mesh::allocVertex(copies[10], 1);
+	Mesh::allocVertex(copies[3], 1);
+	Mesh::allocVertex(copies[3], 1);
+	Mesh::allocVertex(copies[4], 1);
+	Mesh::allocVertex(copies[2], 1);
+	Mesh::allocVertex(copies[23], 1);
+	Mesh::allocVertex(copies[23], 1);
+	Mesh::allocVertex(copies[5], 1);
+	Mesh::allocVertex(copies[22], 1);
+	Mesh::allocVertex(copies[15], 1);
+	Mesh::allocVertex(copies[15], 1);
+	Mesh::allocVertex(copies[11], 1);
+	Mesh::allocVertex(copies[6], 1);
+	Mesh::allocVertex(copies[14], 1);
+	Mesh::allocVertex(copies[14], 1);
+	Mesh::allocVertex(copies[16], 1);
+	Mesh::allocVertex(copies[12], 1);
+	Mesh::allocVertex(copies[21], 1);
+	Mesh::allocVertex(copies[21], 1);
+	Mesh::allocVertex(copies[13], 1);
+	Mesh::allocVertex(copies[19], 1);
+	Mesh::allocVertex(copies[8], 1);
+	Mesh::allocVertex(copies[8], 1);
+	Mesh::allocVertex(copies[0], 1);
+	Mesh::allocVertex(copies[9], 1);
+	Mesh::allocVertex(copies[18], 1);
+	Mesh::allocVertex(copies[18], 1);
+	Mesh::allocVertex(copies[17], 1);
+	Mesh::allocVertex(copies[20], 1);
+	Mesh::allocVertex(copies[1], 1);
+	Mesh::allocVertex(copies[1], 1);
+	for (int i = 0; i < 24; ++i)
+		Mesh::allocVertex(copies[i], static_cast<unsigned>(-1));
+done:;
+}
+

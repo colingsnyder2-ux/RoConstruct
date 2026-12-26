@@ -21564,7 +21564,6 @@
   }
  },
  "rebuild/2008-06/layout/client/rendering/rbxogre/V3BevelFull.cpp": {
-  "source": "rebuild/2008-06/native-classes/V3_bevelFull.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNDEBUG /D_MBCS /fp:fast"
   },
@@ -21589,41 +21588,10 @@
      "// Their original names/meaning are unknown. Constructor/destructor remain native."
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/rbxogre/V3BevelPlain.cpp": {
-  "source": "rebuild/2008-06/native-classes/V3_bevelPlain.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers} /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: copy of server-exact unit roc_espclaude_f7a520dca9a7cb3a (004e2c80 BrickMesh::buildBevel), minus the donor BrickMesh.cpp include"
-    ]
-   },
-   {
-    "line": 5,
-    "text": [
-     "// V3: header only. V2 #included the donor BrickMesh.cpp, which also compiled the donor RBX::View::BrickMesh::create/flushCache into this unit;",
-     "// create() calls a View::BrickMesh 3-arg ctor the 2008-06 exe never had (original: RBX::ViewNew::BrickMesh, 7-arg ctor), so that code was dead."
-    ]
-   },
-   {
-    "line": 133,
-    "text": [
-     "// 004dd2e0 initializes the native 40-byte Level. The older authentic header",
-     "// describes its first 28 bytes; byte 1c and words 20/24 are observed extra storage.",
-     "// Their original names/meaning are unknown. Constructor/destructor remain native."
-    ]
-   },
-   {
-    "line": 151,
-    "text": [
-     "// Plain 004e2c80 sibling: same faces, flat UVs on bevel joins."
-    ]
-   }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/V3_bevelFull.cpp",
+   "rebuild/2008-06/native-classes/V3_bevelPlain.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CIDEDocManagerCtor.cpp": {
