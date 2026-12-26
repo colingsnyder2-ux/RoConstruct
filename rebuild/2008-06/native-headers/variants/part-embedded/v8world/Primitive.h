@@ -125,6 +125,7 @@ namespace RBX
 			return guid;
 		}
 		void setGuid(const Guid&);
+		void setUnknown0x14(int value);
 		World* getWorld() const 
 		{
 			return world;
