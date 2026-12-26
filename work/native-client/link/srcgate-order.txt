@@ -359,7 +359,6 @@ client_app_v8xml_XmlSerializer.cpp.obj
 client_network_Client.cpp.obj
 client_network_SourceNext.cpp.obj
 client_network_CrashReporter.cpp.obj
-client_network_FunctorManagerManagerManage.cpp.obj
 client_network_LoginRenewer.cpp.obj
 client_network_NetworkSettings.cpp.obj
 client_network_Player.cpp.obj
