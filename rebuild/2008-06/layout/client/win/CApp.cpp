@@ -330,3 +330,11 @@ HRESULT __stdcall IObjectSafetyRobloxImpl<CApp, 1>::SetInterfaceSafetyOptions(RE
 }
 
 template HRESULT IObjectSafetyRobloxImpl<CApp, 1>::getSiteUrl(ATL::CComBSTR&, DWORD&);
+
+// ---- merged from App.cpp ----
+STDMETHODIMP CApp::get_Version(BSTR* value)
+{
+	AFX_MANAGE_STATE(AfxGetAppModuleState());
+	CComBSTR version(static_cast<CRobloxApp*>(AfxGetApp())->version.c_str());
+	return version.CopyTo(value);
+}

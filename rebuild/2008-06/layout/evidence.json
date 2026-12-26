@@ -4774,16 +4774,6 @@
    "rebuild/2008-06/native-classes/Fn_005b3860.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/win/App.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CApp2008.cpp",
-   "rebuild/2008-06/native-classes/CWorkspaceRegistration.cpp",
-   "rebuild/2008-06/native-classes/CAppCreateGame004078a0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
-  }
- },
  "rebuild/2008-06/layout/client/win/NullDoc.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/CBrowserFrameWnd.cpp",
@@ -15982,23 +15972,6 @@
   "source": "rebuild/2008-06/native-classes/CameraConstants.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/G3DSkySetNumStars.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DSkySetNumStars.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/sky /I{headers}/../../../tools/libs/g3d-6.09/source/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/sky /I{headers}/../../../tools/libs/g3d-6.09/source/include",
-     "// NOT BYTE-EXACT (157 B, register allocation differs: target keeps ecx/edx swapped; 10 variants tried), never census. Same behaviour.",
-     "// G3D::Sky::setNumStars(int) 007b45e0: not in the 6.09 source (exe G3D is later). INFERRED from the asm: resize star (+0x38) and",
-     "// starIntensity (+0x44) to n when n differs, refill from the back with Vector4(Vector3::random(), 0) and square(uniformRandom()) + c."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/FrameMultiply.cpp": {
   "source": "work/native-client/one-build-extras/OneBuildFrameMultiply.cpp",
   "build": {
@@ -18224,9 +18197,8 @@
   ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/Sky.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DSky2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+   "flags": "/I{headers}/variants/sky /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
   },
   "notes": [
    {
@@ -18236,6 +18208,10 @@
      "// Compiled against 2008-06 RenderDevice.h (without g3d-6.09 +8-byte generation/stencilBits/depthBits shift)."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/G3DSky2008.cpp",
+   "rebuild/2008-06/native-classes/G3DSkySetNumStars.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/ClumpStage.cpp": {
@@ -19948,7 +19924,7 @@
  },
  "rebuild/2008-06/layout/client/win/CApp.cpp": {
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
   },
   "notes": [
    {
@@ -19971,7 +19947,10 @@
   ],
   "sources": [
    "rebuild/2008-06/native-classes/CAppGetID.cpp",
-   "rebuild/2008-06/native-classes/CAppObjectSafety.cpp"
+   "rebuild/2008-06/native-classes/CAppObjectSafety.cpp",
+   "rebuild/2008-06/native-classes/CApp2008.cpp",
+   "rebuild/2008-06/native-classes/CWorkspaceRegistration.cpp",
+   "rebuild/2008-06/native-classes/CAppCreateGame004078a0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CRobloxWnd.cpp": {
