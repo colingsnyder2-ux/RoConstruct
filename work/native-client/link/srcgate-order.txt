@@ -111,7 +111,6 @@ client_app_util_ContentProvider.cpp.obj
 client_app_util_Http.cpp.obj
 client_rendering_g3d_glg3dcpp_Shader.cpp.obj
 client_app_reflection_ReflectionMetadata.cpp.obj
-client_win_App.cpp.obj
 libraries_xtp_RobloxBuild_Common_XTPImageManager_fr.cpp.obj
 client_win_SettingsDialog.cpp.obj
 client_app_v8datamodel_GlobalsNameConstantsAndStatics.cpp.obj
@@ -191,7 +190,6 @@ client_app_v8datamodel_LuaArgs.cpp.obj
 libraries_xtp_RobloxBuild_PropertyGrid_CXTPPropertyGridItemMethods.cpp.obj
 libraries_xtp_RobloxBuild_ReportControl_CXTPReportInplaceEditMethods.cpp.obj
 client_app_util_ExtentsExpress.cpp.obj
-client_rendering_g3d_glg3dcpp_G3DSkySetNumStars.cpp.obj
 client_app_v8world_IPipelined.cpp.obj
 client_app_v8datamodel_InsertObjectAction.cpp.obj
 client_app_util_Handle.cpp.obj
