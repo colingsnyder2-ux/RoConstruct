@@ -302,7 +302,6 @@ client_app_v8datamodel_Tool.cpp.obj
 client_app_v8datamodel_ToolsPart.cpp.obj
 client_app_v8datamodel_UserController.cpp.obj
 client_app_v8datamodel_ValueDouble.cpp.obj
-client_app_v8datamodel_ViewNewSurface.cpp.obj
 client_app_v8datamodel_Visit.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
 client_app_v8datamodel_WorldServiceFactories.cpp.obj
