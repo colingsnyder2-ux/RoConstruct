@@ -5530,10 +5530,12 @@
    "rebuild/2008-06/native-classes/ViewNewPartChunkRecovery2008.cpp",
    "rebuild/2008-06/native-classes/Conv2008_PartChunk_getMesh_004e6b50.cpp",
    "rebuild/2008-06/native-classes/ViewNewPartChunkChildRemoved.cpp",
-   "rebuild/2008-06/native-classes/Fn_004e8250.cpp"
+   "rebuild/2008-06/native-classes/Fn_004e8250.cpp",
+   "rebuild/2008-06/native-classes/ViewNewPartSurfaceUpdate2008.cpp",
+   "rebuild/2008-06/native-classes/ViewNewSurfaceMaterial2008.cpp"
   ],
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/partchunk-profile"
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/partchunk-profile /I{headers}/variants/partsurface-profile"
   }
  },
  "rebuild/2008-06/layout/client/app/gui/Button.cpp": {
@@ -20165,24 +20167,6 @@
   "sources": [
    "rebuild/2008-06/native-classes/FilteredSelectionFactory.cpp",
    "rebuild/2008-06/native-classes/FilteredSelectionService.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ViewNewSurface.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/partsurface-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/file-mesh-provider /I{headers}/variants/part-embedded"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/partsurface-profile /I{headers}/variants/part-embedded /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// INFERRED: inline accessors from 004f0390 and 004f0605; Mesh member access from 004f0511."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/ViewNewPartSurfaceUpdate2008.cpp",
-   "rebuild/2008-06/native-classes/ViewNewSurfaceMaterial2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8tree/InstanceProperties.cpp": {
