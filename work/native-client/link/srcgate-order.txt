@@ -96,7 +96,6 @@ client_win_DxUserInput.cpp.obj
 client_rendering_rbxogre_RenderSceneRender.cpp.obj
 client_rendering_rbxogre_OgreVisualEngine.cpp.obj
 client_app_v8world_Contact.cpp.obj
-client_network_raknet30_source_RakPeer.cpp.obj
 client_rendering_g3d_glg3dcpp_Win32Window.cpp.obj
 client_app_v8world_ContactManager.cpp.obj
 client_app_v8datamodel_DeleterCall.cpp.obj
@@ -389,7 +388,7 @@ client_network_raknet30_source_NetworkIDObject.cpp.obj
 client_network_raknet30_source_PacketLogger.cpp.obj
 client_network_raknet30_source_PluginInterface.cpp.obj
 client_network_raknet30_source_RPCMap.cpp.obj
-client_network_raknet30_source_RakPeerLifecycle.cpp.obj
+client_network_raknet30_source_RakPeer.cpp.obj
 client_network_raknet30_source_RakPeerLifetime.cpp.obj
 client_network_raknet30_source_Rand.cpp.obj
 client_network_raknet30_source_Rijndael.cpp.obj
@@ -485,7 +484,6 @@ client_rendering_renderlib_Material.cpp.obj
 client_rendering_renderlib_Mesh.cpp.obj
 client_rendering_renderlib_RenderMaterialNew.cpp.obj
 client_rendering_renderlib_RenderScene.cpp.obj
-client_rendering_renderlib_RenderSceneNew.cpp.obj
 client_rendering_renderlib_TextureProxy.cpp.obj
 client_rendering_renderlib_TextureProxyRender.cpp.obj
 client_rendering_renderlib_VARAreaRef.cpp.obj
