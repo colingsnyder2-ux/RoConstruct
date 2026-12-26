@@ -48,6 +48,7 @@ namespace Ogre { class VisualEngine; }
 // (virtual method called in finishAttach).
 __declspec(align(8)) class CRobloxWnd : public CWnd, public RBX::IRunView, public RBX::IMetric {
 public:
+    class RenderStatsItem;
     int mode_5c;          // 0045cbf0 selects renderer mode here (3 = RbxGfx)
     int retries_60;       // incremented once after a renderer failure
     // INFERRED (dtor 0045fbe0 EH states 0..9, ctor 0045c730): every member from 0x64 to 0xb4 has a destructor. 0x64/0x68 and
