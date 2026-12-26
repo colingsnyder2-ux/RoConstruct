@@ -37,6 +37,7 @@ namespace RBX
 {
 	class Mechanism;
 	class Assembly;
+	class Primitive;
 
 	class SimJob : public boost::noncopyable
 	{
@@ -70,6 +71,7 @@ namespace RBX
 		SimJob* simJob;                                        // +0x0 (005e5320, 005e5350, 005e53a0)
 
 	public:
+		static Mechanism* getMechanismFromPrimitive(const Primitive* primitive); // 005e50c0
 		void stopTracking();                                   // 005e5320 (analog name)
 		void setSimJob(SimJob* job);                           // 005e5350 (analog name)
 	};

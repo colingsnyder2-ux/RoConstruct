@@ -29,6 +29,8 @@
 #include <map>
 
 struct NativeViewG3D2008Layout;
+struct fn_004db760_Buffer;
+extern "C" void fn_004db760(const fn_004db760_Buffer* in, fn_004db760_Buffer* out, int op);
 
 namespace RBX
 {
@@ -37,6 +39,7 @@ namespace RBX
 		class ViewG3D : public ViewBase
 		{
 			friend struct ::NativeViewG3D2008Layout;
+			friend void ::fn_004db760(const fn_004db760_Buffer* in, fn_004db760_Buffer* out, int op);
 		private:
 			G3D::ReferenceCountedPointer<G3D::Sky> sky;                     // +0x48
 			// INFERRED: key / mapped types are NOT derived; declared as pointer-sized placeholders (pair 8 bytes,
