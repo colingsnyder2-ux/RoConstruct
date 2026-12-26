@@ -12286,20 +12286,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ValueConverter.cpp": {
-  "source": "rebuild/2008-06/native-classes/ValueConverter.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ClickDetector.cpp": {
   "source": "rebuild/2008-06/native-classes/ClickDetector.cpp",
   "build": {
@@ -13065,7 +13051,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/RefPropDescriptorBatchB.cpp": {
-  "source": "rebuild/2008-06/native-classes/RefPropDescriptorBatchB2008.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   },
@@ -13086,6 +13071,10 @@
      "// <Instance, Instance> body 00585380, so the ReturnType* conversion emits no code."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/RefPropDescriptorBatchB2008.cpp",
+   "rebuild/2008-06/native-classes/RefPropDescriptorTemplates2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/png/png.c": {
@@ -13450,7 +13439,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ValueDouble.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim3_client_app_v8datamodel_ValueDouble.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
@@ -13478,6 +13466,10 @@
      "// ============================================================================="
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_trim3_client_app_v8datamodel_ValueDouble.cpp",
+   "rebuild/2008-06/native-classes/ValueConverter.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8kernel/MaterialFactoryAttributes.cpp": {
@@ -13604,45 +13596,6 @@
     "line": 88,
     "text": [
      "// 00645560"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/RefPropDescriptorTemplates.cpp": {
-  "source": "rebuild/2008-06/native-classes/RefPropDescriptorTemplates2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 2008-06 native RefPropDescriptor<Class, ReturnType>::setRefValue instances (inactive). reflection/reflection.h declares",
-     "// the member (and setValue) without a body; the original casts a non-null DescribedBase* to ReturnType* through",
-     "// boost::polymorphic_cast and stores it through the getset vtable (slot +0xc).",
-     "//   Humanoid/PartInstance 0049ab10, Camera/Instance 00491720, JointInstance/PartInstance 005a3d00,",
-     "//   ModelInstance/PartInstance 005e35f0, Instance/Instance 005cd810, Mouse/PartInstance 0060b9c0",
-     "// Batch 49 correction from the RTTI of the vtables that hold each address in slot 13 (setRefValue):",
-     "//   0049ab10 vtable 0082288c = RefPropDescriptor<Network::Players, Network::Player>; 00491720 vtable 00821b50 =",
-     "//   RefPropDescriptor<Network::Player, ModelInstance>; 005a3d00 vtable 00833ae0 = RefPropDescriptor<Workspace, Camera>;",
-     "//   0060b9c0 vtable 00842fbc = RefPropDescriptor<VelocityMotor, Hole>. The first four labels above are therefore not",
-     "//   the instances at those addresses. Each body calls an out-of-line polymorphic_cast<T*> (00492a90 for Player,",
-     "//   004914f0 for ModelInstance)."
-    ]
-   },
-   {
-    "line": 49,
-    "text": [
-     "// 0049ab10: vtable 0082288c slot 13 (RTTI RefPropDescriptor<Network::Players, Network::Player>, Players::propLocalPlayer",
-     "// 00970388); polymorphic_cast<Player*> 00492a90 (__RTDynamicCast to .?AVPlayer@Network@RBX@@ 00937460)."
-    ]
-   },
-   {
-    "line": 52,
-    "text": [
-     "// 00491720: vtable 00821b50 slot 13 (RTTI RefPropDescriptor<Network::Player, ModelInstance>, Player prop_Character",
-     "// 0096fe70); polymorphic_cast<ModelInstance*> 004914f0."
     ]
    }
   ]
@@ -16064,40 +16017,12 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/reflection/MemberDescriptorContainer_declare.cpp": {
-  "source": "rebuild/2008-06/native-classes/Q1Stop_ClassDescriptor.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/app/reflection/MetadataClassNames.cpp": {
-  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_unclassified_NativeLinkClassNames.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// =============================================================================",
-     "// NativeLinkClassNames.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/NativeLinkClassNames.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
+  "sources": [
+   "rebuild/2008-06/native-classes/Q1Stop_ClassDescriptor.cpp",
+   "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_unclassified_NativeLinkClassNames.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/ComGuids.cpp": {

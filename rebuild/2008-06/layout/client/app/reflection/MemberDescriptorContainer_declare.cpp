@@ -63,3 +63,31 @@ namespace RBX
 
 	}
 }
+
+namespace RBX
+{
+	namespace Network
+	{
+		extern const char* const sPlayer = "Player";
+	}
+
+	namespace Metadata
+	{
+		extern const char* const sReflection = "Reflection";
+	}
+
+	namespace Reflection
+	{
+		namespace Metadata
+		{
+			extern const char* const sClass = "Class";
+			extern const char* const sClasses = "Classes";
+			extern const char* const sEvents = "Events";
+			extern const char* const sFunctions = "Functions";
+			extern const char* const sMember = "Member";
+			extern const char* const sProperties = "Properties";
+		}
+	}
+}
+
+extern const char* const sAuthoringSettings = "AuthoringSettings";

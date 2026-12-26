@@ -6,6 +6,9 @@
 #include "v8datamodel/Feature.h"
 #include "v8datamodel/Rocket.h"
 #include "v8datamodel/Workspace.h"
+#include <boost/cast.hpp>
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/ModelInstance.h"
 
 namespace RBX
 {
@@ -47,5 +50,35 @@ namespace RBX
 		INSTANTIATE(VelocityMotor, Hole)
 		INSTANTIATE(Workspace, Camera)
 #undef INSTANTIATE
+	}
+}
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<typename Class, typename ReturnType>
+		void RefPropDescriptor<Class, ReturnType>::setValue(DescribedBase* object, ReturnType* value) const
+		{
+			getset->setValue(object, value);
+		}
+
+		template<typename Class, typename ReturnType>
+		void RefPropDescriptor<Class, ReturnType>::setRefValue(DescribedBase* object, DescribedBase* value) const
+		{
+			ReturnType* typed = value ? boost::polymorphic_cast<ReturnType*>(value) : NULL;
+			setValue(object, typed);
+		}
+
+		template void RefPropDescriptor<Humanoid, PartInstance>::setRefValue(DescribedBase*, DescribedBase*) const;
+		template void RefPropDescriptor<Camera, Instance>::setRefValue(DescribedBase*, DescribedBase*) const;
+		template void RefPropDescriptor<JointInstance, PartInstance>::setRefValue(DescribedBase*, DescribedBase*) const;
+		template void RefPropDescriptor<ModelInstance, PartInstance>::setRefValue(DescribedBase*, DescribedBase*) const;
+		template void RefPropDescriptor<Instance, Instance>::setRefValue(DescribedBase*, DescribedBase*) const;
+		template void RefPropDescriptor<Mouse, PartInstance>::setRefValue(DescribedBase*, DescribedBase*) const;
+		template void RefPropDescriptor<Network::Players, Network::Player>::setRefValue(
+		    DescribedBase*, DescribedBase*) const;
+		template void RefPropDescriptor<Network::Player, ModelInstance>::setRefValue(
+		    DescribedBase*, DescribedBase*) const;
 	}
 }
