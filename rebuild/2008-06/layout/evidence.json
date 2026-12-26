@@ -13503,15 +13503,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   }
  },
- "rebuild/2008-06/layout/client/app/v8world/LeavesBlockBlockContact.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/Leaves2008BlockBlockContact.cpp",
-   "rebuild/2008-06/native-classes/ContactManagerStats.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world"
-  }
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/RenderSceneBase.cpp": {
   "source": "rebuild/2008-06/native-classes/RenderSceneBase2008.cpp",
   "build": {
@@ -16102,7 +16093,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8world/Contact.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/g3d-cframe-pt"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/g3d-cframe-pt /I{headers}/engine-world"
   },
   "notes": [
    {
@@ -16133,7 +16124,9 @@
    "rebuild/2008-06/gated-sources/layout_n252_client_app_v8world_Contact.cpp",
    "rebuild/2008-06/native-classes/OgreAuto_RBX_Contact.cpp",
    "rebuild/2008-06/native-classes/BallBlockContactStep.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_BlockBlockContact.cpp"
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_BlockBlockContact.cpp",
+   "rebuild/2008-06/native-classes/Leaves2008BlockBlockContact.cpp",
+   "rebuild/2008-06/native-classes/ContactManagerStats.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8kernel/Triangle.cpp": {
