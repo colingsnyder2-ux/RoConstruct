@@ -210,7 +210,6 @@ client_app_reflection_TypedPropertyDescriptor.cpp.obj
 client_rendering_rbxogre_V3BevelFull.cpp.obj
 client_rendering_rbxogre_V3BevelPlain.cpp.obj
 client_app_humanoid_MovingBaseStep.cpp.obj
-client_rbxview_ViewNewCharacterMeshTables.cpp.obj
 client_rbxview_SphereMesh.cpp.obj
 client_app_v8datamodel_WorkspaceStatsNativeUnit.cpp.obj
 client_win_XItem.cpp.obj
@@ -487,7 +486,6 @@ client_win_CWorkspace.cpp.obj
 libraries_xtp_Source_CommandBars_CXTPCommandBar_ProcessSpecialKey.cpp.obj
 client_win_ChatPrompt.cpp.obj
 client_win_ChildFrm.cpp.obj
-client_win_Content.cpp.obj
 client_win_DHTMLWindow.cpp.obj
 client_win_HolderPropertyDescriptor.cpp.obj
 client_win_LDraw2RobloxMapRoot.cpp.obj
