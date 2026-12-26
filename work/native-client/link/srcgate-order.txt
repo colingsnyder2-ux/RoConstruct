@@ -214,7 +214,6 @@ client_app_util_Boost.cpp.obj
 libraries_boost_libs_thread_src_mutex.cpp.obj
 client_win_CApp.cpp.obj
 client_win_CRobloxWnd.cpp.obj
-client_app_util_ContentProviderWorkerBinding.cpp.obj
 client_app_util_Debug.cpp.obj
 client_app_util_Face.cpp.obj
 client_app_util_Guid.cpp.obj
