@@ -265,7 +265,9 @@
   ],
   "sources": [
    "rebuild/2008-06/native-classes/AppUnit5E4Mechanism.cpp",
-   "rebuild/2008-06/native-classes/LiveAMechanismFromPrimitive.cpp"
+   "rebuild/2008-06/native-classes/LiveAMechanismFromPrimitive.cpp",
+   "rebuild/2008-06/native-classes/SimJob2008.cpp",
+   "rebuild/2008-06/native-classes/MechanismTrackerStop.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/NormalId.cpp": {
@@ -5452,72 +5454,6 @@
   ],
   "build": {
    "flags": "/O2 /GS- /EHsc /MD /fp:fast /D_AFXDLL /GS-"
-  }
- },
- "rebuild/2008-06/layout/client/app/v8world/SimJob.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::SimJob / AssemblySimJob (inactive); evidence in native-headers/v8world/SimJob2008.h.",
-     "// Verified by tests/record_native_kernel_stages.py. Rows: SimJob() 005e50f0, ~SimJob 005e5150 (inline COMDAT), the scalar deleting",
-     "// destructor 005e5190 (vtable 0083f72c is emitted here), AssemblySimJob(assembly) 005e51e0 (vtable 0083f73c; its",
-     "// slots 1 / 2 fold into 0074eed0)."
-    ]
-   },
-   {
-    "line": 12,
-    "text": [
-     "// 005e50f0"
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// 005e51e0"
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// 005e5320 (analog name)"
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// 005e5350 (analog name)"
-    ]
-   },
-   {
-    "line": 44,
-    "text": [
-     "// 005e53a0 (cdecl; analog name)"
-    ]
-   },
-   {
-    "line": 54,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/SimJob2008.cpp",
-   "rebuild/2008-06/native-classes/MechanismTrackerStop.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/appdraw/DrawAdorn.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/SurfaceToolHoverRender.cpp",
-   "rebuild/2008-06/native-classes/ResizeToolRender.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_appdraw_DrawPartAdorn.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/draw-handles"
   }
  },
  "rebuild/2008-06/layout/client/rbxview/Part.cpp": {
@@ -16153,7 +16089,8 @@
   "sources": [
    "rebuild/2008-06/native-classes/ViewG3D2008.cpp",
    "rebuild/2008-06/native-classes/ViewNewBrickMeshBuild2008.cpp",
-   "rebuild/2008-06/native-classes/DescendantFix2008.cpp"
+   "rebuild/2008-06/native-classes/DescendantFix2008.cpp",
+   "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n280_client_app_unclassified_AutoRecover_004db760.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/viewrbx-ctor-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
@@ -19262,10 +19199,13 @@
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/Draw.cpp": {
   "sources": [
-   "rebuild/2008-06/native-classes/DrawSelectionBox.cpp"
+   "rebuild/2008-06/native-classes/DrawSelectionBox.cpp",
+   "rebuild/2008-06/native-classes/SurfaceToolHoverRender.cpp",
+   "rebuild/2008-06/native-classes/ResizeToolRender.cpp",
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_appdraw_DrawPartAdorn.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/draw-handles"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModelSettings.cpp": {
@@ -21050,44 +20990,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
      "// STOPGAP-derived from server-exact unit roc_espclaude_4bb330cc49725021.cpp: regions are G3D::Rect2D (not Vector4), local Adorn stub so symbol is ?render@RegionRenderer@@QAEXPAVAdorn@@@Z."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/ViewG3DFunctorManager.cpp": {
-  "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n280_client_app_unclassified_AutoRecover_004db760.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// =============================================================================",
-     "// AutoRecover_004db760.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/AutoRecover_004db760.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// The functor type is the boost::bind expression over RBX::ViewNew::ViewG3D::onWorkspaceDescendentAdded",
-     "// (true R0 name recovered from the original throw site 004db790/004db7ae)."
     ]
    }
   ]

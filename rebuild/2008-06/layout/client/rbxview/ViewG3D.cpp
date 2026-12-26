@@ -529,3 +529,51 @@ namespace RBX
 		}
 	}
 }
+
+
+// ---- merged from ViewG3DFunctorManager.cpp ----
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include <boost/bind.hpp>
+#include <boost/shared_ptr.hpp>
+
+
+struct fn_004db760_Buffer
+{
+	union {
+		const std::type_info* type;
+		void* obj_ptr;
+		int words[2];
+	};
+};
+
+extern "C" void fn_004db760(const fn_004db760_Buffer* in, fn_004db760_Buffer* out, int op)
+{
+	if (op == 3)
+	{
+		// get_functor_type_tag
+		out->type =
+		    &typeid(boost::bind(&RBX::ViewNew::ViewG3D::onWorkspaceDescendentAdded, (RBX::ViewNew::ViewG3D*)0, _1));
+		return;
+	}
+	if (op == 0)
+	{
+		// clone
+		if (out)
+		{
+			out->words[0] = in->words[0];
+			out->words[1] = in->words[1];
+		}
+		return;
+	}
+	if (op == 1)
+	{
+		// destroy: trivial
+		return;
+	}
+	// check_functor_type
+	if (*out->type ==
+	    typeid(boost::bind(&RBX::ViewNew::ViewG3D::onWorkspaceDescendentAdded, (RBX::ViewNew::ViewG3D*)0, _1)))
+		out->obj_ptr = (void*)in;
+	else
+		out->obj_ptr = 0;
+}
