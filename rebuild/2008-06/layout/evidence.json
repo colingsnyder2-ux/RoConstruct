@@ -12551,28 +12551,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/PlayerLighting.cpp": {
-  "source": "rebuild/2008-06/native-classes/PlayerLighting.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Original 007aacc0 lighting preset and 007a9d30 Ogre light setup."
-    ]
-   },
-   {
-    "line": 62,
-    "text": [
-     "// 007aa1a6/007aa1c0 compares the field address with an automatic object's",
-     "// address, not RGB components. The mined analog's == hides that fact."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/renderlib/TextureProxyRender.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
@@ -15568,26 +15546,6 @@
     "text": [
      "// native-flags: /O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/DockingPane",
      "// hand-written 006e5200 CThreadLocal<CXTPDockingPaneKeyboardHook>::CreateObject: explicit instantiation (afxtls_.h template) with the keyboard-hook unit includes"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/Msvcp90Inf.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapMsvcp90Inf.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// STOPGAP 2008-06: data symbol __Inf (MSVCP90's exported `_Inf`, xmath.h _Dconst). Objs compiled without dllimport",
-     "// (numeric_limits<double>::infinity in 004a6ea0.obj, pre5961_pre5871_unplaced.lib(005e7d80.obj)) reference the plain",
-     "// `__Inf`; the link only has `__imp___Inf` (msvcprt.lib), and a data import cannot be aliased, so it is unresolved",
-     "// (address 0 -> crash). Define it locally with the IEEE +inf bit pattern. Remove once those objs are rebuilt with",
-     "// dllimport. Layout: _Dconst = union {unsigned short _Word[8]; float; double; long double} (VS2008 xmath.h);",
-     "// +inf double = 0x7FF0000000000000 -> little-endian _Word[3] = 0x7FF0."
     ]
    }
   ]
@@ -19404,26 +19362,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/raknet30/source/FileList.cpp": {
-  "source": "rebuild/2008-06/native-classes/RakFileList2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
-  }
- },
- "rebuild/2008-06/layout/client/network/raknet30/source/SystemAddressList.cpp": {
-  "source": "rebuild/2008-06/native-classes/SystemAddressList2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /FImalloc.h"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// Preserved RakNet source; inactive pending original identity and ABI proof."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/JointStage.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/JointStage2008.cpp"
@@ -21695,34 +21633,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ServiceLookup.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0041ed60.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor",
-     "// 0041ed60 hand-written: unit copied whole from ContentProviderServiceFind.cpp",
-     "// 2008-06 native ServiceProvider::find<ContentProvider>() const 0041ed60 (320 B, inactive). Identity: registry decorated",
-     "// name ??$find@VContentProvider@RBX@@@ServiceProvider@RBX@@QBEPAVContentProvider@1@XZ (reference vote); the body is the",
-     "// generic find<C>() shape of v8tree/Service.h (getClassIndex call_once, serviceArray +0x190 resize / lookup, else",
-     "// findServiceByClassName(className()) 00572a90 and the store) with the shared_ptr<Instance> destructor called out of",
-     "// line, as in WorkspaceServiceFind.cpp / SoundServiceFind.cpp (same variant flag)."
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// ContentProvider is a DescribedNonCreatable: its className() (util/Object.h declares it) is the inline",
-     "// Name::declare<sContentProvider>() the target expands (call_once 00557330 on callDoDeclare 0041e0f0, doDeclare",
-     "// 0041dfe0); same definition as AppUnit568GlobalSettings.cpp / Feature.cpp."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ReflectionStaticInit.cpp": {
   "source": "rebuild/2008-06/native-classes/GeneratedInit_Reflection.cpp",
   "build": {
@@ -21880,21 +21790,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ValueCtorVariants.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00638380.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 00638380 RBX::Value<double,sDoubleValue>::Value hand-written unit (R3 manual, body from ValueDouble2008.cpp)"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ValueDtor.cpp": {
   "source": "work/native-client/layout/roclib-units/00562670.cpp",
   "build": {
@@ -21969,22 +21864,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8tree/SignalSlotMapHelpers.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00572230.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: best-effort draft. Layouts guessed from the disassembly; not compiled or diffed.",
-     "// The code looks like a boost::signals named_slot_map clear loop: walk each group, erase its slot list, then erase the group."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/Bdc0SpatialHashDtor.cpp": {
   "source": "rebuild/2008-06/native-classes/Bdc0_SpatialHashDtor.cpp",
   "build": {
@@ -21996,20 +21875,6 @@
     "text": [
      "// STOPGAP: server-exact mined unit roc_espclaude_d27c86ddb5aece61.cpp copied for 0065b1b0 (unit-local class stubs).",
      "// INFERRED: global 009625a8 is RBX::spatialHashLevels in NativeGlobalData2008.cpp (unit called it numSpatialLevels)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/CXTPControlWindowListConstructCaption.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_006f4e60.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -23139,13 +23004,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/win/ScintillaCtrl.cpp": {
-  "source": "work/native-client/layout/roclib-units/00461350.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8world/IWorldStage.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit668IWorldStage.cpp",
