@@ -142,6 +142,7 @@ namespace RBX
 	private:
 		G3D::Vector3 clipToSafeSize(const G3D::Vector3& newSize); // 005e83c0 ?clipToSafeSize@Primitive@RBX@@AAE?AVVector3@G3D@@ABV34@@Z
 		                                                 // (registry: private)
+		Extents computeFuzzyExtents() const;
 
 	public:
 		Primitive(Geometry::GeometryType geometryType);  // 005e8770
@@ -308,6 +309,19 @@ namespace RBX
 // Declarations proven by closure symbols of byte-exact recovered methods.
 public:
     void setCanSleep(bool);
-    bool hitTest(const G3D::Ray& ray, G3D::Vector3& hit, bool& inside) const; // 005e7f20
+    void setFriction(float _friction);
+    void setElasticity(float _elasticity);
+    void setGuid(const Guid& g);
+    Contact* getContact(int i);
+    void setSurfaceData(NormalId id, const SurfaceData& newSurfaceData);
+    void setCanCollide(bool value);
+    void setVelocity(const Velocity& vel);
+    Extents getExtentsLocal() const
+    {
+        G3D::Vector3 hVec = geometry->getGridSize() * 0.5f;
+        return Extents(-hVec, hVec);
+    }
+    bool hitTest(const G3D::Ray& ray, G3D::Vector3& hit, bool& inside); // 005e7f20
+    bool hitTest(const G3D::Ray& ray, G3D::Vector3& hit, bool& inside) const;
 	};
 }
