@@ -871,7 +871,6 @@ template void std::list<RBX::Network::AbuseReport::Message,
     std::allocator<RBX::Network::AbuseReport::Message> >::_Incsize(std::list<RBX::Network::AbuseReport::Message,
     std::allocator<RBX::Network::AbuseReport::Message> >::size_type);
 
-
 // ---- merged from ContentProviderUnlock.cpp ----
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
@@ -893,8 +892,6 @@ void ContentProvider::f()
 	else
 		LeaveCriticalSection((LPCRITICAL_SECTION)value);
 }
-
-
 
 // ---- merged from ValueDtor.cpp ----
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
@@ -976,3 +973,21 @@ void S_00562670::f(const Value& value, int* result, String_00562670& output)
 	*result = 1;
 }
 
+namespace boost
+{
+	template<>
+	template<>
+	function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> >::function0(
+	    ContentProviderBind target, int) throw()
+	    : function_base()
+	{
+		this->assign_to(target);
+	}
+}
+
+typedef char CallbackAbi32[sizeof(RBX::RequestCallback) == 32 ? 1 : -1];
+typedef char Function0Abi32[sizeof(boost::function0<RBX::worker_thread::work_result>) == 32 ? 1 : -1];
+typedef char BindingAbi16[sizeof(ContentProviderBind) == 16 ? 1 : -1];
+typedef char FunctorOffset8[offsetof(boost::function_base, functor) == 8 ? 1 : -1];
+
+template class boost::_mfi::mf0<enum RBX::worker_thread::work_result, RBX::ContentProvider>;

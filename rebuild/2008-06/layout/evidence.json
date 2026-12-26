@@ -11932,7 +11932,8 @@
    "rebuild/2008-06/gated-sources/layout_n255_client_app_util_ContentIdCompare.cpp",
    "rebuild/2008-06/gated-sources/layout_n259_client_network_FunctorInst_00493210.cpp",
    "work/native-client/layout/roclib-units/005630e0.cpp",
-   "work/native-client/layout/roclib-units/00562670.cpp"
+   "work/native-client/layout/roclib-units/00562670.cpp",
+   "rebuild/2008-06/native-classes/ContentProviderWorkerBinding.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidCamera.cpp": {
@@ -11968,26 +11969,6 @@
     "line": 68,
     "text": [
      "// 0045c600: defined in AppUnit454_2008WndServices.cpp (INFERRED name; registry placeholder func_0045c600)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/ContentProviderWorkerBinding.cpp": {
-  "source": "rebuild/2008-06/native-classes/ContentProviderWorkerBinding.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/content-cache-inline /I{headers}/variants/boost-function-pod-vtable"
-    ]
-   },
-   {
-    "line": 19,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
     ]
    }
   ]
