@@ -12,6 +12,7 @@ namespace RBX
 	class Primitive;
 	class Assembly;
 	class SimJobStage;
+	class SleepStage;
 	class Kernel;
 	class Contact;
 }
@@ -32,8 +33,12 @@ namespace RBX
 //   (createJoints: resize(0, false) 00599a70, data +0xf0 / num +0xf4), +0xfc.. the Profiler objects (new 0xc048).
 #ifdef NATIVE_WORLD_LAYOUT
 #include <set>
+#include <boost/scoped_ptr.hpp>
 #include <G3D/Array.h>
 #include "util/Events.h"
+#include "util/Profiling.h"
+#include "v8world/IWorldStage.h"
+#include "v8world/CleanStage2008.h"
 // The primitives member is the donor IndexArray<Primitive, &Primitive::worldIndexFunc> (same 0xc G3D::Array layout):
 // the unit includes v8world/Primitive2008.h before this header, so the member pointer names a complete Primitive.
 #include "util/IndexArray.h"
@@ -72,7 +77,7 @@ namespace RBX
 	private:
 		float throttlePercentage;                         // +0x80 (donor-analog name, as engine-world World.h)
 		ContactManager* contactManager;                   // +0x84
-		IStage* jointStage;                               // +0x88 (2008: a CleanStage)
+		CleanStage* jointStage;                           // +0x88 (2008: a CleanStage)
 		G3D::Array<Primitive*> touch;                     // +0x8c
 		G3D::Array<Primitive*> touchOther;                // +0x98
 		bool inStepCode;                                  // +0xa4
@@ -87,6 +92,12 @@ namespace RBX
 		int numContacts;                                  // +0xe8
 		int numLinkCalls;                                 // +0xec
 		G3D::Array<Primitive*> tempPrimitives;            // +0xf0
+		boost::scoped_ptr<Profiling::CodeProfiler> profilingWorldStep;
+		boost::scoped_ptr<Profiling::CodeProfiler> profilingPreStep;
+		boost::scoped_ptr<Profiling::CodeProfiler> profilingAssemblyStep;
+		boost::scoped_ptr<Profiling::CodeProfiler> profilingUiStep;
+		boost::scoped_ptr<Profiling::CodeProfiler> profilingPreStepInner;
+		boost::scoped_ptr<Profiling::CodeProfiler> profilingBroadphase;
 
 		// 005ea4d0 / 005ea3f0: registry decorated names ?createJoints@World@RBX@@AAEXPAVPrimitive@2@PAV?$set@... and
 		// ?destroyJoints@World@RBX@@AAEXPAVPrimitive@2@PAV?$set@... (private, as in the donor World.h).
@@ -180,5 +191,19 @@ namespace RBX
 		// AssemblyPhysicsOff events of engine-world v8world/World.h. Callers SleepStage::onAssemblyAdded 0064aff0 (true)
 		// and onAssemblyRemoving 0064b0a0 (false). INFERRED: name (no donor counterpart; the donor raises inline).
 		void notifyAssemblyPhysics(Assembly* a, bool on);
+#ifdef NATIVE_WORLD_LAYOUT
+		World();
+		~World();
+		int getMetric(IWorldStage::MetricType metricType) const;
+		int getNumHashNodes() const;
+		int getMaxBucketSize() const;
+		void createJoints(Primitive* p);
+		void destroyJoints(Primitive* p);
+		void createJointsToWorld(const G3D::Array<Primitive*>& primitives);
+		void destroyJointsToWorld(const G3D::Array<Primitive*>& primitives);
+		SleepStage* getSleepStage();
+		float step(float desiredInterval, unsigned int unused, bool moveBodiesTest);
+		void joinAll();
+#endif
 	};
 }
