@@ -8,7 +8,6 @@ client_app_humanoid_Balancing.cpp.obj
 client_app_v8datamodel_BodyGyroComputeBalance.cpp.obj
 client_network_BrickMapInsert.cpp.obj
 client_rbxview_AtomicInt32Decrement.cpp.obj
-libraries_xtp_RobloxBuild_Common_XTPEnumFontFamExProc.cpp.obj
 client_rendering_appdraw_AdornRbxGfxExplosion.cpp.obj
 client_app_v8world_JointStageOnPrimitiveAdded.cpp.obj
 client_rendering_appdraw_AdornRbxGfxQuad.cpp.obj
@@ -188,7 +187,6 @@ libraries_xtp_RobloxBuild_Common_CXTIconHandle.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_CXTPControl_GetDescription.cpp.obj
 libraries_xtp_Source_CommandBars_CXTPCustomizeDropSource.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_CXTPNewToolbarDlg.cpp.obj
-libraries_xtp_RobloxBuild_ReportControl_CXTPReportSelectedRows.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTShellTreeView.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTSplitPath.cpp.obj
 client_app_v8datamodel_CameraConstants.cpp.obj
@@ -511,7 +509,6 @@ client_win_CInstanceExplorer.cpp.obj
 client_win_COutputView.cpp.obj
 client_win_CPropGrid.cpp.obj
 client_win_CRobloxApp.cpp.obj
-client_win_CScintillaViewPrintFooter.cpp.obj
 client_win_CWorkspace.cpp.obj
 libraries_xtp_Source_CommandBars_CXTPCommandBar_ProcessSpecialKey.cpp.obj
 client_win_ChatPrompt.cpp.obj
