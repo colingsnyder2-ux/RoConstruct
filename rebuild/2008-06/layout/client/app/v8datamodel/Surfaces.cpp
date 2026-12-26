@@ -5,120 +5,360 @@
 #include "reflection/Metadata.h"
 #include "util/SurfaceTypeType.h"
 
+
+namespace RBX { namespace Reflection {
+	template<>
+	inline const Type& Type::singleton<Controller::InputType>()
+	{
+		return EnumDesc<Controller::InputType>::singleton();
+	}
+}}
+
+namespace RBX {
+	namespace Reflection
+	{
+		template<>
+		SurfaceType& Value::genericConvert<SurfaceType>()
+		{
+			SurfaceType* id = boost::any_cast<SurfaceType>(&value);
+			if (id)
+				return *id;
+			if (isType<std::string>())
+			{
+				boost::any_cast<std::string>(&value);
+			}
+			throw std::runtime_error(G3D::format(
+			    "Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<SurfaceType>().tag.name.c_str()));
+		}
+	}
+}
+
 namespace RBX
 {
-	// Per-face property descriptor templates. Names, template arguments (face NormalId, value type), the constructor
-	// signature (name, category, Surface getter, Surface setter, Functionality) and the nested GetSetImpl come from the
-	// decorated names in the target: ctor 005edd40 ??$?0...?$SurfacePropDescriptor@$00M@RBX@@QAE@PBD0P8Surface@1@BEMXZ
-	// P821@AEXM@ZW4Functionality@PropertyDescriptor@Reflection@1@@Z, vtables 0083fe94..00840340, GetSetImpl
-	// getValue/setValue 005ecd60..005ed0e0. Only the declarations the Surfaces lookups need are recovered here.
-	// INFERRED: base classes Reflection::EnumPropertyDescriptor / TypedPropertyDescriptor<T>, by analogy with
-	// Reflection::EnumPropDescriptor / PropDescriptor (same GetSetImpl nesting and constructor shape).
-	// The descriptor GetSetImpl bodies add the face offset to the Surfaces* from getSurfaces 00598de0 with no
-	// switch (Top +0x00 Bottom +0x08 Left +0x10 Right +0x18 Front +0x20 Back +0x28), so the lookup is inline in
-	// this unit; the out-of-line copy at 005ecc00 stays what other units call.
+	namespace Reflection
+	{
+		template<>
+		Controller::InputType& Value::genericConvert<Controller::InputType>()
+		{
+			Controller::InputType* id = boost::any_cast<Controller::InputType>(&value);
+			if (id)
+				return *id;
+			if (isType<std::string>())
+			{
+				boost::any_cast<std::string>(&value);
+			}
+			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(),
+			    Type::singleton<Controller::InputType>().tag.name.c_str()));
+		}
+	}
+}
 
-	// INFERRED: nested GetSetImpl modelled on Reflection::PropDescriptor::GetSetImpl; the object is the PartInstance
-	// (DescribedBase +0x14, null-checked cast) and the member pointers (+4 getter, +8 setter) are Surface members.
-	template<NormalId face, typename Enum>
-	class SurfaceEnumPropDescriptor : public Reflection::EnumPropertyDescriptor
+namespace RBX
+{
+	namespace Reflection
+	{
+		// The same specialization as util/ControllerInputTypeType.h, which cannot be included here: its util/Controller.h
+		// redefines the RBX::Controller that v8world/Controller.h already declares through PartInstance.h.
+
+
+		template<>
+		SurfaceType& Value::convert<SurfaceType>()
+		{
+			return genericConvert<SurfaceType>();
+		}
+
+		template<>
+		Controller::InputType& Value::convert<Controller::InputType>()
+		{
+			return genericConvert<Controller::InputType>();
+		}
+	}
+
+	// 005ecc00. The templates below sit in the same translation unit and inline it (getValue 005ecd90 adds the face
+	// offset to the Surfaces* with no call).
+	Surface& Surfaces::operator[](NormalId face)
+	{
+		switch (face)
+		{
+		case NORM_Y_NEG:
+			return Bottom;
+		case NORM_Z:
+			return Back;
+		case NORM_Z_NEG:
+			return Front;
+		case NORM_X:
+			return Right;
+		case NORM_X_NEG:
+			return Left;
+		default:
+			return Top;
+		}
+	}
+
+	template<NormalId id, typename Type, typename GetFunction, typename SetFunction>
+	class SurfaceGetSet : public Reflection::TypedPropertyDescriptor<Type>::GetSet
 	{
 	private:
-		template<typename GetFunction, typename SetFunction>
-		class GetSetImpl : public Reflection::TypedPropertyDescriptor<Enum>::GetSet
-		{
-		private:
-			GetFunction get;
-			SetFunction set;
-
-		public:
-			GetSetImpl(GetFunction get, SetFunction set) : get(get), set(set) {}
-
-			virtual bool isReadOnly() const { return false; }
-
-			virtual bool isWriteOnly() const { return false; }
-
-			virtual Enum getValue(const Reflection::DescribedBase* object) const
-			{
-				PartInstance* o = (PartInstance*)object;
-				return (o->getSurfaces()[face].*get)();
-			}
-
-			virtual void setValue(Reflection::DescribedBase* object, const Enum& value) const
-			{
-				PartInstance* o = (PartInstance*)object;
-				(o->getSurfaces()[face].*set)(value);
-			}
-		};
-
-		std::auto_ptr<typename Reflection::TypedPropertyDescriptor<Enum>::GetSet> getset;
+		GetFunction get;
+		SetFunction set;
 
 	public:
-		template<typename GetFunction, typename SetFunction>
-		SurfaceEnumPropDescriptor(char const* name, char const* category, GetFunction get, SetFunction set,
-		    Reflection::PropertyDescriptor::Functionality flags)
-		    : Reflection::EnumPropertyDescriptor(
-		          PartInstance::classDescriptor(), Reflection::EnumDesc<Enum>::singleton(), name, category, flags),
-		      getset(new GetSetImpl<GetFunction, SetFunction>(get, set))
+		SurfaceGetSet(GetFunction g, SetFunction s) : get(g), set(s) {}
+
+		virtual bool isReadOnly() const { return false; }
+
+		virtual bool isWriteOnly() const { return false; }
+
+		virtual Type getValue(const Reflection::DescribedBase* instance) const
+		{
+			PartInstance* o = (PartInstance*)instance;
+			return (o->getSurfaces()[id].*get)();
+		}
+
+		virtual void setValue(Reflection::DescribedBase* instance, const Type& value) const
+		{
+			PartInstance* o = (PartInstance*)instance;
+			(o->getSurfaces()[id].*set)(value);
+		}
+	};
+
+	// vftable 00840374 (id 1): dtor, isReadOnly 0060a2f0 (false), isWriteOnly 00565950 (true), equalValues 005eed40,
+	// 005eed50 / 005eee80 throw std::runtime_error, hasStringValue 0060a2f0, getStringValue 005eecf0,
+	// setStringValue 005eedf0, read 0056be00 (base), writeValue 00458e90 (empty), readValue 005eecc0.
+	template<NormalId id>
+	class SurfaceDescriptor : public Reflection::PropertyDescriptor
+	{
+	public:
+		SurfaceDescriptor(const char* name)
+		    : PropertyDescriptor(
+		          PartInstance::classDescriptor(), Reflection::Type::singleton<Surface>(), name, "Data", LEGACY)
 		{
 		}
 
-		virtual bool isReadOnly() const;
-		virtual int getEnumValue(const Reflection::DescribedBase*) const;
-		virtual bool setEnumValue(Reflection::DescribedBase*, int) const;
-		virtual bool equalValues(const Reflection::DescribedBase*, const Reflection::DescribedBase*) const;
-		virtual bool hasStringValue() const;
-		virtual std::string getStringValue(const Reflection::DescribedBase*) const;
-		virtual bool setStringValue(Reflection::DescribedBase*, const std::string&) const;
-		virtual void writeValue(const Reflection::DescribedBase*, XmlElement*) const;
-		virtual void readValue(Reflection::DescribedBase*, const XmlElement*, IReferenceBinder&) const;
-		virtual unsigned getIndexValue(const Reflection::DescribedBase*) const;
-		virtual bool setIndexValue(Reflection::DescribedBase*, unsigned) const;
+		virtual bool isReadOnly() const { return false; }
+
+		virtual bool isWriteOnly() const { return true; }
+
+		virtual bool equalValues(const Reflection::DescribedBase* a, const Reflection::DescribedBase* b) const
+		{
+			return false;
+		}
+
+		virtual void getVariant(const Reflection::DescribedBase* instance, Reflection::Value& value) const
+		{
+			throw std::runtime_error("SurfaceDescriptor::set not implemented");
+		}
+
+		virtual void setVariant(Reflection::DescribedBase* instance, const Reflection::Value& value) const
+		{
+			throw std::runtime_error("SurfaceDescriptor::get not implemented");
+		}
+
+		virtual bool hasStringValue() const { return false; }
+
+		virtual std::string getStringValue(const Reflection::DescribedBase* instance) const
+		{
+			return PropertyDescriptor::getStringValue(instance);
+		}
+
+		virtual bool setStringValue(Reflection::DescribedBase* instance, const std::string& text) const
+		{
+			return PropertyDescriptor::setStringValue(instance, text);
+		}
+
+		virtual void readValue(
+		    Reflection::DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		{
+			static_cast<PartInstance*>(instance)->getSurfaces()[id].readValue(element, binder);
+		}
+
+		virtual void writeValue(const Reflection::DescribedBase* instance, XmlElement* element) const {}
 	};
 
-	template<NormalId face, typename T>
-	class SurfacePropDescriptor : public Reflection::TypedPropertyDescriptor<T>
+	template<NormalId id, typename Type>
+	class SurfacePropDescriptor : public Reflection::TypedPropertyDescriptor<Type>
 	{
-	private:
-		template<typename GetFunction, typename SetFunction>
-		class GetSetImpl : public Reflection::TypedPropertyDescriptor<T>::GetSet
-		{
-		private:
-			GetFunction get;
-			SetFunction set;
-
-		public:
-			GetSetImpl(GetFunction get, SetFunction set) : get(get), set(set) {}
-
-			virtual bool isReadOnly() const { return false; }
-
-			virtual bool isWriteOnly() const { return false; }
-
-			virtual T getValue(const Reflection::DescribedBase* object) const
-			{
-				PartInstance* o = (PartInstance*)object;
-				return (o->getSurfaces()[face].*get)();
-			}
-
-			virtual void setValue(Reflection::DescribedBase* object, const T& value) const
-			{
-				PartInstance* o = (PartInstance*)object;
-				(o->getSurfaces()[face].*set)(value);
-			}
-		};
-
 	public:
 		template<typename GetFunction, typename SetFunction>
-		SurfacePropDescriptor(char const* name, char const* category, GetFunction get, SetFunction set,
-		    Reflection::PropertyDescriptor::Functionality flags)
-		    : Reflection::TypedPropertyDescriptor<T>(PartInstance::classDescriptor(), name, category,
-		          std::auto_ptr<typename Reflection::TypedPropertyDescriptor<T>::GetSet>(
-		              new GetSetImpl<GetFunction, SetFunction>(get, set)),
+		SurfacePropDescriptor(
+		    const char* name, const char* category, GetFunction get, SetFunction set, Functionality flags)
+		    : Reflection::TypedPropertyDescriptor<Type>::TypedPropertyDescriptor(PartInstance::classDescriptor(), name,
+		          category,
+		          std::auto_ptr<Reflection::TypedPropertyDescriptor<Type>::GetSet>(
+		              new SurfaceGetSet<id, Type, GetFunction, SetFunction>(get, set)),
 		          flags)
 		{
 		}
 	};
 
+	template<NormalId id, typename Enum>
+	class SurfaceEnumPropDescriptor : public Reflection::EnumPropertyDescriptor
+	{
+	private:
+		std::auto_ptr<typename Reflection::TypedPropertyDescriptor<Enum>::GetSet> getset;
+
+	public:
+		template<typename GetFunction, typename SetFunction>
+		SurfaceEnumPropDescriptor(
+		    const char* name, const char* category, GetFunction get, SetFunction set, Functionality flags)
+		    : EnumPropertyDescriptor(
+		          PartInstance::classDescriptor(), Reflection::EnumDesc<Enum>::singleton(), name, category, flags),
+		      getset(new SurfaceGetSet<id, Enum, GetFunction, SetFunction>(get, set))
+		{
+		}
+
+		// 0059d490 / 00565960: forwarded to the getset (+0x1c).
+		virtual bool isReadOnly() const { return getset->isReadOnly(); }
+
+		virtual bool isWriteOnly() const { return getset->isWriteOnly(); }
+
+		virtual void getVariant(const Reflection::DescribedBase* instance, Reflection::Value& value) const
+		{
+			value = getset->getValue(instance);
+		}
+
+		virtual void setVariant(Reflection::DescribedBase*, const Reflection::Value&) const;
+
+		Enum getValue(const Reflection::DescribedBase* object) const { return getset->getValue(object); }
+
+		void setValue(Reflection::DescribedBase* object, Enum value) const { getset->setValue(object, value); }
+
+		virtual bool equalValues(const Reflection::DescribedBase* a, const Reflection::DescribedBase* b) const
+		{
+			return getValue(a) == getValue(b);
+		}
+
+		virtual bool hasStringValue() const { return true; }
+
+		virtual std::string getStringValue(const Reflection::DescribedBase* instance) const
+		{
+			return Reflection::EnumDesc<Enum>::singleton().convertToString(getValue(instance));
+		}
+
+		virtual bool setStringValue(Reflection::DescribedBase* instance, const std::string& text) const
+		{
+			Enum val;
+			if (Reflection::EnumDesc<Enum>::singleton().convertToValue(Name::lookup(text.c_str()), val))
+			{
+				getset->setValue(instance, val);
+				return true;
+			}
+			return false;
+		}
+
+		virtual void writeValue(const Reflection::DescribedBase* instance, XmlElement* element) const
+		{
+			element->setValue(getValue(instance));
+		}
+
+		virtual void readValue(Reflection::DescribedBase* instance, const XmlElement* element, IReferenceBinder&) const
+		{
+			if (!element->isXsiNil())
+			{
+				if (element->isValueType<std::string>())
+				{
+					std::string text;
+					if (element->getValue(text))
+					{
+						Enum val;
+						if (Reflection::EnumDesc<Enum>::singleton().convertToValue(Name::lookup(text.c_str()), val))
+						{
+							getset->setValue(instance, val);
+							return;
+						}
+					}
+				}
+				int value;
+				if (element->getValue(value))
+					getset->setValue(instance, (Enum)value);
+			}
+		}
+
+		virtual unsigned getIndexValue(const Reflection::DescribedBase* instance) const
+		{
+			return Reflection::EnumDesc<Enum>::singleton().convertToIndex(getValue(instance));
+		}
+
+		virtual bool setIndexValue(Reflection::DescribedBase* instance, unsigned index) const
+		{
+			Enum val;
+			if (Reflection::EnumDesc<Enum>::singleton().convertToValue(index, val))
+			{
+				getset->setValue(instance, val);
+				return true;
+			}
+			return false;
+		}
+
+		// INFERRED: slots 16/17 (original 18-slot vtable; same pair as EnumPropDescriptor): 005edb80/005ee550 getEnumItem, 005ee970/005ee860 setStringValue(Name)
+		virtual const Reflection::EnumDescriptor::Item* getEnumItem(const Reflection::DescribedBase* instance) const
+		{
+			return Reflection::EnumDesc<Enum>::singleton().convertToItem(getValue(instance));
+		}
+
+		virtual bool setStringValue(Reflection::DescribedBase* instance, const Name& name) const
+		{
+			Enum val;
+			if (Reflection::EnumDesc<Enum>::singleton().convertToValue(name, val))
+			{
+				getset->setValue(instance, val);
+				return true;
+			}
+			return false;
+		}
+
+		virtual int getEnumValue(const Reflection::DescribedBase* instance) const { return getValue(instance); }
+
+		virtual bool setEnumValue(Reflection::DescribedBase* instance, int intValue) const
+		{
+			if (Reflection::EnumDesc<Enum>::singleton().isValue(intValue))
+			{
+				setValue(instance, (Enum)intValue);
+				return true;
+			}
+			return false;
+		}
+	};
+
+	// 005ef240 / 005ef2f0: Value::get<SurfaceType> / get<Controller::InputType> (same shape as the generic get<T> of
+	// Inferred_0056f0b0.cpp: the stored value when the type matches, else convert<T>() on a copy), emitted here because
+	// setVariant below calls them out of line. INFERRED which address is which (unit labels).
+	namespace Reflection
+	{
+		template<>
+		SurfaceType Value::get<SurfaceType>() const
+		{
+			if (isType<SurfaceType>())
+				return boost::any_cast<const SurfaceType&>(value);
+			Value copy(*this);
+			return copy.convert<SurfaceType>();
+		}
+
+		template<>
+		Controller::InputType Value::get<Controller::InputType>() const
+		{
+			if (isType<Controller::InputType>())
+				return boost::any_cast<const Controller::InputType&>(value);
+			Value copy(*this);
+			return copy.convert<Controller::InputType>();
+		}
+	}
+
+	// 005ef3a0 (SurfaceType) / 005ef3d0 (InputType): Value::get<Enum> 005ef240 / 005ef2f0, then the getset's setValue (slot 3).
+	template<NormalId id, typename Enum>
+	void SurfaceEnumPropDescriptor<id, Enum>::setVariant(
+	    Reflection::DescribedBase* instance, const Reflection::Value& value) const
+	{
+		getset->setValue(instance, value.get<Enum>());
+	}
+
+	// (desc_Legacy<face>); the name strings ("Top", "Bottom", "Back", "Front", "Right", "Left") are the target's.
+	static SurfaceDescriptor<NORM_Y> desc_LegacyTop("Top");
+	static SurfaceDescriptor<NORM_Y_NEG> desc_LegacyBottom("Bottom");
+	static SurfaceDescriptor<NORM_X_NEG> desc_LegacyLeft("Back");
+	static SurfaceDescriptor<NORM_X> desc_LegacyRight("Front");
+	static SurfaceDescriptor<NORM_Z_NEG> desc_LegacyFront("Right");
+	static SurfaceDescriptor<NORM_Z> desc_LegacyBack("Left");
 	// Dynamic initializers 007f7180..007f75d0 (in this order); data 0097b128..0097b468.
 	static SurfaceEnumPropDescriptor<NORM_Y, SurfaceType> desc_TopType("TopSurface", "Surface",
 	    &Surface::getSurfaceType, &Surface::setSurfaceType, Reflection::PropertyDescriptor::STANDARD);
@@ -412,44 +652,7 @@ namespace RBX
 		return Reflection::EnumDesc<Controller::InputType>::singleton().convertToString(value);
 	}
 
-	namespace Reflection
-	{
-		template<>
-		SurfaceType& Value::genericConvert<SurfaceType>()
-		{
-			SurfaceType* id = boost::any_cast<SurfaceType>(&value);
-			if (id)
-				return *id;
-			if (isType<std::string>())
-			{
-				boost::any_cast<std::string>(&value);
-			}
-			throw std::runtime_error(G3D::format(
-			    "Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<SurfaceType>().tag.name.c_str()));
-		}
-	}
 }
-
-namespace RBX
-{
-	namespace Reflection
-	{
-		template<>
-		Controller::InputType& Value::genericConvert<Controller::InputType>()
-		{
-			Controller::InputType* id = boost::any_cast<Controller::InputType>(&value);
-			if (id)
-				return *id;
-			if (isType<std::string>())
-			{
-				boost::any_cast<std::string>(&value);
-			}
-			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(),
-			    Type::singleton<Controller::InputType>().tag.name.c_str()));
-		}
-	}
-}
-
 #pragma float_control(precise, on, push)
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern void G1_func_005ed620();

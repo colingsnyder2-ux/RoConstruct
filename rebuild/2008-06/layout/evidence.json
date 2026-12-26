@@ -9137,7 +9137,8 @@
    "rebuild/2008-06/native-classes/SurfaceTypeValueGenericConvert.cpp",
    "rebuild/2008-06/native-classes/ControllerInputTypeValueGenericConvert.cpp",
    "work/native-client/layout/roclib-units/005ed620.cpp",
-   "work/native-client/layout/roclib-units/005ed690.cpp"
+   "work/native-client/layout/roclib-units/005ed690.cpp",
+   "rebuild/2008-06/native-classes/SurfacePropDescriptor.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Team.cpp": {
@@ -11994,12 +11995,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/SurfacePropDescriptor.cpp": {
-  "source": "rebuild/2008-06/native-classes/SurfacePropDescriptor.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/AuthoringSettings.cpp": {
   "build": {
