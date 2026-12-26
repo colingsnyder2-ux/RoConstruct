@@ -8551,7 +8551,8 @@
    "rebuild/2008-06/native-classes/DataModelEvaluateFix.cpp",
    "rebuild/2008-06/native-classes/DataModelContentDescriptors.cpp",
    "rebuild/2008-06/native-classes/ActiveDataModel.cpp",
-   "rebuild/2008-06/native-classes/DataModelHttpPostDescriptor.cpp"
+   "rebuild/2008-06/native-classes/DataModelHttpPostDescriptor.cpp",
+   "rebuild/2008-06/native-classes/Unit_00575ba0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings.cpp": {
@@ -20311,21 +20312,6 @@
      "// roc-cl: 21022",
      "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
      "// Native Gyro.cpp Rocket::turn, with target-observed Body/SimBody/Rocket offsets."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/SProcessEvent.cpp": {
-  "source": "rebuild/2008-06/native-classes/Unit_00575ba0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 72,
-    "text": [
-     "// 00492320 = RBX::Network::Player::onLocalPlayerNotIdle (NetworkPlayerRecovery_00492320.cpp); the",
-     "// former toy name notifyInput bound to an unrelated analog with unresolved callees (call to 0 on mouse input)."
     ]
    }
   ]
