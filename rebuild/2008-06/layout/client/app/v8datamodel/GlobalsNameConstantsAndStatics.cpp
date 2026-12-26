@@ -522,3 +522,13 @@ extern "C" char g_00823244[] = "ConnectionAccepted"; // INFERRED: pinned VA 0x00
 extern "C" char g_00823258[] = "peer";               // INFERRED: pinned VA 0x00823258 string literal
 extern "C" char g_00823260[] = "replicator";         // INFERRED: pinned VA 0x00823260 string literal
 }
+
+namespace RBX
+{
+	extern const char sInstance[] = "Instance";
+	extern const char sSelection[];
+	const char sSelection[] = "Selection";
+	extern char sTexture[];
+	extern const char sRunService[];
+	const char sRunService[] = "RunService";
+}

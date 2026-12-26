@@ -5,6 +5,8 @@
 #include "Network/Server2008.h"
 #include "util/Object.inl"
 #include "v8tree/Service.inl"
+#include "v8datamodel/Hopper.h"
+#include "v8datamodel/TimerService.h"
 
 namespace RBX
 {
@@ -14,4 +16,15 @@ namespace RBX
 	template Soundscape::SoundService* ServiceProvider::find<Soundscape::SoundService>() const;
 
 	template Network::Server* ServiceProvider::find<Network::Server>() const;
+}
+
+namespace RBX
+{
+	template ContentProvider* ServiceProvider::find<ContentProvider>() const; // 0041ed60
+}
+
+namespace RBX
+{
+	template StarterPackService* ServiceProvider::find<StarterPackService>() const; // 00490d70
+	template TimerService* ServiceProvider::find<TimerService>() const;             // 00490f10
 }

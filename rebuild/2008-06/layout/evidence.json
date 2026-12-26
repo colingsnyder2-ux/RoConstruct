@@ -5119,33 +5119,6 @@
    "rebuild/2008-06/native-classes/AutoRecover_004d7460.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/util/ContentProviderServiceFind.cpp": {
-  "source": "rebuild/2008-06/native-classes/ContentProviderServiceFind.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor",
-     "// 2008-06 native ServiceProvider::find<ContentProvider>() const 0041ed60 (320 B, inactive). Identity: registry decorated",
-     "// name ??$find@VContentProvider@RBX@@@ServiceProvider@RBX@@QBEPAVContentProvider@1@XZ (reference vote); the body is the",
-     "// generic find<C>() shape of v8tree/Service.h (getClassIndex call_once, serviceArray +0x190 resize / lookup, else",
-     "// findServiceByClassName(className()) 00572a90 and the store) with the shared_ptr<Instance> destructor called out of",
-     "// line, as in WorkspaceServiceFind.cpp / SoundServiceFind.cpp (same variant flag)."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// ContentProvider is a DescribedNonCreatable: its className() (util/Object.h declares it) is the inline",
-     "// Name::declare<sContentProvider>() the target expands (call_once 00557330 on callDoDeclare 0041e0f0, doDeclare",
-     "// 0041dfe0); same definition as AppUnit568GlobalSettings.cpp / Feature.cpp."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/Controller.cpp": {
   "source": "rebuild/2008-06/native-classes/ControllerValue.cpp",
   "build": {
@@ -13551,22 +13524,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   }
  },
- "rebuild/2008-06/layout/client/app/v8tree/G3DTypedProperties.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DTypedProperties2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native G3DTypedProperties2008 (inactive): TypedPropertyDescriptor<T> members for the G3D value types",
-     "// (Vector2int16, Vector3, Color3, CoordinateFrame), same shape as SoundTypedProperties.cpp."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/LeavesBlockBlockContact.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/Leaves2008BlockBlockContact.cpp",
@@ -16112,10 +16069,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/util/ClassNameStrings.cpp": {
-  "source": "rebuild/2008-06/native-classes/NativeClassNames.cpp",
-  "build": {}
- },
  "rebuild/2008-06/layout/client/app/reflection/MetadataClassNames.cpp": {
   "source": "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_unclassified_NativeLinkClassNames.cpp",
   "build": {
@@ -18531,36 +18484,12 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/PlayerServiceFinds.cpp": {
-  "source": "rebuild/2008-06/native-classes/PlayerServiceFinds.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor",
-     "// 2008-06 native ServiceProvider::find<C>() const rows of the RBX::Network::Player unit (0048c000..00498000) that call",
-     "// the boost::shared_ptr<Instance> destructor out of line (inactive). The rest of that unit (create<TimerService>",
-     "// 00492020, create<RunService> 004530f0, the vector<shared_ptr<Instance>> helpers) inlines the destructor, so these",
-     "// two rows are compiled here with the boost-noinline-shared-destructor variant, the same split as",
-     "// WorkspaceServiceFind.cpp / SoundServiceFind.cpp. Shape as in AppUnit48C_2008Services.cpp (v8tree/Service.h declares",
-     "// the templates without bodies).",
-     "//   find<StarterPackService>() const 00490d70 (320 B; caller find<StarterPackService>(const Instance*) 00491ef0 tail",
-     "//     jump; getClassIndex: call_once 00557330 on callDoGetClassIndex 0048ad80, doGetClassIndex 0048a520).",
-     "//   find<TimerService>() const 00490f10 (320 B; caller create<TimerService>() const 00492020; doGetClassIndex",
-     "//     0048a400).",
-     "// Batch 27 trial: the same bodies in AppUnit48C_2008Services.cpp with this variant are byte-exact, but nine rows of",
-     "// that unit (00412180 00412240 004124c0 004530f0 00456e80 00492020 004cb300 005a1990 005a27e0) are lost."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8tree/ServiceFind.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/AppUnit450ServiceFind.cpp",
-   "rebuild/2008-06/native-classes/AppUnit4A0ServiceFind.cpp"
+   "rebuild/2008-06/native-classes/AppUnit4A0ServiceFind.cpp",
+   "rebuild/2008-06/native-classes/ContentProviderServiceFind.cpp",
+   "rebuild/2008-06/native-classes/PlayerServiceFinds.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
@@ -21215,10 +21144,13 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/GlobalsNameConstantsAndStatics.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n276_client_app_unclassified_OneBuildDataZero_dz8_noatl.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
+  },
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_n276_client_app_unclassified_OneBuildDataZero_dz8_noatl.cpp",
+   "rebuild/2008-06/native-classes/NativeClassNames.cpp"
+  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/GlobalsRegistryAndCaches.cpp": {
   "source": "rebuild/2008-06/native-classes/OneBuildDataZero2_noatl.cpp",
@@ -23256,7 +23188,8 @@
    "rebuild/2008-06/native-classes/Inferred_004914b0.cpp",
    "work/native-client/one-build-extras/OneBuildRefProps.cpp",
    "rebuild/2008-06/layout/client/app/reflection/EnumPropertyDescriptor.cpp",
-   "rebuild/2008-06/layout/client/app/reflection/EnumPropDescriptor.cpp"
+   "rebuild/2008-06/layout/client/app/reflection/EnumPropDescriptor.cpp",
+   "rebuild/2008-06/native-classes/G3DTypedProperties2008.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"

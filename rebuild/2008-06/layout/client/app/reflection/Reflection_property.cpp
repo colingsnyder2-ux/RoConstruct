@@ -17,6 +17,7 @@
 #include "v8datamodel/TimerService.h"
 #include "v8datamodel/Tool.h"
 #include "util/Object.inl"
+#include "util/Sound.h"
 
 namespace RBX
 {
@@ -557,3 +558,14 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::TimerService, R
     RBX::sTimerService>::Creator::create() const;
 template boost::slot<boost::function<void(boost::shared_ptr<RBX::Instance>), std::allocator<void> > >::slot(const F&);
 #pragma float_control(pop)
+
+namespace RBX { namespace Reflection {
+template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
+template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<T>()); }
+#define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
+INSTANTIATE(G3D::Vector2int16)
+INSTANTIATE(G3D::Vector3)
+INSTANTIATE(G3D::Color3)
+INSTANTIATE(G3D::CoordinateFrame)
+#undef INSTANTIATE
+}}
