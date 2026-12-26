@@ -1001,3 +1001,14 @@ namespace RBX
 		}
 	}
 }
+
+// ---- merged from NetworkCtor.cpp ----
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+using namespace RBX;
+using namespace RBX::Network;
+
+typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::Network::Player>,
+    boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::Network::Player> > > >
+    FnBind;
+template boost::function0<void, std::allocator<boost::function_base> >::function0(
+    FnBind, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<FnBind>::value)>::value), int>::type);

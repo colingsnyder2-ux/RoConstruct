@@ -10806,7 +10806,8 @@
    "rebuild/2008-06/native-classes/WorldTicklePrimitive.cpp",
    "rebuild/2008-06/native-classes/CloneProp_00732a10.cpp",
    "rebuild/2008-06/native-classes/AppUnit4C8_2008PhysicsServiceCreate.cpp",
-   "rebuild/2008-06/native-classes/ClassStaticsWorld2008.cpp"
+   "rebuild/2008-06/native-classes/ClassStaticsWorld2008.cpp",
+   "rebuild/2008-06/native-classes/WorldJoint.cpp"
   ],
   "build": {
    "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -10879,7 +10880,7 @@
  },
  "rebuild/2008-06/layout/client/network/Player.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}-parent"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent /fp:fast /I{headers}/variants/boost-function-pod-vtable-memptr"
   },
   "notes": [
    {
@@ -11078,7 +11079,8 @@
    "rebuild/2008-06/native-classes/Stg1RefPropJointPart.cpp",
    "rebuild/2008-06/native-classes/AppUnit480_2008PlayerTemplates.cpp",
    "rebuild/2008-06/native-classes/NetworkPlayer.cpp",
-   "rebuild/2008-06/native-classes/Fn_0048af10.cpp"
+   "rebuild/2008-06/native-classes/Fn_0048af10.cpp",
+   "rebuild/2008-06/native-classes/Fn_0048e5d0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/network/Players.cpp": {
@@ -13518,81 +13520,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world"
   }
- },
- "rebuild/2008-06/layout/client/app/v8world/WorldJoint.cpp": {
-  "source": "rebuild/2008-06/native-classes/WorldJoint.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// 2008-06 native RBX::Joint (inactive); evidence in native-headers/v8world/Joints2008.h.",
-     "// Verified by tests/record_native_world_joints.py. Rows of the Joint unit (00645490..006456e0, 00645750): the",
-     "// destructor 00645490, the constructors 006455c0 / 006456a0, the scalar deleting destructor 00645680 (vtable",
-     "// 0084ad44 is emitted here), canBuildJointTight 00645560 / canBuildJointLoose 00645590. canBuildJoint 006454b0 needs",
-     "// the native Primitive (getCoordinateFrame, getFaceInWorld) and is not part of this unit; setPrimitive 006456e0 and",
-     "// setJointCoord 00645750 use v8world/World2008.h and the 2008 IPipelined::getWorld of IPipelined2008.h (this unit",
-     "// opts in to the kernel-stages IStage, KERNEL_STAGE 7)."
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// 006455c0"
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// 006456a0"
-    ]
-   },
-   {
-    "line": 36,
-    "text": [
-     "// 00645490 (only restores the vtable)"
-    ]
-   },
-   {
-    "line": 41,
-    "text": [
-     "// 006454a0 Joint::setJointOwner: defined in JointSetJointOwner.cpp (batch 54, exact) on the v8world/Joint.h",
-     "// declaration its callers use; native-headers/v8world/Joints2008.h does not declare it yet (header proposal:",
-     "// `void setJointOwner(IJointOwner* value);` next to jointOwner's public accessors)."
-    ]
-   },
-   {
-    "line": 45,
-    "text": [
-     "// Built through the opt-in kernel-stages IStage (native-flags) and the 2008 IPipelined::getWorld inline of",
-     "// IPipelined2008.h (KERNEL_STAGE 7), with the World declaration of v8world/World2008.h. Earlier trial (lf13): with",
-     "// the donor getWorld (out of line, 85 B with asserts, KERNEL_STAGE 8) the body was not exact.",
-     "// 006456e0: IPipelined::getWorld inline (KERNEL_STAGE 7 -> upstream), World::onJointPrimitiveNulling 005e9240,",
-     "// Edge::setPrimitive 00659290, World::onJointPrimitiveSet 005e9250."
-    ]
-   },
-   {
-    "line": 63,
-    "text": [
-     "// 00645750: CoordinateFrame::operator!= 004765e0, World::removeJoint 005ea3a0, World::insertJoint 005ea320."
-    ]
-   },
-   {
-    "line": 82,
-    "text": [
-     "// 00645590"
-    ]
-   },
-   {
-    "line": 88,
-    "text": [
-     "// 00645560"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/RenderSceneBase.cpp": {
   "source": "rebuild/2008-06/native-classes/RenderSceneBase2008.cpp",
@@ -20633,20 +20560,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/tool/ServiceProviderClassIndexFind.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/ArrowToolBase.cpp",
-   "rebuild/2008-06/native-classes/FilteredSelectionInstanceService.cpp",
-   "rebuild/2008-06/native-classes/Inferred_00616320.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_00616400.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_00616b00.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_00616da0.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_006162a0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-explicit-shared-assignment"
-  }
- },
  "rebuild/2008-06/layout/client/app/util/ContentProviderUnlock.cpp": {
   "source": "work/native-client/layout/roclib-units/005630e0.cpp",
   "build": {
@@ -21356,21 +21269,6 @@
     "line": 34,
     "text": [
      "// 004992e0: real name from the identity registry; body byte-proved against the native headers (named lane)"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/network/NetworkCtor.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_0048e5d0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent /fp:fast /I{headers}/variants/boost-function-pod-vtable-memptr"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent /fp:fast /I{headers}/variants/boost-function-pod-vtable-memptr",
-     "// 0048e5d0 (hand-written) public: __thiscall boost::function0<void,class std::allocator<class boost::function_base> >::function0<void,class std::allocator<class boost::function_base> ><class boost::_bi::bind_t<void,class boost::_mfi::mf0<void,class RBX::Network::Player>,class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Network::Player> > > > >(class boost::_bi::bind_t<void,class boost::_mfi::mf0<void,class RBX::Network::Player>,class boost::_bi::list1<class boost::_bi::value<class boost::shared_ptr<class RBX::Network::Player> > > >,int) as its own unit (template mode, extract_fn.py; includes from NetworkPlayer.cpp), no afx prelude."
     ]
    }
   ]
@@ -22713,7 +22611,7 @@
  },
  "rebuild/2008-06/layout/client/app/tool/ToolsArrow.cpp": {
   "build": {
-   "flags": " /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-explicit-shared-assignment"
   },
   "notes": [
    {
@@ -22744,7 +22642,14 @@
    "rebuild/2008-06/gated-sources/layout_trim_NativeDragProviders.cpp",
    "rebuild/2008-06/native-classes/UserInputBaseCursor.cpp",
    "rebuild/2008-06/native-classes/UserInputBaseLifetime.cpp",
-   "rebuild/2008-06/native-classes/PartTool.cpp"
+   "rebuild/2008-06/native-classes/PartTool.cpp",
+   "rebuild/2008-06/native-classes/ArrowToolBase.cpp",
+   "rebuild/2008-06/native-classes/FilteredSelectionInstanceService.cpp",
+   "rebuild/2008-06/native-classes/Inferred_00616320.cpp",
+   "rebuild/2008-06/native-classes/CloneProp_00616400.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_00616b00.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_00616da0.cpp",
+   "rebuild/2008-06/native-classes/CloneProp_006162a0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/MutilJoint.cpp": {
