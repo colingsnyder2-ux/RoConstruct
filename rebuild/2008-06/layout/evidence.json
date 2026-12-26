@@ -16458,21 +16458,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/scintilla/CTempBufferMethods.cpp": {
-  "source": "rebuild/2008-06/native-classes/R2_CArrayInt_0070e320.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_AFX_NOFORCE_LIBS /D_CONVERSION_DONT_USE_THREAD_LOCALE /I{headers}/../../../tools/libs/mfc-8.0/atlmfc/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_AFX_NOFORCE_LIBS /D_CONVERSION_DONT_USE_THREAD_LOCALE /I{headers}/../../../tools/libs/mfc-8.0/atlmfc/include",
-     "// R2: CArray<int,int>::SetAtGrow 0070e320 (MFC afxtempl.h template, explicit instantiation)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ReflectionTypeSingletonLeftovers.cpp": {
   "source": "rebuild/2008-06/native-classes/ReflectionTypeSingletonLeftovers.cpp",
   "build": {
@@ -16590,17 +16575,6 @@
    "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/variants/xtpim /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/Common"
   }
  },
- "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/Common/XTPPrintingDialog_SetPos.cpp": {
-  "source": "work/native-client/layout/roclib-units/006f7a70.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /GS- /EHsc /MD"
-  }
- },
- "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/atl/AtlThrowImpl.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n265_Exact_00401000.cpp",
-  "build": {}
- },
  "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/atl/CSimpleStringT_SetString.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0055d950.cpp",
   "build": {
@@ -16702,16 +16676,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/FileVersionInfo.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/Minedxtp1122libstrlenrocaboutnativedhtmlhtml79ce9ad77dc69b53.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069ffae.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0069fd02.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include /FICommon/XTPDLLExports.h /FIXTToolkitPro.h"
-  }
- },
  "rebuild/2008-06/layout/client/app/util/BoostNullStreams.cpp": {
   "source": "rebuild/2008-06/native-classes/BoostNullStreams2008.cpp",
   "build": {
@@ -16795,22 +16759,6 @@
     "line": 147,
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/crt/operator_new.cpp": {
-  "source": "rebuild/2008-06/native-classes/Stopgap3_006a0920.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: functional rewrite, not exact. 006a0920 = jmp [IAT 0x803f24] = mfc90 ordinal 798 = ??2@YAPAXI@Z (operator new);",
-     "// 005bb320 = jmp 005bb2c0, a function-local static getter (identity CoordinateFrame, 48 bytes) returning its address.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
   ]
@@ -16961,24 +16909,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/libraries/crt/WinOstream.cpp": {
-  "source": "rebuild/2008-06/native-classes/WinRecovery2008Ostream.cpp",
-  "build": {
-   "flags": "/O2 /Oi- /Ob2 /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Oi- /Ob2 /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL",
-     "// 0044a450 (487 B) and 0044a640 (486 B): std::operator<<(basic_ostream<char>&, const char*) and (\u00e2\u0080\u00a6, char), the VC2008",
-     "// <ostream> padding/formatting instantiations emitted for the 2008 client. The target calls strlen through the msvcr90",
-     "// import (char_traits<char>::length not expanded as an intrinsic), so /Oi is absent in this unit.",
-     "// The addresses are taken so both templates are instantiated out of line."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/crt/StdAllocate_int.cpp": {
   "source": "rebuild/2008-06/native-classes/AllocateFix2008.cpp",
   "build": {
@@ -16992,21 +16922,6 @@
      "// Minimal explicit instantiation. Exact under /Ot /Ob2 /Oy- /GF /GS- /EHsc /MD with the",
      "// alloc-exc-shadow <exception> (bad_alloc ctors declared-only -> out-of-line throw path).",
      "// native-flags: /Ot /Ob2 /Oy- /GF /GS- /EHsc /MD /I{headers}/variants/alloc-exc-shadow"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/crt/StdSet_int.cpp": {
-  "source": "rebuild/2008-06/native-classes/Pla_StlSetNodeAlloc.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /D_MBCS",
-     "// 2008-06 00550c00: std::allocator<std::set<int>::_Node>::allocate (VS2008 xmemory), /Od STL instance (ICF'd with 00545b50, 00550e10)."
     ]
    }
   ]
@@ -17196,20 +17111,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
- },
- "rebuild/2008-06/layout/libraries/crt/StdPair_int_string_copy.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00550f60.cpp",
-  "build": {
-   "flags": "/Og /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Og /Oy- /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/libraries/zlib/crc32.cpp": {
   "source": "rebuild/2008-06/native-classes/ZlibWcrc32.cpp",
@@ -22776,33 +22677,6 @@
      "// from server: 100% by king_originala",
      "// roc-cl: 21022",
      "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CRobloxTreeCtrlOnTimer.cpp": {
-  "source": "rebuild/2008-06/native-classes/Minedxtp1122sharedmfcroccodexpendingvisiblereadonly28fdcf6581cac7d7.cpp",
-  "build": {
-   "flags": "/O2 /GS /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS /EHsc /MD /D_AFXDLL /D_XTP_STATICLINK /D_DLL /I{headers}/../../../tools/libs/xtp-11.2.2/Source /I{headers}/../../../tools/libs/mfc-9.0/atlmfc/include",
-     "// 2008-06 native Minedxtp1122sharedmfcroccodexpendingvisiblereadonly28fdcf6581cac7d7 (inactive): mined exact source xtp-11.2.2-shared-mfc roc_codex_pending_visible_readonly_28fdcf6581cac7d7.cpp, verbatim."
-    ]
-   },
-   {
-    "line": 222,
-    "text": [
-     "// 00426100: metadata filter, mutex-protected child map, construct and create absent child."
-    ]
-   },
-   {
-    "line": 241,
-    "text": [
-     "// 00426780: mutex-protected nodes.find, recursive parent lookup, then 00426100."
     ]
    }
   ]
