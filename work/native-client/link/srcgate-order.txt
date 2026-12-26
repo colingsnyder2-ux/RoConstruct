@@ -197,7 +197,6 @@ client_app_v8datamodel_GlobalsRegistryPtr.cpp.obj
 client_rbxview_PartUpdateMesh.cpp.obj
 client_rbxview_RegionRendererRender.cpp.obj
 client_app_v8datamodel_RootDescriptor.cpp.obj
-client_app_v8datamodel_SProcessEvent.cpp.obj
 client_rendering_g3d_glg3dcpp_Shape.cpp.obj
 client_app_v8datamodel_SparklesEffect.cpp.obj
 libraries_xtp_RobloxBuild_ReportControl_CXTPReportRowsMethods.cpp.obj
