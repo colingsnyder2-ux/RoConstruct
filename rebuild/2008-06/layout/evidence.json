@@ -11753,100 +11753,6 @@
    "rebuild/2008-06/gated-sources/layout_comdat_client_templates_machinery.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/win/Roblox.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   },
-   {
-    "line": 6,
-    "text": [
-     "// Layout probes (mov eax, imm32; ret) read by tests/record_native_app_leaves2008_services.py."
-    ]
-   },
-   {
-    "line": 8,
-    "text": [
-     "// DHTMLWindowService: Creatable<Instance>::create<DHTMLWindowService> 0041cda0 mallocs 0x130; Service is the empty",
-     "// base at mdisp 0x130 (RTTI of vtable 0080efd4)."
-    ]
-   },
-   {
-    "line": 12,
-    "text": [
-     "// CIDEDocManager: InitInstance news 0x30; the constructor 00449910 stores the templates at +0x24, +0x20, +0x28, +0x2c."
-    ]
-   },
-   {
-    "line": 38,
-    "text": [
-     "// Original 0041dcb0; name inferred from its call to Http::trustCheck."
-    ]
-   },
-   {
-    "line": 99,
-    "text": [
-     "// Inactive native 2008-06 CIDEDocManager (native-headers/AppLeaves2008/IDEDocManager2008.h). The original",
-     "// bodies sit in the CRobloxApp unit (00449ae0, 0044a150, 0044abd0); the",
-     "// constructor 00449910 is in AppLeaves2008IDEDocManagerCtor.cpp (it needs the view/document class headers).",
-     "// CRobloxApp.cpp is not edited."
-    ]
-   },
-   {
-    "line": 133,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 136,
-    "text": [
-     "// Inactive native 2008-06 CRbxDocTemplate / CRbxPlayDocTemplate (native-headers/AppLeaves2008/RbxDocTemplates2008.h).",
-     "// LogManager.h (donor, via CRobloxApp.h) builds ThreadLogManager's inline constructor from RBX::get_thread_name;",
-     "// declared here as in the sibling AppLeftovers.cpp unit."
-    ]
-   },
-   {
-    "line": 146,
-    "text": [
-     "// 0044a170: theApp.initializeFramework(true) (push 1; 00449bf0 tests its argument as a byte), then the",
-     "// CDocTemplate::CreateNewFrame import. The header blocker is gone (CRobloxApp.h:40 declares",
-     "// BOOL initializeFramework(bool) // 00449bf0) and with the guard defined this body is exact in this unit (batch 22",
-     "// isolated trial). It stays guarded only because native-classes/CRbxDocTemplate.cpp (native-headers/CRbxDocTemplate.h)",
-     "// already defines the same CRbxDocTemplate::CreateNewFrame, exact there: one class owner must be chosen first."
-    ]
-   },
-   {
-    "line": 277,
-    "text": [
-     "// 0044a950 ?openFileFailed@CRobloxApp@@QAEHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z: mechanical analog rewrite (analog_convert2.py), byte-proved standalone"
-    ]
-   },
-   {
-    "line": 412,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 425,
-    "text": [
-     "// 0044a2c0 ?initializeEmptyDocument@CRobloxApp@@QAEXXZ: mechanical analog rewrite (analog_convert2.py), byte-proved standalone"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_trim3_client_win_Roblox.cpp",
-   "rebuild/2008-06/native-classes/Exact_RegistrationMode.cpp",
-   "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8tree_ErrorUploader.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/win/RobloxView.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
@@ -12781,7 +12687,7 @@
  },
  "rebuild/2008-06/layout/client/win/CRobloxApp.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-dialog /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/std-noinline-dialog /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": [
    {
@@ -12932,7 +12838,10 @@
    "work/native-client/one-build-extras/OneBuildGuids.cpp",
    "rebuild/2008-06/native-classes/LuaFunctionGuids2008.cpp",
    "rebuild/2008-06/native-classes/BrowserViewExternalGuids.cpp",
-   "rebuild/2008-06/gated-sources/layout_n254_client_win_IObjectSafetyRobloxImpl.cpp"
+   "rebuild/2008-06/gated-sources/layout_n254_client_win_IObjectSafetyRobloxImpl.cpp",
+   "rebuild/2008-06/gated-sources/layout_trim3_client_win_Roblox.cpp",
+   "rebuild/2008-06/native-classes/Exact_RegistrationMode.cpp",
+   "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8tree_ErrorUploader.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CWorkspace.cpp": {
