@@ -10729,7 +10729,11 @@
    "rebuild/2008-06/native-classes/CloneProp_00732a10.cpp",
    "rebuild/2008-06/native-classes/AppUnit4C8_2008PhysicsServiceCreate.cpp",
    "rebuild/2008-06/native-classes/ClassStaticsWorld2008.cpp",
-   "rebuild/2008-06/native-classes/WorldJoint.cpp"
+   "rebuild/2008-06/native-classes/WorldJoint.cpp",
+   "rebuild/2008-06/native-classes/AppUnit5E8_2008World.cpp",
+   "rebuild/2008-06/native-classes/WorldJoinAll.cpp",
+   "rebuild/2008-06/native-classes/WorldLifetime.cpp",
+   "rebuild/2008-06/native-classes/L2_WorldStep_005e9fd0.cpp"
   ],
   "build": {
    "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -14424,7 +14428,8 @@
   ],
   "sources": [
    "rebuild/2008-06/native-classes/CClassTreeView.cpp",
-   "rebuild/2008-06/native-classes/CMemberTreeView.cpp"
+   "rebuild/2008-06/native-classes/CMemberTreeView.cpp",
+   "rebuild/2008-06/native-classes/CClassImages.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CRobloxReportView.cpp": {
@@ -15305,18 +15310,6 @@
   "sources": [
    "rebuild/2008-06/native-classes/CRobloxWndInitRbxGfxRenderer.cpp",
    "rebuild/2008-06/native-classes/CRobloxWndRenderMembers.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/win/CClassImages.cpp": {
-  "source": "rebuild/2008-06/native-classes/CClassImages.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 6,
-    "text": [
-     "// Original 00413230: IDB_CLASSIMAGES (133) through the XTP alpha-aware bitmap loader."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/InsertObjectAction.cpp": {
@@ -18735,17 +18728,6 @@
    "work/native-client/one-build-extras/OneBuildPrimitiveGetContact.cpp",
    "rebuild/2008-06/native-classes/PrimitiveSurfaceData.cpp",
    "rebuild/2008-06/native-classes/AppUnit5E4PrimitiveParts.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/WorldMethods.cpp": {
-  "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world"
-  },
-  "sources": [
-   "rebuild/2008-06/native-classes/AppUnit5E8_2008World.cpp",
-   "rebuild/2008-06/native-classes/WorldJoinAll.cpp",
-   "rebuild/2008-06/native-classes/WorldLifetime.cpp",
-   "rebuild/2008-06/native-classes/L2_WorldStep_005e9fd0.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/network/ClientMethods.cpp": {

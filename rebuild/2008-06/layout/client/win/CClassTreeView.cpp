@@ -2,6 +2,9 @@
 #include "CClassTreeView.h"
 #include "reflection/Metadata.h"
 #include "AuthoringSettings.h"
+#include "CClassImages.h"
+#include <XTToolkitPro.h>
+#include <stdexcept>
 
 void CReflectionTreeView::setItemStyle(HTREEITEM item, const RBX::Reflection::Metadata::Item* metadata)
 {
@@ -313,3 +316,27 @@ void CMemberTreeView::showClass(const RBX::Reflection::ClassDescriptor* descript
 }
 
 template class boost::_bi::value<CMemberTreeView*>;
+
+CClassImages::CClassImages()
+{
+	BOOL alpha = FALSE;
+	HBITMAP handle = CXTPImageManagerIcon::LoadBitmapFromResource(MAKEINTRESOURCE(133), &alpha);
+	CBitmap bitmap;
+	bitmap.Attach(handle);
+	if (alpha)
+	{
+		if (!Create(16, 16, ILC_COLOR32, 0, 0))
+			throw std::runtime_error("Unable to create CClassImages");
+		if (Add(&bitmap, &bitmap) == -1)
+			throw std::runtime_error("Unable to add IDB_CLASSIMAGES");
+	}
+	else
+	{
+		if (!Create(16, 16, 0xff, 0, 0))
+			throw std::runtime_error("Unable to create CClassImages");
+		if (Add(&bitmap, RGB(255, 0, 255)) == -1)
+			throw std::runtime_error("Unable to add IDB_CLASSIMAGES");
+	}
+}
+
+CClassImages::~CClassImages() {}
