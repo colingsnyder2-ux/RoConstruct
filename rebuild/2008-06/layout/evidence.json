@@ -13397,7 +13397,6 @@
   ]
  },
  "rebuild/2008-06/layout/libraries/scintilla/CScintillaViewPrint.cpp": {
-  "source": "rebuild/2008-06/native-classes/CScintillaViewPrint.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /DNDEBUG /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/../layout/libraries/scintilla /I{headers}/../layout/libraries/scintilla/include"
   },
@@ -13408,6 +13407,10 @@
      "// 2008-06 native Scintilla::CScintillaView print/replace members (inactive): ScintillaDocView.cpp subset, variant file."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/CScintillaViewPrint.cpp",
+   "rebuild/2008-06/gated-sources/layout_n274_client_win_Stopgap6_004622e0.cpp"
   ]
  },
  "rebuild/2008-06/layout/libraries/scintilla/ScintillaCtrl.cpp": {
@@ -16515,10 +16518,12 @@
   ]
  },
  "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/CommandBars/XTPCommandBar.cpp": {
-  "source": "rebuild/2008-06/native-classes/XTPCommandBar.cpp",
   "build": {
    "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /D_WIN32_WINNT=0x0400 /D_WIN32_IE=0x0400 /DWINVER=0x0400 /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
-  }
+  },
+  "sources": [
+   "rebuild/2008-06/native-classes/XTPCommandBar.cpp"
+  ]
  },
  "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/CommandBars/XTPControlGallery.cpp": {
   "source": "rebuild/2008-06/native-classes/XTPControlGallery.cpp",
@@ -16545,16 +16550,21 @@
   }
  },
  "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/ReportControl/CXTPReportRowsMethods.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim_Thunk_006da420.cpp",
   "build": {
    "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/ReportControl"
-  }
+  },
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_trim_Thunk_006da420.cpp"
+  ]
  },
  "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/Common/XTPImageManager_fr.cpp": {
-  "source": "rebuild/2008-06/native-classes/XTPImageManager_fr.cpp",
   "build": {
    "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/variants/xtpim /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/Common"
-  }
+  },
+  "sources": [
+   "rebuild/2008-06/native-classes/XTPImageManager_fr.cpp",
+   "rebuild/2008-06/native-classes/EnumFontFix2008.cpp"
+  ]
  },
  "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/atl/CSimpleStringT_SetString.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_0055d950.cpp",
@@ -16714,21 +16724,6 @@
   "build": {
    "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/CommandBars"
   }
- },
- "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/Common/XTPEnumFontFamExProc.cpp": {
-  "source": "rebuild/2008-06/native-classes/EnumFontFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// XTPEnumFontFamExProc with external linkage: the client's XTPDrawHelpers.obj references it, while XTP 11.2.2 source"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/libraries/crt/__ftol2_sse.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n264_Exact2_006a17f0.cpp",
@@ -22513,10 +22508,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/win/CScintillaViewPrintFooter.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n274_client_win_Stopgap6_004622e0.cpp",
-  "build": {}
  },
  "rebuild/2008-06/layout/client/win/HolderPropertyDescriptor.cpp": {
   "sources": [

@@ -41,7 +41,6 @@
 #include "XTPCustomizeSheet.h"
 #include "XTPCommandBarAnimation.h"
 
-
 #ifdef _DEBUG
 #define new DEBUG_NEW
 #undef THIS_FILE
@@ -58,7 +57,6 @@ int CXTPCommandBar::s_nExpandHoverDelay = 900;
 
 //////////////////////////////////////////////////////////////////////////
 // CXTPCommandBarList
-
 
 CXTPCommandBarList::~CXTPCommandBarList()
 {
@@ -132,7 +130,6 @@ IMPLEMENT_XTP_COMMANDBAR(CXTPCommandBar, CWnd)
 CXTPCommandBar::CXTPCommandBar()
 {
 	EnableAutomation();
-
 
 	m_pCommandBars = 0;
 	m_nIdleFlags = 0;
@@ -257,7 +254,6 @@ void CXTPCommandBar::OnFinalRelease()
 	CCmdTarget::OnFinalRelease();
 }
 
-
 BEGIN_MESSAGE_MAP(CXTPCommandBar, CWnd)
 	ON_WM_MOUSEMOVE()
 	ON_MESSAGE(WM_IDLEUPDATECMDUI, OnIdleUpdateCmdUI)
@@ -286,7 +282,6 @@ BEGIN_MESSAGE_MAP(CXTPCommandBar, CWnd)
 	ON_MESSAGE(WM_GETOBJECT, OnGetObject)
 
 END_MESSAGE_MAP()
-
 
 // CXTPCommandBar message handlers
 
@@ -392,8 +387,6 @@ void CXTPCommandBar::OnTrackEnter()
 	SetSelected(-1);
 }
 
-
-
 void CXTPCommandBar::OnLButtonDown(UINT nFlags, CPoint point)
 {
 	CXTPControl* pControl = m_pControls->HitTest(point);
@@ -426,7 +419,6 @@ void CXTPCommandBar::OnLButtonDown(UINT nFlags, CPoint point)
 				return;
 			}
 		}
-
 
 		if (!IsCustomizeMode() || pControl->IsCustomizeMovable())
 			pControl->OnClick(FALSE, point);
@@ -505,7 +497,6 @@ BOOL CXTPCommandBar::SetSelected(int nSelected, BOOL bKeyboard)
 	if (!GetSafeHwnd())
 		return FALSE;
 
-
 	if (m_nSelected != -1)
 	{
 		CXTPControl* pSelected = GetControl(m_nSelected);
@@ -580,7 +571,6 @@ BOOL CXTPCommandBar::SetPopuped(int nPopuped, BOOL bKeyboard)
 
 	return TRUE;
 }
-
 
 LRESULT CXTPCommandBar::OnIdleUpdateCmdUI(WPARAM, LPARAM)
 {
@@ -665,7 +655,6 @@ void CXTPCommandBar::CCommandBarCmdUI::SetText(LPCTSTR lpszCaption)
 	m_pControl->SetCaption(lpszCaption);
 }
 
-
 void CXTPCommandBar::OnInitialUpdate()
 {
 	// update the indicators before becoming visible
@@ -685,7 +674,6 @@ void CXTPCommandBar::OnUpdateCmdUI()
 		return;
 
 	CXTPControl* pControl;
-
 
 	BOOL bIgnoreUpdateHandler = GetRootParent()->m_bIgnoreUpdateHandler;
 
@@ -801,10 +789,6 @@ BOOL CXTPCommandBar::LoadMenu(CMenu* pMenu, BOOL bRemoveControls)
 	if (pFrame) pFrame->DelayRecalcLayout();
 	return TRUE;
 }
-
-
-
-
 
 BOOL CXTPCommandBar::IsHelpMode() const
 {
@@ -1120,7 +1104,6 @@ BOOL CXTPCommandBar::SetTrackingMode(int bMode, BOOL bSelectFirst, BOOL bKeyboar
 	return TRUE;
 }
 
-
 int CXTPCommandBar::GetControlCount() const
 {
 	return m_pControls->GetCount();
@@ -1346,7 +1329,6 @@ void CXTPCommandBar::CustomizeDrawMarker(CDC* pDC)
 	pDC->SelectObject(pBrush);
 }
 
-
 int CXTPCommandBar::FindAccel(TCHAR chAccel) const
 {
 	for (int i = 0; i < GetControlCount(); i++)
@@ -1367,7 +1349,6 @@ int CXTPCommandBar::FindAccel(TCHAR chAccel) const
 	}
 	return -1;
 }
-
 
 int CXTPCommandBar::FindAccelEx(UINT chAccel, BOOL& bSelectOnly) const
 {
@@ -1505,7 +1486,6 @@ BOOL CXTPCommandBar::IsCustomizeMode() const
 	return pCommandBars ? pCommandBars->IsCustomizeMode() : FALSE;
 }
 
-
 DROPEFFECT CXTPCommandBar::OnCustomizeDragEnter(CXTPControl* pDataObject, CPoint point)
 {
 	m_rcMarker.SetRectEmpty();
@@ -1635,7 +1615,6 @@ void CXTPCommandBar::CustomizeFindDropIndex(CXTPControl* pDataObject, const CPoi
 	if (pDataObject == pControlMarker)
 		rcMarker.SetRectEmpty();
 }
-
 
 DROPEFFECT CXTPCommandBar::OnCustomizeDragOver(CXTPControl* pDataObject, CPoint point)
 {
@@ -1776,7 +1755,6 @@ void CXTPCommandBar::OnControlSelected(BOOL bSelected, CXTPControl* pControl)
 		pCommandBars->m_nIDHelpTracking = bSelected ? pControl->GetHelpId() : 0;
 	}
 
-
 	if (pControl && (pControl->GetIndex() == m_nClickedControl))
 	{
 		if (!bSelected)
@@ -1806,8 +1784,6 @@ BOOL CXTPCommandBar::SetStatusText(const CString& strDescription)
 	}
 	return TRUE;
 }
-
-
 
 void CXTPCommandBar::SetPaintManager(CXTPPaintManager* pPaintManager)
 {
@@ -1862,7 +1838,6 @@ CXTPImageManager* CXTPCommandBar::GetImageManager() const
 
 	return XTPImageManager();
 }
-
 
 void CXTPCommandBar::Copy(CXTPCommandBar* pCommandBar, BOOL bRecursive)
 {
@@ -1929,7 +1904,6 @@ void CXTPCommandBar::SetFlags(DWORD dwFlagsAdd, DWORD dwFlagsRemove)
 	m_dwFlags |= dwFlagsAdd;
 	m_dwFlags &= ~dwFlagsRemove;
 }
-
 
 LRESULT CXTPCommandBar::OnHelpHitTest(WPARAM, LPARAM lParam)
 {
@@ -2008,7 +1982,6 @@ int CXTPCommandBar::OnMouseHitTest(CPoint pt)
 
 	return HTCLIENT;
 }
-
 
 //////////////////////////////////////////////////////////////////////////
 //
@@ -2132,7 +2105,6 @@ HRESULT CXTPCommandBar::GetAccessibleState(VARIANT varChild, VARIANT* pvarState)
 	return S_OK;
 }
 
-
 HRESULT CXTPCommandBar::AccessibleLocation(long* pxLeft, long* pyTop, long* pcxWidth, long* pcyHeight, VARIANT varChild)
 {
 	*pxLeft = *pyTop = *pcxWidth = *pcyHeight = 0;
@@ -2191,7 +2163,6 @@ HRESULT CXTPCommandBar::AccessibleHitTest(long xLeft, long yTop, VARIANT* pvarID
 	return S_OK;
 }
 
-
 LRESULT CXTPCommandBar::OnGetObject(WPARAM wParam, LPARAM lParam)
 {
 	if (lParam > 0 && lParam < 0xFFFFFF)
@@ -2232,10 +2203,143 @@ BOOL CXTPCommandBar::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESUL
 	return CWnd::OnWndMsg(message, wParam, lParam, pResult);
 }
 
-
-
-
-
 BEGIN_INTERFACE_MAP(CXTPCommandBar, CCmdTarget)
 	INTERFACE_PART(CXTPCommandBar, IID_IAccessible, ExternalAccessible)
 END_INTERFACE_MAP()
+
+#define new DEBUG_NEW
+#undef THIS_FILE
+#define CBRS_GRIPPER                    0x00400000L
+
+BOOL CXTPCommandBar::ProcessSpecialKey(XTPSpecialKey key)
+{
+	BOOL bPopupToolBar = (GetPosition() == xtpBarPopup && GetType() == xtpBarTypeNormal);
+
+	if (key == xtpKeyNext || key == xtpKeyPrev)
+		HideKeyboardTips();
+
+	if (m_nSelected != -1 && m_nSelected == m_nPopuped && bPopupToolBar)
+	{
+		if (key == xtpKeyNext)
+			return FALSE;
+
+		if (key == xtpKeyPrev)
+			key = xtpKeyBack;
+	}
+	else if (key == xtpKeyBack && m_nPopuped == -1 && m_nSelected != -1 && (bPopupToolBar || !GetParentCommandBar()))
+	{
+		CXTPControlPopup* pControlPopup = DYNAMIC_DOWNCAST(CXTPControlPopup, GetControl(m_nSelected));
+		if (pControlPopup && pControlPopup->GetEnabled())
+			key = xtpKeyPopup;
+	}
+	if (((key == xtpKeyPopup) || (key == xtpKeyBack)) && m_nPopuped == -1 && (bPopupToolBar || (GetPosition() == xtpBarFloating)))
+	{
+		int nDirection = key == xtpKeyPopup ? +1 : -1;
+
+		if (m_nSelected == -1)
+		{
+			SetSelected(m_pControls->GetNext(-1, nDirection), nDirection ? TRUE_KEYBOARD_NEXT : TRUE_KEYBOARD_PREV);
+			return TRUE;
+		}
+
+		CXTPControlPopup* pControlPopup = DYNAMIC_DOWNCAST(CXTPControlPopup, GetControl(m_nSelected));
+		if (!pControlPopup || !pControlPopup->GetEnabled())
+		{
+			CXTPControl* pSelected = GetControl(m_nSelected), *pNextSelected = NULL;
+			int nSelected = m_nSelected;
+			ASSERT(pSelected);
+			CRect rcSelected = pSelected->GetRect();
+			CRect rcSelectedRow = pSelected->m_rcRow;
+
+			do
+			{
+				nSelected = m_pControls->GetNext(nSelected, nDirection);
+				ASSERT(nSelected != -1);
+
+				CXTPControl* pCondidate = GetControl(nSelected);
+				CRect rcNextSelected = pCondidate->GetRect(), rcNextSelectedRow = pCondidate->GetRowRect();
+
+				if (pNextSelected && (pNextSelected->m_rcRow.top == rcNextSelectedRow.top)
+					&& ((rcNextSelected.left <= rcSelected.left && (rcNextSelected.left > pNextSelected->GetRect().left))
+					|| (rcNextSelected.left >= rcSelected.left && (pNextSelected->GetRect().left > rcNextSelected.left))))
+				{
+					pNextSelected = pCondidate;
+				}
+				else if (!pNextSelected && rcNextSelectedRow.top != rcSelectedRow.top && !rcNextSelectedRow.IsRectEmpty())
+				{
+					pNextSelected = pCondidate;
+				}
+				else if (pNextSelected)
+				{
+					SetSelected(pNextSelected->GetIndex(), nDirection > 0 ? TRUE_KEYBOARD_NEXT : TRUE_KEYBOARD_PREV);
+					break;
+				}
+
+			}
+			while ((nSelected != m_nSelected) && (nSelected != -1));
+
+			return TRUE;
+		}
+	}
+
+	switch (key)
+	{
+		case xtpKeyNext:
+			SetSelected(m_pControls->GetNext(m_nSelected, +1), TRUE_KEYBOARD_NEXT);
+			return TRUE;
+
+		case xtpKeyPrev:
+			SetSelected(m_pControls->GetNext(m_nSelected, -1), TRUE_KEYBOARD_PREV);
+			return TRUE;
+
+		case xtpKeyHome:
+			SetSelected(m_pControls->GetNext(-1, +1), TRUE_KEYBOARD_NEXT);
+			return TRUE;
+
+		case xtpKeyEnd:
+			SetSelected(m_pControls->GetNext(GetControlCount(), -1), TRUE_KEYBOARD_PREV);
+			return TRUE;
+
+		case xtpKeyPopup:
+			if (m_nSelected != -1 && m_nSelected != m_nPopuped)
+			{
+				GetControl(m_nSelected)->OnSetSelected(TRUE_KEYBOARD_NEXT);
+				return SetPopuped(m_nSelected);
+			}
+			break;
+
+		case xtpKeyBack:
+			if (m_nPopuped != -1)
+			{
+				SetPopuped(-1);
+				SetTrackingMode(TRUE, FALSE);
+				return TRUE;
+			}
+			break;
+
+		case xtpKeyEscape:
+			{
+				int nLevel = IsKeyboardTipsVisible();
+				if (nLevel > 1)
+				{
+					GetCommandBars()->ShowKeyboardTips(this, nLevel - 1);
+					return TRUE;
+				}
+				if (GetParentCommandBar() != NULL)
+					GetParentCommandBar()->SetTrackingMode(TRUE, FALSE);
+
+				SetTrackingMode(FALSE);
+			}
+			return TRUE;
+
+		case xtpKeyReturn:
+			if (m_nSelected != -1)
+			{
+				GetControl(m_nSelected)->OnSetSelected(TRUE_KEYBOARD_NEXT);
+				GetControl(m_nSelected)->OnClick(TRUE);
+			}
+			return TRUE;
+
+	}
+	return FALSE;
+}

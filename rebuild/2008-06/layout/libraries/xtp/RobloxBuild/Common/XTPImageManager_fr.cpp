@@ -34,6 +34,7 @@
 
 #ifdef _XTP_INCLUDE_GRAPHICLIBRARY
 #include "GraphicLibrary/XTPGraphicBitmapPng.h"
+#include <afxwin.h>
 #endif
 
 #ifdef _DEBUG
@@ -97,7 +98,6 @@ BOOL CXTPImageManager::McTransparentBlt(HDC hdcDest, int nXOriginDest, int nYOri
 	HBITMAP oldhbmTransMask = NULL;
 	HBITMAP hbmTmpSrc = NULL;
 	HBITMAP oldhbmTmpSrc = NULL;
-
 
 	COLORREF OldBkColor = ::SetBkColor(hdcDest, RGB(255, 255, 255));
 	COLORREF OldTextColor = ::SetTextColor(hdcDest, RGB(0, 0, 0));
@@ -343,27 +343,22 @@ BOOL CXTPImageManager::DoAlphaBlend(HDC hdcDest,                 // Handle to de
 	SetStretchBltMode(hdcSrc1, COLORONCOLOR);
 	SetStretchBltMode(hdcSrc2, COLORONCOLOR);
 
-
 	// Capture a copy of the source area.
 	if (!StretchBlt(hdcSrc1, 0,0,nWidthDest,nHeightDest,
 		hdcSrc,  nXOriginSrc, nYOriginSrc, nWidthSrc, nHeightSrc,
 		SRCCOPY))
 		goto HANDLEERROR;
 
-
 	// Capture a copy of the destination area.
 	if (!BitBlt(hdcSrc2, 0, 0, nWidthDest, nHeightDest,
 		hdcDest, nXOriginDest, nYOriginDest, SRCCOPY))
 		goto HANDLEERROR;
-
-
 
 	SelectObject(hdcSrc1, hbmOldSrc1); hbmOldSrc1 = NULL;
 	SelectObject(hdcSrc2, hbmOldSrc2); hbmOldSrc2 = NULL;
 
 	// Blend the two source areas to create the destination image.
 	bReturn = BlendImages(hbmSrc1, bRTLSrc, hbmSrc2, bRTLDest, hbmDst);
-
 
 	// Display the blended (destination) image to the target HDC.
 	if (bReturn)
@@ -391,7 +386,6 @@ HANDLEERROR:
 
 	return bReturn;
 }
-
 
 BOOL CXTPImageManager::AlphaBlend(HDC hdcDest, const CRect& rcDest, HDC hdcSrc, const CRect& rcSrc) const
 {
@@ -442,8 +436,6 @@ BOOL CXTPImageManager::AlphaBlend2(HDC hdcDest, const CRect& rcDest, HDC hdcSrc,
 	return DoAlphaBlend(hdcDest, rcDest.left, rcDest.top, rcDest.Width(), rcDest.Height(),
 		hdcSrc, rcSrc.left, rcSrc.top, rcSrc.Width(), rcSrc.Height());
 }
-
-
 
 //////////////////////////////////////////////////////////////////////////
 // CXTPImageManagerImageList
@@ -520,7 +512,6 @@ void CXTPImageManagerImageList::Draw(CDC* pDC, CPoint pt, CXTPImageManagerIcon* 
 
 //////////////////////////////////////////////////////////////////////////
 // CXTPImageManagerIcon
-
 
 struct CXTPImageManagerIcon::ICONIMAGE
 {
@@ -637,7 +628,6 @@ BOOL CXTPImageManagerIcon::IsPngBitmapFile(LPCTSTR pszFileName)
 	return bResult;
 }
 
-
 HBITMAP AFX_CDECL CXTPImageManagerIcon::LoadBitmapFromFile(LPCTSTR lpszFileName, BOOL* lbAlphaBitmap)
 {
 #ifdef _XTP_INCLUDE_GRAPHICLIBRARY
@@ -669,7 +659,6 @@ HBITMAP AFX_CDECL CXTPImageManagerIcon::LoadBitmapFromFile(LPCTSTR lpszFileName,
 
 	return hBmp;
 }
-
 
 BOOL AFX_CDECL CXTPImageManagerIcon::IsPngBitmapResource(HMODULE hModule, LPCTSTR lpBitmapName)
 {
@@ -856,8 +845,6 @@ HBITMAP CXTPImageManagerIcon::LoadAlphaBitmap(HMODULE hModule, LPCTSTR lpszResou
 
 }
 
-
-
 HBITMAP CXTPImageManagerIcon::LoadAlphaIcon(LPCTSTR pszFileName, int nWidth)
 {
 
@@ -883,7 +870,6 @@ HBITMAP CXTPImageManagerIcon::LoadAlphaIcon(LPCTSTR pszFileName, int nWidth)
 		CloseHandle(hFile);
 		return FALSE;
 	}
-
 
 	ICONDIRENTRY* pEntries = (ICONDIRENTRY*)malloc(sizeof(ICONDIRENTRY) * idh.idCount);
 
@@ -977,7 +963,6 @@ BOOL CXTPImageManager::SetIconFromIcoFile(LPCTSTR pszFileName, UINT nIDCommand, 
 		CloseHandle(hFile);
 		return FALSE;
 	}
-
 
 	CXTPImageManagerIcon::ICONDIRENTRY* pEntries = (CXTPImageManagerIcon::ICONDIRENTRY*)malloc(sizeof(CXTPImageManagerIcon::ICONDIRENTRY) * idh.idCount);
 
@@ -1104,7 +1089,6 @@ void CXTPImageManagerResource::RemoveAll()
 	}
 	m_arrAlloc.RemoveAll();
 
-
 	if (m_hbmpImage)
 	{
 		DeleteObject(m_hbmpImage);
@@ -1119,7 +1103,6 @@ void CXTPImageManagerResource::RemoveAll()
 	m_nAllocWidth = 0;
 	m_pBits = NULL;
 }
-
 
 CXTPImageManagerResource* CXTPImageManager::GetResource(CSize szIcon)
 {
@@ -1338,7 +1321,6 @@ void CXTPImageManagerResource::CreateIcon(CXTPImageManagerIconHandle& hHandle, X
 	HBITMAP hBitmap = 0;
 	LPBYTE pBits = 0;
 
-
 	{
 		hBitmap = CXTPImageManager::Create32BPPDIBSection(NULL, m_szIcon.cx, m_szIcon.cy, &pBits);
 		if (!hBitmap || !pBits)
@@ -1384,7 +1366,6 @@ void CXTPImageManagerResource::CreateIcon(CXTPImageManagerIconHandle& hHandle, X
 	hHandle.m_bClearHandles = TRUE;
 }
 
-
 void CXTPImageManagerResource::DrawIconComposited(CDC* pDC, XTP_IMAGERESOURCE_INFO* pRInfo, CPoint pt, CSize szIcon)
 {
 	CBitmap bmp;
@@ -1420,7 +1401,6 @@ void CXTPImageManagerResource::DrawIconComposited(CDC* pDC, XTP_IMAGERESOURCE_IN
 
 	XTPImageManager()->AlphaBlend(*pDC, CRect(pt, szIcon), dc, CRect(0, 0, szIcon.cx, szIcon.cy));
 }
-
 
 void CXTPImageManagerResource::Draw(CDC* pDC, XTP_IMAGERESOURCE_INFO* pRInfo, CPoint pt, CSize szIcon, BOOL bDrawComposited)
 {
@@ -1477,7 +1457,6 @@ CSize CXTPImageManagerResource::GetExtent() const
 	return m_szIcon;
 }
 
-
 //////////////////////////////////////////////////////////////////////////
 // CXTPImageManagerIconHandle
 
@@ -1531,7 +1510,6 @@ CXTPImageManagerIconHandle::CXTPImageManagerIconHandle(const CXTPImageManagerIco
 	m_bClearHandles = FALSE;
 	m_szIcon = hHandle.GetExtent();
 }
-
 
 void CXTPImageManagerIconHandle::CopyHandle(HBITMAP hBitmap)
 {
@@ -1673,8 +1651,6 @@ CSize CXTPImageManagerIconHandle::_GetExtent() const
 	}
 	return 0;
 }
-
-
 
 void CXTPImageManagerIconHandle::Draw(CDC* pDC, CPoint pt, CSize szIcon, BOOL bDrawComposited)
 {
@@ -1818,7 +1794,6 @@ BOOL CXTPImageManagerIconHandle::CreateIconFromResource(HINSTANCE hInst, LPCTSTR
 
 	return !IsEmpty();
 }
-
 
 LPBYTE CXTPImageManagerIconHandle::PreMultiply()
 {
@@ -1978,7 +1953,6 @@ BOOL CXTPImageManagerIcon::GetBitmapBits(CDC& dcSrc, HBITMAP hBitmap, PBITMAPINF
 	memset(&bmi, 0, sizeof(bmi));
 	bmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
 
-
 	if (GetDIBits(dcSrc, hBitmap, 0, 0, NULL, (BITMAPINFO*)&bmi, DIB_RGB_COLORS) == 0)
 		return FALSE;
 
@@ -2039,9 +2013,6 @@ HBITMAP CXTPImageManagerIcon::CopyAlphaBitmap(HBITMAP hBitmap, LPBYTE* lpBits)
 
 }
 
-
-
-
 //////////////////////////////////////////////////////////////////////////
 // CXTPImageManagerIcon
 CXTPImageManagerIcon::CXTPImageManagerIcon(UINT nID, int nWidth, int nHeight, CXTPImageManagerIconSet* pIconSet)
@@ -2075,7 +2046,6 @@ CXTPImageManagerIcon::CXTPImageManagerIcon(UINT nID, int nWidth, int nHeight, CX
 	, m_pImageList(pImageList)
 {
 }
-
 
 CXTPImageManagerIcon::~CXTPImageManagerIcon()
 {
@@ -2216,7 +2186,6 @@ BOOL CXTPImageManagerIcon::SetIcon(CXTPImageManagerIconHandle iconHandle, XTPIma
 	return TRUE;
 }
 
-
 BOOL CXTPImageManagerIcon::SetIcon(CXTPImageManagerIconHandle hIcon)
 {
 	ASSERT(!hIcon.IsEmpty());
@@ -2255,7 +2224,6 @@ void CXTPImageManagerIcon::SetNormalIcon(CXTPImageManagerIconHandle hIcon)
 	Refresh();
 	m_hIcon.CopyHandle(hIcon);
 
-
 #ifdef _DEBUG
 	CSize sz = GetExtent();
 
@@ -2288,7 +2256,6 @@ void CXTPImageManagerIcon::SetDisabledIcon(CXTPImageManagerIconHandle hIcon)
 	Refresh();
 	m_hDisabled.CopyHandle(hIcon);
 }
-
 
 COLORREF CXTPImageManagerIcon::LightenColor(COLORREF clr, double factor)
 {
@@ -2555,7 +2522,6 @@ CSize CXTPImageManagerIcon::GetExtent(HICON hIcon)
 	}
 	return extent;
 }
-
 
 HICON CXTPImageManagerIcon::ScaleToFit(HICON hIcon, CSize szExtent, int nWidth)
 {
@@ -2920,8 +2886,6 @@ void CXTPImageManagerIcon::Draw(CDC* pDC, CPoint pt, CXTPImageManagerIconHandle&
 	hIcon.Draw(pDC, pt, szIcon, m_bDrawComposited);
 }
 
-
-
 //////////////////////////////////////////////////////////////////////////
 // CXTPImageManagerIconSet
 
@@ -3053,7 +3017,6 @@ CXTPImageManagerIcon* CXTPImageManagerIconSet::GetIcon(UINT nWidth, BOOL bScaled
 	return pIcon;
 }
 
-
 void CXTPImageManagerIconSet::RefreshAll()
 {
 	POSITION pos = m_mapIcons.GetStartPosition();
@@ -3067,8 +3030,6 @@ void CXTPImageManagerIconSet::RefreshAll()
 		pIcon->Refresh();
 	}
 }
-
-
 
 //////////////////////////////////////////////////////////////////////////
 // CXTPImageManager
@@ -3084,7 +3045,6 @@ CXTPImageManager::CXTPImageManager()
 	m_bDrawReverted = 2;
 
 	m_bUseResources = TRUE;
-
 
 }
 
@@ -3185,7 +3145,6 @@ BOOL CXTPImageManager::SetIcons(UINT nIDResourceToolBar, UINT nIDResourceBitmap,
 
 }
 
-
 BOOL CXTPImageManager::SetIcons(UINT nIDResourceToolBar, XTPImageState imageState)
 {
 	return SetIcons(nIDResourceToolBar, nIDResourceToolBar, imageState);
@@ -3210,8 +3169,6 @@ BOOL CXTPImageManager::SetIcons(UINT nIDResourceToolBar, CImageList& imlIcons, X
 
 }
 
-
-
 BOOL CXTPImageManager::SetIcon(CXTPImageManagerIconHandle hIcon, UINT nIDCommand, CSize szIcon, XTPImageState imageState)
 {
 	if (hIcon.IsEmpty())
@@ -3223,7 +3180,6 @@ BOOL CXTPImageManager::SetIcon(CXTPImageManagerIconHandle hIcon, UINT nIDCommand
 	}
 	if (szIcon == CSize(0))
 		return FALSE;
-
 
 	CXTPImageManagerIconSet* pIconSet;
 	if (m_mapImages.Lookup(nIDCommand, pIconSet))
@@ -3298,7 +3254,6 @@ BOOL CXTPImageManager::SetIcon(UINT nIDResourceIcon, UINT nIDCommand, CSize szIc
 	return TRUE;
 }
 
-
 BOOL CXTPImageManager::SetIcons(CImageList& imlIcons, UINT* pCommands, int nCount, CSize szIcon, XTPImageState imageState)
 {
 	if (!imlIcons.GetSafeHandle())
@@ -3338,7 +3293,6 @@ BOOL CXTPImageManager::SetIcons(CImageList& imlIcons, UINT* pCommands, int nCoun
 	}
 	return TRUE;
 }
-
 
 BOOL CXTPImageManager::SplitBitmap(HBITMAP hbmSource, int nCount, HBITMAP* pDest) const
 {
@@ -3439,7 +3393,6 @@ COLORREF CXTPImageManager::GetBitmapMaskColor(UINT nIDBitmap, CPoint pt)
 	VERIFY(bmp.LoadBitmap(nIDBitmap));
 	return GetBitmapMaskColor(bmp, pt);
 }
-
 
 HBITMAP CXTPImageManager::ResampleAlphaLayer(UINT nIDBitmap, COLORREF clrMask)
 {
@@ -3575,14 +3528,12 @@ BOOL CXTPImageManager::SetIcons(CBitmap& bmpIcons, UINT* pCommands, int nCount, 
 
 		delete[] pDestBitmap;
 
-
 		return TRUE;
 
 	}
 	else
 	{
 		CImageList imgList;
-
 
 		if (!imgList.Create(szIcon.cx, szIcon.cy, ILC_COLOR24 | ILC_MASK, 0, 1))
 			return FALSE;
@@ -3594,7 +3545,6 @@ BOOL CXTPImageManager::SetIcons(CBitmap& bmpIcons, UINT* pCommands, int nCount, 
 	}
 
 }
-
 
 BOOL CXTPImageManager::SetIcons(UINT nIDResourceBitmap, UINT* pCommands, int nCount, CSize szIcon, XTPImageState imageState)
 {
@@ -3615,7 +3565,6 @@ BOOL CXTPImageManager::SetIcons(LPCTSTR lpszResourceBitmap, UINT* pCommands, int
 
 	return SetIcons(bmpIcons, pCommands, nCount, szIcon, imageState, bAlphaBitmap);
 }
-
 
 BOOL CXTPImageManager::SetImageList(HIMAGELIST hImageList, int nBaseCommand, BOOL bDestoryImageList)
 {
@@ -3668,16 +3617,11 @@ BOOL CXTPImageManager::SetImageList(UINT nBitmap, int cx, int nBaseCommand, COLO
 	return SetImageList(hImageList, nBaseCommand, TRUE);
 }
 
-
-
-
 BOOL CXTPImageManager::IsPngBitmapResource(UINT nIDResourceBitmap)
 {
 	return CXTPImageManagerIcon::IsPngBitmapResource(AfxFindResourceHandle(MAKEINTRESOURCE(nIDResourceBitmap), _T("PNG")),
 		MAKEINTRESOURCE(nIDResourceBitmap));
 }
-
-
 
 BOOL CXTPImageManager::IsAlphaBitmapResource(UINT nIDResourceBitmap)
 {
@@ -3723,8 +3667,6 @@ void CXTPImageManager::CopyImage(UINT nCommand)
 	memFile.Close();
 	free(pControls);
 }
-
-
 
 UINT CXTPImageManager::PasteCustomImage(COleDataObject& data)
 {
@@ -3861,7 +3803,6 @@ void CXTPImageManager::RemoveAll()
 	}
 	m_mapResources.RemoveAll();
 
-
 	for (int i = 0; i < (int)m_arrImageList.GetSize(); i++)
 	{
 		delete m_arrImageList[i];
@@ -3959,7 +3900,6 @@ void CXTPImageManager::DoPropExchange(UINT nCommand, CXTPPropExchange* pPX)
 		if (strCheck != lpszCheck)
 			AfxThrowArchiveException(CArchiveException::badClass);
 
-
 		CXTPImageManagerIconSet* pIconSet;
 		if (m_mapImages.Lookup(nCommand, pIconSet))
 		{
@@ -3994,8 +3934,6 @@ void CXTPImageManager::Serialize(UINT nCommand, CArchive& ar)
 	CXTPPropExchangeArchive px(ar);
 	DoPropExchange(nCommand, &px);
 }
-
-
 
 void CXTPImageManager::DoPropExchange(CXTPPropExchange* pPX)
 {
@@ -4042,12 +3980,10 @@ void CXTPImageManager::Serialize(CArchive& ar)
 	DoPropExchange(&px);
 }
 
-
 void CXTPImageManager::AddIcons(CXTPImageManager* pImageManager)
 {
 	if (pImageManager == 0)
 		return;
-
 
 	POSITION pos = pImageManager->m_mapImages.GetStartPosition();
 	UINT nID;
@@ -4255,3 +4191,13 @@ BOOL CXTPImageManager::GetBitmapPixel(HBITMAP hBmp, const CPoint& pt, COLORREF& 
 	return TRUE;
 }
 
+int CALLBACK XTPEnumFontFamExProc(ENUMLOGFONTEXA* pelf, NEWTEXTMETRICEXA* /*lpntm*/, int /*FontType*/, LPVOID pThis)
+{
+	LPCTSTR strFontName = (LPCTSTR)pThis;
+	CString strFaceName = pelf->elfLogFont.lfFaceName;
+
+	if (strFaceName.CompareNoCase(strFontName) == 0)
+		return 0;
+
+	return 1;
+}
