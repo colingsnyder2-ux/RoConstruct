@@ -108,7 +108,6 @@ client_app_reflection_ReflectionMetadata.cpp.obj
 libraries_xtp_RobloxBuild_Common_XTPImageManager_fr.cpp.obj
 client_win_SettingsDialog.cpp.obj
 client_app_v8datamodel_GlobalsNameConstantsAndStatics.cpp.obj
-client_win_CWorkspaceMethods.cpp.obj
 client_app_v8datamodel_BrickColor.cpp.obj
 libraries_jpeg_jerror.cpp.obj
 client_app_v8datamodel_Value.cpp.obj
@@ -452,11 +451,11 @@ client_win_CInstanceExplorer.cpp.obj
 client_win_COutputView.cpp.obj
 client_win_CPropGrid.cpp.obj
 client_win_CRobloxApp.cpp.obj
-client_win_CWorkspace.cpp.obj
 libraries_xtp_Source_CommandBars_CXTPCommandBar_ProcessSpecialKey.cpp.obj
 client_win_ChatPrompt.cpp.obj
 client_win_ChildFrm.cpp.obj
 client_win_DHTMLWindow.cpp.obj
+client_win_CWorkspace.cpp.obj
 client_win_LDraw2RobloxMapRoot.cpp.obj
 client_win_LDrawMapOperations.cpp.obj
 client_win_LDrawParser.cpp.obj
