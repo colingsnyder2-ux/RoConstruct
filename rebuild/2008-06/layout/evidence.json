@@ -1400,7 +1400,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/PluginInterface.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_network_raknet30_source_PluginInterface.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
@@ -1417,6 +1416,10 @@
      "// 0075b040: clone of exact 00401030 (rebuild/2008-06/native-classes/CAboutRobloxDialog.cpp), same masked bytes; callDoDeclare (clone_propagate.py, byte-proved standalone)"
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_network_raknet30_source_PluginInterface.cpp",
+   "rebuild/2008-06/native-classes/Q2SmallThunks.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/png/pngrio.c": {
@@ -11098,7 +11101,9 @@
    "rebuild/2008-06/native-classes/Stg3RefPropInstances.cpp",
    "rebuild/2008-06/layout/client/app/reflection/RefPropDescriptor.cpp",
    "rebuild/2008-06/native-classes/Stg1RefPropJointPart.cpp",
-   "rebuild/2008-06/native-classes/AppUnit480_2008PlayerTemplates.cpp"
+   "rebuild/2008-06/native-classes/AppUnit480_2008PlayerTemplates.cpp",
+   "rebuild/2008-06/native-classes/NetworkPlayer.cpp",
+   "rebuild/2008-06/native-classes/Fn_0048af10.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/network/Players.cpp": {
@@ -16397,38 +16402,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/raknet30/source/PluginInterface_ctor.cpp": {
-  "source": "rebuild/2008-06/native-classes/Q2SmallThunks.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// q2 batch (inactive): Workspace::idle 005a0e30 (thiscall tail thunk onto World member 0x2e4, 0x5e9520) and the",
-     "// DataModel run-mode classifier 00574fe0 (mangled ?getRunMode@@YAIPAUDataModel@@@Z).",
-     "// INFERRED: Workspace::idle forwards this->member(+0x2e4) as `this` of 0x5e9520 (same evidence as DataModelRecovery_005a0e30.cpp)."
-    ]
-   },
-   {
-    "line": 9,
-    "text": [
-     "// 00495e60 / 00495e70 are the NetworkClient / NetworkServer predicates, 0049ac80 Players::findLocalPlayer (CRobloxDoc.cpp note)."
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// PluginInterface::PluginInterface 0049ed30: stores the vtable (0x822d00) and returns this.",
-     "// INFERRED: abstract base with one pure virtual; the binary only shows the vptr store.",
-     "// class, not struct: the original type descriptor at 009378a8 is .?AVPluginInterface@@ (RakNet PluginInterface.h",
-     "// declares `class PluginInterface`); a struct emitted a second .?AU descriptor (datascan conflicting-mapping, 12-13)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ReflectionTypeSingletonLeftovers.cpp": {
   "source": "rebuild/2008-06/native-classes/ReflectionTypeSingletonLeftovers.cpp",
   "build": {
@@ -18017,89 +17990,6 @@
      "// native-flags: /O2 /GS- /EHsc /MD /I{headers}/../../../tools/libs/zlib-1.2.3 /I{headers}/../../../tools/libs/boost_1_34_1/libs/date_time/src/gregorian"
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/network/NetworkPlayer.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}-parent"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Network::Player (inactive); evidence in native-headers/Network/Player.h.",
-     "// Verified by tests/record_native_network_player.py. Network/Players.h and v8datamodel/ModelInstance.h",
-     "// do not compile against the 2008 const-char-array DescribedCreatable; the recorder supplies",
-     "// declaration-only stand-ins (tests/NativeNetworkPlayerPlayers.h, tests/NativeTeamPendingModel.h).",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /D_XTP_STATICLINK /D_XTPLIB_NOAUTOLINK /fp:fast /I{headers}-parent",
-     "// /fp:fast: doPeriodicIdleCheck 00494650 stores the double idle time straight to the float argument (fld 004946ba /",
-     "// fstp dword [esp] 004946c2), without the /fp:precise rounding spill of the explicit float conversion."
-    ]
-   },
-   {
-    "line": 44,
-    "text": [
-     "// Declared (not defined) in reflection/reflection.h; LoadCharacter 004929c0 is its instance."
-    ]
-   },
-   {
-    "line": 64,
-    "text": [
-     "// The 2008 requirePermission calls in this unit (00493da0, 004937c0) push permission 3; the donor",
-     "// security/SecurityContext.h enum only has None = 0 and Administrator = 1 (proposal in the recorder)."
-    ]
-   },
-   {
-    "line": 68,
-    "text": [
-     "// Dynamic initializers 007f0f40..007f12f0, in this order."
-    ]
-   },
-   {
-    "line": 111,
-    "text": [
-     "// 00493da0 converts Vector2::zero() +/- 0.5 to the six DPHYS regions (Vector2int16(const Vector2&)",
-     "// 005122d0, each through its own stack temporary). Open: the x87 order of the four sums differs."
-    ]
-   },
-   {
-    "line": 220,
-    "text": [
-     "// 00494650: exact with /fp:fast (see the flags line). Rejected first: dropping the static_cast<float> (the",
-     "// implicit conversion keeps the same /fp:precise spill)."
-    ]
-   },
-   {
-    "line": 275,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 278,
-    "text": [
-     "// 12-07: no `template class TypedPropertyDescriptor<ModelInstance*>`: the original has only its GetSet RTTI (009350d0), no vtable or members."
-    ]
-   },
-   {
-    "line": 282,
-    "text": [
-     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 286,
-    "text": [
-     "// 004917f0 (registry placeholder func_004917f0): Reflection::Value::get<boost::shared_ptr<DescribedBase> >() const, the",
-     "// only caller RefPropertyDescriptor::setVariant 005da5b0 (OgreAuto_RBX_Reflection_RefPropertyDescriptor.cpp): typeid",
-     "// 00937010 compare, any_cast 00491690, else convert 0056f3b0 on a copy. reflection/type.h declares get<T> only; same",
-     "// template body as Inferred_0056f0b0.cpp / SoundValueGet.cpp / AppUnit57C_2008ModelInstance.cpp."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/NetworkPlayer.cpp",
-   "rebuild/2008-06/native-classes/Fn_0048af10.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/MouseCommandMethods.cpp": {
@@ -23427,6 +23317,11 @@
    "rebuild/2008-06/native-classes/Fn_0056dae0.cpp",
    "rebuild/2008-06/native-classes/MeshIdValueConvert.cpp"
   ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
+ },
+ "rebuild/2008-06/layout/client/win/CLuaHtmlView.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }

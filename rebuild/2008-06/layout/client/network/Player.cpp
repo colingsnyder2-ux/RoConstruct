@@ -708,3 +708,296 @@ template boost::signals::connection RBX::Reflection::SignalDescImpl<2,
     RBX::Reflection::GenericSlotWrapper*, boost::signals::connect_position) const;
 
 template void G3D::Array<G3D::Rect2D>::append(const G3D::Rect2D&);
+
+#include "util/Region2.h"
+#include "v8datamodel/TimerService.h"
+#include "humanoid/Humanoid2008.h"
+
+// ---- merged from NetworkPlayer.cpp ----
+namespace RBX { namespace Network { char sPlayer[] = "Player"; } }
+using namespace RBX;
+using namespace RBX::Network;
+Reflection::BoundProp<bool, 1> Player::prop_Under13(
+    "Under13", "Data", &Player::under13, Reflection::PropertyDescriptor::STREAMING);
+Reflection::BoundProp<bool, 1> Player::prop_SuperSafeChat("SuperSafeChat", "Data", &Player::superSafeChat,
+    Reflection::PropertyDescriptor::STREAMING);
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerRequestLow("ServerRequestLow", "DPHYS",
+    &Player::serverRequestLow,
+    Reflection::PropertyDescriptor::STREAMING);
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerRequestHigh("ServerRequestHigh", "DPHYS",
+    &Player::serverRequestHigh,
+    Reflection::PropertyDescriptor::STREAMING);
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerDemandLow("ServerDemandLow", "DPHYS",
+    &Player::serverDemandLow,
+    Reflection::PropertyDescriptor::STREAMING);
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerDemandHigh("ServerDemandHigh", "DPHYS",
+    &Player::serverDemandHigh,
+    Reflection::PropertyDescriptor::STREAMING);
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ClientSimulateLow("ClientSimulateLow", "DPHYS",
+    &Player::clientSimulateLow,
+    Reflection::PropertyDescriptor::STREAMING);
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ClientSimulateHigh("ClientSimulateHigh", "DPHYS",
+    &Player::clientSimulateHigh,
+    Reflection::PropertyDescriptor::STREAMING);
+Reflection::SignalDesc<Player, void(std::string, boost::shared_ptr<Instance>)> Player::event_Chatted(
+    "Chatted", "message", "recipient");
+namespace RBX {
+namespace Network {
+struct PlayerIdleBox
+		{
+			G3D::Vector2 low;
+			G3D::Vector2 high;
+
+			PlayerIdleBox(const G3D::Vector2& l, const G3D::Vector2& h) : low(l), high(h) {}
+		};
+
+		Player::Player()
+		    : teamColor(BrickColor::lego_1),
+		      neutral(true),
+		      under13(false),
+		      superSafeChat(false),
+		      userId(0),
+		      lastActivityTime(0.0)
+		{
+			Security::Context::current().requirePermission(kAdministrator2008, "create a Player");
+			setName(sPlayer);
+
+			const G3D::Vector2& center = G3D::Vector2::zero();
+			PlayerIdleBox box(
+			    G3D::Vector2(center.x - 0.5f, center.y - 0.5f), G3D::Vector2(center.x + 0.5f, center.y + 0.5f));
+			G3D::Vector2& low = box.low;
+			G3D::Vector2& high = box.high;
+			{
+				G3D::Vector2int16 packed(low);
+				serverRequestLow = packed;
+			}
+			{
+				G3D::Vector2int16 packed(high);
+				serverRequestHigh = packed;
+			}
+			{
+				G3D::Vector2int16 packed(low);
+				serverDemandLow = packed;
+			}
+			{
+				G3D::Vector2int16 packed(high);
+				serverDemandHigh = packed;
+			}
+			{
+				G3D::Vector2int16 packed(low);
+				clientSimulateLow = packed;
+			}
+			{
+				G3D::Vector2int16 packed(high);
+				clientSimulateHigh = packed;
+			}
+		}
+
+		Player::~Player()
+		{
+			setCharacter(NULL);
+		}
+
+		void Player::setName(const std::string& value)
+		{
+			Security::Context::current().requirePermission(kAdministrator2008, "set a Player's name");
+			Instance::setName(value);
+		}
+
+		void Player::setTeamColor(BrickColor value)
+		{
+			if (value != teamColor)
+			{
+				teamColor = value;
+				raisePropertyChanged(prop_teamColor);
+			}
+		}
+
+		void Player::setNeutral(bool value)
+		{
+			if (value != neutral)
+			{
+				neutral = value;
+				raisePropertyChanged(prop_neutral);
+			}
+		}
+
+		void Player::setUserID(int value)
+		{
+			if (value != userId)
+			{
+				userId = value;
+				raisePropertyChanged(prop_userId);
+			}
+		}
+
+		void Player::removeCharacter()
+		{
+			if (!Players::backendProcessing(this, true))
+				throw std::runtime_error("RemoveCharacter can only be called by the backend server");
+
+			setCharacter(NULL);
+		}
+
+		void Player::setCharacterAppearance(const std::string& value)
+		{
+			if (value != characterAppearance)
+			{
+				characterAppearance = value;
+				if (Players::backendProcessing(this, false))
+					loadCharacterAppearance(false);
+
+				raisePropertyChanged(prop_characterAppearance);
+			}
+		}
+
+		void Player::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
+		{
+			if (oldProvider && Players::backendProcessing(oldProvider, true))
+				setCharacter(NULL);
+
+			if (newProvider && Players::frontendProcessing(newProvider, true))
+				onCharacterChangedFrontend();
+
+			if (!oldProvider && Players::frontendProcessing(newProvider, true))
+			{
+				lastActivityTime = G3D::System::getLocalTime();
+				doPeriodicIdleCheck();
+			}
+		}
+
+		void Player::onCharacterChangedFrontend()
+		{
+			if (this == Players::findLocalPlayer(this))
+			{
+				Workspace* workspace = ServiceProvider::find<Workspace>(this);
+				if (character.get() == NULL)
+				{
+					workspace->getCamera()->setCameraType(Camera::FIXED_CAMERA);
+					workspace->getCamera()->setDistanceFromTarget(0.0f);
+					workspace->getCamera()->zoom(-1.0f);
+				}
+				else
+				{
+					workspace->getCamera()->setCameraSubject(Humanoid::modelIsCharacter(character.get()));
+					workspace->getCamera()->setCameraType(Camera::CUSTOM_CAMERA);
+					workspace->getCamera()->setDistanceFromTarget(13.0f);
+					workspace->getCamera()->zoom(-1.0f);
+					workspace->setDefaultMouseCommand();
+				}
+			}
+		}
+
+		void Player::doPeriodicIdleCheck()
+		{
+			if (ServiceProvider::findServiceProvider(this))
+			{
+				if (lastActivityTime != 0.0)
+				{
+					G3D::RealTime idleTime = G3D::System::getLocalTime() - lastActivityTime;
+					if (idleTime > 120.0)
+					{
+						Players* players = ServiceProvider::find<Players>(this);
+						if (players && players->getLocalPlayer() && Players::clientIsPresent(this, true))
+							event_Idled.fire(this, static_cast<float>(idleTime));
+					}
+				}
+
+				TimerService* timerService = ServiceProvider::create<TimerService>(this);
+				if (timerService)
+					timerService->delay(boost::bind(&Player::doPeriodicIdleCheck, shared_from(this)), 30.0);
+			}
+		}
+
+		void Player::setCharacter(ModelInstance* value)
+		{
+			if (value != character.get())
+			{
+				if (character.get())
+				{
+					characterDiedConnection.disconnect();
+
+					Notifier<Player, CharacterRemoving>::raise(character.get());
+
+					if (Players::backendProcessing(this, false))
+						character->setParent(NULL);
+
+					character.reset();
+				}
+
+				if (value)
+				{
+					character = shared_from(value);
+
+					Notifier<Player, CharacterAdded>::raise(character.get());
+
+					if (Players::frontendProcessing(this, false))
+						onCharacterChangedFrontend();
+				}
+
+				raisePropertyChanged(prop_Character);
+			}
+		}
+	}
+
+}
+
+template void RBX::Notifier<RBX::Network::Player, RBX::Network::CharacterAdded>::raise(
+    RBX::Network::CharacterAdded, RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*) const;
+
+template void RBX::Notifier<RBX::Network::Player, RBX::Network::CharacterRemoving>::raise(
+    RBX::Network::CharacterRemoving, RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*) const;
+
+
+namespace RBX
+{
+	namespace Network
+	{
+		// 00489910
+		G3D::Vector4 Player::getClientSimulateRegion() const
+		{
+			return G3D::Vector4((float)clientSimulateLow.x, (float)clientSimulateLow.y,
+			    (float)clientSimulateHigh.x, (float)clientSimulateHigh.y);
+		}
+
+		// 0048b8a0
+		void Player::setRegion(const G3D::Vector4& r, Reflection::BoundProp<G3D::Vector2int16, 1>& low,
+		    Reflection::BoundProp<G3D::Vector2int16, 1>& high)
+		{
+			low.setValue(this, G3D::Vector2int16(r.xy()));
+			high.setValue(this, G3D::Vector2int16(r.zw()));
+		}
+
+		// 004930d0
+		void Player::buildClientRegion(Region2& region)
+		{
+			RunService* rs = ServiceProvider::create<RunService>(this);
+			if (!rs || !character)
+				return;
+			PartInstance* head = Humanoid::getHeadFromCharacter(character.get());
+			if (!head)
+				return;
+			G3D::Vector4 cur = getClientSimulateRegion();
+			float w = cur.z - cur.x;
+			float h = cur.w - cur.y;
+			G3D::Vector2 pos = head->getCoordinateFrame().translation.xz();
+			double scale = rs->physicsDutyCycle();
+			if (scale > 0.3f)
+			{
+				w *= 0.5f;
+				h *= 0.5f;
+			}
+			else if (scale < 0.2f)
+			{
+				w += 2.0f;
+				h += 2.0f;
+			}
+			G3D::Vector2 half(w * 0.5f, h * 0.5f);
+			G3D::Vector2 hi = pos + half;
+			G3D::Vector2 lo = pos - half;
+			G3D::Vector4 r(lo.x, lo.y, hi.x, hi.y);
+			setRegion(r, prop_ClientSimulateLow, prop_ClientSimulateHigh);
+			region.regions.append(r);
+		}
+	}
+}
