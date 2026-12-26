@@ -4893,16 +4893,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/Content.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CContentUpload.cpp",
-   "rebuild/2008-06/native-classes/AppUnit418_2008Content.cpp",
-   "rebuild/2008-06/native-classes/CContentGuids.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr"
-  }
- },
  "rebuild/2008-06/layout/client/win/MarshalWindow.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/CMarshalWindow.cpp",
@@ -13010,7 +13000,10 @@
    "rebuild/2008-06/native-classes/CWorkspaceInsert.cpp",
    "rebuild/2008-06/native-classes/WorkspaceGuids.cpp",
    "rebuild/2008-06/gated-sources/layout_autotrim_client_win_RobloxDoc.cpp",
-   "rebuild/2008-06/gated-sources/layout_WorkspaceFactory.cpp"
+   "rebuild/2008-06/gated-sources/layout_WorkspaceFactory.cpp",
+   "rebuild/2008-06/native-classes/CContentUpload.cpp",
+   "rebuild/2008-06/native-classes/AppUnit418_2008Content.cpp",
+   "rebuild/2008-06/native-classes/CContentGuids.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/FactoryProductCreatorsNames.cpp": {
@@ -16353,28 +16346,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/viewrbx-ctor-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   }
  },
- "rebuild/2008-06/layout/client/rbxview/ViewNewCharacterMeshTables.cpp": {
-  "source": "rebuild/2008-06/native-classes/ViewNewCharacterMeshTables2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG",
-     "// ViewNew clothed character mesh tables, June 2008 Roblox.exe .rdata 0x941448..0x941658 (original data, read from the binary).",
-     "// Names mangle identically to the caller externs (?x@ViewNew@RBX@@3QBHB); no alias needed."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// INFERRED: 004d7560 shared ReferenceCountedPointer copy-assign thunk: setPointer(p.ptr); return this."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/ViewNewPartMesh.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -16402,7 +16373,8 @@
    "rebuild/2008-06/native-classes/ViewNewPartUpdateMesh.cpp",
    "rebuild/2008-06/native-classes/ViewNewQuadVolume.cpp",
    "rebuild/2008-06/native-classes/Fn_00500ca0.cpp",
-   "rebuild/2008-06/native-classes/ViewNewDecalTextureDtors.cpp"
+   "rebuild/2008-06/native-classes/ViewNewDecalTextureDtors.cpp",
+   "rebuild/2008-06/native-classes/ViewNewCharacterMeshTables2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/RootInstance.cpp": {
