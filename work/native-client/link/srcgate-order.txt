@@ -238,7 +238,6 @@ libraries_xtp_RobloxBuild_CommandBars_XTPDockBar.cpp.obj
 libraries_xtp_RobloxBuild_PropertyGrid_XTPPropertyGridInplaceEdit.cpp.obj
 client_win_RobloxWndDrawWithContentProvider.cpp.obj
 client_rbxview_ViewG3DFunctorManager.cpp.obj
-client_rendering_g3d_g3dcpp_Vector3HashTableGet.cpp.obj
 client_app_util_Boost.cpp.obj
 libraries_boost_libs_thread_src_mutex.cpp.obj
 client_win_CApp.cpp.obj
@@ -305,7 +304,6 @@ client_app_v8datamodel_Motor.cpp.obj
 client_app_v8datamodel_Mouse.cpp.obj
 client_app_v8datamodel_MouseCommand.cpp.obj
 client_app_v8datamodel_ExplosionBlast.cpp.obj
-client_app_v8datamodel_ClassRegistration.cpp.obj
 client_app_v8datamodel_PartByLocalCharacterFilterResult.cpp.obj
 client_app_v8datamodel_PartInstance.cpp.obj
 client_app_v8datamodel_PhysicsService.cpp.obj
@@ -336,7 +334,6 @@ client_app_v8datamodel_Workspace.cpp.obj
 client_app_v8datamodel_WorldServiceFactories.cpp.obj
 client_app_util_Unidentified.cpp.obj
 client_app_v8datamodel_StdVector.cpp.obj
-client_app_v8kernel_AggregateChunk.cpp.obj
 client_app_v8kernel_Body.cpp.obj
 client_app_v8kernel_Cofm.cpp.obj
 client_app_v8kernel_Connector.cpp.obj
@@ -565,13 +562,11 @@ libraries_jpeg_jidctfst.cpp.obj
 libraries_jpeg_jidctint.cpp.obj
 libraries_jpeg_jquant1.cpp.obj
 libraries_jpeg_jquant2.cpp.obj
-libraries_mfc_atl_atlmfc_src_mfc_afxacceleratorkeyassignctrl.cpp.obj
 libraries_scintilla_CScintillaViewPrint.cpp.obj
 libraries_scintilla_ScintillaCtrl.cpp.obj
 libraries_scintilla_ScintillaDocView.cpp.obj
 libraries_zlib_crc32.cpp.obj
 client_rendering_renderlib_EffectSettings.cpp.obj
 client_rbxview_MeshFactoryWedgeMeshInitCache.cpp.obj
-client_rendering_g3d_g3dcpp_LevelBuilder.cpp.obj
 client_rbxview_MeshCtorLevelBuilder.cpp.obj
 client_rendering_renderlib_ArrayCtor.cpp.obj
