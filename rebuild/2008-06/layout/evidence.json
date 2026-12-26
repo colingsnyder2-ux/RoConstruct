@@ -12541,7 +12541,8 @@
   ],
   "sources": [
    "rebuild/2008-06/native-classes/TextureProxyRender.cpp",
-   "rebuild/2008-06/native-classes/TextureProxyRenderNew.cpp"
+   "rebuild/2008-06/native-classes/TextureProxyRenderNew.cpp",
+   "rebuild/2008-06/native-classes/TextureProxyResolve2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CInsertObjectDialog.cpp": {
@@ -16287,12 +16288,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/rbxview/TextureProxyResolve.cpp": {
-  "source": "rebuild/2008-06/native-classes/TextureProxyResolve2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/rbxview/ViewG3D.cpp": {
   "sources": [
