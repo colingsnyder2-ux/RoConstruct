@@ -13980,12 +13980,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/Scriptdoc.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n258_client_win_Scriptdoc.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/libraries/g3d/source/glg3dcpp/GLenumtostring.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_00483a00.cpp",
   "build": {
@@ -15045,7 +15039,6 @@
   ]
  },
  "rebuild/2008-06/layout/client/win/CScriptEditor.cpp": {
-  "source": "rebuild/2008-06/native-classes/CScriptEditor.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/scintilla-mfc-1.20 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
   },
@@ -15321,6 +15314,10 @@
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/CScriptEditor.cpp",
+   "rebuild/2008-06/gated-sources/layout_n258_client_win_Scriptdoc.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CRobloxWndInitRbxGfxRenderer.cpp": {
