@@ -223,7 +223,6 @@ client_app_util_Debug.cpp.obj
 client_app_util_Face.cpp.obj
 client_app_util_Guid.cpp.obj
 client_app_util_HttpWinHttp.cpp.obj
-client_app_util_HttpRequest.cpp.obj
 client_app_humanoid_MovingNoPhysicsBase.cpp.obj
 client_app_util_IndexBox.cpp.obj
 client_app_util_Log.cpp.obj
