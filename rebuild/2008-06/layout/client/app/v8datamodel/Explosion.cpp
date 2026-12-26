@@ -108,3 +108,70 @@ template boost::slot<boost::function<void(boost::shared_ptr<RBX::Instance>, floa
     const F&); // emits the functionN constructor at 0062b130 as its callee
 
 template void RBX::Name::callDoDeclare<RBX::sExplosion>();
+
+
+// ---- merged from ExplosionBlast.cpp ----
+#include "v8datamodel/ForceField.h"
+
+namespace RBX
+{
+	static __forceinline Body* prim2008Body(Primitive* p)
+	{
+		return *reinterpret_cast<Body* const*>(reinterpret_cast<const char*>(p) + 0xa0);
+	}
+	static __forceinline void body2008AccumulateImpulse(Body* body, const G3D::Vector3& impulse, const G3D::Vector3& worldPos)
+	{
+		Body* root = *reinterpret_cast<Body* const*>(reinterpret_cast<const char*>(body) + 0x10);
+		SimBody* sb = *reinterpret_cast<SimBody* const*>(reinterpret_cast<const char*>(root) + 0x2c);
+		if (sb)
+			sb->accumulateImpulse(impulse, worldPos);
+	}
+	static __forceinline void body2008AccumulateRotImpulse(Body* body, const G3D::Vector3& v)
+	{
+		Body* root = *reinterpret_cast<Body* const*>(reinterpret_cast<const char*>(body) + 0x10);
+		SimBody* sb = *reinterpret_cast<SimBody* const*>(reinterpret_cast<const char*>(root) + 0x2c);
+		if (sb)
+			sb->accumulateRotImpulse2008(v);
+	}
+
+	void Explosion::doBlast(const G3D::Array<Primitive*>& primitives)
+	{
+		if (blastPressure > 0.0f)
+		{
+			World* world = Workspace::getWorldIfInWorkspace(this);
+
+			for (int i = 0; i < primitives.size(); i++)
+			{
+				Primitive* primitive = primitives[i];
+				if (blastRadius * 2.0f > primitive->getRadius())
+				{
+					PartInstance* part = PartInstance::fromPrimitive(primitive);
+					if (!ForceField::isProtected(part))
+						part->destroyJoints();
+				}
+			}
+
+			world->update();
+
+			for (int i = 0; i < primitives.size(); i++)
+			{
+				Primitive* primitive = primitives[i];
+				if (blastRadius * 2.0f > primitive->getRadius())
+				{
+					world->ticklePrimitive(primitive, true);
+
+					G3D::Vector3 delta = primitive->getCoordinateFrame().translation - position;
+					G3D::Vector3 direction =
+					    (delta == G3D::Vector3::zero()) ? G3D::Vector3::unitY() : delta.direction();
+					float radius = primitive->getRadius();
+					Body* body = prim2008Body(primitive);
+					float radiusSquared = radius * radius;
+					G3D::Vector3 impulse = direction * blastPressure * radiusSquared * (1.0f / 4560.0f);
+
+					body2008AccumulateImpulse(body, impulse, primitive->getCoordinateFrame().translation);
+					body2008AccumulateRotImpulse(prim2008Body(primitive), impulse * 0.5f * radius);
+				}
+			}
+		}
+	}
+}

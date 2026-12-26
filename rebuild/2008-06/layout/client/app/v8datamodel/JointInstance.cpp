@@ -457,3 +457,65 @@ namespace RBX
 	template const Name& FactoryProduct<Weld, JointInstance, sWeld>::getClassName() const;
 
 }
+
+
+// ---- merged from Motor.cpp ----
+#include "v8world/MotorJoint.h"
+extern "C" void _ReadWriteBarrier();
+extern "C" double __cdecl fabs(double);
+const float toleranceBase = 1.0f;
+extern const float toleranceScale;
+
+namespace RBX
+{
+	static __forceinline float& motor2008CurrentAngle(Joint* j) { return *reinterpret_cast<float*>(reinterpret_cast<char*>(j) + 0x8c); }
+	static __forceinline float& motor2008MaxVelocity(Joint* j)  { return *reinterpret_cast<float*>(reinterpret_cast<char*>(j) + 0x90); }
+	static __forceinline float& motor2008DesiredAngle(Joint* j) { return *reinterpret_cast<float*>(reinterpret_cast<char*>(j) + 0x94); }
+
+	float Motor::getCurrentAngle() const { return motor2008CurrentAngle(joint); }
+	float Motor::getDesiredAngle() const { return motor2008DesiredAngle(joint); }
+
+	static Reflection::PropDescriptor<Motor, float> prop_CurrentAngle("CurrentAngle", "Data", &Motor::getCurrentAngle,
+	    &Motor::setCurrentAngle, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Motor, float> prop_DesiredAngle("DesiredAngle", "Data", &Motor::getDesiredAngle,
+	    &Motor::setDesiredAngle, Reflection::PropertyDescriptor::STANDARD);
+
+	void Motor::setCurrentAngle(float value)
+	{
+		MotorJoint* mj = static_cast<MotorJoint*>(joint);
+		if (value != motor2008CurrentAngle(joint))
+		{
+			mj->setCurrentAngle(value);
+			raisePropertyChanged(prop_CurrentAngle);
+		}
+	}
+
+	void Motor::setDesiredAngle(float value)
+	{
+		Joint* mj = joint;
+		float previous = motor2008DesiredAngle(mj);
+		_ReadWriteBarrier();
+		if (value != previous && !(fabs(value - previous) <= (fabs(value) + toleranceBase) * toleranceScale))
+		{
+			motor2008DesiredAngle(mj) = value;
+			raisePropertyChanged(prop_DesiredAngle);
+		}
+	}
+}
+
+static RBX::Reflection::PropDescriptor<RBX::Motor, float> prop_MaxVelocity("MaxVelocity", "Data",
+    &RBX::Motor::getMaxVelocity, &RBX::Motor::setMaxVelocity, RBX::Reflection::PropertyDescriptor::STANDARD);
+
+namespace RBX
+{
+	Motor::Motor(Joint* joint) : DescribedCreatable<Motor, JointInstance, sMotor>(joint) {}
+	float Motor::getMaxVelocity() const { return motor2008MaxVelocity(joint); }
+	void Motor::setMaxVelocity(float value)
+	{
+		if (value != getMaxVelocity())
+		{
+			motor2008MaxVelocity(joint) = value;
+			raisePropertyChanged(prop_MaxVelocity);
+		}
+	}
+}

@@ -8539,7 +8539,15 @@
    "rebuild/2008-06/native-classes/DataModelContentDescriptors.cpp",
    "rebuild/2008-06/native-classes/ActiveDataModel.cpp",
    "rebuild/2008-06/native-classes/DataModelHttpPostDescriptor.cpp",
-   "rebuild/2008-06/native-classes/Unit_00575ba0.cpp"
+   "rebuild/2008-06/native-classes/Unit_00575ba0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00578c20.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_0057f310.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007fe040.cpp",
+   "rebuild/2008-06/native-classes/Inferred_0057b040.cpp",
+   "rebuild/2008-06/native-classes/Inferred_005a0e30.cpp",
+   "rebuild/2008-06/native-classes/TwinInst_00579920.cpp",
+   "rebuild/2008-06/native-classes/007f3530_httpgetinit.cpp",
+   "rebuild/2008-06/native-classes/DataModelCtor2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/DebugSettings.cpp": {
@@ -8571,7 +8579,6 @@
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Explosion.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_flags_Explosion.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/g3d-array-shadow /I{headers}/variants/boost-function-pod-vtable /I{headers}/engine-world"
   },
@@ -8611,6 +8618,10 @@
      "// INFERRED: 0062a290 is a 5-byte jump to RBX::FactoryProduct<class RBX::Explosion,class RBX::Instance,RBX::sExplosion>::~FactoryProduct<class RBX::Explosion,class RBX::Instance,RBX::sExplosion>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder."
     ]
    }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_flags_Explosion.cpp",
+   "rebuild/2008-06/native-classes/NMX_ExplosionDoBlast.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Feature.cpp": {
@@ -8968,7 +8979,9 @@
    "rebuild/2008-06/native-classes/TmplInst_004b32d0.cpp",
    "rebuild/2008-06/native-classes/TmplInst_004b3060.cpp",
    "rebuild/2008-06/native-classes/TmplInst_004b2df0.cpp",
-   "work/native-client/one-build-extras/OneBuildFactoryNames.cpp"
+   "work/native-client/one-build-extras/OneBuildFactoryNames.cpp",
+   "rebuild/2008-06/gated-sources/layout_n269_client_app_v8datamodel_Motor.cpp",
+   "rebuild/2008-06/gated-sources/layout_trim_GlueRotateCtors.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Lighting.cpp": {
@@ -11968,46 +11981,6 @@
   "sources": [
    "rebuild/2008-06/native-classes/DataModelInitialize.cpp",
    "rebuild/2008-06/native-classes/DataModelFunc00577460.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Motor.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// =============================================================================",
-     "// Motor.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Motor.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 50,
-    "text": [
-     "// INFERRED: the descriptor addresses 0097aae0 / 0097ab58 are the two PropDescriptor<Motor,float>"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_n269_client_app_v8datamodel_Motor.cpp",
-   "rebuild/2008-06/gated-sources/layout_trim_GlueRotateCtors.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/WorldServiceFactories.cpp": {
@@ -19434,21 +19407,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/DataModelOnDescendentAdded.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_00578c20.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_0057f310.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007fe040.cpp",
-   "rebuild/2008-06/native-classes/Inferred_0057b040.cpp",
-   "rebuild/2008-06/native-classes/Inferred_005a0e30.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_00579920.cpp",
-   "rebuild/2008-06/native-classes/007f3530_httpgetinit.cpp",
-   "rebuild/2008-06/native-classes/DataModelCtor2008.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/DeleterCall.cpp": {
   "source": "rebuild/2008-06/native-classes/DisposeFix2008.cpp",
   "build": {
@@ -19606,32 +19564,6 @@
   "sources": [
    "rebuild/2008-06/gated-sources/layout_exact_005fbc80.cpp",
    "work/native-client/layout/roclib-units/0047d410.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ExplosionBlast.cpp": {
-  "source": "rebuild/2008-06/native-classes/NMX_ExplosionDoBlast.cpp",
-  "build": {
-   "flags": " /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// EXACT 717 B via scratch G3D Vector3.inl direction(): lenSquared = z*z; += y*y; += x*x (variants/nm2 header, NMV=11).",
-     "// Shape from the exe: if blastPressure > 0: world = Workspace::getWorldIfInWorkspace (005a0560); pass 1 destroys the joints of every",
-     "// primitive with radius < 2 * blastRadius unless ForceField::isProtected (0062d3d0); World::update (005e9520); pass 2 ticklePrimitive(p, true)",
-     "// (005e9410), impulse = direction * blastPressure * r * r * (1/4560) applied through Body::accumulateImpulse (00629bb0), then a rotImpulse",
-     "// += impulse * 0.5 * r through the scratch Body::accumulateRotImpulse (inline SimBody update + add).",
-     "// INFERRED: the 1/4560 and 0.5 constants (exe 00845c68 = 0x3965f36d, 00819bac = 0.5f); direction() falls back to unitY for a zero offset."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// INFERRED: the donor PartInstance.h / ForceField.h / Workspace.h pull in the donor Primitive / World / Body, which collide with the",
-     "// native 2008 v8world headers this unit needs for the Body layout; these are the minimal member declarations the exe calls."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/PartByLocalCharacterFilterResult.cpp": {
