@@ -12953,7 +12953,11 @@
    "rebuild/2008-06/native-classes/CBrowserDocManager.cpp",
    "rebuild/2008-06/native-classes/ThreadLogFactory.cpp",
    "rebuild/2008-06/native-classes/W5_CArrayInt.cpp",
-   "rebuild/2008-06/native-classes/NativeClassRegistration2008.cpp"
+   "rebuild/2008-06/native-classes/NativeClassRegistration2008.cpp",
+   "work/native-client/one-build-extras/OneBuildGuids.cpp",
+   "rebuild/2008-06/native-classes/LuaFunctionGuids2008.cpp",
+   "rebuild/2008-06/native-classes/BrowserViewExternalGuids.cpp",
+   "rebuild/2008-06/gated-sources/layout_n254_client_win_IObjectSafetyRobloxImpl.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CWorkspace.cpp": {
@@ -15744,34 +15748,6 @@
   "sources": [
    "rebuild/2008-06/native-classes/Q1Stop_ClassDescriptor.cpp",
    "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_unclassified_NativeLinkClassNames.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/win/ComGuids.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// GUID definitions that MIDL would put in the app's *_i.c. Values are the 16-byte records in the original",
-     "// Roblox.exe .rdata (table at VA 0x816498..0x816518); the exe's CApp2008.h / LuaFunctionCom2008.h only declare them."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// CLSID_LuaFunction: not yet resolved. The exe record sits in the same table (candidates 0x816498, 0x8164b8, 0x8164d8,",
-     "// 0x8164e8); no push of any of them was found in the code near CLuaFunction (0042e0c0). Left undefined on purpose."
-    ]
-   }
-  ],
-  "sources": [
-   "work/native-client/one-build-extras/OneBuildGuids.cpp",
-   "rebuild/2008-06/native-classes/LuaFunctionGuids2008.cpp",
-   "rebuild/2008-06/native-classes/BrowserViewExternalGuids.cpp",
-   "rebuild/2008-06/gated-sources/layout_n254_client_win_IObjectSafetyRobloxImpl.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/util/LinkerAliases.cpp": {
