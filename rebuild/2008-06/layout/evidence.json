@@ -11930,7 +11930,8 @@
    "rebuild/2008-06/native-classes/Thunk_00561320.cpp",
    "rebuild/2008-06/gated-sources/layout_n255_client_app_util_ContentIdCompare.cpp",
    "rebuild/2008-06/gated-sources/layout_n259_client_network_FunctorInst_00493210.cpp",
-   "work/native-client/layout/roclib-units/005630e0.cpp"
+   "work/native-client/layout/roclib-units/005630e0.cpp",
+   "work/native-client/layout/roclib-units/00562670.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidCamera.cpp": {
@@ -20373,13 +20374,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ValueDtor.cpp": {
-  "source": "work/native-client/layout/roclib-units/00562670.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/WeakReferenceCountedPointerAggregateChunk.cpp": {
   "sources": [
