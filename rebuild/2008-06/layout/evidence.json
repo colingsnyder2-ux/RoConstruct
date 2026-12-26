@@ -12678,7 +12678,7 @@
  },
  "rebuild/2008-06/layout/client/win/CWorkspace.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /I{headers}/variants/writer-2008 /I{headers}/variants/ios-import-rdbuf /I{headers}/variants/mfc-noinline-pcxstr"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /I{headers}/variants/writer-2008 /I{headers}/variants/ios-import-rdbuf /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -12727,7 +12727,16 @@
    "rebuild/2008-06/gated-sources/layout_WorkspaceFactory.cpp",
    "rebuild/2008-06/native-classes/CContentUpload.cpp",
    "rebuild/2008-06/native-classes/AppUnit418_2008Content.cpp",
-   "rebuild/2008-06/native-classes/CContentGuids.cpp"
+   "rebuild/2008-06/native-classes/CContentGuids.cpp",
+   "rebuild/2008-06/native-classes/CWorkspaceSave.cpp",
+   "rebuild/2008-06/native-classes/WorkspaceClose.cpp",
+   "rebuild/2008-06/native-classes/WorkspaceInsertUrl.cpp",
+   "rebuild/2008-06/native-classes/WorkspaceWrite.cpp",
+   "rebuild/2008-06/native-classes/CWorkspaceExecScript.cpp",
+   "rebuild/2008-06/native-classes/WorkspaceExecUrl.cpp",
+   "rebuild/2008-06/native-classes/CWebToolboxPage.cpp",
+   "rebuild/2008-06/native-classes/CWorkspaceExecScriptHelper.cpp",
+   "rebuild/2008-06/native-classes/CWorkspaceSelection.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/FactoryProductCreatorsNames.cpp": {
@@ -18929,22 +18938,6 @@
    "rebuild/2008-06/native-classes/CSelectionCaption.cpp",
    "rebuild/2008-06/native-classes/CSelectionCaptionUpdate.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/win/CWorkspaceMethods.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CWorkspaceSave.cpp",
-   "rebuild/2008-06/native-classes/WorkspaceClose.cpp",
-   "rebuild/2008-06/native-classes/WorkspaceInsertUrl.cpp",
-   "rebuild/2008-06/native-classes/WorkspaceWrite.cpp",
-   "rebuild/2008-06/native-classes/CWorkspaceExecScript.cpp",
-   "rebuild/2008-06/native-classes/WorkspaceExecUrl.cpp",
-   "rebuild/2008-06/native-classes/CWebToolboxPage.cpp",
-   "rebuild/2008-06/native-classes/CWorkspaceExecScriptHelper.cpp",
-   "rebuild/2008-06/native-classes/CWorkspaceSelection.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-  }
  },
  "rebuild/2008-06/layout/client/win/CRenderSettings.cpp": {
   "build": {
