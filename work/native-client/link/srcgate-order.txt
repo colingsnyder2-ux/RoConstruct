@@ -407,7 +407,6 @@ client_rendering_g3d_g3dcpp_Matrix4.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlg.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgAdjacency.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgWeld.cpp.obj
-client_win_CRobloxTreeCtrlNode.cpp.obj
 client_rendering_g3d_g3dcpp_Plane.cpp.obj
 client_rendering_g3d_g3dcpp_Prompt.cpp.obj
 client_rendering_g3d_g3dcpp_Quat.cpp.obj
