@@ -558,7 +558,6 @@ libraries_jpeg_jidctfst.cpp.obj
 libraries_jpeg_jidctint.cpp.obj
 libraries_jpeg_jquant1.cpp.obj
 libraries_jpeg_jquant2.cpp.obj
-libraries_scintilla_CScintillaViewPrint.cpp.obj
 libraries_scintilla_ScintillaCtrl.cpp.obj
 libraries_scintilla_ScintillaDocView.cpp.obj
 libraries_zlib_crc32.cpp.obj
