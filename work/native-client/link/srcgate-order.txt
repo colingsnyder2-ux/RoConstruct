@@ -198,7 +198,6 @@ client_app_v8datamodel_LuaPush.cpp.obj
 client_app_v8datamodel_GlobalsStringTables.cpp.obj
 client_app_v8datamodel_GlobalsRegistryAndCaches.cpp.obj
 client_app_v8datamodel_GlobalsRegistryPtr.cpp.obj
-client_win_ComGuids.cpp.obj
 client_app_v8datamodel_HolderMethods.cpp.obj
 client_rbxview_PartUpdateMesh.cpp.obj
 client_rbxview_RegionRendererRender.cpp.obj
