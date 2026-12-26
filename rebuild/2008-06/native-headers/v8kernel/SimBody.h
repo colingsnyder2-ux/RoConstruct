@@ -54,6 +54,13 @@ namespace RBX {
 				force += _force;
 				torque += accumulateInline(_force, pv.position.translation, worldPos);
 			}
+			void accumulateImpulse(const G3D::Vector3& _impulse, const G3D::Vector3& worldPos);
+			void accumulateRotImpulse2008(const G3D::Vector3& v)
+			{
+				if (*reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x8))
+					update();
+				*reinterpret_cast<G3D::Vector3*>(reinterpret_cast<char*>(this) + 0xa8) += v;
+			}
 			void accumulateTorque(const G3D::Vector3& _torque)
 			{
 				updateIfDirty();
