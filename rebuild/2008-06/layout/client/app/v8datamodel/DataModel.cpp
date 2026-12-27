@@ -435,22 +435,6 @@ namespace RBX
 
 #include "LocalBackpack2008/LocalBackpack2008.h"
 
-namespace RBX
-{
-	template<class Class>
-	size_t ServiceProvider::doGetClassIndex()
-	{
-		static size_t index = newIndex();
-		return index;
-	}
-
-	template<class Class>
-	void ServiceProvider::callDoGetClassIndex()
-	{
-		doGetClassIndex<Class>();
-	}
-}
-
 typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string),
     boost::_bi::list1<boost::_bi::value<std::string> > >
     RbxBindStr1;

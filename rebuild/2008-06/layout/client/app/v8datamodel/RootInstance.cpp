@@ -17,17 +17,6 @@ namespace RBX
 {
 	char sRootInstance[] = "RootInstance";
 
-	template<class Class>
-	Class* ServiceProvider::create(const Instance* context)
-	{
-		for (const Instance* instance = context; instance; instance = instance->getParent())
-		{
-			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(instance))
-				return provider->create<Class>();
-		}
-		return NULL;
-	}
-
 	// 00590e20
 
 	RootInstance::~RootInstance() {}

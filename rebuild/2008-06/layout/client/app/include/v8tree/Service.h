@@ -100,3 +100,7 @@ private:
 	}
 };
 }
+
+#ifdef __LAYOUT_OVERLAY__
+#include "v8tree/Service.inl"
+#endif

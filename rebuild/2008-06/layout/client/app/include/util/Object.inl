@@ -48,7 +48,7 @@ namespace RBX
 	template<class DerivedClass, const char* ClassName>
 	const Name& NonFactoryProduct<DerivedClass, ClassName>::className()
 	{
-		return Name::declare<ClassName>();
+		return isNullClassName() ? Name::getNullName() : Name::declare<ClassName>();
 	}
 
 	template<class DerivedClass, const char* ClassName>

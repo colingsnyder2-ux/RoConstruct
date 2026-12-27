@@ -66,10 +66,12 @@ public:
     }
 };
 
+#ifndef __LAYOUT_OVERLAY__ // util/Object.inl covers a class without a name
 template<>
 const Name& NonFactoryProduct<Instance, static_cast<const char*>(0)>::className();
 template<>
 const Name& NonFactoryProduct<Instance, static_cast<const char*>(0)>::getClassName() const;
+#endif
 
 template<class T>
 class FilteredSelection : public NonFactoryProduct<Instance, static_cast<const char*>(0)>,

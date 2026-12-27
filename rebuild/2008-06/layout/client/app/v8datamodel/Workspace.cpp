@@ -16,7 +16,6 @@
 #include "tool/ResizeTool.h"
 #include "tool/ShootTools.h"
 #include "util/Object.inl"
-#include "v8tree/Service.inl"
 #include <afxdisp.h>
 #include "util/Http.h"
 #include "v8datamodel/UserController.h"
@@ -213,13 +212,6 @@ namespace RBX
 	}
 
 	template<> template<> boost::shared_ptr<Selection> Creatable<Instance>::create<Selection>();
-	template<class Class> Class* ServiceProvider::create(const Instance* context) {
-	    while (context) {
-	        if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context)) return provider->create<Class>();
-	        context = context->getParent();
-	    }
-	    return NULL;
-	}
 }
 
 #undef _RELEASEASSERT
@@ -256,8 +248,6 @@ namespace RBX {
 
 	template boost::shared_ptr<WorkspaceStatsItem>
 		Creatable<Instance>::create<WorkspaceStatsItem, Workspace*, World*, RunService*>(Workspace*, World*, RunService*);
-
-	template Selection* ServiceProvider::find<Selection>() const;
 
 	char sWorkspace[] = "Workspace";
 
@@ -1028,9 +1018,6 @@ void RBX::Workspace::update()
 namespace RBX
 {
 	extern template boost::shared_ptr<PhysicsService> Creatable<Instance>::create<PhysicsService>();
-
-	template JointsService* ServiceProvider::create<JointsService>() const;
-	template PhysicsService* ServiceProvider::create<PhysicsService>() const;
 
 	double statsFPS(Profiling::CodeProfiler*);
 

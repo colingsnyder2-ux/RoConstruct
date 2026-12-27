@@ -7,7 +7,6 @@
 #include "v8datamodel/DebugSettings.h"
 #include <fmod_errors.h>
 #include "AppLeaves2008/DHTMLWindowService2008.h"
-#include "v8tree/Service.inl"
 #include "reflection/type.inl"
 #include "reflection/reflection.inl"
 
@@ -726,8 +725,6 @@ namespace RBX
 		INSTANTIATE(int)
 		INSTANTIATE(Soundscape::SoundId)
 		}
-
-	template<class Class> Class* ServiceProvider::create(const Instance* context) { while (context) { if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context)) return provider->create<Class>(); context = context->getParent(); } return NULL; }
 
 // SoundService lookup uses the original out-of-line shared_ptr destructor.
 

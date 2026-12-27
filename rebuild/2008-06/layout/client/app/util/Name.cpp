@@ -4,7 +4,6 @@
 #include "reflection/Metadata.h"
 #include "CRenderSettings.h"
 #include "util/Object.inl"
-#include "v8tree/Service.inl"
 #include "v8datamodel/Backpack.h"
 #include "v8datamodel/Camera.h"
 #include "v8datamodel/DebugSettings.h"
@@ -123,9 +122,6 @@ namespace RBX
 
 		return lookup(std::string(sName));
 	}
-
-	template Stats::StatsService* ServiceProvider::find<Stats::StatsService>() const;
-	template Stats::StatsService* ServiceProvider::create<Stats::StatsService>() const;
 }
 
 // Name::callDoDeclare<sX>() tail-jump thunks (5 B) for names registered by their owner class; native util/Name.h.

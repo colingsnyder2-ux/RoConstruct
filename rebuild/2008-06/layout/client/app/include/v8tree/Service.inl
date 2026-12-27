@@ -28,29 +28,9 @@ namespace RBX
 		return doGetClassIndex<Class>();
 	}
 
-	template<class Class>
-	Class* ServiceProvider::find() const
-	{
-		size_t index = getClassIndex<Class>();
-		Class* service;
-		if (index + 1 > serviceArray.size())
-		{
-			serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
-			service = NULL;
-		}
-		else
-		{
-			service = static_cast<Class*>(serviceArray[index].get());
-			if (service != NULL)
-				return service;
-		}
-		boost::shared_ptr<Instance> item = findServiceByClassName(Class::className());
-		if (!item)
-			return NULL;
-		service = static_cast<Class*>(item.get());
-		serviceArray[index] = item;
-		return service;
-	}
+	class Workspace;
+	template<>
+	Workspace* ServiceProvider::create<Workspace>() const; // Service.cpp
 
 	template<class Class>
 	Class* ServiceProvider::create() const
@@ -67,4 +47,27 @@ namespace RBX
 		return service;
 	}
 
+	template<class Class>
+	Class* ServiceProvider::find(const Instance* context)
+	{
+		for (const Instance* instance = context; instance != NULL; instance = instance->getParent())
+		{
+			const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(instance);
+			if (provider != NULL)
+				return provider->find<Class>();
+		}
+		return NULL;
+	}
+
+	template<class Class>
+	Class* ServiceProvider::create(const Instance* context)
+	{
+		for (const Instance* instance = context; instance != NULL; instance = instance->getParent())
+		{
+			const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(instance);
+			if (provider != NULL)
+				return provider->create<Class>();
+		}
+		return NULL;
+	}
 }

@@ -168,6 +168,8 @@ namespace RBX
 
 	public:
 		static const Name& className();
+		// INFERRED: ServiceProvider::find skips the search by name for a class without one, decided at compile time (004b34c0).
+		static bool isNullClassName() { return ClassName == 0; }
 	};
 
 	template<typename Class, typename DerivedClass, const char* ClassName>
@@ -194,5 +196,7 @@ namespace RBX
 
 	public:
 		static const Name& className();
+		// INFERRED: ServiceProvider::find skips the search by name for a class without one, decided at compile time (004b34c0).
+		static bool isNullClassName() { return ClassName == 0; }
 	};
 }

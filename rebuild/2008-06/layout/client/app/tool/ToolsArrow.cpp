@@ -157,30 +157,6 @@ namespace RBX
 		return Name::declare<sBoxSelectCommand>();
 	}
 
-	template<>
-	FilteredSelection<Instance>* ServiceProvider::create<FilteredSelection<Instance> >(const Instance* context)
-	{
-		while (context)
-		{
-			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context))
-				return provider->create<FilteredSelection<Instance> >();
-			context = context->getParent();
-		}
-		return NULL;
-	}
-
-	template<>
-	GeometryService* ServiceProvider::create<GeometryService>(const Instance* context)
-	{
-		while (context)
-		{
-			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context))
-				return provider->create<GeometryService>();
-			context = context->getParent();
-		}
-		return NULL;
-	}
-
 	MouseCommand* DragTool::onMouseDown(PartInstance* hitPart, const G3D::Vector3& hitWorld,
 	    const std::vector<Instance*>& instances, const UIEvent& input, Workspace* workspace,
 	    boost::shared_ptr<Instance> decal)
@@ -406,64 +382,7 @@ namespace RBX
 		}
 	}
 
-	template<class Class>
-	size_t ServiceProvider::doGetClassIndex()
-	{
-		static size_t index = newIndex();
-		return index;
-	}
-
-	template<class Class>
-	void ServiceProvider::callDoGetClassIndex()
-	{
-		doGetClassIndex<Class>();
-	}
-
-	template<class Class>
-	size_t ServiceProvider::getClassIndex()
-	{
-		static boost::once_flag flag = BOOST_ONCE_INIT;
-		boost::call_once(&callDoGetClassIndex<Class>, flag);
-		return doGetClassIndex<Class>();
-	}
-
-	template<class Class>
-	Class* ServiceProvider::find() const
-	{
-		size_t index = getClassIndex<Class>();
-		if (index + 1 > serviceArray.size())
-			serviceArray.resize(index + 1);
-		else
-		{
-			Class* service = static_cast<Class*>(serviceArray[index].get());
-			if (service)
-				return service;
-		}
-		if (true)
-			return NULL;
-		boost::shared_ptr<Instance> item;
-		if (!item)
-			return NULL;
-		serviceArray[index] = item;
-		return static_cast<Class*>(item.get());
-	}
-
 	// 00617340
-	template<class Class>
-	Class* ServiceProvider::create() const
-	{
-		Class* service = find<Class>();
-		if (!service)
-		{
-			boost::shared_ptr<Class> value = Creatable<Instance>::create<Class>();
-			service = value.get();
-			size_t index = getClassIndex<Class>();
-			serviceArray[index] = value;
-			service->setParent(const_cast<ServiceProvider*>(this));
-		}
-		return service;
-	}
-
 	// 006173f0
 }
 

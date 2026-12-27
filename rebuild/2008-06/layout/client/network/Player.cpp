@@ -47,7 +47,6 @@
 #include "reflection/property.h"
 #include "reflection/type.h"
 #include "reflection/reflection.h"
-#include "v8tree/Service.inl"
 #include "reflection/type.inl"
 #include "v8datamodel/Clothing.h"
 #include "v8datamodel/Teams.h"
@@ -66,28 +65,6 @@ namespace RBX
 	const Name& FactoryProduct<C, D, N>::getClassName() const
 	{
 		return className();
-	}
-
-	template<class Class>
-	Class* ServiceProvider::find(const Instance* context)
-	{
-		for (const Instance* instance = context; instance; instance = instance->getParent())
-		{
-			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(instance))
-				return provider->find<Class>();
-		}
-		return NULL;
-	}
-
-	template<class Class>
-	Class* ServiceProvider::create(const Instance* context)
-	{
-		for (const Instance* instance = context; instance; instance = instance->getParent())
-		{
-			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(instance))
-				return provider->create<Class>();
-		}
-		return NULL;
 	}
 
 	namespace Network

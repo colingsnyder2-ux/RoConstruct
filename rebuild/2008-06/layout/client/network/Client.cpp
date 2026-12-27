@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8tree/Instance.h"
 
-#include "v8tree/Service.inl"
-
 namespace RBX
 {
 	namespace Reflection
@@ -277,8 +275,6 @@ namespace RBX
 #include "reflection/reflection.inl"
 
 // Both live in ServiceFind.cpp.
-extern template RBX::Network::Players* RBX::ServiceProvider::find<RBX::Network::Players>() const;
-extern template RBX::Network::Client* RBX::ServiceProvider::find<RBX::Network::Client>() const;
 
 extern template boost::shared_ptr<RBX::Instance>::~shared_ptr();
 

@@ -1,12 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Object.inl"
-namespace RBX { extern char sContentProvider[]; }
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
-// INFERRED: out-of-line placement from the binary (addresses beside fromAssets 0055bd80 in the ContentId unit).
-#define isAsset isAsset() const; bool unitInlineIsAsset
-#define isHttp isHttp() const; bool unitInlineIsHttp
-#include "util/NativeContentProvider.h"
+#include "content-cache-inline/util/NativeContentProvider.h"
 #include "util/Http.h"
 #include <G3D/format.h>
 #include "v8xml/SerializerV2.h"
@@ -16,9 +12,6 @@ namespace RBX { extern char sContentProvider[]; }
 #include <atlpath.h>
 #include "util/FileSystem.h"
 #include "util/MD5Hasher2008.h"
-#include "AppUnit55CContentTemplates.impl.h"
-#undef isAsset
-#undef isHttp
 
 namespace boost
 {
@@ -32,7 +25,7 @@ namespace boost
 	}
 }
 
-// INFERRED: RBX::ContentProvider::sub_00562730 (placeholder name for 00562730 from the identity tier; body from assembly)
+// 00562730: INFERRED placeholder name; body from assembly
 
 namespace RBX
 {
@@ -250,8 +243,6 @@ void RBX::ContentProvider::requestContent(const ContentId& id, boost::function<v
 	}
 }
 
-template class boost::date_time::base_time<boost::posix_time::ptime,boost::date_time::counted_time_system<boost::date_time::counted_time_rep<boost::posix_time::millisec_posix_time_system_config> > >;
-
 bool RBX::ContentProvider::isUrl(const std::string& value)
 {
 	if (value.find("http://") == 0)
@@ -262,7 +253,6 @@ bool RBX::ContentProvider::isUrl(const std::string& value)
 
 namespace RBX
 {
-#if 1 // util/ContentProvider.h now declares MD5Hasher::convertToLegacyHash (INFERRED), so the body is enabled
 	std::string MD5Hasher::convertToLegacyHash(std::string hash)
 	{
 		std::string result;
@@ -274,7 +264,6 @@ namespace RBX
 		}
 		return result;
 	}
-#endif
 
 	std::auto_ptr<std::istream> ContentProvider::getContent(ContentId id)
 	{
@@ -525,7 +514,7 @@ namespace RBX
 
 	ContentRequest::ContentRequest() {}
 
-	// AFX_MANAGE_STATE). INFERRED name after the 2007 client ContentProvider::clearFileCache (a free function here, like
+	// INFERRED: name after the 2007 client ContentProvider::clearFileCache
 	void clearFileCache()
 	{
 		ATL::CPath path = getLocalCachePath(false);
@@ -579,18 +568,11 @@ namespace RBX
 		return std::string(filePath);
 	}
 
-	namespace LDraw2Lua
-	{
-		std::string originalAssetFolder();
-	}
-
 	std::string findAsset(ContentId contentId)
 	{
 		const char* suffix = contentId.c_str();
 		suffix += 11;
-		typedef std::string(__cdecl * Append)(const std::string&, const char*);
-		Append append = &std::operator+ <char, std::char_traits<char>, std::allocator<char> >;
-		ATL::CPath path(append(LDraw2Lua::originalAssetFolder(), suffix).c_str());
+		ATL::CPath path((LDraw2Lua::originalAssetFolder() + suffix).c_str());
 		if (!path.FileExists())
 			return "";
 		return std::string(path);
@@ -643,7 +625,7 @@ namespace RBX
 		return a.toString() != b.toString();
 	}
 
-	// INFERRED: no exe function exists for ContentId operator== (the neighbours < 0055bd50 and != 0055bd60 are the only out-of-line
+	// INFERRED: operator== has no out-of-line copy in the exe (< 0055bd50 and != 0055bd60 do)
 	bool operator==(const ContentId& a, const ContentId& b)
 	{
 		return a.toString() == b.toString();
@@ -651,5 +633,3 @@ namespace RBX
 
 	char sContentProvider[] = "ContentProvider"; // 009441cc
 }
-
-template struct std::less<RBX::ContentId>; // 0055c000

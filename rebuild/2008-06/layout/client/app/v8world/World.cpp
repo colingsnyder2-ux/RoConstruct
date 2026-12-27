@@ -279,18 +279,6 @@ namespace RBX
 			static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE))->onWakeUpRequest(assembly, value);
 	}
 
-	template<class Class>
-	Class* ServiceProvider::create(const Instance* context)
-	{
-		while (context)
-		{
-			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context))
-				return provider->create<Class>();
-			context = context->getParent();
-		}
-		return NULL;
-	}
-
 	World::EThrottle World::environmentalThrottle = World::DefaultAuto; // 0097ac54 (.bss, 0)
 	int SpatialHash::gridSize = 8;                                      // 009625ac (.data, initial 8)
 	bool ContactManager::ignoreBool = false;                            // INFERRED: address unknown, zero

@@ -11,39 +11,6 @@ namespace RBX
 {
 	const char sServiceProvider[] = "ServiceProvider"; // 0082f7d8
 
-	template<class Class>
-	Class* ServiceProvider::find(const Instance* context)
-	{
-		for (const Instance* instance = context; instance != NULL; instance = instance->getParent())
-		{
-			const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(instance);
-			if (provider != NULL)
-				return provider->find<Class>();
-		}
-		return NULL;
-	}
-
-	template<class Class>
-	Class* ServiceProvider::create(const Instance* context)
-	{
-		for (const Instance* instance = context; instance != NULL; instance = instance->getParent())
-		{
-			const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(instance);
-			if (provider != NULL)
-				return provider->create<Class>();
-		}
-		return NULL;
-	}
-
-	template Teams* ServiceProvider::find<Teams>(const Instance*);                         // 0049ab50
-	template ScriptContext* ServiceProvider::find<ScriptContext>(const Instance*);         // 00586910
-	template ControllerService* ServiceProvider::find<ControllerService>(const Instance*); // 005a32e0
-	template ContentProvider* ServiceProvider::find<ContentProvider>(const Instance*);
-	template Visit* ServiceProvider::find<Visit>(const Instance*);
-
-	template FlagStandService* ServiceProvider::create<FlagStandService>(const Instance*);
-	template PhysicsService* ServiceProvider::create<PhysicsService>(const Instance*);
-
 // INFERRED: function-local static of ServiceProvider::newIndex() result; guard bit 0 at 0x97145c, value at 0x971458.
 
 	void ServiceProvider::onDescendentAdded(Instance* instance)

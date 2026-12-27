@@ -4,7 +4,6 @@
 #include "reflection/reflection.inl"
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/Workspace.h"
-#include "v8tree/Service.inl"
 #include "v8datamodel/DebrisService.h"
 #include "v8datamodel/SpawnerService.h"
 #include "v8datamodel/ChangeHistoryService.h"
@@ -144,8 +143,6 @@ inline bool RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::equalValu
 
 namespace RBX
 {
-	template Lighting* ServiceProvider::create<Lighting>() const;
-
 	// INFERRED: Workspace has no default constructor (Workspace(IDataState*)); create<Workspace>() can only find the existing one.
 	template<>
 	Workspace* ServiceProvider::create<Workspace>() const
@@ -153,24 +150,10 @@ namespace RBX
 		return find<Workspace>();
 	}
 
-	template<class Class>
-	Class* ServiceProvider::create(const Instance* context)
-	{
-		for (const Instance* instance = context; instance; instance = instance->getParent())
-		{
-			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(instance))
-				return provider->create<Class>();
-		}
-		return NULL;
-	}
-
 	bool ServiceProvider::askAddChild(const Instance* instance) const
 	{
 		return dynamic_cast<const Service*>(instance) != NULL;
 	}
-
-	template DebrisService* ServiceProvider::create<DebrisService>(const Instance* context); // 005d2b30
-	template SpawnerService* ServiceProvider::create<SpawnerService>() const;                // 005d33a0
 
 	template<>
 	inline const Name& Name::doDeclare<sChangeHistoryService>()
@@ -178,11 +161,12 @@ namespace RBX
 		static const Name& name = declare(RBX::sChangeHistoryService, -1);
 		return name;
 	}
-
-	template ChangeHistoryService* ServiceProvider::create<ChangeHistoryService>() const;
 }
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget,
     RBX::sLocalBackpackItem>::Creator::create() const;
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpack, RBX::RelativePanel,
     RBX::sLocalBackpack>::Creator::create() const;
+
+// ServiceProvider::find grows its table through this; ServiceFind.cpp compiles shared_ptr differently.
+template void std::vector<boost::shared_ptr<RBX::Instance> >::resize(size_type, boost::shared_ptr<RBX::Instance>);

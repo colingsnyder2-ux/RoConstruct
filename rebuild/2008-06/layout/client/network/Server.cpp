@@ -8,7 +8,6 @@
 #include "MessageIdentifiers.h"
 #include <boost/bind.hpp>
 #include "reflection/reflection.inl"
-#include "v8tree/Service.inl"
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "Network/NetworkSettings.h"
 #include "v8datamodel/Message.h"

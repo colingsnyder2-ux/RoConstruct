@@ -163,18 +163,6 @@ namespace RBX
 	}
 
 #ifdef NATIVE_SIMJOB_PENDING
-	template<class Class>
-	Class* ServiceProvider::find(const Instance* context)
-	{
-		while (context)
-		{
-			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context))
-				return provider->find<Class>();
-			context = context->getParent();
-		}
-		return NULL;
-	}
-
 #endif
 	template<>
 	const Name& Named<HUMAN::HumanoidState, HUMAN::sSeated>::getName() const

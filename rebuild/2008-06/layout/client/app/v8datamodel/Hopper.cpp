@@ -400,18 +400,6 @@ namespace RBX
 	const char sLocalBackpackItem[] = "LocalBackpackItem";
 	const char sLocalBackpack[] = "LocalBackpack";
 
-	template<class Class>
-	Class* ServiceProvider::create(const Instance* context)
-	{
-		while (context)
-		{
-			if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context))
-				return provider->create<Class>();
-			context = context->getParent();
-		}
-		return NULL;
-	}
-
 	LocalBackpackItem::LocalBackpackItem() {}
 
 	G3D::Vector2 LocalBackpackItem::getSize() const

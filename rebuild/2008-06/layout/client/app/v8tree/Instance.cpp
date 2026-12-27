@@ -11,7 +11,6 @@
 #include "AuthoringSettings.h"
 
 #include "util/Object.inl"
-#include "v8tree/Service.inl"
 #include "reflection/signal.inl"
 #include "AppLeaves2008/DHTMLWindowService2008.h"
 
@@ -424,8 +423,6 @@ namespace RBX
 				found->second.erase(current);
 		}
 	}
-
-	template Teams* ServiceProvider::create<Teams>() const;              // 004b3b40
 
 	std::string Instance::getClassNameStr() const
 	{
