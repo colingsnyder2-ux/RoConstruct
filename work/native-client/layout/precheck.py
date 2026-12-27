@@ -88,7 +88,7 @@ def main(p):
             a, o = exact.LINKED.get(n, (None, ''))
             if a is None or o not in old or n not in old[o].defs or n[0] in '$_': continue
             if o != fold.on(f) and (n in rest.get(ids[o], new[f]).defs and ids[o] in rest): continue      # the untouched-order owner still defines it
-            if o != fold.on(f) and first([fold.on(x) for x in where[n]]) != fold.on(f): continue      # this copy is not the one that links
+            if first([fold.on(x) for x in where[n]]) != fold.on(f): continue      # this copy is not the one that links
             if m.funcs()[n][0] == old[o].funcs()[n][0]: continue
             if (d := exact.diff(m, n, int(a, 16))) and not exact.diff(old[o], n, int(a, 16)): print('inexact', len(d), a, n[:120], 'in', f[7:]); bad += 1
     print('precheck:', bad, 'problems'); return bad

@@ -462,7 +462,10 @@ class Compiler:
         q = s.oc / (hashlib.sha1('\0'.join((rel, flags, 'pch' if pre else '', text.replace('\r\n', '\n'))).encode('utf-8', 'replace')).hexdigest() + '.obj')
         if q.exists(): return Coff(str(q)), ''
         m, e = s.compile(rel, text, flags, pre)
-        if m is not None: r = q.with_suffix('.%d.%d' % (os.getpid(), threading.get_ident())); r.write_bytes(m.b); os.replace(r, q)
+        if m is not None:
+            r = q.with_suffix('.%d.%d' % (os.getpid(), threading.get_ident())); r.write_bytes(m.b)
+            try: os.replace(r, q)
+            except PermissionError: r.unlink(missing_ok=True)      # another thread is storing the same object
         return m, e
 
     def compile(s, rel, text, flags, pre=None):
