@@ -1,8 +1,8 @@
 client_app_util_LinkerAliases.cpp.obj
 libraries_crt___ftol2_sse.cpp.obj
 client_app_util_StdOstreamInsert.cpp.obj
-client_app_humanoid_Freefall.cpp.obj
 client_win_CLuaHtmlView.cpp.obj
+client_app_humanoid_Freefall.cpp.obj
 client_network_Replicator.cpp.obj
 client_app_humanoid_Balancing.cpp.obj
 client_network_BrickMapInsert.cpp.obj
@@ -212,7 +212,6 @@ client_app_v8datamodel_Message.cpp.obj
 client_app_v8datamodel_Mouse.cpp.obj
 client_app_v8datamodel_MouseCommand.cpp.obj
 client_app_v8datamodel_PhysicsService.cpp.obj
-client_app_v8datamodel_RefPropDescriptorBatchB.cpp.obj
 client_app_v8datamodel_RocketTurn.cpp.obj
 client_app_v8datamodel_SafeChat.cpp.obj
 client_app_v8datamodel_Seat.cpp.obj
