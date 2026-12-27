@@ -9,6 +9,5 @@ void roc_dead_trap()
 
 #pragma comment(linker, "/alternatename:??1LaneDummy@@QAE@XZ=?roc_dead_trap@@YAXXZ")
 #pragma comment(linker, "/alternatename:?g@LaneDummy@@QAEXXZ=?roc_dead_trap@@YAXXZ")
-#pragma comment(linker, "/alternatename:?_mul@Matrix3@G3D@@SAXABV12@0AAV12@@Z=?_mul@Matrix3@G3D@@CAXABV12@0AAV12@@Z")
 #pragma comment(linker, "/alternatename:?putInPipeline@IPipelined@RBX@@QAEXPAUIStage@2@@Z=?putInKernel@IPipelined@RBX@@UAEXPAVKernel@2@@Z")
 #pragma comment(linker, "/alternatename:?removeFromMap@JointStage@RBX@@QAEXPAUJoint@2@PAVPrimitive@2@@Z=?removeFromMap@JointStage@RBX@@AAEXPAVJoint@2@PAVPrimitive@2@@Z")
