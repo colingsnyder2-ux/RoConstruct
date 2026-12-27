@@ -149,20 +149,26 @@ namespace RBX
 	// INFERRED: base ctor (005e4010) is DescribedCreatable<Glue, JointInstance, sGlue>(Joint*).
 }
 
-static RBX::Reflection::RefPropDescriptor<RBX::AutoJoint, RBX::PartInstance> prop_Part0("Part0", "Data",
-    &RBX::AutoJoint::getPart0, &RBX::AutoJoint::setPart0, RBX::Reflection::PropertyDescriptor::STANDARD);
-static RBX::Reflection::RefPropDescriptor<RBX::AutoJoint, RBX::PartInstance> prop_Part1("Part1", "Data",
-    &RBX::AutoJoint::getPart1, &RBX::AutoJoint::setPart1, RBX::Reflection::PropertyDescriptor::STANDARD);
+static RBX::Reflection::RefPropDescriptor<RBX::JointInstance, RBX::PartInstance> prop_Part0("Part0", "Data",
+    &RBX::JointInstance::getPart0, &RBX::JointInstance::setPart0, RBX::Reflection::PropertyDescriptor::STANDARD);
+static RBX::Reflection::RefPropDescriptor<RBX::JointInstance, RBX::PartInstance> prop_Part1("Part1", "Data",
+    &RBX::JointInstance::getPart1, &RBX::JointInstance::setPart1, RBX::Reflection::PropertyDescriptor::STANDARD);
 
 namespace RBX
 {
-	void AutoJoint::setPart0(PartInstance* value)
+	template<>
+	const Name& NonFactoryProduct<Instance, sJointInstance>::getClassName() const
+	{
+		return Name::declare<sJointInstance>();
+	}
+
+	void JointInstance::setPart0(PartInstance* value)
 	{
 		setPart(0, value);
 		raisePropertyChanged(prop_Part0);
 	}
 
-	void AutoJoint::setPart1(PartInstance* value)
+	void JointInstance::setPart1(PartInstance* value)
 	{
 		setPart(1, value);
 		raisePropertyChanged(prop_Part1);

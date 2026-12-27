@@ -20,7 +20,7 @@ namespace RBX
 
 	// 00668ea0 (registry func_00668ea0; declared INFERRED in AppUnit668/TreeStage.h): walks p's joints
 	// (getFirstJoint 005e7b90 / getNextJoint 005e7ba0) for the active one (+0x24) whose top primitive
-	// (getTopPrimitive 005e7490) is p, records it as the lightest when none is recorded yet or
+	// (downstreamPrimitive 005e7490) is p, records it as the lightest when none is recorded yet or
 	// lighterJoint(lightest, j) holds (00668ef7: the recorded joint is the first argument), and returns the joint's
 	// other primitive; NULL when no such joint exists.
 	Primitive* TreeStage::ascend(int side, Primitive* p, Joint*& lightest, int& lightestSide)
@@ -32,7 +32,7 @@ namespace RBX
 				// 00668eba: the other primitive is a conditional expression (prim0 kept in eax, moved to ebx on
 				// the non-matching path), and p is the left operand of the top compare (00668ed1: cmp edi, eax).
 				Primitive* other = (p == j->getPrimitive(0)) ? j->getPrimitive(1) : j->getPrimitive(0);
-				if (p == getTopPrimitive(j))
+				if (p == Primitive::downstreamPrimitive(j))
 				{
 					if (!lightest || JointSort::lighterJoint(lightest, j))
 					{
@@ -262,7 +262,7 @@ namespace RBX
 				if (p == other)
 					other = j->getPrimitive(1);
 				Primitive* value = other;
-				if (other == getTopPrimitive(j))
+				if (other == Primitive::downstreamPrimitive(j))
 				{
 					out->insert(value);
 					collectTopJoints(other, out);
@@ -519,7 +519,7 @@ namespace RBX
 		}
 	}
 
-	// 00669c70: getTopPrimitive 005e7490 is called before lightestOther is zeroed (00669c9a..00669caa), so the top
+	// 00669c70: downstreamPrimitive 005e7490 is called before lightestOther is zeroed (00669c9a..00669caa), so the top
 	// primitive is a named local ahead of it; findLightestDownstream 006699a0, replaceLightest 00669940, dirty +0x14;
 	// other edges go to 00669710; then IPipelined::removeFromStage 00645840 and 005e86a0.
 	void TreeStage::onEdgeRemoving(Edge* e)
@@ -529,7 +529,7 @@ namespace RBX
 			Joint* j = static_cast<Joint*>(e);
 			if (j->getActive())
 			{
-				Primitive* top = getTopPrimitive(j);
+				Primitive* top = Primitive::downstreamPrimitive(j);
 				Primitive* lightestOther = 0;
 				Joint* lightest = findLightestDownstream(top, lightestOther);
 				replaceLightest(j, lightest, lightestOther);

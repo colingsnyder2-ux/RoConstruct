@@ -141,16 +141,16 @@ namespace RBX
 					if (!request)
 						throw std::runtime_error(G3D::format("HttpOpenRequest failed for %s", url.c_str()));
 					if (additionalHeaders)
-						throwIfFailure(HttpAddRequestHeadersA(request, additionalHeaders,
+						checkHttpResult(HttpAddRequestHeadersA(request, additionalHeaders,
 						                   (int)strlen(additionalHeaders), HTTP_ADDREQ_FLAG_ADD) == TRUE,
 						    "HttpAddRequestHeaders failed");
 					const char* acceptEncodingHeader = "Accept-Encoding: gzip\r\n";
-					throwIfFailure(HttpAddRequestHeadersA(request, acceptEncodingHeader,
+					checkHttpResult(HttpAddRequestHeadersA(request, acceptEncodingHeader,
 					                   (int)strlen(acceptEncodingHeader), HTTP_ADDREQ_FLAG_ADD) == TRUE,
 					    "HttpAddRequestHeaders failed");
 					boost::iostreams::gzip_params gzipParams(boost::iostreams::zlib::default_compression);
 					if (!isPost)
-						throwIfFailure(HttpSendRequestA(request, NULL, 0, NULL, 0) == TRUE, "HttpSendRequest failed");
+						checkHttpResult(HttpSendRequestA(request, NULL, 0, NULL, 0) == TRUE, "HttpSendRequest failed");
 					else
 					{
 						std::string uploadData;
@@ -160,7 +160,7 @@ namespace RBX
 							if (compressData)
 							{
 								std::string contentEncodingHeader = "Content-Encoding: gzip\r\n";
-								throwIfFailure(HttpAddRequestHeadersA(request, contentEncodingHeader.c_str(),
+								checkHttpResult(HttpAddRequestHeadersA(request, contentEncodingHeader.c_str(),
 								                   (int)contentEncodingHeader.size(), HTTP_ADDREQ_FLAG_ADD) == TRUE,
 								    "HttpAddRequestHeaders failed");
 								out.push(boost::iostreams::basic_gzip_compressor<>(gzipParams));
@@ -179,22 +179,22 @@ namespace RBX
 						if (length > 10000)
 						{
 							std::string sizeHeader = G3D::format("Roblox-Content-Size: %d\r\n", length);
-							throwIfFailure(HttpAddRequestHeadersA(request, sizeHeader.c_str(), (int)sizeHeader.size(),
+							checkHttpResult(HttpAddRequestHeadersA(request, sizeHeader.c_str(), (int)sizeHeader.size(),
 							                   HTTP_ADDREQ_FLAG_ADD) == TRUE,
 							    "HttpAddRequestHeaders failed");
 							std::string firstHeader = G3D::format("Roblox-Content-First: %d\r\n", uploadData[0]);
-							throwIfFailure(HttpAddRequestHeadersA(request, firstHeader.c_str(), (int)firstHeader.size(),
+							checkHttpResult(HttpAddRequestHeadersA(request, firstHeader.c_str(), (int)firstHeader.size(),
 							                   HTTP_ADDREQ_FLAG_ADD) == TRUE,
 							    "HttpAddRequestHeaders failed");
 							std::string lastHeader =
 							    G3D::format("Roblox-Content-Last: %d\r\n", uploadData.c_str()[length - 1]);
-							throwIfFailure(HttpAddRequestHeadersA(request, lastHeader.c_str(), (int)lastHeader.size(),
+							checkHttpResult(HttpAddRequestHeadersA(request, lastHeader.c_str(), (int)lastHeader.size(),
 							                   HTTP_ADDREQ_FLAG_ADD) == TRUE,
 							    "HttpAddRequestHeaders failed");
 							boost::scoped_ptr<MD5Hasher> hasher(MD5Hasher::create());
 							hasher->addData(uploadData);
 							std::string hashHeader = G3D::format("Roblox-Content-Hash: %s\r\n", hasher->c_str());
-							throwIfFailure(HttpAddRequestHeadersA(request, hashHeader.c_str(), (int)hashHeader.size(),
+							checkHttpResult(HttpAddRequestHeadersA(request, hashHeader.c_str(), (int)hashHeader.size(),
 							                   HTTP_ADDREQ_FLAG_ADD) == TRUE,
 							    "HttpAddRequestHeaders failed");
 						}
@@ -209,7 +209,7 @@ namespace RBX
 						try
 						{
 							DWORD written;
-							throwIfFailure(InternetWriteFile(request, uploadData.c_str(), length, &written) == TRUE,
+							checkHttpResult(InternetWriteFile(request, uploadData.c_str(), length, &written) == TRUE,
 							    "InternetWriteFile failed");
 							if (written != length)
 								throw std::runtime_error("Failed to upload content");
@@ -219,11 +219,11 @@ namespace RBX
 							HttpEndRequestA(request, NULL, 0, 0);
 							throw;
 						}
-						throwIfFailure(HttpEndRequestA(request, NULL, 0, 0) == TRUE, "HttpEndRequest failed");
+						checkHttpResult(HttpEndRequestA(request, NULL, 0, 0) == TRUE, "HttpEndRequest failed");
 					}
 					{
 						DWORD length = sizeof(status);
-						throwIfFailure(HttpQueryInfoA(request, HTTP_QUERY_STATUS_CODE | HTTP_QUERY_FLAG_NUMBER, &status,
+						checkHttpResult(HttpQueryInfoA(request, HTTP_QUERY_STATUS_CODE | HTTP_QUERY_FLAG_NUMBER, &status,
 						                   &length, NULL) == TRUE,
 						    "HttpQueryInfo failed");
 					}

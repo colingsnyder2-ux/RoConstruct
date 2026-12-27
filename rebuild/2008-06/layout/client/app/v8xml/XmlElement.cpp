@@ -225,6 +225,12 @@ XmlAttribute* XmlElement::findAttribute(const RBX::Name& name)
 	return NULL;
 }
 
+template<>
+bool XmlNameValuePair::isValueType<std::string>() const
+{
+	return valueType == STRING;
+}
+
 // 0057c1f0
 template<>
 bool XmlNameValuePair::isValueType<RBX::ContentId>() const

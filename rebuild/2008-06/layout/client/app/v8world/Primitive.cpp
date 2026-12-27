@@ -258,95 +258,18 @@ namespace RBX
 	}
 }
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#include "v8kernel/Connector2008.h"
-#include "v8kernel/Kernel2008.h"
 #include "v8kernel/Constants.h"
 #include "v8world/Ball2008.h"
 #include "v8world/Block2008.h"
 
 namespace RBX
 {
-	bool BallBlockContact::computeIsColliding(float overlapIgnored)
+	void Primitive::setSurfaceType(NormalId index, SurfaceType value)
 	{
-		int onBorder;
-		G3D::Vector3int16 clip;
-		G3D::Vector3 projectionInBlock;
-		return computeIsColliding(onBorder, clip, projectionInBlock, overlapIgnored);
+		if (surfaceType[index] != value)
+			surfaceType[index] = value;
 	}
 
-	void Contact::onPrimitiveContactParametersChanged()
-	{
-		Primitive* prim0 = getPrimitive(0);
-		Primitive* prim1 = getPrimitive(1);
-
-		kFriction = std::min(prim0->getFriction(), prim1->getFriction());
-		float elasticity = std::min(prim0->getElasticity(), prim1->getElasticity());
-
-		jointK = std::min(prim0->getJointK(), prim1->getJointK());
-		elasticJointK = Constants::getElasticMultiplier(elasticity) * jointK;
-	}
-
-	int Contact::contactPairMatches;    // 0097b880 (++ by BlockBlockContact 00607d3b)
-	int Contact::contactPairMisses;     // 0097b884 (++ by 00607d07)
-	int Contact::contactFeatureMatches; // 0097b888 (++ by 00607588)
-	int Contact::contactFeatureMisses;  // 0097b88c (++ by 00607548)
-
-	float Contact::contactPairHitRatio()
-	{
-		int sum = contactPairMatches + contactPairMisses;
-		if (sum == 0)
-			return -1.0f;
-		else
-			return (float)contactPairMatches / sum;
-	}
-
-	ContactConnector* Contact::createConnector(Body* b0, Body* b1)
-	{
-		ContactConnector* answer = new ContactConnector(jointK, elasticJointK, kFriction);
-		answer->setBody(0, b0);
-		answer->setBody(1, b1);
-		getKernel()->insertConnector(answer);
-		return answer;
-	}
-
-	bool Contact::step(int uiStepId)
-	{
-		bool result = stepContact();
-		if (result)
-		{
-			if (lastContactStep == -1)
-				Primitive::onNewTouch(getPrimitive(0), getPrimitive(1));
-			lastContactStep = uiStepId;
-		}
-		else if (lastContactStep < uiStepId)
-		{
-			lastContactStep = -1;
-		}
-		return result;
-	}
-
-	bool Contact::computeIsAdjacent(float spaceAllowed)
-	{
-		if (computeIsColliding(spaceAllowed))
-			return false;
-		else
-			return computeIsColliding(-spaceAllowed);
-	}
-}
-
-void RBX::Primitive::setSurfaceType(RBX::NormalId index, RBX::SurfaceType value)
-{
-	if (surfaceType[index] != value)
-		surfaceType[index] = value;
-}
-
-#define NATIVE_CLUMP_DECL
-
-#define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h
-
-namespace RBX
-{
 	Edge* Primitive::getNextEdge(Edge* prev) const
 	{
 		if (prev->getEdgeType() == Edge::JOINT)
@@ -363,44 +286,24 @@ namespace RBX
 			return i < contacts.edges.size() ? contacts.edges[i] : NULL;
 		}
 	}
-}
 
-struct S_func_005e7440
-{
-	char pad0[8];
-	int m_x;
-	int* f();
-};
+	const Guid& Primitive::getGuid() const
+	{
+		return guid;
+	}
 
-int* S_func_005e7440::f()
-{
-	return &m_x;
-}
-
-namespace RBX
-{
 	// 005e7ae0 (INFERRED name, see Primitive2008.h): joints.edges[i] (data at +0x38), cast to Joint.
 	Joint* Primitive::getJoint(int i) const
 	{
 		return rbx_static_cast<Joint*>(joints.edges[i]);
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	// 005e7bd0: contacts.edges (+0x18 + 0x4: data +0x1c, size +0x20), first element or NULL.
 	Contact* Primitive::getFirstContact()
 	{
 		return contacts.edges.size() > 0 ? static_cast<Contact*>(contacts.edges[0]) : NULL;
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	// 005e7580: geometry (+0x9c) slot 2 (getGeometryType) == GEOMETRY_BALL, Constants::getJointK 00649730 with the
 	// grid size at geometry +0x4.
 	float Primitive::computeJointK() const
@@ -421,12 +324,7 @@ namespace RBX
 			return Geometry::nullGeometry();
 		}
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	// INFERRED: file-local helper. Awake test of the assembly via the clump (+0x24) and SleepInfo (+0x18): AWAKE 3, RECURSIVE_WAKE_PENDING 1, WAKE_PENDING 2 in that order (005e74e3, same as 0064bc60).
 	static inline bool clumpIsMoving(Clump* clump)
 	{
@@ -470,12 +368,10 @@ namespace RBX
 	// 005e7c10 (`ret 4`; callers getFirstRigid 005e7c80 and getNextRigid 005e7ca0): the first rigid joint (weld / snap) from
 	// `start` on, walking the joint edges with getNextJoint (inline: edge index + 1 against joints.edges.size()).
 
-#ifdef PRIMITIVE_HEADER_DECLARES_GETFIRSTRIGID
 	RigidJoint* Primitive::getFirstRigid()
 	{
 		return getFirstRigidAt(joints.edges.size() > 0 ? joints.edges[0] : NULL);
 	}
-#endif
 
 	// 005e7ce0 (74 B, cdecl; declared INFERRED in Primitive2008.h): the joint twin
 	// of getContact 005e7d30 below (same shape on joints: size +0x3c, otherPrimitives data +0x44, edges data +0x38).
@@ -495,38 +391,17 @@ namespace RBX
 }
 
 #undef _RELEASEASSERT
-#define NATIVE_CLUMP_DECL
-
-// 005e6040
-
-void __cdecl update(struct Body* a, struct Joint* j, struct Body* c)
-{
-	RBX::Primitive* parentPrim = reinterpret_cast<RBX::Primitive*>(a);
-	RBX::Primitive* childPrim = reinterpret_cast<RBX::Primitive*>(c);
-	RBX::RigidJoint* joint = reinterpret_cast<RBX::RigidJoint*>(j);
-	childPrim->getBody()->setMeInParent(joint->getChildInParent(parentPrim, childPrim));
-}
-
-// INFERRED: sub_005e7490 (placeholder name for 005e7490)
-
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
 namespace RBX
 {
-	Primitive* sub_005e7490(Edge* edge)
+	Primitive* Primitive::downstreamPrimitive(Joint* joint)
 	{
-		Primitive* result = edge->getPrimitive(0);
-		Primitive* other = edge->getPrimitive(1);
+		Primitive* result = joint->getPrimitive(0);
+		Primitive* other = joint->getPrimitive(1);
 		if (other && result->getBody()->getParent() != other->getBody())
 			result = other;
 		return result;
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	EdgeList::~EdgeList() {}
 	float Primitive::getRadius() const { return geometry->getRadius(); }
 }
@@ -693,12 +568,7 @@ namespace RBX
 	{
 		return static_cast<Contact*>(contacts.edges[i]);
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	void Primitive::setSurfaceData(NormalId id, const SurfaceData& newSurfaceData)
 	{
 		if (!surfaceData[id] && newSurfaceData.isEmpty())
@@ -720,12 +590,7 @@ namespace RBX
 
 		*surfaceData[id] = newSurfaceData;
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	// 005e7450: Guid::assign(Data) 005a8200 on guid +0x8 (Data passed by value), then guidSetExternally +0x10.
 
 	// 005e7550: clump +0x5c.

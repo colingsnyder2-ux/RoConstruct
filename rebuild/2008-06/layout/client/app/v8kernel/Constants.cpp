@@ -215,6 +215,11 @@ namespace RBX
 		return 1.0f / 240.0f;
 	}
 
+	const int Constants::worldStepsPerUiStep()
+	{
+		return 8;
+	}
+
 	const int Constants::worldStepsPerSec()
 	{
 		return 240;

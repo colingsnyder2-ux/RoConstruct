@@ -274,7 +274,6 @@ template void RBX::Name::callDoDeclare<RBX::sRotateP>();
 
 // 005e1560: explicit instantiation of the class the body at 005e1560 stores the vftable of (RTTI identity)
 
-template void RBX::Name::callDoDeclare<RBX::sAutoJoint>();
 template void RBX::Name::callDoDeclare<RBX::sBackpack>();
 template void RBX::Name::callDoDeclare<RBX::sBackpack>();
 template void RBX::Name::callDoDeclare<RBX::sBackpackItem>();

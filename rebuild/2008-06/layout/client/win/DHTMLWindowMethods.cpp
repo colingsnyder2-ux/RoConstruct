@@ -303,9 +303,6 @@ namespace RBX
 	extern const char sServiceProvider[] = "ServiceProvider"; // 0082f7d8
 }
 
-// INFERRED: sAutoJoint has no string of its own: the exe has no AutoJoint RTTI and both names resolve to 0083e030
-#pragma comment(linker, "/alternatename:?sAutoJoint@RBX@@3QBDB=?sJointInstance@RBX@@3QBDB")
-
 extern char sStockSound[];
 char sStockSound[] = "StockSound"; // 0094d304
 extern const float toleranceScale;

@@ -779,13 +779,6 @@ namespace RBX
 		}
 	}
 
-	// INFERRED: newJoint returns shared_ptr<JointInstance> here while the target calls the AutoJoint setters
-	// on the same pointers; a no-op downcast (AutoJoint base at offset 0) keeps the limb pointers in registers.
-	static inline AutoJoint* asAutoJoint(const boost::shared_ptr<JointInstance>& joint)
-	{
-		return static_cast<AutoJoint*>(joint.get());
-	}
-
 	// ModelInstance) while this header declares it out of line: the inline test below copies that body (INFERRED).
 	void Humanoid::buildJoints()
 	{
@@ -815,17 +808,17 @@ namespace RBX
 		leftHip->setName("Left Hip");
 		neck->setName("Neck");
 
-		asAutoJoint(rightShoulder)->setPart0(torso);
-		asAutoJoint(leftShoulder)->setPart0(torso);
-		asAutoJoint(rightHip)->setPart0(torso);
-		asAutoJoint(leftHip)->setPart0(torso);
-		asAutoJoint(neck)->setPart0(torso);
+		rightShoulder->setPart0(torso);
+		leftShoulder->setPart0(torso);
+		rightHip->setPart0(torso);
+		leftHip->setPart0(torso);
+		neck->setPart0(torso);
 
-		asAutoJoint(rightShoulder)->setPart1(rightArm);
-		asAutoJoint(leftShoulder)->setPart1(leftArm);
-		asAutoJoint(rightHip)->setPart1(rightLeg);
-		asAutoJoint(leftHip)->setPart1(leftLeg);
-		asAutoJoint(neck)->setPart1(head);
+		rightShoulder->setPart1(rightArm);
+		leftShoulder->setPart1(leftArm);
+		rightHip->setPart1(rightLeg);
+		leftHip->setPart1(leftLeg);
+		neck->setPart1(head);
 
 		G3D::Matrix3 xPos = normalIdToMatrix3(NORM_X);
 		G3D::Matrix3 xNeg = normalIdToMatrix3(NORM_X_NEG);
@@ -843,17 +836,17 @@ namespace RBX
 		G3D::CoordinateFrame leftLegP(xNeg, G3D::Vector3(-0.5f, 1.0f, 0.0f));
 		G3D::CoordinateFrame headP(yPos, G3D::Vector3(0.0f, -0.5f, 0.0f));
 
-		asAutoJoint(rightShoulder)->setC0(rightShoulderP);
-		asAutoJoint(leftShoulder)->setC0(leftShoulderP);
-		asAutoJoint(rightHip)->setC0(rightHipP);
-		asAutoJoint(leftHip)->setC0(leftHipP);
-		asAutoJoint(neck)->setC0(neckP);
+		rightShoulder->setC0(rightShoulderP);
+		leftShoulder->setC0(leftShoulderP);
+		rightHip->setC0(rightHipP);
+		leftHip->setC0(leftHipP);
+		neck->setC0(neckP);
 
-		asAutoJoint(rightShoulder)->setC1(rightArmP);
-		asAutoJoint(leftShoulder)->setC1(leftArmP);
-		asAutoJoint(rightHip)->setC1(rightLegP);
-		asAutoJoint(leftHip)->setC1(leftLegP);
-		asAutoJoint(neck)->setC1(headP);
+		rightShoulder->setC1(rightArmP);
+		leftShoulder->setC1(leftArmP);
+		rightHip->setC1(rightLegP);
+		leftHip->setC1(leftLegP);
+		neck->setC1(headP);
 
 		rightShoulder->setParent(torso);
 		leftShoulder->setParent(torso);

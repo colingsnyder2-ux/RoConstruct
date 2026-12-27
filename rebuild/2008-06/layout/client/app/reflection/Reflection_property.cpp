@@ -369,10 +369,7 @@ namespace RBX
 		template void RefPropDescriptor<ObjectValue, Instance>::setRefValue(DescribedBase*, DescribedBase*) const;
 		template void RefPropDescriptor<Workspace, Camera>::setRefValue(DescribedBase*, DescribedBase*) const;
 
-		// Tier-2 startup rows (out/one-build/startup-priority.json): the property tables' vtables (Player/Rocket/VelocityMotor/AutoJoint
-		// layout units, `template class` only) reference these virtuals; no unit defines the bodies.
 #define RBX_REF_ALL(C, R) 	RBX_REF_COMMON(C, R) 	template void RefPropDescriptor<C, R>::setRefValue(DescribedBase*, DescribedBase*) const;
-		RBX_REF_ALL(AutoJoint, PartInstance)
 		RBX_REF_ALL(Rocket, PartInstance)
 		RBX_REF_ALL(VelocityMotor, Hole)
 		RBX_REF_ALL(Network::Player, ModelInstance)

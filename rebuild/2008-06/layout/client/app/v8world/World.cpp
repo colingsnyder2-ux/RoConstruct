@@ -488,6 +488,11 @@ namespace RBX
 		return *jointStage->getKernel();
 	}
 
+	const Kernel& World::getKernel() const
+	{
+		return *jointStage->getKernel();
+	}
+
 	int World::getMetric(IWorldStage::MetricType metricType) const
 	{
 		return jointStage->getMetric(metricType);
@@ -606,6 +611,11 @@ void World::insertContact(Contact* c)
 
 	// 005e93e0: IStage::findStage walk for SLEEP_STAGE 5
 	SleepStage* World::getSleepStage()
+	{
+		return rbx_static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE));
+	}
+
+	const SleepStage* World::getSleepStage() const
 	{
 		return rbx_static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE));
 	}

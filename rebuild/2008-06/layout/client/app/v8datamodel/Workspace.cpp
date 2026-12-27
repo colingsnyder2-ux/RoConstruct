@@ -5,6 +5,9 @@
 #include "v8datamodel/DataModel.h"
 #include "StandardVerbs.h"
 #include "tool/ModelTools.h"
+#include "v8world/SleepStage.h"
+#include "v8kernel/Kernel.h"
+#include <boost/bind.hpp>
 #include "v8datamodel/ToolsPart.h"
 #include "tool/SurfaceTools.h"
 #include "tool/BasicMouseTools.h"
@@ -1139,3 +1142,60 @@ namespace RBX
 	template PhysicsService* ServiceProvider::create<PhysicsService>() const;
 }
 template class boost::shared_ptr<RBX::JointsService>;
+
+namespace RBX
+{
+	double statsFPS(Profiling::CodeProfiler*);
+
+	WorkspaceStatsItem::WorkspaceStatsItem(
+	    const Workspace* workspace, const World* world, const RunService* runService)
+	{
+		setName("Workspace");
+		createChildItem<double>("FPS", boost::bind(&statsFPS, workspace->profileWorkspaceStep.get()));
+		createChildItem<float>("Environment Speed %", boost::bind(&World::getThrottlePercentage, world));
+		createChildItem<double>("Physics CPU %", boost::bind(&RunService::getPhysicsCpuPercent, runService));
+		createChildItem<double>("Render CPU %", boost::bind(&RunService::getRenderCpuPercent, runService));
+		createChildItem<double>("Ui CPU %", boost::bind(&RunService::getUiCpuPercent, runService));
+		createChildItem<double>("Idle CPU %", boost::bind(&RunService::getIdleCpuPercent, runService));
+		Stats::Item* pDataModelStep =
+		    createBoundChildItem(*workspace->profileWorkspaceStep);
+		Stats::Item* pWorkspaceStep =
+		    pDataModelStep->createBoundChildItem(*workspace->profileWorkspaceStepInner);
+		Stats::Item* pWorldStep =
+		    pWorkspaceStep->createBoundChildItem(*world->profilingWorldStep);
+		pWorldStep->createBoundChildItem(*world->profilingAssemblyStep);
+		pWorldStep->createBoundChildItem(*world->profilingUiStep);
+		pWorldStep->createBoundChildItem(*world->profilingBroadphase);
+		pWorldStep->createBoundChildItem(*world->getSleepStage()->profilingWake);
+		pWorldStep->createBoundChildItem(*world->getSleepStage()->profilingCollision);
+		pWorldStep->createBoundChildItem(*world->getSleepStage()->profilingSleep);
+		pWorldStep->createBoundChildItem(*world->getKernel().profilingKernel);
+		pDataModelStep->createBoundChildItem(*workspace->profileWorkspaceAssemble);
+		pDataModelStep->createBoundChildItem(*workspace->profileRunServiceStepped);
+		pDataModelStep->createBoundChildItem(*workspace->profileRunServiceHeartbeat);
+		Stats::Item* w = createChildItem("World");
+		w->createChildItem<int>("Primitives", boost::bind(&World::getNumPrimitives, world));
+		w->createChildItem<int>("Joints", boost::bind(&World::getNumJoints, world));
+		w->createChildItem<int>("Contacts", boost::bind(&World::getNumContacts, world));
+		Stats::Item* contacts = createChildItem("Contacts");
+		contacts->createChildItem<int>("CtctStageCtcts", boost::bind(&World::getMetric, world, IWorldStage::NUM_CONTACTSTAGE_CONTACTS));
+		contacts->createChildItem<int>("SteppingCtcts", boost::bind(&World::getMetric, world, IWorldStage::NUM_STEPPING_CONTACTS));
+		contacts->createChildItem<int>("TouchingCtcts", boost::bind(&World::getMetric, world, IWorldStage::NUM_TOUCHING_CONTACTS));
+		contacts->createChildItem<int>("MaxTreeDepth", boost::bind(&World::getMetric, world, IWorldStage::MAX_TREE_DEPTH));
+		contacts->createChildItem<int>("# link(p)", boost::bind(&World::getNumLinkCalls, world));
+		contacts->createChildItem<int>("Hash Nodes Out", boost::bind(&World::getNumHashNodes, world));
+		contacts->createChildItem<int>("Max Bucket Size", boost::bind(&World::getMaxBucketSize, world));
+		Stats::Item* kernelItem = createChildItem("Kernel");
+		const Kernel* kernel = &world->getKernel();
+		kernelItem->createChildItem<int>("SolverIterations", boost::bind(&Kernel::solverIterations, kernel));
+		kernelItem->createChildItem<int>("MatrixSize", boost::bind(&Kernel::matrixSize, kernel));
+		kernelItem->createChildItem<int>("Bodies", boost::bind(&Kernel::numBodies, kernel));
+		kernelItem->createChildItem<int>("Constraints", boost::bind(&Kernel::numConnectors, kernel));
+		kernelItem->createChildItem<int>("Points", boost::bind(&Kernel::numPoints, kernel));
+		Stats::Item* file = createChildItem("File Operations");
+		file->createChildItem<double>("Total Load Time", boost::bind(&Workspace::getTotalLoadTime, workspace));
+		file->createChildItem<double>("SyncHttpGet Time", boost::bind(&Workspace::getSyncHttpGetTime, workspace));
+		file->createChildItem<double>("XML Load Time", boost::bind(&Workspace::getXmlLoadTime, workspace));
+		file->createChildItem<double>("Join All Time", boost::bind(&Workspace::getJoinAllTime, workspace));
+	}
+}

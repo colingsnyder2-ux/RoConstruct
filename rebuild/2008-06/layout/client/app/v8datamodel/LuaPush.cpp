@@ -1,8 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "LuaBridge2008/LuaArguments2008.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
-#include "v8datamodel/JointInstance.h"
-#include "v8datamodel/Value.h"
 #include "script/ThreadRef.h"
 
 namespace RBX
@@ -113,34 +111,4 @@ namespace RBX
 			return 0;
 		}
 	} // namespace Lua
-
-	static Reflection::RefPropDescriptor<JointInstance, PartInstance> prop_Joint_Part0(
-	    "Part0", "Data", &JointInstance::getPart0, &JointInstance::setPart0, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::RefPropDescriptor<JointInstance, PartInstance> prop_Joint_Part1(
-	    "Part1", "Data", &JointInstance::getPart1, &JointInstance::setPart1, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<JointInstance, G3D::CoordinateFrame> prop_Joint_C0(
-	    "C0", "Data", &JointInstance::getC0, &JointInstance::setC0, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<JointInstance, G3D::CoordinateFrame> prop_Joint_C1(
-	    "C1", "Data", &JointInstance::getC1, &JointInstance::setC1, Reflection::PropertyDescriptor::STANDARD);
-
-	// INFERRED: Value.cpp omitted DoubleValue ("NumberValue") desc_Value static initializer
-	Reflection::BoundProp<double, 1> DoubleValue::desc_Value(
-	    "Value", "Data", &DoubleValue::value, Reflection::PropertyDescriptor::STANDARD);
-}
-
-// INFERRED: fixes main-cycle startup crash in EnumPropDescriptor<NetworkSettings, PhysicsReceiveMethod>::readValue+0x3a
-template<>
-bool XmlNameValuePair::isValueType<std::string>() const
-{
-	return valueType == STRING;
-}
-
-namespace RBX
-{
-	// INFERRED: missing getClassName() vtable slots (0x0 in dev-lua161v)
-	template<>
-	const Name& NonFactoryProduct<Instance, sJointInstance>::getClassName() const
-	{
-		return Name::declare<sJointInstance>();
-	}
 }

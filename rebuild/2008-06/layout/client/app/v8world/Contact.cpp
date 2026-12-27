@@ -5,6 +5,7 @@
 #include "v8world/Block2008.h"
 #include "leaves2008/BlockBlockContact2008.h"
 #include "v8kernel/Kernel2008.h"
+#include "v8kernel/Constants.h"
 
 namespace RBX
 {
@@ -20,12 +21,7 @@ namespace RBX
 	{
 		return static_cast<Block*>(blockPrim()->getGeometry());
 	}
-}
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
-namespace RBX
-{
 	inline Block* BlockBlockContact::block(int i)
 	{
 		return static_cast<Block*>(getPrimitive(i)->getGeometry());
@@ -367,12 +363,7 @@ namespace RBX
 		updateConnectors();
 		return separation <= 0.0f;
 	}
-}
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
-namespace RBX
-{
 	// own).
 	inline Ball* BallBallContact::ball(int i)
 	{
@@ -443,19 +434,81 @@ namespace RBX
 		forceMagLast = 0;
 	}
 
-	float Contact::contactFeatureHitRatio()
+	bool BallBlockContact::computeIsColliding(float overlapIgnored)
+	{
+		int onBorder;
+		G3D::Vector3int16 clip;
+		G3D::Vector3 projectionInBlock;
+		return computeIsColliding(onBorder, clip, projectionInBlock, overlapIgnored);
+	}
+
+	void Contact::onPrimitiveContactParametersChanged()
+	{
+		Primitive* prim0 = getPrimitive(0);
+		Primitive* prim1 = getPrimitive(1);
+
+		kFriction = std::min(prim0->getFriction(), prim1->getFriction());
+		float elasticity = std::min(prim0->getElasticity(), prim1->getElasticity());
+
+		jointK = std::min(prim0->getJointK(), prim1->getJointK());
+		elasticJointK = Constants::getElasticMultiplier(elasticity) * jointK;
+	}
+
+	int Contact::contactPairMatches;    // 0097b880 (++ by BlockBlockContact 00607d3b)
+	int Contact::contactPairMisses;     // 0097b884 (++ by 00607d07)
+	int Contact::contactFeatureMatches; // 0097b888 (++ by 00607588)
+	int Contact::contactFeatureMisses;  // 0097b88c (++ by 00607548)
+
+	float BlockBlockContact::contactPairHitRatio()
+	{
+		int sum = contactPairMatches + contactPairMisses;
+		if (sum == 0)
+			return -1.0f;
+		else
+			return (float)contactPairMatches / sum;
+	}
+
+	float BlockBlockContact::contactFeatureHitRatio()
 	{
 		int n = contactFeatureMatches + contactFeatureMisses;
 		if (n == 0)
 			return -1.0f;
 		return (float)contactFeatureMatches / n;
 	}
-}
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
+	ContactConnector* Contact::createConnector(Body* b0, Body* b1)
+	{
+		ContactConnector* answer = new ContactConnector(jointK, elasticJointK, kFriction);
+		answer->setBody(0, b0);
+		answer->setBody(1, b1);
+		getKernel()->insertConnector(answer);
+		return answer;
+	}
 
-namespace RBX
-{
+	bool Contact::step(int uiStepId)
+	{
+		bool result = stepContact();
+		if (result)
+		{
+			if (lastContactStep == -1)
+				Primitive::onNewTouch(getPrimitive(0), getPrimitive(1));
+			lastContactStep = uiStepId;
+		}
+		else if (lastContactStep < uiStepId)
+		{
+			lastContactStep = -1;
+		}
+		return result;
+	}
+
+	bool Contact::computeIsAdjacent(float spaceAllowed)
+	{
+		if (computeIsColliding(spaceAllowed))
+			return false;
+		else
+			return computeIsColliding(-spaceAllowed);
+	}
+
 	// their own).
 
 	bool BallBlockContact::computeIsColliding(
@@ -519,12 +572,7 @@ namespace RBX
 
 		return false;
 	}
-}
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
-namespace RBX
-{
 	void BlockBlockContact::loadGeoPairPointPlane(
 	    int pointBody, int planeBody, int pointID, NormalId pointFaceID, NormalId planeFaceID)
 	{

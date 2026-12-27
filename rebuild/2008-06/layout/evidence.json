@@ -13215,7 +13215,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/wsstep /I{headers}/variants/mfc-noinline-pcxstr"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/wsstep /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/boost-function-pod-vtable"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_n254_client_app_v8datamodel_Workspace.cpp",
@@ -16722,21 +16722,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/WorkspaceStatsNativeUnit.cpp": {
-  "source": "rebuild/2008-06/native-classes/WorkspaceStatsNativeUnit.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable",
-     "// WorkspaceStatsItem ctor 005a5c90 on the real native headers (v8tree/Instance.h, v8datamodel/Stats.h Stats::Item). Receiver views below are never-allocated pointer targets (no real Workspace/World/RunService getter declarations exist yet)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Sky.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/sky /I{headers}/../../../tools/libs/g3d-6.09/source/include"
@@ -18874,25 +18859,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/DeleterCall.cpp": {
-  "source": "rebuild/2008-06/native-classes/DisposeFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/dispose-shadow"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// DisposeFix2008: server-exact sp_counted_impl_pd<ArrowButton*, Creatable<Instance>::Deleter>::dispose",
-     "// (2008-06 0048ee50, 100% masked). Minimal TU: Deleter::operator() defined in-unit (Instance::predelete +",
-     "// delete, FamA form) under the dispose-shadow Instance.h, then explicit dispose instantiation, so the",
-     "// deleter inlines as in the original. Winner copies in CreatableSharedCount/ArrowPanel TUs (which only",
-     "// declare the deleter) are renamed away in the n50 swap copies.",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/dispose-shadow"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/FactoryProductLocalBackpackItem.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit578_2008Creators.cpp",
   "build": {
@@ -19418,21 +19384,6 @@
      "// RTTI tables8270c8/827088/8270a8 prove the native three-level hierarchy.",
      "// Native AtomicInt32 imports and weak-list invalidation account for every cleanup call.",
      "// Remaining local storage/FP differences are retained as partial, not exact."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/rbxview/RegionRendererRender.cpp": {
-  "source": "rebuild/2008-06/native-classes/RegionRendererRect2D_00608890.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
-     "// STOPGAP-derived from server-exact unit roc_espclaude_4bb330cc49725021.cpp: regions are G3D::Rect2D (not Vector4), local Adorn stub so symbol is ?render@RegionRenderer@@QAEXPAVAdorn@@@Z."
     ]
    }
   ]
@@ -20968,6 +20919,16 @@
  "rebuild/2008-06/layout/client/app/gui/GuiBuilder.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/util/Region2.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/win/SDLKeys.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/uievent-native"
   }
  }
 }

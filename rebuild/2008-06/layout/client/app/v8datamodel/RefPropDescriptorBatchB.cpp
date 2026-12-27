@@ -38,7 +38,6 @@ namespace RBX
 #define INSTANTIATE(C, R)                                                                                              \
 	template DescribedBase* RefPropDescriptor<C, R>::getRefValue(const DescribedBase*) const;                          \
 	template void RefPropDescriptor<C, R>::assignIDREF(DescribedBase*, const InstanceHandle&) const;
-		INSTANTIATE(AutoJoint, PartInstance)
 		INSTANTIATE(Camera, Instance)
 		INSTANTIATE(Humanoid, PartInstance)
 		INSTANTIATE(ModelInstance, PartInstance)

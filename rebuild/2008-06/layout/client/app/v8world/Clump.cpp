@@ -217,6 +217,11 @@ namespace RBX
 		return Guid::compare(&a0->getRootPrimitive()->getGuid(), &a1->getRootPrimitive()->getGuid()) == -1;
 	}
 
+	void Clump::updateRigidChild(Primitive* parent, Joint* j, Primitive* child)
+	{
+		child->getBody()->setMeInParent(static_cast<RigidJoint*>(j)->getChildInParent(parent, child));
+	}
+
 	Joint* Clump::getJointToParent(Primitive* p)
 	{
 		Joint* joint = p->getFirstJoint();

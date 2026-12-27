@@ -53,31 +53,31 @@ namespace RBX
 	}
 }
 
-static RBX::Reflection::PropDescriptor<RBX::AutoJoint, G3D::CoordinateFrame> prop_C1(
-    "C1", "Data", &RBX::AutoJoint::getC1, &RBX::AutoJoint::setC1, RBX::Reflection::PropertyDescriptor::STANDARD);
-static RBX::Reflection::PropDescriptor<RBX::AutoJoint, G3D::CoordinateFrame> prop_C0(
-    "C0", "Data", &RBX::AutoJoint::getC0, &RBX::AutoJoint::setC0, RBX::Reflection::PropertyDescriptor::STANDARD);
+static RBX::Reflection::PropDescriptor<RBX::JointInstance, G3D::CoordinateFrame> prop_C1(
+    "C1", "Data", &RBX::JointInstance::getC1, &RBX::JointInstance::setC1, RBX::Reflection::PropertyDescriptor::STANDARD);
+static RBX::Reflection::PropDescriptor<RBX::JointInstance, G3D::CoordinateFrame> prop_C0(
+    "C0", "Data", &RBX::JointInstance::getC0, &RBX::JointInstance::setC0, RBX::Reflection::PropertyDescriptor::STANDARD);
 
 namespace RBX
 {
-	void AutoJoint::setC0(const G3D::CoordinateFrame& value)
+	void JointInstance::setC0(const G3D::CoordinateFrame& value)
 	{
 		joint->setJointCoord(0, value);
 		raisePropertyChanged(prop_C0);
 	}
 
-	void AutoJoint::setC1(const G3D::CoordinateFrame& value)
+	void JointInstance::setC1(const G3D::CoordinateFrame& value)
 	{
 		joint->setJointCoord(1, value);
 		raisePropertyChanged(prop_C1);
 	}
 
-	const G3D::CoordinateFrame& AutoJoint::getC0() const
+	const G3D::CoordinateFrame& JointInstance::getC0() const
 	{
 		return joint->getJointCoord(0);
 	}
 
-	const G3D::CoordinateFrame& AutoJoint::getC1() const
+	const G3D::CoordinateFrame& JointInstance::getC1() const
 	{
 		return joint->getJointCoord(1);
 	}

@@ -1373,29 +1373,6 @@ namespace RBX
 		return !event_Touched.empty(this);
 	}
 
-	double Workspace::getUnknown0x410() const
-	{
-		return unknown0x410;
-	}
-
-	// 005a0100
-	double Workspace::getUnknown0x418() const
-	{
-		return unknown0x418;
-	}
-
-	// 005a0110
-	double Workspace::getUnknown0x420() const
-	{
-		return unknown0x420;
-	}
-
-	// 005a0120
-	double Workspace::getUnknownSum() const
-	{
-		return unknown0x420 + unknown0x418 + unknown0x410;
-	}
-
 // 0048ad70: ServiceProvider::callDoGetClassIndex<RBX::SpawnerService>, a 5-byte jump to 0048a4c0. The functions that pass this thunk to call_once then declare the class name "SpawnerService", the name of RBX::SpawnerService
 
 // 004ac320: forwarding thunk generated from its proven jump target
