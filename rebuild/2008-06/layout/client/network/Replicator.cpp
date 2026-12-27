@@ -997,8 +997,7 @@ namespace RBX
 
 			if (NetworkSettings::singleton().printInstances)
 			{
-				// INFERRED: the target registers the guid (0049bba0) before copying it inline (+8 / +0xc).
-				player->registerGuid();
+				// INFERRED: getGuid registers the guid (0049bba0) before it is copied inline (+8 / +0xc).
 				Guid::Data id;
 				player->getGuid().extract(id);
 

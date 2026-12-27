@@ -111,26 +111,16 @@ void __cdecl f(void* a, void* b)
 
 // boost machinery instantiated for the functor whose typeid the binary names here
 
-struct LaneDummy
-{
-	~LaneDummy();
-	void g();
-};
-
-// Runs a dummy scoped object when the flag is set; callers pass false.
-__forceinline void lane_swallow(bool b)
-{
-	if (b)
-	{
-		LaneDummy d;
-		d.g();
-	}
-}
-
 // Writes an XML tree to a stream with content embedded.
 HRESULT CWorkspace::write(XmlElement* element, std::ostream& stream)
 {
-	lane_swallow(false);
+	// INFERRED: 0046b860 numbers the writer's cleanup 1, not 0, so an object with a destructor came first in code the compiler
+	// dropped, such as a compiled-out check or log line.
+	if (false)
+	{
+		std::string message;
+		message.clear();
+	}
 	TextXmlWriterWithEmbeddedContent writer(
 	    dataModel ? RBX::ServiceProvider::create<RBX::ContentProvider>(dataModel.get()) : 0, stream);
 	writer.serialize(element);

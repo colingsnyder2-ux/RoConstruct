@@ -172,7 +172,9 @@ namespace RBX
 	// Locks the mouse when zoomed into first person and turns the character to match.
 	void ICharacterSubject::onHeartBeat(G3D::CoordinateFrame& cameraGoal, G3D::CoordinateFrame& cameraFocus)
 	{
-		cursorLocked = (cameraGoal.translation - cameraFocus.translation).magnitude() < 2.75f;
+		// INFERRED: the shipped distance (006066e0 region) sums the squares as z, x, y.
+		G3D::Vector3 d = cameraGoal.translation - cameraFocus.translation;
+		cursorLocked = G3D::Vector3(d.z, d.x, d.y).magnitude() < 2.75f;
 
 		Instance* thisInstance = dynamic_cast<Instance*>(this);
 		if (Workspace* workspace = ServiceProvider::find<Workspace>(thisInstance))

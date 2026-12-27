@@ -143,9 +143,8 @@ namespace RBX
 		mutex.Lock();
 		CRect rect;
 		window->GetClientRect(&rect);
-		G3D::Vector2 half((float)rect.Width() * 0.5f, (float)rect.Height() * 0.5f);
-		G3D::Vector2 bias = extendFromZero(lastPosition, 10);
-		G3D::Vector2 result = bias + half;
+		const G3D::Vector2& half = G3D::Vector2((float)rect.Width(), (float)rect.Height()) * 0.5f;
+		G3D::Vector2 result = extendFromZero(lastPosition, 10) + half;
 		mutex.Unlock();
 		return result;
 	}
@@ -261,7 +260,8 @@ namespace RBX
 			case 1:
 			{
 				std::string name(device == keyboard ? "Keyboard " : "Mouse ");
-				StandardOut::singleton()->print(MESSAGE_ERROR, (name + "DI_BUFFEROVERFLOW!\n").c_str());
+				std::string message = name + "DI_BUFFEROVERFLOW!\n";
+				StandardOut::singleton()->print(MESSAGE_ERROR, message.c_str());
 			}
 			break;
 			default:

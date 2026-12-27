@@ -569,8 +569,9 @@ namespace RBX
 
 		G3D::Vector4 Player::getClientSimulateRegion() const
 		{
-			return G3D::Vector4((float)clientSimulateLow.x, (float)clientSimulateLow.y, (float)clientSimulateHigh.x,
-			    (float)clientSimulateHigh.y);
+			const G3D::Vector2 low(clientSimulateLow);
+			const G3D::Vector2 high(clientSimulateHigh);
+			return G3D::Vector4(low.x, low.y, high.x, high.y);
 		}
 
 		// Writes a (low x, low y, high x, high y) region into a pair of replicated properties.
@@ -605,7 +606,7 @@ namespace RBX
 				w += 2.0f;
 				h += 2.0f;
 			}
-			G3D::Vector2 half(w * 0.5f, h * 0.5f);
+			G3D::Vector2 half = G3D::Vector2(w, h) * 0.5f;
 			G3D::Vector2 hi = pos + half;
 			G3D::Vector2 lo = pos - half;
 			G3D::Vector4 r(lo.x, lo.y, hi.x, hi.y);

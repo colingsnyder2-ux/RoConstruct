@@ -29,15 +29,6 @@ namespace
 		item.accumulated = physicsResetValue;
 		item.lastSendStep = 0;
 	}
-
-	// Reports whether a part belongs to the character model.
-	bool isCharacterPart(const boost::shared_ptr<RBX::PartInstance>& part, RBX::ModelInstance* character)
-	{
-		for (RBX::Instance* node = part->getParent(); node; node = node->getParent())
-			if (node == character)
-				return true;
-		return false;
-	}
 }
 
 namespace RBX
@@ -55,31 +46,8 @@ namespace RBX
 			int packets = 0;
 			bool open = false;
 
-			// BROWSER DEVIATION: only a client filters; fail open until its character exists.
-			bool clientPeer = dynamic_cast<Server::ClientProxy*>(replicator) == NULL;
-			ModelInstance* ownedCharacter = NULL;
-			if (clientPeer)
-			{
-				Player* player = replicator->findTargetPlayer();
-				if (!player)
-				{
-					Players* players = ServiceProvider::find<Players>(replicator);
-					if (players)
-						player = players->getLocalPlayer();
-				}
-				if (player)
-					ownedCharacter = player->getCharacter();
-			}
-
 			while (cursor != index.end())
 			{
-				PartItem snapshot(*cursor);
-				if (clientPeer && ownedCharacter && !isCharacterPart(snapshot.part, ownedCharacter))
-				{
-					++cursor;
-					continue;
-				}
-
 				if (!open)
 				{
 					if (packets >= maxPackets)
@@ -92,6 +60,7 @@ namespace RBX
 					packet << (unsigned char)80;
 				}
 
+				PartItem snapshot(*cursor);
 				if (!writePhysicsSnapshot(packet, snapshot))
 				{
 					++cursor;
@@ -144,13 +113,6 @@ namespace RBX
 			ModelInstance* character = 0;
 			G3D::CoordinateFrame playerFrame;
 			Player* player = replicator->findTargetPlayer();
-			// BROWSER DEVIATION: Replicator::players can still be null early in a client's join.
-			if (!player)
-			{
-				Players* players = ServiceProvider::find<Players>(replicator);
-				if (players)
-					player = players->getLocalPlayer();
-			}
 			if (player)
 			{
 				character = player->getCharacter();
@@ -199,10 +161,10 @@ namespace RBX
 			// INFERRED: the target expands the normalization inline (fsqrt, fld1/fdivrp, products stored back into q),
 			Quaternion q(cf.rotation);
 			float inverse = 1.0f / (float)sqrt(q.z * q.z + q.y * q.y + q.x * q.x + q.w * q.w);
+			q.w *= inverse;
 			q.x *= inverse;
 			q.y *= inverse;
 			q.z *= inverse;
-			q.w *= inverse;
 			bitStream.WriteNormQuat(q.w, q.x, q.y, q.z);
 
 			Assembly* assembly = part->getPrimitive()->getAssembly();
@@ -296,15 +258,19 @@ namespace RBX
 				priority = accumulated * accumulated / error;
 				lastFrame = part->getCoordinateFrame();
 			}
-			else if (part->isDescendentOf(character))
-			{
-				priority = DBL_MAX;
-			}
 			else
 			{
-				float delta = Math::taxiCabMagnitude(part->getCoordinateFrame().translation - lastFrame.translation);
-				float rotation = (part->getCoordinateFrame().rotation != lastFrame.rotation) ? 1.0f : 0.0f;
-				priority = (rotation + delta) / error * accumulated * accumulated;
+				PartInstance* p = part.get();
+				if (p->isDescendentOf(character))
+				{
+					priority = DBL_MAX;
+				}
+				else
+				{
+					float delta = Math::taxiCabMagnitude(p->getCoordinateFrame().translation - lastFrame.translation);
+					float rotation = (part->getCoordinateFrame().rotation != lastFrame.rotation) ? 1.0f : 0.0f;
+					priority = (rotation + delta) / error * accumulated * accumulated;
+				}
 			}
 			lastSendStep = newSequence;
 			return true;

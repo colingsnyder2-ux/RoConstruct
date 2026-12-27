@@ -11605,7 +11605,7 @@
    "rebuild/2008-06/native-classes/DxUserInputProcessKeyboard.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/uievent-native"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/std-noinline-string /I{headers}/variants/uievent-native"
   }
  },
  "rebuild/2008-06/layout/client/win/LDraw2RobloxMapRoot.cpp": {
@@ -12190,20 +12190,6 @@
   "build": {
    "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASE /FImalloc.h /I{headers}/../layout/libraries/raknet30-2008/Source"
   }
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/G3DVector3.cpp": {
-  "source": "rebuild/2008-06/native-classes/G3DVector3.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/win/CInsertObjectDialog.cpp": {
   "build": {
@@ -13516,7 +13502,7 @@
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Gimage.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_Gimage.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/g3d-image-2008 /I{headers}/../../../tools/libs/g3d-6.09/source/png"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/bmp /I{headers}/variants/g3d-image-2008"
   }
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Prompt.cpp": {
@@ -14752,12 +14738,6 @@
    "rebuild/2008-06/native-classes/Q1Stop_ClassDescriptor.cpp",
    "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_unclassified_NativeLinkClassNames.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/app/util/LinkerAliases.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n268_client_app_util_AliasBridge_TEMP.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/SpecData.cpp": {
   "build": {
@@ -17589,15 +17569,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/draw-handles"
   }
  },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/GImageFormats.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/bmp /I{headers}/variants/g3d-image-2008"
-  },
-  "sources": [
-   "rebuild/2008-06/native-classes/G3DGImage_bmp.cpp",
-   "rebuild/2008-06/native-classes/G3DGImage_jpeg.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/win/CApp.cpp": {
   "build": {
    "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
@@ -17989,25 +17960,6 @@
      "// roc-flags: /O2 /GS- /EHsc /MD",
      "// Native Events, CopyOnWrite, Boost and STL operations preserve notification/ownership lifetimes.",
      "// Unused native APIs are omitted; all accessed member offsets are compile-asserted."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/JointStageOnPrimitiveAdded.cpp": {
-  "source": "rebuild/2008-06/native-classes/JointStageFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// JointStageFix2008: server-exact JointStage::onPrimitiveAdded (src/2008-06/006685b0.cpp, 100% masked).",
-     "// Primitive converted struct->class (+public base) so the signature mangles canonically (PAVPrimitive).",
-     "// Body stripped from JointStageEvents.cpp (live + layout snapshot V8worldMiscE).",
-     "// from server: 100% by coldek",
-     "// roc-cl: 21022",
-     "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
     ]
    }
   ]
@@ -19491,11 +19443,6 @@
   }
  },
  "rebuild/2008-06/layout/client/app/gui/GuiBuilder.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
- "rebuild/2008-06/layout/client/app/util/Region2.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }

@@ -274,10 +274,15 @@ namespace RBX
 		{
 			if (*descriptor == FaceInstance::prop_Face)
 				invalidateMesh();
-			else if (*descriptor == RBX::Decal::prop_Texture || *descriptor == RBX::Decal::prop_Specular ||
-			    *descriptor == RBX::Decal::prop_Shiny)
+			else if (*descriptor == RBX::Decal::prop_Texture)
 				invalidateMaterial();
-			else if (*descriptor == RBX::Texture::prop_StudsPerTileU || *descriptor == RBX::Texture::prop_StudsPerTileV)
+			else if (*descriptor == RBX::Decal::prop_Specular)
+				invalidateMaterial();
+			else if (*descriptor == RBX::Decal::prop_Shiny)
+				invalidateMaterial();
+			else if (*descriptor == RBX::Texture::prop_StudsPerTileU)
+				invalidateMesh();
+			else if (*descriptor == RBX::Texture::prop_StudsPerTileV)
 				invalidateMesh();
 		}
 

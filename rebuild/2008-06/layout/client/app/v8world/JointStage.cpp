@@ -7,6 +7,8 @@
 #include "v8world/Joints2008.h"
 #include "v8world/Primitive2008.h"
 #include "v8world/ClumpStage2008.h"
+#include <vector>
+#include <intrin.h>
 
 namespace RBX
 {
@@ -60,6 +62,60 @@ namespace RBX
 				}
 			}
 		} while (0);
+	}
+
+	// The part's current stage, read from memory again.
+	// INFERRED: the cast and the barrier stand for edgeHasPrimitivesDownstream inlined into onPrimitiveAdded 006685b0, which reads
+	// this stage's type before the first part's; the plain call compiles to the other order.
+	static __forceinline IStage* rereadStage(IPipelined* p)
+	{
+		_ReadWriteBarrier();
+		return *reinterpret_cast<IStage**>(reinterpret_cast<char*>(p) + 4);
+	}
+
+	static __forceinline bool isDownstream(IStage* current, JointStage* stage)
+	{
+		return (int)current->getStageType() > (int)stage->getStageType();
+	}
+
+	// Returns true if both ends of an edge are ready further down the pipeline.
+	static __forceinline bool bothEndsDownstream(JointStage* stage, Edge* e)
+	{
+		Primitive* prim0 = e->getPrimitive(0);
+		Primitive* prim1 = e->getPrimitive(1);
+		return prim0->inPipeline() && prim1->inPipeline() && isDownstream(rereadStage(prim0), stage) &&
+		       prim1->downstreamOfStage(stage);
+	}
+
+	// Adds a primitive and passes on any joints whose other end is ready.
+	void JointStage::onPrimitiveAdded(Primitive* p)
+	{
+		p->putInPipeline(this);
+
+		static_cast<ClumpStage*>(getDownstream())->onPrimitiveAdded(p);
+
+		std::vector<Joint*> jointsToPush;
+
+		JointMap::iterator pos;
+
+		for (pos = jointMap.Base::lower_bound(p); pos != jointMap.upper_bound(p); ++pos)
+		{
+			if (bothEndsDownstream(this, pos->second))
+			{
+				jointsToPush.push_back(pos->second);
+			}
+		}
+
+		for (unsigned int i = 0; i < jointsToPush.size(); ++i)
+		{
+			Joint* j = jointsToPush[i];
+
+			incompleteJoints.erase(j);
+			removeFromMap(j, j->getPrimitive(0));
+			removeFromMap(j, j->getPrimitive(1));
+
+			getDownstreamWS()->onEdgeAdded(j);
+		}
 	}
 
 	// Passes a ready edge downstream, otherwise stores it as incomplete.
