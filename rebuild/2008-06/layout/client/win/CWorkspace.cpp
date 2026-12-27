@@ -114,7 +114,7 @@ struct LaneDummy
 {
 	~LaneDummy();
 	void g();
-}; // defs in LaneDummy.cpp (separate TU: defining here perturbs write() EH numbering)
+};
 
 __forceinline void lane_swallow(bool b)
 {

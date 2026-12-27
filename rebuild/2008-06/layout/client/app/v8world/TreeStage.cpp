@@ -17,7 +17,7 @@ namespace RBX
 		static bool lighterJoint(const Joint* a, const Joint* b); // 00668e20
 	};
 
-	// 00668ea0 (registry func_00668ea0; declared INFERRED in AppUnit668/TreeStage.h): walks p's joints
+	// 00668ea0: walks p's joints
 	// (getFirstJoint 005e7b90 / getNextJoint 005e7ba0) for the active one (+0x24) whose top primitive
 	// (downstreamPrimitive 005e7490) is p, records it as the lightest when none is recorded yet or
 	// lighterJoint(lightest, j) holds (00668ef7: the recorded joint is the first argument), and returns the joint's
@@ -45,12 +45,9 @@ namespace RBX
 		return 0;
 	}
 
-// RBX::stringHash 00669f60 (?stringHash@RBX@@YAIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z,
-// registry name; declared in native gui/ScoreHud.h). Callers: renderFFALeaderboard 0065556e and the ChatLine
-// constructor 0065061e (colour index of a player name). It lies next to its only callee 00669f10 (placeholder
-// rsHash, body in Inferred_00669f10.cpp: seed 0xf8c9, multiplier 0x5c6b7, i.e. the RS string hash).
+// RBX::stringHash 00669f60: colour index of a player name (callers 0065556e, 0065061e); wraps 00669f10.
 
-	// 00669f10: declared exactly as Inferred_00669f10.cpp defines it (placeholder name from the identity tier).
+	// 00669f10 (INFERRED name): seed 0xf8c9, multiplier 0x5c6b7.
 	void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length);
 
 	unsigned int stringHash(const std::string&);
@@ -135,9 +132,7 @@ namespace RBX
 		return hash;
 	}
 
-	// 00668cd0 (registry func_00668cd0; TreeStage::createAssembly, declared INFERRED in AppUnit668/TreeStage.h; only
-	// caller processEdge 00669560): `push 0x78; call new`, Clump(Primitive*) 005e6cf0 under the new-expression EH state.
-	// Assembly is the never-constructed Clump view (AssemblyLayout.h), hence the static_cast (no code).
+	// 00668cd0 createAssembly: new Clump(Primitive*) 005e6cf0; Assembly is the never-constructed Clump view.
 	Assembly* TreeStage::createAssembly(Primitive* p)
 	{
 		return static_cast<Assembly*>(new Clump(p));
@@ -430,7 +425,7 @@ namespace RBX
 		}
 	}
 
-	// 00669940 (registry func_00669940; declared INFERRED in AppUnit668/TreeStage.h; callers onEdgeAdded path 00669b60 and
+	// 00669940 (callers 00669b60 and
 	// onEdgeRemoving 00669c70): the old lightest joint is dirtied (dirtyAssemblies 00669240) and deactivated (+0x24 = 0);
 	// with no replacement the old joint's prim0 clump (+0xc -> +0x5c) is erased and deleted (006692e0, tail path);
 	// otherwise the new joint is dirtied, activated (+0x24 = 1) and walked from p at depth 0 (walkEdges 006697a0).

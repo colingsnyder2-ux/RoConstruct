@@ -194,9 +194,6 @@ namespace RBX
 		return d.paramB;
 	}
 
-// util/Controller.h is not included: v8datamodel/PartInstance.h already brings v8world/Controller.h (C2011 otherwise),
-// the same include set as SurfacePropDescriptor.cpp.
-
 	template<NormalId face, typename Enum>
 	class SurfaceEnumPropDescriptor : public Reflection::EnumPropertyDescriptor
 	{

@@ -2,7 +2,7 @@
 #define RBX_PROFILING_MARK_NOINLINE
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
-#undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf) (as NetworkReplicator2008StatsItem.cpp)
+#undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf)
 #include "Network/Replicator2008.h"
 #include "Network/NetworkSettings.h"
 #include "Network/Players.h"
@@ -171,7 +171,6 @@ namespace RBX
 		}
 
 	// 00566f00
-	// create<Selection> 00409620 is instantiated by its owner unit, AppUnit400_2008Creators.cpp.
 
 // 004ac330: forwarding thunk generated from its proven jump target
 
@@ -414,7 +413,7 @@ namespace RBX
 
 namespace RBX
 {
-	// Same inline definition as AppUnit558_2008Instance.cpp (reflection/member.h only declares it); the target inlines it.
+	// reflection/member.h only declares this; the target inlines it.
 	template<>
 	inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator& Reflection::
 	    MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator::operator++()
@@ -507,8 +506,7 @@ namespace RBX
 
 		// 004b7f20 (name INFERRED, see Replicator2008.h; getDefault 004b4bb0, serializeValue 004b6890,
 		// operator<<(bool) 004a5b10, NetworkSettings::singleton 0049e890 +0x131 / +0x132, StandardOut::print 005693a0).
-		// Not exact (848 of 938 bytes): same control flow and calls, but the target releases the StandardOut shared_ptr
-		// inline after the "1 bit" and "%d bits" prints and calls ~shared_ptr only after the "(default)" print.
+		// Not exact (848 of 938 bytes): the target releases the StandardOut shared_ptr inline after the first two prints.
 		void Replicator::writeProperties(const Instance* instance, RakNet::BitStream& stream)
 		{
 			const Instance* defaultInstance = getDefault(instance->getClassName());
@@ -638,12 +636,11 @@ namespace RBX
 }
 #endif
 
-#undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf) (as NetworkReplicator2008StatsItem.cpp)
+#undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf)
 
 namespace RBX
 {
-	// Same inline shape as the ConstIterator definition in NetworkReplicator2008StatsItem.cpp (reflection/member.h
-	// only declares it); readProperties 004b6f00 inlines the checked vector-iterator increment.
+	// reflection/member.h only declares this; readProperties 004b6f00 inlines it.
 	template<>
 	inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator& Reflection::
 	    MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator::operator++()
@@ -1449,9 +1446,6 @@ namespace RBX
 			}
 			return b + 1;
 		}
-
-		// 12-13: bodies are the real DescriptorDictionary<T> members (header Network/Replicator2008.h), no longer
-		// ClassDictionarySender/... stand-ins reached through link-line /alternatename (wasm has no such alias).
 
 		template<>
 		void DescriptorDictionary<Reflection::ClassDescriptor>::send(RakNet::BitStream& out)

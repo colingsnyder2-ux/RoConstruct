@@ -13,7 +13,7 @@ bool ProfiledRakPeer::RunUpdateCycle()
 
 namespace RBX
 {
-	// INFERRED: name from DebugSettingsProfiler.cpp / NativeGlobalData2008.cpp (double at 0094f638, initial 0.01).
+	// INFERRED name; double at 0094f638, initial 0.01.
 	extern double profilerBucketTimeSpan;
 
 	namespace Profiling
@@ -37,9 +37,7 @@ namespace RBX
 			return *this;
 		}
 
-		// 005c4340: the bucket span is read from the process-wide setting at 0094f638 (.data, initial 0.01; defined in
-		// NativeGlobalData2008.cpp, set by DebugSettings::setProfilerBucketTimeSpan), not a literal: the target loads
-		// fld qword ptr [0094f638].
+		// 005c4340: the bucket span is read from the setting at 0094f638, not a literal (fld qword ptr [0094f638]).
 		Profiler::Profiler(const char* name)
 		    : bucketTimeSpan(profilerBucketTimeSpan),
 		      currentBucket(0),

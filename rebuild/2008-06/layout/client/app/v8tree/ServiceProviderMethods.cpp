@@ -66,7 +66,7 @@ namespace RBX
 		return AbstractFactoryProduct<Instance>::create(className);
 	}
 
-	size_t ServiceProvider::newIndex() // ServiceLookup.cpp
+	size_t ServiceProvider::newIndex()
 	{
 		static size_t index = 0xffffffff;
 		return InterlockedIncrement(reinterpret_cast<LONG*>(&index));

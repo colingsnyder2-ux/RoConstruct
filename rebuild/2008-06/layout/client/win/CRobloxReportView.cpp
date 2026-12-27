@@ -112,8 +112,7 @@ void CRobloxReportView::onMarshaledEvent(const RBX::Instance* source, RBX::Child
 	control.AddRecord(record);
 }
 
-// File-local helpers of the original unit, defined in other native units for now: the timestamp formatter 00456120
-// (CRobloxReportViewTime.cpp) and the wall-clock seconds 00455d70 (WF_range_00455d70_00455d70_00455d70.cpp).
+// File-local helpers: timestamp formatter 00456120, wall-clock seconds 00455d70.
 CString f(bool includeDate);
 double getLocalTimeOfDay();
 

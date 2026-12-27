@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// InterpolatingPhysicsReceiver (moved out of RakPeer.cpp)
 #include "RakPeer.h"
 #include "GetTime.h"
 #include "NetworkIDManager.h"

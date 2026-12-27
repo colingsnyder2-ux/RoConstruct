@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "PropertyGridItems2008.h"
 #include "script/Script.h"
-#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
 #include "CRobloxApp.h"
 #include "DataModelLockInline.h"
 #include "CRobloxControlColorSelector.h"
@@ -396,18 +395,6 @@ void XItem<T, GridItem, Descriptor>::applyValue(const T& value)
 	}
 }
 
-// 0042b950: boost machinery instantiated for the functor whose typeid the binary names here
-// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
-
-typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, CLuaHtmlView::Binder>,
-    boost::_bi::list1<boost::_bi::value<boost::shared_ptr<CLuaHtmlView::Binder> > > >
-    F;
-// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
-#pragma auto_inline(off)
-#pragma inline_depth(0)
-
-#pragma inline_depth()
-#pragma auto_inline(on)
 BEGIN_MESSAGE_MAP(CPropGrid, CXTPPropertyGrid)
 ON_WM_CREATE()
 ON_MESSAGE(WM_USER + 101, OnUpdate)
@@ -588,36 +575,6 @@ void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem,
 	}
 	SetHidden(!found);
 }
-
-typedef boost::_bi::bind_t<RBX::Instance*, boost::_mfi::cmf0<RBX::Instance*, boost::shared_ptr<RBX::Instance> >,
-    boost::_bi::list1<boost::arg<1> > >
-    PropGridInstanceGetBind;
-typedef std::vector<boost::shared_ptr<RBX::Instance> >::iterator PropGridInstanceIterator;
-
-typedef XItem<std::string, CXTPPropertyGridItem, RBX::Reflection::PropertyDescriptor> PropGridStringItem;
-typedef boost::_bi::value<PropGridStringItem*> PropGridStringItemValue;
-typedef boost::_bi::list3<PropGridStringItemValue, PropGridInstanceGetBind, boost::_bi::value<std::string> >
-    PropGridStringWriteList;
-typedef boost::_bi::bind_t<void, boost::_mfi::mf2<void, PropGridStringItem, RBX::Instance*, const std::string&>,
-    PropGridStringWriteList>
-    PropGridStringWrite;
-
-typedef XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >
-    PropGridSoundItem;
-typedef boost::_bi::value<PropGridSoundItem*> PropGridSoundItemValue;
-typedef boost::_bi::list3<PropGridSoundItemValue, PropGridInstanceGetBind, boost::_bi::value<RBX::Soundscape::SoundId> >
-    PropGridSoundWriteList;
-typedef boost::_bi::bind_t<void,
-    boost::_mfi::mf2<void, PropGridSoundItem, RBX::Instance*, const RBX::Soundscape::SoundId&>, PropGridSoundWriteList>
-    PropGridSoundWrite;
-
-typedef XItem<G3D::Color3, CXTPPropertyGridItemColor, RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >
-    PropGridColor3Item;
-typedef boost::_bi::bind_t<void, boost::_mfi::mf2<void, PropGridColor3Item, RBX::Instance*, const G3D::Color3&>,
-    boost::_bi::list3<boost::_bi::value<PropGridColor3Item*>, PropGridInstanceGetBind,
-        boost::_bi::value<G3D::Color3> > >
-    PropGridColor3Write;
 
 template<>
 void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::writeValue(

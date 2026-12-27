@@ -187,8 +187,7 @@ namespace RBX
 	// visible to the front end when getKmsMaxJointForce was compiled (defined before it, VC9 folds [6] * 0.5f).
 	const float Constants::MAX_LEGO_JOINT_FORCES_MEASURED[7] = {0.0f, 1.098f, 2.134f, 2.427f, 3.191f, 4.571f, 4.681f};
 
-// RBX::Constants::uiDt 006492f0 (`fld [0082d634]; ret`, constant 0.033333335 = 1/30): the UI step time (30 Hz).
-// INFERRED: the written form 1/30 (the exe holds only the folded float). Same shape as ConstantsKernelDt.cpp.
+// RBX::Constants::uiDt 006492f0: the 30 Hz UI step. INFERRED: written 1/30 (the exe holds the folded float).
 
 	const float Constants::uiDt()
 	{

@@ -57,8 +57,7 @@ namespace RBX
 		return attachmentPoint;
 	}
 
-	// 005b0920. Only caller setDesiredState 005b2510 calls it out of line (as Tool::setDesiredState 005ff900 calls
-	// it __declspec(noinline) for the same reason. INFERRED: the attribute is not proven to be original source.
+	// INFERRED: noinline; 005b2510 calls 005b0920 out of line.
 	__declspec(noinline) void Accoutrement::downFrom_InCharacter()
 	{
 		characterChildAdded.disconnect();
@@ -445,7 +444,7 @@ namespace RBX
 
 // 005b1e50
 
-	// INFERRED: noinline like downFrom_InCharacter in Accoutrement.cpp; the exe calls 005b1e50 from setDesiredState, joined into one TU MSVC inlines it.
+	// INFERRED: noinline; setDesiredState calls 005b1e50 out of line.
 	__declspec(noinline) void Accoutrement::upTo_InCharacter()
 	{
 		characterChildAdded = Instance::event_childAdded.connect(

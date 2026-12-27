@@ -812,4 +812,4 @@ bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b)
 	return false;
 }
 
-// INFERRED: free helper next to Inferred_00659460.cpp (cell index of a point at a hash level): 006594b0 (94 B, cdecl,
+// INFERRED: free helper, cell index of a point at a hash level: 006594b0 (94 B, cdecl,

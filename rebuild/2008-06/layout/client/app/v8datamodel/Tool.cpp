@@ -143,8 +143,7 @@ namespace RBX
 
 		Humanoid* humanoid = Humanoid::modelIsCharacter(getParent());
 		PartInstance* arm = humanoid->getRightArm();
-		// getHandle 005fd760 is inlined here in the original unit (Tool.cpp defines it out of line in this build):
-		// the call goes straight to getHandleConst (folded onto 005b08a0).
+		// getHandle 005fd760 is inlined here: the call goes straight to getHandleConst (folded onto 005b08a0).
 		PartInstance* handle = const_cast<PartInstance*>(getHandleConst());
 		if (handle)
 			handle->setCanCollide(false);
@@ -241,7 +240,7 @@ namespace RBX
 
 	const char sTool[] = "Tool"; // 008416d0 (classDescriptor 005c3810, constructor setName)
 
-	// INFERRED: prop_Grip and the four event_* descriptors have external linkage (ToolEvents.cpp, same original unit, references them by name).
+	// INFERRED: prop_Grip and the four event_* descriptors have external linkage.
 	// Dynamic initializers 007f7640, 007f76a0, 007f7700, 007f7760, 007f77c0, 007f7820, 007f7880, 007f78e0, 007f7910,
 	// 007f7930, 007f7960, 007f7990 (in this order). Grip / BackendToolState / ActivationState push STREAMING (4),
 	// GripPos / GripForward / GripUp / GripRight push UI (1).
@@ -443,9 +442,7 @@ namespace RBX
 		setGrip(G3D::CoordinateFrame(grip.rotation, v));
 	}
 
-	// 005ffc50 (prop_GripForward setter, initializer 007f7700): CoordinateFrame copy 00513220, getColumn 00513240,
-	// Vector3::unitize(tolerance) 00518470, setColumn 00513260, setGrip 005ffb70. Same statement shape as setGripUp /
-	// setGripRight (OgreAuto_RBX_Tool.cpp).
+	// 005ffc50: CoordinateFrame copy 00513220, getColumn 00513240, Vector3::unitize 00518470, setColumn 00513260, setGrip 005ffb70.
 	void Tool::setGripForward(const G3D::Vector3& v)
 	{
 		G3D::CoordinateFrame c = grip;

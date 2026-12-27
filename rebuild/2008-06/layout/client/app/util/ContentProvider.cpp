@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Object.inl"
-#include "v8tree/Service.inl"
 namespace RBX { extern char sContentProvider[]; }
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
@@ -13,14 +12,10 @@ namespace RBX { extern char sContentProvider[]; }
 #include "v8xml/SerializerV2.h"
 #include "util/ImageContent.h"
 #include <boost/iostreams/copy.hpp>
-#include <shlobj.h>
-#include <boost/thread/once.hpp>
-#include "util/StandardOut.h"
 #include "util/LDrawMapRoot.h"
 #include <atlpath.h>
 #include "util/FileSystem.h"
 #include "util/MD5Hasher2008.h"
-#include "util/ContentProvider.h"
 #include "AppUnit55CContentTemplates.impl.h"
 #undef isAsset
 #undef isHttp
@@ -61,7 +56,7 @@ namespace RBX
 		return loadContent(id, 0, 0) != 0;
 	}
 
-	// 00562670: original name from the requestContentFile alias another unit calls through (identity: iOS 2013 ContentProvider::requestContentFile); body from assembly
+	// 00562670 (INFERRED name, from iOS 2013 ContentProvider::requestContentFile)
 
 	void ContentProvider::requestContentFile(const ContentId& id, ::RBX::RequestResult& result, std::string& filename)
 	{
@@ -157,8 +152,6 @@ namespace RBX
 		}
 		return false;
 	}
-
-	// dd: definition dropped, defined in Fn_00561f20.obj: std::auto_ptr<std::istream> ContentProvider::getContent(ContentId id)
 
 	std::string ContentProvider::getFile(ContentId ticket)
 	{
@@ -655,38 +648,8 @@ namespace RBX
 	{
 		return a.toString() == b.toString();
 	}
-}
 
-// INFERRED: std::allocator<void> (boost default) over the byte-identical
-#include "util/RunStateOwner.h"
-#include "v8datamodel/ModelInstance.h"
-#include "Network/Players.h"
-
-namespace RBX
-{
 	char sContentProvider[] = "ContentProvider"; // 009441cc
 }
-
-typedef boost::_bi::bind_t<void,
-    void (*)(boost::shared_ptr<RBX::Instance>, boost::shared_ptr<RBX::RunService>, RBX::ContentProvider::RequestResult,
-        boost::shared_ptr<
-            std::vector<boost::shared_ptr<RBX::Instance>, std::allocator<boost::shared_ptr<RBX::Instance> > > >),
-    boost::_bi::list4<boost::_bi::value<boost::shared_ptr<RBX::ModelInstance> >,
-        boost::_bi::value<boost::shared_ptr<RBX::RunService> >, boost::arg<1>, boost::arg<2> > >
-    F;
-
-namespace boost
-{
-	template<class Target, class Source>
-	Target polymorphic_cast(Source* x);
-}
-
-class XmlElement;
-
-typedef boost::_bi::bind_t<void, void(__cdecl*)(const RBX::Network::AbuseReport::Message&, XmlElement*),
-    boost::_bi::list2<boost::arg<1>, boost::_bi::value<XmlElement*> > >
-    AbuseVisitFn;
-
-typedef std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> > AbuseMsgList;
 
 template struct std::less<RBX::ContentId>; // 0055c000

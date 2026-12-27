@@ -3,8 +3,6 @@
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/BrickColor.h"
 #include "v8datamodel/ModelInstance.h"
-#include "script/Script.h"
-#include "v8datamodel/ChangeHistoryService.h"
 #include "reflection/reflection.inl"
 #include "reflection/type.inl"
 
@@ -60,9 +58,6 @@ namespace RBX
 	{
 		return std::find(selection->begin(), selection->end(), shared_from(instance)) != selection->end();
 	}
-
-// UNSPLIT CANDIDATE (2026-11-08): AppUnit564_2008 family
-// Originals preserved; review before promotion.
 
 	namespace Reflection
 	{
@@ -304,8 +299,6 @@ namespace RBX
 			raiseAdded(inst);
 		}
 	}
-
-// 0055a190
 
 	void Selection::raiseRemoved(boost::shared_ptr<Instance> source)
 	{

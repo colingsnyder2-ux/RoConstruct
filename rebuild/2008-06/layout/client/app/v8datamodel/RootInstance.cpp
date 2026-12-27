@@ -267,7 +267,7 @@ namespace RBX
 // 0x50-byte DecalTool 005a19f0(workspace, decal)), declared in v8datamodel/Workspace.h as
 // startDecalDrag(Decal*) (INFERRED name, later Roblox Workspace::startDecalDrag; body in WorkspaceUpdate.cpp).
 
-	void recordCameraHistory(const char* name, const Instance* context); // 0058c5c0 (CSelectionTreeCtrl.cpp pattern)
+	void recordCameraHistory(const char* name, const Instance* context); // 0058c5c0
 
 	void RootInstance::insertInstances(const std::vector<boost::shared_ptr<Instance> >& instances,
 	    Instance* requestedParent, InsertMode insertMode, PromptMode promptMode)

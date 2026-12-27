@@ -18,9 +18,7 @@
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/Workspace.h"
 
-// INFERRED: descriptive helper/global names (same externs as ViewNewSurfaceMaterial2008.cpp), target calls
-// 00551920 / 005ef840 and the global RCP 00972878. 00551730 is RBX::RenderBase::createMaterial,
-// declared in RenderLib/AggregateChunk2008.h (redeclared here).
+// INFERRED: helper/global names; target calls 00551920 / 005ef840 and global 00972878. 00551730 is RenderBase::createMaterial.
 namespace RBX
 {
 	namespace RenderBase
@@ -37,8 +35,7 @@ extern std::string migrateAtlas(std::string, const RBX::Name&, bool, float);
 // the earlier extern const decalTextureScale had no definition, and 2.0f literals / a defined const fail the
 // referenced-data check.
 extern "C" float g_009326f8;
-// INFERRED: name. 00972878 is the empty-material RCP, a .bss global without a guard flag just below the
-// MaterialFactory cache pointer 00972880 / once flag 00972884 of the next unit; it was extern-only (no definition).
+// INFERRED name: empty-material RCP, .bss 00972878.
 G3D::ReferenceCountedPointer<RBX::RenderBase::MaterialBase> emptyPartMaterial; // 00972878
 
 namespace RBX
@@ -705,7 +702,7 @@ namespace RBX
 
 		Texture::~Texture() {}
 
-		// Cube-net tables for the clothing textures (ViewNewPartMesh.cpp)
+		// Cube-net tables for the clothing textures
 		extern const float atlasRects[72];
 		extern const int torsoIndices[6], leftArmIndices[6], rightArmIndices[6], leftLegIndices[6], rightLegIndices[6];
 		extern const int torsoFlags[6], leftArmFlags[6], rightArmFlags[6], leftLegFlags[6], rightLegFlags[6];

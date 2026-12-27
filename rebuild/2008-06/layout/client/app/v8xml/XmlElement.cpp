@@ -348,8 +348,6 @@ bool XmlNameValuePair::getValue(RBX::ContentId& value) const
 	return false;
 }
 
-// getValue(int&) 0057c4f0 is defined in XmlElement.cpp; not repeated here.
-
 // 0057c550
 bool XmlNameValuePair::getValue(unsigned& value) const
 {

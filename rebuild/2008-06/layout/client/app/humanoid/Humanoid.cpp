@@ -18,7 +18,7 @@ namespace RBX
 
 	namespace Reflection
 	{
-		// Declared (not defined) in reflection/reflection.h (same definition as NetworkPlayers.cpp).
+		// Declared but not defined in reflection/reflection.h.
 		template<typename Class, typename Function>
 		BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
 		    typename BoundFuncDesc<Class, Function, 2>::FunctionSig function, const char* name, const char* arg1Name,
@@ -297,11 +297,7 @@ namespace RBX
 		}
 	}
 
-// INFERRED: 0x0069fd0e is a linker import thunk (jmp [IAT]) into rgmain.dll, not compiled code.
-// INFERRED: no class header was provided, so this declares a minimal Ogre::Renderable.
-
-// INFERRED: The supplied verified analog is empty. This destructor body follows
-// the native class layout.
+// INFERRED: 0x0069fd0e is an import thunk into rgmain.dll; Ogre::Renderable is a minimal declaration.
 
 	inline RBX::Primitive* Humanoid::getTorsoPrimitive() const
 	{
@@ -329,7 +325,7 @@ namespace RBX
 				worldPosition.z = delta.z;
 				float distance = (worldPosition.z * worldPosition.z + worldPosition.x * worldPosition.x) +
 				                 worldPosition.y * worldPosition.y;
-				worldPosition.y = 0.0f; // 005d9a50 exact: target stores y=0 before the single sqrtf compare
+				worldPosition.y = 0.0f; // 005d9a50 stores y = 0 before the single sqrtf compare
 				if (sqrtf(distance) < 2.0f)
 				{
 					if (setWalkMode)
@@ -355,9 +351,9 @@ namespace RBX
 
 // 00644420
 
-	// Template members the shared headers only declare (same definitions as Seat.cpp / NetworkPlayer.cpp).
+	// Template members the shared headers only declare.
 
-	// Declared (not defined) in reflection/reflection.h (same definition as NetworkPlayers.cpp).
+	// Declared but not defined in reflection/reflection.h.
 
 	Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkToPoint("WalkToPoint", "Control",
 	    &Humanoid::getWalkToPoint, &Humanoid::setWalkToPoint,
@@ -804,7 +800,7 @@ namespace RBX
 		}
 	}
 
-	// 0045c600: defined in AppUnit454_2008WndServices.cpp (INFERRED name).
+	// 0045c600 (INFERRED name)
 	void setCharacterRenderImportance(Instance* instance);
 
 	void Humanoid::render3dAdorn(Adorn* adorn)

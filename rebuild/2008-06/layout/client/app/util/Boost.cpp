@@ -34,7 +34,7 @@ namespace RBX
 		}
 	}
 
-	void set_thread_name(const char* name); // 00596db0 (ReflectionDescriptors.cpp)
+	void set_thread_name(const char* name); // 00596db0
 
 	class ThreadPrioritySetter
 	{
@@ -57,10 +57,7 @@ namespace RBX
 		}
 	};
 
-	// 00596ea0: identity from its neighbours (set_thread_name 00596db0, background_function 00597110 binds it), the
-	// GetThreadPriority / SetThreadPriority pair and the catch string 00832320 "Crashed via C++ exception in
-	// thread_function:". INFERRED: the 2008 signature adds the thread priority (ebp+0x28, after the by-value name);
-	// ReflectionDescriptors.cpp declares the matching background_function(threadfunc, name, priority).
+	// 00596ea0: INFERRED signature, the thread priority (ebp+0x28) follows the by-value name.
 	void run_in_background(const boost::function0<void>& threadfunc, std::string name, int priority)
 	{
 		try

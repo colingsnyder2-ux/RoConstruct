@@ -72,7 +72,7 @@ namespace RBX
 		char sPlayers[] = "Players"; // 0093784c (.data; classDescriptor 0049a8a0)
 	}
 
-	// Template members the shared headers only declare (same definitions as Feature.cpp).
+	// Template members the shared headers only declare.
 	template<class D, const char* N>
 	const Name& NonFactoryProduct<D, N>::className()
 	{
@@ -349,7 +349,7 @@ namespace RBX
 		}
 	}
 
-	void makeGuidString(std::string& result); // 005a80d0 (body in Guid.cpp / GuidGeneration.cpp)
+	void makeGuidString(std::string& result); // 005a80d0
 
 	namespace Network
 	{
@@ -357,7 +357,7 @@ namespace RBX
 		// time +0x00, message +0x1c from the const char*, copies source +0x38, clears destination +0x40, then
 		// makeGuidString 005a80d0 fills +0x00 (EH states 1..4 follow the member order).
 		// 0049acd0: static Players::getPlayerFromCharacter (callers include
-		// SpawnLocation touched 005d1ec0 and Inferred_006195b0): find<Players> 00491d50, shared_from 00618a40,
+		// SpawnLocation touched 005d1ec0 and 006195b0): find<Players> 00491d50, shared_from 00618a40,
 		Player* Players::getPlayerFromCharacter(Instance* character)
 		{
 			Players* players = ServiceProvider::find<Players>(character);

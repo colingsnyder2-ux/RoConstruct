@@ -47,8 +47,7 @@ namespace RBX
 		return 0;
 	}
 
-// Narrow include: util/MarshalWindow.h (CMarshalWindow) instead of util/MarshaledListener.h, whose stray '}'
-// breaks every includer. The two declarations below match MarshaledListener.h exactly.
+// util/MarshaledListener.h has a stray '}', so the two declarations are repeated here.
 
 	CMarshalWindow* __cdecl acquireMarshalWindow();
 	void __cdecl releaseMarshalWindow(CMarshalWindow*);

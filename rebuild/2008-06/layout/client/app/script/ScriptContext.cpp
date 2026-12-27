@@ -1,12 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/NativeContentProvider.h"
 #include "lua/lua.hpp"
 #include "lualib.h"
 #include "LuaBridge2008/LuaSignalBridge2008.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
 #include "util/Sound.h"
-#include "v8datamodel/Selection.h"
-#include "content-cache-inline/util/NativeContentProvider.h"
 #include "reflection/Metadata.h"
 #include "v8datamodel/DebugSettings.h"
 #include "reflection/reflection.inl"
@@ -648,7 +645,7 @@ void ScriptContext::onEvent(const RunService* source, RunTransition event)
 // INFERRED: 00976b78 is a file-scope long of this unit: the timeout hook 005ae230 errors while it is > 0
 static long timedOutScripts;
 
-// (AppUnit5ACScriptContext.cpp, INFERRED name onHook) on getContext(L) (inlined: lightuserdata 0x43, lua_gettable
+// (INFERRED name onHook) on getContext(L) (inlined: lightuserdata 0x43, lua_gettable
 void ScriptContext::scriptHook(lua_State* L, lua_Debug* ar)
 {
 	if (*static_cast<volatile long*>(&timedOutScripts) > 0)

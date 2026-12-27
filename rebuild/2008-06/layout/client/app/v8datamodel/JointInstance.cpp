@@ -3,8 +3,6 @@
 #undef _RELEASEASSERT
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Workspace.h"
-#include "LocalBackpack2008/LocalBackpack2008.h"
-#include "reflection/Metadata.h"
 #include "v8world/SnapJoint.h"
 #include "v8world/WeldJoint.h"
 #include "v8world/MotorJoint.h"
@@ -197,10 +195,6 @@ namespace RBX
 		raisePropertyChanged(prop_Part1);
 	}
 
-// 005df140
-
-// 0040d210
-
 	// Template base follows the JointInstance.h declaration (binary RTTI binds DescribedCreatable<Snap, JointInstance, sSnap>).
 	Weld::Weld(Joint* joint) : DescribedCreatable<Weld, JointInstance, sWeld>(joint)
 	{
@@ -256,8 +250,6 @@ namespace RBX
 	{
 		return className();
 	}
-
-	// PartInstance: the layout Name.cpp object folded getClassName<PartInstance> into the boost::mutex singleton getter (Insert dialog sorts by class name -> strcmp on garbage).
 }
 
 extern "C" void _ReadWriteBarrier();

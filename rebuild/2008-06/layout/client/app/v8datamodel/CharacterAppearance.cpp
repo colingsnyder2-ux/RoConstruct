@@ -188,7 +188,7 @@ namespace RBX
 	}
 
 	// Shirt / Pants
-	// Shirt() 004939b0 / Pants() 00493920 are inline in Clothing.h (emitted by the Network/Player.cpp unit).
+	// Shirt() 004939b0 / Pants() 00493920 are inline in Clothing.h.
 	TextureId Shirt::getTemplate() const
 	{
 		return outfit2;

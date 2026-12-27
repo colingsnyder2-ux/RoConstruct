@@ -300,9 +300,7 @@ namespace RBX { namespace Reflection {
 		}
 	};
 
-	// 005ef240 / 005ef2f0: Value::get<SurfaceType> / get<Controller::InputType> (same shape as the generic get<T> of
-	// Inferred_0056f0b0.cpp: the stored value when the type matches, else convert<T>() on a copy), emitted here because
-	// setVariant below calls them out of line. INFERRED which address is which (unit labels).
+	// 005ef240 / 005ef2f0: Value::get<SurfaceType> / get<Controller::InputType>. INFERRED which address is which.
 	namespace Reflection
 	{
 		template<>

@@ -224,7 +224,7 @@ namespace RBX
 	template boost::shared_ptr<Stats::Item> Creatable<Instance>::create<Stats::Item, const char*>(const char*);
 	template Stats::StatsService* ServiceProvider::create<Stats::StatsService>(const Instance* context);
 
-	// INFERRED: process-wide window, see DebugSettingsProfiler.cpp (0094f640)
+	// INFERRED: process-wide window at 0094f640.
 
 	double statsFPS(Profiling::CodeProfiler* p)
 	{

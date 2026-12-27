@@ -8,7 +8,6 @@ using std::max;
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h" // processMouse 004685b0 calls Workspace::onWrapMouse 005a0220 (through /I{headers}/variants/uievent-native)
 
-// SDLKeys.cpp
 int getSDLModState(const unsigned char* keys);
 SDLKey dikToSDLKey(int key);
 int sdlKeyToVirtualKey(SDLKey key);

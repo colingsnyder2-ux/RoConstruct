@@ -186,8 +186,6 @@ namespace RBX
 		}
 
 		// 0056d020: "Tuple" 0082f6e8, 00946340 (.?AUTuple@Reflection@RBX@@), untagged, atexit 007fd2e0.
-		// TypeSingletonsBoot2008.cpp holds an INFERRED stand-in Type("Tuple", typeid(Tuple), "Complex"); this is the exe body.
-		// Guarded so the two never both define the specialization.
 
 		// 0056d120: "BrickColor" 0082f710, 00935398, tag "int" 00820df4: the tagged Type(name, type, tag) 004897a0
 		template<>
@@ -240,10 +238,7 @@ namespace RBX
 			allEnums().erase(std::find(allEnums().begin(), allEnums().end(), this));
 		}
 
-// 2008-06 native RBX::Reflection::EnumDescriptor members of the reflection type unit (0056bf90..0056c520 lies
-// between the signal unit 0056a590..0056bd8f and the TypedPropertyDescriptor/Value rows of Inferred_0056f0b0.cpp).
-// reflection/enumconverter.h (core, read-only) declares ~EnumDescriptor out of line; allEnums() 0056bf90 is the
-// out-of-line private static accessor it calls three times.
+// RBX::Reflection::EnumDescriptor members (0056bf90..0056c520); allEnums() 0056bf90 is the private static accessor.
 
 // 00491480
 
@@ -269,14 +264,13 @@ namespace RBX
 			return type;
 		}
 
-		// Enum type descriptor of an enum property is the enum's own descriptor (same as NativeLinkReflectionBodies.cpp).
+		// An enum property's type descriptor is the enum's own descriptor.
 		template<>
 		const Type& Type::singleton<HopperBin::BinType>()
 		{
 			return EnumDesc<HopperBin::BinType>::singleton();
 		}
 
-// Enum-valued, same bodies as the RBX_ENUM_TPD macro of NativeLinkReflectionBodies.cpp.
 #define E HopperBin::BinType
 
 		template<>

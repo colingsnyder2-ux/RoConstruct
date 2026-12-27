@@ -259,7 +259,7 @@ namespace RBX {
 	}
 	template<> MouseCommand* TToolVerb<RocketTool,RunStateVerb>::newMouseCommand() { return new RocketTool(dataModel->getWorkspace()); }
 	template<> MouseCommand* TToolVerb<SlingshotTool,RunStateVerb>::newMouseCommand() { return new SlingshotTool(dataModel->getWorkspace()); }
-	// Named<...>::getName for the tool classes (from the same trials).
+	// Named<...>::getName for the tool classes.
 
 	template<> const Name& Named<MouseCommand, sCloneTool>::getName() const { return NativeToolName<CloneTool>::get(); }
 	template<> const Name& Named<SurfaceTool, sFlatTool>::getName() const { return NativeToolName<FlatTool>::get(); }
@@ -280,7 +280,7 @@ namespace RBX {
 	}
 	template<> const Name& Named<ShootTool,sRocketTool>::getName() const { return NativeToolName<RocketTool>::get(); }
 	template<> const Name& Named<ShootTool,sSlingshotTool>::getName() const { return NativeToolName<SlingshotTool>::get(); }
-	// isChecked: one template body, instantiated per tool (tests/NativeToolCheckedMultiTrial.cpp).
+	// isChecked: one template body, instantiated per tool.
 	template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const {
 	    MouseCommand* command = this->dataModel->getWorkspace()->getCurrentMouseCommand();
 	    if (command) return typeid(Tool) == typeid(*command);

@@ -239,8 +239,7 @@ void nativeInitializeTypes()
 // 00591e60..00592fd0; caller ArchiveBinder::processID 005930c0 uses operator[]).
 //   00591e60 _Tree::erase(const_iterator) (724 B)   00592140 _Tree::_Erase (61 B, calls ~pair 00496740 out of line)
 //   00592fd0 map::operator[] (233 B)
-// Not exact: util/Handle.h declares `~InstanceHandle(void);` out of line, while the client inlines the shared_ptr
-// release inside ~pair 00496740 and ~InstanceHandle 00600660.
+// Not exact: util/Handle.h declares ~InstanceHandle out of line, the client inlines it.
 
 XmlElement* SerializerV2::newRootElement()
 {

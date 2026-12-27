@@ -29,5 +29,3 @@ void CSaveToRobloxDialog::WindowClosing(BOOL, VARIANT_BOOL* cancel)
 	else
 		OnCancel();
 }
-
-// CPublishAsPlaceDialog / CSaveModelToRobloxDialog live in SaveToRobloxSubDialogs.cpp (original TU at 0044f500).

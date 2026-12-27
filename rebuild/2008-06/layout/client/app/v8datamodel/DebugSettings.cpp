@@ -481,9 +481,7 @@ namespace RBX
 		}
 	}
 
-// Soundscape::playCountProperty 00977010: PropDescriptor<SoundChannel, int> "PlayCount" / "Data", getter 005b65a0, setter
-// 005bda10, flags 4 (STREAMING); constructed by the static initializer at 007f5370 (ctor 005bbb70) and read by
-// SoundChannel::play/stop/setPlayCount through raisePropertyChanged. External linkage: SoundChannel.cpp declares it extern.
+// Soundscape::playCountProperty 00977010: "PlayCount" / "Data", getter 005b65a0, setter 005bda10, STREAMING.
 
 	namespace Soundscape
 	{

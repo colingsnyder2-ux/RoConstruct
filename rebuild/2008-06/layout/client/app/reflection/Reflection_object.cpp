@@ -38,7 +38,7 @@ namespace RBX
 			return isMemberOf(instance->getDescriptor());
 		}
 
-// ROOT ctor 00570820 is in AppUnit570_2008Reflection.cpp. INFERRED: no address recorded yet for these three.
+// INFERRED: no address recorded yet for these three.
 
 		bool ClassDescriptor::operator==(const ClassDescriptor& other) const
 		{
@@ -54,7 +54,7 @@ namespace RBX
 
 		// INFERRED: 0056ff60, the registry of all ClassDescriptors (accessor called for begin and again for end).
 		std::vector<ClassDescriptor*>& allClassDescriptors();
-		// INFERRED: 004a7d00 once-init + 004a7ca0 accessor of the Descriptor registry (as AutoRecover_0056c170.cpp: global list
+		// INFERRED: 004a7d00 once-init + 004a7ca0 accessor of the Descriptor registry.
 		void initPropertyRegistry();                                // 004a7d00
 		std::vector<PropertyDescriptor*>& allPropertyDescriptors(); // 004a7ca0
 		extern boost::once_flag propertyRegistryOnce;               // 00971004
@@ -143,8 +143,7 @@ template<> void TypedPropertyDescriptor<P>::writeValue(const DescribedBase*, Xml
 		RBX_ENUM_TPD(NormalId)
 		RBX_ENUM_TPD(SpecialShape::MeshType)
 
-		// Type::singleton<T>: an enum property's Type is its EnumDesc (same as OneBuildReflectionInst.cpp's BinType); object
-		// pointers share the generic "Object" reference type (INFERRED, same shape as Type::singleton<ModelInstance*>).
+		// Type::singleton<T>: an enum property's Type is its EnumDesc; object pointers share the generic "Object" reference type (INFERRED).
 #define RBX_ENUM_TYPE(E) template<> const Type& Type::singleton<E>() { return EnumDesc<E>::singleton(); }
 #define RBX_PTR_TYPE(P) template<> const Type& Type::singleton<P>() { static Type type("Object", typeid(P)); return type; }
 		RBX_ENUM_TYPE(Controller::ControllerType)

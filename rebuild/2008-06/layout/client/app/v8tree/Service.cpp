@@ -1,17 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <boost/shared_ptr.hpp>
-#include <intrin.h>
-#include <stdlib.h>
-#include "v8tree/Instance.h"
-#include "Network/Player.h"
-#include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/Clothing.h"
 #include "v8datamodel/Accoutrement.h"
-#include "v8datamodel/Backpack.h"
-#include "v8datamodel/TimerService.h"
 #include "reflection/reflection.inl"
-#include "v8datamodel/FlagStandService.h"
-#include "v8datamodel/GeometryService.h"
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/Workspace.h"
 #include "v8tree/Service.inl"
@@ -19,7 +9,6 @@
 #include "v8datamodel/SpawnerService.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
-#include "v8datamodel/Tool.h"
 
 boost::shared_ptr<RBX::Instance> RBX::ServiceProvider::findServiceByClassName(const Name& name) const
 {
@@ -39,9 +28,7 @@ namespace RBX
 	{
 		if (dynamic_cast<Service*>(child))
 		{
-			// Trial 3: Name::operator!=(const Name&): the argument (getNullName) is evaluated before the object, as in
-			// the binary. Rejected: trial 1 (&child->getClassName() != &Name::getNullName()) and trial 2 (operands
-			// swapped) both called getClassName first (273 B).
+			// The argument (getNullName) is evaluated before the object.
 			if (child->getClassName() != Name::getNullName())
 				serviceMap[&child->getClassName()] = shared_from(child);
 			Notifier<ServiceProvider, ServiceAdded>::raise(ServiceAdded(child));
@@ -194,18 +181,6 @@ namespace RBX
 
 	template ChangeHistoryService* ServiceProvider::create<ChangeHistoryService>() const;
 }
-
-#pragma float_control(precise, on, push)
-// INFERRED: minimal local stand-ins for the types used, since no header excerpt was provided.
-
-namespace boost
-{
-	void call_once(void (*f)(), long& flag);
-}
-
-// boost::detail::shared_count::operator=
-
-#pragma float_control(pop)
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget,
     RBX::sLocalBackpackItem>::Creator::create() const;

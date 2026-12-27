@@ -15,7 +15,7 @@ namespace RBX
 
 	namespace Reflection
 	{
-		// N=2 ctor #1 (reflection.h declares it, no shared header defines it; same body as AppLeaves2008DHTMLWindow.cpp).
+		// reflection.h declares this constructor; no header defines it.
 		template<typename Class, typename Function>
 		BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
 		    typename BoundFuncDesc<Class, Function, 2>::FunctionSig function, const char* name, const char* arg1Name,
@@ -77,7 +77,7 @@ namespace RBX
 		return worker_thread::more;
 	}
 
-	// Template members the shared headers only declare (same definitions as ClickDetector.cpp / Team.cpp).
+	// Template members the shared headers only declare.
 
 	Visit::Visit() : uploadUrl("NoVisit")
 	{

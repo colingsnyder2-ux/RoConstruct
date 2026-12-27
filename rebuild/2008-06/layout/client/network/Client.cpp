@@ -318,7 +318,7 @@ namespace RBX
 		}
 	}
 
-	// INFERRED: the ServiceProvider Closing event, defined exactly as the unit-local class in DataModelClose.cpp
+	// INFERRED: the ServiceProvider Closing event.
 	class Closing
 	{
 	};

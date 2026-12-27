@@ -9,12 +9,8 @@
 #include "AppDraw/DrawAdorn.h"
 #include "v8world/Contact2008.h"    // 2008 Contact slot 8 numConnectors (+0x20) / slot 9 getConnector (+0x24)
 #include "v8kernel/Connector2008.h" // ContactConnector::getGeoPair (+0x8), GeoPair2008.h computePosition 00599250
-#include "CRenderSettings.h"
 #include "PVFrameOps.h"
-#include <boost/thread/tss.hpp>
-#include "v8datamodel/Lighting2008.h"
 #include "v8tree/PropertyChanged.h"
-#include "v8datamodel/Selection.h"
 #include "Network/PhysicsSenders2008.h"
 #include <GetTime.h>
 #include "util/Object.inl"
@@ -172,9 +168,7 @@ namespace RBX
 	}
 
 	// 0059dc70: setter of the UI "Size" descriptor prop_SizeUi (initializer 007f4930).
-	// setPartSizeXml 0059db90, safeMove 0059b4f0. INFERRED: destroyJoints 00598c70 / join 00598c90 (AppUnit598PartInstance.cpp)
-	// are expanded inline (getWorldIfInWorkspace 005a3390, World::destroyJoints 005ea4c0 / createJoints 005ea5d0 on the
-	// embedded primitive +0x228), as the original unit inlines its own definitions.
+	// setPartSizeXml 0059db90, safeMove 0059b4f0. INFERRED: destroyJoints 00598c70 / join 00598c90 are expanded inline.
 	void PartInstance::setPartSizeUi(const G3D::Vector3& uiSize)
 	{
 		if (World* world = Workspace::getWorldIfInWorkspace(this))
@@ -849,8 +843,6 @@ namespace RBX
 
 	inline CanAggregateChanged::CanAggregateChanged(const CanAggregateChanged& other) : canClump(other.canClump) {}
 
-	// Notifier<FillToolColor, BrickColor>::raise(event, listener) 004305f0 moved to FillToolColorRaise.cpp (std-noinline-string).
-
 	bool PartInstance::highlightSleepParts = false; // 00975f8a
 	bool PartInstance::highlightAwakeParts = false; // INFERRED: 00975f8b (next byte), zero
 	bool PartInstance::showAnchoredParts = false;   // 00975f8c
@@ -936,7 +928,7 @@ namespace RBX
  extern const char sSnap[]; }
 #undef _RELEASEASSERT
 
-// INFERRED: util/SurfaceType.h stops at GLUE = 4 (ROTATE.. proposed to its owner; computeSurfacesNeedAdorn 00599640 compares 6/8/7, also WorldJointRotate 00645e40). Unit-local stand-ins at global scope, so RBX:: ones win once added.
+// INFERRED: util/SurfaceType.h stops at GLUE = 4; 00599640 compares 6/8/7 (also 00645e40).
 namespace
 {
 	const RBX::SurfaceType ROTATE = static_cast<RBX::SurfaceType>(6);
@@ -1260,7 +1252,7 @@ namespace RBX
 	static inline const G3D::Vector3& partSizeXml(const Primitive& primitive)
 	{
 		return primitive.getGeometry()->getGridSize();
-	} // dnr: internal-linkage helpers = the inline getters; a referenced inline member is emitted select-any and dups V8datamodelMiscN
+	}
 
 	static inline const G3D::CoordinateFrame& partCoordinateFrame(const Primitive& primitive)
 	{

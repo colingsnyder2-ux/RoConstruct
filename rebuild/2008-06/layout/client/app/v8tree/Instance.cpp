@@ -1,19 +1,14 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8tree/PropertyChanged.h"
-#include "v8datamodel/Selection.h"
 #include "v8datamodel/Workspace.h"
 #include "AppUnit558_2008/InstanceDescendantRemoving2008.h"
 #include "v8xml/SerializerV2.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/DebugSettings.h"
 #include "ErrorUploaderState.h"
 #include "util/GuidRegistry.h"
 #include "SelectionGroup.h"
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/JointsService.h"
 #include "AuthoringSettings.h"
-#include "reflection/Metadata.h"
-#include "humanoid/HumanoidStates3.h"
 
 #include "util/Object.inl"
 #include "v8tree/Service.inl"
@@ -209,9 +204,6 @@ RBX::Instance* RBX::Instance::findFirstChildByClassName(std::string className) c
 
 namespace RBX
 {
-	// dd: definition dropped, defined in FamA_TreeSignals.obj: void Instance::signalDescendentAdded(Instance* instance, Instance* beginParent, Instance* oldParent)
-	// dd: definition dropped, defined in FamA_TreeSignals.obj: void Instance::signalDescendentRemoving(const boost::shared_ptr<Instance>& instance, Instance* begin
-
 	std::string Instance::getFullName() const
 	{
 		if (parent)
@@ -435,14 +427,11 @@ namespace RBX
 
 	template Teams* ServiceProvider::create<Teams>() const;              // 004b3b40
 
-// INFERRED: header path. Implicit instantiation through a non-inlined helper (explicit one crashes cl, C1001): shared_count 00456410, then weak_this at Script+0xe4. INFERRED: unconfirmed that it stays out of line.
-
 	std::string Instance::getClassNameStr() const
 	{
 		return getClassName().toString();
 	}
 
-	// Verbatim from the authentic App/v8tree/Instance.cpp descriptor block (L22).
 	static Reflection::PropDescriptor<Instance, std::string> prop_className(
 	    "className", "Data", &Instance::getClassNameStr, NULL, Reflection::PropertyDescriptor::UI);
 }

@@ -4,7 +4,7 @@
 namespace RBX
 {
 	extern ContentProvider* guiContentProvider;
-// 00974d74 (defined in GuiContentProviderState.cpp)
+// 00974d74
 
 	TextureProxyBaseRef Textures::getTextureProxy(Adorn* adorn, const ContentId& id)
 	{

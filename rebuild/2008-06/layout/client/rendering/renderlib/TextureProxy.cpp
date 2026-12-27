@@ -623,8 +623,6 @@ namespace RBX
 		}
 	}
 
-// Absorbs Fn_007b8610.cpp (twin unit, removed).
-
 	namespace RenderNew
 	{
 		G3D::Vector2 TextureProxy::getSize()

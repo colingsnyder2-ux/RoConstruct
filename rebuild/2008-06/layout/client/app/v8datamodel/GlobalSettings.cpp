@@ -25,7 +25,7 @@ namespace RBX
 
 // INFERRED: shared_ptr control block (0x14 bytes: vtable, both counts 1, ptr = arg1). INFERRED: arg2 is the unused Creatable<Instance>::Deleter.
 
-	// Template members util/Object.h only declares (the same definitions as Hopper.cpp / PhysicsService.cpp).
+	// Template members util/Object.h only declares.
 
 	void GlobalSettings::eraseSettingsStore()
 	{

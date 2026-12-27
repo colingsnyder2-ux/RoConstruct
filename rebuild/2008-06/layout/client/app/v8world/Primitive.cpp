@@ -348,7 +348,6 @@ namespace RBX
 	}
 
 	// 005e7470 (INFERRED name, Primitive2008.h; callers 00669b83 / 00669b9a): depth of the body (+0xa0) in its body tree, parent +0x14 inline, rest via Body getDepth 005e7370.
-	// Not exact (register choice only): needs Body::getDepth inline.
 	int Primitive::getBodyDepth() const
 	{
 		const Body* parent = body->getParent();
@@ -370,7 +369,6 @@ namespace RBX
 
 	// 005e7ce0 (74 B, cdecl; declared INFERRED in Primitive2008.h): the joint twin
 	// of getContact 005e7d30 below (same shape on joints: size +0x3c, otherPrimitives data +0x44, edges data +0x38).
-	// RBXWorldRecovery_005e9170.cpp. No other native unit defines it.
 
 	Contact* Primitive::getContact(Primitive* p0, Primitive* p1)
 	{
@@ -518,7 +516,7 @@ namespace RBX
 				controller = _controller;
 		}
 
-	// INFERRED: 2008-layout Primitive setters beating 2007-layout client_app_v8world_V8worldMiscI.cpp.obj (whose setClump wrote to +0x2c, smashing contacts.otherPrimitives.num and leaving +0x5c clump NULL).
+	// INFERRED: 2008-layout Primitive setters.
 
 	void Primitive::setFriction(float _friction)
 	{

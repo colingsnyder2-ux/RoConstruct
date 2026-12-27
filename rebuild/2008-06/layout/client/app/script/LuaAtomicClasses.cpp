@@ -847,7 +847,7 @@ template<> void Bridge<T, true>::on_newindex(T& object, const char* name, lua_St
 		CANNOT_ASSIGN(boost::signals::connection)
 		CANNOT_ASSIGN(boost::shared_ptr<ThreadRef::Node>)
 
-		// Enum bridges under the ,true decoration (INFERRED, see above); bodies as LuaBridge2008Enum.cpp.
+		// Enum bridges under the ,true decoration (INFERRED, see above).
 		template<> void Bridge<AllEnumDescriptorsPtr, true>::on_newindex(AllEnumDescriptorsPtr& object, const char* name, lua_State* L)
 		{ throw std::runtime_error(G3D::format("Enums cannot be modified")); }
 		template<> void Bridge<EnumDescriptorPtr, true>::on_newindex(EnumDescriptorPtr& object, const char* name, lua_State* L)
@@ -1544,8 +1544,7 @@ namespace RBX
 {
 	namespace Lua
 	{
-		// INFERRED: unit-local declaration; layout and members copied from LuaBridge2008/LuaArguments2008.h (vtable
-		// 00844174: size() 0061a5f0, get(int, Value&) 0061bcb0; offset +0xc, L +0x10).
+		// INFERRED: layout from vtable 00844174 (size() 0061a5f0, get(int, Value&) 0061bcb0; offset +0xc, L +0x10).
 		class LuaArguments : public Reflection::FunctionDescriptor::Arguments
 		{
 		private:

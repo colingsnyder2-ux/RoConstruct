@@ -1,30 +1,17 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "LocalBackpack2008/LocalBackpack2008.h"
 #include "humanoid/Humanoid2008.h"
 #include "v8datamodel/ModelInstance.h"
 #include "util/Sound.h"
 #include "AppDraw/Draw.h"
 #include "util/Object.inl"
-#include "reflection/type.inl"
 #include "tool/SurfaceTools.h"
 #include "v8datamodel/ChangeHistoryService.h"
-
-// 005a4af0
-
-// 005a4bd0
-
-// 005a4cb0
 
 namespace RBX
 {
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator
 	    FactoryProduct<Class, DerivedClass, ClassName>::creator;
-
-// getCreator() is public, creator private: calling it for each class emits the creator object, its initializer
-// and its atexit destructor.
-
-// INFERRED: scalar deleting destructor of a class derived from HUMAN::HumanoidState (two vtable pointers).
 
 	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output); // 0060f340
 
@@ -74,11 +61,7 @@ namespace RBX
 		}
 	}
 
-	// INFERRED: no class header excerpt was provided, so the include path above is a guess.
-	// The target is the compiler-generated adjustor{16} thunk (this -= 16; jmp to the
-	// vector deleting destructor) for the secondary-base vtable slot of
-	// ModelInstance. The compiler emits it when ModelInstance's virtual destructor
-	// is defined, so the destructor definition below is what produces the thunk.
+	// 16-byte adjustor thunk to the deleting destructor, emitted by defining the virtual destructor.
 
 	namespace Stats
 	{
@@ -113,7 +96,7 @@ namespace RBX
 {
 	char sModel[] = "Model";
 
-	// Template members the shared headers only declare (same definitions as Feature.cpp / Hopper.cpp).
+	// Template members the shared headers only declare.
 
 	// PropDescriptor ctor 00585170 (getModelInPrimary 005834b0 / setModelInPrimary 005834c0 out of line),
 	// RefPropDescriptor ctor 00585240 (primaryPartProp is the raisePropertyChanged argument of setPrimaryPart).
@@ -138,7 +121,7 @@ namespace RBX
 #pragma warning(push)
 #pragma warning(disable : 4355) // 'this' : used in base member initializer list
 
-	ModelInstance::ModelInstance() // 00585630 (counted by model-vector-lifetime-trial.json)
+	ModelInstance::ModelInstance() // 00585630
 	    : Base("Model"),
 	      modelInPrimary(),
 	      primaryPart(NULL),
@@ -156,7 +139,7 @@ namespace RBX
 
 #pragma warning(pop)
 
-	ModelInstance::~ModelInstance() // 00584790 (counted by model-vector-lifetime-trial.json)
+	ModelInstance::~ModelInstance() // 00584790
 	{
 	}
 
@@ -324,9 +307,7 @@ namespace RBX
 		for_eachChild(breakJ);
 	}
 
-	// INFERRED: Extents::areaXZ is inline in the 2008 header (no out-of-line copy; 00584192..0058419d computes
-	// the x extent then the z extent in place). The read-only util/Extents.h only declares it, so this unit gives the
-	// declared member that inline body.
+	// INFERRED: Extents::areaXZ is inline (00584192..0058419d), x extent then z extent.
 	inline float Extents::areaXZ() const
 	{
 		// Rejected: (high.x - low.x) * (high.z - low.z) and the swapped product (both load the z extent first).
@@ -438,8 +419,7 @@ namespace RBX
 		return false;
 	}
 
-	// 00584310 / 00584360: exact only with the 2008 isTopLevelPVInstance inlined (an iterative getTypedRoot<PVInstance>,
-	// out of line at 005836d0; isTopLevelPVInstance itself out of line at 005840a0): generated v8tree/Instance.h copy.
+	// 00584310 / 00584360: isTopLevelPVInstance (005840a0, getTypedRoot<PVInstance> 005836d0) is inlined here.
 	bool ModelInstance::shouldRender3dAdorn() const
 	{
 		return isTopLevelPVInstance() && showModelCoord;
@@ -475,10 +455,7 @@ namespace RBX
 		}
 	}
 
-// 00584c90 (236 B, `ret 4`): Reflection::Value::get<G3D::CoordinateFrame>() const, the only
-// callee of TypedPropertyDescriptor<CoordinateFrame>::setVariant 00584f70 in this unit's range. The stored value when
-// the type matches (typeid 00946380, any_cast<const CoordinateFrame&> 00584590), else convert<CoordinateFrame>
-// 0056efb0 on a copy; reflection/type.h declares get<T>() only. Same template body as Inferred_0056f0b0.cpp.
+// 00584c90: Reflection::Value::get<G3D::CoordinateFrame>() const; reflection/type.h only declares get<T>().
 
 	namespace Reflection
 	{

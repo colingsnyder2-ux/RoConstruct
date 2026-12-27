@@ -98,7 +98,7 @@ namespace RBX
 		}
 	}
 
-	// Template members the shared headers only declare (same definitions as Team.cpp / DecalBases.cpp).
+	// Template members the shared headers only declare.
 	template<class C, class D, const char* N>
 	FactoryProduct<C, D, N>::FactoryProduct() : D()
 	{
@@ -241,7 +241,7 @@ namespace RBX
 		}
 	}
 
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
+	// util/Object.h declares Creator::create() only.
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
 	{

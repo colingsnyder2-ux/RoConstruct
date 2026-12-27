@@ -455,7 +455,7 @@ namespace RBX
 
 		void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
 
-		// 005b6fe0 (placeholder func_005b6fe0, 216 B; INFERRED name, util/Sound.cpp checkResult): FMOD_ErrorString
+		// 005b6fe0 (INFERRED name): FMOD_ErrorString
 		void checkFmodResult(FMOD_RESULT result)
 		{
 			if (result != FMOD_OK)
@@ -480,7 +480,7 @@ namespace RBX
 			}
 		}
 
-		// 005b70c0 (placeholder func_005b70c0, 193 B; INFERRED name, util/Sound.cpp convert): Math::isDenormal 005dd7b0
+		// 005b70c0 (INFERRED name): Math::isDenormal 005dd7b0
 		bool toFmodVector(const G3D::Vector3& src, FMOD_VECTOR& dst)
 		{
 			G3D::Vector3 filter = src;
@@ -514,7 +514,7 @@ namespace RBX
 			update3DSettings();
 		}
 
-		// INFERRED: 005ba2e0 expands Sound::release inline (same TU as Sound.cpp): release the FMOD sound, log, null it.
+		// INFERRED: 005ba2e0 expands Sound::release inline: release the FMOD sound, log, null it.
 		inline void Sound::release()
 		{
 			if (fmod_sound)

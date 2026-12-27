@@ -3,7 +3,6 @@
 #include "v8datamodel/Workspace.h"
 #include "tool/MegaDragger.h"
 #include "tool/AxisMoveTool.h"
-#include "tool/AxisMoveGrid.h"
 #include "StandardVerbs.h"
 #include "v8datamodel/Selection.h"
 #include "tool/Dragger.h"
@@ -14,8 +13,6 @@
 #include "tool/ResizeTool.h"
 #include "tool/ShootTools.h"
 #include "util/Units.h"
-#include "v8kernel/Constants.h"
-#include <math.h>
 #include "tool/DecalTool.h"
 #include "tool/SurfaceTools.h"
 #include "tool/FlatTool.h"
@@ -302,7 +299,6 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
-	// dd: definition dropped, defined in Fn_00619f00.obj: MouseCommand* SurfaceTool::onMouseDown(const UIEvent& input) {
 	void SurfaceTool::onMouseHover(const UIEvent& input)
 	{
 		PartInstance* part;
