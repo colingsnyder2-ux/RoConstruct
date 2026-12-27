@@ -57,7 +57,6 @@ namespace Ogre
 		mSubEntityList.clear();
 	}
 
-	// 0067c6a0
 	void RbxEntity::setSubEntitiesVisible(bool visible)
 	{
 		for (int i = 0; i < (int)mSubEntityList.size(); ++i)

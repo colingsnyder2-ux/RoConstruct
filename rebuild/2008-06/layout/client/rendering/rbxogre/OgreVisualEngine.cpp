@@ -661,16 +661,16 @@ namespace Ogre
 		return Vector3(vector.x, vector.y, vector.z);
 	}
 
-	ColourValue toColourValue(const G3D::Color4& colour) // 006784f0
+	ColourValue toColourValue(const G3D::Color4& colour)
 	{
 		return ColourValue(colour.r, colour.g, colour.b, colour.a);
 	}
 }
 
-static G3D::GWindow* g_currentWindow_0045ba90 = 0;
-static bool g_renderDeviceCreated_0045ba90 = false;
+static G3D::GWindow* currentWindow = 0;
+static bool renderDeviceCreated = false;
 
-struct RenderOwner_0045ba90
+struct RenderDeviceOwner
 {
 	char pad0[0x88];
 	bool alphaWrite;
@@ -680,13 +680,13 @@ struct RenderOwner_0045ba90
 	G3D::RenderDevice* renderDevice;
 };
 
-extern "C" void __fastcall createG3DRenderDevice(RenderOwner_0045ba90* self, int unusedEdx, G3D::GWindow* window)
+extern "C" void __fastcall createG3DRenderDevice(RenderDeviceOwner* self, int unusedEdx, G3D::GWindow* window)
 {
 	self->window = window;
-	if (g_currentWindow_0045ba90 != window)
+	if (currentWindow != window)
 	{
 		(*(void(__thiscall**)(void*))(*(char**)window + 0x98))(window);
-		g_currentWindow_0045ba90 = window;
+		currentWindow = window;
 	}
 	if (G3D::GLCaps::renderer() == "GDI Generic")
 	{
@@ -708,7 +708,7 @@ extern "C" void __fastcall createG3DRenderDevice(RenderOwner_0045ba90* self, int
 		std::string msg("renderDevice->init failed");
 		throw std::runtime_error(msg);
 	}
-	g_renderDeviceCreated_0045ba90 = true;
+	renderDeviceCreated = true;
 	self->renderDevice->setSwapBuffersAutomatically(false);
 	if (self->alphaWrite)
 		self->renderDevice->enableAlphaWrite();

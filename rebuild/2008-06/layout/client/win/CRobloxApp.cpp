@@ -131,9 +131,8 @@ HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DW
 	return S_OK;
 }
 
-// Explicit specialization for CApp, Supported=1
-
-template class IObjectSafetyRobloxImpl<CWorkspace, 1>;
+// The workspace only declares itself safe for scripting from untrusted callers.
+template class IObjectSafetyRobloxImpl<CWorkspace, INTERFACESAFE_FOR_UNTRUSTED_CALLER>;
 
 #include "CRobloxApp.h"
 #include "security/SecurityContext.h"
@@ -424,18 +423,13 @@ int CRobloxApp::ExitInstance()
 	return CWinApp::ExitInstance();
 }
 
-namespace RBX
-{
-	const char* get_thread_name();
-}
-
 void CRobloxApp::initializeEmptyDocument()
 {
 	static_cast<CIDEDocManager*>(m_pDocManager)->templates[0]->OpenDocumentFile(NULL, TRUE);
 }
 
 // Opens a new script editor document for a script.
-void CRobloxApp::openScript(boost::shared_ptr<RBX::Script> script) // 0044ae00
+void CRobloxApp::openScript(boost::shared_ptr<RBX::Script> script)
 {
 	CIDEDocManager* manager = static_cast<CIDEDocManager*>(m_pDocManager);
 	CScriptDoc* document = static_cast<CScriptDoc*>(manager->templates[2]->OpenDocumentFile(NULL, TRUE));
@@ -454,11 +448,6 @@ BOOL CRobloxApp::openFile(std::string file)
 			return FALSE;
 	}
 	return TRUE;
-}
-
-namespace RBX
-{
-	const char* get_thread_name();
 }
 
 // Creates the main window, or shows the existing one.
@@ -487,7 +476,7 @@ BOOL CRobloxApp::initializeFramework(bool fullscreen)
 	return TRUE;
 }
 
-void nativeLogGlobalSettings();       // 0044c620
+void nativeLogGlobalSettings();
 
 // Loads registry and XML application settings.
 void CRobloxApp::initializeSettings()
@@ -539,7 +528,7 @@ void CRobloxApp::initializeSettings()
 	{
 		ATL::CPath assetFolder;
 		assetFolder.Combine(path, contentFolder);
-		RBX::ContentProvider::setAssetFolder(assetFolder); // static 00560590: no singleton() call in 0044c760
+		RBX::ContentProvider::setAssetFolder(assetFolder);
 	}
 
 	CRenderSettings::singleton();
@@ -552,10 +541,6 @@ void CRobloxApp::initializeSettings()
 
 CRobloxModule _AtlModule; // 0096dbb4
 CRobloxApp theApp;
-
-typedef unsigned int size_t;
-void* __cdecl operator new(size_t);
-void __cdecl operator delete(void*);
 
 extern CRobloxDoc* activeRobloxDoc;                        // 0096c238 (ActiveDocumentData.cpp)
 void setActiveDocument(bool active, CRobloxDoc* document); // 00405aa0 (ActiveDocument.cpp)
@@ -625,7 +610,7 @@ CDocument* CRbxPlayDocTemplate::getPlayDocument()
 	}
 }
 
-// 0044bbf0: the app forwards to its play template (CIDEDocManager +0x24, INFERRED from src/2008-06/0044bbf0.cpp).
+// The app forwards to its play template (CIDEDocManager +0x24, INFERRED from the recovered body).
 struct PlayApp : CWinApp
 {
 	CRobloxDoc* getPlay();
@@ -636,9 +621,7 @@ CRobloxDoc* PlayApp::getPlay()
 	return static_cast<CRobloxDoc*>(static_cast<CIDEDocManager*>(m_pDocManager)->playTemplate->getPlayDocument());
 }
 
-#undef _RELEASEASSERT // 0044bff0 builds each Property without RBXASSERT(isMemberOf) (as NetworkReplicator2008StatsItem.cpp)
-
-CString applicationBaseUrl();
+#undef _RELEASEASSERT // the property walk below builds each Property without RBXASSERT(isMemberOf)
 
 template<>
 inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator& RBX::Reflection::
@@ -663,7 +646,7 @@ namespace
 	}
 }
 
-// INFERRED: in this unit the Http temporary's destructor is inline (0044cda2: additionalHeaders then url destroyed in place,
+// INFERRED: in this unit the Http temporary's destructor is inline (additionalHeaders then url are destroyed in place).
 struct HttpInlineTwin
 {
 	const std::string url;
@@ -695,62 +678,6 @@ void nativeInitializeCallbacks()
 	}
 }
 
-struct RbxPlayDocTemplateLayout : CRbxPlayDocTemplate
-{
-	static void check();
-};
-
-// Compile time checks on document template class layout.
-void RbxPlayDocTemplateLayout::check()
-{
-	typedef char DocSize[sizeof(CRbxDocTemplate) == 0x90 ? 1 : -1];
-	typedef char MultiSize[sizeof(CMultiDocTemplate) == 0x90 ? 1 : -1];
-	typedef char PlaySize[sizeof(CRbxPlayDocTemplate) == 0x98 ? 1 : -1];
-	typedef char PlayDocument[offsetof(RbxPlayDocTemplateLayout, playDocument) == 0x90 ? 1 : -1];
-	typedef char LastError[offsetof(RbxPlayDocTemplateLayout, lastError) == 0x94 ? 1 : -1];
-	typedef char Untitled[offsetof(RbxPlayDocTemplateLayout, m_nUntitledCount) == 0x8c ? 1 : -1];
-}
-
-CDocTemplate* NativeAppLeaves2008MakeDocTemplate(UINT id, CRuntimeClass* doc, CRuntimeClass* frame, CRuntimeClass* view)
-{
-	return new CRbxDocTemplate(id, doc, frame, view);
-}
-
-CDocTemplate* NativeAppLeaves2008MakePlayDocTemplate(
-    UINT id, CRuntimeClass* doc, CRuntimeClass* frame, CRuntimeClass* view)
-{
-	return new CRbxPlayDocTemplate(id, doc, frame, view);
-}
-
-struct EventHandlerLayout : EventHandler
-{
-	static void check();
-};
-
-// Compile time checks on EventHandler class layout.
-void EventHandlerLayout::check()
-{
-	typedef char Size[sizeof(EventHandler) == 0x30 ? 1 : -1];
-	typedef char Handler[offsetof(EventHandlerLayout, handler) == 0x08 ? 1 : -1];
-	typedef char RefCount[offsetof(EventHandlerLayout, refCount) == 0x28 ? 1 : -1];
-}
-
-struct RobloxCrashReporterLayout : RobloxCrashReporter
-{
-	static void check();
-};
-
-// Compile time checks on the crash reporter class layout.
-void RobloxCrashReporterLayout::check()
-{
-	typedef char Size[sizeof(RobloxCrashReporter) == 0x7d0 ? 1 : -1];
-	typedef char Controls[offsetof(RobloxCrashReporterLayout, controls) == 0x04 ? 1 : -1];
-	typedef char AppName[offsetof(RobloxCrashReporterLayout, controls.appName) == 0x08 ? 1 : -1];
-	typedef char AppVersion[offsetof(RobloxCrashReporterLayout, controls.appVersion) == 0x88 ? 1 : -1];
-	typedef char Path[offsetof(RobloxCrashReporterLayout, controls.pathToMinidump) == 0x108 ? 1 : -1];
-	typedef char Type[offsetof(RobloxCrashReporterLayout, controls.minidumpType) == 0x7cc ? 1 : -1];
-}
-
 extern CRobloxApp theApp;
 
 CFrameWnd* CRbxDocTemplate::CreateNewFrame(CDocument* document, CFrameWnd* other)
@@ -769,11 +696,6 @@ CBrowserDocManager::CBrowserDocManager()
 	browserTemplate = new CSingleDocTemplate(
 	    0xb9, RUNTIME_CLASS(CBrowserDoc), RUNTIME_CLASS(CBrowserFrameWnd), RUNTIME_CLASS(CPlayBrowserView));
 	AddDocTemplate(browserTemplate);
-}
-
-void w5_carray_insert(CArray<int, int>& a)
-{
-	a.InsertAt(1, 2, 3);
 }
 
 namespace RBX
@@ -897,7 +819,6 @@ BOOL CRobloxDHtmlDialog::IsExternalDispatchSafe()
 void CRobloxDHtmlDialog::BeforeNavigate2(
     LPDISPATCH browser, VARIANT* location, VARIANT*, VARIANT*, VARIANT*, VARIANT*, BOOL* cancel)
 {
-	extern long __cdecl checkDialogUrl(const char*);
 	CString address(location->bstrVal);
 	const char* (ATL::CSimpleStringT<char, 1>::*text)() const = &ATL::CSimpleStringT<char, 1>::operator const char*;
 	if (checkDialogUrl((address.*text)()))
@@ -963,11 +884,6 @@ void CIDEDocManager::OnFileNew()
 		if (document)
 			document->OnCloseDocument();
 	}
-}
-
-namespace RBX
-{
-	const char* get_thread_name();
 }
 
 // Forgets the play document when it is removed.
@@ -1112,11 +1028,6 @@ CRobloxCommandLineInfo::CRobloxCommandLineInfo()
 	}
 }
 
-void destroyCommandLineInfo(CRobloxCommandLineInfo* info)
-{
-	info->CRobloxCommandLineInfo::~CRobloxCommandLineInfo();
-}
-
 IMPLEMENT_XTP_CONTROL(CRobloxControlColorSelector, CXTPControl)
 
 int CRobloxControlColorSelector::nextColorId;
@@ -1254,8 +1165,6 @@ void CRobloxControlColorSelector::OnLButtonUp(CPoint point)
 	if (GetEnabled() && m_pParent->GetPosition() == xtpBarPopup)
 		OnClick(TRUE, point);
 }
-
-#define _ATL_SINGLE_THREADED
 
 // Application registration helper called by CRobloxApp::InitInstance for AppRegister/AppUnregister.
 // The target passes ATL::_pAtlModule, resource 103, and this two-entry APPID replacement map

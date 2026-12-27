@@ -45,7 +45,6 @@ namespace RBX
 			Humanoid::event_FallingDown.fire(getHumanoid(), false);
 		}
 
-#ifdef NATIVE_SIMJOB_PENDING
 		const char sMovingNoPhysicsBase[] = "MovingNoPhysicsBase";
 		const char sRunningNoPhysics[] = "RunningNoPhysics";
 		const char sStrafingNoPhysics[] = "StrafingNoPhysics";
@@ -101,7 +100,7 @@ namespace RBX
 		}
 
 		// Moves and turns the anchored torso frame toward the walk velocity and floor height.
-		void MovingNoPhysicsBase::onStep(float dt, Controller* controller) // 0066f2c0
+		void MovingNoPhysicsBase::onStep(float dt, Controller* controller)
 		{
 			Primitive* body = getHumanoid()->getTorsoPrimitive();
 			if (!body)
@@ -165,7 +164,6 @@ namespace RBX
 		{
 			MovingNoPhysicsBase::onStep(dt, controller);
 		}
-#endif
 	}
 
 	template<>
@@ -185,7 +183,6 @@ namespace RBX
 	{
 		return Name::declare<HUMAN::sFallingDown>();
 	}
-#ifdef NATIVE_SIMJOB_PENDING
 	template<>
 	const Name& Named<HUMAN::HumanoidState, HUMAN::sMovingNoPhysicsBase>::getName() const
 	{
@@ -203,5 +200,4 @@ namespace RBX
 	{
 		return Name::declare<HUMAN::sStrafingNoPhysics>();
 	}
-#endif
 }

@@ -34,18 +34,6 @@
 #include "v8datamodel/Feature.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "util/Object.h"
-#include <map>
-#include <set>
-#include <list>
-#include <vector>
-#include <string>
-#include <functional>
-#include <memory>
-#include <boost/shared_ptr.hpp>
-#include <boost/weak_ptr.hpp>
-#include <boost/function.hpp>
-#include <boost/any.hpp>
-#include <new>
 #include "reflection/property.h"
 #include "reflection/type.h"
 #include "reflection/reflection.h"
@@ -73,30 +61,30 @@ static const Security::Permissions kAdministrator2008 = static_cast<Security::Pe
 
 static Reflection::BoundFuncDesc<Player, void(bool), 1> loadCharacterFunction(&Player::loadCharacter, "LoadCharacter",
     "inGame", true,
-    Reflection::FunctionDescriptor::AnyCaller); // 0096fe28
+    Reflection::FunctionDescriptor::AnyCaller);
 static Reflection::BoundFuncDesc<Player, void(void), 0> removeCharacterFunction(&Player::removeCharacter,
     "RemoveCharacter",
-    Reflection::FunctionDescriptor::AnyCaller); // 0096fd28
+    Reflection::FunctionDescriptor::AnyCaller);
 static Reflection::BoundFuncDesc<Player, void(bool), 1> func_SetUnder13(&Player::setUnder13, "SetUnder13", "value",
-    Reflection::FunctionDescriptor::AnyCaller); // 0096fd88
+    Reflection::FunctionDescriptor::AnyCaller);
 static Reflection::BoundFuncDesc<Player, void(bool), 1> func_SetSuperSafeChat(&Player::setSuperSafeChat,
     "SetSuperSafeChat", "value",
-    Reflection::FunctionDescriptor::AnyCaller); // 0096fc08
+    Reflection::FunctionDescriptor::AnyCaller);
 static Reflection::RefPropDescriptor<Player, ModelInstance> prop_Character("Character", "Data", &Player::getCharacter,
     &Player::setCharacter,
-    Reflection::PropertyDescriptor::STANDARD); // 0096fe70
+    Reflection::PropertyDescriptor::STANDARD);
 static Reflection::PropDescriptor<Player, std::string> prop_characterAppearance("CharacterAppearance", "Data",
     &Player::getCharacterAppearance, &Player::setCharacterAppearance,
-    Reflection::PropertyDescriptor::STANDARD); // 0096fe90
+    Reflection::PropertyDescriptor::STANDARD);
 static Reflection::PropDescriptor<Player, int> prop_userId("userId", "Data", &Player::getUserID, &Player::setUserID,
-    Reflection::PropertyDescriptor::STANDARD); // 0096fc84
+    Reflection::PropertyDescriptor::STANDARD);
 static Reflection::PropDescriptor<Player, BrickColor> prop_teamColor("TeamColor", "Team", &Player::getTeamColor,
     &Player::setTeamColor,
-    Reflection::PropertyDescriptor::STANDARD); // 0096fd68
+    Reflection::PropertyDescriptor::STANDARD);
 static Reflection::PropDescriptor<Player, bool> prop_neutral("Neutral", "Team", &Player::getNeutral,
     &Player::setNeutral,
-    Reflection::PropertyDescriptor::STANDARD);                                   // 0096fec8
-static Reflection::SignalDesc<Player, void(float)> event_Idled("Idled", "time"); // 0096fc50
+    Reflection::PropertyDescriptor::STANDARD);
+static Reflection::SignalDesc<Player, void(float)> event_Idled("Idled", "time");
 
 namespace RBX
 {
@@ -122,8 +110,7 @@ static void writeMessage(const RBX::Network::AbuseReport::Message& msg, XmlEleme
 	XmlElement* message = messages->addChild(RBX::Name::declare("message", -1));
 	message->setValue(msg.text);
 	message->addAttribute(RBX::Name::declare("userID", -1), msg.userID);
-	message->addAttribute(
-	    RBX::Name::declare("guid", -1), msg.guid); // "guid" 00822700, addAttribute<std::string> 00497120
+	message->addAttribute(RBX::Name::declare("guid", -1), msg.guid);
 }
 
 namespace RBX
@@ -206,10 +193,6 @@ void addChild(const boost::shared_ptr<RBX::ModelInstance>& parent, const boost::
 void setAppearanceParentNull(RBX::Instance* instance);
 void setAppearanceParent(boost::shared_ptr<RBX::Instance> parent, boost::shared_ptr<RBX::Instance> instance);
 
-typedef boost::_bi::bind_t<void, void (*)(boost::shared_ptr<RBX::Instance>, boost::shared_ptr<RBX::Instance>),
-    boost::_bi::list2<boost::_bi::value<boost::shared_ptr<RBX::ModelInstance> >, boost::arg<1> > >
-    SetAppearanceParentBinder;
-
 namespace RBX
 {
 	namespace Network
@@ -291,7 +274,7 @@ namespace RBX
 			loadCharacterAppearance(!inGame);
 
 			if (SpawnerService* spawnerService = ServiceProvider::find<SpawnerService>(this))
-				spawnerService->SpawnPlayer(model, this); // 005d2b80 (declared in v8datamodel/SpawnerService.h)
+				spawnerService->SpawnPlayer(model, this);
 			else
 				workspace->moveToPoint(model.get(), G3D::Vector3(0.0f, 20.0f, 25.0f));
 		}
@@ -309,7 +292,6 @@ namespace RBX
 
 	namespace Security
 	{
-		static const Permissions kPermission1 = static_cast<Permissions>(1);
 		static const Permissions kPermission3 = static_cast<Permissions>(3);
 
 		// Checks whether a script identity has a given permission.
@@ -322,7 +304,7 @@ namespace RBX
 				return permission == None;
 			case LocalGUI:
 			case CmdLine:
-				return permission == None || permission == kPermission1;
+				return permission == None || permission == Administrator;
 			case Replicator:
 				return permission == None || permission == kPermission3;
 			case TrustedCOM:
@@ -334,8 +316,6 @@ namespace RBX
 		}
 	}
 }
-
-void setAppearanceParent(boost::shared_ptr<RBX::Instance> parent, boost::shared_ptr<RBX::Instance> instance);
 
 static void setAppearanceParents(boost::shared_ptr<RBX::Instance> character,
     boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance> > > instances)
@@ -385,7 +365,11 @@ void RBX::Network::Player::loadCharacterAppearance(bool blocking)
 
 namespace RBX
 {
- namespace Network { char sPlayer[] = "Player"; } }
+	namespace Network
+	{
+		char sPlayer[] = "Player";
+	}
+}
 Reflection::BoundProp<bool, 1> Player::prop_Under13(
     "Under13", "Data", &Player::under13, Reflection::PropertyDescriptor::STREAMING);
 Reflection::BoundProp<bool, 1> Player::prop_SuperSafeChat("SuperSafeChat", "Data", &Player::superSafeChat,
@@ -618,14 +602,13 @@ namespace Network {
 			}
 		}
 
-		// 00489910
 		G3D::Vector4 Player::getClientSimulateRegion() const
 		{
 			return G3D::Vector4((float)clientSimulateLow.x, (float)clientSimulateLow.y,
 			    (float)clientSimulateHigh.x, (float)clientSimulateHigh.y);
 		}
 
-		// 0048b8a0
+		// Writes a (low x, low y, high x, high y) region into a pair of replicated properties.
 		void Player::setRegion(const G3D::Vector4& r, Reflection::BoundProp<G3D::Vector2int16, 1>& low,
 		    Reflection::BoundProp<G3D::Vector2int16, 1>& high)
 		{
@@ -634,7 +617,6 @@ namespace Network {
 		}
 
 		// Builds the region around the head that this client simulates, resized by physics load.
-		// 004930d0
 		void Player::buildClientRegion(Region2& region)
 		{
 			RunService* rs = ServiceProvider::create<RunService>(this);
@@ -667,7 +649,3 @@ namespace Network {
 		}
 	}
 }
-
-typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::Network::Player>,
-    boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::Network::Player> > > >
-    FnBind;

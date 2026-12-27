@@ -6,7 +6,6 @@
 namespace RBX
 {
 	extern ContentProvider* guiContentProvider;
-// 00974d74
 
 	// Returns a texture proxy for a content id, or null if loading fails.
 	TextureProxyBaseRef Textures::getTextureProxy(Adorn* adorn, const ContentId& id)

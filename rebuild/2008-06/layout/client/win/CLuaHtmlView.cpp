@@ -8,7 +8,6 @@
 
 namespace
 {
-	// 00565950
 	bool ignoreChange()
 	{
 		return true;
@@ -114,7 +113,6 @@ void CLuaHtmlView::Binder::onPropertyChanged(const RBX::Reflection::PropertyDesc
 }
 
 // Replaces the inner HTML of the loaded page's body.
-// 0042ae50
 void CLuaHtmlView::setBody(const char* html)
 {
 	CComQIPtr<IHTMLDocument2> document(GetHtmlDocument());
@@ -127,7 +125,6 @@ void CLuaHtmlView::setBody(const char* html)
 	body->put_innerHTML(CComBSTR(html));
 }
 
-// 0042b5f0
 void CLuaHtmlView::unbindAll()
 {
 	RBX::DataModel::Lock lock(dataModel);

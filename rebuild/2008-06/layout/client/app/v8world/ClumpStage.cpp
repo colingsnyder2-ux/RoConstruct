@@ -13,6 +13,11 @@ namespace RBX
 	Joint* getJoint(Primitive* p, Joint::JointType jointType);
 
 	// Removes the primitive along with its free or anchor joint.
+	IStage::StageType ClumpStage::getStageType()
+	{
+		return CLUMP_STAGE;
+	}
+
 	void ClumpStage::onPrimitiveRemoving(Primitive* p)
 	{
 		Joint* j = p->getFirstJoint();

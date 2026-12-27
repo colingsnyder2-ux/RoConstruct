@@ -38,13 +38,11 @@ namespace Ogre
 
 		inline Real operator[](const size_t i) const
 		{
-			((void)0);
 			return *(&x + i);
 		}
 
 		inline Real& operator[](const size_t i)
 		{
-			((void)0);
 			return *(&x + i);
 		}
 
@@ -97,7 +95,6 @@ namespace Ogre
 		// Divides by a scalar.
 		inline Vector3 operator/(const Real fScalar) const
 		{
-			((void)0);
 			Real fInv = 1.0 / fScalar;
 			return Vector3(x * fInv, y * fInv, z * fInv);
 		}
@@ -195,7 +192,6 @@ namespace Ogre
 		// Divides by a scalar in place.
 		inline Vector3& operator/=(const Real fScalar)
 		{
-			((void)0);
 			Real fInv = 1.0 / fScalar;
 			x *= fInv;
 			y *= fInv;

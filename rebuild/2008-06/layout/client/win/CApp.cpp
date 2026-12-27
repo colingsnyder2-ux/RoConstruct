@@ -144,8 +144,6 @@ STDMETHODIMP CApp::ClearFileCache()
 
 OBJECT_ENTRY_AUTO(CLSID_App, CApp)
 
-// Workspace COM object map entry, pending object-map and provider selection proof.
-
 OBJECT_ENTRY_AUTO(CLSID_Workspace, CWorkspace)
 
 extern const CLSID browserAppClass; // 00816508
@@ -157,7 +155,7 @@ HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnk
 struct PlayApp : CRobloxApp
 {
 	CRobloxDoc* getPlay();
-}; // 0044bbf0 INFERRED thiscall (declaration only)
+}; // INFERRED: thiscall, declaration only (defined in CRobloxApp.cpp)
 
 // Creates a new game document and returns its workspace, after checking the calling site.
 STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
@@ -182,7 +180,7 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 			break;
 		}
 		case PlayWindowType: {
-						doc = static_cast<PlayApp*>(app)->getPlay(); // 0044bbf0
+			doc = static_cast<PlayApp*>(app)->getPlay();
 
 			workspace = doc->workspace;
 			POSITION pos = doc->GetFirstViewPosition();

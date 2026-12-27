@@ -138,7 +138,6 @@ boost::shared_ptr<RBX::DataModel> CRobloxDoc::getDataModel()
 	return boost::shared_ptr<RBX::DataModel>();
 }
 
-// 00450890
 inline RBX::VerbContainer* workspaceVerbs(RBX::Workspace* root)
 {
 	return root;
@@ -149,7 +148,7 @@ RBX::VerbContainer* CRobloxDoc::getVerbContainer()
 	return workspaceVerbs(getDataModel()->getWorkspace());
 }
 
-// 0042e550: common update handler used by several document commands.
+// Common update handler used by several document commands.
 void CRobloxDoc::OnUpdateAlwaysEnable(CCmdUI* ui)
 {
 	ui->Enable(TRUE);
@@ -160,7 +159,7 @@ inline RBX::RunService* documentRunService(const boost::shared_ptr<RBX::DataMode
 	return model ? model->create<RBX::RunService>() : 0;
 }
 
-// 00453670: invoke undo under the document model lock.
+// Invoke undo under the document model lock.
 void CRobloxDoc::OnEditUndo()
 {
 	boost::shared_ptr<RBX::DataModel> model = workspace->getDataModel();
@@ -168,7 +167,7 @@ void CRobloxDoc::OnEditUndo()
 	model->create<RBX::ChangeHistoryService>()->unplay();
 }
 
-// 004538b0: redo the next recorded change.
+// Redo the next recorded change.
 void CRobloxDoc::OnEditRedo()
 {
 	boost::shared_ptr<RBX::DataModel> model = workspace->getDataModel();
@@ -202,7 +201,7 @@ void CRobloxDoc::OnUpdateEditRedo(CCmdUI* ui)
 	ui->SetText(caption);
 }
 
-// 00453af0: enable command when selection has entries.
+// Enable command when selection has entries.
 void CRobloxDoc::OnUpdateHasSelection(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
@@ -210,14 +209,14 @@ void CRobloxDoc::OnUpdateHasSelection(CCmdUI* ui)
 	ui->Enable(selected->selection->size() > 0);
 }
 
-// 00454040: pause is available while simulation runs.
+// Pause is available while simulation runs.
 void CRobloxDoc::OnUpdateRunPause(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	ui->Enable(getDataModel()->create<RBX::RunService>()->getRunState() == RBX::RS_RUNNING);
 }
 
-// 00454170: stop is available for local simulation without a local player.
+// Stop is available for local simulation without a local player.
 void CRobloxDoc::OnUpdateRunReset(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
@@ -226,7 +225,7 @@ void CRobloxDoc::OnUpdateRunReset(CCmdUI* ui)
 	ui->Enable(state && !player);
 }
 
-// 00454300: run is unavailable for remote clients or an active simulation.
+// Run is unavailable for remote clients or an active simulation.
 void CRobloxDoc::OnUpdateRunRun(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
@@ -268,7 +267,7 @@ inline bool RBX::ScriptContext::hasState() const
 	return globalState != 0;
 }
 
-// 00454490: enable script operations when a Lua state exists.
+// Enable script operations when a Lua state exists.
 void CRobloxDoc::OnUpdateToolsGc(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
@@ -276,7 +275,7 @@ void CRobloxDoc::OnUpdateToolsGc(CCmdUI* ui)
 	ui->Enable(context && context->hasState());
 }
 
-// 004547b0: display active script thread count.
+// Display active script thread count.
 void CRobloxDoc::OnUpdateScriptThreads(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
@@ -295,7 +294,7 @@ void CRobloxDoc::OnUpdateScriptThreads(CCmdUI* ui)
 	}
 }
 
-// 00450d90: display simulation duty cycle.
+// Display simulation duty cycle.
 void CRobloxDoc::OnUpdateIndicatorDutyCycle(CCmdUI* ui)
 {
 	if (getDataModel())
@@ -308,7 +307,7 @@ void CRobloxDoc::OnUpdateIndicatorDutyCycle(CCmdUI* ui)
 	}
 }
 
-// 00454920: display script allocator heap usage.
+// Display script allocator heap usage.
 void CRobloxDoc::OnUpdateScriptMemory(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
@@ -328,7 +327,7 @@ void CRobloxDoc::OnUpdateScriptMemory(CCmdUI* ui)
 	}
 }
 
-// 004545d0: collect Lua garbage and report allocator and thread totals.
+// Collect Lua garbage and report allocator and thread totals.
 void CRobloxDoc::OnToolsGc()
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
@@ -345,14 +344,14 @@ void CRobloxDoc::OnToolsGc()
 	}
 }
 
-// 00454f30: enable abuse reporting when the players service supports it.
+// Enable abuse reporting when the players service supports it.
 void CRobloxDoc::OnUpdateToolsReportAbuse(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	ui->Enable(getDataModel()->create<RBX::Network::Players>()->canReportAbuse() != 0);
 }
 
-// 0044f7c0: save selected instances to a model file.
+// Save selected instances to a model file.
 void CRobloxDoc::OnFileSaveSelectionAsModel()
 {
 	CString filter;
@@ -365,7 +364,7 @@ void CRobloxDoc::OnFileSaveSelectionAsModel()
 	}
 }
 
-// 0044fc50 / 0044fcc0: open native publish dialogs.
+// Open native publish dialogs.
 void CRobloxDoc::OnFilePublishAsPlace()
 {
 	CPublishAsPlaceDialog dialog(workspace, 0);
@@ -378,7 +377,7 @@ void CRobloxDoc::OnFilePublishSelectionToRoblox()
 	dialog.DoModal();
 }
 
-// 0044fd30: show the in-game abuse report dialog.
+// Show the in-game abuse report dialog.
 void CRobloxDoc::OnToolsReportAbuse()
 {
 	CRobloxDHtmlDialog dialog(0x7b, applicationBaseUrl() + "/AbuseReport/InGameChat.aspx", 0);
@@ -428,7 +427,7 @@ void CRobloxDoc::OnToolsTestStartPlayer()
 	}
 }
 
-// 00455580: stop simulation, restore the saved place and rebuild joints.
+// Stop simulation, restore the saved place and rebuild joints.
 void CRobloxDoc::OnRunReset()
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
@@ -442,7 +441,7 @@ void CRobloxDoc::OnRunReset()
 	}
 }
 
-// 00450f30: insert a model file into the current place.
+// Insert a model file into the current place.
 void CRobloxDoc::OnInsertIntoFromFile()
 {
 	CString filter;
@@ -456,14 +455,14 @@ void CRobloxDoc::OnInsertIntoFromFile()
 	}
 }
 
-// 00455460: pause the current simulation.
+// Pause the current simulation.
 void CRobloxDoc::OnRunPause()
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	documentRunService(getDataModel())->setRunState(RBX::RS_PAUSED);
 }
 
-// 00455820: snapshot before entering play, then start simulation.
+// Snapshot before entering play, then start simulation.
 void CRobloxDoc::OnRunRun()
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
@@ -475,7 +474,7 @@ void CRobloxDoc::OnRunRun()
 	documentRunService(getDataModel())->setRunState(RBX::RS_RUNNING);
 }
 
-// 0044f8d0: preserve original save guard before calling MFC.
+// Preserve original save guard before calling MFC.
 BOOL CRobloxDoc::DoSave(LPCTSTR path, BOOL replace)
 {
 	if (!canSaveDocument(workspace->getDataModel().get()))
@@ -483,7 +482,7 @@ BOOL CRobloxDoc::DoSave(LPCTSTR path, BOOL replace)
 	return CDocument::DoSave(path, replace);
 }
 
-// 0044f9b0: save through the native COM workspace.
+// Save through the native COM workspace.
 BOOL CRobloxDoc::OnSaveDocument(LPCTSTR path)
 {
 	if (!canSaveDocument(workspace->getDataModel().get()))
@@ -494,7 +493,7 @@ BOOL CRobloxDoc::OnSaveDocument(LPCTSTR path)
 	return TRUE;
 }
 
-// 004533f0: reject cached paths, then load and enable history.
+// Reject cached paths, then load and enable history.
 BOOL CRobloxDoc::OnOpenDocument(LPCTSTR path)
 {
 	{
@@ -534,7 +533,7 @@ BOOL CRobloxDoc::OnOpenDocument(LPCTSTR path)
 	}
 }
 
-// 0044fb80: keep document and DataModel titles in sync.
+// Keep document and DataModel titles in sync.
 void CRobloxDoc::SetTitle(LPCTSTR title)
 {
 	CDocument::SetTitle(title);
@@ -545,7 +544,7 @@ void CRobloxDoc::SetTitle(LPCTSTR title)
 	}
 }
 
-// 004508f0: query dirty state while holding the DataModel lock.
+// Query dirty state while holding the DataModel lock.
 BOOL CRobloxDoc::IsModified()
 {
 	if (getDataModel())
@@ -556,7 +555,7 @@ BOOL CRobloxDoc::IsModified()
 	return FALSE;
 }
 
-// 0044fad0: synchronize MFC modification flag with native IDataState.
+// Synchronize MFC modification flag with native IDataState.
 void CRobloxDoc::SetModifiedFlag(BOOL modified)
 {
 	m_bModified = modified;
@@ -618,7 +617,7 @@ inline const RBX::Name& RBX::Verb::getName() const
 	return name;
 }
 
-// 00451a10: external verb ownership stays with its container.
+// External verb ownership stays with its container.
 void CRobloxDoc::bindExisting(UINT id, RBX::Verb* verb)
 {
 	if (verb)
@@ -633,7 +632,7 @@ void CRobloxDoc::bindExisting(UINT id, RBX::Verb* verb)
 	}
 }
 
-// 00451a60: document also tracks the newly owned verb.
+// Document also tracks the newly owned verb.
 void CRobloxDoc::bindOwned(UINT id, RBX::Verb* verb)
 {
 	if (verb)
@@ -648,7 +647,7 @@ void CRobloxDoc::bindOwned(UINT id, RBX::Verb* verb)
 	}
 }
 
-// 00451690: route mapped commands through the workspace verb container.
+// Route mapped commands through the workspace verb container.
 template<>
 BOOL VerbBinder<CRobloxDoc, CDocument>::OnCmdMsg(UINT id, int code, void* extra, AFX_CMDHANDLERINFO* info)
 {

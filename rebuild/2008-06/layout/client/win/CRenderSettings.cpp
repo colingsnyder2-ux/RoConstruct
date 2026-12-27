@@ -242,8 +242,6 @@ const float CRenderSettings::defaultMeshDetail = 50.0f;
 // INFERRED: field names are guesses. The 0x144/0x148 offsets come from the disassembly.
 // The descriptor at 0x0096d448 is an unknown global, so it is declared as an extern.
 
-// 00448220
-
 G3D::Vector2int16 CRenderSettings::getFullscreenSize() const
 {
 	return fullscreenSize;
@@ -284,7 +282,6 @@ namespace RBX
 	namespace Reflection
 	{
 		// Registers the names of the antialiasing sample count enum.
-		// 00447060
 		template<>
 		EnumDesc<CRenderSettings::AASamples>::EnumDesc()
 		    : EnumDescriptor("AASamples", typeid(CRenderSettings::AASamples))
@@ -295,7 +292,6 @@ namespace RBX
 		}
 
 		// Registers the names of the graphics mode enum.
-		// 004471e0
 		template<>
 		EnumDesc<CRenderSettings::GraphicsMode>::EnumDesc()
 		    : EnumDescriptor("GraphicsMode", typeid(CRenderSettings::GraphicsMode))
@@ -308,7 +304,6 @@ namespace RBX
 		}
 
 		// Registers the names of the frame rate manager mode enum.
-		// 00447380
 		template<>
 		EnumDesc<CRenderSettings::FrameRateManagerMode>::EnumDesc()
 		    : EnumDescriptor("Framerate Manager", typeid(CRenderSettings::FrameRateManagerMode))
@@ -330,7 +325,6 @@ namespace RBX
 		}
 
 		// Registers the names of the bevel mode enum.
-		// 00447680
 		template<>
 		EnumDesc<CRenderSettings::BevelMode>::EnumDesc() : EnumDescriptor("Bevels", typeid(CRenderSettings::BevelMode))
 		{
@@ -340,7 +334,6 @@ namespace RBX
 		}
 
 		// Registers the names of the shadow mode enum.
-		// 00447800
 		template<>
 		EnumDesc<CRenderSettings::ShadowMode>::EnumDesc()
 		    : EnumDescriptor("Shadow", typeid(CRenderSettings::ShadowMode))
@@ -351,7 +344,6 @@ namespace RBX
 		}
 
 		// Registers the names of the surface type enum.
-		// 0064d750
 		template<>
 		EnumDesc<SurfaceType>::EnumDesc() : EnumDescriptor("SurfaceType", typeid(SurfaceType))
 		{

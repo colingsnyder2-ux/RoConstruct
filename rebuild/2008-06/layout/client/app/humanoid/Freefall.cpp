@@ -8,12 +8,9 @@
 #include "humanoid/Humanoid2008.h"
 #include "humanoid/HumanoidStates2.h"
 #include "AppUnit664/HumanoidForceLimits.h"
-#include "v8world/ClumpStage2008.h"
 
 namespace RBX
 {
-	class Body;
-
 	namespace HUMAN
 	{
 		const char sFreefall[] = "Freefall";
@@ -73,12 +70,6 @@ namespace RBX
 		    const G3D::Vector3& low, const G3D::Vector3& high, const G3D::Vector3& value)
 		{
 			return value.clamp(low, high);
-		}
-
-		static __forceinline void accumulateReaction(SimBody* simBody, const G3D::Vector3& force, const G3D::Vector3& position)
-		{
-			if (simBody)
-				simBody->accumulateForce(force, position);
 		}
 
 		// Pushes the body upward off the floor until it reaches jump speed, with a reaction on the floor.
@@ -183,10 +174,5 @@ namespace RBX
 	const Name& Named<HUMAN::Balancing, HUMAN::sGettingUp>::getName() const
 	{
 		return Name::declare<HUMAN::sGettingUp>();
-	}
-
-	IStage::StageType ClumpStage::getStageType()
-	{
-		return CLUMP_STAGE;
 	}
 }

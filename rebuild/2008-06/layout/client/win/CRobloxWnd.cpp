@@ -103,7 +103,6 @@ namespace RBX
 }
 
 // Builds the game GUI once the renderer and data model are both available.
-// 0045ead0
 void CRobloxWnd::finishAttach()
 {
 	adorn->makeCurrent();
@@ -132,7 +131,6 @@ void CRobloxWnd::OnSizeMessage(UINT type, int cx, int cy)
 }
 
 // Resizes the G3D render device, with special handling for the Radeon 7500.
-// 0045d650
 void CRobloxWnd::resizeG3D(UINT, int width, int height)
 {
 	if (adorn == 0 || renderDevice.get() == 0)
@@ -281,7 +279,6 @@ namespace RBX
 }
 
 // Paints the 3D view, creating the renderer first if needed.
-// 0045e910
 bool CRobloxWnd::tryPaint()
 {
 	bool drawn = false;
@@ -786,7 +783,6 @@ CRobloxWnd::RenderStatsItem::RenderStatsItem(RenderStats* renderStats) : renderS
 }
 
 // Updates the on-screen render stats about chunk aggregation.
-// 0045f570
 void CRobloxWnd::RenderStatsItem::update()
 {
 	int chunks = RenderStats::chunkCount;
@@ -830,7 +826,6 @@ namespace RBX
 }
 
 // Creates the RbxGfx renderer and view for this window.
-// 0045cbf0
 void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 {
 	G3D::GWindow::Settings settings;
@@ -952,7 +947,6 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 	visualEngine->camera->lookAt(0, 50, 0);
 }
 
-// 0045aeb0
 LRESULT CRobloxWnd::OnMessage4bb(WPARAM, LPARAM)
 {
 	SetFocus();
@@ -960,7 +954,6 @@ LRESULT CRobloxWnd::OnMessage4bb(WPARAM, LPARAM)
 }
 
 // Detaches the data model and releases the renderer as the window is destroyed.
-// 0045fd80
 void CRobloxWnd::OnDestroy()
 {
 	swapBuffers();
@@ -970,7 +963,6 @@ void CRobloxWnd::OnDestroy()
 }
 
 // Renders one frame of the 3D scene and overlays under the data model lock.
-// 0045bc80
 void CRobloxWnd::render(bool render2d)
 {
 	renderDevice->pushState();
@@ -1003,7 +995,6 @@ inline void RBX::ControllerService::setHardwareDevice(UserInputBase* device)
 }
 
 // Detaches the old data model and hooks the renderer and input up to the new one.
-// 0045f7b0
 void CRobloxWnd::setDataModel(void* document)
 {
 	IUnknown* unknown = static_cast<IUnknown*>(document);
@@ -1072,8 +1063,6 @@ void CRobloxWnd::attachRbxGfxAdorn()
 	RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(visualEngine);
 	adornRbx.reset(adorn);
 }
-
-// 0045d850
 
 // Creates the G3D view and adornment renderer.
 void CRobloxWnd::attachG3DAdorn()

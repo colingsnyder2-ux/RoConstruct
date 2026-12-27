@@ -1,7 +1,6 @@
 // AdornRbxGfxShapes.cpp
 // Sparkle particle effect for adornments.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// INFERRED: slot/signature from AdornRbxGfx2008.h; body shape (forward, copy x/y) mirrors drawFont2D 0066fda0.
 #include "RbxGraphics/AdornRbxGfx2008.h"
 #include "OgreRbx/VisualEngine2008.h"
 #include <OgreSceneManager.h>

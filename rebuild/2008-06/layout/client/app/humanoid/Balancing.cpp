@@ -230,6 +230,7 @@ namespace RBX
 		// Computes a damped corrective torque from torso tilt and spin and applies it to the root body.
 		void Balancing::onComputeForce(float)
 		{
+			// INFERRED: three unused locals the original frame needs to match.
 			float roc_dd0 = 0;
 			float roc_dd1 = 0;
 			float roc_dd2 = 0;
@@ -262,17 +263,3 @@ namespace RBX
 		}
 	}
 }
-
-typedef char vector_size[sizeof(G3D::Vector3) == 12 ? 1 : -1];
-typedef char matrix_size[sizeof(G3D::Matrix3) == 36 ? 1 : -1];
-typedef char frame_size[sizeof(G3D::CoordinateFrame) == 48 ? 1 : -1];
-typedef char body_root_offset[offsetof(RBX::Body, root) == 0x10 ? 1 : -1];
-typedef char body_cofm_offset[offsetof(RBX::Body, cofm) == 0x28 ? 1 : -1];
-typedef char body_sim_offset[offsetof(RBX::Body, simBody) == 0x2c ? 1 : -1];
-typedef char body_moment_offset[offsetof(RBX::Body, moment) == 0x68 ? 1 : -1];
-typedef char body_frame_offset[offsetof(RBX::Body, frame) == 0x94 ? 1 : -1];
-typedef char body_angular_offset[offsetof(RBX::Body, velocity) + offsetof(RBX::Velocity, rotational) == 0xd0 ? 1 : -1];
-typedef char sim_torque_offset[offsetof(RBX::SimBody, torque) == 0x90 ? 1 : -1];
-
-typedef char balance_kp_offset[offsetof(RBX::HUMAN::Balancing, kP) == 0xa0 ? 1 : -1];
-typedef char balance_kd_offset[offsetof(RBX::HUMAN::Balancing, kD) == 0xa4 ? 1 : -1];

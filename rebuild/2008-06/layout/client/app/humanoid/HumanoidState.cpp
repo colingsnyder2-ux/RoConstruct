@@ -9,8 +9,6 @@
 #include "AppDraw/Draw.h"                // Draw::selectionBox(const Part&, Adorn*, const Color4&) 00676e00
 #include "AppDraw/DrawAdorn.h"           // DrawAdorn::cylinder 006773f0 (findClimbable 00644c80)
 #define NATIVE_HUMANOID2008_DONOR_CONNECTOR
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#define NATIVE_HUMANOID2008_DONOR_CONNECTOR
 // The state factories 00643660 / 00643280 construct every leaf state (constructors out of line in their own units).
 #include "humanoid/HumanoidStates2.h"
 #define NATIVE_SIMJOB_PENDING // RunningNoPhysics / StrafingNoPhysics (humanoid/HumanoidStates3.h, v8world/SimJob.h)
@@ -39,7 +37,6 @@ namespace RBX
 			setLimbFlag(false);
 		}
 
-		// 006435c0
 		HumanoidState::~HumanoidState()
 		{
 			setLimbFlag(false);
@@ -51,21 +48,18 @@ namespace RBX
 			return humanoid;
 		}
 
-		// 00643d30
 		Primitive* HumanoidState::getFloorPrimitive() const
 		{
 			PartInstance* part = floorPart.get();
 			return part ? part->getPrimitive() : NULL;
 		}
 
-		// 00643330
 		bool HumanoidState::speedSettled() const
 		{
 			return (speed38 < speed3c * 0.5f) || (speed38 > speed3c * 2.0f);
 		}
 
 		// Returns the walk velocity from the humanoid's walk direction, remembering the previous speed.
-		// 00643b60
 		G3D::Vector3 HumanoidState::computeWalkVelocity()
 		{
 			G3D::Vector3 velocity = humanoid->updateWalkDirection() * 16.0f;
@@ -126,7 +120,6 @@ namespace RBX
 		}
 
 		// Casts a ray into the world and returns the part it hits, if any.
-		// 00643f10
 		boost::shared_ptr<PartInstance> HumanoidState::floorPartFromRay(const G3D::Ray& ray, float maxDistance)
 		{
 			float distance;
@@ -139,7 +132,6 @@ namespace RBX
 		}
 
 		// Returns true if the torso or head is intersecting anything outside the character.
-		// 006444f0
 		bool HumanoidState::onFloorStep()
 		{
 			if (World* world = humanoid->getWorld())
@@ -158,7 +150,6 @@ namespace RBX
 		}
 
 		// Updates limb flags, finds the floor and its motion, and checks for climbables before a step.
-		// 006451c0
 		void HumanoidState::preStep(float dt)
 		{
 			PartInstance* oldFloor = floorPart.get();
@@ -195,7 +186,6 @@ namespace RBX
 		}
 
 		// Creates the humanoid state object that matches the given state type.
-		// 00643660
 		HumanoidState* HumanoidState::create(int stateType, Humanoid* humanoid)
 		{
 			switch (stateType)
@@ -229,7 +219,6 @@ namespace RBX
 			}
 		}
 
-		// 00643280
 		HumanoidState* HumanoidState::createDefault(Humanoid* humanoid)
 		{
 			return new Running(humanoid);
@@ -333,7 +322,7 @@ namespace RBX
 				humanoid->getLeftLeg()->getPrimitive()->getBody()->setCanThrottle(value);
 		}
 
-		// 006439b0 (registry func_006439b0; declared INFERRED in humanoid/HumanoidState.h; callers tipped 00643a30 and
+		// Up component of the torso's vertical axis: 1 when standing straight.
 		float HumanoidState::getRatio() const
 		{
 			if (Body* torso = humanoid->getTorsoBody())
@@ -366,7 +355,7 @@ namespace RBX
 		}
 
 		// True if the instance is anywhere below the given ancestor.
-		static inline bool donorIsDescendentOf(const Instance* instance, const Instance* ancestor)
+		static inline bool isInside(const Instance* instance, const Instance* ancestor)
 		{
 			Instance* thisParent = instance->getParent();
 			if (ancestor == thisParent)
@@ -392,7 +381,7 @@ namespace RBX
 			for (int i = 0; i < count; ++i)
 			{
 				PartInstance* part = array14[i];
-				if (!donorIsDescendentOf(part, character))
+				if (!isInside(part, character))
 				{
 					if (adorn)
 						Draw::selectionBox(part->getPart(), adorn, G3D::Color4(G3D::Color3::red()));

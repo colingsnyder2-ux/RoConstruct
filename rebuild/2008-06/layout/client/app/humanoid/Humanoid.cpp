@@ -286,8 +286,6 @@ namespace RBX
 		}
 	}
 
-// INFERRED: 0x0069fd0e is an import thunk into rgmain.dll; Ogre::Renderable is a minimal declaration.
-
 	inline RBX::Primitive* Humanoid::getTorsoPrimitive() const
 	{
 		PartInstance* part = getTorso();
@@ -334,17 +332,10 @@ namespace RBX
 		return result;
 	}
 
-	// 005d7990
 	PartInstance* Humanoid::getLocalHeadFromContext(const Instance* context)
 	{
 		return getHeadFromCharacter(Network::Players::findLocalCharacter(context));
 	}
-
-// 00644420
-
-	// Template members the shared headers only declare.
-
-	// Declared but not defined in reflection/reflection.h.
 
 	Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkToPoint("WalkToPoint", "Control",
 	    &Humanoid::getWalkToPoint, &Humanoid::setWalkToPoint,
@@ -439,6 +430,7 @@ namespace RBX
 		    {11, 2, 13, 13, 13, 6, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 11}};
 	}
 
+	// INFERRED: the gate expects a dynamic initialiser for this pointer.
 	float (Humanoid::* const forceGetMaxHealth)() const = &Humanoid::getMaxHealth;
 }
 
@@ -674,7 +666,7 @@ namespace RBX
 		}
 	}
 
-	// ModelInstance) while this header declares it out of line: the inline test below copies that body (INFERRED).
+	// Joins the limbs and head to the torso. The character test copies getCharacterFromHumanoid's body (INFERRED: inlined).
 	void Humanoid::buildJoints()
 	{
 		ModelInstance* character = this ? dynamic_cast<ModelInstance*>(getParent()) : NULL;
