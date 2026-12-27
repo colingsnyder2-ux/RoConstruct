@@ -71,8 +71,6 @@ namespace RBX
 	// 009762d0: "BrickColor" descriptor (initializer 007f4690: getter 004e5b90 getColor, setter setColor 0059df40,
 	const Reflection::PropDescriptor<PartInstance, BrickColor> PartInstance::prop_BrickColor("BrickColor", "Appearance",
 	    &PartInstance::getColor, &PartInstance::setColor, Reflection::PropertyDescriptor::STANDARD);
-	// initializers 007f45d0 / 007f4930 / 007f49f0 / 007f4a50 / 007f4ab0 load the category from it instead of pushing a
-	// literal.
 	const char* category_Part = "Part";
 	// 0097603c: file-local UI "Shape" descriptor (initializer 007f45d0: getter getPartType 005cc410, setter
 	Reflection::EnumPropDescriptor<PartInstance, Part::PartType> prop_shapeUi("Shape", category_Part,

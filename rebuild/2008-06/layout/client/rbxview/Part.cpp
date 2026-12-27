@@ -21,8 +21,7 @@
 
 // INFERRED: descriptive helper/global names (same externs as ViewNewSurfaceMaterial2008.cpp), target calls
 // 00551920 / 005ef840 and the global RCP 00972878. 00551730 is RBX::RenderBase::createMaterial,
-// defined in AppUnit550AggregateChunk.cpp and declared in RenderLib/AggregateChunk2008.h (redeclared here; the
-// earlier extern createPartMaterial() named no definition and linked to a stub).
+// declared in RenderLib/AggregateChunk2008.h (redeclared here).
 namespace RBX
 {
 	namespace RenderBase
@@ -32,7 +31,7 @@ namespace RBX
 }
 
 extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
-extern std::string composeClothingTexture(std::string, const RBX::Name&, bool, float);
+extern std::string migrateAtlas(std::string, const RBX::Name&, bool, float);
 // 009326f8 (not 00826fd4): the writable .data float the three clothing setFloatProperty calls load (offsets 1273 /
 // 1614 / 1908 of this body); data-initialized to 1.0f and halved by CRobloxWnd::createRenderer 0045d4c0 on low video
 // memory. Declared exactly as CRobloxWndWindow.cpp declares it (INFERRED placeholder name, no unit defines it yet);
@@ -113,7 +112,7 @@ namespace RBX
 											if (pantsStatus == ContentProvider::Succeeded)
 											{
 												std::string composed =
-												    composeClothingTexture(filename, pants.mimeType(), false, 1.0f);
+												    migrateAtlas(filename, pants.mimeType(), false, 1.0f);
 												material = RenderBase::createMaterial();
 												material->appendLevel(TextureProxyBaseRef(NULL), color, 0.9f, 50.0f,
 												    partInstance->getReflectance(), partInstance->alpha());
@@ -136,7 +135,7 @@ namespace RBX
 												do
 												{
 													std::string composed =
-													    composeClothingTexture(filename, shirt.mimeType(), false, 1.0f);
+													    migrateAtlas(filename, shirt.mimeType(), false, 1.0f);
 													if (humanoid->getTorso() == partInstance.get() &&
 													    material.notNull() && material.notNull())
 													{
@@ -692,17 +691,9 @@ namespace RBX
 			float d = s2 * maxf(maxf(ax, ay), az);
 			radius = d * 0.5f;
 		}
-	}
-}
 
-// INFERRED: descriptive helper/global names, target calls 00551730/00551920 and float relocation.
-extern RBX::RenderBase::MaterialBase* createPartMaterial();
 // INFERRED: original Decal::getMaterial reads writable global 0x009326f8 (confirmed by original data-reference scan).
 
-namespace RBX
-{
-	namespace ViewNew
-	{
 		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Texture::getMaterial()
 		{
 			ContentProvider::Status status;
@@ -715,7 +706,7 @@ namespace RBX
 					            ->requestContentFile(decal->getTexture(), &status, filename),
 					        status == 1))
 					{
-						material = createPartMaterial();
+						material = RenderBase::createMaterial();
 						TextureProxyBase* texture = createPartTexture(view->textureManager.get(), filename, true);
 						// INFERRED: original loads PartInstance +0x328; semantic field name unconfirmed.
 						float transparency = partInstance->getAlphaModifier();

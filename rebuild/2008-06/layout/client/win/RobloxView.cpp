@@ -14,7 +14,6 @@
 #include "v8datamodel/ChangeHistoryService.h"
 #include "Network/Players.h"
 
-// Inline in the original, as in CRobloxDoc.cpp.
 inline const RBX::Name& RBX::Verb::getName() const
 {
 	return name;
@@ -22,7 +21,6 @@ inline const RBX::Name& RBX::Verb::getName() const
 
 void reportViewException(const std::exception&);
 
-// Inline in the original; same shape as CRobloxDoc::bindExisting.
 inline void CRobloxView::bindName(UINT id, const RBX::Name& source)
 {
 	const RBX::Name* name = &source;
@@ -317,8 +315,6 @@ void CRobloxView::OnInsertFromFileAt()
 	insertFromFile(2); // 00459550: push 2
 }
 
-// INFERRED: local flag layout and the inlined find<Players>(const Instance*) null check (00491d50); byte-proved (IDENTICAL).
-
 void CRobloxView::OnUpdateAlwaysEnable(CCmdUI* pCmdUI)
 {
 	pCmdUI->Enable(TRUE);
@@ -410,7 +406,6 @@ void CRobloxView::showHelp()
 }
 
 // 0045a140: shows the reflector pane while a client is present and super-safe mode is off.
-// INFERRED: local flag layout and the inlined find<Players>(const Instance*) null check (00491d50); byte-proved (IDENTICAL).
 LRESULT CRobloxView::updateReflector(WPARAM, LPARAM)
 {
 	if (m_hWnd)

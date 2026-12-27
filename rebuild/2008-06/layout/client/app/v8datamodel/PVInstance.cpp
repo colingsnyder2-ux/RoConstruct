@@ -160,7 +160,6 @@ namespace RBX
 		}
 	}
 
-	// inline in every caller (TopPVController first: 00608b64 / 00608bad / 00608d13)
 	void PVInstance::dirtyAll()
 	{
 		TopPVController.setDirty();

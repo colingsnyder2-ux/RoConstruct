@@ -13,7 +13,7 @@ namespace G3D
 typedef char glight_size[sizeof(G3D::GLight) == 80 ? 1 : -1];
 typedef char lighting_size[sizeof(G3D::Lighting) == 88 ? 1 : -1];
 typedef char lighting_parameters_size[sizeof(G3D::LightingParameters) == 248 ? 1 : -1];
-bool brighter(const G3D::GLight& A, const G3D::GLight& B);
+bool compareLights(const G3D::GLight& A, const G3D::GLight& B);
 
 namespace RBX
 {
@@ -72,7 +72,7 @@ namespace RBX
 				}
 			}
 
-			lighting->shadowedLightArray.sort(brighter);
+			lighting->shadowedLightArray.sort(compareLights);
 
 			int excessShadowLights = lighting->shadowedLightArray.size() - numShadowLights;
 
@@ -87,7 +87,7 @@ namespace RBX
 				lighting->shadowedLightArray.resize(lighting->shadowedLightArray.size() - excessShadowLights, true);
 			}
 
-			lighting->lightArray.sort(brighter);
+			lighting->lightArray.sort(compareLights);
 
 			int excessLights = lighting->lightArray.size() - numNonShadowLights;
 

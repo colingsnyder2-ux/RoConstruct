@@ -155,5 +155,3 @@ namespace RBX
 		return NativeToolName<NullTool>::get();
 	}
 }
-
-// INFERRED: scalar deleting destructor of a HumanoidState subclass (two vptrs, +0/+4); the base destructor takes only ecx, so it is __fastcall with one parameter (no edx zeroing).

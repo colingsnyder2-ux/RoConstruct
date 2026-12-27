@@ -747,8 +747,6 @@ namespace RBX
 
 // INFERRED: minimal local boost::shared_ptr layout; real headers not shown.
 
-// INFERRED: callees may throw, so the temp gets an EH frame (extern "C" is nothrow under /EHsc otherwise).
-
 namespace RBX
 {
 	// 0097b7e0
@@ -834,7 +832,6 @@ namespace RBX
 				continue;
 			}
 
-			// inlined setBackendToolState(next)
 			if (next != (int)backendToolState)
 			{
 				setBackendToolStateNoReplicate(next);

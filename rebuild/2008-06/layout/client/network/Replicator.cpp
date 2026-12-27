@@ -250,8 +250,6 @@ namespace RBX
 			    NetworkSettings::singleton().minExtraPing, NetworkSettings::singleton().extraPingVariance);
 		}
 
-// Absorbs Replicator_4.cpp (twin unit, removed).
-
 		// event_Disconnection). INFERRED: file-local here because Network/Replicator2008.h (not this lease) does not
 		Reflection::SignalDesc<Replicator, void(std::string, bool)> Replicator::event_Disconnection(
 		    "Disconnection", "peer", "lostConnection");
@@ -611,7 +609,6 @@ namespace RBX
 		      instanceBits(0)
 		{
 			ping = createChildItem("Ping");
-			// A named item: the target calls 005ca240 before pushing the arguments of 004b60c0.
 			Item* bitsSent = createBoundChildItem(*replicator->profileBitsSent);
 			bitsSent->createBoundChildItem<bool>("Bandwidth Exceeded", statistics->bandwidthExceeded);
 
@@ -790,7 +787,7 @@ namespace RBX
 			replicator.pendingNewInstances.insert(instance.get());
 		}
 
-		// constructor records the instance in pendingDeleteInstances +0x2cb0 (same folded set insert 005e8c40).
+		// constructor records the instance in pendingDeleteInstances.
 		Replicator::DeleteInstanceItem::DeleteInstanceItem(
 		    Replicator& replicator, const boost::shared_ptr<const Instance>& instance)
 		    : Item(replicator),

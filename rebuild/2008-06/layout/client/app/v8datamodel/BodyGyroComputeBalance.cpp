@@ -23,7 +23,8 @@ namespace G3D
 		Vector3&operator+=(const Vector3&v){float oldX=x;_ReadWriteBarrier();x=oldX+v.x;float oldY=y;_ReadWriteBarrier();y=oldY+v.y;float oldZ=z;_ReadWriteBarrier();z=oldZ+v.z;return *this;}
 		static const Vector3&zero(){static Vector3 v(0,0,0);return v;}
 	};
-	struct Matrix3 {
+	class Matrix3 {
+	public:
 		float elt[3][3];
 		Matrix3(){}Matrix3(const Matrix3&);
 		Matrix3 transpose()const;Vector3 getColumn(int)const;
@@ -45,11 +46,15 @@ namespace RBX
 	struct Velocity {G3D::Vector3 linear,rotational;};
 	struct PV {G3D::CoordinateFrame position;Velocity velocity;};
 	struct Math {static G3D::Vector3 toDiagonal(const G3D::Matrix3&);};
-	struct Cofm {const G3D::Matrix3&getMoment()const;};
+	class Cofm {
+	public:const G3D::Matrix3&getMoment()const;};
 	class Body;
-	struct SimBody {
+	class SimBody {
+	public:
 		Body*body;float dt;bool dirty;char unused[0x90-9];G3D::Vector3 torque;
+	private:
 		void update();
+	public:
 		void accumulateTorque(const G3D::Vector3&v){if(dirty)update();torque+=v;}
 	};
 	class Body {public:

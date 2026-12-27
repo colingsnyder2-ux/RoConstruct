@@ -193,7 +193,7 @@ namespace RBX
 					for (size_t j = 0; j < 256; j++)
 					{
 						colorTable[j] = G3D::Color3uint8(j, j, j);
-						Render::TextureProxy::shadePixel(color, colorTable[j]);
+						RenderNew::TextureProxy::shadePixel(color, colorTable[j]);
 					}
 
 					for (int x = 0; x < strip.width; x++)
@@ -256,7 +256,7 @@ namespace RBX
 #define NOMINMAX
 
 // INFERRED: loadTexture spelling; original caller TextureProxy::resolve binds007adfb0.
-bool loadTexture(const Ogre::String& filename, Ogre::Image& image)
+bool RBX::RenderNew::loadTexture(const Ogre::String& filename, Ogre::Image& image)
 {
 	const char* extensions[] = {
 	    "png", "jpg", "gif", "bmp", "tif", "tiff", "pbm", "pgm", "tga", "dds", "xpm", "jig", "ico"};
@@ -346,7 +346,9 @@ namespace Ogre
 	void releaseUnusedResources(ResourceManager&, const String&, const StringVector&);
 }
 
-namespace PlayerNativeMaterial
+namespace RBX
+{
+namespace RenderNew
 {
 	void collectUnusedTextures()
 	{
@@ -362,6 +364,7 @@ namespace PlayerNativeMaterial
 			                                            " => " + Ogre::StringConverter::toString(after));
 		}
 	}
+}
 }
 
 // INFERRED: names of the three unit-local helpers below are descriptive (no symbols); bodies from 007b80f0 /
@@ -483,7 +486,7 @@ namespace RBX
 						for (int j = 0; j < 256; ++j)
 						{
 							colorTable[j].r = colorTable[j].g = colorTable[j].b = j;
-							shadePixel(shadeColor, colorTable[j]);
+							RenderNew::TextureProxy::shadePixel(shadeColor, colorTable[j]);
 						}
 
 						int count = image.width * image.height;
@@ -619,7 +622,7 @@ namespace RBX
 					for (size_t j = 0; j < 256; j++)
 					{
 						colorTable[j] = G3D::Color3uint8(j, j, j);
-						shadePixel(color, colorTable[j]);
+						RenderNew::TextureProxy::shadePixel(color, colorTable[j]);
 					}
 
 					for (int x = 0; x < strip.width; x++)

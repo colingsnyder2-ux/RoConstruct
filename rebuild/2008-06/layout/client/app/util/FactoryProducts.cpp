@@ -35,14 +35,9 @@
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/Message.h"
 
-// INFERRED: the function is the compiler-generated atexit destructor for this
-// static, so I define the static. The destructor body deletes a heap pointer
-// at offset 0x18 and resets the vtable to the base descriptor's. I did not
-// compile this or check the header names.
 namespace RBX
 {
 	const char* const sSkyRt = "SkyboxRt";
-	// removed: prop_SkyRt is initialized by its gated unit.
 }
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Hole, RBX::Feature, RBX::sHole>::Creator::create()
@@ -188,7 +183,6 @@ template class boost::shared_ptr<RBX::LocalScript>;
 template class boost::shared_ptr<RBX::Network::Players>;
 template class boost::shared_ptr<RBX::Script>;
 
-#define CREATOR(C, D, N) template const RBX::ICreator& RBX::FactoryProduct<C, D, N>::getCreator();
 CREATOR(RBX::Decal, RBX::FaceInstance, RBX::sDecal)
 CREATOR(RBX::Texture, RBX::Decal, RBX::sTexture)
 CREATOR(RBX::Message, RBX::Instance, RBX::sMessage)

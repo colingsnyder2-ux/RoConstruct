@@ -50,9 +50,6 @@ namespace RBX
 	}
 }
 
-// INFERRED: operator-new-like allocator, called with one dword (size 4).
-// INFERRED: std::list<boost::signals::connection>::_Buynode, thiscall on the object.
-
 inline CPropGrid::Item::Item(const RBX::Reflection::PropertyDescriptor* descriptor, CPropGrid* owner) : grid(owner)
 {
 	addClass(&descriptor->owner);

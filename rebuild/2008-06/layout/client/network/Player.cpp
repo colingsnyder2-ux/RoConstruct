@@ -248,8 +248,6 @@ namespace RBX
 	}
 }
 
-// INFERRED: callee is a true __thiscall member (no edx setup in the original); a member decl
-// avoids the fastcall dummy-edx zeroing. Mangled name aliased to the shared fn_ symbol.
 struct Chatted_Event
 {
 	int run(int a1, int a2, int a3);
@@ -326,8 +324,6 @@ struct Vec4Array
 	int size;
 	int capacity;
 };
-
-// INFERRED: __thiscall grow helper (resize to newSize, shrink flag 0), callee-clean, args (newSize, 0)
 
 namespace
 {

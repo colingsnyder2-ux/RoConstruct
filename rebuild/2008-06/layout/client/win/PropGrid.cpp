@@ -422,8 +422,6 @@ inline void CPropGrid::rebuild(const RBX::Reflection::ClassDescriptor* descripto
 	    boost::bind(&CPropGrid::addProperty, this, descriptor, _1));
 }
 
-// INFERRED: thiscall member (ecx=this) copying one dword from arg pointer; unknown owner class.
-
 // 0042b950: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
@@ -450,9 +448,3 @@ struct Flag
 
 // INFERRED: unknown global whose address is stored into *destination (vtable/type-info like object).
 extern "C" char g_0092e9b8[];
-
-// INFERRED: the call site pushes four stack args and the caller cleans up
-// (add esp, 0x10 with no ecx setup), so this is declared __cdecl even though
-// the suggested declaration says __thiscall/__fastcall.
-
-// INFERRED: the target is a functor-manager style routine (source, destination, operation).

@@ -87,6 +87,12 @@ namespace RBX
 	Reflection::RefPropDescriptor<ObjectValue, Instance> ObjectValue::desc_Value("Value", "Data", &ObjectValue::getValue, &ObjectValue::setValue, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::SignalDesc<ObjectValue, void(boost::shared_ptr<Instance>)> ObjectValue::desc_ValueChanged("Changed", "value");
 
+	// 00565ff0 (shared "return true" body)
+	bool ObjectValue::askSetParent(const Instance*) const
+	{
+		return true;
+	}
+
 	Instance* ObjectValue::getValue() const
 	{
 		return value.get();

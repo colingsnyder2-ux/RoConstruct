@@ -50,6 +50,11 @@
 
 namespace RBX
 {
+	namespace LDraw2Lua
+	{
+		std::string resolveMapPath(const char* name); // ContentProvider.cpp
+	}
+
 	// INFERRED: the global is defined here (dynamic init constructs the empty SharedPtr: vptr + null pRep, the state the
 	Ogre::SharedPtr<Ogre::RbxFont> font2d;
 
@@ -593,6 +598,200 @@ namespace RBX
 			addMesh(adornCylinderMesh, transform, textureMaterial);
 		}
 	}
+
+	std::string explosionMaterialScript = "material explosion/explosionMatl\n"
+	                                 "{\n"
+	                                 "\ttechnique\n"
+	                                 "\t{\n"
+	                                 "\t\tpass\n"
+	                                 "\t\t{\n"
+	                                 "\t\t\tlighting off\n"
+	                                 "\t\t\tdepth_write off\n"
+	                                 "\t\t\tscene_blend add\n"
+	                                 "\n"
+	                                 "\t\t\ttexture_unit\n"
+	                                 "\t\t\t{\n"
+	                                 "\t\t\t\ttexture explosion.png\n"
+	                                 "\t\t\t\tcolour_op modulate\n"
+	                                 "\t\t\t}\n"
+	                                 "\t\t}\n"
+	                                 "\t}\n"
+	                                 "}\n";
+	std::string explosionParticleScript = "explosion/explosion1\n"
+	                                 "{\n"
+	                                 "\tquota\t400\n"
+	                                 "\tmaterial\texplosion/explosionMatl\n"
+	                                 "\tparticle_width\t5\n"
+	                                 "\tparticle_height\t5\n"
+	                                 "\tcull_each\tfalse\n"
+	                                 "\trenderer\tbillboard\n"
+	                                 "\tsorted\tfalse\n"
+	                                 "\tlocal_space\tfalse\n"
+	                                 "\titeration_interval\t0\n"
+	                                 "\tnonvisible_update_timeout\t0\n"
+	                                 "\tbillboard_type\tpoint\n"
+	                                 "\tbillboard_origin\tcenter\n"
+	                                 "\tbillboard_rotation_type\tvertex\n"
+	                                 "\tcommon_up_vector\t0 1 0\n"
+	                                 "\tpoint_rendering\tfalse\n"
+	                                 "\taccurate_facing\tfalse\n"
+	                                 "\n"
+	                                 "\temitter Point\n"
+	                                 "\t{\n"
+	                                 "\t\tangle\t180\n"
+	                                 "\t\tcolour\t0.3 0.3 0.3 .6\n"
+	                                 "\t\tcolour_range_start\t0.25 0.25 0.25 1\n"
+	                                 "\t\tcolour_range_end\t0.5 0.5 0.5 1\n"
+	                                 "\t\tdirection\t0 -1 0\n"
+	                                 "\t\temission_rate\t20000\n"
+	                                 "\t\tposition\t0 0 0\n"
+	                                 "\t\tvelocity\t30\n"
+	                                 "\t\tvelocity_min\t20\n"
+	                                 "\t\tvelocity_max\t30\n"
+	                                 "\t\ttime_to_live\t0.3\n"
+	                                 "\t\ttime_to_live_min\t0.25\n"
+	                                 "\t\ttime_to_live_max\t0.35\n"
+	                                 "\t\tduration\t1.2\n"
+	                                 "\t\tduration_min\t1.2\n"
+	                                 "\t\tduration_max\t1.2\n"
+	                                 "\t\trepeat_delay\t10000\n"
+	                                 "\t\trepeat_delay_min\t10000\n"
+	                                 "\t\trepeat_delay_max\t10000\n"
+	                                 "\t}\n"
+	                                 "\n"
+	                                 "\taffector DeflectorPlane\n"
+	                                 "\t{\n"
+	                                 "\t\tplane_point\t0 0 0\n"
+	                                 "\t\tplane_normal\t0 1 0\n"
+	                                 "\t\tbounce\t0\n"
+	                                 "\t}\n"
+	                                 "\n"
+	                                 "\taffector DirectionRandomiser\n"
+	                                 "\t{\n"
+	                                 "\t\trandomness\t0\n"
+	                                 "\t\tscope\t1\n"
+	                                 "\t\tkeep_velocity\tfalse\n"
+	                                 "\t}\n"
+	                                 "}\n";
+	Ogre::MaterialPtr explosionMaterial;
+
+	static __forceinline void explosionParameters(Ogre::ParticleSystem* system, Ogre::ParticleEmitter* emitter, float scale)
+	{
+		system->setParticleQuota(static_cast<unsigned>(static_cast<float>(atoi("400")) * scale));
+		float minVelocity = static_cast<float>(pow(static_cast<double>(scale), static_cast<double>(0.333333343f)));
+		emitter->setMinParticleVelocity(atoi("20") * minVelocity);
+		float maxVelocity = static_cast<float>(pow(static_cast<double>(scale), static_cast<double>(0.333333343f)));
+		emitter->setMaxParticleVelocity(atoi("30") * maxVelocity);
+		emitter->setMinDuration(atoi("1.2") + (scale - 1.0f) * 0.4f);
+		emitter->setMaxDuration(atoi("1.2") + (scale - 1.0f) * 0.4f);
+	}
+
+	void AdornRbxGfx::explosion(const G3D::Sphere& sphere, const G3D::Color4&, const G3D::Color4&)
+	{
+		Ogre::SceneNode* node;
+		{
+			const Ogre::Matrix3& rotation = reinterpret_cast<const Ogre::Matrix3&>(objectToWorld.rotation);
+			Ogre::Quaternion orientation(1, 0, 0, 0);
+			orientation.FromRotationMatrix(rotation);
+			node = rootNode->createChildSceneNode(reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation), orientation);
+		}
+		Ogre::Vector3 position;
+		position = node->getPosition();
+		char name[64];
+		_snprintf(name, 64, "%.3f %.3f %.3f", position.x, position.y, position.z);
+		Ogre::LogManager::getSingleton().logMessage(Ogre::String("RBX expl ") + " r=" + Ogre::StringConverter::toString(sphere.radius));
+		typedef std::map<Ogre::String, Ogre::SceneNode*> Cache;
+		if (explosions.find(name) != explosions.end())
+		{
+			Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(explosions[name]->getAttachedObject(0));
+			if (system->getNumParticles())
+				return;
+			Ogre::ParticleEmitter* emitter = system->getEmitter(0);
+			explosionParameters(system, emitter, 1.0f);
+			emitter->setEnabled(false);
+			explosions.erase(explosions.find(name));
+			return;
+		}
+		std::vector<Cache::iterator> retired;
+		Cache::iterator it;
+		for (it = explosions.begin(); it != explosions.end(); ++it)
+			if (!static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0))->getNumParticles())
+				retired.push_back(it);
+		for (unsigned i = 0; i < retired.size(); ++i)
+		{
+			Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(retired[i]->second->getAttachedObject(0));
+			Ogre::ParticleEmitter* emitter = system->getEmitter(0);
+			emitter->setEnabled(false);
+			explosions.erase(retired[i]);
+			Ogre::LogManager::getSingleton().logMessage("RBX retired " + system->getName());
+			explosionParameters(system, emitter, 1.0f);
+		}
+		float scale = sphere.radius * 0.25f;
+		if (scale > 3.0f)
+			scale = 3.0f;
+		std::vector<Ogre::SceneNode*>& nodePool = explosionNodes;
+		unsigned index;
+		Ogre::SceneNode* selected;
+		for (index = 0; index < nodePool.size(); ++index)
+		{
+			if (!static_cast<Ogre::ParticleSystem*>(nodePool[index]->getAttachedObject(0))->getEmitter(0)->getEnabled())
+			{
+				selected = nodePool[index];
+				explosions[name] = selected;
+				selected->setPosition(position.x, position.y, position.z);
+				Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(selected->getAttachedObject(0));
+				Ogre::ParticleEmitter* emitter = system->getEmitter(0);
+				explosionParameters(system, emitter, scale);
+				emitter->setEnabled(true);
+				system->_update(0.001f);
+				Ogre::LogManager::getSingleton().logMessage("RBX use " + system->getName());
+				break;
+			}
+		}
+		if (index == nodePool.size())
+		{
+			if (!Ogre::MaterialManager::getSingleton().resourceExists("explosion/explosionMatl"))
+			{
+				Ogre::DataStreamPtr script(new Ogre::MemoryDataStream(
+				    const_cast<char*>(explosionMaterialScript.c_str()), explosionMaterialScript.size() + 1, false));
+				Ogre::MaterialManager::getSingleton().parseScript(script, "General");
+				explosionMaterial = Ogre::MaterialManager::getSingleton().getByName("explosion/explosionMatl");
+				explosionMaterial->getTechnique(0)->getPass(0)->getTextureUnitState(0)->setTextureName(
+				    LDraw2Lua::resolveMapPath("textures\\explosion.png"), Ogre::TEX_TYPE_2D);
+				if (!Ogre::ParticleSystemManager::getSingleton().getTemplate("explosion/explosion1"))
+				{
+					Ogre::DataStreamPtr particles(new Ogre::MemoryDataStream(
+					    const_cast<char*>(explosionParticleScript.c_str()), explosionParticleScript.size() + 1, false));
+					Ogre::ParticleSystemManager::getSingleton().parseScript(particles, "General");
+				}
+			}
+			if (!explosionRoot)
+			{
+				explosionRoot =
+				    visualEngine->sceneManager->getRootSceneNode()->createChildSceneNode(visualEngine->getSceneManager()->getName() + "rbxexpl");
+			}
+			Ogre::ParticleSystem* system;
+			{
+				Ogre::String templateName("explosion/explosion1");
+				Ogre::SceneManager* receiver = visualEngine->sceneManager;
+				system = receiver->createParticleSystem(
+				    visualEngine->getSceneManager()->getName() + "expl" + Ogre::StringConverter::toString(index), templateName);
+			}
+			if (!system)
+			{
+				Ogre::LogManager::getSingleton().logMessage("RBX Error creating psys");
+				return;
+			}
+			Ogre::ParticleEmitter* emitter = system->getEmitter(0);
+			explosionParameters(system, emitter, scale);
+			selected = explosionRoot->createChildSceneNode();
+			selected->attachObject(system);
+			nodePool.push_back(selected);
+			explosions[name] = selected;
+			Ogre::LogManager::getSingleton().logMessage("RBX created " + system->getName());
+		}
+		selected->setPosition(position.x, position.y, position.z);
+	}
 }
 
 #pragma float_control(precise, on, push)
@@ -603,8 +802,6 @@ namespace Ogre
 	class Vector3;
 	class Quaternion;
 }
-
-// INFERRED: callee is Ogre::Quaternion(const Radian&, const Vector3&), declared fn_<addr> C linkage.
 
 // INFERRED: callee 0x5428f0 has the same mangled name as this constructor, so it is declared as a __fastcall helper.
 extern "C" void __fastcall fn_005428f0(void* self, int unusedEdx);
@@ -633,3 +830,84 @@ namespace Wml
 	template class ConvexHull2<float>::SortedVertex;
 }
 #pragma float_control(pop)
+
+namespace RBX
+{
+	void AdornRbxGfx::ray(const G3D::Ray& value, const G3D::Color4& color, float)
+	{
+		setColorMaterial(color, 0);
+		Ogre::RbxAdornState unusedQuadric;
+		std::string key("ray0001");
+		Ogre::MeshPtr mesh = getMesh(key);
+		if (mesh.isNull())
+		{
+			Ogre::RbxAdornState quadric;
+			Ogre::ManualObject* object = quadric.cylinder(cylSceneManager(visualEngine), uniqueName(), 0, 0.05f, 0.05f, 1, 12, 1);
+			quadric.setOffset(Ogre::Vector3(0, 0, 1));
+			quadric.cylinder(cylSceneManager(visualEngine), uniqueName(), object, 0.15f, 0, 0.3f, 12, 1);
+			quadric.orientation = Ogre::RbxAdornState::Inside;
+			quadric.disk(cylSceneManager(visualEngine), uniqueName(), object, 0, 0.15f, 12, 1);
+			quadric.setOffset(Ogre::Vector3(0, 0, 0));
+			quadric.disk(cylSceneManager(visualEngine), uniqueName(), object, 0, 0.05f, 12, 1);
+			for (int i = 0; i < 4; ++i)
+				object->setMaterialName(i, textureMaterial->getName());
+			mesh = object->convertToMesh(
+			    cylSceneManager(visualEngine)->getName() + "amsh" + Ogre::StringConverter::toString(meshes.size()),
+			    Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+			meshes[key] = mesh;
+			Ogre::Mesh* rawMesh = mesh.getPointer();
+			float radius = rawMesh->getBoundingSphereRadius();
+			Ogre::Sphere parameter(rawMesh->getBounds().getCenter(), radius);
+			for (int i = 0; i < mesh->getNumSubMeshes(); ++i)
+			{
+				renderNode->setSphere(mesh->getSubMesh((unsigned short)i), parameter);
+			}
+		}
+		float length = std::sqrt(value.direction.x * value.direction.x + value.direction.y * value.direction.y +
+		                         value.direction.z * value.direction.z) *
+		               0.7692307829856873f;
+		Ogre::Quaternion rotation = Ogre::Vector3(0, 0, 1).getRotationTo(
+		    Ogre::Vector3(value.direction.x, value.direction.y, value.direction.z), Ogre::Vector3::ZERO);
+		Ogre::Matrix4 world;
+		getObjectToWorld(world, Ogre::Vector3(value.origin.x, value.origin.y, value.origin.z),
+		    Ogre::Vector3(length * 0.5f, length * 0.5f, length), rotation);
+		addMesh(mesh, world, textureMaterial);
+	}
+
+	static inline Ogre::ManualObject* emitUnitSphere(
+	    Ogre::SceneManager* scene, const std::string& name, Ogre::RbxAdornState& quadric)
+	{
+		return quadric.sphere(scene, name, 0, 1, 17, 17);
+	}
+
+	void AdornRbxGfx::sphere(const G3D::Sphere& value, const G3D::Color4& color, const G3D::Color4&)
+	{
+		Ogre::RbxAdornState quadric;
+		int section = 0;
+		setColorMaterial(G3D::Color4(color.r * 0.8f, color.g * 0.8f, color.b * 0.8f, color.a * 0.8f), 0);
+		std::string key("sph0001");
+		Ogre::MeshPtr mesh = getMesh(key);
+		if (mesh.isNull())
+		{
+			Ogre::ManualObject* object = emitUnitSphere(
+			    visualEngine->sceneManager, "sph" + uniqueName(), quadric);
+			for (; section < (int)object->getNumSections(); ++section)
+				object->setMaterialName(section, textureMaterial->getName());
+			mesh = object->convertToMesh(visualEngine->sceneManager->getName() +
+			                                 "smsh" + Ogre::StringConverter::toString(meshes.size()),
+			    Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+			meshes[key] = mesh;
+			Ogre::Mesh* sphereMesh = mesh.getPointer();
+			float radius = sphereMesh->getBoundingSphereRadius();
+			Ogre::Sphere parameter(sphereMesh->getBounds().getCenter(), radius);
+			for (int i = 0; i < mesh->getNumSubMeshes(); ++i)
+			{
+				renderNode->setSphere(mesh->getSubMesh((unsigned short)i), parameter);
+			}
+		}
+		Ogre::Matrix4 world;
+		getObjectToWorld(world, Ogre::Vector3(value.center.x, value.center.y, value.center.z),
+		    Ogre::Vector3(value.radius, value.radius, value.radius), Ogre::Quaternion(1, 0, 0, 0));
+		addMesh(mesh, world, textureMaterial);
+	}
+}

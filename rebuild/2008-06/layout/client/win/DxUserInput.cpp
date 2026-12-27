@@ -440,8 +440,7 @@ namespace RBX
 			runService->Notifier<RunService, Stepped>::addListener(static_cast<Listener<RunService, Stepped>*>(this));
 	}
 
-	// INFERRED helper (no address: always inlined): release through a reference so the inlined test reloads the
-	// member, which is what keeps the target's second test of +0x174 after the caller's own check.
+	// release through a reference so the inlined test reloads the member
 	template<class T>
 	inline void releaseDxInterface(CComPtr<T>& ptr)
 	{
@@ -479,7 +478,6 @@ namespace RBX
 				keyboard.p = NULL;
 			}
 		}
-		// The target tests +0x174 twice (`cmp [esi+0x174],0` then reload/test) with no call in between.
 		if (directInput)
 			releaseDxInterface(directInput);
 		delete[] accelerators;

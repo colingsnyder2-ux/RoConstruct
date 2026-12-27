@@ -1,4 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "OgreRbxEntityImports/OgreAxisAlignedBox.h"
 #include "util/Sound.h"
 #include <fmod.hpp>
 #include <RenderLib/RenderSceneRender2008.h>
@@ -928,6 +929,369 @@ namespace
 
 namespace RBX
 {
+	namespace RenderNew
+	{
+		// INFERRED: stands for accessors whose original form is unknown. render() below is exact only with one more inline
+		// call at these seven reads; plain fields and by-value getters change what the compiler inlines.
+		template<class T> inline T& ref(T& field) { return field; }
+		template<class T> inline const T& ref(const T& field) { return field; }
+
+		using namespace Ogre;
+		using namespace G3D;
+		using RenderBase::Chunk;
+
+		static __forceinline SubMesh* hardwareSubMesh(const MeshPtr& shared, RenderBase::Mesh::Level* level)
+		{
+			if (!level->dirty && level->vertexStart >= 0)
+				return shared->getSubMesh((unsigned short)level->vertexStart);
+			return 0;
+		}
+
+		static __forceinline ColourValue blendColour(const Color3& a, const Color3& b, const Color3& c)
+		{
+			return ColourValue(a.r, b.g, c.b);
+		}
+
+		static __forceinline void addReflectionPass(const MaterialPtr& ogreMaterial, Material::Level* level)
+		{
+			TexturePtr texture = Ogre::TextureManager::getSingleton().getByName("skysphmap");
+			if (texture.isNull())
+			{
+				texture = Ogre::TextureManager::getSingleton().create("skysphmap", "General");
+				Image image;
+				std::string filename = LDraw2Lua::originalAssetFolder() + "Sky\\" + "skyspheremap.jpg";
+				image.load(filename, "General");
+				texture->loadImage(image);
+			}
+			Pass* pass = ogreMaterial->getTechnique(0)->createPass();
+			float reflect = level->reflect();
+			pass->setDiffuse(reflect, reflect, reflect, reflect * 0.8f);
+			pass->setAmbient(reflect, reflect, reflect);
+			pass->setSceneBlending(SBF_ONE, SBF_ONE_MINUS_SOURCE_ALPHA);
+			TextureUnitState* unit = pass->createTextureUnitState();
+			unit->setTextureName(texture->getName(), TEX_TYPE_2D);
+			unit->setEnvironmentMap(true, TextureUnitState::ENV_CURVED);
+		}
+
+		static inline G3D::Vector3 objectSpacePoint(const CoordinateFrame& c, const CoordinateFrame& o)
+		{
+			float p[3];
+			p[0] = o.translation.x - c.translation[0];
+			p[1] = o.translation.y - c.translation[1];
+			p[2] = o.translation.z - c.translation[2];
+			return G3D::Vector3(c.rotation[0][0] * p[0] + c.rotation[1][0] * p[1] + c.rotation[2][0] * p[2],
+			    c.rotation[0][1] * p[0] + c.rotation[1][1] * p[1] + c.rotation[2][1] * p[2],
+			    c.rotation[0][2] * p[0] + c.rotation[1][2] * p[1] + c.rotation[2][2] * p[2]);
+		}
+
+		void RenderScene::render(G3D::RenderDevice* rd, const G3D::GCamera& pose)
+		{
+			VisualEngine* engine = reinterpret_cast<VisualEngine*>(rd);
+			GeometryBuilder* builder = reinterpret_cast<GeometryBuilder*>(rd);
+			Ogre::Camera* camera = engine->getCamera();
+			CoordinateFrame frame = pose.getCoordinateFrame();
+			bool shadows = effectSettings.stencilShadows();
+			if (shadows)
+			{
+				ref(engine->sceneManager)->setShadowTechnique(SHADOWTYPE_STENCIL_MODULATIVE);
+				ref(engine->sceneManager)->setShadowColour(ColourValue(
+				    shadowColor.r, shadowColor.g, shadowColor.b));
+			}
+			else
+				ref(engine->sceneManager)->setShadowTechnique(SHADOWTYPE_NONE);
+			Ogre::Quaternion orientation;
+			orientation.FromRotationMatrix(*reinterpret_cast<const Ogre::Matrix3*>(&frame.rotation));
+			camera->setOrientation(orientation);
+			camera->setPosition(frame.translation.x, frame.translation.y, frame.translation.z);
+			engine->getCamera()->setNearClipDistance(-pose.getNearPlaneZ());
+			engine->getCamera()->setFarClipDistance(-pose.getFarPlaneZ());
+			engine->getCamera()->setFOVy(Radian((float)pose.getFieldOfView()));
+			Timer timer;
+			timer.reset();
+			if (!rootNode)
+			{
+				rootNode = new RbxSceneNode(engine->getSceneManager(), "rbxroot");
+				engine->getSceneManager()->getRootSceneNode()->addChild(rootNode);
+			}
+			updateLights(engine, effectSettings.useAllLightsInUnshadowedPass());
+			bool special = engine->getUseLargeVertexBufferAdorn();
+			if (material.isNull())
+				material = MaterialManager::getSingleton().getByName("BaseWhite");
+			if (mesh.isNull())
+				mesh = MeshManager::getSingleton().createOrRetrieve("rbxdummymesh", "General").first;
+			if (!entity && chunkArray.size() != 0)
+			{
+				entity = new RbxEntity;
+				rootNode->attachObject(entity);
+				entity->setMesh(mesh);
+			}
+			for (int i = 0; i < chunkArray.size(); ++i)
+			{
+				Chunk* c = chunkArray[i].pointer();
+				if (c)
+					c->getMesh();
+			}
+			if (RenderBase::Mesh::varDirty && chunkArray.size() != 0 && special)
+			{
+				RenderBase::Mesh::updateGeometry(builder);
+				entity->setMesh(RenderBase::Mesh::sharedMesh);
+				if (entity->getBounds().isNull())
+					entity->mergeBounds(RenderBase::Mesh::sharedMesh->getBounds());
+			}
+			CoordinateFrame cameraFrame;
+			pose.getCoordinateFrame(cameraFrame);
+			for (int i = 0; i < chunkArray.size(); ++i)
+			{
+				Chunk* chunk = chunkArray[i].pointer();
+				if (!chunk)
+					continue;
+				bool hasMesh = chunk->getMesh().notNull();
+				bool hasMaterial = chunk->getMaterial().notNull();
+				if (!hasMesh || !hasMaterial)
+					continue;
+				bool rejected = chunk->getMaterial()->detailLevel(0.0f) == 0;
+				if (rejected)
+					continue;
+				G3D::ReferenceCountedPointer<RenderBase::Mesh> chunkMesh = chunk->getMesh();
+				if (effectSettings.stencilShadows() && ref(chunkMesh->subMesh) == 0)
+					chunkMesh->makeShadowSubMesh(builder);
+				int lod = 0;
+				if (ref(chunkMesh->levels.size()) == 2)
+				{
+					float depth = -objectSpacePoint(cameraFrame, chunk->cframe()).z;
+					lod = depth < 80.0f ? 0 : 1;
+				}
+				RenderBase::Mesh::LevelRef geometry = chunkMesh->detailLevel((float)lod);
+				bool boundsChanged = false;
+				if (chunkMesh->getMeshKind() == 4 && !engine->getSupportDepthBias() && geometry->dirty)
+				{
+					RenderBase::Mesh::LevelRef base = chunkMesh->detailLevel(0.0f);
+					if (base->primitive == G3D::RenderDevice::QUADS && base->indexArray.size() == 4)
+					{
+						unsigned* indices = base->indexArray.getCArray();
+						const G3D::Vector3& normal = chunkMesh->getNormal(indices[0]);
+						for (int j = 0; j < 4; ++j)
+						{
+							unsigned* idx = &base->indexArray[j];
+							G3D::Vector3& p = const_cast<G3D::Vector3&>(chunkMesh->getVertex(*idx));
+							p += normal * 0.06f;
+						}
+					}
+				}
+				if (!special)
+				{
+					if (geometry->dirty)
+					{
+						AxisAlignedBox box;
+						geometry->makeSWSubMesh(engine, box);
+						float radius = box.getHalfSize().length();
+						rootNode
+						    ->setSphere(geometry->subMesh, Ogre::Sphere(box.getCenter(), radius));
+						boundsChanged = true;
+					}
+				}
+				else if (geometry->dirty)
+				{
+					AxisAlignedBox box;
+					geometry->makeHWSubMesh(builder, box);
+					float radius = box.getHalfSize().length();
+					rootNode
+					    ->setSphere(hardwareSubMesh(RenderBase::Mesh::sharedMesh, geometry.pointer()), Ogre::Sphere(box.getCenter(), radius));
+					boundsChanged = true;
+				}
+				bool materialCreated = false;
+				Material::Level* level0 = dynamic_cast<Material::Level*>(&chunk->getMaterial()->getLevel(0));
+				{
+					if (level0 && level0->getOgreMaterial().isNull())
+					{
+						char name[8];
+						_snprintf(name, 8, "m%d", materialCounter++);
+						level0->getOgreMaterial() = MaterialManager::getSingleton().create(name, "General");
+						for (int i = 0; i < (int)chunk->getMaterial()->levelCount(); ++i)
+						{
+							Material::Level* level = dynamic_cast<Material::Level*>(&chunk->getMaterial()->getLevel(i));
+							if (level)
+							{
+								level->baseTexture(rd);
+								Pass* pass = i == 0 ? level0->getOgreMaterial()->getTechnique(0)->getPass(0)
+								                    : level0->getOgreMaterial()->getTechnique(0)->createPass();
+								const Color3& color = level->color();
+								pass->setDiffuse(color.r, color.g, color.b, 1.0f - level->transparent());
+								pass->setAmbient(color.r, color.g, color.b);
+								if (chunkMesh->getMeshKind() == 1 ||
+								    chunkMesh->getMeshKind() == 2 || chunkMesh->getMeshKind() == 3)
+								{
+									pass->setSpecular(level->specular(), level->specular(), level->specular(), 1.0f);
+									pass->setShininess(chunkMesh->getMeshKind() == 2 ? 40.0f : 18.0f);
+								}
+								else
+								{
+									pass->setSpecular(0.75f, 0.75f, 0.75f, 1.0f);
+									pass->setShininess(10.0f);
+								}
+								pass->setDepthBias(chunk->polygonOffset * -16.0f, 0.0f);
+								if (level->transparent() > 0.0f || chunkMesh->getMeshKind() == 4)
+								{
+									pass->setSceneBlending(SBF_SOURCE_ALPHA, SBF_ONE_MINUS_SOURCE_ALPHA);
+									pass->setDepthWriteEnabled(false);
+								}
+								if (level->baseTexture().notNull())
+								{
+									TexturePtr texture = dynamic_cast<RenderNew::TextureProxy*>(level->baseTexture().pointer())->ogreTexture;
+									if (!texture.isNull())
+									{
+										TextureUnitState* unit = pass->createTextureUnitState();
+										unit->setColourOperation(LBO_MODULATE);
+										unit->setTextureFiltering(FO_LINEAR, FO_LINEAR, FO_LINEAR);
+										unit->setTextureAddressingMode(TextureUnitState::TAM_WRAP,
+										    TextureUnitState::TAM_WRAP,
+										    TextureUnitState::TAM_WRAP);
+										unit->setTextureBorderColour(
+										    blendColour(level->color(), level->color(), level->color()));
+										unit->setTextureName(texture->getName(), TEX_TYPE_2D);
+									}
+									bool loaded = !texture.isNull() && texture->hasAlpha();
+									if (level->transparent() <= 0.0f && loaded && geometry->primitive == G3D::RenderDevice::TRIANGLES)
+									{
+										pass->setSceneBlending(SBT_REPLACE);
+										pass->setDepthWriteEnabled(true);
+										pass->setAlphaRejectSettings(CMPF_GREATER_EQUAL, 1);
+									}
+								}
+							}
+						}
+						if (level0->reflect() > 0.0f)
+							addReflectionPass(level0->getOgreMaterial(), level0);
+						materialCreated = true;
+					}
+				}
+				if (!chunk->subEntity)
+				{
+					SubMesh* selected;
+					RbxSubEntity* sub;
+					if (special)
+					{
+						if (!hardwareSubMesh(RenderBase::Mesh::sharedMesh, geometry.pointer()))
+							goto fail;
+						selected = hardwareSubMesh(RenderBase::Mesh::sharedMesh, geometry.pointer());
+						sub = static_cast<Ogre::RbxSubEntity*>(entity->createSubEntity(selected, lod));
+						sub->setCastShadows(false);
+					}
+					else
+					{
+						if (!geometry->subMesh)
+						{
+						fail:
+							throw std::exception("Please restart ROBLOX, if you changed your settings but have not restarted");
+						}
+						selected = geometry->subMesh;
+						sub = static_cast<Ogre::RbxSubEntity*>(entity->createSubEntity(selected, lod));
+					}
+					sub->setCustomValue(chunk->getSortValue());
+					sub->setShadowSubMesh(ref(chunkMesh->subMesh));
+					if (ref(chunkMesh->subMesh) == 0 && chunkMesh->getMeshKind() == 1)
+						sub->setCastShadows(false);
+					if (chunkMesh->getMeshKind() == 4)
+						sub->setCastShadows(false);
+					chunk->subEntity = sub;
+					chunk->entity = entity;
+					{
+						const G3D::Vector3& pos = chunk->cframe().translation;
+						AxisAlignedBox bounds = entity->getBounds();
+						if (std::fabs(pos.x) < 10000.0f && std::fabs(pos.y) < 10000.0f && std::fabs(pos.z) < 10000.0f)
+						{
+							if (selected != geometry->subMesh)
+							{
+								const Ogre::Sphere& sphere = rootNode->getSphere(selected);
+								float radius = sphere.getRadius();
+								const G3D::Vector3& position = chunk->cframe().translation;
+								AxisAlignedBox merged = entity->getBounds();
+								const Ogre::Vector3& p = *reinterpret_cast<const Ogre::Vector3*>(&position);
+								Ogre::Vector3 lo = p + sphere.getCenter() - radius;
+Ogre::Vector3 hi = Ogre::Vector3(sphere.getCenter().x + p.x, sphere.getCenter().y + p.y, sphere.getCenter().z + p.z) + radius;
+AxisAlignedBox box(lo, hi);
+								merged.merge(box);
+								entity->mergeBounds(merged);
+							}
+							else
+							{
+								RbxSubMesh* sub = geometry->subMesh;
+								AxisAlignedBox box(
+								    Ogre::Vector3(pos.x + sub->getBounds().getMinimum().x, pos.y + sub->getBounds().getMinimum().y,
+								        pos.z + sub->getBounds().getMinimum().z),
+								    Ogre::Vector3(pos.x + sub->getBounds().getMaximum().x, pos.y + sub->getBounds().getMaximum().y,
+								        pos.z + sub->getBounds().getMaximum().z));
+								bounds.merge(box);
+								entity->mergeBounds(bounds);
+							}
+						}
+					}
+				}
+				else if (boundsChanged || !chunk->subEntity->getSubMesh(lod))
+				{
+					if (special)
+					{
+						if (hardwareSubMesh(RenderBase::Mesh::sharedMesh, geometry.pointer()))
+							chunk->subEntity->setSubMesh(lod, hardwareSubMesh(RenderBase::Mesh::sharedMesh, geometry.pointer()));
+					}
+					else
+					{
+						SubMesh* lodMesh = geometry->subMesh;
+						if (lodMesh)
+							chunk->subEntity->setSubMesh(lod, lodMesh);
+					}
+				}
+				chunk->subEntity->setLod(lod);
+				chunk->subEntity->setCustomValue(chunk->getSortValue());
+				RbxSubEntity* sub = chunk->subEntity;
+				if (level0 &&
+				    (materialCreated || sub->getMaterial().getPointer() == material.getPointer()))
+				{
+					Ogre::Material* mat = level0->getOgreMaterial().getPointer();
+					if (mat)
+						sub->setMaterialName(mat->getName());
+				}
+				const G3D::Matrix3& rot = chunk->cframe().rotation;
+				Ogre::Quaternion q;
+				q.FromRotationMatrix(*reinterpret_cast<const Ogre::Matrix3*>(&rot));
+				const G3D::Vector3& p = chunk->cframe().translation;
+				Ogre::Matrix4 transform;
+				transform.makeTransform(Ogre::Vector3(p.x, p.y, p.z), Ogre::Vector3(1, 1, 1), q);
+				chunk->subEntity->setTransform(transform);
+			}
+			if (special && RenderBase::Mesh::varDirty)
+			{
+				RenderBase::Mesh::updateGeometry(builder);
+				if (entity)
+					entity->setMesh(RenderBase::Mesh::sharedMesh);
+			}
+			timer.getMicroseconds();
+			timer.reset();
+			if (entity)
+			{
+				entity->func_0067c510(&engine->getFrameHistory());
+				entity->setCameraNotified(false);
+				entity->func_0067c6a0(true);
+				if (effectSettings.stencilShadows())
+				{
+					entity->setLodBudget(15.0f);
+					entity->setMinimumLod(600);
+				}
+				else
+				{
+					entity->setLodBudget(20.0f);
+					entity->setMinimumLod(650);
+				}
+			}
+			if (Ogre::sRoot->_fireFrameStarted())
+			{
+				engine->getRenderTarget()->update();
+				Ogre::sRoot->_fireFrameEnded();
+				timer.getMicroseconds();
+			}
+		}
+	}
+
 	// 007ab0a0
 
 	namespace Render

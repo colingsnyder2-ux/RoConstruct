@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// (callees use their recovered names instead of fn_ stand-ins). INFERRED name doRender, see CRobloxView.h.
 #include "CRobloxView.h"
 #include "OgreRbx/VisualEngine2008.h"
 #include "CRenderSettings.h"
@@ -39,7 +38,6 @@ public:
 
 namespace
 {
-	// INFERRED: slot_b0 vtable (same shape as AutoRecover_0045bc80's RunRenderer_b0): +4 takes the VisualEngine, +0x1c returns an object whose G3D::Stopwatch sits at +0x108.
 	struct RenderStats_b0
 	{
 		virtual void v0();

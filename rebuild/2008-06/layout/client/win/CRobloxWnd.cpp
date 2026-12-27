@@ -132,7 +132,7 @@ void CRobloxWnd::OnSizeMessage(UINT type, int cx, int cy)
 	}
 }
 
-// 0045d650 PARKED at 96.3% (354 = 354 B): only instruction scheduling differs (notifyResize arg regs, `mov ecx,[esi+0xac]` before `add esp,0x14`). Rejected: cached dev for notifyResize (83%), temp Rect2D (push eax), float locals.
+// 0045d650: not exact (instruction scheduling only).
 void CRobloxWnd::resizeG3D(UINT, int width, int height)
 {
 	if (adorn == 0 || renderDevice.get() == 0)
@@ -224,7 +224,7 @@ std::string CRobloxWnd::getMetric(const std::string& name) const
 
 namespace
 {
-	// INFERRED: scope guard that restores the re-entrancy flag at 0x89 (saved at [esp+0xc], restored on exit)
+	// scope guard that restores the re-entrancy flag
 	struct FlagGuard
 	{
 		unsigned char* p;

@@ -35,10 +35,7 @@ namespace RBX
 
 // One explicit instantiation per class (getCreator() is public; creator is private): it instantiates that class's creator object, initializer and atexit destructor.
 
-// INFERRED: scalar deleting destructor of a class derived from HUMAN::HumanoidState
-// with two vtable pointers (offsets 0 and 4); operator delete is ??3@YAXPAX@Z.
-// The base destructor takes only ecx (this), so it is declared with a single
-// __fastcall parameter. This keeps the compiler from zeroing edx before the call.
+// INFERRED: scalar deleting destructor of a class derived from HUMAN::HumanoidState (two vtable pointers).
 
 template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget,
     RBX::sLocalBackpackItem>::getCreator();
@@ -56,7 +53,7 @@ namespace RBX
 			static_cast<ICharacterSubject*>(humanoid)->getIgnorePrims(primitives);
 	}
 
-	// INFERRED: 00598cc0 is `mov eax,[ecx+2c8h]; fld [eax+8Ch]; ret` (reads a float through the pointer at this+0x2c8).
+	// 00598cc0
 	void ModelInstance::getMass()
 	{
 		volatile float mass = *(const float*)(*(const char* const*)((const char*)this + 0x2c8) + 0x8c);
@@ -122,10 +119,6 @@ namespace RBX
 // ConvexHull2<float>::SortedVertex::operator!=
 // stdext::unchecked_copy<Vertex*,Vertex*>
 
-// INFERRED: no headers were provided, so Wml::MTVertex and Wml::UnorderedSet are
-// declared locally. The mangled name of GetQuantity should match the callee name
-// given in the disassembly.
-
 	extern char sModel[];
 }
 
@@ -138,8 +131,6 @@ namespace RBX
 	char sModel[] = "Model";
 
 	// Template members the shared headers only declare (same definitions as Feature.cpp / Hopper.cpp).
-
-	// DescribedCreatable(Arg0Type) 00585520 is defined inline by reflection/reflection.h (an out-of-line copy here is C2995).
 
 	// PropDescriptor ctor 00585170 (getModelInPrimary 005834b0 / setModelInPrimary 005834c0 out of line),
 	// RefPropDescriptor ctor 00585240 (primaryPartProp is the raisePropertyChanged argument of setPrimaryPart).

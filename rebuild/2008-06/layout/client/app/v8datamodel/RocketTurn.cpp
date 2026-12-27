@@ -116,7 +116,9 @@ namespace RBX
 		bool dirty;
 		char unused[0x90 - 9];
 		G3D::Vector3 torque;
+	private:
 		void update();
+	public:
 
 		void accumulateTorque(const G3D::Vector3& v)
 		{
@@ -139,7 +141,9 @@ namespace RBX
 		float mass;
 		int stateIndex;
 		PV pv;
+	private:
 		void updatePV() const;
+	public:
 
 		Body* getRoot() { return root; }
 

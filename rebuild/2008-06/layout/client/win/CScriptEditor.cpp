@@ -477,8 +477,6 @@ void CScriptEditor::reload()
 	loading = false;
 }
 
-// INFERRED: original copies PropertyChanged inline (see Fn_004649f0.cpp); RBXASSERT in ConstProperty(desc, inst) is empty in release flags.
-
 void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged event) throw()
 {
 	if (&event.getDescriptor() == &RBX::Script::prop_EmbeddedSourceCode)
@@ -535,7 +533,3 @@ struct Node
 struct Target : public Node
 {
 };
-
-// INFERRED: thiscall helper at 0x452c80 takes the found ancestor as `this` and returns a pointer. Declared with one fastcall parameter so only ecx is set, as in the disassembly.
-
-// INFERRED: walks up the parent chain to the first ancestor that dynamic_casts to Target, then calls the helper on it.

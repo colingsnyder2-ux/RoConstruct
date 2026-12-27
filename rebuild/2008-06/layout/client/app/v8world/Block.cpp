@@ -352,16 +352,6 @@ namespace RBX
 	}
 }
 
-// INFERRED: minimal layout, vptr +0, owned pointer +0x1c; 0x80b730 is the base vtable stored by the inlined ~BoundProp; atexit destructor under the fn_ convention.
-struct PropObj
-{
-	void** vtbl;
-	char pad[0x18];
-	void* owned;
-};
-
-extern PropObj g_prop_SkyRt; // 0x97d784 (Sky::prop_SkyRt)
-
 template class std::_Container_base_aux_alloc_real<
     std::allocator<std::pair<G3D::Vector3 const, RBX::BlockTemplate*> > >;
 template class std::_Tree<std::_Tmap_traits<G3D::Vector3, RBX::BlockTemplate*, RBX::myLess,

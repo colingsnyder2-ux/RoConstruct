@@ -15,6 +15,7 @@
 #include "v8datamodel/Workspace.h"
 #include "CRobloxApp.h"
 #include "script/Script.h"
+#include "util/scopedassign.h"
 
 namespace RBX
 {
@@ -25,21 +26,7 @@ namespace RBX
 	};
 }
 
-namespace
-{
-	template<class T>
-	class ScopedAssign
-	{
-		T& value;
-		T saved;
-
-	public:
-		ScopedAssign(T& value, T assigned) : value(value), saved(value) { value = assigned; }
-
-		~ScopedAssign() { value = saved; }
-	};
-}
-
+using RBX::ScopedAssign;
 int explorerOrder(RBX::Instance* instance);
 
 int explorerOrder(RBX::Instance* instance)

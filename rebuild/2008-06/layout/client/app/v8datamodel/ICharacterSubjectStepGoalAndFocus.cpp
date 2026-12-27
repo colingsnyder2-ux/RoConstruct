@@ -4,8 +4,9 @@
 
 namespace G3D
 {
-	struct Vector2
+	class Vector2
 	{
+	public:
 		float x, y;
 
 		Vector2() : x(0), y(0) {}
@@ -21,8 +22,9 @@ namespace G3D
 		Vector2 direction() const;
 	};
 
-	struct Vector3
+	class Vector3
 	{
+	public:
 		float x, y, z;
 
 		Vector3() : x(0), y(0), z(0) {}
@@ -62,8 +64,9 @@ namespace G3D
 		Vector2 xz() const;
 	};
 
-	struct Matrix3
+	class Matrix3
 	{
+	public:
 		float elt[3][3];
 
 		Matrix3() {}
@@ -141,8 +144,11 @@ namespace RBX
 		float unoccludedDistance;
 		bool hasGoalInFocus;
 		G3D::Vector3 goalInFocus;
+	private:
 		G3D::CoordinateFrame goalFromDistance(const G3D::CoordinateFrame&, const G3D::CoordinateFrame&, float);
 		bool testOcclusion(const G3D::CoordinateFrame&, const G3D::CoordinateFrame&, float&);
+
+	public:
 		virtual bool zoom(float, G3D::CoordinateFrame&, G3D::CoordinateFrame&);
 
 	private:

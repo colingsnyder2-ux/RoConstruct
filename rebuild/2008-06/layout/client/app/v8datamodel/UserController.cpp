@@ -62,7 +62,7 @@ namespace RBX
 		return controllerService ? controllerService->getHardwareDevice() : NULL;
 	}
 
-	// 005ca390: header inline in the original (inlined in both keyboard getValue bodies, out of line for onEvent)
+	// 005ca390
 	inline bool UserInputBase::altKeyDown() const
 	{
 		return keyDown(SDLK_RALT) || keyDown(SDLK_LALT);

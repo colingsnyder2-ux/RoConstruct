@@ -5005,19 +5005,6 @@ template class std::vector<Ogre::ShadowListener *,std::allocator<Ogre::ShadowLis
 template class std::vector<Ogre::ShadowTextureConfig,std::allocator<Ogre::ShadowTextureConfig> >;
 template class std::vector<Ogre::TexturePtr,std::allocator<Ogre::TexturePtr> >;
 
-struct Ogre_RbxSceneManager
-{
-	char pad0[488];
-	bool m_flag : 1;
-
-	bool getFlag();
-};
-
-bool Ogre_RbxSceneManager::getFlag()
-{
-	return this->m_flag;
-}
-
 namespace Ogre
 {
 void RbxSceneManager::setSkyBox(bool enable,const String& materialName,Real distance,bool drawFirst,const Quaternion& orientation,const String& groupName) {
@@ -5068,24 +5055,3 @@ void RbxSceneManager::setSkyBox(bool enable,const String& materialName,Real dist
 }
 }
 
-#pragma float_control(precise, on, push)
-extern "C" void Function_006A067A(void*);
-
-struct SceneMgrQueuedRenderableVisitor
-{
-	void* vptr;
-	SceneMgrQueuedRenderableVisitor* f(unsigned char);
-};
-
-void* Global_00804794;
-
-SceneMgrQueuedRenderableVisitor* SceneMgrQueuedRenderableVisitor::f(unsigned char flag)
-{
-	vptr = (void*)0x84e9a4;
-	vptr = Global_00804794;
-	if (flag & 1)
-		Function_006A067A(this);
-	return this;
-}
-
-#pragma float_control(pop)

@@ -123,7 +123,14 @@ template const RBX::TextureId& boost::any_cast<const RBX::TextureId&>(const boos
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
 
-extern RBX::RenderBase::MaterialBase* createPartMaterial();
+namespace RBX
+{
+	namespace RenderBase
+	{
+		MaterialBase* createMaterial();
+	}
+}
+
 extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
 extern "C" float g_009326f8;
 
@@ -143,7 +150,7 @@ namespace RBX
 					    ->requestContentFile(decal->getTexture(), &status, filename);
 					if (status == 1)
 					{
-						material = createPartMaterial();
+						material = RenderBase::createMaterial();
 						TextureProxyBase* texture = createPartTexture(view->textureManager.get(), filename, false);
 						// INFERRED: original loads PartInstance +0x328; semantic field name unconfirmed.
 						float transparency = partInstance->getAlphaModifier();

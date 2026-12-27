@@ -17,8 +17,6 @@ namespace RBX
 	char sBodyForce[] = "BodyForce";                     // 0095c728
 	char sBodyThrust[] = "BodyThrust";                   // 0095c734
 
-	// DescribedCreatable(Arg0Type) is defined inline in reflection/reflection.h.
-
 	void registerBodyMovers()
 	{
 		BodyGyro::className();
@@ -381,7 +379,6 @@ namespace RBX
 	}
 }
 
-// INFERRED: SimBody::update is private; declared as an extern "C" fastcall helper (0x00658d20).
 extern "C" void __fastcall fn_00658d20(void* self);
 
 namespace RBX
@@ -408,8 +405,6 @@ namespace RBX
 	}
 
 	char sRocket[] = "RocketPropulsion"; // 0095c740
-
-	// DescribedCreatable(Arg0Type) is defined inline in reflection/reflection.h.
 
 	Reflection::RefPropDescriptor<Rocket, PartInstance> Rocket::prop_Target(
 	    "Target", "Goals", &Rocket::getTarget, &Rocket::setTarget, Reflection::PropertyDescriptor::STANDARD);

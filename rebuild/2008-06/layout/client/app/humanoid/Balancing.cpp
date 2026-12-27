@@ -75,13 +75,14 @@ namespace G3D
 		return v * f;
 	}
 
-	struct Matrix3
+	class Matrix3
 	{
+	public:
 		float elt[3][3];
 
 		Matrix3() {}
 
-		Matrix3(const Matrix3& m) { *this = m; }
+		Matrix3(const Matrix3& m);
 
 		Matrix3& operator=(const Matrix3&);
 		Vector3 getColumn(int) const;
@@ -116,18 +117,22 @@ namespace RBX
 		G3D::Vector3 linear, rotational;
 	};
 
-	struct Cofm
+	class Cofm
 	{
+	public:
 		const G3D::Matrix3& getMoment() const;
 	};
 
-	struct SimBody
+	class SimBody
 	{
+	public:
 		char opaque[8];
 		bool dirty;
 		char padding[0x90 - 9];
 		G3D::Vector3 torque;
+	private:
 		void update();
+	public:
 
 		void updateIfDirty()
 		{
@@ -149,8 +154,9 @@ namespace RBX
 		static G3D::Vector3 toDiagonal(const G3D::Matrix3&);
 	};
 
-	struct Body
+	class Body
 	{
+	public:
 		char opaque[0x10];
 		Body* root;
 		char opaque14[0x28 - 0x14];
@@ -161,7 +167,9 @@ namespace RBX
 		char opaque8c[8];
 		G3D::CoordinateFrame frame;
 		Velocity velocity;
+	private:
 		void updatePV() const;
+	public:
 
 		const G3D::CoordinateFrame& getCoordinateFrame() const
 		{
@@ -188,19 +196,25 @@ namespace RBX
 		}
 	};
 
-	struct Humanoid
+	class Humanoid
 	{
+	public:
 		Body* getTorsoBody();
 		Body* getRootBody();
 	};
 
 	namespace HUMAN
 	{
-		struct Balancing
+		class HumanoidState
+		{
+		public:
+			Humanoid* getHumanoid() const;
+		};
+
+		struct Balancing : HumanoidState
 		{
 			char opaque[0xa0];
 			float kP, kD;
-			Humanoid* getHumanoid() const;
 			void onComputeForce(float);
 		};
 

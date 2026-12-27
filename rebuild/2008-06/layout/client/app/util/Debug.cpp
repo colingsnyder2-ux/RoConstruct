@@ -32,7 +32,3 @@ struct CheckedIter
 	void* _Container; // +0 (iterator base / proxy)
 	void* _Ptr;       // +4
 };
-
-// INFERRED: the disassembly pushes no stack args to this callee, so it is declared with none
-// instead of the two stack args suggested; it returns a bool in al.
-// std::_Iterator_base_aux::_Same_container(const _Iterator_base_aux&) const

@@ -235,7 +235,7 @@ namespace RBX
 }
 
 // INFERRED: original relocations 0055d0b0 / 00551920 / 00551a30; descriptive names only.
-extern std::string makeAssetPath(const char*);
+
 extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
 extern RBX::TextureProxyBase* createStripTexture(G3D::TextureManager*, const std::string&);
 
@@ -245,9 +245,9 @@ namespace RBX
 	{
 		MaterialFactory::MaterialFactory(G3D::TextureManager* textureManager)
 		{
-			surfacesTexture = createPartTexture(textureManager, makeAssetPath("textures\\surfaces.png"), true);
-			fileMeshTexture = createPartTexture(textureManager, makeAssetPath("textures\\JohnTex.png"), false);
-			megaTexture = createStripTexture(textureManager, makeAssetPath("textures\\SurfacesStrip.png"));
+			surfacesTexture = createPartTexture(textureManager, LDraw2Lua::resolveMapPath("textures\\surfaces.png"), true);
+			fileMeshTexture = createPartTexture(textureManager, LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), false);
+			megaTexture = createStripTexture(textureManager, LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png"));
 		}
 	}
 }

@@ -454,7 +454,6 @@ namespace RBX
 		return descriptor;
 	}
 
-	// The DescribedCreatable(Arg0Type) template body is defined inline in reflection/reflection.h.
 	template DescribedCreatable<ChangeHistoryService, Instance, sChangeHistoryService>::DescribedCreatable(const char*);
 
 	template<>
@@ -671,8 +670,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::VelocityMotor, 
 namespace RBX
 {
 	extern char sChangeHistoryService[];
-
-	// The DescribedCreatable(Arg0Type) template body is defined inline in reflection/reflection.h.
 
 	static Reflection::BoundFuncDesc<ChangeHistoryService, void(bool), 1> desc_SetEnabled(
 	    &ChangeHistoryService::setEnabled, "SetEnabled", "state",

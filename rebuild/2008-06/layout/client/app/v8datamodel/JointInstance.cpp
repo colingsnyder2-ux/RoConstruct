@@ -182,7 +182,7 @@ namespace RBX
 // deleting destructor 005a6fb0.
 #define _CRT_SECURE_NO_DEPRECATE
 
-// 005a6d10 (file-local; /O2 passes the stream in esi): the timestamp format strings 00834198 / 00834180.
+// 005a6d10: the timestamp format strings.
 static void timeStamp(std::ofstream& stream, bool includeDate)
 {
 	char buffer[256];

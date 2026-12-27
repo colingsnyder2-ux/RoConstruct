@@ -124,17 +124,6 @@ namespace RBX
 #include "lobject.h"
 #include "LuaBridge2008/LuaArguments2008.h"
 #include "AppUnit4BC_2008/AssociationTimeStamp.h"
-struct Name
-{
-	int pad;
-	std::string value;
-	const char* text() const;
-};
-
-const char* ::Name::text() const
-{
-	return value.c_str();
-}
 using namespace RBX;
 
 void ScriptContext::addScript(Script* script)

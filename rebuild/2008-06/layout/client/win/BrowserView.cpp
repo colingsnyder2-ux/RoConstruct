@@ -6,10 +6,10 @@
 #include "CBrowserView.h"
 #include "CBrowserDoc.h"
 #include <SensAPI.h>
+#include "util/Http.h"
 
 CString applicationBaseUrl();
-void __cdecl loadBrowserIcons(CXTPImageManager* imageManager);
-bool __cdecl isRobloxUrl(const char* url);
+void __cdecl InitializeIcons(CXTPImageManager* imageManager);
 
 IMPLEMENT_DYNCREATE(CBrowserView, CSecureHtmlView)
 IMPLEMENT_DYNCREATE(CIDEBrowserView, CBrowserView)
@@ -42,7 +42,7 @@ END_MESSAGE_MAP()
 
 CBrowserView::CBrowserView() : addressCombo(NULL), canGoBack(false), canGoForward(false)
 {
-	loadBrowserIcons(XTPImageManager());
+	InitializeIcons(XTPImageManager());
 }
 
 CBrowserView::~CBrowserView() {}
@@ -319,7 +319,7 @@ void CBrowserView::OnBeforeNavigate2(
 		return;
 	}
 	CString unused(url);
-	if (!isRobloxUrl(url))
+	if (!RBX::Http::isRobloxSite(url))
 	{
 		{
 			std::string entry(url);
@@ -330,13 +330,10 @@ void CBrowserView::OnBeforeNavigate2(
 	}
 }
 
-// INFERRED: four stack args (0, value, 0x6e, [0x96c268]), ecx is only scratch, so fn_004057f0 is __stdcall.
 extern "C" int __stdcall fn_004057f0(int a1, int a2, int a3, int a4);
 
 // INFERRED: unknown global dword at 0x96c268 (type guessed as int).
 extern "C" int g_0096c268;
-
-// INFERRED: return type is int, since eax from the callee is returned unchanged.
 
 CBrowserView* showBrowserPopup(RECT rect, CWnd* parent, CString url, IDispatch* external)
 {

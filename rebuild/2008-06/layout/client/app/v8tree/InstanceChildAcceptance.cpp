@@ -102,13 +102,13 @@ namespace RBX
 			readProperty(element, binder);
 	}
 
-	// 0055b770: static wrapper, `mov ecx, [esp+4]; jmp predelete()` (0055b060)
+	// 0055b770: static wrapper of predelete()
 	void Instance::predelete(Instance* instance)
 	{
 		instance->predelete();
 	}
 
-	// 00557640 (shared_ptr argument by value; one result variable so the argument is released at a single epilogue)
+	// 00557640
 	bool Instance::isAncestorOf2(boost::shared_ptr<Instance> descendent)
 	{
 		bool result;

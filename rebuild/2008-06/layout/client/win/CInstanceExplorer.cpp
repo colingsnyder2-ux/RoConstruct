@@ -22,6 +22,7 @@
 #include <stdexcept>
 #include <G3D/format.h>
 #include "CInsertObjectDialog.h"
+#include "util/scopedassign.h"
 
 IMPLEMENT_DYNCREATE(CInstanceExplorer, CXTPReportView)
 
@@ -30,21 +31,7 @@ ON_WM_CREATE()
 ON_NOTIFY(XTP_NM_REPORT_SELCHANGED, XTP_ID_REPORT_CONTROL, OnReportSelChanged)
 END_MESSAGE_MAP()
 
-namespace
-{
-	template<class T>
-	class ScopedAssign
-	{
-		T& value;
-		T oldValue;
-
-	public:
-		ScopedAssign(T& target, const T& newValue) : value(target), oldValue(target) { value = newValue; }
-
-		~ScopedAssign() { value = oldValue; }
-	};
-}
-
+using RBX::ScopedAssign;
 CInstanceExplorer::CInstanceExplorer() : populating(false) {}
 
 CInstanceExplorer::~CInstanceExplorer()

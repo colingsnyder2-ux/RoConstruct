@@ -21,8 +21,6 @@ namespace RBX
 	}
 }
 
-// INFERRED: base ctor takes only ecx (original does not set edx), so declare a one-arg __fastcall.
-
 // INFERRED: header path; sScript is an array, so it is passed decayed (not &sScript); the empty body gets vtable stores, classDescriptor and FactoryProduct base from the implicit constructor.
 template<>
 RBX::DescribedCreatable<RBX::Script, RBX::Instance, RBX::sScript>::DescribedCreatable()

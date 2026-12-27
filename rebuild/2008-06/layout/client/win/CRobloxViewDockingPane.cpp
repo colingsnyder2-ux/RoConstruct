@@ -50,9 +50,7 @@ void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving even
 	}
 }
 
-// 0045d850: CRobloxWnd G3D renderer attach (mode 2): new 0x6c ViewG3D(dataModelPtr) 004dbbe0 -> +0xb0, new 0x20
-// AdornG3D(renderDevice) -> +0xb4 (its G3D::TextureManager(0xa00000) is the member default), each replacing (and deleting)
-// the previous object. INFERRED: name attachG3DAdorn (CRobloxView.h); member form of AutoRecover_0045d850.cpp.
+// 0045d850
 
 void CRobloxWnd::attachG3DAdorn()
 {
@@ -75,8 +73,6 @@ namespace RBX
 		if (edge->getPrimitive(0) && edge->getPrimitive(1) && edge->getPrimitive(0) != edge->getPrimitive(1))
 			static_cast<CleanStage*>(getDownstream())->onEdgeAdded(edge);
 	}
-
-// INFERRED: adjustor{16} thunk (sub ecx,16; jmp deleting dtor); no RBX::JointsService header, only the second base's 16-byte offset is from the thunk.
 
 	// Defining the constructor emits the vtable and the adjustor{16} deleting-destructor thunk. JointsService() and ~JointsService() are defined in DataModelInitialize.obj.
 } // namespace RBX

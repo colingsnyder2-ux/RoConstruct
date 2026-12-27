@@ -9,8 +9,6 @@ namespace RBX
 	char sMessage[] = "Message"; // 009542a0 (classDescriptor 004a3cd0)
 	char sHint[] = "Hint";       // 009542a8 (classDescriptor 004a3dd0)
 
-	// DescribedCreatable(Arg0Type) is defined inline in reflection/reflection.h.
-
 	template class FactoryProduct<Hint, Message, sHint>;
 	template DescribedCreatable<Hint, Message, sHint>::DescribedCreatable();
 

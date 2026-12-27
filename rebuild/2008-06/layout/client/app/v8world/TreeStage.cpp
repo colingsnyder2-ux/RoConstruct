@@ -21,12 +21,12 @@ void RBX::TreeStage::ascendToCommonAncestor(
 			if (leftDepth > rightDepth)
 			{
 				--leftDepth;
-				left = ascend(false, left, context0, context1);
+				left = ascend(0, left, *static_cast<Joint**>(context0), *static_cast<int*>(context1));
 			}
 			else
 			{
 				--rightDepth;
-				right = ascend(true, right, context0, context1);
+				right = ascend(1, right, *static_cast<Joint**>(context0), *static_cast<int*>(context1));
 			}
 		}
 		else
@@ -34,8 +34,8 @@ void RBX::TreeStage::ascendToCommonAncestor(
 			if (left == right)
 				return;
 
-			left = left ? ascend(false, left, context0, context1) : 0;
-			Primitive* nextRight = right ? ascend(true, right, context0, context1) : 0;
+			left = left ? ascend(0, left, *static_cast<Joint**>(context0), *static_cast<int*>(context1)) : 0;
+			Primitive* nextRight = right ? ascend(1, right, *static_cast<Joint**>(context0), *static_cast<int*>(context1)) : 0;
 			--rightDepth;
 			--leftDepth;
 			right = nextRight;
@@ -306,11 +306,6 @@ namespace RBX
 		}
 	}
 
-	// INFERRED: 005e89f0 (Edge* cdecl): inserts the edge into its primitives' edge lists
-	void insertEdgeIntoPrimitives(Edge* e);
-	// INFERRED: 005e86a0 (Edge* cdecl): the removal counterpart, called last by onEdgeRemoving 00669c70
-	void removeEdgeFromPrimitives(Edge* e);
-
 	static Joint::JointType jointTypeOf(Edge* e)
 	{
 		if (e->getEdgeType() == Edge::JOINT)
@@ -347,7 +342,7 @@ namespace RBX
 	void TreeStage::onEdgeAdded(Edge* e)
 	{
 		jointTypeOf(e);
-		insertEdgeIntoPrimitives(e);
+		Primitive::insertEdge(e);
 		e->putInStage(this);
 		if (jointTypeOf(e) >= Joint::ANCHOR_JOINT)
 			addJointEdge(static_cast<Joint*>(e));
@@ -581,7 +576,7 @@ namespace RBX
 			onEdgeRemovingNonJoint(e);
 		}
 		e->removeFromStage(this);
-		removeEdgeFromPrimitives(e);
+		Primitive::removeEdge(e);
 	}
 
 	// 00669710: edges that are not anchoring joints (onEdgeRemoving 00669c70): the downstream onEdgeRemoving (slot 5)

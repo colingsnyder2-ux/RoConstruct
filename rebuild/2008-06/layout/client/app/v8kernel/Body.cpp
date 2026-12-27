@@ -362,11 +362,6 @@ namespace RBX
 	};
 }
 
-// INFERRED: EnumDescriptor ctor (protected member, called via thiscall)
-// INFERRED: std::_Tree ctor (identical-code-folded instantiation)
-// operator new style allocator
-// INFERRED: EnumDesc::addPair (folded instantiation)
-
 struct VecLike
 {
 	void** proxy;

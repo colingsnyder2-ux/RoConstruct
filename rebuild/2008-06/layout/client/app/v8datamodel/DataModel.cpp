@@ -899,12 +899,8 @@ namespace RBX
 	}
 }
 
-// INFERRED: no class header available; callees declared by address. Target is a __thiscall member with one stack arg, written as __fastcall(self, edx, arg) -> ret 4.
-
 #include "Network/Players.h"
 #include "v8datamodel/Selection.h"
-
-// INFERRED: Static initialization generates the target atexit destructor. removed: prop_SkyRt is initialized by its gated unit.
 
 // 0057b040
 

@@ -17,6 +17,7 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Sky.h"
 #include "util/standardout.h"
+#include "util/Object.h"
 
 namespace RBX
 {
@@ -82,6 +83,31 @@ namespace RBX
 		};
 
 		// 004dc040
+		float ViewG3D::getShadingQuality() const
+		{
+			return renderLibScene->getShadingQuality();
+		}
+
+		float ViewG3D::getMeshDetail() const
+		{
+			return renderLibScene->getMeshDetail();
+		}
+
+		void ViewG3D::updateSettings(float shadingQuality, float meshDetail, bool shadows, float cameraDistance)
+		{
+			renderLibScene->setThrottle(shadingQuality, meshDetail, shadows, cameraDistance);
+		}
+
+		Instance* ViewG3D::getWorkspace()
+		{
+			return dataModel->getWorkspace();
+		}
+
+		RenderStats& ViewG3D::getRenderStats()
+		{
+			return renderLibScene->renderStats;
+		}
+
 		void ViewG3D::updateLighting()
 		{
 			if (lightingValid)
@@ -254,8 +280,6 @@ namespace RBX
 	class Decal : public Instance
 	{
 	};
-
-	boost::shared_ptr<PartInstance> __cdecl shared_from(PartInstance*);
 
 	template<class T>
 	inline T* w0(T* p)
@@ -512,7 +536,7 @@ namespace RBX
 			char storage[0xf0];
 
 		public:
-			Part(const boost::shared_ptr<PartInstance>&, ViewRbxGfx*);
+			Part(const boost::shared_ptr<PartInstance>&, ViewBase*);
 		};
 
 		class Texture
@@ -520,7 +544,7 @@ namespace RBX
 			char storage[0x108];
 
 		public:
-			Texture(RBX::Texture&, PartInstance&, ViewRbxGfx*);
+			Texture(RBX::Texture*, PartInstance*, ViewBase*);
 		};
 
 		class Decal
@@ -528,7 +552,7 @@ namespace RBX
 			char storage[0x108];
 
 		public:
-			Decal(RBX::Decal&, PartInstance&, ViewRbxGfx*);
+			Decal(RBX::Decal*, PartInstance*, ViewBase*);
 		};
 
 		void ViewRbxGfx::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> instance)
@@ -543,11 +567,11 @@ namespace RBX
 				RBX::Texture* texture;
 				if (parent && (texture = fastDynamicCast<RBX::Texture>(instance.get())))
 				{
-					new Texture(*texture, *parent, this);
+					new Texture(texture, parent, this);
 				}
 				else if (RBX::Decal* decal = fastDynamicCast<RBX::Decal>(instance.get()))
 				{
-					new Decal(*decal, *dynamic_cast<PartInstance*>(decal->getParent()), this);
+					new Decal(decal, dynamic_cast<PartInstance*>(decal->getParent()), this);
 				}
 			}
 		}

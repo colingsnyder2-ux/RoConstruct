@@ -37,12 +37,12 @@ long reportWorkspaceSiteError(const _GUID& guid, const std::exception& e);
 // INFERRED: free function at 0x004060d0, cdecl, returns CString by hidden pointer (global namespace).
 CString applicationBaseUrl();
 
-// INFERRED: constructor at 0x004097a0 (the disassembly names it with an unrelated mangled name).
+// INFERRED: constructor at 0x004097a0.
 extern "C" int __fastcall fn_004097a0(void* self, int unusedEdx, const char* host);
 // INFERRED: 0x004097c0 takes 3 stack args (std::string* result, url, ticket); the declared
 extern "C" int __fastcall fn_004097c0(
     void* self, int unusedEdx, void* resultString, const char* url, const char* ticket);
-// INFERRED: destructor of the object built by fn_004097a0; no stack arg is pushed in the disassembly.
+// INFERRED: destructor of the object built by 004097a0.
 extern "C" int __fastcall fn_0068b7e0(void* self, int unusedEdx);
 
 STDMETHODIMP CApp::RobloxAuthenticate(BSTR url, BSTR ticket)
@@ -61,7 +61,6 @@ STDMETHODIMP CApp::RobloxAuthenticate(BSTR url, BSTR ticket)
 		char authenticator[0x1c];
 		fn_004097a0(authenticator, 0, crackedUrl.GetHostName());
 
-		// INFERRED: result string storage written by the callee, destroyed afterwards.
 		union {
 			char raw[sizeof(std::string)];
 			double align;

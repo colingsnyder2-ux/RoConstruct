@@ -96,7 +96,6 @@ namespace RBX
 			if (oldProvider)
 			{
 				removeAllChildren();
-				// disconnect(3000), inlined in the original.
 				rakPeer->CloseConnection(serverId, true, 0);
 				rakPeer->Shutdown(3000, 0);
 
