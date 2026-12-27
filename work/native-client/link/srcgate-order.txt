@@ -43,7 +43,6 @@ client_app_v8tree_ServiceFind.cpp.obj
 client_app_v8datamodel_Accoutrement.cpp.obj
 client_app_humanoid_Humanoid.cpp.obj
 client_app_v8datamodel_DataModel.cpp.obj
-client_app_v8datamodel_DataModelInitialize.cpp.obj
 client_app_v8datamodel_Decal.cpp.obj
 client_network_Players.cpp.obj
 client_app_v8datamodel_Lighting.cpp.obj
@@ -148,7 +147,6 @@ client_app_tool_MegaDragger.cpp.obj
 client_app_tool_NullTool.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
 client_network_PlayerAppearance.cpp.obj
-client_app_v8datamodel_DataModelSettings.cpp.obj
 client_rendering_rbxogre_AdornRbxGfxShapes.cpp.obj
 client_win_DHTMLWindowMethods.cpp.obj
 client_app_v8datamodel_RootInstance.cpp.obj
@@ -234,7 +232,6 @@ client_app_v8datamodel_CharacterAppearance.cpp.obj
 client_app_v8datamodel_ClickDetector.cpp.obj
 client_app_v8datamodel_Commands.cpp.obj
 client_app_v8datamodel_CustomMesh.cpp.obj
-client_app_v8datamodel_DataModelStep.cpp.obj
 client_app_v8datamodel_DebrisService.cpp.obj
 client_app_v8datamodel_DebugSettings.cpp.obj
 client_app_util_MutexLockLock.cpp.obj
