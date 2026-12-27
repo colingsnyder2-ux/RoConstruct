@@ -7,7 +7,7 @@ g = {'t': (fold.L / h).read_bytes().decode('latin-1').replace('\r\n', '\n'), 're
 def rep(x, y): assert g['t'].count(x) == 1, (g['t'].count(x), x[:60]); g['t'] = g['t'].replace(x, y)
 def add(x): g['t'] = g['t'].rstrip('\n') + '\n\n' + x + '\n'
 g.update(rep=rep, add=add); exec(re.sub(r'<<<(.*?)>>>', lambda m: m[1].split('|||')[0], open(sys.argv[2]).read(), flags=re.S), g); open(sys.argv[2] + '.txt', 'w', encoding='latin-1').write(g['t'])
-m, e = C(h, g['t'], C.flags(h))
+m, e = C(h, g['t'], g.get('flags') or C.flags(h))      # the edit may set flags = '...'
 if m is None: sys.exit('\n'.join(re.sub(r'^.*?\((\d+)\) : ', r'\1: ', x)[:220] for x in e.splitlines() if 'error' in x))
 cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32); q = fold.OBJ / fold.on(h); old = {fold.Coff.norm(k): v[0] for k, v in fold.Coff(q).funcs().items()} if q.exists() else {}
 mask = lambda i: (i.mnemonic, re.sub(r'0x[0-9a-f]{6,}|\[0\]|^0x[0-9a-f]+$|^[0-9]$', 'A', i.op_str) if i.mnemonic[0] in 'jc' and i.mnemonic != 'cmp' else re.sub(r'0x[0-9a-f]{6,}|(?<=\[)0(?=\])', 'A', i.op_str))

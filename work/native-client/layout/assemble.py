@@ -36,9 +36,10 @@ for l in layers:
                 had.setdefault(f, []).append(l.name); continue
             n = r.stdout.decode('latin-1').replace('\r\n', '\n')
         cur[f] = n; had.setdefault(f, []).append(l.name)
+fl = dict(x.split('\t') for l in layers if (l / 'flags.txt').exists() for x in (l / 'flags.txt').read_text().splitlines() if x.strip())      # "home.cpp<TAB>flags"
 ops, k = [dict(op='move', to=b, **{'from': a}) for b, a in mv.items()], 0
 for f, t in sorted(cur.items()):
-    t = tidy.tidy(t); p = txt / f[7:].replace('/', '__'); p.write_bytes(t.encode('latin-1')); k += (0 if f in like else rd(fold.L / org(f)).count('\n')) - t.count('\n'); ops.append(dict(op='text', into=f, text=str(p.resolve()), flags=C.flags(like.get(f, org(f)))))
+    t = tidy.tidy(t); p = txt / f[7:].replace('/', '__'); p.write_bytes(t.encode('latin-1')); k += (0 if f in like else rd(fold.L / org(f)).count('\n')) - t.count('\n'); ops.append(dict(op='text', into=f, text=str(p.resolve()), flags=fl.get(f[7:]) or C.flags(like.get(f, org(f)))))
 for f in dict.fromkeys(dead): k += rd(fold.L / f).count('\n'); ops.append(dict(op='delete', path=f))
 ops.append(dict(op='subst', files=['client/app/util/LinkerAliases.cpp'], pairs=[['', '']])); out.write_text(json.dumps(ops, indent=1))
 subprocess.run([sys.executable, str(Path(__file__).with_name('deadalias.py')), str(out)], check=True)

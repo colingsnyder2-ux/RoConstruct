@@ -4,7 +4,7 @@ h='client/%s.cpp'%sys.argv[1]; s=open(sys.argv[2]).read(); nm=sys.argv[3]; a=int
 mask=lambda i:(i.mnemonic,re.sub(r'0x[0-9a-f]{6,}|\[0\]|^0x[0-9a-f]+$|^0$','A',i.op_str) if i.mnemonic[0] in 'jc' and i.mnemonic!='cmp' else re.sub(r'0x[0-9a-f]{6,}|(?<=\[)0(?=\])','A',i.op_str))
 best=None; jobs=[]
 for c in itertools.islice(itertools.product(*[x.split('|||') for x in re.findall(r'<<<(.*?)>>>',s,re.S)]),150):
-    it=iter(c); g={'t':T}
+    it=iter(c); g={'t':T,'re':re}
     def rep(x,y): assert g['t'].count(x)==1,(g['t'].count(x),x[:60]); g['t']=g['t'].replace(x,y)
     def add(x): g['t']=g['t'].rstrip('\n')+'\n\n'+x+'\n'
     g.update(rep=rep,add=add); exec(re.sub(r'<<<.*?>>>',lambda m:next(it),s,flags=re.S),g); jobs.append((c,g))

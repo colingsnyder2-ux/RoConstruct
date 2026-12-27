@@ -320,6 +320,7 @@ namespace RBX
 		void setMeInParent(const G3D::CoordinateFrame& _meInParent);   // 006142d0
 		void setMeInParent(Link* _link);                  // 00614380
 		void step(bool throttling);                       // 00614200 (`ret 4`: the step time is SimBody::dt)
+		SimBody* getRootSimBody() const { return root->simBody; }   // INFERRED: 2007 v8kernel/Body.h name; RunningBase::onComputeForce 00666550 loads it before the force
 		void accumulateForce(const G3D::Vector3& force, const G3D::Vector3& worldPos)   // inline in Point::forceToBody
 		{                                                 // 0064dc70 (SimBody::accumulateForce 00612fb0)
 			SimBody* simBody = root->simBody;
