@@ -1,6 +1,8 @@
 // InterpolatingPhysicsReceiver.cpp
 // Receives physics updates from the network and interpolates part positions and motor angles.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+#define NATIVE_CLUMP_DECL
 #include "RakPeer.h"
 
 #pragma float_control(precise, off, push)
@@ -11,8 +13,8 @@
 #include "v8datamodel/ModelInstance.h"
 #include "Network/Replicator2008.h"
 #include "Network/Player.h"
-#include "v8world/Assembly.h" // Assembly::getAnchored (the 2008 Clump::getAnchored 005e60e0)
-#include "v8world/MotorJoint.h" // MotorJoint::setCurrentAngle 005e5da0
+#include "v8world/AssemblyLayout.h"
+#include "v8world/Joints2008.h"
 #include "v8datamodel/Backpack.h"
 
 namespace RBX

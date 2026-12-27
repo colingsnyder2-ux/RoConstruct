@@ -19471,7 +19471,7 @@
  "rebuild/2008-06/layout/client/network/InterpolatingPhysicsReceiver.cpp": {
   "source": "rebuild/2008-06/native-classes/UpdateLightFix2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
   }
  },
  "rebuild/2008-06/layout/client/app/humanoid/Flying.cpp": {
