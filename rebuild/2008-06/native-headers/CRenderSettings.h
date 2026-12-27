@@ -53,7 +53,9 @@ public:
     // Data-initialized globals read and written by the AASamples/_AggregateSize/WindowSize code above.
     static AASamples aaSamples;                // 00930668 (initial 1)
     static G3D::Vector2int16 defaultWindowSize;// 0093066c (initial 800x600)
+#ifndef __LAYOUT_OVERLAY__
     static int aggregateSize;                  // 00942df8 (initial 40)
+#endif
     // Read-only floats the constructor loads by address before every store (not folded literals).
     static const float defaultShadingQuality;  // 00815bc0 (20.0)
     static const float defaultMeshDetail;      // 00815bc8 (50.0)
@@ -96,7 +98,11 @@ public:
     G3D::Vector2int16 getWindowSize() const { return windowSize; }
     void setWindowSize(G3D::Vector2int16 value);
 
+#ifdef __LAYOUT_OVERLAY__
+    int getAggregateSize() const;              // reads AggregatingSceneManager::aggregationSize
+#else
     int getAggregateSize() const { return aggregateSize; }
+#endif
     void setAggregateSize(int value);
 
     // 004492d0 (thiscall ret 4; only caller CRobloxWnd::setDataModel 0045fa71 with false). INFERRED: the name

@@ -78,7 +78,11 @@ namespace RBX
 		static const Name& lookup(int dictionaryIndex);
 		static const Name& lookup(const char* sName);
 		static const Name& lookup(const std::string& sName);
+#ifdef __LAYOUT_OVERLAY__
+		static int compare(const Name& first, const Name& second);
+#else
 		static int compare(Name&, Name&);
+#endif
 	private:
 		// NOTE: these have not been checked
 		// TODO: these also need to support const char* inputs
