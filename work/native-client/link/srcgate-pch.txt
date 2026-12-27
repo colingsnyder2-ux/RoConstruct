@@ -1,6 +1,7 @@
 BrowserView.cpp
 MemberDescriptorContainer_declare.cpp
-CRobloxDocMethods.cpp
+CRobloxDoc.cpp
+CRobloxDoc.cpp
 PropertyGridItems2008.cpp
 RobloxView.cpp
 CRobloxTreeCtrl.cpp

@@ -65,7 +65,7 @@ client_rendering_renderlib_Chunk.cpp.obj
 client_rendering_renderlib_MeshAlg.cpp.obj
 client_app_v8tree_Instance.cpp.obj
 client_network_PhysicsSender.cpp.obj
-client_win_CRobloxDocMethods.cpp.obj
+client_win_CRobloxDoc.cpp.obj
 client_win_PropGrid.cpp.obj
 client_app_v8datamodel_LocalBackpackItems.cpp.obj
 client_rendering_g3d_glg3dcpp_GFont.cpp.obj
@@ -121,7 +121,7 @@ client_app_script_LuaMemory.cpp.obj
 client_app_script_Script.cpp.obj
 client_app_script_ScriptContext_loadfile.cpp.obj
 client_app_script_ThreadRef.cpp.obj
-client_app_script_SpCountedImplPdRotateMethods.cpp.obj
+client_app_v8datamodel_JointInstance.cpp.obj
 client_app_tool_AxisMoveTool.cpp.obj
 client_app_tool_DragUtilities.cpp.obj
 client_app_tool_ToolsArrow.cpp.obj
@@ -214,7 +214,6 @@ client_app_v8datamodel_GlobalSettings.cpp.obj
 client_app_v8datamodel_Hopper.cpp.obj
 client_app_v8datamodel_ICharacterSubject.cpp.obj
 client_app_v8datamodel_IEquipable.cpp.obj
-client_app_v8datamodel_JointInstance.cpp.obj
 client_app_v8datamodel_JointsService.cpp.obj
 client_app_v8datamodel_Message.cpp.obj
 client_app_v8datamodel_Mouse.cpp.obj
