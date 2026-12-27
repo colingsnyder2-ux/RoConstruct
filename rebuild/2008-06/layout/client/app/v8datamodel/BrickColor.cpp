@@ -52,6 +52,25 @@ namespace RBX
 		return BrickColor(number);
 	}
 
+	void BrickColor::BrickMap::insert(Number number, unsigned char r, unsigned char g, unsigned char b, std::string name)
+	{
+		G3D::Color4uint8 color;
+		color.r = r;
+		color.g = g;
+		color.b = b;
+
+		allColors.push_back(BrickColor(number));
+
+		std::pair<Number, G3D::Color4uint8> item1(number, color);
+		map1.insert(item1);
+
+		std::pair<Number, G3D::Color4> item2(number, color);
+		map2.insert(item2);
+
+		std::pair<Number, std::string> item3(number, name);
+		map3.insert(item3);
+	}
+
 	void BrickColor::BrickMap::insertPaletteItem(Number number)
 	{
 		colorPalette.push_back(BrickColor(number));
@@ -360,8 +379,6 @@ INST(Seat)
 
 typedef boost::_bi::bind_t<std::string, std::string (__cdecl *)(std::string),
 	boost::_bi::list1<boost::_bi::value<std::string> > > StringBind;
-
-template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,std::string,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::string > >,0> >;
 
 namespace RBX
 {

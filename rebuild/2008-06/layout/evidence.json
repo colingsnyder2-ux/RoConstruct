@@ -18221,10 +18221,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/network/BrickMapInsert.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n264_BrickMapFix2008.cpp",
-  "build": {}
- },
  "rebuild/2008-06/layout/client/rbxview/AtomicInt32Decrement.cpp": {
   "source": "rebuild/2008-06/native-classes/EmitFix2008.cpp",
   "build": {
