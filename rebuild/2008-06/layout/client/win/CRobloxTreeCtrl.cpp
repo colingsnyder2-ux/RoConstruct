@@ -1,5 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxTreeCtrl.h"
+#include "CRobloxReportView.h"
 #include "v8tree/InstanceEvents.h"
 #include "v8tree/PropertyChanged.h"
 #include "v8datamodel/DataModel.h"
@@ -10,15 +11,6 @@
 #include "v8datamodel/Workspace.h"
 #include "CRobloxApp.h"
 #include "util/scopedassign.h"
-
-namespace RBX
-{
-	struct ChildRemoved
-	{
-		boost::shared_ptr<Instance> child;
-		ChildRemoved(const ChildRemoved&);
-	};
-}
 
 using RBX::ScopedAssign;
 int explorerOrder(RBX::Instance* instance);

@@ -42,11 +42,6 @@ bool ReportAbuseVerb::isEnabled() const
 
 namespace RBX
 {
-	inline const Name& Verb::getName() const
-	{
-		return name;
-	}
-
 	inline VerbContainer* Verb::getContainer() const
 	{
 		return container;
@@ -55,36 +50,6 @@ namespace RBX
 	inline const G3D::Rect2D& RootInstance::getViewPort()
 	{
 		return viewPort;
-	}
-
-	void recordCameraHistory(const char*, const Instance*);
-
-	bool FixedCameraCommand::isChecked() const
-	{
-		Camera* camera = workspace->getCamera();
-		return camera->getCameraType() == Camera::FIXED_CAMERA;
-	}
-
-	void FixedCameraCommand::doIt(IDataState* state)
-	{
-		workspace->getCamera()->setCameraType(Camera::FIXED_CAMERA);
-		recordCameraHistory(getName().c_str(), workspace);
-		state->setDirty(true);
-	}
-
-	bool CameraPanLeftCommand::isEnabled() const
-	{
-		return true;
-	}
-
-	bool CameraPanRightCommand::isEnabled() const
-	{
-		return true;
-	}
-
-	bool CameraZoomExtentsCommand::isEnabled() const
-	{
-		return true;
 	}
 
 // ClipboardObject is an empty nonvirtual native base: RTTI offset is exactly
@@ -210,8 +175,8 @@ void CRobloxDoc::initializeCommands()
 	ownedVerbs.push_back(new CameraCenterCommand(workspace->getWorkspace()));
 	ownedVerbs.push_back(new CameraZoomExtentsCommand(workspace->getWorkspace()));
 	ownedVerbs.push_back(new CameraModelViewCommand(workspace->getWorkspace()));
-	bindExisting(0xe120, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->deleteSelection);
-	bindExisting(0xe12a, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->selectAll);
+	bindExisting(ID_EDIT_CLEAR, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->deleteSelection);
+	bindExisting(ID_EDIT_SELECT_ALL, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->selectAll);
 	bindExisting(0x8005, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->duplicate);
 	bindExisting(0x8011, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->allCanSelect);
 	bindExisting(0x8010, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->canNotSelect);
@@ -256,9 +221,9 @@ void CRobloxDoc::initializeCommands()
 	}
 	bindExisting(0x80aa, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolModelSetFront);
 	bindExisting(0x80ab, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolModelSetPrimaryPart);
-	bindOwned(0xe123, new CutVerb(dm.get()));
-	bindOwned(0xe122, new CopyVerb(dm.get()));
-	bindOwned(0xe125, new PasteVerb(dm.get(), false));
+	bindOwned(ID_EDIT_CUT, new CutVerb(dm.get()));
+	bindOwned(ID_EDIT_COPY, new CopyVerb(dm.get()));
+	bindOwned(ID_EDIT_PASTE, new PasteVerb(dm.get(), false));
 	bindOwned(0x80f7, new PasteVerb(dm.get(), true));
 	bindOwned(0x8062, new InsertDecal(dm.get(), "InsertDecal"));
 	bindOwned(0x80ee, new InsertTexture(dm.get()));

@@ -5,7 +5,6 @@
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
 #include "Network/Players.h"
-#include "util/Object.inl"
 #include "v8datamodel/Hopper.h"
 #include "v8datamodel/TimerService.h"
 #include "v8datamodel/PhysicsService.h"
@@ -19,7 +18,6 @@
 #include "script/ScriptContext.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/SpawnerService.h"
-#include "v8datamodel/Stats.h"
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/Workspace.h"
 

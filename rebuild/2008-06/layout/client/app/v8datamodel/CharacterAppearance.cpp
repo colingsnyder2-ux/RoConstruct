@@ -113,7 +113,7 @@ namespace RBX
 		setName("Clothing");
 	}
 
-	// 005d3a30 (99 B; also slot 16 of the Shirt / Pants vtables). PartInstance::outfitChanged() 0059e3a0 fires the
+	// 005d3a30 (also slot 16 of the Shirt / Pants vtables). PartInstance::outfitChanged() 0059e3a0 fires the
 	// PartInstance event "OutfitChanged" (descriptor 009761d4 built by 007f4b90; name provisional).
 	void Clothing::apply(Humanoid* humanoid)
 	{
@@ -169,7 +169,7 @@ namespace RBX
 		return part.get();
 	}
 
-	// 005d4b00 (93 B): outfitChanged (0059e3a0) on each limb; the last call is a tail jump.
+	// 005d4b00: outfitChanged (0059e3a0) on each limb; the last call is a tail jump.
 	void Clothing::resetLimbs()
 	{
 		if (PartInstance* part = getLeftLeg())

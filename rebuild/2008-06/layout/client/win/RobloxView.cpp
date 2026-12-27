@@ -14,6 +14,7 @@
 #include "Network/Players.h"
 #include "ViewG3D2008/ViewG3D2008.h"
 #include "Network/Client2008.h"
+#include <afxpriv.h>
 
 inline const RBX::Name& RBX::Verb::getName() const
 {
@@ -588,7 +589,7 @@ void CRobloxView::showToolbox(bool show, bool notify)
 			return;
 		}
 		if (notify)
-			::SendMessageA(toolboxPane->m_hWnd, 0x364, 0, 0);
+			::SendMessageA(toolboxPane->m_hWnd, WM_INITIALUPDATE, 0, 0);
 	}
 	else
 	{

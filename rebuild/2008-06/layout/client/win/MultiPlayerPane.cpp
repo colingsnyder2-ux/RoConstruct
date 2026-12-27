@@ -1,6 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CMultiPlayerPane.h"
 #include "CChatPrompt.h"
+#include <afxpriv.h>
 
 CMultiPlayerPane::CMultiPlayerPane() : chatPrompt(0) {}
 
@@ -33,6 +34,6 @@ BOOL CMultiPlayerPane::initialize(CWnd* parent, RBX::DataModel* model)
 	if (!chatPrompt->Create(0, 0, WS_CHILD | WS_VISIBLE, CRect(0, 0, 0, 0), this, 1003, 0))
 		return FALSE;
 	chatPrompt->bind(model, parent);
-	::SendMessage(chatPrompt->m_hWnd, 0x364, 0, 0);
+	::SendMessage(chatPrompt->m_hWnd, WM_INITIALUPDATE, 0, 0);
 	return TRUE;
 }

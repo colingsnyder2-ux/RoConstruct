@@ -24,7 +24,7 @@ namespace RBX
 	char sObjectValue[] = "ObjectValue";
 
 	// util/Object.h declares Creator::create() only (same definition as AppUnit48C_2008Creators.cpp): slot 0 of
-	// each Value Creator vtable, 00639f20..0063a3f0 (175 B each).
+	// each Value Creator vtable, 00639f20..0063a3f0.
 
 	template<typename ValueType, const char* ClassName>
 	Value<ValueType, ClassName>::Value()

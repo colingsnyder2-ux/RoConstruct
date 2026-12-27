@@ -61,7 +61,7 @@ namespace RBX
 
 	namespace Reflection
 	{
-		// 0056d090 (inline any_cast, so /Ob2; the /Ob1 build calls an out-of-line any_cast and is 103 B): any_cast to the Objects type (00938950) or runtime_error("Unable to cast value to Objects")
+		// 0056d090 (inline any_cast, so /Ob2): any_cast to the Objects type (00938950) or runtime_error("Unable to cast value to Objects")
 		template<>
 		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >& Value::convert<
 		    boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >()

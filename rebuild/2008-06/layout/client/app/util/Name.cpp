@@ -1,9 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8datamodel/PhysicsService.h"
 #include "stats/Stats.h"
 #include "reflection/Metadata.h"
 #include "CRenderSettings.h"
-#include "util/Object.inl"
 #include "v8datamodel/Backpack.h"
 #include "v8datamodel/Camera.h"
 #include "v8datamodel/DebugSettings.h"
@@ -16,7 +14,6 @@
 #include "v8datamodel/Value.h"
 #include "v8datamodel/Lighting2008.h"
 #include "util/Name.h"
-#include "util/Guid.h"
 
 namespace boost
 {
@@ -123,7 +120,7 @@ namespace RBX
 		return lookup(std::string(sName));
 	}
 
-// Name::callDoDeclare<sX>() tail-jump thunks (5 B) for names registered by their owner class; native util/Name.h.
+// Name::callDoDeclare<sX>() tail-jump thunks for names registered by their owner class; native util/Name.h.
 
 	Name::NamMap::~NamMap()
 	{

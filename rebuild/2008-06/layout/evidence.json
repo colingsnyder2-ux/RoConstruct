@@ -4911,7 +4911,9 @@
  },
  "rebuild/2008-06/layout/client/win/MultiPlayerPane.cpp": {
   "source": "rebuild/2008-06/native-classes/CMultiPlayerPane.cpp",
-  "build": {},
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
   "notes": [
    {
     "line": 23,
@@ -14889,63 +14891,6 @@
    "rebuild/2008-06/native-classes/LaneDummy.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/LuaPush.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapLuaPush2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}-parent",
-     "// STOPGAP: 3 API-parity class fixes:",
-     "// 1. RBX::Lua::LuaArguments2008::push (was 0x0, crashing all Lua method return values)",
-     "// 2. RBX::JointInstance C0/C1/Part0/Part1 reflection descriptors (Weld inherits JointInstance, not AutoJoint)",
-     "// 3. Instance::getDetector (was mis-aliased to 0049fc50 ServiceProvider::create<NetworkClient>, crashing Part::updateMesh)",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 125,
-    "text": [
-     "// Beats mis-aliased 0049fc50.obj (ServiceProvider::create<NetworkClient>) called from Part::updateMesh"
-    ]
-   },
-   {
-    "line": 135,
-    "text": [
-     "// STOPGAP: replaces toy-named 00559350.obj whose convertRoot was 0x0",
-     "// dedup: RBX::Instance::clone defined in Stg1InstanceClone.obj"
-    ]
-   },
-   {
-    "line": 188,
-    "text": [
-     "// STOPGAP: beats mis-folded 005a0610.obj for @fn_0054ad30@8 (G3D::Array::resize(0) in 004e8250/004e8550)"
-    ]
-   },
-   {
-    "line": 217,
-    "text": [
-     "// DragUtilities::unJoinFromOutsiders real body lives in Inferred_0060ecd0.cpp (0060ec60);",
-     "// the empty stopgap definition that used to be here is removed."
-    ]
-   },
-   {
-    "line": 220,
-    "text": [
-     "// STOPGAP: beats mis-aliased 00449440.obj returning garbage 0xa8112936 in PlayerController::onEvent"
-    ]
-   },
-   {
-    "line": 232,
-    "text": [
-     "// STOPGAP: beats mis-aliased 0049fc50.obj (ServiceProvider::find<Client>) called by 00629b20.obj on NewNullTool::onMouseHover"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/CommandBars/CXTPControl_GetDescription.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_0042e770.cpp",
   "build": {
@@ -15081,21 +15026,6 @@
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_BlockBlockContact.cpp",
    "rebuild/2008-06/native-classes/Leaves2008BlockBlockContact.cpp",
    "rebuild/2008-06/native-classes/ContactManagerStats.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/CreateRenderDevice.cpp": {
-  "source": "rebuild/2008-06/native-classes/StopgapCreateRenderDevice2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: CRobloxWnd::createRenderDevice (fn_0045ba90) with defined state globals (fixes cmp [0], edi crash)",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/Common/CXTButtonTheme_DrawButtonThemeBackground_2.cpp": {

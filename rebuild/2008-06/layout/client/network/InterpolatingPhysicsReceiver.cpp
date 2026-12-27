@@ -1,19 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RakPeer.h"
-#include "GetTime.h"
-#include "NetworkIDManager.h"
-#include "RakAssert.h"
-#include <string.h>
-#include "MessageIdentifiers.h"
-#include "SocketLayer.h"
-#include "PluginInterface.h"
-#include "BitStream.h"
-#include "StringCompressor.h"
-#include "StringTable.h"
-#include "RouterInterface.h"
-#include "SHA1.h"
-#include "RakSleep.h"
-#include "Rand.h"
 
 #pragma float_control(precise, off, push)
 #include "Network/PhysicsSenders2008.h"

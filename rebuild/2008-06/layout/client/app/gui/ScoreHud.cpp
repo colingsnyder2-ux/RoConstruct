@@ -1,5 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/ScoreHud.h"
+#include "LocalBackpack2008/LocalBackpack2008.h"
 #include "v8tree/InstanceEvents.h"
 #include "Network/Players.h"
 #include "v8datamodel/Value.h"
@@ -9,11 +10,6 @@
 
 namespace RBX
 {
-	struct ChildRemoved
-	{
-		boost::shared_ptr<Instance> child;
-	};
-
 	ScoreHud::~ScoreHud() {}
 
 	void ScoreHud::onEvent(const Instance*, ChildAdded) {}

@@ -149,12 +149,7 @@ namespace RBX
 		runViewValid(view);
 		views.erase(view);
 	}
-}
 
-#if 1 // was NATIVE_RUNSERVICE_LAYOUT_PENDING; header now declares callees
-// boost::thread::join 005a6850; start 00556520 stores it there) in place of the INFERRED `Workspace* workspace`, and
-namespace RBX
-{
 	extern bool throttleAt30Fps; // 00946790 (defined with the DebugSettings rows)
 
 	void RunService::runProc(boost::shared_ptr<DataModel> dataModel)
@@ -187,11 +182,7 @@ namespace RBX
 			pendingUiTime = 0.0;
 		}
 	}
-}
-#endif
 
-namespace RBX
-{
 	// 005550a0: RunService::adjustThrottle (INFERRED name, no original symbol).
 	void RunService::adjustThrottle(double throttle)
 	{

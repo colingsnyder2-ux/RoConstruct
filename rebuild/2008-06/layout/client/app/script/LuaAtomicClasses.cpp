@@ -1577,8 +1577,6 @@ namespace RBX
 			}
 		};
 
-// @005aa000 pushTable<vector<Value>::const_iterator> (200 B)
-
 		// 005aba50
 		int LuaArguments::push(const Reflection::Value& value, lua_State* const L)
 		{

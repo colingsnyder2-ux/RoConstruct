@@ -514,12 +514,7 @@ namespace RBX
 		addPair(PartInstance::PLATE, "Plate");
 		addLegacyName("Block", PartInstance::BRICK);
 	}
-}
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
-namespace RBX
-{
 	// 007f4330 (static init, 0x976198): "CFrame" ("Data"), flags 5 (STANDARD), getter 00598cb0, setter 0059d8a0.
 	const Reflection::PropDescriptor<PartInstance, G3D::CoordinateFrame> PartInstance::prop_CFrame("CFrame", "Data",
 	    &PartInstance::getCoordinateFrame, &PartInstance::setCoordinateFrame, Reflection::PropertyDescriptor::STANDARD);
@@ -895,9 +890,6 @@ namespace
 	}
 }
 
-#undef _RELEASEASSERT
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
 #pragma float_control(precise, on, push)
 
 namespace RBX
@@ -918,7 +910,6 @@ namespace RBX
 namespace RBX
 {
  extern const char sSnap[]; }
-#undef _RELEASEASSERT
 
 // INFERRED: util/SurfaceType.h stops at GLUE = 4; 00599640 compares 6/8/7 (also 00645e40).
 namespace

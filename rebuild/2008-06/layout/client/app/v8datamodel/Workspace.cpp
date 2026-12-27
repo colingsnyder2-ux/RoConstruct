@@ -15,7 +15,6 @@
 #include "tool/NullTool.h"
 #include "tool/ResizeTool.h"
 #include "tool/ShootTools.h"
-#include "util/Object.inl"
 #include <afxdisp.h>
 #include "util/Http.h"
 #include "v8datamodel/UserController.h"
@@ -68,11 +67,7 @@ template<> const Name& Named<SurfaceTool, s##T>::getName() const { return Native
 	RBX_SURFACE_NAME(LeftMotorTool)
 	RBX_SURFACE_NAME(OscillateMotorTool)
 #undef RBX_SURFACE_NAME
-	}
 
-#undef _RELEASEASSERT
-
-	namespace RBX {
 	extern template boost::shared_ptr<ModelInstance> Creatable<Instance>::create<ModelInstance>();
 
 	boost::shared_ptr<ModelInstance> Workspace::group(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
@@ -143,12 +138,7 @@ namespace RBX {
 	    else
 	        instance->for_eachChild(&destroyJointsInTree);
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	float Workspace::step(float timeInterval, int n)
 	{
 		timeInterval = world->step(timeInterval, n, GameSettings::singleton().funnyPhysics);
@@ -199,10 +189,7 @@ namespace RBX
 	}
 
 	template<> template<> boost::shared_ptr<Selection> Creatable<Instance>::create<Selection>();
-}
 
-#undef _RELEASEASSERT
-namespace RBX {
 	// Named<...>::getName for the tool classes.
 
 	template<> const Name& Named<MouseCommand, sCloneTool>::getName() const { return NativeToolName<CloneTool>::get(); }
@@ -741,12 +728,7 @@ namespace RBX
 		getCamera()->autoMode();
 		world->reset();
 	}
-}
 
-#define NATIVE_WORKSPACE_STATSCREATE_PENDING
-
-namespace RBX
-{
 	GuiResponse Workspace::process(const GuiEvent& event)
 	{
 		if (event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN && event.eventType <= UIEvent::MOUSE_IDLE)
@@ -932,7 +914,6 @@ namespace RBX
 		setMouseCommand(new DecalTool(this, decal));
 	}
 
-#ifdef NATIVE_WORKSPACE_STATSCREATE_PENDING
 	void Workspace::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		if (oldProvider)
@@ -960,7 +941,6 @@ namespace RBX
 			}
 		}
 	}
-#endif // NATIVE_WORKSPACE_STATSCREATE_PENDING
 
 	namespace Stats
 	{

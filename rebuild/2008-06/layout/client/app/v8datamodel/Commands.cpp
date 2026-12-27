@@ -701,6 +701,34 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
+	bool FixedCameraCommand::isChecked() const
+	{
+		Camera* camera = workspace->getCamera();
+		return camera->getCameraType() == Camera::FIXED_CAMERA;
+	}
+
+	void FixedCameraCommand::doIt(IDataState* state)
+	{
+		workspace->getCamera()->setCameraType(Camera::FIXED_CAMERA);
+		recordCameraHistory(getName().c_str(), workspace);
+		state->setDirty(true);
+	}
+
+	bool CameraPanLeftCommand::isEnabled() const
+	{
+		return true;
+	}
+
+	bool CameraPanRightCommand::isEnabled() const
+	{
+		return true;
+	}
+
+	bool CameraZoomExtentsCommand::isEnabled() const
+	{
+		return true;
+	}
+
 	void CameraZoomExtentsCommand::doIt(IDataState* state)
 	{
 		ServiceClient<FilteredSelection<PVInstance> > selection(workspace);

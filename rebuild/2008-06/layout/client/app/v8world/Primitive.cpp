@@ -461,7 +461,7 @@ namespace RBX
 		return body->getPV().position;
 	}
 
-	// 0.01f 0082748c. NEAR MISS (197 B, same size): only the x87 operand order of the three c + r adds differs (target x: r + c, y/z: c + r).
+	// 0.01f 0082748c. Not exact: only the x87 operand order of the three c + r adds differs (target x: r + c, y/z: c + r).
 	Extents Primitive::computeFuzzyExtents() const
 	{
 		const G3D::Matrix3& rotation = body->getCoordinateFrame().rotation;
