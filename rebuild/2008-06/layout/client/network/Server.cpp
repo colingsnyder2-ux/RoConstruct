@@ -1,14 +1,132 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "NetworkClientServer2008Server.impl.h"
+#include "Network/Server2008.h"
+#include "Network/ClientProxy2008.h"
+#include "Network/Players.h"
+#include "Network/API.h"
+#include "script/Script.h"
+#include "util/standardout.h"
+#include "MessageIdentifiers.h"
+#include <boost/bind.hpp>
+#include "reflection/reflection.inl"
+#include "v8tree/Service.inl"
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "Network/NetworkSettings.h"
-#include "v8datamodel/Selection.h"
 #include "v8datamodel/Message.h"
 
 namespace RBX
 {
 	namespace Network
 	{
+		char sServer[] = "NetworkServer"; // 00939724 (classDescriptor 0049eba0, constructor setName)
+
+		Server::Server()
+			: outgoingPort(0)
+		{
+			setName(sServer);
+			rakPeer->SetMaximumIncomingConnections(64);
+			rakPeer->SetIncomingPassword(API::version.c_str(), (int)API::version.size());
+		}
+
+		// 004a1d80
+		void Server::start(int port, int threadSleepTime)
+		{
+			SocketDescriptor d(port, "");
+			if (!rakPeer->Startup(64, threadSleepTime, &d, 1))
+				throw std::runtime_error("Failed to start network server");
+
+			SystemAddress address = rakPeer->GetInternalID();
+			outgoingPort = address.port;
+			StandardOut::singleton()->print(MESSAGE_INFO, "Started network server %s", address.ToString(true));
+
+			updateNetworkSimulator();
+		}
+
+		Server::~Server()
+		{
+		}
+
+		// 004a31d0
+		void Server::registerScript(boost::shared_ptr<Instance> instance)
+		{
+			if (Script* script = dynamic_cast<Script*>(instance.get()))
+			{
+				if (script->getScriptId().isNull())
+					names.insert(script->getEmbeddedCode());
+				else
+					names.insert(script->getScriptId().toString());
+			}
+		}
+
+		// 004a4100
+		void Server::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
+		{
+			if (oldProvider)
+			{
+				players->setConnection(NULL);
+
+				if (rakPeer->IsActive())
+					rakPeer->Shutdown(1000);
+
+				removeAllChildren();
+
+				players.reset();
+
+				connection.disconnect();
+			}
+
+			Peer::onServiceProvider(oldProvider, newProvider);
+
+			if (newProvider)
+			{
+				players = shared_from(newProvider->create<Players>());
+
+				players->setConnection(peerInterface());
+
+				newProvider->visitDescendents(boost::bind(&Server::registerScript, this, _1));
+				connection = Instance::event_descendentAdded.connect(const_cast<ServiceProvider*>(newProvider), boost::bind(&Server::registerScript, this, _1), 10);
+			}
+		}
+
+		// 004a1ed0
+		Server::ClientProxy::ClientProxy(SystemAddress systemAddress, Server* server)
+			: Replicator(systemAddress, server->peerInterface()),
+			  server(server)
+		{
+		}
+
+		// 004a18c0
+		Server::ClientProxy::~ClientProxy()
+		{
+		}
+
+		// 004a4dc0
+		PluginReceiveResult Server::OnReceive(RakPeerInterface* peer, Packet* packet)
+		{
+			PluginReceiveResult result = PluginInterface::OnReceive(peer, packet);
+			if (result != RR_CONTINUE_PROCESSING)
+				return result;
+
+			if (packet->data[0] == ID_NEW_INCOMING_CONNECTION)
+			{
+				try
+				{
+					StandardOut::singleton()->print(MESSAGE_INFO, "New connection from %s\n", packet->systemAddress.ToString());
+
+					boost::shared_ptr<ClientProxy> proxy = Creatable<Instance>::create<ClientProxy>(packet->systemAddress, this);
+					proxy->setParent(this);
+					proxy->sendTop();
+
+					event_IncommingConnection.fire(this, packet->systemAddress.ToString(), proxy);
+				}
+				catch (std::exception& e)
+				{
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Server::OnReceive packet %d: %s", packet->data[0], e.what());
+				}
+			}
+
+			return RR_CONTINUE_PROCESSING;
+		}
+
 		void Server::ClientProxy::sendTop()
 		{
 			RakNet::BitStream bitStream;
@@ -79,7 +197,6 @@ namespace RBX
 	}
 }
 
-// mangling is the same, and external linkage keeps it emitted in the main build, where getClientCount is pending).
 bool isReplicator(boost::shared_ptr<RBX::Instance> instance)
 {
 	return dynamic_cast<RBX::Network::Replicator*>(instance.get()) != NULL;
@@ -118,17 +235,12 @@ namespace RBX
 			return 0;
 		}
 
-// 004a40d0
-
+		// 004a40d0
 		bool __cdecl Server::serverIsPresent(const Instance* context, bool)
 		{
 			const ServiceProvider* sp = ServiceProvider::findServiceProvider(context);
-			return (sp ? sp->find<Selection>() : 0) != 0;
+			return (sp ? sp->find<Server>() : 0) != 0;
 		}
-
-// Only getset is instantiated explicitly. GetImpl's vtable, getValue and
-// isReadOnly are then instantiated implicitly through getset's `new GetImpl`.
-// NEEDS-DECL: template<class Getter> static std::auto_ptr<TypedPropertyDescriptor<std::string>::GetSet> getset(Getter getter, int dummy);
 
 		bool Server::ClientProxy::replicates(const Instance* instance) const
 		{

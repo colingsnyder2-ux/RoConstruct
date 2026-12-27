@@ -4,7 +4,7 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8world/ContactManager.h"
 #include "v8datamodel/Filters2008.h"
-#include "util/Object.inl"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {

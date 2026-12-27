@@ -1334,12 +1334,3 @@ std::auto_ptr<Reflection::ValueCollection> ScriptContext::call(
 	    boost::bind(&readReturnValues, boost::ref(result), _1, _2));
 	return result;
 }
-
-namespace RBX
-{
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator
-	    FactoryProduct<Class, DerivedClass, ClassName>::creator;
-}
-
-template const RBX::ICreator& RBX::FactoryProduct<RBX::ScriptContext, RBX::Instance, RBX::sScriptContext>::getCreator();

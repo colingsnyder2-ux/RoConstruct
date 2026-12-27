@@ -4,6 +4,7 @@
 #include "Network/NetworkSettings.h"
 #include "util/SurfaceType.h"
 #include "RenderStatsItem2008/RenderStatsItem2008.h"
+#include "reflection/reflection.inl"
 
 extern const char sRenderSettings[] = "RenderSettings";
 
@@ -262,11 +263,6 @@ CRenderSettings::GraphicsMode CRenderSettings::latchedGraphicsMode;
 
 namespace RBX
 {
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
 	template NetworkSettings& GlobalSettingsItem<NetworkSettings, sNetworkSettings>::singleton();
 }
 
@@ -386,13 +382,6 @@ namespace RBX
 		template class TypedStatsItem<G3D::Stopwatch>; // vtable 0081a08c, ctor 0045ecc0, update 0045ee30
 		template class TypedStatsItem<int>;            // vtable 0081a154, ctor 0045eef0, update 0045eff0
 	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable()
-	{
-	}
-
-	template DescribedCreatable<CRenderSettings, GlobalSettings::Item, sRenderSettings>::DescribedCreatable();
 
 	namespace Reflection
 	{

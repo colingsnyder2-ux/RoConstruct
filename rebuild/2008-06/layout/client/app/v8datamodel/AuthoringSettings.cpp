@@ -2,6 +2,7 @@
 #include "AuthoringSettings.h"
 #include "v8datamodel/GlobalSettings.inl"
 #include "util/Log.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {
@@ -14,25 +15,9 @@ namespace RBX
 		}
 	}
 
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::FactoryProduct()
-	{
-	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable()
-	{
-	}
-
 	template<>
 	GlobalSettingsItem<AuthoringSettings, sAuthoringSettings>*
 	    GlobalSettingsItem<AuthoringSettings, sAuthoringSettings>::sing = NULL;
-
-	template<>
-	const Name& FactoryProduct<AuthoringSettings, GlobalSettings::Item, sAuthoringSettings>::getClassName() const
-	{
-		return Name::declare<sAuthoringSettings>();
-	}
 } // namespace RBX
 
 AuthoringSettings::AuthoringSettings() : showDepricatedObjects(false), showPreliminaryObjects(true) {}

@@ -9,6 +9,7 @@
 #include "AppLeaves2008/DHTMLWindowService2008.h"
 #include "v8tree/Service.inl"
 #include "reflection/type.inl"
+#include "reflection/reflection.inl"
 
 extern char sStockSound[];
 char sStockSound[] = "StockSound"; // 0094d304
@@ -715,12 +716,6 @@ void countSounds(const std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX:
 
 namespace RBX
 {
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
-
  namespace Reflection {
 		template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
 		template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
@@ -732,8 +727,6 @@ namespace RBX
 		INSTANTIATE(Soundscape::SoundId)
 		}
 
-		template<class Class, class Derived, const char* Name>
-		const RBX::Name& FactoryProduct<Class, Derived, Name>::className() { return RBX::Name::declare<Name>(); }
 	template<class Class> Class* ServiceProvider::create(const Instance* context) { while (context) { if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context)) return provider->create<Class>(); context = context->getParent(); } return NULL; }
 
 // SoundService lookup uses the original out-of-line shared_ptr destructor.
@@ -929,13 +922,6 @@ public:
 
 namespace RBX
 {
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	FactoryProduct<Class, DerivedClass, ClassName>::FactoryProduct() {}
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	const Name& FactoryProduct<Class, DerivedClass, ClassName>::getClassName() const { return className(); }
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable() {}
-
 	namespace Soundscape
 	{
 		int SoundChannel::getPlayCount() const // 005b65a0

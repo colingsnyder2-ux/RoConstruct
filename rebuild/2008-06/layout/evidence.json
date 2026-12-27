@@ -12656,36 +12656,6 @@
    "rebuild/2008-06/native-classes/CWorkspaceSelection.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/FactoryProductCreatorsNames.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_CreatorsNames.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// =============================================================================",
-     "// FactoryProductCreators2008Names.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/FactoryProductCreatorsNames.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/RefPropDescriptorBatchB.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
@@ -18023,30 +17993,6 @@
    "rebuild/2008-06/native-classes/CDataModelPropGrid.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/util/FactoryProducts.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TmplInst_005802b0.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005ef690.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00800330.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0062c660.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_00492870_V3.cpp",
-   "rebuild/2008-06/native-classes/ArrowToolFactory.cpp",
-   "rebuild/2008-06/native-classes/Fn_0049a260.cpp",
-   "rebuild/2008-06/native-classes/W2_FactoryDeletingDtors.cpp",
-   "rebuild/2008-06/native-classes/DescribedCreatableBoot2008.cpp",
-   "rebuild/2008-06/native-classes/FactoryProductCreators2008Sound.cpp",
-   "rebuild/2008-06/native-classes/CreatableSharedCount2008Network.cpp",
-   "rebuild/2008-06/native-classes/Exact_NativeDebrisForceFieldLayout.cpp",
-   "rebuild/2008-06/native-classes/Stopgap9_FactoryDtors.cpp",
-   "rebuild/2008-06/native-classes/GeneratedInit_Creators.cpp",
-   "rebuild/2008-06/native-classes/AppUnit400_2008Creators.cpp",
-   "rebuild/2008-06/native-classes/AppUnit40C_2008Creators.cpp",
-   "rebuild/2008-06/native-classes/Native_CreatorsDecalTextureMessage.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/rendering/rbxogre/AdornRbxGfxShapes.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/sparkle-quat-import /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
@@ -18243,37 +18189,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
      "// hand-written 00561850 std::list<RBX::ContentRequest>::clear(): the original expands an implicit ~ContentRequest inline (vector dtor, then ContentId), so this unit declares ContentRequest without the header's out-of-line destructor"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/BodyGyroComputeBalance.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n274_client_app_unclassified_BodyGyroFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// =============================================================================",
-     "// BodyGyroFix2008.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/unclassified/BodyGyroFix2008.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
     ]
    }
   ]

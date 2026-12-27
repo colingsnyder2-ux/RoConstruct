@@ -9,10 +9,6 @@
 
 namespace RBX
 {
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator
-	    FactoryProduct<Class, DerivedClass, ClassName>::creator;
-
 	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output); // 0060f340
 
 	bool ModelInstance::askSetParent(const Instance* instance) const

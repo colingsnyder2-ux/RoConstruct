@@ -2,6 +2,7 @@
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ICharacterSubject.h"
 #include "v8datamodel/PartInstance.h"
+#include "reflection/reflection.inl"
 
 namespace RBX
 {

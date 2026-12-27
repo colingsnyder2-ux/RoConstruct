@@ -5,7 +5,7 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "v8kernel/Kernel2008.h"
-#include "util/Object.inl"
+#include "reflection/reflection.inl"
 #include "Network/Players.h"
 
 namespace RBX
@@ -270,6 +270,40 @@ namespace RBX
 		G3D::Vector3 forceCartoon = (1.0f - cartoonFactor) * unitForce;
 		G3D::Vector3 newDirection = forceCartoon + (targetDir * cartoonFactor);
 		turn(body, newDirection.direction());
+	}
+
+	void BodyGyro::computeBalance(Body* body)
+	{
+		if (G3D::fuzzyEq(maxTorque.x, 0.0f) && G3D::fuzzyEq(maxTorque.z, 0.0f))
+			return;
+
+		Body* root = body->getRoot();
+		G3D::Vector3 oldTorqueWorld = root->getBranchTorque();
+		G3D::Vector3 localYAxis = body->getCoordinateFrame().vectorToObjectSpace(cframe.upVector());
+		float desiredTorqueX = localYAxis.z * root->getBranchIBodyV3().x * kP;
+		float desiredTorqueZ = localYAxis.x * root->getBranchIBodyV3().z;
+		desiredTorqueZ = -(desiredTorqueZ * kP);
+
+		G3D::Vector3 torqueBody = body->getCoordinateFrame().vectorToObjectSpace(oldTorqueWorld);
+
+		if (fabs(desiredTorqueX - torqueBody.x) < root->getBranchIBodyV3().x * maxTorque.x)
+			torqueBody.x = desiredTorqueX;
+		else
+			torqueBody.x += desiredTorqueX;
+
+		if (fabs(desiredTorqueZ - torqueBody.z) < root->getBranchIBodyV3().z * maxTorque.z)
+			torqueBody.z = desiredTorqueZ;
+		else
+			torqueBody.z += desiredTorqueZ;
+
+		G3D::Vector3 angVelBody = body->getCoordinateFrame().vectorToObjectSpace(body->getVelocity().rotational);
+		float wx = angVelBody.x, wz = angVelBody.z;
+		torqueBody.x -= kD * root->getBranchIBodyV3().x * wx;
+		torqueBody.z -= kD * root->getBranchIBodyV3().z * wz;
+
+		G3D::Vector3 addedTorque = body->getCoordinateFrame().vectorToWorldSpace(torqueBody) - oldTorqueWorld;
+
+		root->accumulateTorque(addedTorque);
 	}
 
 	void BodyVelocity::computeForce(const float dt, bool throttling)

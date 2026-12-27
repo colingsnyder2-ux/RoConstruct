@@ -17,9 +17,12 @@ namespace RBX
 		return Name::declare<ClassName>();
 	}
 
+	// INFERRED: every product class registers its creator, and nothing else in the binary refers to it. The 2013 build
+	// checks the creator here in an assertion, which leaves no code in a release build but still instantiates it.
 	template<class Class, class DerivedClass, const char* ClassName>
 	const Name& FactoryProduct<Class, DerivedClass, ClassName>::getClassName() const
 	{
+		(void)creator;
 		return className();
 	}
 

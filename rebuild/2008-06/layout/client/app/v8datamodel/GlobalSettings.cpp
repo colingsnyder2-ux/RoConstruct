@@ -2,7 +2,7 @@
 #include "util/FileSystem.h"
 #include "metadata-load/v8xml/SerializerV2.h"
 #include <fstream>
-#include "util/Object.inl"
+#include "reflection/reflection.inl"
 #include "CRenderSettings.h"
 
 namespace RBX
@@ -88,12 +88,6 @@ namespace RBX
 	GlobalSettingsItem<Class, ClassName>::~GlobalSettingsItem()
 	{
 		sing = NULL;
-	}
-
-	template<>
-	const Name& FactoryProduct<CRenderSettings, GlobalSettings::Item, sRenderSettings>::getClassName() const
-	{
-		return Name::declare<sRenderSettings>();
 	}
 
 	template GlobalSettingsItem<CRenderSettings, sRenderSettings>::GlobalSettingsItem();

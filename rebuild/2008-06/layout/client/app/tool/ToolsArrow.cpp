@@ -18,6 +18,8 @@
 
 namespace RBX
 {
+	char sArrowTool[] = "Arrow"; // 0095a9b0
+
 	char sBoxSelectCommand[] =
 	    "BoxSelect"; // 0095a9b8 (INFERRED: the only "BoxSelect" string in .data, one code reference)
 
