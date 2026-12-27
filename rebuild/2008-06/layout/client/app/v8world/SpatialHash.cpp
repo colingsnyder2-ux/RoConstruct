@@ -530,11 +530,11 @@ namespace RBX
 		}
 	}
 
+	Vector3int32 floorCells(const G3D::Vector3& v);
+
 	Vector3int32 SpatialHash::realToHashGrid(int level, const G3D::Vector3& realPoint)
 	{
-		float recip = 1.0f / (float)(gridSize << level);
-		return Vector3int32((int)std::floor(realPoint.x * recip), (int)std::floor(realPoint.y * recip),
-		    (int)std::floor(realPoint.z * recip));
+		return floorCells(realPoint * (1.0f / (gridSize << level)));
 	}
 
 	Extents SpatialHash::hashGridToRealExtents(int level, const G3D::Vector3& hashGrid)
@@ -637,14 +637,8 @@ namespace RBX
 	// 00659510
 	void __cdecl SpatialHash::computeMinMax(int level, const Extents& extents, Vector3int32& min, Vector3int32& max)
 	{
-		float scale = 1.0f / (float)(gridSize << level);
-		G3D::Vector3 lo(extents.min().x * scale, extents.min().y * scale, extents.min().z * scale);
-		Vector3int32 lowCell = floorCells(lo);
-		min = lowCell;
-		scale = 1.0f / (float)(gridSize << level);
-		G3D::Vector3 hi(extents.max().x * scale, extents.max().y * scale, extents.max().z * scale);
-		Vector3int32 highCell = floorCells(hi);
-		max = highCell;
+		min = realToHashGrid(level, extents.min());
+		max = realToHashGrid(level, extents.max());
 	}
 }
 

@@ -13,6 +13,7 @@
 #include "v8datamodel/PhysicsService.h"
 #include "v8datamodel/DebugSettings.h"
 #include "v8kernel/Connector2008.h"
+#include "v8kernel/Kernel2008.h"
 #include "v8world/SpatialHash2008.h"
 
 namespace RBX
@@ -746,6 +747,10 @@ namespace RBX
 		profilingPreStep->parent = profilingWorldStep.get();
 		profilingPreStepInner->parent = profilingWorldStep.get();
 		profilingBroadphase->parent = profilingWorldStep.get();
+		getSleepStage()->profilingCollision->parent = profilingWorldStep.get();
+		getSleepStage()->profilingWake->parent = profilingWorldStep.get();
+		getSleepStage()->profilingSleep->parent = profilingWorldStep.get();
+		getKernel().profilingKernel->parent = profilingWorldStep.get();
 	}
 
 	World::~World()

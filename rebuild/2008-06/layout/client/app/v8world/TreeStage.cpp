@@ -8,42 +8,7 @@
 #define NATIVE_CLUMP_DECL
 #include "v8world/AssemblyLayout.h"
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}
-// INFERRED: RBX::TreeStage::ascendToCommonAncestor (placeholder name for 00669090)
 #define NATIVE_KERNEL_STAGE_NUMBERING
-
-void RBX::TreeStage::ascendToCommonAncestor(
-    Primitive* left, Primitive* right, int leftDepth, int rightDepth, void* context0, void* context1)
-{
-	for (;;)
-	{
-		if (leftDepth != rightDepth)
-		{
-			if (leftDepth > rightDepth)
-			{
-				--leftDepth;
-				left = ascend(0, left, *static_cast<Joint**>(context0), *static_cast<int*>(context1));
-			}
-			else
-			{
-				--rightDepth;
-				right = ascend(1, right, *static_cast<Joint**>(context0), *static_cast<int*>(context1));
-			}
-		}
-		else
-		{
-			if (left == right)
-				return;
-
-			left = left ? ascend(0, left, *static_cast<Joint**>(context0), *static_cast<int*>(context1)) : 0;
-			Primitive* nextRight = right ? ascend(1, right, *static_cast<Joint**>(context0), *static_cast<int*>(context1)) : 0;
-			--rightDepth;
-			--leftDepth;
-			right = nextRight;
-		}
-	}
-}
-
-#undef _RELEASEASSERT
 
 namespace RBX
 {

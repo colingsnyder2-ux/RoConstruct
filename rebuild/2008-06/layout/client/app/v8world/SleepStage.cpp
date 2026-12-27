@@ -568,17 +568,11 @@ namespace RBX
 		for (int i = 0; i < edges.size(); i++)
 		{
 			Edge* edge = edges[i];
-			if (!edge || !edge->inPipeline())
-				continue;
-
 			if (edgeIsAwake(edge))
 			{
 				if (isAffecting(edge))
 				{
 					Assembly* other = a->otherAssembly(edge);
-					if (!other)
-						continue;
-
 					if (getState(other) == Sim::AWAKE)
 					{
 						allNeighborsSleeping = false;
@@ -617,17 +611,11 @@ namespace RBX
 		for (int i = 0; i < edges.size(); i++)
 		{
 			Edge* edge = edges[i];
-			if (!edge || !edge->inPipeline())
-				continue;
-
 			if (edgeIsAwake(edge))
 			{
 				if (isAffecting(edge))
 				{
 					Assembly* other = a->otherAssembly(edge);
-					if (!other)
-						continue;
-
 					if (preventNeighborSleep(other))
 					{
 						return false;
@@ -745,7 +733,6 @@ namespace RBX
 	// +0x1e0, virtual delete through slot 0), steppingJoints +0x1b8 (~_Tree 0064b230), the two IndexArrays +0x1ac /
 	// downstream +0x8 through slot 0).
 	SleepStage::~SleepStage() {}
-
 }
 
 // Both bodies end in World 005e9b80 (`ret 8`, (Assembly*, bool):
@@ -799,5 +786,4 @@ namespace RBX
 
 		return runningAverageState.withinTolerance(cofm, maxRadius, sleepTolerance());
 	}
-
 }

@@ -14595,90 +14595,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/gui/GuiItem.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS- /fp:fast /I{headers}/variants/widget-rect-2008"
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// UnifiedWidget menu handlers of the GUI unit, in source order between onDescendentRemoving 005746a0 and",
-     "// 00574e70 (GuiWidgets2008Chat.cpp: NOTHING -> 00574860, HOVER -> 00574760) and processShown 00574de0",
-     "// (pointInRect 00573130 -> 005746e0, else 00574cb0). Rect::pointInRect(Vector2int16) is out of line through the",
-     "// widget-rect-2008 profile, as in Widget.cpp."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// INFERRED: unit-local inline definitions (the ScriptFileLoad.cpp getContext pattern). gui/Gui.h declares both out of",
-     "// line, but the target handlers inline them: getFocus is the focus (+0x134) pointer read at 00574cbf (no registry",
-     "// address: never emitted out of line), and setMenuState (out-of-line copy 005735c0, Inferred_005735c0.cpp) is merged",
-     "// into the menuState compare/store at 00574707..00574733 while processShown_OutOfTitle still calls 005735c0 on the",
-     "// new focus (00574d3e), as when GUI.cpp defined it ahead of these handlers."
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// 005746e0 (registry placeholder func_005746e0)",
-     "// Each branch returns used() itself: the target stores GuiResponse +4 before +0 (as UnifiedWidget::process 00574e70);"
-    ]
-   },
-   {
-    "line": 63,
-    "text": [
-     "// 00574760 (registry placeholder func_00574760)"
-    ]
-   },
-   {
-    "line": 87,
-    "text": [
-     "// 00574860 (registry placeholder func_00574860)"
-    ]
-   },
-   {
-    "line": 181,
-    "text": [
-     "// dls 2026-12-13: restored; 00618a40.obj (n28) no longer defines it, so the analog lib GuiItem member was pulled for it."
-    ]
-   },
-   {
-    "line": 194,
-    "text": [
-     "// dls 2026-12-13: restored; 00618a40.obj (n28) no longer defines it, so the analog lib GuiItem member was pulled for it."
-    ]
-   },
-   {
-    "line": 210,
-    "text": [
-     "// Pending (batch 42 verify): UnifiedWidgetRecovery_00573570.cpp already defines processShown_OutOfTitle (non-exact",
-     "// draft, not assigned here); this GUI-unit variant is also a near miss. Keep one definition: enable this copy and",
-     "// retire the other only when this one is proven closer or exact (owner decision).",
-     "// 00574cb0 (registry placeholder func_00574cb0): dynamic_cast<UnifiedWidget*>(getFocus()) (RTTI 0092b8d8 ->",
-     "// 0094674c), GuiItem::process 00574b10, out-of-line setMenuState 005735c0 on the new focus."
-    ]
-   },
-   {
-    "line": 258,
-    "text": [
-     "// 00574de0 (registry placeholder func_00574de0)"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/GuiItem.cpp",
-   "rebuild/2008-06/native-classes/TopMenuBar.cpp",
-   "rebuild/2008-06/native-classes/UnifiedWidgetConstructor.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Sparkles.cpp": {
   "source": "rebuild/2008-06/native-classes/Sparkles.cpp",
   "build": {
@@ -19966,10 +19882,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/gui/UnifiedWidget.cpp": {
-  "source": "src/2008-06/00574cb0.cpp",
-  "build": {}
- },
  "rebuild/2008-06/layout/client/app/humanoid/Balancing.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_fp_0066e6a0.cpp",
   "build": {
@@ -21049,6 +20961,11 @@
   }
  },
  "rebuild/2008-06/layout/client/app/v8world/PrimIterator.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/gui/GuiBuilder.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }

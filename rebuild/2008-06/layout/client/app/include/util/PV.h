@@ -23,6 +23,9 @@
 
 namespace RBX
 {
+	class PV;
+	void recoveredPVLocalFrame(const PV&, const G3D::CoordinateFrame&, PV&);
+
 	class PV
 	{
 	public:
@@ -64,9 +67,9 @@ namespace RBX
 		}
 		PV pvAtLocalCoord(const G3D::CoordinateFrame& localCoord) const
 		{
-			G3D::CoordinateFrame worldPos = this->position * localCoord;
-			Velocity worldVel = this->velocityAtPoint(worldPos.translation);
-			return PV(worldPos, worldVel);
+			PV result;
+			recoveredPVLocalFrame(*this, localCoord, result); // 005991c0
+			return result;
 		}
 	};
 }

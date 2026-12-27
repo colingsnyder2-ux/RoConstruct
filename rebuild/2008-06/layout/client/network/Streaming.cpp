@@ -474,8 +474,6 @@ namespace RBX
 		{
 			if (instance)
 			{
-				// INFERRED: the 2008 getGuid() registers first (util/GuidItem.h proposal); registerGuid is non-const.
-				const_cast<Instance*>(instance)->registerGuid();
 				Guid::Data id;
 				instance->getGuid().extract(id);
 
@@ -573,8 +571,6 @@ namespace RBX
 		{
 			if (instance)
 			{
-				// INFERRED: the 2008 getGuid() registers first (util/GuidItem.h proposal); registerGuid is non-const.
-				const_cast<Instance*>(instance)->registerGuid();
 				Guid::Data id;
 				instance->getGuid().extract(id);
 				scopeNames.send(stream, id.scope->name);

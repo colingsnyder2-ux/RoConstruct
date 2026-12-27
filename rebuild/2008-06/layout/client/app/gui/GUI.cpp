@@ -1,23 +1,294 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
-#include "gui/EquationDisplay.h"
-#include "Network/Client2008.h"
-#include "Network/Server2008.h"
-#include "Network/Players.h"
-#include "gui/WidgetChat.h"
-#include "util/Sound.h"
-#include "util/Evaluator.h"
-#include "GuiHud2008/GuiBuilder2008.h"
-#include "gui/HealthHud.h"
-#include "gui/ScoreHud.h"
-#include "gui/ChatOutput.h"
-#include "gui/WidgetMenuItem.h"
-#include "gui/ArrowPanel.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
+#include "gui/Gui.h"
 
 namespace RBX
 {
+	GuiItem::GuiItem() : guiSize(0, 0)
+	{
+		setName("Unnamed GuiItem");
+	}
+
+	void GuiItem::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
+	{
+		if (instance.get() == focus.get())
+			loseFocus();
+		Instance::onDescendentRemoving(instance);
+	}
+
+	inline GuiItem* GuiItem::getFocus()
+	{
+		return focus.get();
+	}
+
+	void UnifiedWidget::setMenuState(MenuState state)
+	{
+		if (menuState != state)
+		{
+			menuState = state;
+			onMenuStateChanged();
+		}
+	}
+
+	GuiResponse UnifiedWidget::processShown_InTitle(const GuiEvent& event)
+	{
+		loseFocus();
+
+		if (menuState == SHOWN)
+		{
+			if (event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP)
+				setMenuState(HOVER);
+			return GuiResponse::used();
+		}
+		else
+		{
+			if (event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP)
+				setMenuState(SHOWN);
+			return GuiResponse::used();
+		}
+	}
+
+	GuiResponse UnifiedWidget::processHover(const GuiEvent& event)
+	{
+		loseFocus();
+
+		if (getMyRect().pointInRect(event.mousePosition))
+		{
+			switch (event.eventType)
+			{
+			case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
+				setMenuState(SHOWN_APPEARING);
+				return GuiResponse::used();
+			case UIEvent::MOUSE_LEFT_BUTTON_UP:
+				setMenuState(SHOWN);
+				return GuiResponse::used();
+			}
+
+			return GuiResponse::used();
+		}
+
+		setMenuState(NOTHING);
+		return GuiResponse::notUsed();
+	}
+
+	GuiResponse UnifiedWidget::processNothing(const GuiEvent& event)
+	{
+		loseFocus();
+
+		if (getMyRect().pointInRect(event.mousePosition))
+		{
+			switch (event.eventType)
+			{
+			case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
+			case UIEvent::MOUSE_LEFT_BUTTON_UP:
+				setMenuState(SHOWN_APPEARING);
+				return GuiResponse::used();
+			case UIEvent::MOUSE_MOVE:
+				setMenuState(HOVER);
+				return GuiResponse::used();
+			}
+
+			return GuiResponse::notUsed();
+		}
+
+		setMenuState(NOTHING);
+		return GuiResponse::notUsed();
+	}
+
+	GuiResponse GuiItem::process(const GuiEvent& event)
+	{
+		if ((int)event.eventType >= 1 && event.eventType == UIEvent::MOUSE_IDLE)
+			return GuiResponse::notUsed();
+		if (focus)
+		{
+			if (focus->canLoseFocus())
+			{
+				GuiResponse result = processNonFocus(event);
+				if (result.wasUsed())
+					return result;
+			}
+			GuiResponse result = focus->process(event);
+			if (result.wasUsed())
+				return result;
+			loseFocus();
+		}
+		return processNonFocus(event);
+	}
+
+	const G3D::Color4& GuiItem::disabledFill()
+	{
+		static G3D::Color4 c(0.7f, 0.7f, 0.7f, 0.5f);
+		return c;
+	}
+
+	const G3D::Color4& GuiItem::translucentBackdrop()
+	{
+		static const G3D::Color4 c(0.6f, 0.6f, 0.6f, 0.6f);
+		return c;
+	}
+
+	GuiResponse GuiItem::processNonFocus(const GuiEvent& event)
+	{
+		for (size_t i = 0; i < numChildren(); ++i)
+		{
+			GuiItem* item = dynamic_cast<GuiItem*>(getChild(i));
+			if (item && item != focus.get())
+			{
+				GuiResponse response = item->process(event);
+				if (response.wasUsed())
+				{
+					loseFocus();
+					focus = shared_from(item);
+					focus->loseFocus();
+					return response;
+				}
+			}
+		}
+		return GuiResponse::notUsed();
+	}
+
+	GuiItem* GuiItem::getGuiItem(int index)
+	{
+		return dynamic_cast<GuiItem*>(getChild(index));
+	}
+
+	const GuiItem* GuiItem::getGuiParent() const
+	{
+		return dynamic_cast<const GuiItem*>(getParent());
+	}
+
+	const G3D::Color4& GuiItem::menuEnabledFill()
+	{
+		static G3D::Color4 c(0.3f, 0.3f, 0.3f, 1.0f);
+		return c;
+	}
+
+	const G3D::Color4& GuiItem::menuDisabledFill()
+	{
+		static G3D::Color4 c(0.6f, 0.6f, 0.6f, 1.0f);
+		return c;
+	}
+
+	GuiResponse UnifiedWidget::processShown_OutOfTitle(const GuiEvent& event)
+	{
+		UnifiedWidget* oldFocus = dynamic_cast<UnifiedWidget*>(getFocus());
+
+		switch (event.eventType)
+		{
+		case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
+		case UIEvent::MOUSE_LEFT_BUTTON_UP:
+		{
+			GuiResponse response = GuiItem::process(event);
+			if (response.wasNotUsed() || response.wasFinished())
+			{
+				if (response.wasFinished())
+					loseFocus();
+				setMenuState(NOTHING);
+			}
+			return response;
+		}
+		case UIEvent::MOUSE_MOVE:
+		{
+			MenuState oldFocusMenuState = oldFocus ? oldFocus->menuState : NOTHING;
+			GuiItem::process(event);
+			if (oldFocus)
+			{
+				UnifiedWidget* newFocus = dynamic_cast<UnifiedWidget*>(getFocus());
+				if (newFocus && newFocus != oldFocus)
+					newFocus->setMenuState(oldFocusMenuState);
+			}
+			return GuiResponse::used();
+		}
+		}
+
+		return GuiResponse::notUsed();
+	}
+
+	GuiResponse UnifiedWidget::processShown(const GuiEvent& event)
+	{
+		if (getMyRect().pointInRect(event.mousePosition))
+			return processShown_InTitle(event);
+
+		return processShown_OutOfTitle(event);
+	}
+
+	void TopMenuBar::init()
+	{
+		layoutStyle = Layout::HORIZONTAL;
+		backdropColor = G3D::Color4::clear();
+		visible = true;
+	}
+
+	G3D::Vector2 TopMenuBar::getSize() const
+	{
+		G3D::Vector2 result(0.0f, 0.0f);
+		for (size_t i = 0; i < numChildren(); ++i)
+		{
+			const GuiItem* item = dynamic_cast<const GuiItem*>(getChild(i));
+			if (item)
+			{
+				G3D::Vector2 size = item->getSize();
+				switch (layoutStyle)
+				{
+				case Layout::HORIZONTAL:
+					result.x += size.x;
+					result.y = G3D::max(result.y, size.y);
+					break;
+				case Layout::VERTICAL:
+					result.x = G3D::max(result.x, size.x);
+					result.y += size.y;
+					break;
+				}
+			}
+		}
+		return result;
+	}
+
+	G3D::Vector2 TopMenuBar::getChildPosition(const GuiItem* child) const
+	{
+		G3D::Vector2 position = getPosition();
+		G3D::Vector2 size = getSize();
+		for (size_t i = 0; i < numChildren(); ++i)
+		{
+			const GuiItem* item = dynamic_cast<const GuiItem*>(getChild(i));
+			if (item)
+			{
+				G3D::Vector2 childSize = item->getSize();
+				if (item == child)
+				{
+					int crossAxis = (layoutStyle + 1) % 2;
+					position[crossAxis] += (size[crossAxis] - childSize[crossAxis]) * 0.5f;
+					return position;
+				}
+				switch (layoutStyle)
+				{
+				case Layout::HORIZONTAL:
+				case Layout::VERTICAL:
+					position[layoutStyle] += item->getSize()[layoutStyle];
+					break;
+				}
+			}
+		}
+		return position;
+	}
+
+	GuiResponse TopMenuBar::process(const GuiEvent& event)
+	{
+		if (isVisible())
+		{
+			{
+				GuiResponse response = GuiItem::process(event);
+				if (response.wasUsed())
+					return response;
+			}
+			if (backdropColor.a > 0.0f && event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN &&
+			    event.eventType <= UIEvent::MOUSE_IDLE && getMyRect().pointInRect(event.mousePosition))
+				return GuiResponse::used();
+		}
+		return GuiResponse::notUsed();
+	}
+
+	G3D::Vector2 GuiRoot::canvasSize;
+
 	void GuiRoot::render2dItem(Adorn* adorn, GuiItem* item)
 	{
 		setCanvasSize(G3D::Vector2(G3D::Vector2int16(adorn->getWidth(), adorn->getHeight())));
@@ -49,14 +320,6 @@ namespace RBX
 		return canvas.positionPoint(pixelPosition, xLocation, yLocation);
 	}
 
-	PercentPanel::PercentPanel(Rect::Location xLoc, Rect::Location yLoc, const G3D::Vector2 pos)
-	    : TopMenuBar(),
-	      xLocation(xLoc),
-	      yLocation(yLoc),
-	      position(pos)
-	{
-	}
-
 	int TextDisplay::getFontSize() const
 	{
 		return fontSize;
@@ -81,13 +344,6 @@ namespace RBX
 		align = Adorn::XALIGN_LEFT;
 	}
 
-	TextDisplay::TextDisplay(const std::string& name, const std::string& text)
-	{
-		init();
-		setName(name);
-		label = text;
-	}
-
 	GuiRoot::GuiRoot() : GuiItem()
 	{
 		setName("GuiRoot");
@@ -101,14 +357,6 @@ namespace RBX
 		else
 			pixelSize = (0.01f * percent) * G3D::Vector2(1.33f * canvasSize.y, canvasSize.y);
 		return pixelSize;
-	}
-
-	class Instance;
-
-	EquationDisplay::EquationDisplay(const std::string& name, const std::string& equation)
-	    : TextDisplay(name, name),
-	      equation(equation)
-	{
 	}
 
 	void GuiRoot::render2d(Adorn* adorn)
@@ -276,14 +524,6 @@ namespace RBX
 		menuState = NOTHING;
 	}
 
-	G3D::Vector2 GuiRoot::canvasSize;
-
-	bool ChatButton::isVisible() const
-	{
-		Network::Players* players = ServiceProvider::find<Network::Players>(this);
-		return players && players->getLocalPlayer() && Network::Players::clientIsPresent(this, true);
-	}
-
 	GuiResponse UnifiedWidget::process(const GuiEvent& event)
 	{
 		if (isVisible() && event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN &&
@@ -306,380 +546,5 @@ namespace RBX
 		{
 			return GuiResponse::notUsed();
 		}
-	}
-
-	GuiResponse ChatWidget::process(const GuiEvent& event)
-	{
-		if (isVisible() && event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN &&
-		    event.eventType <= UIEvent::MOUSE_IDLE && event.eventType == UIEvent::MOUSE_LEFT_BUTTON_UP &&
-		    getMyRect().pointInRect(event.mousePosition))
-		{
-			if (Network::Players* players = ServiceProvider::find<Network::Players>(this))
-			{
-				ServiceProvider::create<Soundscape::SoundService>(this)->playSound(CLICK_SOUND);
-				std::string message = "/sc " + code; // a named temporary, then copied into the by-value argument
-				players->chat(message);
-				return GuiResponse::finished();
-			}
-		}
-		return UnifiedWidget::process(event);
-	}
-
-	std::string EquationDisplay::getLabel() const
-	{
-		if (const Evaluator* evaluator = dynamic_cast<const Evaluator*>(this ? getRootAncestor() : (const Instance*)0))
-		{
-			std::string value = evaluator->evaluate(equation); // a named local (EH state 0 at 006569cc)
-			return label + " " + value;
-		}
-		return label;
-	}
-
-	inline UnifiedWidget::MenuState UnifiedWidget::getMenuState() const
-	{
-		return menuState;
-	}
-
-	void UnifiedImageWidget::render2dMe(Adorn* adorn)
-	{
-		if (isVisible())
-		{
-			Widget::WidgetState state;
-			switch (getMenuState())
-			{
-			case HOVER:
-				state = Widget::HOVER;
-				break;
-			case SHOWN_APPEARING:
-			case SHOWN:
-				state = Widget::DOWN_OVER;
-				break;
-			default:
-				state = Widget::NOTHING;
-				break;
-			}
-			guiImageDraw.render2d(adorn, true, getMyRect(), state);
-		}
-	}
-
-	void ChatWidget::onMenuStateChanged()
-	{
-		if (getMenuState() == HOVER)
-			setMenuState(SHOWN);
-	}
-
-	ChatWidget::ChatWidget(const std::string& title, std::string code)
-	{
-		setName(title);
-		this->code = code;
-	}
-
-	UnifiedImageWidget::UnifiedImageWidget(Adorn* adorn, const std::string& name) : guiImageDraw(adorn, name) {}
-
-	G3D::Vector2 UnifiedImageWidget::getSize() const
-	{
-		return guiImageDraw.getImageSize();
-	}
-
-	ChatButton::ChatButton(Adorn* adorn, const std::string& name) : UnifiedImageWidget(adorn, name) {}
-
-	// 00600f90
-	RelativePanel::RelativePanel(const Layout& layout)
-	{
-		init(layout);
-	}
-
-	inline Verb* GuiBuilder::getVerb(const std::string& name)
-	{
-		return workspace->getVerb(name);
-	}
-
-	boost::shared_ptr<TopMenuBar> GuiBuilder::buildControlHud(Adorn* adorn, int yOffset)
-	{
-		Layout panelLayout;
-		panelLayout.offset.y = yOffset;
-		panelLayout.xLocation = Rect::RIGHT;
-		panelLayout.yLocation = Rect::TOP;
-		panelLayout.layoutStyle = Layout::VERTICAL;
-		boost::shared_ptr<RelativePanel> panel = Creatable<Instance>::create<RelativePanel>(panelLayout);
-		panel->setName("ControlHud");
-
-		panel->addGuiItem(Creatable<Instance>::create<ArrowPanel>(adorn, dataModel, Controller::PRIMARY_CONTROLLER));
-		panel->addGuiItem(Creatable<Instance>::create<MenuSpacer>(5.0f, 5.0f));
-		panel->addGuiItem(Creatable<Instance>::create<ArrowPanel>(adorn, dataModel, Controller::SECONDARY_CONTROLLER));
-
-		return panel;
-	}
-
-	boost::shared_ptr<TopMenuBar> GuiBuilder::buildMenu()
-	{
-		Layout layout;
-		layout.backdropColor = GuiItem::translucentBackdrop();
-		boost::shared_ptr<RelativePanel> menu = Creatable<Instance>::create<RelativePanel>(layout);
-		menu->setName("MainMenu");
-
-		menu->addGuiItem(Creatable<Instance>::create<MenuItem>(getVerb("TogglePlayMode"), "Tools"));
-		menu->addGuiItem(Creatable<Instance>::create<MenuItem>(getVerb("ToggleToolbox"), "Insert"));
-		menu->addGuiItem(Creatable<Instance>::create<MenuItem>(getVerb("ToggleFullScreen"), "Fullscreen"));
-		menu->addGuiItem(Creatable<Instance>::create<MenuItem>(getVerb("Help"), "Help..."));
-		menu->addGuiItem(Creatable<Instance>::create<MenuItem>(getVerb("Exit"), "   Exit"));
-
-		for (unsigned int i = 0; i < menu->numChildren(); ++i)
-		{
-			GuiItem* item = menu->getGuiItem(i);
-			if (item)
-				item->setGuiSize(G3D::Vector2(100.0f, 20.0f));
-		}
-
-		return menu;
-	}
-
-	void GuiBuilder::buildRightPaletteItems(Adorn* adorn, boost::shared_ptr<TopMenuBar> palette)
-	{
-		palette->addGuiItem(
-		    Creatable<Instance>::create<ImageButton>(adorn, getVerb("FirstPersonIndicator"), "FirstPersonIndicator"));
-		palette->addGuiItem(Creatable<Instance>::create<ImageButton>(adorn, getVerb("ReportAbuse"), "ReportAbuse"));
-
-		boost::shared_ptr<TopMenuBar> left = Creatable<Instance>::create<TopMenuBar>("CameraLeft", Layout::VERTICAL);
-		left->addGuiItem(Creatable<Instance>::create<ImageButton>(adorn, getVerb("CameraTiltUp"), "Tilt Up"));
-		left->addGuiItem(Creatable<Instance>::create<ImageButton>(adorn, getVerb("CameraTiltDown"), "Tilt Down"));
-
-		boost::shared_ptr<TopMenuBar> right = Creatable<Instance>::create<TopMenuBar>("CameraRight", Layout::VERTICAL);
-		right->addGuiItem(Creatable<Instance>::create<ImageButton>(adorn, getVerb("CameraZoomIn"), "Zoom In"));
-		right->addGuiItem(Creatable<Instance>::create<ImageButton>(adorn, getVerb("CameraZoomOut"), "Zoom Out"));
-
-		boost::shared_ptr<TopMenuBar> camera =
-		    Creatable<Instance>::create<TopMenuBar>("CameraPanel", Layout::HORIZONTAL);
-		camera->addGuiItem(left);
-		camera->addGuiItem(right);
-		palette->addGuiItem(camera);
-	}
-
-	boost::shared_ptr<TopMenuBar> GuiBuilder::buildChatHud()
-	{
-		Layout panelLayout;
-		panelLayout.offset.x = 25;
-		panelLayout.offset.y = 100;
-		panelLayout.xLocation = Rect::LEFT;
-		panelLayout.yLocation = Rect::TOP;
-		panelLayout.layoutStyle = Layout::VERTICAL;
-		boost::shared_ptr<RelativePanel> panel = Creatable<Instance>::create<RelativePanel>(panelLayout);
-		panel->setName("ChatHud");
-
-		panel->addGuiItem(Creatable<Instance>::create<ChatOutput>());
-
-		return panel;
-	}
-
-	void GuiBuilder::buildChatMenu(
-	    ChatOption* parentOption, std::string parentCode, boost::shared_ptr<UnifiedWidget> parentGui)
-	{
-		for (size_t i = 0; i < parentOption->children.size(); ++i)
-		{
-			ChatOption* option = parentOption->children[i];
-			std::string code = parentCode + " " + boost::lexical_cast<std::string>(i);
-
-			boost::shared_ptr<ChatWidget> button = Creatable<Instance>::create<ChatWidget>(option->text, code);
-			parentGui->addGuiItem(button);
-
-			buildChatMenu(option, code, button);
-		}
-	}
-
-	boost::shared_ptr<TopMenuBar> GuiBuilder::buildChatMenu(Adorn* adorn)
-	{
-		boost::shared_ptr<PercentPanel> panel =
-		    Creatable<Instance>::create<PercentPanel>(Rect::LEFT, Rect::BOTTOM, G3D::Vector2(2.0f, 26.0f));
-		panel->setName("ChatMenuPanel");
-
-		boost::shared_ptr<ChatButton> button = Creatable<Instance>::create<ChatButton>(adorn, "Chat");
-		panel->addGuiItem(button);
-
-		ChatOption* chatRoot = SafeChat::singleton().getChatRoot();
-		std::string code = "";
-		buildChatMenu(chatRoot, code, button);
-
-		return panel;
-	}
-
-	boost::shared_ptr<TopMenuBar> GuiBuilder::buildScoreHud()
-	{
-		Layout panelLayout;
-		panelLayout.offset.x = 10;
-		panelLayout.offset.y = 10;
-		panelLayout.xLocation = Rect::RIGHT;
-		panelLayout.yLocation = Rect::TOP;
-		panelLayout.layoutStyle = Layout::VERTICAL;
-		boost::shared_ptr<RelativePanel> panel = Creatable<Instance>::create<RelativePanel>(panelLayout);
-		panel->setName("ScoreHud");
-
-		panel->addGuiItem(Creatable<Instance>::create<ScoreHud>(dataModel));
-
-		return panel;
-	}
-
-	boost::shared_ptr<TopMenuBar> GuiBuilder::buildHealthHud()
-	{
-		Layout panelLayout;
-		panelLayout.offset.x = 60;
-		panelLayout.offset.y = 200;
-		panelLayout.xLocation = Rect::RIGHT;
-		panelLayout.yLocation = Rect::TOP;
-		panelLayout.layoutStyle = Layout::VERTICAL;
-		boost::shared_ptr<RelativePanel> panel = Creatable<Instance>::create<RelativePanel>(panelLayout);
-		panel->setName("HealthHud");
-
-		panel->addGuiItem(Creatable<Instance>::create<HealthHud>());
-
-		return panel;
-	}
-
-	boost::shared_ptr<TopMenuBar> GuiBuilder::buildRightPalette(Adorn* adorn)
-	{
-		Layout panelLayout;
-		panelLayout.xLocation = Rect::RIGHT;
-		panelLayout.yLocation = Rect::BOTTOM;
-		panelLayout.layoutStyle = Layout::VERTICAL;
-		boost::shared_ptr<RelativePanel> panel = Creatable<Instance>::create<RelativePanel>(panelLayout);
-		panel->setName("RightPalette");
-
-		buildRightPaletteItems(adorn, panel);
-
-		return panel;
-	}
-
-	boost::shared_ptr<TopMenuBar> GuiBuilder::buildStatsHud1()
-	{
-		Layout layout;
-		layout.xLocation = Rect::LEFT;
-		layout.yLocation = Rect::BOTTOM;
-		layout.offset.x = 50;
-		layout.offset.y = 40;
-		layout.layoutStyle = Layout::VERTICAL;
-		layout.backdropColor = GuiItem::translucentBackdrop();
-		boost::shared_ptr<RelativePanel> panel = Creatable<Instance>::create<RelativePanel>(layout);
-		panel->setName("StatsHud1");
-
-		panel->addGuiItem(Creatable<Instance>::create<TextDisplay>("", "----- World ----"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Primitives    : ", "numPrimitives"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Joints        : ", "numJoints"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Contacts      : ", "numContacts"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Tree          : ", "maxTreeDepth"));
-		panel->addGuiItem(Creatable<Instance>::create<TextDisplay>("", "----- Timing -----"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("FPS           : ", "FPS"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("SimCpu        : ", "SimCpu"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("GfxCpu        : ", "GfxCpu"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("UiCpu         : ", "UiCpu"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("IdleCpu       : ", "IdleCpu"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Gfx           : ", "GfxTime"));
-		panel->addGuiItem(Creatable<Instance>::create<TextDisplay>("", "----- Graphics ----"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Mode          : ", "graphicsMode"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Video Memory  : ", "videoMemory"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Shadows:      : ", "Shadows"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Anti-Aliasing : ", "antiAliasing"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Bevels        : ", "bevels"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("FrameId       : ", "drawId"));
-		panel->addGuiItem(Creatable<Instance>::create<TextDisplay>("", "----- Throttles ----"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("eThrottle %   : ", "eThrottle"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("FRM           : ", "FRM"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Particles     : ", "Particles"));
-
-		for (size_t i = 0; i < panel->numChildren(); ++i)
-		{
-			boost::shared_ptr<TextDisplay> text = shared_from_dynamic_cast<TextDisplay>(panel->getChild(i));
-			text->setFontSize(14);
-			text->setFontColor(G3D::Color4(G3D::Color3::purple(), 1.0f));
-			text->setBorderColor(G3D::Color4::clear());
-			text->setGuiSize(G3D::Vector2(310.0f, 22.0f));
-		}
-		panel->setVisible(false);
-
-		return panel;
-	}
-
-	boost::shared_ptr<TopMenuBar> GuiBuilder::buildStatsHud2()
-	{
-		Layout layout;
-		layout.xLocation = Rect::RIGHT;
-		layout.yLocation = Rect::BOTTOM;
-		layout.offset.x = 50;
-		layout.offset.y = 40;
-		layout.layoutStyle = Layout::VERTICAL;
-		layout.backdropColor = GuiItem::translucentBackdrop();
-		boost::shared_ptr<RelativePanel> panel = Creatable<Instance>::create<RelativePanel>(layout);
-		panel->setName("StatsHud2");
-
-		panel->addGuiItem(Creatable<Instance>::create<TextDisplay>("", "----- Contacts ----"));
-		panel->addGuiItem(
-		    Creatable<Instance>::create<EquationDisplay>("CtctStageCtcts: ", "numContactsInCollisionStage"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("SteppingCtcts : ", "numSteppingContacts"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("TouchingCtcts : ", "numTouchingContacts"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("% Pair Hit    : ", "contactPairHitRatio"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("% Feature Hit : ", "contactFeatureHitRatio"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("# link(p)     : ", "numLinkCalls"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("sH Nodes Out  : ", "numHashNodes"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("sH Max Bucket : ", "maxBucketSize"));
-		panel->addGuiItem(Creatable<Instance>::create<TextDisplay>("", "----- Kernel ----"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Solver Iteratn: ", "solverIterations"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Matrix Size   : ", "matrixSize"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Bodies        : ", "numBodies"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Leaves        : ", "numLeafBodies"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("grpJobs       : ", "numGroupJobs"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("projJobs      : ", "numProjectileJobs"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Constraints   : ", "numConstraints"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Points        : ", "numPoints"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("% Active CC's : ", "percentConnectorsActive"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Energy B      : ", "energyBody"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Energy C      : ", "energyConnector"));
-		panel->addGuiItem(Creatable<Instance>::create<EquationDisplay>("Energy T      : ", "energyTotal"));
-
-		for (size_t i = 0; i < panel->numChildren(); ++i)
-		{
-			boost::shared_ptr<TextDisplay> text = shared_from_dynamic_cast<TextDisplay>(panel->getChild(i));
-			text->setFontSize(14);
-			text->setFontColor(G3D::Color4(G3D::Color3::purple(), 1.0f));
-			text->setBorderColor(G3D::Color4::clear());
-			text->setGuiSize(G3D::Vector2(260.0f, 22.0f));
-		}
-		panel->setVisible(false);
-
-		return panel;
-	}
-
-	void GuiBuilder::buildGui(Adorn* adorn, DataModel* model, Workspace* world)
-	{
-		dataModel = model;
-		workspace = world;
-
-		dataModel->getGuiRoot()->addGuiItem(buildStatsHud1());
-		dataModel->getGuiRoot()->addGuiItem(buildStatsHud2());
-		dataModel->getGuiRoot()->addGuiItem(buildChatHud());
-		dataModel->getGuiRoot()->addGuiItem(buildChatMenu(adorn));
-		dataModel->getGuiRoot()->addGuiItem(buildScoreHud());
-		dataModel->getGuiRoot()->addGuiItem(buildHealthHud());
-		dataModel->getGuiRoot()->addGuiItem(buildMenu());
-		dataModel->getGuiRoot()->addGuiItem(buildRightPalette(adorn));
-		dataModel->getGuiRoot()->addGuiItem(buildControlHud(adorn, 20));
-	}
-
-	// 00573cb0
-	TopMenuBar::TopMenuBar(const std::string& name, Layout::Style style, bool translucent)
-	{
-		layoutStyle = Layout::HORIZONTAL;
-		backdropColor = G3D::Color4::clear();
-		visible = true;
-		setName(name);
-		layoutStyle = style;
-		if (translucent)
-		{
-			// INFERRED: guarded local static (guard 00974e50 bit 0, storage 00974e40); the same 0.6f grey as GuiItem::translucentBackdrop() may be what the original inlined here.
-			static G3D::Color4 c(0.6f, 0.6f, 0.6f, 0.6f);
-			backdropColor = c;
-		}
-	}
-
-	MenuSpacer::MenuSpacer(float a, float b)
-	{
-		setGuiSize(G3D::Vector2(a, b));
 	}
 }
