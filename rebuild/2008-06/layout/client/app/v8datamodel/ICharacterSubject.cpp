@@ -68,6 +68,59 @@ namespace RBX
 		return true;
 	}
 
+	// Moves the camera with the character, easing toward where it is heading and pulling in when the view is blocked.
+	void ICharacterSubject::stepGoalAndFocus(G3D::CoordinateFrame& cameraGoal, G3D::CoordinateFrame& cameraFocus, bool)
+	{
+		G3D::Vector3 focusToGoal = cameraFocus.translation - cameraGoal.translation;
+		if ((cameraGoal.translation - cameraFocus.translation).magnitude() < 2.75f)
+		{
+			G3D::Vector3 oldFocus = cameraFocus.translation;
+			cameraFocus = getLocation();
+			cameraGoal.translation += cameraFocus.translation - oldFocus;
+		}
+		else
+		{
+			cameraFocus = getLocation();
+			G3D::Vector3 intended = getIntendedMovementVector() * 16.0f;
+			intended /= 30.0f;
+			G3D::Vector3 filterInput = cameraFocus.translation - focusERA.getAverage() - intended;
+			filterInput.y = 0;
+			G3D::Vector3 offset;
+			offset = focusOffsetERA.pushAndGetAverage(filterInput);
+			focusERA.pushAndGetAverage(cameraFocus.translation);
+			getIntendedRotationAboutYAxis();
+			G3D::CoordinateFrame subjectFrame = getLocation();
+			{
+				G3D::Vector3 back = subjectFrame.rotation.getColumn(2);
+				// INFERRED: the averages are taken but not used further; dropping these names changes the code.
+				float oldRotation = rotationERA.getAverage();
+				float newRotation = rotationERA.pushAndGetAverage((float)-atan2(-back.x, back.z));
+			}
+			G3D::CoordinateFrame focusSpace = Math::getFocusSpace(cameraFocus);
+			cameraGoal.translation += offset;
+			float horizontalDistance = focusToGoal.xz().length();
+			G3D::Vector2 direction =
+			    (cameraFocus.translation.xz() - cameraGoal.translation.xz()).direction() * horizontalDistance;
+			cameraGoal.translation = cameraFocus.translation - G3D::Vector3(direction.x, focusToGoal.y, direction.y);
+			goalInFocus = focusSpace.pointToObjectSpace(cameraGoal.translation);
+			hasGoalInFocus = true;
+		}
+		G3D::CoordinateFrame testGoal =
+		    wasOccluded ? goalFromDistance(cameraFocus, cameraGoal, unoccludedDistance) : cameraGoal;
+		float distance;
+		bool occluded = testOcclusion(cameraFocus, testGoal, distance);
+		if (occluded)
+		{
+			if (!wasOccluded)
+				unoccludedDistance = focusToGoal.magnitude();
+			cameraGoal = goalFromDistance(cameraFocus, cameraGoal, distance);
+		}
+		else if (wasOccluded)
+			cameraGoal = testGoal;
+		wasOccluded = occluded;
+		tellCameraNear(distance);
+	}
+
 	// Casts rays from around the character to find how close the camera must move to stay clear.
 	bool ICharacterSubject::testOcclusion(
 	    const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, float& distance)
@@ -119,10 +172,7 @@ namespace RBX
 	// Locks the mouse when zoomed into first person and turns the character to match.
 	void ICharacterSubject::onHeartBeat(G3D::CoordinateFrame& cameraGoal, G3D::CoordinateFrame& cameraFocus)
 	{
-		float dx = cameraGoal.translation.x - cameraFocus.translation.x;
-		float dy = cameraGoal.translation.y - cameraFocus.translation.y;
-		float dz = cameraGoal.translation.z - cameraFocus.translation.z;
-		cursorLocked = sqrtf(dx * dx + dy * dy + dz * dz) < 2.75f;
+		cursorLocked = (cameraGoal.translation - cameraFocus.translation).magnitude() < 2.75f;
 
 		Instance* thisInstance = dynamic_cast<Instance*>(this);
 		if (Workspace* workspace = ServiceProvider::find<Workspace>(thisInstance))
@@ -131,10 +181,10 @@ namespace RBX
 		float angle = 0.0f;
 		if (cursorLocked)
 		{
-			float vx = cameraFocus.translation.x - cameraGoal.translation.x;
-			float vz = cameraFocus.translation.z - cameraGoal.translation.z;
-			float inv = 1.0f / sqrtf(vx * vx + vz * vz);
-			angle = Math::angleToE0(G3D::Vector2(vz * inv, vx * inv));
+			G3D::Vector3 look = cameraFocus.translation - cameraGoal.translation;
+			look.y = 0.0f;
+			const G3D::Vector3& lookDirection = look.direction();
+			angle = Math::angleToE0(G3D::Vector2(lookDirection.z, lookDirection.x));
 		}
 
 		cameraSetWalkOrientation(angle, !cursorLocked);

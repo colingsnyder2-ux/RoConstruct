@@ -1038,7 +1038,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ICharacterSubject.cpp": {
   "source": "rebuild/2008-06/native-classes/ICharacterSubject.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/vector2-noinline"
   },
   "notes": [
    {
@@ -17930,27 +17930,6 @@
     "text": [
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
      "// hand-written 00561850 std::list<RBX::ContentRequest>::clear(): the original expands an implicit ~ContentRequest inline (vector dtor, then ContentId), so this unit declares ContentRequest without the header's out-of-line destructor"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ICharacterSubjectStepGoalAndFocus.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_StepGoal.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// StepGoalFix2008: server-exact ICharacterSubject::stepGoalAndFocus (src/2008-06/00641800.cpp, 100% masked).",
-     "// CoordinateFrame converted struct->class (+public:) and decl made private virtual so the signature",
-     "// mangles canonically (EAE). Body stripped from ICharacterSubject.cpp.",
-     "// from server: 100% by coldek",
-     "// claude-opus-5-5 opusC: codegen analog; 7 unused float locals set the /fp:fast x87 frame-local count (not original declarations)",
-     "// roc-cl: 21022",
-     "// roc-flags: /O2 /GS- /EHsc /MD /fp:fast"
     ]
    }
   ]
