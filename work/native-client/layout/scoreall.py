@@ -6,7 +6,7 @@ h = (sys.argv[1] if sys.argv[1].startswith('libraries/') else 'client/' + sys.ar
 g = {'t': (fold.L / h).read_bytes().decode('latin-1').replace('\r\n', '\n'), 're': re}
 def rep(x, y): assert g['t'].count(x) == 1, (g['t'].count(x), x[:60]); g['t'] = g['t'].replace(x, y)
 def add(x): g['t'] = g['t'].rstrip('\n') + '\n\n' + x + '\n'
-g.update(rep=rep, add=add); exec(re.sub(r'<<<(.*?)>>>', lambda m: m[1].split('|||')[0], open(sys.argv[2]).read(), flags=re.S), g); open(sys.argv[2] + '.txt', 'w', encoding='latin-1').write(g['t'])
+g.update(rep=rep, add=add, C=C, h=h); exec(re.sub(r'<<<(.*?)>>>', lambda m: m[1].split('|||')[0], open(sys.argv[2]).read(), flags=re.S), g); open(sys.argv[2] + '.txt', 'w', encoding='latin-1').write(g['t'])
 m, e = C(h, g['t'], g.get('flags') or C.flags(h))      # the edit may set flags = '...'
 if m is None: sys.exit('\n'.join(re.sub(r'^.*?\((\d+)\) : ', r'\1: ', x)[:220] for x in e.splitlines() if 'error' in x))
 cs = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32); q = fold.OBJ / fold.on(h); old = {fold.Coff.norm(k): v[0] for k, v in fold.Coff(q).funcs().items()} if q.exists() else {}

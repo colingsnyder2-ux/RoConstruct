@@ -45,10 +45,9 @@ public:
     std::auto_ptr<std::istream> getContent(ContentId);
     CachedContent* loadContent(ContentId, int, const RequestCallback*);
     std::string getFile(ContentId);
-    // INFERRED: caller00500780 tests original out-status1; direct callee00562670.
-    enum Status { Succeeded = 1 };
-    void requestContentFile(const ContentId&, Status*, std::string&);
-    Status requestContentFile(const ContentId& id, std::string& file) { Status status; requestContentFile(id, &status, file); return status; }
+    void requestContentFile(const ContentId& id, RequestResult& result, std::string& filename); // 00562670
+    // INFERRED: inlined in FileMesh 00500780, which tests the result for Succeeded.
+    RequestResult requestContentFile(const ContentId& id, std::string& filename) { RequestResult result; requestContentFile(id, result, filename); return result; }
     bool isUrlBad(const char*);
     static bool isUrl(const std::string&);
 private:

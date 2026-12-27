@@ -242,6 +242,7 @@ namespace RBX
 		void process();
 		void onPrimitiveAddedAnchor(Primitive* p);
 		void onPrimitiveRemovingAnchor(Primitive* p);
+		void onPrimitiveRemovedAnchor(Primitive* p);          // 0064ccf0 (body in ClumpStage.cpp)
 		void onPrimitiveCanSleepChanged(Primitive* p);
 		void onPrimitiveCanCollideChanged(Primitive* p);
 		void onMotorAngleChanged(MotorJoint* m);

@@ -32,13 +32,17 @@ namespace RBX
 			static void initCache();                  // 004e5360
 			static void releaseUnused();              // 004e5710
 		public:
-			static void flushCache();
-			// INFERRED: constructor and build methods from 004e53c0 / 004e5a40 calls.
-			BrickMesh(const G3D::Vector3&, RenderSurfaceTypes, BrickColor, int, int, int, float);
-			void buildBevel(const G3D::Vector3&, RenderSurfaceTypes, BrickColor);
-			// INFERRED: 004e55ce passes seven arguments to 004e3720.
-			void buildBevel(const G3D::Vector3&, RenderSurfaceTypes, BrickColor, int, int, int, float);
-			static G3D::ReferenceCountedPointer<RenderBase::Mesh> create(const G3D::Vector3&, RenderSurfaceTypes, BrickColor);                 // 004e5670
+			static void flushCache();                 // 004e5670
+			static G3D::ReferenceCountedPointer<RenderBase::Mesh> create(const G3D::Vector3&, RenderSurfaceTypes, BrickColor); // 004e5a40
+			// INFERRED: the names below. The three tables are the atlas index, atlas rectangle and orientation flags of each face.
+			BrickMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color, const int* atlasIndices,
+			    const G3D::Vector4* rectangles, const int* flags, float margin);                                              // 004e53c0
+			void buildBevel(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color);                      // 004e2c80
+			void buildBevel(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color, const int* atlasIndices,
+			    const G3D::Vector4* rectangles, const int* flags, float margin);                                              // 004e3720
+			void appendBevelQuad(LevelRef& level, int a, int b, int c, int d, int* corners);                                   // 004dcaa0
+		private:
+			static void extendTexture(unsigned destination, unsigned base, unsigned other, float margin); // inlined in 004e3720
 		};
 	}
 }

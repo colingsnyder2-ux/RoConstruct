@@ -7,8 +7,8 @@ for c in itertools.islice(itertools.product(*[x.split('|||') for x in re.findall
     it=iter(c); g={'t':T,'re':re}
     def rep(x,y): assert g['t'].count(x)==1,(g['t'].count(x),x[:60]); g['t']=g['t'].replace(x,y)
     def add(x): g['t']=g['t'].rstrip('\n')+'\n\n'+x+'\n'
-    g.update(rep=rep,add=add); exec(re.sub(r'<<<.*?>>>',lambda m:next(it),s,flags=re.S),g); jobs.append((c,g))
-for (c,g),(m,e) in zip(jobs,ThreadPoolExecutor(6).map(lambda j:C(h,j[1]['t'],C.flags(h)+' '+ex),jobs)):
+    g.update(rep=rep,add=add,C=C,h=h); exec(re.sub(r'<<<.*?>>>',lambda m:next(it),s,flags=re.S),g); jobs.append((c,g))
+for (c,g),(m,e) in zip(jobs,ThreadPoolExecutor(6).map(lambda j:C(h,j[1]['t'],(j[1].get('flags') or C.flags(h))+' '+ex),jobs)):
     if m is None: print('ERR',[re.sub(r'^.*?\((\d+)\) : ',r'\1: ',x)[:200] for x in e.splitlines() if 'error' in x][:4],c); continue
     f=next(y for y in m.defs if nm in y and not y.startswith(('$','_')));b,rl=trysrc.body(m,f); b=bytearray(b)
     for va,_ in rl: b[va:va+4]=b'\0\0\x80\0'   # relocated operands read as addresses, like the shipped ones
