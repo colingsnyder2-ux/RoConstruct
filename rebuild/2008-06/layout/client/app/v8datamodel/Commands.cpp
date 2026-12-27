@@ -11,6 +11,7 @@
 #include "v8xml/SerializerV2.h"
 #include "v8world/ContactManager.h"
 #include "tool/MegaDragger.h"
+#include "v8datamodel/Feature.h"
 
 RBX::StandardVerbs::~StandardVerbs() {}
 
@@ -287,13 +288,6 @@ namespace RBX
 	      dataModel(model)
 	{
 	}
-
-	class MotorFeature
-	{
-	public:
-		static bool canJoin(Instance*, Instance*);
-		static void join(Instance*, Instance*);
-	};
 
 	bool JoinCommand::isEnabled() const
 	{

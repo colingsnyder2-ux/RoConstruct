@@ -12,22 +12,6 @@ namespace RBX
 {
 	extern char sVisit[];
 	char sVisit[] = "Visit"; // 0094f6cc
-
-	namespace Reflection
-	{
-		// reflection.h declares this constructor; no header defines it.
-		template<typename Class, typename Function>
-		BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
-		    typename BoundFuncDesc<Class, Function, 2>::FunctionSig function, const char* name, const char* arg1Name,
-		    const char* arg2Name, Security security)
-		    : FuncDesc<Class>(name, security),
-		      function(function),
-		      default1(),
-		      default2()
-		{
-			declareSignature(arg1Name, arg2Name);
-		}
-	}
 }
 
 // INFERRED: security value 4 is pushed by the initializers 007f5ba0 / 007f5bd0 / 007f5c00; function.h names only 0 and 1.

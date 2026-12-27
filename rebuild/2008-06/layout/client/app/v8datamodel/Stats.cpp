@@ -59,20 +59,7 @@ namespace RBX
 	{
 		char sStatsItem[] = "StatsItem"; // 00950c6c (classDescriptor 0045dc70)
 		char sStats[] = "Stats";         // 00950c64 (classDescriptor 00457af0)
-	}
 
-	template<class C, class F>
-	Reflection::BoundFuncDesc<C, F, 1>::BoundFuncDesc(
-	    FunctionSig function, const char* name, const char* arg1Name, Arg1 default1, Security security)
-	    : FuncDesc<C>(name, security),
-	      function(function),
-	      default1(default1)
-	{
-		declareSignature(arg1Name);
-	}
-
-	namespace Stats
-	{
 		static Reflection::BoundFuncDesc<Item, std::string(), 0> func_GetValueString(
 		    &Item::getStringValue2, "GetValueString", Reflection::FunctionDescriptor::AnyCaller);
 		static Reflection::BoundFuncDesc<Item, double(), 0> func_GetValue(

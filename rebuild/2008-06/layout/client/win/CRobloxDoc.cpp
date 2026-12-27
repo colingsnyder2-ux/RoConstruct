@@ -131,10 +131,10 @@ boost::shared_ptr<RBX::DataModel> CRobloxDoc::getDataModel()
 	return boost::shared_ptr<RBX::DataModel>();
 }
 
-// 00450890: Workspace RTTI places its VerbContainer at +0x2ec.
+// 00450890
 inline RBX::VerbContainer* workspaceVerbs(RBX::Workspace* root)
 {
-	return root ? reinterpret_cast<RBX::VerbContainer*>(reinterpret_cast<char*>(root) + 0x2ec) : 0;
+	return root;
 }
 
 RBX::VerbContainer* CRobloxDoc::getVerbContainer()

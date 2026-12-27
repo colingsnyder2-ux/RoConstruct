@@ -382,29 +382,6 @@ void RBX::Instance::readProperty(const XmlElement* element, IReferenceBinder& bi
 
 namespace RBX
 {
-	namespace Reflection
-	{
-		template<typename Class, typename ReturnType>
-		void RefPropDescriptor<Class, ReturnType>::assignIDREF(
-		    DescribedBase* instance, const InstanceHandle& handle) const
-		{
-			boost::shared_ptr<Instance> target = handle.getTarget();
-			getset->setValue(instance, target.get());
-		}
-
-		template<typename Class, typename ReturnType>
-		ReturnType* RefPropDescriptor<Class, ReturnType>::getValue(const DescribedBase* object) const
-		{
-			return getset->getValue(object);
-		}
-
-		template<typename Class, typename ReturnType>
-		DescribedBase* RefPropDescriptor<Class, ReturnType>::getRefValue(const DescribedBase* object) const
-		{
-			return getValue(object);
-		}
-	}
-
 	void SelectionGroup::add(Instance* instance)
 	{
 		const Reflection::ClassDescriptor* key = &instance->getDescriptor();

@@ -71,35 +71,6 @@ namespace RBX
 	{
 		char sPlayers[] = "Players"; // 0093784c (.data; classDescriptor 0049a8a0)
 	}
-
-	// Template members the shared headers only declare.
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::className()
-	{
-		return Name::declare<N>();
-	}
-
-	template<class D, const char* N>
-	const Name& NonFactoryProduct<D, N>::getClassName() const
-	{
-		return className();
-	}
-
-	namespace Reflection
-	{
-		// Declared (not defined) in reflection/reflection.h; ReportAbuse 0049b3b0 is its instance.
-		template<typename Class, typename Function>
-		BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
-		    typename BoundFuncDesc<Class, Function, 2>::FunctionSig function, const char* name, const char* arg1Name,
-		    const char* arg2Name, Security security)
-		    : FuncDesc<Class>(name, security),
-		      function(function),
-		      default1(),
-		      default2()
-		{
-			declareSignature(arg1Name, arg2Name);
-		}
-	}
 }
 
 using namespace RBX;

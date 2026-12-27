@@ -127,18 +127,6 @@ boost::mutex& __cdecl moo2()
 	return m;
 }
 
-namespace boost
-{
-	template<class Target, class Source>
-	Target polymorphic_cast(Source* x)
-	{
-		Target tmp = dynamic_cast<Target>(x);
-		if (tmp == 0)
-			throw std::bad_cast("bad cast");
-		return tmp;
-	}
-}
-
 #if defined(BOOST_HAS_WINTHREADS)
 #if !defined(BOOST_NO_THREADEX)
 #endif

@@ -12656,33 +12656,6 @@
    "rebuild/2008-06/native-classes/CWorkspaceSelection.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/RefPropDescriptorBatchB.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL",
-     "// 2008-06 native RefPropDescriptorBatchB2008 (inactive): RefPropDescriptor<Class, ReturnType>::getRefValue / assignIDREF",
-     "// report-all-native.json). Same generic bodies as RefPropDescriptorGetRefValue.cpp (00585360) and",
-     "// RefPropDescriptorAssignIDREF.cpp (00585380); in the exe these bodies are identical-code folded across classes."
-    ]
-   },
-   {
-    "line": 41,
-    "text": [
-     "// INFERRED: static_cast (no pointer adjustment, no RTTI): every instance is identical-code folded with the",
-     "// <Instance, Instance> body 00585380, so the ReturnType* conversion emits no code."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/RefPropDescriptorBatchB2008.cpp",
-   "rebuild/2008-06/native-classes/RefPropDescriptorTemplates2008.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/png/png.c": {
   "source": "rebuild/2008-06/native-classes/Png6png.cpp",
   "build": {
@@ -14035,7 +14008,7 @@
    "rebuild/2008-06/native-classes/AutoRecover_00464c60.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable-memptr"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boundfunc-call3 /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable-memptr"
   }
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/ds_huffmanencodingtree.cpp": {

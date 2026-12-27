@@ -16,22 +16,6 @@ namespace RBX
 {
 	char sHumanoid[] = "Humanoid"; // 009537e8 (.data; doDeclare 0048a2c0, classDescriptor 005c0860)
 
-	namespace Reflection
-	{
-		// Declared but not defined in reflection/reflection.h.
-		template<typename Class, typename Function>
-		BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
-		    typename BoundFuncDesc<Class, Function, 2>::FunctionSig function, const char* name, const char* arg1Name,
-		    const char* arg2Name, Security security)
-		    : FuncDesc<Class>(name, security),
-		      function(function),
-		      default1(),
-		      default2()
-		{
-			declareSignature(arg1Name, arg2Name);
-		}
-	}
-
 	extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkToPoint;     // 0097a4cc
 	extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkDirection;   // 0097a4e8
 	extern Reflection::PropDescriptor<Humanoid, float> propWalkRotationalVelocity; // 0097a2d8

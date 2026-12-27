@@ -55,48 +55,11 @@
 
 namespace RBX
 {
-	template<class Class, class Derived, const char* Name>
-	const RBX::Name& FactoryProduct<Class, Derived, Name>::className()
-	{
-		return RBX::Name::declare<Name>();
-	}
-
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-
 	namespace Network
 	{
 		Backpack* Player::getPlayerBackpack() const
 		{
 			return findFirstChildOfType<Backpack>();
-		}
-	}
-
-	// Template members the shared headers only declare.
-	template<class C, class D, const char* N>
-	FactoryProduct<C, D, N>::FactoryProduct() : D()
-	{
-	}
-
-	template<class C, class D, const char* N>
-	DescribedCreatable<C, D, N>::DescribedCreatable() : Reflection::Described<C, N, FactoryProduct<C, D, N> >()
-	{
-	}
-
-	namespace Reflection
-	{
-		template<typename Class, typename Function>
-		BoundFuncDesc<Class, Function, 1>::BoundFuncDesc(
-		    typename BoundFuncDesc<Class, Function, 1>::FunctionSig function, const char* name, const char* arg1Name,
-		    typename BoundFuncDesc<Class, Function, 1>::Arg1 default1, Security security)
-		    : FuncDesc<Class>(name, security),
-		      function(function),
-		      default1(default1)
-		{
-			declareSignature(arg1Name);
 		}
 	}
 }
@@ -216,13 +179,6 @@ namespace RBX
 
 			return worker_thread::more;
 		}
-	}
-
-	// util/Object.h declares Creator::create() only.
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
 	}
 }
 
@@ -511,19 +467,6 @@ namespace RBX
 		STG3_INST(Camera, Instance)
 		STG3_INST(Network::Players, Network::Player)
 		STG3_INST(Network::Player, ModelInstance)
-
-		template<typename Class, typename ReturnType>
-		void RefPropDescriptor<Class, ReturnType>::setValue(DescribedBase* object, ReturnType* value) const
-		{
-			getset->setValue(object, value);
-		}
-
-		template<typename Class, typename ReturnType>
-		void RefPropDescriptor<Class, ReturnType>::setRefValue(DescribedBase* object, DescribedBase* value) const
-		{
-			ReturnType* typed = value ? boost::polymorphic_cast<ReturnType*>(value) : NULL;
-			setValue(object, typed);
-		}
 	}
 
  namespace Network { char sPlayer[] = "Player"; } }

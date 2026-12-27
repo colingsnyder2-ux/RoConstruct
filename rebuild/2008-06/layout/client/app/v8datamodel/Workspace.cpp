@@ -131,24 +131,11 @@ namespace RBX {
 		else
 			raw->for_eachChild(&wrapper<1>);
 	}
-}
 
 // 005a3cb0
 
-namespace boost {
-	template<class Target, class Source>
-	Target polymorphic_cast(Source* x)
-	{
-		Target tmp = dynamic_cast<Target>(x);
-		if (tmp == 0)
-			throw std::bad_cast("bad cast");
-		return tmp;
-	}
-}
-
 // INFERRED: destroyJointsInTree (name for 005a1950 chosen from the function's behavior)
 
-namespace RBX {
 	void destroyJointsInTree(Instance* instance)
 	{
 	    if (PartInstance* part = dynamic_cast<PartInstance*>(instance))

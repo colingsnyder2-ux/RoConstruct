@@ -4,7 +4,6 @@
 #include "v8datamodel/BrickColor.h"
 #include "Network/Players.h"
 #include "v8datamodel/Hopper.h"
-#include "RefPropDescriptorMembers.impl.h"
 #include "v8datamodel/MergeBinder2008.h"
 #include "v8tree/Instance.h"
 #include "util/Name.h"
@@ -27,23 +26,6 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		template<typename Class, typename ReturnType>
-		void RefPropDescriptor<Class, ReturnType>::readValue(
-		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-		{
-			binder.announceIDREF(element, instance, this);
-		}
-
-		template<typename Class, typename ReturnType>
-		void RefPropDescriptor<Class, ReturnType>::writeValue(const DescribedBase* instance, XmlElement* element) const
-		{
-			element->setValue(InstanceHandle(getset->getValue(instance)));
-		}
-
-		template void RefPropDescriptor<Instance, Instance>::readValue(
-		    DescribedBase*, const XmlElement*, IReferenceBinder&) const;
-		template void RefPropDescriptor<Instance, Instance>::writeValue(const DescribedBase*, XmlElement*) const;
-
 		// 0056bf90: function-local static vector 00974b18 (guard 00974b30, vector ctor 004293d0, atexit 007fd1c0).
 		std::vector<const EnumDescriptor*>& EnumDescriptor::allEnums()
 		{
@@ -326,46 +308,6 @@ namespace RBX
 					getset->setValue(instance, (E)v);
 			}
 		}
-
-		template void RefPropDescriptor<Network::Players, Network::Player>::readValue(
-		    DescribedBase*, const XmlElement*, IReferenceBinder&) const;
-		template void RefPropDescriptor<Network::Players, Network::Player>::writeValue(
-		    const DescribedBase*, XmlElement*) const;
-		template bool RefPropDescriptor<Network::Players, Network::Player>::isReadOnly() const;
-		template bool RefPropDescriptor<Network::Players, Network::Player>::equalValues(
-		    const DescribedBase*, const DescribedBase*) const;
-
-		template<typename Class, typename ReturnType>
-		void RefPropDescriptor<Class, ReturnType>::assignIDREF(DescribedBase* instance, const InstanceHandle& handle) const
-		{
-			boost::shared_ptr<Instance> target = handle.getTarget();
-			getset->setValue(instance, static_cast<ReturnType*>(target.get()));
-		}
-
-#define RBX_REF_COMMON(C, R) \
-	template bool RefPropDescriptor<C, R>::isReadOnly() const; \
-	template bool RefPropDescriptor<C, R>::equalValues(const DescribedBase*, const DescribedBase*) const; \
-	template void RefPropDescriptor<C, R>::readValue(DescribedBase*, const XmlElement*, IReferenceBinder&) const; \
-	template void RefPropDescriptor<C, R>::writeValue(const DescribedBase*, XmlElement*) const;
-
-		RBX_REF_COMMON(Camera, Instance)
-		RBX_REF_COMMON(Humanoid, PartInstance)
-		RBX_REF_COMMON(JointInstance, PartInstance)
-		RBX_REF_COMMON(ModelInstance, PartInstance)
-		RBX_REF_COMMON(Mouse, PartInstance)
-		RBX_REF_COMMON(ObjectValue, Instance)
-		RBX_REF_COMMON(Workspace, Camera)
-
-		template DescribedBase* RefPropDescriptor<JointInstance, PartInstance>::getRefValue(const DescribedBase*) const;
-		template void RefPropDescriptor<JointInstance, PartInstance>::assignIDREF(DescribedBase*, const InstanceHandle&) const;
-		template void RefPropDescriptor<ObjectValue, Instance>::setRefValue(DescribedBase*, DescribedBase*) const;
-		template void RefPropDescriptor<Workspace, Camera>::setRefValue(DescribedBase*, DescribedBase*) const;
-
-#define RBX_REF_ALL(C, R) 	RBX_REF_COMMON(C, R) 	template void RefPropDescriptor<C, R>::setRefValue(DescribedBase*, DescribedBase*) const;
-		RBX_REF_ALL(Rocket, PartInstance)
-		RBX_REF_ALL(VelocityMotor, Hole)
-		RBX_REF_ALL(Network::Player, ModelInstance)
-		template bool RefPropDescriptor<Instance, Instance>::isReadOnly() const;
 }}
 #pragma float_control(pop)
 

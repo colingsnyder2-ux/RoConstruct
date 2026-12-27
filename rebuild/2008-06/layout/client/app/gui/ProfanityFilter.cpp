@@ -66,32 +66,7 @@ namespace RBX
 
 	namespace Reflection
 	{
-		// BoundFuncDesc<C, F, 1> constructor with a default: reflection/reflection.h declares it without a body (same
-		template<typename Class, typename Function>
-		BoundFuncDesc<Class, Function, 1>::BoundFuncDesc(
-		    typename BoundFuncDesc<Class, Function, 1>::FunctionSig function, const char* name, const char* arg1Name,
-		    typename BoundFuncDesc<Class, Function, 1>::Arg1 default1, Security security)
-		    : FuncDesc<Class>(name, security),
-		      function(function),
-		      default1(default1)
-		{
-			declareSignature(arg1Name);
-		}
-
 #ifdef SERVER_HEADER_DECLARES_START
-		// 004a4530: BoundFuncDesc with both defaults for "Start".
-		template<typename Class, typename Function>
-		BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
-		    typename BoundFuncDesc<Class, Function, 2>::FunctionSig function, const char* name, const char* arg1Name,
-		    typename BoundFuncDesc<Class, Function, 2>::Arg1 default1, const char* arg2Name,
-		    typename BoundFuncDesc<Class, Function, 2>::Arg2 default2, Security security)
-		    : FuncDesc<Class>(name, security),
-		      function(function),
-		      default1(default1),
-		      default2(default2)
-		{
-			declareSignature(arg1Name, arg2Name);
-		}
 #endif
 	}
 }

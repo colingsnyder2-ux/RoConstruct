@@ -147,58 +147,6 @@ void DHTMLWindow::bind(boost::shared_ptr<RBX::Instance> object, std::string prop
 	    boost::bind(&DHTMLWindow::doBind, RBX::shared_from(this), object, boost::cref(descriptor), htmlElementId));
 }
 
-namespace RBX
-{
-	namespace Reflection
-	{
-		template<typename Class, typename Function>
-		BoundFuncDesc<Class, Function, 1>::BoundFuncDesc(
-		    typename BoundFuncDesc<Class, Function, 1>::FunctionSig function, const char* name, const char* arg1Name,
-		    typename BoundFuncDesc<Class, Function, 1>::Arg1 default1, Security security)
-		    : FuncDesc<Class>(name, security),
-		      function(function),
-		      default1(default1)
-		{
-			declareSignature(arg1Name);
-		}
-
-		template<typename Class, typename Function>
-		BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
-		    typename BoundFuncDesc<Class, Function, 2>::FunctionSig function, const char* name, const char* arg1Name,
-		    const char* arg2Name, Security security)
-		    : FuncDesc<Class>(name, security),
-		      function(function),
-		      default1(),
-		      default2()
-		{
-			declareSignature(arg1Name, arg2Name);
-		}
-
-		template<typename Class, typename Function>
-		BoundFuncDesc<Class, Function, 3>::BoundFuncDesc(
-		    typename BoundFuncDesc<Class, Function, 3>::FunctionSig function, const char* name, const char* arg1Name,
-		    const char* arg2Name, const char* arg3Name, Security security)
-		    : FuncDesc<Class>(name, security),
-		      function(function),
-		      default1(),
-		      default2(),
-		      default3()
-		{
-			declareSignature(arg1Name, arg2Name, arg3Name);
-		}
-
-		template<typename Class, typename Function>
-		void BoundFuncDesc<Class, Function, 3>::declareSignature(
-		    const char* arg1Name, const char* arg2Name, const char* arg3Name)
-		{
-			signature.resultType = &Type::singleton<typename result_type>();
-			signature.addArgument(Name::declare(arg1Name, -1), Type::singleton<typename Arg1>(), default1);
-			signature.addArgument(Name::declare(arg2Name, -1), Type::singleton<typename Arg2>(), default2);
-			signature.addArgument(Name::declare(arg3Name, -1), Type::singleton<typename Arg3>(), default3);
-		}
-	}
-}
-
 void DHTMLWindow::unbind()
 {
 	htmlMarshaller->post(boost::bind(&DHTMLWindow::doWithView, RBX::shared_from(this), &CLuaHtmlView::unbindAll));

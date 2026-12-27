@@ -172,38 +172,3 @@ typedef boost::_bi::bind_t<void,
         boost::reference_wrapper<RBX::Reflection::PropertyDescriptor const>,
         boost::_bi::value<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >
     F;
-
-namespace RBX
-{
-	namespace Reflection
-	{
-		template<typename Class, typename ReturnType>
-		ReturnType* RefPropDescriptor<Class, ReturnType>::getValue(const DescribedBase* instance) const
-		{
-			return getset->getValue(
-			    instance); // as RefPropDescriptorMembers.cpp; no unit emitted the <Instance, Instance> getValue
-		}
-
-		template<typename Class, typename ReturnType>
-		bool RefPropDescriptor<Class, ReturnType>::equalValues(const DescribedBase* a, const DescribedBase* b) const
-		{
-			return getValue(a) == getValue(b);
-		}
-
-		template bool RefPropDescriptor<Instance, Instance>::equalValues(
-		    const DescribedBase*, const DescribedBase*) const;
-
-		template<typename Class, typename ReturnType>
-		void RefPropDescriptor<Class, ReturnType>::readValue(
-		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-		{
-			binder.announceIDREF(element, instance, this);
-		}
-
-		template<typename Class, typename ReturnType>
-		void RefPropDescriptor<Class, ReturnType>::writeValue(const DescribedBase* instance, XmlElement* element) const
-		{
-			element->setValue(InstanceHandle(getset->getValue(instance)));
-		}
-	}
-}
