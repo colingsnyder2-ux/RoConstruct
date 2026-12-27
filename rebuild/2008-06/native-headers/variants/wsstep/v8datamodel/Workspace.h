@@ -125,6 +125,7 @@ namespace RBX
 			RBXASSERT(currentCommand.get());
 			return currentCommand.get();
 		}
+		void update(); // 005a0e30
 		void cancelMouseCommand();
 		void setMouseCommand(MouseCommand* newMouseCommand);
 		void setDefaultMouseCommand();

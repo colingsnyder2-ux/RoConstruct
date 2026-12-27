@@ -73,6 +73,7 @@ namespace RBX
 			static bool varDirty;
 			static Ogre::MeshPtr sharedMesh; // inferred name; 009738b8, donor Mesh shared buffer
 		public:
+			static void flushVAR(); // INFERRED: donor name; inlined in CRobloxWnd::tryPaint 0045e910 (makeVAR, then VARs dirty)
 			class Level : public G3D::ReferenceCountedObject
 			{
 				friend struct ::NativeViewNewLayout;

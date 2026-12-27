@@ -127,6 +127,7 @@ namespace RBX
 			RBXASSERT(currentCommand.get());
 			return currentCommand.get();
 		}
+		MouseCommand* peekMouseCommand() { return currentCommand.get(); }   // INFERRED: 0057a6c0 reads +0x3b0 without the RBXASSERT of getCurrentMouseCommand
 		void cancelMouseCommand();
 		void setMouseCommand(MouseCommand* newMouseCommand);
 		void setDefaultMouseCommand();

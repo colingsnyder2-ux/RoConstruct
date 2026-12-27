@@ -67,6 +67,7 @@ public:
     boost::shared_ptr<boost::recursive_mutex> mutex;
 
     DataModel();   // 0057b9f0 (DataModelCtor2008.cpp)
+    bool isRunState() const;   // 00575820, INFERRED name: forwards to RunService (donor RunService::isRunState has this test)
     virtual void onChildAdded(Instance*);   // 00575750 (DataModelEvents2008.cpp)
     virtual void onEvent(const RunService*, RunTransition);   // 00575840 (Listener<RunService, RunTransition> override)
     // INFERRED: 0057ad70 donor destructor and DataModel RTTI/vtable evidence.
@@ -80,6 +81,8 @@ public:
     double getGameTime() const;
     double getFrameRate() const;
     double getDutyCycle() const;
+    void step(float dt);        // 00578e50 (INFERRED name: per-heartbeat step; profile mark, doStep, camera and backpack heartbeats)
+    void doStep(float dt);      // 00578ca0 (INFERRED name: profiled workspace and run-service sub-steps)
     void clearContents();
     // INFERRED: 00579db0 (bound as "Load"(url) by the initializer 007f34d0); name from the rbxgs donor unit.
     void loadContent(ContentId contentId);
@@ -97,6 +100,7 @@ public:
     void buildClientRegion(Region2& region); // 00578c20
     // INFERRED: 00575ba0 authentic processEvent(const UIEvent&) from the openrbx donor DataModel.cpp (ret 4, this = DataModel*).
     void processEvent(const UIEvent& event);
+    void func_00577460(const UIEvent& event);   // INFERRED: placeholder name; forwards to processEvent, then asks for a redraw while not running
     // INFERRED: 00579c10 passes this ? getContentProvider() : 0 as the first argument of the
     // 2008-06 TextXmlWriterWithEmbeddedContent(RBX::ContentProvider*, std::ostream&) constructor;
     // the selected image resolves the direct call to 0x41eea0.

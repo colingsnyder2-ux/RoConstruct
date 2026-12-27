@@ -133,6 +133,8 @@ namespace RBX
 		}
 
 		void endRunThread(bool join);
+		void raiseHeartbeat(float step); // 00557150
+		void raiseStepped(float step);   // 005571b0
 		void raiseHeartbeat(float time, float step);
 		void raiseStepped(float time, float step);
 		RunState getRunState() const { return runState; }
