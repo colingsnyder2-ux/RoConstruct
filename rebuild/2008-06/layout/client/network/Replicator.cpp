@@ -1132,23 +1132,6 @@ char* FilePacketLogger::UserIDTOString(unsigned char id)
 
 namespace RBX
 {
-	namespace Reflection
-	{
-		// 004a0f00
-		template<int arity, typename CallbackSignature>
-		void SignalDescImpl<arity, CallbackSignature>::fire(SignalSource* source,
-		    typename boost::function_traits<CallbackSignature>::arg1_type arg1,
-		    typename boost::function_traits<CallbackSignature>::arg2_type arg2,
-		    typename boost::function_traits<CallbackSignature>::arg3_type arg3)
-		{
-			if (TSignalInstance* instance = findSig(source))
-				(*instance)(arg1, arg2, arg3);
-		}
-
-		template void SignalDescImpl<3, void(std::string, int, std::string)>::fire(
-		    SignalSource*, std::string, int, std::string);
-	}
-
 	namespace Network
 	{
 		const char sMarker[] = "NetworkMarker"; // 008244f8 (classDescriptor 004b18d0)

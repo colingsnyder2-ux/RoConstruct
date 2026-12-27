@@ -3,6 +3,8 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // Ogre::VisualEngine: Roblox's owner of the Ogre Root, scene manager, camera and render window.
 // INFERRED: +0x1c (4 bytes of the frame history) is never read or written; size 0x808 requires it.
+#include <G3D/Vector3.h>
+#include <G3D/Color4.h>
 #include <ddraw.h>
 #include <OgreRoot.h>
 #include <OgreStringConverter.h>
@@ -643,5 +645,15 @@ namespace Ogre
 				last.values[1] = selected;
 			}
 		}
+	}
+
+	Vector3 toVector3(const G3D::Vector3& vector) // 006784d0
+	{
+		return Vector3(vector.x, vector.y, vector.z);
+	}
+
+	ColourValue toColourValue(const G3D::Color4& colour) // 006784f0
+	{
+		return ColourValue(colour.r, colour.g, colour.b, colour.a);
 	}
 }

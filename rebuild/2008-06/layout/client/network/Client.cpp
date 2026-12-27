@@ -1,6 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8tree/Instance.h"
 
+#include "v8tree/Service.inl"
+
 namespace RBX
 {
 	namespace Reflection
@@ -25,6 +27,11 @@ namespace RBX
 
 			virtual boost::signals::connection connectGeneric(
 			    SignalInstance*, GenericSlotWrapper*, boost::signals::connect_position) const;
+
+		public:
+			void fire(SignalSource* source, typename boost::function_traits<CallbackSignature>::arg1_type arg1,
+			    typename boost::function_traits<CallbackSignature>::arg2_type arg2,
+			    typename boost::function_traits<CallbackSignature>::arg3_type arg3);
 		};
 
 		template<typename Class>
@@ -247,52 +254,6 @@ RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string, int, std::st
 
 namespace RBX
 {
-	template<class Class>
-	size_t ServiceProvider::doGetClassIndex()
-	{
-		static size_t index = newIndex();
-		return index;
-	}
-
-	template<class Class>
-	void ServiceProvider::callDoGetClassIndex()
-	{
-		doGetClassIndex<Class>();
-	}
-
-	template<class Class>
-	size_t ServiceProvider::getClassIndex()
-	{
-		static boost::once_flag flag = BOOST_ONCE_INIT;
-		boost::call_once(&callDoGetClassIndex<Class>, flag);
-		return doGetClassIndex<Class>();
-	}
-
-	template<class Class>
-	Class* ServiceProvider::find() const
-	{
-		size_t index = getClassIndex<Class>();
-		Class* service;
-		if (index + 1 > serviceArray.size())
-		{
-			serviceArray.resize(index + 1, boost::shared_ptr<Instance>());
-			service = NULL;
-		}
-		else
-		{
-			service = static_cast<Class*>(serviceArray[index].get());
-			if (service != NULL)
-				return service;
-		}
-		boost::shared_ptr<Instance> item = findServiceByClassName(Name::declare<
-		    Network::sPlayers>()) /* INFERRED: orig inlines Name::declare (call_once + doDeclare) for Players */;
-		if (!item)
-			return NULL;
-		service = static_cast<Class*>(item.get());
-		serviceArray[index] = item;
-		return service;
-	}
-
 	namespace Network
 	{
 		std::string API::version;
@@ -314,3 +275,158 @@ namespace RBX
 #pragma float_control(precise, on, push)
 
 #pragma float_control(pop)
+
+#include "Network/Replicator2008.h"
+#include <MessageIdentifiers.h>
+#include "reflection/reflection.inl"
+
+// Both live in ServiceFind.cpp.
+extern template RBX::Network::Players* RBX::ServiceProvider::find<RBX::Network::Players>() const;
+extern template RBX::Network::Client* RBX::ServiceProvider::find<RBX::Network::Client>() const;
+
+extern template boost::shared_ptr<RBX::Instance>::~shared_ptr();
+
+namespace RBX
+{
+	template<>
+	inline boost::shared_ptr<Object> FactoryProduct<Network::Client, Network::Peer, Network::sClient>::Creator::create()
+	    const
+	{
+		return Creatable<Instance>::create<Network::Client>();
+	}
+
+	namespace Network
+	{
+		char sClient[] = "NetworkClient"; // 00938c88 (classDescriptor 0049eb30, constructor setName)
+
+		Client::Client()
+		{
+			setName(sClient);
+		}
+
+		bool Client::clientIsPresent(const Instance* context, bool testInDatamodel)
+		{
+			return ServiceProvider::find<Client>(ServiceProvider::findServiceProvider(context)) != NULL;
+		}
+
+		Client::~Client()
+		{
+			rakPeer->CloseConnection(serverId, true, 0);
+		}
+
+		void Client::disconnect(int blockDuration)
+		{
+			removeAllChildren();
+			rakPeer->CloseConnection(serverId, true, 0);
+			rakPeer->Shutdown(blockDuration, 0);
+		}
+	}
+
+	// INFERRED: the ServiceProvider Closing event, defined exactly as the unit-local class in DataModelClose.cpp
+	class Closing
+	{
+	};
+
+	namespace Network
+	{
+		void Client::onEvent(const ServiceProvider* source, Closing event)
+		{
+			disconnect(3000);
+		}
+
+		// INFERRED: the ID_INVALID_PASSWORD case keeps &packet->systemAddress in the dead `peer` slot ([ebp+8]) and reloads it once after the print; this helper reproduces that store (004a131a).
+		static __forceinline const SystemAddress* stash(const SystemAddress* volatile& slot, const SystemAddress* v)
+		{
+			slot = v;
+			return v;
+		}
+
+		PluginReceiveResult Client::OnReceive(RakPeerInterface* peer, Packet* packet)
+		{
+			PluginReceiveResult result = PluginInterface::OnReceive(peer, packet);
+			if (result != RR_CONTINUE_PROCESSING)
+				return result;
+
+			switch (packet->data[0])
+			{
+			case ID_CONNECTION_REQUEST_ACCEPTED:
+				try
+				{
+					StandardOut::singleton()->print(
+					    MESSAGE_INFO, "Connection accepted from %s\n", packet->systemAddress.ToString());
+					serverId = packet->systemAddress;
+
+					boost::shared_ptr<Replicator> proxy =
+					    Creatable<Instance>::create<Replicator>(packet->systemAddress, rakPeer.get());
+					proxy->setParent(this);
+
+					event_ConnectionAccepted.fire(this, packet->systemAddress.ToString(), proxy);
+				}
+				catch (std::exception& e)
+				{
+					StandardOut::singleton()->print(
+					    MESSAGE_ERROR, "Client::OnReceive packet %d: %s", packet->data[0], e.what());
+					return RR_CONTINUE_PROCESSING;
+				}
+				break;
+
+			case ID_CONNECTION_ATTEMPT_FAILED:
+			case ID_NO_FREE_INCOMING_CONNECTIONS:
+			case ID_CONNECTION_BANNED:
+				try
+				{
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Failed to connect to %s. %s\n",
+					    packet->systemAddress.ToString(), Exposer::IDTOString(packet->data[0]));
+					event_ConnectionFailed.fire(
+					    this, packet->systemAddress.ToString(), packet->data[0], Exposer::IDTOString(packet->data[0]));
+				}
+				catch (std::exception& e)
+				{
+					StandardOut::singleton()->print(
+					    MESSAGE_ERROR, "Client::OnReceive packet %d: %s", packet->data[0], e.what());
+					return RR_CONTINUE_PROCESSING;
+				}
+				break;
+
+			case ID_INVALID_PASSWORD:
+				try
+				{
+					const SystemAddress* volatile paddress;
+					StandardOut::singleton()->print(
+					    MESSAGE_ERROR, "Invalid version from %s", stash(paddress, &packet->systemAddress)->ToString());
+					const SystemAddress& address = *paddress;
+					event_ConnectionFailed.fire(
+					    this, address.ToString(), packet->data[0], Exposer::IDTOString(packet->data[0]));
+					event_ConnectionRejected.fire(this, address.ToString());
+				}
+				catch (std::exception& e)
+				{
+					StandardOut::singleton()->print(
+					    MESSAGE_ERROR, "Client::OnReceive packet %d: %s", packet->data[0], e.what());
+					return RR_CONTINUE_PROCESSING;
+				}
+				break;
+
+			case ID_DISCONNECTION_NOTIFICATION:
+			case ID_CONNECTION_LOST:
+				serverId = UNASSIGNED_SYSTEM_ADDRESS;
+				break;
+			}
+
+			return RR_CONTINUE_PROCESSING;
+		}
+	}
+
+	namespace Reflection
+	{
+		template<typename CallbackSignature>
+		void SignalDescImpl<3, CallbackSignature>::fire(SignalSource* source, // 004a0f00
+		    typename boost::function_traits<CallbackSignature>::arg1_type arg1,
+		    typename boost::function_traits<CallbackSignature>::arg2_type arg2,
+		    typename boost::function_traits<CallbackSignature>::arg3_type arg3)
+		{
+			if (TSignalInstance* instance = findSig(source))
+				(*instance)(arg1, arg2, arg3);
+		}
+	}
+}

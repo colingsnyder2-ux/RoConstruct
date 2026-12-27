@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppUnit5EC/NormalIdVector.h"
-#include <OgreColourValue.h>
-#include <G3D/Color4.h>
 
 using G3D::Vector3;
 using G3D::Matrix3;
@@ -216,13 +214,5 @@ namespace RBX
 	NormalId intToNormalId(int value)
 	{
 		return static_cast<NormalId>(value);
-	}
-}
-
-namespace Ogre
-{
-	ColourValue toColourValue(const G3D::Color4& colour)
-	{
-		return ColourValue(colour.r, colour.g, colour.b, colour.a);
 	}
 }
