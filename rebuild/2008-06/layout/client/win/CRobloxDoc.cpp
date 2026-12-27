@@ -24,13 +24,14 @@ extern template void boost::iostreams::detail::basic_buffer<char>::resize(int);
 
 IMPLEMENT_DYNCREATE(CRobloxDoc, CDocument)
 
+// INFERRED: handler names follow the command's menu or toolbar text.
 BEGIN_MESSAGE_MAP(CRobloxDoc, CDocument)
 ON_COMMAND(0x8025, OnFileSaveSelectionAsModel)
 ON_UPDATE_COMMAND_UI(0x8025, OnUpdateHasSelection)
-ON_COMMAND(0xe12b, OnEditUndo)
-ON_UPDATE_COMMAND_UI(0xe12b, OnUpdateEditUndo)
-ON_COMMAND(0xe12c, OnEditRedo)
-ON_UPDATE_COMMAND_UI(0xe12c, OnUpdateEditRedo)
+ON_COMMAND(ID_EDIT_UNDO, OnEditUndo)
+ON_UPDATE_COMMAND_UI(ID_EDIT_UNDO, OnUpdateEditUndo)
+ON_COMMAND(ID_EDIT_REDO, OnEditRedo)
+ON_UPDATE_COMMAND_UI(ID_EDIT_REDO, OnUpdateEditRedo)
 ON_COMMAND(0x80b6, OnFilePublishAsPlace)
 ON_UPDATE_COMMAND_UI(0x80b6, OnUpdateAlwaysEnable)
 ON_UPDATE_COMMAND_UI(0x80b7, OnUpdateHasSelection)

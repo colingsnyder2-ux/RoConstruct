@@ -1,6 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#define ROC_CHILDADDED_IMPLICIT_COPY
 #include <algorithm>
-#include "v8tree/Instance.h"
+#include "v8tree/InstanceEvents.h"
 #include "reflection/signal.h"
 
 namespace G3D
@@ -10,13 +11,6 @@ namespace G3D
 
 namespace RBX
 {
-	struct ChildAdded
-	{
-		const boost::shared_ptr<Instance> child;
-
-		ChildAdded(Instance* value) : child(shared_from(value)) {}
-	};
-
 	struct ChildRemoved
 	{
 		boost::shared_ptr<Instance> child;

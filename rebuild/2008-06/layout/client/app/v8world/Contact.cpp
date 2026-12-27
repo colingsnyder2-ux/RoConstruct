@@ -679,9 +679,4 @@ namespace RBX
 		}
 	}
 }
-
-void RBX::ContactManager::doStats()
-{
-	spatialHash->doStats();
-}
 #pragma float_control(pop)

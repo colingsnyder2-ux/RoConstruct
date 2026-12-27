@@ -278,7 +278,7 @@ namespace RBX
 		}
 	}
 
-// INFERRED: readReturnValues (placeholder name for 005ad6d0)
+// INFERRED: name of 005ad6d0, which collects a script's return values
 
 	void readReturnValues(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count)
 	{

@@ -306,3 +306,8 @@ namespace RBX
 		return bestPrimitive;
 	}
 }
+
+void RBX::ContactManager::doStats()
+{
+	spatialHash->doStats();
+}

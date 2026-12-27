@@ -292,12 +292,12 @@ int CMainFrame::OnCreateControl(void* p)
 		CXTPToolBar* toolBar = DYNAMIC_DOWNCAST(CXTPToolBar, lpCreateControl->pCommandBar);
 		if (!toolBar)
 			return FALSE;
-		if (lpCreateControl->nID == 0xe12b)
+		if (lpCreateControl->nID == ID_EDIT_UNDO)
 		{
 			lpCreateControl->controlType = xtpControlSplitButtonPopup;
 			return TRUE;
 		}
-		if (lpCreateControl->nID == 0xe12c)
+		if (lpCreateControl->nID == ID_EDIT_REDO)
 		{
 			lpCreateControl->controlType = xtpControlSplitButtonPopup;
 			return TRUE;
@@ -790,7 +790,8 @@ BOOL CMainFrame::showFrame(int command)
 
 // 00432520
 
-// Native map at 00811624. Address-named handlers remain unresolved.
+// Native map at 00811624.
+// INFERRED: handler names follow the command's menu or toolbar text.
 BEGIN_MESSAGE_MAP(CMainFrame, CXTPMDIFrameWnd)
 ON_WM_ACTIVATE()
 ON_WM_GETMINMAXINFO()
