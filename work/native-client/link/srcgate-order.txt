@@ -372,7 +372,6 @@ client_win_BrowserView.cpp.obj
 client_win_CInsertObjectDialog.cpp.obj
 client_win_CInstanceExplorer.cpp.obj
 client_win_COutputView.cpp.obj
-client_win_CPropGrid.cpp.obj
 client_win_CRobloxApp.cpp.obj
 libraries_xtp_Source_CommandBars_CXTPCommandBar_ProcessSpecialKey.cpp.obj
 client_win_ChatPrompt.cpp.obj
