@@ -50,10 +50,6 @@ namespace RBX
 			return *result;
 		}
 
-		template G3D::Vector3 Value::get<G3D::Vector3>() const;
-		template G3D::Vector2int16 Value::get<G3D::Vector2int16>() const;
-		template boost::shared_ptr<DescribedBase> Value::get<boost::shared_ptr<DescribedBase> >() const;
-
 		template<>
 		std::string TypedPropertyDescriptor<bool>::getStringValue(const DescribedBase* instance) const
 		{

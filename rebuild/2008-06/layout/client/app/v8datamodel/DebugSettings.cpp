@@ -90,9 +90,6 @@ namespace RBX
 
 	const char sDebugSettings[] = "DebugSettings"; // 0082dfb8
 
-	template<typename Class, const char* ClassName>
-	GlobalSettingsItem<Class, ClassName>* GlobalSettingsItem<Class, ClassName>::sing = NULL; // 0096c318
-
 	// 005655b0: the 2008 item names itself after its class and refuses a second instance.
 
 	// 005640a0 (deleting 00565bd0).
@@ -479,9 +476,4 @@ namespace RBX
 	{
 		return Render::SpecData().resolution;
 	}
-
-	template DebugSettings& GlobalSettingsItem<DebugSettings, sDebugSettings>::singleton();
-
-	template<>
-	GlobalSettingsItem<DebugSettings, sDebugSettings>* GlobalSettingsItem<DebugSettings, sDebugSettings>::sing = NULL;
 }

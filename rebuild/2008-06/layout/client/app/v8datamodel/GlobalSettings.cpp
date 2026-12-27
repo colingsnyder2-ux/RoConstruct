@@ -75,25 +75,6 @@ namespace RBX
 
 	boost::recursive_mutex GlobalSettings::mutex;
 
-	template<typename Class, const char* ClassName>
-	GlobalSettingsItem<Class, ClassName>::GlobalSettingsItem()
-	{
-		this->setName(ClassName);
-		if (sing)
-			throw std::runtime_error(G3D::format("singleton %s already exists", ClassName));
-		sing = this;
-	}
-
-	template<typename Class, const char* ClassName>
-	GlobalSettingsItem<Class, ClassName>::~GlobalSettingsItem()
-	{
-		sing = NULL;
-	}
-
-	template GlobalSettingsItem<CRenderSettings, sRenderSettings>::GlobalSettingsItem();
-
-	template GlobalSettingsItem<CRenderSettings, sRenderSettings>::~GlobalSettingsItem();
-
 	bool distributedPhysics = false;      // 00974e61 (.bss)
 	bool throttleAt30Fps = true;          // 00946790 (.data, initial 1)
 	double profilerBucketTimeSpan = 0.01; // 0094f638 (.data)

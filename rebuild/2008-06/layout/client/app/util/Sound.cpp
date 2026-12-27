@@ -612,26 +612,7 @@ namespace RBX
 		        raisePropertyChanged(sound_desc_Volume);
 		    }
 		}
-}
 
- namespace Reflection {
-		template<> Soundscape::SoundId& Value::genericConvert<Soundscape::SoundId>() {
-		    Soundscape::SoundId* id = boost::any_cast<Soundscape::SoundId>(&value);
-		    if (id) return *id;
-		    if (isType<std::string>()) {
-		        Soundscape::SoundId v;
-		        if (StringConverter<Soundscape::SoundId>::convertToValue(*boost::any_cast<std::string>(&value),v)) {
-		            value = v;
-		            _type = &Type::singleton<Soundscape::SoundId>();
-		            return *boost::any_cast<Soundscape::SoundId>(&value);
-		        }
-		    }
-		    const Type& dst = Type::singleton<Soundscape::SoundId>(); throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.c_str(), dst.tag.c_str()));
-		}
-}
-
-	namespace Soundscape
-	{
 		double gcIntervalSeconds = 5.0;
 
 		void logFmodResult(FMOD_RESULT result);
@@ -695,10 +676,6 @@ namespace RBX
 	}
 
 // 0040d390
-
-namespace Reflection {
-		template ContentId Value::get<ContentId>() const;
-}
 }
 
 void countSounds(const std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >& sounds,
@@ -715,17 +692,6 @@ void countSounds(const std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX:
 
 namespace RBX
 {
- namespace Reflection {
-		template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
-		template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
-		template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<T>()); }
-#define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
-		INSTANTIATE(bool)
-		INSTANTIATE(float)
-		INSTANTIATE(int)
-		INSTANTIATE(Soundscape::SoundId)
-		}
-
 // SoundService lookup uses the original out-of-line shared_ptr destructor.
 
 	namespace Soundscape

@@ -14,18 +14,12 @@ namespace RBX
 			return getValue(a) == getValue(b);
 		}
 	}
-
-	template<>
-	GlobalSettingsItem<AuthoringSettings, sAuthoringSettings>*
-	    GlobalSettingsItem<AuthoringSettings, sAuthoringSettings>::sing = NULL;
 } // namespace RBX
 
 AuthoringSettings::AuthoringSettings() : showDepricatedObjects(false), showPreliminaryObjects(true) {}
 
 static RBX::Reflection::BoundProp<bool, 1> prop_ShowDepricatedObjects("ShowDepricatedObjects", "Browsing",
     &AuthoringSettings::showDepricatedObjects, RBX::Reflection::PropertyDescriptor::STANDARD);
-
-template AuthoringSettings& RBX::GlobalSettingsItem<AuthoringSettings, sAuthoringSettings>::singleton();
 
 // INFERRED: object name (not in the binary).
 static RBX::Reflection::BoundProp<bool, 1> prop_ShowPreliminaryObjects("ShowPreliminaryObjects", "Browsing",

@@ -91,27 +91,6 @@ namespace RBX
 		}
 	}
 
-	namespace Reflection
-	{
-		template<>
-		void TypedPropertyDescriptor<TextureId>::getVariant(const DescribedBase* instance, Value& value) const
-		{
-			value = getset->getValue(instance);
-		}
-
-		template<>
-		void TypedPropertyDescriptor<ContentId>::getVariant(const DescribedBase* instance, Value& value) const
-		{
-			value = getset->getValue(instance);
-		}
-
-		template<>
-		void TypedPropertyDescriptor<ContentId>::setVariant(DescribedBase* instance, const Value& value) const
-		{
-			getset->setValue(instance, value.get<ContentId>());
-		}
-	}
-
 //   double unknown0x410, unknown0x418, unknown0x420;   (INFERRED names; read at +0x410/+0x418/+0x420)
 // Method names are INFERRED names; only the body/offset layout is proved here.
 

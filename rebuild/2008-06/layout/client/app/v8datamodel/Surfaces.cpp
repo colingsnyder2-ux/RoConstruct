@@ -298,28 +298,6 @@ namespace RBX { namespace Reflection {
 		}
 	};
 
-	// 005ef240 / 005ef2f0: Value::get<SurfaceType> / get<Controller::InputType>. INFERRED which address is which.
-	namespace Reflection
-	{
-		template<>
-		SurfaceType Value::get<SurfaceType>() const
-		{
-			if (isType<SurfaceType>())
-				return boost::any_cast<const SurfaceType&>(value);
-			Value copy(*this);
-			return copy.convert<SurfaceType>();
-		}
-
-		template<>
-		Controller::InputType Value::get<Controller::InputType>() const
-		{
-			if (isType<Controller::InputType>())
-				return boost::any_cast<const Controller::InputType&>(value);
-			Value copy(*this);
-			return copy.convert<Controller::InputType>();
-		}
-	}
-
 	// 005ef3a0 (SurfaceType) / 005ef3d0 (InputType): Value::get<Enum> 005ef240 / 005ef2f0, then the getset's setValue (slot 3).
 	template<NormalId id, typename Enum>
 	void SurfaceEnumPropDescriptor<id, Enum>::setVariant(

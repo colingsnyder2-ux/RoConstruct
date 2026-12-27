@@ -166,16 +166,6 @@ namespace RBX
 
 		// INFERRED: TextureId properties are typed as ContentId (original ctor 005978a0 evaluates singleton<ContentId>()).
 		template<> inline const Type& Type::singleton<TextureId>() { return Type::singleton<ContentId>(); }
-
-		template<> void TypedPropertyDescriptor<TextureId>::getVariant(const DescribedBase* instance, Value& value) const;
-		template<> void TypedPropertyDescriptor<TextureId>::setVariant(DescribedBase* instance, const Value& value) const;
-		template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
-		template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
-		template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<T>()); }
-#define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
-		INSTANTIATE(RBX::MeshId)
-		INSTANTIATE(RBX::BrickColor)
-#undef INSTANTIATE
 			}
 
 			template<>
@@ -314,26 +304,6 @@ namespace RBX
 			hasStringValue();
 			return false;
 		}
-
-		template<>
-		TextureId& Value::genericConvert<TextureId>()
-		{
-			TextureId* id = boost::any_cast<TextureId>(&value);
-			if (id)
-				return *id;
-			if (isType<std::string>())
-			{
-				Soundscape::SoundId v;
-				if (StringConverter<Soundscape::SoundId>::convertToValue(*boost::any_cast<std::string>(&value), v))
-				{
-					value = v;
-					_type = &Type::singleton<ContentId>();
-					return *boost::any_cast<TextureId>(&value);
-				}
-			}
-			throw std::runtime_error(G3D::format(
-			    "Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<ContentId>().tag.name.c_str()));
-		}
 	}
 
 	namespace boost_detail
@@ -442,12 +412,4 @@ namespace RBX
 					getset->setValue(instance, value);
 			}
 		}
-
-#define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
-		INSTANTIATE(std::string)
-		INSTANTIATE(double)
-#undef INSTANTIATE
 }}
-
-template bool RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId>::isWriteOnly() const;
-template bool RBX::Reflection::TypedPropertyDescriptor<RBX::ContentId>::isWriteOnly() const;

@@ -133,15 +133,6 @@ STDMETHODIMP CLuaFunction::Slot8(DWORD, void** result)
 
 namespace RBX
 {
-	namespace Reflection
-	{
-		template<>
-		void TypedPropertyDescriptor<TextureId>::setVariant(DescribedBase* instance, const Value& value) const
-		{
-			getset->setValue(instance, value.get<TextureId>());
-		}
-	}
-
 // INFERRED: sub_0049a260 (placeholder name for 0049a260)
 
 // INFERRED: sub_005c0e50 (placeholder name for 005c0e50)

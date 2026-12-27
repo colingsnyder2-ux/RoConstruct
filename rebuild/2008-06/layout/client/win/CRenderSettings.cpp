@@ -4,30 +4,9 @@
 #include "Network/NetworkSettings.h"
 #include "util/SurfaceType.h"
 #include "RenderStatsItem2008/RenderStatsItem2008.h"
-#include "reflection/reflection.inl"
+#include "v8datamodel/GlobalSettings.inl"
 
 extern const char sRenderSettings[] = "RenderSettings";
-
-namespace RBX
-{
-	template<typename Class, const char* ClassName>
-	Class& GlobalSettingsItem<Class, ClassName>::singleton()
-	{
-		boost::recursive_mutex::scoped_lock lock(GlobalSettings::mutex);
-		if (!sing)
-		{
-			boost::shared_ptr<Class> item = Creatable<Instance>::create<Class>();
-			item->setParent(GlobalSettings::singleton().get());
-		}
-		return *static_cast<Class*>(sing);
-	}
-
-	template<typename Class, const char* ClassName>
-	GlobalSettingsItem<Class, ClassName>::~GlobalSettingsItem()
-	{
-		sing = NULL;
-	}
-} // namespace RBX
 
 using RBX::Reflection::EnumPropDescriptor;
 using RBX::Reflection::PropDescriptor;
@@ -245,8 +224,6 @@ void CRenderSettings::setMaxMeshDetail(float value)
 const float CRenderSettings::defaultShadingQuality = 20.0f;
 const float CRenderSettings::defaultMeshDetail = 50.0f;
 
-template CRenderSettings& RBX::GlobalSettingsItem<CRenderSettings, sRenderSettings>::singleton();
-
 // INFERRED: field names are guesses. The 0x144/0x148 offsets come from the disassembly.
 // The descriptor at 0x0096d448 is an unknown global, so it is declared as an extern.
 
@@ -260,11 +237,6 @@ G3D::Vector2int16 CRenderSettings::getFullscreenSize() const
 CRenderSettings::AASamples CRenderSettings::aaSamples = CRenderSettings::NONE;
 G3D::Vector2int16 CRenderSettings::defaultWindowSize(800, 600);
 CRenderSettings::GraphicsMode CRenderSettings::latchedGraphicsMode;
-
-namespace RBX
-{
-	template NetworkSettings& GlobalSettingsItem<NetworkSettings, sNetworkSettings>::singleton();
-}
 
 DEVMODEA* findDisplayMode(DEVMODEA* volatile result, const char* deviceName, int pixels)
 {
@@ -293,10 +265,6 @@ DEVMODEA* findDisplayMode(DEVMODEA* volatile result, const char* deviceName, int
 
 namespace RBX
 {
-	template<>
-	GlobalSettingsItem<CRenderSettings, sRenderSettings>* GlobalSettingsItem<CRenderSettings, sRenderSettings>::sing =
-	    NULL;
-
 	namespace Reflection
 	{
 		// 00447060

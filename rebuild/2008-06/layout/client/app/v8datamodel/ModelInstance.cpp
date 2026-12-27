@@ -449,13 +449,6 @@ namespace RBX
 		}
 	}
 
-// 00584c90: Reflection::Value::get<G3D::CoordinateFrame>() const; reflection/type.h only declares get<T>().
-
-	namespace Reflection
-	{
-		template G3D::CoordinateFrame Value::get<G3D::CoordinateFrame>() const;
-	}
-
 	char sModelSetFrontTool[] = "ModelSetFront";
 
 	const std::string ModelSetFrontTool::getCursorName() const

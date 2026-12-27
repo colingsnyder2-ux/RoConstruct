@@ -6,9 +6,6 @@ namespace RBX
 {
 	const char sGameSettings[] = "GameSettings"; // 00838478
 
-	template<typename Class, const char* ClassName>
-	GlobalSettingsItem<Class, ClassName>* GlobalSettingsItem<Class, ClassName>::sing = NULL; // 0096dd10
-
 	// 005bf580: the 2008 item names itself after its class and refuses a second instance.
 
 	// 005bf1f0 (deleting 005bf7e0).
@@ -39,9 +36,4 @@ namespace RBX
 	}
 
 // 0044d560
-
-	template GameSettings& GlobalSettingsItem<GameSettings, sGameSettings>::singleton();
-
-	template<>
-	GlobalSettingsItem<GameSettings, sGameSettings>* GlobalSettingsItem<GameSettings, sGameSettings>::sing = 0;
 }

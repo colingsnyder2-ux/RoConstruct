@@ -231,20 +231,6 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		bool RefPropertyDescriptor::isWriteOnly() const
-		{
-			// INFERRED: 2008 body forwards through the typed descriptor's GetSet interface.
-			// INFERRED: derived RefPropDescriptor stores getset at +0x1c; target body loads it there.
-			typedef TypedPropertyDescriptor<DescribedBase*>::GetSet GetSet;
-			const GetSet* getset = *reinterpret_cast<const GetSet* const*>(reinterpret_cast<const char*>(this) + 0x1c);
-			return getset->isWriteOnly();
-		}
-
-		void RefPropertyDescriptor::getVariant(const DescribedBase* instance, Value& value) const
-		{
-			value = getRefValue(instance);
-		}
-
 		std::string RefPropertyDescriptor::getStringValue(const DescribedBase* instance) const
 		{
 			return PropertyDescriptor::getStringValue(instance);
@@ -436,39 +422,6 @@ void RBX::Network::Player::loadCharacterAppearance(bool blocking)
 
 namespace RBX
 {
-	namespace Reflection
-	{
-		template<typename Class, typename ReturnType>
-		bool RefPropDescriptor<Class, ReturnType>::isWriteOnly() const
-		{
-			return getset->isWriteOnly();
-		}
-
-		template<typename Class, typename ReturnType>
-		void RefPropDescriptor<Class, ReturnType>::getVariant(const DescribedBase* instance, Value& value) const
-		{
-			boost::shared_ptr<DescribedBase> sp = shared_from(getset->getValue(instance));
-			value = sp;
-		}
-
-		template<typename Class, typename ReturnType>
-		void RefPropDescriptor<Class, ReturnType>::setVariant(DescribedBase* instance, const Value& value) const
-		{
-			boost::shared_ptr<DescribedBase> sp = value.cast<boost::shared_ptr<DescribedBase> >();
-			setRefValue(instance, sp.get());
-		}
-
-#define STG3_INST(X, Y)                                                                                                \
-	template bool RefPropDescriptor<X, Y>::isWriteOnly() const;                                                        \
-	template void RefPropDescriptor<X, Y>::getVariant(const DescribedBase*, Value&) const;                             \
-	template void RefPropDescriptor<X, Y>::setVariant(DescribedBase*, const Value&) const;
-
-		STG3_INST(Humanoid, PartInstance)
-		STG3_INST(Camera, Instance)
-		STG3_INST(Network::Players, Network::Player)
-		STG3_INST(Network::Player, ModelInstance)
-	}
-
  namespace Network { char sPlayer[] = "Player"; } }
 Reflection::BoundProp<bool, 1> Player::prop_Under13(
     "Under13", "Data", &Player::under13, Reflection::PropertyDescriptor::STREAMING);

@@ -191,6 +191,26 @@ namespace RBX
 	namespace Reflection
 	{
 		template<>
+		TextureId& Value::genericConvert<TextureId>()
+		{
+			TextureId* id = boost::any_cast<TextureId>(&value);
+			if (id)
+				return *id;
+			if (isType<std::string>())
+			{
+				Soundscape::SoundId v;
+				if (StringConverter<Soundscape::SoundId>::convertToValue(*boost::any_cast<std::string>(&value), v))
+				{
+					value = v;
+					_type = &Type::singleton<ContentId>();
+					return *boost::any_cast<TextureId>(&value);
+				}
+			}
+			throw std::runtime_error(G3D::format(
+			    "Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<ContentId>().tag.name.c_str()));
+		}
+
+		template<>
 		TextureId& Value::convert<TextureId>()
 		{
 			if (isType<std::string>())

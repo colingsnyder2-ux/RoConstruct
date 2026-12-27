@@ -6,9 +6,6 @@ namespace RBX
 {
 	const char sNetworkSettings[] = "NetworkSettings"; // 00823ec0
 
-	template<typename Class, const char* ClassName>
-	GlobalSettingsItem<Class, ClassName>* GlobalSettingsItem<Class, ClassName>::sing = NULL; // 009706d0
-
 	// 004aa8a0: the 2008 item names itself after its class and refuses a second instance.
 
 	// 004a9d00 (deleting 004aa880).

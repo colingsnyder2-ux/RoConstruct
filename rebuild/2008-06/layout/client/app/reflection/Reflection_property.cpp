@@ -252,62 +252,6 @@ namespace RBX
 		{
 			return EnumDesc<HopperBin::BinType>::singleton();
 		}
-
-#define E HopperBin::BinType
-
-		template<>
-		bool TypedPropertyDescriptor<E>::isWriteOnly() const
-		{
-			return getset->isWriteOnly();
-		}
-
-		template<>
-		void TypedPropertyDescriptor<E>::getVariant(const DescribedBase* instance, Value& value) const
-		{
-			value = (int)getset->getValue(instance);
-		}
-
-		template<>
-		void TypedPropertyDescriptor<E>::setVariant(DescribedBase* instance, const Value& value) const
-		{
-			getset->setValue(instance, (E)value.get<int>());
-		}
-
-		template<>
-		std::string TypedPropertyDescriptor<E>::getStringValue(const DescribedBase* instance) const
-		{
-			return EnumDesc<E>::singleton().convertToString(getValue(instance));
-		}
-
-		template<>
-		bool TypedPropertyDescriptor<E>::setStringValue(DescribedBase* instance, const std::string& text) const
-		{
-			E v;
-			if (EnumDesc<E>::singleton().convertToValue(text, v))
-			{
-				getset->setValue(instance, v);
-				return true;
-			}
-			return false;
-		}
-
-		template<>
-		void TypedPropertyDescriptor<E>::writeValue(const DescribedBase* instance, XmlElement* element) const
-		{
-			element->setValue((int)getValue(instance));
-		}
-
-		template<>
-		void TypedPropertyDescriptor<E>::readValue(
-		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-		{
-			if (!element->isXsiNil())
-			{
-				int v;
-				if (element->getValue(v))
-					getset->setValue(instance, (E)v);
-			}
-		}
 }}
 #pragma float_control(pop)
 
@@ -328,30 +272,6 @@ namespace RBX
 		bool EnumPropertyDescriptor::isWriteOnly() const { return false; }
 		void EnumPropertyDescriptor::getVariant(const DescribedBase* instance, Value& value) const { value = getEnumValue(instance); }
 		void EnumPropertyDescriptor::setVariant(DescribedBase* instance, const Value& value) const { setEnumValue(instance, value.get<int>()); }
-
-		// Type descriptor of an enum property is the enum's own descriptor.
-#define RBX_ENUM_TPD(E) \
-template<> const Type& Type::singleton<E>() { return EnumDesc<E>::singleton(); } \
-template<> bool TypedPropertyDescriptor<E>::isWriteOnly() const { return getset->isWriteOnly(); } \
-template<> void TypedPropertyDescriptor<E>::getVariant(const DescribedBase* instance, Value& value) const { value = (int)getset->getValue(instance); } \
-template<> void TypedPropertyDescriptor<E>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, (E)value.get<int>()); } \
-template<> std::string TypedPropertyDescriptor<E>::getStringValue(const DescribedBase* instance) const { return EnumDesc<E>::singleton().convertToString(getValue(instance)); } \
-template<> bool TypedPropertyDescriptor<E>::setStringValue(DescribedBase* instance, const std::string& text) const \
-{ E v; if (EnumDesc<E>::singleton().convertToValue(text, v)) { getset->setValue(instance, v); return true; } return false; } \
-template<> void TypedPropertyDescriptor<E>::writeValue(const DescribedBase* instance, XmlElement* element) const { element->setValue((int)getValue(instance)); } \
-template<> void TypedPropertyDescriptor<E>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const \
-{ if (!element->isXsiNil()) { int v; if (element->getValue(v)) getset->setValue(instance, (E)v); } }
-
-		RBX_ENUM_TPD(CRenderSettings::AASamples)
-		RBX_ENUM_TPD(CRenderSettings::AntialiasingMode)
-		RBX_ENUM_TPD(CRenderSettings::BevelMode)
-		RBX_ENUM_TPD(CRenderSettings::FrameRateManagerMode)
-		RBX_ENUM_TPD(CRenderSettings::GraphicsMode)
-		RBX_ENUM_TPD(CRenderSettings::ShadowMode)
-
-		template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
-
-		// Instantiated here for users in other files.
 }
 
 	SimBody::~SimBody() {}
@@ -380,14 +300,6 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::Tool, boost::shared
 #pragma float_control(pop)
 
 namespace RBX { namespace Reflection {
-		template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
-		template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<T>()); }
-#define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
-		INSTANTIATE(G3D::Vector2int16)
-		INSTANTIATE(G3D::Vector3)
-		INSTANTIATE(G3D::Color3)
-		INSTANTIATE(G3D::CoordinateFrame)
-
 			// 0041cda0
 
 			// 0041ceb0

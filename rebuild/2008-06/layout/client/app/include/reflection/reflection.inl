@@ -1,6 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "reflection/reflection.h"
+#include "reflection/type.inl"
 #include "util/Object.inl"
 #include "v8tree/Instance.h"
 #include "util/Handle.h"
@@ -158,6 +159,44 @@ namespace RBX
 
 			(o->*function)(arg1.convert<typename Arg1>(), arg2.convert<typename Arg2>(), arg3.convert<typename Arg3>(),
 			    arg4.convert<typename Arg4>());
+		}
+
+		template<class T>
+		bool TypedPropertyDescriptor<T>::isWriteOnly() const
+		{
+			return getset->isWriteOnly();
+		}
+
+		template<class T>
+		void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const
+		{
+			value = getset->getValue(instance);
+		}
+
+		template<class T>
+		void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const
+		{
+			getset->setValue(instance, value.get<T>());
+		}
+
+		template<typename Class, typename ReturnType>
+		bool RefPropDescriptor<Class, ReturnType>::isWriteOnly() const
+		{
+			return getset->isWriteOnly();
+		}
+
+		template<typename Class, typename ReturnType>
+		void RefPropDescriptor<Class, ReturnType>::getVariant(const DescribedBase* instance, Value& value) const
+		{
+			boost::shared_ptr<DescribedBase> sp = shared_from(getset->getValue(instance));
+			value = sp;
+		}
+
+		template<typename Class, typename ReturnType>
+		void RefPropDescriptor<Class, ReturnType>::setVariant(DescribedBase* instance, const Value& value) const
+		{
+			boost::shared_ptr<DescribedBase> sp = value.cast<boost::shared_ptr<DescribedBase> >();
+			setRefValue(instance, sp.get());
 		}
 
 		template<typename Class, typename ReturnType>

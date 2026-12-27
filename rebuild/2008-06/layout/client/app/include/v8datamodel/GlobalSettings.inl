@@ -8,6 +8,9 @@
 namespace RBX
 {
 	template<typename Class, const char* ClassName>
+	GlobalSettingsItem<Class, ClassName>* GlobalSettingsItem<Class, ClassName>::sing = NULL;
+
+	template<typename Class, const char* ClassName>
 	GlobalSettingsItem<Class, ClassName>::GlobalSettingsItem()
 	{
 		setName(ClassName);

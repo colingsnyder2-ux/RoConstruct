@@ -207,23 +207,6 @@ ADAPTER1(BrickColor)                // 00636740
 
 // 0042d3f0
 
-// 0059b650: Value::get<G3D::Color3>.
-
-namespace RBX {
-namespace Reflection {
-// 0059b650.
-template<>
-G3D::Color3 Value::get<G3D::Color3>() const
-{
-	if (isType<G3D::Color3>())
-		return boost::any_cast<const G3D::Color3&>(value);
-
-	Value copy(*this);
-	return copy.convert<G3D::Color3>();
-}
-}
-}
-
 template G3D::Vector3 boost::any_cast<G3D::Vector3>(const boost::any&);
 
 template RBX::Reflection::Value::Value(const float&);

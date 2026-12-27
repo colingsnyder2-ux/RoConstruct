@@ -270,17 +270,6 @@ namespace RBX
 		}
 	}
 
-	namespace Reflection
-	{
-		void RefPropertyDescriptor::setVariant(
-		    RBX::Reflection::DescribedBase* instance, const RBX::Reflection::Value& value) const
-		{
-			boost::shared_ptr<RBX::Reflection::DescribedBase> ref =
-			    value.get<boost::shared_ptr<RBX::Reflection::DescribedBase> >();
-			setRefValue(instance, ref.get());
-		}
-	}
-
 // INFERRED: 0x0069fd0e is an import thunk into rgmain.dll; Ogre::Renderable is a minimal declaration.
 
 	inline RBX::Primitive* Humanoid::getTorsoPrimitive() const
