@@ -1,11 +1,9 @@
-client_app_util_LinkerAliases.cpp.obj
 libraries_crt___ftol2_sse.cpp.obj
 client_app_util_StdOstreamInsert.cpp.obj
 client_win_CLuaHtmlView.cpp.obj
 client_app_humanoid_Freefall.cpp.obj
 client_network_Replicator.cpp.obj
 client_app_humanoid_Balancing.cpp.obj
-client_app_v8world_JointStageOnPrimitiveAdded.cpp.obj
 client_rendering_appdraw_AdornRbxGfxQuad.cpp.obj
 client_app_humanoid_Flying.cpp.obj
 client_app_v8tree_InstanceContainsSetParent.cpp.obj
@@ -64,7 +62,6 @@ client_rendering_g3d_glg3dcpp_GFont.cpp.obj
 client_rbxview_ViewNewPartMesh.cpp.obj
 client_app_util_RunStateOwner.cpp.obj
 client_rendering_g3d_glg3dcpp_Sky.cpp.obj
-client_rendering_g3d_g3dcpp_GImageFormats.cpp.obj
 client_win_DxUserInput.cpp.obj
 client_rendering_rbxogre_OgreVisualEngine.cpp.obj
 client_app_v8world_Contact.cpp.obj
@@ -308,7 +305,6 @@ client_rendering_g3d_g3dcpp_Color4.cpp.obj
 client_rendering_g3d_g3dcpp_Crypto.cpp.obj
 client_rendering_g3d_g3dcpp_FileUtils.cpp.obj
 client_rendering_g3d_g3dcpp_Format.cpp.obj
-client_rendering_g3d_g3dcpp_G3DVector3.cpp.obj
 client_rendering_g3d_g3dcpp_G3dmath.cpp.obj
 client_rendering_g3d_g3dcpp_GCamera.cpp.obj
 client_rendering_g3d_g3dcpp_GLight.cpp.obj
