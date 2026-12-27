@@ -2,6 +2,7 @@
 namespace G3D { class TextureManager; }
 #include "RbxGraphics/TextureProxyBase2008.h"
 #include "RenderLib/Material2008.h"
+#include "v8datamodel/BrickColor.h"
 // 2008-06 native RBX::ViewNew::MaterialFactory: destructor declaration only (inactive). Named *2008.h so it never
 // shadows the donor RbxView/MaterialFactory.h (a later source base).
 //   Evidence: new 0x10 before the ctor 004f0920(G3D::TextureManager*) in the ViewRbxGfx ctor (004d9ac1) and the ViewG3D
@@ -29,6 +30,17 @@ namespace RBX
 			// INFERRED: 004d9aa3 passes textureManager to constructor 004f0920.
 			MaterialFactory(G3D::TextureManager*);
 			~MaterialFactory();                                          // 004d7460
+			// INFERRED: 12-byte material-cache key used by the 2008 comparator.
+			struct Attributes
+			{
+				BrickColor color;
+				float transparency;
+				float reflectance;
+				bool operator<(const Attributes& other) const;
+			};
+			G3D::ReferenceCountedPointer<RenderBase::MaterialBase> getMegaMaterial(Attributes attributes); // 004f1a60
+			G3D::ReferenceCountedPointer<RenderBase::MaterialBase> getMaterial(Attributes attributes);     // 004f1c60
+			G3D::ReferenceCountedPointer<TextureProxyBase> getSurfacesTexture(G3D::Color3 tint);
 		};
 	}
 }
