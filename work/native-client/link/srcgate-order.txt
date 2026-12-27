@@ -12,11 +12,9 @@ client_rendering_appdraw_AdornRbxGfxExplosion.cpp.obj
 client_app_v8world_JointStageOnPrimitiveAdded.cpp.obj
 client_rendering_appdraw_AdornRbxGfxQuad.cpp.obj
 client_rendering_appdraw_AdornRbxGfxRay.cpp.obj
-client_app_humanoid_RunningBaseOnComputeForce.cpp.obj
+client_app_humanoid_Flying.cpp.obj
 client_app_v8datamodel_FactoryProductLocalBackpackItem.cpp.obj
 client_app_v8tree_InstanceContainsSetParent.cpp.obj
-client_app_v8kernel_SimBodyStep.cpp.obj
-client_app_v8kernel_SimBodyUpdate.cpp.obj
 client_app_v8datamodel_ICharacterSubjectStepGoalAndFocus.cpp.obj
 client_rendering_appdraw_TwoDManager.cpp.obj
 client_network_InterpolatingPhysicsReceiver.cpp.obj
@@ -243,7 +241,6 @@ client_app_v8datamodel_Flag.cpp.obj
 client_app_v8datamodel_Flagstand.cpp.obj
 client_app_v8datamodel_ForceField.cpp.obj
 client_app_v8datamodel_GameSettings.cpp.obj
-client_app_v8datamodel_ReflectionStaticInit.cpp.obj
 client_app_v8datamodel_GeometryService.cpp.obj
 client_app_v8datamodel_GlobalSettings.cpp.obj
 client_app_v8datamodel_Hopper.cpp.obj
@@ -275,7 +272,6 @@ client_app_v8datamodel_UserController.cpp.obj
 client_app_v8datamodel_ValueDouble.cpp.obj
 client_app_v8datamodel_Visit.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
-client_app_v8datamodel_WorldServiceFactories.cpp.obj
 client_app_util_Unidentified.cpp.obj
 client_app_v8kernel_Body.cpp.obj
 client_app_v8kernel_Cofm.cpp.obj
@@ -287,7 +283,6 @@ client_app_v8kernel_MaterialFactoryAttributes.cpp.obj
 client_app_v8kernel_Pair.cpp.obj
 client_app_v8kernel_Point.cpp.obj
 client_app_v8kernel_SimBody.cpp.obj
-client_app_v8kernel_LinkCtorDtor.cpp.obj
 libraries_boost_libs_signals_src_signal_base.cpp.obj
 client_win_CRenderSettings.cpp.obj
 client_app_v8tree_EnumProperty.cpp.obj
