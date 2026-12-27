@@ -1,11 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #undef _RELEASEASSERT
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Workspace.h"
-#include "v8world/SnapJoint.h"
-#include "v8world/WeldJoint.h"
-#include "v8world/MotorJoint.h"
+#include "util/Object.inl"
 
 namespace RBX
 {
@@ -205,13 +202,7 @@ namespace RBX
 	{
 		setName(sWeld);
 	} // 005e4810
-}
 
-template class RBX::FactoryProduct<class RBX::Snap, class RBX::JointInstance, RBX::sSnap>;
-template class RBX::FactoryProduct<class RBX::Rotate, class RBX::JointInstance, RBX::sRotate>;
-
-namespace RBX
-{
 	Snap::Snap(Joint* joint) : DescribedCreatable<Snap, JointInstance, sSnap>(joint)
 	{
 		setName(sSnap);
@@ -221,12 +212,6 @@ namespace RBX
 	{
 		setName(sSnap);
 	}
-
-	template<typename Class, typename DerivedClass, const char* ClassName>
-	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
-	{
-		return Creatable<Instance>::create<Class>();
-	}
 }
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Glue, RBX::JointInstance,
@@ -235,34 +220,24 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Glue, RBX::Join
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Weld, RBX::JointInstance,
     RBX::sWeld>::Creator::create() const;
 
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Snap, RBX::JointInstance,
+    RBX::sSnap>::Creator::create() const;
+
+template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Rotate, RBX::JointInstance,
+    RBX::sRotate>::Creator::create() const;
+
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateV, RBX::JointInstance,
     RBX::sRotateV>::Creator::create() const;
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateP, RBX::JointInstance,
     RBX::sRotateP>::Creator::create() const;
 
-namespace R = RBX::Reflection;
-
-namespace RBX
-{
-	template<class C, class D, const char* N>
-	const Name& FactoryProduct<C, D, N>::getClassName() const
-	{
-		return className();
-	}
-}
-
-extern "C" void _ReadWriteBarrier();
 const float toleranceBase = 1.0f;
 
 namespace RBX
 {
-	static __forceinline float& motor2008CurrentAngle(Joint* j) { return *reinterpret_cast<float*>(reinterpret_cast<char*>(j) + 0x8c); }
-	static __forceinline float& motor2008MaxVelocity(Joint* j)  { return *reinterpret_cast<float*>(reinterpret_cast<char*>(j) + 0x90); }
-	static __forceinline float& motor2008DesiredAngle(Joint* j) { return *reinterpret_cast<float*>(reinterpret_cast<char*>(j) + 0x94); }
-
-	float Motor::getCurrentAngle() const { return motor2008CurrentAngle(joint); }
-	float Motor::getDesiredAngle() const { return motor2008DesiredAngle(joint); }
+	float Motor::getCurrentAngle() const { return static_cast<const MotorJoint*>(joint)->getCurrentAngle(); }
+	float Motor::getDesiredAngle() const { return static_cast<MotorJoint*>(joint)->desiredAngle; }
 
 	static Reflection::PropDescriptor<Motor, float> prop_CurrentAngle("CurrentAngle", "Data", &Motor::getCurrentAngle,
 	    &Motor::setCurrentAngle, Reflection::PropertyDescriptor::STANDARD);
@@ -272,7 +247,7 @@ namespace RBX
 	void Motor::setCurrentAngle(float value)
 	{
 		MotorJoint* mj = static_cast<MotorJoint*>(joint);
-		if (value != motor2008CurrentAngle(joint))
+		if (value != static_cast<const MotorJoint*>(joint)->getCurrentAngle())
 		{
 			mj->setCurrentAngle(value);
 			raisePropertyChanged(prop_CurrentAngle);
@@ -281,12 +256,11 @@ namespace RBX
 
 	void Motor::setDesiredAngle(float value)
 	{
-		Joint* mj = joint;
-		float previous = motor2008DesiredAngle(mj);
-		_ReadWriteBarrier();
+		MotorJoint* mj = static_cast<MotorJoint*>(joint);
+		float previous = mj->desiredAngle;
 		if (value != previous && !(fabs(value - previous) <= (fabs(value) + toleranceBase) * toleranceScale))
 		{
-			motor2008DesiredAngle(mj) = value;
+			mj->desiredAngle = value;
 			raisePropertyChanged(prop_DesiredAngle);
 		}
 	}
@@ -298,13 +272,70 @@ static RBX::Reflection::PropDescriptor<RBX::Motor, float> prop_MaxVelocity("MaxV
 namespace RBX
 {
 	Motor::Motor(Joint* joint) : DescribedCreatable<Motor, JointInstance, sMotor>(joint) {}
-	float Motor::getMaxVelocity() const { return motor2008MaxVelocity(joint); }
+	float Motor::getMaxVelocity() const { return static_cast<MotorJoint*>(joint)->maxVelocity; }
 	void Motor::setMaxVelocity(float value)
 	{
 		if (value != getMaxVelocity())
 		{
-			motor2008MaxVelocity(joint) = value;
+			static_cast<MotorJoint*>(joint)->maxVelocity = value;
 			raisePropertyChanged(prop_MaxVelocity);
 		}
 	}
+
+	Glue::Glue(Joint* joint) : DescribedCreatable<Glue, JointInstance, sGlue>(joint) {}
+
+	Glue::Glue() : DescribedCreatable<Glue, JointInstance, sGlue>(new GlueJoint()) {}
+
+	Rotate::Rotate(Joint* joint) : DescribedCreatable<Rotate, JointInstance, sRotate>(joint) {}
+
+	Rotate::Rotate() : DescribedCreatable<Rotate, JointInstance, sRotate>(new RotateJoint()) {}
+
+	Motor::Motor() : DescribedCreatable<Motor, JointInstance, sMotor>(new MotorJoint())
+	{
+		setName(sMotor);
+	}
+
+	RotateV::RotateV(Joint* joint) : DescribedCreatable<RotateV, JointInstance, sRotateV>(joint) {}
+
+	RotateV::RotateV() : DescribedCreatable<RotateV, JointInstance, sRotateV>(static_cast<Joint*>(new RotateVJoint()))
+	{
+	}
+
+	RotateP::RotateP(Joint* joint) : DescribedCreatable<RotateP, JointInstance, sRotateP>(joint) {}
+
+	RotateP::RotateP() : DescribedCreatable<RotateP, JointInstance, sRotateP>(static_cast<Joint*>(new RotatePJoint()))
+	{
+	}
+}
+
+static RBX::Reflection::PropDescriptor<RBX::JointInstance, G3D::CoordinateFrame> prop_C1(
+    "C1", "Data", &RBX::JointInstance::getC1, &RBX::JointInstance::setC1, RBX::Reflection::PropertyDescriptor::STANDARD);
+static RBX::Reflection::PropDescriptor<RBX::JointInstance, G3D::CoordinateFrame> prop_C0(
+    "C0", "Data", &RBX::JointInstance::getC0, &RBX::JointInstance::setC0, RBX::Reflection::PropertyDescriptor::STANDARD);
+
+namespace RBX
+{
+	void JointInstance::setC0(const G3D::CoordinateFrame& value)
+	{
+		joint->setJointCoord(0, value);
+		raisePropertyChanged(prop_C0);
+	}
+
+	void JointInstance::setC1(const G3D::CoordinateFrame& value)
+	{
+		joint->setJointCoord(1, value);
+		raisePropertyChanged(prop_C1);
+	}
+
+	const G3D::CoordinateFrame& JointInstance::getC0() const
+	{
+		return joint->getJointCoord(0);
+	}
+
+	const G3D::CoordinateFrame& JointInstance::getC1() const
+	{
+		return joint->getJointCoord(1);
+	}
+
+	template RBX::DescribedCreatable<class RBX::Snap, class RBX::JointInstance, RBX::sSnap>::DescribedCreatable(Joint*);
 }

@@ -8963,7 +8963,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/JointInstance.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/I{headers}/variants/joints-native /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_n259_client_app_v8datamodel_JointInstance.cpp",
@@ -17952,22 +17952,6 @@
    "rebuild/2008-06/native-classes/RenderStatsItemPending2008.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/win/CRobloxDocMethods.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CRobloxDoc.cpp",
-   "rebuild/2008-06/native-classes/DocumentLDraw.cpp",
-   "rebuild/2008-06/native-classes/DocumentLoadFile.cpp",
-   "rebuild/2008-06/native-classes/DocumentLoadFromString.cpp",
-   "rebuild/2008-06/native-classes/DocumentExecute.cpp",
-   "rebuild/2008-06/native-classes/SaveToRobloxSubDialogs.cpp",
-   "rebuild/2008-06/native-classes/ActiveDocView.cpp",
-   "rebuild/2008-06/native-classes/ActiveDocViewRefresh.cpp",
-   "rebuild/2008-06/native-classes/ActiveDocumentData.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/win/CSelectionCaption.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
@@ -18266,24 +18250,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/script/SpCountedImplPdRotateMethods.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/TmplInst_004b2b80.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0063d1b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005d31b0.cpp",
-   "rebuild/2008-06/gated-sources/layout_ds_Glue.cpp",
-   "rebuild/2008-06/gated-sources/layout_n269_client_app_unclassified_Rotate.cpp",
-   "rebuild/2008-06/gated-sources/layout_n269_client_app_v8datamodel_MotorDefaultCtor.cpp",
-   "rebuild/2008-06/gated-sources/layout_n269_client_app_unclassified_RotateV.cpp",
-   "rebuild/2008-06/gated-sources/layout_n264_RotateP.cpp",
-   "rebuild/2008-06/native-classes/AutoJointFrames.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005e2420.cpp",
-   "rebuild/2008-06/native-classes/TwinInst_005e3e60.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/util/ExtentsExpress.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_unclassified_Exact_0060f9b0.cpp",
@@ -20388,6 +20354,22 @@
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Effect.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
+ },
+ "rebuild/2008-06/layout/client/win/CRobloxDoc.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/CRobloxDoc.cpp",
+   "rebuild/2008-06/native-classes/DocumentLDraw.cpp",
+   "rebuild/2008-06/native-classes/DocumentLoadFile.cpp",
+   "rebuild/2008-06/native-classes/DocumentLoadFromString.cpp",
+   "rebuild/2008-06/native-classes/DocumentExecute.cpp",
+   "rebuild/2008-06/native-classes/SaveToRobloxSubDialogs.cpp",
+   "rebuild/2008-06/native-classes/ActiveDocView.cpp",
+   "rebuild/2008-06/native-classes/ActiveDocViewRefresh.cpp",
+   "rebuild/2008-06/native-classes/ActiveDocumentData.cpp"
+  ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
