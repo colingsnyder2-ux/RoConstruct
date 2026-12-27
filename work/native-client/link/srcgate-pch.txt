@@ -3,7 +3,6 @@ MemberDescriptorContainer_declare.cpp
 CRobloxDocMethods.cpp
 PropertyGridItems2008.cpp
 RobloxView.cpp
-CRobloxViewDockingPane.cpp
 CRobloxTreeCtrl.cpp
 COutputView.cpp
 CInstanceExplorer.cpp
