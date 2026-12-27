@@ -1,8 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// INFERRED: this is std::_Tree::_Lrotate (red-black tree left rotation) from the MSVC 2008 STL.
-// INFERRED: fn_0054c630 is _Right, fn_00541da0 is _Left, fn_0054c640 is _Parent,
-// INFERRED: fn_00541d90 is _Isnil, and fn_005423f0 is _Root.
-// INFERRED: the disassembly pushes one stack argument for fn_0054c630 and fn_00541da0, so they
+// INFERRED: std::_Tree::_Lrotate (MSVC 2008). fn_0054c630 _Right, fn_00541da0 _Left, fn_0054c640 _Parent, fn_00541d90 _Isnil, fn_005423f0 _Root.
 
 extern "C" int* fn_0054c630(int node);
 
@@ -27,12 +24,7 @@ namespace Wml
 // INFERRED: both callees pop one stack arg at the call site (add esp,4), so they are declared with one cdecl arg.
 extern "C" int* fn_0054c630(int a1);
 
-// INFERRED: the target bytes use the unoptimized frame style (push ebp, local
-// copy of this at [ebp-4]), so optimization is turned off for this file with
-// #pragma optimize. The pragma is deliberately never restored, so the
-// compiler-generated scalar deleting destructor is emitted unoptimized too.
-// INFERRED: no native header for WmlConvexHull3 was shown, so a minimal
-// Triangle declaration is defined here.
+// INFERRED: unoptimized frames (push ebp, this at [ebp-4]), so optimization is off for the whole file and never restored (the deleting destructor is unoptimized too). INFERRED: minimal Triangle, no WmlConvexHull3 header.
 #pragma optimize("", off)
 
 namespace Wml

@@ -424,6 +424,8 @@ HRESULT validateWorkspaceSiteZone(const wchar_t* url, DWORD zone)
 #include "v8xml/SerializerV2.h"
 #include "tool/DecalTool.h"
 #include "v8datamodel/Stats.h"
+#include "v8datamodel/PhysicsService.h"
+#include "v8datamodel/JointsService.h"
 
 namespace RBX
 {
@@ -1143,3 +1145,12 @@ void RBX::Workspace::update()
 {
 	world->update();
 }
+
+namespace RBX
+{
+	extern template boost::shared_ptr<PhysicsService> Creatable<Instance>::create<PhysicsService>();
+
+	template JointsService* ServiceProvider::create<JointsService>() const;
+	template PhysicsService* ServiceProvider::create<PhysicsService>() const;
+}
+template class boost::shared_ptr<RBX::JointsService>;

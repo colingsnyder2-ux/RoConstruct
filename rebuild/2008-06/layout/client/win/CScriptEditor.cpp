@@ -523,10 +523,7 @@ inline CNullDoc::CNullDoc() {}
 // deleting destructor 004646f0 are emitted with the vtable.
 IMPLEMENT_DYNCREATE(CScriptDoc, CNullDoc)
 
-// INFERRED: the real class names are unknown. Node stands for the polymorphic
-// base (type descriptor 0x92907c) and Target for the type searched for
-// (type descriptor 0x92e15c).
-// INFERRED: the parent pointer sits at +0x104.
+// INFERRED: Node is the polymorphic base (TD 0x92907c), Target the searched type (TD 0x92e15c), parent pointer at +0x104.
 struct Node
 {
 	virtual ~Node() {}

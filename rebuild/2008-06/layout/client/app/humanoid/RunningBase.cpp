@@ -1,11 +1,29 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#define NATIVE_PRIMITIVE_NATIVE_BODY
+#include "v8kernel/Body2008.h"
 #include "humanoid/HumanoidStates1.h"
+#include "v8world/Primitive2008.h"
 #include "humanoid/Humanoid2008.h"
 
 namespace RBX
 {
 	namespace HUMAN
 	{
+		G3D::Vector3 maxMoveAcceleration();
+		G3D::Vector3 minMoveAcceleration();
+		float kRunBaseTurnTorqueScale = 7500.0f;
+
+		static __forceinline G3D::Vector3 clampMove(const G3D::Vector3& low, const G3D::Vector3& high, const G3D::Vector3& value)
+		{
+			return value.clamp(low, high);
+		}
+
+		static __forceinline void accumulateReaction(SimBody* simBody, const G3D::Vector3& force, const G3D::Vector3& position)
+		{
+			if (simBody)
+				simBody->accumulateForce(force, position);
+		}
+
 		RunningBase::RunningBase(Humanoid* humanoid)
 		    : Balancing(humanoid, 300.0f, 50.0f),
 		      floorVelocity(0.0f, 0.0f, 0.0f),
@@ -23,11 +41,83 @@ namespace RBX
 		{
 			return desiredYRotation;
 		}
+
+		void RunningBase::onComputeForce(float dt)
+		{
+			Balancing::onComputeForce(dt);
+			Body* torso = getHumanoid()->getTorsoBody();
+			if (!torso)
+				return;
+			Body* root = getHumanoid()->getRootBody();
+			if (!root)
+				return;
+			const Velocity& vel = root->getVelocity();
+			float walkRotation = getHumanoid()->getWalkRotationalVelocity();
+			float turnTorque =
+			    ((walkRotation * 4.0f + desiredYRotation) + floorRotationalVelocity - vel.rotational.y) *
+			    root->getBranchIBodyV3().y * kRunBaseTurnTorqueScale;
+			turnTorque -= root->getBranchTorque().y;
+			float maxTorque = root->getBranchIBodyV3().y * 160000.0f;
+			turnTorque = G3D::clamp(turnTorque, -maxTorque, maxTorque);
+			root->accumulateTorque(G3D::Vector3(0, turnTorque, 0));
+			Primitive* floor = getFloorPrimitive();
+			float moveMass;
+			if (!floor)
+				moveMass = root->getBranchMass();
+			else
+			{
+				float floorMass = floor->getBody()->getRoot()->getBranchMass();
+				moveMass = std::min(root->getBranchMass(), floorMass);
+				if (desiredAltitude != 0.0f)
+				{
+					const G3D::CoordinateFrame& torsoFrame = torso->getCoordinateFrame();
+					const Velocity& rootVelocity = root->getVelocity();
+					float altitudeAcceleration =
+					    (desiredAltitude - torsoFrame.translation.y) * 10000.0f - rootVelocity.linear.y * 1250.0f;
+					if (altitudeAcceleration > 0.0f)
+					{
+						const float currentAcceleration = root->getBranchForce().y / root->getBranchMass();
+						if (currentAcceleration < altitudeAcceleration)
+						{
+							float upwardForce =
+							    std::min(altitudeAcceleration - currentAcceleration, maxMoveAcceleration().y) *
+							    moveMass;
+							root->accumulateForceAtBranchCofm(G3D::Vector3(0, upwardForce, 0));
+							SimBody* floorSimBody = floor->getBody()->getRootSimBody();
+							accumulateReaction(floorSimBody, G3D::Vector3(0, -upwardForce, 0), floorTouchInWorld);
+						}
+					}
+				}
+			}
+			float desiredX = desiredVelocity.x + floorVelocity.x;
+			float desiredZ = desiredVelocity.z + floorVelocity.z;
+			const Velocity& branchVelocity = root->getBranchVelocity();
+			G3D::Vector3 currentAcceleration = root->getBranchForce() / root->getBranchMass();
+			float accelX = (desiredX - branchVelocity.linear.x) * 1250.0f;
+			float accelY = desiredVelocity.y > 0.0f ? (desiredVelocity.y - branchVelocity.linear.y) * 1250.0f
+			                                        : currentAcceleration.y;
+			float accelZ = (desiredZ - branchVelocity.linear.z) * 1250.0f;
+			G3D::Vector3 limitedAcceleration = clampMove(minMoveAcceleration(), maxMoveAcceleration(),
+			    G3D::Vector3(accelX, accelY, accelZ) - currentAcceleration);
+			{
+				G3D::Vector3 force = limitedAcceleration * moveMass;
+				if (floor)
+				{
+					float friction = floor->getFriction();
+					if (friction < 0.3f)
+					{
+						float scale = friction * friction;
+						force.x *= scale;
+						force.z *= scale;
+					}
+				}
+				root->accumulateForceAtBranchCofm(force);
+				if (floor)
+				{
+					SimBody* floorSimBody = floor->getBody()->getRootSimBody();
+					accumulateReaction(floorSimBody, -force, floorTouchInWorld);
+				}
+			}
+		}
 	}
 }
-
-#define NATIVE_HUMANOID_UNIT_CONNECTOR
-
-// 0066e6a0
-
-		// 00666550

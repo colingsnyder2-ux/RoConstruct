@@ -23,11 +23,7 @@ namespace RBX
 
 // INFERRED: base ctor takes only ecx (original does not set edx), so declare a one-arg __fastcall.
 
-// INFERRED: the header path is a guess, since no class header excerpt was provided.
-// INFERRED: the compiler error shows sScript is declared as an array in the header,
-// so the template argument is passed as the decayed pointer (sScript), not &sScript.
-// INFERRED: the body is empty. The vtable stores, the Described<Instance> classDescriptor call and the
-// FactoryProduct base constructor all come from the implicit constructor expansion.
+// INFERRED: header path; sScript is an array, so it is passed decayed (not &sScript); the empty body gets vtable stores, classDescriptor and FactoryProduct base from the implicit constructor.
 template<>
 RBX::DescribedCreatable<RBX::Script, RBX::Instance, RBX::sScript>::DescribedCreatable()
 {

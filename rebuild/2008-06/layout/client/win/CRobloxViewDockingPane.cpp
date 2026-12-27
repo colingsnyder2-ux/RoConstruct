@@ -76,15 +76,9 @@ namespace RBX
 			static_cast<CleanStage*>(getDownstream())->onEdgeAdded(edge);
 	}
 
-// INFERRED: no header for RBX::JointsService exists. The target is the compiler-generated
-// adjustor{16} thunk for the vector deleting destructor (sub ecx,16 ; jmp primary deleting dtor).
-// INFERRED: the real class hierarchy is unknown; only the 16-byte offset of the second
-// polymorphic base is taken from the thunk.
+// INFERRED: adjustor{16} thunk (sub ecx,16; jmp deleting dtor); no RBX::JointsService header, only the second base's 16-byte offset is from the thunk.
 
-	// Defining the constructor forces emission of the vtable, and with it the
-	// `vector deleting destructor'`adjustor{16}' thunk for the secondary base.
-	// dd: definition dropped, defined in DataModelInitialize.obj: JointsService::JointsService() {}
-	// dd: definition dropped, defined in DataModelInitialize.obj: JointsService::~JointsService() {}
+	// Defining the constructor emits the vtable and the adjustor{16} deleting-destructor thunk. JointsService() and ~JointsService() are defined in DataModelInitialize.obj.
 } // namespace RBX
 
 typedef boost::shared_ptr<void> Pair;

@@ -5260,7 +5260,7 @@
  },
  "rebuild/2008-06/layout/client/app/humanoid/RunningBase.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -11951,20 +11951,6 @@
   "source": "rebuild/2008-06/native-classes/HttpWinHttp.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/WorldServiceFactories.cpp": {
-  "source": "rebuild/2008-06/native-classes/WorldServiceFactories.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 32,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/AuthoringSettings.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
@@ -13297,7 +13283,8 @@
    "rebuild/2008-06/native-classes/AppUnit5A0_2008Workspace.cpp",
    "rebuild/2008-06/native-classes/WorkspaceRecovery_005a05c0.cpp",
    "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n282_client_app_unclassified_OneBuildWorkspaceOnServiceProvider.cpp",
-   "rebuild/2008-06/gated-sources/layout_n256_client_app_v8datamodel_StatsCreateChildItems.cpp"
+   "rebuild/2008-06/gated-sources/layout_n256_client_app_v8datamodel_StatsCreateChildItems.cpp",
+   "rebuild/2008-06/native-classes/WorldServiceFactories.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8kernel/Kernel.cpp": {
@@ -13540,7 +13527,8 @@
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8kernel_Kernel.cpp",
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8kernel_kernelExtraA.cpp",
    "rebuild/2008-06/native-classes/KernelLeafGetters.cpp",
-   "rebuild/2008-06/native-classes/W5_od2.cpp"
+   "rebuild/2008-06/native-classes/W5_od2.cpp",
+   "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8kernel_kernelExtraB.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/SleepStage.cpp": {
@@ -17423,7 +17411,8 @@
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_ModelInstance__modelinstance__ModelInstance.cpp",
    "rebuild/2008-06/native-classes/AppUnit57C_2008ModelInstance.cpp",
    "rebuild/2008-06/native-classes/TmplInst_004149e0.cpp",
-   "rebuild/2008-06/native-classes/ModelSetFrontTool.cpp"
+   "rebuild/2008-06/native-classes/ModelSetFrontTool.cpp",
+   "rebuild/2008-06/native-classes/GeneratedInit_Reflection.cpp"
   ],
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
@@ -18994,12 +18983,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/humanoid/RunningBaseOnComputeForce.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n275_client_app_unclassified_RunningBaseForce2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/script/SpCountedImplPdRotateMethods.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/TmplInst_004b2b80.cpp",
@@ -19277,72 +19260,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ReflectionStaticInit.cpp": {
-  "source": "rebuild/2008-06/native-classes/GeneratedInit_Reflection.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP: namespace-scope static initializers (family 1) so .CRT$XCU carries the original reflection/Name registrations, not exact",
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// Defined in ascending original address order (007f25e0 .. 007f8f70). Not emitted (blocked): 007f1c20 (ConnectionFailed signal),",
-     "// 007f3eb0/007f3ef0/007f4530 (ModelInstance move/MoveTo/GetMass: members not declared in ModelInstance.h), 007f8830 (Data/Value",
-     "// via 00637880), 007f5c30/007f5c40 (jmp thunks to 005c8aa0/005c8b00)."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// INFERRED: 007f25e0 builds G3D Vector3::inf (three inlined G3D::inf() calls share one function-local static, guard 0096f020)."
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// INFERRED: 007f2640 builds Vector3::nan the same way (guard 009735b0)."
-    ]
-   },
-   {
-    "line": 30,
-    "text": [
-     "// 007f3eb0 / 007f3ef0: ModelInstance 'move' / 'MoveTo' (target 00608960 = PVInstance::moveToPoint(Vector3), N=1 from mangled $00), arg 'location'"
-    ]
-   },
-   {
-    "line": 34,
-    "text": [
-     "// 007f40e0: BoundFuncDesc N=0, \"GetCanRedo\", result Tuple (00589ed0)"
-    ]
-   },
-   {
-    "line": 37,
-    "text": [
-     "// 007f4530: ModelInstance 'GetMass' (target 00598cc0), mangled signature void()"
-    ]
-   },
-   {
-    "line": 40,
-    "text": [
-     "// 007f42d0 / 007f42f0 / 007f4310 / 007f8f70: Name::declare registrations (dictionary indices from the push operands)"
-    ]
-   },
-   {
-    "line": 45,
-    "text": [
-     "// 007f5c50 / 007f5c80: Stats::Item GetValueString (005c8e70) and GetValue (005c8e50)"
-    ]
-   },
-   {
-    "line": 49,
-    "text": [
-     "// 007f8f70: declare(\"utterance\", -1), result discarded"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/RocketTurn.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_0062e530.cpp",
   "build": {
@@ -19429,38 +19346,6 @@
    "rebuild/2008-06/native-classes/AutoRecover_004e7160.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_004e71c0.cpp"
   ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/app/v8kernel/LinkCtorDtor.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8kernel_kernelExtraB.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/app/v8kernel/SimBodyStep.cpp": {
-  "source": "rebuild/2008-06/native-classes/SimBodyFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// SimBodyFix2008: server-exact SimBody::step (src/2008-06/00658fb0.cpp, 100% masked, canonical mangling).",
-     "// Matrix3/Quaternion callees bridged U->V. Body stripped from layout SimBody.cpp (snapshot only).",
-     "// from server: 100% by coldek",
-     "// claudeSub 2026-10-28: normalize() member + linear ref local + 2 frame locals (fp:fast operand order follows local count)",
-     "// roc-cl: 21022",
-     "// roc-flags: /O2 /GS- /EHsc /MD /fp:fast"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8kernel/SimBodyUpdate.cpp": {
-  "source": "rebuild/2008-06/native-classes/SimBodyUpdateFix2008.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
@@ -21467,6 +21352,12 @@
   "source": "rebuild/2008-06/native-classes/UpdateLightFix2008.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/humanoid/Flying.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_n275_client_app_unclassified_RunningBaseForce2008.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/variants/kernel-stages"
   }
  }
 }

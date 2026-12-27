@@ -11,7 +11,4 @@ void* RBX::HUMAN::Dead::sub_00666da0(unsigned int flags)
 	return this;
 }
 
-// INFERRED: scalar deleting destructor of a class derived from HUMAN::HumanoidState
-// with two vtable pointers (offsets 0 and 4); operator delete is ??3@YAXPAX@Z.
-// The base destructor takes only ecx (this), so it is declared with a single
-// __fastcall parameter. This keeps the compiler from zeroing edx before the call.
+// INFERRED: scalar deleting destructor of a HumanoidState subclass (two vptrs, +0/+4); the base destructor takes only ecx, so it is __fastcall with one parameter (no edx zeroing).

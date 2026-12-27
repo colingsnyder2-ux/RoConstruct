@@ -152,13 +152,11 @@ namespace Ogre
 			const Vector3& e = extrude;
 			const Vector3& c0 = corners[0];
 			min = max = c0;
-			const Vector3& c0b = corners[0];
 			min.makeFloor(c0 + extrude);
 			max.makeCeil(c0 + extrude);
 			const Vector3& e2 = extrude;
 			for (size_t c = 1; c < 8; ++c)
 			{
-				const Vector3& cc = corners[c];
 				min.makeFloor(corners[c]);
 				max.makeCeil(corners[c]);
 				min.makeFloor(corners[c] + e);

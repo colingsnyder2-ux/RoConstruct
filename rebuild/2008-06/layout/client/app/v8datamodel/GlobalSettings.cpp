@@ -20,9 +20,7 @@ namespace RBX
 
 	ServiceProvider::ServiceProvider() {}
 
-// INFERRED: shared_ptr-style control block (vtable, use count, weak count, ptr) built from
-// the allocation size 0x14, the two counts set to 1, and the pointer taken from arg1.
-// INFERRED: arg2 is the empty Creatable<Instance>::Deleter, passed by value and unused here.
+// INFERRED: shared_ptr control block (0x14 bytes: vtable, both counts 1, ptr = arg1). INFERRED: arg2 is the unused Creatable<Instance>::Deleter.
 
 	// Template members util/Object.h only declares (the same definitions as Hopper.cpp / PhysicsService.cpp).
 

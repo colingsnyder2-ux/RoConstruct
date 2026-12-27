@@ -749,13 +749,9 @@ namespace Ogre
 	class Quaternion;
 }
 
-// INFERRED: the callee is Ogre::Quaternion::Quaternion(const Radian&, const Vector3&),
-// a __thiscall constructor that returns nothing the target uses. It is declared with the
-// fn_<addr> C-linkage convention.
+// INFERRED: callee is Ogre::Quaternion(const Radian&, const Vector3&), declared fn_<addr> C linkage.
 
-// INFERRED: the callee at 0x5428f0 carries the same mangled name as the target, so
-// it cannot be declared as a second SortedVertex constructor. It is declared here
-// as a C-linkage __fastcall helper, as the fixed naming convention requires.
+// INFERRED: callee 0x5428f0 has the same mangled name as this constructor, so it is declared as a __fastcall helper.
 extern "C" void __fastcall fn_005428f0(void* self, int unusedEdx);
 
 namespace Wml

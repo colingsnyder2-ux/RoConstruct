@@ -95,9 +95,7 @@ namespace RBX
 
 namespace RBX
 {
-	// INFERRED: codegen analog. The first point is the CoordinateFrame::pointToWorldSpace expression written out in a
-	// force-inlined helper (the extract's shape): with pointToWorldSpace for both points every x87 product loads its
-	// operands in the opposite order (GlueJointKernel.cpp PARKED note, insn 32).
+	// INFERRED: codegen analog: first point is pointToWorldSpace written out in a force-inlined helper (pointToWorldSpace for both reverses the x87 operand order).
 	__forceinline G3D::Vector3 gluePointWorld(const G3D::CoordinateFrame& f, const G3D::Vector3& v)
 	{
 		return G3D::Vector3(

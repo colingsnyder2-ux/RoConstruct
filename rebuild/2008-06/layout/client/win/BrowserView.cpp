@@ -330,10 +330,7 @@ void CBrowserView::OnBeforeNavigate2(
 	}
 }
 
-// INFERRED: the disassembly pushes four stack arguments (0, value, 0x6e, [0x96c268])
-// and ecx is only used as a scratch register to hold the global before pushing it.
-// So fn_004057f0 is declared as a plain __stdcall with 4 args, matching the
-// byte-exact analog, rather than as the __fastcall thiscall form the brief suggested.
+// INFERRED: four stack args (0, value, 0x6e, [0x96c268]), ecx is only scratch, so fn_004057f0 is __stdcall.
 extern "C" int __stdcall fn_004057f0(int a1, int a2, int a3, int a4);
 
 // INFERRED: unknown global dword at 0x96c268 (type guessed as int).

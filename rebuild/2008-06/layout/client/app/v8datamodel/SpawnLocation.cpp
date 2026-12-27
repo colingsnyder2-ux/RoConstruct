@@ -99,12 +99,9 @@ namespace RBX
 		raisePropertyChanged(prop_TeamColor);
 	}
 
-	// 005d1ec0
-	// directly (INFERRED: calls getTeamColor, which the original unit inlines; it is out of line here),
-	// NEAR MISS (190 B vs 222 B): identical instruction stream except that the original keeps a separate partial copy
-	// of the shared_ptr parameter release on the early-return path (laid out first, tail-merged at its lock xadd) where
-	// this build merges both exits. Rejected: early return + combined test; nested if with a named Humanoid*;
-	// positive if wrapping the body with an inner return. Parked.
+	// 005d1ec0 directly. INFERRED: calls getTeamColor, which the original inlines.
+	// NEAR MISS (190 B vs 222 B): the original keeps a separate copy of the shared_ptr release on the early-return path; this build merges both exits.
+	// Rejected: early return + combined test; nested if with a named Humanoid*; positive if with inner return. Parked.
 	void SpawnLocation::onEvent_spawnerTouched(boost::shared_ptr<Instance> other)
 	{
 		if (!allowTeamChangeOnTouch)

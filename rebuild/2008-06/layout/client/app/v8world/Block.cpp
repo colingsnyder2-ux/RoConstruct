@@ -352,9 +352,7 @@ namespace RBX
 	}
 }
 
-// INFERRED: the object layout is minimal. It has a vptr at +0 and an owned pointer at +0x1c (0x97d7a0 - 0x97d784).
-// INFERRED: 0x80b730 is the base-class vtable that the inlined ~BoundProp/~PropDescriptor chain stores.
-// INFERRED: a dynamic atexit destructor can't be written under its mangled name here, so it uses the fn_ convention.
+// INFERRED: minimal layout, vptr +0, owned pointer +0x1c; 0x80b730 is the base vtable stored by the inlined ~BoundProp; atexit destructor under the fn_ convention.
 struct PropObj
 {
 	void** vtbl;

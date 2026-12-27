@@ -467,22 +467,11 @@ namespace RBX
 		    getParent(), boost::bind(&Accoutrement::onEvent_RemovedBackend, this, _1), 10);
 	}
 
-// INFERRED: the target is a compiler-generated adjustor{68} thunk (sub ecx,0x44; jmp vector deleting dtor)
-// for a secondary-base vtable slot.
-// INFERRED: as in the same-shape twin, the thunk is produced by defining the
-// virtual destructor of Accoutrement out of line.
-// INFERRED: assumes the real header declares a virtual ~Accoutrement() that can be defined here.
+// INFERRED: compiler-generated adjustor{68} thunk for a secondary base; emitted by defining ~Accoutrement out of line (assumes the header declares it virtual).
 
-// INFERRED: the target is a compiler-generated adjustor thunk
-// (sub ecx,0xc4 ; jmp real vector-deleting dtor) for the secondary base at
-// offset 196 of RBX::Accoutrement. Defining the real class's virtual
-// destructor out of line makes the compiler emit the vtable and the thunk.
-// INFERRED: the header was not visible; I assumed it declares the destructor.
+// INFERRED: adjustor{196} thunk for a secondary base; emitted by defining the virtual ~Accoutrement out of line (assumes the header declares it).
 
-// INFERRED: the target is the compiler-generated adjustor{16} thunk
-// (this -= 16; jmp Accoutrement::`vector deleting destructor') for the
-// secondary-base vtable slot. Defining the real destructor out of line makes
-// the compiler emit the deleting-destructor and its adjustor thunk.
+// INFERRED: adjustor{16} thunk for a secondary base, emitted by the out-of-line ~Accoutrement.
 
 // INFERRED: getActiveDocDataModel (name for 004306c0 chosen from the function's behavior)
 

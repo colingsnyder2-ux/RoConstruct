@@ -484,22 +484,9 @@ template RBX::Reflection::SignalDesc<RBX::Instance,
 
 // INFERRED: the caller pushes four stack args and pops 0x10 afterwards, so the callee is plain cdecl.
 
-// INFERRED: the supplied __fastcall declaration for fn_005a0a90 does not fit the
-// disassembly. The caller pushes 4 stack arguments and pops them itself
-// (add esp, 0x10) without setting ecx, so this is declared as plain __cdecl.
+// INFERRED: fn_005a0a90 is __cdecl (four pushes, caller cleanup add esp, 0x10, no ecx).
 
-// INFERRED: the call site pushes four stack args and the caller cleans up
-// (add esp, 0x10 with no ecx setup), so this is declared __cdecl even though
-// the suggested declaration says __thiscall/__fastcall.
-
-// INFERRED: the disassembly pushes four stack args and the caller pops them
-// (add esp,0x10), with no ecx setup, so the callee is declared cdecl here,
-// as in the verified analog, rather than as the fastcall helper form.
-
-// INFERRED: fn_006a0920 is operator new(size_t); the disassembly pushes only the size.
-// INFERRED: fn_0062a360 is the out-of-line holder(const ValueType&) constructor (thiscall).
-// The constructor is declared as a real thiscall member and aliased to fn_0062a360 at link
-// time so no edx dummy load is emitted (original only sets ecx).
+// INFERRED: fn_006a0920 is operator new(size_t); fn_0062a360 is holder(const ValueType&), declared as a thiscall member and aliased at link time (no edx dummy load).
 
 #pragma comment(linker, "/alternatename:??0FuncHolder@@QAE@PBX@Z=@fn_0062a360@12")
 
@@ -546,14 +533,7 @@ RBX::Reflection::PropDescriptor<class RBX::Instance,
             __thiscall RBX::Instance::*)(void) const,
         int);
 
-// INFERRED: the header path "script/Script.h" is a guess.
-// The previous attempt used an explicit instantiation of the member template
-// constructor, which crashed the compiler (C1001). This version instead forces an
-// implicit instantiation by constructing the shared_ptr from a non-inlined helper.
-// The constructor builds the shared_count (call to 0x456410) and then runs the
-// enable_shared_from_this hookup (weak_this at Script+0xe4).
-// INFERRED: the out-of-line symbol is only emitted if the compiler does not inline
-// the constructor into the helper below; I have not confirmed that it stays out of line.
+// INFERRED: header path. Implicit instantiation through a non-inlined helper (explicit one crashes cl, C1001): shared_count 00456410, then weak_this at Script+0xe4. INFERRED: unconfirmed that it stays out of line.
 
 boost::shared_ptr<RBX::Script> Local_00456f10_make(RBX::Script* s)
 {

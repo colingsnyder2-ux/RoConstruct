@@ -6,6 +6,11 @@
 #include "v8kernel/Kernel2008.h"
 #include "v8kernel/KernelData2008.h"
 #include <vector>
+#include "v8kernel/Link.h"
+#include <map>
+#include "v8datamodel/BrickColor.h"
+#include "G3D/Color4.h"
+#include "util/GuidRegistry.h"
 
 namespace RBX
 {
@@ -413,4 +418,80 @@ void w5_use()
 {
 	std::vector<unsigned short> v;
 	v.push_back(1);
+}
+
+namespace RBX
+{
+	int Kernel::numKernels;
+
+	// 005fb650 (not exact: KernelData / CodeProfiler sizes)
+
+	Kernel::~Kernel()
+	{
+		--numKernels;
+		delete kernelData;
+	}
+
+	// through the native-flags line).
+	IStage::StageType Kernel::getStageType()
+	{
+		return KERNEL_STAGE;
+	}
+}
+
+#pragma float_control(precise, off, push)
+
+namespace RBX
+{
+	// 005989d0
+	void recoveredFrameMultiply(
+	    const G3D::CoordinateFrame& A, const G3D::CoordinateFrame& B, G3D::CoordinateFrame& out);
+#if defined(LINK_MATRIX3_GRANTS_MUL_ACCESS)
+#pragma float_control(precise, off, push)
+
+	void recoveredFrameMultiply(const G3D::CoordinateFrame& A, const G3D::CoordinateFrame& B, G3D::CoordinateFrame& out)
+	{
+		G3D::Matrix3::_mul(A.rotation, B.rotation, out.rotation);
+		out.translation = A.pointToWorldSpace(B.translation);
+	}
+
+#pragma float_control(pop)
+#endif
+}
+
+using namespace RBX;
+
+// 0047d410 (folded empty body)
+Link::~Link() {}
+
+// 00613d60
+
+#pragma float_control(pop)
+
+// INFERRED: Cache member names; member types evidenced by the constructor 004f1990
+// (two std::map<BrickColor::Number, Color4> at +0/+0x20, GuidRegistryMutex at +0x40) and operator new(0x4c).
+// INFERRED: free function name initialize (registry identity-unlock); stores the Cache at 00972880.
+
+namespace PlayerNativeMaterial
+{
+	namespace
+	{
+		struct Cache
+		{
+			std::map<RBX::BrickColor::Number, G3D::Color4> colors;
+			std::map<RBX::BrickColor::Number, G3D::Color4> specular;
+			RBX::GuidRegistryMutex mutex;
+			Cache();
+		};
+
+		// 004f1990
+		Cache::Cache() {}
+
+		Cache* cache;
+	}
+}
+
+inline void __cdecl initialize(void)
+{
+	PlayerNativeMaterial::cache = new PlayerNativeMaterial::Cache;
 }

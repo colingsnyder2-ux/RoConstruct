@@ -1068,9 +1068,7 @@ namespace RBX { extern const char sSnap[]; }
 #include "v8datamodel/Filters.h"
 #include <G3D/CollisionDetection.h>
 
-// INFERRED: the shared native util/SurfaceType.h currently stops at GLUE = 4 (proposal sent to its owner: add
-// computeSurfacesNeedAdorn 00599640 (cmp eax, 6 / 8 / 7 for ROTATE / ROTATE_P / ROTATE_V) and WorldJointRotate 00645e40.
-// Unit-local stand-ins at global scope: once RBX::ROTATE.. exist, lookup inside namespace RBX finds those first.
+// INFERRED: util/SurfaceType.h stops at GLUE = 4 (ROTATE.. proposed to its owner; computeSurfacesNeedAdorn 00599640 compares 6/8/7, also WorldJointRotate 00645e40). Unit-local stand-ins at global scope, so RBX:: ones win once added.
 namespace
 {
 	const RBX::SurfaceType ROTATE = static_cast<RBX::SurfaceType>(6);
@@ -1586,10 +1584,6 @@ namespace RBX
 }
 
 #undef _RELEASEASSERT
-
-// INFERRED: the shared native util/SurfaceType.h currently stops at GLUE = 4 (proposal sent to its owner: add
-// computeSurfacesNeedAdorn 00599640 (cmp eax, 6 / 8 / 7 for ROTATE / ROTATE_P / ROTATE_V) and WorldJointRotate 00645e40.
-// Unit-local stand-ins at global scope: once RBX::ROTATE.. exist, lookup inside namespace RBX
 
 namespace RBX
 {

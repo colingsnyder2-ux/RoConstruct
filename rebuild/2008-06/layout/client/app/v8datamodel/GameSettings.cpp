@@ -92,13 +92,7 @@ extern "C" void __cdecl fn_007fe600(void)
 	g_00977734.vtable = (void*)g_0080b730;
 }
 
-// INFERRED: the disassembly names GameSettings::GameSettings and shared_ptr<Script>
-// constructors, which look like identical-code-folded twins of the Team ones.
-// The real vendor body is the Creatable<Instance>::create<T>() template:
-//     return boost::shared_ptr<T>(new T(), Deleter());
-// I assume Team.h declares Creatable<Instance> with that template body, so an
-// explicit instantiation produces this function.
-// The headers were not visible, so this was not compiled or checked against the bytes.
+// INFERRED: ICF twins of the Team constructors in the disassembly; the body is Creatable<Instance>::create<T>() (assumed in Team.h). Not compiled or byte-checked.
 
 // INFERRED: object is a multi-vtable class (vtables at 0x00,0x10,0x14,0x20,0x24,0x44,0x64,0x84,0xa4,0xc4); this is a destructor-style vtable reset followed by a tail call to the base-class routine.
 

@@ -1,5 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8kernel/Body2008.h"
+#include "v8kernel/Constants.h"
+#include "util/Units.h"
 
 namespace RBX
 {
@@ -70,5 +72,48 @@ namespace RBX
 		updateIfDirty();
 		impulse += _impulse;
 		rotImpulse += (worldPos - pv.position.translation).cross(_impulse);
+	}
+
+	inline void Quaternion::normalize()
+	{
+		*this *= 1.0f / magnitude();
+	}
+
+	void SimBody::update()
+	{
+		const G3D::Vector3 cofmOffset = body->getCofmOffset();
+		pv = body->getPV().pvAtLocalOffset(cofmOffset);
+		qOrientation = Quaternion(pv.position.rotation);
+		qOrientation.normalize();
+		angMomentum = pv.velocity.rotational * body->getBranchIWorld();
+		massRecip = 1.0f / body->getBranchMass();
+		momentRecip = G3D::Vector3(1.0f, 1.0f, 1.0f) / Math::toDiagonal(body->getBranchIBody());
+		constantForceY = body->getBranchMass() * Units::kmsAccelerationToRbx(Constants::getKmsGravity()).y;
+		dirty = false;
+	}
+
+	void SimBody::step()
+	{
+		float dd1 = 0;
+		float dd2 = 0;
+		static G3D::Vector3 denormFix(9.9999997e-21f, 9.9999997e-21f, 9.9999997e-21f);
+		updateIfDirty();
+		angMomentum *= 0.99980003f;
+		angMomentum += rotImpulse + torque * dt;
+		pv.velocity.rotational = computeRotVel(pv.position.rotation, momentRecip, angMomentum) + denormFix;
+		Quaternion qDot(Quaternion(pv.velocity.rotational, 0) * qOrientation * 0.5f);
+		qOrientation += qDot * dt;
+		qOrientation.normalize();
+		qOrientation.toRotationMatrix(pv.position.rotation);
+		const float& dt = this->dt;
+		pv.velocity.linear += massRecip * (impulse + force * dt);
+		pv.position.translation += pv.velocity.linear * dt;
+		force = G3D::Vector3(0, constantForceY, 0);
+		torque = G3D::Vector3(0, 0, 0);
+		impulse = G3D::Vector3(0, 0, 0);
+		rotImpulse = G3D::Vector3(0, 0, 0);
+		angMomentum += denormFix;
+		G3D::Vector3& lin = pv.velocity.linear;
+		lin += denormFix;
 	}
 }

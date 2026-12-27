@@ -427,9 +427,7 @@ namespace RBX
 
 namespace RBX
 {
-	// INFERRED: file-local helper (no code of its own). The 2008 awake test of the assembly reached through the clump
-	// (+0x24) and its SleepInfo (+0x18): NULL -> not awake, then state AWAKE 3, RECURSIVE_WAKE_PENDING 1 or WAKE_PENDING 2
-	// in that order (005e74e3..005e74fc, the same order as the SleepStage isMoving inline of 0064bc60).
+	// INFERRED: file-local helper. Awake test of the assembly via the clump (+0x24) and SleepInfo (+0x18): AWAKE 3, RECURSIVE_WAKE_PENDING 1, WAKE_PENDING 2 in that order (005e74e3, same as 0064bc60).
 	static inline bool clumpIsMoving(Clump* clump)
 	{
 		int state = AssemblyLayout::getSleepStatus(reinterpret_cast<AssemblyLayout::ClumpFields*>(clump)->assembly);
@@ -456,14 +454,8 @@ namespace RBX
 			unknown0x14 = value;
 	}
 
-	// 005e7470 (declared INFERRED in Primitive2008.h, callers TreeStage 00669b83 /
-	// 00669b9a): the depth of the primitive's body (+0xa0) in its body tree. The first level is inline (body parent
-	// +0x14); the parent's depth comes from the recursive Body body 005e7370 (Body2008.h getDepth, plus one).
-	// NEAR MISS (same 26 bytes, register choice only: the target keeps the body in ecx). A scratch build with the
-	// Body2008.h proposal (getDepth defined inline in the class, `parent ? parent->getDepth() + 1 : 1`) and
-	// this body as `return body->getDepth();` is byte-identical: the 2008 Body getDepth is a header inline whose
-	// out-of-line COMDAT copy is 005e7370. Rejected here: explicit parent test (eax/ecx swap), double getParent(),
-	// local reassignment (all the same swap).
+	// 005e7470 (INFERRED name, Primitive2008.h; callers 00669b83 / 00669b9a): depth of the body (+0xa0) in its body tree, parent +0x14 inline, rest via Body getDepth 005e7370.
+	// NEAR MISS (26 B, register choice only). Byte-identical if Body2008.h defines getDepth inline.
 	int Primitive::getBodyDepth() const
 	{
 		const Body* parent = body->getParent();
@@ -609,9 +601,7 @@ namespace RBX
 		return body->getPV().position;
 	}
 
-	// two getCoordinateFrame inlines (updatePV 00599360 twice), geometry (+0x9c) slot 5 getCenterToCorner, expand(0.01f
-	// 0082748c). NEAR MISS (197 B, same size): only the x87 operand order of the three c + r adds differs (target x: r + c,
-	// y/z: c + r); writing r + c, a named corner local, or a file-local helper did not change it.
+	// 0.01f 0082748c. NEAR MISS (197 B, same size): only the x87 operand order of the three c + r adds differs (target x: r + c, y/z: c + r).
 	Extents Primitive::computeFuzzyExtents() const
 	{
 		const G3D::Matrix3& rotation = body->getCoordinateFrame().rotation;

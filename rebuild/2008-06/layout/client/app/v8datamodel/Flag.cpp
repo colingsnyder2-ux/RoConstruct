@@ -122,9 +122,7 @@ namespace RBX
 	}
 }
 
-// INFERRED: BoundProp<TextureId,1> object at 0x97bf20 (vptr at +0, owned pointer at +0x18);
-// the dtor deletes the pointer and resets the vptr to the base vtable at 0x80b730.
-// INFERRED: globals are modelled as raw extern slots because no native header declares the object.
+// INFERRED: BoundProp<TextureId,1> at 0x97bf20 (vptr +0, owned pointer +0x18), reset to vtable 0x80b730; raw extern slots, no header declares it.
 
 extern void* g_0097bf20;
 extern void* g_0097bf38;

@@ -49,10 +49,6 @@ namespace RBX
 	{
 	public:
 		Ogre::SceneManager* sceneManager() { return *(Ogre::SceneManager**)((char*)this + 4); }
-
-		Ogre::Camera* camera() { return *(Ogre::Camera**)((char*)this + 8); }
-
-		void* renderContext() { return (char*)this + 0x18; }
 	};
 
 	std::string nativeResolveFile(const char*);
@@ -187,26 +183,24 @@ class AdornMeshCache
 		if (mesh.isNull())
 		{
 			Ogre::ManualObject* object = emitUnitSphere(
-			    (*(Ogre::SceneManager**)((char*)(*(void**)((char*)this + 4)) + 4)), "sph" + uniqueName(), quadric);
+			    sceneManager(), "sph" + uniqueName(), quadric);
 			for (; section < (int)object->getNumSections(); ++section)
-				object->setMaterialName(section, (*(Ogre::MaterialPtr*)((char*)this + 0x24))->getName());
-			const unsigned int meshCounter = *(unsigned int*)((char*)this + 0x94);
-			mesh = object->convertToMesh((*(Ogre::SceneManager**)((char*)(*(void**)((char*)this + 4)) + 4))->getName() +
-			                                 "smsh" + Ogre::StringConverter::toString(meshCounter),
+				object->setMaterialName(section, textureMaterial->getName());
+			mesh = object->convertToMesh(sceneManager()->getName() +
+			                                 "smsh" + Ogre::StringConverter::toString(meshes.size()),
 			    Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
-			(*(AdornMeshCache*)((char*)this + 0x78))[key] = mesh;
+			reinterpret_cast<AdornMeshCache&>(meshes)[key] = mesh;
 			Ogre::Mesh* sphereMesh = mesh.getPointer();
 			float radius = sphereMesh->getBoundingSphereRadius();
 			Ogre::Sphere parameter(sphereMesh->getBounds().getCenter(), radius);
 			for (int i = 0; i < mesh->getNumSubMeshes(); ++i)
 			{
-				(*(Ogre::RbxSceneNode**)((char*)this + 0x34))
-				    ->setSphere((unsigned long)mesh->getSubMesh((unsigned short)i), parameter);
+				renderNode->setSphere((unsigned long)mesh->getSubMesh((unsigned short)i), parameter);
 			}
 		}
 		Ogre::Matrix4 world;
 		localMatrix(world, Ogre::Vector3(value.center.x, value.center.y, value.center.z),
 		    Ogre::Vector3(value.radius, value.radius, value.radius), Ogre::Quaternion(1, 0, 0, 0));
-		drawMesh(mesh, world, *(Ogre::MaterialPtr*)((char*)this + 0x24));
+		drawMesh(mesh, world, textureMaterial);
 	}
 }
