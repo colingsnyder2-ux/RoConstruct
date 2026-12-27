@@ -91,6 +91,7 @@ public:
 private:
     void predelete();   // 0055b060 ?predelete@Instance@RBX@@AAEXXZ (private, registry symbol)
     static void predelete(Instance*);   // INFERRED: 0055b770 (Deleter::operator() calls it; 2008 mangling CAXPAV12@@Z = private static)
+    template<class T> friend class Creatable;   // INFERRED: Creatable<Instance>::Deleter 00405e30 calls the private predelete above
 public:
     // 00423700; name provisional
     bool canAcceptChildren(std::vector<boost::shared_ptr<Instance> >::const_iterator,

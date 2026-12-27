@@ -54,10 +54,12 @@ namespace RBX
 		double unknown0x410, unknown0x418, unknown0x420;
 		// INFERRED: 005a00f0/005a0100/005a0110 read these three fields at +0x410/+0x418/+0x420;
 		// 005a0120 adds all three in the same order. Placeholder names (identity tier), bodies byte-proved.
-		double getUnknown0x410() const;                 // 005a00f0
-		double getUnknown0x418() const;                 // 005a0100
-		double getUnknown0x420() const;                 // 005a0110
-		double getUnknownSum() const;                   // 005a0120
+	public:
+		double getSyncHttpGetTime() const { return unknown0x410; }   // 005a00f0
+		double getXmlLoadTime() const { return unknown0x418; }       // 005a0100
+		double getJoinAllTime() const { return unknown0x420; }       // 005a0110
+		double getTotalLoadTime() const { return unknown0x420 + unknown0x418 + unknown0x410; } // 005a0120
+	private:
 		// INFERRED (analog name; registry placeholder func_005a5710, 369 B): called first by setImageServerView 005a5890
 		// and render3dAdorn 005a59e0; keeps currentCamera (+0x3fc) a descendant, else finds/creates a Camera child
 		// and calls setCamera 005a5200 (the donor getCamera body).

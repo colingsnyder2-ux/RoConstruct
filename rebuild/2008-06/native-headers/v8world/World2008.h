@@ -183,6 +183,7 @@ namespace RBX
 		// definition in native-classes/AppUnit5E8_2008World.cpp and the donor v8world/World.h (callers Humanoid /
 		// BodyMover::onAncestorChanged 005db560 / 006308f0 use it with Kernel::insert/removeConnector2ndPass).
 		Kernel& getKernel();
+		const Kernel& getKernel() const;
 		// 005e9230 (11 bytes): contactManager (+0x84) -> ContactManager::onPrimitiveGeometryTypeChanged 0060d8e0 (tail jump);
 		// donor name (only caller the Primitive method 005e86f0, call at 005e874b).
 		void onPrimitiveGeometryTypeChanged(Primitive* p);
@@ -202,6 +203,7 @@ namespace RBX
 		void createJointsToWorld(const G3D::Array<Primitive*>& primitives);
 		void destroyJointsToWorld(const G3D::Array<Primitive*>& primitives);
 		SleepStage* getSleepStage();
+		const SleepStage* getSleepStage() const;
 		float step(float desiredInterval, unsigned int unused, bool moveBodiesTest);
 		void joinAll();
 #endif

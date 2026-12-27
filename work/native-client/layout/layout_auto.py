@@ -78,7 +78,7 @@ def apply(op):
     else:
         for f in op['files']:
             p = fp(f)
-            b = p.read_bytes().decode('latin-1'); nb = b
+            b = p.read_bytes().decode('latin-1'); nb = b if b.endswith('\n') else b + '\n'
             if '\r\n' in b: op = dict(op, pairs=[[o.replace('\r\n', '\n').replace('\n', '\r\n'), n.replace('\r\n', '\n').replace('\n', '\r\n')] for o, n in op['pairs']])
             for o, n in op['pairs']:
                 if o not in nb: print('AUTO subst matched nothing in', f, repr(o[:90]), flush=True)
@@ -134,6 +134,7 @@ def blamed_objs(tag, last):
     for l in bd.splitlines():
         f = l.split('\t')
         if len(f) > 3 and '.dll' not in l:
+            print('AUTO bdiff', l[:200], flush=True)
             sym = next((s for s in new if s.startswith(f[1][:60])), None)
             objs.add(f[3])
             if sym and sym in old:

@@ -162,6 +162,7 @@ namespace RBX
 		{
 			return worldIndex;
 		}
+		static Primitive* downstreamPrimitive(Joint* joint);  // 005e7490 (donor name): the joint's primitive whose body hangs below the other
 		const Guid& getGuid() const;                     // 005e7440 (`lea eax, [ecx + 8]`, out of line: called by
 		                                                 // lessAssembly 005e5f60 and biggerJointGuid 00668c60; donor name)
 		World* getWorld() const

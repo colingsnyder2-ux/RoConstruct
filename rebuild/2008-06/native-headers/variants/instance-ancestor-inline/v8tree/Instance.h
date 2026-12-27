@@ -152,6 +152,8 @@ public:
     Instance* findFirstChildByName(const std::string&) const;
     Instance* findFirstChildByClassName(std::string) const; // 0046ae30; name provisional.
 private:
+    static void predelete(Instance*);
+    template<class T> friend class Creatable;
     void readChild(const ::XmlElement*, IReferenceBinder&);
     void writeProperties(::XmlElement*) const;
 public:

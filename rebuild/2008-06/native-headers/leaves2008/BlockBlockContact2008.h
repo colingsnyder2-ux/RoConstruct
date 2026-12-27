@@ -101,6 +101,8 @@ namespace RBX
 		virtual ContactConnector* getConnector(int i);           // slot 9 (0060d590)
 
 	public:
+		static float contactPairHitRatio();              // 00606bc0
+		static float contactFeatureHitRatio();           // 00606bf0
 		BlockBlockContact(Primitive* p0, Primitive* p1);         // 0060d500
 		// implicit virtual destructor 0060d5a0 (??_G 0060d610), see above
 	};

@@ -44,7 +44,13 @@ namespace RBX
 		class Deleter
 		{
 		public:
-			void operator()(T*);
+			// Inline: every one of the 140 sp_counted_impl_pd<X*, Creatable<Instance>::Deleter> vtables in the exe points at
+			// dispose 0048ee50, which has this body inlined.
+			void operator()(T* object)
+			{
+				T::predelete(object);
+				delete object;
+			}
 		};
 
 	protected:

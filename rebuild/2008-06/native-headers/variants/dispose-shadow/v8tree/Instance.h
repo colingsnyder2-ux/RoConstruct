@@ -96,6 +96,7 @@ private:
     void predelete();   // 0055b060 ?predelete@Instance@RBX@@AAEXXZ (private, registry symbol)
 public:
     static void predelete(Instance*);
+    template<class T> friend class Creatable;
 private:   // INFERRED: 0055b770 (Deleter::operator() calls it; 2008 mangling CAXPAV12@@Z = private static)
 public:
     // 00423700; name provisional

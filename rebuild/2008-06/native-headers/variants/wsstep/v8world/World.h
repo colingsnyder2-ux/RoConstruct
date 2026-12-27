@@ -48,9 +48,10 @@ namespace RBX
 	class World : public Notifier<World, AutoJoin>, public Notifier<World, AutoDestroy>
 	{
 	private:
-		ContactManager* contactManager;
-		JointStage* jointStage;
-		char _pad2008[0x44]; // INFERRED: 2008 touch Array at World+0x8c (Workspace::step 005a26..), 0x44 bytes of unrecovered members before it
+		char unknown40[0x40];
+		float throttlePercentage;       // +0x80 (00574fd0)
+		ContactManager* contactManager; // +0x84
+		JointStage* jointStage;         // +0x88
 		G3D::Array<Primitive*> touch;
 		G3D::Array<Primitive*> touchOther;
 		bool canThrottle;
@@ -64,6 +65,7 @@ namespace RBX
 		int numContacts;
 		int numLinkCalls;
 		G3D::Array<Primitive*> tempPrimitives;
+		friend class WorkspaceStatsItem; // INFERRED: its constructor 005a5c90 reads the profilers below
 		boost::scoped_ptr<Profiling::CodeProfiler> profilingWorldStep;
 		boost::scoped_ptr<Profiling::CodeProfiler> profilingPreStep;
 		boost::scoped_ptr<Profiling::CodeProfiler> profilingAssemblyStep;
@@ -151,6 +153,7 @@ namespace RBX
 		void destroyJointsToWorld(const G3D::Array<Primitive*>&);
 		void insertJoint(Joint*);
 		void removeJoint(Joint*);
+		float getThrottlePercentage() const { return throttlePercentage; }   // INFERRED name: evaluate 'eThrottle' reads World +0x80 (00574fd0)
 		int getMetric(IWorldStage::MetricType) const;
 		int getNumBodies() const;
 		int getNumPoints() const;
