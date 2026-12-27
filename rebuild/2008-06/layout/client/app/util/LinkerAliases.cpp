@@ -1,8 +1,13 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+// Target of the aliases below whose code is only named by functions the linker drops: reaching it is an error.
+void roc_dead_trap()
+{
+	__debugbreak();
+}
+
 #pragma comment(linker, "/alternatename:??$singleton@VSoundId@Soundscape@RBX@@@Type@Reflection@RBX@@SAABV012@XZ=??$singleton@VContentId@RBX@@@Type@Reflection@RBX@@SAABV012@XZ")
 #pragma comment(linker, "/alternatename:??1LaneDummy@@QAE@XZ=?roc_dead_trap@@YAXXZ")
 #pragma comment(linker, "/alternatename:?g@LaneDummy@@QAEXXZ=?roc_dead_trap@@YAXXZ")
-#pragma comment(linker, "/alternatename:@fn_005444a0@16=??0?$_Vector_const_iterator@PAVChunk@RenderBase@RBX@@V?$allocator@PAVChunk@RenderBase@RBX@@@std@@@std@@QAE@PAPAVChunk@RenderBase@RBX@@PBV_Container_base_aux@1@@Z")
 #pragma comment(linker, "/alternatename:??0Tuple@Reflection@RBX@@QAE@I@Z=??0?$vector@VValue@Reflection@RBX@@V?$allocator@VValue@Reflection@RBX@@@std@@@std@@QAE@I@Z")
 #pragma comment(linker, "/alternatename:?LuaArguments@Lua@RBX@@YAPBDPAUlua_State@@H@Z=?tostringOrEmpty@Lua@RBX@@YAPBDPAUlua_State@@H@Z")
 #pragma comment(linker, "/alternatename:?askSetParent@Explosion@RBX@@EBE_NPBVInstance@2@@Z=?askAddChild@Accoutrement@RBX@@MBE_NPBVInstance@2@@Z")
@@ -103,8 +108,6 @@
 #pragma comment(linker, "/alternatename:__imp_??0String_00562670@@QAE@ABU0@@Z=__imp_??0?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@ABV01@@Z")
 #pragma comment(linker, "/alternatename:__imp_??1String_00562670@@QAE@XZ=__imp_??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ")
 #pragma comment(linker, "/alternatename:__imp_??1Text2@@QAE@XZ=__imp_??1?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@XZ")
-#pragma comment(linker, "/alternatename:_dz3t_004e80a0=?invoke@?$void_function_obj_invoker1@V?$bind_t@XV?$mf1@XVDecal@ViewNew@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVDecal@ViewNew@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@XV?$shared_ptr@VInstance@RBX@@@3@@function@detail@boost@@SAXAATfunction_buffer@234@V?$shared_ptr@VInstance@RBX@@@4@@Z")
-#pragma comment(linker, "/alternatename:_dz3t_004e8140=?invoke@?$void_function_obj_invoker1@V?$bind_t@XV?$mf1@XVDecal@ViewNew@RBX@@PBVPropertyDescriptor@Reflection@3@@_mfi@boost@@V?$list2@V?$value@PAVDecal@ViewNew@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@XPBVPropertyDescriptor@Reflection@RBX@@@function@detail@boost@@SAXAATfunction_buffer@234@PBVPropertyDescriptor@Reflection@RBX@@@Z")
 #pragma comment(linker, "/alternatename:_g@4=?findColor@LDraw2RobloxMapRoot@LDraw2Lua@RBX@@QAEPAVLDraw2RobloxColorMap@23@H@Z")
 #pragma comment(linker, "/alternatename:_stopgap_pbb_mesh_create=?create@?$MeshFactory@VPBBMesh@ViewNew@RBX@@$03@ViewNew@RBX@@SAPAVPBBMesh@23@ABVVector3@G3D@@VRenderSurfaceTypes@23@@Z")
 // bdiff bridge-missing-aliases-b.txt (includes SetParentFix2008 struct/class manglings).
@@ -200,4 +203,3 @@
 // bdiff aliases-b160.txt
 #pragma comment(linker, "/alternatename:?fire@?$SignalDescImpl@$02$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H0@Z@Reflection@RBX@@QAEXPAVSignalSource@23@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H1@Z=@fire3_004a0f00@72")
 // bdiff aliases-b169.txt
-

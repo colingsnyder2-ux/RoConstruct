@@ -28,6 +28,8 @@
 
 namespace RBX
 {
+	extern const char sInstance[] = "Instance";
+
 	Instance* Instance::findFirstChildByName(const std::string& findName) const
 	{
 		if (!children)
@@ -156,30 +158,7 @@ namespace RBX
 			child->raisePropertyChanged(propParent);
 		}
 	}
-}
 
-struct NativeSeatLayout
-{
-	static size_t partSize() { return sizeof(RBX::PartInstance); }
-};
-
-size_t nativeSeatInstanceSize()
-{
-	return sizeof(RBX::Instance);
-}
-
-size_t nativeSeatPartInstanceSize()
-{
-	return NativeSeatLayout::partSize();
-}
-
-size_t nativeSeatSize()
-{
-	return sizeof(RBX::Seat);
-}
-
-namespace RBX
-{
 	Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>)> Instance::event_childAdded(
 	    "ChildAdded", "child");
 	Reflection::SignalDesc<Instance, void(boost::shared_ptr<Instance>)> Instance::event_childRemoved(

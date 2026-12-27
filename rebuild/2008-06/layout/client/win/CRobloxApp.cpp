@@ -945,21 +945,6 @@ NativeClassRegistration::NativeClassRegistration()
 #include "ErrorUploaderState.h"
 #include "util/standardout.h"
 
-int nativeDHTMLWindowServiceSize()
-{
-	return sizeof(DHTMLWindowService);
-}
-
-int nativeDHTMLWindowServiceInstanceSize()
-{
-	return sizeof(RBX::Instance);
-}
-
-int nativeIDEDocManagerSize()
-{
-	return sizeof(CIDEDocManager);
-}
-
 IMPLEMENT_DYNAMIC(CRobloxDHtmlDialog, CDHtmlDialog)
 
 BEGIN_EVENTSINK_MAP(CRobloxDHtmlDialog, CDHtmlDialog)

@@ -15142,7 +15142,9 @@
  },
  "rebuild/2008-06/layout/client/app/util/LinkerAliases.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n268_client_app_util_AliasBridge_TEMP.cpp",
-  "build": {}
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/SpecData.cpp": {
   "build": {
@@ -18666,20 +18668,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/app/util/Unidentified.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_005ee120.cpp",
-   "rebuild/2008-06/native-classes/Inst_005ef120.cpp",
-   "rebuild/2008-06/gated-sources/dead_trap.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004db700.cpp",
-   "rebuild/2008-06/native-classes/DataGaps_Objects.cpp",
-   "rebuild/2008-06/gated-sources/layout_n252_client_templates_AddrRange_0054c000_0054dfff.cpp",
-   "rebuild/2008-06/native-classes/DataGaps_Scalars.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /IC:/Users/colin/RoConstruct/2008-06/src/Client/App/include"
-  }
- },
  "rebuild/2008-06/layout/client/rendering/rbxogre/AdornRbxGfxShapes.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/sparkle-quat-import /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
@@ -19079,15 +19067,6 @@
      "// so both bodies are emitted."
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/GlobalsNameConstantsAndStatics.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_n276_client_app_unclassified_OneBuildDataZero_dz8_noatl.cpp",
-   "rebuild/2008-06/native-classes/NativeClassNames.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ICharacterSubjectStepGoalAndFocus.cpp": {

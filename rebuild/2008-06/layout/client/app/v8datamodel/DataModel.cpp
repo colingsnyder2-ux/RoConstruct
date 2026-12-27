@@ -1065,7 +1065,7 @@ namespace RBX
 	extern bool distributedPhysics;
 }
 
-extern bool g_flag_00974e62; // INFERRED: draw simulation regions
+bool drawSimulationRegions = false; // 00974e62 (INFERRED name)
 
 namespace RBX
 {
@@ -1156,7 +1156,7 @@ namespace RBX
 					joints->render3dAdornItems(adorn);
 				if (!forceArrowCursor)
 					workspace->peekMouseCommand()->render3dAdorn(adorn);
-				if (distributedPhysics && g_flag_00974e62)
+				if (distributedPhysics && drawSimulationRegions)
 				{
 					Region2 region;
 					buildClientRegion(region);

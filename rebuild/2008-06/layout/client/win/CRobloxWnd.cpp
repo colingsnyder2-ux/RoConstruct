@@ -318,11 +318,11 @@ bool CRobloxWnd::tryPaint()
 	return drawn;
 }
 
-extern bool g_skipPaintCheck_0096df64;
+static bool parentInvalidated = false; // 0096df64 (INFERRED name)
 
 bool CRobloxWnd::repaintIfResized()
 {
-	if (!g_skipPaintCheck_0096df64)
+	if (!parentInvalidated)
 	{
 		bool needInvalidate = false;
 		{
@@ -352,13 +352,13 @@ bool CRobloxWnd::repaintIfResized()
 				p = CWnd::FromHandle(::GetParent(top->m_hWnd));
 			}
 			::InvalidateRgn(top->m_hWnd, NULL, FALSE);
-			g_skipPaintCheck_0096df64 = true;
+			parentInvalidated = true;
 			return false;
 		}
 	}
 	else
 	{
-		g_skipPaintCheck_0096df64 = false;
+		parentInvalidated = false;
 	}
 	draw(1);
 	return true;

@@ -457,7 +457,7 @@ public:
 void BrickMeshPlainRecovery::populate(const Vector3& size, RenderSurfaceTypes surfaces, RBX::BrickColor color)
 {
 	LevelRef level = new Level2008(RenderDevice::QUADS);
-	Mesh::Level* nativeLevel = level.getPointer();
+	Mesh::Level* meshLevel = level.getPointer();
 	levels.append(level);
 	Vector3 half = size * 0.5f;
 	float palette = static_cast<float>(color.getClosestPaletteIndex());
@@ -476,26 +476,26 @@ void BrickMeshPlainRecovery::populate(const Vector3& size, RenderSurfaceTypes su
 	unsigned copies[24];
 	for (int i = 0; i < 24; ++i)
 		copies[i] = Mesh::allocVertex(meshPositions[face[i]], (&meshPositions)[1][face[i]], uv, true);
-	nativeLevel->indexArray.append(copies[3], copies[2], copies[4], copies[7]);
-	nativeLevel->indexArray.append(copies[11], copies[10], copies[7], copies[6]);
-	nativeLevel->indexArray.append(copies[6], copies[5], copies[15], copies[14]);
-	nativeLevel->indexArray.append(copies[5], copies[4], copies[23], copies[22]);
-	nativeLevel->indexArray.append(copies[10], copies[9], copies[0], copies[3]);
-	nativeLevel->indexArray.append(copies[2], copies[1], copies[20], copies[23]);
-	nativeLevel->indexArray.append(copies[12], copies[15], copies[22], copies[21]);
-	nativeLevel->indexArray.append(copies[14], copies[13], copies[8], copies[11]);
-	nativeLevel->indexArray.append(copies[17], copies[16], copies[21], copies[20]);
-	nativeLevel->indexArray.append(copies[13], copies[12], copies[16], copies[19]);
-	nativeLevel->indexArray.append(copies[9], copies[8], copies[19], copies[18]);
-	nativeLevel->indexArray.append(copies[1], copies[0], copies[18], copies[17]);
-	nativeLevel->indexArray.append(copies[7], copies[10], copies[3], copies[3]);
-	nativeLevel->indexArray.append(copies[4], copies[2], copies[23], copies[23]);
-	nativeLevel->indexArray.append(copies[5], copies[22], copies[15], copies[15]);
-	nativeLevel->indexArray.append(copies[11], copies[6], copies[14], copies[14]);
-	nativeLevel->indexArray.append(copies[16], copies[12], copies[21], copies[21]);
-	nativeLevel->indexArray.append(copies[13], copies[19], copies[8], copies[8]);
-	nativeLevel->indexArray.append(copies[0], copies[9], copies[18], copies[18]);
-	nativeLevel->indexArray.append(copies[17], copies[20], copies[1], copies[1]);
+	meshLevel->indexArray.append(copies[3], copies[2], copies[4], copies[7]);
+	meshLevel->indexArray.append(copies[11], copies[10], copies[7], copies[6]);
+	meshLevel->indexArray.append(copies[6], copies[5], copies[15], copies[14]);
+	meshLevel->indexArray.append(copies[5], copies[4], copies[23], copies[22]);
+	meshLevel->indexArray.append(copies[10], copies[9], copies[0], copies[3]);
+	meshLevel->indexArray.append(copies[2], copies[1], copies[20], copies[23]);
+	meshLevel->indexArray.append(copies[12], copies[15], copies[22], copies[21]);
+	meshLevel->indexArray.append(copies[14], copies[13], copies[8], copies[11]);
+	meshLevel->indexArray.append(copies[17], copies[16], copies[21], copies[20]);
+	meshLevel->indexArray.append(copies[13], copies[12], copies[16], copies[19]);
+	meshLevel->indexArray.append(copies[9], copies[8], copies[19], copies[18]);
+	meshLevel->indexArray.append(copies[1], copies[0], copies[18], copies[17]);
+	meshLevel->indexArray.append(copies[7], copies[10], copies[3], copies[3]);
+	meshLevel->indexArray.append(copies[4], copies[2], copies[23], copies[23]);
+	meshLevel->indexArray.append(copies[5], copies[22], copies[15], copies[15]);
+	meshLevel->indexArray.append(copies[11], copies[6], copies[14], copies[14]);
+	meshLevel->indexArray.append(copies[16], copies[12], copies[21], copies[21]);
+	meshLevel->indexArray.append(copies[13], copies[19], copies[8], copies[8]);
+	meshLevel->indexArray.append(copies[0], copies[9], copies[18], copies[18]);
+	meshLevel->indexArray.append(copies[17], copies[20], copies[1], copies[1]);
 	Mesh::allocVertex(copies[3], 1);
 	Mesh::allocVertex(copies[2], 1);
 	Mesh::allocVertex(copies[4], 1);

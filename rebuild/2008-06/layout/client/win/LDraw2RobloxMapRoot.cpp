@@ -14,7 +14,7 @@ int RBX::LDraw2Lua::LDraw2RobloxMapRoot::mapColor(int a)
 	return 1;
 }
 
-static const char* nativeCString(const std::string& value)
+static const char* stringChars(const std::string& value)
 {
 	const char* (std::string::*method)() const = &std::string::c_str;
 	return (value.*method)();
@@ -65,7 +65,7 @@ namespace RBX
 					{
 						++found;
 						item->getValue(text);
-						ldraw = atoi(nativeCString(text));
+						ldraw = atoi(stringChars(text));
 					}
 					item = color->findFirstChildByTag(tag_roblox_code);
 					int roblox = -1;
@@ -73,7 +73,7 @@ namespace RBX
 					{
 						++found;
 						item->getValue(text);
-						roblox = atoi(nativeCString(text));
+						roblox = atoi(stringChars(text));
 					}
 					if (found == 2)
 					{

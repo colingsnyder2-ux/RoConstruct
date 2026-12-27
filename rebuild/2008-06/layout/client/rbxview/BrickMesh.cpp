@@ -3,8 +3,8 @@
 #include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
 #include "ViewNew/BrickMesh.h"
 
-// INFERRED: 0094065c is a second bevel switch set together with useBevels.
-extern "C" bool g_flag_0094065c;
+// 0094065c (INFERRED name): a second bevel switch set together with useBevels.
+bool bevelsRequested = true;
 
 namespace RBX
 {
@@ -15,7 +15,7 @@ namespace RBX
 		// 004d71a0 (INFERRED name)
 		void setUseBevels(bool value)
 		{
-			g_flag_0094065c = value;
+			bevelsRequested = value;
 			useBevels = value;
 		}
 	}

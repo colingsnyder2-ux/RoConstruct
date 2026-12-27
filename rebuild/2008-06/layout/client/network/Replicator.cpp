@@ -1183,7 +1183,7 @@ struct Argument
 	unsigned long extra;
 };
 
-extern unsigned char tag;
+unsigned char tag = 0;
 
 struct S
 {

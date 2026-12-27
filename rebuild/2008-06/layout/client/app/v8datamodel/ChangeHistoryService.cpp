@@ -669,7 +669,7 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::VelocityMotor, 
 
 namespace RBX
 {
-	extern char sChangeHistoryService[];
+	char sChangeHistoryService[] = "ChangeHistoryService";
 
 	static Reflection::BoundFuncDesc<ChangeHistoryService, void(bool), 1> desc_SetEnabled(
 	    &ChangeHistoryService::setEnabled, "SetEnabled", "state",

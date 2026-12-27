@@ -12,6 +12,8 @@
 
 namespace RBX
 {
+	extern const char sSelection[] = "Selection";
+
 	// 005670f0: find over filteredSelections (+0x15c) then vector<ISelectionBase*>::erase 00459830
 	void Selection::removeFilteredSelection(ISelectionBase* fs)
 	{

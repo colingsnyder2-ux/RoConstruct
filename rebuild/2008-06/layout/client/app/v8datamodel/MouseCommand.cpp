@@ -142,10 +142,6 @@ namespace RBX
 
 #pragma float_control(precise, on, push)
 
-// INFERRED: global holding pointer to declared Name (reference-like)
-extern const RBX::Name* g_0097d948;
-const RBX::Name* g_0097d948;
-
 namespace RBX
 {
 	ScriptMouseCommand::~ScriptMouseCommand()

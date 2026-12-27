@@ -9,6 +9,8 @@
 
 namespace RBX
 {
+	extern const char sRunService[] = "RunService";
+
 	boost::function0<void> background_function(
 	    const boost::function0<void>& threadfunc, const char* name, int priority);
 
