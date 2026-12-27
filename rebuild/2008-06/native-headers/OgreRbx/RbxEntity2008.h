@@ -48,6 +48,11 @@ namespace Ogre
 		void func_0067d3d0(); // INFERRED: clears inherited subentities; called at 00671fc0.
 		void setMesh(MeshPtr mesh); // INFERRED: 0067c520 assigns inherited Entity::mMesh.
 		RbxEntity();                            // 0067d1f0
+		// INFERRED: names. RenderScene::render 007ab0a0 is exact only when these fields go through inline accessors.
+		const AxisAlignedBox& getBounds() const { return mBounds; }
+		void setCameraNotified(bool notified) { mCameraNotified = notified; }
+		void setLodBudget(Real budget) { mLodBudget = budget; }
+		void setMinimumLod(int lod) { mMinimumLod = lod; }
 		virtual ~RbxEntity();                   // 0067d420
 		virtual void _notifyCurrentCamera(Camera* camera); // slot 24, 0067c570
 		virtual void _updateRenderQueue(RenderQueue* queue); // slot 28, 0067d010

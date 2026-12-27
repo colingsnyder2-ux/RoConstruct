@@ -211,6 +211,9 @@ namespace RBX
 				float mReflect;                                                          // +0x24
 				float mTransparent;                                                      // +0x28
 				Ogre::MaterialPtr ogreMaterial;                                          // +0x2c (size 0x38)
+			public:
+				Ogre::MaterialPtr& getOgreMaterial() { return ogreMaterial; }            // INFERRED: name (render 007ab0a0)
+			private:
 
 			public:
 				Level();                                                                 // 007ad1a0

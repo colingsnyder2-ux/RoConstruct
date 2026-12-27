@@ -32,6 +32,7 @@ namespace Ogre
 
 	public:
 		RbxSubMesh();                 // 00678470
+		const AxisAlignedBox& getBounds() const { return bounds; } // INFERRED: name; read by RenderScene::render 007ab0a0
 		~RbxSubMesh();                // 006824e0
 		void prepareEdges();          // 00682430; exact caller 00685a40 proves decorated identity
 	};

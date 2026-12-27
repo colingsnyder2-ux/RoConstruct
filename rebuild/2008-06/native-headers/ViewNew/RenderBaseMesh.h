@@ -179,6 +179,12 @@ namespace RBX
 			// native-classes/RenderBaseMeshAccessors.cpp.
 			const G3D::Vector3& getVertex(int index) const;                           // 007a9c90
 			const G3D::Vector3& getNormal(int index) const;                           // 007a9ce0
+			// INFERRED: names. RenderScene::render 007ab0a0 is exact only when these fields go through inline accessors.
+			const G3D::Array<LevelRef>& getLevels() const { return levels; }
+			int getLevelCount() const { return levels.size(); }
+			bool hasShadowSubMesh() const { return subMesh != 0; }
+			Ogre::RbxSubMesh* getShadowSubMesh() const { return subMesh; }
+			int getMeshKind() const { return meshKind; }
 		public:
 			void* sub_0054a9c0(unsigned int flags);   // INFERRED: 0054a9c0, placeholder name (identity tier), body byte-proved (Inferred_0054a9c0.cpp)
 		};

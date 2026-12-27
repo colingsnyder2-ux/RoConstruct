@@ -135,6 +135,10 @@ namespace Ogre
 		void setSubMesh(SubMesh* subMesh);                                   // 004208f0
 		SubMesh* getSubMesh(int lod);                                        // 006850d0
 		void setLod(int lod);                                                // 006850f0
+		// INFERRED: names. RenderScene::render 007ab0a0 is exact only when these fields go through inline accessors.
+		void setTransform(const Matrix4& transform) { mTransform = transform; }
+		void setShadowSubMesh(SubMesh* subMesh) { mShadowSubMesh = subMesh; }
+		void setCastShadows(bool castShadows) { mCastShadows = castShadows; }
 		SubMesh* getCoarsestSubMesh(void);                                   // 00685140
 
 	protected:
