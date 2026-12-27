@@ -12434,7 +12434,7 @@
  },
  "rebuild/2008-06/layout/client/win/CRobloxApp.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable /I{headers}/../../../tools/libs/scintilla-mfc-1.20"
   },
   "notes": [
    {
@@ -15001,44 +15001,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CMainFrameIcons.cpp": {
-  "build": {
-   "flags": "/Gy /O2 /GS- /EHsc /MD /arch:SSE2 /D_AFXDLL /D_XTP_STATICLINK /D_DLL /D_LIB /I{headers}/../native-classes/vendor/_patched/xtp-11.2.2-lib-imports /I{libs}/xtp-11.2.2 /I{libs}/xtp-11.2.2/Source /I{libs}/mfc-9.0/atlmfc/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Gy /O2 /GS- /EHsc /MD /arch:SSE2 /D_AFXDLL /D_XTP_STATICLINK /D_DLL /D_LIB /I{headers}/../native-classes/vendor/_patched/xtp-11.2.2-lib-imports /I{libs}/xtp-11.2.2 /I{libs}/xtp-11.2.2/Source /I{libs}/mfc-9.0/atlmfc/include",
-     "// 2008-06 native CMainFrame icon loading (byte-exact, all four): loadIcon 0042f0a0, SetIcon 0042f290, InitializeIcons 0042f380 and",
-     "// FUN_004334d0); the id/name tables are generated from the 2008-06 disassembly. INFERRED names as in the address table."
-    ]
-   },
-   {
-    "line": 11,
-    "text": [
-     "// Interface subset of native G3D/GImage.h and Color4uint8.h (as the mined unit roc_espeon_nativepngrowsource). Layout and ctor verified by 005105b0."
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// 0042f0a0 (body shape as the server-exact mined unit roc_espeon_nativepngrowsource, with RBXImage in place of ATL::CImage)"
-    ]
-   },
-   {
-    "line": 51,
-    "text": [
-     "// 0042f290 SetIcon, 0042f380 InitializeIcons, 0042f490 InitializeAllIcons: bodies as the server-exact mined unit roc_claudeM_55bb15a72a4fb4db"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/CMainFrameIcons.cpp",
-   "rebuild/2008-06/gated-sources/layout_n261_client_app_v8datamodel_AddrRange_00432000_00433fff.cpp",
-   "rebuild/2008-06/native-classes/CMainFrameColorSelection.cpp"
-  ]
- },
  "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/CommandBars/CXTPControl_GetDescription.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_0042e770.cpp",
   "build": {
@@ -15882,20 +15844,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/MouseCommandMethods.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AnalogConv_00615820.cpp",
-   "rebuild/2008-06/native-classes/MouseGetDecal.cpp",
-   "rebuild/2008-06/native-classes/MouseUnlocked.cpp",
-   "rebuild/2008-06/native-classes/MouseCommandCapture.cpp",
-   "rebuild/2008-06/native-classes/MouseCommandDistance.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_00771680.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_00767690.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/GModuleManager.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_ReferenceCount.cpp",
@@ -18877,25 +18825,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
- },
- "rebuild/2008-06/layout/client/win/CIDEDocManagerCtor.cpp": {
-  "source": "rebuild/2008-06/native-classes/AppLeaves2008IDEDocManagerCtor.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/scintilla-mfc-1.20"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/scintilla-mfc-1.20",
-     "// Inactive native 2008-06 CIDEDocManager constructor 00449910 (native-headers/AppLeaves2008/IDEDocManager2008.h):",
-     "// a separate unit because it needs the RUNTIME_CLASS getters of the IDE document, frame and view classes.",
-     "// Include order: Scintilla's Platform.h (class Font) before afxhtml.h pulls in comdef.h, whose Font smart pointer",
-     "// is __if_not_exists-guarded; CBrowserView.h (XTP, needs min/max and the MFC CCriticalSection) before the RBX",
-     "// headers."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/win/CObjectBrowserOnSize.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_004339d0.cpp",

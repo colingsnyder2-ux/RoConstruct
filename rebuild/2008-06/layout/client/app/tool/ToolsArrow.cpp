@@ -320,6 +320,29 @@ namespace RBX
 		return overInstance ? "DragCursor" : "ArrowCursor";
 	}
 
+	inline NormalId FaceInstance::getFace() const
+	{
+		return face;
+	}
+
+	Decal* MouseCommand::getDecal(PartInstance* part, const UIEvent& input)
+	{
+		int normal;
+		Surface* surface = getSurface(input, part, normal);
+		if (surface && part->children)
+		{
+			std::vector<boost::shared_ptr<Instance> >::const_iterator end = part->children->end();
+			std::vector<boost::shared_ptr<Instance> >::const_iterator it = part->children->begin();
+			for (; it != end; ++it)
+			{
+				Decal* decal = dynamic_cast<Decal*>(it->get());
+				if (decal && decal->getFace() == surface->getNormalId())
+					return decal;
+			}
+		}
+		return NULL;
+	}
+
 	void ArrowToolBase::onMouseIdle(const UIEvent& uiEvent)
 	{
 		overInstance = getUnlockedPart(uiEvent) != NULL;

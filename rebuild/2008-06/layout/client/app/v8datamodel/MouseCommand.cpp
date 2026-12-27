@@ -136,3 +136,32 @@ namespace RBX
 
 	G3D::Vector3 MouseCommand::ignoreVector3;
 }
+
+void RBX::MouseCommand::capture()
+{
+	capturedMouse = true;
+}
+
+namespace RBX
+{
+	UnlockedPartByLocalCharacter::UnlockedPartByLocalCharacter(Instance* root) : PartByLocalCharacter(root) {}
+
+	PartInstance* MouseCommand::getUnlockedPartByLocalCharacter(const UIEvent& event, G3D::Vector3& hitWorld)
+	{
+		UnlockedPartByLocalCharacter filter(workspace);
+		return getPart(event, &filter, hitWorld);
+	}
+
+	float MouseCommand::distanceFromCharacter(const G3D::Vector3& point) const
+	{
+		PartInstance* head = Humanoid::getLocalHeadFromContext(workspace);
+		if (head)
+			return (head->getCoordinateFrame().translation - point).magnitude();
+		return 0.0f;
+	}
+
+	bool MouseCommand::characterCanReach(const G3D::Vector3& point) const
+	{
+		return Humanoid::getLocalHeadFromContext(workspace) && distanceFromCharacter(point) < 60.0;
+	}
+}
