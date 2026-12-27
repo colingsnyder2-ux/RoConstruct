@@ -7,6 +7,5 @@ RobloxView.cpp
 CRobloxViewDockingPane.cpp
 CRobloxTreeCtrl.cpp
 COutputView.cpp
-CPropGridMethods.cpp
 CInstanceExplorer.cpp
 ObjectBrowser.cpp
