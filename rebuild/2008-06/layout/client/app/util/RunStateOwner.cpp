@@ -3,8 +3,6 @@
 #include "v8datamodel/DataModel.h"
 #include "AppUnit5F0_2008/RealTime2008.h"
 #include <boost/thread/xtime.hpp>
-#include "util/Object.inl"
-#include "v8tree/Service.inl"
 #include "reflection/signal.inl"
 
 namespace RBX
@@ -292,8 +290,6 @@ namespace RBX
 		template ClassDescriptor& Described<RunService, sRunService,
 		    FactoryProduct<RunService, Instance, sRunService> >::classDescriptor();
 	}
-
-	class DataModel;
 }
 
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::RunService, boost::shared_ptr<RBX::DataModel> >,

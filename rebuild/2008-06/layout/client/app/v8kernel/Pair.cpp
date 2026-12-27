@@ -1,6 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <G3D/AtomicInt32.h>
-#include <G3D/ReferenceCount.h>
 #include "v8world/GeoPair2008.h"
 
 namespace RBX

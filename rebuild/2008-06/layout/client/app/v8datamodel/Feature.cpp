@@ -18,15 +18,8 @@
 #include "util/Sound.h"
 #include "v8datamodel/Visit.h"
 #include "v8datamodel/GameSettings.h"
-#include "util/Object.h"
 #include "reflection/reflection.inl"
-#include "v8tree/Service.inl"
 #include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "AuthoringSettings.h"
-#include "v8datamodel/GlobalSettings.h"
-#include "util/Name.h"
-#include "v8datamodel/JointInstance.h"
 
 namespace RBX
 {

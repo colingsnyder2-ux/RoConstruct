@@ -2,7 +2,6 @@
 #include "v8world/ClumpStage2008.h"
 #include "v8world/Joints2008.h"
 #include "v8world/Primitive2008.h"
-#define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly (getCanSleep inline, onPrimitiveCanSleepChanged 005e6530)
 #include "v8world/SleepStage2008.h"
 #include "v8world/CleanStage2008.h"
 #include "v8world/JointStage2008.h"

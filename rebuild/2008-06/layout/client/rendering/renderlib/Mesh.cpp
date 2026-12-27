@@ -5,7 +5,6 @@
 #include <OgreStringConverter.h>
 #include "OgreRbx/GeometryCreate2008.h"
 #include "OgreRbx/RbxSubMesh2008.h"
-#include "ViewNew/RenderBaseMesh.h"
 #include "OgreRbx/VisualEngine2008.h"
 
 namespace RBX
@@ -295,8 +294,6 @@ namespace RBX
 			return mesh;
 		}
 
-		extern int levelsDestroyed; // original 009738a8; shared with Level destructor
-
 		void Mesh::updateGeometry(Ogre::GeometryBuilder* engine)
 		{
 			if (!varDirty)
@@ -320,7 +317,6 @@ namespace RBX
 			}
 		}
 
-		extern bool g3dVarDirty;
 		G3D::VAR Mesh::vertexVAR;
 		G3D::VAR Mesh::normalVAR;
 		G3D::VAR Mesh::texCoordVAR;
@@ -510,36 +506,6 @@ namespace Wml
 		return m_iLabel;
 	}
 }
-
-#pragma float_control(precise, on, push)
-extern "C" void(__cdecl* _imp___invalid_parameter_noinfo)();
-
-struct Element
-{
-	float x, y, z;
-};
-
-struct ElementVector
-{
-	char header[12]; // INFERRED: _Myfirst at +0xc per assembly
-	Element* _Myfirst;
-
-	unsigned int size() const;
-	Element& at(unsigned int _Pos);
-};
-
-Element& ElementVector::at(unsigned int _Pos)
-{
-	if (_Pos >= size())
-		_imp___invalid_parameter_noinfo();
-
-	do
-	{
-	} while (false);
-
-	return _Myfirst[_Pos];
-}
-#pragma float_control(pop)
 
 #pragma float_control(precise, on, push)
 

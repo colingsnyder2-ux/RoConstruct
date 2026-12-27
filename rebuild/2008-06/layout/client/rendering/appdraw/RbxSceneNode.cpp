@@ -137,12 +137,7 @@ namespace Ogre
 			delete i->second;
 		transforms.clear();
 	}
-}
 
-#undef OGRE_NONCLIENT_BUILD
-
-namespace Ogre
-{
 	// INFERRED: name and pointer type; original 00682150 erases from the sphere map.
 	bool eraseSphere(const void* key)
 	{

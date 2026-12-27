@@ -218,8 +218,6 @@ namespace RBX
 
 // For more information, see http://www.boost.org
 
-#define BOOST_SIGNALS_SOURCE
-
 namespace boost
 {
 	namespace BOOST_SIGNALS_NAMESPACE
@@ -328,11 +326,8 @@ namespace RBX
 				lua_settop(L, oldTop);
 			}
 		}
-	}
-}
 
-#include "reflection/type.h"
-namespace RBX { namespace Lua { FunctionRef::FunctionRef() : functionId(0) {} }
+  FunctionRef::FunctionRef() : functionId(0) {} }
 
 	namespace Reflection
 	{

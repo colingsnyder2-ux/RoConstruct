@@ -6,19 +6,6 @@
 #include "v8datamodel/Explosion.h"
 #include "v8datamodel/FlagStand.h"
 #include "v8datamodel/FlagStandService.h"
-#include "v8datamodel/ForceField.h"
-#include "v8datamodel/GeometryService.h"
-#include "v8datamodel/BodyMovers.h"
-#include "v8datamodel/Rocket.h"
-#include "v8datamodel/Value.h"
-#include "v8datamodel/DebrisService.h"
-#include "v8datamodel/Seat.h"
-#include "v8datamodel/Sparkles.h"
-#include "util/Object.h"
-#include <string>
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
-#include "v8datamodel/JointInstance.h"
 #include "reflection/reflection.inl"
 
 namespace RBX

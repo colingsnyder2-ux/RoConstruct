@@ -383,18 +383,6 @@ namespace RBX
 
 #ifdef PLAYER_HEADER_DECLARES_EVENT_CHATTED
 #include "v8datamodel/GameSettings.h"
-#include "util/standardout.h"
-#include <algorithm>
-#include <boost/bind.hpp>
-#include <vector>
-#include <string>
-#include <memory>
-#include <map>
-#include <set>
-#include <boost/shared_ptr.hpp>
-#include <boost/any.hpp>
-#include <boost/thread/once.hpp>
-#include <intrin.h>
 
 namespace RBX
 {

@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#undef _RELEASEASSERT
 #include "v8datamodel/PartInstance.h"
 #include <sys/stat.h>
 
@@ -80,12 +79,7 @@ namespace RBX
 		return inputType != Controller::NO_INPUT && inputType != Controller::CONSTANT_INPUT &&
 		       inputType != Controller::SIN_INPUT;
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	void Surface::flat()
 	{
 		if (partInstance->primitive.getSurfaceType(surfId) != NO_SURFACE)
@@ -98,12 +92,7 @@ namespace RBX
 		setParamA(SurfaceData::empty().paramA);
 		setParamB(SurfaceData::empty().paramB);
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	SurfaceType Surface::getSurfaceType() const
 	{
 		return partInstance->primitive.getSurfaceType(surfId);
@@ -217,14 +206,10 @@ namespace RBX
 		const SurfaceData& d = prim.getSurfaceData(id);
 		return d.paramB;
 	}
-}
 
-#undef _RELEASEASSERT
 // util/Controller.h is not included: v8datamodel/PartInstance.h already brings v8world/Controller.h (C2011 otherwise),
 // the same include set as SurfacePropDescriptor.cpp.
 
-namespace RBX
-{
 	template<NormalId face, typename Enum>
 	class SurfaceEnumPropDescriptor : public Reflection::EnumPropertyDescriptor
 	{
@@ -296,5 +281,3 @@ namespace RBX
 	    const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType),
 	    Reflection::PropertyDescriptor::Functionality);
 }
-
-#undef _RELEASEASSERT

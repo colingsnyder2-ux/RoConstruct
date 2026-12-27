@@ -1,12 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <new>
-#include <cstddef>
-#include <stddef.h>
-#include <stdlib.h>
 #include "AppUnit504/RenderEffects.h"
 #include <GLG3D/Draw.h>
-#include <GLG3D/GLCaps.h>
-#include <memory>
 
 namespace RBX
 {

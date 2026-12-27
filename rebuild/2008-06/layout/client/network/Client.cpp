@@ -221,15 +221,7 @@ namespace RBX
 
 			updateNetworkSimulator();
 		}
-	}
-}
 
-class XmlElement;
-
-namespace RBX
-{
-	namespace Network
-	{
 		XmlElement* Client::write()
 		{
 			return 0;

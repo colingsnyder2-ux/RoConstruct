@@ -8,7 +8,6 @@
 #define NATIVE_CLUMP_DECL
 #include "v8world/AssemblyLayout.h"
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}
-#define NATIVE_KERNEL_STAGE_NUMBERING
 
 namespace RBX
 {
@@ -72,12 +71,7 @@ namespace RBX
 	}
 
 	// 006699a0
-} // namespace RBX
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	IStage::StageType TreeStage::getStageType()
 	{
 		return TREE_STAGE;

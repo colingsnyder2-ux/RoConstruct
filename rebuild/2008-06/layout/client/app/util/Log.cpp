@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define _CRT_SECURE_NO_DEPRECATE
 #include <windows.h>
 #include "reflection/property.h"
 #include "leaves2008/Log2008.h"

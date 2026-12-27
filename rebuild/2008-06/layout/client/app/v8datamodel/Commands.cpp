@@ -10,8 +10,6 @@
 #include "Network/Players.h"
 #include "v8xml/SerializerV2.h"
 #include "v8world/ContactManager.h"
-#include "v8tree/Instance.h"
-#include "v8datamodel/PartInstance.h"
 
 RBX::StandardVerbs::~StandardVerbs() {}
 

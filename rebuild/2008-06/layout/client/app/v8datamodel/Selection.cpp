@@ -2,12 +2,10 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASEASSERT
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/BrickColor.h"
-#include "reflection/Metadata.h"
 #include "v8datamodel/ModelInstance.h"
 #include "script/Script.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "reflection/reflection.inl"
-#include "v8tree/Service.inl"
 #include "reflection/type.inl"
 
 namespace RBX

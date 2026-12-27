@@ -37,8 +37,6 @@ namespace RBX
 }
 
 #include "CPropGrid.h"
-#include "reflection/object.h"
-#include <vector>
 
 namespace RBX
 {
@@ -64,9 +62,6 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		class ClassDescriptor;
-		class PropertyDescriptor;
-
 		long propertyRegistryOnce;     // 00971004
 		static long classRegistryOnce; // 00974cb4
 

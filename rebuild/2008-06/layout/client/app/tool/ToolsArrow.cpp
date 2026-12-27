@@ -14,7 +14,6 @@
 #include "util/Extents.h"
 #include <G3D/Sphere.h>
 #include <G3D/CollisionDetection.h>
-#include "util/UserInputBase.h"
 #include "AppDraw/Textures.h"
 #include "v8datamodel/ToolsPart.h"
 
@@ -321,9 +320,7 @@ namespace RBX
 	}
 }
 
-#undef _RELEASEASSERT
 #include "v8datamodel/Decal.h"
-#include "v8datamodel/JointInstance.h"
 
 namespace RBX
 {

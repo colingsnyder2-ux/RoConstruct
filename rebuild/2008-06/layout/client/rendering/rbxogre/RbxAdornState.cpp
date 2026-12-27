@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#undef OGRE_NONCLIENT_BUILD
 #include "OgreRbx/RbxAdornState2008.h"
 #include <OgreManualObject.h>
 #include <OgreSceneManager.h>
@@ -9,12 +8,7 @@ namespace Ogre
 {
 // INFERRED name: original writes the quadric offset at +0x20.
 void RbxAdornState::setOffset(const Vector3& value) { offset = value; }
-}
 
-#undef OGRE_NONCLIENT_BUILD
-
-namespace Ogre
-{
 	RbxAdornState::RbxAdornState()
 	{
 		normals = Smooth;
@@ -301,7 +295,6 @@ zLow = j * height / stacks;
 
 return object;
 }
-#undef VTX
 
 ManualObject* RbxAdornState::partialDisk(SceneManager*manager,const String&name,ManualObject*object,float innerRadius,float outerRadius,int slices,int loops,float startAngle,float sweepAngle){
 if(!object)object=manager->createManualObject(name);

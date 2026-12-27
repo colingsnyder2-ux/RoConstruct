@@ -542,7 +542,6 @@ namespace RBX
 			typed->setValue(getInstance(), value);
 		}
 	}
-	class Instance;
 }
 
 // INFERRED: the body at 0x49eef0 only runs the Network::Peer base constructor and stores vtable
@@ -987,7 +986,6 @@ namespace RBX
 }
 
 #include "v8datamodel/Workspace.h"
-#include "script/ScriptContext.h"
 #include "Network/API.h"
 
 static int contextCount = 0;

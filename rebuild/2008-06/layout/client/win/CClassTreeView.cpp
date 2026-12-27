@@ -3,8 +3,6 @@
 #include "reflection/Metadata.h"
 #include "AuthoringSettings.h"
 #include "CClassImages.h"
-#include <XTToolkitPro.h>
-#include <stdexcept>
 
 void CReflectionTreeView::setItemStyle(HTREEITEM item, const RBX::Reflection::Metadata::Item* metadata)
 {

@@ -98,6 +98,12 @@ namespace RBX
 			return stream;
 		}
 
+		RakNet::BitStream& operator<<(RakNet::BitStream& stream, unsigned int value) // 004a61a0, folded
+		{
+			stream.Write(value);
+			return stream;
+		}
+
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, long& value) // 004a61d0
 		{
 			if (!stream.Read(value))
@@ -245,6 +251,14 @@ namespace RBX
 			stream.Write(value.r);
 			stream.Write(value.g);
 			stream.Write(value.b);
+			return stream;
+		}
+
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::Color3& value) // 004a6cd0, folded
+		{
+			stream >> value.r;
+			stream >> value.g;
+			stream >> value.b;
 			return stream;
 		}
 

@@ -725,7 +725,6 @@ INSTANTIATE(bool)
 INSTANTIATE(float)
 INSTANTIATE(int)
 INSTANTIATE(Soundscape::SoundId)
-#undef INSTANTIATE
 }
 
 template<class Class, class Derived, const char* Name>
@@ -769,12 +768,7 @@ template<class Class> Class* ServiceProvider::create(const Instance* context) { 
 		addPair(SWOOSH_SOUND, "Swoosh");
 		addPair(VICTORY_SOUND, "Victory");
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	// 005cbec0: -pi [0083a318] / pi [0081e378] range test, then floor((rad + pi) * (1 / twoPi) [0083a314]) rounded by
 	float Math::radWrap(float rad)
 	{
@@ -785,26 +779,7 @@ namespace RBX
 		float f = floor((rad + pi()) * rot);
 		return rad - Math::iRound(f) * twoPi();
 	}
-}
 
-static inline bool isNullName(const RBX::Name* name)
-{
-	return !name || name == &RBX::Name::getNullName();
-}
-
-int RBX::Name::compare(Name& first, Name& second)
-{
-	if (isNullName(&first))
-		return isNullName(&second) ? 0 : -1;
-	if (isNullName(&second))
-		return isNullName(&first) ? 0 : 1;
-	if (&first == &second)
-		return 0;
-	return first.toString().compare(second.toString());
-}
-
-namespace RBX
-{
 	void RunService::stop()
 	{
 		if (runThread)
@@ -954,7 +929,6 @@ public:
 	StockSound();
 };
 
-#include "v8datamodel/Stats.h"
 class SoundServiceStatsItem : public RBX::Stats::Item
 {
 public:

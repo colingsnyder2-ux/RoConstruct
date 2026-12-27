@@ -40,10 +40,8 @@
 #include "OgreBillboardChain.h"
 #include "OgreRibbonTrail.h"
 #include "OgreParticleSystemManager.h"
-#include "OgreTimer.h"
 #include "OgreRbx/RbxSceneManager2008.h"
 #include "OgreRbx/RbxEntity2008.h"
-#include <cstdio>
 
 namespace Ogre
 {
@@ -4917,10 +4915,7 @@ void RbxSceneManager::renderSingleObject(const Renderable* rend, const Pass* pas
 	// Reset view / projection changes if any
 	resetViewProjMode();
 }
-}
 
-namespace Ogre
-{
 void RbxSceneManager::setSkyBox(bool enable,const String& materialName,Real distance,bool drawFirst,const Quaternion& orientation,const String& groupName) {
  if(enable) {
   if(mRbxSky.isNull()) {

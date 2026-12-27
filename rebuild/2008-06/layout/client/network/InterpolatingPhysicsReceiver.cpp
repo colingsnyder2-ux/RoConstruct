@@ -15,7 +15,6 @@
 #include "SHA1.h"
 #include "RakSleep.h"
 #include "Rand.h"
-#include <process.h>
 
 #pragma float_control(precise, off, push)
 #include "Network/PhysicsSenders2008.h"
@@ -23,23 +22,11 @@
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/ModelInstance.h"
-#include "util/standardout.h"
-#include "util/Math.h"
-#include "util/Quaternion.h"
-#include <BitStream.h>
-#include <stdexcept>
 #include "Network/Replicator2008.h"
 #include "Network/Player.h"
-#include "util/Object.h"
 #include "v8world/Assembly.h" // Assembly::getAnchored (the 2008 Clump::getAnchored 005e60e0)
-#include <boost/bind.hpp>
 #include "v8world/MotorJoint.h" // MotorJoint::setCurrentAngle 005e5da0
-#include <G3D/g3dmath.h>
 #include "v8datamodel/Backpack.h"
-#include "util/Name.h"
-#include "RSACrypt.h"
-
-using namespace RakNet;
 
 namespace RBX
 {

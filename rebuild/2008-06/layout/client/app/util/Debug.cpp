@@ -21,10 +21,6 @@ void emitCNoTrackObject()
 {
 	CComCtlWrapper w;
 }
-// Still referenced by a dead caller in v8kernel/Pair.cpp.
-// INFERRED: the CRT header in this toolchain does not declare this, so declare it here.
-// The call goes through an import-table slot, hence dllimport.
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 // INFERRED: this is a checked-iterator operator== (iterator base at +0, pointer at +4).
 struct CheckedIter

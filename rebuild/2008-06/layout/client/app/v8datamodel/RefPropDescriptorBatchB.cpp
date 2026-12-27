@@ -7,8 +7,6 @@
 #include "v8datamodel/Rocket.h"
 #include "v8datamodel/Workspace.h"
 #include <boost/cast.hpp>
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/ModelInstance.h"
 
 namespace RBX
 {
@@ -48,7 +46,6 @@ namespace RBX
 		INSTANTIATE(Rocket, PartInstance)
 		INSTANTIATE(VelocityMotor, Hole)
 		INSTANTIATE(Workspace, Camera)
-#undef INSTANTIATE
 
 		template<typename Class, typename ReturnType>
 		void RefPropDescriptor<Class, ReturnType>::setValue(DescribedBase* object, ReturnType* value) const

@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#undef _RELEASEASSERT
 #include "v8world/Edge.h"
 
 namespace RBX

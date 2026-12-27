@@ -169,6 +169,13 @@ INSTANTIATE(RBX::BrickColor)
 		return true;
 	}
 
+	// INFERRED: a CFrame has no text form; folded with the other bodies that only return false
+	template<>
+	bool StringConverter<G3D::CoordinateFrame>::convertToValue(const std::string&, G3D::CoordinateFrame&)
+	{
+		return false;
+	}
+
 	template<>
 	std::string StringConverter<TextureId>::convertToString(const TextureId& value)
 	{

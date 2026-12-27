@@ -125,7 +125,6 @@ namespace RBX
 		{
 			return frames > 0 ? wallTimeSpan / frames : 0.0;
 		}
-
 	}
 }
 
@@ -139,14 +138,9 @@ namespace RBX
 
 #include <boost/thread/once.hpp>
 #include <boost/thread/mutex.hpp>
-#include <boost/thread/exceptions.hpp>
 #include <vector>
-#include <string>
-#include <stdexcept>
-#include <cassert>
 
 #if defined(BOOST_HAS_WINTHREADS)
-#include <windows.h>
 #include <boost/thread/detail/tss_hooks.hpp>
 #endif
 
@@ -298,7 +292,6 @@ namespace
 
 		return slots;
 	}
-
 } // namespace
 
 namespace boost
@@ -369,7 +362,6 @@ namespace boost
 			boost::mutex::scoped_lock lock(*tss_data_mutex);
 			(*(*tss_data_cleanup_handlers)[m_slot])(value);
 		}
-
 	} // namespace detail
 } // namespace boost
 
@@ -382,7 +374,6 @@ void nativeProfilerEnable(bool enabled)
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {

@@ -103,10 +103,6 @@ namespace RBX
 		setBinType(newBinType);
 	}
 
-	extern const char sBackpackItem[];        // 0083a730 (doDeclare / classDescriptor)
-	extern const char sStarterPackService[];  // 0083a74c (also the constructor's setName)
-	extern const char sLegacyHopperService[]; // 0083a758 (also the constructor's setName)
-
 	Reflection::PropDescriptor<BackpackItem, TextureId> desc_TextureId("TextureId", "Data", &BackpackItem::getTextureId,
 	    &BackpackItem::setTextureId, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::EnumPropDescriptor<HopperBin, HopperBin::BinType> desc_BinType(
@@ -284,10 +280,6 @@ struct Container
 namespace RBX
 {
 	const char sBackpack[] = "Backpack"; // 0083b738 (doDeclare 00489e1b, classDescriptor 005c0189)
-
-	// Names the Hopper.cpp descriptor object (00979cf4, dynamic initializer 007f5e30). INFERRED: external linkage; in
-	// Hopper.cpp it is still `static` (proposal to its owner), so this declaration only fixes the relocation identity.
-	extern Reflection::EnumPropDescriptor<HopperBin, HopperBin::BinType> desc_BinType;
 
 	// 005d16d0
 	void HopperBin::setBinType(const BinType value)

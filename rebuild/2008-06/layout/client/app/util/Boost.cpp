@@ -175,21 +175,11 @@ MK(RBX::FilteredSelection<RBX::Instance>, 3)
 
 #include <boost/thread/detail/config.hpp>
 
-#include <boost/thread/thread.hpp>
-#include <boost/thread/xtime.hpp>
-#include <boost/thread/condition.hpp>
-#include <cassert>
-
 #if defined(BOOST_HAS_WINTHREADS)
-#include <windows.h>
 #if !defined(BOOST_NO_THREADEX)
-#include <process.h>
 #endif
 #elif defined(BOOST_HAS_MPTASKS)
-#include <DriverServices.h>
 
-#include "init.hpp"
-#include "safe.hpp"
 #endif
 
 #include "timeconv.inl"

@@ -2,7 +2,6 @@
 #include "v8datamodel/Mouse.h"
 #include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/Feature.h"
-#include "util/Object.inl"
 
 namespace RBX
 {

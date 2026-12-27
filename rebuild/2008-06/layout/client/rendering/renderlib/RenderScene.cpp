@@ -585,8 +585,6 @@ int RenderStats::aggregateChunkCount = 0;
 #include <math.h>
 #include "AppUnit67C_2008/RbxSubEntity2008.h"
 #include "OgreRbx/RbxSubMesh2008.h"
-#include "RenderLib/RenderSceneRender2008.h"
-#include <GLG3D/RenderDevice.h>
 
 namespace Ogre
 {

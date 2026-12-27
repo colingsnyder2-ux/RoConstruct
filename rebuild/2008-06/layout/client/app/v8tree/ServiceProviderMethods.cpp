@@ -6,7 +6,6 @@
 #include "v8datamodel/Visit.h"
 #include "v8datamodel/FlagStandService.h"
 #include "v8datamodel/PhysicsService.h"
-#include <shlobj.h>
 
 namespace RBX
 {

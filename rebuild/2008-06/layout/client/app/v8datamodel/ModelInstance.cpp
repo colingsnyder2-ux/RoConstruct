@@ -7,7 +7,6 @@
 #include "util/Object.inl"
 #include "reflection/type.inl"
 #include "tool/SurfaceTools.h"
-#include "v8datamodel/Workspace.h"
 #include "v8datamodel/ChangeHistoryService.h"
 
 // 005a4af0
@@ -123,8 +122,6 @@ namespace RBX
 
 // ConvexHull2<float>::SortedVertex::operator!=
 // stdext::unchecked_copy<Vertex*,Vertex*>
-
-	extern char sModel[];
 }
 
 template class RBX::ComputeProp<RBX::Extents, RBX::ModelInstance>;

@@ -218,23 +218,12 @@ namespace RBX
 		}
 	}
 #endif
-}
 
-// INFERRED: method name
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
-namespace RBX
-{
 	int Kernel::matrixSize() const
 	{
 		return kernelData->connectors.size() + 6 * kernelData->bodies.size();
 	}
-}
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
-namespace RBX
-{
 	void Kernel::insertConnector2ndPass(Connector* c)
 	{
 		kernelData->connectors2ndPass.fastAppend(c);
@@ -246,15 +235,11 @@ namespace RBX
 	}
 }
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
 // 005fa620 (declared with its INFERRED name in v8kernel/Kernel2008.h):
 int RBX::Kernel::getUnknownKernelData0x28() const
 {
 	return kernelData->connectors.size();
 }
-
-#define NATIVE_PRIMITIVE_NATIVE_BODY
 
 namespace RBX
 {
@@ -332,13 +317,7 @@ namespace RBX
 			inStepCode = false;
 		}
 	}
-}
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#define NATIVE_KERNEL_STAGE_NUMBERING
-
-namespace RBX
-{
 	Kernel::Kernel(IStage* upstream)
 	    : IStage(upstream, NULL),
 	      inStepCode(false),
@@ -355,26 +334,6 @@ namespace RBX
 	}
 #endif
 
-	// INFERRED: the fourth argument convention and moveBodiesTest path are inferred from the binary;
-}
-
-// include its native header; add missing declarations to that header under lease as // INFERRED: lines.
-
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#define NATIVE_KERNEL_STAGE_NUMBERING
-
-namespace RBX
-{
-#ifdef KERNEL_HEADER_DECLARES_SOLVERITERATIONS
-#endif
-
-	// INFERRED: the fourth argument convention and moveBodiesTest path are inferred from the binary;
-}
-
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
-namespace RBX
-{
 	// 005faa20
 	int Kernel::numBodies() const
 	{

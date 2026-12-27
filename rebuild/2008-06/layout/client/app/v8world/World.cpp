@@ -251,13 +251,7 @@ namespace RBX
 			Notifier<World, AssemblyPhysicsOff>::raise(e);
 		}
 	}
-}
 
-#undef _RELEASEASSERT
-#define NATIVE_WORLD_LAYOUT
-
-namespace RBX
-{
 	// INFERRED: file-local copy of inline World::removeFromBreakable (World2008.h does not declare it).
 	static inline void removeFromBreakable(std::set<Joint*>& breakableJoints, Joint* j)
 	{
@@ -275,14 +269,7 @@ namespace RBX
 
 		numJoints--;
 	}
-}
 
-#undef _RELEASEASSERT
-#define NATIVE_WORLD_LAYOUT
-#define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly (assemblyPrimBegin 005e5fa0 / End 005e5fc0)
-
-namespace RBX
-{
 	// 005e9410: the primitive's assembly (005e7570), the SLEEP_STAGE (5) found by the findStage walk from the first stage
 	// (+0x88), then SleepStage::onWakeUpRequest 0064b890 (assembly, flag). Nothing happens without an assembly.
 	void World::ticklePrimitive(Primitive* p, bool value)
@@ -405,21 +392,11 @@ namespace RBX
 			return NULL;
 		}
 	}
-}
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
-namespace RBX
-{
 	World::EThrottle World::environmentalThrottle = World::DefaultAuto; // 0097ac54 (.bss, 0)
 	int SpatialHash::gridSize = 8;                                      // 009625ac (.data, initial 8)
 	bool ContactManager::ignoreBool = false;                            // INFERRED: address unknown, zero
-}
 
-#include "util/Math.h"
-
-namespace RBX
-{
 	Joint::Joint(Primitive* prim0, Primitive* prim1, const G3D::CoordinateFrame& _jointCoord0,
 	    const G3D::CoordinateFrame& _jointCoord1)
 	    : Edge(prim0, prim1),
@@ -478,8 +455,6 @@ namespace RBX
 
 #include "v8world/SimJobStage2008.h"
 #include "v8world/ClumpStage.h"
-#define RBX_PROFILING_MARK_NOINLINE
-#undef _RELEASEASSERT
 
 namespace RBX
 {
@@ -652,12 +627,7 @@ void World::insertContact(Contact* c)
 		Notifier<World, AutoDestroy>::raise(AutoDestroy(j));
 		inJointNotification = false;
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	// 005e9fd0
 	float World::step(float desiredInterval, unsigned int unused, bool moveBodiesTest)
 	{
@@ -728,12 +698,7 @@ namespace RBX
 			createJoints(primitives[i],
 			    NULL); // = createJoints(Primitive*) inlined (it is a tail call into the two-argument overload)
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	World::World()
 	    : throttlePercentage(100.0f),
 	      contactManager(new ContactManager(this)),

@@ -2,8 +2,6 @@
 #include "v8world/Primitive2008.h"
 #include "v8kernel/Body2008.h"
 #include "v8world/Joints2008.h"
-#define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h
-#include "v8world/AssemblyLayout.h"
 #include "v8world/SleepStage2008.h"
 #include "v8world/IMoving.h"
 #include "util/StlExtra.h"
@@ -16,22 +14,11 @@ namespace RBX
 	SleepInfo::~SleepInfo() {}
 }
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
-	class Edge;
-	class MotorJoint;
-}
-
 typedef bool (*MotorJointLess)(const RBX::MotorJoint*, const RBX::MotorJoint*);
 
 template void std::_Sort<RBX::MotorJoint**, int, MotorJointLess>(
     RBX::MotorJoint**, RBX::MotorJoint**, int, MotorJointLess);
 template void G3D::Array<RBX::Edge*>::append(RBX::Edge* const&);
-
-#undef _RELEASEASSERT     // INFERRED: 005e5200 fastRemoveShort has no assert code in the 2008 binary
-#define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h
 
 namespace RBX
 {

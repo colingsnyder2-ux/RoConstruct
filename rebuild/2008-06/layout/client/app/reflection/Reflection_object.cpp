@@ -144,9 +144,6 @@ RBX_ENUM_TPD(NetworkSettings::PhysicsSendMethod)
 RBX_ENUM_TPD(NormalId)
 RBX_ENUM_TPD(SpecialShape::MeshType)
 
-#undef RBX_ENUM_TPD
-#undef RBX_PTR_TPD
-
 // Type::singleton<T>: an enum property's Type is its EnumDesc (same as OneBuildReflectionInst.cpp's BinType); object
 // pointers share the generic "Object" reference type (INFERRED, same shape as Type::singleton<ModelInstance*>).
 #define RBX_ENUM_TYPE(E) template<> const Type& Type::singleton<E>() { return EnumDesc<E>::singleton(); }
@@ -164,7 +161,5 @@ RBX_ENUM_TYPE(SpecialShape::MeshType)
 RBX_PTR_TYPE(Hole*)
 RBX_PTR_TYPE(Instance*)
 RBX_PTR_TYPE(PartInstance*)
-#undef RBX_ENUM_TYPE
-#undef RBX_PTR_TYPE
 }}
 #pragma float_control(pop)

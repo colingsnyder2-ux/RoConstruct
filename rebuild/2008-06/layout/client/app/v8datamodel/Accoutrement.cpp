@@ -286,14 +286,6 @@ namespace RBX
 		    sHat); // dm 12-13: ctor 005b2d10 pushes 00834a08, the sHat array (the only "Hat" string in the original)
 	}
 
-	// INFERRED: the one definition lives in Accoutrement.cpp (same original unit, external linkage); these are references.
-	extern Reflection::PropDescriptor<Accoutrement, G3D::CoordinateFrame> prop_AttachmentPoint;
-	extern Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentPos;
-	extern Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentForward;
-	extern Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentUp;
-	extern Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentRight;
-	extern Reflection::PropDescriptor<Accoutrement, int> prop_BackendAccoutrementState;
-
 	void Accoutrement::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
 	{
 		const Name* name = NULL;
@@ -474,8 +466,6 @@ namespace RBX
 // INFERRED: adjustor{16} thunk for a secondary base, emitted by the out-of-line ~Accoutrement.
 
 // INFERRED: getActiveDocDataModel (name for 004306c0 chosen from the function's behavior)
-
-	class DataModel;
 }
 
 extern boost::shared_ptr<RBX::DataModel> activeDocDataModel;

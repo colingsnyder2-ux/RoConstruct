@@ -6,8 +6,6 @@
 #include "ErrorUploaderState.h"
 #include "CRobloxDoc.h"
 #include "CRobloxView.h"
-#include <guiddef.h>
-#include <shlguid.h>
 
 STDMETHODIMP CApp::get_ID(BSTR* pVal)
 {

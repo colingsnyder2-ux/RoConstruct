@@ -10,9 +10,6 @@
 #include <OgreStringConverter.h>
 #include <OgreAxisAlignedBox.h>
 #include <OgreMeshManager.h>
-#include "reflection/property.h"
-#include "util/LDrawMapRoot.h"
-#include <algorithm>
 #include "reflection/Metadata.h"
 
 namespace Ogre
@@ -36,8 +33,6 @@ namespace Ogre
 		return submesh;
 	}
 }
-
-#undef OGRE_NONCLIENT_BUILD
 
 namespace RBX
 {
@@ -102,8 +97,6 @@ namespace RBX
 	}
 }
 
-#undef OGRE_NONCLIENT_BUILD
-
 namespace Ogre
 {
 	// INFERRED method name; 00679e70 replaces Mesh::sharedVertexData (+0x1e4),
@@ -155,11 +148,8 @@ namespace Ogre
 	}
 }
 
-#undef OGRE_NONCLIENT_BUILD
-
 // INFERRED: 0067c130 inlines box construction but imports Vector3::length (unlike 0067bcc0).
 #pragma push_macro("inline")
-#define inline __forceinline
 #pragma pop_macro("inline")
 
 namespace Ogre
@@ -213,12 +203,7 @@ namespace Ogre
 		LogManager::getSingleton().logMessage("RBX cr " + name, LML_NORMAL, false);
 		return result;
 	}
-}
 
-#undef OGRE_NONCLIENT_BUILD
-
-namespace Ogre
-{
 	// Inferred receiver and signature; adapted from existing vertex-data implementation.
 	Ogre::VertexData* GeometryBuilder::createVertexData(
 	    const float* positions, unsigned int count, const float* normals, const float* colors, const float* texCoords)
@@ -288,10 +273,8 @@ namespace Ogre
 	}
 }
 
-#undef OGRE_NONCLIENT_BUILD
 // INFERRED: target inlines explicit math methods but imports AxisAlignedBox destructor; test historical inline policy.
 #pragma push_macro("inline")
-#define inline __forceinline
 #pragma pop_macro("inline")
 
 namespace Ogre

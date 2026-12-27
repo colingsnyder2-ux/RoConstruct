@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/NetworkSettings.h"
-#include <deque> // INFERRED: explicit std::deque<char> instantiation below no longer reaches <deque> through the shared headers
 #include "v8datamodel/GlobalSettings.inl"
 
 namespace RBX

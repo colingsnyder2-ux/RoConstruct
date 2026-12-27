@@ -3,9 +3,7 @@
 #include "v8datamodel/PartInstance.h"
 #include "AppDraw/Draw.h"
 #include "v8datamodel/Workspace.h"
-#include "v8datamodel/UserController.h"
 #include "reflection/reflection.inl"
-#include "v8tree/Service.inl"
 
 namespace RBX
 {

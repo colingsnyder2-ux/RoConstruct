@@ -26,8 +26,6 @@ namespace RBX
 	}
 }
 
-extern "C" void fn_004d9750();
-
 struct RefBase
 {
 	virtual void destroy(int del) = 0;

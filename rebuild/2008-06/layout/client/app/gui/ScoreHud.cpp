@@ -9,9 +9,16 @@
 
 namespace RBX
 {
+	struct ChildRemoved
+	{
+		boost::shared_ptr<Instance> child;
+	};
+
 	ScoreHud::~ScoreHud() {}
 
 	void ScoreHud::onEvent(const Instance*, ChildAdded) {}
+
+	void ScoreHud::onEvent(const Instance*, ChildRemoved) {}
 
 	ScoreHud::ScoreHud(const ServiceProvider* serviceProvider) : runService(NULL), players(NULL)
 	{

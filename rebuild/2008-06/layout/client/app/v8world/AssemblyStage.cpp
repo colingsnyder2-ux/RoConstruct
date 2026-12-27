@@ -88,13 +88,7 @@ namespace RBX
 				joints.insert(j);
 		}
 	}
-}
 
-#undef _RELEASEASSERT
-#define NATIVE_CLUMP_DECL
-
-namespace RBX
-{
 	void AssemblyStage::onEdgeRemoving(Edge* e)
 	{
 		Assembly* a0 = e->getPrimitive(0)->getAssemblyNoCheck();

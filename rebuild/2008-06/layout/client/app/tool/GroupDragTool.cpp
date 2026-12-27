@@ -8,7 +8,6 @@
 #include "tool/RunDragger.h"
 #include "v8datamodel/PartInstance.h"
 #include "util/Units.h"
-#include "tool/MegaDragger.h"
 #include "v8datamodel/Selection.h"
 #include "AppUnit664/HumanoidForceLimits.h"
 
@@ -217,8 +216,6 @@ namespace RBX
 	}
 
 	void recordCameraHistory(const char*, const Instance*);
-
-	extern char sPartDragTool[];
 
 	void PartDragTool::onMouseDelta(const UIEvent& uiEvent)
 	{

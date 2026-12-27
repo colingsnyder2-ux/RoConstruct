@@ -2,12 +2,9 @@
 #include "v8datamodel/Sky.h"
 #include <GLG3D/Sky.h>
 #include "reflection/reflection.inl"
-#include <stdlib.h>
 
 namespace RBX
 {
-	extern char sSky[]; // 00955bd4 (classDescriptor 005eb290)
-
 	// testImage body here is INFERRED from the three size-compare throws in 005eaef0 (width, height, channels vs the first image).
 
 	static std::string testImage(const std::string& fileName, const G3D::GImage& first)

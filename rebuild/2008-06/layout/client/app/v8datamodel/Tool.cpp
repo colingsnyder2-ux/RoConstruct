@@ -610,12 +610,7 @@ namespace RBX
 			}
 		}
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	char sDecalTool[] = "DecalTool"; // INFERRED: literal from the RTTI name .?AVDecalTool@RBX@@
 
 	template<>
@@ -654,14 +649,7 @@ template<class Tool, class Base> void TToolVerb<Tool, Base>::doIt(IDataState*)
 #define INSTANTIATE(T) \
     template void TToolVerb<T, RunStateVerb>::doIt(IDataState*);
 TOOL_VERBS(INSTANTIATE)
-#undef INSTANTIATE
-#undef TOOL_VERBS
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	template<class Tool, class Base>
 	bool TToolVerb<Tool, Base>::isChecked() const
 	{
@@ -672,46 +660,21 @@ namespace RBX
 	}
 
 	template bool TToolVerb<ResizeTool, RunStateVerb>::isChecked() const;
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	template bool TToolVerb<AxisMoveTool, RunStateVerb>::isChecked() const;
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	template bool TToolVerb<AnchorTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<LockTool, RunStateVerb>::isChecked() const;
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	template bool TToolVerb<RocketTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<SlingshotTool, RunStateVerb>::isChecked() const;
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	template bool TToolVerb<ArrowTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<NullTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<FillTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<DropperTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<ModelSetPrimaryPartTool, RunStateVerb>::isChecked() const;
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 #define RBX_TOOL_CHECKED(T) template bool TToolVerb<T, RunStateVerb>::isChecked() const;
 	RBX_TOOL_CHECKED(GlueTool)
 	RBX_TOOL_CHECKED(WeldTool)
@@ -722,25 +685,14 @@ namespace RBX
 	RBX_TOOL_CHECKED(LeftMotorTool)
 	RBX_TOOL_CHECKED(OscillateMotorTool)
 	RBX_TOOL_CHECKED(ModelSetFrontTool)
-#undef RBX_TOOL_CHECKED
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	template bool TToolVerb<CloneTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<FlatTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<GameTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<GrabTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<HammerTool, RunStateVerb>::isChecked() const;
 	template bool TToolVerb<LaserTool, RunStateVerb>::isChecked() const;
-}
 
-struct PartInstance;
-
-namespace RBX
-{
 	void LocalBackpack::cycleUp() {}
 
 	void LocalBackpack::cycleDown() {}
@@ -755,7 +707,6 @@ namespace RBX
 	// 0097b7e0
 	extern "C"
 	{
-	extern Reflection::PropDescriptor<Tool, int> prop_BackendToolState;
 	}
 
 	// inline empty stand-ins reproduce the inlined-to-nothing switch cases and the original 7/6-entry

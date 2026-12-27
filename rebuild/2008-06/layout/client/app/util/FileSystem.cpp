@@ -2,11 +2,6 @@
 #include <atlpath.h>
 #include "util/FileSystem.h"
 
-namespace ATL
-{
-	extern template class __declspec(dllimport) CSimpleStringT<char, true>;
-}
-
 namespace RBX
 {
 	VistaAPIs::~VistaAPIs()

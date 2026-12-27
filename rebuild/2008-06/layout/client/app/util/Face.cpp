@@ -135,12 +135,7 @@ namespace RBX
 			builder.buildFace(textureFace, LevelBuilder::Decal);
 		}
 	}
-}
 
-#undef _RELEASEASSERT // the 2008 Face bodies carry no release asserts (fuzzyContainsInExtrusion 00649830, cornersAligned 006498b0, getAxis)
-
-namespace RBX
-{
 	const G3D::Vector3& Face::operator[](int i) const
 	{
 		return ((G3D::Vector3*)this)[i];

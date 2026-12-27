@@ -1,8 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <algorithm>
-#include <limits>
-#include <G3D/ReferenceCount.h>
-#include <G3D/GLight.h>
 #include "RenderLib/EffectSettings.h"
 
 namespace G3D

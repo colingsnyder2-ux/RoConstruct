@@ -249,12 +249,6 @@ bool RBX::HUMAN::HumanoidState::hasCharacterPart() const
 	return RBX::Humanoid::getCharacterFromHumanoid(humanoid)->findFirstDescendantOfType<RBX::BodyMover>() != NULL;
 }
 
-#define NATIVE_HUMANOID2008_DONOR_CONNECTOR
-
-#define NATIVE_SIMJOB_PENDING // RunningNoPhysics / StrafingNoPhysics (humanoid/HumanoidStates3.h, v8world/SimJob.h)
-
-#define NATIVE_HUMANOID2008_DONOR_CONNECTOR
-
 namespace RBX
 {
 	namespace HUMAN

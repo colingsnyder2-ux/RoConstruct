@@ -10,7 +10,6 @@ namespace RBX
 	class Body;
 }
 
-#define NATIVE_HUMANOID_UNIT_CONNECTOR
 #include "humanoid/Humanoid2008.h"
 #include "humanoid/HumanoidStates2.h"
 #include "AppUnit664/HumanoidForceLimits.h"

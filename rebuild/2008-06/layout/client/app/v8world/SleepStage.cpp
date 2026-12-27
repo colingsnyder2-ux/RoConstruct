@@ -8,7 +8,6 @@
 #include "v8world/Primitive2008.h"
 #include "util/Profiling.h"
 #include "v8world/World2008.h"
-#include "v8world/Contact2008.h"
 
 namespace RBX
 {
@@ -45,12 +44,7 @@ namespace RBX
 			return static_cast<IWorldStage*>(getDownstream())->getMetric(metricType);
 		}
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	static inline bool isMovingInline(Assembly* a)
 	{
 		SleepInfo* info = a->getSleepInfo();
@@ -724,12 +718,7 @@ namespace RBX
 		toWake.resize(0);
 		toDeep.resize(0);
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	// +0x1e0, virtual delete through slot 0), steppingJoints +0x1b8 (~_Tree 0064b230), the two IndexArrays +0x1ac /
 	// downstream +0x8 through slot 0).
 	SleepStage::~SleepStage() {}

@@ -5,10 +5,8 @@
 #include "util/TextureId.h"
 #include "CRenderSettings.h"
 #include "v8datamodel/Feature.h"
-#include "v8datamodel/Explosion.h"
 #include "reflection/reflection.inl"
 #include "reflection/type.inl"
-#include "script/ScriptEvent.h"
 
 namespace RBX
 {

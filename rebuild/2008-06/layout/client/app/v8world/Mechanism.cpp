@@ -1,7 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
-#include "v8world/SimJob2008.h"
 #include "v8world/MechanismTracker.h"
+#include "v8world/SimJob2008.h"
 #include <algorithm>
 #include "util/StlExtra.h"
 #include "v8world/Primitive2008.h"
@@ -17,7 +17,7 @@ namespace RBX
 		return false;
 	}
 
-	SimJob* getMechanismFromPrimitive_005e50c0(const Primitive* primitive)
+	SimJob* SimJob::getSimJobFromPrimitive(const Primitive* primitive)
 	{
 		Assembly* assembly;
 		if (primitive && (assembly = primitive->getAssembly()))
@@ -29,7 +29,7 @@ namespace RBX
 
 	AssemblySimJob::AssemblySimJob(Assembly* assembly) : assembly(assembly) {}
 
-	void Mechanism::stopTracking()
+	void MechanismTracker::stopTracking()
 	{
 		if (simJob)
 		{
@@ -38,7 +38,12 @@ namespace RBX
 		}
 	}
 
-	void Mechanism::setSimJob(SimJob* job)
+	SimJob* MechanismTracker::getSimJob()
+	{
+		return simJob;
+	}
+
+	void MechanismTracker::setSimJob(SimJob* job)
 	{
 		stopTracking();
 		if (job)
@@ -57,18 +62,6 @@ namespace RBX
 	}
 }
 
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Mechanism*> >;
+template class std::_Container_base_aux_alloc_real<std::allocator<RBX::MechanismTracker*> >;
 template class std::list<RBX::SimJob*, std::allocator<RBX::SimJob*> >;
-template class std::vector<RBX::Mechanism*, std::allocator<RBX::Mechanism*> >;
-
-namespace RBX
-{
-	void MechanismTracker::stopTracking()
-	{
-		if (simJob)
-		{
-			fastRemoveShort(simJob->mechanisms, reinterpret_cast<Mechanism*>(this));
-			simJob = NULL;
-		}
-	}
-}
+template class std::vector<RBX::MechanismTracker*, std::allocator<RBX::MechanismTracker*> >;

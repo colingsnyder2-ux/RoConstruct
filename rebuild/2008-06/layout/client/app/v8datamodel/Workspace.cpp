@@ -377,7 +377,6 @@ HRESULT validateWorkspaceSiteZone(const wchar_t* url, DWORD zone)
 #include "humanoid/Humanoid2008.h"
 #include "v8xml/SerializerV2.h"
 #include "tool/DecalTool.h"
-#include "v8datamodel/Stats.h"
 #include "v8datamodel/PhysicsService.h"
 #include "v8datamodel/JointsService.h"
 

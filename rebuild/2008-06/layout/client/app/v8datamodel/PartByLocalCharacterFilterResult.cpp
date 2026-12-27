@@ -10,8 +10,6 @@ namespace RBX
 		bool isDescendentOf(const Instance* node) const;
 	};
 
-	class Primitive;
-
 	class PartInstance : public Instance
 	{
 	public:

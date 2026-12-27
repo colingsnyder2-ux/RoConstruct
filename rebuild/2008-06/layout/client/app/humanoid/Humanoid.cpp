@@ -289,21 +289,6 @@ namespace RBX
 		}
 	}
 
-	// removed: event_Died is initialized by its gated unit.
-	// removed: event_Running is initialized by its gated unit.
-	// removed: event_Climbing is initialized by its gated unit.
-	// removed: event_Jumping is initialized by its gated unit.
-	// removed: event_FreeFalling is initialized by its gated unit.
-	// removed: event_GettingUp is initialized by its gated unit.
-	// removed: event_Strafing is initialized by its gated unit.
-	// removed: event_FallingDown is initialized by its gated unit.
-	// removed: event_Seated is initialized by its gated unit.
-}
-
-#define NATIVE_HUMANOID2008_DONOR_CONNECTOR
-
-namespace RBX
-{
 	namespace HUMAN
 	{
 		bool HumanoidState::canTransition(int event)
@@ -350,8 +335,6 @@ namespace RBX
 		}
 	}
 
-// removed: Node::getLights comes from the rgmain.dll import.
-
 	namespace Reflection
 	{
 		void RefPropertyDescriptor::setVariant(
@@ -368,14 +351,11 @@ namespace RBX
 // INFERRED: no class header was provided, so this declares a minimal Ogre::Renderable.
 namespace Ogre
 {
-	class Renderable;
 	class Renderable
 	{
 	public:
 		virtual unsigned short getNumWorldTransforms(void) const;
 	};
-
-	// removed: Renderable::getNumWorldTransforms comes from the rgmain.dll import.
 }
 
 // INFERRED: The supplied verified analog is empty. This destructor body follows
@@ -583,12 +563,7 @@ namespace RBX
 				model->visitChildren(visitor);
 			}
 	}
-}
 
-#define NATIVE_HUMANOID2008_DONOR_CONNECTOR
-
-namespace RBX
-{
 	Reflection::RefPropDescriptor<Humanoid, PartInstance> propTorso(
 	    "Torso", "Data", &Humanoid::getTorso, &Humanoid::setTorso, Reflection::PropertyDescriptor::UI); // 0097a538
 	Reflection::RefPropDescriptor<Humanoid, PartInstance> propLeftLeg("LeftLeg", "Data", &Humanoid::getLeftLeg,
@@ -937,14 +912,6 @@ namespace RBX
 	}
 }
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
-namespace RBX
-{
-	class Body;
-}
-
-#define NATIVE_HUMANOID_UNIT_CONNECTOR
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/Selection.h" // FilteredSelection<PartInstance> (getIgnorePrims 005db9e0)
 

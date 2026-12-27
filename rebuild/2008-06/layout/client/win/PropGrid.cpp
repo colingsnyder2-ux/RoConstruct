@@ -346,6 +346,22 @@ void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem,
 	descriptor->setValue(instance, v);
 }
 
+template<>
+void XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::writeValue(
+    RBX::Instance* instance, int const& v)
+{
+	RBX::DataModel::Lock lock(grid->dataModel);
+	descriptor->setValue(instance, v);
+}
+
+template<>
+void XItem<G3D::Color3, CXTPPropertyGridItemColor, RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >::writeValue(
+    RBX::Instance* instance, G3D::Color3 const& v)
+{
+	RBX::DataModel::Lock lock(grid->dataModel);
+	descriptor->setValue(instance, v);
+}
+
 // XItem<TextureId, CXTPPropertyGridItem, TypedPropertyDescriptor<TextureId>> specializations
 template<>
 void XItem<RBX::TextureId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::update(

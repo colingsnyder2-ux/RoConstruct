@@ -5,14 +5,11 @@
 #include "v8datamodel/Filters.h"
 #include "v8datamodel/Workspace.h"
 #include "humanoid/Humanoid2008.h"
-#include "LocalBackpack2008/LocalBackpack2008.h"
 
 void RBX::MouseCommand::capture()
 {
 	capturedMouse = (char)1;
 }
-
-#undef _RELEASEASSERT
 
 namespace RBX
 {

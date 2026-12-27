@@ -5,7 +5,6 @@
 #include "script/Script.h"
 #include "util/Object.inl"
 #include "v8tree/Service.inl"
-#include <G3D/Stopwatch.h>
 
 namespace RBX
 {
@@ -244,6 +243,7 @@ namespace RBX
 template class RBX::Stats::TypedStatsItem<int>;
 
 template class RBX::Stats::TypedStatsItem<float>;
+template RBX::Stats::TypedStatsItem<size_t>::TypedStatsItem(boost::function0<size_t>);
 template boost::shared_ptr<RBX::Stats::TypedStatsItem<float> > RBX::Creatable<RBX::Instance>::create<
     RBX::Stats::TypedStatsItem<float>, boost::function0<float, std::allocator<boost::function_base> > >(
     boost::function0<float, std::allocator<boost::function_base> >);

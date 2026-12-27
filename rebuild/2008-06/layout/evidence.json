@@ -243,7 +243,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8world/Mechanism.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/simjob-tracker /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -19468,7 +19468,7 @@
  },
  "rebuild/2008-06/layout/client/network/PhysicsSender.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/I{headers}/variants/simjob-tracker /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
   },
   "notes": [
    {

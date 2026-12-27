@@ -2,7 +2,6 @@
 #include "RenderLib/SceneManager2008.h"
 #include "RenderLib/Material2008.h"
 #include "RenderLib/Clusterer2008.h"
-#include "RenderLib/AggregateChunk2008.h"
 
 namespace RBX
 {

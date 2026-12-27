@@ -434,12 +434,7 @@ namespace RBX
 			}
 		}
 	}
-}
 
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-namespace RBX
-{
 	int spatialHashAnchoredSize =
 	    0x20; // 009625b4 INFERRED name; original initial value 0x20 (path_verify DATA_CONTENT)
 
@@ -640,12 +635,7 @@ namespace RBX
 		min = realToHashGrid(level, extents.min());
 		max = realToHashGrid(level, extents.max());
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	// 005e7ce0
 	Joint* Primitive::getJoint(Primitive* p0, Primitive* p1)
 	{
@@ -677,7 +667,6 @@ struct SystemAddress
 	unsigned short port;
 };
 
-extern const SystemAddress UNASSIGNED_SYSTEM_ADDRESS;
 const SystemAddress UNASSIGNED_SYSTEM_ADDRESS = {0xFFFFFFFF, 0xFFFF};
 
 namespace RBX

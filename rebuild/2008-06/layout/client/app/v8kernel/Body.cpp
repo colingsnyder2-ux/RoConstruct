@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#undef _RELEASEASSERT
 #include "v8kernel/Body2008.h"
-#include "PVFrameOps.h"
 #include "util/Controller.h"
 #include "reflection/enumconverter.h"
 
@@ -348,9 +346,6 @@ int RBX::Body::getDepth() const
 		return p->getDepth() + 1;
 	return 1;
 }
-
-// INFERRED: object is RBX::Reflection::EnumDesc<RBX::PartType>; laid out raw here.
-struct EnumDescPartType;
 
 namespace RBX
 {

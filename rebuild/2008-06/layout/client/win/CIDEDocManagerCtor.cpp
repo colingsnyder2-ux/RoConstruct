@@ -7,7 +7,6 @@
 #include "CChildFrame.h"
 #include "CRobloxView.h"
 #include "CRobloxReportSubViews.h"
-#include "CBrowserDoc.h"
 #include "CObjectBrowser.h"
 
 CIDEDocManager::CIDEDocManager(bool noStartPage)

@@ -127,23 +127,12 @@ namespace RBX
 	namespace RenderNew
 	{
 		extern bool shadeGroupCreated;
-		// 0097f3b4 (initialized to "shadetex" at 007f9f80 in RobloxOrig.exe)
-		extern Ogre::String shadeResourceGroup;
 		bool loadTexture(const std::string&, Ogre::Image&);
 		int __fastcall nextPowerOfTwo(int);
 		void collectUnusedTextures();
 
 // [replaced by TextureProxyRender] 		inline G3D::TextureRef TextureProxy::resolve(G3D::RenderDevice* rd)
-	}
-}
 
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
-
-namespace RBX
-{
-	namespace RenderNew
-	{
 		void TextureProxy::shadePixel(const G3D::Color3uint8& base, G3D::Color3uint8& lighting)
 		{
 			for (int i = 0; i < 3; i++)
@@ -164,16 +153,7 @@ namespace RBX
 				lighting[i] = std::min(255, std::max(0, G3D::iRound(255.0 * pow(color / 255.0, 1.0))));
 			}
 		}
-	}
-}
 
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
-
-namespace RBX
-{
-	namespace RenderNew
-	{
 		G3D::ReferenceCountedPointer<G3D::Texture> MegaTextureProxy::resolve(G3D::RenderDevice* rd)
 		{
 			if (!loaded)
@@ -251,9 +231,6 @@ namespace RBX
 		}
 	}
 }
-
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
 
 // INFERRED: loadTexture spelling; original caller TextureProxy::resolve binds007adfb0.
 bool RBX::RenderNew::loadTexture(const Ogre::String& filename, Ogre::Image& image)
@@ -338,8 +315,6 @@ bool RBX::RenderNew::loadTexture(const Ogre::String& filename, Ogre::Image& imag
 	}
 	return success;
 }
-
-#undef OGRE_NONCLIENT_BUILD
 
 namespace Ogre
 {
@@ -699,18 +674,7 @@ namespace RBX
 		      scalar(0.0f)
 		{
 		}
-	}
-}
 
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
-// INFERRED: helper names/signatures from resolve analog; require original reference proof.
-#define NDEBUG 1
-
-namespace RBX
-{
-	namespace RenderNew
-	{
 		// 0097f3b4 (initialized to "shadetex" at 007f9f80 in RobloxOrig.exe)
 		Ogre::String shadeResourceGroup("shadetex");
 		bool loadTexture(const std::string&, Ogre::Image&);

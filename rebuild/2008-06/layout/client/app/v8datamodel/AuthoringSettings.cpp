@@ -2,15 +2,8 @@
 #include "AuthoringSettings.h"
 #include <boost/thread/recursive_mutex.hpp>
 #include <G3D/format.h>
-#include <stdexcept>
 #include "v8datamodel/GlobalSettings.inl"
-#include "reflection/reflection.h"
-#include <algorithm>
-#include "v8datamodel/GlobalSettings.h"
 #include "util/Log.h"
-#include "v8tree/Instance.h"
-
-extern const char sAuthoringSettings[];
 
 namespace RBX
 {
@@ -54,8 +47,6 @@ template AuthoringSettings& RBX::GlobalSettingsItem<AuthoringSettings, sAuthorin
 // INFERRED: object name (not in the binary).
 static RBX::Reflection::BoundProp<bool, 1> prop_ShowPreliminaryObjects("ShowPreliminaryObjects", "Browsing",
     &AuthoringSettings::showPreliminaryObjects, RBX::Reflection::PropertyDescriptor::STANDARD); // 0096cb90
-
-#undef _RELEASEASSERT // the for_each 0044bc00 builds each Property without RBXASSERT(isMemberOf) (as MachineConfiguration2008.cpp 0044bff0)
 
 template<>
 inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator& RBX::Reflection::

@@ -17,9 +17,7 @@
 #include "v8tree/Service.inl"
 #include "v8datamodel/DebrisService.h"
 #include "v8datamodel/SpawnerService.h"
-#include "util/Object.inl"
 #include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/UserController.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
 #include "v8datamodel/Tool.h"
 
@@ -223,8 +221,6 @@ namespace RBX
 	template SpawnerService* ServiceProvider::create<SpawnerService>() const;                // 005d33a0
 
 	template GeometryService* ServiceProvider::create<GeometryService>() const;
-
-	extern char sChangeHistoryService[];
 
 	template<>
 	inline const Name& Name::doDeclare<sChangeHistoryService>()

@@ -907,7 +907,6 @@ namespace RBX
 #include "v8datamodel/MouseCommand.h"
 #include "util/Region2.h"
 #include "util/Sound.h"
-#include "v8tree/Verb.h"
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/Accoutrement.h"
 

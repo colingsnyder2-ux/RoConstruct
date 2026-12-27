@@ -255,34 +255,3 @@ namespace RBX
 		}
 	}
 }
-
-#pragma float_control(precise, on, push)
-struct Name
-{
-	unsigned int value;
-	std::string text;
-	static int isLocal(const Name*);
-};
-
-__forceinline int Name::isLocal(const Name* p)
-{
-	if (!p || p == reinterpret_cast<const Name*>(&RBX::Guid::getLocalScope()))
-		return 1;
-	return 0;
-}
-
-int __cdecl compareNames(const Name* left, const Name* right)
-{
-	if (Name::isLocal(left))
-		return int(bool((unsigned char)Name::isLocal(right))) - 1;
-
-	if (Name::isLocal(right))
-		return int(!bool((unsigned char)Name::isLocal(left)));
-
-	if (left == right)
-		return 0;
-
-	return left->text.compare(right->text);
-}
-
-#pragma float_control(pop)

@@ -3,8 +3,6 @@
 #include <GLG3D/GLCaps.h>
 #include <GLG3D/DXCaps.h>
 #include <G3D/RegistryUtil.h>
-#include <boost/lexical_cast.hpp>
-#include <windows.h>
 #include "v8datamodel/Workspace.h"
 
 namespace RBX

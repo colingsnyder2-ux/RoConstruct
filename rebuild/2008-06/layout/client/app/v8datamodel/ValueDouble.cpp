@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Value.h"
-#include "reflection/reflection.inl"
-#include "reflection/signal.inl"
 #include <atlbase.h>
 #include "util/ContentProvider.h"
 

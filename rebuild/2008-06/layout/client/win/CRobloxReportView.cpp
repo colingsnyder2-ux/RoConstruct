@@ -214,6 +214,9 @@ CString f(bool includeDate)
 	return result;
 }
 
+// 00554810, folded
+MutexRef::MutexRef(boost::shared_ptr<RBX::DataModel> dataModel) : dataModel(dataModel) {}
+
 CRobloxReportView::CStatsItemRecord::CStatsItemRecord(
     boost::shared_ptr<RBX::Stats::Item> item, boost::shared_ptr<RBX::DataModel> dataModel)
     : MutexRef(dataModel),

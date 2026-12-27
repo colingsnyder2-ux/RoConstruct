@@ -30,12 +30,7 @@ namespace RBX
 	{
 		return geoPair.isWithinPointPlaneTolerance();
 	}
-}
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
-namespace RBX
-{
 	void RotateConnector::computeParams(G3D::Vector3& normal, float& rotation, float& rotVel)
 	{
 		G3D::Vector3 ray0base0_delta = ray0->getWorldPos() - base0->getWorldPos();

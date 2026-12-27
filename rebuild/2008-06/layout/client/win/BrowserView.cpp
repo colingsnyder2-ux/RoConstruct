@@ -330,11 +330,6 @@ void CBrowserView::OnBeforeNavigate2(
 	}
 }
 
-extern "C" int __stdcall fn_004057f0(int a1, int a2, int a3, int a4);
-
-// INFERRED: unknown global dword at 0x96c268 (type guessed as int).
-extern "C" int g_0096c268;
-
 CBrowserView* showBrowserPopup(RECT rect, CWnd* parent, CString url, IDispatch* external)
 {
 	CFrameWnd* frame = new CFrameWnd;
@@ -353,7 +348,6 @@ CBrowserView* showBrowserPopup(RECT rect, CWnd* parent, CString url, IDispatch* 
 	return view;
 }
 
-extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 extern const CLSID browserAppClass = {0xeec6b245, 0x01be, 0x4a51, {0x92, 0xba, 0x2a, 0xfd, 0xaf, 0x97, 0x58, 0x1b}};
 extern const IID browserAppInterface = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x64, 0xb0, 0x82, 0x6a, 0x00, 0x2e}};
 extern const CLSID browserExternalErrorContext = {

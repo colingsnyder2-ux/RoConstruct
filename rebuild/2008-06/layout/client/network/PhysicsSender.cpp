@@ -9,20 +9,10 @@
 #include "v8world/Joints2008.h"
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "Network/NetworkSettings.h"
-#include "Network/Player.h"
 #include "Network/Players.h"
 #include "Network/ClientProxy2008.h" // Server::ClientProxy: the server-side Replicator (ownership filter below is client-only)
-#include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/PhysicsService.h"
-#include "v8tree/Service.h"
-#include "reflection/signal.h"
-#include <RakPeerInterface.h>
 #include <GetTime.h>
-#include <boost/bind.hpp>
-#include <algorithm>
-#include "util/Math.h"
-#include <G3D/g3dmath.h>
-#include <float.h>
 #include "AppUnit4BC_2008/AssociationTimeStamp.h"
 #include "v8world/SimJobStage2008.h" // SimJobStage::reportMechanisms 004cbad0 (sendPackets)
 #include "v8datamodel/Workspace.h"   // Workspace::getWorld (+0x2e4)
@@ -273,9 +263,6 @@ namespace RBX
 	}
 }
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#define NATIVE_CLUMP_DECL // the 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h (getMaxRadius)
-
 namespace
 {
 	float physicsMinError = 3.0f;        // 0093cc38 INFERRED name: low bound of the error clamp in 004c9e30
@@ -319,17 +306,7 @@ namespace RBX
 			lastSendStep = newSequence;
 			return true;
 		}
-	}
-}
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#define NATIVE_CLUMP_DECL
-#define NATIVE_REPLICATOR_NO_STATS_ITEM
-
-namespace RBX
-{
-	namespace Network
-	{
 		void DirectPhysicsReceiver::receivePacket(RakNet::BitStream& bitStream, unsigned int timeStamp)
 		{
 			while (true)
@@ -427,18 +404,7 @@ namespace RBX
 				}
 			}
 		}
-	}
-}
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#define NATIVE_CLUMP_DECL
-#define NATIVE_REPLICATOR_NO_STATS_ITEM
-#define NATIVE_REPLICATOR_NO_STATS_ITEM // Network/Replicator2008.h: v8datamodel/Workspace.h brings its own Stats::Item
-
-namespace RBX
-{
-	namespace Network
-	{
 		RoundRobinPhysicsSender::RoundRobinPhysicsSender(Replicator* replicator)
 		    : replicator(replicator),
 		      lastSendTime(G3D::System::time())
@@ -573,21 +539,7 @@ namespace RBX
 		{
 			return new DirectPhysicsReceiver(replicator);
 		}
-	}
-}
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#define NATIVE_CLUMP_DECL
-#define NATIVE_REPLICATOR_NO_STATS_ITEM
-
-namespace RBX
-{
-	class Primitive;
-	// INFERRED: 005e50c0 ?getMechanismFromPrimitive@Mechanism@RBX@@SAPAV12@PBVPrimitive@2@@Z (static; the 2008 Mechanism is the
-	SimJob* getMechanismFromPrimitive_005e50c0(const Primitive* primitive);
-
-	namespace Network
-	{
 		SimJob* RoundRobinPhysicsSender::findTargetPlayerCharacterMechanism()
 		{
 			Player* player = replicator->findTargetPlayer();
@@ -595,7 +547,7 @@ namespace RBX
 			{
 				PartInstance* part = player->getCharacter()->getPrimaryPart();
 				if (part)
-					return getMechanismFromPrimitive_005e50c0(part->getPrimitive());
+					return SimJob::getSimJobFromPrimitive(part->getPrimitive());
 			}
 			return NULL;
 		}

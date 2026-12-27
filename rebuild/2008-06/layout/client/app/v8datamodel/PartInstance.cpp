@@ -1017,10 +1017,6 @@ namespace RBX
 namespace RBX { extern const char sSnap[]; }
 #undef _RELEASEASSERT
 #include "AppDraw/HitTest.h"
-#include "v8datamodel/SpawnerService.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/ClickDetector.h"
-#include "v8datamodel/Filters.h"
 #include <G3D/CollisionDetection.h>
 
 // INFERRED: util/SurfaceType.h stops at GLUE = 4 (ROTATE.. proposed to its owner; computeSurfacesNeedAdorn 00599640 compares 6/8/7, also WorldJointRotate 00645e40). Unit-local stand-ins at global scope, so RBX:: ones win once added.
@@ -1417,8 +1413,6 @@ template boost::function0<RBX::worker_thread::work_result, std::allocator<boost:
 
 #pragma float_control(precise, off)
 
-#undef _RELEASEASSERT
-
 namespace RBX
 {
 	Surface* PartInstance::getSurface(const G3D::Ray& source, int& faceIndex)
@@ -1450,12 +1444,7 @@ namespace RBX
 		}
 		return NULL;
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	bool PartInstance::lockedInPlace() const
 	{
 		bool above = false, below = false;
@@ -1481,12 +1470,7 @@ namespace RBX
 		}
 		return above && below;
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	// 00598c20
 	void PartInstance::setName(const std::string& name)
 	{

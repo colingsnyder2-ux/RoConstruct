@@ -2,17 +2,7 @@
 #include "v8datamodel/TimerService.h"
 #include "humanoid/Humanoid2008.h"
 #include "reflection/reflection.inl"
-#include "v8datamodel/Backpack.h"
 #include "v8datamodel/SpawnLocation.h"
-#include "v8datamodel/SpawnerService.h"
-#include "v8datamodel/BodyColors.h"
-#include "v8datamodel/Teams.h"
-#include "v8datamodel/FlagStand.h"
-#include "v8datamodel/FlagStandService.h"
-#include "v8datamodel/JointInstance.h"
-#include "v8datamodel/Selection.h"
-#include "v8datamodel/UserController.h"
-#include "util/Object.inl"
 
 namespace RBX
 {

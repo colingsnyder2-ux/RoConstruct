@@ -21,13 +21,9 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/SpecialShape.h"
 #include "util/Object.h"
-#include "v8datamodel/Feature.h"
 #include "v8datamodel/DataModel.h"
 #include "util/Http.h"
-#include <sstream>
 #include "util/Object.inl"
-#include "reflection/signal.inl"
-#include <G3D/ReferenceCount.h>
 
 RBX::Reflection::Tuple RBX::ChangeHistoryService::getCanUndo()
 {

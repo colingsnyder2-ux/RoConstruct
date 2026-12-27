@@ -6,7 +6,6 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 namespace G3D
 {
 	struct AtomicInt32 {volatile long value;void increment(){InterlockedIncrement(&value);}unsigned decrement(){return InterlockedDecrement(&value)!=0;}};
-	struct ReferenceCountedObject;
 	struct _WeakPtr {virtual ~_WeakPtr(){}protected:friend struct ReferenceCountedObject;virtual void objectCollected()=0;};
 	struct _WeakPtrLinkedList {_WeakPtr*weakPtr;_WeakPtrLinkedList*next;};
 	struct ReferenceCountedObject {
@@ -34,7 +33,6 @@ namespace G3D
 #pragma comment(linker, "/alternatename:?freeVertex@ViewNew@RBX@@YAXI@Z=?freeVertex@Mesh@RenderBase@RBX@@SAXI@Z")
 namespace RBX {namespace ViewNew {
 		using G3D::Vector2;using G3D::Vector3;using G3D::Rect2D;using G3D::Vector2int16;
-		class TorsoBuilder;
 		Vector3 __cdecl mapFace(const Vector3&);
 		const Vector2&__cdecl zeroVector2();
 		unsigned __cdecl allocVertex(const Vector3&,const Vector3&,const Vector2&,bool);

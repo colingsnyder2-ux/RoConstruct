@@ -388,11 +388,7 @@ namespace RBX
 		}
 		return NULL;
 	}
-}
 
-#undef _RELEASEASSERT
-namespace RBX
-{
 	Primitive* Primitive::downstreamPrimitive(Joint* joint)
 	{
 		Primitive* result = joint->getPrimitive(0);
@@ -404,13 +400,9 @@ namespace RBX
 
 	EdgeList::~EdgeList() {}
 	float Primitive::getRadius() const { return geometry->getRadius(); }
-}
 
-#undef _RELEASEASSERT
 // v8world/Contact2008.h / Joints2008.h (Edge on IPipelined2008.h) for the rbx_static_casts below, and Constants from
 
-namespace RBX
-{
 	void newTouch(Primitive* touch, Primitive* touchOther);
 
 	// and 0064a95a. It sits right before the Primitive-unit statics from 0097abc4.

@@ -5,7 +5,6 @@
 #include "GLG3D/Draw.h"
 #include "RenderLib/TextureProxy2008.h"
 #include "leaves2008/IndexBox2008.h"
-#include <string>
 
 namespace RBX
 {
@@ -266,9 +265,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-
-// INFERRED: global std::string at 0x97da68 literal fixed from the exe initializer; storage defined elsewhere
-extern std::string g_0097dad4;
 
 // INFERRED: atexit destructor stub for g_0097dad4 at 0x801470
 #pragma float_control(pop)

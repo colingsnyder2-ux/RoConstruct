@@ -4,6 +4,32 @@
 #include "reflection/Metadata.h"
 #include "AuthoringSettings.h"
 
+namespace RBX
+{
+	static __forceinline int isNullName(const Name* name)
+	{
+		if (!name || name == &Name::getNullName())
+			return 1;
+		return 0;
+	}
+
+	// 0041faa0: the null name sorts before every other one. The address is among this file's functions, so the original was
+	// inline in util/Name.h and came out with its first user.
+	int Name::compare(Name& first, Name& second)
+	{
+		if (isNullName(&first))
+			return int(bool((unsigned char)isNullName(&second))) - 1;
+
+		if (isNullName(&second))
+			return int(!bool((unsigned char)isNullName(&first)));
+
+		if (&first == &second)
+			return 0;
+
+		return first.name.compare(second.name);
+	}
+}
+
 IMPLEMENT_DYNAMIC(CInsertObjectDialog, CDialog)
 
 BEGIN_MESSAGE_MAP(CInsertObjectDialog, CDialog)

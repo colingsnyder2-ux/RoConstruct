@@ -1,18 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/MergeBinder2008.h"
-#include "v8tree/Instance.h"
-#include "util/Name.h"
-#include "v8xml/XmlElement.h"
-#include "reflection/reflection.h"
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
 #include "AppLeaves2008/DHTMLWindow2008.h"
-#include "reflection/property.h"
 
 bool RBX::Instance::canAcceptChildren(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
     std::vector<boost::shared_ptr<Instance> >::const_iterator last)

@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreRbx/VisualEngine2008.h"
 #include <boost/thread/recursive_mutex.hpp>
-#include <windows.h>
 
 namespace Ogre
 {

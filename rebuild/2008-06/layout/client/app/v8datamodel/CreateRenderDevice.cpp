@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <GL/gl.h>
 #include <G3D/Log.h>
 #include "GLG3D/RenderDevice.h"
 

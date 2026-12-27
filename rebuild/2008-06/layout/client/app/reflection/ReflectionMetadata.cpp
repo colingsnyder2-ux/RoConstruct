@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/Events.h"
 #include "reflection/Metadata.h"
 #include "reflection/reflection.inl"
 #include <afxpriv.h>

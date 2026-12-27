@@ -254,12 +254,8 @@ struct Chatted_Event
 };
 
 #pragma comment(linker, "/alternatename:?run@Chatted_Event@@QAEHHHH@Z=_fn_00492890")
-extern Chatted_Event g_0096fca0_obj;
-extern "C" int __cdecl atexit(void(__cdecl*)(void));
 
 // INFERRED: static initializer registering the "Chatted" event (message, recipient), then atexit destructor
-
-extern "C" long __cdecl _InterlockedIncrement(volatile long*);
 
 struct RefCount
 {
@@ -275,9 +271,6 @@ struct Argument
 	RefCount* ref2;
 	unsigned long unused;
 };
-
-// INFERRED: unknown global at 0x00821ca0 (likely a vtable / type tag); only its address is stored
-extern "C" void* g_00821ca0;
 
 struct Payload
 {

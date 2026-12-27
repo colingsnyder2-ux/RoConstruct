@@ -219,8 +219,6 @@ namespace RBX
 	}
 }
 
-#undef OGRE_NONCLIENT_BUILD
-
 namespace Ogre
 {
 	ColourValue toColourValue(const G3D::Color4& colour)

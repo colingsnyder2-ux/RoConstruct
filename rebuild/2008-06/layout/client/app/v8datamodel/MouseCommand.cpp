@@ -21,7 +21,6 @@ namespace RBX
 	}
 }
 
-#undef _RELEASEASSERT
 #pragma float_control(precise, off)
 
 namespace RBX

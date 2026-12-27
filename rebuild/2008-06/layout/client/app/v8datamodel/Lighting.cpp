@@ -5,7 +5,6 @@
 #include "v8datamodel/Sky.h"
 #include "util/RunStateOwner.h"
 #include "reflection/reflection.inl"
-#include "reflection/signal.h"
 
 namespace RBX
 {

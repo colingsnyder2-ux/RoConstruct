@@ -1130,39 +1130,31 @@ char* FilePacketLogger::UserIDTOString(unsigned char id)
 	}
 }
 
-using namespace RBX;
-using namespace RBX::Reflection;
-
-namespace
-{
-	typedef void Sig3(std::string, int, std::string);
-
-	struct Fire3Access : public TSignalDesc<Sig3>
-	{
-		void fire3(SignalSource* source, std::string a, int b, std::string c) const
-		{
-			TSignalInstance* instance = findSig(source);
-			if (instance)
-				(*instance)(a, b, c);
-		}
-	};
-}
-
-extern "C" void __fastcall fire3_004a0f00(
-    TSignalDesc<Sig3>* self, int unusedEdx, SignalSource* source, std::string a, int b, std::string c)
-{
-	static_cast<Fire3Access*>(self)->fire3(source, a, b, c);
-}
-
 namespace RBX
 {
+	namespace Reflection
+	{
+		// 004a0f00
+		template<int arity, typename CallbackSignature>
+		void SignalDescImpl<arity, CallbackSignature>::fire(SignalSource* source,
+		    typename boost::function_traits<CallbackSignature>::arg1_type arg1,
+		    typename boost::function_traits<CallbackSignature>::arg2_type arg2,
+		    typename boost::function_traits<CallbackSignature>::arg3_type arg3)
+		{
+			if (TSignalInstance* instance = findSig(source))
+				(*instance)(arg1, arg2, arg3);
+		}
+
+		template void SignalDescImpl<3, void(std::string, int, std::string)>::fire(
+		    SignalSource*, std::string, int, std::string);
+	}
+
 	namespace Network
 	{
 		const char sMarker[] = "NetworkMarker"; // 008244f8 (classDescriptor 004b18d0)
 
 		static Reflection::SignalDesc<Marker, void(void)> event_Received("Received");
 
-		extern boost::shared_ptr<Marker> (*nativeReplicatorNewMarker)();
 		boost::shared_ptr<Marker> (*nativeReplicatorNewMarker)() = &Marker::newMarker;
 
 		void reportNullBinding(Guid::Data id, int counter, const Name* lastName)
@@ -1177,8 +1169,6 @@ namespace RBX
 			throw std::runtime_error(std::string("Replicator: Can't find object for ") + id.scope->c_str());
 		}
 
-		class Replicator;
-		extern const char sReplicator[];
 		const char sReplicator[] =
 		    "NetworkReplicator"; // 008244e4 (RTTI $1?sReplicator@23@3QBDB; classDescriptor 004b3800)
 	}
@@ -1370,15 +1360,7 @@ namespace RBX { class Workspace : public Instance {};
 				peer = NULL;
 			}
 		}
-	}
-}
 
-#undef _RELEASEASSERT // the release binary has no RBXASSERT(descriptor->isMemberOf) code here
-
-namespace RBX
-{
-	namespace Network
-	{
 		void Replicator::onPropertyChanged(
 		    boost::shared_ptr<Instance> instance, const Reflection::PropertyDescriptor* descriptor)
 		{
@@ -1641,9 +1623,7 @@ namespace RBX
 	{
 		return ptr != other.ptr;
 	}
-}
 
-#undef _RELEASEASSERT
 // NOT BYTE-EXACT: 2005 of 2006 bytes (target frame 0xa0 / this 0xa4; the target keeps the zero constant in ebx and the class
 // descriptor in ebp, the index local shares the std::string temp slot at +0x50). ~12 variants measured, none closer.
 // 2008-06 native RBX::Network::Replicator::readInstanceNew 004b7250 (inactive; INFERRED name). Shape after the mined
@@ -1652,8 +1632,6 @@ namespace RBX
 // non-service the parent property or, for a service / illegal instance, just the parent id; resolvePendingBindings
 // 004a9250 and the stats counters (+0x2b88 item +0x174 / +0x178).
 
-namespace RBX
-{
 	namespace Network
 	{
 		// INFERRED: 004abaf0 (cdecl, 4 words: the guid and the last item type / name at +0x2d5c / +0x2d60).
@@ -1744,15 +1722,7 @@ namespace RBX
 			}
 			lastReceivedName = &descriptor->name;
 		}
-	}
-}
 
-#define NATIVE_REPLICATOR_NO_STATS_ITEM
-
-namespace RBX
-{
-	namespace Network
-	{
 		void Replicator::receiveData(Packet* packet) // 004b8b60
 		{
 			Profiling::Mark mark(*profileDataIn, false);
@@ -1760,15 +1730,7 @@ namespace RBX
 			stream.IgnoreBits(8);
 			readItems(stream);
 		}
-	}
-}
 
-#define NATIVE_REPLICATOR_NO_STATS_ITEM
-
-namespace RBX
-{
-	namespace Network
-	{
 		void Replicator::addReplicationContainer(Instance* container, bool flag)
 		{
 			if (container)
@@ -1778,15 +1740,7 @@ namespace RBX
 				container->visitDescendents(boost::bind(&Replicator::onDescendentAdded, this, _1));
 			}
 		}
-	}
-}
 
-#define NATIVE_REPLICATOR_NO_STATS_ITEM
-
-namespace RBX
-{
-	namespace Network
-	{
 		Replicator::ReplicationData& Replicator::addReplicationData(
 		    boost::shared_ptr<Instance> instance, bool listenChanges)
 		{
@@ -1825,15 +1779,7 @@ namespace RBX
 				instance->visitChildren(boost::bind(&Replicator::onDescendentAdded, this, _1));
 			}
 		}
-	}
-}
 
-#undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf) (as NetworkReplicator2008StatsItem.cpp)
-
-namespace RBX
-{
-	namespace Network
-	{
 		inline
 
 		void Replicator::readInstanceDelete(RakNet::BitStream& stream)

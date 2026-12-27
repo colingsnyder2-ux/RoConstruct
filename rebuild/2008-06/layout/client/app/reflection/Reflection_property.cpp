@@ -333,8 +333,6 @@ namespace RBX
 			}
 		}
 
-#undef E
-
 		template void RefPropDescriptor<Network::Players, Network::Player>::readValue(
 		    DescribedBase*, const XmlElement*, IReferenceBinder&) const;
 		template void RefPropDescriptor<Network::Players, Network::Player>::writeValue(
@@ -374,9 +372,6 @@ namespace RBX
 		RBX_REF_ALL(VelocityMotor, Hole)
 		RBX_REF_ALL(Network::Player, ModelInstance)
 		template bool RefPropDescriptor<Instance, Instance>::isReadOnly() const;
-#undef RBX_REF_ALL
-
-#undef RBX_REF_COMMON
 }}
 #pragma float_control(pop)
 
@@ -459,5 +454,4 @@ INSTANTIATE(G3D::Vector2int16)
 INSTANTIATE(G3D::Vector3)
 INSTANTIATE(G3D::Color3)
 INSTANTIATE(G3D::CoordinateFrame)
-#undef INSTANTIATE
 }}

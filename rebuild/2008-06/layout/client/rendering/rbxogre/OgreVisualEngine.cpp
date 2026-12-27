@@ -19,7 +19,6 @@
 #include "OgreRbxEntityImports/OgreVector3.h"
 #include "OgreRbx/RbxEntity2008.h"
 #include "AppUnit67C_2008/RbxSubEntity2008.h"
-#include <OgreCamera.h>
 
 namespace Ogre
 {
@@ -503,8 +502,6 @@ namespace Ogre
 		}
 	}
 } // namespace Ogre
-
-#define NOMINMAX // VisualEngine2008.h pulls <windows.h>; std::max below
 
 // INFERRED placeholder names (owner rule 2026-11-11): globals read by RbxEntity::collect 0067e2f0.
 extern bool nativeShadowThrottle;

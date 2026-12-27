@@ -188,12 +188,7 @@ namespace RBX
 	{
 		return force != G3D::Vector3::zero();
 	}
-}
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
-namespace RBX
-{
 	void BodyMover::onEvent(const RunService* source, Stepped event)
 	{
 		if (world && part.lock() && preventBodySleep())
@@ -339,8 +334,6 @@ void RBX::Rocket::abort()
 
 // INFERRED: the vendor version is `RBXASSERT(world==NULL); RBXASSERT(part==NULL);`. Under /DNDEBUG both asserts
 // INFERRED: the 2008 Body is selected the same way as in the sibling BodyMovers.cpp. That file also adds
-
-#define NATIVE_PRIMITIVE_NATIVE_BODY
 
 namespace RBX
 {

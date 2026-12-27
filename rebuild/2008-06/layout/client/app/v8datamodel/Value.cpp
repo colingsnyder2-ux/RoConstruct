@@ -19,7 +19,6 @@
 
 namespace RBX
 {
-	extern char sDoubleValue[];
 	char sIntValue[] = "IntValue";
 	char sBoolValue[] = "BoolValue";
 	char sStringValue[] = "StringValue";
@@ -69,7 +68,6 @@ namespace RBX
 	NATIVE_APPUNIT634_VALUE(G3D::CoordinateFrame, sCFrameValue, G3D::CoordinateFrame())
 	NATIVE_APPUNIT634_VALUE(G3D::Color3, sColor3Value, G3D::Color3())
 	NATIVE_APPUNIT634_VALUE(BrickColor, sBrickColorValue, BrickColor::random())
-#undef NATIVE_APPUNIT634_VALUE
 
 	// Creator::create for every Value class (DoubleValue's 0063a080 too; create<DoubleValue> 00639800 is counted by
 	// value-double2008-working.json).

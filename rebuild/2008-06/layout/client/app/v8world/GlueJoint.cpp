@@ -88,13 +88,7 @@ namespace RBX
 		G3D::Vector2 size = overlapInP0.size();
 		return Units::kmsForceToRbx(Constants::getKmsMaxJointForce(size.x, size.y));
 	}
-}
 
-#undef _RELEASEASSERT
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
-namespace RBX
-{
 	// INFERRED: codegen analog: first point is pointToWorldSpace written out in a force-inlined helper (pointToWorldSpace for both reverses the x87 operand order).
 	__forceinline G3D::Vector3 gluePointWorld(const G3D::CoordinateFrame& f, const G3D::Vector3& v)
 	{

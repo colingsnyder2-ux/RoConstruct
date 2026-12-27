@@ -1,6 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
 #include "OgreRbx/VRbxFont2008.h"
 #include "OgreRbx/VisualEngine2008.h"
 #include "OgreRbxNode/TwoDManager2008.h"

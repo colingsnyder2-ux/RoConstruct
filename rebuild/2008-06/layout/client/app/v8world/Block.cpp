@@ -384,12 +384,7 @@ namespace RBX
 			return &vertices[faceVertex[i / 4][i + 1]];
 		}
 	}
-}
 
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-
-namespace RBX
-{
 	const int Block::BLOCK_FACE_TO_VERTEX[6][4] = {
 	    {0, 2, 3, 1}, {0, 1, 5, 4}, {0, 4, 6, 2}, {4, 5, 7, 6}, {2, 6, 7, 3}, {1, 3, 7, 5}};
 

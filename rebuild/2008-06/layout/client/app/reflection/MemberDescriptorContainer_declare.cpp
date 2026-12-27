@@ -4,7 +4,6 @@
 #pragma include_alias("reflection/object.h", "ReflectionObject2008.h")
 #pragma include_alias("util/Name.h", "UtilName2008.h")
 #pragma include_alias("reflection/member.h", "ReflectionMember2008.h")
-#undef _RELEASEASSERT
 #include "reflection/object.h"
 
 namespace RBX

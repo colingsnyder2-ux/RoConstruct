@@ -293,34 +293,19 @@ namespace Ogre
 			mCameraNotified = true;
 		}
 	}
-}
 
-#undef OGRE_NONCLIENT_BUILD
-
-namespace Ogre
-{
 	// INFERRED: member name from original assignment at 0067c520 and callers.
 	void RbxEntity::setMesh(MeshPtr mesh)
 	{
 		mMesh = mesh;
 	}
-}
 
-#undef OGRE_NONCLIENT_BUILD
-
-namespace Ogre
-{
 	// INFERRED name: original 0067d3d0 clears Entity::mSubEntityList.
 	void RbxEntity::func_0067d3d0()
 	{
 		mSubEntityList.clear();
 	}
-}
 
-#undef OGRE_NONCLIENT_BUILD
-
-namespace Ogre
-{
 	void RbxEntity::removeSubEntity(RbxSubEntity* subEntity)
 	{
 		for (SubEntityList::iterator it = mSubEntityList.begin(); it != mSubEntityList.end(); ++it)

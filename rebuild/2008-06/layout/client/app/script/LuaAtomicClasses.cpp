@@ -855,23 +855,6 @@ template<> void Bridge<T, true>::on_newindex(T& object, const char* name, lua_St
 		{ throw std::runtime_error(G3D::format("Enums cannot be modified")); }
 		template<> void Bridge<EnumDescriptorPtr, true>::on_newindex(EnumDescriptorPtr& object, const char* name, lua_State* L)
 		{ throw std::runtime_error(G3D::format("Enum cannot be modified")); }
-		template<> void Bridge<EnumDescriptorItemPtr, true>::on_newindex(EnumDescriptorItemPtr& object, const char* name, lua_State* L)
-		{ throw std::runtime_error(G3D::format("EnumItem cannot be modified")); }
-
-		template<> int Bridge<EnumDescriptorItemPtr, true>::on_index(const EnumDescriptorItemPtr& object, const char* name, lua_State* L)
-		{
-			if (strcmp(name, "Name") == 0)
-			{
-				lua_pushstring(L, object->name.c_str());
-				return 1;
-			}
-			if (strcmp(name, "Value") == 0)
-			{
-				lua_pushnumber(L, object->value);
-				return 1;
-			}
-			throw std::runtime_error(G3D::format("%s is not a valid member", name));
-		}
 
 		template<> int Bridge<EnumDescriptorPtr, true>::on_index(const EnumDescriptorPtr& object, const char* name, lua_State* L)
 		{
@@ -1747,15 +1730,7 @@ namespace RBX
 template boost::function0<void, std::allocator<boost::function_base> >::function0(
     F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
 template void RBX::Name::callDoDeclare<RBX::sLocalScript>();
-template class RBX::Lua::Bridge<RBX::Lua::EnumDescriptorItemPtr, true>;
-template bool RBX::Lua::Bridge<RBX::Lua::EnumDescriptorItemPtr, true>::getValue<RBX::Reflection::Value>(
-    lua_State*, size_t, RBX::Reflection::Value&);
 template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>;
-template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>::getValue<RBX::Reflection::Value>(
-    lua_State*, size_t, RBX::Reflection::Value&);
-template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>;
-template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>::getValue<RBX::Reflection::Value>(
-    lua_State*, size_t, RBX::Reflection::Value&);
 
 template<>
 int SignalBridge::on_index(const boost::shared_ptr<Reflection::SignalInstance>& object, const char* name, lua_State* L)
@@ -2001,8 +1976,6 @@ template class boost::shared_ptr<boost::signals::connection>;
 template class std::_Vector_const_iterator<boost::any, std::allocator<boost::any> >;
 
 template class RBX::Lua::Bridge<boost::signals::connection, true>;
-template bool RBX::Lua::Bridge<boost::signals::connection, true>::getValue<RBX::Reflection::Value>(
-    lua_State*, size_t, RBX::Reflection::Value&);
 template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>;
 template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>,
     false>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);

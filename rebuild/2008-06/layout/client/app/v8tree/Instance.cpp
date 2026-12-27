@@ -23,7 +23,6 @@
 #include "util/Object.inl"
 #include "v8tree/Service.inl"
 #include "reflection/signal.inl"
-#include "v8datamodel/GlobalSettings.inl"
 #include "AppLeaves2008/DHTMLWindowService2008.h"
 
 namespace RBX

@@ -3,9 +3,7 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/ModelInstance.h"
 #include "humanoid/HumanoidStates3.h"
-#define NATIVE_HUMANOID2008_DONOR_CONNECTOR
 #include "humanoid/Humanoid2008.h"
-#include "util/Math.h"
 #include "v8datamodel/PhysicsService.h"
 #include "v8world/SimJobStage2008.h" // SimJobStage::removeSimJob 0064d1f0 (MovingNoPhysicsBase::release 0066ed50)
 

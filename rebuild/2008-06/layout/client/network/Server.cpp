@@ -4,7 +4,6 @@
 #include "Network/NetworkSettings.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/Message.h"
-#include "Network/ClientProxy2008.h"
 
 namespace RBX
 {

@@ -104,24 +104,4 @@ namespace RBX
 		boost::call_once(SafeChat_singleton, once_SafeChat_singleton);
 		return *sing;
 	}
-
-// INFERRED: getSafeChatPath (name for 00657c40 chosen from the function's behavior)
-
-	namespace LDraw2Lua
-	{
-		std::string resolveMapPath(const char* path);
-	}
-
-	static __declspec(noinline) std::string getSafeChatPath()
-	{
-		return LDraw2Lua::resolveMapPath("Fonts\\safechat.xml");
-	}
-
-	void use(const char* path);
-
-	void loadSafeChat()
-	{
-		std::string path = getSafeChatPath();
-		use(path.c_str());
-	}
 }

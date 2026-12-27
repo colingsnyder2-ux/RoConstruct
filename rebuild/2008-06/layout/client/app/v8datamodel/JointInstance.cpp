@@ -7,8 +7,6 @@
 #include "reflection/Metadata.h"
 #include "v8world/SnapJoint.h"
 #include "v8world/WeldJoint.h"
-#include "v8datamodel/Camera.h"
-#include "v8datamodel/ScriptMouseCommand.h"
 
 namespace RBX
 {
@@ -270,7 +268,6 @@ namespace RBX
 
 #include "v8world/MotorJoint.h"
 extern "C" void _ReadWriteBarrier();
-extern "C" double __cdecl fabs(double);
 const float toleranceBase = 1.0f;
 extern const float toleranceScale;
 

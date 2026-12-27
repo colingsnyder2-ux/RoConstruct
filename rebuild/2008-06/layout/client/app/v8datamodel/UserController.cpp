@@ -8,10 +8,6 @@
 #include "v8datamodel/Camera.h"
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
-#include "util/MovementKeys.h"
-#include "util/UserInputBase.h"
-#include <string>
-#include "reflection/signal.h"
 #include "reflection/reflection.inl"
 
 namespace RBX

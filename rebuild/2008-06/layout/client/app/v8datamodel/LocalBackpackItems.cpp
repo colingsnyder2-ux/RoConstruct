@@ -1,11 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo();
 
-namespace RBX
-{
-	class Instance;
-}
-
 namespace boost
 {
 	template<class T>

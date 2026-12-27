@@ -4,8 +4,6 @@
 
 void RBX::SpatialHash::doStats() const {}
 
-#undef _RELEASEASSERT
-
 namespace RBX
 {
 	IRenderable::~IRenderable()

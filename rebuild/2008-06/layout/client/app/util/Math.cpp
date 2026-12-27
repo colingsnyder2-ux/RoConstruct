@@ -3,7 +3,6 @@
 #undef _RELEASEASSERT
 #include "util/Math.h"
 #include "util/Debug.h"
-#include <math.h>
 #include "util/Quaternion.h"
 #include "RenderLib/SceneManager2008.h"
 #define LODWORD(x) (*(DWORD*)(&x))
@@ -743,12 +742,7 @@ namespace RBX
 		const float* result = lower < upper ? &gravity : &speed;
 		return *result;
 	}
-}
 
-extern "C" double __cdecl sqrt(double);
-
-namespace RBX
-{
 	Quaternion& Quaternion::operator=(const Quaternion& other) // 005dd550
 	{
 		this->w = other.w;

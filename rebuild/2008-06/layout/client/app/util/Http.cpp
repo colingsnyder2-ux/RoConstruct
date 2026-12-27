@@ -290,8 +290,6 @@ namespace RBX
 	bool skipTrustCheck;
 	boost::once_flag trustCheckOnce = BOOST_ONCE_INIT;
 
-	extern bool skipTrustCheck;
-
 	void initializeTrustCheck()
 	{
 		DWORD value = 0;
@@ -562,8 +560,6 @@ bool RBX::Http::isScript(const char* url)
 
 namespace RBX
 {
-	extern int httpTransportMode;
-
 	void Http::post(std::istream& input, bool compress, std::string& response)
 	{
 		if (additionalHeaders.empty())
@@ -605,7 +601,6 @@ namespace RBX
 		}
 	}
 
-	extern boost::once_flag trustCheckOnce;
 	void initializeTrustCheck();
 
 	bool Http::trustCheck(const char* url)

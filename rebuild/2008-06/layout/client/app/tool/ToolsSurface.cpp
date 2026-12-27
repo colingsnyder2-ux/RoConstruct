@@ -27,8 +27,6 @@
 
 namespace RBX
 {
-	extern char sAxisMoveTool[];
-
 	bool hitMoveHandles(const Extents&, const G3D::Ray&, G3D::Vector3&, NormalId&);
 	void recordCameraHistory(const char*, const Instance*);
 
@@ -474,7 +472,6 @@ RBX_SURFACE_CURSOR(InletTool, "InletCursor")
 void InletTool::applyToSurface(Surface* surface) { surface->getPartInstance()->destroyJoints(); surface->flat(); surface->setSurfaceType(INLET); surface->getPartInstance()->join(); ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))->playSound(PING_SOUND); }
 RBX_SURFACE_CURSOR(HingeTool, "HingeCursor")
 void HingeTool::applyToSurface(Surface* surface) { surface->getPartInstance()->destroyJoints(); surface->setSurfaceType(ROTATE); surface->setSurfaceInput(Controller::NO_INPUT); surface->setParamA(0.0f); surface->setParamB(0.0f); surface->getPartInstance()->join(); }
-#undef RBX_SURFACE_CURSOR
 
 #define RBX_MOTOR_TOOL(Class, Input) \
 const std::string Class::getCursorName() const { return "MotorCursor"; } \
@@ -483,7 +480,6 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 RBX_MOTOR_TOOL(RightMotorTool, Controller::RIGHT_TRACK_INPUT)
 RBX_MOTOR_TOOL(LeftMotorTool, Controller::LEFT_TRACK_INPUT)
 RBX_MOTOR_TOOL(OscillateMotorTool, Controller::SIN_INPUT)
-#undef RBX_MOTOR_TOOL
 
 	char sFlatTool[] = "FlatTool";
 
