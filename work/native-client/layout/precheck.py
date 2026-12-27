@@ -1,4 +1,4 @@
-"""precheck.py OPS.json: seconds instead of a gate. Compiles the batch's texts and reports what the link would trip over:
+"""precheck.py OPS.json [REGEX]: (REGEX = also recompile units whose text matches, for a changed shared header) seconds instead of a gate. Compiles the batch's texts and reports what the link would trip over:
 missing = a name only a removed or rewritten unit defined, which a remaining unit still uses;
 winner  = an inline whose linked copy lived in a removed or rewritten unit and whose next copy has another body that is not exact;
 dup     = a plain (non-COMDAT) definition that another unit also defines;
@@ -20,6 +20,7 @@ def main(p):
             if Path(o['from']).name in C.want: C.want.add(Path(o['to']).name)
             if o['to'] not in texts: new[o['to']] = C(o['to'], (fold.L / o['from']).read_text(encoding='latin-1'), C.flags(o['from']))[0]
     T = [o for o in ops if 'text' in o]
+    if len(sys.argv) > 2: T += [dict(into=f, text=fold.L / f) for f in fold.units() if f not in dead | texts and f.startswith('client/') and re.search(sys.argv[2], (fold.L / f).read_text(encoding='latin-1'))]; print(len(T), 'units')
     with ThreadPoolExecutor(6) as ex:
         for o, (m, e) in zip(T, ex.map(lambda o: C(o['into'], Path(o['text']).read_text(encoding='latin-1'), o.get('flags') or C.flags(o['into'])), T)):
             if m is None: print('compile', o['into'], *[l[-200:] for l in e.splitlines() if 'error' in l][:3], sep='\n  '); return 1
@@ -86,6 +87,16 @@ def main(p):
     for f, m in rest.items():
         for n in m.defs: where.setdefault(n, []).append(f)
     dup = {(n, x) for f, m in new.items() for n in plain(m) for x in where[n] if x != f} | {(n, f) for f, m in rest.items() if f not in new for n in plain(m) for x in where[n] if x in new}
+    def once(m):      # names in 'no duplicates' COMDATs (explicit specialisations): any second copy is LNK4006
+        import struct
+        b, (o, k) = m.b, struct.unpack_from('<II', m.b, 8); sel, i = {}, 0
+        while i < k:
+            v, sec, ty, sc, aux = struct.unpack_from('<IhHBB', b, o + 18 * i + 8)
+            if sc == 3 and aux and not v and sec > 0: sel.setdefault(sec, b[o + 18 * (i + 1) + 14])
+            i += 1 + aux
+        return {n for n, v, sec, sc in m.syms.values() if sec > 0 and sc == 2 and sel.get(sec) == 1}
+    on1 = {f: once(m) for f, m in rest.items()}
+    dup |= {(n, x) for f, m in new.items() for n in on1[f] for x in where[n] if x != f} | {(n, f) for f, m in rest.items() if f not in new for n in on1[f] for x in where[n] if x in new}
     for n, f in sorted(dup): print('dup', n[:150], 'also in', f[7:]); bad += 1
     inits = lambda m: {norm(n) for n, v, sec, sc in m.syms.values() if sec > 0 and n.startswith('??__E')}
     left = set().union(*map(inits, rest.values()))
