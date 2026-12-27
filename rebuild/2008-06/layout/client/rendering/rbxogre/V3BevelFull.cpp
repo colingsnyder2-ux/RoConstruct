@@ -8,7 +8,7 @@ namespace RBX
 		extern float currentBevel;
 	}
 }
-extern const G3D::Vector2 flatTextureOrigin;
+static const G3D::Vector2 flatTextureOrigin(0.015625f, 8.0f / 9.0f);
 template<RBX::NormalId id>
 static inline G3D::Vector3 faceHalf(const G3D::Vector3& size,float inset){
 	const G3D::Vector3& mapped=RBX::uvwToObject<id>(size);

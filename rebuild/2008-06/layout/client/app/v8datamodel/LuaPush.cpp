@@ -126,51 +126,7 @@ namespace RBX
 	// INFERRED: Value.cpp omitted DoubleValue ("NumberValue") desc_Value static initializer
 	Reflection::BoundProp<double, 1> DoubleValue::desc_Value(
 	    "Value", "Data", &DoubleValue::value, Reflection::PropertyDescriptor::STANDARD);
-
-	// INFERRED: provides RefPropDescriptorRefIO's Local_RefIO_NameValue::setValue(Local_RefIO_Handle)
-	struct Local_RefIO_Handle
-	{
-		void* ptr;
-		void* count;
-
-		~Local_RefIO_Handle() {}
-	};
-
-	struct Local_RefIO_NameValue
-	{
-		void setValue(Local_RefIO_Handle h);
-	};
-
-	void Local_RefIO_NameValue::setValue(Local_RefIO_Handle h)
-	{
-		InstanceHandle ih;
-		std::memcpy(&ih, &h, sizeof(ih));
-		reinterpret_cast<XmlNameValuePair*>(this)->setValue(ih);
-	}
 }
-
-// INFERRED: cdecl sret helper for uncompiled BrickMesh::create (createBrick0/createBrick/createClothed); delegates to compiled MeshFactory<PBBMesh,3>::create so Bricks/Parts render in 3D.
-extern "C" void* __cdecl stopgap_pbb_mesh_create(const G3D::Vector3& size, unsigned int surfaces);
-
-extern "C" void* __cdecl stopgap_null_mesh_ref(void* sret, const G3D::Vector3& size, unsigned int surfaces)
-{
-	if (sret)
-	{
-		*(void**)sret = 0;
-		G3D::ReferenceCountedObject* mesh =
-		    reinterpret_cast<G3D::ReferenceCountedObject*>(stopgap_pbb_mesh_create(size, surfaces));
-		if (mesh)
-		{
-			G3D::ReferenceCountedPointer<G3D::ReferenceCountedObject>* ref =
-			    reinterpret_cast<G3D::ReferenceCountedPointer<G3D::ReferenceCountedObject>*>(sret);
-			*ref = mesh;
-		}
-	}
-	return sret;
-}
-
-// INFERRED: flat face UV origin in 32-column brick palette texture (used by V2_bevelPlain / V2_bevelFull)
-extern const G3D::Vector2 flatTextureOrigin(0.015625f, 8.0f / 9.0f);
 
 // INFERRED: fixes main-cycle startup crash in EnumPropDescriptor<NetworkSettings, PhysicsReceiveMethod>::readValue+0x3a
 template<>
@@ -187,24 +143,4 @@ namespace RBX
 	{
 		return Name::declare<sJointInstance>();
 	}
-
-	struct UserInputBase;
-
-	class PlayerController
-	{
-	public:
-		const UserInputBase* getHardwareDevice() const;
-	};
-
-	const UserInputBase* PlayerController::getHardwareDevice() const
-	{
-		return 0;
-	}
 }
-
-struct Detector;
-
-struct Instance
-{
-	Detector* getDetector();
-};

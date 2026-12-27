@@ -1,4 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include <AppDraw/HitTest.h>
 #include "tool/BasicMouseTools.h"
 #include "tool/PartDragTool.h"
 #include "v8datamodel/DataModel.h"
@@ -197,23 +198,28 @@ namespace RBX
 			    ->onMouseDown(input);
 	}
 
-	float moveHandleRadius(const G3D::Vector3&, const G3D::Vector3&);
+	class HandleHitTest
+	{
+	public:
+		static bool hitTestHandleLocal(
+		    const Extents&, const G3D::CoordinateFrame&, const G3D::Ray&, G3D::Vector3&, NormalId&);
+	};
 
-	bool hitMoveHandlesInFrame(const Extents& box, const G3D::CoordinateFrame& frame, const G3D::Ray& ray,
+	bool HandleHitTest::hitTestHandleLocal(const Extents& box, const G3D::CoordinateFrame& frame, const G3D::Ray& ray,
 	    G3D::Vector3& result, NormalId& face)
 	{
 		for (int i = 0; i < 6; ++i)
 		{
-			G3D::Vector3 center = box.faceCenter(static_cast<NormalId>(i));
-			center += normalIdToVector3(static_cast<NormalId>(i)) * 3.f;
+			G3D::Vector3 center = box.faceCenter((NormalId)i);
+			center += normalIdToVector3((NormalId)i) * 3.f;
 			G3D::Vector3 point = frame.pointToWorldSpace(center);
-			float radius = moveHandleRadius(ray.origin, point);
+			float radius = HitTest::distanceToHandleRadius(ray.origin, point);
 			G3D::Vector3 hit;
 			bool found = G3D::CollisionDetection::collisionTimeForMovingPointFixedSphere(
 			                 ray.origin, ray.direction, G3D::Sphere(point, radius), hit) != G3D::inf();
 			if (found)
 			{
-				face = static_cast<NormalId>(i);
+				face = (NormalId)i;
 				result = point;
 				return true;
 			}
@@ -225,16 +231,7 @@ namespace RBX
 	{
 		G3D::CoordinateFrame frame(box.center());
 		Extents local = Extents::fromCenterCorner(G3D::Vector3::zero(), box.size() * 0.5f);
-		return hitMoveHandlesInFrame(local, frame, ray, point, face);
-	}
-
-	float moveHandleRadius(const G3D::Vector3& origin, const G3D::Vector3& point)
-	{
-		float distance = (origin - point).magnitude();
-		float radius = 0.5f;
-		if (distance > 0.5f / (3.14f / 180.0f))
-			radius = distance * (3.14f / 180.0f);
-		return radius;
+		return HandleHitTest::hitTestHandleLocal(local, frame, ray, point, face);
 	}
 
 	void UserInputBase::getMovementKeys(MovementKeys& keys) const

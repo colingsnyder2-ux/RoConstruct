@@ -108,7 +108,6 @@ void roc_dead_trap()
 #pragma comment(linker, "/alternatename:__imp_??1String_00562670@@QAE@XZ=__imp_??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ")
 #pragma comment(linker, "/alternatename:__imp_??1Text2@@QAE@XZ=__imp_??1?$CStringT@DV?$StrTraitMFC_DLL@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@XZ")
 #pragma comment(linker, "/alternatename:_g@4=?findColor@LDraw2RobloxMapRoot@LDraw2Lua@RBX@@QAEPAVLDraw2RobloxColorMap@23@H@Z")
-#pragma comment(linker, "/alternatename:_stopgap_pbb_mesh_create=?create@?$MeshFactory@VPBBMesh@ViewNew@RBX@@$03@ViewNew@RBX@@SAPAVPBBMesh@23@ABVVector3@G3D@@VRenderSurfaceTypes@23@@Z")
 // bdiff bridge-missing-aliases-b.txt (includes SetParentFix2008 struct/class manglings).
 #pragma comment(linker, "/alternatename:?convertToValue@?$StringConverter@VCoordinateFrame@G3D@@@RBX@@SA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAVCoordinateFrame@G3D@@@Z=?a1_@?$storage1@V?$arg@$00@boost@@@_bi@boost@@SA?AV?$arg@$00@3@XZ")
 #pragma comment(linker, "/alternatename:?putInPipeline@IPipelined@RBX@@QAEXPAUIStage@2@@Z=?putInKernel@IPipelined@RBX@@UAEXPAVKernel@2@@Z")
@@ -203,3 +202,4 @@ void roc_dead_trap()
 #pragma comment(linker, "/alternatename:?fire@?$SignalDescImpl@$02$$A6AXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H0@Z@Reflection@RBX@@QAEXPAVSignalSource@23@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H1@Z=@fire3_004a0f00@72")
 // bdiff aliases-b169.txt
 #pragma comment(linker, "/alternatename:?getAnchored@Assembly@RBX@@QBE_NXZ=?getAnchored@Clump@RBX@@QBE_NXZ")
+#pragma comment(linker, "/alternatename:_stopgap_pbb_mesh_create=?create@?$MeshFactory@VPBBMesh@ViewNew@RBX@@$03@ViewNew@RBX@@SAPAVPBBMesh@23@ABVVector3@G3D@@VRenderSurfaceTypes@23@@Z")

@@ -7,13 +7,13 @@
 
 namespace RBX
 {
-	float HitTest::distanceToHandleRadius(const G3D::Vector3& a, const G3D::Vector3& b)
+	float HitTest::distanceToHandleRadius(const G3D::Vector3& origin, const G3D::Vector3& point)
 	{
-		float distance = (a - b).magnitude();
-		float result = 0.5f;
-		if (distance > 28.66242027282715f)
-			result = distance * 0.017444444820284843f;
-		return result;
+		float distance = (origin - point).magnitude();
+		float radius = 0.5f;
+		if (distance > 0.5f / (3.14f / 180.0f))
+			radius = distance * (3.14f / 180.0f);
+		return radius;
 	}
 
 	bool HitTest::hitTestBox(
@@ -59,14 +59,5 @@ namespace RBX
 		}
 
 		return false;
-	}
-
-	inline float moveHandleRadius(const G3D::Vector3& origin, const G3D::Vector3& point)
-	{
-		float distance = (origin - point).magnitude();
-		float radius = 0.5f;
-		if (distance > 0.5f / (3.14f / 180.0f))
-			radius = distance * (3.14f / 180.0f);
-		return radius;
 	}
 }

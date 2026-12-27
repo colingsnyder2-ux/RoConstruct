@@ -128,91 +128,93 @@ typedef struct
 typedef enum
 {
     FMOD_OK,                        /* No errors. */
-    FMOD_ERR_ALREADYLOCKED,         /* Tried to call lock a second time before unlock was called. */
-    FMOD_ERR_BADCOMMAND,            /* Tried to call a function on a data type that does not allow this type of functionality (ie calling Sound::lock on a streaming sound). */
-    FMOD_ERR_CDDA_DRIVERS,          /* Neither NTSCSI nor ASPI could be initialised. */
-    FMOD_ERR_CDDA_INIT,             /* An error occurred while initialising the CDDA subsystem. */
-    FMOD_ERR_CDDA_INVALID_DEVICE,   /* Couldn't find the specified device. */
-    FMOD_ERR_CDDA_NOAUDIO,          /* No audio tracks on the specified disc. */
-    FMOD_ERR_CDDA_NODEVICES,        /* No CD/DVD devices were found. */ 
-    FMOD_ERR_CDDA_NODISC,           /* No disc present in the specified drive. */
-    FMOD_ERR_CDDA_READ,             /* A CDDA read error occurred. */
-    FMOD_ERR_CHANNEL_ALLOC,         /* Error trying to allocate a channel. */
-    FMOD_ERR_CHANNEL_STOLEN,        /* The specified channel has been reused to play another sound. */
-    FMOD_ERR_COM,                   /* A Win32 COM related error occured. COM failed to initialize or a QueryInterface failed meaning a Windows codec or driver was not installed properly. */
-    FMOD_ERR_DMA,                   /* DMA Failure.  See debug output for more information. */
-    FMOD_ERR_DSP_CONNECTION,        /* DSP connection error.  Connection possibly caused a cyclic dependancy. */
-    FMOD_ERR_DSP_FORMAT,            /* DSP Format error.  A DSP unit may have attempted to connect to this network with the wrong format. */
-    FMOD_ERR_DSP_NOTFOUND,          /* DSP connection error.  Couldn't find the DSP unit specified. */
-    FMOD_ERR_DSP_RUNNING,           /* DSP error.  Cannot perform this operation while the network is in the middle of running.  This will most likely happen if a connection or disconnection is attempted in a DSP callback. */
-    FMOD_ERR_DSP_TOOMANYCONNECTIONS,/* DSP connection error.  The unit being connected to or disconnected should only have 1 input or output. */
-    FMOD_ERR_FILE_BAD,              /* Error loading file. */
-    FMOD_ERR_FILE_COULDNOTSEEK,     /* Couldn't perform seek operation.  This is a limitation of the medium (ie netstreams) or the file format. */
-    FMOD_ERR_FILE_DISKEJECTED,      /* Media was ejected while reading. */
-    FMOD_ERR_FILE_EOF,              /* End of file unexpectedly reached while trying to read essential data (truncated data?). */
-    FMOD_ERR_FILE_NOTFOUND,         /* File not found. */
-    FMOD_ERR_FILE_UNWANTED,         /* Unwanted file access occured. */
-    FMOD_ERR_FORMAT,                /* Unsupported file or audio format. */
-    FMOD_ERR_HTTP,                  /* A HTTP error occurred. This is a catch-all for HTTP errors not listed elsewhere. */
-    FMOD_ERR_HTTP_ACCESS,           /* The specified resource requires authentication or is forbidden. */
-    FMOD_ERR_HTTP_PROXY_AUTH,       /* Proxy authentication is required to access the specified resource. */
-    FMOD_ERR_HTTP_SERVER_ERROR,     /* A HTTP server error occurred. */
-    FMOD_ERR_HTTP_TIMEOUT,          /* The HTTP request timed out. */
-    FMOD_ERR_INITIALIZATION,        /* FMOD was not initialized correctly to support this function. */
-    FMOD_ERR_INITIALIZED,           /* Cannot call this command after System::init. */
-    FMOD_ERR_INTERNAL,              /* An error occured that wasn't supposed to.  Contact support. */
-    FMOD_ERR_INVALID_ADDRESS,       /* On Xbox 360, this memory address passed to FMOD must be physical, (ie allocated with XPhysicalAlloc.) */
-    FMOD_ERR_INVALID_FLOAT,         /* Value passed in was a NaN, Inf or denormalized float. */
-    FMOD_ERR_INVALID_HANDLE,        /* An invalid object handle was used. */
-    FMOD_ERR_INVALID_PARAM,         /* An invalid parameter was passed to this function. */
-    FMOD_ERR_INVALID_SPEAKER,       /* An invalid speaker was passed to this function based on the current speaker mode. */
-    FMOD_ERR_INVALID_VECTOR,        /* The vectors passed in are not unit length, or perpendicular. */
-    FMOD_ERR_IRX,                   /* PS2 only.  fmodex.irx failed to initialize.  This is most likely because you forgot to load it. */
-    FMOD_ERR_MAXAUDIBLE,            /* Reached maximum audible playback count for this sound's soundgroup. */
-    FMOD_ERR_MEMORY,                /* Not enough memory or resources. */
-    FMOD_ERR_MEMORY_IOP,            /* PS2 only.  Not enough memory or resources on PlayStation 2 IOP ram. */
-    FMOD_ERR_MEMORY_SRAM,           /* Not enough memory or resources on console sound ram. */
-    FMOD_ERR_MEMORY_CANTPOINT,      /* Can't use FMOD_OPENMEMORY_POINT on non PCM source data, or non mp3/xma/adpcm data if FMOD_CREATECOMPRESSEDSAMPLE was used. */
-    FMOD_ERR_NEEDS2D,               /* Tried to call a command on a 3d sound when the command was meant for 2d sound. */
-    FMOD_ERR_NEEDS3D,               /* Tried to call a command on a 2d sound when the command was meant for 3d sound. */
-    FMOD_ERR_NEEDSHARDWARE,         /* Tried to use a feature that requires hardware support.  (ie trying to play a VAG compressed sound in software on PS2). */
-    FMOD_ERR_NEEDSSOFTWARE,         /* Tried to use a feature that requires the software engine.  Software engine has either been turned off, or command was executed on a hardware channel which does not support this feature. */
-    FMOD_ERR_NET_CONNECT,           /* Couldn't connect to the specified host. */
-    FMOD_ERR_NET_SOCKET_ERROR,      /* A socket error occurred.  This is a catch-all for socket-related errors not listed elsewhere. */
-    FMOD_ERR_NET_URL,               /* The specified URL couldn't be resolved. */
-    FMOD_ERR_NET_WOULD_BLOCK,       /* Operation on a non-blocking socket could not complete immediately. */
-    FMOD_ERR_NOTREADY,              /* Operation could not be performed because specified sound is not ready. */
-    FMOD_ERR_OUTPUT_ALLOCATED,      /* Error initializing output device, but more specifically, the output device is already in use and cannot be reused. */
-    FMOD_ERR_OUTPUT_CREATEBUFFER,   /* Error creating hardware sound buffer. */
-    FMOD_ERR_OUTPUT_DRIVERCALL,     /* A call to a standard soundcard driver failed, which could possibly mean a bug in the driver or resources were missing or exhausted. */
-    FMOD_ERR_OUTPUT_FORMAT,         /* Soundcard does not support the minimum features needed for this soundsystem (16bit stereo output). */
-    FMOD_ERR_OUTPUT_INIT,           /* Error initializing output device. */
-    FMOD_ERR_OUTPUT_NOHARDWARE,     /* FMOD_HARDWARE was specified but the sound card does not have the resources nescessary to play it. */
-    FMOD_ERR_OUTPUT_NOSOFTWARE,     /* Attempted to create a software sound but no software channels were specified in System::init. */
-    FMOD_ERR_PAN,                   /* Panning only works with mono or stereo sound sources. */
-    FMOD_ERR_PLUGIN,                /* An unspecified error has been returned from a 3rd party plugin. */
-    FMOD_ERR_PLUGIN_MISSING,        /* A requested output, dsp unit type or codec was not available. */
-    FMOD_ERR_PLUGIN_RESOURCE,       /* A resource that the plugin requires cannot be found. (ie the DLS file for MIDI playback) */
-    FMOD_ERR_PLUGIN_INSTANCES,      /* The number of allowed instances of a plugin has been exceeded. */
-    FMOD_ERR_RECORD,                /* An error occured trying to initialize the recording device. */
-    FMOD_ERR_REVERB_INSTANCE,       /* Specified Instance in FMOD_REVERB_PROPERTIES couldn't be set. Most likely because another application has locked the EAX4 FX slot. */
-    FMOD_ERR_SUBSOUNDS,             /* The error occured because the sound referenced contains subsounds.  (ie you cannot play the parent sound as a static sample, only its subsounds.) */
-    FMOD_ERR_SUBSOUND_ALLOCATED,    /* This subsound is already being used by another sound, you cannot have more than one parent to a sound.  Null out the other parent's entry first. */
-    FMOD_ERR_TAGNOTFOUND,           /* The specified tag could not be found or there are no tags. */
-    FMOD_ERR_TOOMANYCHANNELS,       /* The sound created exceeds the allowable input channel count.  This can be increased using the maxinputchannels parameter in System::setSoftwareFormat. */
-    FMOD_ERR_UNIMPLEMENTED,         /* Something in FMOD hasn't been implemented when it should be! contact support! */
-    FMOD_ERR_UNINITIALIZED,         /* This command failed because System::init or System::setDriver was not called. */
-    FMOD_ERR_UNSUPPORTED,           /* A command issued was not supported by this object.  Possibly a plugin without certain callbacks specified. */
-    FMOD_ERR_UPDATE,                /* An error caused by System::update occured. */
-    FMOD_ERR_VERSION,               /* The version number of this file format is not supported. */
-
-    FMOD_ERR_EVENT_FAILED,          /* An Event failed to be retrieved, most likely due to 'just fail' being specified as the max playbacks behavior. */
-    FMOD_ERR_EVENT_INTERNAL,        /* An error occured that wasn't supposed to.  See debug log for reason. */
-    FMOD_ERR_EVENT_INFOONLY,        /* Can't execute this command on an EVENT_INFOONLY event. */
-    FMOD_ERR_EVENT_MAXSTREAMS,      /* Event failed because 'Max streams' was hit when FMOD_INIT_FAIL_ON_MAXSTREAMS was specified. */
-    FMOD_ERR_EVENT_MISMATCH,        /* FSB mis-matches the FEV it was compiled with. */
-    FMOD_ERR_EVENT_NAMECONFLICT,    /* A category with the same name already exists. */
-    FMOD_ERR_EVENT_NOTFOUND,        /* The requested event, event group, event category or event property could not be found. */
+    FMOD_ERR_ALREADYLOCKED,         /* Tried to call lock a second time before unlock was called.  */
+    FMOD_ERR_BADCOMMAND,            /* Tried to call a function on a data type that does not allow this type of functionality (ie calling Sound::lock on a streaming sound).  */
+    FMOD_ERR_CDDA_DRIVERS,          /* Neither NTSCSI nor ASPI could be initialised.  */
+    FMOD_ERR_CDDA_INIT,             /* An error occurred while initialising the CDDA subsystem.  */
+    FMOD_ERR_CDDA_INVALID_DEVICE,   /* Couldn't find the specified device.  */
+    FMOD_ERR_CDDA_NOAUDIO,          /* No audio tracks on the specified disc.  */
+    FMOD_ERR_CDDA_NODEVICES,        /* No CD/DVD devices were found.  */
+    FMOD_ERR_CDDA_NODISC,           /* No disc present in the specified drive.  */
+    FMOD_ERR_CDDA_READ,             /* A CDDA read error occurred.  */
+    FMOD_ERR_CHANNEL_ALLOC,         /* Error trying to allocate a channel.  */
+    FMOD_ERR_CHANNEL_STOLEN,        /* The specified channel has been reused to play another sound.  */
+    FMOD_ERR_COM,                   /* A Win32 COM related error occured. COM failed to initialize or a QueryInterface failed meaning a Windows codec or driver was not installed properly.  */
+    FMOD_ERR_DMA,                   /* DMA Failure.  See debug output for more information.  */
+    FMOD_ERR_DSP_CONNECTION,        /* DSP connection error.  Connection possibly caused a cyclic dependancy.  */
+    FMOD_ERR_DSP_FORMAT,            /* DSP Format error.  A DSP unit may have attempted to connect to this network with the wrong format.  */
+    FMOD_ERR_DSP_NOTFOUND,          /* DSP connection error.  Couldn't find the DSP unit specified.  */
+    FMOD_ERR_DSP_RUNNING,           /* DSP error.  Cannot perform this operation while the network is in the middle of running.  This will most likely happen if a connection or disconnection is attempted in a DSP callback.  */
+    FMOD_ERR_DSP_TOOMANYCONNECTIONS,/* DSP connection error.  The unit being connected to or disconnected should only have 1 input or output.  */
+    FMOD_ERR_FILE_BAD,              /* Error loading file.  */
+    FMOD_ERR_FILE_COULDNOTSEEK,     /* Couldn't perform seek operation.  This is a limitation of the medium (ie netstreams) or the file format.  */
+    FMOD_ERR_FILE_DISKEJECTED,      /* Media was ejected while reading.  */
+    FMOD_ERR_FILE_EOF,              /* End of file unexpectedly reached while trying to read essential data (truncated data?).  */
+    FMOD_ERR_FILE_NOTFOUND,         /* File not found.  */
+    FMOD_ERR_FILE_UNWANTED,         /* Unwanted file access occured.  */
+    FMOD_ERR_FORMAT,                /* Unsupported file or audio format.  */
+    FMOD_ERR_HTTP,                  /* A HTTP error occurred. This is a catch-all for HTTP errors not listed elsewhere.  */
+    FMOD_ERR_HTTP_ACCESS,           /* The specified resource requires authentication or is forbidden.  */
+    FMOD_ERR_HTTP_PROXY_AUTH,       /* Proxy authentication is required to access the specified resource.  */
+    FMOD_ERR_HTTP_SERVER_ERROR,     /* A HTTP server error occurred.  */
+    FMOD_ERR_HTTP_TIMEOUT,          /* The HTTP request timed out.  */
+    FMOD_ERR_INITIALIZATION,        /* FMOD was not initialized correctly to support this function.  */
+    FMOD_ERR_INITIALIZED,           /* Cannot call this command after System::init.  */
+    FMOD_ERR_INTERNAL,              /* An error occured that wasn't supposed to.  Contact support.  */
+    FMOD_ERR_INVALID_ADDRESS,       /* On Xbox 360, this memory address passed to FMOD must be physical, (ie allocated with XPhysicalAlloc.)  */
+    FMOD_ERR_INVALID_FLOAT,         /* Value passed in was a NaN, Inf or denormalized float.  */
+    FMOD_ERR_INVALID_HANDLE,        /* An invalid object handle was used.  */
+    FMOD_ERR_INVALID_PARAM,         /* An invalid parameter was passed to this function.  */
+    FMOD_ERR_INVALID_SPEAKER,       /* An invalid speaker was passed to this function based on the current speaker mode.  */
+    FMOD_ERR_INVALID_VECTOR,        /* The vectors passed in are not unit length, or perpendicular.  */
+    FMOD_ERR_IRX,                   /* PS2 only.  fmodex.irx failed to initialize.  This is most likely because you forgot to load it.  */
+    FMOD_ERR_MAXAUDIBLE,            /* Reached maximum audible playback count for this sound's soundgroup.  */
+    FMOD_ERR_MEMORY,                /* Not enough memory or resources.  */
+    FMOD_ERR_MEMORY_CANTPOINT,      /* Can't use FMOD_OPENMEMORY_POINT on non PCM source data, or non mp3/xma/adpcm data if FMOD_CREATECOMPRESSEDSAMPLE was used.  */
+    FMOD_ERR_MEMORY_IOP,            /* PS2 only.  Not enough memory or resources on PlayStation 2 IOP ram.  */
+    FMOD_ERR_MEMORY_SRAM,           /* Not enough memory or resources on console sound ram.  */
+    FMOD_ERR_NEEDS2D,               /* Tried to call a command on a 3d sound when the command was meant for 2d sound.  */
+    FMOD_ERR_NEEDS3D,               /* Tried to call a command on a 2d sound when the command was meant for 3d sound.  */
+    FMOD_ERR_NEEDSHARDWARE,         /* Tried to use a feature that requires hardware support.  (ie trying to play a VAG compressed sound in software on PS2).  */
+    FMOD_ERR_NEEDSSOFTWARE,         /* Tried to use a feature that requires the software engine.  Software engine has either been turned off, or command was executed on a hardware channel which does not support this feature.  */
+    FMOD_ERR_NET_CONNECT,           /* Couldn't connect to the specified host.  */
+    FMOD_ERR_NET_SOCKET_ERROR,      /* A socket error occurred.  This is a catch-all for socket-related errors not listed elsewhere.  */
+    FMOD_ERR_NET_URL,               /* The specified URL couldn't be resolved.  */
+    FMOD_ERR_NET_WOULD_BLOCK,       /* Operation on a non-blocking socket could not complete immediately.  */
+    FMOD_ERR_NOTREADY,              /* Operation could not be performed because specified sound is not ready.  */
+    FMOD_ERR_OUTPUT_ALLOCATED,      /* Error initializing output device, but more specifically, the output device is already in use and cannot be reused.  */
+    FMOD_ERR_OUTPUT_CREATEBUFFER,   /* Error creating hardware sound buffer.  */
+    FMOD_ERR_OUTPUT_DRIVERCALL,     /* A call to a standard soundcard driver failed, which could possibly mean a bug in the driver or resources were missing or exhausted.  */
+    FMOD_ERR_OUTPUT_ENUMERATION,    /* Error enumerating the available driver list. List may be inconsistent due to a recent device addition or removal.  */
+    FMOD_ERR_OUTPUT_FORMAT,         /* Soundcard does not support the minimum features needed for this soundsystem (16bit stereo output).  */
+    FMOD_ERR_OUTPUT_INIT,           /* Error initializing output device.  */
+    FMOD_ERR_OUTPUT_NOHARDWARE,     /* FMOD_HARDWARE was specified but the sound card does not have the resources nescessary to play it.  */
+    FMOD_ERR_OUTPUT_NOSOFTWARE,     /* Attempted to create a software sound but no software channels were specified in System::init.  */
+    FMOD_ERR_PAN,                   /* Panning only works with mono or stereo sound sources.  */
+    FMOD_ERR_PLUGIN,                /* An unspecified error has been returned from a 3rd party plugin.  */
+    FMOD_ERR_PLUGIN_INSTANCES,      /* The number of allowed instances of a plugin has been exceeded.  */
+    FMOD_ERR_PLUGIN_MISSING,        /* A requested output, dsp unit type or codec was not available.  */
+    FMOD_ERR_PLUGIN_RESOURCE,       /* A resource that the plugin requires cannot be found. (ie the DLS file for MIDI playback)  */
+    FMOD_ERR_RECORD,                /* An error occured trying to initialize the recording device.  */
+    FMOD_ERR_REVERB_INSTANCE,       /* Specified Instance in FMOD_REVERB_PROPERTIES couldn't be set. Most likely because it is an invalid instance number, or another application has locked the EAX4 FX slot.  */
+    FMOD_ERR_SUBSOUND_ALLOCATED,    /* This subsound is already being used by another sound, you cannot have more than one parent to a sound.  Null out the other parent's entry first.  */
+    FMOD_ERR_SUBSOUND_CANTMOVE,     /* Shared subsounds cannot be replaced or moved from their parent stream, such as when the parent stream is an FSB file.  */
+    FMOD_ERR_SUBSOUND_MODE,         /* The subsound's mode bits do not match with the parent sound's mode bits.  See documentation for function that it was called with.  */
+    FMOD_ERR_SUBSOUNDS,             /* The error occured because the sound referenced contains subsounds.  The operation cannot be performed on a parent sound, or a parent sound was played without setting up a sentence first.  */
+    FMOD_ERR_TAGNOTFOUND,           /* The specified tag could not be found or there are no tags.  */
+    FMOD_ERR_TOOMANYCHANNELS,       /* The sound created exceeds the allowable input channel count.  This can be increased using the maxinputchannels parameter in System::setSoftwareFormat.  */
+    FMOD_ERR_UNIMPLEMENTED,         /* Something in FMOD hasn't been implemented when it should be! contact support!  */
+    FMOD_ERR_UNINITIALIZED,         /* This command failed because System::init or System::setDriver was not called.  */
+    FMOD_ERR_UNSUPPORTED,           /* A command issued was not supported by this object.  Possibly a plugin without certain callbacks specified.  */
+    FMOD_ERR_UPDATE,                /* An error caused by System::update occured.  */
+    FMOD_ERR_VERSION,               /* The version number of this file format is not supported.  */
+    FMOD_ERR_EVENT_FAILED,          /* An Event failed to be retrieved, most likely due to 'just fail' being specified as the max playbacks behavior.  */
+    FMOD_ERR_EVENT_INFOONLY,        /* Can't execute this command on an EVENT_INFOONLY event.  */
+    FMOD_ERR_EVENT_INTERNAL,        /* An error occured that wasn't supposed to.  See debug log for reason.  */
+    FMOD_ERR_EVENT_MAXSTREAMS,      /* Event failed because 'Max streams' was hit when FMOD_INIT_FAIL_ON_MAXSTREAMS was specified.  */
+    FMOD_ERR_EVENT_MISMATCH,        /* FSB mismatches the FEV it was compiled with or FEV was built for a different platform.  */
+    FMOD_ERR_EVENT_NAMECONFLICT,    /* A category with the same name already exists.  */
+    FMOD_ERR_EVENT_NOTFOUND,        /* The requested event, event group, event category or event property could not be found.  */
 
     FMOD_RESULT_FORCEINT = 65536    /* Makes sure this enum is signed 32bit. */
 } FMOD_RESULT;

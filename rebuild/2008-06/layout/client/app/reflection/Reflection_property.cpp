@@ -5,7 +5,11 @@
 #include "Network/Players.h"
 #include "v8datamodel/Hopper.h"
 #include "RefPropDescriptorMembers.impl.h"
-#include "RefPropDescriptorRefIO.impl.h"
+#include "v8datamodel/MergeBinder2008.h"
+#include "v8tree/Instance.h"
+#include "util/Name.h"
+#include "util/Handle.h"
+#include "v8xml/XmlElement.h"
 #include "humanoid/Humanoid2008.h"
 #include "v8datamodel/Mouse.h"
 #include "v8datamodel/Value.h"
@@ -23,6 +27,23 @@ namespace RBX
 {
 	namespace Reflection
 	{
+		template<typename Class, typename ReturnType>
+		void RefPropDescriptor<Class, ReturnType>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		{
+			binder.announceIDREF(element, instance, this);
+		}
+
+		template<typename Class, typename ReturnType>
+		void RefPropDescriptor<Class, ReturnType>::writeValue(const DescribedBase* instance, XmlElement* element) const
+		{
+			element->setValue(InstanceHandle(getset->getValue(instance)));
+		}
+
+		template void RefPropDescriptor<Instance, Instance>::readValue(
+		    DescribedBase*, const XmlElement*, IReferenceBinder&) const;
+		template void RefPropDescriptor<Instance, Instance>::writeValue(const DescribedBase*, XmlElement*) const;
+
 		// 0056bf90: function-local static vector 00974b18 (guard 00974b30, vector ctor 004293d0, atexit 007fd1c0).
 		std::vector<const EnumDescriptor*>& EnumDescriptor::allEnums()
 		{
@@ -321,13 +342,6 @@ namespace RBX
 		template bool RefPropDescriptor<Network::Players, Network::Player>::isReadOnly() const;
 		template bool RefPropDescriptor<Network::Players, Network::Player>::equalValues(
 		    const DescribedBase*, const DescribedBase*) const;
-
-		template<>
-		void RefPropDescriptor<Instance, Instance>::readValue(
-		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-		{
-			binder.announceIDREF(element, instance, this);
-		}
 
 		template<typename Class, typename ReturnType>
 		void RefPropDescriptor<Class, ReturnType>::assignIDREF(DescribedBase* instance, const InstanceHandle& handle) const
