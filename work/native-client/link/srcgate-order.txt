@@ -64,7 +64,6 @@ client_rendering_renderlib_Chunk.cpp.obj
 client_rendering_renderlib_MeshAlg.cpp.obj
 client_app_v8tree_Instance.cpp.obj
 client_network_PhysicsSender.cpp.obj
-client_app_util_BoostNullStreams.cpp.obj
 client_win_CRobloxDocMethods.cpp.obj
 client_win_PropGrid.cpp.obj
 client_app_v8datamodel_LocalBackpackItems.cpp.obj
@@ -103,7 +102,6 @@ libraries_g3d_source_g3dcpp_textinput.cpp.obj
 client_rendering_g3d_glg3dcpp_Tonemap.cpp.obj
 client_rendering_g3d_glg3dcpp_MD2Model.cpp.obj
 client_rendering_g3d_g3dcpp_debugAssert.cpp.obj
-client_app_gui_ArrowPanel.cpp.obj
 client_app_gui_Button.cpp.obj
 client_app_gui_ChatOutputOnEvent.cpp.obj
 client_app_gui_GUI.cpp.obj
@@ -167,7 +165,6 @@ libraries_xtp_RobloxBuild_ReportControl_CXTPReportRowsMethods.cpp.obj
 client_app_reflection_TypedPropertyDescriptor.cpp.obj
 client_app_humanoid_MovingBaseStep.cpp.obj
 client_rbxview_SphereMesh.cpp.obj
-client_win_XItem.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_XTPCommandBar.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_XTPControlGallery.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_XTPDockBar.cpp.obj
@@ -408,10 +405,8 @@ client_win_LDraw2RobloxMapRoot.cpp.obj
 client_win_LDrawMapOperations.cpp.obj
 client_win_LDrawParser.cpp.obj
 client_win_LogManager.cpp.obj
-client_win_MainLogManager.cpp.obj
 client_win_MarshalWindow.cpp.obj
 client_win_MultiPlayerPane.cpp.obj
-client_win_MyXTPCommandBars.cpp.obj
 client_win_NullDoc.cpp.obj
 client_win_ObjectBrowser.cpp.obj
 client_win_RBXImage.cpp.obj
