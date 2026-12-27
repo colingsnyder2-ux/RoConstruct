@@ -1081,13 +1081,13 @@ void SoundServiceStatsItem::update()
 			maxalloced = max;
 		}
 
-		size_t* unused = &numUnusedSounds;
-		size_t* sounds = &numSounds;
+		size_t& unused = numUnusedSounds;
+		size_t& sounds = numSounds;
 		const RBX::Soundscape::SoundService* soundService = service;
-		*unused = 0;
-		*sounds = 0;
-		countSounds(soundService->loadedSounds, *sounds, *unused);
-		countSounds(soundService->loaded3DSounds, *sounds, *unused);
+		unused = 0;
+		sounds = 0;
+		countSounds(soundService->loadedSounds, sounds, unused);
+		countSounds(soundService->loaded3DSounds, sounds, unused);
 	}
 	else
 	{

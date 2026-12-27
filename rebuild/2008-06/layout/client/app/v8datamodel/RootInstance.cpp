@@ -127,7 +127,7 @@ namespace RBX
 	// Drags a model or part so its location lands on a grid-snapped point.
 	void RootInstance::moveToPoint(PVInstance* pv, G3D::Vector3 point)
 	{
-		if (this->contains(pv))
+		if (contains(pv))
 		{
 			RBXASSERT(pv->getPrimaryPart());
 
@@ -159,7 +159,7 @@ namespace RBX
 	void RootInstance::insertRaw(const std::vector<boost::shared_ptr<Instance> >& instances, Instance* requestedParent,
 	    std::vector<boost::weak_ptr<PartInstance> >& partArray)
 	{
-		RBXASSERT(requestedParent && this->contains(requestedParent));
+		RBXASSERT(requestedParent && contains(requestedParent));
 
 		std::for_each(instances.begin(), instances.end(), boost::bind(&Instance::setParent, _1, requestedParent));
 
@@ -270,7 +270,7 @@ namespace RBX
 	void RootInstance::insertInstances(const std::vector<boost::shared_ptr<Instance> >& instances,
 	    Instance* requestedParent, InsertMode insertMode, PromptMode promptMode)
 	{
-		if (requestedParent && !this->contains(requestedParent))
+		if (requestedParent && !contains(requestedParent))
 		{
 			std::for_each(instances.begin(), instances.end(), boost::bind(&Instance::setParent, _1, requestedParent));
 			return;

@@ -4239,8 +4239,6 @@ void ProcessNetworkPacket( const unsigned int binaryAddress, const unsigned shor
 template class DataStructures::List<PluginInterface *>;
 template class DataStructures::SingleProducerConsumer<RakPeer::BufferedCommandStruct>;
 template class DataStructures::SingleProducerConsumer<RakPeer::RequestedConnectionStruct>;
-template class big::RSACrypt<unsigned int [8]>;
-template big::RSACrypt<RSA_BIT_SIZE>::~RSACrypt();
 
 void RakPeer::AddToBanList( const char *IP, RakNetTime milliseconds )
 {

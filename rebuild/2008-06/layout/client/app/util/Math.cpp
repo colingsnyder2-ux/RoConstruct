@@ -769,10 +769,10 @@ namespace RBX
 		if (disc <= 0.0)
 			return 0.7853981852531433f;
 		double root = sqrt(disc);
-		double v2 = speed * speed;
-		double upper = atan((root + v2) / (distance * g));
+		double speedSquared = speed * speed;
+		double upper = atan((root + speedSquared) / (distance * g));
 		speed = (float)upper;
-		double lower = atan((v2 - root) / (g * distance));
+		double lower = atan((speedSquared - root) / (g * distance));
 		gravity = (float)lower;
 		const float* result = lower < upper ? &gravity : &speed;
 		return *result;

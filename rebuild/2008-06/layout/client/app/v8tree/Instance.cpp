@@ -737,9 +737,9 @@ namespace RBX
 
 typedef boost::_bi::bind_t<void,
     boost::_mfi::mf3<void, DHTMLWindow, boost::shared_ptr<RBX::Instance>, RBX::Reflection::PropertyDescriptor const&,
-        std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+        std::string>,
     boost::_bi::list4<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,
         boost::_bi::value<boost::shared_ptr<RBX::Instance> >,
         boost::reference_wrapper<RBX::Reflection::PropertyDescriptor const>,
-        boost::_bi::value<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >
+        boost::_bi::value<std::string> > >
     F;

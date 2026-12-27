@@ -32,9 +32,9 @@ namespace RBX
 		// Adds another bucket's times and frame count into this one.
 		Bucket& Bucket::operator+=(const Bucket& other)
 		{
-			this->sampleTimeSpan += other.sampleTimeSpan;
-			this->wallTimeSpan += other.wallTimeSpan;
-			this->frames += other.frames;
+			sampleTimeSpan += other.sampleTimeSpan;
+			wallTimeSpan += other.wallTimeSpan;
+			frames += other.frames;
 
 			return *this;
 		}

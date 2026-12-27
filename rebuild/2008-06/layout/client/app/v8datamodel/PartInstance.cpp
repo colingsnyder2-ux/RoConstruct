@@ -340,7 +340,6 @@ namespace RBX
 						sleepColor = G3D::Color3::yellow();
 						break;
 					default:
-						sleepColor = sleepColor;
 						break;
 				}
 
@@ -370,7 +369,6 @@ namespace RBX
 						wakeColor = G3D::Color3::purple();
 						break;
 					default:
-						wakeColor = wakeColor;
 						break;
 				}
 

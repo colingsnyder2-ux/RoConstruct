@@ -22,7 +22,7 @@ namespace boost
 	    ContentProviderBind target, int) throw()
 	    : function_base()
 	{
-		this->assign_to(target);
+		assign_to(target);
 	}
 }
 

@@ -303,10 +303,6 @@ namespace RBX
 
 	namespace Reflection
 	{
-		template void
-		BoundFuncDesc<DHTMLWindow, void(boost::shared_ptr<Instance>, std::string, std::string), 3>::execute(
-		    DescribedBase*, Arguments&) const;
-
 		template <>
 		std::string TypedPropertyDescriptor<G3D::CoordinateFrame>::getStringValue(const DescribedBase* instance) const
 		{
