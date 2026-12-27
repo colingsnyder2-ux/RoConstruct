@@ -27,7 +27,6 @@ void buildIsolationMap(XmlElement* element, std::map<RBX::Instance*, RBX::Instan
 	}
 }
 
-// 00593480. Callees: map ctor 00589190, buildIsolationMap 00592780, isolate 00591d30, ~_Tree 004b16a0.
 void SerializerV2::isolateHandles(XmlElement* root)
 {
 	std::map<RBX::Instance*, RBX::InstanceHandle> isolationMap;
@@ -223,10 +222,6 @@ bool ArchiveBinder::processIDREF(
 	return true;
 }
 
-// Startup descriptor initialization body at 004448f0.
-
-// the first call 00444550 is Described<RBX::Metadata::Reflection, ..., sReflection>::classDescriptor() (registry
-// name; it passes Instance::classDescriptor 0040ad80 as the base), not Instance::classDescriptor itself.
 void nativeInitializeTypes()
 {
 	RBX::Metadata::Reflection::classDescriptor();

@@ -32,7 +32,6 @@ namespace RBX
 		return PartInstance::showSpanningTree;
 	}
 
-	// locks part[0] (+0x140) through weak_ptr::lock 005cab00 and returns the raw pointer.
 	PartInstance* JointInstance::getPart0() const
 	{
 		return part[0].lock().get();
@@ -44,16 +43,13 @@ namespace RBX
 		return part[1].lock().get();
 	}
 
-	// parent must be a plain Instance (0040ad80) or a PartInstance (0059c7f0), compared through the
-	// out-of-line descriptor operator== 0056fe10.
 	bool JointInstance::askSetParent(const Instance* instance) const
 	{
 		return instance->getDescriptor() == Instance::classDescriptor() ||
 		       instance->getDescriptor() == PartInstance::classDescriptor();
 	}
 
-	// assembly joints (Joint::getJointType(e) >= ANCHOR_JOINT, inline in 2008) draw a 20-wide line between
-	// the two part positions, green (005148e0) when active and red (005148b0, folded with Vector3::unitX) otherwise.
+	// Assembly joints draw a 20-wide line between the two part positions, green when active and red otherwise.
 	void JointInstance::render3dAdorn(Adorn* adorn)
 	{
 		if (Joint::getJointType(joint) >= Joint::ANCHOR_JOINT)
@@ -91,8 +87,6 @@ namespace RBX
 		part[1] = shared_from(part1);
 	}
 
-	// setPart(0 / 1, NULL) 005e2cd0, Joint::setJointOwner(NULL) 006454a0, delete joint (slot 0), joint = NULL;
-	// then ~weak_ptr[2] (005576e0), ~IRenderable 0047d410 and ~Instance 0055a540.
 	JointInstance::~JointInstance()
 	{
 		setPart(0, NULL);
@@ -103,8 +97,6 @@ namespace RBX
 		joint = NULL;
 	}
 
-	// compares the locked part (weak_ptr::lock 005cab00) with value; on a change stores shared_from(value)
-	// 00618a40 and calls Joint::setPrimitive (slot 4) with the embedded Primitive (PartInstance +0x228) or NULL.
 	void JointInstance::setPart(int i, PartInstance* value)
 	{
 		if (part[i].lock().get() != value)

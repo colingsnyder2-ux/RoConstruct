@@ -47,21 +47,19 @@ namespace RBX
 		{
 			RBXASSERT(!lockedDown);
 
+			boost::recursive_mutex::scoped_lock lock(sync());
+			ClassDescriptors::iterator bound =
+			    std::lower_bound(base.derivedClasses.begin(), base.derivedClasses.end(), this, compare2);
+			base.derivedClasses.insert(bound, this);
+			ClassDescriptors::iterator iter = allClasses().begin();
+			while (iter != allClasses().end())
 			{
-				boost::recursive_mutex::scoped_lock lock(sync());
-				ClassDescriptors::iterator bound =
-				    std::lower_bound(base.derivedClasses.begin(), base.derivedClasses.end(), this, compare2);
-				base.derivedClasses.insert(bound, this);
-				ClassDescriptors::iterator iter = allClasses().begin();
-				while (iter != allClasses().end())
-				{
-					ClassDescriptor* desc = *iter;
-					if (Name::compare(this->name, desc->name) < 0)
-						break;
-					++iter;
-				}
-				allClasses().insert(iter, this);
+				ClassDescriptor* desc = *iter;
+				if (Name::compare(this->name, desc->name) < 0)
+					break;
+				++iter;
 			}
+			allClasses().insert(iter, this);
 		}
 	}
 }

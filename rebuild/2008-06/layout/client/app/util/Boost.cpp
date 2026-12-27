@@ -57,10 +57,8 @@ namespace RBX
 		{
 			set_thread_name(name.c_str());
 
-			{
-				ThreadPrioritySetter set(priority);
-				threadfunc();
-			}
+			ThreadPrioritySetter set(priority);
+			threadfunc();
 		}
 		catch (std::exception& ex)
 		{
@@ -76,10 +74,6 @@ typedef boost::_bi::bind_t<void, void(__cdecl*)(const boost::function0<void>&, R
 
 // function0<void>::function0<PrintExceptionBind> (INFERRED explicit instantiation).
 
-// 00577970 boost::bind(&StandardOut::print_exception, function0<void>, MessageType, bool), called with 005696f0.
-
-// The other asynchronous DataModel helper 0057be10 wraps a two-string bind of a std::string(std::string, std::string)
-// function in function0<std::string>: the stored functor is 0x3c bytes (function pointer + two std::string values).
 typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string, std::string),
     boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > >
     StringPairBind;

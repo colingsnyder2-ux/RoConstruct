@@ -1356,33 +1356,36 @@ namespace RBX
 			{
 				switch (type)
 				{
-				case HANDLE_RESIZE:
-				case HANDLE_VELOCITY: {
-					G3D::Vector3 point(0, 0, 0);
-					point[axis] = (halfSize[axis] + 3.0f) * sign;
-					G3D::Vector3 worldPoint = frame.pointToWorldSpace(point);
-					float radius = HitTest::distanceToHandleRadius(camera, worldPoint);
-					adorn->setObjectToWorldMatrix(G3D::CoordinateFrame(worldPoint));
-					adorn->sphere(G3D::Sphere(G3D::Vector3::zero(), radius), resizeColor(), G3D::Color4::clear());
-					break;
-				}
-				case HANDLE_MOVE: {
-					G3D::Ray ray;
-					ray.origin[axis] = halfSize[axis] * sign;
-					ray.direction[axis] = sign * 3.5f;
-					G3D::Vector3 worldPoint = frame.pointToWorldSpace(ray.origin);
-					float scale = HitTest::distanceToHandleRadius(camera, worldPoint) * 4.0f;
-					adorn->setObjectToWorldMatrix(frame);
-					adorn->ray(ray, G3D::Color3::orange(), scale);
-					break;
-				}
-				default: {
-					G3D::Vector3 point(0, 0, 0);
-					point[axis] = (halfSize[axis] + 4.0f) * sign;
-					adorn->setObjectToWorldMatrix(G3D::CoordinateFrame(frame.translation + point));
-					cylinder(adorn, frame, 0, 1.0f, 0.5f, G3D::Color3::red());
-					break;
-				}
+					case HANDLE_RESIZE:
+					case HANDLE_VELOCITY:
+					{
+						G3D::Vector3 point(0, 0, 0);
+						point[axis] = (halfSize[axis] + 3.0f) * sign;
+						G3D::Vector3 worldPoint = frame.pointToWorldSpace(point);
+						float radius = HitTest::distanceToHandleRadius(camera, worldPoint);
+						adorn->setObjectToWorldMatrix(G3D::CoordinateFrame(worldPoint));
+						adorn->sphere(G3D::Sphere(G3D::Vector3::zero(), radius), resizeColor(), G3D::Color4::clear());
+						break;
+					}
+					case HANDLE_MOVE:
+					{
+						G3D::Ray ray;
+						ray.origin[axis] = halfSize[axis] * sign;
+						ray.direction[axis] = sign * 3.5f;
+						G3D::Vector3 worldPoint = frame.pointToWorldSpace(ray.origin);
+						float scale = HitTest::distanceToHandleRadius(camera, worldPoint) * 4.0f;
+						adorn->setObjectToWorldMatrix(frame);
+						adorn->ray(ray, G3D::Color3::orange(), scale);
+						break;
+					}
+					default:
+					{
+						G3D::Vector3 point(0, 0, 0);
+						point[axis] = (halfSize[axis] + 4.0f) * sign;
+						adorn->setObjectToWorldMatrix(G3D::CoordinateFrame(frame.translation + point));
+						cylinder(adorn, frame, 0, 1.0f, 0.5f, G3D::Color3::red());
+						break;
+					}
 				}
 			}
 		}

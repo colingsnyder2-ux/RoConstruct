@@ -123,7 +123,6 @@ namespace RBX
 			}
 		}
 
-		// G3D::format 00509b10, std::runtime_error(const std::string&) 00409d50, _CxxThrowException.
 		template<>
 		int ThreadRef::NodeBridge::on_index(const ThreadRef::NodePtr& object, const char* name, lua_State* L)
 		{
@@ -161,14 +160,11 @@ namespace RBX
 			first = NULL;
 		}
 
-		// eraseAllRefs 00594210, then the inlined release of the shared_ptr<mutex> sync (+4/+8).
 		ThreadRef::Node::~Node()
 		{
 			eraseAllRefs();
 		}
 
-		// ThreadRef copy 00593f70, FunctionRef vtable 0080ebd0, then functionId = 0 for an empty ref or
-		// lua_rawgeti(L, LUA_REGISTRYINDEX, other.functionId) 00612530 + luaL_ref 006110c0.
 		FunctionRef::FunctionRef(const FunctionRef& other) : ThreadRef(other)
 		{
 			if (empty())

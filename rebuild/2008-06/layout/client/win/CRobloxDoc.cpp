@@ -108,8 +108,6 @@ static __declspec(noinline) void launch(const char* first, const char* second)
 extern CRobloxDoc* currentDocument;
 void setCurrentDocument(bool, CRobloxDoc*);
 
-// Native predicates 00495e60/00495e70 resolve to NetworkClient/NetworkServer lookups.
-
 // False on a network client that is not also the server.
 inline bool canSaveDocument(RBX::DataModel* model)
 {
@@ -120,7 +118,7 @@ inline bool canSaveDocument(RBX::DataModel* model)
 
 CRobloxDoc::CRobloxDoc() : standardVerbs(0), workspace(0) {}
 
-// 00451940: DeleteContents owns the workspace/verb cleanup before destruction.
+// DeleteContents owns the workspace/verb cleanup before destruction.
 CRobloxDoc::~CRobloxDoc()
 {
 	delete standardVerbs;
@@ -250,11 +248,9 @@ void CRobloxDoc::OnUpdateIndicatorFps(CCmdUI* ui)
 	if (getDataModel())
 	{
 		char text[32];
-		{
-			RBX::DataModel::Lock lock(workspace->getDataModel());
-			sprintf(text, "%.3gfps", getDataModel()->getFrameRate());
-			ui->SetText(text);
-		}
+		RBX::DataModel::Lock lock(workspace->getDataModel());
+		sprintf(text, "%.3gfps", getDataModel()->getFrameRate());
+		ui->SetText(text);
 	}
 }
 
@@ -817,8 +813,6 @@ BOOL CRobloxDoc::SaveModified()
 		RBX::ServiceProvider::create<RBX::RunService>(workspace->getDataModel().get())->setRunState(RBX::RS_RUNNING);
 	return result;
 }
-
-// Original 004060d0 returns the application-owned base URL CString.
 
 CPublishAsPlaceDialog::CPublishAsPlaceDialog(IDispatch* dispatch, CWnd* parent)
     : CSaveToRobloxDialog(dispatch, applicationBaseUrl() + "/IDE/Upload.aspx", parent)

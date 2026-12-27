@@ -58,7 +58,7 @@ namespace RBX
 		return descriptor;
 	}
 
-	// Property descriptors (static initializers 007f6010..007f6120).
+	// Property descriptors.
 	Reflection::BoundProp<TextureId, 1> ShirtGraphic::prop_Graphic("Graphic", "Appearance", &ShirtGraphic::graphic,
 	    static_cast<void (ShirtGraphic::*)(const Reflection::PropertyDescriptor&)>(&ShirtGraphic::dataChanged),
 	    Reflection::PropertyDescriptor::STANDARD);
@@ -113,8 +113,6 @@ namespace RBX
 		setName("Clothing");
 	}
 
-	// 005d3a30 (also slot 16 of the Shirt / Pants vtables). PartInstance::outfitChanged() 0059e3a0 fires the
-	// PartInstance event "OutfitChanged" (descriptor 009761d4 built by 007f4b90; name provisional).
 	void Clothing::apply(Humanoid* humanoid)
 	{
 		if (PartInstance* part = humanoid->getLeftLeg())
@@ -174,7 +172,6 @@ namespace RBX
 		return part.get();
 	}
 
-	// outfitChanged (0059e3a0) on each limb; the last call is a tail jump.
 	void Clothing::resetLimbs()
 	{
 		if (PartInstance* part = getLeftLeg())
@@ -189,8 +186,6 @@ namespace RBX
 			part->outfitChanged();
 	}
 
-	// Shirt / Pants
-	// Shirt() 004939b0 / Pants() 00493920 are inline in Clothing.h.
 	TextureId Shirt::getTemplate() const
 	{
 		return outfit2;
@@ -217,7 +212,6 @@ namespace RBX
 		setName("Shirt Graphic"); // literal 0083c8f8 has a space
 	}
 
-	// Instance::findFirstChildOfType<Decal> (005d41a0) and the native Decal.h.
 	void ShirtGraphic::apply(Humanoid* humanoid)
 	{
 		if (PartInstance* torso = humanoid->getTorso())

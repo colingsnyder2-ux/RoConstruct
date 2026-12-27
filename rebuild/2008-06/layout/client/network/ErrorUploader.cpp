@@ -62,9 +62,7 @@ RBX::worker_thread::work_result ErrorUploader::upload(boost::shared_ptr<data> st
 	{
 		RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, error);
 	}
-	{
-		boost::recursive_mutex::scoped_lock lock(state->sync);
-		state->files.pop();
-	}
+	boost::recursive_mutex::scoped_lock lock(state->sync);
+	state->files.pop();
 	return RBX::worker_thread::more;
 }

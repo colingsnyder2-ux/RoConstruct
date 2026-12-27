@@ -22,7 +22,6 @@ namespace RBX
 	extern Reflection::SignalDesc<Tool, void(void)> event_Activated;
 	extern Reflection::SignalDesc<Tool, void(void)> event_Deactivated;
 
-	// getTorso 005d8b10, findRightArm 005d7a90, findRightShoulder 005d9010; returns 2/3/4/5 (IN_WORKSPACE .. EQUIPPED).
 	Tool::ToolState Tool::computeDesiredState(Instance* testParent)
 	{
 		Humanoid* humanoid = Humanoid::modelIsCharacter(testParent);
@@ -51,7 +50,6 @@ namespace RBX
 		return true;
 	}
 
-	// 005fdaf0 (ISelectable3d this): children loop, __RTDynamicCast to IRenderable, render3dSelect (slot 0x10)
 	void Tool::render3dSelect(Adorn* adorn, SelectState selectState)
 	{
 		for (size_t i = 0; i < numChildren(); i++)
@@ -61,8 +59,6 @@ namespace RBX
 		}
 	}
 
-	// findLocalPlayer 0049ac80, getPlayerBackpack 0048c470, moveAllToolsToBackpack 005fdfe0,
-	// setParent 0055a8f0
 	void Tool::onLocalClicked()
 	{
 		Network::Player* localPlayer = Network::Players::findLocalPlayer(this);
@@ -93,8 +89,6 @@ namespace RBX
 		}
 	}
 
-	// onLocalClicked 005fe198): getCharacter (+0x170), findFirstChildOfType<Tool> 005fdf00, getPlayerBackpack
-	// 0048c470, setParent 0055a8f0.
 	void Tool::moveAllToolsToBackpack(Network::Player* player)
 	{
 		if (player && player->getCharacter())
@@ -141,7 +135,6 @@ namespace RBX
 
 		Humanoid* humanoid = Humanoid::modelIsCharacter(getParent());
 		PartInstance* arm = humanoid->getRightArm();
-		// getHandle 005fd760 is inlined here: the call goes straight to getHandleConst (folded onto 005b08a0).
 		PartInstance* handle = const_cast<PartInstance*>(getHandleConst());
 		if (handle)
 			handle->setCanCollide(false);
@@ -336,8 +329,7 @@ namespace RBX
 		}
 	}
 
-	// computeDesiredState() has no out-of-line copy in the 2008 image: it is inlined into rebuildBackendState 005fdb70
-	// (getHandleConst 005b08a0, Workspace::contextInWorkspace 005a33d0, computeDesiredState(Instance*) 005fd460).
+	// computeDesiredState() is inlined into rebuildBackendState.
 	Tool::ToolState Tool::computeDesiredState()
 	{
 		if (!getHandleConst())
@@ -349,14 +341,12 @@ namespace RBX
 		return computeDesiredState(getParent());
 	}
 
-	// ServiceProvider::findServiceProvider 004898d0, setDesiredState 005ff900.
 	void Tool::rebuildBackendState()
 	{
 		ToolState desiredState = computeDesiredState();
 		setDesiredState(desiredState, ServiceProvider::findServiceProvider(this));
 	}
 
-	// weld +0x1a4 (IEquipable), setDesiredState(HAS_TORSO = 4) 005ff900, rebuildBackendState 005fdb70.
 	void Tool::onEvent_RemovedBackend(boost::shared_ptr<Instance> child)
 	{
 		if (ServiceProvider::findServiceProvider(this) && child.get() != this)
@@ -431,7 +421,6 @@ namespace RBX
 		setGrip(G3D::CoordinateFrame(grip.rotation, v));
 	}
 
-	// CoordinateFrame copy 00513220, getColumn 00513240, Vector3::unitize 00518470, setColumn 00513260, setGrip 005ffb70.
 	void Tool::setGripForward(const G3D::Vector3& v)
 	{
 		G3D::CoordinateFrame c = grip;
@@ -478,8 +467,6 @@ namespace RBX
 		}
 	}
 
-	// toolMouseCommand +0x200 -> the inherited non-virtual ScriptMouseCommand::getMouse 005cf8d0 (direct call
-	// 005ff6c7); otherwise Creatable<Instance>::create<Mouse> 005ff600.
 	boost::shared_ptr<Mouse> Tool::getMouse()
 	{
 		boost::shared_ptr<Mouse> mouse;
@@ -596,20 +583,23 @@ namespace RBX
 		}
 	}
 
-	template<>
+	template <>
 	struct NativeToolText<DecalTool>
 	{
-		static const char* get() { return sDecalTool; }
+		static const char* get()
+		{
+			return sDecalTool;
+		}
 	};
 
-	template<>
+	template <>
 	const Name& Named<SurfaceTool, sDecalTool>::getName() const
 	{
 		return NativeToolName<DecalTool>::get();
 	}
 
 	// INFERRED: ToolMouseCommand's name is declared through Name::declare<sToolMouseCommand> (Thunk_005fd800 instantiates callDoDeclare for it)
-	template<>
+	template <>
 	const Name& Named<ScriptMouseCommand, sToolMouseCommand>::getName() const
 	{
 		return Name::declare<sToolMouseCommand>();
@@ -619,7 +609,7 @@ namespace RBX
 
 	void LocalBackpack::cycleDown() {}
 
-// INFERRED: minimal local boost::shared_ptr layout; real headers not shown.
+	// INFERRED: minimal local boost::shared_ptr layout; real headers not shown.
 
 	extern "C"
 	{
@@ -648,27 +638,27 @@ namespace RBX
 			{
 				switch (backendToolState)
 				{
-				case HAS_TORSO:
-					upTo_Equipped();
-					break;
-				case IN_CHARACTER:
-					upTo_HasTorso();
-					break;
-				case IN_WORKSPACE:
-					upTo_InCharacter();
-					break;
-				case HAS_HANDLE:
-					emptyUpToWorkspace();
-					break;
-				case NOTHING:
-					connectTouchEvent();
-					break;
-				case EQUIPPED:
-					emptyUpToActivated();
-					break;
-				case ACTIVATED:
-					emptyUpToActivated();
-					break;
+					case HAS_TORSO:
+						upTo_Equipped();
+						break;
+					case IN_CHARACTER:
+						upTo_HasTorso();
+						break;
+					case IN_WORKSPACE:
+						upTo_InCharacter();
+						break;
+					case HAS_HANDLE:
+						emptyUpToWorkspace();
+						break;
+					case NOTHING:
+						connectTouchEvent();
+						break;
+					case EQUIPPED:
+						emptyUpToActivated();
+						break;
+					case ACTIVATED:
+						emptyUpToActivated();
+						break;
 				}
 				next = (int)backendToolState + 1;
 			}
@@ -676,24 +666,24 @@ namespace RBX
 			{
 				switch (backendToolState)
 				{
-				case EQUIPPED:
-					downFrom_Equipped();
-					break;
-				case HAS_TORSO:
-					downFrom_HasTorso();
-					break;
-				case IN_CHARACTER:
-					downFrom_InCharacter();
-					break;
-				case IN_WORKSPACE:
-					emptyDownFromWorkspace();
-					break;
-				case HAS_HANDLE:
-					handleTouched.disconnect();
-					break; // downFrom_HasHandle() inlined
-				case NOTHING:
-					emptyDownFromWorkspace();
-					break;
+					case EQUIPPED:
+						downFrom_Equipped();
+						break;
+					case HAS_TORSO:
+						downFrom_HasTorso();
+						break;
+					case IN_CHARACTER:
+						downFrom_InCharacter();
+						break;
+					case IN_WORKSPACE:
+						emptyDownFromWorkspace();
+						break;
+					case HAS_HANDLE:
+						handleTouched.disconnect();
+						break; // downFrom_HasHandle() inlined
+					case NOTHING:
+						emptyDownFromWorkspace();
+						break;
 				}
 				next = (int)backendToolState - 1;
 			}

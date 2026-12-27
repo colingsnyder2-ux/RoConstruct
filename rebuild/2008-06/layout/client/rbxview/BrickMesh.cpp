@@ -94,361 +94,511 @@ namespace RBX
 		}
 
 		static const G3D::Vector2 flatTextureOrigin(0.015625f, 8.0f / 9.0f);
-		template<NormalId id>
-		static inline G3D::Vector3 faceHalf(const G3D::Vector3& size,float inset){
-			const G3D::Vector3& mapped=uvwToObject<id>(size);
-			return G3D::Vector3(fabs(mapped.x),fabs(mapped.y),fabs(mapped.z))-G3D::Vector3(inset,inset,0);
+		template <NormalId id>
+		static inline G3D::Vector3 faceHalf(const G3D::Vector3& size, float inset)
+		{
+			const G3D::Vector3& mapped = uvwToObject<id>(size);
+			return G3D::Vector3(fabs(mapped.x), fabs(mapped.y), fabs(mapped.z)) - G3D::Vector3(inset, inset, 0);
 		}
-		template<NormalId id>
-		void buildBevelFace(const G3D::Vector3& size,float inset,RenderSurfaceTypes surfacesT,float color,
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level,unsigned* corners) {
-			unsigned surfaces=surfacesT.data;
-			unsigned surface=(surfaces>>(3*id))&7;
-			Vector3 half=faceHalf<id>(size,inset);
-			Vector2 step(0,0),origin(0,0);
-			switch(surface) {
-				case 0: origin=flatTextureOrigin;step=half.xy()*2.0f;break;
-				case 3: step=Vector2(2,4);break;
-				case 4: step=Vector2(2,4);origin.y=1.0f/3.0f;break;
-				case 2: step=Vector2(2,2);origin.y=2.0f/3.0f;break;
-				case 1: step=Vector2(2,2);origin.y=5.0f/6.0f;break;
+		template <NormalId id>
+		void buildBevelFace(const G3D::Vector3& size, float inset, RenderSurfaceTypes surfacesT, float color,
+		    G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, unsigned* corners)
+		{
+			unsigned surfaces = surfacesT.data;
+			unsigned surface = (surfaces >> (3 * id)) & 7;
+			Vector3 half = faceHalf<id>(size, inset);
+			Vector2 step(0, 0), origin(0, 0);
+			switch (surface)
+			{
+				case 0:
+					origin = flatTextureOrigin;
+					step = half.xy() * 2.0f;
+					break;
+				case 3:
+					step = Vector2(2, 4);
+					break;
+				case 4:
+					step = Vector2(2, 4);
+					origin.y = 1.0f / 3.0f;
+					break;
+				case 2:
+					step = Vector2(2, 2);
+					origin.y = 2.0f / 3.0f;
+					break;
+				case 1:
+					step = Vector2(2, 2);
+					origin.y = 5.0f / 6.0f;
+					break;
 			}
-			origin.x+=color*(1.0f/32.0f);
-			static Vector2 first(0,0);
-			static Vector2 last(0,0);
-			Vector2 faceFirst,faceLast;
-			if(!buildingBevel) {
-				faceFirst.x=rand()*(0.1f/32767)-0.05f;
-				faceFirst.y=rand()*(0.1f/32767)-0.05f;
-				faceLast.x=rand()*(1.0f/32767)>0.5f?faceFirst.x:-faceFirst.x;
-				faceLast.y=rand()*(1.0f/32767)>0.5f?faceFirst.y:-faceFirst.y;
-				first=faceFirst;last=faceLast;
-			} else {
-				faceFirst=first;faceLast=last;
+			origin.x += color * (1.0f / 32.0f);
+			static Vector2 first(0, 0);
+			static Vector2 last(0, 0);
+			Vector2 faceFirst, faceLast;
+			if (!buildingBevel)
+			{
+				faceFirst.x = rand() * (0.1f / 32767) - 0.05f;
+				faceFirst.y = rand() * (0.1f / 32767) - 0.05f;
+				faceLast.x = rand() * (1.0f / 32767) > 0.5f ? faceFirst.x : -faceFirst.x;
+				faceLast.y = rand() * (1.0f / 32767) > 0.5f ? faceFirst.y : -faceFirst.y;
+				first = faceFirst;
+				last = faceLast;
 			}
-			if(surface==0) {
-				Vector3 n0(faceFirst.x,faceFirst.y,1),n3(faceFirst.x,faceLast.y,1),n1(faceLast.x,faceFirst.y,1),n2(faceLast.x,faceLast.y,1);
+			else
+			{
+				faceFirst = first;
+				faceLast = last;
+			}
+			if (surface == 0)
+			{
+				Vector3 n0(faceFirst.x, faceFirst.y, 1), n3(faceFirst.x, faceLast.y, 1), n1(faceLast.x, faceFirst.y, 1),
+				    n2(faceLast.x, faceLast.y, 1);
 				unsigned a;
 				{
-					Vector3 tn=uvwToObject<id>(n0);
-					Vector3 tp=uvwToObject<id>(Vector3(-half.x,-half.y,half.z));
-					a=RenderBase::Mesh::allocVertex(tp,tn,origin,true);
+					Vector3 tn = uvwToObject<id>(n0);
+					Vector3 tp = uvwToObject<id>(Vector3(-half.x, -half.y, half.z));
+					a = RenderBase::Mesh::allocVertex(tp, tn, origin, true);
 				}
 				unsigned b;
 				{
-					Vector3 tn=uvwToObject<id>(n1);
-					Vector3 tp=uvwToObject<id>(Vector3(half.x,-half.y,half.z));
-					b=RenderBase::Mesh::allocVertex(tp,tn,origin,true);
+					Vector3 tn = uvwToObject<id>(n1);
+					Vector3 tp = uvwToObject<id>(Vector3(half.x, -half.y, half.z));
+					b = RenderBase::Mesh::allocVertex(tp, tn, origin, true);
 				}
 				unsigned c;
 				{
-					Vector3 tn=uvwToObject<id>(n2);
-					Vector3 tp=uvwToObject<id>(Vector3(half.x,half.y,half.z));
-					c=RenderBase::Mesh::allocVertex(tp,tn,origin,true);
+					Vector3 tn = uvwToObject<id>(n2);
+					Vector3 tp = uvwToObject<id>(Vector3(half.x, half.y, half.z));
+					c = RenderBase::Mesh::allocVertex(tp, tn, origin, true);
 				}
 				unsigned d;
 				{
-					Vector3 tn=uvwToObject<id>(n3);
-					Vector3 tp=uvwToObject<id>(Vector3(-half.x,half.y,half.z));
-					d=RenderBase::Mesh::allocVertex(tp,tn,origin,true);
+					Vector3 tn = uvwToObject<id>(n3);
+					Vector3 tp = uvwToObject<id>(Vector3(-half.x, half.y, half.z));
+					d = RenderBase::Mesh::allocVertex(tp, tn, origin, true);
 				}
-				level->indexArray.append(a,b,c,d);
-				corners[0]=a;corners[1]=b;corners[2]=c;corners[3]=d;
+				level->indexArray.append(a, b, c, d);
+				corners[0] = a;
+				corners[1] = b;
+				corners[2] = c;
+				corners[3] = d;
 				return;
 			}
 			Vector2 p;
-			p.x=-half.x;
-			Vector2 delta=(faceLast-faceFirst)*0.5f/half.xy();
-			unsigned rows=0;
+			p.x = -half.x;
+			Vector2 delta = (faceLast - faceFirst) * 0.5f / half.xy();
+			unsigned rows = 0;
 			Vector2 normal;
-			normal.x=faceFirst.x;
+			normal.x = faceFirst.x;
 			static std::vector<int> indices;
-			indices.erase(indices.begin(),indices.end());
+			indices.erase(indices.begin(), indices.end());
 			unsigned columns;
-			for(;p.x<half.x;++rows) {
+			for (; p.x < half.x; ++rows)
+			{
 				Vector2 q;
-				q.x=std::min(p.x+step.x,half.x);
-				columns=0;
+				q.x = std::min(p.x + step.x, half.x);
+				columns = 0;
 				Vector2 nextNormal;
-				nextNormal.x=normal.x+delta.x;
-				p.y=-half.y;
-				normal.y=faceFirst.y;
-				for(;p.y<half.y;++columns) {
-					q.y=std::min(p.y+step.y,half.y);
-					nextNormal.y=normal.y+delta.y;
-					Vector2 t0(origin.x+1.0f/1024.0f,origin.y+(q.y-p.y)*(1.0f/12.0f));
-					Vector2 t1(origin.x-1.0f/1024.0f+(q.x-p.x)*(1.0f/64.0f),origin.y+(q.y-p.y)*(1.0f/12.0f));
-					Vector2 t2(origin.x-1.0f/1024.0f+(q.x-p.x)*(1.0f/64.0f),origin.y);
-					Vector2 t3(origin.x+1.0f/1024.0f,origin.y);
-					Vector3 tn0=uvwToObject<id>(Vector3(normal.x,normal.y,1));
-					Vector3 tp0=uvwToObject<id>(Vector3(p.x,p.y,half.z));
-					unsigned a=RenderBase::Mesh::allocVertex(tp0,tn0,t0,true);
-					Vector3 tn1=uvwToObject<id>(Vector3(nextNormal.x,normal.y,1));
-					Vector3 tp1=uvwToObject<id>(Vector3(q.x,p.y,half.z));
-					unsigned b=RenderBase::Mesh::allocVertex(tp1,tn1,t1,true);
-					Vector3 tn2=uvwToObject<id>(Vector3(nextNormal.x,nextNormal.y,1));
-					Vector3 tp2=uvwToObject<id>(Vector3(q.x,q.y,half.z));
-					unsigned c=RenderBase::Mesh::allocVertex(tp2,tn2,t2,true);
-					Vector3 tn3=uvwToObject<id>(Vector3(normal.x,nextNormal.y,1));
-					Vector3 tp3=uvwToObject<id>(Vector3(p.x,q.y,half.z));
-					unsigned d=RenderBase::Mesh::allocVertex(tp3,tn3,t3,true);
-					indices.push_back(a);indices.push_back(b);indices.push_back(c);indices.push_back(d);
-					level->indexArray.append(a,b,c,d);
-					p.y=q.y;normal.y=nextNormal.y;
+				nextNormal.x = normal.x + delta.x;
+				p.y = -half.y;
+				normal.y = faceFirst.y;
+				for (; p.y < half.y; ++columns)
+				{
+					q.y = std::min(p.y + step.y, half.y);
+					nextNormal.y = normal.y + delta.y;
+					Vector2 t0(origin.x + 1.0f / 1024.0f, origin.y + (q.y - p.y) * (1.0f / 12.0f));
+					Vector2 t1(origin.x - 1.0f / 1024.0f + (q.x - p.x) * (1.0f / 64.0f),
+					    origin.y + (q.y - p.y) * (1.0f / 12.0f));
+					Vector2 t2(origin.x - 1.0f / 1024.0f + (q.x - p.x) * (1.0f / 64.0f), origin.y);
+					Vector2 t3(origin.x + 1.0f / 1024.0f, origin.y);
+					Vector3 tn0 = uvwToObject<id>(Vector3(normal.x, normal.y, 1));
+					Vector3 tp0 = uvwToObject<id>(Vector3(p.x, p.y, half.z));
+					unsigned a = RenderBase::Mesh::allocVertex(tp0, tn0, t0, true);
+					Vector3 tn1 = uvwToObject<id>(Vector3(nextNormal.x, normal.y, 1));
+					Vector3 tp1 = uvwToObject<id>(Vector3(q.x, p.y, half.z));
+					unsigned b = RenderBase::Mesh::allocVertex(tp1, tn1, t1, true);
+					Vector3 tn2 = uvwToObject<id>(Vector3(nextNormal.x, nextNormal.y, 1));
+					Vector3 tp2 = uvwToObject<id>(Vector3(q.x, q.y, half.z));
+					unsigned c = RenderBase::Mesh::allocVertex(tp2, tn2, t2, true);
+					Vector3 tn3 = uvwToObject<id>(Vector3(normal.x, nextNormal.y, 1));
+					Vector3 tp3 = uvwToObject<id>(Vector3(p.x, q.y, half.z));
+					unsigned d = RenderBase::Mesh::allocVertex(tp3, tn3, t3, true);
+					indices.push_back(a);
+					indices.push_back(b);
+					indices.push_back(c);
+					indices.push_back(d);
+					level->indexArray.append(a, b, c, d);
+					p.y = q.y;
+					normal.y = nextNormal.y;
 				}
-				p.x=q.x;normal.x=nextNormal.x;
+				p.x = q.x;
+				normal.x = nextNormal.x;
 			}
-			corners[0]=indices[0];
-			corners[1]=indices[(rows-1)*columns*4+1];
-			corners[2]=indices[rows*columns*4-2];
-			corners[3]=indices[columns*4-1];
+			corners[0] = indices[0];
+			corners[1] = indices[(rows - 1) * columns * 4 + 1];
+			corners[2] = indices[rows * columns * 4 - 2];
+			corners[3] = indices[columns * 4 - 1];
 		}
 
-		__forceinline void BrickMesh::extendTexture(unsigned destination,unsigned base,unsigned other,float margin) {
-			Vector2 direction=texCoordArray[base]-texCoordArray[other];
+		__forceinline void BrickMesh::extendTexture(unsigned destination, unsigned base, unsigned other, float margin)
+		{
+			Vector2 direction = texCoordArray[base] - texCoordArray[other];
 			direction.unitize(1e-6f);
-			float extent=margin*(2.0f/3.0f);
-			texCoordArray[destination]=texCoordArray[base]+Vector2(direction.x*extent,direction.y*extent);
+			float extent = margin * (2.0f / 3.0f);
+			texCoordArray[destination] = texCoordArray[base] + Vector2(direction.x * extent, direction.y * extent);
 		}
-		void BrickMesh::buildBevel(const Vector3& size,RenderSurfaceTypes surfaces,BrickColor color,
-			const int* atlasIndices,const Vector4* rectangles,const int* flags,float margin) {
-			LevelRef level=new RenderBase::Mesh::Level(RenderDevice::QUADS);
+		void BrickMesh::buildBevel(const Vector3& size, RenderSurfaceTypes surfaces, BrickColor color,
+		    const int* atlasIndices, const Vector4* rectangles, const int* flags, float margin)
+		{
+			LevelRef level = new RenderBase::Mesh::Level(RenderDevice::QUADS);
 			levels.append(level);
-			Vector3 half=size*0.5f;
-			float palette=static_cast<float>(color.getClosestPaletteIndex());
+			Vector3 half = size * 0.5f;
+			float palette = static_cast<float>(color.getClosestPaletteIndex());
 			int quads[16];
 			unsigned face[24];
 
 			// Builds the X face and maps its atlas rectangle, honouring flip flags.
-			buildBevelFace<NORM_X>(half,currentBevel,surfaces,palette,level,face);
+			buildBevelFace<NORM_X>(half, currentBevel, surfaces, palette, level, face);
 			{
-				Vector2 border(rectangles[atlasIndices[3]].z*6.0f,rectangles[atlasIndices[3]].w*6.0f); border*=margin; const float& by=border.y;
-				Vector2 a,b,c,d;
-				a=Vector2(rectangles[atlasIndices[3]].x+border.x,rectangles[atlasIndices[3]].y+by);
-				b=Vector2(rectangles[atlasIndices[3]].x+rectangles[atlasIndices[3]].z-border.x,rectangles[atlasIndices[3]].y+by);
-				c=Vector2(
-					rectangles[atlasIndices[3]].x+rectangles[atlasIndices[3]].z-border.x,
-					rectangles[atlasIndices[3]].y+rectangles[atlasIndices[3]].w-by);
-				d=Vector2(rectangles[atlasIndices[3]].x+border.x,rectangles[atlasIndices[3]].y+rectangles[atlasIndices[3]].w-by);
-				if(flags[3]&1) {std::swap(a,b);std::swap(c,d);}
-				if(flags[3]&2) {std::swap(a,d);std::swap(b,c);}
-				if(flags[3]&4) {Vector2 t=a;a=b;b=c;c=d;d=t;}
-				texCoordArray[(face)[0]]=a;
-				texCoordArray[(face)[1]]=b;
-				texCoordArray[(face)[2]]=c;
-				texCoordArray[(face)[3]]=d;
+				Vector2 border(rectangles[atlasIndices[3]].z * 6.0f, rectangles[atlasIndices[3]].w * 6.0f);
+				border *= margin;
+				const float& by = border.y;
+				Vector2 a, b, c, d;
+				a = Vector2(rectangles[atlasIndices[3]].x + border.x, rectangles[atlasIndices[3]].y + by);
+				b = Vector2(rectangles[atlasIndices[3]].x + rectangles[atlasIndices[3]].z - border.x,
+				    rectangles[atlasIndices[3]].y + by);
+				c = Vector2(rectangles[atlasIndices[3]].x + rectangles[atlasIndices[3]].z - border.x,
+				    rectangles[atlasIndices[3]].y + rectangles[atlasIndices[3]].w - by);
+				d = Vector2(rectangles[atlasIndices[3]].x + border.x,
+				    rectangles[atlasIndices[3]].y + rectangles[atlasIndices[3]].w - by);
+				if (flags[3] & 1)
+				{
+					std::swap(a, b);
+					std::swap(c, d);
+				}
+				if (flags[3] & 2)
+				{
+					std::swap(a, d);
+					std::swap(b, c);
+				}
+				if (flags[3] & 4)
+				{
+					Vector2 t = a;
+					a = b;
+					b = c;
+					c = d;
+					d = t;
+				}
+				texCoordArray[(face)[0]] = a;
+				texCoordArray[(face)[1]] = b;
+				texCoordArray[(face)[2]] = c;
+				texCoordArray[(face)[3]] = d;
 			}
 
 			// Builds the Y face and maps its atlas rectangle, honouring flip flags.
-			buildBevelFace<NORM_Y>(half,currentBevel,surfaces,palette,level,face+4);
+			buildBevelFace<NORM_Y>(half, currentBevel, surfaces, palette, level, face + 4);
 			{
-				Vector2 border(rectangles[atlasIndices[4]].z*6.0f,rectangles[atlasIndices[4]].w*6.0f); border*=margin; const float& bx=border.x; const float& by=border.y;
-				Vector2 a,b,c,d;
-				a=Vector2(rectangles[atlasIndices[4]].x+bx,rectangles[atlasIndices[4]].y+by);
-				b=Vector2(rectangles[atlasIndices[4]].x+rectangles[atlasIndices[4]].z-bx,rectangles[atlasIndices[4]].y+by);
-				c=Vector2(
-					rectangles[atlasIndices[4]].x+rectangles[atlasIndices[4]].z-bx,
-					rectangles[atlasIndices[4]].y+rectangles[atlasIndices[4]].w-by);
-				d=Vector2(rectangles[atlasIndices[4]].x+bx,rectangles[atlasIndices[4]].y+rectangles[atlasIndices[4]].w-by);
-				if(flags[4]&1) {std::swap(a,b);std::swap(c,d);}
-				if(flags[4]&2) {std::swap(a,d);std::swap(b,c);}
-				if(flags[4]&4) {Vector2 t=a;a=b;b=c;c=d;d=t;}
-				texCoordArray[(face+4)[0]]=a;
-				texCoordArray[(face+4)[1]]=b;
-				texCoordArray[(face+4)[2]]=c;
-				texCoordArray[(face+4)[3]]=d;
+				Vector2 border(rectangles[atlasIndices[4]].z * 6.0f, rectangles[atlasIndices[4]].w * 6.0f);
+				border *= margin;
+				const float& bx = border.x;
+				const float& by = border.y;
+				Vector2 a, b, c, d;
+				a = Vector2(rectangles[atlasIndices[4]].x + bx, rectangles[atlasIndices[4]].y + by);
+				b = Vector2(rectangles[atlasIndices[4]].x + rectangles[atlasIndices[4]].z - bx,
+				    rectangles[atlasIndices[4]].y + by);
+				c = Vector2(rectangles[atlasIndices[4]].x + rectangles[atlasIndices[4]].z - bx,
+				    rectangles[atlasIndices[4]].y + rectangles[atlasIndices[4]].w - by);
+				d = Vector2(rectangles[atlasIndices[4]].x + bx,
+				    rectangles[atlasIndices[4]].y + rectangles[atlasIndices[4]].w - by);
+				if (flags[4] & 1)
+				{
+					std::swap(a, b);
+					std::swap(c, d);
+				}
+				if (flags[4] & 2)
+				{
+					std::swap(a, d);
+					std::swap(b, c);
+				}
+				if (flags[4] & 4)
+				{
+					Vector2 t = a;
+					a = b;
+					b = c;
+					c = d;
+					d = t;
+				}
+				texCoordArray[(face + 4)[0]] = a;
+				texCoordArray[(face + 4)[1]] = b;
+				texCoordArray[(face + 4)[2]] = c;
+				texCoordArray[(face + 4)[3]] = d;
 			}
 
 			// Builds the Z face and maps its atlas rectangle, honouring flip flags.
-			buildBevelFace<NORM_Z>(half,currentBevel,surfaces,palette,level,face+8);
+			buildBevelFace<NORM_Z>(half, currentBevel, surfaces, palette, level, face + 8);
 			{
-				Vector2 border(rectangles[atlasIndices[0]].z*6.0f,rectangles[atlasIndices[0]].w*6.0f); border*=margin; const float& by=border.y;
-				Vector2 a,b,c,d;
-				a=Vector2(rectangles[atlasIndices[0]].x+border.x,rectangles[atlasIndices[0]].y+by);
-				b=Vector2(rectangles[atlasIndices[0]].x+rectangles[atlasIndices[0]].z-border.x,rectangles[atlasIndices[0]].y+by);
-				c=Vector2(
-					rectangles[atlasIndices[0]].x+rectangles[atlasIndices[0]].z-border.x,
-					rectangles[atlasIndices[0]].y+rectangles[atlasIndices[0]].w-by);
-				d=Vector2(rectangles[atlasIndices[0]].x+border.x,rectangles[atlasIndices[0]].y+rectangles[atlasIndices[0]].w-by);
-				if(flags[0]&1) {std::swap(a,b);std::swap(c,d);}
-				if(flags[0]&2) {std::swap(a,d);std::swap(b,c);}
-				if(flags[0]&4) {Vector2 t=a;a=b;b=c;c=d;d=t;}
-				texCoordArray[(face+8)[0]]=a;
-				texCoordArray[(face+8)[1]]=b;
-				texCoordArray[(face+8)[2]]=c;
-				texCoordArray[(face+8)[3]]=d;
+				Vector2 border(rectangles[atlasIndices[0]].z * 6.0f, rectangles[atlasIndices[0]].w * 6.0f);
+				border *= margin;
+				const float& by = border.y;
+				Vector2 a, b, c, d;
+				a = Vector2(rectangles[atlasIndices[0]].x + border.x, rectangles[atlasIndices[0]].y + by);
+				b = Vector2(rectangles[atlasIndices[0]].x + rectangles[atlasIndices[0]].z - border.x,
+				    rectangles[atlasIndices[0]].y + by);
+				c = Vector2(rectangles[atlasIndices[0]].x + rectangles[atlasIndices[0]].z - border.x,
+				    rectangles[atlasIndices[0]].y + rectangles[atlasIndices[0]].w - by);
+				d = Vector2(rectangles[atlasIndices[0]].x + border.x,
+				    rectangles[atlasIndices[0]].y + rectangles[atlasIndices[0]].w - by);
+				if (flags[0] & 1)
+				{
+					std::swap(a, b);
+					std::swap(c, d);
+				}
+				if (flags[0] & 2)
+				{
+					std::swap(a, d);
+					std::swap(b, c);
+				}
+				if (flags[0] & 4)
+				{
+					Vector2 t = a;
+					a = b;
+					b = c;
+					c = d;
+					d = t;
+				}
+				texCoordArray[(face + 8)[0]] = a;
+				texCoordArray[(face + 8)[1]] = b;
+				texCoordArray[(face + 8)[2]] = c;
+				texCoordArray[(face + 8)[3]] = d;
 			}
-			buildBevelFace<NORM_X_NEG>(half,currentBevel,surfaces,palette,level,face+12);
-			{const Vector4* rectangles_Cy=rectangles;const Vector4* rectangles_h=rectangles;
-				Vector2 border(rectangles_h[atlasIndices[2]].z*6.0f,rectangles_h[atlasIndices[2]].w*6.0f); border*=margin; const float& bx=border.x; const float& by=border.y;
-				Vector2 a,b,c,d;
-				a=Vector2(rectangles[atlasIndices[2]].x+bx,rectangles_Cy[atlasIndices[2]].y+by);
-				b=Vector2(rectangles[atlasIndices[2]].x+rectangles[atlasIndices[2]].z-bx,rectangles_Cy[atlasIndices[2]].y+by);
-				c=Vector2(
-					rectangles[atlasIndices[2]].x+rectangles[atlasIndices[2]].z-bx,
-					rectangles_Cy[atlasIndices[2]].y+rectangles[atlasIndices[2]].w-by);
-				d=Vector2(rectangles[atlasIndices[2]].x+bx,rectangles_Cy[atlasIndices[2]].y+rectangles[atlasIndices[2]].w-by);
-				if(flags[2]&1) {std::swap(a,b);std::swap(c,d);}
-				if(flags[2]&2) {std::swap(a,d);std::swap(b,c);}
-				if(flags[2]&4) {Vector2 t=a;a=b;b=c;c=d;d=t;}
-				texCoordArray[(face+12)[0]]=a;
-				texCoordArray[(face+12)[1]]=b;
-				texCoordArray[(face+12)[2]]=c;
-				texCoordArray[(face+12)[3]]=d;
+			buildBevelFace<NORM_X_NEG>(half, currentBevel, surfaces, palette, level, face + 12);
+			{
+				const Vector4* rectangles_Cy = rectangles;
+				const Vector4* rectangles_h = rectangles;
+				Vector2 border(rectangles_h[atlasIndices[2]].z * 6.0f, rectangles_h[atlasIndices[2]].w * 6.0f);
+				border *= margin;
+				const float& bx = border.x;
+				const float& by = border.y;
+				Vector2 a, b, c, d;
+				a = Vector2(rectangles[atlasIndices[2]].x + bx, rectangles_Cy[atlasIndices[2]].y + by);
+				b = Vector2(rectangles[atlasIndices[2]].x + rectangles[atlasIndices[2]].z - bx,
+				    rectangles_Cy[atlasIndices[2]].y + by);
+				c = Vector2(rectangles[atlasIndices[2]].x + rectangles[atlasIndices[2]].z - bx,
+				    rectangles_Cy[atlasIndices[2]].y + rectangles[atlasIndices[2]].w - by);
+				d = Vector2(rectangles[atlasIndices[2]].x + bx,
+				    rectangles_Cy[atlasIndices[2]].y + rectangles[atlasIndices[2]].w - by);
+				if (flags[2] & 1)
+				{
+					std::swap(a, b);
+					std::swap(c, d);
+				}
+				if (flags[2] & 2)
+				{
+					std::swap(a, d);
+					std::swap(b, c);
+				}
+				if (flags[2] & 4)
+				{
+					Vector2 t = a;
+					a = b;
+					b = c;
+					c = d;
+					d = t;
+				}
+				texCoordArray[(face + 12)[0]] = a;
+				texCoordArray[(face + 12)[1]] = b;
+				texCoordArray[(face + 12)[2]] = c;
+				texCoordArray[(face + 12)[3]] = d;
 			}
-			buildBevelFace<NORM_Y_NEG>(half,currentBevel,surfaces,palette,level,face+16);
-			{const Vector4* rectangles_h=rectangles;
-				Vector2 border(rectangles_h[atlasIndices[5]].z*6.0f,rectangles_h[atlasIndices[5]].w*6.0f); border*=margin;
-				Vector2 a,b,c,d;
-				a=Vector2(rectangles[atlasIndices[5]].x+border.x,rectangles[atlasIndices[5]].y+border.y);
-				b=Vector2(rectangles[atlasIndices[5]].x+rectangles[atlasIndices[5]].z-border.x,rectangles[atlasIndices[5]].y+border.y);
-				c=Vector2(
-					rectangles[atlasIndices[5]].x+rectangles[atlasIndices[5]].z-border.x,
-					rectangles[atlasIndices[5]].y+rectangles[atlasIndices[5]].w-border.y);
-				d=Vector2(rectangles[atlasIndices[5]].x+border.x,rectangles[atlasIndices[5]].y+rectangles[atlasIndices[5]].w-border.y);
-				if(flags[5]&1) {std::swap(a,b);std::swap(c,d);}
-				if(flags[5]&2) {std::swap(a,d);std::swap(b,c);}
-				if(flags[5]&4) {Vector2 t=a;a=b;b=c;c=d;d=t;}
-				texCoordArray[(face+16)[0]]=a;
-				texCoordArray[(face+16)[1]]=b;
-				texCoordArray[(face+16)[2]]=c;
-				texCoordArray[(face+16)[3]]=d;
+			buildBevelFace<NORM_Y_NEG>(half, currentBevel, surfaces, palette, level, face + 16);
+			{
+				const Vector4* rectangles_h = rectangles;
+				Vector2 border(rectangles_h[atlasIndices[5]].z * 6.0f, rectangles_h[atlasIndices[5]].w * 6.0f);
+				border *= margin;
+				Vector2 a, b, c, d;
+				a = Vector2(rectangles[atlasIndices[5]].x + border.x, rectangles[atlasIndices[5]].y + border.y);
+				b = Vector2(rectangles[atlasIndices[5]].x + rectangles[atlasIndices[5]].z - border.x,
+				    rectangles[atlasIndices[5]].y + border.y);
+				c = Vector2(rectangles[atlasIndices[5]].x + rectangles[atlasIndices[5]].z - border.x,
+				    rectangles[atlasIndices[5]].y + rectangles[atlasIndices[5]].w - border.y);
+				d = Vector2(rectangles[atlasIndices[5]].x + border.x,
+				    rectangles[atlasIndices[5]].y + rectangles[atlasIndices[5]].w - border.y);
+				if (flags[5] & 1)
+				{
+					std::swap(a, b);
+					std::swap(c, d);
+				}
+				if (flags[5] & 2)
+				{
+					std::swap(a, d);
+					std::swap(b, c);
+				}
+				if (flags[5] & 4)
+				{
+					Vector2 t = a;
+					a = b;
+					b = c;
+					c = d;
+					d = t;
+				}
+				texCoordArray[(face + 16)[0]] = a;
+				texCoordArray[(face + 16)[1]] = b;
+				texCoordArray[(face + 16)[2]] = c;
+				texCoordArray[(face + 16)[3]] = d;
 			}
 
 			// Builds the negative Z face and maps its atlas rectangle, honouring flip flags.
-			buildBevelFace<NORM_Z_NEG>(half,currentBevel,surfaces,palette,level,face+20);
+			buildBevelFace<NORM_Z_NEG>(half, currentBevel, surfaces, palette, level, face + 20);
+			Vector2 border(rectangles[atlasIndices[1]].z * 6.0f, rectangles[atlasIndices[1]].w * 6.0f);
+			border *= margin;
+			const float& by = border.y;
+			Vector2 a, b, c, d;
+			a = Vector2(rectangles[atlasIndices[1]].x + border.x, rectangles[atlasIndices[1]].y + by);
+			b = Vector2(rectangles[atlasIndices[1]].x + rectangles[atlasIndices[1]].z - border.x,
+			    rectangles[atlasIndices[1]].y + by);
+			c = Vector2(rectangles[atlasIndices[1]].x + rectangles[atlasIndices[1]].z - border.x,
+			    rectangles[atlasIndices[1]].y + rectangles[atlasIndices[1]].w - by);
+			d = Vector2(rectangles[atlasIndices[1]].x + border.x,
+			    rectangles[atlasIndices[1]].y + rectangles[atlasIndices[1]].w - by);
+			if (flags[1] & 1)
 			{
-				Vector2 border(rectangles[atlasIndices[1]].z*6.0f,rectangles[atlasIndices[1]].w*6.0f); border*=margin; const float& by=border.y;
-				Vector2 a,b,c,d;
-				a=Vector2(rectangles[atlasIndices[1]].x+border.x,rectangles[atlasIndices[1]].y+by);
-				b=Vector2(rectangles[atlasIndices[1]].x+rectangles[atlasIndices[1]].z-border.x,rectangles[atlasIndices[1]].y+by);
-				c=Vector2(
-					rectangles[atlasIndices[1]].x+rectangles[atlasIndices[1]].z-border.x,
-					rectangles[atlasIndices[1]].y+rectangles[atlasIndices[1]].w-by);
-				d=Vector2(rectangles[atlasIndices[1]].x+border.x,rectangles[atlasIndices[1]].y+rectangles[atlasIndices[1]].w-by);
-				if(flags[1]&1) {std::swap(a,b);std::swap(c,d);}
-				if(flags[1]&2) {std::swap(a,d);std::swap(b,c);}
-				if(flags[1]&4) {Vector2 t=a;a=b;b=c;c=d;d=t;}
-				texCoordArray[(face+20)[0]]=a;
-				texCoordArray[(face+20)[1]]=b;
-				texCoordArray[(face+20)[2]]=c;
-				texCoordArray[(face+20)[3]]=d;
+				std::swap(a, b);
+				std::swap(c, d);
 			}
-			if(currentBevel>0) {
+			if (flags[1] & 2)
+			{
+				std::swap(a, d);
+				std::swap(b, c);
+			}
+			if (flags[1] & 4)
+			{
+				Vector2 t = a;
+				a = b;
+				b = c;
+				c = d;
+				d = t;
+			}
+			texCoordArray[(face + 20)[0]] = a;
+			texCoordArray[(face + 20)[1]] = b;
+			texCoordArray[(face + 20)[2]] = c;
+			texCoordArray[(face + 20)[3]] = d;
+			if (currentBevel > 0)
+			{
 				unsigned copies[24];
-				for(int i=0;i<24;++i)
-					copies[i]=allocVertex(visibleGeometry.vertexArray[face[i]],visibleGeometry.normalArray[face[i]],texCoordArray[face[i]],true);
+				for (int i = 0; i < 24; ++i)
+					copies[i] = allocVertex(visibleGeometry.vertexArray[face[i]], visibleGeometry.normalArray[face[i]],
+					    texCoordArray[face[i]], true);
 				// UV extrapolation and join topology follow the native geometry API trace.
-				extendTexture(copies[3],copies[7],copies[6],margin);
-				extendTexture(copies[2],copies[4],copies[5],margin);
-				extendTexture(copies[23],copies[4],copies[7],margin);
-				extendTexture(copies[22],copies[5],copies[6],margin);
-				extendTexture(copies[15],copies[5],copies[4],margin);
-				extendTexture(copies[14],copies[6],copies[7],margin);
-				extendTexture(copies[11],copies[6],copies[5],margin);
-				extendTexture(copies[10],copies[7],copies[4],margin);
-				extendTexture(copies[1],copies[17],copies[16],margin);
-				extendTexture(copies[0],copies[18],copies[19],margin);
-				extendTexture(copies[9],copies[18],copies[17],margin);
-				extendTexture(copies[8],copies[19],copies[16],margin);
-				extendTexture(copies[13],copies[19],copies[18],margin);
-				extendTexture(copies[12],copies[16],copies[17],margin);
-				extendTexture(copies[21],copies[16],copies[19],margin);
-				extendTexture(copies[20],copies[17],copies[18],margin);
-				level->indexArray.append(copies[3],copies[2],copies[4],copies[7]);
-				level->indexArray.append(copies[11],copies[10],copies[7],copies[6]);
-				level->indexArray.append(copies[6],copies[5],copies[15],copies[14]);
-				level->indexArray.append(copies[5],copies[4],copies[23],copies[22]);
-				appendBevelQuad(level,face[10],face[9],face[0],face[3],quads+0);
-				extendTexture(quads[0+3],face[10],face[11],margin);
-				extendTexture(quads[0+2],face[9],face[8],margin);
-				appendBevelQuad(level,face[2],face[1],face[20],face[23],quads+4);
-				extendTexture(quads[4+3],face[2],face[3],margin);
-				extendTexture(quads[4+2],face[1],face[0],margin);
-				appendBevelQuad(level,face[22],face[21],face[12],face[15],quads+8);
-				extendTexture(quads[8+3],face[22],face[23],margin);
-				extendTexture(quads[8+2],face[21],face[20],margin);
-				appendBevelQuad(level,face[14],face[13],face[8],face[11],quads+12);
-				extendTexture(quads[12+3],face[14],face[15],margin);
-				extendTexture(quads[12+2],face[13],face[12],margin);
-				level->indexArray.append(copies[17],copies[16],copies[21],copies[20]);
-				level->indexArray.append(copies[13],copies[12],copies[16],copies[19]);
-				level->indexArray.append(copies[9],copies[8],copies[19],copies[18]);
-				level->indexArray.append(copies[1],copies[0],copies[18],copies[17]);
-				level->indexArray.append(copies[7],copies[10],copies[3],copies[3]);
-				level->indexArray.append(copies[4],copies[2],copies[23],copies[23]);
-				level->indexArray.append(copies[5],copies[22],copies[15],copies[15]);
-				level->indexArray.append(copies[11],copies[6],copies[14],copies[14]);
-				level->indexArray.append(copies[16],copies[12],copies[21],copies[21]);
-				level->indexArray.append(copies[13],copies[19],copies[8],copies[8]);
-				level->indexArray.append(copies[0],copies[9],copies[18],copies[18]);
-				level->indexArray.append(copies[17],copies[20],copies[1],copies[1]);
+				extendTexture(copies[3], copies[7], copies[6], margin);
+				extendTexture(copies[2], copies[4], copies[5], margin);
+				extendTexture(copies[23], copies[4], copies[7], margin);
+				extendTexture(copies[22], copies[5], copies[6], margin);
+				extendTexture(copies[15], copies[5], copies[4], margin);
+				extendTexture(copies[14], copies[6], copies[7], margin);
+				extendTexture(copies[11], copies[6], copies[5], margin);
+				extendTexture(copies[10], copies[7], copies[4], margin);
+				extendTexture(copies[1], copies[17], copies[16], margin);
+				extendTexture(copies[0], copies[18], copies[19], margin);
+				extendTexture(copies[9], copies[18], copies[17], margin);
+				extendTexture(copies[8], copies[19], copies[16], margin);
+				extendTexture(copies[13], copies[19], copies[18], margin);
+				extendTexture(copies[12], copies[16], copies[17], margin);
+				extendTexture(copies[21], copies[16], copies[19], margin);
+				extendTexture(copies[20], copies[17], copies[18], margin);
+				level->indexArray.append(copies[3], copies[2], copies[4], copies[7]);
+				level->indexArray.append(copies[11], copies[10], copies[7], copies[6]);
+				level->indexArray.append(copies[6], copies[5], copies[15], copies[14]);
+				level->indexArray.append(copies[5], copies[4], copies[23], copies[22]);
+				appendBevelQuad(level, face[10], face[9], face[0], face[3], quads + 0);
+				extendTexture(quads[0 + 3], face[10], face[11], margin);
+				extendTexture(quads[0 + 2], face[9], face[8], margin);
+				appendBevelQuad(level, face[2], face[1], face[20], face[23], quads + 4);
+				extendTexture(quads[4 + 3], face[2], face[3], margin);
+				extendTexture(quads[4 + 2], face[1], face[0], margin);
+				appendBevelQuad(level, face[22], face[21], face[12], face[15], quads + 8);
+				extendTexture(quads[8 + 3], face[22], face[23], margin);
+				extendTexture(quads[8 + 2], face[21], face[20], margin);
+				appendBevelQuad(level, face[14], face[13], face[8], face[11], quads + 12);
+				extendTexture(quads[12 + 3], face[14], face[15], margin);
+				extendTexture(quads[12 + 2], face[13], face[12], margin);
+				level->indexArray.append(copies[17], copies[16], copies[21], copies[20]);
+				level->indexArray.append(copies[13], copies[12], copies[16], copies[19]);
+				level->indexArray.append(copies[9], copies[8], copies[19], copies[18]);
+				level->indexArray.append(copies[1], copies[0], copies[18], copies[17]);
+				level->indexArray.append(copies[7], copies[10], copies[3], copies[3]);
+				level->indexArray.append(copies[4], copies[2], copies[23], copies[23]);
+				level->indexArray.append(copies[5], copies[22], copies[15], copies[15]);
+				level->indexArray.append(copies[11], copies[6], copies[14], copies[14]);
+				level->indexArray.append(copies[16], copies[12], copies[21], copies[21]);
+				level->indexArray.append(copies[13], copies[19], copies[8], copies[8]);
+				level->indexArray.append(copies[0], copies[9], copies[18], copies[18]);
+				level->indexArray.append(copies[17], copies[20], copies[1], copies[1]);
 				// Each retained join index gains one reference; release the 24 temporary clones.
-				allocVertex(copies[3],1);
-				allocVertex(copies[2],1);
-				allocVertex(copies[4],1);
-				allocVertex(copies[7],1);
-				allocVertex(copies[11],1);
-				allocVertex(copies[10],1);
-				allocVertex(copies[7],1);
-				allocVertex(copies[6],1);
-				allocVertex(copies[6],1);
-				allocVertex(copies[5],1);
-				allocVertex(copies[15],1);
-				allocVertex(copies[14],1);
-				allocVertex(copies[5],1);
-				allocVertex(copies[4],1);
-				allocVertex(copies[23],1);
-				allocVertex(copies[22],1);
-				allocVertex(copies[17],1);
-				allocVertex(copies[16],1);
-				allocVertex(copies[21],1);
-				allocVertex(copies[20],1);
-				allocVertex(copies[13],1);
-				allocVertex(copies[12],1);
-				allocVertex(copies[16],1);
-				allocVertex(copies[19],1);
-				allocVertex(copies[9],1);
-				allocVertex(copies[8],1);
-				allocVertex(copies[19],1);
-				allocVertex(copies[18],1);
-				allocVertex(copies[1],1);
-				allocVertex(copies[0],1);
-				allocVertex(copies[18],1);
-				allocVertex(copies[17],1);
-				allocVertex(copies[7],1);
-				allocVertex(copies[10],1);
-				allocVertex(copies[3],1);
-				allocVertex(copies[3],1);
-				allocVertex(copies[4],1);
-				allocVertex(copies[2],1);
-				allocVertex(copies[23],1);
-				allocVertex(copies[23],1);
-				allocVertex(copies[5],1);
-				allocVertex(copies[22],1);
-				allocVertex(copies[15],1);
-				allocVertex(copies[15],1);
-				allocVertex(copies[11],1);
-				allocVertex(copies[6],1);
-				allocVertex(copies[14],1);
-				allocVertex(copies[14],1);
-				allocVertex(copies[16],1);
-				allocVertex(copies[12],1);
-				allocVertex(copies[21],1);
-				allocVertex(copies[21],1);
-				allocVertex(copies[13],1);
-				allocVertex(copies[19],1);
-				allocVertex(copies[8],1);
-				allocVertex(copies[8],1);
-				allocVertex(copies[0],1);
-				allocVertex(copies[9],1);
-				allocVertex(copies[18],1);
-				allocVertex(copies[18],1);
-				allocVertex(copies[17],1);
-				allocVertex(copies[20],1);
-				allocVertex(copies[1],1);
-				allocVertex(copies[1],1);
-				for(int i=0;i<24;++i) allocVertex(copies[i],static_cast<unsigned>(-1));
+				allocVertex(copies[3], 1);
+				allocVertex(copies[2], 1);
+				allocVertex(copies[4], 1);
+				allocVertex(copies[7], 1);
+				allocVertex(copies[11], 1);
+				allocVertex(copies[10], 1);
+				allocVertex(copies[7], 1);
+				allocVertex(copies[6], 1);
+				allocVertex(copies[6], 1);
+				allocVertex(copies[5], 1);
+				allocVertex(copies[15], 1);
+				allocVertex(copies[14], 1);
+				allocVertex(copies[5], 1);
+				allocVertex(copies[4], 1);
+				allocVertex(copies[23], 1);
+				allocVertex(copies[22], 1);
+				allocVertex(copies[17], 1);
+				allocVertex(copies[16], 1);
+				allocVertex(copies[21], 1);
+				allocVertex(copies[20], 1);
+				allocVertex(copies[13], 1);
+				allocVertex(copies[12], 1);
+				allocVertex(copies[16], 1);
+				allocVertex(copies[19], 1);
+				allocVertex(copies[9], 1);
+				allocVertex(copies[8], 1);
+				allocVertex(copies[19], 1);
+				allocVertex(copies[18], 1);
+				allocVertex(copies[1], 1);
+				allocVertex(copies[0], 1);
+				allocVertex(copies[18], 1);
+				allocVertex(copies[17], 1);
+				allocVertex(copies[7], 1);
+				allocVertex(copies[10], 1);
+				allocVertex(copies[3], 1);
+				allocVertex(copies[3], 1);
+				allocVertex(copies[4], 1);
+				allocVertex(copies[2], 1);
+				allocVertex(copies[23], 1);
+				allocVertex(copies[23], 1);
+				allocVertex(copies[5], 1);
+				allocVertex(copies[22], 1);
+				allocVertex(copies[15], 1);
+				allocVertex(copies[15], 1);
+				allocVertex(copies[11], 1);
+				allocVertex(copies[6], 1);
+				allocVertex(copies[14], 1);
+				allocVertex(copies[14], 1);
+				allocVertex(copies[16], 1);
+				allocVertex(copies[12], 1);
+				allocVertex(copies[21], 1);
+				allocVertex(copies[21], 1);
+				allocVertex(copies[13], 1);
+				allocVertex(copies[19], 1);
+				allocVertex(copies[8], 1);
+				allocVertex(copies[8], 1);
+				allocVertex(copies[0], 1);
+				allocVertex(copies[9], 1);
+				allocVertex(copies[18], 1);
+				allocVertex(copies[18], 1);
+				allocVertex(copies[17], 1);
+				allocVertex(copies[20], 1);
+				allocVertex(copies[1], 1);
+				allocVertex(copies[1], 1);
+				for (int i = 0; i < 24; ++i)
+					allocVertex(copies[i], static_cast<unsigned>(-1));
 			}
 		}
 
@@ -474,7 +624,8 @@ namespace RBX
 				uv.x = palette * (1.0f / 32.0f) + flatTextureOrigin.x;
 				unsigned copies[24];
 				for (int i = 0; i < 24; ++i)
-					copies[i] = allocVertex(visibleGeometry.vertexArray[face[i]], visibleGeometry.normalArray[face[i]], uv, true);
+					copies[i] = allocVertex(
+					    visibleGeometry.vertexArray[face[i]], visibleGeometry.normalArray[face[i]], uv, true);
 				meshLevel->indexArray.append(copies[3], copies[2], copies[4], copies[7]);
 				meshLevel->indexArray.append(copies[11], copies[10], copies[7], copies[6]);
 				meshLevel->indexArray.append(copies[6], copies[5], copies[15], copies[14]);
@@ -611,8 +762,8 @@ namespace RBX
 		}
 
 		// Builds a brick mesh, textured from the atlas when given, plus its shadow geometry.
-		BrickMesh::BrickMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color, const int* atlasIndices,
-		    const G3D::Vector4* rectangles, const int* flags, float margin)
+		BrickMesh::BrickMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color,
+		    const int* atlasIndices, const G3D::Vector4* rectangles, const int* flags, float margin)
 		{
 			meshKind = 1;
 
@@ -632,24 +783,28 @@ namespace RBX
 
 		// Creates a brick with special textures, adding a second detail level when bevels are on.
 		G3D::ReferenceCountedPointer<RenderBase::Mesh> createSpecialBrick(const G3D::Vector3& size,
-		    RenderSurfaceTypes surfaceTypes, BrickColor color, const int* atlasIndices,
-		    const float* rectangles, const int* flags, float margin)
+		    RenderSurfaceTypes surfaceTypes, BrickColor color, const int* atlasIndices, const float* rectangles,
+		    const int* flags, float margin)
 		{
 			G3D::ReferenceCountedPointer<RenderBase::Mesh> result;
 			buildingBevel = false;
 			if (useBevels)
 			{
 				currentBevel = 0.065f;
-				result = new BrickMesh(size, surfaceTypes, color, atlasIndices, reinterpret_cast<const Vector4*>(rectangles), flags, margin);
+				result = new BrickMesh(size, surfaceTypes, color, atlasIndices,
+				    reinterpret_cast<const Vector4*>(rectangles), flags, margin);
 				currentBevel = 0.0f;
 				buildingBevel = true;
-				dynamic_cast<BrickMesh*>(result.getPointer())->buildBevel(size, surfaceTypes, color, atlasIndices, reinterpret_cast<const Vector4*>(rectangles), flags, margin);
+				dynamic_cast<BrickMesh*>(result.getPointer())
+				    ->buildBevel(size, surfaceTypes, color, atlasIndices, reinterpret_cast<const Vector4*>(rectangles),
+				        flags, margin);
 				buildingBevel = false;
 			}
 			else
 			{
 				currentBevel = 0.0f;
-				result = new BrickMesh(size, surfaceTypes, color, atlasIndices, reinterpret_cast<const Vector4*>(rectangles), flags, margin);
+				result = new BrickMesh(size, surfaceTypes, color, atlasIndices,
+				    reinterpret_cast<const Vector4*>(rectangles), flags, margin);
 			}
 			return result;
 		}

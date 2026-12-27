@@ -16,8 +16,8 @@
 
 namespace boost
 {
-	template<>
-	template<>
+	template <>
+	template <>
 	function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> >::function0(
 	    ContentProviderBind target, int) throw()
 	    : function_base()
@@ -37,7 +37,8 @@ namespace RBX
 		if (!content)
 			return boost::shared_ptr<const std::string>();
 		boost::mutex::scoped_lock lock(contentCacheMutex);
-		if (!content->data) {
+		if (!content->data)
+		{
 			std::ifstream file(content->filename->c_str(), std::ios::in | std::ios::binary, _SH_DENYNO);
 			std::ostringstream data(std::ios::out);
 			boost::iostreams::copy(file, data);
@@ -57,15 +58,18 @@ namespace RBX
 	void ContentProvider::requestContentFile(const ContentId& id, ::RBX::RequestResult& result, std::string& filename)
 	{
 		CachedContent* content = loadContent(id, 1, NULL);
-		if (!content) {
-			if (id.isHttp() && !isUrlBad(id.c_str())) {
+		if (!content)
+		{
+			if (id.isHttp() && !isUrlBad(id.c_str()))
+			{
 				result = (::RBX::RequestResult)0;
 				return;
 			}
 			result = (::RBX::RequestResult)2;
 			return;
 		}
-		if (!registerFile(content)) {
+		if (!registerFile(content))
+		{
 			result = (::RBX::RequestResult)2;
 			return;
 		}
@@ -73,7 +77,8 @@ namespace RBX
 		result = (::RBX::RequestResult)1;
 	}
 
-	ContentId ContentId::fromAssets(const char* path) {
+	ContentId ContentId::fromAssets(const char* path)
+	{
 		std::string prefix("rbxasset://");
 		return ContentId(prefix + path);
 	}
@@ -84,16 +89,21 @@ namespace RBX
 		ContentRequest request;
 		{
 			boost::mutex::scoped_lock lock(requestSync);
-			if (requestQueue.empty()) return worker_thread::done;
+			if (requestQueue.empty())
+				return worker_thread::done;
 			request = requestQueue.front();
 		}
 		boost::shared_ptr<std::string> text(new std::string);
 		::RBX::RequestResult result;
-		try {
-			try {
+		try
+		{
+			try
+			{
 				Http(request.id.toString()).get(*text);
 				result = Succeeded;
-			} catch (std::exception&) {
+			}
+			catch (std::exception&)
+			{
 				result = Failed;
 				boost::mutex::scoped_lock lock(requestSync);
 				{
@@ -104,18 +114,22 @@ namespace RBX
 			}
 			boost::mutex::scoped_lock lock(contentCacheMutex);
 			contentCache[request.id].data = text;
-		} catch (std::exception& error) {
-			StandardOut::singleton()->print(MESSAGE_ERROR, "Content failed for %s because %s", request.id.c_str(), error.what());
 		}
-		std::for_each(request.callbacks.begin(), request.callbacks.end(), boost::bind(&::RBX::readContent, _1, result, text));
+		catch (std::exception& error)
 		{
-			boost::mutex::scoped_lock lock(requestSync);
-			requestQueue.erase(requestQueue.begin());
+			StandardOut::singleton()->print(
+			    MESSAGE_ERROR, "Content failed for %s because %s", request.id.c_str(), error.what());
 		}
+		std::for_each(
+		    request.callbacks.begin(), request.callbacks.end(), boost::bind(&::RBX::readContent, _1, result, text));
+		boost::mutex::scoped_lock lock(requestSync);
+		requestQueue.erase(requestQueue.begin());
 		return worker_thread::more;
 	}
-	template<> Reflection::ClassDescriptor& Reflection::Described<ContentProvider, sContentProvider,
-		NonFactoryProduct<Instance, sContentProvider> >::classDescriptor() {
+	template <>
+	Reflection::ClassDescriptor& Reflection::Described<ContentProvider, sContentProvider,
+	    NonFactoryProduct<Instance, sContentProvider> >::classDescriptor()
+	{
 		static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), RBX::sContentProvider);
 		return descriptor;
 	}
@@ -129,7 +143,7 @@ namespace RBX
 	}
 
 	ContentProvider::FailedUrl::FailedUrl(const char* value)
-		: url(value), expiration(boost::posix_time::second_clock::local_time() + boost::posix_time::minutes(5))
+	    : url(value), expiration(boost::posix_time::second_clock::local_time() + boost::posix_time::minutes(5))
 	{
 	}
 
@@ -139,11 +153,15 @@ namespace RBX
 		boost::mutex::scoped_lock lock(requestSync);
 		std::list<FailedUrl>::iterator end = failedUrls.end();
 		std::list<FailedUrl>::iterator iter = failedUrls.begin();
-		for (; iter != end; iter++) {
-			if (boost::posix_time::second_clock::local_time() >= iter->expiration) {
+		for (; iter != end; iter++)
+		{
+			if (boost::posix_time::second_clock::local_time() >= iter->expiration)
+			{
 				failedUrls.erase(iter, end);
 				return false;
-			} else if (iter->url == url) {
+			}
+			else if (iter->url == url)
+			{
 				return true;
 			}
 		}
@@ -176,11 +194,13 @@ namespace RBX
 			boost::mutex::scoped_lock lock(contentCacheMutex);
 			temp = *item;
 		}
-		if (!temp.filename) {
+		if (!temp.filename)
+		{
 			std::istringstream stream(*temp.data);
 			ContentId hash = registerImageContent(stream, Name::getNullName());
 			std::string filename = findHashFile(hash);
-			if (filename.empty()) return false;
+			if (filename.empty())
+				return false;
 			temp.filename.reset(new std::string(filename));
 			boost::mutex::scoped_lock lock(contentCacheMutex);
 			*item = temp;
@@ -188,13 +208,15 @@ namespace RBX
 		return true;
 	}
 
-	boost::shared_ptr<const std::string> ContentProvider::requestContentString(ContentId id) {
+	boost::shared_ptr<const std::string> ContentProvider::requestContentString(ContentId id)
+	{
 		CachedContent* content = loadContent(id, 1, NULL);
 		if (!content)
 			return boost::shared_ptr<const std::string>();
 
 		boost::mutex::scoped_lock lock(contentCacheMutex);
-		if (!content->data) {
+		if (!content->data)
+		{
 			std::ifstream stream(content->filename->c_str(), std::ios_base::in | std::ios_base::binary);
 			std::ostringstream data;
 			boost::iostreams::copy(stream, data);
@@ -206,15 +228,19 @@ namespace RBX
 	// Calls a content callback with the data as a stream and logs any exception.
 	void readContent(RequestCallback callback, RequestResult result, boost::shared_ptr<const std::string> text)
 	{
-		try {
+		try
+		{
 			std::istringstream input(*text);
 			callback(result, input);
-		} catch (std::exception& error) {
+		}
+		catch (std::exception& error)
+		{
 			StandardOut::singleton()->print(MESSAGE_ERROR, "ContentProvider callback exception: %s", error.what());
 		}
 	}
 
- namespace LDraw2Lua {
+	namespace LDraw2Lua
+	{
 		extern boost::once_flag assetFolderOnce;
 		extern std::string assetFolder;
 		void initializeAssetFolder();
@@ -228,27 +254,30 @@ namespace RBX
 		// Returns the full path of a file under the asset folder.
 		std::string resolveMapPath(const char* path)
 		{
-			typedef std::string (__cdecl *Append)(const std::string&, const char*);
-			Append append = &std::operator+<char, std::char_traits<char>, std::allocator<char> >;
+			typedef std::string(__cdecl * Append)(const std::string&, const char*);
+			Append append = &std::operator+ <char, std::char_traits<char>, std::allocator<char> >;
 			return static_cast<const std::string&>(append(originalAssetFolder(), path));
 		}
-	} }
+	}
+}
 
 // Requests content and calls back immediately if cached, otherwise once it arrives.
-void RBX::ContentProvider::requestContent(const ContentId& id, boost::function<void(::RBX::RequestResult, std::istream&)> callback)
+void RBX::ContentProvider::requestContent(
+    const ContentId& id, boost::function<void(::RBX::RequestResult, std::istream&)> callback)
 {
 	CachedContent* content = loadContent(id, 1, &callback);
 	if (content)
 	{
 		if (content->data)
 		{
-			callback((::RBX::RequestResult)1, static_cast<std::istream&>(std::istringstream(*content->data, std::ios_base::in)));
+			callback((::RBX::RequestResult)1,
+			    static_cast<std::istream&>(std::istringstream(*content->data, std::ios_base::in)));
 		}
 		else
 		{
-			callback(
-				(::RBX::RequestResult)1,
-				static_cast<std::istream&>(std::ifstream(content->filename->c_str(), std::ios_base::in | std::ios_base::binary, _SH_DENYNO)));
+			callback((::RBX::RequestResult)1,
+			    static_cast<std::istream&>(
+			        std::ifstream(content->filename->c_str(), std::ios_base::in | std::ios_base::binary, _SH_DENYNO)));
 		}
 	}
 }
@@ -257,7 +286,7 @@ void RBX::ContentProvider::requestContent(const ContentId& id, boost::function<v
 bool RBX::ContentProvider::isUrl(const std::string& value)
 {
 	if (value.find("http://") == 0)
-	return true;
+		return true;
 	bool https = value.find("https://") == 0;
 	return https;
 }
@@ -285,10 +314,12 @@ namespace RBX
 			throw std::runtime_error(G3D::format("Unable to load %s", id.c_str()));
 		if (content->data)
 			return std::auto_ptr<std::istream>(new std::istringstream(*content->data, std::ios::in));
-		return std::auto_ptr<std::istream>(new std::ifstream(content->filename->c_str(), std::ios::in | std::ios::binary));
+		return std::auto_ptr<std::istream>(
+		    new std::ifstream(content->filename->c_str(), std::ios::in | std::ios::binary));
 	}
 
-	ContentId ContentId::fromAssets(const std::string& filePath) {
+	ContentId ContentId::fromAssets(const std::string& filePath)
+	{
 		return fromAssets(filePath.c_str());
 	}
 
@@ -346,47 +377,50 @@ namespace RBX
 		{
 			switch (mode)
 			{
-			case 1: {
-				boost::mutex::scoped_lock lock(requestSync);
-				if (!isUrlBad(id.c_str()))
-				{
-					std::list<ContentRequest>::iterator found = std::find(requestQueue.begin(), requestQueue.end(), id);
-					if (found == requestQueue.end())
-					{
-						requestQueue.push_back(ContentRequest());
-						ContentRequest& request = requestQueue.back();
-						request.id = id;
-						if (callback)
-							request.callbacks.push_back(*callback);
-					}
-					else if (callback)
-					{
-						found->callbacks.push_back(*callback);
-					}
-				}
-				requestProcessor->wake();
-				break;
-			}
-			case 2: {
-				boost::shared_ptr<std::string> text(new std::string);
-				try
-				{
-					Http(id.toString()).get(*text);
-				}
-				catch (std::exception&)
+				case 1:
 				{
 					boost::mutex::scoped_lock lock(requestSync);
+					if (!isUrlBad(id.c_str()))
 					{
-						FailedUrl failed(id.c_str());
-						failedUrls.push_front(failed);
+						std::list<ContentRequest>::iterator found =
+						    std::find(requestQueue.begin(), requestQueue.end(), id);
+						if (found == requestQueue.end())
+						{
+							requestQueue.push_back(ContentRequest());
+							ContentRequest& request = requestQueue.back();
+							request.id = id;
+							if (callback)
+								request.callbacks.push_back(*callback);
+						}
+						else if (callback)
+						{
+							found->callbacks.push_back(*callback);
+						}
 					}
-					throw;
+					requestProcessor->wake();
+					break;
 				}
-				boost::mutex::scoped_lock lock(contentCacheMutex);
-				CachedContent& content = contentCache[id];
-				content.data = text;
-				return &content;
-			}
+				case 2:
+				{
+					boost::shared_ptr<std::string> text(new std::string);
+					try
+					{
+						Http(id.toString()).get(*text);
+					}
+					catch (std::exception&)
+					{
+						boost::mutex::scoped_lock lock(requestSync);
+						{
+							FailedUrl failed(id.c_str());
+							failedUrls.push_front(failed);
+						}
+						throw;
+					}
+					boost::mutex::scoped_lock lock(contentCacheMutex);
+					CachedContent& content = contentCache[id];
+					content.data = text;
+					return &content;
+				}
 			}
 		}
 		return NULL;

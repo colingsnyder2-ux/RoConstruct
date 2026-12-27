@@ -46,7 +46,7 @@ namespace RBX
 	}
 }
 
-template<class Class>
+template <class Class>
 class PluginInterfaceAdapter : public PluginInterface
 {
 private:
@@ -59,8 +59,8 @@ public:
 	virtual PluginReceiveResult OnReceive(RakPeerInterface* peer, Packet* packet);
 };
 
-// PluginInterfaceAdapter<Players>::OnReceive 0049df50: forward to owner at +4, then map bool to RakNet result.
-template<class Class>
+// Forwards to the owner, then maps the bool to a RakNet result.
+template <class Class>
 PluginReceiveResult PluginInterfaceAdapter<Class>::OnReceive(RakPeerInterface* peer, Packet* packet)
 {
 	return c->OnReceive(peer, packet) ? RR_CONTINUE_PROCESSING : RR_STOP_PROCESSING_AND_DEALLOCATE;
@@ -80,8 +80,8 @@ using namespace RBX::Network;
 // ReportAbuse and SetAbuseReportUrl push security level 4, which FunctionDescriptor::Security does not name.
 static Reflection::PropDescriptor<Players, int> propPlayerCount(
     "NumPlayers", "Data", &Players::numPlayers, NULL, Reflection::PropertyDescriptor::UI);
-static Reflection::PropDescriptor<Players, int> propPlayerMaxCount("MaxPlayers", "Data", &Players::getMaxPlayers,
-    &Players::setMaxPlayers, Reflection::PropertyDescriptor::STANDARD);
+static Reflection::PropDescriptor<Players, int> propPlayerMaxCount(
+    "MaxPlayers", "Data", &Players::getMaxPlayers, &Players::setMaxPlayers, Reflection::PropertyDescriptor::STANDARD);
 Reflection::RefPropDescriptor<Players, Player> Players::propLocalPlayer(
     "LocalPlayer", "Data", &Players::getLocalPlayer, NULL, Reflection::PropertyDescriptor::STANDARD);
 static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_GetPlayerByID(
@@ -97,16 +97,15 @@ static Reflection::BoundFuncDesc<Players, boost::shared_ptr<const std::vector<bo
     func_GetPlayers(&Players::getPlayers, "GetPlayers", Reflection::FunctionDescriptor::NeedTrustedCaller);
 static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_createLocalPlayer(
     &Players::createLocalPlayer, "CreateLocalPlayer", "userId", Reflection::FunctionDescriptor::AnyCaller);
-static Reflection::BoundFuncDesc<Players, void(std::string), 1> func_setAbuseReportUrl(&Players::setAbuseReportUrl,
-    "SetAbuseReportUrl", "url", static_cast<Reflection::FunctionDescriptor::Security>(4));
+static Reflection::BoundFuncDesc<Players, void(std::string), 1> func_setAbuseReportUrl(
+    &Players::setAbuseReportUrl, "SetAbuseReportUrl", "url", static_cast<Reflection::FunctionDescriptor::Security>(4));
 static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1>
     func_playerFromCharacterOld(&Players::playerFromCharacter, "playerFromCharacter", "character",
         Reflection::FunctionDescriptor::NeedTrustedCaller);
 static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1>
     func_playerFromCharacter(&Players::playerFromCharacter, "GetPlayerFromCharacter", "character",
         Reflection::FunctionDescriptor::NeedTrustedCaller);
-static Reflection::SignalDesc<Players, void(boost::shared_ptr<Instance>)> event_PlayerAdded(
-    "PlayerAdded", "player");
+static Reflection::SignalDesc<Players, void(boost::shared_ptr<Instance>)> event_PlayerAdded("PlayerAdded", "player");
 static Reflection::SignalDesc<Players, void(boost::shared_ptr<Instance>)> event_PlayerRemoving(
     "PlayerRemoving", "player");
 
@@ -348,8 +347,7 @@ namespace RBX
 		}
 
 		ChatMessage::ChatMessage(const char* message, boost::shared_ptr<Player> source)
-		    : message(message),
-		      source(source)
+		    : message(message), source(source)
 		{
 			makeGuidString(time);
 		}
@@ -378,9 +376,6 @@ namespace RBX
 }
 #endif
 
-// std::list<ChatMessage>::_Incsize (max_size 0x38e38e3 = ~0u / 0x48,
-// "list<T> too long"); its only caller is the chatHistory push 0049d630 (Players::addChatMessage, not built here).
-
 // Returns the local player's safe chat setting.
 bool RBX::Network::Players::superSafeOn() const
 {
@@ -405,71 +400,71 @@ namespace RBX
 		{
 			switch (packet->data[0])
 			{
-			case 0x51: // ID_CHAT_ALL (2008 numbering)
-				try
-				{
-					RakNet::BitStream inBitstream(packet->data, packet->length, false);
-					inBitstream.IgnoreBits(8);
-
-					std::string foo;
-					inBitstream >> foo;
-
-					Guid::Data id;
-					id.scope = &Name::lookup(foo);
-					inBitstream >> id.index;
-
-					Instance* player = NULL;
-					GuidItem<Instance>::lookupByGuid(id, player);
-
-					std::string message;
-					inBitstream >> message;
-
-					if (!player)
-					{
-						StandardOut::singleton()->print(MESSAGE_WARNING, "Chat message from unknown Player %s %s",
-						    packet->systemAddress.ToString(true), message.c_str());
-					}
-					else if (player->getParent() == this)
-					{
-						ChatMessage event(message.c_str(), shared_from_polymorphic_downcast<Player>(player));
-						addChatMessage(event);
-
-						peer->Send(reinterpret_cast<const char*>(packet->data), packet->length, HIGH_PRIORITY, RELIABLE,
-						    2, packet->systemAddress, true);
-					}
-				}
-				catch (std::exception& e)
-				{
-					StandardOut::singleton()->print(
-					    MESSAGE_ERROR, "Players::OnReceive packet %d: %s", packet->data[0], e.what());
-				}
-				return false;
-
-			case 0x52: // abuse report (2008 numbering)
-				try
-				{
-					if (abuseReporter)
+				case 0x51: // ID_CHAT_ALL (2008 numbering)
+					try
 					{
 						RakNet::BitStream inBitstream(packet->data, packet->length, false);
 						inBitstream.IgnoreBits(8);
 
-						AbuseReport r;
-						inBitstream >> r.submitterID;
-						inBitstream >> r.allegedAbuserID;
-						inBitstream >> r.comment;
+						std::string foo;
+						inBitstream >> foo;
 
-						abuseReporter->add(r, chatHistory);
+						Guid::Data id;
+						id.scope = &Name::lookup(foo);
+						inBitstream >> id.index;
+
+						Instance* player = NULL;
+						GuidItem<Instance>::lookupByGuid(id, player);
+
+						std::string message;
+						inBitstream >> message;
+
+						if (!player)
+						{
+							StandardOut::singleton()->print(MESSAGE_WARNING, "Chat message from unknown Player %s %s",
+							    packet->systemAddress.ToString(true), message.c_str());
+						}
+						else if (player->getParent() == this)
+						{
+							ChatMessage event(message.c_str(), shared_from_polymorphic_downcast<Player>(player));
+							addChatMessage(event);
+
+							peer->Send(reinterpret_cast<const char*>(packet->data), packet->length, HIGH_PRIORITY,
+							    RELIABLE, 2, packet->systemAddress, true);
+						}
 					}
-				}
-				catch (std::exception& e)
-				{
-					StandardOut::singleton()->print(
-					    MESSAGE_ERROR, "Players::OnReceive packet %d: %s", packet->data[0], e.what());
-				}
-				return false;
+					catch (std::exception& e)
+					{
+						StandardOut::singleton()->print(
+						    MESSAGE_ERROR, "Players::OnReceive packet %d: %s", packet->data[0], e.what());
+					}
+					return false;
 
-			default:
-				return true;
+				case 0x52: // abuse report (2008 numbering)
+					try
+					{
+						if (abuseReporter)
+						{
+							RakNet::BitStream inBitstream(packet->data, packet->length, false);
+							inBitstream.IgnoreBits(8);
+
+							AbuseReport r;
+							inBitstream >> r.submitterID;
+							inBitstream >> r.allegedAbuserID;
+							inBitstream >> r.comment;
+
+							abuseReporter->add(r, chatHistory);
+						}
+					}
+					catch (std::exception& e)
+					{
+						StandardOut::singleton()->print(
+						    MESSAGE_ERROR, "Players::OnReceive packet %d: %s", packet->data[0], e.what());
+					}
+					return false;
+
+				default:
+					return true;
 			}
 		}
 

@@ -61,6 +61,5 @@ namespace RBX
 		out.translation = A.pointToWorldSpace(B.translation);
 	}
 
-	// 0047d410 (folded empty body)
 	Link::~Link() {}
 }

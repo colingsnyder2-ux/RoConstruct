@@ -27,23 +27,23 @@ namespace RBX
 	{
 		switch (type)
 		{
-		case Controller::PLAYER_CONTROLLER:
-			return new PlayerController(this, controlledInstance);
+			case Controller::PLAYER_CONTROLLER:
+				return new PlayerController(this, controlledInstance);
 
-		case Controller::PRIMARY_CONTROLLER:
-			return keyboardPrimaryController;
+			case Controller::PRIMARY_CONTROLLER:
+				return keyboardPrimaryController;
 
-		case Controller::SECONDARY_CONTROLLER:
-			return keyboardSecondaryController;
+			case Controller::SECONDARY_CONTROLLER:
+				return keyboardSecondaryController;
 
-		case Controller::AI_CHASE_CONTROLLER:
-			return new AIChaseController(controlledInstance);
+			case Controller::AI_CHASE_CONTROLLER:
+				return new AIChaseController(controlledInstance);
 
-		case Controller::AI_FLEE_CONTROLLER:
-			return new AIFleeController(controlledInstance);
+			case Controller::AI_FLEE_CONTROLLER:
+				return new AIFleeController(controlledInstance);
 
-		default:
-			return nullController;
+			default:
+				return nullController;
 		}
 	}
 
@@ -66,20 +66,20 @@ namespace RBX
 
 		switch (inputType)
 		{
-		case Controller::UP_DOWN_INPUT:
-			return hardware->keyDown(SDLK_SPACE) ? 1.0f : 0.0f;
-		case Controller::BUTTON_1_INPUT:
-			return hardware->keyDown(SDLK_1) ? 1.0f : 0.0f;
-		case Controller::BUTTON_2_INPUT:
-			return hardware->keyDown(SDLK_2) ? 1.0f : 0.0f;
-		case Controller::BUTTON_3_INPUT:
-			return hardware->keyDown(SDLK_3) ? 1.0f : 0.0f;
-		case Controller::BUTTON_4_INPUT:
-			return hardware->keyDown(SDLK_4) ? 1.0f : 0.0f;
-		case Controller::BUTTON_3_4_INPUT:
-			return hardware->keyDown(SDLK_3) ? 1.0f : (getHardwareDevice()->keyDown(SDLK_4) ? -1.0f : 0.0f);
-		default:
-			break;
+			case Controller::UP_DOWN_INPUT:
+				return hardware->keyDown(SDLK_SPACE) ? 1.0f : 0.0f;
+			case Controller::BUTTON_1_INPUT:
+				return hardware->keyDown(SDLK_1) ? 1.0f : 0.0f;
+			case Controller::BUTTON_2_INPUT:
+				return hardware->keyDown(SDLK_2) ? 1.0f : 0.0f;
+			case Controller::BUTTON_3_INPUT:
+				return hardware->keyDown(SDLK_3) ? 1.0f : 0.0f;
+			case Controller::BUTTON_4_INPUT:
+				return hardware->keyDown(SDLK_4) ? 1.0f : 0.0f;
+			case Controller::BUTTON_3_4_INPUT:
+				return hardware->keyDown(SDLK_3) ? 1.0f : (getHardwareDevice()->keyDown(SDLK_4) ? -1.0f : 0.0f);
+			default:
+				break;
 		}
 
 		if (hardware->altKeyDown())
@@ -94,24 +94,24 @@ namespace RBX
 
 		switch (inputType)
 		{
-		case Controller::RIGHT_LEFT_INPUT:
-			return left ? 1.0f : (right ? -1.0f : 0.0f);
-		case Controller::BACK_FORWARD_INPUT:
-			return forward ? 1.0f : (backward ? -1.0f : 0.0f);
-		case Controller::LEFT_TRACK_INPUT:
-			if ((forward && !left) || (right && !backward) || (forward && right))
-				return 1.0f;
-			if ((backward && !right) || (left && !forward) || (backward && left))
-				return -1.0f;
-			return 0.0f;
-		case Controller::RIGHT_TRACK_INPUT:
-			if ((forward && !right) || (left && !backward) || (forward && left))
-				return 1.0f;
-			if ((backward && !left) || (right && !forward) || (backward && right))
-				return -1.0f;
-			return 0.0f;
-		default:
-			return 0.0f;
+			case Controller::RIGHT_LEFT_INPUT:
+				return left ? 1.0f : (right ? -1.0f : 0.0f);
+			case Controller::BACK_FORWARD_INPUT:
+				return forward ? 1.0f : (backward ? -1.0f : 0.0f);
+			case Controller::LEFT_TRACK_INPUT:
+				if ((forward && !left) || (right && !backward) || (forward && right))
+					return 1.0f;
+				if ((backward && !right) || (left && !forward) || (backward && left))
+					return -1.0f;
+				return 0.0f;
+			case Controller::RIGHT_TRACK_INPUT:
+				if ((forward && !right) || (left && !backward) || (forward && left))
+					return 1.0f;
+				if ((backward && !left) || (right && !forward) || (backward && right))
+					return -1.0f;
+				return 0.0f;
+			default:
+				return 0.0f;
 		}
 	}
 
@@ -124,10 +124,10 @@ namespace RBX
 
 		switch (inputType)
 		{
-		case Controller::UP_DOWN_INPUT:
-			return hardware->keyDown(SDLK_RSHIFT) ? 1.0f : 0.0f;
-		default:
-			break;
+			case Controller::UP_DOWN_INPUT:
+				return hardware->keyDown(SDLK_RSHIFT) ? 1.0f : 0.0f;
+			default:
+				break;
 		}
 
 		if (hardware->altKeyDown())
@@ -142,31 +142,30 @@ namespace RBX
 
 		switch (inputType)
 		{
-		case Controller::RIGHT_LEFT_INPUT:
-			return left ? 1.0f : (right ? -1.0f : 0.0f);
-		case Controller::BACK_FORWARD_INPUT:
-			return forward ? 1.0f : (backward ? -1.0f : 0.0f);
-		case Controller::LEFT_TRACK_INPUT:
-			if ((forward && !left) || (right && !backward) || (forward && right))
-				return 1.0f;
-			if ((backward && !right) || (left && !forward) || (backward && left))
-				return -1.0f;
-			return 0.0f;
-		case Controller::RIGHT_TRACK_INPUT:
-			if ((forward && !right) || (left && !backward) || (forward && left))
-				return 1.0f;
-			if ((backward && !left) || (right && !forward) || (backward && right))
-				return -1.0f;
-			return 0.0f;
-		default:
-			return 0.0f;
+			case Controller::RIGHT_LEFT_INPUT:
+				return left ? 1.0f : (right ? -1.0f : 0.0f);
+			case Controller::BACK_FORWARD_INPUT:
+				return forward ? 1.0f : (backward ? -1.0f : 0.0f);
+			case Controller::LEFT_TRACK_INPUT:
+				if ((forward && !left) || (right && !backward) || (forward && right))
+					return 1.0f;
+				if ((backward && !right) || (left && !forward) || (backward && left))
+					return -1.0f;
+				return 0.0f;
+			case Controller::RIGHT_TRACK_INPUT:
+				if ((forward && !right) || (left && !backward) || (forward && left))
+					return 1.0f;
+				if ((backward && !left) || (right && !forward) || (backward && right))
+					return -1.0f;
+				return 0.0f;
+			default:
+				return 0.0f;
 		}
 	}
 
 	// Zeroes the input buffer apart from the constant input.
 	AIController::AIController(const PVInstance* controlledInstance)
-	    : SteppingController(controlledInstance),
-	      retargetTime(0.0f)
+	    : SteppingController(controlledInstance), retargetTime(0.0f)
 	{
 		for (int i = 0; i < Controller::NUM_INPUT_TYPES; i++)
 		{
@@ -317,14 +316,10 @@ namespace RBX
 	}
 
 	PlayerController::PlayerController(ControllerService* _controllerService, const PVInstance* _controlledInstance)
-	    : SteppingController(_controlledInstance),
-	      controllerService(shared_from(_controllerService)),
-	      stepsRotating(0)
+	    : SteppingController(_controlledInstance), controllerService(shared_from(_controllerService)), stepsRotating(0)
 	{
 	}
 
-	// PlayerController::getHardwareDevice, called by onEvent 005cb530;
-	// controllerService weak_ptr (+0x20/+0x24) expired test, lock 005cab00, ControllerService +0x130. Openrbx 2007 shape.
 	const UserInputBase* PlayerController::getHardwareDevice() const
 	{
 		return controllerService.expired() ? NULL : controllerService.lock()->getHardwareDevice();
@@ -390,5 +385,4 @@ namespace RBX
 	}
 }
 
-// boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<void> (signal path: caller 00639b00) over the byte-identical [('ctor', 'functionN', 'fb')]

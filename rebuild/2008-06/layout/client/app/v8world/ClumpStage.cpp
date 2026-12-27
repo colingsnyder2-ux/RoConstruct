@@ -95,7 +95,6 @@ namespace RBX
 	}
 
 	// Tracks a new joint that needs stepping on UI frames.
-	// 0064cec0
 	void ClumpStage::onEdgeAdded(Edge* e)
 	{
 		IWorldStage::onEdgeAdded(e);
@@ -109,7 +108,6 @@ namespace RBX
 	}
 
 	// Stops tracking a removed joint that needed UI stepping.
-	// 0064cf10
 	void ClumpStage::onEdgeRemoving(Edge* e)
 	{
 		if (e->getEdgeType() == Edge::JOINT)

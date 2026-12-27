@@ -54,8 +54,7 @@ namespace RBX
 
 	public:
 		RaiseDescendentAdded2(const Instance* notifier, Listener<Instance, DescendantAdded>* listener)
-		    : notifier(notifier),
-		      listener(listener)
+		    : notifier(notifier), listener(listener)
 		{
 		}
 
@@ -69,9 +68,9 @@ namespace RBX
 		}
 	};
 
-	template<>
-	inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator& Reflection::
-	    MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator::operator++()
+	template <>
+	inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator&
+	Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator::operator++()
 	{
 		++iter;
 		return *this;
@@ -611,17 +610,11 @@ namespace RBX
 		return false;
 	}
 
-	// 0041f390: canAddChild 0041f340 stays an out-of-line call in the original.
 	bool Instance::canSetParent(const Instance* newParent) const
 	{
 		return !newParent || newParent->canAddChild(this);
 	}
 
-// readProperties 00557920, readChild 0055b5a0, read 0055b6f0 of v8tree/Instance.cpp. Bodies moved out of the
-// NATIVE_APPUNIT558_PENDING block of AppUnit558_2008Instance.cpp (measured them IDENTICAL against a header
-// owner adds the declarations, drop the /I flag and delete variants/instance. Without them readChildren's call to readChild is unresolved.
-
-	// 00557920
 	void Instance::readProperties(const XmlElement* container, IReferenceBinder& binder)
 	{
 		for (const XmlElement* i = container->firstChild(); i != NULL; i = i->nextSibling())
@@ -629,7 +622,6 @@ namespace RBX
 	}
 
 	// Creates a child of the class named in the XML element and reads it.
-	// 0055b5a0
 	void Instance::readChild(const XmlElement* childElement, IReferenceBinder& binder)
 	{
 		const Name* className = NULL;
@@ -656,7 +648,6 @@ namespace RBX
 	}
 
 	// Loads an instance from XML, registering its id and reading properties and children.
-	// 0055b6f0
 	void Instance::read(const XmlElement* element, IReferenceBinder& binder)
 	{
 		const XmlAttribute* nameRef = element->findAttribute(name_referent);
@@ -673,14 +664,12 @@ namespace RBX
 			readProperty(element, binder);
 	}
 
-	// 0055b770: static wrapper of predelete()
 	void Instance::predelete(Instance* instance)
 	{
 		instance->predelete();
 	}
 
 	// Returns true if this instance is an ancestor of the given one.
-	// 00557640
 	bool Instance::isAncestorOf2(boost::shared_ptr<Instance> descendent)
 	{
 		bool result;
@@ -700,7 +689,6 @@ namespace RBX
 	}
 
 	// Returns true if this instance is a descendant of the given one.
-	// 00557890
 	bool Instance::isDescendentOf2(boost::shared_ptr<Instance> ancestor)
 	{
 		bool result;
@@ -720,7 +708,6 @@ namespace RBX
 		return result;
 	}
 
-	// 00558970
 	boost::shared_ptr<Instance> Instance::findFirstChildByName2(std::string findName, bool recursive)
 	{
 		return recursive ? shared_from(findFirstChildByNameRecursive(findName))
@@ -728,7 +715,6 @@ namespace RBX
 	}
 
 	// Searches the whole subtree for a child with the given name, checking direct children first.
-	// 005581b0
 	Instance* Instance::findFirstChildByNameRecursive(const std::string& findName) const
 	{
 		Instance* foundChild = findFirstChildByName(findName);
@@ -747,7 +733,6 @@ namespace RBX
 	}
 }
 
-// 0041cf60: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
 
 typedef boost::_bi::bind_t<void,

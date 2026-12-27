@@ -96,18 +96,18 @@ namespace RBX
 
 		switch (n)
 		{
-		case 0:
-			return Success;
+			case 0:
+				return Success;
 
-		case 1:
-			if (!RobloxExtraSpace::get(thread)->yieldCaptured)
-				yieldEvent->queueWaiter(thread);
+			case 1:
+				if (!RobloxExtraSpace::get(thread)->yieldCaptured)
+					yieldEvent->queueWaiter(thread);
 
-			return Yield;
+				return Yield;
 
-		default:
-			reportError(thread);
-			return Error;
+			default:
+				reportError(thread);
+				return Error;
 		}
 	}
 }
@@ -210,8 +210,7 @@ void ScriptContext::startScript(boost::shared_ptr<Script> script)
 namespace RBX
 {
 	Reflection::BoundProp<bool, true> ScriptContext::propScriptsDisabled("ScriptsDisabled", "State",
-	    &ScriptContext::scriptsDisabled, &ScriptContext::onChangedScriptEnabled,
-	    Reflection::PropertyDescriptor::UI);
+	    &ScriptContext::scriptsDisabled, &ScriptContext::onChangedScriptEnabled, Reflection::PropertyDescriptor::UI);
 }
 
 RBX::ScriptContext::ScriptContext()
@@ -255,7 +254,7 @@ using namespace RBX::Lua;
 using namespace RBX::Reflection;
 using namespace RBX::Soundscape;
 
-template<>
+template <>
 inline bool RBX::Reflection::TypedPropertyDescriptor<int>::equalValues(
     const RBX::Reflection::DescribedBase* a, const RBX::Reflection::DescribedBase* b) const
 {
@@ -547,10 +546,10 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::ScriptContext>,
 
 namespace RBX
 {
-	template<>
-	template<>
-	inline boost::shared_ptr<Reflection::Metadata::Properties> Creatable<Instance>::create<Reflection::Metadata::
-	        Properties>()
+	template <>
+	template <>
+	inline boost::shared_ptr<Reflection::Metadata::Properties>
+	Creatable<Instance>::create<Reflection::Metadata::Properties>()
 	{
 		return boost::shared_ptr<Reflection::Metadata::Properties>(new Reflection::Metadata::Properties(), Deleter());
 	}
@@ -650,7 +649,7 @@ static inline void to_time(int milliseconds, boost::xtime& xt)
 }
 
 // Watchdog thread loop that flags a script as timed out once it runs past its time limit.
-// 005ab4b0 (528 B; INFERRED name watchdog): the "ScriptContext Timeout" thread
+// INFERRED name: watchdog, the "ScriptContext Timeout" thread.
 void ScriptContext::watchdog()
 {
 	double timeout = exeTime0;
@@ -672,25 +671,23 @@ void ScriptContext::watchdog()
 			}
 		}
 
+		boost::mutex::scoped_lock lock(exeMutex);
+
+		if (exeTime0 != 0)
 		{
-			boost::mutex::scoped_lock lock(exeMutex);
+			timeout = exeTime1 - G3D::System::getLocalTime();
 
-			if (exeTime0 != 0)
+			if (timeout <= 0)
 			{
-				timeout = exeTime1 - G3D::System::getLocalTime();
+				timeout = exeTime0;
 
-				if (timeout <= 0)
-				{
-					timeout = exeTime0;
-
-					if (InterlockedExchange(reinterpret_cast<volatile long*>(&exeState), 1) == 0)
-						InterlockedIncrement(&timedOutScripts);
-				}
+				if (InterlockedExchange(reinterpret_cast<volatile long*>(&exeState), 1) == 0)
+					InterlockedIncrement(&timedOutScripts);
 			}
-			else
-			{
-				timeout = -1.0;
-			}
+		}
+		else
+		{
+			timeout = -1.0;
 		}
 	}
 }
@@ -767,7 +764,7 @@ namespace RBX
 	namespace Lua
 	{
 		// Formats an enum item as "Enum.Type.Name" for Lua tostring.
-		template<>
+		template <>
 		int Bridge<EnumDescriptorItemPtr, false>::on_tostring(const EnumDescriptorItemPtr& object, lua_State* L)
 		{
 			std::string name = G3D::format("Enum.%s.%s", object->owner.name.c_str(), object->name.c_str());
@@ -775,14 +772,14 @@ namespace RBX
 			return 1;
 		}
 
-		template<>
+		template <>
 		int Bridge<AllEnumDescriptorsPtr, false>::on_tostring(const AllEnumDescriptorsPtr& object, lua_State* L)
 		{
 			lua_pushstring(L, "Enums");
 			return 1;
 		}
 
-		template<>
+		template <>
 		int Bridge<EnumDescriptorPtr, false>::on_tostring(const EnumDescriptorPtr& object, lua_State* L)
 		{
 			lua_pushstring(L, object->name.c_str());
@@ -1016,7 +1013,7 @@ void RBX::ScriptContext::onChangedScriptEnabled(const Reflection::PropertyDescri
 namespace RBX
 {
 	// INFERRED: the per-type item index of Association<Associated>. util/Association.h has a private member
-	template<typename Associated, typename U>
+	template <typename Associated, typename U>
 	struct AssociationItemIndex
 	{
 		static const size_t& get(size_t& counter)
@@ -1026,17 +1023,17 @@ namespace RBX
 		}
 	};
 
-	template<typename Associated>
-	template<typename U>
+	template <typename Associated>
+	template <typename U>
 	bool Association<Associated>::contains() const
 	{
 		return items.size() > AssociationItemIndex<Associated, U>::get(count()) &&
-		       items[AssociationItemIndex<Associated, U>::get(count())] != NULL;
+		    items[AssociationItemIndex<Associated, U>::get(count())] != NULL;
 	}
 
 	// Deletes the associated item of one type, if present.
-	template<typename Associated>
-	template<typename U>
+	template <typename Associated>
+	template <typename U>
 	void Association<Associated>::remove()
 	{
 		if (items.size() > AssociationItemIndex<Associated, U>::get(count()))

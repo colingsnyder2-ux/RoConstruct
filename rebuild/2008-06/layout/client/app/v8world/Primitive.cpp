@@ -316,8 +316,6 @@ namespace RBX
 		return contacts.edges.size() > 0 ? static_cast<Contact*>(contacts.edges[0]) : NULL;
 	}
 
-	// geometry (+0x9c) slot 2 (getGeometryType) == GEOMETRY_BALL, Constants::getJointK 00649730 with the
-	// grid size at geometry +0x4.
 	float Primitive::computeJointK() const
 	{
 		Geometry::GeometryType type = geometry->getGeometryType();
@@ -345,8 +343,6 @@ namespace RBX
 		return state == 3 || state == 1 || state == 2;
 	}
 
-	// twice): both clumps (+0x5c) read first, myOwner (+0xa4) IMoving slot 1 reportTouches, then the awake test of
-	// either clump's assembly and World::onPrimitiveTouched 005e98c0 through world (+0x58).
 	void newTouch(Primitive* touch, Primitive* touchOther)
 	{
 		Clump* clumpTouch = touch->getClump();
@@ -374,19 +370,15 @@ namespace RBX
 
 	// surfaceType[id] at +0xb8 + 4 * id.
 
-	// out-of-line ~EdgeList: the two G3D::Array destructors (otherPrimitives +0x10, then edges +0x4;
-	// G3D::System::alignedFree 00507d20), with an EH frame.
-
-	// 005e7c10 (`ret 4`; callers getFirstRigid 005e7c80 and getNextRigid 005e7ca0): the first rigid joint (weld / snap) from
-	// `start` on, walking the joint edges with getNextJoint (inline: edge index + 1 against joints.edges.size()).
+	// The first rigid joint (weld / snap) from `start` on.
 
 	RigidJoint* Primitive::getFirstRigid()
 	{
 		return getFirstRigidAt(joints.edges.size() > 0 ? joints.edges[0] : NULL);
 	}
 
-	// 005e7ce0 (74 B, cdecl; declared INFERRED in Primitive2008.h): the joint twin
-	// of getContact 005e7d30 below (same shape on joints: size +0x3c, otherPrimitives data +0x44, edges data +0x38).
+	// The joint twin of getContact below.
+	// INFERRED: declared in Primitive2008.h.
 
 	// Finds the contact between two primitives, searching the shorter list.
 	Contact* Primitive::getContact(Primitive* p0, Primitive* p1)
@@ -416,7 +408,6 @@ namespace RBX
 
 // v8world/Contact2008.h / Joints2008.h (Edge on IPipelined2008.h) for the rbx_static_casts below, and Constants from
 
-	// and 0064a95a. It sits right before the Primitive-unit statics from 0097abc4.
 	bool Primitive::disableSleep = false;
 
 	// Creates a primitive of the given geometry type with smooth surfaces and no world.
@@ -504,7 +495,6 @@ namespace RBX
 			return fuzzyExtents;
 		}
 
-	// CoordinateFrame::toObjectSpace(Ray) 00518970, geometry slot 8 hitTest, pointToWorldSpace 004766a0.
 	bool Primitive::hitTest(const G3D::Ray& worldRay, G3D::Vector3& worldHitPoint, bool& inside)
 	{
 		G3D::Ray localRay = body->getCoordinateFrame().toObjectSpace(worldRay);
@@ -593,8 +583,6 @@ namespace RBX
 		*surfaceData[id] = newSurfaceData;
 	}
 
-	// Guid::assign(Data) 005a8200 on guid +0x8 (Data passed by value), then guidSetExternally +0x10.
-
 	// clump +0x5c.
 	void Primitive::setClump(Clump* set)
 	{
@@ -602,7 +590,6 @@ namespace RBX
 			clump = set;
 	}
 
-	// canCollide +0xac; world +0x58 -> World 005e9460 (tail jump).
 	void Primitive::setCanCollide(bool value)
 	{
 		if (value != canCollide)
@@ -620,11 +607,6 @@ namespace RBX
 			canSleep = _canSleep;
 	}
 
-	// friction +0xb0; World::onPrimitiveContactParametersChanged 005e9190 (tail jump).
-
-	// elasticity +0xb4; World::onPrimitiveContactParametersChanged 005e9190 (tail jump).
-
-	// normalIdToMatrix3 005ec800, normalIdToVector3 005ec570, gridSize at geometry (+0x9c) +0x4.
 	G3D::CoordinateFrame Primitive::getFaceCoordInObject(NormalId objectFace)
 	{
 		return G3D::CoordinateFrame(
@@ -637,7 +619,6 @@ namespace RBX
 		return Face::fromExtentsSide(getExtentsLocal(), objectFace);
 	}
 
-	// body +0xa0, Body::setVelocity 00614040 (tail jump).
 	void Primitive::setVelocity(const Velocity& vel)
 	{
 		body->setVelocity(vel);

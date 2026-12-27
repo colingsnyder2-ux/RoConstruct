@@ -249,8 +249,6 @@ bool MainLogManager::handleDebugAssert(const char* expression, const std::string
 }
 
 // Formats a G3D assertion failure into a message and reports it.
-// FUNCTION: WEBSERVICE 0x100031f0
-// FUNCTION: ROBLOX 0x0042b2f0
 bool MainLogManager::handleG3DFailure(const char* expression, const std::string& message, const char* filename,
     int lineNumber, bool& ignoreAlways, bool useGuiPrompt)
 {

@@ -17,7 +17,8 @@
 namespace RBX
 {
 	// Toggles the tool: clears it if active, otherwise installs a new one.
-	template<class Tool, class Base> void TToolVerb<Tool, Base>::doIt(IDataState*)
+	template <class Tool, class Base>
+	void TToolVerb<Tool, Base>::doIt(IDataState*)
 	{
 		if (isChecked())
 			dataModel->getWorkspace()->setNullMouseCommand();
@@ -26,14 +27,17 @@ namespace RBX
 	}
 
 	// True when the current mouse command is this tool.
-	template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const
+	template <class Tool, class Base>
+	bool TToolVerb<Tool, Base>::isChecked() const
 	{
-	    MouseCommand* command = dataModel->getWorkspace()->getCurrentMouseCommand();
-	    if (command) return typeid(Tool) == typeid(*command);
-	    return false;
+		MouseCommand* command = dataModel->getWorkspace()->getCurrentMouseCommand();
+		if (command)
+			return typeid(Tool) == typeid(*command);
+		return false;
 	}
 
-	template<class Tool, class Base> MouseCommand* TToolVerb<Tool, Base>::newMouseCommand()
+	template <class Tool, class Base>
+	MouseCommand* TToolVerb<Tool, Base>::newMouseCommand()
 	{
 		return new Tool(dataModel->getWorkspace());
 	}

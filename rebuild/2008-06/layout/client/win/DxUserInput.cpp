@@ -28,18 +28,21 @@ DxCriticalSection::DxCriticalSection()
 // Mouse wrapping helpers; INFERRED names, from applyMouseDelta's wrap-mode dispatch.
 __declspec(noinline) G3D::Vector2 mouseDataToDelta(const DxDeviceObjectData& data);
 __declspec(noinline) G3D::Vector2 extendFromZero(const G3D::Vector2& in, int n);
-__declspec(noinline) void wrapMouseBorder(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size,
-    int margin, float recentre);
-__declspec(noinline) void wrapMouseDragging(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size);
-__declspec(noinline) void wrapMouseFullScreen(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size);
-__declspec(noinline) void wrapMouseWindowed(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size);
+__declspec(noinline) void wrapMouseBorder(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last,
+    const G3D::Vector2& size, int margin, float recentre);
+__declspec(noinline) void wrapMouseDragging(
+    const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size);
+__declspec(noinline) void wrapMouseFullScreen(
+    const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size);
+__declspec(noinline) void wrapMouseWindowed(
+    const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size);
 __declspec(noinline) void wrapMouseFree(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);
 __declspec(noinline) void wrapMouseCenter(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);
 __declspec(noinline) bool isToolboxVisible();
 
 namespace RBX
 {
-	// ATL ATLENSURE_SUCCEEDED shape: AtlThrow (00401000) on a failed HRESULT
+	// Same as ATLENSURE_SUCCEEDED.
 	static inline void check(HRESULT hr)
 	{
 		if (FAILED(hr))
@@ -114,7 +117,7 @@ namespace RBX
 		}
 	}
 
-	// 00467a90 (slot 1): the game cursor is only shown while the mouse is acquired
+	// The game cursor is only shown while the mouse is acquired.
 	G3D::ReferenceCountedPointer<TextureProxyBase> DxUserInput::getGameCursor(Adorn* adorn)
 	{
 		if (mouseAcquired)
@@ -158,7 +161,6 @@ namespace RBX
 	}
 
 	// Returns the cursor position, virtual or system depending on mouse capture.
-	// 00467c50 (slot 0)
 	G3D::Vector2 DxUserInput::getCursorPosition()
 	{
 		mutex.Lock();
@@ -168,7 +170,6 @@ namespace RBX
 	}
 
 	// Returns true if the key is currently held.
-	// 00467cb0 (slot 5)
 	bool DxUserInput::keyDown(SDLKey key) const
 	{
 		CComCritSecLock<DxCriticalSection> lock(mutex);
@@ -243,7 +244,6 @@ namespace RBX
 		}
 	}
 
-	// 00468e70 (RunTransition listener at +0x28; the constructor adds it to the notifier at RunService +0x170)
 	void DxUserInput::onEvent(const RunService*, RunTransition)
 	{
 		syncKeyboard();
@@ -256,17 +256,19 @@ namespace RBX
 		CComCritSecLock<DxCriticalSection> lock(mutex);
 		switch (device->GetDeviceData(sizeof(DxDeviceObjectData), data, count, 0))
 		{
-		case 0:
+			case 0:
+				break;
+			case 1:
+			{
+				std::string name(device == keyboard ? "Keyboard " : "Mouse ");
+				StandardOut::singleton()->print(MESSAGE_ERROR, (name + "DI_BUFFEROVERFLOW!\n").c_str());
+			}
 			break;
-		case 1: {
-			std::string name(device == keyboard ? "Keyboard " : "Mouse ");
-			StandardOut::singleton()->print(MESSAGE_ERROR, (name + "DI_BUFFEROVERFLOW!\n").c_str());
-		}
-		break;
-		default: {
-			std::string name(device == keyboard ? "Keyboard " : "Mouse ");
-			return false;
-		}
+			default:
+			{
+				std::string name(device == keyboard ? "Keyboard " : "Mouse ");
+				return false;
+			}
 		}
 		return true;
 	}
@@ -276,32 +278,31 @@ namespace RBX
 	{
 		switch (wrapMode)
 		{
-		case WRAP_AUTO:
-			if (isMovementKeyDown() || dragging)
-			{
-				wrapMouseDragging(input, output, lastPosition, getClientSizeInt16());
-			}
-			else if (isToolboxVisible())
-			{
-				wrapMouseFree(input, output, lastPosition);
-			}
-			else if (clientOriginIsScreenOrigin())
-			{
-				wrapMouseFullScreen(input, output, lastPosition, getClientSizeInt16());
-			}
-			else
-			{
-				wrapMouseWindowed(input, output, lastPosition, getClientSizeInt16());
-			}
-			break;
-		case WRAP_CENTER:
-			wrapMouseCenter(input, output, lastPosition);
-			break;
+			case WRAP_AUTO:
+				if (isMovementKeyDown() || dragging)
+				{
+					wrapMouseDragging(input, output, lastPosition, getClientSizeInt16());
+				}
+				else if (isToolboxVisible())
+				{
+					wrapMouseFree(input, output, lastPosition);
+				}
+				else if (clientOriginIsScreenOrigin())
+				{
+					wrapMouseFullScreen(input, output, lastPosition, getClientSizeInt16());
+				}
+				else
+				{
+					wrapMouseWindowed(input, output, lastPosition, getClientSizeInt16());
+				}
+				break;
+			case WRAP_CENTER:
+				wrapMouseCenter(input, output, lastPosition);
+				break;
 		}
 	}
 
-	// hand the event to the DataModel under its lock (DataModel::Lock 00411b40 / ~Lock 005773c0 from a
-	// shared_ptr<const DataModel> copy of +0x180).
+	// Hands the event to the DataModel under its lock.
 	void DxUserInput::postEvent(const UIEvent& event)
 	{
 		DataModel::Lock lock(dataModel);
@@ -340,27 +341,28 @@ namespace RBX
 		{
 			switch (data[i].dwOfs)
 			{
-			case 0xc: // DIMOFS_BUTTON0
-				window->PostMessage(0x4bb);
-				postMouseEvent(data[i].dwData == 0x80 ? UIEvent::MOUSE_LEFT_BUTTON_DOWN : UIEvent::MOUSE_LEFT_BUTTON_UP,
-				    getCursorPosition());
-				break;
-			case 0xd: // DIMOFS_BUTTON1
-				window->PostMessage(0x4bb);
-				postMouseEvent(
-				    data[i].dwData == 0x80 ? UIEvent::MOUSE_RIGHT_BUTTON_DOWN : UIEvent::MOUSE_RIGHT_BUTTON_UP,
-				    getCursorPosition());
-				break;
-			case 0: // DIMOFS_X
-			case 4: // DIMOFS_Y
-				moved = true;
-				applyMouseDelta(mouseDataToDelta(data[i]), delta);
-				break;
-			case 8: // DIMOFS_Z
-				postMouseEvent((int)data[i].dwData * (1.0f / 120.0f) > 0.0f ? UIEvent::MOUSE_WHEEL_FORWARD
-				                                                            : UIEvent::MOUSE_WHEEL_BACKWARD,
-				    getCursorPosition());
-				break;
+				case 0xc: // DIMOFS_BUTTON0
+					window->PostMessage(0x4bb);
+					postMouseEvent(
+					    data[i].dwData == 0x80 ? UIEvent::MOUSE_LEFT_BUTTON_DOWN : UIEvent::MOUSE_LEFT_BUTTON_UP,
+					    getCursorPosition());
+					break;
+				case 0xd: // DIMOFS_BUTTON1
+					window->PostMessage(0x4bb);
+					postMouseEvent(
+					    data[i].dwData == 0x80 ? UIEvent::MOUSE_RIGHT_BUTTON_DOWN : UIEvent::MOUSE_RIGHT_BUTTON_UP,
+					    getCursorPosition());
+					break;
+				case 0: // DIMOFS_X
+				case 4: // DIMOFS_Y
+					moved = true;
+					applyMouseDelta(mouseDataToDelta(data[i]), delta);
+					break;
+				case 8: // DIMOFS_Z
+					postMouseEvent((int)data[i].dwData * (1.0f / 120.0f) > 0.0f ? UIEvent::MOUSE_WHEEL_FORWARD
+					                                                            : UIEvent::MOUSE_WHEEL_BACKWARD,
+					    getCursorPosition());
+					break;
 			}
 		}
 		if (delta != G3D::Vector2::zero())
@@ -377,7 +379,7 @@ namespace RBX
 		}
 	}
 
-	// 004689c0 (Heartbeat listener at +0x2c): poll both devices
+	// Heartbeat listener: polls both devices.
 	void DxUserInput::onEvent(const RunService*, Heartbeat)
 	{
 		CComCritSecLock<DxCriticalSection> lock(mutex);
@@ -434,11 +436,12 @@ namespace RBX
 			runService->Notifier<RunService, Heartbeat>::addListener(
 			    static_cast<Listener<RunService, Heartbeat>*>(this));
 		if (runService)
-			runService->Notifier<RunService, RunTransition>::addListener(static_cast<Listener<RunService, RunTransition>*>(this));
+			runService->Notifier<RunService, RunTransition>::addListener(
+			    static_cast<Listener<RunService, RunTransition>*>(this));
 	}
 
 	// release through a reference so the inlined test reloads the member
-	template<class T>
+	template <class T>
 	inline void releaseDxInterface(CComPtr<T>& ptr)
 	{
 		if (ptr)
@@ -480,7 +483,6 @@ namespace RBX
 		delete[] accelerators;
 	}
 
-	// 00469070 / 00469080 (slots 2 and 3)
 	void DxUserInput::setWrapMode(WrapMode mode)
 	{
 		wrapMode = mode;
@@ -491,7 +493,6 @@ namespace RBX
 		return wrapMode;
 	}
 
-	// 00469090 (slot 4)
 	void DxUserInput::centerCursor()
 	{
 		lastPosition = G3D::Vector2::zero();
@@ -500,16 +501,11 @@ namespace RBX
 	// eventType +0, userInput +4, mouse position and delta zero
 	// util/UIEvent.h position/size constructor writes them.
 	UIEvent::UIEvent(UserInputBase* userInput, EventType eventType, G3D::Vector2int16 windowSize)
-	    : eventType(eventType),
-	      userInput(userInput),
-	      mousePosition(0, 0),
-	      mouseDelta(0, 0),
-	      windowSize(windowSize)
+	    : eventType(eventType), userInput(userInput), mousePosition(0, 0), mouseDelta(0, 0), windowSize(windowSize)
 	{
 	}
 
-	// the client rect's origin equals its screen position, i.e. the
-	// view is not offset on the screen. GetClientRect 00802d84 then ClientToScreen 00802d80 on window (+0x16c,
+	// The client rect's origin equals its screen position, i.e. the view is not offset on the screen.
 	bool DxUserInput::clientOriginIsScreenOrigin() const
 	{
 		CRect rect;
@@ -545,47 +541,50 @@ namespace RBX
 	{
 		switch (message)
 		{
-		case WM_KEYDOWN:
-		case WM_KEYUP:
-			setKeyboardWanted(true);
-			break;
-		case WM_MOUSEACTIVATE:
-			ignoreNextLeftClick = true;
-			break;
-		case WM_SETFOCUS: {
-			UIEvent event(this, UIEvent::EVENT_13, getClientSizeInt16());
-			postEvent(event);
-		}
-		break;
-		case WM_KILLFOCUS: {
-			UIEvent event(this, UIEvent::EVENT_12, getClientSizeInt16());
-			postEvent(event);
-		}
-		break;
-		case WM_MOUSEMOVE:
-		case WM_LBUTTONDOWN:
-		case WM_LBUTTONUP:
-		case WM_RBUTTONDOWN:
-		case WM_RBUTTONUP:
-			if (ignoreNextLeftClick && message == WM_LBUTTONDOWN)
-			{
-				ignoreNextLeftClick = false;
+			case WM_KEYDOWN:
+			case WM_KEYUP:
+				setKeyboardWanted(true);
 				break;
+			case WM_MOUSEACTIVATE:
+				ignoreNextLeftClick = true;
+				break;
+			case WM_SETFOCUS:
+			{
+				UIEvent event(this, UIEvent::EVENT_13, getClientSizeInt16());
+				postEvent(event);
 			}
+			break;
+			case WM_KILLFOCUS:
+			{
+				UIEvent event(this, UIEvent::EVENT_12, getClientSizeInt16());
+				postEvent(event);
+			}
+			break;
+			case WM_MOUSEMOVE:
+			case WM_LBUTTONDOWN:
+			case WM_LBUTTONUP:
+			case WM_RBUTTONDOWN:
+			case WM_RBUTTONUP:
+				if (ignoreNextLeftClick && message == WM_LBUTTONDOWN)
+				{
+					ignoreNextLeftClick = false;
+					break;
+				}
+				{
+					G3D::Vector2 position((float)(short)(lParam & 0xffff), (float)(short)((unsigned long)lParam >> 16));
+					postMouseEvent(mouseMessageToEventType((int)message), position);
+					updateMouseWanted(position);
+				}
+				break;
+			case WM_MOUSEWHEEL:
 			{
 				G3D::Vector2 position((float)(short)(lParam & 0xffff), (float)(short)((unsigned long)lParam >> 16));
-				postMouseEvent(mouseMessageToEventType((int)message), position);
-				updateMouseWanted(position);
+				postMouseEvent(wParam > 0.0 ? 8 : 9, position);
 			}
 			break;
-		case WM_MOUSEWHEEL: {
-			G3D::Vector2 position((float)(short)(lParam & 0xffff), (float)(short)((unsigned long)lParam >> 16));
-			postMouseEvent(wParam > 0.0 ? 8 : 9, position);
-		}
-		break;
-		case WM_ENTERMENULOOP:
-		case WM_ENTERSIZEMOVE:
-			return;
+			case WM_ENTERMENULOOP:
+			case WM_ENTERSIZEMOVE:
+				return;
 		}
 	}
 
@@ -617,32 +616,34 @@ namespace RBX
 					virtualKey = sdlKeyToVirtualKey(key);
 				switch (virtualKey)
 				{
-				case VK_SNAPSHOT:
-					::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(0x80fc, 1), 0);
-					break;
-				default:
-					if (static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd)->gameLayout)
+					case VK_SNAPSHOT:
+						::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(0x80fc, 1), 0);
 						break;
-				case VK_F1:
-				case VK_F4: {
-					UINT character = MapVirtualKeyEx(virtualKey, 2, layout);
-					int flags = ((mod & KMOD_ALT) ? FALT : 0) | ((mod & KMOD_CTRL) ? FCONTROL : 0) |
-					            ((mod & KMOD_SHIFT) ? FSHIFT : 0);
-					bool handled = false;
-					for (unsigned int j = 0; j < numAccelerators; ++j)
-					{
-						const ACCEL& accel = accelerators[j];
-						bool matches = (accel.fVirt & FVIRTKEY) ? accel.key == virtualKey : accel.key == (char)character;
-						if (matches && flags == (accel.fVirt & (FSHIFT | FCONTROL | FALT)))
-						{
-							::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(accelerators[j].cmd, 1), 0);
-							handled = true;
+					default:
+						if (static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd)->gameLayout)
 							break;
+					case VK_F1:
+					case VK_F4:
+					{
+						UINT character = MapVirtualKeyEx(virtualKey, 2, layout);
+						int flags = ((mod & KMOD_ALT) ? FALT : 0) | ((mod & KMOD_CTRL) ? FCONTROL : 0) |
+						    ((mod & KMOD_SHIFT) ? FSHIFT : 0);
+						bool handled = false;
+						for (unsigned int j = 0; j < numAccelerators; ++j)
+						{
+							const ACCEL& accel = accelerators[j];
+							bool matches =
+							    (accel.fVirt & FVIRTKEY) ? accel.key == virtualKey : accel.key == (char)character;
+							if (matches && flags == (accel.fVirt & (FSHIFT | FCONTROL | FALT)))
+							{
+								::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(accelerators[j].cmd, 1), 0);
+								handled = true;
+								break;
+							}
 						}
+						if (handled)
+							continue;
 					}
-					if (handled)
-						continue;
-				}
 				}
 			}
 			UIEvent event(this, down ? UIEvent::KEY_DOWN : UIEvent::KEY_UP, key, mod);
@@ -694,7 +695,8 @@ G3D::Vector2 extendFromZero(const G3D::Vector2& in, int n)
 }
 
 // Keeps the cursor inside a screen margin and passes the overflow on as camera delta.
-void wrapMouseBorder(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int margin, float f)
+void wrapMouseBorder(
+    const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int margin, float f)
 {
 	const float kx = d.x * 0.5f;
 	const float ky = 0.5f * d.y;

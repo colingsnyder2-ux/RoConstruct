@@ -47,7 +47,7 @@ namespace RBX
 	}
 }
 
-// replicators whose +0x2d4d disconnected flag is set (setParent 0055a8f0).
+// Replicators whose disconnected flag is set.
 void checkDisconnect(RBX::Instance* instance)
 {
 	RBX::Network::Replicator* repl = dynamic_cast<RBX::Network::Replicator*>(instance);
@@ -64,12 +64,18 @@ namespace RBX
 	{
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::Color3& value);
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::Color3& value);
-		template<typename T> void serialize(const Reflection::ConstProperty&, RakNet::BitStream&);
-		template<typename T> void deserialize(Reflection::Property&, RakNet::BitStream&);
-		template<> void serialize<std::string>(const Reflection::ConstProperty&, RakNet::BitStream&);
-		template<> void deserialize<std::string>(Reflection::Property&, RakNet::BitStream&);
-		template<> void serialize<BrickColor>(const Reflection::ConstProperty&, RakNet::BitStream&);
-		template<> void deserialize<BrickColor>(Reflection::Property&, RakNet::BitStream&);
+		template <typename T>
+		void serialize(const Reflection::ConstProperty&, RakNet::BitStream&);
+		template <typename T>
+		void deserialize(Reflection::Property&, RakNet::BitStream&);
+		template <>
+		void serialize<std::string>(const Reflection::ConstProperty&, RakNet::BitStream&);
+		template <>
+		void deserialize<std::string>(Reflection::Property&, RakNet::BitStream&);
+		template <>
+		void serialize<BrickColor>(const Reflection::ConstProperty&, RakNet::BitStream&);
+		template <>
+		void deserialize<BrickColor>(Reflection::Property&, RakNet::BitStream&);
 
 		XmlElement* Replicator::write()
 		{
@@ -110,7 +116,7 @@ namespace RBX
 			for_eachChild(&checkDisconnect);
 		}
 
-// readItems (INFERRED name).
+		// readItems (INFERRED name).
 
 		// Reads typed replication items from a packet until the terminator.
 		void Replicator::readItems(RakNet::BitStream& stream)
@@ -127,21 +133,21 @@ namespace RBX
 
 				switch (value)
 				{
-				case 1:
-					readInstanceDelete(stream);
-					break;
-				case 2:
-					readInstanceNew(stream);
-					break;
-				case 3:
-					readChangedProperty(stream);
-					break;
-				case 4:
-					readMarker(stream);
-					break;
-				case 0:
-					done = true;
-					break;
+					case 1:
+						readInstanceDelete(stream);
+						break;
+					case 2:
+						readInstanceNew(stream);
+						break;
+					case 3:
+						readChangedProperty(stream);
+						break;
+					case 4:
+						readMarker(stream);
+						break;
+					case 0:
+						done = true;
+						break;
 				}
 				counter0 = value;
 			} while (!done);
@@ -159,9 +165,6 @@ void RBX::GuidItem<RBX::Instance>::setGuid(const RBX::Guid::Data& data)
 	onGuidChanged();
 }
 
-//   * callers: RoundRobinPhysicsSender::sendPhysicsData 004caaf0 (this = [sender+0x4] = Replicator*) and the
-//     PhysicsSender row 004ca980 (this = [sender+0x3c]); both pass one PartInstance* on the stack.
-
 namespace RBX
 {
 	namespace Network
@@ -171,9 +174,9 @@ namespace RBX
 			return pendingNewInstances.find(instance) != pendingNewInstances.end();
 		}
 
-// forwarding thunk generated from its proven jump target
+		// forwarding thunk generated from its proven jump target
 
-// INFERRED: sWeld is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
+		// INFERRED: sWeld is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 
 		// Moves the heartbeat listener and Network stats item to the new provider.
 		void Peer::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
@@ -251,22 +254,22 @@ namespace RBX
 		{
 			switch (NetworkSettings::singleton().physicsSendMethod)
 			{
-			case NetworkSettings::ErrorComputation:
-				physicsSender.reset(new PhysicsSender(this));
-				break;
-			case NetworkSettings::RoundRobin:
-				physicsSender.reset(new RoundRobinPhysicsSender(this));
-				break;
+				case NetworkSettings::ErrorComputation:
+					physicsSender.reset(new PhysicsSender(this));
+					break;
+				case NetworkSettings::RoundRobin:
+					physicsSender.reset(new RoundRobinPhysicsSender(this));
+					break;
 			}
 
 			switch (NetworkSettings::singleton().physicsReceiveMethod)
 			{
-			case NetworkSettings::Direct:
-				physicsReceiver.reset(new DirectPhysicsReceiver(this));
-				break;
-			case NetworkSettings::Interpolation:
-				physicsReceiver.reset(new InterpolatingPhysicsReceiver(this));
-				break;
+				case NetworkSettings::Direct:
+					physicsReceiver.reset(new DirectPhysicsReceiver(this));
+					break;
+				case NetworkSettings::Interpolation:
+					physicsReceiver.reset(new InterpolatingPhysicsReceiver(this));
+					break;
 			}
 
 			if (peer)
@@ -417,9 +420,9 @@ namespace RBX
 namespace RBX
 {
 	// reflection/member.h only declares this; the target inlines it.
-	template<>
-	inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator& Reflection::
-	    MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator::operator++()
+	template <>
+	inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator&
+	Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator::operator++()
 	{
 		++iter;
 		return *this;
@@ -427,8 +430,6 @@ namespace RBX
 
 	namespace Network
 	{
-		// 00592610 (both identical-code folded with other pointer-keyed maps), AbstractFactoryProduct<Instance>::create
-		// 00420190, "Replication: Can't create default object of type %s" 00824de4 at MESSAGE_ERROR).
 		const Instance* Replicator::getDefault(const Name& className)
 		{
 			Security::Impersonator impersonate(Security::Replicator);
@@ -454,7 +455,6 @@ namespace RBX
 			}
 		}
 
-		// code folded), new(0x2a24) SharedStringDictionary 004b3d10, shared_count(SharedStringDictionary*) 004b5d20).
 		SharedStringDictionary& Replicator::getSharedDictionary(const Reflection::PropertyDescriptor& descriptor)
 		{
 			std::map<const Reflection::PropertyDescriptor*, boost::shared_ptr<SharedStringDictionary> >::iterator iter =
@@ -571,10 +571,7 @@ namespace RBX
 		// Builds the stats tree items for one network connection.
 		Replicator::ReplicatorStatsItem::ReplicatorStatsItem(
 		    const boost::shared_ptr<Replicator>& replicator, const RakNetStatistics* statistics)
-		    : replicator(replicator),
-		      statistics(statistics),
-		      instanceCount(0),
-		      instanceBits(0)
+		    : replicator(replicator), statistics(statistics), instanceCount(0), instanceBits(0)
 		{
 			ping = createChildItem("Ping");
 			Item* bitsSent = createBoundChildItem(*replicator->profileBitsSent);
@@ -637,10 +634,10 @@ namespace RBX
 
 namespace RBX
 {
-	// reflection/member.h only declares this; readProperties 004b6f00 inlines it.
-	template<>
-	inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator& Reflection::
-	    MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator::operator++()
+	// reflection/member.h only declares this; readProperties inlines it.
+	template <>
+	inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator&
+	Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator::operator++()
 	{
 		++iter;
 		return *this;
@@ -707,8 +704,6 @@ namespace RBX
 		// True if the object should be removed when the peer disconnects.
 		bool Replicator::remoteDeleteOnDisconnect(const Instance* instance) const
 		{
-			// The target inlines the first level of Instance::isDescendentOf (004ab960 compares the +0x104 parent with
-			// players, then calls 00422ae0 on the parent).
 			if (isDescendentOfInline(instance, players))
 				return true;
 
@@ -741,12 +736,9 @@ namespace RBX
 			}
 		}
 
-		// write 004b8620, called from the descendant-added handler 004aff70 after new(0x10)). The 2008 constructor also
-		// records the instance in pendingNewInstances +0x2c90 (set insert 005e8c40, identical-code folded).
 		Replicator::NewInstanceItem::NewInstanceItem(
 		    Replicator& replicator, const boost::shared_ptr<Instance>& instance)
-		    : Item(replicator),
-		      instance(instance)
+		    : Item(replicator), instance(instance)
 		{
 			replicator.pendingNewInstances.insert(instance.get());
 		}
@@ -754,8 +746,7 @@ namespace RBX
 		// constructor records the instance in pendingDeleteInstances.
 		Replicator::DeleteInstanceItem::DeleteInstanceItem(
 		    Replicator& replicator, const boost::shared_ptr<const Instance>& instance)
-		    : Item(replicator),
-		      instance(instance)
+		    : Item(replicator), instance(instance)
 		{
 			replicator.pendingDeleteInstances.insert(instance.get());
 		}
@@ -801,7 +792,6 @@ namespace RBX
 			}
 		}
 
-		// tests the set erase 005e9f60 result through `setne al; test al,al`).
 		inline bool Replicator::removeFromPendingNewInstances(const Instance* instance)
 		{
 			bool removed = pendingNewInstances.erase(instance) != 0;
@@ -977,8 +967,6 @@ namespace RBX
 			return shared_from(findTargetPlayer());
 		}
 
-		// ?wantReplicate@Replicator@Network@RBX@@MBE_NPBVInstance@3@@Z, __RTDynamicCast from Instance 0092907c to
-		// Camera 0093ab54, `sete al`, ret 4).
 		bool Replicator::wantReplicate(const Instance* source) const
 		{
 			return dynamic_cast<const Camera*>(source) == NULL ? true : false;
@@ -1021,14 +1009,13 @@ namespace RBX
 			peer->Send(&bitStream, MEDIUM_PRIORITY, RELIABLE_ORDERED, 0, remotePlayerId, false);
 		}
 
-		template<class Descriptor>
+		template <class Descriptor>
 		void DescriptorDictionary<Descriptor>::send(RakNet::BitStream& bitStream, const Descriptor* descriptor)
 		{
 			int index = dictionary.find(descriptor)->second;
 			bitStream.WriteBits((const unsigned char*)&index, bits, true);
 		}
 
-		// 004ab850 (static; template-instance caller: for_each over containerConnections +0x2c38)
 		void Replicator::closeReplicationItem(const std::pair<const Instance* const, ReplicationData>& item)
 		{
 			item.second.connection0.disconnect();
@@ -1037,7 +1024,6 @@ namespace RBX
 				item.second.instance->setParent(NULL);
 		}
 
-		// Reflected functions, initializers 007f21d0 (object 00971710, ctor 004b40a0), 007f2200 (00971750, 004b40a0) and
 		// 007f2230 (00971790, 004b4170): all AnyCaller. INFERRED: object names; the binary records none.
 		static Reflection::BoundFuncDesc<Replicator, void(), 0> f_requestCharacter(
 		    &Replicator::requestCharacter, "RequestCharacter", Reflection::FunctionDescriptor::AnyCaller);
@@ -1069,22 +1055,22 @@ char* FilePacketLogger::UserIDTOString(unsigned char id)
 {
 	switch (id)
 	{
-	case 0x4b:
-		return "ID_SET_GLOBALS";
-	case 0x4c:
-		return "ID_REQUEST_CHARACTER";
-	case 0x4e:
-		return "ID_DATA";
-	case 0x4f:
-		return "ID_REQUEST_MARKER";
-	case 0x50:
-		return "ID_PHYSICS";
-	case 0x51:
-		return "ID_CHAT_ALL";
-	case 0x52:
-		return "ID_REPORT_ABUSE";
-	default:
-		return "Unknown";
+		case 0x4b:
+			return "ID_SET_GLOBALS";
+		case 0x4c:
+			return "ID_REQUEST_CHARACTER";
+		case 0x4e:
+			return "ID_DATA";
+		case 0x4f:
+			return "ID_REQUEST_MARKER";
+		case 0x50:
+			return "ID_PHYSICS";
+		case 0x51:
+			return "ID_CHAT_ALL";
+		case 0x52:
+			return "ID_REPORT_ABUSE";
+		default:
+			return "Unknown";
 	}
 }
 
@@ -1155,7 +1141,11 @@ template std::_Vector_const_iterator<RBX::Reflection::PropertyDescriptor*,
     std::allocator<RBX::Reflection::PropertyDescriptor*> >
 RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::findDescriptor(RBX::Name const&) const;
 
-namespace RBX { class Workspace : public Instance {};
+namespace RBX
+{
+	class Workspace : public Instance
+	{
+	};
 
 	namespace Network
 	{
@@ -1194,66 +1184,71 @@ namespace RBX { class Workspace : public Instance {};
 				{
 					switch (packet->data[0])
 					{
-					case ID_TIMESTAMP:
-						return OnReceive_ID_TIMESTAMP(packet);
-					case ID_CONNECTION_REQUEST_ACCEPTED:
-					case ID_NEW_INCOMING_CONNECTION: {
-						RakNet::BitStream bitStream;
-						bitStream << (unsigned char)ID_DICTIONARIES;
-						classNames.send(bitStream);
-						propNames.send(bitStream);
-						peer->Send(&bitStream, MEDIUM_PRIORITY, RELIABLE_ORDERED, 0, remotePlayerId, false);
-					}
-					break;
-					case ID_DICTIONARIES: {
-						RakNet::BitStream bitStream(packet->data, packet->length, false);
-						bitStream.IgnoreBits(8);
-						classNames.receiver.receive(bitStream);
-						propNames.receiver.receive(bitStream);
-					}
-						return RR_STOP_PROCESSING_AND_DEALLOCATE;
-					case ID_CONNECTION_LOST:
-						StandardOut::singleton()->print(
-						    MESSAGE_WARNING, "Lost connection to %s\n", packet->systemAddress.ToString());
-						event_Disconnection.fire(this, packet->systemAddress.ToString(), true);
-						disconnected = true;
-						break;
-					case ID_DISCONNECTION_NOTIFICATION:
-						StandardOut::singleton()->print(
-						    MESSAGE_INFO, "Disconnect from %s", packet->systemAddress.ToString());
-						event_Disconnection.fire(this, packet->systemAddress.ToString(), false);
-						disconnected = true;
-						break;
-					case ID_DATA:
-						receiveData(packet);
-						return RR_STOP_PROCESSING_AND_DEALLOCATE;
-					case ID_REQUEST_MARKER: {
-						RakNet::BitStream inBitstream(packet->data, packet->length, false);
-						inBitstream.IgnoreBits(8);
-						int id;
-						inBitstream >> id;
-						pendingItems.push_back(boost::shared_ptr<Item>(new MarkerItem(*this, id)));
-					}
-						return RR_STOP_PROCESSING_AND_DEALLOCATE;
-					case ID_SET_GLOBALS: {
-						RakNet::BitStream inBitstream(packet->data, packet->length, false);
-						inBitstream.IgnoreBits(8);
-						std::string scope;
-						inBitstream >> scope;
-						if (Name::lookup(scope) == Guid::getLocalScope())
-							throw std::exception("Remote peer is running in the same process");
-						std::vector<Instance*>::iterator end = replicationContainers.end();
-						for (std::vector<Instance*>::iterator iter = replicationContainers.begin(); iter != end; ++iter)
+						case ID_TIMESTAMP:
+							return OnReceive_ID_TIMESTAMP(packet);
+						case ID_CONNECTION_REQUEST_ACCEPTED:
+						case ID_NEW_INCOMING_CONNECTION:
 						{
-							Guid::Data id;
-							deserializeId(inBitstream, id);
-							(*iter)->setGuid(id); // INFERRED: Instance::setGuid, placeholder name from GuidItem.h
-							resolvePendingBindings(*iter, id);
+							RakNet::BitStream bitStream;
+							bitStream << (unsigned char)ID_DICTIONARIES;
+							classNames.send(bitStream);
+							propNames.send(bitStream);
+							peer->Send(&bitStream, MEDIUM_PRIORITY, RELIABLE_ORDERED, 0, remotePlayerId, false);
 						}
-						readProperties(inBitstream, replicationContainers[0]);
-					}
-						receivedGlobals = true;
-						return RR_STOP_PROCESSING_AND_DEALLOCATE;
+						break;
+						case ID_DICTIONARIES:
+						{
+							RakNet::BitStream bitStream(packet->data, packet->length, false);
+							bitStream.IgnoreBits(8);
+							classNames.receiver.receive(bitStream);
+							propNames.receiver.receive(bitStream);
+						}
+							return RR_STOP_PROCESSING_AND_DEALLOCATE;
+						case ID_CONNECTION_LOST:
+							StandardOut::singleton()->print(
+							    MESSAGE_WARNING, "Lost connection to %s\n", packet->systemAddress.ToString());
+							event_Disconnection.fire(this, packet->systemAddress.ToString(), true);
+							disconnected = true;
+							break;
+						case ID_DISCONNECTION_NOTIFICATION:
+							StandardOut::singleton()->print(
+							    MESSAGE_INFO, "Disconnect from %s", packet->systemAddress.ToString());
+							event_Disconnection.fire(this, packet->systemAddress.ToString(), false);
+							disconnected = true;
+							break;
+						case ID_DATA:
+							receiveData(packet);
+							return RR_STOP_PROCESSING_AND_DEALLOCATE;
+						case ID_REQUEST_MARKER:
+						{
+							RakNet::BitStream inBitstream(packet->data, packet->length, false);
+							inBitstream.IgnoreBits(8);
+							int id;
+							inBitstream >> id;
+							pendingItems.push_back(boost::shared_ptr<Item>(new MarkerItem(*this, id)));
+						}
+							return RR_STOP_PROCESSING_AND_DEALLOCATE;
+						case ID_SET_GLOBALS:
+						{
+							RakNet::BitStream inBitstream(packet->data, packet->length, false);
+							inBitstream.IgnoreBits(8);
+							std::string scope;
+							inBitstream >> scope;
+							if (Name::lookup(scope) == Guid::getLocalScope())
+								throw std::exception("Remote peer is running in the same process");
+							std::vector<Instance*>::iterator end = replicationContainers.end();
+							for (std::vector<Instance*>::iterator iter = replicationContainers.begin(); iter != end;
+							    ++iter)
+							{
+								Guid::Data id;
+								deserializeId(inBitstream, id);
+								(*iter)->setGuid(id); // INFERRED: Instance::setGuid, placeholder name from GuidItem.h
+								resolvePendingBindings(*iter, id);
+							}
+							readProperties(inBitstream, replicationContainers[0]);
+						}
+							receivedGlobals = true;
+							return RR_STOP_PROCESSING_AND_DEALLOCATE;
 					}
 				}
 				catch (std::exception& e)
@@ -1312,37 +1307,35 @@ namespace RBX { class Workspace : public Instance {};
 			if (instance.get() == removingInstance)
 				return;
 
+			bool isDeserializeProperty = false;
+
+			// INFERRED: Property::operator== is inline in the 2008 build (descriptor, then instance compare); the native
+			// property.h declares it out of line, so the two compares are spelled here.
+			if (deserializeProperty)
 			{
-				bool isDeserializeProperty = false;
+				Reflection::DescribedBase* object = instance.get();
+				if (descriptor == &deserializeProperty->getDescriptor() &&
+				    object == deserializeProperty->getInstance())
+					isDeserializeProperty = true;
+			}
 
-				// INFERRED: Property::operator== is inline in the 2008 build (descriptor, then instance compare); the native
-				// property.h declares it out of line, so the two compares are spelled here.
-				if (deserializeProperty)
+			if (!isDeserializeProperty && !isSerializePending(instance.get()))
+			{
+				if (descriptor == &Instance::propParent)
 				{
-					Reflection::DescribedBase* object = instance.get();
-					if (descriptor == &deserializeProperty->getDescriptor() &&
-					    object == deserializeProperty->getInstance())
-						isDeserializeProperty = true;
+					onParentChanged(instance);
 				}
-
-				if (!isDeserializeProperty && !isSerializePending(instance.get()))
+				else if (descriptor->canStreamWrite())
 				{
-					if (descriptor == &Instance::propParent)
-					{
-						onParentChanged(instance);
-					}
-					else if (descriptor->canStreamWrite())
-					{
-						Player* targetPlayer = findTargetPlayer();
+					Player* targetPlayer = findTargetPlayer();
 
-						if (targetPlayer && targetPlayer->getCharacter() &&
-						    instance->isDescendentOf(targetPlayer->getCharacter()))
-							pendingItems.push_front(
-							    boost::shared_ptr<Item>(new ChangePropertyItem(*this, instance, *descriptor)));
-						else
-							pendingItems.push_back(
-							    boost::shared_ptr<Item>(new ChangePropertyItem(*this, instance, *descriptor)));
-					}
+					if (targetPlayer && targetPlayer->getCharacter() &&
+					    instance->isDescendentOf(targetPlayer->getCharacter()))
+						pendingItems.push_front(
+						    boost::shared_ptr<Item>(new ChangePropertyItem(*this, instance, *descriptor)));
+					else
+						pendingItems.push_back(
+						    boost::shared_ptr<Item>(new ChangePropertyItem(*this, instance, *descriptor)));
 				}
 			}
 		}
@@ -1403,7 +1396,7 @@ namespace RBX { class Workspace : public Instance {};
 			return sentAny;
 		}
 
-		#pragma float_control(precise, on, push)
+#pragma float_control(precise, on, push)
 		// Sends queued items and physics at the configured rate.
 		void Replicator::Update(RakPeerInterface* peer)
 		{
@@ -1458,7 +1451,7 @@ namespace RBX
 		}
 
 		// Sends the class name dictionary.
-		template<>
+		template <>
 		void DescriptorDictionary<Reflection::ClassDescriptor>::send(RakNet::BitStream& out)
 		{
 			out << (unsigned int)dictionary.size();
@@ -1472,7 +1465,7 @@ namespace RBX
 		}
 
 		// Sends the property name dictionary.
-		template<>
+		template <>
 		void DescriptorDictionary<Reflection::PropertyDescriptor>::send(RakNet::BitStream& out)
 		{
 			out << (unsigned int)dictionary.size();
@@ -1486,7 +1479,7 @@ namespace RBX
 		}
 
 		// Reads the class name dictionary and resolves each entry.
-		template<>
+		template <>
 		void DescriptorDictionary<Reflection::ClassDescriptor>::Receiver::receive(RakNet::BitStream& in)
 		{
 			unsigned int count = 0;
@@ -1515,7 +1508,7 @@ namespace RBX
 		}
 
 		// Reads the property name dictionary and resolves each entry.
-		template<>
+		template <>
 		void DescriptorDictionary<Reflection::PropertyDescriptor>::Receiver::receive(RakNet::BitStream& in)
 		{
 			unsigned int count = 0;
@@ -1571,7 +1564,7 @@ namespace RBX
 		return ptr != other.ptr;
 	}
 
-// readInstanceNew (INFERRED name). Not exact.
+	// readInstanceNew (INFERRED name). Not exact.
 
 	namespace Network
 	{
@@ -1728,8 +1721,8 @@ namespace RBX
 
 		inline
 
-		// Removes an object the remote peer deleted.
-		void Replicator::readInstanceDelete(RakNet::BitStream& stream)
+		    // Removes an object the remote peer deleted.
+		    void Replicator::readInstanceDelete(RakNet::BitStream& stream)
 		{
 			Instance* instance;
 			Guid::Data id;
@@ -1762,17 +1755,19 @@ namespace RBX
 
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::Color3& value);
 
-		template<typename T> void serialize(const Reflection::ConstProperty&, RakNet::BitStream&);
-		template<typename T> void deserialize(Reflection::Property&, RakNet::BitStream&);
+		template <typename T>
+		void serialize(const Reflection::ConstProperty&, RakNet::BitStream&);
+		template <typename T>
+		void deserialize(Reflection::Property&, RakNet::BitStream&);
 
-		template<typename T>
+		template <typename T>
 		void serialize(const Reflection::ConstProperty& property, RakNet::BitStream& bitStream)
 		{
 			bitStream << property.getValue<T>();
 		}
 
 		// Reads a value of a given type and assigns it to the property.
-		template<typename T>
+		template <typename T>
 		void deserialize(Reflection::Property& property, RakNet::BitStream& bitStream)
 		{
 			T value;
@@ -1780,5 +1775,5 @@ namespace RBX
 			if (property.getInstance())
 				property.setValue<T>(value);
 		}
-}
+	}
 }

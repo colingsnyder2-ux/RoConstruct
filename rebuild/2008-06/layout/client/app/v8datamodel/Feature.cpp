@@ -16,9 +16,9 @@
 
 namespace RBX
 {
-	const char sFeature[] = "Feature";             // 00842998 (doDeclare<sFeature> 00609c60)
-	const char sHole[] = "Hole";                   // 008429a0 (doDeclare<sHole> 0057d6e0)
-	const char sMotorFeature[] = "MotorFeature";   // 008429a8 (doDeclare<sMotorFeature> 0057d670)
+	const char sFeature[] = "Feature"; // 00842998 (doDeclare<sFeature> 00609c60)
+	const char sHole[] = "Hole"; // 008429a0 (doDeclare<sHole> 0057d6e0)
+	const char sMotorFeature[] = "MotorFeature"; // 008429a8 (doDeclare<sMotorFeature> 0057d670)
 	const char sVelocityMotor[] = "VelocityMotor"; // 008429b8 (doDeclare<sVelocityMotor> 0057d750)
 
 	static Reflection::RefPropDescriptor<VelocityMotor, Hole> prop_Hole(
@@ -31,8 +31,7 @@ namespace RBX
 	    &VelocityMotor::getCurrentAngle, &VelocityMotor::setCurrentAngle, Reflection::PropertyDescriptor::STANDARD);
 
 	// Registers the TopBottom enum names.
-	Reflection::EnumDesc<Feature::TopBottom>::EnumDesc()
-	    : EnumDescriptor("TopBottom", typeid(Feature::TopBottom))
+	Reflection::EnumDesc<Feature::TopBottom>::EnumDesc() : EnumDescriptor("TopBottom", typeid(Feature::TopBottom))
 	{
 		addPair(Feature::TOP, "Top");
 		addPair(Feature::CENTER_TB, "Center");
@@ -40,8 +39,7 @@ namespace RBX
 	}
 
 	// Registers the LeftRight enum names.
-	Reflection::EnumDesc<Feature::LeftRight>::EnumDesc()
-	    : EnumDescriptor("LeftRight", typeid(Feature::LeftRight))
+	Reflection::EnumDesc<Feature::LeftRight>::EnumDesc() : EnumDescriptor("LeftRight", typeid(Feature::LeftRight))
 	{
 		addPair(Feature::LEFT, "Left");
 		addPair(Feature::CENTER_LR, "Center");
@@ -49,8 +47,7 @@ namespace RBX
 	}
 
 	// Registers the InOut enum names.
-	Reflection::EnumDesc<Feature::InOut>::EnumDesc()
-	    : EnumDescriptor("InOut", typeid(Feature::InOut))
+	Reflection::EnumDesc<Feature::InOut>::EnumDesc() : EnumDescriptor("InOut", typeid(Feature::InOut))
 	{
 		addPair(Feature::EDGE, "Edge");
 		addPair(Feature::INSET, "Inset");
@@ -150,7 +147,7 @@ namespace RBX
 	bool MotorFeature::canJoin(Instance* a, Instance* b)
 	{
 		return (dynamic_cast<Hole*>(a) && dynamic_cast<MotorFeature*>(b)) ||
-		       (dynamic_cast<Hole*>(b) && dynamic_cast<MotorFeature*>(a));
+		    (dynamic_cast<Hole*>(b) && dynamic_cast<MotorFeature*>(a));
 	}
 
 	// Joins a hole and a motor feature by creating a VelocityMotor.
@@ -334,39 +331,39 @@ namespace RBX
 
 		switch (leftRight)
 		{
-		case LEFT:
-			uv.x = -uv.x;
-			break;
+			case LEFT:
+				uv.x = -uv.x;
+				break;
 
-		case CENTER_LR:
-			uv.x = 0.0f;
-			break;
+			case CENTER_LR:
+				uv.x = 0.0f;
+				break;
 		}
 
 		switch (topBottom)
 		{
-		case CENTER_TB:
-			uv.y = 0.0f;
-			break;
+			case CENTER_TB:
+				uv.y = 0.0f;
+				break;
 
-		case BOTTOM:
-			uv.y = -uv.y;
-			break;
+			case BOTTOM:
+				uv.y = -uv.y;
+				break;
 		}
 
 		switch (inOut)
 		{
-		case INSET:
-			for (int i = 0; i < 2; ++i)
-			{
-				uv[i] = sign2016(uv[i]) * std::max(0.0f, static_cast<float>(fabs(uv[i]) - 1.0f));
-			}
-			break;
+			case INSET:
+				for (int i = 0; i < 2; ++i)
+				{
+					uv[i] = sign2016(uv[i]) * std::max(0.0f, static_cast<float>(fabs(uv[i]) - 1.0f));
+				}
+				break;
 
-		case CENTER_IO:
-			uv.x = 0.0f;
-			uv.y = 0.0f;
-			break;
+			case CENTER_IO:
+				uv.x = 0.0f;
+				uv.y = 0.0f;
+				break;
 		}
 
 		G3D::Vector3 uvInObject = RBX::uvwToObject(uv, faceId);

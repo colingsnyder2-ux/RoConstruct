@@ -73,11 +73,9 @@ RBX::Reflection::Tuple RBX::ChangeHistoryService::getCanRedo()
 namespace RBX
 {
 	static Reflection::BoundFuncDesc<ChangeHistoryService, Reflection::Tuple(), 0> desc_GetCanUndo(
-	    &ChangeHistoryService::getCanUndo, "GetCanUndo",
-	    Reflection::FunctionDescriptor::AnyCaller);
+	    &ChangeHistoryService::getCanUndo, "GetCanUndo", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<ChangeHistoryService, Reflection::Tuple(), 0> desc_GetCanRedo(
-	    &ChangeHistoryService::getCanRedo, "GetCanRedo",
-	    Reflection::FunctionDescriptor::AnyCaller);
+	    &ChangeHistoryService::getCanRedo, "GetCanRedo", Reflection::FunctionDescriptor::AnyCaller);
 }
 
 // INFERRED: RBX::ChangeHistoryService::setWaypoint (INFERRED name for 0058c540 from its body)
@@ -89,9 +87,9 @@ void RBX::ChangeHistoryService::setWaypoint(std::string name)
 
 typedef std::pair<const RBX::Reflection::PropertyDescriptor*, RBX::Reflection::Value> HistoryPropertyArg;
 
-template<>
-inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator& RBX::Reflection::
-    MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator::operator++()
+template <>
+inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator&
+RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator::operator++()
 {
 	++iter;
 	return *this;
@@ -104,9 +102,7 @@ static __forceinline RBX::HistoryItem* findHistoryItem(RBX::HistoryRecord* recor
 }
 
 RBX::HistoryItem::HistoryItem(ChangeHistoryService* owner, boost::shared_ptr<Instance> instance)
-    : service(owner),
-      object(instance),
-      kind(0)
+    : service(owner), object(instance), kind(0)
 {
 }
 
@@ -176,16 +172,16 @@ void RBX::HistoryItem::play()
 {
 	switch (kind)
 	{
-	case 1:
-		std::for_each(properties.begin(), properties.end(), boost::bind(&HistoryItem::applyProperty, this, _1));
-		object->setParent(parent.get());
-		break;
-	case 2:
-		std::for_each(properties.begin(), properties.end(), boost::bind(&HistoryItem::applyProperty, this, _1));
-		break;
-	case 3:
-		object->setParent(NULL);
-		break;
+		case 1:
+			std::for_each(properties.begin(), properties.end(), boost::bind(&HistoryItem::applyProperty, this, _1));
+			object->setParent(parent.get());
+			break;
+		case 2:
+			std::for_each(properties.begin(), properties.end(), boost::bind(&HistoryItem::applyProperty, this, _1));
+			break;
+		case 3:
+			object->setParent(NULL);
+			break;
 	}
 }
 
@@ -271,16 +267,16 @@ void RBX::HistoryRecord::unplay()
 		HistoryItem& item = it->second;
 		switch (item.kind)
 		{
-		case 1:
-			item.object->setParent(NULL);
-			break;
-		case 2:
-			std::for_each(
-			    item.properties.begin(), item.properties.end(), boost::bind(&HistoryItem::unplayProperty, &item, _1));
-			break;
-		case 3:
-			item.unplay();
-			break;
+			case 1:
+				item.object->setParent(NULL);
+				break;
+			case 2:
+				std::for_each(item.properties.begin(), item.properties.end(),
+				    boost::bind(&HistoryItem::unplayProperty, &item, _1));
+				break;
+			case 3:
+				item.unplay();
+				break;
 		}
 	}
 }
@@ -390,9 +386,15 @@ namespace
 		bool previous;
 
 	public:
-		explicit RestoreFlag(bool& flag) : value(flag), previous(flag) { value = true; }
+		explicit RestoreFlag(bool& flag) : value(flag), previous(flag)
+		{
+			value = true;
+		}
 
-		~RestoreFlag() { value = previous; }
+		~RestoreFlag()
+		{
+			value = previous;
+		}
 	};
 }
 
@@ -466,7 +468,7 @@ bool RBX::ChangeHistoryService::queryUnplay(std::string& result, int count)
 
 namespace RBX
 {
-	template<>
+	template <>
 	Reflection::ClassDescriptor& Reflection::Described<ChangeHistoryService, sChangeHistoryService,
 	    FactoryProduct<ChangeHistoryService, Instance, sChangeHistoryService> >::classDescriptor()
 	{
@@ -475,7 +477,7 @@ namespace RBX
 	}
 
 	// Walks up the parents to find the service provider and returns this service.
-	template<>
+	template <>
 	ChangeHistoryService* ServiceProvider::find<ChangeHistoryService>(const Instance* context)
 	{
 		while (context)
@@ -547,7 +549,7 @@ typedef std::list<RBX::HistoryRecord*>::iterator HistoryIterator;
 namespace std
 {
 	// Applies a deleter to each history record in a range.
-	template<>
+	template <>
 	__forceinline boost::checked_deleter<RBX::HistoryRecord> for_each(
 	    HistoryIterator first, HistoryIterator last, boost::checked_deleter<RBX::HistoryRecord> deleter)
 	{
@@ -649,11 +651,9 @@ namespace RBX
 	char sChangeHistoryService[] = "ChangeHistoryService";
 
 	static Reflection::BoundFuncDesc<ChangeHistoryService, void(bool), 1> desc_SetEnabled(
-	    &ChangeHistoryService::setEnabled, "SetEnabled", "state",
-	    Reflection::FunctionDescriptor::AnyCaller);
+	    &ChangeHistoryService::setEnabled, "SetEnabled", "state", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<ChangeHistoryService, void(std::string), 1> desc_SetWaypoint(
-	    &ChangeHistoryService::setWaypoint, "SetWaypoint", "name",
-	    Reflection::FunctionDescriptor::AnyCaller);
+	    &ChangeHistoryService::setWaypoint, "SetWaypoint", "name", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<ChangeHistoryService, void(), 0> desc_Redo(
 	    &ChangeHistoryService::play, "Redo", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<ChangeHistoryService, void(), 0> desc_Undo(

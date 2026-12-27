@@ -253,69 +253,67 @@ namespace RBX
 
 		KernelData* data = kernelData;
 		inStepCode = true;
+		Profiling::Mark mark(*profilingKernel.get(), false);
+
+		if (throttling)
 		{
-			Profiling::Mark mark(*profilingKernel.get(), false);
+			realTimeConnectors.resize(0, false);
+
+			for (int i = 0; i < data->connectors.size(); i++)
+			{
+				if (!data->connectors[i]->canThrottle())
+				{
+					realTimeConnectors.append(data->connectors[i]);
+				}
+			}
+		}
+
+		float kernelDt = Constants::kernelDt();
+		int kernelSteps = Constants::kernelStepsPerWorldStep();
+
+		for (int i = 0; i < kernelSteps; i++)
+		{
+			for (int j = 0; j < data->points.size(); j++)
+			{
+				data->points[j]->step();
+			}
 
 			if (throttling)
 			{
-				realTimeConnectors.resize(0, false);
-
-				for (int i = 0; i < data->connectors.size(); i++)
+				for (int j = 0; j < realTimeConnectors.size(); j++)
 				{
-					if (!data->connectors[i]->canThrottle())
-					{
-						realTimeConnectors.append(data->connectors[i]);
-					}
+					realTimeConnectors[j]->computeForce(kernelDt, throttling);
 				}
 			}
-
-			float kernelDt = Constants::kernelDt();
-			int kernelSteps = Constants::kernelStepsPerWorldStep();
-
-			for (int i = 0; i < kernelSteps; i++)
+			else
 			{
-				for (int j = 0; j < data->points.size(); j++)
+				for (int j = 0; j < data->connectors.size(); j++)
 				{
-					data->points[j]->step();
-				}
-
-				if (throttling)
-				{
-					for (int j = 0; j < realTimeConnectors.size(); j++)
-					{
-						realTimeConnectors[j]->computeForce(kernelDt, throttling);
-					}
-				}
-				else
-				{
-					for (int j = 0; j < data->connectors.size(); j++)
-					{
-						data->connectors[j]->computeForce(kernelDt, throttling);
-					}
-				}
-
-				for (int j = 0; j < data->points.size(); j++)
-				{
-					data->points[j]->forceToBody();
-				}
-
-				for (int j = 0; j < data->connectors2ndPass.size(); j++)
-				{
-					data->connectors2ndPass[j]->computeForce(kernelDt, throttling);
-				}
-
-				for (int j = 0; j < data->bodies.size(); j++)
-				{
-					data->bodies[j]->step(throttling);
-				}
-
-				for (int j = 0; j < data->leafBodies.size(); j++)
-				{
-					data->leafBodies[j]->getPV();
+					data->connectors[j]->computeForce(kernelDt, throttling);
 				}
 			}
-			inStepCode = false;
+
+			for (int j = 0; j < data->points.size(); j++)
+			{
+				data->points[j]->forceToBody();
+			}
+
+			for (int j = 0; j < data->connectors2ndPass.size(); j++)
+			{
+				data->connectors2ndPass[j]->computeForce(kernelDt, throttling);
+			}
+
+			for (int j = 0; j < data->bodies.size(); j++)
+			{
+				data->bodies[j]->step(throttling);
+			}
+
+			for (int j = 0; j < data->leafBodies.size(); j++)
+			{
+				data->leafBodies[j]->getPV();
+			}
 		}
+		inStepCode = false;
 	}
 
 	Kernel::Kernel(IStage* upstream)

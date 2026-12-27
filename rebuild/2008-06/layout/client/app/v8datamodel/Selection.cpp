@@ -10,7 +10,6 @@ namespace RBX
 {
 	extern const char sSelection[] = "Selection";
 
-	// find over filteredSelections (+0x15c) then vector<ISelectionBase*>::erase 00459830
 	void Selection::removeFilteredSelection(ISelectionBase* fs)
 	{
 		filteredSelections.erase(std::find(filteredSelections.begin(), filteredSelections.end(), fs));
@@ -27,7 +26,6 @@ static RBX::Reflection::BoundFuncDesc<RBX::Selection,
 
 namespace RBX
 {
-	// vector<ISelectionBase*>::push_back 004213a0 on filteredSelections (+0x15c)
 	void Selection::addFilteredSelection(ISelectionBase* fs)
 	{
 		filteredSelections.push_back(fs);
@@ -60,10 +58,9 @@ namespace RBX
 
 	namespace Reflection
 	{
-		// 0056d090 (inline any_cast, so /Ob2): any_cast to the Objects type (00938950) or runtime_error("Unable to cast value to Objects")
-		template<>
-		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >& Value::convert<
-		    boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >()
+		template <>
+		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >&
+		Value::convert<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >()
 		{
 			boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >* result =
 			    boost::any_cast<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >(&value);
@@ -75,8 +72,7 @@ namespace RBX
 			return *result;
 		}
 
-		// float (0092bedc, G3D::iRound -> fld/fistp), double (0092bee8), bool (00929644); singleton<int> 0056cbc0
-		template<>
+		template <>
 		int& Value::convert<int>()
 		{
 			if (isType<float>())
@@ -97,8 +93,7 @@ namespace RBX
 			return genericConvert<int>();
 		}
 
-		// int (0092bed0), float (fcomp against 0.0f), double; singleton<bool> 0056cc30
-		template<>
+		template <>
 		bool& Value::convert<bool>()
 		{
 			if (isType<int>())
@@ -119,8 +114,7 @@ namespace RBX
 			return genericConvert<bool>();
 		}
 
-		// int, bool, float; singleton<double> 0056cd10
-		template<>
+		template <>
 		double& Value::convert<double>()
 		{
 			if (isType<int>())
@@ -141,40 +135,37 @@ namespace RBX
 			return genericConvert<double>();
 		}
 
-		// one-instruction forwarders (jmp genericConvert<T> 0056d890 / 0056d9b0 / 0056dae0 /
-		template<>
+		template <>
 		G3D::Vector3& Value::convert<G3D::Vector3>()
 		{
 			return genericConvert<G3D::Vector3>();
 		}
 
-		template<>
+		template <>
 		G3D::CoordinateFrame& Value::convert<G3D::CoordinateFrame>()
 		{
 			return genericConvert<G3D::CoordinateFrame>();
 		}
 
-		template<>
+		template <>
 		G3D::Vector2int16& Value::convert<G3D::Vector2int16>()
 		{
 			return genericConvert<G3D::Vector2int16>();
 		}
 
-		template<>
+		template <>
 		G3D::Color3& Value::convert<G3D::Color3>()
 		{
 			return genericConvert<G3D::Color3>();
 		}
 
-		template<>
+		template <>
 		BrickColor& Value::convert<BrickColor>()
 		{
 			return genericConvert<BrickColor>();
 		}
 
-		// a held std::string (0092bef8) becomes ContentId(string) (00615440); singleton<ContentId> 0056cd80;
-		// then genericConvert<ContentId> 0056de80
-		template<>
+		template <>
 		ContentId& Value::convert<ContentId>()
 		{
 			if (isType<std::string>())

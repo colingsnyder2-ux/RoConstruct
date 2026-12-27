@@ -259,11 +259,7 @@ void RBX::ViewNew::ViewRbxGfx::updateLighting(Ogre::VisualEngine* engine)
 	lightingValid = true;
 }
 
-// Signal instances of RBX::Network::Replicator: void() and void(std::string, bool) (004b0000..004bc000).
-
 // Template members emitted by this unit.
-
-// 004db4f0 (destructor)
 
 namespace RBX { namespace ViewNew {
 		// Releases the scene and materials and flushes cached meshes.

@@ -272,7 +272,7 @@ namespace RBX
 	}
 
 	// Takes a hash node from the free list or allocates one and sets its cell.
-	// 00659f90 (INFERRED name, `ret 0xc`; callers addNode 0065a220): a level-0 node comes from the free list +0x6c or a
+	// INFERRED name.
 	SpatialNode* SpatialHash::newNode(int level, int hash, const Vector3int32& grid)
 	{
 		if (level == 0)
@@ -310,7 +310,7 @@ namespace RBX
 	}
 
 	// Descends the spatial tree and reports new contact pairs with primitives in occupied child cells.
-	// 00659a10 (INFERRED name, `ret 8`; callers addNode 0065a220 and itself): for every child cell present in the tree node
+	// INFERRED name.
 	void SpatialHash::addTreePairs(SpatialTreeNode* tree, Primitive* p)
 	{
 		Vector3int32 base(tree->gridId.x * 2, tree->gridId.y * 2, tree->gridId.z * 2);
@@ -341,7 +341,7 @@ namespace RBX
 		}
 	}
 
-	std::pair<Vector3int32, Vector3int32> __cdecl sub_00659370(
+	std::pair<Vector3int32, Vector3int32> __cdecl cellRangeAtLevel(
 	    int fromLevel, int toLevel, const std::pair<Vector3int32, Vector3int32>& source);
 
 	// (009625a8) the level grows (with an early stop through 005e5f00 / gridSize 009625ac). INFERRED: placeholder name
@@ -366,7 +366,7 @@ namespace RBX
 		Primitive* high = meLevel > otherLevel ? me : other;
 		Primitive* low = high == me ? other : me;
 
-		std::pair<Vector3int32, Vector3int32> lowBox = sub_00659370(low->spatialNodes->level, high->spatialNodes->level,
+		std::pair<Vector3int32, Vector3int32> lowBox = cellRangeAtLevel(low->spatialNodes->level, high->spatialNodes->level,
 		    *reinterpret_cast<const std::pair<Vector3int32, Vector3int32>*>(&low->oldSpatialMin));
 
 		return intersects(&high->oldSpatialMin, &lowBox.first);
@@ -623,8 +623,8 @@ namespace RBX
 		return SpatialBox(vmin(a.low, b.low), vmax(a.high, b.high));
 	}
 
-	// 006592b0 (cdecl, hidden result first): the cell index of a scaled point: floor of each component to int, z evaluated first
-	// (the x87 sequence floors z, y, x through MSVCR90 floor and fistp). INFERRED name; out of line (called from 00659510).
+	// The cell index of a scaled point: the floor of each component, z evaluated first.
+	// INFERRED name.
 	__declspec(noinline) Vector3int32 floorCells(const G3D::Vector3& v)
 	{
 		return Vector3int32(G3D::iRound(std::floor(v.x)), G3D::iRound(std::floor(v.y)), G3D::iRound(std::floor(v.z)));
@@ -773,7 +773,7 @@ namespace RBX
 	}
 
 	// Converts a cell range from one level to a coarser one.
-	std::pair<Vector3int32, Vector3int32> __cdecl sub_00659370(
+	std::pair<Vector3int32, Vector3int32> __cdecl cellRangeAtLevel(
 	    int fromLevel, int toLevel, const std::pair<Vector3int32, Vector3int32>& source)
 	{
 		int shift = toLevel - fromLevel;

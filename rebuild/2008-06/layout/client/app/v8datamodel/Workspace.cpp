@@ -28,17 +28,24 @@
 
 namespace RBX
 {
-	// ctor 005a4420, execute 005a45b0, call<shared_ptr<const Instances> > 005a44d0
-	static Reflection::BoundFuncDesc<Workspace, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(ContentId), 1> func_insertContent(&Workspace::insertContent, "InsertContent", "url", Reflection::FunctionDescriptor::AnyCaller);
-	static Reflection::BoundFuncDesc<Workspace, void(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >), 1> func_makeJoints(&Workspace::makeJoints, "MakeJoints", "objects", Reflection::FunctionDescriptor::AnyCaller);
-	static Reflection::BoundFuncDesc<Workspace, void(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >), 1> func_breakJoints(&Workspace::breakJoints, "BreakJoints", "objects", Reflection::FunctionDescriptor::AnyCaller);
-	// ctor 005a4860, execute 005a4910
-	static Reflection::BoundFuncDesc<Workspace, void(bool), 1> func_setPhysicsThrottleEnabled(&Workspace::setThrottleEnabled, "SetPhysicsThrottleEnabled", "value", Reflection::FunctionDescriptor::AnyCaller);
-	// ctor 005a4a00, execute 005a4a80
-	static Reflection::BoundFuncDesc<Workspace, void(), 0> func_zoomToExtents(&Workspace::zoomToExtents, "ZoomToExtents", Reflection::FunctionDescriptor::AnyCaller);
+	static Reflection::BoundFuncDesc<Workspace,
+	    boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(ContentId), 1>
+	    func_insertContent(
+	        &Workspace::insertContent, "InsertContent", "url", Reflection::FunctionDescriptor::AnyCaller);
+	static Reflection::BoundFuncDesc<Workspace,
+	    void(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >), 1>
+	    func_makeJoints(&Workspace::makeJoints, "MakeJoints", "objects", Reflection::FunctionDescriptor::AnyCaller);
+	static Reflection::BoundFuncDesc<Workspace,
+	    void(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >), 1>
+	    func_breakJoints(&Workspace::breakJoints, "BreakJoints", "objects", Reflection::FunctionDescriptor::AnyCaller);
+	static Reflection::BoundFuncDesc<Workspace, void(bool), 1> func_setPhysicsThrottleEnabled(
+	    &Workspace::setThrottleEnabled, "SetPhysicsThrottleEnabled", "value",
+	    Reflection::FunctionDescriptor::AnyCaller);
+	static Reflection::BoundFuncDesc<Workspace, void(), 0> func_zoomToExtents(
+	    &Workspace::zoomToExtents, "ZoomToExtents", Reflection::FunctionDescriptor::AnyCaller);
 
-	// ctor 005a3be0
-	Reflection::RefPropDescriptor<Workspace, Camera> currentCameraProxyProp("CurrentCamera", "Data", &Workspace::getCamera, &Workspace::setCamera, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::RefPropDescriptor<Workspace, Camera> currentCameraProxyProp("CurrentCamera", "Data",
+	    &Workspace::getCamera, &Workspace::setCamera, Reflection::PropertyDescriptor::STANDARD);
 
 	// Sets the current camera and notifies on change.
 	void Workspace::setCamera(Camera* value)
@@ -51,7 +58,11 @@ namespace RBX
 	}
 
 #define RBX_SURFACE_NAME(T) \
-template<> const Name& Named<SurfaceTool, s##T>::getName() const { return NativeToolName<T>::get(); }
+	template <> \
+	const Name& Named<SurfaceTool, s##T>::getName() const \
+	{ \
+		return NativeToolName<T>::get(); \
+	}
 	RBX_SURFACE_NAME(GlueTool)
 	RBX_SURFACE_NAME(WeldTool)
 	RBX_SURFACE_NAME(StudsTool)
@@ -62,23 +73,26 @@ template<> const Name& Named<SurfaceTool, s##T>::getName() const { return Native
 	RBX_SURFACE_NAME(OscillateMotorTool)
 
 	boost::shared_ptr<ModelInstance> Workspace::group(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
-	                                                   std::vector<boost::shared_ptr<Instance> >::const_iterator last) {
-	    boost::shared_ptr<ModelInstance> result = Creatable<Instance>::create<ModelInstance>();
-	    result->setParent(this);
-	    for (; first != last; ++first) (*first)->setParent(result.get());
-	    return result;
+	    std::vector<boost::shared_ptr<Instance> >::const_iterator last)
+	{
+		boost::shared_ptr<ModelInstance> result = Creatable<Instance>::create<ModelInstance>();
+		result->setParent(this);
+		for (; first != last; ++first)
+			(*first)->setParent(result.get());
+		return result;
 	}
 
 	// Selects every visible, unlocked child of the workspace.
 	void Workspace::selectAll()
 	{
-	    ServiceClient<Selection> selection(this);
-	    selection->clearSelection();
-	    for (unsigned int i = 0; i < numChildren(); ++i) {
-	        Instance* child = getChild(i);
-	        if (dynamic_cast<IRenderable*>(child) && !PartInstance::getLocked(child))
-	            selection->addToSelection(child);
-	    }
+		ServiceClient<Selection> selection(this);
+		selection->clearSelection();
+		for (unsigned int i = 0; i < numChildren(); ++i)
+		{
+			Instance* child = getChild(i);
+			if (dynamic_cast<IRenderable*>(child) && !PartInstance::getLocked(child))
+				selection->addToSelection(child);
+		}
 	}
 }
 
@@ -92,12 +106,13 @@ void RBX::Workspace::setCursor(Adorn* adorn)
 
 // INFERRED: destroyJointsInTreeShared (name for 005a2330 chosen from the function's behavior)
 
-namespace RBX {
-	template<int N>
+namespace RBX
+{
+	template <int N>
 	void __cdecl wrapper(Instance* instance);
 
 	// Breaks joints on a part, or recurses into the children of anything else.
-	template<int N>
+	template <int N>
 	void __cdecl wrapper(Instance* instance)
 	{
 		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
@@ -117,15 +132,15 @@ namespace RBX {
 			raw->for_eachChild(&wrapper<1>);
 	}
 
-// INFERRED: destroyJointsInTree (name for 005a1950 chosen from the function's behavior)
+	// INFERRED: destroyJointsInTree (name for 005a1950 chosen from the function's behavior)
 
 	// Breaks all joints on every part in a tree.
 	void destroyJointsInTree(Instance* instance)
 	{
-	    if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
-	        part->destroyJoints();
-	    else
-	        instance->for_eachChild(&destroyJointsInTree);
+		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
+			part->destroyJoints();
+		else
+			instance->for_eachChild(&destroyJointsInTree);
 	}
 
 	// Steps the physics world, then reports touches and handles parts that fell out of the world.
@@ -152,9 +167,7 @@ namespace RBX {
 		return timeInterval;
 	}
 
-	void __declspec(noinline) Workspace::setThrottleEnabled(bool)
-	{
-	}
+	void __declspec(noinline) Workspace::setThrottleEnabled(bool) {}
 
 	void append(const boost::shared_ptr<Instance>& item, std::vector<boost::shared_ptr<Instance> >* values)
 	{
@@ -173,40 +186,91 @@ namespace RBX {
 		boost::shared_ptr<Camera> camera = shared_from(findFirstChildOfType<Camera>());
 		if (!camera)
 		{
-			camera = boost::shared_polymorphic_downcast<Camera>(cameraTemplate->clone()); // exe 005a1680 = shared_polymorphic_downcast<Camera,Instance>
+			camera = boost::shared_polymorphic_downcast<Camera>(
+			    cameraTemplate->clone()); // exe 005a1680 = shared_polymorphic_downcast<Camera,Instance>
 			camera->setParent(this);
 		}
 		setCamera(camera.get());
 	}
 
-	template<> template<> boost::shared_ptr<Selection> Creatable<Instance>::create<Selection>();
+	template <>
+	template <>
+	boost::shared_ptr<Selection> Creatable<Instance>::create<Selection>();
 
 	// Named<...>::getName for the tool classes.
 
-	template<> const Name& Named<MouseCommand, sCloneTool>::getName() const { return NativeToolName<CloneTool>::get(); }
-	template<> const Name& Named<SurfaceTool, sFlatTool>::getName() const { return NativeToolName<FlatTool>::get(); }
-	template<> const Name& Named<MouseCommand, sGameTool>::getName() const {
-	    return NativeToolName<GameTool>::get();
+	template <>
+	const Name& Named<MouseCommand, sCloneTool>::getName() const
+	{
+		return NativeToolName<CloneTool>::get();
 	}
-	template<> const Name& Named<MouseCommand, sGrabTool>::getName() const { return NativeToolName<GrabTool>::get(); }
-
-	template<> const Name& Named<MouseCommand, sHammerTool>::getName() const { return NativeToolName<HammerTool>::get(); }
-	template<> const Name& Named<MouseCommand, sLaserTool>::getName() const { return NativeToolName<LaserTool>::get(); }
-	template<> const Name& Named<SurfaceTool, sModelSetFrontTool>::getName() const { return NativeToolName<ModelSetFrontTool>::get(); }
-	template<> const Name& Named<ModelTool, sAnchorTool>::getName() const { return NativeToolName<AnchorTool>::get(); }
-	template<> const Name& Named<ModelTool, sLockTool>::getName() const { return NativeToolName<LockTool>::get(); }
-
-	template<> const Name& Named<ArrowToolBase, sArrowTool>::getName() const { return NativeToolName<ArrowTool>::get(); }
-	template<> const Name& Named<ArrowToolBase, sResizeTool>::getName() const {
-	    return NativeToolName<ResizeTool>::get();
+	template <>
+	const Name& Named<SurfaceTool, sFlatTool>::getName() const
+	{
+		return NativeToolName<FlatTool>::get();
 	}
-	template<> const Name& Named<ShootTool,sRocketTool>::getName() const { return NativeToolName<RocketTool>::get(); }
-	template<> const Name& Named<ShootTool,sSlingshotTool>::getName() const { return NativeToolName<SlingshotTool>::get(); }
+	template <>
+	const Name& Named<MouseCommand, sGameTool>::getName() const
+	{
+		return NativeToolName<GameTool>::get();
+	}
+	template <>
+	const Name& Named<MouseCommand, sGrabTool>::getName() const
+	{
+		return NativeToolName<GrabTool>::get();
+	}
+
+	template <>
+	const Name& Named<MouseCommand, sHammerTool>::getName() const
+	{
+		return NativeToolName<HammerTool>::get();
+	}
+	template <>
+	const Name& Named<MouseCommand, sLaserTool>::getName() const
+	{
+		return NativeToolName<LaserTool>::get();
+	}
+	template <>
+	const Name& Named<SurfaceTool, sModelSetFrontTool>::getName() const
+	{
+		return NativeToolName<ModelSetFrontTool>::get();
+	}
+	template <>
+	const Name& Named<ModelTool, sAnchorTool>::getName() const
+	{
+		return NativeToolName<AnchorTool>::get();
+	}
+	template <>
+	const Name& Named<ModelTool, sLockTool>::getName() const
+	{
+		return NativeToolName<LockTool>::get();
+	}
+
+	template <>
+	const Name& Named<ArrowToolBase, sArrowTool>::getName() const
+	{
+		return NativeToolName<ArrowTool>::get();
+	}
+	template <>
+	const Name& Named<ArrowToolBase, sResizeTool>::getName() const
+	{
+		return NativeToolName<ResizeTool>::get();
+	}
+	template <>
+	const Name& Named<ShootTool, sRocketTool>::getName() const
+	{
+		return NativeToolName<RocketTool>::get();
+	}
+	template <>
+	const Name& Named<ShootTool, sSlingshotTool>::getName() const
+	{
+		return NativeToolName<SlingshotTool>::get();
+	}
 	template boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
 
 	char sWorkspace[] = "Workspace";
 
-	template<>
+	template <>
 	const Name& NonFactoryProduct<RootInstance, sWorkspace>::getClassName() const
 	{
 		return className();
@@ -248,21 +312,21 @@ void __cdecl reportWorkspaceStatus(unsigned short status, const char* message)
 {
 	switch (status)
 	{
-	case 0:
-		RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
-		break;
-	case 1:
-		RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
-		break;
-	case 4:
-		RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
-		break;
-	case 8:
-		RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
-		break;
-	case 16:
-		RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
-		break;
+		case 0:
+			RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
+			break;
+		case 1:
+			RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
+			break;
+		case 4:
+			RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
+			break;
+		case 8:
+			RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
+			break;
+		case 16:
+			RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
+			break;
 	}
 }
 
@@ -527,7 +591,7 @@ namespace RBX
 	}
 
 	// Joins or unjoins a part, or recurses into children.
-	template<bool isJoin>
+	template <bool isJoin>
 	static void wsJoinWrapper(Instance* instance)
 	{
 		PartInstance* part = dynamic_cast<PartInstance*>(instance);
@@ -544,7 +608,7 @@ namespace RBX
 		}
 	}
 
-	template<bool isJoin>
+	template <bool isJoin>
 	static void wrapper2(boost::shared_ptr<Instance> instance)
 	{
 		wrapper<isJoin>(instance.get());
@@ -690,52 +754,54 @@ namespace RBX
 		}
 		switch (event.eventType)
 		{
-		case 12:
-		case 13:
-			raiseDrawChanged();
+			case 12:
+			case 13:
+				raiseDrawChanged();
+				{
+					UserInputBase* userInput = event.userInput;
+					inMouselookMode = false;
+					userInput->setWrapMode(UserInputBase::WRAP_AUTO);
+				}
+				break;
+			case UIEvent::MOUSE_RIGHT_BUTTON_UP:
 			{
 				UserInputBase* userInput = event.userInput;
 				inMouselookMode = false;
 				userInput->setWrapMode(UserInputBase::WRAP_AUTO);
 			}
 			break;
-		case UIEvent::MOUSE_RIGHT_BUTTON_UP: {
-			UserInputBase* userInput = event.userInput;
-			inMouselookMode = false;
-			userInput->setWrapMode(UserInputBase::WRAP_AUTO);
-		}
-		break;
-		case UIEvent::KEY_DOWN:
-			currentCommand->onPeekKeyDown(event);
-			if (!currentCommand->captured())
+			case UIEvent::KEY_DOWN:
+				currentCommand->onPeekKeyDown(event);
+				if (!currentCommand->captured())
+					return GuiResponse::notUsed();
+				setMouseCommand(currentCommand->onKeyDown(event));
+				break;
+			case UIEvent::MOUSE_RIGHT_BUTTON_DOWN:
+			{
+				UserInputBase* userInput = event.userInput;
+				inMouselookMode = true;
+				userInput->setWrapMode(UserInputBase::WRAP_CENTER);
+			}
+			break;
+			case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
+				if (!currentCommand->captured())
+					setMouseCommand(currentCommand->onMouseDown(event));
+				break;
+			case UIEvent::MOUSE_MOVE:
+				if (currentCommand->captured())
+					currentCommand->onMouseMove(event);
+				else
+					currentCommand->onMouseHover(event);
+				break;
+			case UIEvent::MOUSE_DELTA:
+				if (currentCommand->captured())
+					currentCommand->onMouseDelta(event);
+				break;
+			case UIEvent::MOUSE_LEFT_BUTTON_UP:
+				setMouseCommand(currentCommand->onMouseUp(event));
+				break;
+			default:
 				return GuiResponse::notUsed();
-			setMouseCommand(currentCommand->onKeyDown(event));
-			break;
-		case UIEvent::MOUSE_RIGHT_BUTTON_DOWN: {
-			UserInputBase* userInput = event.userInput;
-			inMouselookMode = true;
-			userInput->setWrapMode(UserInputBase::WRAP_CENTER);
-		}
-		break;
-		case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
-			if (!currentCommand->captured())
-				setMouseCommand(currentCommand->onMouseDown(event));
-			break;
-		case UIEvent::MOUSE_MOVE:
-			if (currentCommand->captured())
-				currentCommand->onMouseMove(event);
-			else
-				currentCommand->onMouseHover(event);
-			break;
-		case UIEvent::MOUSE_DELTA:
-			if (currentCommand->captured())
-				currentCommand->onMouseDelta(event);
-			break;
-		case UIEvent::MOUSE_LEFT_BUTTON_UP:
-			setMouseCommand(currentCommand->onMouseUp(event));
-			break;
-		default:
-			return GuiResponse::notUsed();
 		}
 
 		Workspace* t = currentCommand->captured() ? this : NULL;
@@ -789,7 +855,7 @@ namespace RBX
 	}
 
 	// INFERRED: render3dAdorn's `if (sel)` is a direct createService(true) 00581cc0 call (no out-of-line conversion);
-	template<>
+	template <>
 	inline ServiceClient<Selection>::operator Selection*()
 	{
 		return createService(true);
@@ -904,7 +970,7 @@ namespace RBX
 	namespace Stats
 	{
 		// Creates a named float statistics item as a child.
-		template<>
+		template <>
 		Item* Item::createChildItem<float>(const char* name, boost::function0<float> f)
 		{
 			boost::shared_ptr<Instance> item =
@@ -919,7 +985,7 @@ namespace RBX
 		}
 
 		// Creates a named double statistics item as a child.
-		template<>
+		template <>
 		Item* Item::createChildItem<double>(const char* name, boost::function0<double> f)
 		{
 			boost::shared_ptr<Instance> item =
@@ -945,8 +1011,7 @@ namespace RBX
 	double statsFPS(Profiling::CodeProfiler*);
 
 	// Builds the statistics tree of frame rate, CPU, world and physics counters.
-	WorkspaceStatsItem::WorkspaceStatsItem(
-	    const Workspace* workspace, const World* world, const RunService* runService)
+	WorkspaceStatsItem::WorkspaceStatsItem(const Workspace* workspace, const World* world, const RunService* runService)
 	{
 		setName("Workspace");
 		createChildItem<double>("FPS", boost::bind(&statsFPS, workspace->profileWorkspaceStep.get()));
@@ -955,12 +1020,9 @@ namespace RBX
 		createChildItem<double>("Render CPU %", boost::bind(&RunService::getRenderCpuPercent, runService));
 		createChildItem<double>("Ui CPU %", boost::bind(&RunService::getUiCpuPercent, runService));
 		createChildItem<double>("Idle CPU %", boost::bind(&RunService::getIdleCpuPercent, runService));
-		Stats::Item* pDataModelStep =
-		    createBoundChildItem(*workspace->profileWorkspaceStep);
-		Stats::Item* pWorkspaceStep =
-		    pDataModelStep->createBoundChildItem(*workspace->profileWorkspaceStepInner);
-		Stats::Item* pWorldStep =
-		    pWorkspaceStep->createBoundChildItem(*world->profilingWorldStep);
+		Stats::Item* pDataModelStep = createBoundChildItem(*workspace->profileWorkspaceStep);
+		Stats::Item* pWorkspaceStep = pDataModelStep->createBoundChildItem(*workspace->profileWorkspaceStepInner);
+		Stats::Item* pWorldStep = pWorkspaceStep->createBoundChildItem(*world->profilingWorldStep);
 		pWorldStep->createBoundChildItem(*world->profilingAssemblyStep);
 		pWorldStep->createBoundChildItem(*world->profilingUiStep);
 		pWorldStep->createBoundChildItem(*world->profilingBroadphase);
@@ -976,10 +1038,14 @@ namespace RBX
 		w->createChildItem<int>("Joints", boost::bind(&World::getNumJoints, world));
 		w->createChildItem<int>("Contacts", boost::bind(&World::getNumContacts, world));
 		Stats::Item* contacts = createChildItem("Contacts");
-		contacts->createChildItem<int>("CtctStageCtcts", boost::bind(&World::getMetric, world, IWorldStage::NUM_CONTACTSTAGE_CONTACTS));
-		contacts->createChildItem<int>("SteppingCtcts", boost::bind(&World::getMetric, world, IWorldStage::NUM_STEPPING_CONTACTS));
-		contacts->createChildItem<int>("TouchingCtcts", boost::bind(&World::getMetric, world, IWorldStage::NUM_TOUCHING_CONTACTS));
-		contacts->createChildItem<int>("MaxTreeDepth", boost::bind(&World::getMetric, world, IWorldStage::MAX_TREE_DEPTH));
+		contacts->createChildItem<int>(
+		    "CtctStageCtcts", boost::bind(&World::getMetric, world, IWorldStage::NUM_CONTACTSTAGE_CONTACTS));
+		contacts->createChildItem<int>(
+		    "SteppingCtcts", boost::bind(&World::getMetric, world, IWorldStage::NUM_STEPPING_CONTACTS));
+		contacts->createChildItem<int>(
+		    "TouchingCtcts", boost::bind(&World::getMetric, world, IWorldStage::NUM_TOUCHING_CONTACTS));
+		contacts->createChildItem<int>(
+		    "MaxTreeDepth", boost::bind(&World::getMetric, world, IWorldStage::MAX_TREE_DEPTH));
 		contacts->createChildItem<int>("# link(p)", boost::bind(&World::getNumLinkCalls, world));
 		contacts->createChildItem<int>("Hash Nodes Out", boost::bind(&World::getNumHashNodes, world));
 		contacts->createChildItem<int>("Max Bucket Size", boost::bind(&World::getMaxBucketSize, world));

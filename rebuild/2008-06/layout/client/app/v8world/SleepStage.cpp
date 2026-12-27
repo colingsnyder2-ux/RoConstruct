@@ -38,14 +38,14 @@ namespace RBX
 	{
 		switch (metricType)
 		{
-		case NUM_CONTACTSTAGE_CONTACTS:
-			return numContactsInStage;
-		case NUM_STEPPING_CONTACTS:
-			return steppingContacts.size();
-		case NUM_TOUCHING_CONTACTS:
-			return numContactsInKernel;
-		default:
-			return static_cast<IWorldStage*>(getDownstream())->getMetric(metricType);
+			case NUM_CONTACTSTAGE_CONTACTS:
+				return numContactsInStage;
+			case NUM_STEPPING_CONTACTS:
+				return steppingContacts.size();
+			case NUM_TOUCHING_CONTACTS:
+				return numContactsInKernel;
+			default:
+				return static_cast<IWorldStage*>(getDownstream())->getMetric(metricType);
 		}
 	}
 
@@ -97,18 +97,18 @@ namespace RBX
 				{
 					switch (state)
 					{
-					case Sim::SLEEPING:
-						toSleeping.push_back(c);
-						break;
-					case Sim::TOUCHING_SLEEPING:
-						toTouchingSleeping.push_back(c);
-						break;
-					case Sim::STEPPING:
-						toStepping.push_back(c);
-						break;
-					case Sim::TOUCHING:
-						toTouching.push_back(c);
-						break;
+						case Sim::SLEEPING:
+							toSleeping.push_back(c);
+							break;
+						case Sim::TOUCHING_SLEEPING:
+							toTouchingSleeping.push_back(c);
+							break;
+						case Sim::STEPPING:
+							toStepping.push_back(c);
+							break;
+						case Sim::TOUCHING:
+							toTouching.push_back(c);
+							break;
 					}
 				}
 			}
@@ -192,18 +192,18 @@ namespace RBX
 	{
 		switch (state)
 		{
-		case Sim::RECURSIVE_WAKE_PENDING:
-			return &recursiveWakePending;
-		case Sim::WAKE_PENDING:
-			return &wakePending;
-		case Sim::SLEEPING_CHECKING:
-			return &sleepingChecking;
-		case Sim::SLEEPING_DEEPLY:
-			return &sleepingDeeply;
-		case Sim::REMOVED:
-			return &removed;
-		default:
-			return &awake;
+			case Sim::RECURSIVE_WAKE_PENDING:
+				return &recursiveWakePending;
+			case Sim::WAKE_PENDING:
+				return &wakePending;
+			case Sim::SLEEPING_CHECKING:
+				return &sleepingChecking;
+			case Sim::SLEEPING_DEEPLY:
+				return &sleepingDeeply;
+			case Sim::REMOVED:
+				return &removed;
+			default:
+				return &awake;
 		}
 	}
 
@@ -737,13 +737,13 @@ namespace RBX
 
 			switch (state)
 			{
-			case Sim::AWAKE:
-				toWake.push_back(a);
-				break;
+				case Sim::AWAKE:
+					toWake.push_back(a);
+					break;
 
-			case Sim::SLEEPING_DEEPLY:
-				toDeep.push_back(a);
-				break;
+				case Sim::SLEEPING_DEEPLY:
+					toDeep.push_back(a);
+					break;
 			}
 		}
 
@@ -753,16 +753,11 @@ namespace RBX
 		toDeep.resize(0);
 	}
 
-	// +0x1e0, virtual delete through slot 0), steppingJoints +0x1b8 (~_Tree 0064b230), the two IndexArrays +0x1ac /
-	// downstream +0x8 through slot 0).
 	SleepStage::~SleepStage() {}
 }
 
-// the 2008 wake pass and computeAssemblyState (identity: SleepStage unit 0064a550..0064ca5f; callers and
-
 namespace
 {
-	// 2.0f * 0.02f, read by 0064a5f0.
 	inline float sleepTolerance()
 	{
 		return 0.02f;

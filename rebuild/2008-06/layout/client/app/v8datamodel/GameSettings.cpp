@@ -9,12 +9,8 @@ namespace RBX
 
 	// the 2008 item names itself after its class and refuses a second instance.
 
-	// 005bf1f0 (deleting 005bf7e0).
+	// Creates the item on first use and parents it to the GlobalSettings service; the constructor publishes it through sing.
 
-	// 0044bee0 (emitted with the application module that first asks for the item): create the item on first use and
-	// parent it to the GlobalSettings service; the item's constructor publishes itself through sing.
-
-	// Dynamic initializers 007f5560..007f5620, in this order (Functionality 5 = STANDARD).
 	static Reflection::BoundProp<bool, 1> prop_FunnyPhysics(
 	    "FunnyPhysics", "Debug", &GameSettings::funnyPhysics, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::BoundProp<int, 1> prop_ChatHistory(

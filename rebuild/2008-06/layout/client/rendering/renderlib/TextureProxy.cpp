@@ -25,10 +25,10 @@ static void halve1Dimage_ubyte(GLint components, GLuint width, GLuint height, co
 	int jj;
 
 	assert(width == 1 || height == 1); /* must be 1D */
-	assert(width != height);           /* can't be square */
+	assert(width != height); /* can't be square */
 
 	if (height == 1)
-	{                       /* 1 row */
+	{ /* 1 row */
 		assert(width != 1); /* widthxheight can't be 1x1 */
 		halfHeight = 1;
 
@@ -44,10 +44,8 @@ static void halve1Dimage_ubyte(GLint components, GLuint width, GLuint height, co
 			}
 			src += group_size; /* skip to next 2 */
 		}
-		{
-			int padBytes = ysize - (width * group_size);
-			src += padBytes; /* for assertion only */
-		}
+		int padBytes = ysize - (width * group_size);
+		src += padBytes; /* for assertion only */
 	}
 	else if (width == 1)
 	{ /* 1 column */
@@ -113,7 +111,7 @@ static void halveImage_ubyte(GLint components, GLuint width, GLuint height, cons
 			{
 				s[0] = (*(const GLubyte*)t + *(const GLubyte*)(t + group_size) + *(const GLubyte*)(t + ysize) +
 				           *(const GLubyte*)(t + ysize + group_size) + 2) /
-				       4;
+				    4;
 				s++;
 				t += element_size;
 			}
@@ -132,7 +130,7 @@ namespace RBX
 		bool loadTexture(const std::string&, Ogre::Image&);
 		int __fastcall nextPowerOfTwo(int);
 
-// [replaced by TextureProxyRender] 		inline G3D::TextureRef TextureProxy::resolve(G3D::RenderDevice* rd)
+		// [replaced by TextureProxyRender] 		inline G3D::TextureRef TextureProxy::resolve(G3D::RenderDevice* rd)
 
 		// Applies a shading value to a base colour, lightening or darkening it.
 		void TextureProxy::shadePixel(const G3D::Color3uint8& base, G3D::Color3uint8& lighting)
@@ -278,28 +276,28 @@ bool RBX::RenderNew::loadTexture(const Ogre::String& filename, Ogre::Image& imag
 			const char* ext;
 			switch (type)
 			{
-			case 0:
-				ext = "jpg";
-				break;
-			case 1:
-				ext = "bmp";
-				break;
-			case 5:
-				ext = "png";
-				break;
-			case 2:
-				ext = "tga";
-				break;
-			case 4:
-				ext = "ico";
-				break;
-			case 3:
-				ext = "pcx";
-				break;
-			case 6:
-			case 7:
-				ext = "ppm";
-				break;
+				case 0:
+					ext = "jpg";
+					break;
+				case 1:
+					ext = "bmp";
+					break;
+				case 5:
+					ext = "png";
+					break;
+				case 2:
+					ext = "tga";
+					break;
+				case 4:
+					ext = "ico";
+					break;
+				case 3:
+					ext = "pcx";
+					break;
+				case 6:
+				case 7:
+					ext = "ppm";
+					break;
 			}
 			try
 			{
@@ -322,24 +320,24 @@ bool RBX::RenderNew::loadTexture(const Ogre::String& filename, Ogre::Image& imag
 
 namespace RBX
 {
-namespace RenderNew
-{
-	// Every few calls, unloads unused textures outside the content folder and logs usage.
-	void collectUnusedTextures()
+	namespace RenderNew
 	{
-		static int count = 0;
-		if (++count % 32 == 0)
+		// Every few calls, unloads unused textures outside the content folder and logs usage.
+		void collectUnusedTextures()
 		{
-			int before = Ogre::TextureManager::getSingleton().getMemoryUsage();
-			Ogre::StringVector keep;
-			keep.push_back("*\\content\\*");
-			Ogre::releaseUnusedResources(Ogre::TextureManager::getSingleton(), "Texture", keep);
-			int after = Ogre::TextureManager::getSingleton().getMemoryUsage();
-			Ogre::LogManager::getSingleton().logMessage("Tex usage: " + Ogre::StringConverter::toString(before) +
-			                                            " => " + Ogre::StringConverter::toString(after));
+			static int count = 0;
+			if (++count % 32 == 0)
+			{
+				int before = Ogre::TextureManager::getSingleton().getMemoryUsage();
+				Ogre::StringVector keep;
+				keep.push_back("*\\content\\*");
+				Ogre::releaseUnusedResources(Ogre::TextureManager::getSingleton(), "Texture", keep);
+				int after = Ogre::TextureManager::getSingleton().getMemoryUsage();
+				Ogre::LogManager::getSingleton().logMessage("Tex usage: " + Ogre::StringConverter::toString(before) +
+				    " => " + Ogre::StringConverter::toString(after));
+			}
 		}
 	}
-}
 }
 
 // INFERRED: names of the three unit-local helpers below are descriptive (no symbols); bodies from 007b80f0 /
@@ -414,9 +412,7 @@ namespace RBX
 	namespace Render
 	{
 		TextureProxy::TextureProxy(G3D::ReferenceCountedPointer<TextureProxy> root)
-		    : loaded(false),
-		      textureManager(NULL),
-		      root(root)
+		    : loaded(false), textureManager(NULL), root(root)
 		{
 			this->filename = "";
 		}
@@ -491,7 +487,7 @@ namespace RBX
 						}
 						else if ((filename.find("\\Cache\\") != std::string::npos ||
 						             filename.find("\\cache\\") != std::string::npos) &&
-						         floatProperty < 1.0f)
+						    floatProperty < 1.0f)
 						{
 							std::string scaledName = filename + "scaled.png";
 							int size = 100000;
@@ -579,8 +575,7 @@ namespace RBX
 		}
 
 		MegaTextureProxy::MegaTextureProxy(G3D::TextureManager& textureManager, const std::string& filename)
-		    : TextureProxy(textureManager, filename, false),
-		      scalar(0.0f)
+		    : TextureProxy(textureManager, filename, false), scalar(0.0f)
 		{
 		}
 
@@ -655,9 +650,7 @@ namespace RBX
 		}
 
 		TextureProxy::TextureProxy(G3D::ReferenceCountedPointer<TextureProxy> root)
-		    : loaded(false),
-		      textureManager(NULL),
-		      root(root)
+		    : loaded(false), textureManager(NULL), root(root)
 		{
 			this->filename = "";
 		}
@@ -677,12 +670,10 @@ namespace RBX
 		TextureProxy::~TextureProxy() {}
 
 		MegaTextureProxy::MegaTextureProxy(G3D::TextureManager& textureManager, const std::string& filename)
-		    : TextureProxy(textureManager, filename, false),
-		      scalar(0.0f)
+		    : TextureProxy(textureManager, filename, false), scalar(0.0f)
 		{
 		}
 
-		// 0097f3b4 (initialized to "shadetex" at 007f9f80 in RobloxOrig.exe)
 		Ogre::String shadeResourceGroup("shadetex");
 
 		// Loads or generates the texture through Ogre on first use.
@@ -798,8 +789,7 @@ namespace RBX
 									int height = nextPowerOfTwo(image.getHeight());
 									if (width != image.getWidth() || height != image.getHeight())
 									{
-										Ogre::LogManager::getSingleton().logMessage(
-										    "Texture resized (AA): (" +
+										Ogre::LogManager::getSingleton().logMessage("Texture resized (AA): (" +
 										    Ogre::StringConverter::toString(image.getWidth()) + "," +
 										    Ogre::StringConverter::toString(image.getHeight()) + ") -> (" +
 										    Ogre::StringConverter::toString(width) + "," +
@@ -807,7 +797,7 @@ namespace RBX
 										image.resize(width, height, Ogre::Image::FILTER_BILINEAR);
 									}
 								}
-								// Native deliberately calls getWidth twice at 007af654/679.
+								// getWidth is deliberately called twice, as in the original.
 								float widthLimit = 512.0f / image.getWidth();
 								float heightLimit = 512.0f / image.getWidth();
 								float scale = std::min(heightLimit, widthLimit);
@@ -816,8 +806,7 @@ namespace RBX
 								{
 									int width = static_cast<int>(image.getWidth() * scale);
 									int height = static_cast<int>(image.getHeight() * scale);
-									Ogre::LogManager::getSingleton().logMessage(
-									    "Texture resized (limit): (" +
+									Ogre::LogManager::getSingleton().logMessage("Texture resized (limit): (" +
 									    Ogre::StringConverter::toString(image.getWidth()) + "," +
 									    Ogre::StringConverter::toString(image.getHeight()) + ") -> (" +
 									    Ogre::StringConverter::toString(width) + "," +
@@ -838,8 +827,7 @@ namespace RBX
 									// Preserve the observed name access after setNull; no
 									// invented fallback replaces the target's failure path.
 									Ogre::LogManager::getSingleton().logMessage(std::string("RBX failed to load ") +
-									                                            ogreTexture->getName() +
-									                                            " what(): " + error.what());
+									    ogreTexture->getName() + " what(): " + error.what());
 								}
 								collectUnusedTextures();
 							}

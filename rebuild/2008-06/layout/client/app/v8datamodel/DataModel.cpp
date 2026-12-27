@@ -125,7 +125,7 @@ namespace RBX
 	}
 
 	// Numbers: empty text fails, lexical_cast failure (bad_lexical_cast) fails.
-	template<>
+	template <>
 	bool StringConverter<int>::convertToValue(const std::string& text, int& value)
 	{
 		unsigned length = text.size();
@@ -144,7 +144,7 @@ namespace RBX
 	}
 
 	// Floating point text also accepts the INF / -INF / NAN spellings.
-	template<>
+	template <>
 	bool StringConverter<float>::convertToValue(const std::string& text, float& value)
 	{
 		unsigned length = text.size();
@@ -177,7 +177,7 @@ namespace RBX
 	}
 
 	// Parses a double, including the infinity and NaN spellings.
-	template<>
+	template <>
 	bool StringConverter<double>::convertToValue(const std::string& text, double& value)
 	{
 		unsigned length = text.size();
@@ -209,7 +209,7 @@ namespace RBX
 		}
 	}
 
-	template<>
+	template <>
 	bool StringConverter<BrickColor>::convertToValue(const std::string& text, BrickColor& value)
 	{
 		value = BrickColor::parse(text.c_str());
@@ -217,7 +217,7 @@ namespace RBX
 	}
 
 	// Parses two 16-bit integers separated by a comma or semicolon.
-	template<>
+	template <>
 	bool StringConverter<G3D::Vector2int16>::convertToValue(const std::string& text, G3D::Vector2int16& value)
 	{
 		int separator = text.find_first_of(",;", 0, 2);
@@ -232,7 +232,7 @@ namespace RBX
 	}
 
 	// Color3: "#rrggbb", "0xrrggbb" (hex bytes scaled by 1/255), or "r,g,b" / "r;g;b" floats.
-	template<>
+	template <>
 	bool StringConverter<G3D::Color3>::convertToValue(const std::string& text, G3D::Color3& value)
 	{
 		const float scale = 1.0f / 255.0f;
@@ -272,7 +272,7 @@ namespace RBX
 	}
 
 	// Formats a vector as three comma-separated numbers.
-	template<>
+	template <>
 	std::string StringConverter<G3D::Vector3>::convertToString(const G3D::Vector3& value)
 	{
 		std::string result = StringConverter<float>::convertToString(value.x);
@@ -284,7 +284,7 @@ namespace RBX
 	}
 
 	// Parses a vector from three comma or semicolon separated numbers.
-	template<>
+	template <>
 	bool StringConverter<G3D::Vector3>::convertToValue(const std::string& text, G3D::Vector3& value)
 	{
 		int first = text.find_first_of(",;", 0, 2);
@@ -303,14 +303,14 @@ namespace RBX
 		return true;
 	}
 
-	template<>
+	template <>
 	std::string StringConverter<BrickColor>::convertToString(const BrickColor& value)
 	{
 		return value.name();
 	}
 
 	// Formats a colour as three comma-separated numbers.
-	template<>
+	template <>
 	std::string StringConverter<G3D::Color3>::convertToString(const G3D::Color3& value)
 	{
 		char szText[64];
@@ -416,16 +416,16 @@ namespace RBX
 
 		switch (event.newState)
 		{
-		case RS_NORMAL:
-			if (event.oldState == RS_RUNNING)
-				workspace->reset();
-			break;
-		case RS_RUNNING:
-			workspace->start();
-			break;
-		case RS_PAUSED:
-			workspace->stop();
-			break;
+			case RS_NORMAL:
+				if (event.oldState == RS_RUNNING)
+					workspace->reset();
+				break;
+			case RS_RUNNING:
+				workspace->start();
+				break;
+			case RS_PAUSED:
+				workspace->stop();
+				break;
 		}
 	}
 }
@@ -473,7 +473,7 @@ namespace RBX
 			runService->Notifier<RunService, RunTransition>::removeListener(this);
 	}
 
-	template<>
+	template <>
 	const Name& NonFactoryProduct<ServiceProvider, sDataModel>::getClassName() const
 	{
 		return Name::declare<sDataModel>();
@@ -524,9 +524,9 @@ namespace RBX
 		tempMetric = metric;
 
 		workspace->render2d(adorn);
-		GuiRoot::render2dItem(adorn, Network::Players::findLocalPlayer(this)
-		                                 ? static_cast<GuiItem*>(localBackpack.get())
-										 : static_cast<GuiItem*>(starterPackService.get()));
+		GuiRoot::render2dItem(adorn,
+		    Network::Players::findLocalPlayer(this) ? static_cast<GuiItem*>(localBackpack.get())
+		                                            : static_cast<GuiItem*>(starterPackService.get()));
 		guiRoot->render2d(adorn);
 
 		Network::Players* players = create<Network::Players>();
@@ -758,8 +758,8 @@ namespace RBX
 	    &DataModel::setUiMessage, "SetMessage", "message", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_ClearMessage(
 	    &DataModel::clearUiMessage, "ClearMessage", Reflection::FunctionDescriptor::AnyCaller);
-	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_SetMessageBrickCount(&DataModel::setUiMessageBrickCount,
-	    "SetMessageBrickCount", Reflection::FunctionDescriptor::AnyCaller);
+	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_SetMessageBrickCount(
+	    &DataModel::setUiMessageBrickCount, "SetMessageBrickCount", Reflection::FunctionDescriptor::AnyCaller);
 }
 
 boost::shared_ptr<RBX::DataModel> getActiveDataModel()
@@ -845,7 +845,8 @@ namespace RBX
 		if (!response.wasUsed())
 			response = workspace->process(guiEvent);
 
-		if ((event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN && event.eventType <= UIEvent::MOUSE_IDLE) || event.eventType == UIEvent::KEY_DOWN)
+		if ((event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN && event.eventType <= UIEvent::MOUSE_IDLE) ||
+		    event.eventType == UIEvent::KEY_DOWN)
 			Network::Player::onLocalPlayerNotIdle(this);
 
 		guiTarget = response.getTarget();
@@ -860,66 +861,66 @@ namespace RBX
 		Verb* verb = NULL;
 		switch (event.eventType)
 		{
-		case UIEvent::KEY_DOWN:
-			if (event.key > '0' && event.key <= '9')
-			{
-				if (localBackpack->onKey(event.key - '0'))
-					return GuiResponse::used();
-			}
-			else
-			{
-				switch (event.key)
+			case UIEvent::KEY_DOWN:
+				if (event.key > '0' && event.key <= '9')
 				{
-				case SDLK_ESCAPE:
-					runService->setRunState(RS_PAUSED);
-					break;
-				case SDLK_BACKSPACE:
-					if (ModelInstance* character = Network::Players::findLocalCharacter(this))
-						Tool::dropAll(character);
-					break;
-				case ',':
-					verb = workspace->getVerb("CameraPanLeft");
-					break;
-				case 'o':
-					verb = workspace->getVerb("CameraZoomOut");
-					break;
-				case '.':
-					verb = workspace->getVerb("CameraPanRight");
-					break;
-				case SDLK_PAGEUP:
-					verb = workspace->getVerb("CameraTiltDown");
-					break;
-				case SDLK_PAGEDOWN:
-					verb = workspace->getVerb("CameraTiltUp");
-					break;
-				case '=':
-					if (ModelInstance* character = Network::Players::findLocalCharacter(this))
-						Hat::dropAll(character);
-					break;
-				case ']':
-					localBackpack->cycleDown();
-					break;
-				case '[':
-					localBackpack->cycleUp();
-					break;
-				case SDLK_F1:
-					if (event.mod == 0)
-						verb = getVerb("Help");
-					else
-						verb = getVerb("Stats");
-					break;
-				case 'i':
-					verb = workspace->getVerb("CameraZoomIn");
-					break;
+					if (localBackpack->onKey(event.key - '0'))
+						return GuiResponse::used();
 				}
-			}
-			break;
-		case UIEvent::MOUSE_WHEEL_FORWARD:
-			verb = workspace->getVerb("CameraZoomIn");
-			break;
-		case UIEvent::MOUSE_WHEEL_BACKWARD:
-			verb = workspace->getVerb("CameraZoomOut");
-			break;
+				else
+				{
+					switch (event.key)
+					{
+						case SDLK_ESCAPE:
+							runService->setRunState(RS_PAUSED);
+							break;
+						case SDLK_BACKSPACE:
+							if (ModelInstance* character = Network::Players::findLocalCharacter(this))
+								Tool::dropAll(character);
+							break;
+						case ',':
+							verb = workspace->getVerb("CameraPanLeft");
+							break;
+						case 'o':
+							verb = workspace->getVerb("CameraZoomOut");
+							break;
+						case '.':
+							verb = workspace->getVerb("CameraPanRight");
+							break;
+						case SDLK_PAGEUP:
+							verb = workspace->getVerb("CameraTiltDown");
+							break;
+						case SDLK_PAGEDOWN:
+							verb = workspace->getVerb("CameraTiltUp");
+							break;
+						case '=':
+							if (ModelInstance* character = Network::Players::findLocalCharacter(this))
+								Hat::dropAll(character);
+							break;
+						case ']':
+							localBackpack->cycleDown();
+							break;
+						case '[':
+							localBackpack->cycleUp();
+							break;
+						case SDLK_F1:
+							if (event.mod == 0)
+								verb = getVerb("Help");
+							else
+								verb = getVerb("Stats");
+							break;
+						case 'i':
+							verb = workspace->getVerb("CameraZoomIn");
+							break;
+					}
+				}
+				break;
+			case UIEvent::MOUSE_WHEEL_FORWARD:
+				verb = workspace->getVerb("CameraZoomIn");
+				break;
+			case UIEvent::MOUSE_WHEEL_BACKWARD:
+				verb = workspace->getVerb("CameraZoomOut");
+				break;
 		}
 		if (verb && verb->isEnabled())
 		{
@@ -941,22 +942,22 @@ namespace RBX
 	{
 		switch (Network::Players::getGameMode(this))
 		{
-		case 3:
-		case 4:
-			region = Region2::getInfinite();
-			break;
-		case 0:
-			if (this)
-			{
-				if (Network::Players* players = find<Network::Players>())
-					players->buildClientRegion(region);
-			}
-			break;
-		case 1:
-		case 2:
-			if (Network::Player* player = Network::Players::findLocalPlayer(this))
-				player->buildClientRegion(region);
-			break;
+			case 3:
+			case 4:
+				region = Region2::getInfinite();
+				break;
+			case 0:
+				if (this)
+				{
+					if (Network::Players* players = find<Network::Players>())
+						players->buildClientRegion(region);
+				}
+				break;
+			case 1:
+			case 2:
+				if (Network::Player* player = Network::Players::findLocalPlayer(this))
+					player->buildClientRegion(region);
+				break;
 		}
 	}
 
@@ -979,15 +980,15 @@ namespace RBX
 		bool simulate = false;
 		switch (mode)
 		{
-		case 0:
-		case 3:
-		case 4:
-			simulate = runService->getRunState() == RS_RUNNING;
-			break;
-		case 1:
-		case 2:
-			simulate = distributedPhysics;
-			break;
+			case 0:
+			case 3:
+			case 4:
+				simulate = runService->getRunState() == RS_RUNNING;
+				break;
+			case 1:
+			case 2:
+				simulate = distributedPhysics;
+				break;
 		}
 		Region2 state(Region2::getInfinite());
 		if (distributedPhysics)
@@ -1038,7 +1039,7 @@ namespace RBX
 	}
 
 	class PhysicsService;
-	template<>
+	template <>
 	PhysicsService* ServiceProvider::create<PhysicsService>() const;
 
 	// Parents the core objects and creates the standard services.
@@ -1069,10 +1070,10 @@ namespace RBX
 				processEvent(event);
 			switch (runService->getRunState()) // INFERRED: switch form gives the mov/sub 1/je shape
 			{
-			case RS_RUNNING:
-				break;
-			default:
-				workspace->Notifier<Workspace, DrawChanged>::raise(DrawChanged());
+				case RS_RUNNING:
+					break;
+				default:
+					workspace->Notifier<Workspace, DrawChanged>::raise(DrawChanged());
 			}
 		}
 	}

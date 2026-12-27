@@ -19,16 +19,18 @@ namespace RBX
 
 	char sGroupDragTool[] = "GroupDragTool";
 
-	template<>
+	template <>
 	struct NativeToolText<GroupDragTool>
 	{
-		static const char* get() { return sGroupDragTool; }
+		static const char* get()
+		{
+			return sGroupDragTool;
+		}
 	};
 
 	GroupDragTool::GroupDragTool(PartInstance* mousePart, const G3D::Vector3&,
 	    const std::vector<boost::weak_ptr<PartInstance> >& partArray, Workspace* workspace)
-	    : Named<MouseCommand, sGroupDragTool>(workspace),
-	      dragging(false)
+	    : Named<MouseCommand, sGroupDragTool>(workspace), dragging(false)
 	{
 		megaDragger.reset(new MegaDragger(mousePart, partArray, static_cast<RootInstance*>(workspace)));
 	}
@@ -47,12 +49,12 @@ namespace RBX
 		{
 			switch (uiEvent.key)
 			{
-			case SDLK_r:
-				megaDragger->safeRotate(Math::matrixRotateY());
-				break;
-			case SDLK_t:
-				megaDragger->safeRotate(Math::matrixTiltZ());
-				break;
+				case SDLK_r:
+					megaDragger->safeRotate(Math::matrixRotateY());
+					break;
+				case SDLK_t:
+					megaDragger->safeRotate(Math::matrixTiltZ());
+					break;
 			}
 			return this;
 		}
@@ -115,7 +117,7 @@ namespace RBX
 		return NULL;
 	}
 
-	template<>
+	template <>
 	const Name& Named<MouseCommand, sGroupDragTool>::getName() const
 	{
 		return NativeToolName<GroupDragTool>::get();
@@ -161,19 +163,19 @@ namespace RBX
 
 	char sPartDragTool[] = "PartDragTool";
 
-	template<>
+	template <>
 	struct NativeToolText<PartDragTool>
 	{
-		static const char* get() { return sPartDragTool; }
+		static const char* get()
+		{
+			return sPartDragTool;
+		}
 	};
 
 	// Sets up a single-part drag with a surface-snapping dragger and an optional decal.
 	PartDragTool::PartDragTool(
 	    PartInstance* part, const G3D::Vector3& point, Workspace* workspace, boost::shared_ptr<Instance> decal)
-	    : Named<MouseCommand, sPartDragTool>(workspace),
-	      dragDecal(decal),
-	      dragging(false),
-	      hitWorld(point)
+	    : Named<MouseCommand, sPartDragTool>(workspace), dragDecal(decal), dragging(false), hitWorld(point)
 	{
 		runDragger.reset(new RunDragger);
 		std::vector<PVInstance*> items;
@@ -210,7 +212,7 @@ namespace RBX
 			onMouseIdle(uiEvent);
 	}
 
-	template<>
+	template <>
 	const Name& Named<MouseCommand, sPartDragTool>::getName() const
 	{
 		return NativeToolName<PartDragTool>::get();
@@ -249,13 +251,13 @@ namespace RBX
 			{
 				switch (uiEvent.key)
 				{
-				case SDLK_r:
-					runDragger->rotatePart(megaDragger->getMousePart().lock().get());
-					break;
-				case SDLK_t:
-					runDragger->tiltPart(
-					    megaDragger->getMousePart().lock().get(), workspace->getCamera()->getCameraCoordinateFrame());
-					break;
+					case SDLK_r:
+						runDragger->rotatePart(megaDragger->getMousePart().lock().get());
+						break;
+					case SDLK_t:
+						runDragger->tiltPart(megaDragger->getMousePart().lock().get(),
+						    workspace->getCamera()->getCameraCoordinateFrame());
+						break;
 				}
 			}
 			return this;

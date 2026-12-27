@@ -36,31 +36,24 @@ using namespace RBX::Network;
 
 static const Security::Permissions kAdministrator2008 = static_cast<Security::Permissions>(3);
 
-static Reflection::BoundFuncDesc<Player, void(bool), 1> loadCharacterFunction(&Player::loadCharacter, "LoadCharacter",
-    "inGame", true,
-    Reflection::FunctionDescriptor::AnyCaller);
-static Reflection::BoundFuncDesc<Player, void(void), 0> removeCharacterFunction(&Player::removeCharacter,
-    "RemoveCharacter",
-    Reflection::FunctionDescriptor::AnyCaller);
-static Reflection::BoundFuncDesc<Player, void(bool), 1> func_SetUnder13(&Player::setUnder13, "SetUnder13", "value",
-    Reflection::FunctionDescriptor::AnyCaller);
-static Reflection::BoundFuncDesc<Player, void(bool), 1> func_SetSuperSafeChat(&Player::setSuperSafeChat,
-    "SetSuperSafeChat", "value",
-    Reflection::FunctionDescriptor::AnyCaller);
-static Reflection::RefPropDescriptor<Player, ModelInstance> prop_Character("Character", "Data", &Player::getCharacter,
-    &Player::setCharacter,
-    Reflection::PropertyDescriptor::STANDARD);
+static Reflection::BoundFuncDesc<Player, void(bool), 1> loadCharacterFunction(
+    &Player::loadCharacter, "LoadCharacter", "inGame", true, Reflection::FunctionDescriptor::AnyCaller);
+static Reflection::BoundFuncDesc<Player, void(void), 0> removeCharacterFunction(
+    &Player::removeCharacter, "RemoveCharacter", Reflection::FunctionDescriptor::AnyCaller);
+static Reflection::BoundFuncDesc<Player, void(bool), 1> func_SetUnder13(
+    &Player::setUnder13, "SetUnder13", "value", Reflection::FunctionDescriptor::AnyCaller);
+static Reflection::BoundFuncDesc<Player, void(bool), 1> func_SetSuperSafeChat(
+    &Player::setSuperSafeChat, "SetSuperSafeChat", "value", Reflection::FunctionDescriptor::AnyCaller);
+static Reflection::RefPropDescriptor<Player, ModelInstance> prop_Character(
+    "Character", "Data", &Player::getCharacter, &Player::setCharacter, Reflection::PropertyDescriptor::STANDARD);
 static Reflection::PropDescriptor<Player, std::string> prop_characterAppearance("CharacterAppearance", "Data",
-    &Player::getCharacterAppearance, &Player::setCharacterAppearance,
-    Reflection::PropertyDescriptor::STANDARD);
-static Reflection::PropDescriptor<Player, int> prop_userId("userId", "Data", &Player::getUserID, &Player::setUserID,
-    Reflection::PropertyDescriptor::STANDARD);
-static Reflection::PropDescriptor<Player, BrickColor> prop_teamColor("TeamColor", "Team", &Player::getTeamColor,
-    &Player::setTeamColor,
-    Reflection::PropertyDescriptor::STANDARD);
-static Reflection::PropDescriptor<Player, bool> prop_neutral("Neutral", "Team", &Player::getNeutral,
-    &Player::setNeutral,
-    Reflection::PropertyDescriptor::STANDARD);
+    &Player::getCharacterAppearance, &Player::setCharacterAppearance, Reflection::PropertyDescriptor::STANDARD);
+static Reflection::PropDescriptor<Player, int> prop_userId(
+    "userId", "Data", &Player::getUserID, &Player::setUserID, Reflection::PropertyDescriptor::STANDARD);
+static Reflection::PropDescriptor<Player, BrickColor> prop_teamColor(
+    "TeamColor", "Team", &Player::getTeamColor, &Player::setTeamColor, Reflection::PropertyDescriptor::STANDARD);
+static Reflection::PropDescriptor<Player, bool> prop_neutral(
+    "Neutral", "Team", &Player::getNeutral, &Player::setNeutral, Reflection::PropertyDescriptor::STANDARD);
 static Reflection::SignalDesc<Player, void(float)> event_Idled("Idled", "time");
 
 namespace RBX
@@ -142,10 +135,8 @@ namespace RBX
 				    MESSAGE_WARNING, "Unable to post abuse report to %s. %s", abuseUrl.c_str(), e.what());
 			}
 
-			{
-				boost::mutex::scoped_lock lock(_data->requestSync);
-				_data->queue.pop();
-			}
+			boost::mutex::scoped_lock lock(_data->requestSync);
+			_data->queue.pop();
 
 			return worker_thread::more;
 		}
@@ -276,19 +267,19 @@ namespace RBX
 		{
 			switch (identity)
 			{
-			case Anonymous:
-			case GameScript:
-				return permission == None;
-			case LocalGUI:
-			case CmdLine:
-				return permission == None || permission == Administrator;
-			case Replicator:
-				return permission == None || permission == kPermission3;
-			case TrustedCOM:
-			case TrustedWebService:
-				return true;
-			default:
-				return false;
+				case Anonymous:
+				case GameScript:
+					return permission == None;
+				case LocalGUI:
+				case CmdLine:
+					return permission == None || permission == Administrator;
+				case Replicator:
+					return permission == None || permission == kPermission3;
+				case TrustedCOM:
+				case TrustedWebService:
+					return true;
+				default:
+					return false;
 			}
 		}
 	}
@@ -335,7 +326,8 @@ void RBX::Network::Player::loadCharacterAppearance(bool blocking)
 		{
 			for (size_t i = 0; i < strings.size(); ++i)
 				ServiceProvider::create<ContentProvider>(this)->load(ContentId(strings[i]),
-				    boost::bind(&onAppearanceLoaded, character, shared_from(ServiceProvider::find<RunService>(this)), _1, _2));
+				    boost::bind(
+				        &onAppearanceLoaded, character, shared_from(ServiceProvider::find<RunService>(this)), _1, _2));
 		}
 	}
 }
@@ -349,37 +341,33 @@ namespace RBX
 }
 Reflection::BoundProp<bool, 1> Player::prop_Under13(
     "Under13", "Data", &Player::under13, Reflection::PropertyDescriptor::STREAMING);
-Reflection::BoundProp<bool, 1> Player::prop_SuperSafeChat("SuperSafeChat", "Data", &Player::superSafeChat,
-    Reflection::PropertyDescriptor::STREAMING);
-Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerRequestLow("ServerRequestLow", "DPHYS",
-    &Player::serverRequestLow,
-    Reflection::PropertyDescriptor::STREAMING);
-Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerRequestHigh("ServerRequestHigh", "DPHYS",
-    &Player::serverRequestHigh,
-    Reflection::PropertyDescriptor::STREAMING);
-Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerDemandLow("ServerDemandLow", "DPHYS",
-    &Player::serverDemandLow,
-    Reflection::PropertyDescriptor::STREAMING);
-Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerDemandHigh("ServerDemandHigh", "DPHYS",
-    &Player::serverDemandHigh,
-    Reflection::PropertyDescriptor::STREAMING);
-Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ClientSimulateLow("ClientSimulateLow", "DPHYS",
-    &Player::clientSimulateLow,
-    Reflection::PropertyDescriptor::STREAMING);
-Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ClientSimulateHigh("ClientSimulateHigh", "DPHYS",
-    &Player::clientSimulateHigh,
-    Reflection::PropertyDescriptor::STREAMING);
+Reflection::BoundProp<bool, 1> Player::prop_SuperSafeChat(
+    "SuperSafeChat", "Data", &Player::superSafeChat, Reflection::PropertyDescriptor::STREAMING);
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerRequestLow(
+    "ServerRequestLow", "DPHYS", &Player::serverRequestLow, Reflection::PropertyDescriptor::STREAMING);
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerRequestHigh(
+    "ServerRequestHigh", "DPHYS", &Player::serverRequestHigh, Reflection::PropertyDescriptor::STREAMING);
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerDemandLow(
+    "ServerDemandLow", "DPHYS", &Player::serverDemandLow, Reflection::PropertyDescriptor::STREAMING);
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ServerDemandHigh(
+    "ServerDemandHigh", "DPHYS", &Player::serverDemandHigh, Reflection::PropertyDescriptor::STREAMING);
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ClientSimulateLow(
+    "ClientSimulateLow", "DPHYS", &Player::clientSimulateLow, Reflection::PropertyDescriptor::STREAMING);
+Reflection::BoundProp<G3D::Vector2int16, 1> Player::prop_ClientSimulateHigh(
+    "ClientSimulateHigh", "DPHYS", &Player::clientSimulateHigh, Reflection::PropertyDescriptor::STREAMING);
 Reflection::SignalDesc<Player, void(std::string, boost::shared_ptr<Instance>)> Player::event_Chatted(
     "Chatted", "message", "recipient");
-namespace RBX {
-namespace Network {
+namespace RBX
+{
+	namespace Network
+	{
 		struct PlayerIdleBox
-				{
-					G3D::Vector2 low;
-					G3D::Vector2 high;
+		{
+			G3D::Vector2 low;
+			G3D::Vector2 high;
 
-					PlayerIdleBox(const G3D::Vector2& l, const G3D::Vector2& h) : low(l), high(h) {}
-				};
+			PlayerIdleBox(const G3D::Vector2& l, const G3D::Vector2& h) : low(l), high(h) {}
+		};
 
 		// Creates a player with default properties; needs administrator permission.
 		Player::Player()
@@ -581,8 +569,8 @@ namespace Network {
 
 		G3D::Vector4 Player::getClientSimulateRegion() const
 		{
-			return G3D::Vector4((float)clientSimulateLow.x, (float)clientSimulateLow.y,
-			    (float)clientSimulateHigh.x, (float)clientSimulateHigh.y);
+			return G3D::Vector4((float)clientSimulateLow.x, (float)clientSimulateLow.y, (float)clientSimulateHigh.x,
+			    (float)clientSimulateHigh.y);
 		}
 
 		// Writes a (low x, low y, high x, high y) region into a pair of replicated properties.

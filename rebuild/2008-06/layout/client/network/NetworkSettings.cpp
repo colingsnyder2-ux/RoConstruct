@@ -9,8 +9,6 @@ namespace RBX
 
 	// the 2008 item names itself after its class and refuses a second instance.
 
-	// 004a9d00 (deleting 004aa880).
-
 	Reflection::EnumDesc<NetworkSettings::PhysicsSendMethod>::EnumDesc()
 	    : EnumDescriptor("PhysicsSendMethod", typeid(NetworkSettings::PhysicsSendMethod))
 	{
@@ -25,7 +23,6 @@ namespace RBX
 		addPair(NetworkSettings::Interpolation, "Interpolation");
 	}
 
-	// Dynamic initializers 007f1df0..007f2140, in this order (Functionality 5 = STANDARD).
 	static Reflection::BoundProp<bool, 1> prop_PrintInstances(
 	    "PrintInstances", "Diagnostics", &NetworkSettings::printInstances, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::BoundProp<bool, 1> prop_PrintProperties(

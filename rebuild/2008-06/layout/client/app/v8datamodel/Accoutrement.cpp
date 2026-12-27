@@ -13,7 +13,7 @@ namespace RBX
 	const char sAccoutrement[] = "Accoutrement";
 	const char sHat[] = "Hat";
 
-	template<>
+	template <>
 	Reflection::ClassDescriptor& Reflection::Described<Accoutrement, sAccoutrement,
 	    FactoryProduct<Accoutrement, Instance, sAccoutrement> >::classDescriptor()
 	{
@@ -21,15 +21,15 @@ namespace RBX
 		return descriptor;
 	}
 
-	template<>
-	Reflection::ClassDescriptor& Reflection::Described<Hat, sHat,
-	    FactoryProduct<Hat, Accoutrement, sHat> >::classDescriptor()
+	template <>
+	Reflection::ClassDescriptor&
+	Reflection::Described<Hat, sHat, FactoryProduct<Hat, Accoutrement, sHat> >::classDescriptor()
 	{
 		static Reflection::ClassDescriptor descriptor(Accoutrement::classDescriptor(), sHat);
 		return descriptor;
 	}
 
-	// Property descriptors (static initializers 007f4fb0..007f5190).
+	// Property descriptors.
 	Reflection::PropDescriptor<Accoutrement, G3D::CoordinateFrame> prop_AttachmentPoint("AttachmentPoint", "Appearance",
 	    &Accoutrement::getAttachmentPoint, &Accoutrement::setAttachmentPoint,
 	    Reflection::PropertyDescriptor::STREAMING);
@@ -115,8 +115,6 @@ namespace RBX
 		}
 	}
 
-	// walk one state per pass toward desiredState (backendAccoutrementState +0x154), the inlined
-	// setBackendAccoutrementState raising prop_BackendAccoutrementState (00976ccc) through 0040db00. serviceProvider is
 	void Accoutrement::setDesiredState(AccoutrementState desiredState, const ServiceProvider* serviceProvider)
 	{
 		do
@@ -125,20 +123,20 @@ namespace RBX
 			{
 				switch (backendAccoutrementState)
 				{
-				case IN_CHARACTER:
-					upTo_Equipped();
-					break;
-				case IN_WORKSPACE:
-					upTo_InCharacter();
-					break;
-				case HAS_HANDLE:
-					upTo_InWorkspace();
-					break;
-				case NOTHING:
-					connectTouchEvent();
-					break;
-				default:
-					break;
+					case IN_CHARACTER:
+						upTo_Equipped();
+						break;
+					case IN_WORKSPACE:
+						upTo_InCharacter();
+						break;
+					case HAS_HANDLE:
+						upTo_InWorkspace();
+						break;
+					case NOTHING:
+						connectTouchEvent();
+						break;
+					default:
+						break;
 				}
 				setBackendAccoutrementState(backendAccoutrementState + HAS_HANDLE);
 			}
@@ -146,20 +144,20 @@ namespace RBX
 			{
 				switch (backendAccoutrementState)
 				{
-				case EQUIPPED:
-					downFrom_Equipped();
-					break;
-				case IN_CHARACTER:
-					downFrom_InCharacter();
-					break;
-				case IN_WORKSPACE:
-					downFrom_InWorkspace();
-					break;
-				case HAS_HANDLE:
-					downFrom_HasHandle();
-					break;
-				default:
-					break;
+					case EQUIPPED:
+						downFrom_Equipped();
+						break;
+					case IN_CHARACTER:
+						downFrom_InCharacter();
+						break;
+					case IN_WORKSPACE:
+						downFrom_InWorkspace();
+						break;
+					case HAS_HANDLE:
+						downFrom_HasHandle();
+						break;
+					default:
+						break;
 				}
 				setBackendAccoutrementState(backendAccoutrementState - HAS_HANDLE);
 			}
@@ -303,21 +301,17 @@ namespace RBX
 		Instance::readProperty(propertyElement, binder);
 	}
 
-	// findFirstChildByName 00557950 ("Handle" 00834a28), dynamic_cast Instance -> PartInstance
 	const PartInstance* Accoutrement::getHandleConst() const
 	{
 		return dynamic_cast<PartInstance*>(findFirstChildByName("Handle"));
 	}
 
-	// @005b0b70 (ILocation this): PartInstance::getCoordinateFrame 00598cb0, CoordinateFrame() 004782d0
 	const G3D::CoordinateFrame Accoutrement::getLocation() const
 	{
 		const PartInstance* handle = getHandleConst();
 		return handle ? handle->getCoordinateFrame() : G3D::CoordinateFrame();
 	}
 
-	// CoordinateFrame != 004765e0, find<Workspace> 00491e50, raiseDrawChanged (Notifier raise 00576940
-	// at Workspace +0x344), raisePropertyChanged 0040db00 (prop_AttachmentPoint 00976d20), weld (+0x134) setC1 005e44c0
 	void Accoutrement::setAttachmentPoint(const G3D::CoordinateFrame& value)
 	{
 		if (value != attachmentPoint)
@@ -348,7 +342,7 @@ namespace RBX
 		setAttachmentPoint(c);
 	}
 
-	// @005b28d0 (copies as in setAttachmentRight; the x87 order needs both copies of the first cross product)
+	// The x87 order needs both copies of the first cross product.
 	void Accoutrement::setAttachmentUp(const G3D::Vector3& v)
 	{
 		G3D::CoordinateFrame c = attachmentPoint;
@@ -369,7 +363,7 @@ namespace RBX
 		setAttachmentPoint(c);
 	}
 
-	// @005b2a40 (copies of the direction and the old column are needed for the x87 order the bytes show)
+	// The copies of the direction and the old column are needed for the x87 order.
 	void Accoutrement::setAttachmentRight(const G3D::Vector3& v)
 	{
 		G3D::CoordinateFrame c = attachmentPoint;
@@ -390,8 +384,6 @@ namespace RBX
 		setAttachmentPoint(c);
 	}
 
-	// writeUnlocked 00976cad; new(0x28) XmlElement(tag_External 00975358, InstanceHandle(this) 00594e00)
-	// 00417510; Instance::write 00558c50
 	XmlElement* Accoutrement::write()
 	{
 		if (!writeUnlocked)
@@ -400,8 +392,7 @@ namespace RBX
 			return Instance::write();
 	}
 
-	// Inlined into updateDesiredState 005b10a0: Humanoid::modelIsCharacter 005d9a20, Humanoid::getTorso 005d8b10
-	// (neg/sbb/and 4: EQUIPPED with a torso, else NOTHING); IN_WORKSPACE when the parent is no character.
+	// EQUIPPED with a torso, else NOTHING; IN_WORKSPACE when the parent is no character.
 	Accoutrement::AccoutrementState Accoutrement::computeDesiredState(Instance* testParent)
 	{
 		Humanoid* humanoid = Humanoid::modelIsCharacter(testParent);
@@ -412,8 +403,6 @@ namespace RBX
 		return EQUIPPED;
 	}
 
-	// Inlined into updateDesiredState 005b10a0: getHandleConst 005b08a0, Workspace::contextInWorkspace 005a33d0,
-	// then the parent (+0x104).
 	Accoutrement::AccoutrementState Accoutrement::computeDesiredState()
 	{
 		if (!getHandleConst())
@@ -423,14 +412,11 @@ namespace RBX
 		return computeDesiredState(getParent());
 	}
 
-	// getHandleConst, Workspace::contextInWorkspace 005a33d0, Humanoid::modelIsCharacter 005d9a20,
-	// Humanoid::getTorso 005d8b10, findServiceProvider 004898d0, setDesiredState 005b2510
 	void Accoutrement::updateDesiredState()
 	{
 		setDesiredState(computeDesiredState(), ServiceProvider::findServiceProvider(this));
 	}
 
-	// findServiceProvider(oldParent / newParent), backendProcessing 00495eb0, Instance::onAncestorChanged 0055acc0
 	void Accoutrement::onAncestorChanged(const AncestorChanged& event)
 	{
 		const ServiceProvider* oldProvider = ServiceProvider::findServiceProvider(event.oldParent);
@@ -461,13 +447,13 @@ namespace RBX
 		    getParent(), boost::bind(&Accoutrement::onEvent_RemovedBackend, this, _1), 10);
 	}
 
-// INFERRED: compiler-generated adjustor{68} thunk for a secondary base; emitted by defining ~Accoutrement out of line (assumes the header declares it virtual).
+	// INFERRED: compiler-generated adjustor{68} thunk for a secondary base; emitted by defining ~Accoutrement out of line (assumes the header declares it virtual).
 
-// INFERRED: adjustor{196} thunk for a secondary base; emitted by defining the virtual ~Accoutrement out of line (assumes the header declares it).
+	// INFERRED: adjustor{196} thunk for a secondary base; emitted by defining the virtual ~Accoutrement out of line (assumes the header declares it).
 
-// INFERRED: adjustor{16} thunk for a secondary base, emitted by the out-of-line ~Accoutrement.
+	// INFERRED: adjustor{16} thunk for a secondary base, emitted by the out-of-line ~Accoutrement.
 
-// INFERRED: getActiveDocDataModel (name for 004306c0 chosen from the function's behavior)
+	// INFERRED: getActiveDocDataModel (name for 004306c0 chosen from the function's behavior)
 }
 
 extern boost::shared_ptr<RBX::DataModel> activeDocDataModel;

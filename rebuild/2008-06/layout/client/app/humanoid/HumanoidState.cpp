@@ -6,10 +6,10 @@
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
 #include "v8datamodel/GeometryService.h" // getPartsTouchingExtents 0062db60 (00644a30)
-#include "AppDraw/Draw.h"                // Draw::selectionBox(const Part&, Adorn*, const Color4&) 00676e00
-#include "AppDraw/DrawAdorn.h"           // DrawAdorn::cylinder 006773f0 (findClimbable 00644c80)
+#include "AppDraw/Draw.h" // Draw::selectionBox(const Part&, Adorn*, const Color4&) 00676e00
+#include "AppDraw/DrawAdorn.h" // DrawAdorn::cylinder 006773f0 (findClimbable 00644c80)
 #define NATIVE_HUMANOID2008_DONOR_CONNECTOR
-// The state factories 00643660 / 00643280 construct every leaf state (constructors out of line in their own units).
+// The state factories construct every leaf state (constructors are out of line in their own units).
 #include "humanoid/HumanoidStates2.h"
 #define NATIVE_SIMJOB_PENDING // RunningNoPhysics / StrafingNoPhysics (humanoid/HumanoidStates3.h, v8world/SimJob.h)
 #include "humanoid/HumanoidStates3.h"
@@ -23,14 +23,8 @@ namespace RBX
 {
 	namespace HUMAN
 	{
-		// 00643e00: setJump 005dc270(false), setStrafe 005dc230(false) (bit 4 of +0x1e8), setLimbFlag(false).
 		HumanoidState::HumanoidState(Humanoid* humanoid)
-		    : humanoid(humanoid),
-		      value0c(0.0f),
-		      flag10(false),
-		      flag11(false),
-		      speed38(0.0f),
-		      speed3c(0.0f)
+		    : humanoid(humanoid), value0c(0.0f), flag10(false), flag11(false), speed38(0.0f), speed3c(0.0f)
 		{
 			humanoid->setJump(false);
 			humanoid->setStrafe(false);
@@ -42,7 +36,6 @@ namespace RBX
 			setLimbFlag(false);
 		}
 
-		// 00793d50 (identical-code-folded getter)
 		Humanoid* HumanoidState::getHumanoid() const
 		{
 			return humanoid;
@@ -68,7 +61,7 @@ namespace RBX
 			return velocity;
 		}
 
-		// 00643bc0 (Primitive::setCanSleep 005e75e0 stores the inverted flag at +0xab)
+		// Primitive::setCanSleep stores the inverted flag.
 		void HumanoidState::setLegsFlag(bool value)
 		{
 			if (humanoid->getLeftLegPrimitive())
@@ -85,7 +78,7 @@ namespace RBX
 			}
 		}
 
-		// 00643c20 (Primitive::setCanSleep 005e75e0 stores the inverted flag at +0xab)
+		// Primitive::setCanSleep stores the inverted flag.
 		void HumanoidState::setArmsFlag(bool value)
 		{
 			if (humanoid->getLeftArmPrimitive())
@@ -102,7 +95,7 @@ namespace RBX
 			}
 		}
 
-		// 00643c80 (Primitive::setCanSleep 005e75e0 stores the inverted flag at +0xab)
+		// Primitive::setCanSleep stores the inverted flag.
 		void HumanoidState::setTorsoHeadFlag(bool value)
 		{
 			if (humanoid->getTorsoPrimitive())
@@ -190,32 +183,32 @@ namespace RBX
 		{
 			switch (stateType)
 			{
-			case 0:
-				return new FallingDown(humanoid); // 0xa0, 00666e30
-			case 1:
-				return new GettingUp(humanoid); // 0xa8, 00667e20
-			case 2:
-				return new Jumping(humanoid); // 0xa8, 00667c40
-			case 3:
-				return new Freefall(humanoid); // 0xc0, 00667810
-			case 4:
-				return new Flying(humanoid); // 0xa8, 006674b0
-			case 5:
-				return new Landed(humanoid); // 0xcc, 00643550
-			case 6:
-				return new Running(humanoid); // 0xcc, 00666ac0
-			case 7:
-				return new RunningNoPhysics(humanoid); // 0x114, 00667370
-			case 8:
-				return new StrafingNoPhysics(humanoid); // 0x114, 00667210
-			case 9:
-				return new Climbing(humanoid); // 0xcc, 006435a0
-			case 10:
-				return new Seated(humanoid); // 0xa0, 00667010
-			case 11:
-				return new Dead(humanoid); // 0xa0, 00666d30
-			default:
-				return new Running(humanoid); // 0xcc, 00666ac0
+				case 0:
+					return new FallingDown(humanoid); // 0xa0, 00666e30
+				case 1:
+					return new GettingUp(humanoid); // 0xa8, 00667e20
+				case 2:
+					return new Jumping(humanoid); // 0xa8, 00667c40
+				case 3:
+					return new Freefall(humanoid); // 0xc0, 00667810
+				case 4:
+					return new Flying(humanoid); // 0xa8, 006674b0
+				case 5:
+					return new Landed(humanoid); // 0xcc, 00643550
+				case 6:
+					return new Running(humanoid); // 0xcc, 00666ac0
+				case 7:
+					return new RunningNoPhysics(humanoid); // 0x114, 00667370
+				case 8:
+					return new StrafingNoPhysics(humanoid); // 0x114, 00667210
+				case 9:
+					return new Climbing(humanoid); // 0xcc, 006435a0
+				case 10:
+					return new Seated(humanoid); // 0xa0, 00667010
+				case 11:
+					return new Dead(humanoid); // 0xa0, 00666d30
+				default:
+					return new Running(humanoid); // 0xcc, 00666ac0
 			}
 		}
 
@@ -498,59 +491,61 @@ namespace RBX
 				if (floorPart)
 				{
 					Draw::selectionBox(floorPart->getPart(), adorn, G3D::Color4(G3D::Color3::white(), 1.0f));
-					DrawAdorn::cylinder(adorn, G3D::CoordinateFrame(floorTouchInWorld), 1, 0.2f, 1.0f, G3D::Color3::white());
+					DrawAdorn::cylinder(
+					    adorn, G3D::CoordinateFrame(floorTouchInWorld), 1, 0.2f, 1.0f, G3D::Color3::white());
 				}
 
 				if (humanoid->getHead())
 				{
-					adorn->drawFont2D(getName().toString(), G3D::Vector2(100.0f, 100.0f), 48.0f, G3D::Color4(G3D::Color3::white(), 1.0f),
-					    G3D::Color4(G3D::Color3::black(), 1.0f), Adorn::XALIGN_LEFT, Adorn::YALIGN_BOTTOM, Adorn::PROPORTIONAL_SPACING);
+					adorn->drawFont2D(getName().toString(), G3D::Vector2(100.0f, 100.0f), 48.0f,
+					    G3D::Color4(G3D::Color3::white(), 1.0f), G3D::Color4(G3D::Color3::black(), 1.0f),
+					    Adorn::XALIGN_LEFT, Adorn::YALIGN_BOTTOM, Adorn::PROPORTIONAL_SPACING);
 				}
 			}
 		}
 
-	// Evaluates whether the condition for a given transition event is currently true.
-	bool HumanoidState::canTransition(int event)
-	{
-		switch (event)
+		// Evaluates whether the condition for a given transition event is currently true.
+		bool HumanoidState::canTransition(int event)
 		{
-		case 0:
-			return humanoid->imDead;
-		case 1:
-			return humanoid->getJump();
-		case 4:
-			return humanoid->getSit();
-		case 5:
-			return !humanoid->getSit();
-		case 6:
-			return tipped();
-		case 7:
-			return upright();
-		case 8:
-			return floorFound;
-		case 9:
-			return !floorFound;
-		case 2:
-			return humanoid->getStrafe();
-		case 3:
-			return !humanoid->getStrafe();
-		case 11:
-			return floorPart.get() != NULL;
-		case 10:
-			return floorPart.get() == NULL;
-		case 12:
-			return onFloorStep();
-		case 13:
-			return !onFloorStep();
-		case 15:
-			return value0c <= 0.0f;
-		case 14:
-			return flag11;
-		case 16:
-			return hasCharacterPart();
-		default:
-			return false;
+			switch (event)
+			{
+				case 0:
+					return humanoid->imDead;
+				case 1:
+					return humanoid->getJump();
+				case 4:
+					return humanoid->getSit();
+				case 5:
+					return !humanoid->getSit();
+				case 6:
+					return tipped();
+				case 7:
+					return upright();
+				case 8:
+					return floorFound;
+				case 9:
+					return !floorFound;
+				case 2:
+					return humanoid->getStrafe();
+				case 3:
+					return !humanoid->getStrafe();
+				case 11:
+					return floorPart.get() != NULL;
+				case 10:
+					return floorPart.get() == NULL;
+				case 12:
+					return onFloorStep();
+				case 13:
+					return !onFloorStep();
+				case 15:
+					return value0c <= 0.0f;
+				case 14:
+					return flag11;
+				case 16:
+					return hasCharacterPart();
+				default:
+					return false;
+			}
 		}
 	}
-}
 }

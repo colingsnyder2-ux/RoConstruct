@@ -18,7 +18,7 @@ namespace RBX
 	bool Math::isNanInfDenorm(float f)
 	{
 		return f == std::numeric_limits<float>::infinity() || f == -std::numeric_limits<float>::infinity() ||
-		       f == std::numeric_limits<float>::quiet_NaN() || f == std::numeric_limits<float>::signaling_NaN();
+		    f == std::numeric_limits<float>::quiet_NaN() || f == std::numeric_limits<float>::signaling_NaN();
 	}
 
 	bool Math::isNanInfDenormVector3(const G3D::Vector3& v)
@@ -99,8 +99,8 @@ namespace RBX
 	}
 
 	// Shifts an inertia tensor from the centre of mass to another point.
-	G3D::Matrix3 Math::getIWorldAtPoint(const G3D::Vector3& cofmPos, const G3D::Vector3& worldPos,
-	    const G3D::Matrix3& iWorldAtCofm, float mass)
+	G3D::Matrix3 Math::getIWorldAtPoint(
+	    const G3D::Vector3& cofmPos, const G3D::Vector3& worldPos, const G3D::Matrix3& iWorldAtCofm, float mass)
 	{
 		G3D::Vector3 delta = worldPos - cofmPos;
 		float deltaXSquared = delta.x * delta.x;
@@ -110,9 +110,10 @@ namespace RBX
 		float deltaZX = delta.z * delta.x;
 		float deltaZY = delta.z * delta.y;
 
-		return iWorldAtCofm + mass * G3D::Matrix3(deltaZSquared + deltaYSquared, -deltaYX, -deltaZX, -deltaYX,
-		                                 deltaZSquared + deltaXSquared, -deltaZY, -deltaZX, -deltaZY,
-		                                 deltaYSquared + deltaXSquared);
+		return iWorldAtCofm +
+		    mass *
+		    G3D::Matrix3(deltaZSquared + deltaYSquared, -deltaYX, -deltaZX, -deltaYX, deltaZSquared + deltaXSquared,
+		        -deltaZY, -deltaZX, -deltaZY, deltaYSquared + deltaXSquared);
 	}
 
 	G3D::Matrix3 Math::momentToObjectSpace(const G3D::Matrix3& iWorld, const G3D::Matrix3& bodyRotation)
@@ -338,8 +339,7 @@ namespace RBX
 	}
 
 	// Compares two coordinate frames with separate position and rotation tolerances.
-	bool Math::fuzzyEq(
-	    const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1, float epsT, float epsR)
+	bool Math::fuzzyEq(const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1, float epsT, float epsR)
 	{
 		bool tRes = Math::fuzzyEq(c0.translation, c1.translation, epsT);
 		if (!tRes)
@@ -486,9 +486,9 @@ namespace RBX
 	void Math::setHeadingElevation(G3D::CoordinateFrame& c, float heading, float elevation)
 	{
 		float Y = sin(elevation);
-		float unk = sqrtf(1 - Y * Y);
-		float X = -(sin(heading) * unk);
-		float Z = -(unk * cos(heading));
+		float horizontal = sqrtf(1 - Y * Y);
+		float X = -(sin(heading) * horizontal);
+		float Z = -(horizontal * cos(heading));
 		c.lookAt(c.translation + G3D::Vector3(X, Y, Z).direction());
 	}
 
@@ -521,26 +521,24 @@ namespace RBX
 		return tiltNegativeZ;
 	}
 
-	// jump table 005dea48: quadrants 0 / 2 build the X tilts, 1 / 3 copy matrixTiltZ 005de890 / matrixTiltNegativeZ
-	// 005de910, default G3D::Matrix3::identity()
+	// Quadrants 0 and 2 build the X tilts, 1 and 3 copy the Z tilts, the default is identity.
 	const G3D::Matrix3 Math::matrixTiltQuadrant(int quadrant)
 	{
 		switch (quadrant)
 		{
-		case 0:
-			return G3D::Matrix3(1, 0, 0, 0, 0, -1, 0, 1, 0);
-		case 1:
-			return matrixTiltZ();
-		case 2:
-			return G3D::Matrix3(1, 0, 0, 0, 0, 1, 0, -1, 0);
-		case 3:
-			return matrixTiltNegativeZ();
-		default:
-			return G3D::Matrix3::identity();
+			case 0:
+				return G3D::Matrix3(1, 0, 0, 0, 0, -1, 0, 1, 0);
+			case 1:
+				return matrixTiltZ();
+			case 2:
+				return G3D::Matrix3(1, 0, 0, 0, 0, 1, 0, -1, 0);
+			case 3:
+				return matrixTiltNegativeZ();
+			default:
+				return G3D::Matrix3::identity();
 		}
 	}
 
-	// floor((heading + 9pi/4) * 4 / 2pi) % 4: constants 7.0685835f (0x40e231d6, 2 * pi() + pi() / 4) 0083db50, 4.0f 00826e6c, 1/2pi (double) 0083db48
 	int Math::toYAxisQuadrant(const G3D::CoordinateFrame& c)
 	{
 		float heading = getHeading(c.lookVector());
@@ -553,7 +551,6 @@ namespace RBX
 		G3D::Vector3 look = focus.lookVector();
 		float heading = Math::getHeading(look);
 
-		// 005deca1 calls the Matrix3 copy 00513220 and copies +0x24..+0x2c inline: the CoordinateFrame copy constructor
 		G3D::CoordinateFrame cf(focus);
 		Math::setHeadingElevation(cf, heading, 0);
 		return cf;
@@ -734,22 +731,21 @@ namespace RBX
 
 		switch (face)
 		{
-		case 0:
-			return G3D::Matrix3::identity();
-		case 1:
-			return y;
-		case 2:
-			return z;
-		case 4:
-			return y_neg;
-		case 5:
-			return z_neg;
-		default:
-			return G3D::Matrix3::identity();
+			case 0:
+				return G3D::Matrix3::identity();
+			case 1:
+				return y;
+			case 2:
+				return z;
+			case 4:
+				return y_neg;
+			case 5:
+				return z_neg;
+			default:
+				return G3D::Matrix3::identity();
 		}
 	}
 
-	// -pi [0083a318] / pi [0081e378] range test, then floor((rad + pi) * (1 / twoPi) [0083a314]) rounded by
 	float Math::radWrap(float rad)
 	{
 		if (rad >= -pi() && rad < pi())

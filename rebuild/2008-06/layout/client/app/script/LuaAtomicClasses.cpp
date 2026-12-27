@@ -15,7 +15,7 @@ using namespace RBX::Lua;
 
 const char* RBX::Lua::emptyString2008 = "";
 
-// lua_tostring, or "" for a non-string (called by ScriptContext 005aec88 / 005afb7f / 005b02ff).
+// lua_tostring, or "" for a non-string.
 const char* RBX::Lua::tostringOrEmpty(lua_State* L, int index)
 {
 	const char* s = lua_tostring(L, index);
@@ -24,8 +24,7 @@ const char* RBX::Lua::tostringOrEmpty(lua_State* L, int index)
 	return s;
 }
 
-// lua_tostring that throws "String expected" (called by ObjectBridge::newInstance 0061bb91, the property
-// assignment 0061b190 and ScriptContext 005ade74).
+// lua_tostring that throws "String expected".
 const char* RBX::Lua::tostringChecked(lua_State* L, int index)
 {
 	const char* s = lua_tostring(L, index);
@@ -70,7 +69,7 @@ int Color3Bridge::newColor3(lua_State* L)
 }
 
 // Returns the r, g or b component of a Color3.
-template<>
+template <>
 int Color3Bridge::on_index(const G3D::Color3& object, const char* name, lua_State* L)
 {
 	if (strcmp(name, "r") == 0)
@@ -209,7 +208,7 @@ static int lerp(lua_State* L)
 }
 
 // Resolves Vector3 members such as components, magnitude and methods.
-template<>
+template <>
 int Vector3Bridge::on_index(const G3D::Vector3& object, const char* name, lua_State* L)
 {
 	if (strcmp(name, "x") == 0)
@@ -354,7 +353,7 @@ int BrickColorBridge::randomBrickColor(lua_State* L)
 }
 
 // Resolves BrickColor members such as number and colour channels.
-template<>
+template <>
 int BrickColorBridge::on_index(const BrickColor& object, const char* name, lua_State* L)
 {
 	if (strcmp(name, "number") == 0)
@@ -421,53 +420,54 @@ int CoordinateFrameBridge::newCoordinateFrame(lua_State* L)
 
 	switch (nargs)
 	{
-	case 0:
-		break;
+		case 0:
+			break;
 
-	case 1:
-		cf.translation = Vector3Bridge::getObject(L, 1);
-		break;
+		case 1:
+			cf.translation = Vector3Bridge::getObject(L, 1);
+			break;
 
-	case 2:
-		cf.translation = Vector3Bridge::getObject(L, 1);
-		cf.lookAt(Vector3Bridge::getObject(L, 2));
-		break;
+		case 2:
+			cf.translation = Vector3Bridge::getObject(L, 1);
+			cf.lookAt(Vector3Bridge::getObject(L, 2));
+			break;
 
-	case 3:
-		for (int i = 0; i < 3; i++)
-			cf.translation[i] = tonumberClamped(L, i + 1);
-		break;
+		case 3:
+			for (int i = 0; i < 3; i++)
+				cf.translation[i] = tonumberClamped(L, i + 1);
+			break;
 
-	case 7: // the switch byte table at 0061dbe0 maps 7 (not 4) to the quaternion case
-	{
-		for (int i = 0; i < 3; i++)
-			cf.translation[i] = tonumberClamped(L, i + 1);
-
-		G3D::Quat q;
-		q.x = tonumberClamped(L, 4);
-		q.y = tonumberClamped(L, 5);
-		q.z = tonumberClamped(L, 6);
-		q.w = tonumberClamped(L, 7);
-
-		cf.rotation = q;
-		break;
-	}
-
-	case 12: {
-		for (int i = 0; i < 3; i++)
-			cf.translation[i] = tonumberClamped(L, i + 1);
-
-		for (int i = 0; i < 3; i++)
+		case 7: // the switch byte table at 0061dbe0 maps 7 (not 4) to the quaternion case
 		{
-			for (int j = 0; j < 3; j++)
-				cf.rotation[i][j] = tonumberClamped(L, 4 + i * 3 + j);
+			for (int i = 0; i < 3; i++)
+				cf.translation[i] = tonumberClamped(L, i + 1);
+
+			G3D::Quat q;
+			q.x = tonumberClamped(L, 4);
+			q.y = tonumberClamped(L, 5);
+			q.z = tonumberClamped(L, 6);
+			q.w = tonumberClamped(L, 7);
+
+			cf.rotation = q;
+			break;
 		}
 
-		break;
-	}
+		case 12:
+		{
+			for (int i = 0; i < 3; i++)
+				cf.translation[i] = tonumberClamped(L, i + 1);
 
-	default:
-		throw std::runtime_error(G3D::format("Invalid number of arguments: %d", nargs));
+			for (int i = 0; i < 3; i++)
+			{
+				for (int j = 0; j < 3; j++)
+					cf.rotation[i][j] = tonumberClamped(L, 4 + i * 3 + j);
+			}
+
+			break;
+		}
+
+		default:
+			throw std::runtime_error(G3D::format("Invalid number of arguments: %d", nargs));
 	}
 
 	pushNewObject(L, cf);
@@ -699,7 +699,7 @@ int CoordinateFrameBridge::fromAxisAngle(lua_State* L)
 }
 
 // Resolves CFrame members such as position, look vector and methods.
-template<>
+template <>
 int CoordinateFrameBridge::on_index(const G3D::CoordinateFrame& object, const char* name, lua_State* L)
 {
 	if (strcmp(name, "p") == 0)
@@ -838,35 +838,53 @@ const RBX::Name& tag_y_offset = RBX::Name::declare("y_offset", -1);
 
 namespace RBX
 {
-	Reflection::BoundFuncDesc<ServiceProvider, boost::shared_ptr<Instance>(std::string), 1> ServiceProvider::
-	    func_service(&ServiceProvider::findServiceByClassNameString, "service", "name",
+	Reflection::BoundFuncDesc<ServiceProvider, boost::shared_ptr<Instance>(std::string), 1>
+	    ServiceProvider::func_service(&ServiceProvider::findServiceByClassNameString, "service", "name",
 	        static_cast<Reflection::FunctionDescriptor::Security>(0));
-	Reflection::BoundFuncDesc<ServiceProvider, boost::shared_ptr<Instance>(std::string), 1> ServiceProvider::
-	    func_GetService(&ServiceProvider::findServiceByClassNameString, "GetService", "name",
+	Reflection::BoundFuncDesc<ServiceProvider, boost::shared_ptr<Instance>(std::string), 1>
+	    ServiceProvider::func_GetService(&ServiceProvider::findServiceByClassNameString, "GetService", "name",
 	        static_cast<Reflection::FunctionDescriptor::Security>(0));
 }
 
 using namespace RBX::Reflection;
 
-namespace RBX { namespace Lua {
+namespace RBX
+{
+	namespace Lua
+	{
 		// constant-initialized className statics (data in the exe's .data; see the header comment)
-		template<> const char* Bridge<G3D::Color3, true>::className = "Color3";
-		template<> const char* Bridge<G3D::Vector3, true>::className = "Vector3";
-		template<> const char* Bridge<RBX::BrickColor, true>::className = "BrickColor";
-		template<> const char* Bridge<G3D::CoordinateFrame, true>::className = "CFrame";
+		template <>
+		const char* Bridge<G3D::Color3, true>::className = "Color3";
+		template <>
+		const char* Bridge<G3D::Vector3, true>::className = "Vector3";
+		template <>
+		const char* Bridge<RBX::BrickColor, true>::className = "BrickColor";
+		template <>
+		const char* Bridge<G3D::CoordinateFrame, true>::className = "CFrame";
 
 		// INFERRED: the layout objects reference these three under the ,true decoration (exe: Bridge<EnumDescriptorPtr,false> 0095b1d4/d8,
-		template<> const char* Bridge<AllEnumDescriptorsPtr, true>::className = "Enums";       // exe 0095b1d4 (as ,false)
-		template<> const char* Bridge<EnumDescriptorPtr, true>::className = "Enum";            // exe 0095b1d8 (as ,false)
-		template<> const char* Bridge<boost::shared_ptr<RBX::Instance>, true>::className = "Object"; // exe 0095af74 (DescribedBase)
-		template<> const char* Bridge<boost::shared_ptr<Reflection::DescribedBase>, false>::className = "Object";
-		template<> const char* Bridge<boost::shared_ptr<Reflection::SignalInstance>, false>::className = "RBXScriptSignal";
-		template<> const char* Bridge<boost::signals::connection, true>::className = "RBXScriptConnection";
-		template<> const char* Bridge<boost::shared_ptr<ThreadRef::Node>, true>::className = "shared_ptr<ThreadRef::Node>";
+		template <>
+		const char* Bridge<AllEnumDescriptorsPtr, true>::className = "Enums"; // exe 0095b1d4 (as ,false)
+		template <>
+		const char* Bridge<EnumDescriptorPtr, true>::className = "Enum"; // exe 0095b1d8 (as ,false)
+		template <>
+		const char* Bridge<boost::shared_ptr<RBX::Instance>, true>::className =
+		    "Object"; // exe 0095af74 (DescribedBase)
+		template <>
+		const char* Bridge<boost::shared_ptr<Reflection::DescribedBase>, false>::className = "Object";
+		template <>
+		const char* Bridge<boost::shared_ptr<Reflection::SignalInstance>, false>::className = "RBXScriptSignal";
+		template <>
+		const char* Bridge<boost::signals::connection, true>::className = "RBXScriptConnection";
+		template <>
+		const char* Bridge<boost::shared_ptr<ThreadRef::Node>, true>::className = "shared_ptr<ThreadRef::Node>";
 
 #define CANNOT_ASSIGN(T) \
-template<> void Bridge<T, true>::on_newindex(T& object, const char* name, lua_State* L) \
-{ throw std::runtime_error(G3D::format("%s cannot be assigned to", name)); }
+	template <> \
+	void Bridge<T, true>::on_newindex(T& object, const char* name, lua_State* L) \
+	{ \
+		throw std::runtime_error(G3D::format("%s cannot be assigned to", name)); \
+	}
 
 		CANNOT_ASSIGN(G3D::Vector3)
 		CANNOT_ASSIGN(G3D::Color3)
@@ -876,13 +894,21 @@ template<> void Bridge<T, true>::on_newindex(T& object, const char* name, lua_St
 		CANNOT_ASSIGN(boost::shared_ptr<ThreadRef::Node>)
 
 		// Enum bridges under the ,true decoration (INFERRED, see above).
-		template<> void Bridge<AllEnumDescriptorsPtr, true>::on_newindex(AllEnumDescriptorsPtr& object, const char* name, lua_State* L)
-		{ throw std::runtime_error(G3D::format("Enums cannot be modified")); }
-		template<> void Bridge<EnumDescriptorPtr, true>::on_newindex(EnumDescriptorPtr& object, const char* name, lua_State* L)
-		{ throw std::runtime_error(G3D::format("Enum cannot be modified")); }
+		template <>
+		void Bridge<AllEnumDescriptorsPtr, true>::on_newindex(
+		    AllEnumDescriptorsPtr& object, const char* name, lua_State* L)
+		{
+			throw std::runtime_error(G3D::format("Enums cannot be modified"));
+		}
+		template <>
+		void Bridge<EnumDescriptorPtr, true>::on_newindex(EnumDescriptorPtr& object, const char* name, lua_State* L)
+		{
+			throw std::runtime_error(G3D::format("Enum cannot be modified"));
+		}
 
 		// Looks up a named item of an Enum, erroring if it is not valid.
-		template<> int Bridge<EnumDescriptorPtr, true>::on_index(const EnumDescriptorPtr& object, const char* name, lua_State* L)
+		template <>
+		int Bridge<EnumDescriptorPtr, true>::on_index(const EnumDescriptorPtr& object, const char* name, lua_State* L)
 		{
 			if (const EnumDescriptor::Item* item = object->lookup(name))
 			{
@@ -891,11 +917,12 @@ template<> void Bridge<T, true>::on_newindex(T& object, const char* name, lua_St
 			}
 			throw std::runtime_error(G3D::format("%s is not a valid EnumItem", name));
 		}
-}}
+	}
+}
 
 using namespace RBX::Soundscape;
 
-template<>
+template <>
 inline bool RBX::Reflection::TypedPropertyDescriptor<int>::equalValues(
     const RBX::Reflection::DescribedBase* a, const RBX::Reflection::DescribedBase* b) const
 {
@@ -1096,7 +1123,7 @@ static void pushLuaValue(ConstProperty p, lua_State* L)
 }
 
 // Resolves an instance member: property, method, event or child of that name.
-template<>
+template <>
 int ObjectBridge::on_index(const boost::shared_ptr<DescribedBase>& object, const char* name, lua_State* L)
 {
 	if (!object)
@@ -1138,14 +1165,12 @@ int ObjectBridge::on_index(const boost::shared_ptr<DescribedBase>& object, const
 		}
 	}
 
+	SignalIterator iter = object->findSignal(name2);
+	if (iter != object->signals_end())
 	{
-		SignalIterator iter = object->findSignal(name2);
-		if (iter != object->signals_end())
-		{
-			Signal s = *iter;
-			SignalBridge::push(L, s.getSignalInstance());
-			return 1;
-		}
+		Signal s = *iter;
+		SignalBridge::push(L, s.getSignalInstance());
+		return 1;
 	}
 
 	Instance* instance = dynamic_cast<Instance*>(object.get());
@@ -1299,7 +1324,7 @@ static void assignLuaValue(Property p, lua_State* L, int index)
 }
 
 // Handles writes to instance properties, including reparenting, with errors for bad names.
-template<>
+template <>
 void ObjectBridge::on_newindex(boost::shared_ptr<DescribedBase>& object, const char* name, lua_State* L)
 {
 	if (!object)
@@ -1353,7 +1378,7 @@ namespace RBX
 	namespace Reflection
 	{
 		// Reads a typed property value, throwing on a type mismatch.
-		template<typename T>
+		template <typename T>
 		T ConstProperty::getValue() const
 		{
 			const TypedPropertyDescriptor<T>* typed = dynamic_cast<const TypedPropertyDescriptor<T>*>(&getDescriptor());
@@ -1363,7 +1388,7 @@ namespace RBX
 		}
 
 		// Writes a typed property value, throwing on a type mismatch.
-		template<typename T>
+		template <typename T>
 		void Property::setValue(const T& value)
 		{
 			const TypedPropertyDescriptor<T>* typed = dynamic_cast<const TypedPropertyDescriptor<T>*>(&getDescriptor());
@@ -1383,55 +1408,58 @@ namespace RBX
 
 			switch (lua_type(L, luaIndex))
 			{
-			case LUA_TNUMBER: {
-				double rhs = lua_tonumber(L, luaIndex);
-				value = rhs;
-				break;
-			}
-			case LUA_TBOOLEAN: {
-				bool rhs = lua_toboolean(L, luaIndex) != 0;
-				value = rhs;
-				break;
-			}
-			case LUA_TSTRING:
-				value = std::string(lua_tostring(L, luaIndex));
-				break;
-			case LUA_TTABLE: {
-				const int n = static_cast<const int>(lua_objlen(L, luaIndex));
-				value = Reflection::ValueCollection(n);
-				int i = 1;
-				Reflection::ValueCollection& values = value.cast<Reflection::ValueCollection&>();
-				if (n >= 1)
+				case LUA_TNUMBER:
 				{
-					do
-					{
-						Reflection::Value& ival = values[i - 1];
-						lua_rawgeti(L, luaIndex, i);
-						get(L, -1, ival, false);
-						lua_pop(L, 1);
-						i++;
-					} while (i <= n);
-				}
-				return true;
-			}
-			case LUA_TNIL:
-				if (nested)
-					return false;
-				value = Reflection::Value();
-				break;
-			case LUA_TFUNCTION:
-				value = lua_tofunction(L, luaIndex);
-				break;
-			default:
-				value = Reflection::Value();
-				break;
-			case LUA_TUSERDATA:
-				if (CoordinateFrameBridge::getValue(L, luaIndex, value) ||
-				    Vector3Bridge::getValue(L, luaIndex, value) || Color3Bridge::getValue(L, luaIndex, value) ||
-				    BrickColorBridge::getValue(L, luaIndex, value) || ObjectBridge::getPtr(L, luaIndex, value))
+					double rhs = lua_tonumber(L, luaIndex);
+					value = rhs;
 					break;
-				value = Reflection::Value();
-				break;
+				}
+				case LUA_TBOOLEAN:
+				{
+					bool rhs = lua_toboolean(L, luaIndex) != 0;
+					value = rhs;
+					break;
+				}
+				case LUA_TSTRING:
+					value = std::string(lua_tostring(L, luaIndex));
+					break;
+				case LUA_TTABLE:
+				{
+					const int n = static_cast<const int>(lua_objlen(L, luaIndex));
+					value = Reflection::ValueCollection(n);
+					int i = 1;
+					Reflection::ValueCollection& values = value.cast<Reflection::ValueCollection&>();
+					if (n >= 1)
+					{
+						do
+						{
+							Reflection::Value& ival = values[i - 1];
+							lua_rawgeti(L, luaIndex, i);
+							get(L, -1, ival, false);
+							lua_pop(L, 1);
+							i++;
+						} while (i <= n);
+					}
+					return true;
+				}
+				case LUA_TNIL:
+					if (nested)
+						return false;
+					value = Reflection::Value();
+					break;
+				case LUA_TFUNCTION:
+					value = lua_tofunction(L, luaIndex);
+					break;
+				default:
+					value = Reflection::Value();
+					break;
+				case LUA_TUSERDATA:
+					if (CoordinateFrameBridge::getValue(L, luaIndex, value) ||
+					    Vector3Bridge::getValue(L, luaIndex, value) || Color3Bridge::getValue(L, luaIndex, value) ||
+					    BrickColorBridge::getValue(L, luaIndex, value) || ObjectBridge::getPtr(L, luaIndex, value))
+						break;
+					value = Reflection::Value();
+					break;
 			}
 			return true;
 		}
@@ -1496,29 +1524,29 @@ namespace RBX
 {
 	namespace Lua
 	{
-		template<>
+		template <>
 		const char* Bridge<AllEnumDescriptorsPtr, false>::className = "Enums";
-		template<>
+		template <>
 		const char* Bridge<EnumDescriptorPtr, false>::className = "Enum";
-		template<>
+		template <>
 		const char* Bridge<EnumDescriptorItemPtr, false>::className = "EnumItem";
 	}
 }
 
-template<>
+template <>
 void Bridge<AllEnumDescriptorsPtr, false>::on_newindex(AllEnumDescriptorsPtr& object, const char* name, lua_State* L)
 {
 	throw std::runtime_error(G3D::format("Enums cannot be modified"));
 }
 
-template<>
+template <>
 void Bridge<EnumDescriptorPtr, false>::on_newindex(EnumDescriptorPtr& object, const char* name, lua_State* L)
 {
 	throw std::runtime_error(G3D::format("Enum cannot be modified"));
 }
 
 // Returns the Name or Value of an enum item.
-template<>
+template <>
 int Bridge<EnumDescriptorItemPtr, false>::on_index(const EnumDescriptorItemPtr& object, const char* name, lua_State* L)
 {
 	if (strcmp(name, "Name") == 0)
@@ -1536,14 +1564,14 @@ int Bridge<EnumDescriptorItemPtr, false>::on_index(const EnumDescriptorItemPtr& 
 	throw std::runtime_error(G3D::format("%s is not a valid member", name));
 }
 
-template<>
+template <>
 void Bridge<EnumDescriptorItemPtr, false>::on_newindex(EnumDescriptorItemPtr& object, const char* name, lua_State* L)
 {
 	throw std::runtime_error(G3D::format("EnumItem cannot be modified"));
 }
 
 // Looks up a named item of an Enum, erroring if it is not valid.
-template<>
+template <>
 int Bridge<EnumDescriptorPtr, false>::on_index(const EnumDescriptorPtr& object, const char* name, lua_State* L)
 {
 	if (const EnumDescriptor::Item* item = object->lookup(name))
@@ -1566,7 +1594,7 @@ void Enums::declareAllEnums(lua_State* L)
 }
 
 // Looks up an enum type by name.
-template<>
+template <>
 int Bridge<AllEnumDescriptorsPtr, false>::on_index(const AllEnumDescriptorsPtr& object, const char* name, lua_State* L)
 {
 	if (const EnumDescriptor* desc = EnumDescriptor::lookupDescriptor(Name::lookup(name)))
@@ -1605,8 +1633,7 @@ namespace RBX
 			static bool get(lua_State* L, int luaIndex, Reflection::Value& value, bool nested);
 			static int push(const Reflection::Value& value, lua_State* const L);
 
-			// lua_rawseti(L, -2, ++i) 00612780, return 1.
-			template<typename T>
+			template <typename T>
 			static int pushTable(T first, T last, lua_State* const L)
 			{
 				lua_createtable(L, last - first, 0);
@@ -1742,7 +1769,7 @@ namespace RBX
 // INFERRED: the exe only has Bridge<shared_ptr<Node>, true> (593be0 on_index, 005aaa30/005ab6c0 registerClass); instantiating SharedPtrBridge<Node> would add the non-existent Bridge<..., false> base members, so it is omitted.
 
 // Resolves connect, wait and related methods on an event.
-template<>
+template <>
 int SignalBridge::on_index(const boost::shared_ptr<Reflection::SignalInstance>& object, const char* name, lua_State* L)
 {
 	if (!object.get())
@@ -1768,7 +1795,7 @@ int SignalBridge::on_index(const boost::shared_ptr<Reflection::SignalInstance>& 
 }
 
 // Rejects any assignment to an event.
-template<>
+template <>
 void SignalBridge::on_newindex(boost::shared_ptr<Reflection::SignalInstance>& object, const char* name, lua_State* L)
 {
 	if (!object.get())
@@ -1828,8 +1855,7 @@ static size_t pushArgs(lua_State* L, const Arguments& arguments)
 		}
 		else
 		{
-			// 2008: the unknown argument type's name is taken (unused) and nil is pushed in its place
-			// (lua_pushnil 006121e0 at 0061fe48).
+			// The unknown argument type's name is taken but unused; nil is pushed in its place.
 			argType.name();
 			lua_pushnil(L);
 		}
@@ -1889,16 +1915,16 @@ void FunctionScriptSlot::operator()(const Arguments& arguments)
 
 	switch (resumeResult)
 	{
-	case ScriptContext::Yield:
-		if (!reentrant)
-			cachedSlotThread.reset();
-		break;
+		case ScriptContext::Yield:
+			if (!reentrant)
+				cachedSlotThread.reset();
+			break;
 
-	case ScriptContext::Error:
-		if (!reentrant)
-			cachedSlotThread.reset();
-		cnction->disconnect();
-		break;
+		case ScriptContext::Error:
+			if (!reentrant)
+				cachedSlotThread.reset();
+			cnction->disconnect();
+			break;
 	}
 
 	if (!function.thread())
@@ -1960,7 +1986,7 @@ int SignalBridge::wait(lua_State* L)
 }
 
 // Resolves disconnect and connected on a connection object.
-template<>
+template <>
 int SignalConnectionBridge::on_index(const boost::signals::connection& object, const char* name, lua_State* L)
 {
 	if (strcmp(name, "disconnect") == 0)

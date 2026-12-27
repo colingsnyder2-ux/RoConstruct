@@ -74,15 +74,16 @@ bool XmlNameValuePair::isValueEqual(const RBX::Name* value) const
 {
 	switch (valueType)
 	{
-	case STRING: {
-		const std::string& text = *stringValue;
+		case STRING:
+		{
+			const std::string& text = *stringValue;
 
-		return value->name.compare(text) == 0;
-	}
-	case NAME:
-		return value == nameValue;
-	default:
-		return false;
+			return value->name.compare(text) == 0;
+		}
+		case NAME:
+			return value == nameValue;
+		default:
+			return false;
 	}
 }
 
@@ -183,15 +184,15 @@ void XmlNameValuePair::clearValue() const
 {
 	switch (valueType)
 	{
-	case STRING:
-		delete stringValue;
-		break;
-	case CONTENTID:
-		delete contentIdValue;
-		break;
-	case HANDLE:
-		delete handleValue;
-		break;
+		case STRING:
+			delete stringValue;
+			break;
+		case CONTENTID:
+			delete contentIdValue;
+			break;
+		case HANDLE:
+			delete handleValue;
+			break;
 	}
 
 	valueType = NONE;
@@ -254,13 +255,13 @@ XmlAttribute* XmlElement::findAttribute(const RBX::Name& name)
 	return NULL;
 }
 
-template<>
+template <>
 bool XmlNameValuePair::isValueType<std::string>() const
 {
 	return valueType == STRING;
 }
 
-template<>
+template <>
 bool XmlNameValuePair::isValueType<RBX::ContentId>() const
 {
 	return valueType == CONTENTID;
@@ -270,23 +271,20 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		// 00615640 (vtable 008312e0 slot 10)
-		template<>
+		template <>
 		void TypedPropertyDescriptor<ContentId>::writeValue(const DescribedBase* instance, XmlElement* element) const
 		{
 			// The explicit ContentId(...) keeps the by-value copy the exe makes (passing getValue()'s prvalue directly elides it).
 			element->setValue(ContentId(getValue(instance)));
 		}
 
-		// 00615640 (vtable 00833318 slot 10)
-		template<>
+		template <>
 		void TypedPropertyDescriptor<MeshId>::writeValue(const DescribedBase* instance, XmlElement* element) const
 		{
 			element->setValue(getValue(instance));
 		}
 
-		// 00615640 (vtable 00832494 slot 10)
-		template<>
+		template <>
 		void TypedPropertyDescriptor<TextureId>::writeValue(const DescribedBase* instance, XmlElement* element) const
 		{
 			element->setValue(getValue(instance));
@@ -299,41 +297,41 @@ std::string XmlNameValuePair::toString(XmlWriter* writer) const
 {
 	switch (valueType)
 	{
-	case NONE:
-		return "";
-	case BOOL:
-		return RBX::StringConverter<bool>::convertToString(boolValue);
-	case INT:
-		return RBX::StringConverter<int>::convertToString(intValue);
-	case UINT:
-		return RBX::StringConverter<unsigned>::convertToString(uintValue);
-	case FLOAT:
-		return RBX::StringConverter<float>::convertToString(floatValue);
-	// 9: double (table entry 0057d0de, converter 005bdf70); XmlElement.h does not name it yet.
-	case static_cast<ValueType>(9):
-		return RBX::StringConverter<double>::convertToString(*reinterpret_cast<const double*>(&floatValue));
-	case NAME:
-		return nameValue->toString();
-	case HANDLE:
-		if (!handleValue->getTarget())
-		{
-			return value_IDREF_null.name;
-		}
-		else
-		{
-			int index = writer->getHandleIndex(*handleValue);
+		case NONE:
+			return "";
+		case BOOL:
+			return RBX::StringConverter<bool>::convertToString(boolValue);
+		case INT:
+			return RBX::StringConverter<int>::convertToString(intValue);
+		case UINT:
+			return RBX::StringConverter<unsigned>::convertToString(uintValue);
+		case FLOAT:
+			return RBX::StringConverter<float>::convertToString(floatValue);
+		// 9: double; XmlElement.h does not name it yet.
+		case static_cast<ValueType>(9):
+			return RBX::StringConverter<double>::convertToString(*reinterpret_cast<const double*>(&floatValue));
+		case NAME:
+			return nameValue->toString();
+		case HANDLE:
+			if (!handleValue->getTarget())
+			{
+				return value_IDREF_null.name;
+			}
+			else
+			{
+				int index = writer->getHandleIndex(*handleValue);
 
-			char buffer[32];
-			sprintf(buffer, "RBX%d", index);
-			return buffer;
-		}
-	case STRING:
-		return *stringValue;
-	case CONTENTID:
-		return contentIdValue->toString();
-	default:
-		RBXASSERT(0);
-		return "";
+				char buffer[32];
+				sprintf(buffer, "RBX%d", index);
+				return buffer;
+			}
+		case STRING:
+			return *stringValue;
+		case CONTENTID:
+			return contentIdValue->toString();
+		default:
+			RBXASSERT(0);
+			return "";
 	}
 }
 

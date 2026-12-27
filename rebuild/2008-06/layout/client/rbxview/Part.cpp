@@ -45,119 +45,116 @@ namespace RBX
 					G3D::Color3 color = partInstance->getColor().color3();
 					std::string filename;
 					Instance* parent = partInstance->getParent();
+					ModelInstance* model = NULL;
+					if (parent)
+						model = dynamic_cast<ModelInstance*>(parent);
+					if (model && model->findModifierOfType<Clothing>())
 					{
-						ModelInstance* model = NULL;
-						if (parent)
-							model = dynamic_cast<ModelInstance*>(parent);
-						if (model && model->findModifierOfType<Clothing>())
+						ContentId pants, shirt;
+						if (parent->children)
 						{
-							ContentId pants, shirt;
-							if (parent->children)
+							std::vector<boost::shared_ptr<Instance> >::const_iterator end = parent->children->end();
+							for (std::vector<boost::shared_ptr<Instance> >::const_iterator it =
+							         parent->children->begin();
+							    it != end; ++it)
 							{
-								std::vector<boost::shared_ptr<Instance> >::const_iterator end = parent->children->end();
-								for (std::vector<boost::shared_ptr<Instance> >::const_iterator it =
-								         parent->children->begin();
-								    it != end; ++it)
+								Clothing* clothing = dynamic_cast<Clothing*>((*it).get());
+								if (clothing)
 								{
-									Clothing* clothing = dynamic_cast<Clothing*>((*it).get());
-									if (clothing)
-									{
-										if (pants.isNull() && !clothing->getOutfit1().isNull())
-											pants = clothing->getOutfit1();
-										if (shirt.isNull() && !clothing->getOutfit2().isNull())
-											shirt = clothing->getOutfit2();
-									}
+									if (pants.isNull() && !clothing->getOutfit1().isNull())
+										pants = clothing->getOutfit1();
+									if (shirt.isNull() && !clothing->getOutfit2().isNull())
+										shirt = clothing->getOutfit2();
 								}
 							}
-							if (!pants.isNull() || !shirt.isNull())
+						}
+						if (!pants.isNull() || !shirt.isNull())
+						{
+							Humanoid* humanoid = Humanoid::modelIsCharacter(parent);
+							if (humanoid)
 							{
-								Humanoid* humanoid = Humanoid::modelIsCharacter(parent);
-								if (humanoid)
+								bool pantsPart = !pants.isNull() &&
+								    (partInstance.get() == humanoid->getLeftLeg() ||
+								        partInstance.get() == humanoid->getRightLeg() ||
+								        partInstance.get() == humanoid->getTorso());
+								bool shirtPart = !shirt.isNull() &&
+								    (partInstance.get() == humanoid->getLeftArm() ||
+								        partInstance.get() == humanoid->getRightArm() ||
+								        partInstance.get() == humanoid->getTorso());
+								RequestResult pantsStatus = Succeeded, shirtStatus = Succeeded;
+								if (pantsPart || shirtPart)
 								{
-									bool pantsPart =
-									    !pants.isNull() && (partInstance.get() == humanoid->getLeftLeg() ||
-									                           partInstance.get() == humanoid->getRightLeg() ||
-									                           partInstance.get() == humanoid->getTorso());
-									bool shirtPart =
-									    !shirt.isNull() && (partInstance.get() == humanoid->getLeftArm() ||
-									                           partInstance.get() == humanoid->getRightArm() ||
-									                           partInstance.get() == humanoid->getTorso());
-									RequestResult pantsStatus = Succeeded,
-									                        shirtStatus = Succeeded;
-									if (pantsPart || shirtPart)
+									material = NULL;
+									if (pantsPart)
 									{
-										material = NULL;
-										if (pantsPart)
+										ServiceProvider::create<ContentProvider>(partInstance.get())
+										    ->requestContentFile(pants, pantsStatus, filename);
+										if (pantsStatus == Succeeded)
 										{
-											ServiceProvider::create<ContentProvider>(partInstance.get())
-											    ->requestContentFile(pants, pantsStatus, filename);
-											if (pantsStatus == Succeeded)
+											std::string composed =
+											    migrateAtlas(filename, pants.mimeType(), false, 1.0f);
+											material = RenderBase::createMaterial();
+											material->appendLevel(TextureProxyBaseRef(NULL), color, 0.9f, 50.0f,
+											    partInstance->getReflectance(), partInstance->alpha());
+											TextureProxyBase* texture =
+											    createPartTexture(view->textureManager.get(), composed, false);
+											material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE,
+											    0.9f, 50.0f, partInstance->getReflectance(),
+											    partInstance->alpha() + 0.001f);
+											texture->setFloatProperty(g_009326f8);
+											if (shirt.isNull() || partInstance.get() != humanoid->getTorso())
+												materialInvalid = false;
+										}
+									}
+									if (shirtPart)
+									{
+										ServiceProvider::create<ContentProvider>(partInstance.get())
+										    ->requestContentFile(shirt, shirtStatus, filename);
+										if (shirtStatus == Succeeded)
+										{
+											do
 											{
 												std::string composed =
-												    migrateAtlas(filename, pants.mimeType(), false, 1.0f);
-												material = RenderBase::createMaterial();
-												material->appendLevel(TextureProxyBaseRef(NULL), color, 0.9f, 50.0f,
-												    partInstance->getReflectance(), partInstance->alpha());
-												TextureProxyBase* texture =
-												    createPartTexture(view->textureManager.get(), composed, false);
-												material->appendLevel(TextureProxyBaseRef(texture), G3D::Color3::WHITE,
-												    0.9f, 50.0f, partInstance->getReflectance(),
-												    partInstance->alpha() + 0.001f);
-												texture->setFloatProperty(g_009326f8);
-												if (shirt.isNull() || partInstance.get() != humanoid->getTorso())
-													materialInvalid = false;
-											}
-										}
-										if (shirtPart)
-										{
-											ServiceProvider::create<ContentProvider>(partInstance.get())
-											    ->requestContentFile(shirt, shirtStatus, filename);
-											if (shirtStatus == Succeeded)
-											{
-												do
+												    migrateAtlas(filename, shirt.mimeType(), false, 1.0f);
+												if (humanoid->getTorso() == partInstance.get() &&
+												    material.notNull() && material.notNull())
 												{
-													std::string composed =
-													    migrateAtlas(filename, shirt.mimeType(), false, 1.0f);
-													if (humanoid->getTorso() == partInstance.get() &&
-													    material.notNull() && material.notNull())
+													TextureProxyBase* texture = createPartTexture(
+													    view->textureManager.get(), composed, false);
+													material->appendLevel(TextureProxyBaseRef(texture),
+													    G3D::Color3::WHITE, 0.9f, 50.0f,
+													    partInstance->getReflectance(),
+													    partInstance->alpha() + 0.002f);
+													texture->setFloatProperty(g_009326f8);
+													do
 													{
-														TextureProxyBase* texture = createPartTexture(
-														    view->textureManager.get(), composed, false);
-														material->appendLevel(TextureProxyBaseRef(texture),
-														    G3D::Color3::WHITE, 0.9f, 50.0f,
-														    partInstance->getReflectance(),
-														    partInstance->alpha() + 0.002f);
-														texture->setFloatProperty(g_009326f8);
-														do
-														{
-														} while (false);
-													}
-													else
-													{
-														material = RenderBase::createMaterial();
-														material->appendLevel(TextureProxyBaseRef(), color, 0.9f, 50.0f,
-														    partInstance->getReflectance(), partInstance->alpha());
-														TextureProxyBase* texture = createPartTexture(
-														    view->textureManager.get(), composed, false);
-														material->appendLevel(TextureProxyBaseRef(texture),
-														    G3D::Color3::WHITE, 0.9f, 50.0f,
-														    partInstance->getReflectance(),
-														    partInstance->alpha() + 0.001f);
-														texture->setFloatProperty(g_009326f8);
-													}
-													materialInvalid = false;
-												} while (false);
-											}
+													} while (false);
+												}
+												else
+												{
+													material = RenderBase::createMaterial();
+													material->appendLevel(TextureProxyBaseRef(), color, 0.9f, 50.0f,
+													    partInstance->getReflectance(), partInstance->alpha());
+													TextureProxyBase* texture = createPartTexture(
+													    view->textureManager.get(), composed, false);
+													material->appendLevel(TextureProxyBaseRef(texture),
+													    G3D::Color3::WHITE, 0.9f, 50.0f,
+													    partInstance->getReflectance(),
+													    partInstance->alpha() + 0.001f);
+													texture->setFloatProperty(g_009326f8);
+												}
+												materialInvalid = false;
+											} while (false);
 										}
 									}
-									if (!materialInvalid)
-										return material;
-									if ((pantsPart && pantsStatus == Waiting) || (shirtPart && shirtStatus == Waiting))
-									{
-										if (material != emptyPartMaterial)
-											material = emptyPartMaterial.getPointer();
-										return material;
-									}
+								}
+								if (!materialInvalid)
+									return material;
+								if ((pantsPart && pantsStatus == Waiting) || (shirtPart && shirtStatus == Waiting))
+								{
+									if (material != emptyPartMaterial)
+										material = emptyPartMaterial.getPointer();
+									return material;
 								}
 							}
 						}
@@ -201,7 +198,7 @@ namespace RBX
 			return material;
 		}
 
-// boost machinery instantiated for the functor whose typeid the binary names here
+		// boost machinery instantiated for the functor whose typeid the binary names here
 
 		const G3D::CoordinateFrame& PartChunk::cframe()
 		{
@@ -278,7 +275,7 @@ namespace RBX
 			if (*descriptor == FaceInstance::prop_Face)
 				invalidateMesh();
 			else if (*descriptor == RBX::Decal::prop_Texture || *descriptor == RBX::Decal::prop_Specular ||
-			         *descriptor == RBX::Decal::prop_Shiny)
+			    *descriptor == RBX::Decal::prop_Shiny)
 				invalidateMaterial();
 			else if (*descriptor == RBX::Texture::prop_StudsPerTileU || *descriptor == RBX::Texture::prop_StudsPerTileV)
 				invalidateMesh();
@@ -306,9 +303,8 @@ namespace RBX
 	}
 
 	// Calls the function on a snapshot of the instance's children.
-	// 004e7ed0 (instance for boost::bind(&PartChunk::onChildAdded, this, _1), called by the PartChunk ctor 004eaae0).
 	// INFERRED: body of the template the profile v8tree/Instance.h only declares; the shape follows that header's visitDescendents (read the copy-on-write children, end before begin) without the recursion.
-	template<class Function>
+	template <class Function>
 	void Instance::visitChildren(Function function) const
 	{
 		if (children)
@@ -329,8 +325,9 @@ namespace RBX
 			Workspace* workspace = Workspace::findWorkspace(partInstance.get());
 			Instance* parent;
 
-			if (workspace == NULL || (workspace != (parent = partInstance->getParent()) &&
-			                             (parent == NULL || !parent->isDescendentOf(workspace))))
+			if (workspace == NULL ||
+			    (workspace != (parent = partInstance->getParent()) &&
+			        (parent == NULL || !parent->isDescendentOf(workspace))))
 			{
 				view->sceneManager->removeModel(this);
 			}
@@ -442,8 +439,7 @@ namespace RBX
 
 		// Creates a texture overlay chunk and watches the texture instance.
 		Texture::Texture(RBX::Texture* decal, PartInstance* partInstance, ViewBase* view)
-		    : PartChunk(-0.1f, shared_from(partInstance), view),
-		      decal(shared_from(decal))
+		    : PartChunk(-0.1f, shared_from(partInstance), view), decal(shared_from(decal))
 		{
 			textureAncestorChangedConnection = Instance::event_ancestryChanged.connect(
 			    decal, boost::bind(&Texture::onTextureAncestorChanged, this, _1), 10);
@@ -457,8 +453,6 @@ namespace RBX
 			invalidateMaterial();
 		}
 
-		// the 2008 Decal version re-parents the chunk (shared_from of the decal's PartInstance parent) and refreshes
-		// it while the decal stays in the Workspace (calls 005a3380, __RTDynamicCast to PartInstance, 00618a40, 00422ae0 twice).
 		void Decal::onDecalAncestorChanged(boost::shared_ptr<Instance> ancestor)
 		{
 			if (decal)
@@ -475,7 +469,6 @@ namespace RBX
 			}
 		}
 
-		// then invalidateMesh 004e6740 / invalidateMaterial 004e68b0).
 		void PartChunk::onChildAdded(boost::shared_ptr<Instance> child)
 		{
 			SpecialShape* specialShape = dynamic_cast<SpecialShape*>(child.get());
@@ -497,8 +490,8 @@ namespace RBX
 			}
 		}
 
-// unit). This conversion copy is kept out of the build and reported for retirement; the Ogre include path above
-// (as ViewNewPartChunk.cpp uses) fixes the C1083 OgreMaterial.h failure of RenderLib/Material2008.h.
+		// unit). This conversion copy is kept out of the build and reported for retirement; the Ogre include path above
+		// (as ViewNewPartChunk.cpp uses) fixes the C1083 OgreMaterial.h failure of RenderLib/Material2008.h.
 
 		// Drops the special shape mesh when that child is removed.
 		void PartChunk::onChildRemoved(boost::shared_ptr<Instance> child)
@@ -551,39 +544,39 @@ namespace RBX
 			{
 				switch (partInstance->getPartType())
 				{
-				case 0:
-					mesh = SphereMesh::createDecal(size, decal->getFace());
-					break;
-				case 1:
-					mesh = PBBMesh::createDecal(size, decal->getFace());
-					break;
-				case 2:
-					mesh = CylinderAlongXMesh::createDecal(size, decal->getFace());
-					break;
+					case 0:
+						mesh = SphereMesh::createDecal(size, decal->getFace());
+						break;
+					case 1:
+						mesh = PBBMesh::createDecal(size, decal->getFace());
+						break;
+					case 2:
+						mesh = CylinderAlongXMesh::createDecal(size, decal->getFace());
+						break;
 				}
 			}
 			else
 			{
 				switch (specialShape->getMeshType())
 				{
-				case 2:
-					mesh = WedgeMesh::createDecal(size, decal->getFace());
-					break;
-				case 0:
-					mesh = HeadMesh::createDecal(size, decal->getFace());
-					break;
-				case 1:
-					mesh = TorsoMesh::createDecal(size, decal->getFace());
-					break;
-				case 3:
-					mesh = SphereMesh::createDecal(size, decal->getFace());
-					break;
-				case 4:
-					mesh = CylinderAlongXMesh::createDecal(size, decal->getFace());
-					break;
-				case 6:
-					mesh = PBBMesh::createDecal(size, decal->getFace());
-					break;
+					case 2:
+						mesh = WedgeMesh::createDecal(size, decal->getFace());
+						break;
+					case 0:
+						mesh = HeadMesh::createDecal(size, decal->getFace());
+						break;
+					case 1:
+						mesh = TorsoMesh::createDecal(size, decal->getFace());
+						break;
+					case 3:
+						mesh = SphereMesh::createDecal(size, decal->getFace());
+						break;
+					case 4:
+						mesh = CylinderAlongXMesh::createDecal(size, decal->getFace());
+						break;
+					case 6:
+						mesh = PBBMesh::createDecal(size, decal->getFace());
+						break;
 				}
 			}
 			float s2 = (float)sqrt(2.0);
@@ -611,39 +604,39 @@ namespace RBX
 			{
 				switch (partInstance->getPartType())
 				{
-				case 0:
-					mesh = SphereMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
-					break;
-				case 1:
-					mesh = PBBMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
-					break;
-				case 2:
-					mesh = CylinderAlongXMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
-					break;
+					case 0:
+						mesh = SphereMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
+						break;
+					case 1:
+						mesh = PBBMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
+						break;
+					case 2:
+						mesh = CylinderAlongXMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
+						break;
 				}
 			}
 			else
 			{
 				switch (specialShape->getMeshType())
 				{
-				case 2:
-					mesh = WedgeMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
-					break;
-				case 0:
-					mesh = HeadMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
-					break;
-				case 1:
-					mesh = TorsoMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
-					break;
-				case 3:
-					mesh = SphereMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
-					break;
-				case 4:
-					mesh = CylinderAlongXMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
-					break;
-				case 6:
-					mesh = PBBMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
-					break;
+					case 2:
+						mesh = WedgeMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
+						break;
+					case 0:
+						mesh = HeadMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
+						break;
+					case 1:
+						mesh = TorsoMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
+						break;
+					case 3:
+						mesh = SphereMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
+						break;
+					case 4:
+						mesh = CylinderAlongXMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
+						break;
+					case 6:
+						mesh = PBBMesh::createTexture(size, decal->getFace(), decal->getStudsPerTile());
+						break;
 				}
 			}
 			float s2 = (float)sqrt(2.0);
@@ -652,7 +645,7 @@ namespace RBX
 			radius = d * 0.5f;
 		}
 
-// INFERRED: original Decal::getMaterial reads writable global 0x009326f8 (confirmed by original data-reference scan).
+		// INFERRED: original Decal::getMaterial reads writable global 0x009326f8 (confirmed by original data-reference scan).
 
 		// Loads the texture content and builds its material when invalid.
 		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Texture::getMaterial()
@@ -690,25 +683,25 @@ namespace RBX
 		extern const float atlasRects[72];
 		extern const int torsoIndices[6], leftArmIndices[6], rightArmIndices[6], leftLegIndices[6], rightLegIndices[6];
 		extern const int torsoFlags[6], leftArmFlags[6], rightArmFlags[6], leftLegFlags[6], rightLegFlags[6];
-		G3D::ReferenceCountedPointer<RenderBase::Mesh> createSpecialBrick(
-		    const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color, const int* indices,
-		    const float* rectangles, const int* flags, float margin);
+		G3D::ReferenceCountedPointer<RenderBase::Mesh> createSpecialBrick(const G3D::Vector3& size,
+		    RenderSurfaceTypes surfaceTypes, BrickColor color, const int* indices, const float* rectangles,
+		    const int* flags, float margin);
 
 		// Maps a surface type to its render surface type.
 		static inline RenderSurfaceType renderSurfaceType(SurfaceType type)
 		{
 			switch (type)
 			{
-			case STUDS:
-				return static_cast<RenderSurfaceType>(1);
-			case INLET:
-				return static_cast<RenderSurfaceType>(2);
-			case WELD:
-				return static_cast<RenderSurfaceType>(3);
-			case GLUE:
-				return static_cast<RenderSurfaceType>(4);
-			default:
-				return static_cast<RenderSurfaceType>(0);
+				case STUDS:
+					return static_cast<RenderSurfaceType>(1);
+				case INLET:
+					return static_cast<RenderSurfaceType>(2);
+				case WELD:
+					return static_cast<RenderSurfaceType>(3);
+				case GLUE:
+					return static_cast<RenderSurfaceType>(4);
+				default:
+					return static_cast<RenderSurfaceType>(0);
 			}
 		}
 
@@ -798,15 +791,15 @@ namespace RBX
 			{
 				switch (partInstance->getPartType())
 				{
-				case 0:
-					mesh = SphereMesh::create(size, surfaces);
-					break;
-				case 1:
-					mesh = PBBMesh::create(size, surfaces);
-					break;
-				case 2:
-					mesh = CylinderAlongXMesh::create(size, surfaces);
-					break;
+					case 0:
+						mesh = SphereMesh::create(size, surfaces);
+						break;
+					case 1:
+						mesh = PBBMesh::create(size, surfaces);
+						break;
+					case 2:
+						mesh = CylinderAlongXMesh::create(size, surfaces);
+						break;
 				}
 			}
 			else
@@ -816,28 +809,28 @@ namespace RBX
 				size.z = specialShape->getScale().z * size.z;
 				switch (specialShape->getMeshType())
 				{
-				case SpecialShape::WEDGE_MESH:
-					mesh = WedgeMesh::create(size, surfaces);
-					break;
-				case SpecialShape::HEAD_MESH:
-					mesh = HeadMesh::create(size, surfaces);
-					break;
-				case SpecialShape::TORSO_MESH:
-					mesh = TorsoMesh::create(size, surfaces);
-					break;
-				case SpecialShape::SPHERE_MESH:
-					mesh = SphereMesh::create(size, surfaces);
-					break;
-				case SpecialShape::CYLINDER_MESH:
-					mesh = CylinderAlongXMesh::create(size, surfaces);
-					break;
-				case SpecialShape::BRICK_MESH:
-					mesh = PBBMesh::create(size, surfaces);
-					break;
-				case SpecialShape::FILE_MESH:
-					mesh = FileMesh::create(ServiceProvider::create<ContentProvider>(partInstance.get()),
-					    specialShape->getScale(), specialShape->getMeshId());
-					break;
+					case SpecialShape::WEDGE_MESH:
+						mesh = WedgeMesh::create(size, surfaces);
+						break;
+					case SpecialShape::HEAD_MESH:
+						mesh = HeadMesh::create(size, surfaces);
+						break;
+					case SpecialShape::TORSO_MESH:
+						mesh = TorsoMesh::create(size, surfaces);
+						break;
+					case SpecialShape::SPHERE_MESH:
+						mesh = SphereMesh::create(size, surfaces);
+						break;
+					case SpecialShape::CYLINDER_MESH:
+						mesh = CylinderAlongXMesh::create(size, surfaces);
+						break;
+					case SpecialShape::BRICK_MESH:
+						mesh = PBBMesh::create(size, surfaces);
+						break;
+					case SpecialShape::FILE_MESH:
+						mesh = FileMesh::create(ServiceProvider::create<ContentProvider>(partInstance.get()),
+						    specialShape->getScale(), specialShape->getMeshId());
+						break;
 				}
 			}
 
@@ -847,5 +840,5 @@ namespace RBX
 			float z = (float)fabs(size.z);
 			radius = maxf(maxf(x, y), z) * sqrt2 * 0.5f;
 		}
-}
+	}
 }

@@ -101,7 +101,6 @@ namespace RBX
 		    &SoundService::distancefactor, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
 		Reflection::BoundProp<float, 1> SoundService::prop_rolloffscale("RolloffScale", "Data",
 		    &SoundService::rolloffscale, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
-		// EnumPropDescriptor ctor 005bcb60 (name, "Data", getter, setter 005bd330, flags 5 like the three props above)
 		Reflection::EnumPropDescriptor<SoundService, ReverbType> SoundService::prop_AmbientReverb("AmbientReverb",
 		    "Data", &SoundService::getAmbientReverb, &SoundService::setAmbientReverb,
 		    Reflection::PropertyDescriptor::STANDARD);

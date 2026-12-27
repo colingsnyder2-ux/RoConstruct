@@ -1,8 +1,6 @@
 // Lighting.cpp
 // The Lighting service: ambient colours, time of day, shadows and the Sky child.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Original unit 005df0c0..005e2760 (constructor 005e1a40,
-// destructor 005e1d60); classDescriptor 005e1100, doDeclare 004ab0f0.
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/Sky.h"
 #include "util/RunStateOwner.h"
@@ -13,8 +11,6 @@ namespace RBX
 
 	Reflection::SignalDesc<Lighting, void(bool)> Lighting::event_LightingChanged("LightingChanged", "skyboxChanged");
 
-	// Lighting.cpp): PropDescriptor<Lighting, std::string> ctor 005e1170, "TimeOfDay" 0083df58 / "Data" 00822490,
-	// getter getTimeStr 005e0be0, setter setTimeStr 005e2730, flags 5 (STANDARD).
 	Reflection::PropDescriptor<Lighting, std::string> prop_Time(
 	    "TimeOfDay", "Data", &Lighting::getTimeStr, &Lighting::setTimeStr, Reflection::PropertyDescriptor::STANDARD);
 
@@ -42,8 +38,6 @@ namespace RBX
 		return timeOfDay.total_milliseconds() / 60000.0;
 	}
 
-	// 0097aa58, dynamic initializer 007f6b40: PropDescriptor<Lighting, G3D::Color3> ctor 005e12d0, "ShadowColor"
-	// 0083dfe4 / "Appearance" 008329ac, getter 005df4a0, setter 005e2540, flags 5 (STANDARD).
 	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ShadowColor("ShadowColor", "Appearance",
 	    &Lighting::getShadowColor3, &Lighting::setClearColor3, Reflection::PropertyDescriptor::STANDARD);
 
@@ -118,8 +112,6 @@ namespace RBX
 		}
 	}
 
-	// total_seconds() (__alldiv by 1000000), modulo 86400, compared with timeOfDay.total_seconds(); stores
-	// seconds(totalSeconds) as ticks (__allmul 006a16d0) at +0x268, skyParameters.setTime 007b59b0, raises prop_Time
 	void Lighting::setTime(const boost::posix_time::time_duration& value)
 	{
 		int totalSeconds = value.total_seconds();
@@ -138,7 +130,6 @@ namespace RBX
 		}
 	}
 
-	// setTime(duration_from_string(value)) (str_from_delimited_time_duration 005e0c20, setTime 005e2570).
 	void Lighting::setTimeStr(const std::string& value)
 	{
 		setTime(boost::posix_time::duration_from_string(value));
@@ -149,8 +140,6 @@ namespace RBX
 		setShadowColor(G3D::Color4(value, 1.0f));
 	}
 
-	// 005e26e0 ("SetMinutesAfterMidnight" BoundFuncDesc 0097a938, initializer 007f6b10): value * 60.0 (0083df30),
-	// __ftol2_sse, seconds -> ticks (__allmul by 1000000), setTime 005e2570.
 	void Lighting::setMinutesAfterMidnight(double value)
 	{
 		setTime(boost::posix_time::seconds(value * 60.0));
@@ -165,8 +154,6 @@ namespace RBX
 		return skyParameters.geoLatitude;
 	}
 
-	// compares and stores skyParameters.geoLatitude (+0x224), raises
-	// prop_GeographicLatitude 0097a9f8, fires event_LightingChanged(false), then RunService::invalidateRunViews 00555350.
 	void Lighting::setGeographicLatitude(float value)
 	{
 		if (value != skyParameters.geoLatitude)
@@ -236,8 +223,6 @@ namespace RBX
 		}
 	}
 
-	// create<Lighting> 004adb60 (ServiceProvider::create<Lighting> reaches it).
-
 	G3D::Color3 Lighting::getAmbient() const
 	{
 		return ambient;
@@ -266,7 +251,6 @@ namespace RBX
 		}
 	}
 
-	// same shape as 005e22c0 for colorShiftBottom (+0x27c), raises desc 0097a99c.
 	void Lighting::setColorShiftBottom(G3D::Color3 value)
 	{
 		if (value != colorShiftBottom)

@@ -13,7 +13,6 @@ enum
 	AOC_SILENT_MODE = 8
 };
 
-// RobloxCrashReporter::ProcessException 00427b00). Frame 0x318 = eInfo + three MAX_PATH buffers.
 LONG CrashReporter::ProcessException(_EXCEPTION_POINTERS* ExceptionInfo)
 {
 	_MINIDUMP_EXCEPTION_INFORMATION eInfo;

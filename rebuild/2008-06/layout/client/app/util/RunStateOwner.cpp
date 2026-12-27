@@ -213,11 +213,9 @@ namespace RBX
 	void RunService::stepDataModel(boost::shared_ptr<DataModel> dataModel)
 	{
 		double start = getRealTime();
-		{
-			DataModel::Lock lock(dataModel);
-			dataModel->step(framePeriod);
-			physicsTime = getRealTime() - start;
-		}
+		DataModel::Lock lock(dataModel);
+		dataModel->step(framePeriod);
+		physicsTime = getRealTime() - start;
 	}
 
 	// Waits up to a second for all views to redraw.
@@ -228,12 +226,10 @@ namespace RBX
 		boost::xtime_get(&xt, 1);
 		xt.sec += 1;
 		bool result = false;
-		{
-			boost::mutex::scoped_lock lock(runMutex);
-			if (invalidRunViewCount == 0 || runViewsDoneCondition.timed_wait(lock, xt))
-				result = true;
-			renderTime = getRealTime() - start;
-		}
+		boost::mutex::scoped_lock lock(runMutex);
+		if (invalidRunViewCount == 0 || runViewsDoneCondition.timed_wait(lock, xt))
+			result = true;
+		renderTime = getRealTime() - start;
 		return result;
 	}
 

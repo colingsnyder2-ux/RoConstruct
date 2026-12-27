@@ -17,14 +17,12 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		// function-local static vector 00974b18 (guard 00974b30, vector ctor 004293d0, atexit 007fd1c0).
 		std::vector<const EnumDescriptor*>& EnumDescriptor::allEnums()
 		{
 			static std::vector<const EnumDescriptor*> enums;
 			return enums;
 		}
 
-		// out-of-line begin/end of allEnums() (checked const_iterator, called by CClassTreeView::OnInitialUpdate 00435eb0).
 		std::vector<const EnumDescriptor*>::const_iterator EnumDescriptor::enumsBegin()
 		{
 			return allEnums().begin();
@@ -35,132 +33,111 @@ namespace RBX
 			return allEnums().end();
 		}
 
-		// function-local static map 00974b34 (guard 00974b54, _Tree ctor 00446110, atexit 007fd200).
 		std::map<const Name*, const EnumDescriptor*>& EnumDescriptor::allEnumsByName()
 		{
 			static std::map<const Name*, const EnumDescriptor*> enums;
 			return enums;
 		}
 
-		// 0056c590 (`ret 8`): Type(typeName, type, "token" 0082f650) 004897a0, vtable 0082f648, allItems / enumCount /
-		// enumCountMSB zeroed, then allEnums().push_back (004213a0) and allEnumsByName()[&name] = this.
 		EnumDescriptor::EnumDescriptor(const char* typeName, const type_info& type)
-		    : Type(typeName, type, "token"),
-		      allItems(),
-		      enumCount(0),
-		      enumCountMSB(0)
+		    : Type(typeName, type, "token"), allItems(), enumCount(0), enumCountMSB(0)
 		{
 			allEnums().push_back(this);
 			allEnumsByName()[&name] = this;
 		}
 
-		// "Object" 00821634, type descriptor 00937010 (boost::shared_ptr<DescribedBase>)
-		template<>
+		template <>
 		const Type& Type::singleton<boost::shared_ptr<DescribedBase> >()
 		{
 			static Type type("Object", typeid(boost::shared_ptr<DescribedBase>));
 			return type;
 		}
 
-		// "Instance" 0082d92c, 00935980 (boost::shared_ptr<Instance>)
-		template<>
+		template <>
 		const Type& Type::singleton<boost::shared_ptr<Instance> >()
 		{
 			static Type type("Instance", typeid(boost::shared_ptr<Instance>));
 			return type;
 		}
 
-		// "Objects" 0082f6a0, 00938950 (boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >)
-		template<>
+		template <>
 		const Type& Type::singleton<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >()
 		{
 			static Type type("Objects", typeid(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >));
 			return type;
 		}
 
-		// "int" 00820df4, 0092bed0
-		template<>
+		template <>
 		const Type& Type::singleton<int>()
 		{
 			static Type type("int", typeid(int));
 			return type;
 		}
 
-		// "bool" 00820dec, 00929644
-		template<>
+		template <>
 		const Type& Type::singleton<bool>()
 		{
 			static Type type("bool", typeid(bool));
 			return type;
 		}
 
-		// "float" 00820e10, 0092bedc
-		template<>
+		template <>
 		const Type& Type::singleton<float>()
 		{
 			static Type type("float", typeid(float));
 			return type;
 		}
 
-		// "double" 0082f6a8, 0092bee8
-		template<>
+		template <>
 		const Type& Type::singleton<double>()
 		{
 			static Type type("double", typeid(double));
 			return type;
 		}
 
-		template<>
+		template <>
 		const Type& Type::singleton<ContentId>()
 		{
 			static Type type("Content", typeid(ContentId));
 			return type;
 		}
 
-		// "string" 0082f6b8, 0092bef8
-		template<>
+		template <>
 		const Type& Type::singleton<std::string>()
 		{
 			static Type type("string", typeid(std::string));
 			return type;
 		}
 
-		// "Vector3" 0082f6c0, 00946364
-		template<>
+		template <>
 		const Type& Type::singleton<G3D::Vector3>()
 		{
 			static Type type("Vector3", typeid(G3D::Vector3));
 			return type;
 		}
 
-		// "Vector2int16" 0082f6c8, 00931034
-		template<>
+		template <>
 		const Type& Type::singleton<G3D::Vector2int16>()
 		{
 			static Type type("Vector2int16", typeid(G3D::Vector2int16));
 			return type;
 		}
 
-		// "Color3" 0082f6d8, 009463a4
-		template<>
+		template <>
 		const Type& Type::singleton<G3D::Color3>()
 		{
 			static Type type("Color3", typeid(G3D::Color3));
 			return type;
 		}
 
-		// "Table" 0082f6e0, 0092bf60 (std::vector<Value>, the header's ValueCollection)
-		template<>
+		template <>
 		const Type& Type::singleton<ValueCollection>()
 		{
 			static Type type("Table", typeid(ValueCollection));
 			return type;
 		}
 
-		// "Tuple" 0082f6e8, 00946340 (.?AUTuple@Reflection@RBX@@), untagged, atexit 007fd2e0.
-
-		// "BrickColor" 0082f710, 00935398, tag "int" 00820df4: the tagged Type(name, type, tag) 004897a0
-		template<>
+		template <>
 		const Type& Type::singleton<BrickColor>()
 		{
 			static Type type("BrickColor", typeid(BrickColor), "int");
@@ -202,14 +179,12 @@ namespace RBX
 			classDescriptor.PropertyContainer::declare(this);
 		}
 
-// body; the allItems vector and Type base destruction are inline in the target).
+		// body; the allItems vector and Type base destruction are inline in the target).
 
 		EnumDescriptor::~EnumDescriptor()
 		{
 			allEnums().erase(std::find(allEnums().begin(), allEnums().end(), this));
 		}
-
-// RBX::Reflection::EnumDescriptor members (0056bf90..0056c520); allEnums() 0056bf90 is the private static accessor.
 
 		std::string PropertyDescriptor::getStringValue(const DescribedBase* instance) const
 		{
@@ -226,7 +201,7 @@ namespace RBX
 	namespace Reflection
 	{
 		// INFERRED: ModelInstance* is a reference-typed value; the Type is the generic "Object" type of the reference family
-		template<>
+		template <>
 		const Type& Type::singleton<ModelInstance*>()
 		{
 			static Type type("Object", typeid(ModelInstance*));
@@ -234,36 +209,58 @@ namespace RBX
 		}
 
 		// An enum property's type descriptor is the enum's own descriptor.
-		template<>
+		template <>
 		const Type& Type::singleton<HopperBin::BinType>()
 		{
 			return EnumDesc<HopperBin::BinType>::singleton();
 		}
-}}
+	}
+}
 #pragma float_control(pop)
 
 #pragma float_control(precise, on, push)
 
 namespace RBX
 {
-	template<> std::string StringConverter<G3D::Vector2int16>::convertToString(const G3D::Vector2int16& value) {
-		char buf[64]; std::sprintf(buf, "%d, %d", (int)value.x, (int)value.y); return buf;
+	template <>
+	std::string StringConverter<G3D::Vector2int16>::convertToString(const G3D::Vector2int16& value)
+	{
+		char buf[64];
+		std::sprintf(buf, "%d, %d", (int)value.x, (int)value.y);
+		return buf;
 	}
 
- namespace Reflection {
+	namespace Reflection
+	{
 		// INFERRED: header-inline in the exe (no address); returns the member.
-		const SignatureDescriptor& SignalDescriptor::getSignature() const { return signature; }
+		const SignatureDescriptor& SignalDescriptor::getSignature() const
+		{
+			return signature;
+		}
 
-		bool PropertyDescriptor::isPublic() const { return bIsPublic; }
+		bool PropertyDescriptor::isPublic() const
+		{
+			return bIsPublic;
+		}
 
-		bool EnumPropertyDescriptor::isWriteOnly() const { return false; }
-		void EnumPropertyDescriptor::getVariant(const DescribedBase* instance, Value& value) const { value = getEnumValue(instance); }
-		void EnumPropertyDescriptor::setVariant(DescribedBase* instance, const Value& value) const { setEnumValue(instance, value.get<int>()); }
-}
+		bool EnumPropertyDescriptor::isWriteOnly() const
+		{
+			return false;
+		}
+		void EnumPropertyDescriptor::getVariant(const DescribedBase* instance, Value& value) const
+		{
+			value = getEnumValue(instance);
+		}
+		void EnumPropertyDescriptor::setVariant(DescribedBase* instance, const Value& value) const
+		{
+			setEnumValue(instance, value.get<int>());
+		}
+	}
 
 	SimBody::~SimBody() {}
 
- namespace Reflection {
+	namespace Reflection
+	{
 		bool PropertyDescriptor::setStringValue(DescribedBase* instance, const std::string& text) const
 		{
 			hasStringValue();
@@ -280,11 +277,14 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::Tool, boost::shared
 
 #pragma float_control(pop)
 
-namespace RBX { namespace Reflection {
-			void PropertyDescriptor::read(
-			    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-			{
-				readValue(instance, element, binder);
-			}
-}
+namespace RBX
+{
+	namespace Reflection
+	{
+		void PropertyDescriptor::read(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		{
+			readValue(instance, element, binder);
+		}
+	}
 }

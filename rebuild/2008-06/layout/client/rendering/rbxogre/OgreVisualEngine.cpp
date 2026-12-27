@@ -26,12 +26,11 @@
 
 namespace Ogre
 {
-	Root* sRoot;                     // 0097db48 (the Root the initialiser 0067a7e0 creates with new(0x1f8))
-	static DWORD sVideoMemory;       // 0097db4c
+	Root* sRoot; // 0097db48 (the Root the initialiser 0067a7e0 creates with new(0x1f8))
+	static DWORD sVideoMemory; // 0097db4c
 	static bool sVideoMemoryQueried; // 0097db50
 
 	// Queries video memory through DirectDraw once and returns the cached value.
-	// 00678510 (callers 0045cc97, 0045d4fa, 0045e29a, 00670d5f, 0067ac33)
 	DWORD getVideoMemory()
 	{
 		if (!sVideoMemoryQueried)
@@ -58,7 +57,6 @@ namespace Ogre
 		return sVideoMemory;
 	}
 
-	// 006786f0 (called on the initialiser's failure paths 0067aa12 / 0067ae27 / 0067aea1)
 	void destroyRoot()
 	{
 		if (sRoot)
@@ -69,7 +67,6 @@ namespace Ogre
 	}
 
 	// Unloads resources that nothing else references, keeping names that match the patterns.
-	// 006792b0 (destructor 0067a1fd / 0067a240 / 0067a283, and 007aeb1b)
 	void releaseUnusedResources(ResourceManager& manager, const String& type, const StringVector& keepPatterns)
 	{
 		StringVector names;
@@ -101,15 +98,13 @@ namespace Ogre
 			manager.remove(resource);
 			if (resource.useCount() != 1)
 				LogManager::getSingleton().logMessage(String("Wrong ref count ") +
-				                                      StringConverter::toString(resource.useCount()) + " for " + type +
-				                                      " " + resource->getName());
+				    StringConverter::toString(resource.useCount()) + " for " + type + " " + resource->getName());
 			else
 				LogManager::getSingleton().logMessage(String("delete: ") + type + " " + resource->getName());
 		}
 	}
 
 	// Logs every resource in a manager with its reference count and group.
-	// 00678e20 (destructor 0067a2bb / 0067a2f3 / 0067a32b)
 	void dumpResources(ResourceManager& manager, const String& type)
 	{
 		ResourceManager::ResourceMapIterator it = manager.getResourceIterator();
@@ -118,13 +113,12 @@ namespace Ogre
 		{
 			ResourcePtr resource = it.getNext();
 			LogManager::getSingleton().logMessage(type + StringConverter::toString(index) +
-			                                      "(rc=" + StringConverter::toString(resource.useCount()) + ") " +
-			                                      resource->getName() + " grp=" + resource->getGroup());
+			    "(rc=" + StringConverter::toString(resource.useCount()) + ") " + resource->getName() +
+			    " grp=" + resource->getGroup());
 			++index;
 		}
 	}
 
-	// 006785b0 (VisualEngine constructor 006786dd)
 	FrameHistory::FrameHistory() : count(0) {}
 
 	// 0071f210 (ICF-folded getter, INFERRED name): returns the frame count at +0x0; RbxEntity 0067daf0 calls it.
@@ -133,14 +127,12 @@ namespace Ogre
 		return count;
 	}
 
-	// 006785f0 (RbxEntity 0067e26a)
 	void FrameHistory::push(const Frame& frame)
 	{
 		frames[count % 100] = frame;
 		++count;
 	}
 
-	// 00678630 (CRobloxView 0045e00d / 0045e302 / 0045e590, RbxEntity 0067de7d / 0067e277 / 0067ee23)
 	FrameHistory::Frame* FrameHistory::get(int ago)
 	{
 		int index = count - ago - 1;
@@ -148,7 +140,6 @@ namespace Ogre
 	}
 
 	// Returns the median of the last n frame times, or -1 if there are too few.
-	// 00679990 (RbxEntity 0067de8c)
 	float FrameHistory::median(int n)
 	{
 		if (n > 99 || count < n)
@@ -161,19 +152,12 @@ namespace Ogre
 		return values[n / 2];
 	}
 
-	// 006786c0
 	VisualEngine::VisualEngine()
-	    : sceneManager(0),
-	      camera(0),
-	      renderTarget(0),
-	      viewport(0),
-	      twoD(0),
-	      largeVertexBufferSetting(-1)
+	    : sceneManager(0), camera(0), renderTarget(0), viewport(0), twoD(0), largeVertexBufferSetting(-1)
 	{
 	}
 
 	// Tears down the scene and render target and releases unused Ogre resources.
-	// 0067a130
 	VisualEngine::~VisualEngine()
 	{
 		if (!sRoot)
@@ -379,27 +363,27 @@ namespace Ogre
 					{
 						switch (desc.Format)
 						{
-						case D3DFMT_D16_LOCKABLE:
-						case D3DFMT_D16:
-							zBufferBits = 16;
-							break;
-						case D3DFMT_D15S1:
-							zBufferBits = 15;
-							break;
-						case D3DFMT_D32:
-						case D3DFMT_D32F_LOCKABLE:
-							zBufferBits = 32;
-							break;
-						case D3DFMT_D24S8:
-						case D3DFMT_D24X8:
-						case D3DFMT_D24X4S4:
-						case D3DFMT_D24FS8:
-							zBufferBits = 24;
-							break;
-						default:
-							zBufferBits = 32;
-							LogManager::getSingleton().logMessage("RBX unknown zbuffer format");
-							break;
+							case D3DFMT_D16_LOCKABLE:
+							case D3DFMT_D16:
+								zBufferBits = 16;
+								break;
+							case D3DFMT_D15S1:
+								zBufferBits = 15;
+								break;
+							case D3DFMT_D32:
+							case D3DFMT_D32F_LOCKABLE:
+								zBufferBits = 32;
+								break;
+							case D3DFMT_D24S8:
+							case D3DFMT_D24X8:
+							case D3DFMT_D24X4S4:
+							case D3DFMT_D24FS8:
+								zBufferBits = 24;
+								break;
+							default:
+								zBufferBits = 32;
+								LogManager::getSingleton().logMessage("RBX unknown zbuffer format");
+								break;
 						}
 					}
 					else
@@ -460,8 +444,7 @@ namespace Ogre
 			LogManager::getSingleton().logMessage("RBX vidMemSize=" + StringConverter::toString(videoMemorySize));
 
 			bool smallBuffers = maxVertexIndex < 0x10000 || StringUtil::match(deviceName, "*Intel*", false) ||
-			                    StringUtil::match(deviceName, "*GeForce*MX*", false) ||
-			                    videoMemorySize / (1024 * 1024) < 32;
+			    StringUtil::match(deviceName, "*GeForce*MX*", false) || videoMemorySize / (1024 * 1024) < 32;
 			if (smallBuffers)
 			{
 				LogManager::getSingleton().logMessage("RBX useLargeVertexBuffer=false");
@@ -525,7 +508,10 @@ namespace Ogre
 		unsigned index;
 		float priority;
 
-		bool operator<(const RankedSubIndex& rhs) const { return priority < rhs.priority; }
+		bool operator<(const RankedSubIndex& rhs) const
+		{
+			return priority < rhs.priority;
+		}
 	};
 
 	// Culls parts against the camera and limits shadow work when frame time changes.
@@ -605,8 +591,8 @@ namespace Ogre
 							selected = (int)(minimum * last.values[1]);
 						else
 						{
-							float factor = 1.0f - Math::Sin((median - low) * Math::HALF_PI / (high - low), false) *
-							                          (1.0f - minimum);
+							float factor = 1.0f -
+							    Math::Sin((median - low) * Math::HALF_PI / (high - low), false) * (1.0f - minimum);
 							selected = (int)(factor * last.values[1]);
 						}
 						if (selected < static_cast<float>(mSubEntityList.size()) * minimum)
@@ -694,13 +680,11 @@ extern "C" void __fastcall createG3DRenderDevice(RenderDeviceOwner* self, int un
 		    "This computer does not have correctly installed graphics drivers and is using the default Microsoft OpenGL implementation");
 		throw std::runtime_error(msg);
 	}
-	{
-		G3D::RenderDevice* dev = new G3D::RenderDevice();
-		G3D::RenderDevice* old = self->renderDevice;
-		if (dev != old && old)
-			delete old;
-		self->renderDevice = dev;
-	}
+	G3D::RenderDevice* dev = new G3D::RenderDevice();
+	G3D::RenderDevice* old = self->renderDevice;
+	if (dev != old && old)
+		delete old;
+	self->renderDevice = dev;
 	if (!self->renderDevice->init(self->window, G3D::Log::common()))
 	{
 		delete self->renderDevice;

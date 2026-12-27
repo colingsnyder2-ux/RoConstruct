@@ -61,12 +61,12 @@ namespace RBX
 		{
 			switch (event.eventType)
 			{
-			case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
-				setMenuState(SHOWN_APPEARING);
-				return GuiResponse::used();
-			case UIEvent::MOUSE_LEFT_BUTTON_UP:
-				setMenuState(SHOWN);
-				return GuiResponse::used();
+				case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
+					setMenuState(SHOWN_APPEARING);
+					return GuiResponse::used();
+				case UIEvent::MOUSE_LEFT_BUTTON_UP:
+					setMenuState(SHOWN);
+					return GuiResponse::used();
 			}
 
 			return GuiResponse::used();
@@ -85,13 +85,13 @@ namespace RBX
 		{
 			switch (event.eventType)
 			{
-			case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
-			case UIEvent::MOUSE_LEFT_BUTTON_UP:
-				setMenuState(SHOWN_APPEARING);
-				return GuiResponse::used();
-			case UIEvent::MOUSE_MOVE:
-				setMenuState(HOVER);
-				return GuiResponse::used();
+				case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
+				case UIEvent::MOUSE_LEFT_BUTTON_UP:
+					setMenuState(SHOWN_APPEARING);
+					return GuiResponse::used();
+				case UIEvent::MOUSE_MOVE:
+					setMenuState(HOVER);
+					return GuiResponse::used();
 			}
 
 			return GuiResponse::notUsed();
@@ -184,30 +184,30 @@ namespace RBX
 
 		switch (event.eventType)
 		{
-		case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
-		case UIEvent::MOUSE_LEFT_BUTTON_UP:
-		{
-			GuiResponse response = GuiItem::process(event);
-			if (response.wasNotUsed() || response.wasFinished())
+			case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
+			case UIEvent::MOUSE_LEFT_BUTTON_UP:
 			{
-				if (response.wasFinished())
-					loseFocus();
-				setMenuState(NOTHING);
+				GuiResponse response = GuiItem::process(event);
+				if (response.wasNotUsed() || response.wasFinished())
+				{
+					if (response.wasFinished())
+						loseFocus();
+					setMenuState(NOTHING);
+				}
+				return response;
 			}
-			return response;
-		}
-		case UIEvent::MOUSE_MOVE:
-		{
-			MenuState oldFocusMenuState = oldFocus ? oldFocus->menuState : NOTHING;
-			GuiItem::process(event);
-			if (oldFocus)
+			case UIEvent::MOUSE_MOVE:
 			{
-				UnifiedWidget* newFocus = dynamic_cast<UnifiedWidget*>(getFocus());
-				if (newFocus && newFocus != oldFocus)
-					newFocus->setMenuState(oldFocusMenuState);
+				MenuState oldFocusMenuState = oldFocus ? oldFocus->menuState : NOTHING;
+				GuiItem::process(event);
+				if (oldFocus)
+				{
+					UnifiedWidget* newFocus = dynamic_cast<UnifiedWidget*>(getFocus());
+					if (newFocus && newFocus != oldFocus)
+						newFocus->setMenuState(oldFocusMenuState);
+				}
+				return GuiResponse::used();
 			}
-			return GuiResponse::used();
-		}
 		}
 
 		return GuiResponse::notUsed();
@@ -242,14 +242,14 @@ namespace RBX
 				G3D::Vector2 size = item->getSize();
 				switch (layoutStyle)
 				{
-				case Layout::HORIZONTAL:
-					result.x += size.x;
-					result.y = G3D::max(result.y, size.y);
-					break;
-				case Layout::VERTICAL:
-					result.x = G3D::max(result.x, size.x);
-					result.y += size.y;
-					break;
+					case Layout::HORIZONTAL:
+						result.x += size.x;
+						result.y = G3D::max(result.y, size.y);
+						break;
+					case Layout::VERTICAL:
+						result.x = G3D::max(result.x, size.x);
+						result.y += size.y;
+						break;
 				}
 			}
 		}
@@ -275,10 +275,10 @@ namespace RBX
 				}
 				switch (layoutStyle)
 				{
-				case Layout::HORIZONTAL:
-				case Layout::VERTICAL:
-					position[layoutStyle] += item->getSize()[layoutStyle];
-					break;
+					case Layout::HORIZONTAL:
+					case Layout::VERTICAL:
+						position[layoutStyle] += item->getSize()[layoutStyle];
+						break;
 				}
 			}
 		}
@@ -290,11 +290,9 @@ namespace RBX
 	{
 		if (isVisible())
 		{
-			{
-				GuiResponse response = GuiItem::process(event);
-				if (response.wasUsed())
-					return response;
-			}
+			GuiResponse response = GuiItem::process(event);
+			if (response.wasUsed())
+				return response;
 			if (backdropColor.a > 0.0f && event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN &&
 			    event.eventType <= UIEvent::MOUSE_IDLE && getMyRect().pointInRect(event.mousePosition))
 				return GuiResponse::used();
@@ -344,10 +342,7 @@ namespace RBX
 	}
 
 	PercentPanel::PercentPanel(Rect::Location xLoc, Rect::Location yLoc, const G3D::Vector2 pos)
-	    : TopMenuBar(),
-	      xLocation(xLoc),
-	      yLocation(yLoc),
-	      position(pos)
+	    : TopMenuBar(), xLocation(xLoc), yLocation(yLoc), position(pos)
 	{
 	}
 
@@ -426,7 +421,6 @@ namespace RBX
 		return G3D::iRound(floorf(fontSize * toPixelSize(percentSize).x * 0.001f));
 	}
 
-	// (0.7, 0.7, 0.7, 1) from 008288b8 and fld1.
 	const G3D::Color4& GuiItem::menuSelect()
 	{
 		static G3D::Color4 c(0.7f, 0.7f, 0.7f, 1.0f);
@@ -453,17 +447,17 @@ namespace RBX
 
 		switch (align)
 		{
-		case Adorn::XALIGN_LEFT:
-		default:
-			pos.x = myRect.low.x + size.x * 0.1f;
-			break;
+			case Adorn::XALIGN_LEFT:
+			default:
+				pos.x = myRect.low.x + size.x * 0.1f;
+				break;
 
-		case Adorn::XALIGN_RIGHT:
-			pos.x = myRect.high.x - size.x * 0.1f;
-			break;
+			case Adorn::XALIGN_RIGHT:
+				pos.x = myRect.high.x - size.x * 0.1f;
+				break;
 
-		case Adorn::XALIGN_CENTER:
-			break;
+			case Adorn::XALIGN_CENTER:
+				break;
 		}
 
 		adorn->drawFont2D(
@@ -475,7 +469,6 @@ namespace RBX
 		item->setParent(this);
 	}
 
-	// (0, 28.0f 0082f864).
 	G3D::Vector2 UnifiedWidget::childOffset() const
 	{
 		return G3D::Vector2(0.0f, 28.0f);
@@ -514,8 +507,6 @@ namespace RBX
 		}
 	}
 
-	// adorn->rect2d (slot 11) / outlineRect2d (slot 10) of the out-of-line getMyRect2D 00573960, then
-	// label2d 00573360 with Color3::black, Color4::clear (007baf10) and XAlign 2.
 	void UnifiedWidget::render2dMe(Adorn* adorn)
 	{
 		adorn->rect2d(getMyRect2D(), menuState != NOTHING ? menuSelect() : G3D::Color4(G3D::Color3::white()));
@@ -537,7 +528,6 @@ namespace RBX
 		}
 	}
 
-	// isVisible (slot 21), render2dMe (slot 28), render2dChildren 00574280.
 	void UnifiedWidget::render2d(Adorn* adorn)
 	{
 		if (isVisible())
@@ -547,7 +537,6 @@ namespace RBX
 		}
 	}
 
-	// canvas height GuiRoot::canvasSize.y (00974d7c), rows of size.y + 4 between 20 and canvas - 120.
 	G3D::Vector2 UnifiedWidget::firstChildPosition() const
 	{
 		G3D::Vector2 position = getPosition();
@@ -581,7 +570,6 @@ namespace RBX
 		return position;
 	}
 
-	// 005cf4e0 (folded with Widget::onLoseFocus).
 	bool UnifiedWidget::canLoseFocus()
 	{
 		return true;
@@ -613,15 +601,15 @@ namespace RBX
 		{
 			switch (menuState)
 			{
-			case NOTHING:
-				return processNothing(event);
-			case HOVER:
-				return processHover(event);
-			case SHOWN_APPEARING:
-			case SHOWN:
-				return processShown(event);
-			default:
-				return GuiResponse::notUsed();
+				case NOTHING:
+					return processNothing(event);
+				case HOVER:
+					return processHover(event);
+				case SHOWN_APPEARING:
+				case SHOWN:
+					return processShown(event);
+				default:
+					return GuiResponse::notUsed();
 			}
 		}
 		else

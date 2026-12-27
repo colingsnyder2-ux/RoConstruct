@@ -85,8 +85,6 @@ namespace RBX
 
 	// the 2008 item names itself after its class and refuses a second instance.
 
-	// 005640a0 (deleting 00565bd0).
-
 	// Registers the error reporting mode names.
 	Reflection::EnumDesc<DebugSettings::ErrorReporting>::EnumDesc()
 	    : EnumDescriptor("ErrorReporting", typeid(DebugSettings::ErrorReporting))
@@ -113,7 +111,6 @@ namespace RBX
 		addPair(Debugable::IgnoreAssert, "IgnoreAssert");
 	}
 
-	// Dynamic initializers 007f2c30..007f3200, in this order (Functionality 5 = STANDARD, 4 = STREAMING).
 	static Reflection::PropDescriptor<DebugSettings, float> prop_ShaderModel(
 	    "ShaderModel", "Profile", &DebugSettings::shaderModel, NULL, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::PropDescriptor<DebugSettings, int> prop_VideoMemory(
@@ -271,8 +268,6 @@ namespace RBX
 		}
 	}
 
-	// 00565da0. identity-registry also names 00565d40 and 00448ed0 setAssertAction; by source order and its int
-	// global 0x97ac54 / prop 0x9744f4, 00565d40 is setEnvironmentalThrottle.
 	void DebugSettings::setAssertAction(Debugable::AssertAction value)
 	{
 		if (value != Debugable::assertAction)
@@ -331,9 +326,6 @@ namespace RBX
 	{
 		return Render::SpecData().videoMemory;
 	}
-
-// 2008 RBX::DebugSettings ctor. Base GlobalSettingsItem ctor (005655b0) runs first,
-// then vtables are set, then the members, then setName("Diagnostics").
 
 	// Returns the graphics card name.
 	std::string DebugSettings::gfxcard() const
@@ -454,8 +446,6 @@ namespace RBX
 			return false;
 		}
 	}
-
-// Soundscape::playCountProperty 00977010: "PlayCount" / "Data", getter 005b65a0, setter 005bda10, STREAMING.
 
 	namespace Soundscape
 	{

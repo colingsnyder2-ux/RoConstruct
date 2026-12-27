@@ -77,9 +77,6 @@ namespace RBX
 		}
 	}
 
-	// Primitive::setCoordinateFrame 005e8200, call at 005e8287): Assembly::assemblyPrimEnd 005e5fc0, then
-	// assemblyPrimBegin 005e5fa0, each primitive (++ 00647640) passed to
-	// ContactManager::onPrimitiveExtentsChanged 0060cc50 through contactManager (+0x84).
 	void World::onAssemblyExtentsChanged(Assembly* a)
 	{
 		PrimIterator end = a->assemblyPrimEnd();
@@ -90,9 +87,6 @@ namespace RBX
 		}
 	}
 
-	// World::step 005e9fd0): breakableJoints (+0xc4) walked with the iterator advanced before the test (++ 005e9340),
-	// IPipelined::inKernel (currentStage slot 1 == 7, the kernel-stages StageType numbering) and Joint slot 7 isBroken,
-	// then AutoDestroy raised on the +0x20 base (005e99d0) under inJointNotification (+0xa5).
 	void World::doBreakJoints()
 	{
 		std::set<Joint*>::iterator it = breakableJoints.begin();
@@ -118,7 +112,6 @@ namespace RBX
 		return state == 3 || state == 1 || state == 2;
 	}
 
-	// 005e9550 (`ret 4`, caller World::step 005ea193); see World2008.h.
 	void World::sub_005e9550(int unused)
 	{
 		for (int i = 0; i < primitives.size(); i++)
@@ -137,7 +130,6 @@ namespace RBX
 		}
 	}
 
-	// 005e9bb0 (caller World::step 005e9fd0 inside a Profiling::Mark); see World2008.h.
 	void World::sub_005e9bb0()
 	{
 		unknownB8.resize(0);
@@ -158,9 +150,6 @@ namespace RBX
 		}
 	}
 
-	// findStage(SLEEP_STAGE 5) from the first stage (+0x88), the awake assemblies (+0x120), the assembly root primitive's
-	// getCoordinateFrame 005e82c0 translation.y (+0x28) against [0083f8a0], then assemblyPrimEnd 005e5fc0 /
-	// assemblyPrimBegin 005e5fa0 / ++ 00647640 and the inline G3D::Array::append.
 	void World::computeFallen(G3D::Array<Primitive*>& fallen) const
 	{
 		const SleepStage::AssemblySet& awake =
@@ -185,8 +174,6 @@ namespace RBX
 		}
 	}
 
-	// PartInstance::onAncestorChanged 0059aae0, call at 0059ab3a): primitives.fastAppend (worldIndex +0x50 = size,
-	// Array::append 0059a190), world +0x58 = this, then the first stage and the ContactManager.
 	void World::insertPrimitive(Primitive* p)
 	{
 		primitives.fastAppend(p);
@@ -196,9 +183,6 @@ namespace RBX
 		contactManager->onPrimitiveAdded(p);
 	}
 
-	// PartInstance::onAncestorChanged 0059aae0, call at 0059ab21): destroyJoints(p, NULL) 005ea3f0,
-	// ContactManager 0060cc40, first stage 0064a400, primitives.fastRemove (last element moved into p's slot,
-	// resize 00599a70, worldIndex = -1), world = NULL.
 	void World::removePrimitive(Primitive* p)
 	{
 		destroyJoints(p, NULL);
@@ -212,9 +196,6 @@ namespace RBX
 		p->world = NULL;
 	}
 
-	// World::insertJoint. With both ends set and distinct, an already existing joint between them (Primitive::getJoint
-	// 005e7ce0) is destroyed through destroyJoint 005e9dd0; then the first stage (+0x88) onEdgeAdded (slot 4),
-	// ++numJoints (+0xe4), breakableJoints.insert for a breakable joint.
 	void World::insertJoint(Joint* j)
 	{
 		Primitive* p0 = j->getPrimitive(0);
@@ -232,8 +213,7 @@ namespace RBX
 			breakableJoints.insert(j);
 	}
 
-	// 005e9b80 (`ret 8`): the assembly root primitive ([[a+0x24]+0x1c]) raised on
-	// the +0x40 (AssemblyPhysicsOn) or +0x60 (AssemblyPhysicsOff) notifier base. INFERRED name; see World2008.h.
+	// INFERRED name; see World2008.h.
 	void World::notifyAssemblyPhysics(Assembly* a, bool on)
 	{
 		Primitive* root = a->getRootClump()->getRootPrimitive();
@@ -270,8 +250,6 @@ namespace RBX
 		numJoints--;
 	}
 
-	// the primitive's assembly (005e7570), the SLEEP_STAGE (5) found by the findStage walk from the first stage
-	// (+0x88), then SleepStage::onWakeUpRequest 0064b890 (assembly, flag). Nothing happens without an assembly.
 	void World::ticklePrimitive(Primitive* p, bool value)
 	{
 		Assembly* assembly = p->getAssembly();
@@ -329,8 +307,6 @@ namespace RBX
 		touchOther.append(touchOtherP);
 	}
 
-	// mov eax, [ecx+0x84] (contactManager); mov ecx, [eax] (spatialHash); mov eax, [ecx+0x78]; ret.
-	// World.cpp order.
 	int World::getNumHashNodes() const
 	{
 		return contactManager->getSpatialHash().getNodesOut();
@@ -341,8 +317,6 @@ namespace RBX
 	{
 		return contactManager->getSpatialHash().getMaxBucket();
 	}
-
-	// the 2008 Assembly of v8world/AssemblyLayout.h (assemblyPrimBegin 005e5fa0 / assemblyPrimEnd 005e5fc0), which this
 
 	void World::createJoints(Primitive* p)
 	{
@@ -378,20 +352,17 @@ namespace RBX
 
 // World +0x88 is a CleanStage under the kernel-stages opt-in (first native-flags include; 2008 StageType numbering).
 
-	// mov ecx, [ecx+0x88]; jmp CleanStage::onJointPrimitiveNulling 0064a420
 	#pragma auto_inline(off)
 void World::onJointPrimitiveNulling(Joint* j, Primitive* p)
 	{
 		jointStage->onJointPrimitiveNulling(j, p);
 	}
 
-	// tail call of CleanStage::onJointPrimitiveSet 0064a460
 	void World::onJointPrimitiveSet(Joint* j, Primitive* p)
 	{
 		jointStage->onJointPrimitiveSet(j, p);
 	}
 
-	// vtable +0x10), then numContacts (+0xe8) is incremented. Callers ContactManager::onNewPair 0060d8c8 / getHit.
 	#pragma auto_inline(on)
 void World::insertContact(Contact* c)
 	{
@@ -399,7 +370,6 @@ void World::insertContact(Contact* c)
 		numContacts++;
 	}
 
-	// of the contact, then --numContacts. Caller ContactManager::onPrimitiveGeometryTypeChanged 0060d995.
 	void World::destroyContact(Contact* c)
 	{
 		jointStage->onEdgeRemoving(c);
@@ -429,27 +399,21 @@ void World::insertContact(Contact* c)
 		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveCanSleepChanged(p);
 	}
 
-	// findStage(CLUMP_STAGE 2) walk, then ClumpStage::onPrimitiveAddedAnchor 0064cc40
 	void World::onPrimitiveAddedAnchor(Primitive* p)
 	{
 		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveAddedAnchor(p);
 	}
 
-	// findStage(CLUMP_STAGE 2) walk, then ClumpStage 0064ccf0 (anchor removal)
 	void World::onPrimitiveRemovingAnchor(Primitive* p)
 	{
 		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveRemovedAnchor(p);
 	}
 
-	// findStage(CLUMP_STAGE 2) walk, then tail call of ClumpStage 0064cad0 (no argument: process)
 	void World::update()
 	{
 		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->process();
 	}
 
-	// 005e9dd0 (`ret 4`, only caller World::insertJoint 005ea320 at 005ea34e, after
-	// Primitive::getJoint(p0, p1) 005e7ce0 found an existing joint): the private World::destroyJoint(Joint*) that the
-	// engine-world World.h declares (no body elsewhere). Sets inJointNotification (+0xa5), raises AutoDestroy through
 	void World::destroyJoint(Joint* j)
 	{
 		inJointNotification = true;

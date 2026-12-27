@@ -50,16 +50,16 @@ namespace RBX
 		{
 			switch (size.x)
 			{
-			case 1:
-				return 0.23f;
-			case 2:
-				return 1.49f;
-			case 3:
-				return 4.43f;
-			case 4:
-				return 11.5f;
-			default:
-				return (float)(size.x * size.x * size.x) * 0.175f;
+				case 1:
+					return 0.23f;
+				case 2:
+					return 1.49f;
+				case 3:
+					return 4.43f;
+				case 4:
+					return 11.5f;
+				default:
+					return (float)(size.x * size.x * size.x) * 0.175f;
 			}
 		}
 
@@ -67,49 +67,50 @@ namespace RBX
 
 		switch (x)
 		{
-		case 1:
-			switch (size.y)
-			{
 			case 1:
-				switch (size.z)
+				switch (size.y)
 				{
-				case 1:
-					return 0.91f;
-				case 2:
-					return 1.61f;
-				case 3:
-					return 2.0f;
-				case 4:
-					return 2.13f;
-				default:
-					return (float)size.z * 0.4f;
-				}
-			case 2: {
-				int z = size.z;
+					case 1:
+						switch (size.z)
+						{
+							case 1:
+								return 0.91f;
+							case 2:
+								return 1.61f;
+							case 3:
+								return 2.0f;
+							case 4:
+								return 2.13f;
+							default:
+								return (float)size.z * 0.4f;
+						}
+					case 2:
+					{
+						int z = size.z;
 
-				switch (z)
-				{
-				case 2:
-					return 3.5f;
-				case 3:
-					return 4.16f;
-				case 4:
-					return 4.79f;
-				}
+						switch (z)
+						{
+							case 2:
+								return 3.5f;
+							case 3:
+								return 4.16f;
+							case 4:
+								return 4.79f;
+						}
 
-				return (float)z < 15.0f ? (float)z * 0.9f : (float)z * 0.75f;
-			}
-			case 3:
-				return (float)size.z < 7.0f ? (float)size.z * 1.66f : (float)size.z * 1.18f;
-			case 4:
-				return (float)size.z < 7.0f ? (float)size.z * 2.26f : (float)size.z * 1.53f;
+						return (float)z < 15.0f ? (float)z * 0.9f : (float)z * 0.75f;
+					}
+					case 3:
+						return (float)size.z < 7.0f ? (float)size.z * 1.66f : (float)size.z * 1.18f;
+					case 4:
+						return (float)size.z < 7.0f ? (float)size.z * 2.26f : (float)size.z * 1.53f;
+					default:
+						return ((float)size.y * 0.3f + 0.66f) * (float)size.z;
+				}
+			case 2:
+				break;
 			default:
-				return ((float)size.y * 0.3f + 0.66f) * (float)size.z;
-			}
-		case 2:
-			break;
-		default:
-			return (float)(size.z * size.y * x) * 0.25f;
+				return (float)(size.z * size.y * x) * 0.25f;
 		}
 
 		int y = size.y;
@@ -117,49 +118,49 @@ namespace RBX
 
 		switch (y)
 		{
-		case 2: {
-			int z = size.z;
-
-			switch (z)
-			{
 			case 2:
-				return 7.34f;
-			case 3:
-				return 9.9f;
-			case 4:
-				return 11.22f;
-			}
-
-			value = (float)z;
-			if (value < 15.0f)
-				return value * 1.9f;
-			break;
-		}
-		case 3: {
-			int z = size.z;
-
-			switch (z)
 			{
-			case 3:
-				return 15.0f;
-			case 4:
-				return 19.0f;
-			}
+				int z = size.z;
 
-			value = (float)z;
-			if (value < 15.0f)
-				return value + value;
-			break;
-		}
-		default:
-			return ((float)y * 0.66f) * size.z;
+				switch (z)
+				{
+					case 2:
+						return 7.34f;
+					case 3:
+						return 9.9f;
+					case 4:
+						return 11.22f;
+				}
+
+				value = (float)z;
+				if (value < 15.0f)
+					return value * 1.9f;
+				break;
+			}
+			case 3:
+			{
+				int z = size.z;
+
+				switch (z)
+				{
+					case 3:
+						return 15.0f;
+					case 4:
+						return 19.0f;
+				}
+
+				value = (float)z;
+				if (value < 15.0f)
+					return value + value;
+				break;
+			}
+			default:
+				return ((float)y * 0.66f) * size.z;
 		}
 
 		return value * 1.5f;
 	}
 
-	// getKmsMaxJointForce. G3D::iRound (fistp) of both grid sizes clamped to at least 1, width = max, overlap = min;
-	// 1/7 (0084ac8c), 0.5 (00819bac), 7500.
 	const float Constants::getKmsMaxJointForce(float grid1, float grid2)
 	{
 		int grid1int = std::max(1, G3D::iRound(grid1));
@@ -187,7 +188,7 @@ namespace RBX
 	// defined after its reader, so the initializer is not visible to it.
 	const float Constants::MAX_LEGO_JOINT_FORCES_MEASURED[7] = {0.0f, 1.098f, 2.134f, 2.427f, 3.191f, 4.571f, 4.681f};
 
-// RBX::Constants::uiDt 006492f0: the 30 Hz UI step. INFERRED: written 1/30 (the exe holds the folded float).
+	// RBX::Constants::uiDt 006492f0: the 30 Hz UI step. INFERRED: written 1/30 (the exe holds the folded float).
 
 	const float Constants::uiDt()
 	{

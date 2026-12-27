@@ -4,8 +4,6 @@
 #include "v8datamodel/Teams.h"
 #include "Network/Players.h" // native Network::Players (ServiceProvider::find<Players>, 00491d50)
 
-// getTeamColorForHumanoid 005d6180: native ModelInstance, Instance::findFirstChildOfType<Humanoid> (005d5f40) and the
-// native 2008 Humanoid (humanoid/Humanoid2008.h only; never together with humanoid/Humanoid.h).
 #include "v8datamodel/ModelInstance.h"
 #include "humanoid/Humanoid2008.h"
 
@@ -13,7 +11,6 @@ namespace RBX
 {
 	const char sTeams[] = "Teams"; // 0083cd08 (constructor 005d6850, classDescriptor 005d6000)
 
-	// Dynamic initializers 007f6270 (RebalanceTeams, 0097a1c8) and 007f62a0 (GetTeams, 0097a208).
 	static Reflection::BoundFuncDesc<Teams, void(void), 0> teams_rebalanceTeamsFunction(&Teams::rebalanceTeams,
 	    "RebalanceTeams", Reflection::FunctionDescriptor::NeedTrustedCaller); // 2008 pushes security 0
 	static Reflection::BoundFuncDesc<Teams, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void),

@@ -17,9 +17,9 @@ namespace RBX
 		void Balancing::onComputeForce(float)
 		{
 			// INFERRED: three unused locals the original frame needs to match.
-			float roc_dd0 = 0;
-			float roc_dd1 = 0;
-			float roc_dd2 = 0;
+			float unused0 = 0;
+			float unused1 = 0;
+			float unused2 = 0;
 			Body* torso = getHumanoid()->getTorsoBody();
 			if (!torso)
 				return;

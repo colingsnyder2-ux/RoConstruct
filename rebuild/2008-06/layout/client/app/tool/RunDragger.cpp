@@ -20,7 +20,6 @@ namespace RBX
 		surface = snapExtents.closestFace(hitInSnap);
 	}
 
-	// 0066c640 (2008: plus the two function-local debug copies 0097da0c / 0097da20)
 	void RunDragger::SnapInfo::updateHitFromSurface(const G3D::Ray& mouseRay)
 	{
 		Extents snapExtents = snap->getExtentsLocal();
@@ -54,7 +53,6 @@ namespace RBX
 		return (hitInSnap - clipInSnap).magnitude();
 	}
 
-	// 0066c900 (SnapInfo() 0066c600 inlined; the out-of-line copy is emitted for findSnap)
 	RunDragger::RunDragger() : workspace(NULL), drag(NULL) {}
 
 	RunDragger::~RunDragger() {}
@@ -131,7 +129,6 @@ namespace RBX
 		return found ? answer : SnapInfo();
 	}
 
-	// 0066cc70 (also inlined into snap)
 	bool RunDragger::notTried(Primitive* check, const G3D::Array<Primitive*>& tried)
 	{
 		RBXASSERT(check != drag);
@@ -256,7 +253,6 @@ namespace RBX
 		RBXASSERT(!workspace->getWorld()->getContactManager().intersectingOthers(drag, 0.01f));
 	}
 
-	// inlined into snap 0066e550 (World +0x84 ContactManager, intersectingOthers 0060dcd0)
 	inline bool RunDragger::colliding()
 	{
 		return workspace->getWorld()->getContactManager().intersectingOthers(drag, 0.01f);
@@ -317,7 +313,6 @@ namespace RBX
 		turnUpright(dragPart.lock().get());
 	}
 
-	// 0066e1a0 (G3D::Array<NormalId>::append 0066d3c0 / resize 0066cfd0 instantiated here)
 	bool RunDragger::fallOffPart(bool& changed)
 	{
 		G3D::Array<NormalId> tried;

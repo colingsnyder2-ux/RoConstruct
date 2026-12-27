@@ -157,13 +157,13 @@ namespace RBX
 
 	// Reuses an existing unmatched connector for the same feature pair, or creates one.
 	ContactConnector* BlockBlockContact::matchContactConnector(
-	    Body* b0, Body* b1, GeoPairType _pairType, int param0, int param1)
+	    Body* b0, Body* b1, GeoPairType _pairType, int id0, int id1)
 	{
 		for (int i = 0; i < matched.size(); i++)
 		{
 			if (matched[i] == false)
 			{
-				if (connectors[i]->match(b0, b1, _pairType, param0, param1))
+				if (connectors[i]->match(b0, b1, _pairType, id0, id1))
 				{
 					matched[i] = true;
 					Contact::contactPairMatches++;
@@ -638,7 +638,6 @@ namespace RBX
 		return connectors[i];
 	}
 
-	// Contact::deleteConnector 00606d10 inlined (same original unit), without its own null test.
 	void BlockBlockContact::deleteAllConnectors()
 	{
 		for (int i = 0; i < connectors.size(); ++i)
@@ -652,9 +651,7 @@ namespace RBX
 		matched.fastClear();
 	}
 
-	// from the last connector down; connector i is removed unless matched[i] and its GeoPair test
-	// G3D::Array::fastRemove on both arrays (resize 006078f0 / 0047ff20 with shrink), then Contact::deleteConnector
-	// 00606d10 inlined as in deleteAllConnectors: Kernel::removeConnector 005fb1f0 and the deleting destructor.
+	// From the last connector down, removes every connector whose GeoPair was not matched.
 	void BlockBlockContact::deleteUnmatchedConnectors()
 	{
 		for (int i = connectors.size() - 1; i >= 0; i--)

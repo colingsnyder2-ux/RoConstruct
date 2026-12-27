@@ -62,10 +62,7 @@ namespace RBX
 
 		LevelBuilder::LevelBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, G3D::Vector3 size,
 		    RenderSurfaceTypes surfaceTypes)
-		    : halfSize(size * 0.5f),
-		      surfaceTypes(surfaceTypes),
-		      level(level),
-		      textureScale(2.0f, 2.0f)
+		    : halfSize(size * 0.5f), surfaceTypes(surfaceTypes), level(level), textureScale(2.0f, 2.0f)
 		{
 		}
 
@@ -85,14 +82,14 @@ namespace RBX
 		{
 			switch (level->primitive)
 			{
-			case G3D::RenderDevice::TRIANGLES:
-				level->indexArray.append(RenderBase::Mesh::allocVertex(a, 1), RenderBase::Mesh::allocVertex(b, 1),
-				    RenderBase::Mesh::allocVertex(c, 1));
-				break;
-			case G3D::RenderDevice::QUADS:
-				level->indexArray.append(RenderBase::Mesh::allocVertex(a, 1), RenderBase::Mesh::allocVertex(a, 1),
-				    RenderBase::Mesh::allocVertex(b, 1), RenderBase::Mesh::allocVertex(c, 1));
-				break;
+				case G3D::RenderDevice::TRIANGLES:
+					level->indexArray.append(RenderBase::Mesh::allocVertex(a, 1), RenderBase::Mesh::allocVertex(b, 1),
+					    RenderBase::Mesh::allocVertex(c, 1));
+					break;
+				case G3D::RenderDevice::QUADS:
+					level->indexArray.append(RenderBase::Mesh::allocVertex(a, 1), RenderBase::Mesh::allocVertex(a, 1),
+					    RenderBase::Mesh::allocVertex(b, 1), RenderBase::Mesh::allocVertex(c, 1));
+					break;
 			}
 		}
 
@@ -101,16 +98,16 @@ namespace RBX
 		{
 			switch (level->primitive)
 			{
-			case G3D::RenderDevice::TRIANGLES:
-				level->indexArray.append(RenderBase::Mesh::allocVertex(a, 1), RenderBase::Mesh::allocVertex(b, 1),
-				    RenderBase::Mesh::allocVertex(c, 1));
-				level->indexArray.append(RenderBase::Mesh::allocVertex(c, 1), RenderBase::Mesh::allocVertex(d, 1),
-				    RenderBase::Mesh::allocVertex(a, 1));
-				break;
-			case G3D::RenderDevice::QUADS:
-				level->indexArray.append(RenderBase::Mesh::allocVertex(a, 1), RenderBase::Mesh::allocVertex(b, 1),
-				    RenderBase::Mesh::allocVertex(c, 1), RenderBase::Mesh::allocVertex(d, 1));
-				break;
+				case G3D::RenderDevice::TRIANGLES:
+					level->indexArray.append(RenderBase::Mesh::allocVertex(a, 1), RenderBase::Mesh::allocVertex(b, 1),
+					    RenderBase::Mesh::allocVertex(c, 1));
+					level->indexArray.append(RenderBase::Mesh::allocVertex(c, 1), RenderBase::Mesh::allocVertex(d, 1),
+					    RenderBase::Mesh::allocVertex(a, 1));
+					break;
+				case G3D::RenderDevice::QUADS:
+					level->indexArray.append(RenderBase::Mesh::allocVertex(a, 1), RenderBase::Mesh::allocVertex(b, 1),
+					    RenderBase::Mesh::allocVertex(c, 1), RenderBase::Mesh::allocVertex(d, 1));
+					break;
 			}
 		}
 
@@ -130,24 +127,24 @@ namespace RBX
 		{
 			switch (normalId)
 			{
-			case NORM_X:
-				buildRight(purpose);
-				break;
-			case NORM_Y:
-				buildTop(purpose);
-				break;
-			case NORM_Z:
-				buildBack(purpose);
-				break;
-			case NORM_X_NEG:
-				buildLeft(purpose);
-				break;
-			case NORM_Y_NEG:
-				buildBottom(purpose);
-				break;
-			case NORM_Z_NEG:
-				buildFront(purpose);
-				break;
+				case NORM_X:
+					buildRight(purpose);
+					break;
+				case NORM_Y:
+					buildTop(purpose);
+					break;
+				case NORM_Z:
+					buildBack(purpose);
+					break;
+				case NORM_X_NEG:
+					buildLeft(purpose);
+					break;
+				case NORM_Y_NEG:
+					buildBottom(purpose);
+					break;
+				case NORM_Z_NEG:
+					buildFront(purpose);
+					break;
 			}
 		}
 	}

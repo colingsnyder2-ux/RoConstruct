@@ -13,7 +13,6 @@ namespace RBX
 	}
 }
 
-// Dynamic initializer of the reference (stored as a pointer in .data 0097d948; read by loadChildren 00658378).
 static const RBX::Name& utterance = RBX::Name::declare("utterance", -1);
 
 // 00657c40 (file-local, result in esi): the SafeChat tree file. INFERRED name: the
@@ -25,7 +24,6 @@ static std::string safeChatFile()
 static boost::scoped_ptr<RBX::SafeChat> sing;
 static boost::once_flag once_SafeChat_singleton = BOOST_ONCE_INIT;
 
-// 006587e0 (the inline SafeChat() constructor calls loadChatTree 00658660; the old object's ~ChatOption is 00658200)
 static void SafeChat_singleton()
 {
 	sing.reset(new RBX::SafeChat());
@@ -40,7 +38,6 @@ namespace RBX
 {
 	ChatOption::ChatOption() {}
 
-	// the text member is default-constructed (00658149-like call at 006581bd) and then assigned
 	ChatOption::ChatOption(std::string text)
 	{
 		this->text = text;

@@ -18,7 +18,7 @@ namespace RBX
 		item.time = G3D::System::getLocalTime() + seconds;
 		item.func = func;
 
-		// 005d6e10 walks forward and inserts before the first later item, else appends.
+		// Inserts before the first later item, else appends.
 		for (std::list<Item>::iterator iter = items.begin(); iter != items.end(); ++iter)
 		{
 			if (iter->time > item.time)

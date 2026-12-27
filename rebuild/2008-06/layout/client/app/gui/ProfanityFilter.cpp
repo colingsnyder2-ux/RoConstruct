@@ -13,18 +13,14 @@ namespace RBX
 		std::string resolveMapPath(const char*);
 	}
 
-	// to_lower with std::locale() (0064fd00), blacklist.find (004a2fa0, folded _Tree::find) != end().
 	bool WordList::ContainsProfanity(std::string word)
 	{
 		boost::algorithm::to_lower(word);
 		return blacklist.find(word) != blacklist.end();
 	}
 
-	// 0066a060 (folded with ~ProfanityFilter)
 	WordList::~WordList() {}
 
-	// path "Fonts\\diogenes.fnt" (0084cfd0) through 0055d0b0, ifstream(path.c_str()), getline(file, line,
-	// '\n') loop, to_lower, trim (is_space 00657c10), blacklist.insert (004a2eb0), file.close().
 	WordList::WordList()
 	{
 		std::string fileName = LDraw2Lua::resolveMapPath("Fonts\\diogenes.fnt");
@@ -45,8 +41,6 @@ namespace RBX
 
 	ProfanityFilter::~ProfanityFilter() {}
 
-	// to_lower, split into std::vector<std::string> on is_any_of(0084cfe4) (0048e620 / 004952f0), then
-	// wordList.ContainsProfanity (00669fa0) of each word by index.
 	bool ProfanityFilter::ContainsProfanity(std::string text)
 	{
 		boost::algorithm::to_lower(text);
@@ -76,13 +70,10 @@ static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int, int), 2> f
 static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int), 1> f_stop(&RBX::Network::Server::stop, "Stop",
     "blockDuration", 1000, RBX::Reflection::FunctionDescriptor::AnyCaller);
 
-// 00970f38 (dynamic initializer 007f1cc0: "GetClientCount", ctor 004a4930, Server::getClientCount 004a2250, AnyCaller).
 // INFERRED: object name; the binary records none.
 static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, int(), 0> f_getClientCount(
     &RBX::Network::Server::getClientCount, "GetClientCount", RBX::Reflection::FunctionDescriptor::AnyCaller);
 
-// 00823c14, "peer" 00823258, "replicator" 00823260) calls SignalDesc<Server, void(std::string, shared_ptr<Instance>)>
-// constructor 004a4400 (RTTI vtable 008239c8); atexit 007fbcd0.
 RBX::Reflection::SignalDesc<RBX::Network::Server, void(std::string, boost::shared_ptr<RBX::Instance>)> RBX::Network::
     Server::event_IncommingConnection("IncommingConnection", "peer", "replicator");
 

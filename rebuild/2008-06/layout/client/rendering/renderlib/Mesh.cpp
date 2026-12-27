@@ -338,18 +338,16 @@ namespace RBX
 		{
 			if (!g3dVarDirty)
 				return;
-			{
-				GLenum e = glGetError();
-				while (e != GL_NO_ERROR)
-					e = glGetError();
-				G3D::VARAreaRef area =
-				    G3D::VARArea::create(visibleGeometry.vertexArray.size() * 44 + 1024, G3D::VARArea::WRITE_ONCE);
-				vertexVAR = G3D::VAR(visibleGeometry.vertexArray, area);
-				normalVAR = G3D::VAR(visibleGeometry.normalArray, area);
-				texCoordVAR = G3D::VAR(texCoordArray, area);
-				tangentVAR = G3D::VAR(tangentArray, area);
-				g3dVarDirty = false;
-			}
+			GLenum e = glGetError();
+			while (e != GL_NO_ERROR)
+				e = glGetError();
+			G3D::VARAreaRef area =
+			    G3D::VARArea::create(visibleGeometry.vertexArray.size() * 44 + 1024, G3D::VARArea::WRITE_ONCE);
+			vertexVAR = G3D::VAR(visibleGeometry.vertexArray, area);
+			normalVAR = G3D::VAR(visibleGeometry.normalArray, area);
+			texCoordVAR = G3D::VAR(texCoordArray, area);
+			tangentVAR = G3D::VAR(tangentArray, area);
+			g3dVarDirty = false;
 		}
 
 		// Binds the vertex buffers to start drawing.

@@ -24,7 +24,7 @@ extern "C" const CLSID CLSID_BrowserViewExternal = {
 #include <shlguid.h>
 
 // Reports which scripting safety options the control supports.
-template<class T, DWORD Supported>
+template <class T, DWORD Supported>
 HRESULT __stdcall IObjectSafetyRobloxImpl<T, Supported>::GetInterfaceSafetyOptions(
     REFIID iid, DWORD* supported, DWORD* enabled)
 {
@@ -56,7 +56,7 @@ HRESULT __stdcall IObjectSafetyRobloxImpl<T, Supported>::GetInterfaceSafetyOptio
 }
 
 // Enables safety options only for a trusted site.
-template<class T, DWORD Supported>
+template <class T, DWORD Supported>
 HRESULT __stdcall IObjectSafetyRobloxImpl<T, Supported>::SetInterfaceSafetyOptions(
     REFIID iid, DWORD mask, DWORD enabled)
 {
@@ -79,7 +79,7 @@ HRESULT reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 extern const CLSID workspaceSiteErrorContext;
 
 // Checks that the hosting page's URL is from a trusted site.
-template<class T, DWORD Supported>
+template <class T, DWORD Supported>
 HRESULT IObjectSafetyRobloxImpl<T, Supported>::checkSite()
 {
 	T* owner = static_cast<T*>(this);
@@ -95,9 +95,7 @@ HRESULT IObjectSafetyRobloxImpl<T, Supported>::checkSite()
 		if (result)
 		{
 			CString message;
-			{
-				message.Format("Untrusted Site: %s", CString(url));
-			}
+			message.Format("Untrusted Site: %s", CString(url));
 			const char* (CString::*convert)() const = &CString::operator const char*;
 			return reportWorkspaceSiteError(workspaceSiteErrorContext, (message.*convert)(), result);
 		}
@@ -106,7 +104,7 @@ HRESULT IObjectSafetyRobloxImpl<T, Supported>::checkSite()
 }
 
 // Gets the hosting page's URL and security zone from the browser.
-template<class T, DWORD Supported>
+template <class T, DWORD Supported>
 HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DWORD& zone)
 {
 	ATL::CComPtr<IServiceProvider> provider;
@@ -247,13 +245,13 @@ void CRobloxApp::OnUpdateReportErrors(CCmdUI* ui)
 {
 	switch (RBX::DebugSettings::singleton().errorReporting)
 	{
-	case RBX::DebugSettings::Prompt:
-		if (CApp::hasErrorFiles())
+		case RBX::DebugSettings::Prompt:
+			if (CApp::hasErrorFiles())
+				ui->Enable(TRUE);
+			break;
+		case RBX::DebugSettings::Report:
 			ui->Enable(TRUE);
-		break;
-	case RBX::DebugSettings::Report:
-		ui->Enable(TRUE);
-		break;
+			break;
 	}
 }
 
@@ -264,14 +262,15 @@ void CRobloxApp::OnReportErrors()
 	{
 		switch (RBX::DebugSettings::singleton().errorReporting)
 		{
-		case RBX::DebugSettings::Prompt: {
-			CRobloxDHtmlDialog dialog(0x7c, applicationBaseUrl() + "/Error/ReportDialog.aspx", 0);
-			dialog.DoModal();
-			break;
-		}
-		case RBX::DebugSettings::Report:
-			CApp::uploadErrorFiles(applicationBaseUrl() + "/Error/Dmp.ashx");
-			break;
+			case RBX::DebugSettings::Prompt:
+			{
+				CRobloxDHtmlDialog dialog(0x7c, applicationBaseUrl() + "/Error/ReportDialog.aspx", 0);
+				dialog.DoModal();
+				break;
+			}
+			case RBX::DebugSettings::Report:
+				CApp::uploadErrorFiles(applicationBaseUrl() + "/Error/Dmp.ashx");
+				break;
 		}
 	}
 }
@@ -288,7 +287,7 @@ public:
 	NativeClassRegistration();
 }; // 005c3ca0
 
-extern CString nativeCrashReportText;                    // 0096dcf0
+extern CString nativeCrashReportText; // 0096dcf0
 extern HRESULT(__stdcall* nativeRegistrationCallback)(); // 0096dd00
 
 namespace RBX
@@ -296,11 +295,11 @@ namespace RBX
 	void setHttpTransportMode(int);
 } // 00569910 (util/HttpTransportState.cpp)
 
-void nativeProfilerEnable(bool);                // 005c3f00
-void nativeInitializeTypes();                   // 004448f0
-void nativeInitializeCom();                     // 004495a0
-void nativeRegisterNames3();                    // 0041bc40
-void nativeInitializeCallbacks();               // 0044cbb0
+void nativeProfilerEnable(bool); // 005c3f00
+void nativeInitializeTypes(); // 004448f0
+void nativeInitializeCom(); // 004495a0
+void nativeRegisterNames3(); // 0041bc40
+void nativeInitializeCallbacks(); // 0044cbb0
 void __stdcall nativeSetRegistrationMode(bool); // 0044d150
 
 // Application startup: registration, settings, command line and main window.
@@ -537,7 +536,7 @@ void CRobloxApp::initializeSettings()
 CRobloxModule _AtlModule; // 0096dbb4
 CRobloxApp theApp;
 
-extern CRobloxDoc* activeRobloxDoc;                        // 0096c238 (ActiveDocumentData.cpp)
+extern CRobloxDoc* activeRobloxDoc; // 0096c238 (ActiveDocumentData.cpp)
 void setActiveDocument(bool active, CRobloxDoc* document); // 00405aa0 (ActiveDocument.cpp)
 
 boost::scoped_ptr<std::exception> pendingPlayError; // 0096dcf4
@@ -616,9 +615,9 @@ CRobloxDoc* PlayApp::getPlay()
 	return static_cast<CRobloxDoc*>(static_cast<CIDEDocManager*>(m_pDocManager)->playTemplate->getPlayDocument());
 }
 
-template<>
-inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator& RBX::Reflection::
-    MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator::operator++()
+template <>
+inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator&
+RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator::operator++()
 {
 	++iter;
 	return *this;
@@ -691,7 +690,7 @@ CBrowserDocManager::CBrowserDocManager()
 
 namespace RBX
 {
-	void registerBodyMovers();   // 00630860
+	void registerBodyMovers(); // 00630860
 	void registerValueClasses(); // 00637ae0
 }
 
@@ -779,8 +778,7 @@ CRobloxDHtmlDialog::CRobloxDHtmlDialog(UINT dialog, UINT html, CWnd* parent) : C
 }
 
 CRobloxDHtmlDialog::CRobloxDHtmlDialog(UINT dialog, const char* location, CWnd* parent)
-    : CDHtmlDialog(dialog, 0x72, parent),
-      url(location)
+    : CDHtmlDialog(dialog, 0x72, parent), url(location)
 {
 	m_bUseHtmlTitle = TRUE;
 	SetHostFlags(m_dwHostFlags | 0x01844013);
@@ -1155,9 +1153,7 @@ void CRobloxControlColorSelector::OnLButtonUp(CPoint point)
 		OnClick(TRUE, point);
 }
 
-// Application registration helper called by CRobloxApp::InitInstance for AppRegister/AppUnregister.
-// The target passes ATL::_pAtlModule, resource 103, and this two-entry APPID replacement map
-// to CAtlModule::UpdateRegistryFromResourceS (004057f0).
+// Registers or unregisters the application (AppRegister / AppUnregister).
 void __stdcall nativeSetRegistrationMode(bool bRegister)
 {
 	ATL::_ATL_REGMAP_ENTRY regMapEntries[] = {{L"APPID", L"{A40F941A-3670-40DA-85B9-39A7F53511B9}"}, {NULL, NULL}};
@@ -1166,39 +1162,34 @@ void __stdcall nativeSetRegistrationMode(bool bRegister)
 }
 
 ErrorUploader::ErrorUploader()
-    : state(new data()),
-      thread(boost::bind(&ErrorUploader::upload, state), "rbx_erroruploader")
+    : state(new data()), thread(boost::bind(&ErrorUploader::upload, state), "rbx_erroruploader")
 {
 }
 
 // Uploads the next queued error file.
 RBX::worker_thread::work_result ErrorUploader::data::uploadNext(boost::shared_ptr<data> state)
 {
+	std::string file;
 	{
-		std::string file;
-		{
-			boost::recursive_mutex::scoped_lock lock(state->sync);
-			if (state->files.empty())
-				return RBX::worker_thread::done;
-			file = state->files.front();
-		}
-		try
-		{
-			std::string url = state->url + "?filename=" + file;
-			std::fstream data(file.c_str(), std::ios_base::in | std::ios_base::binary);
-			std::string response;
-			RBX::Http(url).post(data, true, response);
-		}
-		catch (std::exception& e)
-		{
-			RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, e);
-		}
-		{
-			boost::recursive_mutex::scoped_lock lock(state->sync);
-			state->files.pop();
-		}
-		return RBX::worker_thread::more;
+		boost::recursive_mutex::scoped_lock lock(state->sync);
+		if (state->files.empty())
+			return RBX::worker_thread::done;
+		file = state->files.front();
 	}
+	try
+	{
+		std::string url = state->url + "?filename=" + file;
+		std::fstream data(file.c_str(), std::ios_base::in | std::ios_base::binary);
+		std::string response;
+		RBX::Http(url).post(data, true, response);
+	}
+	catch (std::exception& e)
+	{
+		RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, e);
+	}
+	boost::recursive_mutex::scoped_lock lock(state->sync);
+	state->files.pop();
+	return RBX::worker_thread::more;
 }
 
 int CRobloxApp::openFileFailed(std::string file)

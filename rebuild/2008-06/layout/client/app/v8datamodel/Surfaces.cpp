@@ -5,15 +5,18 @@
 #include "v8datamodel/PartInstance.h"
 #include "util/SurfaceTypeType.h"
 
-namespace RBX { namespace Reflection {
-	template<>
-	inline const Type& Type::singleton<Controller::InputType>()
+namespace RBX
+{
+	namespace Reflection
 	{
-		return EnumDesc<Controller::InputType>::singleton();
-	}
+		template <>
+		inline const Type& Type::singleton<Controller::InputType>()
+		{
+			return EnumDesc<Controller::InputType>::singleton();
+		}
 
 		// Casts a script value to a surface type or throws a cast error.
-		template<>
+		template <>
 		SurfaceType& Value::genericConvert<SurfaceType>()
 		{
 			SurfaceType* id = boost::any_cast<SurfaceType>(&value);
@@ -28,7 +31,7 @@ namespace RBX { namespace Reflection {
 		}
 
 		// Casts a script value to a surface input type or throws a cast error.
-		template<>
+		template <>
 		Controller::InputType& Value::genericConvert<Controller::InputType>()
 		{
 			Controller::InputType* id = boost::any_cast<Controller::InputType>(&value);
@@ -45,41 +48,39 @@ namespace RBX { namespace Reflection {
 		// The same specialization as util/ControllerInputTypeType.h, which cannot be included here: its util/Controller.h
 		// redefines the RBX::Controller that v8world/Controller.h already declares through PartInstance.h.
 
-		template<>
+		template <>
 		SurfaceType& Value::convert<SurfaceType>()
 		{
 			return genericConvert<SurfaceType>();
 		}
 
-		template<>
+		template <>
 		Controller::InputType& Value::convert<Controller::InputType>()
 		{
 			return genericConvert<Controller::InputType>();
 		}
 	}
 
-	// 005ecc00. The templates below sit in the same translation unit and inline it (getValue 005ecd90 adds the face
-	// offset to the Surfaces* with no call).
 	Surface& Surfaces::operator[](NormalId face)
 	{
 		switch (face)
 		{
-		case NORM_Y_NEG:
-			return Bottom;
-		case NORM_Z:
-			return Back;
-		case NORM_Z_NEG:
-			return Front;
-		case NORM_X:
-			return Right;
-		case NORM_X_NEG:
-			return Left;
-		default:
-			return Top;
+			case NORM_Y_NEG:
+				return Bottom;
+			case NORM_Z:
+				return Back;
+			case NORM_Z_NEG:
+				return Front;
+			case NORM_X:
+				return Right;
+			case NORM_X_NEG:
+				return Left;
+			default:
+				return Top;
 		}
 	}
 
-	template<NormalId id, typename Type, typename GetFunction, typename SetFunction>
+	template <NormalId id, typename Type, typename GetFunction, typename SetFunction>
 	class SurfaceGetSet : public Reflection::TypedPropertyDescriptor<Type>::GetSet
 	{
 	private:
@@ -89,9 +90,15 @@ namespace RBX { namespace Reflection {
 	public:
 		SurfaceGetSet(GetFunction g, SetFunction s) : get(g), set(s) {}
 
-		virtual bool isReadOnly() const { return false; }
+		virtual bool isReadOnly() const
+		{
+			return false;
+		}
 
-		virtual bool isWriteOnly() const { return false; }
+		virtual bool isWriteOnly() const
+		{
+			return false;
+		}
 
 		virtual Type getValue(const Reflection::DescribedBase* instance) const
 		{
@@ -106,8 +113,7 @@ namespace RBX { namespace Reflection {
 		}
 	};
 
-	// vftable 00840374.
-	template<NormalId id>
+	template <NormalId id>
 	class SurfaceDescriptor : public Reflection::PropertyDescriptor
 	{
 	public:
@@ -117,9 +123,15 @@ namespace RBX { namespace Reflection {
 		{
 		}
 
-		virtual bool isReadOnly() const { return false; }
+		virtual bool isReadOnly() const
+		{
+			return false;
+		}
 
-		virtual bool isWriteOnly() const { return true; }
+		virtual bool isWriteOnly() const
+		{
+			return true;
+		}
 
 		virtual bool equalValues(const Reflection::DescribedBase* a, const Reflection::DescribedBase* b) const
 		{
@@ -136,7 +148,10 @@ namespace RBX { namespace Reflection {
 			throw std::runtime_error("SurfaceDescriptor::get not implemented");
 		}
 
-		virtual bool hasStringValue() const { return false; }
+		virtual bool hasStringValue() const
+		{
+			return false;
+		}
 
 		virtual std::string getStringValue(const Reflection::DescribedBase* instance) const
 		{
@@ -157,11 +172,11 @@ namespace RBX { namespace Reflection {
 		virtual void writeValue(const Reflection::DescribedBase* instance, XmlElement* element) const {}
 	};
 
-	template<NormalId id, typename Type>
+	template <NormalId id, typename Type>
 	class SurfacePropDescriptor : public Reflection::TypedPropertyDescriptor<Type>
 	{
 	public:
-		template<typename GetFunction, typename SetFunction>
+		template <typename GetFunction, typename SetFunction>
 		SurfacePropDescriptor(
 		    const char* name, const char* category, GetFunction get, SetFunction set, Functionality flags)
 		    : Reflection::TypedPropertyDescriptor<Type>::TypedPropertyDescriptor(PartInstance::classDescriptor(), name,
@@ -173,14 +188,14 @@ namespace RBX { namespace Reflection {
 		}
 	};
 
-	template<NormalId id, typename Enum>
+	template <NormalId id, typename Enum>
 	class SurfaceEnumPropDescriptor : public Reflection::EnumPropertyDescriptor
 	{
 	private:
 		std::auto_ptr<typename Reflection::TypedPropertyDescriptor<Enum>::GetSet> getset;
 
 	public:
-		template<typename GetFunction, typename SetFunction>
+		template <typename GetFunction, typename SetFunction>
 		SurfaceEnumPropDescriptor(
 		    const char* name, const char* category, GetFunction get, SetFunction set, Functionality flags)
 		    : EnumPropertyDescriptor(
@@ -190,9 +205,15 @@ namespace RBX { namespace Reflection {
 		}
 
 		// forwarded to the getset (+0x1c).
-		virtual bool isReadOnly() const { return getset->isReadOnly(); }
+		virtual bool isReadOnly() const
+		{
+			return getset->isReadOnly();
+		}
 
-		virtual bool isWriteOnly() const { return getset->isWriteOnly(); }
+		virtual bool isWriteOnly() const
+		{
+			return getset->isWriteOnly();
+		}
 
 		virtual void getVariant(const Reflection::DescribedBase* instance, Reflection::Value& value) const
 		{
@@ -201,16 +222,25 @@ namespace RBX { namespace Reflection {
 
 		virtual void setVariant(Reflection::DescribedBase*, const Reflection::Value&) const;
 
-		Enum getValue(const Reflection::DescribedBase* object) const { return getset->getValue(object); }
+		Enum getValue(const Reflection::DescribedBase* object) const
+		{
+			return getset->getValue(object);
+		}
 
-		void setValue(Reflection::DescribedBase* object, Enum value) const { getset->setValue(object, value); }
+		void setValue(Reflection::DescribedBase* object, Enum value) const
+		{
+			getset->setValue(object, value);
+		}
 
 		virtual bool equalValues(const Reflection::DescribedBase* a, const Reflection::DescribedBase* b) const
 		{
 			return getValue(a) == getValue(b);
 		}
 
-		virtual bool hasStringValue() const { return true; }
+		virtual bool hasStringValue() const
+		{
+			return true;
+		}
 
 		virtual std::string getStringValue(const Reflection::DescribedBase* instance) const
 		{
@@ -293,7 +323,10 @@ namespace RBX { namespace Reflection {
 			return false;
 		}
 
-		virtual int getEnumValue(const Reflection::DescribedBase* instance) const { return getValue(instance); }
+		virtual int getEnumValue(const Reflection::DescribedBase* instance) const
+		{
+			return getValue(instance);
+		}
 
 		// Sets the property from a number if it is a valid enum value.
 		virtual bool setEnumValue(Reflection::DescribedBase* instance, int intValue) const
@@ -307,8 +340,7 @@ namespace RBX { namespace Reflection {
 		}
 	};
 
-	// 005ef3a0 (SurfaceType) / 005ef3d0 (InputType): Value::get<Enum> 005ef240 / 005ef2f0, then the getset's setValue (slot 3).
-	template<NormalId id, typename Enum>
+	template <NormalId id, typename Enum>
 	void SurfaceEnumPropDescriptor<id, Enum>::setVariant(
 	    Reflection::DescribedBase* instance, const Reflection::Value& value) const
 	{
@@ -322,7 +354,6 @@ namespace RBX { namespace Reflection {
 	static SurfaceDescriptor<NORM_X> desc_LegacyRight("Front");
 	static SurfaceDescriptor<NORM_Z_NEG> desc_LegacyFront("Right");
 	static SurfaceDescriptor<NORM_Z> desc_LegacyBack("Left");
-	// Dynamic initializers 007f7180..007f75d0 (in this order); data 0097b128..0097b468.
 	static SurfaceEnumPropDescriptor<NORM_Y, SurfaceType> desc_TopType("TopSurface", "Surface",
 	    &Surface::getSurfaceType, &Surface::setSurfaceType, Reflection::PropertyDescriptor::STANDARD);
 	static SurfaceEnumPropDescriptor<NORM_Y, Controller::InputType> desc_TopSurfaceInput("TopSurfaceInput",
@@ -395,19 +426,19 @@ namespace RBX { namespace Reflection {
 	{
 		switch (face)
 		{
-		case NORM_Y_NEG:
-			return desc_BottomType;
-		case NORM_Z:
-			return desc_BackType;
-		case NORM_Z_NEG:
-			return desc_FrontType;
-		case NORM_X:
-			return desc_RightType;
-		case NORM_X_NEG:
-			return desc_LeftType;
-		default:
-		case NORM_Y:
-			return desc_TopType;
+			case NORM_Y_NEG:
+				return desc_BottomType;
+			case NORM_Z:
+				return desc_BackType;
+			case NORM_Z_NEG:
+				return desc_FrontType;
+			case NORM_X:
+				return desc_RightType;
+			case NORM_X_NEG:
+				return desc_LeftType;
+			default:
+			case NORM_Y:
+				return desc_TopType;
 		}
 	}
 
@@ -416,19 +447,19 @@ namespace RBX { namespace Reflection {
 	{
 		switch (face)
 		{
-		case NORM_Y_NEG:
-			return desc_BottomSurfaceInput;
-		case NORM_Z:
-			return desc_BackSurfaceInput;
-		case NORM_Z_NEG:
-			return desc_FrontSurfaceInput;
-		case NORM_X:
-			return desc_RightSurfaceInput;
-		case NORM_X_NEG:
-			return desc_LeftSurfaceInput;
-		default:
-		case NORM_Y:
-			return desc_TopSurfaceInput;
+			case NORM_Y_NEG:
+				return desc_BottomSurfaceInput;
+			case NORM_Z:
+				return desc_BackSurfaceInput;
+			case NORM_Z_NEG:
+				return desc_FrontSurfaceInput;
+			case NORM_X:
+				return desc_RightSurfaceInput;
+			case NORM_X_NEG:
+				return desc_LeftSurfaceInput;
+			default:
+			case NORM_Y:
+				return desc_TopSurfaceInput;
 		}
 	}
 
@@ -437,19 +468,19 @@ namespace RBX { namespace Reflection {
 	{
 		switch (face)
 		{
-		case NORM_Y_NEG:
-			return desc_BottomParamA;
-		case NORM_Z:
-			return desc_BackParamA;
-		case NORM_Z_NEG:
-			return desc_FrontParamA;
-		case NORM_X:
-			return desc_RightParamA;
-		case NORM_X_NEG:
-			return desc_LeftParamA;
-		default:
-		case NORM_Y:
-			return desc_TopParamA;
+			case NORM_Y_NEG:
+				return desc_BottomParamA;
+			case NORM_Z:
+				return desc_BackParamA;
+			case NORM_Z_NEG:
+				return desc_FrontParamA;
+			case NORM_X:
+				return desc_RightParamA;
+			case NORM_X_NEG:
+				return desc_LeftParamA;
+			default:
+			case NORM_Y:
+				return desc_TopParamA;
 		}
 	}
 
@@ -458,19 +489,19 @@ namespace RBX { namespace Reflection {
 	{
 		switch (face)
 		{
-		case NORM_Y_NEG:
-			return desc_BottomParamB;
-		case NORM_Z:
-			return desc_BackParamB;
-		case NORM_Z_NEG:
-			return desc_FrontParamB;
-		case NORM_X:
-			return desc_RightParamB;
-		case NORM_X_NEG:
-			return desc_LeftParamB;
-		default:
-		case NORM_Y:
-			return desc_TopParamB;
+			case NORM_Y_NEG:
+				return desc_BottomParamB;
+			case NORM_Z:
+				return desc_BackParamB;
+			case NORM_Z_NEG:
+				return desc_FrontParamB;
+			case NORM_X:
+				return desc_RightParamB;
+			case NORM_X_NEG:
+				return desc_LeftParamB;
+			default:
+			case NORM_Y:
+				return desc_TopParamB;
 		}
 	}
 
@@ -484,17 +515,16 @@ namespace RBX { namespace Reflection {
 	{
 	}
 
-	// Bottom INLET (4), then Front / Back / Left / Right NO_SURFACE (Surface::getSurfaceType 005f1290)
 	const bool Surfaces::isStandardPart() const
 	{
 		return Bottom.getSurfaceType() == INLET && Front.getSurfaceType() == NO_SURFACE &&
-		       Back.getSurfaceType() == NO_SURFACE && Left.getSurfaceType() == NO_SURFACE &&
-		       Right.getSurfaceType() == NO_SURFACE;
+		    Back.getSurfaceType() == NO_SURFACE && Left.getSurfaceType() == NO_SURFACE &&
+		    Right.getSurfaceType() == NO_SURFACE;
 	}
 
 	namespace Reflection
 	{
-		template<>
+		template <>
 		const Type& Type::singleton<Surface>()
 		{
 			static Type type("Surface", typeid(Surface), "Complex");
@@ -502,7 +532,7 @@ namespace RBX { namespace Reflection {
 		}
 
 		// INFERRED: stand-in, no exe counterpart.
-		template<>
+		template <>
 		const Type& Type::singleton<Tuple>()
 		{
 			static Type type("Tuple", typeid(Tuple), "Complex");
@@ -510,7 +540,7 @@ namespace RBX { namespace Reflection {
 		}
 
 		// INFERRED: stand-in, no exe counterpart.
-		template<>
+		template <>
 		const Type& Type::singleton<PartInstance::FormFactor>()
 		{
 			static Type type("FormFactor", typeid(PartInstance::FormFactor), "Enum");
@@ -518,25 +548,25 @@ namespace RBX { namespace Reflection {
 		}
 	}
 
-	template<>
+	template <>
 	bool StringConverter<SurfaceType>::convertToValue(const std::string& text, SurfaceType& value)
 	{
 		return Reflection::EnumDesc<SurfaceType>::singleton().convertToValue(text, value);
 	}
 
-	template<>
+	template <>
 	std::string StringConverter<SurfaceType>::convertToString(const SurfaceType& value)
 	{
 		return Reflection::EnumDesc<SurfaceType>::singleton().convertToString(value);
 	}
 
-	template<>
+	template <>
 	bool StringConverter<Controller::InputType>::convertToValue(const std::string& text, Controller::InputType& value)
 	{
 		return Reflection::EnumDesc<Controller::InputType>::singleton().convertToValue(text, value);
 	}
 
-	template<>
+	template <>
 	std::string StringConverter<Controller::InputType>::convertToString(const Controller::InputType& value)
 	{
 		return Reflection::EnumDesc<Controller::InputType>::singleton().convertToString(value);

@@ -19,15 +19,10 @@ namespace RBX
 {
 	namespace Network
 	{
-		// Defining the real constructor emits the class vftable (00824ee4); its slot 0 is the
-		// implicit scalar deleting destructor at 004b6290.
 		InterpolatingPhysicsReceiver::InterpolatingPhysicsReceiver(Replicator* replicator)
 			: replicator(replicator)
 		{
 		}
-
-// PartItem::receive 004c8150 uses the declarations in Network/PhysicsSenders2008.h (PartItem::receive) and
-// Network/PhysicsReplication.h (IPhysicsSender::readPosition 004ca5c0, error string 008268e8).
 
 		// Reads a timestamped transform and motor angles into the part's history ring buffer.
 		void InterpolatingPhysicsReceiver::PartItem::receive(RakNet::BitStream& bitStream, unsigned int timestamp, ModelInstance* character)
@@ -61,8 +56,7 @@ namespace RBX
 				item.motorAngles[i] = angle;
 			}
 
-			// 004c8300..004c831b expands that one level before calling the out-of-line copy 00422ae0. The native
-			// Instance.h declares it out of line only, so the first level is spelled out here.
+			// The first level is spelled out here: the native Instance.h only declares it out of line.
 			Instance* parent;
 			if (character && part && (character == (parent = part->getParent()) || (parent && parent->isDescendentOf(character))))
 			{
@@ -78,9 +72,6 @@ namespace RBX
 					interval = interval * 0.8 + delta * 0.2;
 			}
 		}
-
-// receivePacket 004c9120 additionally reaches the Replicator (findTargetPlayer slot 17, deserializeInstanceRef
-// 004a8b60), Player::getCharacter (+0x170) and the multi_index modify through boost::bind.
 
 		// Reads a physics packet and feeds each part's update into its interpolation history.
 		void InterpolatingPhysicsReceiver::receivePacket(RakNet::BitStream& bitStream, unsigned int timeStamp)
@@ -159,7 +150,6 @@ namespace RBX
 			}
 		}
 
-		// 004c6ed0 (ret 4): setPhysics 005997f0 of the sample frame, then its motor angles as in interpolate.
 		void InterpolatingPhysicsReceiver::PartItem::setPosition(const History& history)
 		{
 			part->setPhysics(history.frame);

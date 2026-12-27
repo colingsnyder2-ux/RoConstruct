@@ -388,14 +388,11 @@ void CRobloxView::insertFromFile(int mode)
 	}
 }
 
-// Helpers in the browser-view unit: 004060d0 builds the site address, 0040e160 appends a path,
-// 0040f050 opens the popup window for it.
+// Builds the site address, appends a path and opens the popup window for it.
 CString applicationBaseUrl();
 class CBrowserView;
 CBrowserView* showBrowserPopup(RECT, CWnd*, CString, IDispatch*);
 
-// help popup, centred in the client area with a 12 pixel margin.
-// 0040f050 takes a trailing int (0); 004060d0 takes none.
 void CRobloxView::showHelp()
 {
 	RECT client;

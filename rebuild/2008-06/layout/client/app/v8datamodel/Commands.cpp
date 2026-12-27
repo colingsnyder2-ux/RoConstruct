@@ -121,7 +121,7 @@ namespace RBX
 		return false;
 	}
 
-	template<>
+	template <>
 	boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
 
 	EditSelectionVerb::EditSelectionVerb(VerbContainer* container, std::string name, DataModel* dm)
@@ -133,12 +133,9 @@ namespace RBX
 	}
 
 	DeleteBase::DeleteBase(VerbContainer* container, DataModel* dm, std::string name)
-	    : EditSelectionVerb(container, name, dm),
-	      rewardHopper(false)
+	    : EditSelectionVerb(container, name, dm), rewardHopper(false)
 	{
 	}
-
-// Native StatsCommand methods: 0057d9f0, 0057db00, 0057db90.
 
 	// Toggles both statistics overlays.
 	void StatsCommand::doIt(IDataState*)
@@ -207,14 +204,12 @@ namespace RBX
 	ForceAssertionCommand::ForceAssertionCommand(DataModel* model) : Verb(model, "ForceAssertion") {}
 
 	DeleteBase::DeleteBase(DataModel* model, std::string name, bool reward)
-	    : EditSelectionVerb(name, model),
-	      rewardHopper(reward)
+	    : EditSelectionVerb(name, model), rewardHopper(reward)
 	{
 	}
 
 	inline MoveUpSelectionVerb::MoveUpSelectionVerb(DataModel* dm, const std::string& name, float height)
-	    : EditSelectionVerb(name, dm),
-	      moveUpHeight(height)
+	    : EditSelectionVerb(name, dm), moveUpHeight(height)
 	{
 	}
 
@@ -277,14 +272,11 @@ namespace RBX
 		state->setDirty(true);
 	}
 
-	template<>
+	template <>
 	boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
 
 	EditSelectionVerb::EditSelectionVerb(std::string name, DataModel* model)
-	    : Verb(model, name),
-	      workspace(shared_from(model->getWorkspace())),
-	      selection(model),
-	      dataModel(model)
+	    : Verb(model, name), workspace(shared_from(model->getWorkspace())), selection(model), dataModel(model)
 	{
 	}
 
@@ -378,15 +370,12 @@ namespace RBX
 	}
 
 	RunStateVerb::RunStateVerb(std::string name, DataModel* model)
-	    : Verb(model, name),
-	      dataModel(model),
-	      runService(model)
+	    : Verb(model, name), dataModel(model), runService(model)
 	{
 	}
 
 	BoolPropertyVerb::BoolPropertyVerb(const std::string& name, DataModel* model, const char* property)
-	    : EditSelectionVerb(name, model),
-	      propertyName(Name::declare(property, -1))
+	    : EditSelectionVerb(name, model), propertyName(Name::declare(property, -1))
 	{
 	}
 
@@ -496,10 +485,8 @@ namespace RBX
 		if (!(selection->size() > 0))
 			return false;
 		bool ok;
-		{
-			ServiceClient<Selection> temporary(dataModel);
-			ok = temporary->size() > 1;
-		}
+		ServiceClient<Selection> temporary(dataModel);
+		ok = temporary->size() > 1;
 		return ok;
 	}
 
@@ -778,7 +765,7 @@ namespace RBX
 	}
 
 	// Returns the first selected item matching a test.
-	template<class T>
+	template <class T>
 	T* FilteredSelection<T>::findFirst(bool (*predicate)(T*))
 	{
 		typename std::vector<T*>::iterator found =
@@ -1014,7 +1001,10 @@ namespace RBX
 
 		explicit DifferentController(Controller::ControllerType value) : value(value) {}
 
-		bool operator()(PVInstance* item) const { return item->getControllerType() != value; }
+		bool operator()(PVInstance* item) const
+		{
+			return item->getControllerType() != value;
+		}
 	};
 
 	static __declspec(noinline) void setController(Controller::ControllerType value, PVInstance* item)
@@ -1029,11 +1019,14 @@ namespace RBX
 
 		explicit ApplyController(Controller::ControllerType value) : fn(setController), value(value) {}
 
-		void operator()(PVInstance* item) const { fn(value, item); }
+		void operator()(PVInstance* item) const
+		{
+			fn(value, item);
+		}
 	};
 
 	// Returns the first selected item whose controller differs from the given one.
-	template<class T>
+	template <class T>
 	T* FilteredSelection<T>::findDifferent(Controller::ControllerType value)
 	{
 		typename std::vector<T*>::iterator found =

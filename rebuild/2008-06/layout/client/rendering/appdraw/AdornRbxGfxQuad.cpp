@@ -45,9 +45,15 @@ namespace Ogre
 			return *(&x + i);
 		}
 
-		inline Real* ptr() { return &x; }
+		inline Real* ptr()
+		{
+			return &x;
+		}
 
-		inline const Real* ptr() const { return &x; }
+		inline const Real* ptr() const
+		{
+			return &x;
+		}
 
 		// Copies another vector.
 		inline Vector3& operator=(const Vector3& rkVector)
@@ -87,9 +93,15 @@ namespace Ogre
 			return Vector3(x - rkVector.x, y - rkVector.y, z - rkVector.z);
 		}
 
-		inline Vector3 operator*(const Real fScalar) const { return Vector3(x * fScalar, y * fScalar, z * fScalar); }
+		inline Vector3 operator*(const Real fScalar) const
+		{
+			return Vector3(x * fScalar, y * fScalar, z * fScalar);
+		}
 
-		inline Vector3 operator*(const Vector3& rhs) const { return Vector3(x * rhs.x, y * rhs.y, z * rhs.z); }
+		inline Vector3 operator*(const Vector3& rhs) const
+		{
+			return Vector3(x * rhs.x, y * rhs.y, z * rhs.z);
+		}
 
 		// Divides by a scalar.
 		inline Vector3 operator/(const Real fScalar) const
@@ -98,11 +110,20 @@ namespace Ogre
 			return Vector3(x * fInv, y * fInv, z * fInv);
 		}
 
-		inline Vector3 operator/(const Vector3& rhs) const { return Vector3(x / rhs.x, y / rhs.y, z / rhs.z); }
+		inline Vector3 operator/(const Vector3& rhs) const
+		{
+			return Vector3(x / rhs.x, y / rhs.y, z / rhs.z);
+		}
 
-		inline const Vector3& operator+() const { return *this; }
+		inline const Vector3& operator+() const
+		{
+			return *this;
+		}
 
-		inline Vector3 operator-() const { return Vector3(-x, -y, -z); }
+		inline Vector3 operator-() const
+		{
+			return Vector3(-x, -y, -z);
+		}
 
 		inline friend Vector3 operator*(const Real fScalar, const Vector3& rkVector)
 		{
@@ -207,15 +228,30 @@ namespace Ogre
 			return *this;
 		}
 
-		inline Real length() const { return Math::Sqrt(x * x + y * y + z * z); }
+		inline Real length() const
+		{
+			return Math::Sqrt(x * x + y * y + z * z);
+		}
 
-		inline Real squaredLength() const { return x * x + y * y + z * z; }
+		inline Real squaredLength() const
+		{
+			return x * x + y * y + z * z;
+		}
 
-		inline Real distance(const Vector3& rhs) const { return (*this - rhs).length(); }
+		inline Real distance(const Vector3& rhs) const
+		{
+			return (*this - rhs).length();
+		}
 
-		inline Real squaredDistance(const Vector3& rhs) const { return (*this - rhs).squaredLength(); }
+		inline Real squaredDistance(const Vector3& rhs) const
+		{
+			return (*this - rhs).squaredLength();
+		}
 
-		inline Real dotProduct(const Vector3& vec) const { return x * vec.x + y * vec.y + z * vec.z; }
+		inline Real dotProduct(const Vector3& vec) const
+		{
+			return x * vec.x + y * vec.y + z * vec.z;
+		}
 
 		inline Real absDotProduct(const Vector3& vec) const
 		{
@@ -381,7 +417,7 @@ namespace Ogre
 		inline bool positionEquals(const Vector3& rhs, Real tolerance = 1e-03) const
 		{
 			return Math::RealEqual(x, rhs.x, tolerance) && Math::RealEqual(y, rhs.y, tolerance) &&
-			       Math::RealEqual(z, rhs.z, tolerance);
+			    Math::RealEqual(z, rhs.z, tolerance);
 		}
 
 		inline bool positionCloses(const Vector3& rhs, Real tolerance = 1e-03f) const
@@ -427,26 +463,50 @@ namespace Ogre
 
 		__forceinline Sphere(const Vector3& center, Real radius) : mRadius(radius), mCenter(center) {}
 
-		__forceinline Sphere(const Vector3& center, Real radius, int) : mRadius(radius) { mCenter = center; }
+		__forceinline Sphere(const Vector3& center, Real radius, int) : mRadius(radius)
+		{
+			mCenter = center;
+		}
 
-		Real getRadius(void) const { return mRadius; }
+		Real getRadius(void) const
+		{
+			return mRadius;
+		}
 
-		void setRadius(Real radius) { mRadius = radius; }
+		void setRadius(Real radius)
+		{
+			mRadius = radius;
+		}
 
-		const Vector3& getCenter(void) const { return mCenter; }
+		const Vector3& getCenter(void) const
+		{
+			return mCenter;
+		}
 
-		void setCenter(const Vector3& center) { mCenter = center; }
+		void setCenter(const Vector3& center)
+		{
+			mCenter = center;
+		}
 
 		bool intersects(const Sphere& s) const
 		{
 			return (s.mCenter - mCenter).squaredLength() <= Math::Sqr(s.mRadius + mRadius);
 		}
 
-		bool intersects(const AxisAlignedBox& box) const { return Math::intersects(*this, box); }
+		bool intersects(const AxisAlignedBox& box) const
+		{
+			return Math::intersects(*this, box);
+		}
 
-		bool intersects(const Plane& plane) const { return Math::intersects(*this, plane); }
+		bool intersects(const Plane& plane) const
+		{
+			return Math::intersects(*this, plane);
+		}
 
-		bool intersects(const Vector3& v) const { return ((v - mCenter).squaredLength() <= Math::Sqr(mRadius)); }
+		bool intersects(const Vector3& v) const
+		{
+			return ((v - mCenter).squaredLength() <= Math::Sqr(mRadius));
+		}
 	};
 }
 
@@ -482,11 +542,20 @@ namespace RBX
 		Ogre::SceneManager* mSceneManager;
 		Ogre::Camera* mCamera;
 
-		Ogre::SceneManager* sceneManager() { return mSceneManager; }
+		Ogre::SceneManager* sceneManager()
+		{
+			return mSceneManager;
+		}
 
-		Ogre::Camera* camera() { return mCamera; }
+		Ogre::Camera* camera()
+		{
+			return mCamera;
+		}
 
-		void* renderContext() { return (char*)this + 0x18; }
+		void* renderContext()
+		{
+			return (char*)this + 0x18;
+		}
 	};
 
 	class AdornRbxGfx : public Adorn
@@ -541,7 +610,10 @@ namespace RBX
 		virtual void axes(const G3D::Color4& xColor, const G3D::Color4& yColor, const G3D::Color4& zColor, float scale);
 		virtual void quad(const G3D::Vector3& v0, const G3D::Vector3& v1, const G3D::Vector3& v2,
 		    const G3D::Vector3& v3, const G3D::Color4& color);
-		Ogre::SceneManager* sceneManager() { return engine->sceneManager(); }
+		Ogre::SceneManager* sceneManager()
+		{
+			return engine->sceneManager();
+		}
 
 	private:
 		std::string uniqueName();

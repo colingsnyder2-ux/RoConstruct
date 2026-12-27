@@ -103,7 +103,7 @@ namespace RBX
 				return cameraSubject->zoom(in, cameraGoal, cameraFocus);
 		}
 		else if (getCameraSubjectInstance() &&
-		         (cameraType == FOLLOW_CAMERA || cameraType == ATTACH_CAMERA || cameraType == TRACK_CAMERA))
+		    (cameraType == FOLLOW_CAMERA || cameraType == ATTACH_CAMERA || cameraType == TRACK_CAMERA))
 		{
 			return characterZoom(in);
 		}
@@ -455,47 +455,52 @@ namespace RBX
 	{
 		switch (cameraType)
 		{
-		case WATCH_CAMERA: {
-			updateFocus();
-			break;
-		}
-		case ATTACH_CAMERA: {
-			G3D::Vector3 delta = cameraGoal.translation - cameraFocus.translation;
-			float distance = delta.xz().length();
+			case WATCH_CAMERA:
+			{
+				updateFocus();
+				break;
+			}
+			case ATTACH_CAMERA:
+			{
+				G3D::Vector3 delta = cameraGoal.translation - cameraFocus.translation;
+				float distance = delta.xz().length();
 
-			updateFocus();
+				updateFocus();
 
-			G3D::Vector2 direction = -cameraFocus.lookVector().xz().direction() * distance;
-			cameraGoal.translation = cameraFocus.translation + G3D::Vector3(direction.x, delta.y, direction.y);
+				G3D::Vector2 direction = -cameraFocus.lookVector().xz().direction() * distance;
+				cameraGoal.translation = cameraFocus.translation + G3D::Vector3(direction.x, delta.y, direction.y);
 
-			break;
-		}
-		case TRACK_CAMERA: {
-			G3D::Vector3 oldFocusPt = cameraFocus.translation;
-			updateFocus();
+				break;
+			}
+			case TRACK_CAMERA:
+			{
+				G3D::Vector3 oldFocusPt = cameraFocus.translation;
+				updateFocus();
 
-			cameraGoal.translation += cameraFocus.translation - oldFocusPt;
-			break;
-		}
-		case FOLLOW_CAMERA: {
-			G3D::Vector3 delta = cameraFocus.translation - cameraGoal.translation;
-			float distance = delta.xz().length();
+				cameraGoal.translation += cameraFocus.translation - oldFocusPt;
+				break;
+			}
+			case FOLLOW_CAMERA:
+			{
+				G3D::Vector3 delta = cameraFocus.translation - cameraGoal.translation;
+				float distance = delta.xz().length();
 
-			updateFocus();
+				updateFocus();
 
-			G3D::Vector2 direction =
-			    (cameraFocus.translation.xz() - cameraGoal.translation.xz()).direction() * distance;
-			cameraGoal.translation = cameraFocus.translation - G3D::Vector3(direction.x, delta.y, direction.y);
+				G3D::Vector2 direction =
+				    (cameraFocus.translation.xz() - cameraGoal.translation.xz()).direction() * distance;
+				cameraGoal.translation = cameraFocus.translation - G3D::Vector3(direction.x, delta.y, direction.y);
 
-			break;
-		}
-		case CUSTOM_CAMERA: {
-			if (ICameraSubject* cameraSubject = getCameraSubject())
-				cameraSubject->stepGoalAndFocus(cameraGoal, cameraFocus, cameraExternallyAdjusted);
+				break;
+			}
+			case CUSTOM_CAMERA:
+			{
+				if (ICameraSubject* cameraSubject = getCameraSubject())
+					cameraSubject->stepGoalAndFocus(cameraGoal, cameraFocus, cameraExternallyAdjusted);
 
-			cameraExternallyAdjusted = false;
-			break;
-		}
+				cameraExternallyAdjusted = false;
+				break;
+			}
 		}
 
 		cameraGoal.lookAt(cameraFocus.translation);

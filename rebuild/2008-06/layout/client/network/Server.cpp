@@ -17,8 +17,7 @@ namespace RBX
 		char sServer[] = "NetworkServer"; // 00939724 (classDescriptor 0049eba0, constructor setName)
 
 		// Allows 64 connections and requires the version as password.
-		Server::Server()
-			: outgoingPort(0)
+		Server::Server() : outgoingPort(0)
 		{
 			setName(sServer);
 			rakPeer->SetMaximumIncomingConnections(64);
@@ -39,9 +38,7 @@ namespace RBX
 			updateNetworkSimulator();
 		}
 
-		Server::~Server()
-		{
-		}
+		Server::~Server() {}
 
 		// Records a script's id or embedded source.
 		void Server::registerScript(boost::shared_ptr<Instance> instance)
@@ -81,19 +78,17 @@ namespace RBX
 				players->setConnection(peerInterface());
 
 				newProvider->visitDescendents(boost::bind(&Server::registerScript, this, _1));
-				connection = Instance::event_descendentAdded.connect(const_cast<ServiceProvider*>(newProvider), boost::bind(&Server::registerScript, this, _1), 10);
+				connection = Instance::event_descendentAdded.connect(
+				    const_cast<ServiceProvider*>(newProvider), boost::bind(&Server::registerScript, this, _1), 10);
 			}
 		}
 
 		Server::ClientProxy::ClientProxy(SystemAddress systemAddress, Server* server)
-			: Replicator(systemAddress, server->peerInterface()),
-			  server(server)
+		    : Replicator(systemAddress, server->peerInterface()), server(server)
 		{
 		}
 
-		Server::ClientProxy::~ClientProxy()
-		{
-		}
+		Server::ClientProxy::~ClientProxy() {}
 
 		// Creates a client proxy and replicator when a new connection arrives.
 		PluginReceiveResult Server::OnReceive(RakPeerInterface* peer, Packet* packet)
@@ -106,9 +101,11 @@ namespace RBX
 			{
 				try
 				{
-					StandardOut::singleton()->print(MESSAGE_INFO, "New connection from %s\n", packet->systemAddress.ToString());
+					StandardOut::singleton()->print(
+					    MESSAGE_INFO, "New connection from %s\n", packet->systemAddress.ToString());
 
-					boost::shared_ptr<ClientProxy> proxy = Creatable<Instance>::create<ClientProxy>(packet->systemAddress, this);
+					boost::shared_ptr<ClientProxy> proxy =
+					    Creatable<Instance>::create<ClientProxy>(packet->systemAddress, this);
 					proxy->setParent(this);
 					proxy->sendTop();
 
@@ -116,7 +113,8 @@ namespace RBX
 				}
 				catch (std::exception& e)
 				{
-					StandardOut::singleton()->print(MESSAGE_ERROR, "Server::OnReceive packet %d: %s", packet->data[0], e.what());
+					StandardOut::singleton()->print(
+					    MESSAGE_ERROR, "Server::OnReceive packet %d: %s", packet->data[0], e.what());
 				}
 			}
 
@@ -144,52 +142,52 @@ namespace RBX
 		PluginReceiveResult Server::ClientProxy::OnReceive(RakPeerInterface* peer, Packet* packet)
 		{
 			const SystemAddress& systemAddress = packet->systemAddress;
-			// 004a2c20 calls operator!= (004a9850): packets from another address are only passed on
+			// Packets from another address are only passed on.
 			if (systemAddress != remotePlayerId)
 				return Replicator::OnReceive(peer, packet);
 
 			switch (packet->data[0])
 			{
-			case 0x4c: // ID_REQUEST_CHARACTER (2008 numbering)
-			{
-				try
+				case 0x4c: // ID_REQUEST_CHARACTER (2008 numbering)
 				{
-					RakNet::BitStream inBitstream(packet->data, packet->length, false);
-					inBitstream.IgnoreBits(8);
-
-					Instance* instance;
-					Guid::Data id;
-					if (deserializeInstanceRef(inBitstream, instance, id))
+					try
 					{
-						if (NetworkSettings::singleton().printInstances)
+						RakNet::BitStream inBitstream(packet->data, packet->length, false);
+						inBitstream.IgnoreBits(8);
+
+						Instance* instance;
+						Guid::Data id;
+						if (deserializeInstanceRef(inBitstream, instance, id))
 						{
-							StandardOut::singleton()->print(MESSAGE_INFO, "Received remotePlayer %s from %s", this,
-							    id.readableString(4).c_str(), systemAddress.ToString());
+							if (NetworkSettings::singleton().printInstances)
+							{
+								StandardOut::singleton()->print(MESSAGE_INFO, "Received remotePlayer %s from %s", this,
+								    id.readableString(4).c_str(), systemAddress.ToString());
+							}
+
+							remotePlayer = shared_from_dynamic_cast<Player>(instance);
+
+							if (!remotePlayer)
+								throw std::runtime_error("remotePlayer is NULL");
+
+							remotePlayer->loadCharacter(true);
 						}
-
-						remotePlayer = shared_from_dynamic_cast<Player>(instance);
-
-						if (!remotePlayer)
-							throw std::runtime_error("remotePlayer is NULL");
-
-						remotePlayer->loadCharacter(true);
+						else
+						{
+							throw std::runtime_error(G3D::format("Couldn't resolve remotePlayer %s from %s",
+							    id.readableString(4).c_str(), systemAddress.ToString()));
+						}
 					}
-					else
+					catch (std::exception& e)
 					{
-						throw std::runtime_error(G3D::format("Couldn't resolve remotePlayer %s from %s",
-						    id.readableString(4).c_str(), systemAddress.ToString()));
+						StandardOut::singleton()->print(MESSAGE_ERROR,
+						    "Replicator::ClientProxy::OnReceive packet %d: %s", packet->data[0], e.what());
 					}
+					return RR_STOP_PROCESSING_AND_DEALLOCATE;
 				}
-				catch (std::exception& e)
-				{
-					StandardOut::singleton()->print(
-					    MESSAGE_ERROR, "Replicator::ClientProxy::OnReceive packet %d: %s", packet->data[0], e.what());
-				}
-				return RR_STOP_PROCESSING_AND_DEALLOCATE;
-			}
 
-			default:
-				return Replicator::OnReceive(peer, packet);
+				default:
+					return Replicator::OnReceive(peer, packet);
 			}
 		}
 	}
@@ -200,9 +198,6 @@ bool isReplicator(boost::shared_ptr<RBX::Instance> instance)
 	return dynamic_cast<RBX::Network::Replicator*>(instance.get()) != NULL;
 }
 
-// the dynamic initializer of the "Port" descriptor (object 00970f78): PropDescriptor<Server, int>
-// constructor 004a3f80 with "Port" 00823c0c, category "Data" 00822490, the getter 004a1560 (Server::getPort, member
-// pointer adjustor 0), no setter and flags 5; atexit of its destructor 007fbbb0.
 static RBX::Reflection::PropDescriptor<RBX::Network::Server, int> prop_Port(
     "Port", "Data", &RBX::Network::Server::getPort, NULL, RBX::Reflection::PropertyDescriptor::STANDARD);
 

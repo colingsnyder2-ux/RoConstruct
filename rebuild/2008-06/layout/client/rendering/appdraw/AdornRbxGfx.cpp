@@ -257,9 +257,9 @@ namespace RBX
 		}
 	}
 
-// INFERRED: no header for AdornRbxGfx was provided, so the destructor body at 0x00673a90
+	// INFERRED: no header for AdornRbxGfx was provided, so the destructor body at 0x00673a90
 
-// INFERRED: this is the compiler-generated scalar deleting destructor of RBX::AdornRbxGfx, so it is written as a plain function with the flags dword (bit 0 = also delete).
+	// INFERRED: this is the compiler-generated scalar deleting destructor of RBX::AdornRbxGfx, so it is written as a plain function with the flags dword (bit 0 = also delete).
 
 	// Takes a sub-entity from the pool or creates one.
 	Ogre::RbxSubEntity* AdornRbxGfx::allocateSubEntity()
@@ -433,30 +433,28 @@ namespace RBX
 		if (!visualEngine->camera->isVisible(bounds, 0))
 			return;
 		setColorMaterial(solidColor, 0);
+		Ogre::RbxAdornState state;
+		if (adornCylinderMesh.isNull())
 		{
-			Ogre::RbxAdornState state;
-			if (adornCylinderMesh.isNull())
-			{
-				Ogre::ManualObject* object =
-				    state.cylinder(cylSceneManager(visualEngine), "cyl" + uniqueName(), NULL, 1.0f, 1.0f, 1.0f, 12, 1);
-				state.setOffset(Ogre::Vector3(0, 0, 1));
-				state.disk(cylSceneManager(visualEngine), "dsk" + uniqueName(), object, 0.0f, 1.0f, 12, 1);
-				state.setOffset(Ogre::Vector3(0, 0, 0));
-				state.orientation = Ogre::RbxAdornState::Inside;
-				state.disk(cylSceneManager(visualEngine), "dsk" + uniqueName(), object, 0.0f, 1.0f, 12, 1);
-				object->setMaterialName(0, textureMaterial->getName());
-				object->setMaterialName(1, textureMaterial->getName());
-				object->setMaterialName(2, textureMaterial->getName());
-				adornCylinderMesh = object->convertToMesh(cylSceneManager(visualEngine)->getName() + adornMeshSuffix,
-				    Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
-				Ogre::Mesh* mesh = adornCylinderMesh.getPointer();
-				float meshRadius = adornCylinderMesh->getBoundingSphereRadius();
-				Ogre::Vector4 parameter;
-				setSphereParam(parameter, meshRadius, mesh->getBounds().getCenter());
-				for (int i = 0; i < adornCylinderMesh->getNumSubMeshes(); ++i)
-					renderNode->setSphere(adornCylinderMesh->getSubMesh((unsigned short)i),
-					    reinterpret_cast<const Ogre::Sphere&>(parameter));
-			}
+			Ogre::ManualObject* object =
+			    state.cylinder(cylSceneManager(visualEngine), "cyl" + uniqueName(), NULL, 1.0f, 1.0f, 1.0f, 12, 1);
+			state.setOffset(Ogre::Vector3(0, 0, 1));
+			state.disk(cylSceneManager(visualEngine), "dsk" + uniqueName(), object, 0.0f, 1.0f, 12, 1);
+			state.setOffset(Ogre::Vector3(0, 0, 0));
+			state.orientation = Ogre::RbxAdornState::Inside;
+			state.disk(cylSceneManager(visualEngine), "dsk" + uniqueName(), object, 0.0f, 1.0f, 12, 1);
+			object->setMaterialName(0, textureMaterial->getName());
+			object->setMaterialName(1, textureMaterial->getName());
+			object->setMaterialName(2, textureMaterial->getName());
+			adornCylinderMesh = object->convertToMesh(cylSceneManager(visualEngine)->getName() + adornMeshSuffix,
+			    Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+			Ogre::Mesh* mesh = adornCylinderMesh.getPointer();
+			float meshRadius = adornCylinderMesh->getBoundingSphereRadius();
+			Ogre::Vector4 parameter;
+			setSphereParam(parameter, meshRadius, mesh->getBounds().getCenter());
+			for (int i = 0; i < adornCylinderMesh->getNumSubMeshes(); ++i)
+				renderNode->setSphere(adornCylinderMesh->getSubMesh((unsigned short)i),
+				    reinterpret_cast<const Ogre::Sphere&>(parameter));
 		}
 		Ogre::Matrix4 world;
 		{
@@ -474,83 +472,84 @@ namespace RBX
 	}
 
 	std::string explosionMaterialScript = "material explosion/explosionMatl\n"
-	                                 "{\n"
-	                                 "\ttechnique\n"
-	                                 "\t{\n"
-	                                 "\t\tpass\n"
-	                                 "\t\t{\n"
-	                                 "\t\t\tlighting off\n"
-	                                 "\t\t\tdepth_write off\n"
-	                                 "\t\t\tscene_blend add\n"
-	                                 "\n"
-	                                 "\t\t\ttexture_unit\n"
-	                                 "\t\t\t{\n"
-	                                 "\t\t\t\ttexture explosion.png\n"
-	                                 "\t\t\t\tcolour_op modulate\n"
-	                                 "\t\t\t}\n"
-	                                 "\t\t}\n"
-	                                 "\t}\n"
-	                                 "}\n";
+	                                      "{\n"
+	                                      "\ttechnique\n"
+	                                      "\t{\n"
+	                                      "\t\tpass\n"
+	                                      "\t\t{\n"
+	                                      "\t\t\tlighting off\n"
+	                                      "\t\t\tdepth_write off\n"
+	                                      "\t\t\tscene_blend add\n"
+	                                      "\n"
+	                                      "\t\t\ttexture_unit\n"
+	                                      "\t\t\t{\n"
+	                                      "\t\t\t\ttexture explosion.png\n"
+	                                      "\t\t\t\tcolour_op modulate\n"
+	                                      "\t\t\t}\n"
+	                                      "\t\t}\n"
+	                                      "\t}\n"
+	                                      "}\n";
 	std::string explosionParticleScript = "explosion/explosion1\n"
-	                                 "{\n"
-	                                 "\tquota\t400\n"
-	                                 "\tmaterial\texplosion/explosionMatl\n"
-	                                 "\tparticle_width\t5\n"
-	                                 "\tparticle_height\t5\n"
-	                                 "\tcull_each\tfalse\n"
-	                                 "\trenderer\tbillboard\n"
-	                                 "\tsorted\tfalse\n"
-	                                 "\tlocal_space\tfalse\n"
-	                                 "\titeration_interval\t0\n"
-	                                 "\tnonvisible_update_timeout\t0\n"
-	                                 "\tbillboard_type\tpoint\n"
-	                                 "\tbillboard_origin\tcenter\n"
-	                                 "\tbillboard_rotation_type\tvertex\n"
-	                                 "\tcommon_up_vector\t0 1 0\n"
-	                                 "\tpoint_rendering\tfalse\n"
-	                                 "\taccurate_facing\tfalse\n"
-	                                 "\n"
-	                                 "\temitter Point\n"
-	                                 "\t{\n"
-	                                 "\t\tangle\t180\n"
-	                                 "\t\tcolour\t0.3 0.3 0.3 .6\n"
-	                                 "\t\tcolour_range_start\t0.25 0.25 0.25 1\n"
-	                                 "\t\tcolour_range_end\t0.5 0.5 0.5 1\n"
-	                                 "\t\tdirection\t0 -1 0\n"
-	                                 "\t\temission_rate\t20000\n"
-	                                 "\t\tposition\t0 0 0\n"
-	                                 "\t\tvelocity\t30\n"
-	                                 "\t\tvelocity_min\t20\n"
-	                                 "\t\tvelocity_max\t30\n"
-	                                 "\t\ttime_to_live\t0.3\n"
-	                                 "\t\ttime_to_live_min\t0.25\n"
-	                                 "\t\ttime_to_live_max\t0.35\n"
-	                                 "\t\tduration\t1.2\n"
-	                                 "\t\tduration_min\t1.2\n"
-	                                 "\t\tduration_max\t1.2\n"
-	                                 "\t\trepeat_delay\t10000\n"
-	                                 "\t\trepeat_delay_min\t10000\n"
-	                                 "\t\trepeat_delay_max\t10000\n"
-	                                 "\t}\n"
-	                                 "\n"
-	                                 "\taffector DeflectorPlane\n"
-	                                 "\t{\n"
-	                                 "\t\tplane_point\t0 0 0\n"
-	                                 "\t\tplane_normal\t0 1 0\n"
-	                                 "\t\tbounce\t0\n"
-	                                 "\t}\n"
-	                                 "\n"
-	                                 "\taffector DirectionRandomiser\n"
-	                                 "\t{\n"
-	                                 "\t\trandomness\t0\n"
-	                                 "\t\tscope\t1\n"
-	                                 "\t\tkeep_velocity\tfalse\n"
-	                                 "\t}\n"
-	                                 "}\n";
+	                                      "{\n"
+	                                      "\tquota\t400\n"
+	                                      "\tmaterial\texplosion/explosionMatl\n"
+	                                      "\tparticle_width\t5\n"
+	                                      "\tparticle_height\t5\n"
+	                                      "\tcull_each\tfalse\n"
+	                                      "\trenderer\tbillboard\n"
+	                                      "\tsorted\tfalse\n"
+	                                      "\tlocal_space\tfalse\n"
+	                                      "\titeration_interval\t0\n"
+	                                      "\tnonvisible_update_timeout\t0\n"
+	                                      "\tbillboard_type\tpoint\n"
+	                                      "\tbillboard_origin\tcenter\n"
+	                                      "\tbillboard_rotation_type\tvertex\n"
+	                                      "\tcommon_up_vector\t0 1 0\n"
+	                                      "\tpoint_rendering\tfalse\n"
+	                                      "\taccurate_facing\tfalse\n"
+	                                      "\n"
+	                                      "\temitter Point\n"
+	                                      "\t{\n"
+	                                      "\t\tangle\t180\n"
+	                                      "\t\tcolour\t0.3 0.3 0.3 .6\n"
+	                                      "\t\tcolour_range_start\t0.25 0.25 0.25 1\n"
+	                                      "\t\tcolour_range_end\t0.5 0.5 0.5 1\n"
+	                                      "\t\tdirection\t0 -1 0\n"
+	                                      "\t\temission_rate\t20000\n"
+	                                      "\t\tposition\t0 0 0\n"
+	                                      "\t\tvelocity\t30\n"
+	                                      "\t\tvelocity_min\t20\n"
+	                                      "\t\tvelocity_max\t30\n"
+	                                      "\t\ttime_to_live\t0.3\n"
+	                                      "\t\ttime_to_live_min\t0.25\n"
+	                                      "\t\ttime_to_live_max\t0.35\n"
+	                                      "\t\tduration\t1.2\n"
+	                                      "\t\tduration_min\t1.2\n"
+	                                      "\t\tduration_max\t1.2\n"
+	                                      "\t\trepeat_delay\t10000\n"
+	                                      "\t\trepeat_delay_min\t10000\n"
+	                                      "\t\trepeat_delay_max\t10000\n"
+	                                      "\t}\n"
+	                                      "\n"
+	                                      "\taffector DeflectorPlane\n"
+	                                      "\t{\n"
+	                                      "\t\tplane_point\t0 0 0\n"
+	                                      "\t\tplane_normal\t0 1 0\n"
+	                                      "\t\tbounce\t0\n"
+	                                      "\t}\n"
+	                                      "\n"
+	                                      "\taffector DirectionRandomiser\n"
+	                                      "\t{\n"
+	                                      "\t\trandomness\t0\n"
+	                                      "\t\tscope\t1\n"
+	                                      "\t\tkeep_velocity\tfalse\n"
+	                                      "\t}\n"
+	                                      "}\n";
 	Ogre::MaterialPtr explosionMaterial;
 
 	// Scales explosion particle count, speed and duration.
-	static __forceinline void explosionParameters(Ogre::ParticleSystem* system, Ogre::ParticleEmitter* emitter, float scale)
+	static __forceinline void explosionParameters(
+	    Ogre::ParticleSystem* system, Ogre::ParticleEmitter* emitter, float scale)
 	{
 		system->setParticleQuota(static_cast<unsigned>(static_cast<float>(atoi("400")) * scale));
 		float minVelocity = static_cast<float>(pow(static_cast<double>(scale), static_cast<double>(0.333333343f)));
@@ -569,13 +568,15 @@ namespace RBX
 			const Ogre::Matrix3& rotation = reinterpret_cast<const Ogre::Matrix3&>(objectToWorld.rotation);
 			Ogre::Quaternion orientation(1, 0, 0, 0);
 			orientation.FromRotationMatrix(rotation);
-			node = rootNode->createChildSceneNode(reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation), orientation);
+			node = rootNode->createChildSceneNode(
+			    reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation), orientation);
 		}
 		Ogre::Vector3 position;
 		position = node->getPosition();
 		char name[64];
 		_snprintf(name, 64, "%.3f %.3f %.3f", position.x, position.y, position.z);
-		Ogre::LogManager::getSingleton().logMessage(Ogre::String("RBX expl ") + " r=" + Ogre::StringConverter::toString(sphere.radius));
+		Ogre::LogManager::getSingleton().logMessage(
+		    Ogre::String("RBX expl ") + " r=" + Ogre::StringConverter::toString(sphere.radius));
 		typedef std::map<Ogre::String, Ogre::SceneNode*> Cache;
 		if (explosions.find(name) != explosions.end())
 		{
@@ -643,15 +644,16 @@ namespace RBX
 			}
 			if (!explosionRoot)
 			{
-				explosionRoot =
-				    visualEngine->sceneManager->getRootSceneNode()->createChildSceneNode(visualEngine->getSceneManager()->getName() + "rbxexpl");
+				explosionRoot = visualEngine->sceneManager->getRootSceneNode()->createChildSceneNode(
+				    visualEngine->getSceneManager()->getName() + "rbxexpl");
 			}
 			Ogre::ParticleSystem* system;
 			{
 				Ogre::String templateName("explosion/explosion1");
 				Ogre::SceneManager* receiver = visualEngine->sceneManager;
 				system = receiver->createParticleSystem(
-				    visualEngine->getSceneManager()->getName() + "expl" + Ogre::StringConverter::toString(index), templateName);
+				    visualEngine->getSceneManager()->getName() + "expl" + Ogre::StringConverter::toString(index),
+				    templateName);
 			}
 			if (!system)
 			{
@@ -679,7 +681,8 @@ namespace RBX
 		if (mesh.isNull())
 		{
 			Ogre::RbxAdornState quadric;
-			Ogre::ManualObject* object = quadric.cylinder(cylSceneManager(visualEngine), uniqueName(), 0, 0.05f, 0.05f, 1, 12, 1);
+			Ogre::ManualObject* object =
+			    quadric.cylinder(cylSceneManager(visualEngine), uniqueName(), 0, 0.05f, 0.05f, 1, 12, 1);
 			quadric.setOffset(Ogre::Vector3(0, 0, 1));
 			quadric.cylinder(cylSceneManager(visualEngine), uniqueName(), object, 0.15f, 0, 0.3f, 12, 1);
 			quadric.orientation = Ogre::RbxAdornState::Inside;
@@ -701,8 +704,8 @@ namespace RBX
 			}
 		}
 		float length = std::sqrt(value.direction.x * value.direction.x + value.direction.y * value.direction.y +
-		                         value.direction.z * value.direction.z) *
-		               0.7692307829856873f;
+		                   value.direction.z * value.direction.z) *
+		    0.7692307829856873f;
 		Ogre::Quaternion rotation = Ogre::Vector3(0, 0, 1).getRotationTo(
 		    Ogre::Vector3(value.direction.x, value.direction.y, value.direction.z), Ogre::Vector3::ZERO);
 		Ogre::Matrix4 world;
@@ -727,12 +730,11 @@ namespace RBX
 		Ogre::MeshPtr mesh = getMesh(key);
 		if (mesh.isNull())
 		{
-			Ogre::ManualObject* object = emitUnitSphere(
-			    visualEngine->sceneManager, "sph" + uniqueName(), quadric);
+			Ogre::ManualObject* object = emitUnitSphere(visualEngine->sceneManager, "sph" + uniqueName(), quadric);
 			for (; section < (int)object->getNumSections(); ++section)
 				object->setMaterialName(section, textureMaterial->getName());
-			mesh = object->convertToMesh(visualEngine->sceneManager->getName() +
-			                                 "smsh" + Ogre::StringConverter::toString(meshes.size()),
+			mesh = object->convertToMesh(
+			    visualEngine->sceneManager->getName() + "smsh" + Ogre::StringConverter::toString(meshes.size()),
 			    Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
 			meshes[key] = mesh;
 			Ogre::Mesh* sphereMesh = mesh.getPointer();

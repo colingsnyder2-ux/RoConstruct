@@ -517,20 +517,11 @@ void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged ev
 		RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged>::marshal(source, event);
 }
 
-// The MarshaledListener<..>::EventData types CScriptEditor instantiates (between ~CScriptEditor's members
-// 00464970..00464a40 and its ctor 00465010). CScriptEditor derives MarshaledListener<Instance, PropertyChanged> at
-// +0xf0 and MarshaledListener<RunService, RunState> at +0x114; their marshal bodies allocate the EventData objects
-// (00464ea0 new(0x18), 00464f80 new(0x14)). Vtables 0081b390 / 0081b39c (RTTI), base EventDataBase (vtable 0080f860).
+// The MarshaledListener EventData types CScriptEditor instantiates.
 
-// RunService / RunState: ctor 00464b60, dtor 00464ce0, ??_G 00464e00, execute 00464d70 (+ catch 00464dbe).
-
-// CNullDoc::CNullDoc is inline in the original: CNullDoc::CreateObject 00433310 and CScriptDoc::CreateObject
-// 004647b0 call CDocument::CDocument directly and store only the most-derived vtable. CBrowserDoc.h declares it
-// without a body (shared header, not edited), so the empty inline body is supplied here.
+// CNullDoc::CNullDoc is inline in the original; CBrowserDoc.h declares it without a body, so it is supplied here.
 inline CNullDoc::CNullDoc() {}
 
-// GetRuntimeClass 004638a0, CreateObject 004647b0 (operator new 0x5c). The implicit destructor 00464670 and
-// deleting destructor 004646f0 are emitted with the vtable.
 IMPLEMENT_DYNCREATE(CScriptDoc, CNullDoc)
 
 // INFERRED: Node is the polymorphic base (TD 0x92907c), Target the searched type (TD 0x92e15c), parent pointer at +0x104.

@@ -14,12 +14,14 @@ namespace RBX
 		G3D::Vector3 minMoveForce();
 		float kRunBaseTurnTorqueScale = 7500.0f;
 
-		static __forceinline G3D::Vector3 clampMove(const G3D::Vector3& low, const G3D::Vector3& high, const G3D::Vector3& value)
+		static __forceinline G3D::Vector3 clampMove(
+		    const G3D::Vector3& low, const G3D::Vector3& high, const G3D::Vector3& value)
 		{
 			return value.clamp(low, high);
 		}
 
-		static __forceinline void accumulateReaction(SimBody* simBody, const G3D::Vector3& force, const G3D::Vector3& position)
+		static __forceinline void accumulateReaction(
+		    SimBody* simBody, const G3D::Vector3& force, const G3D::Vector3& position)
 		{
 			if (simBody)
 				simBody->accumulateForce(force, position);
@@ -55,8 +57,7 @@ namespace RBX
 				return;
 			const Velocity& vel = root->getVelocity();
 			float walkRotation = getHumanoid()->getWalkRotationalVelocity();
-			float turnTorque =
-			    ((walkRotation * 4.0f + desiredYRotation) + floorRotationalVelocity - vel.rotational.y) *
+			float turnTorque = ((walkRotation * 4.0f + desiredYRotation) + floorRotationalVelocity - vel.rotational.y) *
 			    root->getBranchIBodyV3().y * kRunBaseTurnTorqueScale;
 			turnTorque -= root->getBranchTorque().y;
 			float maxTorque = root->getBranchIBodyV3().y * 160000.0f;
@@ -82,8 +83,7 @@ namespace RBX
 						if (currentAcceleration < altitudeAcceleration)
 						{
 							float upwardForce =
-							    std::min(altitudeAcceleration - currentAcceleration, maxMoveForce().y) *
-							    moveMass;
+							    std::min(altitudeAcceleration - currentAcceleration, maxMoveForce().y) * moveMass;
 							root->accumulateForceAtBranchCofm(G3D::Vector3(0, upwardForce, 0));
 							SimBody* floorSimBody = floor->getBody()->getRootSimBody();
 							accumulateReaction(floorSimBody, G3D::Vector3(0, -upwardForce, 0), floorTouchInWorld);
@@ -99,51 +99,49 @@ namespace RBX
 			float accelY = desiredVelocity.y > 0.0f ? (desiredVelocity.y - branchVelocity.linear.y) * 1250.0f
 			                                        : currentAcceleration.y;
 			float accelZ = (desiredZ - branchVelocity.linear.z) * 1250.0f;
-			G3D::Vector3 limitedAcceleration = clampMove(minMoveForce(), maxMoveForce(),
-			    G3D::Vector3(accelX, accelY, accelZ) - currentAcceleration);
+			G3D::Vector3 limitedAcceleration =
+			    clampMove(minMoveForce(), maxMoveForce(), G3D::Vector3(accelX, accelY, accelZ) - currentAcceleration);
+			G3D::Vector3 force = limitedAcceleration * moveMass;
+			if (floor)
 			{
-				G3D::Vector3 force = limitedAcceleration * moveMass;
-				if (floor)
+				float friction = floor->getFriction();
+				if (friction < 0.3f)
 				{
-					float friction = floor->getFriction();
-					if (friction < 0.3f)
-					{
-						float scale = friction * friction;
-						force.x *= scale;
-						force.z *= scale;
-					}
+					float scale = friction * friction;
+					force.x *= scale;
+					force.z *= scale;
 				}
-				root->accumulateForceAtBranchCofm(force);
-				if (floor)
-				{
-					SimBody* floorSimBody = floor->getBody()->getRootSimBody();
-					accumulateReaction(floorSimBody, -force, floorTouchInWorld);
-				}
+			}
+			root->accumulateForceAtBranchCofm(force);
+			if (floor)
+			{
+				SimBody* floorSimBody = floor->getBody()->getRootSimBody();
+				accumulateReaction(floorSimBody, -force, floorTouchInWorld);
 			}
 		}
 
-	// Reads floor motion and walk input, setting target velocity and heading for the next force pass.
-	void RunningBase::onStep(float dt, Controller* controller)
-	{
-		desiredAltitude = getDesiredAltitude();
-		Velocity floor = getFloorVelocity(dt);
-		floorVelocity = floor.linear;
-		floorRotationalVelocity = floor.rotational.y;
-		desiredVelocity = computeWalkVelocity();
-		desiredYRotation = 0.0f;
-		if (!desiredVelocity.isZero())
+		// Reads floor motion and walk input, setting target velocity and heading for the next force pass.
+		void RunningBase::onStep(float dt, Controller* controller)
 		{
-			Humanoid* humanoid = getHumanoid();
-			desiredYRotation =
-			    Math::radWrap(Math::getHeading(desiredVelocity) - humanoid->getTorsoHeading()) * 8.0f;
-			if (floorFound)
+			desiredAltitude = getDesiredAltitude();
+			Velocity floor = getFloorVelocity(dt);
+			floorVelocity = floor.linear;
+			floorRotationalVelocity = floor.rotational.y;
+			desiredVelocity = computeWalkVelocity();
+			desiredYRotation = 0.0f;
+			if (!desiredVelocity.isZero())
 			{
-				float speed = desiredVelocity.length();
-				desiredVelocity.x *= 0.7f;
-				desiredVelocity.y = speed * 0.7f;
-				desiredVelocity.z *= 0.7f;
+				Humanoid* humanoid = getHumanoid();
+				desiredYRotation =
+				    Math::radWrap(Math::getHeading(desiredVelocity) - humanoid->getTorsoHeading()) * 8.0f;
+				if (floorFound)
+				{
+					float speed = desiredVelocity.length();
+					desiredVelocity.x *= 0.7f;
+					desiredVelocity.y = speed * 0.7f;
+					desiredVelocity.z *= 0.7f;
+				}
 			}
 		}
 	}
-}
 }

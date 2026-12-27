@@ -18,8 +18,8 @@ struct Batch
 };
 
 // List iterator post-increment.
-template<>
-template<>
+template <>
+template <>
 __declspec(noinline) std::list<Batch>::_Iterator<true> std::list<Batch>::_Iterator<true>::operator++(int)
 {
 	_Myt_iter result = *this;
@@ -29,12 +29,18 @@ __declspec(noinline) std::list<Batch>::_Iterator<true> std::list<Batch>::_Iterat
 
 struct CmdIt : std::list<TwoDManager::Quad>::iterator
 {
-	__declspec(noinline) TwoDManager::Quad& get() const { return **this; }
+	__declspec(noinline) TwoDManager::Quad& get() const
+	{
+		return **this;
+	}
 };
 
 struct BatchIt : std::list<Batch>::iterator
 {
-	__declspec(noinline) Batch& get() const { return **this; }
+	__declspec(noinline) Batch& get() const
+	{
+		return **this;
+	}
 };
 
 // Batches the queued 2D quads and draws them.
@@ -60,9 +66,7 @@ void TwoDManager::render()
 	unsigned capacity = need;
 	if (capacity < 120)
 		capacity = 120;
-	if (vertexBuffer.isNull() ||
-	    vertexBuffer->getNumVertices() <
-	        capacity)
+	if (vertexBuffer.isNull() || vertexBuffer->getNumVertices() < capacity)
 	{
 		if (!vertexBuffer.isNull())
 		{
@@ -77,9 +81,7 @@ void TwoDManager::render()
 			return;
 		}
 	}
-	float* buffer =
-	    static_cast<float*>(vertexBuffer
-	            ->lock(HardwareBuffer::HBL_DISCARD));
+	float* buffer = static_cast<float*>(vertexBuffer->lock(HardwareBuffer::HBL_DISCARD));
 	RGBA* col;
 	i = quads.begin();
 	Batch batch;
@@ -297,13 +299,9 @@ void TwoDManager::render()
 
 namespace Ogre
 {
-	TwoDManager::TwoDManager()
-	{
-	}
+	TwoDManager::TwoDManager() {}
 
-	TwoDManager::~TwoDManager()
-	{
-	}
+	TwoDManager::~TwoDManager() {}
 
 	// Binds the scene, target and render queue it draws into and starts listening.
 	void TwoDManager::setup(SceneManager* sceneManager, RenderTarget* target, uint8 queueId, bool afterQueue, bool flag)
@@ -319,7 +317,7 @@ namespace Ogre
 
 	// Queues a textured, coloured quad.
 	void TwoDManager::addQuad(String textureName, const G3D::Color4& color, Real left, Real top, Real right,
-	                          Real bottom, Real u0, Real v0, Real u1, Real v1)
+	    Real bottom, Real u0, Real v0, Real u1, Real v1)
 	{
 		TexturePtr texture;
 
@@ -364,7 +362,7 @@ namespace Ogre
 
 	// Queues an untextured shape of the given primitive type.
 	void TwoDManager::primitive(RenderOperation::OperationType operationType, Real left, Real top, Real right,
-	                            Real bottom, const G3D::Color4& color)
+	    Real bottom, const G3D::Color4& color)
 	{
 		Quad quad;
 		quad.left = left;
@@ -407,68 +405,89 @@ namespace Ogre
 			render();
 	}
 	// INFERRED (owner rule 2026-11-11): Batch, createVertexBuffer 006829a0 and prepareRenderState 006825b0 names;
-	struct Batch {ResourceHandle texture; RenderOperation::OperationType points; int mode; unsigned count;};
+	struct Batch
+	{
+		ResourceHandle texture;
+		RenderOperation::OperationType points;
+		int mode;
+		unsigned count;
+	};
 
-void TwoDManager::prepareRenderState() {
- LayerBlendModeEx colour,alpha;
- RenderSystem* rs=Root::getSingleton().getRenderSystem();
- colour.blendType=LBT_COLOUR;colour.operation=LBX_SOURCE1;colour.source1=LBS_TEXTURE;
- alpha.blendType=LBT_ALPHA;alpha.operation=LBX_SOURCE1;alpha.source1=LBS_TEXTURE;
- TextureUnitState::UVWAddressingMode address={TextureUnitState::TAM_CLAMP,TextureUnitState::TAM_CLAMP,TextureUnitState::TAM_CLAMP};
- rs->_setWorldMatrix(Matrix4::IDENTITY);
- Matrix4 projection;
- if(flag) {
-  Matrix4 view=Matrix4::IDENTITY;
-  view[0][3]=-0.5f;view[1][3]=-0.5f;view[2][3]=0;
-  view[0][0]=0.5f;view[1][1]=0.5f;view[2][2]=0;
-  rs->_setViewMatrix(view);
-  rs->_makeOrthoMatrix(Radian(Math::PI*0.5f),static_cast<float>(target->getWidth())/target->getHeight(),1,0,projection);
- }else {
-  float nearPlane=target->getHeight()*0.5f;
-  target->getHeight();
-  Matrix4 view=Matrix4::IDENTITY;
-  view.setTrans(Vector3(target->getWidth()*-0.5f,target->getHeight()*-0.5f,0));
-  rs->_setViewMatrix(view);
-  rs->_makeOrthoMatrix(Radian(Math::PI*0.5f),static_cast<float>(target->getWidth())/target->getHeight(),nearPlane,0,projection);
- }
- rs->_setProjectionMatrix(projection);
- rs->_setTextureMatrix(0,Matrix4::IDENTITY);
- rs->_setTextureCoordSet(0,0);
- rs->_setTextureCoordCalculation(0,TEXCALC_NONE);
- rs->_setTextureUnitFiltering(0,FO_LINEAR,FO_LINEAR,FO_LINEAR);
- rs->_setTextureBlendMode(0,colour);rs->_setTextureBlendMode(0,alpha);
- rs->_setTextureAddressingMode(0,address);
- rs->_disableTextureUnitsFrom(1);
- rs->setLightingEnabled(false);
- rs->_setFog(FOG_NONE,ColourValue::White,1,0,1);
- rs->_setCullingMode(CULL_NONE);
- rs->_setDepthBufferParams(false,false,CMPF_LESS_EQUAL);
- rs->_setColourBufferWriteEnabled(true,true,true,false);
- rs->setShadingType(SO_GOURAUD);
- rs->_setPolygonMode(PM_SOLID);
- rs->unbindGpuProgram(GPT_FRAGMENT_PROGRAM);rs->unbindGpuProgram(GPT_VERTEX_PROGRAM);
- rs->_setSceneBlending(SBF_SOURCE_ALPHA,SBF_ONE_MINUS_SOURCE_ALPHA);
- rs->_setAlphaRejectSettings(CMPF_ALWAYS_PASS,0);
-}
+	void TwoDManager::prepareRenderState()
+	{
+		LayerBlendModeEx colour, alpha;
+		RenderSystem* rs = Root::getSingleton().getRenderSystem();
+		colour.blendType = LBT_COLOUR;
+		colour.operation = LBX_SOURCE1;
+		colour.source1 = LBS_TEXTURE;
+		alpha.blendType = LBT_ALPHA;
+		alpha.operation = LBX_SOURCE1;
+		alpha.source1 = LBS_TEXTURE;
+		TextureUnitState::UVWAddressingMode address = {
+		    TextureUnitState::TAM_CLAMP, TextureUnitState::TAM_CLAMP, TextureUnitState::TAM_CLAMP};
+		rs->_setWorldMatrix(Matrix4::IDENTITY);
+		Matrix4 projection;
+		if (flag)
+		{
+			Matrix4 view = Matrix4::IDENTITY;
+			view[0][3] = -0.5f;
+			view[1][3] = -0.5f;
+			view[2][3] = 0;
+			view[0][0] = 0.5f;
+			view[1][1] = 0.5f;
+			view[2][2] = 0;
+			rs->_setViewMatrix(view);
+			rs->_makeOrthoMatrix(Radian(Math::PI * 0.5f), static_cast<float>(target->getWidth()) / target->getHeight(),
+			    1, 0, projection);
+		}
+		else
+		{
+			float nearPlane = target->getHeight() * 0.5f;
+			target->getHeight();
+			Matrix4 view = Matrix4::IDENTITY;
+			view.setTrans(Vector3(target->getWidth() * -0.5f, target->getHeight() * -0.5f, 0));
+			rs->_setViewMatrix(view);
+			rs->_makeOrthoMatrix(Radian(Math::PI * 0.5f), static_cast<float>(target->getWidth()) / target->getHeight(),
+			    nearPlane, 0, projection);
+		}
+		rs->_setProjectionMatrix(projection);
+		rs->_setTextureMatrix(0, Matrix4::IDENTITY);
+		rs->_setTextureCoordSet(0, 0);
+		rs->_setTextureCoordCalculation(0, TEXCALC_NONE);
+		rs->_setTextureUnitFiltering(0, FO_LINEAR, FO_LINEAR, FO_LINEAR);
+		rs->_setTextureBlendMode(0, colour);
+		rs->_setTextureBlendMode(0, alpha);
+		rs->_setTextureAddressingMode(0, address);
+		rs->_disableTextureUnitsFrom(1);
+		rs->setLightingEnabled(false);
+		rs->_setFog(FOG_NONE, ColourValue::White, 1, 0, 1);
+		rs->_setCullingMode(CULL_NONE);
+		rs->_setDepthBufferParams(false, false, CMPF_LESS_EQUAL);
+		rs->_setColourBufferWriteEnabled(true, true, true, false);
+		rs->setShadingType(SO_GOURAUD);
+		rs->_setPolygonMode(PM_SOLID);
+		rs->unbindGpuProgram(GPT_FRAGMENT_PROGRAM);
+		rs->unbindGpuProgram(GPT_VERTEX_PROGRAM);
+		rs->_setSceneBlending(SBF_SOURCE_ALPHA, SBF_ONE_MINUS_SOURCE_ALPHA);
+		rs->_setAlphaRejectSettings(CMPF_ALWAYS_PASS, 0);
+	}
 
-// INFERRED: method name from original target 006829a0 and TwoDManager::render caller.
-void TwoDManager::createVertexBuffer(unsigned int count) {
- renderOp.vertexData = new VertexData;
- renderOp.vertexData->vertexStart = 0;
- VertexDeclaration* declaration = renderOp.vertexData->vertexDeclaration;
- size_t offset = 0;
- declaration->addElement(0, offset, VET_FLOAT3, VES_POSITION);
- offset += VertexElement::getTypeSize(VET_FLOAT3);
- declaration->addElement(0, offset, VET_COLOUR, VES_DIFFUSE);
- offset += VertexElement::getTypeSize(VET_COLOUR);
- declaration->addElement(0, offset, VET_FLOAT2, VES_TEXTURE_COORDINATES);
- vertexBuffer = HardwareBufferManager::getSingleton().createVertexBuffer(
- 	declaration->getVertexSize(0),
- 	count,
- 	HardwareBuffer::HBU_DYNAMIC_WRITE_ONLY_DISCARDABLE,
- 	false);
- renderOp.vertexData->vertexBufferBinding->setBinding(0, vertexBuffer);
- renderOp.useIndexes = false;
- renderOp.operationType = RenderOperation::OT_TRIANGLE_LIST;
-}
+	// INFERRED: method name from original target 006829a0 and TwoDManager::render caller.
+	void TwoDManager::createVertexBuffer(unsigned int count)
+	{
+		renderOp.vertexData = new VertexData;
+		renderOp.vertexData->vertexStart = 0;
+		VertexDeclaration* declaration = renderOp.vertexData->vertexDeclaration;
+		size_t offset = 0;
+		declaration->addElement(0, offset, VET_FLOAT3, VES_POSITION);
+		offset += VertexElement::getTypeSize(VET_FLOAT3);
+		declaration->addElement(0, offset, VET_COLOUR, VES_DIFFUSE);
+		offset += VertexElement::getTypeSize(VET_COLOUR);
+		declaration->addElement(0, offset, VET_FLOAT2, VES_TEXTURE_COORDINATES);
+		vertexBuffer = HardwareBufferManager::getSingleton().createVertexBuffer(
+		    declaration->getVertexSize(0), count, HardwareBuffer::HBU_DYNAMIC_WRITE_ONLY_DISCARDABLE, false);
+		renderOp.vertexData->vertexBufferBinding->setBinding(0, vertexBuffer);
+		renderOp.useIndexes = false;
+		renderOp.operationType = RenderOperation::OT_TRIANGLE_LIST;
+	}
 }

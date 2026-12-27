@@ -7,96 +7,95 @@
 
 namespace RBX
 {
-	// Rect::pointInRect(G3D::Vector2int16) is out of line at 00573130.
 	GuiResponse Widget::processMouse(const GuiEvent& event)
 	{
 		bool inWidget = getMyRect().pointInRect(event.mousePosition);
 
 		switch (widgetState)
 		{
-		case NOTHING:
-		case HOVER:
-			if (inWidget)
-			{
-				if (!isEnabled())
+			case NOTHING:
+			case HOVER:
+				if (inWidget)
+				{
+					if (!isEnabled())
+					{
+						widgetState = NOTHING;
+						return GuiResponse::used();
+					}
+
+					switch (event.eventType)
+					{
+						case GuiEvent::MOUSE_LEFT_BUTTON_DOWN:
+							widgetState = DOWN_OVER;
+							onDown(event);
+							return GuiResponse::used();
+
+						case GuiEvent::MOUSE_MOVE:
+							widgetState = HOVER;
+							return GuiResponse::used();
+
+						default:
+							return GuiResponse::used();
+					}
+				}
+				else
 				{
 					widgetState = NOTHING;
-					return GuiResponse::used();
+					return GuiResponse::notUsed();
 				}
 
+			case DOWN_OVER:
 				switch (event.eventType)
 				{
-				case GuiEvent::MOUSE_LEFT_BUTTON_DOWN:
-					widgetState = DOWN_OVER;
-					onDown(event);
-					return GuiResponse::used();
+					case GuiEvent::MOUSE_LEFT_BUTTON_DOWN:
+						return GuiResponse::used();
 
-				case GuiEvent::MOUSE_MOVE:
-					widgetState = HOVER;
-					return GuiResponse::used();
+					case GuiEvent::MOUSE_LEFT_BUTTON_UP:
+						widgetState = NOTHING;
+						onUp(event);
 
-				default:
-					return GuiResponse::used();
+						if (inWidget)
+						{
+							onClick(event);
+							return GuiResponse::finished();
+						}
+						else
+						{
+							return GuiResponse::notUsed();
+						}
+
+					case GuiEvent::MOUSE_MOVE:
+						if (!inWidget)
+							widgetState = onDrag(event) ? NOTHING : DOWN_AWAY;
+
+						return GuiResponse::used();
 				}
-			}
-			else
-			{
-				widgetState = NOTHING;
-				return GuiResponse::notUsed();
-			}
+				break;
 
-		case DOWN_OVER:
-			switch (event.eventType)
-			{
-			case GuiEvent::MOUSE_LEFT_BUTTON_DOWN:
-				return GuiResponse::used();
-
-			case GuiEvent::MOUSE_LEFT_BUTTON_UP:
-				widgetState = NOTHING;
-				onUp(event);
-
-				if (inWidget)
+			case DOWN_AWAY:
+				switch (event.eventType)
 				{
-					onClick(event);
-					return GuiResponse::finished();
+					case GuiEvent::MOUSE_LEFT_BUTTON_DOWN:
+						return GuiResponse::used();
+
+					case GuiEvent::MOUSE_LEFT_BUTTON_UP:
+						widgetState = NOTHING;
+						onUp(event);
+
+						if (inWidget)
+						{
+							onClick(event);
+							return GuiResponse::used();
+						}
+						else
+						{
+							return GuiResponse::notUsed();
+						}
+
+					case GuiEvent::MOUSE_MOVE:
+						widgetState = inWidget ? DOWN_OVER : DOWN_AWAY;
+						return GuiResponse::used();
 				}
-				else
-				{
-					return GuiResponse::notUsed();
-				}
-
-			case GuiEvent::MOUSE_MOVE:
-				if (!inWidget)
-					widgetState = onDrag(event) ? NOTHING : DOWN_AWAY;
-
-				return GuiResponse::used();
-			}
-			break;
-
-		case DOWN_AWAY:
-			switch (event.eventType)
-			{
-			case GuiEvent::MOUSE_LEFT_BUTTON_DOWN:
-				return GuiResponse::used();
-
-			case GuiEvent::MOUSE_LEFT_BUTTON_UP:
-				widgetState = NOTHING;
-				onUp(event);
-
-				if (inWidget)
-				{
-					onClick(event);
-					return GuiResponse::used();
-				}
-				else
-				{
-					return GuiResponse::notUsed();
-				}
-
-			case GuiEvent::MOUSE_MOVE:
-				widgetState = inWidget ? DOWN_OVER : DOWN_AWAY;
-				return GuiResponse::used();
-			}
 		}
 		return GuiResponse::notUsed();
 	}

@@ -9,7 +9,6 @@
 static bool whitespaces[256] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1};
 
-// 0058f230 (stores the XmlParser vtable 00831b40)
 XmlParser::XmlParser(std::streambuf* buffer) : buffer(buffer) {}
 
 void TextXmlParser::skipWhitespace()
@@ -241,7 +240,6 @@ bool endsWithClose(const std::string& test)
 	return false;
 }
 
-// 0058f6c0 (needs a static RBX::ContentProvider::registerContent(std::istream&, const Name&), 0055fbc0)
 std::auto_ptr<XmlElement> TextXmlParser::parse()
 {
 	if (buffer->sgetc() == -1)
@@ -360,7 +358,6 @@ std::auto_ptr<XmlElement> TextXmlParser::parse()
 	}
 }
 
-// inlined at every call (writeOpenTag 0058ebd4, serializeNode 0058edc8)
 void TextXmlWriter::encodedWrite(std::ostream& stream, const std::string& text)
 {
 	encodedWrite(stream, text.c_str());

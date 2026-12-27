@@ -111,8 +111,7 @@ namespace RBX
 
 			Extents modelExtents = DragUtilities::computeExtents(partArray);
 
-			G3D::Vector3 insertPoint =
-			    modelExtents.bottomCenter() + cameraLook * 7.0f +
+			G3D::Vector3 insertPoint = modelExtents.bottomCenter() + cameraLook * 7.0f +
 			    G3D::Vector3(halfSize.x * cameraLook.x, halfSize.y * cameraLook.y, cameraLook.z * halfSize.z);
 			insertPoint = Dragger::toGrid(insertPoint);
 
@@ -263,7 +262,7 @@ namespace RBX
 		}
 	}
 
-// RootInstance::insertInstances.
+	// RootInstance::insertInstances.
 
 	void recordCameraHistory(const char* name, const Instance* context);
 
@@ -324,17 +323,18 @@ namespace RBX
 
 			switch (insertMode)
 			{
-			case INSERT_RAW: {
-				std::vector<boost::weak_ptr<PartInstance> > partArray;
-				insertRaw(remaining, requestedParent, partArray);
-			}
-			break;
-			case INSERT_TO_TREE:
-				insertToTree(remaining, requestedParent);
+				case INSERT_RAW:
+				{
+					std::vector<boost::weak_ptr<PartInstance> > partArray;
+					insertRaw(remaining, requestedParent, partArray);
+				}
 				break;
-			case INSERT_TO_3D_VIEW:
-				insert3dView(remaining, promptMode);
-				break;
+				case INSERT_TO_TREE:
+					insertToTree(remaining, requestedParent);
+					break;
+				case INSERT_TO_3D_VIEW:
+					insert3dView(remaining, promptMode);
+					break;
 			}
 			recordCameraHistory("Insert", this);
 		}

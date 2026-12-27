@@ -11,23 +11,19 @@
 
 IMPLEMENT_DYNAMIC(CRobloxReportView, CXTPReportView)
 
-// Entry order from the AFX_MSGMAP_ENTRY table at 008187b8 (base 006c6890 CXTPReportView::GetThisMessageMap).
 BEGIN_MESSAGE_MAP(CRobloxReportView, CXTPReportView)
 ON_WM_CREATE()
 ON_WM_TIMER()
 END_MESSAGE_MAP()
 
-// Original 00457a40.
 CRobloxReportView::CRobloxReportView() : timer(0) {}
 
-// Original 00458b70.
 CRobloxReportView::~CRobloxReportView()
 {
 	setDataModel(boost::shared_ptr<RBX::DataModel>());
 }
 
 // Switches the stats view to a new data model, moving listeners and rebuilding records.
-// Original 00458700.
 void CRobloxReportView::setDataModel(boost::shared_ptr<RBX::DataModel> dataModel)
 {
 	if (dataModel == this->dataModel)
@@ -67,7 +63,7 @@ void CRobloxReportView::setDataModel(boost::shared_ptr<RBX::DataModel> dataModel
 	}
 }
 
-// Original 00455fd0: two read-only columns ("Name" tree column, "Value"), no group-by box.
+// Two read-only columns ("Name" tree column, "Value"), no group-by box.
 int CRobloxReportView::OnCreate(LPCREATESTRUCT cs)
 {
 	if (CXTPReportView::OnCreate(cs) == -1)
@@ -85,7 +81,6 @@ int CRobloxReportView::OnCreate(LPCREATESTRUCT cs)
 	return 0;
 }
 
-// Original 00456e60.
 void CRobloxReportView::OnTimer(UINT_PTR id)
 {
 	updateStats();
@@ -93,7 +88,6 @@ void CRobloxReportView::OnTimer(UINT_PTR id)
 }
 
 // Attaches the view to the document's data model on first update.
-// Original 004589c0.
 void CRobloxReportView::OnInitialUpdate()
 {
 	CXTPReportView::OnInitialUpdate();
@@ -116,7 +110,7 @@ void CRobloxReportView::onMarshaledEvent(const RBX::Instance* source, RBX::Child
 	control.AddRecord(record);
 }
 
-// File-local helpers: timestamp formatter 00456120, wall-clock seconds 00455d70.
+// File-local helpers: timestamp formatter and wall-clock seconds.
 CString f(bool includeDate);
 double getLocalTimeOfDay();
 
@@ -154,7 +148,7 @@ void CRobloxReportView::updateStats()
 }
 
 // Recursively logs each stats record's name and value with indentation.
-// 00456820 (INFERRED name logRecords).
+// INFERRED name: logRecords.
 void CRobloxReportView::logRecords(CXTPReportRecords* records, CString indent)
 {
 	for (int i = 0; i < records->GetCount(); ++i)
@@ -214,7 +208,6 @@ CString f(bool includeDate)
 	return result;
 }
 
-// 00554810, folded
 MutexRef::MutexRef(boost::shared_ptr<RBX::DataModel> dataModel) : dataModel(dataModel) {}
 
 // Creates a row for a stats item and listens for its children.

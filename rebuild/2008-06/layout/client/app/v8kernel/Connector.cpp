@@ -206,7 +206,7 @@ namespace RBX
 		return i == 0 ? ref0->getBody() : ref1->getBody();
 	}
 
-	// spring energy 0.5 * k * |p1 - p0|^2 (0.5 at 00819bac).
+	// Spring energy 0.5 * k * |p1 - p0|^2.
 	float PointToPointBreakConnector::potentialEnergy()
 	{
 		float distance = (point1->getWorldPos() - point0->getWorldPos()).length();

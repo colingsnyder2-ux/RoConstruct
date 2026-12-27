@@ -4,7 +4,7 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #include "v8datamodel/Value.h"
 #include "util/Sound.h"
-#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"   // first: MFC/ATL before windows.h; CLuaFunction
+#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h" // first: MFC/ATL before windows.h; CLuaFunction
 #include "LuaArgs.h"
 #include "v8datamodel/DataModel.h"
 #include "script/ScriptContext.h"
@@ -23,35 +23,34 @@ namespace RBX
 	char sBrickColorValue[] = "BrickColorValue";
 	char sObjectValue[] = "ObjectValue";
 
-	// util/Object.h declares Creator::create() only (same definition as AppUnit48C_2008Creators.cpp): slot 0 of
-	// each Value Creator vtable, 00639f20..0063a3f0.
+	// util/Object.h declares Creator::create() only: slot 0 of each Value Creator vtable.
 
-	template<typename ValueType, const char* ClassName>
-	Value<ValueType, ClassName>::Value()
-		: value(defaultValue)
+	template <typename ValueType, const char* ClassName>
+	Value<ValueType, ClassName>::Value() : value(defaultValue)
 	{
 		setName("Value");
 	}
 
-	template<typename ValueType, const char* ClassName>
+	template <typename ValueType, const char* ClassName>
 	bool Value<ValueType, ClassName>::askSetParent(const Instance*) const
 	{
 		return true;
 	}
 
-	template<typename ValueType, const char* ClassName>
+	template <typename ValueType, const char* ClassName>
 	void Value<ValueType, ClassName>::onValueChanged(const Reflection::PropertyDescriptor&)
 	{
 		desc_ValueChanged.fire(this, value);
 	}
 
 #define NATIVE_APPUNIT634_VALUE(T, N, D) \
-	template<> \
+	template <> \
 	const T Value<T, N>::defaultValue = D; \
-	template<> \
-	Reflection::BoundProp<T, 1> Value<T, N>::desc_Value("Value", "Data", &Value<T, N>::value, &Value<T, N>::onValueChanged, Reflection::PropertyDescriptor::STANDARD); \
-	template<> \
-	Reflection::SignalDesc<Value<T, N>, void(T)> Value<T, N>::desc_ValueChanged("Changed", "value"); \
+	template <> \
+	Reflection::BoundProp<T, 1> Value<T, N>::desc_Value( \
+	    "Value", "Data", &Value<T, N>::value, &Value<T, N>::onValueChanged, Reflection::PropertyDescriptor::STANDARD); \
+	template <> \
+	Reflection::SignalDesc<Value<T, N>, void(T)> Value<T, N>::desc_ValueChanged("Changed", "value");
 
 	NATIVE_APPUNIT634_VALUE(int, sIntValue, 0)
 	NATIVE_APPUNIT634_VALUE(bool, sBoolValue, false)
@@ -62,15 +61,11 @@ namespace RBX
 	NATIVE_APPUNIT634_VALUE(G3D::Color3, sColor3Value, G3D::Color3())
 	NATIVE_APPUNIT634_VALUE(BrickColor, sBrickColorValue, BrickColor::random())
 
-	// Creator::create for every Value class (DoubleValue's 0063a080 too; create<DoubleValue> 00639800 is counted by
-	// value-double2008-working.json).
+	Reflection::RefPropDescriptor<ObjectValue, Instance> ObjectValue::desc_Value(
+	    "Value", "Data", &ObjectValue::getValue, &ObjectValue::setValue, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::SignalDesc<ObjectValue, void(boost::shared_ptr<Instance>)> ObjectValue::desc_ValueChanged(
+	    "Changed", "value");
 
-	// ObjectValue (Value.h): desc_Value RefPropDescriptor<ObjectValue, Instance> 0097d364 (initializer 007f8880:
-	// getValue 00565e30, setValue 0063a920, STANDARD), desc_ValueChanged 0097d330 (initializer 007f88c0).
-	Reflection::RefPropDescriptor<ObjectValue, Instance> ObjectValue::desc_Value("Value", "Data", &ObjectValue::getValue, &ObjectValue::setValue, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::SignalDesc<ObjectValue, void(boost::shared_ptr<Instance>)> ObjectValue::desc_ValueChanged("Changed", "value");
-
-	// 00565ff0 (shared "return true" body)
 	bool ObjectValue::askSetParent(const Instance*) const
 	{
 		return true;
@@ -92,7 +87,7 @@ namespace RBX
 		}
 	}
 
-	// the classDescriptor calls in the order the original makes them (the DoubleValue one is 00636b50).
+	// The classDescriptor calls are in the order the original makes them.
 	void registerValueClasses()
 	{
 		IntValue::classDescriptor();
@@ -108,8 +103,8 @@ namespace RBX
 
 	ObjectValue::ObjectValue()
 	{
-	    std::string name("Value");
-	    Instance::setName(name);
+		std::string name("Value");
+		Instance::setName(name);
 	}
 }
 
@@ -152,7 +147,7 @@ namespace RBX
 	namespace Reflection
 	{
 		// Returns the value as a mesh ID, parsing it from a string if needed.
-		template<>
+		template <>
 		MeshId& Value::genericConvert<MeshId>()
 		{
 			MeshId* id = boost::any_cast<MeshId>(&value);
@@ -168,17 +163,23 @@ namespace RBX
 					return *boost::any_cast<MeshId>(&value);
 				}
 			}
-			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<MeshId>().tag.name.c_str()));
+			throw std::runtime_error(G3D::format(
+			    "Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<MeshId>().tag.name.c_str()));
 		}
-}
+	}
 }
 
-SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection* values) {
-    ATL::CComSafeArray<VARIANT> array;
-    array.Create(static_cast<ULONG>(values->size()));
-    for (unsigned int i = 0; i < values->size(); i++)
-        { RBX::Reflection::Value* value=&(*values)[i]; VARIANT* dest=&array[(LONG)i]; valueToVariant(value,dest); }
-    return array.Detach();
+SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection* values)
+{
+	ATL::CComSafeArray<VARIANT> array;
+	array.Create(static_cast<ULONG>(values->size()));
+	for (unsigned int i = 0; i < values->size(); i++)
+	{
+		RBX::Reflection::Value* value = &(*values)[i];
+		VARIANT* dest = &array[(LONG)i];
+		valueToVariant(value, dest);
+	}
+	return array.Detach();
 }
 
 using namespace RBX;
@@ -209,7 +210,7 @@ namespace RBX
 	namespace Reflection
 	{
 		// Converts a stored string value into a mesh ID.
-		template<>
+		template <>
 		MeshId& Value::convert<MeshId>()
 		{
 			if (isType<std::string>())

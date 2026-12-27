@@ -31,10 +31,8 @@ namespace RBX
 			void Classes::addClass(const RBX::Reflection::ClassDescriptor& descriptor)
 			{
 				Instance* existing;
-				{
-					const std::string& key = descriptor.name.name;
-					existing = findFirstChildByName(key);
-				}
+				const std::string& key = descriptor.name.name;
+				existing = findFirstChildByName(key);
 				if (existing)
 				{
 					static_cast<Item*>(existing)->unknown_130 = false;

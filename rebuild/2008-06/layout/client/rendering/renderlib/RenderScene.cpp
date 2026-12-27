@@ -46,7 +46,7 @@ namespace RBX
 		}
 	}
 
-// INFERRED: the original most likely had these as header-inline members, emitted out of line where render calls
+	// INFERRED: the original most likely had these as header-inline members, emitted out of line where render calls
 
 	namespace RenderBase
 	{
@@ -546,8 +546,7 @@ int RenderStats::aggregateChunkCount = 0;
 
 namespace Ogre
 {
-	// 006784f0 (cdecl, hidden ColourValue result, one const G3D::Color4&; copies r, g, b, a). INFERRED name: the
-	// registry has only func_006784f0; it sits just before VisualEngine's getVideoMemory 00678510 and the 2007
+	// INFERRED name: converts a G3D::Color4 to a ColourValue.
 	ColourValue toColourValue(const G3D::Color4& color);
 }
 
@@ -704,7 +703,7 @@ namespace RBX
 	namespace RenderNew
 	{
 		// Sets the ambient light and directional lights from the current lighting settings.
-		// 007a9d30 (INFERRED name).
+		// INFERRED name.
 		void RenderScene::updateLights(Ogre::VisualEngine* engine, bool useAllLights)
 		{
 			Ogre::SceneManager* sceneManager = engine->sceneManager;
@@ -860,8 +859,16 @@ namespace RBX
 	{
 		// INFERRED: stands for accessors whose original form is unknown. render() below is exact only with one more inline
 		// call at these seven reads; plain fields and by-value getters change what the compiler inlines.
-		template<class T> inline T& ref(T& field) { return field; }
-		template<class T> inline const T& ref(const T& field) { return field; }
+		template <class T>
+		inline T& ref(T& field)
+		{
+			return field;
+		}
+		template <class T>
+		inline const T& ref(const T& field)
+		{
+			return field;
+		}
 
 		using namespace Ogre;
 		using namespace G3D;
@@ -925,8 +932,7 @@ namespace RBX
 			if (shadows)
 			{
 				ref(engine->sceneManager)->setShadowTechnique(SHADOWTYPE_STENCIL_MODULATIVE);
-				ref(engine->sceneManager)->setShadowColour(ColourValue(
-				    shadowColor.r, shadowColor.g, shadowColor.b));
+				ref(engine->sceneManager)->setShadowColour(ColourValue(shadowColor.r, shadowColor.g, shadowColor.b));
 			}
 			else
 				ref(engine->sceneManager)->setShadowTechnique(SHADOWTYPE_NONE);
@@ -1016,8 +1022,7 @@ namespace RBX
 						AxisAlignedBox box;
 						geometry->makeSWSubMesh(engine, box);
 						float radius = box.getHalfSize().length();
-						rootNode
-						    ->setSphere(geometry->subMesh, Ogre::Sphere(box.getCenter(), radius));
+						rootNode->setSphere(geometry->subMesh, Ogre::Sphere(box.getCenter(), radius));
 						boundsChanged = true;
 					}
 				}
@@ -1026,75 +1031,75 @@ namespace RBX
 					AxisAlignedBox box;
 					geometry->makeHWSubMesh(builder, box);
 					float radius = box.getHalfSize().length();
-					rootNode
-					    ->setSphere(hardwareSubMesh(RenderBase::Mesh::sharedMesh, geometry.pointer()), Ogre::Sphere(box.getCenter(), radius));
+					rootNode->setSphere(hardwareSubMesh(RenderBase::Mesh::sharedMesh, geometry.pointer()),
+					    Ogre::Sphere(box.getCenter(), radius));
 					boundsChanged = true;
 				}
 				bool materialCreated = false;
 				Material::Level* level0 = dynamic_cast<Material::Level*>(&chunk->getMaterial()->getLevel(0));
+				if (level0 && level0->getOgreMaterial().isNull())
 				{
-					if (level0 && level0->getOgreMaterial().isNull())
+					char name[8];
+					_snprintf(name, 8, "m%d", materialCounter++);
+					level0->getOgreMaterial() = MaterialManager::getSingleton().create(name, "General");
+					for (int i = 0; i < (int)chunk->getMaterial()->levelCount(); ++i)
 					{
-						char name[8];
-						_snprintf(name, 8, "m%d", materialCounter++);
-						level0->getOgreMaterial() = MaterialManager::getSingleton().create(name, "General");
-						for (int i = 0; i < (int)chunk->getMaterial()->levelCount(); ++i)
+						Material::Level* level = dynamic_cast<Material::Level*>(&chunk->getMaterial()->getLevel(i));
+						if (level)
 						{
-							Material::Level* level = dynamic_cast<Material::Level*>(&chunk->getMaterial()->getLevel(i));
-							if (level)
+							level->baseTexture(rd);
+							Pass* pass = i == 0 ? level0->getOgreMaterial()->getTechnique(0)->getPass(0)
+							                    : level0->getOgreMaterial()->getTechnique(0)->createPass();
+							const Color3& color = level->color();
+							pass->setDiffuse(color.r, color.g, color.b, 1.0f - level->transparent());
+							pass->setAmbient(color.r, color.g, color.b);
+							if (chunkMesh->getMeshKind() == 1 || chunkMesh->getMeshKind() == 2 ||
+							    chunkMesh->getMeshKind() == 3)
 							{
-								level->baseTexture(rd);
-								Pass* pass = i == 0 ? level0->getOgreMaterial()->getTechnique(0)->getPass(0)
-								                    : level0->getOgreMaterial()->getTechnique(0)->createPass();
-								const Color3& color = level->color();
-								pass->setDiffuse(color.r, color.g, color.b, 1.0f - level->transparent());
-								pass->setAmbient(color.r, color.g, color.b);
-								if (chunkMesh->getMeshKind() == 1 ||
-								    chunkMesh->getMeshKind() == 2 || chunkMesh->getMeshKind() == 3)
+								pass->setSpecular(level->specular(), level->specular(), level->specular(), 1.0f);
+								pass->setShininess(chunkMesh->getMeshKind() == 2 ? 40.0f : 18.0f);
+							}
+							else
+							{
+								pass->setSpecular(0.75f, 0.75f, 0.75f, 1.0f);
+								pass->setShininess(10.0f);
+							}
+							pass->setDepthBias(chunk->polygonOffset * -16.0f, 0.0f);
+							if (level->transparent() > 0.0f || chunkMesh->getMeshKind() == 4)
+							{
+								pass->setSceneBlending(SBF_SOURCE_ALPHA, SBF_ONE_MINUS_SOURCE_ALPHA);
+								pass->setDepthWriteEnabled(false);
+							}
+							if (level->baseTexture().notNull())
+							{
+								TexturePtr texture =
+								    dynamic_cast<RenderNew::TextureProxy*>(level->baseTexture().pointer())
+								        ->ogreTexture;
+								if (!texture.isNull())
 								{
-									pass->setSpecular(level->specular(), level->specular(), level->specular(), 1.0f);
-									pass->setShininess(chunkMesh->getMeshKind() == 2 ? 40.0f : 18.0f);
+									TextureUnitState* unit = pass->createTextureUnitState();
+									unit->setColourOperation(LBO_MODULATE);
+									unit->setTextureFiltering(FO_LINEAR, FO_LINEAR, FO_LINEAR);
+									unit->setTextureAddressingMode(TextureUnitState::TAM_WRAP,
+									    TextureUnitState::TAM_WRAP, TextureUnitState::TAM_WRAP);
+									unit->setTextureBorderColour(
+									    blendColour(level->color(), level->color(), level->color()));
+									unit->setTextureName(texture->getName(), TEX_TYPE_2D);
 								}
-								else
+								bool loaded = !texture.isNull() && texture->hasAlpha();
+								if (level->transparent() <= 0.0f && loaded &&
+								    geometry->primitive == G3D::RenderDevice::TRIANGLES)
 								{
-									pass->setSpecular(0.75f, 0.75f, 0.75f, 1.0f);
-									pass->setShininess(10.0f);
-								}
-								pass->setDepthBias(chunk->polygonOffset * -16.0f, 0.0f);
-								if (level->transparent() > 0.0f || chunkMesh->getMeshKind() == 4)
-								{
-									pass->setSceneBlending(SBF_SOURCE_ALPHA, SBF_ONE_MINUS_SOURCE_ALPHA);
-									pass->setDepthWriteEnabled(false);
-								}
-								if (level->baseTexture().notNull())
-								{
-									TexturePtr texture = dynamic_cast<RenderNew::TextureProxy*>(level->baseTexture().pointer())->ogreTexture;
-									if (!texture.isNull())
-									{
-										TextureUnitState* unit = pass->createTextureUnitState();
-										unit->setColourOperation(LBO_MODULATE);
-										unit->setTextureFiltering(FO_LINEAR, FO_LINEAR, FO_LINEAR);
-										unit->setTextureAddressingMode(TextureUnitState::TAM_WRAP,
-										    TextureUnitState::TAM_WRAP,
-										    TextureUnitState::TAM_WRAP);
-										unit->setTextureBorderColour(
-										    blendColour(level->color(), level->color(), level->color()));
-										unit->setTextureName(texture->getName(), TEX_TYPE_2D);
-									}
-									bool loaded = !texture.isNull() && texture->hasAlpha();
-									if (level->transparent() <= 0.0f && loaded && geometry->primitive == G3D::RenderDevice::TRIANGLES)
-									{
-										pass->setSceneBlending(SBT_REPLACE);
-										pass->setDepthWriteEnabled(true);
-										pass->setAlphaRejectSettings(CMPF_GREATER_EQUAL, 1);
-									}
+									pass->setSceneBlending(SBT_REPLACE);
+									pass->setDepthWriteEnabled(true);
+									pass->setAlphaRejectSettings(CMPF_GREATER_EQUAL, 1);
 								}
 							}
 						}
-						if (level0->reflect() > 0.0f)
-							addReflectionPass(level0->getOgreMaterial(), level0);
-						materialCreated = true;
 					}
+					if (level0->reflect() > 0.0f)
+						addReflectionPass(level0->getOgreMaterial(), level0);
+					materialCreated = true;
 				}
 				if (!chunk->subEntity)
 				{
@@ -1113,7 +1118,8 @@ namespace RBX
 						if (!geometry->subMesh)
 						{
 						fail:
-							throw std::exception("Please restart ROBLOX, if you changed your settings but have not restarted");
+							throw std::exception(
+							    "Please restart ROBLOX, if you changed your settings but have not restarted");
 						}
 						selected = geometry->subMesh;
 						sub = static_cast<Ogre::RbxSubEntity*>(entity->createSubEntity(selected, lod));
@@ -1139,18 +1145,21 @@ namespace RBX
 								AxisAlignedBox merged = entity->getBounds();
 								const Ogre::Vector3& p = *reinterpret_cast<const Ogre::Vector3*>(&position);
 								Ogre::Vector3 lo = p + sphere.getCenter() - radius;
-Ogre::Vector3 hi = Ogre::Vector3(sphere.getCenter().x + p.x, sphere.getCenter().y + p.y, sphere.getCenter().z + p.z) + radius;
-AxisAlignedBox box(lo, hi);
+								Ogre::Vector3 hi = Ogre::Vector3(sphere.getCenter().x + p.x, sphere.getCenter().y + p.y,
+								                       sphere.getCenter().z + p.z) +
+								    radius;
+								AxisAlignedBox box(lo, hi);
 								merged.merge(box);
 								entity->mergeBounds(merged);
 							}
 							else
 							{
 								RbxSubMesh* sub = geometry->subMesh;
-								AxisAlignedBox box(
-								    Ogre::Vector3(pos.x + sub->getBounds().getMinimum().x, pos.y + sub->getBounds().getMinimum().y,
-								        pos.z + sub->getBounds().getMinimum().z),
-								    Ogre::Vector3(pos.x + sub->getBounds().getMaximum().x, pos.y + sub->getBounds().getMaximum().y,
+								AxisAlignedBox box(Ogre::Vector3(pos.x + sub->getBounds().getMinimum().x,
+								                       pos.y + sub->getBounds().getMinimum().y,
+								                       pos.z + sub->getBounds().getMinimum().z),
+								    Ogre::Vector3(pos.x + sub->getBounds().getMaximum().x,
+								        pos.y + sub->getBounds().getMaximum().y,
 								        pos.z + sub->getBounds().getMaximum().z));
 								bounds.merge(box);
 								entity->mergeBounds(bounds);
@@ -1163,7 +1172,8 @@ AxisAlignedBox box(lo, hi);
 					if (special)
 					{
 						if (hardwareSubMesh(RenderBase::Mesh::sharedMesh, geometry.pointer()))
-							chunk->subEntity->setSubMesh(lod, hardwareSubMesh(RenderBase::Mesh::sharedMesh, geometry.pointer()));
+							chunk->subEntity->setSubMesh(
+							    lod, hardwareSubMesh(RenderBase::Mesh::sharedMesh, geometry.pointer()));
 					}
 					else
 					{
@@ -1175,8 +1185,7 @@ AxisAlignedBox box(lo, hi);
 				chunk->subEntity->setLod(lod);
 				chunk->subEntity->setCustomValue(chunk->getSortValue());
 				RbxSubEntity* sub = chunk->subEntity;
-				if (level0 &&
-				    (materialCreated || sub->getMaterial().getPointer() == material.getPointer()))
+				if (level0 && (materialCreated || sub->getMaterial().getPointer() == material.getPointer()))
 				{
 					Ogre::Material* mat = level0->getOgreMaterial().getPointer();
 					if (mat)
@@ -1262,7 +1271,7 @@ AxisAlignedBox box(lo, hi);
 				float p2 = cframe.translation.z - cameraCFrame.translation.z;
 				G3D::Vector3 cspace;
 				cspace.z = cameraCFrame.rotation[2][2] * p2 + cameraCFrame.rotation[1][2] * p1 +
-				           cameraCFrame.rotation[0][2] * p0;
+				    cameraCFrame.rotation[0][2] * p0;
 
 				bool farCulled = cspace.z + chunk->radius < farZ && chunk->cullable();
 				bool nearCulled = cspace.z - chunk->radius > nearZ;
@@ -1321,9 +1330,7 @@ AxisAlignedBox box(lo, hi);
 	namespace RenderBase
 	{
 		RenderSceneBase::RenderSceneBase()
-		    : colorClearValue(0.5f, 0.5f, 1.0f, 1.0f),
-		      shadingQuality(-1.0f),
-		      meshDetail(-1.0f)
+		    : colorClearValue(0.5f, 0.5f, 1.0f, 1.0f), shadingQuality(-1.0f), meshDetail(-1.0f)
 		{
 		}
 
@@ -1486,8 +1493,6 @@ AxisAlignedBox box(lo, hi);
 			shadowVertex.resize(0, false);
 			indexArray.resize(0, false);
 
-			// PARKED (97.07%->99.x%): 308 B = target size; only the x87 operand order of the first component differs (target fld st(0) / fmul [eax],
-			// candidate fld [eax] / fmul st(1)). Rejected: -dir * dist (306 B), -(dir * dist) (306 B), named local.
 			shadowVertex.append(shadowVertexDistance * -light.position.xyz().direction());
 
 			G3D::Vector3 worldLight = light.position.xyz().direction();

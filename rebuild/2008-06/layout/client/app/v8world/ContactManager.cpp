@@ -25,18 +25,18 @@ namespace RBX
 
 		switch (type0)
 		{
-		case Geometry::GEOMETRY_BALL:
-			switch (type1)
-			{
 			case Geometry::GEOMETRY_BALL:
-				return new BallBallContact(p0, p1);
+				switch (type1)
+				{
+					case Geometry::GEOMETRY_BALL:
+						return new BallBallContact(p0, p1);
+					case Geometry::GEOMETRY_BLOCK:
+						return new BallBlockContact(p0, p1);
+				}
 			case Geometry::GEOMETRY_BLOCK:
-				return new BallBlockContact(p0, p1);
-			}
-		case Geometry::GEOMETRY_BLOCK:
-			return new BlockBlockContact(p0, p1);
-		default:
-			return NULL;
+				return new BlockBlockContact(p0, p1);
+			default:
+				return NULL;
 		}
 	}
 
@@ -81,18 +81,16 @@ namespace RBX
 		world->update();
 
 		Primitive* fastHit;
+		bool stopped;
+		fastHit = getFastHit(worldRay, ignorePrim, filter, hitPoint, inside, stopped);
+
+		if (stopped)
+			fastHit = NULL;
+
+		if (!fastHit)
 		{
-			bool stopped;
-			fastHit = getFastHit(worldRay, ignorePrim, filter, hitPoint, inside, stopped);
-
-			if (stopped)
-				fastHit = NULL;
-
-			if (!fastHit)
-			{
-				hitPoint = G3D::Vector3::zero();
-				inside = false;
-			}
+			hitPoint = G3D::Vector3::zero();
+			inside = false;
 		}
 		return fastHit;
 	}
@@ -219,7 +217,9 @@ namespace RBX
 				G3D::Vector3 gridCenter((float)grid.x, (float)grid.y, (float)grid.z);
 				Extents extents = SpatialHash::hashGridToRealExtents(0, gridCenter);
 
-				if (extents.min().x - 0.001f <= hitPoint.x && extents.min().y - 0.001f <= hitPoint.y && extents.min().z - 0.001f <= hitPoint.z && hitPoint.x <= extents.max().x + 0.001f && hitPoint.y <= extents.max().y + 0.001f && hitPoint.z <= 0.001f + extents.max().z)
+				if (extents.min().x - 0.001f <= hitPoint.x && extents.min().y - 0.001f <= hitPoint.y &&
+				    extents.min().z - 0.001f <= hitPoint.z && hitPoint.x <= extents.max().x + 0.001f &&
+				    hitPoint.y <= extents.max().y + 0.001f && hitPoint.z <= 0.001f + extents.max().z)
 				{
 					return hit;
 				}
@@ -242,8 +242,8 @@ namespace RBX
 
 	// Tests candidate primitives precisely and keeps the nearest hit.
 	Primitive* ContactManager::getSlowHit(const G3D::Array<Primitive*>& primitives, const G3D::Ray& unitRay,
-	    const G3D::Array<const Primitive*>* ignorePrim, const HitTestFilter* filter, G3D::Vector3& hitPoint, float maxDistance,
-	    bool& inside, bool& stopped) const
+	    const G3D::Array<const Primitive*>* ignorePrim, const HitTestFilter* filter, G3D::Vector3& hitPoint,
+	    float maxDistance, bool& inside, bool& stopped) const
 	{
 		float bestOffset = maxDistance;
 		float stopOffset = maxDistance;
@@ -288,23 +288,23 @@ namespace RBX
 						{
 							switch (result)
 							{
-							case HitTestFilter::STOP_TEST:
-								if (distance < stopOffset)
-								{
-									stopped = true;
-									stopOffset = distance;
-								}
-								break;
+								case HitTestFilter::STOP_TEST:
+									if (distance < stopOffset)
+									{
+										stopped = true;
+										stopOffset = distance;
+									}
+									break;
 
-							case HitTestFilter::INCLUDE_PRIM:
-								if (distance < bestOffset)
-								{
-									inside = thisInside;
-									bestOffset = distance;
-									hitPoint = thisHitPoint;
-									bestPrimitive = primitive;
-								}
-								break;
+								case HitTestFilter::INCLUDE_PRIM:
+									if (distance < bestOffset)
+									{
+										inside = thisInside;
+										bestOffset = distance;
+										hitPoint = thisHitPoint;
+										bestPrimitive = primitive;
+									}
+									break;
 							}
 						}
 					}

@@ -40,7 +40,7 @@ namespace RBX
 		return 0;
 	}
 
-// RBX::stringHash 00669f60: colour index of a player name (callers 0065556e, 0065061e); wraps 00669f10.
+// Colour index of a player name.
 
 	// 00669f10 (INFERRED name): seed 0xf8c9, multiplier 0x5c6b7.
 
@@ -122,7 +122,7 @@ namespace RBX
 		return hash;
 	}
 
-	// 00668cd0 createAssembly: new Clump(Primitive*) 005e6cf0; Assembly is the never-constructed Clump view.
+	// Assembly is the never-constructed Clump view.
 	Assembly* TreeStage::createAssembly(Primitive* p)
 	{
 		return static_cast<Assembly*>(new Clump(p));
@@ -415,10 +415,6 @@ namespace RBX
 		}
 	}
 
-	// 00669940 (callers 00669b60 and
-	// onEdgeRemoving 00669c70): the old lightest joint is dirtied (dirtyAssemblies 00669240) and deactivated (+0x24 = 0);
-	// with no replacement the old joint's prim0 clump (+0xc -> +0x5c) is erased and deleted (006692e0, tail path);
-	// otherwise the new joint is dirtied, activated (+0x24 = 1) and walked from p at depth 0 (walkEdges 006697a0).
 	void TreeStage::replaceLightest(Joint* oldJoint, Joint* newJoint, Primitive* p)
 	{
 		if (oldJoint)
@@ -439,8 +435,7 @@ namespace RBX
 		}
 	}
 
-	// The iterator is declared before the loop and assigned: 00669a02..00669a12 load begin() (`mov eax, [eax]`) and copy
-	// it into the loop register (`mov ebx, eax`); the for-init declaration form fuses the two (`mov ebx, [eax]`).
+	// The iterator is declared before the loop and assigned: a for-init declaration compiles differently.
 	Joint* TreeStage::findLightestDownstream(Primitive* p, Primitive*& lightestOther)
 	{
 		std::set<Primitive*> reachable;
@@ -471,9 +466,6 @@ namespace RBX
 		return lightest;
 	}
 
-	// cleanAssembly 00668f20 over assemblies +0x38 (the iterator declared before the loop, as in
-	// findLightestDownstream), the inline clear (_Erase 00669050), then cleanEdge 00668fa0 / inEdgeList +0x1c = false /
-	// erase 0064aa20 of edges.begin() while edges +0x58 is non-empty (size +0x74), and dirty +0x14 = false.
 	void TreeStage::process()
 	{
 		if (dirty)
@@ -497,9 +489,7 @@ namespace RBX
 		}
 	}
 
-	// downstreamPrimitive 005e7490 is called before lightestOther is zeroed (00669c9a..00669caa), so the top
-	// primitive is a named local ahead of it; findLightestDownstream 006699a0, replaceLightest 00669940, dirty +0x14;
-	// other edges go to 00669710; then IPipelined::removeFromStage 00645840 and 005e86a0.
+	// The top primitive is a named local, read before lightestOther is zeroed.
 	void TreeStage::onEdgeRemoving(Edge* e)
 	{
 		if (jointTypeOf(e) >= Joint::ANCHOR_JOINT)
@@ -522,9 +512,6 @@ namespace RBX
 		Primitive::removeEdge(e);
 	}
 
-	// edges that are not anchoring joints (onEdgeRemoving 00669c70): the downstream onEdgeRemoving (slot 5)
-	// when the edge is downstream of this stage, then edges +0x58 erase-by-key 005e9f60 and inEdgeList +0x1c = false.
-	// The key copy is stored before the inEdgeList test (00669741), as in walkEdges.
 	void TreeStage::onEdgeRemovingNonJoint(Edge* e)
 	{
 		if (e->downstreamOfStage(this))

@@ -9,7 +9,6 @@ namespace RBX
 {
 	const char sMouse[] = "Mouse"; // 0084b260 (classDescriptor 005fe7f0)
 
-	// Dynamic initializers 007f8c40..007f8f30 (in this order).
 	static Reflection::SignalDesc<Mouse, void(void)> event_Move("Move");
 	static Reflection::SignalDesc<Mouse, void(void)> event_Idle("Idle");
 	static Reflection::SignalDesc<Mouse, void(void)> event_Button1Down("Button1Down");
@@ -81,41 +80,41 @@ namespace RBX
 	{
 		switch (uiEvent.eventType)
 		{
-		case UIEvent::MOUSE_MOVE:
-			cacheUIEvent(uiEvent);
-			event_Move.fire(this);
-			break;
-		case UIEvent::MOUSE_IDLE:
-			cacheUIEvent(uiEvent);
-			event_Idle.fire(this);
-			break;
-		case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
-			cacheUIEvent(uiEvent);
-			event_Button1Down.fire(this);
-			break;
-		case UIEvent::MOUSE_LEFT_BUTTON_UP:
-			cacheUIEvent(uiEvent);
-			event_Button1Up.fire(this);
-			break;
-		case UIEvent::MOUSE_RIGHT_BUTTON_DOWN:
-			cacheUIEvent(uiEvent);
-			event_Button2Down.fire(this);
-			break;
-		case UIEvent::MOUSE_RIGHT_BUTTON_UP:
-			cacheUIEvent(uiEvent);
-			event_Button2Up.fire(this);
-			break;
-		case UIEvent::MOUSE_WHEEL_FORWARD:
-			event_WheelForward.fire(this);
-			break;
-		case UIEvent::MOUSE_WHEEL_BACKWARD:
-			event_WheelBackward.fire(this);
-			break;
-		case UIEvent::KEY_DOWN:
-			event_KeyDown.fire(this, std::string(1, (char)uiEvent.key));
-			break;
+			case UIEvent::MOUSE_MOVE:
+				cacheUIEvent(uiEvent);
+				event_Move.fire(this);
+				break;
+			case UIEvent::MOUSE_IDLE:
+				cacheUIEvent(uiEvent);
+				event_Idle.fire(this);
+				break;
+			case UIEvent::MOUSE_LEFT_BUTTON_DOWN:
+				cacheUIEvent(uiEvent);
+				event_Button1Down.fire(this);
+				break;
+			case UIEvent::MOUSE_LEFT_BUTTON_UP:
+				cacheUIEvent(uiEvent);
+				event_Button1Up.fire(this);
+				break;
+			case UIEvent::MOUSE_RIGHT_BUTTON_DOWN:
+				cacheUIEvent(uiEvent);
+				event_Button2Down.fire(this);
+				break;
+			case UIEvent::MOUSE_RIGHT_BUTTON_UP:
+				cacheUIEvent(uiEvent);
+				event_Button2Up.fire(this);
+				break;
+			case UIEvent::MOUSE_WHEEL_FORWARD:
+				event_WheelForward.fire(this);
+				break;
+			case UIEvent::MOUSE_WHEEL_BACKWARD:
+				event_WheelBackward.fire(this);
+				break;
+			case UIEvent::KEY_DOWN:
+				event_KeyDown.fire(this, std::string(1, (char)uiEvent.key));
+				break;
 		}
 	}
 
-// Native template instantiations.
+	// Native template instantiations.
 }

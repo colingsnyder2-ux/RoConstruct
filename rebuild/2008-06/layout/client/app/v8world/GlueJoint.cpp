@@ -12,9 +12,6 @@
 
 namespace RBX
 {
-	// the two Faces zeroed (+0xc0 / +0xf0), Matrix3ToNormalId 005ec310 of jointCoord0 (+0x28) / jointCoord1 (+0x58),
-	// normalIdOpposite 005ec180, Primitive::getFaceInObject 005e76f0, Face::toObjectSpace 00649af0 /
-	// projectOverlapOnMe 00649f20 / snapToGrid 006497e0 (0.1f, 0081e704) / toWorldSpace 00649970.
 	GlueJoint::GlueJoint(
 	    Primitive* p0, Primitive* p1, const G3D::CoordinateFrame& jointCoord0, const G3D::CoordinateFrame& jointCoord1)
 	    : MultiJoint(p0, p1, jointCoord0, jointCoord1, 4),
@@ -37,7 +34,6 @@ namespace RBX
 		this->overlapInP1 = overlapInJoint0.toWorldSpace(jointCoord1);
 	}
 
-	// No address of its own: inlined into canBuildJoint 00646f60 (00646f93..00646fb1 read surfaceType +0xb8 + 4 * nId
 	bool GlueJoint::compatibleSurfaces(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
 	{
 		SurfaceType s0 = p0->getSurfaceType(nId0);
@@ -79,7 +75,6 @@ namespace RBX
 
 	GlueJoint::GlueJoint() : MultiJoint(4), overlapInP0(), overlapInP1() {}
 
-	// Face::size inline, Constants::getKmsMaxJointForce 00649670, Units::kmsForceToRbx 006601b0.
 	float GlueJoint::getMaxForce()
 	{
 		G3D::Vector2 size = overlapInP0.size();

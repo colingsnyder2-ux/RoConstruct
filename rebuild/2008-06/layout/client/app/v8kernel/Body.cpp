@@ -39,7 +39,6 @@ namespace RBX
 	// Returns a new state index from a global counter that wraps back to 1.
 	int Body::getNextStateIndex()
 	{
-		// initializer; a zero-initialized static would be .bss and fail the referenced-data check).
 		static int p = 1;
 		if (++p == INT_MAX)
 			p = 1;
@@ -262,7 +261,6 @@ namespace RBX
 		simBody = NULL;
 	}
 
-	// 00614b40 (boost::call_once target of getWorldBody)
 	void Body::initWorldBody()
 	{
 		worldBody = new Body();

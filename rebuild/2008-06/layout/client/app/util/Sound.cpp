@@ -27,7 +27,7 @@ namespace RBX
 
 		// INFERRED: name. 005bc6c0 is the stdcall FMOD channel callback (ret 0x14) registered by playSound; it reads the
 		FMOD_RESULT F_CALLBACK soundChannelCallback(FMOD_CHANNEL* channel, FMOD_CHANNEL_CALLBACKTYPE type, int command,
-			unsigned int commanddata1, unsigned int commanddata2);
+		    unsigned int commanddata1, unsigned int commanddata2);
 
 		extern Reflection::PropDescriptor<SoundChannel, int> playCountProperty;
 		extern Reflection::PropDescriptor<SoundChannel, bool> loopedProperty;
@@ -50,7 +50,7 @@ namespace RBX
 		extern Reflection::PropDescriptor<SoundChannel, SoundId> soundIdProperty;
 
 		// Asks the content provider to fetch the sound file if sound is enabled.
-		// 005bc610 (INFERRED name, see SoundChannel.h): sound enabled (SoundService::soundDisabled 00976fc9, the channel
+		// INFERRED name, see SoundChannel.h.
 		void SoundChannel::preloadSound()
 		{
 			if (SoundService::soundDisabled || soundDisabled)
@@ -85,7 +85,8 @@ namespace RBX
 			{
 				FMOD_MODE mode;
 				logFmodResult(fmod_channel->getMode(&mode));
-				mode = (mode | (looped ? FMOD_LOOP_NORMAL : FMOD_LOOP_OFF)) & (looped ? ~FMOD_LOOP_OFF : ~FMOD_LOOP_NORMAL);
+				mode = (mode | (looped ? FMOD_LOOP_NORMAL : FMOD_LOOP_OFF)) &
+				    (looped ? ~FMOD_LOOP_OFF : ~FMOD_LOOP_NORMAL);
 				logFmodResult(fmod_channel->setMode(mode));
 				logFmodResult(fmod_channel->setLoopCount(looped ? -1 : 0));
 			}
@@ -253,7 +254,8 @@ namespace RBX
 				if (oldWorkspace && (event.oldParent == oldWorkspace || event.oldParent->isDescendentOf(oldWorkspace)))
 				{
 					Workspace* newWorkspace = ServiceProvider::find<Workspace>(newProvider);
-					if (newWorkspace && (event.newParent == newWorkspace || event.newParent->isDescendentOf(newWorkspace)))
+					if (newWorkspace &&
+					    (event.newParent == newWorkspace || event.newParent->isDescendentOf(newWorkspace)))
 						return;
 					if (playOnRemove)
 						playSound(event.oldParent);
@@ -290,7 +292,8 @@ namespace RBX
 			{
 				checkFmodResult(FMOD::System_Create(&system));
 				checkFmodResult(system->getVersion(&fmod_version));
-				if (fmod_version < 0x41406) // INFERRED: FMOD_VERSION of the 4.14.06 SDK the client linked (cmp [edi], 0x41406 at 005ba0e6); the tree header says 4.08.08
+				if (fmod_version <
+				    0x41406) // INFERRED: FMOD_VERSION of the 4.14.06 SDK the client linked (cmp [edi], 0x41406 at 005ba0e6); the tree header says 4.08.08
 					throw std::runtime_error("Incorrect FMODEX DLL version");
 				int driver = -1;
 				logFmodResult(system->getDriver(&driver));
@@ -302,12 +305,14 @@ namespace RBX
 				checkFmodResult(system->setSpeakerMode(speakerMode));
 				if ((caps & FMOD_CAPS_HARDWARE_EMULATED) != 0)
 				{
-					StandardOut::singleton()->print(MESSAGE_WARNING, "The acceleration slider in the Sound Control Panel set to 'off'");
+					StandardOut::singleton()->print(
+					    MESSAGE_WARNING, "The acceleration slider in the Sound Control Panel set to 'off'");
 					checkFmodResult(system->setDSPBufferSize(1024, 10));
 				}
 				if (system->init(100, 0, NULL) == FMOD_ERR_OUTPUT_CREATEBUFFER)
 				{
-					StandardOut::singleton()->print(MESSAGE_WARNING, "The speaker mode selected isn't supported by this soundcard.  Using Stereo");
+					StandardOut::singleton()->print(
+					    MESSAGE_WARNING, "The speaker mode selected isn't supported by this soundcard.  Using Stereo");
 					checkFmodResult(system->setSpeakerMode(FMOD_SPEAKERMODE_STEREO));
 					checkFmodResult(system->init(100, 0, NULL));
 				}
@@ -326,12 +331,16 @@ namespace RBX
 		}
 
 		bool toFmodVector(const G3D::Vector3&, FMOD_VECTOR&);
-		void SoundChannel::update3D(FMOD::Channel* channel) {
-			if (is3D && part) {
+		void SoundChannel::update3D(FMOD::Channel* channel)
+		{
+			if (is3D && part)
+			{
 				FMOD_VECTOR pos;
-				if (!toFmodVector(part->getCoordinateFrame().translation, pos)) return;
+				if (!toFmodVector(part->getCoordinateFrame().translation, pos))
+					return;
 				FMOD_VECTOR vel;
-				if (!toFmodVector(part->getLinearVelocity(), vel)) return;
+				if (!toFmodVector(part->getLinearVelocity(), vel))
+					return;
 				logFmodResult(channel->set3DAttributes(&pos, &vel));
 			}
 		}
@@ -340,8 +349,14 @@ namespace RBX
 
 		SoundChannel::~SoundChannel() {}
 		SoundChannel::SoundChannel()
-			: fmod_channel(0), volume(0.5f), playOnRemove(false), is3D(false), looped(false),
-			soundDisabled(false), playCount(-1), part(0)
+		    : fmod_channel(0),
+		      volume(0.5f),
+		      playOnRemove(false),
+		      is3D(false),
+		      looped(false),
+		      soundDisabled(false),
+		      playCount(-1),
+		      part(0)
 		{
 			setName("Sound");
 		}
@@ -349,11 +364,13 @@ namespace RBX
 		// Releases the channel and sound when FMOD reports playback ended.
 		void SoundChannel::onChannelEnd()
 		{
-			if (fmod_channel) {
+			if (fmod_channel)
+			{
 				logFmodResult(fmod_channel->setUserData(0));
 				fmod_channel = 0;
 			}
-			if (sound) {
+			if (sound)
+			{
 				--sound->refCount;
 				sound.reset();
 			}
@@ -382,11 +399,7 @@ namespace RBX
 		}
 
 		Sound::Sound(FMOD::System* system, RBX::Soundscape::SoundId id, bool is3D)
-		    : fmod_sound(0),
-		      system(system),
-		      refCount(0),
-		      id(id),
-		      is3D(is3D)
+		    : fmod_sound(0), system(system), refCount(0), id(id), is3D(is3D)
 		{
 		}
 
@@ -395,23 +408,26 @@ namespace RBX
 			return ambientReverb;
 		}
 
-		void SoundService::playSound(SoundType type) {
-		    std::map<SoundType, boost::shared_ptr<SoundChannel> >::iterator it = stockSounds.find(type);
-		    if (it != stockSounds.end()) it->second->play();
+		void SoundService::playSound(SoundType type)
+		{
+			std::map<SoundType, boost::shared_ptr<SoundChannel> >::iterator it = stockSounds.find(type);
+			if (it != stockSounds.end())
+				it->second->play();
 		}
 
 		// INFERRED: names. 005b87a0 logs a failed FMOD result through StandardOut (no throw); 005b6fe0 formats the same
 
 		// INFERRED: name. 005bc6c0 is the stdcall FMOD channel callback (ret 0x14) registered by playSound; it reads the
 		FMOD_RESULT F_CALLBACK soundChannelCallback(FMOD_CHANNEL* channel, FMOD_CHANNEL_CALLBACKTYPE type, int command,
-			unsigned int commanddata1, unsigned int commanddata2);
+		    unsigned int commanddata1, unsigned int commanddata2);
 
 		// Creates the FMOD sound from downloaded content on first use.
 		FMOD::Sound* Sound::get(const Instance* context)
 		{
 			if (!fmod_sound)
 			{
-				boost::shared_ptr<const std::string> data = ServiceProvider::create<ContentProvider>(context)->sub_00562730(id);
+				boost::shared_ptr<const std::string> data =
+				    ServiceProvider::create<ContentProvider>(context)->sub_00562730(id);
 				if (!data)
 					return NULL;
 
@@ -428,7 +444,6 @@ namespace RBX
 			return fmod_sound;
 		}
 
-		// 00565ff0 (shared "return true" body)
 		bool SoundChannel::askSetParent(const Instance*) const
 		{
 			return true;
@@ -439,30 +454,18 @@ namespace RBX
 			return soundId;
 		}
 
-		Reflection::PropDescriptor<SoundChannel, SoundId> soundIdProperty(
-			"SoundId",
-			"Data",
-			&SoundChannel::getSoundId,
-			&SoundChannel::setSoundId,
-			Reflection::PropertyDescriptor::STANDARD);
+		Reflection::PropDescriptor<SoundChannel, SoundId> soundIdProperty("SoundId", "Data", &SoundChannel::getSoundId,
+		    &SoundChannel::setSoundId, Reflection::PropertyDescriptor::STANDARD);
 		static Reflection::PropDescriptor<SoundChannel, bool> isPlayingProperty(
-			"IsPlaying",
-			"Data",
-			&SoundChannel::isPlaying,
-			NULL,
-			Reflection::PropertyDescriptor::UI);
+		    "IsPlaying", "Data", &SoundChannel::isPlaying, NULL, Reflection::PropertyDescriptor::UI);
 		// INFERRED: object name.
 		static Reflection::PropDescriptor<SoundChannel, bool> isPausedProperty(
-			"IsPaused",
-			"Data",
-			&SoundChannel::isPaused,
-			NULL,
-			Reflection::PropertyDescriptor::UI);
+		    "IsPaused", "Data", &SoundChannel::isPaused, NULL, Reflection::PropertyDescriptor::UI);
 
-				// 005bc610 (INFERRED name, see SoundChannel.h): sound enabled (SoundService::soundDisabled 00976fc9, the channel
+		// 005bc610 (INFERRED name, see SoundChannel.h): sound enabled (SoundService::soundDisabled 00976fc9, the channel
 
 		// Logs and throws if an FMOD call failed.
-		// 005b6fe0 (INFERRED name): FMOD_ErrorString
+		// INFERRED name: FMOD_ErrorString.
 		void checkFmodResult(FMOD_RESULT result)
 		{
 			if (result != FMOD_OK)
@@ -474,7 +477,7 @@ namespace RBX
 		}
 
 		// Logs a warning for a failed FMOD call when sound warnings are enabled.
-		// 005b87a0 (placeholder func_005b87a0, 215 B; INFERRED name logFmodResult as declared by the sibling sound units; the
+		// INFERRED name: logFmodResult, as declared by the sibling sound units.
 		void logFmodResult(FMOD_RESULT result)
 		{
 			if (result != FMOD_OK)
@@ -489,7 +492,7 @@ namespace RBX
 		}
 
 		// Converts a vector to FMOD form, zeroing denormals and rejecting invalid values.
-		// 005b70c0 (INFERRED name): Math::isDenormal 005dd7b0
+		// INFERRED name.
 		bool toFmodVector(const G3D::Vector3& src, FMOD_VECTOR& dst)
 		{
 			G3D::Vector3 filter = src;
@@ -610,23 +613,20 @@ namespace RBX
 			}
 		}
 
-		static Reflection::PropDescriptor<SoundChannel, float> sound_desc_Volume(
-		    "Volume",
-		    "Data",
-		    &SoundChannel::getVolume,
-		    &SoundChannel::setVolume,
-		    Reflection::PropertyDescriptor::STANDARD);
+		static Reflection::PropDescriptor<SoundChannel, float> sound_desc_Volume("Volume", "Data",
+		    &SoundChannel::getVolume, &SoundChannel::setVolume, Reflection::PropertyDescriptor::STANDARD);
 
 		// Clamps and applies the volume.
 		void SoundChannel::setVolume(float value)
 		{
-		    value = G3D::clamp(value, 0.0f, 1.0f);
-		    if (volume != value) {
-		        volume = value;
-		        if (fmod_channel)
-		            logFmodResult(fmod_channel->setVolume(volume));
-		        raisePropertyChanged(sound_desc_Volume);
-		    }
+			value = G3D::clamp(value, 0.0f, 1.0f);
+			if (volume != value)
+			{
+				volume = value;
+				if (fmod_channel)
+					logFmodResult(fmod_channel->setVolume(volume));
+				raisePropertyChanged(sound_desc_Volume);
+			}
 		}
 
 		double gcIntervalSeconds = 5.0;
@@ -680,7 +680,8 @@ namespace RBX
 		}
 	}
 
-	template<> template<>
+	template <>
+	template <>
 	inline boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWindowService>()
 	{
 		return boost::shared_ptr<DHTMLWindowService>(new DHTMLWindowService(), Deleter());
@@ -689,10 +690,11 @@ namespace RBX
 
 // Counts cached sounds and how many are unused.
 void countSounds(const std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >& sounds,
-                 size_t& numSounds, size_t& numUnusedSounds)
+    size_t& numSounds, size_t& numUnusedSounds)
 {
-	for (std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >::const_iterator iter = sounds.begin();
-	     iter != sounds.end(); ++iter)
+	for (std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >::const_iterator iter =
+	         sounds.begin();
+	    iter != sounds.end(); ++iter)
 	{
 		++numSounds;
 		if (iter->second->refCount == 0)
@@ -702,7 +704,7 @@ void countSounds(const std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX:
 
 namespace RBX
 {
-// SoundService lookup uses the original out-of-line shared_ptr destructor.
+	// SoundService lookup uses the original out-of-line shared_ptr destructor.
 
 	namespace Soundscape
 	{
@@ -749,126 +751,150 @@ namespace RBX
 			{
 				switch (ambientReverb)
 				{
-				case NoReverb: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_OFF;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case GenericReverb: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_GENERIC;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case PaddedCell: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_PADDEDCELL;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case Room: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_PADDEDCELL;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case Bathroom: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_BATHROOM;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case LivingRoom: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_LIVINGROOM;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case StoneRoom: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_STONEROOM;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case Auditorium: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_AUDITORIUM;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case ConcertHall: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_CONCERTHALL;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case Cave: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_CAVE;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case Arena: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_ARENA;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case Hangar: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_HANGAR;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case CarpettedHallway: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_CARPETTEDHALLWAY;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case Hallway: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_HALLWAY;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case StoneCorridor: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_STONECORRIDOR;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case Alley: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_ALLEY;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case Forest: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_FOREST;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case City: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_CITY;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case Mountains: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_MOUNTAINS;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case Quarry: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_QUARRY;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case Plain: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_PLAIN;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case ParkingLot: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_PARKINGLOT;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case SewerPipe: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_SEWERPIPE;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
-				case UnderWater: {
-					FMOD_REVERB_PROPERTIES p = FMOD_PRESET_UNDERWATER;
-					logFmodResult(system->setReverbProperties(&p));
-					break;
-				}
+					case NoReverb:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_OFF;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case GenericReverb:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_GENERIC;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case PaddedCell:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_PADDEDCELL;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case Room:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_PADDEDCELL;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case Bathroom:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_BATHROOM;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case LivingRoom:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_LIVINGROOM;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case StoneRoom:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_STONEROOM;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case Auditorium:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_AUDITORIUM;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case ConcertHall:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_CONCERTHALL;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case Cave:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_CAVE;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case Arena:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_ARENA;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case Hangar:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_HANGAR;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case CarpettedHallway:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_CARPETTEDHALLWAY;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case Hallway:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_HALLWAY;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case StoneCorridor:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_STONECORRIDOR;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case Alley:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_ALLEY;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case Forest:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_FOREST;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case City:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_CITY;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case Mountains:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_MOUNTAINS;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case Quarry:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_QUARRY;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case Plain:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_PLAIN;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case ParkingLot:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_PARKINGLOT;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case SewerPipe:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_SEWERPIPE;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
+					case UnderWater:
+					{
+						FMOD_REVERB_PROPERTIES p = FMOD_PRESET_UNDERWATER;
+						logFmodResult(system->setReverbProperties(&p));
+						break;
+					}
 				}
 			}
 		}
@@ -889,6 +915,7 @@ public:
 	size_t maxalloced;
 	size_t numSounds;
 	size_t numUnusedSounds;
+
 public:
 	SoundServiceStatsItem(const RBX::Soundscape::SoundService*);
 	virtual void update();
@@ -1031,9 +1058,7 @@ namespace RBX
 
 // Builds the sound statistics entry with memory and sound counts.
 SoundServiceStatsItem::SoundServiceStatsItem(const RBX::Soundscape::SoundService* service)
-    : service(service),
-      currentalloced(0),
-      maxalloced(0)
+    : service(service), currentalloced(0), maxalloced(0)
 {
 	setName("Sound");
 	createBoundMemChildItem("Current", currentalloced);

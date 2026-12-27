@@ -8,7 +8,7 @@
 #include "v8world/AssemblyLayout.h" // 2008 sleepInfo +0x18 / root primitive views (render3dAdorn)
 #include "AppDraw/Draw.h"
 #include "AppDraw/DrawAdorn.h"
-#include "v8world/Contact2008.h"    // 2008 Contact slot 8 numConnectors (+0x20) / slot 9 getConnector (+0x24)
+#include "v8world/Contact2008.h" // 2008 Contact slot 8 numConnectors (+0x20) / slot 9 getConnector (+0x24)
 #include "v8kernel/Connector2008.h" // ContactConnector::getGeoPair (+0x8), GeoPair2008.h computePosition 00599250
 #include "PVFrameOps.h"
 #include "v8tree/PropertyChanged.h"
@@ -37,28 +37,22 @@ namespace RBX
 
 	const Reflection::PropDescriptor<PartInstance, G3D::Color3> PartInstance::prop_Color("Color", "Appearance",
 	    &PartInstance::getColor3, &PartInstance::setColor3, Reflection::PropertyDescriptor::LEGACY);
-	// "BrickColor" descriptor (initializer 007f4690: getter 004e5b90 getColor, setter setColor 0059df40,
 	const Reflection::PropDescriptor<PartInstance, BrickColor> PartInstance::prop_BrickColor("BrickColor", "Appearance",
 	    &PartInstance::getColor, &PartInstance::setColor, Reflection::PropertyDescriptor::STANDARD);
 	const char* category_Part = "Part";
-	// file-local UI "Shape" descriptor (initializer 007f45d0: getter getPartType 005cc410, setter
 	Reflection::EnumPropDescriptor<PartInstance, Part::PartType> prop_shapeUi("Shape", category_Part,
 	    &PartInstance::getPartType, &PartInstance::setPartTypeUi, Reflection::PropertyDescriptor::UI);
 	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_SizeUi("Size", category_Part,
 	    &PartInstance::getPartSizeUi, &PartInstance::setPartSizeUi, Reflection::PropertyDescriptor::UI);
 	Reflection::PropDescriptor<PartInstance, float> prop_Friction("Friction", category_Part, &PartInstance::getFriction,
 	    &PartInstance::setFriction, Reflection::PropertyDescriptor::STANDARD);
-	// file-local UI "formFactor" descriptor (initializer 007f49f0: getter 00598bd0, setter setFormFactorUi
 	Reflection::EnumPropDescriptor<PartInstance, PartInstance::FormFactor> prop_formFactorUi("formFactor",
 	    category_Part, &PartInstance::getFormFactor, &PartInstance::setFormFactorUi,
 	    Reflection::PropertyDescriptor::UI);
-	// file-local "FormFactor" descriptor (initializer 007f4a50, setter 0059df70, getter 00598bd0, STREAMING).
 	Reflection::EnumPropDescriptor<PartInstance, PartInstance::FormFactor> prop_formFactor("FormFactor", category_Part,
 	    &PartInstance::getFormFactor, &PartInstance::setFormFactorXml, Reflection::PropertyDescriptor::STREAMING);
-	// file-local "Elasticity" descriptor (initializer 007f4ab0, setter 0059e0f0).
 	Reflection::PropDescriptor<PartInstance, float> prop_Elasticity("Elasticity", category_Part,
 	    &PartInstance::getElasticity, &PartInstance::setElasticity, Reflection::PropertyDescriptor::STANDARD);
-	// file-local "DraggingV1" descriptor (initializer 007f4bc0, setter 0059dd20).
 	Reflection::PropDescriptor<PartInstance, bool> prop_Dragging("DraggingV1", "Behavior", &PartInstance::getDragging,
 	    &PartInstance::setDragging, Reflection::PropertyDescriptor::STREAMING);
 
@@ -73,7 +67,6 @@ namespace RBX
 		return !primitive.getDragging() && !primitive.getCanSleep();
 	}
 
-	// setter of the "CanCollide" descriptor (initializer 007f487b); Primitive 005e75e0, prop 00976000.
 	void PartInstance::setCanCollide(bool value)
 	{
 		value = !value;
@@ -84,7 +77,6 @@ namespace RBX
 		}
 	}
 
-	// out-of-line Primitive::getExtentsWorld 00598b60
 	Extents PartInstance::getExtentsWorld() const
 	{
 		return primitive.getExtentsWorld();
@@ -95,19 +87,15 @@ namespace RBX
 		return primitive.getExtentsLocal();
 	}
 
-	// 0x975f89..8f run of PartInstance debug bools; tested first by shouldRender3dAdorn 00599fa0 (00599ff6) and by the
-	// contact loop of render3dAdorn 0059e4d0 (0059e99e). Zero-initialized like its neighbours.
 	bool PartInstance::showContactPoints = false;
 
 	// IRenderable override.
 	bool PartInstance::shouldRender3dAdorn() const
 	{
 		return partType == Part::CYLINDER_PART || SurfacesNeedAdorn || showContactPoints || highlightSleepParts ||
-		       highlightAwakeParts || showPartCoord || showAnchoredParts || showUnalignedParts || showSpanningTree;
+		    highlightAwakeParts || showPartCoord || showAnchoredParts || showUnalignedParts || showSpanningTree;
 	}
 
-	// Workspace::getWorldIfInWorkspace 005a3390, Array append 0059a190,
-	// as Humanoid::getContactManager 005d77b0 reads), Vector3::zero 0096f044.
 	void PartInstance::safeMove()
 	{
 		if (World* world = Workspace::getWorldIfInWorkspace(this))
@@ -130,15 +118,12 @@ namespace RBX
 		}
 	}
 
-	// GuidItem<Instance>::registerGuid 0049bba0, Primitive::setGuid 005e7450 (guid at +0x8)
 	void PartInstance::onGuidChanged()
 	{
 		registerGuid();
 		primitive.setGuid(guid);
 	}
 
-	// Vector3::xxx 00518630, getGridCorner 005e82e0 / setGridSize 005e8470 / setGridCorner 005e8500,
-	// prop_Size 00976148 then prop_SizeUi 00976250, PersistentPart (+0x398) dirty, onExtentsChanged (vtable +0x50).
 	void PartInstance::setPartSizeXml(const G3D::Vector3& rbxSize)
 	{
 		if (rbxSize != primitive.getGridSize())
@@ -161,7 +146,6 @@ namespace RBX
 		}
 	}
 
-	// setter of the UI "Size" descriptor prop_SizeUi (initializer 007f4930).
 	// setPartSizeXml 0059db90, safeMove 0059b4f0. INFERRED: destroyJoints 00598c70 / join 00598c90 are expanded inline.
 	void PartInstance::setPartSizeUi(const G3D::Vector3& uiSize)
 	{
@@ -172,12 +156,12 @@ namespace RBX
 
 		switch (formFactor)
 		{
-		case BRICK:
-			adjustedUiSize.y = uiSize.y * 5.0f / 6.0f;
-			break;
-		case PLATE:
-			adjustedUiSize.y = uiSize.y * 2.5f;
-			break;
+			case BRICK:
+				adjustedUiSize.y = uiSize.y * 5.0f / 6.0f;
+				break;
+			case PLATE:
+				adjustedUiSize.y = uiSize.y * 2.5f;
+				break;
 		}
 
 		setPartSizeXml(uiToXmlSize(adjustedUiSize));
@@ -187,7 +171,6 @@ namespace RBX
 			world->createJoints(&primitive);
 	}
 
-	// setter of prop_Dragging (00975fc8); Primitive::setDragging 005e8050, dragging at Primitive +0xa8 (+0x2d0).
 	void PartInstance::setDragging(bool value)
 	{
 		if (value != primitive.getDragging())
@@ -197,8 +180,6 @@ namespace RBX
 		}
 	}
 
-	// setter of the "RenderImportance" descriptor (initializer 007f48d0); renderImportance +0x224,
-	// prop_RenderImportance 0097626c.
 	void PartInstance::setRenderImportance(float value)
 	{
 		if (value != getRenderImportance())
@@ -208,7 +189,6 @@ namespace RBX
 		}
 	}
 
-	// setter of the "Locked" descriptor (initializer 007f47b0); locked +0x1f0, prop_Locked 009760cc.
 	void PartInstance::setPartLocked(bool value)
 	{
 		if (value != getPartLocked())
@@ -218,7 +198,6 @@ namespace RBX
 		}
 	}
 
-	// Primitive::setAnchor 005e80d0, prop_Anchored 00975fe4
 	void PartInstance::setAnchored(bool value)
 	{
 		if (value != primitive.getAnchor())
@@ -238,8 +217,6 @@ namespace RBX
 		}
 	}
 
-	// alphaModifier +0x328, raises prop_Transparency 00976128. Also
-	// inlined into onCameraNear 0059e430, render3dAdorn 0059e80d and 0062d241.
 	void PartInstance::setAlphaModifier(float value)
 	{
 		if (value != alphaModifier)
@@ -249,8 +226,6 @@ namespace RBX
 		}
 	}
 
-	// ICameraSubject override (this = PartInstance + 0x3fc; vtordisp thunk 0059ec90). Constants
-	// 0081e380 = 3.0f, 00826e74 = 6.0f, 00819bac = 0.5f; setAlphaModifier inlined.
 	void PartInstance::onCameraNear(float distance)
 	{
 		if (distance < 3.0f)
@@ -261,7 +236,6 @@ namespace RBX
 			setAlphaModifier(1.0f);
 	}
 
-	// color +0x1e4, prop_BrickColor 009762d0 then prop_Color 0097610c
 	void PartInstance::setColor(BrickColor value)
 	{
 		if (value != color)
@@ -272,7 +246,6 @@ namespace RBX
 		}
 	}
 
-	// setter of the "Reflectance" descriptor (initializer 007f4750); reflectance +0x1ec, prop_Reflectance 0097601c.
 	void PartInstance::setReflectance(float value)
 	{
 		if (value != getReflectance())
@@ -282,7 +255,6 @@ namespace RBX
 		}
 	}
 
-	// setter of prop_formFactor (009762ec, initializer 007f4a50); formFactor +0x1e0.
 	void PartInstance::setFormFactorXml(FormFactor value)
 	{
 		if (value != getFormFactor())
@@ -317,7 +289,7 @@ namespace RBX
 		}
 	}
 
-	// clamp to [0, 2] (0081c434 = 2.0f), Primitive::setFriction 005e7600, prop_Friction 009761b8
+	// Friction is clamped to [0, 2].
 	void PartInstance::setFriction(float friction)
 	{
 		float newFriction = G3D::clamp(friction, 0.0f, 2.0f);
@@ -328,7 +300,7 @@ namespace RBX
 		}
 	}
 
-	// clamp to [0, 1], Primitive::setElasticity 005e7640 (elasticity Primitive +0xb4), prop_Elasticity 00975f90
+	// Elasticity is clamped to [0, 1].
 	void PartInstance::setElasticity(float elasticity)
 	{
 		float newElasticity = G3D::clamp(elasticity, 0.0f, 1.0f);
@@ -357,19 +329,19 @@ namespace RBX
 
 				switch (sleepStatus)
 				{
-				case Sim::RECURSIVE_WAKE_PENDING:
-				case Sim::WAKE_PENDING:
-					sleepColor = G3D::Color3::purple();
-					break;
-				case Sim::SLEEPING_CHECKING:
-					sleepColor = G3D::Color3::orange();
-					break;
-				case Sim::SLEEPING_DEEPLY:
-					sleepColor = G3D::Color3::yellow();
-					break;
-				default:
-					sleepColor = sleepColor;
-					break;
+					case Sim::RECURSIVE_WAKE_PENDING:
+					case Sim::WAKE_PENDING:
+						sleepColor = G3D::Color3::purple();
+						break;
+					case Sim::SLEEPING_CHECKING:
+						sleepColor = G3D::Color3::orange();
+						break;
+					case Sim::SLEEPING_DEEPLY:
+						sleepColor = G3D::Color3::yellow();
+						break;
+					default:
+						sleepColor = sleepColor;
+						break;
 				}
 
 				Draw::selectionBox(getPart(), adorn, sleepColor);
@@ -387,19 +359,19 @@ namespace RBX
 
 				switch (sleepStatus)
 				{
-				case Sim::AWAKE:
-					wakeColor = G3D::Color3::red();
-					break;
-				case Sim::SLEEPING_CHECKING:
-					wakeColor = G3D::Color3::orange();
-					break;
-				case Sim::RECURSIVE_WAKE_PENDING:
-				case Sim::WAKE_PENDING:
-					wakeColor = G3D::Color3::purple();
-					break;
-				default:
-					wakeColor = wakeColor;
-					break;
+					case Sim::AWAKE:
+						wakeColor = G3D::Color3::red();
+						break;
+					case Sim::SLEEPING_CHECKING:
+						wakeColor = G3D::Color3::orange();
+						break;
+					case Sim::RECURSIVE_WAKE_PENDING:
+					case Sim::WAKE_PENDING:
+						wakeColor = G3D::Color3::purple();
+						break;
+					default:
+						wakeColor = wakeColor;
+						break;
 				}
 
 				Draw::selectionBox(getPart(), adorn, wakeColor);
@@ -513,12 +485,10 @@ namespace RBX
 		addLegacyName("Block", PartInstance::BRICK);
 	}
 
-	// 007f4330 (static init, 0x976198): "CFrame" ("Data"), flags 5 (STANDARD), getter 00598cb0, setter 0059d8a0.
 	const Reflection::PropDescriptor<PartInstance, G3D::CoordinateFrame> PartInstance::prop_CFrame("CFrame", "Data",
 	    &PartInstance::getCoordinateFrame, &PartInstance::setCoordinateFrame, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_PositionUi("Position", "Data",
 	    &PartInstance::getTranslationUi, &PartInstance::setTranslationUi, Reflection::PropertyDescriptor::UI);
-	// flags 5 (STANDARD default), category "Data" 0x822490, getters 00599850 / 00599870.
 	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_Velocity("Velocity", "Data",
 	    &PartInstance::getLinearVelocity, &PartInstance::setLinearVelocity, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_RotVelocity("RotVelocity", "Data",
@@ -584,7 +554,6 @@ namespace RBX
 		return primitive.getBody()->getVelocity().rotational;
 	}
 
-	// body), updatePV 00599360, Body::setVelocity 00614040, raisePropertyChanged(prop_Velocity 0x97632c).
 	void PartInstance::setLinearVelocity(const G3D::Vector3& set)
 	{
 		Velocity vel = primitive.getBody()->getVelocity();
@@ -609,13 +578,9 @@ namespace RBX
 	}
 }
 
-// TypedPropertyDescriptor<G3D::CoordinateFrame>::readValue (0059acb0) / writeValue
-
 // INFERRED: 0059aeb0 builds each child in place (tag at +0x10, FLOAT 7 at +0x14, float at +0x18) with no call and no EH frame, so the (tag, float) constructor that v8xml/XmlElement.h only declares was inline in the original header.
 inline XmlNameValuePair::XmlNameValuePair(const RBX::Name& tag, float value)
-    : tag(tag),
-      valueType(FLOAT),
-      floatValue(value)
+    : tag(tag), valueType(FLOAT), floatValue(value)
 {
 }
 
@@ -624,7 +589,7 @@ namespace RBX
 	namespace Reflection
 	{
 		// Reads a CFrame from its position and rotation XML elements.
-		template<>
+		template <>
 		void TypedPropertyDescriptor<G3D::CoordinateFrame>::readValue(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
@@ -661,7 +626,7 @@ namespace RBX
 		}
 
 		// Writes a coordinate frame property as position and rotation matrix XML elements.
-		template<>
+		template <>
 		void TypedPropertyDescriptor<G3D::CoordinateFrame>::writeValue(
 		    const DescribedBase* instance, XmlElement* element) const
 		{
@@ -680,10 +645,10 @@ namespace RBX
 			element->addChild(new XmlElement(tag_R22, frame.rotation[2][2]));
 		}
 
-// INFERRED: RBX::Reflection::EnumPropDescriptor::sub_00448c20 (placeholder name for 00448c20)
+		// INFERRED: RBX::Reflection::EnumPropDescriptor::sub_00448c20 (placeholder name for 00448c20)
 
 		// Sets an enum property from an integer if it is a valid value.
-		template<class Class, typename Enum>
+		template <class Class, typename Enum>
 		bool EnumPropDescriptor<Class, Enum>::sub_00448c20(DescribedBase* instance, int intValue) const
 		{
 			if (enumDescPtr->isValue(intValue))
@@ -697,8 +662,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, off)
-
-// recoveredFrameMultiply 005989d0 then PV::velocityAtPoint 00598a60 (both calls).
 
 void RBX::recoveredPVLocalFrame(const PV& source, const G3D::CoordinateFrame& local, PV& result)
 {
@@ -735,8 +698,7 @@ namespace RBX
 	const Reflection::EnumPropDescriptor<PartInstance, Part::PartType> PartInstance::prop_shapeXml("shape", "Part",
 	    &PartInstance::getPartType, &PartInstance::setPartTypeXml, Reflection::PropertyDescriptor::STREAMING);
 	const Reflection::PropDescriptor<PartInstance, G3D::Vector3> PartInstance::prop_Size("size", "Part",
-	    &PartInstance::getPartSizeXml, &PartInstance::setPartSizeXml,
-	    Reflection::PropertyDescriptor::STREAMING);
+	    &PartInstance::getPartSizeXml, &PartInstance::setPartSizeXml, Reflection::PropertyDescriptor::STREAMING);
 	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_Anchored("Anchored", "Behavior",
 	    &PartInstance::getAnchored, &PartInstance::setAnchored, Reflection::PropertyDescriptor::STANDARD);
 	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_CanCollide("CanCollide", "Behavior",
@@ -827,11 +789,11 @@ namespace RBX
 	bool PartInstance::highlightSleepParts = false;
 	bool PartInstance::highlightAwakeParts = false; // INFERRED: 00975f8b (next byte), zero
 	bool PartInstance::showAnchoredParts = false;
-	bool PartInstance::showPartCoord = false;       // INFERRED: 00975f8d/8e, zero
+	bool PartInstance::showPartCoord = false; // INFERRED: 00975f8d/8e, zero
 	bool PartInstance::showUnalignedParts = false;
 	bool PartInstance::showSpanningTree = false;
 	bool Workspace::showWorldCoord = false;
-	bool Workspace::showHashGrid = false;           // INFERRED: zero
+	bool Workspace::showHashGrid = false; // INFERRED: zero
 
 	const Reflection::PropDescriptor<PartInstance, float> PartInstance::prop_RenderImportance("RenderImportance",
 	    "Behavior", &PartInstance::getRenderImportance, &PartInstance::setRenderImportance,
@@ -857,10 +819,7 @@ namespace RBX
 	namespace Network
 	{
 		PhysicsSender::PartItem::PartItem(boost::shared_ptr<PartInstance> part)
-		    : part(part),
-		      lastFrame(),
-		      accumulated(physicsResetValue),
-		      lastSendStep(-1)
+		    : part(part), lastFrame(), accumulated(physicsResetValue), lastSendStep(-1)
 		{
 		}
 	}
@@ -893,7 +852,7 @@ namespace RBX
 	namespace Reflection
 	{
 		// Declares the Ball, Block and Cylinder enum names.
-		template<>
+		template <>
 		EnumDesc<Part::PartType>::EnumDesc() : EnumDescriptor("PartType", typeid(Part::PartType))
 		{
 			addPair(Part::BALL_PART, "Ball");
@@ -906,7 +865,8 @@ namespace RBX
 
 namespace RBX
 {
- extern const char sSnap[]; }
+	extern const char sSnap[];
+}
 
 // INFERRED: util/SurfaceType.h stops at GLUE = 4; 00599640 compares 6/8/7 (also 00645e40).
 namespace
@@ -918,8 +878,6 @@ namespace
 
 namespace RBX
 {
-	// the vtable stores, the ContentId (+0x3c8) / Primitive (+0x228) / IRenderable (+0x1cc) / Notifier member
-	// teardown and the tail call of ~DescribedCreatable<PartInstance, PVInstance, sPart> (00598df0 / 00599ea0).
 	PartInstance::~PartInstance() {}
 
 	Surfaces& PartInstance::getSurfaces()
@@ -932,7 +890,6 @@ namespace RBX
 		return part.get() && part->myWorld;
 	}
 
-	// 00598c70 (BoundFuncDesc "BreakJoints" initializer 007f44be)
 	void PartInstance::destroyJoints()
 	{
 		World* world = Workspace::getWorldIfInWorkspace(this);
@@ -940,7 +897,6 @@ namespace RBX
 			world->destroyJoints(&primitive);
 	}
 
-	// 00598c90 (BoundFuncDesc "MakeJoints" initializer 007f44fe)
 	void PartInstance::join()
 	{
 		World* world = Workspace::getWorldIfInWorkspace(this);
@@ -948,7 +904,6 @@ namespace RBX
 			world->createJoints(&primitive);
 	}
 
-	// SurfaceType 6 / 7 / 8 tests through Surfaces::operator[] 005ecc00 and Surface::getSurfaceType 005f1290
 	bool PartInstance::computeSurfacesNeedAdorn() const
 	{
 		for (int i = 0; i < 6; i++)
@@ -961,7 +916,6 @@ namespace RBX
 		return false;
 	}
 
-	// parentState * *legacyOffset (scoped_ptr +0x19c), then Primitive::setGridCorner 005e8500
 	void PartInstance::legacyTraverseState(const G3D::CoordinateFrame& parentState)
 	{
 		G3D::CoordinateFrame myState = parentState * *legacyOffset;
@@ -981,7 +935,6 @@ namespace RBX
 		return false;
 	}
 
-	// PersistentPart +0x398, IsControllable +0x141, SurfacesNeedAdorn +0x3b1, then IRenderable 005dd540
 	void PartInstance::onSurfaceChanged(RBX::NormalId surfId)
 	{
 		PersistentPart.setDirty();
@@ -1055,7 +1008,6 @@ namespace RBX
 		return primitive.getCoordinateFrame() * localSnapLocation;
 	}
 
-	// Math::snapToGrid 005def40 with Dragger::dragSnap 00640470, Math::fuzzyEq 005de2a0
 	bool PartInstance::aligned() const
 	{
 		G3D::CoordinateFrame myCoord = worldSnapLocation();
@@ -1073,7 +1025,6 @@ namespace RBX
 		return answer;
 	}
 
-	// Part(type, size, Color4, surf6, cframe) 00598ad0
 	Part PartInstance::computePersistentPart() const
 	{
 		const G3D::CoordinateFrame& cframe = primitive.getCoordinateFrame();
@@ -1082,7 +1033,6 @@ namespace RBX
 		return Part(partType, getPartSizeXml(), G3D::Color4(getColor3(), transparency), surfaces.surf6(), cframe);
 	}
 
-	// Math::iRoundVector3 005de090, BRICK * 1.2f (00832a18) / PLATE * 0.4f
 	G3D::Vector3 PartInstance::uiToXmlSize(const G3D::Vector3& uiSize) const
 	{
 		G3D::Vector3 gridUiSize = Math::iRoundVector3(uiSize.max(G3D::Vector3(1.0f, 1.0f, 1.0f)));
@@ -1090,18 +1040,17 @@ namespace RBX
 
 		switch (formFactor)
 		{
-		case BRICK:
-			xmlSize.y *= 1.2f;
-			break;
-		case PLATE:
-			xmlSize.y *= 0.4f;
-			break;
+			case BRICK:
+				xmlSize.y *= 1.2f;
+				break;
+			case PLATE:
+				xmlSize.y *= 0.4f;
+				break;
 		}
 
 		return xmlSize;
 	}
 
-	// ComputeProp<Part, PartInstance>::getValue 00599b70
 	const Part& PartInstance::getPart() const
 	{
 		const Part& part = PersistentPart.getValueRef();
@@ -1118,7 +1067,6 @@ namespace RBX
 			return NULL;
 	}
 
-	// __RTDynamicCast, then the recursion over Instance::numChildren 0048ae20
 	bool PartInstance::getLocked(Instance* instance)
 	{
 		PartInstance* thisPart = dynamic_cast<PartInstance*>(instance);
@@ -1138,7 +1086,6 @@ namespace RBX
 		}
 	}
 
-	// PVInstance::onParentControllerChanged 00608d10, Primitive::setController 005e85e0
 	void PartInstance::onParentControllerChanged()
 	{
 		PVInstance::onParentControllerChanged();
@@ -1146,7 +1093,6 @@ namespace RBX
 		primitive.setController(getTopPVController());
 	}
 
-	// Notifier<PartInstance, CanAggregateChanged>::raise 0059b220, IRenderable::shouldRenderSetDirty 005dd540
 	void PartInstance::onCanAggregateChanged(bool canAggregate)
 	{
 		Notifier<PartInstance, CanAggregateChanged>::raise(canAggregate);
@@ -1178,19 +1124,16 @@ namespace RBX
 		}
 	}
 
-	// `jmp PVInstance::onChildAdded` 00608a60
 	void PartInstance::onChildAdded(Instance* child)
 	{
 		PVInstance::onChildAdded(child);
 	}
 
-	// Draw::selectionBox 00677030
 	void PartInstance::render3dSelect(Adorn* adorn, SelectState selectState)
 	{
 		Draw::selectionBox(getPart(), adorn, selectState);
 	}
 
-	// HitTest::hitTest 00677380
 	bool PartInstance::hitTest(const G3D::Ray& worldRay, G3D::Vector3& worldHitPoint)
 	{
 		const G3D::CoordinateFrame& cframe = primitive.getCoordinateFrame();
@@ -1209,17 +1152,14 @@ namespace RBX
 		}
 	}
 
-	// SignalDesc::findSignalInstance 0056b620 on event_Touched 00976164
 	bool PartInstance::reportTouches() const
 	{
 		return !event_Touched.empty(this);
 	}
 
-// ServiceProvider::callDoGetClassIndex<RBX::SpawnerService>, a 5-byte jump to 0048a4c0. The functions that pass this thunk to call_once then declare the class name "SpawnerService", the name of RBX::SpawnerService
+	// forwarding thunk generated from its proven jump target
 
-// forwarding thunk generated from its proven jump target
-
-// INFERRED: sSnap is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
+	// INFERRED: sSnap is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 
 	const char sSnap[] = "Snap";
 
@@ -1251,12 +1191,12 @@ namespace RBX
 		ui = oldSize;
 		switch (formFactor)
 		{
-		case BRICK:
-			ui.y *= 5.0f / 6.0f;
-			break;
-		case PLATE:
-			ui.y *= 2.5f;
-			break;
+			case BRICK:
+				ui.y *= 5.0f / 6.0f;
+				break;
+			case PLATE:
+				ui.y *= 2.5f;
+				break;
 		}
 		G3D::Vector3 newUiSize = ui + delta;
 		G3D::Vector3 convertedSize = uiToXmlSize(newUiSize);
@@ -1345,8 +1285,8 @@ namespace RBX
 			    (edge->getEdgeType() == Edge::JOINT && joint->getJointType() == Joint::MOTOR_JOINT))
 			{
 				NormalId normal = p == edge->getPrimitive(0)
-				                      ? Matrix3ToNormalId(joint->getJointCoord(0).rotation)
-				                      : normalIdOpposite(Matrix3ToNormalId(joint->getJointCoord(1).rotation));
+				    ? Matrix3ToNormalId(joint->getJointCoord(0).rotation)
+				    : normalIdOpposite(Matrix3ToNormalId(joint->getJointCoord(1).rotation));
 				if (normal == NORM_Y)
 					above = true;
 				else if (normal == NORM_Y_NEG)

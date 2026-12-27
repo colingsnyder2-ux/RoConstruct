@@ -70,8 +70,6 @@ namespace RBX
 		return jointOwner;
 	}
 
-	// Math::fuzzyAxisAligned 005defa0, Face::hasOverlap 00649e90 (0.35f at 0084ad38),
-	// Face::overlapWithinPlanes 0064a200.
 	bool Joint::canBuildJoint(
 	    Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1, float angleMax, float planarMax)
 	{

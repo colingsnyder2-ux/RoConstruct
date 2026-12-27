@@ -1,9 +1,7 @@
 // Block.cpp
 // Block geometry: vertices, faces and edges used for collision.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// Unit 00647700..00649120: Block methods, the file-local
-// RBX::myLess / RBX::BlockTemplate (0x60 bytes: BlockTemplate::getVertices 00648f30 news 0x60) and the
-// std::map<Vector3, BlockTemplate*, myLess> members it instantiates.
+// Block methods, RBX::BlockTemplate and the std::map of templates.
 #include "v8world/Block2008.h"
 #include <G3D/AABox.h>
 #include <G3D/CollisionDetection.h>
@@ -75,8 +73,9 @@ namespace RBX
 			float y = size[j];
 			float z = size[k];
 
-			float Ix = (mass / (2.0f * area)) * ((y * y * y * z / 3.0f) + (y * z * z * z / 3.0f) + (x * y * z * z) +
-			                                        (x * y * y * y / 3.0f) + (x * y * y * z) + (x * z * z * z / 3.0f));
+			float Ix = (mass / (2.0f * area)) *
+			    ((y * y * y * z / 3.0f) + (y * z * z * z / 3.0f) + (x * y * z * z) + (x * y * y * y / 3.0f) +
+			        (x * y * y * z) + (x * z * z * z / 3.0f));
 			I[i] = Ix;
 		}
 		return Math::fromDiagonal(I);
@@ -215,30 +214,30 @@ namespace RBX
 		G3D::Vector2 answer(0, 0);
 		switch (normalID)
 		{
-		case NORM_X:
-			answer.x = vertex.y;
-			answer.y = vertex.z;
-			break;
-		case NORM_Y:
-			answer.x = vertex.z;
-			answer.y = vertex.x;
-			break;
-		case NORM_Z:
-			answer.x = vertex.x;
-			answer.y = vertex.y;
-			break;
-		case NORM_X_NEG:
-			answer.x = vertex.z;
-			answer.y = vertex.y;
-			break;
-		case NORM_Y_NEG:
-			answer.x = vertex.x;
-			answer.y = vertex.z;
-			break;
-		case NORM_Z_NEG:
-			answer.x = vertex.y;
-			answer.y = vertex.x;
-			break;
+			case NORM_X:
+				answer.x = vertex.y;
+				answer.y = vertex.z;
+				break;
+			case NORM_Y:
+				answer.x = vertex.z;
+				answer.y = vertex.x;
+				break;
+			case NORM_Z:
+				answer.x = vertex.x;
+				answer.y = vertex.y;
+				break;
+			case NORM_X_NEG:
+				answer.x = vertex.z;
+				answer.y = vertex.y;
+				break;
+			case NORM_Y_NEG:
+				answer.x = vertex.x;
+				answer.y = vertex.z;
+				break;
+			case NORM_Z_NEG:
+				answer.x = vertex.y;
+				answer.y = vertex.x;
+				break;
 		}
 		return answer;
 	}

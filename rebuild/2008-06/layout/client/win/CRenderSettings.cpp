@@ -319,8 +319,7 @@ namespace RBX
 			addPair(CRenderSettings::FrameRateManagerOff, "Off");
 		}
 
-		// Registers the names of the antialiasing mode enum.
-		// 00447500: Off is added before On.
+		// Off is added before On.
 		template<>
 		EnumDesc<CRenderSettings::AntialiasingMode>::EnumDesc()
 		    : EnumDescriptor("Antialiasing", typeid(CRenderSettings::AntialiasingMode))

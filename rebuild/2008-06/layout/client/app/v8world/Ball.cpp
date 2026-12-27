@@ -11,7 +11,6 @@
 
 namespace RBX
 {
-	// the diagonal is written x, y, z from one product; Math::fromDiagonal 005ddbd0.
 	G3D::Matrix3 Ball::getMomentSolid(float mass) const
 	{
 		G3D::Vector3 diagonal;

@@ -16,8 +16,7 @@ namespace Ogre
 	// Reads glyph widths, metrics and the texture from a font file.
 	RbxFont::RbxFont(const std::string& filename, G3D::BinaryInput& b)
 	{
-		int ver = b.readInt32();
-		(void)ver;
+		b.readInt32(); // version
 
 		// Read the widths
 		for (int c = 0; c < 128; ++c)

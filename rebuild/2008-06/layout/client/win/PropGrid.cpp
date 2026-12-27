@@ -18,7 +18,7 @@ namespace RBX
 	namespace Reflection
 	{
 		// INFERRED: preserve original right-to-left BrickColor getter evaluation in equality.
-		template<>
+		template <>
 		bool TypedPropertyDescriptor<BrickColor>::equalValues(const DescribedBase* a, const DescribedBase* b) const
 		{
 			return getValue(a) == getValue(b);
@@ -28,11 +28,9 @@ namespace RBX
 	void recordCameraHistory(const char* name, const Instance* context);
 }
 
-template<>
+template <>
 BrickColorItemBase::XItem(const RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>* property, CPropGrid* grid)
-    : CPropertyGridItemBrickColor(property->name.c_str(), 0),
-      CPropGrid::Item(property, grid),
-      descriptor(property)
+    : CPropertyGridItemBrickColor(property->name.c_str(), 0), CPropGrid::Item(property, grid), descriptor(property)
 {
 	m_bHidden = TRUE;
 	SetReadOnly(property->isReadOnly());
@@ -89,21 +87,19 @@ void Vector3Item::OnAddChildItem()
 // Creates one component item captioned x, y or z.
 Vector3ComponentItem::Vector3ComponentItem(
     const RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3>* property, CPropGrid* grid, int component)
-    : Vector3ItemBase(property, grid),
-      component(component),
-      value(0.0f, 0.0f, 0.0f)
+    : Vector3ItemBase(property, grid), component(component), value(0.0f, 0.0f, 0.0f)
 {
 	switch (component)
 	{
-	case 0:
-		m_strCaption = "x";
-		break;
-	case 1:
-		m_strCaption = "y";
-		break;
-	case 2:
-		m_strCaption = "z";
-		break;
+		case 0:
+			m_strCaption = "x";
+			break;
+		case 1:
+			m_strCaption = "y";
+			break;
+		case 2:
+			m_strCaption = "z";
+			break;
 	}
 }
 
@@ -151,8 +147,7 @@ EnumItem::EnumItem(const RBX::Reflection::EnumPropertyDescriptor* property, CPro
 }
 
 RefItem::RefItem(const RBX::Reflection::RefPropertyDescriptor* property, CPropGrid* grid)
-    : StringItemBase(property, grid),
-      refDescriptor(property)
+    : StringItemBase(property, grid), refDescriptor(property)
 {
 	SetReadOnly(TRUE);
 }
@@ -180,7 +175,7 @@ SoundItem::SoundItem(
 }
 
 // Type-specific XItem operations (explicit specializations; the generic template declares them only).
-template<>
+template <>
 RBX::BrickColor BrickColorItemBase::readValue()
 {
 	COLORREF clr = GetColor();
@@ -189,14 +184,14 @@ RBX::BrickColor BrickColorItemBase::readValue()
 	    G3D::Color3(GetRValue(clr) * scale, GetGValue(clr) * scale, GetBValue(clr) * scale));
 }
 
-template<>
+template <>
 void BrickColorItemBase::displayValue(const RBX::BrickColor& value)
 {
 	G3D::Color4uint8 color = value.color4uint8();
 	SetColor(RGB(color.r, color.g, color.b));
 }
 
-template<>
+template <>
 void BrickColorItemBase::writeValue(RBX::Instance* instance, const RBX::BrickColor& value)
 {
 	RBX::DataModel::Lock lock(grid->dataModel);
@@ -204,7 +199,7 @@ void BrickColorItemBase::writeValue(RBX::Instance* instance, const RBX::BrickCol
 }
 
 // Parses the item text as a vector, or zero.
-template<>
+template <>
 G3D::Vector3 Vector3ItemBase::readValue()
 {
 	G3D::Vector3 value(0.0f, 0.0f, 0.0f);
@@ -214,7 +209,7 @@ G3D::Vector3 Vector3ItemBase::readValue()
 }
 
 // Shows the vector as comma-separated numbers.
-template<>
+template <>
 void Vector3ItemBase::displayValue(const G3D::Vector3& value)
 {
 	char text[256];
@@ -222,47 +217,47 @@ void Vector3ItemBase::displayValue(const G3D::Vector3& value)
 	SetValue(CString(text));
 }
 
-template<>
+template <>
 int EnumItemBase::readValue()
 {
 	return GetEnum();
 }
 
-template<>
+template <>
 void EnumItemBase::displayValue(const int& value)
 {
 	SetEnum(value);
 }
 
-template<>
+template <>
 void EnumItemBase::writeValue(RBX::Instance* instance, const int& value)
 {
 	RBX::DataModel::Lock lock(grid->dataModel);
 	descriptor->setEnumValue(instance, value);
 }
 
-template<>
-RBX::TextureId XItem<RBX::TextureId, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::readValue()
+template <>
+RBX::TextureId
+XItem<RBX::TextureId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::readValue()
 {
 	return RBX::TextureId((LPCTSTR)GetValue());
 }
 
-template<>
+template <>
 void XItem<RBX::TextureId, CXTPPropertyGridItem,
     RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::displayValue(const RBX::TextureId& value)
 {
 	SetValue(CString(value.c_str()));
 }
 
-template<>
+template <>
 RBX::Soundscape::SoundId XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem,
     RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::readValue()
 {
 	return RBX::Soundscape::SoundId((LPCTSTR)GetValue());
 }
 
-template<>
+template <>
 void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem,
     RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::displayValue(const RBX::Soundscape::SoundId&
         value)
@@ -325,19 +320,19 @@ void RefItem::update(RBX::SelectionGroup* group)
 	SetHidden(!found);
 }
 
-template<>
+template <>
 std::string XItem<std::string, CXTPPropertyGridItem, RBX::Reflection::PropertyDescriptor>::readValue()
 {
 	return std::string((LPCTSTR)GetValue());
 }
 
-template<>
+template <>
 void XItem<std::string, CXTPPropertyGridItem, RBX::Reflection::PropertyDescriptor>::displayValue(std::string const& v)
 {
 	SetValue(v.c_str());
 }
 
-template<>
+template <>
 void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem,
     RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::writeValue(RBX::Instance* instance,
     RBX::Soundscape::SoundId const& v)
@@ -346,7 +341,7 @@ void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem,
 	descriptor->setValue(instance, v);
 }
 
-template<>
+template <>
 void XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::writeValue(
     RBX::Instance* instance, int const& v)
 {
@@ -354,7 +349,7 @@ void XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<i
 	descriptor->setValue(instance, v);
 }
 
-template<>
+template <>
 void XItem<G3D::Color3, CXTPPropertyGridItemColor, RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >::writeValue(
     RBX::Instance* instance, G3D::Color3 const& v)
 {
@@ -362,7 +357,7 @@ void XItem<G3D::Color3, CXTPPropertyGridItemColor, RBX::Reflection::TypedPropert
 	descriptor->setValue(instance, v);
 }
 
-template<>
+template <>
 void XItem<RBX::TextureId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::writeValue(
     RBX::Instance* instance, RBX::TextureId const& v)
 {
@@ -370,7 +365,7 @@ void XItem<RBX::TextureId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyD
 	descriptor->setValue(instance, v);
 }
 
-template<>
+template <>
 void XItem<G3D::Vector3, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::writeValue(
     RBX::Instance* instance, G3D::Vector3 const& v)
 {
@@ -379,7 +374,7 @@ void XItem<G3D::Vector3, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDes
 }
 
 // Writes a value to every selected instance that has the property.
-template<class T, class GridItem, class Descriptor>
+template <class T, class GridItem, class Descriptor>
 void XItem<T, GridItem, Descriptor>::applyValue(const T& value)
 {
 	try
@@ -501,21 +496,21 @@ template XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescript
 template XItem<G3D::Color3, CXTPPropertyGridItemColor, RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >::XItem(
     const RBX::Reflection::TypedPropertyDescriptor<G3D::Color3>*, CPropGrid*);
 
-template<class T, class GridItem, class Descriptor>
+template <class T, class GridItem, class Descriptor>
 T XItem<T, GridItem, Descriptor>::getValue(RBX::Instance* instance)
 {
 	RBX::DataModel::Lock lock(grid->dataModel);
 	return descriptor->getValue(instance);
 }
 
-template<>
+template <>
 int XItem<int, CXTPPropertyGridItemEnum, RBX::Reflection::EnumPropertyDescriptor>::getValue(RBX::Instance* instance)
 {
 	RBX::DataModel::Lock lock(grid->dataModel);
 	return descriptor->getEnumValue(instance);
 }
 
-template<>
+template <>
 std::string XItem<std::string, CXTPPropertyGridItem, RBX::Reflection::PropertyDescriptor>::getValue(
     RBX::Instance* instance)
 {
@@ -523,7 +518,7 @@ std::string XItem<std::string, CXTPPropertyGridItem, RBX::Reflection::PropertyDe
 	return descriptor->getStringValue(instance);
 }
 
-template<>
+template <>
 void XItem<std::string, CXTPPropertyGridItem, RBX::Reflection::PropertyDescriptor>::writeValue(
     RBX::Instance* instance, const std::string& value)
 {
@@ -532,7 +527,7 @@ void XItem<std::string, CXTPPropertyGridItem, RBX::Reflection::PropertyDescripto
 }
 
 // Shows the value shared by the selection, or blank when they differ.
-template<class T, class GridItem, class Descriptor>
+template <class T, class GridItem, class Descriptor>
 inline void XItem<T, GridItem, Descriptor>::update(RBX::SelectionGroup* group)
 {
 	T value;
@@ -567,7 +562,7 @@ inline void XItem<T, GridItem, Descriptor>::update(RBX::SelectionGroup* group)
 }
 
 // Shows the sound ID shared by the selection, or blank when they differ.
-template<>
+template <>
 void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem,
     RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::update(RBX::SelectionGroup* group)
 {
@@ -602,7 +597,7 @@ void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem,
 	SetHidden(!found);
 }
 
-template<>
+template <>
 void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::writeValue(
     RBX::Instance* instance, const float& value)
 {
@@ -633,12 +628,12 @@ int XBoolItem::OnDrawItemValue(CDC& dc, CRect rcValue)
 	if (pPaintManager->m_buttonsStyle == xtpGridButtonsThemed && pPaintManager->m_themeButton.IsAppThemed())
 	{
 		pPaintManager->m_themeButton.DrawThemeBackground(dc, BP_CHECKBOX,
-		    GetReadOnly() ? (emptyValue()   ? CBS_MIXEDDISABLED
-			                    : GetBool() ? CBS_CHECKEDDISABLED
-			                                : CBS_UNCHECKEDDISABLED)
-			              : (emptyValue()   ? CBS_MIXEDNORMAL
-			                    : GetBool() ? CBS_CHECKEDNORMAL
-			                                : CBS_UNCHECKEDNORMAL),
+		    GetReadOnly() ? (emptyValue()       ? CBS_MIXEDDISABLED
+		                            : GetBool() ? CBS_CHECKEDDISABLED
+		                                        : CBS_UNCHECKEDDISABLED)
+		                  : (emptyValue()       ? CBS_MIXEDNORMAL
+		                            : GetBool() ? CBS_CHECKEDNORMAL
+		                                        : CBS_UNCHECKEDNORMAL),
 		    rcSample, 0);
 	}
 	else
@@ -671,13 +666,13 @@ void ScriptItem::OnInplaceButtonDown(CXTPPropertyGridInplaceButton*)
 	}
 }
 
-template<>
+template <>
 bool XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::readValue()
 {
 	return GetBool() ? true : false;
 }
 
-template<>
+template <>
 void XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::displayValue(
     const bool& value)
 {
@@ -688,7 +683,7 @@ typedef XItem<G3D::Color3, CXTPPropertyGridItemColor, RBX::Reflection::TypedProp
     Color3ItemBase;
 
 // Converts the grid color to a Color3.
-template<>
+template <>
 G3D::Color3 Color3ItemBase::readValue()
 {
 	COLORREF c = GetColor();
@@ -696,7 +691,7 @@ G3D::Color3 Color3ItemBase::readValue()
 	return G3D::Color3(GetRValue(c) * scale, GetGValue(c) * scale, GetBValue(c) * scale);
 }
 
-template<>
+template <>
 void Color3ItemBase::displayValue(const G3D::Color3& value)
 {
 	SetColor(RGB((BYTE)(value.r * 255.0), (BYTE)(value.g * 255.0), (BYTE)(value.b * 255.0)));
@@ -704,7 +699,7 @@ void Color3ItemBase::displayValue(const G3D::Color3& value)
 
 typedef XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> > BoolItemT;
 
-template<>
+template <>
 void BoolItemT::writeValue(RBX::Instance* instance, const bool& value)
 {
 	RBX::DataModel::Lock lock(grid->dataModel);
@@ -712,7 +707,7 @@ void BoolItemT::writeValue(RBX::Instance* instance, const bool& value)
 }
 
 // Shows a float value.
-template<>
+template <>
 void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::displayValue(
     const float& value)
 {
@@ -722,7 +717,7 @@ void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor
 }
 
 // Shows an integer value.
-template<>
+template <>
 void XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::displayValue(const int& value)
 {
 	char text[32];
@@ -731,7 +726,7 @@ void XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<i
 }
 
 // Parses a float, or zero.
-template<>
+template <>
 float XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::readValue()
 {
 	float value;
@@ -741,7 +736,7 @@ float XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescripto
 }
 
 // Parses an integer, or zero.
-template<>
+template <>
 int XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::readValue()
 {
 	int value;
@@ -827,16 +822,16 @@ namespace RBX
 	{
 		switch (G3D::GImage::resolveFormat(filename))
 		{
-		case G3D::GImage::JPEG:
-			return Name::declare("image/jpeg", -1);
-		case G3D::GImage::BMP:
-			return Name::declare("image/bmp", -1);
-		case G3D::GImage::ICO:
-			return Name::declare("image/vnd.microsoft.icon", -1);
-		case G3D::GImage::PNG:
-			return Name::declare("image/png", -1);
-		default:
-			return Name::getNullName();
+			case G3D::GImage::JPEG:
+				return Name::declare("image/jpeg", -1);
+			case G3D::GImage::BMP:
+				return Name::declare("image/bmp", -1);
+			case G3D::GImage::ICO:
+				return Name::declare("image/vnd.microsoft.icon", -1);
+			case G3D::GImage::PNG:
+				return Name::declare("image/png", -1);
+			default:
+				return Name::getNullName();
 		}
 	}
 }

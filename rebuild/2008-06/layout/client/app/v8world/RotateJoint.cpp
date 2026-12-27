@@ -13,8 +13,7 @@ namespace RBX
 {
 	RotateJoint::RotateJoint(
 	    Primitive* axlePrim, Primitive* holePrim, const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1)
-	    : MultiJoint(axlePrim, holePrim, c0, c1, 2),
-	      rotateConnector(NULL)
+	    : MultiJoint(axlePrim, holePrim, c0, c1, 2), rotateConnector(NULL)
 	{
 	}
 
@@ -77,14 +76,14 @@ namespace RBX
 	{
 		switch (surfaceType)
 		{
-		case ROTATE:
-			return new RotateJoint(axlePrim, holePrim, c0, c1);
-		case ROTATE_P:
-			return new RotatePJoint(axlePrim, holePrim, c0, c1);
-		case ROTATE_V:
-			return new RotateVJoint(axlePrim, holePrim, c0, c1);
-		default:
-			return NULL;
+			case ROTATE:
+				return new RotateJoint(axlePrim, holePrim, c0, c1);
+			case ROTATE_P:
+				return new RotatePJoint(axlePrim, holePrim, c0, c1);
+			case ROTATE_V:
+				return new RotateVJoint(axlePrim, holePrim, c0, c1);
+			default:
+				return NULL;
 		}
 	}
 
@@ -104,30 +103,30 @@ namespace RBX
 
 		switch (axleSurface.inputType)
 		{
-		case Controller::NO_INPUT:
-			return 0.0;
-		case Controller::CONSTANT_INPUT:
-			return paramB;
-		case Controller::SIN_INPUT:
-			return sin(dt * paramB) * paramA;
-		case Controller::LEFT_TRACK_INPUT:
-			if (value < -0.1)
-				return value * fabs(paramA);
-			else if (value > 0.1)
-				return value * fabs(paramB);
-			return 0.0;
-		case Controller::RIGHT_TRACK_INPUT:
-			if (value < -0.1)
-				return -(value * fabs(paramA));
-			else if (value > 0.1)
-				return -(value * fabs(paramB));
-			return 0.0;
-		default:
-			if (value < -0.1)
-				return -(value * paramA);
-			else if (value > 0.1)
-				return value * paramB;
-			return 0.0;
+			case Controller::NO_INPUT:
+				return 0.0;
+			case Controller::CONSTANT_INPUT:
+				return paramB;
+			case Controller::SIN_INPUT:
+				return sin(dt * paramB) * paramA;
+			case Controller::LEFT_TRACK_INPUT:
+				if (value < -0.1)
+					return value * fabs(paramA);
+				else if (value > 0.1)
+					return value * fabs(paramB);
+				return 0.0;
+			case Controller::RIGHT_TRACK_INPUT:
+				if (value < -0.1)
+					return -(value * fabs(paramA));
+				else if (value > 0.1)
+					return -(value * fabs(paramB));
+				return 0.0;
+			default:
+				if (value < -0.1)
+					return -(value * paramA);
+				else if (value > 0.1)
+					return value * paramB;
+				return 0.0;
 		}
 	}
 

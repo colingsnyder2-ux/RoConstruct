@@ -103,7 +103,7 @@ namespace RBX
 	}
 
 	// Adds a rigidly jointed primitive to the parent's clump and fixes its body offset.
-	// 005e67c0 (AssemblyLayout.h INFERRED name addRigidChild, cdecl (parent, joint,
+	// INFERRED name: addRigidChild (AssemblyLayout.h).
 	void Clump::addRigidChild(Primitive* parent, Joint* j, Primitive* child)
 	{
 		Clump* clump = parent->getClump();
@@ -180,7 +180,7 @@ namespace RBX
 	}
 
 	// Recursively removes a primitive and its clump children from the clump.
-	// 005e5ff0 (INFERRED name): every clump child of p first (PrimIterator::findFirstChild 00647540 IN_CLUMP, recursion
+	// INFERRED name.
 	void Clump::removePrimitiveImp(Primitive* p)
 	{
 		Primitive* child;
@@ -321,7 +321,7 @@ namespace RBX
 	}
 
 	// Collects all edges leaving the clump.
-	// 005e6ba0 (INFERRED name): every external edge of the assembly (EdgeIterator::begin 00647730 from the root, ++
+	// INFERRED name.
 	void Clump::computeExternalEdges(G3D::Array<Edge*>& edges)
 	{
 		EdgeIterator it = EdgeIterator::begin(rootPrimitive);
@@ -334,7 +334,7 @@ namespace RBX
 	}
 
 	// Returns the clump's external edges, rebuilding the cache if dirty.
-	// 005e6c70 (INFERRED name): when externalEdgesDirty (+0x14), externalEdges (+0x8) resize(0, false) 005e6540 and
+	// INFERRED name.
 	const G3D::Array<Edge*>& Clump::getExternalEdges()
 	{
 		if (externalEdgesDirty)

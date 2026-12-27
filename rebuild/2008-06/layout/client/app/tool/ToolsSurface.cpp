@@ -37,7 +37,7 @@ namespace RBX
 	bool hitMoveHandles(const Extents&, const G3D::Ray&, G3D::Vector3&, NormalId&);
 	void recordCameraHistory(const char*, const Instance*);
 
-	template<>
+	template <>
 	const Name& Named<ArrowToolBase, sAxisMoveTool>::getName() const
 	{
 		return NativeToolName<AxisMoveTool>::get();
@@ -55,12 +55,14 @@ namespace RBX
 
 		AxisBoundsCallback(
 		    void(__cdecl* f)(boost::shared_ptr<Instance>, std::vector<Primitive*>*), std::vector<Primitive*>* p)
-		    : function(f),
-		      parts(p)
+		    : function(f), parts(p)
 		{
 		}
 
-		void operator()(const boost::shared_ptr<Instance>& p) { function(p, parts); }
+		void operator()(const boost::shared_ptr<Instance>& p)
+		{
+			function(p, parts);
+		}
 	};
 
 	// Gets the bounding box of the selected parts, if any.
@@ -421,29 +423,89 @@ namespace RBX
 	}
 
 #define RBX_SURFACE_CURSOR(Class, Cursor) \
-const std::string Class::getCursorName() const { return Cursor; } \
-MouseCommand* Class::isSticky() const { return new Class(workspace); }
+	const std::string Class::getCursorName() const \
+	{ \
+		return Cursor; \
+	} \
+	MouseCommand* Class::isSticky() const \
+	{ \
+		return new Class(workspace); \
+	}
 
 	RBX_SURFACE_CURSOR(GlueTool, "GlueCursor")
-	void GlueTool::applyToSurface(Surface* surface) { surface->getPartInstance()->destroyJoints(); surface->flat(); surface->setSurfaceType(GLUE); surface->getPartInstance()->join(); ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))->playSound(PING_SOUND); }
+	void GlueTool::applyToSurface(Surface* surface)
+	{
+		surface->getPartInstance()->destroyJoints();
+		surface->flat();
+		surface->setSurfaceType(GLUE);
+		surface->getPartInstance()->join();
+		ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))
+		    ->playSound(PING_SOUND);
+	}
 	RBX_SURFACE_CURSOR(WeldTool, "WeldCursor")
-	void WeldTool::applyToSurface(Surface* surface) { surface->getPartInstance()->destroyJoints(); surface->flat(); surface->setSurfaceType(WELD); surface->getPartInstance()->join(); ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))->playSound(PING_SOUND); }
+	void WeldTool::applyToSurface(Surface* surface)
+	{
+		surface->getPartInstance()->destroyJoints();
+		surface->flat();
+		surface->setSurfaceType(WELD);
+		surface->getPartInstance()->join();
+		ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))
+		    ->playSound(PING_SOUND);
+	}
 	RBX_SURFACE_CURSOR(StudsTool, "StudsCursor")
-	void StudsTool::applyToSurface(Surface* surface) { surface->getPartInstance()->destroyJoints(); surface->flat(); surface->setSurfaceType(STUDS); surface->getPartInstance()->join(); ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))->playSound(PING_SOUND); }
+	void StudsTool::applyToSurface(Surface* surface)
+	{
+		surface->getPartInstance()->destroyJoints();
+		surface->flat();
+		surface->setSurfaceType(STUDS);
+		surface->getPartInstance()->join();
+		ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))
+		    ->playSound(PING_SOUND);
+	}
 	RBX_SURFACE_CURSOR(InletTool, "InletCursor")
-	void InletTool::applyToSurface(Surface* surface) { surface->getPartInstance()->destroyJoints(); surface->flat(); surface->setSurfaceType(INLET); surface->getPartInstance()->join(); ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))->playSound(PING_SOUND); }
+	void InletTool::applyToSurface(Surface* surface)
+	{
+		surface->getPartInstance()->destroyJoints();
+		surface->flat();
+		surface->setSurfaceType(INLET);
+		surface->getPartInstance()->join();
+		ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))
+		    ->playSound(PING_SOUND);
+	}
 	RBX_SURFACE_CURSOR(HingeTool, "HingeCursor")
-	void HingeTool::applyToSurface(Surface* surface) { surface->getPartInstance()->destroyJoints(); surface->setSurfaceType(ROTATE); surface->setSurfaceInput(Controller::NO_INPUT); surface->setParamA(0.0f); surface->setParamB(0.0f); surface->getPartInstance()->join(); }
+	void HingeTool::applyToSurface(Surface* surface)
+	{
+		surface->getPartInstance()->destroyJoints();
+		surface->setSurfaceType(ROTATE);
+		surface->setSurfaceInput(Controller::NO_INPUT);
+		surface->setParamA(0.0f);
+		surface->setParamB(0.0f);
+		surface->getPartInstance()->join();
+	}
 
 #define RBX_MOTOR_TOOL(Class, Input) \
-const std::string Class::getCursorName() const { return "MotorCursor"; } \
-MouseCommand* Class::isSticky() const { return NULL; } \
-void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destroyJoints(); surface->setSurfaceType(ROTATE_V); surface->setSurfaceInput(Input); surface->setParamA(-0.1f); surface->setParamB(0.1f); surface->getPartInstance()->join(); }
+	const std::string Class::getCursorName() const \
+	{ \
+		return "MotorCursor"; \
+	} \
+	MouseCommand* Class::isSticky() const \
+	{ \
+		return NULL; \
+	} \
+	void Class::applyToSurface(Surface* surface) \
+	{ \
+		surface->getPartInstance()->destroyJoints(); \
+		surface->setSurfaceType(ROTATE_V); \
+		surface->setSurfaceInput(Input); \
+		surface->setParamA(-0.1f); \
+		surface->setParamB(0.1f); \
+		surface->getPartInstance()->join(); \
+	}
 	RBX_MOTOR_TOOL(RightMotorTool, Controller::RIGHT_TRACK_INPUT)
 	RBX_MOTOR_TOOL(LeftMotorTool, Controller::LEFT_TRACK_INPUT)
 	RBX_MOTOR_TOOL(OscillateMotorTool, Controller::SIN_INPUT)
 
-		char sFlatTool[] = "FlatTool";
+	char sFlatTool[] = "FlatTool";
 
 	const std::string FlatTool::getCursorName() const
 	{
@@ -648,10 +710,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 	char sResizeTool[] = "Resize";
 
 	ResizeTool::ResizeTool(Workspace* w)
-	    : Named<ArrowToolBase, sResizeTool>(w),
-	      overHandle(false),
-	      moveAxis(0),
-	      movePerp(0)
+	    : Named<ArrowToolBase, sResizeTool>(w), overHandle(false), moveAxis(0), movePerp(0)
 	{
 	}
 
@@ -694,7 +753,6 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 		{
 			if (!projectile)
 				projectile = createProjectile();
-			// 0063e890 calls the release-shape shared_polymorphic_downcast wrapper.
 			boost::shared_ptr<PartInstance> part =
 			    boost::shared_polymorphic_downcast<PartInstance>(projectile->clone());
 			part->setParent(workspace);
@@ -707,10 +765,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 	char sSlingshotTool[] = "Slingshot";
 
 	ShootTool::ShootTool(Workspace* w, bool enabled, int delay)
-	    : MouseCommand(w),
-	      enabled(enabled),
-	      delay(delay),
-	      remaining(0)
+	    : MouseCommand(w), enabled(enabled), delay(delay), remaining(0)
 	{
 	}
 

@@ -116,7 +116,7 @@ void CRobloxWnd::finishAttach()
 	RBX::guiContentProvider = NULL;
 }
 
-// 0045d7c0 (WM_SIZE, AfxSig_vwii): sane sizes only (1..0x2000), CWnd::OnSize through Default, then the mode-specific resize.
+// WM_SIZE: sane sizes only (1..0x2000), CWnd::OnSize through Default, then the mode-specific resize.
 void CRobloxWnd::OnSizeMessage(UINT type, int cx, int cy)
 {
 	if (cx > 0 && cy > 0 && cx <= 0x2000 && cy <= 0x2000)
@@ -180,12 +180,12 @@ std::string CRobloxWnd::getMetric(const std::string& name) const
 		std::string result;
 		switch (visualEngine->antialiasing)
 		{
-		case 1:
-			result = "On";
-			break;
-		case 2:
-			result = "Off";
-			break;
+			case 1:
+				result = "On";
+				break;
+			case 2:
+				result = "Off";
+				break;
 		}
 		return result;
 	}
@@ -227,9 +227,15 @@ namespace
 		unsigned char* p;
 		unsigned char saved;
 
-		explicit FlagGuard(unsigned char* f) : p(f), saved(*f) { *f = true; }
+		explicit FlagGuard(unsigned char* f) : p(f), saved(*f)
+		{
+			*f = true;
+		}
 
-		~FlagGuard() { *p = saved; }
+		~FlagGuard()
+		{
+			*p = saved;
+		}
 	};
 }
 
@@ -382,13 +388,19 @@ class StopwatchScope
 	G3D::Stopwatch* watch;
 
 public:
-	explicit StopwatchScope(G3D::Stopwatch& watch) : watch(&watch) { watch.tick(); }
+	explicit StopwatchScope(G3D::Stopwatch& watch) : watch(&watch)
+	{
+		watch.tick();
+	}
 
-	~StopwatchScope() { watch->tock(); }
+	~StopwatchScope()
+	{
+		watch->tock();
+	}
 };
 
 // Tells Ogre the window moved or resized and updates the camera.
-// 0045b010 (INFERRED name OnSize; arguments unused by the body)
+// INFERRED name: OnSize; the arguments are unused.
 void CRobloxWnd::OnSize(UINT, int, int)
 {
 	if (visualEngine)
@@ -418,7 +430,7 @@ BOOL CRobloxWnd::PreCreateWindow(CREATESTRUCT& cs)
 }
 
 // Turns on keyboard capture when the view gains focus.
-// 0045b5d0 (INFERRED name OnSetFocus)
+// INFERRED name: OnSetFocus.
 void CRobloxWnd::OnSetFocus(CWnd* oldWnd)
 {
 	CWnd::OnSetFocus(oldWnd);
@@ -431,18 +443,18 @@ void CRobloxWnd::handle(int code)
 {
 	switch (code)
 	{
-	case 0:
-		swapBuffers();
-		applyPendingThrottle();
-		break;
-	case 1:
-		if (dataModelPtr && userInput.get())
-		{
-			userInput->updateMouse();
-			Default();
-			return;
-		}
-		break;
+		case 0:
+			swapBuffers();
+			applyPendingThrottle();
+			break;
+		case 1:
+			if (dataModelPtr && userInput.get())
+			{
+				userInput->updateMouse();
+				Default();
+				return;
+			}
+			break;
 	}
 	Default();
 }
@@ -460,7 +472,7 @@ void CRobloxWnd::swapBuffers()
 }
 
 // Releases the render device and adorn objects.
-// 0045bde0 (INFERRED name shutdownGraphics)
+// INFERRED name: shutdownGraphics.
 void CRobloxWnd::shutdownGraphics()
 {
 	if (adorn)
@@ -525,38 +537,38 @@ BOOL CRobloxWnd::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESULT* p
 	bool handled;
 	switch (message)
 	{
-	case WM_SETFOCUS:
-	case WM_KILLFOCUS:
-	case WM_MOUSEACTIVATE:
-	case WM_KEYDOWN:
-	case WM_KEYUP:
-	case WM_CHAR:
-	case WM_SYSKEYDOWN:
-	case WM_SYSKEYUP:
-	case WM_SYSCHAR:
-		handled = false;
-		break;
-	case WM_LBUTTONDOWN:
-	case WM_RBUTTONDOWN:
-		SetFocus();
-	// fall through
-	case WM_MOUSEMOVE:
-	case WM_MOUSEWHEEL:
-		*pResult = 0;
-		handled = true;
-		break;
-	case WM_LBUTTONUP:
-	case WM_RBUTTONUP:
-		*pResult = 0;
-		handled = false;
-		break;
-	case WM_LBUTTONDBLCLK:
-	case WM_RBUTTONDBLCLK:
-		*pResult = 0;
-		handled = false;
-		break;
-	default:
-		return CWnd::OnWndMsg(message, wParam, lParam, pResult);
+		case WM_SETFOCUS:
+		case WM_KILLFOCUS:
+		case WM_MOUSEACTIVATE:
+		case WM_KEYDOWN:
+		case WM_KEYUP:
+		case WM_CHAR:
+		case WM_SYSKEYDOWN:
+		case WM_SYSKEYUP:
+		case WM_SYSCHAR:
+			handled = false;
+			break;
+		case WM_LBUTTONDOWN:
+		case WM_RBUTTONDOWN:
+			SetFocus();
+		// fall through
+		case WM_MOUSEMOVE:
+		case WM_MOUSEWHEEL:
+			*pResult = 0;
+			handled = true;
+			break;
+		case WM_LBUTTONUP:
+		case WM_RBUTTONUP:
+			*pResult = 0;
+			handled = false;
+			break;
+		case WM_LBUTTONDBLCLK:
+		case WM_RBUTTONDBLCLK:
+			*pResult = 0;
+			handled = false;
+			break;
+		default:
+			return CWnd::OnWndMsg(message, wParam, lParam, pResult);
 	}
 	if (dataModelPtr)
 	{
@@ -679,7 +691,7 @@ void closeAfterGraphicsFailure()
 extern "C" int __fastcall createG3DRenderDevice(void* self, int unusedEdx, int a1);
 
 // Creates the G3D window, render device and view for this window.
-// 0045d280 (INFERRED name)
+// INFERRED name.
 void CRobloxWnd::initG3DRenderer(int width, int height)
 {
 	G3D::GWindow::Settings settings;
@@ -701,10 +713,12 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
 	}
 	catch (std::exception& e)
 	{
-		if (retries_60 == 0 && CRenderSettings::singleton().getLatchedGraphicsMode() == CRenderSettings::AutoGraphicsMode)
+		if (retries_60 == 0 &&
+		    CRenderSettings::singleton().getLatchedGraphicsMode() == CRenderSettings::AutoGraphicsMode)
 		{
 			++retries_60;
-			RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "OpenGL-G3D failed: \"%s\". Trying RbxGfx.", e.what());
+			RBX::StandardOut::singleton()->print(
+			    RBX::MESSAGE_WARNING, "OpenGL-G3D failed: \"%s\". Trying RbxGfx.", e.what());
 			mode_5c = 3;
 			try
 			{
@@ -811,8 +825,7 @@ void CRobloxWnd::RenderStatsItem::update()
 	videoMemory->formatMem(G3D::DXCaps::videoMemorySize());
 }
 
-// Creatable<Instance>::create<RenderStatsItem> 0045f730: in the original an implicit instance of the call in
-// CRobloxWnd 0045faf8 (maintainer-owned unit), requested explicitly here.
+// Requested explicitly here; in the original it is an implicit instance of the call in CRobloxWnd.
 
 extern int nativeShadowMode; // 00962f68
 
@@ -844,72 +857,72 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 	visualEngine = new Ogre::VisualEngine();
 	std::string gfxcard = RBX::DebugSettings::singleton().gfxcard();
 
+	// INFERRED: local names; video memory limits of the three shadow levels per card vendor
+	CRenderSettings::ShadowMode shadowMode = CRenderSettings::singleton().shadowMode;
+	bool shadows = false;
+	int limits[3] = {100000000, 200000000, 400000000};
+	int limitsATI[3] = {200000000, 400000000, 800000000};
+	int limitsIntel[3] = {200000000, 800000000, 1600000000};
+	int* limit = limits;
+	if (Ogre::StringUtil::match(gfxcard, "*XPRESS*", false) ||
+	    Ogre::StringUtil::match(gfxcard, "*Radeon*", false) ||
+	    Ogre::StringUtil::match(gfxcard, "*ALL-IN-WONDER*", false))
+		limit = limitsATI;
+	else if (Ogre::StringUtil::match(gfxcard, "*Intel*", false))
+		limit = limitsIntel;
+	if (shadowMode == CRenderSettings::ShadowModeAuto)
 	{
-		// INFERRED: local names; video memory limits of the three shadow levels per card vendor
-		CRenderSettings::ShadowMode shadowMode = CRenderSettings::singleton().shadowMode;
-		bool shadows = false;
-		int limits[3] = {100000000, 200000000, 400000000};
-		int limitsATI[3] = {200000000, 400000000, 800000000};
-		int limitsIntel[3] = {200000000, 800000000, 1600000000};
-		int* limit = limits;
-		if (Ogre::StringUtil::match(gfxcard, "*XPRESS*", false) || Ogre::StringUtil::match(gfxcard, "*Radeon*", false) ||
-		    Ogre::StringUtil::match(gfxcard, "*ALL-IN-WONDER*", false))
-			limit = limitsATI;
-		else if (Ogre::StringUtil::match(gfxcard, "*Intel*", false))
-			limit = limitsIntel;
-		if (shadowMode == CRenderSettings::ShadowModeAuto)
+		if (videoMemory >= limit[0] && videoMemory < limit[1])
 		{
-			if (videoMemory >= limit[0] && videoMemory < limit[1])
-			{
-				shadows = true;
-				nativeShadowMode = 0;
-			}
-			else if (videoMemory >= limit[1] && videoMemory < limit[2])
-			{
-				shadows = true;
-				nativeShadowMode = 1;
-			}
-			else if (videoMemory > limit[2])
-			{
-				shadows = true;
-				nativeShadowMode = 2;
-			}
+			shadows = true;
+			nativeShadowMode = 0;
 		}
-		else
-			shadows = shadowMode != CRenderSettings::ShadowModeOff;
-		if (shadows != RBX::shadowsEnabled)
-			RBX::shadowsEnabled = shadows;
-		if (RBX::shadowsEnabled)
-			visualEngine->largeVertexBufferSetting = 0;
+		else if (videoMemory >= limit[1] && videoMemory < limit[2])
+		{
+			shadows = true;
+			nativeShadowMode = 1;
+		}
+		else if (videoMemory > limit[2])
+		{
+			shadows = true;
+			nativeShadowMode = 2;
+		}
 	}
+	else
+		shadows = shadowMode != CRenderSettings::ShadowModeOff;
+	if (shadows != RBX::shadowsEnabled)
+		RBX::shadowsEnabled = shadows;
+	if (RBX::shadowsEnabled)
+		visualEngine->largeVertexBufferSetting = 0;
 
 	try
 	{
 		int antialiasing;
 		switch (CRenderSettings::singleton().antialiasingMode)
 		{
-		case CRenderSettings::AntialiasingAuto:
-			antialiasing = videoMemory >= 200000000 ? 0 : 2;
-			if (Ogre::StringUtil::match(gfxcard, "*Radeon*", false) ||
-			    Ogre::StringUtil::match(gfxcard, "*ALL-IN-WONDER*", false) ||
-			    Ogre::StringUtil::match(gfxcard, "*Intel*", false))
+			case CRenderSettings::AntialiasingAuto:
+				antialiasing = videoMemory >= 200000000 ? 0 : 2;
+				if (Ogre::StringUtil::match(gfxcard, "*Radeon*", false) ||
+				    Ogre::StringUtil::match(gfxcard, "*ALL-IN-WONDER*", false) ||
+				    Ogre::StringUtil::match(gfxcard, "*Intel*", false))
+					antialiasing = 2;
+				break;
+			case CRenderSettings::AntialiasingOn:
+				antialiasing = 0;
+				break;
+			default:
+				RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "Unknown antialiasing mode");
+			case CRenderSettings::AntialiasingOff:
 				antialiasing = 2;
-			break;
-		case CRenderSettings::AntialiasingOn:
-			antialiasing = 0;
-			break;
-		default:
-			RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "Unknown antialiasing mode");
-		case CRenderSettings::AntialiasingOff:
-			antialiasing = 2;
-			break;
+				break;
 		}
-		visualEngine->initialize(mode_5c != CRenderSettings::Direct3D9, m_hWnd, rect.right - rect.left, rect.bottom - rect.top,
-		    antialiasing, MainLogManager::getMainLogManger()->MakeLogFileName("gfx"));
+		visualEngine->initialize(mode_5c != CRenderSettings::Direct3D9, m_hWnd, rect.right - rect.left,
+		    rect.bottom - rect.top, antialiasing, MainLogManager::getMainLogManger()->MakeLogFileName("gfx"));
 	}
 	catch (std::exception& e)
 	{
-		if (retries_60 == 0 && CRenderSettings::singleton().getLatchedGraphicsMode() == CRenderSettings::AutoGraphicsMode)
+		if (retries_60 == 0 &&
+		    CRenderSettings::singleton().getLatchedGraphicsMode() == CRenderSettings::AutoGraphicsMode)
 		{
 			++retries_60;
 			RBX::StandardOut::singleton()->print(
@@ -927,15 +940,15 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 	bool bevels;
 	switch (CRenderSettings::singleton().bevelMode)
 	{
-	case CRenderSettings::BevelModeAuto:
-		bevels = videoMemory >= 100000000 && !visualEngine->softwareVertexProcessing;
-		break;
-	case CRenderSettings::BevelModeOn:
-		bevels = true;
-		break;
-	default:
-		bevels = false;
-		break;
+		case CRenderSettings::BevelModeAuto:
+			bevels = videoMemory >= 100000000 && !visualEngine->softwareVertexProcessing;
+			break;
+		case CRenderSettings::BevelModeOn:
+			bevels = true;
+			break;
+		default:
+			bevels = false;
+			break;
 	}
 	RBX::ViewNew::setUseBevels(bevels);
 
@@ -1035,7 +1048,8 @@ void CRobloxWnd::setDataModel(void* document)
 			userInput->init(adornRbx.get());
 			AdjustThrottle(0.0);
 			applyPendingThrottle();
-			RBX::ControllerService* controller = RBX::ServiceProvider::create<RBX::ControllerService>(dataModelPtr.get());
+			RBX::ControllerService* controller =
+			    RBX::ServiceProvider::create<RBX::ControllerService>(dataModelPtr.get());
 			controller->setHardwareDevice(userInput.get());
 			RBX::Stats::StatsService* statsService =
 			    RBX::ServiceProvider::create<RBX::Stats::StatsService>(dataModelPtr.get());
@@ -1089,27 +1103,25 @@ void CRobloxWnd::doRender(int)
 	{
 		StopwatchScope scope(viewBase->getRenderStats().cpuRenderTotal);
 		timer.reset();
+		RBX::DataModel::Lock lock(dataModelPtr);
+		RBX::ModelInstance* character = RBX::Network::Players::findLocalCharacter(dataModelPtr.get());
+		if (!character)
 		{
-			RBX::DataModel::Lock lock(dataModelPtr);
-			RBX::ModelInstance* character = RBX::Network::Players::findLocalCharacter(dataModelPtr.get());
-			if (!character)
-			{
-				nativeShadowThrottle = false;
-			}
-			else
-			{
-				nativeShadowThrottle =
-				    CRenderSettings::singleton().frameRateManagerMode != CRenderSettings::FrameRateManagerOff;
-				character->for_eachChild(RBX::setCharacterRenderImportance);
-			}
-
-			dataModelPtr->renderPass2d(adornRbx.get(), this);
-			dataModelPtr->renderPass3dAdorn(adornRbx.get());
-			adornRbx->prepareRenderPass();
-			viewBase->render(reinterpret_cast<G3D::RenderDevice*>(visualEngine));
-			adornRbx->finishRenderPass();
-			ms = (float)timer.getMilliseconds();
+			nativeShadowThrottle = false;
 		}
+		else
+		{
+			nativeShadowThrottle =
+			    CRenderSettings::singleton().frameRateManagerMode != CRenderSettings::FrameRateManagerOff;
+			character->for_eachChild(RBX::setCharacterRenderImportance);
+		}
+
+		dataModelPtr->renderPass2d(adornRbx.get(), this);
+		dataModelPtr->renderPass3dAdorn(adornRbx.get());
+		adornRbx->prepareRenderPass();
+		viewBase->render(reinterpret_cast<G3D::RenderDevice*>(visualEngine));
+		adornRbx->finishRenderPass();
+		ms = (float)timer.getMilliseconds();
 	}
 
 	if (nativeShadowThrottle && visualEngine->frameHistory.getCount())

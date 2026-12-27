@@ -9,17 +9,12 @@ namespace RBX
 {
 	extern const char sPVInstance[] = "PVInstance";
 
-	// initializer 007f79c0 passes "CoordinateFrame" 00832b2c, "Data" 00822490, no getter, setter 00609150,
-	// functionality 0 (LEGACY) to the PropDescriptor constructor 00609410.
 	Reflection::PropDescriptor<PVInstance, G3D::CoordinateFrame> desc_CoordFrame(
 	    "CoordinateFrame", "Data", NULL, &PVInstance::setPVGridOffsetLegacy, Reflection::PropertyDescriptor::LEGACY);
-	// the descriptor setShowControllerFlag 00609a00 raises; its getter 00608950 is emitted for it. Initializer
-	// 007f7a00 passes "ControllerFlagShown" 0084296c, "Appearance" 008329ac, getter 00608950, setter 00609a00, 5 (STANDARD).
 	Reflection::PropDescriptor<PVInstance, bool> prop_ControllerFlagShown("ControllerFlagShown", "Appearance",
 	    &PVInstance::getShowControllerFlag, &PVInstance::setShowControllerFlag,
 	    Reflection::PropertyDescriptor::STANDARD);
 
-	// 0097b994 (setControllerType 006099e5)
 	const Reflection::EnumPropDescriptor<PVInstance, Controller::ControllerType> PVInstance::prop_ControllerType(
 	    "Controller", "Behavior", &PVInstance::getControllerType, &PVInstance::setControllerType,
 	    Reflection::PropertyDescriptor::STANDARD);
@@ -27,8 +22,6 @@ namespace RBX
 #pragma warning(push)
 #pragma warning(disable : 4355) // 'this' : used in base member initializer list
 
-	// vbptr +0x134 (0x830fac) when constructing the most-derived object, Instance(name) 0055b960, the
-	// Described<PVInstance> descriptor at +0x1c (classDescriptor 00585090), then the members in declaration order.
 	PVInstance::PVInstance(const char* name)
 	    : Base(name),
 	      IsControllable(this, &PVInstance::computeIsControllable),
@@ -42,8 +35,6 @@ namespace RBX
 
 #pragma warning(pop)
 
-	// isTopLevelPVInstance 005840a0 out of line, the raw parent (+0x104, no getTypedParent assert call) passed
-	// to getTopPVController 0059a9e0.
 	bool PVInstance::computeIsTopFlag() const
 	{
 		if (!IsControllable.getValue() || controllerType == Controller::NO_CONTROLLER)
@@ -56,7 +47,6 @@ namespace RBX
 		       Controller::NO_CONTROLLER;
 	}
 
-	// new CoordinateFrame (0x30, ctor 004782d0) only while no legacy offset is stored; no RBXASSERT.
 	void PVInstance::setPVGridOffsetLegacy(const G3D::CoordinateFrame& _offset)
 	{
 		if (!legacyOffset)
@@ -95,7 +85,6 @@ namespace RBX
 		}
 	}
 
-	// Workspace::findWorkspace 005a3380, RootInstance::moveToPoint 005909e0.
 	void PVInstance::moveToPoint(G3D::Vector3 point)
 	{
 		Workspace* workspace = Workspace::findWorkspace(this);
@@ -103,7 +92,6 @@ namespace RBX
 			workspace->moveToPoint(this, point);
 	}
 
-	// scoped_ptr reset (operator delete 006a067a), then the PVInstance children recursively.
 	void PVInstance::clearLegacyOffset()
 	{
 		legacyOffset.reset();
@@ -116,8 +104,7 @@ namespace RBX
 		}
 	}
 
-	// "Feature" (00830598) element whose name attribute is "Part" (008329ec) or "Item".
-	// Pending: the native v8tree/Instance.h does not declare Instance::readProperties.
+	// A "Feature" element whose name attribute is "Part" or "Item".
 	void PVInstance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
 	{
 		if (propertyElement->getTag() == "Feature")
@@ -237,7 +224,6 @@ namespace RBX
 			pvParent->onExtentsChanged();
 	}
 
-	// prop_ControllerType 0097b994.
 	void PVInstance::setControllerType(Controller::ControllerType _control)
 	{
 		if (controllerType != _control)

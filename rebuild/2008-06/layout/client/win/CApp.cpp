@@ -171,35 +171,37 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 		CRobloxApp* app = static_cast<CRobloxApp*>(AfxGetApp());
 		switch (type)
 		{
-		case NoWindowType: {
-			ATL::CComObject<CWorkspace>* object = NULL;
-			hr = createWorkspaceObject(&object, 0);
-			if (hr)
-				return reportWorkspaceSiteError(browserAppClass, "Couldn't create workspace", hr);
-			workspace = object;
-			break;
-		}
-		case PlayWindowType: {
-			doc = static_cast<PlayApp*>(app)->getPlay();
-
-			workspace = doc->workspace;
-			POSITION pos = doc->GetFirstViewPosition();
-			if (pos)
+			case NoWindowType:
 			{
-				CView* view = doc->GetNextView(pos);
-				if (view)
-				{
-					if (CRobloxView* robloxView = dynamic_cast<CRobloxView*>(view))
-						robloxView->showToolbox(false, true);
-					view->GetParentFrame()->ShowWindow(SW_SHOW);
-					::SetForegroundWindow(view->m_hWnd);
-				}
+				ATL::CComObject<CWorkspace>* object = NULL;
+				hr = createWorkspaceObject(&object, 0);
+				if (hr)
+					return reportWorkspaceSiteError(browserAppClass, "Couldn't create workspace", hr);
+				workspace = object;
+				break;
 			}
-			break;
-		}
-		default:
-			return reportWorkspaceSiteError(
-			    browserAppClass, "requested WindowType is invalid", ERROR_INVALID_PARAMETER);
+			case PlayWindowType:
+			{
+				doc = static_cast<PlayApp*>(app)->getPlay();
+
+				workspace = doc->workspace;
+				POSITION pos = doc->GetFirstViewPosition();
+				if (pos)
+				{
+					CView* view = doc->GetNextView(pos);
+					if (view)
+					{
+						if (CRobloxView* robloxView = dynamic_cast<CRobloxView*>(view))
+							robloxView->showToolbox(false, true);
+						view->GetParentFrame()->ShowWindow(SW_SHOW);
+						::SetForegroundWindow(view->m_hWnd);
+					}
+				}
+				break;
+			}
+			default:
+				return reportWorkspaceSiteError(
+				    browserAppClass, "requested WindowType is invalid", ERROR_INVALID_PARAMETER);
 		}
 		ATL::CComPtr<IWorkspace> iworkspace(workspace);
 		hr = iworkspace.CopyTo(result);
@@ -219,7 +221,7 @@ extern const IID IID_IApp = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x64, 0xb0
 extern const CLSID CLSID_App = {0xeec6b245, 0x01be, 0x4a51, {0x92, 0xba, 0x2a, 0xfd, 0xaf, 0x97, 0x58, 0x1b}};
 
 // Gets the URL and security zone of the page hosting the control.
-template<class T, DWORD Supported>
+template <class T, DWORD Supported>
 HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DWORD& zone)
 {
 	ATL::CComPtr<IServiceProvider> provider;
@@ -244,11 +246,11 @@ HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DW
 	return S_OK;
 }
 
-HRESULT validateWorkspaceSiteZone(const wchar_t*, DWORD);         // 0041dd40
+HRESULT validateWorkspaceSiteZone(const wchar_t*, DWORD); // 0041dd40
 
 // Checks that the hosting web page is from a trusted site before the control is allowed to run.
 // INFERRED: written as a member specialization following the CApp2008.h pattern for the other two slots, because
-template<>
+template <>
 HRESULT IObjectSafetyRobloxImpl<CApp, 1>::checkSite()
 {
 	CApp* owner = static_cast<CApp*>(this);
@@ -264,9 +266,7 @@ HRESULT IObjectSafetyRobloxImpl<CApp, 1>::checkSite()
 		if (result)
 		{
 			CString message;
-			{
-				message.Format("Untrusted Site: %s", CString(url));
-			}
+			message.Format("Untrusted Site: %s", CString(url));
 			const char* (CString::*convert)() const = &CString::operator const char*;
 			return reportWorkspaceSiteError(browserAppClass, (message.*convert)(), result);
 		}
@@ -275,7 +275,7 @@ HRESULT IObjectSafetyRobloxImpl<CApp, 1>::checkSite()
 }
 
 // Reports scripting safety options, offered only to trusted sites.
-template<>
+template <>
 HRESULT __stdcall IObjectSafetyRobloxImpl<CApp, 1>::GetInterfaceSafetyOptions(
     REFIID iid, DWORD* supported, DWORD* enabled)
 {
@@ -307,7 +307,7 @@ HRESULT __stdcall IObjectSafetyRobloxImpl<CApp, 1>::GetInterfaceSafetyOptions(
 }
 
 // Accepts safety options only from trusted sites.
-template<>
+template <>
 HRESULT __stdcall IObjectSafetyRobloxImpl<CApp, 1>::SetInterfaceSafetyOptions(REFIID iid, DWORD mask, DWORD enabled)
 {
 	CApp* owner = static_cast<CApp*>(this);

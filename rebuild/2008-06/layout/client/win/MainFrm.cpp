@@ -195,25 +195,26 @@ BOOL CWrapperView::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESULT*
 		return TRUE;
 	switch (message)
 	{
-	case WM_CREATE: {
-		CRect rect(0, 0, 100, 100);
-		if (!tree.Create(WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN, rect, this, 0))
+		case WM_CREATE:
 		{
-			*pResult = -1;
+			CRect rect(0, 0, 100, 100);
+			if (!tree.Create(WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN, rect, this, 0))
+			{
+				*pResult = -1;
+				return TRUE;
+			}
+			tree.ModifyStyleEx(0, WS_EX_CLIENTEDGE, SWP_FRAMECHANGED);
 			return TRUE;
 		}
-		tree.ModifyStyleEx(0, WS_EX_CLIENTEDGE, SWP_FRAMECHANGED);
-		return TRUE;
-	}
-	case WM_SIZE:
-		if (tree.m_hWnd)
-			tree.MoveWindow(0, 0, LOWORD(lParam), HIWORD(lParam), TRUE);
-		return TRUE;
+		case WM_SIZE:
+			if (tree.m_hWnd)
+				tree.MoveWindow(0, 0, LOWORD(lParam), HIWORD(lParam), TRUE);
+			return TRUE;
 	}
 	return handled;
 }
 
-// XTPWM_DOCKINGPANE_NOTIFY (0x2aad, 004314e0): create pane contents the first time they are shown.
+// XTPWM_DOCKINGPANE_NOTIFY: create pane contents the first time they are shown.
 LRESULT CMainFrame::OnDockingPaneNotify(WPARAM wParam, LPARAM lParam)
 {
 	if (wParam == XTP_DPN_SHOWWINDOW)
@@ -223,51 +224,55 @@ LRESULT CMainFrame::OnDockingPaneNotify(WPARAM wParam, LPARAM lParam)
 		{
 			switch (pane->GetID())
 			{
-			case 0xc1:
-				if (!splitter || !splitter->m_hWnd)
+				case 0xc1:
+					if (!splitter || !splitter->m_hWnd)
+					{
+						splitter.reset(new CXTSplitterWnd);
+						if (!splitter->CreateStatic(this, 2, 1, WS_CHILD | WS_VISIBLE, AFX_IDW_PANE_FIRST))
+							return FALSE;
+						selectionCaption.reset(new CSelectionCaption);
+						if (!static_cast<CXTCaption*>(selectionCaption.get())
+						        ->Create(splitter.get(), _T(""), 2, 0x10000201, CRect(0, 0, 0, 0),
+						            splitter->IdFromRowCol(0, 0)))
+							return -1;
+						propertyGrid.reset(new CDataModelPropGrid);
+						propertyGrid->Create(CRect(0, 0, 0, 0), splitter.get(), splitter->IdFromRowCol(1, 0), 0);
+						propertyGrid->ShowToolBar(TRUE);
+						propertyGrid->SetTheme(xtpGridThemeWhidbey);
+						propertyGrid->ActiveDocView::refresh();
+						splitter->SetRowInfo(0, 28, 0);
+						splitter->SetSplitterStyle(XT_SPLIT_NOSIZE);
+					}
+					pane->Attach(splitter.get());
+					return TRUE;
+				case 0xc2:
 				{
-					splitter.reset(new CXTSplitterWnd);
-					if (!splitter->CreateStatic(this, 2, 1, WS_CHILD | WS_VISIBLE, AFX_IDW_PANE_FIRST))
-						return FALSE;
-					selectionCaption.reset(new CSelectionCaption);
-					if (!static_cast<CXTCaption*>(selectionCaption.get())
-					        ->Create(
-					            splitter.get(), _T(""), 2, 0x10000201, CRect(0, 0, 0, 0), splitter->IdFromRowCol(0, 0)))
-						return -1;
-					propertyGrid.reset(new CDataModelPropGrid);
-					propertyGrid->Create(CRect(0, 0, 0, 0), splitter.get(), splitter->IdFromRowCol(1, 0), 0);
-					propertyGrid->ShowToolBar(TRUE);
-					propertyGrid->SetTheme(xtpGridThemeWhidbey);
-					propertyGrid->ActiveDocView::refresh();
-					splitter->SetRowInfo(0, 28, 0);
-					splitter->SetSplitterStyle(XT_SPLIT_NOSIZE);
+					CWnd* view = pane->AttachView(this, RUNTIME_CLASS(CWrapperView));
+					if (view && ::IsWindow(view->m_hWnd))
+						view->SendMessage(WM_INITIALUPDATE);
+					return TRUE;
 				}
-				pane->Attach(splitter.get());
-				return TRUE;
-			case 0xc2: {
-				CWnd* view = pane->AttachView(this, RUNTIME_CLASS(CWrapperView));
-				if (view && ::IsWindow(view->m_hWnd))
-					view->SendMessage(WM_INITIALUPDATE);
-				return TRUE;
-			}
-			case 0xc0: {
-				CWnd* view = pane->AttachView(this, RUNTIME_CLASS(CStandardOutputView));
-				if (view && ::IsWindow(view->m_hWnd))
-					view->SendMessage(WM_INITIALUPDATE);
-				return TRUE;
-			}
-			case 0x8c: {
-				CWnd* view = pane->AttachView(this, RUNTIME_CLASS(CRobloxReportPaneView));
-				if (view && ::IsWindow(view->m_hWnd))
-					view->SendMessage(WM_INITIALUPDATE);
-				return TRUE;
-			}
-			case 0xbf: {
-				CWnd* view = pane->AttachView(this, RUNTIME_CLASS(CWebToolbox));
-				if (view && ::IsWindow(view->m_hWnd))
-					view->SendMessage(WM_INITIALUPDATE);
-				return TRUE;
-			}
+				case 0xc0:
+				{
+					CWnd* view = pane->AttachView(this, RUNTIME_CLASS(CStandardOutputView));
+					if (view && ::IsWindow(view->m_hWnd))
+						view->SendMessage(WM_INITIALUPDATE);
+					return TRUE;
+				}
+				case 0x8c:
+				{
+					CWnd* view = pane->AttachView(this, RUNTIME_CLASS(CRobloxReportPaneView));
+					if (view && ::IsWindow(view->m_hWnd))
+						view->SendMessage(WM_INITIALUPDATE);
+					return TRUE;
+				}
+				case 0xbf:
+				{
+					CWnd* view = pane->AttachView(this, RUNTIME_CLASS(CWebToolbox));
+					if (view && ::IsWindow(view->m_hWnd))
+						view->SendMessage(WM_INITIALUPDATE);
+					return TRUE;
+				}
 			}
 		}
 		else
@@ -276,7 +281,7 @@ LRESULT CMainFrame::OnDockingPaneNotify(WPARAM wParam, LPARAM lParam)
 	return FALSE;
 }
 
-// WM_XTP_CREATECOMMANDBAR (0x2861, 0042fcf0): the "Camera Positioning" popup becomes a tear-off bar.
+// WM_XTP_CREATECOMMANDBAR: the "Camera Positioning" popup becomes a tear-off bar.
 int CMainFrame::OnCreateCommandBar(void* p)
 {
 	LPCREATEBARSTRUCT lpCreatePopup = (LPCREATEBARSTRUCT)p;
@@ -290,7 +295,7 @@ int CMainFrame::OnCreateCommandBar(void* p)
 	return FALSE;
 }
 
-// WM_XTP_CREATECONTROL (0x285e, 0042fe00): Roblox's custom toolbar controls.
+// WM_XTP_CREATECONTROL: Roblox's custom toolbar controls.
 int CMainFrame::OnCreateControl(void* p)
 {
 	LPCREATECONTROLSTRUCT lpCreateControl = (LPCREATECONTROLSTRUCT)p;
@@ -349,7 +354,7 @@ int CMainFrame::OnCreateControl(void* p)
 	return FALSE;
 }
 
-// XTP customization command (ON_COMMAND 0x88b9, 0042fbf0): the toolkit's stock customize sheet.
+// XTP customization command: the toolkit's stock customize sheet.
 void CMainFrame::OnCustomize()
 {
 	CXTPCommandBars* commandBars = GetCommandBars();
@@ -366,8 +371,6 @@ void CMainFrame::OnCustomize()
 		sheet.DoModal();
 	}
 }
-
-// (OnClose 00431f10 needs CString::operator PCXSTR out of line; hideEditorChrome 004309f0, showEditorChrome 00430f50)
 
 // Creates the docking pane if needed, then shows and focuses it.
 void CMainFrame::showDockPane(int id, CRect bounds, XTPDockingPaneDirection direction)
@@ -481,9 +484,15 @@ namespace
 		bool* value;
 		bool old;
 
-		ResolutionGuard(bool& target) : value(&target), old(target) { target = true; }
+		ResolutionGuard(bool& target) : value(&target), old(target)
+		{
+			target = true;
+		}
 
-		~ResolutionGuard() { *value = old; }
+		~ResolutionGuard()
+		{
+			*value = old;
+		}
 	};
 }
 
@@ -763,9 +772,9 @@ CMainFrame::~CMainFrame()
 	RBX::FillTool::color.removeListener(this);
 }
 
-UINT nativeHiddenCommands[26] = {ID_FILE_NEW, ID_FILE_CLOSE, 0x8025, 0x80b7, ID_EDIT_CUT, ID_EDIT_CLEAR, 0x8005, 0x8010, 0x8011, 0x805d, 0x805e,
-    0xe800, 0x88b9, 0xe801, 0x8042, 0x8018, 0x800f, 0x809f, 0x80bf, 0x803d, 0x8061, 0x80a5, 0x8013, 0x8014, 0x8047,
-    ID_WINDOW_NEW};
+UINT nativeHiddenCommands[26] = {ID_FILE_NEW, ID_FILE_CLOSE, 0x8025, 0x80b7, ID_EDIT_CUT, ID_EDIT_CLEAR, 0x8005, 0x8010,
+    0x8011, 0x805d, 0x805e, 0xe800, 0x88b9, 0xe801, 0x8042, 0x8018, 0x800f, 0x809f, 0x80bf, 0x803d, 0x8061, 0x80a5,
+    0x8013, 0x8014, 0x8047, ID_WINDOW_NEW};
 
 // Creates the menu bar and toolbars.
 bool CMainFrame::initializeToolbars(bool loadIcons)
@@ -815,7 +824,6 @@ BOOL CMainFrame::showFrame(int command)
 	return ShowWindow(command) != FALSE;
 }
 
-// Native map at 00811624.
 // INFERRED: handler names follow the command's menu or toolbar text.
 BEGIN_MESSAGE_MAP(CMainFrame, CXTPMDIFrameWnd)
 ON_WM_ACTIVATE()
@@ -842,15 +850,16 @@ ON_UPDATE_COMMAND_UI(0x800f, OnUpdateAlwaysEnable){0x2861, 0, 0, 0, AfxSig_i_v_s
         ON_NOTIFY(0x64, 0x26dd, OnMoreColors) ON_UPDATE_COMMAND_UI(0x26dd, OnUpdateAlwaysEnable) ON_WM_DESTROY()
             ON_COMMAND(0x80bf, OnViewStartPage) ON_UPDATE_COMMAND_UI(0x80bf, OnUpdateAlwaysEnable)
                 ON_UPDATE_COMMAND_UI(0xbb, OnUpdateIndicatorBlank) ON_UPDATE_COMMAND_UI(0xbe, OnUpdateIndicatorBlank)
-                    ON_UPDATE_COMMAND_UI(0xd1, OnUpdateIndicatorBlank) ON_UPDATE_COMMAND_UI(0xbd, OnUpdateIndicatorVarMemory)
-                        ON_UPDATE_COMMAND_UI(0xbc, OnUpdateIndicatorTextureMemory) ON_COMMAND(0x80ff, OnLockPlayMode)
-                            ON_COMMAND(0x80dd, OnToolsSettings) ON_UPDATE_COMMAND_UI(0x80dd, OnUpdateAlwaysEnable)
-                                ON_COMMAND(0x80f3, OnViewReport) ON_UPDATE_COMMAND_UI(0x80f3, OnUpdateAlwaysEnable)
-                                    ON_UPDATE_COMMAND_UI(0x80f5, OnUpdateViewGameLayout) ON_COMMAND(0x80f5, OnViewGameLayout)
-                                        ON_COMMAND(0x80f4, OnViewFullScreen) ON_UPDATE_COMMAND_UI(0x80f4, OnUpdateViewFullScreen)
-                                            ON_WM_WINDOWPOSCHANGING() END_MESSAGE_MAP()
+                    ON_UPDATE_COMMAND_UI(0xd1, OnUpdateIndicatorBlank) ON_UPDATE_COMMAND_UI(
+                        0xbd, OnUpdateIndicatorVarMemory) ON_UPDATE_COMMAND_UI(0xbc, OnUpdateIndicatorTextureMemory)
+                        ON_COMMAND(0x80ff, OnLockPlayMode) ON_COMMAND(0x80dd, OnToolsSettings)
+                            ON_UPDATE_COMMAND_UI(0x80dd, OnUpdateAlwaysEnable) ON_COMMAND(0x80f3, OnViewReport)
+                                ON_UPDATE_COMMAND_UI(0x80f3, OnUpdateAlwaysEnable)
+                                    ON_UPDATE_COMMAND_UI(0x80f5, OnUpdateViewGameLayout)
+                                        ON_COMMAND(0x80f5, OnViewGameLayout) ON_COMMAND(0x80f4, OnViewFullScreen)
+                                            ON_UPDATE_COMMAND_UI(0x80f4, OnUpdateViewFullScreen)
+                                                ON_WM_WINDOWPOSCHANGING() END_MESSAGE_MAP()
 
-    // Original 006c4ce0 is an import thunk to CWnd::Default.
     void CMainFrame::OnPaint()
 {
 	Default();
@@ -894,12 +903,11 @@ CPatchedControlComboBox::CPatchedControlComboBox(void) : CXTPControlComboBox(NUL
 
 // FUN_004334d0); the id/name tables are generated from the 2008-06 disassembly. INFERRED names as in the address table.
 
-// Interface subset of native G3D/GImage.h and Color4uint8.h (as the unit roc_espeon_nativepngrowsource). Layout and ctor verified by 005105b0.
+// Interface subset of native G3D/GImage.h and Color4uint8.h.
 
 static __declspec(noinline) bool loadIcon(
     CXTPImageManager* imageManager, UINT id, const char* name, XTPImageState state);
 
-// 0042f0a0 (body shape follows the PNG row source, with RBXImage in place of ATL::CImage)
 static __declspec(noinline) bool loadIcon(CXTPImageManager* manager, UINT id, const char* name, XTPImageState state)
 {
 	HINSTANCE module = AfxFindResourceHandle(name, "PNG");
@@ -934,7 +942,6 @@ static __declspec(noinline) bool loadIcon(CXTPImageManager* manager, UINT id, co
 	return ok;
 }
 
-// 0042f290 SetIcon, 0042f380 InitializeIcons, 0042f490 InitializeAllIcons: bodies from the disassembly
 static __declspec(noinline) void SetIcon(CXTPImageManager* manager, UINT id, const char* name, int size)
 {
 	CString text;
@@ -1072,8 +1079,8 @@ void __cdecl InitializeAllIcons(CXTPImageManager* manager)
 
 namespace RBX
 {
-	template<>
-	template<>
+	template <>
+	template <>
 	inline boost::shared_ptr<Hat> __cdecl Creatable<Instance>::create<Hat>()
 	{
 		return boost::shared_ptr<Hat>(new Hat(), Creatable<Instance>::Deleter());

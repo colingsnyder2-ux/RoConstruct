@@ -228,10 +228,8 @@ void CRobloxDoc::initializeCommands()
 		const Name& name = Name::lookup("FillTool");
 		commandNames[0x8040] = &name;
 	}
-	{
-		const Name& name = Name::lookup("DropperTool");
-		commandNames[0x8041] = &name;
-	}
+	const Name& name = Name::lookup("DropperTool");
+	commandNames[0x8041] = &name;
 	bindExisting(0x8063, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolArrow);
 	bindExisting(0x8065, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolResize);
 	bindExisting(0x8067, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolAxisMove);

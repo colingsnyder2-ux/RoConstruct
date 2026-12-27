@@ -109,9 +109,15 @@ namespace RBX
 	public:
 		WinInetHandle(HINTERNET handle) : handle(handle) {}
 
-		~WinInetHandle() { InternetCloseHandle(handle); }
+		~WinInetHandle()
+		{
+			InternetCloseHandle(handle);
+		}
 
-		operator HINTERNET() const { return handle; }
+		operator HINTERNET() const
+		{
+			return handle;
+		}
 	};
 
 	// Performs a WinINet GET or POST to a trusted URL and returns the response body.
@@ -128,145 +134,139 @@ namespace RBX
 		if (crack.GetHostNameLength() == 0)
 			throw std::runtime_error(G3D::format("'%s' is missing a hostName", url.c_str()));
 		WinInetHandle session = InternetOpenA("Roblox/WinInet", INTERNET_OPEN_TYPE_PRECONFIG, NULL, NULL, 0);
+		WinInetHandle connection = InternetConnectA(session, crack.GetHostName(), crack.GetPortNumber(),
+		    crack.GetUserNameA(), crack.GetPassword(), INTERNET_SERVICE_HTTP, 0, TRUE);
+		ATL::CStringA path = crack.GetUrlPath();
+		path += crack.GetExtraInfo();
+		WinInetHandle request =
+		    HttpOpenRequestA(connection, isPost ? "POST" : "GET", path.GetString(), NULL, NULL, NULL,
+		        INTERNET_FLAG_EXISTING_CONNECT | INTERNET_FLAG_KEEP_CONNECTION | INTERNET_FLAG_NEED_FILE, TRUE);
+		if (!request)
+			throw std::runtime_error(G3D::format("HttpOpenRequest failed for %s", url.c_str()));
+		if (additionalHeaders)
+			checkHttpResult(HttpAddRequestHeadersA(request, additionalHeaders,
+			                    (int)strlen(additionalHeaders), HTTP_ADDREQ_FLAG_ADD) == TRUE,
+			    "HttpAddRequestHeaders failed");
+		const char* acceptEncodingHeader = "Accept-Encoding: gzip\r\n";
+		checkHttpResult(HttpAddRequestHeadersA(request, acceptEncodingHeader,
+		                    (int)strlen(acceptEncodingHeader), HTTP_ADDREQ_FLAG_ADD) == TRUE,
+		    "HttpAddRequestHeaders failed");
+		boost::iostreams::gzip_params gzipParams(boost::iostreams::zlib::default_compression);
+		if (!isPost)
+			checkHttpResult(HttpSendRequestA(request, NULL, 0, NULL, 0) == TRUE, "HttpSendRequest failed");
+		else
 		{
-			WinInetHandle connection = InternetConnectA(session, crack.GetHostName(), crack.GetPortNumber(),
-			    crack.GetUserNameA(), crack.GetPassword(), INTERNET_SERVICE_HTTP, 0, TRUE);
+			std::string uploadData;
+			try
 			{
-				ATL::CStringA path = crack.GetUrlPath();
-				path += crack.GetExtraInfo();
-				WinInetHandle request =
-				    HttpOpenRequestA(connection, isPost ? "POST" : "GET", path.GetString(), NULL, NULL, NULL,
-				        INTERNET_FLAG_EXISTING_CONNECT | INTERNET_FLAG_KEEP_CONNECTION | INTERNET_FLAG_NEED_FILE, TRUE);
+				boost::iostreams::filtering_stream<boost::iostreams::output> out;
+				if (compressData)
 				{
-					if (!request)
-						throw std::runtime_error(G3D::format("HttpOpenRequest failed for %s", url.c_str()));
-					if (additionalHeaders)
-						checkHttpResult(HttpAddRequestHeadersA(request, additionalHeaders,
-						                   (int)strlen(additionalHeaders), HTTP_ADDREQ_FLAG_ADD) == TRUE,
-						    "HttpAddRequestHeaders failed");
-					const char* acceptEncodingHeader = "Accept-Encoding: gzip\r\n";
-					checkHttpResult(HttpAddRequestHeadersA(request, acceptEncodingHeader,
-					                   (int)strlen(acceptEncodingHeader), HTTP_ADDREQ_FLAG_ADD) == TRUE,
+					std::string contentEncodingHeader = "Content-Encoding: gzip\r\n";
+					checkHttpResult(HttpAddRequestHeadersA(request, contentEncodingHeader.c_str(),
+					                    (int)contentEncodingHeader.size(), HTTP_ADDREQ_FLAG_ADD) == TRUE,
 					    "HttpAddRequestHeaders failed");
-					boost::iostreams::gzip_params gzipParams(boost::iostreams::zlib::default_compression);
-					if (!isPost)
-						checkHttpResult(HttpSendRequestA(request, NULL, 0, NULL, 0) == TRUE, "HttpSendRequest failed");
-					else
-					{
-						std::string uploadData;
-						try
-						{
-							boost::iostreams::filtering_stream<boost::iostreams::output> out;
-							if (compressData)
-							{
-								std::string contentEncodingHeader = "Content-Encoding: gzip\r\n";
-								checkHttpResult(HttpAddRequestHeadersA(request, contentEncodingHeader.c_str(),
-								                   (int)contentEncodingHeader.size(), HTTP_ADDREQ_FLAG_ADD) == TRUE,
-								    "HttpAddRequestHeaders failed");
-								out.push(boost::iostreams::basic_gzip_compressor<>(gzipParams));
-							}
-							out.push(String_sink(uploadData));
-							boost::iostreams::copy(data, out);
-						}
-						catch (boost::iostreams::gzip_error& e)
-						{
-							int error = e.error();
-							int zlibError = e.zlib_error_code();
-							throw std::runtime_error(G3D::format(
-							    "Upload GZip error %d, ZLib error %d, \"%s\"", error, zlibError, url.c_str()));
-						}
-						size_t length = uploadData.size();
-						if (length > 10000)
-						{
-							std::string sizeHeader = G3D::format("Roblox-Content-Size: %d\r\n", length);
-							checkHttpResult(HttpAddRequestHeadersA(request, sizeHeader.c_str(), (int)sizeHeader.size(),
-							                   HTTP_ADDREQ_FLAG_ADD) == TRUE,
-							    "HttpAddRequestHeaders failed");
-							std::string firstHeader = G3D::format("Roblox-Content-First: %d\r\n", uploadData[0]);
-							checkHttpResult(HttpAddRequestHeadersA(request, firstHeader.c_str(), (int)firstHeader.size(),
-							                   HTTP_ADDREQ_FLAG_ADD) == TRUE,
-							    "HttpAddRequestHeaders failed");
-							std::string lastHeader =
-							    G3D::format("Roblox-Content-Last: %d\r\n", uploadData.c_str()[length - 1]);
-							checkHttpResult(HttpAddRequestHeadersA(request, lastHeader.c_str(), (int)lastHeader.size(),
-							                   HTTP_ADDREQ_FLAG_ADD) == TRUE,
-							    "HttpAddRequestHeaders failed");
-							boost::scoped_ptr<MD5Hasher> hasher(MD5Hasher::create());
-							hasher->addData(uploadData);
-							std::string hashHeader = G3D::format("Roblox-Content-Hash: %s\r\n", hasher->c_str());
-							checkHttpResult(HttpAddRequestHeadersA(request, hashHeader.c_str(), (int)hashHeader.size(),
-							                   HTTP_ADDREQ_FLAG_ADD) == TRUE,
-							    "HttpAddRequestHeaders failed");
-						}
-						{
-							INTERNET_BUFFERSA buffers;
-							memset(&buffers, 0, sizeof(buffers));
-							buffers.dwStructSize = sizeof(buffers);
-							buffers.dwBufferTotal = length;
-							if (!HttpSendRequestExA(request, &buffers, NULL, 0, 0))
-								throw std::runtime_error("HttpSendRequestEx failed");
-						}
-						try
-						{
-							DWORD written;
-							checkHttpResult(InternetWriteFile(request, uploadData.c_str(), length, &written) == TRUE,
-							    "InternetWriteFile failed");
-							if (written != length)
-								throw std::runtime_error("Failed to upload content");
-						}
-						catch (std::exception&)
-						{
-							HttpEndRequestA(request, NULL, 0, 0);
-							throw;
-						}
-						checkHttpResult(HttpEndRequestA(request, NULL, 0, 0) == TRUE, "HttpEndRequest failed");
-					}
-					{
-						DWORD length = sizeof(status);
-						checkHttpResult(HttpQueryInfoA(request, HTTP_QUERY_STATUS_CODE | HTTP_QUERY_FLAG_NUMBER, &status,
-						                   &length, NULL) == TRUE,
-						    "HttpQueryInfo failed");
-					}
-					try
-					{
-						boost::iostreams::filtering_stream<boost::iostreams::input> in;
-						char buffer[256];
-						DWORD length = sizeof(buffer);
-						if (HttpQueryInfoA(request, HTTP_QUERY_CONTENT_ENCODING, buffer, &length, NULL))
-							if (std::string(buffer) == "gzip")
-								in.push(boost::iostreams::basic_gzip_decompressor<>());
-						in.push(WiniInetRequest_source(request));
-						boost::iostreams::copy(in, String_sink(response));
-					}
-					catch (boost::iostreams::gzip_error& e)
-					{
-						int error = e.error();
-						int zlibError = e.zlib_error_code();
-						throw std::runtime_error(
-						    G3D::format("GZip error %d, ZLib error %d, \"%s\"", error, zlibError, url.c_str()));
-					}
-					catch (boost::iostreams::zlib_error& e)
-					{
-						int error = e.error();
-						throw std::runtime_error(G3D::format("ZLib error %d, \"%s\"", error, url.c_str()));
-					}
-					if (status != 200)
-					{
-						char buffer[512];
-						DWORD length = sizeof(buffer);
-						if (HttpQueryInfoA(request, HTTP_QUERY_STATUS_TEXT, buffer, &length, NULL))
-							throw std::runtime_error(buffer);
-						else
-							throw std::runtime_error(G3D::format("statusCode = %d", status));
-					}
+					out.push(boost::iostreams::basic_gzip_compressor<>(gzipParams));
 				}
+				out.push(String_sink(uploadData));
+				boost::iostreams::copy(data, out);
 			}
+			catch (boost::iostreams::gzip_error& e)
+			{
+				int error = e.error();
+				int zlibError = e.zlib_error_code();
+				throw std::runtime_error(G3D::format(
+				    "Upload GZip error %d, ZLib error %d, \"%s\"", error, zlibError, url.c_str()));
+			}
+			size_t length = uploadData.size();
+			if (length > 10000)
+			{
+				std::string sizeHeader = G3D::format("Roblox-Content-Size: %d\r\n", length);
+				checkHttpResult(HttpAddRequestHeadersA(request, sizeHeader.c_str(), (int)sizeHeader.size(),
+				                    HTTP_ADDREQ_FLAG_ADD) == TRUE,
+				    "HttpAddRequestHeaders failed");
+				std::string firstHeader = G3D::format("Roblox-Content-First: %d\r\n", uploadData[0]);
+				checkHttpResult(HttpAddRequestHeadersA(request, firstHeader.c_str(),
+				                    (int)firstHeader.size(), HTTP_ADDREQ_FLAG_ADD) == TRUE,
+				    "HttpAddRequestHeaders failed");
+				std::string lastHeader =
+				    G3D::format("Roblox-Content-Last: %d\r\n", uploadData.c_str()[length - 1]);
+				checkHttpResult(HttpAddRequestHeadersA(request, lastHeader.c_str(), (int)lastHeader.size(),
+				                    HTTP_ADDREQ_FLAG_ADD) == TRUE,
+				    "HttpAddRequestHeaders failed");
+				boost::scoped_ptr<MD5Hasher> hasher(MD5Hasher::create());
+				hasher->addData(uploadData);
+				std::string hashHeader = G3D::format("Roblox-Content-Hash: %s\r\n", hasher->c_str());
+				checkHttpResult(HttpAddRequestHeadersA(request, hashHeader.c_str(), (int)hashHeader.size(),
+				                    HTTP_ADDREQ_FLAG_ADD) == TRUE,
+				    "HttpAddRequestHeaders failed");
+			}
+			{
+				INTERNET_BUFFERSA buffers;
+				memset(&buffers, 0, sizeof(buffers));
+				buffers.dwStructSize = sizeof(buffers);
+				buffers.dwBufferTotal = length;
+				if (!HttpSendRequestExA(request, &buffers, NULL, 0, 0))
+					throw std::runtime_error("HttpSendRequestEx failed");
+			}
+			try
+			{
+				DWORD written;
+				checkHttpResult(InternetWriteFile(request, uploadData.c_str(), length, &written) == TRUE,
+				    "InternetWriteFile failed");
+				if (written != length)
+					throw std::runtime_error("Failed to upload content");
+			}
+			catch (std::exception&)
+			{
+				HttpEndRequestA(request, NULL, 0, 0);
+				throw;
+			}
+			checkHttpResult(HttpEndRequestA(request, NULL, 0, 0) == TRUE, "HttpEndRequest failed");
+		}
+		{
+			DWORD length = sizeof(status);
+			checkHttpResult(HttpQueryInfoA(request, HTTP_QUERY_STATUS_CODE | HTTP_QUERY_FLAG_NUMBER,
+			                    &status, &length, NULL) == TRUE,
+			    "HttpQueryInfo failed");
+		}
+		try
+		{
+			boost::iostreams::filtering_stream<boost::iostreams::input> in;
+			char buffer[256];
+			DWORD length = sizeof(buffer);
+			if (HttpQueryInfoA(request, HTTP_QUERY_CONTENT_ENCODING, buffer, &length, NULL))
+				if (std::string(buffer) == "gzip")
+					in.push(boost::iostreams::basic_gzip_decompressor<>());
+			in.push(WiniInetRequest_source(request));
+			boost::iostreams::copy(in, String_sink(response));
+		}
+		catch (boost::iostreams::gzip_error& e)
+		{
+			int error = e.error();
+			int zlibError = e.zlib_error_code();
+			throw std::runtime_error(
+			    G3D::format("GZip error %d, ZLib error %d, \"%s\"", error, zlibError, url.c_str()));
+		}
+		catch (boost::iostreams::zlib_error& e)
+		{
+			int error = e.error();
+			throw std::runtime_error(G3D::format("ZLib error %d, \"%s\"", error, url.c_str()));
+		}
+		if (status != 200)
+		{
+			char buffer[512];
+			DWORD length = sizeof(buffer);
+			if (HttpQueryInfoA(request, HTTP_QUERY_STATUS_TEXT, buffer, &length, NULL))
+				throw std::runtime_error(buffer);
+			else
+				throw std::runtime_error(G3D::format("statusCode = %d", status));
 		}
 	}
 
-// Boost 1.34.1 stream buffers used by the HTTP transport.
+	// Boost 1.34.1 stream buffers used by the HTTP transport.
 
-// Boost 1.34.1 filtering streams; pending source identity and ABI proof.
+	// Boost 1.34.1 filtering streams; pending source identity and ABI proof.
 
 	int httpTransportMode = -1;
 
@@ -347,9 +347,15 @@ namespace RBX
 
 		NativeInternetHandle(HINTERNET v) : value(v) {}
 
-		~NativeInternetHandle() { InternetCloseHandle(value); }
+		~NativeInternetHandle()
+		{
+			InternetCloseHandle(value);
+		}
 
-		operator HINTERNET() const { return value; }
+		operator HINTERNET() const
+		{
+			return value;
+		}
 	};
 
 	// Performs a WinInet request, optionally compressing the upload, and reads the reply.
@@ -366,138 +372,132 @@ namespace RBX
 		if (crack.GetHostNameLength() == 0)
 			throw std::runtime_error(G3D::format("'%s' is missing a hostName", url.c_str()));
 		NativeInternetHandle session = InternetOpenA("Roblox/WinInet", INTERNET_OPEN_TYPE_PRECONFIG, NULL, NULL, 0);
+		NativeInternetHandle connection = InternetConnectA(session, crack.GetHostName(), crack.GetPortNumber(),
+		    crack.GetUserNameA(), crack.GetPassword(), INTERNET_SERVICE_HTTP, 0, TRUE);
+		ATL::CStringA path = crack.GetUrlPath();
+		path += crack.GetExtraInfo();
+		NativeInternetHandle request =
+		    HttpOpenRequestA(connection, isPost ? "POST" : "GET", path.GetString(), NULL, NULL, NULL,
+		        INTERNET_FLAG_EXISTING_CONNECT | INTERNET_FLAG_KEEP_CONNECTION | INTERNET_FLAG_NEED_FILE, TRUE);
+		if (!request)
+			throw std::runtime_error(G3D::format("HttpOpenRequest failed for %s", url.c_str()));
+		if (additionalHeaders)
+			checkHttpResult(HttpAddRequestHeadersA(request, additionalHeaders,
+			                    (int)strlen(additionalHeaders), HTTP_ADDREQ_FLAG_ADD) == TRUE,
+			    "HttpAddRequestHeaders failed");
+		checkHttpResult(HttpAddRequestHeadersA(request, nativeAcceptEncodingHeader,
+		                    (int)strlen(nativeAcceptEncodingHeader), HTTP_ADDREQ_FLAG_ADD) == TRUE,
+		    "HttpAddRequestHeaders failed");
+		boost::iostreams::gzip_params gzipParams(boost::iostreams::zlib::default_compression);
+		if (!isPost)
+			checkHttpResult(HttpSendRequestA(request, NULL, 0, NULL, 0) == TRUE, "HttpSendRequest failed");
+		else
 		{
-			NativeInternetHandle connection = InternetConnectA(session, crack.GetHostName(), crack.GetPortNumber(),
-			    crack.GetUserNameA(), crack.GetPassword(), INTERNET_SERVICE_HTTP, 0, TRUE);
+			std::string uploadData;
+			try
 			{
-				ATL::CStringA path = crack.GetUrlPath();
-				path += crack.GetExtraInfo();
-				NativeInternetHandle request =
-				    HttpOpenRequestA(connection, isPost ? "POST" : "GET", path.GetString(), NULL, NULL, NULL,
-				        INTERNET_FLAG_EXISTING_CONNECT | INTERNET_FLAG_KEEP_CONNECTION | INTERNET_FLAG_NEED_FILE, TRUE);
+				boost::iostreams::filtering_stream<boost::iostreams::output> out;
+				if (compressData)
 				{
-					if (!request)
-						throw std::runtime_error(G3D::format("HttpOpenRequest failed for %s", url.c_str()));
-					if (additionalHeaders)
-						checkHttpResult(HttpAddRequestHeadersA(request, additionalHeaders,
-						                    (int)strlen(additionalHeaders), HTTP_ADDREQ_FLAG_ADD) == TRUE,
-						    "HttpAddRequestHeaders failed");
-					checkHttpResult(HttpAddRequestHeadersA(request, nativeAcceptEncodingHeader,
-					                    (int)strlen(nativeAcceptEncodingHeader), HTTP_ADDREQ_FLAG_ADD) == TRUE,
+					std::string contentEncodingHeader = "Content-Encoding: gzip\r\n";
+					checkHttpResult(HttpAddRequestHeadersA(request, contentEncodingHeader.c_str(),
+					                    (int)contentEncodingHeader.size(), HTTP_ADDREQ_FLAG_ADD) == TRUE,
 					    "HttpAddRequestHeaders failed");
-					boost::iostreams::gzip_params gzipParams(boost::iostreams::zlib::default_compression);
-					if (!isPost)
-						checkHttpResult(HttpSendRequestA(request, NULL, 0, NULL, 0) == TRUE, "HttpSendRequest failed");
-					else
-					{
-						std::string uploadData;
-						try
-						{
-							boost::iostreams::filtering_stream<boost::iostreams::output> out;
-							if (compressData)
-							{
-								std::string contentEncodingHeader = "Content-Encoding: gzip\r\n";
-								checkHttpResult(HttpAddRequestHeadersA(request, contentEncodingHeader.c_str(),
-								                    (int)contentEncodingHeader.size(), HTTP_ADDREQ_FLAG_ADD) == TRUE,
-								    "HttpAddRequestHeaders failed");
-								out.push(boost::iostreams::basic_gzip_compressor<>(gzipParams));
-							}
-							out.push(String_sink(uploadData));
-							boost::iostreams::copy(data, out);
-						}
-						catch (boost::iostreams::gzip_error& e)
-						{
-							int error = e.error();
-							int zlibError = e.zlib_error_code();
-							throw std::runtime_error(G3D::format(
-							    "Upload GZip error %d, ZLib error %d, \"%s\"", error, zlibError, url.c_str()));
-						}
-						size_t length = uploadData.size();
-						if (length > 10000)
-						{
-							std::string sizeHeader = G3D::format("Roblox-Content-Size: %d\r\n", length);
-							checkHttpResult(HttpAddRequestHeadersA(request, sizeHeader.c_str(), (int)sizeHeader.size(),
-							                    HTTP_ADDREQ_FLAG_ADD) == TRUE,
-							    "HttpAddRequestHeaders failed");
-							std::string firstHeader = G3D::format("Roblox-Content-First: %d\r\n", uploadData[0]);
-							checkHttpResult(HttpAddRequestHeadersA(request, firstHeader.c_str(),
-							                    (int)firstHeader.size(), HTTP_ADDREQ_FLAG_ADD) == TRUE,
-							    "HttpAddRequestHeaders failed");
-							std::string lastHeader =
-							    G3D::format("Roblox-Content-Last: %d\r\n", uploadData.c_str()[length - 1]);
-							checkHttpResult(HttpAddRequestHeadersA(request, lastHeader.c_str(), (int)lastHeader.size(),
-							                    HTTP_ADDREQ_FLAG_ADD) == TRUE,
-							    "HttpAddRequestHeaders failed");
-							boost::scoped_ptr<MD5Hasher> hasher(MD5Hasher::create());
-							hasher->addData(uploadData);
-							std::string hashHeader = G3D::format("Roblox-Content-Hash: %s\r\n", hasher->c_str());
-							checkHttpResult(HttpAddRequestHeadersA(request, hashHeader.c_str(), (int)hashHeader.size(),
-							                    HTTP_ADDREQ_FLAG_ADD) == TRUE,
-							    "HttpAddRequestHeaders failed");
-						}
-						{
-							INTERNET_BUFFERSA buffers;
-							memset(&buffers, 0, sizeof(buffers));
-							buffers.dwStructSize = sizeof(buffers);
-							buffers.dwBufferTotal = length;
-							if (!HttpSendRequestExA(request, &buffers, NULL, 0, 0))
-								throw std::runtime_error("HttpSendRequestEx failed");
-						}
-						try
-						{
-							DWORD written;
-							checkHttpResult(InternetWriteFile(request, uploadData.c_str(), length, &written) == TRUE,
-							    "InternetWriteFile failed");
-							if (written != length)
-								throw std::runtime_error("Failed to upload content");
-						}
-						catch (std::exception&)
-						{
-							HttpEndRequestA(request, NULL, 0, 0);
-							throw;
-						}
-						checkHttpResult(HttpEndRequestA(request, NULL, 0, 0) == TRUE, "HttpEndRequest failed");
-					}
-					{
-						DWORD length = sizeof(status);
-						checkHttpResult(HttpQueryInfoA(request, HTTP_QUERY_STATUS_CODE | HTTP_QUERY_FLAG_NUMBER,
-						                    &status, &length, NULL) == TRUE,
-						    "HttpQueryInfo failed");
-					}
-					try
-					{
-						boost::iostreams::filtering_stream<boost::iostreams::input> in;
-						char buffer[256];
-						DWORD length = sizeof(buffer);
-						if (HttpQueryInfoA(request, HTTP_QUERY_CONTENT_ENCODING, buffer, &length, NULL))
-							if (std::string(buffer) == "gzip")
-								in.push(boost::iostreams::basic_gzip_decompressor<>());
-						in.push(WiniInetRequest_source(request));
-						boost::iostreams::copy(in, String_sink(response));
-					}
-					catch (boost::iostreams::gzip_error& e)
-					{
-						int error = e.error();
-						int zlibError = e.zlib_error_code();
-						throw std::runtime_error(
-						    G3D::format("GZip error %d, ZLib error %d, \"%s\"", error, zlibError, url.c_str()));
-					}
-					catch (boost::iostreams::zlib_error& e)
-					{
-						int error = e.error();
-						throw std::runtime_error(G3D::format("ZLib error %d, \"%s\"", error, url.c_str()));
-					}
-					if (status != 200)
-					{
-						char buffer[512];
-						DWORD length = sizeof(buffer);
-						if (HttpQueryInfoA(request, HTTP_QUERY_STATUS_TEXT, buffer, &length, NULL))
-							throw std::runtime_error(buffer);
-						else
-							throw std::runtime_error(G3D::format("statusCode = %d", status));
-					}
+					out.push(boost::iostreams::basic_gzip_compressor<>(gzipParams));
 				}
+				out.push(String_sink(uploadData));
+				boost::iostreams::copy(data, out);
 			}
+			catch (boost::iostreams::gzip_error& e)
+			{
+				int error = e.error();
+				int zlibError = e.zlib_error_code();
+				throw std::runtime_error(G3D::format(
+				    "Upload GZip error %d, ZLib error %d, \"%s\"", error, zlibError, url.c_str()));
+			}
+			size_t length = uploadData.size();
+			if (length > 10000)
+			{
+				std::string sizeHeader = G3D::format("Roblox-Content-Size: %d\r\n", length);
+				checkHttpResult(HttpAddRequestHeadersA(request, sizeHeader.c_str(), (int)sizeHeader.size(),
+				                    HTTP_ADDREQ_FLAG_ADD) == TRUE,
+				    "HttpAddRequestHeaders failed");
+				std::string firstHeader = G3D::format("Roblox-Content-First: %d\r\n", uploadData[0]);
+				checkHttpResult(HttpAddRequestHeadersA(request, firstHeader.c_str(),
+				                    (int)firstHeader.size(), HTTP_ADDREQ_FLAG_ADD) == TRUE,
+				    "HttpAddRequestHeaders failed");
+				std::string lastHeader =
+				    G3D::format("Roblox-Content-Last: %d\r\n", uploadData.c_str()[length - 1]);
+				checkHttpResult(HttpAddRequestHeadersA(request, lastHeader.c_str(), (int)lastHeader.size(),
+				                    HTTP_ADDREQ_FLAG_ADD) == TRUE,
+				    "HttpAddRequestHeaders failed");
+				boost::scoped_ptr<MD5Hasher> hasher(MD5Hasher::create());
+				hasher->addData(uploadData);
+				std::string hashHeader = G3D::format("Roblox-Content-Hash: %s\r\n", hasher->c_str());
+				checkHttpResult(HttpAddRequestHeadersA(request, hashHeader.c_str(), (int)hashHeader.size(),
+				                    HTTP_ADDREQ_FLAG_ADD) == TRUE,
+				    "HttpAddRequestHeaders failed");
+			}
+			{
+				INTERNET_BUFFERSA buffers;
+				memset(&buffers, 0, sizeof(buffers));
+				buffers.dwStructSize = sizeof(buffers);
+				buffers.dwBufferTotal = length;
+				if (!HttpSendRequestExA(request, &buffers, NULL, 0, 0))
+					throw std::runtime_error("HttpSendRequestEx failed");
+			}
+			try
+			{
+				DWORD written;
+				checkHttpResult(InternetWriteFile(request, uploadData.c_str(), length, &written) == TRUE,
+				    "InternetWriteFile failed");
+				if (written != length)
+					throw std::runtime_error("Failed to upload content");
+			}
+			catch (std::exception&)
+			{
+				HttpEndRequestA(request, NULL, 0, 0);
+				throw;
+			}
+			checkHttpResult(HttpEndRequestA(request, NULL, 0, 0) == TRUE, "HttpEndRequest failed");
+		}
+		{
+			DWORD length = sizeof(status);
+			checkHttpResult(HttpQueryInfoA(request, HTTP_QUERY_STATUS_CODE | HTTP_QUERY_FLAG_NUMBER,
+			                    &status, &length, NULL) == TRUE,
+			    "HttpQueryInfo failed");
+		}
+		try
+		{
+			boost::iostreams::filtering_stream<boost::iostreams::input> in;
+			char buffer[256];
+			DWORD length = sizeof(buffer);
+			if (HttpQueryInfoA(request, HTTP_QUERY_CONTENT_ENCODING, buffer, &length, NULL))
+				if (std::string(buffer) == "gzip")
+					in.push(boost::iostreams::basic_gzip_decompressor<>());
+			in.push(WiniInetRequest_source(request));
+			boost::iostreams::copy(in, String_sink(response));
+		}
+		catch (boost::iostreams::gzip_error& e)
+		{
+			int error = e.error();
+			int zlibError = e.zlib_error_code();
+			throw std::runtime_error(
+			    G3D::format("GZip error %d, ZLib error %d, \"%s\"", error, zlibError, url.c_str()));
+		}
+		catch (boost::iostreams::zlib_error& e)
+		{
+			int error = e.error();
+			throw std::runtime_error(G3D::format("ZLib error %d, \"%s\"", error, url.c_str()));
+		}
+		if (status != 200)
+		{
+			char buffer[512];
+			DWORD length = sizeof(buffer);
+			if (HttpQueryInfoA(request, HTTP_QUERY_STATUS_TEXT, buffer, &length, NULL))
+				throw std::runtime_error(buffer);
+			else
+				throw std::runtime_error(G3D::format("statusCode = %d", status));
 		}
 	}
 
@@ -616,32 +616,33 @@ namespace RBX
 		crack.CrackUrl(url);
 		switch (crack.GetScheme())
 		{
-		case ATL_URL_SCHEME_FTP:
-		case ATL_URL_SCHEME_HTTP:
-		case ATL_URL_SCHEME_HTTPS:
-			return false;
-		default: {
-			ATL::CString sUrl = url;
-			sUrl.Replace("%20", " ");
-			if (sUrl.Find("res://") == 0)
+			case ATL_URL_SCHEME_FTP:
+			case ATL_URL_SCHEME_HTTP:
+			case ATL_URL_SCHEME_HTTPS:
+				return false;
+			default:
 			{
-				if (sUrl.Find("res://mshtml.dll") == 0)
-					return true;
-				if (sUrl.Find("res://ieframe.dll") == 0)
-					return true;
-				if (sUrl.Find("res://shdoclc.dll") == 0)
-					return true;
-				TCHAR module[_MAX_PATH];
-				if (GetModuleFileName(NULL, module, _MAX_PATH))
+				ATL::CString sUrl = url;
+				sUrl.Replace("%20", " ");
+				if (sUrl.Find("res://") == 0)
 				{
-					ATL::CString strResourceURL;
-					strResourceURL.Format(_T("res://%s"), module);
-					if (sUrl.Find(strResourceURL) == 0)
+					if (sUrl.Find("res://mshtml.dll") == 0)
 						return true;
+					if (sUrl.Find("res://ieframe.dll") == 0)
+						return true;
+					if (sUrl.Find("res://shdoclc.dll") == 0)
+						return true;
+					TCHAR module[_MAX_PATH];
+					if (GetModuleFileName(NULL, module, _MAX_PATH))
+					{
+						ATL::CString strResourceURL;
+						strResourceURL.Format(_T("res://%s"), module);
+						if (sUrl.Find(strResourceURL) == 0)
+							return true;
+					}
 				}
+				return false;
 			}
-			return false;
-		}
 		}
 	}
 
@@ -651,9 +652,15 @@ namespace RBX
 
 		WinHttpHandle(HINTERNET v) : value(v) {}
 
-		~WinHttpHandle() { WinHttpCloseHandle(value); }
+		~WinHttpHandle()
+		{
+			WinHttpCloseHandle(value);
+		}
 
-		operator HINTERNET() const { return value; }
+		operator HINTERNET() const
+		{
+			return value;
+		}
 	};
 
 	// Performs the same request through WinHTTP.
@@ -669,112 +676,108 @@ namespace RBX
 		if (crack.GetHostNameLength() == 0)
 			throw std::runtime_error(G3D::format("'%s' is missing a hostName", url.c_str()));
 		WinHttpHandle session = WinHttpOpen(L"Roblox/WinHttp", WINHTTP_ACCESS_TYPE_DEFAULT_PROXY, NULL, NULL, 0);
-		{
-			checkHttpResult(session != NULL, "WinHttpOpen");
-			bool secure = crack.GetScheme() == ATL_URL_SCHEME_HTTPS;
-			WinHttpHandle connection =
-			    WinHttpConnect(session, ATL::CComBSTR(ATL::CStringA(crack.GetHostName())), crack.GetPortNumber(), 0);
-			{
-				checkHttpResult(connection != NULL, "WinHttpConnect");
-				std::string path = crack.GetUrlPath();
-				path += crack.GetExtraInfo();
-				WinHttpHandle request = WinHttpOpenRequest(connection, isPost ? L"POST" : L"GET",
-				    ATL::CComBSTR(path.c_str()), NULL, NULL, NULL, secure ? WINHTTP_FLAG_SECURE : 0);
+		checkHttpResult(session != NULL, "WinHttpOpen");
+		bool secure = crack.GetScheme() == ATL_URL_SCHEME_HTTPS;
+		WinHttpHandle connection =
+		    WinHttpConnect(session, ATL::CComBSTR(ATL::CStringA(crack.GetHostName())), crack.GetPortNumber(), 0);
+		checkHttpResult(connection != NULL, "WinHttpConnect");
+		std::string path = crack.GetUrlPath();
+		path += crack.GetExtraInfo();
+		WinHttpHandle request = WinHttpOpenRequest(connection, isPost ? L"POST" : L"GET",
+		    ATL::CComBSTR(path.c_str()), NULL, NULL, NULL, secure ? WINHTTP_FLAG_SECURE : 0);
 
-				checkHttpResult(request != NULL, "WinHttpOpenRequest");
-				if (additionalHeaders)
-					checkHttpResult(WinHttpAddRequestHeaders(
-					                    request, ATL::CComBSTR(additionalHeaders), -1, WINHTTP_ADDREQ_FLAG_ADD) == TRUE,
-					    "WinHttpAddRequestHeaders");
-				checkHttpResult(WinHttpAddRequestHeaders(
-				                    request, L"Accept-Encoding: gzip\r\n", -1, WINHTTP_ADDREQ_FLAG_ADD) == TRUE,
-				    "WinHttpAddRequestHeaders failed");
-				boost::iostreams::gzip_params gzipParams(boost::iostreams::zlib::default_compression);
-				if (!isPost)
-					checkHttpResult(
-					    WinHttpSendRequest(request, NULL, 0, NULL, 0, 0, 0) == TRUE, "WinHttpSendRequest failed");
-				else
+		checkHttpResult(request != NULL, "WinHttpOpenRequest");
+		if (additionalHeaders)
+			checkHttpResult(WinHttpAddRequestHeaders(
+			                    request, ATL::CComBSTR(additionalHeaders), -1, WINHTTP_ADDREQ_FLAG_ADD) == TRUE,
+			    "WinHttpAddRequestHeaders");
+		checkHttpResult(WinHttpAddRequestHeaders(
+		                    request, L"Accept-Encoding: gzip\r\n", -1, WINHTTP_ADDREQ_FLAG_ADD) == TRUE,
+		    "WinHttpAddRequestHeaders failed");
+		boost::iostreams::gzip_params gzipParams(boost::iostreams::zlib::default_compression);
+		if (!isPost)
+			checkHttpResult(
+			    WinHttpSendRequest(request, NULL, 0, NULL, 0, 0, 0) == TRUE, "WinHttpSendRequest failed");
+		else
+		{
+			std::string uploadData;
+			try
+			{
+				boost::iostreams::filtering_stream<boost::iostreams::output> out;
+				if (compressData)
 				{
-					std::string uploadData;
-					try
-					{
-						boost::iostreams::filtering_stream<boost::iostreams::output> out;
-						if (compressData)
-						{
-							checkHttpResult(WinHttpAddRequestHeaders(request, L"Content-Encoding: gzip\r\n", -1,
-							                    WINHTTP_ADDREQ_FLAG_ADD) == TRUE,
-							    "HttpAddRequestHeaders failed");
-							out.push(boost::iostreams::basic_gzip_compressor<>(gzipParams));
-						}
-						out.push(String_sink(uploadData));
-						boost::iostreams::copy(data, out);
-					}
-					catch (boost::iostreams::gzip_error& e)
-					{
-						int err = e.error();
-						int zerr = e.zlib_error_code();
-						throw std::runtime_error(
-						    G3D::format("Upload GZip error %d, ZLib error %d, \"%s\"", err, zerr, url.c_str()));
-					}
-					std::string::size_type length = uploadData.size();
-					if (length > 10000)
-					{
-						std::string sizeHeader = G3D::format("Roblox-Content-Size: %d\r\n", length);
-						checkHttpResult(WinHttpAddRequestHeaders(request, ATL::CComBSTR(sizeHeader.c_str()), -1,
-						                    WINHTTP_ADDREQ_FLAG_ADD) == TRUE,
-						    "WinHttpAddRequestHeaders failed");
-						boost::scoped_ptr<MD5Hasher> hasher(MD5Hasher::create());
-						hasher->addData(uploadData);
-						std::string hashHeader = G3D::format("Roblox-Content-Hash: %s\r\n", hasher->c_str());
-						checkHttpResult(WinHttpAddRequestHeaders(request, ATL::CComBSTR(hashHeader.c_str()), -1,
-						                    WINHTTP_ADDREQ_FLAG_ADD) == TRUE,
-						    "WinHttpAddRequestHeaders failed");
-					}
-					checkHttpResult(
-					    WinHttpSendRequest(request, NULL, 0, (void*)uploadData.c_str(), length, length, 0) == TRUE,
-					    "WinHttpSendRequest failed");
+					checkHttpResult(WinHttpAddRequestHeaders(request, L"Content-Encoding: gzip\r\n", -1,
+					                    WINHTTP_ADDREQ_FLAG_ADD) == TRUE,
+					    "HttpAddRequestHeaders failed");
+					out.push(boost::iostreams::basic_gzip_compressor<>(gzipParams));
 				}
-				checkHttpResult(WinHttpReceiveResponse(request, NULL) == TRUE, "WinHttpReceiveResponse");
-				try
-				{
-					boost::iostreams::filtering_stream<boost::iostreams::input> in;
-					WCHAR buffer[256];
-					DWORD length = 256;
-					if (WinHttpQueryHeaders(request, WINHTTP_QUERY_CONTENT_ENCODING, NULL, buffer, &length, NULL))
-						if (ATL::CStringA(buffer) == "gzip")
-							in.push(boost::iostreams::basic_gzip_decompressor<>());
-					in.push(WinHttpRequest_source(request));
-					boost::iostreams::copy(in, String_sink(response));
-				}
-				catch (boost::iostreams::gzip_error& e)
-				{
-					int err = e.error();
-					int zerr = e.zlib_error_code();
-					throw std::runtime_error(
-					    G3D::format("GZip error %d, ZLib error %d, \"%s\"", err, zerr, url.c_str()));
-				}
-				catch (boost::iostreams::zlib_error& e)
-				{
-					int err = e.error();
-					throw std::runtime_error(G3D::format("ZLib error %d, \"%s\"", err, url.c_str()));
-				}
-				int status = -1;
-				{
-					DWORD length = sizeof(status);
-					checkHttpResult(WinHttpQueryHeaders(request, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
-					                    NULL, &status, &length, NULL) == TRUE,
-					    "WinHttpQueryHeaders");
-				}
-				if (status != 200)
-				{
-					WCHAR buffer[512];
-					DWORD length = 512;
-					if (WinHttpQueryHeaders(request, WINHTTP_QUERY_STATUS_TEXT, NULL, buffer, &length, NULL))
-						throw std::runtime_error(ATL::CStringA(buffer).GetString());
-					else
-						throw std::runtime_error(G3D::format("statusCode = %d", status));
-				}
+				out.push(String_sink(uploadData));
+				boost::iostreams::copy(data, out);
 			}
+			catch (boost::iostreams::gzip_error& e)
+			{
+				int err = e.error();
+				int zerr = e.zlib_error_code();
+				throw std::runtime_error(
+				    G3D::format("Upload GZip error %d, ZLib error %d, \"%s\"", err, zerr, url.c_str()));
+			}
+			std::string::size_type length = uploadData.size();
+			if (length > 10000)
+			{
+				std::string sizeHeader = G3D::format("Roblox-Content-Size: %d\r\n", length);
+				checkHttpResult(WinHttpAddRequestHeaders(request, ATL::CComBSTR(sizeHeader.c_str()), -1,
+				                    WINHTTP_ADDREQ_FLAG_ADD) == TRUE,
+				    "WinHttpAddRequestHeaders failed");
+				boost::scoped_ptr<MD5Hasher> hasher(MD5Hasher::create());
+				hasher->addData(uploadData);
+				std::string hashHeader = G3D::format("Roblox-Content-Hash: %s\r\n", hasher->c_str());
+				checkHttpResult(WinHttpAddRequestHeaders(request, ATL::CComBSTR(hashHeader.c_str()), -1,
+				                    WINHTTP_ADDREQ_FLAG_ADD) == TRUE,
+				    "WinHttpAddRequestHeaders failed");
+			}
+			checkHttpResult(
+			    WinHttpSendRequest(request, NULL, 0, (void*)uploadData.c_str(), length, length, 0) == TRUE,
+			    "WinHttpSendRequest failed");
+		}
+		checkHttpResult(WinHttpReceiveResponse(request, NULL) == TRUE, "WinHttpReceiveResponse");
+		try
+		{
+			boost::iostreams::filtering_stream<boost::iostreams::input> in;
+			WCHAR buffer[256];
+			DWORD length = 256;
+			if (WinHttpQueryHeaders(request, WINHTTP_QUERY_CONTENT_ENCODING, NULL, buffer, &length, NULL))
+				if (ATL::CStringA(buffer) == "gzip")
+					in.push(boost::iostreams::basic_gzip_decompressor<>());
+			in.push(WinHttpRequest_source(request));
+			boost::iostreams::copy(in, String_sink(response));
+		}
+		catch (boost::iostreams::gzip_error& e)
+		{
+			int err = e.error();
+			int zerr = e.zlib_error_code();
+			throw std::runtime_error(
+			    G3D::format("GZip error %d, ZLib error %d, \"%s\"", err, zerr, url.c_str()));
+		}
+		catch (boost::iostreams::zlib_error& e)
+		{
+			int err = e.error();
+			throw std::runtime_error(G3D::format("ZLib error %d, \"%s\"", err, url.c_str()));
+		}
+		int status = -1;
+		{
+			DWORD length = sizeof(status);
+			checkHttpResult(WinHttpQueryHeaders(request, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
+			                    NULL, &status, &length, NULL) == TRUE,
+			    "WinHttpQueryHeaders");
+		}
+		if (status != 200)
+		{
+			WCHAR buffer[512];
+			DWORD length = 512;
+			if (WinHttpQueryHeaders(request, WINHTTP_QUERY_STATUS_TEXT, NULL, buffer, &length, NULL))
+				throw std::runtime_error(ATL::CStringA(buffer).GetString());
+			else
+				throw std::runtime_error(G3D::format("statusCode = %d", status));
 		}
 	}
 }

@@ -13,7 +13,7 @@ namespace RBX
 	namespace Reflection
 	{
 		// INFERRED: reproduce original getValue argument order for bool.
-		template<>
+		template <>
 		bool TypedPropertyDescriptor<bool>::equalValues(const DescribedBase* a, const DescribedBase* b) const
 		{
 			return getValue(a) == getValue(b);
@@ -21,7 +21,7 @@ namespace RBX
 		template class TypedPropertyDescriptor<bool>;
 
 		// INFERRED: reproduce original getValue argument order for float.
-		template<>
+		template <>
 		bool TypedPropertyDescriptor<float>::equalValues(const DescribedBase* a, const DescribedBase* b) const
 		{
 			return getValue(a) == getValue(b);
@@ -29,13 +29,13 @@ namespace RBX
 		template class TypedPropertyDescriptor<float>;
 
 		// INFERRED: reproduce original getValue argument order for BrickColor.
-		template<>
+		template <>
 		bool TypedPropertyDescriptor<BrickColor>::equalValues(const DescribedBase* a, const DescribedBase* b) const
 		{
 			return getValue(a) == getValue(b);
 		}
 
-		template<>
+		template <>
 		bool TypedPropertyDescriptor<BrickColor>::hasStringValue() const
 		{
 			return false;
@@ -43,14 +43,14 @@ namespace RBX
 		template class TypedPropertyDescriptor<BrickColor>;
 
 		// INFERRED: reproduce original getValue argument order for G3D::CoordinateFrame.
-		template<>
+		template <>
 		bool TypedPropertyDescriptor<G3D::CoordinateFrame>::equalValues(
 		    const DescribedBase* a, const DescribedBase* b) const
 		{
 			return getValue(a) == getValue(b);
 		}
 
-		template<>
+		template <>
 		bool TypedPropertyDescriptor<G3D::CoordinateFrame>::hasStringValue() const
 		{
 			return false;
@@ -58,8 +58,9 @@ namespace RBX
 		template class TypedPropertyDescriptor<G3D::CoordinateFrame>;
 
 		// Reads a bool property from XML.
-		template<>
-		void TypedPropertyDescriptor<bool>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		template <>
+		void TypedPropertyDescriptor<bool>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
 			if (!element->isXsiNil())
 			{
@@ -69,15 +70,16 @@ namespace RBX
 			}
 		}
 
-		template<>
+		template <>
 		std::string TypedPropertyDescriptor<G3D::Vector3>::getStringValue(const DescribedBase* instance) const
 		{
 			return StringConverter<G3D::Vector3>::convertToString(getValue(instance));
 		}
 
 		// Reads a sound ID property from XML.
-		template<>
-		void TypedPropertyDescriptor<RBX::Soundscape::SoundId>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		template <>
+		void TypedPropertyDescriptor<RBX::Soundscape::SoundId>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
 			if (!element->isXsiNil())
 			{
@@ -91,7 +93,7 @@ namespace RBX
 		}
 
 		// Sets a float property from text, returning false if it does not parse.
-		template<>
+		template <>
 		bool TypedPropertyDescriptor<float>::setStringValue(DescribedBase* instance, const std::string& text) const
 		{
 			float value;
@@ -104,7 +106,8 @@ namespace RBX
 		}
 
 		// Sets a 2D int vector property from text, returning false if it does not parse.
-		bool TypedPropertyDescriptor<G3D::Vector2int16>::setStringValue(DescribedBase* instance, const std::string& text) const
+		bool TypedPropertyDescriptor<G3D::Vector2int16>::setStringValue(
+		    DescribedBase* instance, const std::string& text) const
 		{
 			G3D::Vector2int16 value(0, 0);
 			if (StringConverter<G3D::Vector2int16>::convertToValue(text, value))
@@ -116,8 +119,9 @@ namespace RBX
 		}
 
 		// Reads a 2D int vector from its X and Y child elements.
-		template<>
-		void TypedPropertyDescriptor<G3D::Vector2int16>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		template <>
+		void TypedPropertyDescriptor<G3D::Vector2int16>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
 			if (!element->isXsiNil())
 			{
@@ -131,15 +135,16 @@ namespace RBX
 			}
 		}
 
-		template<>
+		template <>
 		std::string TypedPropertyDescriptor<std::string>::getStringValue(const DescribedBase* object) const
 		{
 			return getValue(object);
 		}
 
 		// Writes a 2D int vector as X and Y child elements.
-		template<>
-		void TypedPropertyDescriptor<G3D::Vector2int16>::writeValue(const DescribedBase* instance, XmlElement* element) const
+		template <>
+		void TypedPropertyDescriptor<G3D::Vector2int16>::writeValue(
+		    const DescribedBase* instance, XmlElement* element) const
 		{
 			XmlElement* x = element->addChild(tag_X);
 			XmlElement* y = element->addChild(tag_Y);
@@ -149,8 +154,9 @@ namespace RBX
 		}
 
 		// Reads an int property from XML.
-		template<>
-		void TypedPropertyDescriptor<int>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		template <>
+		void TypedPropertyDescriptor<int>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
 			if (!element->isXsiNil())
 			{
@@ -161,7 +167,7 @@ namespace RBX
 		}
 
 		// Writes a 3D vector as X, Y and Z child elements.
-		template<>
+		template <>
 		void TypedPropertyDescriptor<G3D::Vector3>::writeValue(const DescribedBase* instance, XmlElement* element) const
 		{
 			XmlElement* x = element->addChild(tag_X);
@@ -174,37 +180,41 @@ namespace RBX
 		}
 
 		// INFERRED: TextureId properties are typed as ContentId (original ctor 005978a0 evaluates singleton<ContentId>()).
-		template<> inline const Type& Type::singleton<TextureId>() { return Type::singleton<ContentId>(); }
-			}
+		template <>
+		inline const Type& Type::singleton<TextureId>()
+		{
+			return Type::singleton<ContentId>();
+		}
+	}
 
-			// String conversions and XML read/write for mesh IDs and other property types.
-			template<>
-			bool StringConverter<MeshId>::convertToValue(const std::string& text, MeshId& value)
-			{
-				value = MeshId(text);
+	// String conversions and XML read/write for mesh IDs and other property types.
+	template <>
+	bool StringConverter<MeshId>::convertToValue(const std::string& text, MeshId& value)
+	{
+		value = MeshId(text);
 		return true;
 	}
 
-	template<>
+	template <>
 	std::string StringConverter<MeshId>::convertToString(const MeshId& value)
 	{
 		return value.toString();
 	}
 
-	template<>
+	template <>
 	bool StringConverter<ContentId>::convertToValue(const std::string& text, ContentId& value)
 	{
 		value = ContentId(text);
 		return true;
 	}
 
-	template<>
+	template <>
 	std::string StringConverter<ContentId>::convertToString(const ContentId& value)
 	{
 		return value.toString();
 	}
 
-	template<>
+	template <>
 	bool StringConverter<TextureId>::convertToValue(const std::string& text, TextureId& value)
 	{
 		value = TextureId(text);
@@ -212,19 +222,19 @@ namespace RBX
 	}
 
 	// INFERRED: a CFrame has no text form; folded with the other bodies that only return false
-	template<>
+	template <>
 	bool StringConverter<G3D::CoordinateFrame>::convertToValue(const std::string&, G3D::CoordinateFrame&)
 	{
 		return false;
 	}
 
-	template<>
+	template <>
 	std::string StringConverter<TextureId>::convertToString(const TextureId& value)
 	{
 		return value.toString();
 	}
 
-	template<>
+	template <>
 	std::string StringConverter<Soundscape::SoundId>::convertToString(const Soundscape::SoundId& value)
 	{
 		return value.toString();
@@ -232,7 +242,7 @@ namespace RBX
 
 	namespace Reflection
 	{
-		template<>
+		template <>
 		std::string TypedPropertyDescriptor<boost::shared_ptr<DescribedBase> >::getStringValue(
 		    const DescribedBase* instance) const
 		{
@@ -240,7 +250,7 @@ namespace RBX
 		}
 	}
 
-	template<>
+	template <>
 	std::string StringConverter<float>::convertToString(const float& value)
 	{
 		volatile int state = 0;
@@ -255,7 +265,7 @@ namespace RBX
 		return buffer;
 	}
 
-	template<>
+	template <>
 	std::string StringConverter<G3D::CoordinateFrame>::convertToString(const G3D::CoordinateFrame& value)
 	{
 		std::string result = StringConverter<G3D::Vector3>::convertToString(value.translation);
@@ -270,21 +280,21 @@ namespace RBX
 		return result;
 	}
 
-	template<>
+	template <>
 	std::string StringConverter<const Lua::AllEnumDescriptors*>::convertToString(
 	    const Lua::AllEnumDescriptors* const& value)
 	{
 		return "Enums";
 	}
 
-	template<>
+	template <>
 	std::string StringConverter<const Reflection::EnumDescriptor*>::convertToString(
 	    const Reflection::EnumDescriptor* const& value)
 	{
 		return value->name.c_str();
 	}
 
-	template<>
+	template <>
 	std::string StringConverter<const Reflection::EnumDescriptor::Item*>::convertToString(
 	    const Reflection::EnumDescriptor::Item* const& value)
 	{
@@ -293,22 +303,23 @@ namespace RBX
 
 	namespace Reflection
 	{
-		template void BoundFuncDesc<DHTMLWindow, void(boost::shared_ptr<Instance>, std::string, std::string),
-		    3>::execute(DescribedBase*, Arguments&) const;
+		template void
+		BoundFuncDesc<DHTMLWindow, void(boost::shared_ptr<Instance>, std::string, std::string), 3>::execute(
+		    DescribedBase*, Arguments&) const;
 
-		template<>
+		template <>
 		std::string TypedPropertyDescriptor<G3D::CoordinateFrame>::getStringValue(const DescribedBase* instance) const
 		{
 			return PropertyDescriptor::getStringValue(instance);
 		}
 
-		template<>
+		template <>
 		std::string TypedPropertyDescriptor<BrickColor>::getStringValue(const DescribedBase* instance) const
 		{
 			return PropertyDescriptor::getStringValue(instance);
 		}
 
-		template<>
+		template <>
 		bool TypedPropertyDescriptor<BrickColor>::setStringValue(DescribedBase* instance, const std::string& text) const
 		{
 			hasStringValue();
@@ -333,8 +344,7 @@ namespace RBX
 	void run_in_background(const boost::function0<void>& threadfunc, std::string name, int priority);
 
 	worker_thread::worker_thread(const boost::function0<enum work_result>& work_function, const char* name)
-	    : _data(new data()),
-	      thread(background_function(boost::bind(&threadProc, _data, work_function), name, -1))
+	    : _data(new data()), thread(background_function(boost::bind(&threadProc, _data, work_function), name, -1))
 	{
 	}
 
@@ -394,7 +404,7 @@ namespace RBX
 
 	namespace Reflection
 	{
-		template<>
+		template <>
 		bool TypedPropertyDescriptor<G3D::CoordinateFrame>::setStringValue(
 		    DescribedBase* instance, const std::string& text) const
 		{
@@ -402,21 +412,21 @@ namespace RBX
 			return false;
 		}
 
-		template<>
+		template <>
 		bool TypedPropertyDescriptor<double>::equalValues(const DescribedBase* a, const DescribedBase* b) const
 		{
 			const double value = getValue(a);
 			return getValue(b) == value;
 		}
 
-		template<>
+		template <>
 		void TypedPropertyDescriptor<double>::writeValue(const DescribedBase* instance, XmlElement* element) const
 		{
 			element->setValue(getValue(instance));
 		}
 
 		// Reads a double property from XML.
-		template<>
+		template <>
 		void TypedPropertyDescriptor<double>::readValue(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
@@ -427,4 +437,5 @@ namespace RBX
 					getset->setValue(instance, value);
 			}
 		}
-}}
+	}
+}
