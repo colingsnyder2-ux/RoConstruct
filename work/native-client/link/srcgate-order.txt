@@ -80,7 +80,6 @@ client_rendering_rbxogre_OgreVisualEngine.cpp.obj
 client_app_v8world_Contact.cpp.obj
 client_rendering_g3d_glg3dcpp_Win32Window.cpp.obj
 client_app_v8world_ContactManager.cpp.obj
-client_app_v8datamodel_DeleterCall.cpp.obj
 client_win_MainFrm.cpp.obj
 client_win_CRobloxReportView.cpp.obj
 client_app_v8datamodel_SpecData.cpp.obj
@@ -164,7 +163,6 @@ client_app_v8datamodel_InsertObjectAction.cpp.obj
 client_app_util_Handle.cpp.obj
 client_app_util_StandardOut.cpp.obj
 client_app_v8datamodel_LuaPush.cpp.obj
-client_rbxview_RegionRendererRender.cpp.obj
 client_rendering_g3d_glg3dcpp_Shape.cpp.obj
 client_app_v8datamodel_SparklesEffect.cpp.obj
 libraries_xtp_RobloxBuild_ReportControl_CXTPReportRowsMethods.cpp.obj
@@ -172,7 +170,6 @@ client_app_reflection_TypedPropertyDescriptor.cpp.obj
 client_rendering_rbxogre_V3BevelFull.cpp.obj
 client_app_humanoid_MovingBaseStep.cpp.obj
 client_rbxview_SphereMesh.cpp.obj
-client_app_v8datamodel_WorkspaceStatsNativeUnit.cpp.obj
 client_win_XItem.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_XTPCommandBar.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_XTPControlGallery.cpp.obj
