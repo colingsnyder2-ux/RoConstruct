@@ -149,7 +149,6 @@ client_app_util_Handle.cpp.obj
 client_app_util_StandardOut.cpp.obj
 client_rendering_g3d_glg3dcpp_Shape.cpp.obj
 libraries_xtp_RobloxBuild_ReportControl_CXTPReportRowsMethods.cpp.obj
-client_app_humanoid_MovingBaseStep.cpp.obj
 client_rbxview_SphereMesh.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_XTPCommandBar.cpp.obj
 libraries_xtp_RobloxBuild_CommandBars_XTPControlGallery.cpp.obj
