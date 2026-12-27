@@ -524,19 +524,6 @@ inline CNullDoc::CNullDoc() {}
 
 IMPLEMENT_DYNCREATE(CScriptDoc, CNullDoc)
 
-// INFERRED: Node is the polymorphic base (TD 0x92907c), Target the searched type (TD 0x92e15c), parent pointer at +0x104.
-struct Node
-{
-	virtual ~Node() {}
-
-	char pad[0x100];
-	Node* parent;
-};
-
-struct Target : public Node
-{
-};
-
 // Stores the script, sets the title and refreshes the view.
 void CScriptDoc::setScript(boost::shared_ptr<RBX::Script> value)
 {
