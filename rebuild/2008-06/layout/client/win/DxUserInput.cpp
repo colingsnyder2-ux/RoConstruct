@@ -293,12 +293,11 @@ namespace RBX
 	}
 
 	// 00467a00: hand the event to the DataModel under its lock (DataModel::Lock 00411b40 / ~Lock 005773c0 from a
-	// shared_ptr<const DataModel> copy of +0x180). The DataModel member at 00577460 has no declaration in the core
-	// DataModel.h, so the call goes through the header's INFERRED conduit func_00577460 (ECX = the DataModel pointer).
+	// shared_ptr<const DataModel> copy of +0x180).
 	void DxUserInput::postEvent(const UIEvent& event)
 	{
 		DataModel::Lock lock(dataModel);
-		reinterpret_cast<DxUserInput*>(dataModel.get())->func_00577460(event);
+		dataModel->func_00577460(event);
 	}
 
 	// 004684a0

@@ -1698,13 +1698,6 @@ struct DataModelObj
 
 #define AT(T, off) (*(T*)((char*)self + (off)))
 
-// INFERRED: tail-call thunk; loads member at this+0x2e4 into ecx and jumps to 0x5e9520 (thiscall on that member).
-
-struct Fn005a0e30Self {
-    char pad[0x2e4];
-    void* member;
-};
-
 // INFERRED: Each three-word argument is a member-function pointer.
 struct MemberPointer {
     void (*function)();

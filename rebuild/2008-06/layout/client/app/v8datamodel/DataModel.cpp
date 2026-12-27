@@ -1,147 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <G3D/Vector2.h>
 #include "Network/Player.h"
-extern "C" double __cdecl clockSeconds();
-
-struct Event
-{
-	int type;
-	int data1;
-	int data2;
-	int data3;
-	short x;
-	short y;
-};
-
-struct Context
-{
-	int value;
-};
-
-struct Input
-{
-	Event event;
-	Context* context;
-};
-
-struct Handler;
-
-struct Result
-{
-	int handled;
-	Handler* next;
-};
-
-struct Handler
-{
-	virtual Result* process(Result* result, const Input* input);
-};
-
-struct Service
-{
-	char padding[0x130];
-	Handler handler;
-};
-
-struct FinalService
-{
-	char padding[0x2e8];
-	Handler handler;
-};
-
-struct Statistics
-{
-	char padding[0x1e0];
-	double elapsed;
-};
-
-struct S
-{
-	char padding0[0x1f0];
-	Context context;
-	char padding1[8];
-	Service* service1;
-	int padding2;
-	FinalService* finalService;
-	int padding3;
-	Statistics* statistics;
-	char padding4[12];
-	Service* service2;
-	int padding5;
-	Service* service3;
-	int padding6;
-	Handler* current;
-	bool captured;
-
-	Result* processLocal(Result* result, const Input* input);
-	void processEvent(const Event* event);
-};
-
-extern G3D::Vector2 canvasSize;
-
-namespace RBX
-{
-	class ServiceProvider;
-}
-
-void S::processEvent(const Event* event)
-{
-	double started = clockSeconds();
-
-	if (event->type >= 1 && event->type <= 7)
-	{
-		canvasSize = G3D::Vector2(event->x, event->y);
-	}
-
-	Context* source = this ? &context : 0;
-	Input input;
-	input.event = *event;
-	input.context = source;
-
-	Result temporary;
-	Result* initial;
-	if (current)
-	{
-		initial = current->process(&temporary, &input);
-	}
-	else
-	{
-		temporary.handled = 0;
-		temporary.next = 0;
-		initial = &temporary;
-	}
-
-	Result result = *initial;
-
-	if (!result.handled)
-	{
-		result = *service3->handler.process(&temporary, &input);
-		if (!result.handled)
-		{
-			result = *service2->handler.process(&temporary, &input);
-			if (!result.handled)
-			{
-				result = *service1->handler.process(&temporary, &input);
-				if (!result.handled)
-					result = *processLocal(&temporary, &input);
-			}
-		}
-	}
-
-	captured = result.handled && current != (finalService ? &finalService->handler : 0);
-
-	if (!result.handled)
-		result = *finalService->handler.process(&temporary, &input);
-
-	if ((event->type >= 1 && event->type <= 7) || event->type == 10)
-		RBX::Network::Player::onLocalPlayerNotIdle(reinterpret_cast<RBX::ServiceProvider*>(this));
-
-	current = result.next;
-
-	Statistics* stats = statistics;
-	stats->elapsed += clockSeconds() - started;
-}
-
+#define RBX_PROFILING_MARK_NOINLINE // Mark 005c3f80 / ~Mark 005c42d0 are called out of line here
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "util/RunStateOwner.h"
@@ -646,24 +506,6 @@ typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string, std::
 
 using namespace RBX;
 
-// INFERRED: 005a0e30 is a thiscall tail thunk: forwards this->member (+0x2e4) as `this` of 0x5e9520.
-struct Fn005e9520Target
-{
-	void run();
-};
-
-struct Fn005a0e30Self
-{
-	char pad[0x2e4];
-	Fn005e9520Target* member;
-	void forward();
-};
-
-void Fn005a0e30Self::forward()
-{
-	member->run();
-}
-
 #include "v8datamodel/Backpack.h"
 
 #include "v8datamodel/Lighting2008.h"
@@ -745,9 +587,6 @@ template void RBX::Name::callDoDeclare<RBX::sBackpack>();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget,
     RBX::sLocalBackpackItem>::Creator::create() const;
 
-extern "C" int __fastcall fn_0045de20(void* self, int unusedEdx);
-extern "C" int __fastcall fn_005a38f0(void* self, int unusedEdx, int a1);
-
 namespace RBX
 {
 	// INFERRED: renderPass2d body follows 0057a1b0 disassembly and the 2007 analog.
@@ -810,13 +649,13 @@ namespace RBX
 			    G3D::Color4::zero(), Adorn::XALIGN_CENTER, Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
 		}
 
-		UserInputBase* input = (UserInputBase*)(((int*)fn_0045de20(this, 0))[0x130 / 4]);
+		UserInputBase* input = ServiceProvider::create<ControllerService>()->getHardwareDevice();
 		if (input)
 		{
 			if (forceArrowCursor)
 				input->setCursorId(adorn, ContentId::fromAssets("Textures\\ArrowCursor.png"));
 			else
-				fn_005a38f0(workspace.get(), 0, (int)adorn);
+				workspace->setCursor(adorn);
 			input->renderGameCursor(adorn);
 		}
 
@@ -1081,49 +920,6 @@ namespace RBX
 	}
 }
 
-// INFERRED: RBX::Workspace::update (placeholder name for 005a0e30)
-
-void RBX::Workspace::update()
-{
-	world->update();
-}
-
-#ifdef RBX_NATIVE_DATAMODEL_HTTPGET
-#include <string>
-
-namespace RBX
-{
-	// 007f3530 (initializer) / 007fd4e0 (atexit destructor): object 00974e68
-	static Reflection::BoundFuncDesc<DataModel, std::string(std::string, bool), 2> httpGetFunction(&DataModel::httpGet,
-	    "HttpGet", "url", "synchronous", false, static_cast<Reflection::FunctionDescriptor::Security>(4));
-}
-#endif
-
-// 00575060
-#ifdef RBX_NATIVE_DATAMODEL_DOHTTP
-#include "util/Http.h"
-#include <sstream>
-
-namespace RBX
-{
-	// 00575060
-	std::string DataModel::doHttpGet(std::string url)
-	{
-		std::string result;
-		Http(url.c_str()).get(result);
-		return result;
-	}
-
-	// 00575120
-	std::string DataModel::doHttpPost(std::string url, std::string data)
-	{
-		std::string result;
-		Http(url).post(std::istringstream(data), true, result);
-		return result;
-	}
-}
-#endif
-
 template class RBX::FilteredSelection<class RBX::ModelInstance>;
 template class RBX::Reflection::BoundFuncDesc<class RBX::DataModel, void __cdecl(void), 0>;
 
@@ -1146,3 +942,274 @@ namespace RBX
 }
 
 template boost::shared_ptr<RBX::DataModel> RBX::Creatable<RBX::Instance>::create<RBX::DataModel>();
+
+#include "v8datamodel/JointsService.h"
+#include "v8datamodel/MouseCommand.h"
+#include "util/Region2.h"
+#include "util/Sound.h"
+#include "v8tree/Verb.h"
+#include "v8datamodel/Tool.h"
+#include "v8datamodel/Accoutrement.h"
+
+namespace RBX
+{
+	double getRealTime();
+
+	// 00575ba0
+	void DataModel::processEvent(const UIEvent& event)
+	{
+		double started = getRealTime();
+		if (event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN && event.eventType <= UIEvent::MOUSE_IDLE)
+			GuiRoot::setCanvasSize(G3D::Vector2(event.windowSize.x, event.windowSize.y));
+
+		GuiEvent guiEvent(event, this);
+
+		GuiResponse response = guiTarget ? guiTarget->process(guiEvent) : GuiResponse::notUsed();
+		if (!response.wasUsed())
+		{
+			response = guiHooks->process(guiEvent);
+			if (!response.wasUsed())
+			{
+				response = guiRoot->process(guiEvent);
+				if (!response.wasUsed())
+				{
+					response = localBackpack->process(guiEvent);
+					if (!response.wasUsed())
+						response = processAccelerators(guiEvent);
+				}
+			}
+		}
+
+		forceArrowCursor = response.wasUsed() && guiTarget != static_cast<GuiTarget*>(workspace.get());
+
+		if (!response.wasUsed())
+			response = workspace->process(guiEvent);
+
+		if ((event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN && event.eventType <= UIEvent::MOUSE_IDLE) || event.eventType == UIEvent::KEY_DOWN)
+			Network::Player::onLocalPlayerNotIdle(this);
+
+		guiTarget = response.getTarget();
+
+		RunService* service = runService.get();
+		service->unknown0x1e0 = service->unknown0x1e0 + (getRealTime() - started);
+	}
+
+	// 00575890
+	GuiResponse DataModel::processAccelerators(const GuiEvent& event)
+	{
+		Verb* verb = NULL;
+		switch (event.eventType)
+		{
+		case UIEvent::KEY_DOWN:
+			if (event.key > '0' && event.key <= '9')
+			{
+				if (localBackpack->onKey(event.key - '0'))
+					return GuiResponse::used();
+			}
+			else
+			{
+				switch (event.key)
+				{
+				case SDLK_ESCAPE:
+					runService->setRunState(RS_PAUSED);
+					break;
+				case SDLK_BACKSPACE:
+					if (ModelInstance* character = Network::Players::findLocalCharacter(this))
+						Tool::dropAll(character);
+					break;
+				case ',':
+					verb = workspace->getVerb("CameraPanLeft");
+					break;
+				case 'o':
+					verb = workspace->getVerb("CameraZoomOut");
+					break;
+				case '.':
+					verb = workspace->getVerb("CameraPanRight");
+					break;
+				case SDLK_PAGEUP:
+					verb = workspace->getVerb("CameraTiltDown");
+					break;
+				case SDLK_PAGEDOWN:
+					verb = workspace->getVerb("CameraTiltUp");
+					break;
+				case '=':
+					if (ModelInstance* character = Network::Players::findLocalCharacter(this))
+						Hat::dropAll(character);
+					break;
+				case ']':
+					localBackpack->cycleDown();
+					break;
+				case '[':
+					localBackpack->cycleUp();
+					break;
+				case SDLK_F1:
+					if (event.mod == 0)
+						verb = getVerb("Help");
+					else
+						verb = getVerb("Stats");
+					break;
+				case 'i':
+					verb = workspace->getVerb("CameraZoomIn");
+					break;
+				}
+			}
+			break;
+		case UIEvent::MOUSE_WHEEL_FORWARD:
+			verb = workspace->getVerb("CameraZoomIn");
+			break;
+		case UIEvent::MOUSE_WHEEL_BACKWARD:
+			verb = workspace->getVerb("CameraZoomOut");
+			break;
+		}
+		if (verb && verb->isEnabled())
+		{
+			verb->doIt(this);
+			return GuiResponse::used();
+		}
+		return GuiResponse::notUsed();
+	}
+
+	extern bool distributedPhysics;
+}
+
+extern bool g_flag_00974e62; // INFERRED: draw simulation regions
+
+namespace RBX
+{
+	void DataModel::buildClientRegion(Region2& region)
+	{
+		switch (Network::Players::getGameMode(this))
+		{
+		case 3:
+		case 4:
+			region = Region2::getInfinite();
+			break;
+		case 0:
+			if (this)
+			{
+				if (Network::Players* players = find<Network::Players>())
+					players->buildClientRegion(region);
+			}
+			break;
+		case 1:
+		case 2:
+			if (Network::Player* player = Network::Players::findLocalPlayer(this))
+				player->buildClientRegion(region);
+			break;
+		}
+	}
+
+	void DataModel::step(float dt)
+	{
+		if (renderEnabled)
+		{
+			Profiling::Mark mark(*workspace->profileWorkspaceStep, true);
+			doStep(dt);
+			workspace->getCamera()->onHeartbeat();
+			localBackpack->onHeartbeat();
+		}
+	}
+
+	void DataModel::doStep(float dt)
+	{
+		int mode = Network::Players::getGameMode(this);
+		bool simulate = false;
+		switch (mode)
+		{
+		case 0:
+		case 3:
+		case 4:
+			simulate = runService->getRunState() == RS_RUNNING;
+			break;
+		case 1:
+		case 2:
+			simulate = distributedPhysics;
+			break;
+		}
+		Region2 state(Region2::getInfinite());
+		if (distributedPhysics)
+			buildClientRegion(state);
+		if (simulate)
+		{
+			{
+				Profiling::Mark mark(*workspace->profileWorkspaceStepInner, true);
+				workspace->step(dt, reinterpret_cast<int>(&state));
+			}
+			{
+				Profiling::Mark mark(*workspace->profileRunServiceStepped, true);
+				runService->raiseStepped(dt);
+			}
+		}
+		else
+		{
+			Profiling::Mark mark(*workspace->profileWorkspaceAssemble, true);
+			workspace->update();
+		}
+		{
+			Profiling::Mark mark(*workspace->profileRunServiceHeartbeat, true);
+			runService->raiseHeartbeat(dt);
+		}
+	}
+
+	void DataModel::renderPass3dAdorn(Adorn* adorn)
+	{
+		if (renderEnabled)
+		{
+			++drawId;
+			if (adorn)
+			{
+				workspace->render3dAdorn(adorn);
+				if (JointsService* joints = find<JointsService>())
+					joints->render3dAdornItems(adorn);
+				if (!forceArrowCursor)
+					workspace->peekMouseCommand()->render3dAdorn(adorn);
+				if (distributedPhysics && g_flag_00974e62)
+				{
+					Region2 region;
+					buildClientRegion(region);
+					region.render3dAdorn(adorn);
+				}
+			}
+		}
+	}
+
+	class PhysicsService;
+	template<>
+	PhysicsService* ServiceProvider::create<PhysicsService>() const;
+
+	template StarterPackService* ServiceProvider::create<StarterPackService>() const; // 004b3960
+
+	void DataModel::initializeContents(bool start)
+	{
+		workspace->setParent(this);
+		guiRoot->setParent(this);
+		guiHooks->setParent(this);
+		localBackpack = shared_from(ServiceProvider::create<LocalBackpack>());
+		starterPackService = shared_from(ServiceProvider::create<StarterPackService>());
+		runService = shared_from(ServiceProvider::create<RunService>());
+		ServiceProvider::create<Soundscape::SoundService>();
+		workspace->setDefaultMouseCommand();
+		workspace->setVerbParent(this);
+		if (start)
+			runService->start();
+		Notifier<RunService, RunTransition>::connect(runService, this);
+		ServiceProvider::create<JointsService>();
+		ServiceProvider::create<PhysicsService>();
+	}
+
+	void DataModel::func_00577460(const UIEvent& event)
+	{
+		if (renderEnabled)
+		{
+			if (event.eventType != UIEvent::NO_EVENT)
+				processEvent(event);
+			switch (runService->getRunState()) // INFERRED: switch form gives the mov/sub 1/je shape
+			{
+			case RS_RUNNING:
+				break;
+			default:
+				workspace->Notifier<Workspace, DrawChanged>::raise(DrawChanged());
+			}
+		}
+	}
+}

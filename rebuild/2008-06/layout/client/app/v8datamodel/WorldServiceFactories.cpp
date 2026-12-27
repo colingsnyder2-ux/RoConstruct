@@ -5,7 +5,6 @@
 
 namespace RBX
 {
-	extern template boost::shared_ptr<JointsService> Creatable<Instance>::create<JointsService>();
 	extern template boost::shared_ptr<PhysicsService> Creatable<Instance>::create<PhysicsService>();
 
 	template JointsService* ServiceProvider::create<JointsService>() const;

@@ -18,6 +18,9 @@
 #include "v8tree/Service.inl"
 #include <afxdisp.h>
 #include "util/Http.h"
+#include "util/UserInputBase.h"
+#include "v8datamodel/UserController.h"
+#include "v8datamodel/MouseCommand.h"
 
 namespace RBX
 {
@@ -124,63 +127,12 @@ struct BoundFunction {
     RBX::Profiling::CodeProfiler* argument;
 };
 
-// INFERRED: the temporary returned by slot 14 is 0x20 bytes (frame sub esp,0x20) yet destroyed by the plain
-// std::string dtor import: a std::string-derived class with one extra dword (a plain std::string temp is 0x1c).
-struct S32 : std::string { int x; }; // INFERRED: extra dword, evidence = frame size, byte-exact
-
-// INFERRED: all class layouts and names below are guesses derived from the disassembly offsets.
-
-struct NameSource {
-    virtual void v0() {}
-    virtual void v1() {}
-    virtual void v2() {}
-    virtual void v3() {}
-    virtual void v4() {}
-    virtual void v5() {}
-    virtual void v6() {}
-    virtual void v7() {}
-    virtual void v8() {}
-    virtual void v9() {}
-    virtual void v10() {}
-    virtual void v11() {}
-    virtual void v12() {}
-    virtual void v13() {}
-    // slot 14 (+0x38): returns a std::string by value
-    virtual S32 getName() const;
-};
-
-struct Receiver {
-    virtual void v0() {}
-    virtual void v1() {}
-    virtual void v2() {}
-    virtual void v3() {}
-    virtual void v4() {}
-    virtual void v5() {}
-    virtual void v6() {}
-    // slot 7 (+0x1c)
-    virtual void handle(int arg, const std::string& name);
-};
-
-struct ContextObj {
-    char pad[0x130];
-    Receiver* receiver; // +0x130
-};
-
-struct TargetClass {
-    char pad[0x3b0];
-    NameSource* source; // +0x3b0
-};
-
-// the callee is called with only `this` on the stack
-extern "C" ContextObj* fn_005a3330(TargetClass* self);
-
-extern "C" void __fastcall fn_005a38f0(TargetClass* self, int unusedEdx, int arg1)
+// 005a38f0
+void RBX::Workspace::setCursor(Adorn* adorn)
 {
-    ContextObj* ctx = fn_005a3330(self);
-    Receiver* r = ctx->receiver;
-    if (r) {
-        r->handle(arg1, self->source->getName());
-    }
+	UserInputBase* userInput = ServiceProvider::create<ControllerService>(this)->getHardwareDevice();
+	if (userInput)
+		userInput->setCursorId(adorn, getCurrentMouseCommand()->getCursorId());
 }
 
 // INFERRED: destroyJointsInTreeShared (name for 005a2330 chosen from the function's behavior)
@@ -480,7 +432,6 @@ HRESULT validateWorkspaceSiteZone(const wchar_t* url, DWORD zone)
 #include "humanoid/Humanoid2008.h"
 #include "v8xml/SerializerV2.h"
 #include "tool/DecalTool.h"
-#include "v8datamodel/UserController.h"
 #include "v8datamodel/Stats.h"
 
 namespace RBX
@@ -1195,4 +1146,10 @@ namespace RBX
 			return static_cast<Item*>(p);
 		}
 	}
+}
+
+// 005a0e30
+void RBX::Workspace::update()
+{
+	world->update();
 }

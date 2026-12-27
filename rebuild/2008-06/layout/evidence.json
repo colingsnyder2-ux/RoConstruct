@@ -11951,43 +11951,11 @@
   "source": "rebuild/2008-06/native-classes/HttpWinHttp.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/DataModelInitialize.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/dxinput"
-  },
-  "notes": [
-   {
-    "line": 16,
-    "text": [
-     "// v8tree/Service.h declares ServiceProvider::create<C>() const / find<C>() const / getClassIndex<C>() without bodies;",
-     "// these are the template definitions AppUnit578_2008Creators.cpp uses (create<LocalBackpack> 00578930). The",
-     "// explicit instantiation below gives this unit its own create<StarterPackService>() const body: 004b3960 (228 B,",
-     "// calls find<StarterPackService>() const 00490d70 first, then Creatable<Instance>::create<StarterPackService>",
-     "// 0048ea00), called by initializeContents at 0057aaa0. Still uncredited there: the shared reference binding",
-     "// (ogre-reference-bindings-loop8.json) maps this symbol to 00490d70, which is find<StarterPackService>() const."
-    ]
-   },
-   {
-    "line": 70,
-    "text": [
-     "// 0057a9f0"
-    ]
-   },
-   {
-    "line": 88,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/DataModelInitialize.cpp",
-   "rebuild/2008-06/native-classes/DataModelFunc00577460.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/WorldServiceFactories.cpp": {
   "source": "rebuild/2008-06/native-classes/WorldServiceFactories.cpp",
-  "build": {},
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
   "notes": [
    {
     "line": 32,
@@ -14529,25 +14497,6 @@
    "rebuild/2008-06/native-classes/AutoRecover_007f8f70.cpp",
    "rebuild/2008-06/native-classes/ScriptMouseCommandBodies2008.cpp",
    "rebuild/2008-06/native-classes/ScriptMouseCommandCtor.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/DataModelStep.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/wnd"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/wnd",
-     "// 2008-06 DataModel::step(float) 00578e50 (155 B, ret 4) and the sub-step it calls, 00578ca0 (428 B, ret 4, INFERRED name doStep).",
-     "// Uses the real DataModel/Workspace headers (scratch DataModel.h adds the two declarations)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/DataModelStep.cpp",
-   "rebuild/2008-06/native-classes/DataModelRenderPasses.cpp"
   ]
  },
  "rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/XTPCommandBars.cpp": {
@@ -18519,16 +18468,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/draw-handles"
   }
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/DataModelSettings.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "sources": [
-   "src/2008-06/00575890.cpp",
-   "rebuild/2008-06/native-classes/DataModelGetRenderSettings_00578c20.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00458610.cpp"
-  ]
  },
  "rebuild/2008-06/layout/client/network/ClientMethods.cpp": {
   "build": {
