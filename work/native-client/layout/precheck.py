@@ -3,6 +3,7 @@ missing = a name only a removed or rewritten unit defined, which a remaining uni
 winner  = an inline whose linked copy lived in a removed or rewritten unit and whose next copy has another body that is not exact;
 dup     = a plain (non-COMDAT) definition that another unit also defines;
 vtable  = a vtable whose next copy points at other functions;
+init    = a start-up initialiser (factory registration, descriptor) no unit has any more: bytes match, the class is never registered;
 inexact = a function that was exact against the shipped client and no longer is."""
 import json, re, sys
 from concurrent.futures import ThreadPoolExecutor
@@ -78,12 +79,16 @@ def main(p):
         for n in m.defs: where.setdefault(n, []).append(f)
     dup = {(n, x) for f, m in new.items() for n in plain(m) for x in where[n] if x != f} | {(n, f) for f, m in rest.items() if f not in new for n in plain(m) for x in where[n] if x in new}
     for n, f in sorted(dup): print('dup', n[:150], 'also in', f[7:]); bad += 1
+    inits = lambda m: {norm(n) for n, v, sec, sc in m.syms.values() if sec > 0 and n.startswith('??__E')}
+    left = set().union(*map(inits, rest.values()))
+    for n in sorted(set().union(*map(inits, olds)) - left): print('init', n[:150]); bad += 1
     old = {fold.on(f): fold.Coff(fold.OBJ / fold.on(f)) for f in ids.values() if (fold.OBJ / fold.on(f)).exists()}
     for f, m in new.items():
         for n in m.funcs():
             a, o = exact.LINKED.get(n, (None, ''))
             if a is None or o not in old or n not in old[o].defs or n[0] in '$_': continue
             if o != fold.on(f) and (n in rest.get(ids[o], new[f]).defs and ids[o] in rest): continue      # the untouched-order owner still defines it
+            if o != fold.on(f) and first([fold.on(x) for x in where[n]]) != fold.on(f): continue      # this copy is not the one that links
             if m.funcs()[n][0] == old[o].funcs()[n][0]: continue
             if (d := exact.diff(m, n, int(a, 16))) and not exact.diff(old[o], n, int(a, 16)): print('inexact', len(d), a, n[:120], 'in', f[7:]); bad += 1
     print('precheck:', bad, 'problems'); return bad
