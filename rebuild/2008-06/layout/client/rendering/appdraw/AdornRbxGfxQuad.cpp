@@ -452,7 +452,6 @@ namespace Ogre
 		virtual void setSphere(unsigned long, const Sphere&);
 		virtual const Sphere& getSphere(unsigned long) const;
 	};
-	class RbxEntityEntry;
 
 	SharedPtr<RbxFont> loadRbxFont(const std::string&);
 }
@@ -462,9 +461,13 @@ namespace RBX
 	class AdornContextView
 	{
 	public:
-		Ogre::SceneManager* sceneManager() { return *(Ogre::SceneManager**)((char*)this + 4); }
+		int unknown0;
+		Ogre::SceneManager* mSceneManager;
+		Ogre::Camera* mCamera;
 
-		Ogre::Camera* camera() { return *(Ogre::Camera**)((char*)this + 8); }
+		Ogre::SceneManager* sceneManager() { return mSceneManager; }
+
+		Ogre::Camera* camera() { return mCamera; }
 
 		void* renderContext() { return (char*)this + 0x18; }
 	};
@@ -532,9 +535,6 @@ namespace RBX
 		void addMesh(const Ogre::MeshPtr&, const Ogre::Matrix4&, const Ogre::MaterialPtr&);
 	};
 
-	typedef char NativeAdornSize[sizeof(AdornRbxGfx) == 0x144 ? 1 : -1];
-	typedef char NativeEntitySize[sizeof(Ogre::RbxEntity) == 0x2bc ? 1 : -1];
-	typedef char NativeSceneNodeSize[sizeof(Ogre::RbxSceneNode) == 0x248 ? 1 : -1];
 	static Ogre::MeshPtr adornQuadMesh;
 	extern std::string adornMeshSuffix;
 

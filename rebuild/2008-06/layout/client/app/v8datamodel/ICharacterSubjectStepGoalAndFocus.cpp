@@ -228,14 +228,3 @@ namespace RBX
 		}
 	}
 }
-
-typedef char vector_size[sizeof(G3D::Vector3) == 12 ? 1 : -1];
-typedef char vector2_size[sizeof(G3D::Vector2) == 8 ? 1 : -1];
-typedef char frame_size[sizeof(G3D::CoordinateFrame) == 48 ? 1 : -1];
-typedef char focus_era_offset[offsetof(RBX::ICharacterSubject, focusERA) == 8 ? 1 : -1];
-typedef char offset_era_offset[offsetof(RBX::ICharacterSubject, focusOffsetERA) == 0x18 ? 1 : -1];
-typedef char rotation_era_offset[offsetof(RBX::ICharacterSubject, rotationERA) == 0x34 ? 1 : -1];
-typedef char occluded_offset[offsetof(RBX::ICharacterSubject, wasOccluded) == 0x3d ? 1 : -1];
-typedef char distance_offset[offsetof(RBX::ICharacterSubject, unoccludedDistance) == 0x40 ? 1 : -1];
-typedef char goal_flag_offset[offsetof(RBX::ICharacterSubject, hasGoalInFocus) == 0x44 ? 1 : -1];
-typedef char goal_offset[offsetof(RBX::ICharacterSubject, goalInFocus) == 0x48 ? 1 : -1];

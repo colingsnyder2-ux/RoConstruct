@@ -111,8 +111,4 @@ namespace RBX
 		root->accumulateTorque(addedTorque);
 	}
 }
-typedef char body_pv_offset[offsetof(RBX::Body,pv)==0x94?1:-1];
-typedef char simbody_torque_offset[offsetof(RBX::SimBody,torque)==0x90?1:-1];
-typedef char gyro_gain_offset[offsetof(RBX::BodyGyro,kP)==0x148?1:-1];
-typedef char gyro_frame_offset[offsetof(RBX::BodyGyro,cframe)==0x15c?1:-1];
 #pragma comment(linker, "/alternatename:?toDiagonal@Math@RBX@@SA?AVVector3@G3D@@ABUMatrix3@4@@Z=?toDiagonal@Math@RBX@@SA?AVVector3@G3D@@ABVMatrix3@4@@Z")

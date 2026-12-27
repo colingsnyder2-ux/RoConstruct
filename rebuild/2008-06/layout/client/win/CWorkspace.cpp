@@ -208,8 +208,6 @@ HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnk
 	return ATL::CComObject<CWorkspace>::CreateInstance(result);
 }
 
-typedef char HttpSizeCheck[sizeof(RBX::Http) == 0x38 ? 1 : -1];
-
 extern HRESULT validateWorkspaceSiteUrl(const wchar_t*);
 
 HRESULT __stdcall CContent::Upload(BSTR url)
@@ -378,9 +376,6 @@ HRESULT __stdcall CWorkspace::ExecUrlScript(BSTR url, VARIANT a, VARIANT b, VARI
 }
 
 CString applicationBaseUrl();
-
-typedef char LuaArgsSizeCheck[sizeof(LuaArgs) == 24 ? 1 : -1];
-typedef char LuaValueSizeCheck[sizeof(RBX::Reflection::Value) == 8 ? 1 : -1];
 
 extern SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection*);
 

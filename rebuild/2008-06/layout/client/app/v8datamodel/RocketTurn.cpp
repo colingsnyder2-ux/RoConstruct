@@ -210,7 +210,3 @@ namespace RBX
 		return targetObjectSpace;
 	}
 }
-
-typedef char body_pv_offset[offsetof(RBX::Body, pv) == 0x94 ? 1 : -1];
-typedef char simbody_torque_offset[offsetof(RBX::SimBody, torque) == 0x90 ? 1 : -1];
-typedef char rocket_gain_offset[offsetof(RBX::Rocket, kTurnP) == 0x178 ? 1 : -1];

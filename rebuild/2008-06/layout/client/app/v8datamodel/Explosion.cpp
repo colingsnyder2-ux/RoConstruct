@@ -97,12 +97,7 @@ namespace RBX
 		adorn->explosion(
 		    G3D::Sphere(G3D::Vector3::zero(), radius), G3D::Color4(G3D::Color3::red()), G3D::Color4::clear());
 	}
-}
 
-typedef RBX::Reflection::SignalDescImpl<2, void(boost::shared_ptr<RBX::Instance>, float)>::GenericSlotAdapter F;
-
-namespace RBX
-{
 	static __forceinline Body* prim2008Body(Primitive* p)
 	{
 		return *reinterpret_cast<Body* const*>(reinterpret_cast<const char*>(p) + 0xa0);

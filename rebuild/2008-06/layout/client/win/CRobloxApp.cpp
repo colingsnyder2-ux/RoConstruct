@@ -623,9 +623,7 @@ struct PlayApp : CWinApp
 
 CRobloxDoc* PlayApp::getPlay()
 {
-	CRbxPlayDocTemplate* playTemplate =
-	    *reinterpret_cast<CRbxPlayDocTemplate**>(reinterpret_cast<char*>(m_pDocManager) + 0x24);
-	return static_cast<CRobloxDoc*>(playTemplate->getPlayDocument());
+	return static_cast<CRobloxDoc*>(static_cast<CIDEDocManager*>(m_pDocManager)->playTemplate->getPlayDocument());
 }
 
 #undef _RELEASEASSERT // 0044bff0 builds each Property without RBXASSERT(isMemberOf) (as NetworkReplicator2008StatsItem.cpp)

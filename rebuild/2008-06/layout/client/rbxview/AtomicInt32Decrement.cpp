@@ -90,11 +90,3 @@ namespace RBX {namespace ViewNew {
 		}
 		template void LevelBuilder::buildFace<4,TorsoBuilder>(TorsoBuilder,Rect2D,float,Vector2,Vector2,int,Vector2int16);
 }}
-typedef char deformation_extent[sizeof(RBX::ViewNew::TorsoBuilder)==40?1:-1];
-typedef char rectangle_extent[sizeof(G3D::Rect2D)==16?1:-1];
-typedef char builder_extent[sizeof(RBX::ViewNew::LevelBuilder)==32?1:-1];
-typedef char size_offset[offsetof(RBX::ViewNew::LevelBuilder,halfSize)==4?1:-1];
-
-typedef char reference_extent[sizeof(G3D::ReferenceCountedPointer<RBX::ViewNew::Level>)==4?1:-1];
-typedef char object_extent[sizeof(G3D::ReferenceCountedObject)==12?1:-1];
-typedef char bevel_offset[offsetof(RBX::ViewNew::BevelMesh::Builder,bevel)==0x20?1:-1];

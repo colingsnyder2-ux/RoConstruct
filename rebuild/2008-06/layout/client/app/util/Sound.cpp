@@ -996,7 +996,6 @@ namespace RBX
 
 namespace S = RBX::Soundscape;
 namespace R = RBX::Reflection;
-typedef R::PropertyDescriptor::Functionality F;
 
 StockSound::StockSound()
 {

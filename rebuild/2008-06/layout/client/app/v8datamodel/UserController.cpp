@@ -418,5 +418,3 @@ namespace RBX
 
 // 00638d40: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<void> (signal path: caller 00639b00) over the byte-identical [('ctor', 'functionN', 'fb')]
-
-typedef RBX::Reflection::SignalDescImpl<1, void(int)>::GenericSlotAdapter F;

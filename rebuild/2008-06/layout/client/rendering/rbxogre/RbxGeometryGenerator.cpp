@@ -333,11 +333,6 @@ namespace Ogre
 
 #pragma float_control(precise, on, push)
 
-namespace RBX
-{
-	struct HistoryRecord;
-}
-
 #pragma float_control(pop)
 
 #pragma float_control(except, off)

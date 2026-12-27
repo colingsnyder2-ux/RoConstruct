@@ -7,7 +7,6 @@
 
 namespace RBX
 {
-	extern const char sGlobalSettings[];
 	const char sGlobalSettings[] = "GlobalSettings"; // 0082ef38
 
 	static std::string getSettingsFileName()
