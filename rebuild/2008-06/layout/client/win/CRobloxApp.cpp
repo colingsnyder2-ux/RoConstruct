@@ -148,6 +148,8 @@ template class IObjectSafetyRobloxImpl<CWorkspace, 1>;
 #include "CBrowserDocManager.h"
 #include "util/Http.h"
 #include "AppLeaves2008/EventHandler2008.h"
+#include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "AppLeaves2008/DHTMLWindow2008.h"
 #include <direct.h>
 #include "CBrowserDoc.h"
 #include "CBrowserFrameWnd.h"
@@ -293,8 +295,6 @@ namespace RBX
 void nativeProfilerEnable(bool);                // 005c3f00
 void nativeInitializeTypes();                   // 004448f0
 void nativeInitializeCom();                     // 004495a0
-void nativeRegisterNames1();                    // 0041b8a0
-void nativeRegisterNames2();                    // 0041bb70
 void nativeRegisterNames3();                    // 0041bc40
 void nativeInitializeCallbacks();               // 0044cbb0
 void __stdcall nativeSetRegistrationMode(bool); // 0044d150
@@ -355,8 +355,8 @@ BOOL CRobloxApp::InitInstance()
 		nativeProfilerEnable(true);
 		nativeInitializeTypes();
 		static NativeClassRegistration classes;
-		nativeRegisterNames1();
-		nativeRegisterNames2();
+		DHTMLWindow::classDescriptor();
+		DHTMLWindowService::classDescriptor();
 		RBX::Network::API::init(version.c_str());
 		AfxEnableControlContainer(NULL);
 		initializeSettings();
@@ -740,9 +740,6 @@ long(__stdcall* nativeRegistrationCallback)();
 
 CString nativeCrashReportText;
 
-#pragma comment(linker, "/alternatename:?nativeRegisterNames1@@YAXXZ=?classDescriptor@?$Described@VDHTMLWindow@@$1?sDHTMLWindow@@3PADAV?$NonFactoryProduct@VInstance@RBX@@$1?sDHTMLWindow@@3PADA@RBX@@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ")
-#pragma comment(linker, "/alternatename:?nativeRegisterNames2@@YAXXZ=?classDescriptor@?$Described@VDHTMLWindowService@@$1?sDHTMLWindowService@@3PADAV?$FactoryProduct@VDHTMLWindowService@@VInstance@RBX@@$1?sDHTMLWindowService@@3PADA@RBX@@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ")
-
 CBrowserDocManager::CBrowserDocManager()
 {
 	browserTemplate = new CSingleDocTemplate(
@@ -815,7 +812,6 @@ NativeClassRegistration::NativeClassRegistration()
 	registerValueClasses();
 }
 
-#include "AppLeaves2008/DHTMLWindowService2008.h"
 #include "CRobloxDHtmlDialog.h"
 #include <exdispid.h>
 #include "CRobloxControlColorSelector.h"

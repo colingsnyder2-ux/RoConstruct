@@ -386,31 +386,13 @@ namespace RBX
 		G3D::Vector3 worldPos = body->getCoordinateFrame().pointToWorldSpace(location);
 		body->accumulateForce(worldForce, worldPos);
 	}
-}
 
-extern "C" void __fastcall fn_00658d20(void* self);
-
-namespace RBX
-{
 	// INFERRED: the 2008 layout differs from the header, so members are accessed at the raw offsets seen in the disassembly.
 	void BodyForce::computeForce(const float dt, bool throttling)
 	{
-		boost::weak_ptr<Instance>* wp = (boost::weak_ptr<Instance>*)((char*)&force - 8);
-
-		// INFERRED: Instance(+0x2c8) -> primitive, (+0x10) -> world/owner node
-		char* node = *(char**)(*(char**)((char*)wp->lock().get() + 0x2c8) + 0x10);
-
-		char* simBody = *(char**)(*(char**)(node + 0x10) + 0x2c);
-		if (simBody)
-		{
-			if (*(char*)(simBody + 8))
-				fn_00658d20(simBody);
-
-			float* acc = (float*)(simBody + 0x84);
-			acc[0] = force.x + acc[0];
-			acc[1] = force.y + acc[1];
-			acc[2] = force.z + acc[2];
-		}
+		Body* root = part.lock()->getPrimitive()->getBody()->getRoot();
+		const G3D::Vector3& worldForce = force;
+		root->accumulateForceAtBranchCofm(worldForce);
 	}
 
 	char sRocket[] = "RocketPropulsion"; // 0095c740

@@ -7,6 +7,7 @@
 #include "v8datamodel/DebugSettings.h"
 #include <fmod_errors.h>
 #include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "util/SoundIdType.h"
 #include "reflection/type.inl"
 #include "reflection/reflection.inl"
 

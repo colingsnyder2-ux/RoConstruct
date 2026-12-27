@@ -96,168 +96,45 @@ namespace RBX
 		};
 
 		template<>
-		void LevelBuilder::buildFace<NORM_X, DeformSide>(DeformSide function, G3D::Rect2D rect, const float depth,
-		    G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis, G3D::Vector2int16 divisions)
-		{
-			const G3D::Vector3 size = G3D::abs(faceToObject<NORM_X>(halfSize));
-
-			G3D::Vector2 positionStep((rect.x1() - rect.x0()) / divisions.x, (rect.y1() - rect.y0()) / divisions.y);
-			G3D::Vector2 textureStep(textureExtent.x / divisions.x, textureExtent.y / divisions.y);
-
-			unsigned int count = (divisions.x + 1) * (divisions.y + 1);
-			unsigned int* vertices = new unsigned int[count];
-
-			float x = rect.x0();
-			float u = textureOrigin.x;
-			for (int i = 0; i <= divisions.x; ++i)
-			{
-				float y = rect.y0();
-				float v = textureOrigin.y;
-				for (int j = 0; j <= divisions.y; ++j)
-				{
-					G3D::Vector3 position(x, y, depth);
-					G3D::Vector2 texCoord;
-					texCoord[1 - axis] = u;
-					texCoord[axis] = v;
-					G3D::Vector3 normal(0.0f, 0.0f, 1.0f);
-
-					function(position, normal, texCoord, size, G3D::Vector2int16(i, j));
-
-					if (textureExtent == G3D::Vector2::zero())
-						texCoord = textureOrigin;
-
-					const G3D::Vector2 tex = texCoord * 0.5f;
-					const G3D::Vector3 objectNormal = uvwToObject<NORM_X>(normal);
-					const G3D::Vector3 objectPosition = uvwToObject<NORM_X>(position);
-					vertices[(divisions.y + 1) * i + j] =
-					    RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
-
-					y += positionStep.y;
-					v += textureStep.y;
-				}
-				x += positionStep.x;
-				u += textureStep.x;
-			}
-
-			for (int i = 0; i < divisions.x; ++i)
-			{
-				for (int j = 0; j < divisions.y; ++j)
-				{
-					int k = (divisions.y + 1) * i + j;
-					int l = k + divisions.y;
-					appendQuadFromVertexIndices(vertices[k + 1], vertices[k], vertices[l + 1], vertices[l + 2]);
-				}
-			}
-
-			for (unsigned int i = 0; i < count; ++i)
-				RenderBase::Mesh::freeVertex(vertices[i]);
-
-			delete[] vertices;
-		}
-
-		template<>
-		void LevelBuilder::buildFace<NORM_Y, DeformTop>(DeformTop function, G3D::Rect2D rect, const float depth,
-		    G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis, G3D::Vector2int16 divisions)
-		{
-			const G3D::Vector3 size = G3D::abs(faceToObject<NORM_Y>(halfSize));
-
-			G3D::Vector2 positionStep((rect.x1() - rect.x0()) / divisions.x, (rect.y1() - rect.y0()) / divisions.y);
-			G3D::Vector2 textureStep(textureExtent.x / divisions.x, textureExtent.y / divisions.y);
-
-			unsigned int count = (divisions.x + 1) * (divisions.y + 1);
-			unsigned int* vertices = new unsigned int[count];
-
-			float x = rect.x0();
-			float u = textureOrigin.x;
-			for (int i = 0; i <= divisions.x; ++i)
-			{
-				float y = rect.y0();
-				float v = textureOrigin.y;
-				for (int j = 0; j <= divisions.y; ++j)
-				{
-					G3D::Vector3 position(x, y, depth);
-					G3D::Vector2 texCoord;
-					texCoord[1 - axis] = u;
-					texCoord[axis] = v;
-					G3D::Vector3 normal(0.0f, 0.0f, 1.0f);
-
-					function(position, normal, texCoord, size, G3D::Vector2int16(i, j));
-
-					if (textureExtent == G3D::Vector2::zero())
-						texCoord = textureOrigin;
-
-					const G3D::Vector2 tex = texCoord * 0.5f;
-					const G3D::Vector3 objectNormal = uvwToObject<NORM_Y>(normal);
-					const G3D::Vector3 objectPosition = uvwToObject<NORM_Y>(position);
-					vertices[(divisions.y + 1) * i + j] =
-					    RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
-
-					y += positionStep.y;
-					v += textureStep.y;
-				}
-				x += positionStep.x;
-				u += textureStep.x;
-			}
-
-			for (int i = 0; i < divisions.x; ++i)
-			{
-				for (int j = 0; j < divisions.y; ++j)
-				{
-					int k = (divisions.y + 1) * i + j;
-					int l = k + divisions.y;
-					appendQuadFromVertexIndices(vertices[k + 1], vertices[k], vertices[l + 1], vertices[l + 2]);
-				}
-			}
-
-			for (unsigned int i = 0; i < count; ++i)
-				RenderBase::Mesh::freeVertex(vertices[i]);
-
-			delete[] vertices;
-		}
-
-		template<>
-		void LevelBuilder::buildFace<NORM_Z, DeformFrontBack>(DeformFrontBack function, G3D::Rect2D rect,
+		void LevelBuilder::buildFace<NORM_Y_NEG, TorsoBuilder>(TorsoBuilder function, G3D::Rect2D rect,
 		    const float depth, G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis,
 		    G3D::Vector2int16 divisions)
 		{
-			const G3D::Vector3 size = G3D::abs(faceToObject<NORM_Z>(halfSize));
-
-			G3D::Vector2 positionStep((rect.x1() - rect.x0()) / divisions.x, (rect.y1() - rect.y0()) / divisions.y);
-			G3D::Vector2 textureStep(textureExtent.x / divisions.x, textureExtent.y / divisions.y);
-
+			const G3D::Vector3 size = G3D::abs(faceToObject<NORM_Y_NEG>(halfSize));
+			float pointX = 0.0f, uvX = 0.0f, pointY = 0.0f, uvY = 0.0f;
+			float stepX = (rect.x1() - rect.x0()) / divisions.x;
+			float stepY = (rect.y1() - rect.y0()) / divisions.y;
+			float textureStepX = textureExtent.x / divisions.x;
+			float textureStepY = textureExtent.y / divisions.y;
 			unsigned int count = (divisions.x + 1) * (divisions.y + 1);
 			unsigned int* vertices = new unsigned int[count];
 
-			float x = rect.x0();
-			float u = textureOrigin.x;
+			pointX = rect.x0();
+			uvX = textureOrigin.x;
 			for (int i = 0; i <= divisions.x; ++i)
 			{
-				float y = rect.y0();
-				float v = textureOrigin.y;
+				pointY = rect.y0();
+				uvY = textureOrigin.y;
 				for (int j = 0; j <= divisions.y; ++j)
 				{
-					G3D::Vector3 position(x, y, depth);
+					G3D::Vector3 position(pointX, pointY, depth);
 					G3D::Vector2 texCoord;
-					texCoord[1 - axis] = u;
-					texCoord[axis] = v;
+					texCoord[1 - axis] = uvX;
+					texCoord[axis] = uvY;
 					G3D::Vector3 normal(0.0f, 0.0f, 1.0f);
-
 					function(position, normal, texCoord, size, G3D::Vector2int16(i, j));
-
 					if (textureExtent == G3D::Vector2::zero())
 						texCoord = textureOrigin;
-
 					const G3D::Vector2 tex = texCoord * 0.5f;
-					const G3D::Vector3 objectNormal = uvwToObject<NORM_Z>(normal);
-					const G3D::Vector3 objectPosition = uvwToObject<NORM_Z>(position);
+					const G3D::Vector3 objectNormal = uvwToObject<NORM_Y_NEG>(normal);
+					const G3D::Vector3 objectPosition = uvwToObject<NORM_Y_NEG>(position);
 					vertices[(divisions.y + 1) * i + j] =
 					    RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
-
-					y += positionStep.y;
-					v += textureStep.y;
+					pointY += stepY;
+					uvY += textureStepY;
 				}
-				x += positionStep.x;
-				u += textureStep.x;
+				pointX += stepX;
+				uvX += textureStepX;
 			}
 
 			for (int i = 0; i < divisions.x; ++i)
@@ -272,128 +149,6 @@ namespace RBX
 
 			for (unsigned int i = 0; i < count; ++i)
 				RenderBase::Mesh::freeVertex(vertices[i]);
-
-			delete[] vertices;
-		}
-
-		template<>
-		void LevelBuilder::buildFace<NORM_X_NEG, DeformSide>(DeformSide function, G3D::Rect2D rect, const float depth,
-		    G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis, G3D::Vector2int16 divisions)
-		{
-			const G3D::Vector3 size = G3D::abs(faceToObject<NORM_X_NEG>(halfSize));
-
-			G3D::Vector2 positionStep((rect.x1() - rect.x0()) / divisions.x, (rect.y1() - rect.y0()) / divisions.y);
-			G3D::Vector2 textureStep(textureExtent.x / divisions.x, textureExtent.y / divisions.y);
-
-			unsigned int count = (divisions.x + 1) * (divisions.y + 1);
-			unsigned int* vertices = new unsigned int[count];
-
-			float x = rect.x0();
-			float u = textureOrigin.x;
-			for (int i = 0; i <= divisions.x; ++i)
-			{
-				float y = rect.y0();
-				float v = textureOrigin.y;
-				for (int j = 0; j <= divisions.y; ++j)
-				{
-					G3D::Vector3 position(x, y, depth);
-					G3D::Vector2 texCoord;
-					texCoord[1 - axis] = u;
-					texCoord[axis] = v;
-					G3D::Vector3 normal(0.0f, 0.0f, 1.0f);
-
-					function(position, normal, texCoord, size, G3D::Vector2int16(i, j));
-
-					if (textureExtent == G3D::Vector2::zero())
-						texCoord = textureOrigin;
-
-					const G3D::Vector2 tex = texCoord * 0.5f;
-					const G3D::Vector3 objectNormal = uvwToObject<NORM_X_NEG>(normal);
-					const G3D::Vector3 objectPosition = uvwToObject<NORM_X_NEG>(position);
-					vertices[(divisions.y + 1) * i + j] =
-					    RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
-
-					y += positionStep.y;
-					v += textureStep.y;
-				}
-				x += positionStep.x;
-				u += textureStep.x;
-			}
-
-			for (int i = 0; i < divisions.x; ++i)
-			{
-				for (int j = 0; j < divisions.y; ++j)
-				{
-					int k = (divisions.y + 1) * i + j;
-					int l = k + divisions.y;
-					appendQuadFromVertexIndices(vertices[k + 1], vertices[k], vertices[l + 1], vertices[l + 2]);
-				}
-			}
-
-			for (unsigned int i = 0; i < count; ++i)
-				RenderBase::Mesh::freeVertex(vertices[i]);
-
-			delete[] vertices;
-		}
-
-		template<>
-		void LevelBuilder::buildFace<NORM_Z_NEG, DeformFrontBack>(DeformFrontBack function, G3D::Rect2D rect,
-		    const float depth, G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis,
-		    G3D::Vector2int16 divisions)
-		{
-			const G3D::Vector3 size = G3D::abs(faceToObject<NORM_Z_NEG>(halfSize));
-
-			G3D::Vector2 positionStep((rect.x1() - rect.x0()) / divisions.x, (rect.y1() - rect.y0()) / divisions.y);
-			G3D::Vector2 textureStep(textureExtent.x / divisions.x, textureExtent.y / divisions.y);
-
-			unsigned int count = (divisions.x + 1) * (divisions.y + 1);
-			unsigned int* vertices = new unsigned int[count];
-
-			float x = rect.x0();
-			float u = textureOrigin.x;
-			for (int i = 0; i <= divisions.x; ++i)
-			{
-				float y = rect.y0();
-				float v = textureOrigin.y;
-				for (int j = 0; j <= divisions.y; ++j)
-				{
-					G3D::Vector3 position(x, y, depth);
-					G3D::Vector2 texCoord;
-					texCoord[1 - axis] = u;
-					texCoord[axis] = v;
-					G3D::Vector3 normal(0.0f, 0.0f, 1.0f);
-
-					function(position, normal, texCoord, size, G3D::Vector2int16(i, j));
-
-					if (textureExtent == G3D::Vector2::zero())
-						texCoord = textureOrigin;
-
-					const G3D::Vector2 tex = texCoord * 0.5f;
-					const G3D::Vector3 objectNormal = uvwToObject<NORM_Z_NEG>(normal);
-					const G3D::Vector3 objectPosition = uvwToObject<NORM_Z_NEG>(position);
-					vertices[(divisions.y + 1) * i + j] =
-					    RenderBase::Mesh::allocVertex(objectPosition, objectNormal, tex, true);
-
-					y += positionStep.y;
-					v += textureStep.y;
-				}
-				x += positionStep.x;
-				u += textureStep.x;
-			}
-
-			for (int i = 0; i < divisions.x; ++i)
-			{
-				for (int j = 0; j < divisions.y; ++j)
-				{
-					int k = (divisions.y + 1) * i + j;
-					int l = k + divisions.y;
-					appendQuadFromVertexIndices(vertices[k + 1], vertices[k], vertices[l + 1], vertices[l + 2]);
-				}
-			}
-
-			for (unsigned int i = 0; i < count; ++i)
-				RenderBase::Mesh::freeVertex(vertices[i]);
-
 			delete[] vertices;
 		}
 

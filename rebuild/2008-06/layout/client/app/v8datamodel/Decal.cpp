@@ -4,6 +4,7 @@
 #include "RenderLib/ViewBase2008.h"
 #include "RenderLib/Material2008.h"
 #include "AppUnit594_2008/TextureIdType2008.h" // Type::singleton<TextureId> = singleton<ContentId> (005978a0)
+#include "util/SoundIdType.h"
 #include "v8datamodel/Decal.h"
 #include "script/ScriptContext.h"
 #include "util/Sound.h"

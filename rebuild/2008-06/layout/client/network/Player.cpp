@@ -180,55 +180,7 @@ namespace RBX
 			return worker_thread::more;
 		}
 	}
-}
 
-#pragma comment(linker, "/alternatename:?run@Chatted_Event@@QAEHHHH@Z=_fn_00492890")
-
-// INFERRED: static initializer registering the "Chatted" event (message, recipient), then atexit destructor
-
-struct RefCount
-{
-	long unused;
-	volatile long count;
-};
-
-struct Argument
-{
-	unsigned long value1;
-	RefCount* ref1;
-	unsigned long value2;
-	RefCount* ref2;
-	unsigned long unused;
-};
-
-struct Payload
-{
-	unsigned long first;
-	unsigned long value1;
-	RefCount* ref1;
-	unsigned long value2;
-	RefCount* ref2;
-
-	__forceinline Payload(unsigned long, const Argument&);
-};
-
-__forceinline Payload::Payload(unsigned long value, const Argument& arg)
-{
-	first = value;
-	value1 = arg.value1;
-	ref1 = arg.ref1;
-	if (ref1)
-		_InterlockedIncrement(&ref1->count);
-	value2 = arg.value2;
-	ref2 = arg.ref2;
-	if (ref2)
-		_InterlockedIncrement(&ref2->count);
-}
-
-// INFERRED: G3D-style Array<Vector4> append(const T&) with aliasing guard; layout {data,size,capacity}.
-
-namespace RBX
-{
 	namespace Reflection
 	{
 		std::string RefPropertyDescriptor::getStringValue(const DescribedBase* instance) const
