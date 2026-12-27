@@ -124,13 +124,13 @@ namespace RBX
 		int field1d8;                                     // +0x1d8 INFERRED: ctor zero; the wake pass id (0064c6b0 increments it,
 		                                                  // 0064c470 compares / stores it at Clump +0x44)
 		bool externalBodyForceAdded;                      // +0x1dc INFERRED: ctor false, donor field
+	public:                                               // World 005ea920 sets the parent of all three
 		// boost::scoped_ptr as in the donor: ~SleepStage 0064b330 deletes +0x1e8 / +0x1e4 / +0x1e0 through slot 0
 		// (`push 1; call [vtbl]`), each under its own EH state (0x13 / 0x12 / 0x11), i.e. three member destructors.
 		boost::scoped_ptr<Profiling::CodeProfiler> profilingCollision;   // +0x1e0
 		boost::scoped_ptr<Profiling::CodeProfiler> profilingWake;        // +0x1e4
 		boost::scoped_ptr<Profiling::CodeProfiler> profilingSleep;       // +0x1e8
 
-	public:
 		SleepStage(IStage* upstream, World* world);       // 0064b8e0 (not built: needs the 8-vector / 7-set EH layout)
 		virtual ~SleepStage();                            // slot 0 (0064b330)
 		virtual StageType getStageType();                 // slot 1 (007359e0)
