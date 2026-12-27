@@ -73,4 +73,4 @@ extern "C" {
 #pragma comment(linker, "/alternatename:_g_registry_00972734=_g_00972734")
 #pragma comment(linker, "/alternatename:_g_registryOnce_00972744=_g_00972744")
 #pragma comment(linker, "/alternatename:_g_once_flag_0097274c=_g_0097274c")
-#pragma comment(linker, "/alternatename:_g_flag_009738a1=_g_009738a1")
+#pragma comment(linker, "/alternatename:_g_flag_009738a1=?g3dVarDirty@RenderBase@RBX@@3_NA")

@@ -409,13 +409,7 @@ namespace RBX
 			if (property.getInstance())
 				property.setValue(value);
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Network
-	{
 		void StringReceiver::deserializeString(Reflection::Property& property, RakNet::BitStream& bitStream)
 		{
 			std::string value;
@@ -428,7 +422,6 @@ namespace RBX
 				desc.setStringValue(instance, value);
 			}
 		}
-
 	}
 
 	extern GuidRegistry* guidRegistry;
@@ -472,22 +465,6 @@ namespace RBX
 }
 
 RBX::GuidRegistry::GuidRegistry() : tree(), mutex() {}
-
-// INFERRED: global at 0x96d358 caches a value read from this+0x130 on first call
-extern "C" void* g_fn_00449440_cache;
-void* g_fn_00449440_cache;
-
-struct Fn00449440Self
-{
-	char pad[0x130];
-	void* cached;
-};
-
-extern "C" void __fastcall fn_00449440(Fn00449440Self* self, int unusedEdx)
-{
-	if (!g_fn_00449440_cache)
-		g_fn_00449440_cache = self->cached;
-}
 
 template class std::_Tree<
     std::_Tmap_traits<RBX::Guid::Data, std::vector<RBX::Network::IdSerializer::WaitItem>, std::less<RBX::Guid::Data>,
@@ -803,7 +780,6 @@ template class std::reverse_iterator<std::_Vector_iterator<RBX::Network::IdSeria
     std::allocator<RBX::Network::IdSerializer::WaitItem> > >;
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 int g_value;
 
 struct S

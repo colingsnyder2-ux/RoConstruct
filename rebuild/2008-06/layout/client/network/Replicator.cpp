@@ -116,17 +116,11 @@ namespace RBX
 
 			for_eachChild(&checkDisconnect);
 		}
-	}
-}
 
 // 2008-06 native RBX::Network::Replicator::readItems 004b8970 (inactive; INFERRED name). Shape from the analog of the
 // 0 or >3 reads a full 32-bit type), dispatch (1 readInstanceDelete, 2 readInstanceNew, 3 readChangedProperty, 4 readMarker,
 // 0 ends the loop) and remember the last type in counter0 (+0x2d5c).
 
-namespace RBX
-{
-	namespace Network
-	{
 		void Replicator::readItems(RakNet::BitStream& stream)
 		{
 			Security::Impersonator impersonate(Security::Replicator);
@@ -194,13 +188,11 @@ namespace RBX
 
 	// 00566f00
 	// create<Selection> 00409620 is instantiated by its owner unit, AppUnit400_2008Creators.cpp.
-}
 
 // 004ac330: forwarding thunk generated from its proven jump target
 
 // INFERRED: sWeld is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
-namespace RBX
-{
+
 	const char sWeld[] = "Weld";
 
 	namespace Network
@@ -264,29 +256,6 @@ struct CreatableDeleter
 {
 	int flag;
 };
-
-extern "C" void __fastcall fn_00458520(void* self, int unusedEdx);
-
-extern "C" void __fastcall fn_00456f10(SharedPtrStats* self, int unusedEdx, void* p, CreatableDeleter d);
-
-// INFERRED: the target is unnamed, so it uses the fn_ convention. It returns the shared_ptr
-// through a hidden return pointer, which matches the disassembly (esi = arg, eax = esi).
-extern "C" SharedPtrStats fn_00458590()
-{
-	SharedPtrStats result;
-	CreatableDeleter deleter;
-	deleter.flag = 0;
-
-	void* mem = malloc(0x130);
-	void* obj = 0;
-	if (mem)
-	{
-		fn_00458520(mem, 0);
-		obj = mem;
-	}
-	fn_00456f10(&result, 0, obj, deleter);
-	return result;
-}
 
 // Absorbs Replicator_4.cpp (twin unit, removed).
 
@@ -720,7 +689,6 @@ namespace RBX
 				}
 			}
 		}
-
 	}
 }
 #endif
@@ -1301,13 +1269,8 @@ template std::_Vector_const_iterator<RBX::Reflection::PropertyDescriptor*,
     std::allocator<RBX::Reflection::PropertyDescriptor*> >
 RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::findDescriptor(RBX::Name const&) const;
 
-namespace RBX { class Workspace : public Instance {}; }
+namespace RBX { class Workspace : public Instance {};
 
-// ---- merged from ReplicatorOnReceive.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
-namespace RBX
-{
 	namespace Network
 	{
 		enum
@@ -1724,7 +1687,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern void G1_func_0049f200();
 
 void func_0049f200()
@@ -1734,8 +1696,6 @@ void func_0049f200()
 
 #pragma float_control(pop)
 
-// ---- merged from ReplicatorReceive.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #undef _RELEASEASSERT
 // NOT BYTE-EXACT: 2005 of 2006 bytes (target frame 0xa0 / this 0xa4; the target keeps the zero constant in ebx and the class
@@ -1745,7 +1705,6 @@ void func_0049f200()
 // addReplicationData 004b52b0, read the "removeOnClose" bit, readProperties 004b6f00, replicates (slot 16), then for a
 // non-service the parent property or, for a service / illegal instance, just the parent id; resolvePendingBindings
 // 004a9250 and the stats counters (+0x2b88 item +0x174 / +0x178).
-#include "variants/repl/util/scopedassign.h"
 
 namespace RBX
 {
@@ -1929,7 +1888,7 @@ namespace RBX
 {
 	namespace Network
 	{
-		inline 
+		inline
 
 		void Replicator::readInstanceDelete(RakNet::BitStream& stream)
 		{

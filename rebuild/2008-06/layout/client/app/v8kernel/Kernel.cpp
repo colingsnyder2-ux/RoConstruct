@@ -364,13 +364,31 @@ namespace RBX
 #endif
 
 	// INFERRED: the fourth argument convention and moveBodiesTest path are inferred from the binary;
-
 }
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 
 namespace RBX
 {
+	// 005faa20
+	int Kernel::numBodies() const
+	{
+		return kernelData->bodies.size();
+	}
+
+	// 005faa40
+	int Kernel::numPoints() const
+	{
+		return kernelData->points.size();
+	}
+
+	// 005fa620
+	int Kernel::numConnectors() const
+	{
+		return kernelData->connectors.size();
+	}
+
+	// 005faa30
 	int Kernel::numLeafBodies() const
 	{
 		return kernelData->leafBodies.size();
@@ -380,11 +398,7 @@ namespace RBX
 	{
 		return connectorSpringEnergy() + bodyKineticEnergy();
 	}
-}
 
-// ---- merged from KernelDataLifetime.cpp ----
-namespace RBX
-{
 	KernelData::KernelData() {}
 
 	inline KernelData::~KernelData() {}

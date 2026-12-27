@@ -24,7 +24,6 @@ namespace RBX
 	{
 		sing = NULL;
 	}
-
 } // namespace RBX
 
 using RBX::Reflection::EnumPropDescriptor;
@@ -441,28 +440,9 @@ template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
 
 template class RBX::Reflection::EnumPropDescriptor<class CRenderSettings, enum CRenderSettings::FrameRateManagerMode>;
 
-// ---- merged from CRenderSettings_GraphicsMode.cpp ----
 // INFERRED: field names are guesses. The 0x144/0x148 offsets come from the disassembly.
 // The descriptor at 0x0096d448 is an unknown global, so it is declared as an extern.
 extern "C" char g_0096d448[];
-
-extern "C" void __fastcall fn_00448f40(CRenderSettings* self, int unusedEdx, float value)
-{
-	float* quality = (float*)((char*)self + 0x144);
-	float* maxQuality = (float*)((char*)self + 0x148);
-
-	if (value > *maxQuality)
-		self->setMaxShadingQuality(value);
-
-	float v = std::min(*maxQuality, value);
-	v = std::max(0.0f, v);
-
-	if (*quality != v)
-	{
-		*quality = v;
-		((RBX::Instance*)self)->raisePropertyChanged(*(RBX::Reflection::PropertyDescriptor*)g_0096d448);
-	}
-}
 
 // 00448220: explicit instantiation of the class the body at 00448220 stores the vftable of (RTTI identity)
 
@@ -512,7 +492,7 @@ G3D::Vector2int16 CRenderSettings::getFullscreenSize() const
 
 CRenderSettings::AASamples CRenderSettings::aaSamples = CRenderSettings::NONE;
 G3D::Vector2int16 CRenderSettings::defaultWindowSize(800, 600);
-int CRenderSettings::aggregateSize = 40;
+CRenderSettings::GraphicsMode CRenderSettings::latchedGraphicsMode;
 
 namespace RBX
 {
@@ -550,17 +530,12 @@ DEVMODEA* findDisplayMode(DEVMODEA* volatile result, const char* deviceName, int
 	return pbest;
 }
 
-// ---- merged from CRenderSettingsSingletonState.cpp ----
 namespace RBX
 {
 	template<>
 	GlobalSettingsItem<CRenderSettings, sRenderSettings>* GlobalSettingsItem<CRenderSettings, sRenderSettings>::sing =
 	    NULL;
-}
 
-// ---- merged from EnumDescriptorsCRenderSettings.cpp ----
-namespace RBX
-{
 	namespace Reflection
 	{
 		// 00447060
@@ -639,15 +614,12 @@ namespace RBX
 			addPair(ROTATE_P, "SteppingMotor");
 			addLegacyName("Bumps", GLUE);
 		}
-
 	}
-}
 
 // Without the RenderStatsItem constructor (it needs CRobloxWnd::RenderStatsItem in CRobloxView.h) the bound-item
 // instances it uses are requested explicitly; in the pending build they are implicit instances of the constructor's
 // createBoundChildItem<G3D::Stopwatch> / <int> calls.
-namespace RBX
-{
+
 	namespace Stats
 	{
 		template class TypedStatsItem<G3D::Stopwatch>; // vtable 0081a08c, ctor 0045ecc0, update 0045ee30
@@ -671,7 +643,6 @@ template class boost::function0<int, std::allocator<boost::function_base> >;
 template class boost::shared_ptr<RBX::Stats::TypedStatsItem<G3D::Stopwatch> >;
 template class boost::shared_ptr<RBX::Stats::TypedStatsItem<int> >;
 
-// ---- merged from EnumPropDescriptorCRenderSettingsMethods.cpp ----
 template RBX::Reflection::EnumPropDescriptor<class CRenderSettings,
     enum CRenderSettings::GraphicsMode>::EnumPropDescriptor(char const*, char const*,
     CRenderSettings::GraphicsMode (CRenderSettings::*)() const,
@@ -801,46 +772,8 @@ struct PtrVector
 	int* last;   // +0x10
 };
 
-extern "C" int __fastcall fn_004c7a90(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
 // INFERRED: iterator operator+(ptrdiff_t)
-extern "C" VecIter* __fastcall fn_0064a900(VecIter* self, int unusedEdx, VecIter* ret, int n);
 // INFERRED: vector::erase(first, last)
-extern "C" void __fastcall fn_00445dc0(PtrVector* self, int unusedEdx, VecIter* ret, VecIter f, VecIter l);
-
-extern "C" void __fastcall fn_004c7d20(PtrVector* self, int unusedEdx, unsigned int newSize, int val)
-{
-	int* first = self->first;
-	int* last = self->last;
-	unsigned int size = (unsigned int)(last - first);
-
-	if (newSize > size)
-	{
-		if (first > last)
-			_invalid_parameter_noinfo();
-		fn_004c7a90(
-		    self, 0, (int)self->proxy, (int)last, (int)(newSize - (unsigned int)(self->last - self->first)), (int)&val);
-		return;
-	}
-	if (newSize < size)
-	{
-		if (first > last)
-			_invalid_parameter_noinfo();
-		void* proxy = self->proxy;
-		int* b = self->first;
-		if (b > self->last)
-			_invalid_parameter_noinfo();
-		VecIter it;
-		it.proxy = self->proxy;
-		it.ptr = b;
-		VecIter tmp;
-		VecIter* r = fn_0064a900(&it, 0, &tmp, (int)newSize);
-		VecIter lastIt;
-		lastIt.proxy = proxy;
-		lastIt.ptr = last;
-		VecIter out;
-		fn_00445dc0(self, 0, &out, *r, lastIt);
-	}
-}
 
 // INFERRED: boost::multi_index::detail::ordered_index_node_impl::restore (+ inlined link).
 struct Local_004c9930_Node;

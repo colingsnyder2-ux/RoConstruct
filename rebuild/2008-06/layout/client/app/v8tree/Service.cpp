@@ -190,7 +190,6 @@ template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<bool>::Get
 template class std::deque<boost::function<void __cdecl(void), std::allocator<void> >,
     std::allocator<boost::function<void __cdecl(void), std::allocator<void> > > >;
 
-// ---- merged from ServiceProviderMembersBoot.cpp ----
 namespace RBX
 {
 	template FlagStandService* ServiceProvider::create<FlagStandService>() const;
@@ -205,11 +204,7 @@ namespace RBX
 
 	template GeometryService* ServiceProvider::find<GeometryService>() const;
 	template Lighting* ServiceProvider::find<Lighting>() const;
-}
 
-// ---- merged from ServiceProviderSpawnCreate.cpp ----
-namespace RBX
-{
 	template<class Class>
 	Class* ServiceProvider::create(const Instance* context)
 	{
@@ -224,17 +219,9 @@ namespace RBX
 	template DebrisService* ServiceProvider::create<DebrisService>() const;                  // 005d2670
 	template DebrisService* ServiceProvider::create<DebrisService>(const Instance* context); // 005d2b30
 	template SpawnerService* ServiceProvider::create<SpawnerService>() const;                // 005d33a0
-}
 
-// ---- merged from ServiceCreateGeometryService.cpp ----
-namespace RBX
-{
 	template GeometryService* ServiceProvider::create<GeometryService>() const;
-}
 
-// ---- merged from ServiceChangeHistory.cpp ----
-namespace RBX
-{
 	extern char sChangeHistoryService[];
 
 #ifndef SERVICE_HISTORY_CREATE_ONLY
@@ -258,7 +245,6 @@ namespace RBX
 #endif
 }
 
-// ---- merged from ServiceLookups.cpp ----
 extern "C" RBX::ControllerService* __fastcall fn_0045de20(const RBX::ServiceProvider* self, int)
 {
 	return self->create<RBX::ControllerService>();
@@ -285,7 +271,6 @@ extern "C" RBX::ControllerService* fn_005a3330(const RBX::Instance* context)
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 // INFERRED: the CRT header does not declare this here, so declare it locally as an imported function.
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
@@ -296,11 +281,6 @@ namespace boost
 {
 	void call_once(void (*f)(), long& flag);
 }
-
-extern "C" int __fastcall fn_005d2530(void* self, int unusedEdx);
-extern "C" int fn_005c2e10(void* outPtr);
-extern "C" int fn_005d1d70(void);
-extern "C" void fn_005d2170(void);
 
 namespace
 {
@@ -345,35 +325,8 @@ namespace
 	};
 
 	long g_onceFlag;
-
 }
 
 // boost::detail::shared_count::operator=
 
-extern "C" RBX::Instance* __fastcall fn_005d2670(char* self, int unusedEdx)
-{
-	int r = fn_005d2530(self, 0);
-	if (r != 0)
-		return (RBX::Instance*)r;
-
-	SharedHolder h;
-	h.pn.pi_ = 0;
-	fn_005c2e10(&h);
-	RBX::Instance* inst = h.px;
-
-	boost::call_once(fn_005d2170, g_onceFlag);
-
-	unsigned idx = (unsigned)fn_005d1d70();
-	Elem* begin = *(Elem**)(self + 0x19c);
-	Elem* end = *(Elem**)(self + 0x1a0);
-	if (idx >= (unsigned)(end - begin))
-		_invalid_parameter_noinfo();
-
-	Elem* e = *(Elem**)(self + 0x19c) + idx;
-	e->px = h.px;
-	((boost::detail::shared_count*)(&e->pn))->operator=(*(const boost::detail::shared_count*)(&h.pn));
-
-	inst->setParent((RBX::Instance*)self);
-	return inst;
-}
 #pragma float_control(pop)

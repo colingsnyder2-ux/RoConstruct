@@ -692,7 +692,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // 0058a310 ?_Buynode@?$_Tree@V?$_Tmap_traits@PAVInstance@RBX@@UHistoryItem@2@U?$less@PAVInstance@RBX@@@std@@V?$allocator@: explicit template instantiation
 
 // INFERRED: no class headers were provided, so the layout is reconstructed from the disassembly offsets.
@@ -761,14 +760,6 @@ struct Fn540630Self
 	int pad[3];
 	void* radian; // +0xc
 };
-
-extern "C" void* __fastcall fn_005426f0(void* out, int unusedEdx, void* radian, void* axis);
-
-extern "C" void* __fastcall fn_00540630(Fn540630Self* self, int unusedEdx, void* out)
-{
-	fn_005426f0(out, 0, self->radian, self);
-	return out;
-}
 
 extern "C" int __fastcall fn_00540ed0(void* self, int unusedEdx, int a1);
 

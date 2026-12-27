@@ -182,7 +182,6 @@ namespace RBX
 		return shared_from(recursive ? findFirstChildByNameRecursive(findName) : findFirstChildByName(findName));
 	}
 #endif
-
 }
 
 bool RBX::Instance::isDescendentOf(RBX::Instance const* node) const
@@ -231,7 +230,6 @@ namespace RBX
 			child->raisePropertyChanged(propParent);
 		}
 	}
-
 }
 
 struct NativeSeatLayout
@@ -268,7 +266,6 @@ namespace RBX
 	    "AncestryChanged", "child");
 	Reflection::SignalDesc<Instance, void(const Reflection::PropertyDescriptor*)> Instance::event_propertyChanged(
 	    "Changed", "property");
-
 }
 
 RBX::Reflection::SignalDesc<RBX::Instance,
@@ -343,7 +340,6 @@ namespace RBX
 	{
 		InterlockedDecrement(&instanceCount);
 	}
-
 }
 
 boost::shared_ptr<RBX::Instance> RBX::Instance::createChild(const Name& className)
@@ -561,42 +557,16 @@ template RBX::Reflection::SignalDesc<RBX::Instance,
     const char*, const char*);
 
 // INFERRED: the caller pushes four stack args and pops 0x10 afterwards, so the callee is plain cdecl.
-extern "C" void __cdecl fn_005a0a30(int a1, int a2, int a3, int a4);
 
 // INFERRED: unknown global at 0x94b840 (likely a vtable); its address is stored into *b.
 extern "C" char g_0094b840[];
 
-extern "C" void __cdecl fn_005a1260(int a, int b, int c)
-{
-	if (c != 3)
-	{
-		char zero = 0;
-		fn_005a0a30(a, b, c, *(int*)&zero);
-		return;
-	}
-	*(int*)b = (int)g_0094b840;
-}
-
 // INFERRED: the supplied __fastcall declaration for fn_005a0a90 does not fit the
 // disassembly. The caller pushes 4 stack arguments and pops them itself
 // (add esp, 0x10) without setting ecx, so this is declared as plain __cdecl.
-extern "C" int __cdecl fn_005a0a90(int a1, int a2, int a3, int a4);
 
 // INFERRED: the value stored at [b] is a vtable-like data address in the original exe.
 extern "C" int g_0094b8c8[];
-
-extern "C" void __cdecl fn_005a12a0(int a, int b, int c)
-{
-	if (c != 3)
-	{
-		// The low byte is zeroed and the upper bytes of the stack slot are
-		// reused from c, then passed as the 4th argument.
-		char zero = 0;
-		fn_005a0a90(a, b, c, *(int*)&zero);
-		return;
-	}
-	*(void**)b = (void*)g_0094b8c8;
-}
 
 struct Flag
 {
@@ -609,41 +579,14 @@ extern "C" char g_0094b940[];
 // INFERRED: the call site pushes four stack args and the caller cleans up
 // (add esp, 0x10 with no ecx setup), so this is declared __cdecl even though
 // the suggested declaration says __thiscall/__fastcall.
-extern "C" int __cdecl fn_005a0af0(const void* source, void* destination, int operation, Flag flag);
-
-// INFERRED: the target is a functor-manager style routine (source, destination, operation).
-extern "C" void __cdecl fn_005a12e0(const void* source, void* destination, int operation)
-{
-	if (operation != 3)
-	{
-		Flag flag = {false};
-		fn_005a0af0(source, destination, operation, flag);
-	}
-	else
-	{
-		*static_cast<const void**>(destination) = g_0094b940;
-	}
-}
 
 // INFERRED: the disassembly pushes four stack args and the caller pops them
 // (add esp,0x10), with no ecx setup, so the callee is declared cdecl here,
 // as in the verified analog, rather than as the fastcall helper form.
-extern "C" void __cdecl fn_005a0400(int a1, int a2, int a3, int a4);
 
 // INFERRED: the value stored at 0x94ba80 is the address of an unknown global
 // (probably a vtable), so it is declared as an extern symbol.
 extern "C" char g_0094ba80[];
-
-extern "C" void __cdecl fn_005a1380(int a, int b, int c)
-{
-	if (c != 3)
-	{
-		char zero = 0;
-		fn_005a0400(a, b, c, *(int*)&zero);
-		return;
-	}
-	*(int*)b = (int)g_0094ba80;
-}
 
 // INFERRED: fn_006a0920 is operator new(size_t); the disassembly pushes only the size.
 // INFERRED: fn_0062a360 is the out-of-line holder(const ValueType&) constructor (thiscall).
@@ -666,11 +609,6 @@ struct FuncHolder
 
 #pragma comment(linker, "/alternatename:??0FuncHolder@@QAE@PBX@Z=@fn_0062a360@12")
 
-extern "C" FuncHolder* __fastcall fn_0062a3d0(FuncHolder* self, int unusedEdx)
-{
-	return new FuncHolder(self->raw + 8);
-}
-
 // INFERRED: stand-in for SignalDesc<RunService, void(float)> constructor (thiscall, 2 args)
 struct DescDummy
 {
@@ -690,12 +628,6 @@ extern "C" void fn_007f2b70()
 
 // Tail-call thunk: jmp 0x45b2b0
 // INFERRED: callee signature unknown; cdecl, no args touched by this thunk.
-extern "C" void fn_0045b2b0();
-
-extern "C" void fn_0045b820()
-{
-	fn_0045b2b0();
-}
 
 // 007bca0b code-page helper (HttpRecovery_007bca0b.cpp) called with (0, 0x900). Names INFERRED from the body.
 int __stdcall Fn007bca0bSetCodePage(int enabled, int codePage);                     // 007bca0b
@@ -736,21 +668,6 @@ struct Holder
 	CtrlBlock* block;
 };
 
-// INFERRED: unknown owner class, treated as a holder of one pointer
-extern "C" Holder* __fastcall fn_0045b830(Holder* self, int unusedEdx, void* arg)
-{
-	self->block = 0;
-	CtrlBlock* b = (CtrlBlock*)::operator new(0x14);
-	if (b)
-	{
-		b->uses = 1;
-		b->weak = 1;
-		b->ptr = arg;
-	}
-	self->block = b;
-	return self;
-}
-
 struct FakeBoundProp
 {
 	void* vtable; // 0x973d54
@@ -762,13 +679,6 @@ struct FakeBoundProp
 extern FakeBoundProp g_00973d54;
 // INFERRED: base vtable address 0x80b730
 extern char g_0080b730[];
-
-extern "C" void fn_007fc8e0(void)
-{
-	if (g_00973d54.heapMember)
-		::operator delete(g_00973d54.heapMember);
-	g_00973d54.vtable = g_0080b730;
-}
 
 // INFERRED: the header path "script/Script.h" is a guess.
 // The previous attempt used an explicit instantiation of the member template
@@ -967,10 +877,7 @@ namespace RBX
 		if (p)
 			p->onChildChanged(this, event);
 	}
-}
 
-namespace RBX
-{
 	inline CanAggregateChanged::CanAggregateChanged(const CanAggregateChanged& other) : canClump(other.canClump) {}
 
 	template void Notifier<Instance, PropertyChanged>::raise(
@@ -1000,7 +907,6 @@ template void RBX::Notifier<RBX::Instance, RBX::DescendantAdded>::raise(
     RBX::DescendantAdded, RBX::Listener<RBX::Instance, RBX::DescendantAdded>*) const;
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {

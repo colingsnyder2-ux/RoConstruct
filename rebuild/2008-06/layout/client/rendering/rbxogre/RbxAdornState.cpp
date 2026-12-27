@@ -237,7 +237,6 @@ switch(normals) {
 		    object->textureCoord(1 - (float) i / slices,
 			    (float) j / stacks);
 		}
-
 	    }
 	    object->end();
 	}
@@ -266,7 +265,6 @@ switch(normals) {
 		    object->textureCoord(1 - (float) i / slices,
 			    (float) j / stacks);
 		}
-
 	    }
 	    object->end();
 	}
@@ -293,7 +291,6 @@ zLow = j * height / stacks;
 		    object->textureCoord(1 - (float) i / slices,
 			    (float) j / stacks);
 		}
-
 	    }
 	    object->end();
 	}
@@ -832,7 +829,6 @@ switch(normals) {
 		      default:
 			break;
 		    }
-
 		}
 	    } else {
 		for (i = 0; i <= slices; i++) {
@@ -853,7 +849,6 @@ switch(normals) {
 		      default:
 			break;
 		    }
-
 		}
 	    }
 	    object->end();
@@ -899,7 +894,6 @@ switch(normals) {
 		      default:
 			break;
 		    }
-
 		}
 	    } else {
 		for (i = slices; i >= 0; i--) {
@@ -922,7 +916,6 @@ switch(normals) {
 		      default:
 			break;
 		    }
-
 		}
 	    }
 	    object->end();
@@ -1106,7 +1099,6 @@ switch(normals) {
 		    object->textureCoord(1 - (float) i / slices,
 			    1 - (float) j / stacks);
 		}
-
 	    }
 	}
 	object->end();
@@ -1151,7 +1143,6 @@ switch(normals) {
 		    object->textureCoord(1 - (float) i / slices,
 			    1 - (float) j / stacks);
 		}
-
 	    }
 	    object->end();
 	}
@@ -1194,7 +1185,6 @@ switch(normals) {
 		    object->textureCoord(1 - (float) i / slices,
 			    1 - (float) j / stacks);
 		}
-
 	    }
 	    object->end();
 	}
@@ -1207,15 +1197,8 @@ return object;
 }
 }
 
-extern "C" int fn_00687860(int a1, int a2, int a3, float a4, float a5, int a6, int a7, float a8, float a9);
-
 // INFERRED: global float read from 0x84e97c
 extern float g_float_0084e97c;
-
-extern "C" int __stdcall fn_0068b5c0(int a1, int a2, int a3, float a4, float a5, int a6, int a7)
-{
-	return fn_00687860(a1, a2, a3, a4, a5, a6, a7, 0.0f, g_float_0084e97c);
-}
 
 // INFERRED: partial draft. The disassembly was truncated, so the tail of the function is missing.
 // INFERRED: no native headers were shown, so the types are file-local stand-ins.
@@ -1232,49 +1215,10 @@ struct Vec3
 
 struct UIntArray;
 
-extern "C" Vec3* __cdecl fn_005ec220(Vec3* out, const Vec3* uvw);
-
 struct MeshOut
 {
 	UIntArray* indexArrayBase() { return 0; }
 };
-
-// INFERRED: arg layout from [ebp+8..0x1c]: uvw, extent, packed face bits, scale, mesh**, out[4]
-extern "C" void __cdecl fn_004e2040(
-    const Vec3* uvw, float extent, unsigned packed, float scale, char** mesh, unsigned* out)
-{
-	unsigned face = (packed >> 15) & 7;
-	Vec3 o;
-	fn_005ec220(&o, uvw);
-	float ax = fabsf(o.x), ay = fabsf(o.y), az = fabsf(o.z);
-	float hx = extent - az;
-	float hy = extent - ay;
-	float hz = extent - ax;
-	(void)hx;
-	(void)hy;
-	(void)hz;
-	(void)face;
-	(void)scale;
-
-	Vec3 n = {0, 0, 1};
-	Vec3 p = {0, 0, 0};
-	Vec2 uv = {0, 0};
-	unsigned v0 = RBX::RenderBase::Mesh::allocVertex(
-	    *(const G3D::Vector3*)(&p), *(const G3D::Vector3*)(&n), *(const G3D::Vector2*)(&uv), true);
-	unsigned v1 = RBX::RenderBase::Mesh::allocVertex(
-	    *(const G3D::Vector3*)(&p), *(const G3D::Vector3*)(&n), *(const G3D::Vector2*)(&uv), true);
-	unsigned v2 = RBX::RenderBase::Mesh::allocVertex(
-	    *(const G3D::Vector3*)(&p), *(const G3D::Vector3*)(&n), *(const G3D::Vector2*)(&uv), true);
-	unsigned v3 = RBX::RenderBase::Mesh::allocVertex(
-	    *(const G3D::Vector3*)(&p), *(const G3D::Vector3*)(&n), *(const G3D::Vector2*)(&uv), true);
-	((G3D::Array<unsigned int>*)((UIntArray*)(*mesh + 0xc)))
-	    ->append(*(const unsigned int*)(&v0), *(const unsigned int*)(&v1), *(const unsigned int*)(&v2),
-	        *(const unsigned int*)(&v3));
-	out[0] = v0;
-	out[1] = v1;
-	out[2] = v2;
-	out[3] = v3;
-}
 
 // INFERRED: boost multi_index ordered_index_node_impl style rotate_left
 // with compressed parent/colour word (low bit = colour).
@@ -1446,56 +1390,12 @@ struct Local_004c6980_Node
 	Local_004c6980_Node*& right() { return right_; }
 };
 
-extern "C" void fn_004c6870(Local_004c6980_Node* x, Local_004c6980_ParentRef root);
-
-extern "C" void fn_004c6980(
-    Local_004c6980_Node* x, int side, Local_004c6980_Node* position, Local_004c6980_Node* header)
-{
-	if (side == 0)
-	{
-		position->left() = x;
-		if (position == header)
-		{
-			header->parent() = x;
-			header->right() = x;
-		}
-		else if (position == header->left())
-		{
-			header->left() = x;
-		}
-	}
-	else
-	{
-		position->right() = x;
-		if (position == header->right())
-		{
-			header->right() = x;
-		}
-	}
-	x->parent() = position;
-	x->left() = 0;
-	x->right() = 0;
-	fn_004c6870(x, header->parent());
-}
-
 // INFERRED: this is std::__push_heap on 8-byte {int, float} elements, ordered by the float member.
 struct HeapPair
 {
 	int first;
 	float second;
 };
-
-extern "C" void fn_0067c640(HeapPair* heap, int hole, int top, HeapPair value)
-{
-	int parent = (hole - 1) / 2;
-	while (top < hole && heap[parent].second < value.second)
-	{
-		heap[hole] = heap[parent];
-		hole = parent;
-		parent = (hole - 1) / 2;
-	}
-	heap[hole] = value;
-}
 
 // INFERRED: 8-byte element {payload, float sort key at +4}; 3-element sorting network, cdecl.
 struct KeyedPair
@@ -1512,14 +1412,4 @@ static inline void swapPair(KeyedPair* a, KeyedPair* b)
 		*a = *b;
 		*b = t;
 	}
-}
-
-extern "C" void fn_0067c800(KeyedPair* a, KeyedPair* b, KeyedPair* c)
-{
-	if (a->key > b->key)
-		swapPair(b, a);
-	if (b->key > c->key)
-		swapPair(c, b);
-	if (a->key > b->key)
-		swapPair(b, a);
 }

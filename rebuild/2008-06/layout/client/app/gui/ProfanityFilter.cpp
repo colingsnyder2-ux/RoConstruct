@@ -130,7 +130,6 @@ extern "C" long __cdecl _InterlockedDecrement(volatile long*);
 #pragma intrinsic(_InterlockedDecrement)
 
 // INFERRED: Replicator base destructor (RBX::Network::Replicator::~Replicator at 0x4b96b0)
-extern "C" void __fastcall fn_004b96b0(void* self, int unusedEdx);
 
 struct Local_004a18c0_Control
 {
@@ -148,30 +147,3 @@ struct Local_004a18c0
 	void* object;
 	Local_004a18c0_Control* volatile control;
 };
-
-extern "C" void __fastcall fn_004a18c0(Local_004a18c0* self, int unusedEdx)
-{
-	self->words[0x0000 / 4] = ((int)&g_00823474);
-	self->words[0x0010 / 4] = ((int)&g_00823464);
-	self->words[0x0014 / 4] = ((int)&g_0082345c);
-	self->words[0x0020 / 4] = ((int)&g_00823454);
-	self->words[0x0024 / 4] = ((int)&g_00823444);
-	self->words[0x0044 / 4] = ((int)&g_00823434);
-	self->words[0x0064 / 4] = ((int)&g_00823424);
-	self->words[0x0084 / 4] = ((int)&g_00823414);
-	self->words[0x00a4 / 4] = ((int)&g_00823404);
-	self->words[0x00c4 / 4] = ((int)&g_008233f4);
-	self->words[0x2b74 / 4] = ((int)&g_008233c4);
-
-	Local_004a18c0_Control* p = self->control;
-	if (p)
-	{
-		if (_InterlockedDecrement(&p->strong) == 0)
-		{
-			p->dispose();
-			if (_InterlockedDecrement(&p->weak) == 0)
-				p->destroy();
-		}
-	}
-	fn_004b96b0(self, 0);
-}

@@ -177,14 +177,8 @@ void RBX::ViewNew::ViewRbxGfx::updateSkybox(Ogre::VisualEngine* engine)
 
 namespace RBX
 {
-	namespace ViewNew
-	{
-	}
-}
-
 // 004db7c0
-namespace RBX
-{
+
 	namespace ViewNew
 	{
 		void ViewG3D::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> descendent)
@@ -313,12 +307,8 @@ void RBX::ViewNew::ViewRbxGfx::updateLighting(Ogre::VisualEngine* engine)
 
 //////////////////////////////////////////////////////////////////////////////////////////////
 
-namespace G3D {
-
 // GImage::flipRGBAVertical and GImage::convertToRGB: duplicates; the linked definitions come from
 // the gimage.cpp unit (Unit_0050eef0.obj). Cut 12-13 (owner option a).
-
-}
 
 // 2008-06 native rows of the reflection-signal instances of Network/Replicator.cpp inside 004b0000..004bc000
 //.  here.
@@ -383,7 +373,6 @@ template class boost::any::holder<boost::function<void(bool)> >;
 template boost::any::any(const boost::function<void(bool)>&);
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {
@@ -465,11 +454,6 @@ struct ViewNewLike : RBX::ViewBase
 		fn_004db400();
 	}
 };
-
-extern "C" void __fastcall fn_004db4f0(ViewNewLike* self, int unusedEdx)
-{
-	self->~ViewNewLike();
-}
 
 template class G3D::ReferenceCountedPointer<G3D::Texture>;
 template class std::auto_ptr<G3D::TextureManager>;

@@ -132,7 +132,6 @@ bool g_flag962f64 = 0;
 bool g_flag = 0;
 bool g_flagA = 0;
 bool g_flag_00946790 = 1; // INFERRED: original .data byte at VA 0x00946790 is 0x01
-bool g_flag_00974e61 = 0;
 bool g_flag_00974e62 = 0;
 long g_flag_96c2b0 = 0;
 long g_flag_96dd70 = 0;
@@ -210,7 +209,6 @@ char registration_data = 0;
 unsigned long cachedValue = 0;
 int g_count = 0;
 unsigned char initialized = 0;
-bool buildingShadowMesh = 0;
 unsigned char flag = 0;
 float g_008163a4 = 100.0f;
 extern const float g_00819bac;
@@ -232,7 +230,6 @@ char* g_0097a4b0 = 0;
 char* g_0097a88c = 0;
 char* g_0097a91c = 0;
 char* g_0097dc3c = 0;
-float meshBevel = 0.0f;
 extern float threshold;
 double sampleInterval = 3.0; // INFERRED: original initial value at VA 0x0094f640 (fld in original 0x5a02e0)
 extern const double limit;

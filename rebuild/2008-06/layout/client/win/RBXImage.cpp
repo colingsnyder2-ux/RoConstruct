@@ -169,7 +169,6 @@ void RBXImage::UpdateBitmapInfo(DIBOrientation eOrientation)
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern "C" char g_0080b730[]; // INFERRED: unnamed global at 0x0080b730 in the original
 // INFERRED: static BoundProp<TextureId,1> destructor frees a heap pointer member
 // (global at 0x97be78), then resets a vtable pointer (global at 0x97be5c = ((int)&g_0080b730)).
@@ -190,14 +189,6 @@ static void __cdecl dtor_prop_SkyRt()
 	if (g_prop_SkyRt.heapPtr)
 		fn_006a067a(g_prop_SkyRt.heapPtr);
 	g_prop_SkyRt.vtbl = (void*)((int)&g_0080b730);
-}
-
-// INFERRED: RBX::VistaAPIs::~VistaAPIs (util/FileSystem.cpp); HMODULE handle at offset +4.
-extern "C" void __fastcall fn_005a7770(void* self, int unusedEdx)
-{
-	HMODULE hModule = *reinterpret_cast<HMODULE*>(static_cast<char*>(self) + 4);
-	if (hModule)
-		FreeLibrary(hModule);
 }
 
 struct Local_006188e0_Base
@@ -336,94 +327,11 @@ struct BinaryInputMin;
 
 extern "C" void* __cdecl jpeg_std_error(void* err);
 extern "C" void __cdecl jpeg_CreateDecompress(void* cinfo, int version, int size);
-extern "C" void __cdecl fn_0050ad20(void* cinfo, unsigned char* data, int len);
 extern "C" int __cdecl jpeg_read_header(void* cinfo, int require_image);
 extern "C" int __cdecl jpeg_start_decompress(void* cinfo);
 extern "C" unsigned __cdecl jpeg_read_scanlines(void* cinfo, unsigned char** rows, unsigned n);
 extern "C" int __cdecl jpeg_finish_decompress(void* cinfo);
 extern "C" int __cdecl jpeg_destroy_compress(int a1);
-extern "C" std::string* __fastcall fn_0050aa30(BinaryInputMin* self, int unusedEdx, std::string* out);
-extern "C" void __fastcall fn_004728b0(void* self, int unusedEdx, const std::string* a, const std::string* b);
-
-extern "C" void __fastcall fn_0050cb40(GImageMin* self, int unusedEdx, BinaryInputMin* input)
-{
-	// INFERRED: this is GImage::decodeJPEG; BinaryInput layout (length +0x34/+0x38, data +0x40) from disassembly.
-	char* in = (char*)input;
-	jpeg_decompress_struct_min cinfo;
-	char errmgr[0x80];
-	int row = 0;
-
-	self->channels = 3;
-	cinfo.err = (jpeg_decompress_struct_min::Err*)jpeg_std_error(errmgr);
-	jpeg_CreateDecompress(&cinfo, 62, 0x1b0);
-
-	unsigned hi = *(unsigned*)(in + 0x34);
-	int len = *(int*)(in + 0x38);
-	if (hi != 0)
-	{
-		throw std::exception("Cannot getCArray for a huge file");
-	}
-	fn_0050ad20(&cinfo, *(unsigned char**)(in + 0x40), len);
-	jpeg_read_header(&cinfo, 1);
-	jpeg_start_decompress(&cinfo);
-
-	self->width = cinfo.output_width;
-	self->height = cinfo.output_height;
-	self->_byte = (unsigned char*)G3D::System::malloc(cinfo.output_height * cinfo.output_width * 3);
-
-	int rowStride = cinfo.output_components * cinfo.output_height;
-	unsigned char** buffer = cinfo.mem->alloc_sarray(&cinfo, 1, rowStride, 1);
-
-	while (cinfo.output_width < cinfo.output_height)
-	{
-		switch (cinfo.output_components)
-		{
-		case 1: {
-			jpeg_read_scanlines(&cinfo, buffer, 1);
-			unsigned char* d = self->_byte + row * 3;
-			unsigned char* e = d + self->width * 3;
-			unsigned char* s = buffer[0];
-			for (; d < e; d += 3, ++s)
-			{
-				d[0] = *s;
-				d[1] = *s;
-				d[2] = *s;
-			}
-			break;
-		}
-		case 3: {
-			unsigned char* rows[1] = {self->_byte + row};
-			jpeg_read_scanlines(&cinfo, rows, 1);
-			break;
-		}
-		case 4: {
-			jpeg_read_scanlines(&cinfo, buffer, 1);
-			unsigned char* d = self->_byte + row * 3;
-			unsigned char* e = d + self->width * 3;
-			unsigned char* s = buffer[0];
-			for (; d < e; d += 3, s += 4)
-			{
-				d[0] = s[0];
-				d[1] = s[1];
-				d[2] = s[2];
-			}
-			break;
-		}
-		default: {
-			std::string msg("Unexpected number6 of channels.");
-			std::string fname;
-			fn_0050aa30(input, 0, &fname);
-			char err[0x40];
-			fn_004728b0(err, 0, &msg, &fname);
-			throw err;
-		}
-		}
-		row += rowStride;
-	}
-
-	jpeg_finish_decompress(&cinfo);
-	jpeg_destroy_compress((int)&cinfo);
-}
 
 // INFERRED: layout from the disassembly; [+4] is a 32-bit element buffer and [+8] is the row stride.
 struct Grid2D

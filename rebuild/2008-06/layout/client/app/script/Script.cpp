@@ -118,8 +118,6 @@ void Script::onServiceProvider(const ServiceProvider* oldProvider, const Service
 }
 
 // INFERRED: ContentProvider::requestContentString (00562730, exact) is not declared
-extern "C" boost::shared_ptr<const std::string>* __fastcall fn_00562730(
-    RBX::ContentProvider* self, int unusedEdx, boost::shared_ptr<const std::string>* result, const RBX::ContentId& id);
 
 CString applicationBaseUrlText;
 
@@ -147,37 +145,25 @@ namespace RBX
 		{
 			getset->setValue(instance, value.get<TextureId>());
 		}
-
 	}
-
-}
 
 // INFERRED: sub_0049a260 (placeholder name for 0049a260)
 
-namespace RBX
-{
 	boost::shared_ptr<Object> __stdcall sub_0049a260()
 	{
 		return Creatable<Instance>::create<Hole>();
 	}
 
-}
-
 // INFERRED: sub_005c0e50 (placeholder name for 005c0e50)
 
-namespace RBX
-{
 	boost::shared_ptr<Object> __stdcall sub_005c0e50()
 	{
 		return Creatable<Instance>::create<Explosion>();
 	}
-
 }
 
 // INFERRED: no class header was provided. Vtable slots are written through
 // unknown-global vtable symbols at the offsets shown in the disassembly.
-
-extern "C" void __fastcall fn_0055b7e0(void* self, int unusedEdx); // RBX::Instance::Instance()
 
 extern "C" char g_0082d3b4[];
 extern "C" char g_0082d3a8[];
@@ -189,23 +175,6 @@ extern "C" char g_0082d368[];
 extern "C" char g_0082d358[];
 extern "C" char g_0082d348[];
 extern "C" char g_0082d338[];
-
-extern "C" void* __fastcall fn_005543b0(void* self, int unusedEdx)
-{
-	fn_0055b7e0(self, 0);
-	void** p = (void**)self;
-	p[0x00 / 4] = g_0082d3b4;
-	p[0x10 / 4] = g_0082d3a8;
-	p[0x14 / 4] = g_0082d3a0;
-	p[0x20 / 4] = g_0082d398;
-	p[0x24 / 4] = g_0082d388;
-	p[0x44 / 4] = g_0082d378;
-	p[0x64 / 4] = g_0082d368;
-	p[0x84 / 4] = g_0082d358;
-	p[0xa4 / 4] = g_0082d348;
-	p[0xc4 / 4] = g_0082d338;
-	return self;
-}
 
 // removed: prop_SkyRt is initialized by its gated unit.
 
@@ -229,7 +198,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<CRenderSettings, RBX
     sRenderSettings>::Creator::create() const;
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {

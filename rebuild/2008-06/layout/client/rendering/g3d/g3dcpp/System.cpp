@@ -1,9 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
-
-
-
-
 #line 1 ".\\G3Dcpp\\System.cpp"
 /**
   @file System.cpp
@@ -56,7 +52,6 @@
 
 #elif defined(G3D_OSX)
 
-
 	#include <sstream>
 	#include <CoreServices/CoreServices.h>
 #endif
@@ -82,13 +77,11 @@
 
 namespace G3D
 {
-
 uint32 crc32(const void* byte, size_t numBytes) {
 	return Crypto::crc32(byte, numBytes);
 }
 
 std::string demoFindData(bool errorIfNotFound) {
-
 	// Directories that might contain the data
 	Array<std::string> potential;
 
@@ -667,7 +660,6 @@ void memcpySSE2(void* dst, const void* src, int nbytes) {
 	int remainingBytes = nbytes;
 
 	if (nbytes > 128) {
-
 		// Number of chunks
 		int N = nbytes / 128;
 
@@ -789,12 +781,10 @@ void System::memcpy(void* dst, const void* src, size_t numBytes) {
 
 // On x86 processors, use MMX
 void memfill(void *dst, int n32, unsigned long i) {
-
 	int originalSize = i;
 	int bytesRemaining = i;
 
 	if (i > 16) {
-
 		bytesRemaining = i % 16;
 		i -= bytesRemaining;
 				__asm {
@@ -866,7 +856,6 @@ std::string System::currentProgramFilename() {
 }
 
 void System::sleep(RealTime t) {
-
 	// Overhead of calling this function.
 	static const RealTime OVERHEAD = .000006;
 
@@ -877,7 +866,6 @@ void System::sleep(RealTime t) {
 	RealTime sleepTime = 0;
 
 	while (remainingTime > 0) {
-
 		if (remainingTime > 0.001) {
 			// Safe to use Sleep with a time... sleep for half the remaining time
 			sleepTime = max(remainingTime * .5, 0.0005);
@@ -1126,7 +1114,6 @@ private:
 		// Put the pointer back into the free list
 		tinyPool[tinyPoolSize] = ptr;
 		++tinyPoolSize;
-
 	}
 
 	void flushPool(MemBlock* pool, int& poolSize) {
@@ -1143,7 +1130,6 @@ private:
 
          */
 	void* malloc(MemBlock* pool, int& poolSize, size_t bytes) {
-
 		// OPT: find the smallest block that satisfies the request.
 
 		// See if there's something we can use in the buffer pool->
@@ -1238,7 +1224,6 @@ public:
 				System::memcpy(newPtr, ptr, tinyBufferSize);
 				tinyFree(ptr);
 				return newPtr;
-
 			}
 		} else {
 			// In one of our heaps.
@@ -1263,7 +1248,6 @@ public:
 		++totalMallocs;
 
 		if (bytes <= tinyBufferSize) {
-
 			void* ptr = tinyMalloc(bytes);
 
 			if (ptr) {
@@ -1271,13 +1255,11 @@ public:
 				unlock();
 				return ptr;
 			}
-
 		}
 
 		// Failure to allocate a tiny buffer is allowed to flow
 		// through to a small buffer
 		if (bytes <= smallBufferSize) {
-
 			void* ptr = malloc(smallPool, smallPoolSize, bytes);
 
 			if (ptr) {
@@ -1285,7 +1267,6 @@ public:
 				unlock();
 				return ptr;
 			}
-
 		} else  if (bytes <= medBufferSize) {
 			// Note that a small allocation failure does *not* fall
 			// through into a medium allocation because that would
@@ -1589,7 +1570,6 @@ static void var(TextOutput& t, const std::string& name, const int val) {
 
 void System::describeSystem(
 	std::string&        s) {
-
 	TextOutput t;
 	describeSystem(t);
 	t.commitString(s);
@@ -1597,7 +1577,6 @@ void System::describeSystem(
 
 void System::describeSystem(
 	TextOutput& t) {
-
 	t.writeSymbols("OS", "{");
 	t.writeNewline();
 	t.pushIndent();
@@ -1637,14 +1616,11 @@ void System::describeSystem(
 int System::cpuSpeedMHz() {
 	return _CPUSpeed;
 }
-
 }  // namespace
 
-// ---- merged from System_alignedFree.cpp ----
 #pragma intrinsic(_InterlockedDecrement)
 
 namespace RBX {
-
 class ServiceProvider;
 struct ServiceAdded;
 
@@ -1670,7 +1646,6 @@ class ServiceProvider
 public:
     virtual ~ServiceProvider();
 };
-
 } // namespace RBX
 
 // INFERRED: boost::detail::sp_counted_base layout (vtbl: dtor, dispose, destroy; use_count, weak_count)
@@ -1723,61 +1698,12 @@ struct DataModelObj
 
 #define AT(T, off) (*(T*)((char*)self + (off)))
 
-extern "C" void __fastcall fn_0057ad70(DataModelObj* self, int unusedEdx)
-{
-    AT(void*, 0x000) = g_008303cc;
-    AT(void*, 0x010) = g_008303c0;
-    AT(void*, 0x014) = g_008303b8;
-    AT(void*, 0x020) = g_008303b0;
-    AT(void*, 0x024) = g_008303a0;
-    AT(void*, 0x044) = g_00830390;
-    AT(void*, 0x064) = g_00830380;
-    AT(void*, 0x084) = g_00830370;
-    AT(void*, 0x0a4) = g_00830360;
-    AT(void*, 0x0c4) = g_00830350;
-    AT(void*, 0x130) = g_00830340;
-    AT(void*, 0x150) = g_00830330;
-    AT(void*, 0x170) = g_00830320;
-    AT(void*, 0x1c8) = g_00830318;
-    AT(void*, 0x1f0) = g_0083030c;
-    AT(void*, 0x1f4) = g_00830304;
-    AT(void*, 0x1f8) = g_008302f8;
-
-    // Listener<ServiceProvider,ServiceAdded> sub-object at +0x1f8: unregister from provider
-    char* provider = AT(char*, 0x20c);
-    if (provider != 0)
-    {
-        ((RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>*)(provider + 0x170))
-            ->removeListener((RBX::Listener<RBX::ServiceProvider, RBX::ServiceAdded>*)((char*)self + 0x1f8));
-    }
-
-    roc_release(AT(roc_sp_counted_base*, 0x260));
-
-    ((std::string*)((char*)self + 0x234))->~basic_string();
-
-    roc_release(AT(roc_sp_counted_base*, 0x228));
-    roc_release(AT(roc_sp_counted_base*, 0x220));
-    roc_release(AT(roc_sp_counted_base*, 0x218));
-    roc_release(AT(roc_sp_counted_base*, 0x210));
-    roc_release(AT(roc_sp_counted_base*, 0x208));
-    roc_release(AT(roc_sp_counted_base*, 0x200));
-
-    ((RBX::VerbContainer*)((char*)self + 0x1c8))->RBX::VerbContainer::~VerbContainer();
-    ((RBX::ServiceProvider*)self)->RBX::ServiceProvider::~ServiceProvider();
-}
-
 // INFERRED: tail-call thunk; loads member at this+0x2e4 into ecx and jumps to 0x5e9520 (thiscall on that member).
-extern "C" void __fastcall fn_005e9520(void* member, int unusedEdx);
 
 struct Fn005a0e30Self {
     char pad[0x2e4];
     void* member;
 };
-
-extern "C" void __fastcall fn_005a0e30(Fn005a0e30Self* self, int unusedEdx)
-{
-    fn_005e9520(self->member, 0);
-}
 
 // INFERRED: Each three-word argument is a member-function pointer.
 struct MemberPointer {
@@ -1841,7 +1767,7 @@ namespace RBX {
 }
 extern "C" int fn_00574fe0(void* self);                                    // run mode 0..4
 extern "C" RBX::RenderArrayState* fn_00577690();                           // shared state static
-extern bool g_flag_00974e61;                                               // INFERRED: debug global
+namespace RBX { extern bool distributedPhysics; }
 
 struct Fn00578ca0State {   // local copy of the shared state; copy constructor is 00496ef0 (array copy)
     void* data;
@@ -1880,14 +1806,14 @@ void Fn00578ca0Self::frame(float dt)
         break;
     case 1:
     case 2:
-        simulate = g_flag_00974e61;
+        simulate = RBX::distributedPhysics;
         break;
     }
     RBX::RenderArrayState* shared = fn_00577690();
     Fn00578ca0State state(shared);
     state.flagA = shared->flagA;
     state.flagB = shared->flagB;
-    if (g_flag_00974e61)
+    if (RBX::distributedPhysics)
         applyRenderState(&state);
     if (simulate) {
         {
@@ -1922,7 +1848,7 @@ struct IAdornSink {
 struct Fn0057a6c0JointsBucket { void renderAdorn(Adorn* a); };   // 005dd360 at JointsService+0x138
 struct Fn0057a6c0Joints { char pad[0x138]; Fn0057a6c0JointsBucket bucket; };
 struct Fn0057a6c0Finder { Fn0057a6c0Joints* findJoints(); };      // 004b34c0 ServiceProvider::find<JointsService>
-extern bool g_flag_00974e61;   // INFERRED: debug globals
+namespace RBX { extern bool distributedPhysics; }
 extern bool g_flag_00974e62;
 
 struct Fn0057a6c0Array {   // INFERRED: G3D-array-like local freed by its dtor
@@ -1966,7 +1892,7 @@ void Fn0057a6c0Self::renderAdorn(Adorn* adorn)
                 joints->bucket.renderAdorn(adorn);
             if (!flag230)
                 owner->second->render(adorn);
-            if (g_flag_00974e61 && g_flag_00974e62) {
+            if (RBX::distributedPhysics && g_flag_00974e62) {
                 Fn0057a6c0Array arr;
                 collect(&arr);
                 arr.consume(adorn);
@@ -1992,10 +1918,7 @@ extern "C" bool __fastcall fn_00575820(fn_00575820_Self* self, int unusedEdx)
     return self->inner->state == 1;
 }
 
-// ---- merged from System_free.cpp ----
-// =============================================================================
 // AutoRecover_004d8f10.cpp
-// =============================================================================
 // RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
 //   Project : https://github.com/colingsnyder2-ux/RoConstruct
 //   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
@@ -2009,7 +1932,6 @@ extern "C" bool __fastcall fn_00575820(fn_00575820_Self* self, int unusedEdx)
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 // Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
 // rebuild/2008-06/layout/evidence.json.
-// =============================================================================
 
 extern "C" char g_00826c0c[];   // INFERRED: unnamed global at 0x00826c0c in the original
 
@@ -2055,7 +1977,6 @@ extern "C" void __fastcall fn_004d8f10(Local_004d8f10Table* self, int unusedEdx)
 	self->size = 0;
 }
 
-// ---- merged from System_malloc.cpp ----
 extern "C" int __fastcall fn_004e7810(void* self, int unusedEdx, int a1);
 extern "C" int __fastcall fn_004e87c0(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7);
 extern "C" int __fastcall fn_004d7dc0(void* self, int unusedEdx);
@@ -2146,7 +2067,6 @@ void Tbl::set(const unsigned* key, const Arr& value) {
     ++size;
 }
 
-// ---- merged from System_alignedMalloc.cpp ----
 struct TreeNode {
     TreeNode* left;
     TreeNode* parent;
@@ -2223,7 +2143,6 @@ typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,bool
 template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);
 template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);
 
-// ---- merged from System_init.cpp ----
 // INFERRED: G3D::System statics (G3D 6.09 System.cpp), file-local stand-ins
 static bool g_initialized;
 static char g_version[0x100];
@@ -2235,65 +2154,6 @@ static int g_cpuExt;
 static char g_cpuArch[0x100];
 static char g_osVersion[0x100];
 static int g_one;
-
-extern "C" void fn_00507990();   // G3D::initTime
-extern "C" void fn_00507840();   // G3D::getStandardProcessorExtensions
-
-extern "C" void fn_00508110()
-{
-    if (g_initialized) return;
-    g_initialized = true;
-    sprintf(g_version, "G3D %d.%02d", 6, 9);
-
-    int info[4] = {0, 0, 0, 0};
-    // INFERRED: original used __asm pushfd/cpuid; intrinsic used (no inline asm allowed here)
-    __cpuid(info, 0);
-    g_one = 1;
-    g_rdtsc = info[0] != 0;
-
-    if (g_rdtsc) {
-        g_cpuIdVendor[0] = info[1];
-        g_cpuIdVendor[1] = info[3];
-        g_cpuIdVendor[2] = info[2];
-        g_cpuFamily = info[0] & 0xffff;
-        __cpuid(info, 0x80000000);
-        g_cpuExt = info[0];
-        if (info[1] == 0x68747541)
-            strcpy(g_cpuArch, "AMD Processor");
-        else if (info[1] == 0x69727943)
-            strcpy(g_cpuArch, "Cyrix Processor");
-        else if (info[1] == 0x756e6547)
-            strcpy(g_cpuArch, "Intel Processor");
-        else
-            strcpy(g_cpuArch, "Unknown Processor Vendor");
-    }
-
-    SYSTEM_INFO si;
-    GetSystemInfo(&si);
-    const char* arch;
-    switch (si.wProcessorArchitecture) {
-    case 0: arch = "Intel"; break;
-    case 1: arch = "MIPS"; break;
-    case 2: arch = "Alpha"; break;
-    case 3: arch = "Power PC"; break;
-    default: arch = "Unknown"; break;
-    }
-    double n = (double)si.dwNumberOfProcessors;
-    sprintf(g_cpuArch, "%d x %d-bit %s processor", si.dwNumberOfProcessors,
-            (int)(log(n) / log(2.0) + 0.5), arch);
-
-    OSVERSIONINFOA vi;
-    vi.dwOSVersionInfoSize = sizeof(vi);
-    if (GetVersionExA(&vi))
-        sprintf(g_osVersion, "Windows %d.%d build %d Platform %d %s",
-                vi.dwMajorVersion, vi.dwMinorVersion, vi.dwBuildNumber,
-                vi.dwPlatformId, vi.szCSDVersion);
-    else
-        strcpy(g_osVersion, "Windows");
-
-    fn_00507990();
-    fn_00507840();
-}
 
 // INFERRED: object layout; only the FILE* at +4 is used by this function.
 struct LogFile {

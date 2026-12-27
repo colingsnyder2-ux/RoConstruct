@@ -510,24 +510,17 @@ namespace RBX
 	{
 		setFrontendActivationState(frontendActivationState + ((frontendActivationState + 1) % 2) + 1);
 	}
-}
 
 // 005fdbc0
 
-namespace RBX
-{
 	void Tool::onEvent_AddedBackend(boost::shared_ptr<Instance> instance)
 	{
 		if (instance.get() != this)
 			rebuildBackendState();
 	}
 
-}
-
 // 005fed60
 
-namespace RBX
-{
 	void Tool::upTo_InCharacter()
 	{
 		characterChildAdded =
@@ -536,12 +529,8 @@ namespace RBX
 		    Instance::event_childRemoved.connect(getParent(), boost::bind(&Tool::onEvent_RemovedBackend, this, _1), 10);
 	}
 
-}
-
 // 005feed0
 
-namespace RBX
-{
 	void Tool::upTo_HasTorso()
 	{
 		Humanoid* humanoid = Humanoid::modelIsCharacter(getParent());
@@ -653,44 +642,6 @@ struct Owner
 	Range8* range;
 };
 
-extern "C" DstType* __fastcall fn_005fdf00(Owner* self, int unusedEdx)
-{
-	if (!self->range)
-		return 0;
-
-	Range8* r = self->range;
-	Elem8* endPtr = r->last;
-	if (r->first > endPtr)
-		_invalid_parameter_noinfo();
-	Range8* endCont = r->cont;
-
-	r = self->range;
-	Elem8* cur = r->first;
-	if (cur > r->last)
-		_invalid_parameter_noinfo();
-	Range8* curCont = r->cont;
-
-	for (;;)
-	{
-		if (!curCont || curCont != endCont)
-			_invalid_parameter_noinfo();
-		if (cur == endPtr)
-			return 0;
-		if (!curCont)
-			_invalid_parameter_noinfo();
-		if (!(cur < curCont->last))
-			_invalid_parameter_noinfo();
-		DstType* d = dynamic_cast<DstType*>(cur->ptr);
-		if (d)
-			return d;
-		if (!curCont)
-			_invalid_parameter_noinfo();
-		if (!(cur < curCont->last))
-			_invalid_parameter_noinfo();
-		++cur;
-	}
-}
-
 template void RBX::Name::callDoDeclare<RBX::sTool>();
 
 #undef _RELEASEASSERT
@@ -718,10 +669,7 @@ namespace RBX
 	{
 		return Name::declare<sToolMouseCommand>();
 	}
-}
 
-namespace RBX
-{
 template<class Tool, class Base> void TToolVerb<Tool, Base>::doIt(IDataState*)
 {
     if (isChecked()) this->dataModel->getWorkspace()->setNullMouseCommand();
@@ -878,28 +826,17 @@ struct PartArg
 	PartInstance* part;
 };
 
-extern "C" SharedPartPtr* fn_00618a40(SharedPartPtr* ret, PartInstance* p) throw(...);
-
 namespace RBX
 {
 	extern void fn_00642fc0();
-}
 
-namespace RBX
-{
 	void Tool::sub_005fd3d0()
 	{
 		fn_00642fc0();
 	}
-}
 
-namespace RBX
-{
 	void LocalBackpack::cycleUp() {}
-}
 
-namespace RBX
-{
 	void LocalBackpack::cycleDown() {}
 }
 
@@ -909,14 +846,6 @@ extern "C" long _InterlockedDecrement(long volatile*);
 // INFERRED: minimal local boost::shared_ptr layout; real headers not shown.
 
 // INFERRED: callees may throw, so the temp gets an EH frame (extern "C" is nothrow under /EHsc otherwise).
-
-extern "C" void __fastcall fn_005fbff0(PartHolder* self, int unusedEdx, PartArg* arg)
-{
-	SharedPartPtr tmp;
-	SharedPartPtr* r = fn_00618a40(&tmp, arg->part);
-	self->part = r->px;
-	((boost::detail::shared_count*)(&self->partCount))->operator=(*(const boost::detail::shared_count*)(&r->pn));
-}
 
 namespace RBX
 {
@@ -1014,11 +943,9 @@ namespace RBX
 			}
 		} while ((int)desiredState != (int)backendToolState);
 	}
-
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 struct Item
 {
 	void consume(void* product);

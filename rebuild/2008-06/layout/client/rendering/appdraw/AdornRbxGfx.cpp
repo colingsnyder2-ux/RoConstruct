@@ -460,7 +460,6 @@ namespace RBX
 	                                             "\t}\n"
 	                                             "}\n";
 	static Ogre::MaterialPtr explosionMaterial;
-
 }
 
 namespace Ogre
@@ -475,10 +474,6 @@ static std::string adornQuadSuffix("q0adorn"); // 0097da68 INFERRED name/content
 
 namespace RBX
 {
-	namespace
-	{
-	}
-
 	void AdornRbxGfx::box(const G3D::AABox& box, const G3D::Color4& solidColor, const G3D::Color4& wireColor)
 	{
 		IndexBox indexBox(G3D::Vector3(-1.0f, -1.0f, -1.0f), G3D::Vector3(1.0f, 1.0f, 1.0f));
@@ -540,7 +535,6 @@ namespace RBX
 		Ogre::Matrix4 combined = transform.concatenate(local);
 		addMesh(mesh, combined, solidMaterial);
 	}
-
 }
 
 template class std::_Tree<std::_Tmap_traits<std::string, Ogre::MeshPtr, std::less<std::string>,
@@ -761,7 +755,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: no Ogre header is visible, so the types are declared opaquely here.
 namespace Ogre
 {
@@ -773,8 +766,6 @@ namespace Ogre
 // INFERRED: the callee is Ogre::Quaternion::Quaternion(const Radian&, const Vector3&),
 // a __thiscall constructor that returns nothing the target uses. It is declared with the
 // fn_<addr> C-linkage convention.
-extern "C" void __fastcall fn_005426f0(
-    Ogre::Quaternion* self, int unusedEdx, const Ogre::Radian& angle, const Ogre::Vector3& axis);
 
 // INFERRED: the layout of the object is a guess. The Radian is taken as the object itself
 // (its address is passed). A pointer to a Vector3 sits at offset 0x10, and the code pushes
@@ -784,12 +775,6 @@ struct AxisAngleHolder
 	char pad[0x10];
 	const Ogre::Vector3* axis;
 };
-
-extern "C" Ogre::Quaternion* __fastcall fn_00540660(AxisAngleHolder* self, int unusedEdx, Ogre::Quaternion* out)
-{
-	fn_005426f0(out, 0, *reinterpret_cast<const Ogre::Radian*>(self), *self->axis);
-	return out;
-}
 
 // INFERRED: the callee at 0x5428f0 carries the same mangled name as the target, so
 // it cannot be declared as a second SortedVertex constructor. It is declared here

@@ -272,11 +272,6 @@ struct Local_005d5690 : Local_005d5690_Base
 	__forceinline ~Local_005d5690() {}
 };
 
-extern "C" void __fastcall fn_005d5690(Local_005d5690* self, int unusedEdx)
-{
-	self->~Local_005d5690();
-}
-
 template void RBX::Name::callDoDeclare<RBX::sShirtGraphic>();
 template void RBX::Name::callDoDeclare<RBX::sClothing>();
 template void RBX::Name::callDoDeclare<RBX::sSkin>();
@@ -358,7 +353,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Shirt, RBX::Clo
     const;
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace PlayerNativeMaterial
 {
@@ -375,7 +369,6 @@ namespace PlayerNativeMaterial
 		Cache::Cache() {}
 
 		Cache* cache;
-
 	}
 }
 

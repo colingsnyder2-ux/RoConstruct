@@ -255,7 +255,6 @@ namespace RBX
 	//   then Instance::~Instance (0055a540).
 	// INFERRED: no explicit statements are needed in the body; the members' destructors do the work.
 	PVInstance::~PVInstance() {}
-
 }
 
 // INFERRED: the vendor g3d-6.09 code was built with /fp:fast; the pragma below approximates it.
@@ -297,14 +296,6 @@ namespace
 
 		AABB(const Vector3& l, const Vector3& h) : lo(l), hi(h) {}
 	};
-
-}
-
-// INFERRED: a static AABB built from two Vector3::zero() corners (24 bytes at 0x975550).
-extern "C" const AABB* fn_00583860()
-{
-	static const AABB b(Vector3::zero(), Vector3::zero());
-	return &b;
 }
 
 #pragma float_control(pop)

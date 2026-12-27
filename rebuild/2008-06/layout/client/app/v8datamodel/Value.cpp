@@ -171,21 +171,16 @@ ObjectValue::ObjectValue()
     std::string name("Value");
     Instance::setName(name);
 }
-}
 
-namespace RBX { namespace Reflection {
+ namespace Reflection {
 template float& Value::genericConvert<float>();
-}}
 
-namespace RBX { namespace Reflection {
 template bool Value::get<bool>() const;
 template float Value::get<float>() const;
 template int Value::get<int>() const;
 template Soundscape::SoundId Value::get<Soundscape::SoundId>() const;
-}}
+}
 
-namespace RBX
-{
 	template const Name& Name::declare<sScriptContext>();
 	template ScriptContext* ServiceProvider::create<ScriptContext>() const;
 	template boost::shared_ptr<Object> FactoryProduct<ScriptContext, Instance, sScriptContext>::Creator::create() const;
@@ -252,11 +247,7 @@ namespace RBX
 			}
 			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<MeshId>().tag.name.c_str()));
 		}
-	}
-}
 
-namespace RBX {
-namespace Reflection {
 namespace Metadata {
 RBX::Reflection::Metadata::Class* Reflection::lookup(const RBX::Reflection::ClassDescriptor& descriptor, bool flag) const
 {
@@ -267,8 +258,6 @@ RBX::Reflection::Metadata::Class* Reflection::lookup(const RBX::Reflection::Clas
 }
 }
 }
-
-extern void __cdecl valueToVariant(RBX::Reflection::Value*, VARIANT*);
 
 SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection* values) {
     ATL::CComSafeArray<VARIANT> array;
@@ -356,23 +345,6 @@ struct SlotResult {
     char ac;
 };
 
-extern "C" void* __stdcall fn_005875e0(void* desc);
-extern "C" int __fastcall fn_004d81c0(void* self, int unusedEdx, SlotResult* out, int* a2, int a3, int a4);
-
-// INFERRED: arg1 is a hidden return struct, arg2 a signal desc pointer; ecx is unused.
-extern "C" SlotResult* __fastcall fn_004d8390(void* self, int unusedEdx, SlotResult* out, void* desc, int a3, int a4)
-{
-    if (desc) {
-        void* sig = fn_005875e0(desc);
-        fn_004d81c0((char*)sig + 0x10, 0, out, &a4, a3, 0);
-        return out;
-    }
-    out->a4 = 0;
-    out->a8 = 0;
-    out->ac = 0;
-    return out;
-}
-
 // 00563f60
 
 template double & __cdecl boost::any_cast<double &>(boost::any & operand);
@@ -398,7 +370,6 @@ G3D::Color3 Value::get<G3D::Color3>() const
 	Value copy(*this);
 	return copy.convert<G3D::Color3>();
 }
-
 }
 }
 
@@ -418,7 +389,6 @@ RBX::ViewNew::PartChunk::~PartChunk()
 template RBX::Reflection::Value::Value(const float&);
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {
@@ -429,7 +399,6 @@ namespace RBX
 #pragma float_control(pop)
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {
@@ -443,7 +412,6 @@ namespace RBX
 #pragma float_control(pop)
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {

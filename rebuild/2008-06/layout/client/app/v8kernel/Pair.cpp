@@ -209,11 +209,6 @@ struct fn_0054112_Obj
 	void* first;
 };
 
-extern "C" bool __fastcall fn_00541120(fn_0054112_Obj* self, int unusedEdx)
-{
-	return self->first == 0;
-}
-
 // INFERRED: no class header was provided, so this minimal ConvexHull2 template
 // is declared locally to produce the right mangled name. The members of
 // SortedVertex are guesses, and the body forwards to fn_00544500 and returns
@@ -274,7 +269,6 @@ namespace Wml
 			virtual ~Triangle();
 		};
 	};
-
 } // namespace Wml
 
 namespace G3D
@@ -286,14 +280,6 @@ namespace G3D
 // member at offset 0xc, then runs the base/cleanup helper fn_00540370 on the object.
 // The original SEH frame (try level 0 then -1) comes from the member's unwind registration.
 // This file does not reproduce that frame.
-
-extern "C" void __fastcall fn_005411e0(void* self, int unusedEdx)
-{
-	reinterpret_cast<Wml::ConvexHull3<float>::Triangle*>(static_cast<char*>(self) + 0xc)
-	    ->Wml::ConvexHull3<float>::Triangle::~Triangle(); // 00540e20 ??1Triangle@?$ConvexHull3@M@Wml@@UAE@XZ
-	reinterpret_cast<G3D::ReferenceCountedPointer<G3D::VertexAndPixelShader>*>((char*)self + 8)
-	    ->~ReferenceCountedPointer(); // 00540370 -> zeroPointer at this+8 (AutoRecover_00540370.cpp)
-}
 
 // INFERRED: cache lookup of a material by tint, with a weak-pointer map under GuidRegistryMutex.
 // Signature guessed from the disassembly (ret 16: out pointer plus Color3 passed by value in 3 dwords).
@@ -411,58 +397,8 @@ struct Iter8
 	int b;
 };
 
-extern "C" Iter8* __fastcall fn_005409b0(void* self, int unusedEdx, Iter8* out)
-{
-	new (out) Ogre::Quaternion(
-	    *reinterpret_cast<Ogre::Radian*>(*(void**)((char*)self + 0x18)), *reinterpret_cast<Ogre::Vector3*>(self));
-	return out;
-}
-
-extern "C" int __fastcall fn_00542fe0(void* self, int unusedEdx, Iter8* ret, int a2, int a3, int a4, int a5);
-
-// INFERRED: the disassembly shows "add esp,4" after these two, so they are cdecl.
-// _Tree node accessors: _Left field address (+0, body AutoRecover_0054c630.cpp),
-// _Parent (+4, Coll3_0054c640.cpp), _Right (+8, AutoRecover_00541da0.cpp).
-extern "C" inline int fn_0054c630(int node)
-{
-	return node;
-}
-
-extern "C" inline int fn_0054c640(int node)
-{
-	return node + 4;
-}
-
 extern "C" int fn_00541da0(int node);
 typedef std::_Tree_nod<std::_Tset_traits<int, std::less<int>, std::allocator<int>, false> > SetIntNode;
-
-extern "C" void __fastcall fn_00541ca0(void* self, int unusedEdx)
-{
-	char* p = (char*)self;
-	Iter8 tmpEnd;
-	Iter8 tmpBegin;
-	Iter8 tmpRet;
-
-	Iter8 endIt = *fn_005409b0(self, 0, &tmpEnd);
-	reinterpret_cast<Iter8&>(tmpBegin) = reinterpret_cast<Iter8&>(
-	    reinterpret_cast<std::_Tree<std::_Tset_traits<int, std::less<int>, std::allocator<int>, false> >*>(self)
-	        ->begin());
-	Iter8 beginIt = tmpBegin; // 0054f140
-
-	fn_00542fe0(self, 0, &tmpRet, beginIt.a, beginIt.b, endIt.a, endIt.b);
-
-	reinterpret_cast<std::allocator<SetIntNode*>*>(p + 0x10)->destroy(
-	    reinterpret_cast<SetIntNode**>(fn_0054c630(*(int*)(p + 0x18)))); // 0054f900
-	reinterpret_cast<std::allocator<SetIntNode*>*>(p + 0x10)->destroy(
-	    reinterpret_cast<SetIntNode**>(fn_0054c640(*(int*)(p + 0x18)))); // 0054f900
-	reinterpret_cast<std::allocator<SetIntNode*>*>(p + 0x10)->destroy(
-	    reinterpret_cast<SetIntNode**>(fn_00541da0(*(int*)(p + 0x18)))); // 0054f900
-	reinterpret_cast<std::allocator<SetIntNode>*>(p + 0xc)->deallocate(
-	    reinterpret_cast<SetIntNode*>(*(int*)(p + 0x18)), 1); // 00543610
-
-	*(int*)(p + 0x18) = 0;
-	*(int*)(p + 0x1c) = 0;
-}
 
 // INFERRED: std::set<int> node pool-like container; fields +0xc begin, +0x10 size, +0x14 end, node size 0x28
 struct Holder
@@ -475,29 +411,6 @@ struct Holder
 	int* end;
 	void clear();
 };
-
-extern "C" int __fastcall fn_005442f0(void* self, int unusedEdx, int a1, int a2);
-
-extern "C" void __fastcall fn_00542500(Holder* self, int unusedEdx)
-{
-	if (self->first)
-	{
-		fn_005442f0(self, 0, (int)self->first, (int)self->last);
-		reinterpret_cast<std::allocator<SetIntNode>*>((char*)self + 8)
-		    ->deallocate(reinterpret_cast<SetIntNode*>(self->first),
-		        ((int)self->end - (int)self->first) / 0x28); // 00543610
-	}
-	self->first = 0;
-	self->last = 0;
-	self->end = 0;
-}
-
-// INFERRED: object holds a std::set<int> at offset 8; the target is its (non-inlined) destructor wrapper.
-extern "C" void __fastcall fn_005404d0(char* self, int unusedEdx)
-{
-	reinterpret_cast<std::_Tree<std::_Tset_traits<int, std::less<int>, std::allocator<int>, false> >*>(self + 8)
-	    ->std::_Tree<std::_Tset_traits<int, std::less<int>, std::allocator<int>, false> >::~_Tree(); // 00540dc0
-}
 
 // INFERRED: no class header was available. The layout is a guess from the disassembly:
 // two bytes, a float at +4, and a G3D::ReferenceCountedPointer<Texture> at +8.
@@ -514,23 +427,10 @@ struct TextureSlot
 	TexturePtrOpaque tex;
 };
 
-// INFERRED: this is a copy constructor of an unnamed class, so it takes the
-// source object by pointer and returns the destination.
-extern "C" TextureSlot* __fastcall fn_005429e0(TextureSlot* self, int unusedEdx, const TextureSlot* other)
-{
-	self->b0 = other->b0;
-	self->b1 = other->b1;
-	self->f = other->f;
-	new (&self->tex) G3D::ReferenceCountedPointer<G3D::Texture>(
-	    *reinterpret_cast<const G3D::ReferenceCountedPointer<G3D::Texture>*>(&other->tex)); // 004f0820
-	return self;
-}
-
 // INFERRED: this is the std::_Tree iterator increment (_Inc) with a checked-iterator
 // validity test in front. The node accessors are helpers (_Isnil, _Right, _Min, _Parent).
 
 // The call goes through an import-table slot, so declare it dllimport.
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
 struct TreeIter
 {
@@ -546,61 +446,15 @@ extern "C" inline char __fastcall fn_00402410(void* self, int unusedEdx)
 }
 
 // _Isnil(node): field-address accessor at +0x15 (bodies AutoRecover_00541d90.cpp, Coll3_00541d90.cpp).
-extern "C" int fn_00541d90(int node);
 extern "C" int fn_00541da0(int a1);
-
-// INFERRED: walks _Left links until _Isnil(left) is set; returns the node (body
-extern "C" int fn_00545510(int node)
-{
-	for (;;)
-	{
-		int left = *(int*)fn_0054c630(node);
-		if (*(char*)fn_00541d90(left) != 0)
-			return node;
-		node = left;
-	}
-}
 
 // INFERRED: the call site pushes one arg and the caller cleans up (cdecl), despite the
 // thiscall guess in the hint.
 extern "C" int fn_0054c640(int a1);
 
-extern "C" void __fastcall fn_005445d0(TreeIter* self, int unusedEdx)
-{
-	if (!fn_00402410(self, 0))
-		_invalid_parameter_noinfo();
-
-	if (*(char*)fn_00541d90(self->_Ptr) != 0)
-	{
-		_invalid_parameter_noinfo();
-		return;
-	}
-
-	int right = *(int*)fn_00541da0(self->_Ptr);
-	if (*(char*)fn_00541d90(right) == 0)
-	{
-		self->_Ptr = fn_00545510(*(int*)fn_00541da0(self->_Ptr));
-		return;
-	}
-
-	int node;
-	for (;;)
-	{
-		node = *(int*)fn_0054c640(self->_Ptr);
-		if (*(char*)fn_00541d90(node) != 0)
-			break;
-		if (self->_Ptr != *(int*)fn_00541da0(node))
-			break;
-		self->_Ptr = node;
-	}
-	self->_Ptr = node;
-}
-
 // INFERRED: std::set<int> _Buyheadnode-style init; only the code up to the jmp at 0x54562a is shown.
 // INFERRED: allocators sit at this+0xc (node alloc) and this+0x10 (pointer alloc).
-extern "C" int fn_0054c630(int node);
 extern "C" int fn_0054c640(int node);
-extern "C" int fn_00541da0(int node);
 
 struct SetImpl
 {
@@ -609,32 +463,6 @@ struct SetImpl
 	char pad2[3];
 	char ptrAlloc; // +0x10
 };
-
-extern "C" void __fastcall fn_00545550(SetImpl* self, int unusedEdx)
-{
-	int node = (int)reinterpret_cast<std::allocator<SetIntNode>*>(&self->nodeAlloc)->allocate(1); // 00550e10
-	int count = 0;
-	int nullPtr = 0;
-
-	int left = fn_0054c630(node);
-	reinterpret_cast<std::allocator<SetIntNode*>*>(&self->ptrAlloc)
-	    ->construct(reinterpret_cast<SetIntNode**>(left),
-	        reinterpret_cast<SetIntNode*>(nullPtr)); // 00550e30
-	++count;
-
-	int nullPtr2 = 0;
-	int parent = fn_0054c640(node);
-	reinterpret_cast<std::allocator<SetIntNode*>*>(&self->ptrAlloc)
-	    ->construct(reinterpret_cast<SetIntNode**>(parent),
-	        reinterpret_cast<SetIntNode*>(nullPtr2)); // 00550e30
-	++count;
-
-	int nullPtr3 = 0;
-	int right = fn_00541da0(node);
-	reinterpret_cast<std::allocator<SetIntNode*>*>(&self->ptrAlloc)
-	    ->construct(reinterpret_cast<SetIntNode**>(right),
-	        reinterpret_cast<SetIntNode*>(nullPtr3)); // 00550e30
-}
 
 // INFERRED: std::vector<Vertex>::operator[] with checked-iterator debug-less assert (_invalid_parameter_noinfo); element size 0x28, begin pointer at +0xc.
 struct ClipVertex
@@ -657,16 +485,6 @@ struct ClipVertexVector
 extern "C" void __stdcall _invalid_parameter_noinfo_stub(void);
 extern "C" void(__cdecl* __imp__invalid_parameter_noinfo)(void);
 
-extern "C" ClipVertex* __fastcall fn_00546290(ClipVertexVector* self, int unusedEdx, unsigned index)
-{
-	if (!(index < reinterpret_cast<std::vector<Wml::ConvexClipper<double>::Vertex>*>(self)->size()))
-		__imp__invalid_parameter_noinfo();
-	while (0)
-	{
-	}
-	return &self->first[index];
-}
-
 // INFERRED: iterator type is an 8-byte POD; element type is a node holding a deque-like
 // container at +0xc and an index at +0x24.
 struct Fn552a60Iter
@@ -674,9 +492,6 @@ struct Fn552a60Iter
 	int a;
 	int b;
 };
-
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-extern "C" char __fastcall fn_00402410(void* self, int unusedEdx);
 
 // INFERRED: container getter - returns first dword of pointee or 0 (body AutoRecover_00402400.cpp).
 extern "C" int __fastcall fn_00402400(int** self, int unusedEdx)
@@ -774,12 +589,6 @@ extern "C" int __fastcall fn_005529b0(void* self, int unusedEdx, int arg)
 	return (int)result;
 }
 
-// INFERRED: vector empty() - _Myfirst (+0xc) == _Mylast (+0x10).
-extern "C" inline unsigned char __fastcall fn_00552fd0(void* self, int unusedEdx)
-{
-	return *(void**)((char*)self + 0xc) == *(void**)((char*)self + 0x10);
-}
-
 // INFERRED: std::vector<T>::pop_back with a 4-byte element ([this+0x10] is _Mylast,
 struct PodVec4_552ec0
 {
@@ -789,17 +598,6 @@ struct PodVec4_552ec0
 	int pad3;
 	char* last;
 };
-
-extern "C" void __fastcall fn_00552ec0(PodVec4_552ec0* self, int unusedEdx)
-{
-	if (!fn_00552fd0(self, 0))
-	{
-		reinterpret_cast<FaceVec552ec0*>(self)->destroyRange(
-		    reinterpret_cast<Wml::ConvexClipper<float>::Face*>(self->last - 4),
-		    reinterpret_cast<Wml::ConvexClipper<float>::Face*>(self->last)); // 005467b0
-		self->last = self->last - 4;
-	}
-}
 
 struct Node5528e0
 {
@@ -869,68 +667,6 @@ namespace Wml
 	};
 }
 
-extern "C" int __fastcall fn_00552a60(char* self, int unusedEdx)
-{
-	int total = 0;
-	Fn552a60Iter it;
-	Fn552a60Iter endIt;
-
-	Ogre::Quaternion* q1 = new (&it) Ogre::Quaternion(*reinterpret_cast<Ogre::Radian*>(*(void**)(self + 8 + 0xc)),
-	    *reinterpret_cast<Ogre::Vector3*>(self + 8)); // 00540630
-	(void)q1;
-	for (;;)
-	{
-		Ogre::Vector3* axisPtr = (Ogre::Vector3*)*reinterpret_cast<void**>((char*)(self + 8) + 0x10);
-		Ogre::Quaternion* q2 =
-		    new (&endIt) Ogre::Quaternion(*reinterpret_cast<Ogre::Radian*>(self + 8), *axisPtr); // 00540660
-		(void)q2;
-		int e = (int)&endIt;
-		if (!(unsigned char)fn_00540f20(&it, 0, e))
-			break;
-		reinterpret_cast<Wml::ConvexHull3<float>::Triangle*>(&it)
-		    ->Wml::ConvexHull3<float>::Triangle::~Triangle(); // 005462c0 ??1Triangle@?$ConvexHull3@M@Wml@@UAE@XZ
-		*(int*)((char*)fn_00541180(&it, 0) + 0x24) = 0;
-		fn_00541160(&it, 0);
-	}
-
-	Fn552a60Iter it2;
-	Fn552a60Iter endIt2;
-	Ogre::Quaternion* q3 = new (&it2) Ogre::Quaternion(*reinterpret_cast<Ogre::Radian*>(*(void**)(self + 8 + 0xc)),
-	    *reinterpret_cast<Ogre::Vector3*>(self + 8)); // 00540630
-	(void)q3;
-	for (;;)
-	{
-		Ogre::Vector3* axisPtr2 = (Ogre::Vector3*)*reinterpret_cast<void**>((char*)(self + 8) + 0x10);
-		Ogre::Quaternion* q4 =
-		    new (&endIt2) Ogre::Quaternion(*reinterpret_cast<Ogre::Radian*>(self + 8), *axisPtr2); // 00540660
-		(void)q4;
-		int e = (int)&endIt2;
-		if (!(unsigned char)fn_00540f20(&it2, 0, e))
-			break;
-		char* node = fn_00541180(&it2, 0);
-		while (*(unsigned*)(node + 0x24) < reinterpret_cast<Ogre::ConvexBody*>(node + 0xc)->getPolygonCount())
-		{
-			int* slot = (int*)fn_00552e60(node + 0xc, 0, *(int*)(node + 0x24));
-			int other = *slot;
-			char* found = (char*)fn_005529b0(self, 0, other);
-			if (found != node)
-			{
-				int* last = (int*)&reinterpret_cast<std::deque<Wml::EMesh::Edge>*>(node + 0xc)->back(); // 00552e90
-				int* dst = (int*)fn_00552e60(node + 0xc, 0, *(int*)(node + 0x24));
-				*dst = *last;
-				fn_00552ec0((PodVec4_552ec0*)(node + 0xc), 0);
-				total += fn_005528e0(self, 0, other, (int)found);
-			}
-			else
-			{
-				*(int*)(node + 0x24) += 1;
-			}
-		}
-		fn_00541160(&it2, 0);
-	}
-	return total;
-}
-
 // INFERRED: Recovery blocked: the supplied analog has no source statements,
 // and the native headers lack the target template's class definition.
 
@@ -947,24 +683,6 @@ struct RCPointerLocal
 {
 	RCObjectLocal* m_p;
 };
-
-extern "C" void __fastcall fn_00542580(RCPointerLocal* self, int unusedEdx)
-{
-	if (self->m_p != 0)
-	{
-		if (reinterpret_cast<G3D::AtomicInt32*>(&self->m_p->refCount)->decrement() == 0)
-		{ // 0045ad80
-			reinterpret_cast<G3D::ReferenceCountedObject*>(self->m_p)
-			    ->ReferenceCountedObject_zeroWeakPointers(); // 0045ad90
-			RCObjectLocal* obj = self->m_p;
-			if (obj != 0)
-			{
-				obj->deletingDtor(1);
-			}
-		}
-		self->m_p = 0;
-	}
-}
 
 // INFERRED: the target is a free cdecl function that takes two checked vector
 // iterators and a third value by value, and returns an iterator by value

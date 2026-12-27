@@ -64,18 +64,3 @@ struct TargetType : public InstanceBase
 
 // thiscall helper at 0x452b40, declared per the fixed convention.
 // INFERRED: the return type is a pointer-sized value.
-extern "C" void* __fastcall fn_00452b40(TargetType* self, int unusedEdx);
-
-// Walks up the parent chain and calls fn_00452b40 on the first ancestor
-// that is a TargetType (tail call). Returns null if none is found.
-extern "C" void* fn_00656640(InstanceBase* node)
-{
-	while (node)
-	{
-		TargetType* t = dynamic_cast<TargetType*>(node);
-		if (t)
-			return fn_00452b40(t, 0);
-		node = node->parent;
-	}
-	return 0;
-}

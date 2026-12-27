@@ -165,11 +165,6 @@ void CRobloxReportView::onMarshaledEvent(const RBX::Instance*, RBX::ChildRemoved
 	}
 }
 
-namespace RBX
-{
-	class RunService;
-}
-
 #define _CRT_SECURE_NO_DEPRECATE
 
 CString f(bool includeDate)
@@ -271,16 +266,9 @@ CString CRobloxReportView::CStatsItemRecord::CValueItem::GetCaption(CXTPReportCo
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 // INFERRED: RBX::ServiceProvider::newIndex() is a static member (SAIXZ, no this), so a plain cdecl extern stands in for it.
 
-// INFERRED: function-local static initialized once with ServiceProvider::newIndex()
-extern "C" unsigned int fn_00455ea0()
-{
-	static unsigned int value = (unsigned int)RBX::ServiceProvider::newIndex();
-	return value;
-}
 #pragma float_control(pop)
 
 void setActiveDocument(bool active, CRobloxDoc* document);

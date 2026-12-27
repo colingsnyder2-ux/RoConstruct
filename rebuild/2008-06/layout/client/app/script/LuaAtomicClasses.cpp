@@ -777,10 +777,6 @@ int CoordinateFrameBridge::on_index(const G3D::CoordinateFrame& object, const ch
 // 0061ca00
 namespace RBX
 {
-	namespace Lua
-	{
-	}
-
 	static Reflection::BoundFuncDesc<Instance, boost::shared_ptr<Instance>(std::string, bool), 2> func_findFirstChild(
 	    &Instance::findFirstChildByName2, "FindFirstChild", "name", "recursive", false,
 	    static_cast<Reflection::FunctionDescriptor::Security>(0));
@@ -920,7 +916,6 @@ template<> void Bridge<T, true>::on_newindex(T& object, const char* name, lua_St
 			}
 			throw std::runtime_error(G3D::format("%s is not a valid EnumItem", name));
 		}
-
 }}
 
 using namespace RBX::Soundscape;
@@ -1397,7 +1392,6 @@ namespace RBX
 				throw std::bad_cast();
 			typed->setValue(getInstance(), value);
 		}
-
 	}
 
 	namespace Lua
@@ -1515,7 +1509,6 @@ int ObjectBridge::callMemberFunction(lua_State* L)
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {
@@ -1585,13 +1578,6 @@ void Enums::declareAllEnums(lua_State* L)
 	lua_pushstring(L, "Enum");
 	push(L, &allEnumDescriptors);
 	lua_settable(L, LUA_GLOBALSINDEX);
-}
-
-namespace RBX
-{
-	namespace Lua
-	{
-	}
 }
 
 template<>
@@ -1839,12 +1825,6 @@ void SignalBridge::on_newindex(boost::shared_ptr<Reflection::SignalInstance>& ob
 // The specialization above is of a member lua/LuaBridge.h defines inside the class body, which MSVC emits only when
 // referenced (it is treated as inline): the __newindex wrapper that calls it (ScriptContext unit) is instantiated here
 // so that 0061f220 is emitted. The wrapper instance itself is not a row.
-namespace RBX
-{
-	namespace Lua
-	{
-	}
-}
 
 static size_t pushArgs(lua_State* L, const Arguments& arguments)
 {
@@ -2127,38 +2107,10 @@ struct TreeSelf;
 struct TreeOut;
 
 // INFERRED: types opaque; names from callee conventions in the disassembly.
-extern "C" void* __fastcall fn_00543580(TreeSelf* self, int unusedEdx, TreeSelf* arg1, int arg2);
-extern "C" void __fastcall fn_0054e320(TreeOut* self, int unusedEdx, void* arg1);
-
-extern "C" TreeOut* __fastcall fn_00541c70(TreeSelf* self, int unusedEdx, TreeOut* out, int key)
-{
-	fn_0054e320(out, 0, fn_00543580(self, 0, self, key));
-	return out;
-}
-
-// INFERRED: takes one int argument and returns it plus 0x15 (cdecl)
-extern "C" int fn_00541d90(int value)
-{
-	return value + 0x15;
-}
-
-// INFERRED: returns arg + 8 (cdecl, pointer-offset accessor); argument type unknown.
-extern "C" char* fn_00541da0(char* self)
-{
-	return self + 8;
-}
 
 // INFERRED: the call site pushes one argument and cleans it with "add esp, 4",
 // so the callee behaves as a cdecl function taking one argument. This differs
 // from the 3-stack-arg __thiscall declaration given in the prompt.
-extern "C" int fn_0054c640(void* a1);
-
-extern "C" int __fastcall fn_005423f0(void* self, int unusedEdx)
-{
-	// INFERRED: the field at +0x18 is a pointer; its real type is unknown.
-	void* field = *(void**)((char*)self + 0x18);
-	return fn_0054c640(field);
-}
 
 // INFERRED: the CRT header did not declare this, so declare it as a dllimport (the call goes through an IAT slot).
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
@@ -2193,26 +2145,6 @@ extern "C" FnIter_00542930* __fastcall fn_00542930(FnIter_00542930* self, int un
 	}
 	self->ptr += 0x28;
 	return self;
-}
-
-// INFERRED: the function takes one int-sized argument and returns it plus 0x1d (cdecl).
-extern "C" int fn_00542e00(int value)
-{
-	return value + 0x1d;
-}
-
-// INFERRED: takes a pointer argument and returns it offset by 0x14 bytes (cdecl).
-extern "C" char* fn_00543630(char* base)
-{
-	return base + 0x14;
-}
-
-// INFERRED: the target takes one pointer argument and returns the address
-// of the member at offset 0xc. The real types are unknown, so it is typed
-// as a byte pointer.
-extern "C" char* fn_00543640(char* self)
-{
-	return self + 0xc;
 }
 
 template class RBX::Lua::Bridge<boost::signals::connection, true>;

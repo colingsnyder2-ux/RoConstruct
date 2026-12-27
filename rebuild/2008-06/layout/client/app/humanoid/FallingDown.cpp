@@ -25,13 +25,3 @@ struct Obj666da0
 	const void* table0;
 	const void* table1;
 };
-
-extern "C" Obj666da0* __fastcall fn_00666da0(Obj666da0* self, int unusedEdx, unsigned int flags)
-{
-	self->table0 = g_0084cce0;
-	self->table1 = g_0084ccd8;
-	((RBX::HUMAN::HumanoidState*)self)->RBX::HUMAN::HumanoidState::~HumanoidState();
-	if (flags & 1)
-		::operator delete(self);
-	return self;
-}

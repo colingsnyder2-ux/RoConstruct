@@ -119,9 +119,7 @@ namespace RBX
 		Lua::lua_pushfunction(f.thread(), f);
 		resume(f.thread(), pushArguments, readResults);
 	}
-
 }
-
 
 #include "lobject.h"
 #include "LuaBridge2008/LuaArguments2008.h"
@@ -147,8 +145,6 @@ void ScriptContext::addScript(Script* script)
 			startScript(shared_from(script));
 	}
 }
-
-using namespace RBX;
 
 void ScriptContext::startScript(boost::shared_ptr<Script> script)
 {
@@ -241,7 +237,6 @@ namespace RBX
 		    L, shared_from(ServiceProvider::create<Stats::StatsService>(instance)));
 		return 1;
 	}
-
 }
 
 struct S;
@@ -251,7 +246,6 @@ int __cdecl invoke(S* s, int x)
 	return (*reinterpret_cast<int(__cdecl**)(int)>(s))(x);
 }
 
-using namespace RBX;
 using namespace RBX::Lua;
 using namespace RBX::Reflection;
 using namespace RBX::Soundscape;
@@ -581,28 +575,8 @@ template boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > 
     boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > > >() const;
 
 // INFERRED: the body at 0x49eef0 only runs the Network::Peer base constructor and stores vtable
-extern "C" void __fastcall fn_004b4640(void* self); // RBX::Network::Peer::Peer()
 
 struct Local_0049eef0;
-
-extern "C" Local_0049eef0* __fastcall fn_0049eef0(Local_0049eef0* self, int unusedEdx)
-{
-	char* p = (char*)self;
-	fn_004b4640(self);
-	*(void**)(p + 0x00) = (void*)0x822e44;
-	*(void**)(p + 0x10) = (void*)0x822e38;
-	*(void**)(p + 0x14) = (void*)0x822e30;
-	*(void**)(p + 0x20) = (void*)0x822e28;
-	*(void**)(p + 0x24) = (void*)0x822e18;
-	*(void**)(p + 0x44) = (void*)0x822e08;
-	*(void**)(p + 0x64) = (void*)0x822df8;
-	*(void**)(p + 0x84) = (void*)0x822de8;
-	*(void**)(p + 0xa4) = (void*)0x822dd8;
-	*(void**)(p + 0xc4) = (void*)0x822dc8;
-	*(void**)(p + 0x130) = (void*)0x822d98;
-	*(void**)(p + 0x134) = (void*)0x822d8c;
-	return self;
-}
 
 namespace RBX
 {
@@ -642,7 +616,6 @@ namespace RBX
 {
 	template boost::shared_ptr<Reflection::Metadata::Classes> __cdecl Creatable<Instance>::create<
 	    Reflection::Metadata::Classes>();
-
 }
 
 typedef boost::shared_ptr<RBX::RunService> SA;
@@ -662,16 +635,9 @@ namespace RBX
 		return boost::shared_ptr<Reflection::Metadata::Properties>(new Reflection::Metadata::Properties(), Deleter());
 	}
 
-}
-
-using namespace RBX;
-
-namespace RBX
-{
 	namespace Lua
 	{
 		const char* safe_lua_tostring(lua_State* thread, int index);
-
 	}
 
 	int ScriptContext::loadfile(lua_State* thread)
@@ -755,8 +721,6 @@ template class boost::_bi::bind_t<void, void(__cdecl*)(boost::shared_ptr<void>, 
 template class RBX::Lua::Bridge<RBX::BrickColor, true>;
 template bool RBX::Lua::Bridge<RBX::BrickColor, true>::getValue<RBX::Reflection::Value>(
     lua_State*, size_t, RBX::Reflection::Value&);
-
-using namespace RBX;
 
 void ScriptContext::sandboxThread(lua_State* thread)
 {
@@ -1194,7 +1158,6 @@ void ScriptContext::openState()
 	}
 }
 
-// ---- merged from GetVersion.cpp ----
 namespace RBX
 {
 	int getVersion(lua_State* L)
@@ -1203,9 +1166,6 @@ namespace RBX
 		return 1;
 	}
 }
-
-// ---- merged from ScriptContextMethods.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 void RBX::ScriptContext::onChangedScriptEnabled(const Reflection::PropertyDescriptor&)
 {
@@ -1218,10 +1178,6 @@ boost::shared_ptr<RBX::Instance> sub_004236d0(const boost::shared_ptr<RBX::Insta
 {
 	return boost::dynamic_pointer_cast<RBX::Script>(source);
 }
-
-
-
-using namespace RBX;
 
 namespace RBX
 {

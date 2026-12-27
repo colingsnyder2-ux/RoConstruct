@@ -73,13 +73,6 @@ struct Material
 	}
 };
 
-extern "C" Material* __fastcall fn_004f0920(Material* self, int unusedEdx, void* context)
-{
-	// INFERRED: explicit constructor call (MSVC extension) reproduces the in-place ctor body.
-	self->Material::Material(context);
-	return self;
-}
-
 extern "C" char g_00975f68[];
 
 // INFERRED: class layout unknown; value at +0x16c, tail-calls fn_0040db00 with property ptr 0x975f68.
@@ -89,17 +82,6 @@ struct Local_00598710
 	float value;
 };
 
-extern "C" void __fastcall fn_0040db00(Local_00598710* self, int unusedEdx, const void* property);
-
-extern "C" void __fastcall fn_00598710(Local_00598710* self, int unusedEdx, float v)
-{
-	if (v != self->value && v > 0.0f)
-	{
-		self->value = v;
-		fn_0040db00(self, unusedEdx, (const void*)(unsigned)g_00975f68);
-	}
-}
-
 extern "C" char g_00975f4c[];
 
 struct Local_00598750
@@ -108,15 +90,6 @@ struct Local_00598750
 	float value;
 	void changed(const void*); // INFERRED: (unsigned)g_0040db00 is a __thiscall member (tail call, no edx setup)
 };
-
-extern "C" void __fastcall fn_00598750(Local_00598750* self, int unusedEdx, float v)
-{
-	if (v != self->value && v > 0.0f)
-	{
-		self->value = v;
-		self->changed(reinterpret_cast<const void*>(g_00975f4c));
-	}
-}
 
 // INFERRED: global at 0x976038 holds a pointer to a declared Name; string literal at 0x94a240
 extern const char g_0094a240[];

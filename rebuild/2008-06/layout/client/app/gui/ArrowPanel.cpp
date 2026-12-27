@@ -101,23 +101,3 @@ struct LazyValue8
 	int adjustor;    // +0x14
 	int vbtableOff;  // +0x18
 };
-
-extern "C" Value8* __fastcall fn_00656c30(LazyValue8* self, int unusedEdx, Value8* out)
-{
-	if (self->dirty)
-	{
-		char* owner = self->owner;
-		// INFERRED: vbptr stored at owner+0x134
-		char* vbptr = *(char**)(owner + 0x134);
-		int vbDelta = *(int*)(vbptr + self->vbtableOff);
-		void* thisPtr = owner + 0x134 + (vbDelta + self->adjustor);
-		Value8 tmp;
-		Value8* r = self->getter(thisPtr, &tmp);
-		self->cached.a = r->a;
-		self->cached.b = r->b;
-		self->dirty = false;
-	}
-	out->a = self->cached.a;
-	out->b = self->cached.b;
-	return out;
-}

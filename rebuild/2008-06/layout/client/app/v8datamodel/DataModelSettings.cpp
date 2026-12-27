@@ -183,11 +183,6 @@ namespace boost
 	void call_once(void (*f)(), long& flag);
 }
 
-extern "C" int __fastcall fn_00457b60(void* self, int unusedEdx);
-extern "C" int fn_00458590(void* outPtr);
-extern "C" int fn_00455ea0(void);
-extern "C" void fn_00456400(void);
-
 namespace
 {
 	struct CountBase
@@ -231,34 +226,6 @@ namespace
 	};
 
 	long g_onceFlag;
-
 }
 
 // boost::detail::shared_count::operator=
-
-extern "C" RBX::Instance* __fastcall fn_00458610(char* self, int unusedEdx)
-{
-	int r = fn_00457b60(self, 0);
-	if (r != 0)
-		return (RBX::Instance*)r;
-
-	SharedHolder h;
-	h.pn.pi_ = 0;
-	fn_00458590(&h);
-	RBX::Instance* inst = h.px;
-
-	boost::call_once(fn_00456400, g_onceFlag);
-
-	unsigned idx = (unsigned)fn_00455ea0();
-	Elem* begin = *(Elem**)(self + 0x19c);
-	Elem* end = *(Elem**)(self + 0x1a0);
-	if (idx >= (unsigned)(end - begin))
-		_invalid_parameter_noinfo();
-
-	Elem* e = *(Elem**)(self + 0x19c) + idx;
-	e->px = h.px;
-	((boost::detail::shared_count*)(&e->pn))->operator=(*(const boost::detail::shared_count*)(&h.pn));
-
-	inst->setParent((RBX::Instance*)self);
-	return inst;
-}

@@ -5,18 +5,13 @@
 #include "reflection/Metadata.h"
 #include "util/SurfaceTypeType.h"
 
-
 namespace RBX { namespace Reflection {
 	template<>
 	inline const Type& Type::singleton<Controller::InputType>()
 	{
 		return EnumDesc<Controller::InputType>::singleton();
 	}
-}}
 
-namespace RBX {
-	namespace Reflection
-	{
 		template<>
 		SurfaceType& Value::genericConvert<SurfaceType>()
 		{
@@ -30,13 +25,7 @@ namespace RBX {
 			throw std::runtime_error(G3D::format(
 			    "Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<SurfaceType>().tag.name.c_str()));
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		template<>
 		Controller::InputType& Value::genericConvert<Controller::InputType>()
 		{
@@ -50,16 +39,9 @@ namespace RBX
 			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(),
 			    Type::singleton<Controller::InputType>().tag.name.c_str()));
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		// The same specialization as util/ControllerInputTypeType.h, which cannot be included here: its util/Controller.h
 		// redefines the RBX::Controller that v8world/Controller.h already declares through PartInstance.h.
-
 
 		template<>
 		SurfaceType& Value::convert<SurfaceType>()
@@ -575,7 +557,6 @@ struct Local_005ee210_EnumDesc
 };
 
 // INFERRED: callee types; real symbols are boost::call_once and a static enum descriptor accessor.
-extern "C" Local_005ee210_EnumDesc* __cdecl fn_005ed5c0();
 
 struct Local_005ee210_Self
 {
@@ -583,43 +564,11 @@ struct Local_005ee210_Self
 	Local_005ee210_Getter* getter;
 };
 
-extern "C" void* __fastcall fn_005ee210(Local_005ee210_Self* self, int unusedEdx, void* result, int value)
-{
-	volatile int state = 0;
-	value = self->getter->get(value);
-	boost::call_once(reinterpret_cast<void (*)()>(reinterpret_cast<void(__cdecl*)()>(((int)&g_005ed620))),
-	    *reinterpret_cast<long*>(reinterpret_cast<int*>(((int)&g_0097b11c))));
-	Local_005ee210_EnumDesc* descriptor = fn_005ed5c0();
-	descriptor->convert(result, &value);
-	return result;
-}
-
 // INFERRED: EnumPropDescriptor::getIndexValue analog; ecx=self (+0x1c getset ptr), 1 stack arg (object).
 
 typedef unsigned int(__thiscall* Local_005ee310_GetFn)(void*, void*);
-extern "C" void __cdecl fn_005ed690();
 extern "C" int g_0097b120;
-extern "C" char* __cdecl fn_005ed630();
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo();
-
-extern "C" int __fastcall fn_005ee310(void* self, int unusedEdx, void* object)
-{
-	void* source = *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 0x1c);
-	unsigned int index = (*reinterpret_cast<Local_005ee310_GetFn**>(source))[2](source, object);
-	boost::call_once(fn_005ed690, *reinterpret_cast<long*>(&g_0097b120));
-	char* table = fn_005ed630();
-
-	if (index < static_cast<unsigned int>(
-	                *reinterpret_cast<int* volatile*>(table + 0xe0) - *reinterpret_cast<int**>(table + 0xdc)))
-	{
-		if (index >= static_cast<unsigned int>(
-		                 *reinterpret_cast<int* volatile*>(table + 0xe0) - *reinterpret_cast<int**>(table + 0xdc)))
-			_invalid_parameter_noinfo();
-		return (*reinterpret_cast<int**>(table + 0xdc))[index];
-	}
-
-	return -1;
-}
 
 namespace RBX
 {
@@ -651,10 +600,8 @@ namespace RBX
 	{
 		return Reflection::EnumDesc<Controller::InputType>::singleton().convertToString(value);
 	}
-
 }
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern void G1_func_005ed620();
 
 void func_005ed620()

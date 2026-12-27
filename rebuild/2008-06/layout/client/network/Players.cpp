@@ -414,7 +414,6 @@ namespace RBX
 			Notifier<Players, ChatMessage>::raise(message);
 			Player::event_Chatted.fire(message.source.get(), message.message, message.destination);
 		}
-
 	}
 }
 #endif
@@ -429,14 +428,6 @@ bool RBX::Network::Players::superSafeOn() const
 	return false;
 }
 
-namespace RBX
-{
-	namespace Network
-	{
-	}
-}
-
-using namespace RBX;
 using namespace RBX::Reflection;
 
 struct Fn0049d450Self
@@ -445,36 +436,9 @@ struct Fn0049d450Self
 	int value; // INFERRED: field at +0x1ac compared and stored by target
 };
 
-extern "C" void __fastcall fn_0049d450(Fn0049d450Self* self, int unusedEdx, int v)
-{
-	if (v != self->value)
-	{
-		self->value = v;
-		// edx is passed through unchanged, so the tail call emits no "xor edx, edx"
-		((RBX::Instance*)self)
-		    ->raisePropertyChanged(*(const RBX::Reflection::PropertyDescriptor*)(reinterpret_cast<void*>(0x97029c)));
-	}
-}
-
-// ---- merged from Players_backendProcessing.cpp ----
 // INFERRED: unknown globals (property descriptor desc_FrontendMouseClick and signal descriptor event_MouseClick)
 extern "C" char g_0097bf64[];
 extern "C" char g_0097bf80[];
-
-extern "C" void __fastcall fn_00629ac0(RBX::ClickDetector* self, int unusedEdx, RBX::PartInstance* part, float distance)
-{
-	float& maxActivationDistance = *reinterpret_cast<float*>(reinterpret_cast<char*>(self) + 0x144);
-	bool& frontendMouseClick = *reinterpret_cast<bool*>(reinterpret_cast<char*>(self) + 0x148);
-	if (distance < maxActivationDistance)
-	{
-		frontendMouseClick = !frontendMouseClick;
-		self->raisePropertyChanged(*reinterpret_cast<const RBX::Reflection::PropertyDescriptor*>(g_0097bf64));
-		if (RBX::Network::Players::backendProcessing(self, true))
-		{
-			reinterpret_cast<RBX::Reflection::SignalDesc<RBX::ClickDetector, void(void)>*>(g_0097bf80)->fire(self);
-		}
-	}
-}
 
 template void std::list<RBX::Network::ChatMessage>::_Incsize(std::list<RBX::Network::ChatMessage>::size_type);
 template class boost::scoped_ptr<RBX::Network::Players::Plugin>;
@@ -702,11 +666,7 @@ namespace RBX
 			visitChildren(boost::bind(&Players::addClientRegion, this, _1, region));
 		}
 	}
-}
 
-
-namespace RBX
-{
 	// 00577690
 	const Region2& Region2::getInfinite()
 	{
@@ -728,14 +688,7 @@ namespace RBX
 				return hasPlayer ? 1 : 2;
 			return hasPlayer ? 3 : 4;
 		}
-	}
-}
 
-// ---- merged from PlayersAbuseReport.cpp ----
-namespace RBX
-{
-	namespace Network
-	{
 		AbuseReporter::AbuseReporter(std::string abuseUrl) : _data(new data())
 		{
 			requestProcessor.reset(

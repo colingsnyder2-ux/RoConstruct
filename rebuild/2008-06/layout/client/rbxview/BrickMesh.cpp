@@ -59,15 +59,7 @@ namespace RBX
 		// INFERRED: original global accesses at 009413c0 / 0097275c / 00972758.
 		extern bool useBevels;
 		extern bool buildingBevel;
-		extern float currentBevel;
-	}
-}
 
-// ---- merged from ClassStaticsView.cpp ----
-namespace RBX
-{
-	namespace ViewNew
-	{
 		const float BrickMesh::normalPerturbation = 0.05f;
 		const float BrickMesh::bevel = 0.0f;
 	}
@@ -124,8 +116,13 @@ namespace RBX
 		}
 
 		G3D::ReferenceCountedPointer<RenderBase::Mesh> createSpecialBrick(const G3D::Vector3& size,
-		    RenderSurfaceTypes surfaceTypes, BrickColor color, int a, int b, int c, float scale)
+		    RenderSurfaceTypes surfaceTypes, BrickColor color, const int* indices, const float* rectangles, const int* flags,
+		    float scale)
 		{
+			// INFERRED: BrickMesh.h still declares the three table arguments as int
+			int a = reinterpret_cast<int>(indices);
+			int b = reinterpret_cast<int>(rectangles);
+			int c = reinterpret_cast<int>(flags);
 			G3D::ReferenceCountedPointer<RenderBase::Mesh> result;
 			buildingBevel = false;
 			if (useBevels)

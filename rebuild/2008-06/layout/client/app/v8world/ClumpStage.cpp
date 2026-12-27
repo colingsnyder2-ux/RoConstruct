@@ -221,11 +221,6 @@ __forceinline void Local_005cdbf0_body(Local_005cdbf0* self)
 	(void)sink;
 }
 
-extern "C" void __fastcall fn_005cdbf0(Local_005cdbf0* self, int unusedEdx)
-{
-	Local_005cdbf0_body(self);
-}
-
 // INFERRED: minimal stand-ins; real headers not available.
 
 namespace RBX
@@ -313,47 +308,8 @@ struct Local_00607f90_Self
 
 extern int g_0084aec8[][4];
 
-extern "C" Local_00607f90_Contact* __fastcall fn_00607cc0(
-    Local_00607f90_Self* self, int unusedEdx, void* a, void* b, int type, int c, int d);
-
-extern "C" Local_00607f90_Contact* __fastcall fn_00607f90(Local_00607f90_Self* self, int unusedEdx, int firstObject,
-    int secondObject, int firstIndex, int faceIndex, int secondIndex)
-{
-	Local_00607f90_Obj* secondObjectPtr = self->objects[secondObject];
-	Local_00607f90_Obj* firstObjectPtr = self->objects[firstObject];
-	void* secondData = secondObjectPtr->data;
-	void* firstData = firstObjectPtr->data;
-	Local_00607f90_Contact* result = fn_00607cc0(self, 0, firstData, secondData, 4, firstIndex, secondIndex);
-
-	int offset = g_0084aec8[secondIndex][0] * 3;
-	Local_00607f90_Vec3* second = reinterpret_cast<Local_00607f90_Vec3*>(
-	    reinterpret_cast<float*>(self->objects[secondObject]->geometry->vertices) + offset);
-	Local_00607f90_Vec3* first = self->objects[firstObject]->geometry->vertices + g_0084aec8[faceIndex][firstIndex];
-
-	result->secondIndex = secondIndex;
-	result->firstIndex = firstIndex;
-	result->first = first;
-	result->second = second;
-	result->type = 4;
-	return result;
-}
-
 extern "C" char g_00944328[]; // INFERRED: unnamed global at 0x00944328 in the original
 // INFERRED: the disassembly pushes four stack args and the caller pops them (add esp, 0x10), so the helper is plain cdecl here.
-extern "C" void __cdecl fn_0055cfa0(int a1, int a2, int a3, int a4);
-
-// INFERRED: signature (a, b, c), cdecl
-extern "C" void __cdecl fn_0055d670(int a, int b, int c)
-{
-	if (c != 3)
-	{
-		char zero = 0;
-		fn_0055cfa0(a, b, c, *(int*)&zero);
-		return;
-	}
-	// INFERRED: ((int)&g_00944328) is an address in the original, written as a plain immediate.
-	*(int*)b = ((int)&g_00944328);
-}
 
 // INFERRED: the target looks like a bound-functor invoker. The argument is a
 // pointer to a record whose first field is a call function pointer, whose
@@ -388,19 +344,6 @@ struct BoundFunctor
 	int padC;
 	char data[16];
 };
-
-extern "C" void fn_0055edd0(BoundFunctor** self, int a1, int a2)
-{
-	BoundFunctor* f = *self;
-	BoundArg arg;
-	arg.helper = 0;
-	if (f->helper)
-	{
-		arg.helper = f->helper;
-		f->helper->vt->op(f->data, arg.rest, 0);
-	}
-	f->call(a1, a2, arg);
-}
 
 // INFERRED: heap-stored functor of size 0x28 (boost::function-style manager)
 struct ManagerVT
@@ -484,35 +427,6 @@ struct CachedContent
 };
 
 struct ContentProvider;
-
-extern "C" CachedContent* __fastcall fn_00561980(
-    ContentProvider* self, int unusedEdx, ContentId id, int a, const void* b);
-extern "C" bool __fastcall fn_0055bb50(const ContentId* self, int unusedEdx);
-extern "C" bool __fastcall fn_0055f7b0(ContentProvider* self, int unusedEdx, const char* url);
-extern "C" bool __fastcall fn_00560200(ContentProvider* self, int unusedEdx, CachedContent* c);
-
-extern "C" void __fastcall fn_00562670(
-    ContentProvider* self, int unusedEdx, const ContentId* id, int* result, std::string* out)
-{
-	CachedContent* c = fn_00561980(self, 0, *id, 1, 0);
-	if (!c)
-	{
-		if (fn_0055bb50(id, 0) && !fn_0055f7b0(self, 0, id->id.c_str()))
-		{
-			*result = 0;
-			return;
-		}
-		*result = 2;
-		return;
-	}
-	if (!fn_00560200(self, 0, c))
-	{
-		*result = 2;
-		return;
-	}
-	*out = c->data;
-	*result = 1;
-}
 
 namespace RBX
 {

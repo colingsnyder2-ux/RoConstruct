@@ -51,15 +51,6 @@ namespace
 	};
 }
 
-extern "C" RBX::Color3Value* __fastcall fn_006388b0(RBX::Color3Value* self, int unusedEdx)
-{
-	// INFERRED: Direct construction removes the allocation null branch.
-	// MSVC 2008 byte match remains unverified.
-	Color3ValueLayout* value = reinterpret_cast<Color3ValueLayout*>(self);
-	value->Color3ValueLayout::Color3ValueLayout();
-	return self;
-}
-
 // 00638dd0: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<void> (signal path: caller 00639bb0) over the byte-identical [('ctor', 'functionN', 'fb')]
 
@@ -88,17 +79,3 @@ struct ClampedFloatObject
 extern "C" char g_desc_0096d49c[];
 
 // INFERRED: tail-called thiscall helper (property-changed raise) taking a descriptor pointer
-
-extern "C" void __fastcall fn_004490c0(ClampedFloatObject* self, int unusedEdx, float v)
-{
-	float upper = 100.0f;
-	const float* p = (v > self->minValue) ? &v : &self->minValue;
-	if (!(upper > *p))
-		p = &upper;
-	float result = *p;
-	if (self->value != result)
-	{
-		self->value = result;
-		((RBX::Instance*)self)->raisePropertyChanged(*(const RBX::Reflection::PropertyDescriptor*)(g_desc_0096d49c));
-	}
-}

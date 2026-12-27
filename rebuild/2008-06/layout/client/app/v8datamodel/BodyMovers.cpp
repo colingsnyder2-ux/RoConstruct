@@ -343,7 +343,6 @@ namespace RBX
 
 		root->accumulateTorque(addedTorque);
 	}
-
 }
 
 void RBX::Rocket::abort()
@@ -370,38 +369,10 @@ struct Local_0062f800
 	volatile unsigned int data[82];
 };
 
-extern "C" void __fastcall fn_0062e320(Local_0062f800* self, int unusedEdx, const char* name);
-
-extern "C" Local_0062f800* __fastcall fn_0062f800(Local_0062f800* self, int unusedEdx, const char* name)
-{
-	// Forward the incoming edx so the compiler emits no extra register setup before the call.
-	fn_0062e320(self, unusedEdx, name);
-	self->data[0x000 / 4] = (unsigned)g_0084718c;
-	self->data[0x010 / 4] = (unsigned)g_0084717c;
-	self->data[0x014 / 4] = (unsigned)g_00847174;
-	self->data[0x020 / 4] = (unsigned)g_0084716c;
-	self->data[0x024 / 4] = (unsigned)g_0084715c;
-	self->data[0x044 / 4] = (unsigned)g_0084714c;
-	self->data[0x064 / 4] = (unsigned)g_0084713c;
-	self->data[0x084 / 4] = (unsigned)g_0084712c;
-	self->data[0x0a4 / 4] = (unsigned)g_0084711c;
-	self->data[0x0c4 / 4] = (unsigned)g_0084710c;
-	self->data[0x130 / 4] = (unsigned)g_008470f0;
-	self->data[0x138 / 4] = (unsigned)g_008470e4;
-	return self;
-}
-
 // INFERRED: G3D Vector3::isZero() -> fuzzyEq(squaredMagnitude(), 0.0f)
 namespace G3D
 {
 	double eps(double a, double b);
-}
-
-extern "C" bool __fastcall fn_006662f0(const float* self, int unusedEdx)
-{
-	float sq = self[0] * self[0] + self[1] * self[1] + self[2] * self[2];
-	double d = sq;
-	return (d == 0.0) || (fabs(d - 0.0) <= G3D::eps(d, 0.0));
 }
 
 // removed: prop_SkyRt is initialized by its gated unit.
@@ -537,18 +508,12 @@ namespace RBX
 
 template void RBX::Name::callDoDeclare<RBX::sRocket>();
 
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-}
+// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyGyro, RBX::BodyMover,
     RBX::sBodyGyro>::Creator::create() const;
 
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-}
+// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyPosition, RBX::BodyMover,
     RBX::sBodyPosition>::Creator::create() const;

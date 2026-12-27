@@ -87,30 +87,6 @@ struct HashTable
 	int numBuckets;
 };
 
-extern "C" void __fastcall fn_004e5d90(HashTable* self, int unusedEdx, unsigned int newCount)
-{
-	HashNode** oldBuckets = self->buckets;
-
-	self->buckets = (HashNode**)G3D::System::alignedMalloc(newCount * 4, 0x10);
-	G3D::System::memset(self->buckets, 0, newCount * 4);
-
-	for (int i = 0; i < self->numBuckets; ++i)
-	{
-		HashNode* node = oldBuckets[i];
-		while (node)
-		{
-			unsigned int idx = node->hashCode % newCount;
-			HashNode* next = node->next;
-			node->next = self->buckets[idx];
-			self->buckets[idx] = node;
-			node = next;
-		}
-	}
-
-	G3D::System::alignedFree(oldBuckets);
-	self->numBuckets = (int)newCount;
-}
-
 // INFERRED: layout from disassembly only: MSVC std::map-style red-black tree, lower_bound with (int at +0x18, then address) ordering.
 struct TreeNode
 {
@@ -140,25 +116,6 @@ struct TreeOwner
 	char pad[0x18];
 	TreeHead* tree;
 };
-
-extern "C" TreeNode* __fastcall fn_004e61e0(TreeOwner* self, int unusedEdx, TreeKey* arg)
-{
-	TreeNode* result = (TreeNode*)self->tree;
-	TreeNode* node = result->parent;
-	while (!node->isnil)
-	{
-		if (node->key < arg->key || (node->key == arg->key && (void*)node->value < (void*)arg))
-		{
-			node = node->right;
-		}
-		else
-		{
-			result = node;
-			node = node->left;
-		}
-	}
-	return result;
-}
 
 // INFERRED: std::map-style lower_bound over an RB tree; layouts from the disassembly only.
 struct Fn4e6220Key
@@ -190,33 +147,6 @@ struct Fn4e6220Self
 	Fn4e6220Tree* tree;
 };
 
-extern "C" Fn4e6220Node* __fastcall fn_004e6220(Fn4e6220Self* self, int unusedEdx, Fn4e6220Key* k)
-{
-	Fn4e6220Node* result = (Fn4e6220Node*)self->tree;
-	Fn4e6220Node* n = self->tree->root;
-	while (!n->isNil)
-	{
-		const Fn4e6220Key* nk = &n->key;
-		bool less;
-		if (nk->b != k->b)
-			less = nk->b < k->b;
-		else if (nk->a != k->a)
-			less = nk->a < k->a;
-		else
-			less = (const void*)nk < (const void*)k;
-		if (less)
-		{
-			n = n->right;
-		}
-		else
-		{
-			result = n;
-			n = n->left;
-		}
-	}
-	return result;
-}
-
 // INFERRED: this looks like a post-increment iterator over a chained hash table.
 // It copies the old state to the return slot, then advances to the next node
 // (offset 0x20) or to the next non-empty bucket.
@@ -235,38 +165,6 @@ struct HashIterE6C30
 	HashNodeE6C30** buckets; // 0x10
 	int endFlag;             // 0x14 (low byte set to 1 at end)
 };
-
-extern "C" HashIterE6C30* __fastcall fn_004e6c30(
-    HashIterE6C30* self, int unusedEdx, HashIterE6C30* out, int unusedPostfix)
-{
-	out->index = self->index;
-	out->node = self->node;
-	out->field8 = self->field8;
-	out->bucketCount = self->bucketCount;
-	out->buckets = self->buckets;
-	out->endFlag = self->endFlag;
-
-	HashNodeE6C30* n = self->node->next;
-	self->node = n;
-	if (n == 0)
-	{
-		int count = self->bucketCount;
-		for (;;)
-		{
-			++self->index;
-			if (self->index >= count)
-			{
-				*(unsigned char*)&self->endFlag = 1;
-				break;
-			}
-			n = self->buckets[self->index];
-			self->node = n;
-			if (n != 0)
-				break;
-		}
-	}
-	return out;
-}
 
 // INFERRED: hash-table style iterator, post-increment returning the old value
 // via a hidden return pointer. Layout deduced from field offsets.
@@ -289,35 +187,6 @@ struct HIter
 		unsigned char atEnd;
 	} flag; // +0x14
 };
-
-extern "C" HIter* __fastcall fn_004e6c90(HIter* self, int unusedEdx, HIter* ret, int dummy)
-{
-	ret->bucket = self->bucket;
-	ret->node = (HNode*)self->node;
-	ret->f8 = self->f8;
-	ret->bucketCount = self->bucketCount;
-	ret->buckets = self->buckets;
-	ret->flag.raw = self->flag.raw;
-
-	self->node = self->node->next;
-	if (self->node == 0)
-	{
-		int count = self->bucketCount;
-		for (;;)
-		{
-			++self->bucket;
-			if (self->bucket >= count)
-			{
-				self->flag.atEnd = 1;
-				break;
-			}
-			self->node = self->buckets[self->bucket];
-			if (self->node != 0)
-				break;
-		}
-	}
-	return ret;
-}
 
 // INFERRED: no headers were provided, so G3D::Vector3 and the table layout are declared locally.
 

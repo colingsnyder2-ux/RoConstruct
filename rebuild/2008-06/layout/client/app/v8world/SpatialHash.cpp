@@ -425,7 +425,6 @@ namespace RBX
 			}
 		}
 	}
-
 }
 
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
@@ -478,14 +477,6 @@ struct E
 {
 	int v[2];
 };
-
-extern "C" E* fn_0065a830(E* first, E* last, E* dest)
-{
-	E* result = dest - (last - first);
-	for (; first != last;)
-		*--dest = *--last;
-	return result;
-}
 
 namespace RBX
 {
@@ -721,13 +712,10 @@ namespace RBX
 		}
 		return NULL;
 	}
-}
 
 //: the constructor 0064d300 and the scalar deleting destructor
 // 0064d380 (the destructor is inline; vtable 0084b174 is emitted here).
 
-namespace RBX
-{
 	// 0064d300
 	SimJobStage::SimJobStage(IStage* upstream, World* world) : IWorldStage(upstream, new Kernel(this), world) {}
 }
@@ -737,7 +725,6 @@ template class std::allocator<RBX::SimJob*>;
 template class std::allocator<std::_List_nod<RBX::SimJob*, std::allocator<RBX::SimJob*> >::_Node*>;
 template class std::allocator<std::_List_nod<RBX::SimJob*, std::allocator<RBX::SimJob*> >::_Node>;
 
-// ---- merged from GridAndRakNetStatics.cpp ----
 struct SystemAddress
 {
 	unsigned int binaryAddress;
@@ -755,10 +742,7 @@ namespace RBX
 		double scale = 1.0 / (double)(SpatialHash::gridSize << level);
 		return (int)floor((float)(value * scale));
 	}
-}
 
-namespace RBX
-{
 	bool SpatialHash::getNextGrid(Vector3int32& grid, const G3D::Ray& unitRay, float maxDistance)
 	{
 		int low[3];
@@ -873,10 +857,7 @@ namespace RBX
 			}
 		}
 	}
-}
 
-namespace RBX
-{
 	std::pair<Vector3int32, Vector3int32> __cdecl sub_00659370(
 	    int fromLevel, int toLevel, const std::pair<Vector3int32, Vector3int32>& source)
 	{
@@ -895,10 +876,6 @@ namespace RBX
 		return std::pair<Vector3int32, Vector3int32>(first, second);
 	}
 
-}
-
-// ---- merged from Intersects.cpp ----
-namespace RBX {
 void SpatialHash::removeTreeChild(int level, const Vector3int32& grid)
 	{
 		for (int i = level + 1; i < spatialHashLevels; i++)
@@ -919,7 +896,6 @@ void SpatialHash::removeTreeChild(int level, const Vector3int32& grid)
 		}
 	}
 }
-
 
 bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b)
 {
@@ -946,5 +922,4 @@ namespace RBX
 		G3D::Vector3 loScaled = value * (float)(SpatialHash::gridSize << shift);
 		return CellBounds(loScaled, hiScaled);
 	}
-
 }

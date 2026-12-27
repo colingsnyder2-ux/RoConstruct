@@ -82,12 +82,9 @@ namespace RBX
 			}
 		}
 	}
-}
 
 // INFERRED: the original most likely had these as header-inline members, emitted out of line where render calls
 
-namespace RBX
-{
 	namespace RenderBase
 	{
 		const G3D::Vector3& Mesh::getVertex(int index) const
@@ -132,8 +129,6 @@ struct RenderItem
 	void* extra;           // +0x3c
 };
 
-extern "C" int fn_00548fe0(void* a, G3D::RenderDevice* rd);
-
 // INFERRED: owner class with a pointer array at +0x274 and a count at +0x278
 struct RenderListOwner
 {
@@ -141,18 +136,6 @@ struct RenderListOwner
 	RenderItem** items;
 	int count;
 };
-
-extern "C" void __fastcall fn_00502370(RenderListOwner* self, int unusedEdx, G3D::RenderDevice* rd)
-{
-	for (int i = self->count - 1; i >= 0; --i)
-	{
-		RenderItem* item = self->items[i];
-		rd->setObjectToWorldMatrix(*reinterpret_cast<const G3D::CoordinateFrame*>(item));
-		rd->setPolygonOffset((double)item->polygonOffset);
-		item->object->render(rd);
-		fn_00548fe0(item->extra, rd);
-	}
-}
 
 namespace RBX
 {
@@ -223,33 +206,6 @@ struct Owner
 };
 
 // G3D::Array<const void*>::append(const void* const&)
-extern "C" void __fastcall fn_00503090(void* arr, int unusedEdx, const void* const* item);
-
-extern "C" void __fastcall fn_00503540(Owner* self, int unusedEdx)
-{
-	// INFERRED: comparison constant at 0x8135c4 is 0.0f
-	for (int i = 0; i < self->entryCount; ++i)
-	{
-		const void* e = &self->entries[i];
-		if (self->entries[i].src)
-		{
-			if (self->entries[i].src->f28() > 0.0f)
-			{
-				fn_00503090(self->arrC, 0, &e);
-			}
-			else
-			{
-				fn_00503090(self->arrA, 0, &e);
-				if (self->entries[i].src->f24() > 0.0f)
-				{
-					fn_00503090(self->arrB, 0, &e);
-				}
-			}
-		}
-	}
-}
-
-extern "C" int fn_00548cb0();
 
 // INFERRED: globals at 0x9738a1 / 0x9738d0 / 0x973940 / 0x973960 / 0x973908, named by address
 extern unsigned char g_9738a1;
@@ -257,32 +213,6 @@ extern G3D::VAR g_9738d0;
 extern G3D::VAR g_973940;
 extern G3D::VAR g_973960;
 extern G3D::VAR g_973908;
-
-extern "C" void fn_00548ec0(G3D::RenderDevice* rd, bool useTex0, bool useTex2)
-{
-	fn_00548cb0();
-	if (g_9738a1)
-	{
-		return;
-	}
-	rd->beginIndexedPrimitives();
-	if (g_9738d0.valid())
-	{
-		rd->setVertexArray(g_9738d0);
-	}
-	if (g_973940.valid())
-	{
-		rd->setVertexArray(g_973940);
-	}
-	if (useTex0 && g_973960.valid())
-	{
-		rd->setTexCoordArray(0, g_973960);
-	}
-	if (useTex2 && g_973908.valid())
-	{
-		rd->setTexCoordArray(2, g_973908);
-	}
-}
 
 extern "C" int __fastcall fn_0054aca0(void* self, int unusedEdx, double a1);
 extern "C" int __fastcall fn_0054ae90(void* self, int unusedEdx, int a1);
@@ -690,12 +620,8 @@ namespace RBX
 
 			return memoryStatus.dwTotalPhys;
 		}
-
 	}
-}
 
-namespace RBX
-{
 	namespace RenderBase
 	{
 		G3D::ReferenceCountedPointer<Mesh::Level> Mesh::dropShadowMesh() const
@@ -706,7 +632,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {
@@ -719,13 +644,7 @@ namespace RBX
 				throw BadConversion("stringify(double)");
 			return o.str();
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace RenderNew
-	{
 		int __fastcall nextPowerOfTwo(int n)
 		{
 			if (n < 2)
@@ -740,7 +659,6 @@ namespace RBX
 #pragma float_control(pop)
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 __declspec(noinline) RenderStats::RenderStats() {}
 
@@ -802,8 +720,6 @@ int RenderStats::aggregatedChunkCount = 0;
 int RenderStats::aggregateChunkCount = 0;
 #pragma float_control(pop)
 
-// ---- merged from RenderSceneNew.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #define NOMINMAX
 #include "RenderLib/RenderSceneNew2008.h"
@@ -1178,10 +1094,7 @@ namespace
 
 namespace RBX
 {
-	namespace RenderNew
-	{
-		// 007ab0a0
-	}
+	// 007ab0a0
 
 	namespace Render
 	{
@@ -1276,13 +1189,7 @@ namespace RBX
 			}
 		}
 	}
-}
 
-
-// ---- merged from RenderSceneBase.cpp ----
-
-namespace RBX
-{
 	namespace RenderBase
 	{
 		RenderSceneBase::RenderSceneBase()

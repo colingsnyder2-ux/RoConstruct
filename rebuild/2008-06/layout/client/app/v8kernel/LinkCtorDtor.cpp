@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "v8kernel/Kernel2008.h"
 #include "v8kernel/KernelData.h"
 #include "util/Profiling.h"
@@ -27,24 +26,6 @@ namespace RBX
 	IStage::StageType Kernel::getStageType()
 	{
 		return KERNEL_STAGE;
-	}
-
-	// 005faa20
-	int Kernel::numBodies() const
-	{
-		return kernelData->bodies.size();
-	}
-
-	// 005faa40
-	int Kernel::numPoints() const
-	{
-		return kernelData->points.size();
-	}
-
-	// 005fa620
-	int Kernel::numConnectors() const
-	{
-		return kernelData->connectors.size();
 	}
 }
 
@@ -99,7 +80,6 @@ namespace PlayerNativeMaterial
 		Cache::Cache() {}
 
 		Cache* cache;
-
 	}
 }
 

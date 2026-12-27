@@ -91,15 +91,12 @@ namespace RBX
 			raisePropertyChanged(prop_30FpsThrottle);
 		}
 	}
-}
 
 // Bodies that need World::EThrottle
 // stay guarded by NATIVE_DEBUGSETTINGS_PENDING and are checked only against a generated header copy (pending-build-only,
 // not counted). Remaining blocker: native v8world/World2008.h now declares EThrottle / environmentalThrottle, but this
 // (class RBX::World redefinition, C2011, when World2008.h is also included); PartInstance.h only needs `class World;`.
 
-namespace RBX
-{
 	const char sDebugSettings[] = "DebugSettings"; // 0082dfb8
 
 	template<class C, class D, const char* N>
@@ -366,13 +363,10 @@ namespace RBX
 	{
 		return Render::SpecData().videoMemory;
 	}
-}
 
 // 00565ac0: 2008 RBX::DebugSettings ctor. Base GlobalSettingsItem ctor (005655b0) runs first,
 // then vtables are set, then the members, then setName("Diagnostics") (0055af90).
 
-namespace RBX
-{
 	std::string DebugSettings::gfxcard() const // 005634b0
 	{
 		DISPLAY_DEVICEA display;
@@ -466,12 +460,9 @@ namespace RBX
 	{
 		return Workspace::showWorldCoord;
 	}
-}
 
 // 0056e200
 
-namespace RBX
-{
 	namespace Reflection
 	{
 		template<>
@@ -480,15 +471,8 @@ namespace RBX
 			return StringConverter<double>::convertToString(getValue(instance));
 		}
 
-	}
-}
-
 // 0056e240
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		template<>
 		bool TypedPropertyDescriptor<double>::setStringValue(DescribedBase* instance, const std::string& text) const
 		{
@@ -500,16 +484,12 @@ namespace RBX
 			}
 			return false;
 		}
-
 	}
-}
 
 // Soundscape::playCountProperty 00977010: PropDescriptor<SoundChannel, int> "PlayCount" / "Data", getter 005b65a0, setter
 // 005bda10, flags 4 (STREAMING); constructed by the static initializer at 007f5370 (ctor 005bbb70) and read by
 // SoundChannel::play/stop/setPlayCount through raisePropertyChanged. External linkage: SoundChannel.cpp declares it extern.
 
-namespace RBX
-{
 	namespace Soundscape
 	{
 		Reflection::PropDescriptor<SoundChannel, int> playCountProperty("PlayCount", "Data",
@@ -604,43 +584,6 @@ extern "C" void fn_007fced0(void)
 extern "C" char g_prop_0096d464[];
 // INFERRED: float constant at 0x008163a4, upper clamp bound.
 extern const float kShadingQualityUpper;
-
-// INFERRED: unnamed setter; clamps value to [minShadingQuality, upper] and raises change.
-extern "C" void __fastcall fn_00448fd0(CRenderSettings* self, int unusedEdx, float value)
-{
-	float* minQ = (float*)((char*)self + 0x144);
-	float* maxQ = (float*)((char*)self + 0x148);
-
-	if (value < *minQ)
-		self->setMinShadingQuality(value);
-
-	const float* p = (*minQ < value) ? &value : minQ;
-	float v = *p;
-	const float* q = (v < kShadingQualityUpper) ? &v : &kShadingQualityUpper;
-
-	if (*maxQ != *q)
-	{
-		*maxQ = *q;
-		((RBX::Instance*)self)->raisePropertyChanged(*(RBX::Reflection::PropertyDescriptor*)g_prop_0096d464);
-	}
-}
-
-// ---- merged from DebugSettings_singleton.cpp ----
-// INFERRED: this is the ERRCHECK(FMOD_RESULT) helper from the FMOD vendor code.
-// INFERRED: the settings class is DebugSettings. Its flag byte at +0x133 is read by raw offset.
-extern "C" void fn_005b87a0(FMOD_RESULT result)
-{
-	if (result != FMOD_OK)
-	{
-		char* settings = reinterpret_cast<char*>(&RBX::DebugSettings::singleton());
-		if (settings[0x133])
-		{
-			char buf[512];
-			strncpy(buf, FMOD_ErrorString(result), 512);
-			RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "FMOD %d: %s", result, buf);
-		}
-	}
-}
 
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::DebugSettings::ErrorReporting>;
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Debugable::AssertAction>;
@@ -745,9 +688,6 @@ namespace RBX
 	template<>
 	GlobalSettingsItem<DebugSettings, sDebugSettings>* GlobalSettingsItem<DebugSettings, sDebugSettings>::sing = NULL;
 }
-
-// ---- merged StdVector.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 template void std::vector<RBX::DebugSettings::ErrorReporting, std::allocator<RBX::DebugSettings::ErrorReporting> >::
     _Insert_n(std::_Vector_const_iterator<RBX::DebugSettings::ErrorReporting,

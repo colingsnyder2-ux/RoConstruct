@@ -8,7 +8,11 @@
 #include "Network/Players.h"
 #include "util/Region2.h"
 
-extern bool g_flag_00974e61; // INFERRED: distributed physics enabled
+namespace RBX
+{
+	extern bool distributedPhysics;
+}
+
 extern bool g_flag_00974e62; // INFERRED: draw simulation regions
 
 struct Fn00578ca0WsStep
@@ -76,11 +80,11 @@ namespace RBX
 			break;
 		case 1:
 		case 2:
-			simulate = g_flag_00974e61;
+			simulate = RBX::distributedPhysics;
 			break;
 		}
 		Region2 state(Region2::getInfinite());
-		if (g_flag_00974e61)
+		if (RBX::distributedPhysics)
 			buildClientRegion(state);
 		if (simulate)
 		{
@@ -116,7 +120,7 @@ namespace RBX
 					joints->render3dAdornItems(adorn);
 				if (!forceArrowCursor)
 					workspace->peekMouseCommand()->render3dAdorn(adorn);
-				if (g_flag_00974e61 && g_flag_00974e62)
+				if (RBX::distributedPhysics && g_flag_00974e62)
 				{
 					Region2 region;
 					buildClientRegion(region);

@@ -219,7 +219,6 @@ namespace RBX
 			}
 			return material;
 		}
-
 	}
 }
 
@@ -630,19 +629,11 @@ namespace RBX
 				invalidateMesh();
 			}
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace ViewNew
-	{
 		PartChunk::~PartChunk() {}
 	}
 }
 
-// ---- merged from ViewNewSurface.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
 // INFERRED: inline accessors from 004f0390 and 004f0605; Mesh member access from 004f0511.
@@ -654,6 +645,8 @@ namespace RBX
 #include "ViewNew/HeadMesh.h"
 #include "ViewNew/TorsoMesh.h"
 #include "ViewNew/WedgeMesh.h"
+#include "ViewNew/BrickMesh.h"
+#include "ViewNew/FileMesh.h"
 
 namespace RBX
 {
@@ -779,15 +772,12 @@ namespace RBX
 			float d = s2 * maxf(maxf(ax, ay), az);
 			radius = d * 0.5f;
 		}
-
 	}
 }
 
 // INFERRED: descriptive helper/global names, target calls 00551730/00551920 and float relocation.
 extern RBX::RenderBase::MaterialBase* createPartMaterial();
-extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
 // INFERRED: original Decal::getMaterial reads writable global 0x009326f8 (confirmed by original data-reference scan).
-extern "C" float g_009326f8;
 
 namespace RBX
 {
@@ -822,5 +812,165 @@ namespace RBX
 			return material;
 		}
 
+		// Cube-net tables for the clothing textures (ViewNewPartMesh.cpp)
+		extern const float atlasRects[72];
+		extern const int torsoIndices[6], leftArmIndices[6], rightArmIndices[6], leftLegIndices[6], rightLegIndices[6];
+		extern const int torsoFlags[6], leftArmFlags[6], rightArmFlags[6], leftLegFlags[6], rightLegFlags[6];
+		G3D::ReferenceCountedPointer<RenderBase::Mesh> createSpecialBrick(
+		    const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color, const int* indices,
+		    const float* rectangles, const int* flags, float margin);
+
+		static inline RenderSurfaceType renderSurfaceType(SurfaceType type)
+		{
+			switch (type)
+			{
+			case STUDS:
+				return static_cast<RenderSurfaceType>(1);
+			case INLET:
+				return static_cast<RenderSurfaceType>(2);
+			case WELD:
+				return static_cast<RenderSurfaceType>(3);
+			case GLUE:
+				return static_cast<RenderSurfaceType>(4);
+			default:
+				return static_cast<RenderSurfaceType>(0);
+			}
+		}
+
+		static inline void setSurfaceType(RenderSurfaceTypes& types, NormalId id, int type)
+		{
+			types.data = (types.data & static_cast<unsigned short>(~(7u << (3 * id)))) | (type << (3 * id));
+		}
+
+		// 004ef930
+		void Part::updateMesh()
+		{
+			RenderSurfaceTypes surfaces;
+			setSurfaceType(surfaces, NORM_X, renderSurfaceType(partInstance->getSurfaces()[NORM_X].getSurfaceType()));
+			setSurfaceType(surfaces, NORM_Y, renderSurfaceType(partInstance->getSurfaces()[NORM_Y].getSurfaceType()));
+			setSurfaceType(surfaces, NORM_Z, renderSurfaceType(partInstance->getSurfaces()[NORM_Z].getSurfaceType()));
+			setSurfaceType(
+			    surfaces, NORM_X_NEG, renderSurfaceType(partInstance->getSurfaces()[NORM_X_NEG].getSurfaceType()));
+			setSurfaceType(
+			    surfaces, NORM_Y_NEG, renderSurfaceType(partInstance->getSurfaces()[NORM_Y_NEG].getSurfaceType()));
+			setSurfaceType(
+			    surfaces, NORM_Z_NEG, renderSurfaceType(partInstance->getSurfaces()[NORM_Z_NEG].getSurfaceType()));
+			G3D::Vector3 size = partInstance->getPartSizeXml();
+
+			if (usesMegaTexture())
+			{
+				Instance* parent = partInstance->getParent();
+				Clothing* modifier = NULL;
+				Humanoid* humanoid = NULL;
+				if (parent)
+				{
+					ModelInstance* model = dynamic_cast<ModelInstance*>(parent);
+					modifier = model ? model->findModifierOfType<Clothing>() : NULL;
+					humanoid = Humanoid::modelIsCharacter(parent);
+				}
+				if (!modifier || !humanoid)
+				{
+					mesh = BrickMesh::create(size, surfaces, partInstance->getColor());
+				}
+				else
+				{
+					ContentId pants, shirt;
+					if (parent->children)
+					{
+						std::vector<boost::shared_ptr<Instance> >::const_iterator end = parent->children->end();
+						for (std::vector<boost::shared_ptr<Instance> >::const_iterator it = parent->children->begin();
+						    it != end; ++it)
+						{
+							if (Clothing* clothing = dynamic_cast<Clothing*>(it->get()))
+							{
+								if (pants.isNull() && !clothing->getOutfit1().isNull())
+									pants = clothing->getOutfit1();
+								if (shirt.isNull() && !clothing->getOutfit2().isNull())
+									shirt = clothing->getOutfit2();
+							}
+						}
+					}
+					if ((partInstance.get() == humanoid->getTorso() && (!pants.isNull() || !shirt.isNull())) ||
+					    (partInstance.get() == humanoid->getLeftArm() && !shirt.isNull()) ||
+					    (partInstance.get() == humanoid->getRightArm() && !shirt.isNull()) ||
+					    (partInstance.get() == humanoid->getLeftLeg() && !pants.isNull()) ||
+					    (partInstance.get() == humanoid->getRightLeg() && !pants.isNull()))
+					{
+						RenderSurfaceTypes noSurfaces;
+						if (partInstance.get() == humanoid->getTorso())
+							mesh = createSpecialBrick(size, noSurfaces, partInstance->getColor(), torsoIndices,
+							    atlasRects, torsoFlags, 0.0063725486397743225f);
+						else if (partInstance.get() == humanoid->getLeftArm())
+							mesh = createSpecialBrick(size, noSurfaces, partInstance->getColor(), leftArmIndices,
+							    atlasRects, leftArmFlags, 0.0063725486397743225f);
+						else if (partInstance.get() == humanoid->getRightArm())
+							mesh = createSpecialBrick(size, noSurfaces, partInstance->getColor(), rightArmIndices,
+							    atlasRects, rightArmFlags, 0.0063725486397743225f);
+						else if (partInstance.get() == humanoid->getLeftLeg())
+							mesh = createSpecialBrick(size, noSurfaces, partInstance->getColor(), leftLegIndices,
+							    atlasRects, leftLegFlags, 0.0063725486397743225f);
+						else if (partInstance.get() == humanoid->getRightLeg())
+							mesh = createSpecialBrick(size, noSurfaces, partInstance->getColor(), rightLegIndices,
+							    atlasRects, rightLegFlags, 0.0063725486397743225f);
+					}
+					else
+					{
+						mesh = BrickMesh::create(size, surfaces, partInstance->getColor());
+					}
+				}
+			}
+			else if (!specialShape)
+			{
+				switch (partInstance->getPartType())
+				{
+				case 0:
+					mesh = SphereMesh::create(size, surfaces);
+					break;
+				case 1:
+					mesh = PBBMesh::create(size, surfaces);
+					break;
+				case 2:
+					mesh = CylinderAlongXMesh::create(size, surfaces);
+					break;
+				}
+			}
+			else
+			{
+				size.x = specialShape->getScale().x * size.x;
+				size.y = specialShape->getScale().y * size.y;
+				size.z = specialShape->getScale().z * size.z;
+				switch (specialShape->getMeshType())
+				{
+				case SpecialShape::WEDGE_MESH:
+					mesh = WedgeMesh::create(size, surfaces);
+					break;
+				case SpecialShape::HEAD_MESH:
+					mesh = HeadMesh::create(size, surfaces);
+					break;
+				case SpecialShape::TORSO_MESH:
+					mesh = TorsoMesh::create(size, surfaces);
+					break;
+				case SpecialShape::SPHERE_MESH:
+					mesh = SphereMesh::create(size, surfaces);
+					break;
+				case SpecialShape::CYLINDER_MESH:
+					mesh = CylinderAlongXMesh::create(size, surfaces);
+					break;
+				case SpecialShape::BRICK_MESH:
+					mesh = PBBMesh::create(size, surfaces);
+					break;
+				case SpecialShape::FILE_MESH:
+					mesh = FileMesh::create(ServiceProvider::create<ContentProvider>(partInstance.get()),
+					    specialShape->getScale(), specialShape->getMeshId());
+					break;
+				}
+			}
+
+			float sqrt2 = (float)sqrt(2.0);
+			float x = (float)fabs(size.x);
+			float y = (float)fabs(size.y);
+			float z = (float)fabs(size.z);
+			radius = maxf(maxf(x, y), z) * sqrt2 * 0.5f;
+		}
 	}
 }

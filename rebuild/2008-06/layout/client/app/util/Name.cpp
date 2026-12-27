@@ -32,12 +32,9 @@ namespace RBX
 		// INFERRED: free function 00553f90 (AggregateChunk) used by 007f2bd0.
 		int AggregateChunk(const char* name, int size);
 	}
-}
 
 // dnr: func_007f2bd0 dropped: the n62 Name object has no such body and RenderBase::AggregateChunk is not linked
 
-namespace RBX
-{
 	const char sPhysicsService[] = "PhysicsService"; // 0083f858
 
 	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventAdded(
@@ -94,7 +91,6 @@ namespace RBX
 	{
 		fn_00401a00();
 	}
-
 }
 
 // intentionally outside of the RBX namespace
@@ -218,15 +214,9 @@ namespace RBX
 		{
 			Item::Item() : unknown_130(true), unknown_131(false), unknown_132(false) {}
 		}
-	}
-
-}
 
 // INFERRED: the 2008 client's body looks the enum up through enumDescPtr (+0x20) with Name::lookup(const char*) 00554290
-namespace RBX
-{
-	namespace Reflection
-	{
+
 		template<>
 		void EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>::readValue(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
@@ -282,23 +272,7 @@ struct Local_00401ab0
 	unsigned long field20;
 };
 
-extern "C" void __fastcall fn_0046b740(Local_00401ab0* self);
-extern "C" void __fastcall fn_0046a9b0(Local_00401ab0* self);
 extern Local_00401ab0_Iface* g_0096c268;
-
-extern "C" void __fastcall fn_00401ab0(Local_00401ab0* self, int unusedEdx)
-{
-	self->field00 = 0x0080AE6C;
-	self->field04 = 0x0080AE58;
-	self->field08 = 0x0080AE40;
-	self->field10 = 0x0080AE24;
-	self->field18 = 0x0080AE18;
-	self->field1C = 0x0080AE0C;
-	self->field20 = 0xC0000001;
-	fn_0046b740(self);
-	g_0096c268->slot2();
-	fn_0046a9b0(self);
-}
 
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::PartInstance*> >;
 template class std::_Tree<
@@ -318,7 +292,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Met
     RBX::Reflection::Metadata::sClasses>::Creator::create() const;
 template class RBX::Reflection::EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>;
 
-// ---- merged from Name_callDoDeclare_sRotate.cpp ----
 // INFERRED: sRotate is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 namespace RBX
 {
@@ -327,7 +300,6 @@ namespace RBX
 
 template void RBX::Name::callDoDeclare<RBX::sRotate>();
 
-// ---- merged from Name_callDoDeclare_sRotateP.cpp ----
 // INFERRED: sRotateP is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 namespace RBX
 {
@@ -367,7 +339,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Snap, RBX::Join
     RBX::sSnap>::Creator::create() const;
 template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting, float __cdecl(void), 0>;
 
-// ---- merged from NamMapDtor.cpp ----
 namespace RBX
 {
 	Name::NamMap::~NamMap()
@@ -380,7 +351,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 struct String_0041faa0
 {
 	unsigned char storage[28];

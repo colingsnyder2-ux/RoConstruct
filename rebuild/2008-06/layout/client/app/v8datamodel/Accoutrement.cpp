@@ -458,12 +458,9 @@ namespace RBX
 	// Taking its address forces the out-of-line copy: mov al,1 / ret 4.
 	bool (Accoutrement::* const accoutrementAskSetParentAnchor)(
 	    const Instance*) const = (bool (Accoutrement::*)(const Instance*) const)0;
-}
 
 // 005b1e50
 
-namespace RBX
-{
 	// INFERRED: noinline like downFrom_InCharacter in Accoutrement.cpp; the exe calls 005b1e50 from setDesiredState, joined into one TU MSVC inlines it.
 	__declspec(noinline) void Accoutrement::upTo_InCharacter()
 	{
@@ -473,17 +470,11 @@ namespace RBX
 		    getParent(), boost::bind(&Accoutrement::onEvent_RemovedBackend, this, _1), 10);
 	}
 
-}
-
 // INFERRED: the target is a compiler-generated adjustor{68} thunk (sub ecx,0x44; jmp vector deleting dtor)
 // for a secondary-base vtable slot.
 // INFERRED: as in the same-shape twin, the thunk is produced by defining the
 // virtual destructor of Accoutrement out of line.
 // INFERRED: assumes the real header declares a virtual ~Accoutrement() that can be defined here.
-
-namespace RBX
-{
-} // namespace RBX
 
 // INFERRED: the target is a compiler-generated adjustor thunk
 // (sub ecx,0xc4 ; jmp real vector-deleting dtor) for the secondary base at
@@ -491,26 +482,13 @@ namespace RBX
 // destructor out of line makes the compiler emit the vtable and the thunk.
 // INFERRED: the header was not visible; I assumed it declares the destructor.
 
-namespace RBX
-{
-} // namespace RBX
-
 // INFERRED: the target is the compiler-generated adjustor{16} thunk
 // (this -= 16; jmp Accoutrement::`vector deleting destructor') for the
 // secondary-base vtable slot. Defining the real destructor out of line makes
 // the compiler emit the deleting-destructor and its adjustor thunk.
-namespace RBX
-{
-} // namespace RBX
-
-namespace RBX
-{
-} // namespace RBX
 
 // INFERRED: getActiveDocDataModel (name for 004306c0 chosen from the function's behavior)
 
-namespace RBX
-{
 	class DataModel;
 }
 
@@ -535,27 +513,6 @@ struct Local_005b13d0
 	int pad24;
 };
 
-extern "C" Local_005b13d0** fn_005b13d0(Local_005b13d0** out, int a2, int a3, int a4, int a5, int a6, int a7)
-{
-	Local_005b13d0* p = 0;
-	void* mem = ::operator new(0x28);
-	if (mem)
-	{
-		p = (Local_005b13d0*)mem;
-		// vtable store 0x834b20 implied by virtual class; INFERRED
-		p->a8 = a2;
-		p->aC = a3;
-		p->a10 = a4;
-		p->a18 = a5;
-		p->a1C = a6;
-		p->a20 = a7;
-		*out = p;
-		return out;
-	}
-	*out = 0;
-	return out;
-}
-
 template void RBX::Name::callDoDeclare<RBX::sAccoutrement>();
 template void RBX::Name::callDoDeclare<RBX::sHat>();
 template class RBX::Notifier<RBX::Workspace, RBX::DrawChanged>;
@@ -570,4 +527,6 @@ namespace RBX
 	{
 		Accoutrement::dropAllOthers(character, 0);
 	}
+
+	bool Accoutrement::writeUnlocked; // 00976cad
 }

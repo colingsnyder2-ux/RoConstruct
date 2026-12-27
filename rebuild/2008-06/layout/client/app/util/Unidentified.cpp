@@ -9,14 +9,7 @@ extern "C" char g_00840034[];
 extern "C" char g_0097b11c[];
 // INFERRED: layout and helper roles taken from the byte-exact analog; types are guesses.
 
-extern "C" void* fn_005ed5c0();
-extern "C" void* fn_0059c7f0();
-
 struct Local_005ee120;
-extern "C" Local_005ee120* __fastcall fn_0056c650(Local_005ee120* self, int unusedEdx, void* classDesc, void* type,
-    unsigned int a, unsigned int b, unsigned int flags);
-
-extern "C" void fn_005ed620();
 
 struct Local_Binding_005ee120
 {
@@ -32,26 +25,6 @@ struct Local_005ee120
 	void* descriptor;
 	Local_Binding_005ee120* binding;
 };
-
-extern "C" Local_005ee120* __fastcall fn_005ee120(Local_005ee120* self, int unusedEdx, unsigned int a, unsigned int b,
-    unsigned int getter, unsigned int setter, unsigned int flags)
-{
-	boost::call_once(fn_005ed620, *reinterpret_cast<long*>(g_0097b11c));
-	void* type = fn_005ed5c0();
-	void* cls = fn_0059c7f0();
-	fn_0056c650(self, 0, cls, type, a, b, flags);
-	self->descriptor = type;
-	self->vtable = (unsigned)g_00840034;
-	Local_Binding_005ee120* bind = reinterpret_cast<Local_Binding_005ee120*>((int)::operator new(12));
-	if (bind)
-	{
-		bind->vtable = (unsigned)g_0083fd8c;
-		bind->getter = getter;
-		bind->setter = setter;
-	}
-	self->binding = bind;
-	return self;
-}
 
 // 005ef120 = Reflection::Value::operator=<RBX::SurfaceType>: Type::singleton<T>() (call_once 005ed620 / flag
 // 0097b11c) followed by boost::any::operator=<T> storing holder<SurfaceType>'s vftable.
@@ -135,15 +108,6 @@ struct Fn54cec0Obj
 	char pad[0x18];
 	int field18;
 };
-
-extern "C" char* fn_00541da0(char* self);
-
-extern "C" int __fastcall fn_0054cec0(Fn54cec0Obj* self, int unusedEdx)
-{
-	// INFERRED: the callee is a plain cdecl-style call with one pushed arg and
-	// caller-cleanup (add esp, 4), so it is declared separately here.
-	return ((int(__cdecl*)(int))fn_00541da0)(self->field18);
-}
 
 struct Mat4
 {

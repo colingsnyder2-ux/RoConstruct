@@ -142,18 +142,6 @@ struct BindNode
 	NodeStorage storage;
 };
 
-extern "C" void __fastcall fn_005962d0(NodeStorage* self, int unusedEdx, const NodeStorage* src);
-
-extern "C" void fn_00596a50(BindNode* dest, const BindNode* src)
-{
-	if (dest)
-	{
-		dest->first = src->first;
-		fn_005962d0(&dest->storage, 0, &src->storage);
-		*(int*)(dest->storage.bytes + 0x40) = *(const int*)(src->storage.bytes + 0x40);
-	}
-}
-
 // INFERRED: layout from the disassembly. +0 callback, +8 payload, +0x28 std::string, +0x48 int.
 struct fn_00596400_Node;
 typedef void(__cdecl* fn_00596400_Callback)(void* payload, std::string name, int value);
@@ -179,7 +167,6 @@ template struct boost::detail::function::void_function_obj_invoker0<PrintExcepti
 template struct boost::detail::function::functor_manager<PrintExceptionBind, std::allocator<boost::function_base> >;
 template struct boost::detail::function::functor_manager<StringPairBind, std::allocator<boost::function_base> >;
 
-// ---- merged from ThreadName.cpp ----
 namespace RBX
 {
 	namespace boost_detail
@@ -213,7 +200,6 @@ boost::mutex& __cdecl moo2()
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern "C" int __fastcall fn_00679120(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
 
 // INFERRED: std::vector<float>-like with a dword at 0 (proxy/allocator) and begin/last/end at +0xc/+0x10/+0x14
@@ -414,15 +400,11 @@ extern "C" Obj* __fastcall fn_006798b0(Obj* self, int unusedEdx, int arg1)
 
 // Draft file for RBX::World member functions
 
-namespace RBX
-{
-	// TODO: Add function definitions here
-
-} // namespace RBX
+// TODO: Add function definitions here
+ // namespace RBX
 #pragma float_control(pop)
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: boost::signals::detail::signal_base_impl::empty() (named_slot_map at this+8):
 // true when no slot is still connected. The iterator is a checked-iterator
 // wrapper (0x1c bytes), laid out from the disassembly.
@@ -449,28 +431,6 @@ struct NamedSlotMapIterator
 	void* pad2[2];
 };
 
-extern "C" NamedSlotMapIterator* __fastcall fn_00571380(void* map, int unusedEdx, NamedSlotMapIterator* out);
-extern "C" NamedSlotMapIterator* __fastcall fn_005713b0(void* map, int unusedEdx, NamedSlotMapIterator* out);
-extern "C" void __fastcall fn_0040aaa0(NamedSlotMapIterator* it, int unusedEdx);
-
-extern "C" bool __fastcall fn_0056ab90(char* self, int unusedEdx)
-{
-	void* map = self + 8;
-	NamedSlotMapIterator it;
-	NamedSlotMapIterator endIt;
-	fn_00571380(map, 0, &it);
-	for (;;)
-	{
-		NamedSlotMapIterator* e = fn_005713b0(map, 0, &endIt);
-		if (it.node == e->node)
-			return true;
-		SlotNode* n = (SlotNode*)it.slotsNode;
-		if (n->con && n->con->connected != 0)
-			return false;
-		fn_0040aaa0(&it, 0);
-	}
-}
-
 struct
     SlotList; // INFERRED: boost::signals connection_slot_pair std::list, sentinel head at +0, extra node pointer at +0x14
 
@@ -493,11 +453,6 @@ SlotList::~SlotList()
 	::operator delete(head);
 }
 
-extern "C" void __fastcall fn_0056ac60(SlotList* self, int unusedEdx)
-{
-	self->~SlotList();
-}
-
 // INFERRED: layout from the disassembly. Offset 0 holds a pointer to a 4-byte
 // heap cell that stores the owner's `this`. A std::list-like container sits at
 // +0x10 (empty allocator slot, then head at +0x14, size at +0x18). The bytes in
@@ -514,43 +469,12 @@ struct Fn571540Obj
 // INFERRED: operator new-like allocator; the disassembly pushes one argument (4)
 // and pops 4 bytes, so it is declared with one parameter here.
 
-extern "C" void* __fastcall fn_00570d40(void* self, int unusedEdx);
-
-extern "C" Fn571540Obj* __fastcall fn_00571540(Fn571540Obj* self, int unusedEdx)
-{
-	void** cell = (void**)::operator new(4);
-	if (cell)
-		*cell = self;
-	self->owner_cell = cell;
-
-	self->list_head = fn_00570d40(self, 0);
-	self->list_size = 0;
-	return self;
-}
-
 // INFERRED: the disassembly pushes four stack args and the caller cleans up
 // (add esp,0x10) without loading ecx for the call, so fn_005a09d0 is declared
 // __cdecl here rather than the __fastcall form suggested in the task.
-extern "C" int __cdecl fn_005a09d0(int a1, int a2, int a3, int a4);
 
 // INFERRED: unknown global at 0x94b7c8 (probably a vtable); the target stores its address.
 extern "C" char g_0094b7c8[];
-
-// INFERRED: this target's own name is unknown, so it uses the fn_<address> convention.
-extern "C" void __cdecl fn_005a1220(int a, int b, int c)
-{
-	if (c != 3)
-	{
-		char zero = 0;
-		fn_005a09d0(a, b, c, *(int*)&zero);
-		return;
-	}
-	*(int*)b = (int)g_0094b7c8;
-}
-
-extern "C" int __fastcall fn_004490c0(void* self, int unusedEdx, float a1);
-extern "C" int __fastcall fn_00448fd0(void* self, int unusedEdx, float a1);
-extern "C" int __fastcall fn_00448f40(void* self, int unusedEdx, float a1);
 
 // INFERRED: globals at fixed addresses
 extern const char* g_defaultString; // 0x9317fc
@@ -567,47 +491,9 @@ struct IDispatcher
 
 extern IDispatcher* g_dispatcher; // 0x96d52c
 
-extern "C" void __fastcall fn_004492d0(void* self, int unusedEdx, bool force)
-{
-	if (!force)
-	{
-		const std::string& cur = *reinterpret_cast<std::string*>(reinterpret_cast<char*>(self) + 0x158);
-		if (!(cur != g_defaultString))
-			return;
-	}
-
-	fn_004490c0(self, 0, g_floatConst);
-	((CRenderSettings*)self)->setMinMeshDetail(g_floatConst);
-	fn_004490c0(self, 0, g_floatConst);
-	fn_00448fd0(self, 0, g_floatConst);
-	fn_00448f40(self, 0, g_floatConst);
-	fn_00448fd0(self, 0, g_floatConst);
-
-	std::string s(g_defaultString);
-	void* sub = self ? reinterpret_cast<char*>(self) + 0x14 : 0;
-	g_dispatcher->slot3(sub, s);
-}
-
 // INFERRED: this is boost::shared_ptr<Script>::create-style code (Creatable<Instance>::create<Script>(arg)).
 // It returns its hidden result pointer in eax.
-extern "C" int __fastcall fn_0045f340(void* self, int unusedEdx, int a1);
 // INFERRED: shared_ptr<Script>(Script*, Creatable<Instance>::Deleter) ctor; the Deleter is passed as one dword.
-extern "C" void* __fastcall fn_0045c0f0(void* self, int unusedEdx, void* p, int deleter);
-
-extern "C" void* fn_0045f730(void* result, int arg)
-{
-	// INFERRED: Deleter holds a bool flag, initially false
-	int deleter = 0;
-	void* mem = malloc(0x178);
-	void* obj = 0;
-	if (mem)
-	{
-		fn_0045f340(mem, 0, arg);
-		obj = mem;
-	}
-	fn_0045c0f0(result, 0, obj, deleter);
-	return result;
-}
 
 extern "C" void __fastcall fn_006a107c(CRobloxWnd* self, int unusedEdx);
 
@@ -650,19 +536,6 @@ extern "C" void __fastcall fn_0045fd80(CRobloxWnd* self, int unusedEdx)
 }
 
 // INFERRED: Script ctor (0x5c9f70) is thiscall with one stack arg; shared_ptr<Script,Deleter> ctor (0x5c92e0) is thiscall (ptr, deleter).
-extern "C" void __fastcall fn_005c9f70(void* self, int unusedEdx, void* arg);
-extern "C" void __fastcall fn_005c92e0(void* self, int unusedEdx, void* ptr, int deleter);
-
-// INFERRED: sret-style factory returning boost::shared_ptr<RBX::Script> via hidden first arg
-extern "C" void* fn_005ca1c0(void* ret, void* arg)
-{
-	int deleter = 0;
-	void* p = malloc(0x160);
-	if (p)
-		fn_005c9f70(p, 0, arg);
-	fn_005c92e0(ret, 0, p, deleter);
-	return ret;
-}
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Pants, RBX::Clothing, RBX::sPants>::Creator::create()
     const;
@@ -761,60 +634,6 @@ struct SharedCount
 // The brief's declaration of this callee as a __fastcall helper with 7 args
 // does not match the call site.
 
-extern "C" void __cdecl fn_0047d410(SharedCount* a, int* b, int* c);
-extern "C" void __fastcall fn_004d7d50(void* self, int unusedEdx, void* func);
-extern "C" void __fastcall fn_004915b0(SlotBase* self, int unusedEdx, void* outSharedPtr, void* a);
-extern "C" void __fastcall fn_0056a900(SignalImpl* self, int unusedEdx, void* ret, void* slotData, void* any);
-
-extern "C" Connection* __fastcall fn_004d81c0(
-    Owner* self, int unusedEdx, Connection* ret, int* value, SlotBase* slot, void* unused4)
-{
-	SlotData* d = slot->data;
-	if (!d || d->connectionState == 0)
-	{
-		ret->p1 = 0;
-		ret->p2 = 0;
-		ret->flag = 0;
-		return ret;
-	}
-
-	int* p = (int*)::operator new(4);
-	if (p)
-		*p = *value;
-
-	SharedCount sc;
-	::new (&sc) boost::detail::shared_count((int*)(p));
-	SharedCount tmp;
-	fn_0047d410(&tmp, p, p);
-
-	AnyHolder* any = 0;
-	fn_004d7d50(&any, 0, (char*)slot + 8);
-
-	struct
-	{
-		void* a;
-		void* b;
-	} sharedData;
-
-	fn_004915b0(slot, 0, &sharedData, &sharedData);
-
-	fn_0056a900(self->signal, 0, ret, sharedData.a, &sc);
-
-	if (any)
-		any->vt->dtor(any, 0, 1);
-
-	sp_counted_base* pn = sc.pn;
-	if (pn)
-	{
-		if (--pn->use_count == 0)
-		{
-			pn->dispose();
-			if (--pn->weak_count == 0)
-				pn->unused();
-		}
-	}
-	return ret;
-}
 #pragma float_control(pop)
 
 extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);
@@ -900,7 +719,6 @@ void* __cdecl f()
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // util/http.cpp; it is MFC library code. Names/layout INFERRED from the body.
 
 struct Fn007bca0bModuleState
@@ -935,8 +753,6 @@ static void __fastcall destroyStringImpl(String* s, int)
 
 DestroyStringFunction destroyString = (DestroyStringFunction)destroyStringImpl;
 
-// ---- merged from BoostThreadStartup.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <boost/thread/detail/config.hpp>
 
 #include <boost/thread/thread.hpp>
@@ -1020,7 +836,6 @@ namespace
 		const boost::function0<void>& m_threadfunc;
 		bool m_started;
 	};
-
 } // unnamed namespace
 
 extern "C"
@@ -1289,5 +1104,4 @@ namespace boost
 	{
 		return m_threads.size();
 	}
-
 } // namespace boost

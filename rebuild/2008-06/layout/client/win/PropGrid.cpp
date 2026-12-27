@@ -473,7 +473,6 @@ namespace Wml
 	{
 		fn_00542930(this, 0);
 	}
-
 } // namespace Wml
 
 // INFERRED: opaque G3D::ReferenceCountedPointer<Texture>; layout is one pointer.
@@ -488,21 +487,9 @@ struct TexOwner
 	TexPtr tex;
 };
 
-extern "C" TexPtr* __fastcall fn_004f0820(TexPtr* self, int unusedEdx, const TexPtr* src);
-
-// Returns a copy of the texture pointer at +0x2c through a hidden return slot.
-extern "C" TexPtr* __fastcall fn_00552720(TexOwner* self, int unusedEdx, TexPtr* out)
-{
-	fn_004f0820(out, 0, &self->tex);
-	return out;
-}
-
 template class boost::_bi::value<CPropGrid*>;
 template class boost::_bi::value<RBX::Reflection::ClassDescriptor const*>;
 
-
-// ---- merged from HolderPropertyDescriptor.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // 0042b950: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
@@ -538,13 +525,6 @@ struct HolderFn
 // Alias the member-constructor symbol to the fixed-convention fn_ name.
 #pragma comment(linker, "/alternatename:??0HolderFn@@QAE@PBX@Z=@fn_0041a820@12")
 
-// INFERRED: the allocator call at 0x6a0920 is operator new(size_t).
-// virtual placeholder* clone() const { return new holder(held); }
-extern "C" void* __fastcall fn_0041a890(void* self, int unusedEdx)
-{
-	return new HolderFn((const char*)self + 8);
-}
-
 // INFERRED: boost::shared_ptr<T> ctor(T* p): sp_counted_base_impl<T*, checked_deleter<T>> with use=1, weak=1, ptr at +0xc.
 
 struct CountedBase
@@ -564,20 +544,6 @@ struct SharedPtrHolder
 {
 	CountedBase* pn;
 };
-
-extern "C" SharedPtrHolder* __fastcall fn_0041ae30(SharedPtrHolder* self, int unusedEdx, void* p)
-{
-	self->pn = 0;
-	CountedBase* c = (CountedBase*)::operator new(0x10);
-	if (c)
-	{
-		c->use = 1;
-		c->weak = 1;
-		c->ptr = p;
-	}
-	self->pn = c;
-	return self;
-}
 
 // INFERRED: this is a boost::signals connect() wrapper that forwards to
 // signal_base_impl::connect_slot(slot_any, name_any, shared_ptr<data_t>, at).
@@ -637,61 +603,6 @@ struct SignalOwner
 {
 	SignalImpl* impl;
 };
-
-extern "C" void __cdecl fn_0047d410(void* sp, void* a, void* b);
-extern "C" void __fastcall fn_0042b220(void* anyOut, int unusedEdx, void* func);
-extern "C" void __fastcall fn_004915b0(void* slot, int unusedEdx, void* retSharedPtr);
-extern "C" void __fastcall fn_0056a900(SignalImpl* self, int unusedEdx, SigConnection* result, void* slotAny,
-    void* nameAny, void* dataPtr0, void* dataPtr1, int at);
-
-extern "C" SigConnection* __fastcall fn_0042b400(
-    SignalOwner* self, int unusedEdx, SigConnection* result, int* group, SlotObj* slot, int at)
-{
-	char* d = slot->data;
-	if (d == 0 || *(int*)(d + 8) == 0)
-	{
-		result->body = 0;
-		result->count = 0;
-		result->controlling = 0;
-		return result;
-	}
-
-	int* raw = (int*)::operator new(4);
-	if (raw)
-	{
-		*raw = *group;
-	}
-
-	SharedPtrInt nameSp;
-	nameSp.px = raw;
-	::new (&nameSp.pn) boost::detail::shared_count((int*)(raw));
-	fn_0047d410(&nameSp, raw, raw);
-
-	AnyHolder slotAny;
-	fn_0042b220(&slotAny, 0, (char*)slot + 8);
-
-	struct
-	{
-		void* px;
-		void* pn;
-	} data;
-
-	fn_004915b0(slot, 0, &data);
-
-	fn_0056a900(self->impl, 0, result, &slotAny, &nameSp, data.px, data.pn, at);
-
-	if (slotAny.content)
-	{
-		delete slotAny.content;
-	}
-
-	if (nameSp.pn)
-	{
-		nameSp.pn->dispose();
-		nameSp.pn->destroy();
-	}
-	return result;
-}
 
 struct Flag
 {

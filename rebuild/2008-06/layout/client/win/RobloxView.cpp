@@ -95,7 +95,7 @@ void CRobloxView::OnInitialUpdate()
 		bindName(0x8043, RBX::Name::lookup("SelectionRotate"));
 		bindName(0x8044, RBX::Name::lookup("SelectionTilt"));
 		window.finishAttach(); // 0045ead0
-		if (RBX::ChangeHistoryService* history = DM()->create<RBX::ChangeHistoryService>())
+		if (RBX::ChangeHistoryService* history = DM()->find<RBX::ChangeHistoryService>())
 			history->initializeBase(); // 00452a00, 0058c5e0
 	}
 	catch (std::exception& error)
@@ -513,7 +513,6 @@ void __cdecl collectSelection(XmlElement*, boost::shared_ptr<Instance>);
 
 namespace RBX
 {
-
 	void recordCameraHistory(const char*, const Instance*);
 }
 

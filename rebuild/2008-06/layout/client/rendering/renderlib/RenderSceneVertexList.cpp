@@ -151,10 +151,6 @@ extern "C" void fn_00547440(void* self, V3* lo, V3* hi)
 	}
 }
 
-extern "C" int __fastcall fn_00503100(void* self, int unusedEdx, int a1); // INFERRED: G3D Array<const void*>::resize
-extern "C" int __fastcall fn_004806b0(void* self, int unusedEdx, int a1); // INFERRED: G3D Array resize
-extern "C" int __fastcall fn_0054bda0(void* self, int unusedEdx, int a1);
-
 struct DwordArrayHolder
 {
 	unsigned int* data;
@@ -165,40 +161,14 @@ extern "C" unsigned int* __fastcall fn_0054ae90(DwordArrayHolder* self, int unus
 	return self->data + index;
 }
 
-extern "C" int __fastcall fn_0054ad30(void* self, int unusedEdx);
-
 // INFERRED: unknown globals (static objects) in the original image
 extern "C" char g_009738ac[];
 extern "C" char g_009738c4[];
-extern "C" char g_009738f0[];
 extern "C" char g_009738fc[];
 extern "C" char g_00973928[];
 extern "C" char g_00973934[];
 
-extern "C" void fn_00547f60()
-{
-	fn_00503100(g_009738f0, 0, 1);
-	fn_00503100(g_009738fc, 0, 1);
-	fn_0054bda0(g_00973934, 0, 1);
-	fn_00503100(g_00973928, 0, 1);
-	fn_004806b0(g_009738c4, 0, 1);
-	*(int*)fn_0054ae90((DwordArrayHolder*)g_009738c4, 0, 0) = 1;
-	fn_0054ad30(g_009738ac, 0);
-}
-
-// ---- merged from ArrayCtor.cpp ----
 namespace ArrayCtorNs {
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
-extern "C" int __fastcall fn_0054d390(void* self, int unusedEdx, int a1, int a2);
-
-// INFERRED: constructor-like wrapper (returns this) that forwards two zero args to fn_0054d390
-extern "C" void* __fastcall fn_0054bec0(void* self, int unusedEdx)
-{
-	fn_0054d390(self, 0, 0, 0);
-	return self;
-}
-
 // INFERRED: object has an int field at +4; unknown class, so a plain struct stands in.
 struct Obj54bf90
 {
@@ -312,28 +282,9 @@ extern "C" void* __fastcall fn_00553850(void* self, int unusedEdx, void* out)
 	fn_005444a0(out, 0, *(int*)((char*)self + 0xc), (int)self);
 	return out;
 }
-
 }
 
 struct Fn54A9F0Obj;
-
-extern "C" int __fastcall fn_0054bf50(void* self, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6);
-extern "C" int __fastcall fn_0054bfe0(void* self, int unusedEdx);
-extern "C" void __fastcall fn_00481520(void* self, int unusedEdx);
-extern "C" void __fastcall fn_004f0810(void* self, int unusedEdx);
-
-extern "C" Fn54A9F0Obj* __fastcall fn_0054a9f0(Fn54A9F0Obj* self, int unusedEdx)
-{
-	char* p = (char*)self;
-	// INFERRED: disassembly pushes no stack args to fn_0054bf50 here; the callee
-	// reads them as garbage, so pass zeros to keep the call shape.
-	fn_0054bf50(p, 0, 0, 0, 0, 0, 0, 0);
-	fn_00481520(p + 0xc, 0);
-	fn_0054bfe0(p + 0x18, 0);
-	fn_00481520(p + 0x24, 0);
-	fn_004f0810(p + 0x30, 0);
-	return self;
-}
 
 // INFERRED: no headers were available, so the callee declarations below are
 // local and written to produce the same mangled names as the originals.

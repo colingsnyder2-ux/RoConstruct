@@ -82,7 +82,6 @@ extern G3D::Vector2 canvasSize;
 namespace RBX
 {
 	class ServiceProvider;
-
 }
 
 void S::processEvent(const Event* event)
@@ -143,9 +142,6 @@ void S::processEvent(const Event* event)
 	stats->elapsed += clockSeconds() - started;
 }
 
-
-// ---- merged from DataModel.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "util/RunStateOwner.h"
@@ -217,7 +213,6 @@ namespace RBX
 
 		return dataModel->getMutex();
 	}
-
 }
 
 #include "util/standardout.h"
@@ -288,7 +283,6 @@ namespace RBX
 		GuiBuilder builder;
 		builder.buildGui(adorn, this, workspace.get());
 	}
-
 }
 
 #include <limits>
@@ -484,10 +478,7 @@ namespace RBX
 		_snprintf(szText, 64, "%g, %g, %g", value.r, value.g, value.b);
 		return szText;
 	}
-}
 
-namespace RBX
-{
 	namespace Render
 	{
 		static std::string getMaxRes()
@@ -499,7 +490,6 @@ namespace RBX
 			// INFERRED: the separator literal at 0x80f0cc is "x"
 			return w + "x" + h;
 		}
-
 	}
 }
 
@@ -509,17 +499,8 @@ std::string Local_005019f0_keep()
 	return RBX::Render::getMaxRes();
 }
 
-// INFERRED: this is boost::lexical_cast<unsigned short>(const std::string&) instantiated out of line.
-// The disassembly shows the usual steps: stringstream, unsetf(skipws), precision(5),
-// operator<<(string), operator>>(unsigned short), get()==EOF check, and a bad_lexical_cast throw otherwise.
-extern "C" unsigned short fn_005e01b0(const std::string& s)
-{
-	return boost::lexical_cast<unsigned short>(s);
-}
-
 namespace RBX
 {
-
 	boost::shared_ptr<DataModel> DataModel::createDataModel(bool start)
 	{
 		boost::shared_ptr<DataModel> result = Creatable<Instance>::create<DataModel>();
@@ -528,7 +509,6 @@ namespace RBX
 		result->renderEnabled = true;
 		return result;
 	}
-
 }
 
 double RBX::DataModel::getDutyCycle() const
@@ -608,7 +588,6 @@ namespace RBX
 			break;
 		}
 	}
-
 }
 
 #include "v8tree/PropertyChanged.h"
@@ -627,7 +606,6 @@ namespace RBX
 		ServiceProvider::onDescendentRemoving(instance);
 		setDirty(true);
 	}
-
 }
 
 #include "LocalBackpack2008/LocalBackpack2008.h"
@@ -700,10 +678,7 @@ namespace RBX
 	{
 		return Name::declare<sDataModel>();
 	}
-}
 
-namespace RBX
-{
 	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
@@ -745,7 +720,6 @@ namespace RBX
 			ScriptContext::propScriptsDisabled.setValue(script, false);
 		}
 	}
-
 }
 
 template class boost::shared_ptr<boost::recursive_mutex>;
@@ -1073,10 +1047,7 @@ namespace RBX
 	static Reflection::BoundFuncDesc<DataModel, std::string(std::string, std::string, bool), 3> f_httpPost(
 	    &DataModel::httpPost, "HttpPost", "url", "data", "synchronous", false,
 	    (Reflection::FunctionDescriptor::Security)4);
-}
 
-namespace RBX
-{
 	double RunService::getIdleCpuPercent() const
 	{
 		double idle = 1.0 - (1.0 / framePeriod) * (unknown0x1d8 + unknown0x1d0 + unknown0x1c8);
@@ -1084,10 +1055,6 @@ namespace RBX
 	}
 }
 
-
-
-// ---- merged from DataModelOnDescendentAdded.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: no class header available; callees declared by address. Target is a
 // __thiscall member with one stack arg, written as __fastcall(self, edx, arg) -> ret 4.
 
@@ -1106,7 +1073,6 @@ namespace RBX
 		ServiceProvider::onDescendentAdded(instance);
 		setDirty(true);
 	}
-
 }
 
 // INFERRED: RBX::Workspace::update (placeholder name for 005a0e30)

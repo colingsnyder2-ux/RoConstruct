@@ -5,61 +5,16 @@
 // INFERRED: the disassembly pushes one stack argument for fn_0054c630 and fn_00541da0, so they
 
 extern "C" int* fn_0054c630(int node);
-extern "C" int* fn_00541da0(int node);
-extern "C" char* fn_00541d90(int node);
-extern "C" int* fn_0054c640(int node);
-extern "C" int* __fastcall fn_005423f0(void* self, int unusedEdx);
-
-extern "C" void __fastcall fn_00544070(void* self, int unusedEdx, int wherenode)
-{
-	int pnode = *fn_0054c630(wherenode);
-
-	*fn_0054c630(wherenode) = *fn_00541da0(pnode);
-
-	if (*fn_00541d90(*fn_00541da0(pnode)) == 0)
-		*fn_0054c640(*fn_00541da0(pnode)) = wherenode;
-
-	*fn_0054c640(pnode) = *fn_0054c640(wherenode);
-
-	if (wherenode == *fn_005423f0(self, 0))
-		*fn_005423f0(self, 0) = pnode;
-	else if (wherenode == *fn_00541da0(*fn_0054c640(wherenode)))
-		*fn_00541da0(*fn_0054c640(wherenode)) = pnode;
-	else
-		*fn_0054c630(*fn_0054c640(wherenode)) = pnode;
-
-	*fn_00541da0(pnode) = wherenode;
-	*fn_0054c640(wherenode) = pnode;
-}
 
 // INFERRED: 8-byte value returned via out pointer (arg1); arg2 unused. Callee is SortedVertex ctor (reset of *this).
-extern "C" void __fastcall fn_005428f0(void* self, int unusedEdx);
-
-extern "C" int* __fastcall fn_00544570(int* self, int unusedEdx, int* out, int unused)
-{
-	int a = self[0];
-	int b = self[1];
-	fn_005428f0(self, 0);
-	out[0] = a;
-	out[1] = b;
-	return out;
-}
 
 // Derived std::logic_error-style exception ctor: base ctor, then store derived vtable.
 struct LogicErrorDerived;
 
 // std::logic_error::logic_error(const std::string&), __thiscall, 1 stack arg
-extern "C" LogicErrorDerived* __fastcall fn_00402420(LogicErrorDerived* self, int unusedEdx, const void* msg);
 
 // INFERRED: vtable of the derived exception class (unknown global, address-named)
 extern "C" char g_0080b128[];
-
-extern "C" LogicErrorDerived* __fastcall fn_004024a0(LogicErrorDerived* self, int unusedEdx, const void* msg)
-{
-	fn_00402420(self, 0, msg);
-	*(const void**)self = g_0080b128;
-	return self;
-}
 
 // INFERRED: no class header was provided, so a minimal local declaration of
 // Wml::ConvexHull2<float>::SortedVertex stands in for it. The real layout is
@@ -86,20 +41,10 @@ namespace Wml
 			int m_iIndex;
 		};
 	};
-
 }
 
 // INFERRED: both callees pop one stack arg at the call site (add esp,4), so they are declared with one cdecl arg.
 extern "C" int* fn_0054c630(int a1);
-extern "C" char* fn_00542e00(int a1);
-
-// INFERRED: node is a pointer-sized handle. fn_0054c630 returns a pointer to its next link.
-extern "C" int fn_005450f0(int node)
-{
-	while (*fn_00542e00(*fn_0054c630(node)) == 0)
-		node = *fn_0054c630(node);
-	return node;
-}
 
 // INFERRED: the target bytes use the unoptimized frame style (push ebp, local
 // copy of this at [ebp-4]), so optimization is turned off for this file with
@@ -136,5 +81,4 @@ namespace Wml
 	// scalar deleting destructor for ConvexHull3<float>::Triangle.
 	template class ConvexHull3<float>;
 	template class ConvexHull3<float>::Triangle;
-
 }

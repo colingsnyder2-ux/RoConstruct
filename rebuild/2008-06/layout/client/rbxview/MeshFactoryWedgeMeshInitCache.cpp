@@ -41,45 +41,6 @@ namespace
 	};
 }
 
-extern "C" int fn_004ef7b0(const float* a, int b, const float* c)
-{
-	boost::call_once(fn_004d98d0, g_once_flag_0097274c);
-
-	char* reg = g_registry_00972734;
-	LockGuard guard(reg + 0x10);
-
-	Key key;
-	key.x = a[0];
-	key.y = a[1];
-	key.z = a[2];
-	key.i = b;
-	key.u = c[0];
-	key.v = c[1];
-
-	char* map = reg + 0x3c;
-
-	// equal_range-style lookup: range[0] = lower bound, range[1] = upper bound
-	int range[2];
-	fn_004e8720(map, 0, (int)range, (int)&key);
-
-	int endMarker = *(int*)(map + 0x18);
-
-	if (range[1] == endMarker)
-	{
-		// not found: create and insert
-		int mem = (int)::operator new(0x8c);
-		int obj = 0;
-		if (mem)
-			obj = fn_005004d0((void*)mem, 0, (int)a, b, (int)c);
-		int slot = fn_004ea000(map, 0, (int)&key);
-		fn_00598fa0((void*)slot, 0, obj);
-		return obj;
-	}
-
-	// found: return cached value stored in the node
-	return *(int*)((char*)range[1] + 0x24);
-}
-
 // INFERRED: arg1 is a render-device-like object with vtable slots 0x38 (set frame) and 0x40 (draw).
 // INFERRED: callees are named only by mangled symbol, so they use the fn_ convention.
 struct Dev;
@@ -228,8 +189,6 @@ struct Local_004d8760
 	int f(int a, int b, int c);
 };
 
-extern "C" bool __cdecl fn_0060a2f0(int* p);
-
 extern "C" Local_004d8760* __fastcall fn_004d8760(Local_004d8760* self, int unusedEdx, int a, int b, int c)
 {
 	int local[2];
@@ -329,9 +288,7 @@ extern "C" DerivedBuilder* __fastcall fn_004fdaf0(
 	return self;
 }
 
-// ---- merged from MeshCtorLevelBuilder.cpp ----
 namespace MeshCtorLevelNs {
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: no native headers were visible, so all types and callees are declared locally.
 // INFERRED: this is a Mesh-derived constructor that builds one Level via a LevelBuilder.
 // INFERRED: the exact LevelBuilder layout and the mapToUvw_Legacy signature are guesses.
@@ -440,5 +397,4 @@ extern "C" MeshSelf* __fastcall fn_005004d0(
 	releaseRc(*(RcObj**)(builder + 0xc));
 	return self;
 }
-
 }

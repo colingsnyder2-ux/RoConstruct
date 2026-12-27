@@ -1,5 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxView.h"
+#include "CRenderSettings.h"
 #include "LogManager.h"
 #include "v8datamodel/DataModel.h"
 #include "GLG3D/RenderDevice.h"
@@ -10,7 +11,6 @@
 // INFERRED: Ogre imports declared locally (VisualEngine2008.h needs OgrePrerequisites.h, not on the include path).
 namespace Ogre
 {
-
 	class ColourValue
 	{
 	public:
@@ -48,7 +48,6 @@ namespace Ogre
 extern "C" unsigned long fn_00678510(void); // getVideoMemory
 extern "C" char* fn_00412d50(void);         // CRenderSettings singleton
 extern "C" void fn_004d71a0(bool value);
-extern "C" int __fastcall fn_00449440(void* self, int unusedEdx);
 extern "C" int fn_0045b0d0(void);
 
 // INFERRED: G3D headers not available; local stand-in for GWindow::Settings (0x60 bytes, width/height first, string at +0x40).
@@ -69,7 +68,6 @@ namespace RBX
 {
 	extern bool shadowsEnabled; // 0096de64 (the draft called it RBX::shadowsEnabled)
 	extern const char sDebugSettings[];
-
 }
 
 void CRobloxWnd::initRbxGfxRenderer(int width, int height)
@@ -177,7 +175,7 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 	}
 	catch (std::exception& e)
 	{
-		if (*(int*)(base + 0x60) == 0 && fn_00449440(fn_00412d50(), 0) == 1)
+		if (*(int*)(base + 0x60) == 0 && CRenderSettings::singleton().getLatchedGraphicsMode() == CRenderSettings::AutoGraphicsMode)
 		{
 			++*(int*)(base + 0x60);
 			RBX::StandardOut::singleton()->print(

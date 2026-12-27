@@ -66,7 +66,6 @@ extern "C" char g_00846354[]; // INFERRED: unnamed global at 0x00846354 in the o
 extern "C" char g_00849e6c[]; // INFERRED: unnamed global at 0x00849e6c in the original
 // INFERRED: class layout unknown; modeled as raw dword array with the analog's structure.
 extern "C" int __stdcall fn_0062bc80(int a1);
-extern "C" unsigned int __cdecl fn_005c38f0();
 
 struct Local_0062c660
 {
@@ -98,40 +97,6 @@ inline Local_0062c660_Cleanup::~Local_0062c660_Cleanup()
 		object->~Local_0062c660();
 }
 
-extern "C" Local_0062c660* __fastcall fn_0062c660(Local_0062c660* self, int unusedEdx, int initialize)
-{
-	Local_0062c660_Cleanup cleanup(self, initialize);
-	self->data[0x1c / 4] = fn_005c38f0();
-	self->data[0] = ((int)&g_00846354);
-	self->data[0x10 / 4] = ((int)&g_00846344);
-	self->data[0x14 / 4] = ((int)&g_0084633c);
-	self->data[0x20 / 4] = ((int)&g_00846334);
-	self->data[0x24 / 4] = ((int)&g_00846324);
-	self->data[0x44 / 4] = ((int)&g_00846314);
-	self->data[0x64 / 4] = ((int)&g_00846304);
-	self->data[0x84 / 4] = ((int)&g_008462f4);
-	self->data[0xa4 / 4] = ((int)&g_008462e4);
-	self->data[0xc4 / 4] = ((int)&g_008462d4);
-	self->data[0x130 / 4] = ((int)&g_008462c8);
-	self->data[0x1a0 / 4] = ((int)&g_008462b8);
-	self->data[0x1c0 / 4] = ((int)&g_008462ac);
-	self->data[0x1cc / 4] = ((int)&g_00846294);
-
-	*(unsigned int*)((char*)self + 0x134 + ((int*)self->data[0x134 / 4])[1]) = ((int)&g_00846288);
-	*(unsigned int*)((char*)self + 0x134 + ((int*)self->data[0x134 / 4])[2]) = ((int)&g_00846280);
-	*(unsigned int*)((char*)self + 0x134 + ((int*)self->data[0x134 / 4])[3]) = ((int)&g_00846264);
-
-	int offset = ((int*)self->data[0x134 / 4])[1];
-	*(int*)((char*)self + 0x130 + offset) = offset - 0x2b8;
-	offset = ((int*)self->data[0x134 / 4])[2];
-	*(int*)((char*)self + 0x130 + offset) = offset - 0x2c0;
-	offset = ((int*)self->data[0x134 / 4])[3];
-	*(int*)((char*)self + 0x130 + offset) = offset - 0x2c8;
-
-	cleanup.object = 0;
-	return self;
-}
-
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Hole, RBX::Feature, RBX::sHole>::Creator::create()
     const;
 template class RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance, enum RBX::NormalId>;
@@ -153,7 +118,6 @@ namespace RBX
 	template class FactoryProduct<Network::Player, Instance, Network::sPlayer>;
 
 	char sArrowTool[] = "Arrow";
-
 }
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Network::Client, RBX::Network::Peer,
@@ -230,17 +194,7 @@ extern "C" void __fastcall fn_005bf0d0(void* self, int edx)
 	kill_instance(self);
 }
 
-extern "C" void __fastcall fn_005d1cb0(void* self)
-{
-	kill_instance(self);
-}
-
 extern "C" void __fastcall fn_005d3bc0(void* self)
-{
-	kill_instance(self);
-}
-
-extern "C" void __fastcall fn_0062ba70(void* self)
 {
 	kill_instance(self);
 }

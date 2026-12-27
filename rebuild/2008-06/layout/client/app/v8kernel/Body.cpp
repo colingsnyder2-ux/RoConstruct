@@ -282,13 +282,11 @@ namespace RBX
 		boost::call_once(&initWorldBody, worldBodyFlag);
 		return worldBody;
 	}
-}
 
 // Flags copied from BodyPrimitive2008Body.cpp (the sibling Body rows).
 // The other Body rows of this assignment already have bodies and are not repeated here:
 //   accumulateTorque 006060b0 and getBranchMass 00613f00 are the out-of-line COMDATs of the in-class inline bodies in
-namespace RBX
-{
+
 	// 00599360
 	void Body::updatePV() const
 	{
@@ -343,7 +341,6 @@ namespace RBX
 			addPair(Controller::AI_FLEE_CONTROLLER, "Flee");
 			addPair(Controller::NO_CONTROLLER, "None");
 		}
-
 	}
 }
 
@@ -372,13 +369,9 @@ namespace RBX
 }
 
 // INFERRED: EnumDescriptor ctor (protected member, called via thiscall)
-extern "C" void* __fastcall fn_0056c590(
-    EnumDescPartType* self, int unusedEdx, const char* name, const std::type_info* type);
 // INFERRED: std::_Tree ctor (identical-code-folded instantiation)
-extern "C" void* __fastcall fn_00446110(void* self, int unusedEdx, const void* comp, const void* alloc);
 // operator new style allocator
 // INFERRED: EnumDesc::addPair (folded instantiation)
-extern "C" void __fastcall fn_0064d530(EnumDescPartType* self, int unusedEdx, int value, const char* name);
 
 extern "C" char g_00832dc4; // INFERRED: vftable of EnumDesc<PartType>
 
@@ -415,25 +408,4 @@ static inline void initVec(VecLike* v)
 	v->first = 0;
 	v->last = 0;
 	v->end = 0;
-}
-
-extern "C" EnumDescPartType* __fastcall fn_00614e00(EnumDescPartType* self, int unusedEdx)
-{
-	char comp;
-	char alloc;
-
-	fn_0056c590(self, 0, "PartType", &typeid(RBX::PartType));
-	self->vfptr = &g_00832dc4;
-	fn_00446110(self->mapA, 0, &comp, &alloc);
-	fn_00446110(self->mapB, 0, &comp, &alloc);
-	initVec(&self->v0);
-	initVec(&self->v1);
-	initVec(&self->v2);
-	initVec(&self->v3);
-	initVec(&self->v4);
-
-	fn_0064d530(self, 0, RBX::BALL, "Ball");
-	fn_0064d530(self, 0, RBX::BLOCK, "Block");
-	fn_0064d530(self, 0, RBX::CYLINDER, "Cylinder");
-	return self;
 }

@@ -230,33 +230,9 @@ struct HolderClone
 // INFERRED: linker alias from the constructor's mangled name to the extern "C" fastcall helper.
 #pragma comment(linker, "/alternatename:??0HolderClone@@QAE@PBX@Z=@fn_0042b010@12")
 
-// boost::any::holder<boost::function<void(shared_ptr<Instance>)>>::clone() const
-extern "C" void* __fastcall fn_0042b080(void* self, int unusedEdx)
-{
-	// return new holder(held);
-	return new HolderClone((char*)self + 8);
-}
-
 // INFERRED: the callee at 0x5875e0 takes one stack argument (the instance) and
 // returns the signal object. The other four pushed dwords are consumed by
 // fn_0042b400, which has ret 0x10.
-extern "C" char* __stdcall fn_005875e0(int instance);
-extern "C" int __fastcall fn_0042b400(void* self, int unusedEdx, int a1, int a2, int a3, int a4);
-
-// INFERRED: ecx is unused by the target; arg1 is an output/result block that is also returned.
-extern "C" int* __fastcall fn_0042b680(void* self, int unusedEdx, int* out, int instance, int a3, int a4)
-{
-	if (instance != 0)
-	{
-		char* sig = fn_005875e0(instance);
-		fn_0042b400(sig + 0x10, 0, (int)out, (int)&a4, a3, 0);
-		return out;
-	}
-	out[1] = 0;
-	out[2] = 0;
-	*((char*)out + 0xc) = 0;
-	return out;
-}
 
 extern "C" char g_00810618[];
 
@@ -405,7 +381,6 @@ void __cdecl func_00418f10(const Value* source, Value* destination, int operatio
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 extern const RBX::Name* g_00973cd4;
 
@@ -472,56 +447,6 @@ extern CRITICAL_SECTION g_viewCs; // 0x96df6c
 extern const double kPendingIdle; // 0x8199d0
 extern bool g_flag;               // 0x96de64
 extern void* g_ogreRoot;          // 0x97db48
-
-extern "C" void __fastcall fn_00411b40(DMLock* lock, int unusedEdx, void* sp0, void* sp1);
-extern "C" RenderSettingsLike& fn_00412d50();
-extern "C" void __fastcall fn_005773c0(DMLock* lock, int unusedEdx);
-
-extern "C" void __fastcall fn_0045c890(ViewSelf* self, int unusedEdx)
-{
-	EnterCriticalSection(&g_viewCs);
-	if (self->pending == kPendingIdle)
-	{
-		LeaveCriticalSection(&g_viewCs);
-		return;
-	}
-	double dt = self->pending;
-	self->pending = kPendingIdle;
-	LeaveCriticalSection(&g_viewCs);
-
-	if (self->view && self->ws)
-	{
-		DMLock lock;
-		fn_00411b40(&lock, 0, self->ws, self->wsCount);
-
-		float a = self->view->getA();
-		float b = self->view->getB();
-		// INFERRED: scale a/b by dt-dependent factors (constants at 0x819b38..0x819b50)
-		if (dt > 0.0)
-		{
-			a *= 1.0f;
-			b *= 1.0f;
-		}
-
-		RenderSettingsLike& rs = fn_00412d50();
-		a = rs.maxA < a ? rs.maxA : a;
-		a = rs.minA > a ? rs.minA : a;
-		b = rs.maxB < b ? rs.maxB : b;
-		b = rs.minB > b ? rs.minB : b;
-
-		if (self->ws->holder)
-		{
-			Vec3 d = {0, 0, 0};
-			float len = sqrtf(d.x * d.x + d.y * d.y + d.z * d.z);
-			if ((self->mode == 4 || self->mode == 3) && g_ogreRoot)
-			{
-				g_flag = false;
-			}
-			self->view->set(a, b, g_flag, len);
-		}
-		fn_005773c0(&lock, 0);
-	}
-}
 
 // INFERRED: CRobloxWnd's real header was not provided; treat it as an opaque CWnd-derived object.
 struct CRobloxWnd;
@@ -599,25 +524,6 @@ extern "C" bool __fastcall fn_0045e7a0(CRobloxWnd* self, int unusedEdx)
 	return true;
 }
 
-// INFERRED: the owning class is unknown, so the object is taken as a raw pointer.
-// Layout from the disassembly: boost::mutex at +0x240, boost::condition at +0x264.
-// INFERRED: the function is a thiscall taking a double timeout, with void return.
-extern "C" void __fastcall fn_00554e10(char* self, int unusedEdx, double seconds)
-{
-	// clamp the timeout to >= 0
-	double zero = 0.0;
-	const double& t = (zero > seconds) ? zero : seconds;
-	seconds = t;
-
-	boost::xtime xt;
-	boost::xtime_get(&xt, 1);
-	// INFERRED: the scale is 1e9 (nanoseconds); it is added to the nsec field only, as in the disassembly.
-	xt.nsec += (int)(seconds * 1000000000.0);
-
-	boost::mutex::scoped_lock lock(*(boost::mutex*)(self + 0x240));
-	((boost::condition*)(self + 0x264))->timed_wait(lock, xt);
-}
-
 // INFERRED: global holding the declared Name's address at 0x00973ec4
 extern const RBX::Name* g_00973ec4;
 
@@ -628,12 +534,6 @@ extern "C" void fn_007f2bd0()
 
 // INFERRED: the target is a bare thunk (single jmp to 0x00455ea0). Its signature is
 // unknown, so both functions are declared with no parameters and the call compiles to a tail jump.
-extern "C" void fn_00455ea0();
-
-extern "C" void fn_00456400()
-{
-	fn_00455ea0();
-}
 
 // INFERRED: field layout comes from the disassembly offsets; the types are guesses.
 // INFERRED: the by-value 8-byte argument has a user-defined copy constructor
@@ -671,21 +571,5 @@ struct EventDataLike
 };
 
 // MarshaledListener<Instance, DescendantAdded, ...>::remove(EventData*)
-extern "C" void __fastcall fn_004574b0(ListenerTarget* self, int unusedEdx, EventDataLike* arg);
 
-extern "C" void __fastcall fn_00464c60(EventDataLike* self, int unusedEdx)
-{
-	if (self->listener)
-	{
-		try
-		{
-			fn_004574b0(self->listener, 0, self);
-			self->listener->slot2(self->field4, self->pair);
-		}
-		catch (...)
-		{
-		}
-		self->listener = 0;
-	}
-}
 #pragma float_control(pop)

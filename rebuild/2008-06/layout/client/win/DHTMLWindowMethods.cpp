@@ -106,7 +106,6 @@ namespace RBX
 			signature.addArgument(Name::declare(arg2Name, -1), Type::singleton<typename Arg2>(), default2);
 			signature.addArgument(Name::declare(arg3Name, -1), Type::singleton<typename Arg3>(), default3);
 		}
-
 	}
 }
 
@@ -321,18 +320,6 @@ ClassDescriptor& fn_005c3a40()
 {
 	static ClassDescriptor d(fn_0059c7f0(), "Seat");
 	return d;
-}
-
-ClassDescriptor& fn_005d2760()
-{
-	static ClassDescriptor d(fn_0059c7f0(), "SpawnLocation");
-	return d;
-}
-
-const Name* fn_00406770()
-{
-	static const Name& n = Name::declare("RenderSettings", -1);
-	return &n;
 }
 }
 

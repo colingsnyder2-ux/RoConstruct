@@ -36,8 +36,6 @@ namespace RBX
 	}
 }
 
-// ---- Type.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CPropGrid.h"
 #include "reflection/object.h"
 #include <vector>
@@ -54,7 +52,6 @@ namespace RBX
 
 // INFERRED: operator-new-like allocator, called with one dword (size 4).
 // INFERRED: std::list<boost::signals::connection>::_Buynode, thiscall on the object.
-extern "C" void* __fastcall fn_0041a800(void* self, int unusedEdx);
 
 struct Node4
 {
@@ -73,17 +70,6 @@ struct Fn594ae0Holder
 {
 	Fn594ae0Obj* ctor();
 };
-
-extern "C" Fn594ae0Obj* __fastcall fn_00594ae0(Fn594ae0Obj* self, int unusedEdx)
-{
-	Node4* n = (Node4*)::operator new(4);
-	if (n)
-		n->owner = self;
-	self->node = n;
-	self->listNode = fn_0041a800(self, 0);
-	self->field18 = 0;
-	return self;
-}
 
 inline CPropGrid::Item::Item(const RBX::Reflection::PropertyDescriptor* descriptor, CPropGrid* owner) : grid(owner)
 {

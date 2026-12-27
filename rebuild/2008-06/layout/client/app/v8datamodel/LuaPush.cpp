@@ -112,7 +112,6 @@ namespace RBX
 			}
 			return 0;
 		}
-
 	} // namespace Lua
 
 	static Reflection::RefPropDescriptor<JointInstance, PartInstance> prop_Joint_Part0(
@@ -127,17 +126,6 @@ namespace RBX
 	// INFERRED: Value.cpp omitted DoubleValue ("NumberValue") desc_Value static initializer
 	Reflection::BoundProp<double, 1> DoubleValue::desc_Value(
 	    "Value", "Data", &DoubleValue::value, Reflection::PropertyDescriptor::STANDARD);
-
-	class ModelInstance
-	{
-	public:
-		void* findModelModifier();
-	};
-
-	void* ModelInstance::findModelModifier()
-	{
-		return 0;
-	}
 
 	// INFERRED: provides RefPropDescriptorRefIO's Local_RefIO_NameValue::setValue(Local_RefIO_Handle)
 	struct Local_RefIO_Handle
@@ -159,7 +147,6 @@ namespace RBX
 		std::memcpy(&ih, &h, sizeof(ih));
 		reinterpret_cast<XmlNameValuePair*>(this)->setValue(ih);
 	}
-
 }
 
 // INFERRED: cdecl sret helper for uncompiled BrickMesh::create (createBrick0/createBrick/createClothed);

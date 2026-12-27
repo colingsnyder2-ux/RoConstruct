@@ -18,7 +18,6 @@ namespace RBX
 			item->setParent(this);
 			return item.get();
 		}
-
 	}
 }
 
@@ -40,24 +39,6 @@ extern "C" char g_00839e9c[];
 extern "C" char g_00839e8c[];
 
 // INFERRED: base ctor takes only ecx (original does not set edx), so declare a one-arg __fastcall.
-extern "C" void __fastcall fn_005c9ed0(ScriptDerived* self);
-
-extern "C" ScriptDerived* __fastcall fn_005c9f70(ScriptDerived* self, int unusedEdx, int value)
-{
-	fn_005c9ed0(self);
-	*(int*)((char*)self + 0x158) = value;
-	*(void**)((char*)self + 0x00) = g_00839f0c;
-	*(void**)((char*)self + 0x10) = g_00839efc;
-	*(void**)((char*)self + 0x14) = g_00839ef4;
-	*(void**)((char*)self + 0x20) = g_00839eec;
-	*(void**)((char*)self + 0x24) = g_00839edc;
-	*(void**)((char*)self + 0x44) = g_00839ecc;
-	*(void**)((char*)self + 0x64) = g_00839ebc;
-	*(void**)((char*)self + 0x84) = g_00839eac;
-	*(void**)((char*)self + 0xa4) = g_00839e9c;
-	*(void**)((char*)self + 0xc4) = g_00839e8c;
-	return self;
-}
 
 // INFERRED: the header path is a guess, since no class header excerpt was provided.
 // INFERRED: the compiler error shows sScript is declared as an array in the header,
@@ -69,11 +50,6 @@ RBX::DescribedCreatable<RBX::Script, RBX::Instance, RBX::sScript>::DescribedCrea
 {
 }
 
-extern const char pageFormat[];
-extern const char pageFormat[];
-extern const char pageFormat[];
-extern const char pageFormat[];
-extern const char pageFormat[];
 extern const char pageFormat[];
 
 extern const char sProfilingItem[];
@@ -278,7 +254,6 @@ namespace RBX
 
 	template boost::shared_ptr<Stats::Item> Creatable<Instance>::create<Stats::Item, const char*>(const char*);
 	template Stats::StatsService* ServiceProvider::create<Stats::StatsService>(const Instance* context);
-
 }
 
 template boost::shared_ptr<RBX::Stats::Item> boost::shared_dynamic_cast<RBX::Stats::Item, RBX::Instance>(
@@ -292,10 +267,7 @@ namespace RBX
 	{
 		return p->getData(profilerWindow).getActualFPS();
 	}
-}
 
-namespace RBX
-{
 	namespace Stats
 	{
 		template Item* Item::createBoundChildItem<unsigned int>(const char*, const unsigned int&); // 005bca50
@@ -303,7 +275,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: object layout unknown; vtable stores done through byte offsets.
 // INFERRED: 8-byte local is {static data ptr 0x5ec170, ctor arg}, copied to self+0x160 on convert failure.
 
@@ -377,8 +348,6 @@ template boost::shared_ptr<RBX::Stats::TypedStatsItem<double> > RBX::Creatable<R
 #pragma float_control(pop)
 
 #pragma float_control(precise, off, push)
-// ---- merged from StatsViewGetters.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <math.h>
 
 // INFERRED: view class bodies/offsets from asm only (005a0090..005a0120, 005faa20..005fadd0, 00574fa0..00574fd0, 005e9160..005e9180, 005a0490).

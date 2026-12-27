@@ -46,10 +46,7 @@ namespace RBX
 		}
 		return content->data;
 	}
-}
 
-namespace RBX
-{
 	bool ContentProvider::hasContent(ContentId id)
 	{
 		return loadContent(id, 0, 0) != 0;
@@ -80,10 +77,7 @@ namespace RBX
 		std::string prefix("rbxasset://");
 		return ContentId(prefix + path);
 	}
-}
 
-namespace RBX
-{
 	void readContent(RequestCallback, RequestResult, boost::shared_ptr<const std::string>);
 	worker_thread::work_result ContentProvider::processRequests()
 	{
@@ -133,13 +127,10 @@ namespace RBX
 	{
 		requestProcessor->join();
 	}
-}
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
 
-namespace RBX
-{
 	ContentProvider::FailedUrl::FailedUrl(const char* value)
 		: url(value), expiration(boost::posix_time::second_clock::local_time() + boost::posix_time::minutes(5))
 	{
@@ -160,10 +151,7 @@ namespace RBX
 		}
 		return false;
 	}
-}
 
-namespace RBX
-{
 	// dd: definition dropped, defined in Fn_00561f20.obj: std::auto_ptr<std::istream> ContentProvider::getContent(ContentId id)
 
 	std::string ContentProvider::getFile(ContentId ticket)
@@ -173,10 +161,7 @@ namespace RBX
 			return *content->filename;
 		throw std::runtime_error(G3D::format("Unable to load %s", ticket.c_str()));
 	}
-}
 
-namespace RBX
-{
 	void ContentProvider::load(ContentId id, std::vector<boost::shared_ptr<Instance> >& instances)
 	{
 		boost::scoped_ptr<std::istream> stream(getContent(id));
@@ -184,10 +169,7 @@ namespace RBX
 		boost::scoped_ptr<XmlElement> root(machine.parse());
 		SerializerV2().loadInstances(root.get(), instances);
 	}
-}
 
-namespace RBX
-{
 	bool ContentProvider::registerFile(CachedContent* item)
 	{
 		CachedContent temp;
@@ -206,10 +188,7 @@ namespace RBX
 		}
 		return true;
 	}
-}
 
-namespace RBX
-{
 	boost::shared_ptr<const std::string> ContentProvider::requestContentString(ContentId id) {
 		CachedContent* content = loadContent(id, 1, NULL);
 		if (!content)
@@ -224,10 +203,7 @@ namespace RBX
 		}
 		return content->data;
 	}
-}
 
-namespace RBX
-{
 	void readContent(RequestCallback callback, RequestResult result, boost::shared_ptr<const std::string> text)
 	{
 		try {
@@ -237,9 +213,8 @@ namespace RBX
 			StandardOut::singleton()->print(MESSAGE_ERROR, "ContentProvider callback exception: %s", error.what());
 		}
 	}
-}
 
-namespace RBX { namespace LDraw2Lua {
+ namespace LDraw2Lua {
 		extern boost::once_flag assetFolderOnce;
 		extern std::string assetFolder;
 		void initializeAssetFolder();
@@ -274,29 +249,6 @@ struct fn_buffer_0055cfa0 {
 struct fn_functor_0055cfa0 {
 	int unused[4];
 };
-
-extern "C" void fn_0055cfa0(const fn_buffer_0055cfa0* in, fn_buffer_0055cfa0* out, int op)
-{
-	if (op == 0) {
-		// clone
-		if (out) {
-			out->obj_ptr = in->obj_ptr;
-			out->d1 = in->d1;
-			out->d2 = in->d2;
-			out->d3 = in->d3;
-		}
-		return;
-	}
-	if (op == 1) {
-		// destroy: trivial functor, nothing to do
-		return;
-	}
-	// check_functor_type
-	if (*out->type == typeid(fn_functor_0055cfa0))
-		out->obj_ptr = (void*)in;
-	else
-		out->obj_ptr = 0;
-}
 
 void RBX::ContentProvider::sub_00562530(const ContentId& id, boost::function<void(::RBX::RequestResult, std::istream&)> callback)
 {
@@ -370,10 +322,7 @@ namespace RBX
 		return result;
 	}
 #endif
-}
 
-namespace RBX
-{
 	std::auto_ptr<std::istream> ContentProvider::getContent(ContentId id)
 	{
 		CachedContent* content = loadContent(id, 2, 0);
@@ -383,27 +332,15 @@ namespace RBX
 			return std::auto_ptr<std::istream>(new std::istringstream(*content->data, std::ios::in));
 		return std::auto_ptr<std::istream>(new std::ifstream(content->filename->c_str(), std::ios::in | std::ios::binary));
 	}
-}
 
-namespace RBX
-{
 	ContentId ContentId::fromAssets(const std::string& filePath) {
 		return fromAssets(filePath.c_str());
 	}
-}
 
-namespace RBX
-{
 	template ContentProvider* ServiceProvider::create<ContentProvider>() const; // 0041eea0
-}
 
-namespace RBX
-{
 	template const Name& NonFactoryProduct<Instance, sContentProvider>::getClassName() const;
-}
 
-namespace RBX
-{
 	namespace LDraw2Lua
 	{
 		std::auto_ptr<LDraw2RobloxMapRoot> currentMap;
@@ -648,18 +585,10 @@ namespace RBX
 	{
 		return new MD5HasherImpl();
 	}
-}
 
-namespace RBX
-{
 	ContentRequest::ContentRequest(const ContentRequest& other) : id(other.id), callbacks(other.callbacks) {}
 
 	ContentRequest::ContentRequest() {}
-
-}
-
-namespace RBX
-{
 
 	// AFX_MANAGE_STATE). INFERRED name after the 2007 client ContentProvider::clearFileCache (a free function here, like
 	void clearFileCache()
@@ -758,10 +687,7 @@ namespace RBX
 	{
 		sub_00562530(id, boost::bind(&loadInstances, _1, _2, callback));
 	}
-}
 
-namespace RBX
-{
 	std::string nativeAssetFolderPath; // 009740f0
 
 	void ContentProvider::setAssetFolder(const char* sPath)
@@ -809,8 +735,6 @@ namespace RBX
 	}
 }
 
-// ---- merged from FunctorManagerManagerManage.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]
 #include "util/RunStateOwner.h"
 #include "v8datamodel/ModelInstance.h"
@@ -832,7 +756,6 @@ namespace boost
 {
 	template<class Target, class Source>
 	Target polymorphic_cast(Source* x);
-
 }
 
 class XmlElement;
@@ -871,9 +794,6 @@ template void std::list<RBX::Network::AbuseReport::Message,
     std::allocator<RBX::Network::AbuseReport::Message> >::_Incsize(std::list<RBX::Network::AbuseReport::Message,
     std::allocator<RBX::Network::AbuseReport::Message> >::size_type);
 
-// ---- merged from ContentProviderUnlock.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 struct ContentProvider
 {
 	int value;
@@ -893,8 +813,6 @@ void ContentProvider::f()
 		LeaveCriticalSection((LPCRITICAL_SECTION)value);
 }
 
-// ---- merged from ValueDtor.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 struct String_00562670
 {
 	unsigned int reserved;

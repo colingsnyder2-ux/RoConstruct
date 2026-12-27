@@ -27,6 +27,7 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/Accoutrement.h"
+#include "AppLeaves2008/DHTMLWindow2008.h"
 #include "util/Object.h"
 #include "CRobloxApp.h"
 #include "util/Name.h"
@@ -69,7 +70,7 @@ void CMainFrame::configureFullscreen()
 	}
 }
 
-extern bool nativeLockA, nativeLockB, nativeLockC;
+extern bool nativeLockC;
 
 CMainFrame::CMainFrame()
     : stateF8(false),
@@ -88,7 +89,7 @@ CMainFrame::CMainFrame()
 		ATL::CRegKey key;
 		if (key.Open(HKEY_CURRENT_USER, "Software\\ROBLOX Corporation\\Roblox", KEY_READ) == ERROR_SUCCESS)
 			key.QueryDWORDValue("OverrideLockViewGamelayout", value);
-		nativeLockA = nativeLockB = nativeLockC = (value == 1);
+		DHTMLWindow::showAllowed = RBX::Accoutrement::writeUnlocked = nativeLockC = (value == 1);
 	}
 	std::string path = RBX::FileSystem::getUserAppDataDirectory(true, NULL);
 	if (path.size() > 0)
@@ -866,8 +867,6 @@ void CMainFrame::handle_42ee80()
 	showSettingsDialog(this);
 }
 
-bool nativeLockA;
-bool nativeLockB;
 bool nativeLockC;
 
 IMPLEMENT_DYNAMIC(CDataModelPropGrid, CSelectionPropGrid)

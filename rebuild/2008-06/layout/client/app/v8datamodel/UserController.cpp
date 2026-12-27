@@ -463,12 +463,6 @@ struct HolderClone
 	HolderClone(const void* heldSrc); // defined elsewhere (fn_00555f00)
 };
 
-// holder::clone() const  ->  return new holder(held);
-extern "C" HolderClone* __fastcall fn_00555f70(HolderClone* self, int unusedEdx)
-{
-	return new HolderClone((const char*)self + 8);
-}
-
 // 00638d40: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<void> (signal path: caller 00639b00) over the byte-identical [('ctor', 'functionN', 'fb')]
 

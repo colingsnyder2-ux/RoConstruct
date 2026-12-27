@@ -181,23 +181,8 @@ void* __cdecl fn_00412cf0()
 	*(void**)p = g_0080e684;
 	return p;
 }
-
-void* __cdecl fn_0045fe10()
-{
-	return g_0081a39c;
-}
 }
 #pragma comment(linker, "/alternatename:@fn_006a0e24@8=??0CMDIChildWnd@@QAE@XZ")
-
-extern "C" void __fastcall fn_0045b3a0(CRobloxWnd* self, int unusedEdx)
-{
-	RBX::ViewBase* view = new RBX::ViewNew::ViewRbxGfx(self->dataModelPtr);
-	self->slot_b0.reset(
-	    view); // INFERRED: slot_b0/slot_b4 are std::auto_ptr in CRobloxView.h; reset() is the compare/delete/store sequence
-
-	RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(self->visualEngine);
-	self->slot_b4.reset(adorn);
-}
 
 extern bool nativeShadowThrottle; // 00962f64 (defined in OgreRbxEntity.cpp)
 
@@ -251,11 +236,6 @@ std::string CRobloxWnd::getMetric(const std::string& name) const
 		return buffer;
 	}
 	return "";
-}
-
-namespace RBX
-{
-	extern ContentProvider* guiContentProvider;
 }
 
 namespace
@@ -703,8 +683,6 @@ void CRobloxWnd::setActive(bool) {}
 
 IMPLEMENT_DYNAMIC(CRobloxWnd, CWnd) // orig GetRuntimeClass 0045afd0, CRuntimeClass 0x819730
 
-extern int nativeStartupMode; // 0096d358
-
 CRobloxWnd::CRobloxWnd(int arg)
     : flag_80(true), // INFERRED: member-initializer list in declaration order (ctor 0045c730 store order and EH states)
       f88(static_cast<unsigned char>(arg)),
@@ -721,10 +699,7 @@ CRobloxWnd::CRobloxWnd(int arg)
       visualEngine(0)
 {
 	retries_60 = 0;
-	CRenderSettings& settings = CRenderSettings::singleton();
-	if (!nativeStartupMode)
-		nativeStartupMode = settings.graphicsMode;
-	mode_5c = nativeStartupMode;
+	mode_5c = CRenderSettings::singleton().getLatchedGraphicsMode();
 	if (mode_5c == 1)
 		mode_5c = 3;
 }
@@ -852,7 +827,6 @@ struct SettingsBlob
 
 extern "C" void* fn_00482b30(SettingsBlob* s, HWND h);
 extern "C" int __fastcall fn_0045ba90(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00449440(void* self, int unusedEdx);
 extern "C" void* fn_00569620(void* out);
 extern "C" void fn_005693a0(void* so, int type, const char* fmt, ...);
 extern "C" void* fn_005690f0(void* out);
@@ -880,7 +854,7 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
 	}
 	catch (std::exception& e)
 	{
-		if (retries_60 == 0 && fn_00449440((void*)&CRenderSettings::singleton(), 0) == 1)
+		if (retries_60 == 0 && CRenderSettings::singleton().getLatchedGraphicsMode() == CRenderSettings::AutoGraphicsMode)
 		{
 			++retries_60;
 			char sp[8];
@@ -894,7 +868,7 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
 			}
 			catch (...)
 			{
-				if (fn_00449440((void*)&CRenderSettings::singleton(), 0) == 1)
+				if (CRenderSettings::singleton().getLatchedGraphicsMode() == CRenderSettings::AutoGraphicsMode)
 				{
 					CRenderSettings::singleton().setGraphicsMode((CRenderSettings::GraphicsMode)3);
 					char gs[8];
@@ -935,9 +909,6 @@ std::string getFolderPath(int csidl)
 	return result;
 }
 
-
-// ---- merged from RenderStatsItemPending.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderStatsItem2008/RenderStatsItem2008.h"
 #include <GLG3D/Texture.h>
 #include <GLG3D/VARArea.h>

@@ -271,7 +271,6 @@ extern "C" char g_0092907c;
 extern "C" char g_00951950;
 
 // ___RTDynamicCast
-extern "C" void* __cdecl fn_006a17c6(void*, long, const void*, const void*, int);
 
 struct Container;
 
@@ -293,54 +292,6 @@ struct Service
 	unsigned char padding[0x108];
 	Container* items;
 };
-
-extern "C" void* __fastcall fn_005cfc30(Service* self, int unusedEdx)
-{
-	Container* c = self->items;
-	if (c)
-	{
-		unsigned char* finish = c->last;
-		void(__cdecl * report)() = g_00802890;
-
-		if (c->first > finish)
-			report();
-		Proxy* finishOwner = c->proxy;
-
-		c = self->items;
-		unsigned char* current = c->first;
-		if (current > c->last)
-			report();
-		Proxy* owner = c->proxy;
-
-		for (;;)
-		{
-			if (!owner || owner != finishOwner)
-				report();
-
-			if (current == finish)
-				break;
-
-			if (!owner)
-				report();
-			Container* range = owner ? owner->container : 0;
-			if (current >= range->last)
-				report();
-
-			void* result = fn_006a17c6(*reinterpret_cast<void**>(current), 0, &g_0092907c, &g_00951950, 0);
-			if (result)
-				return result;
-
-			if (!owner)
-				report();
-			range = owner ? owner->container : 0;
-			if (current >= range->last)
-				report();
-
-			current += 8;
-		}
-	}
-	return 0;
-}
 
 template class RBX::Reflection::EnumDesc<enum RBX::HopperBin::BinType>;
 template class RBX::Reflection::SignalDescImpl<0, void(void)>;
@@ -380,45 +331,6 @@ extern "C" char g_0083bb24[]; // INFERRED: unnamed global at 0x0083bb24 in the o
 extern "C" char g_0083bb2c[]; // INFERRED: unnamed global at 0x0083bb2c in the original
 extern "C" char g_0083bb3c[]; // INFERRED: unnamed global at 0x0083bb3c in the original
 // INFERRED: class type unknown; target is a destructor-like body that resets vtables then tail-jumps to a shared cleanup.
-
-extern "C" void __fastcall fn_005d1bb0(void* self, int unusedEdx)
-{
-	char* p = (char*)self;
-	int* table = *(int**)(p + 0x134);
-
-	*(int*)(p + 0x000) = ((int)&g_0083bb3c);
-	*(int*)(p + 0x010) = ((int)&g_0083bb2c);
-	*(int*)(p + 0x014) = ((int)&g_0083bb24);
-	*(int*)(p + 0x020) = ((int)&g_0083bb1c);
-	*(int*)(p + 0x024) = ((int)&g_0083bb0c);
-	*(int*)(p + 0x044) = ((int)&g_0083bafc);
-	*(int*)(p + 0x064) = ((int)&g_0083baec);
-	*(int*)(p + 0x084) = ((int)&g_0083badc);
-	*(int*)(p + 0x0a4) = ((int)&g_0083bacc);
-	*(int*)(p + 0x0c4) = ((int)&g_0083babc);
-	*(int*)(p + 0x130) = ((int)&g_0083bab0);
-	*(int*)(p + 0x1a0) = ((int)&g_0083baa0);
-	*(int*)(p + 0x1c0) = ((int)&g_0083ba94);
-	*(int*)(p + 0x1cc) = ((int)&g_0083ba7c);
-
-	*(int*)(p + table[1] + 0x134) = ((int)&g_0083ba70);
-	table = *(int**)(p + 0x134);
-	*(int*)(p + table[2] + 0x134) = ((int)&g_0083ba68);
-	table = *(int**)(p + 0x134);
-	*(int*)(p + table[3] + 0x134) = ((int)&g_0083ba4c);
-
-	table = *(int**)(p + 0x134);
-	int offset = table[1];
-	*(int*)(p + offset + 0x130) = offset - 0x2b8;
-	table = *(int**)(p + 0x134);
-	offset = table[2];
-	*(int*)(p + offset + 0x130) = offset - 0x2c0;
-	table = *(int**)(p + 0x134);
-	offset = table[3];
-	*(int*)(p + offset + 0x130) = offset - 0x2c8;
-
-	((RBX::PartInstance*)self)->RBX::PartInstance::~PartInstance();
-}
 
 namespace RBX
 {
@@ -479,7 +391,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Backpack, RBX::
 
 namespace RBX
 {
-
 	static __declspec(noinline) void checkRunPermissions(Instance* instance)
 	{
 		if (Network::Client::clientIsPresent(instance, true) && !Network::Server::serverIsPresent(instance, true))
@@ -513,10 +424,6 @@ namespace RBX
 	      dataModel(dm)
 	{
 	}
-}
-
-namespace RBX
-{
 
 	bool ClearStarterpack::isEnabled() const
 	{
@@ -540,10 +447,7 @@ namespace RBX
 	}
 
 	ClearStarterpack::ClearStarterpack(RBX::DataModel* dm) : Verb(dm, std::string("ClearStarterpack")), dataModel(dm) {}
-}
 
-namespace RBX
-{
 	LocalBackpack::LocalBackpack() : lastRemovedIndex(-1)
 	{
 		yLocation = Rect::BOTTOM;
@@ -570,7 +474,6 @@ namespace RBX
 		return G3D::iRound(floorf(fontSize * toPixelSize(percentSize).x * 0.001f));
 	}
 
-	// ---- LocalBackpackItem ---------------------------------------------------------------------------------------
 	LocalBackpackItem::LocalBackpackItem() {}
 
 	G3D::Vector2 LocalBackpackItem::getSize() const

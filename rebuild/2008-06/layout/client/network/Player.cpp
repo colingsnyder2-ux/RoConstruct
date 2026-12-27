@@ -108,7 +108,6 @@ namespace RBX
 		{
 			return findFirstChildOfType<Backpack>();
 		}
-
 	}
 
 	// Template members the shared headers only declare (same definitions as Team.cpp / DecalBases.cpp).
@@ -317,9 +316,6 @@ struct Argument
 	unsigned long unused;
 };
 
-extern "C" bool __cdecl fn_0060a2f0(void*);
-extern "C" void __fastcall fn_00422c60(Argument* self);
-
 // INFERRED: unknown global at 0x00821ca0 (likely a vtable / type tag); only its address is stored
 extern "C" void* g_00821ca0;
 
@@ -354,22 +350,6 @@ struct S
 	unsigned long unused;
 	Payload payload;
 };
-
-// INFERRED: the five dwords after 'first' on the stack form a by-value Argument
-extern "C" S* __fastcall fn_00492ea0(S* self, int unusedEdx, unsigned long first, Argument arg)
-{
-	self->tag = 0;
-	if (!fn_0060a2f0(&first))
-	{
-		new (&self->payload) Payload(first, arg);
-		self->tag = &g_00821ca0;
-		fn_00422c60(&arg);
-		return self;
-	}
-	self->tag = 0;
-	fn_00422c60(&arg);
-	return self;
-}
 
 // INFERRED: G3D-style Array<Vector4> append(const T&) with aliasing guard; layout {data,size,capacity}.
 
@@ -451,7 +431,6 @@ namespace RBX
 			hasStringValue();
 			return false;
 		}
-
 	}
 }
 
@@ -557,7 +536,6 @@ namespace RBX
 			if (character)
 				character->for_eachChild(&setAppearanceParentNull);
 		}
-
 	}
 
 	namespace Security
@@ -587,7 +565,6 @@ namespace RBX
 	}
 }
 
-// ---- merged from OnAppearanceLoaded.cpp ----
 void setAppearanceParent(boost::shared_ptr<RBX::Instance> parent, boost::shared_ptr<RBX::Instance> instance);
 
 static void setAppearanceParents(boost::shared_ptr<RBX::Instance> character,
@@ -604,7 +581,6 @@ void onAppearanceLoaded(boost::shared_ptr<RBX::Instance> character, boost::share
 		runService->enqueueTask(boost::bind(&setAppearanceParents, character, instances));
 }
 
-// ---- merged from NetworkCharacterEventsV3.cpp ----
 namespace RBX
 {
 	namespace Network
@@ -615,10 +591,7 @@ namespace RBX
 			*r = new CharacterRemoving(i);
 		}
 	}
-}
 
-namespace RBX
-{
 	namespace Reflection
 	{
 		template<typename Class, typename ReturnType>
@@ -651,13 +624,6 @@ namespace RBX
 		STG3_INST(Network::Players, Network::Player)
 		STG3_INST(Network::Player, ModelInstance)
 
-	}
-}
-
-namespace RBX
-{
-	namespace Reflection
-	{
 		template<typename Class, typename ReturnType>
 		void RefPropDescriptor<Class, ReturnType>::setValue(DescribedBase* object, ReturnType* value) const
 		{
@@ -671,23 +637,11 @@ namespace RBX
 			setValue(object, typed);
 		}
 
-	}
-}
-
-namespace RBX
-{
-	namespace Reflection
-	{
-
 		template bool RefPropDescriptor<JointInstance, PartInstance>::isWriteOnly() const;
 		template void RefPropDescriptor<JointInstance, PartInstance>::getVariant(const DescribedBase*, Value&) const;
 		template void RefPropDescriptor<JointInstance, PartInstance>::setVariant(DescribedBase*, const Value&) const;
-
 	}
-}
 
-namespace RBX
-{
 	template const Name& Name::declare<sWorkspace>();
 	template const Name& Name::declare<sShirtGraphic>();
 	template const Name& Name::declare<sClothing>();
@@ -700,7 +654,6 @@ namespace RBX
 	template size_t ServiceProvider::getClassIndex<Workspace>();
 	template size_t ServiceProvider::getClassIndex<SpawnerService>();
 	template size_t ServiceProvider::getClassIndex<StarterPackService>();
-
 }
 
 template boost::signals::connection RBX::Reflection::SignalDescImpl<2,
@@ -710,13 +663,8 @@ template boost::signals::connection RBX::Reflection::SignalDescImpl<2,
 template void G3D::Array<G3D::Rect2D>::append(const G3D::Rect2D&);
 
 #include "util/Region2.h"
-#include "v8datamodel/TimerService.h"
-#include "humanoid/Humanoid2008.h"
 
-// ---- merged from NetworkPlayer.cpp ----
 namespace RBX { namespace Network { char sPlayer[] = "Player"; } }
-using namespace RBX;
-using namespace RBX::Network;
 Reflection::BoundProp<bool, 1> Player::prop_Under13(
     "Under13", "Data", &Player::under13, Reflection::PropertyDescriptor::STREAMING);
 Reflection::BoundProp<bool, 1> Player::prop_SuperSafeChat("SuperSafeChat", "Data", &Player::superSafeChat,
@@ -939,7 +887,6 @@ struct PlayerIdleBox
 			}
 		}
 	}
-
 }
 
 template void RBX::Notifier<RBX::Network::Player, RBX::Network::CharacterAdded>::raise(
@@ -947,7 +894,6 @@ template void RBX::Notifier<RBX::Network::Player, RBX::Network::CharacterAdded>:
 
 template void RBX::Notifier<RBX::Network::Player, RBX::Network::CharacterRemoving>::raise(
     RBX::Network::CharacterRemoving, RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*) const;
-
 
 namespace RBX
 {
@@ -1001,11 +947,6 @@ namespace RBX
 		}
 	}
 }
-
-// ---- merged from NetworkCtor.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-using namespace RBX;
-using namespace RBX::Network;
 
 typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::Network::Player>,
     boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::Network::Player> > > >

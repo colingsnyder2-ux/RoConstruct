@@ -348,7 +348,6 @@ namespace RBX
 				return false;
 			}
 		}
-
 	}
 }
 
@@ -624,14 +623,8 @@ namespace Ogre
 	// removed: Renderable::getNumWorldTransforms comes from the rgmain.dll import.
 }
 
-// ---- merged from HumanoidExtraA.cpp ----
 // INFERRED: The supplied verified analog is empty. This destructor body follows
 // the native class layout, but its byte-exact code generation is unverified.
-
-extern "C" void __fastcall fn_005d7d20(RBX::Humanoid* self, int unusedEdx)
-{
-	self->RBX::Humanoid::~Humanoid();
-}
 
 namespace RBX
 {
@@ -640,7 +633,6 @@ namespace RBX
 		PartInstance* part = getTorso();
 		return part ? part->getPrimitive() : 0;
 	}
-
 }
 
 // INFERRED: owner class is unknown; only the Instance* at offset 0x104 matters.
@@ -649,15 +641,6 @@ struct Fn5d7a90Owner
 	char pad[0x104];
 	RBX::Instance* instance;
 };
-
-extern "C" RBX::Instance* __fastcall fn_005d7a90(Fn5d7a90Owner* self, int unusedEdx)
-{
-	// INFERRED: the original loads the pointer into a register for the null test and
-	// reloads it from the member after the string temporary is built. A local copy used
-	// only for the test reproduces that load pattern.
-	RBX::Instance* p = self->instance;
-	return p ? self->instance->findFirstChildByName(std::string("Right Arm")) : 0;
-}
 
 namespace RBX
 {
@@ -716,10 +699,7 @@ namespace RBX
 {
 	// Template members the shared headers only declare (same definitions as Seat.cpp / NetworkPlayer.cpp).
 
-	namespace Reflection
-	{
-		// Declared (not defined) in reflection/reflection.h (same definition as NetworkPlayers.cpp).
-	}
+	// Declared (not defined) in reflection/reflection.h (same definition as NetworkPlayers.cpp).
 
 	Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkToPoint("WalkToPoint", "Control",
 	    &Humanoid::getWalkToPoint, &Humanoid::setWalkToPoint,
@@ -820,10 +800,6 @@ template G3D::Vector3 RBX::Reflection::PropDescriptor<RBX::Humanoid,
 
 namespace RBX
 {
-	namespace Reflection
-	{
-	}
-
 	float (Humanoid::* const forceGetMaxHealth)() const = &Humanoid::getMaxHealth;
 
 	Reflection::PropDescriptor<Humanoid, float>* forcePropDescriptorCtor()
@@ -882,7 +858,6 @@ namespace RBX
 
 namespace RBX
 {
-
 	Reflection::RefPropDescriptor<Humanoid, PartInstance> propTorso(
 	    "Torso", "Data", &Humanoid::getTorso, &Humanoid::setTorso, Reflection::PropertyDescriptor::UI); // 0097a538
 	Reflection::RefPropDescriptor<Humanoid, PartInstance> propLeftLeg("LeftLeg", "Data", &Humanoid::getLeftLeg,
@@ -1155,10 +1130,7 @@ namespace RBX
 		leftHip->setParent(torso);
 		neck->setParent(torso);
 	}
-}
 
-namespace RBX
-{
 	namespace HUMAN
 	{
 		Balancing::Balancing(Humanoid* humanoid, float kP, float kD) : HumanoidState(humanoid), kP(kP), kD(kD) {}
@@ -1178,7 +1150,6 @@ namespace RBX
 		}
 
 		Climbing::Climbing(Humanoid* humanoid) : Base(humanoid) {}
-
 	}
 
 	template<>
@@ -1242,20 +1213,15 @@ namespace RBX
 	}
 }
 
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_PRIMITIVE_NATIVE_BODY
-#include "v8datamodel/PartInstance.h"
 
 namespace RBX
 {
 	class Body;
-
 }
 
 #define NATIVE_HUMANOID_UNIT_CONNECTOR
 #include "v8datamodel/Tool.h"
-#include "Network/Players.h"       // findLocalCharacter 0049aca0 (render3dAdorn 005d9c30)
-#include "v8datamodel/Workspace.h" // native (read only): findWorkspace 005a3380 (render3dAdorn 005d9c30)
 #include "v8datamodel/Selection.h" // FilteredSelection<PartInstance> (getIgnorePrims 005db9e0)
 
 namespace RBX
@@ -1302,8 +1268,6 @@ namespace RBX
 
 		return NULL;
 	}
-
-	
 
 	Primitive* Humanoid::getLeftLegPrimitive() const
 	{

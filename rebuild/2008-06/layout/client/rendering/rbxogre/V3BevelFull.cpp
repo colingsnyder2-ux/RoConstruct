@@ -1,6 +1,13 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "BrickMesh.h"
-extern bool buildingShadowMesh;
+namespace RBX
+{
+	namespace ViewNew
+	{
+		extern bool buildingBevel;
+		extern float currentBevel;
+	}
+}
 extern const G3D::Vector2 flatTextureOrigin;
 template<RBX::NormalId id>
 static inline G3D::Vector3 faceHalf(const G3D::Vector3& size,float inset){
@@ -26,7 +33,7 @@ void recoveredMeshFace(const G3D::Vector3& size,float inset,RBX::View::RenderSur
 	static Vector2 first(0,0);
 	static Vector2 last(0,0);
 	Vector2 faceFirst,faceLast;
-	if(!buildingShadowMesh) {
+	if(!RBX::ViewNew::buildingBevel) {
 		faceFirst.x=rand()*(0.1f/32767)-0.05f;
 		faceFirst.y=rand()*(0.1f/32767)-0.05f;
 		faceLast.x=rand()*(1.0f/32767)>0.5f?faceFirst.x:-faceFirst.x;
@@ -168,7 +175,6 @@ public:
 };
 typedef char LevelSizeProof[sizeof(Level2008)==0x28?1:-1];
 typedef RBX::View::RenderSurfaceTypes RenderSurfaceTypes;
-extern float meshBevel;
 extern Array<Vector3> meshPositions;
 extern Array<Vector3> meshNormals;
 extern Array<Vector2> meshTextures;
@@ -233,7 +239,7 @@ void BrickMeshRecovery::populate(const Vector3& size,RenderSurfaceTypes surfaces
 	float palette=static_cast<float>(color.getClosestPaletteIndex());
 	unsigned quads[16];
 	unsigned face[24];
-	recoveredMeshFace<RBX::NORM_X>(half,meshBevel,surfaces,palette,level,face);
+	recoveredMeshFace<RBX::NORM_X>(half,RBX::ViewNew::currentBevel,surfaces,palette,level,face);
 	{
 		Vector2 border(rectangles[atlasIndices[3]].z*6.0f,rectangles[atlasIndices[3]].w*6.0f); border*=margin; const float& by=border.y;
 		Vector2 a,b,c,d;
@@ -251,7 +257,7 @@ void BrickMeshRecovery::populate(const Vector3& size,RenderSurfaceTypes surfaces
 		meshTextures[(face)[2]]=c;
 		meshTextures[(face)[3]]=d;
 	}
-	recoveredMeshFace<RBX::NORM_Y>(half,meshBevel,surfaces,palette,level,face+4);
+	recoveredMeshFace<RBX::NORM_Y>(half,RBX::ViewNew::currentBevel,surfaces,palette,level,face+4);
 	{
 		Vector2 border(rectangles[atlasIndices[4]].z*6.0f,rectangles[atlasIndices[4]].w*6.0f); border*=margin; const float& bx=border.x; const float& by=border.y;
 		Vector2 a,b,c,d;
@@ -269,7 +275,7 @@ void BrickMeshRecovery::populate(const Vector3& size,RenderSurfaceTypes surfaces
 		meshTextures[(face+4)[2]]=c;
 		meshTextures[(face+4)[3]]=d;
 	}
-	recoveredMeshFace<RBX::NORM_Z>(half,meshBevel,surfaces,palette,level,face+8);
+	recoveredMeshFace<RBX::NORM_Z>(half,RBX::ViewNew::currentBevel,surfaces,palette,level,face+8);
 	{
 		Vector2 border(rectangles[atlasIndices[0]].z*6.0f,rectangles[atlasIndices[0]].w*6.0f); border*=margin; const float& by=border.y;
 		Vector2 a,b,c,d;
@@ -287,7 +293,7 @@ void BrickMeshRecovery::populate(const Vector3& size,RenderSurfaceTypes surfaces
 		meshTextures[(face+8)[2]]=c;
 		meshTextures[(face+8)[3]]=d;
 	}
-	recoveredMeshFace<RBX::NORM_X_NEG>(half,meshBevel,surfaces,palette,level,face+12);
+	recoveredMeshFace<RBX::NORM_X_NEG>(half,RBX::ViewNew::currentBevel,surfaces,palette,level,face+12);
 	{const Vector4* rectangles_Cy=rectangles;const Vector4* rectangles_h=rectangles;
 		Vector2 border(rectangles_h[atlasIndices[2]].z*6.0f,rectangles_h[atlasIndices[2]].w*6.0f); border*=margin; const float& bx=border.x; const float& by=border.y;
 		Vector2 a,b,c,d;
@@ -305,7 +311,7 @@ void BrickMeshRecovery::populate(const Vector3& size,RenderSurfaceTypes surfaces
 		meshTextures[(face+12)[2]]=c;
 		meshTextures[(face+12)[3]]=d;
 	}
-	recoveredMeshFace<RBX::NORM_Y_NEG>(half,meshBevel,surfaces,palette,level,face+16);
+	recoveredMeshFace<RBX::NORM_Y_NEG>(half,RBX::ViewNew::currentBevel,surfaces,palette,level,face+16);
 	{const Vector4* rectangles_h=rectangles;
 		Vector2 border(rectangles_h[atlasIndices[5]].z*6.0f,rectangles_h[atlasIndices[5]].w*6.0f); border*=margin;
 		Vector2 a,b,c,d;
@@ -323,7 +329,7 @@ void BrickMeshRecovery::populate(const Vector3& size,RenderSurfaceTypes surfaces
 		meshTextures[(face+16)[2]]=c;
 		meshTextures[(face+16)[3]]=d;
 	}
-	recoveredMeshFace<RBX::NORM_Z_NEG>(half,meshBevel,surfaces,palette,level,face+20);
+	recoveredMeshFace<RBX::NORM_Z_NEG>(half,RBX::ViewNew::currentBevel,surfaces,palette,level,face+20);
 	{
 		Vector2 border(rectangles[atlasIndices[1]].z*6.0f,rectangles[atlasIndices[1]].w*6.0f); border*=margin; const float& by=border.y;
 		Vector2 a,b,c,d;
@@ -341,7 +347,7 @@ void BrickMeshRecovery::populate(const Vector3& size,RenderSurfaceTypes surfaces
 		meshTextures[(face+20)[2]]=c;
 		meshTextures[(face+20)[3]]=d;
 	}
-	if(meshBevel>0) {
+	if(RBX::ViewNew::currentBevel>0) {
 		unsigned copies[24];
 		for(int i=0;i<24;++i)
 			copies[i]=Mesh::allocVertex(meshPositions[face[i]],(&meshPositions)[1][face[i]],meshTextures[face[i]],true);
@@ -459,14 +465,8 @@ void BrickMeshRecovery::populate(const Vector3& size,RenderSurfaceTypes surfaces
 	}
 }
 
-// ---- merged from V3BevelPlain.cpp ----
-
-
 typedef char LevelSizeProof[sizeof(Level2008) == 0x28 ? 1 : -1];
 typedef RBX::View::RenderSurfaceTypes RenderSurfaceTypes;
-extern float meshBevel;
-extern Array<Vector3> meshPositions;
-extern Array<Vector3> meshNormals;
 extern void __stdcall cloneMeshQuad(LevelRef&, unsigned, unsigned, unsigned, unsigned, unsigned*);
 
 class BrickMeshPlainRecovery : public Mesh
@@ -483,13 +483,13 @@ void BrickMeshPlainRecovery::populate(const Vector3& size, RenderSurfaceTypes su
 	Vector3 half = size * 0.5f;
 	float palette = static_cast<float>(color.getClosestPaletteIndex());
 	unsigned face[24];
-	recoveredMeshFace<RBX::NORM_X>(half, meshBevel, surfaces, palette, level, face);
-	recoveredMeshFace<RBX::NORM_Y>(half, meshBevel, surfaces, palette, level, face + 4);
-	recoveredMeshFace<RBX::NORM_Z>(half, meshBevel, surfaces, palette, level, face + 8);
-	recoveredMeshFace<RBX::NORM_X_NEG>(half, meshBevel, surfaces, palette, level, face + 12);
-	recoveredMeshFace<RBX::NORM_Y_NEG>(half, meshBevel, surfaces, palette, level, face + 16);
-	recoveredMeshFace<RBX::NORM_Z_NEG>(half, meshBevel, surfaces, palette, level, face + 20);
-	if (!(meshBevel > 0))
+	recoveredMeshFace<RBX::NORM_X>(half, RBX::ViewNew::currentBevel, surfaces, palette, level, face);
+	recoveredMeshFace<RBX::NORM_Y>(half, RBX::ViewNew::currentBevel, surfaces, palette, level, face + 4);
+	recoveredMeshFace<RBX::NORM_Z>(half, RBX::ViewNew::currentBevel, surfaces, palette, level, face + 8);
+	recoveredMeshFace<RBX::NORM_X_NEG>(half, RBX::ViewNew::currentBevel, surfaces, palette, level, face + 12);
+	recoveredMeshFace<RBX::NORM_Y_NEG>(half, RBX::ViewNew::currentBevel, surfaces, palette, level, face + 16);
+	recoveredMeshFace<RBX::NORM_Z_NEG>(half, RBX::ViewNew::currentBevel, surfaces, palette, level, face + 20);
+	if (!(RBX::ViewNew::currentBevel > 0))
 		goto done;
 	Vector2 uv;
 	uv.y = flatTextureOrigin.y;
@@ -601,4 +601,3 @@ void BrickMeshPlainRecovery::populate(const Vector3& size, RenderSurfaceTypes su
 		Mesh::allocVertex(copies[i], static_cast<unsigned>(-1));
 done:;
 }
-

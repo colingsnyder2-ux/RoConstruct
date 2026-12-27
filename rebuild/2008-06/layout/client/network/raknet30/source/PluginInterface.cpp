@@ -52,9 +52,7 @@ void PluginInterface::OnInternalPacket(InternalPacket*, unsigned, SystemAddress,
 // where other files used them. Likely removable once the whole client links and those users exist.
 template void RBX::Name::callDoDeclare<RBX::sLocalBackpackItem>();
 
-// ---- merged from PluginInterface_ctor.cpp ----
 PluginInterface::PluginInterface() {}
 
 struct Q2Global9336b0 { void forward(int); };
 extern Q2Global9336b0 g_q2_9336b0;
-extern "C" void fn_00471060(int a) { g_q2_9336b0.forward(a); }

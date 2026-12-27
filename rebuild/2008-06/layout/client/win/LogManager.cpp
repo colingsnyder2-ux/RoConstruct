@@ -285,8 +285,6 @@ RBX::Log* MainLogManager::provideLog()
 	return currentThreadLogManager()->getLog();
 }
 
-extern void __cdecl reportWorkspaceStatus(unsigned short, const char*);
-
 // 004282a0
 void __cdecl purecallHandler()
 {
@@ -297,8 +295,6 @@ void __cdecl purecallHandler()
 	int* p = NULL;
 	*p = p[1];
 }
-
-extern MainLogManager* mainLogManager;
 
 std::string ThreadLogManager::getLogPath()
 {
@@ -324,44 +320,12 @@ struct Tag
 {
 };
 
-extern "C" bool __fastcall fn_00428e50(StrVecRaw* self, int unusedEdx, int count) throw(...);
-extern "C" void __fastcall fn_004077d0(StrVecRaw* self) throw(...);
-extern "C" char* fn_0048b720(char* first, char* last, char* dest, void* alloc, Tag t1, Tag t2) throw(...);
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-extern "C" StrVecRaw* __fastcall fn_004299c0(StrVecRaw* self, int unusedEdx, StrVecRaw* other)
-{
-	void** p = (void**)::operator new(4);
-	self->proxy = p ? (*p = self, p) : 0;
-	try
-	{
-		int junk;
-		if (fn_00428e50(self, junk, (int)(other->last - other->first) / 28))
-		{
-			char* lastp = other->last;
-			if (other->first > lastp)
-				_invalid_parameter_noinfo();
-			char* firstp = other->first;
-			if (firstp > other->last)
-				_invalid_parameter_noinfo();
-			Tag t;
-			self->last = fn_0048b720(firstp, lastp, self->first, self->alloc, t, t);
-		}
-	}
-	catch (...)
-	{
-		fn_004077d0(self);
-		throw;
-	}
-	return self;
-}
 
 void LogManager::ReportException(const std::exception& error)
 {
 	RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, error.what());
 }
-
-extern void __cdecl reportWorkspaceStatus(unsigned short, const char*);
 
 namespace ATL
 {

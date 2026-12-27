@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #undef _RELEASEASSERT
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/DataModel.h"
@@ -45,15 +43,11 @@ namespace RBX
 			raisePropertyChanged(currentCameraProxyProp);
 		}
 	}
-}
 
 // 005a0de0
 
-namespace RBX {
 char sAxisMoveTool[] = "AxisMove";
-}
 
-namespace RBX {
 template<> MouseCommand* TToolVerb<AnchorTool, RunStateVerb>::newMouseCommand()
 {
     return new AnchorTool(dataModel->getWorkspace());
@@ -63,15 +57,11 @@ template<> MouseCommand* TToolVerb<LockTool, RunStateVerb>::newMouseCommand()
 {
     return new LockTool(dataModel->getWorkspace());
 }
-}
 
-namespace RBX {
 template<> MouseCommand* TToolVerb<FillTool, RunStateVerb>::newMouseCommand() { return new FillTool(dataModel->getWorkspace()); }
 template<> MouseCommand* TToolVerb<DropperTool, RunStateVerb>::newMouseCommand() { return new DropperTool(dataModel->getWorkspace()); }
 template<> MouseCommand* TToolVerb<ModelSetPrimaryPartTool, RunStateVerb>::newMouseCommand() { return new ModelSetPrimaryPartTool(dataModel->getWorkspace()); }
-}
 
-namespace RBX {
 SurfaceTool::SurfaceTool(Workspace* workspace) : MouseCommand(workspace), surface(NULL) {}
 }
 
@@ -100,9 +90,7 @@ template<> MouseCommand* TToolVerb<FlatTool, RunStateVerb>::newMouseCommand() { 
 template<> MouseCommand* TToolVerb<GrabTool, RunStateVerb>::newMouseCommand() { return new GrabTool(dataModel->getWorkspace()); }
 template<> MouseCommand* TToolVerb<HammerTool, RunStateVerb>::newMouseCommand() { return new HammerTool(dataModel->getWorkspace()); }
 template<> MouseCommand* TToolVerb<LaserTool, RunStateVerb>::newMouseCommand() { return new LaserTool(dataModel->getWorkspace()); }
-}
 
-namespace RBX {
 extern template boost::shared_ptr<ModelInstance> Creatable<Instance>::create<ModelInstance>();
 
 boost::shared_ptr<ModelInstance> Workspace::group(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
@@ -113,9 +101,6 @@ boost::shared_ptr<ModelInstance> Workspace::group(std::vector<boost::shared_ptr<
     return result;
 }
 
-}
-
-namespace RBX {
 void Workspace::selectAll()
 {
     ServiceClient<Selection> selection(this);
@@ -127,9 +112,6 @@ void Workspace::selectAll()
     }
 }
 
-}
-
-namespace RBX {
 namespace Profiling {
 class Profiler;
 class CodeProfiler;
@@ -141,11 +123,6 @@ struct BoundFunction {
     double (__cdecl *function)(const RBX::Profiling::Profiler*);
     RBX::Profiling::CodeProfiler* argument;
 };
-
-extern "C" double __cdecl fn_005a19e0(BoundFunction* f)
-{
-    return f->function(reinterpret_cast<const RBX::Profiling::Profiler*>(f->argument));
-}
 
 // INFERRED: the temporary returned by slot 14 is 0x20 bytes (frame sub esp,0x20) yet destroyed by the plain
 // std::string dtor import: a std::string-derived class with one extra dword (a plain std::string temp is 0x1c).
@@ -230,7 +207,6 @@ void __cdecl destroyJointsInTreeShared(boost::shared_ptr<Instance> instance)
 	else
 		raw->for_eachChild(&wrapper<1>);
 }
-
 }
 
 // 005a3cb0
@@ -244,7 +220,6 @@ Target polymorphic_cast(Source* x)
 		throw std::bad_cast("bad cast");
 	return tmp;
 }
-
 }
 
 // INFERRED: destroyJointsInTree (name for 005a1950 chosen from the function's behavior)
@@ -257,7 +232,6 @@ void destroyJointsInTree(Instance* instance)
     else
         instance->for_eachChild(&destroyJointsInTree);
 }
-
 }
 
 namespace boost {
@@ -290,26 +264,16 @@ namespace RBX
 		raiseDrawChanged();
 		return timeInterval;
 	}
-}
 
-namespace RBX
-{
 void __declspec(noinline) Workspace::setThrottleEnabled(bool)
 {
 }
-}
 
-namespace RBX
-{
 	void append(const boost::shared_ptr<Instance>& item, std::vector<boost::shared_ptr<Instance> >* values)
 	{
 		values->push_back(item);
 	}
 
-}
-
-namespace RBX
-{
 	void Workspace::verifyCamera()
 	{
 		if (currentCamera)
@@ -326,10 +290,7 @@ namespace RBX
 		}
 		setCamera(camera.get());
 	}
-}
 
-namespace RBX
-{
 template<> template<> boost::shared_ptr<Selection> Creatable<Instance>::create<Selection>();
 template<class Class> Class* ServiceProvider::create(const Instance* context) {
     while (context) {
@@ -339,53 +300,25 @@ template<class Class> Class* ServiceProvider::create(const Instance* context) {
     return NULL;
 }
 
-}
-
-namespace RBX {
 template Selection* ServiceProvider::create<Selection>() const;
 template Selection* ServiceProvider::create<Selection>(const Instance*);
 }
 
 #undef _RELEASEASSERT
 namespace RBX {
-// from tests/NativeArrowFactoryTrial.cpp
 template<> MouseCommand* TToolVerb<ArrowTool,RunStateVerb>::newMouseCommand() {
     return new ArrowTool(this->dataModel->getWorkspace());
 }
-// from tests/NativeAxisMoveToolMethodsTrial.cpp
 
-// from tests/NativeCloneToolTrial.cpp
-// from tests/NativeFlatToolTrial.cpp
-// from tests/NativeGameToolFactoryTrial.cpp
-
-// from tests/NativeGlueToolFactoryTrial.cpp
-// from tests/NativeGrabToolTrial.cpp
-// from tests/NativeHammerWorkerTrial.cpp
-// from tests/NativeHingeToolFactoryTrial.cpp
-// from tests/NativeInletToolFactoryTrial.cpp
-// from tests/NativeLaserTrial.cpp
-// from tests/NativeLeftMotorToolFactoryTrial.cpp
-// from tests/NativeModelSetFrontToolFactoryTrial.cpp
 template<> MouseCommand* TToolVerb<ModelSetFrontTool, RunStateVerb>::newMouseCommand() { return new ModelSetFrontTool(dataModel->getWorkspace()); }
-// from tests/NativeModelToolsTrial.cpp
-// from tests/NativeNullToolFactoryTrial.cpp
 template<> MouseCommand* TToolVerb<NullTool,RunStateVerb>::newMouseCommand() {
     return new NullTool(this->dataModel->getWorkspace());
 }
-// from tests/NativeOscillateMotorToolFactoryTrial.cpp
-// from tests/NativePartToolsFactoriesTrial.cpp
-// from tests/NativeResizeToolFactoryTrial.cpp
 template<> MouseCommand* TToolVerb<ResizeTool, RunStateVerb>::newMouseCommand() {
     return new ResizeTool(dataModel->getWorkspace());
 }
-// from tests/NativeRightMotorToolFactoryTrial.cpp
-// from tests/NativeRocketWorkerTrial.cpp
 template<> MouseCommand* TToolVerb<RocketTool,RunStateVerb>::newMouseCommand() { return new RocketTool(dataModel->getWorkspace()); }
-// from tests/NativeSlingshotWorkerTrial.cpp
 template<> MouseCommand* TToolVerb<SlingshotTool,RunStateVerb>::newMouseCommand() { return new SlingshotTool(dataModel->getWorkspace()); }
-// from tests/NativeStudsToolFactoryTrial.cpp
-// from tests/NativeToolCheckedTrial.cpp
-// from tests/NativeWeldToolFactoryTrial.cpp
 // Named<...>::getName for the tool classes (from the same trials).
 
 template<> const Name& Named<MouseCommand, sCloneTool>::getName() const { return NativeToolName<CloneTool>::get(); }
@@ -413,9 +346,7 @@ template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const {
     if (command) return typeid(Tool) == typeid(*command);
     return false;
 }
-}
 
-namespace RBX {
 template bool TToolVerb<ArrowTool, RunStateVerb>::isChecked() const;
 template bool TToolVerb<ResizeTool, RunStateVerb>::isChecked() const;
 template bool TToolVerb<AxisMoveTool, RunStateVerb>::isChecked() const;
@@ -447,29 +378,17 @@ template class std::auto_ptr<RBX::MouseCommand>;
 
 namespace RBX {
 template boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
-}
 
-namespace RBX
-{
 	template boost::shared_ptr<WorkspaceStatsItem>
 		Creatable<Instance>::create<WorkspaceStatsItem, Workspace*, World*, RunService*>(Workspace*, World*, RunService*);
-}
 
-namespace RBX
-{
 	template Selection* ServiceProvider::find<Selection>() const;
-}
 
-namespace RBX
-{
 	char sWorkspace[] = "Workspace";
 	char sRootInstance[] = "RootInstance";
 
 	extern const char sPVInstance[] = "PVInstance";
-}
 
-namespace RBX
-{
 	template<>
 	const Name& NonFactoryProduct<RootInstance, sWorkspace>::getClassName() const
 	{
@@ -553,20 +472,16 @@ HRESULT validateWorkspaceSiteZone(const wchar_t* url, DWORD zone)
 	return validateWorkspaceSiteUrl(url);
 }
 
-#include "v8datamodel/Workspace.h"
 #include "util/MovementKeys.h"
-#include "tool/NullTool.h"
 #include "tool/ToolsArrow.h"
 #include "Network/Players.h"
 #include "script/ScriptContext.h"
 #include "v8datamodel/Flag.h"
 #include "humanoid/Humanoid2008.h"
 #include "v8xml/SerializerV2.h"
-#include "v8datamodel/Selection.h"
 #include "tool/DecalTool.h"
 #include "v8datamodel/UserController.h"
 #include "v8datamodel/Stats.h"
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {
@@ -1249,10 +1164,7 @@ namespace RBX
 		}
 	}
 #endif // NATIVE_WORKSPACE_STATSCREATE_PENDING
-}
 
-namespace RBX
-{
 	namespace Stats
 	{
 		template<>
@@ -1282,6 +1194,5 @@ namespace RBX
 			p->setParent(this);
 			return static_cast<Item*>(p);
 		}
-
 	}
 }

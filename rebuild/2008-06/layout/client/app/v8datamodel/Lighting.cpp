@@ -242,23 +242,15 @@ namespace RBX
 
 	// create<Lighting> 004adb60 (ServiceProvider::create<Lighting> reaches it).
 
-}
-
 // 004d6ff0
 
-namespace RBX
-{
 	G3D::Color3 Lighting::getAmbient() const
 	{
 		return ambient;
 	}
 
-}
-
 // 005e22c0
 
-namespace RBX
-{
 	// initializer strings for ColorShift_Top / ColorShift_Bottom are not recorded in the evidence yet.
 	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ColorShiftTop("ColorShift_Top", "Appearance",
 	    &Lighting::getColorShiftTop, &Lighting::setColorShiftTop, Reflection::PropertyDescriptor::STANDARD);
@@ -343,20 +335,7 @@ struct StackInt
 
 // INFERRED: Creatable<Instance>::create-style helper returning a shared_ptr by hidden pointer (cdecl).
 // 0x5e1a40: RBX::Lighting::Lighting()
-extern "C" void* __fastcall fn_005e1a40(void* self, int unusedEdx);
 // 0x4ad470: boost::shared_ptr<...>::shared_ptr(p, Creatable<Instance>::Deleter)
-extern "C" void* __fastcall fn_004ad470(void* self, int unusedEdx, void* p, int deleter);
-
-extern "C" void* fn_004adb60(void* ret)
-{
-	int deleter = 0; // INFERRED: one-byte Deleter flag, zero-initialised
-	void* mem = malloc(0x2e0);
-	void* obj = 0;
-	if (mem)
-		obj = fn_005e1a40(mem, 0);
-	fn_004ad470(ret, 0, obj, deleter);
-	return ret;
-}
 
 void __cdecl operator delete(void*) throw();
 extern "C" char g_0083d654[];

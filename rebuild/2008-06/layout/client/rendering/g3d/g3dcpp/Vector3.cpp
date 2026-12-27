@@ -188,10 +188,7 @@ namespace RBX
 	}
 }
 
-namespace G3D
-{
-	// n80/n81: Vector3::xy cut; provider is client/rendering/g3d/g3dcpp/G3DVector3.cpp
-}
+// n80/n81: Vector3::xy cut; provider is client/rendering/g3d/g3dcpp/G3DVector3.cpp
 
 extern CRobloxDoc* activeRobloxDoc;
 
@@ -219,12 +216,19 @@ void setActiveDocument(bool active, CRobloxDoc* document)
 
 // INFERRED: two bool globals set from one argument; addresses fixed by link layout
 extern "C" bool g_flag_0094065c;
-extern "C" bool g_flag_009413c0;
+
+namespace RBX
+{
+	namespace ViewNew
+	{
+		extern bool useBevels;
+	}
+}
 
 extern "C" void fn_004d71a0(bool value)
 {
 	g_flag_0094065c = value;
-	g_flag_009413c0 = value;
+	RBX::ViewNew::useBevels = value;
 }
 
 // INFERRED: the target is __stdcall with 1 argument (ret 4). It never sets ecx, so ecx
@@ -456,27 +460,6 @@ struct HashIter
 	};
 };
 
-extern "C" HashIter* __fastcall fn_004e6cf0(HashIter* self, int unusedEdx, HashIter* out, int unusedPostfix)
-{
-	HashIter old = *self;
-	*out = old;
-
-	HashNode* n = self->node->next;
-	self->node = n;
-	while (!n)
-	{
-		++self->bucket;
-		if (self->bucket >= self->bucketCount)
-		{
-			self->done = 1;
-			break;
-		}
-		n = self->buckets[self->bucket];
-		self->node = n;
-	}
-	return out;
-}
-
 // INFERRED: layout from the disassembly. Only the touched offsets are modeled.
 struct SpCountedBase
 {
@@ -495,28 +478,7 @@ struct ViewNewDerived
 	char connA[0x14];
 };
 
-extern "C" void __fastcall fn_004e8250(void* self, int unusedEdx); // RBX::ViewNew::PartChunk::~PartChunk
 extern "C" char g_00826f2c[];                                      // INFERRED: derived-class vtable
-
-extern "C" void __fastcall fn_004e85f0(ViewNewDerived* self, int unusedEdx)
-{
-	// INFERRED: SEH unwind (states 2..0) comes from member dtors in the original; modeled as plain calls.
-	self->vtbl = g_00826f2c;
-	((boost::signals::scoped_connection*)(self->connA))->~scoped_connection();
-	((boost::signals::scoped_connection*)(self->connB))->~scoped_connection();
-
-	SpCountedBase* p = self->pn;
-	if (p)
-	{
-		if (_InterlockedDecrement(&p->useCount) == 0)
-		{
-			p->dispose();
-			if (_InterlockedDecrement(&p->weakCount) == 0)
-				p->destroy();
-		}
-	}
-	fn_004e8250(self, 0);
-}
 
 struct Slot
 {
@@ -524,8 +486,6 @@ struct Slot
 	int b;
 	int c;
 };
-
-extern "C" void* __stdcall fn_005875e0(void* desc);
 
 struct SpCounted_4e8e70
 {
@@ -574,81 +534,6 @@ struct AnyHolder_4e8e70
 };
 
 // 0042a800
-extern "C" Connection_4e8e70* __fastcall fn_0056a900(
-    void* self, int unusedEdx, Connection_4e8e70* ret, void* slotData, void* any, void* group);
-
-// INFERRED: signal connect returning Connection (body AutoRecover_004e8e70.cpp, adapted signature).
-extern "C" int __fastcall fn_004e8e70(void* selfPtr, int unusedEdx, void* a1, void* a2, void* a3, int a4)
-{
-	Connection_4e8e70* ret = (Connection_4e8e70*)a1;
-	int* value = (int*)a2;
-	Slot_4e8e70* slot = (Slot_4e8e70*)a3;
-	SlotData_4e8e70* sd = slot->impl->data;
-	if (sd == 0 || sd->unk8 == 0)
-	{
-		ret->weakPtr = 0;
-		ret->weakCnt = 0;
-		ret->blocked = false;
-		return (int)ret;
-	}
-	int* p = (int*)::operator new(4);
-	if (p)
-		*p = *value;
-	SharedCount_4e8e70 sc;
-	new (&sc) boost::detail::shared_count(p); // 0042a800
-	SharedCount_4e8e70 tmp;
-	reinterpret_cast<RBX::IRenderable*>(&tmp)->~IRenderable(); // 0047d410
-
-	struct
-	{
-		void* a;
-		void* b;
-	} anyStore;
-
-	new (&anyStore) boost::any(*reinterpret_cast<boost::function<void(float, float)>*>(slot->function)); // 004b1aa0
-
-	struct
-	{
-		void* p;
-		void* c;
-	} dataPtr;
-
-	new (&dataPtr) boost::shared_ptr<boost::signals::detail::slot_base::data_t>(
-	    reinterpret_cast<boost::signals::detail::slot_base*>(slot)->get_data()); // 004915b0
-	char group[8];
-	Connection_4e8e70* r = fn_0056a900(selfPtr, 0, ret, dataPtr.p, &anyStore, group);
-	AnyHolder_4e8e70* h = (AnyHolder_4e8e70*)anyStore.a;
-	if (h)
-		h->destroyDeleting(1);
-	SpCounted_4e8e70* pi = sc.pi;
-	if (pi)
-	{
-		if (_InterlockedDecrement(&pi->use) == 0)
-		{
-			pi->dispose();
-			if (_InterlockedDecrement(&pi->weak) == 0)
-				pi->destroy();
-		}
-	}
-	return (int)r;
-}
-
-// INFERRED: 5875e0 takes one stack arg (no ecx set); remaining 4 pushes feed 4e8e70.
-extern "C" Slot* __fastcall fn_004e9020(void* self, int unusedEdx, Slot* out, void* desc, void* a3, void* a4)
-{
-	volatile int zero = 0;
-	(void)zero;
-	if (desc)
-	{
-		void* sig = fn_005875e0(desc);
-		fn_004e8e70((char*)sig + 0x10, 0, out, &a4, a3, 0);
-		return out;
-	}
-	out->b = 0;
-	out->c = 0;
-	*((char*)out + 0xc) = 0;
-	return out;
-}
 
 // INFERRED: G3D Table<MeshDirectedEdgeKey, Array<int>>::set. Node layout and
 // helper roles are guessed from the disassembly; I did not compile or diff this.
@@ -775,35 +660,6 @@ struct Obj_004e8940
 
 extern "C" void* g_00826c0c[];
 
-// INFERRED: container ctor (body AutoRecover_004e8940.cpp), adapted to the sketch signature.
-extern "C" int __fastcall fn_004e8940(
-    void* selfPtr, int unusedEdx, int a1, int a2, int a3, int a4, int a5, int a6, int a7)
-{
-	Obj_004e8940* self = (Obj_004e8940*)selfPtr;
-	Table1648940 src;
-	src.vptr = (void*)a2;
-	src.count = a3;
-	src.buffer = (void*)a4;
-	src.capacity = a5;
-	self->field4 = 0;
-	self->table.vptr = (void*)g_00826c0c;
-	self->table.capacity = 10;
-	self->table.count = 0;
-	self->table.buffer = G3D::System::alignedMalloc(0x28, 0x10);                    // 00508580
-	G3D::System::memset(self->table.buffer, 0, (unsigned)self->table.capacity * 4); // 00508a30
-	self->field4 = a1;
-	if (&self->table != &src)
-	{
-		fn_004d7e30((Table4d7e30*)&self->table);
-		fn_004e7880((HashTable47880*)&self->table, 0, (HashTable47880*)&src);
-	}
-	self->field0 = a6;
-	self->field18 = a7;
-	src.vptr = (void*)g_00826c0c;
-	fn_004d7e30((Table4d7e30*)&src);
-	return (int)self;
-}
-
 // (fn_004d7e30 defined above)
 // 004e5e10: G3D::Table<MeshDirectedEdgeKey, Array<int> >::resize (registry pdb mangling;
 // private member in Table.h, so the body is defined locally from Table.h:190 resize logic).
@@ -845,7 +701,6 @@ extern "C" void __fastcall fn_004e5e10(ResizeTable4e5e10* self, int unusedEdx, i
 }
 
 // INFERRED: vtable of the 16-byte Array<int> temporary
-extern "C" void* g_00826c0c[];
 
 struct ArrayInt
 { // INFERRED: 16-byte G3D Array<int> with vtable
@@ -868,65 +723,6 @@ struct EdgeTable
 	Node** bucket;
 	unsigned int numBuckets;
 };
-
-extern "C" void __fastcall fn_004e93b0(EdgeTable* self, int unusedEdx, const unsigned int* key, const ArrayInt* value)
-{
-	unsigned int hash = *key;
-	unsigned int b = hash % self->numBuckets;
-	Node* n = self->bucket[b];
-
-	if (n == 0)
-	{
-		void* mem = G3D::System::malloc(0x1c);
-		Node* nn = 0;
-		if (mem)
-		{
-			ArrayInt tmp;
-			tmp.vtbl = g_00826c0c;
-			fn_004e7880((HashTable47880*)&tmp, 0, (HashTable47880*)(int)value);
-			nn = (Node*)fn_004e8940(mem, 0, tmp.a, 0, 0, 0, 0, 0, 0);
-		}
-		self->bucket[b] = nn;
-		++self->count;
-		return;
-	}
-
-	bool found = false;
-	int depth = 1;
-	Node* p = n;
-	do
-	{
-		found = (p->hashCode == hash);
-		if (hash == p->hashCode && p->key == hash)
-		{
-			if (&p->value != value)
-			{
-				fn_004d7e30((Table4d7e30*)&p->value);
-				fn_004e7880((HashTable47880*)&p->value, 0, (HashTable47880*)(int)value);
-			}
-			return;
-		}
-		p = p->next;
-		++depth;
-	} while (p);
-
-	if (!found && depth > 5 && self->numBuckets < (unsigned)(self->count * 20))
-	{
-		fn_004e5e10((ResizeTable4e5e10*)self, 0, self->numBuckets * 2 + 1);
-	}
-	b = hash % self->numBuckets;
-	void* mem = G3D::System::malloc(0x1c);
-	Node* nn = 0;
-	if (mem)
-	{
-		ArrayInt tmp;
-		tmp.vtbl = g_00826c0c;
-		fn_004e7880((HashTable47880*)&tmp, 0, (HashTable47880*)(int)value);
-		nn = (Node*)fn_004e8940(mem, 0, tmp.a, hash, (int)self->bucket[b], 0, 0, 0, 0);
-	}
-	self->bucket[b] = nn;
-	++self->count;
-}
 
 // INFERRED: the CRT header in this toolchain does not declare this, so declare the MSVCR90 import here.
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
@@ -973,117 +769,6 @@ struct TreeInsertVec
 };
 
 // 004e7ad0: std::_Tree<_Tmap_traits<int,UE,...>>::_Insert (registry mangled name, server MATCH).
-extern "C" int __fastcall fn_004e6170(void* self, int unusedEdx, const void* a1, const void* a2);
-extern "C" TreeIter* __fastcall fn_004e8c40(void* self, int unusedEdx, TreeIter* out, const int* val);
-extern "C" void __fastcall fn_004e6270(TreeIter* it);                                   // const_iterator::_Dec
-extern "C" void __fastcall fn_004d7240(TreeIter* it);                                   // const_iterator::_Inc
-extern "C" char __fastcall fn_005ecca0(TreeIter* self, int unusedEdx, TreeIter* other); // iterator ==
-
-extern "C" TreeIter* __fastcall fn_004e9c50(
-    TreeObj* self, int unusedEdx, TreeIter* ret, void* hintProxy, TreeNode* hintNode, const int* val)
-{
-	TreeObj* t = self;
-	if (t->size == 0)
-	{
-		*reinterpret_cast<TreeInsertVec::iterator*>(ret) = reinterpret_cast<TreeInsertVec*>(t)->insertNodeRaw(
-		    1 != 0, t->head, *reinterpret_cast<const std::pair<const int, UE>*>(val));
-		return ret;
-	}
-
-	TreeNode* begin = t->head->left;
-	if (!hintProxy || hintProxy != t->proxy)
-		_invalid_parameter_noinfo();
-
-	if (hintNode == begin)
-	{
-		int a = val[3];
-		int b = hintNode->data[3];
-		bool less;
-		if (a < b)
-			less = true;
-		else if (a > b)
-			less = false;
-		else
-			less = (const void*)val < (const void*)&hintNode->data[0];
-		if (less)
-		{
-			*reinterpret_cast<TreeInsertVec::iterator*>(ret) = reinterpret_cast<TreeInsertVec*>(t)->insertNodeRaw(
-			    1 != 0, hintNode, *reinterpret_cast<const std::pair<const int, UE>*>(val));
-			return ret;
-		}
-	}
-	else
-	{
-		TreeNode* head = t->head;
-		if (!hintProxy || hintProxy != t->proxy)
-			_invalid_parameter_noinfo();
-
-		if (hintNode == head)
-		{
-			TreeNode* last = t->head->right;
-			if (fn_004e6170(&t->comp, 0, &last->data[0], val) & 0xff)
-			{
-				*reinterpret_cast<TreeInsertVec::iterator*>(ret) = reinterpret_cast<TreeInsertVec*>(t)->insertNodeRaw(
-				    0 != 0, last, *reinterpret_cast<const std::pair<const int, UE>*>(val));
-				return ret;
-			}
-		}
-		else
-		{
-			bool tryNext = true;
-			if (fn_004e6170(&t->comp, 0, val, &hintNode->data[0]) & 0xff)
-			{
-				TreeIter it;
-				it.proxy = hintProxy;
-				it.node = hintNode;
-				fn_004e6270(&it);
-				TreeNode* prev = it.node;
-				if (fn_004e6170(&t->comp, 0, &prev->data[0], val) & 0xff)
-				{
-					if (prev->right->isnil)
-						*reinterpret_cast<TreeInsertVec::iterator*>(ret) =
-						    reinterpret_cast<TreeInsertVec*>(t)->insertNodeRaw(
-						        0 != 0, prev, *reinterpret_cast<const std::pair<const int, UE>*>(val));
-					else
-						*reinterpret_cast<TreeInsertVec::iterator*>(ret) =
-						    reinterpret_cast<TreeInsertVec*>(t)->insertNodeRaw(
-						        1 != 0, hintNode, *reinterpret_cast<const std::pair<const int, UE>*>(val));
-					return ret;
-				}
-				tryNext = true;
-			}
-			if (tryNext && (fn_004e6170(&t->comp, 0, &hintNode->data[0], val) & 0xff))
-			{
-				TreeIter its[2];
-				its[0].proxy = hintProxy;
-				its[0].node = hintNode;
-				its[1].proxy = t->proxy;
-				its[1].node = t->head;
-				fn_004d7240(&its[0]);
-				char atEnd = fn_005ecca0(&its[0], 0, &its[1]);
-				TreeNode* next = its[0].node;
-				if (atEnd || (fn_004e6170(&t->comp, 0, val, &next->data[0]) & 0xff))
-				{
-					if (hintNode->right->isnil)
-						*reinterpret_cast<TreeInsertVec::iterator*>(ret) =
-						    reinterpret_cast<TreeInsertVec*>(t)->insertNodeRaw(
-						        0 != 0, hintNode, *reinterpret_cast<const std::pair<const int, UE>*>(val));
-					else
-						*reinterpret_cast<TreeInsertVec::iterator*>(ret) =
-						    reinterpret_cast<TreeInsertVec*>(t)->insertNodeRaw(
-						        1 != 0, next, *reinterpret_cast<const std::pair<const int, UE>*>(val));
-					return ret;
-				}
-			}
-		}
-	}
-
-	TreeIter tmp;
-	TreeIter* r = fn_004e8c40(t, 0, &tmp, val);
-	ret->proxy = r->proxy;
-	ret->node = r->node;
-	return ret;
-}
 
 extern "C" char g_00826ea8[]; // INFERRED: unnamed global at 0x00826ea8 in the original
 
@@ -1094,28 +779,6 @@ struct Local_004e9e80
 };
 
 // (convertToValue declared above at the fn_004dba40 region.)
-
-extern "C" Local_004e9e80* __fastcall fn_004e9e80(Local_004e9e80* self, int unusedEdx, int a, int b, int c)
-{
-	int local[2];
-	local[0] = a;
-	local[1] = b;
-	*(int*)self = 0;
-	if (!RBX::StringConverter<G3D::CoordinateFrame>::convertToValue(
-	        *reinterpret_cast<const std::string*>(local), *reinterpret_cast<G3D::CoordinateFrame*>(local)))
-	{ // 0060a2f0
-		int* p = (int*)((char*)self + 8);
-		if (p)
-		{
-			p[0] = local[0];
-			p[1] = local[1];
-		}
-		*(int*)self = ((int)&g_00826ea8);
-		return self;
-	}
-	*(int*)self = 0;
-	return self;
-}
 
 // INFERRED: best-effort draft. Types and the registry layout are guessed from the disassembly. It has not been compiled or diffed.
 
@@ -1153,61 +816,6 @@ struct Registry
 
 extern long g_registryOnce;
 extern Registry* g_registry;
-
-extern "C" void* fn_004edb20(int a0, unsigned key)
-{
-	Registry* r = g_registry;
-	boost::call_once(fn_004d9750, g_registryOnce);
-	((RBX::GuidRegistryMutex*)(r->mutex))->lock();
-
-	void* result = 0;
-	RegNode* n = r->buckets[key % r->bucketCount];
-	while (n)
-	{
-		if (n->key0 == key && n->key1 == key)
-			break;
-		n = n->next;
-	}
-	if (!n)
-	{
-		void* mem = G3D::System::alignedMalloc(0x28, 0x10);
-		G3D::System::memset(mem, 0, 0x28);
-		fn_004e9070(r, 0, 0, 0);
-		fn_004d7dc0(0, 0);
-	}
-
-	n = r->buckets[key % r->bucketCount];
-	while (n)
-	{
-		if (n->key0 == key && n->key1 == key)
-			break;
-		n = n->next;
-	}
-	void* sub = (char*)n + 8;
-	if (!fn_004e5c70(sub, 0, a0))
-	{
-		fn_004e7450(sub, 0, a0, 0);
-	}
-	int arr = fn_004e5c10(sub, 0, a0);
-	int idx = fn_00515780(0, 3);
-	void** slot = (void**)(arr + idx * 4);
-	if (!*slot)
-	{
-		int mem = (int)::operator new(0x8c); // 006a0920
-		int obj = mem ? fn_004f4cb0((void*)mem, 0, a0, key) : 0;
-		fn_00598fa0(slot, 0, (void*)obj);
-		result = (void*)obj;
-		r->counter++;
-		if (r->counter % 100 == 0)
-			fn_004ec220();
-	}
-	else
-	{
-		result = *slot;
-	}
-	((RBX::GuidRegistryMutex*)(r->mutex))->unlock();
-	return result;
-}
 
 void RBX::ViewNew::ViewRbxGfx::render(G3D::RenderDevice* rd)
 {
@@ -1514,7 +1122,6 @@ VectorSubtract keepVectorSubtract = &G3D::Vector3::operator-;
 
 namespace G3D
 {
-
 	typedef Vector3 (Vector3::*VectorSubtract)(const Vector3&) const;
 	VectorSubtract keepVectorSubtract = &Vector3::operator-;
 }

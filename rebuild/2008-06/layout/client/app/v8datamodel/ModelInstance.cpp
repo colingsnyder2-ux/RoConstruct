@@ -62,21 +62,8 @@ extern "C" char g_0092ac4c[];
 
 extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
 
-extern "C" int __stdcall fn_00442fc0(void* value)
-{
-	return __RTDynamicCast(value, 0, g_0092907c, g_0092ac4c, 0) != 0;
-}
-
 // INFERRED: __RTDynamicCast(value, 0, srcTypeDescriptor 0x92907c, targetTypeDescriptor 0x92ac78, isReference 0); result != 0
-extern "C" char g_0092907c[];
 extern "C" char g_0092ac78[];
-
-extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
-
-extern "C" int __stdcall fn_00443020(void* value)
-{
-	return __RTDynamicCast(value, 0, g_0092907c, g_0092ac78, 0) != 0;
-}
 
 // INFERRED: the callee is called with four pushed stack args and the caller pops (add esp,0x10),
 // so it is declared __cdecl here even though it was listed as a thiscall-style helper.
@@ -117,7 +104,6 @@ namespace RBX
 	};
 
 	extern PropTest3 prop_Test3;
-
 }
 
 // INFERRED: unknown globals declared as externs
@@ -147,16 +133,6 @@ struct Obj666da0
 	const void* table0;
 	const void* table1;
 };
-
-extern "C" Obj666da0* __fastcall fn_00666520(Obj666da0* self, int unusedEdx, unsigned int flags)
-{
-	self->table0 = g_0084cc38;
-	self->table1 = g_0084cc30;
-	((RBX::HUMAN::HumanoidState*)self)->RBX::HUMAN::HumanoidState::~HumanoidState();
-	if (flags & 1)
-		::operator delete(self);
-	return self;
-}
 
 template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget,
     RBX::sLocalBackpackItem>::getCreator();
@@ -229,7 +205,6 @@ namespace RBX
 			p->setParent(this);
 			return static_cast<Item*>(p);
 		}
-
 	}
 
 	namespace Soundscape
@@ -288,33 +263,8 @@ struct SortedPair
 	int b;
 };
 
-extern "C" int __fastcall fn_00541360(void* self, int unusedEdx, int a1, int a2, int a3);
-extern "C" int __fastcall fn_005414a0(void* self, int unusedEdx, int a1, int a2);
 // ConvexHull2<float>::SortedVertex::operator!=
-extern "C" bool __fastcall fn_00540f20(SortedPair* self, int unusedEdx, SortedPair* other);
 // stdext::unchecked_copy<Vertex*,Vertex*>
-extern "C" int __cdecl fn_00545e60(int first, int last, int dest);
-
-extern "C" SortedPair* __fastcall fn_00541400(
-    ClipperSelf* self, int unusedEdx, SortedPair* ret, int a1, int a2, int a3, int a4)
-{
-	SortedPair first;
-	SortedPair second;
-
-	fn_00541360(self, 0, (int)&first, a1, a2);
-	fn_00541360(self, 0, (int)&second, a3, a4);
-
-	if (fn_00540f20(&first, 0, &second))
-	{
-		int newEnd = fn_00545e60(second.b, self->endPtr, first.b);
-		fn_005414a0(self, 0, newEnd, self->endPtr);
-		self->endPtr = newEnd;
-	}
-
-	ret->a = first.a;
-	ret->b = first.b;
-	return ret;
-}
 
 // INFERRED: no headers were provided, so Wml::MTVertex and Wml::UnorderedSet are
 // declared locally. The mangled name of GetQuantity should match the callee name
@@ -329,17 +279,6 @@ namespace Wml
 	public:
 		int GetQuantity() const; // defined elsewhere
 	};
-}
-
-extern "C" int __fastcall fn_005412b0(void* self, int unusedEdx, int a1);
-
-// INFERRED: this looks like a constructor-style function. It takes a pointer to an
-// UnorderedSet<MTVertex>, passes its quantity to fn_005412b0, and returns `this`.
-extern "C" void* __fastcall fn_00540530(void* self, int unusedEdx, const Wml::UnorderedSet<Wml::MTVertex>* set)
-{
-	int quantity = set->GetQuantity();
-	fn_005412b0(self, 0, quantity);
-	return self;
 }
 
 namespace RBX
@@ -733,14 +672,12 @@ namespace RBX
 				cameraSubject->onCameraNear(distance);
 		}
 	}
-}
 
 // 00584c90 (placeholder func_00584c90, 236 B, `ret 4`): Reflection::Value::get<G3D::CoordinateFrame>() const, the only
 // callee of TypedPropertyDescriptor<CoordinateFrame>::setVariant 00584f70 in this unit's range. The stored value when
 // the type matches (typeid 00946380, any_cast<const CoordinateFrame&> 00584590), else convert<CoordinateFrame>
 // 0056efb0 on a copy; reflection/type.h declares get<T>() only. Same template body as Inferred_0056f0b0.cpp.
-namespace RBX
-{
+
 	namespace Reflection
 	{
 		template G3D::CoordinateFrame Value::get<G3D::CoordinateFrame>() const;
@@ -795,5 +732,4 @@ namespace RBX
 		if (ModelInstance* model = dynamic_cast<ModelInstance*>(part->getTopLevelPVParent()))
 			model->setFrontAndTop(Math::getWorldNormal(surface->getNormalId(), part->getCoordinateFrame()));
 	}
-
 }

@@ -134,8 +134,6 @@ template class ATL::CComPtrBase<IInternetSecurityManager>;
 template class ATL::CComPtrBase<IServiceProvider>;
 template class ATL::CComPtrBase<IWebBrowser2>;
 
-// ---- CRobloxApp.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxApp.h"
 #include "security/SecurityContext.h"
 #include "Network/API.h"
@@ -144,7 +142,6 @@ template class ATL::CComPtrBase<IWebBrowser2>;
 #include "CScriptDoc.h"
 #include "script/Script.h"
 #include "CRobloxDoc.h"
-#include "CApp2008.h"
 #include "v8datamodel/DebugSettings.h"
 #include "CMainFrame.h"
 #include "CRenderSettings.h"
@@ -157,7 +154,6 @@ template class ATL::CComPtrBase<IWebBrowser2>;
 #include "CBrowserDocManager.h"
 #include "AppLeaves2008/RbxDocTemplates2008.h"
 #include <afxpriv.h>
-#include <afxwin.h>
 #include <algorithm>
 #include <sstream>
 #include <boost/bind.hpp>
@@ -312,7 +308,6 @@ public:
 extern CString nativeCrashReportText;                    // 0096dcf0
 extern NativeAtlModule nativeAtlModule;                  // 0096dbb4
 extern HRESULT(__stdcall* nativeRegistrationCallback)(); // 0096dd00
-extern int nativeStartupMode;                            // 0096d358
 
 namespace RBX
 {
@@ -391,9 +386,7 @@ BOOL CRobloxApp::InitInstance()
 		initializeSettings();
 		nativeInitializeCallbacks();
 		CRenderSettings& renderSettings = CRenderSettings::singleton();
-		if (!nativeStartupMode)
-			nativeStartupMode = renderSettings.graphicsMode;
-		if (nativeStartupMode == CRenderSettings::NoGraphics)
+		if (renderSettings.getLatchedGraphicsMode() == CRenderSettings::NoGraphics)
 			cmdInfo.noStartPage = true;
 		nativeRegisterNames3();
 		if (cmdInfo.m_bRunEmbedded || cmdInfo.m_bRunAutomated)
@@ -824,18 +817,13 @@ CFrameWnd* CRbxDocTemplate::CreateNewFrame(CDocument* document, CFrameWnd* other
 	return CMultiDocTemplate::CreateNewFrame(document, other);
 }
 
-// ---- merged from AppStartupState.cpp ----
-int nativeStartupMode;
 long(__stdcall* nativeRegistrationCallback)();
 
-// ---- merged from CrashReportState.cpp ----
 CString nativeCrashReportText;
 
-// ---- merged from DhtmlDescriptorAliases.cpp ----
 #pragma comment(linker, "/alternatename:?nativeRegisterNames1@@YAXXZ=?classDescriptor@?$Described@VDHTMLWindow@@$1?sDHTMLWindow@@3PADAV?$NonFactoryProduct@VInstance@RBX@@$1?sDHTMLWindow@@3PADA@RBX@@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ")
 #pragma comment(linker, "/alternatename:?nativeRegisterNames2@@YAXXZ=?classDescriptor@?$Described@VDHTMLWindowService@@$1?sDHTMLWindowService@@3PADAV?$FactoryProduct@VDHTMLWindowService@@VInstance@RBX@@$1?sDHTMLWindowService@@3PADA@RBX@@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ")
 
-// ---- merged from LogArchive.cpp ----
 std::string archiveFile(const char* file, std::string folder)
 {
 	ATL::CPath destination(file);
@@ -953,9 +941,6 @@ NativeClassRegistration::NativeClassRegistration()
 	registerValueClasses();
 }
 
-
-// ---- merged from Roblox.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppLeaves2008/DHTMLWindowService2008.h"
 #include "CRobloxDHtmlDialog.h"
 #include <exdispid.h>
@@ -974,10 +959,6 @@ int nativeDHTMLWindowServiceInstanceSize()
 {
 	return sizeof(RBX::Instance);
 }
-
-
-
-
 
 int nativeIDEDocManagerSize()
 {
@@ -1083,8 +1064,6 @@ namespace RBX
 {
 	const char* get_thread_name();
 }
-
-extern CRobloxApp theApp; // 0096dbe0 (ecx of the 00449bf0 call in 0044a170)
 
 void CRbxPlayDocTemplate::RemoveDocument(CDocument* pDoc)
 {
@@ -1390,7 +1369,6 @@ ErrorUploader::ErrorUploader()
       thread(boost::bind(&ErrorUploader::upload, state), "rbx_erroruploader")
 {
 }
-
 
 RBX::worker_thread::work_result ErrorUploader::data::uploadNext(boost::shared_ptr<data> state)
 {

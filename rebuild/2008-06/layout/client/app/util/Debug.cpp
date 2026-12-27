@@ -17,7 +17,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 // INFERRED: global std::string at 0x97da68 holding "q0adorn"; storage defined elsewhere
 extern std::string g_0097dad4;
@@ -37,11 +36,6 @@ struct DerivedException : public std::exception
 	virtual ~DerivedException() {}
 };
 
-extern "C" void __fastcall fn_00568410(DerivedException* self, int unusedEdx)
-{
-	self->DerivedException::~DerivedException();
-}
-
 // INFERRED: file-local layout; offsets taken from the disassembly (multiple-inheritance vptrs at 0, 0x20, 0x10c).
 struct Local_0043d6c0
 {
@@ -50,21 +44,6 @@ struct Local_0043d6c0
 	int field134;
 	int field138;
 };
-
-extern "C" void __fastcall fn_0043c020(Local_0043d6c0* self, int unusedEdx, int a, int b);
-
-extern "C" Local_0043d6c0* __fastcall fn_0043d6c0(Local_0043d6c0* self, int unusedEdx, int a, int b)
-{
-	// edx passed through untouched: the original callee is plain __thiscall, so no edx setup is emitted.
-	fn_0043c020(self, unusedEdx, a, b);
-	self->field138 = 0;
-	self->field134 = 0;
-	self->field130 = 0;
-	*(int*)self = 0x81497c;
-	*(int*)((char*)self + 0x20) = 0x81491c;
-	*(int*)((char*)self + 0x10c) = 0x814914;
-	return self;
-}
 
 // INFERRED: sign(v) is 1 / -1 / 0; the constant at 0x81c3b8 is taken as -1.0f.
 // INFERRED: signature (float* out, const float* in, int n) from the cdecl stack args.
@@ -121,7 +100,6 @@ int keep_CComCtlWrapperRecovery_00422000()
 #pragma float_control(pop)
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: the two MSVCR90 imports are called through function-pointer slots
 // (0x802878 = type_info::operator==, 0x802864 = std::bad_cast ctor), as in the analog.
 extern void(__thiscall* construct_bad_cast)(void*, const char*);
@@ -137,7 +115,6 @@ extern "C" char g_00946380[];
 extern "C" char g_0080ba2c[];
 
 // boost::throw_exception<boost::bad_any_cast>(const bad_any_cast&) at 0x0040a3f0
-extern "C" __declspec(noreturn) void __cdecl fn_0040a3f0(const void*);
 
 struct Holder
 {
@@ -159,24 +136,6 @@ inline BadCast::BadCast()
 	storage[0] = reinterpret_cast<unsigned long>(g_0080ba2c);
 }
 
-extern "C" void* __cdecl fn_00584590(Holder** operand)
-{
-	if (operand)
-	{
-		const void* type = *operand ? (*operand)->type() : static_cast<const void*>(g_00929614);
-
-		if (type_info_equal(type, static_cast<const void*>(g_00946380)))
-		{
-			void* result = reinterpret_cast<char*>(*operand) + 4;
-			if (result)
-				return result;
-		}
-	}
-
-	BadCast error;
-	fn_0040a3f0(&error);
-}
-
 // INFERRED: the 8-byte values are small pair structs (e.g. points/sizes), copied as two dwords.
 struct Pair8
 {
@@ -184,32 +143,11 @@ struct Pair8
 	int b;
 };
 
-extern "C" Pair8* __fastcall fn_00540660(void* self, int unusedEdx, void* a1);
-extern "C" Pair8* __fastcall fn_00540630(void* self, int unusedEdx, void* a1);
-extern "C" int __fastcall fn_00541400(void* self, int unusedEdx, void* a1, int a2, int a3, int a4, int a5);
-
-extern "C" int __fastcall fn_00540780(void* self, int unusedEdx)
-{
-	Pair8 tmp1;
-	Pair8 tmp2;
-	Pair8 out;
-
-	Pair8 first = *fn_00540660(self, 0, &tmp1);
-	Pair8 second = *fn_00540630(self, 0, &tmp2);
-
-	return fn_00541400(self, 0, &out, second.a, second.b, first.a, first.b);
-}
-
 // INFERRED: the function returns whether the first dword of the object is non-null.
 struct Fn_005407e0_Obj
 {
 	void* ptr;
 };
-
-extern "C" bool __fastcall fn_005407e0(Fn_005407e0_Obj* self, int unusedEdx)
-{
-	return self->ptr != 0;
-}
 
 // INFERRED: the CRT header in this toolchain does not declare this, so declare it here.
 // The call goes through an import-table slot, hence dllimport.
@@ -238,10 +176,8 @@ extern "C" bool __fastcall fn_00540ed0(CheckedIter* self, int unusedEdx, const C
 }
 
 // INFERRED: layout from disassembly; field +4 is a pointer to an object whose +8 slot holds a freshly built 8-byte node.
-extern "C" void __fastcall fn_004f0840(void* self, int unusedEdx); // zeroPointer
 
 struct Node;
-extern "C" Node* __fastcall fn_005f1270(Node* self, int unusedEdx, int a, int b); // CSize(int,int)
 
 struct Node
 {
@@ -261,18 +197,6 @@ struct Target
 	}* ptr;
 };
 
-extern "C" void __fastcall fn_005412b0(Target* self, int unusedEdx, Target::Obj* arg)
-{
-	fn_004f0840(self, 0);
-	self->ptr = arg;
-	if (self->ptr)
-	{
-		Node* n = new Node;
-		Node* r = n ? fn_005f1270(n, 0, (int)self, (int)(self->ptr->slot)) : 0;
-		self->ptr->slot = r;
-	}
-}
-
 // INFERRED: no headers were available, so these are opaque local stand-ins for the Ogre types.
 struct OgreQuaternion;
 struct OgreRadian;
@@ -280,18 +204,6 @@ struct OgreVector3;
 
 // Ogre::Quaternion::Quaternion(const Radian&, const Vector3&), at 0x5426f0.
 // INFERRED: the callee is thiscall (ecx = quaternion) with two stack args, so it is declared fastcall with a dummy edx.
-extern "C" OgreQuaternion* __fastcall fn_005426f0(
-    OgreQuaternion* self, int unusedEdx, const OgreRadian* angle, const OgreVector3* axis);
-
-// INFERRED: the target is thiscall with ecx = a Vector3* (the axis).
-// It forwards (this = arg1, angle = arg3, axis = ecx) to the Quaternion constructor and returns arg1.
-// arg2 is unused.
-extern "C" OgreQuaternion* __fastcall fn_00541360(
-    OgreVector3* self, int unusedEdx, OgreQuaternion* out, int arg2, const OgreRadian* angle)
-{
-	fn_005426f0(out, 0, angle, self);
-	return out;
-}
 
 // INFERRED: Face type opaque; only pointers passed through to the callee.
 struct ConvexClipperFace;

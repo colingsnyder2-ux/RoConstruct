@@ -124,19 +124,4 @@ struct Local_0043d560
 	char pad[0x300]; // INFERRED: size covers offsets touched (0x20, 0x118)
 };
 
-extern "C" void* __fastcall fn_0043b400(Local_0043d560* self, int unusedEdx, int arg1, int arg2);
-
-extern "C" Local_0043d560* __fastcall fn_0043d560(Local_0043d560* self, int unusedEdx, int arg1, int arg2)
-{
-	fn_0043b400(self, 0, arg1, arg2);
-	// INFERRED: derived-class ctor resetting vtables (primary, +0x20, +0x118)
-	*(void**)self = (void*)((int)&g_0081480c);
-	*(void**)((char*)self + 0x20) = (void*)((int)&g_008147ac);
-	*(void**)((char*)self + 0x118) = (void*)((int)&g_008147a4);
-	return self;
-}
-
-namespace RBX
-{
-	// INFERRED: 00467380 belongs to DxUserInput, not CSettingsDialog: its caller is
-}
+// INFERRED: 00467380 belongs to DxUserInput, not CSettingsDialog: its caller is

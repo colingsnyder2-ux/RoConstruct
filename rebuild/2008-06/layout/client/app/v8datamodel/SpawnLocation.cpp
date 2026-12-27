@@ -98,10 +98,7 @@ namespace RBX
 		teamColor = color;
 		raisePropertyChanged(prop_TeamColor);
 	}
-}
 
-namespace RBX
-{
 	// 005d1ec0 (placeholder func_005d1ec0): allowTeamChangeOnTouch +0x401, parent +0x104, Humanoid::modelIsCharacter
 	// 005d9a20, Players::getPlayerFromCharacter 0049acd0, Player::setTeamColor 00494600 with teamColor +0x3e8 read
 	// directly (INFERRED: calls getTeamColor, which the original unit inlines; it is out of line here),
@@ -145,9 +142,7 @@ namespace RBX
 			spawnerService->UnregisterSpawner(this);
 		}
 	}
-}
 
-namespace RBX {
 class PartInstance;
 class SpawnLocation;
 extern char sSpawnLocation[];
@@ -250,29 +245,6 @@ extern "C" char g_0083bd1c[];
 extern "C" char g_0083bd2c[];
 
 // INFERRED: 1-arg __thiscall helpers take ecx only (no edx use).
-extern "C" void __fastcall fn_00682b40(void* self);
-extern "C" void __cdecl fn_006a067a(void* p);
-extern "C" void __fastcall fn_005d1cb0(void* self);
-
-extern "C" void __fastcall fn_005d2410(char* self, int unusedEdx)
-{
-    void* list = self + 0x130;
-
-    *(unsigned int*)(self + 0x000) = (unsigned int)g_0083bd2c;
-    *(unsigned int*)(self + 0x010) = (unsigned int)g_0083bd1c;
-    *(unsigned int*)(self + 0x014) = (unsigned int)g_0083bd14;
-    *(unsigned int*)(self + 0x020) = (unsigned int)g_0083bd0c;
-    *(unsigned int*)(self + 0x024) = (unsigned int)g_0083bcfc;
-    *(unsigned int*)(self + 0x044) = (unsigned int)g_0083bcec;
-    *(unsigned int*)(self + 0x064) = (unsigned int)g_0083bcdc;
-    *(unsigned int*)(self + 0x084) = (unsigned int)g_0083bccc;
-    *(unsigned int*)(self + 0x0a4) = (unsigned int)g_0083bcbc;
-    *(unsigned int*)(self + 0x0c4) = (unsigned int)g_0083bcac;
-
-    fn_00682b40(list);
-    fn_006a067a(*(void**)list);
-    fn_005d1cb0(self);
-}
 
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::SpawnLocation *> >;
 template class std::_List_nod<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;
