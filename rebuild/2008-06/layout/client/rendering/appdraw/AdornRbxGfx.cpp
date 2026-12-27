@@ -910,4 +910,14 @@ namespace RBX
 		    Ogre::Vector3(value.radius, value.radius, value.radius), Ogre::Quaternion(1, 0, 0, 0));
 		addMesh(mesh, world, textureMaterial);
 	}
+
+	// INFERRED: the method name; the signature is from the call sites.
+	Ogre::MeshPtr AdornRbxGfx::getMesh(std::string name)
+	{
+		std::map<std::string, Ogre::MeshPtr>::iterator it;
+		it = meshes.find(name);
+		if (it != meshes.end())
+			return it->second;
+		return Ogre::MeshPtr();
+	}
 }

@@ -13046,37 +13046,6 @@
    "rebuild/2008-06/native-classes/ValueConverter.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8kernel/MaterialFactoryAttributes.cpp": {
-  "source": "rebuild/2008-06/native-classes/MaterialFactoryAttributes2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// Material-cache key ordering; identity inferred from 2008 call sites and donor. /D_AFXDLL: the runner force-includes",
-     "// afx.h for /EH sources, which requires it with /MD (the client is an MFC-DLL application)."
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// holding weak material pointers): map<Attributes, WeakReferenceCountedPointer<MaterialBase> > members 004f08c0 _Lbound,",
-     "// 004f0c90 _Buynode, 004f1040 / 004f1500 insert, 004f1180 erase, 004f1470 _Erase, 004f1710 operator[] (called by",
-     "// getMegaMaterial 004f1a60 / getMaterial 004f1c60), the pair dtor 004f0b10 and the weak pointer copy ctor 004f0bc0 /",
-     "// operator=(const ReferenceCountedPointer&) 004f0c40. Explicit instantiations until those lookups are built here."
-    ]
-   },
-   {
-    "line": 26,
-    "text": [
-     "// Members only: a class-wide instantiation reaches the donor G3D ReferenceCount.h ordering operators, which do not compile."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8tree/InstanceChildAcceptance.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/InstanceChildAcceptance.cpp",
@@ -19181,21 +19150,6 @@
     "line": 100,
     "text": [
      "// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/TmplMachineryIntTrees.cpp": {
-  "source": "rebuild/2008-06/native-classes/TmplMachinery_IntTrees.cpp",
-  "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// client/templates/machinery.cpp: std::set<int>/std::map<int,int> tree members (0054c2d0..00550a30), explicit instantiation."
     ]
    }
   ]
