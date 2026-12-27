@@ -203,8 +203,6 @@ namespace RBX
 		return false;
 	}
 
-	extern const float cameraRadiansToDegrees;
-
 	void Camera::panUnits(int steps)
 	{
 		G3D::Vector3 look = cameraGoal.lookVector();
@@ -216,7 +214,8 @@ namespace RBX
 	bool Camera::tiltUnits(int steps)
 	{
 		float elevation = Math::getElevation(cameraGoal.lookVector());
-		int current = G3D::iRound(elevation * cameraRadiansToDegrees * 0.1f);
+		float degrees = elevation * 57.2957763671875f;
+		int current = G3D::iRound(degrees * 0.1f);
 		return tiltRadians((current + steps) * 0.1745329350233078f - elevation);
 	}
 

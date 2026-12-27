@@ -134,7 +134,7 @@ namespace RBX
 		}
 	}
 
-	inline SpatialHash::~SpatialHash()
+	SpatialHash::~SpatialHash()
 	{
 		for (int i = 0; i < spatialHashLevels; i++)
 		{
@@ -142,18 +142,27 @@ namespace RBX
 			{
 				for (unsigned int b = 0; b < (unsigned int)(0x10000 >> i); b++)
 				{
-					while (levels[i][b].nodes)
+					unsigned int j = b;
+					if (levels[i][b].nodes)
 					{
-						SpatialNode* node = levels[i][b].nodes;
-						levels[i][b].nodes = levels[i][b].nodes->nextHashLink;
-						delete node;
-						nodesOut--;
+						while (levels[i][b].nodes)
+						{
+							SpatialNode* node = levels[i][b].nodes;
+							levels[i][b].nodes = levels[i][j].nodes->nextHashLink;
+							delete node;
+							nodesOut--;
+						}
 					}
-					while (levels[i][b].treeNodes)
+					unsigned int k = b;
+					if (levels[i][b].treeNodes)
 					{
-						SpatialTreeNode* node = levels[i][b].treeNodes;
-						levels[i][b].treeNodes = levels[i][b].treeNodes->next;
-						delete node;
+						bool more = true;
+						while (more && levels[i][b].treeNodes)
+						{
+							SpatialTreeNode* node = levels[i][b].treeNodes;
+							levels[i][b].treeNodes = levels[i][k].treeNodes->next;
+							delete node;
+						}
 					}
 				}
 			}
