@@ -10,7 +10,6 @@ client_rbxview_AtomicInt32Decrement.cpp.obj
 client_app_v8world_JointStageOnPrimitiveAdded.cpp.obj
 client_rendering_appdraw_AdornRbxGfxQuad.cpp.obj
 client_app_humanoid_Flying.cpp.obj
-client_app_v8datamodel_FactoryProductLocalBackpackItem.cpp.obj
 client_app_v8tree_InstanceContainsSetParent.cpp.obj
 client_app_v8datamodel_ICharacterSubjectStepGoalAndFocus.cpp.obj
 client_rendering_appdraw_TwoDManager.cpp.obj
@@ -35,7 +34,6 @@ client_app_util_FileSystem.cpp.obj
 client_app_util_ListClear.cpp.obj
 client_app_util_IRenderable.cpp.obj
 client_app_util_Profiling.cpp.obj
-client_app_v8tree_ServiceFind.cpp.obj
 client_app_v8datamodel_Accoutrement.cpp.obj
 client_app_humanoid_Humanoid.cpp.obj
 client_app_v8datamodel_DataModel.cpp.obj
@@ -199,7 +197,6 @@ client_app_v8datamodel_DebugSettings.cpp.obj
 client_app_v8datamodel_DocumentInitialize.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
 client_app_v8datamodel_Feature.cpp.obj
-client_app_v8datamodel_FilteredSelection.cpp.obj
 client_app_v8datamodel_Filters.cpp.obj
 client_app_v8datamodel_Flag.cpp.obj
 client_app_v8datamodel_Flagstand.cpp.obj
@@ -426,4 +423,5 @@ libraries_jpeg_jquant2.cpp.obj
 libraries_scintilla_ScintillaCtrl.cpp.obj
 libraries_scintilla_ScintillaDocView.cpp.obj
 libraries_zlib_crc32.cpp.obj
+client_app_v8tree_ServiceFind.cpp.obj
 client_rendering_renderlib_EffectSettings.cpp.obj
