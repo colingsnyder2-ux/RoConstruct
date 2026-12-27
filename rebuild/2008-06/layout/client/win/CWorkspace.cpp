@@ -180,7 +180,7 @@ CUploadPlaceDialog::CUploadPlaceDialog(IDispatch* dispatch, CWnd* parent)
 void ExitCommand::doIt(RBX::IDataState*)
 {
 	CMainFrame* frame = static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd);
-	if (frame->state104)
+	if (frame->gameLayout)
 	{
 		::PostMessage(frame->m_hWnd, WM_CLOSE, 0, 0);
 		return;

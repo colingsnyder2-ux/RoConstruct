@@ -278,9 +278,9 @@ namespace RBX
 		}
 	}
 
-// INFERRED: sub_005ad6d0 (placeholder name for 005ad6d0)
+// INFERRED: readReturnValues (placeholder name for 005ad6d0)
 
-	void sub_005ad6d0(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count)
+	void readReturnValues(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count)
 	{
 		values.reset(new std::vector<Reflection::Value>(count));
 

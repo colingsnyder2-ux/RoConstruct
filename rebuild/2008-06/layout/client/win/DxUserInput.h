@@ -151,7 +151,7 @@ namespace RBX
 		void postMouseEvent(int eventType, const G3D::Vector2& position);       // 004684a0
 		void postEvent(const UIEvent& event);                                   // 00467a00
 		// INFERRED: direct-call conduit for the placeholder DataModel member at 00577460. The core DataModel.h
-		void func_00577460(const UIEvent& event);
+		void processInputEvent(const UIEvent& event);
 		void processKeyboard();                                                // 004681b0 (not recovered)
 		void processMouse();                                                   // 004685b0 (not recovered)
 

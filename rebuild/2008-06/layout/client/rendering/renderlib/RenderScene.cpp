@@ -1177,9 +1177,9 @@ AxisAlignedBox box(lo, hi);
 			timer.reset();
 			if (entity)
 			{
-				entity->func_0067c510(&engine->getFrameHistory());
+				entity->setFrameHistory(&engine->getFrameHistory());
 				entity->setCameraNotified(false);
-				entity->func_0067c6a0(true);
+				entity->setSubEntitiesVisible(true);
 				if (effectSettings.stencilShadows())
 				{
 					entity->setLodBudget(15.0f);

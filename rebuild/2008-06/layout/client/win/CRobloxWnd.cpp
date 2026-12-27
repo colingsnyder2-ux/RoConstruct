@@ -112,8 +112,8 @@ void CRobloxWnd::finishAttach()
 	else
 		provider = NULL;
 	RBX::guiContentProvider = provider;
-	// INFERRED: +0xb4 (CRobloxView.h slot_b4) is the Adorn* that 005756e0 DataModel::buildGui takes.
-	dataModelPtr->buildGui(slot_b4.get());
+	// INFERRED: +0xb4 (CRobloxView.h adornRbx) is the Adorn* that 005756e0 DataModel::buildGui takes.
+	dataModelPtr->buildGui(adornRbx.get());
 	RBX::guiContentProvider = NULL;
 }
 
@@ -208,7 +208,7 @@ std::string CRobloxWnd::getMetric(const std::string& name) const
 		}
 		else
 		{
-			ms = (float)slot_b0->getRenderStats().cpuRenderTotal.elapsedTime() * 1000.0f;
+			ms = (float)viewBase->getRenderStats().cpuRenderTotal.elapsedTime() * 1000.0f;
 		}
 		float fps = 1000.0f;
 		if (ms >= 1.0f)
@@ -245,10 +245,10 @@ void CRobloxWnd::draw(int arg)
 		glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
 		glClear(0x4100);
 	}
-	else if (!slot_b0.get())
+	else if (!viewBase.get())
 	{
-		if (slot_78.get())
-			slot_78->runViewValid(static_cast<RBX::IRunView*>(this));
+		if (runService.get())
+			runService->runViewValid(static_cast<RBX::IRunView*>(this));
 	}
 	else
 	{
@@ -370,8 +370,8 @@ void CRobloxWnd::OnPaint()
 	else
 		handled = repaintIfResized();
 
-	if (!handled && slot_78.get())
-		slot_78->runViewValid(static_cast<RBX::IRunView*>(this));
+	if (!handled && runService.get())
+		runService->runViewValid(static_cast<RBX::IRunView*>(this));
 }
 
 // INFERRED: a scope object of one Stopwatch pointer. 0045beb0 stores the stopwatch address in its frame, ticks it
@@ -446,7 +446,7 @@ void CRobloxWnd::swapBuffers()
 	if (f8a)
 	{
 		// INFERRED: 0xb0 holds the RBX::ViewBase (CRobloxView.h types it void*; proposal for its owner).
-		StopwatchScope scope(slot_b0->getRenderStats().swapBuffer);
+		StopwatchScope scope(viewBase->getRenderStats().swapBuffer);
 		adorn->swapGLBuffers();
 		f8a = false;
 	}
@@ -473,8 +473,8 @@ int CRobloxWnd::OnCreate(LPCREATESTRUCT cs)
 {
 	if (CWnd::OnCreate(cs) == -1)
 		return -1;
-	// INFERRED: +0xa0 holds the window thread id (CRobloxView.h: void* slot_a0).
-	slot_a0 = reinterpret_cast<void*>(::GetCurrentThreadId());
+	// INFERRED: +0xa0 holds the window thread id (CRobloxView.h: void* renderThreadId).
+	renderThreadId = reinterpret_cast<void*>(::GetCurrentThreadId());
 	CRect rect;
 	GetClientRect(&rect);
 	try
@@ -504,7 +504,7 @@ void CRobloxWnd::releaseRenderer()
 	{
 		// INFERRED: +0xb4 holds the RBX::Adorn (CRobloxView.h types it void*; getMetric casts it the same way).
 		// INFERRED: +0xb4 is a std::auto_ptr<RBX::Adorn> (setDataModel 0045f7b0 uses the reset shape, dtor 0045fbe0 destroys it as a member)
-		slot_b4.reset();
+		adornRbx.reset();
 		delete visualEngine;
 	}
 }
@@ -619,7 +619,7 @@ CRobloxWnd::CRobloxWnd(int arg)
       pendingThrottle(666.0),
       source_98(new RBX::Profiling::CodeProfiler("Render")),
       flag_9c(false),
-      slot_a0(0),
+      renderThreadId(0),
       adorn(0),
       flag_a8(false),
       visualEngine(0)
@@ -659,7 +659,7 @@ void closeAfterGraphicsFailure()
 }
 
 // INFERRED: 0045ba90 is CRobloxWnd::createRenderDevice; defined in CreateRenderDevice.cpp, not declared in the header.
-extern "C" int __fastcall fn_0045ba90(void* self, int unusedEdx, int a1);
+extern "C" int __fastcall createG3DRenderDevice(void* self, int unusedEdx, int a1);
 
 // 0045d280 (INFERRED name)
 void CRobloxWnd::initG3DRenderer(int width, int height)
@@ -679,7 +679,7 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
 	try
 	{
 		G3D::Win32Window* window = G3D::Win32Window::create(settings, dc.m_hDC);
-		fn_0045ba90(this, 0, (int)window);
+		createG3DRenderDevice(this, 0, (int)window);
 	}
 	catch (std::exception& e)
 	{
@@ -949,13 +949,13 @@ void CRobloxWnd::render(bool render2d)
 	try
 	{
 		RBX::DataModel::Lock lock(dataModelPtr);
-		slot_b0->render(renderDevice.get());
-		StopwatchScope scope(slot_b0->getRenderStats().render2D);
-		dataModelPtr->renderPass3dAdorn(slot_b4.get());
+		viewBase->render(renderDevice.get());
+		StopwatchScope scope(viewBase->getRenderStats().render2D);
+		dataModelPtr->renderPass3dAdorn(adornRbx.get());
 		if (render2d)
 		{
 			renderDevice->push2D();
-			dataModelPtr->renderPass2d(slot_b4.get(), this);
+			dataModelPtr->renderPass2d(adornRbx.get(), this);
 			renderDevice->pop2D();
 		}
 	}
@@ -963,8 +963,8 @@ void CRobloxWnd::render(bool render2d)
 	{
 		RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, e);
 	}
-	if (slot_78)
-		slot_78->runViewValid(this);
+	if (runService)
+		runService->runViewValid(this);
 	renderDevice->popState();
 }
 
@@ -983,19 +983,19 @@ void CRobloxWnd::setDataModel(void* document)
 		if (dataModelPtr)
 		{
 			RBX::DataModel::Lock lock(dataModelPtr);
-			if (slot_64)
+			if (renderStatsItem)
 			{
-				slot_64->setParent(NULL);
-				slot_64.reset();
+				renderStatsItem->setParent(NULL);
+				renderStatsItem.reset();
 			}
 			if (RBX::ControllerService* controller =
 			        RBX::ServiceProvider::find<RBX::ControllerService>(dataModelPtr.get()))
 				controller->setHardwareDevice(NULL);
 			adorn->makeCurrent();
-			slot_b0.reset();
-			slot_78->removeRunView(this);
+			viewBase.reset();
+			runService->removeRunView(this);
 			userInput.reset();
-			slot_78.reset();
+			runService.reset();
 		}
 		dataModel = unknown;
 		if (unknown)
@@ -1007,24 +1007,24 @@ void CRobloxWnd::setDataModel(void* document)
 			RBX::DataModel::Lock lock(dataModelPtr);
 			if (!flag_9c)
 				userInput.reset(new RBX::DxUserInput(this, dataModelPtr.get()));
-			slot_78 = RBX::shared_from(RBX::ServiceProvider::create<RBX::RunService>(dataModelPtr.get()));
+			runService = RBX::shared_from(RBX::ServiceProvider::create<RBX::RunService>(dataModelPtr.get()));
 			CRenderSettings::singleton().checkProfile(false);
 			if (mode_5c == 2)
 				attachG3DAdorn();
 			else
 				attachRbxGfxAdorn();
-			userInput->init(slot_b4.get());
+			userInput->init(adornRbx.get());
 			AdjustThrottle(0.0);
 			applyPendingThrottle();
 			RBX::ControllerService* controller = RBX::ServiceProvider::create<RBX::ControllerService>(dataModelPtr.get());
 			controller->setHardwareDevice(userInput.get());
 			RBX::Stats::StatsService* statsService =
 			    RBX::ServiceProvider::create<RBX::Stats::StatsService>(dataModelPtr.get());
-			slot_64 = RBX::Creatable<RBX::Instance>::create<RenderStatsItem>(&slot_b0->getRenderStats());
-			slot_64->setName("Render");
-			slot_64->setParent(statsService);
-			static_cast<RBX::Stats::Item*>(slot_64.get())->createBoundChildItem(*source_98);
-			slot_78->addRunView(this);
+			renderStatsItem = RBX::Creatable<RBX::Instance>::create<RenderStatsItem>(&viewBase->getRenderStats());
+			renderStatsItem->setName("Render");
+			renderStatsItem->setParent(statsService);
+			static_cast<RBX::Stats::Item*>(renderStatsItem.get())->createBoundChildItem(*source_98);
+			runService->addRunView(this);
 		}
 	}
 	if (m_hWnd)
@@ -1036,11 +1036,11 @@ void CRobloxWnd::setDataModel(void* document)
 void CRobloxWnd::attachRbxGfxAdorn()
 {
 	RBX::ViewBase* view = new RBX::ViewNew::ViewRbxGfx(dataModelPtr);
-	slot_b0.reset(
-	    view); // INFERRED: slot_b0/slot_b4 are std::auto_ptr in CRobloxView.h; reset() is the compare/delete/store sequence
+	viewBase.reset(
+	    view); // INFERRED: viewBase/adornRbx are std::auto_ptr in CRobloxView.h; reset() is the compare/delete/store sequence
 
 	RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(visualEngine);
-	slot_b4.reset(adorn);
+	adornRbx.reset(adorn);
 }
 
 // 0045d850
@@ -1048,10 +1048,10 @@ void CRobloxWnd::attachRbxGfxAdorn()
 void CRobloxWnd::attachG3DAdorn()
 {
 	RBX::ViewBase* view = new RBX::ViewNew::ViewG3D(dataModelPtr);
-	slot_b0.reset(view);
+	viewBase.reset(view);
 
 	RBX::Adorn* adorn = new RBX::AdornG3D(renderDevice.get());
-	slot_b4.reset(adorn);
+	adornRbx.reset(adorn);
 }
 
 namespace RBX
@@ -1069,7 +1069,7 @@ void CRobloxWnd::doRender(int)
 	Ogre::Timer timer;
 	float ms;
 	{
-		StopwatchScope scope(slot_b0->getRenderStats().cpuRenderTotal);
+		StopwatchScope scope(viewBase->getRenderStats().cpuRenderTotal);
 		timer.reset();
 		{
 			RBX::DataModel::Lock lock(dataModelPtr);
@@ -1085,11 +1085,11 @@ void CRobloxWnd::doRender(int)
 				character->for_eachChild(RBX::setCharacterRenderImportance);
 			}
 
-			dataModelPtr->renderPass2d(slot_b4.get(), this);
-			dataModelPtr->renderPass3dAdorn(slot_b4.get());
-			slot_b4->prepareRenderPass();
-			slot_b0->render(reinterpret_cast<G3D::RenderDevice*>(visualEngine));
-			slot_b4->finishRenderPass();
+			dataModelPtr->renderPass2d(adornRbx.get(), this);
+			dataModelPtr->renderPass3dAdorn(adornRbx.get());
+			adornRbx->prepareRenderPass();
+			viewBase->render(reinterpret_cast<G3D::RenderDevice*>(visualEngine));
+			adornRbx->finishRenderPass();
 			ms = (float)timer.getMilliseconds();
 		}
 	}
@@ -1097,9 +1097,9 @@ void CRobloxWnd::doRender(int)
 	if (nativeShadowThrottle && visualEngine->frameHistory.getCount())
 		visualEngine->frameHistory.get(0)->time = ms;
 
-	StopwatchScope scope2(slot_b0->getRenderStats().render2D);
-	if (slot_78.get())
-		slot_78->runViewValid(this);
+	StopwatchScope scope2(viewBase->getRenderStats().render2D);
+	if (runService.get())
+		runService->runViewValid(this);
 
 	if (dataModelPtr.get())
 	{
@@ -1129,12 +1129,12 @@ void CRobloxWnd::applyPendingThrottle()
 	throttleCriticalSection.Leave();
 
 	// INFERRED: 0xb0 holds the RBX::ViewBase in a std::auto_ptr (CRobloxView.h types it void*; proposal for its owner:
-	if (slot_b0.get() == NULL || dataModelPtr == NULL)
+	if (viewBase.get() == NULL || dataModelPtr == NULL)
 		return;
 
 	RBX::DataModel::Lock lock(dataModelPtr);
-	float shadingQuality = slot_b0->getShadingQuality();
-	float meshDetail = slot_b0->getMeshDetail();
+	float shadingQuality = viewBase->getShadingQuality();
+	float meshDetail = viewBase->getMeshDetail();
 	if (throttle < -0.01)
 	{
 		shadingQuality *= 0.8f;
@@ -1159,6 +1159,6 @@ void CRobloxWnd::applyPendingThrottle()
 		if ((mode_5c == 4 || mode_5c == 3) && Ogre::sRoot && Ogre::sRoot->getRenderSystem() &&
 		    !Ogre::sRoot->getRenderSystem()->getCapabilities()->hasCapability(Ogre::RSC_VERTEX_PROGRAM))
 			RBX::shadowsEnabled = false;
-		slot_b0->updateSettings(shadingQuality, meshDetail, RBX::shadowsEnabled, distance);
+		viewBase->updateSettings(shadingQuality, meshDetail, RBX::shadowsEnabled, distance);
 	}
 }

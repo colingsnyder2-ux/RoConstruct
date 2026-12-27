@@ -57,9 +57,9 @@ void CRobloxView::OnInitialUpdate()
 		window.setDataModel(DOC()->workspace);
 		owner_170 = DOC()->workspace->getDataModel(); // 0046a940, 004025b0
 		RBX::DataModel::Lock lock(owner_170);         // 00411b40
-		if (slot_1d8)
+		if (toolboxPane)
 		{
-			IDispatch** site = &slot_1d8->external.p;
+			IDispatch** site = &toolboxPane->external.p;
 			IWorkspace* workspace = DOC()->workspace;
 			if (*site != workspace)
 			{
@@ -73,11 +73,11 @@ void CRobloxView::OnInitialUpdate()
 		RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>::connect(owner_170.get(), this);
 		RBX::Notifier<RBX::ServiceProvider, RBX::ServiceRemoving>::connect(owner_170.get(), this);
 		setVerbParent(workspaceVerbs(DM()->getWorkspace()));       // 00583210
-		slot_1e0.reset(new InsertModelFromRobloxVerb(this, DM())); // 00458ec0
-		slot_1dc.reset(new HelpCommand(this, DM()));
-		slot_1e4.reset(new ToggleFullscreenVerb(DM()));
-		slot_1e8.reset(new ToggleIDEModeVerb(DM()));
-		slot_1ec.reset(new LockPlayModeVerb(DM()));
+		insertModelVerb.reset(new InsertModelFromRobloxVerb(this, DM())); // 00458ec0
+		helpCommand.reset(new HelpCommand(this, DM()));
+		fullscreenVerb.reset(new ToggleFullscreenVerb(DM()));
+		ideModeVerb.reset(new ToggleIDEModeVerb(DM()));
+		lockPlayModeVerb.reset(new LockPlayModeVerb(DM()));
 		bindExisting(0x8027, DM()->getWorkspace()->getVerb(std::string("CameraPanLeft")));
 		bindExisting(0x8028, DM()->getWorkspace()->getVerb(std::string("CameraPanRight")));
 		bindExisting(0x8029, DM()->getWorkspace()->getVerb(std::string("CameraTiltUp")));
@@ -131,7 +131,7 @@ ON_COMMAND(0x800c, &CRobloxView::openToolboxPage)
 ON_UPDATE_COMMAND_UI(0x800c, &CRobloxView::OnUpdateAlwaysEnable)
 END_MESSAGE_MAP()
 
-CRobloxView::CRobloxView() : RBX::VerbContainer(0), window(0), slot_1d8(0)
+CRobloxView::CRobloxView() : RBX::VerbContainer(0), window(0), toolboxPane(0)
 {
 	popupMenu.Attach(::LoadMenu(AfxFindResourceHandle(MAKEINTRESOURCE(0x67), RT_MENU), MAKEINTRESOURCE(0x67)));
 }
@@ -149,7 +149,7 @@ void CRobloxView::OnActivateFrame(UINT state, CFrameWnd* frame)
 
 void CRobloxView::OnUpdateToolboxCheck(CCmdUI* ui)
 {
-	ui->SetCheck(slot_1d8 != 0);
+	ui->SetCheck(toolboxPane != 0);
 }
 
 boost::shared_ptr<const RBX::DataModel> CRobloxView::getDataModel() const
@@ -202,11 +202,11 @@ void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceAdded event)
 void CRobloxView::detachDataModel()
 {
 	RBX::DataModel::Lock lock(owner_170);
-	slot_1dc.reset();
-	slot_1e0.reset();
-	slot_1e4.reset();
-	slot_1e8.reset();
-	slot_1ec.reset();
+	helpCommand.reset();
+	insertModelVerb.reset();
+	fullscreenVerb.reset();
+	ideModeVerb.reset();
+	lockPlayModeVerb.reset();
 	RBX::Listener<RBX::ServiceProvider, RBX::ServiceAdded>* added = this;
 	if (owner_170.get())
 		owner_170->RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>::removeListener(added);
@@ -222,21 +222,21 @@ void CRobloxView::detachDataModel()
 
 void CRobloxView::toggleToolbox()
 {
-	showToolbox(slot_1d8 == 0, true);
+	showToolbox(toolboxPane == 0, true);
 }
 
 void CRobloxView::openToolboxPage()
 {
 	showToolbox(true, true);
-	slot_1d8->showPage(9);
+	toolboxPane->showPage(9);
 }
 
 LRESULT CRobloxView::closeToolbox(WPARAM, LPARAM)
 {
-	if (slot_1d8)
+	if (toolboxPane)
 	{
-		slot_1d8->DestroyWindow();
-		slot_1d8 = 0;
+		toolboxPane->DestroyWindow();
+		toolboxPane = 0;
 		layout();
 	}
 	return 0;
@@ -257,7 +257,7 @@ void CRobloxView::layout()
 	int width = rect.right - rect.left;
 	int viewHeight = height;
 
-	if (slot_1d8 && slot_1d8->m_hWnd)
+	if (toolboxPane && toolboxPane->m_hWnd)
 		width -= 0xe1;
 	if (reflector.m_hWnd)
 		viewHeight = height - 0x14;
@@ -267,8 +267,8 @@ void CRobloxView::layout()
 
 	if (window.m_hWnd)
 		window.MoveWindow(0, 0, w, h, 1);
-	if (slot_1d8 && slot_1d8->m_hWnd)
-		slot_1d8->MoveWindow(w, 0, 0xe1, height, 1);
+	if (toolboxPane && toolboxPane->m_hWnd)
+		toolboxPane->MoveWindow(w, 0, 0xe1, height, 1);
 	if (reflector.m_hWnd)
 		reflector.MoveWindow(0, h, w, 0x14, 1);
 }
@@ -345,7 +345,7 @@ bool InsertModelFromRobloxVerb::isEnabled() const
 
 bool InsertModelFromRobloxVerb::isChecked() const
 {
-	return view->slot_1d8 != 0;
+	return view->toolboxPane != 0;
 }
 
 void InsertModelFromRobloxVerb::doIt(RBX::IDataState*)
@@ -423,7 +423,7 @@ LRESULT CRobloxView::updateReflector(WPARAM, LPARAM)
 
 bool ToggleFullscreenVerb::isChecked() const
 {
-	return static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd)->stateF8;
+	return static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd)->fullscreenMode;
 }
 
 template<>
@@ -555,12 +555,12 @@ bool ToggleIDEModeVerb::isEnabled() const
 	double now = G3D::System::getTick();
 	if (createdAt + 10.0 > now)
 		return false;
-	return !mainFrame()->state105;
+	return !mainFrame()->gameLayoutLocked;
 }
 
 bool ToggleIDEModeVerb::isChecked() const
 {
-	return !mainFrame()->state104;
+	return !mainFrame()->gameLayout;
 }
 #endif
 
@@ -574,27 +574,27 @@ void ToggleIDEModeVerb::doIt(RBX::IDataState*)
 
 void CRobloxView::showToolbox(bool show, bool notify)
 {
-	bool shown = slot_1d8 != 0; // INFERRED: bool local keeps the compare in dl (004596b5), no movzx
+	bool shown = toolboxPane != 0; // INFERRED: bool local keeps the compare in dl (004596b5), no movzx
 	if (show == shown)
 		return;
 	if (show)
 	{
-		slot_1d8 = static_cast<CWebToolbox*>(CWebToolbox::GetThisClass()->CreateObject());
-		slot_1d8->external = RobloxDocument()->workspace;
-		slot_1d8->owner = &window;
+		toolboxPane = static_cast<CWebToolbox*>(CWebToolbox::GetThisClass()->CreateObject());
+		toolboxPane->external = RobloxDocument()->workspace;
+		toolboxPane->owner = &window;
 		CRect rect(0, 0, 0, 0);
-		if (!slot_1d8->Create(0, 0, WS_CHILD | WS_VISIBLE, rect, this, 0x413, 0))
+		if (!toolboxPane->Create(0, 0, WS_CHILD | WS_VISIBLE, rect, this, 0x413, 0))
 		{
-			slot_1d8 = 0;
+			toolboxPane = 0;
 			return;
 		}
 		if (notify)
-			::SendMessageA(slot_1d8->m_hWnd, 0x364, 0, 0);
+			::SendMessageA(toolboxPane->m_hWnd, 0x364, 0, 0);
 	}
 	else
 	{
-		slot_1d8->DestroyWindow();
-		slot_1d8 = 0;
+		toolboxPane->DestroyWindow();
+		toolboxPane = 0;
 	}
 	layout();
 }

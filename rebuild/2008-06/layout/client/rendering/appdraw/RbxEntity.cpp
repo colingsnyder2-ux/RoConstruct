@@ -6,7 +6,7 @@
 namespace Ogre
 {
 	// INFERRED spelling and derived argument from original caller 00671f69.
-	void RbxEntity::func_0067da50(RbxSubEntity* subEntity)
+	void RbxEntity::addSubEntity(RbxSubEntity* subEntity)
 	{
 		mSubEntityList.push_back(subEntity);
 	}
@@ -27,7 +27,7 @@ float nativeLodHighMs = 100.0f;   // 00962f70
 namespace Ogre
 {
 	// INFERRED name: 0067c510 writes the non-owning FrameHistory pointer at +0x274.
-	void RbxEntity::func_0067c510(FrameHistory* history)
+	void RbxEntity::setFrameHistory(FrameHistory* history)
 	{
 		mHistory = history;
 	}
@@ -54,7 +54,7 @@ namespace Ogre
 	}
 
 	// 0067c6a0
-	void RbxEntity::func_0067c6a0(bool visible)
+	void RbxEntity::setSubEntitiesVisible(bool visible)
 	{
 		for (int i = 0; i < (int)mSubEntityList.size(); ++i)
 			mSubEntityList[i]->setVisible(visible);
@@ -84,7 +84,7 @@ namespace Ogre
 		bool updated = mCameraNotified;
 		if (!updated)
 		{
-			func_0067daf0(camera);
+			updateForCamera(camera);
 			mCameraNotified = true;
 		}
 		const Vector3& minimum = mBounds.getMinimum();
@@ -289,7 +289,7 @@ namespace Ogre
 	{
 		if (!mCameraNotified)
 		{
-			func_0067daf0(camera);
+			updateForCamera(camera);
 			mCameraNotified = true;
 		}
 	}
@@ -301,7 +301,7 @@ namespace Ogre
 	}
 
 	// INFERRED name: original 0067d3d0 clears Entity::mSubEntityList.
-	void RbxEntity::func_0067d3d0()
+	void RbxEntity::clearSubEntities()
 	{
 		mSubEntityList.clear();
 	}

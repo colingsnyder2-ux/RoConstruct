@@ -22,11 +22,11 @@ namespace RBX
 	RunService::RunService()
 	    : framePeriod(1.0f / 30.0f),
 	      runState(RS_NORMAL),
-	      unknown0x1b8(0.0),
-	      unknown0x1c8(0.0),
-	      unknown0x1d0(0.0),
-	      unknown0x1d8(0.0),
-	      unknown0x1e0(0.0),
+	      elapsedGameTime(0.0),
+	      physicsTime(0.0),
+	      renderTime(0.0),
+	      uiTime(0.0),
+	      pendingUiTime(0.0),
 	      invalidRunViewCount(0),
 	      stopRequested(false)
 	{
@@ -41,8 +41,8 @@ namespace RBX
 
 	void RunService::enqueueTask(boost::function<void()> task)
 	{
-		boost::mutex::scoped_lock lock(unknownMutex0x2ac);
-		unknownQueue0x2b4.push_back(task);
+		boost::mutex::scoped_lock lock(taskMutex);
+		tasks.push_back(task);
 	}
 
 	void RunService::drainTasks()
@@ -51,11 +51,11 @@ namespace RBX
 		{
 			boost::function<void()> item;
 			{
-				boost::mutex::scoped_lock lock(unknownMutex0x2ac);
-				if (unknownQueue0x2b4.empty())
+				boost::mutex::scoped_lock lock(taskMutex);
+				if (tasks.empty())
 					return;
-				item = unknownQueue0x2b4.front();
-				unknownQueue0x2b4.pop_front();
+				item = tasks.front();
+				tasks.pop_front();
 			}
 			try
 			{
@@ -91,7 +91,7 @@ namespace RBX
 		}
 		else if (next == RS_NORMAL)
 		{
-			unknown0x1b8 = 0.0;
+			elapsedGameTime = 0.0;
 		}
 		RunState old = runState;
 		if (old != next)
@@ -183,8 +183,8 @@ namespace RBX
 				return;
 			stopwatch.tock();
 			stopwatch.tick();
-			unknown0x1d8 = unknown0x1e0;
-			unknown0x1e0 = 0.0;
+			uiTime = pendingUiTime;
+			pendingUiTime = 0.0;
 		}
 	}
 }
@@ -213,7 +213,7 @@ namespace RBX
 		{
 			DataModel::Lock lock(dataModel);
 			dataModel->step(framePeriod);
-			unknown0x1c8 = getRealTime() - start;
+			physicsTime = getRealTime() - start;
 		}
 	}
 
@@ -228,7 +228,7 @@ namespace RBX
 			boost::mutex::scoped_lock lock(runMutex);
 			if (invalidRunViewCount == 0 || runViewsDoneCondition.timed_wait(lock, xt))
 				result = true;
-			unknown0x1d0 = getRealTime() - start;
+			renderTime = getRealTime() - start;
 		}
 		return result;
 	}
@@ -247,22 +247,22 @@ namespace RBX
 
 	double RunService::getPhysicsCpuPercent() const
 	{
-		return (1.0 / framePeriod) * unknown0x1c8 * 100.0;
+		return (1.0 / framePeriod) * physicsTime * 100.0;
 	}
 
 	double RunService::getRenderCpuPercent() const
 	{
-		return (1.0 / framePeriod) * unknown0x1d0 * 100.0;
+		return (1.0 / framePeriod) * renderTime * 100.0;
 	}
 
 	double RunService::getUiCpuPercent() const
 	{
-		return (1.0 / framePeriod) * unknown0x1d8 * 100.0;
+		return (1.0 / framePeriod) * uiTime * 100.0;
 	}
 
 	void RunService::raiseStepped(float step)
 	{
-		float time = static_cast<float>(unknown0x1b8 += step);
+		float time = static_cast<float>(elapsedGameTime += step);
 		Notifier<RunService, Stepped>::raise(Stepped(time, step));
 		event_Stepped.fire(this, time, step);
 	}

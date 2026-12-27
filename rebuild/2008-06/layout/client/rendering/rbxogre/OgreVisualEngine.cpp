@@ -518,7 +518,7 @@ namespace Ogre
 		bool operator<(const RankedSubIndex& rhs) const { return priority < rhs.priority; }
 	};
 
-	void RbxEntity::func_0067daf0(Camera* camera)
+	void RbxEntity::updateForCamera(Camera* camera)
 	{
 		RbxSceneNode* node = dynamic_cast<RbxSceneNode*>(getParentNode());
 		std::vector<RankedSubIndex> order;

@@ -160,7 +160,7 @@ namespace RBX
 			subEntity->setSubMesh(mesh->getSubMesh(i));
 			subEntity->mTransform = transform;
 			subEntity->setMaterial(material);
-			entity->func_0067da50(subEntity);
+			entity->addSubEntity(subEntity);
 		}
 	}
 
@@ -231,7 +231,7 @@ namespace RBX
 		rootNode->removeAndDestroyAllChildren();
 		visualEngine->sceneManager->destroyAllManualObjects();
 		nameCounter = 0;
-		entity->func_0067d3d0();
+		entity->clearSubEntities();
 		releaseSubEntities();
 	}
 
@@ -789,7 +789,7 @@ namespace RBX
 		entity = new Ogre::RbxEntity();
 		entity->mVisibilityCulling = false;
 		entity->mRecordHistory = false;
-		entity->func_0067c510(&visualEngine->frameHistory);
+		entity->setFrameHistory(&visualEngine->frameHistory);
 		renderNode->attachObject(entity);
 
 		Ogre::MeshPtr mesh = Ogre::MeshManager::getSingleton().getByName("rbxdummymesh");

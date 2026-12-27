@@ -613,11 +613,11 @@ namespace RBX
 		World* world = workspace->getWorld();
 
 		if (valueName == "SimCpu")
-			return report(runService->unknown0x1c8);
+			return report(runService->physicsTime);
 		if (valueName == "GfxCpu")
-			return report(runService->unknown0x1d0);
+			return report(runService->renderTime);
 		if (valueName == "UiCpu")
-			return report(runService->unknown0x1d8);
+			return report(runService->uiTime);
 		if (valueName == "IdleCpu")
 			return G3D::format("%.2g %%", runService->getIdleCpuPercent());
 		if (valueName == "FPS")
@@ -821,7 +821,7 @@ namespace RBX
 
 	double RunService::getIdleCpuPercent() const
 	{
-		double idle = 1.0 - (1.0 / framePeriod) * (unknown0x1d8 + unknown0x1d0 + unknown0x1c8);
+		double idle = 1.0 - (1.0 / framePeriod) * (uiTime + renderTime + physicsTime);
 		return std::max(0.0, idle) * 100.0;
 	}
 
@@ -898,7 +898,7 @@ namespace RBX
 		guiTarget = response.getTarget();
 
 		RunService* service = runService.get();
-		service->unknown0x1e0 = service->unknown0x1e0 + (getRealTime() - started);
+		service->pendingUiTime = service->pendingUiTime + (getRealTime() - started);
 	}
 
 	// 00575890
@@ -1102,7 +1102,7 @@ namespace RBX
 		ServiceProvider::create<PhysicsService>();
 	}
 
-	void DataModel::func_00577460(const UIEvent& event)
+	void DataModel::processInputEvent(const UIEvent& event)
 	{
 		if (renderEnabled)
 		{

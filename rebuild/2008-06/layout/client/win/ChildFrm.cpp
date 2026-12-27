@@ -53,7 +53,7 @@ void CRbxChildFrame::OnGetMinMaxInfo(MINMAXINFO* lpMMI)
 {
 	Default();
 	CMainFrame* frame = static_cast<CMainFrame*>(GetParentFrame());
-	if (frame && frame->stateF8 && frame->GetCommandBars()->GetCount() == 0)
+	if (frame && frame->fullscreenMode && frame->GetCommandBars()->GetCount() == 0)
 	{
 		lpMMI->ptMaxSize.x += 40;
 		lpMMI->ptMaxSize.y += 40;

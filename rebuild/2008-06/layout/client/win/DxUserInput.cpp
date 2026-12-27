@@ -303,7 +303,7 @@ namespace RBX
 	void DxUserInput::postEvent(const UIEvent& event)
 	{
 		DataModel::Lock lock(dataModel);
-		dataModel->func_00577460(event);
+		dataModel->processInputEvent(event);
 	}
 
 	// 004684a0
@@ -619,7 +619,7 @@ namespace RBX
 					::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(0x80fc, 1), 0);
 					break;
 				default:
-					if (static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd)->state104)
+					if (static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd)->gameLayout)
 						break;
 				case VK_F1:
 				case VK_F4: {
@@ -742,7 +742,7 @@ void wrapMouseWindowed(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, 
 bool isToolboxVisible()
 {
 	CMainFrame* frame = static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd);
-	bool fullScreen = frame->state104;
+	bool fullScreen = frame->gameLayout;
 	if (fullScreen)
 	{
 		if (getActiveDocDataModel())

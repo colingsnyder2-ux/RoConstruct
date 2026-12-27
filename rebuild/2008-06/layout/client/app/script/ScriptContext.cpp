@@ -1203,7 +1203,7 @@ static size_t pushArguments(const Reflection::ValueCollection& arguments, lua_St
 
 namespace RBX
 {
-	void sub_005ad6d0(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count);
+	void readReturnValues(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count);
 }
 
 std::auto_ptr<Reflection::ValueCollection> ScriptContext::executeInNewThread(
@@ -1211,7 +1211,7 @@ std::auto_ptr<Reflection::ValueCollection> ScriptContext::executeInNewThread(
 {
 	std::auto_ptr<Reflection::ValueCollection> result;
 	executeInNewThread(identity, script, name, boost::bind(&pushArguments, boost::cref(arguments), _1),
-	    boost::bind(&sub_005ad6d0, boost::ref(result), _1, _2));
+	    boost::bind(&readReturnValues, boost::ref(result), _1, _2));
 	return result;
 }
 
@@ -1323,7 +1323,7 @@ void ScriptContext::executeInNewThread(Security::Identities identity, const char
 
 namespace RBX
 {
-	void sub_005ad6d0(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count);
+	void readReturnValues(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count);
 }
 
 std::auto_ptr<Reflection::ValueCollection> ScriptContext::call(
@@ -1331,7 +1331,7 @@ std::auto_ptr<Reflection::ValueCollection> ScriptContext::call(
 {
 	std::auto_ptr<Reflection::ValueCollection> result;
 	call(function, boost::bind(&pushArguments, boost::cref(arguments), _1),
-	    boost::bind(&sub_005ad6d0, boost::ref(result), _1, _2));
+	    boost::bind(&readReturnValues, boost::ref(result), _1, _2));
 	return result;
 }
 

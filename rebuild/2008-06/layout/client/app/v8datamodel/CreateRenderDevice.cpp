@@ -15,7 +15,7 @@ struct RenderOwner_0045ba90
 	G3D::RenderDevice* renderDevice;
 };
 
-extern "C" void __fastcall fn_0045ba90(RenderOwner_0045ba90* self, int unusedEdx, G3D::GWindow* window)
+extern "C" void __fastcall createG3DRenderDevice(RenderOwner_0045ba90* self, int unusedEdx, G3D::GWindow* window)
 {
 	self->window = window;
 	if (g_currentWindow_0045ba90 != window)

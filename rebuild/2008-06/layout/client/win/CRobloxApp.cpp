@@ -234,7 +234,7 @@ void CRobloxApp::OnQuitMessage(WPARAM, LPARAM)
 void CRobloxApp::OnNewPlayDocument()
 {
 	static_cast<CRobloxDoc*>(static_cast<CIDEDocManager*>(m_pDocManager)->templates[1]->OpenDocumentFile(NULL, TRUE))
-	    ->handle_455c30();
+	    ->OnToolsExecuteScript();
 }
 
 void CRobloxApp::OnUpdateReportErrors(CCmdUI* ui)

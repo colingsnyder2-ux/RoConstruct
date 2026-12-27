@@ -34,7 +34,7 @@ void CMainFrame::configureFullscreen()
 		RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "CMainFrame::ChangeResolution hm is NULL");
 		return;
 	}
-	RBX::ScopedAssign<bool> changing(stateFA, true);
+	RBX::ScopedAssign<bool> changing(changingResolution, true);
 	MONITORINFOEXA info;
 	info.cbSize = sizeof(info);
 	if (!GetMonitorInfoA(monitor, &info))
@@ -65,13 +65,13 @@ void CMainFrame::configureFullscreen()
 extern bool nativeLockC;
 
 CMainFrame::CMainFrame()
-    : stateF8(false),
-      stateF9(false),
-      stateFA(false),
+    : fullscreenMode(false),
+      closedFullscreen(false),
+      changingResolution(false),
       monitor(NULL),
       resource(NULL),
-      state104(false),
-      state105(false),
+      gameLayout(false),
+      gameLayoutLocked(false),
       splitter(NULL),
       propertyGrid(NULL),
       selectionCaption(NULL)
@@ -96,7 +96,7 @@ void CMainFrame::ActivateFrame(int nCmdShow)
 	CFrameWnd::ActivateFrame(nCmdShow);
 }
 
-void CMainFrame::handle_42ed20(CCmdUI* ui)
+void CMainFrame::OnUpdateIndicatorVarMemory(CCmdUI* ui)
 {
 	std::string value = RBX::Log::formatMem(G3D::VARArea::sizeOfAllVARAreasInMemory());
 	CString text;
@@ -104,7 +104,7 @@ void CMainFrame::handle_42ed20(CCmdUI* ui)
 	ui->SetText(text);
 }
 
-void CMainFrame::handle_42edd0(CCmdUI* ui)
+void CMainFrame::OnUpdateIndicatorTextureMemory(CCmdUI* ui)
 {
 	std::string value = RBX::Log::formatMem(G3D::Texture::sizeOfAllTexturesInMemory());
 	CString text;
@@ -112,7 +112,7 @@ void CMainFrame::handle_42edd0(CCmdUI* ui)
 	ui->SetText(text);
 }
 
-void CMainFrame::handle_431160(NMHDR*, LRESULT*)
+void CMainFrame::OnMoreColors(NMHDR*, LRESULT*)
 {
 	G3D::Color3uint8 rgb(RBX::FillTool::color.get().color3());
 	unsigned long color = (((unsigned long)rgb.b << 8) | rgb.g) << 8;
@@ -141,7 +141,7 @@ BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& create)
 void CMainFrame::OnSetPreviewMode(BOOL preview, CPrintPreviewState* state)
 {
 	GetCommandBars()->OnSetPreviewMode(preview);
-	tabClient.ShowWorkspace(preview ? FALSE : !state104);
+	tabClient.ShowWorkspace(preview ? FALSE : !gameLayout);
 	dockingPanes.OnSetPreviewMode(preview);
 	if (GetCommandBars())
 		GetCommandBars()->OnSetPreviewMode(preview);
@@ -149,11 +149,11 @@ void CMainFrame::OnSetPreviewMode(BOOL preview, CPrintPreviewState* state)
 }
 
 // 00430bd0
-void CMainFrame::handle_430bd0()
+void CMainFrame::OnLockPlayMode()
 {
 	if (!nativeLockC)
 	{
-		state105 = true;
+		gameLayoutLocked = true;
 		hideEditorChrome();
 	}
 }
@@ -207,7 +207,7 @@ BOOL CWrapperView::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESULT*
 }
 
 // XTPWM_DOCKINGPANE_NOTIFY (0x2aad, 004314e0): create pane contents the first time they are shown.
-LRESULT CMainFrame::handle_4314e0(WPARAM wParam, LPARAM lParam)
+LRESULT CMainFrame::OnDockingPaneNotify(WPARAM wParam, LPARAM lParam)
 {
 	if (wParam == XTP_DPN_SHOWWINDOW)
 	{
@@ -270,7 +270,7 @@ LRESULT CMainFrame::handle_4314e0(WPARAM wParam, LPARAM lParam)
 }
 
 // WM_XTP_CREATECOMMANDBAR (0x2861, 0042fcf0): the "Camera Positioning" popup becomes a tear-off bar.
-int CMainFrame::handle_42fcf0(void* p)
+int CMainFrame::OnCreateCommandBar(void* p)
 {
 	LPCREATEBARSTRUCT lpCreatePopup = (LPCREATEBARSTRUCT)p;
 	if (lpCreatePopup->bPopup && _tcscmp(lpCreatePopup->lpcstrCaption, _T("Camera Positioning")) == 0)
@@ -284,7 +284,7 @@ int CMainFrame::handle_42fcf0(void* p)
 }
 
 // WM_XTP_CREATECONTROL (0x285e, 0042fe00): Roblox's custom toolbar controls.
-int CMainFrame::handle_42fe00(void* p)
+int CMainFrame::OnCreateControl(void* p)
 {
 	LPCREATECONTROLSTRUCT lpCreateControl = (LPCREATECONTROLSTRUCT)p;
 	if (lpCreateControl->bToolBar)
@@ -343,7 +343,7 @@ int CMainFrame::handle_42fe00(void* p)
 }
 
 // XTP customization command (ON_COMMAND 0x88b9, 0042fbf0): the toolkit's stock customize sheet.
-void CMainFrame::handle_42fbf0()
+void CMainFrame::OnCustomize()
 {
 	CXTPCommandBars* commandBars = GetCommandBars();
 	if (commandBars)
@@ -371,60 +371,60 @@ void CMainFrame::showDockPane(int id, CRect bounds, XTPDockingPaneDirection dire
 	pane->SetFocus();
 }
 
-void CMainFrame::handle_42e550(CCmdUI* ui)
+void CMainFrame::OnUpdateAlwaysEnable(CCmdUI* ui)
 {
 	ui->Enable(TRUE);
 }
 
-void CMainFrame::handle_42eec0(CCmdUI* ui)
+void CMainFrame::OnUpdateViewGameLayout(CCmdUI* ui)
 {
-	ui->SetCheck(state104);
+	ui->SetCheck(gameLayout);
 }
 
-void CMainFrame::handle_42eef0(CCmdUI* ui)
+void CMainFrame::OnUpdateViewFullScreen(CCmdUI* ui)
 {
-	ui->SetCheck(stateF8);
+	ui->SetCheck(fullscreenMode);
 }
 
-void CMainFrame::handle_42e5e0()
+void CMainFrame::OnViewExplorer()
 {
 	showDockPane(0xc2, CRect(0, 0, 250, 300), (XTPDockingPaneDirection)1);
 }
 
-void CMainFrame::handle_42fb80()
+void CMainFrame::OnViewToolbox()
 {
 	showDockPane(0xbf, CRect(0, 0, 280, 400), (XTPDockingPaneDirection)0);
 }
 
-void CMainFrame::handle_42fbb0()
+void CMainFrame::OnViewOutput()
 {
 	showDockPane(0xc0, CRect(0, 0, 640, 200), (XTPDockingPaneDirection)3);
 }
 
-void CMainFrame::handle_42ee90()
+void CMainFrame::OnViewReport()
 {
 	showDockPane(0x8c, CRect(0, 0, 150, 400), (XTPDockingPaneDirection)0);
 }
 
-void CMainFrame::handle_42ed00(CCmdUI* ui)
+void CMainFrame::OnUpdateIndicatorBlank(CCmdUI* ui)
 {
 	ui->SetText("");
 }
 
-void CMainFrame::handle_4314c0()
+void CMainFrame::OnViewGameLayout()
 {
-	if (state104)
+	if (gameLayout)
 		showEditorChrome(0);
 	else
 		hideEditorChrome();
 }
 
-void CMainFrame::handle_431ce0()
+void CMainFrame::OnViewFullScreen()
 {
-	setFullscreen(!stateF8);
+	setFullscreen(!fullscreenMode);
 }
 
-void CMainFrame::handle_42e610()
+void CMainFrame::OnViewProperties()
 {
 	bool missing = dockingPanes.FindPane(0xc1) == NULL;
 	showDockPane(0xc1, CRect(0, 0, 250, 300), (XTPDockingPaneDirection)1);
@@ -443,9 +443,9 @@ void CMainFrame::handle_42e610()
 void CMainFrame::setFullscreen(bool value)
 {
 	RECT rect;
-	if (stateF8 != value)
+	if (fullscreenMode != value)
 	{
-		stateF8 = value;
+		fullscreenMode = value;
 		if (value)
 		{
 			::GetWindowRect(m_hWnd, &windowPosition.rcNormalPosition);
@@ -478,7 +478,7 @@ namespace
 
 void CMainFrame::restoreFullscreen()
 {
-	ResolutionGuard guard(stateFA);
+	ResolutionGuard guard(changingResolution);
 	if (!monitor)
 	{
 		RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "CMainFrame::RestoreResolution hm is NULL");
@@ -500,7 +500,7 @@ void CMainFrame::restoreFullscreen()
 void CMainFrame::OnActivate(UINT state, CWnd* other, BOOL minimized)
 {
 	CFrameWnd::OnActivate(state, other, minimized);
-	if (stateF8 && !stateFA && state)
+	if (fullscreenMode && !changingResolution && state)
 	{
 		configureFullscreen();
 		ShowWindow(SW_RESTORE);
@@ -510,7 +510,7 @@ void CMainFrame::OnActivate(UINT state, CWnd* other, BOOL minimized)
 void CMainFrame::OnActivateApp(BOOL active, DWORD)
 {
 	Default();
-	if (stateF8 && !stateFA && !active)
+	if (fullscreenMode && !changingResolution && !active)
 	{
 		restoreFullscreen();
 		ShowWindow(SW_SHOWMINNOACTIVE);
@@ -520,19 +520,19 @@ void CMainFrame::OnActivateApp(BOOL active, DWORD)
 void CMainFrame::OnWindowPosChanging(WINDOWPOS* position)
 {
 	Default();
-	if (stateF8 && !stateFA)
+	if (fullscreenMode && !changingResolution)
 		position->flags |= SWP_NOSIZE | SWP_NOMOVE;
 }
 
 void CMainFrame::OnGetMinMaxInfo(MINMAXINFO* info)
 {
 	Default();
-	if (stateF8)
+	if (fullscreenMode)
 	{
 		info->ptMaxPosition.x = 0;
 		info->ptMaxPosition.y = 0;
 	}
-	if (!stateFA && !stateF8 && state104)
+	if (!changingResolution && !fullscreenMode && gameLayout)
 	{
 		G3D::Vector2int16 size = CRenderSettings::singleton().getFullscreenSize();
 		RECT rect = {0, 0, size.x, size.y};
@@ -544,13 +544,13 @@ void CMainFrame::OnGetMinMaxInfo(MINMAXINFO* info)
 
 void CMainFrame::OnDestroy()
 {
-	int fullscreen = stateF8 || stateF9 ? 1 : 0;
+	int fullscreen = fullscreenMode || closedFullscreen ? 1 : 0;
 	AfxGetApp()->WriteProfileInt("Settings", "fullscreen", fullscreen);
-	if (stateF8)
+	if (fullscreenMode)
 		restoreFullscreen();
 	else
 		windowPosition.SaveWindowPos(this, "CMainFrameV2", NULL);
-	if (state104)
+	if (gameLayout)
 		initializeToolbars(false);
 	CMDIFrameWnd::OnDestroy();
 	tabClient.Detach();
@@ -558,7 +558,7 @@ void CMainFrame::OnDestroy()
 
 void CMainFrame::hideEditorChrome()
 {
-	if (!state104)
+	if (!gameLayout)
 	{
 		CXTPPropExchangeXMLNode exchange(FALSE, NULL, "IDE");
 		if (exchange.OnBeforeExchange())
@@ -571,7 +571,7 @@ void CMainFrame::hideEditorChrome()
 		GetCommandBars()->RemoveAll();
 		dockingPanes.DestroyAll();
 		RecalcLayout(TRUE);
-		state104 = true;
+		gameLayout = true;
 	}
 }
 
@@ -593,7 +593,7 @@ void CMainFrame::exchangeLayout(CXTPPropExchange* px, int mode)
 
 void CMainFrame::showEditorChrome(bool loadIcons)
 {
-	if (state104 && !state105)
+	if (gameLayout && !gameLayoutLocked)
 	{
 		status.ShowWindow(SW_SHOW);
 		initializeToolbars(loadIcons);
@@ -603,24 +603,24 @@ void CMainFrame::showEditorChrome(bool loadIcons)
 			exchangeLayout(&exchange, TRUE);
 		else
 		{
-			handle_42e5e0();
-			handle_42e610();
+			OnViewExplorer();
+			OnViewProperties();
 		}
-		state104 = false;
+		gameLayout = false;
 	}
 }
 
 void CMainFrame::OnClose()
 {
 	keepAlive.reset();
-	if (stateF8)
+	if (fullscreenMode)
 	{
 		setFullscreen(false);
-		stateF9 = true;
+		closedFullscreen = true;
 	}
 	else
-		stateF9 = false;
-	if (!state104)
+		closedFullscreen = false;
+	if (!gameLayout)
 	{
 		CXTPPropExchangeXMLNode exchange(FALSE, NULL, "IDE");
 		if (exchange.OnBeforeExchange())
@@ -653,7 +653,7 @@ void CMainFrame::onEvent(const RBX::FillToolColor*, RBX::BrickColor color)
 		popup->SetColor(value);
 }
 
-void CMainFrame::handle_4300d0(CCmdUI* ui)
+void CMainFrame::OnUpdateColorSelector(CCmdUI* ui)
 {
 	if (ui->m_pOther)
 	{
@@ -700,7 +700,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT create)
 	XTPImageManager()->InternalAddRef();
 	bars->SetImageManager(XTPImageManager());
 	XTPImageManager()->SetIcons(0x91, xtpImageNormal);
-	state104 = true;
+	gameLayout = true;
 	showEditorChrome(true);
 	InitializeAllIcons(XTPImageManager());
 	updateMonitor();
@@ -775,7 +775,7 @@ bool CMainFrame::initializeToolbars(bool loadIcons)
 
 // 004325a0
 
-void CMainFrame::handle_42ecf0()
+void CMainFrame::OnViewStartPage()
 {
 	static_cast<CRobloxApp*>(AfxGetApp())->initializeEmptyDocument();
 }
@@ -796,32 +796,32 @@ ON_WM_ACTIVATE()
 ON_WM_GETMINMAXINFO()
 ON_WM_ACTIVATEAPP()
 ON_WM_CREATE()
-ON_COMMAND(0x88b9, handle_42fbf0)
-ON_MESSAGE(0x2aad, handle_4314e0)
+ON_COMMAND(0x88b9, OnCustomize)
+ON_MESSAGE(0x2aad, OnDockingPaneNotify)
 ON_WM_CLOSE()
 ON_WM_PAINT()
-ON_COMMAND(0x809f, handle_42fbb0)
-ON_UPDATE_COMMAND_UI(0x809f, handle_42e550)
-ON_COMMAND(0x8042, handle_42fb80)
-ON_UPDATE_COMMAND_UI(0x8042, handle_42e550)
-ON_COMMAND(0x8018, handle_42e5e0)
-ON_UPDATE_COMMAND_UI(0x8018, handle_42e550)
-ON_COMMAND(0x800f, handle_42e610)
+ON_COMMAND(0x809f, OnViewOutput)
+ON_UPDATE_COMMAND_UI(0x809f, OnUpdateAlwaysEnable)
+ON_COMMAND(0x8042, OnViewToolbox)
+ON_UPDATE_COMMAND_UI(0x8042, OnUpdateAlwaysEnable)
+ON_COMMAND(0x8018, OnViewExplorer)
+ON_UPDATE_COMMAND_UI(0x8018, OnUpdateAlwaysEnable)
+ON_COMMAND(0x800f, OnViewProperties)
 
-ON_UPDATE_COMMAND_UI(0x800f, handle_42e550){0x2861, 0, 0, 0, AfxSig_i_v_s,
-    (AFX_PMSG)(AFX_PMSGW)(static_cast<int (AFX_MSG_CALL CWnd::*)(void*)>(&CMainFrame::handle_42fcf0))},
+ON_UPDATE_COMMAND_UI(0x800f, OnUpdateAlwaysEnable){0x2861, 0, 0, 0, AfxSig_i_v_s,
+    (AFX_PMSG)(AFX_PMSGW)(static_cast<int (AFX_MSG_CALL CWnd::*)(void*)>(&CMainFrame::OnCreateCommandBar))},
     {0x285e, 0, 0, 0, AfxSig_i_v_s,
-        (AFX_PMSG)(AFX_PMSGW)(static_cast<int (AFX_MSG_CALL CWnd::*)(void*)>(&CMainFrame::handle_42fe00))},
-    ON_NOTIFY(0x64, 0x8d, handle_431260) ON_UPDATE_COMMAND_UI(0x8d, handle_4300d0)
-        ON_NOTIFY(0x64, 0x26dd, handle_431160) ON_UPDATE_COMMAND_UI(0x26dd, handle_42e550) ON_WM_DESTROY()
-            ON_COMMAND(0x80bf, handle_42ecf0) ON_UPDATE_COMMAND_UI(0x80bf, handle_42e550)
-                ON_UPDATE_COMMAND_UI(0xbb, handle_42ed00) ON_UPDATE_COMMAND_UI(0xbe, handle_42ed00)
-                    ON_UPDATE_COMMAND_UI(0xd1, handle_42ed00) ON_UPDATE_COMMAND_UI(0xbd, handle_42ed20)
-                        ON_UPDATE_COMMAND_UI(0xbc, handle_42edd0) ON_COMMAND(0x80ff, handle_430bd0)
-                            ON_COMMAND(0x80dd, handle_42ee80) ON_UPDATE_COMMAND_UI(0x80dd, handle_42e550)
-                                ON_COMMAND(0x80f3, handle_42ee90) ON_UPDATE_COMMAND_UI(0x80f3, handle_42e550)
-                                    ON_UPDATE_COMMAND_UI(0x80f5, handle_42eec0) ON_COMMAND(0x80f5, handle_4314c0)
-                                        ON_COMMAND(0x80f4, handle_431ce0) ON_UPDATE_COMMAND_UI(0x80f4, handle_42eef0)
+        (AFX_PMSG)(AFX_PMSGW)(static_cast<int (AFX_MSG_CALL CWnd::*)(void*)>(&CMainFrame::OnCreateControl))},
+    ON_NOTIFY(0x64, 0x8d, OnColorSelector) ON_UPDATE_COMMAND_UI(0x8d, OnUpdateColorSelector)
+        ON_NOTIFY(0x64, 0x26dd, OnMoreColors) ON_UPDATE_COMMAND_UI(0x26dd, OnUpdateAlwaysEnable) ON_WM_DESTROY()
+            ON_COMMAND(0x80bf, OnViewStartPage) ON_UPDATE_COMMAND_UI(0x80bf, OnUpdateAlwaysEnable)
+                ON_UPDATE_COMMAND_UI(0xbb, OnUpdateIndicatorBlank) ON_UPDATE_COMMAND_UI(0xbe, OnUpdateIndicatorBlank)
+                    ON_UPDATE_COMMAND_UI(0xd1, OnUpdateIndicatorBlank) ON_UPDATE_COMMAND_UI(0xbd, OnUpdateIndicatorVarMemory)
+                        ON_UPDATE_COMMAND_UI(0xbc, OnUpdateIndicatorTextureMemory) ON_COMMAND(0x80ff, OnLockPlayMode)
+                            ON_COMMAND(0x80dd, OnToolsSettings) ON_UPDATE_COMMAND_UI(0x80dd, OnUpdateAlwaysEnable)
+                                ON_COMMAND(0x80f3, OnViewReport) ON_UPDATE_COMMAND_UI(0x80f3, OnUpdateAlwaysEnable)
+                                    ON_UPDATE_COMMAND_UI(0x80f5, OnUpdateViewGameLayout) ON_COMMAND(0x80f5, OnViewGameLayout)
+                                        ON_COMMAND(0x80f4, OnViewFullScreen) ON_UPDATE_COMMAND_UI(0x80f4, OnUpdateViewFullScreen)
                                             ON_WM_WINDOWPOSCHANGING() END_MESSAGE_MAP()
 
     // Original 006c4ce0 is an import thunk to CWnd::Default.
@@ -834,7 +834,7 @@ template class CArray<CXTPControl*, CXTPControl*>;
 
 void showSettingsDialog(CWnd* parent);
 
-void CMainFrame::handle_42ee80()
+void CMainFrame::OnToolsSettings()
 {
 	showSettingsDialog(this);
 }
@@ -1065,7 +1065,7 @@ static __forceinline RBX::HistoryItem* findHistoryItem(RBX::HistoryRecord* recor
 
 boost::shared_ptr<RBX::DataModel> getActiveDataModel();
 
-void CMainFrame::handle_431260(NMHDR* notification, LRESULT* result)
+void CMainFrame::OnColorSelector(NMHDR* notification, LRESULT* result)
 {
 	CRobloxControlColorSelector* control =
 	    static_cast<CRobloxControlColorSelector*>(reinterpret_cast<NMXTPCONTROL*>(notification)->pControl);

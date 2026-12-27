@@ -4862,7 +4862,9 @@
  },
  "rebuild/2008-06/layout/client/win/ChildFrm.cpp": {
   "source": "rebuild/2008-06/native-classes/CChildFrame.cpp",
-  "build": {},
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
   "notes": [
    {
     "line": 9,

@@ -25,44 +25,44 @@ extern template void boost::iostreams::detail::basic_buffer<char>::resize(int);
 IMPLEMENT_DYNCREATE(CRobloxDoc, CDocument)
 
 BEGIN_MESSAGE_MAP(CRobloxDoc, CDocument)
-ON_COMMAND(0x8025, handle_44f7c0)
-ON_UPDATE_COMMAND_UI(0x8025, handle_453af0)
-ON_COMMAND(0xe12b, handle_453670)
-ON_UPDATE_COMMAND_UI(0xe12b, handle_453750)
-ON_COMMAND(0xe12c, handle_4538b0)
-ON_UPDATE_COMMAND_UI(0xe12c, handle_453990)
-ON_COMMAND(0x80b6, handle_44fc50)
+ON_COMMAND(0x8025, OnFileSaveSelectionAsModel)
+ON_UPDATE_COMMAND_UI(0x8025, OnUpdateHasSelection)
+ON_COMMAND(0xe12b, OnEditUndo)
+ON_UPDATE_COMMAND_UI(0xe12b, OnUpdateEditUndo)
+ON_COMMAND(0xe12c, OnEditRedo)
+ON_UPDATE_COMMAND_UI(0xe12c, OnUpdateEditRedo)
+ON_COMMAND(0x80b6, OnFilePublishAsPlace)
 ON_UPDATE_COMMAND_UI(0x80b6, OnUpdateAlwaysEnable)
-ON_UPDATE_COMMAND_UI(0x80b7, handle_453af0)
-ON_COMMAND(0x80b7, handle_44fcc0)
-ON_NOTIFY(0x64, 0x80c3, handle_453c30)
+ON_UPDATE_COMMAND_UI(0x80b7, OnUpdateHasSelection)
+ON_COMMAND(0x80b7, OnFilePublishSelectionToRoblox)
+ON_NOTIFY(0x64, 0x80c3, OnExecuteCommandLine)
 ON_UPDATE_COMMAND_UI(0x80c3, OnUpdateAlwaysEnable)
-ON_COMMAND(0x80c7, handle_455460)
-ON_UPDATE_COMMAND_UI(0x80c7, handle_454040)
-ON_COMMAND(0x80c8, handle_455580)
-ON_UPDATE_COMMAND_UI(0x80c8, handle_454170)
-ON_COMMAND(0x80c6, handle_455820)
-ON_UPDATE_COMMAND_UI(0x80c6, handle_454300)
-ON_UPDATE_COMMAND_UI(0xbb, handle_450a70)
-ON_UPDATE_COMMAND_UI(0xbe, handle_450c00)
-ON_UPDATE_COMMAND_UI(0xd1, handle_450d90)
-ON_UPDATE_COMMAND_UI(0x80da, handle_454490)
-ON_COMMAND(0x80da, handle_4545d0)
-ON_UPDATE_COMMAND_UI(0x80f6, handle_4547b0)
-ON_UPDATE_COMMAND_UI(0x80db, handle_454920)
-ON_COMMAND(0x80f1, handle_455c30)
+ON_COMMAND(0x80c7, OnRunPause)
+ON_UPDATE_COMMAND_UI(0x80c7, OnUpdateRunPause)
+ON_COMMAND(0x80c8, OnRunReset)
+ON_UPDATE_COMMAND_UI(0x80c8, OnUpdateRunReset)
+ON_COMMAND(0x80c6, OnRunRun)
+ON_UPDATE_COMMAND_UI(0x80c6, OnUpdateRunRun)
+ON_UPDATE_COMMAND_UI(0xbb, OnUpdateIndicatorGameTime)
+ON_UPDATE_COMMAND_UI(0xbe, OnUpdateIndicatorFps)
+ON_UPDATE_COMMAND_UI(0xd1, OnUpdateIndicatorDutyCycle)
+ON_UPDATE_COMMAND_UI(0x80da, OnUpdateToolsGc)
+ON_COMMAND(0x80da, OnToolsGc)
+ON_UPDATE_COMMAND_UI(0x80f6, OnUpdateScriptThreads)
+ON_UPDATE_COMMAND_UI(0x80db, OnUpdateScriptMemory)
+ON_COMMAND(0x80f1, OnToolsExecuteScript)
 ON_UPDATE_COMMAND_UI(0x80f1, OnUpdateAlwaysEnable)
-ON_COMMAND(0x80f8, handle_454c90)
+ON_COMMAND(0x80f8, OnInsertLDrawFile)
 ON_UPDATE_COMMAND_UI(0x80f8, OnUpdateAlwaysEnable)
 ON_UPDATE_COMMAND_UI(0x8021, OnUpdateAlwaysEnable)
-ON_COMMAND(0x8021, handle_450f30)
-ON_COMMAND(0x8100, handle_44fd30)
-ON_UPDATE_COMMAND_UI(0x8100, handle_454f30)
-ON_COMMAND(0x8104, handle_4500d0)
+ON_COMMAND(0x8021, OnInsertIntoFromFile)
+ON_COMMAND(0x8100, OnToolsReportAbuse)
+ON_UPDATE_COMMAND_UI(0x8100, OnUpdateToolsReportAbuse)
+ON_COMMAND(0x8104, OnToolsTestPlaySolo)
 ON_UPDATE_COMMAND_UI(0x8104, OnUpdateAlwaysEnable)
 ON_UPDATE_COMMAND_UI(0x8108, OnUpdateAlwaysEnable)
-ON_COMMAND(0x8108, handle_4501c0)
-ON_COMMAND(0x8109, handle_4502b0)
+ON_COMMAND(0x8108, OnToolsTestStartServer)
+ON_COMMAND(0x8109, OnToolsTestStartPlayer)
 ON_UPDATE_COMMAND_UI(0x8109, OnUpdateAlwaysEnable)
 END_MESSAGE_MAP()
 
@@ -154,7 +154,7 @@ inline RBX::RunService* documentRunService(const boost::shared_ptr<RBX::DataMode
 }
 
 // 00453670: invoke undo under the document model lock.
-void CRobloxDoc::handle_453670()
+void CRobloxDoc::OnEditUndo()
 {
 	boost::shared_ptr<RBX::DataModel> model = workspace->getDataModel();
 	RBX::DataModel::Lock lock(model);
@@ -162,7 +162,7 @@ void CRobloxDoc::handle_453670()
 }
 
 // 004538b0: redo the next recorded change.
-void CRobloxDoc::handle_4538b0()
+void CRobloxDoc::OnEditRedo()
 {
 	boost::shared_ptr<RBX::DataModel> model = workspace->getDataModel();
 	RBX::DataModel::Lock lock(model);
@@ -170,7 +170,7 @@ void CRobloxDoc::handle_4538b0()
 }
 
 // Original undo/redo command captions and availability.
-void CRobloxDoc::handle_453750(CCmdUI* ui)
+void CRobloxDoc::OnUpdateEditUndo(CCmdUI* ui)
 {
 	boost::shared_ptr<RBX::DataModel> model = workspace->getDataModel();
 	RBX::DataModel::Lock lock(model);
@@ -182,7 +182,7 @@ void CRobloxDoc::handle_453750(CCmdUI* ui)
 	ui->SetText(caption);
 }
 
-void CRobloxDoc::handle_453990(CCmdUI* ui)
+void CRobloxDoc::OnUpdateEditRedo(CCmdUI* ui)
 {
 	boost::shared_ptr<RBX::DataModel> model = workspace->getDataModel();
 	RBX::DataModel::Lock lock(model);
@@ -195,7 +195,7 @@ void CRobloxDoc::handle_453990(CCmdUI* ui)
 }
 
 // 00453af0: enable command when selection has entries.
-void CRobloxDoc::handle_453af0(CCmdUI* ui)
+void CRobloxDoc::OnUpdateHasSelection(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	RBX::Selection* selected = RBX::ServiceProvider::create<RBX::Selection>(workspace->getDataModel().get());
@@ -203,14 +203,14 @@ void CRobloxDoc::handle_453af0(CCmdUI* ui)
 }
 
 // 00454040: pause is available while simulation runs.
-void CRobloxDoc::handle_454040(CCmdUI* ui)
+void CRobloxDoc::OnUpdateRunPause(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	ui->Enable(getDataModel()->create<RBX::RunService>()->getRunState() == RBX::RS_RUNNING);
 }
 
 // 00454170: stop is available for local simulation without a local player.
-void CRobloxDoc::handle_454170(CCmdUI* ui)
+void CRobloxDoc::OnUpdateRunReset(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	RBX::RunState state = getDataModel()->create<RBX::RunService>()->getRunState();
@@ -219,7 +219,7 @@ void CRobloxDoc::handle_454170(CCmdUI* ui)
 }
 
 // 00454300: run is unavailable for remote clients or an active simulation.
-void CRobloxDoc::handle_454300(CCmdUI* ui)
+void CRobloxDoc::OnUpdateRunRun(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	RBX::RunService* state = getDataModel()->create<RBX::RunService>();
@@ -228,7 +228,7 @@ void CRobloxDoc::handle_454300(CCmdUI* ui)
 }
 
 // Original status bar game-time and frame-rate updates.
-void CRobloxDoc::handle_450a70(CCmdUI* ui)
+void CRobloxDoc::OnUpdateIndicatorGameTime(CCmdUI* ui)
 {
 	if (getDataModel())
 	{
@@ -241,7 +241,7 @@ void CRobloxDoc::handle_450a70(CCmdUI* ui)
 	}
 }
 
-void CRobloxDoc::handle_450c00(CCmdUI* ui)
+void CRobloxDoc::OnUpdateIndicatorFps(CCmdUI* ui)
 {
 	if (getDataModel())
 	{
@@ -260,7 +260,7 @@ inline bool RBX::ScriptContext::hasState() const
 }
 
 // 00454490: enable script operations when a Lua state exists.
-void CRobloxDoc::handle_454490(CCmdUI* ui)
+void CRobloxDoc::OnUpdateToolsGc(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	RBX::ScriptContext* context = RBX::ServiceProvider::find<RBX::ScriptContext>(getDataModel().get());
@@ -268,7 +268,7 @@ void CRobloxDoc::handle_454490(CCmdUI* ui)
 }
 
 // 004547b0: display active script thread count.
-void CRobloxDoc::handle_4547b0(CCmdUI* ui)
+void CRobloxDoc::OnUpdateScriptThreads(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	RBX::ScriptContext* context = RBX::ServiceProvider::find<RBX::ScriptContext>(getDataModel().get());
@@ -287,7 +287,7 @@ void CRobloxDoc::handle_4547b0(CCmdUI* ui)
 }
 
 // 00450d90: display simulation duty cycle.
-void CRobloxDoc::handle_450d90(CCmdUI* ui)
+void CRobloxDoc::OnUpdateIndicatorDutyCycle(CCmdUI* ui)
 {
 	if (getDataModel())
 	{
@@ -300,7 +300,7 @@ void CRobloxDoc::handle_450d90(CCmdUI* ui)
 }
 
 // 00454920: display script allocator heap usage.
-void CRobloxDoc::handle_454920(CCmdUI* ui)
+void CRobloxDoc::OnUpdateScriptMemory(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	RBX::ScriptContext* context = RBX::ServiceProvider::find<RBX::ScriptContext>(getDataModel().get());
@@ -320,7 +320,7 @@ void CRobloxDoc::handle_454920(CCmdUI* ui)
 }
 
 // 004545d0: collect Lua garbage and report allocator and thread totals.
-void CRobloxDoc::handle_4545d0()
+void CRobloxDoc::OnToolsGc()
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	RBX::ScriptContext* context = RBX::ServiceProvider::find<RBX::ScriptContext>(getDataModel().get());
@@ -337,14 +337,14 @@ void CRobloxDoc::handle_4545d0()
 }
 
 // 00454f30: enable abuse reporting when the players service supports it.
-void CRobloxDoc::handle_454f30(CCmdUI* ui)
+void CRobloxDoc::OnUpdateToolsReportAbuse(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	ui->Enable(getDataModel()->create<RBX::Network::Players>()->canReportAbuse() != 0);
 }
 
 // 0044f7c0: save selected instances to a model file.
-void CRobloxDoc::handle_44f7c0()
+void CRobloxDoc::OnFileSaveSelectionAsModel()
 {
 	CString filter;
 	filter.LoadString(184);
@@ -357,27 +357,27 @@ void CRobloxDoc::handle_44f7c0()
 }
 
 // 0044fc50 / 0044fcc0: open native publish dialogs.
-void CRobloxDoc::handle_44fc50()
+void CRobloxDoc::OnFilePublishAsPlace()
 {
 	CPublishAsPlaceDialog dialog(workspace, 0);
 	dialog.DoModal();
 }
 
-void CRobloxDoc::handle_44fcc0()
+void CRobloxDoc::OnFilePublishSelectionToRoblox()
 {
 	CSaveModelToRobloxDialog dialog(workspace, 0);
 	dialog.DoModal();
 }
 
 // 0044fd30: show the in-game abuse report dialog.
-void CRobloxDoc::handle_44fd30()
+void CRobloxDoc::OnToolsReportAbuse()
 {
 	CRobloxDHtmlDialog dialog(0x7b, applicationBaseUrl() + "/AbuseReport/InGameChat.aspx", 0);
 	dialog.SetExternalDispatch(workspace);
 	dialog.DoModal();
 }
 
-void CRobloxDoc::handle_4500d0()
+void CRobloxDoc::OnToolsTestPlaySolo()
 {
 	try
 	{
@@ -390,7 +390,7 @@ void CRobloxDoc::handle_4500d0()
 	}
 }
 
-void CRobloxDoc::handle_4501c0()
+void CRobloxDoc::OnToolsTestStartServer()
 {
 	try
 	{
@@ -403,7 +403,7 @@ void CRobloxDoc::handle_4501c0()
 	}
 }
 
-void CRobloxDoc::handle_4502b0()
+void CRobloxDoc::OnToolsTestStartPlayer()
 {
 	try
 	{
@@ -417,7 +417,7 @@ void CRobloxDoc::handle_4502b0()
 }
 
 // 00455580: stop simulation, restore the saved place and rebuild joints.
-void CRobloxDoc::handle_455580()
+void CRobloxDoc::OnRunReset()
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	if (getDataModel()->create<RBX::RunService>()->getRunState() != RBX::RS_NORMAL)
@@ -431,7 +431,7 @@ void CRobloxDoc::handle_455580()
 }
 
 // 00450f30: insert a model file into the current place.
-void CRobloxDoc::handle_450f30()
+void CRobloxDoc::OnInsertIntoFromFile()
 {
 	CString filter;
 	filter.LoadString(184);
@@ -445,14 +445,14 @@ void CRobloxDoc::handle_450f30()
 }
 
 // 00455460: pause the current simulation.
-void CRobloxDoc::handle_455460()
+void CRobloxDoc::OnRunPause()
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	documentRunService(getDataModel())->setRunState(RBX::RS_PAUSED);
 }
 
 // 00455820: snapshot before entering play, then start simulation.
-void CRobloxDoc::handle_455820()
+void CRobloxDoc::OnRunRun()
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	if (getDataModel()->create<RBX::RunService>()->getRunState() == RBX::RS_NORMAL)
@@ -675,7 +675,7 @@ BOOL VerbBinder<CRobloxDoc, CDocument>::OnCmdMsg(UINT id, int code, void* extra,
 	return CDocument::OnCmdMsg(id, code, extra, info);
 }
 
-void CRobloxDoc::handle_454c90()
+void CRobloxDoc::OnInsertLDrawFile()
 {
 	CString filter;
 	filter.LoadString(0x8d);
@@ -741,7 +741,7 @@ int CRobloxDoc::loadFromString(std::string text)
 	}
 }
 
-void CRobloxDoc::handle_453c30(NMHDR* header, LRESULT* result)
+void CRobloxDoc::OnExecuteCommandLine(NMHDR* header, LRESULT* result)
 {
 	CXTPControlComboBox* combo = static_cast<CXTPControlComboBox*>(reinterpret_cast<NMXTPCONTROL*>(header)->pControl);
 	if (combo->GetType() != xtpControlComboBox)
@@ -879,7 +879,7 @@ void setActiveDocument(bool active, CRobloxDoc* document)
 	}
 }
 
-void CRobloxDoc::handle_455c30()
+void CRobloxDoc::OnToolsExecuteScript()
 {
 	CString filter;
 	filter.LoadString(0xd0);

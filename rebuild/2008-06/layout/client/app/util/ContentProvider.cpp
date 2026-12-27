@@ -232,7 +232,7 @@ namespace RBX
 		}
 	} }
 
-void RBX::ContentProvider::sub_00562530(const ContentId& id, boost::function<void(::RBX::RequestResult, std::istream&)> callback)
+void RBX::ContentProvider::requestContent(const ContentId& id, boost::function<void(::RBX::RequestResult, std::istream&)> callback)
 {
 	CachedContent* content = loadContent(id, 1, &callback);
 	if (content)
@@ -615,7 +615,7 @@ namespace RBX
 	// 00562f70
 	void ContentProvider::load(const ContentId& id, LoadedCallback callback)
 	{
-		sub_00562530(id, boost::bind(&loadInstances, _1, _2, callback));
+		requestContent(id, boost::bind(&loadInstances, _1, _2, callback));
 	}
 
 	std::string nativeAssetFolderPath; // 009740f0
