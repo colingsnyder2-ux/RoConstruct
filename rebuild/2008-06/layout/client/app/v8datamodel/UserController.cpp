@@ -3,19 +3,14 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/UserController.h"
 #include "v8datamodel/Workspace.h"
-#include "tool/ResizeTool.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
-#include "reflection/reflection.inl"
 
 namespace RBX
 {
 	char sControllerService[] = "ControllerService";
-
-#pragma warning(push)
-#pragma warning(disable : 4355) // warning C4355: 'this' : used in base member initializer list
 
 	ControllerService::ControllerService()
 	    : playerController(NULL),
@@ -25,8 +20,6 @@ namespace RBX
 	      nullController(new NullController)
 	{
 	}
-
-#pragma warning(pop)
 
 	// Returns the controller of the requested type, creating player and AI ones.
 	G3D::ReferenceCountedPointer<Controller> ControllerService::getController(

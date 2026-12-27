@@ -1,7 +1,6 @@
 // PartInstance.cpp
 // The Part class: size, shape, surfaces, physics primitive, serialization and resizing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#undef _RELEASEASSERT
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Workspace.h"
@@ -15,7 +14,6 @@
 #include "v8tree/PropertyChanged.h"
 #include "Network/PhysicsSenders2008.h"
 #include <GetTime.h>
-#include "util/Object.inl"
 #include "v8world/Joints2008.h"
 #include "AppDraw/HitTest.h"
 #include <G3D/CollisionDetection.h>
@@ -763,12 +761,7 @@ namespace RBX
 				setLocked(object->getChild(i), value);
 		}
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX
-{
 	// Creates a default grey brick with studs on top and inlets below.
 	PartInstance::PartInstance()
 	    : Base("Part"),

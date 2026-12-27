@@ -16,7 +16,6 @@
 #include "Network/Players.h"
 #include "ViewG3D2008/ViewG3D2008.h"
 #include "Network/Client2008.h"
-#include <afxpriv.h>
 
 inline const RBX::Name& RBX::Verb::getName() const
 {
@@ -108,7 +107,6 @@ void CRobloxView::OnInitialUpdate()
 	}
 }
 
-class CRobloxDoc;
 void setActiveDocument(bool active, CRobloxDoc* document);
 
 IMPLEMENT_DYNCREATE(CRobloxView, CView)
@@ -587,8 +585,6 @@ void ToggleIDEModeVerb::doIt(RBX::IDataState*)
 	if (isEnabled())
 		AfxGetApp()->m_pMainWnd->PostMessage(WM_COMMAND, 0x80f5);
 }
-
-#undef _RELEASEASSERT
 
 // Shows or hides the web toolbox pane.
 void CRobloxView::showToolbox(bool show, bool notify)

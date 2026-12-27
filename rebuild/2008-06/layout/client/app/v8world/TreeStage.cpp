@@ -1,7 +1,6 @@
 // TreeStage.cpp
 // Physics stage that builds the joint trees grouping primitives into clumps and assemblies.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#undef _RELEASEASSERT
 #include "AppUnit668/TreeStage.h"
 #include "AppUnit66C/AssemblyStage.h"
 #include "v8kernel/Body2008.h"
@@ -19,11 +18,7 @@ namespace RBX
 		static bool lighterJoint(const Joint* a, const Joint* b);
 	};
 
-	// walks p's joints
-	// (getFirstJoint 005e7b90 / getNextJoint 005e7ba0) for the active one (+0x24) whose top primitive
-	// (downstreamPrimitive 005e7490) is p, records it as the lightest when none is recorded yet or
-	// lighterJoint(lightest, j) holds (00668ef7: the recorded joint is the first argument), and returns the joint's
-	// other primitive; NULL when no such joint exists.
+	// Returns the other primitive of p's lightest upstream joint, or NULL.
 	Primitive* TreeStage::ascend(int side, Primitive* p, Joint*& lightest, int& lightestSide)
 	{
 		for (Joint* j = p->getFirstJoint(); j; j = p->getNextJoint(j))
@@ -48,9 +43,6 @@ namespace RBX
 // RBX::stringHash 00669f60: colour index of a player name (callers 0065556e, 0065061e); wraps 00669f10.
 
 	// 00669f10 (INFERRED name): seed 0xf8c9, multiplier 0x5c6b7.
-	void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length);
-
-	unsigned int stringHash(const std::string&);
 
 // INFERRED: rsHash (name for 00669f10 chosen from the function's behavior)
 
@@ -119,8 +111,6 @@ namespace RBX
 		}
 		return 0;
 	}
-
-	void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length);
 
 	// Returns the RS hash of a string.
 	unsigned int stringHash(const std::string& s)

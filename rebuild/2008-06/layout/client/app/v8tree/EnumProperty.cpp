@@ -5,7 +5,6 @@
 #include "util/TextureId.h"
 #include "util/Sound.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
-#include "reflection/type.inl"
 
 namespace boost
 {
@@ -478,12 +477,8 @@ namespace boost
 
 namespace RBX
 {
-	class Instance;
-
 	namespace Reflection
 	{
-		class DescribedBase;
-
 		// Converts a stored value to a reflected object pointer.
 		template<>
 		boost::shared_ptr<DescribedBase>& Value::convert<boost::shared_ptr<DescribedBase> >()
@@ -563,14 +558,7 @@ namespace RBX
 			addPair(NORM_X_NEG, "Left");
 		}
 	}
-}
 
-using namespace RBX;
-using namespace RBX::Lua;
-using namespace RBX::Reflection;
-
-namespace RBX
-{
 	namespace Lua
 	{
 		// Formats an enum item as "Enum.Type.Name" for Lua tostring.

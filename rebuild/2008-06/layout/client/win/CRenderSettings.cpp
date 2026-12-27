@@ -7,7 +7,6 @@
 #include "Network/NetworkSettings.h"
 #include "util/SurfaceType.h"
 #include "RenderStatsItem2008/RenderStatsItem2008.h"
-#include "v8datamodel/GlobalSettings.inl"
 
 extern const char sRenderSettings[] = "RenderSettings";
 

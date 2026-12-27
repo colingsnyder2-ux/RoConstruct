@@ -54,11 +54,6 @@ inline CPropGrid::Item::Item(const RBX::Reflection::PropertyDescriptor* descript
 	addClass(&descriptor->owner);
 }
 
-namespace boost
-{
-	void __cdecl call_once(void(__cdecl* func)(), long& flag);
-}
-
 namespace RBX
 {
 	namespace Reflection

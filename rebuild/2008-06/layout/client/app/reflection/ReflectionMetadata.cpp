@@ -2,7 +2,6 @@
 // Loads and looks up the XML metadata describing classes and members for the editor.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/Metadata.h"
-#include "reflection/reflection.inl"
 #include <afxpriv.h>
 #include <shlwapi.h>
 #include "v8xml/SerializerV2.h"

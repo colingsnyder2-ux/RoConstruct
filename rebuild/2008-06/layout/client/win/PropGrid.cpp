@@ -9,7 +9,6 @@
 #include <G3D/GImage.h>
 #include "util/ImageContent.h"
 #include "CSettingsPropGrid.h"
-#include "CPropGrid.h"
 #include "v8datamodel/Selection.h"
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
 #include "v8tree/PropertyChanged.h"

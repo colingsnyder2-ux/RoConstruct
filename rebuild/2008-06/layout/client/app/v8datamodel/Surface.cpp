@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/PartInstance.h"
 #include <sys/stat.h>
-#include "reflection/reflection.h"
 
 namespace RBX
 {

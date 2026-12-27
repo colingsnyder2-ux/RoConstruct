@@ -2,7 +2,6 @@
 // Math helpers for vectors, matrices, angles, rays, quaternions and fuzzy comparison.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
-#undef _RELEASEASSERT
 #include "util/Math.h"
 #include "util/Debug.h"
 #include "util/Quaternion.h"
@@ -763,7 +762,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, off)
-#pragma intrinsic(fabs, sqrt, atan)
 
 namespace RBX
 {

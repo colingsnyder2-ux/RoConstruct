@@ -5,7 +5,6 @@
 #include "v8datamodel/ModelInstance.h"
 #include "util/Sound.h"
 #include "AppDraw/Draw.h"
-#include "util/Object.inl"
 #include "tool/SurfaceTools.h"
 #include "v8datamodel/ChangeHistoryService.h"
 
@@ -119,9 +118,6 @@ namespace RBX
 
 	bool ModelInstance::showModelCoord = false;
 
-#pragma warning(push)
-#pragma warning(disable : 4355) // 'this' : used in base member initializer list
-
 	// Constructs a Model and registers PhysicalCharacter as an alias class name.
 	ModelInstance::ModelInstance()
 	    : Base("Model"),
@@ -138,8 +134,6 @@ namespace RBX
 			physicalCharacterHacked = true;
 		}
 	}
-
-#pragma warning(pop)
 
 	ModelInstance::~ModelInstance()
 	{
@@ -357,7 +351,6 @@ namespace RBX
 	}
 
 	// tool/DragUtilities.h has no 2008 declaration of it.
-	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output);
 
 	// Unions all part extents in the model's own frame.
 	Extents ModelInstance::computeLocalGridExtents() const

@@ -371,7 +371,6 @@ namespace RBX
 		delete kernelData;
 	}
 
-	// through the native-flags line).
 	IStage::StageType Kernel::getStageType()
 	{
 		return KERNEL_STAGE;
@@ -385,8 +384,6 @@ namespace RBX
 	void recoveredFrameMultiply(
 	    const G3D::CoordinateFrame& A, const G3D::CoordinateFrame& B, G3D::CoordinateFrame& out);
 }
-
-using namespace RBX;
 
 #pragma float_control(pop)
 

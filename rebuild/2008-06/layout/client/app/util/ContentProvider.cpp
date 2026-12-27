@@ -6,7 +6,6 @@
 
 #include "content-cache-inline/util/NativeContentProvider.h"
 #include "util/Http.h"
-#include <G3D/format.h>
 #include "v8xml/SerializerV2.h"
 #include "util/ImageContent.h"
 #include <boost/iostreams/copy.hpp>
@@ -78,8 +77,6 @@ namespace RBX
 		std::string prefix("rbxasset://");
 		return ContentId(prefix + path);
 	}
-
-	void readContent(RequestCallback, RequestResult, boost::shared_ptr<const std::string>);
 
 	// Worker step that downloads the next queued request and runs its callbacks.
 	worker_thread::work_result ContentProvider::processRequests()

@@ -1,7 +1,6 @@
 // Mechanism.cpp
 // Keeps mechanism trackers attached to physics simulation jobs.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#undef _RELEASEASSERT
 #include "v8world/MechanismTracker.h"
 #include "v8world/SimJob2008.h"
 #include "util/StlExtra.h"

@@ -197,8 +197,6 @@ void CRobloxReportView::onMarshaledEvent(const RBX::Instance*, RBX::ChildRemoved
 	}
 }
 
-#define _CRT_SECURE_NO_DEPRECATE
-
 // Builds a timestamp string, optionally including the date.
 CString f(bool includeDate)
 {

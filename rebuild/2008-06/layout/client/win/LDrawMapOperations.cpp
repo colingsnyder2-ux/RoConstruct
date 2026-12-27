@@ -2,10 +2,7 @@
 // Small constructors and accessors for LDraw color maps, part maps and commands.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
-#include <algorithm>
 #include "util/LDrawEntities.h"
-
-int stringCompareNoCase(const std::string&, const std::string&);
 
 namespace RBX
 {

@@ -3,11 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppUnit504/RenderEffects.h"
 
-namespace G3D
-{
-	int glGetInteger(unsigned int);
-}
-
 bool compareLights(const G3D::GLight& A, const G3D::GLight& B);
 
 namespace RBX

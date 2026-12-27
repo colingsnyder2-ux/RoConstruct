@@ -127,15 +127,6 @@ template<> void TypedPropertyDescriptor<E>::writeValue(const DescribedBase* inst
 template<> void TypedPropertyDescriptor<E>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const \
 { if (!element->isXsiNil()) { int v; if (element->getValue(v)) getset->setValue(instance, (E)v); } }
 
-#define RBX_PTR_TPD(P) \
-template<> bool TypedPropertyDescriptor<P>::isWriteOnly() const { return getset->isWriteOnly(); } \
-template<> void TypedPropertyDescriptor<P>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); } \
-template<> void TypedPropertyDescriptor<P>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<P>()); } \
-template<> std::string TypedPropertyDescriptor<P>::getStringValue(const DescribedBase*) const { return std::string(); } \
-template<> bool TypedPropertyDescriptor<P>::setStringValue(DescribedBase*, const std::string&) const { return false; } \
-template<> void TypedPropertyDescriptor<P>::readValue(DescribedBase*, const XmlElement*, IReferenceBinder&) const {} \
-template<> void TypedPropertyDescriptor<P>::writeValue(const DescribedBase*, XmlElement*) const {}
-
 		RBX_ENUM_TPD(Controller::ControllerType)
 		RBX_ENUM_TPD(DebugSettings::ErrorReporting)
 		RBX_ENUM_TPD(Debugable::AssertAction)

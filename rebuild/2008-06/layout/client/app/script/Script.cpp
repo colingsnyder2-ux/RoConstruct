@@ -4,13 +4,9 @@
 #include "util/NativeContentProvider.h" // the 2008 service class (the 2007 util/ContentProvider.h singleton was 0x88 B)   // first: later headers include the 2007 file
 #include "script/ScriptContext.h"
 #include "LuaFunctionCom2008.h"
-#include "util/TextureId.h"
 #include "v8datamodel/Feature.h"
-#include "reflection/reflection.inl"
-#include "reflection/type.inl"
 #include "LuaBridge2008/LuaArguments2008.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
-#include "script/ThreadRef.h"
 
 namespace RBX
 {

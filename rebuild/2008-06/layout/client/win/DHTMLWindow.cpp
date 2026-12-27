@@ -4,7 +4,6 @@
 #include "AppLeaves2008/DHTMLWindow2008.h"
 #include "CContent.h"
 #include "Network/Client2008.h"
-#include "reflection/reflection.inl"
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h" // CLuaHtmlView (CHtmlView base, CLuaFunction pointer +0xfc)
 #include "v8datamodel/Workspace.h"
 

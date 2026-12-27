@@ -5,7 +5,6 @@
 #include "util/Log.h"
 #include "util/Profiling.h"
 #include "script/Script.h"
-#include "util/Object.inl"
 
 namespace RBX
 {

@@ -2,8 +2,6 @@
 // DirectInput keyboard and mouse handling, including cursor wrapping and capture.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <algorithm>
-using std::min;
-using std::max;
 #include "CMainFrame.h"
 #include "util/Rect.h"
 #include "util/DxUserInput.h"

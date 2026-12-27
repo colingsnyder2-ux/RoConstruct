@@ -356,9 +356,6 @@ namespace RBX
 		return array;
 	}
 
-#pragma warning(push)
-#pragma warning(disable : 4355)
-
 	RootInstance::RootInstance()
 	    : ControllersUsed(this, &RootInstance::computeControllersUsed),
 	      insertPoint(G3D::Vector3::zero()),
@@ -366,6 +363,4 @@ namespace RBX
 	      world(new World())
 	{
 	}
-
-#pragma warning(pop)
 }

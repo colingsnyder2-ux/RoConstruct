@@ -7,7 +7,6 @@
 #include "v8datamodel/DebrisService.h"
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
-#include "reflection/reflection.inl"
 
 namespace RBX
 {
@@ -34,14 +33,14 @@ namespace RBX
 		return possibleLocations[index];
 	}
 
-FlagStandService::~FlagStandService() {}
+	FlagStandService::~FlagStandService() {}
 
-FlagStand* FlagStandService::FindStandWithFlag(Flag* f) {
- if (flagStands.empty()) return NULL;
- for (std::list<FlagStand*>::const_iterator iter=flagStands.begin();iter!=flagStands.end();iter++)
-  if ((*iter)->GetFlag()==f) return *iter;
- return NULL;
-}
+	FlagStand* FlagStandService::FindStandWithFlag(Flag* f) {
+		if (flagStands.empty()) return NULL;
+		for (std::list<FlagStand*>::const_iterator iter=flagStands.begin();iter!=flagStands.end();iter++)
+			if ((*iter)->GetFlag()==f) return *iter;
+		return NULL;
+	}
 
 	const char sFlagStandService[] = "FlagStandService";
 

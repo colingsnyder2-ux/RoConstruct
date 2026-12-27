@@ -1,15 +1,11 @@
 // Server.cpp
 // Network server: listens for clients and replicates the game to each one.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "Network/Server2008.h"
 #include "Network/ClientProxy2008.h"
 #include "Network/Players.h"
 #include "Network/API.h"
 #include "script/Script.h"
-#include "util/standardout.h"
 #include "MessageIdentifiers.h"
-#include <boost/bind.hpp>
-#include "reflection/reflection.inl"
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "Network/NetworkSettings.h"
 #include "v8datamodel/Message.h"
@@ -203,8 +199,6 @@ bool isReplicator(boost::shared_ptr<RBX::Instance> instance)
 {
 	return dynamic_cast<RBX::Network::Replicator*>(instance.get()) != NULL;
 }
-
-typedef int (RBX::Network::Server::*ServerIntGetter)() const;
 
 // the dynamic initializer of the "Port" descriptor (object 00970f78): PropDescriptor<Server, int>
 // constructor 004a3f80 with "Port" 00823c0c, category "Data" 00822490, the getter 004a1560 (Server::getPort, member

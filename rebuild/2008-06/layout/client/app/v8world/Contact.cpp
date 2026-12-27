@@ -7,9 +7,6 @@
 #include "v8world/Block2008.h"
 #include "leaves2008/BlockBlockContact2008.h"
 #include "v8kernel/Kernel2008.h"
-#include "v8kernel/Constants.h"
-#include "v8world/ContactManager.h"
-#include "v8world/SpatialHash.h"
 
 namespace RBX
 {
@@ -672,9 +669,6 @@ namespace RBX
 			}
 		}
 	}
-
-// the IPipelined2008.h inKernel inline (no RBXASSERT) under the opt-in kernel-stages IStage (native-flags).
-// inKernel compares IPipelined::currentStage->getStageType() with 7, the 2008 KERNEL_STAGE, with no assertion:
 
 	// Rebuilds connectors for the current contact and deletes the unused ones.
 	void BlockBlockContact::updateConnectors()

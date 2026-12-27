@@ -6,11 +6,8 @@
 #include "AppUnit500/RenderSpecData.h"
 #include <G3D/RegistryUtil.h>
 #include <setupapi.h>
-#include "tool/ToolsArrow.h"
 #include "util/Sound.h"
 #include "CRenderSettings.h"
-#include <fmod_errors.h>
-#include "v8datamodel/GlobalSettings.inl"
 
 namespace RBX
 {

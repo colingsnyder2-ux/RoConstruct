@@ -6,7 +6,6 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8world/ContactManager.h"
 #include "v8datamodel/Workspace.h"
-#include "reflection/reflection.inl"
 #include "reflection/signal.inl"
 #include "v8datamodel/ForceField.h"
 

@@ -5,7 +5,6 @@
 #include "v8datamodel/PartInstance.h"
 #include "Network/Players.h"
 #include "v8datamodel/Workspace.h"
-#include "reflection/reflection.inl"
 
 namespace RBX
 {

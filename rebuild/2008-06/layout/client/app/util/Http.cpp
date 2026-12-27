@@ -1,7 +1,6 @@
 // Http.cpp
 // HTTP GET and POST over WinInet or WinHTTP, with a Roblox-only trust check.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define _SCL_SECURE_NO_DEPRECATE // required to disable a warning
 #include "util/Http.h"
 #include <windows.h>
 #include <atlutil.h>
@@ -21,7 +20,6 @@ using WinHttp::WinHttpQueryHeaders;
 using WinHttp::WinHttpReadData;
 using WinHttp::WinHttpReceiveResponse;
 using WinHttp::WinHttpSendRequest;
-#include <G3D/format.h>
 #include <boost/iostreams/filtering_stream.hpp>
 #include <boost/iostreams/copy.hpp>
 #include <boost/iostreams/filter/gzip.hpp>
@@ -597,8 +595,6 @@ namespace RBX
 				httpRequestAlternate(false, input, false, headers, response);
 		}
 	}
-
-	void initializeTrustCheck();
 
 	// Allows only blank, Roblox and script URLs unless the trust check is disabled.
 	bool Http::trustCheck(const char* url)

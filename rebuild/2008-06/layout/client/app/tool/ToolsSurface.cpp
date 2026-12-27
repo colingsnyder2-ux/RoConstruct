@@ -202,8 +202,6 @@ namespace RBX
 		return this;
 	}
 
-	void recordCameraHistory(const char*, const Instance*);
-
 	class HandleHitTest
 	{
 	public:
@@ -341,8 +339,6 @@ namespace RBX
 		return new SlingshotTool(workspace);
 	}
 
-	void recordCameraHistory(const char*, const Instance*);
-
 	// Tracks the surface and part under the mouse.
 	void SurfaceTool::onMouseHover(const UIEvent& input)
 	{
@@ -356,8 +352,6 @@ namespace RBX
 		if (partInstance)
 			DrawAdorn::partSurface(partInstance->getPart(), surfaceId, adorn, G3D::Color4(G3D::Color3::orange(), 1.0f));
 	}
-
-	void recordCameraHistory(const char*, const Instance*);
 
 	// Ends decal placement and records an undo point.
 	MouseCommand* DecalTool::onMouseDown(const UIEvent&)
@@ -397,8 +391,6 @@ namespace RBX
 		return this;
 	}
 
-	void recordCameraHistory(const char*, const Instance*);
-
 	// Finishes the drag and records an undo point.
 	MouseCommand* AxisMoveTool::onMouseUp(const UIEvent&)
 	{
@@ -412,8 +404,6 @@ namespace RBX
 		releaseCapture();
 		return NULL;
 	}
-
-	void recordCameraHistory(const char*, const Instance*);
 
 	// Applies the tool's surface type to the clicked face, pings and marks the place changed.
 	MouseCommand* SurfaceTool::onMouseDown(const UIEvent& input)
@@ -664,8 +654,6 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 	      movePerp(0)
 	{
 	}
-
-	void recordCameraHistory(const char*, const Instance*);
 
 	// Releases the resize drag and records an undo point.
 	MouseCommand* ResizeTool::onMouseUp(const UIEvent&)

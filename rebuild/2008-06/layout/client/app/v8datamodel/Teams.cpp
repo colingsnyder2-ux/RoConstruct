@@ -8,7 +8,6 @@
 // native 2008 Humanoid (humanoid/Humanoid2008.h only; never together with humanoid/Humanoid.h).
 #include "v8datamodel/ModelInstance.h"
 #include "humanoid/Humanoid2008.h"
-#include "reflection/reflection.inl"
 
 namespace RBX
 {

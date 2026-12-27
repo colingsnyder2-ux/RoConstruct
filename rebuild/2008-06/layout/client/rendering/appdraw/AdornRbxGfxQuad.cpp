@@ -4,7 +4,6 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #include <OgreQuaternion.h>
 #define __Vector3_H__ // local copy of the declaration this body was proved against (the shared header differs)
-#include "OgreRbx/VRbxFont2008.h"
 
 namespace Ogre
 {
@@ -472,8 +471,6 @@ namespace Ogre
 		virtual void setSphere(unsigned long, const Sphere&);
 		virtual const Sphere& getSphere(unsigned long) const;
 	};
-
-	SharedPtr<RbxFont> loadRbxFont(const std::string&);
 }
 
 namespace RBX
@@ -491,8 +488,6 @@ namespace RBX
 
 		void* renderContext() { return (char*)this + 0x18; }
 	};
-
-	std::string nativeResolveFile(const char*);
 
 	class AdornRbxGfx : public Adorn
 	{

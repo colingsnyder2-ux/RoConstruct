@@ -4,7 +4,6 @@
 #include "v8datamodel/Message.h"
 #include "util/Rect.h"
 #include "Network/Players.h"
-#include "reflection/reflection.inl"
 
 namespace RBX
 {

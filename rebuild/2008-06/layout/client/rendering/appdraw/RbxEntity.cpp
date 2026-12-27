@@ -1,7 +1,6 @@
 // RbxEntity.cpp
 // Ogre entity subclass: sub-entities, shadow casting and level of detail.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#undef OGRE_NONCLIENT_BUILD
 #include "OgreRbx/RbxEntity2008.h"
 #include "AppUnit67C_2008/RbxSubEntity2008.h"
 

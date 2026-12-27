@@ -7,7 +7,6 @@
 #include "humanoid/Humanoid2008.h"
 #include "tool/DragUtilities.h"
 #include "Network/Players.h"
-#include "reflection/reflection.inl"
 
 namespace RBX
 {

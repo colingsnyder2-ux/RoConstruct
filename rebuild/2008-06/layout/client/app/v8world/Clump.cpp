@@ -13,12 +13,7 @@ namespace RBX
 	SleepInfo::SleepInfo() : state(Sim::WAKE_PENDING), sleepCount(0) {}
 
 	SleepInfo::~SleepInfo() {}
-}
 
-typedef bool (*MotorJointLess)(const RBX::MotorJoint*, const RBX::MotorJoint*);
-
-namespace RBX
-{
 	SimJob* Clump::getSimJob()
 	{
 		return simJob;

@@ -12,11 +12,7 @@
 #include "v8datamodel/ToolMouseCommand.h"
 #include "StandardVerbs.h"
 #include "tool/DecalTool.h"
-#include "reflection/reflection.inl"
-#include "v8datamodel/DataModel.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
-#include <boost/shared_ptr.hpp>
-#include "v8datamodel/PartInstance.h"
 
 namespace RBX
 {
@@ -622,14 +618,9 @@ namespace RBX
 	void LocalBackpack::cycleUp() {}
 
 	void LocalBackpack::cycleDown() {}
-}
-
-#pragma intrinsic(_InterlockedDecrement)
 
 // INFERRED: minimal local boost::shared_ptr layout; real headers not shown.
 
-namespace RBX
-{
 	extern "C"
 	{
 	}

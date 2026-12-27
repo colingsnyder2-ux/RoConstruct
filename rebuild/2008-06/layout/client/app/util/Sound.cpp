@@ -10,10 +10,7 @@
 #include <fmod_errors.h>
 #include "AppLeaves2008/DHTMLWindowService2008.h"
 #include "util/SoundIdType.h"
-#include "reflection/type.inl"
-#include "reflection/reflection.inl"
 
-extern char sStockSound[];
 char sStockSound[] = "StockSound";
 
 namespace RBX
@@ -284,9 +281,6 @@ namespace RBX
 			}
 		}
 
-		void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
-		void checkFmodResult(FMOD_RESULT result); // 005b6fe0 (throwing check)
-
 		// Creates and configures the FMOD system if sound is enabled.
 		void SoundService::openFmod()
 		{
@@ -331,7 +325,6 @@ namespace RBX
 			}
 		}
 
-		void logFmodResult(FMOD_RESULT);
 		bool toFmodVector(const G3D::Vector3&, FMOD_VECTOR&);
 		void SoundChannel::update3D(FMOD::Channel* channel) {
 			if (is3D && part) {
@@ -345,7 +338,6 @@ namespace RBX
 
 		bool SoundService::soundDisabled = false;
 
-		void logFmodResult(FMOD_RESULT);
 		SoundChannel::~SoundChannel() {}
 		SoundChannel::SoundChannel()
 			: fmod_channel(0), volume(0.5f), playOnRemove(false), is3D(false), looped(false),
@@ -398,8 +390,6 @@ namespace RBX
 		{
 		}
 
-		void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
-
 		ReverbType SoundService::getAmbientReverb() const
 		{
 			return ambientReverb;
@@ -411,8 +401,6 @@ namespace RBX
 		}
 
 		// INFERRED: names. 005b87a0 logs a failed FMOD result through StandardOut (no throw); 005b6fe0 formats the same
-		void logFmodResult(FMOD_RESULT result);
-		void checkFmodResult(FMOD_RESULT result);
 
 		// INFERRED: name. 005bc6c0 is the stdcall FMOD channel callback (ret 0x14) registered by playSound; it reads the
 		FMOD_RESULT F_CALLBACK soundChannelCallback(FMOD_CHANNEL* channel, FMOD_CHANNEL_CALLBACKTYPE type, int command,
@@ -472,8 +460,6 @@ namespace RBX
 			Reflection::PropertyDescriptor::UI);
 
 				// 005bc610 (INFERRED name, see SoundChannel.h): sound enabled (SoundService::soundDisabled 00976fc9, the channel
-
-		void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
 
 		// Logs and throws if an FMOD call failed.
 		// 005b6fe0 (INFERRED name): FMOD_ErrorString
@@ -624,7 +610,6 @@ namespace RBX
 			}
 		}
 
-		void logFmodResult(FMOD_RESULT);
 		static Reflection::PropDescriptor<SoundChannel, float> sound_desc_Volume(
 		    "Volume",
 		    "Data",
@@ -645,9 +630,6 @@ namespace RBX
 		}
 
 		double gcIntervalSeconds = 5.0;
-
-		void logFmodResult(FMOD_RESULT result);
-		bool toFmodVector(const G3D::Vector3& value, FMOD_VECTOR& out);
 
 		// Runs the sound cache cleanup at fixed intervals.
 		void SoundService::garbageCollectSounds()
@@ -760,8 +742,6 @@ namespace RBX
 
 	namespace Soundscape
 	{
-		void logFmodResult(FMOD_RESULT result); // 005b87a0 (non-throwing check)
-
 		// Sends the chosen reverb preset to FMOD.
 		void SoundService::updateAmbientReverb()
 		{

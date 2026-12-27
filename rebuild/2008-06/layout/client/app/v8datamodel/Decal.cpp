@@ -10,10 +10,6 @@
 #include "v8datamodel/Decal.h"
 #include "script/ScriptContext.h"
 #include "util/Sound.h"
-#include "reflection/reflection.inl"
-#include "util/TextureId.h"
-#include "v8datamodel/FaceInstance.h"
-#include "v8datamodel/PartInstance.h"
 #include "AppDraw/DrawAdorn.h"
 
 namespace RBX
@@ -120,17 +116,6 @@ namespace RBX
 			}
 			return genericConvert<Soundscape::SoundId>();
 		}
-	}
-}
-
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
-
-namespace RBX
-{
-	namespace RenderBase
-	{
-		MaterialBase* createMaterial();
 	}
 }
 

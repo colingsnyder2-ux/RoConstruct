@@ -2,8 +2,6 @@
 // Lazily loaded textures: tinting, colour atlases, scaled disk cache and cleanup.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
 #include "RenderLib/TextureProxy2008.h"
 #include "OgreRbx/VisualEngine2008.h"
 #include <OgreTextureManager.h>
@@ -13,7 +11,6 @@
 #include <OgreException.h>
 
 // INFERRED: helper names/signatures from resolve analog; require original reference proof.
-#define NDEBUG 1
 #include "v8datamodel/BrickColor.h"
 #include <leaves2008/StandardOut2008.h>
 
@@ -134,7 +131,6 @@ namespace RBX
 		extern bool shadeGroupCreated;
 		bool loadTexture(const std::string&, Ogre::Image&);
 		int __fastcall nextPowerOfTwo(int);
-		void collectUnusedTextures();
 
 // [replaced by TextureProxyRender] 		inline G3D::TextureRef TextureProxy::resolve(G3D::RenderDevice* rd)
 
@@ -322,11 +318,6 @@ bool RBX::RenderNew::loadTexture(const Ogre::String& filename, Ogre::Image& imag
 		}
 	}
 	return success;
-}
-
-namespace Ogre
-{
-	void releaseUnusedResources(ResourceManager&, const String&, const StringVector&);
 }
 
 namespace RBX
@@ -693,9 +684,6 @@ namespace RBX
 
 		// 0097f3b4 (initialized to "shadetex" at 007f9f80 in RobloxOrig.exe)
 		Ogre::String shadeResourceGroup("shadetex");
-		bool loadTexture(const std::string&, Ogre::Image&);
-		int __fastcall nextPowerOfTwo(int);
-		void collectUnusedTextures();
 
 		// Loads or generates the texture through Ogre on first use.
 		G3D::TextureRef TextureProxy::resolve(G3D::RenderDevice* rd)

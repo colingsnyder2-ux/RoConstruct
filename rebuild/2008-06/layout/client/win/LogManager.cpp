@@ -18,8 +18,6 @@
 
 bool silentCrashReport;
 
-void __cdecl purecallHandler();
-
 // Set by MainLogManager construction and cleared during its destruction.
 MainLogManager* mainLogManager = 0;
 
@@ -92,11 +90,6 @@ RBX::Log* LogManager::getLog()
 }
 
 extern void __cdecl reportWorkspaceStatus(unsigned short, const char*);
-
-namespace ATL
-{
-	HRESULT __stdcall AtlReportError(REFCLSID, const char*, DWORD, const char*, REFIID, HRESULT);
-}
 
 // Logs an exception and reports it as a COM error.
 HRESULT __cdecl reportWorkspaceSiteError(REFCLSID context, const std::exception& e)
@@ -358,11 +351,6 @@ std::string ThreadLogManager::getLogPath()
 void LogManager::ReportException(const std::exception& error)
 {
 	RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, error.what());
-}
-
-namespace ATL
-{
-	HRESULT __stdcall AtlReportError(REFCLSID, const char*, DWORD, const char*, REFIID, HRESULT);
 }
 
 extern const CLSID workspaceSiteErrorContext = {

@@ -532,7 +532,6 @@ int RenderStats::aggregateChunkCount = 0;
 #pragma float_control(pop)
 
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
-#define NOMINMAX
 #include "RenderLib/RenderSceneNew2008.h"
 #include "OgreRbxNode/RbxSceneNode2008.h"
 #include "OgreRbx/RbxEntity2008.h"
@@ -553,7 +552,6 @@ namespace Ogre
 }
 
 // pointer ABI, passed to G3D::Array<GLight>::sort.
-bool __cdecl compareLights(const G3D::GLight& a, const G3D::GLight& b);
 
 bool __cdecl compareLights(const G3D::GLight& a, const G3D::GLight& b)
 {

@@ -11,8 +11,6 @@ namespace RBX
 	{
 		extern std::auto_ptr<LDraw2RobloxMapRoot> currentMap;
 		std::string resolveMapPath(const char*);
-		typedef char MapRootSize[sizeof(LDraw2RobloxMapRoot) == 0x7c ? 1 : -1];
-		typedef char ParserSize[sizeof(LDrawParser) == 0x20 ? 1 : -1];
 
 		LDrawParser::LDrawParser(const char* path) : fileName(path)
 		{
@@ -21,8 +19,6 @@ namespace RBX
 		}
 
 		LDrawParser::~LDrawParser() {}
-
-		typedef char LDrawPartSize[sizeof(LDrawCommand) == 0x90 ? 1 : -1];
 
 		// Reads the LDraw file and writes the whole Lua script.
 		void LDrawParser::parse(std::ostream& out)

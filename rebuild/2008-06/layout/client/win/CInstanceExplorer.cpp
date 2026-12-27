@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 
-#undef NOMINMAX
 #include "CSettingsExplorer.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/GlobalSettings.h"

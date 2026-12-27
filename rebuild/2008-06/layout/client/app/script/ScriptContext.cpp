@@ -8,7 +8,6 @@
 #include "util/Sound.h"
 #include "reflection/Metadata.h"
 #include "v8datamodel/DebugSettings.h"
-#include "reflection/reflection.inl"
 #include "lobject.h"
 #include "LuaBridge2008/LuaArguments2008.h"
 #include "AppUnit4BC_2008/AssociationTimeStamp.h"
@@ -17,7 +16,6 @@
 
 namespace RBX
 {
-	extern char sScriptContext[];
 	char sScriptContext[] = "ScriptContext";
 
 	XmlElement* ScriptContext::write()
@@ -547,10 +545,6 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::ScriptContext>,
 // 008346a8 (runtime_error(const string&) 00409d50, _CxxThrowException with 008d1bc8). INFERRED: the name onHook.
 #endif
 
-typedef boost::shared_ptr<RBX::RunService> SA;
-typedef boost::shared_ptr<RBX::DataModel> SB;
-typedef void (*Fn)(SA, SB, int, int);
-
 namespace RBX
 {
 	template<>
@@ -559,11 +553,6 @@ namespace RBX
 	        Properties>()
 	{
 		return boost::shared_ptr<Reflection::Metadata::Properties>(new Reflection::Metadata::Properties(), Deleter());
-	}
-
-	namespace Lua
-	{
-		const char* safe_lua_tostring(lua_State* thread, int index);
 	}
 
 	// Lua loadfile(): administrator only; compiles a content file and returns it or nil and an error.
@@ -1336,11 +1325,6 @@ void ScriptContext::executeInNewThread(Security::Identities identity, const char
 	}
 
 	resume(newThread, pushArguments, readResults);
-}
-
-namespace RBX
-{
-	void readReturnValues(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count);
 }
 
 // Calls a Lua function with a value collection and returns its results.

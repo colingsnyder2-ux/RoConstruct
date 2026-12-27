@@ -4,7 +4,6 @@
 #define RBX_PROFILING_MARK_NOINLINE // 2008 calls Mark::Mark 005c3f80 / ~Mark 005c42d0 out of line here
 #include "ProfiledRakPeer.h"
 #include "util/Profiling.h"
-#include <boost/thread/detail/config.hpp>
 #include <boost/thread/tss.hpp>
 
 bool ProfiledRakPeer::RunUpdateCycle()

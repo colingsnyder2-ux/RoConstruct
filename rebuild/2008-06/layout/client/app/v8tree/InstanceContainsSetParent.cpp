@@ -2,14 +2,7 @@
 // Ancestry test and reparenting for Instance.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define ROC_CHILDADDED_IMPLICIT_COPY
-#include <algorithm>
 #include "v8tree/InstanceEvents.h"
-#include "reflection/signal.h"
-
-namespace G3D
-{
-	std::string __cdecl format(const char*, ...);
-}
 
 namespace RBX
 {

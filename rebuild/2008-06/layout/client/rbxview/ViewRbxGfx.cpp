@@ -1,9 +1,7 @@
 // ViewRbxGfx.cpp
 // The 3D view of a data model: scene, materials, skybox, lighting and part and decal chunks.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#undef OGRE_NONCLIENT_BUILD
 #include "OgreRbx/OgreException2008.h"
-#define NOMINMAX
 #include <winsock2.h>
 #include "RenderLib/ViewNew2008.h"
 #include "RenderLib/RenderSceneNew2008.h"
@@ -11,8 +9,6 @@
 #include "v8datamodel/Lighting2008.h"
 #include "OgreRbx/VisualEngine2008.h"
 #include "OgreRbx/RbxSceneManager2008.h"
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/Sky.h"
 #include <OgreMaterialManager.h>
@@ -40,7 +36,6 @@ namespace RBX
 	}
 } // 0055d0b0 / 0055c4c0 (LDrawPath.cpp)
 
-using namespace RBX;
 static const char* const imageExtensions[] = {"JPG", "BMP", "TGA", "PCX", "ICO", "PNG", "PPM", "PPM"};
 static const char materialTemplate[] =
     "material %s\n{\n\ttechnique\n\t{\n\t\tpass\n\t\t{\n\t\t\tlighting off\n\t\t\tdepth_write off\n\t\t\ttexture_unit\n\t\t\t{\n\t\t\t\tcubic_texture %s %s %s %s %s %s separateUV\n\t\t\t\ttex_address_mode clamp\n\t\t\t}\n\t\t}\n\t}\n}\n";
@@ -180,16 +175,7 @@ namespace RBX
 				}
 			}
 		}
-	}
-}
 
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
-
-namespace RBX
-{
-	namespace ViewNew
-	{
 		// Sets up the scene, textures, materials and lighting listeners.
 		ViewRbxGfx::ViewRbxGfx(boost::shared_ptr<DataModel> dm) : ViewBase(dm), skyValid(false)
 		{
@@ -319,8 +305,6 @@ namespace RBX
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx, boost::shared_ptr<RBX::Instance> >,
     boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > >
     F;
-
-extern "C" void flushCache_004e5670(void);
 
 #pragma float_control(pop)
 

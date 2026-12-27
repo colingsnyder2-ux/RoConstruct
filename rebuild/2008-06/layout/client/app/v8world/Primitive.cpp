@@ -416,8 +416,6 @@ namespace RBX
 
 // v8world/Contact2008.h / Joints2008.h (Edge on IPipelined2008.h) for the rbx_static_casts below, and Constants from
 
-	void newTouch(Primitive* touch, Primitive* touchOther);
-
 	// and 0064a95a. It sits right before the Primitive-unit statics from 0097abc4.
 	bool Primitive::disableSleep = false;
 
@@ -494,7 +492,6 @@ namespace RBX
 		return extents;
 	}
 
-	#pragma auto_inline(off)
 	// Returns cached loose bounds, recomputed when the body has moved.
 	const Extents& Primitive::getFastFuzzyExtents() const
 		{
@@ -528,7 +525,6 @@ namespace RBX
 		newTouch(p1, p0);
 	}
 
-	#pragma auto_inline(on)
 	// Sets the surface controller, using a null controller for none.
 	void Primitive::setController(Controller* _controller)
 		{

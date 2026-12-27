@@ -1,12 +1,7 @@
 // Part.cpp
 // Render chunks for parts, decals and textures that rebuild as their instances change.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#undef OGRE_NONCLIENT_BUILD
 #define CHUNK_HEADER_INLINES_SORT_VALUE
-#define NOMINMAX
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
-#define NATIVE_HUMANOID2008_DONOR_CONNECTOR
 
 // The file-mesh-provider NativeContentProvider.h copy wraps ContentRequest in the RBX_CONTENT_REQUEST_DEFINED guard that
 // util/ContentProvider.h also uses, so whichever header comes first defines it once (no per-source workaround).
@@ -21,21 +16,10 @@
 #include "v8datamodel/Workspace.h"
 
 // INFERRED: helper/global names; target calls 00551920 / 005ef840 and global 00972878. 00551730 is RenderBase::createMaterial.
-namespace RBX
-{
-	namespace RenderBase
-	{
-		MaterialBase* createMaterial();
-	}
-}
 
 extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
 extern std::string migrateAtlas(std::string, const RBX::Name&, bool, float);
-// 009326f8 (not 00826fd4): the writable .data float the three clothing setFloatProperty calls load (offsets 1273 /
-// 1614 / 1908 of this body); data-initialized to 1.0f and halved by CRobloxWnd::createRenderer 0045d4c0 on low video
-// memory. Declared exactly as CRobloxWndWindow.cpp declares it (INFERRED placeholder name, no unit defines it yet);
-// the earlier extern const decalTextureScale had no definition, and 2.0f literals / a defined const fail the
-// referenced-data check.
+// INFERRED name: float 009326f8 scaling clothing textures, halved by createRenderer on low video memory.
 extern "C" float g_009326f8;
 // INFERRED name: empty-material RCP, .bss 00972878.
 G3D::ReferenceCountedPointer<RBX::RenderBase::MaterialBase> emptyPartMaterial;
@@ -320,13 +304,7 @@ namespace RBX
 			invalidateMaterial();
 		}
 	}
-}
 
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
-
-namespace RBX
-{
 	// Calls the function on a snapshot of the instance's children.
 	// 004e7ed0 (instance for boost::bind(&PartChunk::onChildAdded, this, _1), called by the PartChunk ctor 004eaae0).
 	// INFERRED: body of the template the profile v8tree/Instance.h only declares; the shape follows that header's visitDescendents (read the copy-on-write children, end before begin) without the recursion.
@@ -518,19 +496,10 @@ namespace RBX
 				invalidateMaterial();
 			}
 		}
-	}
-}
 
 // unit). This conversion copy is kept out of the build and reported for retirement; the Ogre include path above
 // (as ViewNewPartChunk.cpp uses) fixes the C1083 OgreMaterial.h failure of RenderLib/Material2008.h.
 
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
-
-namespace RBX
-{
-	namespace ViewNew
-	{
 		// Drops the special shape mesh when that child is removed.
 		void PartChunk::onChildRemoved(boost::shared_ptr<Instance> child)
 		{
@@ -546,11 +515,7 @@ namespace RBX
 	}
 }
 
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
 // INFERRED: inline accessors from 004f0390 and 004f0605; Mesh member access from 004f0511.
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
 #include "ViewNew/SphereMesh.h"
 #include "ViewNew/PBBMesh.h"
 #include "ViewNew/CylinderMesh.h"

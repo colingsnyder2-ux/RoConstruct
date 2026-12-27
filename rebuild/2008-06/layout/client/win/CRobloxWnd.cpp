@@ -99,7 +99,6 @@ void CRobloxWnd::windowCommand()
 namespace RBX
 {
 	extern ContentProvider* guiContentProvider; // 00974d74
-	class ContentProvider;
 }
 
 // Builds the game GUI once the renderer and data model are both available.
@@ -1078,8 +1077,6 @@ namespace RBX
 {
 	void setCharacterRenderImportance(Instance*);
 } // 0045c600
-
-std::string getFolderPath(int); // 0045af20 (INFERRED name; AutoRecover_0045af20.cpp)
 
 // Renders a frame with the Ogre path and saves a screenshot on Ctrl+G.
 void CRobloxWnd::doRender(int)

@@ -1,10 +1,6 @@
 // CrashReporter.cpp
 // Crash reporter: handles unhandled exceptions and writes crash dumps.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-//  - PreventSetUnhandledExceptionFilter 0049e4a0 (CrashReporter unit): the standard "patch SetUnhandledExceptionFilter with a
-//    jmp to a dummy" hook: LoadLibrary("kernel32.dll"), GetProcAddress("SetUnhandledExceptionFilter"), then write
-//    E9 <rel32 to the dummy> over its entry with WriteProcessMemory(GetCurrentProcess()). The exe's dummy target 005f2310 is a
-//    folded `xor eax,eax; ret 4`.
 // INFERRED: the dummy filter follows the disassembly; no original source.
 #include "Network/CrashReporter.h"
 
@@ -107,14 +103,10 @@ LONG WINAPI CrashExceptionFilter(_EXCEPTION_POINTERS* ExceptionInfo)
 	return CrashReporter::singleton->ProcessException(ExceptionInfo);
 }
 
-#pragma auto_inline(off)
-
 void CrashReporter::Start()
 {
 	SetUnhandledExceptionFilter(CrashExceptionFilter);
 	PreventSetUnhandledExceptionFilter();
 }
-
-#pragma auto_inline(on)
 
 CrashReporter* CrashReporter::singleton = 0;

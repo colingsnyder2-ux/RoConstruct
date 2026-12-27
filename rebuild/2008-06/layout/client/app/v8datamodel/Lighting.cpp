@@ -6,7 +6,6 @@
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/Sky.h"
 #include "util/RunStateOwner.h"
-#include "reflection/reflection.inl"
 
 namespace RBX
 {
@@ -302,5 +301,3 @@ namespace RBX
 		return boost::posix_time::to_simple_string(timeOfDay);
 	}
 }
-
-typedef RBX::Reflection::SignalDescImpl<1, void(bool)>::GenericSlotAdapter F;

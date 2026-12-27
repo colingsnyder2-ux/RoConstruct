@@ -17,11 +17,6 @@
 #include "v8datamodel/Lighting2008.h"
 #include "util/Name.h"
 
-namespace boost
-{
-	class mutex;
-}
-
 boost::mutex& moo2();
 
 // intentionally outside of the RBX namespace

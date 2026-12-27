@@ -4,7 +4,6 @@
 #include "util/FileSystem.h"
 #include "metadata-load/v8xml/SerializerV2.h"
 #include <fstream>
-#include "reflection/reflection.inl"
 #include "CRenderSettings.h"
 
 namespace RBX

@@ -74,8 +74,6 @@ void CWorkspace::FinalRelease()
 	cleanup();
 }
 
-typedef boost::detail::tss_adapter<ThreadLogManager> F;
-
 // INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
 
 void CWorkspace::onEvent(const RBX::Workspace*, RBX::DrawChanged)
@@ -208,8 +206,6 @@ void CWorkspace::load(std::istream& stream)
 	serializer.load(stream, dataModel.get());
 	(dataModel ? dataModel->getWorkspace() : NULL)->joinAllHack();
 }
-
-typedef HRESULT(WINAPI* WorkspaceFactory)(ATL::CComObject<CWorkspace>**);
 
 HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnknown*)
 {
@@ -383,10 +379,6 @@ HRESULT __stdcall CWorkspace::ExecUrlScript(BSTR url, VARIANT a, VARIANT b, VARI
         return reportWorkspaceSiteError(workspaceSiteErrorContext, "Unexpected exception", 0);
     }
 }
-
-CString applicationBaseUrl();
-
-extern SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection*);
 
 HRESULT CWorkspace::execScript(const char* script, VARIANT a, VARIANT b, VARIANT c, VARIANT d, SAFEARRAY** result) {
     HRESULT hr = checkSite();

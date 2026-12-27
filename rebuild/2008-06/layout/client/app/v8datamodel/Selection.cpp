@@ -5,8 +5,6 @@
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/BrickColor.h"
 #include "v8datamodel/ModelInstance.h"
-#include "reflection/reflection.inl"
-#include "reflection/type.inl"
 
 namespace RBX
 {

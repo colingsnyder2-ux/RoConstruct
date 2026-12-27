@@ -10,9 +10,7 @@
 #include "script/ScriptContext.h"
 #include "util/MeshIdType.h"
 #include <atlsafe.h>
-#include "reflection/reflection.inl"
 #include "reflection/signal.inl"
-#include "reflection/type.inl"
 
 namespace RBX
 {

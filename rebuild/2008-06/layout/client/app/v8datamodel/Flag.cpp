@@ -7,7 +7,6 @@
 #include "v8datamodel/TimerService.h"
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
-#include "reflection/reflection.inl"
 
 namespace RBX
 {

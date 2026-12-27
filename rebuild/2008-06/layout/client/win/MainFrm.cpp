@@ -22,7 +22,6 @@
 #include "CRobloxApp.h"
 #include "CRobloxReportSubViews.h"
 #include "AppLeaves2008/RBXImage2008.h"
-#include <XTToolkitPro.h>
 #include <G3D/GImage.h>
 #include "v8tree/Verb.h"
 #include "v8datamodel/HistoryRecord.h"
@@ -897,13 +896,8 @@ CPatchedControlComboBox::CPatchedControlComboBox(void) : CXTPControlComboBox(NUL
 
 // Interface subset of native G3D/GImage.h and Color4uint8.h (as the unit roc_espeon_nativepngrowsource). Layout and ctor verified by 005105b0.
 
-#undef FreeResource
-extern "C" __declspec(dllimport) BOOL WINAPI FreeResource(HGLOBAL);
 static __declspec(noinline) bool loadIcon(
     CXTPImageManager* imageManager, UINT id, const char* name, XTPImageState state);
-static __declspec(noinline) void SetIcon(CXTPImageManager* imageManager, UINT id, LPCSTR name, int size);
-void InitializeIcons(CXTPImageManager* imageManager);
-void InitializeAllIcons(CXTPImageManager* imageManager);
 
 // 0042f0a0 (body shape follows the PNG row source, with RBXImage in place of ATL::CImage)
 static __declspec(noinline) bool loadIcon(CXTPImageManager* manager, UINT id, const char* name, XTPImageState state)

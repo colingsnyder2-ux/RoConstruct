@@ -84,8 +84,6 @@ static CString copyDocument(CRobloxDoc* doc, const char* suffix)
 	return result;
 }
 
-void AFXAPI AfxGetModuleShortFileName(HINSTANCE, CString&);
-
 // Starts another copy of the program on a file with extra arguments.
 static __declspec(noinline) void launch(const char* first, const char* second)
 {
@@ -821,7 +819,6 @@ BOOL CRobloxDoc::SaveModified()
 }
 
 // Original 004060d0 returns the application-owned base URL CString.
-CString applicationBaseUrl();
 
 CPublishAsPlaceDialog::CPublishAsPlaceDialog(IDispatch* dispatch, CWnd* parent)
     : CSaveToRobloxDialog(dispatch, applicationBaseUrl() + "/IDE/Upload.aspx", parent)

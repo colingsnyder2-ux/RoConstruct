@@ -1,7 +1,6 @@
 // FileMesh.cpp
 // Loads a mesh asset file into a renderable mesh.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NOMINMAX
 #include "ViewNew/FileMesh.h"
 
 namespace RBX

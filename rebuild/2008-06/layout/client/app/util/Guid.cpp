@@ -96,12 +96,7 @@ namespace RBX
 			return r == 1;
 		}
 	}
-}
 
-#define _CRT_SECURE_NO_DEPRECATE
-
-namespace RBX
-{
 	std::string Guid::readableString(int scopeLength) const
 	{
 		return this->data.readableString(4);
@@ -169,8 +164,6 @@ namespace RBX
 		return buf;
 	}
 }
-
-extern const RBX::Name* localScope;
 
 // Declares a freshly generated GUID as the local scope name.
 void initLocalScope()

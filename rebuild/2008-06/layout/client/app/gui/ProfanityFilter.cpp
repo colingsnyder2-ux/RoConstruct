@@ -86,6 +86,4 @@ static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, int(), 0> f_getClien
 RBX::Reflection::SignalDesc<RBX::Network::Server, void(std::string, boost::shared_ptr<RBX::Instance>)> RBX::Network::
     Server::event_IncommingConnection("IncommingConnection", "peer", "replicator");
 
-#pragma intrinsic(_InterlockedDecrement)
-
 // INFERRED: Replicator base destructor (RBX::Network::Replicator::~Replicator at 0x4b96b0)

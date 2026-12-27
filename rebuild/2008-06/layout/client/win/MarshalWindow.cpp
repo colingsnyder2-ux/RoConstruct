@@ -53,8 +53,6 @@ namespace RBX
 
 // util/MarshaledListener.h has a stray '}', so the two declarations are repeated here.
 
-	CMarshalWindow* __cdecl acquireMarshalWindow();
-	void __cdecl releaseMarshalWindow(CMarshalWindow*);
 	extern std::map<DWORD, CMarshalWindow*> marshalWindows;
 	extern ATL::CCriticalSection marshalRegistryLock;
 

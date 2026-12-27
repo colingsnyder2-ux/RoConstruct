@@ -159,8 +159,6 @@ namespace RBX
 		return G3D::Vector3(x, y, z);
 	}
 
-	void recordCameraHistory(const char*, const Instance*);
-
 	char sPartDragTool[] = "PartDragTool";
 
 	template<>
@@ -228,8 +226,6 @@ namespace RBX
 		return kmsForce * 20.0f;
 	}
 
-	void recordCameraHistory(const char*, const Instance*);
-
 	// Starts dragging the part on first real movement, then updates it.
 	void PartDragTool::onMouseDelta(const UIEvent& uiEvent)
 	{
@@ -284,8 +280,6 @@ namespace RBX
 		static G3D::Vector3 value(-1000.0f, 0.0f, -1000.0f);
 		return value;
 	}
-
-	void recordCameraHistory(const char*, const Instance*);
 
 	// Finishes a drag with a final snap, or places the decal if one is being dragged.
 	MouseCommand* PartDragTool::onMouseUp(const UIEvent& uiEvent)

@@ -148,8 +148,6 @@ void SerializerV2::load(std::istream& stream, RBX::DataModel* dataModel)
 	loadXML(stream, dataModel);
 }
 
-void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap);
-
 // Replaces instance handles throughout the XML subtree using the map.
 void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap)
 {

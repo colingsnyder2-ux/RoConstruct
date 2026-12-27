@@ -6,7 +6,6 @@
 #include "v8datamodel/Mouse.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Backpack.h"
-#include "reflection/reflection.inl"
 #include "v8datamodel/PartInstance.h"
 #include "Network/Players.h"
 #include "StandardVerbs.h"
@@ -16,16 +15,12 @@
 
 namespace RBX
 {
-	extern const char sLegacyHopperService[];
 	const char sLegacyHopperService[] = "Hopper";
 
-	extern const char sStarterPackService[];
 	const char sStarterPackService[] = "StarterPack";
 
-	extern const char sHopperBin[];
 	const char sHopperBin[] = "HopperBin";
 
-	extern const char sBackpackItem[];
 	const char sBackpackItem[] = "BackpackItem";
 
 	extern Reflection::SignalDesc<HopperBin, void(boost::shared_ptr<Instance>)> desc_Selected;

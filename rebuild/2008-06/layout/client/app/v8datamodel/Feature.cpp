@@ -2,25 +2,16 @@
 // Surface features placed on part faces: holes and motor features, and the velocity motor.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Feature.h"
-#include "v8datamodel/PartInstance.h"
 
 #define NATIVE_MOTOR_JOINT_DONOR_BASE
 #include "v8world/Joints2008.h"
-#include "reflection/enumconverter.h"
 #include "AppDraw/Draw.h"
 #include "AppDraw/DrawAdorn.h"
-#include <boost/bind.hpp>
 #include "v8datamodel/Workspace.h" // Workspace::getWorldIfInWorkspace 005a3390 (onAncestorChanged 0060a0f0)
-#include "util/NormalId.h"         // objectToUvw / uvwToObject / intToNormalId / normalIdToMatrix3
-#include "util/Math.h"             // Math::vector3Abs 005de630, Math::sign
-#include <boost/thread/once.hpp>
-#include "v8tree/Service.h"
 #include "v8datamodel/ChangeHistoryService.h"
-#include "util/RunStateOwner.h"
 #include "util/Sound.h"
 #include "v8datamodel/Visit.h"
 #include "v8datamodel/GameSettings.h"
-#include "reflection/reflection.inl"
 #include "reflection/Metadata.h"
 
 namespace RBX

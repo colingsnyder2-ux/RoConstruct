@@ -8,7 +8,6 @@
 
 namespace RBX
 {
-	class Primitive;
 	struct Edge;
 	struct World;
 	struct Kernel;

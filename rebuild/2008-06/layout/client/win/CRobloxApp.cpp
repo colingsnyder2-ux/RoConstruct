@@ -153,13 +153,9 @@ template class IObjectSafetyRobloxImpl<CWorkspace, INTERFACESAFE_FOR_UNTRUSTED_C
 #include "CBrowserDocManager.h"
 #include "util/Http.h"
 #include "AppLeaves2008/EventHandler2008.h"
-#include "AppLeaves2008/DHTMLWindowService2008.h"
 #include "AppLeaves2008/DHTMLWindow2008.h"
-#include <direct.h>
-#include "CBrowserDoc.h"
 #include "CBrowserFrameWnd.h"
 #include "CBrowserView.h"
-#include <boost/thread/once.hpp>
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/Backpack.h"
 #include "v8datamodel/BodyColors.h"
@@ -174,7 +170,6 @@ template class IObjectSafetyRobloxImpl<CWorkspace, INTERFACESAFE_FOR_UNTRUSTED_C
 #include "v8datamodel/Message.h"
 #include "humanoid/Humanoid2008.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
-#include "v8datamodel/Selection.h"
 #include "v8datamodel/Seat.h"
 #include "v8datamodel/Sparkles.h"
 #include "v8datamodel/Visit.h"
@@ -621,8 +616,6 @@ CRobloxDoc* PlayApp::getPlay()
 	return static_cast<CRobloxDoc*>(static_cast<CIDEDocManager*>(m_pDocManager)->playTemplate->getPlayDocument());
 }
 
-#undef _RELEASEASSERT // the property walk below builds each Property without RBXASSERT(isMemberOf)
-
 template<>
 inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator& RBX::Reflection::
     MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator::operator++()
@@ -677,8 +670,6 @@ void nativeInitializeCallbacks()
 	{
 	}
 }
-
-extern CRobloxApp theApp;
 
 CFrameWnd* CRbxDocTemplate::CreateNewFrame(CDocument* document, CFrameWnd* other)
 {
@@ -759,10 +750,8 @@ NativeClassRegistration::NativeClassRegistration()
 	registerValueClasses();
 }
 
-#include "CRobloxDHtmlDialog.h"
 #include <exdispid.h>
 #include "CRobloxControlColorSelector.h"
-#include <atlbase.h>
 #include "ErrorUploaderState.h"
 #include "CScriptEditor.h"
 #include "CChildFrame.h"

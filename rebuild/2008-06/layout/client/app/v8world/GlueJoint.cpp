@@ -2,7 +2,6 @@
 // Glue joint physics: holds two faces together at four points.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
-#undef _RELEASEASSERT
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8world/Primitive2008.h"
 #include "v8world/Joints2008.h"

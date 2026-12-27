@@ -1,25 +1,16 @@
 // Boost.cpp
 // Boost threads: thread start, join, sleep and yield, thread groups and thread naming.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <windows.h>
-#include <boost/thread/once.hpp>
 #include <boost/thread/tss.hpp>
-#include "util/standardout.h"
-#include <boost/bind.hpp>
 #include <boost/iostreams/copy.hpp>
-#include <boost/thread/mutex.hpp>
-#include <string>
 #include "script/ScriptContext.h"
 #include "v8datamodel/Selection.h"
 #include "CRenderSettings.h"
 #include "CRobloxView.h"
 #include "v8datamodel/Clothing.h"
-#include "util/Object.inl"
 #include "v8datamodel/Value.h"
 #include "reflection/Metadata.h"
 #include "v8datamodel/ModelInstance.h"
-#include <mbctype.h>
-#include <ddraw.h>
 #include "timeconv.inl"
 
 namespace RBX
@@ -84,7 +75,6 @@ typedef boost::_bi::bind_t<void, void(__cdecl*)(const boost::function0<void>&, R
     PrintExceptionBind;
 
 // function0<void>::function0<PrintExceptionBind> (INFERRED explicit instantiation).
-#pragma inline_depth(0)
 
 // 00577970 boost::bind(&StandardOut::print_exception, function0<void>, MessageType, bool), called with 005696f0.
 
@@ -94,10 +84,7 @@ typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string, std::
     boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > >
     StringPairBind;
 
-#pragma inline_depth()
-
 // INFERRED: layout from the disassembly. +0 callback, +8 payload, +0x28 std::string, +0x48 int.
-struct fn_00596400_Node;
 typedef void(__cdecl* fn_00596400_Callback)(void* payload, std::string name, int value);
 
 struct fn_00596400_Node

@@ -1,10 +1,7 @@
 // CharacterAppearance.cpp
 // Character appearance items such as body colours, skin and clothing applied to humanoids.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <map>
 #include "v8datamodel/BrickColor.h"
-#include "G3D/Color4.h"
-#include <boost/thread/recursive_mutex.hpp>
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
@@ -12,7 +9,6 @@
 #include "v8datamodel/ModelInstance.h" // complete type for the askSetParent dynamic_cast
 #include "v8datamodel/Decal.h" // native Decal (ShirtGraphic::apply 005d4240, findFirstChildOfType<Decal> 005d41a0)
 #include "v8datamodel/BodyColors.h"
-#include "reflection/reflection.inl"
 
 namespace RBX
 {

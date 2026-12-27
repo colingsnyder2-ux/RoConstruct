@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/Players.h"
 #include "util/Region2.h"
-#include <boost/bind.hpp>
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
@@ -518,12 +517,7 @@ namespace RBX
 				peer->Send(&bitStream, HIGH_PRIORITY, RELIABLE, 2, UNASSIGNED_SYSTEM_ADDRESS, true);
 			}
 		}
-	}
 
-	extern template boost::shared_ptr<Network::Players> Creatable<Instance>::create<Network::Players>();
-
-	namespace Network
-	{
 		// Appends a player's simulation region to the region list.
 		void Players::addClientRegion(boost::shared_ptr<Instance> child, Region2& region)
 		{

@@ -8,11 +8,9 @@
 #include "v8datamodel/Explosion.h"
 #include "v8datamodel/FlagStand.h"
 #include "v8datamodel/FlagStandService.h"
-#include "reflection/reflection.inl"
 
 namespace RBX
 {
-	extern char sVisit[];
 	char sVisit[] = "Visit";
 }
 

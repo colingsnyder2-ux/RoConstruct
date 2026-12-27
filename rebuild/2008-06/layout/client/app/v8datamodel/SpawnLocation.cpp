@@ -8,7 +8,6 @@
 #include "v8datamodel/DebrisService.h"
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
-#include "reflection/reflection.inl"
 
 namespace RBX
 {

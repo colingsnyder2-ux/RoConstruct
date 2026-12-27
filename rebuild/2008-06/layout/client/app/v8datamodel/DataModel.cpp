@@ -460,8 +460,6 @@ typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string, std::
 
 #include "v8datamodel/UserController.h"
 
-using namespace RBX;
-
 #include "v8datamodel/Lighting2008.h"
 #include "script/ScriptContext.h"
 #include "v8datamodel/Teams.h"

@@ -345,7 +345,6 @@ namespace RBX
 	    int fromLevel, int toLevel, const std::pair<Vector3int32, Vector3int32>& source);
 
 	// (009625a8) the level grows (with an early stop through 005e5f00 / gridSize 009625ac). INFERRED: placeholder name
-	void __cdecl sub_00659b60(int& level, Primitive* p, const Extents& extents, Vector3int32& min, Vector3int32& max);
 }
 
 bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b);

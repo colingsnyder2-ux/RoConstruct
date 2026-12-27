@@ -5,7 +5,6 @@
 #include "v8datamodel/PartInstance.h"
 #include "AppDraw/Draw.h"
 #include "v8datamodel/Workspace.h"
-#include "reflection/reflection.inl"
 
 namespace RBX
 {
@@ -28,7 +27,6 @@ static void renderPart(boost::shared_ptr<Instance> instance, Adorn* adorn, int c
 {
 	if (PartInstance* part = dynamic_cast<PartInstance*>(instance.get()))
 	{
-		// fld [part+0x328], the part-embedded PartInstance alphaModifier (the native-flags line now selects
 		if (part->getAlphaModifier() != 0.0f)
 		{
 			float a = (cycle < 15 ? cycle : 30 - cycle) * (1.0f / 15.0f);

@@ -2,9 +2,7 @@
 // Writes all global settings and their values to the log.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AuthoringSettings.h"
-#include "v8datamodel/GlobalSettings.inl"
 #include "util/Log.h"
-#include "reflection/reflection.inl"
 
 namespace RBX
 {

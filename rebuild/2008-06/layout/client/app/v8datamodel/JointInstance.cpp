@@ -1,10 +1,8 @@
 // JointInstance.cpp
 // Joint instances such as welds, snaps and motors that wrap physics joints.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#undef _RELEASEASSERT
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Workspace.h"
-#include "util/Object.inl"
 
 namespace RBX
 {
@@ -20,16 +18,12 @@ const float toleranceScale = 0.03490658504f; // 0083f6d4, 2 degrees in radians
 
 namespace RBX
 {
-	extern const char sJointInstance[];
 	const char sJointInstance[] = "JointInstance";
 
-	extern const char sMotor[];
 	const char sMotor[] = "Motor";
 
-	extern const char sRotateV[];
 	const char sRotateV[] = "RotateV";
 
-	extern const char sGlue[];
 	const char sGlue[] = "Glue";
 
 	// reads PartInstance::showSpanningTree.
@@ -128,7 +122,6 @@ namespace RBX
 		}
 	}
 
-	// Built with the 2008 StageType values of the opt-in kernel-stages IStage (native-flags): the original
 	void JointInstance::onAncestorChanged(const AncestorChanged& event)
 	{
 		Instance::onAncestorChanged(event);

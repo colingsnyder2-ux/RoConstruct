@@ -5,7 +5,6 @@
 #include "util/Sound.h"
 #include "util/TextureId.h"
 #include "util/MeshId.h"
-#include "reflection/type.inl"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
 #include "AppLeaves2008/DHTMLWindow2008.h"
 

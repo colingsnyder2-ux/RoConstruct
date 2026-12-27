@@ -2,9 +2,7 @@
 // Workspace: world stepping, camera, mouse commands, input, 3D adornments, COM errors and stats.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
-#undef _RELEASEASSERT
 #include "v8datamodel/Workspace.h"
-#include "v8datamodel/DataModel.h"
 #include "StandardVerbs.h"
 #include "tool/ModelTools.h"
 #include "v8world/SleepStage.h"
@@ -26,7 +24,6 @@
 #include "humanoid/Humanoid2008.h"
 #include "v8xml/SerializerV2.h"
 #include "tool/DecalTool.h"
-#include "v8datamodel/PhysicsService.h"
 #include "v8datamodel/JointsService.h"
 
 namespace RBX
@@ -52,11 +49,7 @@ namespace RBX
 			raisePropertyChanged(currentCameraProxyProp);
 		}
 	}
-}
 
-#undef _RELEASEASSERT
-
-namespace RBX {
 #define RBX_SURFACE_NAME(T) \
 template<> const Name& Named<SurfaceTool, s##T>::getName() const { return NativeToolName<T>::get(); }
 	RBX_SURFACE_NAME(GlueTool)
@@ -67,7 +60,6 @@ template<> const Name& Named<SurfaceTool, s##T>::getName() const { return Native
 	RBX_SURFACE_NAME(RightMotorTool)
 	RBX_SURFACE_NAME(LeftMotorTool)
 	RBX_SURFACE_NAME(OscillateMotorTool)
-#undef RBX_SURFACE_NAME
 
 	boost::shared_ptr<ModelInstance> Workspace::group(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
 	                                                   std::vector<boost::shared_ptr<Instance> >::const_iterator last) {
@@ -88,10 +80,6 @@ template<> const Name& Named<SurfaceTool, s##T>::getName() const { return Native
 	            selection->addToSelection(child);
 	    }
 	}
-
-namespace Profiling {
-		class CodeProfiler;
-}
 }
 
 // Sets the hardware cursor to the one wanted by the current mouse command.
@@ -656,7 +644,6 @@ namespace RBX
 	}
 
 	// (external linkage there); declared here only, the 2008 insertContent below calls it out of line.
-	void append(const boost::shared_ptr<Instance>& item, std::vector<boost::shared_ptr<Instance> >* values);
 
 	// Inserts a model by content id and returns the list of inserted instances.
 	boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > Workspace::insertContent(ContentId contentId)
