@@ -1,6 +1,9 @@
 """precheck.py OPS.json: seconds instead of a gate. Compiles the batch's texts and reports what the link would trip over:
 missing = a name only a removed or rewritten unit defined, which a remaining unit still uses;
-winner  = an inline whose linked copy lived in a removed or rewritten unit and whose next copy has another body."""
+winner  = an inline whose linked copy lived in a removed or rewritten unit and whose next copy has another body that is not exact;
+dup     = a plain (non-COMDAT) definition that another unit also defines;
+vtable  = a vtable whose next copy points at other functions;
+inexact = a function that was exact against the shipped client and no longer is."""
 import json, re, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -36,15 +39,53 @@ def main(p):
         if (b := re.search(r'(?:fn|func|sub|g)_[0-9a-f]{8}', n)):
             for p, x in libs.items():
                 if re.search(b[0] + r'\b', x): print('missing', n[:150], '<- library', p.name); bad += 1
+    import exact; lk = {norm(k): v[0] for k, v in exact.LINKED.items()}; fold.copies(''); pos = fold.COP[3]
+    for o in ops:
+        if o.get('before'): pos[fold.on(o['into'])] = pos[o['before']] - .5
+    byobj = {fold.on(f): m for f, m in rest.items()}; lib = {}      # library units are linked beside the client's and can supply the winning copy
+    for q in fold.OBJ.glob('libraries_*.obj'):
+        if q.name in pos:
+            for n, v in fold.ofuncs(q.name[:-4])[0].items(): lib.setdefault(norm(n), []).append((pos[q.name], q.name, v[0]))
+    def coff(g):
+        g = fold.on(g) if '/' in g else g
+        if g not in byobj: byobj[g] = fold.Coff(fold.OBJ / g)
+        return byobj[g]
+    def ok(g, n): m = coff(g); r = next((x for x in m.funcs() if norm(x) == n), None); return r and n in lk and not exact.diff(m, r, int(lk[n], 16))
     got = {}
     for f, m in new.items():
         for n, v in m.funcs().items(): got.setdefault(norm(n), {})[fold.on(f)] = v[0]
-    fold.copies(''); pos = fold.COP[3]
     for n in {norm(x) for g in gone if (fold.OBJ / g).exists() for x in fold.Coff(fold.OBJ / g).defs}:
         c, o, h = fold.copies(n)
         if h is None or not c or o not in gone or n not in fold.LIVE: continue
-        left = [x for x in c if fold.on(x[1]) not in gone] + [(pos.get(g, 1 << 30), g, hh) for g, hh in got.get(n, {}).items()]
-        if left and min(left)[2] != h and min(left)[1] != o: print('winner', n[:120], ':', o, '->', min(left)[1]); bad += 1
+        left = [x for x in c if fold.on(x[1]) not in gone] + lib.get(n, []) + [(pos.get(g, 1 << 30), g, hh) for g, hh in got.get(n, {}).items()]
+        if left and min(left)[2] != h and min(left)[1] != o and not ok(min(left)[1], n): print('winner', n[:120], ':', o, '->', min(left)[1]); bad += 1
+    def table(m, n): k, v = m.defs[n]; return [(va, re.sub(r'^\?\?_[EG]', '??_', m.syms[si][0])) for va, si, ty in m.rel(k)]      # a vtable: the functions it points at
+    first = lambda d: min((pos.get(g, 1 << 30), g) for g in d)[1]; vo, vn = {}, {}
+    for g in ids:
+        if (fold.OBJ / g).exists():
+            m = fold.Coff(fold.OBJ / g)
+            for n in m.defs:
+                if n.startswith('??_7'): vo.setdefault(n, {})[g] = m
+    for f, m in rest.items():
+        for n in m.defs:
+            if n in vo: vn.setdefault(n, {})[fold.on(f)] = m
+    for n, d in vo.items():
+        w = first({**{g: 0 for g in vn.get(n, {})}, **d}) if n in vn else None      # who supplied it (as far as the batch can see) and who will
+        if w in d and (x := first(vn[n])) and table(d[w], n) != table(vn[n][x], n): print('vtable', n[:100], ':', w, '->', x, [t[1][:60] for t, u in zip(table(vn[n][x], n), table(d[w], n)) if t != u][:3]); bad += 1
+    plain = lambda m: {n for n, (k, v) in m.defs.items() if not m.secs[k][5] & 0x1000}
+    where = {}
+    for f, m in rest.items():
+        for n in m.defs: where.setdefault(n, []).append(f)
+    dup = {(n, x) for f, m in new.items() for n in plain(m) for x in where[n] if x != f} | {(n, f) for f, m in rest.items() if f not in new for n in plain(m) for x in where[n] if x in new}
+    for n, f in sorted(dup): print('dup', n[:150], 'also in', f[7:]); bad += 1
+    old = {fold.on(f): fold.Coff(fold.OBJ / fold.on(f)) for f in ids.values() if (fold.OBJ / fold.on(f)).exists()}
+    for f, m in new.items():
+        for n in m.funcs():
+            a, o = exact.LINKED.get(n, (None, ''))
+            if a is None or o not in old or n not in old[o].defs or n[0] in '$_': continue
+            if o != fold.on(f) and (n in rest.get(ids[o], new[f]).defs and ids[o] in rest): continue      # the untouched-order owner still defines it
+            if m.funcs()[n][0] == old[o].funcs()[n][0]: continue
+            if (d := exact.diff(m, n, int(a, 16))) and not exact.diff(old[o], n, int(a, 16)): print('inexact', len(d), a, n[:120], 'in', f[7:]); bad += 1
     print('precheck:', bad, 'problems'); return bad
 
 

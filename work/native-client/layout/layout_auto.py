@@ -54,6 +54,12 @@ def shadowed(op):
 
 
 def apply(op):
+    _apply(op)
+    if op.get('before'):      # link place that keeps the present copy of every shared inline (fold.differs)
+        o = LISTS[0].read_text().split(); me = op['into'].replace('/', '_') + '.obj'; o.remove(me); o.insert(o.index(op['before']), me); LISTS[0].write_text('\n'.join(o) + '\n')
+
+
+def _apply(op):
     if op['op'] == 'move':
         run(sys.executable, str(HERE / 'layout_move.py'), op['from'], op['to'])
     elif op['op'] == 'delete':
@@ -73,8 +79,6 @@ def apply(op):
         else: (L / op['into']).write_bytes(Path(op['text']).read_bytes())
     elif op['op'] == 'fold':
         t = Path(tempfile.mkdtemp()) / 'op.json'; t.write_text(json.dumps(op)); run(sys.executable, str(HERE / 'layout_fold.py'), str(t))
-        if op.get('before'):      # link place that keeps the present copy of every shared inline (fold.differs)
-            o = LISTS[0].read_text().split(); me = op['into'].replace('/', '_') + '.obj'; o.remove(me); o.insert(o.index(op['before']), me); LISTS[0].write_text('\n'.join(o) + '\n')
     else:
         for f in op['files']:
             p = fp(f)
@@ -187,6 +191,25 @@ def precompile(live, snap):
     return live
 
 
+def strong(rels):
+    """plain and no-duplicates function definitions of each unit's present object"""
+    import fold; r = {}
+    for x in rels:
+        q = fold.OBJ / on(x)
+        r[x] = {n for n, v in fold.Coff(q).funcs().items() if v[1] < 2} if (L / x).exists() and q.exists() else set()
+    return r
+
+
+def together(live, drop, was, now):
+    """drop plus every op that took a function from, or gave one to, an op in it: half a move is a duplicate or a missing symbol"""
+    out = {x: was[x] - now[x] for x in was}; into = {x: now[x] - was[x] for x in was}; todo = {x for op in drop for x in touched(op)}; seen = set()
+    while todo:
+        a = todo.pop(); seen.add(a)
+        for b in was:
+            if b not in seen and a in was and (out[a] & into[b] or into[a] & out[b]): todo |= {x for op in live if b in touched(op) for x in touched(op)} - seen
+    return [op for op in live if op in drop or set(touched(op)) & seen]
+
+
 def revert(live, drop, snap):
     # restore everything to the snapshot, then re-apply the surviving ops (lists stay consistent)
     for op in reversed(live):
@@ -296,6 +319,7 @@ def main():
     before = objhashes() if fast else None
     u0, d0 = undefs()
     miss0 = set().union(*u0.values()) - d0
+    units = {x for op in live for x in touched(op) if x.endswith('.cpp') and not x.startswith(('rebuild/', 'work/'))}; was = strong(units)
     for op in live:
         apply(op)
     if '--no-precompile' not in sys.argv:
@@ -322,7 +346,7 @@ def main():
             if '--no-push' not in sys.argv:
                 run('git', 'push', '-q', 'origin', 'refs/heads/layout/2008-06:refs/heads/layout/2008-06')
             print('AUTO done: %d/%d ops kept, objfast %s' % (len(live), len(ops), tag)); return
-    compiled = '--no-precompile' not in sys.argv
+    compiled = '--no-precompile' not in sys.argv; now = strong(units)
     for r in range(rounds):
         t = tag if r == 0 else '%s%c' % (tag, 'abcdefgh'[r])
         ok, v, line = gate(t, compiled=compiled and r == 0)
@@ -342,6 +366,7 @@ def main():
         drop = [op for op in live if any(on(x) in bad for x in touched(op))]
         if not drop:   # not attributable: bisect (revert the later half, keep the earlier half)
             drop = live[len(live) // 2:] if len(live) > 1 else list(live)
+        drop = together(live, drop, was, now)
         live = revert(live, drop, snap); restore_aliases(live)
         print('AUTO reverted %d ops: %s' % (len(drop), ', '.join(Path(touched(o)[0]).name for o in drop)[:300]), flush=True)
     print('AUTO gave up after %d rounds; tree left with %d ops applied' % (rounds, len(live)))

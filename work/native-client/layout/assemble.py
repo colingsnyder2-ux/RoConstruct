@@ -42,6 +42,9 @@ for f in fl: cur.setdefault('client/' + f, rd(fold.L / org('client/' + f)))     
 for f, t in sorted(cur.items()):
     t = tidy.tidy(t); p = txt / f[7:].replace('/', '__'); p.write_bytes(t.encode('latin-1')); k += (0 if f in like else rd(fold.L / org(f)).count('\n')) - t.count('\n'); ops.append(dict(op='text', into=f, text=str(p.resolve()), flags=fl.get(f[7:]) or C.flags(like.get(f, org(f)))))
 for f in dict.fromkeys(dead): k += rd(fold.L / f).count('\n'); ops.append(dict(op='delete', path=f))
+od = dict(x.split('\t') for l in layers if (l / 'order.txt').exists() for x in (l / 'order.txt').read_text().splitlines() if x.strip())      # "home.cpp<TAB>other.cpp": link home just before other
+for o in ops:
+    if o['op'] == 'text' and o['into'][7:] in od: o['before'] = fold.on('client/' + od[o['into'][7:]])
 ops.append(dict(op='subst', files=['client/app/util/LinkerAliases.cpp'], pairs=[['', '']])); out.write_text(json.dumps(ops, indent=1))
 subprocess.run([sys.executable, str(Path(__file__).with_name('deadalias.py')), str(out)], check=True)
 print(len(cur), 'files,', len(set(dead)), 'deleted,', k, 'lines fewer,', len([x for x in json.loads(out.read_text()) if x['op'] == 'subst'][0]['pairs']), 'aliases')
