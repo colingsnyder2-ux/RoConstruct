@@ -296,6 +296,11 @@ namespace RBX
 			virtual void readValue(DescribedBase*, const XmlElement*, IReferenceBinder&) const;
 			virtual void writeValue(const DescribedBase*, XmlElement*) const;
 			virtual void assignIDREF(DescribedBase*, const InstanceHandle&) const;
+#ifdef __LAYOUT_OVERLAY__ // bodies in reflection/reflection.inl; other builds use RefPropertyDescriptor's
+			virtual bool isWriteOnly() const;
+			virtual void getVariant(const DescribedBase*, Value&) const;
+			virtual void setVariant(DescribedBase*, const Value&) const;
+#endif
 
 		public:
 			template<typename GetFunction, typename SetFunction>

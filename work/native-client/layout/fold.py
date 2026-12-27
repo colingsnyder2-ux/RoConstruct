@@ -448,25 +448,42 @@ class Compiler:
         return ((s.ev.get(EV + rel) or {}).get('build') or {}).get('flags') or s.cl.DEFAULT
 
     def __call__(s, rel, text, flags, pre=None):
-        """compile, or reuse the object an earlier tool made from the same text and flags (dropped when any shared header is newer)"""
+        """compile, or reuse the object an earlier tool made from the same text and flags (each keeps the list of files it included; dropped when one is newer, or when a header was added or removed)"""
         with s.lock:
             if not hasattr(s, 'hdr'):
-                s.hdr = max(p.stat().st_mtime for p in (L.parent / 'native-headers').rglob('*') if p.is_file()); s.oc = Path(os.environ['TEMP']) / 'roc_objcache'; s.oc.mkdir(exist_ok=True)
-                for p in s.oc.glob('*.obj'):
-                    if p.stat().st_mtime < max(s.hdr, time.time() - 86400): p.unlink(missing_ok=True)
+                hs = [p for d in ('native-headers', 'native-headers-parent') for p in (L.parent / d).rglob('*') if p.is_file()] + [p for p in s.cl.STAGE.rglob('*') if p.is_file()]
+                s.hdr = max(p.stat().st_mtime for p in hs); s.tree = hashlib.sha1('\0'.join(sorted(map(str, hs))).encode()).hexdigest(); s.mt = {}; s.oc = Path(os.environ['TEMP']) / 'roc_objcache'; s.oc.mkdir(exist_ok=True)
+                for p in s.oc.glob('*.*'):
+                    try:
+                        if p.stat().st_mtime < time.time() - 86400: p.unlink(missing_ok=True)
+                    except OSError: pass
                 for n, q in enumerate(sorted((s.out / 'home-pch').glob('*.ok'), key=lambda q: -q.stat().st_mtime)):      # 70 MB each: newest 120, and none older than a header edit
                     try:
                         if n >= 120 or q.stat().st_mtime < max(s.hdr, time.time() - 86400): q.unlink(); [x.unlink() for x in (q.with_suffix('.pch'), q.with_suffix('.obj'))]
                     except OSError: pass
         # a header snapshot (pre) turns some inlined c_str() calls into real calls: exactness checks must compile without it
-        q = s.oc / (hashlib.sha1('\0'.join((rel, flags + ' want' * (Path(rel).name in s.want), 'pch' if pre else '', text.replace('\r\n', '\n'))).encode('utf-8', 'replace')).hexdigest() + '.obj')
-        if q.exists(): return Coff(str(q)), ''
-        m, e = s.compile(rel, text, flags, pre)
+        q = s.oc / (hashlib.sha1('\0'.join((rel, flags + ' want' * (Path(rel).name in s.want), 'pch%s' % s.hdr if pre else '', s.tree, text.replace('\r\n', '\n'))).encode('utf-8', 'replace')).hexdigest() + '.obj')
+        if q.exists() and s.fresh(q): return Coff(str(q)), ''
+        t0 = time.time(); m, e = s.compile(rel, text, flags, pre)
         if m is not None:
+            dl = q.with_suffix('.%d.%d.d' % (os.getpid(), threading.get_ident())); dl.write_text('\n'.join([repr(t0)] + s.tls.deps), encoding='utf-8')
+            try: os.replace(dl, q.with_suffix('.d'))
+            except PermissionError: dl.unlink(missing_ok=True); return m, e
             r = q.with_suffix('.%d.%d' % (os.getpid(), threading.get_ident())); r.write_bytes(m.b)
             try: os.replace(r, q)
             except PermissionError: r.unlink(missing_ok=True)      # another thread is storing the same object
         return m, e
+
+    def fresh(s, q):
+        """no file the cached object included changed since its compile started"""
+        try: t, *ds = q.with_suffix('.d').read_text(encoding='utf-8').split('\n')
+        except OSError: return False
+        for d in ds:
+            if d not in s.mt:
+                try: s.mt[d] = os.stat(d).st_mtime
+                except OSError: s.mt[d] = 1e99
+            if s.mt[d] >= float(t): return False
+        return True
 
     def compile(s, rel, text, flags, pre=None):
         s.tls.pre = None
@@ -481,7 +498,7 @@ class Compiler:
                 except PermissionError: time.sleep(1 + k % 3)
             else: return None, 'shared folder busy'
             if not r['ok']: return None, r.get('log') or r.get('error') or '?'
-            c = Coff(r['object']); os.unlink(r['object']); return c, ''
+            s.tls.deps = [x for x in r['deps'] if x != str(p)]; c = Coff(r['object']); os.unlink(r['object']); return c, ''
         finally:
             p.unlink()
 

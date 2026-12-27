@@ -53,3 +53,7 @@ namespace RBX
 		static Class& singleton();
 	};
 }
+
+#ifdef __LAYOUT_OVERLAY__
+#include "v8datamodel/GlobalSettings.inl"
+#endif

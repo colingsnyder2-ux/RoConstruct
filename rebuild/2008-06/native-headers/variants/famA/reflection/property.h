@@ -189,9 +189,11 @@ namespace RBX
 		class RefPropertyDescriptor : public PropertyDescriptor
 		{
 		public:
+#ifndef __LAYOUT_OVERLAY__ // RefPropDescriptor overrides them there
 			virtual bool isWriteOnly() const;
             virtual void getVariant(const DescribedBase*, Value&) const;
             virtual void setVariant(DescribedBase*, const Value&) const;
+#endif
             virtual DescribedBase* getRefValue(const DescribedBase*) const = 0;
 			virtual void setRefValue(DescribedBase*, DescribedBase*) const = 0;
 
