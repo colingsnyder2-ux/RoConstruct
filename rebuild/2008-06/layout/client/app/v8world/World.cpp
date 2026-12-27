@@ -124,8 +124,6 @@ namespace RBX
 		{
 			Primitive* p = primitives[i];
 			Assembly* a = p->getAssembly();
-			if (!a)
-				continue;
 			bool moving = assemblyIsMoving(a);
 
 			if (moving && p != a->getRootClump()->getRootPrimitive())
@@ -147,9 +145,6 @@ namespace RBX
 		{
 			Primitive* p = primitives[i];
 			Assembly* a = p->getAssembly();
-			if (!a)
-				continue;
-
 			if (assemblyIsMoving(a))
 			{
 				unknownB8.append(p);

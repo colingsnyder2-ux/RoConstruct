@@ -210,11 +210,6 @@ namespace RBX
 		return 19;
 	}
 
-	const int Constants::kernelStepsPerUiStep()
-	{
-		return 152;
-	}
-
 	const float Constants::worldDt()
 	{
 		return 1.0f / 240.0f;

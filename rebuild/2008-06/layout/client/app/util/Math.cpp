@@ -26,10 +26,15 @@ namespace RBX
 		return Math::isNanInfDenorm(v.x) || Math::isNanInfDenorm(v.y) || Math::isNanInfDenorm(v.z);
 	}
 
+	// 005dd820
+	static bool isInvalid(float f)
+	{
+		return Math::isNanInfDenorm(f) || Math::isDenormal(f);
+	}
+
 	bool Math::isInvalidVector3(const G3D::Vector3& v) // 005dd8b0
 	{
-		return Math::isNanInfDenorm(v.x) || Math::isDenormal(v.x) || Math::isNanInfDenorm(v.y) || Math::isDenormal(v.y) ||
-		       Math::isNanInfDenorm(v.z) || Math::isDenormal(v.z);
+		return isInvalid(v.x) || isInvalid(v.y) || isInvalid(v.z);
 	}
 
 	bool Math::fixDenorm(G3D::Vector3& v) // 005dd940
@@ -439,6 +444,16 @@ namespace RBX
 
 	float Math::getElevation(const G3D::Vector3& look)
 	{
+		if (look.y >= 1.0f)
+			return (float)G3D_HALF_PI;
+		if (look.y <= -1.0f)
+			return (float)-G3D_HALF_PI;
+		return asin(look.y);
+	}
+
+	// INFERRED: inlined below without the range checks of getElevation.
+	static inline float elevationOf(const G3D::Vector3& look)
+	{
 		return asin(look.y);
 	}
 
@@ -447,7 +462,7 @@ namespace RBX
 		G3D::Vector3 lookVector = c.getLookVector();
 
 		heading = Math::getHeading(lookVector);
-		elevation = Math::getElevation(lookVector);
+		elevation = elevationOf(lookVector);
 	}
 
 	void Math::setHeadingElevation(G3D::CoordinateFrame& c, float heading, float elevation) // 005de6c0

@@ -54,11 +54,6 @@ namespace RBX
 		_params.length = _params.normal.unitize() - this->pairData.radius0;
 	}
 
-	static G3D::Vector3 somemaththing(const G3D::Vector3& normal, const G3D::Vector3& trans)
-	{
-		return trans - normal * normal.dot(trans);
-	}
-
 	void GeoPair::computeBallEdge(PairParams& _params)
 	{
 		const G3D::Vector3& pos0 = this->body0->getPVUnsafe().position.translation;
@@ -97,8 +92,7 @@ namespace RBX
 		_params.length = _params.normal.dot(body1worldSpace - _params.position);
 	}
 
-	// is this actually an inline?
-	__forceinline float unkClampInline(float d, float max)
+	__forceinline float clampMagnitude(float d, float max)
 	{
 		if (fabs(d) > max)
 			return max * Math::sign(d);
@@ -127,7 +121,7 @@ namespace RBX
 			float body1Dot = -bodyWorldSpaceDelta.dot(body1Normal);
 			float body0Dot = bodyWorldSpaceDelta.dot(body0Normal);
 			float theSinner = (body0Dot + (bodyNormalDot * body1Dot)) / compareResult;
-			theSinner = unkClampInline(theSinner, 6.0f);
+			theSinner = clampMagnitude(theSinner, 6.0f);
 			_params.position = body0Normal * theSinner + body0worldSpace;
 			_params.length = _params.normal.dot(body1worldSpace - _params.position);
 		}

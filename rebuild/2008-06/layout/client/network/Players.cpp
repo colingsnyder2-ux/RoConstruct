@@ -621,19 +621,6 @@ namespace RBX
 
 	namespace Network
 	{
-		// 00574fe0
-		int Players::getGameMode(const Instance* context)
-		{
-			bool client = Client::clientIsPresent(context, true);
-			bool server = Server::serverIsPresent(context, true);
-			bool hasPlayer = Players::findLocalPlayer(context) != 0;
-			if (server)
-				return 0;
-			if (client)
-				return hasPlayer ? 1 : 2;
-			return hasPlayer ? 3 : 4;
-		}
-
 		AbuseReporter::AbuseReporter(std::string abuseUrl) : _data(new data())
 		{
 			requestProcessor.reset(

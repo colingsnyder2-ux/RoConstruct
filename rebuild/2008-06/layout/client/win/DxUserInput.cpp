@@ -244,8 +244,8 @@ namespace RBX
 		}
 	}
 
-	// 00468e70 (Stepped listener at +0x28)
-	void DxUserInput::onEvent(const RunService*, Stepped)
+	// 00468e70 (RunTransition listener at +0x28; the constructor adds it to the notifier at RunService +0x170)
+	void DxUserInput::onEvent(const RunService*, RunTransition)
 	{
 		syncKeyboard();
 		updateMouse();
@@ -437,7 +437,7 @@ namespace RBX
 			runService->Notifier<RunService, Heartbeat>::addListener(
 			    static_cast<Listener<RunService, Heartbeat>*>(this));
 		if (runService)
-			runService->Notifier<RunService, Stepped>::addListener(static_cast<Listener<RunService, Stepped>*>(this));
+			runService->Notifier<RunService, RunTransition>::addListener(static_cast<Listener<RunService, RunTransition>*>(this));
 	}
 
 	// release through a reference so the inlined test reloads the member
@@ -458,8 +458,8 @@ namespace RBX
 			runService->Notifier<RunService, Heartbeat>::removeListener(
 			    static_cast<Listener<RunService, Heartbeat>*>(this));
 		if (runService)
-			runService->Notifier<RunService, Stepped>::removeListener(
-			    static_cast<Listener<RunService, Stepped>*>(this));
+			runService->Notifier<RunService, RunTransition>::removeListener(
+			    static_cast<Listener<RunService, RunTransition>*>(this));
 		if (mouse)
 		{
 			mouse->Unacquire();

@@ -4,8 +4,6 @@
 #include "v8datamodel/Filters.h"
 #include "v8world/ContactManager.h"
 #include "humanoid/Humanoid2008.h"
-#include "v8datamodel/ScriptMouseCommand.h"
-#include "v8datamodel/Mouse.h"
 
 namespace RBX
 {
@@ -139,55 +137,3 @@ namespace RBX
 
 	G3D::Vector3 MouseCommand::ignoreVector3;
 }
-
-#pragma float_control(precise, on, push)
-
-namespace RBX
-{
-	ScriptMouseCommand::~ScriptMouseCommand()
-	{
-		mouse->setCommand(NULL);
-
-		mouse->disconnect_all_slots();
-	}
-
-	TextureId ScriptMouseCommand::getCursorId() const
-	{
-		return mouse->getIcon();
-	}
-
-	void ScriptMouseCommand::onMouseHover(const UIEvent& uiEvent)
-	{
-		mouse->update(uiEvent);
-	}
-
-	void ScriptMouseCommand::onMouseIdle(const UIEvent& uiEvent)
-	{
-		mouse->update(uiEvent);
-	}
-
-	MouseCommand* ScriptMouseCommand::onMouseDown(const UIEvent& uiEvent)
-	{
-		mouse->update(uiEvent);
-		return this;
-	}
-
-	MouseCommand* ScriptMouseCommand::onMouseUp(const UIEvent& uiEvent)
-	{
-		mouse->update(uiEvent);
-		return this;
-	}
-
-	MouseCommand* ScriptMouseCommand::onPeekKeyDown(const UIEvent& uiEvent)
-	{
-		mouse->update(uiEvent);
-		return this;
-	}
-
-	ScriptMouseCommand::ScriptMouseCommand(Workspace* workspace) : MouseCommand(workspace)
-	{
-		mouse = Creatable<Instance>::create<Mouse>();
-		mouse->setCommand(this);
-	}
-}
-#pragma float_control(pop)

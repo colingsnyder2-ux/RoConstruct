@@ -9426,7 +9426,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8kernel/Pair.cpp": {
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /fp:fast"
   },
   "notes": [
    {
@@ -15670,22 +15670,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/AssemblyAnchored.cpp": {
-  "source": "rebuild/2008-06/gated-sources/AssemblyAnchored2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD",
-     "// 0065b060 / 0065b070. Parent pointer at +0x10, the object at +0x0c counts anchors at +0x80.",
-     "// INFERRED: field names; offsets read from the 2008-06 code."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8world/IPipelined.cpp": {
   "source": "rebuild/2008-06/native-classes/IPipelined2008.cpp",
   "build": {
@@ -21057,6 +21041,16 @@
   "source": "rebuild/2008-06/gated-sources/layout_n275_client_app_unclassified_RunningBaseForce2008.cpp",
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/variants/kernel-stages"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/ScriptMouseCommand.cpp": {
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast /D_AFXDLL /I{headers}/engine-world"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8world/PrimIterator.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  }
 }

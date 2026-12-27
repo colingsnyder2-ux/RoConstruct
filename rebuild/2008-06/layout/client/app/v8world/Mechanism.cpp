@@ -4,19 +4,12 @@
 #include "v8world/MechanismTracker.h"
 #include <algorithm>
 #include "util/StlExtra.h"
-#include "v8world/Primitive.h"
-#include "v8world/Assembly.h"
+#include "v8world/Primitive2008.h"
+#define NATIVE_CLUMP_DECL
+#include "v8world/AssemblyLayout.h"
 
 namespace RBX
 {
-	Mechanism* Mechanism::getMechanismFromPrimitive(const Primitive* primitive)
-	{
-		Assembly* assembly;
-		if (primitive && (assembly = primitive->getAssembly()))
-			return assembly->getMechanism();
-		return NULL;
-	}
-
 	bool MechanismTracker::tracking()
 	{
 		if (this->simJob)
@@ -28,7 +21,7 @@ namespace RBX
 	{
 		Assembly* assembly;
 		if (primitive && (assembly = primitive->getAssembly()))
-			return *(SimJob**)((char*)assembly + 0x40);
+			return assembly->getSimJob();
 		return 0;
 	}
 

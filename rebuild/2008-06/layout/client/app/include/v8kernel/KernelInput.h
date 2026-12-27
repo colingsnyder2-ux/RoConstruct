@@ -32,7 +32,7 @@ namespace RBX
 		// NOTE: this is a guess
 		const int steps()
 		{
-			return Constants::kernelStepsPerUiStep();
+			return Constants::kernelStepsPerWorldStep(); // 00645ce4 calls 006492d0 (19 steps)
 		}
 	public:
 		KernelInput() : lastGoal(0), currentGoal(0), latchToZero(false), increment(0) {}
