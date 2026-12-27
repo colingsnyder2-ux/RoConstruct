@@ -40,8 +40,8 @@ def main(out, files):
         while (u := re.sub(r'(?m)^[ \t]*(namespace \w+|extern "C")\s*\{\s*\}\n?', '', t)) != t: t = u
         m, e = C(f, t, C.flags(f))
         if m is None: print('compile', f, [x[-200:] for x in e.splitlines() if 'error' in x][:4]); (out / 'bad.cpp').write_bytes(t.encode('latin-1')); continue
-        bad = [x for x in b.defs if x not in m.defs and (refs[x] or x in used)]
+        bad = [x for x in b.defs if x not in m.defs and (refs[x] or x in used)] + [x for x in b.funcs() if x not in m.funcs() and (x.startswith('??__E') or x in fold.LIVE and not re.search(r'^(\?\?_[C7R]|_)|@@[0-3]', x))]   # start-up code must stay
         print(f, 'names gone', len([x for x in b.defs if x not in m.defs]), 'lines', src.count('\n'), '->', t.count('\n'), 'BAD ' + str(bad[:4]) if bad else '')
-        if not bad: (out / f[7:].replace('/', '__')).write_bytes(t.encode('latin-1'))
+        if not bad and t != src: (out / f[7:].replace('/', '__')).write_bytes(t.encode('latin-1'))
 
 if __name__ == '__main__': main(Path(sys.argv[1]), sys.argv[2:])

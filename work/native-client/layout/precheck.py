@@ -22,7 +22,11 @@ def main(p):
         if o['op'] == 'subst' and la in o['files']:
             for a, b in o['pairs']: t = t.replace(a, b)
     al = dict(re.findall(r'/alternatename:([^=\s"]+)=([^"\s]+)"', t)); have = {n for m in rest.values() for n in m.defs}
-    was = {n for f in ids.values() if (fold.OBJ / fold.on(f)).exists() for n in fold.Coff(fold.OBJ / fold.on(f)).defs} - have; bad = 0
+    own = lambda c: {a.decode('latin-1'): b.decode('latin-1') for a, b in re.findall(rb'/alternatename:([^=\s"]+)=([^"\s\0]+)', c.b)}      # aliases a unit carries itself
+    for f, m in rest.items():
+        if f != la: al.update(own(m))
+    olds = [fold.Coff(fold.OBJ / fold.on(f)) for f in ids.values() if (fold.OBJ / fold.on(f)).exists()]
+    was = {n for c in olds for n in [*c.defs, *own(c)]} - have; bad = 0
     lost = lambda n: n in was and (n not in al or lost(al[n])) or n not in have and al.get(n) in was and lost(al[n])
     for f, m in rest.items():
         for n in {n for n, v, sec, sc in m.syms.values() if sc == 2 and sec == 0 and not v}:
