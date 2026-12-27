@@ -2,6 +2,8 @@
 // Humanoid movement without physics: the torso is joint-anchored and moved by hand.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_SIMJOB_PENDING
+#include "util/Units.h"
+#include <algorithm>
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/ModelInstance.h"
 #include "humanoid/HumanoidStates3.h"
@@ -135,6 +137,32 @@ namespace RBX
 				Humanoid::event_Running.fire(humanoid, desired.length());
 			}
 			applyFloorImpulse(dt);
+		}
+
+		// Pushes the floor's body with a force scaled by the lighter of torso and floor mass.
+		void MovingNoPhysicsBase::applyFloorImpulse(float dt)
+		{
+			Body* root = getHumanoid()->getRootBody();
+			if (!root)
+				return;
+
+			Primitive* floor = getFloorPrimitive();
+			if (!floor)
+				return;
+
+			float rootMass = root->getBranchMass();
+			float floorMass = floor->getBody()->getBranchMass();
+			float mass = std::min(rootMass, floorMass);
+			static G3D::Vector3 gravity(0.0f, -9.81f, 0.0f);
+
+			G3D::Vector3 force;
+			force.x = 0;
+			float gravityY = Units::kmsAccelerationToRbx(gravity).y;
+			SimBody* simBody = floor->getBody()->getRootSimBody();
+			force.y = gravityY * mass * dt * .5f;
+			force.z = 0;
+			if (simBody)
+				simBody->accumulateImpulse(force, floorTouchInWorld);
 		}
 
 		// Releases the torso if it is no longer the humanoid's torso.

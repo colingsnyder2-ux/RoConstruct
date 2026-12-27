@@ -17888,20 +17888,6 @@
    "rebuild/2008-06/native-classes/OgreTwoDVertexBuffer2008.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/humanoid/MovingBaseStep.cpp": {
-  "source": "rebuild/2008-06/native-classes/V4_0066eb90.cpp",
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// STOPGAP V4 copy of server unit roc_espeon_gettingupbodylookup53409540cd39bd7e"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/ExtentsExpress.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n256_client_app_unclassified_Exact_0060f9b0.cpp",
   "build": {
@@ -18554,7 +18540,7 @@
  "rebuild/2008-06/layout/client/app/humanoid/MovingNoPhysicsBase.cpp": {
   "source": "rebuild/2008-06/native-classes/HumanoidStates3.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
+   "flags": "/I{headers}/variants/g3dC /I{headers}/variants/body-2008 /I{headers}/variants/part-embedded /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
