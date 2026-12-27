@@ -102,7 +102,6 @@ extern char g_00845f4c[];
 extern char g_00845f30[];
 }
 
-// MSVC 2008 byte match unverified for this translation unit.
 extern "C" FlagStandFactoryProduct* __fastcall fn_0062bc80(
     FlagStandFactoryProduct* self, int unusedEdx, int initialize)
 {
@@ -160,7 +159,7 @@ namespace RBX
 {
 	template DebrisService* ServiceProvider::find<DebrisService>() const; // 005d2530
 
-	const char sFlagStandService[] = "FlagStandService"; // 00845f18 (mangled $1?sFlagStandService@2@3QBDB)
+	const char sFlagStandService[] = "FlagStandService";
 
 	// 0062ccd0
 	FlagStandService::FlagStandService()
@@ -169,17 +168,6 @@ namespace RBX
 		propArchivable.setValue(this, false);
 	}
 }
-
-extern "C" char g_0084616c[];
-extern "C" char g_0084617c[];
-extern "C" char g_0084618c[];
-extern "C" char g_0084619c[];
-extern "C" char g_008461ac[];
-extern "C" char g_008461bc[];
-extern "C" char g_008461cc[];
-extern "C" char g_008461d4[];
-extern "C" char g_008461dc[];
-extern "C" char g_008461ec[];
 
 // INFERRED: 1-arg __thiscall helpers take ecx only (no edx use).
 

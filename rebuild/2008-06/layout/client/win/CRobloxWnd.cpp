@@ -131,9 +131,6 @@ void CRobloxWnd::OnSizeMessage(UINT type, int cx, int cy)
 	}
 }
 
-// INFERRED: global holding the currently activated GWindow (0x96eff4)
-extern G3D::GWindow* g_currentWindow_0096eff4;
-
 // 0045d650 PARKED at 96.3% (354 = 354 B): only instruction scheduling differs (notifyResize arg regs, `mov ecx,[esi+0xac]` before `add esp,0x14`). Rejected: cached dev for notifyResize (83%), temp Rect2D (push eax), float locals.
 void CRobloxWnd::resizeG3D(UINT, int width, int height)
 {
@@ -154,14 +151,7 @@ void CRobloxWnd::resizeG3D(UINT, int width, int height)
 		{
 			createRenderer(width,
 			    height); // INFERRED: catch(...) swallows a failure to recreate (target has an empty catch funclet)
-			G3D::GWindow* eng = adorn;
-			if (g_currentWindow_0096eff4 != eng)
-			{
-				// INFERRED: vtable slot 0x98 of the window (0045d650 loads it directly; the G3D header's makeCurrent is not virtual)
-				typedef void(__thiscall * VirtualWindowFn)(G3D::GWindow*);
-				reinterpret_cast<VirtualWindowFn*>(*reinterpret_cast<void***>(eng))[0x98 / 4](eng);
-				g_currentWindow_0096eff4 = eng;
-			}
+			adorn->makeCurrent();
 		}
 		catch (...)
 		{
@@ -176,24 +166,6 @@ void CRobloxWnd::resizeG3D(UINT, int width, int height)
 	}
 	f8b = true;
 }
-
-extern "C"
-{
-void __fastcall fn_006a0e24(void* self, int edx);
-extern char g_0080e684[];
-extern char g_0081a39c[];
-
-void* __cdecl fn_00412cf0()
-{
-	void* p = ::operator new(0xf0);
-	if (!p)
-		return 0;
-	fn_006a0e24(p, 0);
-	*(void**)p = g_0080e684;
-	return p;
-}
-}
-#pragma comment(linker, "/alternatename:@fn_006a0e24@8=??0CMDIChildWnd@@QAE@XZ")
 
 extern bool nativeShadowThrottle; // 00962f64 (defined in OgreRbxEntity.cpp)
 
@@ -345,23 +317,6 @@ bool CRobloxWnd::tryPaint()
 	return drawn;
 }
 
-// INFERRED: the object at this+0xb8 holds a pointer (at +0xc) to an object whose vtable slots 3 and 4 return the
-// surface width and height (draft evidence: AutoRecover_0045e7a0 byte-compared 52% before this rewrite).
-struct RbxSurfaceInner
-{
-	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual int getWidth();
-	virtual int getHeight();
-};
-
-struct RbxSurfaceHolder
-{
-	char pad[0xc];
-	RbxSurfaceInner* inner;
-};
-
 extern bool g_skipPaintCheck_0096df64;
 
 bool CRobloxWnd::repaintIfResized()
@@ -377,11 +332,11 @@ bool CRobloxWnd::repaintIfResized()
 			int bottom = dc.m_ps.rcPaint.bottom;
 			if (right != 0 || left != 0 || top != 0 || bottom != 0)
 			{
-				if ((right - left + 1) < reinterpret_cast<RbxSurfaceHolder*>(visualEngine)->inner->getWidth() ||
-				    (bottom - top + 1) < reinterpret_cast<RbxSurfaceHolder*>(visualEngine)->inner->getHeight())
+				if ((right - left + 1) < (int)visualEngine->renderTarget->getWidth() ||
+				    (bottom - top + 1) < (int)visualEngine->renderTarget->getHeight())
 				{
-					reinterpret_cast<RbxSurfaceHolder*>(visualEngine)->inner->getWidth();
-					reinterpret_cast<RbxSurfaceHolder*>(visualEngine)->inner->getHeight();
+					visualEngine->renderTarget->getWidth();
+					visualEngine->renderTarget->getHeight();
 					needInvalidate = true;
 				}
 			}
@@ -608,8 +563,6 @@ BOOL CRobloxWnd::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESULT* p
 	return CWnd::OnWndMsg(message, wParam, lParam, pResult);
 }
 
-extern "C" int fn_00678510(); // INFERRED: available video memory in bytes
-
 namespace RBX
 {
 	extern int renderMode;
@@ -625,7 +578,7 @@ void CRobloxWnd::createRenderer(int width, int height)
 	else
 		initRbxGfxRenderer(width, height);
 	RBX::renderMode = (mode_5c == 2);
-	if (fn_00678510() < 0x1ab3f00)
+	if ((int)Ogre::getVideoMemory() < 0x1ab3f00)
 		g_009326f8 = 0.5f;
 }
 
@@ -698,15 +651,6 @@ void CRobloxWnd::InvalidateRunView()
 CRobloxWnd::~CRobloxWnd()
 {
 	setDataModel(0);
-}
-
-// INFERRED: 0x006a0c68 is a thiscall helper (probably a base-class/MFC function) that is
-extern "C" void __fastcall fn_006a0c68(CRobloxWnd* self);
-
-extern "C" void __fastcall fn_0045bf80(CRobloxWnd* self, int unusedEdx)
-{
-	self->swapBuffers();
-	fn_006a0c68(self);
 }
 
 // INFERRED: AFX_MODULE_STATE is private to MFC sources, so it is forward-declared
@@ -887,16 +831,6 @@ void CRobloxWnd::RenderStatsItem::update()
 
 // Creatable<Instance>::create<RenderStatsItem> 0045f730: in the original an implicit instance of the call in
 // CRobloxWnd 0045faf8 (maintainer-owned unit), requested explicitly here.
-template boost::shared_ptr<CRobloxWnd::RenderStatsItem> RBX::Creatable<RBX::Instance>::create<
-    CRobloxWnd::RenderStatsItem, RenderStats*>(RenderStats*);
-
-template class boost::_bi::list1<boost::_bi::value<G3D::Stopwatch const*> >;
-template class boost::_bi::list1<boost::_bi::value<int const*> >;
-template class boost::_bi::value<G3D::Stopwatch const*>;
-template class boost::_bi::value<int const*>;
-template class boost::function0<G3D::Stopwatch, std::allocator<boost::function_base> >;
-template class boost::function0<int, std::allocator<boost::function_base> >;
-template class boost::shared_ptr<RBX::Stats::TypedStatsItem<G3D::Stopwatch> >;
 
 extern int nativeShadowMode; // 00962f68
 

@@ -100,7 +100,6 @@ const String& RbxSceneManager::getTypeName(void) const
 	return RbxSceneManagerFactory::FACTORY_TYPE_NAME;
 }
 
-// OgreSceneManager.cpp:197
 RenderQueue* RbxSceneManager::getRenderQueue(void)
 {
 	if (!mRenderQueue)
@@ -110,7 +109,6 @@ RenderQueue* RbxSceneManager::getRenderQueue(void)
 	return mRenderQueue;
 }
 
-// OgreSceneManager.cpp:206
 void RbxSceneManager::initRenderQueue(void)
 {
 	mRenderQueue = new RenderQueue();
@@ -121,37 +119,31 @@ void RbxSceneManager::initRenderQueue(void)
 	mRenderQueue->getQueueGroup(RENDER_QUEUE_SKIES_LATE)->setShadowsEnabled(false);
 }
 
-// OgreSceneManager.cpp:216
 void RbxSceneManager::addSpecialCaseRenderQueue(uint8 qid)
 {
 	mSpecialCaseQueueList.insert(qid);
 }
 
-// OgreSceneManager.cpp:221
 void RbxSceneManager::removeSpecialCaseRenderQueue(uint8 qid)
 {
 	mSpecialCaseQueueList.erase(qid);
 }
 
-// OgreSceneManager.cpp:226
 void RbxSceneManager::clearSpecialCaseRenderQueues(void)
 {
 	mSpecialCaseQueueList.clear();
 }
 
-// OgreSceneManager.cpp:231
 void RbxSceneManager::setSpecialCaseRenderQueueMode(SceneManager::SpecialCaseRenderQueueMode mode)
 {
 	mSpecialCaseQueueMode = mode;
 }
 
-// OgreSceneManager.cpp:236
 SceneManager::SpecialCaseRenderQueueMode RbxSceneManager::getSpecialCaseRenderQueueMode(void)
 {
 	return mSpecialCaseQueueMode;
 }
 
-// OgreSceneManager.cpp:241
 bool RbxSceneManager::isRenderQueueToBeProcessed(uint8 qid)
 {
 	bool inList = mSpecialCaseQueueList.find(qid) != mSpecialCaseQueueList.end();
@@ -159,19 +151,16 @@ bool RbxSceneManager::isRenderQueueToBeProcessed(uint8 qid)
 		|| (!inList && mSpecialCaseQueueMode == SCRQM_EXCLUDE);
 }
 
-// OgreSceneManager.cpp:248
 void RbxSceneManager::setWorldGeometryRenderQueue(uint8 qid)
 {
 	mWorldGeometryRenderQueue = qid;
 }
 
-// OgreSceneManager.cpp:253
 uint8 RbxSceneManager::getWorldGeometryRenderQueue(void)
 {
 	return mWorldGeometryRenderQueue;
 }
 
-// OgreSceneManager.cpp:258
 Camera* RbxSceneManager::createCamera(const String& name)
 {
 	// Check name not used
@@ -193,7 +182,6 @@ Camera* RbxSceneManager::createCamera(const String& name)
 	return c;
 }
 
-// OgreSceneManager.cpp:279
 Camera* RbxSceneManager::getCamera(const String& name) const
 {
 	CameraList::const_iterator i = mCameras.find(name);
@@ -210,57 +198,48 @@ Camera* RbxSceneManager::getCamera(const String& name) const
 	}
 }
 
-// OgreSceneManager.cpp:294
 bool RbxSceneManager::hasCamera(const String& name) const
 {
 	return (mCameras.find(name) != mCameras.end());
 }
 
-// OgreSceneManager.cpp:347
 Light* RbxSceneManager::createLight(const String& name)
 {
 	return static_cast<Light*>(
 		createMovableObject(name, LightFactory::FACTORY_TYPE_NAME));
 }
 
-// OgreSceneManager.cpp:353
 Light* RbxSceneManager::getLight(const String& name) const
 {
 	return static_cast<Light*>(
 		getMovableObject(name, LightFactory::FACTORY_TYPE_NAME));
 }
 
-// OgreSceneManager.cpp:359
 bool RbxSceneManager::hasLight(const String& name) const
 {
 	return hasMovableObject(name, LightFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:364
 void RbxSceneManager::destroyLight(Light *l)
 {
 	destroyMovableObject(l);
 }
 
-// OgreSceneManager.cpp:369
 void RbxSceneManager::destroyLight(const String& name)
 {
 	destroyMovableObject(name, LightFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:374
 void RbxSceneManager::destroyAllLights(void)
 {
 	destroyAllMovableObjectsByType(LightFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:379
 const LightList& RbxSceneManager::_getLightsAffectingFrustum(void) const
 {
 	return mLightsAffectingFrustum;
 }
 
-// OgreSceneManager.cpp:449
 Entity* RbxSceneManager::createEntity(const String& entityName, PrefabType ptype)
 {
 	switch (ptype)
@@ -281,7 +260,6 @@ Entity* RbxSceneManager::createEntity(const String& entityName, PrefabType ptype
 		"RbxSceneManager::createEntity");
 }
 
-// OgreSceneManager.cpp:469
 Entity* RbxSceneManager::createEntity(
                                    const String& entityName,
                                    const String& meshName )
@@ -294,158 +272,133 @@ Entity* RbxSceneManager::createEntity(
 			&params));
 }
 
-// OgreSceneManager.cpp:483
 Entity* RbxSceneManager::getEntity(const String& name) const
 {
 	return static_cast<Entity*>(
 		getMovableObject(name, EntityFactory::FACTORY_TYPE_NAME));
 }
 
-// OgreSceneManager.cpp:489
 bool RbxSceneManager::hasEntity(const String& name) const
 {
 	return hasMovableObject(name, EntityFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:495
 void RbxSceneManager::destroyEntity(Entity *e)
 {
 	destroyMovableObject(e);
 }
 
-// OgreSceneManager.cpp:501
 void RbxSceneManager::destroyEntity(const String& name)
 {
 	destroyMovableObject(name, EntityFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:508
 void RbxSceneManager::destroyAllEntities(void)
 {
 	destroyAllMovableObjectsByType(EntityFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:515
 void RbxSceneManager::destroyAllBillboardSets(void)
 {
 	destroyAllMovableObjectsByType(BillboardSetFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:520
 ManualObject* RbxSceneManager::createManualObject(const String& name)
 {
 	return static_cast<ManualObject*>(
 		createMovableObject(name, ManualObjectFactory::FACTORY_TYPE_NAME));
 }
 
-// OgreSceneManager.cpp:526
 ManualObject* RbxSceneManager::getManualObject(const String& name) const
 {
 	return static_cast<ManualObject*>(
 		getMovableObject(name, ManualObjectFactory::FACTORY_TYPE_NAME));
 }
 
-// OgreSceneManager.cpp:533
 bool RbxSceneManager::hasManualObject(const String& name) const
 {
 	return hasMovableObject(name, ManualObjectFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:539
 void RbxSceneManager::destroyManualObject(ManualObject* obj)
 {
 	destroyMovableObject(obj);
 }
 
-// OgreSceneManager.cpp:544
 void RbxSceneManager::destroyManualObject(const String& name)
 {
 	destroyMovableObject(name, ManualObjectFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:549
 void RbxSceneManager::destroyAllManualObjects(void)
 {
 	destroyAllMovableObjectsByType(ManualObjectFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:554
 BillboardChain* RbxSceneManager::createBillboardChain(const String& name)
 {
 	return static_cast<BillboardChain*>(
 		createMovableObject(name, BillboardChainFactory::FACTORY_TYPE_NAME));
 }
 
-// OgreSceneManager.cpp:560
 BillboardChain* RbxSceneManager::getBillboardChain(const String& name) const
 {
 	return static_cast<BillboardChain*>(
 		getMovableObject(name, BillboardChainFactory::FACTORY_TYPE_NAME));
 }
 
-// OgreSceneManager.cpp:567
 bool RbxSceneManager::hasBillboardChain(const String& name) const
 {
 	return hasMovableObject(name, BillboardChainFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:573
 void RbxSceneManager::destroyBillboardChain(BillboardChain* obj)
 {
 	destroyMovableObject(obj);
 }
 
-// OgreSceneManager.cpp:578
 void RbxSceneManager::destroyBillboardChain(const String& name)
 {
 	destroyMovableObject(name, BillboardChainFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:583
 void RbxSceneManager::destroyAllBillboardChains(void)
 {
 	destroyAllMovableObjectsByType(BillboardChainFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:588
 RibbonTrail* RbxSceneManager::createRibbonTrail(const String& name)
 {
 	return static_cast<RibbonTrail*>(
 		createMovableObject(name, RibbonTrailFactory::FACTORY_TYPE_NAME));
 }
 
-// OgreSceneManager.cpp:594
 RibbonTrail* RbxSceneManager::getRibbonTrail(const String& name) const
 {
 	return static_cast<RibbonTrail*>(
 		getMovableObject(name, RibbonTrailFactory::FACTORY_TYPE_NAME));
 }
 
-// OgreSceneManager.cpp:601
 bool RbxSceneManager::hasRibbonTrail(const String& name) const
 {
 	return hasMovableObject(name, RibbonTrailFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:607
 void RbxSceneManager::destroyRibbonTrail(RibbonTrail* obj)
 {
 	destroyMovableObject(obj);
 }
 
-// OgreSceneManager.cpp:612
 void RbxSceneManager::destroyRibbonTrail(const String& name)
 {
 	destroyMovableObject(name, RibbonTrailFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:617
 void RbxSceneManager::destroyAllRibbonTrails(void)
 {
 	destroyAllMovableObjectsByType(RibbonTrailFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:622
 ParticleSystem* RbxSceneManager::createParticleSystem(const String& name,
 	const String& templateName)
 {
@@ -457,7 +410,6 @@ ParticleSystem* RbxSceneManager::createParticleSystem(const String& name,
 			&params));
 }
 
-// OgreSceneManager.cpp:633
 ParticleSystem* RbxSceneManager::createParticleSystem(const String& name,
 	size_t quota, const String& group)
 {
@@ -470,38 +422,32 @@ ParticleSystem* RbxSceneManager::createParticleSystem(const String& name,
 			&params));
 }
 
-// OgreSceneManager.cpp:645
 ParticleSystem* RbxSceneManager::getParticleSystem(const String& name) const
 {
 	return static_cast<ParticleSystem*>(
 		getMovableObject(name, ParticleSystemFactory::FACTORY_TYPE_NAME));
 }
 
-// OgreSceneManager.cpp:652
 bool RbxSceneManager::hasParticleSystem(const String& name) const
 {
 	return hasMovableObject(name, ParticleSystemFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:658
 void RbxSceneManager::destroyParticleSystem(ParticleSystem* obj)
 {
 	destroyMovableObject(obj);
 }
 
-// OgreSceneManager.cpp:663
 void RbxSceneManager::destroyParticleSystem(const String& name)
 {
 	destroyMovableObject(name, ParticleSystemFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:668
 void RbxSceneManager::destroyAllParticleSystems(void)
 {
 	destroyAllMovableObjectsByType(ParticleSystemFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:673
 void RbxSceneManager::clearScene(void)
 {
 	destroyAllStaticGeometry();
@@ -532,7 +478,6 @@ void RbxSceneManager::clearScene(void)
 		mRenderQueue->clear(true);
 }
 
-// OgreSceneManager.cpp:706
 SceneNode* RbxSceneManager::createSceneNode(void)
 {
 	SceneNode* sn = new SceneNode(this);
@@ -541,7 +486,6 @@ SceneNode* RbxSceneManager::createSceneNode(void)
 	return sn;
 }
 
-// OgreSceneManager.cpp:714
 SceneNode* RbxSceneManager::createSceneNode(const String& name)
 {
 	// Check name not used
@@ -559,7 +503,6 @@ SceneNode* RbxSceneManager::createSceneNode(const String& name)
 	return sn;
 }
 
-// OgreSceneManager.cpp:730
 void RbxSceneManager::destroySceneNode(const String& name)
 {
 	SceneNodeList::iterator i = mSceneNodes.find(name);
@@ -603,13 +546,11 @@ void RbxSceneManager::destroySceneNode(const String& name)
 	mSceneNodes.erase(i);
 }
 
-// OgreSceneManager.cpp:772
 SceneNode* RbxSceneManager::getRootSceneNode(void) const
 {
 	return mSceneRoot;
 }
 
-// OgreSceneManager.cpp:777
 SceneNode* RbxSceneManager::getSceneNode(const String& name) const
 {
 	SceneNodeList::const_iterator i = mSceneNodes.find(name);
@@ -624,13 +565,11 @@ SceneNode* RbxSceneManager::getSceneNode(const String& name) const
 	return i->second;
 }
 
-// OgreSceneManager.cpp:791
 bool RbxSceneManager::hasSceneNode(const String& name) const
 {
 	return (mSceneNodes.find(name) != mSceneNodes.end());
 }
 
-// OgreSceneManager.cpp:797
 const Pass* RbxSceneManager::_setPass(const Pass* pass, bool evenIfSuppressed,
 								   bool shadowDerivation)
 {
@@ -868,7 +807,6 @@ const Pass* RbxSceneManager::_setPass(const Pass* pass, bool evenIfSuppressed,
 	return pass;
 }
 
-// OgreSceneManager.cpp:1033
 void RbxSceneManager::prepareRenderQueue(void)
 {
 	RenderQueue* q = getRenderQueue();
@@ -919,13 +857,11 @@ void RbxSceneManager::prepareRenderQueue(void)
 	}
 }
 
-// OgreSceneManager.cpp:1293
 void RbxSceneManager::_setDestinationRenderSystem(RenderSystem* sys)
 {
 	mDestRenderSystem = sys;
 }
 
-// OgreSceneManager.cpp:1301
 void RbxSceneManager::setWorldGeometry(const String& filename)
 {
 	// This default implementation cannot handle world geometry
@@ -935,7 +871,6 @@ void RbxSceneManager::setWorldGeometry(const String& filename)
 		"RbxSceneManager::setWorldGeometry");
 }
 
-// OgreSceneManager.cpp:1309
 void RbxSceneManager::setWorldGeometry(DataStreamPtr& stream,
 	const String& typeName)
 {
@@ -946,7 +881,6 @@ void RbxSceneManager::setWorldGeometry(DataStreamPtr& stream,
 		"RbxSceneManager::setWorldGeometry");
 }
 
-// OgreSceneManager.cpp:1341
 void RbxSceneManager::setSkyPlane(
                                bool enable,
                                const Plane& plane,
@@ -1036,7 +970,6 @@ void RbxSceneManager::setSkyPlane(
 	mSkyPlaneGenParameters.skyPlaneYSegments = ysegments;
 }
 
-// OgreSceneManager.cpp:1517
 void RbxSceneManager::setSkyDome(
                               bool enable,
                               const String& materialName,
@@ -1107,7 +1040,6 @@ void RbxSceneManager::setSkyDome(
 	mSkyDomeGenParameters.skyDomeYSegments_keep = ySegmentsToKeep;
 }
 
-// OgreSceneManager.cpp:1587
 MeshPtr RbxSceneManager::createSkyboxPlane(
                                       BoxPlane bp,
                                       Real distance,
@@ -1177,7 +1109,6 @@ MeshPtr RbxSceneManager::createSkyboxPlane(
 	return planeMesh;
 }
 
-// OgreSceneManager.cpp:1658
 MeshPtr RbxSceneManager::createSkydomePlane(
                                        BoxPlane bp,
                                        Real curvature,
@@ -1250,7 +1181,6 @@ MeshPtr RbxSceneManager::createSkydomePlane(
 	return planeMesh;
 }
 
-// OgreSceneManager.cpp:1734
 void RbxSceneManager::_updateSceneGraph(Camera* cam)
 {
 	// Process queued needUpdate calls
@@ -1263,7 +1193,6 @@ void RbxSceneManager::_updateSceneGraph(Camera* cam)
 	mSceneRoot->_update(true, false);
 }
 
-// OgreSceneManager.cpp:1748
 void RbxSceneManager::_findVisibleObjects(
 	Camera* cam, VisibleObjectsBoundsInfo* visibleBounds, bool onlyShadowCasters)
 {
@@ -1272,7 +1201,6 @@ void RbxSceneManager::_findVisibleObjects(
 		mDisplayNodes, onlyShadowCasters);
 }
 
-// OgreSceneManager.cpp:1757
 void RbxSceneManager::_renderVisibleObjects(void)
 {
 	RenderQueueInvocationSequence* invocationSequence =
@@ -1290,7 +1218,6 @@ void RbxSceneManager::_renderVisibleObjects(void)
 	}
 }
 
-// OgreSceneManager.cpp:1774
 void RbxSceneManager::renderVisibleObjectsCustomSequence(RenderQueueInvocationSequence* seq)
 {
 	RenderQueueInvocationIterator invocationIt = seq->iterator();
@@ -1331,7 +1258,6 @@ void RbxSceneManager::renderVisibleObjectsCustomSequence(RenderQueueInvocationSe
 	}
 }
 
-// OgreSceneManager.cpp:1817
 void RbxSceneManager::renderVisibleObjectsDefaultSequence(void)
 {
 	// Render each separate queue
@@ -1381,7 +1307,6 @@ void RbxSceneManager::renderVisibleObjectsDefaultSequence(void)
 	} // for each queue group
 }
 
-// OgreSceneManager.cpp:1869
 void RbxSceneManager::renderAdditiveStencilShadowedQueueGroupObjects(
 	RenderQueueGroup* pGroup,
 	QueuedRenderableCollection::OrganisationMode om)
@@ -1454,7 +1379,6 @@ void RbxSceneManager::renderAdditiveStencilShadowedQueueGroupObjects(
 	}// for each priority
 }
 
-// OgreSceneManager.cpp:1949
 void RbxSceneManager::renderModulativeStencilShadowedQueueGroupObjects(
 	RenderQueueGroup* pGroup,
 	QueuedRenderableCollection::OrganisationMode om)
@@ -1529,7 +1453,6 @@ void RbxSceneManager::renderModulativeStencilShadowedQueueGroupObjects(
 	}// for each priority
 }
 
-// OgreSceneManager.cpp:2029
 void RbxSceneManager::renderTextureShadowCasterQueueGroupObjects(
 	RenderQueueGroup* pGroup,
 	QueuedRenderableCollection::OrganisationMode om)
@@ -1579,7 +1502,6 @@ void RbxSceneManager::renderTextureShadowCasterQueueGroupObjects(
 	mDestRenderSystem->setAmbientLight(mAmbientLight.r, mAmbientLight.g, mAmbientLight.b);
 }
 
-// OgreSceneManager.cpp:2080
 void RbxSceneManager::renderModulativeTextureShadowedQueueGroupObjects(
 	RenderQueueGroup* pGroup,
 	QueuedRenderableCollection::OrganisationMode om)
@@ -1712,7 +1634,6 @@ void RbxSceneManager::renderModulativeTextureShadowedQueueGroupObjects(
 	}// for each priority
 }
 
-// OgreSceneManager.cpp:2218
 void RbxSceneManager::renderAdditiveTextureShadowedQueueGroupObjects(
 	RenderQueueGroup* pGroup,
 	QueuedRenderableCollection::OrganisationMode om)
@@ -1820,7 +1741,6 @@ void RbxSceneManager::renderAdditiveTextureShadowedQueueGroupObjects(
 	}// for each priority
 }
 
-// OgreSceneManager.cpp:2334
 void RbxSceneManager::renderTextureShadowReceiverQueueGroupObjects(
 	RenderQueueGroup* pGroup,
 	QueuedRenderableCollection::OrganisationMode om)
@@ -1841,7 +1761,6 @@ void RbxSceneManager::renderTextureShadowReceiverQueueGroupObjects(
 		// Do solids, override light list incase any vertex programs use them
 		renderObjects(pPriorityGrp->getSolidsBasic(), om, false, &nullLightList);
 
-		// Don't render transparents or passes which have shadow receipt disabled
 	}// for each priority
 
 	// reset ambient
@@ -1849,7 +1768,6 @@ void RbxSceneManager::renderTextureShadowReceiverQueueGroupObjects(
 	mDestRenderSystem->setAmbientLight(mAmbientLight.r, mAmbientLight.g, mAmbientLight.b);
 }
 
-// OgreSceneManager.cpp:2364
 void RbxSceneManager::SceneMgrQueuedRenderableVisitor::visit(const Renderable* r)
 {
 	// Give SM a chance to eliminate
@@ -1860,7 +1778,6 @@ void RbxSceneManager::SceneMgrQueuedRenderableVisitor::visit(const Renderable* r
 	}
 }
 
-// OgreSceneManager.cpp:2374
 bool RbxSceneManager::SceneMgrQueuedRenderableVisitor::visit(const Pass* p)
 {
 	// Give SM a chance to eliminate this pass
@@ -1873,7 +1790,6 @@ bool RbxSceneManager::SceneMgrQueuedRenderableVisitor::visit(const Pass* p)
 	return true;
 }
 
-// OgreSceneManager.cpp:2387
 void RbxSceneManager::SceneMgrQueuedRenderableVisitor::visit(const RenderablePass* rp)
 {
 	// Skip this one if we're in transparency cast shadows mode & it doesn't
@@ -1892,7 +1808,6 @@ void RbxSceneManager::SceneMgrQueuedRenderableVisitor::visit(const RenderablePas
 	}
 }
 
-// OgreSceneManager.cpp:2405
 bool RbxSceneManager::validatePassForRendering(const Pass* pass)
 {
 	// Bypass if we're doing a texture shadow render and
@@ -1911,7 +1826,6 @@ bool RbxSceneManager::validatePassForRendering(const Pass* pass)
 	return true;
 }
 
-// OgreSceneManager.cpp:2423
 bool RbxSceneManager::validateRenderableForRendering(const Pass* pass, const Renderable* rend)
 {
 	// Skip this renderable if we're doing modulative texture shadows, it casts shadows
@@ -1937,7 +1851,6 @@ bool RbxSceneManager::validateRenderableForRendering(const Pass* pass, const Ren
 	return true;
 }
 
-// OgreSceneManager.cpp:2449
 void RbxSceneManager::renderObjects(const QueuedRenderableCollection& objs,
 								 QueuedRenderableCollection::OrganisationMode om,
 								 bool doLightIteration,
@@ -1950,7 +1863,6 @@ void RbxSceneManager::renderObjects(const QueuedRenderableCollection& objs,
 	objs.acceptVisitor(mActiveQueuedRenderableVisitor, om);
 }
 
-// OgreSceneManager.cpp:2461
 void RbxSceneManager::_renderQueueGroupObjects(RenderQueueGroup* pGroup,
 										   QueuedRenderableCollection::OrganisationMode om)
 {
@@ -2009,7 +1921,6 @@ void RbxSceneManager::_renderQueueGroupObjects(RenderQueueGroup* pGroup,
 	}
 }
 
-// OgreSceneManager.cpp:2545
 void RbxSceneManager::renderTransparentShadowCasterObjects(
 	const QueuedRenderableCollection& objs,
 	QueuedRenderableCollection::OrganisationMode om, bool doLightIteration,
@@ -2026,7 +1937,6 @@ void RbxSceneManager::renderTransparentShadowCasterObjects(
 	mActiveQueuedRenderableVisitor->transparentShadowCastersMode = false;
 }
 
-// OgreSceneManager.cpp:2873
 ViewPoint RbxSceneManager::getSuggestedViewpoint(bool random)
 {
 	// By default return the origin
@@ -2036,37 +1946,31 @@ ViewPoint RbxSceneManager::getSuggestedViewpoint(bool random)
 	return vp;
 }
 
-// OgreSceneManager.cpp:2891
 FogMode RbxSceneManager::getFogMode(void) const
 {
 	return mFogMode;
 }
 
-// OgreSceneManager.cpp:2896
 const ColourValue& RbxSceneManager::getFogColour(void) const
 {
 	return mFogColour;
 }
 
-// OgreSceneManager.cpp:2901
 Real RbxSceneManager::getFogStart(void) const
 {
 	return mFogStart;
 }
 
-// OgreSceneManager.cpp:2906
 Real RbxSceneManager::getFogEnd(void) const
 {
 	return mFogEnd;
 }
 
-// OgreSceneManager.cpp:2911
 Real RbxSceneManager::getFogDensity(void) const
 {
 	return mFogDensity;
 }
 
-// OgreSceneManager.cpp:2916
 BillboardSet* RbxSceneManager::createBillboardSet(const String& name, unsigned int poolSize)
 {
 	NameValuePairList params;
@@ -2075,38 +1979,32 @@ BillboardSet* RbxSceneManager::createBillboardSet(const String& name, unsigned i
 		createMovableObject(name, BillboardSetFactory::FACTORY_TYPE_NAME, &params));
 }
 
-// OgreSceneManager.cpp:2924
 BillboardSet* RbxSceneManager::getBillboardSet(const String& name) const
 {
 	return static_cast<BillboardSet*>(
 		getMovableObject(name, BillboardSetFactory::FACTORY_TYPE_NAME));
 }
 
-// OgreSceneManager.cpp:2930
 bool RbxSceneManager::hasBillboardSet(const String& name) const
 {
 	return hasMovableObject(name, BillboardSetFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:2936
 void RbxSceneManager::destroyBillboardSet(BillboardSet* set)
 {
 	destroyMovableObject(set);
 }
 
-// OgreSceneManager.cpp:2941
 void RbxSceneManager::destroyBillboardSet(const String& name)
 {
 	destroyMovableObject(name, BillboardSetFactory::FACTORY_TYPE_NAME);
 }
 
-// OgreSceneManager.cpp:2946
 void RbxSceneManager::setDisplaySceneNodes(bool display)
 {
 	mDisplayNodes = display;
 }
 
-// OgreSceneManager.cpp:2951
 Animation* RbxSceneManager::createAnimation(const String& name, Real length)
 {
 	OGRE_LOCK_MUTEX(mAnimationsListMutex)
@@ -2126,7 +2024,6 @@ Animation* RbxSceneManager::createAnimation(const String& name, Real length)
 	return pAnim;
 }
 
-// OgreSceneManager.cpp:2969
 Animation* RbxSceneManager::getAnimation(const String& name) const
 {
 	OGRE_LOCK_MUTEX(mAnimationsListMutex)
@@ -2142,14 +2039,12 @@ Animation* RbxSceneManager::getAnimation(const String& name) const
 	return i->second;
 }
 
-// OgreSceneManager.cpp:2983
 bool RbxSceneManager::hasAnimation(const String& name) const
 {
 	OGRE_LOCK_MUTEX(mAnimationsListMutex)
 	return (mAnimationsList.find(name) != mAnimationsList.end());
 }
 
-// OgreSceneManager.cpp:2989
 void RbxSceneManager::destroyAnimation(const String& name)
 {
 	OGRE_LOCK_MUTEX(mAnimationsListMutex)
@@ -2172,7 +2067,6 @@ void RbxSceneManager::destroyAnimation(const String& name)
 	mAnimationsList.erase(i);
 }
 
-// OgreSceneManager.cpp:3011
 void RbxSceneManager::destroyAllAnimations(void)
 {
 	OGRE_LOCK_MUTEX(mAnimationsListMutex)
@@ -2188,7 +2082,6 @@ void RbxSceneManager::destroyAllAnimations(void)
 	mAnimationsList.clear();
 }
 
-// OgreSceneManager.cpp:3026
 AnimationState* RbxSceneManager::createAnimationState(const String& animName)
 {
 	// Get animation, this will throw an exception if not found
@@ -2198,31 +2091,26 @@ AnimationState* RbxSceneManager::createAnimationState(const String& animName)
 	return mAnimationStates.createAnimationState(animName, 0, anim->getLength());
 }
 
-// OgreSceneManager.cpp:3036
 AnimationState* RbxSceneManager::getAnimationState(const String& animName) const
 {
 	return mAnimationStates.getAnimationState(animName);
 }
 
-// OgreSceneManager.cpp:3042
 bool RbxSceneManager::hasAnimationState(const String& name) const
 {
 	return mAnimationStates.hasAnimationState(name);
 }
 
-// OgreSceneManager.cpp:3047
 void RbxSceneManager::destroyAnimationState(const String& name)
 {
 	mAnimationStates.removeAnimationState(name);
 }
 
-// OgreSceneManager.cpp:3052
 void RbxSceneManager::destroyAllAnimationStates(void)
 {
 	mAnimationStates.removeAllAnimationStates();
 }
 
-// OgreSceneManager.cpp:3138
 void RbxSceneManager::useRenderableViewProjMode(const Renderable* pRend)
 {
 	// Check view matrix
@@ -2246,7 +2134,6 @@ void RbxSceneManager::useRenderableViewProjMode(const Renderable* pRend)
 	}
 }
 
-// OgreSceneManager.cpp:3163
 void RbxSceneManager::resetViewProjMode(void)
 {
 	if (mResetIdentityView)
@@ -2264,13 +2151,11 @@ void RbxSceneManager::resetViewProjMode(void)
 	}
 }
 
-// OgreSceneManager.cpp:3236
 void RbxSceneManager::addRenderQueueListener(RenderQueueListener* newListener)
 {
 	mRenderQueueListeners.push_back(newListener);
 }
 
-// OgreSceneManager.cpp:3241
 void RbxSceneManager::removeRenderQueueListener(RenderQueueListener* delListener)
 {
 	RenderQueueListenerList::iterator i, iend;
@@ -2285,13 +2170,11 @@ void RbxSceneManager::removeRenderQueueListener(RenderQueueListener* delListener
 	}
 }
 
-// OgreSceneManager.cpp:3256
 void RbxSceneManager::addShadowListener(ShadowListener* newListener)
 {
 	mShadowListeners.push_back(newListener);
 }
 
-// OgreSceneManager.cpp:3261
 void RbxSceneManager::removeShadowListener(ShadowListener* delListener)
 {
 	ShadowListenerList::iterator i, iend;
@@ -2306,7 +2189,6 @@ void RbxSceneManager::removeShadowListener(ShadowListener* delListener)
 	}
 }
 
-// OgreSceneManager.cpp:3276
 bool RbxSceneManager::fireRenderQueueStarted(uint8 id, const String& invocation)
 {
 	RenderQueueListenerList::iterator i, iend;
@@ -2320,7 +2202,6 @@ bool RbxSceneManager::fireRenderQueueStarted(uint8 id, const String& invocation)
 	return skip;
 }
 
-// OgreSceneManager.cpp:3289
 bool RbxSceneManager::fireRenderQueueEnded(uint8 id, const String& invocation)
 {
 	RenderQueueListenerList::iterator i, iend;
@@ -2334,7 +2215,6 @@ bool RbxSceneManager::fireRenderQueueEnded(uint8 id, const String& invocation)
 	return repeat;
 }
 
-// OgreSceneManager.cpp:3302
 void RbxSceneManager::fireShadowTexturesUpdated(size_t numberOfShadowTextures)
 {
 	ShadowListenerList::iterator i, iend;
@@ -2346,7 +2226,6 @@ void RbxSceneManager::fireShadowTexturesUpdated(size_t numberOfShadowTextures)
 	}
 }
 
-// OgreSceneManager.cpp:3313
 void RbxSceneManager::fireShadowTexturesPreCaster(Light* light, Camera* camera)
 {
 	ShadowListenerList::iterator i, iend;
@@ -2358,7 +2237,6 @@ void RbxSceneManager::fireShadowTexturesPreCaster(Light* light, Camera* camera)
 	}
 }
 
-// OgreSceneManager.cpp:3324
 void RbxSceneManager::fireShadowTexturesPreReceiver(Light* light, Frustum* f)
 {
 	ShadowListenerList::iterator i, iend;
@@ -2370,7 +2248,6 @@ void RbxSceneManager::fireShadowTexturesPreReceiver(Light* light, Frustum* f)
 	}
 }
 
-// OgreSceneManager.cpp:3335
 void RbxSceneManager::setViewport(Viewport* vp)
 {
 	mCurrentViewport = vp;
@@ -2380,19 +2257,16 @@ void RbxSceneManager::setViewport(Viewport* vp)
 	MaterialManager::getSingleton().setActiveScheme(vp->getMaterialScheme());
 }
 
-// OgreSceneManager.cpp:3344
 void RbxSceneManager::showBoundingBoxes(bool bShow)
 {
 	mShowBoundingBoxes = bShow;
 }
 
-// OgreSceneManager.cpp:3349
 bool RbxSceneManager::getShowBoundingBoxes() const
 {
 	return mShowBoundingBoxes;
 }
 
-// OgreSceneManager.cpp:3354
 void RbxSceneManager::_notifyAutotrackingSceneNode(SceneNode* node, bool autoTrack)
 {
 	if (autoTrack)
@@ -2405,7 +2279,6 @@ void RbxSceneManager::_notifyAutotrackingSceneNode(SceneNode* node, bool autoTra
 	}
 }
 
-// OgreSceneManager.cpp:3366
 void RbxSceneManager::setShadowTechnique(ShadowTechnique technique)
 {
 	mShadowTechnique = technique;
@@ -2452,19 +2325,16 @@ void RbxSceneManager::setShadowTechnique(ShadowTechnique technique)
 	}
 }
 
-// OgreSceneManager.cpp:3413
 void RbxSceneManager::_suppressShadows(bool suppress)
 {
 	mSuppressShadows = suppress;
 }
 
-// OgreSceneManager.cpp:3418
 void RbxSceneManager::_suppressRenderStateChanges(bool suppress)
 {
 	mSuppressRenderStateChanges = suppress;
 }
 
-// OgreSceneManager.cpp:3423
 void RbxSceneManager::updateRenderQueueSplitOptions(void)
 {
 	if (isShadowTechniqueStencilBased())
@@ -2500,7 +2370,6 @@ void RbxSceneManager::updateRenderQueueSplitOptions(void)
 	}
 }
 
-// OgreSceneManager.cpp:3460
 void RbxSceneManager::updateRenderQueueGroupSplitOptions(RenderQueueGroup* group,
 	bool suppressShadows, bool suppressRenderState)
 {
@@ -2537,13 +2406,11 @@ void RbxSceneManager::updateRenderQueueGroupSplitOptions(RenderQueueGroup* group
 	}
 }
 
-// OgreSceneManager.cpp:3498
 void RbxSceneManager::_notifyLightsDirty(void)
 {
 	++mLightsDirtyCounter;
 }
 
-// OgreSceneManager.cpp:3520
 void RbxSceneManager::findLightsAffectingFrustum(const Camera* camera)
 {
 	// Basic iteration for this SM
@@ -2640,7 +2507,6 @@ void RbxSceneManager::findLightsAffectingFrustum(const Camera* camera)
 	}
 }
 
-// OgreSceneManager.cpp:3619
 bool RbxSceneManager::ShadowCasterSceneQueryListener::queryResult(
 	MovableObject* object)
 {
@@ -2696,7 +2562,6 @@ bool RbxSceneManager::ShadowCasterSceneQueryListener::queryResult(
 	return true;
 }
 
-// OgreSceneManager.cpp:3676
 bool RbxSceneManager::ShadowCasterSceneQueryListener::queryResult(
 	SceneQuery::WorldFragment* fragment)
 {
@@ -2704,7 +2569,6 @@ bool RbxSceneManager::ShadowCasterSceneQueryListener::queryResult(
 	return true;
 }
 
-// OgreSceneManager.cpp:3754
 void RbxSceneManager::initShadowVolumeMaterials(void)
 {
 	/* This should have been set in the SceneManager constructor, but if you
@@ -2792,8 +2656,6 @@ void RbxSceneManager::initShadowVolumeMaterials(void)
 					GpuProgramParameters::ACT_SHADOW_EXTRUSION_DISTANCE);
 			}
 			matStencil->compile();
-			// Nothing else, we don't use this like a 'real' pass anyway,
-			// it's more of a placeholder
 		}
 		else
 		{
@@ -2908,7 +2770,6 @@ void RbxSceneManager::initShadowVolumeMaterials(void)
 	mShadowMaterialInitDone = true;
 }
 
-// OgreSceneManager.cpp:3964
 const Pass* RbxSceneManager::deriveShadowCasterPass(const Pass* pass)
 {
 	if (isShadowTechniqueTextureBased())
@@ -3014,7 +2875,6 @@ const Pass* RbxSceneManager::deriveShadowCasterPass(const Pass* pass)
 	}
 }
 
-// OgreSceneManager.cpp:4077
 const Pass* RbxSceneManager::deriveShadowReceiverPass(const Pass* pass)
 {
 	if (isShadowTechniqueTextureBased())
@@ -3174,7 +3034,6 @@ const Pass* RbxSceneManager::deriveShadowReceiverPass(const Pass* pass)
 	}
 }
 
-// OgreSceneManager.cpp:4247
 void RbxSceneManager::renderShadowVolumesToStencil(const Light* light, const Camera* camera)
 {
 	// Get the shadow caster list
@@ -3404,7 +3263,6 @@ void RbxSceneManager::renderShadowVolumesToStencil(const Light* light, const Cam
 	}
 }
 
-// OgreSceneManager.cpp:4480
 void RbxSceneManager::renderShadowVolumeObjects(ShadowCaster::ShadowRenderableListIterator iShadowRenderables,
                                              Pass* pass,
                                              const LightList *manualLightList,
@@ -3482,7 +3340,6 @@ void RbxSceneManager::renderShadowVolumeObjects(ShadowCaster::ShadowRenderableLi
 	}
 }
 
-// OgreSceneManager.cpp:4560
 void RbxSceneManager::setShadowVolumeStencilState(bool secondpass, bool zfail, bool twosided)
 {
 	// Determinate the best stencil operation
@@ -3535,7 +3392,6 @@ void RbxSceneManager::setShadowVolumeStencilState(bool secondpass, bool zfail, b
 	}
 }
 
-// OgreSceneManager.cpp:4612
 void RbxSceneManager::setShadowColour(const ColourValue& colour)
 {
 	mShadowColour = colour;
@@ -3549,32 +3405,27 @@ void RbxSceneManager::setShadowColour(const ColourValue& colour)
 	}
 }
 
-// OgreSceneManager.cpp:4625
 const ColourValue& RbxSceneManager::getShadowColour(void) const
 {
 	return mShadowColour;
 }
 
-// OgreSceneManager.cpp:4630
 void RbxSceneManager::setShadowFarDistance(Real distance)
 {
 	mShadowFarDist = distance;
 	mShadowFarDistSquared = distance * distance;
 }
 
-// OgreSceneManager.cpp:4636
 void RbxSceneManager::setShadowDirectionalLightExtrusionDistance(Real dist)
 {
 	mShadowDirLightExtrudeDist = dist;
 }
 
-// OgreSceneManager.cpp:4641
 Real RbxSceneManager::getShadowDirectionalLightExtrusionDistance(void) const
 {
 	return mShadowDirLightExtrudeDist;
 }
 
-// OgreSceneManager.cpp:4646
 void RbxSceneManager::setShadowIndexBufferSize(size_t size)
 {
 	if (!mShadowIndexBuffer.isNull() && size != mShadowIndexBufferSize)
@@ -3589,7 +3440,6 @@ void RbxSceneManager::setShadowIndexBufferSize(size_t size)
 	mShadowIndexBufferSize = size;
 }
 
-// OgreSceneManager.cpp:4660
 void RbxSceneManager::setShadowTextureConfig(size_t shadowIndex, unsigned short width,
 	unsigned short height, PixelFormat format)
 {
@@ -3601,7 +3451,6 @@ void RbxSceneManager::setShadowTextureConfig(size_t shadowIndex, unsigned short 
 	setShadowTextureConfig(shadowIndex, conf);
 }
 
-// OgreSceneManager.cpp:4673
 void RbxSceneManager::setShadowTextureConfig(size_t shadowIndex,
 	const ShadowTextureConfig& config)
 {
@@ -3617,7 +3466,6 @@ void RbxSceneManager::setShadowTextureConfig(size_t shadowIndex,
 	mShadowTextureConfigDirty = true;
 }
 
-// OgreSceneManager.cpp:4694
 void RbxSceneManager::setShadowTextureSize(unsigned short size)
 {
 	// default all current
@@ -3632,7 +3480,6 @@ void RbxSceneManager::setShadowTextureSize(unsigned short size)
 	}
 }
 
-// OgreSceneManager.cpp:4709
 void RbxSceneManager::setShadowTextureCount(size_t count)
 {
 	// Change size, any new items will take default
@@ -3643,7 +3490,6 @@ void RbxSceneManager::setShadowTextureCount(size_t count)
 	}
 }
 
-// OgreSceneManager.cpp:4719
 void RbxSceneManager::setShadowTexturePixelFormat(PixelFormat fmt)
 {
 	for (ShadowTextureConfigList::iterator i = mShadowTextureConfigList.begin();
@@ -3657,7 +3503,6 @@ void RbxSceneManager::setShadowTexturePixelFormat(PixelFormat fmt)
 	}
 }
 
-// OgreSceneManager.cpp:4732
 void RbxSceneManager::setShadowTextureSettings(unsigned short size,
 	unsigned short count, PixelFormat fmt)
 {
@@ -3674,7 +3519,6 @@ void RbxSceneManager::setShadowTextureSettings(unsigned short size,
 	}
 }
 
-// OgreSceneManager.cpp:4748
 const TexturePtr& RbxSceneManager::getShadowTexture(size_t shadowIndex)
 {
 	if (shadowIndex >= mShadowTextureConfigList.size())
@@ -3689,7 +3533,6 @@ const TexturePtr& RbxSceneManager::getShadowTexture(size_t shadowIndex)
 	return mShadowTextures[shadowIndex];
 }
 
-// OgreSceneManager.cpp:4763
 void RbxSceneManager::setShadowTextureSelfShadow(bool selfShadow)
 {
 	mShadowTextureSelfShadow = selfShadow;
@@ -3697,7 +3540,6 @@ void RbxSceneManager::setShadowTextureSelfShadow(bool selfShadow)
 		getRenderQueue()->setShadowCastersCannotBeReceivers(!selfShadow);
 }
 
-// OgreSceneManager.cpp:4770
 void RbxSceneManager::setShadowTextureCasterMaterial(const String& name)
 {
 	if (name.empty())
@@ -3727,7 +3569,6 @@ void RbxSceneManager::setShadowTextureCasterMaterial(const String& name)
 	}
 }
 
-// OgreSceneManager.cpp:4799
 void RbxSceneManager::setShadowTextureReceiverMaterial(const String& name)
 {
 	if (name.empty())
@@ -3773,19 +3614,16 @@ void RbxSceneManager::setShadowTextureReceiverMaterial(const String& name)
 	}
 }
 
-// OgreSceneManager.cpp:4847
 void RbxSceneManager::setShadowCameraSetup(const ShadowCameraSetupPtr& shadowSetup)
 {
 	mDefaultShadowCameraSetup = shadowSetup;
 }
 
-// OgreSceneManager.cpp:4853
 const ShadowCameraSetupPtr& RbxSceneManager::getShadowCameraSetup() const
 {
 	return mDefaultShadowCameraSetup;
 }
 
-// OgreSceneManager.cpp:4858
 void RbxSceneManager::ensureShadowTexturesCreated()
 {
 	if (mShadowTextureConfigDirty)
@@ -3874,7 +3712,6 @@ void RbxSceneManager::ensureShadowTexturesCreated()
 	}
 }
 
-// OgreSceneManager.cpp:4951
 void RbxSceneManager::destroyShadowTextures(void)
 {
 	ShadowTextureList::iterator i, iend;
@@ -3907,7 +3744,6 @@ void RbxSceneManager::destroyShadowTextures(void)
 	mShadowTextureConfigDirty = true;
 }
 
-// OgreSceneManager.cpp:4985
 void RbxSceneManager::prepareShadowTextures(Camera* cam, Viewport* vp)
 {
 	// create shadow textures if needed
@@ -4000,7 +3836,6 @@ void RbxSceneManager::prepareShadowTextures(Camera* cam, Viewport* vp)
 	ShadowTextureManager::getSingleton().clearUnused();
 }
 
-// OgreSceneManager.cpp:5078
 StaticGeometry* RbxSceneManager::createStaticGeometry(const String& name)
 {
 	// Check not existing
@@ -4016,7 +3851,6 @@ StaticGeometry* RbxSceneManager::createStaticGeometry(const String& name)
 	return ret;
 }
 
-// OgreSceneManager.cpp:5092
 StaticGeometry* RbxSceneManager::getStaticGeometry(const String& name) const
 {
 	StaticGeometryList::const_iterator i = mStaticGeometryList.find(name);
@@ -4030,19 +3864,16 @@ StaticGeometry* RbxSceneManager::getStaticGeometry(const String& name) const
 	return i->second;
 }
 
-// OgreSceneManager.cpp:5104
 bool RbxSceneManager::hasStaticGeometry(const String& name) const
 {
 	return (mStaticGeometryList.find(name) != mStaticGeometryList.end());
 }
 
-// OgreSceneManager.cpp:5110
 void RbxSceneManager::destroyStaticGeometry(StaticGeometry* geom)
 {
 	destroyStaticGeometry(geom->getName());
 }
 
-// OgreSceneManager.cpp:5115
 void RbxSceneManager::destroyStaticGeometry(const String& name)
 {
 	StaticGeometryList::iterator i = mStaticGeometryList.find(name);
@@ -4053,7 +3884,6 @@ void RbxSceneManager::destroyStaticGeometry(const String& name)
 	}
 }
 
-// OgreSceneManager.cpp:5126
 void RbxSceneManager::destroyAllStaticGeometry(void)
 {
 	StaticGeometryList::iterator i, iend;
@@ -4065,7 +3895,6 @@ void RbxSceneManager::destroyAllStaticGeometry(void)
 	mStaticGeometryList.clear();
 }
 
-// OgreSceneManager.cpp:5137
 InstancedGeometry* RbxSceneManager::createInstancedGeometry(const String& name)
 {
 	// Check not existing
@@ -4081,7 +3910,6 @@ InstancedGeometry* RbxSceneManager::createInstancedGeometry(const String& name)
 	return ret;
 }
 
-// OgreSceneManager.cpp:5151
 InstancedGeometry* RbxSceneManager::getInstancedGeometry(const String& name) const
 {
 	InstancedGeometryList::const_iterator i = mInstancedGeometryList.find(name);
@@ -4095,13 +3923,11 @@ InstancedGeometry* RbxSceneManager::getInstancedGeometry(const String& name) con
 	return i->second;
 }
 
-// OgreSceneManager.cpp:5163
 void RbxSceneManager::destroyInstancedGeometry(InstancedGeometry* geom)
 {
 	destroyInstancedGeometry(geom->getName());
 }
 
-// OgreSceneManager.cpp:5168
 void RbxSceneManager::destroyInstancedGeometry(const String& name)
 {
 	InstancedGeometryList::iterator i = mInstancedGeometryList.find(name);
@@ -4112,7 +3938,6 @@ void RbxSceneManager::destroyInstancedGeometry(const String& name)
 	}
 }
 
-// OgreSceneManager.cpp:5179
 void RbxSceneManager::destroyAllInstancedGeometry(void)
 {
 	InstancedGeometryList::iterator i, iend;
@@ -4124,7 +3949,6 @@ void RbxSceneManager::destroyAllInstancedGeometry(void)
 	mInstancedGeometryList.clear();
 }
 
-// OgreSceneManager.cpp:5191
 AxisAlignedBoxSceneQuery*
 RbxSceneManager::createAABBQuery(const AxisAlignedBox& box, unsigned long mask)
 {
@@ -4134,7 +3958,6 @@ RbxSceneManager::createAABBQuery(const AxisAlignedBox& box, unsigned long mask)
 	return q;
 }
 
-// OgreSceneManager.cpp:5200
 SphereSceneQuery*
 RbxSceneManager::createSphereQuery(const Sphere& sphere, unsigned long mask)
 {
@@ -4144,7 +3967,6 @@ RbxSceneManager::createSphereQuery(const Sphere& sphere, unsigned long mask)
 	return q;
 }
 
-// OgreSceneManager.cpp:5209
 PlaneBoundedVolumeListSceneQuery*
 RbxSceneManager::createPlaneBoundedVolumeQuery(const PlaneBoundedVolumeList& volumes,
 											unsigned long mask)
@@ -4155,7 +3977,6 @@ RbxSceneManager::createPlaneBoundedVolumeQuery(const PlaneBoundedVolumeList& vol
 	return q;
 }
 
-// OgreSceneManager.cpp:5220
 RaySceneQuery*
 RbxSceneManager::createRayQuery(const Ray& ray, unsigned long mask)
 {
@@ -4165,7 +3986,6 @@ RbxSceneManager::createRayQuery(const Ray& ray, unsigned long mask)
 	return q;
 }
 
-// OgreSceneManager.cpp:5229
 IntersectionSceneQuery*
 RbxSceneManager::createIntersectionQuery(unsigned long mask)
 {
@@ -4174,13 +3994,11 @@ RbxSceneManager::createIntersectionQuery(unsigned long mask)
 	return q;
 }
 
-// OgreSceneManager.cpp:5237
 void RbxSceneManager::destroyQuery(SceneQuery* query)
 {
 	delete query;
 }
 
-// OgreSceneManager.cpp:5243
 SceneManager::MovableObjectCollection*
 RbxSceneManager::getMovableObjectCollection(const String& typeName)
 {
@@ -4202,7 +4020,6 @@ RbxSceneManager::getMovableObjectCollection(const String& typeName)
 	}
 }
 
-// OgreSceneManager.cpp:5264
 const SceneManager::MovableObjectCollection*
 RbxSceneManager::getMovableObjectCollection(const String& typeName) const
 {
@@ -4224,7 +4041,6 @@ RbxSceneManager::getMovableObjectCollection(const String& typeName) const
 	}
 }
 
-// OgreSceneManager.cpp:5283
 MovableObject* RbxSceneManager::createMovableObject(const String& name,
 	const String& typeName, const NameValuePairList* params)
 {
@@ -4251,7 +4067,6 @@ MovableObject* RbxSceneManager::createMovableObject(const String& name,
 	}
 }
 
-// OgreSceneManager.cpp:5309
 void RbxSceneManager::destroyMovableObject(const String& name, const String& typeName)
 {
 	MovableObjectCollection* objectMap = getMovableObjectCollection(typeName);
@@ -4270,7 +4085,6 @@ void RbxSceneManager::destroyMovableObject(const String& name, const String& typ
 	}
 }
 
-// OgreSceneManager.cpp:5327
 void RbxSceneManager::destroyAllMovableObjectsByType(const String& typeName)
 {
 	MovableObjectCollection* objectMap = getMovableObjectCollection(typeName);
@@ -4292,7 +4106,6 @@ void RbxSceneManager::destroyAllMovableObjectsByType(const String& typeName)
 	}
 }
 
-// OgreSceneManager.cpp:5348
 void RbxSceneManager::destroyAllMovableObjects(void)
 {
 	// Lock collection mutex
@@ -4325,7 +4138,6 @@ void RbxSceneManager::destroyAllMovableObjects(void)
 	}
 }
 
-// OgreSceneManager.cpp:5381
 MovableObject* RbxSceneManager::getMovableObject(const String& name, const String& typeName) const
 {
 	const MovableObjectCollection* objectMap = getMovableObjectCollection(typeName);
@@ -4344,7 +4156,6 @@ MovableObject* RbxSceneManager::getMovableObject(const String& name, const Strin
 	}
 }
 
-// OgreSceneManager.cpp:5399
 bool RbxSceneManager::hasMovableObject(const String& name, const String& typeName) const
 {
 	OGRE_LOCK_MUTEX(mMovableObjectCollectionMapMutex)
@@ -4360,7 +4171,6 @@ bool RbxSceneManager::hasMovableObject(const String& name, const String& typeNam
 	}
 }
 
-// OgreSceneManager.cpp:5416
 SceneManager::MovableObjectIterator
 RbxSceneManager::getMovableObjectIterator(const String& typeName)
 {
@@ -4369,13 +4179,11 @@ RbxSceneManager::getMovableObjectIterator(const String& typeName)
 	return MovableObjectIterator(objectMap->map.begin(), objectMap->map.end());
 }
 
-// OgreSceneManager.cpp:5423
 void RbxSceneManager::destroyMovableObject(MovableObject* m)
 {
 	destroyMovableObject(m->getName(), m->getMovableType());
 }
 
-// OgreSceneManager.cpp:5428
 void RbxSceneManager::injectMovableObject(MovableObject* m)
 {
 	MovableObjectCollection* objectMap = getMovableObjectCollection(m->getMovableType());
@@ -4386,7 +4194,6 @@ void RbxSceneManager::injectMovableObject(MovableObject* m)
 	}
 }
 
-// OgreSceneManager.cpp:5438
 void RbxSceneManager::extractMovableObject(const String& name, const String& typeName)
 {
 	MovableObjectCollection* objectMap = getMovableObjectCollection(typeName);
@@ -4401,13 +4208,11 @@ void RbxSceneManager::extractMovableObject(const String& name, const String& typ
 	}
 }
 
-// OgreSceneManager.cpp:5453
 void RbxSceneManager::extractMovableObject(MovableObject* m)
 {
 	extractMovableObject(m->getName(), m->getMovableType());
 }
 
-// OgreSceneManager.cpp:5458
 void RbxSceneManager::extractAllMovableObjectsByType(const String& typeName)
 {
 	MovableObjectCollection* objectMap = getMovableObjectCollection(typeName);
@@ -4418,7 +4223,6 @@ void RbxSceneManager::extractAllMovableObjectsByType(const String& typeName)
 	}
 }
 
-// OgreSceneManager.cpp:5468
 void RbxSceneManager::_injectRenderWithPass(Pass *pass, Renderable *rend, bool shadowDerivation )
 {
 	// render something as if it came from the current queue
@@ -5115,8 +4919,6 @@ void RbxSceneManager::renderSingleObject(const Renderable* rend, const Pass* pas
 }
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template class Ogre::ConstMapIterator<std::map<unsigned short,Ogre::NodeAnimationTrack *,std::less<unsigned short>,std::allocator<std::pair<unsigned short const ,Ogre::NodeAnimationTrack *> > > >;
 template class Ogre::ConstMapIterator<std::map<unsigned short,Ogre::NumericAnimationTrack *,std::less<unsigned short>,std::allocator<std::pair<unsigned short const ,Ogre::NumericAnimationTrack *> > > >;
 template class Ogre::ConstVectorIterator<std::list<Ogre::AnimationState *,std::allocator<Ogre::AnimationState *> > >;

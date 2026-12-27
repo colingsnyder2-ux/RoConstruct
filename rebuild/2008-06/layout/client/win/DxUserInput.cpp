@@ -66,12 +66,7 @@ namespace RBX
 			if (mouse->Acquire() == 0)
 			{
 				G3D::Vector2 offset = position - clientRect().center();
-#ifdef DXUSERINPUT_HEADER_RETURNS_VECTOR2_004672E0
-				// 00467670
-				lastPosition = sub_004672e0(offset, -10);
-#else
 				lastPosition = sub_004672e0(offset, offset, -10);
-#endif
 				mouseAcquired = true;
 				dragging = false;
 			}

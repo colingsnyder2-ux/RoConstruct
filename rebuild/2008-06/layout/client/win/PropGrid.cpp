@@ -404,29 +404,13 @@ void XItem<T, GridItem, Descriptor>::applyValue(const T& value)
 	}
 }
 
-template class std::_Vector_val<RBX::Reflection::ClassDescriptor const*,
-    std::allocator<RBX::Reflection::ClassDescriptor const*> >;
 template void XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::applyValue(
     const bool&);
 template void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::applyValue(
     const float&);
 template void XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::applyValue(const int&);
-template void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::applyValue(const RBX::Soundscape::SoundId&);
-template void XItem<RBX::TextureId, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::applyValue(const RBX::TextureId&);
-template void XItem<G3D::Vector3, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::applyValue(const G3D::Vector3&);
-template void XItem<int, CXTPPropertyGridItemEnum, RBX::Reflection::EnumPropertyDescriptor>::applyValue(const int&);
 template void XItem<G3D::Color3, CXTPPropertyGridItemColor,
     RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >::applyValue(const G3D::Color3&);
-template void XItem<RBX::BrickColor, CPropertyGridItemBrickColor,
-    RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor> >::applyValue(const RBX::BrickColor&);
-template void XItem<std::string, CXTPPropertyGridItem, RBX::Reflection::PropertyDescriptor>::applyValue(
-    const std::string&);
-
-template class boost::shared_ptr<boost::recursive_mutex>;
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>;
 
 inline void CPropGrid::rebuild(const RBX::Reflection::ClassDescriptor* descriptor)
 {
@@ -445,50 +429,6 @@ extern "C" unsigned __fastcall fn_004023f0(unsigned* self, int unusedEdx, const 
 	*self = *src;
 	return 0;
 }
-
-// INFERRED: the disassembly pushes no stack arguments before the call, so the
-// callee is declared with zero stack args here, unlike the 2-arg prototype in
-// the task text. It is probably the default constructor of a member (e.g. a
-// vertex or point sub-object).
-extern "C" int __fastcall fn_00542930(void* self, int unusedEdx);
-
-namespace Wml
-{
-	// INFERRED: no class header was available, so this is a minimal layout.
-	template<class Real>
-	class ConvexHull2
-	{
-	public:
-		class SortedVertex
-		{
-		public:
-			SortedVertex();
-			// INFERRED: members are unknown; the constructor only forwards to fn_00542930.
-			Real m_afData[3];
-		};
-	};
-
-	template<>
-	inline ConvexHull2<float>::SortedVertex::SortedVertex()
-	{
-		fn_00542930(this, 0);
-	}
-} // namespace Wml
-
-// INFERRED: opaque G3D::ReferenceCountedPointer<Texture>; layout is one pointer.
-struct TexPtr
-{
-	void* p;
-};
-
-struct TexOwner
-{
-	char pad[0x2c];
-	TexPtr tex;
-};
-
-template class boost::_bi::value<CPropGrid*>;
-template class boost::_bi::value<RBX::Reflection::ClassDescriptor const*>;
 
 // 0042b950: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
@@ -509,101 +449,6 @@ void c2770_FunctorInst_0042b950_1(F g)
 
 #pragma inline_depth()
 #pragma auto_inline(on)
-
-extern "C" int __fastcall fn_0041a820(void* self, int unusedEdx, int a1);
-
-// INFERRED: holder<boost::function<void(shared_ptr<Instance>)>> is 0x28 bytes:
-// vtable at +0, 'held' (the boost::function) at +8. Its copy constructor is fn_0041a820,
-// a real __thiscall constructor that returns 'this'. It is declared but not defined here,
-// so the compiler emits a thiscall (no edx setup) and uses the returned this in eax.
-struct HolderFn
-{
-	char data[0x28];
-	HolderFn(const void* value);
-};
-
-// Alias the member-constructor symbol to the fixed-convention fn_ name.
-#pragma comment(linker, "/alternatename:??0HolderFn@@QAE@PBX@Z=@fn_0041a820@12")
-
-// INFERRED: boost::shared_ptr<T> ctor(T* p): sp_counted_base_impl<T*, checked_deleter<T>> with use=1, weak=1, ptr at +0xc.
-
-struct CountedBase
-{
-	int use;
-	int weak;
-	void* ptr;
-
-	virtual ~CountedBase() {}
-
-	virtual void dispose() {}
-
-	virtual void destroy() {}
-};
-
-struct SharedPtrHolder
-{
-	CountedBase* pn;
-};
-
-// INFERRED: this is a boost::signals connect() wrapper that forwards to
-// signal_base_impl::connect_slot(slot_any, name_any, shared_ptr<data_t>, at).
-// Boost types are modelled as opaque structs because no headers were available.
-
-struct SigConnection
-{ // returned through the hidden pointer (arg1)
-	int pad0;
-	int body;
-	int count;
-	char controlling;
-};
-
-struct SlotData
-{
-	char pad[8];
-	int func; // +8: function being wrapped
-};
-
-struct SlotBase
-{ // boost::signals::detail::slot_base
-
-	struct Data
-	{
-		char pad[0x1c];
-	}* dummy;
-};
-
-struct SlotObj
-{
-	char* data; // shared_ptr<data_t>::px, checked at +0x1c
-};
-
-struct SpCountBase
-{
-	virtual void dispose() = 0;
-	virtual void destroy() = 0;
-};
-
-struct SharedPtrInt
-{
-	int* px;
-	SpCountBase* pn;
-};
-
-struct AnyHolder
-{
-	struct Placeholder
-	{
-		virtual ~Placeholder() {}
-	}* content;
-};
-
-struct SignalImpl;
-
-struct SignalOwner
-{
-	SignalImpl* impl;
-};
-
 struct Flag
 {
 	bool value;
@@ -630,5 +475,3 @@ extern "C" void __cdecl fn_0042b870(const void* source, void* destination, int o
 		*static_cast<const void**>(destination) = g_0092e9b8;
 	}
 }
-
-template class RBX::Reflection::BoundFuncDesc<class DHTMLWindow, void __cdecl(void), 0>;

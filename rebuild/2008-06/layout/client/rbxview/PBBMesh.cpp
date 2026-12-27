@@ -117,32 +117,3 @@ extern "C" void fn_004ec220()
 
 	((RBX::GuidRegistryMutex*)((char*)r + 0x10))->unlock();
 }
-
-// INFERRED: opaque types; singleton cache with mutex at +0x10 and map at +0x3c
-struct Vec3
-{
-	float x, y, z;
-};
-
-struct Vec2
-{
-	float x, y;
-};
-
-struct Key
-{
-	Vec3 v;
-	int normalId;
-	Vec2 uv;
-};
-
-extern long g_once_flag_00972738;
-
-struct Cache
-{
-	char pad[0x10];
-	char mutex[0x2c];
-	char map[1];
-};
-
-extern Cache* g_cache_00972724;

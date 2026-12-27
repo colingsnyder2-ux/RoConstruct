@@ -55,9 +55,6 @@ void RBX::TextureProxyBase::setFloatProperty(float value)
 	floatProperty = value;
 }
 
-#pragma optimize("", off)
-#pragma optimize("", on)
-
 template void G3D::RenderDevice::sendIndices<unsigned short>(
     G3D::RenderDevice::Primitive, const G3D::Array<unsigned short>&);
 

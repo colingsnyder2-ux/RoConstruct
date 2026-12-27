@@ -42,7 +42,6 @@ namespace RBX
 	{
 		return Name::declare<sAuthoringSettings>();
 	}
-
 } // namespace RBX
 
 AuthoringSettings::AuthoringSettings() : showDepricatedObjects(false), showPreliminaryObjects(true) {}
@@ -51,8 +50,6 @@ static RBX::Reflection::BoundProp<bool, 1> prop_ShowDepricatedObjects("ShowDepri
     &AuthoringSettings::showDepricatedObjects, RBX::Reflection::PropertyDescriptor::STANDARD);
 
 template AuthoringSettings& RBX::GlobalSettingsItem<AuthoringSettings, sAuthoringSettings>::singleton();
-template class boost::shared_ptr<RBX::GlobalSettings>;
-template void RBX::Name::callDoDeclare< ::sAuthoringSettings>();
 
 // INFERRED: object name (not in the binary).
 static RBX::Reflection::BoundProp<bool, 1> prop_ShowPreliminaryObjects("ShowPreliminaryObjects", "Browsing",

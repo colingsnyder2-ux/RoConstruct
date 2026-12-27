@@ -262,14 +262,6 @@ namespace RBX
 	}
 }
 
-// INFERRED: 0x802890 is the import slot for MSVCR90!_invalid_parameter_noinfo,
-// modelled as a function pointer variable, as in the byte-exact analog.
-extern "C" void(__cdecl* g_00802890)();
-
-// INFERRED: the two type descriptors passed to ___RTDynamicCast (source and target types).
-extern "C" char g_0092907c;
-extern "C" char g_00951950;
-
 // ___RTDynamicCast
 
 struct Container;
@@ -287,49 +279,6 @@ struct Container
 	unsigned char* last;
 };
 
-struct Service
-{
-	unsigned char padding[0x108];
-	Container* items;
-};
-
-template class RBX::Reflection::EnumDesc<enum RBX::HopperBin::BinType>;
-template class RBX::Reflection::SignalDescImpl<0, void(void)>;
-template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::HopperBin::BinType>;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::HopperBin::BinType> >;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<std::pair<RBX::Name const* const, enum RBX::HopperBin::BinType> > >;
-template class std::_Tmap_traits<RBX::Name const*, enum RBX::HopperBin::BinType, std::less<RBX::Name const*>,
-    std::allocator<std::pair<RBX::Name const* const, enum RBX::HopperBin::BinType> >, 0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const*, enum RBX::HopperBin::BinType, std::less<RBX::Name const*>,
-    std::allocator<std::pair<RBX::Name const* const, enum RBX::HopperBin::BinType> >, 0> >;
-template class std::_Vector_val<enum RBX::HopperBin::BinType, std::allocator<enum RBX::HopperBin::BinType> >;
-template class std::allocator<
-    std::_Tree_nod<std::_Tmap_traits<RBX::Name const*, enum RBX::HopperBin::BinType, std::less<RBX::Name const*>,
-        std::allocator<std::pair<RBX::Name const* const, enum RBX::HopperBin::BinType> >, 0> >::_Node*>;
-template class std::map<RBX::Name const*, enum RBX::HopperBin::BinType, std::less<RBX::Name const*>,
-    std::allocator<std::pair<RBX::Name const* const, enum RBX::HopperBin::BinType> > >;
-template class std::vector<enum RBX::HopperBin::BinType, std::allocator<enum RBX::HopperBin::BinType> >;
-template void RBX::Name::callDoDeclare<RBX::sHopperBin>();
-template void RBX::Name::callDoDeclare<RBX::sBackpackItem>();
-
-extern "C" char g_0083ba4c[]; // INFERRED: unnamed global at 0x0083ba4c in the original
-extern "C" char g_0083ba68[]; // INFERRED: unnamed global at 0x0083ba68 in the original
-extern "C" char g_0083ba70[]; // INFERRED: unnamed global at 0x0083ba70 in the original
-extern "C" char g_0083ba7c[]; // INFERRED: unnamed global at 0x0083ba7c in the original
-extern "C" char g_0083ba94[]; // INFERRED: unnamed global at 0x0083ba94 in the original
-extern "C" char g_0083baa0[]; // INFERRED: unnamed global at 0x0083baa0 in the original
-extern "C" char g_0083bab0[]; // INFERRED: unnamed global at 0x0083bab0 in the original
-extern "C" char g_0083babc[]; // INFERRED: unnamed global at 0x0083babc in the original
-extern "C" char g_0083bacc[]; // INFERRED: unnamed global at 0x0083bacc in the original
-extern "C" char g_0083badc[]; // INFERRED: unnamed global at 0x0083badc in the original
-extern "C" char g_0083baec[]; // INFERRED: unnamed global at 0x0083baec in the original
-extern "C" char g_0083bafc[]; // INFERRED: unnamed global at 0x0083bafc in the original
-extern "C" char g_0083bb0c[]; // INFERRED: unnamed global at 0x0083bb0c in the original
-extern "C" char g_0083bb1c[]; // INFERRED: unnamed global at 0x0083bb1c in the original
-extern "C" char g_0083bb24[]; // INFERRED: unnamed global at 0x0083bb24 in the original
-extern "C" char g_0083bb2c[]; // INFERRED: unnamed global at 0x0083bb2c in the original
-extern "C" char g_0083bb3c[]; // INFERRED: unnamed global at 0x0083bb3c in the original
 // INFERRED: class type unknown; target is a destructor-like body that resets vtables then tail-jumps to a shared cleanup.
 
 namespace RBX
@@ -382,15 +331,7 @@ namespace RBX
 		}
 		return NULL;
 	}
-}
 
-template class boost::shared_ptr<RBX::GuiItem>;
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Backpack, RBX::Hopper,
-    RBX::sBackpack>::Creator::create() const;
-
-namespace RBX
-{
 	static __declspec(noinline) void checkRunPermissions(Instance* instance)
 	{
 		if (Network::Client::clientIsPresent(instance, true) && !Network::Server::serverIsPresent(instance, true))
@@ -728,30 +669,3 @@ namespace RBX
 			clearLocalCharacter();
 	}
 }
-
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance, RBX::DescendantAdded>*,
-    std::allocator<RBX::Listener<RBX::Instance, RBX::DescendantAdded>*> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance, RBX::DescendantRemoving>*,
-    std::allocator<RBX::Listener<RBX::Instance, RBX::DescendantRemoving>*> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*,
-    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*,
-    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Instance, RBX::DescendantAdded>*,
-    std::allocator<RBX::Listener<RBX::Instance, RBX::DescendantAdded>*> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Instance, RBX::DescendantRemoving>*,
-    std::allocator<RBX::Listener<RBX::Instance, RBX::DescendantRemoving>*> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*,
-    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*,
-    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*> >;
-template class std::vector<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*,
-    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*> >;
-template class std::vector<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*,
-    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*> >;
-
-template class RBX::Listener<RBX::Instance, RBX::DescendantAdded>;
-template class RBX::Listener<RBX::Instance, RBX::DescendantRemoving>;
-template class RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>;
-template class RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>;
-template class boost::shared_ptr<RBX::LocalBackpackItem>;

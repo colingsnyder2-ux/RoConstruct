@@ -124,8 +124,6 @@ namespace RBX
 
 		// INFERRED: TextureId properties are typed as ContentId (original ctor 005978a0 evaluates singleton<ContentId>()).
 		template<> inline const Type& Type::singleton<TextureId>() { return Type::singleton<ContentId>(); }
-		template TypedPropertyDescriptor<TextureId>::TypedPropertyDescriptor(ClassDescriptor&, const char*, const char*,
-			std::auto_ptr<TypedPropertyDescriptor<TextureId>::GetSet>, PropertyDescriptor::Functionality);
 
 template<> void TypedPropertyDescriptor<TextureId>::getVariant(const DescribedBase* instance, Value& value) const;
 template<> void TypedPropertyDescriptor<TextureId>::setVariant(DescribedBase* instance, const Value& value) const;
@@ -135,20 +133,9 @@ template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* ins
 #define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
 INSTANTIATE(RBX::MeshId)
 INSTANTIATE(RBX::BrickColor)
-// removed: 2008 exe has no vtable for this TPD (RTTI TD only, no COL)
-// removed: 2008 exe has no vtable for this TPD (RTTI TD only, no COL)
-// removed: 2008 exe has no vtable for this TPD (RTTI TD only, no COL)
-typedef boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > > InstancesRef;
-// removed: 2008 exe has no vtable for this TPD (RTTI TD only, no COL)
 #undef INSTANTIATE
 	}
-}
 
-template RBX::Reflection::PropDescriptor<RBX::Instance, std::string>::PropDescriptor(const char*, const char*,
-    std::string (RBX::Instance::*)() const, int, RBX::Reflection::PropertyDescriptor::Functionality);
-
-namespace RBX
-{
 	template<>
 	bool StringConverter<MeshId>::convertToValue(const std::string& text, MeshId& value)
 	{
@@ -164,10 +151,6 @@ namespace RBX
 
 	namespace Reflection
 	{
-		template bool& Value::genericConvert<bool>();
-
-		template float& Value::genericConvert<float>();
-
 		template<>
 		std::string TypedPropertyDescriptor<boost::shared_ptr<DescribedBase> >::getStringValue(
 		    const DescribedBase* instance) const
@@ -324,23 +307,11 @@ namespace RBX
 			throw std::runtime_error(G3D::format(
 			    "Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<ContentId>().tag.name.c_str()));
 		}
-	}
-}
 
-// 0041cda0 ??$create@VFunctions@Metadata@Reflection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VFunctions@Metadata@Re: explicit template instantiation
+// 0041cda0
 
-// 0041ceb0 ?create@Creator@?$FactoryProduct@VDHTMLWindowService@@VInstance@RBX@@$1?sDHTMLWindowService@@3PADA@RBX@@UBE?AV?$shared_p: explicit template instantiation
+// 0041ceb0
 
-template class RBX::Reflection::BoundFuncDesc<RBX::RunService, void __cdecl(void), 0>;
-template boost::shared_ptr<RBX::Reflection::Metadata::Functions> RBX::Creatable<RBX::Instance>::create<
-    RBX::Reflection::Metadata::Functions>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<DHTMLWindowService, RBX::Instance,
-    sDHTMLWindowService>::Creator::create() const;
-
-namespace RBX
-{
-	namespace Reflection
-	{
 		void PropertyDescriptor::read(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
@@ -470,7 +441,5 @@ namespace RBX
 #undef INSTANTIATE
 }}
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template bool RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId>::isWriteOnly() const;
 template bool RBX::Reflection::TypedPropertyDescriptor<RBX::ContentId>::isWriteOnly() const;

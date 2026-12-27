@@ -105,128 +105,6 @@ namespace RBX
 		}
 		*hash &= 0x7fffffff;
 	}
-}
-
-// INFERRED: 005e86a0 - Global function that removes edge from primitive's lists
-extern "C" void __cdecl removeEdgeFromPrimitiveLists(RBX::Edge* e);
-
-namespace RBX
-{
-#ifdef TREE_STAGE_RECOVERY_SUPERSEDED
-	// 00669c70
-	void TreeStage::onEdgeRemoving(Edge* e)
-	{
-		Edge::EdgeType edgeType = e->getEdgeType();
-
-		Joint* joint = 0;
-		Primitive* topPrimitive = 0;
-		Primitive* lightestPrimitive = 0;
-		Joint* lightestJoint = 0;
-		bool callHelper = false;
-		bool skipHelper = false;
-
-		if (edgeType != Edge::JOINT) // JOINT = 0
-		{
-			callHelper = true;
-		}
-		else
-		{
-			// Is a JOINT - cast to Joint to access Joint-specific virtual functions
-			joint = static_cast<Joint*>(e);
-
-			Joint::JointType jointType = joint->getJointType();
-
-			if (jointType < Joint::ANCHOR_JOINT) // 5 = ANCHOR_JOINT
-			{
-				callHelper = true;
-			}
-			else
-			{
-				// Joint type >= ANCHOR_JOINT - check active flag
-				if (!joint->getActive()) // byte at [esi + 0x24]
-				{
-					skipHelper = true;
-				}
-				else
-				{
-					// Active and jointType >= ANCHOR_JOINT - process the joint
-					// Call getTopPrimitive(joint) - 005e7490
-					topPrimitive = getTopPrimitive(joint);
-
-					// Call findLightestDownstream(topPrimitive, &lightestPrimitive) - 006699a0
-					// Initialize output to 0 (matches target: mov dword ptr [esp + 0x14], 0)
-					lightestPrimitive = 0;
-					lightestJoint = findLightestDownstream(topPrimitive, lightestPrimitive);
-
-					// Call replaceLightest(oldJoint, newJoint, primitive) - 00669940
-					// oldJoint = joint, newJoint = lightestJoint, primitive = lightestPrimitive (output from findLightestDownstream)
-					replaceLightest(joint, lightestJoint, lightestPrimitive);
-
-					// Set dirty flag at this + 0x14
-					dirty = true;
-
-					skipHelper = true;
-				}
-			}
-		}
-
-		if (callHelper)
-		{
-			// Call cleanup helper 00669710
-			onEdgeRemovingNonJoint(e);
-		}
-
-		// Common cleanup path (00669cd3)
-		// Call edge->removeFromStage(this) - 00645840 (IPipelined::removeFromStage)
-		e->removeFromStage(this);
-
-		// Call fn_005e86a0 (edge cleanup) - 005e86a0
-		// INFERRED: Global function that removes edge from primitive's lists
-		removeEdgeFromPrimitiveLists(e);
-	}
-
-	// 00669710: private helper for onEdgeRemoving cleanup (non-JOINT or jointType < ANCHOR_JOINT)
-	void TreeStage::onEdgeRemovingNonJoint(Edge* e)
-	{
-		// INFERRED: 00669710 - cleanup for edges that don't meet the joint criteria
-		// The binary just calls this and then proceeds to common cleanup
-		(void)e; // Suppress unused parameter warning
-	}
-
-	// 00669410
-	void TreeStage::process()
-	{
-		// Check dirty flag at +0x14
-		if (!dirty)
-			return;
-
-		for (std::set<Assembly*>::iterator it = assemblies.begin(); it != assemblies.end();)
-		{
-			Assembly* assembly = *it;
-			// Call cleanAssembly(assembly) - 00668f20
-			cleanAssembly(assembly);
-			// Erase and advance iterator (cleanAssembly removes from set)
-			it = assemblies.erase(it);
-		}
-
-		// Iterate through edges set at +0x58
-		// Clean each edge using cleanEdge (00668fa0) while size at +0x74 is non-zero
-		// Target checks _M_size at [esi + 0x74] (edges._M_t._M_impl._M_size)
-		while (!edges.empty())
-		{
-			std::set<Edge*>::iterator it = edges.begin();
-			Edge* edge = *it;
-			// Call cleanEdge(edge) - 00668fa0
-			cleanEdge(edge);
-			// Erase the edge (cleanEdge removes from set)
-			edges.erase(it);
-		}
-
-		// Clear dirty flag
-		dirty = false;
-	}
-
-#endif
 
 	// 006699a0
 } // namespace RBX
@@ -446,8 +324,7 @@ namespace RBX
 		Primitive* p1 = j->getPrimitive(1);
 		Primitive* p0 = j->getPrimitive(0);
 
-		// INFERRED: the two reconcile outputs sit in one 8-byte local (joint +0, side +4; side is zeroed first) and
-		// depth0 takes j's home slot; separate Joint* / int locals put the joint in j's home slot instead.
+		// INFERRED: the two reconcile outputs sit in one 8-byte local (joint +0, side +4; side is zeroed first) and depth0 takes j's home slot; separate Joint* / int locals put the joint in j's home slot instead.
 		struct
 		{
 			Joint* joint;
@@ -740,8 +617,7 @@ namespace RBX
 		return NULL;
 	}
 
-	// 00669e20 ?canBuildJoint@WeldJoint@RBX@@SAPAV12@PAVPrimitive@2@0W4NormalId@2@1@Z (Joints2008.h; registry
-	// (2), canBuildJointTight 00645560, faceIdToCoords 00645980, new(0x88) WeldJoint (vtable 0083e0bc).
+	// 00669e20
 	WeldJoint* WeldJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
 	{
 		SurfaceType s0 = p0->getSurfaceType(nId0);

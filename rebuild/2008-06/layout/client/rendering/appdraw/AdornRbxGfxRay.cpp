@@ -25,8 +25,6 @@ namespace Ogre
 		ManualObject* disk(SceneManager*, const String&, ManualObject*, float, float, int, int);
 	};
 
-	class VisualEngine;
-
 	class RbxSceneNode : public SceneNode
 	{
 		typedef std::map<unsigned long, Matrix4*> TransformMap;
@@ -41,7 +39,6 @@ namespace Ogre
 		virtual void setSphere(unsigned long, const Sphere&);
 		virtual const Sphere& getSphere(unsigned long) const;
 	};
-	class RbxEntityEntry;
 
 	SharedPtr<RbxFont> loadRbxFont(const std::string&);
 }
@@ -58,8 +55,6 @@ namespace RBX
 		void* renderContext() { return (char*)this + 0x18; }
 	};
 
-	extern Ogre::SharedPtr<Ogre::RbxFont> nativeAdornFont;
-	extern int nativeAdornCount;
 	std::string nativeResolveFile(const char*);
 
 	class AdornRbxGfx : public Adorn

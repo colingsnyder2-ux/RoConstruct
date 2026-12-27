@@ -40,9 +40,7 @@ void SerializerV2::isolateHandles(XmlElement* root)
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/DataModel.h"
 
-// 00593500 ?load@SerializerV2@@SAXPAVXmlElement@@PAVDataModel@RBX@@@Z (static, registry identity-closure; callers
-// CRobloxDoc::handle_455580 at 00455744 and loadXML 00593570 at 00593690; both are call sites, not functions).
-// Same ArchiveBinder object: ArchiveBinder() 00592940, the data model's Instance::readChildren 0055b6a0 (public in v8tree/Instance.h), resolveRefs 00592720 called directly,
+// 00593500
 void SerializerV2::load(XmlElement* root, RBX::DataModel* dataModel)
 {
 	ArchiveBinder binder;

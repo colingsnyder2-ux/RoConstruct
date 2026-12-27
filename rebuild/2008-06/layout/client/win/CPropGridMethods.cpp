@@ -148,10 +148,6 @@ void CPropGrid::Item::addClass(const RBX::Reflection::ClassDescriptor* descripto
 	    descriptor->derivedClasses_begin(), descriptor->derivedClasses_end(), boost::bind(&Item::addClass, this, _1));
 }
 
-template XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::XItem(
-    const RBX::Reflection::TypedPropertyDescriptor<bool>*, CPropGrid*);
-template XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::XItem(
-    const RBX::Reflection::TypedPropertyDescriptor<float>*, CPropGrid*);
 template XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::XItem(
     const RBX::Reflection::TypedPropertyDescriptor<int>*, CPropGrid*);
 template XItem<G3D::Color3, CXTPPropertyGridItemColor, RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >::XItem(
@@ -232,9 +228,6 @@ inline void XItem<T, GridItem, Descriptor>::update(RBX::SelectionGroup* group)
 	SetHidden(!found);
 }
 
-template RBX::Soundscape::SoundId XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::getValue(RBX::Instance*);
-
 template<>
 void XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem,
     RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::update(RBX::SelectionGroup* group)
@@ -282,15 +275,6 @@ typedef boost::_bi::list3<PropGridStringItemValue, PropGridInstanceGetBind, boos
 typedef boost::_bi::bind_t<void, boost::_mfi::mf2<void, PropGridStringItem, RBX::Instance*, const std::string&>,
     PropGridStringWriteList>
     PropGridStringWrite;
-template boost::_bi::storage3<PropGridStringItemValue, PropGridInstanceGetBind,
-    boost::_bi::value<std::string> >::storage3(PropGridStringItemValue, PropGridInstanceGetBind,
-    boost::_bi::value<std::string>);
-template PropGridStringWrite boost::bind<void, PropGridStringItem, RBX::Instance*, const std::string&,
-    PropGridStringItem*, PropGridInstanceGetBind, std::string>(
-    void (PropGridStringItem::*)(RBX::Instance*, const std::string&), PropGridStringItem*, PropGridInstanceGetBind,
-    std::string);
-template PropGridStringWrite std::for_each<PropGridInstanceIterator, PropGridStringWrite>(
-    PropGridInstanceIterator, PropGridInstanceIterator, PropGridStringWrite);
 
 typedef XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem,
     RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >
@@ -301,15 +285,6 @@ typedef boost::_bi::list3<PropGridSoundItemValue, PropGridInstanceGetBind, boost
 typedef boost::_bi::bind_t<void,
     boost::_mfi::mf2<void, PropGridSoundItem, RBX::Instance*, const RBX::Soundscape::SoundId&>, PropGridSoundWriteList>
     PropGridSoundWrite;
-template boost::_bi::storage3<PropGridSoundItemValue, PropGridInstanceGetBind,
-    boost::_bi::value<RBX::Soundscape::SoundId> >::storage3(PropGridSoundItemValue, PropGridInstanceGetBind,
-    boost::_bi::value<RBX::Soundscape::SoundId>);
-template PropGridSoundWrite boost::bind<void, PropGridSoundItem, RBX::Instance*, const RBX::Soundscape::SoundId&,
-    PropGridSoundItem*, PropGridInstanceGetBind, RBX::Soundscape::SoundId>(
-    void (PropGridSoundItem::*)(RBX::Instance*, const RBX::Soundscape::SoundId&), PropGridSoundItem*,
-    PropGridInstanceGetBind, RBX::Soundscape::SoundId);
-template PropGridSoundWrite std::for_each<PropGridInstanceIterator, PropGridSoundWrite>(
-    PropGridInstanceIterator, PropGridInstanceIterator, PropGridSoundWrite);
 
 typedef XItem<G3D::Color3, CXTPPropertyGridItemColor, RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >
     PropGridColor3Item;
@@ -317,22 +292,15 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf2<void, PropGridColor3Item, RBX:
     boost::_bi::list3<boost::_bi::value<PropGridColor3Item*>, PropGridInstanceGetBind,
         boost::_bi::value<G3D::Color3> > >
     PropGridColor3Write;
-template PropGridColor3Write std::for_each<PropGridInstanceIterator, PropGridColor3Write>(
-    PropGridInstanceIterator, PropGridInstanceIterator, PropGridColor3Write);
 
 template void CPropGrid::addItem(
     XItem<G3D::Color3, CXTPPropertyGridItemColor, RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >*);
-template void CPropGrid::addItem(XItem<int, CXTPPropertyGridItemEnum, RBX::Reflection::EnumPropertyDescriptor>*);
 template void CPropGrid::addItem(XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >*);
-template bool XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::getValue(
-    RBX::Instance*);
 template float XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::getValue(
     RBX::Instance*);
 template int XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::getValue(RBX::Instance*);
 template G3D::Vector3 XItem<G3D::Vector3, CXTPPropertyGridItem,
     RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::getValue(RBX::Instance*);
-template void XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::update(
-    RBX::SelectionGroup*);
 template void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::update(
     RBX::SelectionGroup*);
 template void XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::update(
@@ -345,21 +313,9 @@ template void XItem<G3D::Vector3, CXTPPropertyGridItem,
     RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::update(RBX::SelectionGroup*);
 template void XItem<RBX::BrickColor, CPropertyGridItemBrickColor,
     RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor> >::update(RBX::SelectionGroup*);
-template void XItem<G3D::Color3, CXTPPropertyGridItemColor,
-    RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >::OnValueChanged(CString);
-template void XItem<RBX::BrickColor, CPropertyGridItemBrickColor,
-    RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor> >::OnValueChanged(CString);
-template void XItem<std::string, CXTPPropertyGridItem, RBX::Reflection::PropertyDescriptor>::OnValueChanged(CString);
-template void XItem<G3D::Vector3, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::OnValueChanged(CString);
 template void XItem<std::string, CXTPPropertyGridItem, RBX::Reflection::PropertyDescriptor>::update(
     RBX::SelectionGroup*);
-template PropGridStringWriteList::list3(
-    PropGridStringItemValue, PropGridInstanceGetBind, boost::_bi::value<std::string>);
-template PropGridSoundWriteList::list3(
-    PropGridSoundItemValue, PropGridInstanceGetBind, boost::_bi::value<RBX::Soundscape::SoundId>);
 
-template class boost::shared_ptr<boost::recursive_mutex>;
 template void CPropGrid::addItem(XBoolItem*);
 
 template<>

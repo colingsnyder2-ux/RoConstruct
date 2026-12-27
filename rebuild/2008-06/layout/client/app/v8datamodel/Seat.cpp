@@ -127,7 +127,6 @@ extern char g_00849bb8[];
 extern char g_00849b9c[];
 }
 
-// MSVC 2008 byte match unverified for this translation unit.
 extern "C" SeatFactoryProduct* __fastcall fn_0063c650(SeatFactoryProduct* self, int unusedEdx, int initialize)
 {
     volatile int state = 0;
@@ -177,13 +176,7 @@ namespace RBX
 	{
 		spawners.clear();
 	}
-}
 
-struct Local_0063c870 { int a, b, c, d, e; };
-struct Local_0063c870_arg { int pad[4]; };
-
-namespace RBX
-{
 	void Seat::onEvent_seatTouched(boost::shared_ptr<Instance> other)
 	{
 		if (G3D::System::getLocalTime() - sleepTime > 3.0 && !weld)

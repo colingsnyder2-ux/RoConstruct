@@ -53,39 +53,10 @@ namespace RBX
 // INFERRED: operator-new-like allocator, called with one dword (size 4).
 // INFERRED: std::list<boost::signals::connection>::_Buynode, thiscall on the object.
 
-struct Node4
-{
-	void* owner;
-};
-
-struct Fn594ae0Obj
-{
-	Node4* node;    // +0x00
-	int pad[4];     // INFERRED: untouched by this ctor
-	void* listNode; // +0x14
-	int field18;    // +0x18
-};
-
-struct Fn594ae0Holder
-{
-	Fn594ae0Obj* ctor();
-};
-
 inline CPropGrid::Item::Item(const RBX::Reflection::PropertyDescriptor* descriptor, CPropGrid* owner) : grid(owner)
 {
 	addClass(&descriptor->owner);
 }
-
-template class std::_Vector_const_iterator<RBX::Reflection::ClassDescriptor const*,
-    std::allocator<RBX::Reflection::ClassDescriptor const*> >;
-template class std::_Vector_iterator<RBX::Reflection::ClassDescriptor const*,
-    std::allocator<RBX::Reflection::ClassDescriptor const*> >;
-template class std::vector<RBX::Reflection::ClassDescriptor const*,
-    std::allocator<RBX::Reflection::ClassDescriptor const*> >;
-
-template class boost::_bi::value<CPropGrid::Item*>;
-template class boost::_mfi::mf1<void, CPropGrid::Item, RBX::Reflection::ClassDescriptor const*>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Reflection::ClassDescriptor const*> >;
 
 namespace boost
 {

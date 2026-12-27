@@ -286,8 +286,6 @@ namespace RBX
 		    sHat); // dm 12-13: ctor 005b2d10 pushes 00834a08, the sHat array (the only "Hat" string in the original)
 	}
 
-	// Property descriptors of the unit (static initializers 007f4fb0..007f5190, counted by appearance-working.json);
-	// defined here because setAttachmentPoint raises prop_AttachmentPoint (00976d20).
 	// INFERRED: the one definition lives in Accoutrement.cpp (same original unit, external linkage); these are references.
 	extern Reflection::PropDescriptor<Accoutrement, G3D::CoordinateFrame> prop_AttachmentPoint;
 	extern Reflection::PropDescriptor<Accoutrement, G3D::Vector3> prop_AttachmentPos;
@@ -454,8 +452,7 @@ namespace RBX
 			updateDesiredState();
 	}
 
-	// INFERRED: askSetParent is defined inline in Accoutrement.h (ICF-folded with askAddChild at 00565ff0).
-	// Taking its address forces the out-of-line copy: mov al,1 / ret 4.
+	// INFERRED: askSetParent is defined inline in Accoutrement.h (ICF-folded with askAddChild at 00565ff0). Taking its address forces the out-of-line copy: mov al,1 / ret 4.
 	bool (Accoutrement::* const accoutrementAskSetParentAnchor)(
 	    const Instance*) const = (bool (Accoutrement::*)(const Instance*) const)0;
 
@@ -499,19 +496,7 @@ boost::shared_ptr<RBX::DataModel> getActiveDocDataModel()
 	return activeDocDataModel;
 }
 
-// 00432790 ??$create@VHat@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VHat@RBX@@@boost@@XZ: explicit template instantiation
-
-// INFERRED: actual ABI is cdecl, out-pointer first plus 6 value args (ret 0), not thiscall.
-// INFERRED: layout of the 0x28-byte product; vtable at 0x834b20 comes from the disassembly.
-struct Local_005b13d0
-{
-	virtual void f0();
-	int pad4;
-	int a8, aC, a10;
-	int pad14;
-	int a18, a1C, a20;
-	int pad24;
-};
+// 00432790
 
 template void RBX::Name::callDoDeclare<RBX::sAccoutrement>();
 template void RBX::Name::callDoDeclare<RBX::sHat>();

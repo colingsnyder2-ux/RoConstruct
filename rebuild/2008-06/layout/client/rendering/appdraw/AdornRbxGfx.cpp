@@ -288,8 +288,7 @@ namespace RBX
 // INFERRED: no header for AdornRbxGfx was provided, so the destructor body at 0x00673a90
 extern "C" void __fastcall fn_00673a90(RBX::AdornRbxGfx* self, int unusedEdx);
 
-// INFERRED: this is the compiler-generated scalar deleting destructor of RBX::AdornRbxGfx,
-// so it is written as a plain function with the flags dword (bit 0 = also delete).
+// INFERRED: this is the compiler-generated scalar deleting destructor of RBX::AdornRbxGfx, so it is written as a plain function with the flags dword (bit 0 = also delete).
 extern "C" RBX::AdornRbxGfx* __fastcall fn_006741f0(RBX::AdornRbxGfx* self, int unusedEdx, unsigned int flags)
 {
 	fn_00673a90(self, 0);
@@ -766,15 +765,6 @@ namespace Ogre
 // INFERRED: the callee is Ogre::Quaternion::Quaternion(const Radian&, const Vector3&),
 // a __thiscall constructor that returns nothing the target uses. It is declared with the
 // fn_<addr> C-linkage convention.
-
-// INFERRED: the layout of the object is a guess. The Radian is taken as the object itself
-// (its address is passed). A pointer to a Vector3 sits at offset 0x10, and the code pushes
-// that pointer value as the reference argument.
-struct AxisAngleHolder
-{
-	char pad[0x10];
-	const Ogre::Vector3* axis;
-};
 
 // INFERRED: the callee at 0x5428f0 carries the same mangled name as the target, so
 // it cannot be declared as a second SortedVertex constructor. It is declared here

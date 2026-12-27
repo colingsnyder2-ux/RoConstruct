@@ -106,7 +106,7 @@ namespace RBX
 		    &SoundChannel::play, "Play", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	}
 
-	// 007f54b0: registry decorated name ??__EpauseFunction@RBX@@YAXXZ puts the 2008 Pause descriptor in namespace RBX
+	// 007f54b0
 	static Reflection::BoundFuncDesc<Soundscape::SoundChannel, void(void), 0> pauseFunction(
 	    &Soundscape::SoundChannel::pause, "Pause", Reflection::FunctionDescriptor::NeedTrustedCaller);
 

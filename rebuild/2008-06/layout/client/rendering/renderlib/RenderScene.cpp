@@ -101,44 +101,7 @@ namespace RBX
 			return visibleGeometry.normalArray[index];
 		}
 	}
-}
 
-// INFERRED: object at item+0x34 with a virtual call at vtable slot 11 (+0x2c)
-struct RenderableObj
-{
-	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual void v3();
-	virtual void v4();
-	virtual void v5();
-	virtual void v6();
-	virtual void v7();
-	virtual void v8();
-	virtual void v9();
-	virtual void v10();
-	virtual void render(G3D::RenderDevice* rd);
-};
-
-// INFERRED: element layout; the CoordinateFrame sits at offset 0
-struct RenderItem
-{
-	char frame[0x34];
-	RenderableObj* object; // +0x34
-	float polygonOffset;   // +0x38
-	void* extra;           // +0x3c
-};
-
-// INFERRED: owner class with a pointer array at +0x274 and a count at +0x278
-struct RenderListOwner
-{
-	char pad[0x274];
-	RenderItem** items;
-	int count;
-};
-
-namespace RBX
-{
 	namespace Render
 	{
 		void RenderScene::clearProxyArrays()
@@ -156,83 +119,7 @@ namespace RBX
 			// shadowCachingChunkArray: G3D::Array<G3D::ReferenceCountedPointer<RenderBase::Chunk>> at +0x2a4
 			shadowCachingChunkArray.resize(0, false);
 		}
-	}
-}
 
-// INFERRED: no class header was available, so the layouts below are
-// reconstructed from the disassembly's offsets only.
-
-struct IFloatSource
-{
-	// INFERRED: slots 0..8 are unknown virtuals; slots 9 (+0x24) and 10 (+0x28) return float.
-	virtual void v0() {}
-
-	virtual void v1() {}
-
-	virtual void v2() {}
-
-	virtual void v3() {}
-
-	virtual void v4() {}
-
-	virtual void v5() {}
-
-	virtual void v6() {}
-
-	virtual void v7() {}
-
-	virtual void v8() {}
-
-	virtual float f24();
-	virtual float f28();
-};
-
-struct Entry
-{
-	char pad0[0x34];
-	IFloatSource* src;
-	char pad1[0x44 - 0x38];
-};
-
-struct Owner
-{
-	char pad0[0x268];
-	Entry* entries;
-	int entryCount;
-	char pad1[0x274 - 0x270];
-	char arrA[0x280 - 0x274]; // G3D::Array<const void*> at +0x274
-	char arrB[0x28c - 0x280]; // G3D::Array<const void*> at +0x280
-	char arrC[12];            // G3D::Array<const void*> at +0x28c
-};
-
-// G3D::Array<const void*>::append(const void* const&)
-
-// INFERRED: globals at 0x9738a1 / 0x9738d0 / 0x973940 / 0x973960 / 0x973908, named by address
-extern unsigned char g_9738a1;
-extern G3D::VAR g_9738d0;
-extern G3D::VAR g_973940;
-extern G3D::VAR g_973960;
-extern G3D::VAR g_973908;
-
-extern "C" int __fastcall fn_0054aca0(void* self, int unusedEdx, double a1);
-extern "C" int __fastcall fn_0054ae90(void* self, int unusedEdx, int a1);
-extern "C" int __fastcall fn_00540e80(void* self, int unusedEdx);
-extern "C" void* __fastcall fn_004e6030(void* self, int unusedEdx, int tex);
-
-// INFERRED: arg1 is the sret slot (ReferenceCountedPointer<Texture>*), arg2 is a float widened to double for the first callee.
-extern "C" void* __fastcall fn_00548f80(void* self, int unusedEdx, void* ret, float f)
-{
-	int a = fn_0054aca0(self, 0, (double)f);
-	int b = fn_0054ae90((char*)self + 0xc, 0, a);
-	int q = fn_00540e80((void*)b, 0);
-	fn_004e6030(ret, 0, q);
-	return ret;
-}
-
-namespace RBX
-{
-	namespace Render
-	{
 		void RenderScene::turnOnLights(G3D::RenderDevice* rd, bool allLights) const
 		{
 			rd->enableLighting();
@@ -661,59 +548,6 @@ namespace RBX
 #pragma float_control(precise, on, push)
 
 __declspec(noinline) RenderStats::RenderStats() {}
-
-extern "C"
-{
-void* __fastcall fn_0045ebe0(void* self, int unusedEdx);
-void* __fastcall fn_0045f340(void* self, int unusedEdx, char* arg);
-}
-
-#define F(o) (*(void**)((char*)self + (o)))
-#define VT(o, a) (*(unsigned*)((char*)self + (o)) = (a))
-
-void* __fastcall fn_0045f340(void* self, int unusedEdx, char* arg)
-{
-	fn_0045ebe0(self, 0);
-	VT(0x00, 0x81a32c);
-	VT(0x10, 0x81a31c);
-	VT(0x14, 0x81a314);
-	VT(0x20, 0x81a30c);
-	VT(0x24, 0x81a2fc);
-	VT(0x44, 0x81a2ec);
-	VT(0x64, 0x81a2dc);
-	VT(0x84, 0x81a2cc);
-	VT(0xa4, 0x81a2bc);
-	VT(0xc4, 0x81a2ac);
-	F(0x170) = arg;
-
-	((RBX::Stats::Item*)self)->createBoundChildItem("2D CPU Render", *(const G3D::Stopwatch*)(arg));
-	void* t = ((RBX::Stats::Item*)self)->createBoundChildItem("3D CPU Total", *(const G3D::Stopwatch*)(arg + 0x108));
-	t = ((RBX::Stats::Item*)t)->createBoundChildItem("CPU Shadow", *(const G3D::Stopwatch*)(arg + 0x160));
-	((RBX::Stats::Item*)t)->createBoundChildItem("computeProxyArrays", *(const G3D::Stopwatch*)(arg + 0x1b8));
-	((RBX::Stats::Item*)t)->createBoundChildItem("Sort", *(const G3D::Stopwatch*)(arg + 0xb0));
-	((RBX::Stats::Item*)t)->createBoundChildItem("Proxy count", *(const int*)(arg + 0x220));
-	t = ((RBX::Stats::Item*)t)->createBoundChildItem("Total Triangles", *(const int*)(arg + 0x228));
-	((RBX::Stats::Item*)t)->createBoundChildItem("Ambient + Unshadowed", *(const int*)(arg + 0x234));
-	((RBX::Stats::Item*)t)->createBoundChildItem("Mark Shadows", *(const int*)(arg + 0x22c));
-	((RBX::Stats::Item*)t)->createBoundChildItem("Shadowed Light", *(const int*)(arg + 0x230));
-	((RBX::Stats::Item*)self)->createBoundChildItem("SwapBuffer", *(const G3D::Stopwatch*)(arg + 0x58));
-
-	void* agg = ((RBX::Stats::Item*)self)->createChildItem("Aggregation");
-	F(0x158) = agg;
-	((RBX::Stats::Item*)agg)->createBoundChildItem("Total Chunks", *(const int*)((void*)0x97288c));
-	((RBX::Stats::Item*)(F(0x158)))->createBoundChildItem("Aggregated Chunks", *(const int*)((void*)0x972890));
-	((RBX::Stats::Item*)(F(0x158)))->createBoundChildItem("AggregateChunks", *(const int*)((void*)0x972894));
-
-	void* mem = ((RBX::Stats::Item*)self)->createChildItem("Memory");
-	F(0x15c) = ((RBX::Stats::Item*)mem)->createChildItem("Tex");
-	F(0x160) = ((RBX::Stats::Item*)mem)->createChildItem("VAR");
-	F(0x164) = ((RBX::Stats::Item*)mem)->createChildItem("Video");
-
-	void* sc = ((RBX::Stats::Item*)self)->createChildItem("State Changes");
-	F(0x168) = ((RBX::Stats::Item*)sc)->createChildItem("Major");
-	F(0x16c) = ((RBX::Stats::Item*)sc)->createChildItem("Minor");
-	return self;
-}
 
 int RenderStats::chunkCount = 0;
 int RenderStats::aggregatedChunkCount = 0;

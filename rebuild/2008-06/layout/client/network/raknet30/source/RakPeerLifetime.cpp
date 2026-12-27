@@ -100,5 +100,3 @@ RakPeer::~RakPeer()
 	StringTable::RemoveReference();
 	CloseHandle(processPacketsThreadHandle);
 }
-
-template class DataStructures::SingleProducerConsumer<Packet *>;

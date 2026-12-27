@@ -252,28 +252,6 @@ namespace RBX
 	}
 }
 
-struct Local_00401ab0_Iface
-{
-	virtual void slot0() = 0;
-	virtual void slot1() = 0;
-	virtual void slot2() = 0;
-};
-
-struct Local_00401ab0
-{
-	unsigned long field00;
-	unsigned long field04;
-	unsigned long field08;
-	unsigned long field0C;
-	unsigned long field10;
-	unsigned long field14;
-	unsigned long field18;
-	unsigned long field1C;
-	unsigned long field20;
-};
-
-extern Local_00401ab0_Iface* g_0096c268;
-
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::PartInstance*> >;
 template class std::_Tree<
     std::_Tset_traits<RBX::PartInstance*, std::less<RBX::PartInstance*>, std::allocator<RBX::PartInstance*>, 0> >;

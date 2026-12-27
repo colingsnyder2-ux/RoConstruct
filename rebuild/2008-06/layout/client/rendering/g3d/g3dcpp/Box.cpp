@@ -1,8 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
-
-
-
 #line 1 ".\\G3Dcpp\\Box.cpp"
 /**
   @file Box.cpp
@@ -207,8 +204,6 @@ bool Box::culledBy(
 
 		// Only test planes that are not masked
 		if ((inMask & 1) != 0) {
-
-			Vector3 corner;
 
             int numContained = 0;
             int v = 0;

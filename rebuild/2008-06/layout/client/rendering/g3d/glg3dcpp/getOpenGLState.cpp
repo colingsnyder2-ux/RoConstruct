@@ -1,9 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
-
-
-
-
 #line 1 ".\\glg3dcpp\\getOpenGLState.cpp"
 /**
   @file getOpenGLState.cpp
@@ -324,7 +320,6 @@ static std::string getTextureState(bool showDisabled) {
 		result += format("glActiveTextureARB(GL_TEXTURE0_ARB + %d);\n", t);
 		glActiveTextureARB(GL_TEXTURE0_ARB + t);
 
-		// See if this unit is on
 		bool enabled = false;
 		for (int tt = 0; tt < 3; ++tt) {
 			enabled = enabled || (glGetBoolean(tname[tt]) ? true : false);

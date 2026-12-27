@@ -323,7 +323,7 @@ void MD2Model::Pose::doSimulation(
             break;
 
         default:;
-        // We don't allow standing up during pain or other actions
+
         }
     }
 

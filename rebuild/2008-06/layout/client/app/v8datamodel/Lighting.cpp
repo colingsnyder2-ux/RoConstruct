@@ -313,26 +313,6 @@ namespace RBX
 // INFERRED: no headers were available, so the Lighting-like object is a local struct
 // with padding to reproduce the member offsets used by the original code.
 
-struct LightingLike
-{
-	char pad0[0x14];
-	char signalSource[0x130 - 0x14];    // this+0x14 (SignalSource)
-	char lightingParams[0x268 - 0x130]; // this+0x130 (G3D::LightingParameters)
-	long long timeMicro;                // this+0x268
-};
-
-// INFERRED: by-value one-dword structs are passed on the stack under __fastcall, which
-// reproduces the thiscall callees (only ecx set, no edx) without a dummy edx argument.
-struct StackPtr
-{
-	void* p;
-};
-
-struct StackInt
-{
-	int v;
-};
-
 // INFERRED: Creatable<Instance>::create-style helper returning a shared_ptr by hidden pointer (cdecl).
 // 0x5e1a40: RBX::Lighting::Lighting()
 // 0x4ad470: boost::shared_ptr<...>::shared_ptr(p, Creatable<Instance>::Deleter)

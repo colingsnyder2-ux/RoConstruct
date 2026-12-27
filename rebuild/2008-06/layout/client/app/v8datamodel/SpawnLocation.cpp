@@ -99,8 +99,7 @@ namespace RBX
 		raisePropertyChanged(prop_TeamColor);
 	}
 
-	// 005d1ec0 (placeholder func_005d1ec0): allowTeamChangeOnTouch +0x401, parent +0x104, Humanoid::modelIsCharacter
-	// 005d9a20, Players::getPlayerFromCharacter 0049acd0, Player::setTeamColor 00494600 with teamColor +0x3e8 read
+	// 005d1ec0
 	// directly (INFERRED: calls getTeamColor, which the original unit inlines; it is out of line here),
 	// NEAR MISS (190 B vs 222 B): identical instruction stream except that the original keeps a separate partial copy
 	// of the shared_ptr parameter release on the early-return path (laid out first, tail-merged at its lock xadd) where
@@ -184,7 +183,6 @@ extern char g_0083ba68[];
 extern char g_0083ba4c[];
 }
 
-// MSVC 2008 byte match unverified for this translation unit.
 extern "C" SpawnLocationFactoryProduct* __fastcall fn_005d1fa0(
     SpawnLocationFactoryProduct* self, int unusedEdx, int complete)
 {
@@ -232,17 +230,6 @@ extern "C" SpawnLocationFactoryProduct* __fastcall fn_005d1fa0(
 
     return self;
 }
-
-extern "C" char g_0083bcac[];
-extern "C" char g_0083bcbc[];
-extern "C" char g_0083bccc[];
-extern "C" char g_0083bcdc[];
-extern "C" char g_0083bcec[];
-extern "C" char g_0083bcfc[];
-extern "C" char g_0083bd0c[];
-extern "C" char g_0083bd14[];
-extern "C" char g_0083bd1c[];
-extern "C" char g_0083bd2c[];
 
 // INFERRED: 1-arg __thiscall helpers take ecx only (no edx use).
 

@@ -105,8 +105,6 @@ namespace boost
 		{
 			// vc6 needs this, but borland chokes when this is added.
 #if BOOST_WORKAROUND(_MSC_VER, < 1300)
-			using namespace std;
-			using namespace program_options;
 #endif
 
 			cmdline::cmdline(const std::vector<std::string>& args)

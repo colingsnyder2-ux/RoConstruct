@@ -2,8 +2,6 @@
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ChangeHistoryService.h"
 
-using namespace RBX;
-
 // INFERRED: 007f25e0 builds G3D Vector3::inf (three inlined G3D::inf() calls share one function-local static, guard 0096f020).
 static inline const double& g3dInf()
 {

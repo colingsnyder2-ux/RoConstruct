@@ -528,14 +528,6 @@ static void assignLuaValue(Property p, lua_State* L, int index)
 
 namespace RBX
 {
-	namespace Lua
-	{
-		template bool Bridge<EnumDescriptorItemPtr, false>::getValue<EnumDescriptorItemPtr>(
-		    lua_State*, size_t, EnumDescriptorItemPtr&);
-		template bool SharedPtrBridge<Reflection::DescribedBase>::getPtr<boost::shared_ptr<Reflection::DescribedBase> >(
-		    lua_State*, size_t, boost::shared_ptr<Reflection::DescribedBase>&);
-	}
-
 	namespace Reflection
 	{
 		template<typename T>
@@ -555,45 +547,11 @@ namespace RBX
 				throw std::bad_cast();
 			typed->setValue(getInstance(), value);
 		}
-
-		template boost::shared_ptr<Instance> ConstProperty::getValue<boost::shared_ptr<Instance> >() const;
-		template boost::shared_ptr<DescribedBase> ConstProperty::getValue<boost::shared_ptr<DescribedBase> >() const;
-		template Lua::FunctionRef ConstProperty::getValue<Lua::FunctionRef>() const;
-		template boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > ConstProperty::getValue<
-		    boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >() const;
-		template void Property::setValue<std::string>(const std::string&);
-		template void Property::setValue<Soundscape::SoundId>(const Soundscape::SoundId&);
-		template void Property::setValue<TextureId>(const TextureId&);
-		template void Property::setValue<Lua::FunctionRef>(const Lua::FunctionRef&);
-		template void Property::setValue<boost::shared_ptr<Instance> >(const boost::shared_ptr<Instance>&);
-		template void Property::setValue<boost::shared_ptr<DescribedBase> >(const boost::shared_ptr<DescribedBase>&);
 	}
 	class Instance;
 }
 
-template boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > > RBX::Reflection::Value::cast<
-    boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > > >() const;
-
 // INFERRED: the body at 0x49eef0 only runs the Network::Peer base constructor and stores vtable
-
-struct Local_0049eef0;
-
-namespace RBX
-{
-	template const Name& Name::declare<sContentProvider>();
-	template NonFactoryProduct<Instance, sContentProvider>::NonFactoryProduct();
-}
-
-template class std::_Tree<
-    std::_Tmap_traits<RBX::ContentId, RBX::ContentProvider::CachedContent, std::less<RBX::ContentId>,
-        std::allocator<std::pair<const RBX::ContentId, RBX::ContentProvider::CachedContent> >, false> >;
-
-template std::list<RBX::ContentProvider::FailedUrl>::iterator std::list<RBX::ContentProvider::FailedUrl>::erase(
-    std::list<RBX::ContentProvider::FailedUrl>::const_iterator,
-    std::list<RBX::ContentProvider::FailedUrl>::const_iterator);
-
-template std::list<RBX::ContentRequest>::iterator std::list<RBX::ContentRequest>::erase(
-    std::list<RBX::ContentRequest>::const_iterator);
 
 namespace R = RBX::Reflection;
 

@@ -37,6 +37,3 @@ std::map<int, int>::iterator minsh(
 {
 	return m.insert(w, v);
 }
-
-template class std::set<int>;
-template class std::map<int, int>;

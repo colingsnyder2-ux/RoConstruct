@@ -63,43 +63,6 @@ void CRobloxWnd::attachG3DAdorn()
 	slot_b4.reset(adorn);
 }
 
-typedef unsigned long DWORD;
-
-class CXTPDockingPanePaintManager
-{
-public:
-	char pad[0x2c];
-	int m_bShowCaption; // INFERRED: offset 0x2c tested by the target
-};
-
-class CXTPDockingPane
-{
-public:
-	DWORD GetOptions() const;
-};
-
-class CXTPDockingPaneBase
-{
-public:
-	CXTPDockingPanePaintManager* GetPaintManager() const;
-	char pad[0x144]; // INFERRED: fills to 0x198 in the container
-};
-
-// INFERRED: layout stub; the real header is not available. Base subobject sits at 0x54.
-struct TabbedContainerPrefix
-{
-	char pad[0x54];
-};
-
-class CXTPDockingPaneTabbedContainer : public TabbedContainerPrefix, public CXTPDockingPaneBase
-{
-public:
-	int IsTitleVisible() const;
-	int m_198;
-	char pad2[8];
-	CXTPDockingPane* m_pSelectedPane; // 0x1a4
-};
-
 // n80/n81: CXTPDockingPaneTabbedContainer::IsTitleVisible cut; provider is libraries/xtp/Source/DockingPane/XTPDockingPaneTabbedContainer.cpp (XTP lib member)
 
 // 0064a4d0
@@ -117,18 +80,6 @@ namespace RBX
 // adjustor{16} thunk for the vector deleting destructor (sub ecx,16 ; jmp primary deleting dtor).
 // INFERRED: the real class hierarchy is unknown; only the 16-byte offset of the second
 // polymorphic base is taken from the thunk.
-
-	struct JointsServicePrimaryBase
-	{
-		virtual ~JointsServicePrimaryBase() {}
-
-		int pad[3]; // INFERRED: fills the first 16 bytes (vptr + 12 bytes)
-	};
-
-	struct JointsServiceSecondaryBase
-	{
-		virtual ~JointsServiceSecondaryBase() {}
-	};
 
 	// Defining the constructor forces emission of the vtable, and with it the
 	// `vector deleting destructor'`adjustor{16}' thunk for the secondary base.

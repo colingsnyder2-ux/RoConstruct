@@ -138,8 +138,6 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		template TextureId Value::get<TextureId>() const;
-
 		template<>
 		void TypedPropertyDescriptor<TextureId>::setVariant(DescribedBase* instance, const Value& value) const
 		{
@@ -160,26 +158,9 @@ namespace RBX
 	{
 		return Creatable<Instance>::create<Explosion>();
 	}
-}
 
-// INFERRED: no class header was provided. Vtable slots are written through
-// unknown-global vtable symbols at the offsets shown in the disassembly.
+// INFERRED: no class header was provided. Vtable slots are written through unknown-global vtable symbols at the offsets shown in the disassembly.
 
-extern "C" char g_0082d3b4[];
-extern "C" char g_0082d3a8[];
-extern "C" char g_0082d3a0[];
-extern "C" char g_0082d398[];
-extern "C" char g_0082d388[];
-extern "C" char g_0082d378[];
-extern "C" char g_0082d368[];
-extern "C" char g_0082d358[];
-extern "C" char g_0082d348[];
-extern "C" char g_0082d338[];
-
-// removed: prop_SkyRt is initialized by its gated unit.
-
-namespace RBX
-{
 	boost::shared_ptr<const std::string> Script::requestCode()
 	{
 		if (scriptId.isNull())
@@ -189,13 +170,6 @@ namespace RBX
 		return boost::shared_ptr<const std::string>();
 	}
 }
-
-template class boost::function1<void, RBX::Security::Context*, std::allocator<boost::function_base> >;
-template class boost::function1<void, void*, std::allocator<boost::function_base> >;
-template class boost::shared_ptr<std::string const>;
-template void RBX::Name::callDoDeclare<RBX::sScript>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<CRenderSettings, RBX::GlobalSettings::Item,
-    sRenderSettings>::Creator::create() const;
 
 #pragma float_control(precise, on, push)
 

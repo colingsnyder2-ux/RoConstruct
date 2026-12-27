@@ -4,20 +4,14 @@
 #include <G3D/ReferenceCount.h>
 #include <G3D/GLight.h>
 #include "RenderLib/EffectSettings.h"
-extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
 namespace G3D
 {
-	class Texture;
-	typedef ReferenceCountedPointer<Texture> TextureRef;
-
 	int glGetInteger(unsigned int);
 }
 
 typedef char glight_size[sizeof(G3D::GLight) == 80 ? 1 : -1];
 typedef char lighting_size[sizeof(G3D::Lighting) == 88 ? 1 : -1];
-typedef char lighting_array_offset[offsetof(G3D::Lighting, lightArray) == 0x40 ? 1 : -1];
 typedef char lighting_parameters_size[sizeof(G3D::LightingParameters) == 248 ? 1 : -1];
 bool brighter(const G3D::GLight& A, const G3D::GLight& B);
 

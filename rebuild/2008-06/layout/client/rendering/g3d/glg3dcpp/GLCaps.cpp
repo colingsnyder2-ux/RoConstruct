@@ -23,9 +23,9 @@
 
 namespace G3D {
 
-// Global init flags for GLCaps.  Because this is an integer constant (equal to zero),
-// we can safely assume that it will be initialized before this translation unit is
-// entered.
+
+
+
 bool GLCaps::_loadedExtensions = false;
 bool GLCaps::_initialized = false;
 bool GLCaps::_checkedForBugs = false;

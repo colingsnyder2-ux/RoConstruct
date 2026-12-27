@@ -305,23 +305,6 @@ std::string ThreadLogManager::getLogPath()
 	return result;
 }
 
-struct StrVecRaw
-{
-	void** proxy;
-	int pad4; // INFERRED: unused by target
-	char alloc[4];
-	char* first;
-	char* last;
-	char* end;
-};
-
-// INFERRED: empty iterator/allocator tag structs passed by value, as in std::_Uninit_copy.
-struct Tag
-{
-};
-
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
 void LogManager::ReportException(const std::exception& error)
 {
 	RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, error.what());

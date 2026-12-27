@@ -67,18 +67,7 @@ namespace RBX
 			{
 				return dynamic_cast<const RBX::Reflection::Metadata::Classes*>(child) != NULL;
 			}
-		}
-	}
-}
 
-template void RBX::Name::callDoDeclare<RBX::Metadata::sReflection>();
-
-namespace RBX
-{
-	namespace Reflection
-	{
-		namespace Metadata
-		{
 			Classes::Classes() {}
 
 			Classes::~Classes() {}
@@ -179,19 +168,7 @@ namespace RBX
 					classes->addClass(RBX::Reflection::Metadata::Events::classDescriptor());
 				}
 			}
-		}
-	}
-}
 
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::MergeBinder::IDREFItem> >;
-template class std::_Vector_val<RBX::MergeBinder::IDREFItem, std::allocator<RBX::MergeBinder::IDREFItem> >;
-
-namespace RBX
-{
-	namespace Reflection
-	{
-		namespace Metadata
-		{
 			Members::Members() {}
 
 			bool Members::askAddChild(const Instance* child) const

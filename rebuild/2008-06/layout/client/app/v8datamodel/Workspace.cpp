@@ -26,7 +26,6 @@ namespace RBX
 {
 	// rows: ctor 005a4420, execute 005a45b0, call<shared_ptr<const Instances> > 005a44d0
 	static Reflection::BoundFuncDesc<Workspace, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(ContentId), 1> func_insertContent(&Workspace::insertContent, "InsertContent", "url", Reflection::FunctionDescriptor::AnyCaller);
-	// rows: ctor 005a46a0 (execute 005a4750 is a near miss, see the receipt)
 	static Reflection::BoundFuncDesc<Workspace, void(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >), 1> func_makeJoints(&Workspace::makeJoints, "MakeJoints", "objects", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<Workspace, void(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >), 1> func_breakJoints(&Workspace::breakJoints, "BreakJoints", "objects", Reflection::FunctionDescriptor::AnyCaller);
 	// rows: ctor 005a4860, execute 005a4910
@@ -37,7 +36,6 @@ namespace RBX
 	// ctor 005a3be0 (app-unit5a0's range; support body here, not counted)
 	Reflection::RefPropDescriptor<Workspace, Camera> currentCameraProxyProp("CurrentCamera", "Data", &Workspace::getCamera, &Workspace::setCamera, Reflection::PropertyDescriptor::STANDARD);
 
-	// @005a5200 ?setCamera@Workspace@RBX@@QAEXPAVCamera@2@@Z
 	void Workspace::setCamera(Camera* value)
 	{
 		if (value != currentCamera.get())
@@ -116,16 +114,9 @@ void Workspace::selectAll()
 }
 
 namespace Profiling {
-class Profiler;
 class CodeProfiler;
 }
 }
-
-// INFERRED: Bound function and argument occupy offsets 0 and 4.
-struct BoundFunction {
-    double (__cdecl *function)(const RBX::Profiling::Profiler*);
-    RBX::Profiling::CodeProfiler* argument;
-};
 
 // 005a38f0
 void RBX::Workspace::setCursor(Adorn* adorn)
@@ -773,7 +764,6 @@ namespace RBX
 		profileRunServiceHeartbeat->parent = profileWorkspaceStep.get();
 	}
 
-	// @005a28c0 ??1Workspace@RBX@@UAE@XZ (support row here; counted by workspace-lifetime-profiler-notifier-variant.json)
 	Workspace::~Workspace() {}
 
 	// @005a05d0 ?insertItems@Workspace

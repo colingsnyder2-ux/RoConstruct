@@ -350,32 +350,11 @@ void RBX::Rocket::abort()
 	active = (char)0;
 }
 
-extern "C" char g_008470e4[];
-extern "C" char g_008470f0[];
-extern "C" char g_0084710c[];
-extern "C" char g_0084711c[];
-extern "C" char g_0084712c[];
-extern "C" char g_0084713c[];
-extern "C" char g_0084714c[];
-extern "C" char g_0084715c[];
-extern "C" char g_0084716c[];
-extern "C" char g_00847174[];
-extern "C" char g_0084717c[];
-extern "C" char g_0084718c[];
-
-// INFERRED: no class header was available, so a file-local layout type stands in for the derived BodyMover object.
-struct Local_0062f800
-{
-	volatile unsigned int data[82];
-};
-
 // INFERRED: G3D Vector3::isZero() -> fuzzyEq(squaredMagnitude(), 0.0f)
 namespace G3D
 {
 	double eps(double a, double b);
 }
-
-// removed: prop_SkyRt is initialized by its gated unit.
 
 // INFERRED: the vendor version is `RBXASSERT(world==NULL); RBXASSERT(part==NULL);`. Under /DNDEBUG both asserts
 // INFERRED: the 2008 Body is selected the same way as in the sibling BodyMovers.cpp. That file also adds
@@ -412,8 +391,6 @@ extern "C" void __fastcall fn_00658d20(void* self);
 namespace RBX
 {
 	// INFERRED: the 2008 layout differs from the header, so members are accessed at the raw offsets seen in the disassembly.
-	// The adjusted 'this' of this override sits 0x130 bytes into the object, so 'force' is at +0x18 and the
-	// weak_ptr is at +0x10 relative to it. Both are therefore derived from &force.
 	void BodyForce::computeForce(const float dt, bool throttling)
 	{
 		boost::weak_ptr<Instance>* wp = (boost::weak_ptr<Instance>*)((char*)&force - 8);
@@ -508,12 +485,8 @@ namespace RBX
 
 template void RBX::Name::callDoDeclare<RBX::sRocket>();
 
-// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyGyro, RBX::BodyMover,
     RBX::sBodyGyro>::Creator::create() const;
-
-// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyPosition, RBX::BodyMover,
     RBX::sBodyPosition>::Creator::create() const;

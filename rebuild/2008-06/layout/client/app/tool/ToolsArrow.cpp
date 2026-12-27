@@ -305,12 +305,7 @@ namespace RBX
 	{
 		return keyDown(SDLK_RCTRL) || keyDown(SDLK_LCTRL);
 	}
-}
 
-typedef char NativeUserInputBaseSize[sizeof(RBX::UserInputBase) == 0x28 ? 1 : -1];
-
-namespace RBX
-{
 	UserInputBase::UserInputBase() : currentCursor(NULL) {}
 
 	UserInputBase::~UserInputBase() {}
@@ -462,19 +457,4 @@ namespace RBX
 	// 006173f0
 }
 
-// 00616da0: explicit instantiation of the class the body at 00616da0 stores the vftable of (RTTI identity)
-
-template class RBX::FilteredSelection<RBX::Instance>;
-template class RBX::ServiceClient<RBX::FilteredSelection<RBX::Instance> >;
-template class boost::shared_ptr<RBX::Decal>;
-template class boost::shared_ptr<RBX::FilteredSelection<RBX::Instance> >;
-template void RBX::Name::callDoDeclare<RBX::sGroupDragTool>();
-template class RBX::FilteredSelection<class RBX::Instance>;
-template class RBX::FilteredSelection<class RBX::Instance>;
-template void RBX::Name::callDoDeclare<RBX::sGlue>();
-
-namespace RBX
-{
-	template FilteredSelection<Instance>* ServiceProvider::find<FilteredSelection<Instance> >() const;
-	template FilteredSelection<Instance>* ServiceProvider::create<FilteredSelection<Instance> >() const;
-}
+// 00616da0

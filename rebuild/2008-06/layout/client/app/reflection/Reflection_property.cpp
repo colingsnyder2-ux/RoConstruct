@@ -167,14 +167,6 @@ namespace RBX
 		// 0056d020: "Tuple" 0082f6e8, 00946340 (.?AUTuple@Reflection@RBX@@), untagged, atexit 007fd2e0.
 		// TypeSingletonsBoot2008.cpp holds an INFERRED stand-in Type("Tuple", typeid(Tuple), "Complex") that says the exe has
 		// none; this is the exe body. Guarded so the two never both define the specialization (proposal: drop the stand-in).
-#ifdef APPUNIT564_DEFINES_TUPLE_SINGLETON
-		template<>
-		const Type& Type::singleton<Tuple>()
-		{
-			static Type type("Tuple", typeid(Tuple));
-			return type;
-		}
-#endif
 
 		// 0056d120: "BrickColor" 0082f710, 00935398, tag "int" 00820df4: the tagged Type(name, type, tag) 004897a0
 		template<>
@@ -424,17 +416,9 @@ template<> void TypedPropertyDescriptor<E>::readValue(DescribedBase* instance, c
 		RBX_ENUM_TPD(CRenderSettings::ShadowMode)
 
 		template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
-		template bool TypedPropertyDescriptor<std::string>::isWriteOnly() const;
-		template bool TypedPropertyDescriptor<G3D::Vector2int16>::isWriteOnly() const;
 
 		// Explicit instantiations: they give this file the same symbols as the original object,
 		// where other files used them. Likely removable once the whole client links and those users exist.
-		template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>::hasStringValue() const;
-		template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::AntialiasingMode>::hasStringValue() const;
-		template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::BevelMode>::hasStringValue() const;
-		template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::FrameRateManagerMode>::hasStringValue() const;
-		template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::GraphicsMode>::hasStringValue() const;
-		template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::ShadowMode>::hasStringValue() const;
 }
 
 	SimBody::~SimBody() {}
@@ -512,10 +496,6 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::Tool, boost::shared
     boost::_bi::list2<boost::_bi::value<RBX::Tool*>, boost::arg<1> > >
     F;
 
-template boost::shared_ptr<RBX::ObjectValue> RBX::Creatable<RBX::Instance>::create<RBX::ObjectValue>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::TimerService, RBX::Instance,
-    RBX::sTimerService>::Creator::create() const;
-template boost::slot<boost::function<void(boost::shared_ptr<RBX::Instance>), std::allocator<void> > >::slot(const F&);
 #pragma float_control(pop)
 
 namespace RBX { namespace Reflection {

@@ -137,19 +137,6 @@ extern "C" void fn_00800310(void)
 	g_0097bf20 = g_0080b730;
 }
 
-// INFERRED: type descriptors 0x92907c (source) / 0x92e15c (target) are unnamed; stand-in polymorphic classes.
-struct Node
-{
-	virtual ~Node() {}
-
-	char pad[0x100]; // INFERRED: pad so parent sits at +0x104 (vptr at +0)
-	Node* parent;
-};
-
-struct FoundNode : Node
-{
-};
-
 // INFERRED: walks parent chain to first ancestor castable to FoundNode, returns fn_0045de20(it)
 
 template void RBX::Name::callDoDeclare<RBX::sFlag>();

@@ -90,8 +90,6 @@ namespace RBX
 	}
 }
 
-template void RBX::Name::callDoDeclare<RBX::sLegacyHopperService>();
-
 #undef _RELEASEASSERT
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 

@@ -55,7 +55,7 @@ namespace boost
 	}
 }
 
-// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]
+// INFERRED: std::allocator<void> (boost default) over the byte-identical
 
 typedef boost::_bi::bind_t<void,
     void (*)(boost::shared_ptr<RBX::Instance>, boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,

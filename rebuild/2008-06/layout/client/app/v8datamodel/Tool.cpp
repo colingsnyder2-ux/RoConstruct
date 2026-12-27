@@ -607,41 +607,6 @@ namespace RBX
 	}
 }
 
-// INFERRED: layout and class names guessed from the disassembly.
-// The object at +0x108 is a container: +0 iterator-proxy pointer, +0xc first, +0x10 last.
-// Elements are 8 bytes (pointer + refcount, shared_ptr style).
-// The _invalid_parameter_noinfo calls come from checked-iterator checks (_SECURE_SCL).
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-struct SrcBase
-{
-	virtual ~SrcBase() {}
-};
-
-struct DstType : SrcBase
-{
-};
-
-struct Elem8
-{
-	SrcBase* ptr;
-	int rc;
-};
-
-struct Range8
-{
-	Range8* cont; // +0: iterator-base container pointer
-	int pad[2];
-	Elem8* first; // +0xc
-	Elem8* last;  // +0x10
-};
-
-struct Owner
-{
-	char pad[0x108];
-	Range8* range;
-};
-
 template void RBX::Name::callDoDeclare<RBX::sTool>();
 
 #undef _RELEASEASSERT
@@ -769,62 +734,7 @@ namespace RBX
 	template bool TToolVerb<LaserTool, RunStateVerb>::isChecked() const;
 }
 
-struct CountBase
-{
-	virtual void dispose() = 0;
-	virtual void destroy() = 0;
-	long use_count_;
-	long weak_count_;
-
-	void weak_release()
-	{
-		if (_InterlockedDecrement(&weak_count_) == 0)
-			destroy();
-	}
-
-	void release()
-	{
-		if (_InterlockedDecrement(&use_count_) == 0)
-		{
-			dispose();
-			weak_release();
-		}
-	}
-};
-
-struct SharedCount
-{
-	CountBase* pi;
-
-	SharedCount() : pi(0) {}
-
-	~SharedCount()
-	{
-		if (pi)
-			pi->release();
-	}
-};
-
-struct SharedPartPtr
-{
-	void* px;
-	SharedCount pn;
-};
-
 struct PartInstance;
-
-struct PartHolder
-{
-	char pad0[0x1a0];
-	void* part;
-	SharedCount partCount;
-};
-
-struct PartArg
-{
-	char pad0[0x148];
-	PartInstance* part;
-};
 
 namespace RBX
 {
@@ -840,7 +750,6 @@ namespace RBX
 	void LocalBackpack::cycleDown() {}
 }
 
-extern "C" long _InterlockedDecrement(long volatile*);
 #pragma intrinsic(_InterlockedDecrement)
 
 // INFERRED: minimal local boost::shared_ptr layout; real headers not shown.

@@ -119,23 +119,3 @@ void CSelectionCaption::update(boost::shared_ptr<RBX::DataModel> model, boost::s
 	if (!selection)
 		updateCaption();
 }
-
-template class boost::shared_ptr<RBX::Selection const>;
-template class std::_Container_base_aux_alloc_real<std::allocator<
-    RBX::MarshaledListener<RBX::Selection, RBX::SelectionChanged, RBX::Selection, RBX::SelectionChanged>::EventData*> >;
-template class std::_Vector_const_iterator<
-    RBX::MarshaledListener<RBX::Selection, RBX::SelectionChanged, RBX::Selection, RBX::SelectionChanged>::EventData*,
-    std::allocator<RBX::MarshaledListener<RBX::Selection, RBX::SelectionChanged, RBX::Selection,
-        RBX::SelectionChanged>::EventData*> >;
-template class std::_Vector_iterator<
-    RBX::MarshaledListener<RBX::Selection, RBX::SelectionChanged, RBX::Selection, RBX::SelectionChanged>::EventData*,
-    std::allocator<RBX::MarshaledListener<RBX::Selection, RBX::SelectionChanged, RBX::Selection,
-        RBX::SelectionChanged>::EventData*> >;
-template class std::_Vector_val<
-    RBX::MarshaledListener<RBX::Selection, RBX::SelectionChanged, RBX::Selection, RBX::SelectionChanged>::EventData*,
-    std::allocator<RBX::MarshaledListener<RBX::Selection, RBX::SelectionChanged, RBX::Selection,
-        RBX::SelectionChanged>::EventData*> >;
-template class std::vector<
-    RBX::MarshaledListener<RBX::Selection, RBX::SelectionChanged, RBX::Selection, RBX::SelectionChanged>::EventData*,
-    std::allocator<RBX::MarshaledListener<RBX::Selection, RBX::SelectionChanged, RBX::Selection,
-        RBX::SelectionChanged>::EventData*> >;

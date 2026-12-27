@@ -128,9 +128,6 @@ namespace RBX
 		requestProcessor->join();
 	}
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
-
 	ContentProvider::FailedUrl::FailedUrl(const char* value)
 		: url(value), expiration(boost::posix_time::second_clock::local_time() + boost::posix_time::minutes(5))
 	{
@@ -232,23 +229,6 @@ namespace RBX
 			return static_cast<const std::string&>(append(originalAssetFolder(), path));
 		}
 	} }
-
-// INFERRED: this is a boost::function small-object functor manager
-// (clone / destroy / check-type). The 16-byte buffer is copied on clone.
-struct fn_buffer_0055cfa0 {
-	union {
-		const std::type_info* type;
-		void* obj_ptr;
-	};
-	unsigned int d1;
-	unsigned int d2;
-	unsigned int d3;
-};
-
-// INFERRED: stand-in for the functor type whose type_info lives at 0x944328.
-struct fn_functor_0055cfa0 {
-	int unused[4];
-};
 
 void RBX::ContentProvider::sub_00562530(const ContentId& id, boost::function<void(::RBX::RequestResult, std::istream&)> callback)
 {
@@ -735,7 +715,7 @@ namespace RBX
 	}
 }
 
-// INFERRED: std::allocator<void> (boost default) over the byte-identical [('ctor', 'function', 'fb')]
+// INFERRED: std::allocator<void> (boost default) over the byte-identical
 #include "util/RunStateOwner.h"
 #include "v8datamodel/ModelInstance.h"
 #include "Network/Players.h"
@@ -828,7 +808,6 @@ struct String_00562670
 	__declspec(dllimport) ~String_00562670();
 };
 
-extern String_00562670*(__thiscall* copyString)(String_00562670*, const String_00562670&);
 extern String_00562670*(__thiscall* assignString)(String_00562670*, const String_00562670&);
 
 struct Value
@@ -906,6 +885,5 @@ namespace boost
 typedef char CallbackAbi32[sizeof(RBX::RequestCallback) == 32 ? 1 : -1];
 typedef char Function0Abi32[sizeof(boost::function0<RBX::worker_thread::work_result>) == 32 ? 1 : -1];
 typedef char BindingAbi16[sizeof(ContentProviderBind) == 16 ? 1 : -1];
-typedef char FunctorOffset8[offsetof(boost::function_base, functor) == 8 ? 1 : -1];
 
 template class boost::_mfi::mf0<enum RBX::worker_thread::work_result, RBX::ContentProvider>;

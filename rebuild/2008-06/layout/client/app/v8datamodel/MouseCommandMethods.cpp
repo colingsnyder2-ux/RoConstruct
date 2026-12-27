@@ -60,7 +60,3 @@ namespace RBX
 		return Humanoid::getLocalHeadFromContext(workspace) && distanceFromCharacter(point) < 60.0;
 	}
 }
-
-template void RBX::Name::callDoDeclare<RBX::sLocalScript>();
-
-template void RBX::Name::callDoDeclare<RBX::sLocalBackpackItem>();

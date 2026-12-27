@@ -23,12 +23,9 @@ namespace G3D
 	class GWindow;
 }
 struct IDispatcher;
-struct GuidRegistry;
 struct Registry;
-class Marshaller;
 struct Table;
 struct Local_00401ab0_Iface;
-struct Local_004eea30_Registry;
 struct Local_004eef30Table;
 struct Observer;
 struct Vec3;
@@ -162,8 +159,6 @@ bool g_scratchB = 0;
 bool g_skipPaintCheck_0096df64 = 0;
 long g_torsoRegistryOnce = 0;
 long g_wedgeOnce = 0;
-extern float headingFactor;
-extern float heightOffset;
 unsigned long index_once = 0;
 extern const float kA;
 const float kA = 0.0f;
@@ -228,7 +223,6 @@ char* g_0097a4b0 = 0;
 char* g_0097a88c = 0;
 char* g_0097a91c = 0;
 char* g_0097dc3c = 0;
-extern float threshold;
 double sampleInterval = 3.0; // INFERRED: original initial value at VA 0x0094f640 (fld in original 0x5a02e0)
 extern const double limit;
 const double limit = 10000000000.0; // INFERRED: original initial value at VA 0x0082cef8 (fcomp in original 0x53f9e0)
@@ -523,7 +517,6 @@ namespace RBX
 	extern const char sInstance[] = "Instance";
 	extern const char sSelection[];
 	const char sSelection[] = "Selection";
-	extern char sTexture[];
 	extern const char sRunService[];
 	const char sRunService[] = "RunService";
 }

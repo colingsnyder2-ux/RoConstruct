@@ -33,18 +33,8 @@ namespace RBX
 
 			wrapper->execute(args);
 		}
-
-		template void SignalDescImpl<3, void(std::string, int, std::string)>::GenericSlotAdapter::operator()(
-		    std::string, int, std::string);
 	}
-}
 
-template struct boost::detail::function::void_function_obj_invoker3<
-    RBX::Reflection::SignalDescImpl<3, void(std::string, int, std::string)>::GenericSlotAdapter, void, std::string, int,
-    std::string>;
-
-namespace RBX
-{
 	namespace Network
 	{
 		char sClient[] = "NetworkClient"; // 00938c88 (classDescriptor 0049eb30, constructor setName)
@@ -91,8 +81,7 @@ namespace RBX
 
 	namespace Network
 	{
-		// INFERRED: the ID_INVALID_PASSWORD case keeps &packet->systemAddress in the dead `peer` slot ([ebp+8]) and
-		// reloads it once after the print; this helper reproduces that store (004a131a).
+		// INFERRED: the ID_INVALID_PASSWORD case keeps &packet->systemAddress in the dead `peer` slot ([ebp+8]) and reloads it once after the print; this helper reproduces that store (004a131a).
 		static __forceinline const SystemAddress* stash(const SystemAddress* volatile& slot, const SystemAddress* v)
 		{
 			slot = v;

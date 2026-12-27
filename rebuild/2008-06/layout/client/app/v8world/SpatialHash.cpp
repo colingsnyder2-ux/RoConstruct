@@ -472,12 +472,6 @@ extern "C" Iter* __fastcall fn_0065aee0(
 	return out;
 }
 
-// INFERRED: std::_Copy_backward_opt for a vector of 8-byte POD elements, with a cdecl-style signature (first, last, destEnd).
-struct E
-{
-	int v[2];
-};
-
 namespace RBX
 {
 	int spatialHashAnchoredSize =
@@ -498,15 +492,7 @@ namespace RBX
 			SpatialHash::computeMinMax(l, extents, lo, hi);
 		}
 	}
-}
 
-struct S
-{
-	float f();
-};
-
-namespace RBX
-{
 	void SpatialHash::changeMinMax(
 	    int level, Primitive* p, const SpatialBox& change, const SpatialBox& oldBox, const SpatialBox& newBox)
 	{

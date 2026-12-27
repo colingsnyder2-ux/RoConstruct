@@ -4,9 +4,6 @@
 #include "util/SurfaceType.h"
 #include <G3D/CoordinateFrame.h>
 #include <G3D/VAR.h>
-extern "C" char g_0083fd8c[];
-extern "C" char g_00840034[];
-extern "C" char g_0097b11c[];
 // INFERRED: layout and helper roles taken from the byte-exact analog; types are guesses.
 
 struct Local_005ee120;
@@ -28,9 +25,6 @@ struct Local_005ee120
 
 // 005ef120 = Reflection::Value::operator=<RBX::SurfaceType>: Type::singleton<T>() (call_once 005ed620 / flag
 // 0097b11c) followed by boost::any::operator=<T> storing holder<SurfaceType>'s vftable.
-
-template boost::any& boost::any::operator= <RBX::SurfaceType>(const RBX::SurfaceType&);
-template RBX::Reflection::Value& RBX::Reflection::Value::operator= <RBX::SurfaceType>(const RBX::SurfaceType&);
 
 void roc_dead_trap()
 {
@@ -100,14 +94,6 @@ extern "C" int __fastcall fn_0054c1d0(void* self, int unusedEdx, int arg1)
 // INFERRED: identity function, returns first stack arg
 
 // INFERRED: returns arg + 4 (pointer to a sub-object at offset 4); target is unnamed so fixed fn_ name is used.
-
-// INFERRED: unnamed class; callee takes 3 stack args per the convention note,
-// but the target pushes only one (field at +0x18), so the others are unused here.
-struct Fn54cec0Obj
-{
-	char pad[0x18];
-	int field18;
-};
 
 struct Mat4
 {

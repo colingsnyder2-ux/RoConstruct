@@ -115,35 +115,6 @@ static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, int(), 0> f_getClien
 RBX::Reflection::SignalDesc<RBX::Network::Server, void(std::string, boost::shared_ptr<RBX::Instance>)> RBX::Network::
     Server::event_IncommingConnection("IncommingConnection", "peer", "replicator");
 
-extern "C" char g_008233c4[]; // INFERRED: unnamed global at 0x008233c4 in the original
-extern "C" char g_008233f4[]; // INFERRED: unnamed global at 0x008233f4 in the original
-extern "C" char g_00823404[]; // INFERRED: unnamed global at 0x00823404 in the original
-extern "C" char g_00823414[]; // INFERRED: unnamed global at 0x00823414 in the original
-extern "C" char g_00823424[]; // INFERRED: unnamed global at 0x00823424 in the original
-extern "C" char g_00823434[]; // INFERRED: unnamed global at 0x00823434 in the original
-extern "C" char g_00823444[]; // INFERRED: unnamed global at 0x00823444 in the original
-extern "C" char g_00823454[]; // INFERRED: unnamed global at 0x00823454 in the original
-extern "C" char g_0082345c[]; // INFERRED: unnamed global at 0x0082345c in the original
-extern "C" char g_00823464[]; // INFERRED: unnamed global at 0x00823464 in the original
-extern "C" char g_00823474[]; // INFERRED: unnamed global at 0x00823474 in the original
-extern "C" long __cdecl _InterlockedDecrement(volatile long*);
 #pragma intrinsic(_InterlockedDecrement)
 
 // INFERRED: Replicator base destructor (RBX::Network::Replicator::~Replicator at 0x4b96b0)
-
-struct Local_004a18c0_Control
-{
-	virtual void unused() = 0;
-	virtual void dispose() = 0;
-	virtual void destroy() = 0;
-	volatile long strong;
-	volatile long weak;
-};
-
-// INFERRED: layout of the derived replicator-like object; only the touched offsets matter
-struct Local_004a18c0
-{
-	volatile unsigned long words[0x2d68 / 4];
-	void* object;
-	Local_004a18c0_Control* volatile control;
-};

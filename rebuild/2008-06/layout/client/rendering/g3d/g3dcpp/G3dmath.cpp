@@ -1,9 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
-
-
-
-
 #line 1 ".\\G3Dcpp\\g3dmath.cpp"
 /**
  @file g3dmath.cpp

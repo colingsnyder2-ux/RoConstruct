@@ -30,21 +30,6 @@ extern "C" void __cdecl fn_007f8fb0(void)
 	atexit(fn_00801450);
 }
 
-// INFERRED: derived std::exception subclass with no extra members; its dtor sets the vtable and tail-jumps to ~exception.
-struct DerivedException : public std::exception
-{
-	virtual ~DerivedException() {}
-};
-
-// INFERRED: file-local layout; offsets taken from the disassembly (multiple-inheritance vptrs at 0, 0x20, 0x10c).
-struct Local_0043d6c0
-{
-	char pad[0x130];
-	int field130;
-	int field134;
-	int field138;
-};
-
 // INFERRED: sign(v) is 1 / -1 / 0; the constant at 0x81c3b8 is taken as -1.0f.
 // INFERRED: signature (float* out, const float* in, int n) from the cdecl stack args.
 static inline float signOf(float v)
@@ -103,24 +88,11 @@ int keep_CComCtlWrapperRecovery_00422000()
 // INFERRED: the two MSVCR90 imports are called through function-pointer slots
 // (0x802878 = type_info::operator==, 0x802864 = std::bad_cast ctor), as in the analog.
 extern void(__thiscall* construct_bad_cast)(void*, const char*);
-extern bool(__thiscall* type_info_equal)(const void*, const void*);
 
-// INFERRED: the constants in the disassembly are relocated data addresses, so they are
-// declared as extern symbols instead of literal integers.
-// 0x929614: type_info of the empty any placeholder
-extern "C" char g_00929614[];
-// 0x92bef8: type_info of the requested type
-extern "C" char g_00946380[];
 // 0x80ba2c: vtable of bad_any_cast
 extern "C" char g_0080ba2c[];
 
 // boost::throw_exception<boost::bad_any_cast>(const bad_any_cast&) at 0x0040a3f0
-
-struct Holder
-{
-	virtual ~Holder();
-	virtual const void* type() const;
-};
 
 // INFERRED: stands in for boost::bad_any_cast (derived from std::bad_cast)
 struct BadCast
@@ -135,19 +107,6 @@ inline BadCast::BadCast()
 	construct_bad_cast(this, "bad cast");
 	storage[0] = reinterpret_cast<unsigned long>(g_0080ba2c);
 }
-
-// INFERRED: the 8-byte values are small pair structs (e.g. points/sizes), copied as two dwords.
-struct Pair8
-{
-	int a;
-	int b;
-};
-
-// INFERRED: the function returns whether the first dword of the object is non-null.
-struct Fn_005407e0_Obj
-{
-	void* ptr;
-};
 
 // INFERRED: the CRT header in this toolchain does not declare this, so declare it here.
 // The call goes through an import-table slot, hence dllimport.
@@ -185,22 +144,6 @@ struct Node
 
 	static void* operator new(unsigned size) { return ::operator new(size); }
 };
-
-struct Target
-{
-	int unk0;
-
-	struct Obj
-	{
-		int pad0, pad4;
-		Node* slot;
-	}* ptr;
-};
-
-// INFERRED: no headers were available, so these are opaque local stand-ins for the Ogre types.
-struct OgreQuaternion;
-struct OgreRadian;
-struct OgreVector3;
 
 // Ogre::Quaternion::Quaternion(const Radian&, const Vector3&), at 0x5426f0.
 // INFERRED: the callee is thiscall (ecx = quaternion) with two stack args, so it is declared fastcall with a dummy edx.

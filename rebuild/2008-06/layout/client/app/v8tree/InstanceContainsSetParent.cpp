@@ -1,25 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <algorithm>
-#include "util/Association.h"
-#include "util/Utilities.h"
-#include "util/Guid.h"
-
-namespace boost
-{
-	template<class T>
-	struct weak_ptr
-	{
-		T* px;
-		void* count;
-	};
-
-	template<class T>
-	struct enable_shared_from_this
-	{
-		weak_ptr<T> weak_this;
-		shared_ptr<T> shared_from_this();
-	};
-}
+#include "v8tree/Instance.h"
+#include "reflection/signal.h"
 
 namespace G3D
 {
@@ -28,194 +10,18 @@ namespace G3D
 
 namespace RBX
 {
-	struct Name;
-	class Instance;
-	struct XmlElement;
-	struct IReferenceBinder;
-	struct ServiceProvider;
-
-	template<class T>
-	struct GuidItem
-	{
-		virtual ~GuidItem();
-		bool registeredGuid;
-		Guid guid;
-	};
-
-	struct Object
-	{
-		virtual ~Object();
-	};
-
-	template<class T>
-	struct Creatable : Object
-	{
-	};
-
-	template<class T>
-	struct AbstractFactoryProduct : Creatable<T>
-	{
-		virtual const Name& getClassName() const = 0;
-	};
-
-	namespace Reflection
-	{
-		struct PropertyDescriptor;
-
-		struct SignalSource
-		{
-			virtual ~SignalSource();
-			void* signals;
-		};
-
-		struct DescribedBase : SignalSource
-		{
-			void* descriptor;
-		};
-
-		struct ChildSignal
-		{
-			void fire(SignalSource*, boost::shared_ptr<Instance>) const;
-		};
-	}
-
-	struct Debugable
-	{
-		virtual void dump(std::ostream&);
-	};
-	struct RaiseRange;
-	template<class T, class Event>
-	struct Listener;
-
-	template<class T, class Event>
-	struct Notifier
-	{
-		virtual ~Notifier();
-		std::vector<Listener<T, Event>*> listeners;
-		mutable RaiseRange* range;
-		virtual void onAddListener(Listener<T, Event>*) const;
-		virtual void onRemoveListener(Listener<T, Event>*) const;
-		__declspec(nothrow) void raise(Event) const;
-	};
-
-	template<class T, class Event>
-	struct Listener
-	{
-		virtual void onEvent(const T*, Event);
-		virtual ~Listener();
-	};
-
-	template<class T, class Event>
-	Listener<T, Event>::~Listener()
-	{
-	}
-
-	template<class T, class Event>
-	void Listener<T, Event>::onEvent(const T*, Event)
-	{
-	}
-
-	struct RaiseRange
-	{
-		size_t index;
-		size_t upper;
-		RaiseRange* previous;
-	};
-
-	template<class T, class Event>
-	__declspec(nothrow) void Notifier<T, Event>::raise(Event event) const
-	{
-		RaiseRange range2 = {0, listeners.size(), range};
-		range = &range2;
-		while (range2.index < range2.upper)
-		{
-			Listener<T, Event>* listener = listeners[range2.index++];
-			try
-			{
-				listener->onEvent((T*)this, event);
-			}
-			catch (...)
-			{
-			}
-		}
-		range = range2.previous;
-	}
-	template<class T>
-	boost::shared_ptr<T> __cdecl shared_from(T*);
-
 	struct ChildAdded
 	{
 		const boost::shared_ptr<Instance> child;
 
-		ChildAdded(Instance* p) : child(shared_from(p)) {}
+		ChildAdded(Instance* value) : child(shared_from(value)) {}
 	};
 
 	struct ChildRemoved
 	{
-		const boost::shared_ptr<Instance> child;
+		boost::shared_ptr<Instance> child;
 
-		ChildRemoved(Instance* p) : child(shared_from(p)) {}
-	};
-	struct DescendentAdded;
-	struct DescendentRemoving;
-	struct PropertyChanged;
-
-	struct AncestorChanged
-	{
-		Instance* const child;
-		Instance* const oldParent;
-		Instance* const newParent;
-
-		AncestorChanged(Instance* c, Instance* o, Instance* n) : child(c), oldParent(o), newParent(n) {}
-	};
-
-	class Instance : GuidItem<Instance>,
-	                 AbstractFactoryProduct<Instance>,
-	                 Reflection::DescribedBase,
-	                 Debugable,
-	                 Notifier<Instance, ChildAdded>,
-	                 Notifier<Instance, ChildRemoved>,
-	                 Notifier<Instance, DescendentAdded>,
-	                 Notifier<Instance, DescendentRemoving>,
-	                 Notifier<Instance, AncestorChanged>,
-	                 Notifier<Instance, PropertyChanged>,
-	                 boost::enable_shared_from_this<Instance>,
-	                 boost::noncopyable
-	{
-	public:
-		virtual ~Instance();
-		virtual void setName(const std::string&);
-		virtual bool askAddChild(const Instance*) const;
-		virtual bool askSetParent(const Instance*) const;
-		virtual void onAncestorChanged(const AncestorChanged&);
-		virtual void onDescendentAdded(Instance*);
-		virtual void onDescendentRemoving(const boost::shared_ptr<Instance>&);
-		virtual void onChildAdded(Instance*);
-		virtual void onChildRemoving(Instance*);
-		virtual void onChildRemoved(Instance*);
-		virtual void onLastChildRemoved();
-		virtual void readProperty(const XmlElement*, IReferenceBinder&);
-		virtual void onServiceProvider(const ServiceProvider*, const ServiceProvider*);
-		virtual boost::shared_ptr<Instance> createChild(const Name&);
-		virtual XmlElement* write();
-		virtual void onChildChanged(Instance*, const PropertyChanged&);
-		Association<Instance> assoc;
-		Instance* parent;
-		CopyOnWrite<std::vector<boost::shared_ptr<Instance> > > children;
-		std::string name;
-		bool archivable;
-		static Reflection::ChildSignal event_childAdded, event_childRemoved;
-		static const Reflection::PropertyDescriptor propParent;
-		std::string getFullName() const;
-		bool isAncestorOf(const Instance*) const;
-		bool contains(const Instance* child) const;
-
-		unsigned numChildren() const { return children ? children->size() : 0; }
-
-		static void signalDescendentRemoving(const boost::shared_ptr<Instance>&, Instance*, Instance*);
-		static void signalDescendentAdded(Instance*, Instance*, Instance*);
-		void raisePropertyChanged(const Reflection::PropertyDescriptor&);
-		void setParent(Instance*);
+		ChildRemoved(Instance* value) : child(shared_from(value)) {}
 	};
 
 	bool Instance::contains(const Instance* child) const
@@ -278,10 +84,3 @@ namespace RBX
 		raisePropertyChanged(propParent);
 	}
 }
-
-typedef char guid_item_size[sizeof(RBX::GuidItem<RBX::Instance>) == 16 ? 1 : -1];
-typedef char notifier_size[sizeof(RBX::Notifier<RBX::Instance, RBX::ChildAdded>) == 32 ? 1 : -1];
-typedef char association_offset[offsetof(RBX::Instance, assoc) == 0xec ? 1 : -1];
-typedef char parent_offset[offsetof(RBX::Instance, parent) == 0x104 ? 1 : -1];
-typedef char children_offset[offsetof(RBX::Instance, children) == 0x108 ? 1 : -1];
-typedef char name_offset[offsetof(RBX::Instance, name) == 0x110 ? 1 : -1];

@@ -52,8 +52,6 @@ RBX::GuiResponse ChatEnter::process(const RBX::GuiEvent& event)
 	return RBX::GuiResponse::notUsed();
 }
 
-template class boost::shared_ptr<RBX::GuiRoot>;
-
 const char* chatPromptText = "To chat click here or press the \"/\" key";
 
 BEGIN_MESSAGE_MAP(CChatPrompt, CEditView)

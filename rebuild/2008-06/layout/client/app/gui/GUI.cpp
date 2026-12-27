@@ -105,17 +105,6 @@ namespace RBX
 
 	class Instance;
 
-	namespace Network
-	{
-		class Player;
-	}
-}
-
-using namespace RBX;
-using namespace RBX::Network;
-
-namespace RBX
-{
 	EquationDisplay::EquationDisplay(const std::string& name, const std::string& equation)
 	    : TextDisplay(name, name),
 	      equation(equation)
@@ -394,8 +383,7 @@ namespace RBX
 
 	ChatButton::ChatButton(Adorn* adorn, const std::string& name) : UnifiedImageWidget(adorn, name) {}
 
-	// 00600f90 ??0RelativePanel@RBX@@QAE@ABVLayout@1@@Z (registry identity, unique body): TopMenuBar() 005cf6d0, the
-	// eleven RelativePanel vtables, offset (Vector2int16, +0x164/+0x166) zeroed, then init(layout) 00573480.
+	// 00600f90
 	RelativePanel::RelativePanel(const Layout& layout)
 	{
 		init(layout);
@@ -674,15 +662,7 @@ namespace RBX
 		dataModel->getGuiRoot()->addGuiItem(buildControlHud(adorn, 20));
 	}
 
-	template boost::shared_ptr<ChatButton> Creatable<Instance>::create<ChatButton, Adorn*, const char*>(
-	    Adorn*, const char*);
-	template boost::shared_ptr<TopMenuBar> Creatable<Instance>::create<TopMenuBar, const char*, Layout::Style>(
-	    const char*, Layout::Style);
-	template boost::shared_ptr<MenuSpacer> Creatable<Instance>::create<MenuSpacer, float, float>(float, float);
-
-	// 00573cb0 (??0TopMenuBar@RBX@@QAE@ABV?$basic_string...@W4Style@Layout@1@_N@Z): GuiItem base 005739d0, the
-	// init() stores inline (0x154 = 0, 0x144 = Color4::clear(), 0x158 = 1), setName 0055af90, then the style and,
-	// when the flag is set, a guarded static Color4 of 0.6f (0082f838) copied into the backdrop.
+	// 00573cb0
 	TopMenuBar::TopMenuBar(const std::string& name, Layout::Style style, bool translucent)
 	{
 		layoutStyle = Layout::HORIZONTAL;
@@ -692,8 +672,7 @@ namespace RBX
 		layoutStyle = style;
 		if (translucent)
 		{
-			// INFERRED: guarded local static (guard 00974e50 bit 0, storage 00974e40); the same 0.6f grey as
-			// GuiItem::translucentBackdrop() may be what the original inlined here.
+			// INFERRED: guarded local static (guard 00974e50 bit 0, storage 00974e40); the same 0.6f grey as GuiItem::translucentBackdrop() may be what the original inlined here.
 			static G3D::Color4 c(0.6f, 0.6f, 0.6f, 0.6f);
 			backdropColor = c;
 		}
@@ -704,17 +683,3 @@ namespace RBX
 		setGuiSize(G3D::Vector2(a, b));
 	}
 }
-
-template class boost::shared_ptr<RBX::ChatButton>;
-template class boost::shared_ptr<RBX::ChatOutput>;
-template class boost::shared_ptr<RBX::ChatWidget>;
-template class boost::shared_ptr<RBX::EquationDisplay>;
-template class boost::shared_ptr<RBX::HealthHud>;
-template class boost::shared_ptr<RBX::MenuItem>;
-template class boost::shared_ptr<RBX::MenuSpacer>;
-template class boost::shared_ptr<RBX::RelativePanel>;
-template class boost::shared_ptr<RBX::ScoreHud>;
-template class boost::shared_ptr<RBX::TextDisplay>;
-template class boost::shared_ptr<RBX::TopMenuBar>;
-template class boost::shared_ptr<RBX::UnifiedWidget>;
-template class std::vector<RBX::ChatOption*, std::allocator<RBX::ChatOption*> >;

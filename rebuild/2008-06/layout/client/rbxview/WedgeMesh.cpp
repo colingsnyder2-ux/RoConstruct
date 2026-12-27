@@ -254,41 +254,4 @@ namespace RBX
 
 #pragma float_control(precise, on, push)
 
-// INFERRED: header-free sketch; types are opaque, layouts taken from the disassembly.
-struct Vec3
-{
-	float x, y, z;
-};
-
-struct Vec2
-{
-	float x, y;
-};
-
-struct WedgeKey
-{
-	float x, y, z;
-	int face;
-	float u, v;
-};
-
-struct Registry
-{
-	char pad[0x10];
-	char mutex[0x2c]; // lock object at +0x10
-	char map[1];      // cache map at +0x3c
-};
-
-extern "C" Registry* g_00972738;
-extern long g_00972750;
-
-struct Lock
-{
-	void* m;
-
-	explicit Lock(void* mm) : m(mm) { ((RBX::GuidRegistryMutex*)m)->lock(); }
-
-	~Lock() { ((RBX::GuidRegistryMutex*)m)->unlock(); }
-};
-
 #pragma float_control(pop)

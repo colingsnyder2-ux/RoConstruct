@@ -21,8 +21,7 @@ bool XmlElement::isXsiNil() const
 	return xsiNilAttribute && xsiNilAttribute->getValue(isXsiNil) && isXsiNil;
 }
 
-// 0057cf50 ?getHandleIndex@XmlWriter@@QAEHVInstanceHandle@RBX@@@Z
-// handles.find 0057c8b0; on a miss the new index is handles.size() (+0x20) stored through operator[] 0057ce40.
+// 0057cf50
 int XmlWriter::getHandleIndex(RBX::InstanceHandle h)
 {
 	std::map<RBX::InstanceHandle, int>::iterator iter = handles.find(h);
@@ -226,8 +225,7 @@ XmlAttribute* XmlElement::findAttribute(const RBX::Name& name)
 	return NULL;
 }
 
-// 0057c1f0 ??$isValueType@VContentId@RBX@@@XmlNameValuePair@@QBE_NXZ (registry; callers 0058ecd6 / 0058f29e in the
-// XmlSerializer ContentId read path, AppUnit58CXmlSerializer.cpp): valueType (+4) == CONTENTID (3).
+// 0057c1f0
 template<>
 bool XmlNameValuePair::isValueType<RBX::ContentId>() const
 {
@@ -304,8 +302,7 @@ std::string XmlNameValuePair::toString(XmlWriter* writer) const
 	}
 }
 
-// 0057c3d0 ?getValue@XmlNameValuePair@@QBE_NAAVContentId@RBX@@@Z
-// STRING path: temporary ContentId(const std::string&) 00615440, assign, clearValue 0057c2d0, new ContentId copy (0x20).
+// 0057c3d0
 bool XmlNameValuePair::getValue(RBX::ContentId& value) const
 {
 	if (valueType == CONTENTID)
@@ -328,7 +325,7 @@ bool XmlNameValuePair::getValue(RBX::ContentId& value) const
 
 // getValue(int&) 0057c4f0 is defined in XmlElement.cpp; not repeated here.
 
-// 0057c550 ?getValue@XmlNameValuePair@@QBE_NAAI@Z  (StringConverter<unsigned>::convertToValue 005be610)
+// 0057c550
 bool XmlNameValuePair::getValue(unsigned& value) const
 {
 	if (valueType == UINT)
@@ -351,7 +348,7 @@ bool XmlNameValuePair::getValue(unsigned& value) const
 	return false;
 }
 
-// 0057c5b0 ?getValue@XmlNameValuePair@@QBE_NAA_N@Z  (StringConverter<bool>::convertToValue 005bde60)
+// 0057c5b0
 bool XmlNameValuePair::getValue(bool& value) const
 {
 	if (valueType == BOOL)
@@ -374,7 +371,7 @@ bool XmlNameValuePair::getValue(bool& value) const
 	return false;
 }
 
-// 0057c610 ?getValue@XmlNameValuePair@@QBE_NAAM@Z  (StringConverter<float>::convertToValue 005be790)
+// 0057c610
 bool XmlNameValuePair::getValue(float& value) const
 {
 	if (valueType == FLOAT)
@@ -397,9 +394,7 @@ bool XmlNameValuePair::getValue(float& value) const
 	return false;
 }
 
-// 0057c6e0 ?getValue@XmlNameValuePair@@QBE_NAAVInstanceHandle@RBX@@@Z
-// Three separate new InstanceHandle(NULL) sites (EH states 0/1/2): NAME == value_IDREF_null (pointer compare),
-// STRING equal to value_IDREF_null's text (string::compare), STRING == "" (operator==(string, const char*)).
+// 0057c6e0
 bool XmlNameValuePair::getValue(RBX::InstanceHandle& value) const
 {
 	if (valueType == NAME && *nameValue == value_IDREF_null)
@@ -430,9 +425,7 @@ bool XmlNameValuePair::getValue(RBX::InstanceHandle& value) const
 	return false;
 }
 
-// 00591c60 ?replaceHandles@XmlNameValuePair@@QAEXABV?$map@PAVInstance@RBX@@VInstanceHandle@2@...@std@@@Z
-// Only a HANDLE value is remapped: getTarget() (004915b0, temporary shared_ptr) keys map::find (00591bd0); a hit
-// assigns the mapped InstanceHandle (inline operator=, shared_count assign 004025b0).
+// 00591c60
 void XmlNameValuePair::replaceHandles(const std::map<RBX::Instance*, RBX::InstanceHandle>& handles)
 {
 	if (valueType == HANDLE)

@@ -412,19 +412,3 @@ STDMETHODIMP CBrowserViewExternal::GetApp(IDispatch** result)
 	ATL::CComPtr<IDispatch> dispatch(app);
 	return dispatch.CopyTo(result);
 }
-
-template class ATL::IConnectionPointImpl<CBrowserViewExternal, &__uuidof(_IBrowserViewExternalEvents),
-    ATL::CComDynamicUnkArray>;
-template HRESULT WINAPI ATL::CComCreator<ATL::CComAggObject<CBrowserViewExternal> >::CreateInstance(
-    void*, REFIID, LPVOID*);
-template HRESULT WINAPI ATL::CComCreator2<ATL::CComCreator<ATL::CComObject<CBrowserViewExternal> >,
-    ATL::CComCreator<ATL::CComAggObject<CBrowserViewExternal> > >::CreateInstance(void*, REFIID, LPVOID*);
-
-template class ATL::IConnectionPointContainerImpl<CBrowserViewExternal>;
-template class ATL::IDispatchImpl<IBrowserViewExternal, &IID_IBrowserViewExternal, &LIBID_RobloxLib, 1, 0>;
-template class ATL::CComObjectNoLock<CBrowserViewExternal>;
-template class ATL::CComObject<CBrowserViewExternal>;
-template class ATL::CComAggObject<CBrowserViewExternal>;
-template class ATL::CComContainedObject<CBrowserViewExternal>;
-template HRESULT WINAPI ATL::CComCreator<ATL::CComObject<CBrowserViewExternal> >::CreateInstance(
-    void*, REFIID, LPVOID*);

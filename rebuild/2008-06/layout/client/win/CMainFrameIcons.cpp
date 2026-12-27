@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /Gy /O2 /GS- /EHsc /MD /arch:SSE2 /D_AFXDLL /I{headers}/../native-classes/vendor/_patched/xtp-11.2.2-lib-imports /I{libs}/xtp-11.2.2 /I{libs}/xtp-11.2.2/Source /I{libs}/mfc-9.0/atlmfc/include
-// 2008-06 native CMainFrame icon loading (byte-exact, all four): loadIcon 0042f0a0, SetIcon 0042f290, InitializeIcons 0042f380 and
 // FUN_004334d0); the id/name tables are generated from the 2008-06 disassembly. INFERRED names as in the address table.
 
 #include "AppLeaves2008/RBXImage2008.h"
@@ -198,8 +197,6 @@ void __cdecl InitializeAllIcons(CXTPImageManager* manager)
 
 namespace RBX
 {
-	extern Reflection::PropDescriptor<Accoutrement, G3D::CoordinateFrame> prop_AttachmentPoint;
-
 	template<>
 	template<>
 	inline boost::shared_ptr<Hat> __cdecl Creatable<Instance>::create<Hat>()
@@ -207,19 +204,6 @@ namespace RBX
 		return boost::shared_ptr<Hat>(new Hat(), Creatable<Instance>::Deleter());
 	}
 }
-
-template RBX::Reflection::EnumPropDescriptor<class RBX::Camera, enum RBX::Camera::CameraType>::EnumPropDescriptor(
-    char const*, char const*, RBX::Camera::CameraType (RBX::Camera::*)() const,
-    void (RBX::Camera::*)(RBX::Camera::CameraType), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Camera, enum RBX::Camera::CameraType>::EnumPropDescriptor(
-    char const*, char const*, RBX::Camera::CameraType (RBX::Camera::*)() const,
-    void (RBX::Camera::*)(RBX::Camera::CameraType const&), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Camera, enum RBX::Camera::CameraType>::EnumPropDescriptor(
-    char const*, char const*, RBX::Camera::CameraType (RBX::Camera::*)(),
-    void (RBX::Camera::*)(RBX::Camera::CameraType), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Camera, enum RBX::Camera::CameraType>::EnumPropDescriptor(
-    char const*, char const*, RBX::Camera::CameraType (RBX::Camera::*)(),
-    void (RBX::Camera::*)(RBX::Camera::CameraType const&), RBX::Reflection::PropertyDescriptor::Functionality);
 
 // Isolated ABI trial. Requires the 2008 property descriptor candidate header;
 // do not include in the live client until descriptor construction and slots agree.
@@ -229,13 +213,6 @@ static __forceinline RBX::HistoryItem* findHistoryItem(RBX::HistoryRecord* recor
 	RBX::HistoryRecord::iterator it = record->find(instance);
 	return it != record->end() ? &it->second : NULL;
 }
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Hat, RBX::Accoutrement, RBX::sHat>::Creator::create()
-    const;
-
-template void RBX::Name::callDoDeclare<RBX::sCamera>();
-template void RBX::Name::callDoDeclare<RBX::sFlagStand>();
-template class RBX::Reflection::EnumPropDescriptor<class RBX::Camera, enum RBX::Camera::CameraType>;
 
 boost::shared_ptr<RBX::DataModel> getActiveDataModel();
 

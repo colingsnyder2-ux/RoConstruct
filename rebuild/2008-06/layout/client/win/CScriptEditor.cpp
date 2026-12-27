@@ -477,23 +477,6 @@ void CScriptEditor::reload()
 	loading = false;
 }
 
-template class std::_Container_base_aux_alloc_real<std::allocator<
-    RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged, RBX::Instance, RBX::PropertyChanged>::EventData*> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<
-    RBX::MarshaledListener<RBX::RunService, enum RBX::RunState, RBX::RunService, enum RBX::RunState>::EventData*> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::Instance, RBX::AncestorChanged>*,
-    std::allocator<RBX::Listener<RBX::Instance, RBX::AncestorChanged>*> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::RunService, enum RBX::RunState>*,
-    std::allocator<RBX::Listener<RBX::RunService, enum RBX::RunState>*> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::Instance, RBX::AncestorChanged>*,
-    std::allocator<RBX::Listener<RBX::Instance, RBX::AncestorChanged>*> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::RunService, enum RBX::RunState>*,
-    std::allocator<RBX::Listener<RBX::RunService, enum RBX::RunState>*> >;
-
-template class CArray<int, int>;
-template class RBX::Listener<RBX::Instance, RBX::AncestorChanged>;
-template class RBX::Listener<RBX::RunService, enum RBX::RunState>;
-
 // INFERRED: original copies PropertyChanged inline (see Fn_004649f0.cpp); RBXASSERT in ConstProperty(desc, inst) is empty in release flags.
 
 void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged event) throw()
@@ -556,8 +539,7 @@ struct Target : public Node
 {
 };
 
-// INFERRED: thiscall helper at 0x452c80 takes the found ancestor as `this` and returns a pointer.
-// Declared with one fastcall parameter so only ecx is set, as in the disassembly.
+// INFERRED: thiscall helper at 0x452c80 takes the found ancestor as `this` and returns a pointer. Declared with one fastcall parameter so only ecx is set, as in the disassembly.
 extern "C" void* __fastcall fn_00452c80(Target* self);
 
 // INFERRED: walks up the parent chain to the first ancestor that dynamic_casts to Target, then calls the helper on it.
@@ -572,34 +554,3 @@ extern "C" void* fn_004651c0(Node* node)
 	}
 	return 0;
 }
-
-template class RBX::MarshaledListener<RBX::RunService, RBX::RunState>::EventData;
-template class RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged>::EventData;
-template class RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged, RBX::Instance, RBX::PropertyChanged>;
-template class RBX::MarshaledListener<RBX::RunService, enum RBX::RunState, RBX::RunService, enum RBX::RunState>;
-template class boost::shared_ptr<RBX::Instance const>;
-template class boost::shared_ptr<RBX::RunService const>;
-template class std::_Vector_const_iterator<
-    RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged, RBX::Instance, RBX::PropertyChanged>::EventData*,
-    std::allocator<
-        RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged, RBX::Instance, RBX::PropertyChanged>::EventData*> >;
-template class std::_Vector_const_iterator<
-    RBX::MarshaledListener<RBX::RunService, enum RBX::RunState, RBX::RunService, enum RBX::RunState>::EventData*,
-    std::allocator<
-        RBX::MarshaledListener<RBX::RunService, enum RBX::RunState, RBX::RunService, enum RBX::RunState>::EventData*> >;
-template class std::_Vector_iterator<
-    RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged, RBX::Instance, RBX::PropertyChanged>::EventData*,
-    std::allocator<
-        RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged, RBX::Instance, RBX::PropertyChanged>::EventData*> >;
-template class std::_Vector_iterator<
-    RBX::MarshaledListener<RBX::RunService, enum RBX::RunState, RBX::RunService, enum RBX::RunState>::EventData*,
-    std::allocator<
-        RBX::MarshaledListener<RBX::RunService, enum RBX::RunState, RBX::RunService, enum RBX::RunState>::EventData*> >;
-template class std::vector<
-    RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged, RBX::Instance, RBX::PropertyChanged>::EventData*,
-    std::allocator<
-        RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged, RBX::Instance, RBX::PropertyChanged>::EventData*> >;
-template class std::vector<
-    RBX::MarshaledListener<RBX::RunService, enum RBX::RunState, RBX::RunService, enum RBX::RunState>::EventData*,
-    std::allocator<
-        RBX::MarshaledListener<RBX::RunService, enum RBX::RunState, RBX::RunService, enum RBX::RunState>::EventData*> >;

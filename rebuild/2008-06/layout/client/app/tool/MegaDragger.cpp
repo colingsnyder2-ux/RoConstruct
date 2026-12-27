@@ -20,8 +20,7 @@ namespace RBX
 		DragUtilities::pvsToParts(pvInstances, dragParts);
 	}
 
-	// 0060e630 ??0MegaDragger@RBX@@QAE@PAVPartInstance@1@ABV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@PAVRootInstance@1@@Z
-	// (vector copy constructor 0060e450).
+	// 0060e630
 	MegaDragger::MegaDragger(PartInstance* mousePartPtr, const std::vector<boost::weak_ptr<PartInstance> >& partArray,
 	    RootInstance* rootInstance)
 	    : mousePart(shared_from(mousePartPtr)),
@@ -32,8 +31,7 @@ namespace RBX
 	{
 	}
 
-	// 0060e700 ??1MegaDragger@RBX@@QAE@XZ (called by ~PartDragTool 00665bd0): when not joined, joinAndStopDragging
-	// 0060ef30 on dragParts (+8); then the vector destructor 00590550 and the mousePart weak_ptr (+0/+4) release.
+	// 0060e700
 	MegaDragger::~MegaDragger()
 	{
 		if (!joined)

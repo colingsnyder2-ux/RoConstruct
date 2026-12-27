@@ -166,7 +166,6 @@ namespace RBX
 	};
 
 	boost::shared_ptr<Instance> shared_from(Instance* p);
-	class Stats;
 
 	class DataModel
 	{

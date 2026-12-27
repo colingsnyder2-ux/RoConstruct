@@ -9146,7 +9146,7 @@
    "rebuild/2008-06/native-classes/Team.cpp"
   ],
   "build": {
-   "flags": ""
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -9175,7 +9175,7 @@
    "rebuild/2008-06/native-classes/TmplInst_00408ce0.cpp"
   ],
   "build": {
-   "flags": ""
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Tool.cpp": {
@@ -12284,7 +12284,9 @@
  },
  "rebuild/2008-06/layout/client/win/COutputView.cpp": {
   "source": "rebuild/2008-06/native-classes/COutputView.cpp",
-  "build": {},
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
   "notes": [
    {
     "line": 5,
@@ -14735,7 +14737,9 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Sparkles.cpp": {
   "source": "rebuild/2008-06/native-classes/Sparkles.cpp",
-  "build": {},
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
   "notes": [
    {
     "line": 1,
@@ -15165,55 +15169,6 @@
   "source": "rebuild/2008-06/gated-sources/layout_n268_client_app_util_AliasBridge_TEMP.cpp",
   "build": {}
  },
- "rebuild/2008-06/layout/client/rendering/renderlib/RenderSceneVertexList.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// (00510960: real G3D API declared above)",
-     "// (00514be0: real G3D API declared above)",
-     "// (00483410: real G3D API declared above)"
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// 00402410: validity test - first dword non-null (proven body AutoRecover_00402410.cpp).",
-     "// 00402400: container getter - first dword of pointee or 0 (proven body AutoRecover_00402400.cpp).",
-     "// 00542990: checked-iterator deref (operator*): validity tests, then ptr at +4",
-     "// (body AutoRecover_00542990.cpp)."
-    ]
-   },
-   {
-    "line": 69,
-    "text": [
-     "// (00518b80: List<V3>::operator[] declared above)",
-     "// (004766a0: real G3D API declared above)",
-     "// (00525e60: real G3D API declared above)",
-     "// (00525e00: real G3D API declared above)"
-    ]
-   },
-   {
-    "line": 131,
-    "text": [
-     "// 0054ae90: element accessor - returns self->data + index (body AutoRecover_0054ae90.cpp)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_n257_client_rendering_renderlib_AddrRange_00546000_00547fff.cpp",
-   "rebuild/2008-06/gated-sources/layout_n256_client_rendering_renderlib_AutoRecover_0054bec0.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/SpecData.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -15541,22 +15496,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/DepthBlur.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_007efbe0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007efc20.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0049f620.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004b1e30.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007eef20.cpp",
-   "rebuild/2008-06/native-classes/AppUnit504DepthBlur.cpp",
-   "rebuild/2008-06/native-classes/AppUnit504EffectSettings.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007efb40.cpp",
-   "rebuild/2008-06/native-classes/DepthBlurCtor2008.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/CreateRenderDevice.cpp": {
   "source": "rebuild/2008-06/native-classes/StopgapCreateRenderDevice2008.cpp",
@@ -18208,24 +18147,6 @@
    "rebuild/2008-06/native-classes/EnumItemToString2008.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/RenderDevice.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_00548fe0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_006764a0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004781b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004781d0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004781e0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00476a70.cpp",
-   "rebuild/2008-06/native-classes/CloneProp_0079a850.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00478a00.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f2760.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f2720.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007f2740.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/rbxview/MaterialFactory.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
@@ -18993,16 +18914,6 @@
    "rebuild/2008-06/native-classes/FilteredSelectionFactory.cpp",
    "rebuild/2008-06/native-classes/FilteredSelectionService.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/app/v8tree/InstanceProperties.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_006388b0.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_00638dd0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004490c0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
-  }
  },
  "rebuild/2008-06/layout/client/win/XItem.cpp": {
   "build": {
@@ -20021,28 +19932,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rbxview/MeshFactoryWedgeMeshInitCache.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: the target is a cached factory. It looks up a 24-byte key",
-     "// (Vector3, int, Vector2) in a map guarded by a mutex. On a miss it creates",
-     "// a new 0x8c-byte object and stores it in the map. On a hit it returns the",
-     "// cached pointer."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_rendering_g3d_g3dcpp_AutoRecover_004ef7b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004fdaf0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005004d0.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/rbxview/RegionRendererRender.cpp": {
   "source": "rebuild/2008-06/native-classes/RegionRendererRect2D_00608890.cpp",
   "build": {
@@ -20115,21 +20004,6 @@
    "rebuild/2008-06/native-classes/RayFix2008.cpp",
    "rebuild/2008-06/native-classes/SphereFix2008.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/SystemAlignedMalloc.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AutoRecover_004e5c70.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004d96b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e5d90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e61e0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e6220.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e6c30.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e6c90.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004e5c10.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/rendering/rbxogre/V3BevelFull.cpp": {
   "build": {
@@ -21602,6 +21476,37 @@
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/IEquipable.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
+ },
+ "rebuild/2008-06/layout/client/rendering/renderlib/DepthBlur.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/AutoRecover_007efbe0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007efc20.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_0049f620.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_004b1e30.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007eef20.cpp",
+   "rebuild/2008-06/native-classes/AppUnit504DepthBlur.cpp",
+   "rebuild/2008-06/native-classes/AppUnit504EffectSettings.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_007efb40.cpp",
+   "rebuild/2008-06/native-classes/DepthBlurCtor2008.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Box.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/GLCaps.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
+ },
+ "rebuild/2008-06/layout/client/rendering/g3d/glg3dcpp/MD2Model.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }

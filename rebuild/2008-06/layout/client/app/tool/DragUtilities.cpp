@@ -19,7 +19,7 @@ namespace RBX
 		part->setCoordinateFrame(frame);
 	}
 
-	// 0060eb30 ?partsToPrimitives@DragUtilities@RBX@@SAPAVWorld@2@ABV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@AAV?$Array@PAVPrimitive@RBX@@@G3D@@@Z
+	// 0060eb30
 	World* DragUtilities::partsToPrimitives(
 	    const std::vector<boost::weak_ptr<PartInstance> >& parts, G3D::Array<Primitive*>& primitives)
 	{
@@ -39,7 +39,7 @@ namespace RBX
 		return answer;
 	}
 
-	// 0060ed40 ?join@DragUtilities@RBX@@SAXABV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@Z
+	// 0060ed40
 	void DragUtilities::join(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
 		for (size_t i = 0; i < parts.size(); i++)
@@ -50,7 +50,7 @@ namespace RBX
 		}
 	}
 
-	// 0060ead0 ?anyPartAlive@DragUtilities@RBX@@SA_NABV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@Z
+	// 0060ead0
 	bool DragUtilities::anyPartAlive(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
 		for (size_t i = 0; i < parts.size(); i++)
@@ -84,7 +84,7 @@ namespace RBX
 		}
 	}
 
-	// 0060ecd0 ?joinToOutsiders@DragUtilities@RBX@@SAXABV?$vector@V?$weak_ptr@VPartInstance@RBX@@@boost@@...@Z
+	// 0060ecd0
 	void DragUtilities::joinToOutsiders(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
 		G3D::Array<Primitive*> primitives;
@@ -191,13 +191,7 @@ namespace RBX
 		}
 		return result;
 	}
-}
 
-template class std::_Vector_const_iterator<RBX::Primitive*, std::allocator<RBX::Primitive*> >;
-template class std::_Vector_iterator<RBX::Primitive*, std::allocator<RBX::Primitive*> >;
-
-namespace RBX
-{
 	// 0060e920: the two functions share one body in the shipped code
 	void DragUtilities::pvsToParts(const std::vector<PVInstance*>& pvInstances, std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
@@ -424,5 +418,3 @@ namespace RBX
 		}
 	}
 }
-
-template class G3D::Array<RBX::Primitive*>;

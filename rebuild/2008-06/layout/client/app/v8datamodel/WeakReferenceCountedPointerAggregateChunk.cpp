@@ -1,8 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Name.h"
 
-// INFERRED: String stands in for the 28-byte std::string; its destructor is the
-// MSVCP90 import called through the pointer at 0x802468.
+// INFERRED: String stands in for the 28-byte std::string; its destructor is the MSVCP90 import called through the pointer at 0x802468.
 struct String;
 typedef void(__thiscall* DestroyStringFunction)(String*);
 extern DestroyStringFunction destroyString;
@@ -26,10 +25,6 @@ namespace RBX
 		String resolveMapPath(const char*);
 	}
 }
-
-// INFERRED: argument types chosen from the call sites (context, path string, flag).
-extern "C" void* fn_00551920(void* a1, const String& a2, bool a3);
-extern "C" void* fn_00551a30(void* a1, const String& a2);
 
 struct Reference;
 
@@ -56,39 +51,6 @@ struct Reference
 	~Reference();
 
 	void operator=(void* p) { ptr.setPointer(static_cast<G3D::Texture*>(p)); }
-};
-
-struct Material
-{
-	Reference strip;
-	Reference surfaces;
-	Reference john;
-	Reference extra;
-
-	__forceinline Material(void* context)
-	{
-		surfaces = fn_00551920(context, RBX::LDraw2Lua::resolveMapPath("textures\\surfaces.png"), true);
-		john = fn_00551920(context, RBX::LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), false);
-		strip = fn_00551a30(context, RBX::LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png"));
-	}
-};
-
-extern "C" char g_00975f68[];
-
-// INFERRED: class layout unknown; value at +0x16c, tail-calls fn_0040db00 with property ptr 0x975f68.
-struct Local_00598710
-{
-	char padding[0x16c];
-	float value;
-};
-
-extern "C" char g_00975f4c[];
-
-struct Local_00598750
-{
-	char padding[0x170]; // INFERRED: class header not available, only the 0x170 offset is known
-	float value;
-	void changed(const void*); // INFERRED: (unsigned)g_0040db00 is a __thiscall member (tail call, no edx setup)
 };
 
 // INFERRED: global at 0x976038 holds a pointer to a declared Name; string literal at 0x94a240
@@ -133,9 +95,7 @@ extern "C" void fn_004e7160(const Functor* in, void* out, int op)
 	}
 }
 
-// INFERRED: this looks like a boost::function-style functor manager for a small
-// 8-byte functor stored in-place in the function buffer.
-// op 0 = clone, 1 = destroy (no-op), 3 = get_type, anything else = check_type.
+// INFERRED: this looks like a boost::function-style functor manager for a small 8-byte functor stored in-place in the function buffer. op 0 = clone, 1 = destroy (no-op), 3 = get_type, anything else = check_type.
 struct FunctorBuf8
 {
 	int a;

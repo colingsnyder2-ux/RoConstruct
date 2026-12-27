@@ -377,26 +377,6 @@ void HelpCommand::doIt(RBX::IDataState* dataState)
 	view->PostMessageA(0x111, 0x80fd, 0);
 }
 
-template class std::_Vector_const_iterator<RBX::Listener<RBX::ServiceProvider, RBX::ServiceAdded>*,
-    std::allocator<RBX::Listener<RBX::ServiceProvider, RBX::ServiceAdded>*> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::ServiceProvider, RBX::ServiceRemoving>*,
-    std::allocator<RBX::Listener<RBX::ServiceProvider, RBX::ServiceRemoving>*> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::ServiceProvider, RBX::ServiceAdded>*,
-    std::allocator<RBX::Listener<RBX::ServiceProvider, RBX::ServiceAdded>*> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::ServiceProvider, RBX::ServiceRemoving>*,
-    std::allocator<RBX::Listener<RBX::ServiceProvider, RBX::ServiceRemoving>*> >;
-template class std::vector<RBX::Listener<RBX::ServiceProvider, RBX::ServiceAdded>*,
-    std::allocator<RBX::Listener<RBX::ServiceProvider, RBX::ServiceAdded>*> >;
-template class std::vector<RBX::Listener<RBX::ServiceProvider, RBX::ServiceRemoving>*,
-    std::allocator<RBX::Listener<RBX::ServiceProvider, RBX::ServiceRemoving>*> >;
-template class std::map<unsigned int, RBX::Name const*, std::less<unsigned int>,
-    std::allocator<std::pair<unsigned int const, RBX::Name const*> > >;
-
-template class RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>;
-template class RBX::Listener<RBX::ServiceProvider, RBX::ServiceAdded>;
-template class RBX::Listener<RBX::ServiceProvider, RBX::ServiceRemoving>;
-template class boost::scoped_ptr<RBX::Verb>;
-
 void CRobloxView::insertFromFile(int mode)
 {
 	CString filter;
@@ -501,8 +481,6 @@ BOOL VerbBinder<CRobloxView, CView>::OnCmdMsg(UINT id, int code, void* extra, AF
 	return CView::OnCmdMsg(id, code, extra, info);
 }
 
-template class VerbBinder<CRobloxView, CView>;
-
 void use()
 {
 	CutVerb x(0);
@@ -567,53 +545,11 @@ void PasteVerb::doIt(IDataState* state)
 	state->setDirty(true);
 }
 
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::InstanceHandle const, int> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<std::string const, std::string> > >;
-template class std::_Tmap_traits<RBX::InstanceHandle, int, std::less<RBX::InstanceHandle>,
-    std::allocator<std::pair<RBX::InstanceHandle const, int> >, 0>;
-template class std::_Tree<std::_Tmap_traits<RBX::InstanceHandle, int, std::less<RBX::InstanceHandle>,
-    std::allocator<std::pair<RBX::InstanceHandle const, int> >, 0> >;
-template class std::_Tree<std::_Tmap_traits<std::string, std::string, std::less<std::string>,
-    std::allocator<std::pair<std::string const, std::string> >, 0> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::InstanceHandle, int, std::less<RBX::InstanceHandle>,
-    std::allocator<std::pair<RBX::InstanceHandle const, int> >, 0> >::_Node*>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<std::string, std::string, std::less<std::string>,
-    std::allocator<std::pair<std::string const, std::string> >, 0> >::_Node*>;
-template class std::map<RBX::InstanceHandle, int, std::less<RBX::InstanceHandle>,
-    std::allocator<std::pair<RBX::InstanceHandle const, int> > >;
-template class std::map<std::string, std::string, std::less<std::string>,
-    std::allocator<std::pair<std::string const, std::string> > >;
-
-template class boost::_bi::value<XmlElement*>;
-template class std::_Container_base_aux_alloc_real<std::allocator<XmlElement*> >;
-template class std::_Deque_map<XmlElement*, std::allocator<XmlElement*> >;
-template class std::_Deque_val<XmlElement*, std::allocator<XmlElement*> >;
-template class std::allocator<std::pair<std::string const, std::string> >;
-
 #define VIEWVERBS_MAINFRAME_HEADER_COMPILES
 #ifdef VIEWVERBS_MAINFRAME_HEADER_COMPILES
 static CMainFrame* mainFrame()
 {
 	return static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd);
-}
-#endif
-
-#ifdef VIEWVERBS_OWNS_SHARD_BODIES
-void HelpCommand::doIt(RBX::IDataState*)
-{
-	view->PostMessage(WM_COMMAND, 0x80fd);
-}
-
-#ifdef VIEWVERBS_MAINFRAME_HEADER_COMPILES
-bool ToggleFullscreenVerb::isChecked() const
-{
-	return mainFrame()->stateF8;
-}
-#endif
-
-void ToggleFullscreenVerb::doIt(RBX::IDataState*)
-{
-	AfxGetApp()->m_pMainWnd->PostMessage(WM_COMMAND, 0x80f4);
 }
 #endif
 

@@ -655,8 +655,7 @@ namespace RBX
 
 // TypedPropertyDescriptor<G3D::CoordinateFrame>::readValue (0059acb0) / writeValue (0059aeb0)
 
-// INFERRED: 0059aeb0 builds each child in place (tag at +0x10, FLOAT 7 at +0x14, float at +0x18) with no call and no
-// EH frame, so the (tag, float) constructor that v8xml/XmlElement.h only declares was inline in the original header.
+// INFERRED: 0059aeb0 builds each child in place (tag at +0x10, FLOAT 7 at +0x14, float at +0x18) with no call and no EH frame, so the (tag, float) constructor that v8xml/XmlElement.h only declares was inline in the original header.
 inline XmlNameValuePair::XmlNameValuePair(const RBX::Name& tag, float value)
     : tag(tag),
       valueType(FLOAT),
@@ -724,15 +723,8 @@ namespace RBX
 			element->addChild(new XmlElement(tag_R22, frame.rotation[2][2]));
 		}
 
-	}
-}
-
 // INFERRED: RBX::Reflection::EnumPropDescriptor::sub_00448c20 (placeholder name for 00448c20)
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		template<class Class, typename Enum>
 		bool EnumPropDescriptor<Class, Enum>::sub_00448c20(DescribedBase* instance, int intValue) const
 		{
@@ -743,7 +735,6 @@ namespace RBX
 			}
 			return false;
 		}
-
 	}
 }
 
@@ -776,9 +767,8 @@ namespace RBX
 	}
 }
 
-// ---- merged from PartInstance_FormFactor.cpp ----
 // 00427720: boost machinery instantiated for the functor whose typeid the binary names here
-// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical
 
 typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
     RBX::worker_thread::work_result (*)(std::basic_string<char, std::char_traits<char>, std::allocator<char> >),
@@ -855,7 +845,6 @@ namespace RBX
 				setLocked(object->getChild(i), value);
 		}
 	}
-
 }
 
 #undef _RELEASEASSERT
@@ -907,7 +896,6 @@ namespace RBX
 			parts.append(shared_from(part));
 		}
 	}
-
 }
 
 template class RBX::ComputeProp<RBX::Part, RBX::PartInstance>;
@@ -924,16 +912,11 @@ namespace RBX
 	{
 		event_OutfitChanged.fire(this);
 	}
-}
 
-// 00432520 ??$create@VAccoutrement@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VAccoutrement@RBX@@@boost@@XZ: explicit template instantiation
+// 00432520
 
-// 005c3370 ?create@Creator@?$FactoryProduct@VSparkles@RBX@@VInstance@2@$1?sSparkles@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@b: explicit template instantiation
+// 005c3370
 
-namespace RBX
-{
-	// reflection/property.h declares Property(const Property&) without a body; the original copies the event's two
-	// dwords inline at 0040a1dd (same unit-local definition as AppUnit460_2008MarshaledEventData.cpp).
 	inline Reflection::Property::Property(const Property& other) : ConstProperty(other) {}
 
 	inline PropertyChanged::PropertyChanged(const PropertyChanged& other) : property(other.property) {}
@@ -1054,7 +1037,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {
@@ -1067,7 +1049,6 @@ namespace RBX
 			addPair(Part::BLOCK_PART, "Block");
 			addPair(Part::CYLINDER_PART, "Cylinder");
 		}
-
 	} // namespace Reflection
 } // namespace RBX
 #pragma float_control(pop)
@@ -1077,31 +1058,14 @@ namespace RBX
 	template const Name& FactoryProduct<PartInstance, PVInstance, sPart>::getClassName() const;
 }
 
-
-// ---- merged from PartInstanceMethods.cpp ----
 #include "v8world/Joints2008.h"
 namespace RBX { extern const char sSnap[]; }
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
 #include "AppDraw/HitTest.h"
 #include "v8datamodel/SpawnerService.h"
-#include "reflection/Metadata.h"
-#include "reflection/reflection.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "v8datamodel/ClickDetector.h"
-#include "util/Object.h"
-#include "v8datamodel/Hopper.h"
-#include "util/Name.h"
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
-#include <boost/thread/tss.hpp>
-#include "util/boost.hpp"
 #include "v8datamodel/Filters.h"
-#include <G3D/AABox.h>
 #include <G3D/CollisionDetection.h>
 
 // INFERRED: the shared native util/SurfaceType.h currently stops at GLUE = 4 (proposal sent to its owner: add
@@ -1439,20 +1403,17 @@ namespace RBX
 	{
 		return unknown0x420 + unknown0x418 + unknown0x410;
 	}
-}
 
 // 0048ad70: ServiceProvider::callDoGetClassIndex<RBX::SpawnerService>, a 5-byte jump to 0048a4c0. The functions that pass this thunk to call_once then declare the class name "SpawnerService", the name of RBX::SpawnerService
 
 // 004ac320: forwarding thunk generated from its proven jump target
 
 // INFERRED: sSnap is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
-namespace RBX
-{
+
 	const char sSnap[] = "Snap";
 }
 
-// 005c0be0 ?create@Creator@?$FactoryProduct@VClickDetector@RBX@@VInstance@2@$1?sClickDetector@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObje: explicit template instantiation
-
+// 005c0be0
 
 template void RBX::ServiceProvider::callDoGetClassIndex<RBX::SpawnerService>();
 template void RBX::Name::callDoDeclare<RBX::sSnap>();
@@ -1511,7 +1472,7 @@ namespace RBX
 			G3D::Vector3 finalSize = uiToXmlSize(newUiSize);
 			setPartSizeXml(finalSize);
 		}
-		safeMove(); // 0059e33e calls 0059b4f0 ?safeMove@PartInstance@RBX@@AAEXXZ (not join 00598c90)
+		safeMove();
 		if (Math::fuzzyEq(partCoordinateFrame(primitive), desired, 0.00001f, 0.00001f))
 			return true;
 		setCoordinateFrame(oldFrame);
@@ -1539,7 +1500,7 @@ template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,
     void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor const&),
     RBX::Reflection::PropertyDescriptor::Functionality);
 
-// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical
 
 typedef boost::_bi::bind_t<RBX::worker_thread::work_result, RBX::worker_thread::work_result (*)(std::string),
     boost::_bi::list1<boost::_bi::value<std::string> > >
@@ -1624,7 +1585,6 @@ namespace RBX
 	}
 }
 
-// PartInstance::setName 00598c20 split out of AppUnit598PartInstance.cpp: its Primitive::setUnknown0x14 declaration comes from the scratch header
 #undef _RELEASEASSERT
 
 // INFERRED: the shared native util/SurfaceType.h currently stops at GLUE = 4 (proposal sent to its owner: add

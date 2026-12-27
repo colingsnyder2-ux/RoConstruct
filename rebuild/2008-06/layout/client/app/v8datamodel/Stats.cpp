@@ -21,23 +21,6 @@ namespace RBX
 	}
 }
 
-// INFERRED: ctor of DescribedCreatable<Script> derived class with one int member at 0x158; vtable pointers per disassembly.
-struct ScriptDerived
-{
-	int pad;
-};
-
-extern "C" char g_00839f0c[];
-extern "C" char g_00839efc[];
-extern "C" char g_00839ef4[];
-extern "C" char g_00839eec[];
-extern "C" char g_00839edc[];
-extern "C" char g_00839ecc[];
-extern "C" char g_00839ebc[];
-extern "C" char g_00839eac[];
-extern "C" char g_00839e9c[];
-extern "C" char g_00839e8c[];
-
 // INFERRED: base ctor takes only ecx (original does not set edx), so declare a one-arg __fastcall.
 
 // INFERRED: the header path is a guess, since no class header excerpt was provided.
@@ -327,7 +310,7 @@ extern "C" void* __fastcall fn_0045eef0(void* self, int unusedEdx, int arg)
 
 template class RBX::Stats::TypedStatsItem<class G3D::Stopwatch>;
 
-// 0045eef0: explicit instantiation of the class the body at 0045eef0 stores the vftable of (RTTI identity)
+// 0045eef0
 template class RBX::Stats::TypedStatsItem<int>;
 
 template class RBX::Stats::TypedStatsItem<double>;
@@ -337,7 +320,7 @@ template boost::shared_ptr<RBX::Stats::TypedStatsItem<float> > RBX::Creatable<RB
     RBX::Stats::TypedStatsItem<float>, boost::function0<float, std::allocator<boost::function_base> > >(
     boost::function0<float, std::allocator<boost::function_base> >);
 
-// 005a4cb0: explicit instantiation of the class the body at 005a4cb0 stores the vftable of (RTTI identity)
+// 005a4cb0
 template boost::shared_ptr<RBX::Stats::TypedStatsItem<int> > RBX::Creatable<RBX::Instance>::create<
     RBX::Stats::TypedStatsItem<int>, boost::function0<int, std::allocator<boost::function_base> > >(
     boost::function0<int, std::allocator<boost::function_base> >);

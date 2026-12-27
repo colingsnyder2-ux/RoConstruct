@@ -270,13 +270,7 @@ namespace RBX
 			char sEvents[] = "ReflectionMetadataEvents";
 		}
 	}
-}
 
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sClass>();
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sItem>();
-
-namespace RBX
-{
 	namespace Lua
 	{
 		template<>
@@ -288,50 +282,7 @@ namespace RBX
 		template<>
 		const char* Bridge<boost::signals::connection, true>::className = "RBXScriptConnection";
 	}
-}
 
-using RBX::Reflection::ClassDescriptor;
-
-extern "C"
-{
-ClassDescriptor& fn_0049ea10();
-ClassDescriptor& fn_0049e9a0();
-ClassDescriptor& fn_00585090();
-
-ClassDescriptor& fn_0059c7f0()
-{
-	static ClassDescriptor d(fn_00585090(), "Part");
-	return d;
-}
-
-ClassDescriptor& fn_0049eba0()
-{
-	static ClassDescriptor d(fn_0049ea10(), "NetworkServer");
-	return d;
-}
-
-ClassDescriptor& fn_0049ec10()
-{
-	static ClassDescriptor d(fn_0049e9a0(), "GlobalSettings");
-	return d;
-}
-
-ClassDescriptor& fn_005c3a40()
-{
-	static ClassDescriptor d(fn_0059c7f0(), "Seat");
-	return d;
-}
-}
-
-// The toy object spells this one as a C++ function.
-void* func_0042ced0()
-{
-	static const Name& n = Name::declare("ScriptContext", -1);
-	return (void*)&n;
-}
-
-namespace RBX
-{
 	static Reflection::BoundFuncDesc<Workspace, void(), 0> desc_zoomToExtents(
 	    &Workspace::zoomToExtents, "ZoomToExtents", Reflection::FunctionDescriptor::AnyCaller);
 

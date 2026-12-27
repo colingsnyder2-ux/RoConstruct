@@ -56,15 +56,6 @@ namespace RBX
 
 // One explicit instantiation per class (getCreator() is public; creator is private): it instantiates that class's creator object, initializer and atexit destructor.
 
-// INFERRED: __RTDynamicCast(value, 0, srcTypeDescriptor 0x92907c, targetTypeDescriptor 0x92ac78, isReference 0); result != 0
-extern "C" char g_0092907c[];
-extern "C" char g_0092ac4c[];
-
-extern "C" void* __cdecl __RTDynamicCast(void* inptr, long vfDelta, void* srcType, void* targetType, int isReference);
-
-// INFERRED: __RTDynamicCast(value, 0, srcTypeDescriptor 0x92907c, targetTypeDescriptor 0x92ac78, isReference 0); result != 0
-extern "C" char g_0092ac78[];
-
 // INFERRED: the callee is called with four pushed stack args and the caller pops (add esp,0x10),
 // so it is declared __cdecl here even though it was listed as a thiscall-style helper.
 extern "C" int __cdecl fn_004ca360(int a1, int a2, int a3, int a4);
@@ -84,28 +75,6 @@ extern "C" void __cdecl fn_004cb170(int a, int b, int c)
 	*(int*)b = (int)g_0093cd10;
 }
 
-namespace RBX
-{
-	// INFERRED: base type owning a heap buffer at +0x18
-	struct PropBase
-	{
-		char pad[0x14];
-		char* owned;
-
-		virtual void f() {}
-
-		virtual ~PropBase() { delete owned; }
-	};
-
-	// INFERRED: derived type; its vptr is reset to the base vtable after the base body
-	struct PropTest3 : public PropBase
-	{
-		virtual ~PropTest3() {}
-	};
-
-	extern PropTest3 prop_Test3;
-}
-
 // INFERRED: unknown globals declared as externs
 extern "C" void* g_00971350;
 extern "C" void* g_00971338;
@@ -123,16 +92,6 @@ extern "C" void fn_007fbed0(void)
 // with two vtable pointers (offsets 0 and 4); operator delete is ??3@YAXPAX@Z.
 // The base destructor takes only ecx (this), so it is declared with a single
 // __fastcall parameter. This keeps the compiler from zeroing edx before the call.
-
-// INFERRED: unknown vtable globals, referenced by address only
-extern "C" char g_0084cc38[];
-extern "C" char g_0084cc30[];
-
-struct Obj666da0
-{
-	const void* table0;
-	const void* table1;
-};
 
 template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget,
     RBX::sLocalBackpackItem>::getCreator();
@@ -247,44 +206,16 @@ extern "C" void* __fastcall fn_005444a0(CheckedIterOwner* self, int unusedEdx, u
 	return self;
 }
 
-// INFERRED: layout of the clipper object and the 8-byte sort pair; only the field at +0x10 is used here.
-struct ClipperSelf
-{
-	int pad0;
-	int pad1;
-	int pad2;
-	int pad3;
-	int endPtr; // +0x10: end of vertex array
-};
-
-struct SortedPair
-{
-	int a;
-	int b;
-};
-
 // ConvexHull2<float>::SortedVertex::operator!=
 // stdext::unchecked_copy<Vertex*,Vertex*>
 
 // INFERRED: no headers were provided, so Wml::MTVertex and Wml::UnorderedSet are
 // declared locally. The mangled name of GetQuantity should match the callee name
 // given in the disassembly.
-namespace Wml
-{
-	class MTVertex;
-
-	template<class T>
-	class UnorderedSet
-	{
-	public:
-		int GetQuantity() const; // defined elsewhere
-	};
-}
 
 namespace RBX
 {
 	extern char sModel[];
-	extern Name& partName;
 }
 
 template class RBX::ComputeProp<RBX::Extents, RBX::ModelInstance>;

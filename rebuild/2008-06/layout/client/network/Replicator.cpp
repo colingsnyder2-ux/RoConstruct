@@ -90,6 +90,15 @@ namespace RBX
 {
 	namespace Network
 	{
+		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::Color3& value);
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::Color3& value);
+		template<typename T> void serialize(const Reflection::ConstProperty&, RakNet::BitStream&);
+		template<typename T> void deserialize(Reflection::Property&, RakNet::BitStream&);
+		template<> void serialize<std::string>(const Reflection::ConstProperty&, RakNet::BitStream&);
+		template<> void deserialize<std::string>(Reflection::Property&, RakNet::BitStream&);
+		template<> void serialize<BrickColor>(const Reflection::ConstProperty&, RakNet::BitStream&);
+		template<> void deserialize<BrickColor>(Reflection::Property&, RakNet::BitStream&);
+
 		bool Replicator::canSendItems()
 		{
 			return receivedGlobals;
@@ -240,29 +249,9 @@ namespace RBX
 			rakPeer->ApplyNetworkSimulator(NetworkSettings::singleton().maxSendBPS,
 			    NetworkSettings::singleton().minExtraPing, NetworkSettings::singleton().extraPingVariance);
 		}
-	}
-}
-
-// INFERRED: no native headers were provided, so the types below are minimal local stand-ins.
-// The shared_ptr is modelled as a plain {px, pn} pair.
-struct SharedPtrStats
-{
-	void* px;
-	void* pn;
-};
-
-// INFERRED: Creatable<Instance>::Deleter is passed by value as one 4-byte stack argument, initialised to 0.
-struct CreatableDeleter
-{
-	int flag;
-};
 
 // Absorbs Replicator_4.cpp (twin unit, removed).
 
-namespace RBX
-{
-	namespace Network
-	{
 		// event_Disconnection). INFERRED: file-local here because Network/Replicator2008.h (not this lease) does not
 		Reflection::SignalDesc<Replicator, void(std::string, bool)> Replicator::event_Disconnection(
 		    "Disconnection", "peer", "lostConnection");
@@ -331,15 +320,7 @@ namespace RBX
 			if (peer)
 				peer->DetachPlugin(this);
 		}
-	}
-}
 
-template class RBX::Reflection::BoundFuncDesc<RBX::Network::Replicator, void(void), 0>;
-
-namespace RBX
-{
-	namespace Network
-	{
 		boost::shared_ptr<Reflection::DescribedBase> Replicator::sendMarker()
 		{
 			boost::shared_ptr<Marker> marker = Marker::newMarker();
@@ -454,9 +435,6 @@ namespace RBX
 		    &Peer::logPackets, "LogPackets", "value", Reflection::FunctionDescriptor::AnyCaller);
 	}
 }
-
-template class boost::scoped_ptr<PacketLogger>;
-template class boost::scoped_ptr<RBX::Profiling::CodeProfiler>;
 
 #undef _RELEASEASSERT // 004b7f20 builds its ConstProperty without RBXASSERT(isMemberOf): 00570c40 has one caller in the exe
 
@@ -1085,9 +1063,6 @@ namespace RBX
 			bitStream.WriteBits((const unsigned char*)&index, bits, true);
 		}
 
-		template void DescriptorDictionary<Reflection::ClassDescriptor>::send(
-		    RakNet::BitStream&, const Reflection::ClassDescriptor*);
-
 		// 004ab850 (static; template-instance caller: for_each over containerConnections +0x2c38)
 		void Replicator::closeReplicationItem(const std::pair<const Instance* const, ReplicationData>& item)
 		{
@@ -1107,8 +1082,6 @@ namespace RBX
 		    &Replicator::getPlayer, "GetPlayer", Reflection::FunctionDescriptor::AnyCaller);
 	}
 }
-
-template class std::map<const RBX::Instance*, RBX::Network::Replicator::ReplicationData>;
 
 void FilePacketLogger::OnAttach(RakPeerInterface* peer)
 {
@@ -1172,8 +1145,6 @@ extern "C" void __fastcall fire3_004a0f00(
 	static_cast<Fire3Access*>(self)->fire3(source, a, b, c);
 }
 
-template void SignalDescImpl<2, void(std::string, bool)>::fire(SignalSource*, std::string, bool);
-
 namespace RBX
 {
 	namespace Network
@@ -1202,30 +1173,7 @@ namespace RBX
 		const char sReplicator[] =
 		    "NetworkReplicator"; // 008244e4 (RTTI $1?sReplicator@23@3QBDB; classDescriptor 004b3800)
 	}
-
-	template class DescribedNonCreatable<Network::Replicator, Network::IdSerializer, Network::sReplicator>;
 }
-
-template class std::_Tree<std::_Tmap_traits<RBX::Guid::Data,
-    std::vector<RBX::Network::IdSerializer::WaitItem, std::allocator<RBX::Network::IdSerializer::WaitItem> >,
-    std::less<RBX::Guid::Data>,
-    std::allocator<std::pair<RBX::Guid::Data const,
-        std::vector<RBX::Network::IdSerializer::WaitItem, std::allocator<RBX::Network::IdSerializer::WaitItem> > > >,
-    0> >;
-template class std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
-    unsigned char, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-    std::allocator<
-        std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, unsigned char> >,
-    0> >;
-template class std::_Vector_val<RBX::Network::IdSerializer::WaitItem,
-    std::allocator<RBX::Network::IdSerializer::WaitItem> >;
-template class std::allocator<RBX::Network::IdSerializer::WaitItem>;
-template class std::map<RBX::Guid::Data,
-    std::vector<RBX::Network::IdSerializer::WaitItem, std::allocator<RBX::Network::IdSerializer::WaitItem> >,
-    std::less<RBX::Guid::Data>,
-    std::allocator<std::pair<RBX::Guid::Data const,
-        std::vector<RBX::Network::IdSerializer::WaitItem, std::allocator<RBX::Network::IdSerializer::WaitItem> > > > >;
-template class std::vector<RBX::Network::IdSerializer::WaitItem, std::allocator<RBX::Network::IdSerializer::WaitItem> >;
 
 struct Data
 {
@@ -1920,5 +1868,35 @@ namespace RBX
 
 			resolvePendingBindings(NULL, id);
 		}
+
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::Color3& value);
+
+		template<typename T> void serialize(const Reflection::ConstProperty&, RakNet::BitStream&);
+		template<typename T> void deserialize(Reflection::Property&, RakNet::BitStream&);
+
+		template<typename T>
+		void serialize(const Reflection::ConstProperty& property, RakNet::BitStream& bitStream)
+		{
+			bitStream << property.getValue<T>();
+		}
+
+		template<typename T>
+		void deserialize(Reflection::Property& property, RakNet::BitStream& bitStream)
+		{
+			T value;
+			bitStream >> value;
+			if (property.getInstance())
+				property.setValue<T>(value);
+		}
+
+		template void serialize<G3D::Vector3>(const Reflection::ConstProperty&, RakNet::BitStream&);
+		template void deserialize<G3D::Vector3>(Reflection::Property&, RakNet::BitStream&);
+		template void serialize<G3D::Color3>(const Reflection::ConstProperty&, RakNet::BitStream&);
+		template void deserialize<G3D::Color3>(Reflection::Property&, RakNet::BitStream&);
+		template void serialize<G3D::CoordinateFrame>(const Reflection::ConstProperty&, RakNet::BitStream&);
+		template void deserialize<G3D::CoordinateFrame>(Reflection::Property&, RakNet::BitStream&);
+		template void deserialize<float>(Reflection::Property&, RakNet::BitStream&);
+		template void serialize<double>(const Reflection::ConstProperty&, RakNet::BitStream&);
+		template void deserialize<double>(Reflection::Property&, RakNet::BitStream&);
 	}
 }

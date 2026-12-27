@@ -13,6 +13,9 @@
 #include "util/Sound.h"
 #include "tool/ResizeTool.h"
 #include "tool/ShootTools.h"
+#include "util/Units.h"
+#include "v8kernel/Constants.h"
+#include <math.h>
 #include "tool/DecalTool.h"
 #include "tool/SurfaceTools.h"
 #include "tool/FlatTool.h"
@@ -425,20 +428,7 @@ namespace RBX
 		}
 		return this;
 	}
-}
 
-template class RBX::ServiceClient<RBX::FilteredSelection<RBX::PVInstance> >;
-template class RBX::ServiceClient<RBX::Selection>;
-template class boost::function0<unsigned int, std::allocator<boost::function_base> >;
-template class boost::shared_ptr<RBX::FilteredSelection<RBX::PVInstance> >;
-template class boost::shared_ptr<RBX::Selection>;
-template class boost::shared_ptr<RBX::Workspace>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Primitive*> >;
-template class std::auto_ptr<RBX::MegaDragger>;
-template class std::vector<RBX::Primitive*, std::allocator<RBX::Primitive*> >;
-
-namespace RBX
-{
 	void recordCameraHistory(const char*, const Instance*);
 
 	MouseCommand* AxisMoveTool::onMouseUp(const UIEvent&)
@@ -591,14 +581,7 @@ RBX_MOTOR_TOOL(OscillateMotorTool, Controller::SIN_INPUT)
 	{
 		return new GrabTool(workspace);
 	}
-}
 
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Instance*> >;
-template class std::_Vector_const_iterator<RBX::Instance*, std::allocator<RBX::Instance*> >;
-template class std::_Vector_iterator<RBX::Instance*, std::allocator<RBX::Instance*> >;
-
-namespace RBX
-{
 	char sHammerTool[] = "Hammer";
 
 	void HammerTool::onMouseIdle(const UIEvent& input)
@@ -635,16 +618,7 @@ namespace RBX
 		}
 		return NULL;
 	}
-}
 
-template class RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3>;
-template class RBX::Reflection::TypedPropertyDescriptor<float>;
-template class boost::shared_ptr<RBX::Explosion>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<float>::GetSet>;
-
-namespace RBX
-{
 	char sLaserTool[] = "Laser";
 
 	const std::string LaserTool::getCursorName() const
@@ -729,13 +703,7 @@ namespace RBX
 		}
 		return NULL;
 	}
-}
 
-template class boost::shared_ptr<RBX::PVInstance>;
-template class boost::weak_ptr<RBX::PVInstance>;
-
-namespace RBX
-{
 	void ShootTool::shoot(const UIEvent& input)
 	{
 		remaining = delay;
@@ -769,6 +737,57 @@ namespace RBX
 	MouseCommand* RocketTool::isSticky() const
 	{
 		return new RocketTool(workspace);
+	}
+
+	float __cdecl ballisticAngle(float, float, float, float);
+
+	PV RocketTool::launch(const UIEvent& event, const G3D::CoordinateFrame& frame)
+	{
+		G3D::Vector3 hit;
+		G3D::Vector3 forward = getPart(event, 0, hit) ? (hit - frame.translation).direction() : frame.lookVector();
+		G3D::CoordinateFrame result;
+		result.lookAt(forward);
+		G3D::Vector3 position;
+		position = forward;
+		position *= 5.0f;
+		position += frame.translation;
+		result.translation = position;
+		return PV(result, Velocity::zero());
+	}
+
+	PV SlingshotTool::launch(const UIEvent& event, const G3D::CoordinateFrame& frame)
+	{
+		float unused1 = 0, unused2 = 0;
+		G3D::Vector3 hit;
+		PartInstance* part = getPart(event, 0, hit);
+		G3D::Vector3 direction = part ? (hit - frame.translation).direction() : frame.lookVector();
+		G3D::Vector3 position = frame.translation + direction * 3.0f;
+		if (!part)
+		{
+			G3D::CoordinateFrame launchFrame(position);
+			return PV(launchFrame, Velocity(direction * 85.0f, G3D::Vector3::zero()));
+		}
+		else
+		{
+			G3D::Vector3 delta = hit;
+			delta -= position;
+			float height = delta.y;
+			delta.y = 0;
+			float distance = delta.unitize(0.000001f);
+			float angle =
+			    ballisticAngle(85.0f, distance, height, Units::kmsAccelerationToRbx(Constants::getKmsGravity()).y);
+			delta.y = sinf(angle);
+			float c = cosf(angle);
+			delta.x *= c;
+			delta.z *= c;
+			G3D::CoordinateFrame launchFrame(position);
+			return PV(launchFrame, Velocity(delta * 85.0f, G3D::Vector3::zero()));
+		}
+	}
+
+	int SlingshotTool::getShootSound()
+	{
+		return 6;
 	}
 
 	int RocketTool::getShootSound()

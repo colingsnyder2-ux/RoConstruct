@@ -68,5 +68,3 @@ namespace RBX
 		}
 	}
 }
-
-template class G3D::ReferenceCountedPointer<RBX::ViewNew::FileMesh>;

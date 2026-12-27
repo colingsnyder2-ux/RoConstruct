@@ -26,8 +26,7 @@ namespace RBX
 		return NULL;
 	}
 
-	// 00590e20 is called only by insertInstances 005911d0 (now built below as well); the explicit instantiation is kept
-	// for the ordering of the earlier proof.
+	// 00590e20
 	template Lighting* ServiceProvider::create<Lighting>(const Instance* context);
 
 	RootInstance::~RootInstance() {}

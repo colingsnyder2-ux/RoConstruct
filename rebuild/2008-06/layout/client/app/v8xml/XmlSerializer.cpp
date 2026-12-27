@@ -241,10 +241,6 @@ bool endsWithClose(const std::string& test)
 	return false;
 }
 
-// 0055bf20: called by parse 0058fb6b with the registered ContentId string by value, result in the hidden slot. No
-// evidence name: `legacyHash` is descriptive (the result keys the +0x28 map that <hash> names are looked up in).
-extern std::string legacyHash(std::string);
-
 // 0058f6c0 (needs a static RBX::ContentProvider::registerContent(std::istream&, const Name&), 0055fbc0)
 std::auto_ptr<XmlElement> TextXmlParser::parse()
 {

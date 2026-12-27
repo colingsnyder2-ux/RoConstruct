@@ -224,25 +224,16 @@ namespace RBX
 
 	extern char sChangeHistoryService[];
 
-#ifndef SERVICE_HISTORY_CREATE_ONLY
 	template<>
 	inline const Name& Name::doDeclare<sChangeHistoryService>()
 	{
 		static const Name& name = declare(RBX::sChangeHistoryService, -1);
 		return name;
 	}
-#endif
-#ifndef SERVICE_HISTORY_CREATE_ONLY
-#endif
-
-#ifndef SERVICE_HISTORY_CREATE_ONLY
 
 	template ChangeHistoryService* ServiceProvider::find<ChangeHistoryService>() const;
-#endif
-#ifndef SERVICE_HISTORY_FIND_ONLY
 
 	template ChangeHistoryService* ServiceProvider::create<ChangeHistoryService>() const;
-#endif
 }
 
 extern "C" RBX::ControllerService* __fastcall fn_0045de20(const RBX::ServiceProvider* self, int)
@@ -272,9 +263,6 @@ extern "C" RBX::ControllerService* fn_005a3330(const RBX::Instance* context)
 
 #pragma float_control(precise, on, push)
 
-// INFERRED: the CRT header does not declare this here, so declare it locally as an imported function.
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
 // INFERRED: minimal local stand-ins for the types used, since no header excerpt was provided.
 
 namespace boost
@@ -284,46 +272,6 @@ namespace boost
 
 namespace
 {
-	struct CountBase
-	{
-		virtual void dispose() = 0; // slot 0
-		virtual void destroy() = 0; // slot 1
-		long use_count_;
-		long weak_count_;
-	};
-
-	// boost::detail::shared_count
-	struct SharedCount
-	{
-		CountBase* pi_;
-		SharedCount& assign(const SharedCount& o);
-
-		~SharedCount()
-		{
-			if (pi_)
-			{
-				if (_InterlockedDecrement(&pi_->use_count_) == 0)
-				{
-					pi_->dispose();
-					if (_InterlockedDecrement(&pi_->weak_count_) == 0)
-						pi_->destroy();
-				}
-			}
-		}
-	};
-
-	struct SharedHolder
-	{
-		RBX::Instance* px;
-		SharedCount pn;
-	};
-
-	struct Elem
-	{
-		RBX::Instance* px;
-		SharedCount pn;
-	};
-
 	long g_onceFlag;
 }
 

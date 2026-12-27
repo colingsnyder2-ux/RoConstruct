@@ -68,5 +68,3 @@ namespace RBX
 		}
 	}
 }
-
-template void RBX::Name::callDoDeclare<RBX::sTeam>();

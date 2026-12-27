@@ -50,7 +50,6 @@ void PluginInterface::OnInternalPacket(InternalPacket*, unsigned, SystemAddress,
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
-template void RBX::Name::callDoDeclare<RBX::sLocalBackpackItem>();
 
 PluginInterface::PluginInterface() {}
 

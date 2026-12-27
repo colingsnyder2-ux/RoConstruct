@@ -95,12 +95,8 @@ bool isReplicator(boost::shared_ptr<RBX::Instance> instance)
 }
 
 typedef bool (*InstancePredicate)(boost::shared_ptr<RBX::Instance>);
-template std::ptrdiff_t std::_Count_if<const boost::shared_ptr<RBX::Instance>*, InstancePredicate>(
-    const boost::shared_ptr<RBX::Instance>*, const boost::shared_ptr<RBX::Instance>*, InstancePredicate);
 
 typedef int (RBX::Network::Server::*ServerIntGetter)() const;
-template RBX::Reflection::PropDescriptor<RBX::Network::Server, int>::PropDescriptor(
-    const char*, const char*, ServerIntGetter, int, RBX::Reflection::PropertyDescriptor::Functionality);
 
 // 007f1cf0: the dynamic initializer of the "Port" descriptor (object 00970f78): PropDescriptor<Server, int>
 // constructor 004a3f80 with "Port" 00823c0c, category "Data" 00822490, the getter 004a1560 (Server::getPort, member
@@ -135,25 +131,11 @@ namespace RBX
 			const ServiceProvider* sp = ServiceProvider::findServiceProvider(context);
 			return (sp ? sp->find<Selection>() : 0) != 0;
 		}
-	}
-}
 
 // Only getset is instantiated explicitly. GetImpl's vtable, getValue and
 // isReadOnly are then instantiated implicitly through getset's `new GetImpl`.
 // NEEDS-DECL: template<class Getter> static std::auto_ptr<TypedPropertyDescriptor<std::string>::GetSet> getset(Getter getter, int dummy);
 
-template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<std::string>::GetSet> RBX::Reflection::PropDescriptor<
-    RBX::Instance, std::string>::getset<std::string (RBX::Instance::*)() const>(std::string (RBX::Instance::*)() const,
-    int);
-
-template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<int>::GetSet> RBX::Reflection::
-    PropDescriptor<class RBX::Network::Server, int>::getset<int (__thiscall RBX::Network::Server::*)(void) const>(
-        int (__thiscall RBX::Network::Server::*)(void) const, int);
-
-namespace RBX
-{
-	namespace Network
-	{
 		bool Server::ClientProxy::replicates(const Instance* instance) const
 		{
 			if (const Script* script = dynamic_cast<const Script*>(instance))

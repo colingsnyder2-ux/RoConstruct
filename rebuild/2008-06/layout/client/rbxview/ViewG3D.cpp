@@ -202,23 +202,8 @@ namespace RBX
 	}
 }
 
-template class G3D::ReferenceCountedPointer<G3D::Sky>;
 template Variations& std::map<Lookup, Variations>::operator[](const Lookup&);
-template class G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh>;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<Lookup const, Variations> > >;
-template class std::_Tmap_traits<Lookup, Variations, std::less<Lookup>,
-    std::allocator<std::pair<Lookup const, Variations> >, 0>;
-template class std::_Tree<
-    std::_Tmap_traits<Lookup, Variations, std::less<Lookup>, std::allocator<std::pair<Lookup const, Variations> >, 0> >;
-template class std::_Vector_const_iterator<G3D::Vector3, std::allocator<G3D::Vector3> >;
-template class std::_Vector_const_iterator<unsigned short, std::allocator<unsigned short> >;
-template class std::_Vector_iterator<G3D::Vector3, std::allocator<G3D::Vector3> >;
-template class std::_Vector_iterator<unsigned short, std::allocator<unsigned short> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<Lookup, Variations, std::less<Lookup>,
-    std::allocator<std::pair<Lookup const, Variations> >, 0> >::_Node*>;
-template class std::allocator<std::pair<Lookup const, Variations> >;
 template class std::vector<G3D::Vector3, std::allocator<G3D::Vector3> >;
-template class std::vector<unsigned short, std::allocator<unsigned short> >;
 
 namespace RBX
 {
@@ -572,3 +557,13 @@ extern "C" void fn_004db760(const fn_004db760_Buffer* in, fn_004db760_Buffer* ou
 	else
 		out->obj_ptr = 0;
 }
+
+// 004db9e0: boost machinery instantiated for the functor whose typeid the binary names here
+
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,bool>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;
+
+// 004dbaa0: boost machinery instantiated for the functor whose typeid the binary names here
+typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,bool>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;
+
+template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);
+template boost::slot<boost::function<void (bool), std::allocator<void> > >::slot(const F&);

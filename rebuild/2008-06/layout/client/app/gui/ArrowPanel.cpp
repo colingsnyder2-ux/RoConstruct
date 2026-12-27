@@ -79,25 +79,3 @@ namespace RBX
 		}
 	}
 }
-
-// INFERRED: layout reconstructed from the disassembly only. This is a lazily
-// evaluated cached 8-byte value whose getter is a member-function pointer
-// with a virtual-base adjustment (adjustor at +0x14, vbtable offset at +0x18).
-struct Value8
-{
-	float a;
-	float b;
-};
-
-typedef Value8*(__thiscall* GetterFn)(void* self, Value8* out);
-
-struct LazyValue8
-{
-	Value8 cached; // +0x00
-	bool dirty;    // +0x08
-	char pad[3];
-	char* owner;     // +0x0c
-	GetterFn getter; // +0x10
-	int adjustor;    // +0x14
-	int vbtableOff;  // +0x18
-};

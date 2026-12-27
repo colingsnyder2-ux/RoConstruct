@@ -128,11 +128,6 @@ HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DW
 // Explicit specialization for CApp, Supported=1
 
 template class IObjectSafetyRobloxImpl<CWorkspace, 1>;
-template HRESULT IObjectSafetyRobloxImpl<CWorkspace, 1>::checkSite();
-template HRESULT IObjectSafetyRobloxImpl<CWorkspace, 1>::getSiteUrl(ATL::CComBSTR&, DWORD&);
-template class ATL::CComPtrBase<IInternetSecurityManager>;
-template class ATL::CComPtrBase<IServiceProvider>;
-template class ATL::CComPtrBase<IWebBrowser2>;
 
 #include "CRobloxApp.h"
 #include "security/SecurityContext.h"
@@ -936,7 +931,7 @@ NativeClassRegistration::NativeClassRegistration()
 	Weld::classDescriptor();
 	MotorFeature::classDescriptor();
 	Hole::classDescriptor();
-	registerSound(); // 005bbeb0 (call at 005c3d89; AppUnit5B4SoundReflection.cpp)
+	registerSound();
 	registerBodyMovers();
 	registerValueClasses();
 }
@@ -1344,15 +1339,7 @@ extern "C" void __fastcall fn_0044a3d0(std::ostream::sentry* self, int unusedEdx
 	self->~sentry();
 }
 
-template class std::_Vector_const_iterator<CRobloxControlColorSelector::CColorInfo,
-    std::allocator<CRobloxControlColorSelector::CColorInfo> >;
-template class std::_Vector_iterator<CRobloxControlColorSelector::CColorInfo,
-    std::allocator<CRobloxControlColorSelector::CColorInfo> >;
-
-template class boost::scoped_ptr<std::exception>;
-template class std::_Container_base_aux_alloc_real<std::allocator<CRobloxControlColorSelector::CColorInfo> >;
-
-#define _ATL_SINGLE_THREADED // n23 bdiff 00403f40/00402d20: target has no m_csMap lock calls
+#define _ATL_SINGLE_THREADED
 
 // Application registration helper called by CRobloxApp::InitInstance for AppRegister/AppUnregister.
 // The target passes ATL::_pAtlModule, resource 103, and this two-entry APPID replacement map

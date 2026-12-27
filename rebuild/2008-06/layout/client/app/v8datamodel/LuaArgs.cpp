@@ -35,6 +35,3 @@ void LuaArgs::push(ATL::CComVariant value)
 		throw std::runtime_error(msg);
 	}
 }
-
-template class std::_Vector_const_iterator<RBX::Reflection::Value, std::allocator<RBX::Reflection::Value> >;
-template class std::_Vector_iterator<RBX::Reflection::Value, std::allocator<RBX::Reflection::Value> >;

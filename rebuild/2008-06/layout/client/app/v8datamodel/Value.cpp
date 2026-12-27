@@ -19,6 +19,7 @@
 
 namespace RBX
 {
+	extern char sDoubleValue[];
 	char sIntValue[] = "IntValue";
 	char sBoolValue[] = "BoolValue";
 	char sStringValue[] = "StringValue";
@@ -60,10 +61,9 @@ namespace RBX
 	template class Value<T, N>; \
 	template boost::shared_ptr<Value<T, N> > Creatable<Instance>::create<Value<T, N> >();
 
-	// Dynamic initializers in this order: 007f85b0..007f8630 (int, bool), [007f8650 / 007f8680 DoubleValue,
-	// ValueDouble2008.cpp], 007f86a0..007f8860 (string, Vector3, CFrame, Color3, BrickColor).
 	NATIVE_APPUNIT634_VALUE(int, sIntValue, 0)
 	NATIVE_APPUNIT634_VALUE(bool, sBoolValue, false)
+	NATIVE_APPUNIT634_VALUE(double, sDoubleValue, 0)
 	NATIVE_APPUNIT634_VALUE(std::string, sStringValue, std::string())
 	NATIVE_APPUNIT634_VALUE(G3D::Vector3, sVector3Value, G3D::Vector3())
 	NATIVE_APPUNIT634_VALUE(G3D::CoordinateFrame, sCFrameValue, G3D::CoordinateFrame())
@@ -186,7 +186,7 @@ template Soundscape::SoundId Value::get<Soundscape::SoundId>() const;
 	template boost::shared_ptr<Object> FactoryProduct<ScriptContext, Instance, sScriptContext>::Creator::create() const;
 }
 
-extern void __cdecl valueToVariant(RBX::Reflection::Value*, VARIANT*);              // 00416370
+void __cdecl valueToVariant(RBX::Reflection::Value*, VARIANT*);
 extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const std::exception&);   // 00429360
 
 // 0042e0c0
@@ -297,58 +297,6 @@ template double & boost::any_cast<double &>(boost::any &);
 
 template boost::shared_ptr<RBX::ScriptContext> RBX::Creatable<RBX::Instance>::create<RBX::ScriptContext>();
 
-// INFERRED: boost::any::holder<function<void(shared_ptr<Instance>)>>::clone() is `new holder(held)`.
-// fn_006a0920 is operator new(size); fn_006343a0 is the holder copy constructor (held = this+8).
-extern "C" void* __fastcall fn_006343a0(void* self, int unusedEdx, void* heldSrc);
-
-extern "C" void* __fastcall fn_00634410(char* self, int unusedEdx)
-{
-    void* mem = ::operator new(0x28);
-    if (!mem)
-        return 0;
-    return fn_006343a0(mem, 0, self + 8);
-}
-
-// INFERRED: slot list layout from disassembly: {begin@+0, end@+0xc/+0x10 of data_t}; vector of 8-byte shared_ptr-like entries.
-struct SpCount { void** vtbl; long use; long weak; };
-struct SlotEntry { void* px; SpCount* pn; };
-struct SlotData { SlotEntry* begin; int pad[2]; SlotEntry* cur; SlotEntry* end; };
-
-extern "C" int __fastcall fn_004d7c00(void* self, int unusedEdx, int a1, int a2);
-extern "C" void __fastcall fn_004e6300(void* self, int unusedEdx, int arg);
-extern "C" void fn_004915b0(void* slot, SlotData** out);
-
-extern "C" int __fastcall fn_004d7c00(void* self, int unusedEdx, int a1, int a2)
-{
-    // INFERRED: signal member at +0x108; null means no slots connected
-    char* sig = (char*)self + 0x108;
-    if (*(int*)sig != 0) {
-        SlotData* d;
-        fn_004915b0(sig, &d);
-        for (SlotEntry* it = d->cur; it != d->end; ++it) {
-            SlotEntry tmp = *it;
-            if (tmp.pn)
-                _InterlockedIncrement(&tmp.pn->use);
-            fn_004e6300(&tmp, 0, a1);
-            fn_004d7c00(it->px, 0, a1, a2);
-        }
-    }
-    return 0;
-}
-
-// 006154e0: Value::genericConvert<MeshId> (draft)
-
-struct SlotResult {
-    int a0;
-    int a4;
-    int a8;
-    char ac;
-};
-
-// 00563f60
-
-template double & __cdecl boost::any_cast<double &>(boost::any & operand);
-
 // 0059b650: Value::get<G3D::Color3>() const. The file name is historical: the
 // body was first attributed to get<Vector3>, but 0059b650 compares the held type against typeid 009463a4
 // '??_R0?AVColor3@G3D@@@8' and calls any_cast<const Color3&> 0059a880 (typeid 009463a4) and convert<Color3> 0056efd0
@@ -376,27 +324,7 @@ G3D::Color3 Value::get<G3D::Color3>() const
 template G3D::Vector3 boost::any_cast<G3D::Vector3>(const boost::any&);
 template G3D::Vector3* boost::any_cast<G3D::Vector3>(boost::any*);
 
-// unit). This conversion copy is kept out of the build and reported for retirement; the Ogre include path above
-// (as ViewNewPartChunk.cpp uses) fixes the C1083 OgreMaterial.h failure of RenderLib/Material2008.h.
-#if defined(PARTCHUNK_CONVERSION_COPY_ENABLED)
-// 004e8250
-
-RBX::ViewNew::PartChunk::~PartChunk()
-{
-}
-#endif
-
 template RBX::Reflection::Value::Value(const float&);
-
-#pragma float_control(precise, on, push)
-
-namespace RBX
-{
-	extern char sDoubleValue[];
-	template<>
-	const double Value<double, sDoubleValue>::defaultValue = 0.0;
-}
-#pragma float_control(pop)
 
 #pragma float_control(precise, on, push)
 

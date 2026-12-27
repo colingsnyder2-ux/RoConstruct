@@ -149,8 +149,7 @@ namespace RBX
 	}
 }
 
-// INFERRED: cdecl sret helper for uncompiled BrickMesh::create (createBrick0/createBrick/createClothed);
-// delegates to compiled MeshFactory<PBBMesh,3>::create so Bricks/Parts render in 3D.
+// INFERRED: cdecl sret helper for uncompiled BrickMesh::create (createBrick0/createBrick/createClothed); delegates to compiled MeshFactory<PBBMesh,3>::create so Bricks/Parts render in 3D.
 extern "C" void* __cdecl stopgap_pbb_mesh_create(const G3D::Vector3& size, unsigned int surfaces);
 
 extern "C" void* __cdecl stopgap_null_mesh_ref(void* sret, const G3D::Vector3& size, unsigned int surfaces)
@@ -184,10 +183,6 @@ bool XmlNameValuePair::isValueType<std::string>() const
 
 namespace RBX
 {
-	class FlagStandService;
-	class Primitive;
-	extern const char sFlagStandService[];
-
 	// INFERRED: missing getClassName() vtable slots (0x0 in dev-lua161v)
 	template<>
 	const Name& NonFactoryProduct<Instance, sJointInstance>::getClassName() const

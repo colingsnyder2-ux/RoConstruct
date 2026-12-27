@@ -206,8 +206,6 @@ void CDeclarationView::showDescriptor(const RBX::Reflection::Descriptor* descrip
 	setContent(item, text.c_str(), ownerClass ? ownerClass->name.c_str() : NULL);
 }
 
-template class ATL::CComPtrBase<IHTMLStyle>;
-
 IMPLEMENT_DYNCREATE(CObjectBrowser, CView)
 
 BEGIN_MESSAGE_MAP(CObjectBrowser, CView)

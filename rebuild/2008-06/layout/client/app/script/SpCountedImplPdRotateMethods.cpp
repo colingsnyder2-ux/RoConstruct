@@ -102,23 +102,6 @@
 #include "util/Object.inl"
 
 extern "C" char g_00846144[]; // INFERRED: unnamed global at 0x00846144 in the original
-extern "C" char g_00849d14[]; // INFERRED: unnamed global at 0x00849d14 in the original
-extern "C" char g_00849d30[]; // INFERRED: unnamed global at 0x00849d30 in the original
-extern "C" char g_00849d38[]; // INFERRED: unnamed global at 0x00849d38 in the original
-extern "C" char g_00849d44[]; // INFERRED: unnamed global at 0x00849d44 in the original
-extern "C" char g_00849d5c[]; // INFERRED: unnamed global at 0x00849d5c in the original
-extern "C" char g_00849d68[]; // INFERRED: unnamed global at 0x00849d68 in the original
-extern "C" char g_00849d78[]; // INFERRED: unnamed global at 0x00849d78 in the original
-extern "C" char g_00849d84[]; // INFERRED: unnamed global at 0x00849d84 in the original
-extern "C" char g_00849d94[]; // INFERRED: unnamed global at 0x00849d94 in the original
-extern "C" char g_00849da4[]; // INFERRED: unnamed global at 0x00849da4 in the original
-extern "C" char g_00849db4[]; // INFERRED: unnamed global at 0x00849db4 in the original
-extern "C" char g_00849dc4[]; // INFERRED: unnamed global at 0x00849dc4 in the original
-extern "C" char g_00849dd4[]; // INFERRED: unnamed global at 0x00849dd4 in the original
-extern "C" char g_00849de4[]; // INFERRED: unnamed global at 0x00849de4 in the original
-extern "C" char g_00849dec[]; // INFERRED: unnamed global at 0x00849dec in the original
-extern "C" char g_00849df4[]; // INFERRED: unnamed global at 0x00849df4 in the original
-extern "C" char g_00849e04[]; // INFERRED: unnamed global at 0x00849e04 in the original
 extern "C" char g_00849e6c[]; // INFERRED: unnamed global at 0x00849e6c in the original
 // INFERRED: class layout unknown; modeled as raw dword array with the analog's structure.
 extern "C" int __stdcall fn_0063c650(int a1);
@@ -153,23 +136,6 @@ inline Local_0063d1b0_Cleanup::~Local_0063d1b0_Cleanup()
 		object->~Local_0063d1b0();
 }
 
-extern "C" char g_0083be90[]; // INFERRED: unnamed global at 0x0083be90 in the original
-extern "C" char g_0083beac[]; // INFERRED: unnamed global at 0x0083beac in the original
-extern "C" char g_0083beb4[]; // INFERRED: unnamed global at 0x0083beb4 in the original
-extern "C" char g_0083bec0[]; // INFERRED: unnamed global at 0x0083bec0 in the original
-extern "C" char g_0083bed8[]; // INFERRED: unnamed global at 0x0083bed8 in the original
-extern "C" char g_0083bee4[]; // INFERRED: unnamed global at 0x0083bee4 in the original
-extern "C" char g_0083bef4[]; // INFERRED: unnamed global at 0x0083bef4 in the original
-extern "C" char g_0083bf00[]; // INFERRED: unnamed global at 0x0083bf00 in the original
-extern "C" char g_0083bf10[]; // INFERRED: unnamed global at 0x0083bf10 in the original
-extern "C" char g_0083bf20[]; // INFERRED: unnamed global at 0x0083bf20 in the original
-extern "C" char g_0083bf30[]; // INFERRED: unnamed global at 0x0083bf30 in the original
-extern "C" char g_0083bf40[]; // INFERRED: unnamed global at 0x0083bf40 in the original
-extern "C" char g_0083bf50[]; // INFERRED: unnamed global at 0x0083bf50 in the original
-extern "C" char g_0083bf60[]; // INFERRED: unnamed global at 0x0083bf60 in the original
-extern "C" char g_0083bf68[]; // INFERRED: unnamed global at 0x0083bf68 in the original
-extern "C" char g_0083bf70[]; // INFERRED: unnamed global at 0x0083bf70 in the original
-extern "C" char g_0083bf7c[]; // INFERRED: unnamed global at 0x0083bf7c in the original
 // INFERRED: class layout unknown; modeled as raw dword array with the analog's structure.
 extern "C" int __stdcall fn_005d1fa0(int a1);
 
@@ -202,9 +168,6 @@ inline Local_005d31b0_Cleanup::~Local_005d31b0_Cleanup()
 	if (object)
 		object->~Local_005d31b0();
 }
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Rotate, RBX::JointInstance,
-    RBX::sRotate>::Creator::create() const;
 
 namespace RBX
 {
@@ -298,5 +261,3 @@ namespace RBX
 {
 	template RBX::DescribedCreatable<class RBX::Snap, class RBX::JointInstance, RBX::sSnap>::DescribedCreatable(Joint*);
 }
-
-template class RBX::DescribedCreatable<class RBX::Snap, class RBX::JointInstance, RBX::sSnap>;

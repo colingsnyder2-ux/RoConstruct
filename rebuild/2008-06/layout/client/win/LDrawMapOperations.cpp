@@ -153,20 +153,7 @@ namespace RBX
 			}
 			return 2;
 		}
-	}
-}
 
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::LDraw2Lua::NativeRobloxPart> >;
-template class std::_String_iterator<char, std::char_traits<char>, std::allocator<char> >;
-template class std::_Vector_const_iterator<RBX::LDraw2Lua::NativeRobloxPart,
-    std::allocator<RBX::LDraw2Lua::NativeRobloxPart> >;
-template class std::_Vector_iterator<RBX::LDraw2Lua::NativeRobloxPart,
-    std::allocator<RBX::LDraw2Lua::NativeRobloxPart> >;
-
-namespace RBX
-{
-	namespace LDraw2Lua
-	{
 		LuaObjectWriter::~LuaObjectWriter() {}
 
 		LuaWriter::LuaWriter(const char* value) : name(value) {}
@@ -197,8 +184,3 @@ namespace RBX
 		}
 	}
 }
-
-template class std::_Vector_iterator<RBX::LDraw2Lua::LuaObjectWriter*,
-    std::allocator<RBX::LDraw2Lua::LuaObjectWriter*> >;
-
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::LDraw2Lua::LuaObjectWriter*> >;

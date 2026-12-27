@@ -17,7 +17,6 @@
 
 namespace RBX
 {
-	// v8world/Primitive.h, which cannot be combined with Primitive2008.h). 0064d410 ?canJoin@JointBuilder@RBX@@SAPAVJoint@2@PAVPrimitive@2@0@Z.
 	class JointBuilder
 	{
 	public:
@@ -111,8 +110,7 @@ namespace RBX
 		}
 	}
 
-	// INFERRED: file-local helper (no code of its own): the 2008 moving test of an assembly (SleepInfo +0x18 behind a NULL
-	// test, states AWAKE 3 / RECURSIVE_WAKE_PENDING 1 / WAKE_PENDING 2 in that order, as the SleepStage isMoving inline).
+	// INFERRED: file-local helper (no code of its own): the 2008 moving test of an assembly (SleepInfo +0x18 behind a NULL test, states AWAKE 3 / RECURSIVE_WAKE_PENDING 1 / WAKE_PENDING 2 in that order, as the SleepStage isMoving inline).
 	static inline bool assemblyIsMoving(Assembly* a)
 	{
 		int state = AssemblyLayout::getSleepStatus(a);
@@ -265,8 +263,6 @@ namespace RBX
 namespace RBX
 {
 	// INFERRED: file-local copy of inline World::removeFromBreakable (World2008.h does not declare it).
-	// 005ea3a0 stores the joint back into its argument slot before isBreakable, the by-value parameter of an inlined
-	// helper whose address set::erase(const key&) takes.
 	static inline void removeFromBreakable(std::set<Joint*>& breakableJoints, Joint* j)
 	{
 		if (j->isBreakable())

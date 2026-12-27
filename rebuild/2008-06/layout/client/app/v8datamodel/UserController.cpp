@@ -442,26 +442,12 @@ extern "C" int __fastcall fn_0045aff0(Fn0045aff0Self* self, int unusedEdx, int a
 }
 
 // INFERRED: operator new is really a 1-arg cdecl (only 0x28 is pushed).
-extern "C" int __fastcall fn_00555f00(void* self, int unusedEdx, int a1);
 
 // INFERRED: the real copy-constructor (fn_00555f00) is a true __thiscall member
 // returning 'this'. It is declared here as a member so the compiler emits a
 // plain thiscall (no edx setup) and reuses the returned eax as the result of
 // the new-expression. The linker alias below ties it to the fn_ symbol.
 #pragma comment(linker, "/alternatename:??0HolderClone@@QAE@PBX@Z=@fn_00555f00@12")
-
-// INFERRED: layout of holder<boost::function<void(shared_ptr<Instance>)>>:
-// vptr at 0, 'held' at +8, total size 0x28.
-struct HolderClone
-{
-	char data[0x28];
-
-	static void* operator new(unsigned size) { return ::operator new(size); }
-
-	static void operator delete(void*) {}
-
-	HolderClone(const void* heldSrc); // defined elsewhere (fn_00555f00)
-};
 
 // 00638d40: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<void> (signal path: caller 00639b00) over the byte-identical [('ctor', 'functionN', 'fb')]

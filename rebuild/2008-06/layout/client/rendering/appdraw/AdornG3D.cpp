@@ -265,8 +265,6 @@ namespace RBX
 	}
 }
 
-template class G3D::ReferenceCountedPointer<G3D::GFont>;
-
 #pragma float_control(precise, on, push)
 
 // INFERRED: global std::string at 0x97da68 literal fixed from the exe initializer; storage defined elsewhere

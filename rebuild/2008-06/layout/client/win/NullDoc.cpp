@@ -32,8 +32,6 @@ inline CNullDoc::CNullDoc() {}
 IMPLEMENT_DYNCREATE(CNullDoc, CDocument)
 // CBrowserDoc (CRuntimeClass 0080cfac, CreateObject 0040e4f0) is defined in BrowserView.cpp.
 
-template class CXTPFrameWndBase<CFrameWnd>;
-
 void CNullDoc::OnUpdateDisabledCommand(CCmdUI* command)
 {
 	command->Enable(FALSE);

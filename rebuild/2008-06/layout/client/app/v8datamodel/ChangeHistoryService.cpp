@@ -753,14 +753,6 @@ extern "C" GraphicsModeDesc* __fastcall fn_004471e0(GraphicsModeDesc* self, int 
 	return self;
 }
 
-// INFERRED: callee is Ogre::Quaternion(const Radian&, const Vector3&); no native def, declared as fn_ extern.
-// INFERRED: self+0xc holds a pointer to the Radian; self itself is the axis Vector3.
-struct Fn540630Self
-{
-	int pad[3];
-	void* radian; // +0xc
-};
-
 extern "C" int __fastcall fn_00540ed0(void* self, int unusedEdx, int a1);
 
 namespace Wml
@@ -782,10 +774,6 @@ namespace Wml
 		return !(fn_00540ed0((void*)this, 0, (int)&rhs) & 0xFF);
 	}
 }
-
-// INFERRED: mangled name puts the class under PlayerNativeMaterial, not RBX::ViewNew; layout follows 004d7460.
-// INFERRED: self-contained G3D refcount stand-ins; the header chain needs OgreMaterial.h, which is not on the include path.
-extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
 namespace PlayerNativeMaterial
 {

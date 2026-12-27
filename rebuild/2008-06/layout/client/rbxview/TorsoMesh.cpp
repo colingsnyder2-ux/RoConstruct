@@ -466,41 +466,4 @@ namespace RBX
 
 #pragma float_control(precise, on, push)
 
-// INFERRED: all callees are raw externs; the registry layout is read from the disassembly only.
-struct Vec3
-{
-	float x, y, z;
-};
-
-struct Vec2
-{
-	float x, y;
-};
-
-struct TorsoKey
-{
-	Vec3 v;
-	int normalId;
-	Vec2 uv;
-};
-
-struct Registry
-{
-	char pad[0x10];
-	char mutex[0x2c]; // lock object at +0x10
-	char map[1];      // map at +0x3c
-};
-
-extern Registry* g_torsoRegistry; // 0x972730
-extern long g_torsoRegistryOnce;  // 0x972748
-
-struct Lock
-{
-	void* m;
-
-	explicit Lock(void* mm) : m(mm) { ((RBX::GuidRegistryMutex*)m)->lock(); }
-
-	~Lock() { ((RBX::GuidRegistryMutex*)m)->unlock(); }
-};
-
 #pragma float_control(pop)

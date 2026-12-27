@@ -781,7 +781,7 @@ bool CMainFrame::initializeToolbars(bool loadIcons)
 	return true;
 }
 
-// 004325a0 ?create@Creator@?$FactoryProduct@VAccoutrement@RBX@@VInstance@2@$1?sAccoutrement@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject: explicit template instantiation
+// 004325a0
 
 void CMainFrame::handle_42ecf0()
 {
@@ -839,26 +839,6 @@ ON_UPDATE_COMMAND_UI(0x800f, handle_42e550){0x2861, 0, 0, 0, AfxSig_i_v_s,
 }
 
 template class CArray<CXTPControl*, CXTPControl*>;
-template class CXTPCommandBarsSiteBase<CMDIFrameWnd>;
-template class CXTPFrameWndBase<CMDIFrameWnd>;
-template class RBX::Listener<RBX::FillToolColor, RBX::BrickColor>;
-template class RBX::Notifier<RBX::FillToolColor, RBX::BrickColor>;
-template class boost::scoped_ptr<CDataModelPropGrid>;
-template class boost::scoped_ptr<CSelectionCaption>;
-template class boost::scoped_ptr<CXTSplitterWnd>;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::FillToolColor, RBX::BrickColor>*,
-    std::allocator<RBX::Listener<RBX::FillToolColor, RBX::BrickColor>*> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::FillToolColor, RBX::BrickColor>*,
-    std::allocator<RBX::Listener<RBX::FillToolColor, RBX::BrickColor>*> >;
-template class std::vector<RBX::Listener<RBX::FillToolColor, RBX::BrickColor>*,
-    std::allocator<RBX::Listener<RBX::FillToolColor, RBX::BrickColor>*> >;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Accoutrement, RBX::Instance,
-    RBX::sAccoutrement>::Creator::create() const;
-
-namespace RBX
-{
-	template boost::shared_ptr<Accoutrement> Creatable<Instance>::create<Accoutrement>();
-}
 
 void showSettingsDialog(CWnd* parent);
 
@@ -872,5 +852,3 @@ bool nativeLockC;
 IMPLEMENT_DYNAMIC(CDataModelPropGrid, CSelectionPropGrid)
 
 CDataModelPropGrid::CDataModelPropGrid() {}
-
-template class RBX::Listener<RBX::Selection, RBX::SelectionChanged>;

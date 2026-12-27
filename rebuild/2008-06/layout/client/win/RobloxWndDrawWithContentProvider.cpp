@@ -22,8 +22,7 @@ namespace
 	};
 }
 
-// INFERRED: CRobloxWnd::draw is not declared in CRobloxView.h, so the target is defined
-// under the fn_ convention (public members only) until the header gains `void draw(void*);`.
+// INFERRED: CRobloxWnd::draw is not declared in CRobloxView.h, so the target is defined under the fn_ convention (public members only) until the header gains `void draw(void*);`.
 extern "C" void __fastcall fn_0045e6c0(CRobloxWnd* self, int unusedEdx, void* arg)
 {
 	if (self->f89)

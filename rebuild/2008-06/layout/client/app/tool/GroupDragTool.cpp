@@ -200,49 +200,6 @@ namespace RBX
 			onMouseIdle(uiEvent);
 	}
 
-#ifdef DEFINE_PENDING
-	void PartDragTool::onMouseDelta(const UIEvent& uiEvent)
-	{
-		if (!dragging && megaDragger->mousePartAlive())
-		{
-			dragging = true;
-
-			megaDragger->startDragging();
-			runDragger->init(workspace, megaDragger->getMousePart(), hitWorld);
-		}
-
-		onMouseIdle(uiEvent);
-	}
-
-	MouseCommand* PartDragTool::onKeyDown(const UIEvent& uiEvent)
-	{
-		if (megaDragger->mousePartAlive())
-		{
-			if (dragging)
-			{
-				switch (uiEvent.key)
-				{
-				case SDLK_r:
-					runDragger->rotatePart(megaDragger->getMousePart().lock().get());
-					break;
-				case SDLK_t:
-					runDragger->tiltPart(
-					    megaDragger->getMousePart().lock().get(), workspace->getCamera()->getCameraCoordinateFrame());
-					break;
-				}
-			}
-			return this;
-		}
-		return NULL;
-	}
-
-	void PartDragTool::render3dAdorn(Adorn* adorn)
-	{
-		if (megaDragger->mousePartAlive())
-			megaDragger->getMousePart().lock()->render3dSelect(adorn, SELECT_NORMAL);
-	}
-#endif
-
 	template<>
 	const Name& Named<MouseCommand, sPartDragTool>::getName() const
 	{
@@ -339,9 +296,3 @@ namespace RBX
 		return NULL;
 	}
 }
-
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::PVInstance*> >;
-template class std::_Vector_const_iterator<RBX::PVInstance*, std::allocator<RBX::PVInstance*> >;
-template class std::_Vector_iterator<RBX::PVInstance*, std::allocator<RBX::PVInstance*> >;
-template class std::auto_ptr<RBX::RunDragger>;
-template class std::vector<RBX::PVInstance*, std::allocator<RBX::PVInstance*> >;

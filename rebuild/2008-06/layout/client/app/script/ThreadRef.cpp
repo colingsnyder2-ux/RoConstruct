@@ -142,14 +142,6 @@ namespace RBX
 			ThreadRef::removeRef();
 		}
 
-// 2008-06 native RBX::Lua::lua_pushfunction (script/ThreadRef.cpp). Flags copied from LuaThreadRef.cpp
-// (same compilation unit, application range 00593bb0..00594400).
-// Identity: 00593c40 ?lua_pushfunction@Lua@RBX@@YAXPAUlua_State@@ABVFunctionRef@12@@Z (identity-registry.json), between
-// ThreadRef::removeRef 00593bb0 / Bridge<NodePtr>::on_index 00593be0 and FunctionRef::removeRef 00593c60; callers in the
-// signal/instance bridges (LuaBridge2008Signal.cpp, LuaBridge2008Instance.cpp, Inferred_005aed40.cpp). The body reads
-// FunctionRef::functionId at +0x20 (after the 0x20-byte ThreadRef base) and calls lua_rawgeti 00612530 with
-// LUA_REGISTRYINDEX (-10000).
-
 		// 00593c40
 		void lua_pushfunction(lua_State* L, const FunctionRef& function)
 		{
@@ -201,16 +193,14 @@ namespace RBX
 			return node;
 		}
 
-		// 00594400 ??0FunctionRef@Lua@RBX@@QAE@PAUlua_State@@H@Z (103 B, ret 8): ThreadRef(lua_State*) 00593e40,
-		// FunctionRef vtable 0080ebd0, lua_pushvalue 00611dd0, luaL_ref(L, LUA_REGISTRYINDEX) 006110c0 into +0x20.
+		// 00594400
 		FunctionRef::FunctionRef(lua_State* thread, int functionIndex) : ThreadRef(thread)
 		{
 			lua_pushvalue(thread, functionIndex);
 			functionId = luaL_ref(thread, LUA_REGISTRYINDEX);
 		}
 
-		// 00594470 ??1FunctionRef@Lua@RBX@@QAE@XZ (103 B): vtable 0080ebd0, luaL_unref(L, LUA_REGISTRYINDEX, functionId)
-		// 00611170 when functionId (+0x20) and L (+0x18) are set, then ~ThreadRef 00594380.
+		// 00594470
 		FunctionRef::~FunctionRef()
 		{
 			if (functionId && !empty())
@@ -340,13 +330,6 @@ namespace RBX
 		}
 	}
 }
-
-template class boost::shared_ptr<RBX::Lua::ThreadRef>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Lua::YieldingThreads2008::WaitingThread> >;
-template class std::_Vector_const_iterator<RBX::Lua::YieldingThreads2008::WaitingThread,
-    std::allocator<RBX::Lua::YieldingThreads2008::WaitingThread> >;
-template class std::_Vector_iterator<RBX::Lua::YieldingThreads2008::WaitingThread,
-    std::allocator<RBX::Lua::YieldingThreads2008::WaitingThread> >;
 
 #include "reflection/type.h"
 namespace RBX { namespace Lua { FunctionRef::FunctionRef() : functionId(0) {} }

@@ -10,10 +10,6 @@ typedef unsigned long DWORD;
 typedef long LONG;
 typedef __int64 LONGLONG;
 typedef void* HANDLE;
-typedef int BOOL;
-typedef unsigned int UINT;
-typedef unsigned short WORD;
-typedef unsigned char BYTE;
 
 typedef union _LARGE_INTEGER {
 	struct
@@ -33,43 +29,10 @@ typedef union _LARGE_INTEGER {
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(volatile long*, long);
-extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
-extern "C" __declspec(dllimport) long __stdcall InterlockedExchange(volatile long*, long);
-typedef HANDLE GLOBALHANDLE;
-typedef unsigned int GLenum;
-typedef unsigned char GLboolean;
-typedef unsigned int GLbitfield;
-typedef void GLvoid;
-typedef signed char GLbyte;
-typedef short GLshort;
-typedef int GLint;
-typedef unsigned char GLubyte;
-typedef unsigned short GLushort;
-typedef unsigned int GLuint;
-typedef int GLsizei;
-typedef float GLfloat;
-typedef float GLclampf;
-typedef double GLdouble;
-typedef double GLclampd;
-typedef char GLcharARB;
-typedef unsigned long GLhandleARB;
-typedef ptrdiff_t GLintptrARB;
-typedef ptrdiff_t GLsizeiptrARB;
-typedef unsigned short GLhalf;
-typedef class GLUnurbs GLUnurbsObj;
-typedef class GLUquadric GLUquadricObj;
-typedef class GLUtesselator GLUtesselatorObj;
-typedef class GLUtesselator GLUtriangulatorObj;
 
 namespace Ogre
 {
-	class InstancedGeometry;
-	class MaterialScriptCompiler;
-	class MaterialSerializer;
-	class Rectangle2D;
 	class PlaneBoundedVolumeListSceneQuery;
-	class Pose;
 
 	enum VertexAnimationType
 	{
@@ -78,7 +41,6 @@ namespace Ogre
 		VAT_POSE = 2
 	};
 
-	typedef std::vector<Pose*> PoseList;
 	typedef unsigned int uint32;
 	typedef unsigned short uint16;
 	typedef unsigned char uint8;
@@ -101,64 +63,29 @@ namespace Ogre
 	class Animation;
 	class AnimationState;
 	class AnimationStateSet;
-	class AnimationTrack;
-	class Archive;
-	class ArchiveFactory;
-	class ArchiveManager;
-	class AutoParamDataSource;
 	class AxisAlignedBox;
 	class AxisAlignedBoxSceneQuery;
-	class Billboard;
 	class BillboardChain;
 	class BillboardSet;
-	class Bone;
 	class Camera;
-	class Codec;
 	class ColourValue;
-	class ConfigDialog;
 	template<typename T>
 	class Controller;
-	template<typename T>
-	class ControllerFunction;
-	class ControllerManager;
-	template<typename T>
-	class ControllerValue;
 	class Degree;
-	class DynLib;
-	class DynLibManager;
 	class EdgeData;
-	class EdgeListBuilder;
 	class Entity;
-	class ErrorDialog;
-	class ExternalTextureSourceManager;
-	class Factory;
-	class Font;
-	class FontPtr;
-	class FontManager;
 	struct FrameEvent;
 	class FrameListener;
 	class Frustum;
-	class GpuProgram;
-	class GpuProgramPtr;
-	class GpuProgramManager;
 	class GpuProgramUsage;
 	class HardwareIndexBuffer;
-	class HardwareOcclusionQuery;
 	class HardwareVertexBuffer;
 	class HardwarePixelBuffer;
 	class HardwarePixelBufferSharedPtr;
-	class HighLevelGpuProgram;
-	class HighLevelGpuProgramPtr;
-	class HighLevelGpuProgramManager;
-	class HighLevelGpuProgramFactory;
 	class IndexData;
 	class IntersectionSceneQuery;
-	class IntersectionSceneQueryListener;
 	class Image;
-	class KeyFrame;
 	class Light;
-	class Log;
-	class LogManager;
 	class ManualResourceLoader;
 	class ManualObject;
 	class Material;
@@ -170,127 +97,70 @@ namespace Ogre
 	class MemoryManager;
 	class Mesh;
 	class MeshPtr;
-	class MeshSerializer;
 	class MeshSerializerImpl;
 	class MeshManager;
 	class MovableObject;
 	class MovablePlane;
 	class Node;
-	class NodeAnimationTrack;
-	class NodeKeyFrame;
-	class NumericAnimationTrack;
-	class NumericKeyFrame;
-	class Overlay;
-	class OverlayContainer;
-	class OverlayElement;
-	class OverlayElementFactory;
-	class OverlayManager;
-	class Particle;
-	class ParticleAffector;
-	class ParticleAffectorFactory;
-	class ParticleEmitter;
-	class ParticleEmitterFactory;
 	class ParticleSystem;
-	class ParticleSystemManager;
-	class ParticleSystemRenderer;
-	class ParticleSystemRendererFactory;
-	class ParticleVisualData;
 	class Pass;
-	class PatchMesh;
 	class PixelBox;
 	class Plane;
 	class PlaneBoundedVolume;
-	class Plugin;
-	class ProgressiveMesh;
-	class Profile;
-	class Profiler;
 	class Quaternion;
 	class Radian;
 	class Ray;
 	class RaySceneQuery;
-	class RaySceneQueryListener;
 	class Renderable;
-	class RenderPriorityGroup;
 	class RenderQueue;
 	class RenderQueueGroup;
-	class RenderQueueInvocation;
 	class RenderQueueInvocationSequence;
 	class RenderQueueListener;
 	class RenderSystem;
-	class RenderSystemCapabilities;
 	class RenderTarget;
 	class RenderTargetListener;
 	class RenderTexture;
-	class MultiRenderTarget;
-	class RenderWindow;
 	class RenderOperation;
 	class Resource;
-	class ResourceBackgroundQueue;
 	class ResourceGroupManager;
 	class ResourceManager;
 	class RibbonTrail;
 	class Root;
 	class SceneManager;
-	class SceneManagerEnumerator;
 	class SceneNode;
 	class SceneQuery;
-	class SceneQueryListener;
 	class ScriptLoader;
-	class Serializer;
 	class ShadowCaster;
 	class ShadowRenderable;
-	class ShadowTextureManager;
-	class SimpleRenderable;
-	class SimpleSpline;
-	class Skeleton;
-	class SkeletonPtr;
 	class SkeletonInstance;
-	class SkeletonManager;
 	class Sphere;
 	class SphereSceneQuery;
-	class StaticGeometry;
-	class StringConverter;
 	class StringInterface;
 	class SubEntity;
 	class SubMesh;
 	class TagPoint;
 	class Technique;
 	class TempBlendedBufferInfo;
-	class ExternalTextureSource;
 	class TextureUnitState;
 	class Texture;
 	class TexturePtr;
-	class TextureFont;
 	class TextureManager;
-	class TransformKeyFrame;
 	class Timer;
 	class UserDefinedObject;
 	class Vector2;
 	class Vector3;
 	class Vector4;
 	class Viewport;
-	class VertexAnimationTrack;
 	class VertexBufferBinding;
 	class VertexData;
 	class VertexDeclaration;
-	class VertexMorphKeyFrame;
 	class WireBoundingBox;
-	class Compositor;
-	class CompositorManager;
-	class CompositorChain;
-	class CompositorInstance;
-	class CompositionTechnique;
-	class CompositionPass;
-	class CompositionTargetPass;
 
 	class __declspec(dllimport) StringUtil
 	{
 	public:
-		typedef std::ostringstream StrStreamType;
 		static const String BLANK;
 	};
-
-	typedef stdext::hash_compare<_StringBase, std::less<_StringBase> > _StringHash;
 
 	template<class T>
 	class VectorIterator
@@ -324,22 +194,6 @@ namespace Ogre
 		explicit MapIterator(T& c);
 		MapIterator<T>& operator=(MapIterator<T>& rhs);
 		void moveNext(void);
-	};
-
-	template<class T>
-	class ConstVectorIterator
-	{
-	private:
-		mutable typename T::const_iterator mCurrent;
-		typename T::const_iterator mEnd;
-		ConstVectorIterator();
-		;
-
-	public:
-		typedef typename T::value_type ValueType;
-		ConstVectorIterator(typename T::const_iterator start, typename T::const_iterator end);
-		explicit ConstVectorIterator(const T& c);
-		void moveNext(void) const;
 	};
 
 	template<class T>
@@ -984,11 +838,6 @@ namespace Ogre
 		static const Vector4 ZERO;
 	};
 
-	typedef uint32 RGBA;
-	typedef uint32 ARGB;
-	typedef uint32 ABGR;
-	typedef uint32 BGRA;
-
 	class __declspec(dllimport) ColourValue
 	{
 	public:
@@ -1167,115 +1016,6 @@ namespace Ogre
 	}
 
 	typedef std::vector<String> StringVector;
-	typedef SharedPtr<StringVector> StringVectorPtr;
-
-	class __declspec(dllimport) Exception : public std::exception
-	{
-	protected:
-		long line;
-		int number;
-		String typeName;
-		String description;
-		String source;
-		String file;
-		mutable String fullDesc;
-
-	public:
-		enum ExceptionCodes
-		{
-			ERR_CANNOT_WRITE_TO_FILE,
-			ERR_INVALID_STATE,
-			ERR_INVALIDPARAMS,
-			ERR_RENDERINGAPI_ERROR,
-			ERR_DUPLICATE_ITEM,
-			ERR_ITEM_NOT_FOUND,
-			ERR_FILE_NOT_FOUND,
-			ERR_INTERNAL_ERROR,
-			ERR_RT_ASSERTION_FAILED,
-			ERR_NOT_IMPLEMENTED
-		};
-
-		Exception(int number, const String& description, const String& source);
-		Exception(
-		    int number, const String& description, const String& source, const char* type, const char* file, long line);
-		Exception(const Exception& rhs);
-		~Exception() throw();
-		void operator=(const Exception& rhs);
-		virtual const String& getFullDescription(void) const;
-		virtual int getNumber(void) const throw();
-		virtual const String& getSource() const;
-		virtual const String& getFile() const;
-		virtual long getLine() const;
-		virtual const String& getDescription(void) const;
-		const char* what() const throw();
-	};
-
-	template<int num>
-	struct ExceptionCodeType
-	{
-		enum
-		{
-			number = num
-		};
-	};
-
-	class __declspec(dllimport) UnimplementedException : public Exception
-	{
-	public:
-		UnimplementedException(
-		    int number, const String& description, const String& source, const char* file, long line);
-	};
-
-	class __declspec(dllimport) FileNotFoundException : public Exception
-	{
-	public:
-		FileNotFoundException(int number, const String& description, const String& source, const char* file, long line);
-	};
-
-	class __declspec(dllimport) IOException : public Exception
-	{
-	public:
-		IOException(int number, const String& description, const String& source, const char* file, long line);
-	};
-
-	class __declspec(dllimport) InvalidStateException : public Exception
-	{
-	public:
-		InvalidStateException(int number, const String& description, const String& source, const char* file, long line);
-	};
-
-	class __declspec(dllimport) InvalidParametersException : public Exception
-	{
-	public:
-		InvalidParametersException(
-		    int number, const String& description, const String& source, const char* file, long line);
-	};
-
-	class __declspec(dllimport) ItemIdentityException : public Exception
-	{
-	public:
-		ItemIdentityException(int number, const String& description, const String& source, const char* file, long line);
-	};
-
-	class __declspec(dllimport) InternalErrorException : public Exception
-	{
-	public:
-		InternalErrorException(
-		    int number, const String& description, const String& source, const char* file, long line);
-	};
-
-	class __declspec(dllimport) RenderingAPIException : public Exception
-	{
-	public:
-		RenderingAPIException(int number, const String& description, const String& source, const char* file, long line);
-	};
-
-	class __declspec(dllimport) RuntimeAssertionException : public Exception
-	{
-	public:
-		RuntimeAssertionException(
-		    int number, const String& description, const String& source, const char* file, long line);
-	};
 
 	class Any
 	{
@@ -1308,21 +1048,6 @@ namespace Ogre
 			virtual void writeToStream(std::ostream& o) = 0;
 		};
 
-		template<typename ValueType>
-		class holder : public placeholder
-		{
-		public:
-			holder(const ValueType& value);
-
-		public:
-			virtual const std::type_info& getType() const;
-			virtual placeholder* clone() const;
-			virtual void writeToStream(std::ostream& o);
-
-		public:
-			ValueType held;
-		};
-
 	protected:
 		placeholder* mContent;
 		template<typename ValueType>
@@ -1331,61 +1056,6 @@ namespace Ogre
 	public:
 		template<typename ValueType>
 		ValueType operator()() const;
-	};
-
-	class AnyNumeric : public Any
-	{
-	public:
-		AnyNumeric();
-		template<typename ValueType>
-		AnyNumeric(const ValueType& value);
-		AnyNumeric(const AnyNumeric& other);
-
-	protected:
-		class numplaceholder : public Any::placeholder
-		{
-		public:
-			~numplaceholder();
-			virtual placeholder* add(placeholder* rhs) = 0;
-			virtual placeholder* subtract(placeholder* rhs) = 0;
-			virtual placeholder* multiply(placeholder* rhs) = 0;
-			virtual placeholder* multiply(Real factor) = 0;
-			virtual placeholder* divide(placeholder* rhs) = 0;
-		};
-
-		template<typename ValueType>
-		class numholder : public numplaceholder
-		{
-		public:
-			numholder(const ValueType& value);
-
-		public:
-			virtual const std::type_info& getType() const;
-			virtual placeholder* clone() const;
-			virtual placeholder* add(placeholder* rhs);
-			virtual placeholder* subtract(placeholder* rhs);
-			virtual placeholder* multiply(placeholder* rhs);
-			virtual placeholder* multiply(Real factor);
-			virtual placeholder* divide(placeholder* rhs);
-			virtual void writeToStream(std::ostream& o);
-
-		public:
-			ValueType held;
-		};
-
-		AnyNumeric(placeholder* pholder);
-
-	public:
-		AnyNumeric& operator=(const AnyNumeric& rhs);
-		AnyNumeric operator+(const AnyNumeric& rhs) const;
-		AnyNumeric operator-(const AnyNumeric& rhs) const;
-		AnyNumeric operator*(const AnyNumeric& rhs) const;
-		AnyNumeric operator*(Real factor) const;
-		AnyNumeric operator/(const AnyNumeric& rhs) const;
-		AnyNumeric& operator+=(const AnyNumeric& rhs);
-		AnyNumeric& operator-=(const AnyNumeric& rhs);
-		AnyNumeric& operator*=(const AnyNumeric& rhs);
-		AnyNumeric& operator/=(const AnyNumeric& rhs);
 	};
 
 	class __declspec(dllimport) AnimableValue
@@ -1957,75 +1627,6 @@ namespace Ogre
 	};
 
 	typedef SharedPtr<DataStream> DataStreamPtr;
-	typedef std::list<DataStreamPtr> DataStreamList;
-	typedef SharedPtr<DataStreamList> DataStreamListPtr;
-
-	class __declspec(dllimport) MemoryDataStream : public DataStream
-	{
-	protected:
-		uchar* mData;
-		uchar* mPos;
-		uchar* mEnd;
-		bool mFreeOnClose;
-
-	public:
-		MemoryDataStream(void* pMem, size_t size, bool freeOnClose = false);
-		MemoryDataStream(const String& name, void* pMem, size_t size, bool freeOnClose = false);
-		MemoryDataStream(DataStream& sourceStream, bool freeOnClose = true);
-		MemoryDataStream(DataStreamPtr& sourceStream, bool freeOnClose = true);
-		MemoryDataStream(const String& name, DataStream& sourceStream, bool freeOnClose = true);
-		MemoryDataStream(const String& name, const DataStreamPtr& sourceStream, bool freeOnClose = true);
-		MemoryDataStream(size_t size, bool freeOnClose = true);
-		MemoryDataStream(const String& name, size_t size, bool freeOnClose = true);
-		~MemoryDataStream();
-		size_t read(void* buf, size_t count);
-		size_t readLine(char* buf, size_t maxCount, const String& delim = "\n");
-		size_t skipLine(const String& delim = "\n");
-		void skip(long count);
-		void seek(size_t pos);
-		size_t tell(void) const;
-		bool eof(void) const;
-		void close(void);
-	};
-
-	typedef SharedPtr<MemoryDataStream> MemoryDataStreamPtr;
-
-	class __declspec(dllimport) FileStreamDataStream : public DataStream
-	{
-	protected:
-		std::ifstream* mpStream;
-		bool mFreeOnClose;
-
-	public:
-		FileStreamDataStream(std::ifstream* s, bool freeOnClose = true);
-		FileStreamDataStream(const String& name, std::ifstream* s, bool freeOnClose = true);
-		FileStreamDataStream(const String& name, std::ifstream* s, size_t size, bool freeOnClose = true);
-		~FileStreamDataStream();
-		size_t read(void* buf, size_t count);
-		size_t readLine(char* buf, size_t maxCount, const String& delim = "\n");
-		void skip(long count);
-		void seek(size_t pos);
-		size_t tell(void) const;
-		bool eof(void) const;
-		void close(void);
-	};
-
-	class __declspec(dllimport) FileHandleDataStream : public DataStream
-	{
-	protected:
-		FILE* mFileHandle;
-
-	public:
-		FileHandleDataStream(FILE* handle);
-		FileHandleDataStream(const String& name, FILE* handle);
-		~FileHandleDataStream();
-		size_t read(void* buf, size_t count);
-		void skip(long count);
-		void seek(size_t pos);
-		size_t tell(void) const;
-		bool eof(void) const;
-		void close(void);
-	};
 
 	enum CompareFunction
 	{
@@ -2151,7 +1752,6 @@ namespace Ogre
 	typedef std::map<String, bool> UnaryOptionList;
 	typedef std::map<String, String> BinaryOptionList;
 	typedef std::map<String, String> NameValuePairList;
-	typedef std::map<String, String> AliasTextureNamePairList;
 
 	template<typename T>
 	struct TRect
@@ -2163,7 +1763,6 @@ namespace Ogre
 		TRect& operator=(TRect const& o);
 	};
 
-	typedef TRect<float> FloatRect;
 	typedef TRect<long> Rect;
 
 	struct Box
@@ -2389,12 +1988,9 @@ namespace Ogre
 		virtual void checkUsage(void);
 
 	public:
-		typedef ::stdext::hash_map<String, ResourcePtr> ResourceMap;
-		typedef std::map<ResourceHandle, ResourcePtr> ResourceHandleMap;
 
 	protected:
 	public:
-		typedef MapIterator<ResourceHandleMap> ResourceMapIterator;
 	};
 
 	class __declspec(dllimport) AxisAlignedBox
@@ -2607,7 +2203,6 @@ namespace Ogre
 	{
 	public:
 		typedef std::map<uint8, RenderQueueGroup*> RenderQueueGroupMap;
-		typedef MapIterator<RenderQueueGroupMap> QueueGroupIterator;
 
 		class __declspec(dllimport) RenderableListener
 		{
@@ -2676,8 +2271,6 @@ namespace Ogre
 		explicit HardwareIndexBufferSharedPtr(HardwareIndexBuffer* buf);
 	};
 
-	typedef std::vector<HardwareBuffer::Usage> BufferUsageList;
-
 	class __declspec(dllimport) VertexData
 	{
 	private:
@@ -2718,33 +2311,6 @@ namespace Ogre
 		size_t indexStart;
 		size_t indexCount;
 		IndexData* clone(bool copyData = true) const;
-	};
-
-	class __declspec(dllimport) VertexCacheProfiler
-	{
-	public:
-		enum CacheType
-		{
-			FIFO,
-			LRU
-		};
-
-		VertexCacheProfiler(unsigned int cachesize = 16, CacheType cachetype = FIFO);
-		;
-		~VertexCacheProfiler();
-		void reset();
-		;
-		;
-		;
-		;
-		;
-
-	private:
-		unsigned int size;
-		uint32* cache;
-		CacheType type;
-		unsigned int tail, buffersize;
-		unsigned int hit, miss;
 	};
 
 	class RenderOperation
@@ -2856,12 +2422,8 @@ namespace Ogre
 
 	public:
 		typedef std::vector<Real> LodDistanceList;
-		typedef ConstVectorIterator<LodDistanceList> LodDistanceIterator;
 
 	protected:
-		typedef std::vector<Technique*> Techniques;
-		typedef std::map<unsigned short, Technique*> LodTechniques;
-		typedef std::map<unsigned short, LodTechniques*> BestTechniquesBySchemeList;
 
 	public:
 		Material(ResourceManager* creator, const String& name, ResourceHandle handle, const String& group,
@@ -2869,7 +2431,6 @@ namespace Ogre
 		~Material();
 		Technique* getTechnique(unsigned short index);
 		Technique* getTechnique(const String& name);
-		typedef VectorIterator<Techniques> TechniqueIterator;
 	};
 
 	class __declspec(dllimport) MaterialPtr : public SharedPtr<Material>
@@ -3007,17 +2568,6 @@ namespace Ogre
 		virtual void extrudeBounds(AxisAlignedBox& box, const Vector4& lightPos, Real extrudeDist) const;
 	};
 
-	template<typename T>
-	class FactoryObj
-	{
-	public:
-		virtual ~FactoryObj();
-		;
-		virtual const String& getType() const = 0;
-		virtual T* createInstance(const String& name) = 0;
-		virtual void destroyInstance(T*) = 0;
-	};
-
 	class __declspec(dllimport) UserDefinedObject
 	{
 	public:
@@ -3147,39 +2697,6 @@ namespace Ogre
 		virtual void destroyInstance(MovableObject* obj) = 0;
 		virtual bool requestTypeFlags(void) const;
 		unsigned long getTypeFlags(void) const;
-	};
-
-	template<class TContainer, class TContainerValueType, typename TCompValueType>
-	class RadixSort
-	{
-	public:
-		typedef typename TContainer::iterator ContainerIter;
-
-	protected:
-		int mCounters[4][256];
-		int mOffsets[256];
-		int mSortSize;
-		int mNumPasses;
-
-		struct SortEntry
-		{
-			TCompValueType key;
-			ContainerIter iter;
-			SortEntry();
-			SortEntry(TCompValueType k, ContainerIter it);
-		};
-
-		std::vector<SortEntry> mSortArea1;
-		std::vector<SortEntry> mSortArea2;
-		std::vector<SortEntry>* mSrc;
-		std::vector<SortEntry>* mDest;
-		TContainer mTmpContainer;
-
-	public:
-		RadixSort();
-		~RadixSort();
-		template<class TFunction>
-		void sort(TContainer& container, TFunction func);
 	};
 
 	class __declspec(dllimport) Node : public Renderable
@@ -3653,12 +3170,6 @@ namespace Ogre
 		size_t slicePitch;
 	};
 
-	class __declspec(dllimport) PixelUtil
-	{
-	public:
-		static bool hasAlpha(PixelFormat format);
-	};
-
 	enum ImageFlags
 	{
 		IF_COMPRESSED = 0x00000001,
@@ -3717,7 +3228,6 @@ namespace Ogre
 		bool m_bAutoDelete;
 	};
 
-	typedef std::vector<Image*> ImagePtrList;
 	typedef std::vector<const Image*> ConstImagePtrList;
 
 	enum TextureUsage
@@ -4013,85 +3523,6 @@ namespace Ogre
 		void licenseExpired(HardwareBuffer* buffer);
 	};
 
-	class __declspec(dllimport) HardwareBufferManager : public Singleton<HardwareBufferManager>
-	{
-		friend class HardwareVertexBufferSharedPtr;
-		friend class HardwareIndexBufferSharedPtr;
-
-	protected:
-		typedef std::set<HardwareVertexBuffer*> VertexBufferList;
-		typedef std::set<HardwareIndexBuffer*> IndexBufferList;
-		VertexBufferList mVertexBuffers;
-		IndexBufferList mIndexBuffers;
-		typedef std::set<VertexDeclaration*> VertexDeclarationList;
-		typedef std::set<VertexBufferBinding*> VertexBufferBindingList;
-		VertexDeclarationList mVertexDeclarations;
-		VertexBufferBindingList mVertexBufferBindings;
-		virtual void destroyAllDeclarations(void);
-		virtual void destroyAllBindings(void);
-		virtual VertexDeclaration* createVertexDeclarationImpl(void);
-		virtual void destroyVertexDeclarationImpl(VertexDeclaration* decl);
-		virtual VertexBufferBinding* createVertexBufferBindingImpl(void);
-		virtual void destroyVertexBufferBindingImpl(VertexBufferBinding* binding);
-
-	public:
-		enum BufferLicenseType
-		{
-			BLT_MANUAL_RELEASE,
-			BLT_AUTOMATIC_RELEASE
-		};
-
-	protected:
-		class VertexBufferLicense
-		{
-		public:
-			HardwareVertexBuffer* originalBufferPtr;
-			BufferLicenseType licenseType;
-			size_t expiredDelay;
-			HardwareVertexBufferSharedPtr buffer;
-			HardwareBufferLicensee* licensee;
-			VertexBufferLicense(HardwareVertexBuffer* orig, BufferLicenseType ltype, size_t delay,
-			    HardwareVertexBufferSharedPtr buf, HardwareBufferLicensee* lic);
-		};
-
-		typedef std::multimap<HardwareVertexBuffer*, HardwareVertexBufferSharedPtr> FreeTemporaryVertexBufferMap;
-		FreeTemporaryVertexBufferMap mFreeTempVertexBufferMap;
-		typedef std::map<HardwareVertexBuffer*, VertexBufferLicense> TemporaryVertexBufferLicenseMap;
-		TemporaryVertexBufferLicenseMap mTempVertexBufferLicenses;
-		size_t mUnderUsedFrameCount;
-		static const size_t UNDER_USED_FRAME_THRESHOLD;
-		static const size_t EXPIRED_DELAY_FRAME_THRESHOLD;
-		HardwareVertexBufferSharedPtr makeBufferCopy(
-		    const HardwareVertexBufferSharedPtr& source, HardwareBuffer::Usage usage, bool useShadowBuffer);
-
-	public:
-		HardwareBufferManager();
-		virtual ~HardwareBufferManager();
-		virtual HardwareVertexBufferSharedPtr createVertexBuffer(
-		    size_t vertexSize, size_t numVerts, HardwareBuffer::Usage usage, bool useShadowBuffer = false) = 0;
-		virtual HardwareIndexBufferSharedPtr createIndexBuffer(HardwareIndexBuffer::IndexType itype, size_t numIndexes,
-		    HardwareBuffer::Usage usage, bool useShadowBuffer = false) = 0;
-		virtual VertexDeclaration* createVertexDeclaration(void);
-		virtual void destroyVertexDeclaration(VertexDeclaration* decl);
-		virtual VertexBufferBinding* createVertexBufferBinding(void);
-		virtual void destroyVertexBufferBinding(VertexBufferBinding* binding);
-		virtual void registerVertexBufferSourceAndCopy(
-		    const HardwareVertexBufferSharedPtr& sourceBuffer, const HardwareVertexBufferSharedPtr& copy);
-		virtual HardwareVertexBufferSharedPtr allocateVertexBufferCopy(
-		    const HardwareVertexBufferSharedPtr& sourceBuffer, BufferLicenseType licenseType,
-		    HardwareBufferLicensee* licensee, bool copyData = false);
-		virtual void releaseVertexBufferCopy(const HardwareVertexBufferSharedPtr& bufferCopy);
-		virtual void touchVertexBufferCopy(const HardwareVertexBufferSharedPtr& bufferCopy);
-		virtual void _freeUnusedBufferCopies(void);
-		virtual void _releaseBufferCopies(bool forceFreeUnused = false);
-		virtual void _forceReleaseBufferCopies(const HardwareVertexBufferSharedPtr& sourceBuffer);
-		virtual void _forceReleaseBufferCopies(HardwareVertexBuffer* sourceBuffer);
-		void _notifyVertexBufferDestroyed(HardwareVertexBuffer* buf);
-		void _notifyIndexBufferDestroyed(HardwareIndexBuffer* buf);
-		static HardwareBufferManager& getSingleton(void);
-		static HardwareBufferManager* getSingletonPtr(void);
-	};
-
 	typedef struct VertexBoneAssignment_s
 	{
 		unsigned int vertexIndex;
@@ -4109,17 +3540,11 @@ namespace Ogre
 
 	public:
 		typedef std::vector<Real> LodDistanceList;
-		typedef std::multimap<size_t, VertexBoneAssignment> VertexBoneAssignmentList;
-		typedef MapIterator<VertexBoneAssignmentList> BoneAssignmentIterator;
-		typedef std::vector<SubMesh*> SubMeshList;
-		typedef std::vector<unsigned short> IndexMap;
 
 	protected:
 	public:
-		typedef ::stdext::hash_map<String, ushort> SubMeshNameMap;
 
 	protected:
-		typedef std::vector<MeshLodUsage> MeshLodUsageList;
 		typedef std::map<String, Animation*> AnimationList;
 
 	public:
@@ -4128,7 +3553,6 @@ namespace Ogre
 		~Mesh();
 		SubMesh* getSubMesh(unsigned short index) const;
 		SubMesh* getSubMesh(const String& name) const;
-		typedef VectorIterator<SubMeshList> SubMeshIterator;
 		const AxisAlignedBox& getBounds(void) const;
 		virtual VertexAnimationType getSharedVertexDataAnimationType(void) const;
 		virtual Animation* createAnimation(const String& name, Real length);
@@ -4139,8 +3563,6 @@ namespace Ogre
 		virtual unsigned short getNumAnimations(void) const;
 		virtual Animation* getAnimation(unsigned short index) const;
 		virtual void removeAllAnimations(void);
-		typedef VectorIterator<PoseList> PoseIterator;
-		typedef ConstVectorIterator<PoseList> ConstPoseIterator;
 	};
 
 	class __declspec(dllimport) MeshPtr : public SharedPtr<Mesh>
@@ -4241,26 +3663,6 @@ namespace Ogre
 		mutable AxisAlignedBox mFullBoundingBox;
 		bool mNormaliseNormals;
 		ShadowRenderableList mShadowRenderables;
-
-		class __declspec(dllimport) EntityShadowRenderable : public ShadowRenderable
-		{
-		protected:
-			Entity* mParent;
-			HardwareVertexBufferSharedPtr mPositionBuffer;
-			HardwareVertexBufferSharedPtr mWBuffer;
-			const VertexData* mCurrentVertexData;
-			unsigned short mOriginalPosBufferBinding;
-			SubEntity* mSubEntity;
-
-		public:
-			EntityShadowRenderable(Entity* parent, HardwareIndexBufferSharedPtr* indexBuffer,
-			    const VertexData* vertexData, bool createSeparateLightCap, SubEntity* subent, bool isLightCap = false);
-			~EntityShadowRenderable();
-			void getWorldTransforms(Matrix4* xform) const;
-			const Quaternion& getWorldOrientation(void) const;
-			const Vector3& getWorldPosition(void) const;
-			bool isVisible(void) const;
-		};
 
 	public:
 		~Entity();
@@ -4414,7 +3816,6 @@ namespace Ogre
 	class __declspec(dllimport) MaterialManager : public ResourceManager, public Singleton<MaterialManager>
 	{
 	protected:
-		typedef std::map<String, unsigned short> SchemeMap;
 
 	public:
 		static String DEFAULT_SCHEME_NAME;
@@ -4452,65 +3853,8 @@ namespace Ogre
 			MBT_CURVED_ILLUSION_PLANE,
 			MBT_CURVED_PLANE
 		};
-
-		struct MeshBuildParams
-		{
-			MeshBuildType type;
-			Plane plane;
-			Real width;
-			Real height;
-			Real curvature;
-			int xsegments;
-			int ysegments;
-			bool normals;
-			int numTexCoordSets;
-			Real xTile;
-			Real yTile;
-			Vector3 upVector;
-			Quaternion orientation;
-			HardwareBuffer::Usage vertexBufferUsage;
-			HardwareBuffer::Usage indexBufferUsage;
-			bool vertexShadowBuffer;
-			bool indexShadowBuffer;
-			int ySegmentsToKeep;
-		};
-
-		typedef std::map<Resource*, MeshBuildParams> MeshBuildParamsMap;
 	};
 
-	class __declspec(dllimport) AlignedMemory
-	{
-	public:
-	};
-
-	template<typename T, unsigned Alignment = 0>
-	class AlignedAllocator
-	{
-		typedef int IsValidAlignment[Alignment <= 128 && ((Alignment & (Alignment - 1)) == 0) ? +1 : -1];
-
-	public:
-		typedef T value_type;
-		typedef value_type* pointer;
-		typedef const value_type* const_pointer;
-		typedef value_type& reference;
-		typedef const value_type& const_reference;
-		typedef std::size_t size_type;
-		typedef std::ptrdiff_t difference_type;
-
-		template<typename U>
-		struct rebind
-		{
-			typedef AlignedAllocator<U, Alignment> other;
-		};
-
-	public:
-		AlignedAllocator();
-		template<typename U, unsigned A>
-		AlignedAllocator(const AlignedAllocator<U, A>&);
-		static void destroy(const pointer ptr);
-		bool operator==(const AlignedAllocator&) const;
-		bool operator!=(const AlignedAllocator&) const;
-	};
 	struct VisibleObjectsBoundsInfo;
 
 	class __declspec(dllimport) SceneNode : public Node
@@ -4682,8 +4026,6 @@ namespace Ogre
 		void setShininess(Real val);
 		TextureUnitState* createTextureUnitState(void);
 		TextureUnitState* createTextureUnitState(const String& textureName, unsigned short texCoordSet = 0);
-		typedef VectorIterator<TextureUnitStates> TextureUnitStateIterator;
-		typedef ConstVectorIterator<TextureUnitStates> ConstTextureUnitStateIterator;
 		void setSceneBlending(const SceneBlendType sbt);
 		void setSceneBlending(const SceneBlendFactor sourceFactor, const SceneBlendFactor destFactor);
 		void setDepthWriteEnabled(bool enabled);
@@ -4750,8 +4092,6 @@ namespace Ogre
 		Pass* createPass(void);
 		Pass* getPass(unsigned short index);
 		Pass* getPass(const String& name);
-		typedef VectorIterator<Passes> PassIterator;
-		typedef VectorIterator<IlluminationPassList> IlluminationPassIterator;
 		Material* getParent(void) const;
 		Technique& operator=(const Technique& rhs);
 		void setAmbient(Real red, Real green, Real blue);
@@ -4946,10 +4286,6 @@ namespace Ogre
 		Vector3 position;
 		Quaternion orientation;
 	};
-	class DefaultIntersectionSceneQuery;
-	class DefaultRaySceneQuery;
-	class DefaultSphereSceneQuery;
-	class DefaultAxisAlignedBoxSceneQuery;
 
 	struct VisibleObjectsBoundsInfo
 	{
@@ -4961,17 +4297,6 @@ namespace Ogre
 		void merge(const AxisAlignedBox& boxBounds, const Sphere& sphereBounds, const Camera* cam);
 	};
 
-	class __declspec(dllimport) ShadowListener
-	{
-	public:
-		ShadowListener();
-		virtual ~ShadowListener();
-		virtual void shadowTexturesUpdated(size_t numberOfShadowTextures) = 0;
-		virtual void shadowTextureCasterPreViewProj(Light* light, Camera* camera) = 0;
-		virtual void shadowTextureReceiverPreViewProj(Light* light, Frustum* frustum) = 0;
-		virtual bool sortLightsAffectingFrustum(LightList& lightList);
-	};
-
 	class __declspec(dllimport) SceneManager
 	{
 	public:
@@ -4981,8 +4306,6 @@ namespace Ogre
 		static uint32 STATICGEOMETRY_TYPE_MASK;
 		static uint32 LIGHT_TYPE_MASK;
 		static uint32 USER_TYPE_MASK_LIMIT;
-		class materialLess;
-		class lightLess;
 
 		enum IlluminationRenderStage
 		{
@@ -5001,21 +4324,8 @@ namespace Ogre
 		class SkyBoxGenParameters;
 
 	protected:
-		typedef std::map<String, Camera*> CameraList;
-		typedef std::map<String, StaticGeometry*> StaticGeometryList;
-		typedef std::map<String, InstancedGeometry*> InstancedGeometryList;
-		typedef std::map<String, SceneNode*> SceneNodeList;
-		typedef std::set<SceneNode*> AutoTrackingSceneNodes;
-		typedef std::set<uint8> SpecialCaseRenderQueueList;
 
 	protected:
-		typedef std::map<const Camera*, VisibleObjectsBoundsInfo> CamVisibleObjectsMap;
-		typedef std::map<const Camera*, const Light*> ShadowCamLightMapping;
-		class LightInfo;
-		typedef std::vector<LightInfo> LightInfoList;
-		typedef std::map<String, MovableObject*> MovableObjectMap;
-		class MovableObjectCollection;
-		typedef std::map<String, MovableObjectCollection*> MovableObjectCollectionMap;
 		virtual void initRenderQueue(void);
 
 		enum BoxPlane
@@ -5029,16 +4339,12 @@ namespace Ogre
 		};
 
 		typedef std::map<String, Animation*> AnimationList;
-		typedef std::vector<RenderQueueListener*> RenderQueueListenerList;
-		typedef std::vector<ShadowListener*> ShadowListenerList;
 		virtual void setViewport(Viewport* vp);
 		virtual void renderVisibleObjectsDefaultSequence(void);
 		virtual void renderVisibleObjectsCustomSequence(RenderQueueInvocationSequence* s);
 		virtual void prepareRenderQueue(void);
 		virtual void renderSingleObject(
 		    const Renderable* rend, const Pass* pass, bool doLightIteration, const LightList* manualLightList = 0);
-		typedef std::vector<Camera*> ShadowTextureCameraList;
-		class lightsForShadowTextureLess;
 		virtual void findLightsAffectingFrustum(const Camera* camera);
 		virtual void initShadowVolumeMaterials(void);
 		virtual void ensureShadowTexturesCreated();
@@ -5047,7 +4353,6 @@ namespace Ogre
 		virtual void renderShadowVolumesToStencil(const Light* light, const Camera* cam);
 		virtual void setShadowVolumeStencilState(bool secondpass, bool zfail, bool twosided);
 		typedef std::vector<ShadowCaster*> ShadowCasterList;
-		class ShadowCasterSceneQueryListener;
 		virtual const ShadowCasterList& findShadowCastersForLight(const Light* light, const Camera* camera);
 		virtual void renderBasicQueueGroupObjects(
 		    RenderQueueGroup* pGroup, QueuedRenderableCollection::OrganisationMode om);
@@ -5223,17 +4528,12 @@ namespace Ogre
 		virtual RaySceneQuery* createRayQuery(const Ray& ray, unsigned long mask = 0xFFFFFFFF);
 		virtual IntersectionSceneQuery* createIntersectionQuery(unsigned long mask = 0xFFFFFFFF);
 		virtual void destroyQuery(SceneQuery* query);
-		typedef MapIterator<CameraList> CameraIterator;
-		typedef MapIterator<AnimationList> AnimationIterator;
 		virtual void setShadowTechnique(ShadowTechnique technique);
 		virtual ShadowTechnique getShadowTechnique(void) const;
 		virtual void setShowDebugShadows(bool debug);
 		virtual bool getShowDebugShadows(void) const;
 		virtual void setShadowColour(const ColourValue& colour);
-		typedef MapIterator<MovableObjectMap> MovableObjectIterator;
 	};
-
-	typedef std::vector<RenderSystem*> RenderSystemList;
 
 	class __declspec(dllimport) Root : public Singleton<Root>
 	{
@@ -5241,12 +4541,8 @@ namespace Ogre
 
 	private:
 	public:
-		typedef std::vector<DynLib*> PluginLibList;
-		typedef std::vector<Plugin*> PluginInstanceList;
 
 	protected:
-		typedef std::map<String, MovableObjectFactory*> MovableObjectFactoryMap;
-		typedef std::map<String, RenderQueueInvocationSequence*> RenderQueueInvocationSequenceMap;
 
 		enum FrameEventTimeType
 		{
@@ -5265,7 +4561,6 @@ namespace Ogre
 		bool _fireFrameEnded();
 		static Root& getSingleton(void);
 		static Root* getSingletonPtr(void);
-		typedef ConstMapIterator<MovableObjectFactoryMap> MovableObjectFactoryIterator;
 	};
 
 	class __declspec(dllimport) SubEntity : public Renderable
@@ -5329,8 +4624,6 @@ namespace G3D
 
 	namespace _internal
 	{
-		extern AssertionHook _debugHook;
-		extern AssertionHook _failureHook;
 		bool _handleDebugAssert_(const char* expression, const std::string& message, const char* filename,
 		    int lineNumber, bool& ignoreAlways, bool useGuiPrompt);
 		bool _handleErrorCheck_(const char* expression, const std::string& message, const char* filename,
@@ -5342,17 +4635,11 @@ namespace G3D
 	__inline long int lrint(double flt);
 	__inline long int lrintf(float flt);
 	const double fuzzyEpsilon = 0.00001;
-	typedef signed char int8;
 	typedef unsigned char uint8;
-	typedef short int16;
 	typedef unsigned short uint16;
 	typedef int int32;
 	typedef unsigned int uint32;
-	typedef __int64 int64;
-	typedef unsigned __int64 uint64;
 	typedef unsigned int uint;
-	typedef float float32;
-	typedef double float64;
 	int iAbs(int iValue);
 	int iCeil(double fValue);
 	int iClamp(int val, int low, int hi);
@@ -5921,9 +5208,7 @@ namespace G3D
 		return kProd;
 	}
 
-	typedef double GameTime;
 	typedef double SimTime;
-	typedef double RealTime;
 
 	enum AMPM
 	{
@@ -5946,13 +5231,9 @@ namespace G3D
 
 	SimTime toSeconds(int hour, int minute, double seconds, AMPM ap);
 	SimTime toSeconds(int hour, int minute, AMPM ap);
-	class Vector2int16;
 	class Vector3int16;
-	class Vector4int16;
 	class Color3;
 	class Color3uint8;
-	class Color4;
-	class Color4uint8;
 
 	enum BinaryFormat
 	{
@@ -6547,7 +5828,6 @@ namespace G3D
 		T* m_pointer;
 
 	public:
-		typedef T element_type;
 
 		inline T* pointer() const { return m_pointer; }
 
@@ -6915,7 +6195,6 @@ using namespace Ogre;
 using namespace G3D;
 using RBX::RenderBase::Chunk;
 typedef RBX::RenderBase::Mesh NativeMesh;
-typedef RBX::RenderBase::MaterialBase NativeMaterial;
 typedef RBX::RenderNew::Material::Level NativeLevel;
 
 static __forceinline SubMesh* nativeSubMesh(NativeMesh::Level* level)

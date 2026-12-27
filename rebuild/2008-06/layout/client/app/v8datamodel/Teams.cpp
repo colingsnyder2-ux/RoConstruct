@@ -168,7 +168,7 @@ namespace RBX
 	}
 }
 
-// 00408ce0 ?create@Creator@?$FactoryProduct@VDebugSettings@RBX@@VItem@GlobalSettings@2@$1?sDebugSettings@2@3QBDB@RBX@@UBE?AV?$share: explicit template instantiation
+// 00408ce0
 
 template void RBX::Name::callDoDeclare<RBX::sTeams>();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::DebugSettings, RBX::GlobalSettings::Item,

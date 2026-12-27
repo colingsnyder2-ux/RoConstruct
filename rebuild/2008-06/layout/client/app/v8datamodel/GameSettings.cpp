@@ -60,9 +60,8 @@ namespace RBX
 		setName("Game Options");
 	}
 
-// 0044d560 ?create@Creator@?$FactoryProduct@VGameSettings@RBX@@VItem@GlobalSettings@2@$1?sGameSettings@2@3QBDB@RBX@@UBE?AV?$shared_: explicit template instantiation
+// 0044d560
 
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
 	{
@@ -70,8 +69,7 @@ namespace RBX
 	}
 }
 
-// INFERRED: layout of the BoundProp object as seen by the atexit destructor:
-// vtable at +0x00, a heap-owned pointer at +0x18.
+// INFERRED: layout of the BoundProp object as seen by the atexit destructor: vtable at +0x00, a heap-owned pointer at +0x18.
 struct BoundPropLayout
 {
 	void* vtable;
@@ -102,24 +100,7 @@ extern "C" void __cdecl fn_007fe600(void)
 // explicit instantiation produces this function.
 // The headers were not visible, so this was not compiled or checked against the bytes.
 
-extern "C" char g_00838578[]; // INFERRED: unnamed global at 0x00838578 in the original
-extern "C" char g_00838588[]; // INFERRED: unnamed global at 0x00838588 in the original
-extern "C" char g_00838598[]; // INFERRED: unnamed global at 0x00838598 in the original
-extern "C" char g_008385a8[]; // INFERRED: unnamed global at 0x008385a8 in the original
-extern "C" char g_008385b8[]; // INFERRED: unnamed global at 0x008385b8 in the original
-extern "C" char g_008385c8[]; // INFERRED: unnamed global at 0x008385c8 in the original
-extern "C" char g_008385d8[]; // INFERRED: unnamed global at 0x008385d8 in the original
-extern "C" char g_008385e0[]; // INFERRED: unnamed global at 0x008385e0 in the original
-extern "C" char g_008385e8[]; // INFERRED: unnamed global at 0x008385e8 in the original
-extern "C" char g_008385f4[]; // INFERRED: unnamed global at 0x008385f4 in the original
 // INFERRED: object is a multi-vtable class (vtables at 0x00,0x10,0x14,0x20,0x24,0x44,0x64,0x84,0xa4,0xc4); this is a destructor-style vtable reset followed by a tail call to the base-class routine.
-
-struct Local_005bf1f0
-{
-	unsigned long data[0x31];
-};
-
-extern "C" unsigned long g_0096dd10;
 
 template RBX::GameSettings& RBX::GlobalSettingsItem<RBX::GameSettings, RBX::sGameSettings>::singleton();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::GameSettings, RBX::GlobalSettings::Item,

@@ -1,9 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
-
-
-
-
 #line 1 ".\\G3Dcpp\\Quat.cpp"
 /**
   @file Quat.cpp
@@ -149,9 +145,6 @@ Quat Quat::slerp(
 	// From: Game Physics -- David Eberly pg 538-540
 	// Modified to include lerp for small angles, which
 	// is a common practice.
-
-	// See also:
-	// http://number-none.com/product/Understanding%20Slerp,%20Then%20Not%20Using%20It/index.html
 
 	const Quat& quat0 = *this;
 	Quat quat1 = _quat1;

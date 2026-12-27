@@ -580,11 +580,6 @@ extern "C" void fn_007fced0(void)
 	g_00974750 = g_0080b730;
 }
 
-// INFERRED: global property descriptor at 0x0096d464 (MaxShadingQuality); the type is abstract, so it is declared as raw storage and cast.
-extern "C" char g_prop_0096d464[];
-// INFERRED: float constant at 0x008163a4, upper clamp bound.
-extern const float kShadingQualityUpper;
-
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::DebugSettings::ErrorReporting>;
 template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Debugable::AssertAction>;
 template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::DebugSettings::ErrorReporting> >;

@@ -8,19 +8,9 @@ extern "C" int* fn_0054c630(int node);
 
 // INFERRED: 8-byte value returned via out pointer (arg1); arg2 unused. Callee is SortedVertex ctor (reset of *this).
 
-// Derived std::logic_error-style exception ctor: base ctor, then store derived vtable.
-struct LogicErrorDerived;
-
 // std::logic_error::logic_error(const std::string&), __thiscall, 1 stack arg
 
-// INFERRED: vtable of the derived exception class (unknown global, address-named)
-extern "C" char g_0080b128[];
-
-// INFERRED: no class header was provided, so a minimal local declaration of
-// Wml::ConvexHull2<float>::SortedVertex stands in for it. The real layout is
-// unknown. The callee at 0x5446d0 carries the same mangled name as the target
-// in the disassembly comment; it is probably a member sub-object constructor
-// (for example Vector2<float>), so it is declared as a plain extern "C" helper.
+// INFERRED: no class header was provided, so a minimal local declaration of Wml::ConvexHull2<float>::SortedVertex stands in for it. The real layout is unknown.
 
 namespace Wml
 {
@@ -31,15 +21,6 @@ namespace Wml
 	class ConvexHull2<float>
 	{
 	public:
-		class SortedVertex
-		{
-		public:
-			SortedVertex();
-
-			// INFERRED: member layout
-			float m_fPoint[2];
-			int m_iIndex;
-		};
 	};
 }
 
@@ -65,8 +46,7 @@ namespace Wml
 		public:
 			Triangle() : m_iV0(0), m_iV1(0), m_iV2(0) {}
 
-			// INFERRED: destructor is out-of-line in the original (the deleting
-			// destructor calls it; the linker folded it with RbxSubMesh::~RbxSubMesh).
+			// INFERRED: destructor is out-of-line in the original (the deleting destructor calls it; the linker folded it with RbxSubMesh::~RbxSubMesh).
 			virtual ~Triangle();
 			int m_iV0, m_iV1, m_iV2;
 		};
@@ -77,8 +57,5 @@ namespace Wml
 	{
 	}
 
-	// Explicit instantiation forces emission of the vtable and the
-	// scalar deleting destructor for ConvexHull3<float>::Triangle.
-	template class ConvexHull3<float>;
 	template class ConvexHull3<float>::Triangle;
 }

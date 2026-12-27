@@ -7,11 +7,6 @@
 #include "v8tree/Service.h"
 #include "CRobloxReportSubViews.h"
 
-namespace RBX
-{
-	class RunService;
-}
-
 IMPLEMENT_DYNAMIC(CRobloxReportView, CXTPReportView)
 
 // Entry order from the AFX_MSGMAP_ENTRY table at 008187b8 (base 006c6890 CXTPReportView::GetThisMessageMap).
@@ -146,11 +141,6 @@ void CRobloxReportView::logRecords(CXTPReportRecords* records, CString indent)
 		}
 	}
 }
-
-template class std::_Container_base_aux_alloc_real<std::allocator<
-    RBX::MarshaledListener<RBX::Instance, RBX::ChildAdded, RBX::Instance, RBX::ChildAdded>::EventData*> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<
-    RBX::MarshaledListener<RBX::Instance, RBX::ChildRemoved, RBX::Instance, RBX::ChildRemoved>::EventData*> >;
 
 void CRobloxReportView::onMarshaledEvent(const RBX::Instance*, RBX::ChildRemoved event)
 {
@@ -307,6 +297,3 @@ void CRobloxReportPaneView::update(boost::shared_ptr<RBX::DataModel> current, bo
 {
 	setDataModel(current);
 }
-
-template class RBX::Listener<RBX::Instance, RBX::ChildAdded>;
-template class RBX::Listener<RBX::Instance, RBX::ChildRemoved>;

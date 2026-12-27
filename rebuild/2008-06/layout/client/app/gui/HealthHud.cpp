@@ -46,21 +46,5 @@ namespace RBX
 	}
 }
 
-// INFERRED: the real class names are unknown. These local stand-ins give a
-// polymorphic base (RTTI descriptor 0x92907c) and a derived type
-// (descriptor 0x92e15c). The parent pointer is at offset 0x104.
-struct InstanceBase
-{
-	virtual ~InstanceBase() {}
-
-	char pad[0x100];
-	InstanceBase* parent; // +0x104
-};
-
-struct TargetType : public InstanceBase
-{
-	virtual void anchor() {}
-};
-
 // thiscall helper at 0x452b40, declared per the fixed convention.
 // INFERRED: the return type is a pointer-sized value.

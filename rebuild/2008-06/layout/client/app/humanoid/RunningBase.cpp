@@ -24,8 +24,6 @@ namespace RBX
 			return desiredYRotation;
 		}
 	}
-
-	class Body;
 }
 
 #define NATIVE_HUMANOID_UNIT_CONNECTOR

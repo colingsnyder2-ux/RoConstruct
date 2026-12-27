@@ -571,22 +571,7 @@ extern "C" Local_005d81d0_AutoPtr* fn_005d81d0(
 	return out->set(new Local_005d81d0_GetSetImpl(get, set));
 }
 
-namespace Ogre
-{
-	class Light;
-
-	class Node
-	{
-	public:
-		virtual const std::vector<Light*>& getLights() const;
-	};
-
-	// INFERRED: This is a thunk/import that jumps to the actual implementation
-	// The disassembly shows jmp dword ptr [0x80414c] which is an import table entry
-	extern "C" const std::vector<Light*>&(__thiscall* g_0080414c)(const Node*);
-
-	// removed: Node::getLights comes from the rgmain.dll import.
-}
+// removed: Node::getLights comes from the rgmain.dll import.
 
 namespace RBX
 {
@@ -607,13 +592,7 @@ namespace RBX
 namespace Ogre
 {
 	class Renderable;
-}
 
-// INFERRED: stands in for the rgmain.dll export. A one-argument __fastcall passes `this` in ecx, as __thiscall does.
-extern "C" __declspec(dllimport) unsigned short __fastcall rgmain_getNumWorldTransforms(const Ogre::Renderable* self);
-
-namespace Ogre
-{
 	class Renderable
 	{
 	public:
@@ -633,17 +612,7 @@ namespace RBX
 		PartInstance* part = getTorso();
 		return part ? part->getPrimitive() : 0;
 	}
-}
 
-// INFERRED: owner class is unknown; only the Instance* at offset 0x104 matters.
-struct Fn5d7a90Owner
-{
-	char pad[0x104];
-	RBX::Instance* instance;
-};
-
-namespace RBX
-{
 	G3D::Vector3 Humanoid::getIntendedMovementVector(bool setWalkMode)
 	{
 		G3D::Vector3 result = G3D::Vector3::zero();
@@ -688,15 +657,9 @@ namespace RBX
 	{
 		return getHeadFromCharacter(Network::Players::findLocalCharacter(context));
 	}
-}
 
 // 00644420
 
-template std::set<RBX::Primitive*, std::less<RBX::Primitive*>, std::allocator<RBX::Primitive*> >::set(
-    std::vector<RBX::Primitive*>::iterator, std::vector<RBX::Primitive*>::iterator);
-
-namespace RBX
-{
 	// Template members the shared headers only declare (same definitions as Seat.cpp / NetworkPlayer.cpp).
 
 	// Declared (not defined) in reflection/reflection.h (same definition as NetworkPlayers.cpp).
@@ -792,14 +755,7 @@ namespace RBX
 		    {11, 2, 13, 13, 10, 13, 0, 13, 13, 6, 9, 9, 13, 13, 13, 13, 13, 10},
 		    {11, 2, 13, 13, 13, 6, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 13, 11}};
 	}
-}
 
-template G3D::Vector3 RBX::Reflection::PropDescriptor<RBX::Humanoid,
-    G3D::Vector3>::GetSetImpl<G3D::Vector3 const& (RBX::Humanoid::*)(void) const,
-    void (RBX::Humanoid::*)(G3D::Vector3 const&)>::getValue(RBX::Reflection::DescribedBase const*) const;
-
-namespace RBX
-{
 	float (Humanoid::* const forceGetMaxHealth)() const = &Humanoid::getMaxHealth;
 
 	Reflection::PropDescriptor<Humanoid, float>* forcePropDescriptorCtor()

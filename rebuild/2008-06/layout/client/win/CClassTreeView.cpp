@@ -151,14 +151,6 @@ void CClassTreeView::addClass(const RBX::Reflection::ClassDescriptor* descriptor
 	    boost::bind(&CClassTreeView::addClass, this, _1));
 }
 
-template class boost::_bi::value<CClassTreeView*>;
-template class std::_Vector_const_iterator<RBX::Reflection::EnumDescriptor const*,
-    std::allocator<RBX::Reflection::EnumDescriptor const*> >;
-template class std::_Vector_iterator<RBX::Reflection::EnumDescriptor const*,
-    std::allocator<RBX::Reflection::EnumDescriptor const*> >;
-template class std::vector<RBX::Reflection::EnumDescriptor const*,
-    std::allocator<RBX::Reflection::EnumDescriptor const*> >;
-
 IMPLEMENT_DYNCREATE(CMemberTreeView, CXTTreeView)
 
 BEGIN_MESSAGE_MAP(CMemberTreeView, CXTTreeView)
@@ -314,8 +306,6 @@ void CMemberTreeView::showClass(const RBX::Reflection::ClassDescriptor* descript
 	sort.lpfnCompare = CClassTreeView::compareItems;
 	GetTreeCtrl().SortChildrenCB(&sort);
 }
-
-template class boost::_bi::value<CMemberTreeView*>;
 
 CClassImages::CClassImages()
 {

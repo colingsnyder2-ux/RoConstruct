@@ -2103,9 +2103,6 @@ template class boost::shared_ptr<boost::mutex>;
 template class boost::shared_ptr<boost::signals::connection>;
 template class std::_Vector_const_iterator<boost::any, std::allocator<boost::any> >;
 
-struct TreeSelf;
-struct TreeOut;
-
 // INFERRED: types opaque; names from callee conventions in the disassembly.
 
 // INFERRED: the call site pushes one argument and cleans it with "add esp, 4",

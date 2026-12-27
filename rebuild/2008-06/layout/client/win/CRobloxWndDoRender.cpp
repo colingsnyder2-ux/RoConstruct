@@ -39,8 +39,7 @@ public:
 
 namespace
 {
-	// INFERRED: slot_b0 vtable (same shape as AutoRecover_0045bc80's RunRenderer_b0): +4 takes the VisualEngine,
-	// +0x1c returns an object whose G3D::Stopwatch sits at +0x108.
+	// INFERRED: slot_b0 vtable (same shape as AutoRecover_0045bc80's RunRenderer_b0): +4 takes the VisualEngine, +0x1c returns an object whose G3D::Stopwatch sits at +0x108.
 	struct RenderStats_b0
 	{
 		virtual void v0();
@@ -120,10 +119,6 @@ void CRobloxWnd::doRender(int)
 
 // INFERRED: the global CRITICAL_SECTION at 0096df6c (static init/term 007ef980 / 007faf20) that AdjustThrottle 0045ba60
 extern ATL::CCriticalSection throttleCriticalSection;
-
-namespace RBX
-{
-} // 0096de64 (INFERRED name, pbb-surface-profile/RenderLib/ViewBase2008.h)
 
 void CRobloxWnd::applyPendingThrottle()
 {

@@ -146,20 +146,6 @@ namespace RBX
 
 // INFERRED: allocator (called with 0x120) reached through a fixed-name extern.
 
-	// INFERRED: Joints2008.h redefines RBX::Joint, so it is not included. GlueJoint is declared
-	// locally with its real constructor symbol (??0GlueJoint@RBX@@QAE@XZ, 00646b60), left external.
-	// The constructor is a real C++ function that may throw, so `new GlueJoint()` gets the
-	// state -1 -> 0 -> -1 EH frame seen in the original.
-	class GlueJoint
-	{
-	public:
-		GlueJoint();
-
-		static void* operator new(size_t) { return ::operator new(0x120); }
-
-		static void operator delete(void*) {}
-	};
-
 	// 005e49a0: vendor JointInstance.cpp default constructor.
 	// INFERRED: base ctor (005e4010) is DescribedCreatable<Glue, JointInstance, sGlue>(Joint*).
 }
@@ -330,16 +316,11 @@ namespace RBX
 		::timeStamp(stream, true);
 		stream << "End Log\n";
 	}
-}
 
 // 005df140
 
-struct Matrix3;
+// 0040d210
 
-// 0040d210 ??$create@VClasses@Metadata@Reflection@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VClasses@Metadata@Reflec: explicit template instantiation
-
-namespace RBX
-{
 	// Template base follows the JointInstance.h declaration (binary RTTI binds DescribedCreatable<Snap, JointInstance, sSnap>).
 	Weld::Weld(Joint* joint) : DescribedCreatable<Weld, JointInstance, sWeld>(joint)
 	{
@@ -375,7 +356,6 @@ namespace RBX
 		setName(sSnap);
 	}
 
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	boost::shared_ptr<Object> FactoryProduct<Class, DerivedClass, ClassName>::Creator::create() const
 	{
@@ -386,22 +366,14 @@ namespace RBX
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Glue, RBX::JointInstance,
     RBX::sGlue>::Creator::create() const;
 
-// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Weld, RBX::JointInstance,
     RBX::sWeld>::Creator::create() const;
-
-// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Motor, RBX::JointInstance,
     RBX::sMotor>::Creator::create() const;
 
-// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateV, RBX::JointInstance,
     RBX::sRotateV>::Creator::create() const;
-
-// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateP, RBX::JointInstance,
     RBX::sRotateP>::Creator::create() const;

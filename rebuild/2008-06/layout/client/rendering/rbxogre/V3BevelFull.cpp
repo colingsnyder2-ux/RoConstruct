@@ -17,7 +17,6 @@ static inline G3D::Vector3 faceHalf(const G3D::Vector3& size,float inset){
 template<RBX::NormalId id>
 void recoveredMeshFace(const G3D::Vector3& size,float inset,RBX::View::RenderSurfaceTypes surfacesT,float color,
 	G3D::ReferenceCountedPointer<RBX::Render::Mesh::Level>& level,unsigned* corners) {
-	using namespace G3D;
 	unsigned surfaces=surfacesT.data;
 	unsigned surface=(surfaces>>(3*id))&7;
 	Vector3 half=faceHalf<id>(size,inset);
@@ -176,27 +175,7 @@ public:
 typedef char LevelSizeProof[sizeof(Level2008)==0x28?1:-1];
 typedef RBX::View::RenderSurfaceTypes RenderSurfaceTypes;
 extern Array<Vector3> meshPositions;
-extern Array<Vector3> meshNormals;
 extern Array<Vector2> meshTextures;
-static __forceinline void atlasFace(unsigned* corners,const Vector4* rectangles,const unsigned* atlasIndices,const unsigned* flagArray,int side,float margin) {
-	const Vector4& rectangle=rectangles[atlasIndices[side]];
-	const unsigned& flags=flagArray[side];
-	Vector2 border(rectangle.z*6.0f,rectangle.w*6.0f);
-	border*=margin;
-	Vector2 a,b,c,d;
-	a=Vector2(rectangle.x+border.x,rectangle.y+border.y);
-	b=Vector2(rectangle.x+rectangle.z-border.x,rectangle.y+border.y);
-	c=Vector2(rectangle.x+rectangle.z-border.x,rectangle.y+rectangle.w-border.y);
-	d=Vector2(rectangle.x+border.x,rectangle.y+rectangle.w-border.y);
-	if(flags&1) {std::swap(a,b);std::swap(c,d);}
-	if(flags&2) {std::swap(a,d);std::swap(b,c);}
-	if(flags&4) {Vector2 t=a;a=b;b=c;c=d;d=t;}
-	unsigned i0=corners[0],i1=corners[1],i2=corners[2],i3=corners[3];
-	meshTextures[i0]=a;
-	meshTextures[i1]=b;
-	meshTextures[i2]=c;
-	meshTextures[i3]=d;
-}
 #define ATLAS(C,S) { Vector2 border,a,b,c,d; \
     border=Vector2(rectangles[atlasIndices[S]].z*6.0f,rectangles[atlasIndices[S]].w*6.0f); \
     border*=margin; \

@@ -262,25 +262,6 @@ extern "C" fn_004ea860_Self* __fastcall fn_004ea860(fn_004ea860_Self* self, int 
 
 // 004ea540: boost machinery instantiated for the functor whose typeid the binary names here
 
-typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::ViewNew::PartChunk>,
-    boost::_bi::list1<boost::_bi::value<RBX::ViewNew::PartChunk*> > >
-    F;
-
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance, enum RBX::Part::PartType>::EnumPropDescriptor(
-    char const*, char const*, RBX::Part::PartType (RBX::PartInstance::*)() const,
-    void (RBX::PartInstance::*)(RBX::Part::PartType), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance, enum RBX::Part::PartType>::EnumPropDescriptor(
-    char const*, char const*, RBX::Part::PartType (RBX::PartInstance::*)() const,
-    void (RBX::PartInstance::*)(RBX::Part::PartType const&), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance, enum RBX::Part::PartType>::EnumPropDescriptor(
-    char const*, char const*, RBX::Part::PartType (RBX::PartInstance::*)(),
-    void (RBX::PartInstance::*)(RBX::Part::PartType), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance, enum RBX::Part::PartType>::EnumPropDescriptor(
-    char const*, char const*, RBX::Part::PartType (RBX::PartInstance::*)(),
-    void (RBX::PartInstance::*)(RBX::Part::PartType const&), RBX::Reflection::PropertyDescriptor::Functionality);
-
-template class RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance, enum RBX::Part::PartType>;
-
 namespace RBX
 {
 	namespace ViewNew
@@ -370,19 +351,7 @@ namespace RBX
 			else if (*descriptor == RBX::Texture::prop_StudsPerTileU || *descriptor == RBX::Texture::prop_StudsPerTileV)
 				invalidateMesh();
 		}
-	}
-}
 
-template class RBX::Listener<RBX::PartInstance, RBX::CanAggregateChanged>;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::PartInstance, RBX::CanAggregateChanged>*,
-    std::allocator<RBX::Listener<RBX::PartInstance, RBX::CanAggregateChanged>*> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::PartInstance, RBX::CanAggregateChanged>*,
-    std::allocator<RBX::Listener<RBX::PartInstance, RBX::CanAggregateChanged>*> >;
-
-namespace RBX
-{
-	namespace ViewNew
-	{
 		Part::Part(const boost::shared_ptr<PartInstance>& partInstance, ViewBase* view)
 		    : PartChunk(0.0f, partInstance, view)
 		{
@@ -410,8 +379,7 @@ namespace RBX
 namespace RBX
 {
 	// 004e7ed0 (instance for boost::bind(&PartChunk::onChildAdded, this, _1), called by the PartChunk ctor 004eaae0).
-	// INFERRED: body of the template the profile v8tree/Instance.h only declares; the shape follows that header's
-	// visitDescendents (read the copy-on-write children, end before begin) without the recursion.
+	// INFERRED: body of the template the profile v8tree/Instance.h only declares; the shape follows that header's visitDescendents (read the copy-on-write children, end before begin) without the recursion.
 	template<class Function>
 	void Instance::visitChildren(Function function) const
 	{
@@ -601,17 +569,6 @@ namespace RBX
 
 // unit). This conversion copy is kept out of the build and reported for retirement; the Ogre include path above
 // (as ViewNewPartChunk.cpp uses) fixes the C1083 OgreMaterial.h failure of RenderLib/Material2008.h.
-#if defined(PARTCHUNK_CONVERSION_COPY_ENABLED)
-// 004e6b50
-
-G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh> RBX::ViewNew::PartChunk::getMesh()
-{
-	if (mesh.isNull())
-		updateMesh();
-
-	return mesh;
-}
-#endif
 
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX

@@ -316,7 +316,7 @@ namespace RBX
 	}
 }
 
-// 0055a190: explicit instantiation of the class the body at 0055a190 stores the vftable of (RTTI identity)
+// 0055a190
 
 template class std::_Vector_const_iterator<RBX::ISelectionBase*, std::allocator<RBX::ISelectionBase*> >;
 template class std::_Vector_iterator<RBX::ISelectionBase*, std::allocator<RBX::ISelectionBase*> >;

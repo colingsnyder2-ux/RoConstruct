@@ -40,11 +40,6 @@ namespace RBX
 		return iWorldInv * angMomentum;
 	}
 
-	static inline G3D::Vector3 reciprocal(const G3D::Vector3& v)
-	{
-		return G3D::Vector3(1.0f / v.x, 1.0f / v.y, 1.0f / v.z);
-	}
-
 	SimBody::SimBody(Body* _body)
 	    : body(_body),
 	      dt(0.0f),

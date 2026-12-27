@@ -113,15 +113,3 @@ void showSettingsDialog(CWnd* parent)
 		}
 	}
 }
-
-extern "C" char g_008147a4[]; // INFERRED: unnamed global at 0x008147a4 in the original
-extern "C" char g_008147ac[]; // INFERRED: unnamed global at 0x008147ac in the original
-extern "C" char g_0081480c[]; // INFERRED: unnamed global at 0x0081480c in the original
-
-struct Local_0043d560
-{
-	void* vtbl;
-	char pad[0x300]; // INFERRED: size covers offsets touched (0x20, 0x118)
-};
-
-// INFERRED: 00467380 belongs to DxUserInput, not CSettingsDialog: its caller is

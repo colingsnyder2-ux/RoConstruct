@@ -142,11 +142,6 @@ void TextureItem::browse()
 	}
 }
 
-template RBX::ContentId boost::any_cast<RBX::ContentId>(boost::any&);
-
-template std::string RBX::Reflection::Value::cast<std::string>();
-template RBX::ContentId RBX::Reflection::Value::cast<RBX::ContentId>();
-
 // Set by MainLogManager construction and cleared during its destruction.
 MainLogManager* mainLogManager = 0;
 

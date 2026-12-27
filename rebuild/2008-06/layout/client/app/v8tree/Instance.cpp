@@ -20,9 +20,6 @@
 #include "script/Script.h"
 #include "v8datamodel/Camera.h"
 
-#ifdef DEFINE_PENDING
-#include "v8datamodel/MergeBinder2008.h" // IReferenceBinder (announceID slot 0)
-#endif
 #include "util/Object.inl"
 #include "v8tree/Service.inl"
 #include "reflection/signal.inl"
@@ -111,77 +108,6 @@ namespace RBX
 	{
 		return children.read();
 	}
-
-#ifdef DEFINE_PENDING
-	void Instance::readProperties(const XmlElement* container, IReferenceBinder& binder)
-	{
-		for (const XmlElement* i = container->firstChild(); i != NULL; i = i->nextSibling())
-			readProperty(i, binder);
-	}
-
-	void Instance::readChild(const XmlElement* childElement, IReferenceBinder& binder)
-	{
-		const Name* className = NULL;
-		const XmlAttribute* classAttrib = childElement->findAttribute(tag_class);
-		if (classAttrib)
-		{
-			if (classAttrib->getValue(className))
-			{
-				boost::shared_ptr<Instance> childInstance = createChild(*className);
-				if (childInstance)
-				{
-					childInstance->read(childElement, binder);
-					if (childInstance)
-						childInstance->setParent(this);
-				}
-				else
-				{
-					const XmlAttribute* nameRef = childElement->findAttribute(name_referent);
-					if (nameRef)
-						binder.announceID(nameRef, NULL);
-				}
-			}
-		}
-	}
-
-	void Instance::read(const XmlElement* element, IReferenceBinder& binder)
-	{
-		const XmlAttribute* nameRef = element->findAttribute(name_referent);
-		if (nameRef)
-			binder.announceID(nameRef, this);
-		if (element->getTag() == tag_Item)
-		{
-			const XmlElement* properties = element->findFirstChildByTag(tag_Properties);
-			if (properties)
-				readProperties(properties, binder);
-			readChildren(element, binder);
-		}
-		else
-			readProperty(element, binder);
-	}
-
-	Instance* Instance::findFirstChildByNameRecursive(const std::string& findName) const
-	{
-		Instance* foundChild = findFirstChildByName(findName);
-		if (foundChild)
-			return foundChild;
-		if (!children)
-			return NULL;
-		const std::vector<boost::shared_ptr<Instance> >& c = *children;
-		for (size_t i = 0; i < c.size(); i++)
-		{
-			Instance* child = c[i]->findFirstChildByNameRecursive(findName);
-			if (child)
-				return child;
-		}
-		return NULL;
-	}
-
-	boost::shared_ptr<Instance> Instance::findFirstChildByName2(std::string findName, bool recursive)
-	{
-		return shared_from(recursive ? findFirstChildByNameRecursive(findName) : findFirstChildByName(findName));
-	}
-#endif
 }
 
 bool RBX::Instance::isDescendentOf(RBX::Instance const* node) const
@@ -558,23 +484,9 @@ template RBX::Reflection::SignalDesc<RBX::Instance,
 
 // INFERRED: the caller pushes four stack args and pops 0x10 afterwards, so the callee is plain cdecl.
 
-// INFERRED: unknown global at 0x94b840 (likely a vtable); its address is stored into *b.
-extern "C" char g_0094b840[];
-
 // INFERRED: the supplied __fastcall declaration for fn_005a0a90 does not fit the
 // disassembly. The caller pushes 4 stack arguments and pops them itself
 // (add esp, 0x10) without setting ecx, so this is declared as plain __cdecl.
-
-// INFERRED: the value stored at [b] is a vtable-like data address in the original exe.
-extern "C" int g_0094b8c8[];
-
-struct Flag
-{
-	bool value;
-};
-
-// INFERRED: unknown global whose address is stored into *destination (vtable/type-info like object).
-extern "C" char g_0094b940[];
 
 // INFERRED: the call site pushes four stack args and the caller cleans up
 // (add esp, 0x10 with no ecx setup), so this is declared __cdecl even though
@@ -584,28 +496,10 @@ extern "C" char g_0094b940[];
 // (add esp,0x10), with no ecx setup, so the callee is declared cdecl here,
 // as in the verified analog, rather than as the fastcall helper form.
 
-// INFERRED: the value stored at 0x94ba80 is the address of an unknown global
-// (probably a vtable), so it is declared as an extern symbol.
-extern "C" char g_0094ba80[];
-
 // INFERRED: fn_006a0920 is operator new(size_t); the disassembly pushes only the size.
 // INFERRED: fn_0062a360 is the out-of-line holder(const ValueType&) constructor (thiscall).
 // The constructor is declared as a real thiscall member and aliased to fn_0062a360 at link
 // time so no edx dummy load is emitted (original only sets ecx).
-
-extern "C" int __fastcall fn_0062a360(void* self, int unusedEdx, int a1);
-
-struct FuncHolder
-{
-	// INFERRED: opaque layout; vptr at 0, boost::function (0x20 bytes) at 8, total 0x28
-	char raw[0x28];
-
-	static void* operator new(unsigned size) { return ::operator new(size); }
-
-	static void operator delete(void* p) { ::operator delete(p); }
-
-	FuncHolder(const void* value); // INFERRED: == fn_0062a360 (thiscall, 1 stack arg)
-};
 
 #pragma comment(linker, "/alternatename:??0FuncHolder@@QAE@PBX@Z=@fn_0062a360@12")
 
@@ -651,34 +545,6 @@ RBX::Reflection::PropDescriptor<class RBX::Instance,
         class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char> > (
             __thiscall RBX::Instance::*)(void) const,
         int);
-
-// INFERRED: 0x14-byte refcount-style control block; vtable at 0x819868, two counts at +4/+8, payload at +0xc.
-struct CtrlBlock
-{
-	virtual ~CtrlBlock() {}
-
-	int uses;
-	int weak;
-	void* ptr;
-	int pad; // INFERRED: size 0x14 requires it
-};
-
-struct Holder
-{
-	CtrlBlock* block;
-};
-
-struct FakeBoundProp
-{
-	void* vtable; // 0x973d54
-	char pad[0x14];
-	void* heapMember; // 0x973d6c
-};
-
-// INFERRED: layout of the static BoundProp<TextureId,1> object
-extern FakeBoundProp g_00973d54;
-// INFERRED: base vtable address 0x80b730
-extern char g_0080b730[];
 
 // INFERRED: the header path "script/Script.h" is a guess.
 // The previous attempt used an explicit instantiation of the member template

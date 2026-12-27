@@ -288,14 +288,6 @@ namespace
 			return v;
 		}
 	};
-
-	struct AABB
-	{
-		Vector3 lo;
-		Vector3 hi;
-
-		AABB(const Vector3& l, const Vector3& h) : lo(l), hi(h) {}
-	};
 }
 
 #pragma float_control(pop)

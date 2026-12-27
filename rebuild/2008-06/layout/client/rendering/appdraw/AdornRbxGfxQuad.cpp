@@ -441,8 +441,6 @@ namespace Ogre
 
 namespace Ogre
 {
-	class VisualEngine;
-
 	class RbxSubEntity : public SubEntity, public ShadowCaster
 	{
 	public:
@@ -503,8 +501,6 @@ namespace RBX
 		void* renderContext() { return (char*)this + 0x18; }
 	};
 
-	extern Ogre::SharedPtr<Ogre::RbxFont> nativeAdornFont;
-	extern int nativeAdornCount;
 	std::string nativeResolveFile(const char*);
 
 	class AdornRbxGfx : public Adorn

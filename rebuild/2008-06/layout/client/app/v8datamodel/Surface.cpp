@@ -154,26 +154,6 @@ namespace RBX
 			partInstance->raisePropertyChanged(partInstance->getSurfaces().getParamB(surfId));
 		}
 	}
-}
-
-// INFERRED: semaphore-guarded object; handle at +0, counter at +0x10
-struct SemaphoreGuard
-{
-	HANDLE handle;
-	int pad[3];
-	int count;
-};
-
-// INFERRED: Terekhov-style condition variable layout (boost::thread condition_impl), from field use.
-struct CondImpl
-{
-	HANDLE queue; // +0
-	HANDLE gate;  // +4
-	HANDLE mutex; // +8
-	int blocked;  // +0xc
-	int gone;     // +0x10
-	int unblock;  // +0x14
-};
 
 // 2008-06 native file-cache freshness helper. 005ef7a0 (146 B): __cdecl,
 // two const std::string& arguments; _stat64i32 (0x802770) on the first path (returns false when it fails), _stat on the
@@ -183,8 +163,6 @@ struct CondImpl
 // ViewNew::Part::getMaterial 004eb56c / 004eb71e), which calls it with (cachedPath, sourcePath).
 // INFERRED: the function name; the binary records none and no 2007 analog exists (has no _stat / _unlink use).
 
-namespace RBX
-{
 	// 005ef7a0
 	bool isCachedFileCurrent(const std::string& cachedFile, const std::string& sourceFile)
 	{

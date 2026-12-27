@@ -192,18 +192,6 @@ namespace RBX
 
 typedef RBX::Network::Client NetworkClient;
 
-template RBX::Reflection::SignalDesc<NetworkClient, void(std::string, boost::shared_ptr<RBX::Instance>)>::SignalDesc(
-    const char*, const char*, const char*);
-template RBX::Reflection::BoundFuncDesc<NetworkClient, void(std::string, int, int, int), 4>::BoundFuncDesc(
-    void (NetworkClient::*)(std::string, int, int, int), const char*, const char*, const char*, const char*, int,
-    const char*, int, RBX::Reflection::FunctionDescriptor::Security);
-template void RBX::Reflection::BoundFuncDesc<NetworkClient, void(std::string, int, int, int), 4>::execute(
-    RBX::Reflection::DescribedBase*, RBX::Reflection::FunctionDescriptor::Arguments&) const;
-template RBX::Reflection::BoundFuncDesc<NetworkClient, void(int), 1>::BoundFuncDesc(
-    void (NetworkClient::*)(int), const char*, const char*, int, RBX::Reflection::FunctionDescriptor::Security);
-template void RBX::Reflection::BoundFuncDesc<NetworkClient, void(int), 1>::execute(
-    RBX::Reflection::DescribedBase*, RBX::Reflection::FunctionDescriptor::Arguments&) const;
-
 // (strings at 008231f0..00823218); defaults 0 for clientPort and 30 for threadSleepTime, security AnyCaller.
 static RBX::Reflection::BoundFuncDesc<NetworkClient, void(std::string, int, int, int), 4> f_connect(
     &NetworkClient::connect, "Connect", "server", "serverPort", "clientPort", 0, "threadSleepTime", 30,
@@ -218,8 +206,7 @@ namespace RBX
 		{
 			if (server != "localhost" && server.find_first_of("192.168", 0, 7) != 0)
 			{
-				// INFERRED: the 2008 Security::Permissions value 4 (pushed as the permission argument of
-				// requirePermission 00489810); the available SecurityContext.h only names None and Administrator.
+				// INFERRED: the 2008 Security::Permissions value 4 (pushed as the permission argument of requirePermission 00489810); the available SecurityContext.h only names None and Administrator.
 				Security::Context::current().requirePermission(
 				    (Security::Permissions)4, " connect to an extranet game");
 			}
@@ -237,8 +224,6 @@ namespace RBX
 		}
 	}
 }
-
-template RBX::Reflection::SignalDesc<NetworkClient, void(std::string)>::SignalDesc(const char*, const char*);
 
 class XmlElement;
 
@@ -316,8 +301,6 @@ namespace RBX
 		serviceArray[index] = item;
 		return service;
 	}
-
-	template Network::Players* ServiceProvider::find<Network::Players>() const;
 
 	namespace Network
 	{

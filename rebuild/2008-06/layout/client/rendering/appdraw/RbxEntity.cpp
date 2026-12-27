@@ -18,8 +18,7 @@ namespace Ogre
 #include <OgreCamera.h>
 #include <OgreTechnique.h>
 
-// INFERRED names; initial values and references match original shadow settings.
-// Original runtime writers still require integration.
+// INFERRED names; initial values and references match original shadow settings. Original runtime writers still require integration.
 bool nativeShadowThrottle = true; // 00962f64
 int nativeShadowMode = 2;         // 00962f68
 float nativeLodLowMs = 50.0f;     // 00962f6c

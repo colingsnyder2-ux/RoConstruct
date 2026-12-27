@@ -45,10 +45,6 @@ namespace RBX
 	}
 }
 
-// Network::Client / Network::Server come from the native 2008
-// headers Network/Client2008.h / Network/Server2008.h (clientIsPresent 0049fe20, serverIsPresent 004a40d0); they
-// replace the earlier declaration-only stand-ins "Client.h" / "Server.h" (tests/NativeNetworkPlayersPeers.h).
-
 template<class Class>
 class PluginInterfaceAdapter : public PluginInterface
 {
@@ -430,38 +426,10 @@ bool RBX::Network::Players::superSafeOn() const
 
 using namespace RBX::Reflection;
 
-struct Fn0049d450Self
-{
-	char padding[0x1ac];
-	int value; // INFERRED: field at +0x1ac compared and stored by target
-};
-
-// INFERRED: unknown globals (property descriptor desc_FrontendMouseClick and signal descriptor event_MouseClick)
-extern "C" char g_0097bf64[];
-extern "C" char g_0097bf80[];
-
-template void std::list<RBX::Network::ChatMessage>::_Incsize(std::list<RBX::Network::ChatMessage>::size_type);
-template class boost::scoped_ptr<RBX::Network::Players::Plugin>;
-template class boost::shared_ptr<RBX::Network::AbuseReporter::data>;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<RBX::Listener<RBX::Network::Players, RBX::Network::ChatMessage>*> >;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>*> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Network::ChatMessage> >;
-template class std::allocator<RBX::Network::ChatMessage>;
-template class std::allocator<
-    std::_List_nod<RBX::Network::ChatMessage, std::allocator<RBX::Network::ChatMessage> >::_Node*>;
-template class std::vector<RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>*,
-    std::allocator<RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>*> >;
 template class BoundFuncDesc<Network::Server, int(void), 0>;
 template class BoundFuncDesc<Instance, bool(boost::shared_ptr<Instance>), 1>;
 template class BoundFuncDesc<Lighting, float(void), 0>;
-template class BoundFuncDesc<Lighting, G3D::Vector3(void), 0>;
 template class BoundFuncDesc<PartInstance, float(void), 0>;
-template class BoundFuncDesc<ScriptContext, void(double), 1>;
-template class BoundFuncDesc<Workspace, void(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >), 1>;
-template class BoundFuncDesc<BodyPosition, G3D::Vector3(void), 0>;
-template class BoundFuncDesc<BodyVelocity, G3D::Vector3(void), 0>;
 
 namespace RBX
 {
@@ -582,25 +550,7 @@ namespace RBX
 			}
 		}
 	}
-}
 
-template std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >::list<
-    RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> >(
-    std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> > const&);
-
-template void std::list<RBX::Network::AbuseReport::Message,
-    std::allocator<RBX::Network::AbuseReport::Message> >::_Insert<std::list<RBX::Network::AbuseReport::Message,
-    std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1> >(
-    std::list<RBX::Network::AbuseReport::Message,
-        std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,
-    std::list<RBX::Network::AbuseReport::Message,
-        std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,
-    std::list<RBX::Network::AbuseReport::Message,
-        std::allocator<RBX::Network::AbuseReport::Message> >::_Const_iterator<1>,
-    std::forward_iterator_tag);
-
-namespace RBX
-{
 	extern template boost::shared_ptr<Network::Players> Creatable<Instance>::create<Network::Players>();
 
 	template<class Class>
@@ -640,12 +590,7 @@ namespace RBX
 	}
 
 	template Network::Players* ServiceProvider::create<Network::Players>() const;
-}
 
-template G3D::Array<G3D::Vector4>& G3D::Array<G3D::Vector4>::operator=(const G3D::Array<G3D::Vector4>&);
-
-namespace RBX
-{
 	namespace Network
 	{
 		// 004974f0

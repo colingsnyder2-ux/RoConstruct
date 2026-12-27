@@ -757,27 +757,6 @@ int CRobloxDoc::loadFromString(std::string text)
 	}
 }
 
-template class ATL::_ATL_SAFE_ALLOCA_IMPL::CAtlSafeAllocBufferManager<ATL::CCRTAllocator>;
-template class RBX::Parent<XmlAttribute>;
-template class RBX::Parent<XmlElement>;
-template class RBX::Sibling<XmlAttribute>;
-template class RBX::Sibling<XmlElement>;
-template class boost::scoped_ptr<LuaAllocator>;
-template class boost::shared_ptr<RBX::DataModel const>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Verb*> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<unsigned int const, RBX::Name const*> > >;
-template class std::_Tmap_traits<unsigned int, RBX::Name const*, std::less<unsigned int>,
-    std::allocator<std::pair<unsigned int const, RBX::Name const*> >, 0>;
-template class std::_Tree<std::_Tmap_traits<unsigned int, RBX::Name const*, std::less<unsigned int>,
-    std::allocator<std::pair<unsigned int const, RBX::Name const*> >, 0> >;
-template class std::_Vector_const_iterator<RBX::Verb*, std::allocator<RBX::Verb*> >;
-template class std::_Vector_iterator<RBX::Verb*, std::allocator<RBX::Verb*> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<unsigned int, RBX::Name const*, std::less<unsigned int>,
-    std::allocator<std::pair<unsigned int const, RBX::Name const*> >, 0> >::_Node*>;
-template class std::allocator<std::pair<unsigned int const, RBX::Name const*> >;
-template class std::auto_ptr<XmlElement>;
-template class std::vector<RBX::Verb*, std::allocator<RBX::Verb*> >;
-
 void CRobloxDoc::handle_453c30(NMHDR* header, LRESULT* result)
 {
 	CXTPControlComboBox* combo = static_cast<CXTPControlComboBox*>(reinterpret_cast<NMXTPCONTROL*>(header)->pControl);
@@ -896,11 +875,24 @@ void setCurrentDocument(bool makeCurrent, CRobloxDoc* document)
 			(*it)->update(activeDocDataModel, oldDataModel);
 }
 
-template class std::pair<std::_Tree<std::_Tset_traits<ActiveDocView*, std::less<ActiveDocView*>,
-                             std::allocator<ActiveDocView*>, 0> >::iterator,
-    std::_Tree<
-        std::_Tset_traits<ActiveDocView*, std::less<ActiveDocView*>, std::allocator<ActiveDocView*>, 0> >::iterator>;
-template class std::_Container_base_aux_alloc_real<std::allocator<ActiveDocView*> >;
-template class std::allocator<ActiveDocView*>;
-template class std::allocator<std::_Tree_nod<
-    std::_Tset_traits<ActiveDocView*, std::less<ActiveDocView*>, std::allocator<ActiveDocView*>, 0> >::_Node*>;
+void setActiveDocument(bool active, CRobloxDoc* document)
+{
+	boost::shared_ptr<RBX::DataModel> previous(activeDocDataModel);
+	if (active)
+	{
+		activeRobloxDoc = document;
+		activeDocDataModel = document->getDataModel();
+	}
+	else
+	{
+		if (document == activeRobloxDoc)
+			activeRobloxDoc = NULL;
+		if (document->getDataModel() == activeDocDataModel)
+			activeDocDataModel.reset();
+	}
+	if (activeDocDataModel != previous)
+	{
+		for (std::set<ActiveDocView*>::iterator it = activeDocViews.begin(); it != activeDocViews.end(); ++it)
+			(*it)->update(activeDocDataModel, previous);
+	}
+}

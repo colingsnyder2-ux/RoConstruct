@@ -96,16 +96,6 @@ namespace RBX
 		rendered = true;
 	}
 
-	template ControllerService* ServiceProvider::find<ControllerService>() const;
-	template ControllerService* ServiceProvider::create<ControllerService>() const;
-
-	template const Name& Name::declare<sCamera>();
-	template boost::shared_ptr<Object> FactoryProduct<ControllerService, Instance,
-	    sControllerService>::Creator::create() const;
-	template boost::shared_ptr<Object> FactoryProduct<Camera, Instance, sCamera>::Creator::create() const;
-
-	template void Instance::for_eachChild<void (*)(Instance*)>(void (*)(Instance*)) const;
-
 	// 0045c600 (88 B; INFERRED name: the original is a file-local helper, its name is
 	// not in the binary). Passed to for_eachChild 0045c470 by the CRobloxWnd frame body 0045e3f0 (local character from
 	// Network::Players::findLocalCharacter 0049aca0) and by Humanoid::render3dAdorn 005d9c30 (identical-code folded or
@@ -120,12 +110,6 @@ namespace RBX
 	}
 }
 
-// 0045d950 ?create@Creator@?$FactoryProduct@VControllerService@RBX@@VInstance@2@$1?sControllerService@2@3PADA@RBX@@UBE?AV?$shared_p: explicit template instantiation
+// 0045d950
 
-// 0045c580 ??$create@VControllerService@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VControllerService@RBX@@@boost@@XZ: explicit template instantiation
-
-template class boost::_bi::value<RBX::Adorn*>;
-template void RBX::Name::callDoDeclare<RBX::sForceField>();
-template class boost::shared_ptr<RBX::Camera>;
-template class boost::shared_ptr<RBX::ControllerService>;
-template boost::shared_ptr<RBX::ControllerService> RBX::Creatable<RBX::Instance>::create<RBX::ControllerService>();
+// 0045c580

@@ -539,39 +539,11 @@ namespace RBX { namespace Reflection {
 			return type;
 		}
 	}
-}
-
-extern "C" char g_005ed620[]; // INFERRED: unnamed global at 0x005ed620 in the original
-extern "C" char g_0097b11c[]; // INFERRED: unnamed global at 0x0097b11c in the original
-
-struct Local_005ee210_Getter
-{
-	virtual void slot0();
-	virtual void slot1();
-	virtual int get(int value);
-};
-
-struct Local_005ee210_EnumDesc
-{
-	void convert(void* result, const int* value);
-};
 
 // INFERRED: callee types; real symbols are boost::call_once and a static enum descriptor accessor.
 
-struct Local_005ee210_Self
-{
-	char padding[28];
-	Local_005ee210_Getter* getter;
-};
-
 // INFERRED: EnumPropDescriptor::getIndexValue analog; ecx=self (+0x1c getset ptr), 1 stack arg (object).
 
-typedef unsigned int(__thiscall* Local_005ee310_GetFn)(void*, void*);
-extern "C" int g_0097b120;
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo();
-
-namespace RBX
-{
 	template<>
 	bool StringConverter<SurfaceType>::convertToValue(const std::string& text, SurfaceType& value)
 	{

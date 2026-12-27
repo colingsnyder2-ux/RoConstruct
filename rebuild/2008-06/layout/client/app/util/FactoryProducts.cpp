@@ -46,23 +46,6 @@ namespace RBX
 }
 
 extern "C" char g_00846144[]; // INFERRED: unnamed global at 0x00846144 in the original
-extern "C" char g_00846264[]; // INFERRED: unnamed global at 0x00846264 in the original
-extern "C" char g_00846280[]; // INFERRED: unnamed global at 0x00846280 in the original
-extern "C" char g_00846288[]; // INFERRED: unnamed global at 0x00846288 in the original
-extern "C" char g_00846294[]; // INFERRED: unnamed global at 0x00846294 in the original
-extern "C" char g_008462ac[]; // INFERRED: unnamed global at 0x008462ac in the original
-extern "C" char g_008462b8[]; // INFERRED: unnamed global at 0x008462b8 in the original
-extern "C" char g_008462c8[]; // INFERRED: unnamed global at 0x008462c8 in the original
-extern "C" char g_008462d4[]; // INFERRED: unnamed global at 0x008462d4 in the original
-extern "C" char g_008462e4[]; // INFERRED: unnamed global at 0x008462e4 in the original
-extern "C" char g_008462f4[]; // INFERRED: unnamed global at 0x008462f4 in the original
-extern "C" char g_00846304[]; // INFERRED: unnamed global at 0x00846304 in the original
-extern "C" char g_00846314[]; // INFERRED: unnamed global at 0x00846314 in the original
-extern "C" char g_00846324[]; // INFERRED: unnamed global at 0x00846324 in the original
-extern "C" char g_00846334[]; // INFERRED: unnamed global at 0x00846334 in the original
-extern "C" char g_0084633c[]; // INFERRED: unnamed global at 0x0084633c in the original
-extern "C" char g_00846344[]; // INFERRED: unnamed global at 0x00846344 in the original
-extern "C" char g_00846354[]; // INFERRED: unnamed global at 0x00846354 in the original
 extern "C" char g_00849e6c[]; // INFERRED: unnamed global at 0x00849e6c in the original
 // INFERRED: class layout unknown; modeled as raw dword array with the analog's structure.
 extern "C" int __stdcall fn_0062bc80(int a1);
@@ -155,15 +138,6 @@ template boost::detail::shared_count::shared_count(
     RBX::Network::Server::ClientProxy*, CreatableInstanceDeleter); // 004a1be0
 template boost::detail::shared_count::shared_count(RBX::Network::Replicator::ReplicatorStatsItem*,
     CreatableInstanceDeleter); // 004ac3a0
-
-struct NativeDebrisForceFieldLayout
-{
-	typedef char DebrisQueue[offsetof(RBX::DebrisService, queue) == 0x130 ? 1 : -1];
-	typedef char DebrisMaxItems[offsetof(RBX::DebrisService, maxItems) == 0x150 ? 1 : -1];
-	typedef char DebrisTimer[offsetof(RBX::DebrisService, timer) == 0x154 ? 1 : -1];
-	typedef char ForceFieldRendered[offsetof(RBX::ForceField, rendered) == 0x140 ? 1 : -1];
-	typedef char ForceFieldCycle[offsetof(RBX::ForceField, sparkleCycle) == 0x144 ? 1 : -1];
-};
 
 size_t nativeDebrisServiceSize()
 {

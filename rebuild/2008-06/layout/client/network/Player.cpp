@@ -88,20 +88,6 @@ namespace RBX
 		return NULL;
 	}
 
-	template Workspace* ServiceProvider::find<Workspace>() const;
-	template SpawnerService* ServiceProvider::find<SpawnerService>() const;
-	template StarterPackService* ServiceProvider::find<StarterPackService>() const;
-	template TimerService* ServiceProvider::find<TimerService>() const;
-	template TimerService* ServiceProvider::create<TimerService>() const;
-	template Workspace* ServiceProvider::find<Workspace>(const Instance* context);
-	template SpawnerService* ServiceProvider::find<SpawnerService>(const Instance* context);
-	template StarterPackService* ServiceProvider::find<StarterPackService>(const Instance* context);
-	template TimerService* ServiceProvider::create<TimerService>(const Instance* context);
-	template Network::Players* ServiceProvider::find<Network::Players>(const Instance* context);
-	template RunService* ServiceProvider::create<RunService>(const Instance* context);
-
-	template const Name& FactoryProduct<Network::Player, Instance, Network::sPlayer>::getClassName() const;
-
 	namespace Network
 	{
 		Backpack* Player::getPlayerBackpack() const
@@ -170,11 +156,6 @@ static Reflection::SignalDesc<Player, void(float)> event_Idled("Idled", "time");
 
 namespace RBX
 {
-	namespace Reflection
-	{
-		template boost::shared_ptr<DescribedBase> Value::get<boost::shared_ptr<DescribedBase> >() const;
-	}
-
 	namespace Network
 	{
 		void Player::onLocalPlayerNotIdle(ServiceProvider* serviceProvider)
@@ -266,19 +247,6 @@ namespace RBX
 	}
 }
 
-template boost::_bi::bind_t<void, void(__cdecl*)(RBX::Network::AbuseReport::Message const&, XmlElement*),
-    boost::_bi::list2<boost::arg<1>, boost::_bi::value<XmlElement*> > >
-    std::for_each<std::list<RBX::Network::AbuseReport::Message,
-                      std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,
-        boost::_bi::bind_t<void, void(__cdecl*)(RBX::Network::AbuseReport::Message const&, XmlElement*),
-            boost::_bi::list2<boost::arg<1>, boost::_bi::value<XmlElement*> > > >(
-        std::list<RBX::Network::AbuseReport::Message,
-            std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,
-        std::list<RBX::Network::AbuseReport::Message,
-            std::allocator<RBX::Network::AbuseReport::Message> >::_Iterator<1>,
-        boost::_bi::bind_t<void, void(__cdecl*)(RBX::Network::AbuseReport::Message const&, XmlElement*),
-            boost::_bi::list2<boost::arg<1>, boost::_bi::value<XmlElement*> > >);
-
 // INFERRED: callee is a true __thiscall member (no edx setup in the original); a member decl
 // avoids the fastcall dummy-edx zeroing. Mangled name aliased to the shared fn_ symbol.
 struct Chatted_Event
@@ -366,33 +334,6 @@ struct Vec4Array
 };
 
 // INFERRED: __thiscall grow helper (resize to newSize, shrink flag 0), callee-clean, args (newSize, 0)
-
-template class boost::shared_ptr<RBX::RunService>;
-template class std::_Vector_iterator<boost::shared_ptr<RBX::Instance>,
-    std::allocator<boost::shared_ptr<RBX::Instance> > >;
-template class std::deque<RBX::Network::AbuseReport, std::allocator<RBX::Network::AbuseReport> >;
-template class RBX::Reflection::SignalDescImpl<2, void(std::string, boost::shared_ptr<RBX::Instance>)>;
-template class RBX::Reflection::TSignalDesc<void(std::string, boost::shared_ptr<RBX::Instance>)>;
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::ModelInstance*>;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*> >;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*> >;
-template void RBX::Name::callDoDeclare<RBX::Network::sPlayer>();
-template RBX::Network::Player* boost::polymorphic_cast<RBX::Network::Player*, RBX::Reflection::DescribedBase>(
-    RBX::Reflection::DescribedBase*);
-template RBX::Instance* boost::polymorphic_cast<RBX::Instance*, RBX::Reflection::DescribedBase>(
-    RBX::Reflection::DescribedBase*);
-template RBX::Camera* boost::polymorphic_cast<RBX::Camera*, RBX::Reflection::DescribedBase>(
-    RBX::Reflection::DescribedBase*);
-template RBX::Hole* boost::polymorphic_cast<RBX::Hole*, RBX::Reflection::DescribedBase>(
-    RBX::Reflection::DescribedBase*);
-template RBX::ModelInstance* boost::polymorphic_cast<RBX::ModelInstance*, RBX::Reflection::DescribedBase>(
-    RBX::Reflection::DescribedBase*);
-template RBX::PartInstance* boost::polymorphic_cast<RBX::PartInstance*, RBX::Reflection::DescribedBase>(
-    RBX::Reflection::DescribedBase*);
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ChangeHistoryService, RBX::Instance,
-    RBX::sChangeHistoryService>::Creator::create() const;
 
 namespace
 {
@@ -636,31 +577,8 @@ namespace RBX
 			ReturnType* typed = value ? boost::polymorphic_cast<ReturnType*>(value) : NULL;
 			setValue(object, typed);
 		}
-
-		template bool RefPropDescriptor<JointInstance, PartInstance>::isWriteOnly() const;
-		template void RefPropDescriptor<JointInstance, PartInstance>::getVariant(const DescribedBase*, Value&) const;
-		template void RefPropDescriptor<JointInstance, PartInstance>::setVariant(DescribedBase*, const Value&) const;
 	}
-
-	template const Name& Name::declare<sWorkspace>();
-	template const Name& Name::declare<sShirtGraphic>();
-	template const Name& Name::declare<sClothing>();
-	template const Name& Name::declare<sPants>();
-	template const Name& Name::declare<sShirt>();
-	template const Name& Name::declare<sSkin>();
-	template const Name& Name::declare<sTeams>();
-
-	template size_t ServiceProvider::getClassIndex<TimerService>();
-	template size_t ServiceProvider::getClassIndex<Workspace>();
-	template size_t ServiceProvider::getClassIndex<SpawnerService>();
-	template size_t ServiceProvider::getClassIndex<StarterPackService>();
 }
-
-template boost::signals::connection RBX::Reflection::SignalDescImpl<2,
-    void(std::string, boost::shared_ptr<RBX::Instance>)>::connectGeneric(RBX::Reflection::SignalInstance*,
-    RBX::Reflection::GenericSlotWrapper*, boost::signals::connect_position) const;
-
-template void G3D::Array<G3D::Rect2D>::append(const G3D::Rect2D&);
 
 #include "util/Region2.h"
 
@@ -886,19 +804,7 @@ struct PlayerIdleBox
 				raisePropertyChanged(prop_Character);
 			}
 		}
-	}
-}
 
-template void RBX::Notifier<RBX::Network::Player, RBX::Network::CharacterAdded>::raise(
-    RBX::Network::CharacterAdded, RBX::Listener<RBX::Network::Player, RBX::Network::CharacterAdded>*) const;
-
-template void RBX::Notifier<RBX::Network::Player, RBX::Network::CharacterRemoving>::raise(
-    RBX::Network::CharacterRemoving, RBX::Listener<RBX::Network::Player, RBX::Network::CharacterRemoving>*) const;
-
-namespace RBX
-{
-	namespace Network
-	{
 		// 00489910
 		G3D::Vector4 Player::getClientSimulateRegion() const
 		{
@@ -951,5 +857,3 @@ namespace RBX
 typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::Network::Player>,
     boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::Network::Player> > > >
     FnBind;
-template boost::function0<void, std::allocator<boost::function_base> >::function0(
-    FnBind, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<FnBind>::value)>::value), int>::type);

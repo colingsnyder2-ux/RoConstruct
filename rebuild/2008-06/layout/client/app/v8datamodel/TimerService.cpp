@@ -87,21 +87,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Humanoid, RBX::
 template class boost::shared_ptr<RBX::Humanoid>;
 
 #pragma float_control(precise, on, push)
-// 2008-06 native rows of the Creatable / FactoryProduct block 0048e6e0..004907ff and 00494940..00494a9f inside the
-// application range 0048c000..00498000 (Network/Player.cpp unit). Verified by
-// tests/record_native_app_unit48c_2008.py.  here.
-//
-// The block is one run of compiler-emitted template instances. Each class has up to four bodies:
-//   * FactoryProduct<C, D, N>::Creator::create() const (175 B, slot 0 of the Creator vtable 00821768..00821b30):
-//     calls Creatable<Instance>::create<C>() and returns it as shared_ptr<Object>;
-//   * boost::detail::shared_count(C*, Creatable<Instance>::Deleter) (131 B; counted by creatable-shared-count);
-//   * boost::shared_ptr<C>(C*, Creatable<Instance>::Deleter) (171 B, the enable_shared_from_this hook-up);
-//   * Creatable<Instance>::create<C>() (120 / 122 B: malloc(sizeof(C)), C(), shared_ptr<C>(p, Deleter())).
-// Classes in link order: HopperBin, StarterPackService, LegacyHopperService, Backpack (Creator only; create<Backpack>
-// 0048bc20 is counted by app-unit480), SpawnLocation, SpawnerService, ShirtGraphic, Clothing, Pants / Shirt (shared_ptr ctors here,
-// create / Creator at 004941d0..004949ff), BodyColors, Skin, Teams, TimerService (Creator only; create<TimerService>
-// 0048bcf0 is counted by app-unit480). Humanoid is in AppUnit48C_2008CreatorsHumanoid.cpp (humanoid/Humanoid2008.h).
-// sizeof(C) comes from the native headers and is checked by the malloc size each create<C> passes.
 
 template boost::shared_ptr<RBX::HopperBin> RBX::Creatable<RBX::Instance>::create<RBX::HopperBin>();
 template boost::shared_ptr<RBX::StarterPackService> RBX::Creatable<RBX::Instance>::create<RBX::StarterPackService>();
@@ -110,7 +95,6 @@ template boost::shared_ptr<RBX::SpawnLocation> RBX::Creatable<RBX::Instance>::cr
 template boost::shared_ptr<RBX::SpawnerService> RBX::Creatable<RBX::Instance>::create<RBX::SpawnerService>();
 template boost::shared_ptr<RBX::ShirtGraphic> RBX::Creatable<RBX::Instance>::create<RBX::ShirtGraphic>();
 template boost::shared_ptr<RBX::Clothing> RBX::Creatable<RBX::Instance>::create<RBX::Clothing>();
-// create<Pants> 004941d0 / create<Shirt> 00494250: explicitly instantiated in AppUnit48C_2008ClothingThunks.cpp.
 template boost::shared_ptr<RBX::BodyColors> RBX::Creatable<RBX::Instance>::create<RBX::BodyColors>();
 template boost::shared_ptr<RBX::Skin> RBX::Creatable<RBX::Instance>::create<RBX::Skin>();
 template boost::shared_ptr<RBX::Teams> RBX::Creatable<RBX::Instance>::create<RBX::Teams>();
@@ -161,17 +145,17 @@ template void RBX::Name::callDoDeclare<RBX::sFlagStand>();
 
 template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
 
-// 0048e810 ?create@Creator@?$FactoryProduct@VHopperBin@RBX@@VBackpackItem@2@$1?sHopperBin@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@R: explicit template instantiation
+// 0048e810
 
 template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
 
 template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
 
-// 005d8740: explicit instantiation of the class the body at 005d8740 stores the vftable of (RTTI identity)
+// 005d8740
 
 template class RBX::FilteredSelection<class RBX::PartInstance>;
 
-// 005d88d0: explicit instantiation of the class the body at 005d88d0 stores the vftable of (RTTI identity)
+// 005d88d0
 template class RBX::FilteredSelection<class RBX::PartInstance>;
 
 // 0045b820: ServiceProvider::callDoGetClassIndex<RBX::ControllerService>, a 5-byte jump to 0045b2b0. The functions that pass this thunk to call_once then declare the class name "ControllerService", the name of RBX::ControllerService

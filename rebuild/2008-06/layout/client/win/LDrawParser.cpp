@@ -165,6 +165,4 @@ namespace RBX
 	}
 }
 
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sMember>();
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sMember>();
 #pragma float_control(pop)

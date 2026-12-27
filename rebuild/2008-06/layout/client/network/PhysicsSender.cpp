@@ -191,13 +191,7 @@ namespace RBX
 			}
 			nextItem = items.get<1>().begin();
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Network
-	{
 		// 004ca980 (thiscall, ret 8; INFERRED name in PhysicsSenders2008.h). Evidence:
 		bool PhysicsSender::writePhysicsSnapshot(RakNet::BitStream& bitStream, const PartItem& item)
 		{
@@ -246,9 +240,6 @@ namespace
 	    boost::_bi::list2<boost::_bi::value<RBX::Network::PhysicsSender*>, SenderSharedFromPart> >
 	    SenderAddPart;
 }
-
-template SenderAddPart std::for_each(
-    std::set<RBX::PartInstance*>::iterator, std::set<RBX::PartInstance*>::iterator, SenderAddPart);
 
 namespace RBX
 {
@@ -644,10 +635,7 @@ namespace RBX
 			}
 		}
 	}
-}
 
-namespace RBX
-{
 	std::size_t hash_value(const boost::shared_ptr<PartInstance>& part)
 	{
 		return boost::hash<PartInstance*>()(part.get());
@@ -675,37 +663,3 @@ namespace RBX
 		}
 	}
 }
-
-template class boost::multi_index::multi_index_container<RBX::Network::PhysicsSender::PartItem,
-    RBX::Network::PhysicsSender::PartItems::index_specifier_type_list>;
-
-template bool RBX::Network::PhysicsSender::PartItems::nth_index<0>::type::modify_(
-    RBX::Network::PhysicsSender::PartItems::nth_index<0>::type::node_type* x);
-
-template class boost::multi_index::detail::auto_space<
-    boost::multi_index::detail::copy_map_entry<boost::multi_index::detail::hashed_index_node<
-        boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<
-            boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > > > >,
-    std::allocator<RBX::Network::PhysicsSender::PartItem> >;
-template class boost::multi_index::detail::auto_space<boost::multi_index::detail::hashed_index_node_impl,
-    std::allocator<RBX::Network::InterpolatingPhysicsReceiver::PartItem> >;
-template class boost::multi_index::detail::auto_space<unsigned int,
-    std::allocator<RBX::Network::PhysicsSender::PartItem> >;
-template class boost::multi_index::detail::bidir_node_iterator<
-    boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<
-        boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > >,
-    boost::mpl::na>;
-template class std::pair<
-    boost::multi_index::detail::copy_map_entry<boost::multi_index::detail::hashed_index_node<
-        boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<
-            boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > > > >*,
-    boost::multi_index::detail::copy_map_entry<boost::multi_index::detail::hashed_index_node<
-        boost::multi_index::detail::ordered_index_node<boost::multi_index::detail::ordered_index_node<
-            boost::multi_index::detail::index_node_base<RBX::Network::PhysicsSender::PartItem> > > > >*>;
-
-template class boost::multi_index::detail::bucket_array<
-    std::allocator<RBX::Network::InterpolatingPhysicsReceiver::PartItem> >;
-template class boost::shared_ptr<RBX::PhysicsService>;
-template class std::_Vector_val<float, std::allocator<float> >;
-template class std::allocator<RBX::Network::PhysicsSender::PartItem>;
-template class std::vector<float, std::allocator<float> >;

@@ -327,8 +327,6 @@ HRESULT __stdcall IObjectSafetyRobloxImpl<CApp, 1>::SetInterfaceSafetyOptions(RE
 	return S_OK;
 }
 
-template HRESULT IObjectSafetyRobloxImpl<CApp, 1>::getSiteUrl(ATL::CComBSTR&, DWORD&);
-
 STDMETHODIMP CApp::get_Version(BSTR* value)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());

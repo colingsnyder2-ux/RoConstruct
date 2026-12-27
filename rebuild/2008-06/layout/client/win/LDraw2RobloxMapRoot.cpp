@@ -184,45 +184,7 @@ namespace RBX
 			for (part = parts.begin(); part != parts.end(); ++part)
 				delete part->second;
 		}
-	}
-}
 
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<std::pair<int const, RBX::LDraw2Lua::LDraw2RobloxColorMap*> > >;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const,
-        RBX::LDraw2Lua::LDraw2RobloxPartMap*> > >;
-template class std::_Tree<std::_Tmap_traits<int, RBX::LDraw2Lua::LDraw2RobloxColorMap*, std::less<int>,
-    std::allocator<std::pair<int const, RBX::LDraw2Lua::LDraw2RobloxColorMap*> >, 0> >;
-template class std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
-    RBX::LDraw2Lua::LDraw2RobloxPartMap*,
-    std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-    std::allocator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const,
-        RBX::LDraw2Lua::LDraw2RobloxPartMap*> >,
-    0> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<int, RBX::LDraw2Lua::LDraw2RobloxColorMap*,
-    std::less<int>, std::allocator<std::pair<int const, RBX::LDraw2Lua::LDraw2RobloxColorMap*> >, 0> >::_Node*>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<
-    std::basic_string<char, std::char_traits<char>, std::allocator<char> >, RBX::LDraw2Lua::LDraw2RobloxPartMap*,
-    std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-    std::allocator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const,
-        RBX::LDraw2Lua::LDraw2RobloxPartMap*> >,
-    0> >::_Node*>;
-template class std::allocator<std::pair<int const, RBX::LDraw2Lua::LDraw2RobloxColorMap*> >;
-template class std::allocator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const,
-    RBX::LDraw2Lua::LDraw2RobloxPartMap*> >;
-template class std::map<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
-    RBX::LDraw2Lua::LDraw2RobloxPartMap*,
-    std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-    std::allocator<std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const,
-        RBX::LDraw2Lua::LDraw2RobloxPartMap*> > >;
-template class std::map<int, RBX::LDraw2Lua::LDraw2RobloxColorMap*, std::less<int>,
-    std::allocator<std::pair<int const, RBX::LDraw2Lua::LDraw2RobloxColorMap*> > >;
-
-namespace RBX
-{
-	namespace LDraw2Lua
-	{
 		LuaWriter::~LuaWriter()
 		{
 			unsigned int count = items.size();
@@ -254,10 +216,6 @@ namespace RBX
 		}
 	}
 }
-
-template class std::_Vector_const_iterator<RBX::LDraw2Lua::LuaObjectWriter*,
-    std::allocator<RBX::LDraw2Lua::LuaObjectWriter*> >;
-template class std::vector<RBX::LDraw2Lua::LuaObjectWriter*, std::allocator<RBX::LDraw2Lua::LuaObjectWriter*> >;
 
 int stringCompareNoCase(const std::string& left, const std::string& right)
 {

@@ -466,24 +466,6 @@ namespace RBX
 	}
 }
 
-extern "C" char g_00845f30[]; // INFERRED: unnamed global at 0x00845f30 in the original
-extern "C" char g_00845f4c[]; // INFERRED: unnamed global at 0x00845f4c in the original
-extern "C" char g_00845f54[]; // INFERRED: unnamed global at 0x00845f54 in the original
-extern "C" char g_00845f60[]; // INFERRED: unnamed global at 0x00845f60 in the original
-extern "C" char g_00845f78[]; // INFERRED: unnamed global at 0x00845f78 in the original
-extern "C" char g_00845f84[]; // INFERRED: unnamed global at 0x00845f84 in the original
-extern "C" char g_00845f94[]; // INFERRED: unnamed global at 0x00845f94 in the original
-extern "C" char g_00845fa0[]; // INFERRED: unnamed global at 0x00845fa0 in the original
-extern "C" char g_00845fb0[]; // INFERRED: unnamed global at 0x00845fb0 in the original
-extern "C" char g_00845fc0[]; // INFERRED: unnamed global at 0x00845fc0 in the original
-extern "C" char g_00845fd0[]; // INFERRED: unnamed global at 0x00845fd0 in the original
-extern "C" char g_00845fe0[]; // INFERRED: unnamed global at 0x00845fe0 in the original
-extern "C" char g_00845ff0[]; // INFERRED: unnamed global at 0x00845ff0 in the original
-extern "C" char g_00846000[]; // INFERRED: unnamed global at 0x00846000 in the original
-extern "C" char g_00846008[]; // INFERRED: unnamed global at 0x00846008 in the original
-extern "C" char g_00846010[]; // INFERRED: unnamed global at 0x00846010 in the original
-extern "C" char g_0084601c[]; // INFERRED: unnamed global at 0x0084601c in the original
-
 template RBX::Reflection::EnumPropDescriptor<class RBX::Feature, enum RBX::NormalId>::EnumPropDescriptor(char const*,
     char const*, RBX::NormalId (RBX::Feature::*)() const, void (RBX::Feature::*)(RBX::NormalId),
     RBX::Reflection::PropertyDescriptor::Functionality);

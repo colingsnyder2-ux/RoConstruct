@@ -46,9 +46,6 @@ void BoolItemT::writeValue(RBX::Instance* instance, const bool& value)
 
 template bool BoolItemT::emptyValue();
 
-template XItem<int, CXTPPropertyGridItemEnum, RBX::Reflection::EnumPropertyDescriptor>::XItem(
-    const RBX::Reflection::EnumPropertyDescriptor*, CPropGrid*);
-
 template<>
 void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::displayValue(
     const float& value)
@@ -83,8 +80,6 @@ int XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<in
 		return value;
 	return 0;
 }
-
-template class XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >;
 
 // dd: definition dropped, defined in Fn_00437a20.obj: CString CPropertyGridItemBrickColor::brickColorName(COLORREF clr)
 

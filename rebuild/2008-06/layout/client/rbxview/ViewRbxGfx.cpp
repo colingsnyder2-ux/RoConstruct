@@ -346,31 +346,12 @@ ViewRbxGfx::~ViewRbxGfx()
 }
 } }
 
-template class boost::any::holder<boost::function<void()> >;
-template class boost::any::holder<boost::function<void(std::string, bool)> >;
-template class RBX::Reflection::TSignalDesc<void()>;
-template class RBX::Reflection::TSignalDesc<void(std::string, bool)>;
-template class RBX::Reflection::SignalDescImpl<0, void()>;
-template class RBX::Reflection::SignalDescImpl<2, void(std::string, bool)>;
-template class boost::function2<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool,std::allocator<void> >;
-template class boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool),std::allocator<void> >;
-template class boost::signal0<void,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(void),std::allocator<void> > >;
-template class boost::signal2<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,bool),std::allocator<void> > >;
-
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx, bool>,
     boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > >
     InvalidateLightingBind;
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx, boost::shared_ptr<RBX::Instance> >,
     boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > >
     DescendantAddedBind;
-
-template std::auto_ptr<RBX::RenderBase::SceneManager>::~auto_ptr();
-template std::auto_ptr<RBX::ViewNew::MaterialFactory>::~auto_ptr();
-template struct boost::detail::function::functor_manager<InvalidateLightingBind, std::allocator<boost::function_base> >;
-template struct boost::detail::function::functor_manager<DescendantAddedBind, std::allocator<boost::function_base> >;
-template void RBX::Instance::visitDescendents<DescendantAddedBind>(DescendantAddedBind) const;
-template class boost::any::holder<boost::function<void(bool)> >;
-template boost::any::any(const boost::function<void(bool)>&);
 
 #pragma float_control(precise, on, push)
 
@@ -455,9 +436,61 @@ struct ViewNewLike : RBX::ViewBase
 	}
 };
 
-template class G3D::ReferenceCountedPointer<G3D::Texture>;
-template class std::auto_ptr<G3D::TextureManager>;
-template class std::auto_ptr<RBX::RenderBase::SceneManager>;
-template class std::auto_ptr<RBX::ViewNew::MaterialFactory>;
-template boost::slot<boost::function<void(boost::shared_ptr<RBX::Instance>), std::allocator<void> > >::slot(const F&);
 #pragma float_control(pop)
+
+namespace RBX
+{
+	namespace ViewNew
+	{
+		float ViewRbxGfx::getShadingQuality() const
+		{
+			return renderLibScene->getShadingQuality();
+		}
+
+		float ViewRbxGfx::getMeshDetail() const
+		{
+			return renderLibScene->getMeshDetail();
+		}
+
+		void ViewRbxGfx::updateSettings(float shadingQuality, float meshDetail, bool shadows, float cameraDistance)
+		{
+			renderLibScene->setThrottle(shadingQuality, meshDetail, shadows, cameraDistance);
+		}
+
+		// 004d9c90
+		void ViewRbxGfx::suppressSkybox()
+		{
+			Lighting* lighting = ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get()));
+			renderLibScene->presetLighting(
+			    NULL, lighting->getSkyParameters(), lighting->getAmbientTop(), lighting->getAmbientBottom());
+			renderLibScene->colorClearValue = lighting->getClearColor();
+			dynamic_cast<RenderNew::RenderScene*>(renderLibScene.get())->shadowColor = lighting->getShadowColor();
+		}
+
+		Instance* ViewRbxGfx::getWorkspace()
+		{
+			return dataModel->getWorkspace();
+		}
+
+		RenderStats& ViewRbxGfx::getRenderStats()
+		{
+			return renderLibScene->renderStats;
+		}
+
+		void ViewRbxGfx::updateLighting() {}
+
+		void ViewRbxGfx::invalidateLighting(bool updateSkybox)
+		{
+			lightingValid = false;
+			if (updateSkybox)
+				skyValid = false;
+		}
+	}
+}
+
+void RBX::ViewNew::ViewRbxGfx::render(G3D::RenderDevice* rd)
+{
+	// INFERRED: Ogre context passes through the common render-device ABI.
+	updateLighting(reinterpret_cast<Ogre::VisualEngine*>(rd));
+	renderLibScene->render(rd, dataModel->getWorkspace()->getGCamera());
+}

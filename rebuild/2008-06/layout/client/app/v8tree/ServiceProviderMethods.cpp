@@ -75,11 +75,6 @@ namespace RBX
 		Instance::onDescendentRemoving(instance);
 	}
 
-	struct ServiceEventLocal
-	{
-		boost::shared_ptr<Instance> service;
-	};
-
 	boost::shared_ptr<Instance> ServiceProvider::createChild(const Name& className) // 00572e40
 	{
 		boost::shared_ptr<Instance> instance = findServiceByClassName(className);

@@ -283,10 +283,6 @@ namespace RBX
 		return worldBody;
 	}
 
-// Flags copied from BodyPrimitive2008Body.cpp (the sibling Body rows).
-// The other Body rows of this assignment already have bodies and are not repeated here:
-//   accumulateTorque 006060b0 and getBranchMass 00613f00 are the out-of-line COMDATs of the in-class inline bodies in
-
 	// 00599360
 	void Body::updatePV() const
 	{
@@ -354,8 +350,6 @@ int RBX::Body::getDepth() const
 }
 
 // INFERRED: object is RBX::Reflection::EnumDesc<RBX::PartType>; laid out raw here.
-// Base EnumDescriptor occupies [0x00,0x30), two std::map at 0x30/0x50,
-// five vector-like containers (proxy + first/last/end) at 0x70..0xd0 (0x18 each).
 struct EnumDescPartType;
 
 namespace RBX
@@ -372,8 +366,6 @@ namespace RBX
 // INFERRED: std::_Tree ctor (identical-code-folded instantiation)
 // operator new style allocator
 // INFERRED: EnumDesc::addPair (folded instantiation)
-
-extern "C" char g_00832dc4; // INFERRED: vftable of EnumDesc<PartType>
 
 struct VecLike
 {
@@ -396,16 +388,3 @@ struct EnumDescPartType
 	VecLike v3;
 	VecLike v4;
 };
-
-static inline void initVec(VecLike* v)
-{
-	void** p = (void**)::operator new(4);
-	if (p != 0)
-		*p = v;
-	else
-		p = 0;
-	v->proxy = p;
-	v->first = 0;
-	v->last = 0;
-	v->end = 0;
-}

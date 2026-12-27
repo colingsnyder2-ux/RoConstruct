@@ -184,8 +184,6 @@ typedef boost::_bi::bind_t<void,
         boost::reference_wrapper<RBX::Reflection::PropertyDescriptor const>,
         boost::_bi::value<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >
     F;
-template boost::function0<void, std::allocator<boost::function_base> >::function0(
-    F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
 
 namespace RBX
 {
@@ -204,7 +202,6 @@ namespace RBX
 			return getValue(a) == getValue(b);
 		}
 
-		template Instance* RefPropDescriptor<Instance, Instance>::getValue(const DescribedBase*) const;
 		template bool RefPropDescriptor<Instance, Instance>::equalValues(
 		    const DescribedBase*, const DescribedBase*) const;
 	}
@@ -249,7 +246,5 @@ namespace RBX
 		{
 			reinterpret_cast<Local_RefIO_Element*>(element)->setValue(Local_RefIO_Handle(getset->getValue(instance)));
 		}
-
-		template void RefPropDescriptor<Instance, Instance>::writeValue(const DescribedBase*, XmlElement*) const;
 	}
 }

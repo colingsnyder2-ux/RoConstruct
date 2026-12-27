@@ -1197,28 +1197,8 @@ return object;
 }
 }
 
-// INFERRED: global float read from 0x84e97c
-extern float g_float_0084e97c;
-
 // INFERRED: partial draft. The disassembly was truncated, so the tail of the function is missing.
 // INFERRED: no native headers were shown, so the types are file-local stand-ins.
-
-struct Vec2
-{
-	float x, y;
-};
-
-struct Vec3
-{
-	float x, y, z;
-};
-
-struct UIntArray;
-
-struct MeshOut
-{
-	UIntArray* indexArrayBase() { return 0; }
-};
 
 // INFERRED: boost multi_index ordered_index_node_impl style rotate_left
 // with compressed parent/colour word (low bit = colour).
@@ -1388,13 +1368,6 @@ struct Local_004c6980_Node
 	Local_004c6980_Node*& left() { return left_; }
 
 	Local_004c6980_Node*& right() { return right_; }
-};
-
-// INFERRED: this is std::__push_heap on 8-byte {int, float} elements, ordered by the float member.
-struct HeapPair
-{
-	int first;
-	float second;
 };
 
 // INFERRED: 8-byte element {payload, float sort key at +4}; 3-element sorting network, cdecl.
