@@ -19,7 +19,7 @@ client_app_v8kernel_SimBodyStep.cpp.obj
 client_app_v8kernel_SimBodyUpdate.cpp.obj
 client_app_v8datamodel_ICharacterSubjectStepGoalAndFocus.cpp.obj
 client_rendering_appdraw_TwoDManager.cpp.obj
-client_rbxview_ViewG3DUpdateLighting.cpp.obj
+client_network_InterpolatingPhysicsReceiver.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DRenderDevice.cpp.obj
 client_win_CRobloxTreeCtrl.cpp.obj
 libraries_boost_libs_thread_src_once.cpp.obj
@@ -50,7 +50,6 @@ client_app_v8datamodel_PVInstance.cpp.obj
 client_app_v8datamodel_Surfaces.cpp.obj
 client_app_v8datamodel_ServiceEventsCopyCtors.cpp.obj
 client_app_v8datamodel_MouseCommandMethods.cpp.obj
-client_win_CRobloxReportViewSetDataModel.cpp.obj
 client_network_Server.cpp.obj
 client_rbxview_ViewG3D.cpp.obj
 libraries_crt_StdAllocate_int.cpp.obj
@@ -146,7 +145,6 @@ client_app_tool_GroupDragTool.cpp.obj
 client_app_tool_MegaDragger.cpp.obj
 client_app_tool_NullTool.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
-client_network_PlayerAppearance.cpp.obj
 client_rendering_rbxogre_AdornRbxGfxShapes.cpp.obj
 client_win_DHTMLWindowMethods.cpp.obj
 client_app_v8datamodel_RootInstance.cpp.obj
