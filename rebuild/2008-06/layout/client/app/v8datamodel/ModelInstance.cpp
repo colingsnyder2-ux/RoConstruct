@@ -233,9 +233,7 @@ namespace RBX
 		}
 	}
 
-	// inline (tail-recursive) Instance::isDescendentOf (set->parent compared with this as `cmp ebp, ecx`, parent NULL
-	// test, then the out-of-line 00422ae0), reproduced by the file-local helper below.
-	// then the out-of-line recursion 00422ae0); core v8tree/Instance.h declares it out of line only.
+	// Inlined, tail-recursive Instance::isDescendentOf.
 	static inline bool isDescendentOfInline(const Instance* instance, const Instance* ancestor)
 	{
 		const Instance* thisParent = instance->getParent();

@@ -1,6 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/PartInstance.h"
 #include <sys/stat.h>
+#include "reflection/reflection.h"
 
 namespace RBX
 {
@@ -144,13 +145,7 @@ namespace RBX
 		}
 	}
 
-// 2008-06 native file-cache freshness helper. 005ef7a0 (146 B): __cdecl,
-// two const std::string& arguments; _stat64i32 (0x802770) on the first path (returns false when it fails), _stat on the
-// second, compares the two st_mtime values (64-bit) and returns true while the first file is not older than the second;
-// otherwise _unlink(first) (0x802634) and returns false. Only caller 005ef840 (6698 B, the image converter that
-// handles "image/png" / "image/jpeg" / "image/bmp" / "image/tga" content and the "0xdecafbad" tag; reached from
-// ViewNew::Part::getMaterial 004eb56c / 004eb71e), which calls it with (cachedPath, sourcePath).
-// INFERRED: the function name; the binary records none and no 2007 analog exists (has no _stat / _unlink use).
+// 005ef7a0: true when the first file is at least as new as the second.
 
 	// 005ef7a0
 	bool isCachedFileCurrent(const std::string& cachedFile, const std::string& sourceFile)
@@ -198,33 +193,6 @@ namespace RBX
 	class SurfaceEnumPropDescriptor : public Reflection::EnumPropertyDescriptor
 	{
 	private:
-		template<typename GetFunction, typename SetFunction>
-		class GetSetImpl : public Reflection::TypedPropertyDescriptor<Enum>::GetSet
-		{
-		private:
-			GetFunction get;
-			SetFunction set;
-
-		public:
-			GetSetImpl(GetFunction get, SetFunction set) : get(get), set(set) {}
-
-			virtual bool isReadOnly() const { return false; }
-
-			virtual bool isWriteOnly() const { return false; }
-
-			virtual Enum getValue(const Reflection::DescribedBase* object) const
-			{
-				PartInstance* o = (PartInstance*)object;
-				return (o->getSurfaces()[face].*get)();
-			}
-
-			virtual void setValue(Reflection::DescribedBase* object, const Enum& value) const
-			{
-				PartInstance* o = (PartInstance*)object;
-				(o->getSurfaces()[face].*set)(value);
-			}
-		};
-
 		std::auto_ptr<typename Reflection::TypedPropertyDescriptor<Enum>::GetSet> getset;
 
 	public:

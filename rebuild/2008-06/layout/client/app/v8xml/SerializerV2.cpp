@@ -7,9 +7,7 @@
 
 void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap); // 00591d30
 
-// 00592780. Callees: XmlElement::findAttribute(name_referent) 0057c2b0, XmlNameValuePair::getValue(InstanceHandle&)
-// 0057c6e0, InstanceHandle::getTarget 004915b0, map<Instance*,InstanceHandle>::operator[] 00592610,
-// shared_ptr count assignment 004025b0. The RBXASSERTs compile out in release.
+// 00592780.
 void buildIsolationMap(XmlElement* element, std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap)
 {
 	XmlAttribute* referent = element->findAttribute(name_referent);
@@ -235,11 +233,7 @@ void nativeInitializeTypes()
 	RBX::Reflection::Metadata::Events::classDescriptor();
 }
 
-// std::map<std::string, RBX::InstanceHandle> members of the ArchiveBinder::idMap instantiation (v8xml ArchiveBinder,
-// 00591e60..00592fd0; caller ArchiveBinder::processID 005930c0 uses operator[]).
-//   00591e60 _Tree::erase(const_iterator) (724 B)   00592140 _Tree::_Erase (61 B, calls ~pair 00496740 out of line)
-//   00592fd0 map::operator[] (233 B)
-// Not exact: util/Handle.h declares ~InstanceHandle out of line, the client inlines it.
+// std::map<std::string, RBX::InstanceHandle> members of ArchiveBinder::idMap.
 
 XmlElement* SerializerV2::newRootElement()
 {

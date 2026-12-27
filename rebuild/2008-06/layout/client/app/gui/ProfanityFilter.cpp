@@ -79,9 +79,7 @@ namespace RBX
 		}
 
 #ifdef SERVER_HEADER_DECLARES_START
-		// BoundFuncDesc<C, F, 2> constructor with both defaults (reflection/reflection.h declares it without a body):
-		// 004a4530 for "Start" (FunctionDescriptor 00595790, vtable 008239d8, function +0x38, Value<int> defaults +0x40
-		// / +0x48, then declareSignature 00416eb0).
+		// 004a4530: BoundFuncDesc with both defaults for "Start".
 		template<typename Class, typename Function>
 		BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
 		    typename BoundFuncDesc<Class, Function, 2>::FunctionSig function, const char* name, const char* arg1Name,

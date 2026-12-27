@@ -2,6 +2,7 @@
 #include "v8kernel/Body2008.h"
 #include "util/Controller.h"
 #include "reflection/enumconverter.h"
+#include "AppDraw/Part.h"
 
 namespace RBX
 {
@@ -345,14 +346,4 @@ int RBX::Body::getDepth() const
 	if (const Body* p = getParent())
 		return p->getDepth() + 1;
 	return 1;
-}
-
-namespace RBX
-{
-	enum PartType
-	{
-		BALL = 0,
-		BLOCK = 1,
-		CYLINDER = 2
-	};
 }

@@ -212,11 +212,11 @@ namespace RBX
 		{
 			ReferenceCountedPointer<Mesh> mesh = new Mesh;
 			std::vector<ReferenceCountedPointer<Chunk> >::const_iterator end = chunks.end();
-			Vector3 v334, maximum;
-			computeAABounds(chunks, v334, maximum);
-			frame.translation = (maximum + v334) / 2.0f;
+			Vector3 lowest, maximum;
+			computeAABounds(chunks, lowest, maximum);
+			frame.translation = (maximum + lowest) / 2.0f;
 			frame.rotation = Matrix3::identity();
-			radius = (maximum - v334).magnitude() / 2.0;
+			radius = (maximum - lowest).magnitude() / 2.0;
 			for (int detail = 0; detail < 1; detail++)
 			{
 				float quality = 0.3f;
@@ -225,25 +225,25 @@ namespace RBX
 				for (std::vector<ReferenceCountedPointer<Chunk> >::const_iterator item = chunks.begin(); item != end;
 				    ++item)
 				{
-					const ReferenceCountedPointer<Chunk>& v369 = *item;
-					const ReferenceCountedPointer<Mesh>& v323 = v369->getMesh();
-					if (v323.isNull())
+					const ReferenceCountedPointer<Chunk>& chunk = *item;
+					const ReferenceCountedPointer<Mesh>& child = chunk->getMesh();
+					if (child.isNull())
 						continue;
-					const CoordinateFrame& v368 = v369->cframe();
-					ReferenceCountedPointer<Level> v335 = v323->detailLevel(quality);
-					Array<unsigned>& v352 = v335->indexArray;
-					CoordinateFrame v338 = frame.inverse() * v368;
+					const CoordinateFrame& cframe = chunk->cframe();
+					ReferenceCountedPointer<Level> lvl = child->detailLevel(quality);
+					Array<unsigned>& list = lvl->indexArray;
+					CoordinateFrame local = frame.inverse() * cframe;
 					do
 					{
 					} while (0);
 					bool v328 = detail != 0;
-					for (int i = 0; i < v352.size(); i++)
+					for (int i = 0; i < list.size(); i++)
 					{
-						unsigned v289 = v352[i];
-						Vector3 v332 = v338.pointToWorldSpace(visibleGeometry.vertexArray[v289]);
-						Vector3 v362 = v338.vectorToWorldSpace(visibleGeometry.normalArray[v289]);
-						Vector2 v353 = texCoordArray[v289];
-						output->indexArray.append(allocVertex(v332, v362, v353, v328));
+						unsigned index = list[i];
+						Vector3 vertex = local.pointToWorldSpace(visibleGeometry.vertexArray[index]);
+						Vector3 n = local.vectorToWorldSpace(visibleGeometry.normalArray[index]);
+						Vector2 uv = texCoordArray[index];
+						output->indexArray.append(allocVertex(vertex, n, uv, v328));
 					}
 				}
 			}
@@ -254,20 +254,20 @@ namespace RBX
 				for (std::vector<ReferenceCountedPointer<Chunk> >::const_iterator item = chunks.begin(); item != end;
 				    ++item)
 				{
-					const ReferenceCountedPointer<Chunk>& v369 = *item;
-					const ReferenceCountedPointer<Mesh>& v323 = v369->getMesh();
-					if (v323.isNull())
+					const ReferenceCountedPointer<Chunk>& chunk = *item;
+					const ReferenceCountedPointer<Mesh>& child = chunk->getMesh();
+					if (child.isNull())
 						continue;
-					ShadowSurface& v306 = v323->shadowSurface;
-					const CoordinateFrame& v368 = v369->cframe();
-					CoordinateFrame v338 = frame.inverse() * v368;
-					for (int i = 0; i < v306.faceNormalArray.size(); i++)
-						shadow.faceNormalArray.append(v338.vectorToWorldSpace(v306.faceNormalArray[i]));
-					for (int i = 0; i < v306.geometry.size(); i++)
-						shadow.geometry.append(v338.pointToWorldSpace(v306.geometry[i]));
-					for (int i = 0; i < v306.edgeArray.size(); i++)
+					ShadowSurface& s = child->shadowSurface;
+					const CoordinateFrame& cframe = chunk->cframe();
+					CoordinateFrame local = frame.inverse() * cframe;
+					for (int i = 0; i < s.faceNormalArray.size(); i++)
+						shadow.faceNormalArray.append(local.vectorToWorldSpace(s.faceNormalArray[i]));
+					for (int i = 0; i < s.geometry.size(); i++)
+						shadow.geometry.append(local.pointToWorldSpace(s.geometry[i]));
+					for (int i = 0; i < s.edgeArray.size(); i++)
 					{
-						const MeshAlg::Edge& edge = v306.edgeArray[i];
+						const MeshAlg::Edge& edge = s.edgeArray[i];
 						MeshAlg::Edge& added = shadow.edgeArray.next();
 						for (int j = 0; j < 2; j++)
 						{
@@ -275,9 +275,9 @@ namespace RBX
 							added.faceIndex[j] = edge.faceIndex[j] + faceOffset;
 						}
 					}
-					for (int i = 0; i < v306.faceArray.size(); i++)
+					for (int i = 0; i < s.faceArray.size(); i++)
 					{
-						const MeshAlg::Face& face = v306.faceArray[i];
+						const MeshAlg::Face& face = s.faceArray[i];
 						MeshAlg::Face& added = shadow.faceArray.next();
 						// Native loop copies exactly two edge slots, including its original behavior.
 						for (int j = 0; j < 2; j++)
@@ -285,9 +285,9 @@ namespace RBX
 						for (int j = 0; j < 3; j++)
 							added.vertexIndex[j] = face.vertexIndex[j] + vertexOffset;
 					}
-					edgeOffset += v306.edgeArray.size();
-					vertexOffset += v306.geometry.size();
-					faceOffset += v306.faceArray.size();
+					edgeOffset += s.edgeArray.size();
+					vertexOffset += s.geometry.size();
+					faceOffset += s.faceArray.size();
 				}
 			}
 			mesh->debugBoundingRadius = radius;

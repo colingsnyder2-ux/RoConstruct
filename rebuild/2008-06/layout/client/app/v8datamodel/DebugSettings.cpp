@@ -16,11 +16,7 @@ namespace RBX
 	extern Reflection::PropDescriptor<DebugSettings, bool> prop_30FpsThrottle;      // 009746fc
 	extern Reflection::PropDescriptor<DebugSettings, bool> prop_DistributedPhysics; // 009745f8
 
-	// INFERRED: process-wide settings read by these accessors; no header declares them and their owners are unnamed.
-	//   distributedPhysics: bool at 00974e61, also read by func_00578ca0 / func_0057a6c0 (world stepping).
-	//   throttleAt30Fps:    bool at 00946790 (.data, initial 1), read by the RunService step 00555190.
-	//   profilerWindow:     double at 0094f640 (.data, initial 3.0), read by func_005a02e0 / func_005c9fe0.
-	//   profilerBucketTimeSpan: double at 0094f638 (.data, initial 0.01), read by Profiling::Profiler::Profiler 005c4340.
+	// INFERRED: process-wide settings read by these accessors.
 	extern bool distributedPhysics;
 	extern bool throttleAt30Fps;
 	extern double profilerWindow;
@@ -489,10 +485,7 @@ namespace RBX
 		    &SoundChannel::getPlayCount, &SoundChannel::setPlayCount, Reflection::PropertyDescriptor::STREAMING);
 	}
 
-// INFERRED: no native headers were available for this class, so the layout and the
-// callee signatures below are reconstructed from the disassembly alone.
-// The disassembly has SEH states 0..0xc, so the original has member destructors that
-// this version does not reproduce.
+// INFERRED: layout and callee signatures reconstructed from the disassembly.
 
 	std::string DebugSettings::glVendor() const
 	{

@@ -3,7 +3,6 @@
 #include "reflection/Metadata.h"
 #include "reflection/type.inl"
 #include "CObjectBrowser.h"
-#include "CClassTreeView.h"
 #include "AuthoringSettings.h"
 #include "CClassImages.h"
 

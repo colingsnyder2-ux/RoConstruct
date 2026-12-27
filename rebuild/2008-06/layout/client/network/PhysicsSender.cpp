@@ -3,7 +3,6 @@
 #define NATIVE_CLUMP_DECL
 #define NATIVE_REPLICATOR_NO_STATS_ITEM
 #include "Network/PhysicsSenders2008.h"
-#include "Network/Replicator2008.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8world/AssemblyLayout.h"
 #include "v8world/Joints2008.h"
@@ -51,9 +50,7 @@ namespace RBX
 			int packets = 0;
 			bool open = false;
 
-			// BROWSER DEVIATION: only a client filters; the server keeps sending every
-			// assembly, as in 2008. Resolve the owned character the same way step() does,
-			// and fail open when it is not available yet.
+			// BROWSER DEVIATION: only a client filters; fail open until its character exists.
 			bool clientPeer = dynamic_cast<Server::ClientProxy*>(this->replicator) == NULL;
 			ModelInstance* ownedCharacter = NULL;
 			if (clientPeer)
@@ -141,10 +138,7 @@ namespace RBX
 			ModelInstance* character = 0;
 			G3D::CoordinateFrame playerFrame;
 			Player* player = this->replicator->findTargetPlayer();
-			// BROWSER DEVIATION: on a client the target player comes from Replicator::players
-			// (+0x2c70), which can still be null early in the join; the character then lost its
-			// DBL_MAX priority and competed with every loose part in the map, so its samples
-			// starved and the server's mirror froze or drifted. Fall back to the Players service.
+			// BROWSER DEVIATION: Replicator::players can still be null early in a client's join.
 			if (!player)
 			{
 				Players* players = ServiceProvider::find<Players>(this->replicator);

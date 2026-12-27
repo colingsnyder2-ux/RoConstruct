@@ -2,16 +2,12 @@
 // INFERRED: slot/signature from AdornRbxGfx2008.h; body shape (forward, copy x/y) mirrors drawFont2D 0066fda0.
 #include "RbxGraphics/AdornRbxGfx2008.h"
 #include "OgreRbx/VisualEngine2008.h"
-#include "OgreRbx/VRbxFont2008.h"
 #include <OgreSceneManager.h>
 #include <OgreParticleEmitter.h>
 #include <OgreParticleSystemManager.h>
 #include <OgreMaterialManager.h>
 #include <OgreLogManager.h>
 #include <OgreStringConverter.h>
-#include "OgreRbx/RbxEntity2008.h"
-#include "OgreRbxNode/RbxSceneNode2008.h"
-#include <OgreMeshManager.h>
 
 namespace RBX
 {

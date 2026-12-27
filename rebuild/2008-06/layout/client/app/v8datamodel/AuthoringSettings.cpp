@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AuthoringSettings.h"
-#include <boost/thread/recursive_mutex.hpp>
-#include <G3D/format.h>
 #include "v8datamodel/GlobalSettings.inl"
 #include "util/Log.h"
 

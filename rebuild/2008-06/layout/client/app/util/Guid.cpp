@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8tree/Instance.h"
 #include "util/GuidRegistry.h"
-#include "util/Guid.h"
 
 const RBX::Name* localScope = NULL;
 LONG nextIndex = 0;

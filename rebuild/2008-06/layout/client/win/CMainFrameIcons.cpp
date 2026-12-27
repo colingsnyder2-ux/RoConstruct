@@ -202,9 +202,6 @@ namespace RBX
 	}
 }
 
-// Isolated ABI trial. Requires the 2008 property descriptor candidate header;
-// do not include in the live client until descriptor construction and slots agree.
-
 static __forceinline RBX::HistoryItem* findHistoryItem(RBX::HistoryRecord* record, RBX::Instance* instance)
 {
 	RBX::HistoryRecord::iterator it = record->find(instance);

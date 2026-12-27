@@ -26,9 +26,7 @@ using WinHttp::WinHttpSendRequest;
 #include "util/ContentProvider.h"
 #include <boost/iostreams/stream_buffer.hpp>
 
-// Device class names from the RTTI of their boost.iostreams buffers: .?AV?$indirect_streambuf@VWiniInetRequest_source@@ / .?AV?$stream_buffer@VWiniInetRequest_source@@ (sic) and
-// .?AV?$stream_buffer@UString_sink@@. read() shares one failure block for both early exits (hence the goto) and
-// throws through a named message string; the WinHttp source reuses the WinINet message text (string bytes in the image).
+// Device class names come from the RTTI of their boost.iostreams buffers.
 class WiniInetRequest_source : public boost::iostreams::device<boost::iostreams::input>
 {
 private:
@@ -265,9 +263,7 @@ namespace RBX
 		}
 	}
 
-// Authentic Boost 1.34.1 stream buffers used by the native HTTP transport.
-// Original destructor ranges: 005f73e0 (compressor), 005f75b0 (decompressor).
-// Source identity remains subject to original RTTI/reference verification.
+// Boost 1.34.1 stream buffers used by the HTTP transport.
 
 // Boost 1.34.1 filtering streams; pending source identity and ABI proof.
 

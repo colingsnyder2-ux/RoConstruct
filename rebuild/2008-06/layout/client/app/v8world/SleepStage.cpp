@@ -544,6 +544,7 @@ namespace RBX
 		externalBodyForceAdded = false;
 	}
 
+	// Keep this spelling: the written-out form merges the AWAKE return.
 	bool SleepStage::computeCanSleep(Assembly* a)
 	{
 		return !Primitive::disableSleep && a->getCanSleep();
@@ -724,17 +725,7 @@ namespace RBX
 	SleepStage::~SleepStage() {}
 }
 
-// Both bodies end in World 005e9b80 (`ret 8`, (Assembly*, bool):
-// events of engine-world v8world/World.h). With a trial World2008.h declaring
-// `void notifyAssemblyPhysics(Assembly* a, bool on);  // 005e9b80` (INFERRED name) onAssemblyAdded 0064aff0 is
-// IDENTICAL (171 B) and onAssemblyRemoving 0064b0a0 is 263 B with only the getState evaluation-order flip of
-// changeAssemblyState 0064ae90 (target this->getStageType() first, `lea ebp, [edi + 0x180]` hoisted). The declaration
-
 // the 2008 wake pass and computeAssemblyState (identity: SleepStage unit 0064a550..0064ca5f; callers and
-
-// 0097abc1 (only readers 0064a795 and 0064a95a; .bss between the Clump-unit statics 0097abb8 / 0097abbc and the
-// computeCanSleep spelling is required (written out as `disableSleep || !getCanSleep()` the AWAKE return merges into the
-// tail, 304 B; the ternary return gives setne / add, 293 B).
 
 namespace
 {

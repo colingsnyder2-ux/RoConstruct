@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/WedgeMesh.h"
 #include "ViewNew/QuadVolumeFace.h"
-#include "util/GuidRegistry.h"
 
 namespace RBX
 {

@@ -75,9 +75,7 @@ namespace RBX
 		workspace->moveToPoint(model.get(), dropPoint);
 	}
 
-	// 005d30c0: Instance::propArchivable (BoundProp<bool,1> 00973e74, initializer 007f28e0) set through the 2008
-	// TypedPropertyDescriptor::GetSet setValue (slot 3, +0xc). The ctor instantiates DescribedCreatable<SpawnerService,
-	// Instance, sSpawnerService>() (005d2fc0, 005d1d10) implicitly.
+	// 005d30c0.
 	SpawnerService::SpawnerService()
 	{
 		setName("SpawnerService");
@@ -105,9 +103,7 @@ namespace RBX
 		raisePropertyChanged(prop_TeamColor);
 	}
 
-	// 005d1ec0 directly. INFERRED: calls getTeamColor, which the original inlines.
-	// NEAR MISS (190 B vs 222 B): the original keeps a separate copy of the shared_ptr release on the early-return path; this build merges both exits.
-	// Rejected: early return + combined test; nested if with a named Humanoid*; positive if with inner return. Parked.
+	// 005d1ec0 (INFERRED: getTeamColor inlined). Not exact.
 	void SpawnLocation::onEvent_spawnerTouched(boost::shared_ptr<Instance> other)
 	{
 		if (!allowTeamChangeOnTouch)

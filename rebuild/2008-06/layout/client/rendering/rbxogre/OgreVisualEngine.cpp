@@ -4,7 +4,6 @@
 // Ogre::VisualEngine: Roblox's owner of the Ogre Root, scene manager, camera and render window.
 // INFERRED: +0x1c (4 bytes of the frame history) is never read or written; size 0x808 requires it.
 #include <G3D/Vector3.h>
-#include <G3D/Color4.h>
 #include <ddraw.h>
 #include <OgreRoot.h>
 #include <OgreStringConverter.h>
@@ -18,7 +17,6 @@
 #include <OgreRenderWindow.h>
 #include <OgreRenderSystem.h>
 #include <d3d9.h>
-#include "OgreRbxEntityImports/OgreVector3.h"
 #include "OgreRbx/RbxEntity2008.h"
 #include "AppUnit67C_2008/RbxSubEntity2008.h"
 

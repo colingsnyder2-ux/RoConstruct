@@ -208,15 +208,11 @@ ADAPTER1(BrickColor)                // 00636740
 
 // 0042d3f0
 
-// 0059b650: Value::get<G3D::Color3>() const: compares the held type against typeid 009463a4, calls
-// any_cast<const Color3&> 0059a880 and convert<Color3> 0056efd0 (jmp genericConvert<Color3> 0056dc00).
-// Caller: TypedPropertyDescriptor<Color3>::setVariant (call at 0059b8e6; Vector3 twin calls 0059b730 at 0059b916).
+// 0059b650: Value::get<G3D::Color3>.
 
 namespace RBX {
 namespace Reflection {
-// 0059b650
-// Same shape as the generic get<T> in Inferred_0056f0b0.cpp (which no longer instantiates Color3, so the body is
-// defined once): the stored value when the type matches, else convert<Color3>() on a copy.
+// 0059b650.
 template<>
 G3D::Color3 Value::get<G3D::Color3>() const
 {

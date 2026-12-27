@@ -491,7 +491,6 @@ void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged ev
 // (00464ea0 new(0x18), 00464f80 new(0x14)). Vtables 0081b390 / 0081b39c (RTTI), base EventDataBase (vtable 0080f860).
 #include "util/MarshaledListener.h"
 #include "v8tree/PropertyChanged.h"
-#include "util/RunStateOwner.h"
 
 // RunService / RunState: ctor 00464b60, dtor 00464ce0, ??_G 00464e00, execute 00464d70 (+ catch 00464dbe).
 

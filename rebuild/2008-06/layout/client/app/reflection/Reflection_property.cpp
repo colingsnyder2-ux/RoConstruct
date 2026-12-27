@@ -423,8 +423,7 @@ template<> void TypedPropertyDescriptor<E>::readValue(DescribedBase* instance, c
 	}
 }
 
-// INFERRED: This definition generates the dynamic atexit destructor.
-// Relocation targets remain unverified.
+// INFERRED: generates the dynamic atexit destructor.
 
 // 005c3da0
 

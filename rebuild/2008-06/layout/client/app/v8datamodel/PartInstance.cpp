@@ -63,9 +63,7 @@ namespace RBX
 	Reflection::PropDescriptor<PartInstance, bool> prop_Dragging("DraggingV1", "Behavior", &PartInstance::getDragging,
 	    &PartInstance::setDragging, Reflection::PropertyDescriptor::STREAMING);
 
-	// 00598d20: getter of the "CanCollide" descriptor (initializer 007f4892). Reads Primitive +0xa8 (dragging) and
-	// +0xab; the 2008 +0xab flag is the inverted collide flag (setter 0059dd80 stores !value there), which the shared
-	// Primitive header currently names canSleep.
+	// 00598d20: "CanCollide" getter; Primitive +0xab is the inverted collide flag.
 	bool PartInstance::askSetParent(const Instance* instance) const
 	{
 		return dynamic_cast<const ModelInstance*>(instance) != NULL;
@@ -103,9 +101,7 @@ namespace RBX
 	// contact loop of render3dAdorn 0059e4d0 (0059e99e). Zero-initialized like its neighbours.
 	bool PartInstance::showContactPoints = false;
 
-	// 00599fa0: IRenderable override (this = PartInstance + 0x1cc). Tests the static bools in the order 00975f89
-	// (showContactPoints), 8a highlightSleepParts, 8b highlightAwakeParts, 8d showPartCoord, 8c showAnchoredParts,
-	// 8e showUnalignedParts, 8f showSpanningTree (render3dAdorn 0059e4d0 reads 8a/8b at 0059e581/0059e633).
+	// 00599fa0: IRenderable override.
 	bool PartInstance::shouldRender3dAdorn() const
 	{
 		return partType == Part::CYLINDER_PART || SurfacesNeedAdorn || showContactPoints || highlightSleepParts ||
@@ -298,9 +294,7 @@ namespace RBX
 		}
 	}
 
-	// 0059dfa0: setter of the UI "formFactor" descriptor prop_formFactorUi
-	// (+0x2c4 geometry +4: getPartSizeUi 00598ce0 inlined), G3D::max(1.0, iRound(y)) through fistp/fild, uiToXmlSize
-	// 00599eb0, setPartSizeXml 0059db90, safeMove 0059b4f0. INFERRED: destroyJoints / join expanded inline (see above).
+	// 0059dfa0: setter of the UI "formFactor" property.
 	void PartInstance::setFormFactorUi(FormFactor value)
 	{
 		if (partType != Part::BLOCK_PART)
@@ -486,9 +480,7 @@ namespace RBX
 		}
 	}
 
-	// 0059ebe0: setter of the UI "Shape" descriptor prop_shapeUi (initializer
-	// (getPartSizeUi 00598ce0 inlined) through uiToXmlSize 00599eb0 into setPartSizeXml 0059db90 and safeMove 0059b4f0;
-	// safeMove again. INFERRED: destroyJoints / join expanded inline (see setPartSizeUi).
+	// 0059ebe0: setter of the UI "Shape" property.
 	void PartInstance::setPartTypeUi(Part::PartType _type)
 	{
 		if (getPartType() != _type)

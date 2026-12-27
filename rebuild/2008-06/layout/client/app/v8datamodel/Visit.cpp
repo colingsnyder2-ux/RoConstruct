@@ -42,9 +42,7 @@ namespace RBX
 {
 	namespace
 	{
-		// INFERRED: the original inlines Http's constructor and destructor; the destructor is out of line in
-		// the header, so this file-local mirror of the Http layout (two std::string members at offsets 0 and
-		// 0x1c, no vtable) is used instead, and Http::get is called through a cast.
+		// INFERRED: file-local mirror of the Http layout; the original inlines its constructor and destructor.
 		struct PingHttp
 		{
 			std::string url;

@@ -18446,22 +18446,6 @@
    "work/native-client/layout/roclib-units/0047d410.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/PartByLocalCharacterFilterResult.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_exact_00660260.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// Canonicalized exact 00660260 (PartByLocalCharacter::filterResult), 006602b0 (UnlockedPartByLocalCharacter::filterResult),",
-     "// and 006601c0 (PartInstance::getIsTransparent)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/RocketTurn.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_0062e530.cpp",
   "build": {

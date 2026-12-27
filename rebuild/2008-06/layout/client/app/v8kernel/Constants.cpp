@@ -182,9 +182,7 @@ namespace RBX
 		return force * overlap * 7500.0f;
 	}
 
-	// 0084afbc (7 floats, .rdata: 0, 1.098, 2.134, 2.427, 3.191, 4.571, 4.681), read by getKmsMaxJointForce 00649670
-	// Defined after its reader: 0064970d still loads [6] from the table (`fmul [0084afd4]`), so the initializer was not
-	// visible to the front end when getKmsMaxJointForce was compiled (defined before it, VC9 folds [6] * 0.5f).
+	// 0084afbc: defined after its reader, so the initializer is not visible to it.
 	const float Constants::MAX_LEGO_JOINT_FORCES_MEASURED[7] = {0.0f, 1.098f, 2.134f, 2.427f, 3.191f, 4.571f, 4.681f};
 
 // RBX::Constants::uiDt 006492f0: the 30 Hz UI step. INFERRED: written 1/30 (the exe holds the folded float).

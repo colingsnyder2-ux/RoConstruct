@@ -14,6 +14,7 @@
 #include "v8datamodel/ChangeHistoryService.h"
 #include "Network/Players.h"
 #include "ViewG3D2008/ViewG3D2008.h"
+#include "Network/Client2008.h"
 
 inline const RBX::Name& RBX::Verb::getName() const
 {
@@ -324,18 +325,6 @@ void CRobloxView::OnUpdateAlwaysEnable(CCmdUI* pCmdUI)
 void CRobloxView::onEvent(const RBX::Network::Players*, RBX::SuperSafeChanged)
 {
 	::PostMessageA(m_hWnd, 0x46b, 0, 0);
-}
-
-namespace RBX
-{
-	namespace Network
-	{
-		class Client
-		{
-		public:
-			static bool clientIsPresent(const Instance*, bool);
-		};
-	}
 }
 
 InsertModelFromRobloxVerb::InsertModelFromRobloxVerb(CRobloxView* view, RBX::DataModel* model)

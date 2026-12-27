@@ -130,9 +130,7 @@ namespace RBX
 		}
 	}
 
-	// 005b1830): handleTouched +0x204 disconnect 00595230, PartInstance::findParts 0059c640,
-	// DragUtilities::unJoinFromOutsiders 0060ec60, modelIsCharacter 005d9a20, getRightArm 005d8f10, getHandle 005b08a0,
-	// setCanCollide(false) 0059dd80 (2008 addition), "RightGrip" 0083d5c4, getRightArmGrip 005d7a30, buildWeld 00628fd0.
+	// 005b1830.
 	void Tool::upTo_Equipped()
 	{
 		handleTouched.disconnect();
@@ -183,9 +181,7 @@ namespace RBX
 		backendToolState = state;
 	}
 
-	// 005ffa10: findServiceProvider 004898d0 (old / new parent), backendProcessing 00495eb0, setDesiredState 005ff900,
-	// Instance::onAncestorChanged 0055acc0, rebuildBackendState 005fdb70, findLocalCharacter 0049aca0. The frontend
-	// branch for the old provider is setBackendToolStateNoReplicate(NOTHING) inlined.
+	// 005ffa10: onAncestorChanged.
 	void Tool::onAncestorChanged(const AncestorChanged& event)
 	{
 		ToolState oldState = backendToolState;
@@ -219,9 +215,7 @@ namespace RBX
 		}
 	}
 
-	// 005ffb70: CoordinateFrame != 004765e0, find<Workspace> 00491e50, raiseDrawChanged (Notifier raise 00576940 at
-	// Workspace +0x344), raisePropertyChanged 0040db00 (prop_Grip 0097b7a8), IEquipable::weld (Tool +0x1a4) setC1 005e44c0
-	// (a JointInstance member in 2008: see v8datamodel/JointInstance.h).
+	// 005ffb70: setGrip.
 	void Tool::setGrip(const G3D::CoordinateFrame& value)
 	{
 		if (value != grip)
@@ -240,10 +234,7 @@ namespace RBX
 
 	const char sTool[] = "Tool"; // 008416d0 (classDescriptor 005c3810, constructor setName)
 
-	// INFERRED: prop_Grip and the four event_* descriptors have external linkage.
-	// Dynamic initializers 007f7640, 007f76a0, 007f7700, 007f7760, 007f77c0, 007f7820, 007f7880, 007f78e0, 007f7910,
-	// 007f7930, 007f7960, 007f7990 (in this order). Grip / BackendToolState / ActivationState push STREAMING (4),
-	// GripPos / GripForward / GripUp / GripRight push UI (1).
+	// INFERRED: prop_Grip and the event_* descriptors have external linkage.
 	Reflection::PropDescriptor<Tool, G3D::CoordinateFrame> prop_Grip(
 	    "Grip", "Appearance", &Tool::getGrip, &Tool::setGrip, Reflection::PropertyDescriptor::STREAMING);
 	static Reflection::PropDescriptor<Tool, G3D::Vector3> prop_GripPos(
@@ -266,9 +257,7 @@ namespace RBX
 	Reflection::SignalDesc<Tool, void(void)> event_Activated("Activated");
 	Reflection::SignalDesc<Tool, void(void)> event_Deactivated("Deactivated");
 
-	// 005fd3e0: name_name 00975338, findAttribute 0057c2b0, getValue 0057c360, "BackendToolState" 008416e8,
-	// "ActivationState" 008416d8, Instance::readProperty 00559170. Reads the public Name::name member directly, as the
-	// "guess" in util/Name.h): string pointer in eax and binder in edx where the original has edx / ecx.
+	// 005fd3e0: readProperty.
 	void Tool::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
 	{
 		const Name* name = NULL;
@@ -375,9 +364,7 @@ namespace RBX
 		}
 	}
 
-	// 005fec80: getHandleConst 005b08a0, the Tool slot assign 005febb0 (bind of onEvent_HandleTouched 005fe030),
-	// PartInstance::event_Touched 00976164 connect 004a3340 with priority 10, handleTouched +0x204 assignment 00595540,
-	// else disconnect 00595230.
+	// 005fec80.
 	void Tool::connectTouchEvent()
 	{
 		if (const PartInstance* handle = getHandleConst())
@@ -424,9 +411,7 @@ namespace RBX
 		connectTouchEvent();
 	}
 
-	// 005ff1a0: Network::Players::findLocalCharacter 0049aca0, ServiceProvider::find<Workspace> 00491e50 into workspace
-	// +0x1ac, new ToolMouseCommand (0x2c bytes, constructor 005fe280) into toolMouseCommand +0x200,
-	// Workspace::setMouseCommand 005a1fc0.
+	// 005ff1a0.
 	void Tool::onEquipping()
 	{
 		if (getParent() && getParent() == Network::Players::findLocalCharacter(this))

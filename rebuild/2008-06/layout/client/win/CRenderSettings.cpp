@@ -381,10 +381,6 @@ namespace RBX
 		}
 	}
 
-// Without the RenderStatsItem constructor (it needs CRobloxWnd::RenderStatsItem in CRobloxView.h) the bound-item
-// instances it uses are requested explicitly; in the pending build they are implicit instances of the constructor's
-// createBoundChildItem<G3D::Stopwatch> / <int> calls.
-
 	namespace Stats
 	{
 		template class TypedStatsItem<G3D::Stopwatch>; // vtable 0081a08c, ctor 0045ecc0, update 0045ee30

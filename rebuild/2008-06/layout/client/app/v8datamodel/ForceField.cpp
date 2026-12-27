@@ -9,9 +9,7 @@ namespace RBX
 {
 	char sForceField[] = "ForceField"; // 0095c3a8 (.data; doDeclare 005bf9c0, classDescriptor 005c0400)
 
-	// 005c0400: the Described<ForceField, sForceField, FactoryProduct<...> >::classDescriptor, called by the
-	// 005c3ca0 class-registration constructor (same static-local ClassDescriptor(parent, name) shape as the other
-	// entries in the class-registration block).  sForceField is the 2008 char[] (.data at 0095c3a8), not a QBDB array.
+	// 005c0400: ForceField class descriptor.
 	template<>
 	Reflection::ClassDescriptor& Reflection::Described<ForceField, sForceField,
 	    FactoryProduct<ForceField, Instance, sForceField> >::classDescriptor()
@@ -94,11 +92,7 @@ namespace RBX
 		rendered = true;
 	}
 
-	// 0045c600 (88 B; INFERRED name: the original is a file-local helper, its name is
-	// not in the binary). Passed to for_eachChild 0045c470 by the CRobloxWnd frame body 0045e3f0 (local character from
-	// Network::Players::findLocalCharacter 0049aca0) and by Humanoid::render3dAdorn 005d9c30 (identical-code folded or
-	// shared): dynamic_cast<PartInstance*> (TypeDescriptor 0092dd50) -> setRenderImportance(1.0f) 0059dd50, otherwise
-	// Humanoid::onLocalHumanoidEnteringWorkspace per-limb setRenderImportance(1.0f) calls to every part of the character.
+	// 0045c600 (INFERRED name).
 	void setCharacterRenderImportance(Instance* instance)
 	{
 		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))

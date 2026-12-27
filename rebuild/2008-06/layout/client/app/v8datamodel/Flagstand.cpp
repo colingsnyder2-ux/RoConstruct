@@ -10,9 +10,7 @@
 
 namespace RBX
 {
-	// 0062c2e0: flagStands +0x144 (list head), checked list iterators (_invalid_parameter_noinfo); per stand the
-	// inline FlagStand teamColor +0x3fc against Flag::getTeamColor 00618380 and FlagStand::GetFlag 0062b900, then
-	// vector<FlagStand*>::push_back 004213a0; rand() % size picks the result.
+	// 0062c2e0.
 	FlagStand* FlagStandService::FindClosestEmptyStandForFlag(Flag* f)
 	{
 		if (flagStands.empty())

@@ -7,7 +7,6 @@
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Sparkles.h"
 #include "v8datamodel/Value.h"
-#include "Network/Player.h"
 
 namespace RBX
 {

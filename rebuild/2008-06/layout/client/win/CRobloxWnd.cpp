@@ -469,9 +469,6 @@ void CRobloxWnd::shutdownGraphics()
 	}
 }
 
-// (was NATIVE_CROBLOXWND_MEMBER_DECLS_PENDING: CRobloxView.h now declares these members)
-// Proposal for its owner, inside CRobloxWnd (names INFERRED from the bodies; measured against a scratch header copy
-
 int CRobloxWnd::OnCreate(LPCREATESTRUCT cs)
 {
 	if (CWnd::OnCreate(cs) == -1)

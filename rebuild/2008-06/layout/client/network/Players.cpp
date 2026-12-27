@@ -105,9 +105,7 @@ namespace RBX
 using namespace RBX;
 using namespace RBX::Network;
 
-// Dynamic initializers 007f17c0..007f1a30, in this order.
-// ReportAbuse (007f18c0) and SetAbuseReportUrl (007f1980) push security level 4; the current reflection/function.h
-// FunctionDescriptor::Security names only 0 and 1, so the value is cast until that header gains the 2008 enumerator.
+// ReportAbuse and SetAbuseReportUrl push security level 4, which FunctionDescriptor::Security does not name.
 static Reflection::PropDescriptor<Players, int> propPlayerCount(
     "NumPlayers", "Data", &Players::numPlayers, NULL, Reflection::PropertyDescriptor::UI); // 009703a8
 static Reflection::PropDescriptor<Players, int> propPlayerMaxCount("MaxPlayers", "Data", &Players::getMaxPlayers,
@@ -353,11 +351,7 @@ namespace RBX
 
 	namespace Network
 	{
-		// 00496c20: callers Players::chat 0049cb30 and 0049d770; default-constructs
-		// time +0x00, message +0x1c from the const char*, copies source +0x38, clears destination +0x40, then
-		// makeGuidString 005a80d0 fills +0x00 (EH states 1..4 follow the member order).
-		// 0049acd0: static Players::getPlayerFromCharacter (callers include
-		// SpawnLocation touched 005d1ec0 and 006195b0): find<Players> 00491d50, shared_from 00618a40,
+		// 00496c20.
 		Player* Players::getPlayerFromCharacter(Instance* character)
 		{
 			Players* players = ServiceProvider::find<Players>(character);

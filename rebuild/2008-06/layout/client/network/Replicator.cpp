@@ -108,9 +108,7 @@ namespace RBX
 			for_eachChild(&checkDisconnect);
 		}
 
-// 2008-06 native RBX::Network::Replicator::readItems 004b8970 (inactive; INFERRED name). Shape from the analog of the
-// 0 or >3 reads a full 32-bit type), dispatch (1 readInstanceDelete, 2 readInstanceNew, 3 readChangedProperty, 4 readMarker,
-// 0 ends the loop) and remember the last type in counter0 (+0x2d5c).
+// 004b8970: readItems (INFERRED name).
 
 		void Replicator::readItems(RakNet::BitStream& stream)
 		{
@@ -504,9 +502,7 @@ namespace RBX
 				serialize<std::string>(property, stream);
 		}
 
-		// 004b7f20 (name INFERRED, see Replicator2008.h; getDefault 004b4bb0, serializeValue 004b6890,
-		// operator<<(bool) 004a5b10, NetworkSettings::singleton 0049e890 +0x131 / +0x132, StandardOut::print 005693a0).
-		// Not exact (848 of 938 bytes): the target releases the StandardOut shared_ptr inline after the first two prints.
+		// 004b7f20 (INFERRED name). Not exact.
 		void Replicator::writeProperties(const Instance* instance, RakNet::BitStream& stream)
 		{
 			const Instance* defaultInstance = getDefault(instance->getClassName());
@@ -546,9 +542,6 @@ namespace RBX
 			}
 		}
 
-		// 0x94, GetAveragePing 0x8c, GetLastPing 0x90 (twice), formatValue(double, const char*, ...) 005c8f20 with
-		// "%d avg:%d best:%d" 00825008, formatValue<unsigned int> 005c9140 on waitItems.size() (+0x2b70),
-		// "%.1g%%" 00825000, formatMem 005c8ea0.
 		void Replicator::ReplicatorStatsItem::update()
 		{
 			if (replicator->peer)
@@ -694,9 +687,6 @@ namespace RBX
 			replicator.onSentMarker(id);
 		}
 
-		// the `mov al,1; ret 4` block first. Rejected: raw member comparison with `if (...) return true` (59 B, block
-		// order swapped), locals, single `return a || b` (63 B), direct `return instance == findLocalCharacter` (63 B).
-		// it out of line only (00422ae0), so the inlined first level is spelled here.
 		static inline bool isDescendentOfInline(const Instance* self, const Instance* ancestor)
 		{
 			Instance* thisParent = self->getParent();
@@ -826,9 +816,6 @@ namespace RBX
 			return true;
 		}
 
-		// 004adfd0 on instance +0x104), new(0x14) ChangePropertyItem with Instance::propParent 00973d34 and
-		// shared_ptr<Item> 004ac160, else disconnectReplicationData 004afd00, pendingNewInstances erase and new(0x10)
-		// DeleteInstanceItem 004afe90 with shared_ptr<Item> 004ac1f0; list push_back 004ad860 / 004acb50).
 		void Replicator::onParentChanged(boost::shared_ptr<Instance> instance)
 		{
 			if (containerConnections.find(instance->getParent()) != containerConnections.end())
@@ -1099,9 +1086,7 @@ namespace RBX
 			    MESSAGE_INFO, "Replicator: Last item %d, Last name %s", counter, lastName ? lastName->c_str() : "NULL");
 			StandardOut::singleton()->print(
 			    MESSAGE_ERROR, "Replicator: Can't find object for %s:%d", id.scope->c_str(), id.index);
-			// BROWSER DEVIATION (was RBXCRASH, an intentional null write): throw so the
-			// replicator's OnReceive can drop this one connection instead of killing the
-			// whole server process. A malformed or hostile client packet must not be a DoS.
+			// BROWSER DEVIATION: throw instead of crashing, so a bad packet drops only its connection.
 			throw std::runtime_error(std::string("Replicator: Can't find object for ") + id.scope->c_str());
 		}
 
@@ -1557,12 +1542,7 @@ namespace RBX
 		return ptr != other.ptr;
 	}
 
-// Not exact (2005 of 2006 bytes): register and stack slot allocation differs.
-// RBX::Network::Replicator::readInstanceNew 004b7250 (INFERRED name). Shape after the mined
-// class index (classNames bits +0x2bec), look the instance up by guid (0049ba80) or create it, register the guid,
-// addReplicationData 004b52b0, read the "removeOnClose" bit, readProperties 004b6f00, replicates (slot 16), then for a
-// non-service the parent property or, for a service / illegal instance, just the parent id; resolvePendingBindings
-// 004a9250 and the stats counters (+0x2b88 item +0x174 / +0x178).
+// 004b7250: readInstanceNew (INFERRED name). Not exact.
 
 	namespace Network
 	{

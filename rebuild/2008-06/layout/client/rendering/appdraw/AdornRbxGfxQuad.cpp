@@ -433,23 +433,11 @@ namespace Ogre
 
 #include "RbxGraphics/Adorn2008.h"
 #include <OgreSceneManager.h>
-#include <OgreEntity.h>
-#include <OgreSubEntity.h>
 #include <OgreManualObject.h>
+#include "OgreRbx/RbxEntity2008.h"
 
 namespace Ogre
 {
-	class RbxSubEntity : public SubEntity, public ShadowCaster
-	{
-	public:
-		virtual ~RbxSubEntity();
-		virtual void setFloat138(float);
-		virtual float getFloat138() const;
-		void setLodMesh(unsigned int, SubMesh*);
-		SubMesh* getLodMesh(unsigned int);
-		void setLod(unsigned int);
-	};
-
 	class RbxSceneNode : public SceneNode
 	{
 		typedef std::map<unsigned long, Matrix4*> TransformMap;
@@ -465,24 +453,6 @@ namespace Ogre
 		virtual const Sphere& getSphere(unsigned long) const;
 	};
 	class RbxEntityEntry;
-
-	class RbxEntity : public Entity
-	{
-		void* field274;
-		bool field278, field279, field27a;
-		AxisAlignedBox field27c;
-		float field29c;
-		int field2a0;
-		std::vector<RbxEntityEntry> field2a4;
-
-	public:
-		RbxEntity();
-		virtual ~RbxEntity();
-		void setMesh(MeshPtr);
-		void setContext18(void*);
-		RbxSubEntity* addSubEntity(SubMesh*, unsigned int);
-		void mergeBounds(AxisAlignedBox);
-	};
 
 	SharedPtr<RbxFont> loadRbxFont(const std::string&);
 }

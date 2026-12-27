@@ -4,7 +4,6 @@
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/Flag.h"
 #include "v8datamodel/Seat.h"
-#include "reflection/Metadata.h"
 #include "util/Color.h"
 
 namespace RBX

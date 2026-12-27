@@ -553,9 +553,6 @@ namespace RBX
 			desiredLighting = lighting = G3D::Lighting::create();
 			rootNode = NULL;
 
-			// The clear colour goes through the out-of-line G3D Color4(const Vector4&) (Color4.cpp; call 007ab068 ->
-			// 00476550, ret 4) into a named local, then the inline operator= copies it from the stack to +0x14.
-			// (A Color4 copy ctor would be inline: G3D Color4.inl.)
 			G3D::Color4 clearColor(G3D::Vector4(0.5f, 0.5f, 1.0f, 1.0f));
 			colorClearValue = clearColor;
 		}
@@ -687,32 +684,7 @@ namespace RBX
 {
 	namespace RenderNew
 	{
-		// 007a9d30 (thiscall, ret 8; called once from render 007ab2de as (engine, effectSettings +0x2f6)).
-		// INFERRED name: the registry has only func_007a9d30; the 2007 client's same helper is
-		// RenderLibNew/RenderScene.cpp RenderScene::FUN_0052c9b0(Ogre::VisualEngine*, bool) (shape source).
-		// 2008 evidence: scene manager = engine +0x4; setAmbientLight(ambient +0x354, alpha 1); colour-shift
-		// averages * 0.3333f (008749d4) of +0x344 (bottom) / +0x338 (top); brightness +0x350 clamped to
-		// [0.05, 5]; per shadowed light (Lighting +0x4c / +0x50, GLight stride 0x50, colour +0x40) "rbxlight"
-		// 008749c8 + StringConverter<int> 005bdef0, hasLight / getLight / createLight (SceneManager slots +0x8c /
-		// +0x88 / +0x84), the log strings 008749b0 / 00874990, setCastShadows inline (+0xa4), RbxEntity bounds
-		// (+0x27c, extent +0x294) radius * 0.8585f * 1.3f, setType(LT_POINT), setDiffuseColour / setPosition /
-		// setSpecularColour; stale "rbxlight<n>" destroyed (slot +0x90); with one shadowed light the "rbxfl"
-		// 00874980 fill light (0.4f 00832a18, 2000.0f 00874988, converter 006784f0); the trailing ambient average
-		// (Color3::operator/ 00514c40) and the first light's position.xyz() (00514890) results are unused.
-		// The second argument (EffectSettings::_useAllLightsInUnshadowedPass) is not read.
-		// NEAR MISS (2446 B -> 2633 B against 2616 B). Kept: the address-compare specular block, the
-		// create-first hasLight branch, the named specularScale copy. Rejected: r+g+b sum spelling (no change, /fp:fast
-		// reorders), a named diffuseScale copy before the diffuse product (2585 B), `specular = specular * (0.5f/peak)`
-		// (no change). Remaining: frame 0x118 vs 0x130 (the target has 0x18 more bytes of locals), the destroy loop is
-		// rotated/duplicated in ours, setCastShadows is `cmp [+0x2f4],0; setne` (a non-bool source) and the colour-shift
-		// sums load b, g, r.
-		// 2620 B against 2616 B (frame 0x124 vs 0x130). Kept: the compared Color3 is a block-scope local in the
-		// light loop and the ambient average a separate end-of-function local (2633 -> 2620 B, frame 0x118 -> 0x124); the
-		// ambient average sums ambientTop + ambientBottom (the target adds bottom.g+top.g, bottom.b+top.b, top.r+bottom.r,
-		// which the 2007 bottom + top spelling mirrors; that block now matches). Rejected: dropping /fp:fast from the unit
-		// (motivated by the target's two separate fmul 0.8585f / 1.3f, ours folds them into one constant): 3143 B and nine
-		// exact siblings lost. Remaining: the radius constant product is folded in ours, setCastShadows `cmp/setne`, the
-		// colour-shift sums' operand order, and the stack-slot assignment (0xc bytes of locals still missing).
+		// 007a9d30 (INFERRED name).
 		void RenderScene::updateLights(Ogre::VisualEngine* engine, bool useAllLights)
 		{
 			Ogre::SceneManager* sceneManager = engine->sceneManager;
@@ -781,13 +753,9 @@ namespace RBX
 				light->setDiffuseColour(diffuse.r, diffuse.g, diffuse.b);
 				light->setPosition(source.position.x * radius + center.x, source.position.y * radius + center.y,
 				    source.position.z * radius + center.z);
-				// 007aa19b..007aa22d: the target compares &lightingTerm1 (+0x36c) with the address of a stack Color3
-				// (esp+0x118, the slot the trailing ambient average is written to after the loops); equal -> normalise the colour so its
-				// largest component (std::max by reference) is at least 0.5, else scale by Color3(lightingTerm1).
+				// Normalise the colour so its largest component is 1.
 				G3D::Color3 specular = source.color;
-				// INFERRED: a never-written loop-scope Color3 whose address is compared below; the target's
-				// compared slot (esp+0x118) is only written after the loops (by the trailing ambient average), which fits
-				// a block-scope object sharing its slot with that later local. Function-scope spelling: 2633 B, this: 2620 B.
+				// INFERRED: never written; only its address is compared.
 				G3D::Color3 specularTag;
 				if (static_cast<const void*>(&lightingTerm1) == static_cast<const void*>(&specularTag))
 				{

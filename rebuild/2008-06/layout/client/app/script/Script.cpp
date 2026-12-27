@@ -3,7 +3,6 @@
 #include "script/ScriptContext.h"
 #include "LuaFunctionCom2008.h"
 #include "util/TextureId.h"
-#include "CRenderSettings.h"
 #include "v8datamodel/Feature.h"
 #include "reflection/reflection.inl"
 #include "reflection/type.inl"

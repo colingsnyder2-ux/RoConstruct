@@ -17,9 +17,7 @@ namespace RBX
 	Reflection::PropDescriptor<Lighting, std::string> prop_Time(
 	    "TimeOfDay", "Data", &Lighting::getTimeStr, &Lighting::setTimeStr, Reflection::PropertyDescriptor::STANDARD);
 
-	// Reflected functions, initializers 007f6a50..007f6b10 (after prop_GeographicLatitude 007f6a10, before ShadowColor):
-	// BoundFuncDesc ctors 005e1560 (float), 005e1690 (Vector3), 005e1780 (double), 005e18c0 (void(double), "minutes"),
-	// all NeedTrustedCaller (push 0). INFERRED: object names; the binary records none.
+	// Reflected functions.
 	static Reflection::BoundFuncDesc<Lighting, float(), 0> func_GetMoonPhase(
 	    &Lighting::getMoonPhase, "GetMoonPhase", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097a8c0
 	static Reflection::BoundFuncDesc<Lighting, G3D::Vector3(), 0> func_GetMoonDirection(
@@ -100,9 +98,7 @@ namespace RBX
 		}
 	}
 
-	// 005e2420 (103 B, float by value, ret 4): compares with brightness +0x288 (fucom, test ah 0x44), stores, raises the
-	// Brightness descriptor 0097a980, fires event_LightingChanged(false), then RunService::invalidateRunViews 00555350.
-	// INFERRED: descriptor object name and "Appearance" category follow desc_ShadowColor above.
+	// 005e2420.
 	Reflection::PropDescriptor<Lighting, float> desc_Brightness("Brightness", "Appearance", &Lighting::getBrightness,
 	    &Lighting::setBrightness, Reflection::PropertyDescriptor::STANDARD);
 
@@ -160,9 +156,6 @@ namespace RBX
 		setTime(boost::posix_time::seconds(value * 60.0));
 	}
 
-	// 0097a9f8, dynamic initializer 007f6a10 (??__Eprop_GeographicLatitude@RBX@@YAXXZ, a namespace-scope static as
-	// prop_Time): PropDescriptor<Lighting, float> ctor, "GeographicLatitude" 0083df64 / "Data" 00822490, getter 005df490,
-	// setter 005e2670, flags 5 (STANDARD).
 	Reflection::PropDescriptor<Lighting, float> prop_GeographicLatitude("GeographicLatitude", "Data",
 	    &Lighting::getGeographicLatitude, &Lighting::setGeographicLatitude, Reflection::PropertyDescriptor::STANDARD);
 

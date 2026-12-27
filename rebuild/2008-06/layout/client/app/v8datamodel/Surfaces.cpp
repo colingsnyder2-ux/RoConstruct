@@ -102,9 +102,7 @@ namespace RBX { namespace Reflection {
 		}
 	};
 
-	// vftable 00840374 (id 1): dtor, isReadOnly 0060a2f0 (false), isWriteOnly 00565950 (true), equalValues 005eed40,
-	// 005eed50 / 005eee80 throw std::runtime_error, hasStringValue 0060a2f0, getStringValue 005eecf0,
-	// setStringValue 005eedf0, read 0056be00 (base), writeValue 00458e90 (empty), readValue 005eecc0.
+	// vftable 00840374.
 	template<NormalId id>
 	class SurfaceDescriptor : public Reflection::PropertyDescriptor
 	{
@@ -387,9 +385,7 @@ namespace RBX { namespace Reflection {
 	static SurfacePropDescriptor<NORM_Z, float> desc_BackParamB("BackParamB", "Surface Inputs", &Surface::getParamB,
 	    &Surface::setParamB, Reflection::PropertyDescriptor::STANDARD);
 
-	// 005ec9f0 (target decorated name returns const bool: ?isSurfaceDescriptor@Surfaces@RBX@@SA?B_N...; the read-only
-	// header declares plain bool). The if chain gives the target's mov al,1 / final sete al; an || chain and an if chain
-	// ending in "return &descriptor == &desc_BackType" do not.
+	// 005ec9f0: the if chain is required.
 	bool Surfaces::isSurfaceDescriptor(const Reflection::PropertyDescriptor& descriptor)
 	{
 		if (&descriptor == &desc_TopType)

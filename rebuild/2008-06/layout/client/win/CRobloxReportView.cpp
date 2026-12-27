@@ -116,9 +116,7 @@ void CRobloxReportView::onMarshaledEvent(const RBX::Instance* source, RBX::Child
 CString f(bool includeDate);
 double getLocalTimeOfDay();
 
-// INFERRED: the benchmark log statics of this unit. Only 00456c30 / 00456820 reference them: 0096dbb1 is a bss bool
-// that no code writes (the log is compiled in but off), 00932028 a .data double initialised to -1.0 (first sample
-// time), 00931800 a .data float 60.0 (seconds between samples, compared as `* 1.01`), 0096dd84 the FILE*.
+// INFERRED: benchmark log statics.
 static bool benchmarkEnabled = false;   // 0096dbb1
 static double benchmarkStart = -1.0;    // 00932028
 static float benchmarkInterval = 60.0f; // 00931800
@@ -150,10 +148,7 @@ void CRobloxReportView::updateStats()
 	}
 }
 
-// Original 00456820 (1038 B, registry placeholder; INFERRED name logRecords): writes "<indent><name> = <value>\n" for
-// every record whose value caption is not empty, skipping the "Render" and "Sound" subtrees, and recurses into child
-// records with the indent extended by "<name>::". The name / value items are found by dynamic_cast over the
-// record's items (TypeDescriptors 00932114 CNameItem, 00932168 CValueItem; the last match wins).
+// 00456820 (INFERRED name logRecords).
 void CRobloxReportView::logRecords(CXTPReportRecords* records, CString indent)
 {
 	for (int i = 0; i < records->GetCount(); ++i)

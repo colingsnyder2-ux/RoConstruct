@@ -22,6 +22,26 @@ namespace RBX
 		return HitTestFilter::IGNORE_PRIM;
 	}
 
+	HitTestFilter::Result PartByLocalCharacter::filterResult(const Primitive* testMe) const
+	{
+		if (character && head)
+		{
+			const PartInstance* part = PartInstance::fromPrimitiveConst(testMe);
+			// character.get() here gives the same code with ecx and edx swapped in the return below
+			if (part->isDescendentOf(reinterpret_cast<ModelInstance* const&>(character)))
+				return head->getIsTransparent() ? HitTestFilter::IGNORE_PRIM : HitTestFilter::STOP_TEST;
+		}
+		return HitTestFilter::INCLUDE_PRIM;
+	}
+
+	HitTestFilter::Result UnlockedPartByLocalCharacter::filterResult(const Primitive* testMe) const
+	{
+		HitTestFilter::Result result = PartByLocalCharacter::filterResult(testMe);
+		if (result == HitTestFilter::INCLUDE_PRIM)
+			result = Unlocked::unlocked(testMe) ? HitTestFilter::INCLUDE_PRIM : HitTestFilter::STOP_TEST;
+		return result;
+	}
+
 	HitTestFilter::Result FilterStairs::filterResult(const Primitive* testMe) const
 	{
 		if (model)

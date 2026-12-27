@@ -1,11 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/UserController.h"
-#include "v8datamodel/PVInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "tool/ResizeTool.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/PartInstance.h"
-#include "v8datamodel/Camera.h"
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
 #include "reflection/reflection.inl"

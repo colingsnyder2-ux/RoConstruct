@@ -1,15 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8kernel/Connector2008.h"
-#include "v8kernel/Constants.h"
 #include "util/Profiling.h"
 #include "v8kernel/Kernel2008.h"
 #include "v8kernel/KernelData2008.h"
-#include <vector>
-#include "v8kernel/Link.h"
-#include <map>
 #include "v8datamodel/BrickColor.h"
-#include "G3D/Color4.h"
 #include <boost/thread/recursive_mutex.hpp>
 
 namespace RBX
@@ -404,9 +399,7 @@ Link::~Link() {}
 
 #pragma float_control(pop)
 
-// INFERRED: Cache member names; member types evidenced by the constructor 004f1990
-// (two std::map<BrickColor::Number, Color4> at +0/+0x20, GuidRegistryMutex at +0x40) and operator new(0x4c).
-// INFERRED: free function name initialize (registry identity-unlock); stores the Cache at 00972880.
+// INFERRED: cache member and function names.
 
 namespace PlayerNativeMaterial
 {

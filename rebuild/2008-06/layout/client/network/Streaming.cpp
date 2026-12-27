@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "v8datamodel/BrickColor.h"
-#include "reflection/property.h"
 #include <BitStream.h>
 #include <StringCompressor.h>
 #include <G3D/vectorMath.h>

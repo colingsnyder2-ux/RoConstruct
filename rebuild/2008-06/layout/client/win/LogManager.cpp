@@ -38,9 +38,7 @@ inline CrashReporter::CrashReporter()
 	singleton = this;
 }
 
-// 00427a20 (MainLogManager::startCrashReporter 00428180 news 0x7d0 and calls it): minidumpType +0x7cc, vptr 00810320,
-// actionToTake = 0xc, pathToMinidump +0x108 and appName +8 copied, appVersion +0x88 from
-// CVersionInfo(_AtlBaseModule.m_hInst 0097f2ac).GetFileVersionAsString().
+// 00427a20.
 RobloxCrashReporter::RobloxCrashReporter(const char* pathToMinidump, const char* appName, MINIDUMP_TYPE minidumpType)
 {
 	controls.minidumpType = minidumpType;

@@ -183,9 +183,7 @@ namespace RBX
 			}
 		}
 
-		// 004c6f70 (ret 4): false (the receiver drops the item) for a dragged part (getDragging 00598d10) or one
-		// without an assembly; otherwise plays the newest sample not later than time - interval (unsigned to double
-		// through the 2^32 corrections 00811240 / 00819778), lerping toward the next newer one.
+		// 004c6f70.
 		bool InterpolatingPhysicsReceiver::PartItem::step(unsigned int time)
 		{
 			if (part->getDragging())

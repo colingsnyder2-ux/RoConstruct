@@ -83,10 +83,7 @@ typedef boost::_bi::bind_t<void, void(__cdecl*)(const boost::function0<void>&, R
 
 // 00577650
 
-// 0057b760 function0<void>::function0<PrintExceptionBind>(PrintExceptionBind, int): new 0x38, _Construct 00577b20,
-// stores vtable 008302ec (ret 0x3c = the by-value bind_t plus the enable_if int).
-// INFERRED: explicit instantiation of the SFINAE-constrained constructor is rejected by cl 15.00 (C2770), so it is
-// emitted by use; inline_depth(0) keeps it out of line like the original.
+// 0057b760: function0<void>::function0<PrintExceptionBind> (INFERRED explicit instantiation).
 #pragma inline_depth(0)
 
 // 00577970 boost::bind(&StandardOut::print_exception, function0<void>, MessageType, bool), called with 005696f0.

@@ -30,9 +30,7 @@ namespace RBX
 	}
 }
 
-// LuaAllocator::realloc (the LuaAllocator code is 005c8930..005c8e30: clearHeapMax 005c8930,
-// getHeapStats 005c8960, the singleton_pool<LuaAllocator, 16/32> malloc/free helpers 005c8b60 / 005c8ba0 / 005c8bd0 /
-// LuaAllocator::alloc (static) from ScriptContext, which forwards to the member below.
+// LuaAllocator::realloc.
 
 void LuaAllocator::clearHeapMax()
 {

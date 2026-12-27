@@ -2,10 +2,8 @@
 #include "boost/cast.hpp"
 
 #include "AppUnit558_2008/InstanceDescendantRemoving2008.h"
-#include "reflection/Metadata.h"
 #include "v8datamodel/DataModel.h"
 #include "AppLeaves2008/RobloxModule2008.h"
-#include "util/Object.inl"
 
 namespace RBX
 {

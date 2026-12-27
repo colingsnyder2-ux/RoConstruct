@@ -8,7 +8,6 @@
 #include "OgreRbx/RbxSubMesh2008.h"
 #include <OgreLogManager.h>
 #include <OgreStringConverter.h>
-#include <OgreAxisAlignedBox.h>
 #include <OgreMeshManager.h>
 #include "reflection/Metadata.h"
 

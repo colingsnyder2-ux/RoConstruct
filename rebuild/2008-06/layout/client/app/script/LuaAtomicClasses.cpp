@@ -1263,7 +1263,6 @@ static void assignLuaValue(Property p, lua_State* L, int index)
 	    G3D::format("Unable to set property %s, type %s", descriptor.name.c_str(), descriptor.type.name.c_str()));
 }
 
-// TODO: not yet exact (stack frame is larger)
 template<>
 void ObjectBridge::on_newindex(boost::shared_ptr<DescribedBase>& object, const char* name, lua_State* L)
 {

@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Log.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
-#include <afxwin.h>
 
 namespace RBX
 {
