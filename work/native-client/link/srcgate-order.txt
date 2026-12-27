@@ -5,7 +5,6 @@ client_win_CLuaHtmlView.cpp.obj
 client_app_humanoid_Freefall.cpp.obj
 client_network_Replicator.cpp.obj
 client_app_humanoid_Balancing.cpp.obj
-client_rbxview_AtomicInt32Decrement.cpp.obj
 client_app_v8world_JointStageOnPrimitiveAdded.cpp.obj
 client_rendering_appdraw_AdornRbxGfxQuad.cpp.obj
 client_app_humanoid_Flying.cpp.obj
