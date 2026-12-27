@@ -1081,16 +1081,25 @@ namespace RBX
 
 		static Reflection::SignalDesc<Marker, void(void)> event_Received("Received");
 
-		// Logs a reference to an unknown object and throws to drop the connection.
+		// Logs a reference to an unknown object, then crashes on purpose; built without optimisation so that the crash dump keeps
+		// the id's parts (004abaf0).
+#pragma optimize("", off)
 		void reportNullBinding(Guid::Data id, int counter, const Name* lastName)
 		{
 			StandardOut::singleton()->print(
 			    MESSAGE_INFO, "Replicator: Last item %d, Last name %s", counter, lastName ? lastName->c_str() : "NULL");
 			StandardOut::singleton()->print(
 			    MESSAGE_ERROR, "Replicator: Can't find object for %s:%d", id.scope->c_str(), id.index);
-			// BROWSER DEVIATION: throw instead of crashing, so a bad packet drops only its connection.
-			throw std::runtime_error(std::string("Replicator: Can't find object for ") + id.scope->c_str());
+
+			int index = id.index;
+			BOOL isLocal = id.scope == &Guid::getLocalScope();
+			do
+			{
+				int* crash = NULL;
+				*crash = crash[1];
+			} while (false);
 		}
+#pragma optimize("", on)
 
 		const char sReplicator[] =
 		    "NetworkReplicator"; // 008244e4 (RTTI $1?sReplicator@23@3QBDB; classDescriptor 004b3800)

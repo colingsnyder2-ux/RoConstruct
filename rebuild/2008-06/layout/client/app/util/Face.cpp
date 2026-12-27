@@ -250,25 +250,22 @@ namespace RBX
 	// Returns the part of the other face that overlaps this one, expressed on this face.
 	Face Face::projectOverlapOnMe(const Face& other) const
 	{
-		G3D::Vector3 normal = getU();
-		G3D::Vector3 v2 = getV();
-
+		float f0min, f0max, f1min, f1max;
 		float minL[2];
 		float maxL[2];
+		G3D::Vector3 normal[2] = {getAxis(0), getAxis(1)};
+
 		for (int i = 0; i < 2; ++i)
 		{
-			float f0min, f0max;
-			minMax(c0, normal, f0min, f0max);
+			minMax(c0, normal[i], f0min, f0max);
+			other.minMax(c0, normal[i], f1min, f1max);
 
-			float f1min, f1max;
-			other.minMax(c0, normal, f1min, f1max);
-
-			minL[i] = G3D::min(f0min, f1min);
-			maxL[i] = G3D::max(f0max, f1max);
+			minL[i] = std::max(f0min, f1min);
+			maxL[i] = std::min(f0max, f1max);
 		}
 
-		return Face((normal * minL[1]) + (v2 * minL[1]) + c0, (normal * minL[1]) + (v2 * minL[0]) + c0,
-		    (normal * maxL[1]) + (v2 * minL[0]) + c0, (normal * maxL[1]) + (v2 * minL[1]) + c0);
+		return Face(normal[0] * minL[0] + normal[1] * minL[1] + c0, normal[0] * minL[0] + normal[1] * maxL[1] + c0,
+		    normal[0] * maxL[0] + normal[1] * maxL[1] + c0, normal[0] * maxL[0] + normal[1] * minL[1] + c0);
 	}
 
 	// Builds a face from one side of a bounding box.
