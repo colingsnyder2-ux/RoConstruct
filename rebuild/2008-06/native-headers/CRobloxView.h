@@ -108,7 +108,7 @@ public:   // DECLARE_MESSAGE_MAP leaves the access at protected
     void swapBuffers();                   // INFERRED placeholder name: restores the window state when f8a is set; body not recovered
     void applyPendingThrottle();                   // INFERRED placeholder name: applies pendingThrottle under the shared lock; body not recovered
     void draw(int);                        // 0045e6c0, INFERRED name (OnPaint 0045eaa0 -> draw; mode 2 -> render 0045bc80, else doRender 0045e3f0)
-    void render(int);                      // 0045bc80, INFERRED name (AutoRecover_0045bc80 calls it run)
+    void render(bool);                     // 0045bc80, INFERRED name (AutoRecover_0045bc80 calls it run)
     bool tryPaint();                       // 0045e910, INFERRED name: paints under a CPaintDC, returns whether it drew
     bool repaintIfResized();               // 0045e7a0, INFERRED name: paint-rect size check, else draw(1)
     void doRender(int);                    // 0045e3f0

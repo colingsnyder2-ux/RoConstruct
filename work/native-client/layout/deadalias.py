@@ -11,9 +11,13 @@ for f in fs:
     if f in dead or f==la or f in ch: continue
     if not p.exists(): print('no obj',f); continue
     b=p.read_bytes(); live|={l for l,k in K.items() if k in b}
+seen={fold.on(f) for f in fs}|{fold.on(f) for f in [*dead,*ch]}
+for p in fold.OBJ.glob('libraries_*.obj'):   # library units
+    if p.name not in seen: b=p.read_bytes(); live|={l for l,k in K.items() if k in b}
 C=fold.comp()
-for f,t in texts.items():
-    m,e=C(f,open(t,encoding='latin-1').read(),C.flags(f)); assert m,(f,e[:300]); live|={l for l,k in K.items() if k in m.b}
+from concurrent.futures import ThreadPoolExecutor
+for f,(m,e) in zip(texts,ThreadPoolExecutor(6).map(lambda i:C(i[0],open(i[1],encoding='latin-1').read(),C.flags(i[0])),texts.items())):
+    assert m,(f,e[:300]); live|={l for l,k in K.items() if k in m.b}
 # keep what another alias points at
 rm=[l for l in K if l not in live and T.count('='+K[l].decode()+'"')==0]
 s=next(o for o in g if o['op']=='subst' and o['pairs'][0][1]==''); s['pairs']=[[l+'\n',''] for l in rm]

@@ -2,6 +2,7 @@
 missing = a name only a removed or rewritten unit defined, which a remaining unit still uses;
 winner  = an inline whose linked copy lived in a removed or rewritten unit and whose next copy has another body."""
 import json, re, sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent)); import fold
 
@@ -9,9 +10,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent)); import fold
 def main(p):
     ops = json.load(open(p)); C = fold.comp(); la = 'client/app/util/LinkerAliases.cpp'; norm = fold.Coff.norm
     dead = {o['path'] for o in ops if o['op'] == 'delete'} | {f for o in ops for f in (o.get('from') or [])}; new = {}
-    for o in ops:
-        if 'text' in o:
-            m, e = C(o['into'], Path(o['text']).read_text(encoding='latin-1'), o.get('flags') or C.flags(o['into']))
+    T = [o for o in ops if 'text' in o]
+    with ThreadPoolExecutor(6) as ex:
+        for o, (m, e) in zip(T, ex.map(lambda o: C(o['into'], Path(o['text']).read_text(encoding='latin-1'), o.get('flags') or C.flags(o['into'])), T)):
             if m is None: print('compile', o['into'], *[l[-200:] for l in e.splitlines() if 'error' in l][:3], sep='\n  '); return 1
             new[o['into']] = m
     gone = {fold.on(f) for f in dead | set(new)}; ids = {fold.on(f): f for f in dead | set(new)}

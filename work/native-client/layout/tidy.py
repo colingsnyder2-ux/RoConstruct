@@ -1,63 +1,77 @@
-"""tidy.py [--dry] [REL ...]: one consistent look for the client .cpp files. Joins `} namespace X {` seams left by merges, drops the
-repeated explicit-instantiation note, then runs clang-format (Allman, tabs, 120 columns, includes never sorted). Files with #line are
-left alone (their asserts embed __LINE__). The code with all whitespace, comments and joined seams removed must stay the same."""
-import re, subprocess, sys
-from concurrent.futures import ThreadPoolExecutor
+"""tidy.py REL...: mechanical junk removal -> clean/<REL with / as __>. Merge reopened namespaces, drop empty ones,
+duplicate includes/declarations, merge banners, double blank lines. No token changes otherwise."""
+import re, sys
 from pathlib import Path
-L = Path(__file__).resolve().parents[3] / 'rebuild/2008-06/layout'; CF = r'C:\Program Files\LLVM\bin\clang-format.exe'
-STYLE = ('{BasedOnStyle: Microsoft, Standard: c++03, UseTab: ForIndentation, IndentWidth: 4, TabWidth: 4, ColumnLimit: 120, SortIncludes: Never, NamespaceIndentation: All, '
-         'PointerAlignment: Left, DerivePointerAlignment: false, ReflowComments: false, BreakStringLiterals: false, FixNamespaceComments: false, MaxEmptyLinesToKeep: 1, '
-         'AllowShortFunctionsOnASingleLine: Inline, AllowShortIfStatementsOnASingleLine: Never, AllowShortLoopsOnASingleLine: false, AllowShortEnumsOnASingleLine: true, '
-         'AccessModifierOffset: -4, BreakConstructorInitializers: BeforeColon, AlwaysBreakTemplateDeclarations: Yes, SpaceAfterTemplateKeyword: false, '
-         'KeepEmptyLinesAtTheStartOfBlocks: false, SortUsingDeclarations: false, InsertBraces: false, RemoveBracesLLVM: false, PackConstructorInitializers: CurrentLine, '
-         'AlignAfterOpenBracket: DontAlign, ContinuationIndentWidth: 4, SeparateDefinitionBlocks: Always, IndentExternBlock: NoIndent, IndentPPDirectives: None}')
-TOK = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'', re.S)
-NOTE = re.compile(r'(?m)^[ \t]*// Explicit instantiations: they give this file[^\n]*\n(?:[ \t]*//[^\n]*\n)*|^// Names or fields marked "// INFERRED:"[^\n]*\n')
+L = Path(__file__).resolve().parents[3] / 'rebuild/2008-06/layout/client'; OUT = Path('clean')
 
+def mask(t):      # comments, strings, preprocessor lines -> spaces (same length)
+    return re.sub(r'//(?:[^\n]*\\\n)*[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|^[ \t]*#(?:[^\n]*\\\n)*[^\n]*',
+                  lambda m: re.sub(r'[^\n]', ' ', m[0]), t, flags=re.S if False else re.M) if '/*' not in t else \
+           re.sub(r'(?s:/\*.*?\*/)|//(?:[^\n]*\\\n)*[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|^[ \t]*#(?:[^\n]*\\\n)*[^\n]*',
+                  lambda m: re.sub(r'[^\n]', ' ', m[0]), t, flags=re.M)
 
-def mask(t):   # same length, comments and strings blanked (braces inside them do not count)
-    return TOK.sub(lambda m: re.sub(r'[^\n]', ' ', m[0]), t)
+def namespaces(m):
+    """[(kw_start, open_brace, close_brace, path)]"""
+    st, out = [], []
+    opens = {x.end() - 1: (x.start(), x[1] or '') for x in re.finditer(r'\bnamespace\b\s*([A-Za-z_]\w*)?\s*\{', m)}
+    for i, ch in enumerate(m):
+        if ch == '{': st.append((i, opens.get(i)))
+        elif ch == '}':
+            o, ns = st.pop()
+            if ns: out.append((ns[0], o, i, tuple(s[1][1] for s in st if s[1]) + (ns[1],)))
+    return out
 
+def pp_between(t, a, b): return re.search(r'^[ \t]*#', t[a:b], re.M)
 
-def seams(t):
-    """close + reopen of the same namespace, with only blank space between -> one block"""
-    n = 0
+def merge(t):
     while True:
-        k = mask(t); st = []; hit = None
-        for m in re.finditer(r'namespace\s+(\w+)\s*\{|\{|\}', k):
-            if m[0] != '}': st.append((m[1], m.start())); continue
-            if not st: return t, n
-            name, _ = st.pop()
-            if not name: continue
-            a = re.compile(r'\s*namespace\s+%s\s*\{' % name).match(k, m.end())
-            if a and not t[m.end():a.end()].count('//') and '/*' not in t[m.end():a.end()] and all(x[0] for x in st): hit = (m.start(), a.end()); break
-        if not hit: return t, n
-        a = t.rfind('\n', 0, hit[0]) + 1
-        t = t[:a if not t[a:hit[0]].strip() else hit[0]].rstrip() + '\n' + t[hit[1]:]; n += 1
+        m = mask(t); ns = namespaces(m); byk = {k: (k, o, c, p) for k, o, c, p in ns}
+        for k, o, c, p in ns:
+            x = re.compile(r'\s*').match(m, c + 1).end(); n = byk.get(x)
+            if n and n[3] == p and not pp_between(t, c, n[1]):
+                t = t[:c] + re.sub(r'^[ \t]*;?[ \t]*(//[ \t]*(end )?(of )?namespace[^\n]*)?', '', t[c + 1:n[0]]) + t[n[1] + 1:]; break
+            if not m[o + 1:c].strip() and not pp_between(t, o, c):
+                t = t[:k] + t[o + 1:c].strip() + '\n' + t[c + 1:]; break
+        else: return t
 
+def dups(t):
+    m = mask(t); ns = namespaces(m); seen = set(); out = []; pos = 0; cond = 0; depth = 0
+    for line, ml in zip(t.split('\n'), m.split('\n')):
+        s = line.strip(); drop = False
+        if re.match(r'#\s*if', s): cond += 1
+        elif re.match(r'#\s*endif', s): cond -= 1
+        elif not cond:
+            path = next((p for k, o, c, p in sorted(ns, key=lambda n: -n[1]) if o < pos < c), ())
+            inner = depth == len(path)
+            if re.match(r'#\s*include\s', s) or (inner and re.match(r'(class|struct|extern|using)\b[^{}]*;\s*(//.*)?$', s)):
+                key = (path, re.sub(r'\s*//.*', '', s)); drop = key in seen; seen.add(key)
+        if re.match(r'\s*//\s*(-{2,}|={3,}).*(-{2,}|={3,})?\s*$|\s*//.*\bmerged (from|in)\b', line): drop = True
+        if not drop: out.append(line)
+        depth += ml.count('{') - ml.count('}'); pos += len(line) + 1
+    return '\n'.join(out)
 
-def bare(t, seam=True):
-    t = TOK.sub(lambda m: '' if m[0].startswith(('//', '/*')) else m[0], t)
-    return re.sub(r'\s+', '', t)
+def notes(t):
+    seen = set(); out = []
+    for l in t.split('\n'):
+        if re.match(r'\s*//\s*(\[dedup\]|from tests/\S+\.cpp\s*$)', l): continue
+        if re.match(r'\s*// (RoConstruct: |native-flags:|Explicit instantiations: they give|where other files used them)', l):
+            if l.strip() in seen: continue
+            seen.add(l.strip())
+        out.append(l)
+    return '\n'.join(out)
 
-
-def one(p):
-    b = p.read_bytes().decode('latin-1'); t = b.replace('\r\n', '\n')
-    if re.search(r'(?m)^\s*#\s*line\b', t) or p.name == 'LinkerAliases.cpp' or 'raknet30' in p.parts or re.search(r'\bSTR\(|#\s*define\s+\w+\([^)]*\)\s+#\w', t): return p, None, ''
-    s, n = seams(NOTE.sub('', t))
-    if len(bare(t)) - len(bare(s)) < 0 or (n == 0 and bare(t) != bare(s)): return p, None, 'seam check'
-    r = subprocess.run([CF, '--style=' + STYLE, '--assume-filename=x.cpp'], input=s.encode('latin-1'), capture_output=True)
-    f = r.stdout.decode('latin-1').replace('\r\n', '\n')
-    if r.returncode or bare(f) != bare(s): return p, None, 'format check'
-    return p, ((f.replace('\n', '\r\n') if '\r\n' in b else f) if f != t else None), ''
-
+def tidy(t):
+    t = notes(t)
+    t = merge(dups(merge(t)))
+    t = re.sub(r'[ \t]+$', '', t, flags=re.M)
+    t = re.sub(r'\n{3,}', '\n\n', t)
+    t = re.sub(r'\{\n\n+', '{\n', t); t = re.sub(r'\n\n+([ \t]*\})', r'\n\1', t)
+    return t.strip('\n') + '\n'
 
 if __name__ == '__main__':
-    a = [x for x in sys.argv[1:] if x != '--dry']; ps = [L / x for x in a] or [p for p in sorted((L / 'client').rglob('*.cpp')) if not p.name.startswith('ABSORB_')]; n = 0
-    with ThreadPoolExecutor(12) as ex:
-        for p, f, why in ex.map(one, ps):
-            if why: print('skipped', p.relative_to(L).as_posix(), why)
-            if f is None: continue
-            n += 1
-            if '--dry' not in sys.argv: p.write_bytes(f.encode('latin-1'))
-    print(n, 'files changed of', len(ps))
+    OUT.mkdir(exist_ok=True)
+    for rel in sys.argv[1:]:
+        b = (L / rel).read_bytes(); t = b.decode('latin-1').replace('\r\n', '\n'); n = tidy(t)
+        if b'\r\n' in b: n = n.replace('\n', '\r\n')
+        (OUT / rel.replace('/', '__')).write_bytes(n.encode('latin-1'))
+        print(rel, t.count('\n'), n.count('\n'))

@@ -79,7 +79,9 @@ def apply(op):
         for f in op['files']:
             p = fp(f)
             b = p.read_bytes().decode('latin-1'); nb = b
+            if '\r\n' in b: op = dict(op, pairs=[[o.replace('\r\n', '\n').replace('\n', '\r\n'), n.replace('\r\n', '\n').replace('\n', '\r\n')] for o, n in op['pairs']])
             for o, n in op['pairs']:
+                if o not in nb: print('AUTO subst matched nothing in', f, repr(o[:90]), flush=True)
                 nb = nb.replace(o, n)
             if nb != b:
                 p.write_bytes(nb.encode('latin-1'))

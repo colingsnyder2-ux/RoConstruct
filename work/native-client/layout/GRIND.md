@@ -24,3 +24,13 @@ Goal: every function in `rebuild/2008-06/layout/client` does what the shipped cl
 - A stand-in with its own global usually hides a bug: the shipped code reads a constant or a class static.
 - If the shipped caller reloads `ecx` after a call, the callee was a header inline.
 - If the shipped caller evaluates the object before copying an argument, the object had its own variable.
+
+## After a clean gate: find real bugs the gate cannot see
+
+The gate compares bodies by name, not call targets or data addresses. Run these after `addrmap.py TAG out/one-build/addr.json`:
+
+- `targets.py TAG`: calls that reach a different function than the shipped client.
+- `globals.py TAG`: one shipped variable that our build holds in several private copies.
+- `deadtwins.py OUTDIR [SKIP...]`: writes files without uncalled `fn_ADDR` functions that have a real twin (library units count as callers).
+- `tidy.py`: `tidy(text)` removes mechanical recovery leftovers.
+- `bodydiff_check.py EXE MAP REGEX`: use it for functions with a `switch`; `shipped.py` does not compare jump tables.

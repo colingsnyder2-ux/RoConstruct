@@ -62,6 +62,15 @@ public:
 
     GraphicsMode getGraphicsMode() const { return graphicsMode; }
     void setGraphicsMode(GraphicsMode value);
+    // 00449440 (also inline in CRobloxApp::InitInstance and the CRobloxWnd constructor). INFERRED: both names; the first
+    // value read stays in use until the client restarts.
+    static GraphicsMode latchedGraphicsMode;   // 0096d358
+    GraphicsMode getLatchedGraphicsMode()
+    {
+        if (!latchedGraphicsMode)
+            latchedGraphicsMode = graphicsMode;
+        return latchedGraphicsMode;
+    }
     BevelMode getBevelMode() const { return bevelMode; }
     void setBevelMode(BevelMode value);
     AntialiasingMode getAntialiasingMode() const { return antialiasingMode; }

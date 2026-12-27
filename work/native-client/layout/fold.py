@@ -448,6 +448,19 @@ class Compiler:
         return ((s.ev.get(EV + rel) or {}).get('build') or {}).get('flags') or s.cl.DEFAULT
 
     def __call__(s, rel, text, flags, pre=None):
+        """compile, or reuse the object an earlier tool made from the same text and flags (dropped when any shared header is newer)"""
+        with s.lock:
+            if not hasattr(s, 'hdr'):
+                s.hdr = max(p.stat().st_mtime for p in (L.parent / 'native-headers').rglob('*') if p.is_file()); s.oc = Path(os.environ['TEMP']) / 'roc_objcache'; s.oc.mkdir(exist_ok=True)
+                for p in s.oc.glob('*.obj'):
+                    if p.stat().st_mtime < max(s.hdr, time.time() - 86400): p.unlink(missing_ok=True)
+        q = s.oc / (hashlib.sha1('\0'.join((rel, flags, text.replace('\r\n', '\n'))).encode('utf-8', 'replace')).hexdigest() + '.obj')
+        if q.exists(): return Coff(str(q)), ''
+        m, e = s.compile(rel, text, flags, pre)
+        if m is not None: r = q.with_suffix('.%d.%d' % (os.getpid(), threading.get_ident())); r.write_bytes(m.b); os.replace(r, q)
+        return m, e
+
+    def compile(s, rel, text, flags, pre=None):
         s.tls.pre = None
         if pre and text.replace('\r\n', '\n').startswith(pre):
             s.tls.pre = pre; text = pre + '#pragma hdrstop\n' + text.replace('\r\n', '\n')[len(pre):]

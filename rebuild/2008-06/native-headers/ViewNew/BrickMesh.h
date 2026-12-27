@@ -33,6 +33,7 @@ namespace RBX
 			static void initCache();                  // 004e5360
 			static void releaseUnused();              // 004e5710
 		public:
+			static G3D::ReferenceCountedPointer<RenderBase::Mesh> create(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color);
 			static void flushCache();                 // 004e5670
 			// 004dcaa0 (thiscall ret 0x18, `this` unused; only caller the seven-argument bevel builder 004e3720, four
 			// calls). INFERRED: the name. Body: native-classes/ViewNewBrickMeshBuild2008.cpp. Spelled without the
