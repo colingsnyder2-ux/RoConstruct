@@ -233,16 +233,7 @@ namespace RBX
 	{
 		kernelData->connectors2ndPass.fastRemove(c);
 	}
-}
 
-// 005fa620 (declared with its INFERRED name in v8kernel/Kernel2008.h):
-int RBX::Kernel::getUnknownKernelData0x28() const
-{
-	return kernelData->connectors.size();
-}
-
-namespace RBX
-{
 	void Kernel::stepWorld(int worldStepId, int uiStepId, bool throttling, bool moveBodiesTest)
 	{
 		if (moveBodiesTest)
@@ -367,20 +358,6 @@ namespace RBX
 
 	inline KernelData::~KernelData() {}
 
-	void _force_kd_dtor(KernelData* p)
-	{
-		p->~KernelData();
-	}
-}
-
-void w5_use()
-{
-	std::vector<unsigned short> v;
-	v.push_back(1);
-}
-
-namespace RBX
-{
 	int Kernel::numKernels;
 
 	// 005fb650 (not exact: KernelData / CodeProfiler sizes)

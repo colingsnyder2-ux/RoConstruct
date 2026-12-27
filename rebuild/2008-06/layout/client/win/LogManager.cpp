@@ -19,6 +19,8 @@
 #include <boost/thread/tss.hpp>
 #include <boost/thread/once.hpp>
 
+bool silentCrashReport;
+
 void __cdecl purecallHandler();
 
 // Set by MainLogManager construction and cleared during its destruction.

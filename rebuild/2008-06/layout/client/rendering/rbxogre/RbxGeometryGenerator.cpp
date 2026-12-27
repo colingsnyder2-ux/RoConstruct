@@ -339,16 +339,6 @@ namespace RBX
 	struct HistoryRecord;
 }
 
-bool rbx_sg_less(int a, int b)
-{
-	return std::less<int>()(a, b);
-}
-
-bool rbx_sg_leq(
-    const std::list<RBX::HistoryRecord*>::const_iterator& a, const std::list<RBX::HistoryRecord*>::const_iterator& b)
-{
-	return a != b;
-}
 #pragma float_control(pop)
 
 #pragma float_control(except, off)
@@ -372,16 +362,6 @@ namespace RBX
 			    "ExplorerOrder", "Reflection", &Class::unknown_150, PropertyDescriptor::STANDARD); // 0096d31c
 			static BoundProp<int, 1> prop_ExplorerImageIndex(
 			    "ExplorerImageIndex", "Reflection", &Class::unknown_154, PropertyDescriptor::STANDARD); // 0096d338
-
-			void initMetadataStatics()
-			{
-				(void)&prop_Browsable;
-				(void)&prop_Deprecated;
-				(void)&prop_Preliminary;
-				(void)&prop_summary;
-				(void)&prop_ExplorerOrder;
-				(void)&prop_ExplorerImageIndex;
-			}
 		}
 	}
 }

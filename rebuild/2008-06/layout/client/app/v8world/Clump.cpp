@@ -16,10 +16,6 @@ namespace RBX
 
 typedef bool (*MotorJointLess)(const RBX::MotorJoint*, const RBX::MotorJoint*);
 
-template void std::_Sort<RBX::MotorJoint**, int, MotorJointLess>(
-    RBX::MotorJoint**, RBX::MotorJoint**, int, MotorJointLess);
-template void G3D::Array<RBX::Edge*>::append(RBX::Edge* const&);
-
 namespace RBX
 {
 	SimJob* Clump::getSimJob()

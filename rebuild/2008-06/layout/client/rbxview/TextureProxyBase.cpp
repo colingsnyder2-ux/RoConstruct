@@ -55,9 +55,6 @@ void RBX::TextureProxyBase::setFloatProperty(float value)
 	floatProperty = value;
 }
 
-template void G3D::RenderDevice::sendIndices<unsigned short>(
-    G3D::RenderDevice::Primitive, const G3D::Array<unsigned short>&);
-
 namespace RBX
 {
 	extern int renderMode;
@@ -99,10 +96,4 @@ RBX::TextureProxyBase* createStripTexture(G3D::TextureManager* textureManager, c
 		throw std::exception("Invalid factory type");
 }
 
-template void G3D::Array<G3D::Vector3>::clear();
-template void G3D::Array<unsigned int>::clear();
-template void G3D::Array<unsigned short>::clear();
-template G3D::Array<G3D::Vector2>::Array();
-template G3D::Array<G3D::MeshAlg::Edge>::~Array();
-template G3D::Array<G3D::MeshAlg::Face>::~Array();
 template G3D::VAR::VAR(const G3D::Array<G3D::Vector2>&, G3D::VARAreaRef);

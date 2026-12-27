@@ -18,7 +18,6 @@ namespace RBX
 	template RunService* ServiceProvider::find<RunService>() const;
 	template Soundscape::SoundService* ServiceProvider::find<Soundscape::SoundService>() const;
 
-	template Network::Server* ServiceProvider::find<Network::Server>() const;
 	template Network::Client* ServiceProvider::find<Network::Client>() const; // 0049fc50
 
 	template ContentProvider* ServiceProvider::find<ContentProvider>() const; // 0041ed60

@@ -3,58 +3,29 @@
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Workspace.h"
-#include "v8world/World.h"
 #include "tool/Dragger.h"
-#include <G3D/g3dmath.h>
-#include <G3D/Sphere.h>
-#include <G3D/AABox.h>
 #include "v8world/AssemblyLayout.h" // 2008 sleepInfo +0x18 / root primitive views (render3dAdorn)
-#include "v8world/Controller.h"
 #include "AppDraw/Draw.h"
 #include "AppDraw/DrawAdorn.h"
-#include "RbxGraphics/Adorn.h"
-#include "util/Math.h"
 #include "v8world/Contact2008.h"    // 2008 Contact slot 8 numConnectors (+0x20) / slot 9 getConnector (+0x24)
 #include "v8kernel/Connector2008.h" // ContactConnector::getGeoPair (+0x8), GeoPair2008.h computePosition 00599250
-#include "reflection/property.h"
-#include "G3D/CoordinateFrame.h"
-#include "v8xml/XmlElement.h"
-#include "reflection/reflection.h"
 #include "CRenderSettings.h"
-#include "reflection/enumconverter.h"
 #include "PVFrameOps.h"
-#include "reflection/Metadata.h"
-#include "v8datamodel/Hopper.h"
-#include "util/Name.h"
-#include <string>
-#include <vector>
-#include <boost/shared_ptr.hpp>
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/signals/slot.hpp>
 #include <boost/thread/tss.hpp>
-#include "util/boost.hpp"
-#include <G3D/Vector3.h>
 #include "v8datamodel/Lighting2008.h"
-#include "v8datamodel/Accoutrement.h"
-#include "util/Object.h"
-#include "v8datamodel/Sparkles.h"
-#include "v8tree/Instance.h"
 #include "v8tree/PropertyChanged.h"
 #include "v8datamodel/Selection.h"
-#include "v8datamodel/ToolsPart.h"
 #include "Network/PhysicsSenders2008.h"
-#include <RakPeerInterface.h>
 #include <GetTime.h>
-#include <algorithm>
 #include "util/Object.inl"
-#include "AppDraw/Part.h"
 #include "v8world/Joints2008.h"
 #include "AppDraw/HitTest.h"
 #include <G3D/CollisionDetection.h>
 
 namespace RBX
 {
+	char sPart[] = "Part";                       // 0094a240
+
 	namespace Sim
 	{
 		enum AssemblyState
@@ -760,12 +731,6 @@ namespace RBX
 	{
 		event_Touched.fire(this, other);
 	}
-
-	namespace Reflection
-	{
-		template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::GraphicsMode>::sub_00448c20(
-		    DescribedBase* instance, int intValue) const;
-	}
 }
 
 // 00427720: boost machinery instantiated for the functor whose typeid the binary names here
@@ -784,12 +749,6 @@ typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
     boost::_bi::list2<boost::_bi::value<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
         boost::_bi::value<int> > >
     PingF;
-
-// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
-void c2770_V8datamodelMiscS_2(PingF g)
-{
-	boost::function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> > f(g);
-}
 
 namespace RBX
 {
@@ -890,12 +849,6 @@ namespace RBX
 
 	inline CanAggregateChanged::CanAggregateChanged(const CanAggregateChanged& other) : canClump(other.canClump) {}
 
-	template void Notifier<Instance, PropertyChanged>::raise(
-	    PropertyChanged, Listener<Instance, PropertyChanged>*) const;
-	template void Notifier<Instance, PropertyChanged>::raise(PropertyChanged) const throw();
-	template void Notifier<PartInstance, CanAggregateChanged>::raise(CanAggregateChanged) const throw();
-	template void Notifier<Selection, SelectionChanged>::raise(
-	    SelectionChanged, Listener<Selection, SelectionChanged>*) const;
 	// Notifier<FillToolColor, BrickColor>::raise(event, listener) 004305f0 moved to FillToolColorRaise.cpp (std-noinline-string).
 
 	bool PartInstance::highlightSleepParts = false; // 00975f8a
@@ -961,28 +914,6 @@ namespace
 #undef _RELEASEASSERT
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 
-namespace RBX
-{
-	Reflection::EnumPropDescriptor<PartInstance, Part::PartType>* forcePartTypeProp()
-	{
-		return new Reflection::EnumPropDescriptor<PartInstance, Part::PartType>("Shape", "Part",
-		    &PartInstance::getPartType, &PartInstance::setPartTypeUi, Reflection::PropertyDescriptor::UI);
-	}
-
-	Reflection::EnumPropDescriptor<PartInstance, PartInstance::FormFactor>* forceFormFactorProp()
-	{
-		return new Reflection::EnumPropDescriptor<PartInstance, PartInstance::FormFactor>("formFactor", "Part",
-		    &PartInstance::getFormFactor, &PartInstance::setFormFactorUi, Reflection::PropertyDescriptor::UI);
-	}
-
-	Reflection::PropDescriptor<PartInstance, G3D::CoordinateFrame>* forceCFrameProp()
-	{
-		return new Reflection::PropDescriptor<PartInstance, G3D::CoordinateFrame>("CFrame", "Data",
-		    &PartInstance::getCoordinateFrame, &PartInstance::setCoordinateFrame,
-		    Reflection::PropertyDescriptor::STANDARD);
-	}
-}
-
 #pragma float_control(precise, on, push)
 
 namespace RBX
@@ -1002,8 +933,6 @@ namespace RBX
 
 namespace RBX
 {
-	template const Name& FactoryProduct<PartInstance, PVInstance, sPart>::getClassName() const;
-
  extern const char sSnap[]; }
 #undef _RELEASEASSERT
 

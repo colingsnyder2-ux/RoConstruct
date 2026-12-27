@@ -15,6 +15,8 @@
 
 namespace RBX
 {
+	char sRootInstance[] = "RootInstance";
+
 	template<class Class>
 	Class* ServiceProvider::create(const Instance* context)
 	{
@@ -27,7 +29,6 @@ namespace RBX
 	}
 
 	// 00590e20
-	template Lighting* ServiceProvider::create<Lighting>(const Instance* context);
 
 	RootInstance::~RootInstance() {}
 

@@ -174,8 +174,6 @@ namespace RBX
 	template Stats::StatsService* ServiceProvider::find<Stats::StatsService>() const;
 	template Stats::StatsService* ServiceProvider::create<Stats::StatsService>() const;
 
-	extern const char sDataModel[] = "DataModel";
-
 	template<>
 	const Name& NonFactoryProduct<Instance, Reflection::Metadata::sItem>::getClassName() const
 	{
@@ -227,11 +225,7 @@ namespace RBX
 
 // INFERRED: sRotate is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 
-	const char sRotate[] = "Rotate";
-
 // INFERRED: sRotateP is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
-
-	const char sRotateP[] = "RotateP";
 }
 
 // Name::callDoDeclare<sX>() tail-jump thunks (5 B) for names registered by their owner class; native util/Name.h.

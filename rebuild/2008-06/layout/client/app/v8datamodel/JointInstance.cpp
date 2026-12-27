@@ -11,6 +11,30 @@
 
 namespace RBX
 {
+	const char sWeld[] = "Weld";
+
+	const char sRotateP[] = "RotateP";
+
+	const char sRotate[] = "Rotate";
+}
+
+extern const float toleranceScale;
+const float toleranceScale = 0.03490658504f; // 0083f6d4, 2 degrees in radians
+
+namespace RBX
+{
+	extern const char sJointInstance[];
+	const char sJointInstance[] = "JointInstance"; // 0083e030
+
+	extern const char sMotor[];
+	const char sMotor[] = "Motor"; // 0083e070
+
+	extern const char sRotateV[];
+	const char sRotateV[] = "RotateV"; // 0083e068
+
+	extern const char sGlue[];
+	const char sGlue[] = "Glue"; // 0083e050
+
 	// 005e27a0: reads PartInstance::showSpanningTree (00975f8f).
 	bool JointInstance::shouldRender3dAdorn() const
 	{
@@ -173,14 +197,6 @@ namespace RBX
 		raisePropertyChanged(prop_Part1);
 	}
 
-	template RBX::FactoryProduct<class RBX::Motor, class RBX::JointInstance, RBX::sMotor>::FactoryProduct(Joint*);
-	template RBX::FactoryProduct<class RBX::Snap, class RBX::JointInstance, RBX::sSnap>::FactoryProduct(Joint*);
-	template RBX::FactoryProduct<class RBX::Weld, class RBX::JointInstance, RBX::sWeld>::FactoryProduct(Joint*);
-	template RBX::FactoryProduct<class RBX::Glue, class RBX::JointInstance, RBX::sGlue>::FactoryProduct(Joint*);
-	template RBX::FactoryProduct<class RBX::Rotate, class RBX::JointInstance, RBX::sRotate>::FactoryProduct(Joint*);
-	template RBX::FactoryProduct<class RBX::RotateP, class RBX::JointInstance, RBX::sRotateP>::FactoryProduct(Joint*);
-	template RBX::FactoryProduct<class RBX::RotateV, class RBX::JointInstance, RBX::sRotateV>::FactoryProduct(Joint*);
-
 // 005df140
 
 // 0040d210
@@ -198,13 +214,7 @@ namespace RBX
 }
 
 template class RBX::FactoryProduct<class RBX::Snap, class RBX::JointInstance, RBX::sSnap>;
-template class RBX::FactoryProduct<class RBX::Weld, class RBX::JointInstance, RBX::sWeld>;
-template class RBX::FactoryProduct<class RBX::Glue, class RBX::JointInstance, RBX::sGlue>;
 template class RBX::FactoryProduct<class RBX::Rotate, class RBX::JointInstance, RBX::sRotate>;
-template class RBX::FactoryProduct<class RBX::RotateP, class RBX::JointInstance, RBX::sRotateP>;
-template class RBX::FactoryProduct<class RBX::RotateV, class RBX::JointInstance, RBX::sRotateV>;
-template boost::shared_ptr<RBX::Reflection::Metadata::Classes> RBX::Creatable<RBX::Instance>::create<
-    RBX::Reflection::Metadata::Classes>();
 
 namespace RBX
 {
@@ -239,14 +249,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateP, RBX::J
 
 namespace R = RBX::Reflection;
 
-template std::auto_ptr<R::TypedPropertyDescriptor<RBX::PartInstance*>::GetSet> R::PropDescriptor<RBX::JointInstance,
-    RBX::PartInstance*>::getset(RBX::PartInstance* (RBX::JointInstance::*)() const,
-    void (RBX::JointInstance::*)(RBX::PartInstance*));
-
-template R::RefPropDescriptor<RBX::JointInstance, RBX::PartInstance>::RefPropDescriptor(const char*, const char*,
-    RBX::PartInstance* (RBX::JointInstance::*)() const, void (RBX::JointInstance::*)(RBX::PartInstance*),
-    R::PropertyDescriptor::Functionality);
-
 namespace RBX
 {
 	template<class C, class D, const char* N>
@@ -255,21 +257,11 @@ namespace RBX
 		return className();
 	}
 
-	template const Name& FactoryProduct<Camera, Instance, sCamera>::getClassName() const;
 	// PartInstance: the layout Name.cpp object folded getClassName<PartInstance> into the boost::mutex singleton getter (Insert dialog sorts by class name -> strcmp on garbage).
-	template const Name& FactoryProduct<PartInstance, PVInstance, sPart>::getClassName() const;
-	template const Name& FactoryProduct<Glue, JointInstance, sGlue>::getClassName() const;
-	template const Name& FactoryProduct<Motor, JointInstance, sMotor>::getClassName() const;
-	template const Name& FactoryProduct<Rotate, JointInstance, sRotate>::getClassName() const;
-	template const Name& FactoryProduct<RotateP, JointInstance, sRotateP>::getClassName() const;
-	template const Name& FactoryProduct<RotateV, JointInstance, sRotateV>::getClassName() const;
-	template const Name& FactoryProduct<Snap, JointInstance, sSnap>::getClassName() const;
-	template const Name& FactoryProduct<Weld, JointInstance, sWeld>::getClassName() const;
 }
 
 extern "C" void _ReadWriteBarrier();
 const float toleranceBase = 1.0f;
-extern const float toleranceScale;
 
 namespace RBX
 {

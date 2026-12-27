@@ -242,19 +242,6 @@ void nativeInitializeTypes()
 // Not exact: util/Handle.h declares `~InstanceHandle(void);` out of line, while the client inlines the shared_ptr
 // release inside ~pair 00496740 and ~InstanceHandle 00600660.
 
-template class std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
-    RBX::InstanceHandle, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-    std::allocator<
-        std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, RBX::InstanceHandle> >,
-    0> >;
-template class std::_Vector_const_iterator<RBX::MergeBinder::IDREFItem, std::allocator<RBX::MergeBinder::IDREFItem> >;
-template class std::_Vector_iterator<RBX::MergeBinder::IDREFItem, std::allocator<RBX::MergeBinder::IDREFItem> >;
-template class std::allocator<RBX::MergeBinder::IDREFItem>;
-template class std::allocator<
-    std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, RBX::InstanceHandle> >;
-template class std::deque<XmlElement*, std::allocator<XmlElement*> >;
-template class std::vector<RBX::MergeBinder::IDREFItem, std::allocator<RBX::MergeBinder::IDREFItem> >;
-
 XmlElement* SerializerV2::newRootElement()
 {
 	static const RBX::Name& tag_xmlnsxmime = RBX::Name::declare("xmlns:xmime", -1);

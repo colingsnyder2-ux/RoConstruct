@@ -31,7 +31,6 @@
 #include <boost/bind.hpp>
 #include "G3D/Matrix3.h"
 #include "G3D/platform.h"
-#include "G3D/GImage.h"
 #include "G3D/debug.h"
 #include "G3D/stringutils.h"
 #include "G3D/TextInput.h"
@@ -315,21 +314,21 @@ void RBX::ViewNew::ViewRbxGfx::updateLighting(Ogre::VisualEngine* engine)
 // Original 004db4f0 (destructor). suppressSkybox 004d9c90 is defined (exact) in RenderSceneViewRbxGfx2008.cpp.
 
 namespace RBX { namespace ViewNew {
-ViewRbxGfx::~ViewRbxGfx()
-{
-    sceneManager->clear();
-    renderLibScene.reset();
-    materialFactory.reset();
-    textureManager.reset();
-    ServiceProvider::find<Lighting>(dataModel.get()); // 004db574..004db578: call 004b3380 (find; it calls findServiceByClassName 00572a90, and create 004b3870 calls it)
-    CylinderAlongXMesh::flushCache();
-    SphereMesh::flushCache();
-    PBBMesh::flushCache();
-    BrickMesh::flushCache();
-    WedgeMesh::flushCache();
-    HeadMesh::flushCache();
-    TorsoMesh::flushCache();
-}
+		ViewRbxGfx::~ViewRbxGfx()
+		{
+		    sceneManager->clear();
+		    renderLibScene.reset();
+		    materialFactory.reset();
+		    textureManager.reset();
+		    ServiceProvider::find<Lighting>(dataModel.get()); // 004db574..004db578: call 004b3380 (find; it calls findServiceByClassName 00572a90, and create 004b3870 calls it)
+		    CylinderAlongXMesh::flushCache();
+		    SphereMesh::flushCache();
+		    PBBMesh::flushCache();
+		    BrickMesh::flushCache();
+		    WedgeMesh::flushCache();
+		    HeadMesh::flushCache();
+		    TorsoMesh::flushCache();
+		}
 } }
 
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx, bool>,

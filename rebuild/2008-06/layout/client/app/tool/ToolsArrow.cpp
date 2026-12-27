@@ -11,8 +11,6 @@
 #include "tool/DragTool.h"
 #include "tool/GroupDragTool.h"
 #include "tool/DragUtilities.h"
-#include "util/Extents.h"
-#include <G3D/Sphere.h>
 #include <G3D/CollisionDetection.h>
 #include "AppDraw/Textures.h"
 #include "v8datamodel/ToolsPart.h"
@@ -20,6 +18,9 @@
 
 namespace RBX
 {
+	char sBoxSelectCommand[] =
+	    "BoxSelect"; // 0095a9b8 (INFERRED: the only "BoxSelect" string in .data, one code reference)
+
 	char sGameTool[] = "GameTool";
 
 	GameTool::GameTool(Workspace* workspace) : Named<MouseCommand, sGameTool>(workspace) {}

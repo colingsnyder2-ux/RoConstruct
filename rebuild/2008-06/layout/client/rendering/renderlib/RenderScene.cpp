@@ -1,14 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreRbxEntityImports/OgreAxisAlignedBox.h"
 #include "util/Sound.h"
-#include <fmod.hpp>
 #include <RenderLib/RenderSceneRender2008.h>
 #include "AppUnit500/RenderSpecData.h"
 #include <G3D/RegistryUtil.h>
-#include "ViewNew/RenderBaseMesh.h"
 #include "RenderLib/TextureProxy2008.h"
-#include "RenderLib/RenderStats.h"
-#include "v8datamodel/Stats.h"
 
 namespace RBX
 {
@@ -531,29 +527,12 @@ int RenderStats::aggregateChunkCount = 0;
 #include "RenderLib/RenderSceneNew2008.h"
 #include "OgreRbxNode/RbxSceneNode2008.h"
 #include "OgreRbx/RbxEntity2008.h"
-#include <OgreSceneManager.h>
-#include <G3D/Vector4.h>
-#include <GLG3D/ToneMap.h>
-#include <memory>
-#include <algorithm>
 #include "OgreRbx/VisualEngine2008.h"
-#include "util/Utilities.h"
-#include <OgreLight.h>
 #include <OgreLogManager.h>
-#include <OgreAxisAlignedBox.h>
 #include <OgreMaterialManager.h>
 #include <OgreMeshManager.h>
-#include <OgreTextureManager.h>
-#include <OgreTechnique.h>
-#include <OgrePass.h>
-#include <OgreTextureUnitState.h>
-#include <OgreTimer.h>
-#include <OgreImage.h>
 #include <OgreRoot.h>
 #include <OgreRenderTarget.h>
-#include <OgreCamera.h>
-#include <OgreSphere.h>
-#include <math.h>
 #include "AppUnit67C_2008/RbxSubEntity2008.h"
 #include "OgreRbx/RbxSubMesh2008.h"
 

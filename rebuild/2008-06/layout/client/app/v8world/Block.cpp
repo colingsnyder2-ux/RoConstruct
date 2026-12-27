@@ -350,18 +350,7 @@ namespace RBX
 			iter++;
 		}
 	}
-}
 
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<std::pair<G3D::Vector3 const, RBX::BlockTemplate*> > >;
-template class std::_Tree<std::_Tmap_traits<G3D::Vector3, RBX::BlockTemplate*, RBX::myLess,
-    std::allocator<std::pair<G3D::Vector3 const, RBX::BlockTemplate*> >, 0> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<G3D::Vector3, RBX::BlockTemplate*, RBX::myLess,
-    std::allocator<std::pair<G3D::Vector3 const, RBX::BlockTemplate*> >, 0> >::_Node*>;
-template class std::allocator<std::pair<G3D::Vector3 const, RBX::BlockTemplate*> >;
-
-namespace RBX
-{
 	// INFERRED: name; the binary keeps no symbol for this table.
 	static const int faceVertex[6][4] = {
 	    {0, 2, 3, 1},

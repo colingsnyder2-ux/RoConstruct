@@ -4,16 +4,6 @@
 #ifdef SPATIALHASH_HEADER_DECLARES_RELEASE_UNSHARED
 #include "v8world/Contact2008.h"
 #include "v8world/ContactManager2008.h"
-#include <string.h>
-#include <algorithm>
-#include <G3D/System.h>
-#include <utility>
-#include "util/Extents.h"
-#include <cmath>
-#include <G3D/g3dmath.h>
-#include <G3D/Vector3.h>
-#include "AppUnit658/Edge.h"
-#include "v8world/Joints2008.h"
 #include "v8world/SimJobStage2008.h"
 #include "v8kernel/Kernel2008.h"
 #include <G3D/AABox.h>
@@ -643,11 +633,6 @@ namespace RBX
 	SimJobStage::SimJobStage(IStage* upstream, World* world) : IWorldStage(upstream, new Kernel(this), world) {}
 }
 
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::SimJob*> >;
-template class std::allocator<RBX::SimJob*>;
-template class std::allocator<std::_List_nod<RBX::SimJob*, std::allocator<RBX::SimJob*> >::_Node*>;
-template class std::allocator<std::_List_nod<RBX::SimJob*, std::allocator<RBX::SimJob*> >::_Node>;
-
 struct SystemAddress
 {
 	unsigned int binaryAddress;
@@ -798,25 +783,25 @@ namespace RBX
 		return std::pair<Vector3int32, Vector3int32>(first, second);
 	}
 
-void SpatialHash::removeTreeChild(int level, const Vector3int32& grid)
-	{
-		for (int i = level + 1; i < spatialHashLevels; i++)
+	void SpatialHash::removeTreeChild(int level, const Vector3int32& grid)
 		{
-			int shift = i - level;
-			Vector3int32 parentGrid(grid.x >> shift, grid.y >> shift, grid.z >> shift);
-			SpatialTreeNode* tree = findTreeNode(i, getHash(i, parentGrid), parentGrid);
+			for (int i = level + 1; i < spatialHashLevels; i++)
+			{
+				int shift = i - level;
+				Vector3int32 parentGrid(grid.x >> shift, grid.y >> shift, grid.z >> shift);
+				SpatialTreeNode* tree = findTreeNode(i, getHash(i, parentGrid), parentGrid);
 
-			int child =
-			    ((grid.x >> (shift - 1)) & 1) + ((grid.y >> (shift - 1)) & 1) * 2 + ((grid.z >> (shift - 1)) & 1) * 4;
-			tree->childMask &= ~(1 << child);
-			tree->children[child] = 0xffff;
+				int child =
+				    ((grid.x >> (shift - 1)) & 1) + ((grid.y >> (shift - 1)) & 1) * 2 + ((grid.z >> (shift - 1)) & 1) * 4;
+				tree->childMask &= ~(1 << child);
+				tree->children[child] = 0xffff;
 
-			if (tree->refCount != 0 || tree->childMask != 0)
-				break;
+				if (tree->refCount != 0 || tree->childMask != 0)
+					break;
 
-			releaseTreeNode(tree);
+				releaseTreeNode(tree);
+			}
 		}
-	}
 }
 
 bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b)

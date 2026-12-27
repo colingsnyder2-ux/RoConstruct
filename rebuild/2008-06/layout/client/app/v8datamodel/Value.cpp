@@ -7,15 +7,11 @@
 #include "v8datamodel/DataModel.h"
 #include "script/ScriptContext.h"
 #include "util/MeshIdType.h"
-#include "reflection/Metadata.h"
 #include <atlsafe.h>
 #include "reflection/reflection.inl"
 #include "v8tree/Service.inl"
 #include "reflection/signal.inl"
 #include "reflection/type.inl"
-#include "util/ContentProvider.h"
-#include "G3D/CoordinateFrame.h"
-#include "util/MeshId.h"
 
 namespace RBX
 {
@@ -57,8 +53,6 @@ namespace RBX
 	Reflection::BoundProp<T, 1> Value<T, N>::desc_Value("Value", "Data", &Value<T, N>::value, &Value<T, N>::onValueChanged, Reflection::PropertyDescriptor::STANDARD); \
 	template<> \
 	Reflection::SignalDesc<Value<T, N>, void(T)> Value<T, N>::desc_ValueChanged("Changed", "value"); \
-	template class Value<T, N>; \
-	template boost::shared_ptr<Value<T, N> > Creatable<Instance>::create<Value<T, N> >();
 
 	NATIVE_APPUNIT634_VALUE(int, sIntValue, 0)
 	NATIVE_APPUNIT634_VALUE(bool, sBoolValue, false)
@@ -121,15 +115,11 @@ namespace RBX
 		ObjectValue::classDescriptor();
 	}
 
-ObjectValue::ObjectValue()
-{
-    std::string name("Value");
-    Instance::setName(name);
-}
-
-	template const Name& Name::declare<sScriptContext>();
-	template ScriptContext* ServiceProvider::create<ScriptContext>() const;
-	template boost::shared_ptr<Object> FactoryProduct<ScriptContext, Instance, sScriptContext>::Creator::create() const;
+	ObjectValue::ObjectValue()
+	{
+	    std::string name("Value");
+	    Instance::setName(name);
+	}
 }
 
 void __cdecl valueToVariant(RBX::Reflection::Value*, VARIANT*);
@@ -240,21 +230,11 @@ G3D::Color3 Value::get<G3D::Color3>() const
 }
 
 template G3D::Vector3 boost::any_cast<G3D::Vector3>(const boost::any&);
-template G3D::Vector3* boost::any_cast<G3D::Vector3>(boost::any*);
 
 template RBX::Reflection::Value::Value(const float&);
 
 #pragma float_control(precise, on, push)
 
-namespace RBX
-{
-	namespace Reflection
-	{
-		template G3D::CoordinateFrame& Value::genericConvert<G3D::CoordinateFrame>();
-
-		template G3D::Vector2int16& Value::genericConvert<G3D::Vector2int16>();
-	}
-}
 #pragma float_control(pop)
 
 #pragma float_control(precise, on, push)

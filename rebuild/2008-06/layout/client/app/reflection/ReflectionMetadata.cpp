@@ -12,6 +12,20 @@ namespace RBX
 	{
 		namespace Metadata
 		{
+			char sEvents[] = "ReflectionMetadataEvents";
+
+			char sFunctions[] = "ReflectionMetadataFunctions";
+
+			char sProperties[] = "ReflectionMetadataProperties";
+
+			char sMember[] = "ReflectionMetadataMember";
+
+			char sClass[] = "ReflectionMetadataClass";
+
+			char sItem[] = "ReflectionMetadataItem";
+
+			char sClasses[] = "ReflectionMetadataClasses";
+
 			void Classes::addClass(const RBX::Reflection::ClassDescriptor& descriptor)
 			{
 				Instance* existing;
@@ -168,6 +182,13 @@ namespace RBX
 				}
 			}
 
+			RBX::Reflection::Metadata::Class* Reflection::lookup(const RBX::Reflection::ClassDescriptor& descriptor, bool flag) const
+			{
+			    if (classes)
+			        return classes->lookup(descriptor, flag);
+			    return 0;
+			}
+
 			Members::Members() {}
 
 			bool Members::askAddChild(const Instance* child) const
@@ -254,17 +275,4 @@ namespace RBX
 			range = range->previous;
 		} while (range);
 	}
-
-namespace Reflection
-{
-namespace Metadata
-{
-	RBX::Reflection::Metadata::Class* Reflection::lookup(const RBX::Reflection::ClassDescriptor& descriptor, bool flag) const
-	{
-	    if (classes)
-	        return classes->lookup(descriptor, flag);
-	    return 0;
-	}
-}
-}
 }

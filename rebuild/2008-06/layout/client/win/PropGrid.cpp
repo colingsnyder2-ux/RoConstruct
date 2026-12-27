@@ -1,21 +1,12 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "PropertyGridItems2008.h"
-#include "v8datamodel/DataModel.h"
 #include "script/Script.h"
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
-#include "AppLeaves2008/DHTMLWindow2008.h"
-#include "v8tree/PropertyChanged.h"
 #include "CRobloxApp.h"
 #include "DataModelLockInline.h"
-#include "CPropertyGridItemBrickColor.h"
 #include "CRobloxControlColorSelector.h"
-#include "v8datamodel/BrickColor.h"
-#include <afxdlgs.h>
-#include <fstream>
 #include <G3D/GImage.h>
-#include "util/ContentProvider.h"
 #include "util/ImageContent.h"
-#include <boost/any.hpp>
 
 namespace RBX
 {
@@ -405,14 +396,6 @@ void XItem<T, GridItem, Descriptor>::applyValue(const T& value)
 	}
 }
 
-template void XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::applyValue(
-    const bool&);
-template void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::applyValue(
-    const float&);
-template void XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::applyValue(const int&);
-template void XItem<G3D::Color3, CXTPPropertyGridItemColor,
-    RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >::applyValue(const G3D::Color3&);
-
 // 0042b950: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
 
@@ -422,11 +405,6 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, CLuaHtmlView::Binder>,
 // INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
 #pragma auto_inline(off)
 #pragma inline_depth(0)
-
-void c2770_FunctorInst_0042b950_1(F g)
-{
-	boost::function0<void, std::allocator<boost::function_base> > f(g);
-}
 
 #pragma inline_depth()
 #pragma auto_inline(on)
@@ -511,17 +489,6 @@ template XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescript
     const RBX::Reflection::TypedPropertyDescriptor<int>*, CPropGrid*);
 template XItem<G3D::Color3, CXTPPropertyGridItemColor, RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >::XItem(
     const RBX::Reflection::TypedPropertyDescriptor<G3D::Color3>*, CPropGrid*);
-template XItem<std::string, CXTPPropertyGridItem, RBX::Reflection::PropertyDescriptor>::XItem(
-    const RBX::Reflection::PropertyDescriptor*, CPropGrid*);
-template XItem<G3D::Vector3, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::XItem(
-    const RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3>*, CPropGrid*);
-template XItem<int, CXTPPropertyGridItemEnum, RBX::Reflection::EnumPropertyDescriptor>::XItem(
-    const RBX::Reflection::EnumPropertyDescriptor*, CPropGrid*);
-template XItem<RBX::Soundscape::SoundId, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId> >::
-    XItem(const RBX::Reflection::TypedPropertyDescriptor<RBX::Soundscape::SoundId>*, CPropGrid*);
-template XItem<RBX::TextureId, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId> >::XItem(
-    const RBX::Reflection::TypedPropertyDescriptor<RBX::TextureId>*, CPropGrid*);
 
 template<class T, class GridItem, class Descriptor>
 T XItem<T, GridItem, Descriptor>::getValue(RBX::Instance* instance)
@@ -651,26 +618,6 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf2<void, PropGridColor3Item, RBX:
     boost::_bi::list3<boost::_bi::value<PropGridColor3Item*>, PropGridInstanceGetBind,
         boost::_bi::value<G3D::Color3> > >
     PropGridColor3Write;
-
-template float XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::getValue(
-    RBX::Instance*);
-template int XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::getValue(RBX::Instance*);
-template G3D::Vector3 XItem<G3D::Vector3, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::getValue(RBX::Instance*);
-template void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::update(
-    RBX::SelectionGroup*);
-template void XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::update(
-    RBX::SelectionGroup*);
-template void XItem<int, CXTPPropertyGridItemEnum, RBX::Reflection::EnumPropertyDescriptor>::update(
-    RBX::SelectionGroup*);
-template void XItem<G3D::Color3, CXTPPropertyGridItemColor,
-    RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >::update(RBX::SelectionGroup*);
-template void XItem<G3D::Vector3, CXTPPropertyGridItem,
-    RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3> >::update(RBX::SelectionGroup*);
-template void XItem<RBX::BrickColor, CPropertyGridItemBrickColor,
-    RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor> >::update(RBX::SelectionGroup*);
-template void XItem<std::string, CXTPPropertyGridItem, RBX::Reflection::PropertyDescriptor>::update(
-    RBX::SelectionGroup*);
 
 template<>
 void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::writeValue(

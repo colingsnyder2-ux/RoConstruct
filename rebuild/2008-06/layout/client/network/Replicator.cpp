@@ -6,8 +6,6 @@
 #include "Network/Replicator2008.h"
 #include "Network/NetworkSettings.h"
 #include "Network/Players.h"
-#include "util/standardout.h"
-#include "RakPeerInterface.h"
 #include "MessageIdentifiers.h"
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/Hopper.h"
@@ -15,40 +13,12 @@
 #include "v8datamodel/Teams.h"
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "v8datamodel/ModelInstance.h"
-#include "BitStream.h"
-#include "Network/Player.h"
-#include <typeinfo>
-#include "v8datamodel/PartInstance.h" // PartInstance::prop_Size (deserializeValue 004b6ab0)
-#include "util/scopedassign.h"
-#include "v8datamodel/Camera.h" // wantReplicate 004aaf90
-#include <stdexcept>
-#include <boost/bind.hpp> // disconnectReplicationData 004afd00 (visitChildren instance 004ae690)
 #include "Network/ReplicatorMarker.h"
 #include "security/SecurityContext.h"
-#include "AppUnit4AC/PeerHeartbeat.h"
 #include "Network/Peer2008.h"
-#include <G3D/System.h>
-#include "util/GuidItem.h"
-#include "v8datamodel/Selection.h"
-#include "util/Debug.h"
-#include "v8datamodel/JointInstance.h"
-#include "stats/Stats.h"
-#include "v8tree/Service.h"
-#include <stdlib.h>
-#include "util/Profiling.h"
 #include "Network/PhysicsSenders2008.h"
-#include "reflection/signal.h"
-#include "reflection/reflection.h"
 #include "util/Log.h"
 #include "GetTime.h"
-#include <stdio.h>
-#include "RakNetStatistics.h"
-#include "reflection/property.h"
-#include "v8tree/Instance.h"
-#include <string>
-#include "util/Guid.h"
-#include "util/Name.h"
-#include "Network/IdSerializer.h"
 #include "util/Object.inl"
 
 namespace RBX
@@ -199,7 +169,6 @@ namespace RBX
 		{
 			return pendingNewInstances.find(instance) != pendingNewInstances.end();
 		}
-	}
 
 	// 00566f00
 	// create<Selection> 00409620 is instantiated by its owner unit, AppUnit400_2008Creators.cpp.
@@ -208,10 +177,6 @@ namespace RBX
 
 // INFERRED: sWeld is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 
-	const char sWeld[] = "Weld";
-
-	namespace Network
-	{
 		// 004b5700
 		void Peer::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
@@ -432,6 +397,11 @@ namespace RBX
 				logger.reset(new FilePacketLogger(this));
 				rakPeer->AttachPlugin(logger.get());
 			}
+		}
+
+		bool Peer::askAddChild(const Instance* instance) const // 0049ee20
+		{
+			return dynamic_cast<const Replicator*>(instance) != NULL;
 		}
 
 		// 009716c8 (static initializer 007f2260: "LogPackets", "value", ctor 004b4240, AnyCaller). INFERRED: object name.
@@ -1126,8 +1096,6 @@ namespace RBX
 
 		static Reflection::SignalDesc<Marker, void(void)> event_Received("Received");
 
-		boost::shared_ptr<Marker> (*nativeReplicatorNewMarker)() = &Marker::newMarker;
-
 		void reportNullBinding(Guid::Data id, int counter, const Name* lastName)
 		{
 			StandardOut::singleton()->print(
@@ -1812,10 +1780,5 @@ namespace RBX
 		template void deserialize<float>(Reflection::Property&, RakNet::BitStream&);
 		template void serialize<double>(const Reflection::ConstProperty&, RakNet::BitStream&);
 		template void deserialize<double>(Reflection::Property&, RakNet::BitStream&);
-
-	bool Peer::askAddChild(const Instance* instance) const // 0049ee20
-	{
-		return dynamic_cast<const Replicator*>(instance) != NULL;
-	}
 }
 }

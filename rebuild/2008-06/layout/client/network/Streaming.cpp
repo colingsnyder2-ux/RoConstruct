@@ -457,8 +457,6 @@ namespace RBX
 		registeredGuid = false;
 	}
 
-	template void GuidItem<Instance>::unregisterGuid();
-
 	template<class T>
 	GuidItem<T>::~GuidItem()
 	{

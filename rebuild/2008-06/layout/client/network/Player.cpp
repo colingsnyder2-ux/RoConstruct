@@ -294,15 +294,6 @@ __forceinline Payload::Payload(unsigned long value, const Argument& arg)
 
 // INFERRED: G3D-style Array<Vector4> append(const T&) with aliasing guard; layout {data,size,capacity}.
 
-namespace
-{
-	void probe0048q2(boost::shared_ptr<RBX::Instance> v)
-	{
-		boost::any a;
-		a = v;
-	}
-}
-
 namespace RBX
 {
 	namespace Reflection
@@ -512,15 +503,6 @@ void RBX::Network::Player::loadCharacterAppearance(bool blocking)
 
 namespace RBX
 {
-	namespace Network
-	{
-		void v3CharacterEventUser(Instance* i, CharacterAdded** a, CharacterRemoving** r)
-		{
-			*a = new CharacterAdded(i);
-			*r = new CharacterRemoving(i);
-		}
-	}
-
 	namespace Reflection
 	{
 		template<typename Class, typename ReturnType>
@@ -594,13 +576,13 @@ Reflection::SignalDesc<Player, void(std::string, boost::shared_ptr<Instance>)> P
     "Chatted", "message", "recipient");
 namespace RBX {
 namespace Network {
-struct PlayerIdleBox
-		{
-			G3D::Vector2 low;
-			G3D::Vector2 high;
+		struct PlayerIdleBox
+				{
+					G3D::Vector2 low;
+					G3D::Vector2 high;
 
-			PlayerIdleBox(const G3D::Vector2& l, const G3D::Vector2& h) : low(l), high(h) {}
-		};
+					PlayerIdleBox(const G3D::Vector2& l, const G3D::Vector2& h) : low(l), high(h) {}
+				};
 
 		Player::Player()
 		    : teamColor(BrickColor::lego_1),

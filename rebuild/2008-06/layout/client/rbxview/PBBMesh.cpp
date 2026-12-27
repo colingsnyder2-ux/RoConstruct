@@ -23,6 +23,27 @@ namespace RBX
 			if (ViewBase::getShadowsEnabled())
 				buildShadowBox(size * 0.5f, shadowVertices, shadowIndices);
 		}
+
+		PBBMesh::PBBMesh(const G3D::Vector3& size, NormalId decalFace)
+		{
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
+			    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
+			levels.push_back(level);
+
+			PBBBuilder builder(level, size, RenderSurfaceTypes());
+			builder.buildFace(decalFace, LevelBuilder::Decal);
+		}
+
+		PBBMesh::PBBMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
+		{
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
+			    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
+			levels.push_back(level);
+
+			PBBBuilder builder(level, size, RenderSurfaceTypes());
+			builder.textureScale = mapToUvw_Legacy(size, textureFace).xy() * 2.0f / studsPerTile;
+			builder.buildFace(textureFace, LevelBuilder::Decal);
+		}
 	}
 }
 
@@ -67,31 +88,4 @@ static void releaseRef(RefCount** slot)
 		(*(void (**)(RefCount*, int))(*(void***)rc))(rc, 1);
 	}
 	*slot = 0;
-}
-
-namespace RBX
-{
-namespace ViewNew
-{
-	PBBMesh::PBBMesh(const G3D::Vector3& size, NormalId decalFace)
-	{
-		G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
-		    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
-		levels.push_back(level);
-
-		PBBBuilder builder(level, size, RenderSurfaceTypes());
-		builder.buildFace(decalFace, LevelBuilder::Decal);
-	}
-
-	PBBMesh::PBBMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
-	{
-		G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
-		    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
-		levels.push_back(level);
-
-		PBBBuilder builder(level, size, RenderSurfaceTypes());
-		builder.textureScale = mapToUvw_Legacy(size, textureFace).xy() * 2.0f / studsPerTile;
-		builder.buildFace(textureFace, LevelBuilder::Decal);
-	}
-}
 }

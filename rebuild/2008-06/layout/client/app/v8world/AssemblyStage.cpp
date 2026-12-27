@@ -3,8 +3,6 @@
 #include "AppUnit66C/AssemblyStage.h"
 #include "v8world/Joints2008.h"
 #include "v8world/SleepStage2008.h"
-#include "v8world/SimJobStage2008.h"
-#include "util/Profiling.h"
 #include "v8world/Primitive2008.h"
 
 namespace RBX

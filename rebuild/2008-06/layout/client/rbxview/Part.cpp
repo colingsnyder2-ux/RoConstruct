@@ -13,7 +13,6 @@
 #include "RenderLib/ViewBase2008.h"
 #include "RenderLib/Material2008.h"
 #include "v8datamodel/PartInstance.h"
-#include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/custommesh.h"
 #include "humanoid/Humanoid2008.h"
 #include "v8datamodel/Decal.h"
@@ -704,6 +703,8 @@ namespace RBX
 			return material;
 		}
 
+		Texture::~Texture() {}
+
 		// Cube-net tables for the clothing textures (ViewNewPartMesh.cpp)
 		extern const float atlasRects[72];
 		extern const int torsoIndices[6], leftArmIndices[6], rightArmIndices[6], leftLegIndices[6], rightLegIndices[6];
@@ -864,7 +865,5 @@ namespace RBX
 			float z = (float)fabs(size.z);
 			radius = maxf(maxf(x, y), z) * sqrt2 * 0.5f;
 		}
-
-	Texture::~Texture() {}
 }
 }

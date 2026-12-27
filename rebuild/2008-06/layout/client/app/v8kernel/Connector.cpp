@@ -151,6 +151,19 @@ namespace RBX
 		return geoPair.getBody(0)->getCanThrottle() && geoPair.getBody(1)->getCanThrottle();
 	}
 
+	// 00606250: Body::getCanThrottle (+0x30) of both bodies.
+
+	ContactConnector::ContactConnector(float _k, float _kNeg, float _kFriction) : geoPair()
+	{
+		k = _k;
+		kNeg = _kNeg;
+		kFriction = _kFriction;
+		frictionOffset = G3D::Vector3::zero();
+		firstApproach = 0;
+		threshold = 0;
+		forceMagLast = 0;
+	}
+
 	void NormalBreakConnector::computeForce(const float dt, bool throttling)
 	{
 		if (!broken)
@@ -192,18 +205,5 @@ namespace RBX
 	{
 		float distance = (point1->getWorldPos() - point0->getWorldPos()).length();
 		return k * distance * distance * 0.5f;
-	}
-
-	// 00606250: Body::getCanThrottle (+0x30) of both bodies.
-
-	ContactConnector::ContactConnector(float _k, float _kNeg, float _kFriction) : geoPair()
-	{
-		k = _k;
-		kNeg = _kNeg;
-		kFriction = _kFriction;
-		frictionOffset = G3D::Vector3::zero();
-		firstApproach = 0;
-		threshold = 0;
-		forceMagLast = 0;
 	}
 }

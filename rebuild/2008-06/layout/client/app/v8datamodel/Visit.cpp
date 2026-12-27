@@ -10,6 +10,9 @@
 
 namespace RBX
 {
+	extern char sVisit[];
+	char sVisit[] = "Visit"; // 0094f6cc
+
 	namespace Reflection
 	{
 		// N=2 ctor #1 (reflection.h declares it, no shared header defines it; same body as AppLeaves2008DHTMLWindow.cpp).

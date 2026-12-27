@@ -257,36 +257,7 @@ void RBX::ContentProvider::sub_00562530(const ContentId& id, boost::function<voi
 	}
 }
 
-template class boost::_bi::list1<boost::_bi::value<RBX::ContentProvider *> >;
-template class boost::_bi::value<RBX::ContentProvider *>;
-template class boost::_bi::value<boost::shared_ptr<std::string > >;
-template class boost::_bi::value<enum RBX::RequestResult>;
-template class boost::function2<void,enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &,std::allocator<void> >;
-template class boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> >;
-template class boost::shared_ptr<std::string >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::ContentProvider::FailedUrl> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::ContentRequest> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> > > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<std::pair<RBX::ContentId const ,RBX::ContentProvider::CachedContent> > >;
-template class std::_Tree<std::_Tmap_traits<RBX::ContentId,RBX::ContentProvider::CachedContent,std::less<RBX::ContentId>,std::allocator<std::pair<RBX::ContentId const ,RBX::ContentProvider::CachedContent> >,0> >;
-template class std::_Vector_const_iterator<boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> >,std::allocator<boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> > > >;
-template class std::_Vector_iterator<boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> >,std::allocator<boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> > > >;
-template class std::allocator<RBX::ContentProvider::FailedUrl>;
-template class std::allocator<RBX::ContentRequest>;
-template class std::allocator<std::_List_nod<RBX::ContentProvider::FailedUrl,std::allocator<RBX::ContentProvider::FailedUrl> >::_Node *>;
-template class std::allocator<std::_List_nod<RBX::ContentRequest,std::allocator<RBX::ContentRequest> >::_Node *>;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::ContentId,RBX::ContentProvider::CachedContent,std::less<RBX::ContentId>,std::allocator<std::pair<RBX::ContentId const ,RBX::ContentProvider::CachedContent> >,0> >::_Node *>;
-template class std::allocator<std::pair<RBX::ContentId const ,RBX::ContentProvider::CachedContent> >;
-template class std::vector<boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> >,std::allocator<boost::function<void(enum RBX::RequestResult,std::basic_istream<char,std::char_traits<char> > &),std::allocator<void> > > >;
 template class boost::date_time::base_time<boost::posix_time::ptime,boost::date_time::counted_time_system<boost::date_time::counted_time_rep<boost::posix_time::millisec_posix_time_system_config> > >;
-template class boost::date_time::counted_time_system<boost::date_time::counted_time_rep<boost::posix_time::millisec_posix_time_system_config> >;
-template class boost::date_time::date<boost::gregorian::date,boost::gregorian::gregorian_calendar,boost::date_time::date_duration<boost::date_time::duration_traits_adapted> >;
-template class boost::date_time::gregorian_calendar_base<boost::date_time::year_month_day_base<boost::gregorian::greg_year,boost::gregorian::greg_month,boost::gregorian::greg_day>,unsigned long>;
-template class boost::date_time::int_adapter<__int64>;
-template class boost::scoped_ptr<XmlElement>;
-template class boost::scoped_ptr<std::basic_istream<char,std::char_traits<char> > >;
-template class std::auto_ptr<std::basic_istream<char,std::char_traits<char> > >;
-template void RBX::ServiceProvider::callDoGetClassIndex<RBX::ContentProvider>();
 
 bool RBX::ContentProvider::isUrl(const std::string& value)
 {
@@ -326,10 +297,6 @@ namespace RBX
 		return fromAssets(filePath.c_str());
 	}
 
-	template ContentProvider* ServiceProvider::create<ContentProvider>() const; // 0041eea0
-
-	template const Name& NonFactoryProduct<Instance, sContentProvider>::getClassName() const;
-
 	namespace LDraw2Lua
 	{
 		std::auto_ptr<LDraw2RobloxMapRoot> currentMap;
@@ -345,12 +312,7 @@ namespace RBX
 				StandardOut::singleton()->print(MESSAGE_WARNING, "Failed to get asset folder from registry");
 		}
 	}
-}
 
-template class std::auto_ptr<RBX::LDraw2Lua::LDraw2RobloxMapRoot>;
-
-namespace RBX
-{
 	ContentProvider::CachedContent* ContentProvider::loadContent(
 	    ContentId id, int mode, const RequestCallback* callback)
 	{
@@ -432,16 +394,7 @@ namespace RBX
 		}
 		return NULL;
 	}
-}
 
-template std::_List_nod<RBX::ContentProvider::FailedUrl, std::allocator<RBX::ContentProvider::FailedUrl> >::_Node* std::
-    list<RBX::ContentProvider::FailedUrl, std::allocator<RBX::ContentProvider::FailedUrl> >::_Buynode(
-        std::_List_nod<RBX::ContentProvider::FailedUrl, std::allocator<RBX::ContentProvider::FailedUrl> >::_Node*,
-        std::_List_nod<RBX::ContentProvider::FailedUrl, std::allocator<RBX::ContentProvider::FailedUrl> >::_Node*,
-        RBX::ContentProvider::FailedUrl const&);
-
-namespace RBX
-{
 	static ATL::CPath getLocalCachePath(bool createPath)
 	{
 		ATL::CPath path;
@@ -649,12 +602,7 @@ namespace RBX
 			return "";
 		return std::string(path);
 	}
-}
 
-template class boost::scoped_ptr<RBX::MD5Hasher>;
-
-namespace RBX
-{
 	typedef std::vector<boost::shared_ptr<Instance> > LoadedInstances;
 	typedef boost::function<void(ContentProvider::RequestResult, boost::shared_ptr<LoadedInstances>)> LoadedCallback;
 
@@ -714,6 +662,11 @@ namespace RBX
 #include "v8datamodel/ModelInstance.h"
 #include "Network/Players.h"
 
+namespace RBX
+{
+	char sContentProvider[] = "ContentProvider"; // 009441cc
+}
+
 typedef boost::_bi::bind_t<void,
     void (*)(boost::shared_ptr<RBX::Instance>, boost::shared_ptr<RBX::RunService>, RBX::ContentProvider::RequestResult,
         boost::shared_ptr<
@@ -721,10 +674,6 @@ typedef boost::_bi::bind_t<void,
     boost::_bi::list4<boost::_bi::value<boost::shared_ptr<RBX::ModelInstance> >,
         boost::_bi::value<boost::shared_ptr<RBX::RunService> >, boost::arg<1>, boost::arg<2> > >
     F;
-template boost::slot<boost::function<void(RBX::ContentProvider::RequestResult,
-                                         boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance>,
-                                             std::allocator<boost::shared_ptr<RBX::Instance> > > >),
-    std::allocator<void> > >::slot(const F&); // emits the function constructor at 00493210 as its callee
 
 namespace boost
 {
@@ -740,5 +689,4 @@ typedef boost::_bi::bind_t<void, void(__cdecl*)(const RBX::Network::AbuseReport:
 
 typedef std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Network::AbuseReport::Message> > AbuseMsgList;
 
-template AbuseVisitFn std::for_each<AbuseMsgList::_Iterator<1>, AbuseVisitFn>(
-    AbuseMsgList::_Iterator<1> first, AbuseMsgList::_Iterator<1> last, AbuseVisitFn f);
+template struct std::less<RBX::ContentId>; // 0055c000

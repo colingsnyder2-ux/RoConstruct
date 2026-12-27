@@ -4,9 +4,6 @@
 #include "CWorkspace.h"
 #include "Network/Players.h"
 #include "ViewG3D2008/ViewG3D2008.h"
-#include "AppDraw/AdornG3D2008.h"
-#include "v8world/CleanStage2008.h"
-#include "AppUnit658/Edge.h"
 
 void CRobloxView::showToolbox(bool show, bool notify)
 {
@@ -66,7 +63,5 @@ namespace RBX
 		    const MemberDescriptorContainer<SignalDescriptor>*);
 		template void MemberDescriptorContainer<FunctionDescriptor>::mergeMembers(
 		    const MemberDescriptorContainer<FunctionDescriptor>*);
-		template MemberDescriptorContainer<PropertyDescriptor>::CollectionType::const_iterator
-		MemberDescriptorContainer<PropertyDescriptor>::findDescriptor(const Name&) const;
 	}
 }

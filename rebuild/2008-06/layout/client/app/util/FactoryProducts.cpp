@@ -33,6 +33,21 @@
 #include "v8datamodel/Visit.h"
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/Message.h"
+#include "v8datamodel/Accoutrement.h"
+#include "v8datamodel/Backpack.h"
+#include "v8datamodel/ClickDetector.h"
+#include "v8datamodel/UserController.h"
+#include "v8datamodel/Explosion.h"
+#include "v8datamodel/FlagStand.h"
+#include "v8datamodel/Flag.h"
+#include "v8datamodel/GameSettings.h"
+#include "v8datamodel/GeometryService.h"
+#include "humanoid/Humanoid2008.h"
+#include "v8datamodel/SpawnLocation.h"
+#include "v8datamodel/SpecialShape.h"
+#include "v8datamodel/Teams.h"
+#include "v8datamodel/TimerService.h"
+#include "LocalBackpack2008/LocalBackpack2008.h"
 
 namespace RBX
 {
@@ -186,3 +201,59 @@ template class boost::shared_ptr<RBX::Script>;
 CREATOR(RBX::Decal, RBX::FaceInstance, RBX::sDecal)
 CREATOR(RBX::Texture, RBX::Decal, RBX::sTexture)
 CREATOR(RBX::Message, RBX::Instance, RBX::sMessage)
+CREATOR(RBX::Accoutrement, RBX::Instance, RBX::sAccoutrement)
+CREATOR(RBX::Backpack, RBX::Hopper, RBX::sBackpack)
+CREATOR(RBX::BodyColors, RBX::CharacterAppearance, RBX::sBodyColors)
+CREATOR(RBX::BodyForce, RBX::BodyMover, RBX::sBodyForce)
+CREATOR(RBX::BodyGyro, RBX::BodyMover, RBX::sBodyGyro)
+CREATOR(RBX::BodyPosition, RBX::BodyMover, RBX::sBodyPosition)
+CREATOR(RBX::BodyThrust, RBX::BodyMover, RBX::sBodyThrust)
+CREATOR(RBX::BodyVelocity, RBX::BodyMover, RBX::sBodyVelocity)
+CREATOR(RBX::Camera, RBX::Instance, RBX::sCamera)
+CREATOR(RBX::ChangeHistoryService, RBX::Instance, RBX::sChangeHistoryService)
+CREATOR(RBX::Reflection::Metadata::Class, RBX::Reflection::Metadata::Item, RBX::Reflection::Metadata::sClass)
+CREATOR(RBX::Reflection::Metadata::Classes, RBX::Instance, RBX::Reflection::Metadata::sClasses)
+CREATOR(RBX::ClickDetector, RBX::Instance, RBX::sClickDetector)
+CREATOR(RBX::Clothing, RBX::CharacterAppearance, RBX::sClothing)
+CREATOR(RBX::ControllerService, RBX::Instance, RBX::sControllerService)
+CREATOR(RBX::DebugSettings, RBX::GlobalSettings::Item, RBX::sDebugSettings)
+CREATOR(RBX::Reflection::Metadata::Events, RBX::Reflection::Metadata::Members, RBX::Reflection::Metadata::sEvents)
+CREATOR(RBX::Explosion, RBX::Instance, RBX::sExplosion)
+CREATOR(RBX::FlagStandService, RBX::Instance, RBX::sFlagStandService)
+CREATOR(RBX::FlagStand, RBX::PartInstance, RBX::sFlagStand)
+CREATOR(RBX::Flag, RBX::Tool, RBX::sFlag)
+CREATOR(RBX::ForceField, RBX::Instance, RBX::sForceField)
+CREATOR(RBX::Reflection::Metadata::Functions, RBX::Reflection::Metadata::Members, RBX::Reflection::Metadata::sFunctions)
+CREATOR(RBX::GameSettings, RBX::GlobalSettings::Item, RBX::sGameSettings)
+CREATOR(RBX::GeometryService, RBX::Instance, RBX::sGeometryService)
+CREATOR(RBX::Hat, RBX::Accoutrement, RBX::sHat)
+CREATOR(RBX::Hole, RBX::Feature, RBX::sHole)
+CREATOR(RBX::HopperBin, RBX::BackpackItem, RBX::sHopperBin)
+CREATOR(RBX::Humanoid, RBX::Instance, RBX::sHumanoid)
+CREATOR(RBX::LegacyHopperService, RBX::Hopper, RBX::sLegacyHopperService)
+CREATOR(RBX::Lighting, RBX::Instance, RBX::sLighting)
+CREATOR(RBX::LocalScript, RBX::Script, RBX::sLocalScript)
+CREATOR(RBX::Reflection::Metadata::Member, RBX::Reflection::Metadata::Item, RBX::Reflection::Metadata::sMember)
+CREATOR(RBX::ModelInstance, RBX::PVInstance, RBX::sModel)
+CREATOR(RBX::MotorFeature, RBX::Feature, RBX::sMotorFeature)
+CREATOR(RBX::Motor, RBX::JointInstance, RBX::sMotor)
+CREATOR(RBX::Pants, RBX::Clothing, RBX::sPants)
+CREATOR(RBX::PartInstance, RBX::PVInstance, RBX::sPart)
+CREATOR(RBX::Reflection::Metadata::Properties, RBX::Reflection::Metadata::Members, RBX::Reflection::Metadata::sProperties)
+CREATOR(RBX::Script, RBX::Instance, RBX::sScript)
+CREATOR(RBX::ShirtGraphic, RBX::CharacterAppearance, RBX::sShirtGraphic)
+CREATOR(RBX::Shirt, RBX::Clothing, RBX::sShirt)
+CREATOR(RBX::Skin, RBX::CharacterAppearance, RBX::sSkin)
+CREATOR(RBX::Sky, RBX::Instance, RBX::sSky)
+CREATOR(RBX::SpawnLocation, RBX::PartInstance, RBX::sSpawnLocation)
+CREATOR(RBX::SpawnerService, RBX::Instance, RBX::sSpawnerService)
+CREATOR(RBX::SpecialShape, RBX::Instance, RBX::sSpecialShape)
+CREATOR(RBX::StarterPackService, RBX::Hopper, RBX::sStarterPackService)
+CREATOR(RBX::Team, RBX::Instance, RBX::sTeam)
+CREATOR(RBX::Teams, RBX::Instance, RBX::sTeams)
+CREATOR(RBX::TimerService, RBX::Instance, RBX::sTimerService)
+CREATOR(RBX::Tool, RBX::BackpackItem, RBX::sTool)
+CREATOR(RBX::VelocityMotor, RBX::JointInstance, RBX::sVelocityMotor)
+CREATOR(RBX::Visit, RBX::Instance, RBX::sVisit)
+CREATOR(RBX::LocalBackpackItem, RBX::Widget, RBX::sLocalBackpackItem)
+CREATOR(RBX::LocalBackpack, RBX::RelativePanel, RBX::sLocalBackpack)

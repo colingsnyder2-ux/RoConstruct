@@ -61,7 +61,3 @@ namespace RBX
 		}
 	}
 }
-
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::MechanismTracker*> >;
-template class std::list<RBX::SimJob*, std::allocator<RBX::SimJob*> >;
-template class std::vector<RBX::MechanismTracker*, std::allocator<RBX::MechanismTracker*> >;

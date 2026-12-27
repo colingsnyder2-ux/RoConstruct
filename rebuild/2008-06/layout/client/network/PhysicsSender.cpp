@@ -535,11 +535,6 @@ namespace RBX
 
 		void DirectPhysicsReceiver::step(unsigned int) {}
 
-		IPhysicsReceiver* nativeNetworkPhysicsNewDirectReceiver(Replicator* replicator)
-		{
-			return new DirectPhysicsReceiver(replicator);
-		}
-
 		SimJob* RoundRobinPhysicsSender::findTargetPlayerCharacterMechanism()
 		{
 			Player* player = replicator->findTargetPlayer();

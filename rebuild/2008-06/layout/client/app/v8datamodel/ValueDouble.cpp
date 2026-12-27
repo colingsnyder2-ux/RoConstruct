@@ -3,6 +3,11 @@
 #include <atlbase.h>
 #include "util/ContentProvider.h"
 
+namespace RBX
+{
+	char sDoubleValue[] = "NumberValue";
+}
+
 extern template const char* std::basic_string<char>::c_str() const;
 extern SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection*);
 

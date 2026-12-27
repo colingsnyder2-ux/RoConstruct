@@ -102,6 +102,45 @@ void CPropGrid::addInstance(boost::shared_ptr<RBX::Instance> instance)
 	RBX::Notifier<RBX::Instance, RBX::PropertyChanged>::connect(instance, this);
 }
 
+int CPropGrid::OnCreate(LPCREATESTRUCT)
+{
+	if (Default() == -1)
+		return -1;
+	SetTheme((XTPPropertyGridPaintTheme)6);
+	XTPImageManager()->InternalAddRef();
+	SetImageManager(XTPImageManager());
+	return 0;
+}
+
+void CPropGrid::rebuild(const RBX::Reflection::ClassDescriptor* descriptor)
+{
+	boost::recursive_mutex::scoped_lock lock(RBX::Reflection::sync());
+	std::for_each(descriptor->derivedClasses_begin(), descriptor->derivedClasses_end(),
+	    boost::bind(&CPropGrid::rebuild, this, _1));
+	std::for_each(descriptor->RBX::Reflection::PropertyContainer::descriptors_begin(),
+	    descriptor->RBX::Reflection::PropertyContainer::descriptors_end(),
+	    boost::bind(&CPropGrid::addProperty, this, descriptor, _1));
+}
+
+void CPropGrid::onEvent(const RBX::Instance*, RBX::PropertyChanged event)
+{
+	boost::recursive_mutex::scoped_lock lock(mutex);
+	if (!dirty)
+	{
+		std::map<const RBX::Reflection::PropertyDescriptor*, Item*>::const_iterator found =
+		    propertyItems.find(&event.getDescriptor());
+		if (found != propertyItems.end())
+			pendingItems.insert(found->second);
+		requestUpdate();
+	}
+}
+
+void CPropGrid::removeInstance(boost::shared_ptr<RBX::Instance> instance)
+{
+	RBX::Notifier<RBX::Instance, RBX::PropertyChanged>::disconnect(instance, this);
+	groups.remove(instance.get());
+}
+
 void CSettingsPropGrid::addProperty(
     const RBX::Reflection::ClassDescriptor* descriptor, const RBX::Reflection::PropertyDescriptor* property)
 {
@@ -186,42 +225,3 @@ void AppUnit428_instantiateFunction0Ctors(const void* onChange, const void* upda
 }
 
 #pragma float_control(pop)
-
-int CPropGrid::OnCreate(LPCREATESTRUCT)
-{
-	if (Default() == -1)
-		return -1;
-	SetTheme((XTPPropertyGridPaintTheme)6);
-	XTPImageManager()->InternalAddRef();
-	SetImageManager(XTPImageManager());
-	return 0;
-}
-
-void CPropGrid::rebuild(const RBX::Reflection::ClassDescriptor* descriptor)
-{
-	boost::recursive_mutex::scoped_lock lock(RBX::Reflection::sync());
-	std::for_each(descriptor->derivedClasses_begin(), descriptor->derivedClasses_end(),
-	    boost::bind(&CPropGrid::rebuild, this, _1));
-	std::for_each(descriptor->RBX::Reflection::PropertyContainer::descriptors_begin(),
-	    descriptor->RBX::Reflection::PropertyContainer::descriptors_end(),
-	    boost::bind(&CPropGrid::addProperty, this, descriptor, _1));
-}
-
-void CPropGrid::onEvent(const RBX::Instance*, RBX::PropertyChanged event)
-{
-	boost::recursive_mutex::scoped_lock lock(mutex);
-	if (!dirty)
-	{
-		std::map<const RBX::Reflection::PropertyDescriptor*, Item*>::const_iterator found =
-		    propertyItems.find(&event.getDescriptor());
-		if (found != propertyItems.end())
-			pendingItems.insert(found->second);
-		requestUpdate();
-	}
-}
-
-void CPropGrid::removeInstance(boost::shared_ptr<RBX::Instance> instance)
-{
-	RBX::Notifier<RBX::Instance, RBX::PropertyChanged>::disconnect(instance, this);
-	groups.remove(instance.get());
-}

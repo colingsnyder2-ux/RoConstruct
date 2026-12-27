@@ -1,9 +1,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppLeaves2008/DHTMLWindow2008.h"
 #include "CContent.h"
-#include "stats/Stats.h"
 #include "Network/Client2008.h"
 #include "reflection/reflection.inl"
+#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h" // CLuaHtmlView (CHtmlView base, CLuaFunction pointer +0xfc)
+#include "v8datamodel/Workspace.h"
 
 char sDHTMLWindowService[] = "HtmlService"; // 0092c1f8
 
@@ -78,21 +79,6 @@ void Marshaller::OnFinalMessage(HWND)
 	delete this;
 }
 
-namespace RBX
-{
-	namespace Stats
-	{
-		template class TypedStatsItem<bool>;                                       // vtable 00824e9c, update 004b51d0
-		template Item* Item::createBoundChildItem<bool>(const char*, const bool&); // 004b60c0
-	}
-
-	template boost::shared_ptr<Stats::TypedStatsItem<bool> > Creatable<Instance>::create<Stats::TypedStatsItem<bool>,
-	    const bool*>(const bool*); // 004b5ca0
-}
-
-// Explicit class instantiation (an explicit member instantiation trips C2248 on the protected WaitItem, see
-// AppUnit4B8IdSerializerTemplates.cpp).
-
 // 004495a0: register the application window class and create its MFC frame.
 void nativeInitializeCom()
 {
@@ -113,24 +99,190 @@ void nativeInitializeCom()
 	    windowClass.lpszClassName, "ROBLOX", WS_OVERLAPPEDWINDOW, CFrameWnd::rectDefault, NULL, NULL, 0, NULL);
 }
 
-// 2008-06 Reflection::BoundFuncDesc<Class, void(int), 1> ctor #2 bodies at 004a06b0
-// (RBX::Network::Client) and 004a4760 (DHTMLWindow). Byte-identical disassembly; same body,
-// different class/reloc targets. Ctor body is the // INFERRED: definition in reflection/BoundFuncDesc.h.
-// Explicit class instantiation emits the constructor; no hand-written bodies here.
-// MFC/ATL must be included before anything that pulls in windows.h.
+char sDHTMLWindow[] = "HtmlWindow"; // 0092c204
 
-// 00499050 ??$_Construct@U?$pair@QAVInstance@RBX@@UHistoryItem@2@@std@@U12@@std@@YAXPAU?$pair@QAVInstance@RBX@@UHistoryIt: explicit template instantiation
+bool DHTMLWindow::showAllowed; // 0096cc49
+Marshaller* htmlMarshaller;    // 0096cc4c (stored by initializeHtmlMarshaller 0041bc40)
 
-// 0041a1d0: boost machinery instantiated for the functor whose typeid the binary names here
-// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('manager', '', 'void')]
+void DHTMLWindow::close()
+{
+	setParent(NULL);
+}
 
-typedef boost::_bi::bind_t<void,
-    boost::_mfi::mf1<void, DHTMLWindow, std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-    boost::_bi::list2<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,
-        boost::_bi::value<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >
-    F;
+void DHTMLWindow::show()
+{
+	if (showAllowed)
+		htmlMarshaller->post(boost::bind(&DHTMLWindow::doShow, RBX::shared_from(this)));
+}
 
-// Content COM object map entry, pending provider and ABI proof.
+void DHTMLWindow::resize(int x, int y)
+{
+	htmlMarshaller->post(boost::bind(&DHTMLWindow::doResize, RBX::shared_from(this), x, y));
+}
+
+void DHTMLWindow::setCallback(RBX::Lua::FunctionRef function)
+{
+	htmlMarshaller->post(boost::bind(&DHTMLWindow::doSetCallback, RBX::shared_from(this), function));
+}
+
+void DHTMLWindow::navigate(std::string url)
+{
+	htmlMarshaller->post(boost::bind(&DHTMLWindow::doNavigate, RBX::shared_from(this), url));
+}
+
+void DHTMLWindow::setBody(std::string html)
+{
+	htmlMarshaller->post(boost::bind(&DHTMLWindow::doSetBody, RBX::shared_from(this), html));
+}
+
+void DHTMLWindow::bind(boost::shared_ptr<RBX::Instance> object, std::string property, std::string htmlElementId)
+{
+	if (!object)
+		throw std::runtime_error("The object to bind to must not be nil");
+	RBX::Reflection::PropertyIterator iter = object->findProperty(RBX::Name::lookup(property));
+	if (iter == object->properties_end())
+		throw std::runtime_error(G3D::format("Instance does not have property %s", property));
+	const RBX::Reflection::PropertyDescriptor& descriptor = (*iter).getDescriptor();
+	htmlMarshaller->post(
+	    boost::bind(&DHTMLWindow::doBind, RBX::shared_from(this), object, boost::cref(descriptor), htmlElementId));
+}
+
+namespace RBX
+{
+	namespace Reflection
+	{
+		template<typename Class, typename Function>
+		BoundFuncDesc<Class, Function, 1>::BoundFuncDesc(
+		    typename BoundFuncDesc<Class, Function, 1>::FunctionSig function, const char* name, const char* arg1Name,
+		    typename BoundFuncDesc<Class, Function, 1>::Arg1 default1, Security security)
+		    : FuncDesc<Class>(name, security),
+		      function(function),
+		      default1(default1)
+		{
+			declareSignature(arg1Name);
+		}
+
+		template<typename Class, typename Function>
+		BoundFuncDesc<Class, Function, 2>::BoundFuncDesc(
+		    typename BoundFuncDesc<Class, Function, 2>::FunctionSig function, const char* name, const char* arg1Name,
+		    const char* arg2Name, Security security)
+		    : FuncDesc<Class>(name, security),
+		      function(function),
+		      default1(),
+		      default2()
+		{
+			declareSignature(arg1Name, arg2Name);
+		}
+
+		template<typename Class, typename Function>
+		BoundFuncDesc<Class, Function, 3>::BoundFuncDesc(
+		    typename BoundFuncDesc<Class, Function, 3>::FunctionSig function, const char* name, const char* arg1Name,
+		    const char* arg2Name, const char* arg3Name, Security security)
+		    : FuncDesc<Class>(name, security),
+		      function(function),
+		      default1(),
+		      default2(),
+		      default3()
+		{
+			declareSignature(arg1Name, arg2Name, arg3Name);
+		}
+
+		template<typename Class, typename Function>
+		void BoundFuncDesc<Class, Function, 3>::declareSignature(
+		    const char* arg1Name, const char* arg2Name, const char* arg3Name)
+		{
+			signature.resultType = &Type::singleton<typename result_type>();
+			signature.addArgument(Name::declare(arg1Name, -1), Type::singleton<typename Arg1>(), default1);
+			signature.addArgument(Name::declare(arg2Name, -1), Type::singleton<typename Arg2>(), default2);
+			signature.addArgument(Name::declare(arg3Name, -1), Type::singleton<typename Arg3>(), default3);
+		}
+	}
+}
+
+void DHTMLWindow::unbind()
+{
+	htmlMarshaller->post(boost::bind(&DHTMLWindow::doWithView, RBX::shared_from(this), &CLuaHtmlView::unbindAll));
+}
+
+void DHTMLWindow::doShow()
+{
+	boost::recursive_mutex::scoped_lock lock(viewLock);
+	if (view)
+	{
+		view->GetParentFrame()->CenterWindow();
+		view->GetParentFrame()->ShowWindow(SW_SHOW);
+	}
+}
+
+void DHTMLWindow::doResize(int x, int y)
+{
+	boost::recursive_mutex::scoped_lock lock(viewLock);
+	if (view)
+		view->GetParentFrame()->SetWindowPos(NULL, 0, 0, x, y, SWP_NOMOVE | SWP_NOZORDER);
+}
+
+void DHTMLWindow::doSetCallback(RBX::Lua::FunctionRef function)
+{
+	boost::recursive_mutex::scoped_lock lock(viewLock);
+	if (view)
+		view->callback->function = function;
+}
+
+void DHTMLWindow::doNavigate(std::string url)
+{
+	boost::recursive_mutex::scoped_lock lock(viewLock);
+	if (view)
+		view->Navigate(url.c_str());
+}
+
+void DHTMLWindow::doSetBody(std::string html)
+{
+	boost::recursive_mutex::scoped_lock lock(viewLock);
+	if (view)
+		view->setBody(html.c_str());
+}
+
+void DHTMLWindow::doBind(boost::shared_ptr<RBX::Instance> object, const RBX::Reflection::PropertyDescriptor& property,
+    std::string htmlElementId)
+{
+	boost::recursive_mutex::scoped_lock lock(viewLock);
+	if (view)
+		view->bindElement(object, property, htmlElementId.c_str());
+}
+
+void DHTMLWindow::doWithView(boost::function1<void, CLuaHtmlView*> function)
+{
+	boost::recursive_mutex::scoped_lock lock(viewLock);
+	if (view)
+		function(view);
+}
+
+using namespace RBX;
+
+static Reflection::BoundFuncDesc<DHTMLWindow, void(std::string), 1> func_Navigate(&DHTMLWindow::navigate, "Navigate",
+    "url", "about:blank", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096cc50
+static Reflection::BoundFuncDesc<DHTMLWindow, void(std::string), 1> func_SetBody(
+    &DHTMLWindow::setBody, "SetBody", "html", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096cc98
+static Reflection::BoundFuncDesc<DHTMLWindow, void(Lua::FunctionRef), 1> func_SetCallback(&DHTMLWindow::setCallback,
+    "SetCallback", "function", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096cce0
+static Reflection::BoundFuncDesc<DHTMLWindow, void(int, int), 2> func_Resize(
+    &DHTMLWindow::resize, "Resize", "x", "y", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096cd28
+static Reflection::BoundFuncDesc<DHTMLWindow, void(), 0> func_Show(
+    &DHTMLWindow::show, "Show", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096cd78
+static Reflection::BoundFuncDesc<DHTMLWindow, void(), 0> func_Close(
+    &DHTMLWindow::close, "Close", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096cdb8
+static Reflection::BoundFuncDesc<DHTMLWindow, void(boost::shared_ptr<Instance>, std::string, std::string), 3> func_Bind(
+    &DHTMLWindow::bind, "Bind", "object", "property", "htmlElementId",
+    Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096cdf8
+static Reflection::BoundFuncDesc<DHTMLWindow, void(), 0> func_Unbind(
+    &DHTMLWindow::unbind, "Unbind", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096ce50
+static Reflection::SignalDesc<DHTMLWindow, void(std::string)> event_DocumentComplete(
+    "DocumentComplete", "url"); // 0096ce90
+
+void nativeRegisterNames3()
+{
+	htmlMarshaller = acquireMarshaller();
+}
 
 OBJECT_ENTRY_AUTO(CLSID_Content, CContent)
 

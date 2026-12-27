@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8kernel/Body2008.h"
 #include "v8world/Joints2008.h"
 #include "v8world/Contact2008.h"
 #define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h
@@ -477,16 +476,16 @@ namespace RBX
 	}
 
 	#pragma auto_inline(off)
-const Extents& Primitive::getFastFuzzyExtents() const
-	{
-		if (fuzzyExtentsStateId != body->getStateIndex())
+	const Extents& Primitive::getFastFuzzyExtents() const
 		{
-			fuzzyExtents = computeFuzzyExtents();
-			fuzzyExtentsStateId = body->getStateIndex();
-		}
+			if (fuzzyExtentsStateId != body->getStateIndex())
+			{
+				fuzzyExtents = computeFuzzyExtents();
+				fuzzyExtentsStateId = body->getStateIndex();
+			}
 
-		return fuzzyExtents;
-	}
+			return fuzzyExtents;
+		}
 
 	// CoordinateFrame::toObjectSpace(Ray) 00518970, geometry slot 8 hitTest, pointToWorldSpace 004766a0.
 	bool Primitive::hitTest(const G3D::Ray& worldRay, G3D::Vector3& worldHitPoint, bool& inside)
@@ -510,14 +509,14 @@ const Extents& Primitive::getFastFuzzyExtents() const
 	}
 
 	#pragma auto_inline(on)
-void Primitive::setController(Controller* _controller)
-	{
-		if (!_controller)
-			_controller = NullController::getStaticNullController();
+	void Primitive::setController(Controller* _controller)
+		{
+			if (!_controller)
+				_controller = NullController::getStaticNullController();
 
-		if (controller != _controller)
-			controller = _controller;
-	}
+			if (controller != _controller)
+				controller = _controller;
+		}
 
 	// INFERRED: 2008-layout Primitive setters beating 2007-layout client_app_v8world_V8worldMiscI.cpp.obj (whose setClump wrote to +0x2c, smashing contacts.otherPrimitives.num and leaving +0x5c clump NULL).
 
@@ -546,12 +545,7 @@ void Primitive::setController(Controller* _controller)
 		guid.copyDataFrom(g);
 		guidSetExternally = true;
 	}
-}
 
-template class G3D::Array<RBX::Edge*>;
-
-namespace RBX
-{
 	Contact* Primitive::getContact(int i)
 	{
 		return static_cast<Contact*>(contacts.edges[i]);

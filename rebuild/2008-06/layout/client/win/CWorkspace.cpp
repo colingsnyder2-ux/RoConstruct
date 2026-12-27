@@ -8,14 +8,11 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "v8xml/SerializerV2.h"
-#include "v8datamodel/Selection.h"
 #include "LogManager.h"
 #include "LuaFunctionCom2008.h"
-#include <afxwin.h>
 #include "CContent.h"
 #include "util/Http.h"
 #include <boost/iostreams/copy.hpp>
-#include "CWebToolbox.h"
 #include "script/ScriptContext.h"
 #include "LuaArgs.h"
 
@@ -205,7 +202,6 @@ void CWorkspace::load(std::istream& stream)
 }
 
 typedef HRESULT(WINAPI* WorkspaceFactory)(ATL::CComObject<CWorkspace>**);
-WorkspaceFactory nativeWorkspaceFactory = &ATL::CComObject<CWorkspace>::CreateInstance;
 
 HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnknown*)
 {

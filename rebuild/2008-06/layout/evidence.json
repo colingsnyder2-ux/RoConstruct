@@ -14063,7 +14063,7 @@
    "rebuild/2008-06/native-classes/AutoRecover_00464c60.cpp"
   ],
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable-memptr"
   }
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/ds_huffmanencodingtree.cpp": {
@@ -14133,37 +14133,6 @@
      "// FUNCTION: ROBLOX 0x004e1320"
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CClassTreeView.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 45,
-    "text": [
-     "// Original 00433ab0: 16x16 ILC_COLOR24|ILC_MASK list from a bitmap resource, masked by the",
-     "// XTP-derived mask colour."
-    ]
-   },
-   {
-    "line": 104,
-    "text": [
-     "// Original 00433500: sort rank of a browser item by its dynamic descriptor type."
-    ]
-   },
-   {
-    "line": 151,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/CClassTreeView.cpp",
-   "rebuild/2008-06/native-classes/CMemberTreeView.cpp",
-   "rebuild/2008-06/native-classes/CClassImages.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/win/CRobloxReportView.cpp": {
@@ -15276,127 +15245,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   }
- },
- "rebuild/2008-06/layout/client/win/DHTMLWindowMethods.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable-memptr"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable-memptr",
-     "// Inactive native 2008-06 DHTMLWindow (native-headers/AppLeaves2008/DHTMLWindow2008.h): the reflected members of the",
-     "// DHTMLWindowService translation unit, their descriptors and DHTMLWindowService::askAddChild. The service itself and",
-     "// the Marshaller registry of the same unit stay in AppLeaves2008DHTMLWindowService.cpp."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// 00416e60: slot 2 of the DHTMLWindowService vtable 0080efd4."
-    ]
-   },
-   {
-    "line": 59,
-    "text": [
-     "// The std::string object itself goes through the ellipsis (the original copies its 7 dwords with rep movsd",
-     "// at 0041d187 before calling G3D::format 00509b10)."
-    ]
-   },
-   {
-    "line": 71,
-    "text": [
-     "// BoundFuncDesc constructors reflection/reflection.h declares without a body; the descriptors below are",
-     "// their only DHTMLWindow instances (0041be50 Navigate, 0041c220 Resize, 0041c4b0 Bind)."
-    ]
-   },
-   {
-    "line": 129,
-    "text": [
-     "// 0041c610: the arguments go through a separate call<void> member (0041c560, ret 0x14) that the 3-argument",
-     "// specialization of reflection/reflection.h does not declare yet (pending header proposal)."
-    ]
-   },
-   {
-    "line": 151,
-    "text": [
-     "// 0041b660: doWithView with CLuaHtmlView::unbindAll 0042b5f0. The boost::function1<void, CLuaHtmlView*> built from the",
-     "// member pointer keeps it raw in the small buffer (Boost 1.35 member_ptr_tag): manager 00417850 reports typeid",
-     "// .P8CLuaHtmlView@@AEXXZ (0092c290) and the invoker 0041a080 copies it with the static vtable 0080ec90, hence the",
-     "// /I{headers}/variants/boost-function-pod-vtable-memptr profile on the flags line (batch 43: +24 exact, none lost)."
-    ]
-   },
-   {
-    "line": 160,
-    "text": [
-     "// The workers. Each takes the view lock (do_lock 00563090 / do_unlock 005630e0 on this + 0x130) and does nothing",
-     "// when the view pointer (+0x13c) is null."
-    ]
-   },
-   {
-    "line": 163,
-    "text": [
-     "// 00417a10"
-    ]
-   },
-   {
-    "line": 174,
-    "text": [
-     "// 00417aa0"
-    ]
-   },
-   {
-    "line": 182,
-    "text": [
-     "// 00417b40 (ret 0x24): FunctionRef::operator= 00594310 on [view + 0xfc] + 0x14, then ~FunctionRef 00594470."
-    ]
-   },
-   {
-    "line": 190,
-    "text": [
-     "// 00417bd0"
-    ]
-   },
-   {
-    "line": 198,
-    "text": [
-     "// 00417c70: CLuaHtmlView::setBody 0042ae50."
-    ]
-   },
-   {
-    "line": 206,
-    "text": [
-     "// 00417d10 (ret 0x28): CLuaHtmlView::bindElement 0042c8c0."
-    ]
-   },
-   {
-    "line": 215,
-    "text": [
-     "// 004185c0"
-    ]
-   },
-   {
-    "line": 225,
-    "text": [
-     "// Dynamic initializers 007eed70..007eef20, in this order (each registers its atexit destructor)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/AppLeaves2008DHTMLWindow.cpp",
-   "work/native-client/one-build-extras/OneBuildXmlTags.cpp",
-   "rebuild/2008-06/native-classes/PeerClassName.cpp",
-   "rebuild/2008-06/gated-sources/layout_n254_ModelToolNames.cpp",
-   "rebuild/2008-06/native-classes/NativeRegisterNames3.cpp",
-   "rebuild/2008-06/native-classes/SoundClassNames.cpp",
-   "work/native-client/one-build-extras/OneBuildStatics.cpp",
-   "rebuild/2008-06/native-classes/MetadataClassNames.cpp",
-   "rebuild/2008-06/native-classes/LuaBridgeClassNames2008.cpp",
-   "rebuild/2008-06/native-classes/Stopgap7_ClassNames.cpp",
-   "rebuild/2008-06/gated-sources/layout_n267_client_app_unclassified_NameConstants.cpp",
-   "rebuild/2008-06/native-classes/NameConstants2008B.cpp"
-  ]
  },
  "rebuild/2008-06/layout/libraries/crt/StdAllocate_int.cpp": {
   "source": "rebuild/2008-06/native-classes/AllocateFix2008.cpp",

@@ -7,6 +7,9 @@
 
 namespace RBX
 {
+	extern const char sGlobalSettings[];
+	const char sGlobalSettings[] = "GlobalSettings"; // 0082ef38
+
 	static std::string getSettingsFileName()
 	{
 		std::string result = FileSystem::getUserAppDataDirectory(true, NULL);
@@ -72,12 +75,7 @@ namespace RBX
 	MergeBinder::MergeBinder() {}
 
 	boost::recursive_mutex GlobalSettings::mutex;
-}
 
-extern const char sRenderSettings[] = "RenderSettings";
-
-namespace RBX
-{
 	template<typename Class, const char* ClassName>
 	GlobalSettingsItem<Class, ClassName>::GlobalSettingsItem()
 	{

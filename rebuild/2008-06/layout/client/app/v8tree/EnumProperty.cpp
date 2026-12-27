@@ -51,9 +51,7 @@ namespace RBX
 		}
 
 		template G3D::Vector3 Value::get<G3D::Vector3>() const;
-		template double Value::get<double>() const;
 		template G3D::Vector2int16 Value::get<G3D::Vector2int16>() const;
-		template BrickColor Value::get<BrickColor>() const;
 		template boost::shared_ptr<DescribedBase> Value::get<boost::shared_ptr<DescribedBase> >() const;
 
 		template<>
@@ -171,9 +169,6 @@ namespace RBX
 			const float value = getValue(a);
 			return getValue(b) == value;
 		}
-
-		template class TypedPropertyDescriptor<
-		    float>; // emits the equalValues specialization through the vtable (as TPD_double.cpp)
 
 		template<>
 		void TypedPropertyDescriptor<std::string>::readValue(
@@ -538,11 +533,6 @@ namespace RBX
 			return getValue(a) == getValue(b);
 		}
 
-		template class TypedPropertyDescriptor<std::string>;
-		template class TypedPropertyDescriptor<TextureId>;
-		template class TypedPropertyDescriptor<G3D::CoordinateFrame>;
-		template class TypedPropertyDescriptor<G3D::Vector3>;
-
 		template<>
 		EnumDesc<NormalId>::EnumDesc() : EnumDescriptor("NormalId", typeid(NormalId))
 		{
@@ -571,7 +561,5 @@ namespace RBX
 			lua_pushstring(L, name.c_str());
 			return 1;
 		}
-
-		template int Bridge<EnumDescriptorItemPtr, false>::on_tostring(lua_State*);
 	}
 }

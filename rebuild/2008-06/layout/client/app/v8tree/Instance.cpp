@@ -1,12 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8tree/PropertyChanged.h"
-#include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/Workspace.h"
 #include "AppUnit558_2008/InstanceDescendantRemoving2008.h"
-#include "v8tree/Instance.h"
 #include "v8xml/SerializerV2.h"
-#include "v8datamodel/Seat.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "v8datamodel/DebugSettings.h"
 #include "ErrorUploaderState.h"
@@ -17,8 +14,6 @@
 #include "AuthoringSettings.h"
 #include "reflection/Metadata.h"
 #include "humanoid/HumanoidStates3.h"
-#include "script/Script.h"
-#include "v8datamodel/Camera.h"
 
 #include "util/Object.inl"
 #include "v8tree/Service.inl"
@@ -406,8 +401,6 @@ namespace RBX
 			getset->setValue(instance, target.get());
 		}
 
-		template void RefPropDescriptor<Instance, Instance>::assignIDREF(DescribedBase*, const InstanceHandle&) const;
-
 		template<typename Class, typename ReturnType>
 		ReturnType* RefPropDescriptor<Class, ReturnType>::getValue(const DescribedBase* object) const
 		{
@@ -419,8 +412,6 @@ namespace RBX
 		{
 			return getValue(object);
 		}
-
-		template DescribedBase* RefPropDescriptor<Instance, Instance>::getRefValue(const DescribedBase*) const;
 	}
 
 	void SelectionGroup::add(Instance* instance)
@@ -443,27 +434,9 @@ namespace RBX
 	}
 
 	template Teams* ServiceProvider::create<Teams>() const;              // 004b3b40
-	template void ServiceProvider::callDoGetClassIndex<JointsService>(); // 004ac610
-}
-
-template RBX::Reflection::SignalDesc<RBX::Instance,
-    void(boost::shared_ptr<RBX::Instance>, const RBX::Reflection::PropertyDescriptor*)>::SignalDesc(const char*,
-    const char*, const char*);
-
-template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<
-    std::basic_string<char, struct std::char_traits<char>, class std::allocator<char> > >::GetSet>
-RBX::Reflection::PropDescriptor<class RBX::Instance,
-    class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char> > >::
-    getset<class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char> > (
-        __thiscall RBX::Instance::*)(void) const>(
-        class std::basic_string<char, struct std::char_traits<char>, class std::allocator<char> > (
-            __thiscall RBX::Instance::*)(void) const,
-        int);
 
 // INFERRED: header path. Implicit instantiation through a non-inlined helper (explicit one crashes cl, C1001): shared_count 00456410, then weak_this at Script+0xe4. INFERRED: unconfirmed that it stays out of line.
 
-namespace RBX
-{
 	std::string Instance::getClassNameStr() const
 	{
 		return getClassName().toString();
@@ -474,25 +447,7 @@ namespace RBX
 	    "className", "Data", &Instance::getClassNameStr, NULL, Reflection::PropertyDescriptor::UI);
 }
 
-template class RBX::CopyOnWrite<
-    std::vector<boost::shared_ptr<RBX::Instance>, std::allocator<boost::shared_ptr<RBX::Instance> > > >;
-template class RBX::Reflection::SignalDescImpl<1, void(boost::shared_ptr<RBX::Instance>)>;
-template class RBX::Reflection::TSignalDesc<void(boost::shared_ptr<RBX::Instance>)>;
-template class RBX::Reflection::SignalDescImpl<1, void(const RBX::Reflection::PropertyDescriptor*)>;
-template class RBX::Reflection::TSignalDesc<void(const RBX::Reflection::PropertyDescriptor*)>;
-template class boost::signal1<void, const RBX::Reflection::PropertyDescriptor*, boost::last_value<void>, int,
-    std::less<int>, boost::function<void(const RBX::Reflection::PropertyDescriptor*), std::allocator<void> > >;
-template class boost::function1<void, boost::shared_ptr<RBX::Instance>, std::allocator<void> >;
-template class boost::shared_ptr<RBX::Instance>;
-template class boost::shared_ptr<RBX::StandardOut>;
-template class boost::shared_ptr<boost::signals::detail::basic_connection>;
 template class boost::shared_ptr<boost::signals::detail::signal_base_impl>;
-template class boost::shared_ptr<
-    std::vector<boost::shared_ptr<RBX::Instance>, std::allocator<boost::shared_ptr<RBX::Instance> > > >;
-template class boost::shared_ptr<
-    std::vector<boost::shared_ptr<RBX::Instance>, std::allocator<boost::shared_ptr<RBX::Instance> > > const>;
-template class boost::signal1<void, boost::shared_ptr<RBX::Instance>, boost::last_value<void>, int, std::less<int>,
-    boost::function<void(boost::shared_ptr<RBX::Instance>), std::allocator<void> > >;
 template class std::_Tree<std::_Tmap_traits<boost::signals::detail::stored_group,
     std::list<boost::signals::detail::connection_slot_pair,
         std::allocator<boost::signals::detail::connection_slot_pair> >,
@@ -502,78 +457,10 @@ template class std::_Tree<std::_Tmap_traits<boost::signals::detail::stored_group
         std::list<boost::signals::detail::connection_slot_pair,
             std::allocator<boost::signals::detail::connection_slot_pair> > > >,
     0> >;
-template class std::_Vector_const_iterator<RBX::Reflection::PropertyDescriptor*,
-    std::allocator<RBX::Reflection::PropertyDescriptor*> >;
-template class std::_Vector_const_iterator<boost::shared_ptr<RBX::Instance>,
-    std::allocator<boost::shared_ptr<RBX::Instance> > >;
 template class std::list<boost::signals::detail::connection_slot_pair,
     std::allocator<boost::signals::detail::connection_slot_pair> >;
-template class std::vector<RBX::Listener<RBX::Instance, RBX::AncestorChanged>*,
-    std::allocator<RBX::Listener<RBX::Instance, RBX::AncestorChanged>*> >;
-template class std::vector<RBX::Listener<RBX::Instance, RBX::DescendantAdded>*,
-    std::allocator<RBX::Listener<RBX::Instance, RBX::DescendantAdded>*> >;
-template class std::vector<RBX::Listener<RBX::Instance, RBX::DescendantRemoving>*,
-    std::allocator<RBX::Listener<RBX::Instance, RBX::DescendantRemoving>*> >;
-template class std::vector<boost::shared_ptr<RBX::Instance>, std::allocator<boost::shared_ptr<RBX::Instance> > >;
-template class RBX::Reflection::SignalDescImpl<2,
-    void(boost::shared_ptr<RBX::Instance>, RBX::Reflection::PropertyDescriptor const*)>;
-template class boost::_bi::value<RBX::ChangeHistoryService*>;
-template class boost::_mfi::mf1<void, RBX::ChangeHistoryService, boost::shared_ptr<RBX::Instance> >;
-template class boost::_mfi::mf2<void, RBX::ChangeHistoryService, boost::shared_ptr<RBX::Instance>,
-    RBX::Reflection::PropertyDescriptor const*>;
-template class boost::function2<void, boost::shared_ptr<RBX::Instance>, RBX::Reflection::PropertyDescriptor const*,
-    std::allocator<void> >;
-template class boost::function<void(boost::shared_ptr<RBX::Instance>, RBX::Reflection::PropertyDescriptor const*),
-    std::allocator<void> >;
-template class boost::signal2<void, boost::shared_ptr<RBX::Instance>, RBX::Reflection::PropertyDescriptor const*,
-    boost::last_value<void>, int, std::less<int>,
-    boost::function<void(boost::shared_ptr<RBX::Instance>, RBX::Reflection::PropertyDescriptor const*),
-        std::allocator<void> > >;
-template class boost::scoped_ptr<std::map<RBX::Reflection::SignalDescriptor const*,
-    boost::shared_ptr<RBX::Reflection::SignalInstance>, std::less<RBX::Reflection::SignalDescriptor const*>,
-    std::allocator<std::pair<RBX::Reflection::SignalDescriptor const* const,
-        boost::shared_ptr<RBX::Reflection::SignalInstance> > > > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Association<RBX::Instance>::Item*> >;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<RBX::Listener<RBX::Instance, RBX::AncestorChanged>*> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Instance, RBX::ChildAdded>*> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Listener<RBX::Instance, RBX::ChildRemoved>*> >;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<RBX::Listener<RBX::Instance, RBX::DescendantAdded>*> >;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<RBX::Listener<RBX::Instance, RBX::DescendantRemoving>*> >;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<RBX::Listener<RBX::Instance, RBX::PropertyChanged>*> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<
-    std::pair<RBX::Reflection::SignalDescriptor const* const, boost::shared_ptr<RBX::Reflection::SignalInstance> > > >;
-template class std::_Tmap_traits<RBX::Reflection::SignalDescriptor const*,
-    boost::shared_ptr<RBX::Reflection::SignalInstance>, std::less<RBX::Reflection::SignalDescriptor const*>,
-    std::allocator<std::pair<RBX::Reflection::SignalDescriptor const* const,
-        boost::shared_ptr<RBX::Reflection::SignalInstance> > >,
-    0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Reflection::SignalDescriptor const*,
-    boost::shared_ptr<RBX::Reflection::SignalInstance>, std::less<RBX::Reflection::SignalDescriptor const*>,
-    std::allocator<std::pair<RBX::Reflection::SignalDescriptor const* const,
-        boost::shared_ptr<RBX::Reflection::SignalInstance> > >,
-    0> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Reflection::SignalDescriptor const*,
-    boost::shared_ptr<RBX::Reflection::SignalInstance>, std::less<RBX::Reflection::SignalDescriptor const*>,
-    std::allocator<std::pair<RBX::Reflection::SignalDescriptor const* const,
-        boost::shared_ptr<RBX::Reflection::SignalInstance> > >,
-    0> >::_Node*>;
-template class std::map<RBX::Reflection::SignalDescriptor const*, boost::shared_ptr<RBX::Reflection::SignalInstance>,
-    std::less<RBX::Reflection::SignalDescriptor const*>,
-    std::allocator<std::pair<RBX::Reflection::SignalDescriptor const* const,
-        boost::shared_ptr<RBX::Reflection::SignalInstance> > > >;
-template RBX::DebugSettings& RBX::GlobalSettingsItem<RBX::DebugSettings, RBX::sDebugSettings>::singleton();
-template std::map<const RBX::Name*, const RBX::ICreator*>& RBX::AbstractFactoryProduct<RBX::Instance>::getCreators();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<AuthoringSettings, RBX::GlobalSettings::Item,
     sAuthoringSettings>::Creator::create() const;
-template void RBX::Name::callDoDeclare<RBX::HUMAN::sDead>();
-template RBX::Association<RBX::Instance>::~Association();
-template RBX::Reflection::Described<RBX::Instance, RBX::sInstance, RBX::Reflection::DescribedBase>::Described();
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sEvents>();
-template void RBX::Name::callDoDeclare<RBX::sCamera>();
 
 namespace RBX
 {
@@ -646,32 +533,7 @@ namespace RBX
 	}
 
 	inline CanAggregateChanged::CanAggregateChanged(const CanAggregateChanged& other) : canClump(other.canClump) {}
-
-	template void Notifier<Instance, PropertyChanged>::raise(
-	    PropertyChanged, Listener<Instance, PropertyChanged>*) const;
-	template void Notifier<Instance, PropertyChanged>::raise(PropertyChanged) const throw();
-	template void Notifier<PartInstance, CanAggregateChanged>::raise(CanAggregateChanged) const throw();
-	template void Notifier<Selection, SelectionChanged>::raise(
-	    SelectionChanged, Listener<Selection, SelectionChanged>*) const;
 }
-
-template void RBX::Notifier<RBX::World, RBX::AutoJoin>::raise(
-    RBX::AutoJoin, RBX::Listener<RBX::World, RBX::AutoJoin>*) const;
-
-template void RBX::Notifier<RBX::RunService, RBX::RunState>::raise(
-    RBX::RunState, RBX::Listener<RBX::RunService, RBX::RunState>*) const;
-
-template void RBX::Notifier<RBX::Workspace, RBX::DrawChanged>::raise(
-    RBX::DrawChanged, RBX::Listener<RBX::Workspace, RBX::DrawChanged>*) const;
-
-template void RBX::Notifier<RBX::Instance, RBX::AncestorChanged>::raise(
-    RBX::AncestorChanged, RBX::Listener<RBX::Instance, RBX::AncestorChanged>*) const;
-
-template void RBX::Notifier<RBX::RunService, RBX::RunTransition>::raise(
-    RBX::RunTransition, RBX::Listener<RBX::RunService, RBX::RunTransition>*) const;
-
-template void RBX::Notifier<RBX::Instance, RBX::DescendantAdded>::raise(
-    RBX::DescendantAdded, RBX::Listener<RBX::Instance, RBX::DescendantAdded>*) const;
 
 #pragma auto_inline(off)
 namespace RBX

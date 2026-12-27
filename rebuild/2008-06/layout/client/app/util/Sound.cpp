@@ -4,18 +4,23 @@
 #include "v8datamodel/GameSettings.h"
 #include "SoundChannel/SoundChannel.h"
 #include "v8datamodel/Workspace.h"
-#include "v8datamodel/ChangeHistoryService.h"
 #include "v8datamodel/DebugSettings.h"
 #include <fmod_errors.h>
 #include "AppLeaves2008/DHTMLWindowService2008.h"
-#include "reflection/Metadata.h"
 #include "v8tree/Service.inl"
 #include "reflection/type.inl"
+
+extern char sStockSound[];
+char sStockSound[] = "StockSound"; // 0094d304
 
 namespace RBX
 {
 	namespace Soundscape
 	{
+		char sSoundService[] = "SoundService";
+
+		char sSoundChannel[] = "Sound";
+
 		// INFERRED: names. 005b87a0 logs a failed FMOD result through StandardOut (no throw); 005b6fe0 formats the same
 		void logFmodResult(FMOD_RESULT result);   // 005b87a0
 		void checkFmodResult(FMOD_RESULT result); // 005b6fe0
@@ -365,14 +370,14 @@ namespace RBX
 			loadStockSounds(VICTORY_SOUND, "Sounds\\victory.wav");
 		}
 
-Sound::Sound(FMOD::System* system, RBX::Soundscape::SoundId id, bool is3D)
-    : fmod_sound(0),
-      system(system),
-      refCount(0),
-      id(id),
-      is3D(is3D)
-{
-}
+		Sound::Sound(FMOD::System* system, RBX::Soundscape::SoundId id, bool is3D)
+		    : fmod_sound(0),
+		      system(system),
+		      refCount(0),
+		      id(id),
+		      is3D(is3D)
+		{
+		}
 
 		void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
 
@@ -381,10 +386,10 @@ Sound::Sound(FMOD::System* system, RBX::Soundscape::SoundId id, bool is3D)
 			return ambientReverb;
 		}
 
-void SoundService::playSound(SoundType type) {
-    std::map<SoundType, boost::shared_ptr<SoundChannel> >::iterator it = stockSounds.find(type);
-    if (it != stockSounds.end()) it->second->play();
-}
+		void SoundService::playSound(SoundType type) {
+		    std::map<SoundType, boost::shared_ptr<SoundChannel> >::iterator it = stockSounds.find(type);
+		    if (it != stockSounds.end()) it->second->play();
+		}
 
 		// INFERRED: names. 005b87a0 logs a failed FMOD result through StandardOut (no throw); 005b6fe0 formats the same
 		void logFmodResult(FMOD_RESULT result);   // 005b87a0
@@ -446,183 +451,183 @@ void SoundService::playSound(SoundType type) {
 			NULL,
 			Reflection::PropertyDescriptor::UI);
 
-		// 005bc610 (INFERRED name, see SoundChannel.h): sound enabled (SoundService::soundDisabled 00976fc9, the channel
+				// 005bc610 (INFERRED name, see SoundChannel.h): sound enabled (SoundService::soundDisabled 00976fc9, the channel
 
-void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
+		void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
 
-// 005b6fe0 (placeholder func_005b6fe0, 216 B; INFERRED name, util/Sound.cpp checkResult): FMOD_ErrorString
-void checkFmodResult(FMOD_RESULT result)
-{
-	if (result != FMOD_OK)
-	{
-		std::string message = G3D::format("FMOD %d: %s", result, FMOD_ErrorString(result));
-		StandardOut::singleton()->print(MESSAGE_WARNING, message.c_str());
-		throw std::runtime_error(message);
-	}
-}
-
-// 005b87a0 (placeholder func_005b87a0, 215 B; INFERRED name logFmodResult as declared by the sibling sound units; the
-void logFmodResult(FMOD_RESULT result)
-{
-	if (result != FMOD_OK)
-	{
-		if (DebugSettings::singleton().soundWarnings)
+		// 005b6fe0 (placeholder func_005b6fe0, 216 B; INFERRED name, util/Sound.cpp checkResult): FMOD_ErrorString
+		void checkFmodResult(FMOD_RESULT result)
 		{
-			char err[512];
-			strncpy(err, FMOD_ErrorString(result), 512);
-			StandardOut::singleton()->print(MESSAGE_WARNING, "FMOD %d: %s", result, err);
+			if (result != FMOD_OK)
+			{
+				std::string message = G3D::format("FMOD %d: %s", result, FMOD_ErrorString(result));
+				StandardOut::singleton()->print(MESSAGE_WARNING, message.c_str());
+				throw std::runtime_error(message);
+			}
 		}
-	}
-}
 
-// 005b70c0 (placeholder func_005b70c0, 193 B; INFERRED name, util/Sound.cpp convert): Math::isDenormal 005dd7b0
-bool toFmodVector(const G3D::Vector3& src, FMOD_VECTOR& dst)
-{
-	G3D::Vector3 filter = src;
-
-	if (Math::isDenormal(filter.x))
-		filter.x = 0.0f;
-	if (Math::isDenormal(filter.y))
-		filter.y = 0.0f;
-	if (Math::isDenormal(filter.z))
-		filter.z = 0.0f;
-
-	if (Math::isInvalidVector3(filter))
-		return false;
-
-	filter = filter.clamp(-5000.0f, 5000.0f);
-	dst.x = filter.x;
-	dst.y = filter.y;
-	dst.z = filter.z;
-
-	return true;
-}
-
-void SoundService::update3DSettings()
-{
-	if (system)
-		logFmodResult(system->set3DSettings(dopplerscale, distancefactor, rolloffscale));
-}
-
-void SoundService::on3DSettingChanged(const Reflection::PropertyDescriptor&)
-{
-	update3DSettings();
-}
-
-// INFERRED: 005ba2e0 expands Sound::release inline (same TU as Sound.cpp): release the FMOD sound, log, null it.
-inline void Sound::release()
-{
-	if (fmod_sound)
-	{
-		logFmodResult(fmod_sound->release());
-		fmod_sound = NULL;
-	}
-}
-
-Sound::~Sound()
-{
-	release();
-}
-
-static void releaseSound(const std::pair<const SoundId, boost::shared_ptr<Sound> >& p)
-{
-	p.second->release();
-}
-
-void SoundService::closeFmod()
-{
-	stockSounds.clear();
-	removeAllChildren();
-	std::for_each(loadedSounds.begin(), loadedSounds.end(), releaseSound);
-	std::for_each(loaded3DSounds.begin(), loaded3DSounds.end(), releaseSound);
-	loadedSounds.clear();
-	loaded3DSounds.clear();
-	if (system)
-	{
-		logFmodResult(system->release());
-		system = NULL;
-	}
-}
-
-void SoundService::loadStockSounds(SoundType soundType, std::string file)
-{
-	boost::shared_ptr<SoundChannel> sound = Creatable<Instance>::create<SoundChannel>();
-	sound->setName(Reflection::EnumDesc<SoundType>::singleton().convertToString(soundType));
-	sound->setSoundId(SoundId::fromAssets(file));
-	sound->setParent(this);
-	stockSounds[soundType] = sound;
-}
-
-void SoundService::gcSounds(std::map<SoundId, boost::shared_ptr<Sound> >& sounds)
-{
-	for (std::map<SoundId, boost::shared_ptr<Sound> >::iterator it = sounds.begin(); it != sounds.end();)
-	{
-		if (it->second->refCount == 0 && rand() * (1.0f / RAND_MAX) >= 0.7f)
+		// 005b87a0 (placeholder func_005b87a0, 215 B; INFERRED name logFmodResult as declared by the sibling sound units; the
+		void logFmodResult(FMOD_RESULT result)
 		{
-			it->second->release();
-			it = sounds.erase(it);
+			if (result != FMOD_OK)
+			{
+				if (DebugSettings::singleton().soundWarnings)
+				{
+					char err[512];
+					strncpy(err, FMOD_ErrorString(result), 512);
+					StandardOut::singleton()->print(MESSAGE_WARNING, "FMOD %d: %s", result, err);
+				}
+			}
 		}
-		else
+
+		// 005b70c0 (placeholder func_005b70c0, 193 B; INFERRED name, util/Sound.cpp convert): Math::isDenormal 005dd7b0
+		bool toFmodVector(const G3D::Vector3& src, FMOD_VECTOR& dst)
 		{
-			++it;
+			G3D::Vector3 filter = src;
+
+			if (Math::isDenormal(filter.x))
+				filter.x = 0.0f;
+			if (Math::isDenormal(filter.y))
+				filter.y = 0.0f;
+			if (Math::isDenormal(filter.z))
+				filter.z = 0.0f;
+
+			if (Math::isInvalidVector3(filter))
+				return false;
+
+			filter = filter.clamp(-5000.0f, 5000.0f);
+			dst.x = filter.x;
+			dst.y = filter.y;
+			dst.z = filter.z;
+
+			return true;
 		}
-	}
-}
 
-boost::shared_ptr<Sound> SoundService::loadSound(SoundId id, bool is3D)
-{
-	std::map<SoundId, boost::shared_ptr<Sound> >& sounds = is3D ? loaded3DSounds : loadedSounds;
-	std::map<SoundId, boost::shared_ptr<Sound> >::iterator it = sounds.find(id);
-	if (it != sounds.end())
-		return it->second;
-	boost::shared_ptr<Sound> sound(new Sound(system, id, is3D));
-	sounds[id] = sound;
-	return sound;
-}
+		void SoundService::update3DSettings()
+		{
+			if (system)
+				logFmodResult(system->set3DSettings(dopplerscale, distancefactor, rolloffscale));
+		}
 
-void __thiscall SoundService::setAmbientReverb(const ReverbType& value)
-{
-	if (value != ambientReverb)
-	{
-		ambientReverb = value;
-		raisePropertyChanged(prop_AmbientReverb);
-		updateAmbientReverb();
-	}
-}
+		void SoundService::on3DSettingChanged(const Reflection::PropertyDescriptor&)
+		{
+			update3DSettings();
+		}
 
-void logFmodResult(FMOD_RESULT);
-static Reflection::PropDescriptor<SoundChannel, float> sound_desc_Volume(
-    "Volume",
-    "Data",
-    &SoundChannel::getVolume,
-    &SoundChannel::setVolume,
-    Reflection::PropertyDescriptor::STANDARD);
-void SoundChannel::setVolume(float value)
-{
-    value = G3D::clamp(value, 0.0f, 1.0f);
-    if (volume != value) {
-        volume = value;
-        if (fmod_channel)
-            logFmodResult(fmod_channel->setVolume(volume));
-        raisePropertyChanged(sound_desc_Volume);
-    }
-}
+		// INFERRED: 005ba2e0 expands Sound::release inline (same TU as Sound.cpp): release the FMOD sound, log, null it.
+		inline void Sound::release()
+		{
+			if (fmod_sound)
+			{
+				logFmodResult(fmod_sound->release());
+				fmod_sound = NULL;
+			}
+		}
+
+		Sound::~Sound()
+		{
+			release();
+		}
+
+		static void releaseSound(const std::pair<const SoundId, boost::shared_ptr<Sound> >& p)
+		{
+			p.second->release();
+		}
+
+		void SoundService::closeFmod()
+		{
+			stockSounds.clear();
+			removeAllChildren();
+			std::for_each(loadedSounds.begin(), loadedSounds.end(), releaseSound);
+			std::for_each(loaded3DSounds.begin(), loaded3DSounds.end(), releaseSound);
+			loadedSounds.clear();
+			loaded3DSounds.clear();
+			if (system)
+			{
+				logFmodResult(system->release());
+				system = NULL;
+			}
+		}
+
+		void SoundService::loadStockSounds(SoundType soundType, std::string file)
+		{
+			boost::shared_ptr<SoundChannel> sound = Creatable<Instance>::create<SoundChannel>();
+			sound->setName(Reflection::EnumDesc<SoundType>::singleton().convertToString(soundType));
+			sound->setSoundId(SoundId::fromAssets(file));
+			sound->setParent(this);
+			stockSounds[soundType] = sound;
+		}
+
+		void SoundService::gcSounds(std::map<SoundId, boost::shared_ptr<Sound> >& sounds)
+		{
+			for (std::map<SoundId, boost::shared_ptr<Sound> >::iterator it = sounds.begin(); it != sounds.end();)
+			{
+				if (it->second->refCount == 0 && rand() * (1.0f / RAND_MAX) >= 0.7f)
+				{
+					it->second->release();
+					it = sounds.erase(it);
+				}
+				else
+				{
+					++it;
+				}
+			}
+		}
+
+		boost::shared_ptr<Sound> SoundService::loadSound(SoundId id, bool is3D)
+		{
+			std::map<SoundId, boost::shared_ptr<Sound> >& sounds = is3D ? loaded3DSounds : loadedSounds;
+			std::map<SoundId, boost::shared_ptr<Sound> >::iterator it = sounds.find(id);
+			if (it != sounds.end())
+				return it->second;
+			boost::shared_ptr<Sound> sound(new Sound(system, id, is3D));
+			sounds[id] = sound;
+			return sound;
+		}
+
+		void __thiscall SoundService::setAmbientReverb(const ReverbType& value)
+		{
+			if (value != ambientReverb)
+			{
+				ambientReverb = value;
+				raisePropertyChanged(prop_AmbientReverb);
+				updateAmbientReverb();
+			}
+		}
+
+		void logFmodResult(FMOD_RESULT);
+		static Reflection::PropDescriptor<SoundChannel, float> sound_desc_Volume(
+		    "Volume",
+		    "Data",
+		    &SoundChannel::getVolume,
+		    &SoundChannel::setVolume,
+		    Reflection::PropertyDescriptor::STANDARD);
+		void SoundChannel::setVolume(float value)
+		{
+		    value = G3D::clamp(value, 0.0f, 1.0f);
+		    if (volume != value) {
+		        volume = value;
+		        if (fmod_channel)
+		            logFmodResult(fmod_channel->setVolume(volume));
+		        raisePropertyChanged(sound_desc_Volume);
+		    }
+		}
 }
 
  namespace Reflection {
-template<> Soundscape::SoundId& Value::genericConvert<Soundscape::SoundId>() {
-    Soundscape::SoundId* id = boost::any_cast<Soundscape::SoundId>(&value);
-    if (id) return *id;
-    if (isType<std::string>()) {
-        Soundscape::SoundId v;
-        if (StringConverter<Soundscape::SoundId>::convertToValue(*boost::any_cast<std::string>(&value),v)) {
-            value = v;
-            _type = &Type::singleton<Soundscape::SoundId>();
-            return *boost::any_cast<Soundscape::SoundId>(&value);
-        }
-    }
-    const Type& dst = Type::singleton<Soundscape::SoundId>(); throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.c_str(), dst.tag.c_str()));
-}
+		template<> Soundscape::SoundId& Value::genericConvert<Soundscape::SoundId>() {
+		    Soundscape::SoundId* id = boost::any_cast<Soundscape::SoundId>(&value);
+		    if (id) return *id;
+		    if (isType<std::string>()) {
+		        Soundscape::SoundId v;
+		        if (StringConverter<Soundscape::SoundId>::convertToValue(*boost::any_cast<std::string>(&value),v)) {
+		            value = v;
+		            _type = &Type::singleton<Soundscape::SoundId>();
+		            return *boost::any_cast<Soundscape::SoundId>(&value);
+		        }
+		    }
+		    const Type& dst = Type::singleton<Soundscape::SoundId>(); throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.c_str(), dst.tag.c_str()));
+		}
 }
 
 	namespace Soundscape
@@ -679,20 +684,20 @@ template<> Soundscape::SoundId& Value::genericConvert<Soundscape::SoundId>() {
 		}
 	}
 
- // 005863e0
+	 // 005863e0
 
-// 0040d290
+	// 0040d290
 
-template<> template<>
-inline boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWindowService>()
-{
-	return boost::shared_ptr<DHTMLWindowService>(new DHTMLWindowService(), Deleter());
-}
+	template<> template<>
+	inline boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWindowService>()
+	{
+		return boost::shared_ptr<DHTMLWindowService>(new DHTMLWindowService(), Deleter());
+	}
 
 // 0040d390
 
 namespace Reflection {
-template ContentId Value::get<ContentId>() const;
+		template ContentId Value::get<ContentId>() const;
 }
 }
 
@@ -717,21 +722,19 @@ namespace RBX
 	}
 
  namespace Reflection {
-template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
-template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
-template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<T>()); }
+		template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
+		template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
+		template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<T>()); }
 #define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
-INSTANTIATE(bool)
-INSTANTIATE(float)
-INSTANTIATE(int)
-INSTANTIATE(Soundscape::SoundId)
-}
+		INSTANTIATE(bool)
+		INSTANTIATE(float)
+		INSTANTIATE(int)
+		INSTANTIATE(Soundscape::SoundId)
+		}
 
-template<class Class, class Derived, const char* Name>
-const RBX::Name& FactoryProduct<Class, Derived, Name>::className() { return RBX::Name::declare<Name>(); }
-template<class Class> Class* ServiceProvider::create(const Instance* context) { while (context) { if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context)) return provider->create<Class>(); context = context->getParent(); } return NULL; }
-
-	template Soundscape::SoundService* ServiceProvider::find<Soundscape::SoundService>() const;
+		template<class Class, class Derived, const char* Name>
+		const RBX::Name& FactoryProduct<Class, Derived, Name>::className() { return RBX::Name::declare<Name>(); }
+	template<class Class> Class* ServiceProvider::create(const Instance* context) { while (context) { if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context)) return provider->create<Class>(); context = context->getParent(); } return NULL; }
 
 // SoundService lookup uses the original out-of-line shared_ptr destructor.
 
@@ -905,7 +908,6 @@ template<class Class> Class* ServiceProvider::create(const Instance* context) { 
 	}
 }
 
-extern char sStockSound[];
 class StockSound : public RBX::DescribedCreatable<StockSound, RBX::Soundscape::SoundChannel, sStockSound>
 {
 public:
@@ -1062,10 +1064,6 @@ namespace RBX
 			setName("Soundscape");
 		}
 	}
-
-	template DescribedCreatable<Soundscape::SoundService, Instance, Soundscape::sSoundService>::DescribedCreatable();
-	template DescribedCreatable<Soundscape::SoundChannel, Instance, Soundscape::sSoundChannel>::DescribedCreatable();
-	template DescribedCreatable<StockSound, Soundscape::SoundChannel, sStockSound>::DescribedCreatable();
 }
 
 SoundServiceStatsItem::SoundServiceStatsItem(const RBX::Soundscape::SoundService* service)

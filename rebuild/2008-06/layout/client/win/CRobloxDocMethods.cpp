@@ -778,8 +778,6 @@ void CRobloxDoc::handle_453c30(NMHDR* header, LRESULT* result)
 	*result = 1;
 }
 
-template class boost::iostreams::detail::basic_buffer<char, std::allocator<char> >;
-
 BOOL CRobloxDoc::SaveModified()
 {
 	if (!workspace || !workspace->getDataModel())

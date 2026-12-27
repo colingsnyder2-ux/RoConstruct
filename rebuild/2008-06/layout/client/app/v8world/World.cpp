@@ -291,28 +291,6 @@ namespace RBX
 		return NULL;
 	}
 
-	template PhysicsService* ServiceProvider::create<PhysicsService>(const Instance* context);
-}
-
-template void RBX::Name::callDoDeclare<RBX::sLocalBackpack>();
-
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings, enum RBX::World::EThrottle>::EnumPropDescriptor(
-    char const*, char const*, RBX::World::EThrottle (RBX::DebugSettings::*)() const,
-    void (RBX::DebugSettings::*)(RBX::World::EThrottle), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings, enum RBX::World::EThrottle>::EnumPropDescriptor(
-    char const*, char const*, RBX::World::EThrottle (RBX::DebugSettings::*)() const,
-    void (RBX::DebugSettings::*)(RBX::World::EThrottle const&), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings, enum RBX::World::EThrottle>::EnumPropDescriptor(
-    char const*, char const*, RBX::World::EThrottle (RBX::DebugSettings::*)(),
-    void (RBX::DebugSettings::*)(RBX::World::EThrottle), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings, enum RBX::World::EThrottle>::EnumPropDescriptor(
-    char const*, char const*, RBX::World::EThrottle (RBX::DebugSettings::*)(),
-    void (RBX::DebugSettings::*)(RBX::World::EThrottle const&), RBX::Reflection::PropertyDescriptor::Functionality);
-
-template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings, enum RBX::World::EThrottle>;
-
-namespace RBX
-{
 	RotateJoint::RotateJoint(
 	    Primitive* axlePrim, Primitive* holePrim, const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1)
 	    : MultiJoint(axlePrim, holePrim, c0, c1, 2),
@@ -541,11 +519,6 @@ namespace RBX
 		for (int i = 0; i < primitives.size(); i++)
 			destroyJoints(primitives[i], &ignore);
 	}
-
-	template void Notifier<World, AutoJoin>::raise(AutoJoin) const;
-	template void Notifier<World, AutoDestroy>::raise(AutoDestroy) const;
-	template void Notifier<World, AssemblyPhysicsOn>::raise(AssemblyPhysicsOn) const;
-	template void Notifier<World, AssemblyPhysicsOff>::raise(AssemblyPhysicsOff) const;
 
 // World +0x88 is a CleanStage under the kernel-stages opt-in (first native-flags include; 2008 StageType numbering).
 

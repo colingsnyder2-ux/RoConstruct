@@ -35,17 +35,36 @@ int XmlWriter::getHandleIndex(RBX::InstanceHandle h)
 	return iter->second;
 }
 
-const RBX::Name& value_IDREF_null = RBX::Name::declare("null", 1);                                           // 007f37c0
-const RBX::Name& value_IDREF_nil = RBX::Name::declare("nil", 2);                                             // 007f37e0
-const RBX::Name& name_referent = RBX::Name::declare("referent", 7);                                          // 007f3880
-const RBX::Name& name_name = RBX::Name::declare("name", 14);                                                 // 007f3940
-const RBX::Name& tag_xmlnsxsi = RBX::Name::declare("xmlns:xsi", 5);                                          // 007f3840
-const RBX::Name& tag_roblox = RBX::Name::declare("roblox", 9);                                               // 007f38a0
-const RBX::Name& tag_version = RBX::Name::declare("version", 10);                                            // 007f38c0
-const RBX::Name& tag_External = RBX::Name::declare("External", 11);                                          // 007f38e0
-const RBX::Name& tag_class = RBX::Name::declare("class", 38);                                                // 007f3b60
-const RBX::Name& tag_Item = RBX::Name::declare("Item", 39);                                                  // 007f3b80
-const RBX::Name& tag_Properties = RBX::Name::declare("Properties", 40);                                      // 007f3ba0
+const RBX::Name& value_IDREF_null = RBX::Name::declare("null", 1); // 007f37c0
+const RBX::Name& value_IDREF_nil = RBX::Name::declare("nil", 2); // 007f37e0
+const RBX::Name& name_xsinil = RBX::Name::declare("xsi:nil", 3); // 007f3800
+const RBX::Name& tag_xmlnsxsi = RBX::Name::declare("xmlns:xsi", 5); // 007f3840
+const RBX::Name& name_referent = RBX::Name::declare("referent", 7); // 007f3880
+const RBX::Name& tag_roblox = RBX::Name::declare("roblox", 9); // 007f38a0
+const RBX::Name& tag_version = RBX::Name::declare("version", 10); // 007f38c0
+const RBX::Name& tag_External = RBX::Name::declare("External", 11); // 007f38e0
+const RBX::Name& name_name = RBX::Name::declare("name", 14); // 007f3940
+const RBX::Name& tag_X = RBX::Name::declare("X", 23); // 007f3980
+const RBX::Name& tag_Y = RBX::Name::declare("Y", 24); // 007f39a0
+const RBX::Name& tag_Z = RBX::Name::declare("Z", 25); // 007f39c0
+const RBX::Name& tag_R00 = RBX::Name::declare("R00", 26); // 007f39e0
+const RBX::Name& tag_R01 = RBX::Name::declare("R01", 27); // 007f3a00
+const RBX::Name& tag_R02 = RBX::Name::declare("R02", 28); // 007f3a20
+const RBX::Name& tag_R10 = RBX::Name::declare("R10", 29); // 007f3a40
+const RBX::Name& tag_R11 = RBX::Name::declare("R11", 30); // 007f3a60
+const RBX::Name& tag_R12 = RBX::Name::declare("R12", 31); // 007f3a80
+const RBX::Name& tag_R20 = RBX::Name::declare("R20", 32); // 007f3aa0
+const RBX::Name& tag_R21 = RBX::Name::declare("R21", 33); // 007f3ac0
+const RBX::Name& tag_R22 = RBX::Name::declare("R22", 34); // 007f3ae0
+const RBX::Name& tag_R = RBX::Name::declare("R", 35); // 007f3b00
+const RBX::Name& tag_G = RBX::Name::declare("G", 36); // 007f3b20
+const RBX::Name& tag_B = RBX::Name::declare("B", 37); // 007f3b40
+const RBX::Name& tag_class = RBX::Name::declare("class", 38); // 007f3b60
+const RBX::Name& tag_Item = RBX::Name::declare("Item", 39); // 007f3b80
+const RBX::Name& tag_Properties = RBX::Name::declare("Properties", 40); // 007f3ba0
+const RBX::Name& tag_hash = RBX::Name::declare("hash", 45); // 007f3be0
+const RBX::Name& tag_null = RBX::Name::declare("null", 1); // 007f3c00
+const RBX::Name& tag_mimeType = RBX::Name::declare("mimeType", 48); // 007f3c20
 const RBX::Name& tag_xsinoNamespaceSchemaLocation = RBX::Name::declare("xsi:noNamespaceSchemaLocation", 49); // 007f3c40
 
 bool XmlNameValuePair::isValueEqual(const RBX::Name* value) const

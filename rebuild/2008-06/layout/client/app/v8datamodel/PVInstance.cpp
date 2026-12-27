@@ -5,6 +5,8 @@
 
 namespace RBX
 {
+	extern const char sPVInstance[] = "PVInstance";
+
 	// 0097b9b8: initializer 007f79c0 passes "CoordinateFrame" 00832b2c, "Data" 00822490, no getter, setter 00609150,
 	// functionality 0 (LEGACY) to the PropDescriptor constructor 00609410.
 	Reflection::PropDescriptor<PVInstance, G3D::CoordinateFrame> desc_CoordFrame(

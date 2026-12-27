@@ -29,8 +29,6 @@ boost::shared_ptr<RBX::Instance> RBX::ServiceProvider::findServiceByClassName(co
 	return boost::shared_ptr<Instance>();
 }
 
-template class std::_Tmap_traits<RBX::Name const*, boost::shared_ptr<RBX::Instance>, std::less<RBX::Name const*>,
-    std::allocator<std::pair<RBX::Name const* const, boost::shared_ptr<RBX::Instance> > >, 0>;
 template class std::_Tree<
     std::_Tmap_traits<RBX::Name const*, boost::shared_ptr<RBX::Instance>, std::less<RBX::Name const*>,
         std::allocator<std::pair<RBX::Name const* const, boost::shared_ptr<RBX::Instance> > >, 0> >;
@@ -157,42 +155,8 @@ inline bool RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::equalValu
 	return getValue(a) == getValue(b);
 }
 
-template RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::TypedPropertyDescriptor(
-    RBX::Reflection::ClassDescriptor&, const char*, const char*,
-    std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::GetSet>,
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template boost::shared_ptr<RBX::ModelInstance> boost::shared_dynamic_cast<RBX::ModelInstance, RBX::Instance>(
-    const boost::shared_ptr<RBX::Instance>&);
-
-template class RBX::Reflection::PropDescriptor<RBX::Network::Player, std::string>::GetSetImpl<
-    std::string (RBX::Network::Player::*)() const, void (RBX::Network::Player::*)(const std::string&)>;
-
-template class boost::any::holder<RBX::BrickColor>;
-template bool RBX::Reflection::Value::isType<RBX::BrickColor>() const;
-template boost::any& boost::any::operator= <RBX::BrickColor>(const RBX::BrickColor&);
-template const RBX::BrickColor& boost::any_cast<const RBX::BrickColor&>(const boost::any&);
-template RBX::Reflection::Value& RBX::Reflection::Value::operator= <RBX::BrickColor>(const RBX::BrickColor&);
-template RBX::Backpack* RBX::Instance::findFirstChildOfType<RBX::Backpack>() const;
-template boost::shared_ptr<RBX::Backpack> RBX::Creatable<RBX::Instance>::create<RBX::Backpack>();
-template boost::shared_ptr<RBX::TimerService> RBX::Creatable<RBX::Instance>::create<RBX::TimerService>();
-template class RBX::DescribedCreatable<RBX::Network::Player, RBX::Instance, RBX::Network::sPlayer>;
-template class RBX::Reflection::TypedPropertyDescriptor<bool>;
-template class RBX::Reflection::TypedPropertyDescriptor<
-    std::basic_string<char, std::char_traits<char>, std::allocator<char> > >;
-template class boost::function0<void, std::allocator<boost::function_base> >;
-template class boost::function0<void, std::allocator<void> >;
-template class boost::shared_ptr<RBX::Backpack>;
-template class boost::shared_ptr<RBX::ModelInstance>;
-template class boost::shared_ptr<RBX::TimerService>;
-template class boost::weak_ptr<RBX::Instance>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::GetSet>;
-template class std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<bool>::GetSet>;
-template class std::deque<boost::function<void __cdecl(void), std::allocator<void> >,
-    std::allocator<boost::function<void __cdecl(void), std::allocator<void> > > >;
-
 namespace RBX
 {
-	template FlagStandService* ServiceProvider::create<FlagStandService>() const;
 	template Lighting* ServiceProvider::create<Lighting>() const;
 
 	// INFERRED: Workspace has no default constructor (Workspace(IDataState*)); create<Workspace>() can only find the existing one.
@@ -201,9 +165,6 @@ namespace RBX
 	{
 		return find<Workspace>();
 	}
-
-	template GeometryService* ServiceProvider::find<GeometryService>() const;
-	template Lighting* ServiceProvider::find<Lighting>() const;
 
 	template<class Class>
 	Class* ServiceProvider::create(const Instance* context)
@@ -216,11 +177,13 @@ namespace RBX
 		return NULL;
 	}
 
-	template DebrisService* ServiceProvider::create<DebrisService>() const;                  // 005d2670
+	bool ServiceProvider::askAddChild(const Instance* instance) const
+	{
+		return dynamic_cast<const Service*>(instance) != NULL;
+	}
+
 	template DebrisService* ServiceProvider::create<DebrisService>(const Instance* context); // 005d2b30
 	template SpawnerService* ServiceProvider::create<SpawnerService>() const;                // 005d33a0
-
-	template GeometryService* ServiceProvider::create<GeometryService>() const;
 
 	template<>
 	inline const Name& Name::doDeclare<sChangeHistoryService>()
@@ -228,8 +191,6 @@ namespace RBX
 		static const Name& name = declare(RBX::sChangeHistoryService, -1);
 		return name;
 	}
-
-	template ChangeHistoryService* ServiceProvider::find<ChangeHistoryService>() const;
 
 	template ChangeHistoryService* ServiceProvider::create<ChangeHistoryService>() const;
 }
@@ -242,39 +203,11 @@ namespace boost
 	void call_once(void (*f)(), long& flag);
 }
 
-namespace
-{
-	long g_onceFlag;
-}
-
 // boost::detail::shared_count::operator=
 
 #pragma float_control(pop)
 
-namespace RBX
-{
-	template LocalBackpack* ServiceProvider::find<LocalBackpack>() const;
-	template LocalBackpack* ServiceProvider::create<LocalBackpack>() const;
-}
-
-template boost::_bi::bind_t<std::string, std::string (*)(std::string, std::string),
-    boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > >
-    boost::bind<std::string, std::string, std::string, std::string, std::string>(
-        std::string (*)(std::string, std::string), std::string, std::string);
-
-template boost::shared_ptr<RBX::LocalBackpackItem> RBX::Creatable<RBX::Instance>::create<RBX::LocalBackpackItem>();
-template boost::shared_ptr<RBX::Tool> RBX::Creatable<RBX::Instance>::create<RBX::Tool>();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget,
     RBX::sLocalBackpackItem>::Creator::create() const;
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpack, RBX::RelativePanel,
     RBX::sLocalBackpack>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Tool, RBX::BackpackItem, RBX::sTool>::Creator::create()
-    const;
-
-namespace RBX
-{
-	bool ServiceProvider::askAddChild(const Instance* instance) const
-	{
-		return dynamic_cast<const Service*>(instance) != NULL;
-	}
-}

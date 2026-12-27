@@ -1,11 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <G3D/Vector2.h>
 #include "Network/Player.h"
 #define RBX_PROFILING_MARK_NOINLINE // Mark 005c3f80 / ~Mark 005c42d0 are called out of line here
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "util/RunStateOwner.h"
-#include "reflection/signal.h"
 
 namespace RBX
 {
@@ -52,12 +50,7 @@ namespace RBX
 	{
 		return mutex;
 	}
-}
 
-#include "util/Name.h"
-
-namespace RBX
-{
 	boost::shared_ptr<boost::recursive_mutex> __cdecl DataModel::getMutex(Instance* context)
 	{
 		if (!context)
@@ -73,15 +66,7 @@ namespace RBX
 
 		return dataModel->getMutex();
 	}
-}
 
-#include "util/standardout.h"
-#include <boost/bind.hpp>
-#include <boost/function.hpp>
-#include <boost/thread/thread.hpp>
-
-namespace RBX
-{
 	boost::function0<void> background_function(const boost::function0<void>& f, const char* name, int priority = -1);
 
 	std::string DataModel::httpGet(std::string url, bool synchronous)
@@ -122,10 +107,7 @@ namespace RBX
 	}
 }
 
-#include "v8tree/Service.h"
-
 #include "GuiHud2008/GuiBuilder2008.h"
-#include "RbxGraphics/Adorn.h"
 #include "v8datamodel/Workspace.h"
 
 namespace RBX
@@ -135,13 +117,7 @@ namespace RBX
 		GuiBuilder builder;
 		builder.buildGui(adorn, this, workspace.get());
 	}
-}
 
-#include <limits>
-#include "v8datamodel/BrickColor.h"
-
-namespace RBX
-{
 	// Numbers: empty text fails, lexical_cast failure (bad_lexical_cast) fails.
 	template<>
 	bool StringConverter<int>::convertToValue(const std::string& text, int& value)
@@ -343,16 +319,7 @@ namespace RBX
 			return w + "x" + h;
 		}
 	}
-}
 
-// INFERRED: thin caller so MSVC compiles static getMaxRes with internal-linkage IPA matching RenderSpecData.cpp.
-std::string Local_005019f0_keep()
-{
-	return RBX::Render::getMaxRes();
-}
-
-namespace RBX
-{
 	boost::shared_ptr<DataModel> DataModel::createDataModel(bool start)
 	{
 		boost::shared_ptr<DataModel> result = Creatable<Instance>::create<DataModel>();
@@ -482,9 +449,6 @@ namespace RBX
 	{
 		doGetClassIndex<Class>();
 	}
-
-	template size_t ServiceProvider::doGetClassIndex<LocalBackpack>();
-	template void ServiceProvider::callDoGetClassIndex<LocalBackpack>();
 }
 
 typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string),
@@ -497,8 +461,6 @@ typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string, std::
 #include "v8datamodel/UserController.h"
 
 using namespace RBX;
-
-#include "v8datamodel/Backpack.h"
 
 #include "v8datamodel/Lighting2008.h"
 #include "script/ScriptContext.h"
@@ -850,8 +812,6 @@ namespace RBX
 
 			call<typename result_type>(o, arguments.returnValue, arg1, arg2, arg3);
 		}
-
-		template class BoundFuncDesc<DataModel, std::string(std::string, std::string, bool), 3>;
 	}
 
 	// 007f3570: dynamic initializer of the "HttpPost" descriptor (object 00975158; atexit 007fd4f0). INFERRED: the security value 4
@@ -864,15 +824,9 @@ namespace RBX
 		double idle = 1.0 - (1.0 / framePeriod) * (unknown0x1d8 + unknown0x1d0 + unknown0x1c8);
 		return std::max(0.0, idle) * 100.0;
 	}
-}
-
-#include "Network/Players.h"
-#include "v8datamodel/Selection.h"
 
 // 0057b040
 
-namespace RBX
-{
 	void __thiscall DataModel::onDescendentAdded(Instance* instance)
 	{
 		ServiceProvider::onDescendentAdded(instance);
@@ -904,6 +858,8 @@ namespace RBX
 
 namespace RBX
 {
+	extern const char sDataModel[] = "DataModel";
+
 	double getRealTime();
 
 	// 00575ba0
@@ -1127,8 +1083,6 @@ namespace RBX
 	class PhysicsService;
 	template<>
 	PhysicsService* ServiceProvider::create<PhysicsService>() const;
-
-	template StarterPackService* ServiceProvider::create<StarterPackService>() const; // 004b3960
 
 	void DataModel::initializeContents(bool start)
 	{

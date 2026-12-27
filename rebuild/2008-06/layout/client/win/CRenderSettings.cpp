@@ -5,6 +5,8 @@
 #include "util/SurfaceType.h"
 #include "RenderStatsItem2008/RenderStatsItem2008.h"
 
+extern const char sRenderSettings[] = "RenderSettings";
+
 namespace RBX
 {
 	template<typename Class, const char* ClassName>
@@ -387,14 +389,7 @@ namespace RBX
 	{
 		template class TypedStatsItem<G3D::Stopwatch>; // vtable 0081a08c, ctor 0045ecc0, update 0045ee30
 		template class TypedStatsItem<int>;            // vtable 0081a154, ctor 0045eef0, update 0045eff0
-		template Item* Item::createBoundChildItem<G3D::Stopwatch>(const char*, const G3D::Stopwatch&); // 0045f120
-		template Item* Item::createBoundChildItem<int>(const char*, const int&);                       // 0045f230
 	}
-
-	template boost::shared_ptr<Stats::TypedStatsItem<G3D::Stopwatch> > Creatable<Instance>::create<
-	    Stats::TypedStatsItem<G3D::Stopwatch>, const G3D::Stopwatch*>(const G3D::Stopwatch*); // 0045f020
-	template boost::shared_ptr<Stats::TypedStatsItem<int> > Creatable<Instance>::create<Stats::TypedStatsItem<int>,
-	    const int*>(const int*); // 0045f0a0
 
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable()

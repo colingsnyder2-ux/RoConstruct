@@ -10,11 +10,22 @@
 #include "StandardVerbs.h"
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
-#include "v8datamodel/Hopper.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
 
 namespace RBX
 {
+	extern const char sLegacyHopperService[];
+	const char sLegacyHopperService[] = "Hopper"; // 0083a758
+
+	extern const char sStarterPackService[];
+	const char sStarterPackService[] = "StarterPack"; // 0083a74c
+
+	extern const char sHopperBin[];
+	const char sHopperBin[] = "HopperBin"; // 0083a740
+
+	extern const char sBackpackItem[];
+	const char sBackpackItem[] = "BackpackItem"; // 0083a730
+
 	extern Reflection::SignalDesc<HopperBin, void(boost::shared_ptr<Instance>)> desc_Selected;
 	extern Reflection::PropDescriptor<BackpackItem, TextureId> desc_TextureId;
 

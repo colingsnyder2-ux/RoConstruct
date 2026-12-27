@@ -199,39 +199,6 @@ namespace RBX
 		{
 		}
 	}
-}
 
 // type_info vftable (exe 0x850180, defined by the CRT in our link) - symbol alias, address-of used as the vptr
-extern "C" const char vt_type_info[];
-#pragma comment(linker, "/alternatename:_vt_type_info=??_7type_info@@6B@")
-
-template<int N>
-struct TD
-{
-	const void* vptr;
-	void* spare;
-	char name[N];
-};
-
-#define TYPEDESC(sym, s) extern "C" TD<sizeof(s)> sym = {vt_type_info, 0, s};
-TYPEDESC(g_00931434, ".?AW4GraphicsMode@CRenderSettings@@")
-TYPEDESC(g_0093cd10,
-    ".?AV?$bind_t@XV?$mf1@XVPhysicsSender@Network@RBX@@V?$shared_ptr@VInstance@RBX@@@boost@@@_mfi@boost@@V?$list2@V?$value@PAVPhysicsSender@Network@RBX@@@_bi@boost@@V?$arg@$00@3@@_bi@3@@_bi@boost@@")
-TYPEDESC(g_0092e9b8,
-    ".?AV?$bind_t@XV?$mf0@XVBinder@CLuaHtmlView@@@_mfi@boost@@V?$list1@V?$value@V?$shared_ptr@VBinder@CLuaHtmlView@@@boost@@@_bi@boost@@@_bi@3@@_bi@boost@@")
-TYPEDESC(g_009452c4, ".?AW4AssertAction@Debugable@RBX@@")
-
-extern "C" const int g_00849e6c = -308; // 0x849e6c .rdata
-extern "C" const int g_00846144 = -4;   // 0x846144 .rdata
-char g_0082e380[] = "IgnoreAssert";  // mangled ?g_0082e380@@3PADA
-char g_0082e390[] = "CrashOnAssert"; // mangled ?g_0082e390@@3PADA
-char g_0082e3a0[] = "AssertAction";  // mangled ?g_0082e3a0@@3PADA
-
-namespace RBX
-{
-	char sDoubleValue[] = "NumberValue";
 } // ?sDoubleValue@RBX@@3PADA
-
-// dedup (ss): g_00856018 is the 16-word table defined in OneBuildDataGaps_dz4_noatl.obj (the link already binds it there)
-// 0x8164c8: unnamed target, a 16-byte GUID (neighbours at 0x8164b8 are GUIDs)
-extern "C" const GUID g_008164c8 = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x64, 0xb0, 0x82, 0x6a, 0x00, 0x2e}};

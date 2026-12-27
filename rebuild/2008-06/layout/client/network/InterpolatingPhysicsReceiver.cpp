@@ -222,6 +222,14 @@ namespace RBX
 			return true;
 		}
 
+		InterpolatingPhysicsReceiver::PartItem::PartItem(const boost::shared_ptr<PartInstance>& part)
+		    : part(part),
+		      interval(0.0),
+		      head(0),
+		      count(0)
+		{
+		}
+
 		// 004c8fa0
 		void InterpolatingPhysicsReceiver::step(unsigned int time)
 		{
@@ -239,17 +247,3 @@ namespace RBX
 	}
 }
 #pragma float_control(pop)
-
-namespace RBX
-{
-namespace Network
-{
-	InterpolatingPhysicsReceiver::PartItem::PartItem(const boost::shared_ptr<PartInstance>& part)
-	    : part(part),
-	      interval(0.0),
-	      head(0),
-	      count(0)
-	{
-	}
-}
-}

@@ -197,48 +197,6 @@ namespace RBX
 			corners[2]=indices[rows*columns*4-2];
 			corners[3]=indices[columns*4-1];
 		}
-		template void buildBevelFace<NORM_X>(
-			const G3D::Vector3&,
-			float,
-			RenderSurfaceTypes,
-			float,
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>&,
-			unsigned*);
-		template void buildBevelFace<NORM_Y>(
-			const G3D::Vector3&,
-			float,
-			RenderSurfaceTypes,
-			float,
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>&,
-			unsigned*);
-		template void buildBevelFace<NORM_Z>(
-			const G3D::Vector3&,
-			float,
-			RenderSurfaceTypes,
-			float,
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>&,
-			unsigned*);
-		template void buildBevelFace<NORM_X_NEG>(
-			const G3D::Vector3&,
-			float,
-			RenderSurfaceTypes,
-			float,
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>&,
-			unsigned*);
-		template void buildBevelFace<NORM_Y_NEG>(
-			const G3D::Vector3&,
-			float,
-			RenderSurfaceTypes,
-			float,
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>&,
-			unsigned*);
-		template void buildBevelFace<NORM_Z_NEG>(
-			const G3D::Vector3&,
-			float,
-			RenderSurfaceTypes,
-			float,
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>&,
-			unsigned*);
 
 		__forceinline void BrickMesh::extendTexture(unsigned destination,unsigned base,unsigned other,float margin) {
 			Vector2 direction=texCoordArray[base]-texCoordArray[other];

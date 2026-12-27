@@ -7,7 +7,6 @@
 #include "GLG3D/RenderDevice.h"
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 #include "AppDraw/Draw.h"
-#include "util/Math.h"
 #include "tool/SurfaceTool.h"
 #include "AppDraw/DrawAdorn.h"
 #include "v8datamodel/Workspace.h"

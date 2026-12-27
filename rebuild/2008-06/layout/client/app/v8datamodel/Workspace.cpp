@@ -6,8 +6,6 @@
 #include "StandardVerbs.h"
 #include "tool/ModelTools.h"
 #include "v8world/SleepStage.h"
-#include "v8kernel/Kernel.h"
-#include <boost/bind.hpp>
 #include "v8datamodel/ToolsPart.h"
 #include "tool/SurfaceTools.h"
 #include "tool/BasicMouseTools.h"
@@ -21,11 +19,7 @@
 #include "v8tree/Service.inl"
 #include <afxdisp.h>
 #include "util/Http.h"
-#include "util/UserInputBase.h"
 #include "v8datamodel/UserController.h"
-#include "v8datamodel/MouseCommand.h"
-#include "util/MovementKeys.h"
-#include "tool/ToolsArrow.h"
 #include "Network/Players.h"
 #include "script/ScriptContext.h"
 #include "v8datamodel/Flag.h"
@@ -58,25 +52,22 @@ namespace RBX
 		}
 	}
 
-// 005a0de0
+	// 005a0de0
+	template<> MouseCommand* TToolVerb<AnchorTool, RunStateVerb>::newMouseCommand()
+	{
+	    return new AnchorTool(dataModel->getWorkspace());
+	}
 
-char sAxisMoveTool[] = "AxisMove";
+	template<> MouseCommand* TToolVerb<LockTool, RunStateVerb>::newMouseCommand()
+	{
+	    return new LockTool(dataModel->getWorkspace());
+	}
 
-template<> MouseCommand* TToolVerb<AnchorTool, RunStateVerb>::newMouseCommand()
-{
-    return new AnchorTool(dataModel->getWorkspace());
-}
+	template<> MouseCommand* TToolVerb<FillTool, RunStateVerb>::newMouseCommand() { return new FillTool(dataModel->getWorkspace()); }
+	template<> MouseCommand* TToolVerb<DropperTool, RunStateVerb>::newMouseCommand() { return new DropperTool(dataModel->getWorkspace()); }
+	template<> MouseCommand* TToolVerb<ModelSetPrimaryPartTool, RunStateVerb>::newMouseCommand() { return new ModelSetPrimaryPartTool(dataModel->getWorkspace()); }
 
-template<> MouseCommand* TToolVerb<LockTool, RunStateVerb>::newMouseCommand()
-{
-    return new LockTool(dataModel->getWorkspace());
-}
-
-template<> MouseCommand* TToolVerb<FillTool, RunStateVerb>::newMouseCommand() { return new FillTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<DropperTool, RunStateVerb>::newMouseCommand() { return new DropperTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<ModelSetPrimaryPartTool, RunStateVerb>::newMouseCommand() { return new ModelSetPrimaryPartTool(dataModel->getWorkspace()); }
-
-SurfaceTool::SurfaceTool(Workspace* workspace) : MouseCommand(workspace), surface(NULL) {}
+	SurfaceTool::SurfaceTool(Workspace* workspace) : MouseCommand(workspace), surface(NULL) {}
 }
 
 #undef _RELEASEASSERT
@@ -85,49 +76,49 @@ namespace RBX {
 #define RBX_SURFACE_FACTORY(T) \
 template<> MouseCommand* TToolVerb<T, RunStateVerb>::newMouseCommand() { return new T(dataModel->getWorkspace()); } \
 template<> const Name& Named<SurfaceTool, s##T>::getName() const { return NativeToolName<T>::get(); }
-RBX_SURFACE_FACTORY(GlueTool)
-RBX_SURFACE_FACTORY(WeldTool)
-RBX_SURFACE_FACTORY(StudsTool)
-RBX_SURFACE_FACTORY(InletTool)
-RBX_SURFACE_FACTORY(HingeTool)
-RBX_SURFACE_FACTORY(RightMotorTool)
-RBX_SURFACE_FACTORY(LeftMotorTool)
-RBX_SURFACE_FACTORY(OscillateMotorTool)
+	RBX_SURFACE_FACTORY(GlueTool)
+	RBX_SURFACE_FACTORY(WeldTool)
+	RBX_SURFACE_FACTORY(StudsTool)
+	RBX_SURFACE_FACTORY(InletTool)
+	RBX_SURFACE_FACTORY(HingeTool)
+	RBX_SURFACE_FACTORY(RightMotorTool)
+	RBX_SURFACE_FACTORY(LeftMotorTool)
+	RBX_SURFACE_FACTORY(OscillateMotorTool)
 #undef RBX_SURFACE_FACTORY
-}
+	}
 
 #undef _RELEASEASSERT
 
-namespace RBX {
-template<> MouseCommand* TToolVerb<CloneTool, RunStateVerb>::newMouseCommand() { return new CloneTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<FlatTool, RunStateVerb>::newMouseCommand() { return new FlatTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<GrabTool, RunStateVerb>::newMouseCommand() { return new GrabTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<HammerTool, RunStateVerb>::newMouseCommand() { return new HammerTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<LaserTool, RunStateVerb>::newMouseCommand() { return new LaserTool(dataModel->getWorkspace()); }
+	namespace RBX {
+	template<> MouseCommand* TToolVerb<CloneTool, RunStateVerb>::newMouseCommand() { return new CloneTool(dataModel->getWorkspace()); }
+	template<> MouseCommand* TToolVerb<FlatTool, RunStateVerb>::newMouseCommand() { return new FlatTool(dataModel->getWorkspace()); }
+	template<> MouseCommand* TToolVerb<GrabTool, RunStateVerb>::newMouseCommand() { return new GrabTool(dataModel->getWorkspace()); }
+	template<> MouseCommand* TToolVerb<HammerTool, RunStateVerb>::newMouseCommand() { return new HammerTool(dataModel->getWorkspace()); }
+	template<> MouseCommand* TToolVerb<LaserTool, RunStateVerb>::newMouseCommand() { return new LaserTool(dataModel->getWorkspace()); }
 
-extern template boost::shared_ptr<ModelInstance> Creatable<Instance>::create<ModelInstance>();
+	extern template boost::shared_ptr<ModelInstance> Creatable<Instance>::create<ModelInstance>();
 
-boost::shared_ptr<ModelInstance> Workspace::group(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
-                                                   std::vector<boost::shared_ptr<Instance> >::const_iterator last) {
-    boost::shared_ptr<ModelInstance> result = Creatable<Instance>::create<ModelInstance>();
-    result->setParent(this);
-    for (; first != last; ++first) (*first)->setParent(result.get());
-    return result;
-}
+	boost::shared_ptr<ModelInstance> Workspace::group(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
+	                                                   std::vector<boost::shared_ptr<Instance> >::const_iterator last) {
+	    boost::shared_ptr<ModelInstance> result = Creatable<Instance>::create<ModelInstance>();
+	    result->setParent(this);
+	    for (; first != last; ++first) (*first)->setParent(result.get());
+	    return result;
+	}
 
-void Workspace::selectAll()
-{
-    ServiceClient<Selection> selection(this);
-    selection->clearSelection();
-    for (unsigned int i = 0; i < numChildren(); ++i) {
-        Instance* child = getChild(i);
-        if (dynamic_cast<IRenderable*>(child) && !PartInstance::getLocked(child))
-            selection->addToSelection(child);
-    }
-}
+	void Workspace::selectAll()
+	{
+	    ServiceClient<Selection> selection(this);
+	    selection->clearSelection();
+	    for (unsigned int i = 0; i < numChildren(); ++i) {
+	        Instance* child = getChild(i);
+	        if (dynamic_cast<IRenderable*>(child) && !PartInstance::getLocked(child))
+	            selection->addToSelection(child);
+	    }
+	}
 
 namespace Profiling {
-class CodeProfiler;
+		class CodeProfiler;
 }
 }
 
@@ -142,52 +133,52 @@ void RBX::Workspace::setCursor(Adorn* adorn)
 // INFERRED: destroyJointsInTreeShared (name for 005a2330 chosen from the function's behavior)
 
 namespace RBX {
-template<int N>
-void __cdecl wrapper(Instance* instance);
+	template<int N>
+	void __cdecl wrapper(Instance* instance);
 
-template<int N>
-void __cdecl wrapper(Instance* instance)
-{
-	if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
-		part->destroyJoints();
-	else
-		instance->for_eachChild(&wrapper<N>);
-}
+	template<int N>
+	void __cdecl wrapper(Instance* instance)
+	{
+		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
+			part->destroyJoints();
+		else
+			instance->for_eachChild(&wrapper<N>);
+	}
 
-void __cdecl destroyJointsInTreeShared(boost::shared_ptr<Instance> instance)
-{
-	Instance* raw = instance.get();
-	PartInstance* part = dynamic_cast<PartInstance*>(raw);
-	if (part)
-		part->destroyJoints();
-	else
-		raw->for_eachChild(&wrapper<1>);
-}
+	void __cdecl destroyJointsInTreeShared(boost::shared_ptr<Instance> instance)
+	{
+		Instance* raw = instance.get();
+		PartInstance* part = dynamic_cast<PartInstance*>(raw);
+		if (part)
+			part->destroyJoints();
+		else
+			raw->for_eachChild(&wrapper<1>);
+	}
 }
 
 // 005a3cb0
 
 namespace boost {
-template<class Target, class Source>
-Target polymorphic_cast(Source* x)
-{
-	Target tmp = dynamic_cast<Target>(x);
-	if (tmp == 0)
-		throw std::bad_cast("bad cast");
-	return tmp;
-}
+	template<class Target, class Source>
+	Target polymorphic_cast(Source* x)
+	{
+		Target tmp = dynamic_cast<Target>(x);
+		if (tmp == 0)
+			throw std::bad_cast("bad cast");
+		return tmp;
+	}
 }
 
 // INFERRED: destroyJointsInTree (name for 005a1950 chosen from the function's behavior)
 
 namespace RBX {
-void destroyJointsInTree(Instance* instance)
-{
-    if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
-        part->destroyJoints();
-    else
-        instance->for_eachChild(&destroyJointsInTree);
-}
+	void destroyJointsInTree(Instance* instance)
+	{
+	    if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
+	        part->destroyJoints();
+	    else
+	        instance->for_eachChild(&destroyJointsInTree);
+	}
 }
 
 #undef _RELEASEASSERT
@@ -217,9 +208,9 @@ namespace RBX
 		return timeInterval;
 	}
 
-void __declspec(noinline) Workspace::setThrottleEnabled(bool)
-{
-}
+	void __declspec(noinline) Workspace::setThrottleEnabled(bool)
+	{
+	}
 
 	void append(const boost::shared_ptr<Instance>& item, std::vector<boost::shared_ptr<Instance> >* values)
 	{
@@ -243,60 +234,60 @@ void __declspec(noinline) Workspace::setThrottleEnabled(bool)
 		setCamera(camera.get());
 	}
 
-template<> template<> boost::shared_ptr<Selection> Creatable<Instance>::create<Selection>();
-template<class Class> Class* ServiceProvider::create(const Instance* context) {
-    while (context) {
-        if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context)) return provider->create<Class>();
-        context = context->getParent();
-    }
-    return NULL;
-}
+	template<> template<> boost::shared_ptr<Selection> Creatable<Instance>::create<Selection>();
+	template<class Class> Class* ServiceProvider::create(const Instance* context) {
+	    while (context) {
+	        if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context)) return provider->create<Class>();
+	        context = context->getParent();
+	    }
+	    return NULL;
+	}
 }
 
 #undef _RELEASEASSERT
 namespace RBX {
-template<> MouseCommand* TToolVerb<ArrowTool,RunStateVerb>::newMouseCommand() {
-    return new ArrowTool(this->dataModel->getWorkspace());
-}
+	template<> MouseCommand* TToolVerb<ArrowTool,RunStateVerb>::newMouseCommand() {
+	    return new ArrowTool(this->dataModel->getWorkspace());
+	}
 
-template<> MouseCommand* TToolVerb<ModelSetFrontTool, RunStateVerb>::newMouseCommand() { return new ModelSetFrontTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<NullTool,RunStateVerb>::newMouseCommand() {
-    return new NullTool(this->dataModel->getWorkspace());
-}
-template<> MouseCommand* TToolVerb<ResizeTool, RunStateVerb>::newMouseCommand() {
-    return new ResizeTool(dataModel->getWorkspace());
-}
-template<> MouseCommand* TToolVerb<RocketTool,RunStateVerb>::newMouseCommand() { return new RocketTool(dataModel->getWorkspace()); }
-template<> MouseCommand* TToolVerb<SlingshotTool,RunStateVerb>::newMouseCommand() { return new SlingshotTool(dataModel->getWorkspace()); }
-// Named<...>::getName for the tool classes (from the same trials).
+	template<> MouseCommand* TToolVerb<ModelSetFrontTool, RunStateVerb>::newMouseCommand() { return new ModelSetFrontTool(dataModel->getWorkspace()); }
+	template<> MouseCommand* TToolVerb<NullTool,RunStateVerb>::newMouseCommand() {
+	    return new NullTool(this->dataModel->getWorkspace());
+	}
+	template<> MouseCommand* TToolVerb<ResizeTool, RunStateVerb>::newMouseCommand() {
+	    return new ResizeTool(dataModel->getWorkspace());
+	}
+	template<> MouseCommand* TToolVerb<RocketTool,RunStateVerb>::newMouseCommand() { return new RocketTool(dataModel->getWorkspace()); }
+	template<> MouseCommand* TToolVerb<SlingshotTool,RunStateVerb>::newMouseCommand() { return new SlingshotTool(dataModel->getWorkspace()); }
+	// Named<...>::getName for the tool classes (from the same trials).
 
-template<> const Name& Named<MouseCommand, sCloneTool>::getName() const { return NativeToolName<CloneTool>::get(); }
-template<> const Name& Named<SurfaceTool, sFlatTool>::getName() const { return NativeToolName<FlatTool>::get(); }
-template<> const Name& Named<MouseCommand, sGameTool>::getName() const {
-    return NativeToolName<GameTool>::get();
-}
-template<> const Name& Named<MouseCommand, sGrabTool>::getName() const { return NativeToolName<GrabTool>::get(); }
+	template<> const Name& Named<MouseCommand, sCloneTool>::getName() const { return NativeToolName<CloneTool>::get(); }
+	template<> const Name& Named<SurfaceTool, sFlatTool>::getName() const { return NativeToolName<FlatTool>::get(); }
+	template<> const Name& Named<MouseCommand, sGameTool>::getName() const {
+	    return NativeToolName<GameTool>::get();
+	}
+	template<> const Name& Named<MouseCommand, sGrabTool>::getName() const { return NativeToolName<GrabTool>::get(); }
 
-template<> const Name& Named<MouseCommand, sHammerTool>::getName() const { return NativeToolName<HammerTool>::get(); }
-template<> const Name& Named<MouseCommand, sLaserTool>::getName() const { return NativeToolName<LaserTool>::get(); }
-template<> const Name& Named<SurfaceTool, sModelSetFrontTool>::getName() const { return NativeToolName<ModelSetFrontTool>::get(); }
-template<> const Name& Named<ModelTool, sAnchorTool>::getName() const { return NativeToolName<AnchorTool>::get(); }
-template<> const Name& Named<ModelTool, sLockTool>::getName() const { return NativeToolName<LockTool>::get(); }
+	template<> const Name& Named<MouseCommand, sHammerTool>::getName() const { return NativeToolName<HammerTool>::get(); }
+	template<> const Name& Named<MouseCommand, sLaserTool>::getName() const { return NativeToolName<LaserTool>::get(); }
+	template<> const Name& Named<SurfaceTool, sModelSetFrontTool>::getName() const { return NativeToolName<ModelSetFrontTool>::get(); }
+	template<> const Name& Named<ModelTool, sAnchorTool>::getName() const { return NativeToolName<AnchorTool>::get(); }
+	template<> const Name& Named<ModelTool, sLockTool>::getName() const { return NativeToolName<LockTool>::get(); }
 
-template<> const Name& Named<ArrowToolBase, sArrowTool>::getName() const { return NativeToolName<ArrowTool>::get(); }  // 005a1830
-template<> const Name& Named<ArrowToolBase, sResizeTool>::getName() const {
-    return NativeToolName<ResizeTool>::get();
-}
-template<> const Name& Named<ShootTool,sRocketTool>::getName() const { return NativeToolName<RocketTool>::get(); }
-template<> const Name& Named<ShootTool,sSlingshotTool>::getName() const { return NativeToolName<SlingshotTool>::get(); }
-// isChecked: one template body, instantiated per tool (tests/NativeToolCheckedMultiTrial.cpp).
-template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const {
-    MouseCommand* command = this->dataModel->getWorkspace()->getCurrentMouseCommand();
-    if (command) return typeid(Tool) == typeid(*command);
-    return false;
-}
+	template<> const Name& Named<ArrowToolBase, sArrowTool>::getName() const { return NativeToolName<ArrowTool>::get(); }  // 005a1830
+	template<> const Name& Named<ArrowToolBase, sResizeTool>::getName() const {
+	    return NativeToolName<ResizeTool>::get();
+	}
+	template<> const Name& Named<ShootTool,sRocketTool>::getName() const { return NativeToolName<RocketTool>::get(); }
+	template<> const Name& Named<ShootTool,sSlingshotTool>::getName() const { return NativeToolName<SlingshotTool>::get(); }
+	// isChecked: one template body, instantiated per tool (tests/NativeToolCheckedMultiTrial.cpp).
+	template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const {
+	    MouseCommand* command = this->dataModel->getWorkspace()->getCurrentMouseCommand();
+	    if (command) return typeid(Tool) == typeid(*command);
+	    return false;
+	}
 
-template boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
+	template boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
 
 	template boost::shared_ptr<WorkspaceStatsItem>
 		Creatable<Instance>::create<WorkspaceStatsItem, Workspace*, World*, RunService*>(Workspace*, World*, RunService*);
@@ -304,9 +295,6 @@ template boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
 	template Selection* ServiceProvider::find<Selection>() const;
 
 	char sWorkspace[] = "Workspace";
-	char sRootInstance[] = "RootInstance";
-
-	extern const char sPVInstance[] = "PVInstance";
 
 	template<>
 	const Name& NonFactoryProduct<RootInstance, sWorkspace>::getClassName() const

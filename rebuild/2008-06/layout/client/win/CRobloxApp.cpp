@@ -148,12 +148,10 @@ template class IObjectSafetyRobloxImpl<CWorkspace, 1>;
 #include "util/Http.h"
 #include "AppLeaves2008/EventHandler2008.h"
 #include <direct.h>
-#include <string>
 #include "CBrowserDoc.h"
 #include "CBrowserFrameWnd.h"
 #include "CBrowserView.h"
 #include <boost/thread/once.hpp>
-#include <boost/thread/tss.hpp>
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/Backpack.h"
 #include "v8datamodel/BodyColors.h"
@@ -831,10 +829,8 @@ NativeClassRegistration::NativeClassRegistration()
 #include "CRobloxDHtmlDialog.h"
 #include <exdispid.h>
 #include "CRobloxControlColorSelector.h"
-#include "v8datamodel/BrickColor.h"
 #include <atlbase.h>
 #include "ErrorUploaderState.h"
-#include "util/standardout.h"
 
 IMPLEMENT_DYNAMIC(CRobloxDHtmlDialog, CDHtmlDialog)
 

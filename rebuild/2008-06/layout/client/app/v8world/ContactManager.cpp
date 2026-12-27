@@ -52,13 +52,7 @@ namespace RBX
 				found.append(candidates[i]);
 		}
 	}
-}
 
-template void G3D::Array<RBX::Contact*>::resize(int, bool);
-template void G3D::Array<RBX::Contact*>::append(RBX::Contact* const&);
-
-namespace RBX
-{
 	void ContactManager::onPrimitiveExtentsChanged(Primitive* p)
 	{
 		spatialHash->onPrimitiveExtentsChanged(p);
@@ -150,18 +144,7 @@ namespace RBX
 		checkSet.insert(check);
 		return intersectingOthers(check, checkSet, overlapIgnored);
 	}
-}
 
-template class G3D::Array<RBX::Contact*>;
-template class G3D::Array<RBX::Primitive const*>;
-template class std::_Tree<
-    std::_Tset_traits<RBX::Primitive*, std::less<RBX::Primitive*>, std::allocator<RBX::Primitive*>, 0> >;
-template class std::allocator<RBX::Primitive*>;
-template class std::allocator<std::_Tree_nod<
-    std::_Tset_traits<RBX::Primitive*, std::less<RBX::Primitive*>, std::allocator<RBX::Primitive*>, 0> >::_Node*>;
-
-namespace RBX
-{
 	Primitive* ContactManager::getHitLegacy(const G3D::Ray& originDirection, const Primitive* ignorePrim,
 	    const HitTestFilter* filter, G3D::Vector3& hitPointWorld, float& distanceToHit,
 	    const float& maxSearchDepth) const

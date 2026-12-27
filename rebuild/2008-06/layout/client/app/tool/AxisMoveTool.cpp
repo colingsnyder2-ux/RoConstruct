@@ -10,6 +10,8 @@
 
 namespace RBX
 {
+	char sAxisMoveTool[] = "AxisMove";
+
 	void AxisMoveTool::render3dAdorn(Adorn* adorn)
 	{
 		Extents box;
