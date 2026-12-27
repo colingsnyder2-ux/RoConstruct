@@ -113,7 +113,6 @@ libraries_g3d_source_g3dcpp_textinput.cpp.obj
 client_rendering_g3d_glg3dcpp_Tonemap.cpp.obj
 client_rendering_g3d_glg3dcpp_MD2Model.cpp.obj
 client_rendering_g3d_g3dcpp_debugAssert.cpp.obj
-client_app_v8datamodel_WeakReferenceCountedPointerAggregateChunk.cpp.obj
 client_app_gui_ArrowPanel.cpp.obj
 client_app_gui_Button.cpp.obj
 client_app_gui_ChatOutputOnEvent.cpp.obj
@@ -124,7 +123,6 @@ client_app_gui_MenuItem.cpp.obj
 client_app_gui_ProfanityFilter.cpp.obj
 client_app_gui_ScoreHud.cpp.obj
 client_app_gui_Widget.cpp.obj
-client_app_humanoid_FallingDown.cpp.obj
 client_app_humanoid_HumanoidState.cpp.obj
 client_app_humanoid_RunningBase.cpp.obj
 client_app_reflection_Reflection_function.cpp.obj
@@ -174,8 +172,6 @@ client_app_v8datamodel_InsertObjectAction.cpp.obj
 client_app_util_Handle.cpp.obj
 client_app_util_StandardOut.cpp.obj
 client_app_v8datamodel_LuaPush.cpp.obj
-client_app_v8datamodel_GlobalsStringTables.cpp.obj
-client_app_v8datamodel_GlobalsRegistryAndCaches.cpp.obj
 client_rbxview_RegionRendererRender.cpp.obj
 client_rendering_g3d_glg3dcpp_Shape.cpp.obj
 client_app_v8datamodel_SparklesEffect.cpp.obj
@@ -197,7 +193,6 @@ client_win_CRobloxWnd.cpp.obj
 client_app_util_Debug.cpp.obj
 client_app_util_Face.cpp.obj
 client_app_util_Guid.cpp.obj
-client_app_util_HttpWinHttp.cpp.obj
 client_app_humanoid_MovingNoPhysicsBase.cpp.obj
 client_app_util_IndexBox.cpp.obj
 client_app_util_Log.cpp.obj
@@ -295,7 +290,6 @@ client_app_v8world_GlueJoint.cpp.obj
 client_app_v8world_IMoving.cpp.obj
 client_app_v8world_Joint.cpp.obj
 client_app_v8world_JointBuilder.cpp.obj
-client_app_v8world_JointStageEvents.cpp.obj
 client_app_v8world_JointStage.cpp.obj
 client_app_v8world_Mechanism.cpp.obj
 client_app_v8world_MotorJoint.cpp.obj
