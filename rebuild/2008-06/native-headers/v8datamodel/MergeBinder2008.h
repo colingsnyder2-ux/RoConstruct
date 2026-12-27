@@ -21,18 +21,12 @@
 // propertyOwner: lea edx,[edi+8] is computed before mov edx,[edi+4] at 00443ddc..00443de0).
 #include "v8xml/XmlElement.h"
 #include "v8tree/Instance.h"
+#include "v8xml/IReferenceBinder.h"
 #include "reflection/reflection.h"
 #include <vector>
 
 namespace RBX
 {
-	class IReferenceBinder
-	{
-	public:
-		virtual void announceID(const XmlNameValuePair* valueID, Instance* target) = 0;
-		virtual void announceIDREF(const XmlNameValuePair* valueIDREF, Reflection::DescribedBase* propertyOwner, const IIDREF* idref) = 0;
-	};
-
 	class MergeBinder : public IReferenceBinder
 	{
 	private:

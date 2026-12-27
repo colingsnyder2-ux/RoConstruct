@@ -127,6 +127,7 @@ namespace RBX
 		void onPrimitiveRemoved(Primitive* p);                            // 0065aac0
 		// 005e9170 World::getNumHashNodes / 005e9180 World::getMaxBucketSize read [[contactManager]+0x78] / +0x7c through
 		// these (donor SpatialHash.h names; the 2008 offsets of nodesOut / maxBucket above).
+		void doStats() const;                                             // ContactManager::doStats tail-calls it
 		int getNodesOut() const
 		{
 			return nodesOut;

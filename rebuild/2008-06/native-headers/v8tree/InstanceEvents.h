@@ -5,7 +5,9 @@ namespace RBX {
 struct ChildAdded {
     boost::shared_ptr<Instance> child;
     ChildAdded(Instance* value) : child(shared_from(value)) {}
+#ifndef ROC_CHILDADDED_IMPLICIT_COPY // Instance.cpp: raise() 005584c0 inlines the compiler's own copy
     ChildAdded(const ChildAdded&); // 004116f0
+#endif
 };
 struct DescendantAdded {
     const boost::shared_ptr<Instance> instance;

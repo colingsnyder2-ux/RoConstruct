@@ -814,3 +814,7 @@ namespace RBX
 		};
 	}
 }
+
+#ifdef __LAYOUT_OVERLAY__
+#include "reflection/reflection.inl"
+#endif

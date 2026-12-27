@@ -1,20 +1,11 @@
 #pragma once
 #include "v8xml/XmlSerializer.h"
 #include "v8tree/Instance.h"
+#include "v8xml/IReferenceBinder.h"
 
 namespace RBX
 {
 	class DataModel;
-
-	// NOTE: may not be intended for this file
-	class IReferenceBinder
-	{
-	public:
-		virtual void announceID(const XmlNameValuePair* valueID, Instance* target) = 0;
-		virtual void announceIDREF(const XmlNameValuePair* valueIDREF, Reflection::DescribedBase* propertyOwner, const IIDREF* idref) = 0;
-	protected:
-		void assign(const IIDREF*, Reflection::DescribedBase*, const InstanceHandle&);
-	};
 
 	class MergeBinder : public IReferenceBinder
 	{
