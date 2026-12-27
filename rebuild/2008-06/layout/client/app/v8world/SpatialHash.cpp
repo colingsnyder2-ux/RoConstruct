@@ -385,11 +385,6 @@ namespace RBX
 		}
 	}
 
-	void ContactManager::onPrimitivesExtentsChanged(const G3D::Array<Primitive*>& primitives)
-	{
-		spatialHash->onPrimitivesExtentsChanged(primitives);
-	}
-
 	void SpatialHash::onPrimitivesExtentsChanged(const G3D::Array<Primitive*>& primitives)
 	{
 		for (int i = 0; i < primitives.size(); i++)

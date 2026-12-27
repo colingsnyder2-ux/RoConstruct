@@ -60,9 +60,6 @@ namespace RBX
 		return descriptor;
 	}
 
-	template DescribedCreatable<Shirt, Clothing, sShirt>::DescribedCreatable();
-	template DescribedCreatable<Pants, Clothing, sPants>::DescribedCreatable();
-
 	// Property descriptors (static initializers 007f6010..007f6120).
 	Reflection::BoundProp<TextureId, 1> ShirtGraphic::prop_Graphic("Graphic", "Appearance", &ShirtGraphic::graphic,
 	    static_cast<void (ShirtGraphic::*)(const Reflection::PropertyDescriptor&)>(&ShirtGraphic::dataChanged),

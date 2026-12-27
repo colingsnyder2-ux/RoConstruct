@@ -243,8 +243,6 @@ namespace RBX {
 	{
 		return className();
 	}
-
-	template const Name& NonFactoryProduct<RootInstance, sWorkspace>::className();
 }
 
 namespace ATL

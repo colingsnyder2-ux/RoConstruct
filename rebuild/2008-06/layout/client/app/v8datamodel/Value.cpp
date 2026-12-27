@@ -64,14 +64,6 @@ namespace RBX
 
 	// Creator::create for every Value class (DoubleValue's 0063a080 too; create<DoubleValue> 00639800 is counted by
 	// value-double2008-working.json).
-	template boost::shared_ptr<Object> FactoryProduct<IntValue, Instance, sIntValue>::Creator::create() const;
-	template boost::shared_ptr<Object> FactoryProduct<BoolValue, Instance, sBoolValue>::Creator::create() const;
-	template boost::shared_ptr<Object> FactoryProduct<DoubleValue, Instance, sDoubleValue>::Creator::create() const;
-	template boost::shared_ptr<Object> FactoryProduct<StringValue, Instance, sStringValue>::Creator::create() const;
-	template boost::shared_ptr<Object> FactoryProduct<Vector3Value, Instance, sVector3Value>::Creator::create() const;
-	template boost::shared_ptr<Object> FactoryProduct<CFrameValue, Instance, sCFrameValue>::Creator::create() const;
-	template boost::shared_ptr<Object> FactoryProduct<Color3Value, Instance, sColor3Value>::Creator::create() const;
-	template boost::shared_ptr<Object> FactoryProduct<BrickColorValue, Instance, sBrickColorValue>::Creator::create() const;
 
 	// ObjectValue (Value.h): desc_Value RefPropDescriptor<ObjectValue, Instance> 0097d364 (initializer 007f8880:
 	// getValue 00565e30, setValue 0063a920, STANDARD), desc_ValueChanged 0097d330 (initializer 007f88c0).

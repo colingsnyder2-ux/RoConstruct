@@ -214,24 +214,6 @@ namespace RBX
 	}
 }
 
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Glue, RBX::JointInstance,
-    RBX::sGlue>::Creator::create() const;
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Weld, RBX::JointInstance,
-    RBX::sWeld>::Creator::create() const;
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Snap, RBX::JointInstance,
-    RBX::sSnap>::Creator::create() const;
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Rotate, RBX::JointInstance,
-    RBX::sRotate>::Creator::create() const;
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateV, RBX::JointInstance,
-    RBX::sRotateV>::Creator::create() const;
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateP, RBX::JointInstance,
-    RBX::sRotateP>::Creator::create() const;
-
 const float toleranceBase = 1.0f;
 
 namespace RBX
@@ -336,6 +318,4 @@ namespace RBX
 	{
 		return joint->getJointCoord(1);
 	}
-
-	template RBX::DescribedCreatable<class RBX::Snap, class RBX::JointInstance, RBX::sSnap>::DescribedCreatable(Joint*);
 }

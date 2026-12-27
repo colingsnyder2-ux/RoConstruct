@@ -1745,14 +1745,7 @@ namespace RBX
 				property.setValue<T>(value);
 		}
 
-		template void serialize<G3D::Vector3>(const Reflection::ConstProperty&, RakNet::BitStream&);
-		template void deserialize<G3D::Vector3>(Reflection::Property&, RakNet::BitStream&);
 		template void serialize<G3D::Color3>(const Reflection::ConstProperty&, RakNet::BitStream&);
 		template void deserialize<G3D::Color3>(Reflection::Property&, RakNet::BitStream&);
-		template void serialize<G3D::CoordinateFrame>(const Reflection::ConstProperty&, RakNet::BitStream&);
-		template void deserialize<G3D::CoordinateFrame>(Reflection::Property&, RakNet::BitStream&);
-		template void deserialize<float>(Reflection::Property&, RakNet::BitStream&);
-		template void serialize<double>(const Reflection::ConstProperty&, RakNet::BitStream&);
-		template void deserialize<double>(Reflection::Property&, RakNet::BitStream&);
 }
 }

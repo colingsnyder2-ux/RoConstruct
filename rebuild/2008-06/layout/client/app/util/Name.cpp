@@ -122,14 +122,9 @@ namespace RBX
 
 		return lookup(std::string(sName));
 	}
-}
 
 // Name::callDoDeclare<sX>() tail-jump thunks (5 B) for names registered by their owner class; native util/Name.h.
 
-template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
-
-namespace RBX
-{
 	Name::NamMap::~NamMap()
 	{
 		for (std::map<std::string, Name*>::iterator iter = this->begin(); iter != this->end(); iter++)

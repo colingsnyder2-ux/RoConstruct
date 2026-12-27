@@ -8,6 +8,13 @@
 #include "v8datamodel/SpawnerService.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
+#include "v8datamodel/Teams.h"
+#include "script/ScriptContext.h"
+#include "v8datamodel/UserController.h"
+#include "v8datamodel/GeometryService.h"
+#include "v8datamodel/Visit.h"
+#include "v8datamodel/FlagStandService.h"
+#include "v8datamodel/PhysicsService.h"
 
 boost::shared_ptr<RBX::Instance> RBX::ServiceProvider::findServiceByClassName(const Name& name) const
 {
@@ -17,12 +24,12 @@ boost::shared_ptr<RBX::Instance> RBX::ServiceProvider::findServiceByClassName(co
 	return boost::shared_ptr<Instance>();
 }
 
-template class std::_Tree<
-    std::_Tmap_traits<RBX::Name const*, boost::shared_ptr<RBX::Instance>, std::less<RBX::Name const*>,
-        std::allocator<std::pair<RBX::Name const* const, boost::shared_ptr<RBX::Instance> > >, 0> >;
-
 namespace RBX
 {
+	ServiceRemoving::ServiceRemoving(const ServiceRemoving& other) : service(other.service) {}
+
+	ServiceAdded::ServiceAdded(const ServiceAdded& other) : service(other.service) {}
+
 	void ServiceProvider::onChildAdded(Instance* child) // 00572ca0 (272 B)
 	{
 		if (dynamic_cast<Service*>(child))
@@ -163,10 +170,36 @@ namespace RBX
 	}
 }
 
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget,
-    RBX::sLocalBackpackItem>::Creator::create() const;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpack, RBX::RelativePanel,
-    RBX::sLocalBackpack>::Creator::create() const;
-
 // ServiceProvider::find grows its table through this; ServiceFind.cpp compiles shared_ptr differently.
 template void std::vector<boost::shared_ptr<RBX::Instance> >::resize(size_type, boost::shared_ptr<RBX::Instance>);
+
+namespace RBX
+{
+	const char sServiceProvider[] = "ServiceProvider"; // 0082f7d8
+
+	void ServiceProvider::onDescendentAdded(Instance* instance)
+	{
+		Instance::onDescendentAdded(instance);
+		instance->onServiceProvider(NULL, this);
+	}
+
+	void ServiceProvider::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
+	{
+		instance->onServiceProvider(this, NULL);
+		Instance::onDescendentRemoving(instance);
+	}
+
+	boost::shared_ptr<Instance> ServiceProvider::createChild(const Name& className) // 00572e40
+	{
+		boost::shared_ptr<Instance> instance = findServiceByClassName(className);
+		if (instance)
+			return instance;
+		return AbstractFactoryProduct<Instance>::create(className);
+	}
+
+	size_t ServiceProvider::newIndex()
+	{
+		static size_t index = 0xffffffff;
+		return InterlockedIncrement(reinterpret_cast<LONG*>(&index));
+	}
+}

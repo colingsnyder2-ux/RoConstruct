@@ -1934,4 +1934,3 @@ int SignalConnectionBridge::disconnect(lua_State* L)
 }
 
 template class RBX::Lua::Bridge<boost::signals::connection, true>;
-template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>;

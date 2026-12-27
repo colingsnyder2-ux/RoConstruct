@@ -148,8 +148,6 @@ void CSettingsPropGrid::addProperty(
 		CPropGrid::addProperty(descriptor, property);
 }
 
-template class CMap<unsigned int, unsigned int, int, int&>;
-
 #pragma float_control(precise, on, push)
 
 IMPLEMENT_DYNAMIC(CSelectionPropGrid, CPropGrid)

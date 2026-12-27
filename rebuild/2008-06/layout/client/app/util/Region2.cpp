@@ -15,4 +15,11 @@ namespace RBX
 			adorn->box(G3D::AABox(lo, hi), color, G3D::Color4::clear());
 		}
 	}
+
+	// 00577690
+	const Region2& Region2::getInfinite()
+	{
+		static Region2 instance;
+		return instance;
+	}
 }

@@ -17,7 +17,6 @@ namespace RBX
 		return result;
 	}
 
-	template const Name& NonFactoryProduct<Instance, sServiceProvider>::getClassName() const;
 	template const Name& NonFactoryProduct<ServiceProvider, sGlobalSettings>::getClassName() const;
 
 	ServiceProvider::ServiceProvider() {}

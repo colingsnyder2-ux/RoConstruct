@@ -38,8 +38,6 @@ namespace RBX
 		onRemoved(PartInstance::fromPrimitive(event.primitive));
 	}
 
-	template boost::shared_ptr<PhysicsService> Creatable<Instance>::create<PhysicsService>();
-
 	void PhysicsService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		if (Workspace* workspace = ServiceProvider::find<Workspace>(oldProvider))

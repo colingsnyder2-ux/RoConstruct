@@ -392,9 +392,6 @@ namespace RBX
 
 using namespace RBX;
 
-// 0047d410 (folded empty body)
-Link::~Link() {}
-
 // 00613d60
 
 #pragma float_control(pop)

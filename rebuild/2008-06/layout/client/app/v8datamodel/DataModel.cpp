@@ -4,6 +4,7 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "util/RunStateOwner.h"
+#include <sstream>
 
 namespace RBX
 {
@@ -1066,5 +1067,21 @@ namespace RBX
 				return hasPlayer ? 1 : 2;
 			return hasPlayer ? 3 : 4;
 		}
+	}
+
+	std::string DataModel::doHttpGet(std::string url)
+	{
+		std::string result;
+		Http(url.c_str()).get(result);
+
+		return result;
+	}
+
+	std::string DataModel::doHttpPost(std::string url, std::string data)
+	{
+		std::string result;
+		Http(url).post(std::istringstream(data), true, result);
+
+		return result;
 	}
 }

@@ -305,5 +305,3 @@ namespace RBX
 // 005dbc70
 
 typedef RBX::Reflection::SignalDescImpl<1, void(bool)>::GenericSlotAdapter F;
-template boost::slot<boost::function<void(bool), std::allocator<void> > >::slot(
-    const F&); // 005dbdb0 -> 005dbd00 -> 005dbc70

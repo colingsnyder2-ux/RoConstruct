@@ -142,6 +142,7 @@ template class IObjectSafetyRobloxImpl<CWorkspace, 1>;
 #include "VersionInfo.h" // PJ Naughter CVersionInfo
 #include "AuthoringSettings.h"
 #include "AppLeaves2008/RobloxCrashReporter2008.h"
+#include "AppLeaves2008/RobloxModule2008.h"
 #include "v8datamodel/GameSettings.h"
 #include "CRobloxCommandLineInfo.h"
 #include "CBrowserDocManager.h"
@@ -275,12 +276,6 @@ int CRobloxApp::Run()
 	return CWinApp::Run();
 }
 
-class NativeAtlModule
-{
-public:
-	HRESULT RegisterServer(BOOL, const CLSID*);
-}; // 0044bea0
-
 class NativeClassRegistration
 {
 public:
@@ -288,7 +283,6 @@ public:
 }; // 005c3ca0
 
 extern CString nativeCrashReportText;                    // 0096dcf0
-extern NativeAtlModule nativeAtlModule;                  // 0096dbb4
 extern HRESULT(__stdcall* nativeRegistrationCallback)(); // 0096dd00
 
 namespace RBX
@@ -355,7 +349,7 @@ BOOL CRobloxApp::InitInstance()
 		if (cmdInfo.m_nShellCommand == CCommandLineInfo::AppRegister)
 		{
 			nativeSetRegistrationMode(true);
-			nativeAtlModule.RegisterServer(TRUE, NULL);
+			_AtlModule.RegisterServer(TRUE, NULL);
 			return FALSE;
 		}
 		nativeProfilerEnable(true);
@@ -540,10 +534,8 @@ void CRobloxApp::initializeSettings()
 	nativeLogGlobalSettings();
 }
 
+CRobloxModule _AtlModule; // 0096dbb4
 CRobloxApp theApp;
-
-#pragma comment(linker, "/alternatename:?nativeAtlModule@@3VNativeAtlModule@@A=?_AtlModule@@3VCRobloxModule@@A")
-#pragma comment(linker, "/alternatename:?RegisterServer@NativeAtlModule@@QAEJHPBU_GUID@@@Z=?RegisterServer@?$CAtlModuleT@VCAtlMfcModule@ATL@@@ATL@@QAEJHPBU_GUID@@@Z")
 
 typedef unsigned int size_t;
 void* __cdecl operator new(size_t);

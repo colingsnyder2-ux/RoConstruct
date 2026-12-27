@@ -676,7 +676,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT create)
 {
 	if (CMDIFrameWnd::OnCreate(create) == -1)
 		return -1;
-	if (!status.Create(this, 0x50008200, 0xe801))
+	if (!status.Create(this, WS_CHILD | WS_VISIBLE | CBRS_BOTTOM, AFX_IDW_STATUS_BAR))
 		return 0;
 	if (!status.SetIndicators(nativeStatusIndicators, 6))
 		return 0;
@@ -736,9 +736,9 @@ CMainFrame::~CMainFrame()
 	RBX::FillTool::color.removeListener(this);
 }
 
-UINT nativeHiddenCommands[26] = {0xe100, 0xe102, 0x8025, 0x80b7, 0xe123, 0xe120, 0x8005, 0x8010, 0x8011, 0x805d, 0x805e,
+UINT nativeHiddenCommands[26] = {ID_FILE_NEW, ID_FILE_CLOSE, 0x8025, 0x80b7, ID_EDIT_CUT, ID_EDIT_CLEAR, 0x8005, 0x8010, 0x8011, 0x805d, 0x805e,
     0xe800, 0x88b9, 0xe801, 0x8042, 0x8018, 0x800f, 0x809f, 0x80bf, 0x803d, 0x8061, 0x80a5, 0x8013, 0x8014, 0x8047,
-    0xe130};
+    ID_WINDOW_NEW};
 
 bool CMainFrame::initializeToolbars(bool loadIcons)
 {
@@ -830,8 +830,6 @@ ON_UPDATE_COMMAND_UI(0x800f, OnUpdateAlwaysEnable){0x2861, 0, 0, 0, AfxSig_i_v_s
 {
 	Default();
 }
-
-template class CArray<CXTPControl*, CXTPControl*>;
 
 void showSettingsDialog(CWnd* parent);
 

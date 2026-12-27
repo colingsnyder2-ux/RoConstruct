@@ -54,4 +54,7 @@ namespace RBX
 		G3D::Matrix3::_mul(A.rotation, B.rotation, out.rotation);
 		out.translation = A.pointToWorldSpace(B.translation);
 	}
+
+	// 0047d410 (folded empty body)
+	Link::~Link() {}
 }

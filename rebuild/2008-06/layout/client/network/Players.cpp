@@ -525,17 +525,7 @@ namespace RBX
 			region.invert = true;
 			visitChildren(boost::bind(&Players::addClientRegion, this, _1, region));
 		}
-	}
 
-	// 00577690
-	const Region2& Region2::getInfinite()
-	{
-		static Region2 instance;
-		return instance;
-	}
-
-	namespace Network
-	{
 		AbuseReporter::AbuseReporter(std::string abuseUrl) : _data(new data())
 		{
 			requestProcessor.reset(

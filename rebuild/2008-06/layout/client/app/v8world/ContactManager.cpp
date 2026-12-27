@@ -311,3 +311,11 @@ void RBX::ContactManager::doStats()
 {
 	spatialHash->doStats();
 }
+
+namespace RBX
+{
+	void ContactManager::onPrimitivesExtentsChanged(const G3D::Array<Primitive*>& primitives)
+	{
+		spatialHash->onPrimitivesExtentsChanged(primitives);
+	}
+}

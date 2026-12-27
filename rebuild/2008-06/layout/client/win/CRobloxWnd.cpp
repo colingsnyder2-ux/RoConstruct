@@ -287,7 +287,7 @@ bool CRobloxWnd::tryPaint()
 		{
 			RECT rc;
 			::GetClientRect(m_hWnd, &rc);
-			::DrawTextA(dc.m_hDC, "Roblox can't run with your graphics driver", -1, &rc, 0x8000);
+			::DrawTextA(dc.m_hDC, "Roblox can't run with your graphics driver", -1, &rc, DT_END_ELLIPSIS);
 		}
 		else
 		{

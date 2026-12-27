@@ -241,6 +241,3 @@ namespace RBX
 		return true;
 	}
 }
-
-template class std::_Tree<std::_Tmap_traits<RBX::Primitive*, RBX::Joint*, std::less<RBX::Primitive*>,
-    std::allocator<std::pair<RBX::Primitive* const, RBX::Joint*> >, 1> >;

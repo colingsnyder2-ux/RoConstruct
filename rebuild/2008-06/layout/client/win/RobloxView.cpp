@@ -279,7 +279,7 @@ int CRobloxView::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		return -1;
 
 	::GetClientRect(m_hWnd, &rect);
-	return (window.Create(0, "Roblox", 0x50000000, rect, this, 1, 0) != 0) - 1;
+	return (window.Create(0, "Roblox", WS_CHILD | WS_VISIBLE, rect, this, 1, 0) != 0) - 1;
 }
 
 void CRobloxView::OnSize(UINT nType, int cx, int cy)
@@ -354,12 +354,12 @@ void InsertModelFromRobloxVerb::doIt(RBX::IDataState*)
 
 void ToggleFullscreenVerb::doIt(RBX::IDataState* dataState)
 {
-	AfxGetApp()->m_pMainWnd->PostMessageA(0x111, 0x80f4, 0);
+	AfxGetApp()->m_pMainWnd->PostMessageA(WM_COMMAND, 0x80f4, 0);
 }
 
 void HelpCommand::doIt(RBX::IDataState* dataState)
 {
-	view->PostMessageA(0x111, 0x80fd, 0);
+	view->PostMessageA(WM_COMMAND, 0x80fd, 0);
 }
 
 void CRobloxView::insertFromFile(int mode)
