@@ -46,7 +46,6 @@ client_app_v8datamodel_Lighting.cpp.obj
 client_app_v8datamodel_PVInstance.cpp.obj
 client_app_v8datamodel_Surfaces.cpp.obj
 client_app_v8datamodel_ServiceEventsCopyCtors.cpp.obj
-client_app_v8datamodel_MouseCommandMethods.cpp.obj
 client_network_Server.cpp.obj
 client_rbxview_ViewG3D.cpp.obj
 libraries_crt_StdAllocate_int.cpp.obj
@@ -134,7 +133,6 @@ client_app_v8datamodel_RootInstance.cpp.obj
 libraries_boost_libs_regex_src_cpp_regex_traits.cpp.obj
 libraries_boost_libs_date_time_src_gregorian_greg_month.cpp.obj
 libraries_boost_libs_filesystem_src_operations.cpp.obj
-client_win_CMainFrameIcons.cpp.obj
 client_win_CObjectBrowserOnSize.cpp.obj
 client_win_CScriptEditor.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTButtonTheme_DrawButtonThemeBackground_2.cpp.obj
@@ -383,7 +381,6 @@ client_rendering_renderlib_Clusterer.cpp.obj
 client_rendering_renderlib_Material.cpp.obj
 client_rendering_renderlib_Mesh.cpp.obj
 client_rendering_renderlib_TextureProxy.cpp.obj
-client_win_CIDEDocManagerCtor.cpp.obj
 client_win_BrowserView.cpp.obj
 client_win_CInsertObjectDialog.cpp.obj
 client_win_CInstanceExplorer.cpp.obj
