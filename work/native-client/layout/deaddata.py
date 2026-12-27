@@ -23,7 +23,9 @@ def main(out, files):
         for a, b in re.findall(r'/alternatename:([^=\s"]+)=([^"\s]+)"', q.read_text(encoding='latin-1')):
             if refs[a]: used.add(b)
     for f in ('client/' + x + '.cpp' for x in files):
-        src = (fold.L / f).read_bytes().decode('latin-1').replace('\r\n', '\n'); b, _ = C(f, src, C.flags(f)); S = statements(src)
+        src = (fold.L / f).read_bytes().decode('latin-1').replace('\r\n', '\n'); b, _ = C(f, src, C.flags(f))
+        try: S = statements(src)
+        except IndexError: print(f, 'names gone 0 (not parsed)', flush=True); continue
         alive = lambda n: any((refs[d] or d in used) and (d == '_' + n or d.startswith('?' + n + '@')) for d in b.defs)
         while True:
             use = collections.Counter(w for s in S for w in words(s)); drop = set()

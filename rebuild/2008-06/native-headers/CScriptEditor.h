@@ -3,8 +3,10 @@
 #include <afxext.h>
 #include <afxdlgs.h>
 #include <afxtempl.h>
+namespace Scintilla {   // the wrapper library includes these inside its namespace (ScintillaCtrl.h)
 #include <Platform.h>
 #include <Scintilla.h>
+}
 #include <SciLexer.h>
 #include <boost/shared_ptr.hpp>
 #include <boost/thread/recursive_mutex.hpp>
@@ -133,9 +135,9 @@ protected:
     virtual void PostNcDestroy();                                 // slot 73, 00463980
     virtual void OnInitialUpdate();                               // slot 91, 004639a0
     virtual void OnUpdate(CView* pSender, LPARAM lHint, CObject* pHint); // slot 94, 004657f0
-    virtual void OnCharAdded(SCNotification* pSCNotification);    // slot 118, 00464460
-    virtual void OnDwellStart(SCNotification* pSCNotification);   // slot 130, 00464590
-    virtual void OnDwellEnd(SCNotification* pSCNotification);     // slot 131, 004644e0
+    virtual void OnCharAdded(Scintilla::SCNotification* pSCNotification);    // slot 118, 00464460
+    virtual void OnDwellStart(Scintilla::SCNotification* pSCNotification);   // slot 130, 00464590
+    virtual void OnDwellEnd(Scintilla::SCNotification* pSCNotification);     // slot 131, 004644e0
     virtual void OnKillFocus();                                   // slot 139, 00464960 -> 00464830
 
     virtual void onEvent(const RBX::Instance* source, RBX::AncestorChanged event);   // 00465500
