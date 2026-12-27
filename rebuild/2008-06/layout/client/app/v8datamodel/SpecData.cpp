@@ -200,7 +200,6 @@ namespace RBX
 		      resolution(getMaxRes())
 		{
 		}
-
 	}
 }
 
@@ -283,7 +282,6 @@ namespace RBX
 	char sDoubleValue[] = "NumberValue";
 } // ?sDoubleValue@RBX@@3PADA
 
-// ---- data pointers
 // dedup (ss): g_00856018 is the 16-word table defined in OneBuildDataGaps_dz4_noatl.obj (the link already binds it there)
 extern "C" const char* g_0080add8 = "AppID";          // -> 0x80ad60 ??_C@_05PDIKPLII@AppID?$AA@
 extern "C" const char* g_0081a8c8 = "CScintillaView"; // -> 0x81a8b8 ??_C@_0P@HECHGHPC@CScintillaView?$AA@
@@ -292,7 +290,6 @@ extern "C" const GUID g_008164c8 = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x6
 extern "C" const GUID* g_00928bd8 = &g_008164c8;
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 using namespace RBX;
 using RBX::Reflection::ClassDescriptor;
@@ -360,7 +357,6 @@ ClassDescriptor& fn_005cd590()
 #pragma float_control(pop)
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 struct LaneDummy
 {
 	~LaneDummy();

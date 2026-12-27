@@ -51,7 +51,6 @@ extern "C" {
 
 	unsigned char g_prop_0096d464[56];
 	unsigned char g_desc_0096d49c[64];
-	unsigned char g_0096d510[64];
 	unsigned char g_once_0096dd9c[64];
 	unsigned char g_flag_0096ee86[4];
 	unsigned char g_00972728[4];

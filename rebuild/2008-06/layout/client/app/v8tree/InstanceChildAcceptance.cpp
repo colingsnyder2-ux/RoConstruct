@@ -47,14 +47,11 @@ namespace RBX
 	{
 		return !newParent || newParent->canAddChild(this);
 	}
-}
 
 // readProperties 00557920, readChild 0055b5a0, read 0055b6f0 of v8tree/Instance.cpp. Bodies moved out of the
 // NATIVE_APPUNIT558_PENDING block of AppUnit558_2008Instance.cpp (measured them IDENTICAL against a header
 // owner adds the declarations, drop the /I flag and delete variants/instance. Without them readChildren's call to readChild is unresolved.
 
-namespace RBX
-{
 	// 00557920
 	void Instance::readProperties(const XmlElement* container, IReferenceBinder& binder)
 	{
@@ -174,7 +171,6 @@ namespace RBX
 		}
 		return NULL;
 	}
-
 }
 
 // 0041cf60: boost machinery instantiated for the functor whose typeid the binary names here
@@ -255,7 +251,5 @@ namespace RBX
 		}
 
 		template void RefPropDescriptor<Instance, Instance>::writeValue(const DescribedBase*, XmlElement*) const;
-
 	}
 }
-

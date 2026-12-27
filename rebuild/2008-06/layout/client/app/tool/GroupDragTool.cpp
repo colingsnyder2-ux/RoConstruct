@@ -150,14 +150,7 @@ namespace RBX
 	{
 		return G3D::Vector3(x, y, z);
 	}
-}
 
-// ---- END AppUnit660_2008ERA.cpp ----
-
-// ---- END AppUnit660_2008GroupDragTool.cpp ----
-
-namespace RBX
-{
 	void recordCameraHistory(const char*, const Instance*);
 
 	char sPartDragTool[] = "PartDragTool";
@@ -255,12 +248,7 @@ namespace RBX
 	{
 		return NativeToolName<PartDragTool>::get();
 	}
-}
 
-// ---- END AppUnit660_2008PartDragTool.cpp ----
-
-namespace RBX
-{
 	G3D::Vector3 Units::kmsAccelerationToRbx(const G3D::Vector3& kmsAccel) // 00660180
 	{
 		return kmsAccel * 20.0f;
@@ -270,12 +258,7 @@ namespace RBX
 	{
 		return kmsForce * 20.0f;
 	}
-}
 
-// ---- END AppUnit660_2008Units.cpp ----
-
-namespace RBX
-{
 	void recordCameraHistory(const char*, const Instance*);
 
 	extern char sPartDragTool[];

@@ -239,7 +239,6 @@ namespace Ogre
 		else
 			mSunRaysVisible = false;
 	}
-
 }
 
 template class std::vector<Ogre::Vector3>;

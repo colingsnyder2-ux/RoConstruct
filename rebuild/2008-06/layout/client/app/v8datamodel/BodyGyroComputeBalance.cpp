@@ -103,7 +103,6 @@ namespace RBX
 
 		root->accumulateTorque(addedTorque);
 	}
-
 }
 typedef char body_pv_offset[offsetof(RBX::Body,pv)==0x94?1:-1];
 typedef char simbody_torque_offset[offsetof(RBX::SimBody,torque)==0x90?1:-1];

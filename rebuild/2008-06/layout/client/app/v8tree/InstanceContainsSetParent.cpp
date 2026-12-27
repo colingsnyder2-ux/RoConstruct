@@ -6,7 +6,6 @@
 
 namespace boost
 {
-
 	template<class T>
 	struct weak_ptr
 	{

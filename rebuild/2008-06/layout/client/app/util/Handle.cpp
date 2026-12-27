@@ -18,10 +18,7 @@ namespace RBX
 	{
 		return this->target < other.target;
 	}
-}
 
-namespace RBX
-{
 	class HandleHitTest
 	{
 	public:

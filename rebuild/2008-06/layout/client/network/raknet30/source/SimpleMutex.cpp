@@ -27,7 +27,6 @@ void SimpleMutex::Lock(void)
 	printf("SimpleMutex error: %s", messageBuffer);
 	// Free the buffer.
 	LocalFree( messageBuffer );
-
 	}
 
 	assert(d==WAIT_OBJECT_0);

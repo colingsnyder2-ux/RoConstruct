@@ -152,21 +152,13 @@ namespace RBX
 		    newItemsInBox.end(), Selection::ToggleIterator(selection.operator->()));
 		previousItemsInBox = newItemsInBox;
 	}
-}
 
-// ---- merged from NamedMouseCommandGetName.cpp ----
-namespace RBX
-{
 	template<>
 	const Name& Named<MouseCommand, sBoxSelectCommand>::getName() const
 	{
 		return Name::declare<sBoxSelectCommand>();
 	}
-}
 
-// ---- merged from FindRayQuery.cpp ----
-namespace RBX
-{
 	template<>
 	FilteredSelection<Instance>* ServiceProvider::create<FilteredSelection<Instance> >(const Instance* context)
 	{
@@ -190,10 +182,7 @@ namespace RBX
 		}
 		return NULL;
 	}
-}
 
-namespace RBX
-{
 	MouseCommand* DragTool::onMouseDown(PartInstance* hitPart, const G3D::Vector3& hitWorld,
 	    const std::vector<Instance*>& instances, const UIEvent& input, Workspace* workspace,
 	    boost::shared_ptr<Instance> decal)
@@ -207,10 +196,7 @@ namespace RBX
 			return static_cast<MouseCommand*>(new GroupDragTool(hitPart, hitWorld, parts, workspace))
 			    ->onMouseDown(input);
 	}
-}
 
-namespace RBX
-{
 	float moveHandleRadius(const G3D::Vector3&, const G3D::Vector3&);
 
 	bool hitMoveHandlesInFrame(const Extents& box, const G3D::CoordinateFrame& frame, const G3D::Ray& ray,
@@ -242,8 +228,6 @@ namespace RBX
 		return hitMoveHandlesInFrame(local, frame, ray, point, face);
 	}
 
-	// ---- END MoveHandleHit.cpp ----
-
 	float moveHandleRadius(const G3D::Vector3& origin, const G3D::Vector3& point)
 	{
 		float distance = (origin - point).magnitude();
@@ -252,12 +236,7 @@ namespace RBX
 			radius = distance * (3.14f / 180.0f);
 		return radius;
 	}
-}
 
-// ---- END MoveHandleRadius.cpp ----
-
-namespace RBX
-{
 	void UserInputBase::getMovementKeys(MovementKeys& keys) const
 	{
 		keys.up = keyDown(SDLK_UP);
@@ -335,10 +314,7 @@ namespace RBX
 	UserInputBase::UserInputBase() : currentCursor(NULL) {}
 
 	UserInputBase::~UserInputBase() {}
-}
 
-namespace RBX
-{
 	PartTool::PartTool(Workspace* workspace) : MouseCommand(workspace) {}
 
 	void PartTool::onMouseHover(const RBX::UIEvent& input)
@@ -353,8 +329,6 @@ namespace RBX
 	}
 }
 
-// ---- merged from ServiceProviderClassIndexFind.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/JointInstance.h"

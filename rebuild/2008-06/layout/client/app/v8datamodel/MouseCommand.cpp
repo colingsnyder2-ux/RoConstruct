@@ -141,7 +141,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 // INFERRED: global holding pointer to declared Name (reference-like)
 extern const RBX::Name* g_0097d948;
@@ -193,10 +192,7 @@ namespace RBX
 		mouse->update(uiEvent);
 		return this;
 	}
-}
 
-namespace RBX
-{
 	ScriptMouseCommand::ScriptMouseCommand(Workspace* workspace) : MouseCommand(workspace)
 	{
 		mouse = Creatable<Instance>::create<Mouse>();

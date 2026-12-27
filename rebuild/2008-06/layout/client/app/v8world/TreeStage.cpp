@@ -80,15 +80,12 @@ namespace RBX
 		}
 		return 0;
 	}
-}
 
 // RBX::stringHash 00669f60 (?stringHash@RBX@@YAIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z,
 // registry name; declared in native gui/ScoreHud.h). Callers: renderFFALeaderboard 0065556e and the ChatLine
 // constructor 0065061e (colour index of a player name). It lies next to its only callee 00669f10 (placeholder
 // rsHash, body in Inferred_00669f10.cpp: seed 0xf8c9, multiplier 0x5c6b7, i.e. the RS string hash).
 
-namespace RBX
-{
 	// 00669f10: declared exactly as Inferred_00669f10.cpp defines it (placeholder name from the identity tier).
 	void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length);
 
@@ -96,12 +93,8 @@ namespace RBX
 
 	// 00669f60
 
-}
-
 // INFERRED: rsHash (name for 00669f10 chosen from the function's behavior)
 
-namespace RBX
-{
 	void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length)
 	{
 		unsigned int a = 63689;
@@ -112,7 +105,6 @@ namespace RBX
 		}
 		*hash &= 0x7fffffff;
 	}
-
 }
 
 // INFERRED: 005e86a0 - Global function that removes edge from primitive's lists
@@ -237,7 +229,6 @@ namespace RBX
 #endif
 
 	// 006699a0
-
 } // namespace RBX
 
 #undef _RELEASEASSERT
@@ -306,10 +297,7 @@ namespace RBX
 		rsHash(&hash, data, length);
 		return hash;
 	}
-}
 
-namespace RBX
-{
 	// 00668cd0 (registry func_00668cd0; TreeStage::createAssembly, declared INFERRED in AppUnit668/TreeStage.h; only
 	// caller processEdge 00669560): `push 0x78; call new`, Clump(Primitive*) 005e6cf0 under the new-expression EH state.
 	// Assembly is the never-constructed Clump view (AssemblyLayout.h), hence the static_cast (no code).

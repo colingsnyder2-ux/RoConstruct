@@ -271,7 +271,6 @@ Base::Base(void*, void*, Function function) : table(0)
 	}
 }
 
-// ---- merged from DataLt.cpp ----
 namespace RBX
 {
 	__declspec(noinline) bool Guid::Data::operator<(const Data& other) const

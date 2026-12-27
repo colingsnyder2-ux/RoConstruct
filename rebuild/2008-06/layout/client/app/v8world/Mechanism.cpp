@@ -31,11 +31,7 @@ namespace RBX
 			return *(SimJob**)((char*)assembly + 0x40);
 		return 0;
 	}
-}
 
-// ---- merged from SimJob.cpp ----
-namespace RBX
-{
 	SimJob::SimJob() {}
 
 	AssemblySimJob::AssemblySimJob(Assembly* assembly) : assembly(assembly) {}

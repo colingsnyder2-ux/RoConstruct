@@ -9,12 +9,10 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 
 namespace G3D
 {
-
 	class Texture;
 	typedef ReferenceCountedPointer<Texture> TextureRef;
 
 	int glGetInteger(unsigned int);
-
 }
 
 typedef char glight_size[sizeof(G3D::GLight) == 80 ? 1 : -1];
@@ -27,7 +25,6 @@ namespace RBX
 {
 	namespace Render
 	{
-
 		G3D::ReferenceCountedPointer<G3D::Lighting> EffectSettings::update(float shadingDetail, float meshDetail,
 		    bool shadows, float cameraDistanceFromCharacters,
 		    const G3D::ReferenceCountedPointer<G3D::Lighting>& desiredLighting,
@@ -131,6 +128,5 @@ namespace RBX
 
 			return lighting;
 		}
-
 	}
 }

@@ -127,21 +127,14 @@ namespace RBX
 				return std::count_if(children->begin(), children->end(), isReplicator);
 			return 0;
 		}
-	}
-}
 
 // 004a40d0
 
-namespace RBX
-{
-	namespace Network
-	{
 		bool __cdecl Server::serverIsPresent(const Instance* context, bool)
 		{
 			const ServiceProvider* sp = ServiceProvider::findServiceProvider(context);
 			return (sp ? sp->find<Selection>() : 0) != 0;
 		}
-
 	}
 }
 
@@ -186,13 +179,7 @@ namespace RBX
 		{
 			sendPhysicsEnabled = true;
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Network
-	{
 		bool Peer::askAddChild(const Instance* instance) const // 0049ee20
 		{
 			return dynamic_cast<const Replicator*>(instance) != NULL;

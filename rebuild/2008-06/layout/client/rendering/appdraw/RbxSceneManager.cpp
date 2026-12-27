@@ -292,7 +292,6 @@ Entity* RbxSceneManager::createEntity(
 	return static_cast<Entity*>(
 		createMovableObject(entityName, EntityFactory::FACTORY_TYPE_NAME,
 			&params));
-
 }
 
 // OgreSceneManager.cpp:483
@@ -318,13 +317,11 @@ void RbxSceneManager::destroyEntity(Entity *e)
 void RbxSceneManager::destroyEntity(const String& name)
 {
 	destroyMovableObject(name, EntityFactory::FACTORY_TYPE_NAME);
-
 }
 
 // OgreSceneManager.cpp:508
 void RbxSceneManager::destroyAllEntities(void)
 {
-
 	destroyAllMovableObjectsByType(EntityFactory::FACTORY_TYPE_NAME);
 }
 
@@ -346,14 +343,12 @@ ManualObject* RbxSceneManager::getManualObject(const String& name) const
 {
 	return static_cast<ManualObject*>(
 		getMovableObject(name, ManualObjectFactory::FACTORY_TYPE_NAME));
-
 }
 
 // OgreSceneManager.cpp:533
 bool RbxSceneManager::hasManualObject(const String& name) const
 {
 	return hasMovableObject(name, ManualObjectFactory::FACTORY_TYPE_NAME);
-
 }
 
 // OgreSceneManager.cpp:539
@@ -386,7 +381,6 @@ BillboardChain* RbxSceneManager::getBillboardChain(const String& name) const
 {
 	return static_cast<BillboardChain*>(
 		getMovableObject(name, BillboardChainFactory::FACTORY_TYPE_NAME));
-
 }
 
 // OgreSceneManager.cpp:567
@@ -425,7 +419,6 @@ RibbonTrail* RbxSceneManager::getRibbonTrail(const String& name) const
 {
 	return static_cast<RibbonTrail*>(
 		getMovableObject(name, RibbonTrailFactory::FACTORY_TYPE_NAME));
-
 }
 
 // OgreSceneManager.cpp:601
@@ -482,7 +475,6 @@ ParticleSystem* RbxSceneManager::getParticleSystem(const String& name) const
 {
 	return static_cast<ParticleSystem*>(
 		getMovableObject(name, ParticleSystemFactory::FACTORY_TYPE_NAME));
-
 }
 
 // OgreSceneManager.cpp:652
@@ -538,7 +530,6 @@ void RbxSceneManager::clearScene(void)
 	// Clear render queue, empty completely
 	if (mRenderQueue)
 		mRenderQueue->clear(true);
-
 }
 
 // OgreSceneManager.cpp:706
@@ -631,7 +622,6 @@ SceneNode* RbxSceneManager::getSceneNode(const String& name) const
 	}
 
 	return i->second;
-
 }
 
 // OgreSceneManager.cpp:791
@@ -816,7 +806,6 @@ const Pass* RbxSceneManager::_setPass(const Pass* pass, bool evenIfSuppressed,
 					shadowTex = mNullShadowTexture;
 					pTex->setProjectiveTexturing(false);
 					mAutoParamDataSource.setTextureProjector(0, shadowTexIndex);
-
 				}
 				pTex->_setTexturePtr(shadowTex);
 
@@ -928,14 +917,12 @@ void RbxSceneManager::prepareRenderQueue(void)
 		// Global split options
 		updateRenderQueueSplitOptions();
 	}
-
 }
 
 // OgreSceneManager.cpp:1293
 void RbxSceneManager::_setDestinationRenderSystem(RenderSystem* sys)
 {
 	mDestRenderSystem = sys;
-
 }
 
 // OgreSceneManager.cpp:1301
@@ -1040,7 +1027,6 @@ void RbxSceneManager::setSkyPlane(
 			mSkyPlaneNode->detachAllObjects();
 		}
 		mSkyPlaneNode->attachObject(mSkyPlaneEntity);
-
 	}
 	mSkyPlaneEnabled = enable;
 	mSkyPlaneGenParameters.skyPlaneBow = bow;
@@ -1111,7 +1097,6 @@ void RbxSceneManager::setSkyDome(
 			// Attach to node
 			mSkyDomeNode->attachObject(mSkyDomeEntity[i]);
 		} // for each plane
-
 	}
 	mSkyDomeEnabled = enable;
 	mSkyDomeGenParameters.skyDomeCurvature = curvature;
@@ -1190,7 +1175,6 @@ MeshPtr RbxSceneManager::createSkyboxPlane(
 	//planeMesh->_dumpContents(meshName);
 
 	return planeMesh;
-
 }
 
 // OgreSceneManager.cpp:1658
@@ -1203,7 +1187,6 @@ MeshPtr RbxSceneManager::createSkydomePlane(
                                        int xsegments, int ysegments, int ysegments_keep,
                                        const String& groupName)
 {
-
 	Plane plane;
 	String meshName;
 	Vector3 up;
@@ -1265,7 +1248,6 @@ MeshPtr RbxSceneManager::createSkydomePlane(
 	//planeMesh->_dumpContents(meshName);
 
 	return planeMesh;
-
 }
 
 // OgreSceneManager.cpp:1734
@@ -1279,7 +1261,6 @@ void RbxSceneManager::_updateSceneGraph(Camera* cam)
 	// Smarter SceneManager subclasses may choose to update only
 	//   certain scene graph branches
 	mSceneRoot->_update(true, false);
-
 }
 
 // OgreSceneManager.cpp:1748
@@ -1289,7 +1270,6 @@ void RbxSceneManager::_findVisibleObjects(
 	// Tell nodes to find, cascade down all nodes
 	mSceneRoot->_findVisibleObjects(cam, getRenderQueue(), visibleBounds, true,
 		mDisplayNodes, onlyShadowCasters);
-
 }
 
 // OgreSceneManager.cpp:1757
@@ -1348,7 +1328,6 @@ void RbxSceneManager::renderVisibleObjectsCustomSequence(RenderQueueInvocationSe
 				repeatQueue = false;
 			}
 		} while (repeatQueue);
-
 	}
 }
 
@@ -1399,9 +1378,7 @@ void RbxSceneManager::renderVisibleObjectsDefaultSequence(void)
 				repeatQueue = false;
 			}
 		} while (repeatQueue);
-
 	} // for each queue group
-
 }
 
 // OgreSceneManager.cpp:1869
@@ -1459,12 +1436,10 @@ void RbxSceneManager::renderAdditiveStencilShadowedQueueGroupObjects(
 			mDestRenderSystem->setStencilBufferParams();
 			mDestRenderSystem->setStencilCheckEnabled(false);
 			mDestRenderSystem->_setDepthBufferParams();
-
 		}// for each light
 
 		// Now render decal passes, no need to set lights as lighting will be disabled
 		renderObjects(pPriorityGrp->getSolidsDecal(), om, false);
-
 	}// for each priority
 
 	// Iterate again - variable name changed to appease gcc.
@@ -1476,9 +1451,7 @@ void RbxSceneManager::renderAdditiveStencilShadowedQueueGroupObjects(
 		// Do transparents (always descending sort)
 		renderObjects(pPriorityGrp->getTransparents(),
 			QueuedRenderableCollection::OM_SORT_DESCENDING, true);
-
 	}// for each priority
-
 }
 
 // OgreSceneManager.cpp:1949
@@ -1532,7 +1505,6 @@ void RbxSceneManager::renderModulativeStencilShadowedQueueGroupObjects(
 			mDestRenderSystem->setStencilCheckEnabled(false);
 			mDestRenderSystem->_setDepthBufferParams();
 		}
-
 	}// for each light
 
 	// Iterate again - variable name changed to appease gcc.
@@ -1543,7 +1515,6 @@ void RbxSceneManager::renderModulativeStencilShadowedQueueGroupObjects(
 
 		// Do non-shadowable solids
 		renderObjects(pPriorityGrp->getSolidsNoShadowReceive(), om, true);
-
 	}// for each priority
 
 	// Iterate again - variable name changed to appease gcc.
@@ -1555,9 +1526,7 @@ void RbxSceneManager::renderModulativeStencilShadowedQueueGroupObjects(
 		// Do transparents (always descending sort)
 		renderObjects(pPriorityGrp->getTransparents(),
 			QueuedRenderableCollection::OM_SORT_DESCENDING, true);
-
 	}// for each priority
-
 }
 
 // OgreSceneManager.cpp:2029
@@ -1603,7 +1572,6 @@ void RbxSceneManager::renderTextureShadowCasterQueueGroupObjects(
 				pPriorityGrp->getTransparents(),
 				QueuedRenderableCollection::OM_SORT_DESCENDING,
 				false, &nullLightList);
-
 	}// for each priority
 
 	// reset ambient light
@@ -1714,7 +1682,6 @@ void RbxSceneManager::renderModulativeTextureShadowedQueueGroupObjects(
 				// remove all TUs except 0 including spot
 				while(targetPass->getNumTextureUnitStates() > 1)
 	                targetPass->removeTextureUnitState(1);
-
 			}
 			// Set lighting / blending modes
 			targetPass->setSceneBlending(SBF_DEST_COLOUR, SBF_ZERO);
@@ -1728,11 +1695,9 @@ void RbxSceneManager::renderModulativeTextureShadowedQueueGroupObjects(
 			renderTextureShadowReceiverQueueGroupObjects(pGroup, om);
 
 			++si;
-
 		}// for each light
 
 		mIlluminationStage = IRS_NONE;
-
 	}
 
 	// Iterate again - variable name changed to appease gcc.
@@ -1744,9 +1709,7 @@ void RbxSceneManager::renderModulativeTextureShadowedQueueGroupObjects(
 		// Do transparents (always descending)
 		renderObjects(pPriorityGrp->getTransparents(),
 			QueuedRenderableCollection::OM_SORT_DESCENDING, true);
-
 	}// for each priority
-
 }
 
 // OgreSceneManager.cpp:2218
@@ -1824,12 +1787,10 @@ void RbxSceneManager::renderAdditiveTextureShadowedQueueGroupObjects(
 					++si;
 
 					mIlluminationStage = IRS_RENDER_RECEIVER_PASS;
-
 				}
 				else
 				{
 					mIlluminationStage = IRS_NONE;
-
 				}
 
 				// render lighting passes for this light
@@ -1838,16 +1799,13 @@ void RbxSceneManager::renderAdditiveTextureShadowedQueueGroupObjects(
 				else
 					lightList[0] = l;
 				renderObjects(pPriorityGrp->getSolidsDiffuseSpecular(), om, false, &lightList);
-
 			}// for each light
 
 			mIlluminationStage = IRS_NONE;
 
 			// Now render decal passes, no need to set lights as lighting will be disabled
 			renderObjects(pPriorityGrp->getSolidsDecal(), om, false);
-
 		}
-
 	}// for each priority
 
 	// Iterate again - variable name changed to appease gcc.
@@ -1859,9 +1817,7 @@ void RbxSceneManager::renderAdditiveTextureShadowedQueueGroupObjects(
 		// Do transparents (always descending sort)
 		renderObjects(pPriorityGrp->getTransparents(),
 			QueuedRenderableCollection::OM_SORT_DESCENDING, true);
-
 	}// for each priority
-
 }
 
 // OgreSceneManager.cpp:2334
@@ -1886,13 +1842,11 @@ void RbxSceneManager::renderTextureShadowReceiverQueueGroupObjects(
 		renderObjects(pPriorityGrp->getSolidsBasic(), om, false, &nullLightList);
 
 		// Don't render transparents or passes which have shadow receipt disabled
-
 	}// for each priority
 
 	// reset ambient
 	mAutoParamDataSource.setAmbientLightColour(mAmbientLight);
 	mDestRenderSystem->setAmbientLight(mAmbientLight.r, mAmbientLight.g, mAmbientLight.b);
-
 }
 
 // OgreSceneManager.cpp:2364
@@ -1981,7 +1935,6 @@ bool RbxSceneManager::validateRenderableForRendering(const Pass* pass, const Ren
 	}
 
 	return true;
-
 }
 
 // OgreSceneManager.cpp:2449
@@ -2054,7 +2007,6 @@ void RbxSceneManager::_renderQueueGroupObjects(RenderQueueGroup* pGroup,
 		// No shadows, ordinary pass
 		renderBasicQueueGroupObjects(pGroup, om);
 	}
-
 }
 
 // OgreSceneManager.cpp:2545
@@ -2218,7 +2170,6 @@ void RbxSceneManager::destroyAnimation(const String& name)
 	delete i->second;
 
 	mAnimationsList.erase(i);
-
 }
 
 // OgreSceneManager.cpp:3011
@@ -2245,14 +2196,12 @@ AnimationState* RbxSceneManager::createAnimationState(const String& animName)
 
 	// Create new state
 	return mAnimationStates.createAnimationState(animName, 0, anim->getLength());
-
 }
 
 // OgreSceneManager.cpp:3036
 AnimationState* RbxSceneManager::getAnimationState(const String& animName) const
 {
 	return mAnimationStates.getAnimationState(animName);
-
 }
 
 // OgreSceneManager.cpp:3042
@@ -2295,7 +2244,6 @@ void RbxSceneManager::useRenderableViewProjMode(const Renderable* pRend)
 
 		mResetIdentityProj = true;
 	}
-
 }
 
 // OgreSceneManager.cpp:3163
@@ -2314,7 +2262,6 @@ void RbxSceneManager::resetViewProjMode(void)
 		mDestRenderSystem->_setProjectionMatrix(mCameraInProgress->getProjectionMatrixRS());
 		mResetIdentityProj = false;
 	}
-
 }
 
 // OgreSceneManager.cpp:3236
@@ -2336,7 +2283,6 @@ void RbxSceneManager::removeRenderQueueListener(RenderQueueListener* delListener
 			break;
 		}
 	}
-
 }
 
 // OgreSceneManager.cpp:3256
@@ -2358,7 +2304,6 @@ void RbxSceneManager::removeShadowListener(ShadowListener* delListener)
 			break;
 		}
 	}
-
 }
 
 // OgreSceneManager.cpp:3276
@@ -2505,7 +2450,6 @@ void RbxSceneManager::setShadowTechnique(ShadowTechnique technique)
 			texCam->setCustomProjectionMatrix(false);
 		}
 	}
-
 }
 
 // OgreSceneManager.cpp:3413
@@ -2554,7 +2498,6 @@ void RbxSceneManager::updateRenderQueueSplitOptions(void)
 	{
 		getRenderQueue()->setSplitNoShadowPasses(false);
 	}
-
 }
 
 // OgreSceneManager.cpp:3460
@@ -2592,7 +2535,6 @@ void RbxSceneManager::updateRenderQueueGroupSplitOptions(RenderQueueGroup* group
 	{
 		group->setSplitNoShadowPasses(false);
 	}
-
 }
 
 // OgreSceneManager.cpp:3498
@@ -2687,7 +2629,6 @@ void RbxSceneManager::findLightsAffectingFrustum(const Camera* camera)
 					mLightsAffectingFrustum.begin(), mLightsAffectingFrustum.end(),
 					lightsForShadowTextureLess());
 			}
-
 		}
 
 		// Use swap instead of copy operator for efficiently
@@ -2697,7 +2638,6 @@ void RbxSceneManager::findLightsAffectingFrustum(const Camera* camera)
 		// their light list next time
 		_notifyLightsDirty();
 	}
-
 }
 
 // OgreSceneManager.cpp:3619
@@ -2750,9 +2690,7 @@ bool RbxSceneManager::ShadowCasterSceneQueryListener::queryResult(
 					mCasterList->push_back(object);
 					return true;
 				}
-
 			}
-
 		}
 	}
 	return true;
@@ -2813,7 +2751,6 @@ void RbxSceneManager::initShadowVolumeMaterials(void)
 					GpuProgramParameters::ACT_LIGHT_POSITION_OBJECT_SPACE);
 			}
 			matDebug->compile();
-
 		}
 		else
 		{
@@ -2828,7 +2765,6 @@ void RbxSceneManager::initShadowVolumeMaterials(void)
 
 	if (!mShadowStencilPass)
 	{
-
 		MaterialPtr matStencil = MaterialManager::getSingleton().getByName(
 			"Ogre/StencilShadowVolumes");
 		if (matStencil.isNull())
@@ -2842,7 +2778,6 @@ void RbxSceneManager::initShadowVolumeMaterials(void)
 			if (mDestRenderSystem->getCapabilities()->hasCapability(
 				RSC_VERTEX_PROGRAM))
 			{
-
 				// Enable the finite point light extruder for now, just to get some params
 				mShadowStencilPass->setVertexProgram(
 					ShadowVolumeExtrudeProgram::programNames[ShadowVolumeExtrudeProgram::POINT_LIGHT_FINITE]);
@@ -2873,7 +2808,6 @@ void RbxSceneManager::initShadowVolumeMaterials(void)
 
 	if (!mShadowModulativePass)
 	{
-
 		MaterialPtr matModStencil = MaterialManager::getSingleton().getByName(
 			"Ogre/StencilShadowModulationPass");
 		if (matModStencil.isNull())
@@ -3012,14 +2946,12 @@ const Pass* RbxSceneManager::deriveShadowCasterPass(const Pass* pass)
 				// override colour function
 				tex->setColourOperationEx(LBX_SOURCE1, LBS_MANUAL, LBS_CURRENT,
 					isShadowTechniqueAdditive()? ColourValue::Black : mShadowColour);
-
 			}
 			// Remove any extras
 			while (retPass->getNumTextureUnitStates() > origPassTUCount)
 			{
 				retPass->removeTextureUnitState(origPassTUCount);
 			}
-
 		}
 		else
 		{
@@ -3065,11 +2997,8 @@ const Pass* RbxSceneManager::deriveShadowCasterPass(const Pass* pass)
 					{
 						mShadowTextureCustomCasterPass->setVertexProgramParameters(
 							mShadowTextureCustomCasterVPParams);
-
 					}
-
 				}
-
 			}
 			else
 			{
@@ -3083,13 +3012,11 @@ const Pass* RbxSceneManager::deriveShadowCasterPass(const Pass* pass)
 	{
 		return pass;
 	}
-
 }
 
 // OgreSceneManager.cpp:4077
 const Pass* RbxSceneManager::deriveShadowReceiverPass(const Pass* pass)
 {
-
 	if (isShadowTechniqueTextureBased())
 	{
 		Pass* retPass = mShadowTextureCustomReceiverPass ?
@@ -3124,11 +3051,8 @@ const Pass* RbxSceneManager::deriveShadowReceiverPass(const Pass* pass)
 					{
 						mShadowTextureCustomReceiverPass->setVertexProgramParameters(
 							mShadowTextureCustomReceiverVPParams);
-
 					}
-
 				}
-
 			}
 			else
 			{
@@ -3207,7 +3131,6 @@ const Pass* RbxSceneManager::deriveShadowReceiverPass(const Pass* pass)
 				// Copy params
 				retPass->setVertexProgramParameters(
 					pass->getVertexProgramParameters());
-
 			}
 		}
 		else
@@ -3225,18 +3148,14 @@ const Pass* RbxSceneManager::deriveShadowReceiverPass(const Pass* pass)
 					{
 						mShadowTextureCustomReceiverPass->setFragmentProgramParameters(
 							mShadowTextureCustomReceiverFPParams);
-
 					}
-
 				}
-
 			}
 			else
 			{
 				// Standard shadow receiver pass, reset to no fp
 				retPass->setFragmentProgram(StringUtil::BLANK);
 			}
-
 		}
 
 		// Remove any extra texture units
@@ -3253,7 +3172,6 @@ const Pass* RbxSceneManager::deriveShadowReceiverPass(const Pass* pass)
 	{
 		return pass;
 	}
-
 }
 
 // OgreSceneManager.cpp:4247
@@ -3342,7 +3260,6 @@ void RbxSceneManager::renderShadowVolumesToStencil(const Light* light, const Cam
 		}
 
 		mDestRenderSystem->bindGpuProgram(mShadowStencilPass->getVertexProgram()->_getBindingDelegate());
-
 	}
 	else
 	{
@@ -3433,7 +3350,6 @@ void RbxSceneManager::renderShadowVolumesToStencil(const Light* light, const Cam
 			{
 				flags |= SRF_INCLUDE_DARK_CAP;
 			}
-
 		}
 
 		// Get shadow renderables
@@ -3486,7 +3402,6 @@ void RbxSceneManager::renderShadowVolumesToStencil(const Light* light, const Cam
 		// disable scissor test
 		mDestRenderSystem->setScissorTest(false);
 	}
-
 }
 
 // OgreSceneManager.cpp:4480
@@ -3496,7 +3411,6 @@ void RbxSceneManager::renderShadowVolumeObjects(ShadowCaster::ShadowRenderableLi
                                              unsigned long flags,
                                              bool secondpass, bool zfail, bool twosided)
 {
-	// ----- SHADOW VOLUME LOOP -----
 	// Render all shadow renderables with same stencil operations
 	while (iShadowRenderables.hasMoreElements())
 	{
@@ -3685,7 +3599,6 @@ void RbxSceneManager::setShadowTextureConfig(size_t shadowIndex, unsigned short 
 	conf.format = format;
 
 	setShadowTextureConfig(shadowIndex, conf);
-
 }
 
 // OgreSceneManager.cpp:4673
@@ -3717,7 +3630,6 @@ void RbxSceneManager::setShadowTextureSize(unsigned short size)
 			mShadowTextureConfigDirty = true;
 		}
 	}
-
 }
 
 // OgreSceneManager.cpp:4709
@@ -3775,7 +3687,6 @@ const TexturePtr& RbxSceneManager::getShadowTexture(size_t shadowIndex)
 	ensureShadowTexturesCreated();
 
 	return mShadowTextures[shadowIndex];
-
 }
 
 // OgreSceneManager.cpp:4763
@@ -3812,7 +3723,6 @@ void RbxSceneManager::setShadowTextureCasterMaterial(const String& name)
 				mShadowTextureCustomCasterPass->getVertexProgramName();
 			mShadowTextureCustomCasterVPParams =
 				mShadowTextureCustomCasterPass->getVertexProgramParameters();
-
 		}
 	}
 }
@@ -3843,12 +3753,10 @@ void RbxSceneManager::setShadowTextureReceiverMaterial(const String& name)
 				mShadowTextureCustomReceiverPass->getVertexProgramName();
 			mShadowTextureCustomReceiverVPParams =
 				mShadowTextureCustomReceiverPass->getVertexProgramParameters();
-
 		}
 		else
 		{
 			mShadowTextureCustomReceiverVertexProgram = StringUtil::BLANK;
-
 		}
 		if (mShadowTextureCustomReceiverPass->hasFragmentProgram())
 		{
@@ -3857,12 +3765,10 @@ void RbxSceneManager::setShadowTextureReceiverMaterial(const String& name)
 				mShadowTextureCustomReceiverPass->getFragmentProgramName();
 			mShadowTextureCustomReceiverFPParams =
 				mShadowTextureCustomReceiverPass->getFragmentProgramParameters();
-
 		}
 		else
 		{
 			mShadowTextureCustomReceiverFragmentProgram = StringUtil::BLANK;
-
 		}
 	}
 }
@@ -3871,7 +3777,6 @@ void RbxSceneManager::setShadowTextureReceiverMaterial(const String& name)
 void RbxSceneManager::setShadowCameraSetup(const ShadowCameraSetupPtr& shadowSetup)
 {
 	mDefaultShadowCameraSetup = shadowSetup;
-
 }
 
 // OgreSceneManager.cpp:4853
@@ -3948,7 +3853,6 @@ void RbxSceneManager::ensureShadowTexturesCreated()
 				texUnit->setTextureAddressingMode(TextureUnitState::TAM_BORDER);
 				texUnit->setTextureBorderColour(ColourValue::White);
 				mat->touch();
-
 			}
 
 			// insert dummy camera-light combination
@@ -3965,17 +3869,14 @@ void RbxSceneManager::ensureShadowTexturesCreated()
 					ShadowTextureManager::getSingleton().getNullShadowTexture(
 						mShadowTextureConfigList[0].format);
 			}
-
 		}
 		mShadowTextureConfigDirty = false;
 	}
-
 }
 
 // OgreSceneManager.cpp:4951
 void RbxSceneManager::destroyShadowTextures(void)
 {
-
 	ShadowTextureList::iterator i, iend;
 	ShadowTextureCameraList::iterator ci;
 	iend = mShadowTextures.end();
@@ -4004,7 +3905,6 @@ void RbxSceneManager::destroyShadowTextures(void)
 	ShadowTextureManager::getSingleton().clearUnused();
 
 	mShadowTextureConfigDirty = true;
-
 }
 
 // OgreSceneManager.cpp:4985
@@ -4098,7 +3998,6 @@ void RbxSceneManager::prepareShadowTextures(Camera* cam, Viewport* vp)
 		std::min(mLightsAffectingFrustum.size(), mShadowTextures.size()));
 
 	ShadowTextureManager::getSingleton().clearUnused();
-
 }
 
 // OgreSceneManager.cpp:5078
@@ -4152,7 +4051,6 @@ void RbxSceneManager::destroyStaticGeometry(const String& name)
 		delete i->second;
 		mStaticGeometryList.erase(i);
 	}
-
 }
 
 // OgreSceneManager.cpp:5126
@@ -4212,7 +4110,6 @@ void RbxSceneManager::destroyInstancedGeometry(const String& name)
 		delete i->second;
 		mInstancedGeometryList.erase(i);
 	}
-
 }
 
 // OgreSceneManager.cpp:5179
@@ -4272,7 +4169,6 @@ RbxSceneManager::createRayQuery(const Ray& ray, unsigned long mask)
 IntersectionSceneQuery*
 RbxSceneManager::createIntersectionQuery(unsigned long mask)
 {
-
 	DefaultIntersectionSceneQuery* q = new DefaultIntersectionSceneQuery(this);
 	q->setQueryMask(mask);
 	return q;
@@ -4353,7 +4249,6 @@ MovableObject* RbxSceneManager::createMovableObject(const String& name,
 		objectMap->map[name] = newObj;
 		return newObj;
 	}
-
 }
 
 // OgreSceneManager.cpp:5309
@@ -4428,7 +4323,6 @@ void RbxSceneManager::destroyAllMovableObjects(void)
 		}
 		coll->map.clear();
 	}
-
 }
 
 // OgreSceneManager.cpp:5381
@@ -4448,7 +4342,6 @@ MovableObject* RbxSceneManager::getMovableObject(const String& name, const Strin
 		}
 		return mi->second;
 	}
-
 }
 
 // OgreSceneManager.cpp:5399
@@ -4506,7 +4399,6 @@ void RbxSceneManager::extractMovableObject(const String& name, const String& typ
 			objectMap->map.erase(mi);
 		}
 	}
-
 }
 
 // OgreSceneManager.cpp:5453
@@ -4533,7 +4425,6 @@ void RbxSceneManager::_injectRenderWithPass(Pass *pass, Renderable *rend, bool s
 	const Pass *usedPass = _setPass(pass, false, shadowDerivation);
 	renderSingleObject(rend, usedPass, false);
 }
-// ---- fork bodies (differ from the Ogre 1.4.5 SceneManager bodies) ----
 
 bool findingShadowCasters = false;
 
@@ -5050,7 +4941,6 @@ void RbxSceneManager::renderSingleObject(const Renderable* rend, const Pass* pas
 				{
 					lightsLeft = static_cast<int>(pass->getMaxSimultaneousLights());
 				}
-
 			}
 
 			else lightsLeft = 1;
@@ -5104,9 +4994,7 @@ void RbxSceneManager::renderSingleObject(const Renderable* rend, const Pass* pas
 								// autoparams will be set later
 								mDestRenderSystem->_setTextureUnitSettings(tuindex, *tu);
 							}
-
 						}
-
 					}
 					// Did we run out of lights before slots? e.g. 5 lights, 2 per iteration
 					if (destit != localLightList.end())
@@ -5214,7 +5102,6 @@ void RbxSceneManager::renderSingleObject(const Renderable* rend, const Pass* pas
 				mDestRenderSystem->_render(ro);
 			} // manual lights
 		}
-
 	}
 	else // mSuppressRenderStateChanges
 	{
@@ -5225,9 +5112,7 @@ void RbxSceneManager::renderSingleObject(const Renderable* rend, const Pass* pas
 
 	// Reset view / projection changes if any
 	resetViewProjMode();
-
 }
-
 }
 
 // Explicit instantiations: they give this file the same symbols as the original object,
@@ -5406,7 +5291,6 @@ void RbxSceneManager::setSkyBox(bool enable,const String& materialName,Real dist
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern "C" void Function_006A067A(void*);
 
 struct SceneMgrQueuedRenderableVisitor

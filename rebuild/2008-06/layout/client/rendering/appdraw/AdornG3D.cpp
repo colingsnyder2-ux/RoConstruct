@@ -268,7 +268,6 @@ namespace RBX
 template class G3D::ReferenceCountedPointer<G3D::GFont>;
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 // INFERRED: global std::string at 0x97da68 literal fixed from the exe initializer; storage defined elsewhere
 extern std::string g_0097dad4;

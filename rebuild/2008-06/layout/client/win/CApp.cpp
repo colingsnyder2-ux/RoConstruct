@@ -31,7 +31,6 @@ STDMETHODIMP CApp::get_ID(BSTR* pVal)
 	return id.CopyTo(pVal);
 }
 
-// ---- merged from CApp_RobloxAuthenticate.cpp ----
 // INFERRED: free function at 0x00429360, cdecl, defined elsewhere.
 long reportWorkspaceSiteError(const _GUID& guid, const std::exception& e);
 
@@ -222,7 +221,6 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 	}
 }
 
-// ---- merged from CAppGuids.cpp ----
 extern const IID IID_IApp = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x64, 0xb0, 0x82, 0x6a, 0x00, 0x2e}};
 extern const CLSID CLSID_App = {0xeec6b245, 0x01be, 0x4a51, {0x92, 0xba, 0x2a, 0xfd, 0xaf, 0x97, 0x58, 0x1b}};
 
@@ -331,7 +329,6 @@ HRESULT __stdcall IObjectSafetyRobloxImpl<CApp, 1>::SetInterfaceSafetyOptions(RE
 
 template HRESULT IObjectSafetyRobloxImpl<CApp, 1>::getSiteUrl(ATL::CComBSTR&, DWORD&);
 
-// ---- merged from App.cpp ----
 STDMETHODIMP CApp::get_Version(BSTR* value)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());

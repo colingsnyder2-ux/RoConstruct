@@ -222,7 +222,6 @@ template class std::vector<unsigned short, std::allocator<unsigned short> >;
 
 namespace RBX
 {
-
 	class Texture : public Instance
 	{
 	};
@@ -530,12 +529,8 @@ namespace RBX
 	}
 }
 
-
-// ---- merged from ViewG3DFunctorManager.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <boost/bind.hpp>
 #include <boost/shared_ptr.hpp>
-
 
 struct fn_004db760_Buffer
 {

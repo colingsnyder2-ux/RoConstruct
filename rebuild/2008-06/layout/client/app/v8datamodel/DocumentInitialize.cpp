@@ -112,12 +112,10 @@ namespace RBX
 		Camera* camera = workspace->getCamera();
 		return camera->canZoom(-1);
 	}
-}
 
 // ClipboardObject is an empty nonvirtual native base: RTTI offset is exactly
 //40(Cut)/36(Copy), without increasing those allocation sizes; Paste base12.
-namespace RBX
-{
+
 	template<>
 	boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
 

@@ -1,7 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
-// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
-// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
 #include "RenderLib/TextureProxy2008.h"
@@ -366,13 +364,6 @@ namespace PlayerNativeMaterial
 	}
 }
 
-
-// ---- merged from TextureProxyRender.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// [dedup] #include "RenderLib/TextureProxy2008.h"
-// [dedup] #include "v8datamodel/BrickColor.h"
-// [dedup] #include <leaves2008/StandardOut2008.h>
-
 // INFERRED: names of the three unit-local helpers below are descriptive (no symbols); bodies from 007b80f0 /
 
 static bool isCacheValid(const std::string& cached, const std::string& source)
@@ -653,12 +644,9 @@ namespace RBX
 			return texture;
 		}
 	}
-}
 
 // Absorbs Fn_007b8610.cpp (twin unit, removed).
 
-namespace RBX
-{
 	namespace RenderNew
 	{
 		G3D::Vector2 TextureProxy::getSize()
@@ -711,25 +699,15 @@ namespace RBX
 	}
 }
 
-// ---- merged from TextureProxyResolve.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
-// [dedup] #include "OgreRbx/VisualEngine2008.h"
-// [dedup] #include <OgreTextureManager.h>
-// [dedup] #include <OgreBitwise.h>
-// [dedup] #include <OgreLogManager.h>
-// [dedup] #include <OgreStringConverter.h>
-// [dedup] #include <OgreException.h>
 // INFERRED: helper names/signatures from resolve analog; require original reference proof.
 #define NDEBUG 1
 
-// [dedup] halve1Dimage_ubyte
 namespace RBX
 {
 	namespace RenderNew
 	{
-		extern bool shadeGroupCreated;
 		// 0097f3b4 (initialized to "shadetex" at 007f9f80 in RobloxOrig.exe)
 		Ogre::String shadeResourceGroup("shadetex");
 		bool loadTexture(const std::string&, Ogre::Image&);

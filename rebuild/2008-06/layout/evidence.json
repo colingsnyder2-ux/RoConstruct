@@ -1132,7 +1132,7 @@
    "rebuild/2008-06/native-classes/analog_004afc70.cpp"
   ],
   "build": {
-   "flags": ""
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/rendering/g3d/ijg/jcapimin.c": {
@@ -4542,7 +4542,7 @@
    "rebuild/2008-06/native-classes/Inferred_00657c40.cpp"
   ],
   "build": {
-   "flags": ""
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/tool/GroupDragTool.cpp": {
@@ -12850,7 +12850,9 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/DocumentInitialize.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_DocumentInitialize.cpp",
-  "build": {}
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
  },
  "rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/XTPControlButtonDtor.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_007457e0.cpp",
@@ -15134,38 +15136,6 @@
   "sources": [
    "rebuild/2008-06/native-classes/CScriptEditor.cpp",
    "rebuild/2008-06/gated-sources/layout_n258_client_win_Scriptdoc.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/win/CRobloxWndInitRbxGfxRenderer.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/wnd"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// STOPGAP, NOT byte-exact (owner donor-stopgap lane; never census-exact): 0045cbf0 CRobloxWnd::initRbxGfxRenderer (INFERRED name) as a member",
-     "// form of the AutoRecover_0045cbf0 draft (callee fn_ stand-ins resolve by address). Behaviour from the draft, unverified against the exe bytes."
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// 0067a7e0 is the native Ogre::VisualEngine::initialize(int api, HWND, int width, int height, int aa, std::string logFile)",
-     "// (thiscall ret 0x30); this fastcall declaration has the same stack layout and is aliased to it in the donor-free link."
-    ]
-   },
-   {
-    "line": 128,
-    "text": [
-     "// 00427b60 returns MainLogManager 0096d0fc; 00428050 is MainLogManager::MakeLogFileName (log_<id>gfx.txt)"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/CRobloxWndInitRbxGfxRenderer.cpp",
-   "rebuild/2008-06/native-classes/CRobloxWndRenderMembers.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/InsertObjectAction.cpp": {
@@ -19670,7 +19640,9 @@
  },
  "rebuild/2008-06/layout/client/app/v8tree/InstanceContainsSetParent.cpp": {
   "source": "rebuild/2008-06/native-classes/SetParentFix2008.cpp",
-  "build": {},
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
   "notes": [
    {
     "line": 1,
@@ -19706,7 +19678,9 @@
  },
  "rebuild/2008-06/layout/client/app/v8world/JointStageOnPrimitiveAdded.cpp": {
   "source": "rebuild/2008-06/native-classes/JointStageFix2008.cpp",
-  "build": {},
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
   "notes": [
    {
     "line": 1,
@@ -20298,27 +20272,6 @@
      "// from server: 100% by king_originala",
      "// roc-cl: 21022",
      "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CRobloxWndSetDataModelSetDocument.cpp": {
-  "source": "rebuild/2008-06/native-classes/CRobloxWndFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
-     "// CRobloxWndFix2008: server-exact CRobloxWnd::setDataModel (src/2008-06/0045f7b0.cpp, 100% masked,",
-     "// stored as setDocument). Body stripped from CRobloxWndSetDataModel.cpp (live + layout snapshot);",
-     "// stand-in callees bridged to canonical equivalents by target call-site identity.",
-     "// from server: 100% by EspClaude",
-     "// roc-lang: cpp",
-     "// roc-cl: 21022",
-     "// roc-flags: /O2 /GS- /EHsc /MD"
     ]
    }
   ]
@@ -21217,7 +21170,7 @@
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeer.cpp": {
   "build": {
-   "flags": null
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "sources": [
    "rebuild/2008-06/native-classes/RakPeerLifecycle2008.cpp",
@@ -21708,5 +21661,10 @@
     ]
    }
   ]
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/IEquipable.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
  }
 }

@@ -827,7 +827,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {
@@ -901,7 +900,6 @@ namespace RBX
 
 			queue.push_back(chunk);
 		}
-
 	}
 }
 #pragma float_control(pop)

@@ -494,10 +494,7 @@ template class CArray<int, int>;
 template class RBX::Listener<RBX::Instance, RBX::AncestorChanged>;
 template class RBX::Listener<RBX::RunService, enum RBX::RunState>;
 
-namespace RBX
-{
-	// INFERRED: original copies PropertyChanged inline (see Fn_004649f0.cpp); RBXASSERT in ConstProperty(desc, inst) is empty in release flags.
-}
+// INFERRED: original copies PropertyChanged inline (see Fn_004649f0.cpp); RBXASSERT in ConstProperty(desc, inst) is empty in release flags.
 
 void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged event) throw()
 {
@@ -507,9 +504,6 @@ void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged ev
 		RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged>::marshal(source, event);
 }
 
-
-// ---- merged from Scriptdoc.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // Inactive 2008-06 recovery: the MarshaledListener<..>::EventData rows CScriptEditor.cpp instantiates
 // (application range 00460000..0046c000, between ~CScriptEditor's MarshaledListener members 00464970..00464a40
 // and its ctor 00465010).
@@ -534,9 +528,6 @@ void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged ev
 #include "util/MarshaledListener.h"
 #include "v8tree/PropertyChanged.h"
 #include "util/RunStateOwner.h"
-// [dedup] #include "CScriptDoc.h"
-// [dedup] #include "util/NativeContentProvider.h"
-
 
 // RunService / RunState: ctor 00464b60, dtor 00464ce0, ??_G 00464e00, execute 00464d70 (+ catch 00464dbe).
 

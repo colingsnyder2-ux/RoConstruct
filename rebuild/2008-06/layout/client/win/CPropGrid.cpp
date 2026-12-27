@@ -185,7 +185,6 @@ template class std::_Vector_iterator<CPropGrid::Item*, std::allocator<CPropGrid:
 template class std::vector<CPropGrid::Item*, std::allocator<CPropGrid::Item*> >;
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 IMPLEMENT_DYNAMIC(CSelectionPropGrid, CPropGrid)
 
@@ -240,7 +239,6 @@ template class std::vector<RBX::Listener<RBX::Selection, RBX::SelectionChanged>*
 #pragma float_control(pop)
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace
 {

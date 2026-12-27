@@ -226,7 +226,6 @@ namespace RBX
 		{
 			return new Running(humanoid);
 		}
-
 	}
 }
 
@@ -254,7 +253,6 @@ namespace RBX
 				return true;
 			return false;
 		}
-
 	}
 }
 
@@ -500,6 +498,5 @@ namespace RBX
 			}
 			return false;
 		}
-
 	}
 }

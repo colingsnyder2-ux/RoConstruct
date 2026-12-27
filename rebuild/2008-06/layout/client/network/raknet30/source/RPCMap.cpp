@@ -87,7 +87,6 @@ void RPCMap::AddIdentifierWithFunction(const char *uniqueIdentifier, void *funct
 	}
 
 	rpcSet.Insert(node); // No empty spots available so just add to the end of the list
-
 }
 void RPCMap::AddIdentifierAtIndex(const char *uniqueIdentifier, RPCIndex insertionIndex)
 {

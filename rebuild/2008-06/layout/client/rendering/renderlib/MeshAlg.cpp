@@ -69,6 +69,5 @@ namespace RBX
 				shadowSurface.faceNormalArray[f] = (vertex[1] - vertex[0]).cross(vertex[2] - vertex[0]).direction();
 			}
 		}
-
 	}
 }

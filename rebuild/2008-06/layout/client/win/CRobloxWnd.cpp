@@ -2,7 +2,9 @@
 #include "CRobloxView.h"
 #include <atlsync.h>
 #include "CRenderSettings.h"
+#define RBX_PROFILING_MARK_NOINLINE // Mark 005c3f80 / ~Mark 005c42d0 are called out of line here
 #include "util/Profiling.h"
+#include "ViewNew/RenderBaseMesh.h"
 #include "util/DxUserInput.h"
 #include "RenderLib/ViewBase2008.h"
 #include "RbxGraphics/Adorn2008.h"
@@ -12,6 +14,15 @@
 #include "v8datamodel/DataModel.h"
 #include "RenderLib/ViewNew2008.h"
 #include "RbxGraphics/AdornRbxGfx2008.h"
+#include "LogManager.h"
+#include "CWorkspace.h"
+#include "util/standardout.h"
+#include "v8datamodel/DebugSettings.h"
+#include "v8datamodel/GameSettings.h"
+#include "v8datamodel/UserController.h"
+#include "RenderStatsItem2008/RenderStatsItem2008.h"
+#include <OgreAnimation.h>
+#include <OgreSceneManager.h>
 #include <shlobj.h>
 #include <string>
 
@@ -279,43 +290,23 @@ void CRobloxWnd::draw(int arg)
 	}
 }
 
-// INFERRED: minimal member-call shims for callees whose real classes are not recovered; each is a plain thiscall at the address given.
-struct RbxGWindowOps
+extern RBX::Reflection::BoundProp<bool, 1> prop_delaySwapBuffer;
+
+namespace RBX
 {
-	void makeCurrent();
-}; // 0045ad50
+	namespace RenderBase
+	{
+		extern bool g3dVarDirty; // 009738a1
 
-struct RbxRenderDeviceOps
-{
-	void beginFrame();
-	void endFrame();
-}; // 0047ce40 / 0047cea0
+		inline void Mesh::flushVAR()
+		{
+			makeVAR();
+			g3dVarDirty = true;
+		}
+	}
+}
 
-struct RbxDataModelOps
-{
-	bool unknown575820();
-}; // 00575820
-
-struct ProfilerMark
-{                  // 005c3f80 ctor, 005c42d0 dtor (24-byte stack object)
-	char data[24]; // INFERRED: 24 bytes from the frame layout (rc RECT overlays it in the other branch)
-	ProfilerMark(void* profiler, bool enable);
-	~ProfilerMark();
-};
-
-void fn_00548cb0(); // RenderBaseMesh::makeVAR
-
-// INFERRED: unknown global object with a vtable; slot 2 takes one pointer and returns bool.
-struct UnkIface
-{
-	virtual void slot0();
-	virtual void slot1();
-	virtual char slot2(void* arg);
-};
-
-extern UnkIface* g_0096d510;
-extern char g_009738a1;
-
+// 0045e910
 bool CRobloxWnd::tryPaint()
 {
 	bool drawn = false;
@@ -323,7 +314,7 @@ bool CRobloxWnd::tryPaint()
 
 	if (adorn && dc.m_hDC && dataModelPtr.get() && !::IsRectEmpty(&dc.m_ps.rcPaint))
 	{
-		reinterpret_cast<RbxGWindowOps*>(adorn)->makeCurrent();
+		adorn->makeCurrent();
 		if (renderDevice.get() == 0)
 		{
 			RECT rc;
@@ -332,27 +323,14 @@ bool CRobloxWnd::tryPaint()
 		}
 		else
 		{
-			void* prof = source_98.get();
-			ProfilerMark mark(prof, true);
+			RBX::Profiling::Mark mark(*source_98, true);
 			swapBuffers();
-			reinterpret_cast<RbxRenderDeviceOps*>(renderDevice.get())->beginFrame();
+			renderDevice->beginFrame();
 			draw(1);
 			drawn = true;
-			reinterpret_cast<RbxRenderDeviceOps*>(renderDevice.get())->endFrame();
+			renderDevice->endFrame();
 			f8a = true;
-			if (f8b == 0)
-			{
-				char* s = (char*)&CRenderSettings::singleton();
-				void* arg = s ? s + 0x14 : 0;
-				// INFERRED: guard g_0096d510 (OneBuildDataZero=0) against WM_PAINT 0xC000041D null deref
-				if (!g_0096d510 || !g_0096d510->slot2(arg) ||
-				    !reinterpret_cast<RbxDataModelOps*>(dataModelPtr.get())->unknown575820())
-				{
-					swapBuffers();
-					f8b = false;
-				}
-			}
-			else
+			if (f8b || !prop_delaySwapBuffer.getValue(&CRenderSettings::singleton()) || !dataModelPtr->isRunState())
 			{
 				swapBuffers();
 				f8b = false;
@@ -360,8 +338,7 @@ bool CRobloxWnd::tryPaint()
 			if (flag_80)
 			{
 				flag_80 = false;
-				fn_00548cb0();
-				g_009738a1 = 1;
+				RBX::RenderBase::Mesh::flushVAR();
 			}
 		}
 	}
@@ -732,70 +709,6 @@ extern "C" void __fastcall fn_0045bf80(CRobloxWnd* self, int unusedEdx)
 	fn_006a0c68(self);
 }
 
-// INFERRED: CRobloxWnd layout not available; fields accessed by raw offset.
-extern "C" int __fastcall fn_00575820(void* self, int unusedEdx);
-extern "C" void __fastcall fn_0045ad50(void* self, int unusedEdx);                         // GWindow::makeCurrent
-extern "C" void __fastcall fn_0045beb0(void* self, int unusedEdx);                         // CRobloxWnd::swapBuffers
-extern "C" void __fastcall fn_0045e6c0(void* self, int unusedEdx, void* arg);              // CRobloxWnd::draw
-extern "C" void __fastcall fn_005c3f80(void* mark, int unusedEdx, void* profiler, bool b); // Profiling::Mark ctor
-extern "C" void __fastcall fn_005c42d0(void* mark, int unusedEdx);                         // Profiling::Mark dtor
-
-// INFERRED: unknown global object with a vtable; slot 2 takes one pointer and returns bool.
-
-extern "C" UnkIface* g_0096d510;
-extern "C" char g_009738a1;
-
-extern "C" bool __fastcall fn_0045e910(char* self, int unusedEdx)
-{
-	bool drawn = false;
-	char mark[16];
-	CPaintDC dc((CWnd*)self);
-
-	if (*(void**)(self + 0xa4) && dc.m_hDC && *(void**)(self + 0x70) && !::IsRectEmpty(&dc.m_ps.rcPaint))
-	{
-		fn_0045ad50(*(void**)(self + 0xa4), 0);
-		if (*(void**)(self + 0xac) == 0)
-		{
-			RECT rc;
-			::GetClientRect(*(HWND*)(self + 0x20), &rc);
-			::DrawTextA(dc.m_hDC, "Roblox can't run with your graphics driver", -1, &rc, 0x8000);
-		}
-		else
-		{
-			fn_005c3f80(mark, 0, *(void**)(self + 0x98), true);
-			fn_0045beb0(self, 0);
-			(*(G3D::RenderDevice**)(self + 0xac))->beginFrame();
-			fn_0045e6c0(self, 0, (void*)1);
-			drawn = true;
-			(*(G3D::RenderDevice**)(self + 0xac))->endFrame();
-			self[0x8a] = 1;
-			if (self[0x8b] == 0)
-			{
-				char* s = (char*)&CRenderSettings::singleton();
-				void* arg = s ? s + 0x14 : 0;
-				if (!g_0096d510->slot2(arg) || !fn_00575820(*(void**)(self + 0x70), 0))
-				{
-					fn_0045beb0(self, 0);
-					self[0x8b] = 0;
-				}
-			}
-			else
-			{
-				fn_0045beb0(self, 0);
-				self[0x8b] = 0;
-			}
-			if (self[0x80])
-			{
-				self[0x80] = 0;
-				fn_00548cb0();
-				g_009738a1 = 1;
-			}
-			fn_005c42d0(mark, 0);
-		}
-	}
-	return drawn;
-}
-
 // INFERRED: AFX_MODULE_STATE is private to MFC sources, so it is forward-declared
 // here and accessed by raw offsets to match the disassembly.
 class AFX_MODULE_STATE;
@@ -909,7 +822,6 @@ std::string getFolderPath(int csidl)
 	return result;
 }
 
-#include "RenderStatsItem2008/RenderStatsItem2008.h"
 #include <GLG3D/Texture.h>
 #include <GLG3D/VARArea.h>
 #include <GLG3D/DXCaps.h>
@@ -985,3 +897,234 @@ template class boost::_bi::value<int const*>;
 template class boost::function0<G3D::Stopwatch, std::allocator<boost::function_base> >;
 template class boost::function0<int, std::allocator<boost::function_base> >;
 template class boost::shared_ptr<RBX::Stats::TypedStatsItem<G3D::Stopwatch> >;
+
+extern int nativeShadowMode; // 00962f68
+
+extern "C" void fn_004d71a0(bool value);
+
+// 0045cbf0
+void CRobloxWnd::initRbxGfxRenderer(int width, int height)
+{
+	G3D::GWindow::Settings settings;
+	settings.width = width;
+	settings.height = height;
+	settings.stencilBits = 8;
+	settings.rgbBits = 8;
+	settings.depthBits = 24;
+	settings.alphaBits = f88 ? 8 : 0;
+	settings.fsaaSamples = CRenderSettings::aaSamples;
+
+	CClientDC dc(this);
+	RECT rect;
+	::GetClientRect(m_hWnd, &rect);
+
+	int videoMemory = Ogre::getVideoMemory();
+	visualEngine = new Ogre::VisualEngine();
+	std::string gfxcard = RBX::DebugSettings::singleton().gfxcard();
+
+	{
+		// INFERRED: local names; video memory limits of the three shadow levels per card vendor
+		CRenderSettings::ShadowMode shadowMode = CRenderSettings::singleton().shadowMode;
+		bool shadows = false;
+		int limits[3] = {100000000, 200000000, 400000000};
+		int limitsATI[3] = {200000000, 400000000, 800000000};
+		int limitsIntel[3] = {200000000, 800000000, 1600000000};
+		int* limit = limits;
+		if (Ogre::StringUtil::match(gfxcard, "*XPRESS*", false) || Ogre::StringUtil::match(gfxcard, "*Radeon*", false) ||
+		    Ogre::StringUtil::match(gfxcard, "*ALL-IN-WONDER*", false))
+			limit = limitsATI;
+		else if (Ogre::StringUtil::match(gfxcard, "*Intel*", false))
+			limit = limitsIntel;
+		if (shadowMode == CRenderSettings::ShadowModeAuto)
+		{
+			if (videoMemory >= limit[0] && videoMemory < limit[1])
+			{
+				shadows = true;
+				nativeShadowMode = 0;
+			}
+			else if (videoMemory >= limit[1] && videoMemory < limit[2])
+			{
+				shadows = true;
+				nativeShadowMode = 1;
+			}
+			else if (videoMemory > limit[2])
+			{
+				shadows = true;
+				nativeShadowMode = 2;
+			}
+		}
+		else
+			shadows = shadowMode != CRenderSettings::ShadowModeOff;
+		if (shadows != RBX::shadowsEnabled)
+			RBX::shadowsEnabled = shadows;
+		if (RBX::shadowsEnabled)
+			visualEngine->largeVertexBufferSetting = 0;
+	}
+
+	try
+	{
+		int antialiasing;
+		switch (CRenderSettings::singleton().antialiasingMode)
+		{
+		case CRenderSettings::AntialiasingAuto:
+			antialiasing = videoMemory >= 200000000 ? 0 : 2;
+			if (Ogre::StringUtil::match(gfxcard, "*Radeon*", false) ||
+			    Ogre::StringUtil::match(gfxcard, "*ALL-IN-WONDER*", false) ||
+			    Ogre::StringUtil::match(gfxcard, "*Intel*", false))
+				antialiasing = 2;
+			break;
+		case CRenderSettings::AntialiasingOn:
+			antialiasing = 0;
+			break;
+		default:
+			RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "Unknown antialiasing mode");
+		case CRenderSettings::AntialiasingOff:
+			antialiasing = 2;
+			break;
+		}
+		visualEngine->initialize(mode_5c != CRenderSettings::Direct3D9, m_hWnd, rect.right - rect.left, rect.bottom - rect.top,
+		    antialiasing, MainLogManager::getMainLogManger()->MakeLogFileName("gfx"));
+	}
+	catch (std::exception& e)
+	{
+		if (retries_60 == 0 && CRenderSettings::singleton().getLatchedGraphicsMode() == CRenderSettings::AutoGraphicsMode)
+		{
+			++retries_60;
+			RBX::StandardOut::singleton()->print(
+			    RBX::MESSAGE_WARNING, "Direct3D error: \"%s\". Trying OpenGL stable.", e.what());
+			mode_5c = CRenderSettings::Direct3D11;
+			createRenderer(width, height);
+			return;
+		}
+		fn_0045b0d0();
+		throw std::runtime_error("Graphics failed to initialize");
+	}
+
+	nativeShadowThrottle = CRenderSettings::singleton().frameRateManagerMode != CRenderSettings::FrameRateManagerOff;
+
+	bool bevels;
+	switch (CRenderSettings::singleton().bevelMode)
+	{
+	case CRenderSettings::BevelModeAuto:
+		bevels = videoMemory >= 100000000 && !visualEngine->softwareVertexProcessing;
+		break;
+	case CRenderSettings::BevelModeOn:
+		bevels = true;
+		break;
+	default:
+		bevels = false;
+		break;
+	}
+	fn_004d71a0(bevels);
+
+	Ogre::Animation::setDefaultInterpolationMode(Ogre::Animation::IM_LINEAR);
+	Ogre::Animation::setDefaultRotationInterpolationMode(Ogre::Animation::RIM_LINEAR);
+	visualEngine->sceneManager->setAmbientLight(Ogre::ColourValue(0.5f, 0.5f, 0.5f, 1.0f));
+	visualEngine->camera->setPosition(0, 50, 200);
+	visualEngine->camera->lookAt(0, 50, 0);
+}
+
+// 0045aeb0
+LRESULT CRobloxWnd::OnMessage4bb(WPARAM, LPARAM)
+{
+	SetFocus();
+	return 0;
+}
+
+// 0045fd80
+void CRobloxWnd::OnDestroy()
+{
+	swapBuffers();
+	setDataModel(0);
+	releaseRenderer();
+	CWnd::OnDestroy();
+}
+
+// 0045bc80
+void CRobloxWnd::render(bool render2d)
+{
+	renderDevice->pushState();
+	try
+	{
+		RBX::DataModel::Lock lock(dataModelPtr);
+		slot_b0->render(renderDevice.get());
+		StopwatchScope scope(slot_b0->getRenderStats().render2D);
+		dataModelPtr->renderPass3dAdorn(slot_b4.get());
+		if (render2d)
+		{
+			renderDevice->push2D();
+			dataModelPtr->renderPass2d(slot_b4.get(), this);
+			renderDevice->pop2D();
+		}
+	}
+	catch (std::exception& e)
+	{
+		RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, e);
+	}
+	if (slot_78)
+		slot_78->runViewValid(this);
+	renderDevice->popState();
+}
+
+// 0045f7b0. INFERRED: the parameter is the CWorkspace document; the header keeps void*.
+inline void RBX::ControllerService::setHardwareDevice(UserInputBase* device)
+{
+	hardwareDevice = device;
+}
+
+// 0045f7b0
+void CRobloxWnd::setDataModel(void* document)
+{
+	IUnknown* unknown = static_cast<IUnknown*>(document);
+	if (unknown != dataModel)
+	{
+		if (dataModelPtr)
+		{
+			RBX::DataModel::Lock lock(dataModelPtr);
+			if (slot_64)
+			{
+				slot_64->setParent(NULL);
+				slot_64.reset();
+			}
+			if (RBX::ControllerService* controller =
+			        RBX::ServiceProvider::find<RBX::ControllerService>(dataModelPtr.get()))
+				controller->setHardwareDevice(NULL);
+			adorn->makeCurrent();
+			slot_b0.reset();
+			slot_78->removeRunView(this);
+			userInput.reset();
+			slot_78.reset();
+		}
+		dataModel = unknown;
+		if (unknown)
+			dataModelPtr = static_cast<CWorkspace*>(document)->getDataModel();
+		else
+			dataModelPtr.reset();
+		if (dataModelPtr)
+		{
+			RBX::DataModel::Lock lock(dataModelPtr);
+			if (!flag_9c)
+				userInput.reset(new RBX::DxUserInput(this, dataModelPtr.get()));
+			slot_78 = RBX::shared_from(RBX::ServiceProvider::create<RBX::RunService>(dataModelPtr.get()));
+			CRenderSettings::singleton().checkProfile(false);
+			if (mode_5c == 2)
+				attachG3DAdorn();
+			else
+				attachRbxGfxAdorn();
+			userInput->init(slot_b4.get());
+			AdjustThrottle(0.0);
+			applyPendingThrottle();
+			RBX::ControllerService* controller = RBX::ServiceProvider::create<RBX::ControllerService>(dataModelPtr.get());
+			controller->setHardwareDevice(userInput.get());
+			RBX::Stats::StatsService* statsService =
+			    RBX::ServiceProvider::create<RBX::Stats::StatsService>(dataModelPtr.get());
+			slot_64 = RBX::Creatable<RBX::Instance>::create<RenderStatsItem>(&slot_b0->getRenderStats());
+			slot_64->setName("Render");
+			slot_64->setParent(statsService);
+			static_cast<RBX::Stats::Item*>(slot_64.get())->createBoundChildItem(*source_98);
+			slot_78->addRunView(this);
+		}
+	}
+	if (m_hWnd)
+		Invalidate();
+}

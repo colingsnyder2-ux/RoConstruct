@@ -309,16 +309,9 @@ namespace RBX
 		stopRequested = true;
 		stateChangedCondition.notify_all();
 	}
-}
 
-namespace RBX
-{
 	template RunService* ServiceProvider::create<RunService>() const;
-}
 
-// ---- merged from RunServiceDescriptor.cpp ----
-namespace RBX
-{
 	static Reflection::BoundFuncDesc<RunService, void(), 0> runFunction(
 	    &RunService::run, "Run", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	static Reflection::BoundFuncDesc<RunService, void(), 0> pauseFunction(
@@ -334,13 +327,8 @@ namespace RBX
 		template ClassDescriptor& Described<RunService, sRunService,
 		    FactoryProduct<RunService, Instance, sRunService> >::classDescriptor();
 	}
-}
 
-// ---- merged from RunServiceTemplates.cpp ----
-namespace RBX
-{
 	class DataModel;
-
 }
 
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::RunService, boost::shared_ptr<RBX::DataModel> >,

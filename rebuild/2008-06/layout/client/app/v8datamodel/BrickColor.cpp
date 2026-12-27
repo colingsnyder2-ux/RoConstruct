@@ -34,10 +34,7 @@ namespace RBX
 	{
 		return BrickMap::singleton().map1.find(number)->second;
 	}
-}
 
-namespace RBX
-{
 	BrickColor BrickColor::closest(G3D::Color4uint8 color)
 	{
 		Number number = lego_194;
@@ -258,22 +255,16 @@ namespace RBX
 
 		generatePaletteMap();
 	}
-}
 
 // Explicit instantiations: they give this file the same symbols as the original object,
 // where other files used them. Likely removable once the whole client links and those users exist.
 
-namespace RBX
-{
 	BrickColor::BrickMap& BrickColor::BrickMap::singleton()
 	{
 		static BrickMap map;
 		return map;
 	}
-}
 
-namespace RBX
-{
 	const std::vector<BrickColor>& BrickColor::colorPalette()
 	{
 		return BrickMap::singleton().colorPalette;
@@ -358,7 +349,6 @@ namespace RBX
 	{
 		return BrickMap::singleton().map2.find(number)->second;
 	}
-
 }
 
 typedef boost::shared_ptr<RBX::Instance> InstancePtr;
@@ -376,7 +366,6 @@ INST(Seat)
 namespace RBX
 {
 	template boost::shared_ptr<Reflection::Metadata::Functions> Creatable<Instance>::create<Reflection::Metadata::Functions>();
-
 }
 
 typedef boost::_bi::bind_t<std::string, std::string (__cdecl *)(std::string),
@@ -413,7 +402,6 @@ template void boost::function0<void, std::allocator<void> >::assign_to<StringBin
 
 namespace RBX
 {
-
 	const G3D::Color3& Color::red()
 	{
 		static G3D::Color3 c(173 / 255.0f, 35 / 255.0f, 35 / 255.0f);

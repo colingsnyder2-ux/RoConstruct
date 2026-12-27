@@ -228,5 +228,4 @@ namespace RBX
 	}
 
 	// 00606250: Body::getCanThrottle (+0x30) of both bodies.
-
 }

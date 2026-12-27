@@ -77,7 +77,6 @@ void StringTable::AddString(const char *str, bool copyString)
 
 	// If this assert hits you need to increase the range of StringTableType
 	assert(orderedStringList.Size() < (StringTableType)-1);
-
 }
 void StringTable::EncodeString( const char *input, int maxCharsToWrite, RakNet::BitStream *output )
 {

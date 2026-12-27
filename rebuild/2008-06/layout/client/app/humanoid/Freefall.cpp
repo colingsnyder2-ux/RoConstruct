@@ -8,7 +8,6 @@
 namespace RBX
 {
 	class Body;
-
 }
 
 #define NATIVE_HUMANOID_UNIT_CONNECTOR
@@ -145,7 +144,6 @@ namespace RBX
 		{
 			Humanoid::event_GettingUp.fire(getHumanoid(), false);
 		}
-
 	}
 
 	template<>
@@ -171,10 +169,7 @@ namespace RBX
 	{
 		return Name::declare<HUMAN::sGettingUp>();
 	}
-}
 
-namespace RBX
-{
 	IStage::StageType ClumpStage::getStageType()
 	{
 		return CLUMP_STAGE;

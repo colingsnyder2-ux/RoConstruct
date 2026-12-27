@@ -1157,7 +1157,6 @@ namespace G3D
 		rd->popState();
 		// TODO:face colors
 	}
-
 }
 
 namespace RBX
@@ -1285,9 +1284,6 @@ namespace RBX
 	}
 }
 
-
-// ---- merged from DrawAdorn.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "tool/SurfaceTool.h"
 #include "AppDraw/DrawAdorn.h"
 #include "v8datamodel/Workspace.h"

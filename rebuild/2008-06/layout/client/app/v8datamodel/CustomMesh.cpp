@@ -110,9 +110,7 @@ namespace RBX
 		{
 			getset->setValue(instance, value.get<ContentId>());
 		}
-
 	}
-
 }
 
 //   double unknown0x410, unknown0x418, unknown0x420;   (INFERRED names; read at +0x410/+0x418/+0x420)
@@ -139,7 +137,6 @@ template class std::vector<enum RBX::SpecialShape::MeshType, std::allocator<enum
 template void RBX::Name::callDoDeclare<RBX::sSpecialShape>();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::SpecialShape, RBX::Instance,
     RBX::sSpecialShape>::Creator::create() const;
-
 
 namespace RBX
 {

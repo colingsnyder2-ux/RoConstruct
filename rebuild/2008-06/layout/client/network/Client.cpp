@@ -251,10 +251,6 @@ namespace RBX
 			return 0;
 		}
 	}
-
-	namespace Reflection
-	{
-	}
 }
 
 static RBX::Reflection::BoundFuncDesc<RBX::Network::Client, void(int), 1> f_disconnect(
@@ -322,21 +318,11 @@ namespace RBX
 	}
 
 	template Network::Players* ServiceProvider::find<Network::Players>() const;
-}
 
-// ---- merged from NetworkAPI.cpp ----
-namespace RBX
-{
 	namespace Network
 	{
 		std::string API::version;
-	}
-}
 
-namespace RBX
-{
-	namespace Network
-	{
 		void API::init(const char* v)
 		{
 			version = v;
@@ -352,7 +338,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 void* __stdcall make_value_0049f030();
 
 void* func_0049f030()

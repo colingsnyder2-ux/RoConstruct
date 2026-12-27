@@ -210,10 +210,7 @@ namespace RBX
 		for (unsigned int i = 0; i < instances.size(); ++i)
 			PartInstance::findParts(instances[i], parts);
 	}
-}
 
-namespace RBX
-{
 	G3D::Vector3 Dragger::safeMoveAlongLine(
 	    const G3D::Array<Primitive*>& primitives, const G3D::Vector3& delta, ContactManager& contactManager)
 	{

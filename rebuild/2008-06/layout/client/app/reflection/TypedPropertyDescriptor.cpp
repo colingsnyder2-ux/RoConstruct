@@ -122,21 +122,11 @@ namespace RBX
 			z->setValue(value.z);
 		}
 
-	}
-}
-
-namespace RBX
-{
-	namespace Reflection
-	{
 		// INFERRED: TextureId properties are typed as ContentId (original ctor 005978a0 evaluates singleton<ContentId>()).
 		template<> inline const Type& Type::singleton<TextureId>() { return Type::singleton<ContentId>(); }
 		template TypedPropertyDescriptor<TextureId>::TypedPropertyDescriptor(ClassDescriptor&, const char*, const char*,
 			std::auto_ptr<TypedPropertyDescriptor<TextureId>::GetSet>, PropertyDescriptor::Functionality);
-	}
-}
 
-namespace RBX { namespace Reflection {
 template<> void TypedPropertyDescriptor<TextureId>::getVariant(const DescribedBase* instance, Value& value) const;
 template<> void TypedPropertyDescriptor<TextureId>::setVariant(DescribedBase* instance, const Value& value) const;
 template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
@@ -151,12 +141,6 @@ INSTANTIATE(RBX::BrickColor)
 typedef boost::shared_ptr<const std::vector<boost::shared_ptr<RBX::Instance> > > InstancesRef;
 // removed: 2008 exe has no vtable for this TPD (RTTI TD only, no COL)
 #undef INSTANTIATE
-}}
-
-namespace RBX
-{
-	namespace Reflection
-	{
 	}
 }
 
@@ -177,40 +161,21 @@ namespace RBX
 	{
 		return value.toString();
 	}
-}
 
-namespace RBX
-{
 	namespace Reflection
 	{
 		template bool& Value::genericConvert<bool>();
-	}
-}
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		template float& Value::genericConvert<float>();
-	}
-}
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		template<>
 		std::string TypedPropertyDescriptor<boost::shared_ptr<DescribedBase> >::getStringValue(
 		    const DescribedBase* instance) const
 		{
 			return PropertyDescriptor::getStringValue(instance);
 		}
-
 	}
-}
 
-namespace RBX
-{
 	template<>
 	std::string StringConverter<float>::convertToString(const float& value)
 	{
@@ -225,10 +190,7 @@ namespace RBX
 		_snprintf(buffer, 32, "%.9g", value);
 		return buffer;
 	}
-}
 
-namespace RBX
-{
 	template<>
 	std::string StringConverter<G3D::CoordinateFrame>::convertToString(const G3D::CoordinateFrame& value)
 	{
@@ -243,10 +205,7 @@ namespace RBX
 		}
 		return result;
 	}
-}
 
-namespace RBX
-{
 	template<>
 	std::string StringConverter<const Lua::AllEnumDescriptors*>::convertToString(
 	    const Lua::AllEnumDescriptors* const& value)
@@ -267,10 +226,7 @@ namespace RBX
 	{
 		return value->name.c_str();
 	}
-}
 
-namespace RBX
-{
 	namespace Reflection
 	{
 		template<typename Class, typename Function>
@@ -292,13 +248,7 @@ namespace RBX
 
 		template void BoundFuncDesc<DHTMLWindow, void(boost::shared_ptr<Instance>, std::string, std::string),
 		    3>::execute(DescribedBase*, Arguments&) const;
-	}
-}
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		template<>
 		std::string TypedPropertyDescriptor<G3D::CoordinateFrame>::getStringValue(const DescribedBase* instance) const
 		{
@@ -317,7 +267,6 @@ namespace RBX
 			hasStringValue();
 			return false;
 		}
-
 	}
 }
 
@@ -476,10 +425,7 @@ namespace RBX
 		boost_detail::foo->reset(value);
 		SetThreadName(GetCurrentThreadId(), name);
 	}
-}
 
-namespace RBX
-{
 	namespace Reflection
 	{
 		template<>
@@ -490,13 +436,6 @@ namespace RBX
 			return false;
 		}
 
-	}
-}
-
-namespace RBX
-{
-	namespace Reflection
-	{
 		template<>
 		bool TypedPropertyDescriptor<double>::equalValues(const DescribedBase* a, const DescribedBase* b) const
 		{
@@ -525,10 +464,6 @@ namespace RBX
 		template class TypedPropertyDescriptor<
 		    double>; // emits the in-class equalValues specialization through the vtable
 
-	}
-}
-
-namespace RBX { namespace Reflection {
 #define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
 		INSTANTIATE(std::string)
 		INSTANTIATE(double)

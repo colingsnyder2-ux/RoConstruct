@@ -73,5 +73,4 @@ namespace RBX
 		_snprintf(buffer, 64, "%.20g", value);
 		return buffer;
 	}
-
 }

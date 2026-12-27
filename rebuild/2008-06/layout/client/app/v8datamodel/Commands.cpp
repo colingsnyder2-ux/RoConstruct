@@ -1,6 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS
 #include "StandardVerbs.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
@@ -103,12 +102,9 @@ namespace RBX
 	      rewardHopper(false)
 	{
 	}
-}
 
 // Native StatsCommand methods: 0057d9f0, 0057db00, 0057db90.
 
-namespace RBX
-{
 	void StatsCommand::doIt(IDataState*)
 	{
 		GuiRoot* root = dataModel->getGuiRoot();
@@ -732,10 +728,7 @@ namespace RBX
 {
 	template ModelInstance* FilteredSelection<ModelInstance>::findFirst(bool (*)(ModelInstance*));
 	template PVInstance* FilteredSelection<PVInstance>::findFirst(bool (*)(PVInstance*));
-}
 
-namespace RBX
-{
 	struct UngroupOperation
 	{
 		std::vector<Instance*>* children;
@@ -761,10 +754,6 @@ namespace RBX
 		}
 	}
 
-}
-
-namespace RBX
-{
 	void weldInstance(boost::shared_ptr<Instance> value)
 	{
 		PartInstance* part = dynamic_cast<PartInstance*>(value.get());
@@ -793,11 +782,6 @@ namespace RBX
 			std::for_each(value->children->begin(), value->children->end(), boost::bind(snapInstance, _1));
 	}
 
-}
-
-namespace RBX
-{
-
 	void recordCameraHistory(const char*, const Instance*);
 
 	void recordCameraHistory(const char*, const Instance*);
@@ -815,11 +799,6 @@ namespace RBX
 		state->setDirty(true);
 	}
 
-}
-
-namespace RBX
-{
-
 	void recordCameraHistory(const char*, const Instance*);
 	void weldInstance(boost::shared_ptr<Instance>);
 	void snapInstance(boost::shared_ptr<Instance>);
@@ -836,11 +815,6 @@ namespace RBX
 		state->setDirty(true);
 	}
 
-}
-
-namespace RBX
-{
-
 	void recordCameraHistory(const char*, const Instance*);
 	void weldInstance(boost::shared_ptr<Instance>);
 	void snapInstance(boost::shared_ptr<Instance>);
@@ -856,20 +830,12 @@ namespace RBX
 		recordCameraHistory(getName().c_str(), workspace.get());
 		state->setDirty(true);
 	}
-
 }
 
-#include "StandardVerbs.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Selection.h"
-#include "Network/Players.h"
-#include "util/Sound.h"
 #include "tool/MegaDragger.h"
 
 namespace RBX
 {
-
 	void recordCameraHistory(const char*, const Instance*);
 
 	void MoveUpSelectionVerb::doIt(IDataState* state)
@@ -890,19 +856,6 @@ namespace RBX
 			state->setDirty(true);
 		}
 	}
-
-}
-
-#include "StandardVerbs.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Selection.h"
-#include "Network/Players.h"
-#include "util/Sound.h"
-#include "tool/MegaDragger.h"
-
-namespace RBX
-{
 
 	void recordCameraHistory(const char*, const Instance*);
 
@@ -926,17 +879,6 @@ namespace RBX
 			state->setDirty(true);
 		}
 	}
-}
-
-#include "StandardVerbs.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Selection.h"
-#include "util/Sound.h"
-#include "tool/MegaDragger.h"
-
-namespace RBX
-{
 
 	void recordCameraHistory(const char*, const Instance*);
 
@@ -966,10 +908,6 @@ namespace RBX
 		recordCameraHistory(getName().c_str(), dataModel);
 		state->setDirty(true);
 	}
-}
-
-namespace RBX
-{
 
 	void recordCameraHistory(const char*, const Instance*);
 
@@ -999,10 +937,7 @@ namespace RBX
 		recordCameraHistory(getName().c_str(), workspace.get());
 		state->setDirty(true);
 	}
-}
 
-namespace RBX
-{
 	struct DifferentController
 	{
 		Controller::ControllerType value;

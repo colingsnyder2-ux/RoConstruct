@@ -234,13 +234,7 @@ namespace RBX
 			}
 			items.erase(items.begin(), items.end());
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace LDraw2Lua
-	{
 		void LuaWriter::writeLua(std::ostream& out) const
 		{
 			if (items.size() > 0)

@@ -143,12 +143,9 @@ namespace RBX
 				wsWorld->insertJoint(joint);
 		}
 	}
-}
 
 // INFERRED: allocator (called with 0x120) reached through a fixed-name extern.
 
-namespace RBX
-{
 	// INFERRED: Joints2008.h redefines RBX::Joint, so it is not included. GlueJoint is declared
 	// locally with its real constructor symbol (??0GlueJoint@RBX@@QAE@XZ, 00646b60), left external.
 	// The constructor is a real C++ function that may throw, so `new GlueJoint()` gets the
@@ -389,39 +386,26 @@ namespace RBX
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Glue, RBX::JointInstance,
     RBX::sGlue>::Creator::create() const;
 
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-}
+// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Weld, RBX::JointInstance,
     RBX::sWeld>::Creator::create() const;
 
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-}
+// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Motor, RBX::JointInstance,
     RBX::sMotor>::Creator::create() const;
 
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-}
+// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateV, RBX::JointInstance,
     RBX::sRotateV>::Creator::create() const;
 
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-}
+// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateP, RBX::JointInstance,
     RBX::sRotateP>::Creator::create() const;
 
-// ---- merged from JointReflection.cpp ----
 namespace R = RBX::Reflection;
 
 template std::auto_ptr<R::TypedPropertyDescriptor<RBX::PartInstance*>::GetSet> R::PropDescriptor<RBX::JointInstance,
@@ -455,11 +439,8 @@ namespace RBX
 	template const Name& FactoryProduct<RotateV, JointInstance, sRotateV>::getClassName() const;
 	template const Name& FactoryProduct<Snap, JointInstance, sSnap>::getClassName() const;
 	template const Name& FactoryProduct<Weld, JointInstance, sWeld>::getClassName() const;
-
 }
 
-
-// ---- merged from Motor.cpp ----
 #include "v8world/MotorJoint.h"
 extern "C" void _ReadWriteBarrier();
 extern "C" double __cdecl fabs(double);

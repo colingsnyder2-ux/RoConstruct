@@ -569,6 +569,12 @@ namespace RBX
 		}
 	}
 
+	// 00575820
+	bool DataModel::isRunState() const
+	{
+		return runService->getRunState() == RS_RUNNING;
+	}
+
 	void DataModel::onEvent(const RunService* source, RunTransition event)
 	{
 		if (!renderEnabled)

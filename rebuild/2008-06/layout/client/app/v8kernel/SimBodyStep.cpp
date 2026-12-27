@@ -7,12 +7,10 @@
 namespace G3D
 {
 	struct Matrix3;
-
 }
 
 namespace RBX
 {
-
 	struct Quaternion
 	{
 		float x, y, z, w;

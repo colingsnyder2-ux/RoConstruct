@@ -177,11 +177,7 @@ namespace RBX
 		distanceToHit = hit ? (hitPointWorld - searchRay.origin).length() : 0.0f;
 		return hit;
 	}
-}
 
-// ---- merged from ContactManagerLifetime.cpp, ContactManagerGetFastHit.cpp, ContactManagerHit.cpp ----
-namespace RBX
-{
 	ContactManager::ContactManager(World* value) : spatialHash(new SpatialHash(value, this)), world(value) {}
 
 	ContactManager::~ContactManager()

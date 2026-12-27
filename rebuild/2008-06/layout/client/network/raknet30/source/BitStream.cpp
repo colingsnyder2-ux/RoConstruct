@@ -162,7 +162,6 @@ void BitStream::Write( const char* input, const int numberOfBytes )
 	{
 		WriteBits( ( unsigned char* ) input, numberOfBytes * 8, true );
 	}
-
 }
 void BitStream::Write( BitStream *bitStream)
 {
@@ -469,7 +468,6 @@ bool BitStream::ReadBits( unsigned char* output, int numberOfBitsToRead, const b
 			readOffset += 8;
 
 		offset++;
-
 	}
 
 	//} while(numberOfBitsToRead>0);

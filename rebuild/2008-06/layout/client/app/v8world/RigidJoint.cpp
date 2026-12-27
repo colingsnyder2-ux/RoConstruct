@@ -5,7 +5,6 @@
 
 namespace RBX
 {
-
 	bool RigidJoint::isAligned()
 	{
 		G3D::CoordinateFrame c0 = getPrimitive(0)->getCoordinateFrame() * jointCoord0;

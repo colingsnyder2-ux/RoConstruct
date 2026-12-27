@@ -153,5 +153,4 @@ namespace RBX
 			moveEdgeToDownstream(j);
 		}
 	}
-
 }

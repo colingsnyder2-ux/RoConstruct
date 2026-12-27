@@ -141,8 +141,6 @@ namespace RBX
 
 			ThreadRef::removeRef();
 		}
-	}
-}
 
 // 2008-06 native RBX::Lua::lua_pushfunction (script/ThreadRef.cpp). Flags copied from LuaThreadRef.cpp
 // (same compilation unit, application range 00593bb0..00594400).
@@ -152,10 +150,6 @@ namespace RBX
 // FunctionRef::functionId at +0x20 (after the 0x20-byte ThreadRef base) and calls lua_rawgeti 00612530 with
 // LUA_REGISTRYINDEX (-10000).
 
-namespace RBX
-{
-	namespace Lua
-	{
 		// 00593c40
 		void lua_pushfunction(lua_State* L, const FunctionRef& function)
 		{
@@ -355,10 +349,8 @@ template class std::_Vector_iterator<RBX::Lua::YieldingThreads2008::WaitingThrea
     std::allocator<RBX::Lua::YieldingThreads2008::WaitingThread> >;
 
 #include "reflection/type.h"
-namespace RBX { namespace Lua { FunctionRef::FunctionRef() : functionId(0) {} } }
+namespace RBX { namespace Lua { FunctionRef::FunctionRef() : functionId(0) {} }
 
-namespace RBX
-{
 	namespace Reflection
 	{
 		template<>
@@ -374,6 +366,5 @@ namespace RBX
 				throw std::runtime_error("Unable to cast value to RBX::Lua::FunctionRef");
 			return *result;
 		}
-
 	}
 }

@@ -5,7 +5,6 @@
 
 namespace RBX
 {
-
 	class JointBuilder
 	{
 	public:

@@ -23,22 +23,13 @@ namespace RBX
 		{
 			return desiredYRotation;
 		}
-
 	}
 
 	class Body;
-
 }
 
 #define NATIVE_HUMANOID_UNIT_CONNECTOR
 
-namespace RBX
-{
-	namespace HUMAN
-	{
-		// 0066e6a0
+// 0066e6a0
 
 		// 00666550
-
-	}
-}

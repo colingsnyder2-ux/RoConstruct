@@ -132,7 +132,6 @@ SOCKET SocketLayer::CreateBoundSocket( unsigned short port, bool blockingSocket,
 		//Free the buffer.
 		LocalFree( messageBuffer );
 #endif
-
 	}
 
 	// Listen on our designated Port#
@@ -335,7 +334,6 @@ int SocketLayer::SendTo( SOCKET s, const char *data, int length, unsigned int bi
 #if defined(_DEBUG)
 		printf( "A previous send operation resulted in an ICMP Port Unreachable message.\n" );
 #endif
-
 	}
 	else if ( dwIOError != WSAEWOULDBLOCK )
 	{
@@ -350,7 +348,6 @@ int SocketLayer::SendTo( SOCKET s, const char *data, int length, unsigned int bi
 		//Free the buffer.
 		LocalFree( messageBuffer );
 #endif
-
 	}
 
 	return dwIOError;
@@ -472,7 +469,6 @@ void SocketLayer::GetMyIP( char ipList[ 10 ][ 16 ] )
 	}
 	return;
 #endif
-
 }
 
 unsigned short SocketLayer::GetLocalPort ( SOCKET s )

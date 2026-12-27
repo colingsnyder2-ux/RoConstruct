@@ -109,8 +109,6 @@ template boost::slot<boost::function<void(boost::shared_ptr<RBX::Instance>, floa
 
 template void RBX::Name::callDoDeclare<RBX::sExplosion>();
 
-
-// ---- merged from ExplosionBlast.cpp ----
 #include "v8datamodel/ForceField.h"
 
 namespace RBX

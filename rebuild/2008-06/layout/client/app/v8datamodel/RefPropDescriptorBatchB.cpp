@@ -50,13 +50,7 @@ namespace RBX
 		INSTANTIATE(VelocityMotor, Hole)
 		INSTANTIATE(Workspace, Camera)
 #undef INSTANTIATE
-	}
-}
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		template<typename Class, typename ReturnType>
 		void RefPropDescriptor<Class, ReturnType>::setValue(DescribedBase* object, ReturnType* value) const
 		{

@@ -43,8 +43,6 @@ NetworkIDObject::NetworkIDObject()
 	allocationNumber=nextAllocationNumber++;
 }
 
-//-------------------------------------------------------------------------------------
-
 NetworkIDObject::~NetworkIDObject()
 {
 	if (networkID!=UNASSIGNED_NETWORK_ID)
@@ -70,14 +68,10 @@ void NetworkIDObject::SetNetworkIDManager( NetworkIDManager *manager)
 	networkIDManager = manager;
 }
 
-//-------------------------------------------------------------------------------------
-
 NetworkIDManager * NetworkIDObject::GetNetworkIDManager( void )
 {
 	return networkIDManager;
 }
-
-//-------------------------------------------------------------------------------------
 
 NetworkID NetworkIDObject::GetNetworkID( void )
 {
@@ -91,14 +85,11 @@ NetworkID NetworkIDObject::GetNetworkID( void )
 	RakAssert(networkID!=UNASSIGNED_NETWORK_ID);
 	return networkID;
 };
-//-------------------------------------------------------------------------------------
 
 bool NetworkIDObject::RequiresSetParent(void) const
 {
 	return false;
 }
-
-//-------------------------------------------------------------------------------------
 
 void NetworkIDObject::SetNetworkID( NetworkID id )
 {
@@ -145,7 +136,6 @@ void NetworkIDObject::SetNetworkID( NetworkID id )
 #endif
 }
 
-//-------------------------------------------------------------------------------------
 void NetworkIDObject::SetParent( void *_parent )
 {
 	parent=_parent;
@@ -189,17 +179,14 @@ void NetworkIDObject::SetParent( void *_parent )
 	}
 #endif
 }
-//-------------------------------------------------------------------------------------
 void* NetworkIDObject::GetParent( void ) const
 {
 	return parent;
 }
-//-------------------------------------------------------------------------------------
 unsigned int NetworkIDObject::GetAllocationNumber(void) const
 {
 	return allocationNumber;
 }
-//-------------------------------------------------------------------------------------
 void NetworkIDObject::GenerateID(void)
 {
 	RakAssert(networkIDManager->IsNetworkIDAuthority());

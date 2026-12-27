@@ -6,7 +6,6 @@
 namespace RBX
 {
 	char sDebrisService[] = "Debris"; // 009611f0 (.data; doDeclare 005bfe20, classDescriptor 005c06a0)
-
 }
 
 using namespace RBX;
@@ -75,7 +74,6 @@ namespace RBX
 
 		timer = ServiceProvider::create<TimerService>(newProvider);
 	}
-
 }
 
 template class boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::Instance> > >;

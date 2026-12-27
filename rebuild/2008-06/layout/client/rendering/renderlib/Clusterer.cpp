@@ -149,6 +149,5 @@ namespace RBX
 		      clusters(clusterCount)
 		{
 		}
-
 	} // namespace Render
 } // namespace RBX

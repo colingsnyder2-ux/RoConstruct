@@ -28,7 +28,6 @@ namespace RBX
 			sValue = Log::formatTime(sw.smoothElapsedTime());
 		}
 	}
-
 }
 
 // LuaAllocator realloc lane (application range 005c8930..005c8e30, the LuaAllocator unit: clearHeapMax 005c8930,

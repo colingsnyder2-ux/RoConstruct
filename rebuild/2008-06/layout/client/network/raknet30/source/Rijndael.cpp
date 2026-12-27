@@ -125,7 +125,6 @@ void InvMixColumn(word8 a[4][4], word8 BC) {
 								^ *((word32*)U2[a[j][1]])
 								^ *((word32*)U3[a[j][2]])
 								^ *((word32*)U4[a[j][3]]);
-
 }
 
 int rijndaelKeySched (word8 k[MAXKC][4], int keyBits __UNUS, word8 W[MAXROUNDS+1][4][4])
@@ -644,7 +643,6 @@ int blockDecrypt(cipherInstance *cipher,
 
 			input += 16;
 			outBuffer += 16;
-
 		}
 		break;
 

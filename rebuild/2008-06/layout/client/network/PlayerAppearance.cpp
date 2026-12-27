@@ -8,7 +8,6 @@
 
 namespace boost
 {
-
 	typedef noncopyable_::noncopyable noncopyable;
 
 	namespace detail
@@ -495,7 +494,6 @@ typedef char appearance_countbase_size[sizeof(boost::detail::sp_counted_base) ==
 
 namespace G3D
 {
-
 	class CoordinateFrame
 	{
 	public:
@@ -520,4 +518,3 @@ namespace RBX
 		static PartInstance* getHeadFromCharacter(const ModelInstance* character);
 	};
 }
-

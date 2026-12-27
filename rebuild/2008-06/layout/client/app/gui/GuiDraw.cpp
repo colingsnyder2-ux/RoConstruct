@@ -70,11 +70,8 @@ namespace RBX
 		}
 	}
 
-	extern ContentProvider* guiContentProvider;
-} // 00974d74
+// 00974d74
 
-namespace RBX
-{
 	bool GuiDrawImage::setImage(Adorn* adorn, const TextureId& textureId)
 	{
 		if (textureId != currentTexture)

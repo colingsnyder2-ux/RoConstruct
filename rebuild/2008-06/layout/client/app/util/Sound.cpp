@@ -245,10 +245,7 @@ namespace RBX
 				}
 			}
 		}
-	}
 
-	namespace Soundscape
-	{
 		void SoundChannel::updateListenState()
 		{
 			if (part != 0 && is3D && fmod_channel != 0)
@@ -266,10 +263,7 @@ namespace RBX
 					runService->Notifier<RunService, Heartbeat>::removeListener(self);
 			}
 		}
-	}
 
-	namespace Soundscape
-	{
 		void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
 		void checkFmodResult(FMOD_RESULT result); // 005b6fe0 (throwing check)
 
@@ -315,7 +309,6 @@ namespace RBX
 				}
 			}
 		}
-
 	}
 }
 
@@ -331,17 +324,9 @@ namespace RBX { namespace Soundscape {
 				logFmodResult(channel->set3DAttributes(&pos, &vel));
 			}
 		}
-}}
 
-namespace RBX
-{
-	namespace Soundscape
-	{
 		bool SoundService::soundDisabled = false;
-	}
-}
 
-namespace RBX { namespace Soundscape {
 		void logFmodResult(FMOD_RESULT);
 		SoundChannel::~SoundChannel() {}
 		SoundChannel::SoundChannel()
@@ -362,12 +347,7 @@ namespace RBX { namespace Soundscape {
 			}
 			updateListenState();
 		}
-}}
 
-namespace RBX
-{
-	namespace Soundscape
-	{
 		void SoundService::loadStockSounds()
 		{
 			stockSounds.clear();
@@ -387,13 +367,7 @@ namespace RBX
 			loadStockSounds(SWOOSH_SOUND, "Sounds\\swoosh.wav");
 			loadStockSounds(VICTORY_SOUND, "Sounds\\victory.wav");
 		}
-	}
-}
 
-namespace RBX
-{
-namespace Soundscape
-{
 Sound::Sound(FMOD::System* system, RBX::Soundscape::SoundId id, bool is3D)
     : fmod_sound(0),
       system(system),
@@ -422,10 +396,6 @@ namespace RBX
 			return ambientReverb;
 		}
 
-	}
-}
-
-namespace RBX { namespace Soundscape {
 void SoundService::playSound(SoundType type) {
     std::map<SoundType, boost::shared_ptr<SoundChannel> >::iterator it = stockSounds.find(type);
     if (it != stockSounds.end()) it->second->play();
@@ -495,14 +465,6 @@ namespace RBX
 
 		// 005bc610 (INFERRED name, see SoundChannel.h): sound enabled (SoundService::soundDisabled 00976fc9, the channel
 
-	}
-
-}
-
-namespace RBX
-{
-namespace Soundscape
-{
 void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
 
 // 005b6fe0 (placeholder func_005b6fe0, 216 B; INFERRED name, util/Sound.cpp checkResult): FMOD_ErrorString
@@ -635,13 +597,6 @@ boost::shared_ptr<Sound> SoundService::loadSound(SoundId id, bool is3D)
 	return sound;
 }
 
-}
-}
-
-namespace RBX
-{
-namespace Soundscape
-{
 void __thiscall SoundService::setAmbientReverb(const ReverbType& value)
 {
 	if (value != ambientReverb)
@@ -652,10 +607,6 @@ void __thiscall SoundService::setAmbientReverb(const ReverbType& value)
 	}
 }
 
-}
-}
-
-namespace RBX { namespace Soundscape {
 void logFmodResult(FMOD_RESULT);
 static Reflection::PropDescriptor<SoundChannel, float> sound_desc_Volume(
     "Volume",
@@ -673,9 +624,9 @@ void SoundChannel::setVolume(float value)
         raisePropertyChanged(sound_desc_Volume);
     }
 }
-}}
+}
 
-namespace RBX { namespace Reflection {
+ namespace Reflection {
 template<> Soundscape::SoundId& Value::genericConvert<Soundscape::SoundId>() {
     Soundscape::SoundId* id = boost::any_cast<Soundscape::SoundId>(&value);
     if (id) return *id;
@@ -689,7 +640,6 @@ template<> Soundscape::SoundId& Value::genericConvert<Soundscape::SoundId>() {
     }
     const Type& dst = Type::singleton<Soundscape::SoundId>(); throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.c_str(), dst.tag.c_str()));
 }
-
 }}
 
 template std::_Tree_nod<std::_Tmap_traits<RBX::Soundscape::SoundId,boost::shared_ptr<RBX::Soundscape::Sound>,std::less<RBX::Soundscape::SoundId>,std::allocator<std::pair<RBX::Soundscape::SoundId const ,boost::shared_ptr<RBX::Soundscape::Sound> > >,0> >::_Node * std::_Tree<std::_Tmap_traits<RBX::Soundscape::SoundId,boost::shared_ptr<RBX::Soundscape::Sound>,std::less<RBX::Soundscape::SoundId>,std::allocator<std::pair<RBX::Soundscape::SoundId const ,boost::shared_ptr<RBX::Soundscape::Sound> > >,0> >::_Buynode(
@@ -753,33 +703,24 @@ namespace RBX
 				logFmodResult(system->update());
 			}
 		}
-
 	}
-}
 
-namespace RBX { namespace Reflection {
-// 005863e0
-}}
+ // 005863e0
 
 // 0040d290
 
-namespace RBX {
 template<> template<>
 inline boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWindowService>() // dnr: inline (select-any) so the header-side implicit copies and this one fold (LNK4006 dup cut)
 {
 	return boost::shared_ptr<DHTMLWindowService>(new DHTMLWindowService(), Deleter());
 }
 
-}
-
 // 0040d390
 
-namespace RBX {
 namespace Reflection {
 template ContentId Value::get<ContentId>() const;
 }
-}
-namespace RBX {
+
 template boost::shared_ptr<Reflection::Metadata::Events> Creatable<Instance>::create<Reflection::Metadata::Events>();
 }
 template class RBX::Reflection::BoundFuncDesc<class RBX::Soundscape::SoundChannel,void __cdecl(void),0>;
@@ -811,18 +752,11 @@ namespace RBX
 	}
 }
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Soundscape::SoundService, RBX::Instance,
     RBX::Soundscape::sSoundService>::Creator::create() const;
 
-namespace RBX
-{
-	// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
-}
+// util/Object.h declares Creator::create() only (definition as in AppUnit400_2008Creators.cpp).
 
-// Explicit instantiations: they give this file the same symbols as the original object,
-// where other files used them. Likely removable once the whole client links and those users exist.
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Soundscape::SoundChannel, RBX::Instance,
     RBX::Soundscape::sSoundChannel>::Creator::create() const;
 
@@ -836,29 +770,19 @@ INSTANTIATE(float)
 INSTANTIATE(int)
 INSTANTIATE(Soundscape::SoundId)
 #undef INSTANTIATE
-}}
+}
 
-namespace RBX
-{
 template<class Class, class Derived, const char* Name>
 const RBX::Name& FactoryProduct<Class, Derived, Name>::className() { return RBX::Name::declare<Name>(); }
 template<class Class> Class* ServiceProvider::create(const Instance* context) { while (context) { if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context)) return provider->create<Class>(); context = context->getParent(); } return NULL; }
-}
 
-namespace RBX {
 template Soundscape::SoundService* ServiceProvider::create<Soundscape::SoundService>() const;
 template Soundscape::SoundService* ServiceProvider::create<Soundscape::SoundService>(const Instance*);
-}
 
-namespace RBX
-{
 	template Soundscape::SoundService* ServiceProvider::find<Soundscape::SoundService>() const;
-}
 
 // SoundService lookup uses the original out-of-line shared_ptr destructor.
 
-namespace RBX
-{
 	namespace Soundscape
 	{
 		FMOD_RESULT F_CALLBACK sub_005bc6c0(FMOD_CHANNEL* channel, FMOD_CHANNEL_CALLBACKTYPE type, int command,
@@ -871,15 +795,7 @@ namespace RBX
 			return FMOD_OK;
 		}
 	}
-}
 
-namespace RBX
-{
-	extern const char sSnap[];
-}
-
-namespace RBX
-{
 	extern const char sSnap[];
 
 	Reflection::EnumDesc<SoundType>::EnumDesc() : EnumDescriptor("SoundType", typeid(SoundType))
@@ -1090,10 +1006,8 @@ namespace RBX
 				}
 			}
 		}
-
 	}
 }
-
 
 extern char sStockSound[];
 class StockSound : public RBX::DescribedCreatable<StockSound, RBX::Soundscape::SoundChannel, sStockSound>
@@ -1124,17 +1038,7 @@ namespace RBX
 	const Name& FactoryProduct<Class, DerivedClass, ClassName>::getClassName() const { return className(); }
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable() {}
-}
 
-// ---- merged from SoundReflection.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// [dedup] #include "util/Sound.h"
-// [dedup] #include <fmod.hpp>
-// [dedup] #include "reflection/Metadata.h"
-// [dedup] #include "reflection/reflection.inl"
-
-namespace RBX
-{
 	namespace Soundscape
 	{
 		int SoundChannel::getPlayCount() const // 005b65a0
@@ -1327,4 +1231,3 @@ SoundServiceStatsItem::SoundServiceStatsItem(const RBX::Soundscape::SoundService
 	createBoundChildItem("# Sounds", numSounds);
 	createBoundChildItem("# Unused", numUnusedSounds);
 }
-

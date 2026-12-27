@@ -87,16 +87,7 @@ namespace RBX
 			{
 				return dynamic_cast<const Class*>(child) != NULL;
 			}
-		}
-	}
-}
 
-namespace RBX
-{
-	namespace Reflection
-	{
-		namespace Metadata
-		{
 			// The null check inside the helper is what keeps the caller's own test from being threaded.
 			static __forceinline Instance* childOf(Instance* parent, const std::string& name)
 			{
@@ -147,16 +138,6 @@ namespace RBX
 				return NULL;
 			}
 
-		}
-	}
-}
-
-namespace RBX
-{
-	namespace Reflection
-	{
-		namespace Metadata
-		{
 			boost::shared_ptr<Reflection> Reflection::singleton()
 			{
 				static boost::shared_ptr<Reflection> cached;
@@ -172,16 +153,7 @@ namespace RBX
 				}
 				return cached;
 			}
-		}
-	}
-}
 
-namespace RBX
-{
-	namespace Reflection
-	{
-		namespace Metadata
-		{
 			void Reflection::load(std::string filename)
 			{
 				if (filename.size() == 0)
@@ -248,16 +220,7 @@ namespace RBX
 			typedef char PropertiesSize[sizeof(Properties) == 0x130 ? 1 : -1];
 			typedef char FunctionsSize[sizeof(Functions) == 0x130 ? 1 : -1];
 			typedef char EventsSize[sizeof(Events) == 0x130 ? 1 : -1];
-		}
-	}
-}
 
-namespace RBX
-{
-	namespace Reflection
-	{
-		namespace Metadata
-		{
 			int Class::getImageIndex() const
 			{
 				if (unknown_154 == -1)
@@ -265,7 +228,6 @@ namespace RBX
 					       dynamic_cast<const Class*>(getParent())->getImageIndex();
 				return (std::max)(unknown_154, 0);
 			}
-
 		} // namespace Metadata
 	} // namespace Reflection
 } // namespace RBX
@@ -303,10 +265,7 @@ namespace RBX
 			}
 		}
 	}
-}
 
-namespace RBX
-{
 	void RaiseRange::removeIndex(size_t removed)
 	{
 		RaiseRange* range = this;

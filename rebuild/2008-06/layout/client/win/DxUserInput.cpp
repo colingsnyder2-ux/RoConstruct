@@ -957,7 +957,6 @@ void sub_0046a1b0(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const
 	c.y = y;
 }
 
-// ---- merged from DxUserInput_mouseDeltaFilter.cpp ----
 // INFERRED: signature spelled as DxUserInput.h declares it (callers 00467f10..: input, output, last, size); the four cdecl stack
 // dwords are identical to the former (int, int, int, int) spelling, only the decorated name differed (one-build link: unresolved).
 void __cdecl sub_0046a010(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int n,
@@ -1019,7 +1018,6 @@ namespace RBX
 			return;
 		}
 	}
-
 }
 
 struct MainFrameFlagView

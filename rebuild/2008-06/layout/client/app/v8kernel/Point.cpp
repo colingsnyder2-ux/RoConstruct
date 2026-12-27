@@ -19,10 +19,7 @@ namespace RBX
 		worldPos = _worldPos;
 		localPos = body->getCoordinateFrame().pointToObjectSpace(worldPos);
 	}
-}
 
-namespace RBX
-{
 	Point::Point(Body* _body)
 	    : numOwners(1),
 	      body(_body ? _body : Body::getWorldBody()),

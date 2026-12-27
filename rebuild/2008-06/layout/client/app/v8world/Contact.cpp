@@ -20,7 +20,6 @@ namespace RBX
 	{
 		return static_cast<Block*>(blockPrim()->getGeometry());
 	}
-
 }
 
 #define NATIVE_PRIMITIVE_NATIVE_BODY
@@ -556,8 +555,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-// ---- merged from LeavesBlockBlockContact.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/ContactManager.h"
 #include "v8world/SpatialHash.h"
 
@@ -615,12 +612,10 @@ namespace RBX
 			}
 		}
 	}
-}
 
 // the IPipelined2008.h inKernel inline (no RBXASSERT) under the opt-in kernel-stages IStage (native-flags).
 // 006087a0: inKernel compares IPipelined::currentStage->getStageType() with 7, the 2008 KERNEL_STAGE, with no assertion:
-namespace RBX
-{
+
 	void BlockBlockContact::updateConnectors()
 	{
 		if (separation <= 0.0f)

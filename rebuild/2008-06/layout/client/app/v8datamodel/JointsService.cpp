@@ -100,7 +100,6 @@ namespace RBX
 		boost::call_once(&callDoGetClassIndex<Class>, flag);
 		return doGetClassIndex<Class>();
 	}
-
 }
 
 extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);

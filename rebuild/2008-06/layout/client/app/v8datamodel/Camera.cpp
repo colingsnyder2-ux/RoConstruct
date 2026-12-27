@@ -261,10 +261,7 @@ namespace RBX
 		goalToCamera();
 		setCameraFocus(cf.translation + look * 20.0f);
 	}
-}
 
-namespace RBX
-{
 	char sCamera[] = "Camera";
 
 	Reflection::EnumDesc<Camera::CameraType>::EnumDesc() : EnumDescriptor("CameraType", typeid(Camera::CameraType))
@@ -589,10 +586,7 @@ namespace RBX
 
 		return currentDistance;
 	}
-}
 
-namespace RBX
-{
 	void ICameraOwner::getCameraIgnorePrimitives(std::vector<const Primitive*>& primitives)
 	{
 		for (size_t i = 0; i < cameraIgnoreParts.size(); i++)

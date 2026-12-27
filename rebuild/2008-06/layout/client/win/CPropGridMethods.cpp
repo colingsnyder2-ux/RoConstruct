@@ -409,7 +409,6 @@ int XBoolItem::OnDrawItemValue(CDC& dc, CRect rcValue)
 	return TRUE;
 }
 
-// ---- merged from ScriptItemOnInplaceButtonDown.cpp ----
 void ScriptItem::OnInplaceButtonDown(CXTPPropertyGridInplaceButton*)
 {
 	const RBX::SelectionGroup::iterator groupEnd = grid->groups.end();

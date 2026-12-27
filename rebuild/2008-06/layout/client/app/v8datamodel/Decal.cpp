@@ -185,13 +185,7 @@ extern "C" void fn_004e7100(const FunctionBufferLike* in, FunctionBufferLike* ou
 	}
 }
 
-namespace G3D
-{
-	class TextureManager;
-}
-
 // INFERRED: global selecting the render factory (0 = RenderNew, 1 = Render); name guessed.
-extern int g_renderFactoryType; // 0x00942ec4
 
 // RBX::RenderNew::TextureProxy::TextureProxy(TextureManager&, const std::string&, bool)
 extern "C" void* __fastcall fn_00551e30(
@@ -268,10 +262,7 @@ namespace RBX
 			return material;
 		}
 	}
-}
 
-namespace RBX
-{
 	namespace Reflection
 	{
 		template<>
@@ -285,10 +276,7 @@ namespace RBX
 			return genericConvert<TextureId>();
 		}
 	}
-}
 
-namespace RBX
-{
 	const char sFaceInstance[] = "FaceInstance";
 
 	FaceInstance::FaceInstance() : face(NORM_Z_NEG) {}

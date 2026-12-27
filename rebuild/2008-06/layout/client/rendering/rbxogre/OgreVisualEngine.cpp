@@ -143,10 +143,6 @@ namespace Ogre
 		}
 	}
 
-} // namespace Ogre
-
-namespace Ogre
-{
 	// 006785b0 (VisualEngine constructor 006786dd)
 	FrameHistory::FrameHistory() : count(0) {}
 

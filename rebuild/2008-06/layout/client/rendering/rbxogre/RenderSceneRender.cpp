@@ -164,7 +164,6 @@ namespace Ogre
 	class Material;
 	class MaterialPtr;
 	class MaterialManager;
-	class MaterialScriptCompiler;
 	class Math;
 	class Matrix3;
 	class Matrix4;
@@ -202,7 +201,6 @@ namespace Ogre
 	class Plane;
 	class PlaneBoundedVolume;
 	class Plugin;
-	class Pose;
 	class ProgressiveMesh;
 	class Profile;
 	class Profiler;
@@ -2149,7 +2147,6 @@ namespace Ogre
 		FBT_DEPTH = 0x2,
 		FBT_STENCIL = 0x4
 	};
-	class Light;
 	typedef std::vector<Light*> LightList;
 	typedef std::map<String, bool> UnaryOptionList;
 	typedef std::map<String, String> BinaryOptionList;
@@ -2252,7 +2249,6 @@ namespace Ogre
 	};
 
 	typedef unsigned long ResourceHandle;
-	class ManualResourceLoader;
 
 	class __declspec(dllimport) Resource : public StringInterface
 	{
@@ -2852,7 +2848,6 @@ namespace Ogre
 		SBF_ONE_MINUS_DEST_ALPHA,
 		SBF_ONE_MINUS_SOURCE_ALPHA
 	};
-	class MaterialPtr;
 
 	class __declspec(dllimport) Material : public Resource
 	{
@@ -3751,7 +3746,6 @@ namespace Ogre
 		MIP_UNLIMITED = 0x7FFFFFFF,
 		MIP_DEFAULT = -1
 	};
-	class TexturePtr;
 
 	class __declspec(dllimport) Texture : public Resource
 	{
@@ -5952,11 +5946,8 @@ namespace G3D
 
 	SimTime toSeconds(int hour, int minute, double seconds, AMPM ap);
 	SimTime toSeconds(int hour, int minute, AMPM ap);
-	class Vector2;
 	class Vector2int16;
-	class Vector3;
 	class Vector3int16;
-	class Vector4;
 	class Vector4int16;
 	class Color3;
 	class Color3uint8;

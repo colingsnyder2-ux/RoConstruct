@@ -39,7 +39,6 @@ NetworkIDNode::NetworkIDNode( NetworkID _networkID, NetworkIDObject *_object )
 	object = _object;
 }
 
-//-------------------------------------------------------------------------------------
 void* NetworkIDManager::GET_BASE_OBJECT_FROM_ID( NetworkID x )
 {
 	if ( x == UNASSIGNED_NETWORK_ID )
@@ -61,9 +60,7 @@ void* NetworkIDManager::GET_BASE_OBJECT_FROM_ID( NetworkID x )
 	return 0;
 
 #endif
-
 }
-//-------------------------------------------------------------------------------------
 void* NetworkIDManager::GET_OBJECT_FROM_ID( NetworkID x )
 {
 #ifdef NETWORK_ID_USE_HASH
@@ -108,7 +105,6 @@ void* NetworkIDManager::GET_OBJECT_FROM_ID( NetworkID x )
 
 	return 0;
 }
-//-------------------------------------------------------------------------------------
 NetworkIDManager::NetworkIDManager(void)
 {
 	calledSetIsNetworkIDAuthority=false;
@@ -122,14 +118,12 @@ NetworkIDManager::NetworkIDManager(void)
 	assert(NetworkID::peerToPeerMode==false);
 #endif
 }
-//-------------------------------------------------------------------------------------
 NetworkIDManager::~NetworkIDManager(void)
 {
 #ifndef NETWORK_ID_USE_HASH
 	delete [] IDArray;
 #endif
 }
-//-------------------------------------------------------------------------------------
 
 void NetworkIDManager::SetIsNetworkIDAuthority(bool isAuthority)
 {
@@ -137,15 +131,11 @@ void NetworkIDManager::SetIsNetworkIDAuthority(bool isAuthority)
 	calledSetIsNetworkIDAuthority=true;
 }
 
-//-------------------------------------------------------------------------------------
-
 bool NetworkIDManager::IsNetworkIDAuthority(void) const
 {
 	RakAssert(calledSetIsNetworkIDAuthority);
 	return isNetworkIDAuthority;
 }
-
-//-------------------------------------------------------------------------------------
 
 unsigned short NetworkIDManager::GetSharedNetworkID( void )
 {
@@ -153,22 +143,18 @@ unsigned short NetworkIDManager::GetSharedNetworkID( void )
 	return sharedNetworkID;
 }
 
-//-------------------------------------------------------------------------------------
-
 void NetworkIDManager::SetSharedNetworkID( unsigned short i )
 {
 	RakAssert(calledSetIsNetworkIDAuthority);
 	sharedNetworkID = i;
 }
 
-//-------------------------------------------------------------------------------------
 void NetworkIDManager::SetExternalSystemAddress(SystemAddress systemAddress)
 {
 	RakAssert(calledSetIsNetworkIDAuthority);
 	RakAssert(systemAddress!=UNASSIGNED_SYSTEM_ADDRESS);
 	externalSystemAddress=systemAddress;
 }
-//-------------------------------------------------------------------------------------
 SystemAddress NetworkIDManager::GetExternalSystemAddress(void)
 {
 	RakAssert(calledSetIsNetworkIDAuthority);

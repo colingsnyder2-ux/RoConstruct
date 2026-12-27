@@ -278,11 +278,7 @@ namespace Ogre
 		}
 		return vd;
 	}
-}
 
-// ---- merged from OgreGeometryContext.cpp ----
-namespace Ogre
-{
 	GeometryContext* geometryContext;
 	boost::once_flag geometryOnce = BOOST_ONCE_INIT;
 
@@ -354,7 +350,6 @@ namespace Ogre
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 template std::_Tree_nod<std::_Tmap_traits<RBX::Reflection::PropertyDescriptor const*, RBX::Reflection::Value,
     std::less<RBX::Reflection::PropertyDescriptor const*>,

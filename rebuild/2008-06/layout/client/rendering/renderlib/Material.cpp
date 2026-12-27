@@ -193,8 +193,6 @@ int __fastcall roundUpToPowerOfTwo(int value)
 
 template class G3D::ReferenceCountedPointer<RBX::Render::TextureProxy>;
 
-// ---- merged from RenderMaterialNew.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <OgreMaterialManager.h>
 #include <OgreLogManager.h>
 

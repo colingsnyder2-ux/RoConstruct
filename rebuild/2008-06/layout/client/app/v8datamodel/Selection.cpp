@@ -60,13 +60,10 @@ namespace RBX
 	{
 		return std::find(selection->begin(), selection->end(), shared_from(instance)) != selection->end();
 	}
-}
 
 // UNSPLIT CANDIDATE (2026-11-08): AppUnit564_2008 family
 // Originals preserved; review before promotion.
 
-namespace RBX
-{
 	namespace Reflection
 	{
 		template int& Value::genericConvert<int>();
@@ -93,17 +90,7 @@ namespace RBX
 			}
 			return *result;
 		}
-	}
-}
 
-// ---- END AppUnit564_2008GenericConvert.cpp ----
-
-// ---- END AppUnit564_2008Selection.cpp ----
-
-namespace RBX
-{
-	namespace Reflection
-	{
 		// 0056ea60: float (0092bedc, G3D::iRound -> fld/fistp), double (0092bee8), bool (00929644); singleton<int> 0056cbc0
 		template<>
 		int& Value::convert<int>()
@@ -215,12 +202,7 @@ namespace RBX
 			return genericConvert<ContentId>();
 		}
 	}
-}
 
-// ---- END AppUnit564_2008ValueConvert.cpp ----
-
-namespace RBX
-{
 	void Selection::onEvent(const Instance* source, AncestorChanged event)
 	{
 		const Instance* sourceRoot = source->getParent() != NULL ? source->getParent()->getRootAncestor() : source;
@@ -235,7 +217,6 @@ namespace RBX
 	{
 		return selection->size() > 0 ? selection->back() : boost::shared_ptr<Instance>();
 	}
-
 }
 
 boost::shared_ptr<RBX::Instance> RBX::Selection::front() const
@@ -333,7 +314,6 @@ namespace RBX
 			raiseAdded(inst);
 		}
 	}
-
 }
 
 // 0055a190: explicit instantiation of the class the body at 0055a190 stores the vftable of (RTTI identity)

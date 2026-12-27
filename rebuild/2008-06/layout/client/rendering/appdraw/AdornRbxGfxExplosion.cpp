@@ -3419,7 +3419,6 @@ namespace Ogre
 		FBT_DEPTH = 0x2,
 		FBT_STENCIL = 0x4
 	};
-	class Light;
 	typedef std::vector<Light*> LightList;
 	typedef std::map<String, bool> UnaryOptionList;
 	typedef std::map<String, String> BinaryOptionList;
@@ -3632,7 +3631,6 @@ namespace Ogre
 	};
 
 	typedef unsigned long ResourceHandle;
-	class ManualResourceLoader;
 
 	class __declspec(dllimport) Resource : public StringInterface
 	{
@@ -4663,8 +4661,6 @@ namespace Ogre
 		SBF_ONE_MINUS_DEST_ALPHA,
 		SBF_ONE_MINUS_SOURCE_ALPHA
 	};
-
-	class MaterialPtr;
 
 	class __declspec(dllimport) Material : public Resource
 	{

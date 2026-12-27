@@ -162,7 +162,6 @@ namespace RBX
 			MovingNoPhysicsBase::onStep(dt, controller);
 		}
 #endif
-
 	}
 
 #ifdef NATIVE_SIMJOB_PENDING

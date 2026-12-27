@@ -37,15 +37,9 @@ namespace RBX
 		{
 			return isMemberOf(instance->getDescriptor());
 		}
-	}
-}
 
 // ROOT ctor 00570820 is in AppUnit570_2008Reflection.cpp. INFERRED: no address recorded yet for these three.
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		bool ClassDescriptor::operator==(const ClassDescriptor& other) const
 		{
 			return this == &other;
@@ -158,7 +152,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // One-build link TU (generated shape, link_autoresolve residue class "templates"): TypedPropertyDescriptor<T> virtual members for
 // the enum and object-pointer property types whose `template class` instantiation in the layout sources emits only the vtable.
 // Same bodies as OneBuildReflectionInst.cpp / NativeLinkReflectionBodies.cpp (RBX_ENUM_TPD): enum members go through
@@ -218,6 +211,5 @@ RBX_PTR_TYPE(Instance*)
 RBX_PTR_TYPE(PartInstance*)
 #undef RBX_ENUM_TYPE
 #undef RBX_PTR_TYPE
-
 }}
 #pragma float_control(pop)

@@ -75,7 +75,6 @@ namespace RBX
 	    "StarCount", "Appearance", &Sky::numStars, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<bool, 1> Sky::prop_CelestialBodiesShown(
 	    "CelestialBodiesShown", "Appearance", &Sky::drawCelestialBodies, Reflection::PropertyDescriptor::STANDARD);
-
 }
 
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sky, RBX::Instance, RBX::sSky>::Creator::create()
@@ -130,7 +129,6 @@ extern "C" void stopgapD_007fcac0(void) {}
 
 extern "C" void stopgapD_007ff500(void) {}
 
-// ---- Sky prop_SkyRt atexit destructors: orig: if(p=prop.ptr) free(p); prop.vtable = 0x80b730 (base BoundProp vtbl).
 // INFERRED: layout {vtbl@+0, ..., ptr@+0x18} from disasm (e.g. 976198/9761b0). Operates on a dummy, not the real static.
 struct StopgapSkyProp
 {

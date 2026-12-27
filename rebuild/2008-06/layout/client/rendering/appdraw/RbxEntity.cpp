@@ -296,7 +296,6 @@ namespace Ogre
 			mCameraNotified = true;
 		}
 	}
-
 }
 
 #undef OGRE_NONCLIENT_BUILD

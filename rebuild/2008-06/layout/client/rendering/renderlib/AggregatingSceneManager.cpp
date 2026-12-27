@@ -221,13 +221,6 @@ namespace RBX
 			return isReasonable(cframe.translation) && isFinite(cframe.rotation);
 		}
 
-	}
-}
-
-namespace RBX
-{
-	namespace RenderBase
-	{
 		void AggregatingSceneManager::Bucket::optimize(AggregatingSceneManager& sceneManager, double maxTime)
 		{
 			if (queue.size() * 4 < aggregationSize)
@@ -277,13 +270,6 @@ namespace RBX
 			}
 		}
 
-	}
-}
-
-namespace RBX
-{
-	namespace RenderBase
-	{
 		AggregatingSceneManager::AggregatingSceneManager(RenderSceneBase* renderScene) : SceneManager(renderScene) {}
 
 		AggregatingSceneManager::~AggregatingSceneManager() {}

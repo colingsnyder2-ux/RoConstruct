@@ -6,7 +6,6 @@
 
 namespace G3D
 {
-
 	class CoordinateFrame
 	{
 	public:

@@ -169,10 +169,7 @@ namespace RBX
 		    Ogre::Vector3(length * 0.5f, length * 0.5f, length), rotation);
 		drawMesh(mesh, world, textureMaterial);
 	}
-}
 
-// ---- merged from AdornRbxGfxSphere.cpp ----
-namespace RBX {
 class AdornMeshCache
 	{
 	public:
@@ -218,4 +215,3 @@ class AdornMeshCache
 		drawMesh(mesh, world, *(Ogre::MaterialPtr*)((char*)this + 0x24));
 	}
 }
-

@@ -450,7 +450,6 @@ namespace boost
 	{
 		return shared_ptr<RBX::Reflection::DescribedBase>(r, boost::detail::static_cast_tag());
 	}
-
 }
 
 namespace RBX
@@ -542,7 +541,6 @@ namespace RBX
 			addPair(NORM_X, "Right");
 			addPair(NORM_X_NEG, "Left");
 		}
-
 	}
 }
 

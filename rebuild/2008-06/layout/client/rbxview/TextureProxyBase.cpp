@@ -64,10 +64,8 @@ template void G3D::RenderDevice::sendIndices<unsigned short>(
 namespace RBX
 {
 	extern int renderMode;
-} // 00942ec4
+// 00942ec4
 
-namespace RBX
-{
 	namespace RenderBase
 	{
 		MaterialBase* createMaterial()

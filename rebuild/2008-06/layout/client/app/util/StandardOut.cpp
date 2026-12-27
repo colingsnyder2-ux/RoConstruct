@@ -32,7 +32,6 @@ namespace RBX
 	}
 
 	StandardOut::StandardOut() {}
-
 }
 
 template class std::_Container_base_aux_alloc_real<
@@ -66,5 +65,4 @@ namespace RBX
 				Notifier<StandardOut, StandardOutMessage>::raise(StandardOutMessage(type, message.c_str()));
 		}
 	}
-
 }

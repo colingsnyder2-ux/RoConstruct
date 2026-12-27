@@ -20,7 +20,6 @@ namespace G3D
 namespace RBX
 {
 	extern char sColor3Value[];
-
 }
 
 template void boost::detail::sp_counted_impl_pd<RBX::Value<G3D::Color3, RBX::sColor3Value>*,

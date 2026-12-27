@@ -74,7 +74,6 @@ namespace RBX
 		runService = shared_from(ServiceProvider::create<RunService>(newProvider));
 		Notifier<RunService, Heartbeat>::connect(runService, this);
 	}
-
 }
 
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::TimerService::Item> >;
@@ -88,7 +87,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Humanoid, RBX::
 template class boost::shared_ptr<RBX::Humanoid>;
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // 2008-06 native rows of the Creatable / FactoryProduct block 0048e6e0..004907ff and 00494940..00494a9f inside the
 // application range 0048c000..00498000 (Network/Player.cpp unit). Verified by
 // tests/record_native_app_unit48c_2008.py.  here.

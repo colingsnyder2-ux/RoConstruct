@@ -343,10 +343,6 @@ void RBX::Primitive::setSurfaceType(RBX::NormalId index, RBX::SurfaceType value)
 
 #define NATIVE_CLUMP_DECL
 
-namespace RBX
-{
-}
-
 #define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h
 
 namespace RBX
@@ -367,7 +363,6 @@ namespace RBX
 			return i < contacts.edges.size() ? contacts.edges[i] : NULL;
 		}
 	}
-
 }
 
 struct S_func_005e7440
@@ -389,7 +384,6 @@ namespace RBX
 	{
 		return rbx_static_cast<Joint*>(joints.edges[i]);
 	}
-
 }
 
 #undef _RELEASEASSERT
@@ -427,7 +421,6 @@ namespace RBX
 			return Geometry::nullGeometry();
 		}
 	}
-
 }
 
 #undef _RELEASEASSERT
@@ -507,7 +500,6 @@ namespace RBX
 		}
 		return NULL;
 	}
-
 }
 
 #undef _RELEASEASSERT
@@ -547,12 +539,8 @@ namespace RBX
 	float Primitive::getRadius() const { return geometry->getRadius(); }
 }
 
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
 // v8world/Contact2008.h / Joints2008.h (Edge on IPipelined2008.h) for the rbx_static_casts below, and Constants from
-#include "v8world/Contact2008.h"
-#include "v8world/Joints2008.h"
-#include "v8world/World2008.h"
 
 namespace RBX
 {
@@ -706,7 +694,6 @@ void Primitive::setController(Controller* _controller)
 		guid.copyDataFrom(g);
 		guidSetExternally = true;
 	}
-
 }
 
 template class G3D::Array<RBX::Edge*>;

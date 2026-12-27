@@ -469,10 +469,7 @@ namespace RBX
 		}
 		return NULL;
 	}
-}
 
-namespace RBX
-{
 #define RBX_SURFACE_CURSOR(Class, Cursor) \
 const std::string Class::getCursorName() const { return Cursor; } \
 MouseCommand* Class::isSticky() const { return new Class(workspace); }
@@ -497,10 +494,7 @@ RBX_MOTOR_TOOL(RightMotorTool, Controller::RIGHT_TRACK_INPUT)
 RBX_MOTOR_TOOL(LeftMotorTool, Controller::LEFT_TRACK_INPUT)
 RBX_MOTOR_TOOL(OscillateMotorTool, Controller::SIN_INPUT)
 #undef RBX_MOTOR_TOOL
-}
 
-namespace RBX
-{
 	char sFlatTool[] = "FlatTool";
 
 	const std::string FlatTool::getCursorName() const
@@ -520,10 +514,6 @@ namespace RBX
 		surface->getPartInstance()->join();
 	}
 
-}
-
-namespace RBX
-{
 	char sCloneTool[] = "Clone";
 
 	CloneTool::CloneTool(Workspace* workspace) : Named<MouseCommand, sCloneTool>(workspace) {}
@@ -562,10 +552,6 @@ namespace RBX
 		return NULL;
 	}
 
-}
-
-namespace RBX
-{
 	char sGrabTool[] = "Grab";
 
 	GrabTool::GrabTool(Workspace* workspace) : Named<MouseCommand, sGrabTool>(workspace), cursor("ArrowCursor") {}
@@ -605,7 +591,6 @@ namespace RBX
 	{
 		return new GrabTool(workspace);
 	}
-
 }
 
 template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Instance*> >;
@@ -650,7 +635,6 @@ namespace RBX
 		}
 		return NULL;
 	}
-
 }
 
 template class RBX::Reflection::TypedPropertyDescriptor<G3D::Vector3>;
@@ -707,10 +691,6 @@ namespace RBX
 		return this;
 	}
 
-}
-
-namespace RBX
-{
 	void ResizeTool::capturedDrag(int axisDelta)
 	{
 		if (!targetPV.expired())
@@ -783,10 +763,7 @@ namespace RBX
 	      remaining(0)
 	{
 	}
-}
 
-namespace RBX
-{
 	char sRocketTool[] = "Rocket";
 
 	MouseCommand* RocketTool::isSticky() const
@@ -805,10 +782,7 @@ namespace RBX
 		ServiceProvider::create<ContentProvider>(workspace)->load(ContentId::fromAssets("Fonts\\Rocket.rbxm"), result);
 		return boost::shared_static_cast<PartInstance>(result.front());
 	}
-}
 
-namespace RBX
-{
 	boost::shared_ptr<PartInstance> SlingshotTool::createProjectile()
 	{
 		std::vector<boost::shared_ptr<Instance> > result;

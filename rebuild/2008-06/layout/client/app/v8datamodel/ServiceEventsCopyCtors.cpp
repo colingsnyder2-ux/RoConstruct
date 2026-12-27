@@ -52,7 +52,6 @@ namespace boost
 		    boost::shared_ptr<const RBX::Instance>, boost::shared_ptr<RBX::Instance>(__cdecl*)(RBX::Instance*),
 		    list1<RBX::Instance*&> >(type<boost::shared_ptr<const RBX::Instance> >,
 		    boost::shared_ptr<RBX::Instance>(__cdecl*&)(RBX::Instance*), list1<RBX::Instance*&>&, long);
-
 	}
 }
 

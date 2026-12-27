@@ -68,7 +68,6 @@ template class std::_Vector_const_iterator<RBX::Listener<RBX::Workspace, RBX::Dr
 template class std::_Vector_iterator<RBX::Listener<RBX::Workspace, RBX::DrawChanged>*,
     std::allocator<RBX::Listener<RBX::Workspace, RBX::DrawChanged>*> >;
 
-// ---- merged from CWorkspace_FinalRelease.cpp ----
 // declares ("INFERRED: 0046b740 tail-jumps to cleanup 0046b0e0") and no unit defined: the ATL FinalRelease hook a
 void CWorkspace::FinalRelease()
 {
@@ -229,8 +228,6 @@ HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnk
 	return ATL::CComObject<CWorkspace>::CreateInstance(result);
 }
 
-// ---- merged from Content.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <afxwin.h>
 #include "CContent.h"
 #include "util/Http.h"
@@ -272,9 +269,6 @@ template class boost::shared_ptr<RBX::ContentProvider>;
 extern const IID IID_IContent = {0xd63f927a, 0x1170, 0x4239, {0x9c, 0x1d, 0x06, 0xe8, 0xa6, 0x58, 0xf3, 0x00}};
 extern const CLSID CLSID_Content = {0x19821fdd, 0x546e, 0x4284, {0xa9, 0x25, 0xb2, 0xc5, 0xd7, 0xcc, 0x30, 0x84}};
 
-
-// ---- merged from CWorkspaceMethods.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <boost/iostreams/copy.hpp>
 #include "CWebToolbox.h"
 #include "script/ScriptContext.h"
@@ -310,10 +304,6 @@ HRESULT __stdcall CWorkspace::Close() {
     return S_OK;
 }
 
-extern HRESULT validateWorkspaceSiteUrl(const wchar_t*);
-extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
-extern const CLSID workspaceSiteErrorContext;
-
 void CWorkspace::insert(RBX::ContentId id, bool tree) {
     std::auto_ptr<std::istream> content(RBX::ServiceProvider::create<RBX::ContentProvider>(dataModel.get())->getContent(id));
     insert(*content, tree);
@@ -335,10 +325,8 @@ HRESULT __stdcall CWorkspace::Insert(BSTR url) {
     }
 }
 
-extern const CLSID workspaceSiteErrorContext;
 extern void __cdecl reportWorkspaceHResult(int, HRESULT, const char*, int);
 extern __declspec(noreturn) void __cdecl raiseWorkspaceError(HRESULT, REFCLSID);
-extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 
 #define CHECK_RESULT(expr, line) ((void)(!(expr) || (reportWorkspaceHResult(1, (expr), ".\\Workspace.cpp", line), raiseWorkspaceError((expr), workspaceSiteErrorContext), 0)))
 
@@ -400,9 +388,6 @@ HRESULT __stdcall CWorkspace::ExecScript(BSTR script, VARIANT a, VARIANT b, VARI
         return ExecUrlScript(original, a, b, c, d, result);
     return execScript(text.c_str(), a, b, c, d, result);
 }
-
-extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
-extern const CLSID workspaceSiteErrorContext;
 
 HRESULT __stdcall CWorkspace::ExecUrlScript(BSTR url, VARIANT a, VARIANT b, VARIANT c, VARIANT d, SAFEARRAY** result) {
     try {

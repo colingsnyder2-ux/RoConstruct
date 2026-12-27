@@ -16,15 +16,9 @@ namespace RBX
 	template Soundscape::SoundService* ServiceProvider::find<Soundscape::SoundService>() const;
 
 	template Network::Server* ServiceProvider::find<Network::Server>() const;
-}
 
-namespace RBX
-{
 	template ContentProvider* ServiceProvider::find<ContentProvider>() const; // 0041ed60
-}
 
-namespace RBX
-{
 	template StarterPackService* ServiceProvider::find<StarterPackService>() const; // 00490d70
 	template TimerService* ServiceProvider::find<TimerService>() const;             // 00490f10
 }

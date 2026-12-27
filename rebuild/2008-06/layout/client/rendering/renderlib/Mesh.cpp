@@ -376,13 +376,6 @@ namespace RBX
 			else
 				vertexVAR.set(0, v);
 		}
-	}
-}
-
-namespace RBX
-{
-	namespace RenderBase
-	{
 
 		void Mesh::sendGeometry(const Level* level, G3D::RenderDevice* rd)
 		{
@@ -403,13 +396,7 @@ namespace RBX
 			rd->endIndexedPrimitives();
 			debugAssert(rd); // INFERRED disabled invariant in original release code.
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace RenderBase
-	{
 		// INFERRED name: original 0054ab40 accesses the shared registry/once state.
 		static Ogre::GeometryContext* geometryContextForMesh()
 		{
@@ -430,25 +417,13 @@ namespace RBX
 				context->names.erase(context->names.find(subMesh));
 			}
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace RenderBase
-	{
 		const G3D::ReferenceCountedPointer<Mesh::Level> Mesh::detailLevel(float detail) const
 		{
 			int index = detailIndex(detail);
 			return levels[index].getPointer();
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace RenderBase
-	{
 		void Mesh::computeDirectionalShadowVolume(const G3D::CoordinateFrame& cframe, const G3D::Vector3& wsLightVector,
 		    G3D::Array<int>& indexArray, G3D::Array<G3D::Vector3>& shadowVertex, bool generateLightCap) const
 		{
@@ -520,13 +495,6 @@ namespace RBX
 			}
 		}
 
-	}
-}
-
-namespace RBX
-{
-	namespace RenderBase
-	{
 		Mesh::ShadowSurface::ShadowSurface() {}
 
 		Mesh::ShadowSurface::~ShadowSurface() {}
@@ -566,7 +534,6 @@ namespace Wml
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern "C" void(__cdecl* _imp___invalid_parameter_noinfo)();
 
 struct Element
@@ -597,7 +564,6 @@ Element& ElementVector::at(unsigned int _Pos)
 #pragma float_control(pop)
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {

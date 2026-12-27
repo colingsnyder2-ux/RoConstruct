@@ -259,7 +259,6 @@ namespace RBX
 		{
 			element->setValue(getValue(instance));
 		}
-
 	}
 }
 

@@ -46,13 +46,10 @@ namespace RBX
 		lock.Unlock();
 		return 0;
 	}
-}
 
 // Narrow include: util/MarshalWindow.h (CMarshalWindow) instead of util/MarshaledListener.h, whose stray '}'
 // (core header, proposal filed) breaks every includer. The two declarations below match MarshaledListener.h exactly.
 
-namespace RBX
-{
 	CMarshalWindow* __cdecl acquireMarshalWindow();
 	void __cdecl releaseMarshalWindow(CMarshalWindow*);
 	extern std::map<DWORD, CMarshalWindow*> marshalWindows;
@@ -93,7 +90,6 @@ namespace RBX
 template class ATL::CWindowImplBaseT<ATL::CWindow, ATL::CWinTraits<1442840576, 0> >;
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {

@@ -219,21 +219,13 @@ namespace RBX
 		{
 			classDescriptor.PropertyContainer::declare(this);
 		}
-	}
-}
 
 // body; the allItems vector and Type base destruction are inline in the target).
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		EnumDescriptor::~EnumDescriptor()
 		{
 			allEnums().erase(std::find(allEnums().begin(), allEnums().end(), this));
 		}
-	}
-}
 
 // 2008-06 native RBX::Reflection::EnumDescriptor members of the reflection type unit (0056bf90..0056c520 lies
 // between the signal unit 0056a590..0056bd8f and the TypedPropertyDescriptor/Value rows of Inferred_0056f0b0.cpp).
@@ -242,21 +234,15 @@ namespace RBX
 
 // 00491480
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		std::string PropertyDescriptor::getStringValue(const DescribedBase* instance) const
 		{
 			hasStringValue();
 			return std::string("");
 		}
-
 	}
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {
@@ -343,13 +329,7 @@ namespace RBX
 		template bool RefPropDescriptor<Network::Players, Network::Player>::isReadOnly() const;
 		template bool RefPropDescriptor<Network::Players, Network::Player>::equalValues(
 		    const DescribedBase*, const DescribedBase*) const;
-	}
-}
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		template<>
 		void RefPropDescriptor<Instance, Instance>::readValue(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
@@ -357,10 +337,6 @@ namespace RBX
 			binder.announceIDREF(element, instance, this);
 		}
 
-	}
-}
-
-namespace RBX { namespace Reflection {
 		template<typename Class, typename ReturnType>
 		void RefPropDescriptor<Class, ReturnType>::assignIDREF(DescribedBase* instance, const InstanceHandle& handle) const
 		{
@@ -398,12 +374,10 @@ namespace RBX { namespace Reflection {
 #undef RBX_REF_ALL
 
 #undef RBX_REF_COMMON
-
 }}
 #pragma float_control(pop)
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {
@@ -413,18 +387,13 @@ namespace RBX
 		{
 			value = getEnumValue(instance);
 		}
-
 	}
-}
 
-namespace RBX
-{
 	template<> std::string StringConverter<G3D::Vector2int16>::convertToString(const G3D::Vector2int16& value) {
 		char buf[64]; std::sprintf(buf, "%d, %d", (int)value.x, (int)value.y); return buf;
 	}
-}
 
-namespace RBX { namespace Reflection {
+ namespace Reflection {
 		// INFERRED: header-inline in the exe (no address); returns the member.
 		const SignatureDescriptor& SignalDescriptor::getSignature() const { return signature; }
 
@@ -466,26 +435,17 @@ template<> void TypedPropertyDescriptor<E>::readValue(DescribedBase* instance, c
 		template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::FrameRateManagerMode>::hasStringValue() const;
 		template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::GraphicsMode>::hasStringValue() const;
 		template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::ShadowMode>::hasStringValue() const;
-
-}}
-
-namespace RBX
-{
-	SimBody::~SimBody() {}
 }
 
-namespace RBX { namespace Reflection {
+	SimBody::~SimBody() {}
+
+ namespace Reflection {
 		bool PropertyDescriptor::setStringValue(DescribedBase* instance, const std::string& text) const
 		{
 			hasStringValue();
 			return false;
 		}
-	} }
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		template<class Class, typename Enum>
 		bool EnumPropDescriptor<Class, Enum>::sub_00448c20(DescribedBase* instance, int intValue) const
 		{
@@ -496,7 +456,6 @@ namespace RBX
 			}
 			return false;
 		}
-
 	}
 }
 

@@ -257,7 +257,6 @@ namespace RBX
 			Notifier<World, AssemblyPhysicsOff>::raise(e);
 		}
 	}
-
 }
 
 #undef _RELEASEASSERT
@@ -333,7 +332,6 @@ template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings, enum RBX:
 
 template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings, enum RBX::World::EThrottle>;
 
-// ---- merged from WorldJointRotate.cpp ----
 namespace RBX
 {
 	RotateJoint::RotateJoint(
@@ -426,8 +424,6 @@ namespace RBX
 	bool ContactManager::ignoreBool = false;                            // INFERRED: address unknown, zero
 }
 
-// ---- merged from WorldJoint.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Math.h"
 
 namespace RBX
@@ -490,13 +486,8 @@ namespace RBX
 
 #include "v8world/SimJobStage2008.h"
 #include "v8world/ClumpStage.h"
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define RBX_PROFILING_MARK_NOINLINE
 #undef _RELEASEASSERT
-#include "v8world/CleanStage2008.h"
-#include "v8world/SpatialHash2008.h"
-#include "v8world/SimJobStage2008.h"
-#include "v8world/ClumpStage.h"
 
 namespace RBX
 {
@@ -583,11 +574,9 @@ namespace RBX
 	template void Notifier<World, AutoDestroy>::raise(AutoDestroy) const;
 	template void Notifier<World, AssemblyPhysicsOn>::raise(AssemblyPhysicsOn) const;
 	template void Notifier<World, AssemblyPhysicsOff>::raise(AssemblyPhysicsOff) const;
-}
 
 // World +0x88 is a CleanStage under the kernel-stages opt-in (first native-flags include; 2008 StageType numbering).
-namespace RBX
-{
+
 	// 005e9240: mov ecx, [ecx+0x88]; jmp CleanStage::onJointPrimitiveNulling 0064a420
 	#pragma auto_inline(off)
 void World::onJointPrimitiveNulling(Joint* j, Primitive* p)
@@ -778,5 +767,4 @@ namespace RBX
 		delete jointStage;
 		delete contactManager;
 	}
-
 }

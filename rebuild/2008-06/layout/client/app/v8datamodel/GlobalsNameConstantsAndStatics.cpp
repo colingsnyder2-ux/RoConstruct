@@ -5,7 +5,6 @@
 
 class CRenderSettings;
 struct Local_00407ef0_Manager;
-struct UnkIface;
 
 namespace RBX
 {
@@ -51,7 +50,6 @@ namespace RBX
 }
 
 Local_00407ef0_Manager* g_0096C268 = 0;
-UnkIface* g_0096d510 = 0;
 extern const const RBX::Name* g_0096ee18;
 const const RBX::Name* g_0096ee18 = 0;
 extern const const RBX::Name* g_00973cd4;

@@ -21,7 +21,6 @@ namespace RBX
 
 		LDrawParser::~LDrawParser() {}
 
-		extern std::auto_ptr<LDraw2RobloxMapRoot> currentMap;
 		typedef char LDrawPartSize[sizeof(LDrawCommand) == 0x90 ? 1 : -1];
 
 		void LDrawParser::parse(std::ostream& out)
@@ -87,7 +86,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 namespace RBX
 {

@@ -495,7 +495,6 @@ bool RakPeer::Startup( unsigned short maxConnections, int _threadSleepTimer, Soc
 				}
 
 				// SetThreadPriority(processPacketsThreadHandle, THREAD_PRIORITY_HIGHEST);
-
 			}
 
 #else
@@ -527,7 +526,6 @@ bool RakPeer::Startup( unsigned short maxConnections, int _threadSleepTimer, Soc
 
 			while (  /*isRecvfromThreadActive==false || */isMainLoopThreadActive == false )
 				RakSleep(10);
-
 		}
 	}
 
@@ -636,7 +634,6 @@ Packet* RakPeer::ReceiveIgnoreRPC( void )
 				}
 			}
 		}
-
 	} while(packet==0);
 
 #ifdef _DEBUG
@@ -759,7 +756,6 @@ void RakPeer::Ping( const char* host, unsigned short remotePort, bool onlyReplyO
 		bitStream.GetNumberOfBytesUsed(),
 		( char* ) host,
 		remotePort);
-
 }
 
 void RakPeer::SendBuffered( const char *data, int numberOfBitsToSend, PacketPriority priority, PacketReliability reliability, char orderingChannel, SystemAddress systemAddress, bool broadcast, RemoteSystemStruct::ConnectMode connectionMode )
@@ -1059,7 +1055,6 @@ void RakPeer::ParseConnectionRequestPacket( RakPeer::RemoteSystemStruct *remoteS
 }
 
 #include "RakNetDefines.h"
-#include "RakPeer.h"
 #include "RakNetTypes.h"
 #ifdef _WIN32
 #include <process.h>
@@ -1069,20 +1064,8 @@ void RakPeer::ParseConnectionRequestPacket( RakPeer::RemoteSystemStruct *remoteS
 #include <pthread.h>
 #endif
 #include <ctype.h> // toupper
-#include <string.h>
-#include "GetTime.h"
-#include "MessageIdentifiers.h"
 #include "DS_HuffmanEncodingTree.h"
-#include "Rand.h"
-#include "PluginInterface.h"
-#include "StringCompressor.h"
-#include "StringTable.h"
 #include "NetworkIDObject.h"
-#include "SHA1.h"
-#include "RakSleep.h"
-#include "RouterInterface.h"
-#include "RakAssert.h"
-#include "NetworkIDManager.h"
 #if !defined ( __APPLE__ ) && !defined ( __APPLE_CC__ )
 #include <stdlib.h> // malloc
 #endif
@@ -1161,7 +1144,6 @@ static const unsigned int SYN_COOKIE_OLD_RANDOM_NUMBER_DURATION = 10000;
 //static const unsigned int UPDATE_THREAD_POLL_TIME=30;
 
 //#define _TEST_AES
-
 
 void RakPeer::DisableSecurity( void )
 {
@@ -1319,7 +1301,6 @@ void RakPeer::CloseConnection( const SystemAddress target, bool sendDisconnectio
 	{
 		messageHandlerList[j]->OnCloseConnection(this, target);
 	}
-
 }
 
 bool RakPeer::IsConnected( const SystemAddress systemAddress )
@@ -1700,7 +1681,6 @@ bool RakPeer::ValidSendTarget(SystemAddress systemAddress, bool broadcast)
 	return false;
 }
 #pragma float_control(precise, off, push)
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/PhysicsSenders2008.h"
 #include "Network/NetworkSettings.h"
 #include "AppUnit49C_2008/Streaming2008.h"
@@ -1795,7 +1775,6 @@ bool RakPeer::RPC( const char* uniqueID, const RakNet::BitStream *bitStream, Pac
 /// License as published by the Free
 /// Software Foundation; either version 2 of the License, or (at your
 /// option) any later version.
-
 
 void RakPeer::SetMaximumIncomingConnections( unsigned short numberAllowed )
 {
@@ -2006,7 +1985,6 @@ void RakPeer::ApplyNetworkSimulator( double maxSendBPS, unsigned short minExtraP
 	_maxSendBPS=maxSendBPS;
 	_minExtraPing=minExtraPing;
 	_extraPingVariance=extraPingVariance;
-
 }
 
 void RakPeer::GenerateSYNCookieRandomNumber( void )
@@ -2393,7 +2371,6 @@ void* UpdateNetworkLoop( void* arguments )
 		rakPeer->RunUpdateCycle();
 
 		RakSleep(rakPeer->threadSleepTimer);
-
 	}
 
 	rakPeer->isMainLoopThreadActive = false;
@@ -3153,8 +3130,6 @@ inline Packet *AllocPacket(unsigned dataSize, unsigned char *data)
 	p->deleteData=true;
 	return p;
 }
-
-// --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 bool RakPeer::RunUpdateCycle( void )
 {
@@ -4289,7 +4264,6 @@ void ProcessNetworkPacket( const unsigned int binaryAddress, const unsigned shor
 				SocketLayer::Instance()->SendTo( rakPeer->connectionSockets[connectionSocketIndex], (char*)&c, 2, systemAddress.binaryAddress, systemAddress.port );
 			}
 		}
-
 	}
 
 	// See if this datagram came from a connected system
@@ -4471,7 +4445,6 @@ void RakPeer::RemoveFromBanList( const char *IP )
 		delete [] temp->IP;
 		delete temp;
 	}
-
 }
 
 bool RakPeer::IsBanned( const char *IP )
@@ -4574,16 +4547,10 @@ namespace RBX
 			: replicator(replicator)
 		{
 		}
-	}
-}
 
 // PartItem::receive 004c8150 uses the declarations in Network/PhysicsSenders2008.h (PartItem::receive) and
 // Network/PhysicsReplication.h (IPhysicsSender::readPosition 004ca5c0, error string 008268e8).
 
-namespace RBX
-{
-	namespace Network
-	{
 		// 004c8150
 		void InterpolatingPhysicsReceiver::PartItem::receive(RakNet::BitStream& bitStream, unsigned int timestamp, ModelInstance* character)
 		{
@@ -4633,16 +4600,10 @@ namespace RBX
 					interval = interval * 0.8 + delta * 0.2;
 			}
 		}
-	}
-}
 
 // receivePacket 004c9120 additionally reaches the Replicator (findTargetPlayer slot 17, deserializeInstanceRef
 // 004a8b60), Player::getCharacter (+0x170) and the multi_index modify through boost::bind.
 
-namespace RBX
-{
-	namespace Network
-	{
 		// 004c9120
 		void InterpolatingPhysicsReceiver::receivePacket(RakNet::BitStream& bitStream, unsigned int timeStamp)
 		{
@@ -4704,13 +4665,7 @@ namespace RBX
 				}
 			}
 		}
-	}
-}
 
-namespace RBX
-{
-	namespace Network
-	{
 		// 004c6dc0
 		void InterpolatingPhysicsReceiver::PartItem::interpolate(const History& from, const History& to, float alpha)
 		{

@@ -517,7 +517,6 @@ namespace boost
 			{
 				m_style_parser = s;
 			}
-
 		}
 	}
 }

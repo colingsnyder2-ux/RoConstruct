@@ -206,7 +206,6 @@ namespace RBX
 	{
 		return boost::shared_ptr<Hat>(new Hat(), Creatable<Instance>::Deleter());
 	}
-
 }
 
 template RBX::Reflection::EnumPropDescriptor<class RBX::Camera, enum RBX::Camera::CameraType>::EnumPropDescriptor(

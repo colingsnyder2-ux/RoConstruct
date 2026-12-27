@@ -226,7 +226,6 @@ void PacketLogger::OnInternalPacket(InternalPacket *internalPacket, unsigned fra
 					IDTOString(internalPacket->data[1+sizeof(int)]), internalPacket->dataBitLength,time,
 					localSystemAddress.binaryAddress, localSystemAddress.port, remoteSystemAddress.binaryAddress, remoteSystemAddress.port, suffix);
 			}
-
 		}
 		else if (internalPacket->data[0]==ID_RPC || (internalPacket->dataBitLength>(sizeof(unsigned char)+sizeof(RakNetTime))*8 && internalPacket->data[0]==ID_TIMESTAMP && internalPacket->data[sizeof(unsigned char)+sizeof(RakNetTime)]==ID_RPC))
 		{

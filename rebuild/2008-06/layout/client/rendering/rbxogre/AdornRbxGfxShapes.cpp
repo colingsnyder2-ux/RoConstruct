@@ -265,7 +265,6 @@ namespace RBX
 	                                             "\t}\n"
 	                                             "}\n";
 	static Ogre::MaterialPtr explosionMaterial;
-
 }
 
 namespace Ogre
@@ -285,10 +284,7 @@ namespace RBX
 		for (int i = 0; i < (int)mesh->getNumSubMeshes(); ++i)
 			renderNode->setSphere(mesh->getSubMesh(i), bounds);
 	}
-}
 
-namespace RBX
-{
 	namespace LDraw2Lua
 	{
 		std::string resolveMapPath(const char*);

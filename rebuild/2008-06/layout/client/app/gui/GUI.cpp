@@ -108,7 +108,6 @@ namespace RBX
 	namespace Network
 	{
 		class Player;
-
 	}
 }
 
@@ -289,10 +288,7 @@ namespace RBX
 	}
 
 	G3D::Vector2 GuiRoot::canvasSize;
-}
 
-namespace RBX
-{
 	bool ChatButton::isVisible() const
 	{
 		Network::Players* players = ServiceProvider::find<Network::Players>(this);
@@ -397,10 +393,7 @@ namespace RBX
 	}
 
 	ChatButton::ChatButton(Adorn* adorn, const std::string& name) : UnifiedImageWidget(adorn, name) {}
-}
 
-namespace RBX
-{
 	// 00600f90 ??0RelativePanel@RBX@@QAE@ABVLayout@1@@Z (registry identity, unique body): TopMenuBar() 005cf6d0, the
 	// eleven RelativePanel vtables, offset (Vector2int16, +0x164/+0x166) zeroed, then init(layout) 00573480.
 	RelativePanel::RelativePanel(const Layout& layout)

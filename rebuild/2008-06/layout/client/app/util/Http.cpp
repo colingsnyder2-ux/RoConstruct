@@ -305,13 +305,7 @@ std::string HttpNegotiation::negotiate(const char* address, const char* suggesti
 	}
 }
 
-// ---- merged from HttpRequest.cpp ----
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // Request and read bodies match; other stream helpers and runtime ABI remain unverified.
-
-
-
-
 
 namespace RBX
 {
@@ -567,12 +561,7 @@ namespace RBX
 				httpRequestAlternate(false, input, false, headers, response);
 		}
 	}
-}
 
-
-namespace RBX
-{
-	extern bool skipTrustCheck;
 	extern boost::once_flag trustCheckOnce;
 	void initializeTrustCheck();
 
@@ -623,5 +612,4 @@ namespace RBX
 		}
 		}
 	}
-
 }

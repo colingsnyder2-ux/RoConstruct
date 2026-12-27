@@ -60,12 +60,8 @@ namespace RBX
 				allClasses().insert(iter, this);
 			}
 		}
-
 	}
-}
 
-namespace RBX
-{
 	namespace Network
 	{
 		extern const char* const sPlayer = "Player";

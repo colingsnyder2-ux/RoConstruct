@@ -26,5 +26,4 @@ namespace RBX
 		weld->setC1(gadgetCoord);
 		weld->setParent(humanoidPart);
 	}
-
 }

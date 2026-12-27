@@ -7,7 +7,6 @@
 
 namespace RBX
 {
-
 	struct SimBody
 	{
 		char opaque[12];
@@ -185,6 +184,5 @@ namespace RBX
 				}
 			}
 		}
-
 	}
 }
