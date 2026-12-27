@@ -112,11 +112,6 @@ namespace RBX
 	int spatialHashLevels = 4;            // 009625a8 (.data, initial 4; INFERRED name, SpatialHash2008.h)
 	int renderMode = 0;                   // INFERRED: address unknown, zero-initialised
 
-	namespace HUMAN
-	{
-		float freefallYawLimitGain = 120000.0f;
-	}
-
 	namespace ViewNew
 	{
 		bool useBevels = true;      // 009413c0 (.data, initial 1)

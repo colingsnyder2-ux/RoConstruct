@@ -387,7 +387,6 @@ template void RBX::Name::callDoDeclare<RBX::sFeature>();
 template boost::shared_ptr<RBX::Visit> RBX::Creatable<RBX::Instance>::create<RBX::Visit>();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Visit, RBX::Instance, RBX::sVisit>::Creator::create()
     const;
-template boost::detail::shared_count::shared_count(RBX::GameSettings*, RBX::Creatable<RBX::Instance>::Deleter);
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::GameSettings, RBX::GlobalSettings::Item,
     RBX::sGameSettings>::Creator::create() const;
 template class boost::shared_ptr<RBX::ChangeHistoryService>;

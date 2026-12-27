@@ -87,14 +87,8 @@ struct Q2Global9336b0
 };
 
 // real name: RBX CXTPReportDataAllocatorData::ms_dwRefs (0x97e10c, .bss) - alias needed if renamed
-volatile long g_0097e10c = 0;
 // 0x97273c .bss
-extern "C" long g_registryOnceFlag = 0;
 // 0x96df6c .bss (real name: ATL throttleCriticalSection local static, a CCriticalSection)
-CRITICAL_SECTION g_viewCs;
-Q2Global9336b0 g_q2_9336b0;
 // 0x942850 .data identity matrix
-Mat4 g_identity = {{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}};
 // .rdata 0x81cd1c ColourValue::White
-extern const float g_white[4] = {1.0f, 1.0f, 1.0f, 1.0f};
 // .rdata 0x84d750 particle script text
