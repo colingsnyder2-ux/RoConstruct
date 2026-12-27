@@ -27,12 +27,6 @@ namespace RBX
 
 	GameTool::~GameTool() {}
 
-	template<>
-	MouseCommand* TToolVerb<GameTool, RunStateVerb>::newMouseCommand()
-	{
-		return new GameTool(dataModel->getWorkspace());
-	}
-
 	MouseCommand* GameTool::isSticky() const
 	{
 		return new GameTool(workspace);

@@ -53,49 +53,27 @@ namespace RBX
 	}
 
 	// 005a0de0
-	template<> MouseCommand* TToolVerb<AnchorTool, RunStateVerb>::newMouseCommand()
-	{
-	    return new AnchorTool(dataModel->getWorkspace());
-	}
-
-	template<> MouseCommand* TToolVerb<LockTool, RunStateVerb>::newMouseCommand()
-	{
-	    return new LockTool(dataModel->getWorkspace());
-	}
-
-	template<> MouseCommand* TToolVerb<FillTool, RunStateVerb>::newMouseCommand() { return new FillTool(dataModel->getWorkspace()); }
-	template<> MouseCommand* TToolVerb<DropperTool, RunStateVerb>::newMouseCommand() { return new DropperTool(dataModel->getWorkspace()); }
-	template<> MouseCommand* TToolVerb<ModelSetPrimaryPartTool, RunStateVerb>::newMouseCommand() { return new ModelSetPrimaryPartTool(dataModel->getWorkspace()); }
-
-	SurfaceTool::SurfaceTool(Workspace* workspace) : MouseCommand(workspace), surface(NULL) {}
 }
 
 #undef _RELEASEASSERT
 
 namespace RBX {
-#define RBX_SURFACE_FACTORY(T) \
-template<> MouseCommand* TToolVerb<T, RunStateVerb>::newMouseCommand() { return new T(dataModel->getWorkspace()); } \
+#define RBX_SURFACE_NAME(T) \
 template<> const Name& Named<SurfaceTool, s##T>::getName() const { return NativeToolName<T>::get(); }
-	RBX_SURFACE_FACTORY(GlueTool)
-	RBX_SURFACE_FACTORY(WeldTool)
-	RBX_SURFACE_FACTORY(StudsTool)
-	RBX_SURFACE_FACTORY(InletTool)
-	RBX_SURFACE_FACTORY(HingeTool)
-	RBX_SURFACE_FACTORY(RightMotorTool)
-	RBX_SURFACE_FACTORY(LeftMotorTool)
-	RBX_SURFACE_FACTORY(OscillateMotorTool)
-#undef RBX_SURFACE_FACTORY
+	RBX_SURFACE_NAME(GlueTool)
+	RBX_SURFACE_NAME(WeldTool)
+	RBX_SURFACE_NAME(StudsTool)
+	RBX_SURFACE_NAME(InletTool)
+	RBX_SURFACE_NAME(HingeTool)
+	RBX_SURFACE_NAME(RightMotorTool)
+	RBX_SURFACE_NAME(LeftMotorTool)
+	RBX_SURFACE_NAME(OscillateMotorTool)
+#undef RBX_SURFACE_NAME
 	}
 
 #undef _RELEASEASSERT
 
 	namespace RBX {
-	template<> MouseCommand* TToolVerb<CloneTool, RunStateVerb>::newMouseCommand() { return new CloneTool(dataModel->getWorkspace()); }
-	template<> MouseCommand* TToolVerb<FlatTool, RunStateVerb>::newMouseCommand() { return new FlatTool(dataModel->getWorkspace()); }
-	template<> MouseCommand* TToolVerb<GrabTool, RunStateVerb>::newMouseCommand() { return new GrabTool(dataModel->getWorkspace()); }
-	template<> MouseCommand* TToolVerb<HammerTool, RunStateVerb>::newMouseCommand() { return new HammerTool(dataModel->getWorkspace()); }
-	template<> MouseCommand* TToolVerb<LaserTool, RunStateVerb>::newMouseCommand() { return new LaserTool(dataModel->getWorkspace()); }
-
 	extern template boost::shared_ptr<ModelInstance> Creatable<Instance>::create<ModelInstance>();
 
 	boost::shared_ptr<ModelInstance> Workspace::group(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
@@ -246,19 +224,6 @@ namespace RBX
 
 #undef _RELEASEASSERT
 namespace RBX {
-	template<> MouseCommand* TToolVerb<ArrowTool,RunStateVerb>::newMouseCommand() {
-	    return new ArrowTool(this->dataModel->getWorkspace());
-	}
-
-	template<> MouseCommand* TToolVerb<ModelSetFrontTool, RunStateVerb>::newMouseCommand() { return new ModelSetFrontTool(dataModel->getWorkspace()); }
-	template<> MouseCommand* TToolVerb<NullTool,RunStateVerb>::newMouseCommand() {
-	    return new NullTool(this->dataModel->getWorkspace());
-	}
-	template<> MouseCommand* TToolVerb<ResizeTool, RunStateVerb>::newMouseCommand() {
-	    return new ResizeTool(dataModel->getWorkspace());
-	}
-	template<> MouseCommand* TToolVerb<RocketTool,RunStateVerb>::newMouseCommand() { return new RocketTool(dataModel->getWorkspace()); }
-	template<> MouseCommand* TToolVerb<SlingshotTool,RunStateVerb>::newMouseCommand() { return new SlingshotTool(dataModel->getWorkspace()); }
 	// Named<...>::getName for the tool classes.
 
 	template<> const Name& Named<MouseCommand, sCloneTool>::getName() const { return NativeToolName<CloneTool>::get(); }

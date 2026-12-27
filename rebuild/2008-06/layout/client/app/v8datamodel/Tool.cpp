@@ -613,66 +613,6 @@ namespace RBX
 		return Name::declare<sToolMouseCommand>();
 	}
 
-template<class Tool, class Base> void TToolVerb<Tool, Base>::doIt(IDataState*)
-{
-    if (isChecked()) this->dataModel->getWorkspace()->setNullMouseCommand();
-    else this->dataModel->getWorkspace()->setMouseCommand(newMouseCommand());
-}
-
-#define TOOL_VERBS(M) \
-    M(ArrowTool) M(ResizeTool) M(AxisMoveTool) M(FlatTool) M(GlueTool) M(WeldTool) \
-    M(StudsTool) M(InletTool) M(HingeTool) M(RightMotorTool) M(LeftMotorTool) \
-    M(OscillateMotorTool) M(ModelSetFrontTool) M(ModelSetPrimaryPartTool) M(AnchorTool) \
-    M(LockTool) M(FillTool) M(DropperTool) M(NullTool) M(GameTool) M(GrabTool) \
-    M(CloneTool) M(HammerTool) M(SlingshotTool) M(RocketTool) M(LaserTool)
-
-#define INSTANTIATE(T) \
-    template void TToolVerb<T, RunStateVerb>::doIt(IDataState*);
-TOOL_VERBS(INSTANTIATE)
-
-	template<class Tool, class Base>
-	bool TToolVerb<Tool, Base>::isChecked() const
-	{
-		MouseCommand* command = dataModel->getWorkspace()->getCurrentMouseCommand();
-		if (command)
-			return typeid(Tool) == typeid(*command);
-		return false;
-	}
-
-	template bool TToolVerb<ResizeTool, RunStateVerb>::isChecked() const;
-
-	template bool TToolVerb<AxisMoveTool, RunStateVerb>::isChecked() const;
-
-	template bool TToolVerb<AnchorTool, RunStateVerb>::isChecked() const;
-	template bool TToolVerb<LockTool, RunStateVerb>::isChecked() const;
-
-	template bool TToolVerb<RocketTool, RunStateVerb>::isChecked() const;
-	template bool TToolVerb<SlingshotTool, RunStateVerb>::isChecked() const;
-
-	template bool TToolVerb<ArrowTool, RunStateVerb>::isChecked() const;
-	template bool TToolVerb<NullTool, RunStateVerb>::isChecked() const;
-	template bool TToolVerb<FillTool, RunStateVerb>::isChecked() const;
-	template bool TToolVerb<DropperTool, RunStateVerb>::isChecked() const;
-	template bool TToolVerb<ModelSetPrimaryPartTool, RunStateVerb>::isChecked() const;
-
-#define RBX_TOOL_CHECKED(T) template bool TToolVerb<T, RunStateVerb>::isChecked() const;
-	RBX_TOOL_CHECKED(GlueTool)
-	RBX_TOOL_CHECKED(WeldTool)
-	RBX_TOOL_CHECKED(StudsTool)
-	RBX_TOOL_CHECKED(InletTool)
-	RBX_TOOL_CHECKED(HingeTool)
-	RBX_TOOL_CHECKED(RightMotorTool)
-	RBX_TOOL_CHECKED(LeftMotorTool)
-	RBX_TOOL_CHECKED(OscillateMotorTool)
-	RBX_TOOL_CHECKED(ModelSetFrontTool)
-
-	template bool TToolVerb<CloneTool, RunStateVerb>::isChecked() const;
-	template bool TToolVerb<FlatTool, RunStateVerb>::isChecked() const;
-	template bool TToolVerb<GameTool, RunStateVerb>::isChecked() const;
-	template bool TToolVerb<GrabTool, RunStateVerb>::isChecked() const;
-	template bool TToolVerb<HammerTool, RunStateVerb>::isChecked() const;
-	template bool TToolVerb<LaserTool, RunStateVerb>::isChecked() const;
-
 	void LocalBackpack::cycleUp() {}
 
 	void LocalBackpack::cycleDown() {}

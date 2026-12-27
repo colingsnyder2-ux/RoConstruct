@@ -30,14 +30,10 @@ namespace RBX
 
 	char sAnchorTool[] = "Anchor";
 
+	SurfaceTool::SurfaceTool(Workspace* workspace) : MouseCommand(workspace), surface(NULL) {}
+
 	bool hitMoveHandles(const Extents&, const G3D::Ray&, G3D::Vector3&, NormalId&);
 	void recordCameraHistory(const char*, const Instance*);
-
-	template<>
-	MouseCommand* TToolVerb<AxisMoveTool, RunStateVerb>::newMouseCommand()
-	{
-		return new AxisMoveTool(dataModel->getWorkspace());
-	}
 
 	template<>
 	const Name& Named<ArrowToolBase, sAxisMoveTool>::getName() const
@@ -194,6 +190,33 @@ namespace RBX
 	}
 
 	void recordCameraHistory(const char*, const Instance*);
+
+	class HandleHitTest
+	{
+	public:
+		static bool hitTestHandleLocal(
+		    const Extents&, const G3D::CoordinateFrame&, const G3D::Ray&, G3D::Vector3&, NormalId&);
+	};
+
+	void ResizeTool::findTargetPV(const UIEvent& inputObject)
+	{
+		ServiceClient<Selection> selection(static_cast<Instance*>(workspace));
+		std::vector<boost::shared_ptr<Instance> >::const_iterator it;
+		for (it = selection->selection->begin(); it != selection->selection->end(); ++it)
+		{
+			if (PartInstance* part = dynamic_cast<PartInstance*>(it->get()))
+			{
+				G3D::Ray gridRay(getUnitMouseRay(inputObject));
+				if (HandleHitTest::hitTestHandleLocal(
+				        part->getExtentsLocal(), part->getLocation(), gridRay, hitPointGrid, localNormalId))
+				{
+					targetPV = shared_from(part);
+					return;
+				}
+			}
+		}
+		targetPV.reset();
+	}
 
 	MouseCommand* ResizeTool::isSticky() const
 	{
