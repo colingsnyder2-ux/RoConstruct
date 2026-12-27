@@ -6,14 +6,6 @@
 #include <G3D/RegistryUtil.h>
 #include "RenderLib/TextureProxy2008.h"
 
-namespace RBX
-{
-	bool InstanceHandle::empty() const
-	{
-		return !target;
-	}
-}
-
 void countSounds(const std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >& sounds,
     size_t& numSounds, size_t& numUnusedSounds);
 

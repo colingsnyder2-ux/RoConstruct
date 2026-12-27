@@ -1,8 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#undef _RELEASEASSERT
 #define NATIVE_PRIMITIVE_NATIVE_BODY
-#include "v8world/Primitive.h"
 #include "v8world/Joints2008.h"
+#include "v8world/Primitive2008.h"
+#include "v8world/World2008.h"
 #include "v8world/Tolerance.h"
 #include "v8kernel/Constants.h"
 #include "v8kernel/Kernel2008.h"
@@ -10,6 +10,79 @@
 
 namespace RBX
 {
+	RotateJoint::RotateJoint(
+	    Primitive* axlePrim, Primitive* holePrim, const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1)
+	    : MultiJoint(axlePrim, holePrim, c0, c1, 2),
+	      rotateConnector(NULL)
+	{
+	}
+
+	RotateJoint::RotateJoint() : MultiJoint(2), rotateConnector(NULL) {}
+
+	RotateJoint::~RotateJoint() {}
+
+	void RotateJoint::removeFromKernel()
+	{
+		rotateConnector = NULL;
+		MultiJoint::removeFromKernel();
+	}
+
+	void RotatePJoint::stepWorld()
+	{
+		RotateConnector* connector = rotateConnector;
+		if (connector)
+			connector->getKernelInput()->setGoalCalc(channelValue);
+	}
+
+	void RotateVJoint::stepWorld()
+	{
+		RotateConnector* connector = rotateConnector;
+		if (connector)
+		{
+			float perWorldStep = channelValue / (float)Constants::worldStepsPerUiStep();
+			connector->getKernelInput()->setDelta(perWorldStep / (float)Constants::kernelStepsPerWorldStep());
+		}
+	}
+
+	void DynamicRotateJoint::stepUi(int uiStepId)
+	{
+		channelValue = getChannelValue(uiStepId);
+		if (channelValue != 0.0f)
+		{
+			World* world = getWorld();
+			world->ticklePrimitive(getPrimitive(0), true);
+			world->ticklePrimitive(getPrimitive(1), true);
+		}
+	}
+
+	RotatePJoint::RotatePJoint(
+	    Primitive* axlePrim, Primitive* holePrim, const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1)
+	    : DynamicRotateJoint(axlePrim, holePrim, c0, c1)
+	{
+	}
+
+	RotateVJoint::RotateVJoint(
+	    Primitive* axlePrim, Primitive* holePrim, const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1)
+	    : DynamicRotateJoint(axlePrim, holePrim, c0, c1)
+	{
+	}
+
+	RotateJoint* RotateJoint::surfaceTypeToJoint(SurfaceType surfaceType, Primitive* axlePrim, Primitive* holePrim,
+	    const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1)
+	{
+		switch (surfaceType)
+		{
+		case ROTATE:
+			return new RotateJoint(axlePrim, holePrim, c0, c1);
+		case ROTATE_P:
+			return new RotatePJoint(axlePrim, holePrim, c0, c1);
+		case ROTATE_V:
+			return new RotateVJoint(axlePrim, holePrim, c0, c1);
+		default:
+			return NULL;
+		}
+	}
+
 	float RotateJoint::getChannelValue(int uiStepId)
 	{
 		NormalId axleId = getAxleId(); // Matrix3ToNormalId 005ec310 is called before the axle primitive +0xc is loaded
@@ -86,7 +159,7 @@ namespace RBX
 			if (!cond0 && !cond1)
 				return NULL;
 
-			if (!cond0 || (cond1 && p1->getGridSize().sum() > p0->getGridSize().sum()))
+			if (!cond0 || (cond1 && p1->getGeometry()->getGridSize().sum() > p0->getGeometry()->getGridSize().sum()))
 			{
 				std::swap(nId0, nId1);
 				std::swap(s0, s1);

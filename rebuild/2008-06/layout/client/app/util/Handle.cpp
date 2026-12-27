@@ -14,4 +14,9 @@ namespace RBX
 	{
 		return this->target < other.target;
 	}
+
+	bool InstanceHandle::empty() const
+	{
+		return !target;
+	}
 }

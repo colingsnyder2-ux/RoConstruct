@@ -1,20 +1,29 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "RenderLib/EffectSettings.h"
+#include "AppUnit504/RenderEffects.h"
 
 namespace G3D
 {
 	int glGetInteger(unsigned int);
 }
 
-typedef char glight_size[sizeof(G3D::GLight) == 80 ? 1 : -1];
-typedef char lighting_size[sizeof(G3D::Lighting) == 88 ? 1 : -1];
-typedef char lighting_parameters_size[sizeof(G3D::LightingParameters) == 248 ? 1 : -1];
 bool compareLights(const G3D::GLight& A, const G3D::GLight& B);
 
 namespace RBX
 {
 	namespace Render
 	{
+		G3D::ToneMap* EffectSettings::getToneMap()
+		{
+			static std::auto_ptr<G3D::ToneMap> toneMap(new G3D::ToneMap());
+			return toneMap.get();
+		}
+
+		DepthBlur* EffectSettings::getDepthBlur()
+		{
+			static std::auto_ptr<DepthBlur> depthBlur(new DepthBlur());
+			return depthBlur.get();
+		}
+
 		G3D::ReferenceCountedPointer<G3D::Lighting> EffectSettings::update(float shadingDetail, float meshDetail,
 		    bool shadows, float cameraDistanceFromCharacters,
 		    const G3D::ReferenceCountedPointer<G3D::Lighting>& desiredLighting,
