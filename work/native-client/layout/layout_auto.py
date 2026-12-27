@@ -229,11 +229,12 @@ def coffhash(b):
     return h.hexdigest()
 
 
-def undefs():
+def undefs(skip=()):
     # {obj: set(undefined external symbols)}, {defined external symbols}
     import struct
     u, d = {}, set()
     for f in (SG / 'compile-layout' / 'obj').glob('*.obj'):
+        if f.name in skip: continue      # objects of deleted units stay on disk
         b = f.read_bytes(); symptr, nsyms = struct.unpack_from('<II', b, 8); strtab = symptr + 18 * nsyms
         s = set(); i = 0
         while i < nsyms:
@@ -267,6 +268,13 @@ def prune(keep=3):
             shutil.rmtree(p, ignore_errors=True) if p.is_dir() else p.unlink()
 
 
+def restore_aliases(live):
+    """A reverted file may need the linker aliases the batch dropped with it: put them back (an alias nothing uses is harmless)."""
+    la = 'client/app/util/LinkerAliases.cpp'; p = ROOT / 'rebuild/2008-06/layout' / la; t = p.read_bytes().decode('latin-1')
+    back = [a for op in live if op['op'] == 'subst' and la in op['files'] for a, b in op['pairs'] if not b and a.startswith('#pragma comment(linker') and a.strip() not in t]
+    if back: p.write_bytes((t.rstrip() + '\n' + ''.join(back)).replace('\r\n', '\n').replace('\n', '\r\n' if '\r\n' in t else '\n').encode('latin-1'))
+
+
 def main():
     ops = json.loads(Path(sys.argv[1]).read_text()); tag = sys.argv[2]; msg = sys.argv[3]
     rounds = int(sys.argv[sys.argv.index('--rounds') + 1]) if '--rounds' in sys.argv else 3
@@ -291,7 +299,7 @@ def main():
         apply(op)
     if '--no-precompile' not in sys.argv:
         live = precompile(live, snap)
-    u1, d1 = undefs()
+    u1, d1 = undefs({on(op['path']) for op in live if op['op'] == 'delete'})
     d1 |= {m.encode() for m in re.findall(r'/alternatename:([^=\s"]+)=', (L / 'client/app/util/LinkerAliases.cpp').read_text(encoding='latin-1'))}
     new = {n: s - d1 - miss0 for n, s in u1.items()}
     bad = {n for n, s in new.items() if s}
@@ -323,7 +331,7 @@ def main():
             if '--no-commit' not in sys.argv:
                 run(sys.executable, str(HERE / 'layout_commit_disk.py'), '%s (srcgate %s clean, Play Solo pass)' % (msg, t))
                 run('git', 'add', '-f', *[str(f.relative_to(ROOT)) for f in LISTS[:3]])
-                run('git', 'commit', '-q', '-m', '%s: srcgate lists (%s clean)\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>' % (msg[:60], t))
+                run('git', 'commit', '-q', '-m', '%s: srcgate lists (%s clean)\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>' % (msg[:60], t))
                 if '--no-push' not in sys.argv:
                     run('git', 'push', '-q', 'origin', 'refs/heads/layout/2008-06:refs/heads/layout/2008-06'); run('git', 'push', '-q', 'origin', 'HEAD')
             prune(); print('AUTO done: %d/%d ops kept, gate %s' % (len(live), len(ops), t)); return
@@ -333,7 +341,7 @@ def main():
         drop = [op for op in live if any(on(x) in bad for x in touched(op))]
         if not drop:   # not attributable: bisect (revert the later half, keep the earlier half)
             drop = live[len(live) // 2:] if len(live) > 1 else list(live)
-        live = revert(live, drop, snap)
+        live = revert(live, drop, snap); restore_aliases(live)
         print('AUTO reverted %d ops: %s' % (len(drop), ', '.join(Path(touched(o)[0]).name for o in drop)[:300]), flush=True)
     print('AUTO gave up after %d rounds; tree left with %d ops applied' % (rounds, len(live)))
 

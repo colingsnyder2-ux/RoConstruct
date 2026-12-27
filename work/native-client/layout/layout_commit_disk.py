@@ -30,7 +30,7 @@ def main():
     tree = g('write-tree', env=env)
     if tree == g('rev-parse', base + '^{tree}'):
         print('no change'); return
-    new = g('commit-tree', tree, '-p', base, '-m', msg + '\n\nCo-Authored-By: Claude Code <noreply@anthropic.com>')
+    new = g('commit-tree', tree, '-p', base, '-m', msg + '\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>')
     g('update-ref', 'refs/heads/layout/2008-06', new)
     print(new)
     print(g('diff', '--shortstat', base, new))

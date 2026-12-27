@@ -34,3 +34,10 @@ The gate compares bodies by name, not call targets or data addresses. Run these 
 - `deadtwins.py OUTDIR [SKIP...]`: writes files without uncalled `fn_ADDR` functions that have a real twin (library units count as callers).
 - `tidy.py`: `tidy(text)` removes mechanical recovery leftovers.
 - `bodydiff_check.py EXE MAP REGEX`: use it for functions with a `switch`; `shipped.py` does not compare jump tables.
+
+## Batches from several sources (12-26)
+- `scoreall.py HOME EDIT.py [REGEX]`: one compile, every function of the file against the shipped client (seconds; use instead of one `shipped.py` run per function).
+- `assemble.py OUT.json TEXTDIR LAYER...` merges folders of edited files (three-way, renames, new files, dead aliases) into one gate batch.
+- `deadinst.py` template instantiation lines, `deadglobals.py` hand-copied globals, `deadfns.py` made-up functions the link drops.
+- Do not kill a running gate: an object can stay on disk that the compile cache believes is newer. If it happened, touch the reverted sources and run `link/srcgate_compile.py` before the next gate.
+- Header snapshots (`pre` argument of `fold.comp()`) turn some inlined `c_str()` calls into real calls: never judge exactness with them.

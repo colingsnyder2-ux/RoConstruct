@@ -50,7 +50,8 @@ def norm(im, base, lo, hi):
     return out
 rows = []
 _mp = H / 'rounds/missing.tsv'  # missing_check.py output: original functions our exe lacks
-MISS = {int(l.split('\t')[0], 16) for l in open(_mp) if l.strip()} if _mp.exists() else set()
+_have = {n for v in names.values() for n in v}  # the list can be older than our exe: a function we now have by name is compared itself, not missing
+MISS = {int(f[0], 16) for f in (l.rstrip('\n').split('\t') for l in open(_mp) if l.strip()) if f[-1] not in _have} if _mp.exists() else set()
 for k, s in enumerate(st):
     if rx and not rx.search(names[s][0]): continue
     cand = next((by[n] for n in names[s] + [p + m[1] for n in names[s] for m in [re.match(r'\?(\w+)@@[YZ]', n)] if m for p in ('_', '')] if n in by), None)  # LuaCpp: C++-mangled free fn vs registry C name

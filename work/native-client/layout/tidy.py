@@ -61,6 +61,7 @@ def notes(t):
     return '\n'.join(out)
 
 def tidy(t):
+    if re.search(r'^#line \d', t, re.M): return t      # its asserts record line numbers
     t = notes(t)
     t = merge(dups(merge(t)))
     t = re.sub(r'[ \t]+$', '', t, flags=re.M)

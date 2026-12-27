@@ -454,7 +454,12 @@ class Compiler:
                 s.hdr = max(p.stat().st_mtime for p in (L.parent / 'native-headers').rglob('*') if p.is_file()); s.oc = Path(os.environ['TEMP']) / 'roc_objcache'; s.oc.mkdir(exist_ok=True)
                 for p in s.oc.glob('*.obj'):
                     if p.stat().st_mtime < max(s.hdr, time.time() - 86400): p.unlink(missing_ok=True)
-        q = s.oc / (hashlib.sha1('\0'.join((rel, flags, text.replace('\r\n', '\n'))).encode('utf-8', 'replace')).hexdigest() + '.obj')
+                for n, q in enumerate(sorted((s.out / 'home-pch').glob('*.ok'), key=lambda q: -q.stat().st_mtime)):      # 70 MB each: newest 120, and none older than a header edit
+                    try:
+                        if n >= 120 or q.stat().st_mtime < max(s.hdr, time.time() - 86400): q.unlink(); [x.unlink() for x in (q.with_suffix('.pch'), q.with_suffix('.obj'))]
+                    except OSError: pass
+        # a header snapshot (pre) turns some inlined c_str() calls into real calls: exactness checks must compile without it
+        q = s.oc / (hashlib.sha1('\0'.join((rel, flags, 'pch' if pre else '', text.replace('\r\n', '\n'))).encode('utf-8', 'replace')).hexdigest() + '.obj')
         if q.exists(): return Coff(str(q)), ''
         m, e = s.compile(rel, text, flags, pre)
         if m is not None: r = q.with_suffix('.%d.%d' % (os.getpid(), threading.get_ident())); r.write_bytes(m.b); os.replace(r, q)
@@ -558,7 +563,7 @@ def copies(n):
             for x, v in ofuncs(u)[0].items(): c[Coff.norm(x)].append((pos.get(on(u), 1 << 30), u, v[0]))
         for x in c.values(): x.sort()
         COP = c, {Coff.norm(k): v[1] for k, v in a.items()}, {on(u): u for u in units()}, pos
-        live = max((ROOT / 'out/one-build/run').glob('srcgate-n*.map'), key=lambda f: f.stat().st_mtime).read_text(errors='ignore'); LIVE.update(Coff.norm(x) for x in re.findall(r'(?m)^ [0-9a-f]{4}:[0-9a-f]{8}\s+(\S+)', live))
+        r = ROOT / 'out/one-build'; clean = [r / 'run' / ('srcgate-%s.map' % l.split()[1]) for l in (r / 'srcgate/last-clean.txt').read_text().splitlines()]; live = next(f for f in reversed(clean) if f.exists()).read_text(errors='ignore'); LIVE.update(Coff.norm(x) for x in re.findall(r'(?m)^ [0-9a-f]{4}:[0-9a-f]{8}\s+(\S+)', live))
     o = COP[1].get(n); c = COP[0].get(n, []); u = COP[2].get(o)
     return c, o, next((h for _, x, h in c if x == u), None)
 

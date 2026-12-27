@@ -30,7 +30,7 @@ def main(out, only):
         with lock:
             gone = [n for n in b if n not in g]
             for n in gone:
-                if (n in fold.LIVE or refs[n] or n in und) and b[n] not in [h for u, h in prov[n].items() if u != o]: bad.append(n)
+                if (n in fold.LIVE or refs[n] or n in und) and b[n] != min(((fold.COP[3].get(u, 1 << 30), h) for u, h in prov[n].items() if u != o), default=(0, 0))[1]: bad.append(n)
             if commit and not bad:
                 for n in gone: prov[n].pop(o, None)
                 refs.update(und)

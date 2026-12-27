@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent)); import fold
 
 def main(p):
     ops = json.load(open(p)); C = fold.comp(); la = 'client/app/util/LinkerAliases.cpp'; norm = fold.Coff.norm
-    dead = {o['path'] for o in ops if o['op'] == 'delete'} | {f for o in ops for f in (o.get('from') or [])}; new = {}
+    dead = {o['path'] for o in ops if o['op'] == 'delete'} | {f for o in ops for f in ([o['from']] if o['op'] == 'move' else o.get('from') or [])}; new = {}
     T = [o for o in ops if 'text' in o]
     with ThreadPoolExecutor(6) as ex:
         for o, (m, e) in zip(T, ex.map(lambda o: C(o['into'], Path(o['text']).read_text(encoding='latin-1'), o.get('flags') or C.flags(o['into'])), T)):
@@ -27,6 +27,11 @@ def main(p):
     for f, m in rest.items():
         for n in {n for n, v, sec, sc in m.syms.values() if sc == 2 and sec == 0 and not v}:
             if lost(n): print('missing', n[:150], '<-', f[7:]); bad += 1
+    libs = {p: p.read_text(encoding='latin-1') for p in (fold.L / 'libraries').rglob('*.c*') if p.is_file()}      # their objects live elsewhere: look for the names
+    for n in was - set(al):
+        if (b := re.search(r'(?:fn|func|sub|g)_[0-9a-f]{8}', n)):
+            for p, x in libs.items():
+                if re.search(b[0] + r'\b', x): print('missing', n[:150], '<- library', p.name); bad += 1
     got = {}
     for f, m in new.items():
         for n, v in m.funcs().items(): got.setdefault(norm(n), {})[fold.on(f)] = v[0]
