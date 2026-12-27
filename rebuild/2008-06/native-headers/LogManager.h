@@ -1,6 +1,6 @@
 #pragma once
 
-#include "util/Log.h"
+#include <util/Log.h>
 #include <shlwapi.h>
 #include <atlpath.h>
 #include <boost/scoped_ptr.hpp>
@@ -43,6 +43,7 @@ public:
     virtual RBX::Log* provideLog();
     virtual std::string getLogPath();
     void startCrashReporter();
+    void CullLogs(const char* folder, int maxLogs); // 00429f30
     std::string MakeLogFileName(const char* prefix);
     bool hasCrashLogs() const;
     std::vector<std::string> archiveCrashLogs();
