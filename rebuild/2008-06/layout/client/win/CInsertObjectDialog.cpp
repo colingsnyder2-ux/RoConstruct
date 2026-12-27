@@ -16,7 +16,7 @@ namespace RBX
 		return 0;
 	}
 
-	// 0041faa0: the null name sorts before every other one. The address is among this file's functions, so the original was
+	// the null name sorts before every other one. The address is among this file's functions, so the original was
 	// inline in util/Name.h and came out with its first user.
 	int Name::compare(Name& first, Name& second)
 	{

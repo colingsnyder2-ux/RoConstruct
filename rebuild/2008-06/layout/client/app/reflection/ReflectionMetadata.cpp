@@ -222,12 +222,6 @@ namespace RBX
 
 			Events::~Events() {}
 
-			typedef char ItemSize[sizeof(Item) == 0x150 ? 1 : -1];
-			typedef char MemberSize[sizeof(Member) == 0x150 ? 1 : -1];
-			typedef char PropertiesSize[sizeof(Properties) == 0x130 ? 1 : -1];
-			typedef char FunctionsSize[sizeof(Functions) == 0x130 ? 1 : -1];
-			typedef char EventsSize[sizeof(Events) == 0x130 ? 1 : -1];
-
 			// Returns the class's icon index, never negative, consulting the parent when unset.
 			int Class::getImageIndex() const
 			{

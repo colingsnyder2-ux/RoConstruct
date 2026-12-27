@@ -8,7 +8,7 @@
 
 namespace RBX
 {
-	char sTimerService[] = "Timer"; // 00953654: the 2008 class name is "Timer" (doDeclare 0048a250)
+	char sTimerService[] = "Timer"; // the 2008 class name is "Timer" (doDeclare 0048a250)
 
 	TimerService::TimerService() {}
 

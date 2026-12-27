@@ -224,7 +224,7 @@ namespace RBX
 			buildFace<NORM_Z_NEG>(DeformFront(bevel), G3D::Vector2int16(1, 1), purpose);
 		}
 
-		static const float bevel = 0.065f; // 00827080
+		static const float bevel = 0.065f;
 
 		// Builds all wedge faces.
 		WedgeMesh::WedgeMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes)

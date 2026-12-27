@@ -23,20 +23,18 @@ void __cdecl purecallHandler();
 // Set by MainLogManager construction and cleared during its destruction.
 MainLogManager* mainLogManager = 0;
 
-CString __stdcall logDirectory() // 00427ba0
+CString __stdcall logDirectory()
 {
 	std::string directory = RBX::FileSystem::getUserAppDataDirectory(true, "logs");
 	return directory.c_str();
 }
 
-// 00427a20
 inline CrashReporter::CrashReporter()
 {
 	singleton = this;
 }
 
 // Configures crash dump settings, including the dump path, app name and version.
-// 00427a20.
 RobloxCrashReporter::RobloxCrashReporter(const char* pathToMinidump, const char* appName, MINIDUMP_TYPE minidumpType)
 {
 	controls.minidumpType = minidumpType;
@@ -142,7 +140,7 @@ bool MainLogManager::hasCrashLogs() const
 }
 
 // Moves a file into a subfolder next to it, creating the folder.
-std::string MoveRelative(const char* fileName, std::string path) // 00428310
+std::string MoveRelative(const char* fileName, std::string path)
 {
 	ATL::CPath dir(fileName);
 	dir.RemoveFileSpec();
@@ -337,7 +335,6 @@ RBX::Log* MainLogManager::provideLog()
 }
 
 // Reports a pure virtual call and then crashes deliberately.
-// 004282a0
 void __cdecl purecallHandler()
 {
 	CString eventMessage;

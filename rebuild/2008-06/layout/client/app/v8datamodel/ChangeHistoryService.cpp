@@ -74,10 +74,10 @@ namespace RBX
 {
 	static Reflection::BoundFuncDesc<ChangeHistoryService, Reflection::Tuple(), 0> desc_GetCanUndo(
 	    &ChangeHistoryService::getCanUndo, "GetCanUndo",
-	    Reflection::FunctionDescriptor::AnyCaller); // 00975a88 (007f40b0)
+	    Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<ChangeHistoryService, Reflection::Tuple(), 0> desc_GetCanRedo(
 	    &ChangeHistoryService::getCanRedo, "GetCanRedo",
-	    Reflection::FunctionDescriptor::AnyCaller); // 00975b08 (007f40e0)
+	    Reflection::FunctionDescriptor::AnyCaller);
 }
 
 // INFERRED: RBX::ChangeHistoryService::setWaypoint (INFERRED name for 0058c540 from its body)
@@ -346,7 +346,7 @@ void RBX::ChangeHistoryService::commit(const char* name)
 			current->name = name;
 			history.push_back(current);
 			forward = history.end();
-			backward = --history.end(); // 0058c2c0 calls list iterator operator-- (004962b0)
+			backward = --history.end(); // 0058c2c0 calls list iterator operator--
 			current = new HistoryRecord(this);
 		}
 	}
@@ -650,18 +650,17 @@ namespace RBX
 
 	static Reflection::BoundFuncDesc<ChangeHistoryService, void(bool), 1> desc_SetEnabled(
 	    &ChangeHistoryService::setEnabled, "SetEnabled", "state",
-	    Reflection::FunctionDescriptor::AnyCaller); // 00975a40
+	    Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<ChangeHistoryService, void(std::string), 1> desc_SetWaypoint(
 	    &ChangeHistoryService::setWaypoint, "SetWaypoint", "name",
-	    Reflection::FunctionDescriptor::AnyCaller); // 009759f8
+	    Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<ChangeHistoryService, void(), 0> desc_Redo(
-	    &ChangeHistoryService::play, "Redo", Reflection::FunctionDescriptor::AnyCaller); // 00975b48
+	    &ChangeHistoryService::play, "Redo", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<ChangeHistoryService, void(), 0> desc_Undo(
-	    &ChangeHistoryService::unplay, "Undo", Reflection::FunctionDescriptor::AnyCaller); // 00975ac8
+	    &ChangeHistoryService::unplay, "Undo", Reflection::FunctionDescriptor::AnyCaller);
 }
 
 #pragma float_control(precise, on, push)
-// 0058a310
 
 // INFERRED: no class headers were provided, so the layout is reconstructed from the disassembly offsets.
 // Unwind state numbers and exact byte output have not been checked against the original.

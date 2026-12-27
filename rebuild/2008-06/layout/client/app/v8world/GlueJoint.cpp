@@ -47,7 +47,6 @@ namespace RBX
 	}
 
 	// Creates a glue joint from the overlapping area of two faces if their surfaces allow it.
-	// 00646f60
 	GlueJoint* GlueJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
 	{
 		if (!compatibleSurfaces(p0, p1, nId0, nId1) || !canBuildJointLoose(p0, p1, nId0, nId1))
@@ -79,12 +78,9 @@ namespace RBX
 		return new GlueJoint(p0, p1, jointCoord0, jointCoord1);
 	}
 
-	// 00647190
-
-	// 00646b60
 	GlueJoint::GlueJoint() : MultiJoint(4), overlapInP0(), overlapInP1() {}
 
-	// 00646c10: Face::size inline, Constants::getKmsMaxJointForce 00649670, Units::kmsForceToRbx 006601b0.
+	// Face::size inline, Constants::getKmsMaxJointForce 00649670, Units::kmsForceToRbx 006601b0.
 	float GlueJoint::getMaxForce()
 	{
 		G3D::Vector2 size = overlapInP0.size();

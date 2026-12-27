@@ -97,6 +97,5 @@ namespace RBX
 	//: the constructor 0064d300 and the scalar deleting destructor
 	// 0064d380 (the destructor is inline; vtable 0084b174 is emitted here).
 
-		// 0064d300
 		SimJobStage::SimJobStage(IStage* upstream, World* world) : IWorldStage(upstream, new Kernel(this), world) {}
 }

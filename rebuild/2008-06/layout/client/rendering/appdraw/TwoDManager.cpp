@@ -38,7 +38,6 @@ struct BatchIt : std::list<Batch>::iterator
 };
 
 // Batches the queued 2D quads and draws them.
-// 006832b0
 void TwoDManager::render()
 {
 	RenderSystem* rs = Root::getSingleton().getRenderSystem();

@@ -60,7 +60,6 @@ void RBX::TextureProxyBase::setFloatProperty(float value)
 namespace RBX
 {
 	extern int renderMode;
-// 00942ec4
 
 	namespace RenderBase
 	{

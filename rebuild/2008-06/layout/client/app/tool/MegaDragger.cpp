@@ -10,7 +10,6 @@
 
 namespace RBX
 {
-	// 0060e540
 	MegaDragger::MegaDragger(
 	    PartInstance* mousePartPtr, const std::vector<PVInstance*>& pvInstances, RootInstance* rootInstance)
 	    : mousePart(shared_from(mousePartPtr)),
@@ -22,7 +21,6 @@ namespace RBX
 		DragUtilities::pvsToParts(pvInstances, dragParts);
 	}
 
-	// 0060e630
 	MegaDragger::MegaDragger(PartInstance* mousePartPtr, const std::vector<boost::weak_ptr<PartInstance> >& partArray,
 	    RootInstance* rootInstance)
 	    : mousePart(shared_from(mousePartPtr)),
@@ -34,7 +32,6 @@ namespace RBX
 	}
 
 	// Finishes the drag by rejoining the parts if that has not already happened.
-	// 0060e700
 	MegaDragger::~MegaDragger()
 	{
 		if (!joined)
@@ -44,7 +41,6 @@ namespace RBX
 	}
 
 	// Unjoins the parts for dragging and makes the camera ignore the part under the mouse.
-	// 0060de00
 	void MegaDragger::startDragging()
 	{
 		DragUtilities::unJoinAndSetDragging(dragParts);
@@ -56,14 +52,12 @@ namespace RBX
 		joined = false;
 	}
 
-	// 0060dd60
 	void MegaDragger::continueDragging()
 	{
 		DragUtilities::unJoinAndSetDragging(dragParts);
 	}
 
 	// Rejoins the parts, restores the camera and sets the insert point above what was dragged.
-	// 0060e780
 	void MegaDragger::finishDragging()
 	{
 		rootInstance->clearCameraIgnoreParts();
@@ -76,7 +70,6 @@ namespace RBX
 	}
 
 	// Returns the point the mouse ray hits on another object or the ground, ignoring the dragged parts.
-	// 0060dec0
 	G3D::Vector3 MegaDragger::hitObjectOrPlane(const UIEvent& uiEvent)
 	{
 		G3D::Vector3 result;
@@ -88,7 +81,6 @@ namespace RBX
 	}
 
 	// Snaps the dragged parts to the grid if the part under the mouse is not aligned.
-	// 0060df80
 	void MegaDragger::alignAndCleanParts()
 	{
 		if (PartInstance::nonNullInWorkspace(mousePart.lock()))
@@ -106,7 +98,6 @@ namespace RBX
 	}
 
 	// Returns the collision-safe version of a move that lets the dragged parts drop.
-	// 0060e100
 	G3D::Vector3 MegaDragger::safeMoveYDrop(const G3D::Vector3& tryDrag)
 	{
 		G3D::Array<Primitive*> primitives;
@@ -117,7 +108,6 @@ namespace RBX
 	}
 
 	// Returns the collision-safe version of a move without dropping the dragged parts.
-	// 0060e180
 	G3D::Vector3 MegaDragger::safeMoveNoDrop(const G3D::Vector3& tryDrag)
 	{
 		G3D::Array<Primitive*> primitives;
@@ -128,7 +118,6 @@ namespace RBX
 	}
 
 	// Rotates the dragged parts without letting them end up inside other geometry.
-	// 0060e310
 	void MegaDragger::safeRotate(const G3D::Matrix3& rotMatrix)
 	{
 		G3D::Array<Primitive*> primitives;

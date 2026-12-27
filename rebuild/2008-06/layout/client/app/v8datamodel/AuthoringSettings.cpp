@@ -25,7 +25,7 @@ static RBX::Reflection::BoundProp<bool, 1> prop_ShowDepricatedObjects("ShowDepri
 
 // INFERRED: object name (not in the binary).
 static RBX::Reflection::BoundProp<bool, 1> prop_ShowPreliminaryObjects("ShowPreliminaryObjects", "Browsing",
-    &AuthoringSettings::showPreliminaryObjects, RBX::Reflection::PropertyDescriptor::STANDARD); // 0096cb90
+    &AuthoringSettings::showPreliminaryObjects, RBX::Reflection::PropertyDescriptor::STANDARD);
 
 template<>
 inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::Iterator& RBX::Reflection::

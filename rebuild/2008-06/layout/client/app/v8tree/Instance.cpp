@@ -15,6 +15,7 @@
 #include "util/Object.inl"
 #include "reflection/signal.inl"
 #include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "AppLeaves2008/DHTMLWindow2008.h"
 
 namespace RBX
 {
@@ -34,7 +35,6 @@ namespace RBX
 		return NULL;
 	}
 
-	// 0055b360
 	void Instance::promoteChildren()
 	{
 		while (numChildren())
@@ -583,3 +583,181 @@ namespace RBX
 }
 
 #pragma auto_inline(on)
+
+// True if every instance in the range can become a child without creating a cycle.
+bool RBX::Instance::canAcceptChildren(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
+    std::vector<boost::shared_ptr<Instance> >::const_iterator last)
+{
+	for (; first != last; ++first)
+	{
+		Instance* child = first->get();
+		if (!child || child->contains(this) || child->getParent() == this ||
+		    (!askAddChild(child) && !child->askSetParent(this)))
+			return false;
+	}
+	return true;
+}
+
+namespace RBX
+{
+	// True if either side allows the parenting and it would not create a cycle.
+	bool Instance::canAddChild(const Instance* child) const
+	{
+		if (child->contains(this))
+			return false;
+		if (child->parent == this)
+			return false;
+		if (askAddChild(child))
+			return true;
+		if (child->askSetParent(this))
+			return true;
+		return false;
+	}
+
+	// 0041f390: canAddChild 0041f340 stays an out-of-line call in the original.
+	bool Instance::canSetParent(const Instance* newParent) const
+	{
+		return !newParent || newParent->canAddChild(this);
+	}
+
+// readProperties 00557920, readChild 0055b5a0, read 0055b6f0 of v8tree/Instance.cpp. Bodies moved out of the
+// NATIVE_APPUNIT558_PENDING block of AppUnit558_2008Instance.cpp (measured them IDENTICAL against a header
+// owner adds the declarations, drop the /I flag and delete variants/instance. Without them readChildren's call to readChild is unresolved.
+
+	// 00557920
+	void Instance::readProperties(const XmlElement* container, IReferenceBinder& binder)
+	{
+		for (const XmlElement* i = container->firstChild(); i != NULL; i = i->nextSibling())
+			readProperty(i, binder);
+	}
+
+	// Creates a child of the class named in the XML element and reads it.
+	// 0055b5a0
+	void Instance::readChild(const XmlElement* childElement, IReferenceBinder& binder)
+	{
+		const Name* className = NULL;
+		const XmlAttribute* classAttrib = childElement->findAttribute(tag_class);
+		if (classAttrib)
+		{
+			if (classAttrib->getValue(className))
+			{
+				boost::shared_ptr<Instance> childInstance = createChild(*className);
+				if (childInstance)
+				{
+					childInstance->read(childElement, binder);
+					if (childInstance)
+						childInstance->setParent(this);
+				}
+				else
+				{
+					const XmlAttribute* nameRef = childElement->findAttribute(name_referent);
+					if (nameRef)
+						binder.announceID(nameRef, NULL);
+				}
+			}
+		}
+	}
+
+	// Loads an instance from XML, registering its id and reading properties and children.
+	// 0055b6f0
+	void Instance::read(const XmlElement* element, IReferenceBinder& binder)
+	{
+		const XmlAttribute* nameRef = element->findAttribute(name_referent);
+		if (nameRef)
+			binder.announceID(nameRef, this);
+		if (element->getTag() == tag_Item)
+		{
+			const XmlElement* properties = element->findFirstChildByTag(tag_Properties);
+			if (properties)
+				readProperties(properties, binder);
+			readChildren(element, binder);
+		}
+		else
+			readProperty(element, binder);
+	}
+
+	// 0055b770: static wrapper of predelete()
+	void Instance::predelete(Instance* instance)
+	{
+		instance->predelete();
+	}
+
+	// Returns true if this instance is an ancestor of the given one.
+	// 00557640
+	bool Instance::isAncestorOf2(boost::shared_ptr<Instance> descendent)
+	{
+		bool result;
+		if (!descendent)
+		{
+			result = false;
+		}
+		else
+		{
+			Instance* p = descendent->parent;
+			if (p == this)
+				result = true;
+			else
+				result = isAncestorOf(p);
+		}
+		return result;
+	}
+
+	// Returns true if this instance is a descendant of the given one.
+	// 00557890
+	bool Instance::isDescendentOf2(boost::shared_ptr<Instance> ancestor)
+	{
+		bool result;
+		Instance* p = parent;
+		if (ancestor.get() == p)
+		{
+			result = true;
+		}
+		else if (p)
+		{
+			result = p->isDescendentOf(ancestor.get());
+		}
+		else
+		{
+			result = false;
+		}
+		return result;
+	}
+
+	// 00558970
+	boost::shared_ptr<Instance> Instance::findFirstChildByName2(std::string findName, bool recursive)
+	{
+		return recursive ? shared_from(findFirstChildByNameRecursive(findName))
+		                 : shared_from(findFirstChildByName(findName));
+	}
+
+	// Searches the whole subtree for a child with the given name, checking direct children first.
+	// 005581b0
+	Instance* Instance::findFirstChildByNameRecursive(const std::string& findName) const
+	{
+		Instance* foundChild = findFirstChildByName(findName);
+		if (foundChild)
+			return foundChild;
+		if (!children)
+			return NULL;
+		const std::vector<boost::shared_ptr<Instance> >& c = *children;
+		for (size_t i = 0; i < c.size(); i++)
+		{
+			Instance* child = c[i]->findFirstChildByNameRecursive(findName);
+			if (child)
+				return child;
+		}
+		return NULL;
+	}
+}
+
+// 0041cf60: boost machinery instantiated for the functor whose typeid the binary names here
+// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
+
+typedef boost::_bi::bind_t<void,
+    boost::_mfi::mf3<void, DHTMLWindow, boost::shared_ptr<RBX::Instance>, RBX::Reflection::PropertyDescriptor const&,
+        std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+    boost::_bi::list4<boost::_bi::value<boost::shared_ptr<DHTMLWindow> >,
+        boost::_bi::value<boost::shared_ptr<RBX::Instance> >,
+        boost::reference_wrapper<RBX::Reflection::PropertyDescriptor const>,
+        boost::_bi::value<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >
+    F;

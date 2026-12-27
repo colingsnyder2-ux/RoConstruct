@@ -19,8 +19,6 @@ namespace RBX
 {
 	char sRootInstance[] = "RootInstance";
 
-	// 00590e20
-
 	RootInstance::~RootInstance() {}
 
 	void RootInstance::onDescendentAdded(Instance* instance)
@@ -265,9 +263,9 @@ namespace RBX
 		}
 	}
 
-// 005911d0: RootInstance::insertInstances.
+// RootInstance::insertInstances.
 
-	void recordCameraHistory(const char* name, const Instance* context); // 0058c5c0
+	void recordCameraHistory(const char* name, const Instance* context);
 
 	// Sorts inserted objects by type and routes each to the right parent and placement.
 	void RootInstance::insertInstances(const std::vector<boost::shared_ptr<Instance> >& instances,
@@ -308,8 +306,8 @@ namespace RBX
 			{
 				if (insertMode == INSERT_TO_3D_VIEW)
 				{
-					if (Workspace* workspace = ServiceProvider::find<Workspace>(this)) // 00491e50
-						workspace->startDecalDrag(decal);                              // 005a3d40
+					if (Workspace* workspace = ServiceProvider::find<Workspace>(this))
+						workspace->startDecalDrag(decal);
 					return;
 				}
 			}
@@ -361,7 +359,6 @@ namespace RBX
 #pragma warning(push)
 #pragma warning(disable : 4355)
 
-	// 00591580
 	RootInstance::RootInstance()
 	    : ControllersUsed(this, &RootInstance::computeControllersUsed),
 	      insertPoint(G3D::Vector3::zero()),

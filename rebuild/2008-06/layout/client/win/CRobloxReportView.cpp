@@ -121,10 +121,10 @@ CString f(bool includeDate);
 double getLocalTimeOfDay();
 
 // INFERRED: benchmark log statics.
-static bool benchmarkEnabled = false;   // 0096dbb1
-static double benchmarkStart = -1.0;    // 00932028
-static float benchmarkInterval = 60.0f; // 00931800
-static FILE* benchmarkFile = NULL;      // 0096dd84
+static bool benchmarkEnabled = false;
+static double benchmarkStart = -1.0;
+static float benchmarkInterval = 60.0f;
+static FILE* benchmarkFile = NULL;
 
 // Refreshes the grid and records benchmark output at intervals.
 void CRobloxReportView::updateStats()

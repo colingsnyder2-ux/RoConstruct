@@ -320,8 +320,8 @@ namespace RBX
 	namespace boost_detail
 	{
 		extern boost::thread_specific_ptr<std::string>* foo; // 00975c90 (ThreadNameStorage.cpp)
-		extern boost::once_flag once_init_foo;               // 00975c94
-		void init_foo();                                     // 00596d50
+		extern boost::once_flag once_init_foo;
+		void init_foo();
 	}
 
 	void SetThreadName(DWORD dwThreadID, LPCSTR szThreadName); // 00595a80 (same unit, out of line)

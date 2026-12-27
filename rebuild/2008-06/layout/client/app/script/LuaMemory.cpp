@@ -12,8 +12,6 @@ void LuaAllocator::getHeapStats(size_t& bytes, size_t& blocks) const
 	blocks = heapCount;
 }
 
-// 005c8fa0
-
 namespace RBX
 {
 	// Shows a stopwatch stat as its smoothed time, with frames per second when above zero.

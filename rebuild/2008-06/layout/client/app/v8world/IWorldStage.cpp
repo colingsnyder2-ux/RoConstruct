@@ -17,7 +17,6 @@ namespace RBX
 		e->removeFromStage(this);
 	}
 
-	// 0064a3d0
 	int IWorldStage::getMetric(MetricType metricType)
 	{
 		return getDownstreamWS()->getMetric(metricType);

@@ -185,7 +185,7 @@ template void std::vector<boost::shared_ptr<RBX::Instance> >::resize(size_type, 
 
 namespace RBX
 {
-	const char sServiceProvider[] = "ServiceProvider"; // 0082f7d8
+	const char sServiceProvider[] = "ServiceProvider";
 
 	void ServiceProvider::onDescendentAdded(Instance* instance)
 	{
@@ -200,7 +200,7 @@ namespace RBX
 	}
 
 	// Returns the existing service of that class, or constructs a new instance.
-	boost::shared_ptr<Instance> ServiceProvider::createChild(const Name& className) // 00572e40
+	boost::shared_ptr<Instance> ServiceProvider::createChild(const Name& className)
 	{
 		boost::shared_ptr<Instance> instance = findServiceByClassName(className);
 		if (instance)

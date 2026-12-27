@@ -408,7 +408,7 @@ namespace RBX
 	}
 }
 
-static Ogre::MeshPtr adornCylinderMesh;         // 0097dabc
+static Ogre::MeshPtr adornCylinderMesh;
 static std::string adornMeshSuffix("c01adorn"); // 0097dad4 (orig string; distinct from quad suffix q0adorn at 0097da68)
 
 namespace RBX
@@ -782,7 +782,7 @@ namespace RBX
 	namespace LDraw2Lua
 	{
 		std::string resolveMapPath(const char*);
-	} // 0055d0b0
+	}
 
 	// INFERRED: name; 0097db28 counter behind the "a3dr%d" / "loff%d" names (post-increment, then loff uses counter - 1).
 	int adornNodeCounter;

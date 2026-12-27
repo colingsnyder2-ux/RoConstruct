@@ -8,7 +8,7 @@
 
 namespace RBX
 {
-	const char sPhysicsService[] = "PhysicsService"; // 0083f858
+	const char sPhysicsService[] = "PhysicsService";
 
 	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventAdded(
 	    "AssemblyAdded", "part");

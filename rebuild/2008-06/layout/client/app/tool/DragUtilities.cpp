@@ -10,7 +10,6 @@
 namespace RBX
 {
 	// Offsets a part by a delta, snapping it to the 0.1 grid if it is aligned.
-	// 0060e840
 	void DragUtilities::moveAndClean(PartInstance* part, const G3D::Vector3& pos)
 	{
 		G3D::CoordinateFrame frame = part->getCoordinateFrame();
@@ -23,7 +22,6 @@ namespace RBX
 	}
 
 	// Collects the primitives of the parts still in the workspace and returns their world.
-	// 0060eb30
 	World* DragUtilities::partsToPrimitives(
 	    const std::vector<boost::weak_ptr<PartInstance> >& parts, G3D::Array<Primitive*>& primitives)
 	{
@@ -44,7 +42,6 @@ namespace RBX
 	}
 
 	// Joins each live part to its neighbours.
-	// 0060ed40
 	void DragUtilities::join(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
 		for (size_t i = 0; i < parts.size(); i++)
@@ -56,7 +53,6 @@ namespace RBX
 	}
 
 	// Returns true if any of the parts is still in the workspace.
-	// 0060ead0
 	bool DragUtilities::anyPartAlive(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
 		for (size_t i = 0; i < parts.size(); i++)
@@ -68,7 +64,6 @@ namespace RBX
 	}
 
 	// Returns the combined bounding extents of the parts.
-	// 0060f2d0
 	Extents DragUtilities::computeExtents(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
 		G3D::Array<Primitive*> primitives;
@@ -78,7 +73,6 @@ namespace RBX
 	}
 
 	// Breaks joints to parts outside the set and marks every live part as being dragged.
-	// 0060ee30
 	void DragUtilities::unJoinAndSetDragging(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
 		unJoinFromOutsiders(parts);
@@ -93,7 +87,6 @@ namespace RBX
 	}
 
 	// Creates joints between the dragged parts and the rest of the world.
-	// 0060ecd0
 	void DragUtilities::joinToOutsiders(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
 		G3D::Array<Primitive*> primitives;
@@ -104,7 +97,6 @@ namespace RBX
 	}
 
 	// Joins the parts to their surroundings and clears their dragging flag.
-	// 0060ef30
 	void DragUtilities::joinAndStopDragging(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
 		joinToOutsiders(parts);
@@ -208,7 +200,7 @@ namespace RBX
 		return result;
 	}
 
-	// 0060e920: the two functions share one body in the shipped code
+	// the two functions share one body in the shipped code
 	void DragUtilities::pvsToParts(const std::vector<PVInstance*>& pvInstances, std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
 		for (unsigned int i = 0; i < pvInstances.size(); ++i)
@@ -274,7 +266,6 @@ namespace RBX
 	}
 
 	// Moves every primitive's part by the given offset.
-	// 0060fef0
 	void Dragger::movePrimitives(const G3D::Array<Primitive*>& primitives, const G3D::Vector3& delta)
 	{
 		if (delta != G3D::Vector3::zero())
@@ -289,7 +280,6 @@ namespace RBX
 	}
 
 	// Returns the world-space bounding box covering all the primitives.
-	// 00610070
 	Extents Dragger::computeExtents(const G3D::Array<Primitive*>& primitives)
 	{
 		Extents result = Extents::negativeInfiniteExtents();

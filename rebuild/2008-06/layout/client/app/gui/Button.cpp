@@ -93,14 +93,12 @@ namespace RBX
 		return dataModel->create<RunService>()->getRunState() == RS_RUNNING;
 	}
 
-	// 00656db0
 	bool ArrowPanel::isVisible() const
 	{
 		return dataModel->getWorkspace()->getControllersUsed().hasController(controller);
 	}
 
 	// Builds the titled on-screen arrow pad, with side panels of buttons bound to the four given keys.
-	// 00657240
 	void ArrowPanel::init(Adorn* adorn, const std::string& title, const std::string& up, const std::string& down,
 	    const std::string& left, const std::string& right, SDLKey upKey, SDLKey downKey, SDLKey leftKey,
 	    SDLKey rightKey)

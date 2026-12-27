@@ -11,7 +11,7 @@ namespace RBX
 {
 	char sForceField[] = "ForceField"; // 0095c3a8 (.data; doDeclare 005bf9c0, classDescriptor 005c0400)
 
-	// 005c0400: ForceField class descriptor.
+	// ForceField class descriptor.
 	template<>
 	Reflection::ClassDescriptor& Reflection::Described<ForceField, sForceField,
 	    FactoryProduct<ForceField, Instance, sForceField> >::classDescriptor()
@@ -23,12 +23,12 @@ namespace RBX
 
 using namespace RBX;
 
-// 0062d200: bound with the adorn and cycle by render3dAdorn and applied to the parent and each descendant.
+// bound with the adorn and cycle by render3dAdorn and applied to the parent and each descendant.
 static void renderPart(boost::shared_ptr<Instance> instance, Adorn* adorn, int cycle)
 {
 	if (PartInstance* part = dynamic_cast<PartInstance*>(instance.get()))
 	{
-		// 0062d241: fld [part+0x328], the part-embedded PartInstance alphaModifier (the native-flags line now selects
+		// fld [part+0x328], the part-embedded PartInstance alphaModifier (the native-flags line now selects
 		if (part->getAlphaModifier() != 0.0f)
 		{
 			float a = (cycle < 15 ? cycle : 30 - cycle) * (1.0f / 15.0f);
@@ -41,7 +41,6 @@ static void renderPart(boost::shared_ptr<Instance> instance, Adorn* adorn, int c
 namespace RBX
 {
 	// Returns true if the instance has a force field as a direct child.
-	// 0062d310
 	bool ForceField::hasForceField(Instance* instance)
 	{
 		for (size_t i = 0; i < instance->numChildren(); ++i)
@@ -53,7 +52,7 @@ namespace RBX
 		return false;
 	}
 
-	// 0062d380: the tail recursion is a loop in the original.
+	// the tail recursion is a loop in the original.
 	bool ForceField::isProtectedRecursive(Instance* instance)
 	{
 		if (hasForceField(instance))
@@ -106,7 +105,3 @@ namespace RBX
 			model->for_eachChild(&setCharacterRenderImportance);
 	}
 }
-
-// 0045d950
-
-// 0045c580

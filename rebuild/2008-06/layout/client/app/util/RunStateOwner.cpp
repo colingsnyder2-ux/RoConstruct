@@ -193,7 +193,7 @@ namespace RBX
 		}
 	}
 
-	// 005550a0: RunService::adjustThrottle (INFERRED name, no original symbol).
+	// RunService::adjustThrottle (INFERRED name, no original symbol).
 	void RunService::adjustThrottle(double throttle)
 	{
 		boost::mutex::scoped_lock lock(viewMutex);

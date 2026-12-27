@@ -6,9 +6,9 @@
 
 namespace RBX
 {
-	const char sGameSettings[] = "GameSettings"; // 00838478
+	const char sGameSettings[] = "GameSettings";
 
-	// 005bf580: the 2008 item names itself after its class and refuses a second instance.
+	// the 2008 item names itself after its class and refuses a second instance.
 
 	// 005bf1f0 (deleting 005bf7e0).
 
@@ -36,6 +36,4 @@ namespace RBX
 	{
 		setName("Game Options");
 	}
-
-// 0044d560
 }

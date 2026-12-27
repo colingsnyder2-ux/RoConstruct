@@ -14,7 +14,7 @@
 #include "reflection/reflection.inl"
 
 extern char sStockSound[];
-char sStockSound[] = "StockSound"; // 0094d304
+char sStockSound[] = "StockSound";
 
 namespace RBX
 {
@@ -25,18 +25,18 @@ namespace RBX
 		char sSoundChannel[] = "Sound";
 
 		// INFERRED: names. 005b87a0 logs a failed FMOD result through StandardOut (no throw); 005b6fe0 formats the same
-		void logFmodResult(FMOD_RESULT result);   // 005b87a0
-		void checkFmodResult(FMOD_RESULT result); // 005b6fe0
+		void logFmodResult(FMOD_RESULT result);
+		void checkFmodResult(FMOD_RESULT result);
 
 		// INFERRED: name. 005bc6c0 is the stdcall FMOD channel callback (ret 0x14) registered by playSound; it reads the
 		FMOD_RESULT F_CALLBACK soundChannelCallback(FMOD_CHANNEL* channel, FMOD_CHANNEL_CALLBACKTYPE type, int command,
-			unsigned int commanddata1, unsigned int commanddata2); // 005bc6c0
+			unsigned int commanddata1, unsigned int commanddata2);
 
-		extern Reflection::PropDescriptor<SoundChannel, int> playCountProperty; // 00977010
-		extern Reflection::PropDescriptor<SoundChannel, bool> loopedProperty;   // 00977118
+		extern Reflection::PropDescriptor<SoundChannel, int> playCountProperty;
+		extern Reflection::PropDescriptor<SoundChannel, bool> loopedProperty;
 
 		// Detaches the FMOD channel and drops the reference to its sound.
-		void SoundChannel::releaseChannel() // 005b97f0
+		void SoundChannel::releaseChannel()
 		{
 			if (fmod_channel)
 			{
@@ -50,11 +50,11 @@ namespace RBX
 			}
 		}
 
-		extern Reflection::PropDescriptor<SoundChannel, SoundId> soundIdProperty; // 00977064
+		extern Reflection::PropDescriptor<SoundChannel, SoundId> soundIdProperty;
 
 		// Asks the content provider to fetch the sound file if sound is enabled.
 		// 005bc610 (INFERRED name, see SoundChannel.h): sound enabled (SoundService::soundDisabled 00976fc9, the channel
-		void SoundChannel::preloadSound() // 005bc610
+		void SoundChannel::preloadSound()
 		{
 			if (SoundService::soundDisabled || soundDisabled)
 				return;
@@ -65,7 +65,7 @@ namespace RBX
 		}
 
 		// Changes the sound asset, preloads it and drops the old channel.
-		void SoundChannel::setSoundId(SoundId value) // 005bd360
+		void SoundChannel::setSoundId(SoundId value)
 		{
 			if (soundId != value)
 			{
@@ -76,13 +76,13 @@ namespace RBX
 			}
 		}
 
-		void SoundChannel::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider) // 005b9840
+		void SoundChannel::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
 			releaseChannel();
 		}
 
 		// Applies the looping setting to the live FMOD channel.
-		void SoundChannel::updateLooped() // 005b9890
+		void SoundChannel::updateLooped()
 		{
 			if (fmod_channel)
 			{
@@ -95,7 +95,7 @@ namespace RBX
 		}
 
 		// Changes looping and announces the property change.
-		void SoundChannel::setLooped(bool value) // 005bd4b0
+		void SoundChannel::setLooped(bool value)
 		{
 			if (looped != value)
 			{
@@ -106,7 +106,7 @@ namespace RBX
 		}
 
 		// Plays the sound and bumps the play count.
-		void SoundChannel::play() // 005bd4f0
+		void SoundChannel::play()
 		{
 			playSound(this);
 			playCount = std::max(playCount + 1, 1);
@@ -114,7 +114,7 @@ namespace RBX
 		}
 
 		// Pauses the channel and resets the play count.
-		void SoundChannel::pause() // 005bd540
+		void SoundChannel::pause()
 		{
 			if (fmod_channel)
 				logFmodResult(fmod_channel->setPaused(true));
@@ -127,7 +127,7 @@ namespace RBX
 		}
 
 		// Stops the channel and marks the play count as stopped.
-		void SoundChannel::stop() // 005bd590
+		void SoundChannel::stop()
 		{
 			if (fmod_channel)
 			{
@@ -144,7 +144,7 @@ namespace RBX
 		}
 
 		// Stops, pauses or plays according to the new play count.
-		void SoundChannel::setPlayCount(int value) // 005bda10
+		void SoundChannel::setPlayCount(int value)
 		{
 			if (value == -1)
 				stop();
@@ -158,14 +158,14 @@ namespace RBX
 			}
 		}
 
-		void SoundChannel::onEvent(const RunService*, Heartbeat) // 005ba3d0
+		void SoundChannel::onEvent(const RunService*, Heartbeat)
 		{
 			if (!isPaused())
 				update3D(fmod_channel);
 		}
 
 		// Starts an FMOD channel for this sound, positioned in 3D when attached to a part.
-		void SoundChannel::playSound(Instance* context) // 005bceb0
+		void SoundChannel::playSound(Instance* context)
 		{
 			if (soundDisabled)
 				return;
@@ -216,7 +216,7 @@ namespace RBX
 		}
 
 		// Releases or restarts playback when the sound moves in or out of the game.
-		void SoundChannel::onAncestorChanged(const AncestorChanged& event) // 005bd890
+		void SoundChannel::onAncestorChanged(const AncestorChanged& event)
 		{
 			const ServiceProvider* oldProvider = ServiceProvider::findServiceProvider(event.oldParent);
 			const ServiceProvider* newProvider = ServiceProvider::findServiceProvider(event.newParent);
@@ -411,12 +411,12 @@ namespace RBX
 		}
 
 		// INFERRED: names. 005b87a0 logs a failed FMOD result through StandardOut (no throw); 005b6fe0 formats the same
-		void logFmodResult(FMOD_RESULT result);   // 005b87a0
-		void checkFmodResult(FMOD_RESULT result); // 005b6fe0
+		void logFmodResult(FMOD_RESULT result);
+		void checkFmodResult(FMOD_RESULT result);
 
 		// INFERRED: name. 005bc6c0 is the stdcall FMOD channel callback (ret 0x14) registered by playSound; it reads the
 		FMOD_RESULT F_CALLBACK soundChannelCallback(FMOD_CHANNEL* channel, FMOD_CHANNEL_CALLBACKTYPE type, int command,
-			unsigned int commanddata1, unsigned int commanddata2); // 005bc6c0
+			unsigned int commanddata1, unsigned int commanddata2);
 
 		// Creates the FMOD sound from downloaded content on first use.
 		FMOD::Sound* Sound::get(const Instance* context)
@@ -456,7 +456,7 @@ namespace RBX
 			"Data",
 			&SoundChannel::getSoundId,
 			&SoundChannel::setSoundId,
-			Reflection::PropertyDescriptor::STANDARD); // 00977064
+			Reflection::PropertyDescriptor::STANDARD);
 		static Reflection::PropDescriptor<SoundChannel, bool> isPlayingProperty(
 			"IsPlaying",
 			"Data",
@@ -698,17 +698,11 @@ namespace RBX
 		}
 	}
 
-	 // 005863e0
-
-	// 0040d290
-
 	template<> template<>
 	inline boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWindowService>()
 	{
 		return boost::shared_ptr<DHTMLWindowService>(new DHTMLWindowService(), Deleter());
 	}
-
-// 0040d390
 }
 
 // Counts cached sounds and how many are unused.
@@ -924,13 +918,13 @@ namespace RBX
 {
 	namespace Soundscape
 	{
-		int SoundChannel::getPlayCount() const // 005b65a0
+		int SoundChannel::getPlayCount() const
 		{
 			return playCount;
 		}
 
 		// Reports whether the channel is currently playing.
-		bool SoundChannel::isPlaying() const // 005b6990
+		bool SoundChannel::isPlaying() const
 		{
 			if (!fmod_channel)
 				return false;
@@ -940,19 +934,19 @@ namespace RBX
 			return playing;
 		}
 
-		float SoundChannel::getVolume() const // 005b69c0
+		float SoundChannel::getVolume() const
 		{
 			return volume;
 		}
 
-		bool SoundChannel::getLooped() const // 005b69d0
+		bool SoundChannel::getLooped() const
 		{
 			return looped;
 		}
 	}
 
 	// Registers the reverb preset names.
-	Reflection::EnumDesc<Soundscape::ReverbType>::EnumDesc() // 005bb330
+	Reflection::EnumDesc<Soundscape::ReverbType>::EnumDesc()
 	    : EnumDescriptor("ReverbType", typeid(Soundscape::ReverbType))
 	{
 		addPair(Soundscape::NoReverb, "NoReverb");

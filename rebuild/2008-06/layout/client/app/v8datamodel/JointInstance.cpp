@@ -21,36 +21,36 @@ const float toleranceScale = 0.03490658504f; // 0083f6d4, 2 degrees in radians
 namespace RBX
 {
 	extern const char sJointInstance[];
-	const char sJointInstance[] = "JointInstance"; // 0083e030
+	const char sJointInstance[] = "JointInstance";
 
 	extern const char sMotor[];
-	const char sMotor[] = "Motor"; // 0083e070
+	const char sMotor[] = "Motor";
 
 	extern const char sRotateV[];
-	const char sRotateV[] = "RotateV"; // 0083e068
+	const char sRotateV[] = "RotateV";
 
 	extern const char sGlue[];
-	const char sGlue[] = "Glue"; // 0083e050
+	const char sGlue[] = "Glue";
 
-	// 005e27a0: reads PartInstance::showSpanningTree (00975f8f).
+	// reads PartInstance::showSpanningTree.
 	bool JointInstance::shouldRender3dAdorn() const
 	{
 		return PartInstance::showSpanningTree;
 	}
 
-	// 005e2a10: locks part[0] (+0x140) through weak_ptr::lock 005cab00 and returns the raw pointer.
+	// locks part[0] (+0x140) through weak_ptr::lock 005cab00 and returns the raw pointer.
 	PartInstance* JointInstance::getPart0() const
 	{
 		return part[0].lock().get();
 	}
 
-	// 005e2a70: the same for part[1] (+0x148).
+	// the same for part[1] (+0x148).
 	PartInstance* JointInstance::getPart1() const
 	{
 		return part[1].lock().get();
 	}
 
-	// 005e3790: parent must be a plain Instance (0040ad80) or a PartInstance (0059c7f0), compared through the
+	// parent must be a plain Instance (0040ad80) or a PartInstance (0059c7f0), compared through the
 	// out-of-line descriptor operator== 0056fe10.
 	bool JointInstance::askSetParent(const Instance* instance) const
 	{
@@ -58,7 +58,7 @@ namespace RBX
 		       instance->getDescriptor() == PartInstance::classDescriptor();
 	}
 
-	// 005e2af0: assembly joints (Joint::getJointType(e) >= ANCHOR_JOINT, inline in 2008) draw a 20-wide line between
+	// assembly joints (Joint::getJointType(e) >= ANCHOR_JOINT, inline in 2008) draw a 20-wide line between
 	// the two part positions, green (005148e0) when active and red (005148b0, folded with Vector3::unitX) otherwise.
 	void JointInstance::render3dAdorn(Adorn* adorn)
 	{
@@ -86,7 +86,6 @@ namespace RBX
 	}
 
 	// Wraps a physics joint, taking ownership of it and remembering the two connected parts.
-	// 005e3870
 	JointInstance::JointInstance(Joint* joint) : joint(joint)
 	{
 		joint->setJointOwner(this);
@@ -98,7 +97,7 @@ namespace RBX
 		part[1] = shared_from(part1);
 	}
 
-	// 005e2e10: setPart(0 / 1, NULL) 005e2cd0, Joint::setJointOwner(NULL) 006454a0, delete joint (slot 0), joint = NULL;
+	// setPart(0 / 1, NULL) 005e2cd0, Joint::setJointOwner(NULL) 006454a0, delete joint (slot 0), joint = NULL;
 	// then ~weak_ptr[2] (005576e0), ~IRenderable 0047d410 and ~Instance 0055a540.
 	JointInstance::~JointInstance()
 	{
@@ -110,7 +109,7 @@ namespace RBX
 		joint = NULL;
 	}
 
-	// 005e2cd0: compares the locked part (weak_ptr::lock 005cab00) with value; on a change stores shared_from(value)
+	// compares the locked part (weak_ptr::lock 005cab00) with value; on a change stores shared_from(value)
 	// 00618a40 and calls Joint::setPrimitive (slot 4) with the embedded Primitive (PartInstance +0x228) or NULL.
 	void JointInstance::setPart(int i, PartInstance* value)
 	{
@@ -130,7 +129,6 @@ namespace RBX
 	}
 
 	// Built with the 2008 StageType values of the opt-in kernel-stages IStage (native-flags): the original
-	// 005e3a80
 	void JointInstance::onAncestorChanged(const AncestorChanged& event)
 	{
 		Instance::onAncestorChanged(event);
@@ -166,7 +164,7 @@ namespace RBX
 
 // INFERRED: allocator (called with 0x120) reached through a fixed-name extern.
 
-	// 005e49a0: vendor JointInstance.cpp default constructor.
+	// vendor JointInstance.cpp default constructor.
 	// INFERRED: base ctor (005e4010) is DescribedCreatable<Glue, JointInstance, sGlue>(Joint*).
 }
 
@@ -199,12 +197,12 @@ namespace RBX
 	Weld::Weld(Joint* joint) : DescribedCreatable<Weld, JointInstance, sWeld>(joint)
 	{
 		setName(sWeld);
-	} // 005e4710
+	}
 
 	Weld::Weld() : DescribedCreatable<Weld, JointInstance, sWeld>(new WeldJoint())
 	{
 		setName(sWeld);
-	} // 005e4810
+	}
 
 	Snap::Snap(Joint* joint) : DescribedCreatable<Snap, JointInstance, sSnap>(joint)
 	{

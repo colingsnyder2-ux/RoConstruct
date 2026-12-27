@@ -11,7 +11,7 @@ IMPLEMENT_DYNCREATE(CChatPrompt, CEditView)
 
 CChatPrompt::CChatPrompt() : hostWindow(0), players(0) {}
 
-// 00412800: bind the chat widget to a DataModel and its player service.
+// bind the chat widget to a DataModel and its player service.
 void CChatPrompt::bind(RBX::DataModel* model, CWnd* host)
 {
 	context = RBX::shared_from(model);
@@ -44,7 +44,6 @@ ChatEnter::ChatEnter() {}
 ChatEnter::~ChatEnter() {}
 
 // Opens the chat box when the slash key is pressed.
-// 00411300
 RBX::GuiResponse ChatEnter::process(const RBX::GuiEvent& event)
 {
 	if (event.eventType == RBX::UIEvent::KEY_DOWN && event.key == SDLK_SLASH)

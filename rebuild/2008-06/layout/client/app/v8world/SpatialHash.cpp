@@ -481,7 +481,7 @@ namespace RBX
 		while (p->spatialNodes != NULL)
 			destroyNode(p->spatialNodes);
 
-		// 0065aac0: the box becomes empty and every pair the primitive still has is released
+		// the box becomes empty and every pair the primitive still has is released
 		p->oldSpatialMin = Vector3int32(0x7fffffff, 0x7fffffff, 0x7fffffff);
 		p->oldSpatialMax = Vector3int32(-0x7fffffff, -0x7fffffff, -0x7fffffff);
 
@@ -631,7 +631,6 @@ namespace RBX
 		return Vector3int32(G3D::iRound(std::floor(v.x)), G3D::iRound(std::floor(v.y)), G3D::iRound(std::floor(v.z)));
 	}
 
-	// 00659510
 	void __cdecl SpatialHash::computeMinMax(int level, const Extents& extents, Vector3int32& min, Vector3int32& max)
 	{
 		min = realToHashGrid(level, extents.min());

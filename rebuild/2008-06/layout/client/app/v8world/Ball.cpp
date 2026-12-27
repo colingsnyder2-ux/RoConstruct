@@ -11,9 +11,7 @@
 
 namespace RBX
 {
-	// 005e7400
-
-	// 00649130: the diagonal is written x, y, z from one product; Math::fromDiagonal 005ddbd0.
+	// the diagonal is written x, y, z from one product; Math::fromDiagonal 005ddbd0.
 	G3D::Matrix3 Ball::getMomentSolid(float mass) const
 	{
 		G3D::Vector3 diagonal;
@@ -21,21 +19,19 @@ namespace RBX
 		return Math::fromDiagonal(diagonal);
 	}
 
-	// 00649170: radius = gridSize.x * 0.5f; radius^3 times 4/3 pi (one folded constant).
+	// radius = gridSize.x * 0.5f; radius^3 times 4/3 pi (one folded constant).
 	float Ball::getGridVolume() const
 	{
 		float radius = gridSize.x * 0.5f;
 		return radius * radius * radius * ((4.0f / 3.0f) * Math::pi());
 	}
 
-	// 00649190
 	void Ball::onSetSize()
 	{
 		realRadius = gridSize.x * 0.5f;
 	}
 
 	// Ray tests the sphere and reports whether the ray starts inside it.
-	// 006491a0
 	bool Ball::hitTest(const G3D::Ray& rayInMe, G3D::Vector3& localHitPoint, bool& inside)
 	{
 		float distanceSquared = rayInMe.origin.squaredMagnitude();

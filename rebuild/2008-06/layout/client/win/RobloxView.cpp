@@ -54,13 +54,13 @@ void CRobloxView::OnInitialUpdate()
 {
 	try
 	{
-		detachDataModel();        // 0045a2f0
-		window.setDataModel(0);   // 0045f7b0
-		owner_170.reset();        // 00456e80
-		CView::OnInitialUpdate(); // 006a0cc2
+		detachDataModel();
+		window.setDataModel(0);
+		owner_170.reset();
+		CView::OnInitialUpdate();
 		window.setDataModel(DOC()->workspace);
-		owner_170 = DOC()->workspace->getDataModel(); // 0046a940, 004025b0
-		RBX::DataModel::Lock lock(owner_170);         // 00411b40
+		owner_170 = DOC()->workspace->getDataModel();
+		RBX::DataModel::Lock lock(owner_170);
 		if (toolboxPane)
 		{
 			IDispatch** site = &toolboxPane->external.p;
@@ -76,8 +76,8 @@ void CRobloxView::OnInitialUpdate()
 		}
 		RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>::connect(owner_170.get(), this);
 		RBX::Notifier<RBX::ServiceProvider, RBX::ServiceRemoving>::connect(owner_170.get(), this);
-		setVerbParent(workspaceVerbs(DM()->getWorkspace()));       // 00583210
-		insertModelVerb.reset(new InsertModelFromRobloxVerb(this, DM())); // 00458ec0
+		setVerbParent(workspaceVerbs(DM()->getWorkspace()));
+		insertModelVerb.reset(new InsertModelFromRobloxVerb(this, DM()));
 		helpCommand.reset(new HelpCommand(this, DM()));
 		fullscreenVerb.reset(new ToggleFullscreenVerb(DM()));
 		ideModeVerb.reset(new ToggleIDEModeVerb(DM()));
@@ -98,13 +98,13 @@ void CRobloxView::OnInitialUpdate()
 		bindName(0x80a2, RBX::Name::lookup("WatchCamera"));
 		bindName(0x8043, RBX::Name::lookup("SelectionRotate"));
 		bindName(0x8044, RBX::Name::lookup("SelectionTilt"));
-		window.finishAttach(); // 0045ead0
+		window.finishAttach();
 		if (RBX::ChangeHistoryService* history = DM()->find<RBX::ChangeHistoryService>())
-			history->initializeBase(); // 00452a00, 0058c5e0
+			history->initializeBase();
 	}
 	catch (std::exception& error)
 	{
-		reportViewException(error); // 0044aa70
+		reportViewException(error);
 	}
 }
 
@@ -326,7 +326,7 @@ void CRobloxView::OnInsertFromFile()
 
 void CRobloxView::OnInsertFromFileAt()
 {
-	insertFromFile(2); // 00459550: push 2
+	insertFromFile(2); // push 2
 }
 
 void CRobloxView::OnUpdateAlwaysEnable(CCmdUI* pCmdUI)
@@ -396,7 +396,7 @@ CString applicationBaseUrl();
 class CBrowserView;
 CBrowserView* showBrowserPopup(RECT, CWnd*, CString, IDispatch*);
 
-// 00459570: help popup, centred in the client area with a 12 pixel margin.
+// help popup, centred in the client area with a 12 pixel margin.
 // 0040f050 takes a trailing int (0); 004060d0 takes none.
 void CRobloxView::showHelp()
 {
@@ -409,7 +409,7 @@ void CRobloxView::showHelp()
 	showBrowserPopup(client, &window, applicationBaseUrl() + "/Game/Help.aspx", NULL);
 }
 
-// 0045a140: shows the reflector pane while a client is present and super-safe mode is off.
+// shows the reflector pane while a client is present and super-safe mode is off.
 LRESULT CRobloxView::updateReflector(WPARAM, LPARAM)
 {
 	if (m_hWnd)
@@ -635,8 +635,6 @@ void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving even
 }
 
 // n80/n81: CXTPDockingPaneTabbedContainer::IsTitleVisible cut; provider is libraries/xtp/Source/DockingPane/XTPDockingPaneTabbedContainer.cpp (XTP lib member)
-
-// 0064a4d0
 
 namespace RBX
 {

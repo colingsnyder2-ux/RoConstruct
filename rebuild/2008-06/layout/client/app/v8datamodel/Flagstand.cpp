@@ -12,7 +12,6 @@
 namespace RBX
 {
 	// Picks an empty stand of the flag's team colour to return the flag to.
-	// 0062c2e0.
 	FlagStand* FlagStandService::FindClosestEmptyStandForFlag(Flag* f)
 	{
 		if (flagStands.empty())
@@ -46,7 +45,6 @@ FlagStand* FlagStandService::FindStandWithFlag(Flag* f) {
 
 	const char sFlagStandService[] = "FlagStandService";
 
-	// 0062ccd0
 	FlagStandService::FlagStandService()
 	{
 		setName(sFlagStandService);

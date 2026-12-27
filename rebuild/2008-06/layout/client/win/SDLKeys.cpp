@@ -5,7 +5,7 @@
 #include "util/DxUserInput.h"
 
 // Translates a DirectInput scan code to an SDL key.
-// INFERRED: name from the body (00469360)
+// INFERRED: name from the body
 SDLKey dikToSDLKey(int key)
 {
 	static bool initialized = false;
@@ -129,7 +129,7 @@ SDLKey dikToSDLKey(int key)
 }
 
 // Translates an SDL key to a DirectInput scan code.
-// INFERRED: name from the body (004697e0)
+// INFERRED: name from the body
 int sdlKeyToDIK(SDLKey key)
 {
 	static int table[323];
@@ -252,7 +252,7 @@ int sdlKeyToDIK(SDLKey key)
 }
 
 // Translates an SDL key to a Windows virtual key code.
-// INFERRED: name from the body (00469c60)
+// INFERRED: name from the body
 int sdlKeyToVirtualKey(SDLKey key)
 {
 	static int keyMap[0x143];
@@ -329,7 +329,7 @@ int sdlKeyToVirtualKey(SDLKey key)
 }
 
 // Maps a Windows mouse message to a UI event type.
-// INFERRED: name from the body (00469f00)
+// INFERRED: name from the body
 int mouseMessageToEventType(int code)
 {
 	switch (code)
@@ -352,7 +352,7 @@ int mouseMessageToEventType(int code)
 }
 
 // Builds SDL modifier flags from the keyboard state array.
-// INFERRED: name from the body (00469f50)
+// INFERRED: name from the body
 int getSDLModState(const unsigned char* keys)
 {
 	int result = 0;

@@ -352,17 +352,17 @@ namespace RBX
 		namespace Metadata
 		{
 			static BoundProp<bool, 1> prop_Browsable(
-			    "Browsable", "Reflection", &Item::unknown_130, PropertyDescriptor::STANDARD); // 0096d2ac
+			    "Browsable", "Reflection", &Item::unknown_130, PropertyDescriptor::STANDARD);
 			static BoundProp<bool, 1> prop_Deprecated(
-			    "Deprecated", "Reflection", &Item::unknown_131, PropertyDescriptor::STANDARD); // 0096d2c8
+			    "Deprecated", "Reflection", &Item::unknown_131, PropertyDescriptor::STANDARD);
 			static BoundProp<bool, 1> prop_Preliminary(
-			    "Preliminary", "Reflection", &Item::unknown_132, PropertyDescriptor::STANDARD); // 0096d2e4
+			    "Preliminary", "Reflection", &Item::unknown_132, PropertyDescriptor::STANDARD);
 			static BoundProp<std::string, 1> prop_summary(
-			    "summary", "Reflection", &Item::unknown_134, PropertyDescriptor::STANDARD); // 0096d300
+			    "summary", "Reflection", &Item::unknown_134, PropertyDescriptor::STANDARD);
 			static BoundProp<int, 1> prop_ExplorerOrder(
-			    "ExplorerOrder", "Reflection", &Class::unknown_150, PropertyDescriptor::STANDARD); // 0096d31c
+			    "ExplorerOrder", "Reflection", &Class::unknown_150, PropertyDescriptor::STANDARD);
 			static BoundProp<int, 1> prop_ExplorerImageIndex(
-			    "ExplorerImageIndex", "Reflection", &Class::unknown_154, PropertyDescriptor::STANDARD); // 0096d338
+			    "ExplorerImageIndex", "Reflection", &Class::unknown_154, PropertyDescriptor::STANDARD);
 		}
 	}
 }

@@ -763,7 +763,7 @@ namespace RBX
 
 namespace
 {
-	// 0084b080: 2.0f * 0.02f, read by 0064a5f0.
+	// 2.0f * 0.02f, read by 0064a5f0.
 	inline float sleepTolerance()
 	{
 		return 0.02f;

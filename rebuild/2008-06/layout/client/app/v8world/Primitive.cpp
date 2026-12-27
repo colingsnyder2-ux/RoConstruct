@@ -124,7 +124,7 @@ namespace RBX
 		return clump ? clump->getAssembly() : NULL;
 	}
 
-	// 005e7560: getAssembly without the NULL check
+	// getAssembly without the NULL check
 	Assembly* Primitive::getAssemblyNoCheck() const
 	{
 		return clump->getAssembly();
@@ -310,13 +310,13 @@ namespace RBX
 		return rbx_static_cast<Joint*>(joints.edges[i]);
 	}
 
-	// 005e7bd0: contacts.edges (+0x18 + 0x4: data +0x1c, size +0x20), first element or NULL.
+	// contacts.edges (+0x18 + 0x4: data +0x1c, size +0x20), first element or NULL.
 	Contact* Primitive::getFirstContact()
 	{
 		return contacts.edges.size() > 0 ? static_cast<Contact*>(contacts.edges[0]) : NULL;
 	}
 
-	// 005e7580: geometry (+0x9c) slot 2 (getGeometryType) == GEOMETRY_BALL, Constants::getJointK 00649730 with the
+	// geometry (+0x9c) slot 2 (getGeometryType) == GEOMETRY_BALL, Constants::getJointK 00649730 with the
 	// grid size at geometry +0x4.
 	float Primitive::computeJointK() const
 	{
@@ -358,7 +358,7 @@ namespace RBX
 		}
 	}
 
-	// 005e7420: writes +0x14 only while world (+0x58) is NULL.
+	// writes +0x14 only while world (+0x58) is NULL.
 	void Primitive::setUnknown0x14(int value)
 	{
 		if (value != unknown0x14 && world == NULL)
@@ -372,9 +372,9 @@ namespace RBX
 		return parent ? parent->getDepth() + 1 : 1;
 	}
 
-	// 005e7850: surfaceType[id] at +0xb8 + 4 * id.
+	// surfaceType[id] at +0xb8 + 4 * id.
 
-	// 005e7910: out-of-line ~EdgeList: the two G3D::Array destructors (otherPrimitives +0x10, then edges +0x4;
+	// out-of-line ~EdgeList: the two G3D::Array destructors (otherPrimitives +0x10, then edges +0x4;
 	// G3D::System::alignedFree 00507d20), with an EH frame.
 
 	// 005e7c10 (`ret 4`; callers getFirstRigid 005e7c80 and getNextRigid 005e7ca0): the first rigid joint (weld / snap) from
@@ -422,7 +422,6 @@ namespace RBX
 	bool Primitive::disableSleep = false;
 
 	// Creates a primitive of the given geometry type with smooth surfaces and no world.
-	// 005e8770
 	Primitive::Primitive(Geometry::GeometryType geometryType)
 	    : guidSetExternally(false),
 	      unknown0x14(1),
@@ -598,16 +597,16 @@ namespace RBX
 		*surfaceData[id] = newSurfaceData;
 	}
 
-	// 005e7450: Guid::assign(Data) 005a8200 on guid +0x8 (Data passed by value), then guidSetExternally +0x10.
+	// Guid::assign(Data) 005a8200 on guid +0x8 (Data passed by value), then guidSetExternally +0x10.
 
-	// 005e7550: clump +0x5c.
+	// clump +0x5c.
 	void Primitive::setClump(Clump* set)
 	{
 		if (set != clump)
 			clump = set;
 	}
 
-	// 005e75b0: canCollide +0xac; world +0x58 -> World 005e9460 (tail jump).
+	// canCollide +0xac; world +0x58 -> World 005e9460 (tail jump).
 	void Primitive::setCanCollide(bool value)
 	{
 		if (value != canCollide)
@@ -618,38 +617,37 @@ namespace RBX
 		}
 	}
 
-	// 005e75e0: +0xab, no notification.
+	// +0xab, no notification.
 	void Primitive::setCanSleep(bool _canSleep)
 	{
 		if (_canSleep != canSleep)
 			canSleep = _canSleep;
 	}
 
-	// 005e7600: friction +0xb0; World::onPrimitiveContactParametersChanged 005e9190 (tail jump).
+	// friction +0xb0; World::onPrimitiveContactParametersChanged 005e9190 (tail jump).
 
-	// 005e7640: elasticity +0xb4; World::onPrimitiveContactParametersChanged 005e9190 (tail jump).
+	// elasticity +0xb4; World::onPrimitiveContactParametersChanged 005e9190 (tail jump).
 
-	// 005e7680: normalIdToMatrix3 005ec800, normalIdToVector3 005ec570, gridSize at geometry (+0x9c) +0x4.
+	// normalIdToMatrix3 005ec800, normalIdToVector3 005ec570, gridSize at geometry (+0x9c) +0x4.
 	G3D::CoordinateFrame Primitive::getFaceCoordInObject(NormalId objectFace)
 	{
 		return G3D::CoordinateFrame(
 		    normalIdToMatrix3(objectFace), normalIdToVector3(objectFace) * geometry->getGridSize());
 	}
 
-	// 005e76f0: Face::fromExtentsSide of the local extents (+-gridSize / 2).
+	// Face::fromExtentsSide of the local extents (+-gridSize / 2).
 	Face Primitive::getFaceInObject(NormalId objectFace)
 	{
 		return Face::fromExtentsSide(getExtentsLocal(), objectFace);
 	}
 
-	// 005e7760: body +0xa0, Body::setVelocity 00614040 (tail jump).
+	// body +0xa0, Body::setVelocity 00614040 (tail jump).
 	void Primitive::setVelocity(const Velocity& vel)
 	{
 		body->setVelocity(vel);
 	}
 
 	// Returns the joint between two primitives, or null, by scanning the shorter joint list.
-	// 005e7ce0
 	Joint* Primitive::getJoint(Primitive* p0, Primitive* p1)
 	{
 		Primitive* smaller = p0->joints.edges.size() < p1->joints.edges.size() ? p0 : p1;

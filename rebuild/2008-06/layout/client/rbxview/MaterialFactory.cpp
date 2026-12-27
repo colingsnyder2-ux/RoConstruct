@@ -45,8 +45,8 @@ namespace RBX
 				boost::recursive_mutex mutex;
 			};
 
-			Databases* databases;                             // 00972880
-			boost::once_flag databasesFlag = BOOST_ONCE_INIT; // 00972884
+			Databases* databases;
+			boost::once_flag databasesFlag = BOOST_ONCE_INIT;
 
 			void initDatabases()
 			{

@@ -18,16 +18,16 @@
 #include "script/ScriptContext.h"
 #include "LuaArgs.h"
 
-// 0046ab60: ATL/base constructors and both shared owners initialize themselves.
+// ATL/base constructors and both shared owners initialize themselves.
 CWorkspace::CWorkspace() {}
 
-// 0046a940: return the retained DataModel owner by value.
+// return the retained DataModel owner by value.
 boost::shared_ptr<RBX::DataModel> CWorkspace::getDataModel()
 {
 	return dataModel;
 }
 
-// 0046ab90: serialize DataModel children under its native lock.
+// serialize DataModel children under its native lock.
 std::auto_ptr<XmlElement> CWorkspace::writeXmlModel()
 {
 	std::auto_ptr<XmlElement> root(SerializerV2::newRootElement());
@@ -36,7 +36,7 @@ std::auto_ptr<XmlElement> CWorkspace::writeXmlModel()
 	return root;
 }
 
-// 0046b0e0: detach typed notifier listeners before releasing owners.
+// detach typed notifier listeners before releasing owners.
 
 // Returns the data model's workspace, or null.
 RBX::Workspace* CWorkspace::getWorkspace()
@@ -102,8 +102,6 @@ HRESULT CWorkspace::FinalConstruct()
 
 CLuaFunction::CLuaFunction() : identity() {}
 
-// 0042b330
-
 // Calls a stored function pointer with its two saved arguments plus one.
 void __cdecl f(void* a, void* b)
 {
@@ -113,7 +111,7 @@ void __cdecl f(void* a, void* b)
 	fn(b, p[1], p[2]);
 }
 
-// 0042a3d0: boost machinery instantiated for the functor whose typeid the binary names here
+// boost machinery instantiated for the functor whose typeid the binary names here
 
 struct LaneDummy
 {

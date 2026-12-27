@@ -19,7 +19,7 @@ namespace RBX
 			CylinderTransform(float bevel, int vertexCount) : bevel(bevel), halfVertexCount((vertexCount + 1) / 2) {}
 
 			void operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex, const G3D::Vector3& radius,
-			    const G3D::Vector2int16& ivertex); // 004fdbd0
+			    const G3D::Vector2int16& ivertex);
 		};
 
 		class EndcapTransform
@@ -30,7 +30,7 @@ namespace RBX
 			EndcapTransform(float bevel) : bevel(bevel) {}
 
 			void operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex, const G3D::Vector3& radius,
-			    const G3D::Vector2int16& ivertex); // 004fdcc0
+			    const G3D::Vector2int16& ivertex);
 		};
 
 		HeadBuilder::HeadBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level, G3D::Vector3 size,

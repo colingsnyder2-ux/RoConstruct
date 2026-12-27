@@ -13,10 +13,9 @@
 using namespace RBX;
 using namespace RBX::Lua;
 
-// 0095b1cc
 const char* RBX::Lua::emptyString2008 = "";
 
-// 0061c790: lua_tostring, or "" for a non-string (called by ScriptContext 005aec88 / 005afb7f / 005b02ff).
+// lua_tostring, or "" for a non-string (called by ScriptContext 005aec88 / 005afb7f / 005b02ff).
 const char* RBX::Lua::tostringOrEmpty(lua_State* L, int index)
 {
 	const char* s = lua_tostring(L, index);
@@ -25,7 +24,7 @@ const char* RBX::Lua::tostringOrEmpty(lua_State* L, int index)
 	return s;
 }
 
-// 0061c7b0: lua_tostring that throws "String expected" (called by ObjectBridge::newInstance 0061bb91, the property
+// lua_tostring that throws "String expected" (called by ObjectBridge::newInstance 0061bb91, the property
 // assignment 0061b190 and ScriptContext 005ade74).
 const char* RBX::Lua::tostringChecked(lua_State* L, int index)
 {
@@ -36,7 +35,6 @@ const char* RBX::Lua::tostringChecked(lua_State* L, int index)
 }
 
 // Reads a Lua number as a float, clamping large values to float range and keeping infinities and NaN.
-// 0061c830
 float RBX::Lua::tonumberClamped(lua_State* L, int index)
 {
 	double value = lua_tonumber(L, index);
@@ -800,7 +798,6 @@ int CoordinateFrameBridge::on_index(const G3D::CoordinateFrame& object, const ch
 	throw std::runtime_error(G3D::format("%s is not a valid member", name));
 }
 
-// 0061ca00
 namespace RBX
 {
 	static Reflection::BoundFuncDesc<Instance, boost::shared_ptr<Instance>(std::string, bool), 2> func_findFirstChild(
@@ -853,10 +850,10 @@ using namespace RBX::Reflection;
 
 namespace RBX { namespace Lua {
 		// constant-initialized className statics (data in the exe's .data; see the header comment)
-		template<> const char* Bridge<G3D::Color3, true>::className = "Color3";                 // 0095b1bc
-		template<> const char* Bridge<G3D::Vector3, true>::className = "Vector3";               // 0095b1c0
-		template<> const char* Bridge<RBX::BrickColor, true>::className = "BrickColor";         // 0095b1c4
-		template<> const char* Bridge<G3D::CoordinateFrame, true>::className = "CFrame";        // 0095b1c8
+		template<> const char* Bridge<G3D::Color3, true>::className = "Color3";
+		template<> const char* Bridge<G3D::Vector3, true>::className = "Vector3";
+		template<> const char* Bridge<RBX::BrickColor, true>::className = "BrickColor";
+		template<> const char* Bridge<G3D::CoordinateFrame, true>::className = "CFrame";
 
 		// INFERRED: the layout objects reference these three under the ,true decoration (exe: Bridge<EnumDescriptorPtr,false> 0095b1d4/d8,
 		template<> const char* Bridge<AllEnumDescriptorsPtr, true>::className = "Enums";       // exe 0095b1d4 (as ,false)
@@ -948,7 +945,7 @@ int ObjectBridge::newInstance(lua_State* thread)
 		boost::shared_ptr<Instance> parent = ObjectBridge::getInstance(thread, 2);
 
 		if (parent)
-			instance->setParent(parent.get()); // 0061bb70: original calls setParent(Instance*) here
+			instance->setParent(parent.get()); // original calls setParent(Instance*) here
 	}
 
 	ObjectBridge::push(thread, instance);
@@ -1605,8 +1602,8 @@ namespace RBX
 			virtual void get(int index, Reflection::Value& value) const;
 
 		public:
-			static bool get(lua_State* L, int luaIndex, Reflection::Value& value, bool nested); // 005ad380
-			static int push(const Reflection::Value& value, lua_State* const L);                // 005aba50
+			static bool get(lua_State* L, int luaIndex, Reflection::Value& value, bool nested);
+			static int push(const Reflection::Value& value, lua_State* const L);
 
 			// lua_rawseti(L, -2, ++i) 00612780, return 1.
 			template<typename T>
@@ -1626,7 +1623,6 @@ namespace RBX
 		};
 
 		// Pushes a reflected value onto the Lua stack as the matching Lua type and returns the value count.
-		// 005aba50
 		int LuaArguments::push(const Reflection::Value& value, lua_State* const L)
 		{
 			if (value.isType<void>())

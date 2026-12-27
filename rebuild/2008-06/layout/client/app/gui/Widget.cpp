@@ -7,7 +7,7 @@
 
 namespace RBX
 {
-	// 00641ff0: Rect::pointInRect(G3D::Vector2int16) is out of line at 00573130.
+	// Rect::pointInRect(G3D::Vector2int16) is out of line at 00573130.
 	GuiResponse Widget::processMouse(const GuiEvent& event)
 	{
 		bool inWidget = getMyRect().pointInRect(event.mousePosition);

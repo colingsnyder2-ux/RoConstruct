@@ -12,12 +12,12 @@
 
 namespace RBX
 {
-	char sBodyPosition[] = "BodyPosition";               // 0095c6e8
-	char sBodyVelocity[] = "BodyVelocity";               // 0095c6f8
-	char sBodyGyro[] = "BodyGyro";                       // 0095c708
-	char sBodyAngularVelocity[] = "BodyAngularVelocity"; // 0095c714
-	char sBodyForce[] = "BodyForce";                     // 0095c728
-	char sBodyThrust[] = "BodyThrust";                   // 0095c734
+	char sBodyPosition[] = "BodyPosition";
+	char sBodyVelocity[] = "BodyVelocity";
+	char sBodyGyro[] = "BodyGyro";
+	char sBodyAngularVelocity[] = "BodyAngularVelocity";
+	char sBodyForce[] = "BodyForce";
+	char sBodyThrust[] = "BodyThrust";
 
 	// Registers the class names of all body movers.
 	void registerBodyMovers()
@@ -412,7 +412,7 @@ namespace RBX
 		root->accumulateForceAtBranchCofm(worldForce);
 	}
 
-	char sRocket[] = "RocketPropulsion"; // 0095c740
+	char sRocket[] = "RocketPropulsion";
 
 	Reflection::RefPropDescriptor<Rocket, PartInstance> Rocket::prop_Target(
 	    "Target", "Goals", &Rocket::getTarget, &Rocket::setTarget, Reflection::PropertyDescriptor::STANDARD);

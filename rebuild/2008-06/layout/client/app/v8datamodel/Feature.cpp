@@ -11,8 +11,8 @@
 #include "AppDraw/DrawAdorn.h"
 #include <boost/bind.hpp>
 #include "v8datamodel/Workspace.h" // Workspace::getWorldIfInWorkspace 005a3390 (onAncestorChanged 0060a0f0)
-#include "util/NormalId.h"         // objectToUvw / uvwToObject / intToNormalId / normalIdToMatrix3 (00609da0)
-#include "util/Math.h"             // Math::vector3Abs 005de630, Math::sign (00609da0)
+#include "util/NormalId.h"         // objectToUvw / uvwToObject / intToNormalId / normalIdToMatrix3
+#include "util/Math.h"             // Math::vector3Abs 005de630, Math::sign
 #include <boost/thread/once.hpp>
 #include "v8tree/Service.h"
 #include "v8datamodel/ChangeHistoryService.h"
@@ -40,7 +40,7 @@ namespace RBX
 	    &VelocityMotor::getCurrentAngle, &VelocityMotor::setCurrentAngle, Reflection::PropertyDescriptor::STANDARD);
 
 	// Registers the TopBottom enum names.
-	Reflection::EnumDesc<Feature::TopBottom>::EnumDesc() // 0060b1d0
+	Reflection::EnumDesc<Feature::TopBottom>::EnumDesc()
 	    : EnumDescriptor("TopBottom", typeid(Feature::TopBottom))
 	{
 		addPair(Feature::TOP, "Top");
@@ -49,7 +49,7 @@ namespace RBX
 	}
 
 	// Registers the LeftRight enum names.
-	Reflection::EnumDesc<Feature::LeftRight>::EnumDesc() // 0060b350
+	Reflection::EnumDesc<Feature::LeftRight>::EnumDesc()
 	    : EnumDescriptor("LeftRight", typeid(Feature::LeftRight))
 	{
 		addPair(Feature::LEFT, "Left");
@@ -58,7 +58,7 @@ namespace RBX
 	}
 
 	// Registers the InOut enum names.
-	Reflection::EnumDesc<Feature::InOut>::EnumDesc() // 0060b4d0
+	Reflection::EnumDesc<Feature::InOut>::EnumDesc()
 	    : EnumDescriptor("InOut", typeid(Feature::InOut))
 	{
 		addPair(Feature::EDGE, "Edge");

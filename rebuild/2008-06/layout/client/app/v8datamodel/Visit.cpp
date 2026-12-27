@@ -13,7 +13,7 @@
 namespace RBX
 {
 	extern char sVisit[];
-	char sVisit[] = "Visit"; // 0094f6cc
+	char sVisit[] = "Visit";
 }
 
 // INFERRED: security value 4 is pushed by the initializers 007f5ba0 / 007f5bd0 / 007f5c00; function.h names only 0 and 1.

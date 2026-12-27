@@ -13,7 +13,6 @@ namespace RBX
 	}
 
 	// Returns the joint spring stiffness for a part of the given size and shape.
-	// 00649730
 	const float Constants::getJointK(const G3D::Vector3& gridSize, bool ball)
 	{
 		G3D::Vector3 sortedSize = Math::sortVector3(gridSize);
@@ -28,7 +27,6 @@ namespace RBX
 	}
 
 	// Maps elasticity to a stepped multiplier.
-	// 00649320
 	const float Constants::getElasticMultiplier(float elasticity)
 	{
 		if (elasticity < 0.05f)
@@ -44,7 +42,6 @@ namespace RBX
 	}
 
 	// Looks up the stiffness multiplier for a clipped part size, for balls or blocks.
-	// 00649390
 	const float Constants::getJointKMultiplier(const G3D::Vector3& clippedSortedSize, bool ball)
 	{
 		G3D::Vector3int16 size(clippedSortedSize);
@@ -162,7 +159,7 @@ namespace RBX
 	}
 
 	// getKmsMaxJointForce. G3D::iRound (fistp) of both grid sizes clamped to at least 1, width = max, overlap = min;
-	// 1/7 (0084ac8c), 0.5 (00819bac), 7500 (0084b034).
+	// 1/7 (0084ac8c), 0.5 (00819bac), 7500.
 	const float Constants::getKmsMaxJointForce(float grid1, float grid2)
 	{
 		int grid1int = std::max(1, G3D::iRound(grid1));
@@ -187,7 +184,7 @@ namespace RBX
 		return force * overlap * 7500.0f;
 	}
 
-	// 0084afbc: defined after its reader, so the initializer is not visible to it.
+	// defined after its reader, so the initializer is not visible to it.
 	const float Constants::MAX_LEGO_JOINT_FORCES_MEASURED[7] = {0.0f, 1.098f, 2.134f, 2.427f, 3.191f, 4.571f, 4.681f};
 
 // RBX::Constants::uiDt 006492f0: the 30 Hz UI step. INFERRED: written 1/30 (the exe holds the folded float).

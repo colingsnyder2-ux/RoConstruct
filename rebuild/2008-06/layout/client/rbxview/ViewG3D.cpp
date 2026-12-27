@@ -23,7 +23,6 @@ namespace RBX
 	namespace ViewNew
 	{
 		// Creates the render scene, texture, scene and material managers, and listens for lighting changes.
-		// 004dbbe0
 		ViewG3D::ViewG3D(boost::shared_ptr<DataModel> dataModel) : ViewBase(dataModel)
 		{
 			renderLibScene.reset(new Render::RenderScene);
@@ -32,7 +31,7 @@ namespace RBX
 			materialFactory.reset(new MaterialFactory(textureManager.get()));
 			renderLibScene->setThrottle(0.f, 0.f, false, 0.f);
 			Lighting* lighting =
-			    ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get())); // 004b3870
+			    ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get()));
 			lightingChangedConnection = Lighting::event_LightingChanged.connect(
 			    lighting, boost::bind(&ViewG3D::invalidateLighting, this, _1), 10);
 			dataModel->getWorkspace()->visitDescendents(boost::bind(&ViewG3D::onWorkspaceDescendentAdded, this, _1));
@@ -41,7 +40,6 @@ namespace RBX
 		}
 
 		// Clears the scene and flushes all the shared mesh caches.
-		// 004dc270
 		ViewG3D::~ViewG3D()
 		{
 			sceneManager->clear();
@@ -55,7 +53,7 @@ namespace RBX
 			TorsoMesh::flushCache();
 		}
 
-		// 004dbf00: presetLighting slot 1 with a NULL sky (004dbfbe), sky = NULL after it, then the clear colour copy.
+		// presetLighting slot 1 with a NULL sky (004dbfbe), sky = NULL after it, then the clear colour copy.
 		void ViewG3D::suppressSkybox()
 		{
 			Lighting* lighting = ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get()));
@@ -84,7 +82,6 @@ namespace RBX
 			int get() const { return v; }
 		};
 
-		// 004dc040
 		float ViewG3D::getShadingQuality() const
 		{
 			return renderLibScene->getShadingQuality();
@@ -460,9 +457,9 @@ namespace RBX
 	}
 }
 
-// 004db9e0: boost machinery instantiated for the functor whose typeid the binary names here
+// boost machinery instantiated for the functor whose typeid the binary names here
 
 typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,bool>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;
 
-// 004dbaa0: boost machinery instantiated for the functor whose typeid the binary names here
+// boost machinery instantiated for the functor whose typeid the binary names here
 typedef boost::_bi::bind_t<void,boost::_mfi::mf1<void,RBX::ViewNew::ViewG3D,bool>,boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D *>,boost::arg<1> > > F;

@@ -6,7 +6,6 @@
 #include "util/MeshId.h"
 
 // Returns true if the element has an xsi:nil attribute set.
-// 0057c810
 bool XmlElement::isXsiNil() const
 {
 	const XmlAttribute* xsiNilAttribute = NULL;
@@ -25,7 +24,6 @@ bool XmlElement::isXsiNil() const
 }
 
 // Returns the index for an instance handle, assigning the next one if it is new.
-// 0057cf50
 int XmlWriter::getHandleIndex(RBX::InstanceHandle h)
 {
 	std::map<RBX::InstanceHandle, int>::iterator iter = handles.find(h);
@@ -39,37 +37,37 @@ int XmlWriter::getHandleIndex(RBX::InstanceHandle h)
 	return iter->second;
 }
 
-const RBX::Name& value_IDREF_null = RBX::Name::declare("null", 1); // 007f37c0
-const RBX::Name& value_IDREF_nil = RBX::Name::declare("nil", 2); // 007f37e0
-const RBX::Name& name_xsinil = RBX::Name::declare("xsi:nil", 3); // 007f3800
-const RBX::Name& tag_xmlnsxsi = RBX::Name::declare("xmlns:xsi", 5); // 007f3840
-const RBX::Name& name_referent = RBX::Name::declare("referent", 7); // 007f3880
-const RBX::Name& tag_roblox = RBX::Name::declare("roblox", 9); // 007f38a0
-const RBX::Name& tag_version = RBX::Name::declare("version", 10); // 007f38c0
-const RBX::Name& tag_External = RBX::Name::declare("External", 11); // 007f38e0
-const RBX::Name& name_name = RBX::Name::declare("name", 14); // 007f3940
-const RBX::Name& tag_X = RBX::Name::declare("X", 23); // 007f3980
-const RBX::Name& tag_Y = RBX::Name::declare("Y", 24); // 007f39a0
-const RBX::Name& tag_Z = RBX::Name::declare("Z", 25); // 007f39c0
-const RBX::Name& tag_R00 = RBX::Name::declare("R00", 26); // 007f39e0
-const RBX::Name& tag_R01 = RBX::Name::declare("R01", 27); // 007f3a00
-const RBX::Name& tag_R02 = RBX::Name::declare("R02", 28); // 007f3a20
-const RBX::Name& tag_R10 = RBX::Name::declare("R10", 29); // 007f3a40
-const RBX::Name& tag_R11 = RBX::Name::declare("R11", 30); // 007f3a60
-const RBX::Name& tag_R12 = RBX::Name::declare("R12", 31); // 007f3a80
-const RBX::Name& tag_R20 = RBX::Name::declare("R20", 32); // 007f3aa0
-const RBX::Name& tag_R21 = RBX::Name::declare("R21", 33); // 007f3ac0
-const RBX::Name& tag_R22 = RBX::Name::declare("R22", 34); // 007f3ae0
-const RBX::Name& tag_R = RBX::Name::declare("R", 35); // 007f3b00
-const RBX::Name& tag_G = RBX::Name::declare("G", 36); // 007f3b20
-const RBX::Name& tag_B = RBX::Name::declare("B", 37); // 007f3b40
-const RBX::Name& tag_class = RBX::Name::declare("class", 38); // 007f3b60
-const RBX::Name& tag_Item = RBX::Name::declare("Item", 39); // 007f3b80
-const RBX::Name& tag_Properties = RBX::Name::declare("Properties", 40); // 007f3ba0
-const RBX::Name& tag_hash = RBX::Name::declare("hash", 45); // 007f3be0
-const RBX::Name& tag_null = RBX::Name::declare("null", 1); // 007f3c00
-const RBX::Name& tag_mimeType = RBX::Name::declare("mimeType", 48); // 007f3c20
-const RBX::Name& tag_xsinoNamespaceSchemaLocation = RBX::Name::declare("xsi:noNamespaceSchemaLocation", 49); // 007f3c40
+const RBX::Name& value_IDREF_null = RBX::Name::declare("null", 1);
+const RBX::Name& value_IDREF_nil = RBX::Name::declare("nil", 2);
+const RBX::Name& name_xsinil = RBX::Name::declare("xsi:nil", 3);
+const RBX::Name& tag_xmlnsxsi = RBX::Name::declare("xmlns:xsi", 5);
+const RBX::Name& name_referent = RBX::Name::declare("referent", 7);
+const RBX::Name& tag_roblox = RBX::Name::declare("roblox", 9);
+const RBX::Name& tag_version = RBX::Name::declare("version", 10);
+const RBX::Name& tag_External = RBX::Name::declare("External", 11);
+const RBX::Name& name_name = RBX::Name::declare("name", 14);
+const RBX::Name& tag_X = RBX::Name::declare("X", 23);
+const RBX::Name& tag_Y = RBX::Name::declare("Y", 24);
+const RBX::Name& tag_Z = RBX::Name::declare("Z", 25);
+const RBX::Name& tag_R00 = RBX::Name::declare("R00", 26);
+const RBX::Name& tag_R01 = RBX::Name::declare("R01", 27);
+const RBX::Name& tag_R02 = RBX::Name::declare("R02", 28);
+const RBX::Name& tag_R10 = RBX::Name::declare("R10", 29);
+const RBX::Name& tag_R11 = RBX::Name::declare("R11", 30);
+const RBX::Name& tag_R12 = RBX::Name::declare("R12", 31);
+const RBX::Name& tag_R20 = RBX::Name::declare("R20", 32);
+const RBX::Name& tag_R21 = RBX::Name::declare("R21", 33);
+const RBX::Name& tag_R22 = RBX::Name::declare("R22", 34);
+const RBX::Name& tag_R = RBX::Name::declare("R", 35);
+const RBX::Name& tag_G = RBX::Name::declare("G", 36);
+const RBX::Name& tag_B = RBX::Name::declare("B", 37);
+const RBX::Name& tag_class = RBX::Name::declare("class", 38);
+const RBX::Name& tag_Item = RBX::Name::declare("Item", 39);
+const RBX::Name& tag_Properties = RBX::Name::declare("Properties", 40);
+const RBX::Name& tag_hash = RBX::Name::declare("hash", 45);
+const RBX::Name& tag_null = RBX::Name::declare("null", 1);
+const RBX::Name& tag_mimeType = RBX::Name::declare("mimeType", 48);
+const RBX::Name& tag_xsinoNamespaceSchemaLocation = RBX::Name::declare("xsi:noNamespaceSchemaLocation", 49);
 
 // True if the stored name or string equals the given name.
 bool XmlNameValuePair::isValueEqual(const RBX::Name* value) const
@@ -151,7 +149,7 @@ bool XmlNameValuePair::getValue(int& value) const
 }
 
 // Reads the value as a double, converting and caching from float or string.
-// 0057c670: reads a DOUBLE.
+// reads a DOUBLE.
 bool XmlNameValuePair::getValue(double& value) const
 {
 	if (valueType == DOUBLE)
@@ -262,7 +260,6 @@ bool XmlNameValuePair::isValueType<std::string>() const
 	return valueType == STRING;
 }
 
-// 0057c1f0
 template<>
 bool XmlNameValuePair::isValueType<RBX::ContentId>() const
 {
@@ -341,7 +338,6 @@ std::string XmlNameValuePair::toString(XmlWriter* writer) const
 }
 
 // Reads the value as a content id, converting from a string if needed.
-// 0057c3d0
 bool XmlNameValuePair::getValue(RBX::ContentId& value) const
 {
 	if (valueType == CONTENTID)
@@ -363,7 +359,6 @@ bool XmlNameValuePair::getValue(RBX::ContentId& value) const
 }
 
 // Reads the value as an unsigned integer, converting from a string if needed.
-// 0057c550
 bool XmlNameValuePair::getValue(unsigned& value) const
 {
 	if (valueType == UINT)
@@ -387,7 +382,6 @@ bool XmlNameValuePair::getValue(unsigned& value) const
 }
 
 // Reads the value as a bool, converting from a string if needed.
-// 0057c5b0
 bool XmlNameValuePair::getValue(bool& value) const
 {
 	if (valueType == BOOL)
@@ -411,7 +405,6 @@ bool XmlNameValuePair::getValue(bool& value) const
 }
 
 // Reads the value as a float, converting from a string if needed.
-// 0057c610
 bool XmlNameValuePair::getValue(float& value) const
 {
 	if (valueType == FLOAT)
@@ -435,7 +428,6 @@ bool XmlNameValuePair::getValue(float& value) const
 }
 
 // Reads the value as an instance handle, treating the null reference text as empty.
-// 0057c6e0
 bool XmlNameValuePair::getValue(RBX::InstanceHandle& value) const
 {
 	if (valueType == NAME && *nameValue == value_IDREF_null)
@@ -467,7 +459,6 @@ bool XmlNameValuePair::getValue(RBX::InstanceHandle& value) const
 }
 
 // Swaps a handle value for its mapped replacement, if there is one.
-// 00591c60
 void XmlNameValuePair::replaceHandles(const std::map<RBX::Instance*, RBX::InstanceHandle>& handles)
 {
 	if (valueType == HANDLE)
@@ -479,5 +470,4 @@ void XmlNameValuePair::replaceHandles(const std::map<RBX::Instance*, RBX::Instan
 	}
 }
 
-// 0058fff0
 XmlWriter::XmlWriter(std::ostream& stream) : stream(stream) {}

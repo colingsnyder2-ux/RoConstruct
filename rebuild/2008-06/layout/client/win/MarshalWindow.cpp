@@ -59,7 +59,6 @@ namespace RBX
 	extern ATL::CCriticalSection marshalRegistryLock;
 
 	// Returns this thread's shared marshalling window, creating it on first use.
-	// 00432ce0
 	CMarshalWindow* __cdecl acquireMarshalWindow()
 	{
 		ATL::CCritSecLock lock(marshalRegistryLock);
@@ -80,7 +79,6 @@ namespace RBX
 	}
 
 	// Drops a reference and destroys the marshalling window when none remain.
-	// 00432bd0
 	void __cdecl releaseMarshalWindow(CMarshalWindow* window)
 	{
 		ATL::CCritSecLock lock(marshalRegistryLock);

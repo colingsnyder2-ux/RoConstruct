@@ -94,7 +94,6 @@ namespace RBX
 		}
 
 		// Drains incoming packets for a limited time and checks children for disconnection.
-		// 004add50
 		void Peer::onEvent(const RunService* source, Heartbeat event)
 		{
 			double tick = G3D::System::getTick() + event.step / 5.0;
@@ -111,7 +110,7 @@ namespace RBX
 			for_eachChild(&checkDisconnect);
 		}
 
-// 004b8970: readItems (INFERRED name).
+// readItems (INFERRED name).
 
 		// Reads typed replication items from a packet until the terminator.
 		void Replicator::readItems(RakNet::BitStream& stream)
@@ -167,20 +166,16 @@ namespace RBX
 {
 	namespace Network
 	{
-		// 004aeac0
 		bool Replicator::isSerializePending(const Instance* instance) const
 		{
 			return pendingNewInstances.find(instance) != pendingNewInstances.end();
 		}
 
-	// 00566f00
-
-// 004ac330: forwarding thunk generated from its proven jump target
+// forwarding thunk generated from its proven jump target
 
 // INFERRED: sWeld is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 
 		// Moves the heartbeat listener and Network stats item to the new provider.
-		// 004b5700
 		void Peer::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
 			if (oldProvider)
@@ -406,7 +401,7 @@ namespace RBX
 			}
 		}
 
-		bool Peer::askAddChild(const Instance* instance) const // 0049ee20
+		bool Peer::askAddChild(const Instance* instance) const
 		{
 			return dynamic_cast<const Replicator*>(instance) != NULL;
 		}
@@ -479,7 +474,6 @@ namespace RBX
 		}
 
 		// Writes a property value to the bit stream according to its type.
-		// 004a8b90
 		void Replicator::serializeValue(const Reflection::ConstProperty& property, bool, RakNet::BitStream& stream)
 		{
 			if (property.getDescriptor().type == Reflection::Type::singleton<std::string>())
@@ -575,7 +569,6 @@ namespace RBX
 		}
 
 		// Builds the stats tree items for one network connection.
-		// 0045ebe0
 		Replicator::ReplicatorStatsItem::ReplicatorStatsItem(
 		    const boost::shared_ptr<Replicator>& replicator, const RakNetStatistics* statistics)
 		    : replicator(replicator),
@@ -608,7 +601,7 @@ namespace RBX
 
 	template boost::shared_ptr<Network::Replicator::ReplicatorStatsItem> Creatable<Instance>::create<
 	    Network::Replicator::ReplicatorStatsItem, boost::shared_ptr<Network::Replicator>, RakNetStatistics*>(
-	    boost::shared_ptr<Network::Replicator>, RakNetStatistics*); // 004b7e50
+	    boost::shared_ptr<Network::Replicator>, RakNetStatistics*);
 }
 
 #ifdef REPLICATOR_HEADER_DECLARES_STATS_AND_MARKER
@@ -659,7 +652,7 @@ namespace RBX
 
 	namespace Network
 	{
-		// 004aba60: a partly filled packet is terminated with ItemTypeEnd and sent (peer slot 0x34 Send, MEDIUM_PRIORITY,
+		// a partly filled packet is terminated with ItemTypeEnd and sent (peer slot 0x34 Send, MEDIUM_PRIORITY,
 		// RELIABLE_ORDERED, channel 0, remotePlayerId, no broadcast), then the stream is reset.
 		Replicator::ItemSender::~ItemSender()
 		{
@@ -688,7 +681,6 @@ namespace RBX
 		}
 
 		// Writes a replication marker into the stream and records it as sent.
-		// 004ae9a0
 		void Replicator::MarkerItem::write(RakNet::BitStream& bitStream)
 		{
 			writeItemType(bitStream, ItemTypeMarker);
@@ -1033,7 +1025,6 @@ namespace RBX
 			peer->Send(&bitStream, MEDIUM_PRIORITY, RELIABLE_ORDERED, 0, remotePlayerId, false);
 		}
 
-		// 004aeba0
 		template<class Descriptor>
 		void DescriptorDictionary<Descriptor>::send(RakNet::BitStream& bitStream, const Descriptor* descriptor)
 		{
@@ -1181,7 +1172,6 @@ namespace RBX { class Workspace : public Instance {};
 		};
 
 		// Handles timestamped packets, passing on everything but physics updates.
-		// 004abc00
 		PluginReceiveResult Replicator::OnReceive_ID_TIMESTAMP(Packet* packet)
 		{
 			RakNet::BitStream bitStream(packet->data, packet->length, false);
@@ -1370,7 +1360,7 @@ namespace RBX { class Workspace : public Instance {};
 			Item::writeItemType(bitStream, Item::ItemTypeNew);
 			replicator.serializeId(bitStream, instance.get());
 			if (NetworkSettings::singleton().printInstances)
-				// INFERRED: guid registered inside the argument list as in ChangePropertyItem::write 004b6d10 (0049bba0)
+				// INFERRED: guid registered inside the argument list as in ChangePropertyItem::write 004b6d10
 				StandardOut::singleton()->print(MESSAGE_INFO, "Replication: %s:%s >> %s",
 				    instance->getClassName().c_str(), instance->getGuid().readableString(4).c_str(),
 				    replicator.remotePlayerId.ToString(true));
@@ -1446,7 +1436,7 @@ namespace RBX
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, unsigned int value);
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const std::string& value);
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, std::string& value);
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, unsigned int& value); // 004a62d0
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, unsigned int& value);
 	}
 
 	namespace Reflection
@@ -1585,7 +1575,7 @@ namespace RBX
 		return ptr != other.ptr;
 	}
 
-// 004b7250: readInstanceNew (INFERRED name). Not exact.
+// readInstanceNew (INFERRED name). Not exact.
 
 	namespace Network
 	{
@@ -1680,7 +1670,7 @@ namespace RBX
 		}
 
 		// Processes a data packet's replication items.
-		void Replicator::receiveData(Packet* packet) // 004b8b60
+		void Replicator::receiveData(Packet* packet)
 		{
 			Profiling::Mark mark(*profileDataIn, false);
 			RakNet::BitStream stream(packet->data, packet->length, false);

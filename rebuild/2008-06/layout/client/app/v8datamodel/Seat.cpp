@@ -13,7 +13,6 @@ namespace RBX
 	char sSeat[] = "Seat"; // 00961598 (doDeclare 005bfe90, classDescriptor 005c3a40, Seat::Seat 0063d515)
 
 	// Connects or disconnects the seat's touch handler as it joins or leaves the game.
-	// 0063d0d0
 	void Seat::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		if (oldProvider)
@@ -23,7 +22,6 @@ namespace RBX
 			seatTouched = PartInstance::event_Touched.connect(this, boost::bind(&Seat::onEvent_seatTouched, this, _1), 10);
 	}
 
-	// 0063d390
 	Seat::Seat()
 		: sleepTime(0.0)
 	{

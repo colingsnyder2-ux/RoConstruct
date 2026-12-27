@@ -17,16 +17,16 @@
 namespace RBX
 {
 	extern const char sLegacyHopperService[];
-	const char sLegacyHopperService[] = "Hopper"; // 0083a758
+	const char sLegacyHopperService[] = "Hopper";
 
 	extern const char sStarterPackService[];
-	const char sStarterPackService[] = "StarterPack"; // 0083a74c
+	const char sStarterPackService[] = "StarterPack";
 
 	extern const char sHopperBin[];
-	const char sHopperBin[] = "HopperBin"; // 0083a740
+	const char sHopperBin[] = "HopperBin";
 
 	extern const char sBackpackItem[];
-	const char sBackpackItem[] = "BackpackItem"; // 0083a730
+	const char sBackpackItem[] = "BackpackItem";
 
 	extern Reflection::SignalDesc<HopperBin, void(boost::shared_ptr<Instance>)> desc_Selected;
 	extern Reflection::PropDescriptor<BackpackItem, TextureId> desc_TextureId;
@@ -168,7 +168,7 @@ namespace RBX
 	}
 
 	// Draws the backpack slot with its number, icon and label.
-	void BackpackItem::render2d(Adorn* adorn) // 005d05d0
+	void BackpackItem::render2d(Adorn* adorn)
 	{
 		bool overlay = false;
 		Workspace* workspace = ServiceProvider::find<Workspace>(this);
@@ -306,7 +306,6 @@ namespace RBX
 	const char sBackpack[] = "Backpack"; // 0083b738 (doDeclare 00489e1b, classDescriptor 005c0189)
 
 	// Changes the tool type and, for built-in tools, sets the matching icon texture name.
-	// 005d16d0
 	void HopperBin::setBinType(const BinType value)
 	{
 		if (value != binType)
@@ -327,7 +326,6 @@ namespace RBX
 	}
 
 	// Decides if this backpack should run a script, based on script type and local or server side.
-	// 005d18e0
 	IScriptOwner* Backpack::scriptShouldRun(Script* script)
 	{
 		Workspace* workspace = ServiceProvider::find<Workspace>(this);

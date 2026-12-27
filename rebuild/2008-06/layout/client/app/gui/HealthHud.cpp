@@ -14,7 +14,6 @@ namespace RBX
 	}
 
 	// Sizes the health bar from the viewport and draws it for the local humanoid.
-	// 00656690
 	void HealthHud::render2d(Adorn* adorn)
 	{
 		G3D::Rect2D viewport = adorn->getViewport();

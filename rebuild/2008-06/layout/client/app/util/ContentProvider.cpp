@@ -27,7 +27,7 @@ namespace boost
 	}
 }
 
-// 00562730: INFERRED placeholder name; body from assembly
+// INFERRED placeholder name; body from assembly
 
 namespace RBX
 {
@@ -611,7 +611,6 @@ namespace RBX
 	typedef boost::function<void(ContentProvider::RequestResult, boost::shared_ptr<LoadedInstances>)> LoadedCallback;
 
 	// Parses downloaded XML into instances and passes them with the result to the callback.
-	// 00561530
 	static void loadInstances(::RBX::RequestResult result, std::istream& stream, LoadedCallback callback)
 	{
 		boost::shared_ptr<LoadedInstances> instances(new LoadedInstances());
@@ -624,13 +623,12 @@ namespace RBX
 		callback(static_cast<ContentProvider::RequestResult>(result), instances);
 	}
 
-	// 00562f70
 	void ContentProvider::load(const ContentId& id, LoadedCallback callback)
 	{
 		requestContent(id, boost::bind(&loadInstances, _1, _2, callback));
 	}
 
-	std::string nativeAssetFolderPath; // 009740f0
+	std::string nativeAssetFolderPath;
 
 	// Changes the asset folder, rejecting relative or missing paths.
 	void ContentProvider::setAssetFolder(const char* sPath)
@@ -662,5 +660,5 @@ namespace RBX
 		return a.toString() == b.toString();
 	}
 
-	char sContentProvider[] = "ContentProvider"; // 009441cc
+	char sContentProvider[] = "ContentProvider";
 }

@@ -117,7 +117,6 @@ namespace RBX
 	};
 
 	// Performs a WinINet GET or POST to a trusted URL and returns the response body.
-	// 005f9c30
 	void Http::httpGetPostWinInet(
 	    bool isPost, std::istream& data, bool compressData, const char* additionalHeaders, std::string& response)
 	{

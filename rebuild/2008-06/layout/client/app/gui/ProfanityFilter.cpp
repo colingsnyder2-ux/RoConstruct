@@ -10,11 +10,10 @@ namespace RBX
 {
 	namespace LDraw2Lua
 	{
-		// 0055d0b0
 		std::string resolveMapPath(const char*);
 	}
 
-	// 00669fa0: to_lower with std::locale() (0064fd00), blacklist.find (004a2fa0, folded _Tree::find) != end().
+	// to_lower with std::locale() (0064fd00), blacklist.find (004a2fa0, folded _Tree::find) != end().
 	bool WordList::ContainsProfanity(std::string word)
 	{
 		boost::algorithm::to_lower(word);
@@ -24,7 +23,7 @@ namespace RBX
 	// 0066a060 (folded with ~ProfanityFilter)
 	WordList::~WordList() {}
 
-	// 0066a070: path "Fonts\\diogenes.fnt" (0084cfd0) through 0055d0b0, ifstream(path.c_str()), getline(file, line,
+	// path "Fonts\\diogenes.fnt" (0084cfd0) through 0055d0b0, ifstream(path.c_str()), getline(file, line,
 	// '\n') loop, to_lower, trim (is_space 00657c10), blacklist.insert (004a2eb0), file.close().
 	WordList::WordList()
 	{
@@ -42,13 +41,11 @@ namespace RBX
 		file.close();
 	}
 
-	// 0066a340
 	ProfanityFilter::ProfanityFilter() {}
 
-	// 0066a060
 	ProfanityFilter::~ProfanityFilter() {}
 
-	// 0066a350: to_lower, split into std::vector<std::string> on is_any_of(0084cfe4) (0048e620 / 004952f0), then
+	// to_lower, split into std::vector<std::string> on is_any_of(0084cfe4) (0048e620 / 004952f0), then
 	// wordList.ContainsProfanity (00669fa0) of each word by index.
 	bool ProfanityFilter::ContainsProfanity(std::string text)
 	{
@@ -73,12 +70,11 @@ namespace RBX
 	}
 }
 #ifdef SERVER_HEADER_DECLARES_START
-// 00970f98
 static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int, int), 2> f_start(&RBX::Network::Server::start,
     "Start", "port", 0, "threadSleepTime", 20, RBX::Reflection::FunctionDescriptor::AnyCaller);
 #endif
 static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int), 1> f_stop(&RBX::Network::Server::stop, "Stop",
-    "blockDuration", 1000, RBX::Reflection::FunctionDescriptor::AnyCaller); // 00970ef0
+    "blockDuration", 1000, RBX::Reflection::FunctionDescriptor::AnyCaller);
 
 // 00970f38 (dynamic initializer 007f1cc0: "GetClientCount", ctor 004a4930, Server::getClientCount 004a2250, AnyCaller).
 // INFERRED: object name; the binary records none.

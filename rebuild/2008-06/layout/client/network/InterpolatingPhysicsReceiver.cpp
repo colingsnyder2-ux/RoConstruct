@@ -30,7 +30,6 @@ namespace RBX
 // Network/PhysicsReplication.h (IPhysicsSender::readPosition 004ca5c0, error string 008268e8).
 
 		// Reads a timestamped transform and motor angles into the part's history ring buffer.
-		// 004c8150
 		void InterpolatingPhysicsReceiver::PartItem::receive(RakNet::BitStream& bitStream, unsigned int timestamp, ModelInstance* character)
 		{
 			head = (head + 9) % 8;
@@ -84,7 +83,6 @@ namespace RBX
 // 004a8b60), Player::getCharacter (+0x170) and the multi_index modify through boost::bind.
 
 		// Reads a physics packet and feeds each part's update into its interpolation history.
-		// 004c9120
 		void InterpolatingPhysicsReceiver::receivePacket(RakNet::BitStream& bitStream, unsigned int timeStamp)
 		{
 			PartItems::nth_index<0>::type& index = items.get<0>();
@@ -147,7 +145,6 @@ namespace RBX
 		}
 
 		// Blends the part's transform and motor angles between two snapshots.
-		// 004c6dc0
 		void InterpolatingPhysicsReceiver::PartItem::interpolate(const History& from, const History& to, float alpha)
 		{
 			part->setPhysics(from.frame.lerp(to.frame, alpha));
@@ -175,7 +172,6 @@ namespace RBX
 		}
 
 		// Positions a part for the given time from its history, returning false when it should be dropped.
-		// 004c6f70.
 		bool InterpolatingPhysicsReceiver::PartItem::step(unsigned int time)
 		{
 			if (part->getDragging())
@@ -220,7 +216,6 @@ namespace RBX
 		}
 
 		// Steps every tracked part and erases those that are finished.
-		// 004c8fa0
 		void InterpolatingPhysicsReceiver::step(unsigned int time)
 		{
 			PartItems::nth_index<0>::type& index = items.get<0>();

@@ -101,7 +101,7 @@ namespace RBX
 		    &SoundService::distancefactor, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
 		Reflection::BoundProp<float, 1> SoundService::prop_rolloffscale("RolloffScale", "Data",
 		    &SoundService::rolloffscale, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
-		// 007f52b0: EnumPropDescriptor ctor 005bcb60 (name, "Data", getter, setter 005bd330, flags 5 like the three props above)
+		// EnumPropDescriptor ctor 005bcb60 (name, "Data", getter, setter 005bd330, flags 5 like the three props above)
 		Reflection::EnumPropDescriptor<SoundService, ReverbType> SoundService::prop_AmbientReverb("AmbientReverb",
 		    "Data", &SoundService::getAmbientReverb, &SoundService::setAmbientReverb,
 		    Reflection::PropertyDescriptor::STANDARD);
@@ -112,7 +112,6 @@ namespace RBX
 		    &SoundChannel::play, "Play", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	}
 
-	// 007f54b0
 	static Reflection::BoundFuncDesc<Soundscape::SoundChannel, void(void), 0> pauseFunction(
 	    &Soundscape::SoundChannel::pause, "Pause", Reflection::FunctionDescriptor::NeedTrustedCaller);
 

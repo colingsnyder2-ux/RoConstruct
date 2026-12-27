@@ -9,11 +9,11 @@ namespace RBX
 {
 	extern const char sPVInstance[] = "PVInstance";
 
-	// 0097b9b8: initializer 007f79c0 passes "CoordinateFrame" 00832b2c, "Data" 00822490, no getter, setter 00609150,
+	// initializer 007f79c0 passes "CoordinateFrame" 00832b2c, "Data" 00822490, no getter, setter 00609150,
 	// functionality 0 (LEGACY) to the PropDescriptor constructor 00609410.
 	Reflection::PropDescriptor<PVInstance, G3D::CoordinateFrame> desc_CoordFrame(
 	    "CoordinateFrame", "Data", NULL, &PVInstance::setPVGridOffsetLegacy, Reflection::PropertyDescriptor::LEGACY);
-	// 0097b9d4: the descriptor setShowControllerFlag 00609a00 raises; its getter 00608950 is emitted for it. Initializer
+	// the descriptor setShowControllerFlag 00609a00 raises; its getter 00608950 is emitted for it. Initializer
 	// 007f7a00 passes "ControllerFlagShown" 0084296c, "Appearance" 008329ac, getter 00608950, setter 00609a00, 5 (STANDARD).
 	Reflection::PropDescriptor<PVInstance, bool> prop_ControllerFlagShown("ControllerFlagShown", "Appearance",
 	    &PVInstance::getShowControllerFlag, &PVInstance::setShowControllerFlag,
@@ -27,7 +27,7 @@ namespace RBX
 #pragma warning(push)
 #pragma warning(disable : 4355) // 'this' : used in base member initializer list
 
-	// 006098d0: vbptr +0x134 (0x830fac) when constructing the most-derived object, Instance(name) 0055b960, the
+	// vbptr +0x134 (0x830fac) when constructing the most-derived object, Instance(name) 0055b960, the
 	// Described<PVInstance> descriptor at +0x1c (classDescriptor 00585090), then the members in declaration order.
 	PVInstance::PVInstance(const char* name)
 	    : Base(name),
@@ -42,7 +42,7 @@ namespace RBX
 
 #pragma warning(pop)
 
-	// 006090c0: isTopLevelPVInstance 005840a0 out of line, the raw parent (+0x104, no getTypedParent assert call) passed
+	// isTopLevelPVInstance 005840a0 out of line, the raw parent (+0x104, no getTypedParent assert call) passed
 	// to getTopPVController 0059a9e0.
 	bool PVInstance::computeIsTopFlag() const
 	{
@@ -56,7 +56,7 @@ namespace RBX
 		       Controller::NO_CONTROLLER;
 	}
 
-	// 00609150: new CoordinateFrame (0x30, ctor 004782d0) only while no legacy offset is stored; no RBXASSERT.
+	// new CoordinateFrame (0x30, ctor 004782d0) only while no legacy offset is stored; no RBXASSERT.
 	void PVInstance::setPVGridOffsetLegacy(const G3D::CoordinateFrame& _offset)
 	{
 		if (!legacyOffset)
@@ -86,7 +86,6 @@ namespace RBX
 	}
 
 	// Toggles showing the controller flag and reports the property change.
-	// 00609a00
 	void PVInstance::setShowControllerFlag(bool _showControllerFlag)
 	{
 		if (showControllerFlag != _showControllerFlag)
@@ -96,7 +95,7 @@ namespace RBX
 		}
 	}
 
-	// 00608960: Workspace::findWorkspace 005a3380, RootInstance::moveToPoint 005909e0.
+	// Workspace::findWorkspace 005a3380, RootInstance::moveToPoint 005909e0.
 	void PVInstance::moveToPoint(G3D::Vector3 point)
 	{
 		Workspace* workspace = Workspace::findWorkspace(this);
@@ -104,7 +103,7 @@ namespace RBX
 			workspace->moveToPoint(this, point);
 	}
 
-	// 00608fa0: scoped_ptr reset (operator delete 006a067a), then the PVInstance children recursively.
+	// scoped_ptr reset (operator delete 006a067a), then the PVInstance children recursively.
 	void PVInstance::clearLegacyOffset()
 	{
 		legacyOffset.reset();
@@ -117,8 +116,8 @@ namespace RBX
 		}
 	}
 
-	// 006089a0: "Feature" (00830598) element whose name attribute is "Part" (008329ec) or "Item" (00830584).
-	// Pending: the native v8tree/Instance.h does not declare Instance::readProperties (00557920).
+	// "Feature" (00830598) element whose name attribute is "Part" (008329ec) or "Item".
+	// Pending: the native v8tree/Instance.h does not declare Instance::readProperties.
 	void PVInstance::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
 	{
 		if (propertyElement->getTag() == "Feature")
@@ -142,7 +141,6 @@ namespace RBX
 	}
 
 	// Marks this object and all its PV ancestors dirty after a descendant's controller changes.
-	// 00608b60
 	void PVInstance::onChildControllerChanged()
 	{
 		dirtyAll();
@@ -153,7 +151,6 @@ namespace RBX
 	}
 
 	// Marks this object and all its PV descendants dirty after an ancestor's controller changes.
-	// 00608d10
 	void PVInstance::onParentControllerChanged()
 	{
 		dirtyAll();
@@ -174,7 +171,6 @@ namespace RBX
 		IsTopFlag.setDirty();
 	}
 
-	// 00608ba0
 	void PVInstance::onDescendentAdded(Instance* instance)
 	{
 		Instance::onDescendentAdded(instance);
@@ -182,7 +178,6 @@ namespace RBX
 		dirtyAll();
 	}
 
-	// 00608bd0
 	void PVInstance::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
 	{
 		dirtyAll();
@@ -191,7 +186,6 @@ namespace RBX
 	}
 
 	// Returns true if any direct child is a controllable object.
-	// 00608da0
 	bool PVInstance::computeIsControllable() const
 	{
 		for (size_t i = 0; i < numChildren(); ++i)
@@ -208,7 +202,6 @@ namespace RBX
 	}
 
 	// Refreshes controller state for a newly added PV child.
-	// 00608a60
 	void PVInstance::onChildAdded(Instance* instance)
 	{
 		PVInstance* pvInstance = dynamic_cast<PVInstance*>(instance);
@@ -230,7 +223,6 @@ namespace RBX
 		}
 	}
 
-	// 00608aa0
 	void PVInstance::renderCoordinateFrame(Adorn* adorn)
 	{
 		adorn->setObjectToWorldMatrix(getLocation());
@@ -238,7 +230,6 @@ namespace RBX
 	}
 
 	// Passes an extents change up to the PV parent.
-	// 00608bf0
 	void PVInstance::onExtentsChanged() const
 	{
 		const PVInstance* pvParent = queryTypedParent<PVInstance>();
@@ -246,7 +237,7 @@ namespace RBX
 			pvParent->onExtentsChanged();
 	}
 
-	// 006099c0: prop_ControllerType 0097b994.
+	// prop_ControllerType 0097b994.
 	void PVInstance::setControllerType(Controller::ControllerType _control)
 	{
 		if (controllerType != _control)
@@ -258,7 +249,7 @@ namespace RBX
 		}
 	}
 
-	// 00609020: empty body; member teardown gives it: legacyOffset (scoped_ptr +0x19c), TopPVController (+0x170), then Instance::~Instance 0055a540. INFERRED: no explicit statements needed.
+	// empty body; member teardown gives it: legacyOffset (scoped_ptr +0x19c), TopPVController (+0x170), then Instance::~Instance 0055a540. INFERRED: no explicit statements needed.
 	PVInstance::~PVInstance() {}
 }
 

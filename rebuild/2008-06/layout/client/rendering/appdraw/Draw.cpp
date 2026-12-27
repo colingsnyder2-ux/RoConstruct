@@ -1191,7 +1191,6 @@ namespace G3D
 namespace RBX
 {
 	// Draws the hinge or motor adornment on each constraint surface of a part.
-	// 006770b0
 	void Draw::adornSurfaces(const Part& part, Adorn* adorn, const G3D::Color3& controllerColor)
 	{
 		for (int i = 0; i < 6; i++)
@@ -1206,7 +1205,6 @@ namespace RBX
 	}
 
 	// Draws a part's surface adornments, plus spokes on cylinders.
-	// 006770f0
 	void Draw::partAdorn(const Part& part, Adorn* adorn, const G3D::Color3& controllerColor)
 	{
 		adornSurfaces(part, adorn, controllerColor);
@@ -1317,7 +1315,6 @@ namespace RBX
 	}
 
 	// Draws a coloured border around one face of a part.
-	// 00677630
 	void DrawAdorn::partSurface(const Part& part, int surfaceId, Adorn* adorn, const G3D::Color4& color)
 	{
 		adorn->setObjectToWorldMatrix(part.coordinateFrame);

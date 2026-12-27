@@ -63,8 +63,8 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		long propertyRegistryOnce;     // 00971004
-		static long classRegistryOnce; // 00974cb4
+		long propertyRegistryOnce;
+		static long classRegistryOnce;
 
 		static std::vector<ClassDescriptor*>& classStorage()
 		{

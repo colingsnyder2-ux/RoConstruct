@@ -8,7 +8,7 @@ using G3D::Matrix3;
 
 namespace RBX
 {
-	// 005ec180: (id + 3) % 6
+	// (id + 3) % 6
 	NormalId normalIdOpposite(NormalId normalId)
 	{
 		return (NormalId)((normalId + NORM_X_NEG) % NORM_UNDEFINED);
@@ -53,7 +53,6 @@ namespace RBX
 	}
 
 	// Builds the unit vector pointing along a face normal.
-	// 005ec240
 	Vector3 normalIdToVector3Internal(NormalId normalId)
 	{
 		Vector3 answer;
@@ -69,7 +68,6 @@ namespace RBX
 	}
 
 	// Maps an axis unit vector back to its face normal id.
-	// 005ec290
 	NormalId Vector3ToNormalId(const Vector3& v)
 	{
 		if (v.x == 1.0f)
@@ -92,7 +90,6 @@ namespace RBX
 	}
 
 	// Converts face-local UVW coordinates to object space for the given face.
-	// 005ec330
 	Vector3 uvwToObject(const Vector3& uvwPt, NormalId faceId)
 	{
 		switch (faceId)
@@ -114,7 +111,6 @@ namespace RBX
 	}
 
 	// Converts object-space coordinates to face-local UVW for the given face.
-	// 005ec450
 	Vector3 objectToUvw(const Vector3& objectPt, NormalId faceId)
 	{
 		switch (faceId)
@@ -213,7 +209,6 @@ namespace RBX
 		return Matrix3::identity();
 	}
 
-	// 005ec9d0
 	Vector3 mapToUvw_Legacy(const Vector3& ptInObject, NormalId faceId)
 	{
 		return uvwToObject(ptInObject, faceId);

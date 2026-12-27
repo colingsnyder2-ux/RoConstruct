@@ -14,13 +14,13 @@ namespace RBX
 	{
 		NormalId faceId = NORM_X;
 
-		float hy = fabs(point.y - this->high.y);
-		float hz = fabs(point.z - this->high.z);
-		float lx = fabs(point.x - this->low.x);
-		float ly = fabs(point.y - this->low.y);
-		float lz = fabs(point.z - this->low.z);
+		float hy = fabs(point.y - high.y);
+		float hz = fabs(point.z - high.z);
+		float lx = fabs(point.x - low.x);
+		float ly = fabs(point.y - low.y);
+		float lz = fabs(point.z - low.z);
 
-		float hx = fabs(point.x - this->high.x);
+		float hx = fabs(point.x - high.x);
 		if (hx > hy)
 		{
 			faceId = NORM_Y;
@@ -58,7 +58,7 @@ namespace RBX
 
 	G3D::Vector3 Extents::getCorner(int i) const
 	{
-		return G3D::Vector3(this->low[0 + 3 * (i / 4)], this->low[1 + 3 * (i / 2 % 2)], this->low[2 + 3 * (i % 2)]);
+		return G3D::Vector3(low[0 + 3 * (i / 4)], low[1 + 3 * (i / 2 % 2)], low[2 + 3 * (i % 2)]);
 	}
 
 	// Returns the four corners of the given face.
@@ -121,16 +121,16 @@ namespace RBX
 	// Returns the center point of a face.
 	G3D::Vector3 Extents::faceCenter(NormalId faceId) const
 	{
-		G3D::Vector3 v = this->center();
+		G3D::Vector3 v = center();
 
 		int i = faceId % 3;
 		if (faceId < NORM_X_NEG)
 		{
-			v[i] = this->high[i];
+			v[i] = high[i];
 		}
 		else
 		{
-			v[i] = this->low[i];
+			v[i] = low[i];
 		}
 
 		return v;
@@ -229,7 +229,6 @@ namespace RBX
 		return true;
 	}
 
-	// 00583860
 	const Extents& Extents::zero()
 	{
 		static Extents e(G3D::Vector3::zero(), G3D::Vector3::zero());

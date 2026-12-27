@@ -14,9 +14,9 @@
 
 namespace RBX
 {
-	extern Reflection::PropDescriptor<DebugSettings, bool> prop_ShowWorldCoords;    // 009746a8
-	extern Reflection::PropDescriptor<DebugSettings, bool> prop_30FpsThrottle;      // 009746fc
-	extern Reflection::PropDescriptor<DebugSettings, bool> prop_DistributedPhysics; // 009745f8
+	extern Reflection::PropDescriptor<DebugSettings, bool> prop_ShowWorldCoords;
+	extern Reflection::PropDescriptor<DebugSettings, bool> prop_30FpsThrottle;
+	extern Reflection::PropDescriptor<DebugSettings, bool> prop_DistributedPhysics;
 
 	// INFERRED: process-wide settings read by these accessors.
 	extern bool distributedPhysics;
@@ -24,44 +24,37 @@ namespace RBX
 	extern double profilerWindow;
 	extern double profilerBucketTimeSpan;
 
-	// 00563170
 	double DebugSettings::getProfilerWindow() const
 	{
 		return profilerWindow;
 	}
 
-	// 00563180
 	double DebugSettings::getProfilerBucketTimeSpan() const
 	{
 		return profilerBucketTimeSpan;
 	}
 
-	// 00563190
 	bool DebugSettings::getDistributedPhysics() const
 	{
 		return distributedPhysics;
 	}
 
-	// 005631a0
 	bool DebugSettings::get30FpsThrottle() const
 	{
 		return throttleAt30Fps;
 	}
 
-	// 005639f0
 	void DebugSettings::setProfilerWindow(double value)
 	{
 		profilerWindow = std::max(value, 0.001);
 	}
 
-	// 00563a20
 	void DebugSettings::setProfilerBucketTimeSpan(double value)
 	{
 		profilerBucketTimeSpan = std::max(value, 0.001);
 	}
 
 	// Toggles drawing of world coordinate frames and reports the property change.
-	// 00565cb0
 	void DebugSettings::setShowWorldCoordinateFrames(bool value)
 	{
 		if (value != Workspace::showWorldCoord)
@@ -72,7 +65,6 @@ namespace RBX
 	}
 
 	// Toggles distributed physics and reports the property change.
-	// 00565ce0
 	void DebugSettings::setDistributedPhysics(bool value)
 	{
 		if (value != distributedPhysics)
@@ -83,7 +75,6 @@ namespace RBX
 	}
 
 	// Toggles the 30 fps throttle and reports the property change.
-	// 00565d10
 	void DebugSettings::set30FpsThrottle(bool value)
 	{
 		if (value != throttleAt30Fps)
@@ -93,14 +84,14 @@ namespace RBX
 		}
 	}
 
-	const char sDebugSettings[] = "DebugSettings"; // 0082dfb8
+	const char sDebugSettings[] = "DebugSettings";
 
-	// 005655b0: the 2008 item names itself after its class and refuses a second instance.
+	// the 2008 item names itself after its class and refuses a second instance.
 
 	// 005640a0 (deleting 00565bd0).
 
 	// Registers the error reporting mode names.
-	Reflection::EnumDesc<DebugSettings::ErrorReporting>::EnumDesc() // 00564a60
+	Reflection::EnumDesc<DebugSettings::ErrorReporting>::EnumDesc()
 	    : EnumDescriptor("ErrorReporting", typeid(DebugSettings::ErrorReporting))
 	{
 		addPair(DebugSettings::DontReport, "DontReport");
@@ -109,7 +100,7 @@ namespace RBX
 	}
 
 	// Registers the physics throttle mode names.
-	Reflection::EnumDesc<World::EThrottle>::EnumDesc() // 00564be0
+	Reflection::EnumDesc<World::EThrottle>::EnumDesc()
 	    : EnumDescriptor("EnviromentalPhysicsThrottle", typeid(World::EThrottle))
 	{
 		addPair(World::DefaultAuto, "DefaultAuto");
@@ -118,7 +109,7 @@ namespace RBX
 		addPair(World::Always, "Always");
 	}
 
-	Reflection::EnumDesc<Debugable::AssertAction>::EnumDesc() // 00564d70
+	Reflection::EnumDesc<Debugable::AssertAction>::EnumDesc()
 	    : EnumDescriptor("AssertAction", typeid(Debugable::AssertAction))
 	{
 		addPair(Debugable::CrashOnAssert, "CrashOnAssert");
@@ -264,7 +255,7 @@ namespace RBX
 	}
 
 	// Toggles drawing of model coordinate frames.
-	void DebugSettings::setShowModelCoordinateFrames(bool value) // 00565c80
+	void DebugSettings::setShowModelCoordinateFrames(bool value)
 	{
 		if (value != ModelInstance::showModelCoord)
 		{
@@ -344,11 +335,11 @@ namespace RBX
 		return Render::SpecData().videoMemory;
 	}
 
-// 00565ac0: 2008 RBX::DebugSettings ctor. Base GlobalSettingsItem ctor (005655b0) runs first,
-// then vtables are set, then the members, then setName("Diagnostics") (0055af90).
+// 2008 RBX::DebugSettings ctor. Base GlobalSettingsItem ctor (005655b0) runs first,
+// then vtables are set, then the members, then setName("Diagnostics").
 
 	// Returns the graphics card name.
-	std::string DebugSettings::gfxcard() const // 005634b0
+	std::string DebugSettings::gfxcard() const
 	{
 		DISPLAY_DEVICEA display;
 		memset(&display, 0, sizeof(display));
@@ -405,7 +396,7 @@ namespace RBX
 	}
 
 	// Returns the computer's product name from the BIOS registry key.
-	std::string DebugSettings::systemProductName() const // 00563370
+	std::string DebugSettings::systemProductName() const
 	{
 		std::string name;
 		if (G3D::RegistryUtil::readString(
@@ -416,7 +407,7 @@ namespace RBX
 	}
 
 	// Returns the Windows platform ID.
-	int DebugSettings::osPlatformId() const // 00563330
+	int DebugSettings::osPlatformId() const
 	{
 		OSVERSIONINFOA osvi;
 		ZeroMemory((char*)&osvi + sizeof(DWORD), sizeof(OSVERSIONINFOA) - sizeof(DWORD));
@@ -428,7 +419,7 @@ namespace RBX
 	}
 
 	// Returns the Windows version as a dotted string.
-	std::string DebugSettings::osVer() const // 005632c0
+	std::string DebugSettings::osVer() const
 	{
 		OSVERSIONINFOA osvi;
 		ZeroMemory((char*)&osvi + sizeof(DWORD), sizeof(OSVERSIONINFOA) - sizeof(DWORD));
@@ -445,8 +436,6 @@ namespace RBX
 		return Workspace::showWorldCoord;
 	}
 
-// 0056e200
-
 	namespace Reflection
 	{
 		template<>
@@ -454,8 +443,6 @@ namespace RBX
 		{
 			return StringConverter<double>::convertToString(getValue(instance));
 		}
-
-// 0056e240
 
 		// Parses text into a double property.
 		template<>

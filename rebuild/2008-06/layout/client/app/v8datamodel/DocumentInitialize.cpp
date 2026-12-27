@@ -137,18 +137,6 @@ void InsertService::doIt(IDataState*)
 	}
 }
 
-typedef char native_doc_DataModel_Lock_size[(sizeof(DataModel::Lock) == 12) ? 1 : -1];
-typedef char native_doc_CameraVerb_size[(sizeof(CameraVerb) == 28) ? 1 : -1];
-typedef char native_doc_ReportAbuseVerb_size[(sizeof(ReportAbuseVerb) == 16) ? 1 : -1];
-typedef char native_doc_ExitCommand_size[(sizeof(ExitCommand) == 16) ? 1 : -1];
-typedef char native_doc_CutVerb_size[(sizeof(CutVerb) == 40) ? 1 : -1];
-typedef char native_doc_CopyVerb_size[(sizeof(CopyVerb) == 36) ? 1 : -1];
-typedef char native_doc_PasteVerb_size[(sizeof(PasteVerb) == 20) ? 1 : -1];
-typedef char native_doc_InsertDecal_size[(sizeof(InsertDecal) == 36) ? 1 : -1];
-typedef char native_doc_InsertTexture_size[(sizeof(InsertTexture) == 36) ? 1 : -1];
-typedef char native_doc_InsertObject_size[(sizeof(InsertObject) == 28) ? 1 : -1];
-typedef char native_doc_InsertService_size[(sizeof(InsertService) == 28) ? 1 : -1];
-
 // Creates the COM workspace and registers all of the document's commands.
 void CRobloxDoc::initializeCommands()
 {
@@ -289,3 +277,63 @@ bool InsertDecal::isEnabled() const
 {
 	return EditSelectionVerb::isEnabled() && getTarget() != NULL;
 }
+
+namespace RBX
+{
+	inline const Name& Verb::getName() const
+	{
+		return name;
+	}
+
+	void recordCameraHistory(const char*, const Instance*);
+}
+
+// Returns the single selected object, else Workspace if nothing is selected, else null.
+Instance* InsertObject::target() const
+{
+	Selection* selected = ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
+	size_t count = selected->size();
+	if (count == 1)
+		return selected->front().get();
+	if (count == 0)
+		return dataModel->getWorkspace();
+	return NULL;
+}
+
+// Shows the insert dialog, remembers the class chosen and creates it under the target.
+void InsertObject::doIt(IDataState*)
+{
+	if (!target())
+		throw std::runtime_error("InsertObject: Target Instance is NULL");
+	boost::shared_ptr<Instance> parent = shared_from(target());
+	CInsertObjectDialog dialog(parent, NULL);
+	dialog.className = AfxGetApp()->GetProfileString("InsertObject", "ClassName", NULL).GetBuffer();
+	if (dialog.DoModal() == IDOK)
+	{
+		const char* (CString::*convert)() const = &CString::operator const char*;
+		AfxGetApp()->WriteProfileString("InsertObject", "ClassName", (dialog.className.*convert)());
+		boost::shared_ptr<Instance> instance = dialog.selected;
+		if (!instance)
+		{
+			CString error;
+			error.Format(133, dialog.className);
+			std::string message((error.*convert)());
+			throw std::runtime_error(message);
+		}
+		if (parent && !parent->canAddChild(instance.get()))
+			throw std::runtime_error(G3D::format(
+			    "%s cannot be a child of %s", instance->getClassNameStr().c_str(), parent->getName().c_str()));
+		instance->setParent(parent.get());
+		ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel))
+		    ->setSelection(instance.get());
+		recordCameraHistory(getName().c_str(), dataModel);
+	}
+}
+
+// INFERRED: vtable slot 2 0041f9a0 = call target(); neg; sbb; neg (bool(target()))
+bool InsertObject::isEnabled() const
+{
+	return target() != NULL;
+}
+
+InsertObject::InsertObject(DataModel* dm) : RunStateVerb("Insert Object", dm) {}

@@ -8,7 +8,6 @@
 namespace RBX
 {
 	// Loads a surface from XML, accepting the legacy tag names for type, input and parameters.
-	// 005f17a0
 	void Surface::readValue(const XmlElement* element, IReferenceBinder& binder)
 	{
 		static const Name& desc_LegacyType = Name::declare("Type", -1);
@@ -154,10 +153,9 @@ namespace RBX
 		}
 	}
 
-// 005ef7a0: true when the first file is at least as new as the second.
+// true when the first file is at least as new as the second.
 
 	// Returns true if the cached file is at least as new as the source, deleting it if stale.
-	// 005ef7a0
 	bool isCachedFileCurrent(const std::string& cachedFile, const std::string& sourceFile)
 	{
 		struct _stat cachedStat;

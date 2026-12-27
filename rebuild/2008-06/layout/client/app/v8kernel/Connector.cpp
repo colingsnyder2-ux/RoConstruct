@@ -78,8 +78,8 @@ namespace RBX
 		ref1->getBody()->accumulateTorque(torque);
 	}
 
-	int ContactConnector::numActiveConnectors;   // 0097b878
-	int ContactConnector::numInactiveConnectors; // 0097b87c
+	int ContactConnector::numActiveConnectors;
+	int ContactConnector::numInactiveConnectors;
 
 	// Returns the share of contact connectors in use and resets the counters.
 	float ContactConnector::percentConnectorsActive()
@@ -158,7 +158,7 @@ namespace RBX
 		return geoPair.getBody(0)->getCanThrottle() && geoPair.getBody(1)->getCanThrottle();
 	}
 
-	// 00606250: Body::getCanThrottle (+0x30) of both bodies.
+	// Body::getCanThrottle (+0x30) of both bodies.
 
 	// Sets contact stiffness and friction values and clears history.
 	ContactConnector::ContactConnector(float _k, float _kNeg, float _kFriction) : geoPair()
@@ -185,13 +185,11 @@ namespace RBX
 		}
 	}
 
-	// 00606150
 	Body* PointToPointBreakConnector::getBody(int i)
 	{
 		return i == 0 ? point0->getBody() : point1->getBody();
 	}
 
-	// 00606170
 	RotateConnector::RotateConnector(Point* base0, Point* ray0, Point* ref0, Point* ref1, float kValue, float armLength)
 	    : k(kValue * armLength * armLength),
 	      base0(base0),
@@ -203,13 +201,12 @@ namespace RBX
 	{
 	}
 
-	// 006061d0
 	Body* RotateConnector::getBody(int i)
 	{
 		return i == 0 ? ref0->getBody() : ref1->getBody();
 	}
 
-	// 006061f0: spring energy 0.5 * k * |p1 - p0|^2 (0.5 at 00819bac).
+	// spring energy 0.5 * k * |p1 - p0|^2 (0.5 at 00819bac).
 	float PointToPointBreakConnector::potentialEnergy()
 	{
 		float distance = (point1->getWorldPos() - point0->getWorldPos()).length();

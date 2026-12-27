@@ -21,7 +21,6 @@ namespace RBX
 	namespace Network
 	{
 		// Sends a chat message from the local player to everyone.
-		// 0049cb30
 		void Players::chat(std::string message)
 		{
 			if (!localPlayer)
@@ -81,36 +80,36 @@ using namespace RBX::Network;
 
 // ReportAbuse and SetAbuseReportUrl push security level 4, which FunctionDescriptor::Security does not name.
 static Reflection::PropDescriptor<Players, int> propPlayerCount(
-    "NumPlayers", "Data", &Players::numPlayers, NULL, Reflection::PropertyDescriptor::UI); // 009703a8
+    "NumPlayers", "Data", &Players::numPlayers, NULL, Reflection::PropertyDescriptor::UI);
 static Reflection::PropDescriptor<Players, int> propPlayerMaxCount("MaxPlayers", "Data", &Players::getMaxPlayers,
-    &Players::setMaxPlayers, Reflection::PropertyDescriptor::STANDARD); // 0097029c
+    &Players::setMaxPlayers, Reflection::PropertyDescriptor::STANDARD);
 Reflection::RefPropDescriptor<Players, Player> Players::propLocalPlayer(
-    "LocalPlayer", "Data", &Players::getLocalPlayer, NULL, Reflection::PropertyDescriptor::STANDARD); // 00970388
+    "LocalPlayer", "Data", &Players::getLocalPlayer, NULL, Reflection::PropertyDescriptor::STANDARD);
 static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_GetPlayerByID(
-    &Players::getPlayerByID, "GetPlayerByID", "userID", Reflection::FunctionDescriptor::AnyCaller); // 00970340
+    &Players::getPlayerByID, "GetPlayerByID", "userID", Reflection::FunctionDescriptor::AnyCaller);
 static Reflection::BoundFuncDesc<Players, void(std::string), 1> funcChat(
-    &Players::chat, "Chat", "message", Reflection::FunctionDescriptor::AnyCaller); // 009704d8
+    &Players::chat, "Chat", "message", Reflection::FunctionDescriptor::AnyCaller);
 static Reflection::BoundFuncDesc<Players, void(boost::shared_ptr<Instance>, std::string), 2> funcReportAbuse(
     &Players::reportAbuse, "ReportAbuse", "player", "message",
-    static_cast<Reflection::FunctionDescriptor::Security>(4)); // 00970408
+    static_cast<Reflection::FunctionDescriptor::Security>(4));
 static Reflection::BoundFuncDesc<Players, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void), 0>
-    func_players(&Players::getPlayers, "players", Reflection::FunctionDescriptor::NeedTrustedCaller); // 009702b8
+    func_players(&Players::getPlayers, "players", Reflection::FunctionDescriptor::NeedTrustedCaller);
 static Reflection::BoundFuncDesc<Players, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(void), 0>
-    func_GetPlayers(&Players::getPlayers, "GetPlayers", Reflection::FunctionDescriptor::NeedTrustedCaller); // 009703c8
+    func_GetPlayers(&Players::getPlayers, "GetPlayers", Reflection::FunctionDescriptor::NeedTrustedCaller);
 static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(int), 1> func_createLocalPlayer(
-    &Players::createLocalPlayer, "CreateLocalPlayer", "userId", Reflection::FunctionDescriptor::AnyCaller); // 009702f8
+    &Players::createLocalPlayer, "CreateLocalPlayer", "userId", Reflection::FunctionDescriptor::AnyCaller);
 static Reflection::BoundFuncDesc<Players, void(std::string), 1> func_setAbuseReportUrl(&Players::setAbuseReportUrl,
-    "SetAbuseReportUrl", "url", static_cast<Reflection::FunctionDescriptor::Security>(4)); // 00970558
+    "SetAbuseReportUrl", "url", static_cast<Reflection::FunctionDescriptor::Security>(4));
 static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1>
     func_playerFromCharacterOld(&Players::playerFromCharacter, "playerFromCharacter", "character",
-        Reflection::FunctionDescriptor::NeedTrustedCaller); // 009705a0
+        Reflection::FunctionDescriptor::NeedTrustedCaller);
 static Reflection::BoundFuncDesc<Players, boost::shared_ptr<Instance>(boost::shared_ptr<Instance>), 1>
     func_playerFromCharacter(&Players::playerFromCharacter, "GetPlayerFromCharacter", "character",
-        Reflection::FunctionDescriptor::NeedTrustedCaller); // 00970458
+        Reflection::FunctionDescriptor::NeedTrustedCaller);
 static Reflection::SignalDesc<Players, void(boost::shared_ptr<Instance>)> event_PlayerAdded(
-    "PlayerAdded", "player"); // 009704a0
+    "PlayerAdded", "player");
 static Reflection::SignalDesc<Players, void(boost::shared_ptr<Instance>)> event_PlayerRemoving(
-    "PlayerRemoving", "player"); // 00970520
+    "PlayerRemoving", "player");
 
 namespace RBX
 {
@@ -137,7 +136,6 @@ namespace RBX
 			peer = NULL;
 		}
 
-		// 00495e60
 		bool Players::clientIsPresent(const Instance* context, bool testInDatamodel)
 		{
 			return Client::clientIsPresent(context, testInDatamodel);
@@ -331,12 +329,11 @@ namespace RBX
 		}
 	}
 
-	void makeGuidString(std::string& result); // 005a80d0
+	void makeGuidString(std::string& result);
 
 	namespace Network
 	{
 		// Returns the player who owns the given character.
-		// 00496c20.
 		Player* Players::getPlayerFromCharacter(Instance* character)
 		{
 			Players* players = ServiceProvider::find<Players>(character);
@@ -382,7 +379,7 @@ namespace RBX
 }
 #endif
 
-// 00496ff0: std::list<ChatMessage>::_Incsize (max_size 0x38e38e3 = ~0u / 0x48,
+// std::list<ChatMessage>::_Incsize (max_size 0x38e38e3 = ~0u / 0x48,
 // "list<T> too long"); its only caller is the chatHistory push 0049d630 (Players::addChatMessage, not built here).
 
 // Returns the local player's safe chat setting.
@@ -528,7 +525,6 @@ namespace RBX
 	namespace Network
 	{
 		// Appends a player's simulation region to the region list.
-		// 004974f0
 		void Players::addClientRegion(boost::shared_ptr<Instance> child, Region2& region)
 		{
 			if (Player* player = dynamic_cast<Player*>(child.get()))
@@ -539,7 +535,6 @@ namespace RBX
 			}
 		}
 
-		// 004995d0
 		void Players::buildClientRegion(Region2& region)
 		{
 			region.invert = true;

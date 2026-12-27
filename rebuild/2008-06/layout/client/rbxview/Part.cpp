@@ -38,14 +38,13 @@ extern std::string migrateAtlas(std::string, const RBX::Name&, bool, float);
 // referenced-data check.
 extern "C" float g_009326f8;
 // INFERRED name: empty-material RCP, .bss 00972878.
-G3D::ReferenceCountedPointer<RBX::RenderBase::MaterialBase> emptyPartMaterial; // 00972878
+G3D::ReferenceCountedPointer<RBX::RenderBase::MaterialBase> emptyPartMaterial;
 
 namespace RBX
 {
 	namespace ViewNew
 	{
 		// Returns the part's render material, rebuilding it when invalidated.
-		// 004eb190
 		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Part::getMaterial()
 		{
 			if (emptyPartMaterial.isNull())
@@ -218,7 +217,7 @@ namespace RBX
 			return material;
 		}
 
-// 004ea540: boost machinery instantiated for the functor whose typeid the binary names here
+// boost machinery instantiated for the functor whose typeid the binary names here
 
 		const G3D::CoordinateFrame& PartChunk::cframe()
 		{
@@ -359,7 +358,7 @@ namespace RBX
 			}
 		}
 
-		// 004e6630: the same shape on the Texture's own instance (+0xd8).
+		// the same shape on the Texture's own instance (+0xd8).
 		void Texture::onTextureAncestorChanged(boost::shared_ptr<Instance> ancestor)
 		{
 			Workspace* workspace = Workspace::findWorkspace(decal.get());
@@ -480,7 +479,7 @@ namespace RBX
 			invalidateMaterial();
 		}
 
-		// 004e83b0: the 2008 Decal version re-parents the chunk (shared_from of the decal's PartInstance parent) and refreshes
+		// the 2008 Decal version re-parents the chunk (shared_from of the decal's PartInstance parent) and refreshes
 		// it while the decal stays in the Workspace (calls 005a3380, __RTDynamicCast to PartInstance, 00618a40, 00422ae0 twice).
 		void Decal::onDecalAncestorChanged(boost::shared_ptr<Instance> ancestor)
 		{
@@ -754,7 +753,6 @@ namespace RBX
 		}
 
 		// Rebuilds the part's render mesh from its shape, size and surface types.
-		// 004ef930
 		void Part::updateMesh()
 		{
 			RenderSurfaceTypes surfaces;

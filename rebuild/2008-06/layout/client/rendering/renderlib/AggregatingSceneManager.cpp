@@ -65,17 +65,17 @@ namespace RBX
 			if (this->material > that.material)
 				return false;
 
-			if (this->castsShadows < that.castsShadows)
+			if (castsShadows < that.castsShadows)
 				return true;
-			if (this->castsShadows > that.castsShadows)
+			if (castsShadows > that.castsShadows)
 				return false;
 
-			if (this->polygonOffset < that.polygonOffset)
+			if (polygonOffset < that.polygonOffset)
 				return true;
-			if (this->polygonOffset > that.polygonOffset)
+			if (polygonOffset > that.polygonOffset)
 				return false;
 
-			if (this->cullable < that.cullable)
+			if (cullable < that.cullable)
 				return true;
 
 			return false;

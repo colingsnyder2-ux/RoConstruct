@@ -26,7 +26,7 @@ void logProperty(RBX::Reflection::ConstProperty property)
 	}
 }
 
-// 005a6d10: the timestamp format strings.
+// the timestamp format strings.
 static void timeStamp(std::ofstream& stream, bool includeDate)
 {
 	char buffer[256];
@@ -49,7 +49,7 @@ static void timeStamp(std::ofstream& stream, bool includeDate)
 
 namespace RBX
 {
-	// 00976b4c: Log::provider (setLogProvider 005a6bb0 stores it; the registry labels that address G3D::_internal::_debugHook)
+	// Log::provider (setLogProvider 005a6bb0 stores it; the registry labels that address G3D::_internal::_debugHook)
 	ILogProvider* Log::provider;
 
 	void Log::setLogProvider(ILogProvider* provider)
@@ -94,7 +94,7 @@ namespace RBX
 	static const char* warning = " Warning: ";
 	static const char* error = " Error:   ";
 
-	// 005a6ef0: the 2008 entry writes to its own stream and each severity prints one prefix (no fall-through).
+	// the 2008 entry writes to its own stream and each severity prints one prefix (no fall-through).
 	void Log::writeEntry(Severity severity, const char* message)
 	{
 		::timeStamp(stream, false);

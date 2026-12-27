@@ -98,7 +98,6 @@ namespace RBX
 	namespace Network
 	{
 		// Disconnects and shuts down when leaving a provider, and sets up networking on joining one.
-		// 0049fe50
 		void Client::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
 			Notifier<ServiceProvider, Closing>::disconnect(oldProvider, this);
@@ -144,7 +143,6 @@ namespace RBX
 	namespace Network
 	{
 		// Starts the network client and connects to a server, requiring permission for non-local addresses.
-		// 004a0a70
 		void Client::connect(std::string server, int serverPort, int clientPort, int threadSleepTime)
 		{
 			if (server != "localhost" && server.find_first_of("192.168", 0, 7) != 0)
@@ -175,7 +173,7 @@ namespace RBX
 
 static RBX::Reflection::BoundFuncDesc<RBX::Network::Client, void(int), 1> f_disconnect(
     &RBX::Network::Client::disconnect, "Disconnect", "blockDuration", 3000,
-    RBX::Reflection::FunctionDescriptor::AnyCaller); // 00970cb0
+    RBX::Reflection::FunctionDescriptor::AnyCaller);
 
 RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string, boost::shared_ptr<RBX::Instance>)> RBX::Network::
     Client::event_ConnectionAccepted("ConnectionAccepted", "peer", "replicator");
@@ -267,7 +265,7 @@ namespace RBX
 			disconnect(3000);
 		}
 
-		// INFERRED: the ID_INVALID_PASSWORD case keeps &packet->systemAddress in the dead `peer` slot ([ebp+8]) and reloads it once after the print; this helper reproduces that store (004a131a).
+		// INFERRED: the ID_INVALID_PASSWORD case keeps &packet->systemAddress in the dead `peer` slot ([ebp+8]) and reloads it once after the print; this helper reproduces that store.
 		static __forceinline const SystemAddress* stash(const SystemAddress* volatile& slot, const SystemAddress* v)
 		{
 			slot = v;
@@ -354,7 +352,7 @@ namespace RBX
 	namespace Reflection
 	{
 		template<typename CallbackSignature>
-		void SignalDescImpl<3, CallbackSignature>::fire(SignalSource* source, // 004a0f00
+		void SignalDescImpl<3, CallbackSignature>::fire(SignalSource* source,
 		    typename boost::function_traits<CallbackSignature>::arg1_type arg1,
 		    typename boost::function_traits<CallbackSignature>::arg2_type arg2,
 		    typename boost::function_traits<CallbackSignature>::arg3_type arg3)

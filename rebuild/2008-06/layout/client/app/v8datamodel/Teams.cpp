@@ -122,7 +122,6 @@ namespace RBX
 	}
 
 	// Returns the team colour of the player who owns the humanoid, or white if none.
-	// 005d6180
 	G3D::Color3 Teams::getTeamColorForHumanoid(Humanoid* humanoid)
 	{
 		Network::Players* players = ServiceProvider::find<Network::Players>(this);
@@ -176,5 +175,3 @@ namespace RBX
 		}
 	}
 }
-
-// 00408ce0

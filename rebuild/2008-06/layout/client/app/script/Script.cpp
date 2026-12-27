@@ -37,7 +37,7 @@ void initScriptCpp() // 005862a0 (boost::call_once target)
 	helloWorld.reset(new std::string("print(\"Hello world!\")\r\n"));
 }
 
-Script::Script() // 00586960
+Script::Script()
     : DescribedCreatable("Script"),
       disabled(false),
       owner(NULL)
@@ -46,16 +46,16 @@ Script::Script() // 00586960
 	embeddedSource = helloWorld;
 }
 
-LocalScript::LocalScript() // 00586d70
+LocalScript::LocalScript()
 {
 	setName("LocalScript");
 }
 
-Script::~Script() // 00585e40
+Script::~Script()
 {
 }
 
-LocalScript::~LocalScript() // 00586eb0
+LocalScript::~LocalScript()
 {
 }
 

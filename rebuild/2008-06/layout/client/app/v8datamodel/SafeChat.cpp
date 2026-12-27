@@ -9,7 +9,7 @@ namespace RBX
 {
 	namespace LDraw2Lua
 	{
-		std::string resolveMapPath(const char*); // 0055d0b0
+		std::string resolveMapPath(const char*);
 	}
 }
 
@@ -19,7 +19,7 @@ static const RBX::Name& utterance = RBX::Name::declare("utterance", -1);
 // 00657c40 (file-local, result in esi): the SafeChat tree file. INFERRED name: the
 static std::string safeChatFile()
 {
-	return RBX::LDraw2Lua::resolveMapPath("Fonts\\safechat.xml"); // 0084c1f0
+	return RBX::LDraw2Lua::resolveMapPath("Fonts\\safechat.xml");
 }
 
 static boost::scoped_ptr<RBX::SafeChat> sing;
@@ -38,23 +38,20 @@ static void del(RBX::ChatOption* c)
 
 namespace RBX
 {
-	// 00658100
 	ChatOption::ChatOption() {}
 
-	// 00658170: the text member is default-constructed (00658149-like call at 006581bd) and then assigned (006581cf)
+	// the text member is default-constructed (00658149-like call at 006581bd) and then assigned
 	ChatOption::ChatOption(std::string text)
 	{
 		this->text = text;
 	}
 
-	// 00658200
 	ChatOption::~ChatOption()
 	{
 		std::for_each(children.begin(), children.end(), &del);
 	}
 
 	// Recursively builds the safe chat option tree from the utterance elements in the XML.
-	// 00658360
 	void SafeChat::loadChildren(ChatOption* parent, const XmlElement* parentElement)
 	{
 		for (const XmlElement* child = parentElement->findFirstChildByTag(utterance); child != NULL;
@@ -71,7 +68,6 @@ namespace RBX
 	}
 
 	// Walks the option tree by the menu indices in the code and returns that message text.
-	// 006584e0
 	std::string SafeChat::getMessage(std::vector<std::string> code)
 	{
 		ChatOption* option = chatRoot.get();
@@ -90,7 +86,6 @@ namespace RBX
 	}
 
 	// Loads the safe chat option tree from its XML file.
-	// 00658660
 	void SafeChat::loadChatTree()
 	{
 		std::string fileName = safeChatFile();
@@ -103,7 +98,6 @@ namespace RBX
 		loadChildren(chatRoot.get(), root.get());
 	}
 
-	// 00658880
 	SafeChat& SafeChat::singleton()
 	{
 		boost::call_once(SafeChat_singleton, once_SafeChat_singleton);

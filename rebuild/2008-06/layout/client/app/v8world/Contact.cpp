@@ -641,7 +641,7 @@ namespace RBX
 		return connectors[i];
 	}
 
-	// 00607c60: Contact::deleteConnector 00606d10 inlined (same original unit), without its own null test.
+	// Contact::deleteConnector 00606d10 inlined (same original unit), without its own null test.
 	void BlockBlockContact::deleteAllConnectors()
 	{
 		for (int i = 0; i < connectors.size(); ++i)
@@ -655,7 +655,7 @@ namespace RBX
 		matched.fastClear();
 	}
 
-	// 00607e00: from the last connector down; connector i is removed unless matched[i] and its GeoPair test
+	// from the last connector down; connector i is removed unless matched[i] and its GeoPair test
 	// G3D::Array::fastRemove on both arrays (resize 006078f0 / 0047ff20 with shrink), then Contact::deleteConnector
 	// 00606d10 inlined as in deleteAllConnectors: Kernel::removeConnector 005fb1f0 and the deleting destructor.
 	void BlockBlockContact::deleteUnmatchedConnectors()
@@ -674,7 +674,7 @@ namespace RBX
 	}
 
 // the IPipelined2008.h inKernel inline (no RBXASSERT) under the opt-in kernel-stages IStage (native-flags).
-// 006087a0: inKernel compares IPipelined::currentStage->getStageType() with 7, the 2008 KERNEL_STAGE, with no assertion:
+// inKernel compares IPipelined::currentStage->getStageType() with 7, the 2008 KERNEL_STAGE, with no assertion:
 
 	// Rebuilds connectors for the current contact and deletes the unused ones.
 	void BlockBlockContact::updateConnectors()

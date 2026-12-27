@@ -9,7 +9,7 @@
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
 
-#include "v8datamodel/ModelInstance.h" // complete type for the askSetParent dynamic_cast (005d7640)
+#include "v8datamodel/ModelInstance.h" // complete type for the askSetParent dynamic_cast
 #include "v8datamodel/Decal.h" // native Decal (ShirtGraphic::apply 005d4240, findFirstChildOfType<Decal> 005d41a0)
 #include "v8datamodel/BodyColors.h"
 #include "reflection/reflection.inl"
@@ -134,7 +134,7 @@ namespace RBX
 	}
 
 	// Returns the sibling Torso part, if any.
-	PartInstance* Clothing::getTorso() // 005d4510
+	PartInstance* Clothing::getTorso()
 	{
 		boost::shared_ptr<PartInstance> part;
 		if (getParent())
@@ -143,7 +143,7 @@ namespace RBX
 	}
 
 	// Returns the sibling Left Leg part, if any.
-	PartInstance* Clothing::getLeftLeg() // 005d4640
+	PartInstance* Clothing::getLeftLeg()
 	{
 		boost::shared_ptr<PartInstance> part;
 		if (getParent())
@@ -152,7 +152,7 @@ namespace RBX
 	}
 
 	// Returns the sibling Right Leg part, if any.
-	PartInstance* Clothing::getRightLeg() // 005d4770
+	PartInstance* Clothing::getRightLeg()
 	{
 		boost::shared_ptr<PartInstance> part;
 		if (getParent())
@@ -161,7 +161,7 @@ namespace RBX
 	}
 
 	// Returns the sibling Left Arm part, if any.
-	PartInstance* Clothing::getLeftArm() // 005d48a0
+	PartInstance* Clothing::getLeftArm()
 	{
 		boost::shared_ptr<PartInstance> part;
 		if (getParent())
@@ -170,7 +170,7 @@ namespace RBX
 	}
 
 	// Returns the sibling Right Arm part, if any.
-	PartInstance* Clothing::getRightArm() // 005d49d0
+	PartInstance* Clothing::getRightArm()
 	{
 		boost::shared_ptr<PartInstance> part;
 		if (getParent())
@@ -178,7 +178,7 @@ namespace RBX
 		return part.get();
 	}
 
-	// 005d4b00: outfitChanged (0059e3a0) on each limb; the last call is a tail jump.
+	// outfitChanged (0059e3a0) on each limb; the last call is a tail jump.
 	void Clothing::resetLimbs()
 	{
 		if (PartInstance* part = getLeftLeg())
@@ -200,7 +200,6 @@ namespace RBX
 		return outfit2;
 	}
 
-	// 005d40c0
 	void Shirt::setTemplate(TextureId value)
 	{
 		prop_Outfit2.setValue(this, value);
@@ -222,7 +221,7 @@ namespace RBX
 		setName("Shirt Graphic"); // literal 0083c8f8 has a space
 	}
 
-	// 005d4240: Instance::findFirstChildOfType<Decal> (005d41a0) and the native Decal.h.
+	// Instance::findFirstChildOfType<Decal> (005d41a0) and the native Decal.h.
 	void ShirtGraphic::apply(Humanoid* humanoid)
 	{
 		if (PartInstance* torso = humanoid->getTorso())

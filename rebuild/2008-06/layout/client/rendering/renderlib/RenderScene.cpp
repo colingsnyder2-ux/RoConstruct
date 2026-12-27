@@ -133,14 +133,13 @@ namespace RBX
 		}
 
 		// Gathers render proxies for the camera, sorts them into passes and records timing.
-		// 00504b60
 		void RenderScene::computeProxyArrays(G3D::RenderDevice* rd, const G3D::GCamera& camera)
 		{
 			renderStats.computeProxyArrays.tick();
 
-			clearProxyArrays();          // 00504b00
-			allocateProxies(rd, camera); // 00504290
-			classifyProxies();           // 00503540
+			clearProxyArrays();
+			allocateProxies(rd, camera);
+			classifyProxies();
 
 			renderStats.sort.tick();
 
@@ -155,7 +154,6 @@ namespace RBX
 		}
 
 		// Renders the whole frame, including shadow passes and effects, and records stats.
-		// 00504bf0
 		void RenderScene::render(G3D::RenderDevice* rd, const G3D::GCamera& camera)
 		{
 			int startTriangleCount = rd->getTriangleCount();
@@ -329,7 +327,7 @@ namespace RBX
 			return 1.0f;
 		}
 
-		// 00501400: KWSys-derived CPU cycle counter. The original body is inline asm (rdtsc around the delay call,
+		// KWSys-derived CPU cycle counter. The original body is inline asm (rdtsc around the delay call,
 		// visible verbatim at 0050142d..00501445) inside SEH __try/__except (_except_handler3 frame).
 		G3D::int64 GetCyclesDifference(DELAY_FUNC DelayFunction, unsigned uiParameter)
 		{
@@ -554,7 +552,7 @@ namespace Ogre
 	ColourValue toColourValue(const G3D::Color4& color);
 }
 
-// 005058f0: pointer ABI, passed to G3D::Array<GLight>::sort.
+// pointer ABI, passed to G3D::Array<GLight>::sort.
 bool __cdecl compareLights(const G3D::GLight& a, const G3D::GLight& b);
 
 bool __cdecl compareLights(const G3D::GLight& a, const G3D::GLight& b)
@@ -693,7 +691,6 @@ namespace RBX
 }
 
 // Removes and destroys the scene's Ogre node and entity.
-// 007aaa30
 RBX::RenderNew::RenderScene::~RenderScene()
 {
 	if (rootNode)
@@ -849,14 +846,13 @@ namespace RBX
 
 	namespace LDraw2Lua
 	{
-		// 0055c4c0
 		std::string originalAssetFolder();
 	}
 }
 
 namespace
 {
-	// 0097f36c: the "m%d" (00874a68) Ogre material name counter (zero-initialised .bss). INFERRED name; the 2007
+	// the "m%d" (00874a68) Ogre material name counter (zero-initialised .bss). INFERRED name; the 2007
 	int materialCounter;
 }
 
@@ -1228,8 +1224,6 @@ AxisAlignedBox box(lo, hi);
 			}
 		}
 	}
-
-	// 007ab0a0
 
 	namespace Render
 	{

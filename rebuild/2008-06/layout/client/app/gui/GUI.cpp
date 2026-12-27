@@ -330,7 +330,6 @@ namespace RBX
 		return canvas.positionChild(me, xLocation, yLocation).low;
 	}
 
-	// 00600f90
 	RelativePanel::RelativePanel(const Layout& layout)
 	{
 		init(layout);
@@ -427,14 +426,13 @@ namespace RBX
 		return G3D::iRound(floorf(fontSize * toPixelSize(percentSize).x * 0.001f));
 	}
 
-	// 00573250: (0.7, 0.7, 0.7, 1) from 008288b8 and fld1.
+	// (0.7, 0.7, 0.7, 1) from 008288b8 and fld1.
 	const G3D::Color4& GuiItem::menuSelect()
 	{
 		static G3D::Color4 c(0.7f, 0.7f, 0.7f, 1.0f);
 		return c;
 	}
 
-	// 00573310
 	Rect GuiItem::getMyRect() const
 	{
 		G3D::Vector2 position = getPosition();
@@ -442,7 +440,6 @@ namespace RBX
 	}
 
 	// Draws a text label with fill and border colours, placed inside the item's rect by horizontal align.
-	// 00573360
 	void GuiItem::label2d(Adorn* adorn, const std::string& label, const G3D::Color4& fill, const G3D::Color4& border,
 	    Adorn::XAlign align) const
 	{
@@ -478,14 +475,13 @@ namespace RBX
 		item->setParent(this);
 	}
 
-	// 005735a0: (0, 28.0f 0082f864).
+	// (0, 28.0f 0082f864).
 	G3D::Vector2 UnifiedWidget::childOffset() const
 	{
 		return G3D::Vector2(0.0f, 28.0f);
 	}
 
 	// Draws the bar's backdrop, if it has one, then its GUI children, only while visible.
-	// 00574050
 	void TopMenuBar::render2d(Adorn* adorn)
 	{
 		if (isVisible())
@@ -503,7 +499,6 @@ namespace RBX
 	}
 
 	// Sets up a named menu bar with the given layout, giving it a grey backdrop if translucent.
-	// 00573cb0
 	TopMenuBar::TopMenuBar(const std::string& name, Layout::Style style, bool translucent)
 	{
 		layoutStyle = Layout::HORIZONTAL;
@@ -519,7 +514,7 @@ namespace RBX
 		}
 	}
 
-	// 00574170: adorn->rect2d (slot 11) / outlineRect2d (slot 10) of the out-of-line getMyRect2D 00573960, then
+	// adorn->rect2d (slot 11) / outlineRect2d (slot 10) of the out-of-line getMyRect2D 00573960, then
 	// label2d 00573360 with Color3::black, Color4::clear (007baf10) and XAlign 2.
 	void UnifiedWidget::render2dMe(Adorn* adorn)
 	{
@@ -542,7 +537,7 @@ namespace RBX
 		}
 	}
 
-	// 00574300: isVisible (slot 21), render2dMe (slot 28), render2dChildren 00574280.
+	// isVisible (slot 21), render2dMe (slot 28), render2dChildren 00574280.
 	void UnifiedWidget::render2d(Adorn* adorn)
 	{
 		if (isVisible())
@@ -552,7 +547,7 @@ namespace RBX
 		}
 	}
 
-	// 00574330: canvas height GuiRoot::canvasSize.y (00974d7c), rows of size.y + 4 between 20 and canvas - 120.
+	// canvas height GuiRoot::canvasSize.y (00974d7c), rows of size.y + 4 between 20 and canvas - 120.
 	G3D::Vector2 UnifiedWidget::firstChildPosition() const
 	{
 		G3D::Vector2 position = getPosition();
@@ -569,7 +564,7 @@ namespace RBX
 		return position;
 	}
 
-	// 00574400: firstChildPosition (slot 26), then childOffset (slot 27) per GuiItem child before `child`.
+	// firstChildPosition (slot 26), then childOffset (slot 27) per GuiItem child before `child`.
 	G3D::Vector2 UnifiedWidget::getChildPosition(const GuiItem* child) const
 	{
 		G3D::Vector2 position = firstChildPosition();

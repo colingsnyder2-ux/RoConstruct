@@ -19,7 +19,7 @@ namespace RBX
 
 		public:
 			// Picks random normal perturbation and bulge flags for one face.
-			Face() // 004f2030
+			Face()
 			{
 				perturbation.x = G3D::uniformRandom(-BrickMesh::normalPerturbation, BrickMesh::normalPerturbation);
 				perturbation.y = G3D::uniformRandom(-BrickMesh::normalPerturbation, BrickMesh::normalPerturbation);
@@ -258,17 +258,17 @@ namespace RBX
 		for (int i = 0; i < 2; ++i)
 		{
 			float f0min, f0max;
-			this->minMax(this->c0, normal, f0min, f0max);
+			minMax(c0, normal, f0min, f0max);
 
 			float f1min, f1max;
-			other.minMax(this->c0, normal, f1min, f1max);
+			other.minMax(c0, normal, f1min, f1max);
 
 			minL[i] = G3D::min(f0min, f1min);
 			maxL[i] = G3D::max(f0max, f1max);
 		}
 
-		return Face((normal * minL[1]) + (v2 * minL[1]) + this->c0, (normal * minL[1]) + (v2 * minL[0]) + this->c0,
-		    (normal * maxL[1]) + (v2 * minL[0]) + this->c0, (normal * maxL[1]) + (v2 * minL[1]) + this->c0);
+		return Face((normal * minL[1]) + (v2 * minL[1]) + c0, (normal * minL[1]) + (v2 * minL[0]) + c0,
+		    (normal * maxL[1]) + (v2 * minL[0]) + c0, (normal * maxL[1]) + (v2 * minL[1]) + c0);
 	}
 
 	// Builds a face from one side of a bounding box.

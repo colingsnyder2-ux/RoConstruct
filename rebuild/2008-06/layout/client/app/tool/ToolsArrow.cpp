@@ -18,7 +18,7 @@
 
 namespace RBX
 {
-	char sArrowTool[] = "Arrow"; // 0095a9b0
+	char sArrowTool[] = "Arrow";
 
 	char sBoxSelectCommand[] =
 	    "BoxSelect"; // 0095a9b8 (INFERRED: the only "BoxSelect" string in .data, one code reference)
@@ -396,9 +396,4 @@ namespace RBX
 			return newCommand->onMouseDown(uiEvent);
 		}
 	}
-
-	// 00617340
-	// 006173f0
 }
-
-// 00616da0

@@ -10,7 +10,7 @@ namespace RBX
 	char sSpecialShape[] = "SpecialMesh"; // 0094afac (pushed by classDescriptor 0059f7e0)
 
 	// Registers the mesh type names.
-	Reflection::EnumDesc<SpecialShape::MeshType>::EnumDesc() // 0059f630
+	Reflection::EnumDesc<SpecialShape::MeshType>::EnumDesc()
 	    : EnumDescriptor("MeshType", typeid(SpecialShape::MeshType))
 	{
 		addPair(SpecialShape::HEAD_MESH, "Head");

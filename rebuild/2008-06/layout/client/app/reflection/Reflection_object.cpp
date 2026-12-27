@@ -58,9 +58,9 @@ namespace RBX
 		// INFERRED: 0056ff60, the registry of all ClassDescriptors (accessor called for begin and again for end).
 		std::vector<ClassDescriptor*>& allClassDescriptors();
 		// INFERRED: 004a7d00 once-init + 004a7ca0 accessor of the Descriptor registry.
-		void initPropertyRegistry();                                // 004a7d00
-		std::vector<PropertyDescriptor*>& allPropertyDescriptors(); // 004a7ca0
-		extern boost::once_flag propertyRegistryOnce;               // 00971004
+		void initPropertyRegistry();
+		std::vector<PropertyDescriptor*>& allPropertyDescriptors();
+		extern boost::once_flag propertyRegistryOnce;
 	}
 
 	namespace Network

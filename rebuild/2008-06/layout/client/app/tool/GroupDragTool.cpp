@@ -121,24 +121,24 @@ namespace RBX
 		return NativeToolName<GroupDragTool>::get();
 	}
 
-	void floatERA::reset() // 00666240
+	void floatERA::reset()
 	{
 		avg = 0.0f;
 	}
 
-	float floatERA::pushAndGetAverage(float value) // 00666250
+	float floatERA::pushAndGetAverage(float value)
 	{
 		avg = (value - avg) * weight + avg;
 		return avg;
 	}
 
-	float floatERA::getAverage() // 00666270
+	float floatERA::getAverage()
 	{
 		return avg;
 	}
 
 	// Clears the running average to zero.
-	void Vector3ERA::reset() // 00666280: stores +0xc, +8, +4 in that order
+	void Vector3ERA::reset() // stores +0xc, +8, +4 in that order
 	{
 		z = 0.0f;
 		y = 0.0f;
@@ -146,7 +146,7 @@ namespace RBX
 	}
 
 	// Blends a new sample into the weighted running average and returns it.
-	G3D::Vector3 Vector3ERA::pushAndGetAverage(G3D::Vector3 value) // 00666290
+	G3D::Vector3 Vector3ERA::pushAndGetAverage(G3D::Vector3 value)
 	{
 		x = (value.x - x) * weight + x;
 		y = (value.y - y) * weight + y;
@@ -154,7 +154,7 @@ namespace RBX
 		return G3D::Vector3(x, y, z);
 	}
 
-	G3D::Vector3 Vector3ERA::getAverage() // 006662d0
+	G3D::Vector3 Vector3ERA::getAverage()
 	{
 		return G3D::Vector3(x, y, z);
 	}
@@ -218,12 +218,12 @@ namespace RBX
 		return NativeToolName<PartDragTool>::get();
 	}
 
-	G3D::Vector3 Units::kmsAccelerationToRbx(const G3D::Vector3& kmsAccel) // 00660180
+	G3D::Vector3 Units::kmsAccelerationToRbx(const G3D::Vector3& kmsAccel)
 	{
 		return kmsAccel * 20.0f;
 	}
 
-	float Units::kmsForceToRbx(float kmsForce) // 006601b0
+	float Units::kmsForceToRbx(float kmsForce)
 	{
 		return kmsForce * 20.0f;
 	}

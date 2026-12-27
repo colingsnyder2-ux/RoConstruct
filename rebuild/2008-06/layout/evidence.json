@@ -12735,7 +12735,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/DocumentInitialize.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_DocumentInitialize.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/std-noinline-string /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/XTPControlButtonDtor.cpp": {
@@ -12913,19 +12913,6 @@
    "rebuild/2008-06/gated-sources/layout_trim3_client_app_v8datamodel_ValueDouble.cpp",
    "rebuild/2008-06/native-classes/ValueConverter.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/app/v8tree/InstanceChildAcceptance.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/InstanceChildAcceptance.cpp",
-   "rebuild/2008-06/native-classes/InstanceChildPermission.cpp",
-   "rebuild/2008-06/native-classes/InstanceReadChild.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_0041cf60.cpp",
-   "rebuild/2008-06/native-classes/LiveARefPropEqualValues.cpp",
-   "rebuild/2008-06/native-classes/RefPropDescriptorRefIO.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
  },
  "rebuild/2008-06/layout/client/app/reflection/Signal.cpp": {
   "build": {
@@ -14745,26 +14732,6 @@
   "sources": [
    "rebuild/2008-06/native-classes/CScriptEditor.cpp",
    "rebuild/2008-06/gated-sources/layout_n258_client_win_Scriptdoc.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/InsertObjectAction.cpp": {
-  "source": "rebuild/2008-06/native-classes/InsertObjectAction.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
-    ]
-   },
-   {
-    "line": 46,
-    "text": [
-     "// INFERRED: vtable slot 2 0041f9a0 = call target(); neg; sbb; neg (bool(target()))"
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/network/ErrorUploader.cpp": {

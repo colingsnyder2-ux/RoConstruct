@@ -65,13 +65,12 @@ namespace RBX
 		return canBuildJoint(p0, p1, nId0, nId1, 0.01f, 0.01f);
 	}
 
-	// 006cb020
 	IJointOwner* Joint::getJointOwner() const
 	{
 		return jointOwner;
 	}
 
-	// 006454b0: Math::fuzzyAxisAligned 005defa0, Face::hasOverlap 00649e90 (0.35f at 0084ad38),
+	// Math::fuzzyAxisAligned 005defa0, Face::hasOverlap 00649e90 (0.35f at 0084ad38),
 	// Face::overlapWithinPlanes 0064a200.
 	bool Joint::canBuildJoint(
 	    Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1, float angleMax, float planarMax)
@@ -90,7 +89,6 @@ namespace RBX
 		return true;
 	}
 
-	// 006454a0
 	void Joint::setJointOwner(IJointOwner* value)
 	{
 		jointOwner = value;

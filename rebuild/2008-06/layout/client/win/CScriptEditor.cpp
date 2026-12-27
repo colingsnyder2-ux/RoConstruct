@@ -547,7 +547,7 @@ struct Target : public Node
 };
 
 // Stores the script, sets the title and refreshes the view.
-void CScriptDoc::setScript(boost::shared_ptr<RBX::Script> value) // 0044a9c0
+void CScriptDoc::setScript(boost::shared_ptr<RBX::Script> value)
 {
 	script = value;
 	SetTitle(value->getName().c_str());

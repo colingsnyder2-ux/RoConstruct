@@ -83,7 +83,7 @@ namespace RBX
 		return value.get();
 	}
 
-	// 0063a920: compare, assign shared_from(newValue), raisePropertyChanged(desc_Value), fire desc_ValueChanged.
+	// compare, assign shared_from(newValue), raisePropertyChanged(desc_Value), fire desc_ValueChanged.
 	void ObjectValue::setValue(Instance* newValue)
 	{
 		if (value.get() != newValue)
@@ -94,7 +94,7 @@ namespace RBX
 		}
 	}
 
-	// 00637ae0: the classDescriptor calls in the order the original makes them (the DoubleValue one is 00636b50).
+	// the classDescriptor calls in the order the original makes them (the DoubleValue one is 00636b50).
 	void registerValueClasses()
 	{
 		IntValue::classDescriptor();
@@ -116,10 +116,9 @@ namespace RBX
 }
 
 void __cdecl valueToVariant(RBX::Reflection::Value*, VARIANT*);
-extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const std::exception&);   // 00429360
+extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const std::exception&);
 
 // COM entry point that calls the wrapped Lua function with the variant args and returns its result.
-// 0042e0c0
 STDMETHODIMP CLuaFunction::Call(VARIANT arg1, VARIANT arg2, VARIANT arg3, VARIANT arg4, VARIANT* result)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -148,7 +147,7 @@ STDMETHODIMP CLuaFunction::Call(VARIANT arg1, VARIANT arg2, VARIANT arg3, VARIAN
 	}
 }
 
-// 006154e0: Value::genericConvert<MeshId>
+// Value::genericConvert<MeshId>
 
 namespace RBX
 {
@@ -189,19 +188,13 @@ using namespace RBX::Reflection;
 typedef boost::shared_ptr<Instance> InstancePtr;
 
 #define ADAPTER1(T) template void SignalDescImpl<1, void(T)>::GenericSlotAdapter::operator()(T);
-ADAPTER1(std::string)               // 0041b5a0
-ADAPTER1(InstancePtr)               // 0049a770
-ADAPTER1(double)                    // 00636430
-ADAPTER1(G3D::Vector3)              // 006364f0
-ADAPTER1(G3D::CoordinateFrame)      // 006365c0
-ADAPTER1(G3D::Color3)               // 00636670
-ADAPTER1(BrickColor)                // 00636740
-
-// 004a0c90
-
-// 00563f60
-
-// 0042d3f0
+ADAPTER1(std::string)
+ADAPTER1(InstancePtr)
+ADAPTER1(double)
+ADAPTER1(G3D::Vector3)
+ADAPTER1(G3D::CoordinateFrame)
+ADAPTER1(G3D::Color3)
+ADAPTER1(BrickColor)
 
 template G3D::Vector3 boost::any_cast<G3D::Vector3>(const boost::any&);
 
@@ -225,7 +218,7 @@ namespace RBX
 			{
 				value = MeshId(boost::any_cast<std::string>(value));
 				_type = &Type::singleton<
-				    ContentId>(); // 00615761: call 0056cd80 (registry singleton<ContentId>), not singleton<MeshId> 00615490
+				    ContentId>(); // call 0056cd80 (registry singleton<ContentId>), not singleton<MeshId> 00615490
 			}
 			return genericConvert<MeshId>();
 		}

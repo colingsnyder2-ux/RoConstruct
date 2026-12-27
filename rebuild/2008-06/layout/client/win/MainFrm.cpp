@@ -134,7 +134,6 @@ void CMainFrame::OnMoreColors(NMHDR*, LRESULT*)
 }
 
 // Registers a window class with the application icon for the main frame.
-// 0042e500
 BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& create)
 {
 	if (!CMDIFrameWnd::PreCreateWindow(create))
@@ -146,7 +145,6 @@ BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& create)
 }
 
 // Hides or restores the tabs and docking panes around print preview.
-// 00430ae0
 void CMainFrame::OnSetPreviewMode(BOOL preview, CPrintPreviewState* state)
 {
 	GetCommandBars()->OnSetPreviewMode(preview);
@@ -158,7 +156,6 @@ void CMainFrame::OnSetPreviewMode(BOOL preview, CPrintPreviewState* state)
 }
 
 // Locks the window into game layout and hides the editor controls.
-// 00430bd0
 void CMainFrame::OnLockPlayMode()
 {
 	if (!nativeLockC)
@@ -504,7 +501,7 @@ void CMainFrame::restoreFullscreen()
 	info.cbSize = sizeof(info);
 	if (::GetMonitorInfoA(monitor, &info))
 	{
-		ShowWindow(0);
+		ShowWindow(SW_HIDE);
 		LONG result = ::ChangeDisplaySettingsExA(info.szDevice, NULL, NULL, 0, NULL);
 		if (result)
 			RBX::StandardOut::singleton()->print(
@@ -805,8 +802,6 @@ bool CMainFrame::initializeToolbars(bool loadIcons)
 	return true;
 }
 
-// 004325a0
-
 void CMainFrame::OnViewStartPage()
 {
 	static_cast<CRobloxApp*>(AfxGetApp())->initializeEmptyDocument();
@@ -821,8 +816,6 @@ BOOL CMainFrame::showFrame(int command)
 	return ShowWindow(command) != FALSE;
 }
 
-// 00432520
-
 // Native map at 00811624.
 // INFERRED: handler names follow the command's menu or toolbar text.
 BEGIN_MESSAGE_MAP(CMainFrame, CXTPMDIFrameWnd)
@@ -830,7 +823,7 @@ ON_WM_ACTIVATE()
 ON_WM_GETMINMAXINFO()
 ON_WM_ACTIVATEAPP()
 ON_WM_CREATE()
-ON_COMMAND(0x88b9, OnCustomize)
+ON_COMMAND(XTP_ID_CUSTOMIZE, OnCustomize)
 ON_MESSAGE(0x2aad, OnDockingPaneNotify)
 ON_WM_CLOSE()
 ON_WM_PAINT()

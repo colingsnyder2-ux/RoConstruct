@@ -17,14 +17,14 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		// 0056bf90: function-local static vector 00974b18 (guard 00974b30, vector ctor 004293d0, atexit 007fd1c0).
+		// function-local static vector 00974b18 (guard 00974b30, vector ctor 004293d0, atexit 007fd1c0).
 		std::vector<const EnumDescriptor*>& EnumDescriptor::allEnums()
 		{
 			static std::vector<const EnumDescriptor*> enums;
 			return enums;
 		}
 
-		// 0056bff0 / 0056c020: out-of-line begin/end of allEnums() (checked const_iterator, called by CClassTreeView::OnInitialUpdate 00435eb0).
+		// out-of-line begin/end of allEnums() (checked const_iterator, called by CClassTreeView::OnInitialUpdate 00435eb0).
 		std::vector<const EnumDescriptor*>::const_iterator EnumDescriptor::enumsBegin()
 		{
 			return allEnums().begin();
@@ -35,7 +35,7 @@ namespace RBX
 			return allEnums().end();
 		}
 
-		// 0056c520: function-local static map 00974b34 (guard 00974b54, _Tree ctor 00446110, atexit 007fd200).
+		// function-local static map 00974b34 (guard 00974b54, _Tree ctor 00446110, atexit 007fd200).
 		std::map<const Name*, const EnumDescriptor*>& EnumDescriptor::allEnumsByName()
 		{
 			static std::map<const Name*, const EnumDescriptor*> enums;
@@ -43,7 +43,7 @@ namespace RBX
 		}
 
 		// 0056c590 (`ret 8`): Type(typeName, type, "token" 0082f650) 004897a0, vtable 0082f648, allItems / enumCount /
-		// enumCountMSB zeroed, then allEnums().push_back (004213a0) and allEnumsByName()[&name] = this (005644a0).
+		// enumCountMSB zeroed, then allEnums().push_back (004213a0) and allEnumsByName()[&name] = this.
 		EnumDescriptor::EnumDescriptor(const char* typeName, const type_info& type)
 		    : Type(typeName, type, "token"),
 		      allItems(),
@@ -54,7 +54,7 @@ namespace RBX
 			allEnumsByName()[&name] = this;
 		}
 
-		// 0056ca70: "Object" 00821634, type descriptor 00937010 (boost::shared_ptr<DescribedBase>)
+		// "Object" 00821634, type descriptor 00937010 (boost::shared_ptr<DescribedBase>)
 		template<>
 		const Type& Type::singleton<boost::shared_ptr<DescribedBase> >()
 		{
@@ -62,7 +62,7 @@ namespace RBX
 			return type;
 		}
 
-		// 0056cae0: "Instance" 0082d92c, 00935980 (boost::shared_ptr<Instance>)
+		// "Instance" 0082d92c, 00935980 (boost::shared_ptr<Instance>)
 		template<>
 		const Type& Type::singleton<boost::shared_ptr<Instance> >()
 		{
@@ -70,7 +70,7 @@ namespace RBX
 			return type;
 		}
 
-		// 0056cb50: "Objects" 0082f6a0, 00938950 (boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >)
+		// "Objects" 0082f6a0, 00938950 (boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >)
 		template<>
 		const Type& Type::singleton<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >()
 		{
@@ -78,7 +78,7 @@ namespace RBX
 			return type;
 		}
 
-		// 0056cbc0: "int" 00820df4, 0092bed0
+		// "int" 00820df4, 0092bed0
 		template<>
 		const Type& Type::singleton<int>()
 		{
@@ -86,7 +86,7 @@ namespace RBX
 			return type;
 		}
 
-		// 0056cc30: "bool" 00820dec, 00929644
+		// "bool" 00820dec, 00929644
 		template<>
 		const Type& Type::singleton<bool>()
 		{
@@ -94,7 +94,7 @@ namespace RBX
 			return type;
 		}
 
-		// 0056cca0: "float" 00820e10, 0092bedc
+		// "float" 00820e10, 0092bedc
 		template<>
 		const Type& Type::singleton<float>()
 		{
@@ -102,7 +102,7 @@ namespace RBX
 			return type;
 		}
 
-		// 0056cd10: "double" 0082f6a8, 0092bee8
+		// "double" 0082f6a8, 0092bee8
 		template<>
 		const Type& Type::singleton<double>()
 		{
@@ -110,7 +110,6 @@ namespace RBX
 			return type;
 		}
 
-		// 0056cd80
 		template<>
 		const Type& Type::singleton<ContentId>()
 		{
@@ -118,7 +117,7 @@ namespace RBX
 			return type;
 		}
 
-		// 0056cdf0: "string" 0082f6b8, 0092bef8
+		// "string" 0082f6b8, 0092bef8
 		template<>
 		const Type& Type::singleton<std::string>()
 		{
@@ -126,7 +125,7 @@ namespace RBX
 			return type;
 		}
 
-		// 0056ce60: "Vector3" 0082f6c0, 00946364
+		// "Vector3" 0082f6c0, 00946364
 		template<>
 		const Type& Type::singleton<G3D::Vector3>()
 		{
@@ -134,7 +133,7 @@ namespace RBX
 			return type;
 		}
 
-		// 0056ced0: "Vector2int16" 0082f6c8, 00931034
+		// "Vector2int16" 0082f6c8, 00931034
 		template<>
 		const Type& Type::singleton<G3D::Vector2int16>()
 		{
@@ -142,7 +141,7 @@ namespace RBX
 			return type;
 		}
 
-		// 0056cf40: "Color3" 0082f6d8, 009463a4
+		// "Color3" 0082f6d8, 009463a4
 		template<>
 		const Type& Type::singleton<G3D::Color3>()
 		{
@@ -150,7 +149,7 @@ namespace RBX
 			return type;
 		}
 
-		// 0056cfb0: "Table" 0082f6e0, 0092bf60 (std::vector<Value>, the header's ValueCollection)
+		// "Table" 0082f6e0, 0092bf60 (std::vector<Value>, the header's ValueCollection)
 		template<>
 		const Type& Type::singleton<ValueCollection>()
 		{
@@ -158,9 +157,9 @@ namespace RBX
 			return type;
 		}
 
-		// 0056d020: "Tuple" 0082f6e8, 00946340 (.?AUTuple@Reflection@RBX@@), untagged, atexit 007fd2e0.
+		// "Tuple" 0082f6e8, 00946340 (.?AUTuple@Reflection@RBX@@), untagged, atexit 007fd2e0.
 
-		// 0056d120: "BrickColor" 0082f710, 00935398, tag "int" 00820df4: the tagged Type(name, type, tag) 004897a0
+		// "BrickColor" 0082f710, 00935398, tag "int" 00820df4: the tagged Type(name, type, tag) 004897a0
 		template<>
 		const Type& Type::singleton<BrickColor>()
 		{
@@ -169,7 +168,6 @@ namespace RBX
 		}
 
 		// Serializes the property to an XML element, returning null if it may not be written.
-		// 0056bee0
 		XmlElement* PropertyDescriptor::write(const DescribedBase* instance, bool ignoreWriteProtection) const
 		{
 			if (!ignoreWriteProtection)
@@ -194,7 +192,6 @@ namespace RBX
 			return element;
 		}
 
-		// 0056c650
 		PropertyDescriptor::PropertyDescriptor(ClassDescriptor& classDescriptor, const Type& type, const char* name,
 		    const char* category, Functionality flags)
 		    : MemberDescriptor(classDescriptor, name, category),
@@ -213,8 +210,6 @@ namespace RBX
 		}
 
 // RBX::Reflection::EnumDescriptor members (0056bf90..0056c520); allEnums() 0056bf90 is the private static accessor.
-
-// 00491480
 
 		std::string PropertyDescriptor::getStringValue(const DescribedBase* instance) const
 		{
@@ -279,12 +274,6 @@ namespace RBX
 
 // INFERRED: generates the dynamic atexit destructor.
 
-// 005c3da0
-
-// 00490580
-
-// 005fe440
-
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::Tool, boost::shared_ptr<RBX::Instance> >,
     boost::_bi::list2<boost::_bi::value<RBX::Tool*>, boost::arg<1> > >
     F;
@@ -292,10 +281,6 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::Tool, boost::shared
 #pragma float_control(pop)
 
 namespace RBX { namespace Reflection {
-			// 0041cda0
-
-			// 0041ceb0
-
 			void PropertyDescriptor::read(
 			    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 			{

@@ -30,16 +30,15 @@ namespace RBX
 	}
 
 	// Creates any possible joints between the part and touching parts outside the ignored group.
-	// 005ea4d0
 	void World::createJoints(Primitive* p, std::set<Primitive*>* ignoreGroup)
 	{
-		this->numLinkCalls++;
-		this->tempPrimitives.fastClear();
-		this->contactManager->getPrimitivesTouchingExtents(p->getFastFuzzyExtents(), p, this->tempPrimitives);
+		numLinkCalls++;
+		tempPrimitives.fastClear();
+		contactManager->getPrimitivesTouchingExtents(p->getFastFuzzyExtents(), p, tempPrimitives);
 
-		for (int i = 0; i < this->tempPrimitives.length(); i++)
+		for (int i = 0; i < tempPrimitives.length(); i++)
 		{
-			Primitive* currentPrim = this->tempPrimitives[i];
+			Primitive* currentPrim = tempPrimitives[i];
 
 			if (!inIgnoreGroup(ignoreGroup, currentPrim))
 			{
@@ -48,10 +47,10 @@ namespace RBX
 					Joint* canJoin = JointBuilder::canJoin(p, currentPrim);
 					if (canJoin)
 					{
-						this->insertJoint(canJoin);
-						this->inJointNotification = true;
+						insertJoint(canJoin);
+						inJointNotification = true;
 						Notifier<World, AutoJoin>::raise(AutoJoin(canJoin));
-						this->inJointNotification = false;
+						inJointNotification = false;
 					}
 				}
 			}
@@ -59,7 +58,6 @@ namespace RBX
 	}
 
 	// Destroys every non-free, non-anchor joint of the part except those into the ignored group.
-	// 005ea3f0
 	void World::destroyJoints(Primitive* p, std::set<Primitive*>* ignoreGroup)
 	{
 		for (int i = p->getNumJoints() - 1; i >= 0; i--)
@@ -71,9 +69,9 @@ namespace RBX
 				Primitive* otherPrim = j->otherPrimitive(p);
 				if (!inIgnoreGroup(ignoreGroup, otherPrim))
 				{
-					this->inJointNotification = true;
+					inJointNotification = true;
 					Notifier<World, AutoDestroy>::raise(AutoDestroy(j));
-					this->inJointNotification = false;
+					inJointNotification = false;
 				}
 			}
 		}
@@ -106,9 +104,9 @@ namespace RBX
 
 			if (joint->inKernel() && joint->isBroken())
 			{
-				this->inJointNotification = true;
+				inJointNotification = true;
 				Notifier<World, AutoDestroy>::raise(AutoDestroy(joint));
-				this->inJointNotification = false;
+				inJointNotification = false;
 			}
 		}
 	}
@@ -262,7 +260,6 @@ namespace RBX
 	}
 
 	// Removes a joint from the breakable list and joint stage.
-	// 005ea3a0
 	void World::removeJoint(Joint* j)
 	{
 		removeFromBreakable(breakableJoints, j);
@@ -273,7 +270,7 @@ namespace RBX
 		numJoints--;
 	}
 
-	// 005e9410: the primitive's assembly (005e7570), the SLEEP_STAGE (5) found by the findStage walk from the first stage
+	// the primitive's assembly (005e7570), the SLEEP_STAGE (5) found by the findStage walk from the first stage
 	// (+0x88), then SleepStage::onWakeUpRequest 0064b890 (assembly, flag). Nothing happens without an assembly.
 	void World::ticklePrimitive(Primitive* p, bool value)
 	{
@@ -332,14 +329,14 @@ namespace RBX
 		touchOther.append(touchOtherP);
 	}
 
-	// 005e9170: mov eax, [ecx+0x84] (contactManager); mov ecx, [eax] (spatialHash); mov eax, [ecx+0x78]; ret.
+	// mov eax, [ecx+0x84] (contactManager); mov ecx, [eax] (spatialHash); mov eax, [ecx+0x78]; ret.
 	// World.cpp order.
 	int World::getNumHashNodes() const
 	{
 		return contactManager->getSpatialHash().getNodesOut();
 	}
 
-	// 005e9180: same shape, [spatialHash+0x7c].
+	// same shape, [spatialHash+0x7c].
 	int World::getMaxBucketSize() const
 	{
 		return contactManager->getSpatialHash().getMaxBucket();
@@ -381,14 +378,14 @@ namespace RBX
 
 // World +0x88 is a CleanStage under the kernel-stages opt-in (first native-flags include; 2008 StageType numbering).
 
-	// 005e9240: mov ecx, [ecx+0x88]; jmp CleanStage::onJointPrimitiveNulling 0064a420
+	// mov ecx, [ecx+0x88]; jmp CleanStage::onJointPrimitiveNulling 0064a420
 	#pragma auto_inline(off)
 void World::onJointPrimitiveNulling(Joint* j, Primitive* p)
 	{
 		jointStage->onJointPrimitiveNulling(j, p);
 	}
 
-	// 005e9250: tail call of CleanStage::onJointPrimitiveSet 0064a460
+	// tail call of CleanStage::onJointPrimitiveSet 0064a460
 	void World::onJointPrimitiveSet(Joint* j, Primitive* p)
 	{
 		jointStage->onJointPrimitiveSet(j, p);
@@ -410,13 +407,13 @@ void World::insertContact(Contact* c)
 		numContacts--;
 	}
 
-	// 005e93b0: IStage::findStage walk (getStageType slot 1) for SIMJOB_STAGE 6
+	// IStage::findStage walk (getStageType slot 1) for SIMJOB_STAGE 6
 	SimJobStage& World::getSimJobStage()
 	{
 		return *rbx_static_cast<SimJobStage*>(jointStage->findStage(IStage::SIMJOB_STAGE));
 	}
 
-	// 005e93e0: IStage::findStage walk for SLEEP_STAGE 5
+	// IStage::findStage walk for SLEEP_STAGE 5
 	SleepStage* World::getSleepStage()
 	{
 		return rbx_static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE));
@@ -432,19 +429,19 @@ void World::insertContact(Contact* c)
 		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveCanSleepChanged(p);
 	}
 
-	// 005e94a0: findStage(CLUMP_STAGE 2) walk, then ClumpStage::onPrimitiveAddedAnchor 0064cc40
+	// findStage(CLUMP_STAGE 2) walk, then ClumpStage::onPrimitiveAddedAnchor 0064cc40
 	void World::onPrimitiveAddedAnchor(Primitive* p)
 	{
 		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveAddedAnchor(p);
 	}
 
-	// 005e94e0: findStage(CLUMP_STAGE 2) walk, then ClumpStage 0064ccf0 (anchor removal)
+	// findStage(CLUMP_STAGE 2) walk, then ClumpStage 0064ccf0 (anchor removal)
 	void World::onPrimitiveRemovingAnchor(Primitive* p)
 	{
 		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->onPrimitiveRemovedAnchor(p);
 	}
 
-	// 005e9520: findStage(CLUMP_STAGE 2) walk, then tail call of ClumpStage 0064cad0 (no argument: process)
+	// findStage(CLUMP_STAGE 2) walk, then tail call of ClumpStage 0064cad0 (no argument: process)
 	void World::update()
 	{
 		rbx_static_cast<ClumpStage*>(jointStage->findStage(IStage::CLUMP_STAGE))->process();
@@ -461,7 +458,6 @@ void World::insertContact(Contact* c)
 	}
 
 	// Advances the physics simulation by the number of fixed steps covering the interval.
-	// 005e9fd0
 	float World::step(float desiredInterval, unsigned int unused, bool moveBodiesTest)
 	{
 		inStepCode = true;
@@ -538,7 +534,7 @@ void World::insertContact(Contact* c)
 	    : throttlePercentage(100.0f),
 	      contactManager(new ContactManager(this)),
 	      jointStage(new CleanStage(
-	          NULL, this)), // 005ea920: first 2008 stage is a CleanStage 0064a310 (new 0x10); it news the JointStage
+	          NULL, this)), // first 2008 stage is a CleanStage 0064a310 (new 0x10); it news the JointStage
 	      inStepCode(false),
 	      inJointNotification(false),
 	      worldStepId(0),

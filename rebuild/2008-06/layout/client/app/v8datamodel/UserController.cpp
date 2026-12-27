@@ -12,7 +12,7 @@
 
 namespace RBX
 {
-	char sControllerService[] = "ControllerService"; // 009510b4
+	char sControllerService[] = "ControllerService";
 
 #pragma warning(push)
 #pragma warning(disable : 4355) // warning C4355: 'this' : used in base member initializer list
@@ -59,14 +59,12 @@ namespace RBX
 		return controllerService ? controllerService->getHardwareDevice() : NULL;
 	}
 
-	// 005ca390
 	inline bool UserInputBase::altKeyDown() const
 	{
 		return keyDown(SDLK_RALT) || keyDown(SDLK_LALT);
 	}
 
 	// Returns the value of a control input from the primary keyboard bindings.
-	// 005ca500
 	float KeyboardPrimaryController::getValue(Controller::InputType inputType) const
 	{
 		if (!getHardwareDevice())
@@ -125,7 +123,6 @@ namespace RBX
 	}
 
 	// Returns the value of a control input from the secondary keyboard bindings.
-	// 005ca760
 	float KeyboardSecondaryController::getValue(Controller::InputType inputType) const
 	{
 		if (!getHardwareDevice())
@@ -304,7 +301,6 @@ namespace RBX
 	}
 
 	// Updates the flee AI so it steers directly away from its target.
-	// 005cb0e0
 	void AIFleeController::updateBuffer(float time)
 	{
 		updateTarget(Controller::AI_FLEE_CONTROLLER, time);
@@ -334,7 +330,7 @@ namespace RBX
 	{
 	}
 
-	// 005caba0: PlayerController::getHardwareDevice, called by onEvent 005cb530;
+	// PlayerController::getHardwareDevice, called by onEvent 005cb530;
 	// controllerService weak_ptr (+0x20/+0x24) expired test, lock 005cab00, ControllerService +0x130. Openrbx 2007 shape.
 	const UserInputBase* PlayerController::getHardwareDevice() const
 	{
@@ -342,7 +338,7 @@ namespace RBX
 	}
 
 	// Turns keyboard state into character walking, jumping and camera panning.
-	void PlayerController::onEvent(const RunService*, Heartbeat event) // 005cb530
+	void PlayerController::onEvent(const RunService*, Heartbeat event)
 	{
 		const UserInputBase* hardware = getHardwareDevice();
 		Humanoid* humanoid = 0;
@@ -401,5 +397,5 @@ namespace RBX
 	}
 }
 
-// 00638d40: boost machinery instantiated for the functor whose typeid the binary names here
+// boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<void> (signal path: caller 00639b00) over the byte-identical [('ctor', 'functionN', 'fb')]

@@ -403,7 +403,6 @@ namespace RBX
 		}
 	}
 
-	// 00575820
 	bool DataModel::isRunState() const
 	{
 		return runService->getRunState() == RS_RUNNING;
@@ -745,24 +744,24 @@ namespace RBX
 
 	static Reflection::BoundFuncDesc<DataModel,
 	    boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(ContentId), 1>
-	    func_get(&DataModel::get, "get", "url", Reflection::FunctionDescriptor::AnyCaller); // 007f3470
+	    func_get(&DataModel::get, "get", "url", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<DataModel,
 	    boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(ContentId), 1>
-	    func_GetObjects(&DataModel::get, "GetObjects", "url", Reflection::FunctionDescriptor::AnyCaller); // 007f34a0
+	    func_GetObjects(&DataModel::get, "GetObjects", "url", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<DataModel, void(ContentId), 1> func_Load(
-	    &DataModel::loadContent, "Load", "url", Reflection::FunctionDescriptor::AnyCaller); // 007f34d0
+	    &DataModel::loadContent, "Load", "url", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<DataModel, void(ContentId), 1> func_Save(
-	    &DataModel::save, "Save", "url", static_cast<Reflection::FunctionDescriptor::Security>(4)); // 007f3500
+	    &DataModel::save, "Save", "url", static_cast<Reflection::FunctionDescriptor::Security>(4));
 	static Reflection::BoundFuncDesc<DataModel, std::string(std::string, bool), 2> func_HttpGet(&DataModel::httpGet,
-	    "HttpGet", "url", "synchronous", false, static_cast<Reflection::FunctionDescriptor::Security>(4)); // 007f3530
+	    "HttpGet", "url", "synchronous", false, static_cast<Reflection::FunctionDescriptor::Security>(4));
 	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_ClearContent(
-	    &DataModel::clearContents, "ClearContent", Reflection::FunctionDescriptor::AnyCaller); // 007f35b0
+	    &DataModel::clearContents, "ClearContent", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<DataModel, void(std::string), 1> func_SetMessage(
-	    &DataModel::setUiMessage, "SetMessage", "message", Reflection::FunctionDescriptor::AnyCaller); // 007f3610
+	    &DataModel::setUiMessage, "SetMessage", "message", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_ClearMessage(
-	    &DataModel::clearUiMessage, "ClearMessage", Reflection::FunctionDescriptor::AnyCaller); // 007f3640
+	    &DataModel::clearUiMessage, "ClearMessage", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_SetMessageBrickCount(&DataModel::setUiMessageBrickCount,
-	    "SetMessageBrickCount", Reflection::FunctionDescriptor::AnyCaller); // 007f3670
+	    "SetMessageBrickCount", Reflection::FunctionDescriptor::AnyCaller);
 }
 
 boost::shared_ptr<RBX::DataModel> getActiveDataModel()
@@ -772,7 +771,7 @@ boost::shared_ptr<RBX::DataModel> getActiveDataModel()
 
 namespace RBX
 {
-	// 007f3570: dynamic initializer of the "HttpPost" descriptor (object 00975158; atexit 007fd4f0). INFERRED: the security value 4
+	// dynamic initializer of the "HttpPost" descriptor (object 00975158; atexit 007fd4f0). INFERRED: the security value 4
 	static Reflection::BoundFuncDesc<DataModel, std::string(std::string, std::string, bool), 3> f_httpPost(
 	    &DataModel::httpPost, "HttpPost", "url", "data", "synchronous", false,
 	    (Reflection::FunctionDescriptor::Security)4);
@@ -782,8 +781,6 @@ namespace RBX
 		double idle = 1.0 - (1.0 / framePeriod) * (uiTime + renderTime + physicsTime);
 		return std::max(0.0, idle) * 100.0;
 	}
-
-// 0057b040
 
 	void __thiscall DataModel::onDescendentAdded(Instance* instance)
 	{
@@ -821,7 +818,6 @@ namespace RBX
 	double getRealTime();
 
 	// Routes a UI event to the GUI, then to hooks and other handlers until one of them uses it.
-	// 00575ba0
 	void DataModel::processEvent(const UIEvent& event)
 	{
 		double started = getRealTime();
@@ -861,7 +857,6 @@ namespace RBX
 	}
 
 	// Handles keyboard shortcuts, including number keys that pick backpack items.
-	// 00575890
 	GuiResponse DataModel::processAccelerators(const GuiEvent& event)
 	{
 		Verb* verb = NULL;
@@ -1087,7 +1082,6 @@ namespace RBX
 	namespace Network
 	{
 		// Returns a game mode code from whether a server, client and local player are present.
-		// 00574fe0
 		int Players::getGameMode(const Instance* context)
 		{
 			bool client = Players::clientIsPresent(context, true);

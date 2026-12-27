@@ -7,10 +7,9 @@
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/DataModel.h"
 
-void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap); // 00591d30
+void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap);
 
 // Maps every referenced instance in the XML subtree to an empty handle.
-// 00592780.
 void buildIsolationMap(XmlElement* element, std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap)
 {
 	XmlAttribute* referent = element->findAttribute(name_referent);
@@ -38,7 +37,6 @@ void SerializerV2::isolateHandles(XmlElement* root)
 }
 
 // Reads the XML children into the data model and resolves references.
-// 00593500
 void SerializerV2::load(XmlElement* root, RBX::DataModel* dataModel)
 {
 	ArchiveBinder binder;
@@ -47,7 +45,6 @@ void SerializerV2::load(XmlElement* root, RBX::DataModel* dataModel)
 }
 
 // Creates instances from a supported roblox XML document and resolves their references.
-// 00593250
 void SerializerV2::loadInstances(XmlElement* root, std::vector<boost::shared_ptr<RBX::Instance> >& instances)
 {
 	if (root->getTag() == tag_roblox)
@@ -85,7 +82,6 @@ void SerializerV2::loadInstances(XmlElement* root, std::vector<boost::shared_ptr
 }
 
 // Loads a place from a stream, detecting binary or XML format from the header.
-// 00593730
 void SerializerV2::load(std::istream& stream, RBX::DataModel* dataModel)
 {
 	char header[5];
@@ -155,7 +151,6 @@ void SerializerV2::load(std::istream& stream, RBX::DataModel* dataModel)
 void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap);
 
 // Replaces instance handles throughout the XML subtree using the map.
-// 00591d30
 void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap)
 {
 	element->replaceHandles(isolationMap);
@@ -232,7 +227,7 @@ bool ArchiveBinder::processIDREF(
 
 // Startup descriptor initialization body at 004448f0.
 
-// 004448f0: the first call 00444550 is Described<RBX::Metadata::Reflection, ..., sReflection>::classDescriptor() (registry
+// the first call 00444550 is Described<RBX::Metadata::Reflection, ..., sReflection>::classDescriptor() (registry
 // name; it passes Instance::classDescriptor 0040ad80 as the base), not Instance::classDescriptor itself.
 void nativeInitializeTypes()
 {

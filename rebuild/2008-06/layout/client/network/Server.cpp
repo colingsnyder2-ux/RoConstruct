@@ -30,7 +30,6 @@ namespace RBX
 		}
 
 		// Starts listening for clients on the given port.
-		// 004a1d80
 		void Server::start(int port, int threadSleepTime)
 		{
 			SocketDescriptor d(port, "");
@@ -49,7 +48,6 @@ namespace RBX
 		}
 
 		// Records a script's id or embedded source.
-		// 004a31d0
 		void Server::registerScript(boost::shared_ptr<Instance> instance)
 		{
 			if (Script* script = dynamic_cast<Script*>(instance.get()))
@@ -62,7 +60,6 @@ namespace RBX
 		}
 
 		// Shuts down or sets up the server as it leaves or joins a provider.
-		// 004a4100
 		void Server::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
 			if (oldProvider)
@@ -92,20 +89,17 @@ namespace RBX
 			}
 		}
 
-		// 004a1ed0
 		Server::ClientProxy::ClientProxy(SystemAddress systemAddress, Server* server)
 			: Replicator(systemAddress, server->peerInterface()),
 			  server(server)
 		{
 		}
 
-		// 004a18c0
 		Server::ClientProxy::~ClientProxy()
 		{
 		}
 
 		// Creates a client proxy and replicator when a new connection arrives.
-		// 004a4dc0
 		PluginReceiveResult Server::OnReceive(RakPeerInterface* peer, Packet* packet)
 		{
 			PluginReceiveResult result = PluginInterface::OnReceive(peer, packet);
@@ -212,7 +206,7 @@ bool isReplicator(boost::shared_ptr<RBX::Instance> instance)
 
 typedef int (RBX::Network::Server::*ServerIntGetter)() const;
 
-// 007f1cf0: the dynamic initializer of the "Port" descriptor (object 00970f78): PropDescriptor<Server, int>
+// the dynamic initializer of the "Port" descriptor (object 00970f78): PropDescriptor<Server, int>
 // constructor 004a3f80 with "Port" 00823c0c, category "Data" 00822490, the getter 004a1560 (Server::getPort, member
 // pointer adjustor 0), no setter and flags 5; atexit of its destructor 007fbbb0.
 static RBX::Reflection::PropDescriptor<RBX::Network::Server, int> prop_Port(
@@ -222,7 +216,6 @@ namespace RBX
 {
 	namespace Network
 	{
-		// 004a1880
 		XmlElement* Server::write()
 		{
 			return NULL;
@@ -237,7 +230,6 @@ namespace RBX
 		}
 
 		// Counts the connected client replicators.
-		// 004a2250
 		int Server::getClientCount()
 		{
 			if (children)
@@ -245,7 +237,6 @@ namespace RBX
 			return 0;
 		}
 
-		// 004a40d0
 		bool __cdecl Server::serverIsPresent(const Instance* context, bool)
 		{
 			const ServiceProvider* sp = ServiceProvider::findServiceProvider(context);
@@ -279,7 +270,7 @@ namespace RBX
 			sendPhysicsEnabled = true;
 		}
 
-		bool Server::askAddChild(const Instance* instance) const // 004a3640
+		bool Server::askAddChild(const Instance* instance) const
 		{
 			return dynamic_cast<const ClientProxy*>(instance) != NULL;
 		}

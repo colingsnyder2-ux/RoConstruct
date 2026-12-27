@@ -76,8 +76,6 @@ namespace RBX
 		}
 	}
 
-// 00974d74
-
 	// Switches to a new texture id and reloads all state images and the cached size.
 	bool GuiDrawImage::setImage(Adorn* adorn, const TextureId& textureId)
 	{

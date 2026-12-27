@@ -19,7 +19,6 @@ namespace RBX
 		}
 	}
 
-	// 00577690
 	const Region2& Region2::getInfinite()
 	{
 		static Region2 instance;

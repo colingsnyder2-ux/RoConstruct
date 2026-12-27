@@ -6,7 +6,7 @@
 namespace RBX
 {
 	// 005ceea0 (registry func_005ceea0; caller HealthHud::render2d 006568e8). Statement shape from the 2007
-	// y switch's `case CENTER: return point;` is the dead `sub edx, 3` compare before the shared ret (005ceee5).
+	// y switch's `case CENTER: return point;` is the dead `sub edx, 3` compare before the shared ret.
 	G3D::Vector2 Rect::positionPoint(Location xLocation, Location yLocation) const
 	{
 		G3D::Vector2 point = center();
@@ -37,7 +37,6 @@ namespace RBX
 	}
 
 	// Converts a point offset into a position measured from the chosen edges or centre of the rect.
-	// 005cef00
 	G3D::Vector2 Rect::positionPoint(const G3D::Vector2& point, Location xLocation, Location yLocation) const
 	{
 		G3D::Vector2 answer;
@@ -66,7 +65,6 @@ namespace RBX
 	}
 
 	// Returns the child rect repositioned inside this rect at the chosen horizontal and vertical spots.
-	// 005cef60
 	Rect Rect::positionChild(const RBX::Rect& child, Location xLocation, Location yLocation) const
 	{
 		G3D::Vector2 newLow;

@@ -35,7 +35,7 @@ class ProfilingItem : public RBX::DescribedNonCreatable<ProfilingItem, RBX::Stat
 	const RBX::Profiling::Profiler& profiler; // +0x158
 
 public:
-	ProfilingItem(const RBX::Profiling::Profiler& profiler) // 005c9f70
+	ProfilingItem(const RBX::Profiling::Profiler& profiler)
 	    : profiler(profiler)
 	{
 	}
@@ -52,7 +52,7 @@ public:
 	}
 
 protected:
-	virtual void update(); // 005c9fe0
+	virtual void update();
 };
 
 const char sProfilingItem[] = "ProfilingItem"; // 00839bc8 (doDeclare 005c9b20, classDescriptor 005c95e0)
@@ -215,20 +215,16 @@ namespace RBX
 
 	namespace Stats
 	{
-		template Item* Item::createBoundChildItem<unsigned int>(const char*, const unsigned int&); // 005bca50
+		template Item* Item::createBoundChildItem<unsigned int>(const char*, const unsigned int&);
 	}
 }
 
 #pragma float_control(precise, on, push)
 
-// 0045eef0
-
 template RBX::Stats::TypedStatsItem<size_t>::TypedStatsItem(boost::function0<size_t>);
 template boost::shared_ptr<RBX::Stats::TypedStatsItem<float> > RBX::Creatable<RBX::Instance>::create<
     RBX::Stats::TypedStatsItem<float>, boost::function0<float, std::allocator<boost::function_base> > >(
     boost::function0<float, std::allocator<boost::function_base> >);
-
-// 005a4cb0
 
 template boost::shared_ptr<RBX::Stats::TypedStatsItem<double> > RBX::Creatable<RBX::Instance>::create<
     RBX::Stats::TypedStatsItem<double>, boost::function0<double, std::allocator<boost::function_base> > >(

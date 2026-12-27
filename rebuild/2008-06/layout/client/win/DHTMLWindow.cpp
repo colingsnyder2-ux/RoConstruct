@@ -8,7 +8,7 @@
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h" // CLuaHtmlView (CHtmlView base, CLuaFunction pointer +0xfc)
 #include "v8datamodel/Workspace.h"
 
-char sDHTMLWindowService[] = "HtmlService"; // 0092c1f8
+char sDHTMLWindowService[] = "HtmlService";
 
 static std::map<DWORD, Marshaller*> marshallers; // 0096cec4 (initializer 007eef40, atexit 007fa640)
 static boost::recursive_mutex marshallersLock;   // 0096cee4 (initializer 007eef70, atexit 007fa610)
@@ -83,7 +83,7 @@ void Marshaller::OnFinalMessage(HWND)
 	delete this;
 }
 
-// 004495a0: register the application window class and create its MFC frame.
+// register the application window class and create its MFC frame.
 void nativeInitializeCom()
 {
 	WNDCLASS windowClass;
@@ -103,9 +103,9 @@ void nativeInitializeCom()
 	    windowClass.lpszClassName, "ROBLOX", WS_OVERLAPPEDWINDOW, CFrameWnd::rectDefault, NULL, NULL, 0, NULL);
 }
 
-char sDHTMLWindow[] = "HtmlWindow"; // 0092c204
+char sDHTMLWindow[] = "HtmlWindow";
 
-bool DHTMLWindow::showAllowed; // 0096cc49
+bool DHTMLWindow::showAllowed;
 Marshaller* htmlMarshaller;    // 0096cc4c (stored by initializeHtmlMarshaller 0041bc40)
 
 void DHTMLWindow::close()
@@ -220,24 +220,24 @@ void DHTMLWindow::doWithView(boost::function1<void, CLuaHtmlView*> function)
 using namespace RBX;
 
 static Reflection::BoundFuncDesc<DHTMLWindow, void(std::string), 1> func_Navigate(&DHTMLWindow::navigate, "Navigate",
-    "url", "about:blank", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096cc50
+    "url", "about:blank", Reflection::FunctionDescriptor::NeedTrustedCaller);
 static Reflection::BoundFuncDesc<DHTMLWindow, void(std::string), 1> func_SetBody(
-    &DHTMLWindow::setBody, "SetBody", "html", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096cc98
+    &DHTMLWindow::setBody, "SetBody", "html", Reflection::FunctionDescriptor::NeedTrustedCaller);
 static Reflection::BoundFuncDesc<DHTMLWindow, void(Lua::FunctionRef), 1> func_SetCallback(&DHTMLWindow::setCallback,
-    "SetCallback", "function", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096cce0
+    "SetCallback", "function", Reflection::FunctionDescriptor::NeedTrustedCaller);
 static Reflection::BoundFuncDesc<DHTMLWindow, void(int, int), 2> func_Resize(
-    &DHTMLWindow::resize, "Resize", "x", "y", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096cd28
+    &DHTMLWindow::resize, "Resize", "x", "y", Reflection::FunctionDescriptor::NeedTrustedCaller);
 static Reflection::BoundFuncDesc<DHTMLWindow, void(), 0> func_Show(
-    &DHTMLWindow::show, "Show", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096cd78
+    &DHTMLWindow::show, "Show", Reflection::FunctionDescriptor::NeedTrustedCaller);
 static Reflection::BoundFuncDesc<DHTMLWindow, void(), 0> func_Close(
-    &DHTMLWindow::close, "Close", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096cdb8
+    &DHTMLWindow::close, "Close", Reflection::FunctionDescriptor::NeedTrustedCaller);
 static Reflection::BoundFuncDesc<DHTMLWindow, void(boost::shared_ptr<Instance>, std::string, std::string), 3> func_Bind(
     &DHTMLWindow::bind, "Bind", "object", "property", "htmlElementId",
-    Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096cdf8
+    Reflection::FunctionDescriptor::NeedTrustedCaller);
 static Reflection::BoundFuncDesc<DHTMLWindow, void(), 0> func_Unbind(
-    &DHTMLWindow::unbind, "Unbind", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0096ce50
+    &DHTMLWindow::unbind, "Unbind", Reflection::FunctionDescriptor::NeedTrustedCaller);
 static Reflection::SignalDesc<DHTMLWindow, void(std::string)> event_DocumentComplete(
-    "DocumentComplete", "url"); // 0096ce90
+    "DocumentComplete", "url");
 
 void nativeRegisterNames3()
 {

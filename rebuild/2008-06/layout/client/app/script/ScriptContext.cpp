@@ -18,7 +18,7 @@
 namespace RBX
 {
 	extern char sScriptContext[];
-	char sScriptContext[] = "ScriptContext"; // 0094c440
+	char sScriptContext[] = "ScriptContext";
 
 	XmlElement* ScriptContext::write()
 	{
@@ -213,7 +213,7 @@ namespace RBX
 {
 	Reflection::BoundProp<bool, true> ScriptContext::propScriptsDisabled("ScriptsDisabled", "State",
 	    &ScriptContext::scriptsDisabled, &ScriptContext::onChangedScriptEnabled,
-	    Reflection::PropertyDescriptor::UI); // 00976b7c
+	    Reflection::PropertyDescriptor::UI);
 }
 
 RBX::ScriptContext::ScriptContext()

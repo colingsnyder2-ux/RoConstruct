@@ -11,35 +11,34 @@
 
 namespace RBX
 {
-	bool Math::isDenormal(float f) // 005dd7b0
+	bool Math::isDenormal(float f)
 	{
 		return (LODWORD(f) & 0x7F800000) == 0 && (LODWORD(f) & 0x7FFFFF) != 0;
 	}
 
-	bool Math::isNanInfDenorm(float f) // 005dd7d0
+	bool Math::isNanInfDenorm(float f)
 	{
 		return f == std::numeric_limits<float>::infinity() || f == -std::numeric_limits<float>::infinity() ||
 		       f == std::numeric_limits<float>::quiet_NaN() || f == std::numeric_limits<float>::signaling_NaN();
 	}
 
-	bool Math::isNanInfDenormVector3(const G3D::Vector3& v) // 005dd860
+	bool Math::isNanInfDenormVector3(const G3D::Vector3& v)
 	{
 		return Math::isNanInfDenorm(v.x) || Math::isNanInfDenorm(v.y) || Math::isNanInfDenorm(v.z);
 	}
 
-	// 005dd820
 	static bool isInvalid(float f)
 	{
 		return Math::isNanInfDenorm(f) || Math::isDenormal(f);
 	}
 
-	bool Math::isInvalidVector3(const G3D::Vector3& v) // 005dd8b0
+	bool Math::isInvalidVector3(const G3D::Vector3& v)
 	{
 		return isInvalid(v.x) || isInvalid(v.y) || isInvalid(v.z);
 	}
 
 	// Zeroes any denormal components and reports whether it changed anything.
-	bool Math::fixDenorm(G3D::Vector3& v) // 005dd940
+	bool Math::fixDenorm(G3D::Vector3& v)
 	{
 		bool fixed = false;
 
@@ -68,7 +67,7 @@ namespace RBX
 	}
 
 	// True if the camera frame's rotation and position values are within sane limits.
-	bool Math::legalCameraCoord(const G3D::CoordinateFrame& c) // 005dd9b0
+	bool Math::legalCameraCoord(const G3D::CoordinateFrame& c)
 	{
 		int i = 0;
 		const float* transMatArr = (const float*)c.translation;
@@ -94,7 +93,7 @@ namespace RBX
 		return ssr;
 	}
 
-	float Math::rotationFromByte(unsigned char byteAngle) // 005dda30
+	float Math::rotationFromByte(unsigned char byteAngle)
 	{
 		float byteAngleFloat = byteAngle;
 		return byteAngleFloat * segSizeRadians() - pi();
@@ -102,7 +101,7 @@ namespace RBX
 
 	// Shifts an inertia tensor from the centre of mass to another point.
 	G3D::Matrix3 Math::getIWorldAtPoint(const G3D::Vector3& cofmPos, const G3D::Vector3& worldPos,
-	    const G3D::Matrix3& iWorldAtCofm, float mass) // 005dda70
+	    const G3D::Matrix3& iWorldAtCofm, float mass)
 	{
 		G3D::Vector3 delta = worldPos - cofmPos;
 		float deltaXSquared = delta.x * delta.x;
@@ -117,28 +116,28 @@ namespace RBX
 		                                 deltaYSquared + deltaXSquared);
 	}
 
-	G3D::Matrix3 Math::momentToObjectSpace(const G3D::Matrix3& iWorld, const G3D::Matrix3& bodyRotation) // 005ddb30
+	G3D::Matrix3 Math::momentToObjectSpace(const G3D::Matrix3& iWorld, const G3D::Matrix3& bodyRotation)
 	{
 		return bodyRotation.transpose() * iWorld * bodyRotation;
 	}
 
-	G3D::Matrix3 Math::momentToWorldSpace(const G3D::Matrix3& iBody, const G3D::Matrix3& bodyRotation) // 005ddb70
+	G3D::Matrix3 Math::momentToWorldSpace(const G3D::Matrix3& iBody, const G3D::Matrix3& bodyRotation)
 	{
 		return (bodyRotation * iBody) * bodyRotation.transpose();
 	}
 
-	G3D::Vector3 Math::toDiagonal(const G3D::Matrix3& m) // 005ddbb0
+	G3D::Vector3 Math::toDiagonal(const G3D::Matrix3& m)
 	{
 		return G3D::Vector3(m[0][0], m[1][1], m[2][2]);
 	}
 
-	G3D::Matrix3 Math::fromDiagonal(const G3D::Vector3& v) // 005ddbd0
+	G3D::Matrix3 Math::fromDiagonal(const G3D::Vector3& v)
 	{
 		return G3D::Matrix3(v.x, 0, 0, 0, v.y, 0, 0, 0, v.z);
 	}
 
 	// True if every matrix entry is 0, 1 or -1.
-	bool Math::isAxisAligned(const G3D::Matrix3& matrix) // 005ddc20
+	bool Math::isAxisAligned(const G3D::Matrix3& matrix)
 	{
 		for (int i = 0; i < 3; ++i)
 		{
@@ -153,14 +152,14 @@ namespace RBX
 		return true;
 	}
 
-	int Math::getOrientId(const G3D::Matrix3& matrix) // 005ddc90
+	int Math::getOrientId(const G3D::Matrix3& matrix)
 	{
 		NormalId ColumnNormId = Vector3ToNormalId(matrix.getColumn(0));
 		return Vector3ToNormalId(matrix.getColumn(1)) + 6 * ColumnNormId;
 	}
 
 	// Builds an axis-aligned rotation matrix from an orientation id.
-	void Math::idToMatrix3(int orientId, G3D::Matrix3& matrix) // 005ddce0
+	void Math::idToMatrix3(int orientId, G3D::Matrix3& matrix)
 	{
 		NormalId norm1 = intToNormalId(orientId / 6);
 		NormalId norm2 = intToNormalId(orientId % 6);
@@ -173,21 +172,21 @@ namespace RBX
 	}
 
 	// Turns a frame slightly about its vertical axis.
-	void Math::rotateAboutYLocal(G3D::CoordinateFrame& frame, float amount) // 005df0c0
+	void Math::rotateAboutYLocal(G3D::CoordinateFrame& frame, float amount)
 	{
 		G3D::Vector3 look = frame.lookVector();
 		G3D::Vector3 side(look.z, look.y, -look.x);
 		frame.lookAt(frame.translation + (look + amount * side));
 	}
 
-	void Math::rotateAboutYGlobal(G3D::CoordinateFrame& frame, float radians) // 005df140
+	void Math::rotateAboutYGlobal(G3D::CoordinateFrame& frame, float radians)
 	{
 		G3D::Matrix3 rotation = G3D::Matrix3::fromAxisAngle(G3D::Vector3::unitY(), radians);
 		frame.rotation = rotation * frame.rotation;
 	}
 
 	// Rotates a matrix about the Z axis.
-	G3D::Matrix3 Math::rotateAboutZ(const G3D::Matrix3& matrix, float radians) // 005dddc0
+	G3D::Matrix3 Math::rotateAboutZ(const G3D::Matrix3& matrix, float radians)
 	{
 		G3D::Matrix3 m(G3D::Matrix3::identity());
 		float sinR = sin(radians);
@@ -200,7 +199,7 @@ namespace RBX
 	}
 
 	// Snaps a rotation matrix to the closest set of world axes.
-	G3D::Matrix3 Math::snapToAxes(const G3D::Matrix3& align) // 005dde50
+	G3D::Matrix3 Math::snapToAxes(const G3D::Matrix3& align)
 	{
 		G3D::Matrix3 dots;
 		float best = 0.0f;
@@ -273,13 +272,13 @@ namespace RBX
 		return result;
 	}
 
-	G3D::Vector3 Math::iRoundVector3(const G3D::Vector3& point) // 005de090
+	G3D::Vector3 Math::iRoundVector3(const G3D::Vector3& point)
 	{
 		return G3D::Vector3(Math::iRound(point.x), Math::iRound(point.y), Math::iRound(point.z));
 	}
 
 	// Returns the angle of a 2D vector from the X axis, from 0 to two pi.
-	float Math::angleToE0(const G3D::Vector2& v) // 005de0f0
+	float Math::angleToE0(const G3D::Vector2& v)
 	{
 		G3D::Vector2 copy(v);
 		copy.unitize();
@@ -291,7 +290,7 @@ namespace RBX
 	}
 
 	// Returns the angle between two unit vectors, clamped against rounding.
-	float Math::angle(const G3D::Vector3& v0, const G3D::Vector3& v1) // 005de140
+	float Math::angle(const G3D::Vector3& v0, const G3D::Vector3& v1)
 	{
 		float f = v0.z * v1.z + v0.y * v1.y + v0.x * v1.x;
 		if (f >= 1)
@@ -303,7 +302,7 @@ namespace RBX
 
 	// 005de190 has no evidence name; elevationAngle is the util/Math.h float(const Vector3&) member whose body fits
 	// (asin of y, clamped to +-pi/2 with float constants 0081e374 / 0081e370; callers 005cc083 / 005cc8d9)
-	float Math::elevationAngle(const G3D::Vector3& v) // 005de190
+	float Math::elevationAngle(const G3D::Vector3& v)
 	{
 		if (v.y >= 1)
 			return piHalf();
@@ -313,7 +312,7 @@ namespace RBX
 	}
 
 	// Compares two vectors component by component within a tolerance.
-	bool Math::fuzzyEq(const G3D::Vector3& v0, const G3D::Vector3& v1, float epsilon) // 005de1d0
+	bool Math::fuzzyEq(const G3D::Vector3& v0, const G3D::Vector3& v1, float epsilon)
 	{
 		for (int i = 0; i < 3; i++)
 		{
@@ -325,7 +324,7 @@ namespace RBX
 	}
 
 	// Compares two matrices entry by entry within a tolerance.
-	bool Math::fuzzyEq(const G3D::Matrix3& m0, const G3D::Matrix3& m1, float epsilon) // 005de230
+	bool Math::fuzzyEq(const G3D::Matrix3& m0, const G3D::Matrix3& m1, float epsilon)
 	{
 		for (int i = 0; i < 3; i++)
 		{
@@ -341,7 +340,7 @@ namespace RBX
 
 	// Compares two coordinate frames with separate position and rotation tolerances.
 	bool Math::fuzzyEq(
-	    const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1, float epsT, float epsR) // 005de2a0
+	    const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1, float epsT, float epsR)
 	{
 		bool tRes = Math::fuzzyEq(c0.translation, c1.translation, epsT);
 		if (!tRes)
@@ -361,7 +360,7 @@ namespace RBX
 	}
 
 	// Returns the axis permutation and signs of one rotation that best match a target rotation.
-	G3D::Matrix3 Math::alignAxesClosest(const G3D::Matrix3& align, const G3D::Matrix3& target) // 005de2f0
+	G3D::Matrix3 Math::alignAxesClosest(const G3D::Matrix3& align, const G3D::Matrix3& target)
 	{
 		float dots[3][3];
 		int maxI = -1, maxJ = -1;
@@ -425,7 +424,7 @@ namespace RBX
 	}
 
 	// Returns which face of an object points closest to a world direction.
-	NormalId Math::getClosestObjectNormalId(const G3D::Vector3& worldV, const G3D::Matrix3& objectR) // 005de560
+	NormalId Math::getClosestObjectNormalId(const G3D::Vector3& worldV, const G3D::Matrix3& objectR)
 	{
 		G3D::Vector3 worldObjMul = worldV * objectR;
 		float absX = fabs(worldObjMul.x);
@@ -449,12 +448,12 @@ namespace RBX
 		return worldObjMul.z > 0 ? NORM_Z : NORM_Z_NEG;
 	}
 
-	G3D::Vector3 Math::vector3Abs(const G3D::Vector3& v) // 005de630
+	G3D::Vector3 Math::vector3Abs(const G3D::Vector3& v)
 	{
 		return G3D::Vector3(fabs(v.x), fabs(v.y), fabs(v.z));
 	}
 
-	float Math::getHeading(const G3D::Vector3& look) // 005de650
+	float Math::getHeading(const G3D::Vector3& look)
 	{
 		return atan2(-look.x, -look.z);
 	}
@@ -476,7 +475,7 @@ namespace RBX
 	}
 
 	// Extracts heading and elevation angles from a frame's look vector.
-	void Math::getHeadingElevation(const G3D::CoordinateFrame& c, float& heading, float& elevation) // 005de660
+	void Math::getHeadingElevation(const G3D::CoordinateFrame& c, float& heading, float& elevation)
 	{
 		G3D::Vector3 lookVector = c.getLookVector();
 
@@ -485,7 +484,7 @@ namespace RBX
 	}
 
 	// Aims a frame using heading and elevation angles.
-	void Math::setHeadingElevation(G3D::CoordinateFrame& c, float heading, float elevation) // 005de6c0
+	void Math::setHeadingElevation(G3D::CoordinateFrame& c, float heading, float elevation)
 	{
 		float Y = sin(elevation);
 		float unk = sqrtf(1 - Y * Y);
@@ -495,7 +494,7 @@ namespace RBX
 	}
 
 	// Rotates a matrix about Y by a number of quarter turns.
-	void Math::rotateMatrixAboutY90(G3D::Matrix3& matrix, int times) // 005de740
+	void Math::rotateMatrixAboutY90(G3D::Matrix3& matrix, int times)
 	{
 		static G3D::Matrix3 y90(0, 0, 1, 0, 1, 0, -1, 0, 0);
 
@@ -505,19 +504,19 @@ namespace RBX
 		}
 	}
 
-	const G3D::Matrix3& Math::matrixRotateY() // 005de800
+	const G3D::Matrix3& Math::matrixRotateY()
 	{
 		static G3D::Matrix3 rotateY(0, 0, 1, 0, 1, 0, -1, 0, 0);
 		return rotateY;
 	}
 
-	const G3D::Matrix3& Math::matrixTiltZ() // 005de890
+	const G3D::Matrix3& Math::matrixTiltZ()
 	{
 		static G3D::Matrix3 tiltZ(0, 1, 0, -1, 0, 0, 0, 0, 1);
 		return tiltZ;
 	}
 
-	const G3D::Matrix3& Math::matrixTiltNegativeZ() // 005de910
+	const G3D::Matrix3& Math::matrixTiltNegativeZ()
 	{
 		static G3D::Matrix3 tiltNegativeZ(0, -1, 0, 1, 0, 0, 0, 0, 1);
 		return tiltNegativeZ;
@@ -525,7 +524,7 @@ namespace RBX
 
 	// jump table 005dea48: quadrants 0 / 2 build the X tilts, 1 / 3 copy matrixTiltZ 005de890 / matrixTiltNegativeZ
 	// 005de910, default G3D::Matrix3::identity()
-	const G3D::Matrix3 Math::matrixTiltQuadrant(int quadrant) // 005de990
+	const G3D::Matrix3 Math::matrixTiltQuadrant(int quadrant)
 	{
 		switch (quadrant)
 		{
@@ -543,14 +542,14 @@ namespace RBX
 	}
 
 	// floor((heading + 9pi/4) * 4 / 2pi) % 4: constants 7.0685835f (0x40e231d6, 2 * pi() + pi() / 4) 0083db50, 4.0f 00826e6c, 1/2pi (double) 0083db48
-	int Math::toYAxisQuadrant(const G3D::CoordinateFrame& c) // 005dea60
+	int Math::toYAxisQuadrant(const G3D::CoordinateFrame& c)
 	{
 		float heading = getHeading(c.lookVector());
 		return (int)floor((heading + 2 * Math::pi() + Math::pi() / 4) * 4 / G3D::twoPi()) % 4;
 	}
 
 	// Returns the focus frame levelled so it keeps only its heading.
-	G3D::CoordinateFrame Math::getFocusSpace(const G3D::CoordinateFrame& focus) // 005dec60
+	G3D::CoordinateFrame Math::getFocusSpace(const G3D::CoordinateFrame& focus)
 	{
 		G3D::Vector3 look = focus.lookVector();
 		float heading = Math::getHeading(look);
@@ -562,7 +561,7 @@ namespace RBX
 	}
 
 	// Quantises an angle in radians to a single byte.
-	G3D::uint8 rotationToByteBase(float angle) // 005dece0
+	G3D::uint8 rotationToByteBase(float angle)
 	{
 		RBXASSERT(angle <= Math::pi());
 		RBXASSERT(angle >= -Math::pi());
@@ -583,34 +582,34 @@ namespace RBX
 		return byte;
 	}
 
-	G3D::uint8 Math::rotationToByte(float angle) // 005ded60
+	G3D::uint8 Math::rotationToByte(float angle)
 	{
 		return rotationToByteBase(Math::radWrap(angle));
 	}
 
-	G3D::Vector3 Math::toGrid(const G3D::Vector3& v, const G3D::Vector3& grid) // 005dee10
+	G3D::Vector3 Math::toGrid(const G3D::Vector3& v, const G3D::Vector3& grid)
 	{
 		G3D::Vector3 units = v / grid;
 		return grid * Math::iRoundVector3(units);
 	}
 
-	G3D::Vector3 Math::toGrid(const G3D::Vector3& v, float grid) // 005dee90
+	G3D::Vector3 Math::toGrid(const G3D::Vector3& v, float grid)
 	{
 		return Math::toGrid(v, G3D::Vector3(grid, grid, grid));
 	}
 
-	G3D::CoordinateFrame Math::snapToGrid(const G3D::CoordinateFrame& snap, float grid) // 005deed0
+	G3D::CoordinateFrame Math::snapToGrid(const G3D::CoordinateFrame& snap, float grid)
 	{
 		return G3D::CoordinateFrame(Math::snapToAxes(snap.rotation), Math::toGrid(snap.translation, grid));
 	}
 
-	G3D::CoordinateFrame Math::snapToGrid(const G3D::CoordinateFrame& snap, const G3D::Vector3& grid) // 005def40
+	G3D::CoordinateFrame Math::snapToGrid(const G3D::CoordinateFrame& snap, const G3D::Vector3& grid)
 	{
 		return G3D::CoordinateFrame(Math::snapToAxes(snap.rotation), Math::toGrid(snap.translation, grid));
 	}
 
 	// True if each axis of one matrix lines up with some axis of the other within a tolerance.
-	bool Math::fuzzyAxisAligned(const G3D::Matrix3& m0, const G3D::Matrix3& m1, float radTolerance) // 005defa0
+	bool Math::fuzzyAxisAligned(const G3D::Matrix3& m0, const G3D::Matrix3& m1, float radTolerance)
 	{
 		G3D::Vector3 vectors[3] = {G3D::Vector3(), G3D::Vector3(), G3D::Vector3()};
 
@@ -644,7 +643,7 @@ namespace RBX
 	}
 
 	// Re-orthonormalises a matrix only if it has drifted, returning whether it did.
-	bool Math::orthonormalizeIfNecessary(G3D::Matrix3& m) // 005df0a0
+	bool Math::orthonormalizeIfNecessary(G3D::Matrix3& m)
 	{
 		if (!Math::isOrthonormal(m))
 		{
@@ -656,7 +655,7 @@ namespace RBX
 	}
 
 	// Returns the vector's components sorted in ascending order.
-	G3D::Vector3 Math::sortVector3(const G3D::Vector3& v) // 005df1b0
+	G3D::Vector3 Math::sortVector3(const G3D::Vector3& v)
 	{
 		G3D::Vector3 result = v;
 
@@ -678,14 +677,14 @@ namespace RBX
 		return result;
 	}
 
-	float Math::maxAxisLength(const G3D::Vector3& v) // 005df220
+	float Math::maxAxisLength(const G3D::Vector3& v)
 	{
 		G3D::Vector3 vAbs = G3D::Vector3(fabs(v.x), fabs(v.y), fabs(v.z));
 		return std::max(vAbs.x, std::max(vAbs.y, vAbs.z));
 	}
 
 	// Intersects a ray with a plane, returning false and infinity when it misses.
-	bool Math::intersectRayPlane(const G3D::Ray& ray, const G3D::Plane& plane, G3D::Vector3& hit) // 005df380
+	bool Math::intersectRayPlane(const G3D::Ray& ray, const G3D::Plane& plane, G3D::Vector3& hit)
 	{
 		float dotProd = ray.direction.dot(plane.normal());
 		if (plane.halfSpaceContains(ray.origin))
@@ -751,7 +750,7 @@ namespace RBX
 		}
 	}
 
-	// 005cbec0: -pi [0083a318] / pi [0081e378] range test, then floor((rad + pi) * (1 / twoPi) [0083a314]) rounded by
+	// -pi [0083a318] / pi [0081e378] range test, then floor((rad + pi) * (1 / twoPi) [0083a314]) rounded by
 	float Math::radWrap(float rad)
 	{
 		if (rad >= -pi() && rad < pi())
@@ -786,17 +785,17 @@ namespace RBX
 	}
 
 	// Copies all four quaternion components.
-	Quaternion& Quaternion::operator=(const Quaternion& other) // 005dd550
+	Quaternion& Quaternion::operator=(const Quaternion& other)
 	{
-		this->w = other.w;
-		this->x = other.x;
-		this->y = other.y;
-		this->z = other.z;
+		w = other.w;
+		x = other.x;
+		y = other.y;
+		z = other.z;
 		return *this;
 	}
 
 	// Builds a quaternion from a rotation matrix.
-	Quaternion::Quaternion(const G3D::Matrix3& rot) // 005dd570
+	Quaternion::Quaternion(const G3D::Matrix3& rot)
 	{
 		float fTrace = rot[0][0] + rot[1][1] + rot[2][2];
 		float fRoot;
@@ -804,62 +803,62 @@ namespace RBX
 		if (fTrace > 0.0f)
 		{
 			fRoot = sqrt(fTrace + 1);
-			this->w = 0.5f * fRoot;
+			w = 0.5f * fRoot;
 			fRoot = 0.5f / fRoot;
-			this->x = (rot[2][1] - rot[1][2]) * fRoot;
-			this->y = (rot[0][2] - rot[2][0]) * fRoot;
-			this->z = (rot[1][0] - rot[0][1]) * fRoot;
+			x = (rot[2][1] - rot[1][2]) * fRoot;
+			y = (rot[0][2] - rot[2][0]) * fRoot;
+			z = (rot[1][0] - rot[0][1]) * fRoot;
 		}
 		else
 		{
 			if (rot[0][0] > rot[1][1] && rot[0][0] > rot[2][2])
 			{
 				fRoot = -sqrt(1.0f + rot[0][0] - rot[1][1] - rot[2][2]);
-				this->x = 0.5f * fRoot;
+				x = 0.5f * fRoot;
 				fRoot = 0.5f / fRoot;
-				this->y = (rot[1][0] + rot[0][1]) * fRoot;
-				this->z = (rot[2][0] + rot[0][2]) * fRoot;
-				this->w = (rot[2][1] - rot[1][2]) * fRoot;
+				y = (rot[1][0] + rot[0][1]) * fRoot;
+				z = (rot[2][0] + rot[0][2]) * fRoot;
+				w = (rot[2][1] - rot[1][2]) * fRoot;
 			}
 			else
 			{
 				if (rot[1][1] > rot[2][2])
 				{
 					fRoot = -sqrt(1.0f + rot[1][1] - rot[0][0] - rot[2][2]);
-					this->y = 0.5f * fRoot;
+					y = 0.5f * fRoot;
 					fRoot = 0.5f / fRoot;
-					this->x = (rot[1][0] + rot[0][1]) * fRoot;
-					this->z = (rot[2][1] + rot[1][2]) * fRoot;
-					this->w = (rot[0][2] - rot[2][0]) * fRoot;
+					x = (rot[1][0] + rot[0][1]) * fRoot;
+					z = (rot[2][1] + rot[1][2]) * fRoot;
+					w = (rot[0][2] - rot[2][0]) * fRoot;
 				}
 				else
 				{
 					fRoot = -sqrt(1.0f + rot[2][2] - rot[0][0] - rot[1][1]);
-					this->z = 0.5f * fRoot;
+					z = 0.5f * fRoot;
 					fRoot = 0.5f / fRoot;
-					this->x = (rot[2][0] + rot[0][2]) * fRoot;
-					this->y = (rot[2][1] + rot[1][2]) * fRoot;
-					this->w = (rot[1][0] - rot[0][1]) * fRoot;
+					x = (rot[2][0] + rot[0][2]) * fRoot;
+					y = (rot[2][1] + rot[1][2]) * fRoot;
+					w = (rot[1][0] - rot[0][1]) * fRoot;
 				}
 			}
 		}
 	}
 
 	// Writes the quaternion as a rotation matrix.
-	void Quaternion::toRotationMatrix(G3D::Matrix3& rot) const // 005dd6d0
+	void Quaternion::toRotationMatrix(G3D::Matrix3& rot) const
 	{
-		float fTx = 2.0f * this->x;
-		float fTy = 2.0f * this->y;
-		float fTz = 2.0f * this->z;
-		float fTxx = fTx * this->x;
-		float fTxy = fTy * this->x;
-		float fTxz = fTz * this->x;
-		float fTwx = fTx * this->w;
-		float fTwy = fTy * this->w;
-		float fTwz = fTz * this->w;
-		float fTyy = fTy * this->y;
-		float fTyz = fTz * this->y;
-		float fTzz = fTz * this->z;
+		float fTx = 2.0f * x;
+		float fTy = 2.0f * y;
+		float fTz = 2.0f * z;
+		float fTxx = fTx * x;
+		float fTxy = fTy * x;
+		float fTxz = fTz * x;
+		float fTwx = fTx * w;
+		float fTwy = fTy * w;
+		float fTwz = fTz * w;
+		float fTyy = fTy * y;
+		float fTyz = fTz * y;
+		float fTzz = fTz * z;
 
 		rot[0][0] = 1.0 - (fTyy + fTzz);
 		rot[0][1] = fTxy - fTwz;

@@ -189,7 +189,7 @@ namespace RBX { namespace Reflection {
 		{
 		}
 
-		// 0059d490 / 00565960: forwarded to the getset (+0x1c).
+		// forwarded to the getset (+0x1c).
 		virtual bool isReadOnly() const { return getset->isReadOnly(); }
 
 		virtual bool isWriteOnly() const { return getset->isWriteOnly(); }
@@ -372,7 +372,7 @@ namespace RBX { namespace Reflection {
 	static SurfacePropDescriptor<NORM_Z, float> desc_BackParamB("BackParamB", "Surface Inputs", &Surface::getParamB,
 	    &Surface::setParamB, Reflection::PropertyDescriptor::STANDARD);
 
-	// 005ec9f0: the if chain is required.
+	// the if chain is required.
 	bool Surfaces::isSurfaceDescriptor(const Reflection::PropertyDescriptor& descriptor)
 	{
 		if (&descriptor == &desc_TopType)
@@ -391,7 +391,6 @@ namespace RBX { namespace Reflection {
 	}
 
 	// Returns the surface type property descriptor for the given face.
-	// 005eca30
 	const Reflection::PropertyDescriptor& Surfaces::getSurfaceType(NormalId face) const
 	{
 		switch (face)
@@ -413,7 +412,6 @@ namespace RBX { namespace Reflection {
 	}
 
 	// Returns the surface input property descriptor for the given face.
-	// 005eca90
 	const Reflection::PropertyDescriptor& Surfaces::getSurfaceInput(NormalId face) const
 	{
 		switch (face)
@@ -435,7 +433,6 @@ namespace RBX { namespace Reflection {
 	}
 
 	// Returns the first surface parameter property descriptor for the given face.
-	// 005ecaf0
 	const Reflection::PropertyDescriptor& Surfaces::getParamA(NormalId face) const
 	{
 		switch (face)
@@ -457,7 +454,6 @@ namespace RBX { namespace Reflection {
 	}
 
 	// Returns the second surface parameter property descriptor for the given face.
-	// 005ecb50
 	const Reflection::PropertyDescriptor& Surfaces::getParamB(NormalId face) const
 	{
 		switch (face)
@@ -478,7 +474,6 @@ namespace RBX { namespace Reflection {
 		}
 	}
 
-	// 005ecbb0
 	Surfaces::Surfaces(PartInstance* partInstance)
 	    : Top(partInstance, NORM_Y),
 	      Bottom(partInstance, NORM_Y_NEG),
@@ -489,7 +484,7 @@ namespace RBX { namespace Reflection {
 	{
 	}
 
-	// 005ecc50: Bottom INLET (4), then Front / Back / Left / Right NO_SURFACE (Surface::getSurfaceType 005f1290)
+	// Bottom INLET (4), then Front / Back / Left / Right NO_SURFACE (Surface::getSurfaceType 005f1290)
 	const bool Surfaces::isStandardPart() const
 	{
 		return Bottom.getSurfaceType() == INLET && Front.getSurfaceType() == NO_SURFACE &&

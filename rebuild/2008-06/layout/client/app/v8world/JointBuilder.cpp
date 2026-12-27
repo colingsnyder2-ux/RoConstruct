@@ -10,7 +10,7 @@ namespace RBX
 	class JointBuilder
 	{
 	public:
-		static Joint* canJoin(Primitive* p0, Primitive* p1); // 0064d410
+		static Joint* canJoin(Primitive* p0, Primitive* p1);
 	};
 
 	// Compares the parts' facing surfaces and returns a suitable new joint, or null.

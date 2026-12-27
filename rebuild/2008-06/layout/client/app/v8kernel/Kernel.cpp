@@ -334,25 +334,21 @@ namespace RBX
 	}
 #endif
 
-	// 005faa20
 	int Kernel::numBodies() const
 	{
 		return kernelData->bodies.size();
 	}
 
-	// 005faa40
 	int Kernel::numPoints() const
 	{
 		return kernelData->points.size();
 	}
 
-	// 005fa620
 	int Kernel::numConnectors() const
 	{
 		return kernelData->connectors.size();
 	}
 
-	// 005faa30
 	int Kernel::numLeafBodies() const
 	{
 		return kernelData->leafBodies.size();
@@ -368,8 +364,6 @@ namespace RBX
 	inline KernelData::~KernelData() {}
 
 	int Kernel::numKernels;
-
-	// 005fb650
 
 	Kernel::~Kernel()
 	{
@@ -388,7 +382,6 @@ namespace RBX
 
 namespace RBX
 {
-	// 005989d0
 	void recoveredFrameMultiply(
 	    const G3D::CoordinateFrame& A, const G3D::CoordinateFrame& B, G3D::CoordinateFrame& out);
 #if defined(LINK_MATRIX3_GRANTS_MUL_ACCESS)
@@ -406,8 +399,6 @@ namespace RBX
 
 using namespace RBX;
 
-// 00613d60
-
 #pragma float_control(pop)
 
 // INFERRED: cache member and function names.
@@ -424,7 +415,6 @@ namespace PlayerNativeMaterial
 			Cache();
 		};
 
-		// 004f1990
 		Cache::Cache() {}
 
 		Cache* cache;

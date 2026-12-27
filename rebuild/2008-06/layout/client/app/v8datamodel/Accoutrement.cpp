@@ -116,7 +116,7 @@ namespace RBX
 		}
 	}
 
-	// 005b2510: walk one state per pass toward desiredState (backendAccoutrementState +0x154), the inlined
+	// walk one state per pass toward desiredState (backendAccoutrementState +0x154), the inlined
 	// setBackendAccoutrementState raising prop_BackendAccoutrementState (00976ccc) through 0040db00. serviceProvider is
 	void Accoutrement::setDesiredState(AccoutrementState desiredState, const ServiceProvider* serviceProvider)
 	{
@@ -231,7 +231,7 @@ namespace RBX
 	}
 
 	// Lets a character with a torso and no accoutrement pick this one up when it touches the handle.
-	// 005b1620: handleTouched.
+	// handleTouched.
 	void Accoutrement::onEvent_HandleTouched(boost::shared_ptr<Instance> other)
 	{
 		if (backendAccoutrementState == IN_WORKSPACE)
@@ -304,7 +304,7 @@ namespace RBX
 		Instance::readProperty(propertyElement, binder);
 	}
 
-	// @005b08a0: findFirstChildByName 00557950 ("Handle" 00834a28), dynamic_cast Instance -> PartInstance
+	// findFirstChildByName 00557950 ("Handle" 00834a28), dynamic_cast Instance -> PartInstance
 	const PartInstance* Accoutrement::getHandleConst() const
 	{
 		return dynamic_cast<PartInstance*>(findFirstChildByName("Handle"));
@@ -317,7 +317,7 @@ namespace RBX
 		return handle ? handle->getCoordinateFrame() : G3D::CoordinateFrame();
 	}
 
-	// @005b2670: CoordinateFrame != 004765e0, find<Workspace> 00491e50, raiseDrawChanged (Notifier raise 00576940
+	// CoordinateFrame != 004765e0, find<Workspace> 00491e50, raiseDrawChanged (Notifier raise 00576940
 	// at Workspace +0x344), raisePropertyChanged 0040db00 (prop_AttachmentPoint 00976d20), weld (+0x134) setC1 005e44c0
 	void Accoutrement::setAttachmentPoint(const G3D::CoordinateFrame& value)
 	{
@@ -333,7 +333,6 @@ namespace RBX
 	}
 
 	// Rebuilds the attachment point's rotation so that it faces along the given direction.
-	// @005b2750
 	void Accoutrement::setAttachmentForward(const G3D::Vector3& v)
 	{
 		G3D::CoordinateFrame c = attachmentPoint;
@@ -392,7 +391,7 @@ namespace RBX
 		setAttachmentPoint(c);
 	}
 
-	// @005b1480: writeUnlocked 00976cad; new(0x28) XmlElement(tag_External 00975358, InstanceHandle(this) 00594e00)
+	// writeUnlocked 00976cad; new(0x28) XmlElement(tag_External 00975358, InstanceHandle(this) 00594e00)
 	// 00417510; Instance::write 00558c50
 	XmlElement* Accoutrement::write()
 	{
@@ -425,14 +424,14 @@ namespace RBX
 		return computeDesiredState(getParent());
 	}
 
-	// @005b10a0: getHandleConst, Workspace::contextInWorkspace 005a33d0, Humanoid::modelIsCharacter 005d9a20,
+	// getHandleConst, Workspace::contextInWorkspace 005a33d0, Humanoid::modelIsCharacter 005d9a20,
 	// Humanoid::getTorso 005d8b10, findServiceProvider 004898d0, setDesiredState 005b2510
 	void Accoutrement::updateDesiredState()
 	{
 		setDesiredState(computeDesiredState(), ServiceProvider::findServiceProvider(this));
 	}
 
-	// @005b25f0: findServiceProvider(oldParent / newParent), backendProcessing 00495eb0, Instance::onAncestorChanged 0055acc0
+	// findServiceProvider(oldParent / newParent), backendProcessing 00495eb0, Instance::onAncestorChanged 0055acc0
 	void Accoutrement::onAncestorChanged(const AncestorChanged& event)
 	{
 		const ServiceProvider* oldProvider = ServiceProvider::findServiceProvider(event.oldParent);
@@ -452,8 +451,6 @@ namespace RBX
 	// INFERRED: askSetParent is defined inline in Accoutrement.h (ICF-folded with askAddChild at 00565ff0). Taking its address forces the out-of-line copy: mov al,1 / ret 4.
 	bool (Accoutrement::* const accoutrementAskSetParentAnchor)(
 	    const Instance*) const = (bool (Accoutrement::*)(const Instance*) const)0;
-
-// 005b1e50
 
 	// Watches the wearing character for children being added or removed.
 	// INFERRED: noinline; setDesiredState calls 005b1e50 out of line.
@@ -481,8 +478,6 @@ boost::shared_ptr<RBX::DataModel> getActiveDocDataModel()
 	return activeDocDataModel;
 }
 
-// 00432790
-
 namespace RBX
 {
 	void Hat::dropAll(ModelInstance* character)
@@ -490,5 +485,5 @@ namespace RBX
 		Accoutrement::dropAllOthers(character, 0);
 	}
 
-	bool Accoutrement::writeUnlocked; // 00976cad
+	bool Accoutrement::writeUnlocked;
 }

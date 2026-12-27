@@ -188,7 +188,7 @@ namespace RBX
 			buildFace<NORM_Z_NEG>(DeformFrontBack(bevel, shoulderInset), G3D::Vector2int16(1, 1), purpose);
 		}
 
-		static const float bevel = 0.065f; // 008270f8
+		static const float bevel = 0.065f;
 
 		// Builds all torso faces.
 		TorsoMesh::TorsoMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes)

@@ -39,7 +39,6 @@ namespace RBX
 	}
 
 	// Zooms the follow camera in or out within the distance limit, returning false if nothing changes.
-	// 00641390
 	bool ICharacterSubject::zoom(const float in, G3D::CoordinateFrame& cameraGoal, G3D::CoordinateFrame& cameraFocus)
 	{
 		G3D::CoordinateFrame goal =

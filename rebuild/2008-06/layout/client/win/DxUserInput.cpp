@@ -15,7 +15,6 @@ SDLKey dikToSDLKey(int key);
 int sdlKeyToVirtualKey(SDLKey key);
 
 // Initialises the critical section, raising an out-of-memory error if that fails.
-// 004328c0
 DxCriticalSection::DxCriticalSection()
 {
 	__try
@@ -29,16 +28,16 @@ DxCriticalSection::DxCriticalSection()
 }
 
 // Mouse wrapping helpers; INFERRED names, from applyMouseDelta's wrap-mode dispatch.
-__declspec(noinline) G3D::Vector2 mouseDataToDelta(const DxDeviceObjectData& data);                 // 00469340
-__declspec(noinline) G3D::Vector2 extendFromZero(const G3D::Vector2& in, int n);                    // 004672e0
+__declspec(noinline) G3D::Vector2 mouseDataToDelta(const DxDeviceObjectData& data);
+__declspec(noinline) G3D::Vector2 extendFromZero(const G3D::Vector2& in, int n);
 __declspec(noinline) void wrapMouseBorder(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size,
-    int margin, float recentre);                                                     // 0046a010
-__declspec(noinline) void wrapMouseDragging(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size); // 0046a100
-__declspec(noinline) void wrapMouseFullScreen(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size); // 0046a130
-__declspec(noinline) void wrapMouseWindowed(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size); // 0046a1b0
-__declspec(noinline) void wrapMouseFree(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);   // 004692f0
-__declspec(noinline) void wrapMouseCenter(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last); // 00469320
-__declspec(noinline) bool isToolboxVisible();                                                                   // 00467d50
+    int margin, float recentre);
+__declspec(noinline) void wrapMouseDragging(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size);
+__declspec(noinline) void wrapMouseFullScreen(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size);
+__declspec(noinline) void wrapMouseWindowed(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size);
+__declspec(noinline) void wrapMouseFree(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);
+__declspec(noinline) void wrapMouseCenter(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);
+__declspec(noinline) bool isToolboxVisible();
 
 namespace RBX
 {
@@ -49,13 +48,13 @@ namespace RBX
 			AtlThrow(hr);
 	}
 
-	// 00467530: remember the key while it is down, clear it on release (neg/sbb/and = down ? key : 0)
+	// remember the key while it is down, clear it on release (neg/sbb/and = down ? key : 0)
 	void DxUserInput::setKeyState(SDLKey key, bool down)
 	{
 		heldKey = down ? key : (SDLKey)0;
 	}
 
-	// 00467550: the mouse device (GUID_SysMouse, c_dfDIMouse2) with a 0x800-entry buffer (DIPROP_BUFFERSIZE = guid 1)
+	// the mouse device (GUID_SysMouse, c_dfDIMouse2) with a 0x800-entry buffer (DIPROP_BUFFERSIZE = guid 1)
 	void DxUserInput::createMouse()
 	{
 		check(directInput->CreateDevice(GUID_SysMouse, &mouse, NULL));
@@ -64,7 +63,7 @@ namespace RBX
 		check(mouse->SetProperty((const GUID*)1, &prop));
 	}
 
-	// 004675e0: the keyboard device (GUID_SysKeyboard, c_dfDIKeyboard) with the same buffer size
+	// the keyboard device (GUID_SysKeyboard, c_dfDIKeyboard) with the same buffer size
 	void DxUserInput::createKeyboard()
 	{
 		check(directInput->CreateDevice(GUID_SysKeyboard, &keyboard, NULL));
@@ -73,7 +72,7 @@ namespace RBX
 		check(keyboard->SetProperty((const GUID*)1, &prop));
 	}
 
-	// 00467670: take the mouse exclusively and remember where the cursor is relative to the window centre
+	// take the mouse exclusively and remember where the cursor is relative to the window centre
 	void DxUserInput::acquireMouse(const G3D::Vector2& position)
 	{
 		mouse->Unacquire();
@@ -89,7 +88,6 @@ namespace RBX
 	}
 
 	// Reacquires the DirectInput keyboard in non-exclusive foreground mode.
-	// 00467720
 	void DxUserInput::acquireKeyboard()
 	{
 		keyboard->Unacquire();
@@ -101,7 +99,6 @@ namespace RBX
 	}
 
 	// Acquires or releases the keyboard to match whether it is wanted.
-	// 004677f0
 	void DxUserInput::syncKeyboard()
 	{
 		CComCritSecLock<DxCriticalSection> lock(mutex);
@@ -128,7 +125,6 @@ namespace RBX
 	}
 
 	// Returns the virtual cursor position relative to the window centre.
-	// 00467ad0
 	G3D::Vector2 DxUserInput::getCenteredPosition()
 	{
 		mutex.Lock();
@@ -141,7 +137,6 @@ namespace RBX
 	}
 
 	// Returns the centred cursor position with the offset adjusted away from the centre.
-	// 00467b50
 	G3D::Vector2 DxUserInput::getBiasedCenterPosition()
 	{
 		mutex.Lock();
@@ -155,7 +150,6 @@ namespace RBX
 	}
 
 	// Returns the system cursor position in window coordinates.
-	// 00467bf0
 	G3D::Vector2 DxUserInput::getWindowCursorPosition()
 	{
 		CComCritSecLock<DxCriticalSection> lock(mutex);
@@ -188,7 +182,6 @@ namespace RBX
 	}
 
 	// Records whether keyboard capture is wanted and applies it.
-	// 00468050
 	void DxUserInput::setKeyboardWanted(bool wanted)
 	{
 		CComCritSecLock<DxCriticalSection> lock(mutex);
@@ -196,7 +189,7 @@ namespace RBX
 		syncKeyboard();
 	}
 
-	// 004680c0: hand the mouse back and put the cursor where the game thought it was
+	// hand the mouse back and put the cursor where the game thought it was
 	void DxUserInput::releaseMouse()
 	{
 		mouse->Unacquire();
@@ -212,7 +205,6 @@ namespace RBX
 	}
 
 	// Acquires or releases the mouse to match whether capture is wanted.
-	// 00468520
 	void DxUserInput::updateMouseAcquisition(const G3D::Vector2& position)
 	{
 		CComCritSecLock<DxCriticalSection> lock(mutex);
@@ -230,7 +222,6 @@ namespace RBX
 	}
 
 	// Wants the mouse only while the cursor is visible over an active window.
-	// 00468a60
 	void DxUserInput::updateMouseWanted(const G3D::Vector2& position)
 	{
 		int y = (int)position.y;
@@ -244,7 +235,6 @@ namespace RBX
 	}
 
 	// Releases mouse capture when the pointer leaves the window.
-	// 00468b20
 	void DxUserInput::updateMouse()
 	{
 		CComCritSecLock<DxCriticalSection> lock(mutex);
@@ -262,7 +252,7 @@ namespace RBX
 		updateMouse();
 	}
 
-	// 00467880: read buffered device data; DI_BUFFEROVERFLOW is logged but not fatal
+	// read buffered device data; DI_BUFFEROVERFLOW is logged but not fatal
 	bool DxUserInput::readDeviceData(DxDeviceObjectData* data, DWORD* count, IDxInputDevice* device)
 	{
 		CComCritSecLock<DxCriticalSection> lock(mutex);
@@ -283,7 +273,7 @@ namespace RBX
 		return true;
 	}
 
-	// 00467f10: turn a raw mouse delta into the delta/position pair for the current wrap mode
+	// turn a raw mouse delta into the delta/position pair for the current wrap mode
 	void DxUserInput::applyMouseDelta(const G3D::Vector2& input, G3D::Vector2& output)
 	{
 		switch (wrapMode)
@@ -312,7 +302,7 @@ namespace RBX
 		}
 	}
 
-	// 00467a00: hand the event to the DataModel under its lock (DataModel::Lock 00411b40 / ~Lock 005773c0 from a
+	// hand the event to the DataModel under its lock (DataModel::Lock 00411b40 / ~Lock 005773c0 from a
 	// shared_ptr<const DataModel> copy of +0x180).
 	void DxUserInput::postEvent(const UIEvent& event)
 	{
@@ -321,7 +311,6 @@ namespace RBX
 	}
 
 	// Tracks drag state and posts a mouse UI event.
-	// 004684a0
 	void DxUserInput::postMouseEvent(int eventType, const G3D::Vector2& position)
 	{
 		if (eventType == 3)
@@ -334,10 +323,7 @@ namespace RBX
 		postEvent(event);
 	}
 
-	// 004681b0
-
 	// Reads buffered mouse data and turns it into UI events.
-	// 004685b0
 	void DxUserInput::processMouse()
 	{
 		DWORD count = 0x800;
@@ -412,7 +398,6 @@ namespace RBX
 	}
 
 	// Sets up input state and copies the main frame's accelerator table.
-	// 004690f0
 	DxUserInput::DxUserInput(CWnd* wnd, DataModel* dataModel)
 	    : UserInputBase(),
 	      accelerators(NULL),
@@ -466,7 +451,6 @@ namespace RBX
 	}
 
 	// Removes run service listeners and releases the input devices.
-	// 00468e90
 	DxUserInput::~DxUserInput()
 	{
 		if (runService)
@@ -515,7 +499,7 @@ namespace RBX
 		lastPosition = G3D::Vector2::zero();
 	}
 
-	// 004672a0: eventType +0, userInput +4, mouse position and delta zero
+	// eventType +0, userInput +4, mouse position and delta zero
 	// util/UIEvent.h position/size constructor writes them.
 	UIEvent::UIEvent(UserInputBase* userInput, EventType eventType, G3D::Vector2int16 windowSize)
 	    : eventType(eventType),
@@ -526,7 +510,7 @@ namespace RBX
 	{
 	}
 
-	// 00467380: the client rect's origin equals its screen position, i.e. the
+	// the client rect's origin equals its screen position, i.e. the
 	// view is not offset on the screen. GetClientRect 00802d84 then ClientToScreen 00802d80 on window (+0x16c,
 	bool DxUserInput::clientOriginIsScreenOrigin() const
 	{
@@ -551,7 +535,7 @@ namespace RBX
 		return G3D::Rect2D(G3D::Vector2(rect.Width(), rect.Height()));
 	}
 
-	// 00467440: the client size as Vector2int16 (two __ftol2 0x6a17f0
+	// the client size as Vector2int16 (two __ftol2 0x6a17f0
 	G3D::Vector2int16 DxUserInput::getClientSizeInt16() const
 	{
 		G3D::Rect2D rect = clientRect();

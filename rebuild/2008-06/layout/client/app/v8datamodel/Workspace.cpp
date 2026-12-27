@@ -52,8 +52,6 @@ namespace RBX
 			raisePropertyChanged(currentCameraProxyProp);
 		}
 	}
-
-	// 005a0de0
 }
 
 #undef _RELEASEASSERT
@@ -99,7 +97,6 @@ namespace Profiling {
 }
 
 // Sets the hardware cursor to the one wanted by the current mouse command.
-// 005a38f0
 void RBX::Workspace::setCursor(Adorn* adorn)
 {
 	UserInputBase* userInput = ServiceProvider::create<ControllerService>(this)->getHardwareDevice();
@@ -133,8 +130,6 @@ namespace RBX {
 		else
 			raw->for_eachChild(&wrapper<1>);
 	}
-
-// 005a3cb0
 
 // INFERRED: destroyJointsInTree (name for 005a1950 chosen from the function's behavior)
 
@@ -215,7 +210,7 @@ namespace RBX {
 	template<> const Name& Named<ModelTool, sAnchorTool>::getName() const { return NativeToolName<AnchorTool>::get(); }
 	template<> const Name& Named<ModelTool, sLockTool>::getName() const { return NativeToolName<LockTool>::get(); }
 
-	template<> const Name& Named<ArrowToolBase, sArrowTool>::getName() const { return NativeToolName<ArrowTool>::get(); }  // 005a1830
+	template<> const Name& Named<ArrowToolBase, sArrowTool>::getName() const { return NativeToolName<ArrowTool>::get(); }
 	template<> const Name& Named<ArrowToolBase, sResizeTool>::getName() const {
 	    return NativeToolName<ResizeTool>::get();
 	}
@@ -310,67 +305,58 @@ HRESULT validateWorkspaceSiteZone(const wchar_t* url, DWORD zone)
 
 namespace RBX
 {
-	bool MovementKeys::sub_005a0160() const // 005a0160
+	bool MovementKeys::sub_005a0160() const
 	{
 		return w || s || a || d;
 	}
 
-	bool MovementKeys::any() const // 005a0190
+	bool MovementKeys::any() const
 	{
 		return up || down || left || right || w || s || a || d || space;
 	}
 
-	// @005a01e0 ?askAddChild@Workspace
 	bool Workspace::askAddChild(const Instance* instance) const
 	{
 		return dynamic_cast<const IRenderable*>(instance) != NULL;
 	}
 
-	// @005a0210 ?getGCamera@Workspace
 	const G3D::GCamera& Workspace::getGCamera() const
 	{
 		return getCamera()->getGCamera();
 	}
 
-	// @005a0220 ?onWrapMouse@Workspace
 	void Workspace::onWrapMouse(const G3D::Vector2& wrapMouseDelta)
 	{
 		getCamera()->onWrapMouse(wrapMouseDelta);
 	}
 
-	// @005a0240 ?zoomToExtents@Workspace
 	void Workspace::zoomToExtents()
 	{
 		getCamera()->zoomExtents(viewPort);
 	}
 
-	// @005a0260 ?stop@Workspace
 	void Workspace::stop()
 	{
 		isSimulating = false;
 		getCamera()->autoMode();
 	}
 
-	// @005a0280 ?newNullTool@RBX
 	MouseCommand* newNullTool(Workspace* workspace)
 	{
 		return new NewNullTool(workspace);
 	}
 
-	// @005a05a0 ?getCamera@Workspace
 	Camera* Workspace::getCamera() const
 	{
 		return currentCamera ? currentCamera.get() : cameraTemplate.get();
 	}
 
-	// @005a0610 ?setNullMouseCommand@Workspace
 	void Workspace::setNullMouseCommand()
 	{
 		stickyCommand.reset();
 		currentCommand.reset(newNullTool(this));
 	}
 
-	// @005a0530 ?getMyWorkspaceFast@Workspace
 	Workspace* Workspace::getMyWorkspaceFast(const Instance* context)
 	{
 		Instance* parent = context->getParent();
@@ -383,32 +369,27 @@ namespace RBX
 		return static_cast<Workspace*>(parent);
 	}
 
-	// @005a0560 ?getMyWorldFast@Workspace
 	World* Workspace::getMyWorldFast(const Instance* context)
 	{
 		return getMyWorkspaceFast(context)->getWorld();
 	}
 
-	// @005a2730 ?setDefaultMouseCommand@Workspace
 	void Workspace::setDefaultMouseCommand()
 	{
 		stickyCommand.reset();
 		setMouseCommand(NULL);
 	}
 
-	// @005a27c0 ?releaseScript@Workspace
 	void Workspace::releaseScript(Script* script)
 	{
 		pendingScripts.erase(script);
 	}
 
-	// @005a3380 ?findWorkspace@Workspace
 	Workspace* Workspace::findWorkspace(const Instance* context)
 	{
 		return ServiceProvider::find<Workspace>(context);
 	}
 
-	// @005a3390 ?getWorldIfInWorkspace@Workspace
 	World* Workspace::getWorldIfInWorkspace(const Instance* context)
 	{
 		Workspace* workspace = ServiceProvider::find<Workspace>(context);
@@ -418,13 +399,11 @@ namespace RBX
 			return NULL;
 	}
 
-	// @005a33d0 ?contextInWorkspace@Workspace
 	bool Workspace::contextInWorkspace(const Instance* context)
 	{
 		return getWorkspaceIfInWorkspace(context) != NULL;
 	}
 
-	// @005a3410 ?getWorkspaceIfInWorkspace@Workspace
 	Workspace* Workspace::getWorkspaceIfInWorkspace(const Instance* context)
 	{
 		Workspace* workspace = ServiceProvider::find<Workspace>(context);
@@ -434,7 +413,6 @@ namespace RBX
 			return NULL;
 	}
 
-	// @005a0740 ?scriptShouldRun@Workspace
 	IScriptOwner* Workspace::scriptShouldRun(Script* script)
 	{
 		bool shouldRun;
@@ -450,14 +428,12 @@ namespace RBX
 		return shouldRun ? this : NULL;
 	}
 
-	// @005a1b90 ?onChildChanged@Workspace
 	void Workspace::onChildChanged(Instance* instance, const PropertyChanged& event)
 	{
 		Instance::onChildChanged(instance, event);
 		raiseDrawChanged();
 	}
 
-	// @005a1bc0 ?onDescendentRemoving@Workspace
 	void Workspace::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
 	{
 		IRenderable* renderable = dynamic_cast<IRenderable*>(instance.get());
@@ -468,7 +444,6 @@ namespace RBX
 		raiseDrawChanged();
 	}
 
-	// @005a1c20 ?onDescendentAdded@Workspace
 	void Workspace::onDescendentAdded(Instance* instance)
 	{
 		RootInstance::onDescendentAdded(instance);
@@ -488,7 +463,6 @@ namespace RBX
 		}
 	}
 
-	// @005a1fc0 ?setMouseCommand@Workspace
 	void Workspace::setMouseCommand(MouseCommand* newMouseCommand)
 	{
 		if (!newMouseCommand)
@@ -514,7 +488,6 @@ namespace RBX
 		}
 	}
 
-	// @005a1ce0 ?clearEmptiedModels@RBX
 	void clearEmptiedModels(boost::shared_ptr<Instance> test, Instance* parent)
 	{
 		if (test.get() != parent)
@@ -538,7 +511,6 @@ namespace RBX
 		}
 	}
 
-	// @005a1e80 ?handleFallenParts@Workspace
 	void Workspace::handleFallenParts(const G3D::Array<boost::shared_ptr<PartInstance> >& fallenParts)
 	{
 		for (int i = 0; i < fallenParts.size(); i++)
@@ -551,7 +523,6 @@ namespace RBX
 		}
 	}
 
-	// @005a2760 ?runScript@Workspace
 	void Workspace::runScript(Script* script, ScriptContext* context)
 	{
 		if (Network::Players::backendProcessing(this, true) && !isSimulating)
@@ -560,7 +531,6 @@ namespace RBX
 			context->addScript(script);
 	}
 
-	// @005a0d90 ?findTopInstance@Workspace
 	Instance* Workspace::findTopInstance(Instance* instance)
 	{
 		Instance* workspace = instance->getParent();
@@ -575,7 +545,6 @@ namespace RBX
 		return instance;
 	}
 
-	// @005a0de0 ?joinAllHack@Workspace
 	void Workspace::joinAllHack()
 	{
 		world->joinAll();
@@ -605,13 +574,11 @@ namespace RBX
 		wrapper<isJoin>(instance.get());
 	}
 
-	// @005a2420 ?makeJoints@Workspace
 	void Workspace::makeJoints(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > instances)
 	{
 		std::for_each(instances->begin(), instances->end(), &wrapper2<true>);
 	}
 
-	// @005a24d0 ?breakJoints@Workspace
 	void Workspace::breakJoints(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > instances)
 	{
 		std::for_each(instances->begin(), instances->end(), &wrapper2<false>);
@@ -650,7 +617,6 @@ namespace RBX
 
 	Workspace::~Workspace() {}
 
-	// @005a05d0 ?insertItems@Workspace
 	void Workspace::insertItems(XmlElement* root, std::vector<boost::shared_ptr<Instance> >& instances,
 	    InsertMode insertMode, PromptMode promptMode)
 	{
@@ -662,7 +628,6 @@ namespace RBX
 	}
 
 	// Downloads a model by content id, parses it and inserts its instances into the workspace.
-	// 005a3540
 	void Workspace::insertContent(ContentId contentId, std::vector<boost::shared_ptr<Instance> >& items,
 	    InsertMode insertMode, PromptMode promptMode)
 	{
@@ -677,7 +642,6 @@ namespace RBX
 	}
 
 	// Starts simulation, switching the camera mode and running the scripts that were waiting.
-	// 005a36e0
 	void Workspace::start()
 	{
 		isSimulating = true;
@@ -707,7 +671,6 @@ namespace RBX
 	void append(const boost::shared_ptr<Instance>& item, std::vector<boost::shared_ptr<Instance> >* values);
 
 	// Inserts a model by content id and returns the list of inserted instances.
-	// 005a39d0
 	boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > Workspace::insertContent(ContentId contentId)
 	{
 		std::vector<boost::shared_ptr<Instance> > items;
@@ -721,20 +684,12 @@ namespace RBX
 	}
 
 	// Draws the current mouse command's overlay and the workspace's 2D items.
-	// @005a0660 ?render2d@Workspace
 	void Workspace::render2d(Adorn* adorn)
 	{
 		// INFERRED: target body reads currentCommand directly; accessor adds an assert absent from original code.
 		currentCommand.get()->render2d(adorn);
 		render2dItems(adorn);
 	}
-
-// 005a0e40
-
-// 005a31b0
-// 005a0930
-
-// 005a23f0
 
 	// INFERRED: 005a05c0, name chosen from the function's behavior
 	Camera* Workspace::getCurrentCamera() const
@@ -1005,7 +960,6 @@ namespace RBX
 	}
 }
 
-// 005a0e30
 void RBX::Workspace::update()
 {
 	world->update();

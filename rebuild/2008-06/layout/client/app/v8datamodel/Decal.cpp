@@ -5,7 +5,7 @@
 #include "ViewNew/PartChunk.h"
 #include "RenderLib/ViewBase2008.h"
 #include "RenderLib/Material2008.h"
-#include "AppUnit594_2008/TextureIdType2008.h" // Type::singleton<TextureId> = singleton<ContentId> (005978a0)
+#include "AppUnit594_2008/TextureIdType2008.h" // Type::singleton<TextureId> = singleton<ContentId>
 #include "util/SoundIdType.h"
 #include "v8datamodel/Decal.h"
 #include "script/ScriptContext.h"
@@ -37,12 +37,12 @@ namespace RBX
 	Decal::Decal() : specular(0.0f), shiny(20.0f)
 	{
 		setName("Decal");
-	} // 00598400
+	}
 
 	Texture::Texture() : studsPerTile(2.0f, 2.0f)
 	{
 		setName("Texture");
-	} // 00598870
+	}
 
 	// Sets the texture and notifies if it changed.
 	void Decal::setTexture(TextureId value)
@@ -66,7 +66,7 @@ namespace RBX
 	}
 
 	// Sets shininess if changed and positive.
-	void Decal::setShiny(float value) // 005986d0: 0 < value (test ah, 5)
+	void Decal::setShiny(float value) // 0 < value (test ah, 5)
 	{
 		if (shiny != value && value > 0.0f)
 		{
@@ -76,7 +76,7 @@ namespace RBX
 	}
 
 	// Sets the horizontal tile size if changed and positive.
-	void Texture::setStudsPerTileU(float value) // 00598710
+	void Texture::setStudsPerTileU(float value)
 	{
 		if (studsPerTile.x != value && value > 0.0f)
 		{
@@ -86,7 +86,7 @@ namespace RBX
 	}
 
 	// Sets the vertical tile size if changed and positive.
-	void Texture::setStudsPerTileV(float value) // 00598750
+	void Texture::setStudsPerTileV(float value)
 	{
 		if (studsPerTile.y != value && value > 0.0f)
 		{
@@ -250,7 +250,6 @@ namespace RBX
 	    Reflection::PropertyDescriptor::STANDARD); // 0097b57c (init 007f7600)
 
 	// Highlights the decorated face of the parent part in orange when selected.
-	// 005ef400
 	void FaceInstance::render3dSelect(Adorn* adorn, SelectState selectState)
 	{
 		if (PartInstance* part = dynamic_cast<PartInstance*>(getParent()))

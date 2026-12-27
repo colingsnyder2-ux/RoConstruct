@@ -165,7 +165,7 @@ namespace RBX
 	class JointSort
 	{
 	public:
-		static bool lighterJoint(const Joint* a, const Joint* b); // 00668e20
+		static bool lighterJoint(const Joint* a, const Joint* b);
 	};
 
 	// Orders joints by type, then part size, then GUID.
@@ -211,8 +211,6 @@ namespace RBX
 		return j0 < j1;
 	}
 
-	// 006685b0
-
 	// Pulls a part's joints back into this stage before the part leaves.
 	void JointStage::onPrimitiveRemoving(Primitive* p)
 	{
@@ -238,18 +236,18 @@ namespace RBX
 
 	void RunningAverageState::update(const G3D::CoordinateFrame& cofm, float radius)
 	{
-		this->position = this->position * 0.75f + cofm.translation * 0.25f;
-		this->angles = this->angles * 0.75f + Quaternion(cofm.rotation) * (radius * 0.25f);
+		position = position * 0.75f + cofm.translation * 0.25f;
+		angles = angles * 0.75f + Quaternion(cofm.rotation) * (radius * 0.25f);
 	}
 
 	// Reports whether a body has stayed within tolerance of its average pose.
 	bool RunningAverageState::withinTolerance(const G3D::CoordinateFrame& cofm, float radius, float tolerance)
 	{
-		G3D::Vector3 deltaPos = Math::vector3Abs(this->position - cofm.translation);
+		G3D::Vector3 deltaPos = Math::vector3Abs(position - cofm.translation);
 		if (Math::maxAxisLength(deltaPos) > tolerance)
 			return false;
 		Quaternion deltaAngles = Quaternion(cofm.rotation) * radius;
-		if ((this->angles - deltaAngles).maxComponent() > tolerance)
+		if ((angles - deltaAngles).maxComponent() > tolerance)
 			return false;
 		return true;
 	}

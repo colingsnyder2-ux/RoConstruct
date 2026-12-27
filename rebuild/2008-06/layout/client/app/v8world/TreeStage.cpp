@@ -16,10 +16,10 @@ namespace RBX
 	class JointSort
 	{
 	public:
-		static bool lighterJoint(const Joint* a, const Joint* b); // 00668e20
+		static bool lighterJoint(const Joint* a, const Joint* b);
 	};
 
-	// 00668ea0: walks p's joints
+	// walks p's joints
 	// (getFirstJoint 005e7b90 / getNextJoint 005e7ba0) for the active one (+0x24) whose top primitive
 	// (downstreamPrimitive 005e7490) is p, records it as the lightest when none is recorded yet or
 	// lighterJoint(lightest, j) holds (00668ef7: the recorded joint is the first argument), and returns the joint's
@@ -52,8 +52,6 @@ namespace RBX
 
 	unsigned int stringHash(const std::string&);
 
-	// 00669f60
-
 // INFERRED: rsHash (name for 00669f10 chosen from the function's behavior)
 
 	// Folds bytes into a running RS string hash.
@@ -67,8 +65,6 @@ namespace RBX
 		}
 		*hash &= 0x7fffffff;
 	}
-
-	// 006699a0
 
 	IStage::StageType TreeStage::getStageType()
 	{
@@ -143,7 +139,6 @@ namespace RBX
 	}
 
 	// Walks two primitives up to their common ancestor, tracking the lightest joint on the way.
-	// 00669090
 	void TreeStage::reconcile(
 	    Primitive* left, Primitive* right, int leftDepth, int rightDepth, Joint*& lightest, int& lightestSide)
 	{
@@ -176,7 +171,6 @@ namespace RBX
 	}
 
 	// Tells downstream stages the assembly is being removed and marks it dirty.
-	// 006691e0
 	void TreeStage::dirtyAssemblyAndRemove(Assembly* a)
 	{
 		if (!a)
@@ -189,7 +183,6 @@ namespace RBX
 	}
 
 	// Drops an assembly from the dirty set and from the pipeline.
-	// 00669290
 	void TreeStage::eraseDirtyAssembly(Assembly* a)
 	{
 		if (!a)
@@ -204,7 +197,6 @@ namespace RBX
 	}
 
 	// Removes an assembly from the stage and deletes it.
-	// 006692e0
 	void TreeStage::eraseDirtyAssemblyAndDelete(Assembly* a)
 	{
 		if (!a)
@@ -214,7 +206,6 @@ namespace RBX
 	}
 
 	// Moves an assembly into or out of the downstream stage according to whether it is anchored.
-	// 00668f20
 	void TreeStage::cleanAssembly(Assembly* a)
 	{
 		if (!a->inPipeline())
@@ -233,7 +224,6 @@ namespace RBX
 	}
 
 	// Adds or removes an edge downstream depending on whether it connects two movable assemblies.
-	// 00668fa0
 	void TreeStage::cleanEdge(Edge* e)
 	{
 		Assembly* a0 = e->getPrimitive(0)->getAssemblyNoCheck();
@@ -250,7 +240,6 @@ namespace RBX
 	}
 
 	// Recursively collects the primitives downstream of this one in the joint tree.
-	// 00669150
 	void TreeStage::collectTopJoints(Primitive* p, std::set<Primitive*>* out)
 	{
 		for (Joint* j = p->getFirstJoint(); j; j = p->getNextJoint(j))
@@ -280,7 +269,6 @@ namespace RBX
 	}
 
 	// Inserts a joint into the spanning tree if it beats the lightest joint on the existing path.
-	// 00669b60
 	void TreeStage::addJointEdge(Joint* j)
 	{
 		Primitive* p1 = j->getPrimitive(1);
@@ -306,7 +294,6 @@ namespace RBX
 	}
 
 	// Handles a new edge, routing tree joints and ordinary edges differently.
-	// 00669c00
 	void TreeStage::onEdgeAdded(Edge* e)
 	{
 		jointTypeOf(e);
@@ -318,7 +305,6 @@ namespace RBX
 			addPendingEdge(e);
 	}
 
-	// 00669870
 	TreeStage::TreeStage(IStage* upstream, World* world)
 	    : IWorldStage(upstream, new AssemblyStage(this, world), world),
 	      maxTreeDepth(0),
@@ -327,7 +313,6 @@ namespace RBX
 	}
 
 	// Queues an edge for cleaning while the tree is dirty, otherwise cleans it now.
-	// 00669340
 	void TreeStage::addPendingEdge(Edge* e)
 	{
 		if (dirty)
@@ -348,7 +333,6 @@ namespace RBX
 	}
 
 	// Attaches the primitive across a tree joint to the right clump or assembly for the joint type.
-	// 00669560
 	void TreeStage::processEdge(Edge* e, Primitive* from)
 	{
 		Primitive* other = e->getPrimitive(0);
@@ -410,7 +394,6 @@ namespace RBX
 	}
 
 	// Depth-first walk of the joint tree, rebuilding assemblies and queuing the other edges.
-	// 006697a0
 	void TreeStage::walkEdges(Edge* e, Primitive* from, int depth)
 	{
 		maxTreeDepth = std::max(maxTreeDepth, depth);
@@ -466,7 +449,6 @@ namespace RBX
 		}
 	}
 
-	// 006699a0
 	// The iterator is declared before the loop and assigned: 00669a02..00669a12 load begin() (`mov eax, [eax]`) and copy
 	// it into the loop register (`mov ebx, eax`); the for-init declaration form fuses the two (`mov ebx, [eax]`).
 	Joint* TreeStage::findLightestDownstream(Primitive* p, Primitive*& lightestOther)
@@ -499,7 +481,7 @@ namespace RBX
 		return lightest;
 	}
 
-	// 00669410: cleanAssembly 00668f20 over assemblies +0x38 (the iterator declared before the loop, as in
+	// cleanAssembly 00668f20 over assemblies +0x38 (the iterator declared before the loop, as in
 	// findLightestDownstream), the inline clear (_Erase 00669050), then cleanEdge 00668fa0 / inEdgeList +0x1c = false /
 	// erase 0064aa20 of edges.begin() while edges +0x58 is non-empty (size +0x74), and dirty +0x14 = false.
 	void TreeStage::process()
@@ -525,7 +507,7 @@ namespace RBX
 		}
 	}
 
-	// 00669c70: downstreamPrimitive 005e7490 is called before lightestOther is zeroed (00669c9a..00669caa), so the top
+	// downstreamPrimitive 005e7490 is called before lightestOther is zeroed (00669c9a..00669caa), so the top
 	// primitive is a named local ahead of it; findLightestDownstream 006699a0, replaceLightest 00669940, dirty +0x14;
 	// other edges go to 00669710; then IPipelined::removeFromStage 00645840 and 005e86a0.
 	void TreeStage::onEdgeRemoving(Edge* e)
@@ -550,7 +532,7 @@ namespace RBX
 		Primitive::removeEdge(e);
 	}
 
-	// 00669710: edges that are not anchoring joints (onEdgeRemoving 00669c70): the downstream onEdgeRemoving (slot 5)
+	// edges that are not anchoring joints (onEdgeRemoving 00669c70): the downstream onEdgeRemoving (slot 5)
 	// when the edge is downstream of this stage, then edges +0x58 erase-by-key 005e9f60 and inEdgeList +0x1c = false.
 	// The key copy is stored before the inEdgeList test (00669741), as in walkEdges.
 	void TreeStage::onEdgeRemovingNonJoint(Edge* e)
@@ -568,7 +550,6 @@ namespace RBX
 	}
 
 	// Creates a snap joint if studs meet inlets on touching faces.
-	// 00669d30
 	SnapJoint* SnapJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
 	{
 		SurfaceType s0 = p0->getSurfaceType(nId0);
@@ -585,7 +566,6 @@ namespace RBX
 	}
 
 	// Creates a weld joint if either touching face has a weld surface.
-	// 00669e20
 	WeldJoint* WeldJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
 	{
 		SurfaceType s0 = p0->getSurfaceType(nId0);

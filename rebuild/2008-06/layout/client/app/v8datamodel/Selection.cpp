@@ -12,7 +12,7 @@ namespace RBX
 {
 	extern const char sSelection[] = "Selection";
 
-	// 005670f0: find over filteredSelections (+0x15c) then vector<ISelectionBase*>::erase 00459830
+	// find over filteredSelections (+0x15c) then vector<ISelectionBase*>::erase 00459830
 	void Selection::removeFilteredSelection(ISelectionBase* fs)
 	{
 		filteredSelections.erase(std::find(filteredSelections.begin(), filteredSelections.end(), fs));
@@ -29,14 +29,13 @@ static RBX::Reflection::BoundFuncDesc<RBX::Selection,
 
 namespace RBX
 {
-	// 00567180: vector<ISelectionBase*>::push_back 004213a0 on filteredSelections (+0x15c)
+	// vector<ISelectionBase*>::push_back 004213a0 on filteredSelections (+0x15c)
 	void Selection::addFilteredSelection(ISelectionBase* fs)
 	{
 		filteredSelections.push_back(fs);
 	}
 
 	// Adds the instance to the selection, or removes it if it is already selected.
-	// 00567210
 	void Selection::toggleSelection(Instance* instance)
 	{
 		boost::shared_ptr<Instance> shared = shared_from(instance);
@@ -56,7 +55,6 @@ namespace RBX
 		}
 	}
 
-	// 00424eb0
 	bool Selection::isSelected(const Instance* instance) const
 	{
 		return std::find(selection->begin(), selection->end(), shared_from(instance)) != selection->end();
@@ -79,7 +77,7 @@ namespace RBX
 			return *result;
 		}
 
-		// 0056ea60: float (0092bedc, G3D::iRound -> fld/fistp), double (0092bee8), bool (00929644); singleton<int> 0056cbc0
+		// float (0092bedc, G3D::iRound -> fld/fistp), double (0092bee8), bool (00929644); singleton<int> 0056cbc0
 		template<>
 		int& Value::convert<int>()
 		{
@@ -101,7 +99,7 @@ namespace RBX
 			return genericConvert<int>();
 		}
 
-		// 0056ebb0: int (0092bed0), float (fcomp against 0.0f), double; singleton<bool> 0056cc30
+		// int (0092bed0), float (fcomp against 0.0f), double; singleton<bool> 0056cc30
 		template<>
 		bool& Value::convert<bool>()
 		{
@@ -123,7 +121,7 @@ namespace RBX
 			return genericConvert<bool>();
 		}
 
-		// 0056ee50: int, bool, float; singleton<double> 0056cd10
+		// int, bool, float; singleton<double> 0056cd10
 		template<>
 		double& Value::convert<double>()
 		{
@@ -145,8 +143,7 @@ namespace RBX
 			return genericConvert<double>();
 		}
 
-		// 0056efa0..0056efe0: one-instruction forwarders (jmp genericConvert<T> 0056d890 / 0056d9b0 / 0056dae0 /
-		// 0056dc00 / 0056dd20)
+		// one-instruction forwarders (jmp genericConvert<T> 0056d890 / 0056d9b0 / 0056dae0 /
 		template<>
 		G3D::Vector3& Value::convert<G3D::Vector3>()
 		{
@@ -177,7 +174,7 @@ namespace RBX
 			return genericConvert<BrickColor>();
 		}
 
-		// 0056eff0: a held std::string (0092bef8) becomes ContentId(string) (00615440); singleton<ContentId> 0056cd80;
+		// a held std::string (0092bef8) becomes ContentId(string) (00615440); singleton<ContentId> 0056cd80;
 		// then genericConvert<ContentId> 0056de80
 		template<>
 		ContentId& Value::convert<ContentId>()
@@ -342,7 +339,6 @@ namespace RBX
 		}
 	}
 
-	// 00568180
 	Selection::Selection() : selection(std::vector<boost::shared_ptr<Instance> >())
 	{
 		setName("Selection");

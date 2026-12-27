@@ -20,11 +20,11 @@
 
 namespace RBX
 {
-	extern Reflection::PropDescriptor<Tool, G3D::CoordinateFrame> prop_Grip;               // 0097b7a8
-	extern Reflection::SignalDesc<Tool, void(boost::shared_ptr<Instance>)> event_Equipped; // 0097b758
-	extern Reflection::SignalDesc<Tool, void(void)> event_Unequipped;                      // 0097b708
-	extern Reflection::SignalDesc<Tool, void(void)> event_Activated;                       // 0097b818
-	extern Reflection::SignalDesc<Tool, void(void)> event_Deactivated;                     // 0097b6d4
+	extern Reflection::PropDescriptor<Tool, G3D::CoordinateFrame> prop_Grip;
+	extern Reflection::SignalDesc<Tool, void(boost::shared_ptr<Instance>)> event_Equipped;
+	extern Reflection::SignalDesc<Tool, void(void)> event_Unequipped;
+	extern Reflection::SignalDesc<Tool, void(void)> event_Activated;
+	extern Reflection::SignalDesc<Tool, void(void)> event_Deactivated;
 
 	// getTorso 005d8b10, findRightArm 005d7a90, findRightShoulder 005d9010; returns 2/3/4/5 (IN_WORKSPACE .. EQUIPPED).
 	Tool::ToolState Tool::computeDesiredState(Instance* testParent)
@@ -65,7 +65,7 @@ namespace RBX
 		}
 	}
 
-	// 005fe140: findLocalPlayer 0049ac80, getPlayerBackpack 0048c470, moveAllToolsToBackpack 005fdfe0,
+	// findLocalPlayer 0049ac80, getPlayerBackpack 0048c470, moveAllToolsToBackpack 005fdfe0,
 	// setParent 0055a8f0
 	void Tool::onLocalClicked()
 	{
@@ -85,7 +85,6 @@ namespace RBX
 	}
 
 	// Puts the tool back in the local player's backpack when another tool is clicked.
-	// 005fe1d0
 	void Tool::onLocalOtherClicked()
 	{
 		Network::Player* localPlayer = Network::Players::findLocalPlayer(this);
@@ -136,7 +135,6 @@ namespace RBX
 	}
 
 	// Welds the handle to the character's right arm when the tool is equipped.
-	// 005b1830.
 	void Tool::upTo_Equipped()
 	{
 		handleTouched.disconnect();
@@ -156,7 +154,6 @@ namespace RBX
 	}
 
 	// Changes the local tool state, firing the equip and activation events for the transition.
-	// 005ff750
 	void Tool::setBackendToolStateNoReplicate(int value)
 	{
 		ToolState state = (ToolState)value;
@@ -189,7 +186,7 @@ namespace RBX
 	}
 
 	// Updates the tool state when it moves between the workspace, backpacks and characters.
-	// 005ffa10: onAncestorChanged.
+	// onAncestorChanged.
 	void Tool::onAncestorChanged(const AncestorChanged& event)
 	{
 		ToolState oldState = backendToolState;
@@ -224,7 +221,7 @@ namespace RBX
 	}
 
 	// Sets the grip offset and applies it to the existing weld.
-	// 005ffb70: setGrip.
+	// setGrip.
 	void Tool::setGrip(const G3D::CoordinateFrame& value)
 	{
 		if (value != grip)
@@ -267,7 +264,7 @@ namespace RBX
 	Reflection::SignalDesc<Tool, void(void)> event_Deactivated("Deactivated");
 
 	// Loads a property from XML but ignores the saved tool state properties.
-	// 005fd3e0: readProperty.
+	// readProperty.
 	void Tool::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
 	{
 		const Name* name = NULL;
@@ -356,14 +353,14 @@ namespace RBX
 		return computeDesiredState(getParent());
 	}
 
-	// 005fdb70: ServiceProvider::findServiceProvider 004898d0, setDesiredState 005ff900.
+	// ServiceProvider::findServiceProvider 004898d0, setDesiredState 005ff900.
 	void Tool::rebuildBackendState()
 	{
 		ToolState desiredState = computeDesiredState();
 		setDesiredState(desiredState, ServiceProvider::findServiceProvider(this));
 	}
 
-	// 005fdc40: weld +0x1a4 (IEquipable), setDesiredState(HAS_TORSO = 4) 005ff900, rebuildBackendState 005fdb70.
+	// weld +0x1a4 (IEquipable), setDesiredState(HAS_TORSO = 4) 005ff900, rebuildBackendState 005fdb70.
 	void Tool::onEvent_RemovedBackend(boost::shared_ptr<Instance> child)
 	{
 		if (ServiceProvider::findServiceProvider(this) && child.get() != this)
@@ -376,7 +373,6 @@ namespace RBX
 	}
 
 	// Listens for touches on the handle, or disconnects if there is no handle.
-	// 005fec80.
 	void Tool::connectTouchEvent()
 	{
 		if (const PartInstance* handle = getHandleConst())
@@ -391,7 +387,6 @@ namespace RBX
 	}
 
 	// Removes the grip weld on unequip and drops the handle in front of the character.
-	// 005ff050
 	void Tool::downFrom_Equipped()
 	{
 		ModelInstance* character = NULL;
@@ -425,7 +420,6 @@ namespace RBX
 	}
 
 	// For the local character, installs the tool's mouse command on the workspace.
-	// 005ff1a0.
 	void Tool::onEquipping()
 	{
 		if (getParent() && getParent() == Network::Players::findLocalCharacter(this))
@@ -441,7 +435,7 @@ namespace RBX
 		setGrip(G3D::CoordinateFrame(grip.rotation, v));
 	}
 
-	// 005ffc50: CoordinateFrame copy 00513220, getColumn 00513240, Vector3::unitize 00518470, setColumn 00513260, setGrip 005ffb70.
+	// CoordinateFrame copy 00513220, getColumn 00513240, Vector3::unitize 00518470, setColumn 00513260, setGrip 005ffb70.
 	void Tool::setGripForward(const G3D::Vector3& v)
 	{
 		G3D::CoordinateFrame c = grip;
@@ -467,7 +461,7 @@ namespace RBX
 		setName(sTool);
 	}
 
-	// 00600420: drawSelected inlines as backendToolState >= EQUIPPED (+0x1c4 >= 5).
+	// drawSelected inlines as backendToolState >= EQUIPPED (+0x1c4 >= 5).
 	void Tool::setFrontendActivationState(int value)
 	{
 		int prevState = frontendActivationState;
@@ -488,7 +482,7 @@ namespace RBX
 		}
 	}
 
-	// 005ff680: toolMouseCommand +0x200 -> the inherited non-virtual ScriptMouseCommand::getMouse 005cf8d0 (direct call
+	// toolMouseCommand +0x200 -> the inherited non-virtual ScriptMouseCommand::getMouse 005cf8d0 (direct call
 	// 005ff6c7); otherwise Creatable<Instance>::create<Mouse> 005ff600.
 	boost::shared_ptr<Mouse> Tool::getMouse()
 	{
@@ -512,15 +506,11 @@ namespace RBX
 		setFrontendActivationState(frontendActivationState + ((frontendActivationState + 1) % 2) + 1);
 	}
 
-// 005fdbc0
-
 	void Tool::onEvent_AddedBackend(boost::shared_ptr<Instance> instance)
 	{
 		if (instance.get() != this)
 			rebuildBackendState();
 	}
-
-// 005fed60
 
 	// Watches the character's children for changes while the tool is in the character.
 	void Tool::upTo_InCharacter()
@@ -530,8 +520,6 @@ namespace RBX
 		characterChildRemoved =
 		    Instance::event_childRemoved.connect(getParent(), boost::bind(&Tool::onEvent_RemovedBackend, this, _1), 10);
 	}
-
-// 005feed0
 
 	// Watches the torso's children for changes once the character has a torso.
 	void Tool::upTo_HasTorso()
@@ -618,7 +606,6 @@ namespace RBX
 		static const char* get() { return sDecalTool; }
 	};
 
-	// 005a1810
 	template<>
 	const Name& Named<SurfaceTool, sDecalTool>::getName() const
 	{
@@ -643,7 +630,6 @@ namespace RBX
 
 namespace RBX
 {
-	// 0097b7e0
 	extern "C"
 	{
 	}
@@ -659,7 +645,7 @@ namespace RBX
 		inline void emptyDownFromWorkspace() {}
 	}
 
-	// 005ff900: walk backendToolState one step at a time toward the desired state.
+	// walk backendToolState one step at a time toward the desired state.
 	// switch-on-backendToolState with all 7 up / 6 down enum cases.
 	void Tool::setDesiredState(ToolState desiredState, const ServiceProvider* serviceProvider)
 	{

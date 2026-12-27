@@ -4497,7 +4497,7 @@ void RbxSceneManager::renderBasicQueueGroupObjects(RenderQueueGroup* pGroup,
 // Renders one frame for a camera: scene update, shadows, visibility and queues.
 void RbxSceneManager::_renderScene(Camera* camera, Viewport* vp, bool includeOverlays)
 {
-	findingShadowCasters = false;   // fork: reset the guard of findShadowCastersForLight (0097dc38)
+	findingShadowCasters = false;   // fork: reset the guard of findShadowCastersForLight
 	mPassLightingEnabled = true;
 	mLightsLightingEnabled = false;
 

@@ -9,7 +9,7 @@
 
 namespace RBX
 {
-	const char sGlobalSettings[] = "GlobalSettings"; // 0082ef38
+	const char sGlobalSettings[] = "GlobalSettings";
 
 	// Returns the path of the settings file in the user's application data folder.
 	static std::string getSettingsFileName()

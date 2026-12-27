@@ -21,22 +21,22 @@ namespace RBX
 template<class Tool, class Base> void TToolVerb<Tool, Base>::doIt(IDataState*)
 {
 	if (isChecked())
-		this->dataModel->getWorkspace()->setNullMouseCommand();
+		dataModel->getWorkspace()->setNullMouseCommand();
 	else
-		this->dataModel->getWorkspace()->setMouseCommand(newMouseCommand());
+		dataModel->getWorkspace()->setMouseCommand(newMouseCommand());
 }
 
 // True when the current mouse command is this tool.
 template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const
 {
-    MouseCommand* command = this->dataModel->getWorkspace()->getCurrentMouseCommand();
+    MouseCommand* command = dataModel->getWorkspace()->getCurrentMouseCommand();
     if (command) return typeid(Tool) == typeid(*command);
     return false;
 }
 
 template<class Tool, class Base> MouseCommand* TToolVerb<Tool, Base>::newMouseCommand()
 {
-	return new Tool(this->dataModel->getWorkspace());
+	return new Tool(dataModel->getWorkspace());
 }
 
 StandardVerbs::StandardVerbs(DataModel* dm)

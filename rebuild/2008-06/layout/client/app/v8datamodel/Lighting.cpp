@@ -21,17 +21,17 @@ namespace RBX
 
 	// Reflected functions.
 	static Reflection::BoundFuncDesc<Lighting, float(), 0> func_GetMoonPhase(
-	    &Lighting::getMoonPhase, "GetMoonPhase", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097a8c0
+	    &Lighting::getMoonPhase, "GetMoonPhase", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	static Reflection::BoundFuncDesc<Lighting, G3D::Vector3(), 0> func_GetMoonDirection(
-	    &Lighting::getMoonPosition, "GetMoonDirection", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097aa18
+	    &Lighting::getMoonPosition, "GetMoonDirection", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	static Reflection::BoundFuncDesc<Lighting, G3D::Vector3(), 0> func_GetSunDirection(
-	    &Lighting::getSunPosition, "GetSunDirection", Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097a9b8
+	    &Lighting::getSunPosition, "GetSunDirection", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	static Reflection::BoundFuncDesc<Lighting, double(), 0> func_GetMinutesAfterMidnight(
 	    &Lighting::getMinutesAfterMidnight, "GetMinutesAfterMidnight",
-	    Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097aa90
+	    Reflection::FunctionDescriptor::NeedTrustedCaller);
 	static Reflection::BoundFuncDesc<Lighting, void(double), 1> func_SetMinutesAfterMidnight(
 	    &Lighting::setMinutesAfterMidnight, "SetMinutesAfterMidnight", "minutes",
-	    Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097a938
+	    Reflection::FunctionDescriptor::NeedTrustedCaller);
 
 	float Lighting::getMoonPhase()
 	{
@@ -87,7 +87,6 @@ namespace RBX
 	}
 
 	// Sets the shadow colour, then notifies listeners and redraws the views.
-	// 005e2030
 	void Lighting::setShadowColor(G3D::Color4 value)
 	{
 		if (value != shadowColor)
@@ -102,12 +101,10 @@ namespace RBX
 		}
 	}
 
-	// 005e2420.
 	Reflection::PropDescriptor<Lighting, float> desc_Brightness("Brightness", "Appearance", &Lighting::getBrightness,
 	    &Lighting::setBrightness, Reflection::PropertyDescriptor::STANDARD);
 
 	// Sets the brightness, then notifies listeners and redraws the views.
-	// 005e2420
 	void Lighting::setBrightness(float value)
 	{
 		if (value != brightness)
@@ -122,7 +119,7 @@ namespace RBX
 		}
 	}
 
-	// 005e2570: total_seconds() (__alldiv by 1000000), modulo 86400, compared with timeOfDay.total_seconds(); stores
+	// total_seconds() (__alldiv by 1000000), modulo 86400, compared with timeOfDay.total_seconds(); stores
 	// seconds(totalSeconds) as ticks (__allmul 006a16d0) at +0x268, skyParameters.setTime 007b59b0, raises prop_Time
 	void Lighting::setTime(const boost::posix_time::time_duration& value)
 	{
@@ -142,13 +139,12 @@ namespace RBX
 		}
 	}
 
-	// 005e2730: setTime(duration_from_string(value)) (str_from_delimited_time_duration 005e0c20, setTime 005e2570).
+	// setTime(duration_from_string(value)) (str_from_delimited_time_duration 005e0c20, setTime 005e2570).
 	void Lighting::setTimeStr(const std::string& value)
 	{
 		setTime(boost::posix_time::duration_from_string(value));
 	}
 
-	// 005e2540
 	void Lighting::setClearColor3(G3D::Color3 value)
 	{
 		setShadowColor(G3D::Color4(value, 1.0f));
@@ -164,13 +160,13 @@ namespace RBX
 	Reflection::PropDescriptor<Lighting, float> prop_GeographicLatitude("GeographicLatitude", "Data",
 	    &Lighting::getGeographicLatitude, &Lighting::setGeographicLatitude, Reflection::PropertyDescriptor::STANDARD);
 
-	// 005df490: skyParameters.geoLatitude (+0x130 + 0xf4).
+	// skyParameters.geoLatitude (+0x130 + 0xf4).
 	float Lighting::getGeographicLatitude() const
 	{
 		return skyParameters.geoLatitude;
 	}
 
-	// 005e2670: compares and stores skyParameters.geoLatitude (+0x224), raises
+	// compares and stores skyParameters.geoLatitude (+0x224), raises
 	// prop_GeographicLatitude 0097a9f8, fires event_LightingChanged(false), then RunService::invalidateRunViews 00555350.
 	void Lighting::setGeographicLatitude(float value)
 	{
@@ -243,14 +239,10 @@ namespace RBX
 
 	// create<Lighting> 004adb60 (ServiceProvider::create<Lighting> reaches it).
 
-// 004d6ff0
-
 	G3D::Color3 Lighting::getAmbient() const
 	{
 		return ambient;
 	}
-
-// 005e22c0
 
 	// initializer strings for ColorShift_Top / ColorShift_Bottom are not recorded in the evidence yet.
 	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ColorShiftTop("ColorShift_Top", "Appearance",
@@ -261,7 +253,6 @@ namespace RBX
 	    &Lighting::setAmbient, Reflection::PropertyDescriptor::STANDARD);
 
 	// Sets the top colour shift, then notifies listeners and redraws the views.
-	// 005e22c0
 	void Lighting::setColorShiftTop(G3D::Color3 value)
 	{
 		if (value != colorShiftTop)
@@ -276,7 +267,7 @@ namespace RBX
 		}
 	}
 
-	// 005e2370: same shape as 005e22c0 for colorShiftBottom (+0x27c), raises desc 0097a99c.
+	// same shape as 005e22c0 for colorShiftBottom (+0x27c), raises desc 0097a99c.
 	void Lighting::setColorShiftBottom(G3D::Color3 value)
 	{
 		if (value != colorShiftBottom)
@@ -292,7 +283,6 @@ namespace RBX
 	}
 
 	// Sets the ambient colour, then notifies listeners and redraws the views.
-	// 005e2490
 	void Lighting::setAmbient(G3D::Color3 value)
 	{
 		if (value != ambient)
@@ -312,7 +302,5 @@ namespace RBX
 		return boost::posix_time::to_simple_string(timeOfDay);
 	}
 }
-
-// 005dbc70
 
 typedef RBX::Reflection::SignalDescImpl<1, void(bool)>::GenericSlotAdapter F;

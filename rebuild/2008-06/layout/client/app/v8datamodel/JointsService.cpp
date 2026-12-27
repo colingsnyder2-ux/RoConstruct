@@ -6,7 +6,7 @@
 
 namespace RBX
 {
-	// 005e5500: no assertion code in 2008; the owner is cast back to its JointInstance and unparented.
+	// no assertion code in 2008; the owner is cast back to its JointInstance and unparented.
 	void JointsService::onEvent(const World* source, AutoDestroy event)
 	{
 		IJointOwner* jointOwner = event.joint->getJointOwner();
@@ -15,7 +15,7 @@ namespace RBX
 			static_cast<JointInstance*>(jointOwner)->setParent(NULL);
 	}
 
-	// 005e5860: jump table on getJointType() (vtable +0x14); ANCHOR_JOINT and others fall through. The joint is read
+	// jump table on getJointType() (vtable +0x14); ANCHOR_JOINT and others fall through. The joint is read
 	// once into a local (esi holds it across all six create calls; this is spilled instead).
 	void JointsService::onEvent(const World* source, AutoJoin event)
 	{
@@ -48,7 +48,6 @@ namespace RBX
 	}
 
 	// Moves the auto-join and auto-destroy listeners to the new provider's world.
-	// 005e5b50
 	void JointsService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		Notifier<World, AutoJoin>::disconnect(world, this);

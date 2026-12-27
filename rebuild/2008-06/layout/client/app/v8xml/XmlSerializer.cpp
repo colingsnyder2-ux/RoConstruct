@@ -13,7 +13,6 @@ static bool whitespaces[256] = {
 // 0058f230 (stores the XmlParser vtable 00831b40)
 XmlParser::XmlParser(std::streambuf* buffer) : buffer(buffer) {}
 
-// 0058cab0
 void TextXmlParser::skipWhitespace()
 {
 	while (whitespaces[(char)buffer->sgetc()])
@@ -21,7 +20,6 @@ void TextXmlParser::skipWhitespace()
 }
 
 // Reads the next complete tag from the stream.
-// 0058cc80
 std::string TextXmlParser::readTag()
 {
 	skipWhitespace();
@@ -43,7 +41,6 @@ std::string TextXmlParser::readTag()
 }
 
 // Reads the first tag, skipping a byte order mark.
-// 0058caf0
 std::string TextXmlParser::readFirstTag()
 {
 	skipWhitespace();
@@ -77,7 +74,6 @@ std::string TextXmlParser::readFirstTag()
 }
 
 // Expands XML entities in a string.
-// 0058cd50
 std::string decodeString(std::string source)
 {
 	std::string result;
@@ -132,7 +128,6 @@ std::string decodeString(std::string source)
 }
 
 // Reads text up to the next tag, optionally decoding entities.
-// 0058d130
 std::string TextXmlParser::readText(bool decode)
 {
 	skipWhitespace();
@@ -148,7 +143,6 @@ std::string TextXmlParser::readText(bool decode)
 }
 
 // Extracts the tag name from a tag's contents and advances the index past it.
-// 0058d200
 std::string TextXmlParser::removeTag(const std::string& contents, int& index)
 {
 	size_t i = 0;
@@ -166,7 +160,6 @@ std::string TextXmlParser::removeTag(const std::string& contents, int& index)
 }
 
 // Returns the next attribute token, keeping quoted spaces together.
-// 0058d2a0
 std::string TextXmlParser::findNextToken(const std::string& contents, int& index)
 {
 	size_t i;
@@ -203,7 +196,6 @@ std::string TextXmlParser::findNextToken(const std::string& contents, int& index
 }
 
 // Creates an element from a tag and attaches its attributes.
-// 0058e590
 XmlElement* TextXmlParser::parseAttributes(const std::string& currentTag)
 {
 	std::string tagGuts = currentTag.substr(1, currentTag.size() - 2);
@@ -233,7 +225,6 @@ XmlElement* TextXmlParser::parseAttributes(const std::string& currentTag)
 }
 
 // Returns true if the string is a closing tag.
-// 0058c990
 bool isCloseTag(const std::string& test)
 {
 	if (test.size() >= 2)
@@ -243,7 +234,6 @@ bool isCloseTag(const std::string& test)
 }
 
 // Returns true if the tag closes itself.
-// 0058ca20
 bool endsWithClose(const std::string& test)
 {
 	if (test.size() >= 2)
@@ -378,7 +368,6 @@ void TextXmlWriter::encodedWrite(std::ostream& stream, const std::string& text)
 }
 
 // Writes an indented opening tag with its attributes.
-// 0058eb10
 void TextXmlWriter::writeOpenTag(const XmlElement* element, int depth, const XmlAttribute* extraAttribute)
 {
 	for (int i = 0; i < depth; i++)
@@ -405,7 +394,6 @@ void TextXmlWriter::writeOpenTag(const XmlElement* element, int depth, const Xml
 }
 
 // Writes an indented closing tag.
-// 0058d780
 void TextXmlWriter::writeCloseTag(const XmlElement* element, int depth)
 {
 	for (int i = 0; i < depth; i++)
@@ -415,7 +403,6 @@ void TextXmlWriter::writeCloseTag(const XmlElement* element, int depth)
 }
 
 // Writes one element's tags and value, with a special form for content ids.
-// 0058ecb0
 void TextXmlWriter::serializeNode(const XmlElement* xmlNode, int depth)
 {
 	if (xmlNode->isValueType<RBX::ContentId>())
@@ -442,14 +429,12 @@ void TextXmlWriter::serializeNode(const XmlElement* xmlNode, int depth)
 	}
 }
 
-// 0058e810
 void TextXmlWriter::serialize(const XmlElement* xmlNode)
 {
 	serialize(xmlNode, 0);
 }
 
 // Writes an element and all its children recursively.
-// 0058d7e0
 void TextXmlWriter::serialize(const XmlElement* xmlNode, int depth)
 {
 	if (xmlNode)
@@ -474,7 +459,6 @@ void TextXmlWriter::serialize(const XmlElement* xmlNode, int depth)
 }
 
 // Writes text with XML special and non-printable characters escaped.
-// 0058e4a0
 void TextXmlWriter::encodedWrite(std::ostream& stream, const char* text)
 {
 	size_t len = strlen(text);
@@ -515,7 +499,6 @@ void TextXmlWriter::encodedWrite(std::ostream& stream, const char* text)
 }
 
 // Writes a node, embedding the file data of content ids inline.
-// 0058f270
 void TextXmlWriterWithEmbeddedContent::serializeNode(const XmlElement* xmlNode, int depth)
 {
 	if (xmlNode->isValueType<RBX::ContentId>())

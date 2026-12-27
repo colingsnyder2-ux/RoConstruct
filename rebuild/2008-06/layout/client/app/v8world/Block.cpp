@@ -18,7 +18,6 @@ namespace RBX
 	struct myLess : public std::binary_function<G3D::Vector3, G3D::Vector3, bool>
 	{
 		// Orders vectors by x, then y, then z, so they can be used as map keys.
-		// 00647760
 		bool operator()(const G3D::Vector3& a, const G3D::Vector3& b) const
 		{
 			if (a.x < b.x)
@@ -38,31 +37,30 @@ namespace RBX
 	class BlockTemplate
 	{
 	public:
-		static const G3D::Vector3* getVertices(const G3D::Vector3& corner); // 00648f30
+		static const G3D::Vector3* getVertices(const G3D::Vector3& corner);
 
 	private:
-		BlockTemplate(const G3D::Vector3& _corner); // 00647e70
+		BlockTemplate(const G3D::Vector3& _corner);
 
 		class BlockTemplates : public std::map<G3D::Vector3, BlockTemplate*, myLess>
 		{
 		public:
-			~BlockTemplates(); // 006490b0
+			~BlockTemplates();
 		};
 
-		static BlockTemplates blockTemplates; // 0097d5ec
+		static BlockTemplates blockTemplates;
 
 		G3D::Vector3 vertices[8]; // +0x0 .. +0x60
 	};
 
 	BlockTemplate::BlockTemplates BlockTemplate::blockTemplates;
 
-	// 005e7390
 	G3D::Matrix3 Block::getMoment(float mass) const
 	{
 		return getMomentHollow(mass);
 	}
 
-	// 006477b0: thin-shell moment per axis (main axis x, then the two others cyclically).
+	// thin-shell moment per axis (main axis x, then the two others cyclically).
 	G3D::Matrix3 Block::getMomentHollow(float mass) const
 	{
 		G3D::Vector3 size = gridSize;
@@ -84,14 +82,12 @@ namespace RBX
 		return Math::fromDiagonal(I);
 	}
 
-	// 006478f0
 	float Block::getGridVolume() const
 	{
 		return gridSize.z * gridSize.y * gridSize.x;
 	}
 
 	// Returns the vertex and normal id for the box edge picked by the clip signs.
-	// 00647900
 	const G3D::Vector3* Block::getEdgePoint(const G3D::Vector3int16& clip, NormalId& normalID) const
 	{
 		if (clip.x == 0)
@@ -109,7 +105,6 @@ namespace RBX
 	}
 
 	// Returns a vertex and normal id for the box face picked by the clip signs.
-	// 00647990
 	const G3D::Vector3* Block::getPlanePoint(const G3D::Vector3int16& clip, NormalId& normalID) const
 	{
 		if (clip.x != 0)
@@ -127,7 +122,6 @@ namespace RBX
 	}
 
 	// Chooses plane, edge or point contact data for a ball outside the block.
-	// 00647a20
 	GeoPairType Block::getBallBlockInfo(
 	    int onBorder, G3D::Vector3int16 clip, const G3D::Vector3*& offset, NormalId& normalID)
 	{
@@ -146,7 +140,6 @@ namespace RBX
 	}
 
 	// Finds the nearest face for a ball whose centre is inside the block.
-	// 00647ab0
 	GeoPairType Block::getBallInsideInfo(const G3D::Vector3& ray, const G3D::Vector3*& offset, NormalId& normalID)
 	{
 		float smallest = 1e30f;
@@ -173,7 +166,6 @@ namespace RBX
 	}
 
 	// Clamps a local point to the box and records which axes were clipped.
-	// 00647b90
 	void Block::projectToFace(G3D::Vector3& ray, G3D::Vector3int16& clip, int& onBorder)
 	{
 		onBorder = 0;
@@ -218,7 +210,6 @@ namespace RBX
 	}
 
 	// Projects a vertex to 2D coordinates on the given face.
-	// 00647c70
 	G3D::Vector2 Block::getProjectedVertex(const G3D::Vector3& vertex, NormalId normalID)
 	{
 		G3D::Vector2 answer(0, 0);
@@ -253,7 +244,6 @@ namespace RBX
 	}
 
 	// Returns the index of the face edge selected by the direction of the rotated axis.
-	// 00647d10
 	int Block::getClosestEdge(const G3D::Matrix3& rotation, NormalId normalID, G3D::Vector3& crossAxis)
 	{
 		G3D::Vector3 axisInBody;
@@ -278,7 +268,6 @@ namespace RBX
 	}
 
 	// Generates the eight corner vertices of a box from its half size.
-	// 00647e70
 	BlockTemplate::BlockTemplate(const G3D::Vector3& _corner)
 	{
 		float x = -fabsf(_corner.x);
@@ -301,7 +290,6 @@ namespace RBX
 	}
 
 	// Ray tests the box, handling rays that start inside it.
-	// 00647f40
 	bool Block::hitTest(const G3D::Ray& rayInMe, G3D::Vector3& localHitPoint, bool& inside)
 	{
 		G3D::Vector3 halfSize = gridSize * 0.5f;
@@ -322,10 +310,9 @@ namespace RBX
 	}
 
 	// Returns the largest extent of the rotated corners, used as a world-space half size.
-	// 00648270
 	G3D::Vector3 Block::getCenterToCorner(const G3D::Matrix3& rotation) const
 	{
-		if (cornerRadius < 3.0f) // 00648270: constant 3.0f at 0081e380
+		if (cornerRadius < 3.0f) // constant 3.0f at 0081e380
 			return G3D::Vector3(cornerRadius, cornerRadius, cornerRadius);
 
 		G3D::Vector3 maxValue = vector3Abs(rotation * vertices[0]);
@@ -335,7 +322,6 @@ namespace RBX
 	}
 
 	// Returns the cached vertices for a box size, creating them on first use.
-	// 00648f30
 	const G3D::Vector3* BlockTemplate::getVertices(const G3D::Vector3& corner)
 	{
 		BlockTemplates::iterator iter = blockTemplates.find(corner);
@@ -347,7 +333,6 @@ namespace RBX
 		return answer->vertices;
 	}
 
-	// 00648fd0
 	void Block::onSetSize()
 	{
 		vertices = BlockTemplate::getVertices(gridSize * -0.5f);
@@ -355,7 +340,6 @@ namespace RBX
 	}
 
 	// Deletes every cached box vertex template.
-	// 006490b0
 	BlockTemplate::BlockTemplates::~BlockTemplates()
 	{
 		iterator iter = begin();

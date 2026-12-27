@@ -151,8 +151,6 @@ void RBX::ViewNew::ViewRbxGfx::updateSkybox(Ogre::VisualEngine* engine)
 
 namespace RBX
 {
-// 004db7c0
-
 	namespace ViewNew
 	{
 		// Creates render chunks for new parts, textures and decals.
@@ -289,7 +287,7 @@ namespace RBX { namespace ViewNew {
 		    renderLibScene.reset();
 		    materialFactory.reset();
 		    textureManager.reset();
-		    ServiceProvider::find<Lighting>(dataModel.get()); // 004db574..004db578: call 004b3380 (find; it calls findServiceByClassName 00572a90, and create 004b3870 calls it)
+		    ServiceProvider::find<Lighting>(dataModel.get()); // call 004b3380 (find; it calls findServiceByClassName 00572a90, and create 004b3870 calls it)
 		    CylinderAlongXMesh::flushCache();
 		    SphereMesh::flushCache();
 		    PBBMesh::flushCache();
@@ -316,7 +314,7 @@ namespace RBX
 	ViewBase::~ViewBase() {}
 }
 
-// 004d8760: boost machinery instantiated for the functor whose typeid the binary names here
+// boost machinery instantiated for the functor whose typeid the binary names here
 
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx, boost::shared_ptr<RBX::Instance> >,
     boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > >
@@ -346,7 +344,6 @@ namespace RBX
 		}
 
 		// Applies the current lighting to the scene without the skybox.
-		// 004d9c90
 		void ViewRbxGfx::suppressSkybox()
 		{
 			Lighting* lighting = ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get()));

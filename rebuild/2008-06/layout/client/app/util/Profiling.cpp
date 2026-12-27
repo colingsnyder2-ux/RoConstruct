@@ -40,7 +40,7 @@ namespace RBX
 			return *this;
 		}
 
-		// 005c4340: the bucket span is read from the setting at 0094f638, not a literal (fld qword ptr [0094f638]).
+		// the bucket span is read from the setting at 0094f638, not a literal (fld qword ptr [0094f638]).
 		Profiler::Profiler(const char* name)
 		    : bucketTimeSpan(profilerBucketTimeSpan),
 		      currentBucket(0),

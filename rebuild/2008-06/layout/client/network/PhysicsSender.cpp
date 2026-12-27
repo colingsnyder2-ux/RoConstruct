@@ -49,21 +49,21 @@ namespace RBX
 		{
 			PartItems::nth_index<1>::type& index = items.get<1>();
 			PartItems::nth_index<1>::type::iterator& cursor = nextItem;
-			unsigned int maxBytes = this->replicator->peer->GetMTUSize(this->replicator->remotePlayerId);
+			unsigned int maxBytes = replicator->peer->GetMTUSize(replicator->remotePlayerId);
 			maxBytes += NetworkSettings::singleton().physicsMtuAdjust;
 			RakNet::BitStream packet(maxBytes);
 			int packets = 0;
 			bool open = false;
 
 			// BROWSER DEVIATION: only a client filters; fail open until its character exists.
-			bool clientPeer = dynamic_cast<Server::ClientProxy*>(this->replicator) == NULL;
+			bool clientPeer = dynamic_cast<Server::ClientProxy*>(replicator) == NULL;
 			ModelInstance* ownedCharacter = NULL;
 			if (clientPeer)
 			{
-				Player* player = this->replicator->findTargetPlayer();
+				Player* player = replicator->findTargetPlayer();
 				if (!player)
 				{
-					Players* players = ServiceProvider::find<Players>(this->replicator);
+					Players* players = ServiceProvider::find<Players>(replicator);
 					if (players)
 						player = players->getLocalPlayer();
 				}
@@ -112,18 +112,18 @@ namespace RBX
 
 				if ((unsigned int)packet.GetNumberOfBytesUsed() > maxBytes)
 				{
-					this->replicator->serializeId(packet, 0);
-					this->replicator->peer->Send(
-					    &packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0, this->replicator->remotePlayerId, false);
+					replicator->serializeId(packet, 0);
+					replicator->peer->Send(
+					    &packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0, replicator->remotePlayerId, false);
 					open = false;
 				}
 			}
 
 			if (open)
 			{
-				this->replicator->serializeId(packet, 0);
-				this->replicator->peer->Send(
-				    &packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0, this->replicator->remotePlayerId, false);
+				replicator->serializeId(packet, 0);
+				replicator->peer->Send(
+				    &packet, MEDIUM_PRIORITY, RELIABLE_SEQUENCED, 0, replicator->remotePlayerId, false);
 			}
 			return packets;
 		}
@@ -143,11 +143,11 @@ namespace RBX
 			++stepCount;
 			ModelInstance* character = 0;
 			G3D::CoordinateFrame playerFrame;
-			Player* player = this->replicator->findTargetPlayer();
+			Player* player = replicator->findTargetPlayer();
 			// BROWSER DEVIATION: Replicator::players can still be null early in a client's join.
 			if (!player)
 			{
-				Players* players = ServiceProvider::find<Players>(this->replicator);
+				Players* players = ServiceProvider::find<Players>(replicator);
 				if (players)
 					player = players->getLocalPlayer();
 			}
@@ -461,11 +461,11 @@ namespace RBX
 			int packetCount; // +0x130
 
 		private:
-			void closePacket(); // 004c9a10
+			void closePacket();
 		public:
-			JobSender(RoundRobinPhysicsSender& sender, RakPeerInterface* peer); // 004cbd40
-			~JobSender();                                                       // 004c9a70
-			bool report(SimJob* job);                                           // 004cac30
+			JobSender(RoundRobinPhysicsSender& sender, RakPeerInterface* peer);
+			~JobSender();
+			bool report(SimJob* job);
 		};
 
 		RoundRobinPhysicsSender::JobSender::JobSender(RoundRobinPhysicsSender& sender, RakPeerInterface* peer)

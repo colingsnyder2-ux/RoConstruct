@@ -11,7 +11,7 @@
 
 namespace RBX
 {
-	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output); // 0060f340
+	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output);
 
 	bool ModelInstance::askSetParent(const Instance* instance) const
 	{
@@ -26,7 +26,6 @@ namespace RBX
 			static_cast<ICharacterSubject*>(humanoid)->getIgnorePrims(primitives);
 	}
 
-	// 00598cc0
 	void ModelInstance::getMass()
 	{
 		volatile float mass = *(const float*)(*(const char* const*)((const char*)this + 0x2c8) + 0x8c);
@@ -124,7 +123,7 @@ namespace RBX
 #pragma warning(disable : 4355) // 'this' : used in base member initializer list
 
 	// Constructs a Model and registers PhysicalCharacter as an alias class name.
-	ModelInstance::ModelInstance() // 00585630
+	ModelInstance::ModelInstance()
 	    : Base("Model"),
 	      modelInPrimary(),
 	      primaryPart(NULL),
@@ -142,7 +141,7 @@ namespace RBX
 
 #pragma warning(pop)
 
-	ModelInstance::~ModelInstance() // 00584790
+	ModelInstance::~ModelInstance()
 	{
 	}
 
@@ -154,14 +153,14 @@ namespace RBX
 		FlagHeight.setDirty();
 	}
 
-	void ModelInstance::onExtentsChanged() const // 00583a20
+	void ModelInstance::onExtentsChanged() const
 	{
 		dirtyAll();
 		PVInstance::onExtentsChanged();
 	}
 
 	// Updates extents and adopts a pending primary part when it arrives.
-	void ModelInstance::onDescendentAdded(Instance* instance) // 00584620
+	void ModelInstance::onDescendentAdded(Instance* instance)
 	{
 		PVInstance::onDescendentAdded(instance);
 		dirtyAll();
@@ -176,7 +175,7 @@ namespace RBX
 	}
 
 	// Forgets a removed primary part and marks caches stale.
-	void ModelInstance::onDescendentRemoving(const boost::shared_ptr<Instance>& instance) // 00584670
+	void ModelInstance::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
 	{
 		if (primaryPart == instance.get())
 			primaryPart = NULL;
@@ -189,15 +188,15 @@ namespace RBX
 		PVInstance::onDescendentRemoving(instance);
 	}
 
-	// 00585050 / 00584fc0: vtable slots 7 / 8 of 00830dc4 (dynamic_cast to IModelModifier 00936908, modifiers +0x1ec,
+	// vtable slots 7 / 8 of 00830dc4 (dynamic_cast to IModelModifier 00936908, modifiers +0x1ec,
 	// push_back 004213a0 / erase 00459830).
-	void ModelInstance::onChildAdded(Instance* child) // 00585050
+	void ModelInstance::onChildAdded(Instance* child)
 	{
 		if (IModelModifier* modifier = dynamic_cast<IModelModifier*>(child))
 			modifiers.push_back(modifier);
 	}
 
-	void ModelInstance::onChildRemoving(Instance* child) // 00584fc0
+	void ModelInstance::onChildRemoving(Instance* child)
 	{
 		if (IModelModifier* modifier = dynamic_cast<IModelModifier*>(child))
 			modifiers.erase(std::find(modifiers.begin(), modifiers.end(), modifier));
@@ -214,7 +213,7 @@ namespace RBX
 	}
 
 	// Changes the primary part while keeping the model's orientation.
-	void ModelInstance::updatePrimaryPart(PartInstance* set) const // 00583a40
+	void ModelInstance::updatePrimaryPart(PartInstance* set) const
 	{
 		if (primaryPart == set)
 		{
@@ -275,7 +274,7 @@ namespace RBX
 	}
 
 	// Joins a part to its neighbours, or does so for each child of a model.
-	static void makeJ(Instance* instance) // 00584b30
+	static void makeJ(Instance* instance)
 	{
 		PartInstance* partInstance = dynamic_cast<PartInstance*>(instance);
 		if (partInstance)
@@ -290,13 +289,13 @@ namespace RBX
 		}
 	}
 
-	void ModelInstance::makeJoints() // 00584b90
+	void ModelInstance::makeJoints()
 	{
 		for_eachChild(makeJ);
 	}
 
 	// Destroys the joints of a part, or of every child of a model.
-	static void breakJ(Instance* instance) // 00584ba0
+	static void breakJ(Instance* instance)
 	{
 		PartInstance* partInstance = dynamic_cast<PartInstance*>(instance);
 		if (partInstance)
@@ -311,7 +310,7 @@ namespace RBX
 		}
 	}
 
-	void ModelInstance::breakJoints() // 00584c00
+	void ModelInstance::breakJoints()
 	{
 		for_eachChild(breakJ);
 	}
@@ -326,7 +325,6 @@ namespace RBX
 	}
 
 	// Returns the chosen primary part, or else the child part with the largest footprint.
-	// 00584100
 	PartInstance* ModelInstance::getPrimaryPartInternal() const
 	{
 		if (primaryPart)
@@ -359,7 +357,7 @@ namespace RBX
 	}
 
 	// tool/DragUtilities.h has no 2008 declaration of it.
-	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output); // 0060f340
+	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output);
 
 	// Unions all part extents in the model's own frame.
 	Extents ModelInstance::computeLocalGridExtents() const
@@ -380,13 +378,13 @@ namespace RBX
 		return primitives.size() > 0 ? answer : Extents::zero();
 	}
 
-	Extents ModelInstance::computeWorldGridExtents() const // 00583c90
+	Extents ModelInstance::computeWorldGridExtents() const
 	{
 		return LocalGridExtents.getValue().express(getLocation(), G3D::CoordinateFrame());
 	}
 
 	// Applies an old style stored offset down the child hierarchy.
-	void ModelInstance::legacyTraverseState(const G3D::CoordinateFrame& parentState) // 005841e0
+	void ModelInstance::legacyTraverseState(const G3D::CoordinateFrame& parentState)
 	{
 		if (children)
 		{
@@ -406,7 +404,7 @@ namespace RBX
 	}
 
 	// Returns the model's frame from its primary part, or identity.
-	const G3D::CoordinateFrame ModelInstance::getLocation() const // 00583cf0
+	const G3D::CoordinateFrame ModelInstance::getLocation() const
 	{
 		if (getPrimaryPartConst())
 		{
@@ -418,7 +416,7 @@ namespace RBX
 	}
 
 	// Returns true if the ray hits any child.
-	bool ModelInstance::hitTest(const G3D::Ray& worldRay, G3D::Vector3& worldHitPoint) // 00584280
+	bool ModelInstance::hitTest(const G3D::Ray& worldRay, G3D::Vector3& worldHitPoint)
 	{
 		for (size_t i = 0; i < numChildren(); ++i)
 		{
@@ -434,7 +432,7 @@ namespace RBX
 		return false;
 	}
 
-	// 00584310 / 00584360: isTopLevelPVInstance (005840a0, getTypedRoot<PVInstance> 005836d0) is inlined here.
+	// isTopLevelPVInstance (005840a0, getTypedRoot<PVInstance> 005836d0) is inlined here.
 	bool ModelInstance::shouldRender3dAdorn() const
 	{
 		return isTopLevelPVInstance() && showModelCoord;
@@ -462,7 +460,7 @@ namespace RBX
 	}
 
 	// Passes camera closeness on to child camera subjects.
-	void ModelInstance::onCameraNear(float distance) // 005843c0
+	void ModelInstance::onCameraNear(float distance)
 	{
 		for (size_t i = 0; i < numChildren(); ++i)
 		{
@@ -515,8 +513,8 @@ struct InitVec3
 	InitVec3(float _x, float _y, float _z) : x(_x), y(_y), z(_z) {}
 };
 
-static InitVec3 g_vec3Inf((float)g3dInf(), (float)g3dInf(), (float)g3dInf()); // 007f25e0 -> 00973834
-static InitVec3 g_vec3Nan((float)g3dNan(), (float)g3dNan(), (float)g3dNan()); // 007f2640 -> 00973828
+static InitVec3 g_vec3Inf((float)g3dInf(), (float)g3dInf(), (float)g3dInf());
+static InitVec3 g_vec3Nan((float)g3dNan(), (float)g3dNan(), (float)g3dNan());
 
 namespace RBX
 {

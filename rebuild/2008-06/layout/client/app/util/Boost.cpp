@@ -36,7 +36,7 @@ namespace RBX
 		}
 	}
 
-	void set_thread_name(const char* name); // 00596db0
+	void set_thread_name(const char* name);
 
 	class ThreadPrioritySetter
 	{
@@ -51,7 +51,6 @@ namespace RBX
 		{
 		}
 
-		// 00595ae0
 		~ThreadPrioritySetter()
 		{
 			if (success)
@@ -60,7 +59,7 @@ namespace RBX
 	};
 
 	// Thread entry that names the thread, sets its priority and runs the function, catching exceptions.
-	// 00596ea0: INFERRED signature, the thread priority (ebp+0x28) follows the by-value name.
+	// INFERRED signature, the thread priority (ebp+0x28) follows the by-value name.
 	void run_in_background(const boost::function0<void>& threadfunc, std::string name, int priority)
 	{
 		try
@@ -84,9 +83,7 @@ typedef boost::_bi::bind_t<void, void(__cdecl*)(const boost::function0<void>&, R
         boost::_bi::value<bool> > >
     PrintExceptionBind;
 
-// 00577650
-
-// 0057b760: function0<void>::function0<PrintExceptionBind> (INFERRED explicit instantiation).
+// function0<void>::function0<PrintExceptionBind> (INFERRED explicit instantiation).
 #pragma inline_depth(0)
 
 // 00577970 boost::bind(&StandardOut::print_exception, function0<void>, MessageType, bool), called with 005696f0.
@@ -115,7 +112,6 @@ struct fn_00596400_Node
 extern const char* defaultThreadName;
 
 // Returns the current thread's name, or the default name if none was set.
-// 00596e60
 const char* currentThreadName()
 {
 	boost::call_once(&RBX::boost_detail::init_foo, RBX::boost_detail::once_init_foo);
@@ -489,7 +485,7 @@ namespace boost
 
 namespace RBX
 {
-	bool threadNamingEnabled; // 00949874
+	bool threadNamingEnabled;
 
 	// Thread naming hook; its guarded body is empty here.
 	void SetThreadName(DWORD, const char*)

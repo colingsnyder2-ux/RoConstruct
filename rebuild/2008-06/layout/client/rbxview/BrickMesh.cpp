@@ -7,7 +7,7 @@
 bool bevelsRequested = true;
 
 // Compares two vectors component by component.
-static int orderedCompare(const G3D::Vector3& a, const G3D::Vector3& b) // 004dc360
+static int orderedCompare(const G3D::Vector3& a, const G3D::Vector3& b)
 {
 	if (a.x < b.x)
 		return -1;
@@ -45,7 +45,7 @@ inline bool Lookup::operator<(const Lookup& other) const
 }
 
 // Appends a quad to the index list as two triangles.
-static void appendQuad(std::vector<unsigned short>& indices, int a, int b, int c, int d) // 004de1d0
+static void appendQuad(std::vector<unsigned short>& indices, int a, int b, int c, int d)
 {
 	indices.push_back(a);
 	indices.push_back(b);

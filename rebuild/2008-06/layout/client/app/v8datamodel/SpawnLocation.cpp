@@ -31,7 +31,6 @@ namespace RBX
 	}
 
 	// Places a player's model at a random spawn open to their team, adding a temporary force field.
-	// 005d2b80
 	void SpawnerService::SpawnPlayer(boost::shared_ptr<ModelInstance> model, Network::Player* p)
 	{
 		Workspace* workspace = ServiceProvider::find<Workspace>(this);
@@ -78,20 +77,17 @@ namespace RBX
 		workspace->moveToPoint(model.get(), dropPoint);
 	}
 
-	// 005d30c0.
 	SpawnerService::SpawnerService()
 	{
 		setName("SpawnerService");
 		Instance::propArchivable.setValue(this, false);
 	}
 
-	// 005d2320
 	void SpawnerService::ClearSpawners()
 	{
 		spawners.clear();
 	}
 
-	// 005d3490
 	SpawnLocation::SpawnLocation()
 		: neutral(true),
 		  allowTeamChangeOnTouch(false),
@@ -126,7 +122,6 @@ namespace RBX
 	}
 
 	// Registers the pad with the spawner service and touch events, undoing both on removal.
-	// 005d37d0
 	void SpawnLocation::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		if (oldProvider == NULL)

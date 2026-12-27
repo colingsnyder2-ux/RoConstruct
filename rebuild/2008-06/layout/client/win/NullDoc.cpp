@@ -12,7 +12,7 @@ ON_WM_CREATE()
 ON_WM_NCDESTROY()
 END_MESSAGE_MAP()
 
-// 00433130: drop the frame's menu and give the pane a clean (borderless, no client edge) look.
+// drop the frame's menu and give the pane a clean (borderless, no client edge) look.
 int CBrowserFrameWnd::OnCreate(LPCREATESTRUCT lpCreateStruct)
 {
 	if (CFrameWnd::OnCreate(lpCreateStruct) == -1)
