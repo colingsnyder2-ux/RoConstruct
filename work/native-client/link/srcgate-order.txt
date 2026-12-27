@@ -220,7 +220,6 @@ client_app_v8datamodel_Commands.cpp.obj
 client_app_v8datamodel_CustomMesh.cpp.obj
 client_app_v8datamodel_DebrisService.cpp.obj
 client_app_v8datamodel_DebugSettings.cpp.obj
-client_app_util_MutexLockLock.cpp.obj
 client_app_v8datamodel_DocumentInitialize.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
 client_app_v8datamodel_FactoryProductCreatorsNames.cpp.obj
