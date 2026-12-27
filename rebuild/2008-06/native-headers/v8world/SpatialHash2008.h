@@ -88,6 +88,20 @@ namespace RBX
 		int hashId;                                     // +0x18
 		Vector3int32 gridId;                            // +0x1c
 		SpatialTreeNode* next;                          // +0x28
+#ifdef __LAYOUT_OVERLAY__
+		// INFERRED: newTreeNode 006596d0 zeroes gridId and then sets the other fields of a fresh node inside the `new` null check.
+		SpatialTreeNode() : gridId() { reset(); }
+		void reset()
+		{
+			refCount = 0;
+			level = 0xffff;
+			hashId = -1;
+			next = NULL;
+			childMask = 0;
+			for (int i = 0; i < 8; ++i)
+				children[i] = 0xffff;
+		}
+#endif
 	};
 
 	struct SpatialBucket
