@@ -450,8 +450,6 @@ namespace RBX
 		return descriptor;
 	}
 
-	template DescribedCreatable<ChangeHistoryService, Instance, sChangeHistoryService>::DescribedCreatable(const char*);
-
 	template<>
 	ChangeHistoryService* ServiceProvider::find<ChangeHistoryService>(const Instance* context)
 	{
@@ -613,10 +611,6 @@ namespace RBX
 	HistoryRecord::~HistoryRecord() {}
 
 	HistoryItem::~HistoryItem() {}
-
-	template const Name& Name::declare<sDecal>();
-	template const Name& Name::declare<sTexture>();
-	template const Name& Name::declare<sPart>();
 
 	std::string DataModel::doHttpGet(std::string url)
 	{

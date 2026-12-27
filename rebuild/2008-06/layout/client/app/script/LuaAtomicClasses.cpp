@@ -1,17 +1,12 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "LuaBridge2008/LuaBridge2008.h"
 #include "G3D/Quat.h"
-#include "v8tree/Service.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
 #include "LuaBridge2008/LuaSignalBridge2008.h"
 #include "LuaBridge2008/LuaArguments2008.h"
 #include "util/Sound.h"
 #include "v8datamodel/DataModel.h"
 #include "gui/Gui.h"
-#include <boost/thread/tss.hpp>
 #include "AppLeaves2008/DHTMLWindow2008.h"
-#include "script/Script.h"
-#include "LuaBridge2008/LuaInstanceBridge2008.h"
 
 using namespace RBX;
 using namespace RBX::Lua;
@@ -823,8 +818,6 @@ namespace RBX
 	        static_cast<Reflection::FunctionDescriptor::Security>(0));
 }
 
-template int Bridge<G3D::Color3, true>::on_newindex(lua_State*);
-
 using namespace RBX::Reflection;
 
 namespace RBX { namespace Lua {
@@ -838,6 +831,10 @@ namespace RBX { namespace Lua {
 		template<> const char* Bridge<AllEnumDescriptorsPtr, true>::className = "Enums";       // exe 0095b1d4 (as ,false)
 		template<> const char* Bridge<EnumDescriptorPtr, true>::className = "Enum";            // exe 0095b1d8 (as ,false)
 		template<> const char* Bridge<boost::shared_ptr<RBX::Instance>, true>::className = "Object"; // exe 0095af74 (DescribedBase)
+		template<> const char* Bridge<boost::shared_ptr<Reflection::DescribedBase>, false>::className = "Object";
+		template<> const char* Bridge<boost::shared_ptr<Reflection::SignalInstance>, false>::className = "RBXScriptSignal";
+		template<> const char* Bridge<boost::signals::connection, true>::className = "RBXScriptConnection";
+		template<> const char* Bridge<boost::shared_ptr<ThreadRef::Node>, true>::className = "shared_ptr<ThreadRef::Node>";
 
 #define CANNOT_ASSIGN(T) \
 template<> void Bridge<T, true>::on_newindex(T& object, const char* name, lua_State* L) \
@@ -1316,11 +1313,6 @@ namespace RBX
 		{
 			return FunctionRef(L, index);
 		}
-
-		template bool Bridge<EnumDescriptorItemPtr, false>::getValue<EnumDescriptorItemPtr>(
-		    lua_State*, size_t, EnumDescriptorItemPtr&);
-		template bool SharedPtrBridge<Reflection::DescribedBase>::getPtr<boost::shared_ptr<Reflection::DescribedBase> >(
-		    lua_State*, size_t, boost::shared_ptr<Reflection::DescribedBase>&);
 	}
 
 	namespace Reflection
@@ -1542,9 +1534,6 @@ int Bridge<AllEnumDescriptorsPtr, false>::on_index(const AllEnumDescriptorsPtr& 
 	throw std::runtime_error(G3D::format("%s is not a valid EnumItem", name));
 }
 
-template int Bridge<AllEnumDescriptorsPtr, false>::on_newindex(lua_State*);
-template int Bridge<EnumDescriptorPtr, false>::on_newindex(lua_State*);
-template int Bridge<EnumDescriptorItemPtr, false>::on_newindex(lua_State*);
 #pragma float_control(pop)
 
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, DHTMLWindow, RBX::Lua::FunctionRef>,
@@ -1589,21 +1578,9 @@ namespace RBX
 				return 1;
 			}
 		};
-	}
-}
 
 // @005aa000 pushTable<vector<Value>::const_iterator> (200 B)
-template int RBX::Lua::LuaArguments::pushTable<std::vector<RBX::Reflection::Value>::const_iterator>(
-    std::vector<RBX::Reflection::Value>::const_iterator, std::vector<RBX::Reflection::Value>::const_iterator,
-    lua_State* const);
-template int RBX::Lua::LuaArguments::pushTable<std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator>(
-    std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator,
-    std::vector<boost::shared_ptr<RBX::Instance> >::const_iterator, lua_State* const);
 
-namespace RBX
-{
-	namespace Lua
-	{
 		// 005aba50
 		int LuaArguments::push(const Reflection::Value& value, lua_State* const L)
 		{
@@ -1722,11 +1699,6 @@ namespace RBX
 }
 
 // INFERRED: the exe only has Bridge<shared_ptr<Node>, true> (593be0 on_index, 005aaa30/005ab6c0 registerClass); instantiating SharedPtrBridge<Node> would add the non-existent Bridge<..., false> base members, so it is omitted.
-
-template boost::function0<void, std::allocator<boost::function_base> >::function0(
-    F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);
-template void RBX::Name::callDoDeclare<RBX::sLocalScript>();
-template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Lua::ThreadRef::Node>, true>;
 
 template<>
 int SignalBridge::on_index(const boost::shared_ptr<Reflection::SignalInstance>& object, const char* name, lua_State* L)
@@ -1963,16 +1935,5 @@ int SignalConnectionBridge::disconnect(lua_State* L)
 	return 0;
 }
 
-template int Bridge<boost::shared_ptr<Reflection::SignalInstance>, false>::on_newindex(lua_State*);
-template class RBX::Lua::Bridge<boost::signals::connection, 1>;
-template class RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>;
-template class boost::shared_ptr<boost::mutex>;
-template class boost::shared_ptr<boost::signals::connection>;
-template class std::_Vector_const_iterator<boost::any, std::allocator<boost::any> >;
-
 template class RBX::Lua::Bridge<boost::signals::connection, true>;
 template class RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>, false>;
-template bool RBX::Lua::Bridge<boost::shared_ptr<RBX::Reflection::DescribedBase>,
-    false>::getValue<RBX::Reflection::Value>(lua_State*, size_t, RBX::Reflection::Value&);
-template bool RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>::getPtr<RBX::Reflection::Value>(
-    lua_State*, size_t, RBX::Reflection::Value&);

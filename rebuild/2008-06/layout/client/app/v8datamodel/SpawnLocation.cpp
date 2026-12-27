@@ -84,6 +84,12 @@ namespace RBX
 		Instance::propArchivable.setValue(this, false);
 	}
 
+	// 005d2320
+	void SpawnerService::ClearSpawners()
+	{
+		spawners.clear();
+	}
+
 	// 005d3490
 	SpawnLocation::SpawnLocation()
 		: neutral(true),
@@ -137,11 +143,5 @@ namespace RBX
 			SpawnerService* spawnerService = oldProvider ? oldProvider->find<SpawnerService>() : NULL;
 			spawnerService->UnregisterSpawner(this);
 		}
-	}
-
-	// 005d2320
-	void SpawnerService::ClearSpawners()
-	{
-		spawners.clear();
 	}
 }

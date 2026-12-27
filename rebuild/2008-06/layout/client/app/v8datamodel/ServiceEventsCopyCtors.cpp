@@ -23,37 +23,13 @@ namespace RBX
 
 	ServiceAdded::ServiceAdded(const ServiceAdded& other) : service(other.service) {}
 
-	template void Notifier<Instance, ChildAdded>::raise(ChildAdded, Listener<Instance, ChildAdded>*) const;
-	template void Notifier<Instance, ChildRemoved>::raise(ChildRemoved, Listener<Instance, ChildRemoved>*) const;
-	template void Notifier<Instance, DescendantRemoving>::raise(
-	    DescendantRemoving, Listener<Instance, DescendantRemoving>*) const;
 	template void Notifier<ServiceProvider, ServiceRemoving>::raise(
 	    ServiceRemoving, Listener<ServiceProvider, ServiceRemoving>*) const;
 
-	template void Notifier<Instance, ChildAdded>::raise(ChildAdded) const throw();            // 005584c0
-	template void Notifier<Instance, ChildRemoved>::raise(ChildRemoved) const throw();        // 00558590
 	template void Notifier<ServiceProvider, ServiceAdded>::raise(ServiceAdded) const throw(); // 005728f0
-
-	namespace Reflection
-	{
-		template class BoundFuncDesc<RBX::Instance, boost::shared_ptr<RBX::Instance>(std::string, bool), 2>;
-		template class BoundFuncDesc<RBX::DataModel, std::string(std::string, bool), 2>;
-		template class BoundFuncDesc<RBX::DataModel, void(), 0>;
-	}
 }
 
 CRobloxModule _AtlModule; // 0096dbb4: dynamic initializer 007ef7d0, atexit destructor 007fae10
-
-namespace boost
-{
-	namespace _bi
-	{
-		template boost::shared_ptr<const RBX::Instance> list1<boost::arg<1> >::operator()<
-		    boost::shared_ptr<const RBX::Instance>, boost::shared_ptr<RBX::Instance>(__cdecl*)(RBX::Instance*),
-		    list1<RBX::Instance*&> >(type<boost::shared_ptr<const RBX::Instance> >,
-		    boost::shared_ptr<RBX::Instance>(__cdecl*&)(RBX::Instance*), list1<RBX::Instance*&>&, long);
-	}
-}
 
 // INFERRED: std::allocator<void> (boost default) over the byte-identical
 

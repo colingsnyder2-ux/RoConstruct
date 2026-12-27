@@ -27,6 +27,8 @@ namespace RBX
 		state->setDirty(true);
 	}
 
+	CameraVerb::CameraVerb(std::string name, Workspace* ws) : Verb(ws, name), workspace(ws), selection(ws) {}
+
 	void CameraPanLeftCommand::doIt(IDataState* state)
 	{
 		workspace->getCamera()->panUnits(-1);
@@ -46,11 +48,23 @@ namespace RBX
 			CameraVerb::doIt(state);
 	}
 
+	bool CameraTiltUpCommand::isEnabled() const
+	{
+		Camera* camera = workspace->getCamera();
+		return camera->canTilt(-1);
+	}
+
 	void CameraTiltDownCommand::doIt(IDataState* state)
 	{
 		Camera* camera = workspace->getCamera();
 		if (camera->tiltUnits(1))
 			CameraVerb::doIt(state);
+	}
+
+	bool CameraTiltDownCommand::isEnabled() const
+	{
+		Camera* camera = workspace->getCamera();
+		return camera->canTilt(1);
 	}
 
 	void CameraZoomInCommand::doIt(IDataState* state)
@@ -60,11 +74,23 @@ namespace RBX
 			CameraVerb::doIt(state);
 	}
 
+	bool CameraZoomInCommand::isEnabled() const
+	{
+		Camera* camera = workspace->getCamera();
+		return camera->canZoom(1);
+	}
+
 	void CameraZoomOutCommand::doIt(IDataState* state)
 	{
 		Camera* camera = workspace->getCamera();
 		if (camera->zoom(-1.0f))
 			CameraVerb::doIt(state);
+	}
+
+	bool CameraZoomOutCommand::isEnabled() const
+	{
+		Camera* camera = workspace->getCamera();
+		return camera->canZoom(-1);
 	}
 
 	void CameraModelViewCommand::doIt(IDataState* state)
@@ -720,9 +746,6 @@ namespace RBX
 		dataModel->getWorkspace()->getWorld()->getContactManager().doStats();
 	}
 
-	template ModelInstance* FilteredSelection<ModelInstance>::findFirst(bool (*)(ModelInstance*));
-	template PVInstance* FilteredSelection<PVInstance>::findFirst(bool (*)(PVInstance*));
-
 	struct UngroupOperation
 	{
 		std::vector<Instance*>* children;
@@ -968,8 +991,6 @@ namespace RBX
 		std::for_each(selected->items().begin(), selected->items().end(), ApplyController(value));
 	}
 
-	template PVInstance* FilteredSelection<PVInstance>::findDifferent(Controller::ControllerType);
-
 	void recordCameraHistory(const char*, const Instance*);
 
 	void recordCameraHistory(const char*, const Instance*);
@@ -989,30 +1010,4 @@ namespace RBX
 		recordCameraHistory(getName().c_str(), workspace.get());
 		state->setDirty(true);
 	}
-
-	bool CameraTiltUpCommand::isEnabled() const
-	{
-		Camera* camera = workspace->getCamera();
-		return camera->canTilt(-1);
-	}
-
-	bool CameraTiltDownCommand::isEnabled() const
-	{
-		Camera* camera = workspace->getCamera();
-		return camera->canTilt(1);
-	}
-
-	bool CameraZoomInCommand::isEnabled() const
-	{
-		Camera* camera = workspace->getCamera();
-		return camera->canZoom(1);
-	}
-
-	bool CameraZoomOutCommand::isEnabled() const
-	{
-		Camera* camera = workspace->getCamera();
-		return camera->canZoom(-1);
-	}
-
-	CameraVerb::CameraVerb(std::string name, Workspace* ws) : Verb(ws, name), workspace(ws), selection(ws) {}
 }

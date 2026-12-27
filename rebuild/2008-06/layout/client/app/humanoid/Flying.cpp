@@ -7,6 +7,8 @@ namespace RBX
 {
 	namespace HUMAN
 	{
+		const char sFlying[] = "Flying";
+
 		Flying::Flying(Humanoid* humanoid) : Base(humanoid, 300.0f, 50.0f) {}
 
 		void Flying::onComputeForce(float dt) {}

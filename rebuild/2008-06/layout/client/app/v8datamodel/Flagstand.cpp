@@ -44,8 +44,6 @@ FlagStand* FlagStandService::FindStandWithFlag(Flag* f) {
  return NULL;
 }
 
-	template DebrisService* ServiceProvider::find<DebrisService>() const; // 005d2530
-
 	const char sFlagStandService[] = "FlagStandService";
 
 	// 0062ccd0

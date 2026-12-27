@@ -2,15 +2,10 @@
 #include "humanoid/Humanoid2008.h"
 #include "AppDraw/DrawAdorn.h"
 #include "Network/Players.h" // findLocalCharacter 0049aca0 (getLocalHumanoidFromContext 005d9bb0)
-#include "v8datamodel/PartInstance.h" // getIntendedMovementVector(bool) 005d9a50: getCoordinateFrame 00598cb0
 #include "v8datamodel/Workspace.h"    // native (read only): getWorldIfInWorkspace 005a3390, findWorkspace 005a3380
 #include "v8datamodel/Teams.h" // native (read only): getTeamColorForHumanoid 005d6180
 #include "util/Color.h"        // Color::lightGreen 005d7560
-#include "util/Rect.h"
 #include "reflection/reflection.inl"
-#include "util/Object.h"
-#include "v8datamodel/ModelInstance.h"
-#include <vector>
 #include "v8datamodel/ForceField.h"
 #include "v8datamodel/JointInstance.h"
 #include "humanoid/HumanoidStates1.h"
@@ -457,30 +452,6 @@ namespace RBX
 	}
 
 	float (Humanoid::* const forceGetMaxHealth)() const = &Humanoid::getMaxHealth;
-
-	Reflection::PropDescriptor<Humanoid, float>* forcePropDescriptorCtor()
-	{
-		return new Reflection::PropDescriptor<Humanoid, float>("MaxHealth", "Game", &Humanoid::getMaxHealth,
-		    &Humanoid::setMaxHealth, Reflection::PropertyDescriptor::STANDARD);
-	}
-
-	Reflection::PropDescriptor<Humanoid, G3D::Vector3>* forcePropVector3RefCtor()
-	{
-		return new Reflection::PropDescriptor<Humanoid, G3D::Vector3>("WalkToPoint", "Control",
-		    &Humanoid::getWalkToPoint, &Humanoid::setWalkToPoint, Reflection::PropertyDescriptor::STREAMING);
-	}
-
-	Reflection::PropDescriptor<Humanoid, G3D::Vector3>* forcePropVector3ValueCtor()
-	{
-		return new Reflection::PropDescriptor<Humanoid, G3D::Vector3>("WalkDirection", "Control",
-		    &Humanoid::getWalkDirection, &Humanoid::setWalkDirection, Reflection::PropertyDescriptor::STREAMING);
-	}
-
-	Reflection::PropDescriptor<Humanoid, bool>* forcePropBoolCtor()
-	{
-		return new Reflection::PropDescriptor<Humanoid, bool>(
-		    "Jump", "Control", &Humanoid::getJump, &Humanoid::setJump, Reflection::PropertyDescriptor::STREAMING);
-	}
 }
 
 namespace

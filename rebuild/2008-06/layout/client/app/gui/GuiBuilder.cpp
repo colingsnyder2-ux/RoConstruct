@@ -2,11 +2,8 @@
 
 #include "gui/EquationDisplay.h"
 #include "Network/Client2008.h"
-#include "Network/Server2008.h"
-#include "Network/Players.h"
 #include "gui/WidgetChat.h"
 #include "util/Sound.h"
-#include "util/Evaluator.h"
 #include "GuiHud2008/GuiBuilder2008.h"
 #include "gui/HealthHud.h"
 #include "gui/ScoreHud.h"

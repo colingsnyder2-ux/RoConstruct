@@ -18,7 +18,6 @@
 #include "v8datamodel/ModelInstance.h"
 #include <mbctype.h>
 #include <ddraw.h>
-#include <boost/thread/detail/config.hpp>
 #include "timeconv.inl"
 
 namespace RBX
@@ -93,11 +92,6 @@ typedef boost::_bi::bind_t<void, void(__cdecl*)(const boost::function0<void>&, R
 // emitted by use; inline_depth(0) keeps it out of line like the original.
 #pragma inline_depth(0)
 
-void rbxMakePrintExceptionFn(boost::function0<void>* out, PrintExceptionBind b)
-{
-	new (out) boost::function0<void>(b);
-}
-
 // 00577970 boost::bind(&StandardOut::print_exception, function0<void>, MessageType, bool), called with 005696f0.
 
 // The other asynchronous DataModel helper 0057be10 wraps a two-string bind of a std::string(std::string, std::string)
@@ -105,12 +99,6 @@ void rbxMakePrintExceptionFn(boost::function0<void>* out, PrintExceptionBind b)
 typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string, std::string),
     boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > >
     StringPairBind;
-
-// 00577ae0
-void rbxMakeStringPairFn(boost::function0<std::string>* out, StringPairBind b)
-{
-	new (out) boost::function0<std::string>(b);
-}
 
 #pragma inline_depth()
 
@@ -139,9 +127,6 @@ const char* currentThreadName()
 
 const char* defaultThreadName = "rbx_thread";
 
-template std::streamsize boost::iostreams::detail::copy_impl(
-    boost::reference_wrapper<std::istream>, boost::reference_wrapper<std::ostream>, std::streamsize);
-
 boost::mutex& __cdecl moo2()
 {
 	static boost::mutex m;
@@ -158,19 +143,7 @@ namespace boost
 			throw std::bad_cast("bad cast");
 		return tmp;
 	}
-
-	template RBX::ModelInstance* polymorphic_cast<RBX::ModelInstance*, RBX::Reflection::DescribedBase>(
-	    RBX::Reflection::DescribedBase*);
 }
-
-typedef RBX::Reflection::SignalDescImpl<1, void(G3D::CoordinateFrame)>::GenericSlotAdapter F;
-
-typedef RBX::Creatable<RBX::Instance>::Deleter D_;
-template<class T> boost::shared_ptr<T> mk_(T* s) { return boost::shared_ptr<T>(s, D_()); }
-#define MK(T, N) boost::shared_ptr<T> mkA##N(T* s) { return mk_<T>(s); } boost::shared_ptr<T> mkB##N(T* s) { return mk_<T>(s); } boost::shared_ptr<T> mkC##N(T* s) { return mk_<T>(s); }
-MK(RBX::ScriptContext, 1)
-MK(RBX::Stats::TypedStatsItem<bool>, 2)
-MK(RBX::FilteredSelection<RBX::Instance>, 3)
 
 #if defined(BOOST_HAS_WINTHREADS)
 #if !defined(BOOST_NO_THREADEX)

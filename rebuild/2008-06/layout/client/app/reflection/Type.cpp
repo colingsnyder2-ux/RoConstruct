@@ -38,6 +38,12 @@ namespace RBX
 		Value::Value() : _type(&Type::singleton<void>()) {}
 
 		SignatureDescriptor::SignatureDescriptor() : resultType(&Type::singleton<void>()) {}
+
+		void SignatureDescriptor::addArgument(const Name& name, const Type& type, const Value& defaultValue)
+		{
+			Item item = {&name, &type, defaultValue};
+			arguments.push_back(item);
+		}
 	}
 }
 
@@ -85,11 +91,5 @@ namespace RBX
 		{
 			allPropertyDescriptors();
 		}
-
-	void SignatureDescriptor::addArgument(const Name& name, const Type& type, const Value& defaultValue)
-	{
-		Item item = {&name, &type, defaultValue};
-		arguments.push_back(item);
-	}
 }
 }

@@ -10,40 +10,22 @@
 #include "v8datamodel/ChangeHistoryService.h"
 
 // 005a4af0
-template boost::shared_ptr<RBX::Stats::TypedStatsItem<int> > RBX::Creatable<RBX::Instance>::create<
-    RBX::Stats::TypedStatsItem<int>, boost::function0<int, std::allocator<boost::function_base> > >(
-    boost::function0<int, std::allocator<boost::function_base> >);
 
 // 005a4bd0
-template boost::shared_ptr<RBX::Stats::TypedStatsItem<unsigned int> > RBX::Creatable<RBX::Instance>::create<
-    RBX::Stats::TypedStatsItem<unsigned int>, boost::function0<unsigned int, std::allocator<boost::function_base> > >(
-    boost::function0<unsigned int, std::allocator<boost::function_base> >);
 
 // 005a4cb0
-template boost::shared_ptr<RBX::Stats::TypedStatsItem<G3D::Stopwatch> > RBX::Creatable<RBX::Instance>::create<
-    RBX::Stats::TypedStatsItem<G3D::Stopwatch>,
-    boost::function0<G3D::Stopwatch, std::allocator<boost::function_base> > >(
-    boost::function0<G3D::Stopwatch, std::allocator<boost::function_base> >);
 
 namespace RBX
 {
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	const typename FactoryProduct<Class, DerivedClass, ClassName>::Creator
 	    FactoryProduct<Class, DerivedClass, ClassName>::creator;
-}
 
 // getCreator() is public, creator private: calling it for each class emits the creator object, its initializer
 // and its atexit destructor.
 
 // INFERRED: scalar deleting destructor of a class derived from HUMAN::HumanoidState (two vtable pointers).
 
-template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget,
-    RBX::sLocalBackpackItem>::getCreator();
-template const RBX::ICreator& RBX::FactoryProduct<RBX::LocalBackpack, RBX::RelativePanel,
-    RBX::sLocalBackpack>::getCreator();
-
-namespace RBX
-{
 	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output); // 0060f340
 
 	bool ModelInstance::askSetParent(const Instance* instance) const
@@ -124,8 +106,6 @@ namespace RBX
 // ConvexHull2<float>::SortedVertex::operator!=
 // stdext::unchecked_copy<Vertex*,Vertex*>
 }
-
-template class RBX::ComputeProp<RBX::Extents, RBX::ModelInstance>;
 
 static bool physicalCharacterHacked = false;
 
@@ -504,38 +484,7 @@ namespace RBX
 	{
 		template G3D::CoordinateFrame Value::get<G3D::CoordinateFrame>() const;
 	}
-}
 
-template class Vector6<enum RBX::SurfaceType>;
-template class boost::scoped_ptr<G3D::CoordinateFrame>;
-template class boost::scoped_ptr<RBX::Primitive>;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::IModelModifier*> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Primitive const*> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::Reflection::SignatureDescriptor::Item> >;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<std::pair<RBX::Name const* const, RBX::ICreator const*> > >;
-template class std::_List_ptr<RBX::Reflection::SignatureDescriptor::Item,
-    std::allocator<RBX::Reflection::SignatureDescriptor::Item> >;
-template class std::_List_val<RBX::Reflection::SignatureDescriptor::Item,
-    std::allocator<RBX::Reflection::SignatureDescriptor::Item> >;
-template class std::_Tmap_traits<RBX::Name const*, RBX::ICreator const*, std::less<RBX::Name const*>,
-    std::allocator<std::pair<RBX::Name const* const, RBX::ICreator const*> >, 0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const*, RBX::ICreator const*, std::less<RBX::Name const*>,
-    std::allocator<std::pair<RBX::Name const* const, RBX::ICreator const*> >, 0> >;
-template class std::allocator<std::_List_nod<RBX::Reflection::SignatureDescriptor::Item,
-    std::allocator<RBX::Reflection::SignatureDescriptor::Item> >::_Node*>;
-template class std::allocator<
-    std::_Tree_nod<std::_Tmap_traits<RBX::Name const*, RBX::ICreator const*, std::less<RBX::Name const*>,
-        std::allocator<std::pair<RBX::Name const* const, RBX::ICreator const*> >, 0> >::_Node*>;
-template class std::allocator<std::pair<RBX::Name const* const, RBX::ICreator const*> >;
-template class std::vector<RBX::IModelModifier*, std::allocator<RBX::IModelModifier*> >;
-template class std::vector<RBX::Primitive const*, std::allocator<RBX::Primitive const*> >;
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ModelInstance, RBX::PVInstance,
-    RBX::sModel>::Creator::create() const;
-
-namespace RBX
-{
 	char sModelSetFrontTool[] = "ModelSetFront";
 
 	const std::string ModelSetFrontTool::getCursorName() const

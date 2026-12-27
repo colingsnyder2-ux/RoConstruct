@@ -720,6 +720,17 @@ namespace RBX
 			return G3D::Matrix3::identity();
 		}
 	}
+
+	// 005cbec0: -pi [0083a318] / pi [0081e378] range test, then floor((rad + pi) * (1 / twoPi) [0083a314]) rounded by
+	float Math::radWrap(float rad)
+	{
+		if (rad >= -pi() && rad < pi())
+			return rad;
+
+		float rot = 1 / twoPi();
+		float f = floor((rad + pi()) * rot);
+		return rad - Math::iRound(f) * twoPi();
+	}
 }
 
 #pragma float_control(precise, off)
@@ -912,17 +923,3 @@ namespace RBX
 	}
 }
 #pragma float_control(pop)
-
-namespace RBX
-{
-	// 005cbec0: -pi [0083a318] / pi [0081e378] range test, then floor((rad + pi) * (1 / twoPi) [0083a314]) rounded by
-	float Math::radWrap(float rad)
-	{
-		if (rad >= -pi() && rad < pi())
-			return rad;
-
-		float rot = 1 / twoPi();
-		float f = floor((rad + pi()) * rot);
-		return rad - Math::iRound(f) * twoPi();
-	}
-}

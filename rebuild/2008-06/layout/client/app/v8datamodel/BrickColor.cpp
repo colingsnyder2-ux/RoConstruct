@@ -359,15 +359,9 @@ INST(Seat)
 
 // retry
 
-namespace RBX
-{
-	template boost::shared_ptr<Reflection::Metadata::Functions> Creatable<Instance>::create<Reflection::Metadata::Functions>();
-}
-
 typedef boost::_bi::bind_t<std::string, std::string (__cdecl *)(std::string),
 	boost::_bi::list1<boost::_bi::value<std::string> > > StringBind;
 
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<enum RBX::BrickColor::Number,std::string,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::string > >,0> >::_Node *>;
 template class std::_Tree<std::_Tmap_traits<enum RBX::BrickColor::Number,std::string,std::less<enum RBX::BrickColor::Number>,std::allocator<std::pair<enum RBX::BrickColor::Number const ,std::string > >,0> >;
 
 namespace RBX

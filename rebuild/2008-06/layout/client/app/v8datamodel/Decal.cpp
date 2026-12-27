@@ -165,6 +165,27 @@ namespace RBX
 			}
 			return material;
 		}
+
+		void Decal::onDecalPropertyChanged(const Reflection::PropertyDescriptor* descriptor)
+		{
+			if (*descriptor == FaceInstance::prop_Face)
+				invalidateMesh();
+			else if (*descriptor == RBX::Decal::prop_Texture || *descriptor == RBX::Decal::prop_Specular ||
+			         *descriptor == RBX::Decal::prop_Shiny)
+				invalidateMaterial();
+		}
+
+		Decal::Decal(RBX::Decal* decal, PartInstance* partInstance, ViewBase* view)
+		    : PartChunk(-0.2f, shared_from(partInstance), view),
+		      decal(shared_from(decal))
+		{
+			decalAncestorChangedConnection = Instance::event_ancestryChanged.connect(
+			    decal, boost::bind(&Decal::onDecalAncestorChanged, this, _1), 10);
+			decalPropertyChangedConnection = Instance::event_propertyChanged.connect(
+			    decal, boost::bind(&Decal::onDecalPropertyChanged, this, _1), 10);
+		}
+
+		Decal::~Decal() {}
 	}
 
 	namespace Reflection
@@ -211,28 +232,4 @@ namespace RBX
 			raisePropertyChanged(prop_Face);
 		}
 	}
-
-namespace ViewNew
-{
-	void Decal::onDecalPropertyChanged(const Reflection::PropertyDescriptor* descriptor)
-	{
-		if (*descriptor == FaceInstance::prop_Face)
-			invalidateMesh();
-		else if (*descriptor == RBX::Decal::prop_Texture || *descriptor == RBX::Decal::prop_Specular ||
-		         *descriptor == RBX::Decal::prop_Shiny)
-			invalidateMaterial();
-	}
-
-	Decal::Decal(RBX::Decal* decal, PartInstance* partInstance, ViewBase* view)
-	    : PartChunk(-0.2f, shared_from(partInstance), view),
-	      decal(shared_from(decal))
-	{
-		decalAncestorChangedConnection = Instance::event_ancestryChanged.connect(
-		    decal, boost::bind(&Decal::onDecalAncestorChanged, this, _1), 10);
-		decalPropertyChangedConnection = Instance::event_propertyChanged.connect(
-		    decal, boost::bind(&Decal::onDecalPropertyChanged, this, _1), 10);
-	}
-
-	Decal::~Decal() {}
-}
 }

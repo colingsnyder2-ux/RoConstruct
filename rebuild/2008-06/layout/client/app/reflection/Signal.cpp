@@ -61,28 +61,8 @@ namespace RBX
 		{
 			signals.reset();
 		}
-	}
-}
 
-typedef RBX::Reflection::SignalDescImpl<1, void(G3D::Vector3)>::GenericSlotAdapter F;
-
-// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
-void c2770_FunctorInst_00638e60_1(F g)
-{
-	boost::function1<void, G3D::Vector3, std::allocator<void> > f(g);
-}
-
-// INFERRED: this looks like a boost::function functor manager for an 8-byte,
-// trivially copyable functor stored in the function buffer.
-// op 0 = clone, 1 = destroy (no-op), 2 = check type, 3 = get type.
-
-namespace RBX
-{
-	namespace Reflection
-	{
 		GenericSlotWrapper::~GenericSlotWrapper() {}
-
-// same shape (INFERRED: execute() with an empty vector<any>; no exe address for these instances, no byte proof).
 
 		template<class S>
 		SignalDescImpl<0, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper) : wrapper(wrapper)
@@ -105,7 +85,6 @@ namespace RBX
 		}
 
 		template class SignalDescImpl<0, void()>;
-		template class SignalDescImpl<1, void(float)>;
 		template class SignalDescImpl<2, void(std::string, bool)>;
 	}
 }

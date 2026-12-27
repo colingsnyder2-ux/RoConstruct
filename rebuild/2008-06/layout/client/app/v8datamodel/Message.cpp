@@ -10,7 +10,6 @@ namespace RBX
 	char sHint[] = "Hint";       // 009542a8 (classDescriptor 004a3dd0)
 
 	template class FactoryProduct<Hint, Message, sHint>;
-	template DescribedCreatable<Hint, Message, sHint>::DescribedCreatable();
 
 	static Reflection::PropDescriptor<Message, std::string> desc_Text(
 	    "Text", "Appearance", &Message::getText, &Message::setText, Reflection::PropertyDescriptor::STANDARD);

@@ -66,16 +66,6 @@ namespace RBX
 
 	namespace Reflection
 	{
-		template int& Value::genericConvert<int>();
-		template bool& Value::genericConvert<bool>();
-		template double& Value::genericConvert<double>();
-		template G3D::Vector3& Value::genericConvert<G3D::Vector3>();
-		template G3D::Color3& Value::genericConvert<G3D::Color3>();
-		template BrickColor& Value::genericConvert<BrickColor>();
-		template ContentId& Value::genericConvert<ContentId>();
-		template G3D::CoordinateFrame& Value::genericConvert<G3D::CoordinateFrame>();
-		template G3D::Vector2int16& Value::genericConvert<G3D::Vector2int16>();
-
 		// 0056d090 (inline any_cast, so /Ob2; the /Ob1 build calls an out-of-line any_cast and is 103 B): any_cast to the Objects type (00938950) or runtime_error("Unable to cast value to Objects")
 		template<>
 		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >& Value::convert<
@@ -348,17 +338,6 @@ namespace RBX
 			raiseRemoved(nonConst);
 		}
 	}
-
-	template const Name& Name::declare<sModel>();
-	template const Name& Name::declare<sScript>();
-	template const Name& Name::declare<sLocalScript>();
-	template const Name& Name::declare<sChangeHistoryService>();
-	template size_t ServiceProvider::doGetClassIndex<Selection>();
-	template void ServiceProvider::callDoGetClassIndex<Selection>();
-
-	template const Name& FactoryProduct<Selection, Instance, sSelection>::getClassName() const;
-	template FactoryProduct<Selection, Instance, sSelection>::FactoryProduct();
-	template DescribedCreatable<Selection, Instance, sSelection>::DescribedCreatable();
 
 	// 00568180
 	Selection::Selection() : selection(std::vector<boost::shared_ptr<Instance> >())

@@ -15,9 +15,3 @@ namespace RBX
 	bool Debugable::validatingDebug = false;                                   // 00974ac0 (.bss)
 	Log::Severity Log::aggregateWorstSeverity = Log::Information; // INFERRED: address unknown, zero-initialised
 }
-
-// Not linked itself; emits the CNoTrackObject RTTI this object provides (008a7894).
-void emitCNoTrackObject()
-{
-	CComCtlWrapper w;
-}

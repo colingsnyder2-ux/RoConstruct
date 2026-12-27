@@ -5,10 +5,6 @@
 #include "reflection/type.inl"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
 #include "AppLeaves2008/DHTMLWindow2008.h"
-#include "reflection/Metadata.h"
-#include "util/Object.inl"
-#include "G3D/CoordinateFrame.h"
-#include "reflection/property.h"
 
 namespace RBX
 {
@@ -125,21 +121,21 @@ namespace RBX
 		// INFERRED: TextureId properties are typed as ContentId (original ctor 005978a0 evaluates singleton<ContentId>()).
 		template<> inline const Type& Type::singleton<TextureId>() { return Type::singleton<ContentId>(); }
 
-template<> void TypedPropertyDescriptor<TextureId>::getVariant(const DescribedBase* instance, Value& value) const;
-template<> void TypedPropertyDescriptor<TextureId>::setVariant(DescribedBase* instance, const Value& value) const;
-template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
-template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
-template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<T>()); }
+		template<> void TypedPropertyDescriptor<TextureId>::getVariant(const DescribedBase* instance, Value& value) const;
+		template<> void TypedPropertyDescriptor<TextureId>::setVariant(DescribedBase* instance, const Value& value) const;
+		template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
+		template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
+		template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<T>()); }
 #define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
-INSTANTIATE(RBX::MeshId)
-INSTANTIATE(RBX::BrickColor)
+		INSTANTIATE(RBX::MeshId)
+		INSTANTIATE(RBX::BrickColor)
 #undef INSTANTIATE
-	}
+			}
 
-	template<>
-	bool StringConverter<MeshId>::convertToValue(const std::string& text, MeshId& value)
-	{
-		value = MeshId(text);
+			template<>
+			bool StringConverter<MeshId>::convertToValue(const std::string& text, MeshId& value)
+			{
+				value = MeshId(text);
 		return true;
 	}
 
@@ -417,9 +413,6 @@ INSTANTIATE(RBX::BrickColor)
 					getset->setValue(instance, value);
 			}
 		}
-
-		template class TypedPropertyDescriptor<
-		    double>; // emits the in-class equalValues specialization through the vtable
 
 #define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
 		INSTANTIATE(std::string)

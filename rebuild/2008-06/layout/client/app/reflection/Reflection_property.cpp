@@ -445,22 +445,22 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::Tool, boost::shared
 #pragma float_control(pop)
 
 namespace RBX { namespace Reflection {
-template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
-template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<T>()); }
+		template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
+		template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<T>()); }
 #define INSTANTIATE(T) template bool TypedPropertyDescriptor<T>::isWriteOnly() const; template void TypedPropertyDescriptor<T>::getVariant(const DescribedBase*,Value&) const; template void TypedPropertyDescriptor<T>::setVariant(DescribedBase*,const Value&) const;
-INSTANTIATE(G3D::Vector2int16)
-INSTANTIATE(G3D::Vector3)
-INSTANTIATE(G3D::Color3)
-INSTANTIATE(G3D::CoordinateFrame)
+		INSTANTIATE(G3D::Vector2int16)
+		INSTANTIATE(G3D::Vector3)
+		INSTANTIATE(G3D::Color3)
+		INSTANTIATE(G3D::CoordinateFrame)
 
-	// 0041cda0
+			// 0041cda0
 
-	// 0041ceb0
+			// 0041ceb0
 
-	void PropertyDescriptor::read(
-	    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-	{
-		readValue(instance, element, binder);
-	}
+			void PropertyDescriptor::read(
+			    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+			{
+				readValue(instance, element, binder);
+			}
 }
 }

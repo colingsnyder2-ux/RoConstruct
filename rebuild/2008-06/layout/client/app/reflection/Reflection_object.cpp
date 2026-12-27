@@ -132,33 +132,33 @@ template<> bool TypedPropertyDescriptor<P>::setStringValue(DescribedBase*, const
 template<> void TypedPropertyDescriptor<P>::readValue(DescribedBase*, const XmlElement*, IReferenceBinder&) const {} \
 template<> void TypedPropertyDescriptor<P>::writeValue(const DescribedBase*, XmlElement*) const {}
 
-RBX_ENUM_TPD(Controller::ControllerType)
-RBX_ENUM_TPD(DebugSettings::ErrorReporting)
-RBX_ENUM_TPD(Debugable::AssertAction)
-RBX_ENUM_TPD(Feature::InOut)
-RBX_ENUM_TPD(Feature::LeftRight)
-RBX_ENUM_TPD(Feature::TopBottom)
-RBX_ENUM_TPD(NetworkSettings::PhysicsReceiveMethod)
-RBX_ENUM_TPD(NetworkSettings::PhysicsSendMethod)
-RBX_ENUM_TPD(NormalId)
-RBX_ENUM_TPD(SpecialShape::MeshType)
+		RBX_ENUM_TPD(Controller::ControllerType)
+		RBX_ENUM_TPD(DebugSettings::ErrorReporting)
+		RBX_ENUM_TPD(Debugable::AssertAction)
+		RBX_ENUM_TPD(Feature::InOut)
+		RBX_ENUM_TPD(Feature::LeftRight)
+		RBX_ENUM_TPD(Feature::TopBottom)
+		RBX_ENUM_TPD(NetworkSettings::PhysicsReceiveMethod)
+		RBX_ENUM_TPD(NetworkSettings::PhysicsSendMethod)
+		RBX_ENUM_TPD(NormalId)
+		RBX_ENUM_TPD(SpecialShape::MeshType)
 
-// Type::singleton<T>: an enum property's Type is its EnumDesc (same as OneBuildReflectionInst.cpp's BinType); object
-// pointers share the generic "Object" reference type (INFERRED, same shape as Type::singleton<ModelInstance*>).
+		// Type::singleton<T>: an enum property's Type is its EnumDesc (same as OneBuildReflectionInst.cpp's BinType); object
+		// pointers share the generic "Object" reference type (INFERRED, same shape as Type::singleton<ModelInstance*>).
 #define RBX_ENUM_TYPE(E) template<> const Type& Type::singleton<E>() { return EnumDesc<E>::singleton(); }
 #define RBX_PTR_TYPE(P) template<> const Type& Type::singleton<P>() { static Type type("Object", typeid(P)); return type; }
-RBX_ENUM_TYPE(Controller::ControllerType)
-RBX_ENUM_TYPE(DebugSettings::ErrorReporting)
-RBX_ENUM_TYPE(Debugable::AssertAction)
-RBX_ENUM_TYPE(Feature::InOut)
-RBX_ENUM_TYPE(Feature::LeftRight)
-RBX_ENUM_TYPE(Feature::TopBottom)
-RBX_ENUM_TYPE(NetworkSettings::PhysicsReceiveMethod)
-RBX_ENUM_TYPE(NetworkSettings::PhysicsSendMethod)
-RBX_ENUM_TYPE(NormalId)
-RBX_ENUM_TYPE(SpecialShape::MeshType)
-RBX_PTR_TYPE(Hole*)
-RBX_PTR_TYPE(Instance*)
-RBX_PTR_TYPE(PartInstance*)
-}}
+		RBX_ENUM_TYPE(Controller::ControllerType)
+		RBX_ENUM_TYPE(DebugSettings::ErrorReporting)
+		RBX_ENUM_TYPE(Debugable::AssertAction)
+		RBX_ENUM_TYPE(Feature::InOut)
+		RBX_ENUM_TYPE(Feature::LeftRight)
+		RBX_ENUM_TYPE(Feature::TopBottom)
+		RBX_ENUM_TYPE(NetworkSettings::PhysicsReceiveMethod)
+		RBX_ENUM_TYPE(NetworkSettings::PhysicsSendMethod)
+		RBX_ENUM_TYPE(NormalId)
+		RBX_ENUM_TYPE(SpecialShape::MeshType)
+		RBX_PTR_TYPE(Hole*)
+		RBX_PTR_TYPE(Instance*)
+		RBX_PTR_TYPE(PartInstance*)
+		}}
 #pragma float_control(pop)

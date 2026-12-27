@@ -296,17 +296,6 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::VelocityMotor>,
     boost::_bi::list1<boost::_bi::value<RBX::VelocityMotor*> > >
     VelocityMotorHoleBinder;
 
-namespace RBX
-{
-	template ChangeHistoryService* ServiceProvider::find<ChangeHistoryService>() const;
-	template Visit* ServiceProvider::find<Visit>() const;
-	template RunService* ServiceProvider::find<RunService>() const;
-	template Soundscape::SoundService* ServiceProvider::find<Soundscape::SoundService>() const;
-	template ChangeHistoryService* ServiceProvider::create<ChangeHistoryService>() const;
-	template RunService* ServiceProvider::create<RunService>() const;
-	template Soundscape::SoundService* ServiceProvider::create<Soundscape::SoundService>() const;
-}
-
 namespace
 {
 	inline float sign2016(float value)

@@ -3,7 +3,6 @@
 #include "v8datamodel/JointInstance.h"
 #include "humanoid/Humanoid2008.h"
 #include "v8world/AssemblyLayout.h"
-#include "v8datamodel/SpawnerService.h"
 #include "v8datamodel/Workspace.h"
 #include "reflection/reflection.inl"
 

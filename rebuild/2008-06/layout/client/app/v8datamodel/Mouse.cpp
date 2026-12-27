@@ -112,8 +112,4 @@ namespace RBX
 	}
 
 // Native template instantiations.
-
-	template boost::shared_ptr<Mouse> Creatable<Instance>::create<Mouse>();
-	template boost::shared_ptr<Hole> Creatable<Instance>::create<Hole>();
-	template boost::shared_ptr<Mouse> Creatable<Instance>::create<Mouse>();
 }

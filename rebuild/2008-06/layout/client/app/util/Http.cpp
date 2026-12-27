@@ -264,23 +264,13 @@ namespace RBX
 			}
 		}
 	}
-}
 
 // Authentic Boost 1.34.1 stream buffers used by the native HTTP transport.
 // Original destructor ranges: 005f73e0 (compressor), 005f75b0 (decompressor).
 // Source identity remains subject to original RTTI/reference verification.
 
-template class boost::iostreams::stream_buffer<boost::iostreams::basic_gzip_compressor<std::allocator<char> >,
-    std::char_traits<char>, std::allocator<char>, boost::iostreams::output>;
-template class boost::iostreams::stream_buffer<boost::iostreams::basic_gzip_decompressor<std::allocator<char> >,
-    std::char_traits<char>, std::allocator<char>, boost::iostreams::input>;
-
 // Boost 1.34.1 filtering streams; pending source identity and ABI proof.
-template class boost::iostreams::filtering_stream<boost::iostreams::output>;
-template class boost::iostreams::filtering_stream<boost::iostreams::input>;
 
-namespace RBX
-{
 	int httpTransportMode = -1;
 
 	void setHttpTransportMode(int mode)
@@ -782,8 +772,3 @@ namespace RBX
 		}
 	}
 }
-
-template class boost::iostreams::stream_buffer<boost::iostreams::basic_null_device<char, boost::iostreams::output>,
-    std::char_traits<char>, std::allocator<char>, boost::iostreams::output>;
-template class boost::iostreams::stream_buffer<boost::iostreams::basic_null_device<char, boost::iostreams::input>,
-    std::char_traits<char>, std::allocator<char>, boost::iostreams::input>;

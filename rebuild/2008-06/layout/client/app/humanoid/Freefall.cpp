@@ -3,12 +3,10 @@
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/PartInstance.h"
-#include "v8kernel/Connector2008.h"
 #include "humanoid/Humanoid2008.h"
 #include "humanoid/HumanoidStates2.h"
 #include "AppUnit664/HumanoidForceLimits.h"
 #include "v8world/ClumpStage2008.h"
-#include "v8world/SleepStage2008.h"
 
 namespace RBX
 {
@@ -17,7 +15,6 @@ namespace RBX
 	namespace HUMAN
 	{
 		const char sFreefall[] = "Freefall";
-		const char sFlying[] = "Flying";
 		const char sJumping[] = "Jumping";
 		const char sGettingUp[] = "GettingUp";
 

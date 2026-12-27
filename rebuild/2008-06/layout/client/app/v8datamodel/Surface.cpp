@@ -260,11 +260,4 @@ namespace RBX
 			return false;
 		}
 	};
-
-	template SurfaceEnumPropDescriptor<NORM_Y, SurfaceType>::SurfaceEnumPropDescriptor(const char*, const char*,
-	    SurfaceType (Surface::*)() const, void (Surface::*)(SurfaceType),
-	    Reflection::PropertyDescriptor::Functionality);
-	template SurfaceEnumPropDescriptor<NORM_Y, Controller::InputType>::SurfaceEnumPropDescriptor(const char*,
-	    const char*, Controller::InputType (Surface::*)() const, void (Surface::*)(Controller::InputType),
-	    Reflection::PropertyDescriptor::Functionality);
 }

@@ -60,14 +60,6 @@ namespace RBX
 		return descriptor;
 	}
 
-	template class FactoryProduct<Clothing, CharacterAppearance, sClothing>;
-	template class FactoryProduct<ShirtGraphic, CharacterAppearance, sShirtGraphic>;
-	template class FactoryProduct<Skin, CharacterAppearance, sSkin>;
-	template class FactoryProduct<Shirt, Clothing, sShirt>;
-	template class FactoryProduct<Pants, Clothing, sPants>;
-	template DescribedCreatable<Clothing, CharacterAppearance, sClothing>::DescribedCreatable();
-	template DescribedCreatable<ShirtGraphic, CharacterAppearance, sShirtGraphic>::DescribedCreatable();
-	template DescribedCreatable<Skin, CharacterAppearance, sSkin>::DescribedCreatable();
 	template DescribedCreatable<Shirt, Clothing, sShirt>::DescribedCreatable();
 	template DescribedCreatable<Pants, Clothing, sPants>::DescribedCreatable();
 
@@ -263,9 +255,6 @@ namespace RBX
 		static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), sBodyColors);
 		return descriptor;
 	}
-
-	template class FactoryProduct<BodyColors, CharacterAppearance, sBodyColors>;
-	template DescribedCreatable<BodyColors, CharacterAppearance, sBodyColors>::DescribedCreatable();
 
 	Reflection::BoundProp<BrickColor, 1> BodyColors::prop_HeadColor("HeadColor", "Appearance", &BodyColors::headColor,
 	    static_cast<void (BodyColors::*)(const Reflection::PropertyDescriptor&)>(&BodyColors::dataChanged),

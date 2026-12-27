@@ -51,8 +51,3 @@ CREATOR(RBX::RotateV, RBX::JointInstance, RBX::sRotateV)
 CREATOR(RBX::Sparkles, RBX::Instance, RBX::sSparkles)
 CREATOR(RBX::Vector3Value, RBX::Instance, RBX::sVector3Value)
 CREATOR(RBX::Color3Value, RBX::Instance, RBX::sColor3Value)
-
-namespace RBX
-{
-	template const ICreator& FactoryProduct<Network::Player, Instance, Network::sPlayer>::getCreator();
-}

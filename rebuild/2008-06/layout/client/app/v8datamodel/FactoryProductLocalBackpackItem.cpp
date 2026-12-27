@@ -5,6 +5,5 @@
 
 namespace RBX
 {
-	template LocalBackpack* ServiceProvider::find<LocalBackpack>() const;
 	template LocalBackpack* ServiceProvider::create<LocalBackpack>() const;
 }

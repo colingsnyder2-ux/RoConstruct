@@ -313,11 +313,25 @@ namespace RBX
 		return canvas.positionChild(me, xLocation, yLocation).low;
 	}
 
+	// 00600f90
+	RelativePanel::RelativePanel(const Layout& layout)
+	{
+		init(layout);
+	}
+
 	G3D::Vector2 PercentPanel::getPosition() const
 	{
 		Rect canvas(GuiRoot::getCanvasSize());
 		G3D::Vector2 pixelPosition = GuiRoot::toPixelSize(position);
 		return canvas.positionPoint(pixelPosition, xLocation, yLocation);
+	}
+
+	PercentPanel::PercentPanel(Rect::Location xLoc, Rect::Location yLoc, const G3D::Vector2 pos)
+	    : TopMenuBar(),
+	      xLocation(xLoc),
+	      yLocation(yLoc),
+	      position(pos)
+	{
 	}
 
 	int TextDisplay::getFontSize() const
@@ -342,6 +356,13 @@ namespace RBX
 		fontColor = G3D::Color3::purple();
 		borderColor = G3D::Color4::zero();
 		align = Adorn::XALIGN_LEFT;
+	}
+
+	TextDisplay::TextDisplay(const std::string& name, const std::string& text)
+	{
+		init();
+		setName(name);
+		label = text;
 	}
 
 	GuiRoot::GuiRoot() : GuiItem()
@@ -376,6 +397,12 @@ namespace RBX
 	bool GuiRoot::askSetParent(const Instance*) const
 	{
 		return true;
+	}
+
+	int GuiRoot::normalizedFontSize(int fontSize)
+	{
+		static G3D::Vector2 percentSize(100.0f, 75.0f);
+		return G3D::iRound(floorf(fontSize * toPixelSize(percentSize).x * 0.001f));
 	}
 
 	// 00573250: (0.7, 0.7, 0.7, 1) from 008288b8 and fld1.
@@ -423,6 +450,11 @@ namespace RBX
 		    label, pos, getFontSize(), fill, border, align, Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
 	}
 
+	void GuiItem::addGuiItem(boost::shared_ptr<GuiItem> item)
+	{
+		item->setParent(this);
+	}
+
 	// 005735a0: (0, 28.0f 0082f864).
 	G3D::Vector2 UnifiedWidget::childOffset() const
 	{
@@ -443,6 +475,22 @@ namespace RBX
 				if (current)
 					current->render2d(adorn);
 			}
+		}
+	}
+
+	// 00573cb0
+	TopMenuBar::TopMenuBar(const std::string& name, Layout::Style style, bool translucent)
+	{
+		layoutStyle = Layout::HORIZONTAL;
+		backdropColor = G3D::Color4::clear();
+		visible = true;
+		setName(name);
+		layoutStyle = style;
+		if (translucent)
+		{
+			// INFERRED: guarded local static (guard 00974e50 bit 0, storage 00974e40); the same 0.6f grey as GuiItem::translucentBackdrop() may be what the original inlined here.
+			static G3D::Color4 c(0.6f, 0.6f, 0.6f, 0.6f);
+			backdropColor = c;
 		}
 	}
 
@@ -558,53 +606,5 @@ namespace RBX
 		{
 			return GuiResponse::notUsed();
 		}
-	}
-
-	// 00573cb0
-	TopMenuBar::TopMenuBar(const std::string& name, Layout::Style style, bool translucent)
-	{
-		layoutStyle = Layout::HORIZONTAL;
-		backdropColor = G3D::Color4::clear();
-		visible = true;
-		setName(name);
-		layoutStyle = style;
-		if (translucent)
-		{
-			// INFERRED: guarded local static (guard 00974e50 bit 0, storage 00974e40); the same 0.6f grey as GuiItem::translucentBackdrop() may be what the original inlined here.
-			static G3D::Color4 c(0.6f, 0.6f, 0.6f, 0.6f);
-			backdropColor = c;
-		}
-	}
-
-	TextDisplay::TextDisplay(const std::string& name, const std::string& text)
-	{
-		init();
-		setName(name);
-		label = text;
-	}
-
-	void GuiItem::addGuiItem(boost::shared_ptr<GuiItem> item)
-	{
-		item->setParent(this);
-	}
-
-	// 00600f90
-	RelativePanel::RelativePanel(const Layout& layout)
-	{
-		init(layout);
-	}
-
-	PercentPanel::PercentPanel(Rect::Location xLoc, Rect::Location yLoc, const G3D::Vector2 pos)
-	    : TopMenuBar(),
-	      xLocation(xLoc),
-	      yLocation(yLoc),
-	      position(pos)
-	{
-	}
-
-	int GuiRoot::normalizedFontSize(int fontSize)
-	{
-		static G3D::Vector2 percentSize(100.0f, 75.0f);
-		return G3D::iRound(floorf(fontSize * toPixelSize(percentSize).x * 0.001f));
 	}
 }

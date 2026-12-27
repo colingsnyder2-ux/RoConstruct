@@ -28,11 +28,6 @@ namespace RBX
 		return descriptor;
 	}
 
-	template class FactoryProduct<Accoutrement, Instance, sAccoutrement>;
-	template class FactoryProduct<Hat, Accoutrement, sHat>;
-	template DescribedCreatable<Accoutrement, Instance, sAccoutrement>::DescribedCreatable();
-	template DescribedCreatable<Hat, Accoutrement, sHat>::DescribedCreatable();
-
 	// Property descriptors (static initializers 007f4fb0..007f5190).
 	Reflection::PropDescriptor<Accoutrement, G3D::CoordinateFrame> prop_AttachmentPoint("AttachmentPoint", "Appearance",
 	    &Accoutrement::getAttachmentPoint, &Accoutrement::setAttachmentPoint,

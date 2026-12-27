@@ -273,7 +273,11 @@ namespace RBX
 		stateChangedCondition.notify_all();
 	}
 
-	template RunService* ServiceProvider::create<RunService>() const;
+	void RunService::stop()
+	{
+		if (runThread)
+			runThread->join();
+	}
 
 	static Reflection::BoundFuncDesc<RunService, void(), 0> runFunction(
 	    &RunService::run, "Run", Reflection::FunctionDescriptor::NeedTrustedCaller);
@@ -284,12 +288,6 @@ namespace RBX
 	// INFERRED: 0x7f2830 is the RunStateOwner.cpp initializer of the single exported RunService::event_Heartbeat (object 00973b40, ctor 00556960,
 	Reflection::SignalDesc<RunService, void(float)> RunService::event_Heartbeat("Heartbeat", "interval");
 	Reflection::SignalDesc<RunService, void(float, float)> RunService::event_Stepped("Stepped", "time", "step");
-
-	namespace Reflection
-	{
-		template ClassDescriptor& Described<RunService, sRunService,
-		    FactoryProduct<RunService, Instance, sRunService> >::classDescriptor();
-	}
 }
 
 typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::RunService, boost::shared_ptr<RBX::DataModel> >,
@@ -299,12 +297,3 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::RunService, boost::
 
 // INFERRED: second parameter spelled as boost's own enable_if_c<...>::type (as the FunctorInst_* units do); a plain `int` never matched the ctor template (C2770)
 // INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
-
-namespace RBX
-{
-	void RunService::stop()
-	{
-		if (runThread)
-			runThread->join();
-	}
-}
