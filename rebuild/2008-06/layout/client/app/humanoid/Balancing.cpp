@@ -209,13 +209,14 @@ namespace RBX
 		{
 		public:
 			Humanoid* getHumanoid() const;
+			virtual void onComputeForce(float) = 0;
 		};
 
 		struct Balancing : HumanoidState
 		{
-			char opaque[0xa0];
+			char opaque[0xa0 - 4];
 			float kP, kD;
-			void onComputeForce(float);
+			virtual void onComputeForce(float);
 		};
 
 		void Balancing::onComputeForce(float)

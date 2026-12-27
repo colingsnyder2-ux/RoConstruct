@@ -1333,6 +1333,11 @@ namespace RBX
 {
 	namespace Lua
 	{
+		FunctionRef lua_tofunction(lua_State* L, int index)
+		{
+			return FunctionRef(L, index);
+		}
+
 		template bool Bridge<EnumDescriptorItemPtr, false>::getValue<EnumDescriptorItemPtr>(
 		    lua_State*, size_t, EnumDescriptorItemPtr&);
 		template bool SharedPtrBridge<Reflection::DescribedBase>::getPtr<boost::shared_ptr<Reflection::DescribedBase> >(

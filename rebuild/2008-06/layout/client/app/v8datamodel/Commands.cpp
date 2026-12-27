@@ -720,12 +720,7 @@ namespace RBX
 	{
 		dataModel->getWorkspace()->getWorld()->getContactManager().doStats();
 	}
-}
 
-template class boost::_bi::value<RBX::Name const*>;
-
-namespace RBX
-{
 	template ModelInstance* FilteredSelection<ModelInstance>::findFirst(bool (*)(ModelInstance*));
 	template PVInstance* FilteredSelection<PVInstance>::findFirst(bool (*)(PVInstance*));
 

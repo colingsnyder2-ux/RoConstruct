@@ -98,14 +98,8 @@ namespace RBX
 	    const bool*>(const bool*); // 004b5ca0
 }
 
-template boost::detail::shared_count::shared_count(RBX::Network::SharedStringDictionary*); // 004b5d20
-
 // Explicit class instantiation (an explicit member instantiation trips C2248 on the protected WaitItem, see
 // AppUnit4B8IdSerializerTemplates.cpp).
-template class std::_Tree<
-    std::_Tmap_traits<RBX::Guid::Data, std::vector<RBX::Network::IdSerializer::WaitItem>, std::less<RBX::Guid::Data>,
-        std::allocator<std::pair<const RBX::Guid::Data, std::vector<RBX::Network::IdSerializer::WaitItem> > >,
-        false> >; // _Erase 004b7e10
 
 // 004495a0: register the application window class and create its MFC frame.
 void nativeInitializeCom()

@@ -51,7 +51,6 @@ CREATOR(RBX::RotateV, RBX::JointInstance, RBX::sRotateV)
 CREATOR(RBX::Sparkles, RBX::Instance, RBX::sSparkles)
 CREATOR(RBX::Vector3Value, RBX::Instance, RBX::sVector3Value)
 CREATOR(RBX::Color3Value, RBX::Instance, RBX::sColor3Value)
-template const RBX::Name& RBX::Name::declare<RBX::sHint>(); // callDoDeclare<sHint> 004a1b60 (jmp doDeclare 004a16f0)
 
 namespace RBX
 {

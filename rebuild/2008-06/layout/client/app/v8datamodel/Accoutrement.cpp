@@ -487,14 +487,6 @@ boost::shared_ptr<RBX::DataModel> getActiveDocDataModel()
 
 // 00432790
 
-template void RBX::Name::callDoDeclare<RBX::sAccoutrement>();
-template void RBX::Name::callDoDeclare<RBX::sHat>();
-template class RBX::Notifier<RBX::Workspace, RBX::DrawChanged>;
-template class boost::shared_ptr<RBX::Weld>;
-template class std::vector<RBX::Listener<RBX::Workspace, RBX::DrawChanged>*,
-    std::allocator<RBX::Listener<RBX::Workspace, RBX::DrawChanged>*> >;
-template boost::shared_ptr<RBX::Hat> RBX::Creatable<RBX::Instance>::create<RBX::Hat>();
-
 namespace RBX
 {
 	void Hat::dropAll(ModelInstance* character)

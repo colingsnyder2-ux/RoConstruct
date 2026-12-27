@@ -180,10 +180,6 @@ void destroyJointsInTree(Instance* instance)
 }
 }
 
-namespace boost {
-template RBX::Camera* polymorphic_cast<RBX::Camera*, RBX::Reflection::DescribedBase>(RBX::Reflection::DescribedBase*);
-}
-
 #undef _RELEASEASSERT
 
 namespace RBX
@@ -245,9 +241,6 @@ template<class Class> Class* ServiceProvider::create(const Instance* context) {
     }
     return NULL;
 }
-
-template Selection* ServiceProvider::create<Selection>() const;
-template Selection* ServiceProvider::create<Selection>(const Instance*);
 }
 
 #undef _RELEASEASSERT
@@ -293,36 +286,6 @@ template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const {
     return false;
 }
 
-template bool TToolVerb<ArrowTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<ResizeTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<AxisMoveTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<FlatTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<GlueTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<WeldTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<StudsTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<InletTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<HingeTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<RightMotorTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<LeftMotorTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<OscillateMotorTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<ModelSetFrontTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<ModelSetPrimaryPartTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<AnchorTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<LockTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<FillTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<DropperTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<NullTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<GameTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<GrabTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<CloneTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<HammerTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<SlingshotTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<RocketTool, RunStateVerb>::isChecked() const;
-template bool TToolVerb<LaserTool, RunStateVerb>::isChecked() const;
-}
-template class std::auto_ptr<RBX::MouseCommand>;
-
-namespace RBX {
 template boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
 
 	template boost::shared_ptr<WorkspaceStatsItem>
@@ -832,38 +795,15 @@ namespace RBX
 		currentCommand.get()->render2d(adorn);
 		render2dItems(adorn);
 	}
-}
 
 // 005a0e40
-template G3D::Array<boost::shared_ptr<RBX::PartInstance> >::~Array();
 
 // 005a31b0
-template boost::shared_ptr<RBX::Flag> RBX::Creatable<RBX::Instance>::create<RBX::Flag>();
 // 005a0930
-template const RBX::Reflection::RefType& RBX::Reflection::RefType::singleton<RBX::ModelInstance*>();
 
 // 005a23f0
-template struct boost::detail::function::function_obj_invoker0<
-    boost::_bi::bind_t<double, boost::_mfi::cmf0<double, RBX::Workspace>,
-        boost::_bi::list1<boost::_bi::value<const RBX::Workspace*> > >,
-    double>;
 
-template struct boost::detail::function::function_obj_invoker0<
-    boost::_bi::bind_t<double, double (*)(RBX::Profiling::CodeProfiler*),
-        boost::_bi::list1<boost::_bi::value<RBX::Profiling::CodeProfiler*> > >,
-    double>;
-template struct boost::detail::function::function_obj_invoker0<
-    boost::_bi::bind_t<int, boost::_mfi::cmf1<int, RBX::World, RBX::IWorldStage::MetricType>,
-        boost::_bi::list2<boost::_bi::value<const RBX::World*>, boost::_bi::value<RBX::IWorldStage::MetricType> > >,
-    int>;
-template struct boost::detail::function::functor_manager<
-    boost::_bi::bind_t<int, boost::_mfi::cmf1<int, RBX::World, RBX::IWorldStage::MetricType>,
-        boost::_bi::list2<boost::_bi::value<const RBX::World*>, boost::_bi::value<RBX::IWorldStage::MetricType> > >,
-    std::allocator<boost::function_base> >;
-
-namespace RBX
-{
-	// INFERRED: 005a05c0, name chosen from the function's behavior, body byte-proved
+	// INFERRED: 005a05c0, name chosen from the function's behavior
 	Camera* Workspace::getCurrentCamera() const
 	{
 		return currentCamera.get();
@@ -1140,11 +1080,7 @@ namespace RBX
 
 	template JointsService* ServiceProvider::create<JointsService>() const;
 	template PhysicsService* ServiceProvider::create<PhysicsService>() const;
-}
-template class boost::shared_ptr<RBX::JointsService>;
 
-namespace RBX
-{
 	double statsFPS(Profiling::CodeProfiler*);
 
 	WorkspaceStatsItem::WorkspaceStatsItem(

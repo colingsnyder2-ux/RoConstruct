@@ -11,7 +11,7 @@ namespace RBX
 			try
 			{
 				std::string filename;
-				if (provider->requestContentFile(meshFile, filename) != ContentProvider::Succeeded)
+				if (provider->requestContentFile(meshFile, filename) != Succeeded)
 					return false;
 
 				G3D::ReferenceCountedPointer<Level> level = new Level(G3D::RenderDevice::TRIANGLES);

@@ -290,29 +290,7 @@ namespace Ogre
 		box.setExtents(position + Vector3(-radius, -radius, -radius), position + Vector3(radius, radius, radius));
 		return box;
 	}
-}
 
-template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::ShadowRenderable*> >;
-template class std::vector<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> >;
-template class Ogre::VectorIterator<std::vector<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> > >;
-template class std::_Revranit<
-    std::_Vector_const_iterator<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> >,
-    std::iterator<std::random_access_iterator_tag, Ogre::ShadowRenderable*, int, Ogre::ShadowRenderable* const*,
-        Ogre::ShadowRenderable* const&> >;
-template class std::_Revranit<std::_Vector_iterator<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> >,
-    std::iterator<std::random_access_iterator_tag, Ogre::ShadowRenderable*, int, Ogre::ShadowRenderable**,
-        Ogre::ShadowRenderable*&> >;
-template class std::_Vector_const_iterator<Ogre::EdgeData::EdgeGroup, std::allocator<Ogre::EdgeData::EdgeGroup> >;
-template class std::_Vector_const_iterator<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> >;
-template class std::_Vector_iterator<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> >;
-template class std::reverse_iterator<
-    std::_Vector_const_iterator<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> > >;
-template class std::reverse_iterator<
-    std::_Vector_iterator<Ogre::ShadowRenderable*, std::allocator<Ogre::ShadowRenderable*> > >;
-template class std::vector<Ogre::EdgeData::EdgeGroup, std::allocator<Ogre::EdgeData::EdgeGroup> >;
-
-namespace Ogre
-{
 	void RbxSubEntity::setSubMesh(SubMesh* subMesh)
 	{
 		mSubMesh = subMesh;
@@ -344,8 +322,4 @@ namespace Ogre
 	}
 }
 
-template void std::_Tree<std::_Tmap_traits<Ogre::RbxSubMesh*, std::string, std::less<Ogre::RbxSubMesh*>,
-    std::allocator<std::pair<Ogre::RbxSubMesh* const, std::string> >,
-    0> >::_Erase(std::_Tree_nod<std::_Tmap_traits<Ogre::RbxSubMesh*, std::string, std::less<Ogre::RbxSubMesh*>,
-        std::allocator<std::pair<Ogre::RbxSubMesh* const, std::string> >, 0> >::_Node*);
 #pragma float_control(pop)

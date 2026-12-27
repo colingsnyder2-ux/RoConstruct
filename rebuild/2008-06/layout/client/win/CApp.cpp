@@ -37,13 +37,12 @@ long reportWorkspaceSiteError(const _GUID& guid, const std::exception& e);
 // INFERRED: free function at 0x004060d0, cdecl, returns CString by hidden pointer (global namespace).
 CString applicationBaseUrl();
 
-// INFERRED: constructor at 0x004097a0.
-extern "C" int __fastcall fn_004097a0(void* self, int unusedEdx, const char* host);
-// INFERRED: 0x004097c0 takes 3 stack args (std::string* result, url, ticket); the declared
-extern "C" int __fastcall fn_004097c0(
-    void* self, int unusedEdx, void* resultString, const char* url, const char* ticket);
-// INFERRED: destructor of the object built by 004097a0.
-extern "C" int __fastcall fn_0068b7e0(void* self, int unusedEdx);
+struct HttpNegotiation
+{
+	std::string token;
+	HttpNegotiation(const char* host) : token(host) {}
+	std::string negotiate(const char* address, const char* suggestion);
+};
 
 STDMETHODIMP CApp::RobloxAuthenticate(BSTR url, BSTR ticket)
 {
@@ -57,20 +56,8 @@ STDMETHODIMP CApp::RobloxAuthenticate(BSTR url, BSTR ticket)
 		CUrl crackedUrl;
 		crackedUrl.CrackUrl(applicationBaseUrl(), 0);
 
-		// INFERRED: 0x1c-byte authenticator object, opaque.
-		char authenticator[0x1c];
-		fn_004097a0(authenticator, 0, crackedUrl.GetHostName());
-
-		union {
-			char raw[sizeof(std::string)];
-			double align;
-		} result;
-
-		fn_004097c0(
-		    authenticator, 0, result.raw, static_cast<LPCSTR>(CString(url)), static_cast<LPCSTR>(CString(ticket)));
-		reinterpret_cast<std::string*>(result.raw)->~basic_string();
-
-		fn_0068b7e0(authenticator, 0);
+		HttpNegotiation authenticator(crackedUrl.GetHostName());
+		authenticator.negotiate(static_cast<LPCSTR>(CString(url)), static_cast<LPCSTR>(CString(ticket)));
 	}
 	catch (std::exception& e)
 	{

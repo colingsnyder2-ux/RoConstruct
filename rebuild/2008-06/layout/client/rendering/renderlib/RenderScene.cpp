@@ -1696,7 +1696,3 @@ AxisAlignedBox box(lo, hi);
 		}
 	}
 }
-
-template class G3D::ReferenceCountedPointer<G3D::Lighting>;
-template class std::pair<RBX::Render::RenderSurface**, RBX::Render::RenderSurface**>;
-template void G3D::Array<RBX::Render::RenderSurface>::resize(int, bool);

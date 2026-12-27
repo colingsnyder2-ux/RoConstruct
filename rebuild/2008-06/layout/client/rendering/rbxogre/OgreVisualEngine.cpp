@@ -504,14 +504,6 @@ namespace Ogre
 	}
 } // namespace Ogre
 
-template class std::vector<float>;
-template void std::sort<float*>(float*, float*);
-template class Ogre::MapIterator<std::map<unsigned long, Ogre::SharedPtr<Ogre::Resource>, std::less<unsigned long>,
-    std::allocator<std::pair<unsigned long const, Ogre::SharedPtr<Ogre::Resource> > > > >;
-template class std::_Tree<std::_Tmap_traits<unsigned long, Ogre::SharedPtr<Ogre::Resource>, std::less<unsigned long>,
-    std::allocator<std::pair<unsigned long const, Ogre::SharedPtr<Ogre::Resource> > >, 0> >;
-template class std::pair<float*, float*>;
-
 #define NOMINMAX // VisualEngine2008.h pulls <windows.h>; std::max below
 
 // INFERRED placeholder names (owner rule 2026-11-11): globals read by RbxEntity::collect 0067e2f0.

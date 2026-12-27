@@ -106,9 +106,6 @@ void __cdecl f(void* a, void* b)
 // 0042a3d0: boost machinery instantiated for the functor whose typeid the binary names here
 typedef boost::detail::tss_adapter<ThreadLogManager> F;
 
-template class ATL::CComObject<CLuaFunction>;
-template boost::thread_specific_ptr<ThreadLogManager>::thread_specific_ptr();
-
 struct LaneDummy
 {
 	~LaneDummy();

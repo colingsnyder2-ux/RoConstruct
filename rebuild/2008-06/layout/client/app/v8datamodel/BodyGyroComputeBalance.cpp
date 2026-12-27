@@ -61,7 +61,9 @@ namespace RBX
 		char prefix[0x10];Body*root;
 		char unused[0x28-0x14];Cofm*cofm;SimBody*simBody;
 		char unused2[0x68-0x30];G3D::Matrix3 moment;float mass;int stateIndex;PV pv;
+	private:
 		void updatePV()const;
+	public:
 		Body*getRoot(){return root;}
 		const G3D::CoordinateFrame&getCoordinateFrame()const{updatePV();return pv.position;}
 		const Velocity&getVelocity()const{updatePV();return pv.velocity;}

@@ -34,6 +34,11 @@ namespace RBX
 	    "Position", "Data", &Explosion::position, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::SignalDesc<Explosion, void(boost::shared_ptr<Instance>, float)> signal_Hit("Hit", "part", "distance");
 
+	bool Explosion::askSetParent(const Instance*) const
+	{
+		return true;
+	}
+
 	void Explosion::setBlastRadius(float _blastRadius)
 	{
 		float newRadius = G3D::clamp(_blastRadius, 0.0f, 100.0f);
@@ -94,10 +99,6 @@ namespace RBX
 }
 
 typedef RBX::Reflection::SignalDescImpl<2, void(boost::shared_ptr<RBX::Instance>, float)>::GenericSlotAdapter F;
-template boost::slot<boost::function<void(boost::shared_ptr<RBX::Instance>, float), std::allocator<void> > >::slot(
-    const F&); // emits the functionN constructor at 0062b130 as its callee
-
-template void RBX::Name::callDoDeclare<RBX::sExplosion>();
 
 #include "v8datamodel/ForceField.h"
 

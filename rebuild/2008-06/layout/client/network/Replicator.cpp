@@ -99,6 +99,18 @@ namespace RBX
 		template<> void serialize<BrickColor>(const Reflection::ConstProperty&, RakNet::BitStream&);
 		template<> void deserialize<BrickColor>(Reflection::Property&, RakNet::BitStream&);
 
+		XmlElement* Replicator::write()
+		{
+			return NULL;
+		}
+
+		bool Replicator::replicates(const Instance*) const
+		{
+			return true;
+		}
+
+		void Replicator::onSentMarker(long) {}
+
 		bool Replicator::canSendItems()
 		{
 			return receivedGlobals;

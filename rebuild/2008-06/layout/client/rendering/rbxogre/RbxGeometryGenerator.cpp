@@ -351,33 +351,6 @@ namespace Ogre
 
 #pragma float_control(precise, on, push)
 
-template std::_Tree_nod<std::_Tmap_traits<RBX::Reflection::PropertyDescriptor const*, RBX::Reflection::Value,
-    std::less<RBX::Reflection::PropertyDescriptor const*>,
-    std::allocator<std::pair<RBX::Reflection::PropertyDescriptor const* const, RBX::Reflection::Value> >, 0> >::_Node*
-std::_Tree<std::_Tmap_traits<RBX::Reflection::PropertyDescriptor const*, RBX::Reflection::Value,
-    std::less<RBX::Reflection::PropertyDescriptor const*>,
-    std::allocator<std::pair<RBX::Reflection::PropertyDescriptor const* const, RBX::Reflection::Value> >, 0> >::
-    _Copy(std::_Tree_nod<std::_Tmap_traits<RBX::Reflection::PropertyDescriptor const*, RBX::Reflection::Value,
-              std::less<RBX::Reflection::PropertyDescriptor const*>,
-              std::allocator<std::pair<RBX::Reflection::PropertyDescriptor const* const, RBX::Reflection::Value> >,
-              0> >::_Node*,
-        std::_Tree_nod<std::_Tmap_traits<RBX::Reflection::PropertyDescriptor const*, RBX::Reflection::Value,
-            std::less<RBX::Reflection::PropertyDescriptor const*>,
-            std::allocator<std::pair<RBX::Reflection::PropertyDescriptor const* const, RBX::Reflection::Value> >,
-            0> >::_Node*);
-
-template std::_Tree_nod<std::_Tmap_traits<std::string, RBX::LDraw2Lua::LDraw2RobloxPartMap*, std::less<std::string>,
-    std::allocator<std::pair<std::string const, RBX::LDraw2Lua::LDraw2RobloxPartMap*> >, 0> >::_Node*
-std::_Tree<std::_Tmap_traits<std::string, RBX::LDraw2Lua::LDraw2RobloxPartMap*, std::less<std::string>,
-    std::allocator<std::pair<std::string const, RBX::LDraw2Lua::LDraw2RobloxPartMap*> >, 0> >::
-    _Buynode(std::_Tree_nod<std::_Tmap_traits<std::string, RBX::LDraw2Lua::LDraw2RobloxPartMap*, std::less<std::string>,
-                 std::allocator<std::pair<std::string const, RBX::LDraw2Lua::LDraw2RobloxPartMap*> >, 0> >::_Node*,
-        std::_Tree_nod<std::_Tmap_traits<std::string, RBX::LDraw2Lua::LDraw2RobloxPartMap*, std::less<std::string>,
-            std::allocator<std::pair<std::string const, RBX::LDraw2Lua::LDraw2RobloxPartMap*> >, 0> >::_Node*,
-        std::_Tree_nod<std::_Tmap_traits<std::string, RBX::LDraw2Lua::LDraw2RobloxPartMap*, std::less<std::string>,
-            std::allocator<std::pair<std::string const, RBX::LDraw2Lua::LDraw2RobloxPartMap*> >, 0> >::_Node*,
-        std::pair<std::string const, RBX::LDraw2Lua::LDraw2RobloxPartMap*> const&, char);
-
 namespace RBX
 {
 	struct HistoryRecord;

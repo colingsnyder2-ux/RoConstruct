@@ -50,4 +50,9 @@ namespace RBX
 		mouse = Creatable<Instance>::create<Mouse>();
 		mouse->setCommand(this);
 	}
+
+	const Name& ScriptMouseCommand::getName() const
+	{
+		return Name::declare<sMouse>();
+	}
 }

@@ -513,6 +513,18 @@ namespace RBX
 	}
 
 	// 005cf4e0 (folded with Widget::onLoseFocus).
+	bool UnifiedWidget::canLoseFocus()
+	{
+		return true;
+	}
+
+	int UnifiedWidget::getFontSize() const
+	{
+		return 10;
+	}
+
+	void UnifiedWidget::onMenuStateChanged() {}
+
 	void UnifiedWidget::onLoseFocus()
 	{
 		menuState = NOTHING;

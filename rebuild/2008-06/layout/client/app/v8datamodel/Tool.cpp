@@ -317,6 +317,11 @@ namespace RBX
 		return grip.rightVector();
 	}
 
+	const PartInstance* Tool::getHandleConst() const
+	{
+		return dynamic_cast<PartInstance*>(findFirstChildByName("Handle"));
+	}
+
 	PartInstance* Tool::getHandle()
 	{
 		return const_cast<PartInstance*>(getHandleConst());
@@ -606,8 +611,6 @@ namespace RBX
 		}
 	}
 }
-
-template void RBX::Name::callDoDeclare<RBX::sTool>();
 
 #undef _RELEASEASSERT
 

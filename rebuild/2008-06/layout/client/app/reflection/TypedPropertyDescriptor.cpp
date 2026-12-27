@@ -149,6 +149,38 @@ INSTANTIATE(RBX::BrickColor)
 		return value.toString();
 	}
 
+	template<>
+	bool StringConverter<ContentId>::convertToValue(const std::string& text, ContentId& value)
+	{
+		value = ContentId(text);
+		return true;
+	}
+
+	template<>
+	std::string StringConverter<ContentId>::convertToString(const ContentId& value)
+	{
+		return value.toString();
+	}
+
+	template<>
+	bool StringConverter<TextureId>::convertToValue(const std::string& text, TextureId& value)
+	{
+		value = TextureId(text);
+		return true;
+	}
+
+	template<>
+	std::string StringConverter<TextureId>::convertToString(const TextureId& value)
+	{
+		return value.toString();
+	}
+
+	template<>
+	std::string StringConverter<Soundscape::SoundId>::convertToString(const Soundscape::SoundId& value)
+	{
+		return value.toString();
+	}
+
 	namespace Reflection
 	{
 		template<>

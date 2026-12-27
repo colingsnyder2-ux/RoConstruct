@@ -25,6 +25,18 @@ namespace RBX { extern char sContentProvider[]; }
 #undef isAsset
 #undef isHttp
 
+namespace boost
+{
+	template<>
+	template<>
+	function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> >::function0(
+	    ContentProviderBind target, int) throw()
+	    : function_base()
+	{
+		this->assign_to(target);
+	}
+}
+
 // INFERRED: RBX::ContentProvider::sub_00562730 (placeholder name for 00562730 from the identity tier; body from assembly)
 
 namespace RBX
@@ -733,142 +745,3 @@ typedef std::list<RBX::Network::AbuseReport::Message, std::allocator<RBX::Networ
 
 template AbuseVisitFn std::for_each<AbuseMsgList::_Iterator<1>, AbuseVisitFn>(
     AbuseMsgList::_Iterator<1> first, AbuseMsgList::_Iterator<1> last, AbuseVisitFn f);
-
-typedef boost::shared_ptr<void> Shared;
-
-namespace RBX
-{
-	void __cdecl makeGuidString(std::string& s);
-}
-
-struct S
-{
-	std::string first;
-	std::string second;
-	Shared owner;
-	Shared empty;
-	S(const char* text, Shared value);
-};
-
-S::S(const char* text, Shared value) : first(), second(text), owner(value), empty()
-{
-	RBX::makeGuidString(first);
-}
-
-template void std::list<RBX::Network::AbuseReport::Message,
-    std::allocator<RBX::Network::AbuseReport::Message> >::_Incsize(std::list<RBX::Network::AbuseReport::Message,
-    std::allocator<RBX::Network::AbuseReport::Message> >::size_type);
-
-struct ContentProvider
-{
-	int value;
-	unsigned char flag;
-	int count;
-	void f();
-};
-
-void ContentProvider::f()
-{
-	if (--count != 0)
-		return;
-
-	if (flag)
-		ReleaseMutex((void*)value);
-	else
-		LeaveCriticalSection((LPCRITICAL_SECTION)value);
-}
-
-struct String_00562670
-{
-	unsigned int reserved;
-
-	union {
-		char buffer[16];
-		char* pointer;
-	} storage;
-
-	unsigned int length;
-	unsigned int capacity;
-	__declspec(dllimport) String_00562670(const String_00562670&);
-	__declspec(dllimport) ~String_00562670();
-};
-
-extern String_00562670*(__thiscall* assignString)(String_00562670*, const String_00562670&);
-
-struct Value
-{
-	String_00562670 text;
-	unsigned int tag;
-
-	Value(const Value& other);
-	bool valid() const;
-};
-
-inline Value::Value(const Value& other) : text(other.text)
-{
-	tag = other.tag;
-}
-
-struct Node_00562670
-{
-	unsigned int reserved[2];
-	String_00562670* text;
-};
-
-struct S_00562670
-{
-	Node_00562670* find(Value value, int mode, int flags);
-	bool fallback(const char* text);
-	bool accept(Node_00562670* node);
-	void f(const Value& value, int* result, String_00562670& output);
-};
-
-void S_00562670::f(const Value& value, int* result, String_00562670& output)
-{
-	Node_00562670* node = find(value, 1, 0);
-	if (!node)
-	{
-		if (value.valid())
-		{
-			const char* text;
-			if (value.text.capacity >= 16)
-				text = value.text.storage.pointer;
-			else
-				text = value.text.storage.buffer;
-			if (!fallback(text))
-			{
-				*result = 0;
-				return;
-			}
-		}
-		*result = 2;
-		return;
-	}
-
-	if (!accept(node))
-	{
-		*result = 2;
-		return;
-	}
-
-	assignString(&output, *node->text);
-	*result = 1;
-}
-
-namespace boost
-{
-	template<>
-	template<>
-	function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> >::function0(
-	    ContentProviderBind target, int) throw()
-	    : function_base()
-	{
-		this->assign_to(target);
-	}
-}
-
-typedef char CallbackAbi32[sizeof(RBX::RequestCallback) == 32 ? 1 : -1];
-typedef char Function0Abi32[sizeof(boost::function0<RBX::worker_thread::work_result>) == 32 ? 1 : -1];
-typedef char BindingAbi16[sizeof(ContentProviderBind) == 16 ? 1 : -1];
-
-template class boost::_mfi::mf0<enum RBX::worker_thread::work_result, RBX::ContentProvider>;

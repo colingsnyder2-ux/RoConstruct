@@ -132,5 +132,3 @@ namespace RBX
 		}
 	}
 }
-
-template class std::vector<unsigned int, std::allocator<unsigned int> >;

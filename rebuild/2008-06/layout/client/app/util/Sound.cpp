@@ -373,17 +373,7 @@ Sound::Sound(FMOD::System* system, RBX::Soundscape::SoundId id, bool is3D)
       is3D(is3D)
 {
 }
-}
-}
 
-template void RBX::Name::callDoDeclare<RBX::sDebugSettings>();
-template class RBX::Reflection::BoundFuncDesc<RBX::Soundscape::SoundChannel, void(), 0>;
-template class RBX::Reflection::BoundFuncDesc<RBX::ChangeHistoryService, void(), 0>;
-
-namespace RBX
-{
-	namespace Soundscape
-	{
 		void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
 
 		ReverbType SoundService::getAmbientReverb() const
@@ -395,15 +385,7 @@ void SoundService::playSound(SoundType type) {
     std::map<SoundType, boost::shared_ptr<SoundChannel> >::iterator it = stockSounds.find(type);
     if (it != stockSounds.end()) it->second->play();
 }
-} }
 
-template class boost::shared_ptr<RBX::Soundscape::SoundChannel>;
-template class std::_Tree<std::_Tmap_traits<enum RBX::SoundType,boost::shared_ptr<RBX::Soundscape::SoundChannel>,std::less<enum RBX::SoundType>,std::allocator<std::pair<enum RBX::SoundType const ,boost::shared_ptr<RBX::Soundscape::SoundChannel> > >,0> >;
-
-namespace RBX
-{
-	namespace Soundscape
-	{
 		// INFERRED: names. 005b87a0 logs a failed FMOD result through StandardOut (no throw); 005b6fe0 formats the same
 		void logFmodResult(FMOD_RESULT result);   // 005b87a0
 		void checkFmodResult(FMOD_RESULT result); // 005b6fe0
@@ -641,17 +623,8 @@ template<> Soundscape::SoundId& Value::genericConvert<Soundscape::SoundId>() {
     }
     const Type& dst = Type::singleton<Soundscape::SoundId>(); throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.c_str(), dst.tag.c_str()));
 }
-}}
+}
 
-template std::_Tree_nod<std::_Tmap_traits<RBX::Soundscape::SoundId,boost::shared_ptr<RBX::Soundscape::Sound>,std::less<RBX::Soundscape::SoundId>,std::allocator<std::pair<RBX::Soundscape::SoundId const ,boost::shared_ptr<RBX::Soundscape::Sound> > >,0> >::_Node * std::_Tree<std::_Tmap_traits<RBX::Soundscape::SoundId,boost::shared_ptr<RBX::Soundscape::Sound>,std::less<RBX::Soundscape::SoundId>,std::allocator<std::pair<RBX::Soundscape::SoundId const ,boost::shared_ptr<RBX::Soundscape::Sound> > >,0> >::_Buynode(
-	std::_Tree_nod<std::_Tmap_traits<RBX::Soundscape::SoundId,boost::shared_ptr<RBX::Soundscape::Sound>,std::less<RBX::Soundscape::SoundId>,std::allocator<std::pair<RBX::Soundscape::SoundId const ,boost::shared_ptr<RBX::Soundscape::Sound> > >,0> >::_Node *,
-	std::_Tree_nod<std::_Tmap_traits<RBX::Soundscape::SoundId,boost::shared_ptr<RBX::Soundscape::Sound>,std::less<RBX::Soundscape::SoundId>,std::allocator<std::pair<RBX::Soundscape::SoundId const ,boost::shared_ptr<RBX::Soundscape::Sound> > >,0> >::_Node *,
-	std::_Tree_nod<std::_Tmap_traits<RBX::Soundscape::SoundId,boost::shared_ptr<RBX::Soundscape::Sound>,std::less<RBX::Soundscape::SoundId>,std::allocator<std::pair<RBX::Soundscape::SoundId const ,boost::shared_ptr<RBX::Soundscape::Sound> > >,0> >::_Node *,
-	std::pair<RBX::Soundscape::SoundId const ,boost::shared_ptr<RBX::Soundscape::Sound> > const &,
-	char);
-
-namespace RBX
-{
 	namespace Soundscape
 	{
 		double gcIntervalSeconds = 5.0;
@@ -711,7 +684,7 @@ namespace RBX
 // 0040d290
 
 template<> template<>
-inline boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWindowService>() // dnr: inline (select-any) so the header-side implicit copies and this one fold (LNK4006 dup cut)
+inline boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWindowService>()
 {
 	return boost::shared_ptr<DHTMLWindowService>(new DHTMLWindowService(), Deleter());
 }
@@ -721,15 +694,7 @@ inline boost::shared_ptr<DHTMLWindowService> Creatable<Instance>::create<DHTMLWi
 namespace Reflection {
 template ContentId Value::get<ContentId>() const;
 }
-
-template boost::shared_ptr<Reflection::Metadata::Events> Creatable<Instance>::create<Reflection::Metadata::Events>();
 }
-template class RBX::Reflection::BoundFuncDesc<class RBX::Soundscape::SoundChannel,void __cdecl(void),0>;
-template class RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService,enum RBX::Soundscape::ReverbType>;
-template RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService,enum RBX::Soundscape::ReverbType>::EnumPropDescriptor(char const*, char const*, RBX::Soundscape::ReverbType (RBX::Soundscape::SoundService::*)() const, void (RBX::Soundscape::SoundService::*)(RBX::Soundscape::ReverbType), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService,enum RBX::Soundscape::ReverbType>::EnumPropDescriptor(char const*, char const*, RBX::Soundscape::ReverbType (RBX::Soundscape::SoundService::*)() const, void (RBX::Soundscape::SoundService::*)(RBX::Soundscape::ReverbType const&), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService,enum RBX::Soundscape::ReverbType>::EnumPropDescriptor(char const*, char const*, RBX::Soundscape::ReverbType (RBX::Soundscape::SoundService::*)(), void (RBX::Soundscape::SoundService::*)(RBX::Soundscape::ReverbType), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::Soundscape::SoundService,enum RBX::Soundscape::ReverbType>::EnumPropDescriptor(char const*, char const*, RBX::Soundscape::ReverbType (RBX::Soundscape::SoundService::*)(), void (RBX::Soundscape::SoundService::*)(RBX::Soundscape::ReverbType const&), RBX::Reflection::PropertyDescriptor::Functionality);
 
 void countSounds(const std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >& sounds,
                  size_t& numSounds, size_t& numUnusedSounds)
@@ -750,15 +715,8 @@ namespace RBX
 	{
 		return Creatable<Instance>::create<Class>();
 	}
-}
 
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Soundscape::SoundService, RBX::Instance,
-    RBX::Soundscape::sSoundService>::Creator::create() const;
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Soundscape::SoundChannel, RBX::Instance,
-    RBX::Soundscape::sSoundChannel>::Creator::create() const;
-
-namespace RBX { namespace Reflection {
+ namespace Reflection {
 template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
 template<class T> void TypedPropertyDescriptor<T>::getVariant(const DescribedBase* instance, Value& value) const { value = getset->getValue(instance); }
 template<class T> void TypedPropertyDescriptor<T>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, value.get<T>()); }
@@ -773,9 +731,6 @@ INSTANTIATE(Soundscape::SoundId)
 template<class Class, class Derived, const char* Name>
 const RBX::Name& FactoryProduct<Class, Derived, Name>::className() { return RBX::Name::declare<Name>(); }
 template<class Class> Class* ServiceProvider::create(const Instance* context) { while (context) { if (const ServiceProvider* provider = dynamic_cast<const ServiceProvider*>(context)) return provider->create<Class>(); context = context->getParent(); } return NULL; }
-
-template Soundscape::SoundService* ServiceProvider::create<Soundscape::SoundService>() const;
-template Soundscape::SoundService* ServiceProvider::create<Soundscape::SoundService>(const Instance*);
 
 	template Soundscape::SoundService* ServiceProvider::find<Soundscape::SoundService>() const;
 
@@ -815,21 +770,6 @@ template Soundscape::SoundService* ServiceProvider::create<Soundscape::SoundServ
 		addPair(VICTORY_SOUND, "Victory");
 	}
 }
-
-template class RBX::Reflection::EnumDesc<enum RBX::SoundType>;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::SoundType> >;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<std::pair<RBX::Name const* const, enum RBX::SoundType> > >;
-template class std::_Tmap_traits<RBX::Name const*, enum RBX::SoundType, std::less<RBX::Name const*>,
-    std::allocator<std::pair<RBX::Name const* const, enum RBX::SoundType> >, 0>;
-template class std::_Tree<std::_Tmap_traits<RBX::Name const*, enum RBX::SoundType, std::less<RBX::Name const*>,
-    std::allocator<std::pair<RBX::Name const* const, enum RBX::SoundType> >, 0> >;
-template class std::_Vector_const_iterator<enum RBX::SoundType, std::allocator<enum RBX::SoundType> >;
-template class std::_Vector_iterator<enum RBX::SoundType, std::allocator<enum RBX::SoundType> >;
-template class std::allocator<std::_Tree_nod<std::_Tmap_traits<RBX::Name const*, enum RBX::SoundType,
-    std::less<RBX::Name const*>, std::allocator<std::pair<RBX::Name const* const, enum RBX::SoundType> >, 0> >::_Node*>;
-template class std::allocator<std::pair<RBX::Name const* const, enum RBX::SoundType> >;
-template class std::vector<enum RBX::SoundType, std::allocator<enum RBX::SoundType> >;
 
 #undef _RELEASEASSERT
 
@@ -1099,33 +1039,6 @@ namespace S = RBX::Soundscape;
 namespace R = RBX::Reflection;
 typedef R::PropertyDescriptor::Functionality F;
 
-template R::ClassDescriptor& R::Described<S::SoundService, S::sSoundService,
-    RBX::FactoryProduct<S::SoundService, RBX::Instance, S::sSoundService> >::classDescriptor();
-template R::ClassDescriptor& R::Described<S::SoundChannel, S::sSoundChannel,
-    RBX::FactoryProduct<S::SoundChannel, RBX::Instance, S::sSoundChannel> >::classDescriptor();
-template R::ClassDescriptor& R::Described<StockSound, sStockSound,
-    RBX::FactoryProduct<StockSound, S::SoundChannel, sStockSound> >::classDescriptor();
-
-template boost::shared_ptr<SoundServiceStatsItem> RBX::Creatable<RBX::Instance>::create<SoundServiceStatsItem,
-    const S::SoundService*>(const S::SoundService*);
-template boost::shared_ptr<RBX::Stats::TypedStatsItem<unsigned> > RBX::Creatable<RBX::Instance>::create<
-    RBX::Stats::TypedStatsItem<unsigned>, const unsigned*>(const unsigned*);
-
-template R::PropDescriptor<S::SoundChannel, S::SoundId>::PropDescriptor(
-    const char*, const char*, S::SoundId (S::SoundChannel::*)() const, void (S::SoundChannel::*)(S::SoundId), F);
-template R::PropDescriptor<S::SoundChannel, float>::PropDescriptor(
-    const char*, const char*, float (S::SoundChannel::*)() const, void (S::SoundChannel::*)(float), F);
-template R::PropDescriptor<S::SoundChannel, int>::PropDescriptor(
-    const char*, const char*, int (S::SoundChannel::*)() const, void (S::SoundChannel::*)(int), F);
-template R::PropDescriptor<S::SoundChannel, bool>::PropDescriptor(
-    const char*, const char*, bool (S::SoundChannel::*)() const, void (S::SoundChannel::*)(bool), F);
-template R::PropDescriptor<S::SoundChannel, bool>::PropDescriptor(
-    const char*, const char*, bool (S::SoundChannel::*)() const, int, F);
-template R::BoundProp<float, 1>::BoundProp(
-    const char*, const char*, float S::SoundService::*, void (S::SoundService::*)(const R::PropertyDescriptor&), F);
-template std::auto_ptr<R::TypedPropertyDescriptor<S::ReverbType>::GetSet> R::PropDescriptor<S::SoundService,
-    S::ReverbType>::getset(S::ReverbType (S::SoundService::*)() const, void (S::SoundService::*)(const S::ReverbType&));
-
 StockSound::StockSound()
 {
 	propArchivable.setValue(this, false);
@@ -1192,27 +1105,7 @@ namespace RBX
 			setName("Soundscape");
 		}
 	}
-}
 
-template RBX::FactoryProduct<S::SoundService, RBX::Instance, S::sSoundService>::FactoryProduct();
-template RBX::FactoryProduct<S::SoundChannel, RBX::Instance, S::sSoundChannel>::FactoryProduct();
-template RBX::FactoryProduct<StockSound, S::SoundChannel, sStockSound>::FactoryProduct();
-template RBX::DescribedCreatable<S::SoundService, RBX::Instance, S::sSoundService>::DescribedCreatable();
-template RBX::DescribedCreatable<S::SoundChannel, RBX::Instance, S::sSoundChannel>::DescribedCreatable();
-template const RBX::Name& RBX::Name::declare<S::sSoundService>();
-template const RBX::Name& RBX::Name::declare<S::sSoundChannel>();
-template const RBX::Name& RBX::Name::declare<sStockSound>();
-template boost::shared_ptr<StockSound> RBX::Creatable<RBX::Instance>::create<StockSound>();
-template R::BoundProp<bool, 1>::BoundProp(const char*, const char*, bool S::SoundChannel::*, F);
-template const R::EnumDesc<S::ReverbType>& R::EnumDesc<S::ReverbType>::singleton();
-template const R::EnumDesc<RBX::SoundType>& R::EnumDesc<RBX::SoundType>::singleton();
-template class boost::any::holder<S::SoundId>;
-template S::SoundId* boost::any_cast<S::SoundId>(boost::any*);
-template class RBX::Reflection::BoundFuncDesc<RBX::RunService, void(void), 0>;
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sFunctions>();
-
-namespace RBX
-{
 	template DescribedCreatable<Soundscape::SoundService, Instance, Soundscape::sSoundService>::DescribedCreatable();
 	template DescribedCreatable<Soundscape::SoundChannel, Instance, Soundscape::sSoundChannel>::DescribedCreatable();
 	template DescribedCreatable<StockSound, Soundscape::SoundChannel, sStockSound>::DescribedCreatable();

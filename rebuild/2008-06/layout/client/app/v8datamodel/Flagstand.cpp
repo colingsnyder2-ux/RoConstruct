@@ -66,13 +66,7 @@ FlagStand* FlagStandService::FindStandWithFlag(Flag* f) {
 		setName(sFlagStandService);
 		propArchivable.setValue(this, false);
 	}
-}
 
-template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
-template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
-
-namespace RBX
-{
 	char sFlagStand[] = "FlagStand"; // 0095be6c (doDeclare 005bf8e0, classDescriptor 005c38f0, constructor setName)
 
 	static Reflection::PropDescriptor<FlagStand, BrickColor> prop_Color("TeamColor", "Data", &FlagStand::getTeamColor,
@@ -190,6 +184,3 @@ namespace RBX
 		}
 	}
 }
-
-template class std::_Vector_const_iterator<RBX::Primitive const*, std::allocator<RBX::Primitive const*> >;
-template class std::_Vector_iterator<RBX::Primitive const*, std::allocator<RBX::Primitive const*> >;

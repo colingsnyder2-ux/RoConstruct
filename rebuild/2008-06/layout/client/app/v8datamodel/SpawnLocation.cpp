@@ -139,13 +139,3 @@ namespace RBX
 		}
 	}
 }
-
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::SpawnLocation *> >;
-template class std::_List_nod<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;
-template class std::_List_ptr<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;
-template class std::_List_val<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;
-template class std::allocator<std::_List_nod<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >::_Node *>;
-template class std::allocator<std::_List_nod<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >::_Node>;
-template class std::list<RBX::SpawnLocation *,std::allocator<RBX::SpawnLocation *> >;
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::SpawnLocation, RBX::PartInstance, RBX::sSpawnLocation>::Creator::create() const;

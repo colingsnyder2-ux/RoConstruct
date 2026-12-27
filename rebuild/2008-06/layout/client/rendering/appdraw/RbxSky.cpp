@@ -240,15 +240,3 @@ namespace Ogre
 			mSunRaysVisible = false;
 	}
 }
-
-template class std::vector<Ogre::Vector3>;
-template class std::vector<float>;
-template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::Vector3> >;
-template class std::_Revranit<std::_Vector_const_iterator<Ogre::Vector3, std::allocator<Ogre::Vector3> >,
-    std::iterator<std::random_access_iterator_tag, Ogre::Vector3, int, Ogre::Vector3 const*, Ogre::Vector3 const&> >;
-template class std::_Revranit<std::_Vector_iterator<Ogre::Vector3, std::allocator<Ogre::Vector3> >,
-    std::iterator<std::random_access_iterator_tag, Ogre::Vector3, int, Ogre::Vector3*, Ogre::Vector3&> >;
-template class std::_Vector_const_iterator<Ogre::Vector3, std::allocator<Ogre::Vector3> >;
-template class std::_Vector_iterator<Ogre::Vector3, std::allocator<Ogre::Vector3> >;
-template class std::reverse_iterator<std::_Vector_const_iterator<Ogre::Vector3, std::allocator<Ogre::Vector3> > >;
-template class std::reverse_iterator<std::_Vector_iterator<Ogre::Vector3, std::allocator<Ogre::Vector3> > >;

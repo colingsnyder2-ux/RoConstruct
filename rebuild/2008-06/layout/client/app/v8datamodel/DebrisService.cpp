@@ -75,14 +75,3 @@ namespace RBX
 		timer = ServiceProvider::create<TimerService>(newProvider);
 	}
 }
-
-template class boost::_bi::list1<boost::_bi::value<boost::shared_ptr<RBX::Instance> > >;
-template class boost::_bi::value<boost::shared_ptr<RBX::Instance> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<boost::weak_ptr<RBX::Instance> > >;
-template class std::_Deque_const_iterator<boost::weak_ptr<RBX::Instance>,
-    std::allocator<boost::weak_ptr<RBX::Instance> >, 1>;
-template class std::_Deque_iterator<boost::weak_ptr<RBX::Instance>, std::allocator<boost::weak_ptr<RBX::Instance> >, 1>;
-template class std::deque<boost::weak_ptr<RBX::Instance>, std::allocator<boost::weak_ptr<RBX::Instance> > >;
-template void RBX::Name::callDoDeclare<RBX::sDebrisService>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::DebrisService, RBX::Instance,
-    RBX::sDebrisService>::Creator::create() const;

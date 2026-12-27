@@ -116,12 +116,6 @@ namespace RBX
 	}
 }
 
-template class G3D::ReferenceCountedPointer<G3D::VARArea>;
-template class G3D::ReferenceCountedPointer<RBX::RenderBase::Chunk>;
-template class G3D::ReferenceCountedPointer<RBX::RenderBase::MaterialBase>;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<G3D::ReferenceCountedPointer<RBX::RenderBase::Chunk> > >;
-
 namespace Ogre
 {
 	bool eraseSphere(const void*);
@@ -500,22 +494,6 @@ namespace RBX
 		Mesh::ShadowSurface::~ShadowSurface() {}
 	}
 }
-
-template G3D::Array<G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh::Level> >::Array();
-template G3D::Array<G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh::Level> >::~Array();
-template std::vector<unsigned short>::vector();
-template std::vector<unsigned short>::~vector();
-template std::vector<G3D::Vector3>::vector();
-template std::vector<G3D::Vector3>::~vector();
-template void G3D::Array<int>::append(const int&);
-template void G3D::Array<int>::push(const int&);
-template int G3D::Array<int>::pop(bool);
-template int& G3D::Array<int>::operator[](int);
-template int& G3D::Array<int>::operator[](unsigned int);
-template int G3D::Array<int>::length() const;
-template void G3D::Array<int>::clear();
-template void G3D::Array<G3D::Vector2>::resize(int);
-template void G3D::Array<G3D::Vector2>::append(const G3D::Vector2&);
 
 namespace Wml
 {

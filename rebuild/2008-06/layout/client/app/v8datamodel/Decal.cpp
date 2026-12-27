@@ -114,12 +114,6 @@ namespace RBX
 	}
 }
 
-template class boost::any::holder<RBX::TextureId>;
-template boost::any::any(const RBX::TextureId&);
-template boost::any& boost::any::operator=(const RBX::TextureId&);
-template RBX::TextureId* boost::any_cast<RBX::TextureId>(boost::any*);
-template const RBX::TextureId& boost::any_cast<const RBX::TextureId&>(const boost::any&);
-
 #undef OGRE_NONCLIENT_BUILD
 #define NOMINMAX
 
@@ -140,15 +134,15 @@ namespace RBX
 	{
 		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Decal::getMaterial()
 		{
-			ContentProvider::Status status;
+			RequestResult status;
 			try
 			{
 				if (materialInvalid && partInstance)
 				{
 					std::string filename;
 					ServiceProvider::find<ContentProvider>(partInstance.get())
-					    ->requestContentFile(decal->getTexture(), &status, filename);
-					if (status == 1)
+					    ->requestContentFile(decal->getTexture(), status, filename);
+					if (status == Succeeded)
 					{
 						material = RenderBase::createMaterial();
 						TextureProxyBase* texture = createPartTexture(view->textureManager.get(), filename, false);

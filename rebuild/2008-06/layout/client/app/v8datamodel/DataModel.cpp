@@ -542,9 +542,6 @@ namespace RBX
 #include "util/Http.h"
 #include "ActiveDocView.h"
 
-template void RBX::Reflection::SignalDescImpl<2, void(boost::shared_ptr<RBX::Instance>, int)>::fire(
-    RBX::Reflection::SignalSource*, boost::shared_ptr<RBX::Instance>, int);
-
 namespace RBX
 {
 	void DataModel::clearContents()
@@ -567,27 +564,7 @@ namespace RBX
 			ScriptContext::propScriptsDisabled.setValue(script, false);
 		}
 	}
-}
 
-template class boost::shared_ptr<boost::recursive_mutex>;
-template boost::shared_ptr<RBX::Workspace> RBX::Creatable<RBX::Instance>::create<RBX::Workspace, RBX::DataModel*>(
-    RBX::DataModel*);
-template boost::shared_ptr<RBX::GuiRoot> RBX::Creatable<RBX::Instance>::create<RBX::GuiRoot>();
-template boost::shared_ptr<RBX::LocalBackpack> RBX::Creatable<RBX::Instance>::create<RBX::LocalBackpack>();
-template struct boost::detail::function::void_function_obj_invoker0<RbxBindStr1, void>;
-template struct boost::detail::function::void_function_obj_invoker0<RbxBindStr2, void>;
-template boost::shared_ptr<ControllerService> Creatable<Instance>::create<ControllerService>();
-template class boost::detail::function::void_function_obj_invoker0<
-    boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string),
-        boost::_bi::list1<boost::_bi::value<std::string> > >,
-    void>;
-template RBX::DescribedNonCreatable<RBX::DataModel, RBX::ServiceProvider, RBX::sDataModel>::DescribedNonCreatable();
-template void RBX::Name::callDoDeclare<RBX::sBackpack>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpackItem, RBX::Widget,
-    RBX::sLocalBackpackItem>::Creator::create() const;
-
-namespace RBX
-{
 	// INFERRED: renderPass2d body follows 0057a1b0 disassembly and the 2007 analog.
 	void DataModel::renderPass2d(Adorn* adorn, IMetric* metric)
 	{
@@ -802,7 +779,7 @@ namespace RBX
 		{
 			boost::scoped_ptr<XmlElement> root(SerializerV2::newRootElement());
 			writeChildren(root.get());
-			TextXmlWriterWithEmbeddedContent machine(this ? getContentProvider() : 0, stream);
+			TextXmlWriterWithEmbeddedContent machine(ServiceProvider::create<ContentProvider>(this), stream);
 			machine.serialize(root.get());
 			stream.flush();
 		}
@@ -836,8 +813,6 @@ boost::shared_ptr<RBX::DataModel> getActiveDataModel()
 {
 	return activeDocDataModel;
 }
-
-template class boost::shared_ptr<RBX::DataModel>;
 
 namespace RBX
 {
@@ -911,13 +886,7 @@ namespace RBX
 		ServiceProvider::onDescendentAdded(instance);
 		setDirty(true);
 	}
-}
 
-template class RBX::FilteredSelection<class RBX::ModelInstance>;
-template class RBX::Reflection::BoundFuncDesc<class RBX::DataModel, void __cdecl(void), 0>;
-
-namespace RBX
-{
 	DataModel::DataModel()
 	    : VerbContainer(NULL),
 	      workspace(Creatable<Instance>::create<Workspace>(this)),
@@ -933,8 +902,6 @@ namespace RBX
 		setName("Level");
 	}
 }
-
-template boost::shared_ptr<RBX::DataModel> RBX::Creatable<RBX::Instance>::create<RBX::DataModel>();
 
 #include "v8datamodel/JointsService.h"
 #include "v8datamodel/MouseCommand.h"

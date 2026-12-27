@@ -122,69 +122,11 @@ namespace RBX
 		BrickColorValue::classDescriptor();
 		ObjectValue::classDescriptor();
 	}
-}
 
-template class RBX::Reflection::TSignalDesc<void __cdecl(G3D::Color3)>;
-template class RBX::Reflection::TSignalDesc<void __cdecl(G3D::CoordinateFrame)>;
-template class RBX::Reflection::TSignalDesc<void __cdecl(G3D::Vector3)>;
-template class RBX::Reflection::TSignalDesc<void __cdecl(RBX::BrickColor)>;
-template class RBX::Reflection::TSignalDesc<void __cdecl(bool)>;
-template class RBX::Reflection::TSignalDesc<void __cdecl(int)>;
-template class RBX::Reflection::TSignalDesc<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >)>;
-template class RBX::Reflection::TypedPropertyDescriptor<RBX::Instance *>;
-template class boost::function1<void,G3D::Color3,std::allocator<void> >;
-template class boost::function1<void,G3D::CoordinateFrame,std::allocator<void> >;
-template class boost::function1<void,G3D::Vector3,std::allocator<void> >;
-template class boost::function1<void,RBX::BrickColor,std::allocator<void> >;
-template class boost::function1<void,bool,std::allocator<void> >;
-template class boost::function1<void,double,std::allocator<void> >;
-template class boost::function1<void,int,std::allocator<void> >;
-template class boost::function1<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,std::allocator<void> >;
-template class boost::function<void __cdecl(G3D::Color3),std::allocator<void> >;
-template class boost::function<void __cdecl(G3D::CoordinateFrame),std::allocator<void> >;
-template class boost::function<void __cdecl(G3D::Vector3),std::allocator<void> >;
-template class boost::function<void __cdecl(RBX::BrickColor),std::allocator<void> >;
-template class boost::function<void __cdecl(bool),std::allocator<void> >;
-template class boost::function<void __cdecl(boost::shared_ptr<RBX::Instance>),std::allocator<void> >;
-template class boost::function<void __cdecl(int),std::allocator<void> >;
-template class boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),std::allocator<void> >;
-template class boost::mpl::integral_c<unsigned int,4>;
-template class boost::signal1<void,G3D::Color3,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(G3D::Color3),std::allocator<void> > >;
-template class boost::signal1<void,G3D::CoordinateFrame,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(G3D::CoordinateFrame),std::allocator<void> > >;
-template class boost::signal1<void,G3D::Vector3,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(G3D::Vector3),std::allocator<void> > >;
-template class boost::signal1<void,RBX::BrickColor,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(RBX::BrickColor),std::allocator<void> > >;
-template class boost::signal1<void,bool,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(bool),std::allocator<void> > >;
-template class boost::signal1<void,int,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(int),std::allocator<void> > >;
-template class boost::signal1<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >),std::allocator<void> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<boost::any> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<boost::signals::connection> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<boost::signals::trackable const *> >;
-template class std::allocator<RBX::Reflection::SignatureDescriptor::Item>;
-template class std::allocator<boost::signals::connection>;
-template class std::allocator<std::_List_nod<boost::signals::connection,std::allocator<boost::signals::connection> >::_Node *>;
-template class std::vector<boost::any,std::allocator<boost::any> >;
-template class std::vector<boost::signals::trackable const *,std::allocator<boost::signals::trackable const *> >;
-
-template void RBX::Name::callDoDeclare<RBX::sIntValue>();
-template void RBX::Name::callDoDeclare<RBX::sBoolValue>();
-template void RBX::Name::callDoDeclare<RBX::sStringValue>();
-template void RBX::Name::callDoDeclare<RBX::sCFrameValue>();
-template void RBX::Name::callDoDeclare<RBX::sBrickColorValue>();
-
-namespace RBX {
 ObjectValue::ObjectValue()
 {
     std::string name("Value");
     Instance::setName(name);
-}
-
- namespace Reflection {
-template float& Value::genericConvert<float>();
-
-template bool Value::get<bool>() const;
-template float Value::get<float>() const;
-template int Value::get<int>() const;
-template Soundscape::SoundId Value::get<Soundscape::SoundId>() const;
 }
 
 	template const Name& Name::declare<sScriptContext>();
@@ -223,11 +165,6 @@ STDMETHODIMP CLuaFunction::Call(VARIANT arg1, VARIANT arg2, VARIANT arg3, VARIAN
 		return reportWorkspaceSiteError(CLSID_LuaFunction, e);
 	}
 }
-
-template class boost::shared_ptr<RBX::ScriptContext>;
-
-template void RBX::Name::callDoDeclare<RBX::sVector3Value>(); // 00633560
-template void RBX::Name::callDoDeclare<RBX::sColor3Value>();  // 00633580
 
 // 006154e0: Value::genericConvert<MeshId>
 
@@ -273,8 +210,6 @@ SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection* values) {
     return array.Detach();
 }
 
-template class ATL::CComSafeArray<tagVARIANT,12>;
-
 using namespace RBX;
 using namespace RBX::Reflection;
 typedef boost::shared_ptr<Instance> InstancePtr;
@@ -287,21 +222,12 @@ ADAPTER1(G3D::Vector3)              // 006364f0
 ADAPTER1(G3D::CoordinateFrame)      // 006365c0
 ADAPTER1(G3D::Color3)               // 00636670
 ADAPTER1(BrickColor)                // 00636740
-template void SignalDescImpl<2, void(std::string, InstancePtr)>::GenericSlotAdapter::operator()(std::string, InstancePtr); // 00491090
-template void SignalDescImpl<2, void(std::string, bool)>::GenericSlotAdapter::operator()(std::string, bool);               // 004b35e0
-template void SignalDescImpl<2, void(InstancePtr, const PropertyDescriptor*)>::GenericSlotAdapter::operator()(InstancePtr, const PropertyDescriptor*); // 00578670
-template void SignalDescImpl<2, void(std::string, int)>::fire(SignalSource*, std::string, int);                            // 004b6040
 
 // 004a0c90
-template class boost::signal3<void,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >,boost::last_value<void>,int,std::less<int>,boost::function<void __cdecl(std::basic_string<char,std::char_traits<char>,std::allocator<char> >,int,std::basic_string<char,std::char_traits<char>,std::allocator<char> >),std::allocator<void> > >;
 
 // 00563f60 ??$any_cast@AAN@boost@@YAAANAAVany@0@@Z: explicit template instantiation
 
-template double & boost::any_cast<double &>(boost::any &);
-
 // 0042d3f0 ??$create@VScriptContext@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VScriptContext@RBX@@@boost@@XZ: explicit template instantiation
-
-template boost::shared_ptr<RBX::ScriptContext> RBX::Creatable<RBX::Instance>::create<RBX::ScriptContext>();
 
 // 0059b650: Value::get<G3D::Color3>() const. The file name is historical: the
 // body was first attributed to get<Vector3>, but 0059b650 compares the held type against typeid 009463a4

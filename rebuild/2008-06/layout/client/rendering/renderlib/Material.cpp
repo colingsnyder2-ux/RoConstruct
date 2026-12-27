@@ -191,8 +191,6 @@ int __fastcall roundUpToPowerOfTwo(int value)
 	return result;
 }
 
-template class G3D::ReferenceCountedPointer<RBX::Render::TextureProxy>;
-
 #include <OgreMaterialManager.h>
 #include <OgreLogManager.h>
 

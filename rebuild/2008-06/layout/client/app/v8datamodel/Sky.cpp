@@ -75,13 +75,7 @@ namespace RBX
 	    "StarCount", "Appearance", &Sky::numStars, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::BoundProp<bool, 1> Sky::prop_CelestialBodiesShown(
 	    "CelestialBodiesShown", "Appearance", &Sky::drawCelestialBodies, Reflection::PropertyDescriptor::STANDARD);
-}
 
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sky, RBX::Instance, RBX::sSky>::Creator::create()
-    const;
-
-namespace RBX
-{
 	Sky::Sky() : drawCelestialBodies(true), numStars(3000)
 	{
 		setName("Sky");

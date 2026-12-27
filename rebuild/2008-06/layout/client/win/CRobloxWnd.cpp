@@ -254,7 +254,7 @@ void CRobloxWnd::draw(int arg)
 	}
 	else
 	{
-		RBX::guiContentProvider = dataModelPtr->getContentProvider();
+		RBX::guiContentProvider = dataModelPtr->create<RBX::ContentProvider>();
 		if (mode_5c == 2)
 			render(arg);
 		else

@@ -27,8 +27,6 @@ RBX::DescribedCreatable<RBX::Script, RBX::Instance, RBX::sScript>::DescribedCrea
 {
 }
 
-extern const char pageFormat[];
-
 extern const char sProfilingItem[];
 
 class ProfilingItem : public RBX::DescribedNonCreatable<ProfilingItem, RBX::Stats::Item, sProfilingItem>
@@ -124,13 +122,13 @@ namespace RBX
 		template<>
 		void Item::formatValue<int>(const int& value)
 		{
-			formatValue(value, pageFormat, value);
+			formatValue(value, "%d", value);
 		}
 
 		template<>
 		void Item::formatValue<unsigned int>(const unsigned int& value)
 		{
-			formatValue(value, pageFormat, value);
+			formatValue(value, "%d", value);
 		}
 
 		template<>
@@ -211,11 +209,6 @@ void ProfilingItem::update()
 	}
 }
 
-template class boost::_bi::list1<boost::_bi::value<unsigned int const*> >;
-template class boost::_bi::value<unsigned int const*>;
-template class boost::shared_ptr<RBX::Stats::TypedMemItem>;
-template void RBX::Name::callDoDeclare<RBX::Stats::sStats>();
-
 namespace RBX
 {
 	template<class Class>
@@ -231,13 +224,7 @@ namespace RBX
 
 	template boost::shared_ptr<Stats::Item> Creatable<Instance>::create<Stats::Item, const char*>(const char*);
 	template Stats::StatsService* ServiceProvider::create<Stats::StatsService>(const Instance* context);
-}
 
-template boost::shared_ptr<RBX::Stats::Item> boost::shared_dynamic_cast<RBX::Stats::Item, RBX::Instance>(
-    const boost::shared_ptr<RBX::Instance>&);
-
-namespace RBX
-{
 	// INFERRED: process-wide window, see DebugSettingsProfiler.cpp (0094f640)
 
 	double statsFPS(Profiling::CodeProfiler* p)
@@ -252,12 +239,9 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-template class RBX::Stats::TypedStatsItem<class G3D::Stopwatch>;
 
 // 0045eef0
 template class RBX::Stats::TypedStatsItem<int>;
-
-template class RBX::Stats::TypedStatsItem<double>;
 
 template class RBX::Stats::TypedStatsItem<float>;
 template boost::shared_ptr<RBX::Stats::TypedStatsItem<float> > RBX::Creatable<RBX::Instance>::create<

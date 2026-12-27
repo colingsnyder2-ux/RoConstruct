@@ -22,24 +22,6 @@ namespace RBX
 			Notifier<World, AssemblyPhysicsOff>::connect(world, this);
 		}
 	}
-}
 
-template class RBX::Notifier<RBX::World, RBX::AssemblyPhysicsOff>;
-template class RBX::Notifier<RBX::World, RBX::AssemblyPhysicsOn>;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::World, RBX::AssemblyPhysicsOff>*,
-    std::allocator<RBX::Listener<RBX::World, RBX::AssemblyPhysicsOff>*> >;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::World, RBX::AssemblyPhysicsOn>*,
-    std::allocator<RBX::Listener<RBX::World, RBX::AssemblyPhysicsOn>*> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::World, RBX::AssemblyPhysicsOff>*,
-    std::allocator<RBX::Listener<RBX::World, RBX::AssemblyPhysicsOff>*> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::World, RBX::AssemblyPhysicsOn>*,
-    std::allocator<RBX::Listener<RBX::World, RBX::AssemblyPhysicsOn>*> >;
-template class std::vector<RBX::Listener<RBX::World, RBX::AssemblyPhysicsOff>*,
-    std::allocator<RBX::Listener<RBX::World, RBX::AssemblyPhysicsOff>*> >;
-template class std::vector<RBX::Listener<RBX::World, RBX::AssemblyPhysicsOn>*,
-    std::allocator<RBX::Listener<RBX::World, RBX::AssemblyPhysicsOn>*> >;
-
-namespace RBX
-{
 	template PhysicsService* ServiceProvider::find<PhysicsService>() const; // 004ccca0
 }

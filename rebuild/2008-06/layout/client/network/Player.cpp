@@ -372,8 +372,6 @@ void setAppearanceParent(boost::shared_ptr<RBX::Instance> parent, boost::shared_
 typedef boost::_bi::bind_t<void, void (*)(boost::shared_ptr<RBX::Instance>, boost::shared_ptr<RBX::Instance>),
     boost::_bi::list2<boost::_bi::value<boost::shared_ptr<RBX::ModelInstance> >, boost::arg<1> > >
     SetAppearanceParentBinder;
-template SetAppearanceParentBinder std::for_each(std::vector<boost::shared_ptr<RBX::Instance> >::iterator,
-    std::vector<boost::shared_ptr<RBX::Instance> >::iterator, SetAppearanceParentBinder);
 
 namespace RBX
 {

@@ -111,7 +111,6 @@ void CSettingsPropGrid::addProperty(
 		CPropGrid::addProperty(descriptor, property);
 }
 
-template class CArray<CXTPPropertyGridItem*, CXTPPropertyGridItem*>;
 template class CMap<unsigned int, unsigned int, int, int&>;
 
 #pragma float_control(precise, on, push)

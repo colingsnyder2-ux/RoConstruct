@@ -17,6 +17,7 @@
 #include "v8datamodel/Value.h"
 #include "v8datamodel/Lighting2008.h"
 #include "util/Name.h"
+#include "util/Guid.h"
 
 namespace boost
 {
@@ -67,7 +68,7 @@ namespace RBX
 
 	template<>
 	PhysicsService* ServiceProvider::find<PhysicsService>()
-	    const; // dnr: defined in PhysicsServiceFind.cpp (LNK4006 dup cut)
+	    const;
 
 	template boost::shared_ptr<PhysicsService> Creatable<Instance>::create<PhysicsService>();
 }
@@ -172,13 +173,7 @@ namespace RBX
 
 	template Stats::StatsService* ServiceProvider::find<Stats::StatsService>() const;
 	template Stats::StatsService* ServiceProvider::create<Stats::StatsService>() const;
-}
 
-template boost::shared_ptr<RBX::Stats::Item> boost::shared_dynamic_cast<RBX::Stats::Item, RBX::Instance>(
-    const boost::shared_ptr<RBX::Instance>&);
-
-namespace RBX
-{
 	extern const char sDataModel[] = "DataModel";
 
 	template<>
@@ -229,41 +224,15 @@ namespace RBX
 			}
 		}
 	}
-}
-
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::PartInstance*> >;
-template class std::_Tree<
-    std::_Tset_traits<RBX::PartInstance*, std::less<RBX::PartInstance*>, std::allocator<RBX::PartInstance*>, 0> >;
-template class std::allocator<RBX::PartInstance*>;
-template class std::allocator<std::_Tree_nod<std::_Tset_traits<RBX::PartInstance*, std::less<RBX::PartInstance*>,
-    std::allocator<RBX::PartInstance*>, 0> >::_Node*>;
-template class std::pair<std::_Tree<std::_Tset_traits<RBX::PartInstance*, std::less<RBX::PartInstance*>,
-                             std::allocator<RBX::PartInstance*>, 0> >::iterator,
-    std::_Tree<std::_Tset_traits<RBX::PartInstance*, std::less<RBX::PartInstance*>, std::allocator<RBX::PartInstance*>,
-        0> >::iterator>;
-template void RBX::Name::callDoDeclare<RBX::sPhysicsService>();
-template class boost::shared_ptr<RBX::Stats::Item>;
-template class boost::shared_ptr<RBX::Stats::StatsService>;
-template void RBX::Name::callDoDeclare<RBX::sDataModel>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Classes, RBX::Instance,
-    RBX::Reflection::Metadata::sClasses>::Creator::create() const;
-template class RBX::Reflection::EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>;
 
 // INFERRED: sRotate is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
-namespace RBX
-{
-	const char sRotate[] = "Rotate";
-}
 
-template void RBX::Name::callDoDeclare<RBX::sRotate>();
+	const char sRotate[] = "Rotate";
 
 // INFERRED: sRotateP is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
-namespace RBX
-{
+
 	const char sRotateP[] = "RotateP";
 }
-
-template void RBX::Name::callDoDeclare<RBX::sRotateP>();
 
 // Name::callDoDeclare<sX>() tail-jump thunks (5 B) for names registered by their owner class; native util/Name.h.
 
@@ -274,26 +243,7 @@ template void RBX::Name::callDoDeclare<RBX::sRotateP>();
 
 // 005e1560: explicit instantiation of the class the body at 005e1560 stores the vftable of (RTTI identity)
 
-template void RBX::Name::callDoDeclare<RBX::sBackpack>();
-template void RBX::Name::callDoDeclare<RBX::sBackpack>();
-template void RBX::Name::callDoDeclare<RBX::sBackpackItem>();
-template void RBX::Name::callDoDeclare<RBX::sCamera>();
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sClasses>();
-template void RBX::Name::callDoDeclare<RBX::sDebugSettings>();
-template void RBX::Name::callDoDeclare<RBX::sFeature>();
-template void RBX::Name::callDoDeclare<RBX::sFlag>();
-template void RBX::Name::callDoDeclare<RBX::sFlagStand>();
-template void RBX::Name::callDoDeclare<RBX::sFlagStandService>();
-template void RBX::Name::callDoDeclare<RBX::sGameSettings>();
-template void RBX::Name::callDoDeclare<RBX::sGlobalSettings>();
-template void RBX::Name::callDoDeclare<RBX::sHat>();
-template void RBX::Name::callDoDeclare<RBX::sHole>();
-template void RBX::Name::callDoDeclare<RBX::sHopperBin>();
-template void RBX::Name::callDoDeclare<RBX::sIntValue>();
 template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Snap, RBX::JointInstance,
-    RBX::sSnap>::Creator::create() const;
-template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting, float __cdecl(void), 0>;
 
 namespace RBX
 {
@@ -307,26 +257,16 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-struct String_0041faa0
-{
-	unsigned char storage[28];
-};
-
-typedef int(__thiscall* StringCompare)(const String_0041faa0*, const String_0041faa0&);
-extern StringCompare stringCompare;
-
 struct Name
 {
 	unsigned int value;
-	String_0041faa0 text;
+	std::string text;
 	static int isLocal(const Name*);
 };
 
-extern const Name& __cdecl getLocalScope();
-
 __forceinline int Name::isLocal(const Name* p)
 {
-	if (!p || p == &getLocalScope())
+	if (!p || p == reinterpret_cast<const Name*>(&RBX::Guid::getLocalScope()))
 		return 1;
 	return 0;
 }
@@ -342,7 +282,7 @@ int __cdecl compareNames(const Name* left, const Name* right)
 	if (left == right)
 		return 0;
 
-	return stringCompare(&left->text, right->text);
+	return left->text.compare(right->text);
 }
 
 #pragma float_control(pop)

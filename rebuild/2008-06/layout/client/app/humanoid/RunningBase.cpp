@@ -9,8 +9,8 @@ namespace RBX
 {
 	namespace HUMAN
 	{
-		G3D::Vector3 maxMoveAcceleration();
-		G3D::Vector3 minMoveAcceleration();
+		G3D::Vector3 maxMoveForce();
+		G3D::Vector3 minMoveForce();
 		float kRunBaseTurnTorqueScale = 7500.0f;
 
 		static __forceinline G3D::Vector3 clampMove(const G3D::Vector3& low, const G3D::Vector3& high, const G3D::Vector3& value)
@@ -80,7 +80,7 @@ namespace RBX
 						if (currentAcceleration < altitudeAcceleration)
 						{
 							float upwardForce =
-							    std::min(altitudeAcceleration - currentAcceleration, maxMoveAcceleration().y) *
+							    std::min(altitudeAcceleration - currentAcceleration, maxMoveForce().y) *
 							    moveMass;
 							root->accumulateForceAtBranchCofm(G3D::Vector3(0, upwardForce, 0));
 							SimBody* floorSimBody = floor->getBody()->getRootSimBody();
@@ -97,7 +97,7 @@ namespace RBX
 			float accelY = desiredVelocity.y > 0.0f ? (desiredVelocity.y - branchVelocity.linear.y) * 1250.0f
 			                                        : currentAcceleration.y;
 			float accelZ = (desiredZ - branchVelocity.linear.z) * 1250.0f;
-			G3D::Vector3 limitedAcceleration = clampMove(minMoveAcceleration(), maxMoveAcceleration(),
+			G3D::Vector3 limitedAcceleration = clampMove(minMoveForce(), maxMoveForce(),
 			    G3D::Vector3(accelX, accelY, accelZ) - currentAcceleration);
 			{
 				G3D::Vector3 force = limitedAcceleration * moveMass;

@@ -44,8 +44,6 @@ void BoolItemT::writeValue(RBX::Instance* instance, const bool& value)
 	descriptor->setValue(instance, value);
 }
 
-template bool BoolItemT::emptyValue();
-
 template<>
 void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::displayValue(
     const float& value)

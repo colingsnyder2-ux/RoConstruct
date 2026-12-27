@@ -111,35 +111,10 @@ namespace RBX
 			getset->setValue(instance, value.get<ContentId>());
 		}
 	}
-}
 
 //   double unknown0x410, unknown0x418, unknown0x420;   (INFERRED names; read at +0x410/+0x418/+0x420)
 // Method names are INFERRED names; only the body/offset layout is proved here.
 
-template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::SpecialShape::MeshType>;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::SpecialShape::MeshType> >;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<std::pair<RBX::Name const* const, enum RBX::SpecialShape::MeshType> > >;
-template class std::_Tmap_traits<RBX::Name const*, enum RBX::SpecialShape::MeshType, std::less<RBX::Name const*>,
-    std::allocator<std::pair<RBX::Name const* const, enum RBX::SpecialShape::MeshType> >, 0>;
-template class std::_Tree<
-    std::_Tmap_traits<RBX::Name const*, enum RBX::SpecialShape::MeshType, std::less<RBX::Name const*>,
-        std::allocator<std::pair<RBX::Name const* const, enum RBX::SpecialShape::MeshType> >, 0> >;
-template class std::_Vector_const_iterator<enum RBX::SpecialShape::MeshType,
-    std::allocator<enum RBX::SpecialShape::MeshType> >;
-template class std::_Vector_iterator<enum RBX::SpecialShape::MeshType,
-    std::allocator<enum RBX::SpecialShape::MeshType> >;
-template class std::allocator<
-    std::_Tree_nod<std::_Tmap_traits<RBX::Name const*, enum RBX::SpecialShape::MeshType, std::less<RBX::Name const*>,
-        std::allocator<std::pair<RBX::Name const* const, enum RBX::SpecialShape::MeshType> >, 0> >::_Node*>;
-template class std::allocator<std::pair<RBX::Name const* const, enum RBX::SpecialShape::MeshType> >;
-template class std::vector<enum RBX::SpecialShape::MeshType, std::allocator<enum RBX::SpecialShape::MeshType> >;
-template void RBX::Name::callDoDeclare<RBX::sSpecialShape>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::SpecialShape, RBX::Instance,
-    RBX::sSpecialShape>::Creator::create() const;
-
-namespace RBX
-{
 	const float SpecialShape::getAlpha() const
 	{
 		Instance* parent = getParent();

@@ -32,15 +32,7 @@ namespace RBX
 	}
 
 	StandardOut::StandardOut() {}
-}
 
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<RBX::Listener<RBX::StandardOut, RBX::StandardOutMessage>*> >;
-
-template class boost::enable_shared_from_this<RBX::StandardOut>;
-
-namespace RBX
-{
 	void StandardOut::print(MessageType type, const char* format, ...)
 	{
 		va_list argsList;

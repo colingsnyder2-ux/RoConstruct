@@ -153,20 +153,7 @@ namespace RBX
 		{
 			queue.clear();
 		}
-	}
-}
 
-template class std::_Tree<std::_Tmap_traits<RBX::RenderBase::AggregatingSceneManager::BucketKey,
-    G3D::ReferenceCountedPointer<RBX::RenderBase::AggregatingSceneManager::Bucket>,
-    std::less<RBX::RenderBase::AggregatingSceneManager::BucketKey>,
-    std::allocator<std::pair<RBX::RenderBase::AggregatingSceneManager::BucketKey const,
-        G3D::ReferenceCountedPointer<RBX::RenderBase::AggregatingSceneManager::Bucket> > >,
-    0> >;
-
-namespace RBX
-{
-	namespace RenderBase
-	{
 		static bool isFinite(const G3D::Matrix3& m)
 		{
 			for (int i = 0; i < 3; ++i)

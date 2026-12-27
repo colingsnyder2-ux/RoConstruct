@@ -37,6 +37,16 @@ void CNullDoc::OnUpdateDisabledCommand(CCmdUI* command)
 	command->Enable(FALSE);
 }
 
+BOOL CNullDoc::IsModified()
+{
+	return FALSE;
+}
+
+BOOL CNullDoc::SaveModified()
+{
+	return TRUE;
+}
+
 BEGIN_MESSAGE_MAP(CNullDoc, CDocument)
 ON_UPDATE_COMMAND_UI(ID_FILE_SAVE, OnUpdateDisabledCommand)
 ON_UPDATE_COMMAND_UI(ID_FILE_SAVE_AS, OnUpdateDisabledCommand)

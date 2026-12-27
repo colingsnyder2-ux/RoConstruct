@@ -426,10 +426,3 @@ namespace RBX
 // INFERRED: std::allocator<void> (signal path: caller 00639b00) over the byte-identical [('ctor', 'functionN', 'fb')]
 
 typedef RBX::Reflection::SignalDescImpl<1, void(int)>::GenericSlotAdapter F;
-
-template class RBX::ComputeProp<G3D::ReferenceCountedPointer<RBX::Controller>, RBX::PVInstance>;
-template class boost::shared_ptr<RBX::PVInstance const>;
-template class boost::weak_ptr<RBX::ControllerService>;
-template void RBX::Name::callDoDeclare<RBX::sControllerService>();
-template boost::function1<void, int, std::allocator<void> >::function1(
-    F, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<F>::value)>::value), int>::type);

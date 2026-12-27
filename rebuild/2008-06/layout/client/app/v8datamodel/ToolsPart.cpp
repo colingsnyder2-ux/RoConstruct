@@ -116,6 +116,3 @@ namespace RBX
 		    &SoundChannel::stop, "Stop", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	}
 }
-
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<RBX::Listener<RBX::FillToolColor, RBX::BrickColor>*> >;

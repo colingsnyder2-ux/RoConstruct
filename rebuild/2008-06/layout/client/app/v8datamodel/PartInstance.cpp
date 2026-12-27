@@ -96,6 +96,11 @@ namespace RBX
 	// 00598d20: getter of the "CanCollide" descriptor (initializer 007f4892). Reads Primitive +0xa8 (dragging) and
 	// +0xab; the 2008 +0xab flag is the inverted collide flag (setter 0059dd80 stores !value there), which the shared
 	// Primitive header currently names canSleep.
+	bool PartInstance::askSetParent(const Instance* instance) const
+	{
+		return dynamic_cast<const ModelInstance*>(instance) != NULL;
+	}
+
 	bool PartInstance::getCanCollide() const
 	{
 		return !primitive.getDragging() && !primitive.getCanSleep();
@@ -752,12 +757,7 @@ namespace RBX
 	{
 		event_Touched.fire(this, other);
 	}
-}
 
-template class RBX::Reflection::EnumDesc<enum RBX::PartInstance::FormFactor>;
-
-namespace RBX
-{
 	namespace Reflection
 	{
 		template bool EnumPropDescriptor<CRenderSettings, CRenderSettings::GraphicsMode>::sub_00448c20(
@@ -787,27 +787,6 @@ void c2770_V8datamodelMiscS_2(PingF g)
 {
 	boost::function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> > f(g);
 }
-
-template class RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance, enum RBX::PartInstance::FormFactor>;
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,
-    enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*,
-    RBX::PartInstance::FormFactor (RBX::PartInstance::*)() const,
-    void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,
-    enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*,
-    RBX::PartInstance::FormFactor (RBX::PartInstance::*)() const,
-    void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,
-    enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*,
-    RBX::PartInstance::FormFactor (RBX::PartInstance::*)(), void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,
-    enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*,
-    RBX::PartInstance::FormFactor (RBX::PartInstance::*)(),
-    void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template void RBX::Name::callDoDeclare<RBX::sLegacyHopperService>();
 
 namespace RBX
 {
@@ -890,16 +869,7 @@ namespace RBX
 			parts.append(shared_from(part));
 		}
 	}
-}
 
-template class RBX::ComputeProp<RBX::Part, RBX::PartInstance>;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<RBX::Listener<RBX::PartInstance, RBX::CanAggregateChanged>*> >;
-template class std::vector<RBX::Listener<RBX::PartInstance, RBX::CanAggregateChanged>*,
-    std::allocator<RBX::Listener<RBX::PartInstance, RBX::CanAggregateChanged>*> >;
-
-namespace RBX
-{
 	Reflection::SignalDesc<PartInstance, void()> PartInstance::event_OutfitChanged("OutfitChanged");
 
 	void PartInstance::outfitChanged()
@@ -924,16 +894,7 @@ namespace RBX
 	template void Notifier<Selection, SelectionChanged>::raise(
 	    SelectionChanged, Listener<Selection, SelectionChanged>*) const;
 	// Notifier<FillToolColor, BrickColor>::raise(event, listener) 004305f0 moved to FillToolColorRaise.cpp (std-noinline-string).
-}
 
-template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting, class G3D::Vector3 __cdecl(void), 0>;
-template class RBX::Reflection::BoundFuncDesc<class RBX::Lighting, double __cdecl(void), 0>;
-template boost::shared_ptr<RBX::Accoutrement> RBX::Creatable<RBX::Instance>::create<RBX::Accoutrement>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Sparkles, RBX::Instance,
-    RBX::sSparkles>::Creator::create() const;
-
-namespace RBX
-{
 	bool PartInstance::highlightSleepParts = false; // 00975f8a
 	bool PartInstance::highlightAwakeParts = false; // INFERRED: 00975f8b (next byte), zero
 	bool PartInstance::showAnchoredParts = false;   // 00975f8c
@@ -1380,19 +1341,9 @@ namespace RBX
 // INFERRED: sSnap is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 
 	const char sSnap[] = "Snap";
-}
 
 // 005c0be0
 
-template void RBX::ServiceProvider::callDoGetClassIndex<RBX::SpawnerService>();
-template void RBX::Name::callDoDeclare<RBX::sSnap>();
-template class RBX::Reflection::BoundFuncDesc<class RBX::ChangeHistoryService,
-    struct RBX::Reflection::Tuple __cdecl(void), 0>;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ClickDetector, RBX::Instance,
-    RBX::sClickDetector>::Creator::create() const;
-
-namespace RBX
-{
 	static inline const G3D::Vector3& partSizeXml(const Primitive& primitive)
 	{
 		return primitive.getGeometry()->getGridSize();
@@ -1450,25 +1401,6 @@ namespace RBX
 	}
 }
 
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,
-    enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*,
-    RBX::PartInstance::FormFactor (RBX::PartInstance::*)() const,
-    void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,
-    enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*,
-    RBX::PartInstance::FormFactor (RBX::PartInstance::*)() const,
-    void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,
-    enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*,
-    RBX::PartInstance::FormFactor (RBX::PartInstance::*)(), void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance,
-    enum RBX::PartInstance::FormFactor>::EnumPropDescriptor(char const*, char const*,
-    RBX::PartInstance::FormFactor (RBX::PartInstance::*)(),
-    void (RBX::PartInstance::*)(RBX::PartInstance::FormFactor const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical
 
 typedef boost::_bi::bind_t<RBX::worker_thread::work_result, RBX::worker_thread::work_result (*)(std::string),
@@ -1482,9 +1414,6 @@ typedef boost::_bi::bind_t<RBX::worker_thread::work_result, RBX::worker_thread::
     PingF;
 template boost::function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> >::function0(
     PingF, boost::enable_if_c<(boost::type_traits::ice_not<(boost::is_integral<PingF>::value)>::value), int>::type);
-
-template class RBX::Reflection::EnumPropDescriptor<class RBX::PartInstance, enum RBX::PartInstance::FormFactor>;
-template void RBX::Name::callDoDeclare<RBX::sLegacyHopperService>();
 
 #pragma float_control(precise, off)
 

@@ -190,19 +190,6 @@ namespace RBX
 	}
 }
 
-template class boost::weak_ptr<RBX::PartInstance>;
-template class std::_Vector_const_iterator<RBX::Listener<RBX::RunService, RBX::Stepped>*,
-    std::allocator<RBX::Listener<RBX::RunService, RBX::Stepped>*> >;
-template class std::_Vector_iterator<RBX::Listener<RBX::RunService, RBX::Stepped>*,
-    std::allocator<RBX::Listener<RBX::RunService, RBX::Stepped>*> >;
-
-template void RBX::Name::callDoDeclare<RBX::sBodyGyro>();
-template void RBX::Name::callDoDeclare<RBX::sBodyForce>();
-template void RBX::Name::callDoDeclare<RBX::sBodyThrust>();
-template void RBX::Name::callDoDeclare<RBX::sBodyPosition>();
-template void RBX::Name::callDoDeclare<RBX::sBodyVelocity>();
-template void RBX::Name::callDoDeclare<RBX::sBodyAngularVelocity>();
-
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 
 namespace RBX
@@ -353,11 +340,6 @@ void RBX::Rocket::abort()
 // INFERRED: the vendor version is `RBXASSERT(world==NULL); RBXASSERT(part==NULL);`. Under /DNDEBUG both asserts
 // INFERRED: the 2008 Body is selected the same way as in the sibling BodyMovers.cpp. That file also adds
 
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Rocket, RBX::BodyMover,
-    RBX::sRocket>::Creator::create() const;
-template boost::shared_ptr<RBX::BodyGyro> RBX::Creatable<RBX::Instance>::create<RBX::BodyGyro>();
-template boost::shared_ptr<RBX::BodyThrust> RBX::Creatable<RBX::Instance>::create<RBX::BodyThrust>();
-
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 
 namespace RBX
@@ -473,11 +455,3 @@ namespace RBX
 		}
 	}
 }
-
-template void RBX::Name::callDoDeclare<RBX::sRocket>();
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyGyro, RBX::BodyMover,
-    RBX::sBodyGyro>::Creator::create() const;
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::BodyPosition, RBX::BodyMover,
-    RBX::sBodyPosition>::Creator::create() const;

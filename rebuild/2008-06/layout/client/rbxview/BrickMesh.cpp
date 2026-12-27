@@ -1,15 +1,66 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// constructor is declared by brickcache-profile/ViewNew/BrickMesh.h (INFERRED there from the create calls 004e5574 /
 #include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
-#include "ViewNew/BrickMesh.h"
 
 // 0094065c (INFERRED name): a second bevel switch set together with useBevels.
 bool bevelsRequested = true;
 
+static int orderedCompare(const G3D::Vector3& a, const G3D::Vector3& b) // 004dc360
+{
+	if (a.x < b.x)
+		return -1;
+	if (a.x > b.x)
+		return 1;
+
+	if (a.y < b.y)
+		return -1;
+	if (a.y > b.y)
+		return 1;
+
+	if (a.z < b.z)
+		return -1;
+	if (a.z > b.z)
+		return 1;
+
+	return 0;
+}
+
+inline bool Lookup::operator<(const Lookup& other) const
+{
+	int c = orderedCompare(size, other.size);
+	if (c < 0)
+		return true;
+	if (c > 0)
+		return false;
+	if (surfaceTypes.data < other.surfaceTypes.data)
+		return true;
+	if (surfaceTypes.data > other.surfaceTypes.data)
+		return false;
+	if (color < other.color) // an if statement: `return color < other.color` materializes the bool (setl)
+		return true;
+	return false;
+}
+
+static void appendQuad(std::vector<unsigned short>& indices, int a, int b, int c, int d) // 004de1d0
+{
+	indices.push_back(a);
+	indices.push_back(b);
+	indices.push_back(c);
+	indices.push_back(a);
+	indices.push_back(c);
+	indices.push_back(d);
+}
+
 namespace RBX
 {
+	extern bool shadowsEnabled; // 0096de64 (INFERRED name)
+	extern int renderMode; // 00942ec4 (INFERRED name): createMaterial 00551730 builds RenderNew materials when it is 0
+
 	namespace ViewNew
 	{
+		using namespace G3D;
+
+		extern bool buildingBevel; // 0097275c (INFERRED name)
+		extern float currentBevel; // 00972758 (INFERRED name)
 		extern bool useBevels;
 
 		// 004d71a0 (INFERRED name)
@@ -18,24 +69,580 @@ namespace RBX
 			bevelsRequested = value;
 			useBevels = value;
 		}
-	}
 
-	extern bool shadowsEnabled; // 0096de64 (INFERRED name, pbb-surface-profile/RenderLib/ViewBase2008.h)
-	// INFERRED: 00942ec4 is the render-mode int; createMaterial 00551730 builds RenderNew materials when it is 0.
-	extern int renderMode;
+		const float BrickMesh::normalPerturbation = 0.05f;
+		const float BrickMesh::bevel = 0.0f;
 
-	namespace ViewNew
-	{
-		// INFERRED: original global float 00972758 (same name as ViewNewBrickCacheRecovery2008.cpp).
-		extern float currentBevel;
+		void BrickMesh::appendBevelQuad(RenderBase::Mesh::LevelRef& level, int a, int b, int c, int d, int* corners)
+		{
+			// The int corners bind to the unsigned append parameters through copies (the original copies all four).
+			corners[0] =
+			    allocVertex(visibleGeometry.vertexArray[a], visibleGeometry.normalArray[a], texCoordArray[a], true);
+			corners[1] =
+			    allocVertex(visibleGeometry.vertexArray[b], visibleGeometry.normalArray[b], texCoordArray[b], true);
+			corners[2] =
+			    allocVertex(visibleGeometry.vertexArray[c], visibleGeometry.normalArray[c], texCoordArray[c], true);
+			corners[3] =
+			    allocVertex(visibleGeometry.vertexArray[d], visibleGeometry.normalArray[d], texCoordArray[d], true);
+			level->indexArray.append(corners[0], corners[1], corners[2], corners[3]);
+		}
 
-		BrickMesh::BrickMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color, int a, int b,
-		    int c, float scale)
+		static const G3D::Vector2 flatTextureOrigin(0.015625f, 8.0f / 9.0f);
+		template<NormalId id>
+		static inline G3D::Vector3 faceHalf(const G3D::Vector3& size,float inset){
+			const G3D::Vector3& mapped=uvwToObject<id>(size);
+			return G3D::Vector3(fabs(mapped.x),fabs(mapped.y),fabs(mapped.z))-G3D::Vector3(inset,inset,0);
+		}
+		template<NormalId id>
+		void buildBevelFace(const G3D::Vector3& size,float inset,RenderSurfaceTypes surfacesT,float color,
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level,unsigned* corners) {
+			unsigned surfaces=surfacesT.data;
+			unsigned surface=(surfaces>>(3*id))&7;
+			Vector3 half=faceHalf<id>(size,inset);
+			Vector2 step(0,0),origin(0,0);
+			switch(surface) {
+				case 0: origin=flatTextureOrigin;step=half.xy()*2.0f;break;
+				case 3: step=Vector2(2,4);break;
+				case 4: step=Vector2(2,4);origin.y=1.0f/3.0f;break;
+				case 2: step=Vector2(2,2);origin.y=2.0f/3.0f;break;
+				case 1: step=Vector2(2,2);origin.y=5.0f/6.0f;break;
+			}
+			origin.x+=color*(1.0f/32.0f);
+			static Vector2 first(0,0);
+			static Vector2 last(0,0);
+			Vector2 faceFirst,faceLast;
+			if(!buildingBevel) {
+				faceFirst.x=rand()*(0.1f/32767)-0.05f;
+				faceFirst.y=rand()*(0.1f/32767)-0.05f;
+				faceLast.x=rand()*(1.0f/32767)>0.5f?faceFirst.x:-faceFirst.x;
+				faceLast.y=rand()*(1.0f/32767)>0.5f?faceFirst.y:-faceFirst.y;
+				first=faceFirst;last=faceLast;
+			} else {
+				faceFirst=first;faceLast=last;
+			}
+			if(surface==0) {
+				Vector3 n0(faceFirst.x,faceFirst.y,1),n3(faceFirst.x,faceLast.y,1),n1(faceLast.x,faceFirst.y,1),n2(faceLast.x,faceLast.y,1);
+				unsigned a;
+				{
+					Vector3 tn=uvwToObject<id>(n0);
+					Vector3 tp=uvwToObject<id>(Vector3(-half.x,-half.y,half.z));
+					a=RenderBase::Mesh::allocVertex(tp,tn,origin,true);
+				}
+				unsigned b;
+				{
+					Vector3 tn=uvwToObject<id>(n1);
+					Vector3 tp=uvwToObject<id>(Vector3(half.x,-half.y,half.z));
+					b=RenderBase::Mesh::allocVertex(tp,tn,origin,true);
+				}
+				unsigned c;
+				{
+					Vector3 tn=uvwToObject<id>(n2);
+					Vector3 tp=uvwToObject<id>(Vector3(half.x,half.y,half.z));
+					c=RenderBase::Mesh::allocVertex(tp,tn,origin,true);
+				}
+				unsigned d;
+				{
+					Vector3 tn=uvwToObject<id>(n3);
+					Vector3 tp=uvwToObject<id>(Vector3(-half.x,half.y,half.z));
+					d=RenderBase::Mesh::allocVertex(tp,tn,origin,true);
+				}
+				level->indexArray.append(a,b,c,d);
+				corners[0]=a;corners[1]=b;corners[2]=c;corners[3]=d;
+				return;
+			}
+			Vector2 p;
+			p.x=-half.x;
+			Vector2 delta=(faceLast-faceFirst)*0.5f/half.xy();
+			unsigned rows=0;
+			Vector2 normal;
+			normal.x=faceFirst.x;
+			static std::vector<int> indices;
+			indices.erase(indices.begin(),indices.end());
+			unsigned columns;
+			for(;p.x<half.x;++rows) {
+				Vector2 q;
+				q.x=std::min(p.x+step.x,half.x);
+				columns=0;
+				Vector2 nextNormal;
+				nextNormal.x=normal.x+delta.x;
+				p.y=-half.y;
+				normal.y=faceFirst.y;
+				for(;p.y<half.y;++columns) {
+					q.y=std::min(p.y+step.y,half.y);
+					nextNormal.y=normal.y+delta.y;
+					Vector2 t0(origin.x+1.0f/1024.0f,origin.y+(q.y-p.y)*(1.0f/12.0f));
+					Vector2 t1(origin.x-1.0f/1024.0f+(q.x-p.x)*(1.0f/64.0f),origin.y+(q.y-p.y)*(1.0f/12.0f));
+					Vector2 t2(origin.x-1.0f/1024.0f+(q.x-p.x)*(1.0f/64.0f),origin.y);
+					Vector2 t3(origin.x+1.0f/1024.0f,origin.y);
+					Vector3 tn0=uvwToObject<id>(Vector3(normal.x,normal.y,1));
+					Vector3 tp0=uvwToObject<id>(Vector3(p.x,p.y,half.z));
+					unsigned a=RenderBase::Mesh::allocVertex(tp0,tn0,t0,true);
+					Vector3 tn1=uvwToObject<id>(Vector3(nextNormal.x,normal.y,1));
+					Vector3 tp1=uvwToObject<id>(Vector3(q.x,p.y,half.z));
+					unsigned b=RenderBase::Mesh::allocVertex(tp1,tn1,t1,true);
+					Vector3 tn2=uvwToObject<id>(Vector3(nextNormal.x,nextNormal.y,1));
+					Vector3 tp2=uvwToObject<id>(Vector3(q.x,q.y,half.z));
+					unsigned c=RenderBase::Mesh::allocVertex(tp2,tn2,t2,true);
+					Vector3 tn3=uvwToObject<id>(Vector3(normal.x,nextNormal.y,1));
+					Vector3 tp3=uvwToObject<id>(Vector3(p.x,q.y,half.z));
+					unsigned d=RenderBase::Mesh::allocVertex(tp3,tn3,t3,true);
+					indices.push_back(a);indices.push_back(b);indices.push_back(c);indices.push_back(d);
+					level->indexArray.append(a,b,c,d);
+					p.y=q.y;normal.y=nextNormal.y;
+				}
+				p.x=q.x;normal.x=nextNormal.x;
+			}
+			corners[0]=indices[0];
+			corners[1]=indices[(rows-1)*columns*4+1];
+			corners[2]=indices[rows*columns*4-2];
+			corners[3]=indices[columns*4-1];
+		}
+		template void buildBevelFace<NORM_X>(
+			const G3D::Vector3&,
+			float,
+			RenderSurfaceTypes,
+			float,
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>&,
+			unsigned*);
+		template void buildBevelFace<NORM_Y>(
+			const G3D::Vector3&,
+			float,
+			RenderSurfaceTypes,
+			float,
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>&,
+			unsigned*);
+		template void buildBevelFace<NORM_Z>(
+			const G3D::Vector3&,
+			float,
+			RenderSurfaceTypes,
+			float,
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>&,
+			unsigned*);
+		template void buildBevelFace<NORM_X_NEG>(
+			const G3D::Vector3&,
+			float,
+			RenderSurfaceTypes,
+			float,
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>&,
+			unsigned*);
+		template void buildBevelFace<NORM_Y_NEG>(
+			const G3D::Vector3&,
+			float,
+			RenderSurfaceTypes,
+			float,
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>&,
+			unsigned*);
+		template void buildBevelFace<NORM_Z_NEG>(
+			const G3D::Vector3&,
+			float,
+			RenderSurfaceTypes,
+			float,
+			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>&,
+			unsigned*);
+
+		__forceinline void BrickMesh::extendTexture(unsigned destination,unsigned base,unsigned other,float margin) {
+			Vector2 direction=texCoordArray[base]-texCoordArray[other];
+			direction.unitize(1e-6f);
+			float extent=margin*(2.0f/3.0f);
+			texCoordArray[destination]=texCoordArray[base]+Vector2(direction.x*extent,direction.y*extent);
+		}
+		void BrickMesh::buildBevel(const Vector3& size,RenderSurfaceTypes surfaces,BrickColor color,
+			const int* atlasIndices,const Vector4* rectangles,const int* flags,float margin) {
+			LevelRef level=new RenderBase::Mesh::Level(RenderDevice::QUADS);
+			levels.append(level);
+			Vector3 half=size*0.5f;
+			float palette=static_cast<float>(color.getClosestPaletteIndex());
+			int quads[16];
+			unsigned face[24];
+			buildBevelFace<NORM_X>(half,currentBevel,surfaces,palette,level,face);
+			{
+				Vector2 border(rectangles[atlasIndices[3]].z*6.0f,rectangles[atlasIndices[3]].w*6.0f); border*=margin; const float& by=border.y;
+				Vector2 a,b,c,d;
+				a=Vector2(rectangles[atlasIndices[3]].x+border.x,rectangles[atlasIndices[3]].y+by);
+				b=Vector2(rectangles[atlasIndices[3]].x+rectangles[atlasIndices[3]].z-border.x,rectangles[atlasIndices[3]].y+by);
+				c=Vector2(
+					rectangles[atlasIndices[3]].x+rectangles[atlasIndices[3]].z-border.x,
+					rectangles[atlasIndices[3]].y+rectangles[atlasIndices[3]].w-by);
+				d=Vector2(rectangles[atlasIndices[3]].x+border.x,rectangles[atlasIndices[3]].y+rectangles[atlasIndices[3]].w-by);
+				if(flags[3]&1) {std::swap(a,b);std::swap(c,d);}
+				if(flags[3]&2) {std::swap(a,d);std::swap(b,c);}
+				if(flags[3]&4) {Vector2 t=a;a=b;b=c;c=d;d=t;}
+				texCoordArray[(face)[0]]=a;
+				texCoordArray[(face)[1]]=b;
+				texCoordArray[(face)[2]]=c;
+				texCoordArray[(face)[3]]=d;
+			}
+			buildBevelFace<NORM_Y>(half,currentBevel,surfaces,palette,level,face+4);
+			{
+				Vector2 border(rectangles[atlasIndices[4]].z*6.0f,rectangles[atlasIndices[4]].w*6.0f); border*=margin; const float& bx=border.x; const float& by=border.y;
+				Vector2 a,b,c,d;
+				a=Vector2(rectangles[atlasIndices[4]].x+bx,rectangles[atlasIndices[4]].y+by);
+				b=Vector2(rectangles[atlasIndices[4]].x+rectangles[atlasIndices[4]].z-bx,rectangles[atlasIndices[4]].y+by);
+				c=Vector2(
+					rectangles[atlasIndices[4]].x+rectangles[atlasIndices[4]].z-bx,
+					rectangles[atlasIndices[4]].y+rectangles[atlasIndices[4]].w-by);
+				d=Vector2(rectangles[atlasIndices[4]].x+bx,rectangles[atlasIndices[4]].y+rectangles[atlasIndices[4]].w-by);
+				if(flags[4]&1) {std::swap(a,b);std::swap(c,d);}
+				if(flags[4]&2) {std::swap(a,d);std::swap(b,c);}
+				if(flags[4]&4) {Vector2 t=a;a=b;b=c;c=d;d=t;}
+				texCoordArray[(face+4)[0]]=a;
+				texCoordArray[(face+4)[1]]=b;
+				texCoordArray[(face+4)[2]]=c;
+				texCoordArray[(face+4)[3]]=d;
+			}
+			buildBevelFace<NORM_Z>(half,currentBevel,surfaces,palette,level,face+8);
+			{
+				Vector2 border(rectangles[atlasIndices[0]].z*6.0f,rectangles[atlasIndices[0]].w*6.0f); border*=margin; const float& by=border.y;
+				Vector2 a,b,c,d;
+				a=Vector2(rectangles[atlasIndices[0]].x+border.x,rectangles[atlasIndices[0]].y+by);
+				b=Vector2(rectangles[atlasIndices[0]].x+rectangles[atlasIndices[0]].z-border.x,rectangles[atlasIndices[0]].y+by);
+				c=Vector2(
+					rectangles[atlasIndices[0]].x+rectangles[atlasIndices[0]].z-border.x,
+					rectangles[atlasIndices[0]].y+rectangles[atlasIndices[0]].w-by);
+				d=Vector2(rectangles[atlasIndices[0]].x+border.x,rectangles[atlasIndices[0]].y+rectangles[atlasIndices[0]].w-by);
+				if(flags[0]&1) {std::swap(a,b);std::swap(c,d);}
+				if(flags[0]&2) {std::swap(a,d);std::swap(b,c);}
+				if(flags[0]&4) {Vector2 t=a;a=b;b=c;c=d;d=t;}
+				texCoordArray[(face+8)[0]]=a;
+				texCoordArray[(face+8)[1]]=b;
+				texCoordArray[(face+8)[2]]=c;
+				texCoordArray[(face+8)[3]]=d;
+			}
+			buildBevelFace<NORM_X_NEG>(half,currentBevel,surfaces,palette,level,face+12);
+			{const Vector4* rectangles_Cy=rectangles;const Vector4* rectangles_h=rectangles;
+				Vector2 border(rectangles_h[atlasIndices[2]].z*6.0f,rectangles_h[atlasIndices[2]].w*6.0f); border*=margin; const float& bx=border.x; const float& by=border.y;
+				Vector2 a,b,c,d;
+				a=Vector2(rectangles[atlasIndices[2]].x+bx,rectangles_Cy[atlasIndices[2]].y+by);
+				b=Vector2(rectangles[atlasIndices[2]].x+rectangles[atlasIndices[2]].z-bx,rectangles_Cy[atlasIndices[2]].y+by);
+				c=Vector2(
+					rectangles[atlasIndices[2]].x+rectangles[atlasIndices[2]].z-bx,
+					rectangles_Cy[atlasIndices[2]].y+rectangles[atlasIndices[2]].w-by);
+				d=Vector2(rectangles[atlasIndices[2]].x+bx,rectangles_Cy[atlasIndices[2]].y+rectangles[atlasIndices[2]].w-by);
+				if(flags[2]&1) {std::swap(a,b);std::swap(c,d);}
+				if(flags[2]&2) {std::swap(a,d);std::swap(b,c);}
+				if(flags[2]&4) {Vector2 t=a;a=b;b=c;c=d;d=t;}
+				texCoordArray[(face+12)[0]]=a;
+				texCoordArray[(face+12)[1]]=b;
+				texCoordArray[(face+12)[2]]=c;
+				texCoordArray[(face+12)[3]]=d;
+			}
+			buildBevelFace<NORM_Y_NEG>(half,currentBevel,surfaces,palette,level,face+16);
+			{const Vector4* rectangles_h=rectangles;
+				Vector2 border(rectangles_h[atlasIndices[5]].z*6.0f,rectangles_h[atlasIndices[5]].w*6.0f); border*=margin;
+				Vector2 a,b,c,d;
+				a=Vector2(rectangles[atlasIndices[5]].x+border.x,rectangles[atlasIndices[5]].y+border.y);
+				b=Vector2(rectangles[atlasIndices[5]].x+rectangles[atlasIndices[5]].z-border.x,rectangles[atlasIndices[5]].y+border.y);
+				c=Vector2(
+					rectangles[atlasIndices[5]].x+rectangles[atlasIndices[5]].z-border.x,
+					rectangles[atlasIndices[5]].y+rectangles[atlasIndices[5]].w-border.y);
+				d=Vector2(rectangles[atlasIndices[5]].x+border.x,rectangles[atlasIndices[5]].y+rectangles[atlasIndices[5]].w-border.y);
+				if(flags[5]&1) {std::swap(a,b);std::swap(c,d);}
+				if(flags[5]&2) {std::swap(a,d);std::swap(b,c);}
+				if(flags[5]&4) {Vector2 t=a;a=b;b=c;c=d;d=t;}
+				texCoordArray[(face+16)[0]]=a;
+				texCoordArray[(face+16)[1]]=b;
+				texCoordArray[(face+16)[2]]=c;
+				texCoordArray[(face+16)[3]]=d;
+			}
+			buildBevelFace<NORM_Z_NEG>(half,currentBevel,surfaces,palette,level,face+20);
+			{
+				Vector2 border(rectangles[atlasIndices[1]].z*6.0f,rectangles[atlasIndices[1]].w*6.0f); border*=margin; const float& by=border.y;
+				Vector2 a,b,c,d;
+				a=Vector2(rectangles[atlasIndices[1]].x+border.x,rectangles[atlasIndices[1]].y+by);
+				b=Vector2(rectangles[atlasIndices[1]].x+rectangles[atlasIndices[1]].z-border.x,rectangles[atlasIndices[1]].y+by);
+				c=Vector2(
+					rectangles[atlasIndices[1]].x+rectangles[atlasIndices[1]].z-border.x,
+					rectangles[atlasIndices[1]].y+rectangles[atlasIndices[1]].w-by);
+				d=Vector2(rectangles[atlasIndices[1]].x+border.x,rectangles[atlasIndices[1]].y+rectangles[atlasIndices[1]].w-by);
+				if(flags[1]&1) {std::swap(a,b);std::swap(c,d);}
+				if(flags[1]&2) {std::swap(a,d);std::swap(b,c);}
+				if(flags[1]&4) {Vector2 t=a;a=b;b=c;c=d;d=t;}
+				texCoordArray[(face+20)[0]]=a;
+				texCoordArray[(face+20)[1]]=b;
+				texCoordArray[(face+20)[2]]=c;
+				texCoordArray[(face+20)[3]]=d;
+			}
+			if(currentBevel>0) {
+				unsigned copies[24];
+				for(int i=0;i<24;++i)
+					copies[i]=allocVertex(visibleGeometry.vertexArray[face[i]],visibleGeometry.normalArray[face[i]],texCoordArray[face[i]],true);
+				// UV extrapolation and join topology follow the native geometry API trace.
+				extendTexture(copies[3],copies[7],copies[6],margin);
+				extendTexture(copies[2],copies[4],copies[5],margin);
+				extendTexture(copies[23],copies[4],copies[7],margin);
+				extendTexture(copies[22],copies[5],copies[6],margin);
+				extendTexture(copies[15],copies[5],copies[4],margin);
+				extendTexture(copies[14],copies[6],copies[7],margin);
+				extendTexture(copies[11],copies[6],copies[5],margin);
+				extendTexture(copies[10],copies[7],copies[4],margin);
+				extendTexture(copies[1],copies[17],copies[16],margin);
+				extendTexture(copies[0],copies[18],copies[19],margin);
+				extendTexture(copies[9],copies[18],copies[17],margin);
+				extendTexture(copies[8],copies[19],copies[16],margin);
+				extendTexture(copies[13],copies[19],copies[18],margin);
+				extendTexture(copies[12],copies[16],copies[17],margin);
+				extendTexture(copies[21],copies[16],copies[19],margin);
+				extendTexture(copies[20],copies[17],copies[18],margin);
+				level->indexArray.append(copies[3],copies[2],copies[4],copies[7]);
+				level->indexArray.append(copies[11],copies[10],copies[7],copies[6]);
+				level->indexArray.append(copies[6],copies[5],copies[15],copies[14]);
+				level->indexArray.append(copies[5],copies[4],copies[23],copies[22]);
+				appendBevelQuad(level,face[10],face[9],face[0],face[3],quads+0);
+				extendTexture(quads[0+3],face[10],face[11],margin);
+				extendTexture(quads[0+2],face[9],face[8],margin);
+				appendBevelQuad(level,face[2],face[1],face[20],face[23],quads+4);
+				extendTexture(quads[4+3],face[2],face[3],margin);
+				extendTexture(quads[4+2],face[1],face[0],margin);
+				appendBevelQuad(level,face[22],face[21],face[12],face[15],quads+8);
+				extendTexture(quads[8+3],face[22],face[23],margin);
+				extendTexture(quads[8+2],face[21],face[20],margin);
+				appendBevelQuad(level,face[14],face[13],face[8],face[11],quads+12);
+				extendTexture(quads[12+3],face[14],face[15],margin);
+				extendTexture(quads[12+2],face[13],face[12],margin);
+				level->indexArray.append(copies[17],copies[16],copies[21],copies[20]);
+				level->indexArray.append(copies[13],copies[12],copies[16],copies[19]);
+				level->indexArray.append(copies[9],copies[8],copies[19],copies[18]);
+				level->indexArray.append(copies[1],copies[0],copies[18],copies[17]);
+				level->indexArray.append(copies[7],copies[10],copies[3],copies[3]);
+				level->indexArray.append(copies[4],copies[2],copies[23],copies[23]);
+				level->indexArray.append(copies[5],copies[22],copies[15],copies[15]);
+				level->indexArray.append(copies[11],copies[6],copies[14],copies[14]);
+				level->indexArray.append(copies[16],copies[12],copies[21],copies[21]);
+				level->indexArray.append(copies[13],copies[19],copies[8],copies[8]);
+				level->indexArray.append(copies[0],copies[9],copies[18],copies[18]);
+				level->indexArray.append(copies[17],copies[20],copies[1],copies[1]);
+				// Each retained join index gains one reference; release the 24 temporary clones.
+				allocVertex(copies[3],1);
+				allocVertex(copies[2],1);
+				allocVertex(copies[4],1);
+				allocVertex(copies[7],1);
+				allocVertex(copies[11],1);
+				allocVertex(copies[10],1);
+				allocVertex(copies[7],1);
+				allocVertex(copies[6],1);
+				allocVertex(copies[6],1);
+				allocVertex(copies[5],1);
+				allocVertex(copies[15],1);
+				allocVertex(copies[14],1);
+				allocVertex(copies[5],1);
+				allocVertex(copies[4],1);
+				allocVertex(copies[23],1);
+				allocVertex(copies[22],1);
+				allocVertex(copies[17],1);
+				allocVertex(copies[16],1);
+				allocVertex(copies[21],1);
+				allocVertex(copies[20],1);
+				allocVertex(copies[13],1);
+				allocVertex(copies[12],1);
+				allocVertex(copies[16],1);
+				allocVertex(copies[19],1);
+				allocVertex(copies[9],1);
+				allocVertex(copies[8],1);
+				allocVertex(copies[19],1);
+				allocVertex(copies[18],1);
+				allocVertex(copies[1],1);
+				allocVertex(copies[0],1);
+				allocVertex(copies[18],1);
+				allocVertex(copies[17],1);
+				allocVertex(copies[7],1);
+				allocVertex(copies[10],1);
+				allocVertex(copies[3],1);
+				allocVertex(copies[3],1);
+				allocVertex(copies[4],1);
+				allocVertex(copies[2],1);
+				allocVertex(copies[23],1);
+				allocVertex(copies[23],1);
+				allocVertex(copies[5],1);
+				allocVertex(copies[22],1);
+				allocVertex(copies[15],1);
+				allocVertex(copies[15],1);
+				allocVertex(copies[11],1);
+				allocVertex(copies[6],1);
+				allocVertex(copies[14],1);
+				allocVertex(copies[14],1);
+				allocVertex(copies[16],1);
+				allocVertex(copies[12],1);
+				allocVertex(copies[21],1);
+				allocVertex(copies[21],1);
+				allocVertex(copies[13],1);
+				allocVertex(copies[19],1);
+				allocVertex(copies[8],1);
+				allocVertex(copies[8],1);
+				allocVertex(copies[0],1);
+				allocVertex(copies[9],1);
+				allocVertex(copies[18],1);
+				allocVertex(copies[18],1);
+				allocVertex(copies[17],1);
+				allocVertex(copies[20],1);
+				allocVertex(copies[1],1);
+				allocVertex(copies[1],1);
+				for(int i=0;i<24;++i) allocVertex(copies[i],static_cast<unsigned>(-1));
+			}
+		}
+
+		void BrickMesh::buildBevel(const Vector3& size, RenderSurfaceTypes surfaces, BrickColor color)
+		{
+			LevelRef level = new RenderBase::Mesh::Level(RenderDevice::QUADS);
+			RenderBase::Mesh::Level* meshLevel = level.getPointer();
+			levels.append(level);
+			Vector3 half = size * 0.5f;
+			float palette = static_cast<float>(color.getClosestPaletteIndex());
+			unsigned face[24];
+			buildBevelFace<NORM_X>(half, currentBevel, surfaces, palette, level, face);
+			buildBevelFace<NORM_Y>(half, currentBevel, surfaces, palette, level, face + 4);
+			buildBevelFace<NORM_Z>(half, currentBevel, surfaces, palette, level, face + 8);
+			buildBevelFace<NORM_X_NEG>(half, currentBevel, surfaces, palette, level, face + 12);
+			buildBevelFace<NORM_Y_NEG>(half, currentBevel, surfaces, palette, level, face + 16);
+			buildBevelFace<NORM_Z_NEG>(half, currentBevel, surfaces, palette, level, face + 20);
+			if (!(currentBevel > 0))
+				goto done;
+			Vector2 uv;
+			uv.y = flatTextureOrigin.y;
+			uv.x = palette * (1.0f / 32.0f) + flatTextureOrigin.x;
+			unsigned copies[24];
+			for (int i = 0; i < 24; ++i)
+				copies[i] = allocVertex(visibleGeometry.vertexArray[face[i]], visibleGeometry.normalArray[face[i]], uv, true);
+			meshLevel->indexArray.append(copies[3], copies[2], copies[4], copies[7]);
+			meshLevel->indexArray.append(copies[11], copies[10], copies[7], copies[6]);
+			meshLevel->indexArray.append(copies[6], copies[5], copies[15], copies[14]);
+			meshLevel->indexArray.append(copies[5], copies[4], copies[23], copies[22]);
+			meshLevel->indexArray.append(copies[10], copies[9], copies[0], copies[3]);
+			meshLevel->indexArray.append(copies[2], copies[1], copies[20], copies[23]);
+			meshLevel->indexArray.append(copies[12], copies[15], copies[22], copies[21]);
+			meshLevel->indexArray.append(copies[14], copies[13], copies[8], copies[11]);
+			meshLevel->indexArray.append(copies[17], copies[16], copies[21], copies[20]);
+			meshLevel->indexArray.append(copies[13], copies[12], copies[16], copies[19]);
+			meshLevel->indexArray.append(copies[9], copies[8], copies[19], copies[18]);
+			meshLevel->indexArray.append(copies[1], copies[0], copies[18], copies[17]);
+			meshLevel->indexArray.append(copies[7], copies[10], copies[3], copies[3]);
+			meshLevel->indexArray.append(copies[4], copies[2], copies[23], copies[23]);
+			meshLevel->indexArray.append(copies[5], copies[22], copies[15], copies[15]);
+			meshLevel->indexArray.append(copies[11], copies[6], copies[14], copies[14]);
+			meshLevel->indexArray.append(copies[16], copies[12], copies[21], copies[21]);
+			meshLevel->indexArray.append(copies[13], copies[19], copies[8], copies[8]);
+			meshLevel->indexArray.append(copies[0], copies[9], copies[18], copies[18]);
+			meshLevel->indexArray.append(copies[17], copies[20], copies[1], copies[1]);
+			allocVertex(copies[3], 1);
+			allocVertex(copies[2], 1);
+			allocVertex(copies[4], 1);
+			allocVertex(copies[7], 1);
+			allocVertex(copies[11], 1);
+			allocVertex(copies[10], 1);
+			allocVertex(copies[7], 1);
+			allocVertex(copies[6], 1);
+			allocVertex(copies[6], 1);
+			allocVertex(copies[5], 1);
+			allocVertex(copies[15], 1);
+			allocVertex(copies[14], 1);
+			allocVertex(copies[5], 1);
+			allocVertex(copies[4], 1);
+			allocVertex(copies[23], 1);
+			allocVertex(copies[22], 1);
+			allocVertex(copies[10], 1);
+			allocVertex(copies[9], 1);
+			allocVertex(copies[0], 1);
+			allocVertex(copies[3], 1);
+			allocVertex(copies[2], 1);
+			allocVertex(copies[1], 1);
+			allocVertex(copies[20], 1);
+			allocVertex(copies[23], 1);
+			allocVertex(copies[12], 1);
+			allocVertex(copies[15], 1);
+			allocVertex(copies[22], 1);
+			allocVertex(copies[21], 1);
+			allocVertex(copies[14], 1);
+			allocVertex(copies[13], 1);
+			allocVertex(copies[8], 1);
+			allocVertex(copies[11], 1);
+			allocVertex(copies[17], 1);
+			allocVertex(copies[16], 1);
+			allocVertex(copies[21], 1);
+			allocVertex(copies[20], 1);
+			allocVertex(copies[13], 1);
+			allocVertex(copies[12], 1);
+			allocVertex(copies[16], 1);
+			allocVertex(copies[19], 1);
+			allocVertex(copies[9], 1);
+			allocVertex(copies[8], 1);
+			allocVertex(copies[19], 1);
+			allocVertex(copies[18], 1);
+			allocVertex(copies[1], 1);
+			allocVertex(copies[0], 1);
+			allocVertex(copies[18], 1);
+			allocVertex(copies[17], 1);
+			allocVertex(copies[7], 1);
+			allocVertex(copies[10], 1);
+			allocVertex(copies[3], 1);
+			allocVertex(copies[3], 1);
+			allocVertex(copies[4], 1);
+			allocVertex(copies[2], 1);
+			allocVertex(copies[23], 1);
+			allocVertex(copies[23], 1);
+			allocVertex(copies[5], 1);
+			allocVertex(copies[22], 1);
+			allocVertex(copies[15], 1);
+			allocVertex(copies[15], 1);
+			allocVertex(copies[11], 1);
+			allocVertex(copies[6], 1);
+			allocVertex(copies[14], 1);
+			allocVertex(copies[14], 1);
+			allocVertex(copies[16], 1);
+			allocVertex(copies[12], 1);
+			allocVertex(copies[21], 1);
+			allocVertex(copies[21], 1);
+			allocVertex(copies[13], 1);
+			allocVertex(copies[19], 1);
+			allocVertex(copies[8], 1);
+			allocVertex(copies[8], 1);
+			allocVertex(copies[0], 1);
+			allocVertex(copies[9], 1);
+			allocVertex(copies[18], 1);
+			allocVertex(copies[18], 1);
+			allocVertex(copies[17], 1);
+			allocVertex(copies[20], 1);
+			allocVertex(copies[1], 1);
+			allocVertex(copies[1], 1);
+			for (int i = 0; i < 24; ++i)
+				allocVertex(copies[i], static_cast<unsigned>(-1));
+		done:;
+		}
+
+		void buildShadowBox(
+		    const G3D::Vector3& halfSize, std::vector<G3D::Vector3>& vertices, std::vector<unsigned short>& indices)
+		{
+			vertices.reserve(8);
+			indices.reserve(36);
+			vertices.push_back(G3D::Vector3(-halfSize.x, -halfSize.y, -halfSize.z));
+			vertices.push_back(G3D::Vector3(-halfSize.x, -halfSize.y, halfSize.z));
+			vertices.push_back(G3D::Vector3(-halfSize.x, halfSize.y, -halfSize.z));
+			vertices.push_back(G3D::Vector3(-halfSize.x, halfSize.y, halfSize.z));
+			vertices.push_back(G3D::Vector3(halfSize.x, -halfSize.y, -halfSize.z));
+			vertices.push_back(G3D::Vector3(halfSize.x, -halfSize.y, halfSize.z));
+			vertices.push_back(G3D::Vector3(halfSize.x, halfSize.y, -halfSize.z));
+			vertices.push_back(G3D::Vector3(halfSize.x, halfSize.y, halfSize.z));
+			appendQuad(indices, 7, 5, 4, 6);
+			appendQuad(indices, 2, 0, 1, 3);
+			appendQuad(indices, 7, 6, 2, 3);
+			appendQuad(indices, 1, 0, 4, 5);
+			appendQuad(indices, 3, 1, 5, 7);
+			appendQuad(indices, 6, 4, 0, 2);
+		}
+
+		BrickMesh::Cache* BrickMesh::cache;
+		boost::once_flag BrickMesh::cacheFlag = BOOST_ONCE_INIT;
+
+		void BrickMesh::initCache()
+		{
+			cache = new Cache();
+		}
+
+		BrickMesh::BrickMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color, const int* atlasIndices,
+		    const G3D::Vector4* rectangles, const int* flags, float margin)
 		{
 			meshKind = 1;
 
-			if (a && b && c)
-				buildBevel(size, surfaceTypes, color, a, b, c, scale);
+			if (atlasIndices && rectangles && flags)
+				buildBevel(size, surfaceTypes, color, atlasIndices, rectangles, flags, margin);
 			else
 				buildBevel(size, surfaceTypes, color);
 
@@ -47,50 +654,52 @@ namespace RBX
 				    shadowVertices, shadowIndices);
 			}
 		}
-	}
-}
 
-// INFERRED: method/global names and constructor argument types, evidenced by original calls.
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
+		G3D::ReferenceCountedPointer<RenderBase::Mesh> createSpecialBrick(const G3D::Vector3& size,
+		    RenderSurfaceTypes surfaceTypes, BrickColor color, const int* atlasIndices,
+		    const float* rectangles, const int* flags, float margin)
+		{
+			G3D::ReferenceCountedPointer<RenderBase::Mesh> result;
+			buildingBevel = false;
+			if (useBevels)
+			{
+				currentBevel = 0.065f;
+				result = new BrickMesh(size, surfaceTypes, color, atlasIndices, reinterpret_cast<const Vector4*>(rectangles), flags, margin);
+				currentBevel = 0.0f;
+				buildingBevel = true;
+				dynamic_cast<BrickMesh*>(result.getPointer())->buildBevel(size, surfaceTypes, color, atlasIndices, reinterpret_cast<const Vector4*>(rectangles), flags, margin);
+				buildingBevel = false;
+			}
+			else
+			{
+				currentBevel = 0.0f;
+				result = new BrickMesh(size, surfaceTypes, color, atlasIndices, reinterpret_cast<const Vector4*>(rectangles), flags, margin);
+			}
+			return result;
+		}
 
-inline bool Lookup::operator<(const Lookup& o) const
-{
-	if (size.x != o.size.x)
-		return size.x < o.size.x;
-	if (size.y != o.size.y)
-		return size.y < o.size.y;
-	if (size.z != o.size.z)
-		return size.z < o.size.z;
-	if (surfaceTypes.data != o.surfaceTypes.data)
-		return surfaceTypes.data < o.surfaceTypes.data;
-	return color.number < o.color.number;
-}
+		void BrickMesh::flushCache()
+		{
+			boost::call_once(&initCache, cacheFlag);
+			Cache& c = *cache;
+			boost::recursive_mutex::scoped_lock lock(c.mutex);
+			c.meshes.clear();
+		}
 
-namespace RBX
-{
-	namespace ViewNew
-	{
-		// INFERRED: original global accesses at 009413c0 / 0097275c / 00972758.
-		extern bool buildingBevel;
-
-		const float BrickMesh::normalPerturbation = 0.05f;
-		const float BrickMesh::bevel = 0.0f;
-	}
-}
-
-#undef OGRE_NONCLIENT_BUILD
-#define NOMINMAX
-
-// inline (tl lane, 12-13): still emitted (map<Lookup> uses it) with identical bytes, now select-any, so the
-// ViewNewBrickMeshBuild2008 inline copy no longer clashes with a nodup copy; this obj links first and keeps the body.
-
-namespace RBX
-{
-	namespace ViewNew
-	{
-		// INFERRED: original global accesses at 009413c0 / 0097275c / 00972758.
-
+		void BrickMesh::releaseUnused()
+		{
+			boost::call_once(&initCache, cacheFlag);
+			Cache& c = *cache;
+			boost::recursive_mutex::scoped_lock lock(c.mutex);
+			for (std::map<Lookup, Variations>::iterator i = c.meshes.begin(); i != c.meshes.end(); ++i)
+			{
+				for (int k = 0; k < 4; ++k)
+				{
+					if (i->second.meshes[k].notNull() && i->second.meshes[k].isLastReference())
+						i->second.meshes[k] = NULL;
+				}
+			}
+		}
 		G3D::ReferenceCountedPointer<RenderBase::Mesh> BrickMesh::create(
 		    const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color)
 		{
@@ -107,7 +716,7 @@ namespace RBX
 				if (useBevels)
 				{
 					currentBevel = 0.065f;
-					thisMesh = new BrickMesh(size, surfaceTypes, color, 0, 0, 0, 0.0f);
+					thisMesh = new BrickMesh(size, surfaceTypes, color, NULL, NULL, NULL, 0.0f);
 					currentBevel = 0.0f;
 					buildingBevel = true;
 					dynamic_cast<BrickMesh*>(thisMesh.getPointer())->buildBevel(size, surfaceTypes, color);
@@ -116,7 +725,7 @@ namespace RBX
 				else
 				{
 					currentBevel = 0.0f;
-					thisMesh = new BrickMesh(size, surfaceTypes, color, 0, 0, 0, 0.0f);
+					thisMesh = new BrickMesh(size, surfaceTypes, color, NULL, NULL, NULL, 0.0f);
 				}
 				variation.meshes[index] = thisMesh;
 				variation.count++;
@@ -127,33 +736,6 @@ namespace RBX
 				}
 			}
 			return thisMesh;
-		}
-
-		G3D::ReferenceCountedPointer<RenderBase::Mesh> createSpecialBrick(const G3D::Vector3& size,
-		    RenderSurfaceTypes surfaceTypes, BrickColor color, const int* indices, const float* rectangles, const int* flags,
-		    float scale)
-		{
-			// INFERRED: BrickMesh.h still declares the three table arguments as int
-			int a = reinterpret_cast<int>(indices);
-			int b = reinterpret_cast<int>(rectangles);
-			int c = reinterpret_cast<int>(flags);
-			G3D::ReferenceCountedPointer<RenderBase::Mesh> result;
-			buildingBevel = false;
-			if (useBevels)
-			{
-				currentBevel = 0.065f;
-				result = new BrickMesh(size, surfaceTypes, color, a, b, c, scale);
-				currentBevel = 0.0f;
-				buildingBevel = true;
-				dynamic_cast<BrickMesh*>(result.getPointer())->buildBevel(size, surfaceTypes, color, a, b, c, scale);
-				buildingBevel = false;
-			}
-			else
-			{
-				currentBevel = 0.0f;
-				result = new BrickMesh(size, surfaceTypes, color, a, b, c, scale);
-			}
-			return result;
 		}
 	}
 }

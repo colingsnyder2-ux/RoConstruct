@@ -316,25 +316,9 @@ namespace RBX
 			raiseAdded(inst);
 		}
 	}
-}
 
 // 0055a190
 
-template class std::_Vector_const_iterator<RBX::ISelectionBase*, std::allocator<RBX::ISelectionBase*> >;
-template class std::_Vector_iterator<RBX::ISelectionBase*, std::allocator<RBX::ISelectionBase*> >;
-template class std::vector<RBX::ISelectionBase*, std::allocator<RBX::ISelectionBase*> >;
-template class RBX::Reflection::BoundFuncDesc<class RBX::Selection,
-    class boost::shared_ptr<class std::vector<class boost::shared_ptr<class RBX::Instance>,
-        class std::allocator<class boost::shared_ptr<class RBX::Instance> > > const> __cdecl(void),
-    0>;
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sClasses>();
-template class RBX::Reflection::BoundFuncDesc<class RBX::Instance,
-    class boost::shared_ptr<class std::vector<class boost::shared_ptr<class RBX::Instance>,
-        class std::allocator<class boost::shared_ptr<class RBX::Instance> > > const> __cdecl(void),
-    0>;
-
-namespace RBX
-{
 	void Selection::raiseRemoved(boost::shared_ptr<Instance> source)
 	{
 		SelectionChanged event(boost::shared_ptr<Instance>(), source);

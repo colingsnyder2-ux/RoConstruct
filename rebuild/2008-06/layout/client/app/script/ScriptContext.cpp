@@ -14,6 +14,11 @@
 
 namespace RBX
 {
+	XmlElement* ScriptContext::write()
+	{
+		return NULL;
+	}
+
 	namespace Lua
 	{
 		const char* safe_lua_tostring(lua_State* thread, int index)
@@ -577,7 +582,7 @@ namespace RBX
 	template<>
 	template<>
 	inline boost::shared_ptr<Reflection::Metadata::Properties> Creatable<Instance>::create<Reflection::Metadata::
-	        Properties>() // dnr: inline (select-any) so the header-side implicit copies and this one fold (LNK4006 dup cut)
+	        Properties>()
 	{
 		return boost::shared_ptr<Reflection::Metadata::Properties>(new Reflection::Metadata::Properties(), Deleter());
 	}
@@ -1357,7 +1362,7 @@ void ScriptContext::resume(lua_State* thread, PushArgumentsClosure pushArguments
 	}
 	else
 	{
-		std::string err = Lua::LuaArguments(thread, -1);
+		std::string err = Lua::tostringOrEmpty(thread, -1);
 		lua_settop(thread, 0);
 		throw std::runtime_error(err);
 	}
@@ -1416,7 +1421,7 @@ void ScriptContext::executeInNewThread(Security::Identities identity, const char
 
 	if (luaL_loadbuffer(newThread, script, strlen(script), sName.c_str()))
 	{
-		std::string err = Lua::LuaArguments(newThread, -1);
+		std::string err = Lua::tostringOrEmpty(newThread, -1);
 		lua_pop(newThread, 1);
 
 		StandardOut::singleton()->print(MESSAGE_ERROR, err.c_str());

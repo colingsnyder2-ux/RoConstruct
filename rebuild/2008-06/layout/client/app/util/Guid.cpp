@@ -104,24 +104,6 @@ namespace RBX
 	extern boost::once_flag guidRegistryInitialized;
 	extern void initializeGuidRegistry();
 
-	struct GuidRegistryLock
-	{
-		GuidRegistryMutex* mutex;
-		bool locked;
-
-		GuidRegistryLock(GuidRegistryMutex& value) : mutex(&value), locked(false)
-		{
-			mutex->lock();
-			locked = true;
-		}
-
-		~GuidRegistryLock()
-		{
-			if (locked)
-				mutex->unlock();
-		}
-	};
-
 	template<class T>
 	void GuidItem<T>::registerGuid()
 	{
@@ -131,7 +113,7 @@ namespace RBX
 			guid.extract(key);
 			boost::call_once(initializeGuidRegistry, guidRegistryInitialized);
 			GuidRegistry* value = guidRegistry;
-			GuidRegistryLock lock(value->mutex);
+			boost::recursive_mutex::scoped_lock lock(value->mutex);
 			value->tree[key] = static_cast<Instance*>(this);
 		}
 		registeredGuid = true;
@@ -142,14 +124,14 @@ namespace RBX
 	template<class T>
 	bool GuidItem<T>::lookupByGuid(const Guid::Data& id, T*& item)
 	{
-		if (id.scope == &Name::getNullName())
+		if (id.scope->empty())
 		{
 			item = NULL;
 			return true;
 		}
 		boost::call_once(initializeGuidRegistry, guidRegistryInitialized);
 		GuidRegistry* value = guidRegistry;
-		GuidRegistryLock lock(value->mutex);
+		boost::recursive_mutex::scoped_lock lock(value->mutex);
 		std::map<Guid::Data, Instance*>::const_iterator it = value->tree.find(id);
 		if (it != value->tree.end())
 		{
@@ -161,12 +143,7 @@ namespace RBX
 	}
 
 	template bool GuidItem<Instance>::lookupByGuid(const Guid::Data& id, Instance*& item);
-}
 
-extern const char pageFormat[];
-
-namespace RBX
-{
 	// INFERRED: the scope prefix is name.substr(min(3, size), min(scopeLength, 32)); buffer size from the frame (char buf[64]).
 	std::string Guid::Data::readableString(int scopeLength) const
 	{
@@ -178,7 +155,7 @@ namespace RBX
 			sprintf(buf, "%s_%d", prefix.c_str(), index);
 		}
 		else
-			sprintf(buf, pageFormat, index);
+			sprintf(buf, "%d", index);
 		return buf;
 	}
 }

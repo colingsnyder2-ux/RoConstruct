@@ -495,96 +495,12 @@ namespace RBX
 		Reflection::PropDescriptor<SoundChannel, int> playCountProperty("PlayCount", "Data",
 		    &SoundChannel::getPlayCount, &SoundChannel::setPlayCount, Reflection::PropertyDescriptor::STREAMING);
 	}
-}
 
 // INFERRED: no native headers were available for this class, so the layout and the
 // callee signatures below are reconstructed from the disassembly alone.
 // The disassembly has SEH states 0..0xc, so the original has member destructors that
 // this version does not reproduce.
 
-template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::DebugSettings::ErrorReporting>;
-template class RBX::Reflection::TypedPropertyDescriptor<enum RBX::Debugable::AssertAction>;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<enum RBX::Debugable::AssertAction> >;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<std::pair<RBX::Name const* const, enum RBX::DebugSettings::ErrorReporting> > >;
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<std::pair<RBX::Name const* const, enum RBX::Debugable::AssertAction> > >;
-template class std::_Tmap_traits<RBX::Name const*, enum RBX::DebugSettings::ErrorReporting, std::less<RBX::Name const*>,
-    std::allocator<std::pair<RBX::Name const* const, enum RBX::DebugSettings::ErrorReporting> >, 0>;
-template class std::_Tmap_traits<RBX::Name const*, enum RBX::Debugable::AssertAction, std::less<RBX::Name const*>,
-    std::allocator<std::pair<RBX::Name const* const, enum RBX::Debugable::AssertAction> >, 0>;
-template class std::_Tree<
-    std::_Tmap_traits<RBX::Name const*, enum RBX::DebugSettings::ErrorReporting, std::less<RBX::Name const*>,
-        std::allocator<std::pair<RBX::Name const* const, enum RBX::DebugSettings::ErrorReporting> >, 0> >;
-template class std::_Tree<
-    std::_Tmap_traits<RBX::Name const*, enum RBX::Debugable::AssertAction, std::less<RBX::Name const*>,
-        std::allocator<std::pair<RBX::Name const* const, enum RBX::Debugable::AssertAction> >, 0> >;
-template class std::_Vector_const_iterator<enum RBX::DebugSettings::ErrorReporting,
-    std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
-template class std::_Vector_const_iterator<enum RBX::Debugable::AssertAction,
-    std::allocator<enum RBX::Debugable::AssertAction> >;
-template class std::_Vector_iterator<enum RBX::DebugSettings::ErrorReporting,
-    std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
-template class std::_Vector_iterator<enum RBX::Debugable::AssertAction,
-    std::allocator<enum RBX::Debugable::AssertAction> >;
-template class std::allocator<std::_Tree_nod<
-    std::_Tmap_traits<RBX::Name const*, enum RBX::DebugSettings::ErrorReporting, std::less<RBX::Name const*>,
-        std::allocator<std::pair<RBX::Name const* const, enum RBX::DebugSettings::ErrorReporting> >, 0> >::_Node*>;
-template class std::allocator<
-    std::_Tree_nod<std::_Tmap_traits<RBX::Name const*, enum RBX::Debugable::AssertAction, std::less<RBX::Name const*>,
-        std::allocator<std::pair<RBX::Name const* const, enum RBX::Debugable::AssertAction> >, 0> >::_Node*>;
-template class std::allocator<std::pair<RBX::Name const* const, enum RBX::DebugSettings::ErrorReporting> >;
-template class std::allocator<std::pair<RBX::Name const* const, enum RBX::Debugable::AssertAction> >;
-template class std::vector<enum RBX::DebugSettings::ErrorReporting,
-    std::allocator<enum RBX::DebugSettings::ErrorReporting> >;
-template class std::vector<enum RBX::Debugable::AssertAction, std::allocator<enum RBX::Debugable::AssertAction> >;
-template void RBX::Name::callDoDeclare<RBX::sDebugSettings>();
-template void RBX::Name::callDoDeclare<RBX::sBoxSelectCommand>();
-template void RBX::Name::callDoDeclare<RBX::sCamera>();
-template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings, enum RBX::Debugable::AssertAction>;
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,
-    enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*,
-    RBX::Debugable::AssertAction (RBX::DebugSettings::*)() const,
-    void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction), RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,
-    enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*,
-    RBX::Debugable::AssertAction (RBX::DebugSettings::*)() const,
-    void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,
-    enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*,
-    RBX::Debugable::AssertAction (RBX::DebugSettings::*)(), void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,
-    enum RBX::Debugable::AssertAction>::EnumPropDescriptor(char const*, char const*,
-    RBX::Debugable::AssertAction (RBX::DebugSettings::*)(),
-    void (RBX::DebugSettings::*)(RBX::Debugable::AssertAction const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template class RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings, enum RBX::DebugSettings::ErrorReporting>;
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,
-    enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*,
-    RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)() const,
-    void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,
-    enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*,
-    RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)() const,
-    void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,
-    enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*,
-    RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)(),
-    void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-template RBX::Reflection::EnumPropDescriptor<class RBX::DebugSettings,
-    enum RBX::DebugSettings::ErrorReporting>::EnumPropDescriptor(char const*, char const*,
-    RBX::DebugSettings::ErrorReporting (RBX::DebugSettings::*)(),
-    void (RBX::DebugSettings::*)(RBX::DebugSettings::ErrorReporting const&),
-    RBX::Reflection::PropertyDescriptor::Functionality);
-
-namespace RBX
-{
 	std::string DebugSettings::glVendor() const
 	{
 		return Render::SpecData().glVendor;
@@ -605,24 +521,3 @@ namespace RBX
 	template<>
 	GlobalSettingsItem<DebugSettings, sDebugSettings>* GlobalSettingsItem<DebugSettings, sDebugSettings>::sing = NULL;
 }
-
-template void std::vector<RBX::DebugSettings::ErrorReporting, std::allocator<RBX::DebugSettings::ErrorReporting> >::
-    _Insert_n(std::_Vector_const_iterator<RBX::DebugSettings::ErrorReporting,
-                  std::allocator<RBX::DebugSettings::ErrorReporting> >,
-        unsigned int, RBX::DebugSettings::ErrorReporting const&);
-
-template void std::vector<boost::function<void(RBX::RequestResult, std::basic_istream<char, std::char_traits<char> >&),
-                              std::allocator<void> >,
-    std::allocator<boost::function<void(RBX::RequestResult, std::basic_istream<char, std::char_traits<char> >&),
-        std::allocator<void> > > >::
-    _Insert_n(
-        std::_Vector_const_iterator<
-            boost::function<void(RBX::RequestResult, std::basic_istream<char, std::char_traits<char> >&),
-                std::allocator<void> >,
-            std::allocator<boost::function<void(RBX::RequestResult, std::basic_istream<char, std::char_traits<char> >&),
-                std::allocator<void> > > >,
-        unsigned int,
-        boost::function<void(RBX::RequestResult, std::basic_istream<char, std::char_traits<char> >&),
-            std::allocator<void> > const&);
-
-template void std::vector<std::string, std::allocator<std::string> >::_Construct_n(unsigned int, std::string const&);

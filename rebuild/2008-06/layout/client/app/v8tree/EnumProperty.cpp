@@ -270,6 +270,18 @@ namespace RBX
 		}
 
 		template<>
+		bool TypedPropertyDescriptor<TextureId>::setStringValue(DescribedBase* instance, const std::string& text) const
+		{
+			TextureId value;
+			if (StringConverter<TextureId>::convertToValue(text, value))
+			{
+				getset->setValue(instance, value);
+				return true;
+			}
+			return false;
+		}
+
+		template<>
 		std::string TypedPropertyDescriptor<MeshId>::getStringValue(const DescribedBase* instance) const
 		{
 			return StringConverter<MeshId>::convertToString(getValue(instance));

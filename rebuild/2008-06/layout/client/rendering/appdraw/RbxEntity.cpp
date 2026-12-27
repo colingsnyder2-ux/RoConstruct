@@ -339,8 +339,3 @@ void Ogre::RbxEntity::mergeBounds(Ogre::AxisAlignedBox box)
 {
 	mBounds = box;
 }
-
-template unsigned char* std::vector<unsigned char, class std::allocator<unsigned char> >::_Ucopy<unsigned char const*>(
-    unsigned char const*, unsigned char const*, unsigned char*);
-template unsigned char* std::vector<unsigned char, class std::allocator<unsigned char> >::_Umove<unsigned char*>(
-    unsigned char*, unsigned char*, unsigned char*);

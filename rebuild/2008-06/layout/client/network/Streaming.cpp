@@ -428,26 +428,8 @@ namespace RBX
 	extern boost::once_flag guidRegistryInitialized;
 	extern void initializeGuidRegistry();
 
-	struct GuidRegistryLock
-	{
-		GuidRegistryMutex* mutex;
-		bool locked;
-
-		GuidRegistryLock(GuidRegistryMutex& value) : mutex(&value), locked(false)
-		{
-			mutex->lock();
-			locked = true;
-		}
-
-		~GuidRegistryLock()
-		{
-			if (locked)
-				mutex->unlock();
-		}
-	};
-
 	template<class T>
-	GuidItem<T>::~GuidItem()
+	__forceinline void GuidItem<T>::unregisterGuid()
 	{
 		if (registeredGuid)
 		{
@@ -455,10 +437,18 @@ namespace RBX
 			guid.extract(key);
 			boost::call_once(initializeGuidRegistry, guidRegistryInitialized);
 			GuidRegistry* value = guidRegistry;
-			GuidRegistryLock lock(value->mutex);
+			boost::recursive_mutex::scoped_lock lock(value->mutex);
 			value->tree.erase(key);
 		}
 		registeredGuid = false;
+	}
+
+	template void GuidItem<Instance>::unregisterGuid();
+
+	template<class T>
+	GuidItem<T>::~GuidItem()
+	{
+		unregisterGuid();
 	}
 
 	template GuidItem<Instance>::~GuidItem();

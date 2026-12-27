@@ -101,6 +101,11 @@ namespace RBX
 	namespace Network
 	{
 		// 004a1880
+		XmlElement* Server::write()
+		{
+			return NULL;
+		}
+
 		void Server::stop(int blockDuration)
 		{
 			if (rakPeer->IsActive())

@@ -346,5 +346,3 @@ bool InsertDecal::isEnabled() const
 {
 	return EditSelectionVerb::isEnabled() && getTarget() != NULL;
 }
-
-template class boost::scoped_ptr<RBX::StandardVerbs>;

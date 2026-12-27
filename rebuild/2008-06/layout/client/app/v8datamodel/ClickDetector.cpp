@@ -65,7 +65,3 @@ namespace RBX
 		return false;
 	}
 }
-
-template class RBX::Reflection::TSignalDesc<void __cdecl(void)>;
-
-template void RBX::Name::callDoDeclare<RBX::sClickDetector>();

@@ -12,6 +12,8 @@ namespace RBX
 {
 	// 005e5f30
 	SleepInfo::SleepInfo() : state(Sim::WAKE_PENDING), sleepCount(0) {}
+
+	SleepInfo::~SleepInfo() {}
 }
 
 #undef _RELEASEASSERT

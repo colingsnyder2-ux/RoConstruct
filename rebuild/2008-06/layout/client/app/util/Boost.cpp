@@ -96,10 +96,6 @@ void rbxMakePrintExceptionFn(boost::function0<void>* out, PrintExceptionBind b)
 }
 
 // 00577970 boost::bind(&StandardOut::print_exception, function0<void>, MessageType, bool), called with 005696f0.
-template PrintExceptionBind boost::bind<void, const boost::function0<void>&, RBX::MessageType, bool,
-    boost::function0<void>, RBX::MessageType, bool>(
-    void(__cdecl*)(const boost::function0<void>&, RBX::MessageType, bool), boost::function0<void>, RBX::MessageType,
-    bool);
 
 // The other asynchronous DataModel helper 0057be10 wraps a two-string bind of a std::string(std::string, std::string)
 // function in function0<std::string>: the stored functor is 0x3c bytes (function pointer + two std::string values).
@@ -128,12 +124,6 @@ struct fn_00596400_Node
 	int value;
 };
 
-template class boost::function1<void, std::basic_string<char, std::char_traits<char>, std::allocator<char> >*,
-    std::allocator<boost::function_base> >;
-template struct boost::detail::function::void_function_obj_invoker0<PrintExceptionBind, void>;
-template struct boost::detail::function::functor_manager<PrintExceptionBind, std::allocator<boost::function_base> >;
-template struct boost::detail::function::functor_manager<StringPairBind, std::allocator<boost::function_base> >;
-
 extern const char* defaultThreadName;
 
 // 00596e60
@@ -143,8 +133,6 @@ const char* currentThreadName()
 	std::string* name = RBX::boost_detail::foo->get();
 	return name ? name->c_str() : defaultThreadName;
 }
-
-template class boost::thread_specific_ptr<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >;
 
 const char* defaultThreadName = "rbx_thread";
 
@@ -160,21 +148,6 @@ boost::mutex& __cdecl moo2()
 #pragma float_control(precise, on, push)
 
 #pragma float_control(pop)
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Pants, RBX::Clothing, RBX::sPants>::Creator::create()
-    const;
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::ObjectValue, RBX::Instance,
-    RBX::sObjectValue>::Creator::create() const;
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Member,
-    RBX::Reflection::Metadata::Item, RBX::Reflection::Metadata::sMember>::Creator::create() const;
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Properties,
-    RBX::Reflection::Metadata::Members, RBX::Reflection::Metadata::sProperties>::Creator::create() const;
-
-template boost::shared_ptr<RBX::Instance> const& std::vector<boost::shared_ptr<RBX::Instance>,
-    std::allocator<boost::shared_ptr<RBX::Instance> > >::at(unsigned int) const;
 
 namespace boost
 {

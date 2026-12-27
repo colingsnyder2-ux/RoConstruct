@@ -77,15 +77,7 @@ namespace RBX
 	template FilteredSelection<PVInstance>* ServiceProvider::find<FilteredSelection<PVInstance> >() const;
 	template FilteredSelection<ModelInstance>* ServiceProvider::create<FilteredSelection<ModelInstance> >() const;
 	template FilteredSelection<PVInstance>* ServiceProvider::create<FilteredSelection<PVInstance> >() const;
-}
-template class boost::shared_ptr<RBX::FilteredSelection<RBX::ModelInstance> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<RBX::ModelInstance*> >;
-template class std::_Vector_const_iterator<RBX::ModelInstance*, std::allocator<RBX::ModelInstance*> >;
-template class std::_Vector_iterator<RBX::ModelInstance*, std::allocator<RBX::ModelInstance*> >;
-template class std::vector<RBX::ModelInstance*, std::allocator<RBX::ModelInstance*> >;
 
-namespace RBX
-{
 	template<>
 	FilteredSelection<PVInstance>* ServiceProvider::create<FilteredSelection<PVInstance> >(const Instance* context)
 	{

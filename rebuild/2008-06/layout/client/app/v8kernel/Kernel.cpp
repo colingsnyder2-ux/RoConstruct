@@ -10,7 +10,7 @@
 #include <map>
 #include "v8datamodel/BrickColor.h"
 #include "G3D/Color4.h"
-#include "util/GuidRegistry.h"
+#include <boost/thread/recursive_mutex.hpp>
 
 namespace RBX
 {
@@ -220,7 +220,7 @@ namespace RBX
 #endif
 }
 
-// Method name is an INFERRED placeholder (identity tier); only the body is byte-proved.
+// INFERRED: method name
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 
 namespace RBX
@@ -480,7 +480,7 @@ namespace PlayerNativeMaterial
 		{
 			std::map<RBX::BrickColor::Number, G3D::Color4> colors;
 			std::map<RBX::BrickColor::Number, G3D::Color4> specular;
-			RBX::GuidRegistryMutex mutex;
+			boost::recursive_mutex mutex;
 			Cache();
 		};
 

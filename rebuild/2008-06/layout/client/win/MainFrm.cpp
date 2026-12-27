@@ -34,7 +34,7 @@
 #include "util/Object.inl"
 #include "CRobloxReportSubViews.h"
 
-DEVMODEA findDisplayMode(LPCSTR deviceName, int pixels);
+DEVMODEA* findDisplayMode(DEVMODEA* volatile result, const char* deviceName, int pixels);
 
 void CMainFrame::configureFullscreen()
 {
@@ -53,7 +53,8 @@ void CMainFrame::configureFullscreen()
 	}
 	G3D::Vector2int16 resolution = CRenderSettings::singleton().getFullscreenSize();
 	DEVMODEA mode;
-	mode = findDisplayMode(info.szDevice, resolution.x * resolution.y);
+	DEVMODEA found;
+	mode = *findDisplayMode(&found, info.szDevice, resolution.x * resolution.y);
 	LONG result = ChangeDisplaySettingsExA(info.szDevice, &mode, NULL, CDS_FULLSCREEN, NULL);
 	if (result == DISP_CHANGE_SUCCESSFUL)
 	{

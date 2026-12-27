@@ -169,7 +169,3 @@ namespace RBX
 }
 
 // 00408ce0
-
-template void RBX::Name::callDoDeclare<RBX::sTeams>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::DebugSettings, RBX::GlobalSettings::Item,
-    RBX::sDebugSettings>::Creator::create() const;

@@ -65,10 +65,4 @@ typedef boost::_bi::bind_t<void,
             std::vector<boost::shared_ptr<RBX::Instance>, std::allocator<boost::shared_ptr<RBX::Instance> > > > > > >
     F;
 
-template RBX::Instance* __cdecl boost::polymorphic_cast<RBX::Instance*, RBX::Reflection::DescribedBase>(
-    RBX::Reflection::DescribedBase*);
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Reflection::Metadata::Class,
-    RBX::Reflection::Metadata::Item, RBX::Reflection::Metadata::sClass>::Creator::create() const;
-
 template class ATL::CAtlModuleT<ATL::CAtlMfcModule>;
-template boost::slot<boost::function<void(), std::allocator<void> > >::slot(const F&);

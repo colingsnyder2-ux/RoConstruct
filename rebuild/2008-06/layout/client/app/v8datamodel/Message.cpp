@@ -82,9 +82,3 @@ namespace RBX
 		}
 	}
 }
-
-template boost::shared_ptr<RBX::Message> RBX::Creatable<RBX::Instance>::create<RBX::Message>();
-template boost::shared_ptr<RBX::Hint> RBX::Creatable<RBX::Instance>::create<RBX::Hint>();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Message, RBX::Instance,
-    RBX::sMessage>::Creator::create() const;
-template void RBX::Name::callDoDeclare<RBX::sMessage>();

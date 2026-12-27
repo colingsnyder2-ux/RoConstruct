@@ -48,8 +48,3 @@ namespace RBX
 		return hitPoint;
 	}
 }
-
-template void RBX::Name::callDoDeclare<RBX::sGeometryService>();
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::GeometryService, RBX::Instance,
-    RBX::sGeometryService>::Creator::create() const;

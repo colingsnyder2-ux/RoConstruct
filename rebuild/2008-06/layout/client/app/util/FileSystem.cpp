@@ -173,8 +173,3 @@ namespace RBX
 			return "";
 	}
 }
-
-template class ATL::CPathT<ATL::CStringT<char, ATL::StrTraitATL<char, ATL::ChTraitsCRT<char> > > >;
-template class ATL::CSimpleStringT<char, 0>;
-template class ATL::CStringT<char, ATL::StrTraitATL<char, ATL::ChTraitsCRT<char> > >;
-template class ATL::ChTraitsCRT<char>;

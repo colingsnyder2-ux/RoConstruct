@@ -100,16 +100,16 @@ namespace RBX
 									    !shirt.isNull() && (partInstance.get() == humanoid->getLeftArm() ||
 									                           partInstance.get() == humanoid->getRightArm() ||
 									                           partInstance.get() == humanoid->getTorso());
-									ContentProvider::Status pantsStatus = ContentProvider::Succeeded,
-									                        shirtStatus = ContentProvider::Succeeded;
+									RequestResult pantsStatus = Succeeded,
+									                        shirtStatus = Succeeded;
 									if (pantsPart || shirtPart)
 									{
 										material = NULL;
 										if (pantsPart)
 										{
 											ServiceProvider::create<ContentProvider>(partInstance.get())
-											    ->requestContentFile(pants, &pantsStatus, filename);
-											if (pantsStatus == ContentProvider::Succeeded)
+											    ->requestContentFile(pants, pantsStatus, filename);
+											if (pantsStatus == Succeeded)
 											{
 												std::string composed =
 												    migrateAtlas(filename, pants.mimeType(), false, 1.0f);
@@ -129,8 +129,8 @@ namespace RBX
 										if (shirtPart)
 										{
 											ServiceProvider::create<ContentProvider>(partInstance.get())
-											    ->requestContentFile(shirt, &shirtStatus, filename);
-											if (shirtStatus == ContentProvider::Succeeded)
+											    ->requestContentFile(shirt, shirtStatus, filename);
+											if (shirtStatus == Succeeded)
 											{
 												do
 												{
@@ -170,7 +170,7 @@ namespace RBX
 									}
 									if (!materialInvalid)
 										return material;
-									if ((pantsPart && pantsStatus == 0) || (shirtPart && shirtStatus == 0))
+									if ((pantsPart && pantsStatus == Waiting) || (shirtPart && shirtStatus == Waiting))
 									{
 										if (material != emptyPartMaterial)
 											material = emptyPartMaterial.getPointer();
@@ -187,10 +187,10 @@ namespace RBX
 						std::string textureFile;
 						bool failed;
 						{
-							ContentProvider::Status status;
+							RequestResult status;
 							failed = (ServiceProvider::create<ContentProvider>(partInstance.get())
-							              ->requestContentFile(specialShape->getTextureId(), &status, textureFile),
-							    status != ContentProvider::Succeeded);
+							              ->requestContentFile(specialShape->getTextureId(), status, textureFile),
+							    status != Succeeded);
 						}
 						if (failed)
 						{
@@ -696,15 +696,15 @@ namespace RBX
 
 		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Texture::getMaterial()
 		{
-			ContentProvider::Status status;
+			RequestResult status;
 			try
 			{
 				if (materialInvalid)
 				{
 					std::string filename;
 					if ((ServiceProvider::find<ContentProvider>(partInstance.get())
-					            ->requestContentFile(decal->getTexture(), &status, filename),
-					        status == 1))
+					            ->requestContentFile(decal->getTexture(), status, filename),
+					        status == Succeeded))
 					{
 						material = RenderBase::createMaterial();
 						TextureProxyBase* texture = createPartTexture(view->textureManager.get(), filename, true);

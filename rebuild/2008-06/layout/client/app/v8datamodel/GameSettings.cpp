@@ -67,15 +67,7 @@ namespace RBX
 	{
 		return Creatable<Instance>::create<Class>();
 	}
-}
 
-template RBX::GameSettings& RBX::GlobalSettingsItem<RBX::GameSettings, RBX::sGameSettings>::singleton();
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::GameSettings, RBX::GlobalSettings::Item,
-    RBX::sGameSettings>::Creator::create() const;
-template boost::shared_ptr<RBX::GameSettings> RBX::Creatable<RBX::Instance>::create<RBX::GameSettings>();
-
-namespace RBX
-{
 	template GameSettings& GlobalSettingsItem<GameSettings, sGameSettings>::singleton();
 
 	template<>

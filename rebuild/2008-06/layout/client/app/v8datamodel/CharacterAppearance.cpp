@@ -2,7 +2,7 @@
 #include <map>
 #include "v8datamodel/BrickColor.h"
 #include "G3D/Color4.h"
-#include "util/GuidRegistry.h"
+#include <boost/thread/recursive_mutex.hpp>
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
@@ -253,14 +253,7 @@ namespace RBX
 		if (PartInstance* part = humanoid->getRightArm())
 			part->setColor(skinColor);
 	}
-}
 
-template void RBX::Name::callDoDeclare<RBX::sShirtGraphic>();
-template void RBX::Name::callDoDeclare<RBX::sClothing>();
-template void RBX::Name::callDoDeclare<RBX::sSkin>();
-
-namespace RBX
-{
 	const char sBodyColors[] = "BodyColors";
 
 	template<>
@@ -330,11 +323,6 @@ namespace RBX
 	}
 }
 
-template void RBX::Name::callDoDeclare<RBX::sBodyColors>();
-
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Shirt, RBX::Clothing, RBX::sShirt>::Creator::create()
-    const;
-
 #pragma float_control(precise, on, push)
 
 namespace PlayerNativeMaterial
@@ -345,7 +333,7 @@ namespace PlayerNativeMaterial
 		{
 			std::map<RBX::BrickColor::Number, G3D::Color4> colors;
 			std::map<RBX::BrickColor::Number, G3D::Color4> specular;
-			RBX::GuidRegistryMutex mutex;
+			boost::recursive_mutex mutex;
 			Cache();
 		};
 

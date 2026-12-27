@@ -551,12 +551,7 @@ namespace RBX { namespace Reflection {
 	{
 		return Reflection::EnumDesc<SurfaceType>::singleton().convertToString(value);
 	}
-}
 
-template void RBX::Name::callDoDeclare<RBX::Reflection::Metadata::sFunctions>();
-
-namespace RBX
-{
 	template<>
 	bool StringConverter<Controller::InputType>::convertToValue(const std::string& text, Controller::InputType& value)
 	{

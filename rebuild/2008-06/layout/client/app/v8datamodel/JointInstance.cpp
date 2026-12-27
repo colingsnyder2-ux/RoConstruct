@@ -198,14 +198,12 @@ namespace RBX
 	} // 005e4810
 }
 
-template class RBX::FactoryProduct<class RBX::Motor, class RBX::JointInstance, RBX::sMotor>;
 template class RBX::FactoryProduct<class RBX::Snap, class RBX::JointInstance, RBX::sSnap>;
 template class RBX::FactoryProduct<class RBX::Weld, class RBX::JointInstance, RBX::sWeld>;
 template class RBX::FactoryProduct<class RBX::Glue, class RBX::JointInstance, RBX::sGlue>;
 template class RBX::FactoryProduct<class RBX::Rotate, class RBX::JointInstance, RBX::sRotate>;
 template class RBX::FactoryProduct<class RBX::RotateP, class RBX::JointInstance, RBX::sRotateP>;
 template class RBX::FactoryProduct<class RBX::RotateV, class RBX::JointInstance, RBX::sRotateV>;
-template void RBX::Name::callDoDeclare<RBX::sLocalBackpackItem>();
 template boost::shared_ptr<RBX::Reflection::Metadata::Classes> RBX::Creatable<RBX::Instance>::create<
     RBX::Reflection::Metadata::Classes>();
 
@@ -234,9 +232,6 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Glue, RBX::Join
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Weld, RBX::JointInstance,
     RBX::sWeld>::Creator::create() const;
 
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Motor, RBX::JointInstance,
-    RBX::sMotor>::Creator::create() const;
-
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::RotateV, RBX::JointInstance,
     RBX::sRotateV>::Creator::create() const;
 
@@ -248,11 +243,6 @@ namespace R = RBX::Reflection;
 template std::auto_ptr<R::TypedPropertyDescriptor<RBX::PartInstance*>::GetSet> R::PropDescriptor<RBX::JointInstance,
     RBX::PartInstance*>::getset(RBX::PartInstance* (RBX::JointInstance::*)() const,
     void (RBX::JointInstance::*)(RBX::PartInstance*));
-template std::auto_ptr<R::TypedPropertyDescriptor<G3D::CoordinateFrame>::GetSet> R::PropDescriptor<RBX::JointInstance,
-    G3D::CoordinateFrame>::getset(const G3D::CoordinateFrame& (RBX::JointInstance::*)() const,
-    void (RBX::JointInstance::*)(const G3D::CoordinateFrame&));
-template std::auto_ptr<R::TypedPropertyDescriptor<float>::GetSet> R::PropDescriptor<RBX::Motor, float>::getset(
-    float (RBX::Motor::*)() const, void (RBX::Motor::*)(float));
 
 template R::RefPropDescriptor<RBX::JointInstance, RBX::PartInstance>::RefPropDescriptor(const char*, const char*,
     RBX::PartInstance* (RBX::JointInstance::*)() const, void (RBX::JointInstance::*)(RBX::PartInstance*),

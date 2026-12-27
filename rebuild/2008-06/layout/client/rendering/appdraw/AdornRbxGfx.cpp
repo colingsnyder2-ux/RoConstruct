@@ -381,15 +381,7 @@ namespace RBX
 		Ogre::Matrix4 combined = transform.concatenate(local);
 		addMesh(mesh, combined, solidMaterial);
 	}
-}
 
-template class std::_Tree<std::_Tmap_traits<std::string, Ogre::MeshPtr, std::less<std::string>,
-    std::allocator<std::pair<const std::string, Ogre::MeshPtr> >, false> >;
-template class std::_Tree<std::_Tmap_traits<std::string, Ogre::SceneNode*, std::less<std::string>,
-    std::allocator<std::pair<const std::string, Ogre::SceneNode*> >, false> >;
-
-namespace RBX
-{
 	int nameCounter; // global 0097da58: external linkage (AdornRbxGfx2d.cpp finishRenderPass is exact only so)
 
 	void AdornRbxGfx::setObjectToWorldMatrix(const G3D::CoordinateFrame& c)
@@ -442,95 +434,6 @@ namespace RBX
 		return new RenderNew::TextureProxy(filename);
 	}
 }
-
-template class std::map<std::string, Ogre::MeshPtr>;
-template class std::map<std::string, Ogre::SceneNode*>;
-template class std::vector<Ogre::RbxSubEntity*>;
-template class std::vector<Ogre::SceneNode*>;
-template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::RbxSubEntity*> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<Ogre::SceneNode*> >;
-template class std::_Container_base_aux_alloc_real<std::allocator<
-    std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::MeshPtr> > >;
-template class std::_Container_base_aux_alloc_real<std::allocator<
-    std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::SceneNode*> > >;
-template class std::_Revranit<std::_Vector_const_iterator<Ogre::RbxSubEntity*, std::allocator<Ogre::RbxSubEntity*> >,
-    std::iterator<std::random_access_iterator_tag, Ogre::RbxSubEntity*, int, Ogre::RbxSubEntity* const*,
-        Ogre::RbxSubEntity* const&> >;
-template class std::_Revranit<std::_Vector_const_iterator<Ogre::SceneNode*, std::allocator<Ogre::SceneNode*> >,
-    std::iterator<std::random_access_iterator_tag, Ogre::SceneNode*, int, Ogre::SceneNode* const*,
-        Ogre::SceneNode* const&> >;
-template class std::_Revranit<std::_Vector_iterator<Ogre::RbxSubEntity*, std::allocator<Ogre::RbxSubEntity*> >,
-    std::iterator<std::random_access_iterator_tag, Ogre::RbxSubEntity*, int, Ogre::RbxSubEntity**,
-        Ogre::RbxSubEntity*&> >;
-template class std::_Revranit<std::_Vector_iterator<Ogre::SceneNode*, std::allocator<Ogre::SceneNode*> >,
-    std::iterator<std::random_access_iterator_tag, Ogre::SceneNode*, int, Ogre::SceneNode**, Ogre::SceneNode*&> >;
-template class std::_Vector_const_iterator<Ogre::RbxSubEntity*, std::allocator<Ogre::RbxSubEntity*> >;
-template class std::_Vector_const_iterator<Ogre::SceneNode*, std::allocator<Ogre::SceneNode*> >;
-template class std::_Vector_iterator<Ogre::RbxSubEntity*, std::allocator<Ogre::RbxSubEntity*> >;
-template class std::_Vector_iterator<Ogre::SceneNode*, std::allocator<Ogre::SceneNode*> >;
-template class std::allocator<
-    std::_Tree_nod<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
-        Ogre::MeshPtr, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-        std::allocator<
-            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::MeshPtr> >,
-        0> >::_Node*>;
-template class std::allocator<
-    std::_Tree_nod<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
-        Ogre::SceneNode*, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-        std::allocator<
-            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::SceneNode*> >,
-        0> >::_Node*>;
-template class std::allocator<
-    std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::MeshPtr> >;
-template class std::pair<
-    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, Ogre::MeshPtr,
-        std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-        std::allocator<
-            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::MeshPtr> >,
-        0> >::const_iterator,
-    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, Ogre::MeshPtr,
-        std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-        std::allocator<
-            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::MeshPtr> >,
-        0> >::const_iterator>;
-template class std::pair<
-    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, Ogre::MeshPtr,
-        std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-        std::allocator<
-            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::MeshPtr> >,
-        0> >::iterator,
-    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >, Ogre::MeshPtr,
-        std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-        std::allocator<
-            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::MeshPtr> >,
-        0> >::iterator>;
-template class std::pair<
-    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
-        Ogre::SceneNode*, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-        std::allocator<
-            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::SceneNode*> >,
-        0> >::const_iterator,
-    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
-        Ogre::SceneNode*, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-        std::allocator<
-            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::SceneNode*> >,
-        0> >::const_iterator>;
-template class std::pair<
-    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
-        Ogre::SceneNode*, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-        std::allocator<
-            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::SceneNode*> >,
-        0> >::iterator,
-    std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
-        Ogre::SceneNode*, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
-        std::allocator<
-            std::pair<std::basic_string<char, std::char_traits<char>, std::allocator<char> > const, Ogre::SceneNode*> >,
-        0> >::iterator>;
-template class std::reverse_iterator<
-    std::_Vector_const_iterator<Ogre::RbxSubEntity*, std::allocator<Ogre::RbxSubEntity*> > >;
-template class std::reverse_iterator<std::_Vector_const_iterator<Ogre::SceneNode*, std::allocator<Ogre::SceneNode*> > >;
-template class std::reverse_iterator<std::_Vector_iterator<Ogre::RbxSubEntity*, std::allocator<Ogre::RbxSubEntity*> > >;
-template class std::reverse_iterator<std::_Vector_iterator<Ogre::SceneNode*, std::allocator<Ogre::SceneNode*> > >;
 
 static Ogre::MeshPtr adornCylinderMesh;         // 0097dabc
 static std::string adornMeshSuffix("c01adorn"); // 0097dad4 (orig string; distinct from quad suffix q0adorn at 0097da68)
@@ -792,47 +695,7 @@ namespace RBX
 		}
 		selected->setPosition(position.x, position.y, position.z);
 	}
-}
 
-#pragma float_control(precise, on, push)
-// INFERRED: no Ogre header is visible, so the types are declared opaquely here.
-namespace Ogre
-{
-	class Radian;
-	class Vector3;
-	class Quaternion;
-}
-
-// INFERRED: callee 0x5428f0 has the same mangled name as this constructor, so it is declared as a __fastcall helper.
-extern "C" void __fastcall fn_005428f0(void* self, int unusedEdx);
-
-namespace Wml
-{
-	template<class Real>
-	class ConvexHull2
-	{
-	public:
-		// INFERRED: member layout is unknown, so only a placeholder is declared.
-		class SortedVertex
-		{
-		public:
-			SortedVertex();
-			Real mData[3];
-		};
-	};
-
-	template<class Real>
-	ConvexHull2<Real>::SortedVertex::SortedVertex()
-	{
-		fn_005428f0(this, 0);
-	}
-
-	template class ConvexHull2<float>::SortedVertex;
-}
-#pragma float_control(pop)
-
-namespace RBX
-{
 	void AdornRbxGfx::ray(const G3D::Ray& value, const G3D::Color4& color, float)
 	{
 		setColorMaterial(color, 0);

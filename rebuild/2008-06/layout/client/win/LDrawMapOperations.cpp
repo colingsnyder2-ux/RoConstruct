@@ -43,6 +43,12 @@ namespace RBX
 			return it != colors.end() ? it->second : NULL;
 		}
 
+		int LDraw2RobloxMapRoot::mapColor(int color)
+		{
+			LDraw2RobloxColorMap* map = findColor(color);
+			return map ? map->robloxCode : 1;
+		}
+
 		std::string LDraw2RobloxPartMap::getFilename() const
 		{
 			return filename;
@@ -78,79 +84,30 @@ namespace RBX
 
 		int LDraw2RobloxMapRoot::readFidelity(std::string value)
 		{
-			{
-				bool match;
-				{
-					std::string text("exact");
-					match = stringCompareNoCase(value, text) == 0;
-				}
-				if (match)
-					return 0;
-			}
-			{
-				bool match;
-				{
-					std::string text("close");
-					match = stringCompareNoCase(value, text) == 0;
-				}
-				if (match)
-					return 1;
-			}
+			if (stringCompareNoCase(value, "exact") == 0)
+				return 0;
+			if (stringCompareNoCase(value, "close") == 0)
+				return 1;
 			return 2;
 		}
 
 		int LDraw2RobloxMapRoot::readShape(std::string value)
 		{
-			{
-				bool match;
-				{
-					std::string text("ball");
-					match = stringCompareNoCase(value, text) == 0;
-				}
-				if (match)
-					return 0;
-			}
-			{
-				bool match;
-				{
-					std::string text("block");
-					match = stringCompareNoCase(value, text) == 0;
-				}
-				if (match)
-					return 1;
-			}
-			{
-				bool match;
-				{
-					std::string text("cylinder");
-					match = stringCompareNoCase(value, text) == 0;
-				}
-				if (match)
-					return 2;
-			}
+			if (stringCompareNoCase(value, "ball") == 0)
+				return 0;
+			if (stringCompareNoCase(value, "block") == 0)
+				return 1;
+			if (stringCompareNoCase(value, "cylinder") == 0)
+				return 2;
 			return 999;
 		}
 
 		int LDraw2RobloxMapRoot::readFormFactor(std::string value)
 		{
-			{
-				bool match;
-				{
-					std::string text("symmetric");
-					match = stringCompareNoCase(value, text) == 0;
-				}
-				if (match)
-					return 0;
-			}
-			{
-				bool match;
-				{
-					std::string text("brick");
-					match = stringCompareNoCase(value, text) == 0;
-				}
-				if (match)
-					return 1;
-			}
+			if (stringCompareNoCase(value, "symmetric") == 0)
+				return 0;
+			if (stringCompareNoCase(value, "brick") == 0)
+				return 1;
 			return 2;
 		}
 

@@ -46,6 +46,11 @@ namespace RBX
 {
 	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output); // 0060f340
 
+	bool ModelInstance::askSetParent(const Instance* instance) const
+	{
+		return dynamic_cast<const ModelInstance*>(instance) != NULL;
+	}
+
 	void ModelInstance::getCameraIgnorePrimitives(std::vector<const Primitive*>& primitives)
 	{
 		collectPrimitives(this, reinterpret_cast<std::vector<Primitive*>&>(primitives));

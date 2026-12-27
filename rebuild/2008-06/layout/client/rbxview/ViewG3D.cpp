@@ -11,7 +11,7 @@
 #include "ViewNew/HeadMesh.h"
 #include "ViewNew/TorsoMesh.h"
 #include "RenderLib/RenderSceneRender2008.h"
-#include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
+#include "ViewNew/BrickMesh.h"
 #include "v8tree/Instance.h"
 #include "RenderLib/ViewNew2008.h"
 #include "v8datamodel/PartInstance.h"
@@ -146,129 +146,6 @@ namespace RBX
 	}
 }
 
-static int orderedCompare(const G3D::Vector3& a, const G3D::Vector3& b) // 004dc360
-{
-	if (a.x < b.x)
-		return -1;
-	if (a.x > b.x)
-		return 1;
-
-	if (a.y < b.y)
-		return -1;
-	if (a.y > b.y)
-		return 1;
-
-	if (a.z < b.z)
-		return -1;
-	if (a.z > b.z)
-		return 1;
-
-	return 0;
-}
-
-inline bool Lookup::operator<(const Lookup& other) const
-{
-	int c = orderedCompare(size, other.size);
-	if (c < 0)
-		return true;
-	if (c > 0)
-		return false;
-	if (surfaceTypes.data < other.surfaceTypes.data)
-		return true;
-	if (surfaceTypes.data > other.surfaceTypes.data)
-		return false;
-	if (color < other.color) // an if statement: `return color < other.color` materializes the bool (setl)
-		return true;
-	return false;
-}
-
-static void appendQuad(std::vector<unsigned short>& indices, int a, int b, int c, int d) // 004de1d0
-{
-	indices.push_back(a);
-	indices.push_back(b);
-	indices.push_back(c);
-	indices.push_back(a);
-	indices.push_back(c);
-	indices.push_back(d);
-}
-
-namespace RBX
-{
-	namespace ViewNew
-	{
-		// 004dcaa0 (thiscall ret 0x18, this unused; only caller the seven-argument buildBevel 004e3720, four calls):
-		// four shared vertices from the Mesh geometry statics (vertexArray 009738f0, normalArray 009738fc,
-		// texCoordArray 00973934) through allocVertex 00548000, stored to corners[0..3], then one quad on
-		// level->indexArray (append 004dc6a0 on copies of the four indices). INFERRED: the name.
-		void BrickMesh::appendBevelQuad(RenderBase::Mesh::LevelRef& level, int a, int b, int c, int d, int* corners)
-		{
-			// The int corners bind to the unsigned append parameters through copies (the original copies all four).
-			corners[0] =
-			    allocVertex(visibleGeometry.vertexArray[a], visibleGeometry.normalArray[a], texCoordArray[a], true);
-			corners[1] =
-			    allocVertex(visibleGeometry.vertexArray[b], visibleGeometry.normalArray[b], texCoordArray[b], true);
-			corners[2] =
-			    allocVertex(visibleGeometry.vertexArray[c], visibleGeometry.normalArray[c], texCoordArray[c], true);
-			corners[3] =
-			    allocVertex(visibleGeometry.vertexArray[d], visibleGeometry.normalArray[d], texCoordArray[d], true);
-			level->indexArray.append(corners[0], corners[1], corners[2], corners[3]);
-		}
-
-		void buildShadowBox(
-		    const G3D::Vector3& halfSize, std::vector<G3D::Vector3>& vertices, std::vector<unsigned short>& indices)
-		{
-			vertices.reserve(8);
-			indices.reserve(36);
-			vertices.push_back(G3D::Vector3(-halfSize.x, -halfSize.y, -halfSize.z));
-			vertices.push_back(G3D::Vector3(-halfSize.x, -halfSize.y, halfSize.z));
-			vertices.push_back(G3D::Vector3(-halfSize.x, halfSize.y, -halfSize.z));
-			vertices.push_back(G3D::Vector3(-halfSize.x, halfSize.y, halfSize.z));
-			vertices.push_back(G3D::Vector3(halfSize.x, -halfSize.y, -halfSize.z));
-			vertices.push_back(G3D::Vector3(halfSize.x, -halfSize.y, halfSize.z));
-			vertices.push_back(G3D::Vector3(halfSize.x, halfSize.y, -halfSize.z));
-			vertices.push_back(G3D::Vector3(halfSize.x, halfSize.y, halfSize.z));
-			appendQuad(indices, 7, 5, 4, 6);
-			appendQuad(indices, 2, 0, 1, 3);
-			appendQuad(indices, 7, 6, 2, 3);
-			appendQuad(indices, 1, 0, 4, 5);
-			appendQuad(indices, 3, 1, 5, 7);
-			appendQuad(indices, 6, 4, 0, 2);
-		}
-
-		BrickMesh::Cache* BrickMesh::cache;
-		boost::once_flag BrickMesh::cacheFlag = BOOST_ONCE_INIT;
-
-		void BrickMesh::initCache()
-		{
-			cache = new Cache();
-		}
-
-		void BrickMesh::flushCache()
-		{
-			boost::call_once(&initCache, cacheFlag);
-			Cache& c = *cache;
-			boost::recursive_mutex::scoped_lock lock(c.mutex);
-			c.meshes.clear();
-		}
-
-		void BrickMesh::releaseUnused()
-		{
-			boost::call_once(&initCache, cacheFlag);
-			Cache& c = *cache;
-			boost::recursive_mutex::scoped_lock lock(c.mutex);
-			for (std::map<Lookup, Variations>::iterator i = c.meshes.begin(); i != c.meshes.end(); ++i)
-			{
-				for (int k = 0; k < 4; ++k)
-				{
-					if (i->second.meshes[k].notNull() && i->second.meshes[k].isLastReference())
-						i->second.meshes[k] = NULL;
-				}
-			}
-		}
-	}
-}
-
-template Variations& std::map<Lookup, Variations>::operator[](const Lookup&);
 template class std::vector<G3D::Vector3, std::allocator<G3D::Vector3> >;
 
 namespace RBX

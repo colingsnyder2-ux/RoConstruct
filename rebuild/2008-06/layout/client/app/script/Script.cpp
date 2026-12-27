@@ -151,6 +151,15 @@ namespace RBX
 
 // INFERRED: no class header was provided. Vtable slots are written through unknown-global vtable symbols at the offsets shown in the disassembly.
 
+	bool Script::askSetParent(const Instance*) const
+	{
+		return true;
+	}
+
+	void IScriptOwner::runScript(Script*, ScriptContext*) {}
+
+	void IScriptOwner::releaseScript(Script*) {}
+
 	boost::shared_ptr<const std::string> Script::requestCode()
 	{
 		if (scriptId.isNull())

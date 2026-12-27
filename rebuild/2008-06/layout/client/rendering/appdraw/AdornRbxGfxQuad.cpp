@@ -555,12 +555,13 @@ namespace RBX
 		virtual void axes(const G3D::Color4& xColor, const G3D::Color4& yColor, const G3D::Color4& zColor, float scale);
 		virtual void quad(const G3D::Vector3& v0, const G3D::Vector3& v1, const G3D::Vector3& v2,
 		    const G3D::Vector3& v3, const G3D::Color4& color);
-		std::string uniqueName();
-		void updateColor(const G3D::Color4&, bool);
-		void worldMatrix(Ogre::Matrix4&);
-		void drawMesh(const Ogre::MeshPtr&, const Ogre::Matrix4&, const Ogre::MaterialPtr&);
-
 		Ogre::SceneManager* sceneManager() { return engine->sceneManager(); }
+
+	private:
+		std::string uniqueName();
+		void setColorMaterial(const G3D::Color4&, int);
+		void getObjectToWorld(Ogre::Matrix4&);
+		void addMesh(const Ogre::MeshPtr&, const Ogre::Matrix4&, const Ogre::MaterialPtr&);
 	};
 
 	typedef char NativeAdornSize[sizeof(AdornRbxGfx) == 0x144 ? 1 : -1];
@@ -589,7 +590,7 @@ namespace RBX
 			return;
 		if (delta.squaredLength() > extent * extent * 3600.0f)
 			return;
-		updateColor(color, false);
+		setColorMaterial(color, 0);
 		if (!(v0.x == v1.x && v1.x == v2.x && v2.x == v3.x))
 			throw std::runtime_error("Bad: quad not handled");
 		if (adornQuadMesh.isNull())
@@ -623,11 +624,11 @@ namespace RBX
 			renderNode->setSphere(reinterpret_cast<unsigned long>(adornQuadMesh->getSubMesh(0)), parameter);
 		}
 		Ogre::Matrix4 world;
-		worldMatrix(world);
+		getObjectToWorld(world);
 		Ogre::Matrix4 local;
 		local.makeTransform(center, Ogre::Vector3(1, v2.y - v0.y, v2.z - v0.z), Ogre::Quaternion(1, 0, 0, 0));
 		world = world * local;
-		drawMesh(adornQuadMesh, world, textureMaterial);
+		addMesh(adornQuadMesh, world, textureMaterial);
 	}
 
 	std::string adornMeshSuffix("q0adorn");
