@@ -62,7 +62,6 @@ client_rendering_appdraw_VisualEngine.cpp.obj
 client_rendering_renderlib_RenderScene.cpp.obj
 client_rendering_renderlib_Chunk.cpp.obj
 client_rendering_renderlib_MeshAlg.cpp.obj
-client_app_v8datamodel_TmplMachineryIntTrees.cpp.obj
 client_app_v8tree_Instance.cpp.obj
 client_network_PhysicsSender.cpp.obj
 client_app_util_BoostNullStreams.cpp.obj
@@ -263,7 +262,6 @@ client_app_v8kernel_Connector.cpp.obj
 client_app_v8kernel_Constants.cpp.obj
 client_app_v8kernel_Kernel.cpp.obj
 client_app_v8kernel_Link.cpp.obj
-client_app_v8kernel_MaterialFactoryAttributes.cpp.obj
 client_app_v8kernel_Pair.cpp.obj
 client_app_v8kernel_Point.cpp.obj
 client_app_v8kernel_SimBody.cpp.obj
