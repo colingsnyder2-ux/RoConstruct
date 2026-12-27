@@ -340,10 +340,6 @@ extern "C" int __stdcall fn_004057f0(int a1, int a2, int a3, int a4);
 extern "C" int g_0096c268;
 
 // INFERRED: return type is int, since eax from the callee is returned unchanged.
-extern "C" int __stdcall fn_00408870(int value)
-{
-	return fn_004057f0(g_0096c268, 0x6E, value, 0);
-}
 
 CBrowserView* showBrowserPopup(RECT rect, CWnd* parent, CString url, IDispatch* external)
 {

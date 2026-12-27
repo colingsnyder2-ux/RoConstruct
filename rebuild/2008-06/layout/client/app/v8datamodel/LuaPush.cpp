@@ -172,8 +172,6 @@ extern "C" void* __cdecl stopgap_null_mesh_ref(void* sret, const G3D::Vector3& s
 // INFERRED: flat face UV origin in 32-column brick palette texture (used by V2_bevelPlain / V2_bevelFull)
 extern const G3D::Vector2 flatTextureOrigin(0.015625f, 8.0f / 9.0f);
 
-extern "C" void __fastcall fn_0054ad30(void*, void*) {}
-
 // INFERRED: fixes main-cycle startup crash in EnumPropDescriptor<NetworkSettings, PhysicsReceiveMethod>::readValue+0x3a
 template<>
 bool XmlNameValuePair::isValueType<std::string>() const

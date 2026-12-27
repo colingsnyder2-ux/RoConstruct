@@ -539,11 +539,9 @@ namespace RBX { namespace Reflection {
 			return type;
 		}
 	}
-
 // INFERRED: callee types; real symbols are boost::call_once and a static enum descriptor accessor.
 
 // INFERRED: EnumPropDescriptor::getIndexValue analog; ecx=self (+0x1c getset ptr), 1 stack arg (object).
-
 	template<>
 	bool StringConverter<SurfaceType>::convertToValue(const std::string& text, SurfaceType& value)
 	{
@@ -572,20 +570,4 @@ namespace RBX
 	{
 		return Reflection::EnumDesc<Controller::InputType>::singleton().convertToString(value);
 	}
-}
-#pragma float_control(precise, on, push)
-extern void G1_func_005ed620();
-
-void func_005ed620()
-{
-	G1_func_005ed620();
-}
-
-#pragma float_control(pop)
-
-extern void G1_func_005ed690();
-
-void func_005ed690()
-{
-	G1_func_005ed690();
 }

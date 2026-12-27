@@ -4,25 +4,6 @@
 #include "util/SurfaceType.h"
 #include <G3D/CoordinateFrame.h>
 #include <G3D/VAR.h>
-// INFERRED: layout and helper roles taken from the byte-exact analog; types are guesses.
-
-struct Local_005ee120;
-
-struct Local_Binding_005ee120
-{
-	unsigned int vtable;
-	unsigned int getter;
-	unsigned int setter;
-};
-
-struct Local_005ee120
-{
-	unsigned int vtable;
-	unsigned int data[5];
-	void* descriptor;
-	Local_Binding_005ee120* binding;
-};
-
 // 005ef120 = Reflection::Value::operator=<RBX::SurfaceType>: Type::singleton<T>() (call_once 005ed620 / flag
 // 0097b11c) followed by boost::any::operator=<T> storing holder<SurfaceType>'s vftable.
 
@@ -117,5 +98,3 @@ Mat4 g_identity = {{1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1}};
 // .rdata 0x81cd1c ColourValue::White
 extern const float g_white[4] = {1.0f, 1.0f, 1.0f, 1.0f};
 // .rdata 0x84d750 particle script text
-extern const char g_0084d750[] =
-    "sparkle/sparkle1\n{\n\tquota\t40\n\tmaterial\tsparkle/sparkleMatl\n\tparticle_width\t1\n\tparticle_height\t1\n\tcull_each\tfalse\n\trenderer\tbillboard\n\tsorted\tfalse\n\tlocal_space\tfalse\n\titeration_interval\t0\n\tnonvisible_update_timeout\t0\n\tbillboard_type\tpoint\n\tbillboard_origin\tcenter\n\tbillboard_rotation_type\tvertex\n\tcommon_up_vector\t0 1 0\n\tpoint_rendering\tfalse\n\taccurate_facing\tfalse\n\n\temitter Point\n\t{\n\t\tangle\t180\n\t\tcolour\t0.3 0.3 0.3 .6\n\t\tcolour_range_start\t0.25 0.25 0.25 1\n\t\tcolour_range_end\t0.5 0.5 0.5 1\n\t\tdirection\t0 -1 0\n\t\temission_rate\t160\n\t\tposition\t0 0 0\n\t\tvelocity_min\t5\n\t\tvelocity_max\t10\n\t\tduration\t.2\n\t\ttime_to_live\t1\n\t}\n\n\taffector Rotator\n\t{\n\t\trotation_speed_range_end 360\n\t\trotation_range_start 0\n\t\trotation_range_end   360\n\t}\n\n}\n";

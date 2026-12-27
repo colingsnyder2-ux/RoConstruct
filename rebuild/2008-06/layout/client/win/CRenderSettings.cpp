@@ -246,7 +246,6 @@ template CRenderSettings& RBX::GlobalSettingsItem<CRenderSettings, sRenderSettin
 
 // INFERRED: field names are guesses. The 0x144/0x148 offsets come from the disassembly.
 // The descriptor at 0x0096d448 is an unknown global, so it is declared as an extern.
-extern "C" char g_0096d448[];
 
 // 00448220: explicit instantiation of the class the body at 00448220 stores the vftable of (RTTI identity)
 
@@ -396,112 +395,7 @@ namespace RBX
 	    Stats::TypedStatsItem<G3D::Stopwatch>, const G3D::Stopwatch*>(const G3D::Stopwatch*); // 0045f020
 	template boost::shared_ptr<Stats::TypedStatsItem<int> > Creatable<Instance>::create<Stats::TypedStatsItem<int>,
 	    const int*>(const int*); // 0045f0a0
-}
 
-// INFERRED: MSVCR90 import (called via indirect [0x802890]); not declared by the headers used here.
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-// INFERRED: this is std::vector<T*>::resize(n, val) with MSVC 2008 checked iterators.
-// Layout: +0 proxy/container, +0xc _Myfirst, +0x10 _Mylast.
-struct VecIter
-{
-	void* proxy;
-	int* ptr;
-};
-
-struct PtrVector
-{
-	void* proxy; // +0
-	int pad[2];  // +4, +8
-	int* first;  // +0xc
-	int* last;   // +0x10
-};
-
-// INFERRED: iterator operator+(ptrdiff_t)
-// INFERRED: vector::erase(first, last)
-
-// INFERRED: boost::multi_index::detail::ordered_index_node_impl::restore (+ inlined link).
-struct Local_004c9930_Node;
-
-struct Local_004c9930_ParentRef
-{
-	unsigned int* r;
-
-	operator Local_004c9930_Node*() const { return (Local_004c9930_Node*)(*r & ~1u); }
-
-	Local_004c9930_ParentRef& operator=(Local_004c9930_Node* p)
-	{
-		*r = (unsigned int)p | (*r & 1u);
-		return *this;
-	}
-};
-
-struct Local_004c9930_Node
-{
-	unsigned int parentcolor_;
-	Local_004c9930_Node* left_;
-	Local_004c9930_Node* right_;
-
-	Local_004c9930_ParentRef parent()
-	{
-		Local_004c9930_ParentRef p;
-		p.r = &parentcolor_;
-		return p;
-	}
-
-	Local_004c9930_Node*& left() { return left_; }
-
-	Local_004c9930_Node*& right() { return right_; }
-};
-
-extern "C" void fn_004c6710(Local_004c9930_Node*& x);
-extern "C" void fn_004c6870(Local_004c9930_Node* x, Local_004c9930_ParentRef root);
-
-static inline void link_node(
-    Local_004c9930_Node* x, bool to_right, Local_004c9930_Node* position, Local_004c9930_Node* header)
-{
-	if (!to_right)
-	{
-		position->left() = x;
-		if (position == header)
-		{
-			header->parent() = x;
-			header->right() = x;
-		}
-		else if (position == header->left())
-		{
-			header->left() = x;
-		}
-	}
-	else
-	{
-		position->right() = x;
-		if (position == header->right())
-		{
-			header->right() = x;
-		}
-	}
-	x->parent() = position;
-	x->left() = 0;
-	x->right() = 0;
-	fn_004c6870(x, header->parent());
-}
-
-extern "C" void fn_004c9930(Local_004c9930_Node* x, Local_004c9930_Node* position, Local_004c9930_Node* header)
-{
-	if (position->left() == 0 || position->left() == header)
-	{
-		link_node(x, false, position, header);
-	}
-	else
-	{
-		fn_004c6710(position);
-		link_node(x, true, position, header);
-	}
-}
-
-namespace RBX
-{
 	template<typename Class, typename DerivedClass, const char* ClassName>
 	DescribedCreatable<Class, DerivedClass, ClassName>::DescribedCreatable()
 	{

@@ -73,14 +73,6 @@ void c2770_FunctorInst_00638e60_1(F g)
 	boost::function1<void, G3D::Vector3, std::allocator<void> > f(g);
 }
 
-// Reconstruction of boost::signal1<void, shared_ptr<Instance>, ...>::connect(const slot_type&, connect_position).
-// No native headers were available to include, so this file uses file-local layout structs.
-// The stack layout could not be fully resolved from the disassembly, so several parts are guesses (marked INFERRED).
-
-// boost::any::any(const boost::function<void(float,float)>&) in the symbol; used here for the slot function
-// slot_base::get_data() const -> shared_ptr<data_t>
-// signal_base_impl::connect_slot(...)
-
 // INFERRED: this looks like a boost::function functor manager for an 8-byte,
 // trivially copyable functor stored in the function buffer.
 // op 0 = clone, 1 = destroy (no-op), 2 = check type, 3 = get type.
@@ -124,8 +116,6 @@ extern "C" void fn_004d77b0(const fn_buf_004d77b0* in, fn_buf_004d77b0* out, int
 	bool same = (*out->type == ti_00940b90);
 	out->obj_ptr = same ? (const void*)in : (const void*)0;
 }
-
-// INFERRED: fn_006a0920 is an allocator (operator new style); only the size is pushed.
 
 namespace RBX
 {

@@ -47,26 +47,15 @@ namespace RBX
 }
 
 Local_00407ef0_Manager* g_0096C268 = 0;
-extern const const RBX::Name* g_0096ee18;
-const const RBX::Name* g_0096ee18 = 0;
-extern const const RBX::Name* g_00973cd4;
-const const RBX::Name* g_00973cd4 = 0;
-Local_0062ccd0_Service* g_00973e8c = 0;
-extern const const RBX::Name* g_00973ec4;
-const const RBX::Name* g_00973ec4 = 0;
 extern const const RBX::Name* g_00976038;
 const const RBX::Name* g_00976038 = 0;
-char* g_0097daf0 = 0;
-char* g_0097db0c = 0;
 long g_0097e10c = 0;
 char* g_batchArrayB = 0;
 char* g_batchArrayC = 0;
 char* g_batchArrayD = 0;
 char* g_batchVerts = 0;
-Cache* g_cache_00972724 = 0;
 RBX::ContentProvider* g_contentProvider_00974d74 = 0;
 G3D::GWindow* g_currentWindow = 0;
-G3D::GWindow* g_currentWindow_0096eff4 = 0;
 extern const const char* g_defaultString;
 const const char* g_defaultString = 0;
 IDispatcher* g_dispatcher = 0;
@@ -74,9 +63,6 @@ char* g_guidRegistry = 0;
 float* g_materialCache = 0;
 char* g_registry = 0;
 char* g_registryInstance = 0;
-char* g_registry_0097272c = 0;
-char* g_registry_00972730 = 0;
-Registry* g_registry_00972738 = 0;
 Registry* g_torsoRegistry = 0;
 char* g_varA = 0;
 char* g_varB = 0;
@@ -98,23 +84,12 @@ const float K_scale =
 float currentValue = 1.0f; // INFERRED: original initial value at VA 0x009326f8 (fstp in original 0x45d4c0)
 extern const float decalTextureScale;
 const float decalTextureScale = 1.0f;
-int g_0095b1d4 = 8602480;
-int g_0096efcc = 0;
-unsigned long g_0096efd0 = 0;
-bool g_0096efe1 = 0;
 long g_00972750 = 0;
-float g_00973834 = 0.0f;
-float g_00973838 = 0.0f;
-float g_0097383c = 0.0f;
-long g_00973a2c = 0;
 extern const const void* g_00974750;
 const const void* g_00974750 = 0;
 void* g_00974768 = 0;
 void* g_0097bf20 = 0;
 void* g_0097bf38 = 0;
-char g_0097bfd4 = 0;
-char g_0097dba8 = 0;
-int g_0097e114 = 0;
 long g_96de88 = 0;
 long g_96de94 = 0;
 unsigned char g_9738a1 = 0;
@@ -126,14 +101,12 @@ bool g_enabled = 0;
 bool g_flag962f64 = 0;
 bool g_flag = 0;
 bool g_flagA = 0;
-bool g_flag_00946790 = 1; // INFERRED: original .data byte at VA 0x00946790 is 0x01
 bool g_flag_00974e62 = 0;
 long g_flag_96c2b0 = 0;
 long g_flag_96dd70 = 0;
 extern const float g_floatConst;
 const float g_floatConst =
     1e+02f; // INFERRED: original initial value at VA 0x008163a4 (6 relocs, all in original 0x4492d0 (fld))
-float g_float_0084e97c = 3.6e+02f; // INFERRED: original initial value at VA 0x0084e97c (address in identifier)
 float g_guiMouseX = 0.0f;
 float g_guiMouseY = 0.0f;
 long g_guidOnceFlag = 0;
@@ -141,9 +114,6 @@ bool g_lowQualityFlag = 0;
 void* g_ogreRoot = 0;
 long g_once = 0;
 long g_onceFlag = 0;
-long g_onceFlag_00972744 = 0;
-long g_onceFlag_00972748 = 0;
-long g_once_flag_00972738 = 0;
 extern const float g_pi;
 const float g_pi = 0.0f;
 long g_registryOnce = 0;
@@ -203,26 +173,14 @@ unsigned long cachedValue = 0;
 int g_count = 0;
 unsigned char initialized = 0;
 unsigned char flag = 0;
-float g_008163a4 = 100.0f;
-extern const float g_00819bac;
-const float g_00819bac = 0.5f;
-extern const float g_0081c434;
-const float g_0081c434 = 2.0f;
 char* g_009452c4 = 0;
 Local_00401ab0_Iface* g_0096c268 = 0;
-void* g_0096dd10 = 0;
-long g_00971490 = 0;
 char* g_00972728 = 0;
 Local_004eef30Table* g_0097272c = 0;
 long g_00972740 = 0;
 long g_00972744 = 0;
-int g_00972890 = 0;
 char g_009738a1 = 0;
-long g_009739d4 = 0;
-char* g_0097a4b0 = 0;
 char* g_0097a88c = 0;
-char* g_0097a91c = 0;
-char* g_0097dc3c = 0;
 double sampleInterval = 3.0; // INFERRED: original initial value at VA 0x0094f640 (fld in original 0x5a02e0)
 extern const double limit;
 const double limit = 10000000000.0; // INFERRED: original initial value at VA 0x0082cef8 (fcomp in original 0x53f9e0)
@@ -247,7 +205,6 @@ int aggregatedChunkCount = 0;
 extern const float timeScale;
 const float timeScale = 0.2f; // INFERRED: original initial value at VA 0x008249f8 (fmul in original 0x4add50)
 unsigned char tag = 0;
-char* g_00970c48 = 0;
 int marker = 0;
 Vec3* normals = 0;
 Vec3* positions = 0;
@@ -305,20 +262,9 @@ extern "C" void fn_0042b870(void);
 __declspec(align(16)) void* g_00810618[4] = {0, 0, (void*)fn_0042b870,
     (void*)
         dz3t_005acaf0}; // INFERRED: original words at VA 0x00810618; word2 -> fn_0042b870 (orig 0x0042b870 defined in link); words0-1 (0x42abe0, 0x42b330) not defined, stay 0
-extern "C" int g_008164a8 = (int)0xd5ab3a9cu; // INFERRED: COM IID dword 0 at VA 0x008164a8
-extern "C" int g_008164ac = 0x48bac462;       // INFERRED: COM IID dword 1 at VA 0x008164ac
-extern "C" int g_008164b0 = (int)0xb23430a4u; // INFERRED: COM IID dword 2 at VA 0x008164b0
-extern "C" int g_008164b4 = 0x420e3427;       // INFERRED: COM IID dword 3 at VA 0x008164b4
 extern "C" int g_008164cc = 0x4379734e;       // INFERRED: COM IID dword 1 at VA 0x008164cc
 extern "C" int g_008164d0 = (int)0xb06498b1u; // INFERRED: COM IID dword 2 at VA 0x008164d0
 extern "C" int g_008164d4 = 0x2e006a82;       // INFERRED: COM IID dword 3 at VA 0x008164d4
-extern "C" float g_0081e704 = 0.1f;           // INFERRED: pinned VA 0x0081e704 contains float 0.1f
-extern "C" void dz3t_004e8fc0(void);
-extern "C" void dz3t_0088f404(void);
-extern "C" void fn_004e71c0(void);
-__declspec(align(16)) void* g_00826eb8[4] = {(void*)fn_004e71c0, 0, (void*)dz3t_0088f404,
-    (void*)
-        dz3t_004e8fc0}; // INFERRED: original words at VA 0x00826eb8; word0 -> fn_004e71c0; word1 (0x4e7a10) not defined, stays 0
 extern "C" void dz3t_005acaf0(void);
 extern "C" void dz3t_004e80a0(void);
 __declspec(align(16)) void* g_00826f5c[4] = {0, (void*)dz3t_005acaf0, 0,
@@ -345,21 +291,10 @@ extern "C" void dz3t_004e6400(void);
 __declspec(align(16)) void* g_00826f7c[4] = {0, (void*)dz3t_004e8140, (void*)dz3t_0088f5dc,
     (void*)
         dz3t_004e6400}; // INFERRED: original words at VA 0x00826f7c; 1 pointer word(s) not defined by the link stay 0
-extern "C" char g_0082e310[] = "Report"; // INFERRED: pinned VA 0x0082e310 string literal
-extern "C" char g_0082e318[] = "Prompt"; // INFERRED: pinned VA 0x0082e318 string literal
-extern "C" float g_0083a3e4 = 0.25f;     // INFERRED: pinned VA 0x0083a3e4 contains float 0.25f
-extern "C" char g_00844590[] = "Enum";   // INFERRED: pinned VA 0x00844590 string literal
-extern "C" char g_0084da30[] =
-    "material explosion/explosionMatl\n{\n\ttechnique\n\t{\n\t\tpass\n\t\t{\n\t\t\tlighting off\n\t\t\tdepth_write off\n\t\t\tscene_blend add\n\n\t\t\ttexture_unit\n\t\t\t{\n\t\t\t\ttexture explosion.png\n\t\t\t\tcolour_op modulate\n\t\t\t}\n\t\t}\n\t}\n}\n"; // INFERRED: pinned VA 0x0084da30 material script
 extern "C" char dz3t_0081ce1c[];
 __declspec(align(16)) void* g_009336b0[4] = {
     (void*)dz3t_0081ce1c, 0, 0, (void*)0xa}; // INFERRED: original words at VA 0x009336b0
 __declspec(align(16)) char g_009337ac[16];   // INFERRED: type not recovered; zeroed storage of the observed size
-extern "C" void fn_0050a6e0(void);
-void (*g_0094278c)(void) = fn_0050a6e0; // INFERRED: original initial word = function at 0050a6e0
-extern "C" float g_00942904 = 1.0f;     // INFERRED: pinned VA 0x00942904 contains float 1.0f
-extern "C" float g_00942908 = 1.0f;     // INFERRED: pinned VA 0x00942908 contains float 1.0f
-extern "C" float g_0094290c = 1.0f;     // INFERRED: pinned VA 0x0094290c contains float 1.0f
 extern "C" char dz3t_00848428[];
 __declspec(align(16)) void* g_009611c0[4] = {
     0, 0, 0, (void*)dz3t_00848428}; // INFERRED: original words at VA 0x009611c0
@@ -415,19 +350,12 @@ __declspec(align(16)) char g_00802890[16];   // INFERRED: type not recovered; ze
 __declspec(align(16)) char g_00821ca0[16];   // INFERRED: type not recovered; zeroed storage of the observed size
 extern "C" void dz3t_004e80a0(void);
 extern "C" void dz3t_004e8140(void);
-extern "C" void fn_004d77b0(void);
-__declspec(align(16)) void* g_00826be0[4] = {(void*)fn_004d77b0, (void*)dz3t_004e8140, 0,
-    (void*)
-        dz3t_004e80a0}; // INFERRED: original words at VA 0x00826be0; word0 -> fn_004d77b0; word2 (0x4d7810) not defined, stays 0
 extern "C" void dz3t_004e80a0(void);
 __declspec(align(16)) void* g_00826be8[4] = {0, (void*)dz3t_004e80a0, 0,
     0}; // INFERRED: original words at VA 0x00826be8; 3 pointer word(s) not defined by the link stay 0
 extern "C" void dz3t_004e80a0(void);
 extern "C" void dz3t_004e8140(void);
-extern "C" void fn_004db700(void);
 extern "C" void fn_004db760(void);
-__declspec(align(16)) void* g_00826df0[4] = {(void*)fn_004db700, (void*)dz3t_004e8140, (void*)fn_004db760,
-    (void*)dz3t_004e80a0}; // INFERRED: original words at VA 0x00826df0; words0,2 -> fn_004db700/fn_004db760
 extern "C" void dz3t_004dc340(void);
 extern "C" void dz3t_004e80a0(void);
 extern "C" void fn_004db760(void);
@@ -442,14 +370,6 @@ __declspec(align(16)) void* g_00826ea8[4] = {(void*)fn_004e7100, (void*)dz3t_004
     (void*)dz3t_004e8140}; // INFERRED: original words at VA 0x00826ea8; words0,2 -> fn_004e7100/fn_004e7160
 extern "C" void dz3t_004e8140(void);
 extern "C" void fn_004e7160(void);
-extern "C" void fn_004e71c0(void);
-__declspec(align(16)) void* g_00826eb0[4] = {(void*)fn_004e7160, (void*)dz3t_004e8140, (void*)fn_004e71c0,
-    0}; // INFERRED: original words at VA 0x00826eb0; words0,2 -> fn_004e7160/fn_004e71c0; word3 (0x4e7a10) not defined, stays 0
-extern "C" void fn_00596c90(void);
-void (*g_00832350)(void) = fn_00596c90; // INFERRED: original initial word = function at 00596c90
-extern "C" void fn_00596400(void);
-__declspec(align(16)) void* g_00832358[4] = {0, (void*)fn_00596400, (void*)0x88e368f1,
-    (void*)0x3ee4f8b5}; // INFERRED: original words at VA 0x00832358; word1 -> fn_00596400, words2-3 raw data (as at g_0080ad94 tail); word0 (0x597040) not defined, stays 0
 __declspec(align(16)) char g_008d362c[16]; // INFERRED: type not recovered; zeroed storage of the observed size
 __declspec(align(16)) unsigned int g_00932fb0[4] = {
     0x0, 0x1, 0x0, 0x0};                        // INFERRED: original data words at VA 0x00932fb0
@@ -487,29 +407,12 @@ __declspec(align(16)) char g_0097aa58[16];      // INFERRED: type not recovered;
 __declspec(align(16)) char g_0097b57c[16];      // INFERRED: type not recovered; zeroed storage of the observed size
 __declspec(align(16)) char g_0097bf80[16];      // INFERRED: type not recovered; zeroed storage of the observed size
 __declspec(align(16)) char g_00970298[16];      // INFERRED: type not recovered; zeroed storage of the observed size
-extern "C" char g_0080ea2c[] = "NetworkClient"; // INFERRED: pinned VA 0x0080ea2c string literal
-extern "C" char g_0080f0cc[] = "x";             // INFERRED: pinned VA 0x0080f0cc string literal
-extern "C" char g_00814a74[] = "z";             // INFERRED: pinned VA 0x00814a74 string literal
 extern "C" void fn_006a1082(void);
 void (*g_0081a39c)(void) = fn_006a1082;        // INFERRED: original initial word = function at 006a1082
-extern "C" char g_00810c38[] = "TEX %s";       // INFERRED: pinned VA 0x00810c38 string literal
-extern "C" char g_00815620[] = "(Texture)";    // INFERRED: pinned VA 0x00815620 string literal
-extern "C" char g_00819100[] = "LockPlayMode"; // INFERRED: pinned VA 0x00819100 string literal
 extern "C" char dz3t_00850180[];
-
-struct
-{
-	void* vftable;
-	void* spare;
-	char name[8];
-} g_0094c7f0 = {(void*)dz3t_00850180, 0,
-    {'.', '?', 'A', 'V', '?', '$', 'b', 'i'}}; // INFERRED: RTTI TypeDescriptor at VA 0x0094c7f0
 
 __declspec(align(16)) char g_0080414c[16]; // INFERRED: type not recovered; zeroed storage of the observed size
 __declspec(align(16)) char g_00804168[16]; // INFERRED: type not recovered; zeroed storage of the observed size
-extern "C" char g_00823244[] = "ConnectionAccepted"; // INFERRED: pinned VA 0x00823244 string literal
-extern "C" char g_00823258[] = "peer";               // INFERRED: pinned VA 0x00823258 string literal
-extern "C" char g_00823260[] = "replicator";         // INFERRED: pinned VA 0x00823260 string literal
 }
 
 namespace RBX

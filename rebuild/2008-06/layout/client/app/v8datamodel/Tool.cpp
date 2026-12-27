@@ -738,13 +738,6 @@ struct PartInstance;
 
 namespace RBX
 {
-	extern void fn_00642fc0();
-
-	void Tool::sub_005fd3d0()
-	{
-		fn_00642fc0();
-	}
-
 	void LocalBackpack::cycleUp() {}
 
 	void LocalBackpack::cycleDown() {}
@@ -758,9 +751,6 @@ namespace RBX
 
 namespace RBX
 {
-	// 005fd3d0: single-instruction tail call. INFERRED: fn_00642fc0 is the unresolved target of the
-	// original 5-byte jmp; the name is not in the identity registry, so the member is kept as sub_005fd3d0.
-
 	// 0097b7e0
 	extern "C"
 	{
@@ -855,32 +845,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-struct Item
-{
-	void consume(void* product);
-};
-
-struct Source
-{
-	Item* next();
-};
-
-extern void* __cdecl func_005a3380(Source* source);
-
-void __cdecl func_005fdfa0(Source* source)
-{
-	void* product = func_005a3380(source);
-	if (product)
-	{
-		Item* item = source->next();
-		while (item)
-		{
-			item->consume(product);
-			item = source->next();
-		}
-	}
-}
-
 #pragma float_control(pop)
 
 namespace RBX

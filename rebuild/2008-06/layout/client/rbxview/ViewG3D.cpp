@@ -1,4 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "variants/g3d-image-2008/G3D/GImage.h"
 #include "ViewG3D2008/ViewG3D2008.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
@@ -14,6 +15,8 @@
 #include "v8tree/Instance.h"
 #include "RenderLib/ViewNew2008.h"
 #include "v8datamodel/PartInstance.h"
+#include "v8datamodel/Sky.h"
+#include "util/standardout.h"
 
 namespace RBX
 {
@@ -69,7 +72,44 @@ namespace RBX
 			scene->render(rd, workspace->getGCamera());
 		}
 
+		// INFERRED: an always-true inlined temporary keeps a zero register live, as 004dc040 does (xor ebx, ebx).
+		struct EmptyD
+		{
+			int v;
+			EmptyD(int x) : v(x) {}
+			~EmptyD() {}
+			int get() const { return v; }
+		};
+
 		// 004dc040
+		void ViewG3D::updateLighting()
+		{
+			if (lightingValid)
+				return;
+			Lighting* lighting = (dataModel && EmptyD(1).get())
+			    ? ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get())) : NULL;
+			if (!lighting->hasSky)
+				sky = NULL;
+			else if (sky.isNull())
+			{
+				try
+				{
+					sky = Sky::getG3DSky(lighting->sky.get());
+				}
+				catch (G3D::GImage::Error& e)
+				{
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Failed to load sky box. %s", e.reason.c_str());
+				}
+				catch (...)
+				{
+					StandardOut::singleton()->print(MESSAGE_ERROR, "Failed to load sky box");
+				}
+			}
+			renderLibScene->presetLighting(
+			    sky, lighting->getSkyParameters(), lighting->getAmbientTop(), lighting->getAmbientBottom());
+			renderLibScene->colorClearValue = lighting->getClearColor();
+			lightingValid = true;
+		}
 
 		void ViewG3D::invalidateLighting(bool updateSkybox)
 		{

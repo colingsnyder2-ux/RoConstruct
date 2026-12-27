@@ -24,29 +24,6 @@ template boost::shared_ptr<RBX::Stats::TypedStatsItem<G3D::Stopwatch> > RBX::Cre
     boost::function0<G3D::Stopwatch, std::allocator<boost::function_base> > >(
     boost::function0<G3D::Stopwatch, std::allocator<boost::function_base> >);
 
-// INFERRED: checked-iterator style increment (+4 stride, _SCL_SECURE validate pattern); layout guessed.
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-struct Iter
-{
-	int unk0;
-	unsigned int pos; // +4
-};
-
-// INFERRED: disassembly pushes no args for either callee, so declared with 0 stack args.
-extern "C" unsigned char __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" unsigned int* __fastcall fn_00402400(void* self, int unusedEdx);
-
-extern "C" Iter* __fastcall fn_00542710(Iter* self, int unusedEdx)
-{
-	if (!fn_00402410(self, 0))
-		_invalid_parameter_noinfo();
-	if (!(self->pos < fn_00402400(self, 0)[4]))
-		_invalid_parameter_noinfo();
-	self->pos += 4;
-	return self;
-}
-
 namespace RBX
 {
 	template<typename Class, typename DerivedClass, const char* ClassName>
@@ -55,38 +32,6 @@ namespace RBX
 }
 
 // One explicit instantiation per class (getCreator() is public; creator is private): it instantiates that class's creator object, initializer and atexit destructor.
-
-// INFERRED: the callee is called with four pushed stack args and the caller pops (add esp,0x10),
-// so it is declared __cdecl here even though it was listed as a thiscall-style helper.
-extern "C" int __cdecl fn_004ca360(int a1, int a2, int a3, int a4);
-
-// INFERRED: unknown global (likely a vtable or static table) whose address is stored into *b.
-extern "C" char g_0093cd10[];
-
-// INFERRED: the target name is unknown, so it uses the fn_<address> convention.
-extern "C" void __cdecl fn_004cb170(int a, int b, int c)
-{
-	if (c != 3)
-	{
-		char zero = 0;
-		fn_004ca360(a, b, c, *(int*)&zero);
-		return;
-	}
-	*(int*)b = (int)g_0093cd10;
-}
-
-// INFERRED: unknown globals declared as externs
-extern "C" void* g_00971350;
-extern "C" void* g_00971338;
-// INFERRED: base vtable symbol stored at 0x80b730
-extern "C" char g_0080b730;
-
-extern "C" void fn_007fbed0(void)
-{
-	if (g_00971350)
-		operator delete(g_00971350);
-	g_00971338 = &g_0080b730;
-}
 
 // INFERRED: scalar deleting destructor of a class derived from HUMAN::HumanoidState
 // with two vtable pointers (offsets 0 and 4); operator delete is ??3@YAXPAX@Z.
@@ -171,40 +116,6 @@ namespace RBX
 		Reflection::PropDescriptor<SoundChannel, bool> loopedProperty("Looped", "Behavior", &SoundChannel::getLooped,
 		    &SoundChannel::setLooped, Reflection::PropertyDescriptor::STANDARD);
 	}
-}
-
-extern "C" void __fastcall fn_005446b0(void* self);
-extern "C" int __fastcall fn_004023f0(void* self, int unusedEdx, int a1);
-extern "C" void(__stdcall* __imp__invalid_parameter_noinfo)(void);
-
-// INFERRED: checked-iterator ctor (_SECURE_SCL): range [begin+0xc, +0x10] validates position
-struct CheckedIter
-{
-	int field0;
-	unsigned pos;
-	int pad8;
-	unsigned lo;
-	unsigned hi;
-};
-
-struct CheckedIterOwner
-{
-	int field0;
-	unsigned pos;
-};
-
-extern "C" void* __fastcall fn_005444a0(CheckedIterOwner* self, int unusedEdx, unsigned pos, CheckedIter* cont)
-{
-	fn_005446b0(self);
-	if (!cont || cont->lo > pos || pos > cont->hi)
-		__imp__invalid_parameter_noinfo();
-	while (0)
-	{
-	}
-	fn_004023f0(self, 0, (int)cont);
-	self->pos = pos;
-	return self;
-}
 
 // ConvexHull2<float>::SortedVertex::operator!=
 // stdext::unchecked_copy<Vertex*,Vertex*>
@@ -213,8 +124,6 @@ extern "C" void* __fastcall fn_005444a0(CheckedIterOwner* self, int unusedEdx, u
 // declared locally. The mangled name of GetQuantity should match the callee name
 // given in the disassembly.
 
-namespace RBX
-{
 	extern char sModel[];
 }
 
@@ -604,7 +513,7 @@ namespace RBX
 		}
 	}
 
-// 00584c90 (placeholder func_00584c90, 236 B, `ret 4`): Reflection::Value::get<G3D::CoordinateFrame>() const, the only
+// 00584c90 (236 B, `ret 4`): Reflection::Value::get<G3D::CoordinateFrame>() const, the only
 // callee of TypedPropertyDescriptor<CoordinateFrame>::setVariant 00584f70 in this unit's range. The stored value when
 // the type matches (typeid 00946380, any_cast<const CoordinateFrame&> 00584590), else convert<CoordinateFrame>
 // 0056efb0 on a copy; reflection/type.h declares get<T>() only. Same template body as Inferred_0056f0b0.cpp.

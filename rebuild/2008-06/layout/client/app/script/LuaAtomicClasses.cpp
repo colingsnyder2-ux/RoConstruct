@@ -823,40 +823,6 @@ namespace RBX
 	        static_cast<Reflection::FunctionDescriptor::Security>(0));
 }
 
-extern "C" int __fastcall fn_004ad060(void*, int);
-extern "C" float __fastcall fn_004ad0c0(void*, int);
-extern "C" double __fastcall fn_004adc90(void*, int);
-extern "C" void fn_00612220(void*, int);
-extern "C" void fn_00612200(void*, double);
-
-// INFERRED: Partial recovery; not byte-exact. The original uses ESI for
-// the Lua state, and the remaining branches are unresolved.
-extern "C" void fn_0061abe0(RBX::Reflection::ConstProperty p, void* state)
-{
-	using RBX::Reflection::Type;
-
-	if (&p.getDescriptor().type == &Type::singleton<int>())
-	{
-		fn_00612220(state, fn_004ad060(&p, 0));
-		return;
-	}
-	if (&p.getDescriptor().type == &Type::singleton<bool>())
-	{
-		lua_pushboolean(static_cast<lua_State*>(state), p.getValue<bool>());
-		return;
-	}
-	if (&p.getDescriptor().type == &Type::singleton<float>())
-	{
-		fn_00612200(state, fn_004ad0c0(&p, 0));
-		return;
-	}
-	if (&p.getDescriptor().type == &Type::singleton<double>())
-	{
-		fn_00612200(state, fn_004adc90(&p, 0));
-		return;
-	}
-}
-
 template int Bridge<G3D::Color3, true>::on_newindex(lua_State*);
 
 using namespace RBX::Reflection;
@@ -2024,6 +1990,7 @@ int SignalConnectionBridge::disconnect(lua_State* L)
 	return 0;
 }
 
+// Still referenced by dead callers in other files.
 // INFERRED: layouts guessed from the disassembly; boost::signals internals are reached through fn_ externs.
 extern "C" void __fastcall fn_00591e00(void* list, int unusedEdx);
 extern "C" void __fastcall fn_00595780(void* self, int unusedEdx, void* node);
@@ -2102,12 +2069,6 @@ template class RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>;
 template class boost::shared_ptr<boost::mutex>;
 template class boost::shared_ptr<boost::signals::connection>;
 template class std::_Vector_const_iterator<boost::any, std::allocator<boost::any> >;
-
-// INFERRED: types opaque; names from callee conventions in the disassembly.
-
-// INFERRED: the call site pushes one argument and cleans it with "add esp, 4",
-// so the callee behaves as a cdecl function taking one argument. This differs
-// from the 3-stack-arg __thiscall declaration given in the prompt.
 
 // INFERRED: the CRT header did not declare this, so declare it as a dllimport (the call goes through an IAT slot).
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);

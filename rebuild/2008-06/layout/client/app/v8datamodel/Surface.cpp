@@ -191,22 +191,6 @@ struct PixelBuffer
 };
 
 // INFERRED: despite the __thiscall hint, the code reads 8 stack args and returns with plain ret (cdecl).
-extern "C" bool fn_0050e280(
-    PixelBuffer* dst, PixelBuffer* src, int dstX, int dstY, int srcX, int srcY, int w, int h, int angle)
-{
-	// NOTE: argument order below follows the stack slots; angle is the slot at +0x28
-	// in the post-push frame (arg5 by slot count), so we remap in the body.
-	(void)dst;
-	(void)src;
-	(void)dstX;
-	(void)dstY;
-	(void)srcX;
-	(void)srcY;
-	(void)w;
-	(void)h;
-	(void)angle;
-	return false;
-}
 
 namespace RBX
 {

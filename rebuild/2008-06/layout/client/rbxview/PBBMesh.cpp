@@ -88,32 +88,3 @@ struct Registry
 
 extern Registry* g_registry; // 0x972724
 extern long g_registryOnce;  // 0x97273c
-
-extern "C" void fn_004ec220()
-{
-	boost::call_once(fn_004d9750, g_registryOnce);
-	Registry* r = g_registry;
-	((RBX::GuidRegistryMutex*)((char*)r + 0x10))->lock();
-
-	void** buckets = r->buckets;
-	int count = r->bucketCount;
-	for (int i = 0; i < count; ++i)
-	{
-		char* entry = (char*)buckets[i];
-		if (!entry)
-			continue;
-		RefCount** slots = (RefCount**)(entry + 0x10);
-		for (int k = 0; k < 4; ++k)
-			releaseRef(&slots[k]);
-	}
-
-	TreeNode* head = *(TreeNode**)((char*)r + 0x34);
-	for (TreeNode* n = head->left; n != head; n = n->right)
-		releaseRef((RefCount**)((char*)n + 0x1c));
-
-	head = *(TreeNode**)((char*)r + 0x54);
-	for (TreeNode* n = head->left; n != head; n = n->right)
-		releaseRef((RefCount**)((char*)n + 0x24));
-
-	((RBX::GuidRegistryMutex*)((char*)r + 0x10))->unlock();
-}

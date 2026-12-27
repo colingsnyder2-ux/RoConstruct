@@ -45,41 +45,6 @@ namespace RBX
 	// removed: prop_SkyRt is initialized by its gated unit.
 }
 
-extern "C" char g_00846144[]; // INFERRED: unnamed global at 0x00846144 in the original
-extern "C" char g_00849e6c[]; // INFERRED: unnamed global at 0x00849e6c in the original
-// INFERRED: class layout unknown; modeled as raw dword array with the analog's structure.
-extern "C" int __stdcall fn_0062bc80(int a1);
-
-struct Local_0062c660
-{
-	unsigned int data[257];
-	~Local_0062c660();
-};
-
-struct Local_0062c660_Cleanup
-{
-	Local_0062c660* object;
-	Local_0062c660_Cleanup(Local_0062c660* p, int initialize);
-	~Local_0062c660_Cleanup();
-};
-
-inline Local_0062c660_Cleanup::Local_0062c660_Cleanup(Local_0062c660* p, int initialize) : object(p)
-{
-	volatile int state = 0;
-	if (initialize)
-	{
-		p->data[0x134 / 4] = ((int)&g_00849e6c);
-		p->data[0x400 / 4] = ((int)&g_00846144);
-	}
-	fn_0062bc80(0);
-}
-
-inline Local_0062c660_Cleanup::~Local_0062c660_Cleanup()
-{
-	if (object)
-		object->~Local_0062c660();
-}
-
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Hole, RBX::Feature, RBX::sHole>::Creator::create()
     const;
 template class RBX::Reflection::EnumPropDescriptor<class RBX::FaceInstance, enum RBX::NormalId>;
@@ -138,68 +103,6 @@ template boost::detail::shared_count::shared_count(
     RBX::Network::Server::ClientProxy*, CreatableInstanceDeleter); // 004a1be0
 template boost::detail::shared_count::shared_count(RBX::Network::Replicator::ReplicatorStatsItem*,
     CreatableInstanceDeleter); // 004ac3a0
-
-size_t nativeDebrisServiceSize()
-{
-	return sizeof(RBX::DebrisService);
-}
-
-size_t nativeForceFieldSize()
-{
-	return sizeof(RBX::ForceField);
-}
-
-// The original emits these creators in the units that first create each class.
-template boost::shared_ptr<RBX::DebrisService> RBX::Creatable<RBX::Instance>::create<RBX::DebrisService>();
-template boost::shared_ptr<RBX::ForceField> RBX::Creatable<RBX::Instance>::create<RBX::ForceField>();
-
-static __forceinline void kill_instance(void* self)
-{
-	((RBX::Instance*)self)->RBX::Instance::~Instance();
-}
-
-extern "C" void __fastcall fn_0040a0e0(void* self, int edx)
-{
-	kill_instance(self);
-}
-
-extern "C" void __fastcall fn_005bf0d0(void* self, int edx)
-{
-	kill_instance(self);
-}
-
-extern "C" void __fastcall fn_005d3bc0(void* self)
-{
-	kill_instance(self);
-}
-
-extern "C" void __fastcall fn_00563b40(void* self, int edx)
-{
-	kill_instance(self);
-}
-
-struct Local_004a9d00
-{
-	void fn_004a9b70();
-};
-
-void Local_004a9d00::fn_004a9b70()
-{
-	kill_instance(this);
-}
-
-struct Local_005640a0
-{
-	void fn_00563b40();
-};
-
-void Local_005640a0::fn_00563b40()
-{
-	kill_instance(this);
-}
-
-#pragma comment(linker, "/alternatename:_fn_0040a0e0=@fn_0040a0e0@8")
-#pragma comment(linker, "/alternatename:_fn_005bf0d0=@fn_005bf0d0@8")
 
 #define CREATOR(C, D, N) template const RBX::ICreator& RBX::FactoryProduct<C, D, N>::getCreator();
 CREATOR(RBX::BodyAngularVelocity, RBX::BodyMover, RBX::sBodyAngularVelocity)
@@ -289,3 +192,19 @@ template class boost::shared_ptr<RBX::Script>;
 CREATOR(RBX::Decal, RBX::FaceInstance, RBX::sDecal)
 CREATOR(RBX::Texture, RBX::Decal, RBX::sTexture)
 CREATOR(RBX::Message, RBX::Instance, RBX::sMessage)
+
+// Still referenced by network/NetworkSettings.cpp.
+static __forceinline void kill_instance(void* self)
+{
+	((RBX::Instance*)self)->RBX::Instance::~Instance();
+}
+
+struct Local_004a9d00
+{
+	void fn_004a9b70();
+};
+
+void Local_004a9d00::fn_004a9b70()
+{
+	kill_instance(this);
+}

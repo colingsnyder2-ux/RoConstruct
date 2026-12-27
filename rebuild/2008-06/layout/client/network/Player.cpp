@@ -23,6 +23,7 @@
 #include "util/Http.h"
 #include "util/standardout.h"
 #include <boost/bind.hpp>
+#include <boost/algorithm/string.hpp>
 #include <algorithm>
 #include <sstream>
 #include <boost/cast.hpp>
@@ -255,17 +256,10 @@ struct Chatted_Event
 };
 
 #pragma comment(linker, "/alternatename:?run@Chatted_Event@@QAEHHHH@Z=_fn_00492890")
-
-extern "C" void fn_007fb770(void);
 extern Chatted_Event g_0096fca0_obj;
 extern "C" int __cdecl atexit(void(__cdecl*)(void));
 
 // INFERRED: static initializer registering the "Chatted" event (message, recipient), then atexit destructor
-extern "C" void fn_007f12c0(void)
-{
-	g_0096fca0_obj.run((int)"Chatted", (int)"message", (int)"recipient");
-	atexit(fn_007fb770);
-}
 
 extern "C" long __cdecl _InterlockedIncrement(volatile long*);
 
@@ -520,6 +514,37 @@ void onAppearanceLoaded(boost::shared_ptr<RBX::Instance> character, boost::share
 {
 	if ((int)result == 1) // INFERRED: ContentProvider::Succeeded == 1 (binary compares against 1)
 		runService->enqueueTask(boost::bind(&setAppearanceParents, character, instances));
+}
+
+void RBX::Network::Player::loadCharacterAppearance(bool blocking)
+{
+	if (!Players::backendProcessing(this, true))
+		throw std::runtime_error("LoadCharacterAppearance can only be called by the backend server");
+	removeCharacterAppearance();
+	if (character && !characterAppearance.empty())
+	{
+		std::vector<std::string> strings;
+		boost::algorithm::split(
+		    strings, characterAppearance, boost::algorithm::is_any_of(";"), boost::algorithm::token_compress_off);
+		if (blocking)
+		{
+			std::vector<boost::shared_ptr<RBX::Instance> > instances;
+			{
+				std::vector<std::string> strings;
+				boost::algorithm::split(strings, characterAppearance, boost::algorithm::is_any_of(";"),
+				    boost::algorithm::token_compress_off);
+				for (size_t i = 0; i < strings.size(); ++i)
+					ServiceProvider::create<ContentProvider>(this)->load(ContentId(strings[i]), instances);
+			}
+			std::for_each(instances.begin(), instances.end(), boost::bind(&setAppearanceParent, character, _1));
+		}
+		else
+		{
+			for (size_t i = 0; i < strings.size(); ++i)
+				ServiceProvider::create<ContentProvider>(this)->load(ContentId(strings[i]),
+				    boost::bind(&onAppearanceLoaded, character, shared_from(ServiceProvider::find<RunService>(this)), _1, _2));
+		}
+	}
 }
 
 namespace RBX

@@ -90,11 +90,6 @@ namespace RBX
 typedef boost::shared_ptr<void> Pair;
 extern Pair global_pair;
 
-Pair __cdecl func_004306c0()
-{
-	return global_pair;
-}
-
 namespace RBX
 {
 	namespace Reflection

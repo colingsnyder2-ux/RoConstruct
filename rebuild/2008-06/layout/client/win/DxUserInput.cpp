@@ -1,4 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include <algorithm>
+using std::min;
+using std::max;
+#include "CMainFrame.h"
+#include "util/Rect.h"
 #include "util/DxUserInput.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h" // processMouse 004685b0 calls Workspace::onWrapMouse 005a0220 (through /I{headers}/variants/uievent-native)
@@ -9,7 +14,6 @@ int getSDLModState(const unsigned char* keys);
 int dikToSDLKey(int key);
 int __cdecl sdlKeyToVirtualKey(int index);
 // buffered mouse read as a delta vector (dwOfs 0 -> x, otherwise y, both from the signed dwData).
-G3D::Vector2 sub_00469340(const DxDeviceObjectData& data);
 
 // 004328c0
 DxCriticalSection::DxCriticalSection()
@@ -23,6 +27,18 @@ DxCriticalSection::DxCriticalSection()
 		AtlThrow(E_OUTOFMEMORY);
 	}
 }
+
+// Mouse wrapping helpers; INFERRED names, from applyMouseDelta's wrap-mode dispatch.
+__declspec(noinline) G3D::Vector2 mouseDataToDelta(const DxDeviceObjectData& data);                 // 00469340
+__declspec(noinline) G3D::Vector2 extendFromZero(const G3D::Vector2& in, int n);                    // 004672e0
+__declspec(noinline) void wrapMouseBorder(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size,
+    int margin, float recentre);                                                     // 0046a010
+__declspec(noinline) void wrapMouseDragging(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size); // 0046a100
+__declspec(noinline) void wrapMouseFullScreen(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size); // 0046a130
+__declspec(noinline) void wrapMouseWindowed(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size); // 0046a1b0
+__declspec(noinline) void wrapMouseFree(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);   // 004692f0
+__declspec(noinline) void wrapMouseCenter(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last); // 00469320
+__declspec(noinline) bool isToolboxVisible();                                                                   // 00467d50
 
 namespace RBX
 {
@@ -65,8 +81,7 @@ namespace RBX
 		{
 			if (mouse->Acquire() == 0)
 			{
-				G3D::Vector2 offset = position - clientRect().center();
-				lastPosition = sub_004672e0(offset, offset, -10);
+				lastPosition = extendFromZero(position - clientRect().center(), -10);
 				mouseAcquired = true;
 				dragging = false;
 			}
@@ -129,8 +144,7 @@ namespace RBX
 		CRect rect;
 		window->GetClientRect(&rect);
 		G3D::Vector2 half((float)rect.Width() * 0.5f, (float)rect.Height() * 0.5f);
-		G3D::Vector2 bias;
-		sub_004672e0(bias, lastPosition, 10);
+		G3D::Vector2 bias = extendFromZero(lastPosition, 10);
 		G3D::Vector2 result = bias + half;
 		mutex.Unlock();
 		return result;
@@ -266,23 +280,23 @@ namespace RBX
 		case WRAP_AUTO:
 			if (isMovementKeyDown() || dragging)
 			{
-				sub_0046a100(input, output, lastPosition, getClientSizeInt16());
+				wrapMouseDragging(input, output, lastPosition, getClientSizeInt16());
 			}
-			else if (sub_00467d50())
+			else if (isToolboxVisible())
 			{
-				sub_004692f0(input, output, lastPosition);
+				wrapMouseFree(input, output, lastPosition);
 			}
 			else if (clientOriginIsScreenOrigin())
 			{
-				sub_0046a130(input, output, lastPosition, getClientSizeInt16());
+				wrapMouseFullScreen(input, output, lastPosition, getClientSizeInt16());
 			}
 			else
 			{
-				sub_0046a1b0(input, output, lastPosition, getClientSizeInt16());
+				wrapMouseWindowed(input, output, lastPosition, getClientSizeInt16());
 			}
 			break;
 		case WRAP_CENTER:
-			sub_00469320(input, output, lastPosition);
+			wrapMouseCenter(input, output, lastPosition);
 			break;
 		}
 	}
@@ -343,7 +357,7 @@ namespace RBX
 			case 0: // DIMOFS_X
 			case 4: // DIMOFS_Y
 				moved = true;
-				applyMouseDelta(sub_00469340(data[i]), delta);
+				applyMouseDelta(mouseDataToDelta(data[i]), delta);
 				break;
 			case 8: // DIMOFS_Z
 				postMouseEvent((int)data[i].dwData * (1.0f / 120.0f) > 0.0f ? UIEvent::MOUSE_WHEEL_FORWARD
@@ -530,44 +544,6 @@ namespace RBX
 		G3D::Rect2D rect = clientRect();
 		return G3D::Vector2int16((G3D::int16)rect.width(), (G3D::int16)rect.height());
 	}
-}
-
-void __cdecl f(G3D::Vector2* result, const int* input)
-{
-	result->x = 0.0f;
-	if (input[0] == 0)
-	{
-		result->y = 0.0f;
-		result->x = (float)input[1];
-	}
-	else
-	{
-		result->y = 0.0f;
-		result->y = (float)input[1];
-	}
-}
-
-// INFERRED: sub_004692f0 (placeholder name for 004692f0)
-
-void sub_004692f0(const G3D::Vector2& input, G3D::Vector2& first, G3D::Vector2& second)
-{
-	const G3D::Vector2& zero = G3D::Vector2::zero();
-	first.x = zero.x;
-	first.y = zero.y;
-	second.x = input.x + second.x;
-	second.y = input.y + second.y;
-}
-
-// 00469320
-
-struct DxUserInput;
-
-void __cdecl Add(struct DxUserInput* a, struct DxUserInput* b)
-{
-	float* pa = reinterpret_cast<float*>(a);
-	float* pb = reinterpret_cast<float*>(b);
-	pb[0] += pa[0];
-	pb[1] += pa[1];
 }
 
 // INFERRED: dikToSDLKey (INFERRED name for 00469360 from its body)
@@ -937,30 +913,6 @@ int getSDLModState(const unsigned char* keys)
 	return result;
 }
 
-// 0046a1b0 (caller DxUserInput::applyMouseDelta 00467f10): sub_0046a010 with
-// count 20 (0x14) and 0.05f (0081c430), then the vertical delta is dropped and the position keeps a.y + c.y.
-
-void __cdecl sub_0046a010(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int n,
-    float f); // 0046a010 (Inferred_0046a100.cpp)
-
-void sub_0046a1b0(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
-{
-	float y = a.y + c.y;
-	sub_0046a010(a, b, c, d, 20, 0.05f);
-	b.y = 0.0f;
-	c.y = y;
-}
-
-// INFERRED: signature spelled as DxUserInput.h declares it (callers 00467f10..: input, output, last, size); the four cdecl stack
-// dwords are identical to the former (int, int, int, int) spelling, only the decorated name differed (one-build link: unresolved).
-void __cdecl sub_0046a010(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int n,
-    float f); // 0046a010 (Inferred_0046a010.cpp)
-
-void __cdecl sub_0046a100(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
-{
-	sub_0046a010(a, b, c, d, 6, 0.0f);
-}
-
 namespace RBX
 {
 	// tl: RBX::DxUserInput::readDeviceData defined in layout/client/win/DxUserInput.cpp (LNK4006 dup cut)
@@ -1014,30 +966,6 @@ namespace RBX
 	}
 }
 
-struct MainFrameFlagView
-{
-	char pad[0x104];
-	bool state104; // CMainFrame::state104
-
-	bool isFlag() const { return state104; }
-};
-
-bool sub_00467d50()
-{
-	MainFrameFlagView* frame = reinterpret_cast<MainFrameFlagView*>(AfxGetApp()->m_pMainWnd);
-	if (frame->isFlag())
-	{
-		if (getActiveDocDataModel())
-		{
-			RBX::DataModel::Lock lock(getActiveDocDataModel());
-			RBX::Verb* verb = getActiveDocDataModel()->getVerb("ToggleToolbox");
-			if (verb)
-				return verb->isChecked();
-		}
-	}
-	return true;
-}
-
 int getSDLModState(const unsigned char* keys);
 int dikToSDLKey(int key);
 int __cdecl sdlKeyToVirtualKey(int index);
@@ -1072,7 +1000,7 @@ namespace RBX
 				if (virtualKey == VK_SNAPSHOT)
 					::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(0x80fc, 1), 0);
 				else if (virtualKey == VK_F1 || virtualKey == VK_F4 ||
-				         !reinterpret_cast<MainFrameFlagView*>(AfxGetApp()->m_pMainWnd)->state104)
+				         !static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd)->state104)
 				{
 					UINT character = MapVirtualKeyEx(virtualKey, 2, layout);
 					int flags = ((mod & KMOD_ALT) ? FALT : 0) | ((mod & KMOD_CTRL) ? FCONTROL : 0) |
@@ -1103,4 +1031,111 @@ namespace RBX
 			postEvent(event);
 		}
 	}
+}
+
+G3D::Vector2 mouseDataToDelta(const DxDeviceObjectData& data)
+{
+	G3D::Vector2 result(0.0f, 0.0f);
+	float value = (float)(int)data.dwData;
+	if (data.dwOfs == 0)
+		result.x = value;
+	else
+		result.y = value;
+	return result;
+}
+
+void wrapMouseFree(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last)
+{
+	const G3D::Vector2& zero = G3D::Vector2::zero();
+	output.x = zero.x;
+	output.y = zero.y;
+	last.x = input.x + last.x;
+	last.y = input.y + last.y;
+}
+
+void wrapMouseCenter(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last)
+{
+	output.x += input.x;
+	output.y += input.y;
+}
+
+static inline float signOf(float v)
+{
+	return v > 0.0f ? 1.0f : (v < 0.0f ? -1.0f : 0.0f);
+}
+
+G3D::Vector2 extendFromZero(const G3D::Vector2& in, int n)
+{
+	G3D::Vector2 out(in);
+	out.x += signOf(in.x) * (float)n;
+	out.y += signOf(in.y) * (float)n;
+	return out;
+}
+
+void wrapMouseBorder(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int margin, float f)
+{
+	const float kx = d.x * 0.5f;
+	const float ky = 0.5f * d.y;
+	const float m = (float)margin;
+
+	RBX::Rect r(G3D::Vector2(m - kx, m - ky), G3D::Vector2(kx - m, ky - m));
+
+	G3D::Vector2 pos(c.x, c.y);
+	RBX::Rect other(pos, pos);
+	r.unionWith(other);
+
+	// INFERRED: the Rect is laid out as { Vector2 min; Vector2 max; }
+	const G3D::Vector2* corners = reinterpret_cast<const G3D::Vector2*>(&r);
+
+	G3D::Vector2 v(a.x + pos.x, a.y + pos.y);
+	pos = v.clamp(corners[0], corners[1]);
+
+	float dx = v.x - pos.x;
+	float dy = v.y - pos.y;
+
+	c.x = pos.x + dx * f;
+	c.y = pos.y + dy * f;
+
+	b.x += dx;
+	b.y += dy;
+}
+
+void wrapMouseDragging(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size)
+{
+	wrapMouseBorder(input, output, last, size, 6, 0.0f);
+}
+
+void wrapMouseFullScreen(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
+{
+	float t = a.y + c.y;
+	wrapMouseBorder(a, b, c, d, 6, 0.0f);
+	b.y = 0.0f;
+	c.y = t;
+	float v = -(d.y * 0.5f - 2.0f);
+	c.y = std::max(v, c.y);
+}
+
+void wrapMouseWindowed(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
+{
+	float y = a.y + c.y;
+	wrapMouseBorder(a, b, c, d, 20, 0.05f);
+	b.y = 0.0f;
+	c.y = y;
+}
+
+bool isToolboxVisible()
+{
+	CMainFrame* frame = static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd);
+	bool fullScreen = frame->state104;
+	if (fullScreen)
+	{
+		if (getActiveDocDataModel())
+		{
+			RBX::DataModel::Lock lock(getActiveDocDataModel());
+			RBX::Verb* verb = getActiveDocDataModel()->getVerb("ToggleToolbox");
+			if (verb)
+				return verb->isChecked();
+		}
+	}
+	return true;
 }

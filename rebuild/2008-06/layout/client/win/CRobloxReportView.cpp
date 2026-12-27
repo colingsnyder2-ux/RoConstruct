@@ -3,6 +3,7 @@
 #include "CRobloxReportView.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Stats.h"
+#include "util/RunStateOwner.h"
 #include "CRobloxDoc.h"
 #include "v8tree/Service.h"
 #include "CRobloxReportSubViews.h"
@@ -22,6 +23,46 @@ CRobloxReportView::CRobloxReportView() : timer(0) {}
 CRobloxReportView::~CRobloxReportView()
 {
 	setDataModel(boost::shared_ptr<RBX::DataModel>());
+}
+
+// Original 00458700.
+void CRobloxReportView::setDataModel(boost::shared_ptr<RBX::DataModel> dataModel)
+{
+	if (dataModel == this->dataModel)
+		return;
+
+	if (this->dataModel)
+	{
+		RBX::DataModel::Lock lock(this->dataModel);
+		RBX::ServiceProvider::find<RBX::RunService>(this->dataModel.get());
+		RBX::Notifier<RBX::Instance, RBX::ChildAdded>::disconnect(
+		    stats, static_cast<RBX::Listener<RBX::Instance, RBX::ChildAdded>*>(this));
+		RBX::Notifier<RBX::Instance, RBX::ChildRemoved>::disconnect(
+		    stats, static_cast<RBX::Listener<RBX::Instance, RBX::ChildRemoved>*>(this));
+		RBX::MarshaledListener<RBX::Instance, RBX::ChildAdded>::detach();
+		RBX::MarshaledListener<RBX::Instance, RBX::ChildRemoved>::detach();
+		GetReportCtrl().GetRecords()->RemoveAll();
+	}
+	GetReportCtrl().Populate();
+
+	stats.reset();
+	this->dataModel = dataModel;
+
+	if (this->dataModel)
+	{
+		RBX::DataModel::Lock lock(dataModel);
+		stats = shared_from(RBX::ServiceProvider::create<RBX::Stats::StatsService>(this->dataModel.get()));
+		timer = SetTimer(1, 333, NULL);
+		RBX::Notifier<RBX::Instance, RBX::ChildRemoved>::connect(
+		    stats, static_cast<RBX::Listener<RBX::Instance, RBX::ChildRemoved>*>(this));
+		RBX::Notifier<RBX::Instance, RBX::ChildAdded>::connect(
+		    stats, static_cast<RBX::Listener<RBX::Instance, RBX::ChildAdded>*>(this));
+		RBX::ServiceProvider::create<RBX::RunService>(this->dataModel.get());
+	}
+	else if (m_hWnd)
+	{
+		KillTimer(timer);
+	}
 }
 
 // Original 00455fd0: two read-only columns ("Name" tree column, "Value"), no group-by box.

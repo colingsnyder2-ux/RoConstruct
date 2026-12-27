@@ -540,17 +540,5 @@ struct Target : public Node
 };
 
 // INFERRED: thiscall helper at 0x452c80 takes the found ancestor as `this` and returns a pointer. Declared with one fastcall parameter so only ecx is set, as in the disassembly.
-extern "C" void* __fastcall fn_00452c80(Target* self);
 
 // INFERRED: walks up the parent chain to the first ancestor that dynamic_casts to Target, then calls the helper on it.
-extern "C" void* fn_004651c0(Node* node)
-{
-	while (node)
-	{
-		Target* t = dynamic_cast<Target*>(node);
-		if (t)
-			return fn_00452c80(t);
-		node = node->parent;
-	}
-	return 0;
-}
