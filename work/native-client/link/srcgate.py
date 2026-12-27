@@ -31,7 +31,7 @@ SYSTEM = ('kernel32 user32 gdi32 advapi32 shell32 ole32 oleaut32 comdlg32 comctl
 MFCRTM = R / 'tools/libs/mfc-9.0-rtm/atlmfc/lib'
 MSLIBS = [MFCRTM / 'atls.lib', MFCRTM / 'mfcs90.lib', R / 'rebuild/2008-06/out/native-current-audit/mfc90.lib',
           VC / 'VC/lib/comsupp.lib', R / 'tools/openrbx/3rdparty/Microsoft DirectX SDK (November 2007)/Lib/x86/dxguid.lib']
-DLLIMP = [R / 'rebuild/2008-06/out/importlibs' / n for n in ('rgmain.lib', 'rgdx.lib', 'fmodex.lib')]
+DLLIMP = [R / 'rebuild/2008-06/out/importlibs' / n for n in ('rgmain.lib', 'rgdx.lib')] + [R / 'tools/openrbx/Client/fmod/api/lib/fmodex_vc.lib']   # the SDK's own library: decorated C names
 UNDEF = re.compile(r'^(\S+?)\s*:\s*error LNK20(?:01|19):\s*unresolved external symbol (?:"[^"]*" \((?=\S+\)))?(\S+?)\)?(?: referenced in function .*?)?\s*$')
 
 
