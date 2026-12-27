@@ -21,7 +21,7 @@ struct ServiceRemoving {
 private:
     ServiceRemoving& operator=(const ServiceRemoving&);
 };
-extern char sServiceProvider[];
+extern const char sServiceProvider[];
 
 // Original RTTI and 00568bf0 establish the three notifier bases. Existing
 // source supplies the service vector/map types; behavioral ABI remains open.
