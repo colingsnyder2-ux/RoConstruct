@@ -4,6 +4,7 @@
 #define RBX_PROFILING_MARK_NOINLINE
 #undef _RELEASEASSERT
 #define NATIVE_WORLD_LAYOUT
+#include "v8world/JointBuilder2008.h"
 #include "v8world/Joints2008.h"
 #include "v8world/Primitive2008.h"
 #include "v8world/World2008.h"
@@ -18,12 +19,6 @@
 
 namespace RBX
 {
-	class JointBuilder
-	{
-	public:
-		static Joint* canJoin(Primitive* p0, Primitive* p1);
-	};
-
 	static bool inIgnoreGroup(std::set<Primitive*>* ignoreGroup, Primitive* p)
 	{
 		return ignoreGroup != NULL && ignoreGroup->find(p) != ignoreGroup->end();
