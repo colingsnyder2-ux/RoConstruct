@@ -155,6 +155,10 @@ namespace RBX
 		}
 		// Donor v8world/Joint.h inline (no code of its own): the slot 3 getEdgeType call (`call [eax + 0xc]`,
 		// JOINT == 0) at the head of RigidJoint::isRigidJoint 00599300 and MotorJoint::isMotorJoint 00599330.
+		static JointType getJointType(Edge* e)
+		{
+			return isJoint(e) ? static_cast<Joint*>(e)->getJointType() : NO_JOINT;
+		}
 		static bool isJoint(Edge* e)
 		{
 			return e->getEdgeType() == Edge::JOINT;

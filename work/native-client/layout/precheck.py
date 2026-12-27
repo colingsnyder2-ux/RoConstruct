@@ -14,6 +14,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent)); import fold
 def main(p):
     ops = json.load(open(p)); C = fold.comp(); la = 'client/app/util/LinkerAliases.cpp'; norm = fold.Coff.norm
     dead = {o['path'] for o in ops if o['op'] == 'delete'} | {f for o in ops for f in ([o['from']] if o['op'] == 'move' else o.get('from') or [])}; new = {}
+    texts = {o['into'] for o in ops if 'text' in o}
+    for o in ops:      # a rename compiles the same text under its new name
+        if o['op'] == 'move':
+            if Path(o['from']).name in C.want: C.want.add(Path(o['to']).name)
+            if o['to'] not in texts: new[o['to']] = C(o['to'], (fold.L / o['from']).read_text(encoding='latin-1'), C.flags(o['from']))[0]
     T = [o for o in ops if 'text' in o]
     with ThreadPoolExecutor(6) as ex:
         for o, (m, e) in zip(T, ex.map(lambda o: C(o['into'], Path(o['text']).read_text(encoding='latin-1'), o.get('flags') or C.flags(o['into'])), T)):
@@ -42,6 +47,8 @@ def main(p):
                 if re.search(b[0] + r'\b', x): print('missing', n[:150], '<- library', p.name); bad += 1
     import exact; lk = {norm(k): v[0] for k, v in exact.LINKED.items()}; fold.copies(''); pos = fold.COP[3]
     for o in ops:
+        if o['op'] == 'move': pos[fold.on(o['to'])] = pos.get(fold.on(o['from']), 1 << 30)
+    for o in ops:
         if o.get('before'): pos[fold.on(o['into'])] = pos[o['before']] - .5
     byobj = {fold.on(f): m for f, m in rest.items()}; lib = {}      # library units are linked beside the client's and can supply the winning copy
     for q in fold.OBJ.glob('libraries_*.obj'):
@@ -61,6 +68,7 @@ def main(p):
         left = [x for x in c if fold.on(x[1]) not in gone] + lib.get(n, []) + [(pos.get(g, 1 << 30), g, hh) for g, hh in got.get(n, {}).items()]
         if left and min(left)[2] != h and min(left)[1] != o and not ok(min(left)[1], n): print('winner', n[:120], ':', o, '->', min(left)[1]); bad += 1
     def table(m, n): k, v = m.defs[n]; return [(va, re.sub(r'^\?\?_[EG]', '??_', m.syms[si][0])) for va, si, ty in m.rel(k)]      # a vtable: the functions it points at
+    same = lambda t: (t[0], (exact.LINKED.get(t[1]) or (None,))[0] or t[1])      # two names for one shipped address are the same slot
     first = lambda d: min((pos.get(g, 1 << 30), g) for g in d)[1]; vo, vn = {}, {}
     for g in ids:
         if (fold.OBJ / g).exists():
@@ -72,7 +80,7 @@ def main(p):
             if n in vo: vn.setdefault(n, {})[fold.on(f)] = m
     for n, d in vo.items():
         w = first({**{g: 0 for g in vn.get(n, {})}, **d}) if n in vn else None      # who supplied it (as far as the batch can see) and who will
-        if w in d and (x := first(vn[n])) and table(d[w], n) != table(vn[n][x], n): print('vtable', n[:100], ':', w, '->', x, [t[1][:60] for t, u in zip(table(vn[n][x], n), table(d[w], n)) if t != u][:3]); bad += 1
+        if w in d and (x := first(vn[n])) and [same(t) for t in table(d[w], n)] != [same(t) for t in table(vn[n][x], n)]: print('vtable', n[:100], ':', w, '->', x, [t[1][:60] for t, u in zip(table(vn[n][x], n), table(d[w], n)) if t != u][:3]); bad += 1
     plain = lambda m: {n for n, (k, v) in m.defs.items() if not m.secs[k][5] & 0x1000}
     where = {}
     for f, m in rest.items():

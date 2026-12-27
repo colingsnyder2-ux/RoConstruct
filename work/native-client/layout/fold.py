@@ -459,7 +459,7 @@ class Compiler:
                         if n >= 120 or q.stat().st_mtime < max(s.hdr, time.time() - 86400): q.unlink(); [x.unlink() for x in (q.with_suffix('.pch'), q.with_suffix('.obj'))]
                     except OSError: pass
         # a header snapshot (pre) turns some inlined c_str() calls into real calls: exactness checks must compile without it
-        q = s.oc / (hashlib.sha1('\0'.join((rel, flags, 'pch' if pre else '', text.replace('\r\n', '\n'))).encode('utf-8', 'replace')).hexdigest() + '.obj')
+        q = s.oc / (hashlib.sha1('\0'.join((rel, flags + ' want' * (Path(rel).name in s.want), 'pch' if pre else '', text.replace('\r\n', '\n'))).encode('utf-8', 'replace')).hexdigest() + '.obj')
         if q.exists(): return Coff(str(q)), ''
         m, e = s.compile(rel, text, flags, pre)
         if m is not None:
