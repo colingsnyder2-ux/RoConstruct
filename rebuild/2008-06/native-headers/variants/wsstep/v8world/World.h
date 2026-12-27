@@ -58,13 +58,17 @@ namespace RBX
 		bool inJointNotification;
 		int worldStepId;
 		IndexArray<Primitive, &Primitive::worldIndexFunc> primitives;
+		G3D::Array<Primitive*> unknownB8; // +0xb8 INFERRED: element type and name (World2008.h)
 		std::set<Joint*> breakableJoints;
 		int numJoints;
 		int numContacts;
 		int numLinkCalls;
 		G3D::Array<Primitive*> tempPrimitives;
 		boost::scoped_ptr<Profiling::CodeProfiler> profilingWorldStep;
+		boost::scoped_ptr<Profiling::CodeProfiler> profilingPreStep;
+		boost::scoped_ptr<Profiling::CodeProfiler> profilingAssemblyStep;
 		boost::scoped_ptr<Profiling::CodeProfiler> profilingUiStep;
+		boost::scoped_ptr<Profiling::CodeProfiler> profilingPreStepInner;
 		boost::scoped_ptr<Profiling::CodeProfiler> profilingBroadphase;
 	public:
 		static bool disableEnvironmentalThrottle;

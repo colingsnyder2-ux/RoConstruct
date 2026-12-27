@@ -2,7 +2,7 @@
 Prints functions that are not exact (diff lines, address) and those that changed from the last gate; with SHOW-REGEX also the diff."""
 import sys, re, json, difflib; sys.path[:0] = [__import__('os').path.dirname(__import__('os').path.abspath(__file__))]
 import fold, trysrc, capstone; from addrmap import load, R
-h = 'client/%s.cpp' % sys.argv[1]; show = sys.argv[3] if len(sys.argv) > 3 else None; o = load(R / 'clients/2008-06/Roblox.exe'); C = fold.comp(); A = json.load(open(R / 'out/one-build/addr.json'))
+h = 'client/%s.cpp' % sys.argv[1]; show = sys.argv[3] if len(sys.argv) > 3 else None; o = load(R / 'clients/2008-06/Roblox.exe'); C = fold.comp(); A = {k: [v] for k, v in json.loads((R / 'out/one-build/addr2.json').read_text()).items()}; A.update(json.loads((R / 'out/one-build/addr.json').read_text()))
 g = {'t': (fold.L / h).read_bytes().decode('latin-1').replace('\r\n', '\n'), 're': re}
 def rep(x, y): assert g['t'].count(x) == 1, (g['t'].count(x), x[:60]); g['t'] = g['t'].replace(x, y)
 def add(x): g['t'] = g['t'].rstrip('\n') + '\n\n' + x + '\n'

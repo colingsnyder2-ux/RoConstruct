@@ -85,7 +85,7 @@ namespace RBX
 	class DataModel;
 
 	class DxUserInput : public UserInputBase,
-						public Listener<RunService, Stepped>,
+						public Listener<RunService, RunTransition>,
 						public Listener<RunService, Heartbeat>
 	{
 	public:
@@ -121,7 +121,7 @@ namespace RBX
 		virtual bool keyDown(SDLKey key) const;                        // 00467cb0
 		virtual void setKeyState(SDLKey key, bool down);               // 00467530
 
-		virtual void onEvent(const RunService*, Stepped);              // 00468e70 (thunk 004690b0 adjusts this by -0x28)
+		virtual void onEvent(const RunService*, RunTransition);        // 00468e70 (thunk 004690b0 adjusts this by -0x28)
 		virtual void onEvent(const RunService*, Heartbeat);            // 004689c0 (thunk 004690c0 adjusts this by -0x2c)
 		virtual ~DxUserInput();                                        // 00468e90 (deleting form 004690d0)
 		DxUserInput(CWnd* window, DataModel* dataModel);                // 004690f0 (ret 8: the DataModel arrives as a raw pointer, shared_from<DataModel> 00618a40)

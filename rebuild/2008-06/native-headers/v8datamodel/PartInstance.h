@@ -58,7 +58,7 @@ namespace RBX
 		mutable Surfaces surfaces;
 		float renderImportance;
 		Primitive primitive; // INFERRED: embedded Primitive at +0x228 (sizeof(PartInstance)==0x404, part-embedded/v8datamodel/PartInstance.h)
-		char _primitive_2008_tail[0x30]; // INFERRED: 2008 Primitive2008.h is 0xfc (+4B align) vs donor v8world/Primitive.h 0xd0; shortcut: pad until v8world/Primitive.h promotes to Primitive2008.h
+		char _primitive_2008_tail[0x2c]; // INFERRED: 2008 Primitive2008.h is 0xfc (0059eccf reads alphaModifier at +0x328) vs donor v8world/Primitive.h 0xd0; shortcut: pad until v8world/Primitive.h promotes to Primitive2008.h
 		World* myWorld;
 		float alphaModifier;
 		ComputeProp<Part, PartInstance> PersistentPart;
