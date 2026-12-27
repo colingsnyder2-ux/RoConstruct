@@ -169,7 +169,7 @@ libraries_xtp_RobloxBuild_Common_CXTSplitPath.cpp.obj
 client_app_v8datamodel_CameraConstants.cpp.obj
 client_app_v8world_ClumpStage.cpp.obj
 client_app_v8datamodel_CreateRenderDevice.cpp.obj
-client_rendering_g3d_glg3dcpp_DepthBlur.cpp.obj
+client_rendering_renderlib_DepthBlur.cpp.obj
 client_network_ErrorUploader.cpp.obj
 client_app_v8datamodel_LuaArgs.cpp.obj
 libraries_xtp_RobloxBuild_PropertyGrid_CXTPPropertyGridItemMethods.cpp.obj
@@ -251,7 +251,6 @@ client_app_v8datamodel_GlobalSettings.cpp.obj
 client_app_v8datamodel_Hopper.cpp.obj
 client_app_v8datamodel_ICharacterSubject.cpp.obj
 client_app_v8datamodel_IEquipable.cpp.obj
-client_app_v8tree_InstanceProperties.cpp.obj
 client_app_v8datamodel_JointInstance.cpp.obj
 client_app_v8datamodel_JointsService.cpp.obj
 client_app_v8datamodel_Message.cpp.obj
@@ -394,7 +393,6 @@ client_rendering_g3d_g3dcpp_RegistryUtil.cpp.obj
 client_rendering_g3d_g3dcpp_Sphere.cpp.obj
 client_rendering_g3d_g3dcpp_Stopwatch.cpp.obj
 client_rendering_g3d_g3dcpp_StringUtils.cpp.obj
-client_rendering_g3d_g3dcpp_SystemAlignedMalloc.cpp.obj
 client_rendering_g3d_g3dcpp_TextOutput.cpp.obj
 client_rbxview_TextureProxyBase.cpp.obj
 client_rendering_g3d_g3dcpp_Vector2.cpp.obj
@@ -419,7 +417,6 @@ client_rendering_g3d_glg3dcpp_UserInput.cpp.obj
 client_rendering_g3d_glg3dcpp_VAR.cpp.obj
 client_rendering_g3d_glg3dcpp_VARArea.cpp.obj
 client_rendering_g3d_glg3dcpp_getOpenGLState.cpp.obj
-client_rendering_g3d_glg3dcpp_RenderDevice.cpp.obj
 client_rendering_rbxogre_RbxAdornState.cpp.obj
 client_rendering_appdraw_RbxEntity.cpp.obj
 client_rendering_appdraw_RbxFont.cpp.obj
@@ -428,7 +425,6 @@ client_rendering_appdraw_RbxSceneNode.cpp.obj
 client_rendering_appdraw_RbxSky.cpp.obj
 client_rendering_renderlib_AggregatingSceneManager.cpp.obj
 client_rendering_renderlib_Clusterer.cpp.obj
-client_rendering_renderlib_RenderSceneVertexList.cpp.obj
 client_rendering_renderlib_Material.cpp.obj
 client_rendering_renderlib_Mesh.cpp.obj
 client_rendering_renderlib_TextureProxy.cpp.obj
@@ -489,4 +485,3 @@ libraries_scintilla_ScintillaCtrl.cpp.obj
 libraries_scintilla_ScintillaDocView.cpp.obj
 libraries_zlib_crc32.cpp.obj
 client_rendering_renderlib_EffectSettings.cpp.obj
-client_rbxview_MeshFactoryWedgeMeshInitCache.cpp.obj
