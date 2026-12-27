@@ -5018,30 +5018,6 @@ bool Ogre_RbxSceneManager::getFlag()
 	return this->m_flag;
 }
 
-struct S_func_005d7500
-{
-	char pad[432];
-	float m_x;
-	float f();
-};
-
-float S_func_005d7500::f()
-{
-	return m_x;
-}
-
-struct S_func_005d7510
-{
-	char pad0[452];
-	int m_x;
-	int* f();
-};
-
-int* S_func_005d7510::f()
-{
-	return &m_x;
-}
-
 namespace Ogre
 {
 void RbxSceneManager::setSkyBox(bool enable,const String& materialName,Real distance,bool drawFirst,const Quaternion& orientation,const String& groupName) {

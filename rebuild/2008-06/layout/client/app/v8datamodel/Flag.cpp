@@ -124,17 +124,6 @@ namespace RBX
 
 // INFERRED: BoundProp<TextureId,1> at 0x97bf20 (vptr +0, owned pointer +0x18), reset to vtable 0x80b730; raw extern slots, no header declares it.
 
-extern void* g_0097bf20;
-extern void* g_0097bf38;
-extern char g_0080b730[];
-
-extern "C" void fn_00800310(void)
-{
-	if (g_0097bf38)
-		::operator delete(g_0097bf38);
-	g_0097bf20 = g_0080b730;
-}
-
 // INFERRED: walks parent chain to first ancestor castable to FoundNode, returns fn_0045de20(it)
 
 template void RBX::Name::callDoDeclare<RBX::sFlag>();

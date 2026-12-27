@@ -27,11 +27,7 @@ boost::mutex& moo2();
 
 namespace RBX
 {
-	namespace RenderBase
-	{
-		// INFERRED: free function 00553f90 (AggregateChunk) used by 007f2bd0.
-		int AggregateChunk(const char* name, int size);
-	}
+	// INFERRED: free function 00553f90 (AggregateChunk) used by 007f2bd0.
 
 // dnr: func_007f2bd0 dropped: the n62 Name object has no such body and RenderBase::AggregateChunk is not linked
 

@@ -151,8 +151,6 @@ typedef bool (*MotorJointLess)(const RBX::MotorJoint*, const RBX::MotorJoint*);
 
 template void std::_Sort<RBX::MotorJoint**, int, MotorJointLess>(
     RBX::MotorJoint**, RBX::MotorJoint**, int, MotorJointLess);
-
-template void G3D::Array<RBX::Edge*>::resize(int, bool);
 template void G3D::Array<RBX::Edge*>::append(RBX::Edge* const&);
 
 #undef _RELEASEASSERT     // INFERRED: 005e5200 fastRemoveShort has no assert code in the 2008 binary

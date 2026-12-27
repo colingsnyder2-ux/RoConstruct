@@ -1132,10 +1132,6 @@ void RBX::ScriptContext::onChangedScriptEnabled(const Reflection::PropertyDescri
 }
 
 // INFERRED: caller (CRobloxTreeCtrl::OnLButtonDblClk) declares the result as shared_ptr<Instance>; Script* converts implicitly.
-boost::shared_ptr<RBX::Instance> sub_004236d0(const boost::shared_ptr<RBX::Instance>& source)
-{
-	return boost::dynamic_pointer_cast<RBX::Script>(source);
-}
 
 namespace RBX
 {

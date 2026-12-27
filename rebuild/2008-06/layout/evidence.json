@@ -11797,7 +11797,7 @@
    "rebuild/2008-06/native-classes/AppUnit468_2008FileVersionInfo.cpp"
   ],
   "build": {
-   "flags": ""
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/humanoid/Humanoid.cpp": {
@@ -18991,13 +18991,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/util/MutexLockLock.cpp": {
-  "source": "work/native-client/layout/roclib-units/00563090.cpp",
-  "build": {
-   "profile": "vendor",
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/BodyGyroComputeBalance.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n274_client_app_unclassified_BodyGyroFix2008.cpp",

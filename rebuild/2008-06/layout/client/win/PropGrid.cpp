@@ -424,12 +424,6 @@ inline void CPropGrid::rebuild(const RBX::Reflection::ClassDescriptor* descripto
 
 // INFERRED: thiscall member (ecx=this) copying one dword from arg pointer; unknown owner class.
 
-extern "C" unsigned __fastcall fn_004023f0(unsigned* self, int unusedEdx, const unsigned* src)
-{
-	*self = *src;
-	return 0;
-}
-
 // 0042b950: boost machinery instantiated for the functor whose typeid the binary names here
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
@@ -460,18 +454,5 @@ extern "C" char g_0092e9b8[];
 // INFERRED: the call site pushes four stack args and the caller cleans up
 // (add esp, 0x10 with no ecx setup), so this is declared __cdecl even though
 // the suggested declaration says __thiscall/__fastcall.
-extern "C" int __cdecl fn_0042b550(const void* source, void* destination, int operation, Flag flag);
 
 // INFERRED: the target is a functor-manager style routine (source, destination, operation).
-extern "C" void __cdecl fn_0042b870(const void* source, void* destination, int operation)
-{
-	if (operation != 3)
-	{
-		Flag flag = {false};
-		fn_0042b550(source, destination, operation, flag);
-	}
-	else
-	{
-		*static_cast<const void**>(destination) = g_0092e9b8;
-	}
-}

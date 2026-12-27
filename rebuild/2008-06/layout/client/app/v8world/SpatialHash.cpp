@@ -438,49 +438,6 @@ namespace RBX
 
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
 
-// INFERRED: checked-iterator vector<8-byte element>::erase(first, last); layout from disassembly.
-struct Elem
-{
-	unsigned a, b;
-};
-
-struct Iter
-{
-	void* cont;
-	Elem* ptr;
-};
-
-struct Vec8
-{
-	void* proxy;
-	unsigned pad[2];
-	Elem* first;
-	Elem* last;
-};
-
-extern "C" Iter* __fastcall fn_0065aee0(
-    Vec8* self, int unusedEdx, Iter* out, void* firstCont, Elem* firstPtr, void* lastCont, Elem* lastPtr)
-{
-	out->cont = 0;
-	if (!self || firstPtr < self->first || firstPtr > self->last)
-		_invalid_parameter_noinfo();
-	out->cont = self->proxy;
-	out->ptr = firstPtr;
-	if (self->first > lastPtr || lastPtr > self->last)
-		_invalid_parameter_noinfo();
-	if (!out->cont || out->cont != self->proxy)
-		_invalid_parameter_noinfo();
-	if (out->ptr != lastPtr)
-	{
-		Elem* end = self->last;
-		Elem* newEnd = out->ptr + (end - lastPtr);
-		for (Elem* p = lastPtr; p != end; ++p)
-			p[out->ptr - lastPtr] = *p;
-		self->last = newEnd;
-	}
-	return out;
-}
-
 namespace RBX
 {
 	int spatialHashAnchoredSize =
@@ -910,11 +867,4 @@ namespace RBX
 
 		CellBounds(const G3D::Vector3& l, const G3D::Vector3& h) : lo(l), hi(h) {}
 	}; // INFERRED: six floats at +0..0x14
-
-	CellBounds sub_006594b0(int shift, const G3D::Vector3& value)
-	{
-		G3D::Vector3 hiScaled = (value + G3D::Vector3(1.0f, 1.0f, 1.0f)) * (float)(SpatialHash::gridSize << shift);
-		G3D::Vector3 loScaled = value * (float)(SpatialHash::gridSize << shift);
-		return CellBounds(loScaled, hiScaled);
-	}
 }

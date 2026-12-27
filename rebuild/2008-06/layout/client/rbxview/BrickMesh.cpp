@@ -3,8 +3,23 @@
 #include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
 #include "ViewNew/BrickMesh.h"
 
+// INFERRED: 0094065c is a second bevel switch set together with useBevels.
+extern "C" bool g_flag_0094065c;
+
 namespace RBX
 {
+	namespace ViewNew
+	{
+		extern bool useBevels;
+
+		// 004d71a0 (INFERRED name)
+		void setUseBevels(bool value)
+		{
+			g_flag_0094065c = value;
+			useBevels = value;
+		}
+	}
+
 	extern bool shadowsEnabled; // 0096de64 (INFERRED name, pbb-surface-profile/RenderLib/ViewBase2008.h)
 	// INFERRED: 00942ec4 is the render-mode int; createMaterial 00551730 builds RenderNew materials when it is 0.
 	extern int renderMode;
@@ -57,7 +72,6 @@ namespace RBX
 	namespace ViewNew
 	{
 		// INFERRED: original global accesses at 009413c0 / 0097275c / 00972758.
-		extern bool useBevels;
 		extern bool buildingBevel;
 
 		const float BrickMesh::normalPerturbation = 0.05f;

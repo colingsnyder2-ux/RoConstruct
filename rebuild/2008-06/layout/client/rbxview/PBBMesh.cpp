@@ -85,6 +85,3 @@ struct Registry
 	int bucketCount;  // +0xc
 	char mutex[0x10]; // +0x10 (lock object)
 };
-
-extern Registry* g_registry; // 0x972724
-extern long g_registryOnce;  // 0x97273c

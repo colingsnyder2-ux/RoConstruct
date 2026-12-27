@@ -46,23 +46,9 @@ namespace RBX
 	template ControllerService* ServiceProvider::create<ControllerService>(const Instance*);
 	template FlagStandService* ServiceProvider::create<FlagStandService>(const Instance*);
 	template PhysicsService* ServiceProvider::create<PhysicsService>(const Instance*);
-}
 
 // INFERRED: function-local static of ServiceProvider::newIndex() result; guard bit 0 at 0x97145c, value at 0x971458.
 
-// INFERRED: hidden return slot in [esp+0x120] is a std::string NRVO result; arg 2 is the CSIDL.
-extern "C" std::string fn_0045af20(int csidl)
-{
-	std::string result;
-	LPITEMIDLIST pidl;
-	char path[MAX_PATH];
-	if (SUCCEEDED(SHGetSpecialFolderLocation(0, csidl, &pidl)) && SHGetPathFromIDListA(pidl, path))
-		result = path;
-	return result;
-}
-
-namespace RBX
-{
 	void ServiceProvider::onDescendentAdded(Instance* instance)
 	{
 		Instance::onDescendentAdded(instance);

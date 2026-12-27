@@ -192,19 +192,3 @@ template class boost::shared_ptr<RBX::Script>;
 CREATOR(RBX::Decal, RBX::FaceInstance, RBX::sDecal)
 CREATOR(RBX::Texture, RBX::Decal, RBX::sTexture)
 CREATOR(RBX::Message, RBX::Instance, RBX::sMessage)
-
-// Still referenced by network/NetworkSettings.cpp.
-static __forceinline void kill_instance(void* self)
-{
-	((RBX::Instance*)self)->RBX::Instance::~Instance();
-}
-
-struct Local_004a9d00
-{
-	void fn_004a9b70();
-};
-
-void Local_004a9d00::fn_004a9b70()
-{
-	kill_instance(this);
-}

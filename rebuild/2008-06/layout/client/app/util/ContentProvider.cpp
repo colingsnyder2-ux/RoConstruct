@@ -687,22 +687,7 @@ namespace RBX
 	{
 		return nativeAssetFolderPath;
 	}
-}
 
-struct __declspec(novtable) Thunk_00561320
-    : std::_Tree<class std::_Tmap_traits<class RBX::ContentId, struct RBX::ContentProvider::CachedContent,
-          struct std::less<class RBX::ContentId>,
-          class std::allocator<
-              struct std::pair<class RBX::ContentId const, struct RBX::ContentProvider::CachedContent> >,
-          0> >
-{
-	~Thunk_00561320();
-};
-
-Thunk_00561320::~Thunk_00561320() {}
-
-namespace RBX
-{
 	bool operator!=(const ContentId& a, const ContentId& b)
 	{
 		return a.toString() != b.toString();

@@ -1990,120 +1990,12 @@ int SignalConnectionBridge::disconnect(lua_State* L)
 	return 0;
 }
 
-// Still referenced by dead callers in other files.
-// INFERRED: layouts guessed from the disassembly; boost::signals internals are reached through fn_ externs.
-extern "C" void __fastcall fn_00591e00(void* list, int unusedEdx);
-extern "C" void __fastcall fn_00595780(void* self, int unusedEdx, void* node);
-extern "C" void __fastcall fn_00595470(void* sc, int unusedEdx, void* conn);
-extern "C" void __fastcall fn_005950f0(void* dst, int unusedEdx, void* src);
-extern "C" void __fastcall fn_00595020(void* trackable, int unusedEdx, void* conn, void* bound);
-extern "C" void* __fastcall fn_00595140(void* list, int unusedEdx, void* a, void* b, void* c);
-extern "C" void __fastcall fn_00595190(void* list, int unusedEdx, int n);
-extern "C" void __fastcall fn_00595500(void* sc, int unusedEdx, void* out);
-extern "C" void __fastcall fn_00595370(void* conn, int unusedEdx);
-
-// INFERRED: unknown global at 0x47d410 (binder vtable)
-extern "C" char g_0047d410[];
-
-struct Slots
-{
-	void** begin; // +0
-	int pad[2];
-	void** cur; // +0xc
-	void** end; // +0x10
-};
-
-struct Owner
-{
-	Slots* slots; // +0
-};
-
-struct Binder
-{
-	Owner* owner; // +0
-	int zero;     // +4
-	void* vtbl;   // +8
-	char flag;    // +0xc
-	int pad;
-	char list[0x1c]; // +0x10
-};
-
-extern "C" void __fastcall fn_00595840(Owner* self, int unusedEdx)
-{
-	Binder* b = (Binder*)::operator new(0x2c);
-	if (b)
-		fn_00591e00(b->list, 0);
-	b->owner = self;
-	b->zero = 0;
-	b->flag = 0;
-	b->vtbl = (void*)g_0047d410;
-	fn_00595780((char*)self->slots + 0x18, 0, b);
-
-	char sc[12];
-	fn_00595470(sc, 0, (char*)self->slots + 0x18);
-
-	// INFERRED: iterate slot vector, re-connecting each trackable into the binder's list
-	void** it = self->slots->cur;
-	while (it != self->slots->end)
-	{
-		char conn[12];
-		char bound[12];
-		fn_005950f0(conn, 0, (char*)self->slots + 0x18);
-		fn_00595020(*it, 0, conn, bound);
-		void* n = fn_00595140(b->list, 0, 0, 0, bound);
-		fn_00595190(b->list, 0, 1);
-		(void)n;
-		++it;
-	}
-
-	char out[12];
-	fn_00595500(sc, 0, out);
-	fn_00595370(out, 0);
-	*((char*)self->slots + 0x24) = 1;
-	((boost::signals::scoped_connection*)sc)->~scoped_connection();
-}
-
 template int Bridge<boost::shared_ptr<Reflection::SignalInstance>, false>::on_newindex(lua_State*);
 template class RBX::Lua::Bridge<boost::signals::connection, 1>;
 template class RBX::Lua::SharedPtrBridge<RBX::Reflection::DescribedBase>;
 template class boost::shared_ptr<boost::mutex>;
 template class boost::shared_ptr<boost::signals::connection>;
 template class std::_Vector_const_iterator<boost::any, std::allocator<boost::any> >;
-
-// INFERRED: the CRT header did not declare this, so declare it as a dllimport (the call goes through an IAT slot).
-extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo(void);
-
-// INFERRED: this is a checked-iterator operator++ (element size 0x28).
-// Layout: [0] = container pointer, [4] = current element pointer.
-struct FnCont_00542930
-{
-	int pad[4];
-	char* endPtr; // +0x10
-};
-
-struct FnIter_00542930
-{
-	void* cont;
-	char* ptr;
-};
-
-// INFERRED: the call-site pushes no stack args, so the declared stack params are dropped.
-extern "C" unsigned char __fastcall fn_00402410(void* self, int unusedEdx);
-extern "C" FnCont_00542930* __fastcall fn_00402400(void* self, int unusedEdx);
-
-extern "C" FnIter_00542930* __fastcall fn_00542930(FnIter_00542930* self, int unusedEdx)
-{
-	if (!fn_00402410(self, 0))
-	{
-		_invalid_parameter_noinfo();
-	}
-	if (!(self->ptr < fn_00402400(self, 0)->endPtr))
-	{
-		_invalid_parameter_noinfo();
-	}
-	self->ptr += 0x28;
-	return self;
-}
 
 template class RBX::Lua::Bridge<boost::signals::connection, true>;
 template bool RBX::Lua::Bridge<boost::signals::connection, true>::getValue<RBX::Reflection::Value>(

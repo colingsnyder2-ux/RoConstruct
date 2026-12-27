@@ -482,47 +482,6 @@ template RBX::Reflection::SignalDesc<RBX::Instance,
     void(boost::shared_ptr<RBX::Instance>, const RBX::Reflection::PropertyDescriptor*)>::SignalDesc(const char*,
     const char*, const char*);
 
-// INFERRED: the caller pushes four stack args and pops 0x10 afterwards, so the callee is plain cdecl.
-
-// INFERRED: fn_005a0a90 is __cdecl (four pushes, caller cleanup add esp, 0x10, no ecx).
-
-// INFERRED: fn_006a0920 is operator new(size_t); fn_0062a360 is holder(const ValueType&), declared as a thiscall member and aliased at link time (no edx dummy load).
-
-#pragma comment(linker, "/alternatename:??0FuncHolder@@QAE@PBX@Z=@fn_0062a360@12")
-
-// INFERRED: stand-in for SignalDesc<RunService, void(float)> constructor (thiscall, 2 args)
-struct DescDummy
-{
-	void ctor(const char* name, const char* argName);
-};
-
-// INFERRED: global object at 0x973ca0
-extern DescDummy g_00973ca0;
-
-extern "C" void fn_007fcac0();
-
-extern "C" void fn_007f2b70()
-{
-	g_00973ca0.ctor("DescendantRemoving", "descendant");
-	atexit((int(__cdecl*)(void))0 == 0 ? (void(__cdecl*)(void))fn_007fcac0 : 0);
-}
-
-// Tail-call thunk: jmp 0x45b2b0
-// INFERRED: callee signature unknown; cdecl, no args touched by this thunk.
-
-// 007bca0b code-page helper (HttpRecovery_007bca0b.cpp) called with (0, 0x900). Names INFERRED from the body.
-int __stdcall Fn007bca0bSetCodePage(int enabled, int codePage);                     // 007bca0b
-unsigned char g_mfcCodePageResult = (unsigned char)Fn007bca0bSetCodePage(0, 0x900); // 0097f6f0
-
-// INFERRED: 00587590 is a 5-byte jump to RBX::FactoryProduct<class RBX::ChangeHistoryService,class RBX::Instance,RBX::sChangeHistoryService>::~FactoryProduct<class RBX::ChangeHistoryService,class RBX::Instance,RBX::sChangeHistoryService>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
-struct __declspec(novtable) Thunk_00587590
-    : RBX::FactoryProduct<class RBX::ChangeHistoryService, class RBX::Instance, RBX::sChangeHistoryService>
-{
-	~Thunk_00587590();
-};
-
-Thunk_00587590::~Thunk_00587590() {}
-
 template std::auto_ptr<RBX::Reflection::TypedPropertyDescriptor<
     std::basic_string<char, struct std::char_traits<char>, class std::allocator<char> > >::GetSet>
 RBX::Reflection::PropDescriptor<class RBX::Instance,
@@ -534,12 +493,6 @@ RBX::Reflection::PropDescriptor<class RBX::Instance,
         int);
 
 // INFERRED: header path. Implicit instantiation through a non-inlined helper (explicit one crashes cl, C1001): shared_count 00456410, then weak_this at Script+0xe4. INFERRED: unconfirmed that it stays out of line.
-
-boost::shared_ptr<RBX::Script> Local_00456f10_make(RBX::Script* s)
-{
-	boost::shared_ptr<RBX::Script> p(s, RBX::Creatable<RBX::Instance>::Deleter());
-	return p;
-}
 
 namespace RBX
 {

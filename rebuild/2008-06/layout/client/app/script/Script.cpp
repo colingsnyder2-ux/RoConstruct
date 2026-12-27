@@ -147,17 +147,7 @@ namespace RBX
 
 // INFERRED: sub_0049a260 (placeholder name for 0049a260)
 
-	boost::shared_ptr<Object> __stdcall sub_0049a260()
-	{
-		return Creatable<Instance>::create<Hole>();
-	}
-
 // INFERRED: sub_005c0e50 (placeholder name for 005c0e50)
-
-	boost::shared_ptr<Object> __stdcall sub_005c0e50()
-	{
-		return Creatable<Instance>::create<Explosion>();
-	}
 
 // INFERRED: no class header was provided. Vtable slots are written through unknown-global vtable symbols at the offsets shown in the disassembly.
 

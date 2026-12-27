@@ -563,58 +563,17 @@ template class boost::shared_ptr<RBX::Reflection::Metadata::Properties>;
 template void RBX::Name::callDoDeclare<RBX::sGlobalSettings>();
 template void RBX::Name::callDoDeclare<RBX::sGlue>();
 
-#pragma float_control(precise, on, push)
-struct Matrix3
+namespace RBX
 {
-	float m[9];
-};
-
-struct Transform
-{
-	Matrix3 rotation;
-	float x, y, z;
-
-	const Transform& get() const;
-};
-
-struct Part
-{
-	Transform convert(const Transform& value);
-};
-
-extern char instanceType;
-extern char partType;
-
-extern "C" void* __cdecl runtimeCast(
-    void* object, long displacement, void* sourceType, void* destinationType, int isReference);
-
-struct Feature
-{
-	char padding[0x104];
-	void* object;
-
-	Transform localTransform();
-};
-
-bool RBX::Feature::getRenderCoord(G3D::CoordinateFrame& out) const
-{
-	Transform& result = reinterpret_cast<Transform&>(out);
-	::Feature* self = (::Feature*)this;
-	::Part* part = static_cast< ::Part*>(runtimeCast(self->object, 0, &instanceType, &partType, 0));
-
-	if (part)
+	bool Feature::getRenderCoord(G3D::CoordinateFrame& out) const
 	{
-		Transform local = self->localTransform();
-		const Transform& value = part->convert(local).get();
-
-		result.rotation = value.rotation;
-		result.x = value.x;
-		result.y = value.y;
-		result.z = value.z;
-		return true;
+		const PartInstance* part = dynamic_cast<const PartInstance*>(parent);
+		if (part)
+		{
+			G3D::CoordinateFrame local = computeLocalCoordinateFrame();
+			out = part->getCoordinateFrame() * local;
+			return true;
+		}
+		return false;
 	}
-
-	return false;
 }
-
-#pragma float_control(pop)

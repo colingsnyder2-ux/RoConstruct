@@ -2,6 +2,7 @@
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/Humanoid2008.h"
+#include "Network/Players.h"
 #include "v8datamodel/GeometryService.h" // getPartsTouchingExtents 0062db60 (00644a30)
 #include "AppDraw/Draw.h"                // Draw::selectionBox(const Part&, Adorn*, const Color4&) 00676e00
 #include "AppDraw/DrawAdorn.h"           // DrawAdorn::cylinder 006773f0 (findClimbable 00644c80)
@@ -226,20 +227,7 @@ namespace RBX
 		{
 			return new Running(humanoid);
 		}
-	}
-}
 
-struct __declspec(novtable) Thunk_0066ea90 : RBX::HUMAN::HumanoidState
-{
-	~Thunk_0066ea90();
-};
-
-Thunk_0066ea90::~Thunk_0066ea90() {}
-
-namespace RBX
-{
-	namespace HUMAN
-	{
 		bool HumanoidState::tipped() const
 		{
 			if (getRatio() < 0.85f)
@@ -497,6 +485,25 @@ namespace RBX
 				return true;
 			}
 			return false;
+		}
+
+		void HumanoidState::render3dAdorn(Adorn* adorn)
+		{
+			if (flag10 && Network::Players::backendProcessing(humanoid, true))
+			{
+				findClimbable(adorn);
+				if (floorPart)
+				{
+					Draw::selectionBox(floorPart->getPart(), adorn, G3D::Color4(G3D::Color3::white(), 1.0f));
+					DrawAdorn::cylinder(adorn, G3D::CoordinateFrame(floorTouchInWorld), 1, 0.2f, 1.0f, G3D::Color3::white());
+				}
+
+				if (humanoid->getHead())
+				{
+					adorn->drawFont2D(getName().toString(), G3D::Vector2(100.0f, 100.0f), 48.0f, G3D::Color4(G3D::Color3::white(), 1.0f),
+					    G3D::Color4(G3D::Color3::black(), 1.0f), Adorn::XALIGN_LEFT, Adorn::YALIGN_BOTTOM, Adorn::PROPORTIONAL_SPACING);
+				}
+			}
 		}
 	}
 }

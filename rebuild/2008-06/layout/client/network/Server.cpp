@@ -6,14 +6,6 @@
 #include "v8datamodel/Message.h"
 #include "Network/ClientProxy2008.h"
 
-struct __declspec(novtable) Thunk_004a1d70
-    : RBX::FactoryProduct<class RBX::Network::Server, class RBX::Network::Peer, RBX::Network::sServer>
-{
-	~Thunk_004a1d70();
-};
-
-Thunk_004a1d70::~Thunk_004a1d70() {}
-
 namespace RBX
 {
 	namespace Network

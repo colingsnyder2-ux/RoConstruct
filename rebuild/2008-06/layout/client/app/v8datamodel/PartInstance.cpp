@@ -776,10 +776,6 @@ typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
     F;
 
 // INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
-void c2770_V8datamodelMiscS_1(F g)
-{
-	boost::function0<RBX::worker_thread::work_result, std::allocator<boost::function_base> > f(g);
-}
 
 // 005c4b20
 typedef boost::_bi::bind_t<RBX::worker_thread::work_result,

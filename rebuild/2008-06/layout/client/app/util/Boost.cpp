@@ -128,12 +128,6 @@ struct fn_00596400_Node
 	int value;
 };
 
-extern "C" void fn_00596400(fn_00596400_Node** arg)
-{
-	fn_00596400_Node* n = *arg;
-	n->callback(n->payload, n->name, n->value);
-}
-
 template class boost::function1<void, std::basic_string<char, std::char_traits<char>, std::allocator<char> >*,
     std::allocator<boost::function_base> >;
 template struct boost::detail::function::void_function_obj_invoker0<PrintExceptionBind, void>;
@@ -164,36 +158,6 @@ boost::mutex& __cdecl moo2()
 }
 
 #pragma float_control(precise, on, push)
-// INFERRED: globals at 0x97db4c (result) / 0x97db50 (initialized flag); GUIDs at 0x81e448 / 0x81e458.
-extern void* g_cachedResult;
-extern bool g_cachedInit;
-extern const CLSID g_clsid;
-extern const IID g_iid;
-
-extern "C" void* fn_00678510()
-{
-	if (!g_cachedInit)
-	{
-		IDirectDraw7* obj = 0;
-		DWORD free = 0;
-		CoInitialize(0);
-		if (CoCreateInstance(g_clsid, 0, CLSCTX_INPROC_SERVER, g_iid, (void**)&obj) >= 0)
-		{
-			obj->Initialize(0);
-			DDSCAPS2 caps;
-			caps.dwCaps = DDSCAPS_VIDEOMEMORY | DDSCAPS_LOCALVIDMEM;
-			if (FAILED(obj->GetAvailableVidMem(&caps, (DWORD*)&g_cachedResult, &free)))
-			{
-				g_cachedResult = 0;
-				free = 0;
-			}
-			obj->Release();
-		}
-		CoUninitialize();
-		g_cachedInit = true;
-	}
-	return g_cachedResult;
-}
 
 #pragma float_control(pop)
 
@@ -235,124 +199,6 @@ template<class T> boost::shared_ptr<T> mk_(T* s) { return boost::shared_ptr<T>(s
 MK(RBX::ScriptContext, 1)
 MK(RBX::Stats::TypedStatsItem<bool>, 2)
 MK(RBX::FilteredSelection<RBX::Instance>, 3)
-
-// Still referenced (??1Shared) by v8datamodel/JointsService.cpp.
-extern "C" long __cdecl _InterlockedExchangeAdd(volatile long*, long);
-#pragma intrinsic(_InterlockedExchangeAdd)
-extern "C" long __cdecl _InterlockedDecrement(volatile long*);
-#pragma intrinsic(_InterlockedDecrement)
-
-struct Control
-{
-	virtual ~Control();
-	virtual void dispose() = 0;
-	virtual void destroy() = 0;
-	volatile long strong;
-	volatile long weak;
-	void release();
-};
-
-struct Object
-{
-	void set(void*);
-};
-
-struct Shared
-{
-	Object* pointer;
-	Control* control;
-
-	~Shared()
-	{
-		if (control)
-			control->release();
-	}
-
-	Object* get() const { return pointer; }
-};
-
-inline void Control::release()
-{
-	if (_InterlockedDecrement(&strong) == 0)
-	{
-		dispose();
-		if (_InterlockedDecrement(&weak) == 0)
-			destroy();
-	}
-}
-
-struct Lock
-{
-	void acquire();
-	void release();
-};
-
-struct Guard
-{
-	Lock* lock;
-	bool acquired;
-
-	Guard(Lock* p) : lock(p)
-	{
-		lock->acquire();
-		acquired = true;
-	}
-
-	~Guard()
-	{
-		if (acquired)
-			lock->release();
-	}
-};
-
-Shared __cdecl create();
-Shared __cdecl factory();
-
-void* __cdecl f()
-{
-	Guard guard(reinterpret_cast<Lock*>(0x00974aa0));
-	if (*reinterpret_cast<void**>(0x0096dd10) == 0)
-	{
-		Shared object = create();
-		object.pointer->set(factory().get());
-	}
-	return *reinterpret_cast<void**>(0x0096dd10);
-}
-
-#pragma float_control(precise, on, push)
-// util/http.cpp; it is MFC library code. Names/layout INFERRED from the body.
-
-struct Fn007bca0bModuleState
-{
-	char pad0[0x14];
-	unsigned char mbEnabled;
-	char pad1[0x44 - 0x15];
-	int codePage;
-};
-
-Fn007bca0bModuleState* __stdcall Fn007bca0bGetModuleState(); // 006a0926 AfxGetModuleState (static thunk, direct call)
-
-int __stdcall Fn007bca0bSetCodePage(int enabled, int codePage)
-{
-	Fn007bca0bModuleState* state = Fn007bca0bGetModuleState();
-	state->mbEnabled = enabled;
-	state->codePage = codePage;
-	if (!enabled)
-		_setmbcp(_MB_CP_ANSI);
-	return 1;
-}
-#pragma float_control(pop)
-
-struct String;
-typedef void(__thiscall* DestroyStringFunction)(String*);
-
-// __fastcall(ecx=this, edx unused) has the same register/stack contract as a one-argument __thiscall with no stack args
-static void __fastcall destroyStringImpl(String* s, int)
-{
-	reinterpret_cast<std::string*>(s)->~basic_string();
-}
-
-DestroyStringFunction destroyString = (DestroyStringFunction)destroyStringImpl;
 
 #include <boost/thread/detail/config.hpp>
 

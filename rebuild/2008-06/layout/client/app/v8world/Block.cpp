@@ -361,14 +361,6 @@ struct PropObj
 };
 
 extern PropObj g_prop_SkyRt; // 0x97d784 (Sky::prop_SkyRt)
-extern void* g_vtbl_0080b730[];
-
-extern "C" void fn_008010c0()
-{
-	if (g_prop_SkyRt.owned)
-		operator delete(g_prop_SkyRt.owned);
-	g_prop_SkyRt.vtbl = g_vtbl_0080b730;
-}
 
 template class std::_Container_base_aux_alloc_real<
     std::allocator<std::pair<G3D::Vector3 const, RBX::BlockTemplate*> > >;

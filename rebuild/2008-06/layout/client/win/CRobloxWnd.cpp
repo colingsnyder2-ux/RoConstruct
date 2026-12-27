@@ -24,6 +24,7 @@
 #include <OgreAnimation.h>
 #include <OgreSceneManager.h>
 #include <shlobj.h>
+#include <GLG3D/Win32Window.h>
 #include <string>
 
 BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
@@ -653,71 +654,44 @@ CRobloxWnd::~CRobloxWnd()
 	setDataModel(0);
 }
 
-// INFERRED: AFX_MODULE_STATE is private to MFC sources, so it is forward-declared
-// here and accessed by raw offsets to match the disassembly.
-class AFX_MODULE_STATE;
-AFX_MODULE_STATE* __stdcall AfxGetModuleState();
-
-// INFERRED: layout from the disassembly:
-// state+4    = m_pCurrentWinApp
-// app+0x20   = m_pMainWnd (CWinThread)
-// wnd+0x20   = m_hWnd (CWnd)
-// wnd+0xf8   = a byte flag in the derived main window class
-extern "C" void fn_0045b0d0()
+// Asks the main window to close down after a graphics failure.
+// INFERRED: name; the flag byte at +0xf8 belongs to the derived main window class.
+void closeAfterGraphicsFailure()
 {
-	char* state = reinterpret_cast<char*>(AfxGetModuleState());
-	char* app = *reinterpret_cast<char**>(state + 4);
-	char* wnd = *reinterpret_cast<char**>(app + 0x20);
-
-	if (*reinterpret_cast<unsigned char*>(wnd + 0xf8) != 0)
-	{
-		HWND hWnd = *reinterpret_cast<HWND*>(wnd + 0x20);
-		PostMessageA(hWnd, WM_COMMAND, 0x80f4, 0);
-	}
+	CWnd* wnd = AfxGetApp()->m_pMainWnd;
+	if (reinterpret_cast<unsigned char*>(wnd)[0xf8] != 0)
+		::PostMessageA(wnd->m_hWnd, WM_COMMAND, 0x80f4, 0);
 }
 
-// 0045d280 CRobloxWnd::initG3DRenderer (INFERRED name); member form of the fn_0045d280 draft. INFERRED: callee signatures follow the disassembly. Header types for G3D, RBX and CRenderSettings are not available here, so opaque pointers are used.
-struct SettingsBlob
-{
-	int f[0x17];
-};
-
-extern "C" void* fn_00482b30(SettingsBlob* s, HWND h);
+// INFERRED: 0045ba90 is CRobloxWnd::createRenderDevice; defined in CreateRenderDevice.cpp, not declared in the header.
 extern "C" int __fastcall fn_0045ba90(void* self, int unusedEdx, int a1);
-extern "C" void* fn_00569620(void* out);
-extern "C" void fn_005693a0(void* so, int type, const char* fmt, ...);
-extern "C" void* fn_005690f0(void* out);
-extern "C" void __fastcall fn_00600660(void* sp, int unusedEdx);
 
+// 0045d280 (INFERRED name)
 void CRobloxWnd::initG3DRenderer(int width, int height)
 {
-	SettingsBlob settings;
-	::new (&settings) G3D::GWindow::Settings;
-	settings.f[0] = width;
-	settings.f[1] = height;
-	settings.f[5] = 8;
-	settings.f[6] = f88 ? 8 : 0;
-	settings.f[7] = 0x18;
-	settings.f[8] = 8;
-	settings.f[9] = (int)CRenderSettings::aaSamples;
+	G3D::GWindow::Settings settings;
+	settings.width = width;
+	settings.height = height;
+	settings.rgbBits = 8;
+	settings.alphaBits = f88 ? 8 : 0;
+	settings.depthBits = 24;
+	settings.stencilBits = 8;
+	settings.fsaaSamples = CRenderSettings::aaSamples;
 
 	CClientDC dc(this);
 	RECT rc;
 	::GetClientRect(m_hWnd, &rc);
 	try
 	{
-		void* win = fn_00482b30(&settings, (HWND)dc.m_hDC);
-		fn_0045ba90(this, 0, (int)win);
+		G3D::Win32Window* window = G3D::Win32Window::create(settings, dc.m_hDC);
+		fn_0045ba90(this, 0, (int)window);
 	}
 	catch (std::exception& e)
 	{
 		if (retries_60 == 0 && CRenderSettings::singleton().getLatchedGraphicsMode() == CRenderSettings::AutoGraphicsMode)
 		{
 			++retries_60;
-			char sp[8];
-			void* so = *(void**)fn_00569620(sp);
-			fn_005693a0(so, 2, "OpenGL-G3D failed: \"%s\". Trying RbxGfx.", e.what());
-			fn_00600660(sp, 0);
+			RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "OpenGL-G3D failed: \"%s\". Trying RbxGfx.", e.what());
 			mode_5c = 3;
 			try
 			{
@@ -728,24 +702,21 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
 				if (CRenderSettings::singleton().getLatchedGraphicsMode() == CRenderSettings::AutoGraphicsMode)
 				{
 					CRenderSettings::singleton().setGraphicsMode((CRenderSettings::GraphicsMode)3);
-					char gs[8];
-					void* g = *(void**)fn_005690f0(gs);
-					((RBX::GlobalSettings*)g)->saveState();
-					fn_00600660(gs, 0);
+					RBX::GlobalSettings::singleton()->saveState();
 					AfxMessageBox(
 					    "There has been an error in graphics initialization. ROBLOX has made changes to your settings.",
 					    MB_ICONEXCLAMATION, 0);
 					AfxPostQuitMessage(0);
-					fn_0045b0d0();
+					closeAfterGraphicsFailure();
 					throw;
 				}
-				fn_0045b0d0();
+				closeAfterGraphicsFailure();
 				throw std::runtime_error(std::string("Graphics failed to initialize"));
 			}
 		}
 		else
 		{
-			fn_0045b0d0();
+			closeAfterGraphicsFailure();
 			throw std::runtime_error(std::string("Graphics failed to initialize"));
 		}
 	}
@@ -834,7 +805,13 @@ void CRobloxWnd::RenderStatsItem::update()
 
 extern int nativeShadowMode; // 00962f68
 
-extern "C" void fn_004d71a0(bool value);
+namespace RBX
+{
+	namespace ViewNew
+	{
+		void setUseBevels(bool value); // 004d71a0, BrickMesh.cpp
+	}
+}
 
 // 0045cbf0
 void CRobloxWnd::initRbxGfxRenderer(int width, int height)
@@ -930,7 +907,7 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 			createRenderer(width, height);
 			return;
 		}
-		fn_0045b0d0();
+		closeAfterGraphicsFailure();
 		throw std::runtime_error("Graphics failed to initialize");
 	}
 
@@ -949,7 +926,7 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 		bevels = false;
 		break;
 	}
-	fn_004d71a0(bevels);
+	RBX::ViewNew::setUseBevels(bevels);
 
 	Ogre::Animation::setDefaultInterpolationMode(Ogre::Animation::IM_LINEAR);
 	Ogre::Animation::setDefaultRotationInterpolationMode(Ogre::Animation::RIM_LINEAR);

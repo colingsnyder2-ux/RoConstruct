@@ -87,11 +87,6 @@ void RBX::ChangeHistoryService::setWaypoint(std::string name)
 	commit(name.c_str());
 }
 
-extern "C" void str_match(RBX::ModelInstance* model)
-{
-	RBX::Accoutrement::dropAllOthers(model, 0);
-}
-
 typedef std::pair<const RBX::Reflection::PropertyDescriptor*, RBX::Reflection::Value> HistoryPropertyArg;
 
 template<>

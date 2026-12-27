@@ -351,10 +351,6 @@ void RBX::Rocket::abort()
 }
 
 // INFERRED: G3D Vector3::isZero() -> fuzzyEq(squaredMagnitude(), 0.0f)
-namespace G3D
-{
-	double eps(double a, double b);
-}
 
 // INFERRED: the vendor version is `RBXASSERT(world==NULL); RBXASSERT(part==NULL);`. Under /DNDEBUG both asserts
 // INFERRED: the 2008 Body is selected the same way as in the sibling BodyMovers.cpp. That file also adds

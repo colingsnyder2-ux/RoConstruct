@@ -39,8 +39,6 @@ namespace Ogre
 		virtual void setSphere(unsigned long, const Sphere&);
 		virtual const Sphere& getSphere(unsigned long) const;
 	};
-
-	SharedPtr<RbxFont> loadRbxFont(const std::string&);
 }
 
 namespace RBX
@@ -50,8 +48,6 @@ namespace RBX
 	public:
 		Ogre::SceneManager* sceneManager() { return *(Ogre::SceneManager**)((char*)this + 4); }
 	};
-
-	std::string nativeResolveFile(const char*);
 
 	class AdornRbxGfx : public Adorn
 	{

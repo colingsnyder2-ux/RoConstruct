@@ -165,12 +165,6 @@ namespace RBX
 
 struct Guid;
 
-bool lookup(const Guid& key, unsigned int* result)
-{
-	return RBX::GuidItem<RBX::Instance>::lookupByGuid(
-	    reinterpret_cast<const RBX::Guid::Data&>(key), *reinterpret_cast<RBX::Instance**>(result));
-}
-
 extern const char pageFormat[];
 
 namespace RBX

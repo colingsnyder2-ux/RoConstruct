@@ -86,7 +86,7 @@ void CScriptEditor::OnActivate(UINT nState, CWnd* pWndOther, BOOL bMinimized)
 		ctrl.CallTipCancel();
 }
 
-void CScriptEditor::OnDwellEnd(SCNotification*)
+void CScriptEditor::OnDwellEnd(Scintilla::SCNotification*)
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
 	if (ctrl.CallTipActive())
@@ -382,14 +382,14 @@ void CScriptEditor::OnInitialUpdate()
 	ctrl.SetMarginWidthN(0, 32);
 }
 
-void CScriptEditor::OnCharAdded(SCNotification*)
+void CScriptEditor::OnCharAdded(Scintilla::SCNotification*)
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
 	long start = ctrl.GetSelectionStart();
 	long end = ctrl.GetSelectionEnd();
 	if (start == end && start > 12)
 	{
-		TextRange range;
+		Scintilla::TextRange range;
 		range.chrg.cpMin = start - 13;
 		range.chrg.cpMax = end - 1;
 		char text[14];
@@ -400,13 +400,13 @@ void CScriptEditor::OnCharAdded(SCNotification*)
 	}
 }
 
-void CScriptEditor::OnDwellStart(SCNotification* pSCNotification)
+void CScriptEditor::OnDwellStart(Scintilla::SCNotification* pSCNotification)
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
 	CWnd* focus = GetFocus();
 	if (focus && focus->GetSafeHwnd() == ctrl.GetSafeHwnd())
 	{
-		TextRange range;
+		Scintilla::TextRange range;
 		range.chrg.cpMin = std::max(0, pSCNotification->position - 7);
 		range.chrg.cpMax = std::min(pSCNotification->position + 7, ctrl.GetLength());
 		char text[15];

@@ -146,11 +146,6 @@ namespace RBX
 extern const RBX::Name* g_0097d948;
 const RBX::Name* g_0097d948;
 
-extern "C" void fn_007f8f70()
-{
-	g_0097d948 = &RBX::Name::declare("utterance", -1);
-}
-
 namespace RBX
 {
 	ScriptMouseCommand::~ScriptMouseCommand()

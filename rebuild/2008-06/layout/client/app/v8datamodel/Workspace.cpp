@@ -391,18 +391,6 @@ void __cdecl reportWorkspaceStatus(unsigned short status, const char* message)
 	}
 }
 
-struct S_func_005a05c0
-{
-	char pad0[1020];
-	int m_x;
-	int f();
-};
-
-int S_func_005a05c0::f()
-{
-	return m_x;
-}
-
 HRESULT validateWorkspaceSiteUrl(const wchar_t* url)
 {
 	return RBX::Http::trustCheck(CString(url)) ? S_OK : E_FAIL;

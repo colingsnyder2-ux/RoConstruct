@@ -208,8 +208,3 @@ struct Instance
 {
 	Detector* getDetector();
 };
-
-Detector* Instance::getDetector()
-{
-	return 0;
-}

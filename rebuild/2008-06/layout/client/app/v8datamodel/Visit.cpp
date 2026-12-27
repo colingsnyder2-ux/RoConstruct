@@ -48,24 +48,6 @@ static RBX::Reflection::BoundFuncDesc<RBX::Visit, std::string(void), 0> getUploa
 static RBX::Reflection::BoundFuncDesc<RBX::Visit, void(std::string, int), 2> desc_setPing(
     &RBX::Visit::setPing, "SetPing", "pingUrl", "interval", (RBX::Reflection::FunctionDescriptor::Security)4);
 
-// 007f5c40 (5 bytes) is `jmp 005c8b00`. INFERRED: forwarder and target names are placeholders (label ??1BallBallContact is wrong: 005c8b00 is an 86-byte static singleton getter, 0x9796d4).
-void* sub_005c8b00();
-
-void* sub_007f5c40()
-{
-	return sub_005c8b00();
-}
-
-// 005c4710: forwarding thunk generated from its proven jump target
-
-// INFERRED: 005c4710 is a 5-byte jump to RBX::FactoryProduct<class RBX::Visit,class RBX::Instance,RBX::sVisit>::~FactoryProduct<class RBX::Visit,class RBX::Instance,RBX::sVisit>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
-struct __declspec(novtable) Thunk_005c4710 : RBX::FactoryProduct<class RBX::Visit, class RBX::Instance, RBX::sVisit>
-{
-	~Thunk_005c4710();
-};
-
-Thunk_005c4710::~Thunk_005c4710() {}
-
 namespace RBX
 {
 	namespace

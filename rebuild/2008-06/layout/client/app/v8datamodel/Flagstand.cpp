@@ -46,10 +46,6 @@ struct NativeFlagFamilyLayout
 	static size_t connectionSize() { return sizeof(boost::signals::scoped_connection); }
 };
 
-size_t nativeFlagStandTeamColorAfterConnection() { return NativeFlagFamilyLayout::teamColorAfterConnection(); }
-size_t nativeFlagStandConnectionSize() { return NativeFlagFamilyLayout::connectionSize(); }
-size_t nativeFlagStandBrickColorSize() { return sizeof(RBX::BrickColor); }
-
 namespace RBX {
 FlagStandService::~FlagStandService() {}
 

@@ -356,26 +356,6 @@ CBrowserView* showBrowserPopup(RECT rect, CWnd* parent, CString url, IDispatch* 
 	return view;
 }
 
-// INFERRED: this looks like an IID comparison against a global GUID, where the first stack arg is the this-like pointer and the second is the GUID pointer.
-extern "C" int g_008164c8;
-extern "C" int g_008164cc;
-extern "C" int g_008164d0;
-extern "C" int g_008164d4;
-
-extern "C" int __stdcall fn_00407d40(void* self, const int* other)
-{
-	int result;
-	if (other[0] == g_008164c8 && other[1] == g_008164cc && other[2] == g_008164d0 && other[3] == g_008164d4)
-	{
-		result = 1;
-	}
-	else
-	{
-		result = 0;
-	}
-	return result == 0;
-}
-
 extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 extern const CLSID browserAppClass = {0xeec6b245, 0x01be, 0x4a51, {0x92, 0xba, 0x2a, 0xfd, 0xaf, 0x97, 0x58, 0x1b}};
 extern const IID browserAppInterface = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x64, 0xb0, 0x82, 0x6a, 0x00, 0x2e}};

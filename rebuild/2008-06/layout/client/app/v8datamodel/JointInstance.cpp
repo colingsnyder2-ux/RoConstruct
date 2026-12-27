@@ -168,36 +168,7 @@ namespace RBX
 		setPart(1, value);
 		raisePropertyChanged(prop_Part1);
 	}
-}
 
-struct AggregateChunkTail
-{
-	char padding0[0x24];
-	void* allocation;
-	char padding1[8];
-	void* begin;
-	void* end;
-	void* capacity;
-
-	void finish();
-	void sub_004b15e0();
-};
-
-void AggregateChunkTail::sub_004b15e0()
-{
-	if (begin)
-		::operator delete(begin);
-
-	begin = 0;
-	end = 0;
-	capacity = 0;
-
-	::operator delete(allocation);
-	finish();
-}
-
-namespace RBX
-{
 	template RBX::FactoryProduct<class RBX::Motor, class RBX::JointInstance, RBX::sMotor>::FactoryProduct(Joint*);
 	template RBX::FactoryProduct<class RBX::Snap, class RBX::JointInstance, RBX::sSnap>::FactoryProduct(Joint*);
 	template RBX::FactoryProduct<class RBX::Weld, class RBX::JointInstance, RBX::sWeld>::FactoryProduct(Joint*);

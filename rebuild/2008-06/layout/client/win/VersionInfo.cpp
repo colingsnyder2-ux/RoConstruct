@@ -3,10 +3,6 @@
 #include "VersionInfo.h"
 
 // Create reuses roc_espclaude_43f0d040995d240c.cpp (0046a220).
-CFileVersionInfo::CFileVersionInfo() : m_wLang(0), m_lpVersionData(NULL)
-{
-	Reset();
-}
 
 void CFileVersionInfo::Reset()
 {

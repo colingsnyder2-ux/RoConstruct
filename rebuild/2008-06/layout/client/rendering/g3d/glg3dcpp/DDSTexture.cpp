@@ -65,7 +65,6 @@ namespace G3D
 #define FOURCC_DXT5  (MAKEFOURCC('D','X','T','5'))
 
 // DDPIXELFORMAT flags
-const uint32 DDPF_ALPHAPIXELS   = 0x00000001l;
 const uint32 DDPF_FOURCC        = 0x00000004l;
 const uint32 DDPF_RGB           = 0x00000040l;
 
@@ -208,11 +207,6 @@ typedef struct _DDSURFACEDESC2
 } DDSURFACEDESC2;
 
 /*
- * ddsCaps field is valid.
- */
-const uint32  DDSD_CAPS               = 0x00000001l;     // default
-
-/*
  * dwHeight field is valid.
  */
 const uint32  DDSD_HEIGHT             = 0x00000002l;
@@ -223,92 +217,14 @@ const uint32  DDSD_HEIGHT             = 0x00000002l;
 const uint32  DDSD_WIDTH              = 0x00000004l;
 
 /*
- * lPitch is valid.
- */
-const uint32  DDSD_PITCH              = 0x00000008l;
-
-/*
- * dwBackBufferCount is valid.
- */
-const uint32  DDSD_BACKBUFFERCOUNT    = 0x00000020l;
-
-/*
- * dwZBufferBitDepth is valid.  (shouldnt be used in DDSURFACEDESC2)
- */
-const uint32  DDSD_ZBUFFERBITDEPTH    = 0x00000040l;
-
-/*
- * dwAlphaBitDepth is valid.
- */
-const uint32  DDSD_ALPHABITDEPTH      = 0x00000080l;
-
-/*
- * lpSurface is valid.
- */
-const uint32  DDSD_LPSURFACE          = 0x00000800l;
-
-/*
  * ddpfPixelFormat is valid.
  */
 const uint32  DDSD_PIXELFORMAT        = 0x00001000l;
 
 /*
- * ddckCKDestOverlay is valid.
- */
-const uint32  DDSD_CKDESTOVERLAY      = 0x00002000l;
-
-/*
- * ddckCKDestBlt is valid.
- */
-const uint32  DDSD_CKDESTBLT          = 0x00004000l;
-
-/*
- * ddckCKSrcOverlay is valid.
- */
-const uint32  DDSD_CKSRCOVERLAY       = 0x00008000l;
-
-/*
- * ddckCKSrcBlt is valid.
- */
-const uint32  DDSD_CKSRCBLT           = 0x00010000l;
-
-/*
  * dwMipMapCount is valid.
  */
 const uint32  DDSD_MIPMAPCOUNT        = 0x00020000l;
-
- /*
-  * dwRefreshRate is valid
-  */
-const uint32  DDSD_REFRESHRATE        = 0x00040000l;
-
-/*
- * dwLinearSize is valid
- */
-const uint32  DDSD_LINEARSIZE         = 0x00080000l;
-
-/*
- * dwTextureStage is valid
- */
-const uint32  DDSD_TEXTURESTAGE       = 0x00100000l;
-/*
- * dwFVF is valid
- */
-const uint32  DDSD_FVF                = 0x00200000l;
-/*
- * dwSrcVBHandle is valid
- */
-const uint32  DDSD_SRCVBHANDLE        = 0x00400000l;
-
-/*
- * dwDepth is valid
- */
-const uint32  DDSD_DEPTH              = 0x00800000l;
-
-/*
- * All input fields are valid.
- */
-const uint32  DDSD_ALL                 = 0x00fff9eel;
 
 Texture::DDSTexture::DDSTexture(const std::string& filename) :
     bytes(NULL),
