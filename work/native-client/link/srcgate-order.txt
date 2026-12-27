@@ -169,7 +169,6 @@ libraries_xtp_RobloxBuild_PropertyGrid_XTPPropertyGridInplaceEdit.cpp.obj
 client_app_util_Boost.cpp.obj
 libraries_boost_libs_thread_src_mutex.cpp.obj
 client_win_CApp.cpp.obj
-client_win_CRobloxWnd.cpp.obj
 client_app_util_Debug.cpp.obj
 client_app_util_Face.cpp.obj
 client_app_util_Guid.cpp.obj
@@ -190,7 +189,7 @@ client_app_v8datamodel_BodyMovers.cpp.obj
 libraries_boost_libs_regex_src_cregex.cpp.obj
 libraries_boost_libs_thread_src_recursive_mutex.cpp.obj
 libraries_boost_libs_thread_src_tss_hooks.cpp.obj
-client_win_CRobloxWndDoRender.cpp.obj
+client_win_CRobloxWnd.cpp.obj
 client_win_CSelectionCaption.cpp.obj
 client_app_v8datamodel_Camera.cpp.obj
 client_app_v8datamodel_ChangeHistoryService.cpp.obj
