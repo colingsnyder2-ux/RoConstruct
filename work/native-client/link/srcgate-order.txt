@@ -5,7 +5,6 @@ client_app_humanoid_Freefall.cpp.obj
 client_win_CLuaHtmlView.cpp.obj
 client_network_Replicator.cpp.obj
 client_app_humanoid_Balancing.cpp.obj
-client_app_v8datamodel_BodyGyroComputeBalance.cpp.obj
 client_network_BrickMapInsert.cpp.obj
 client_rbxview_AtomicInt32Decrement.cpp.obj
 client_app_v8world_JointStageOnPrimitiveAdded.cpp.obj
@@ -199,7 +198,6 @@ client_app_v8datamodel_DebrisService.cpp.obj
 client_app_v8datamodel_DebugSettings.cpp.obj
 client_app_v8datamodel_DocumentInitialize.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
-client_app_v8datamodel_FactoryProductCreatorsNames.cpp.obj
 client_app_v8datamodel_Feature.cpp.obj
 client_app_v8datamodel_FilteredSelection.cpp.obj
 client_app_v8datamodel_Filters.cpp.obj
@@ -229,7 +227,6 @@ client_app_v8datamodel_Surface.cpp.obj
 client_app_v8datamodel_Team.cpp.obj
 client_app_v8datamodel_Teams.cpp.obj
 client_app_v8datamodel_TimerService.cpp.obj
-client_app_util_FactoryProducts.cpp.obj
 client_app_v8datamodel_Tool.cpp.obj
 client_app_v8datamodel_ToolsPart.cpp.obj
 client_app_v8datamodel_UserController.cpp.obj
