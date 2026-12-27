@@ -96,6 +96,9 @@ namespace RBX
 	public:
 		virtual ~Joint();                                  // 00645490 (slot 0 ??_G 00645680)
 
+		IJointOwner* getJointOwner() const;                // 006cb020
+		void setJointOwner(IJointOwner* value);            // 006454a0
+
 	public:
 		virtual void setPrimitive(int i, Primitive* p);    // slot 4 (006456e0)
 		virtual JointType getJointType() const             // slot 5

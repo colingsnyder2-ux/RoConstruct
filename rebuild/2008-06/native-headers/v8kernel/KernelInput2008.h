@@ -1,4 +1,5 @@
 #pragma once
+#include "v8kernel/Constants.h"
 // 2008-06 native RBX::KernelInput (inactive). Declared under a non-colliding name: the original path
 // v8kernel/KernelInput.h is the donor header (reached through the donor v8kernel/Connector.h by every kernel / joint
 // unit); a unit must not include both this header and the donor v8kernel/KernelInput.h (or v8kernel/Connector.h).
@@ -21,6 +22,11 @@ namespace RBX
 		float increment;     // +0x8
 		bool latchToZero;    // +0xc
 
+		static float calculateIncrement(float value, float currentGoal, int steps)
+		{
+			return (value - currentGoal) / steps;
+		}
+
 	public:
 		KernelInput() : lastGoal(0), currentGoal(0), increment(0), latchToZero(false) {}
 
@@ -35,6 +41,29 @@ namespace RBX
 			float answer = currentGoal;
 			currentGoal = increment + currentGoal;
 			return answer;
+		}
+
+		// RotateVJoint::stepWorld 00645d00 (inlined)
+		void setDelta(float value)
+		{
+			increment = value;
+			if (value == 0.0f)
+				latchToZero = true;
+		}
+
+		// RotatePJoint::stepWorld 00645cb0 (inlined): spreads the way to a new goal over the kernel steps
+		void setGoalCalc(float value)
+		{
+			if (value == lastGoal)
+			{
+				currentGoal = value;
+				increment = 0.0f;
+			}
+			else
+			{
+				lastGoal = value;
+				increment = calculateIncrement(value, currentGoal, Constants::kernelStepsPerWorldStep());
+			}
 		}
 	};
 }
