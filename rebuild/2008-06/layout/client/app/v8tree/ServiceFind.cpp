@@ -9,6 +9,7 @@
 #include "v8tree/Service.inl"
 #include "v8datamodel/Hopper.h"
 #include "v8datamodel/TimerService.h"
+#include "v8datamodel/PhysicsService.h"
 
 namespace RBX
 {
@@ -24,4 +25,5 @@ namespace RBX
 
 	template StarterPackService* ServiceProvider::find<StarterPackService>() const; // 00490d70
 	template TimerService* ServiceProvider::find<TimerService>() const;             // 00490f10
+	template PhysicsService* ServiceProvider::find<PhysicsService>() const; // 004ccca0
 }

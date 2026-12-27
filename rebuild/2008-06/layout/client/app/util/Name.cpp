@@ -26,53 +26,6 @@ namespace boost
 
 boost::mutex& moo2();
 
-namespace RBX
-{
-	// INFERRED: free function 00553f90 (AggregateChunk) used by 007f2bd0.
-
-// dnr: func_007f2bd0 dropped: the n62 Name object has no such body and RenderBase::AggregateChunk is not linked
-
-	const char sPhysicsService[] = "PhysicsService"; // 0083f858
-
-	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventAdded(
-	    "AssemblyAdded", "part");
-	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventRemoved(
-	    "AssemblyRemoved", "part");
-
-	PhysicsService::~PhysicsService() {}
-
-	void PhysicsService::onAdded(PartInstance* part)
-	{
-		eventAdded.fire(this, shared_from(part));
-		// The named result keeps the original 0x18-byte frame (a discarded insert result uses 0x10).
-		std::pair<std::set<PartInstance*>::iterator, bool> result = parts.insert(part);
-	}
-
-	void PhysicsService::onRemoved(PartInstance* part)
-	{
-		parts.erase(part);
-		eventRemoved.fire(this, shared_from(part));
-	}
-
-	void PhysicsService::onEvent(const World* source, AssemblyPhysicsOn event)
-	{
-		onAdded(PartInstance::fromPrimitive(event.primitive));
-	}
-
-	void PhysicsService::onEvent(const World* source, AssemblyPhysicsOff event)
-	{
-		onRemoved(PartInstance::fromPrimitive(event.primitive));
-	}
-
-	// ServiceProvider find/create support (unsplit from PhysicsServiceFind/Allocation; pattern adapted)
-
-	template<>
-	PhysicsService* ServiceProvider::find<PhysicsService>()
-	    const;
-
-	template boost::shared_ptr<PhysicsService> Creatable<Instance>::create<PhysicsService>();
-}
-
 // intentionally outside of the RBX namespace
 boost::once_flag flag = BOOST_ONCE_INIT;
 
@@ -173,68 +126,9 @@ namespace RBX
 
 	template Stats::StatsService* ServiceProvider::find<Stats::StatsService>() const;
 	template Stats::StatsService* ServiceProvider::create<Stats::StatsService>() const;
-
-	template<>
-	const Name& NonFactoryProduct<Instance, Reflection::Metadata::sItem>::getClassName() const
-	{
-		return Name::declare<Reflection::Metadata::sItem>();
-	}
-
-	namespace Reflection
-	{
-		namespace Metadata
-		{
-			Item::Item() : unknown_130(true), unknown_131(false), unknown_132(false) {}
-		}
-
-// INFERRED: the 2008 client's body looks the enum up through enumDescPtr (+0x20) with Name::lookup(const char*) 00554290
-
-		template<>
-		void EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>::readValue(
-		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-		{
-			CRenderSettings::AASamples val;
-			if (!element->isXsiNil())
-			{
-				if (element->isValueType<std::string>())
-				{
-					std::string text;
-					if (element->getValue(text))
-					{
-						if (static_cast<const EnumDesc<CRenderSettings::AASamples>*>(enumDescPtr)
-						        ->convertToValue(Name::lookup(text.c_str()), val))
-						{
-							setValue(instance, val);
-							return;
-						}
-
-						if (text.size() == 0)
-						{
-							if (setIndexValue(instance, 0))
-								return;
-						}
-					}
-				}
-
-				int value;
-				if (element->getValue(value))
-					setValue(instance, (CRenderSettings::AASamples)value);
-			}
-		}
-	}
-
-// INFERRED: sRotate is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
-
-// INFERRED: sRotateP is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 }
 
 // Name::callDoDeclare<sX>() tail-jump thunks (5 B) for names registered by their owner class; native util/Name.h.
-
-// 004b2430
-
-// INFERRED: Instructions match with relocations masked; relocation targets remain unverified.
-
-// 005e1560
 
 template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
 

@@ -397,4 +397,42 @@ namespace RBX
 	}
 
 	template DescribedCreatable<CRenderSettings, GlobalSettings::Item, sRenderSettings>::DescribedCreatable();
+
+	namespace Reflection
+	{
+// INFERRED: the 2008 client's body looks the enum up through enumDescPtr (+0x20) with Name::lookup(const char*) 00554290
+
+		template<>
+		void EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>::readValue(
+		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+		{
+			CRenderSettings::AASamples val;
+			if (!element->isXsiNil())
+			{
+				if (element->isValueType<std::string>())
+				{
+					std::string text;
+					if (element->getValue(text))
+					{
+						if (static_cast<const EnumDesc<CRenderSettings::AASamples>*>(enumDescPtr)
+						        ->convertToValue(Name::lookup(text.c_str()), val))
+						{
+							setValue(instance, val);
+							return;
+						}
+
+						if (text.size() == 0)
+						{
+							if (setIndexValue(instance, 0))
+								return;
+						}
+					}
+				}
+
+				int value;
+				if (element->getValue(value))
+					setValue(instance, (CRenderSettings::AASamples)value);
+			}
+		}
+	}
 }

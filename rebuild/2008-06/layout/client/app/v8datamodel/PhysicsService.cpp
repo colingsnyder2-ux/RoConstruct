@@ -4,9 +4,44 @@
 #include "v8datamodel/Workspace.h"
 #include "util/Object.inl"
 #include "v8tree/Service.inl"
+#include "v8datamodel/PartInstance.h"
 
 namespace RBX
 {
+	const char sPhysicsService[] = "PhysicsService"; // 0083f858
+
+	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventAdded(
+	    "AssemblyAdded", "part");
+	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventRemoved(
+	    "AssemblyRemoved", "part");
+
+	PhysicsService::~PhysicsService() {}
+
+	void PhysicsService::onAdded(PartInstance* part)
+	{
+		eventAdded.fire(this, shared_from(part));
+		// The named result keeps the original 0x18-byte frame (a discarded insert result uses 0x10).
+		std::pair<std::set<PartInstance*>::iterator, bool> result = parts.insert(part);
+	}
+
+	void PhysicsService::onRemoved(PartInstance* part)
+	{
+		parts.erase(part);
+		eventRemoved.fire(this, shared_from(part));
+	}
+
+	void PhysicsService::onEvent(const World* source, AssemblyPhysicsOn event)
+	{
+		onAdded(PartInstance::fromPrimitive(event.primitive));
+	}
+
+	void PhysicsService::onEvent(const World* source, AssemblyPhysicsOff event)
+	{
+		onRemoved(PartInstance::fromPrimitive(event.primitive));
+	}
+
+	template boost::shared_ptr<PhysicsService> Creatable<Instance>::create<PhysicsService>();
+
 	void PhysicsService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		if (Workspace* workspace = ServiceProvider::find<Workspace>(oldProvider))
@@ -22,6 +57,4 @@ namespace RBX
 			Notifier<World, AssemblyPhysicsOff>::connect(world, this);
 		}
 	}
-
-	template PhysicsService* ServiceProvider::find<PhysicsService>() const; // 004ccca0
 }
