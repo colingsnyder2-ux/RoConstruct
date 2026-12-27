@@ -1,3 +1,5 @@
+// Block.cpp
+// Block geometry: vertices, faces and edges used for collision.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // Unit 00647700..00649120: Block methods, the file-local
 // RBX::myLess / RBX::BlockTemplate (0x60 bytes: BlockTemplate::getVertices 00648f30 news 0x60) and the
@@ -15,6 +17,7 @@ namespace RBX
 
 	struct myLess : public std::binary_function<G3D::Vector3, G3D::Vector3, bool>
 	{
+		// Orders vectors by x, then y, then z, so they can be used as map keys.
 		// 00647760
 		bool operator()(const G3D::Vector3& a, const G3D::Vector3& b) const
 		{
@@ -87,6 +90,7 @@ namespace RBX
 		return gridSize.z * gridSize.y * gridSize.x;
 	}
 
+	// Returns the vertex and normal id for the box edge picked by the clip signs.
 	// 00647900
 	const G3D::Vector3* Block::getEdgePoint(const G3D::Vector3int16& clip, NormalId& normalID) const
 	{
@@ -104,6 +108,7 @@ namespace RBX
 		return &vertices[2 * (2 * (clip.x <= 0) + (clip.y <= 0)) + 1];
 	}
 
+	// Returns a vertex and normal id for the box face picked by the clip signs.
 	// 00647990
 	const G3D::Vector3* Block::getPlanePoint(const G3D::Vector3int16& clip, NormalId& normalID) const
 	{
@@ -121,6 +126,7 @@ namespace RBX
 		return &vertices[clip.z <= 0];
 	}
 
+	// Chooses plane, edge or point contact data for a ball outside the block.
 	// 00647a20
 	GeoPairType Block::getBallBlockInfo(
 	    int onBorder, G3D::Vector3int16 clip, const G3D::Vector3*& offset, NormalId& normalID)
@@ -139,6 +145,7 @@ namespace RBX
 		return BALL_POINT_PAIR;
 	}
 
+	// Finds the nearest face for a ball whose centre is inside the block.
 	// 00647ab0
 	GeoPairType Block::getBallInsideInfo(const G3D::Vector3& ray, const G3D::Vector3*& offset, NormalId& normalID)
 	{
@@ -165,6 +172,7 @@ namespace RBX
 		return BALL_PLANE_PAIR;
 	}
 
+	// Clamps a local point to the box and records which axes were clipped.
 	// 00647b90
 	void Block::projectToFace(G3D::Vector3& ray, G3D::Vector3int16& clip, int& onBorder)
 	{
@@ -209,6 +217,7 @@ namespace RBX
 		}
 	}
 
+	// Projects a vertex to 2D coordinates on the given face.
 	// 00647c70
 	G3D::Vector2 Block::getProjectedVertex(const G3D::Vector3& vertex, NormalId normalID)
 	{
@@ -243,6 +252,7 @@ namespace RBX
 		return answer;
 	}
 
+	// Returns the index of the face edge selected by the direction of the rotated axis.
 	// 00647d10
 	int Block::getClosestEdge(const G3D::Matrix3& rotation, NormalId normalID, G3D::Vector3& crossAxis)
 	{
@@ -267,6 +277,7 @@ namespace RBX
 		return normalID * 4 + 2;
 	}
 
+	// Generates the eight corner vertices of a box from its half size.
 	// 00647e70
 	BlockTemplate::BlockTemplate(const G3D::Vector3& _corner)
 	{
@@ -289,6 +300,7 @@ namespace RBX
 		}
 	}
 
+	// Ray tests the box, handling rays that start inside it.
 	// 00647f40
 	bool Block::hitTest(const G3D::Ray& rayInMe, G3D::Vector3& localHitPoint, bool& inside)
 	{
@@ -309,6 +321,7 @@ namespace RBX
 		return true;
 	}
 
+	// Returns the largest extent of the rotated corners, used as a world-space half size.
 	// 00648270
 	G3D::Vector3 Block::getCenterToCorner(const G3D::Matrix3& rotation) const
 	{
@@ -321,6 +334,7 @@ namespace RBX
 		return maxValue;
 	}
 
+	// Returns the cached vertices for a box size, creating them on first use.
 	// 00648f30
 	const G3D::Vector3* BlockTemplate::getVertices(const G3D::Vector3& corner)
 	{
@@ -340,6 +354,7 @@ namespace RBX
 		cornerRadius = vertices[0].magnitude();
 	}
 
+	// Deletes every cached box vertex template.
 	// 006490b0
 	BlockTemplate::BlockTemplates::~BlockTemplates()
 	{
@@ -361,6 +376,7 @@ namespace RBX
 	    {1, 3, 7, 5},
 	};
 
+	// Returns the vertex that starts the given edge or diagonal.
 	const G3D::Vector3* Block::getEdgeVertex(int edgeId) const
 	{
 		if (edgeId < 12)

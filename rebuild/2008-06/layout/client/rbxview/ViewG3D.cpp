@@ -1,3 +1,5 @@
+// ViewG3D.cpp
+// 3D view setup and rendering: the G3D view and the Ogre view's scene tracking.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "variants/g3d-image-2008/G3D/GImage.h"
 #include "ViewG3D2008/ViewG3D2008.h"
@@ -20,6 +22,7 @@ namespace RBX
 {
 	namespace ViewNew
 	{
+		// Creates the render scene, texture, scene and material managers, and listens for lighting changes.
 		// 004dbbe0
 		ViewG3D::ViewG3D(boost::shared_ptr<DataModel> dataModel) : ViewBase(dataModel)
 		{
@@ -37,6 +40,7 @@ namespace RBX
 			    dataModel->getWorkspace(), boost::bind(&ViewG3D::onWorkspaceDescendentAdded, this, _1), 10);
 		}
 
+		// Clears the scene and flushes all the shared mesh caches.
 		// 004dc270
 		ViewG3D::~ViewG3D()
 		{
@@ -61,6 +65,7 @@ namespace RBX
 			renderLibScene->colorClearValue = lighting->getClearColor();
 		}
 
+		// Updates lighting and prerender work, then draws the scene from the workspace camera.
 		void ViewG3D::render(G3D::RenderDevice* rd)
 		{
 			updateLighting();
@@ -105,6 +110,7 @@ namespace RBX
 			return renderLibScene->renderStats;
 		}
 
+		// Rebuilds sky and lights from the Lighting service when marked stale.
 		void ViewG3D::updateLighting()
 		{
 			if (lightingValid)
@@ -134,6 +140,7 @@ namespace RBX
 			lightingValid = true;
 		}
 
+		// Marks lighting stale, optionally reloading the skybox.
 		void ViewG3D::invalidateLighting(bool updateSkybox)
 		{
 			lightingValid = false;
@@ -429,6 +436,7 @@ namespace RBX
 			Decal(RBX::Decal*, PartInstance*, ViewBase*);
 		};
 
+		// Creates render objects for new parts and their textures.
 		void ViewRbxGfx::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> instance)
 		{
 			if (PartInstance* part = fastDynamicCast<PartInstance>(instance.get()))

@@ -1,3 +1,5 @@
+// Button.cpp
+// On-screen keyboard buttons and the arrow-key panels used to drive a character or camera.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/ArrowPanel.h"
 #include "v8datamodel/DataModel.h"
@@ -10,6 +12,7 @@ namespace RBX
 		return name;
 	}
 
+	// Tracks whether the bound key is held from key down and up events, then handles the event as a widget.
 	GuiResponse KeyButton::process(const GuiEvent& event)
 	{
 		if (event.eventType == UIEvent::KEY_DOWN && event.key == keyCode)
@@ -96,6 +99,7 @@ namespace RBX
 		return dataModel->getWorkspace()->getControllersUsed().hasController(controller);
 	}
 
+	// Builds the titled on-screen arrow pad, with side panels of buttons bound to the four given keys.
 	// 00657240
 	void ArrowPanel::init(Adorn* adorn, const std::string& title, const std::string& up, const std::string& down,
 	    const std::string& left, const std::string& right, SDLKey upKey, SDLKey downKey, SDLKey leftKey,
@@ -121,6 +125,7 @@ namespace RBX
 		addGuiItem(rightPanel);
 	}
 
+	// Returns the menu size, or zero when the panel is hidden.
 	G3D::Vector2 ArrowPanel::getSize() const
 	{
 		if (isVisible())
@@ -137,6 +142,7 @@ namespace RBX
 	{
 	}
 
+	// Builds the arrow panel with key labels and key codes that match the given controller type.
 	ArrowPanel::ArrowPanel(Adorn* adorn, DataModel* model, Controller::ControllerType type)
 	    : TopMenuBar("ArrowPanel", Layout::HORIZONTAL, false)
 	{

@@ -1,7 +1,9 @@
+// Link.cpp
+// Kinematic links that place a child body relative to its parent.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define private public
 #include <G3D/Matrix3.h>
 #undef private
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8kernel/Body2008.h"
 
 namespace RBX
@@ -13,6 +15,7 @@ namespace RBX
 		stateIndex = Body::getNextStateIndex();
 	}
 
+	// Returns the child's frame in the parent, recomputing when the state is stale.
 	const G3D::CoordinateFrame& Link::getChildInParent() const
 	{
 		int index = body->getParent()->getStateIndex();
@@ -26,6 +29,7 @@ namespace RBX
 		return childInParent;
 	}
 
+	// Sets the two attachment frames.
 	void Link::reset(const G3D::CoordinateFrame& _parentCoord, const G3D::CoordinateFrame& _childCoord)
 	{
 		parentCoord = _parentCoord;
@@ -33,6 +37,7 @@ namespace RBX
 		childCoordInverse = _childCoord.inverse();
 	}
 
+	// Builds the child frame for a hinge rotated by the joint angle.
 	void RevoluteLink::computeChildInParent(G3D::CoordinateFrame& answer) const
 	{
 		G3D::CoordinateFrame rotatedParentCoord(
@@ -41,6 +46,7 @@ namespace RBX
 		recoveredFrameMultiply(rotatedParentCoord, childCoordInverse, answer);
 	}
 
+	// Invalidates cached frames for the whole body tree.
 	void Link::dirty()
 	{
 		if (body)

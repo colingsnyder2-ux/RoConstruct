@@ -1,5 +1,6 @@
+// ConvexPolyhedron.cpp
+// G3D vendor library: convex polygon and polyhedron cutting.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\G3Dcpp\\ConvexPolyhedron.cpp"
 /**
   @file ConvexPolyhedron.cpp

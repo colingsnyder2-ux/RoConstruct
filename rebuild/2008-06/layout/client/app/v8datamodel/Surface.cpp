@@ -1,3 +1,5 @@
+// Surface.cpp
+// Part surface properties: surface type, controller input and parameters.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/PartInstance.h"
 #include <sys/stat.h>
@@ -5,6 +7,7 @@
 
 namespace RBX
 {
+	// Loads a surface from XML, accepting the legacy tag names for type, input and parameters.
 	// 005f17a0
 	void Surface::readValue(const XmlElement* element, IReferenceBinder& binder)
 	{
@@ -74,6 +77,7 @@ namespace RBX
 
 	Surface::Surface(PartInstance* partInstance, NormalId surfId) : partInstance(partInstance), surfId(surfId) {}
 
+	// True if the surface input is player driven.
 	bool Surface::isControllable() const
 	{
 		Controller::InputType inputType = getInput();
@@ -81,6 +85,7 @@ namespace RBX
 		       inputType != Controller::SIN_INPUT;
 	}
 
+	// Resets the face to no surface and default input settings.
 	void Surface::flat()
 	{
 		if (partInstance->primitive.getSurfaceType(surfId) != NO_SURFACE)
@@ -99,6 +104,7 @@ namespace RBX
 		return partInstance->primitive.getSurfaceType(surfId);
 	}
 
+	// Changes the face's surface type and notifies the part.
 	void Surface::setSurfaceType(SurfaceType type)
 	{
 		if (type != partInstance->primitive.getSurfaceType(surfId))
@@ -109,6 +115,7 @@ namespace RBX
 		}
 	}
 
+	// Changes the face's input type and notifies the part.
 	void Surface::setSurfaceInput(Controller::InputType value)
 	{
 		SurfaceData data = partInstance->primitive.getSurfaceData(surfId);
@@ -121,6 +128,7 @@ namespace RBX
 		}
 	}
 
+	// Changes surface parameter A and notifies the part.
 	void Surface::setParamA(float value)
 	{
 		SurfaceData data = partInstance->primitive.getSurfaceData(surfId);
@@ -133,6 +141,7 @@ namespace RBX
 		}
 	}
 
+	// Changes surface parameter B and notifies the part.
 	void Surface::setParamB(float value)
 	{
 		SurfaceData data = partInstance->primitive.getSurfaceData(surfId);
@@ -147,6 +156,7 @@ namespace RBX
 
 // 005ef7a0: true when the first file is at least as new as the second.
 
+	// Returns true if the cached file is at least as new as the source, deleting it if stale.
 	// 005ef7a0
 	bool isCachedFileCurrent(const std::string& cachedFile, const std::string& sourceFile)
 	{
@@ -165,6 +175,7 @@ namespace RBX
 
 // INFERRED: despite the __thiscall hint, the code reads 8 stack args and returns with plain ret (cdecl).
 
+	// Returns the face's input type.
 	Controller::InputType Surface::getInput() const
 	{
 		const Primitive& prim = partInstance->primitive;
@@ -173,6 +184,7 @@ namespace RBX
 		return d.inputType;
 	}
 
+	// Returns the face's parameter A.
 	float Surface::getParamA() const
 	{
 		const Primitive& prim = partInstance->primitive;
@@ -181,6 +193,7 @@ namespace RBX
 		return d.paramA;
 	}
 
+	// Returns the face's parameter B.
 	float Surface::getParamB() const
 	{
 		const Primitive& prim = partInstance->primitive;
@@ -214,6 +227,7 @@ namespace RBX
 			value = getset->getValue(instance);
 		}
 
+		// Sets a surface enum property from its index, if the index is valid.
 		virtual bool setIndexValue(Reflection::DescribedBase* instance, unsigned index) const
 		{
 			Enum val;

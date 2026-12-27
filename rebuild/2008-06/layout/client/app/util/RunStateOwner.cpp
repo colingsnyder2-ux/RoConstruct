@@ -1,3 +1,5 @@
+// RunStateOwner.cpp
+// RunService: the simulation thread, run/pause state, heartbeat and view synchronization.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/RunStateOwner.h"
 #include "v8datamodel/DataModel.h"
@@ -12,6 +14,7 @@ namespace RBX
 	boost::function0<void> background_function(
 	    const boost::function0<void>& threadfunc, const char* name, int priority);
 
+	// Starts the run thread for the data model.
 	void RunService::start()
 	{
 		boost::shared_ptr<DataModel> dataModel = shared_from(dynamic_cast<DataModel*>(getParent()));
@@ -45,6 +48,7 @@ namespace RBX
 		tasks.push_back(task);
 	}
 
+	// Runs queued tasks until the queue is empty.
 	void RunService::drainTasks()
 	{
 		while (true)
@@ -68,6 +72,7 @@ namespace RBX
 		}
 	}
 
+	// Asks the run thread to stop when the service leaves the tree.
 	void RunService::onAncestorChanged(const AncestorChanged&)
 	{
 		if (!getParent())
@@ -77,6 +82,7 @@ namespace RBX
 		}
 	}
 
+	// Changes run state, allowing only valid transitions.
 	void RunService::setRunState(RunState next)
 	{
 		if (next == RS_RUNNING)
@@ -102,6 +108,7 @@ namespace RBX
 		}
 	}
 
+	// Marks all views as needing a redraw.
 	void RunService::invalidateRunViews()
 	{
 		boost::mutex::scoped_lock guard(viewMutex);
@@ -119,6 +126,7 @@ namespace RBX
 		}
 	}
 
+	// Records that a view has redrawn and wakes the run thread when all have.
 	void RunService::runViewValid(IRunView* view)
 	{
 		boost::mutex::scoped_lock guard(viewMutex);
@@ -143,6 +151,7 @@ namespace RBX
 		views[view] = true;
 	}
 
+	// Counts the view as done, then forgets it.
 	void RunService::removeRunView(IRunView* view)
 	{
 		boost::mutex::scoped_lock guard(viewMutex);
@@ -152,6 +161,7 @@ namespace RBX
 
 	extern bool throttleAt30Fps; // 00946790 (defined with the DebugSettings rows)
 
+	// Run thread loop: steps the data model, raises events and paces to the frame rate.
 	void RunService::runProc(boost::shared_ptr<DataModel> dataModel)
 	{
 		double throttle = 0.0;
@@ -191,6 +201,7 @@ namespace RBX
 			it->first->AdjustThrottle(throttle);
 	}
 
+	// Runs queued tasks and raises Heartbeat.
 	void RunService::raiseHeartbeat(float step)
 	{
 		drainTasks();
@@ -198,6 +209,7 @@ namespace RBX
 		event_Heartbeat.fire(this, step);
 	}
 
+	// Steps the data model under its lock and times the physics.
 	void RunService::stepDataModel(boost::shared_ptr<DataModel> dataModel)
 	{
 		double start = getRealTime();
@@ -208,6 +220,7 @@ namespace RBX
 		}
 	}
 
+	// Waits up to a second for all views to redraw.
 	bool RunService::waitForRunViews()
 	{
 		double start = getRealTime();
@@ -224,6 +237,7 @@ namespace RBX
 		return result;
 	}
 
+	// Sleeps for the throttle time, or until the run state changes.
 	void RunService::sleepFor(double throttle)
 	{
 		double zero = 0.0;
@@ -251,6 +265,7 @@ namespace RBX
 		return (1.0 / framePeriod) * uiTime * 100.0;
 	}
 
+	// Advances game time and raises Stepped.
 	void RunService::raiseStepped(float step)
 	{
 		float time = static_cast<float>(elapsedGameTime += step);

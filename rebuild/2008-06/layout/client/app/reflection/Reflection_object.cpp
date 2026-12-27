@@ -1,3 +1,5 @@
+// Reflection_object.cpp
+// Core reflection descriptors: class root, member ownership and descriptor dictionaries.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/Metadata.h"
 #include "Network/Replicator2008.h"
@@ -20,6 +22,7 @@ namespace RBX
 		{
 		}
 
+		// Reports whether the given class or one of its bases declares this member.
 		bool MemberDescriptor::isMemberOf(const ClassDescriptor& classDescriptor) const
 		{
 			const ClassDescriptor* p = &classDescriptor;
@@ -73,6 +76,7 @@ namespace RBX
 			return Reflection::allPropertyDescriptors();
 		}
 
+		// Numbers every registered descriptor and works out how many bits an index needs.
 		template<class Descriptor>
 		DescriptorDictionaryBase<Descriptor>::DescriptorDictionaryBase()
 		{

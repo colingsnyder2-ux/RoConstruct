@@ -1,3 +1,5 @@
+// MultiPlayerPane.cpp
+// Multiplayer side pane that hosts the chat prompt.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CMultiPlayerPane.h"
 #include "CChatPrompt.h"
@@ -13,6 +15,7 @@ ON_WM_SIZE()
 ON_WM_DESTROY()
 END_MESSAGE_MAP()
 
+// Resizes the chat prompt with the pane.
 void CMultiPlayerPane::OnSize(UINT type, int width, int height)
 {
 	if (type != SIZE_MINIMIZED && chatPrompt)
@@ -26,6 +29,7 @@ void CMultiPlayerPane::OnDestroy()
 	CWnd::OnDestroy();
 }
 
+// Creates the pane and binds a chat prompt to the data model.
 BOOL CMultiPlayerPane::initialize(CWnd* parent, RBX::DataModel* model)
 {
 	if (!CWnd::Create(0, 0, WS_CHILD | WS_VISIBLE, CRect(0, 0, 0, 0), parent, 1002, 0))

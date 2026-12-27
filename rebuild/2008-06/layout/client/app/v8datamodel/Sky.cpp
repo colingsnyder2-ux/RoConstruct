@@ -1,3 +1,5 @@
+// Sky.cpp
+// The Sky instance: six skybox images and the renderer sky built from them.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Sky.h"
 #include <GLG3D/Sky.h>
@@ -7,6 +9,7 @@ namespace RBX
 {
 	// testImage body here is INFERRED from the three size-compare throws in 005eaef0 (width, height, channels vs the first image).
 
+	// Loads an image and checks it matches the first face's size and channels.
 	static std::string testImage(const std::string& fileName, const G3D::GImage& first)
 	{
 		G3D::GImage image;
@@ -20,6 +23,7 @@ namespace RBX
 		return fileName;
 	}
 
+	// Builds the G3D sky from the six face images, or a default if that fails.
 	G3D::ReferenceCountedPointer<G3D::Sky> Sky::getG3DSky(Sky* sky)
 	{
 		if (sky)
@@ -73,6 +77,7 @@ namespace RBX
 	Reflection::BoundProp<bool, 1> Sky::prop_CelestialBodiesShown(
 	    "CelestialBodiesShown", "Appearance", &Sky::drawCelestialBodies, Reflection::PropertyDescriptor::STANDARD);
 
+	// Sets default skybox textures, stars and celestial bodies.
 	Sky::Sky() : drawCelestialBodies(true), numStars(3000)
 	{
 		setName("Sky");

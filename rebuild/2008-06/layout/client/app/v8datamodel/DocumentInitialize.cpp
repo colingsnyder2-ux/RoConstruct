@@ -1,3 +1,5 @@
+// DocumentInitialize.cpp
+// Studio document setup: registers menu and toolbar verbs such as camera, paste and insert.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxDoc.h"
 #include "CInsertObjectDialog.h"
@@ -74,6 +76,7 @@ void CutVerb::doIt(IDataState* state)
 
 CopyVerb::CopyVerb(DataModel* dm) : EditSelectionVerb("Copy", dm) {}
 
+// Enabled when the clipboard holds the right format and, for paste into, one item is selected.
 bool PasteVerb::isEnabled() const
 {
 	if (::IsClipboardFormatAvailable(getClipboardFormat()) != 1)
@@ -106,6 +109,7 @@ public:
 
 InsertService::InsertService(DataModel* dm) : RunStateVerb("Insert Service", dm) {}
 
+// Asks for a class name and checks that it can be created as a service.
 void InsertService::doIt(IDataState*)
 {
 	boost::shared_ptr<Instance> empty;
@@ -145,6 +149,7 @@ typedef char native_doc_InsertTexture_size[(sizeof(InsertTexture) == 36) ? 1 : -
 typedef char native_doc_InsertObject_size[(sizeof(InsertObject) == 28) ? 1 : -1];
 typedef char native_doc_InsertService_size[(sizeof(InsertService) == 28) ? 1 : -1];
 
+// Creates the COM workspace and registers all of the document's commands.
 void CRobloxDoc::initializeCommands()
 {
 	HRESULT hr =
@@ -265,6 +270,7 @@ boost::shared_ptr<Decal> InsertTexture::createInstance()
 	return Creatable<Instance>::create<Texture>();
 }
 
+// Returns the single selected part or special shape that a decal can go on.
 Instance* InsertDecal::getTarget() const
 {
 	Selection* selected = ServiceProvider::create<Selection>(dataModel);

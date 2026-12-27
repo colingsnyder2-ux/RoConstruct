@@ -1,5 +1,7 @@
-#define RBX_PROFILING_MARK_NOINLINE
+// World.cpp
+// Physics world: owns primitives, joints and contacts and steps the simulation.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#define RBX_PROFILING_MARK_NOINLINE
 #undef _RELEASEASSERT
 #define NATIVE_WORLD_LAYOUT
 #include "v8world/Joints2008.h"
@@ -27,6 +29,7 @@ namespace RBX
 		return ignoreGroup != NULL && ignoreGroup->find(p) != ignoreGroup->end();
 	}
 
+	// Creates any possible joints between the part and touching parts outside the ignored group.
 	// 005ea4d0
 	void World::createJoints(Primitive* p, std::set<Primitive*>* ignoreGroup)
 	{
@@ -55,6 +58,7 @@ namespace RBX
 		}
 	}
 
+	// Destroys every non-free, non-anchor joint of the part except those into the ignored group.
 	// 005ea3f0
 	void World::destroyJoints(Primitive* p, std::set<Primitive*>* ignoreGroup)
 	{
@@ -257,6 +261,7 @@ namespace RBX
 			breakableJoints.erase(j);
 	}
 
+	// Removes a joint from the breakable list and joint stage.
 	// 005ea3a0
 	void World::removeJoint(Joint* j)
 	{
@@ -302,6 +307,7 @@ namespace RBX
 		return jointStage->getMetric(metricType);
 	}
 
+	// Tells every contact on the primitive that its parameters changed.
 	void World::onPrimitiveContactParametersChanged(Primitive* p)
 	{
 		for (Contact* curContact = p->getFirstContact(); curContact != NULL; curContact = p->getNextContact(curContact))
@@ -351,6 +357,7 @@ namespace RBX
 		destroyJoints(p, NULL);
 	}
 
+	// Creates joints between these primitives and the rest of the world.
 	void World::createJointsToWorld(const G3D::Array<Primitive*>& primitives)
 	{
 		std::set<Primitive*> ignore;
@@ -361,6 +368,7 @@ namespace RBX
 			createJoints(primitives[i], &ignore);
 	}
 
+	// Destroys joints between these primitives and the rest of the world.
 	void World::destroyJointsToWorld(const G3D::Array<Primitive*>& primitives)
 	{
 		std::set<Primitive*> ignore;
@@ -452,6 +460,7 @@ void World::insertContact(Contact* c)
 		inJointNotification = false;
 	}
 
+	// Advances the physics simulation by the number of fixed steps covering the interval.
 	// 005e9fd0
 	float World::step(float desiredInterval, unsigned int unused, bool moveBodiesTest)
 	{
@@ -516,6 +525,7 @@ void World::insertContact(Contact* c)
 		return Constants::worldDt() * steps;
 	}
 
+	// Creates joints for every primitive in the world.
 	void World::joinAll()
 	{
 		for (int i = 0; i < primitives.size(); i++)
@@ -523,6 +533,7 @@ void World::insertContact(Contact* c)
 			    NULL); // = createJoints(Primitive*) inlined (it is a tail call into the two-argument overload)
 	}
 
+	// Builds the stage pipeline and contact manager and parents the profilers.
 	World::World()
 	    : throttlePercentage(100.0f),
 	      contactManager(new ContactManager(this)),
@@ -552,6 +563,7 @@ void World::insertContact(Contact* c)
 		getKernel().profilingKernel->parent = profilingWorldStep.get();
 	}
 
+	// Asserts the world is empty, then frees the pipeline and contact manager.
 	World::~World()
 	{
 		RBXASSERT(numJoints == 0);

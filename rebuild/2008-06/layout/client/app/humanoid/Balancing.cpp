@@ -1,3 +1,5 @@
+// Balancing.cpp
+// Humanoid balancing force: applies torque that keeps the torso upright.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <math.h>
 
@@ -12,6 +14,7 @@ namespace G3D
 
 		Vector3(float a, float b, float c) : x(a), y(b), z(c) {}
 
+		// Builds a vector from three components; the extra int only selects this overload.
 		Vector3(float a, float b, float c, int)
 		{
 			x = a;
@@ -26,6 +29,7 @@ namespace G3D
 
 		float& operator[](int i) { return ((float*)this)[i]; }
 
+		// Copies all three components from another vector.
 		Vector3& operator=(const Vector3& v)
 		{
 			x = v.x;
@@ -42,6 +46,7 @@ namespace G3D
 
 		Vector3 operator*(float f) const { return Vector3(x * f, y * f, z * f); }
 
+		// Adds another vector in place.
 		Vector3& operator+=(const Vector3& v)
 		{
 			x += v.x;
@@ -50,6 +55,7 @@ namespace G3D
 			return *this;
 		}
 
+		// Subtracts another vector in place.
 		Vector3& operator-=(const Vector3& v)
 		{
 			x -= v.x;
@@ -88,6 +94,7 @@ namespace G3D
 		Vector3 getColumn(int) const;
 		Matrix3 transpose() const;
 
+		// Multiplies this 3x3 matrix by a vector.
 		inline Vector3 operator*(const Vector3& v) const
 		{
 			Vector3 p;
@@ -140,6 +147,7 @@ namespace RBX
 				update();
 		}
 
+		// Brings cached state up to date, then adds to the accumulated torque.
 		void accumulateTorque(const G3D::Vector3& t)
 		{
 			updateIfDirty();
@@ -219,6 +227,7 @@ namespace RBX
 			virtual void onComputeForce(float);
 		};
 
+		// Computes a damped corrective torque from torso tilt and spin and applies it to the root body.
 		void Balancing::onComputeForce(float)
 		{
 			float roc_dd0 = 0;

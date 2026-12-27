@@ -1,3 +1,5 @@
+// Clump.cpp
+// Clumps and assemblies: groups of rigidly joined parts and their motor-linked children.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/Primitive2008.h"
 #include "v8kernel/Body2008.h"
@@ -23,6 +25,7 @@ namespace RBX
 		return simJob;
 	}
 
+	// A clump may sleep only if every part in the assembly can collide.
 	bool Clump::computeCanSleep() const
 	{
 		for (PrimIterator it = PrimIterator::begin(rootPrimitive, PrimIterator::IN_ASSEMBLY); *it != NULL; ++it)
@@ -40,6 +43,7 @@ namespace RBX
 		return rootPrimitive->getBody();
 	}
 
+	// Tells every part owner in the assembly that it moved.
 	void Clump::notifyMoved()
 	{
 		for (PrimIterator it = PrimIterator::begin(rootPrimitive, PrimIterator::IN_ASSEMBLY); *it != NULL; ++it)
@@ -68,6 +72,7 @@ namespace RBX
 		return parent != NULL ? parent->getRootAssembly() : static_cast<Assembly*>(this);
 	}
 
+	// Invalidates cached size and sleep data up the parent chain.
 	void Clump::onPrimitivesChanged()
 	{
 		externalEdgesDirty = true;
@@ -80,6 +85,7 @@ namespace RBX
 		}
 	}
 
+	// Assigns the assembly to this clump and all its children.
 	void Clump::setAssembly(Assembly* value)
 	{
 		assembly = value;
@@ -102,6 +108,7 @@ namespace RBX
 		onPrimitivesChanged();
 	}
 
+	// Adds a rigidly jointed primitive to the parent's clump and fixes its body offset.
 	// 005e67c0 (AssemblyLayout.h INFERRED name addRigidChild, cdecl (parent, joint,
 	void Clump::addRigidChild(Primitive* parent, Joint* j, Primitive* child)
 	{
@@ -115,6 +122,7 @@ namespace RBX
 		child->getBody()->setMeInParent(static_cast<RigidJoint*>(j)->getChildInParent(parent, child));
 	}
 
+	// Attaches a child clump and body to its parent through a motor.
 	void Assembly::addMotorChild(Primitive* parent, MotorJoint* m, Primitive* child)
 	{
 		child->getClump()->setParent(parent->getClump());
@@ -122,6 +130,7 @@ namespace RBX
 		child->getBody()->setMeInParent(m->resetLink());
 	}
 
+	// Moves this clump under a new parent, updating both child lists.
 	void Clump::setParent(Clump* newParent)
 	{
 		if (newParent != parent)
@@ -144,6 +153,7 @@ namespace RBX
 		}
 	}
 
+	// Detaches its root part, children and parent.
 	Clump::~Clump()
 	{
 		removePrimitive(rootPrimitive);
@@ -156,6 +166,7 @@ namespace RBX
 		setParent(NULL);
 	}
 
+	// Creates a clump around a root part.
 	Clump::Clump(Primitive* root)
 	    : externalEdgesDirty(true),
 	      sleepInfo(NULL),
@@ -174,6 +185,7 @@ namespace RBX
 		onPrimitivesChanged();
 	}
 
+	// Recursively removes a primitive and its clump children from the clump.
 	// 005e5ff0 (INFERRED name): every clump child of p first (PrimIterator::findFirstChild 00647540 IN_CLUMP, recursion
 	void Clump::removePrimitiveImp(Primitive* p)
 	{
@@ -187,6 +199,7 @@ namespace RBX
 		p->setClump(NULL);
 	}
 
+	// Orders assemblies by their root part's GUID.
 	bool lessAssembly(const Assembly* a0, const Assembly* a1)
 	{
 		if (a0 == a1)
@@ -207,6 +220,7 @@ namespace RBX
 		child->getBody()->setMeInParent(static_cast<RigidJoint*>(j)->getChildInParent(parent, child));
 	}
 
+	// Finds the active joint connecting a part toward its parent.
 	Joint* Clump::getJointToParent(Primitive* p)
 	{
 		Joint* joint = p->getFirstJoint();
@@ -239,6 +253,7 @@ namespace RBX
 		return rootPrimitive->getAnchor();
 	}
 
+	// Counts motor joints in this clump and its children.
 	unsigned int Clump::numMotors() const
 	{
 		unsigned int answer = 0;
@@ -257,6 +272,7 @@ namespace RBX
 		return answer;
 	}
 
+	// Finds the motor joint with the given index by walking the clump tree.
 	const MotorJoint* Clump::getMotorImp(unsigned int& motorId) const
 	{
 		Joint* joint = getJointToParent(rootPrimitive);
@@ -291,6 +307,7 @@ namespace RBX
 		return const_cast<MotorJoint*>(getMotorImp(i));
 	}
 
+	// Computes the radius around the centre of mass that encloses all parts.
 	float Clump::computeMaxRadius() const
 	{
 		float answer = 0;
@@ -309,6 +326,7 @@ namespace RBX
 		return answer;
 	}
 
+	// Collects all edges leaving the clump.
 	// 005e6ba0 (INFERRED name): every external edge of the assembly (EdgeIterator::begin 00647730 from the root, ++
 	void Clump::computeExternalEdges(G3D::Array<Edge*>& edges)
 	{
@@ -321,6 +339,7 @@ namespace RBX
 		}
 	}
 
+	// Returns the clump's external edges, rebuilding the cache if dirty.
 	// 005e6c70 (INFERRED name): when externalEdgesDirty (+0x14), externalEdges (+0x8) resize(0, false) 005e6540 and
 	const G3D::Array<Edge*>& Clump::getExternalEdges()
 	{
@@ -350,6 +369,7 @@ namespace RBX
 		return PrimIterator::end(PrimIterator::IN_ASSEMBLY);
 	}
 
+	// Returns the assembly on the other side of an edge.
 	Assembly* Assembly::otherAssembly(Edge* e) const
 	{
 		Assembly* assembly0 = e->getPrimitive(0)->getAssemblyNoCheck();

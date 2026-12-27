@@ -1,5 +1,6 @@
+// G3DVector3.cpp
+// G3D library: 3D vector type.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\G3Dcpp\\Vector3.cpp"
 /**
  @file Vector3.cpp

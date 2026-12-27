@@ -1,3 +1,5 @@
+// UserController.cpp
+// Controllers: keyboard and AI input, and player character movement from hardware input.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/UserController.h"
 #include "v8datamodel/Workspace.h"
@@ -26,6 +28,7 @@ namespace RBX
 
 #pragma warning(pop)
 
+	// Returns the controller of the requested type, creating player and AI ones.
 	G3D::ReferenceCountedPointer<Controller> ControllerService::getController(
 	    Controller::ControllerType type, const PVInstance* controlledInstance)
 	{
@@ -62,6 +65,7 @@ namespace RBX
 		return keyDown(SDLK_RALT) || keyDown(SDLK_LALT);
 	}
 
+	// Returns the value of a control input from the primary keyboard bindings.
 	// 005ca500
 	float KeyboardPrimaryController::getValue(Controller::InputType inputType) const
 	{
@@ -120,6 +124,7 @@ namespace RBX
 		}
 	}
 
+	// Returns the value of a control input from the secondary keyboard bindings.
 	// 005ca760
 	float KeyboardSecondaryController::getValue(Controller::InputType inputType) const
 	{
@@ -168,6 +173,7 @@ namespace RBX
 		}
 	}
 
+	// Zeroes the input buffer apart from the constant input.
 	AIController::AIController(const PVInstance* controlledInstance)
 	    : SteppingController(controlledInstance),
 	      retargetTime(0.0f)
@@ -187,6 +193,7 @@ namespace RBX
 		return buffer[inputType];
 	}
 
+	// Sets track inputs to turn toward and drive at the target point.
 	void AIController::chaseTarget(const G3D::Vector3& localChasePoint)
 	{
 		float chaseAngle = atan2f(-localChasePoint.x, -localChasePoint.z);
@@ -224,6 +231,7 @@ namespace RBX
 		buffer[Controller::BACK_FORWARD_INPUT] = localChasePoint.z < 0.0f ? 0.9f : 0.0f;
 	}
 
+	// Returns the target's position relative to the controlled object.
 	G3D::Vector3 AIController::getLocalTargetPosition() const
 	{
 		G3D::Vector3 result;
@@ -242,6 +250,7 @@ namespace RBX
 		return result;
 	}
 
+	// Every few seconds, picks a new target for the AI.
 	void AIController::updateTarget(Controller::ControllerType excludeType, float time)
 	{
 		if (time < retargetTime)
@@ -277,6 +286,7 @@ namespace RBX
 		}
 	}
 
+	// Chases the target if there is one, otherwise spins in place.
 	void AIChaseController::updateBuffer(float time)
 	{
 		updateTarget(Controller::AI_CHASE_CONTROLLER, time);
@@ -293,6 +303,7 @@ namespace RBX
 		}
 	}
 
+	// Updates the flee AI so it steers directly away from its target.
 	// 005cb0e0
 	void AIFleeController::updateBuffer(float time)
 	{
@@ -330,6 +341,7 @@ namespace RBX
 		return controllerService.expired() ? NULL : controllerService.lock()->getHardwareDevice();
 	}
 
+	// Turns keyboard state into character walking, jumping and camera panning.
 	void PlayerController::onEvent(const RunService*, Heartbeat event) // 005cb530
 	{
 		const UserInputBase* hardware = getHardwareDevice();

@@ -1,3 +1,5 @@
+// Kernel.cpp
+// The physics kernel: owns bodies, points and connectors and integrates each world step.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8kernel/Connector2008.h"
@@ -9,6 +11,7 @@
 
 namespace RBX
 {
+	// Sums the kinetic energy of all bodies.
 	float Kernel::bodyKineticEnergy() const
 	{
 		float totalEnergy = 0.0;
@@ -19,6 +22,7 @@ namespace RBX
 		return totalEnergy;
 	}
 
+	// Sums the spring potential energy of all connectors.
 	float Kernel::connectorSpringEnergy() const
 	{
 		float springPotential = 0.0f;
@@ -45,6 +49,7 @@ namespace RBX
 		}
 	}
 
+	// Test mode that drives bodies back and forth in a fixed cycle.
 	void Kernel::stepMoveBodiesTest(int worldStepId)
 	{
 		if (worldStepId % Constants::worldStepsPerUiStep() == 0)
@@ -79,6 +84,7 @@ namespace RBX
 		kernelData->onConnectorAdded(c);
 	}
 
+	// Removes a connector and resets the real time connector list.
 	void Kernel::removeConnector(Connector* c)
 	{
 		kernelData->onConnectorRemoved(c);
@@ -91,6 +97,7 @@ namespace RBX
 		kernelData->points.fastRemove(point);
 	}
 
+	// Returns a shared point at that position on the body, creating one if needed.
 	Point* Kernel::newPoint(Body* _body, const G3D::Vector3& worldPos)
 	{
 		Point* nPoint = new Point(_body);
@@ -110,6 +117,7 @@ namespace RBX
 		return nPoint;
 	}
 
+	// Releases a point and deletes it when it has no owners.
 	void Kernel::deletePoint(Point* point)
 	{
 		if (point)
@@ -138,6 +146,7 @@ namespace RBX
 		}
 	}
 
+	// Removes all descendant bodies from the kernel's leaf body list.
 	// children. INFERRED name.
 	void KernelData::removeLeafBodies(Body* b)
 	{
@@ -161,6 +170,7 @@ namespace RBX
 		addLeafBodies(b);
 	}
 
+	// Adds a body and gives it the kernel time step.
 	void Kernel::insertBody(Body* b)
 	{
 		kernelData->insertBody(b);
@@ -170,6 +180,7 @@ namespace RBX
 			b->simBody->dt = dt;
 	}
 
+	// Removes a body and its leaf descendants from the simulation.
 	// result discarded (INFERRED: an unused local), bodies +0x0 fastRemove inline (kernelIndex +0x0, Array<Body*>::resize
 	void Kernel::removeBody(Body* b)
 	{
@@ -182,6 +193,7 @@ namespace RBX
 			b->simBody->dt = 0.0f;
 	}
 
+	// Counts the connector on its bodies and tracks leaf bodies.
 	void KernelData::onConnectorAdded(Connector* c)
 	{
 		for (int i = 0; i < 2; i++)
@@ -199,6 +211,7 @@ namespace RBX
 		}
 	}
 
+	// Uncounts the connector and drops leaf bodies with none left.
 	void KernelData::onConnectorRemoved(Connector* c)
 	{
 		for (int i = 0; i < 2; i++)
@@ -229,6 +242,7 @@ namespace RBX
 		kernelData->connectors2ndPass.fastRemove(c);
 	}
 
+	// Advances the simulation by one world step.
 	void Kernel::stepWorld(int worldStepId, int uiStepId, bool throttling, bool moveBodiesTest)
 	{
 		if (moveBodiesTest)

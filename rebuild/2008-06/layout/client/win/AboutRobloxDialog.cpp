@@ -1,8 +1,11 @@
+// AboutRobloxDialog.cpp
+// The About Roblox dialog.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CAboutRobloxDialog.h"
 #include "VersionInfo.h"
 #include <GLG3D/GLCaps.h>
 
+// Fills the dialog with the version and system information.
 void CAboutRobloxDialog::DoDataExchange(CDataExchange* pDX)
 {
 	if (!pDX->m_bSaveAndValidate)

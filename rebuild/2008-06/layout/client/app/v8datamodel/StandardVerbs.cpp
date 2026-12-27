@@ -1,3 +1,5 @@
+// StandardVerbs.cpp
+// Verbs that toggle mouse tools on and off.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "StandardVerbs.h"
 #include "v8datamodel/DataModel.h"
@@ -15,6 +17,7 @@
 
 namespace RBX
 {
+// Toggles the tool: clears it if active, otherwise installs a new one.
 template<class Tool, class Base> void TToolVerb<Tool, Base>::doIt(IDataState*)
 {
 	if (isChecked())
@@ -23,6 +26,7 @@ template<class Tool, class Base> void TToolVerb<Tool, Base>::doIt(IDataState*)
 		this->dataModel->getWorkspace()->setMouseCommand(newMouseCommand());
 }
 
+// True when the current mouse command is this tool.
 template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const
 {
     MouseCommand* command = this->dataModel->getWorkspace()->getCurrentMouseCommand();

@@ -1,5 +1,6 @@
+// Matrix3.cpp
+// G3D library: 3x3 matrix.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\G3Dcpp\\Matrix3.cpp"
 /**
  @file Matrix3.cpp

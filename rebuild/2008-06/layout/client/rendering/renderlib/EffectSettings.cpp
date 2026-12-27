@@ -1,3 +1,5 @@
+// EffectSettings.cpp
+// Chooses which visual effects and lights to use for the current detail level.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppUnit504/RenderEffects.h"
 
@@ -24,6 +26,7 @@ namespace RBX
 			return depthBlur.get();
 		}
 
+		// Enables effects by detail level and trims the lighting to the supported light counts.
 		G3D::ReferenceCountedPointer<G3D::Lighting> EffectSettings::update(float shadingDetail, float meshDetail,
 		    bool shadows, float cameraDistanceFromCharacters,
 		    const G3D::ReferenceCountedPointer<G3D::Lighting>& desiredLighting,

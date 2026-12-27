@@ -1,3 +1,5 @@
+// ContactManager.cpp
+// Creates contacts between primitives and answers ray and overlap queries.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/ContactManager2008.h"
 #include "leaves2008/BlockBlockContact2008.h"
@@ -9,6 +11,7 @@
 
 namespace RBX
 {
+	// Creates the contact type matching the two geometry shapes.
 	Contact* ContactManager::createContact(Primitive* p0, Primitive* p1)
 	{
 		Geometry::GeometryType type0 = p0->getGeometry()->getGeometryType();
@@ -37,6 +40,7 @@ namespace RBX
 		}
 	}
 
+	// Finds primitives whose bounds overlap a box.
 	void ContactManager::getPrimitivesTouchingExtents(
 	    const Extents& extents, const Primitive* ignore, G3D::Array<Primitive*>& found)
 	{
@@ -58,6 +62,7 @@ namespace RBX
 		spatialHash->onPrimitiveExtentsChanged(p);
 	}
 
+	// Returns true if the primitive collides with anything outside the given set.
 	bool ContactManager::intersectingOthers(
 	    Primitive* check, const std::set<Primitive*>& checkSet, float overlapIgnored)
 	{
@@ -69,6 +74,7 @@ namespace RBX
 		return false;
 	}
 
+	// Casts a ray and returns the first primitive hit.
 	Primitive* ContactManager::getHit(const G3D::Ray& worldRay, const G3D::Array<const Primitive*>* ignorePrim,
 	    const HitTestFilter* filter, G3D::Vector3& hitPoint, bool& inside) const
 	{
@@ -105,6 +111,7 @@ namespace RBX
 		world->insertContact(contact);
 	}
 
+	// Rebuilds a primitive's contacts after its shape type changes.
 	void ContactManager::onPrimitiveGeometryTypeChanged(Primitive* p)
 	{
 		G3D::Array<Contact*> newContacts;
@@ -119,6 +126,7 @@ namespace RBX
 			world->insertContact(newContacts[i]);
 	}
 
+	// Ray cast taking the ignore list as a std::vector.
 	Primitive* ContactManager::getHit(const G3D::Ray& worldRay, const std::vector<const Primitive*>* ignorePrim,
 	    const HitTestFilter* filter, G3D::Vector3& hitPoint, bool& inside) const
 	{
@@ -127,6 +135,7 @@ namespace RBX
 		return getHit(worldRay, &tempIgnore, filter, hitPoint, inside);
 	}
 
+	// Returns true if any of the primitives collides with something outside the group.
 	bool ContactManager::intersectingOthers(const G3D::Array<Primitive*>& check, float overlapIgnored)
 	{
 		std::set<Primitive*> checkSet(check.begin(), check.end());
@@ -138,6 +147,7 @@ namespace RBX
 		return false;
 	}
 
+	// Same test for a single primitive.
 	bool ContactManager::intersectingOthers(Primitive* check, float overlapIgnored)
 	{
 		std::set<Primitive*> checkSet;
@@ -145,6 +155,7 @@ namespace RBX
 		return intersectingOthers(check, checkSet, overlapIgnored);
 	}
 
+	// Ray cast with one ignored primitive and a maximum distance, also returning hit distance.
 	Primitive* ContactManager::getHitLegacy(const G3D::Ray& originDirection, const Primitive* ignorePrim,
 	    const HitTestFilter* filter, G3D::Vector3& hitPointWorld, float& distanceToHit,
 	    const float& maxSearchDepth) const
@@ -183,6 +194,7 @@ namespace RBX
 		spatialHash->onPrimitivesExtentsChanged(primitives);
 	}
 
+	// Walks the spatial hash grid along the ray looking for a hit.
 	Primitive* ContactManager::getFastHit(const G3D::Ray& ray, const G3D::Array<const Primitive*>* ignore,
 	    const HitTestFilter* filter, G3D::Vector3& hitPoint, bool& hitSurface, bool& blocked) const
 	{
@@ -217,6 +229,7 @@ namespace RBX
 		return 0;
 	}
 
+	// Finds a primitive in the ignore array.
 	static inline const Primitive* const* findIgnored(const G3D::Array<const Primitive*>& a, const Primitive* p)
 	{
 		for (int i = 0; i < a.size(); ++i)
@@ -227,6 +240,7 @@ namespace RBX
 		return &a[0] + a.size();
 	}
 
+	// Tests candidate primitives precisely and keeps the nearest hit.
 	Primitive* ContactManager::getSlowHit(const G3D::Array<Primitive*>& primitives, const G3D::Ray& unitRay,
 	    const G3D::Array<const Primitive*>* ignorePrim, const HitTestFilter* filter, G3D::Vector3& hitPoint, float maxDistance,
 	    bool& inside, bool& stopped) const

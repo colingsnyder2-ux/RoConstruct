@@ -1,3 +1,5 @@
+// ProfanityFilter.cpp
+// Loads a word blacklist from file and checks whether text contains any blacklisted word.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/ProfanityFilter.h"
 #include <boost/algorithm/string.hpp>

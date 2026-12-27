@@ -1,3 +1,5 @@
+// TimerService.cpp
+// Runs callbacks after a delay, checked on each heartbeat.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/TimerService.h"
 #include "humanoid/Humanoid2008.h"
@@ -10,6 +12,7 @@ namespace RBX
 
 	TimerService::TimerService() {}
 
+	// Queues a callback, keeping the list ordered by due time.
 	void TimerService::delay(boost::function0<void> func, double seconds)
 	{
 		Item item;
@@ -30,6 +33,7 @@ namespace RBX
 	done:;
 	}
 
+	// Runs every callback whose time has arrived.
 	void TimerService::onEvent(const RunService* source, Heartbeat event)
 	{
 		double time = G3D::System::getLocalTime();
@@ -58,6 +62,7 @@ namespace RBX
 		}
 	}
 
+	// Moves the heartbeat connection to the new service provider.
 	void TimerService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		Notifier<RunService, Heartbeat>::disconnect(runService, this);

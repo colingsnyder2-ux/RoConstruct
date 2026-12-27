@@ -1,3 +1,5 @@
+// Face.cpp
+// Quad face geometry: overlap and containment tests, and brick mesh bevel and bulge shaping.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/PBBMesh.h"
 #include "ViewNew/QuadVolumeFace.h"
@@ -16,6 +18,7 @@ namespace RBX
 			bool bulge[2];
 
 		public:
+			// Picks random normal perturbation and bulge flags for one face.
 			Face() // 004f2030
 			{
 				perturbation.x = G3D::uniformRandom(-BrickMesh::normalPerturbation, BrickMesh::normalPerturbation);
@@ -24,6 +27,7 @@ namespace RBX
 				bulge[1] = G3D::uniformRandom() > 0.5f;
 			}
 
+			// Pulls the vertex in by the bevel and tilts its normal where the face bulges.
 			void operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2&, const G3D::Vector3& size,
 			    const G3D::Vector2int16&)
 			{
@@ -48,6 +52,7 @@ namespace RBX
 		class Side : public Face
 		{
 		public:
+			// Bevels the vertex in x and z and tilts its normal where the face bulges.
 			void operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2&, const G3D::Vector3& size,
 			    const G3D::Vector2int16&)
 			{
@@ -66,6 +71,7 @@ namespace RBX
 			}
 		};
 
+		// Splits the box into one to four strips per axis based on its size.
 		PBBBuilder::PBBBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, G3D::Vector3 size,
 		    RenderSurfaceTypes surfaceTypes)
 		    : LevelBuilder(level, size, surfaceTypes)
@@ -125,6 +131,7 @@ namespace RBX
 		return ((G3D::Vector3*)this)[i];
 	}
 
+	// Snaps all four corners to the grid.
 	void Face::snapToGrid(float grid)
 	{
 		for (int i = 0; i < 4; ++i)
@@ -134,6 +141,7 @@ namespace RBX
 		}
 	}
 
+	// True when each face, projected onto the other, overlaps it within a distance tolerance.
 	bool Face::overlapWithinPlanes(const Face& f0, const Face& f1, float tolerance)
 	{
 		for (int i = 0; i < 2; ++i)
@@ -159,6 +167,7 @@ namespace RBX
 		return true;
 	}
 
+	// True if the point lies within the face's outline extruded along its normal.
 	bool Face::fuzzyContainsInExtrusion(const G3D::Vector3& point, float tolerance) const
 	{
 		RBXASSERT(tolerance >= 0.0);
@@ -175,6 +184,7 @@ namespace RBX
 		return true;
 	}
 
+	// Finds the range of the corners' distances along a normal from a point.
 	void Face::minMax(const G3D::Vector3& point, const G3D::Vector3& normal, float& min, float& max) const
 	{
 		min = 1.0e10;
@@ -189,6 +199,7 @@ namespace RBX
 		}
 	}
 
+	// True if two faces overlap along both axes by at least the given amount.
 	bool Face::hasOverlap(const Face& f0, const Face& f1, float byAtLeast)
 	{
 		for (int i = 0; i < 2; ++i)
@@ -206,6 +217,7 @@ namespace RBX
 		return true;
 	}
 
+	// True if every corner of one face is within tolerance of a corner of the other.
 	bool Face::cornersAligned(const Face& f0, const Face& f1, float tolerance)
 	{
 		RBXASSERT(tolerance > 0.0);
@@ -235,6 +247,7 @@ namespace RBX
 		return true;
 	}
 
+	// Returns the part of the other face that overlaps this one, expressed on this face.
 	Face Face::projectOverlapOnMe(const Face& other) const
 	{
 		G3D::Vector3 normal = getU();
@@ -258,6 +271,7 @@ namespace RBX
 		    (normal * maxL[1]) + (v2 * minL[0]) + this->c0, (normal * maxL[1]) + (v2 * minL[1]) + this->c0);
 	}
 
+	// Builds a face from one side of a bounding box.
 	Face Face::fromExtentsSide(const Extents& e, NormalId faceId)
 	{
 		Face face;
@@ -265,6 +279,7 @@ namespace RBX
 		return face;
 	}
 
+	// Returns the face transformed into world space.
 	Face Face::toWorldSpace(const G3D::CoordinateFrame& objectCoord) const
 	{
 		Face face;
@@ -275,6 +290,7 @@ namespace RBX
 		return face;
 	}
 
+	// Returns the face transformed into the given object's space.
 	Face Face::toObjectSpace(const G3D::CoordinateFrame& objectCoord) const
 	{
 		Face face;

@@ -1,3 +1,5 @@
+// Material.cpp
+// Render materials made of detail levels with textures, color and shine.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/Material2008.h"
 #include "RenderLib/TextureProxy2008.h"
@@ -18,6 +20,7 @@ namespace RBX
 			return levels[index];
 		}
 
+		// Picks the detail level for a quality value between 0 and 1.
 		const RenderBase::MaterialBase::Level* Material::detailLevel(float lvl) const
 		{
 			if (levelCount() == 0)
@@ -79,6 +82,7 @@ namespace RBX
 			return mTransparent;
 		}
 
+		// Returns the level's base texture, or null.
 		G3D::ReferenceCountedPointer<G3D::Texture> Material::Level::baseTexture(G3D::RenderDevice* rd) const
 		{
 			if (mBaseTexture.isNull())
@@ -92,6 +96,7 @@ namespace RBX
 			mBaseTexture = texture;
 		}
 
+		// Returns the level's alpha matte texture, or null.
 		G3D::ReferenceCountedPointer<G3D::Texture> Material::Level::matte(G3D::RenderDevice* rd) const
 		{
 			if (mMatte.isNull())
@@ -110,6 +115,7 @@ namespace RBX
 		{
 		}
 
+		// Stores the surface values and derives a matte from the texture.
 		Material::Level::Level(TextureProxyBaseRef baseTexture, G3D::Color3 color, float specular, float shiny,
 		    float reflect, float transparent)
 		    : emptyLevel(false),
@@ -128,6 +134,7 @@ namespace RBX
 
 		Material::Level::~Level() {}
 
+		// Applies the level's color, shine and textures to the render device.
 		void Material::Level::configureRenderDevice(G3D::RenderDevice* rd) const
 		{
 			rd->setColor(color());
@@ -179,6 +186,7 @@ namespace RBX
 	}
 }
 
+// Rounds up to a power of two, at least 2.
 int __fastcall roundUpToPowerOfTwo(int value)
 {
 	if (value < 2)
@@ -207,6 +215,7 @@ namespace RBX
 			return levels[index];
 		}
 
+		// Picks the detail level for a quality value between 0 and 1.
 		const RenderBase::MaterialBase::Level* Material::detailLevel(float lvl) const
 		{
 			if (levelCount() == 0)
@@ -268,6 +277,7 @@ namespace RBX
 			return mTransparent;
 		}
 
+		// Returns the level's base texture, or null.
 		G3D::ReferenceCountedPointer<G3D::Texture> Material::Level::baseTexture(G3D::RenderDevice* rd) const
 		{
 			if (mBaseTexture.isNull())
@@ -281,6 +291,7 @@ namespace RBX
 			mBaseTexture = texture;
 		}
 
+		// Returns the level's alpha matte texture, or null.
 		G3D::ReferenceCountedPointer<G3D::Texture> Material::Level::matte(G3D::RenderDevice* rd) const
 		{
 			if (mMatte.isNull())
@@ -313,6 +324,7 @@ namespace RBX
 		{
 		}
 
+		// Removes the Ogre material created for this level.
 		Material::Level::~Level()
 		{
 			if (!ogreMaterial.isNull())

@@ -1,7 +1,10 @@
+// LuaArgs.cpp
+// Converts COM variant values into Lua script arguments.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <G3D/format.h>
 #include "LuaArgs.h"
 
+// Appends a variant as a number, string, boolean, object or array argument.
 void LuaArgs::push(ATL::CComVariant value)
 {
 	switch (value.vt)

@@ -1,3 +1,5 @@
+// Mesh.cpp
+// Render mesh: shared vertex pool, detail levels, aggregation, drawing and shadow volumes.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/AggregateChunk2008.h"
 #include <OgreLogManager.h>
@@ -20,6 +22,7 @@ namespace RBX
 		bool g3dVarDirty;
 		static int vertexRefCount;
 
+		// Adds a vertex to the pool, reusing a free slot or an identical vertex when shared.
 		unsigned int Mesh::allocVertex(
 		    const G3D::Vector3& vertex, const G3D::Vector3& normal, const G3D::Vector2& tex, bool share)
 		{
@@ -56,6 +59,7 @@ namespace RBX
 			return index;
 		}
 
+		// Initialises the shared pool with one reserved shadow vertex.
 		void Mesh::initStatics()
 		{
 			visibleGeometry.vertexArray.resize(1);
@@ -67,6 +71,7 @@ namespace RBX
 			freeList.clear();
 		}
 
+		// Adds references to an existing pooled vertex.
 		unsigned int Mesh::allocVertex(unsigned int index, unsigned int count)
 		{
 			// INFERRED disabled debug check; original release code retains a no-op loop.
@@ -76,6 +81,7 @@ namespace RBX
 			return index;
 		}
 
+		// Drops a vertex reference and recycles the slot when unused.
 		void Mesh::freeVertex(unsigned int index)
 		{
 			if (!vertexRefCounts.getCArray())
@@ -100,6 +106,7 @@ namespace RBX
 
 		static bool init;
 
+		// Creates an empty mesh, initialising the shared pool on first use.
 		Mesh::Mesh()
 		{
 			if (!init)
@@ -132,6 +139,7 @@ namespace RBX
 			return Ogre::geometryContext;
 		}
 
+		// Discards the level's hardware submesh so it gets rebuilt.
 		void Mesh::Level::invalidate()
 		{
 			dirty = true;
@@ -159,6 +167,7 @@ namespace RBX
 			}
 		}
 
+		// Releases the level's vertices and hardware data.
 		Mesh::Level::~Level()
 		{
 			for (int i = 0; i < indexArray.size(); ++i)
@@ -169,6 +178,7 @@ namespace RBX
 				sharedMesh->getNumSubMeshes();
 		}
 
+		// Computes the bounding box of a set of placed mesh chunks.
 		void Mesh::computeAABounds(
 		    const std::vector<G3D::ReferenceCountedPointer<Chunk> >& chunkArray, G3D::Vector3& lo, G3D::Vector3& hi)
 		{
@@ -206,6 +216,7 @@ namespace RBX
 
 		using namespace G3D;
 
+		// Merges many placed meshes into one mesh around a common centre.
 		ReferenceCountedPointer<Mesh> Mesh::aggregate(
 		    const std::vector<ReferenceCountedPointer<Chunk> >& chunks, CoordinateFrame& frame, float& radius)
 		{
@@ -293,6 +304,7 @@ namespace RBX
 			return mesh;
 		}
 
+		// Uploads changed vertex data to the Ogre hardware buffers.
 		void Mesh::updateGeometry(Ogre::GeometryBuilder* engine)
 		{
 			if (!varDirty)
@@ -321,6 +333,7 @@ namespace RBX
 		G3D::VAR Mesh::texCoordVAR;
 		G3D::VAR Mesh::tangentVAR;
 
+		// Rebuilds the OpenGL vertex buffers when geometry changed.
 		void Mesh::makeVAR()
 		{
 			if (!g3dVarDirty)
@@ -339,6 +352,7 @@ namespace RBX
 			}
 		}
 
+		// Binds the vertex buffers to start drawing.
 		void Mesh::beginRender(G3D::RenderDevice* rd, bool useTexCoords, bool useTangent)
 		{
 			makeVAR();
@@ -356,6 +370,7 @@ namespace RBX
 				rd->setTexCoordArray(2, tangentVAR);
 		}
 
+		// Updates the reserved shadow vertex.
 		void Mesh::setShadowVertex(const G3D::Vector3& v)
 		{
 			debugAssert(visibleGeometry.vertexArray.size() > 0); // inferred disabled invariant
@@ -366,6 +381,7 @@ namespace RBX
 				vertexVAR.set(0, v);
 		}
 
+		// Draws one detail level's indices.
 		void Mesh::sendGeometry(const Level* level, G3D::RenderDevice* rd)
 		{
 			debugAssert(rd); // INFERRED disabled invariant in original release code.
@@ -378,6 +394,7 @@ namespace RBX
 				rd->sendIndices(level->primitive, level->indexArray);
 		}
 
+		// Ends indexed drawing.
 		void Mesh::endRender(G3D::RenderDevice* rd)
 		{
 			if (g3dVarDirty)
@@ -393,6 +410,7 @@ namespace RBX
 			return Ogre::geometryContext;
 		}
 
+		// Frees the mesh's Ogre submesh and its registry name.
 		Mesh::~Mesh()
 		{
 			if (subMesh)
@@ -413,6 +431,7 @@ namespace RBX
 			return levels[index].getPointer();
 		}
 
+		// Builds the shadow volume of the mesh for a directional light.
 		void Mesh::computeDirectionalShadowVolume(const G3D::CoordinateFrame& cframe, const G3D::Vector3& wsLightVector,
 		    G3D::Array<int>& indexArray, G3D::Array<G3D::Vector3>& shadowVertex, bool generateLightCap) const
 		{
@@ -512,6 +531,7 @@ namespace RBX
 {
 	namespace RenderBase
 	{
+		// Creates the Ogre submesh for a level, splitting quads into triangles.
 		void Mesh::Level::makeHWSubMesh(Ogre::GeometryBuilder* builder, Ogre::AxisAlignedBox& bounds)
 		{
 			if (dirty)

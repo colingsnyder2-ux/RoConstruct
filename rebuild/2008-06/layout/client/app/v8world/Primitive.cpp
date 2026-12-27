@@ -1,3 +1,5 @@
+// Primitive.cpp
+// Physics primitive: size, shape, anchoring, surfaces, material values and edge lists.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/Joints2008.h"
 #include "v8world/Contact2008.h"
@@ -24,6 +26,7 @@ namespace RBX
 		return i < contacts.edges.size() ? static_cast<Contact*>(contacts.edges[i]) : NULL;
 	}
 
+	// Sets dragging and tells the world if the anchored state changed.
 	void Primitive::setDragging(bool _dragging)
 	{
 		bool oldAnchored = dragging || anchored || jointAnchored;
@@ -41,6 +44,7 @@ namespace RBX
 		}
 	}
 
+	// Sets anchored and tells the world if the anchored state changed.
 	void Primitive::setAnchor(bool _anchored)
 	{
 		bool oldAnchored = dragging || anchored || jointAnchored;
@@ -58,6 +62,7 @@ namespace RBX
 		}
 	}
 
+	// Sets joint anchoring and tells the world if the anchored state changed.
 	void Primitive::setJointAnchored(bool _jointAnchored)
 	{
 		bool oldAnchored = dragging || anchored || jointAnchored;
@@ -75,6 +80,7 @@ namespace RBX
 		}
 	}
 
+	// Limits size to 512 per side and a maximum volume.
 	G3D::Vector3 Primitive::clipToSafeSize(const G3D::Vector3& newSize)
 	{
 		G3D::Vector3 answer = newSize.min(G3D::Vector3(512.0f, 512.0f, 512.0f));
@@ -84,6 +90,7 @@ namespace RBX
 		return answer;
 	}
 
+	// Sets body mass and matching inertia.
 	void Primitive::setMassInertia(float mass)
 	{
 		body->setMass(mass);
@@ -91,6 +98,7 @@ namespace RBX
 		JointK.setDirty();
 	}
 
+	// Resizes the geometry within safe limits and updates mass and the world.
 	void Primitive::setGridSize(const G3D::Vector3& gridSize)
 	{
 		G3D::Vector3 safe = clipToSafeSize(gridSize);
@@ -122,6 +130,7 @@ namespace RBX
 		return clump->getAssembly();
 	}
 
+	// Swaps the geometry shape while keeping the size.
 	void Primitive::setPrimitiveType(Geometry::GeometryType geometryType)
 	{
 		if (geometry->getGeometryType() != geometryType)
@@ -140,6 +149,7 @@ namespace RBX
 		}
 	}
 
+	// Moves the primitive; in an assembly only the root primitive can be moved.
 	void Primitive::setCoordinateFrame(const G3D::CoordinateFrame& value)
 	{
 		if (value != body->getCoordinateFrame())
@@ -166,6 +176,7 @@ namespace RBX
 		}
 	}
 
+	// Returns the first rigid joint in the list from a given edge.
 	RigidJoint* Primitive::getFirstRigidAt(Edge* start)
 	{
 		while (start != NULL)
@@ -189,6 +200,7 @@ namespace RBX
 		return getFaceInObject(objectFace).toWorldSpace(body->getPV().position);
 	}
 
+	// Returns the frame at the minimum corner of the part.
 	G3D::CoordinateFrame Primitive::getGridCorner() const
 	{
 		const G3D::CoordinateFrame& pos = body->getPV().position;
@@ -203,6 +215,7 @@ namespace RBX
 		setCoordinateFrame(G3D::CoordinateFrame(gridCorner.rotation, gridCorner.pointToWorldSpace(hVec)));
 	}
 
+	// Removes a joint or contact from both primitives.
 	void Primitive::removeEdge(Edge* e)
 	{
 		Primitive* p0 = e->getPrimitive(0);
@@ -221,6 +234,7 @@ namespace RBX
 		}
 	}
 
+	// Adds a joint or contact to both primitives.
 	void Primitive::insertEdge(Edge* e)
 	{
 		Primitive* p0 = e->getPrimitive(0);
@@ -239,6 +253,7 @@ namespace RBX
 		}
 	}
 
+	// Appends an edge and remembers its index.
 	void EdgeList::insertEdge(Edge* e)
 	{
 		e->setIndex(owner, edges.size());
@@ -246,6 +261,7 @@ namespace RBX
 		otherPrimitives.append(e->otherPrimitive(owner));
 	}
 
+	// Removes an edge by swapping the last one into its place.
 	void EdgeList::removeEdge(Edge* e)
 	{
 		int index = e->getIndex(owner);
@@ -265,6 +281,7 @@ namespace RBX
 			surfaceType[index] = value;
 	}
 
+	// Iterates joints first, then contacts.
 	Edge* Primitive::getNextEdge(Edge* prev) const
 	{
 		if (prev->getEdgeType() == Edge::JOINT)
@@ -307,6 +324,7 @@ namespace RBX
 		return Constants::getJointK(geometry->getGridSize(), type == Geometry::GEOMETRY_BALL);
 	}
 
+	// Creates ball, block or empty geometry for a type.
 	Geometry* Primitive::newGeometry(Geometry::GeometryType geometryType)
 	{
 		switch (geometryType)
@@ -370,6 +388,7 @@ namespace RBX
 	// 005e7ce0 (74 B, cdecl; declared INFERRED in Primitive2008.h): the joint twin
 	// of getContact 005e7d30 below (same shape on joints: size +0x3c, otherPrimitives data +0x44, edges data +0x38).
 
+	// Finds the contact between two primitives, searching the shorter list.
 	Contact* Primitive::getContact(Primitive* p0, Primitive* p1)
 	{
 		Primitive* least = p0->contacts.edges.size() < p1->contacts.edges.size() ? p0 : p1;
@@ -382,6 +401,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Returns the primitive on the child side of a joint.
 	Primitive* Primitive::downstreamPrimitive(Joint* joint)
 	{
 		Primitive* result = joint->getPrimitive(0);
@@ -401,6 +421,7 @@ namespace RBX
 	// and 0064a95a. It sits right before the Primitive-unit statics from 0097abc4.
 	bool Primitive::disableSleep = false;
 
+	// Creates a primitive of the given geometry type with smooth surfaces and no world.
 	// 005e8770
 	Primitive::Primitive(Geometry::GeometryType geometryType)
 	    : guidSetExternally(false),
@@ -434,6 +455,7 @@ namespace RBX
 		}
 	}
 
+	// Frees geometry, body and surface data.
 	Primitive::~Primitive()
 	{
 		Geometry::GeometryType type = geometry->getGeometryType();
@@ -474,6 +496,7 @@ namespace RBX
 	}
 
 	#pragma auto_inline(off)
+	// Returns cached loose bounds, recomputed when the body has moved.
 	const Extents& Primitive::getFastFuzzyExtents() const
 		{
 			if (fuzzyExtentsStateId != body->getStateIndex())
@@ -507,6 +530,7 @@ namespace RBX
 	}
 
 	#pragma auto_inline(on)
+	// Sets the surface controller, using a null controller for none.
 	void Primitive::setController(Controller* _controller)
 		{
 			if (!_controller)
@@ -518,6 +542,7 @@ namespace RBX
 
 	// INFERRED: 2008-layout Primitive setters.
 
+	// Sets friction and updates contacts.
 	void Primitive::setFriction(float _friction)
 	{
 		if (_friction != friction)
@@ -528,6 +553,7 @@ namespace RBX
 		}
 	}
 
+	// Sets elasticity and updates contacts.
 	void Primitive::setElasticity(float _elasticity)
 	{
 		if (_elasticity != elasticity)
@@ -549,6 +575,7 @@ namespace RBX
 		return static_cast<Contact*>(contacts.edges[i]);
 	}
 
+	// Stores per-face surface data, keeping memory only for non-empty faces.
 	void Primitive::setSurfaceData(NormalId id, const SurfaceData& newSurfaceData)
 	{
 		if (!surfaceData[id] && newSurfaceData.isEmpty())
@@ -621,6 +648,7 @@ namespace RBX
 		body->setVelocity(vel);
 	}
 
+	// Returns the joint between two primitives, or null, by scanning the shorter joint list.
 	// 005e7ce0
 	Joint* Primitive::getJoint(Primitive* p0, Primitive* p1)
 	{

@@ -1,3 +1,5 @@
+// AxisMoveTool.cpp
+// Studio tool that drags the selection along a single axis using move handles.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "axis-vector-negation/G3D/Vector3.h"
 #include "v8datamodel/Workspace.h"
@@ -12,6 +14,7 @@ namespace RBX
 {
 	char sAxisMoveTool[] = "AxisMove";
 
+	// Draws 3D move handles around the selection.
 	void AxisMoveTool::render3dAdorn(Adorn* adorn)
 	{
 		Extents box;
@@ -36,6 +39,7 @@ namespace RBX
 		return new AxisMoveTool(workspace);
 	}
 
+	// Starts dragging after a small mouse movement, then moves parts along the chosen axis.
 	void AxisMoveTool::onMouseMove(const UIEvent& event)
 	{
 		if (!dragging && (G3D::Vector2(event.mousePosition) - G3D::Vector2(mouseDownView)).length() > 4.0f)
@@ -61,6 +65,7 @@ namespace RBX
 		}
 	}
 
+	// Begins an axis drag when a handle is clicked, recording the axis and start point.
 	MouseCommand* AxisMoveTool::onMouseDown(const UIEvent& event)
 	{
 		G3D::Vector3 point;
@@ -77,6 +82,7 @@ namespace RBX
 		return ArrowToolBase::onMouseDown(event);
 	}
 
+	// Draws the 2D handle overlay.
 	void AxisMoveTool::render2d(Adorn* adorn)
 	{
 		Extents box;
@@ -88,6 +94,7 @@ namespace RBX
 		}
 	}
 
+	// Picks the drag or resize cursor according to what is under the mouse.
 	void AxisMoveTool::onMouseIdle(const UIEvent& event)
 	{
 		ArrowToolBase::onMouseIdle(event);

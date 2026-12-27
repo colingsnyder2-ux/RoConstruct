@@ -1,3 +1,5 @@
+// AdornG3D.cpp
+// G3D implementation of the 2D and 3D drawing interface, plus raw shape drawing helpers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppDraw/AdornG3D2008.h"
 #include "AppDraw/DrawPrimitives.h"
@@ -23,6 +25,7 @@ namespace RBX
 		return renderDevice->getHeight();
 	}
 
+	// Returns a texture's bounds, or an empty rect.
 	G3D::Rect2D AdornG3D::getTextureSize(TextureProxyBaseRef _texture) const
 	{
 		if (_texture.notNull())
@@ -36,6 +39,7 @@ namespace RBX
 		return G3D::Rect2D();
 	}
 
+	// Binds a texture to a unit, or unbinds it.
 	void AdornG3D::setTexture(int id, TextureProxyBaseRef _texture)
 	{
 		if (_texture.notNull())
@@ -69,6 +73,7 @@ namespace RBX
 		return font->get2DStringBounds(s, size, static_cast<G3D::GFont::Spacing>(spacing));
 	}
 
+	// Draws 2D text with the default font.
 	G3D::Vector2 AdornG3D::drawFont2D(const std::string& s, const G3D::Vector2& pos2d, double size,
 	    const G3D::Color4& color, const G3D::Color4& outline, Adorn::XAlign xalign, Adorn::YAlign yalign,
 	    Adorn::Spacing spacing) const
@@ -122,6 +127,7 @@ namespace RBX
 		G3D::Draw::axes(renderDevice, xColor, yColor, zColor, scale);
 	}
 
+	// Draws a single coloured quad.
 	void AdornG3D::quad(const G3D::Vector3& v0, const G3D::Vector3& v1, const G3D::Vector3& v2, const G3D::Vector3& v3,
 	    const G3D::Color4& color)
 	{
@@ -145,6 +151,7 @@ namespace RBX
 		renderDevice->setColor(color);
 	}
 
+	// Draws a filled sphere with GLU.
 	__declspec(noinline) void DrawPrimitives::rawSphere(float radius, G3D::RenderDevice* rd)
 	{
 		glPushMatrix();
@@ -157,6 +164,7 @@ namespace RBX
 		glPopMatrix();
 	}
 
+	// Draws a capped cylinder along the X axis with GLU.
 	void DrawPrimitives::rawCylinderAlongX(float radius, float axis, G3D::RenderDevice* rd)
 	{
 		GLUquadric* quadric;
@@ -189,6 +197,7 @@ namespace RBX
 		glPopMatrix();
 	}
 
+	// Draws a solid axis-aligned box with face normals.
 	void DrawPrimitives::rawBox(const G3D::AABox& box, G3D::RenderDevice* rd)
 	{
 		IndexBox indexBox(box.low(), box.high());
@@ -212,6 +221,7 @@ namespace RBX
 		rd->endPrimitive();
 	}
 
+	// Draws the outline of a 2D rectangle with a given thickness.
 	void DrawPrimitives::outlineRect2d(const Rect& rect, float thick, G3D::RenderDevice* rd, const G3D::Color4& color)
 	{
 		float t = rect.low.x;
@@ -240,6 +250,7 @@ namespace RBX
 		rd->endPrimitive();
 	}
 
+	// Draws a 2D line.
 	void DrawPrimitives::line2d(
 	    const G3D::Vector2& p0, const G3D::Vector2& p1, G3D::RenderDevice* rd, const G3D::Color4& color)
 	{
@@ -252,6 +263,7 @@ namespace RBX
 		rd->endPrimitive();
 	}
 
+	// Draws a filled 2D rectangle with alpha blending.
 	void DrawPrimitives::rect2d(const Rect& rect, G3D::RenderDevice* rd, const G3D::Color4& color)
 	{
 		rd->setBlendFunc(G3D::RenderDevice::BLEND_SRC_ALPHA, G3D::RenderDevice::BLEND_ONE_MINUS_SRC_ALPHA,

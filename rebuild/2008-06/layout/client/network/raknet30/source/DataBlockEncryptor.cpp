@@ -1,3 +1,5 @@
+// DataBlockEncryptor.cpp
+// RakNet library: encrypts and decrypts data blocks.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "DataBlockEncryptor.h"
 #include "CheckSum.h"

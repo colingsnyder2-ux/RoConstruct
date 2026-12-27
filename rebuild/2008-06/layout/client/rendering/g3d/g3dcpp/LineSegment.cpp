@@ -1,5 +1,6 @@
+// LineSegment.cpp
+// G3D line segment geometry: closest points and distances.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\G3Dcpp\\LineSegment.cpp"
 /**
  @file LineSegment.cpp

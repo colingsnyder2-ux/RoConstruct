@@ -1,3 +1,5 @@
+// Handle.cpp
+// Handle that holds a shared reference to an Instance, with ordering and empty tests.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8tree/Instance.h"
 

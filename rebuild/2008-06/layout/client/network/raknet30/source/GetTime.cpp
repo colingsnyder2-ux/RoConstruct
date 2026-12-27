@@ -1,3 +1,5 @@
+// GetTime.cpp
+// RakNet library: millisecond and microsecond timers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "GetTime.h"
 #ifdef _COMPATIBILITY_1

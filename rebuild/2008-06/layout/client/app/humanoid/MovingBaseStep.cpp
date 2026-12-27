@@ -1,3 +1,5 @@
+// MovingBaseStep.cpp
+// Get-up step that applies a small vertical force to the floor part under a humanoid.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <algorithm>
 
@@ -63,6 +65,7 @@ struct GettingUp
 	void update(float);
 };
 
+// Pushes the floor's body with a force scaled by the lighter of torso and floor mass.
 void GettingUp::update(float dt)
 {
 	Body* torso = human()->torso();

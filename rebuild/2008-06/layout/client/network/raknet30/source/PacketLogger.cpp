@@ -1,3 +1,5 @@
+// PacketLogger.cpp
+// RakNet library: plugin that logs network packets as text.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "PacketLogger.h"
 

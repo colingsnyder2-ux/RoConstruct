@@ -1,3 +1,5 @@
+// SpatialHash.cpp
+// Multi level spatial hash used for broad phase collision pairs and spatial queries.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/SpatialHash2008.h"
 #include "v8world/Primitive2008.h"
@@ -105,6 +107,7 @@ namespace RBX
 	}
 #endif
 
+	// Allocates the bucket tables for each level.
 	SpatialHash::SpatialHash(World* world, ContactManager* contactManager)
 	    : field0(0),
 	      world(world),
@@ -122,6 +125,7 @@ namespace RBX
 		}
 	}
 
+	// Frees all nodes and tree nodes.
 	SpatialHash::~SpatialHash()
 	{
 		for (int i = 0; i < spatialHashLevels; i++)
@@ -175,6 +179,7 @@ namespace RBX
 		}
 	}
 
+	// Finds the tree node for a grid cell in a bucket.
 	SpatialTreeNode* SpatialHash::findTreeNode(int level, int hash, const Vector3int32& grid)
 	{
 		SpatialTreeNode* node = levels[level][hash].treeNodes;
@@ -187,6 +192,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Inserts a primitive into a cell and pairs it with others there.
 	void SpatialHash::addNode(int level, Primitive* p, const Vector3int32& grid)
 	{
 		int hash = getHash(level, grid);
@@ -265,6 +271,7 @@ namespace RBX
 		maxBucket = std::max(maxBucket, numNodes);
 	}
 
+	// Takes a hash node from the free list or allocates one and sets its cell.
 	// 00659f90 (INFERRED name, `ret 0xc`; callers addNode 0065a220): a level-0 node comes from the free list +0x6c or a
 	SpatialNode* SpatialHash::newNode(int level, int hash, const Vector3int32& grid)
 	{
@@ -302,6 +309,7 @@ namespace RBX
 		return node;
 	}
 
+	// Descends the spatial tree and reports new contact pairs with primitives in occupied child cells.
 	// 00659a10 (INFERRED name, `ret 8`; callers addNode 0065a220 and itself): for every child cell present in the tree node
 	void SpatialHash::addTreePairs(SpatialTreeNode* tree, Primitive* p)
 	{
@@ -365,6 +373,7 @@ namespace RBX
 		return intersects(&high->oldSpatialMin, &lowBox.first);
 	}
 
+	// Places a new primitive in every cell its bounds cover.
 	void SpatialHash::onPrimitiveAdded(Primitive* p)
 	{
 		Vector3int32 newMin;
@@ -391,6 +400,7 @@ namespace RBX
 			onPrimitiveExtentsChanged(primitives[i], primitives[i]->fuzzyExtents);
 	}
 
+	// Updates the cells when a primitive's bounds move.
 	void SpatialHash::onPrimitiveExtentsChanged(Primitive* p, const Extents& fuzzyExtents)
 	{
 		int level = p->spatialNodes->level;
@@ -421,6 +431,7 @@ namespace RBX
 	int spatialHashAnchoredSize =
 	    0x20; // 009625b4 INFERRED name; original initial value 0x20 (path_verify DATA_CONTENT)
 
+	// Picks the hash level so a primitive covers few enough cells.
 	void sub_00659b60(int& level, Primitive* prim, const Extents& extents, Vector3int32& lo, Vector3int32& hi)
 	{
 		level = 0;
@@ -437,6 +448,7 @@ namespace RBX
 		}
 	}
 
+	// Adds and removes nodes for the cells that differ between old and new boxes.
 	void SpatialHash::changeMinMax(
 	    int level, Primitive* p, const SpatialBox& change, const SpatialBox& oldBox, const SpatialBox& newBox)
 	{
@@ -463,6 +475,7 @@ namespace RBX
 		}
 	}
 
+	// Removes a primitive's nodes and releases its contacts.
 	void SpatialHash::onPrimitiveRemoved(Primitive* p)
 	{
 		while (p->spatialNodes != NULL)
@@ -484,6 +497,7 @@ namespace RBX
 			contactManager->onReleasePair(p, extraNodes[i]);
 	}
 
+	// Collects the primitives in one cell.
 	void SpatialHash::getPrimitivesAtGrid(int level, const Vector3int32& grid, G3D::Array<Primitive*>& found)
 	{
 		int hash = getHash(level, grid);
@@ -496,6 +510,7 @@ namespace RBX
 		}
 	}
 
+	// Collects the primitives in the matching cell at every level.
 	void SpatialHash::getPrimitivesAtAllLevels(const Vector3int32& grid, G3D::Array<Primitive*>& found)
 	{
 		Vector3int32 levelGrid = grid;
@@ -541,6 +556,7 @@ namespace RBX
 	{
 	}
 
+	// Sets one of the edge's two primitives.
 	void Edge::setPrimitive(int i, Primitive* p)
 	{
 		if (i == 0)
@@ -554,6 +570,7 @@ namespace RBX
 
 namespace RBX
 {
+	// Unlinks a tree node and returns it to the free list.
 	void SpatialHash::releaseTreeNode(SpatialTreeNode* node)
 	{
 		SpatialTreeNode** temp = &levels[node->level][node->hashId].treeNodes;
@@ -564,6 +581,7 @@ namespace RBX
 		freeTreeNodes = node;
 	}
 
+	// Unlinks a node from its bucket chain.
 	void SpatialHash::removeNodeFromHash(SpatialNode* remove)
 	{
 		SpatialNode** temp = &levels[remove->level][remove->hashId].nodes;
@@ -572,6 +590,7 @@ namespace RBX
 		*temp = remove->nextHashLink;
 	}
 
+	// Finds a primitive's node for a given cell.
 	SpatialNode* SpatialHash::findNode(Primitive* p, const Vector3int32& grid)
 	{
 		int level = p->spatialNodes->level;
@@ -637,6 +656,7 @@ namespace RBX
 		return (int)floor((float)(value * scale));
 	}
 
+	// Advances to the next grid cell along a ray.
 	bool SpatialHash::getNextGrid(Vector3int32& grid, const G3D::Ray& unitRay, float maxDistance)
 	{
 		int low[3];
@@ -676,6 +696,7 @@ namespace RBX
 
 	void SpatialHash::onAllPrimitivesMoved() {}
 
+	// Takes a tree node from the free list or allocates one.
 	SpatialTreeNode* SpatialHash::newTreeNode(int level, int hash, const Vector3int32& grid)
 	{
 		SpatialTreeNode* node = freeTreeNodes;
@@ -715,6 +736,7 @@ namespace RBX
 		return node;
 	}
 
+	// Collects the primitives in all cells overlapping a box.
 	void SpatialHash::getPrimitivesTouchingExtents(
 	    const Extents& extents, const Primitive* ignore, G3D::Array<Primitive*>& found)
 	{
@@ -752,6 +774,7 @@ namespace RBX
 		}
 	}
 
+	// Converts a cell range from one level to a coarser one.
 	std::pair<Vector3int32, Vector3int32> __cdecl sub_00659370(
 	    int fromLevel, int toLevel, const std::pair<Vector3int32, Vector3int32>& source)
 	{
@@ -770,6 +793,7 @@ namespace RBX
 		return std::pair<Vector3int32, Vector3int32>(first, second);
 	}
 
+	// Removes a child from parent tree nodes when a cell empties.
 	void SpatialHash::removeTreeChild(int level, const Vector3int32& grid)
 		{
 			for (int i = level + 1; i < spatialHashLevels; i++)
@@ -791,6 +815,7 @@ namespace RBX
 		}
 }
 
+// Returns true if two integer boxes overlap.
 bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b)
 {
 	if (a[0].x <= b[1].x && a[0].y <= b[1].y && a[0].z <= b[1].z && a[1].y >= b[0].y && a[1].x >= b[0].x &&

@@ -1,3 +1,5 @@
+// Surfaces.cpp
+// Part surface properties and the enum property descriptors used to reflect them.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "v8datamodel/PartInstance.h"
@@ -10,6 +12,7 @@ namespace RBX { namespace Reflection {
 		return EnumDesc<Controller::InputType>::singleton();
 	}
 
+		// Casts a script value to a surface type or throws a cast error.
 		template<>
 		SurfaceType& Value::genericConvert<SurfaceType>()
 		{
@@ -24,6 +27,7 @@ namespace RBX { namespace Reflection {
 			    "Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<SurfaceType>().tag.name.c_str()));
 		}
 
+		// Casts a script value to a surface input type or throws a cast error.
 		template<>
 		Controller::InputType& Value::genericConvert<Controller::InputType>()
 		{
@@ -213,6 +217,7 @@ namespace RBX { namespace Reflection {
 			return Reflection::EnumDesc<Enum>::singleton().convertToString(getValue(instance));
 		}
 
+		// Parses an enum name and sets the property.
 		virtual bool setStringValue(Reflection::DescribedBase* instance, const std::string& text) const
 		{
 			Enum val;
@@ -229,6 +234,7 @@ namespace RBX { namespace Reflection {
 			element->setValue(getValue(instance));
 		}
 
+		// Loads an enum property from XML, accepting either its name or number.
 		virtual void readValue(Reflection::DescribedBase* instance, const XmlElement* element, IReferenceBinder&) const
 		{
 			if (!element->isXsiNil())
@@ -257,6 +263,7 @@ namespace RBX { namespace Reflection {
 			return Reflection::EnumDesc<Enum>::singleton().convertToIndex(getValue(instance));
 		}
 
+		// Sets the property from an enum item's position in its list.
 		virtual bool setIndexValue(Reflection::DescribedBase* instance, unsigned index) const
 		{
 			Enum val;
@@ -274,6 +281,7 @@ namespace RBX { namespace Reflection {
 			return Reflection::EnumDesc<Enum>::singleton().convertToItem(getValue(instance));
 		}
 
+		// Sets the property from an interned enum name.
 		virtual bool setStringValue(Reflection::DescribedBase* instance, const Name& name) const
 		{
 			Enum val;
@@ -287,6 +295,7 @@ namespace RBX { namespace Reflection {
 
 		virtual int getEnumValue(const Reflection::DescribedBase* instance) const { return getValue(instance); }
 
+		// Sets the property from a number if it is a valid enum value.
 		virtual bool setEnumValue(Reflection::DescribedBase* instance, int intValue) const
 		{
 			if (Reflection::EnumDesc<Enum>::singleton().isValue(intValue))
@@ -381,6 +390,7 @@ namespace RBX { namespace Reflection {
 		return false;
 	}
 
+	// Returns the surface type property descriptor for the given face.
 	// 005eca30
 	const Reflection::PropertyDescriptor& Surfaces::getSurfaceType(NormalId face) const
 	{
@@ -402,6 +412,7 @@ namespace RBX { namespace Reflection {
 		}
 	}
 
+	// Returns the surface input property descriptor for the given face.
 	// 005eca90
 	const Reflection::PropertyDescriptor& Surfaces::getSurfaceInput(NormalId face) const
 	{
@@ -423,6 +434,7 @@ namespace RBX { namespace Reflection {
 		}
 	}
 
+	// Returns the first surface parameter property descriptor for the given face.
 	// 005ecaf0
 	const Reflection::PropertyDescriptor& Surfaces::getParamA(NormalId face) const
 	{
@@ -444,6 +456,7 @@ namespace RBX { namespace Reflection {
 		}
 	}
 
+	// Returns the second surface parameter property descriptor for the given face.
 	// 005ecb50
 	const Reflection::PropertyDescriptor& Surfaces::getParamB(NormalId face) const
 	{

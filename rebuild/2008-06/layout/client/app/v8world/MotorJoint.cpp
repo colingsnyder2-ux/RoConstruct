@@ -1,3 +1,5 @@
+// MotorJoint.cpp
+// Motor joint: a revolute link driven toward a desired angle.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/Joints2008.h"
 #include "v8world/Primitive2008.h"
@@ -6,6 +8,7 @@
 
 namespace RBX
 {
+	// True if both joint frames coincide in position and axis.
 	bool MotorJoint::isAligned()
 	{
 		G3D::CoordinateFrame baseWorld = getPrimitive(0)->getCoordinateFrame() * jointCoord0;
@@ -19,6 +22,7 @@ namespace RBX
 		return false;
 	}
 
+	// Rebuilds the revolute link in the right parent-child order at the current angle.
 	RBX::RevoluteLink* MotorJoint::resetLink()
 	{
 		int reversed = getPrimitive(1)->getBody()->getParent() != getPrimitive(0)->getBody();
@@ -34,6 +38,7 @@ namespace RBX
 		delete link;
 	}
 
+	// Sets the motor angle and updates the live link.
 	void MotorJoint::setCurrentAngle(float value)
 	{
 		if (currentAngle != value)
@@ -44,6 +49,7 @@ namespace RBX
 		}
 	}
 
+	// Turns toward the desired angle by at most the max velocity each step.
 	void MotorJoint::stepUi(int uiStepId)
 	{
 		float velocity = fabs(maxVelocity);

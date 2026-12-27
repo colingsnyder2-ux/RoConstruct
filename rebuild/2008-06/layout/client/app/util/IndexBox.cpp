@@ -1,3 +1,5 @@
+// IndexBox.cpp
+// Box stored as eight indexed corners.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "leaves2008/IndexBox2008.h"
 
@@ -16,6 +18,7 @@ namespace RBX
 	const int IndexBox::INDEXBOX_FACE_EDGE_TO_NORMAL[6][4] = {
 	    {1, 2, 4, 5}, {0, 5, 3, 2}, {1, 3, 4, 0}, {1, 5, 4, 2}, {2, 3, 5, 0}, {0, 4, 3, 1}};
 
+	// Fills the eight corners from the minimum and maximum points.
 	IndexBox::IndexBox(const G3D::Vector3& min, const G3D::Vector3& max)
 	{
 		corner[0].x = corner[1].x = corner[2].x = corner[3].x = max.x;
@@ -28,6 +31,7 @@ namespace RBX
 		corner[1].z = corner[3].z = corner[5].z = corner[7].z = min.z;
 	}
 
+	// Returns the four corners of one face.
 	void IndexBox::getFaceCorners(int f, G3D::Vector3& v0, G3D::Vector3& v1, G3D::Vector3& v2, G3D::Vector3& v3) const
 	{
 		v0 = corner[INDEXBOX_FACE_TO_VERTEX[f][0]];

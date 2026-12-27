@@ -1,3 +1,5 @@
+// GeometryService.cpp
+// Spatial queries on the workspace: parts in a box and ray hit points.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/GeometryService.h"
 #include "v8datamodel/Workspace.h"
@@ -19,6 +21,7 @@ namespace RBX
 			workspace = newProvider->create<Workspace>();
 	}
 
+	// Collects the parts touching a box.
 	void GeometryService::getPartsTouchingExtents(
 	    const Extents& extents, const Primitive* ignore, G3D::Array<PartInstance*>& result)
 	{
@@ -32,6 +35,7 @@ namespace RBX
 		}
 	}
 
+	// Casts a ray that ignores one model and non-colliding parts and returns the hit point.
 	G3D::Vector3 GeometryService::getHitLocationFilterStairs(Instance* filterModel, G3D::Ray ray)
 	{
 		if (!workspace)

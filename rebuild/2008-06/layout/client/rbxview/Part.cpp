@@ -1,3 +1,5 @@
+// Part.cpp
+// Render chunks for parts, decals and textures that rebuild as their instances change.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef OGRE_NONCLIENT_BUILD
 #define CHUNK_HEADER_INLINES_SORT_VALUE
@@ -42,6 +44,7 @@ namespace RBX
 {
 	namespace ViewNew
 	{
+		// Returns the part's render material, rebuilding it when invalidated.
 		// 004eb190
 		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Part::getMaterial()
 		{
@@ -229,6 +232,7 @@ namespace RBX
 				partInstance->Notifier<PartInstance, CanAggregateChanged>::removeListener(this);
 		}
 
+		// Invalidates mesh or material when a visual property changes.
 		void Part::onPropertyChanged(const Reflection::PropertyDescriptor* descriptor)
 		{
 			PartChunk::onPropertyChanged(descriptor);
@@ -251,6 +255,7 @@ namespace RBX
 			invalidateMesh();
 		}
 
+		// True for plain blocks under 30 studs per side, which can use the mega texture.
 		bool Part::usesMegaTexture() const
 		{
 			if (specialShape == NULL && partInstance->getPartType() == RBX::Part::BLOCK_PART)
@@ -265,6 +270,7 @@ namespace RBX
 			return false;
 		}
 
+		// Updates the chunk's sleeping state and sort order when clumping changes.
 		void Part::onEvent(const PartInstance* source, CanAggregateChanged event)
 		{
 			{
@@ -283,6 +289,7 @@ namespace RBX
 			}
 		}
 
+		// Invalidates mesh or material when a texture property changes.
 		void Texture::onTexturePropertyChanged(const Reflection::PropertyDescriptor* descriptor)
 		{
 			if (*descriptor == FaceInstance::prop_Face)
@@ -294,6 +301,7 @@ namespace RBX
 				invalidateMesh();
 		}
 
+		// Creates the part's chunk and sets sleeping and sort order from whether it can clump.
 		Part::Part(const boost::shared_ptr<PartInstance>& partInstance, ViewBase* view)
 		    : PartChunk(0.0f, partInstance, view)
 		{
@@ -320,6 +328,7 @@ namespace RBX
 
 namespace RBX
 {
+	// Calls the function on a snapshot of the instance's children.
 	// 004e7ed0 (instance for boost::bind(&PartChunk::onChildAdded, this, _1), called by the PartChunk ctor 004eaae0).
 	// INFERRED: body of the template the profile v8tree/Instance.h only declares; the shape follows that header's visitDescendents (read the copy-on-write children, end before begin) without the recursion.
 	template<class Function>
@@ -337,6 +346,7 @@ namespace RBX
 
 	namespace ViewNew
 	{
+		// Removes the chunk once its part leaves the workspace.
 		void PartChunk::onAncestorChanged(boost::shared_ptr<Instance> ancestor)
 		{
 			Workspace* workspace = Workspace::findWorkspace(partInstance.get());
@@ -362,6 +372,7 @@ namespace RBX
 			}
 		}
 
+		// Returns the mesh, building it first if needed.
 		G3D::ReferenceCountedPointer<RenderBase::Mesh> PartChunk::getMesh()
 		{
 			if (mesh.isNull())
@@ -369,6 +380,7 @@ namespace RBX
 			return mesh;
 		}
 
+		// Discards the mesh so the scene rebuilds it.
 		void PartChunk::invalidateMesh()
 		{
 			if (partInstance)
@@ -385,6 +397,7 @@ namespace RBX
 			}
 		}
 
+		// Discards the material so the scene rebuilds it.
 		void PartChunk::invalidateMaterial()
 		{
 			if (partInstance)
@@ -402,6 +415,7 @@ namespace RBX
 			}
 		}
 
+		// Invalidates mesh, material or position depending on which part property changed.
 		void PartChunk::onPropertyChanged(const Reflection::PropertyDescriptor* descriptor)
 		{
 			if (descriptor == &PartInstance::prop_Size)
@@ -428,6 +442,7 @@ namespace RBX
 			}
 		}
 
+		// Adds the chunk to the scene and subscribes to the part's events.
 		PartChunk::PartChunk(float polygonOffset, const boost::shared_ptr<PartInstance>& partInstance, ViewBase* view)
 		    : RenderBase::Chunk(polygonOffset),
 		      partInstance(partInstance),
@@ -448,6 +463,7 @@ namespace RBX
 				partInstance->visitChildren(boost::bind(&PartChunk::onChildAdded, this, _1));
 		}
 
+		// Creates a texture overlay chunk and watches the texture instance.
 		Texture::Texture(RBX::Texture* decal, PartInstance* partInstance, ViewBase* view)
 		    : PartChunk(-0.1f, shared_from(partInstance), view),
 		      decal(shared_from(decal))
@@ -516,6 +532,7 @@ namespace RBX
 {
 	namespace ViewNew
 	{
+		// Drops the special shape mesh when that child is removed.
 		void PartChunk::onChildRemoved(boost::shared_ptr<Instance> child)
 		{
 			if (child.get() == specialShape)
@@ -553,6 +570,7 @@ namespace RBX
 			return a > b ? a : b;
 		}
 
+		// Builds the decal's mesh on its face of the part.
 		void Decal::updateMesh()
 		{
 			if (!partInstance)
@@ -612,6 +630,7 @@ namespace RBX
 				mesh->meshKind = 4;
 		}
 
+		// Builds the tiled texture mesh on its face of the part.
 		void Texture::updateMesh()
 		{
 			if (!partInstance)
@@ -671,6 +690,7 @@ namespace RBX
 
 // INFERRED: original Decal::getMaterial reads writable global 0x009326f8 (confirmed by original data-reference scan).
 
+		// Loads the texture content and builds its material when invalid.
 		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Texture::getMaterial()
 		{
 			RequestResult status;
@@ -710,6 +730,7 @@ namespace RBX
 		    const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color, const int* indices,
 		    const float* rectangles, const int* flags, float margin);
 
+		// Maps a surface type to its render surface type.
 		static inline RenderSurfaceType renderSurfaceType(SurfaceType type)
 		{
 			switch (type)
@@ -732,6 +753,7 @@ namespace RBX
 			types.data = (types.data & static_cast<unsigned short>(~(7u << (3 * id)))) | (type << (3 * id));
 		}
 
+		// Rebuilds the part's render mesh from its shape, size and surface types.
 		// 004ef930
 		void Part::updateMesh()
 		{

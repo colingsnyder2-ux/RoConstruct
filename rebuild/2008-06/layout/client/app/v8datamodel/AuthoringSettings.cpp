@@ -1,3 +1,5 @@
+// AuthoringSettings.cpp
+// Writes all global settings and their values to the log.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AuthoringSettings.h"
 #include "v8datamodel/GlobalSettings.inl"
@@ -35,6 +37,7 @@ inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescr
 
 namespace
 {
+	// Logs one property's category, name and value.
 	void logProperty(RBX::Reflection::ConstProperty property)
 	{
 		if (property.getDescriptor().hasStringValue())
@@ -46,6 +49,7 @@ namespace
 		}
 	}
 
+	// Logs a settings object and all its properties.
 	void logChild(boost::shared_ptr<RBX::Instance> instance)
 	{
 		RBX::Log::current()->writeEntry(
@@ -54,6 +58,7 @@ namespace
 	}
 }
 
+// Logs every global settings object between header and footer lines.
 void nativeLogGlobalSettings()
 {
 	RBX::Log::current()->writeEntry(

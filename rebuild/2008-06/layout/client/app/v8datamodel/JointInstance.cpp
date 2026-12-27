@@ -1,3 +1,5 @@
+// JointInstance.cpp
+// Joint instances such as welds, snaps and motors that wrap physics joints.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
 #include "v8datamodel/JointInstance.h"
@@ -83,6 +85,7 @@ namespace RBX
 		}
 	}
 
+	// Wraps a physics joint, taking ownership of it and remembering the two connected parts.
 	// 005e3870
 	JointInstance::JointInstance(Joint* joint) : joint(joint)
 	{
@@ -226,6 +229,7 @@ namespace RBX
 	static Reflection::PropDescriptor<Motor, float> prop_DesiredAngle("DesiredAngle", "Data", &Motor::getDesiredAngle,
 	    &Motor::setDesiredAngle, Reflection::PropertyDescriptor::STANDARD);
 
+	// Sets the motor's current angle.
 	void Motor::setCurrentAngle(float value)
 	{
 		MotorJoint* mj = static_cast<MotorJoint*>(joint);
@@ -236,6 +240,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the desired angle, ignoring changes within a small tolerance.
 	void Motor::setDesiredAngle(float value)
 	{
 		MotorJoint* mj = static_cast<MotorJoint*>(joint);
@@ -255,6 +260,8 @@ namespace RBX
 {
 	Motor::Motor(Joint* joint) : DescribedCreatable<Motor, JointInstance, sMotor>(joint) {}
 	float Motor::getMaxVelocity() const { return static_cast<MotorJoint*>(joint)->maxVelocity; }
+
+	// Sets the motor's maximum velocity.
 	void Motor::setMaxVelocity(float value)
 	{
 		if (value != getMaxVelocity())

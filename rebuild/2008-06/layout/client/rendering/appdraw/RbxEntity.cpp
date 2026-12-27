@@ -1,3 +1,5 @@
+// RbxEntity.cpp
+// Ogre entity subclass: sub-entities, shadow casting and level of detail.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef OGRE_NONCLIENT_BUILD
 #include "OgreRbx/RbxEntity2008.h"
@@ -32,6 +34,7 @@ namespace Ogre
 		mHistory = history;
 	}
 
+	// Sets default level-of-detail and culling values.
 	RbxEntity::RbxEntity()
 	{
 		mLodBudget = 20.0f;
@@ -42,6 +45,7 @@ namespace Ogre
 		mMinimumLod = 888;
 	}
 
+	// Deletes its sub-entities.
 	RbxEntity::~RbxEntity()
 	{
 		for (int i = 0; i < (int)getNumSubEntities(); ++i)
@@ -60,6 +64,7 @@ namespace Ogre
 			mSubEntityList[i]->setVisible(visible);
 	}
 
+	// Creates a sub-entity for a submesh and copies its material.
 	SubEntity* RbxEntity::createSubEntity(SubMesh* subMesh, unsigned int lod)
 	{
 		RbxSubEntity* subEntity = new RbxSubEntity(this, subMesh, lod);
@@ -78,6 +83,7 @@ namespace Ogre
 		bool operator<(const RankedShadow& rhs) const { return priority < rhs.priority; }
 	};
 
+	// Collects the shadow casters this entity contributes for a camera and light.
 	void RbxEntity::collect(Camera* camera, Light* light, std::vector<ShadowCaster*>& output)
 	{
 		output.erase(output.begin(), output.end());
@@ -306,6 +312,7 @@ namespace Ogre
 		mSubEntityList.clear();
 	}
 
+	// Removes and deletes one sub-entity.
 	void RbxEntity::removeSubEntity(RbxSubEntity* subEntity)
 	{
 		for (SubEntityList::iterator it = mSubEntityList.begin(); it != mSubEntityList.end(); ++it)

@@ -1,3 +1,5 @@
+// Client.cpp
+// Network client: connects to a server, handles packets and disconnects.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8tree/Instance.h"
 
@@ -39,6 +41,7 @@ namespace RBX
 			typedef void CallbackSignature(std::string, int, std::string);
 
 		public:
+			// Declares a three-argument signal with its argument names and types.
 			SignalDesc(const char* name, const char* arg1name, const char* arg2name, const char* arg3name)
 			    : SignalDescImpl<3, CallbackSignature>(Class::classDescriptor(), name)
 			{
@@ -59,6 +62,7 @@ namespace RBX
 		{
 		}
 
+		// Packs the three signal arguments into a list for a script slot.
 		template<typename CallbackSignature>
 		void SignalDescImpl<3, CallbackSignature>::GenericSlotAdapter::operator()(
 		    typename boost::function_traits<CallbackSignature>::arg1_type a1,
@@ -93,6 +97,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Disconnects and shuts down when leaving a provider, and sets up networking on joining one.
 		// 0049fe50
 		void Client::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
@@ -138,6 +143,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Starts the network client and connects to a server, requiring permission for non-local addresses.
 		// 004a0a70
 		void Client::connect(std::string server, int serverPort, int clientPort, int threadSleepTime)
 		{
@@ -189,6 +195,7 @@ namespace RBX
 	{
 		std::string API::version;
 
+		// Stores the protocol version and forces network classes to register.
 		void API::init(const char* v)
 		{
 			version = v;
@@ -239,6 +246,7 @@ namespace RBX
 			rakPeer->CloseConnection(serverId, true, 0);
 		}
 
+		// Closes the server connection and removes replicators.
 		void Client::disconnect(int blockDuration)
 		{
 			removeAllChildren();
@@ -266,6 +274,7 @@ namespace RBX
 			return v;
 		}
 
+		// Handles connection results from RakNet, including accept, rejection and disconnect.
 		PluginReceiveResult Client::OnReceive(RakPeerInterface* peer, Packet* packet)
 		{
 			PluginReceiveResult result = PluginInterface::OnReceive(peer, packet);

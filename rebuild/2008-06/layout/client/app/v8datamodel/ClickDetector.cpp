@@ -1,3 +1,5 @@
+// ClickDetector.cpp
+// ClickDetector: makes parts clickable and fires the mouse click event.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/ClickDetector.h"
 #include "v8datamodel/PartInstance.h"
@@ -34,6 +36,7 @@ namespace RBX
 			event_MouseClick.fire(this);
 	}
 
+	// Fires the click if within range, on the client and, where allowed, the server.
 	void ClickDetector::click(PartInstance* part, float distance)
 	{
 		if (distance < maxActivationDistance)
@@ -45,6 +48,7 @@ namespace RBX
 		}
 	}
 
+	// Looks up the part's ancestors for a detector in range, optionally clicking it.
 	bool ClickDetector::isClickable(PartInstance* part, float distance, bool raiseClickedEvent)
 	{
 		if (part)

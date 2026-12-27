@@ -1,3 +1,5 @@
+// HumanoidState.cpp
+// Humanoid state machine: transitions, floor and ladder detection, altitude and debug drawing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8datamodel/PartInstance.h"
@@ -62,6 +64,7 @@ namespace RBX
 			return (speed38 < speed3c * 0.5f) || (speed38 > speed3c * 2.0f);
 		}
 
+		// Returns the walk velocity from the humanoid's walk direction, remembering the previous speed.
 		// 00643b60
 		G3D::Vector3 HumanoidState::computeWalkVelocity()
 		{
@@ -122,6 +125,7 @@ namespace RBX
 			}
 		}
 
+		// Casts a ray into the world and returns the part it hits, if any.
 		// 00643f10
 		boost::shared_ptr<PartInstance> HumanoidState::floorPartFromRay(const G3D::Ray& ray, float maxDistance)
 		{
@@ -134,6 +138,7 @@ namespace RBX
 			return result;
 		}
 
+		// Returns true if the torso or head is intersecting anything outside the character.
 		// 006444f0
 		bool HumanoidState::onFloorStep()
 		{
@@ -152,6 +157,7 @@ namespace RBX
 			return false;
 		}
 
+		// Updates limb flags, finds the floor and its motion, and checks for climbables before a step.
 		// 006451c0
 		void HumanoidState::preStep(float dt)
 		{
@@ -188,6 +194,7 @@ namespace RBX
 				floorFound = findClimbable(NULL);
 		}
 
+		// Creates the humanoid state object that matches the given state type.
 		// 00643660
 		HumanoidState* HumanoidState::create(int stateType, Humanoid* humanoid)
 		{
@@ -228,6 +235,7 @@ namespace RBX
 			return new Running(humanoid);
 		}
 
+		// True when the torso has tilted far from upright.
 		bool HumanoidState::tipped() const
 		{
 			if (getRatio() < 0.85f)
@@ -235,6 +243,7 @@ namespace RBX
 			return false;
 		}
 
+		// True when the torso is close to upright.
 		bool HumanoidState::upright() const
 		{
 			if (getRatio() > 0.9f)
@@ -253,6 +262,7 @@ namespace RBX
 {
 	namespace HUMAN
 	{
+		// Walks the transition table, switching to each new state whose event condition holds.
 		void HumanoidState::transition(std::auto_ptr<HumanoidState>& state, float dt)
 		{
 			int current = state->getStateType();
@@ -279,6 +289,7 @@ namespace RBX
 			}
 		}
 
+		// Runs one tick: pre-step, state transitions, then the current state's step.
 		void HumanoidState::stepState(std::auto_ptr<HumanoidState>& state, float dt, Controller* controller)
 		{
 			state->preStep(dt);
@@ -286,6 +297,7 @@ namespace RBX
 			state->onStep(dt, controller);
 		}
 
+		// Returns the floor part's velocity at the contact point, scaled by world throttle.
 		Velocity HumanoidState::getFloorVelocity(float dt)
 		{
 			PartInstance* part = floorPart.get();
@@ -302,6 +314,7 @@ namespace RBX
 			return Velocity::zero();
 		}
 
+		// Sets the throttle flag on the bodies of the head, torso and limbs.
 		void HumanoidState::setLimbFlag(bool value)
 		{
 			if (!humanoid)
@@ -328,6 +341,7 @@ namespace RBX
 			return 1.0f;
 		}
 
+		// Ray-test filter that skips dragged, sleep-capable and own-assembly primitives.
 		HitTestFilter::Result HumanoidState::filterResult(const Primitive* testMe) const
 		{
 			const Primitive* torso = humanoid->getTorsoPrimitive();
@@ -338,6 +352,7 @@ namespace RBX
 			return result;
 		}
 
+		// Returns the height the torso should sit at above the floor, given torso and leg sizes.
 		float HumanoidState::getDesiredAltitude()
 		{
 			float altitude = floorTouchInWorld.y;
@@ -350,6 +365,7 @@ namespace RBX
 			return altitude;
 		}
 
+		// True if the instance is anywhere below the given ancestor.
 		static inline bool donorIsDescendentOf(const Instance* instance, const Instance* ancestor)
 		{
 			Instance* thisParent = instance->getParent();
@@ -361,6 +377,7 @@ namespace RBX
 				return false;
 		}
 
+		// Checks for touching parts in a box just in front of the torso that could be climbed.
 		bool HumanoidState::climbableInFront(Adorn* adorn)
 		{
 			const G3D::CoordinateFrame& torso = humanoid->getTorsoBody()->getCoordinateFrame();
@@ -391,6 +408,7 @@ namespace RBX
 			return false;
 		}
 
+		// Casts rays below the torso to find the floor part and contact point.
 		void HumanoidState::findFloor()
 		{
 			if (!humanoid->getTorsoBody())
@@ -421,6 +439,7 @@ namespace RBX
 			}
 		}
 
+		// Casts rays up the front of the torso to decide whether there is a ladder-like surface.
 		bool HumanoidState::findClimbable(Adorn* adorn)
 		{
 			Body* torsoBody = humanoid->getTorsoBody();
@@ -481,6 +500,7 @@ namespace RBX
 			return false;
 		}
 
+		// Debug drawing of the floor part, contact point and climb tests.
 		void HumanoidState::render3dAdorn(Adorn* adorn)
 		{
 			if (flag10 && Network::Players::backendProcessing(humanoid, true))
@@ -500,6 +520,7 @@ namespace RBX
 			}
 		}
 
+	// Evaluates whether the condition for a given transition event is currently true.
 	bool HumanoidState::canTransition(int event)
 	{
 		switch (event)

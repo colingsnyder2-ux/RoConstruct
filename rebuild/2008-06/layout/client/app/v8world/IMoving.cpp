@@ -1,3 +1,5 @@
+// IMoving.cpp
+// Tracks moving objects and puts them to sleep after they stop.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/IMoving.h"
 
@@ -13,6 +15,7 @@ namespace RBX
 		moving.insert(iMoving);
 	}
 
+	// Ends aggregation and tells the manager the object moved.
 	void IMoving::makeMoving()
 	{
 		onCanAggregateChanged(false);
@@ -20,6 +23,7 @@ namespace RBX
 			iMovingManager->moved(this);
 	}
 
+	// Wakes a sleeping object and adds it to the moving set.
 	void IMoving::notifyMoved(void)
 	{
 		if (stepsToSleep == 0)
@@ -38,6 +42,7 @@ namespace RBX
 		current = moving.end();
 	}
 
+	// Removes an object from the moving set while keeping the iterator valid.
 	void IMovingManager::remove(IMoving* iMoving)
 	{
 		if (current != moving.end() && *current == iMoving)
@@ -46,6 +51,7 @@ namespace RBX
 			moving.erase(iMoving);
 	}
 
+	// Counts down each moving object and removes those that reached sleep.
 	void IMovingManager::onMovingHeartbeat()
 	{
 		current = moving.begin();
@@ -66,6 +72,7 @@ namespace RBX
 		}
 	}
 
+	// Moves the object from one moving manager to another.
 	void IMoving::setMovingManager(IMovingManager* _iMovingManager)
 	{
 		if (iMovingManager != 0)

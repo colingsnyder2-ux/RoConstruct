@@ -1,3 +1,5 @@
+// Team.cpp
+// Team object: score, team colour and auto-assign flag.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Teams.h"
 #include "reflection/reflection.inl"
@@ -31,6 +33,7 @@ namespace RBX
 		return score;
 	}
 
+	// Sets the score and notifies on change.
 	void Team::setScore(int newScore)
 	{
 		if (score != newScore)
@@ -45,6 +48,7 @@ namespace RBX
 		return color;
 	}
 
+	// Sets the team colour and notifies on change.
 	void Team::setTeamColor(BrickColor newColor)
 	{
 		if (color != newColor)
@@ -59,6 +63,7 @@ namespace RBX
 		return autoAssignable;
 	}
 
+	// Sets whether players are auto-assigned and notifies on change.
 	void Team::setAutoAssignable(bool value)
 	{
 		if (autoAssignable != value)

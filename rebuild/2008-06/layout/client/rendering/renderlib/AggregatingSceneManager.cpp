@@ -1,3 +1,5 @@
+// AggregatingSceneManager.cpp
+// Merges sleeping render chunks with the same material into larger meshes.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/SceneManager2008.h"
 #include "RenderLib/Material2008.h"
@@ -9,6 +11,7 @@ namespace RBX
 	{
 		unsigned int AggregatingSceneManager::aggregationSize = 40;
 
+		// Refreshes invalid chunks and merges buckets until the time budget runs out.
 		void AggregatingSceneManager::prerender(double optimizationTime)
 		{
 			const double timeUp = G3D::System::getTick() + 1000.0 * optimizationTime;
@@ -54,6 +57,7 @@ namespace RBX
 			}
 		}
 
+		// Orders buckets by material, shadow casting and polygon offset.
 		bool AggregatingSceneManager::BucketKey::operator<(const BucketKey& that) const
 		{
 			if (this->material < that.material)
@@ -77,6 +81,7 @@ namespace RBX
 			return false;
 		}
 
+		// Adds a sleeping chunk to the bucket matching its material.
 		void AggregatingSceneManager::queueSleepingChunk(const G3D::ReferenceCountedPointer<Chunk>& chunk)
 		{
 			G3D::ReferenceCountedPointer<Bucket> queue;
@@ -100,6 +105,7 @@ namespace RBX
 			queue->addToQueue(chunk);
 		}
 
+		// Removes a chunk from whichever bucket holds it.
 		void AggregatingSceneManager::dequeueSleepingChunk(const G3D::ReferenceCountedPointer<Chunk>& chunk)
 		{
 			std::map<BucketKey, G3D::ReferenceCountedPointer<Bucket> >::iterator iter = buckets.begin();
@@ -113,6 +119,7 @@ namespace RBX
 			}
 		}
 
+		// Removes a chunk from this bucket if present.
 		bool AggregatingSceneManager::Bucket::dequeueSleepingChunk(const G3D::ReferenceCountedPointer<Chunk>& chunk)
 		{
 			std::vector<G3D::ReferenceCountedPointer<Chunk> >::iterator found =
@@ -129,6 +136,7 @@ namespace RBX
 			}
 		}
 
+		// Splits a merged chunk back into its sleeping components.
 		void AggregatingSceneManager::deconstructAggregate(G3D::ReferenceCountedPointer<AggregateChunk> aggregate)
 		{
 			std::vector<G3D::ReferenceCountedPointer<Chunk> >::iterator iter = aggregate->components.begin();
@@ -153,6 +161,7 @@ namespace RBX
 			queue.clear();
 		}
 
+		// True if every matrix element is finite.
 		static bool isFinite(const G3D::Matrix3& m)
 		{
 			for (int i = 0; i < 3; ++i)
@@ -169,6 +178,7 @@ namespace RBX
 			return true;
 		}
 
+		// True if a vector is finite and not absurdly large.
 		static bool isReasonable(const G3D::Vector3& v)
 		{
 			if (!v.isFinite())
@@ -192,6 +202,7 @@ namespace RBX
 			return isReasonable(cframe.translation) && isFinite(cframe.rotation);
 		}
 
+		// Clusters queued chunks by position and merges each group of four or more.
 		void AggregatingSceneManager::Bucket::optimize(AggregatingSceneManager& sceneManager, double maxTime)
 		{
 			if (queue.size() * 4 < aggregationSize)
@@ -260,6 +271,7 @@ namespace RBX
 			addToScene(chunk);
 		}
 
+		// Records a chunk as needing refresh, as sleeping or moving.
 		void AggregatingSceneManager::invalidateModel(const G3D::ReferenceCountedPointer<Chunk>& chunk, bool isSleeping)
 		{
 			if (isSleeping)
@@ -284,6 +296,7 @@ namespace RBX
 			}
 		}
 
+		// Removes a chunk, splitting its aggregate first.
 		void AggregatingSceneManager::removeModel(const G3D::ReferenceCountedPointer<Chunk>& chunk)
 		{
 			invalidSleepingModels.erase(chunk);
@@ -301,6 +314,7 @@ namespace RBX
 			dequeueSleepingChunk(chunk);
 		}
 
+		// Empties all pending sets and buckets.
 		void AggregatingSceneManager::clear()
 		{
 			invalidSleepingModels.clear();
@@ -318,6 +332,7 @@ namespace RBX
 			clearScene();
 		}
 
+		// Moves a chunk between sleeping and moving handling.
 		void AggregatingSceneManager::setSleeping(const G3D::ReferenceCountedPointer<Chunk>& chunk, bool sleeping)
 		{
 			if (sleeping)
@@ -340,6 +355,7 @@ namespace RBX
 			}
 		}
 
+		// Creates a merged chunk that inherits the first chunk's settings.
 		AggregateChunk::AggregateChunk(const G3D::ReferenceCountedPointer<Chunk>& firstChunk)
 		    : Chunk(firstChunk->polygonOffset),
 		      _castsShadows(firstChunk->castsShadows()),
@@ -359,6 +375,7 @@ namespace RBX
 			}
 		}
 
+		// Updates the render statistics.
 		AggregateChunk::~AggregateChunk()
 		{
 			RenderStats::chunkCount++;
@@ -401,6 +418,7 @@ namespace RBX
 			mesh = Mesh::aggregate(components, _cframe, radius);
 		}
 
+		// Rebuilds shadow volume indices when the light changes and draws them.
 		void AggregateChunk::renderShadows(
 		    G3D::RenderDevice* rd, const G3D::GLight& light, bool caps, float shadowVertexDistance)
 		{

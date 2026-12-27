@@ -1,3 +1,5 @@
+// ScriptContext.cpp
+// Runs Lua scripts: VM setup, globals, threads, timeouts, property bridging and script lifetime.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "lua/lua.hpp"
 #include "lualib.h"
@@ -25,6 +27,7 @@ namespace RBX
 
 	namespace Lua
 	{
+		// Returns the Lua string at an index or throws "String expected".
 		const char* safe_lua_tostring(lua_State* thread, int index)
 		{
 			const char* value = lua_tolstring(thread, index, 0);
@@ -37,6 +40,7 @@ namespace RBX
 		}
 	}
 
+	// Fetches the owning ScriptContext stored in the Lua state's globals.
 	inline ScriptContext& ScriptContext::getContext(lua_State* thread)
 	{
 		lua_pushlightuserdata(thread, RBX_LUA_GLOBAL_SCRIPTCONTEXT);
@@ -52,6 +56,7 @@ namespace RBX
 		return 1;
 	}
 
+	// Lua printidentity(): prints the current security identity, with an optional prefix.
 	int ScriptContext::printidentity(lua_State* L)
 	{
 		if (lua_isstring(L, -1))
@@ -63,6 +68,7 @@ namespace RBX
 		return 0;
 	}
 
+	// Lua dofile(): administrator only; loads a content file and runs it.
 	int ScriptContext::dofile(lua_State* thread)
 	{
 		Security::Context::current().requirePermission(Security::Administrator, "dofile");
@@ -76,6 +82,7 @@ namespace RBX
 		return lua_gettop(thread) - top;
 	}
 
+	// Resumes a Lua thread under its identity, refusing game scripts once execution has timed out.
 	ScriptContext::Result ScriptContext::resume(lua_State* thread, int narg)
 	{
 		int n;
@@ -107,6 +114,7 @@ namespace RBX
 	}
 }
 
+// Returns the Lua thread count kept just before the global state, or zero if not open.
 unsigned int RBX::ScriptContext::getThreadCount() const
 {
 	void* p = globalState;
@@ -119,6 +127,7 @@ unsigned int RBX::ScriptContext::getThreadCount() const
 
 namespace RBX
 {
+	// Calls a Lua function reference with pushed arguments and collects its results.
 	void ScriptContext::call(const Lua::FunctionRef& f,
 	    boost::function1<unsigned int, lua_State*, std::allocator<boost::function_base> > pushArguments,
 	    boost::function2<void, lua_State*, unsigned int, std::allocator<boost::function_base> > readResults)
@@ -132,6 +141,7 @@ namespace RBX
 
 using namespace RBX;
 
+// Records a script and starts it unless it is disabled.
 void ScriptContext::addScript(Script* script)
 {
 	if (scripts.insert(script).second == true)
@@ -141,6 +151,7 @@ void ScriptContext::addScript(Script* script)
 	}
 }
 
+// Starts a script's code in a new thread, or queues it while code or scripting is unavailable.
 void ScriptContext::startScript(boost::shared_ptr<Script> script)
 {
 	if (scriptsDisabled)
@@ -221,6 +232,7 @@ RBX::ScriptContext::~ScriptContext() {}
 
 namespace RBX
 {
+	// Lua stats(): returns the Stats service after a permission check.
 	int ScriptContext::stats(lua_State* L)
 	{
 		Security::Context::current().requirePermission((Security::Permissions)1, "Stats");
@@ -252,6 +264,7 @@ inline bool RBX::Reflection::TypedPropertyDescriptor<int>::equalValues(
 	return getValue(a) == getValue(b);
 }
 
+// Pushes a reflected property value onto the Lua stack according to its type.
 static void pushLuaValue(ConstProperty p, lua_State* L)
 {
 	if (p.getDescriptor().type == Type::singleton<int>())
@@ -393,6 +406,7 @@ static void pushLuaValue(ConstProperty p, lua_State* L)
 	    G3D::format("Unable to get property %s, type %s", descriptor.name.c_str(), descriptor.type.name.c_str()));
 }
 
+// Sets a reflected property from a Lua stack value according to the property's type.
 static void assignLuaValue(Property p, lua_State* L, int index)
 {
 	if (p.getDescriptor().type == Type::singleton<int>())
@@ -525,6 +539,7 @@ namespace RBX
 {
 	namespace Reflection
 	{
+		// Reads a property as type T, throwing bad_cast if the type differs.
 		template<typename T>
 		T ConstProperty::getValue() const
 		{
@@ -534,6 +549,7 @@ namespace RBX
 			return typed->getValue(getInstance());
 		}
 
+		// Writes a property as type T, throwing bad_cast if the type differs.
 		template<typename T>
 		void Property::setValue(const T& value)
 		{
@@ -576,6 +592,7 @@ namespace RBX
 		const char* safe_lua_tostring(lua_State* thread, int index);
 	}
 
+	// Lua loadfile(): administrator only; compiles a content file and returns it or nil and an error.
 	int ScriptContext::loadfile(lua_State* thread)
 	{
 		Security::Context::current().requirePermission(Security::Administrator, "loadfile");
@@ -594,6 +611,7 @@ namespace RBX
 	}
 }
 
+// Gives a thread its own globals table that falls back to the shared globals.
 void ScriptContext::sandboxThread(lua_State* thread)
 {
 	lua_newtable(thread);
@@ -611,6 +629,7 @@ int ScriptContext::tick(lua_State* L)
 	return 1;
 }
 
+// Lua delay(): schedules a function to run after the given number of seconds.
 int ScriptContext::delay(lua_State* thread)
 {
 	if (lua_gettop(thread) < 2)
@@ -629,6 +648,7 @@ int ScriptContext::delay(lua_State* thread)
 	return 0;
 }
 
+// Lua wait(): queues the current thread to resume later and yields it.
 int ScriptContext::wait(lua_State* thread)
 {
 	double timout = lua_tonumber(thread, 1);
@@ -652,6 +672,7 @@ void ScriptContext::scriptHook(lua_State* L, lua_Debug* ar)
 		getContext(L).onHook(L, ar);
 }
 
+// Sets an xtime to the current time plus the given number of milliseconds.
 // INFERRED: a file-local copy of boost 1.34 libs/thread/src/timeconv.inl to_time(int milliseconds, xtime&) (that
 static inline void to_time(int milliseconds, boost::xtime& xt)
 {
@@ -665,6 +686,7 @@ static inline void to_time(int milliseconds, boost::xtime& xt)
 	}
 }
 
+// Watchdog thread loop that flags a script as timed out once it runs past its time limit.
 // 005ab4b0 (528 B; INFERRED name watchdog): the "ScriptContext Timeout" thread
 void ScriptContext::watchdog()
 {
@@ -710,6 +732,7 @@ void ScriptContext::watchdog()
 	}
 }
 
+// Each heartbeat renews the script time limit and periodically starts pending scripts.
 void ScriptContext::onEvent(const RunService* source, Heartbeat event)
 {
 	if (exeTime0 > 0)
@@ -733,6 +756,7 @@ void ScriptContext::onEvent(const RunService* source, Heartbeat event)
 		lua_gc(globalState, LUA_GCSTEP, 1);
 }
 
+// Starts every queued script, unless scripts are disabled.
 void ScriptContext::startPendingScripts()
 {
 	if (!scriptsDisabled)
@@ -743,6 +767,7 @@ void ScriptContext::startPendingScripts()
 	}
 }
 
+// Tags a thread with its security identity and opens extra libraries it is allowed to use.
 void ScriptContext::setThreadIdentity(lua_State* thread, Security::Identities identity)
 {
 	lua_pushlightuserdata(thread, RBX_LUA_GLOBAL_IDENTITY);
@@ -761,6 +786,7 @@ void ScriptContext::setThreadIdentity(lua_State* thread, Security::Identities id
 	lua_settable(thread, LUA_GLOBALSINDEX);
 }
 
+// Lua settings(): administrator only; returns the global settings object.
 int ScriptContext::settings(lua_State* thread)
 {
 	Security::Context::current().requirePermission(Security::Administrator, "settings()");
@@ -777,6 +803,7 @@ namespace RBX
 {
 	namespace Lua
 	{
+		// Formats an enum item as "Enum.Type.Name" for Lua tostring.
 		template<>
 		int Bridge<EnumDescriptorItemPtr, false>::on_tostring(const EnumDescriptorItemPtr& object, lua_State* L)
 		{
@@ -803,6 +830,7 @@ namespace RBX
 	boost::function0<void> background_function(
 	    const boost::function0<void>& threadfunc, const char* name, int priority);
 
+	// Sets the script time limit and starts the watchdog thread when one is needed.
 	void ScriptContext::setTimeout(double seconds)
 	{
 		boost::mutex::scoped_lock lock(exeMutex);
@@ -828,6 +856,7 @@ namespace RBX
 	}
 }
 
+// Lua print(): joins the arguments with tostring and writes them to the output.
 int ScriptContext::print(lua_State* L)
 {
 	std::string msg;
@@ -870,6 +899,7 @@ namespace R = RBX::Reflection;
 
 namespace RBX
 {
+	// Lua debug hook that aborts game scripts once execution has timed out.
 	void ScriptContext::onHook(lua_State* L, lua_Debug* ar)
 	{
 		if (exeState)
@@ -883,6 +913,7 @@ namespace RBX
 static int contextCount = 0;
 bool vvvvv;
 
+// Opens one Lua library by calling its loader with the library name.
 static inline void _openLibInline(lua_State* L, lua_CFunction f, const char* name)
 {
 	lua_pushcfunction(L, f);
@@ -890,6 +921,7 @@ static inline void _openLibInline(lua_State* L, lua_CFunction f, const char* nam
 	lua_call(L, 1, 0);
 }
 
+// Lua panic handler: logs the error and crashes on purpose.
 static int panic(lua_State* L)
 {
 	StandardOut::singleton()->print(MESSAGE_ERROR, "Unprotected error in call to Lua API (%s)\n", lua_tostring(L, -1));
@@ -897,6 +929,7 @@ static int panic(lua_State* L)
 	return 0;
 }
 
+// Creates the Lua state, loads libraries and installs the Roblox globals.
 void ScriptContext::openState()
 {
 	if (!globalState)
@@ -1038,6 +1071,7 @@ namespace RBX
 		       items[AssociationItemIndex<Associated, U>::get(count())] != NULL;
 	}
 
+	// Deletes the associated item of one type, if present.
 	template<typename Associated>
 	template<typename U>
 	void Association<Associated>::remove()
@@ -1050,6 +1084,7 @@ namespace RBX
 	}
 }
 
+// Releases all Lua thread references held for a script.
 void ScriptContext::disassociateState(Script* script)
 {
 	Association<Instance>& assoc = script->assoc;
@@ -1063,6 +1098,7 @@ void ScriptContext::disassociateState(Script* script)
 
 // INFERRED: the file-static context counter of the original ScriptContext unit (dword 00976b74; decremented by
 
+// Tears down the Lua state, releasing every script and reference first.
 void ScriptContext::closeState()
 {
 	if (globalState)
@@ -1100,6 +1136,7 @@ void ScriptContext::closeState()
 	}
 }
 
+// Forgets a script, releasing its thread and removing it from the pending queue.
 void ScriptContext::removeScript(Script* script)
 {
 	if (scripts.erase(script))
@@ -1113,6 +1150,7 @@ void ScriptContext::removeScript(Script* script)
 	}
 }
 
+// Logs a script error, with a stack trace when stack tracing is enabled.
 void ScriptContext::reportError(lua_State* thread)
 {
 	lua_Debug ar;
@@ -1153,6 +1191,7 @@ void ScriptContext::reportError(lua_State* thread)
 	}
 }
 
+// Moves run-service listeners and the stats item when the context changes place.
 void ScriptContext::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 {
 	Notifier<RunService, RunTransition>::disconnect(runService, this);
@@ -1192,6 +1231,7 @@ void ScriptContext::onServiceProvider(const ServiceProvider* oldProvider, const 
 	Notifier<RunService, Heartbeat>::connect(runService, this);
 }
 
+// Pushes each value of a collection onto the Lua stack and returns the count.
 static size_t pushArguments(const Reflection::ValueCollection& arguments, lua_State* thread)
 {
 	size_t result = 0;
@@ -1206,6 +1246,7 @@ namespace RBX
 	void readReturnValues(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count);
 }
 
+// Runs script text in a new thread with arguments and returns its results.
 std::auto_ptr<Reflection::ValueCollection> ScriptContext::executeInNewThread(
     Security::Identities identity, const char* script, const char* name, const Reflection::ValueCollection& arguments)
 {
@@ -1228,6 +1269,7 @@ void ScriptContext::executeInNewThread(Security::Identities identity, const char
 	executeInNewThread(identity, script, name, boost::bind(&pushNoArguments, _1), boost::bind(&readNoResults, _1, _2));
 }
 
+// Pushes arguments, resumes the thread and hands the return values to a reader.
 void ScriptContext::resume(lua_State* thread, PushArgumentsClosure pushArguments, ReadResultsClosure readResults)
 {
 	int top = lua_gettop(thread);
@@ -1258,6 +1300,7 @@ void ScriptContext::resume(lua_State* thread, PushArgumentsClosure pushArguments
 	}
 }
 
+// Creates a thread for an identity, compiles the script into it and runs it.
 void ScriptContext::executeInNewThread(Security::Identities identity, const char* script, const char* name,
     PushArgumentsClosure pushArguments, ReadResultsClosure readResults)
 {
@@ -1326,6 +1369,7 @@ namespace RBX
 	void readReturnValues(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count);
 }
 
+// Calls a Lua function with a value collection and returns its results.
 std::auto_ptr<Reflection::ValueCollection> ScriptContext::call(
     const Lua::FunctionRef& function, const Reflection::ValueCollection& arguments)
 {

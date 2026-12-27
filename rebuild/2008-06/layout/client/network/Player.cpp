@@ -1,3 +1,5 @@
+// Player.cpp
+// Network player: character spawning and appearance, backpack, idle checks and abuse reports.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/NativeContentProvider.h"
 #include <stdexcept>
@@ -100,6 +102,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Records that the local player just did something.
 		void Player::onLocalPlayerNotIdle(ServiceProvider* serviceProvider)
 		{
 			Players* players = serviceProvider->find<Players>();
@@ -113,6 +116,7 @@ namespace RBX
 	}
 }
 
+// Writes one chat message into the abuse report XML.
 static void writeMessage(const RBX::Network::AbuseReport::Message& msg, XmlElement* messages)
 {
 	XmlElement* message = messages->addChild(RBX::Name::declare("message", -1));
@@ -126,6 +130,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Adds a chat line with its sender id to the report.
 		void AbuseReport::addMessage(const ChatMessage& cm)
 		{
 			int userID = cm.source ? cm.source->getUserID() : 0;
@@ -133,6 +138,7 @@ namespace RBX
 			messages.push_back(m);
 		}
 
+		// Worker job that posts the next queued abuse report to the server.
 		worker_thread::work_result AbuseReporter::processRequests(boost::shared_ptr<data> _data, std::string abuseUrl)
 		{
 			try
@@ -208,6 +214,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Replaces the backpack and refills it from the starter pack; server only.
 		void Player::rebuildBackpack()
 		{
 			if (!Players::backendProcessing(this, true))
@@ -231,6 +238,7 @@ namespace RBX
 			}
 		}
 
+		// Loads the character model, places it at a spawn and gives it to the player; server only.
 		void Player::loadCharacter(bool inGame)
 		{
 			Workspace* workspace = ServiceProvider::find<Workspace>(this);
@@ -288,6 +296,7 @@ namespace RBX
 				workspace->moveToPoint(model.get(), G3D::Vector3(0.0f, 20.0f, 25.0f));
 		}
 
+		// Strips clothing and accessories from the character; server only.
 		void Player::removeCharacterAppearance()
 		{
 			if (!Players::backendProcessing(this, true))
@@ -303,6 +312,7 @@ namespace RBX
 		static const Permissions kPermission1 = static_cast<Permissions>(1);
 		static const Permissions kPermission3 = static_cast<Permissions>(3);
 
+		// Checks whether a script identity has a given permission.
 		bool Context::isInRole(Identities identity, Permissions permission)
 		{
 			switch (identity)
@@ -341,6 +351,7 @@ void onAppearanceLoaded(boost::shared_ptr<RBX::Instance> character, boost::share
 		runService->enqueueTask(boost::bind(&setAppearanceParents, character, instances));
 }
 
+// Downloads the appearance assets and puts them on the character; server only.
 void RBX::Network::Player::loadCharacterAppearance(bool blocking)
 {
 	if (!Players::backendProcessing(this, true))
@@ -409,6 +420,7 @@ namespace Network {
 					PlayerIdleBox(const G3D::Vector2& l, const G3D::Vector2& h) : low(l), high(h) {}
 				};
 
+		// Creates a player with default properties; needs administrator permission.
 		Player::Player()
 		    : teamColor(BrickColor::lego_1),
 		      neutral(true),
@@ -462,6 +474,7 @@ namespace Network {
 			Instance::setName(value);
 		}
 
+		// Sets team colour and notifies.
 		void Player::setTeamColor(BrickColor value)
 		{
 			if (value != teamColor)
@@ -471,6 +484,7 @@ namespace Network {
 			}
 		}
 
+		// Sets the neutral flag and notifies.
 		void Player::setNeutral(bool value)
 		{
 			if (value != neutral)
@@ -480,6 +494,7 @@ namespace Network {
 			}
 		}
 
+		// Sets the user id and notifies.
 		void Player::setUserID(int value)
 		{
 			if (value != userId)
@@ -489,6 +504,7 @@ namespace Network {
 			}
 		}
 
+		// Removes the player's character; server only.
 		void Player::removeCharacter()
 		{
 			if (!Players::backendProcessing(this, true))
@@ -497,6 +513,7 @@ namespace Network {
 			setCharacter(NULL);
 		}
 
+		// Sets the appearance list and reloads it on the server.
 		void Player::setCharacterAppearance(const std::string& value)
 		{
 			if (value != characterAppearance)
@@ -509,6 +526,7 @@ namespace Network {
 			}
 		}
 
+		// Starts or clears the character and idle checks when joining or leaving a game.
 		void Player::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
 			if (oldProvider && Players::backendProcessing(oldProvider, true))
@@ -524,6 +542,7 @@ namespace Network {
 			}
 		}
 
+		// Points the local camera at the new character, or parks it when there is none.
 		void Player::onCharacterChangedFrontend()
 		{
 			if (this == Players::findLocalPlayer(this))
@@ -546,6 +565,7 @@ namespace Network {
 			}
 		}
 
+		// Every 30 seconds fires Idled if the player has done nothing for two minutes.
 		void Player::doPeriodicIdleCheck()
 		{
 			if (ServiceProvider::findServiceProvider(this))
@@ -567,6 +587,7 @@ namespace Network {
 			}
 		}
 
+		// Swaps the character model, rewiring death handling and firing add and remove events.
 		void Player::setCharacter(ModelInstance* value)
 		{
 			if (value != character.get())
@@ -612,6 +633,7 @@ namespace Network {
 			high.setValue(this, G3D::Vector2int16(r.zw()));
 		}
 
+		// Builds the region around the head that this client simulates, resized by physics load.
 		// 004930d0
 		void Player::buildClientRegion(Region2& region)
 		{

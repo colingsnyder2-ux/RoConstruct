@@ -1,3 +1,5 @@
+// SimpleMutex.cpp
+// RakNet vendor library: simple platform mutex.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "SimpleMutex.h"
 void SimpleMutex::Lock(void)

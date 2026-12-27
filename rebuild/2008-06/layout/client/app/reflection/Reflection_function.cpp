@@ -1,3 +1,5 @@
+// Reflection_function.cpp
+// Registers reflected function descriptors and calls a bound method taking one number.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/object.h"
 

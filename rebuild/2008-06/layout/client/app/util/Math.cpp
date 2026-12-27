@@ -1,3 +1,5 @@
+// Math.cpp
+// Math helpers for vectors, matrices, angles, rays, quaternions and fuzzy comparison.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #undef _RELEASEASSERT
@@ -36,6 +38,7 @@ namespace RBX
 		return isInvalid(v.x) || isInvalid(v.y) || isInvalid(v.z);
 	}
 
+	// Zeroes any denormal components and reports whether it changed anything.
 	bool Math::fixDenorm(G3D::Vector3& v) // 005dd940
 	{
 		bool fixed = false;
@@ -64,6 +67,7 @@ namespace RBX
 		return fixed;
 	}
 
+	// True if the camera frame's rotation and position values are within sane limits.
 	bool Math::legalCameraCoord(const G3D::CoordinateFrame& c) // 005dd9b0
 	{
 		int i = 0;
@@ -96,6 +100,7 @@ namespace RBX
 		return byteAngleFloat * segSizeRadians() - pi();
 	}
 
+	// Shifts an inertia tensor from the centre of mass to another point.
 	G3D::Matrix3 Math::getIWorldAtPoint(const G3D::Vector3& cofmPos, const G3D::Vector3& worldPos,
 	    const G3D::Matrix3& iWorldAtCofm, float mass) // 005dda70
 	{
@@ -132,6 +137,7 @@ namespace RBX
 		return G3D::Matrix3(v.x, 0, 0, 0, v.y, 0, 0, 0, v.z);
 	}
 
+	// True if every matrix entry is 0, 1 or -1.
 	bool Math::isAxisAligned(const G3D::Matrix3& matrix) // 005ddc20
 	{
 		for (int i = 0; i < 3; ++i)
@@ -153,6 +159,7 @@ namespace RBX
 		return Vector3ToNormalId(matrix.getColumn(1)) + 6 * ColumnNormId;
 	}
 
+	// Builds an axis-aligned rotation matrix from an orientation id.
 	void Math::idToMatrix3(int orientId, G3D::Matrix3& matrix) // 005ddce0
 	{
 		NormalId norm1 = intToNormalId(orientId / 6);
@@ -165,6 +172,7 @@ namespace RBX
 		matrix.setColumn(2, cross);
 	}
 
+	// Turns a frame slightly about its vertical axis.
 	void Math::rotateAboutYLocal(G3D::CoordinateFrame& frame, float amount) // 005df0c0
 	{
 		G3D::Vector3 look = frame.lookVector();
@@ -178,6 +186,7 @@ namespace RBX
 		frame.rotation = rotation * frame.rotation;
 	}
 
+	// Rotates a matrix about the Z axis.
 	G3D::Matrix3 Math::rotateAboutZ(const G3D::Matrix3& matrix, float radians) // 005dddc0
 	{
 		G3D::Matrix3 m(G3D::Matrix3::identity());
@@ -190,6 +199,7 @@ namespace RBX
 		return matrix * m;
 	}
 
+	// Snaps a rotation matrix to the closest set of world axes.
 	G3D::Matrix3 Math::snapToAxes(const G3D::Matrix3& align) // 005dde50
 	{
 		G3D::Matrix3 dots;
@@ -268,6 +278,7 @@ namespace RBX
 		return G3D::Vector3(Math::iRound(point.x), Math::iRound(point.y), Math::iRound(point.z));
 	}
 
+	// Returns the angle of a 2D vector from the X axis, from 0 to two pi.
 	float Math::angleToE0(const G3D::Vector2& v) // 005de0f0
 	{
 		G3D::Vector2 copy(v);
@@ -279,6 +290,7 @@ namespace RBX
 		return f;
 	}
 
+	// Returns the angle between two unit vectors, clamped against rounding.
 	float Math::angle(const G3D::Vector3& v0, const G3D::Vector3& v1) // 005de140
 	{
 		float f = v0.z * v1.z + v0.y * v1.y + v0.x * v1.x;
@@ -300,6 +312,7 @@ namespace RBX
 		return asin(v.y);
 	}
 
+	// Compares two vectors component by component within a tolerance.
 	bool Math::fuzzyEq(const G3D::Vector3& v0, const G3D::Vector3& v1, float epsilon) // 005de1d0
 	{
 		for (int i = 0; i < 3; i++)
@@ -311,6 +324,7 @@ namespace RBX
 		return true;
 	}
 
+	// Compares two matrices entry by entry within a tolerance.
 	bool Math::fuzzyEq(const G3D::Matrix3& m0, const G3D::Matrix3& m1, float epsilon) // 005de230
 	{
 		for (int i = 0; i < 3; i++)
@@ -325,6 +339,7 @@ namespace RBX
 		return true;
 	}
 
+	// Compares two coordinate frames with separate position and rotation tolerances.
 	bool Math::fuzzyEq(
 	    const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1, float epsT, float epsR) // 005de2a0
 	{
@@ -336,6 +351,7 @@ namespace RBX
 		return rRes ? true : false;
 	}
 
+	// Compares two floats with a tolerance relative to their size.
 	bool Math::fuzzyEq(float f0, float f1, float epsilon) // inlined into 005de1d0 / 005de230
 	{
 		float num1 = fabs(f0) + 1;
@@ -344,6 +360,7 @@ namespace RBX
 		return (f0 == f1 || num2 <= num1 * epsilon);
 	}
 
+	// Returns the axis permutation and signs of one rotation that best match a target rotation.
 	G3D::Matrix3 Math::alignAxesClosest(const G3D::Matrix3& align, const G3D::Matrix3& target) // 005de2f0
 	{
 		float dots[3][3];
@@ -407,6 +424,7 @@ namespace RBX
 		return result;
 	}
 
+	// Returns which face of an object points closest to a world direction.
 	NormalId Math::getClosestObjectNormalId(const G3D::Vector3& worldV, const G3D::Matrix3& objectR) // 005de560
 	{
 		G3D::Vector3 worldObjMul = worldV * objectR;
@@ -441,6 +459,7 @@ namespace RBX
 		return atan2(-look.x, -look.z);
 	}
 
+	// Returns the pitch angle of a look vector, clamped at straight up and down.
 	float Math::getElevation(const G3D::Vector3& look)
 	{
 		if (look.y >= 1.0f)
@@ -456,6 +475,7 @@ namespace RBX
 		return asin(look.y);
 	}
 
+	// Extracts heading and elevation angles from a frame's look vector.
 	void Math::getHeadingElevation(const G3D::CoordinateFrame& c, float& heading, float& elevation) // 005de660
 	{
 		G3D::Vector3 lookVector = c.getLookVector();
@@ -464,6 +484,7 @@ namespace RBX
 		elevation = elevationOf(lookVector);
 	}
 
+	// Aims a frame using heading and elevation angles.
 	void Math::setHeadingElevation(G3D::CoordinateFrame& c, float heading, float elevation) // 005de6c0
 	{
 		float Y = sin(elevation);
@@ -473,6 +494,7 @@ namespace RBX
 		c.lookAt(c.translation + G3D::Vector3(X, Y, Z).direction());
 	}
 
+	// Rotates a matrix about Y by a number of quarter turns.
 	void Math::rotateMatrixAboutY90(G3D::Matrix3& matrix, int times) // 005de740
 	{
 		static G3D::Matrix3 y90(0, 0, 1, 0, 1, 0, -1, 0, 0);
@@ -527,6 +549,7 @@ namespace RBX
 		return (int)floor((heading + 2 * Math::pi() + Math::pi() / 4) * 4 / G3D::twoPi()) % 4;
 	}
 
+	// Returns the focus frame levelled so it keeps only its heading.
 	G3D::CoordinateFrame Math::getFocusSpace(const G3D::CoordinateFrame& focus) // 005dec60
 	{
 		G3D::Vector3 look = focus.lookVector();
@@ -538,6 +561,7 @@ namespace RBX
 		return cf;
 	}
 
+	// Quantises an angle in radians to a single byte.
 	G3D::uint8 rotationToByteBase(float angle) // 005dece0
 	{
 		RBXASSERT(angle <= Math::pi());
@@ -585,6 +609,7 @@ namespace RBX
 		return G3D::CoordinateFrame(Math::snapToAxes(snap.rotation), Math::toGrid(snap.translation, grid));
 	}
 
+	// True if each axis of one matrix lines up with some axis of the other within a tolerance.
 	bool Math::fuzzyAxisAligned(const G3D::Matrix3& m0, const G3D::Matrix3& m1, float radTolerance) // 005defa0
 	{
 		G3D::Vector3 vectors[3] = {G3D::Vector3(), G3D::Vector3(), G3D::Vector3()};
@@ -618,6 +643,7 @@ namespace RBX
 		return m.isOrthonormal();
 	}
 
+	// Re-orthonormalises a matrix only if it has drifted, returning whether it did.
 	bool Math::orthonormalizeIfNecessary(G3D::Matrix3& m) // 005df0a0
 	{
 		if (!Math::isOrthonormal(m))
@@ -629,6 +655,7 @@ namespace RBX
 		return false;
 	}
 
+	// Returns the vector's components sorted in ascending order.
 	G3D::Vector3 Math::sortVector3(const G3D::Vector3& v) // 005df1b0
 	{
 		G3D::Vector3 result = v;
@@ -657,6 +684,7 @@ namespace RBX
 		return std::max(vAbs.x, std::max(vAbs.y, vAbs.z));
 	}
 
+	// Intersects a ray with a plane, returning false and infinity when it misses.
 	bool Math::intersectRayPlane(const G3D::Ray& ray, const G3D::Plane& plane, G3D::Vector3& hit) // 005df380
 	{
 		float dotProd = ray.direction.dot(plane.normal());
@@ -678,6 +706,7 @@ namespace RBX
 		return true;
 	}
 
+	// Returns the point on one ray closest to another ray.
 	G3D::Vector3 Math::closestPointOnRay(const G3D::Ray& pointOnRay, const G3D::Ray& otherRay)
 	{
 		G3D::Vector3 pa = pointOnRay.origin;
@@ -697,6 +726,7 @@ namespace RBX
 		return pa;
 	}
 
+	// Returns the fixed rotation matrix for a face id.
 	const G3D::Matrix3& Math::getAxisRotationMatrix(int face)
 	{
 		static G3D::Matrix3 y = G3D::Matrix3::fromEulerAnglesXYZ(0, 0, G3D::halfPi());
@@ -738,6 +768,7 @@ namespace RBX
 
 namespace RBX
 {
+	// Returns the launch angle needed to hit a target at a distance and height, or 45 degrees.
 	float __cdecl ballisticAngle(float speed, float distance, float height, float gravity)
 	{
 		double g = fabs(gravity);
@@ -754,6 +785,7 @@ namespace RBX
 		return *result;
 	}
 
+	// Copies all four quaternion components.
 	Quaternion& Quaternion::operator=(const Quaternion& other) // 005dd550
 	{
 		this->w = other.w;
@@ -763,6 +795,7 @@ namespace RBX
 		return *this;
 	}
 
+	// Builds a quaternion from a rotation matrix.
 	Quaternion::Quaternion(const G3D::Matrix3& rot) // 005dd570
 	{
 		float fTrace = rot[0][0] + rot[1][1] + rot[2][2];
@@ -812,6 +845,7 @@ namespace RBX
 		}
 	}
 
+	// Writes the quaternion as a rotation matrix.
 	void Quaternion::toRotationMatrix(G3D::Matrix3& rot) const // 005dd6d0
 	{
 		float fTx = 2.0f * this->x;
@@ -852,6 +886,7 @@ namespace RBX
 {
 	namespace RenderBase
 	{
+		// True if every matrix entry is finite.
 		static bool isFinite(const G3D::Matrix3& m)
 		{
 			for (int i = 0; i < 3; ++i)
@@ -868,6 +903,7 @@ namespace RBX
 			return true;
 		}
 
+		// True if the vector is finite and not absurdly large.
 		static bool isReasonable(const G3D::Vector3& v)
 		{
 			if (!v.isFinite())
@@ -891,6 +927,7 @@ namespace RBX
 			return isReasonable(cframe.translation) && isFinite(cframe.rotation);
 		}
 
+		// Queues a quad chunk for aggregation if it is valid and not already queued or aggregated.
 		void AggregatingSceneManager::Bucket::addToQueue(const G3D::ReferenceCountedPointer<Chunk>& chunk)
 		{
 			if (chunk->aggregate.createStrongPtr().notNull())

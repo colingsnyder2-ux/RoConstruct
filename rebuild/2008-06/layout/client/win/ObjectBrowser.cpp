@@ -1,3 +1,5 @@
+// ObjectBrowser.cpp
+// The Object Browser: class tree, member list and declaration view built from reflection.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "reflection/Metadata.h"
@@ -20,6 +22,7 @@ void CDeclarationView::OnInitialUpdate()
 	LoadFromResource(0xd2);
 }
 
+// Fills the declaration pane with the signature, owner and description.
 void CDeclarationView::setContent(
     const RBX::Reflection::Metadata::Item* item, const char* declarationText, const char* ownerName)
 {
@@ -55,6 +58,7 @@ void CDeclarationView::setContent(
 	}
 }
 
+// Finds the page's elements once the template loads and shows the current item.
 void CDeclarationView::OnDocumentComplete(LPCTSTR url)
 {
 	document = GetHtmlDocument();
@@ -128,6 +132,7 @@ namespace
 	};
 }
 
+// Formats the declaration text for a class, member or enum.
 void CDeclarationView::showDescriptor(const RBX::Reflection::Descriptor* descriptor)
 {
 	using namespace RBX::Reflection;
@@ -211,6 +216,7 @@ void CObjectBrowser::OnInitialUpdate()
 
 void CObjectBrowser::OnDraw(CDC* pDC) {}
 
+// Creates the splitter with the class tree, member tree and declaration view.
 int CObjectBrowser::OnCreate(LPCREATESTRUCT cs)
 {
 	if (CView::OnCreate(cs) == -1)
@@ -238,6 +244,7 @@ int CObjectBrowser::OnCreate(LPCREATESTRUCT cs)
 	return 0;
 }
 
+// Strikes out deprecated items and marks preliminary ones.
 void CReflectionTreeView::setItemStyle(HTREEITEM item, const RBX::Reflection::Metadata::Item* metadata)
 {
 	if (!metadata)
@@ -273,6 +280,7 @@ CClassTreeView::CClassTreeView() : memberView(NULL) {}
 
 CClassTreeView::~CClassTreeView() {}
 
+// Loads a 16-pixel image list from a bitmap resource.
 static BOOL createImageList(CImageList& list, UINT id)
 {
 	if (!list.Create(16, 16, ILC_COLOR24 | ILC_MASK, 0, 1))
@@ -283,6 +291,7 @@ static BOOL createImageList(CImageList& list, UINT id)
 	return TRUE;
 }
 
+// Sets up the class tree's icons.
 int CClassTreeView::OnCreate(LPCREATESTRUCT cs)
 {
 	if (CXTTreeView::OnCreate(cs) == -1)
@@ -293,6 +302,7 @@ int CClassTreeView::OnCreate(LPCREATESTRUCT cs)
 	return 0;
 }
 
+// Shows the members of the selected class or enum.
 void CClassTreeView::OnSelChanged(NMHDR* nm, LRESULT* result)
 {
 	const RBX::Reflection::Descriptor* descriptor =
@@ -311,6 +321,7 @@ void CClassTreeView::OnSelChanged(NMHDR* nm, LRESULT* result)
 	*result = 0;
 }
 
+// Fills the tree with all classes and enums and sorts it.
 void CClassTreeView::OnInitialUpdate()
 {
 	CXTTreeView::OnInitialUpdate();
@@ -324,6 +335,7 @@ void CClassTreeView::OnInitialUpdate()
 	GetTreeCtrl().SortChildrenCB(&sort);
 }
 
+// Adds an enum node.
 void CClassTreeView::addEnum(const RBX::Reflection::EnumDescriptor* descriptor)
 {
 	CString text;
@@ -334,6 +346,7 @@ void CClassTreeView::addEnum(const RBX::Reflection::EnumDescriptor* descriptor)
 	GetTreeCtrl().SetItem(item, TVIF_PARAM, NULL, 0, 0, 0, 0, (LPARAM)descriptor);
 }
 
+// Gives the sort rank of each descriptor kind.
 static int rank(const RBX::Reflection::Descriptor* descriptor)
 {
 	if (dynamic_cast<const RBX::Reflection::EnumDescriptor::Item*>(descriptor))
@@ -351,6 +364,7 @@ static int rank(const RBX::Reflection::Descriptor* descriptor)
 	return 100;
 }
 
+// Sorts tree items by kind and then by name.
 int CALLBACK CClassTreeView::compareItems(LPARAM item1, LPARAM item2, LPARAM)
 {
 	const RBX::Reflection::Descriptor* first = reinterpret_cast<const RBX::Reflection::Descriptor*>(item1);
@@ -362,6 +376,7 @@ int CALLBACK CClassTreeView::compareItems(LPARAM item1, LPARAM item2, LPARAM)
 	return strcmp(first->name.c_str(), second->name.c_str());
 }
 
+// Adds a class and its subclasses, hiding items the authoring settings exclude.
 void CClassTreeView::addClass(const RBX::Reflection::ClassDescriptor* descriptor)
 {
 	RBX::Reflection::Metadata::Class* metadata = RBX::Metadata::Reflection::singleton()->lookup(*descriptor, false);
@@ -399,6 +414,7 @@ void CMemberTreeView::OnInitialUpdate()
 	CXTTreeView::OnInitialUpdate();
 }
 
+// Sets up the member tree's icons.
 int CMemberTreeView::OnCreate(LPCREATESTRUCT cs)
 {
 	if (CXTTreeView::OnCreate(cs) == -1)
@@ -409,6 +425,7 @@ int CMemberTreeView::OnCreate(LPCREATESTRUCT cs)
 	return 0;
 }
 
+// Shows the declaration of the selected member.
 void CMemberTreeView::OnSelChanged(NMHDR* nm, LRESULT* result)
 {
 	if (declarationView)
@@ -417,6 +434,7 @@ void CMemberTreeView::OnSelChanged(NMHDR* nm, LRESULT* result)
 	*result = 0;
 }
 
+// Adds an enum value node.
 void CMemberTreeView::addEnumItem(const RBX::Reflection::Descriptor* item)
 {
 	HTREEITEM handle = GetTreeCtrl().InsertItem(
@@ -424,6 +442,7 @@ void CMemberTreeView::addEnumItem(const RBX::Reflection::Descriptor* item)
 	GetTreeCtrl().SetItem(handle, TVIF_PARAM, NULL, 0, 0, 0, 0, (LPARAM)item);
 }
 
+// Lists an enum's values.
 void CMemberTreeView::showEnum(const RBX::Reflection::EnumDescriptor* descriptor)
 {
 	GetTreeCtrl().DeleteAllItems();
@@ -436,6 +455,7 @@ void CMemberTreeView::showEnum(const RBX::Reflection::EnumDescriptor* descriptor
 	GetTreeCtrl().SortChildrenCB(&sort);
 }
 
+// Adds a property node if it passes the visibility filters.
 void CMemberTreeView::addProperty(const RBX::Reflection::PropertyDescriptor* descriptor)
 {
 	if (!showInherited && &descriptor->owner != current)
@@ -460,6 +480,7 @@ void CMemberTreeView::addProperty(const RBX::Reflection::PropertyDescriptor* des
 	setItemStyle(item, metadata);
 }
 
+// Adds an event node if it passes the visibility filters.
 void CMemberTreeView::addSignal(const RBX::Reflection::SignalDescriptor* descriptor)
 {
 	if (!showInherited && &descriptor->owner != current)
@@ -481,6 +502,7 @@ void CMemberTreeView::addSignal(const RBX::Reflection::SignalDescriptor* descrip
 	setItemStyle(item, metadata);
 }
 
+// Appends an argument name to a comma-separated list.
 static void appendArgumentName(int& count, std::string& text, const RBX::Reflection::SignatureDescriptor::Item& argument)
 {
 	if (count > 0)
@@ -489,6 +511,7 @@ static void appendArgumentName(int& count, std::string& text, const RBX::Reflect
 	++count;
 }
 
+// Adds a function node with its argument names, if visible.
 void CMemberTreeView::addFunction(const RBX::Reflection::FunctionDescriptor* descriptor)
 {
 	if (!showInherited && &descriptor->owner != current)
@@ -518,6 +541,7 @@ void CMemberTreeView::addFunction(const RBX::Reflection::FunctionDescriptor* des
 	setItemStyle(item, metadata);
 }
 
+// Lists a class's properties, functions and events.
 void CMemberTreeView::showClass(const RBX::Reflection::ClassDescriptor* descriptor)
 {
 	using namespace RBX::Reflection;
@@ -539,6 +563,7 @@ void CMemberTreeView::showClass(const RBX::Reflection::ClassDescriptor* descript
 	GetTreeCtrl().SortChildrenCB(&sort);
 }
 
+// Loads the class icon strip.
 CClassImages::CClassImages()
 {
 	BOOL alpha = FALSE;

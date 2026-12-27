@@ -1,3 +1,5 @@
+// Flagstand.cpp
+// Flag stand: holds a flag and handles players touching it with a captured flag.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/FlagStandService.h"
 #include "v8datamodel/FlagStand.h"
@@ -9,6 +11,7 @@
 
 namespace RBX
 {
+	// Picks an empty stand of the flag's team colour to return the flag to.
 	// 0062c2e0.
 	FlagStand* FlagStandService::FindClosestEmptyStandForFlag(Flag* f)
 	{
@@ -67,6 +70,7 @@ FlagStand* FlagStandService::FindStandWithFlag(Flag* f) {
 		setName(sFlagStand);
 	}
 
+	// Returns the flag rigidly joined to the stand, or null.
 	Flag* FlagStand::GetFlag()
 	{
 		Primitive* primitive = getPrimitive();
@@ -85,6 +89,7 @@ FlagStand* FlagStandService::FindStandWithFlag(Flag* f) {
 		return NULL;
 	}
 
+	// Places a flag upright on top of the stand if the stand is empty.
 	void FlagStand::AffixFlag(Flag* flag)
 	{
 		if (GetFlag())
@@ -120,6 +125,7 @@ FlagStand* FlagStandService::FindStandWithFlag(Flag* f) {
 		flagStands.remove(flagStand);
 	}
 
+	// Handles a character touching the stand while carrying a flag and reports the capture.
 	void FlagStand::onEvent_standTouched(boost::shared_ptr<Instance> other)
 	{
 		Instance* character = other->getParent();
@@ -147,6 +153,7 @@ FlagStand* FlagStandService::FindStandWithFlag(Flag* f) {
 		}
 	}
 
+	// Registers with the flag stand service and connects or disconnects the touch handler.
 	void FlagStand::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		if (oldProvider == NULL)

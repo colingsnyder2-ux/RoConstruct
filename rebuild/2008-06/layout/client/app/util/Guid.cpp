@@ -1,3 +1,5 @@
+// Guid.cpp
+// GUID strings, scoped instance ids and the registry that maps ids to instances.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8tree/Instance.h"
 #include "util/GuidRegistry.h"
@@ -8,6 +10,7 @@ void initLocalScope();
 
 namespace RBX
 {
+	// Creates a Windows GUID and converts it to a narrow string.
 	void makeGuidString(std::string& result)
 	{
 		GUID guid;
@@ -19,6 +22,7 @@ namespace RBX
 		result = ansi;
 	}
 
+	// Makes an id of the form RBX followed by the GUID digits without braces or dashes.
 	void Guid::generateGUID(std::string& result)
 	{
 		makeGuidString(result);
@@ -31,6 +35,7 @@ namespace RBX
 		result.erase(3, 1);
 	}
 
+	// Returns this process's id scope name, created once.
 	const Name& Guid::getLocalScope()
 	{
 		static boost::once_flag flag = BOOST_ONCE_INIT;
@@ -38,6 +43,7 @@ namespace RBX
 		return *localScope;
 	}
 
+	// Assigns the local scope and the next sequence number.
 	Guid::Guid()
 	{
 		static boost::once_flag flag = BOOST_ONCE_INIT;
@@ -46,6 +52,7 @@ namespace RBX
 		data.index = InterlockedIncrement(&nextIndex);
 	}
 
+	// Orders two unordered pairs of ids, comparing one end of each and then the other.
 	int Guid::compare(const Guid* a0, const Guid* a1, const Guid* b0, const Guid* b1)
 	{
 		int a = compare(a0, a1);
@@ -68,6 +75,7 @@ namespace RBX
 		return -1;
 	}
 
+	// Orders two ids by scope name, then by index.
 	int Guid::compare(const Guid* a, const Guid* b)
 	{
 		Name* x = a ? const_cast<Name*>(a->data.scope) : 0;
@@ -103,6 +111,7 @@ namespace RBX
 	extern boost::once_flag guidRegistryInitialized;
 	extern void initializeGuidRegistry();
 
+	// Records this instance in the registry under its id, once.
 	template<class T>
 	void GuidItem<T>::registerGuid()
 	{
@@ -120,6 +129,7 @@ namespace RBX
 
 	template void GuidItem<Instance>::registerGuid();
 
+	// Finds the instance for an id; an empty scope means null.
 	template<class T>
 	bool GuidItem<T>::lookupByGuid(const Guid::Data& id, T*& item)
 	{
@@ -143,6 +153,7 @@ namespace RBX
 
 	template bool GuidItem<Instance>::lookupByGuid(const Guid::Data& id, Instance*& item);
 
+	// Formats the id as its index, prefixed with part of the scope name when a scope length is given.
 	// INFERRED: the scope prefix is name.substr(min(3, size), min(scopeLength, 32)); buffer size from the frame (char buf[64]).
 	std::string Guid::Data::readableString(int scopeLength) const
 	{
@@ -161,6 +172,7 @@ namespace RBX
 
 extern const RBX::Name* localScope;
 
+// Declares a freshly generated GUID as the local scope name.
 void initLocalScope()
 {
 	std::string guid;
@@ -175,6 +187,7 @@ namespace RBX
 		data = value;
 	}
 
+	// Sorts ids by scope string, then index.
 	__declspec(noinline) bool Guid::Data::operator<(const Data& other) const
 	{
 		const Name* o = other.scope;

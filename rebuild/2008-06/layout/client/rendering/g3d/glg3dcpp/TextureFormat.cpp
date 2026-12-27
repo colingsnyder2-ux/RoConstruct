@@ -1,5 +1,6 @@
+// TextureFormat.cpp
+// G3D library: texture format table.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\glg3dcpp\\TextureFormat.cpp"
 /**
  @file TextureFormat.cpp

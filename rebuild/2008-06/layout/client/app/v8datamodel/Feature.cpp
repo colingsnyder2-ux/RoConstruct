@@ -1,3 +1,5 @@
+// Feature.cpp
+// Surface features placed on part faces: holes and motor features, and the velocity motor.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Feature.h"
 #include "v8datamodel/PartInstance.h"
@@ -37,6 +39,7 @@ namespace RBX
 	static Reflection::PropDescriptor<VelocityMotor, float> prop_CurrentAngle("CurrentAngle", "Data",
 	    &VelocityMotor::getCurrentAngle, &VelocityMotor::setCurrentAngle, Reflection::PropertyDescriptor::STANDARD);
 
+	// Registers the TopBottom enum names.
 	Reflection::EnumDesc<Feature::TopBottom>::EnumDesc() // 0060b1d0
 	    : EnumDescriptor("TopBottom", typeid(Feature::TopBottom))
 	{
@@ -45,6 +48,7 @@ namespace RBX
 		addPair(Feature::BOTTOM, "Bottom");
 	}
 
+	// Registers the LeftRight enum names.
 	Reflection::EnumDesc<Feature::LeftRight>::EnumDesc() // 0060b350
 	    : EnumDescriptor("LeftRight", typeid(Feature::LeftRight))
 	{
@@ -53,6 +57,7 @@ namespace RBX
 		addPair(Feature::RIGHT, "Right");
 	}
 
+	// Registers the InOut enum names.
 	Reflection::EnumDesc<Feature::InOut>::EnumDesc() // 0060b4d0
 	    : EnumDescriptor("InOut", typeid(Feature::InOut))
 	{
@@ -77,6 +82,7 @@ namespace RBX
 
 	Feature::~Feature() {}
 
+	// Draws a selection cylinder at the feature.
 	void Feature::render3dSelect(Adorn* adorn, SelectState selectState)
 	{
 		G3D::CoordinateFrame worldCoord;
@@ -84,6 +90,7 @@ namespace RBX
 			DrawAdorn::cylinder(adorn, worldCoord, 2, 0.3f, 0.6f, Draw::selectColor());
 	}
 
+	// Sets which face the feature sits on.
 	void Feature::setFaceId(NormalId value)
 	{
 		if (faceId != value)
@@ -93,6 +100,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the vertical placement.
 	void Feature::setTopBottom(TopBottom value)
 	{
 		if (topBottom != value)
@@ -102,6 +110,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the horizontal placement.
 	void Feature::setLeftRight(LeftRight value)
 	{
 		if (leftRight != value)
@@ -111,6 +120,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the edge, inset or center placement.
 	void Feature::setInOut(InOut value)
 	{
 		if (inOut != value)
@@ -125,6 +135,7 @@ namespace RBX
 		setName("Hole");
 	}
 
+	// Draws the hole as a black cylinder.
 	void Hole::render3dAdorn(Adorn* adorn)
 	{
 		G3D::CoordinateFrame worldCoord;
@@ -137,6 +148,7 @@ namespace RBX
 		setName("MotorFeature");
 	}
 
+	// Draws the motor feature as a yellow cylinder.
 	void MotorFeature::render3dAdorn(Adorn* adorn)
 	{
 		G3D::CoordinateFrame worldCoord;
@@ -150,6 +162,7 @@ namespace RBX
 		       (dynamic_cast<Hole*>(b) && dynamic_cast<MotorFeature*>(a));
 	}
 
+	// Joins a hole and a motor feature by creating a VelocityMotor.
 	void MotorFeature::join(Instance* a, Instance* b)
 	{
 		if (canJoin(a, b))
@@ -179,6 +192,7 @@ namespace RBX
 
 	VelocityMotor::~VelocityMotor() {}
 
+	// Returns the physics primitive of the instance's parent part.
 	static Primitive* getParentPrimitive(Instance* instance)
 	{
 		if (instance)
@@ -190,6 +204,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Attaches one end of the motor joint to the feature's part at the feature's frame.
 	void VelocityMotor::setPart(int i, Feature* feature)
 	{
 		Primitive* prim = getParentPrimitive(feature);
@@ -204,6 +219,7 @@ namespace RBX
 		}
 	}
 
+	// Reattaches the motor and moves its joint into or out of the world.
 	void VelocityMotor::onAncestorChanged(const AncestorChanged& event)
 	{
 		JointInstance::onAncestorChanged(event);
@@ -232,6 +248,7 @@ namespace RBX
 		setPart(1, hole.get());
 	}
 
+	// Sets the connected hole and watches it for ancestry changes.
 	void VelocityMotor::setHole(Hole* value)
 	{
 		if (value != getHole())
@@ -254,6 +271,7 @@ namespace RBX
 		return motorJoint()->maxVelocity;
 	}
 
+	// Sets the motor's maximum velocity.
 	void VelocityMotor::setMaxVelocity(float value)
 	{
 		if (value != motorJoint()->maxVelocity)
@@ -268,6 +286,7 @@ namespace RBX
 		return motorJoint()->desiredAngle;
 	}
 
+	// Sets the motor's desired angle.
 	void VelocityMotor::setDesiredAngle(float value)
 	{
 		if (value != motorJoint()->desiredAngle)
@@ -282,6 +301,7 @@ namespace RBX
 		return motorJoint()->getCurrentAngle();
 	}
 
+	// Sets the motor's current angle.
 	void VelocityMotor::setCurrentAngle(float value)
 	{
 		if (value != motorJoint()->getCurrentAngle())
@@ -306,6 +326,7 @@ namespace
 
 namespace RBX
 {
+	// Computes the feature's frame on its part from face and placement settings.
 	G3D::CoordinateFrame Feature::computeLocalCoordinateFrame() const
 	{
 		PartInstance* part = dynamic_cast<PartInstance*>(getParent());
@@ -371,6 +392,7 @@ namespace M = RBX::Reflection::Metadata;
 
 namespace RBX
 {
+	// Gets the feature's world frame if it is inside a part.
 	bool Feature::getRenderCoord(G3D::CoordinateFrame& out) const
 	{
 		const PartInstance* part = dynamic_cast<const PartInstance*>(parent);

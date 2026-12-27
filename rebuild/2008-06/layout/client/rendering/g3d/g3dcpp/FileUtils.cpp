@@ -1,5 +1,6 @@
+// FileUtils.cpp
+// G3D vendor library: file system and path helpers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\G3Dcpp\\fileutils.cpp"
 /**
  @file fileutils.cpp

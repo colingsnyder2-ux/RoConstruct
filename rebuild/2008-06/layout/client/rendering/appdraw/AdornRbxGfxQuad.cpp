@@ -1,3 +1,5 @@
+// AdornRbxGfxQuad.cpp
+// Draws an adornment quad, with a local copy of the Ogre Vector3 class.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #include <OgreQuaternion.h>
@@ -20,6 +22,7 @@ namespace Ogre
 		{
 		}
 
+		// Builds a vector from three integers.
 		inline explicit Vector3(const int afCoordinate[3])
 		{
 			x = (Real)afCoordinate[0];
@@ -49,6 +52,7 @@ namespace Ogre
 
 		inline const Real* ptr() const { return &x; }
 
+		// Copies another vector.
 		inline Vector3& operator=(const Vector3& rkVector)
 		{
 			x = rkVector.x;
@@ -57,6 +61,7 @@ namespace Ogre
 			return *this;
 		}
 
+		// Sets all components to one value.
 		inline Vector3& operator=(const Real fScaler)
 		{
 			x = fScaler;
@@ -89,6 +94,7 @@ namespace Ogre
 
 		inline Vector3 operator*(const Vector3& rhs) const { return Vector3(x * rhs.x, y * rhs.y, z * rhs.z); }
 
+		// Divides by a scalar.
 		inline Vector3 operator/(const Real fScalar) const
 		{
 			((void)0);
@@ -132,6 +138,7 @@ namespace Ogre
 			return Vector3(lhs - rhs.x, lhs - rhs.y, lhs - rhs.z);
 		}
 
+		// Adds a vector in place.
 		inline Vector3& operator+=(const Vector3& rkVector)
 		{
 			x += rkVector.x;
@@ -140,6 +147,7 @@ namespace Ogre
 			return *this;
 		}
 
+		// Adds a scalar to each component.
 		inline Vector3& operator+=(const Real fScalar)
 		{
 			x += fScalar;
@@ -148,6 +156,7 @@ namespace Ogre
 			return *this;
 		}
 
+		// Subtracts a vector in place.
 		inline Vector3& operator-=(const Vector3& rkVector)
 		{
 			x -= rkVector.x;
@@ -156,6 +165,7 @@ namespace Ogre
 			return *this;
 		}
 
+		// Subtracts a scalar from each component.
 		inline Vector3& operator-=(const Real fScalar)
 		{
 			x -= fScalar;
@@ -164,6 +174,7 @@ namespace Ogre
 			return *this;
 		}
 
+		// Scales in place.
 		inline Vector3& operator*=(const Real fScalar)
 		{
 			x *= fScalar;
@@ -172,6 +183,7 @@ namespace Ogre
 			return *this;
 		}
 
+		// Multiplies componentwise in place.
 		inline Vector3& operator*=(const Vector3& rkVector)
 		{
 			x *= rkVector.x;
@@ -180,6 +192,7 @@ namespace Ogre
 			return *this;
 		}
 
+		// Divides by a scalar in place.
 		inline Vector3& operator/=(const Real fScalar)
 		{
 			((void)0);
@@ -190,6 +203,7 @@ namespace Ogre
 			return *this;
 		}
 
+		// Divides componentwise in place.
 		inline Vector3& operator/=(const Vector3& rkVector)
 		{
 			x /= rkVector.x;
@@ -213,6 +227,7 @@ namespace Ogre
 			return Math::Abs(x * vec.x) + Math::Abs(y * vec.y) + Math::Abs(z * vec.z);
 		}
 
+		// Scales to unit length and returns the old length.
 		inline Real normalise()
 		{
 			Real fLength = Math::Sqrt(x * x + y * y + z * z);
@@ -237,6 +252,7 @@ namespace Ogre
 			return Vector3((x + vec.x) * 0.5, (y + vec.y) * 0.5, (z + vec.z) * 0.5);
 		}
 
+		// True if every component is smaller.
 		inline bool operator<(const Vector3& rhs) const
 		{
 			if (x < rhs.x && y < rhs.y && z < rhs.z)
@@ -244,6 +260,7 @@ namespace Ogre
 			return false;
 		}
 
+		// True if every component is larger.
 		inline bool operator>(const Vector3& rhs) const
 		{
 			if (x > rhs.x && y > rhs.y && z > rhs.z)
@@ -251,6 +268,7 @@ namespace Ogre
 			return false;
 		}
 
+		// Keeps the componentwise minimum.
 		inline void makeFloor(const Vector3& cmp)
 		{
 			if (cmp.x < x)
@@ -261,6 +279,7 @@ namespace Ogre
 				z = cmp.z;
 		}
 
+		// Keeps the componentwise maximum.
 		inline void makeCeil(const Vector3& cmp)
 		{
 			if (cmp.x > x)
@@ -271,6 +290,7 @@ namespace Ogre
 				z = cmp.z;
 		}
 
+		// Returns a unit vector at right angles to this one.
 		inline Vector3 perpendicular(void) const
 		{
 			static const Real fSquareZero = 1e-06 * 1e-06;
@@ -283,6 +303,7 @@ namespace Ogre
 			return perp;
 		}
 
+		// Returns this direction tilted by an angle at a random rotation.
 		inline Vector3 randomDeviant(const Radian& angle, const Vector3& up = Vector3::ZERO) const
 		{
 			Vector3 newUp;
@@ -301,6 +322,7 @@ namespace Ogre
 			return q * (*this);
 		}
 
+		// Returns the shortest rotation from this direction to another.
 		Quaternion getRotationTo(const Vector3& dest, const Vector3& fallbackAxis = Vector3::ZERO) const
 		{
 			Quaternion q;
@@ -348,6 +370,7 @@ namespace Ogre
 			return (sqlen < (1e-06 * 1e-06));
 		}
 
+		// Returns a unit-length copy.
 		inline Vector3 normalisedCopy(void) const
 		{
 			Vector3 ret = *this;
@@ -371,6 +394,7 @@ namespace Ogre
 			return squaredDistance(rhs) <= (squaredLength() + rhs.squaredLength()) * tolerance;
 		}
 
+		// True if two directions differ by no more than a tolerance.
 		inline bool directionEquals(const Vector3& rhs, const Radian& tolerance) const
 		{
 			Real dot = dotProduct(rhs);
@@ -538,6 +562,7 @@ namespace RBX
 	static Ogre::MeshPtr adornQuadMesh;
 	extern std::string adornMeshSuffix;
 
+	// Draws a quad, skipping it when off screen or too far away.
 	void AdornRbxGfx::quad(const G3D::Vector3& v0, const G3D::Vector3& v1, const G3D::Vector3& v2,
 	    const G3D::Vector3& v3, const G3D::Color4& color)
 	{

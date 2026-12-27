@@ -1,3 +1,5 @@
+// CObjectBrowserOnSize.cpp
+// Lays out the Object Browser's panes on resize.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 struct Rect
 {
@@ -55,6 +57,7 @@ struct CObjectBrowserBody
 	CSplitterWnd second;
 };
 
+// Resizes the class, member and declaration panes to fit the window.
 void CObjectBrowser::OnSize(unsigned int type, int width, int height)
 {
 	Default();

@@ -1,5 +1,6 @@
+// StringUtils.cpp
+// G3D vendor library: string splitting and formatting helpers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\G3Dcpp\\stringutils.cpp"
 /**
  @file stringutils.cpp

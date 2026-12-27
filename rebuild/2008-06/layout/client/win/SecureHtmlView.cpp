@@ -1,3 +1,5 @@
+// SecureHtmlView.cpp
+// Locked-down browser view that blocks untrusted navigation.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CSecureHtmlView.h"
 #include <mshtmdid.h>
@@ -17,6 +19,7 @@ CSecureHtmlView::CSecureHtmlView()
 
 CSecureHtmlView::~CSecureHtmlView() {}
 
+// Restricts what the browser may download or run when the secure flag is set.
 BOOL CSecureHtmlView::OnAmbientProperty(COleControlSite* site, DISPID dispid, VARIANT* var)
 {
 	if (dispid != DISPID_AMBIENT_DLCONTROL)
@@ -31,6 +34,7 @@ BOOL CSecureHtmlView::OnAmbientProperty(COleControlSite* site, DISPID dispid, VA
 	return CHtmlView::OnAmbientProperty(site, dispid, var);
 }
 
+// Registers the window class and clipping styles.
 BOOL CSecureHtmlView::PreCreateWindow(CREATESTRUCT& cs)
 {
 	cs.lpszClass = AfxRegisterWndClass(CS_DBLCLKS, ::LoadCursor(NULL, IDC_ARROW), NULL, NULL);
@@ -38,6 +42,7 @@ BOOL CSecureHtmlView::PreCreateWindow(CREATESTRUCT& cs)
 	return CHtmlView::PreCreateWindow(cs);
 }
 
+// Cancels navigation to untrusted top-level URLs.
 void CSecureHtmlView::OnBeforeNavigate2(
     LPCTSTR url, DWORD flags, LPCTSTR targetFrameName, CByteArray& postedData, LPCTSTR headers, BOOL* cancel)
 {
@@ -48,6 +53,7 @@ void CSecureHtmlView::OnBeforeNavigate2(
 
 CString applicationBaseUrl();
 
+// True if the site reports the host as an ad syndicator.
 bool isAdSyndicator(const char* address)
 {
 	ATL::CUrl parsed;

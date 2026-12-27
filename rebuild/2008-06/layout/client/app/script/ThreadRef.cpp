@@ -1,3 +1,5 @@
+// ThreadRef.cpp
+// Reference-counted handles to Lua threads and functions, and resuming of yielded threads.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "LuaBridge2008/LuaYieldingThreads2008.h"
 
@@ -5,6 +7,7 @@ namespace RBX
 {
 	namespace Lua
 	{
+		// Creates a tracked registry reference to a Lua thread and links it into that state's ref list.
 		// 00593e40
 		ThreadRef::ThreadRef(lua_State* thread)
 		    : sync(syncSingleton),
@@ -21,6 +24,7 @@ namespace RBX
 			addRef();
 		}
 
+		// Copies a thread reference, adding its own registry ref and list entry.
 		// 00593f70
 		ThreadRef::ThreadRef(const ThreadRef& other) : sync(syncSingleton), node(other.node), L(other.L)
 		{
@@ -36,6 +40,7 @@ namespace RBX
 			reset();
 		}
 
+		// Unlinks the reference and releases its Lua registry entry.
 		// 00594060
 		void ThreadRef::reset()
 		{
@@ -45,6 +50,7 @@ namespace RBX
 			removeRef();
 		}
 
+		// Releases the old thread and takes a new registry reference to the other one.
 		// 00594100
 		ThreadRef& ThreadRef::operator=(const ThreadRef& other)
 		{
@@ -75,6 +81,7 @@ namespace RBX
 			return *this;
 		}
 
+		// Releases the old function ref, then copies the thread and takes a new ref to the other function.
 		// 00594310: FunctionRef::operator=.
 		FunctionRef& FunctionRef::operator=(const FunctionRef& other)
 		{
@@ -99,6 +106,7 @@ namespace RBX
 			return *this;
 		}
 
+		// Creates the per-state ref list node and stores it in the Lua globals.
 		// 005948f0
 		ThreadRef::NodePtr ThreadRef::Node::create(lua_State* thread)
 		{
@@ -110,6 +118,7 @@ namespace RBX
 			return *newPtr;
 		}
 
+		// Unrefs the held Lua thread and clears the reference.
 		// 00593bb0
 		void ThreadRef::removeRef()
 		{
@@ -146,6 +155,7 @@ namespace RBX
 			lua_rawgeti(L, LUA_REGISTRYINDEX, function.functionId);
 		}
 
+		// Releases every reference in this state's list and detaches them.
 		// 00594210
 		void ThreadRef::Node::eraseAllRefs()
 		{
@@ -181,6 +191,7 @@ namespace RBX
 			}
 		}
 
+		// Looks up the ref list node stored in the Lua state's globals.
 		// 00593cb0
 		ThreadRef::NodePtr ThreadRef::Node::get(lua_State* thread)
 		{
@@ -222,6 +233,7 @@ namespace boost
 	{
 		namespace detail
 		{
+			// Creates the connection object that ties a slot to its signal so it can be disconnected.
 			void slot_base::create_connection()
 			{
 				// Create a new connection object
@@ -294,6 +306,7 @@ namespace RBX
 			waitingThreads.push_back(WaitingThread(L, delay));
 		}
 
+		// Resumes the threads that were waiting at the start of this heartbeat.
 		void YieldingThreads2008::resume(Heartbeat heartbeat)
 		{
 			if (waitingThreads.empty())
@@ -329,6 +342,7 @@ namespace RBX
 
 	namespace Reflection
 	{
+		// Returns the value as a Lua function reference, treating an empty value as a null function.
 		template<>
 		Lua::FunctionRef& Value::convert<Lua::FunctionRef>()
 		{

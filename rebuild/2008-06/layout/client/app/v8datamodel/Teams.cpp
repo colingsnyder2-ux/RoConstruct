@@ -1,3 +1,5 @@
+// Teams.cpp
+// Teams service: team list, lookup by color, player counts and auto-assignment.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Teams.h"
 #include "Network/Players.h" // native Network::Players (ServiceProvider::find<Players>, 00491d50)
@@ -37,6 +39,7 @@ namespace RBX
 		return getTeamFromTeamColor(brickColor) != NULL;
 	}
 
+	// Finds the team with a given color.
 	Team* Teams::getTeamFromTeamColor(BrickColor brickColor)
 	{
 		for (size_t i = 0; i < numChildren(); i++)
@@ -49,6 +52,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Adds a new team child to the team list.
 	void Teams::onChildAdded(Instance* child)
 	{
 		if (dynamic_cast<Team*>(child))
@@ -58,6 +62,7 @@ namespace RBX
 		}
 	}
 
+	// Removes a departing team child from the team list.
 	void Teams::onChildRemoving(Instance* child)
 	{
 		if (dynamic_cast<Team*>(child))
@@ -72,6 +77,7 @@ namespace RBX
 		return;
 	}
 
+	// Counts non-neutral players of a team color.
 	int Teams::getNumPlayersInTeam(BrickColor brickColor)
 	{
 		int numOfPlayers = 0;
@@ -91,6 +97,7 @@ namespace RBX
 		return numOfPlayers;
 	}
 
+	// True if any player is on a team.
 	bool Teams::isTeamGame()
 	{
 		Network::Players* players = ServiceProvider::find<Network::Players>(this);
@@ -105,6 +112,7 @@ namespace RBX
 		return false;
 	}
 
+	// Returns the player's team, or null if neutral.
 	Team* Teams::getTeamFromPlayer(Network::Player* player)
 	{
 		if (player->getNeutral())
@@ -113,6 +121,7 @@ namespace RBX
 		return getTeamFromTeamColor(player->getTeamColor());
 	}
 
+	// Returns the team colour of the player who owns the humanoid, or white if none.
 	// 005d6180
 	G3D::Color3 Teams::getTeamColorForHumanoid(Humanoid* humanoid)
 	{
@@ -137,6 +146,7 @@ namespace RBX
 		return G3D::Color3::white();
 	}
 
+	// Puts a new player on the auto-assignable team with the fewest players.
 	void Teams::assignNewPlayerToTeam(Network::Player* player)
 	{
 		BrickColor best = BrickColor::lego_28;

@@ -1,3 +1,5 @@
+// COutputView.cpp
+// HTML views for script output and standard output messages.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "COutputView.h"
 #include <atlenc.h>
@@ -14,6 +16,7 @@ void COutputView::OnInitialUpdate()
 	LoadFromResource(134);
 }
 
+// Finds the output element once the page has loaded.
 void COutputView::OnDocumentComplete(LPCTSTR)
 {
 	document = GetHtmlDocument();
@@ -31,6 +34,7 @@ void COutputView::OnDocumentComplete(LPCTSTR)
 	}
 }
 
+// Appends a line, scrolls to it and drops the oldest beyond a fixed limit.
 void COutputView::appendElement(IHTMLElement* element)
 {
 	CComQIPtr<IHTMLDOMNode> node(element);
@@ -54,6 +58,7 @@ BEGIN_MESSAGE_MAP(CStandardOutputView, COutputView)
 ON_MESSAGE(WM_STANDARD_OUT_MESSAGE, OnStandardOutMessage)
 END_MESSAGE_MAP()
 
+// Subscribes to standard output messages.
 CStandardOutputView::CStandardOutputView()
 {
 	flag_f4 = true;
@@ -67,6 +72,7 @@ CStandardOutputView::~CStandardOutputView()
 	RBX::Notifier<RBX::StandardOut, RBX::StandardOutMessage>::disconnect(RBX::StandardOut::singleton(), this);
 }
 
+// Queues a message and posts a window message to process it on the UI thread.
 void CStandardOutputView::onEvent(const RBX::StandardOut*, RBX::StandardOutMessage message)
 {
 	boost::mutex::scoped_lock lock(messagesLock);
@@ -77,6 +83,7 @@ void CStandardOutputView::onEvent(const RBX::StandardOut*, RBX::StandardOutMessa
 		messages.pop_front();
 }
 
+// Escapes a message and adds it as styled HTML with an optional timestamp.
 void CStandardOutputView::appendMessage(RBX::MessageType type, const char* message, __time64_t time)
 {
 	CStringW text(message);
@@ -124,6 +131,7 @@ void CStandardOutputView::appendMessage(RBX::MessageType type, const char* messa
 	}
 }
 
+// Drains the queued messages into the view.
 LRESULT CStandardOutputView::OnStandardOutMessage(WPARAM, LPARAM)
 {
 	for (;;)

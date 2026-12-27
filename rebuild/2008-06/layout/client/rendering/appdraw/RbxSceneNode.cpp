@@ -1,3 +1,5 @@
+// RbxSceneNode.cpp
+// Ogre scene node that holds many transforms and bounding spheres for batched objects.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreRbxNode/RbxSceneNode2008.h"
 #include <OgreSceneManager.h>
@@ -6,6 +8,7 @@ namespace Ogre
 {
 	RbxSceneNode::SphereMap* RbxSceneNode::spheres;
 
+	// Copies the local transform as the derived one and uses a huge bounding box.
 	void RbxSceneNode::_update(bool updateChildren, bool parentHasChanged)
 	{
 		mDerivedOrientation = mOrientation;
@@ -14,6 +17,7 @@ namespace Ogre
 		mWorldAABB.setExtents(-10000, -10000, -10000, 10000, 10000, 10000);
 	}
 
+	// Merges the bounds of attached objects and child nodes.
 	void RbxSceneNode::_updateBounds(void)
 	{
 		mWorldAABB.setNull();
@@ -25,6 +29,7 @@ namespace Ogre
 			mWorldAABB.merge(static_cast<SceneNode*>(child->second)->_getWorldAABB());
 	}
 
+	// Queues visible objects for rendering and visits child nodes.
 	void RbxSceneNode::_findVisibleObjects(Camera* cam, RenderQueue* queue, VisibleObjectsBoundsInfo* visibleBounds,
 	    bool includeChildren, bool displayNodes, bool onlyShadowCasters)
 	{
@@ -63,6 +68,7 @@ namespace Ogre
 			_addBoundingBoxToQueue(queue);
 	}
 
+	// Stores the transform for a key.
 	void RbxSceneNode::setTransform(unsigned int key, const Matrix4& transform)
 	{
 		TransformMap::iterator i = transforms.find(key);
@@ -75,6 +81,7 @@ namespace Ogre
 		*i->second = transform;
 	}
 
+	// Returns a keyed transform, or the node's own cached one.
 	const Matrix4& RbxSceneNode::getTransform(unsigned long key) const
 	{
 		if (key)
@@ -104,6 +111,7 @@ namespace Ogre
 			spheres = new SphereMap;
 	}
 
+	// Stores the bounding sphere for a submesh.
 	void RbxSceneNode::setSphere(SubMesh* key, const Sphere& sphere)
 	{
 		initializeSpheres();
@@ -117,6 +125,7 @@ namespace Ogre
 		i->second = sphere;
 	}
 
+	// Returns the stored sphere for a key or throws.
 	const Sphere& RbxSceneNode::getSphere(const void* key) const
 	{
 		SphereMap::const_iterator i = spheres->find(key);
@@ -131,6 +140,7 @@ namespace Ogre
 		return i != spheres->end();
 	}
 
+	// Frees the stored transforms.
 	RbxSceneNode::~RbxSceneNode()
 	{
 		for (TransformMap::iterator i = transforms.begin(); i != transforms.end(); ++i)
@@ -138,6 +148,7 @@ namespace Ogre
 		transforms.clear();
 	}
 
+	// Removes the sphere stored under the key, returning whether one existed.
 	// INFERRED: name and pointer type; original 00682150 erases from the sphere map.
 	bool eraseSphere(const void* key)
 	{

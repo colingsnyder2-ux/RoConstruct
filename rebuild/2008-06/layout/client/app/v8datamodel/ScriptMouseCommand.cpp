@@ -1,3 +1,5 @@
+// ScriptMouseCommand.cpp
+// Mouse command that forwards input to a script-visible Mouse object.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ScriptMouseCommand.h"

@@ -1,3 +1,5 @@
+// RbxFont.cpp
+// Bitmap font loading and text quad layout.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreRbx/VRbxFont2008.h"
 #include "OgreRbx/VisualEngine2008.h"
@@ -11,6 +13,7 @@ namespace Ogre
 	// INFERRED: counter spelling; original read/write address0097dbc8.
 	int fontTextureCount = 0;
 
+	// Reads glyph widths, metrics and the texture from a font file.
 	RbxFont::RbxFont(const std::string& filename, G3D::BinaryInput& b)
 	{
 		int ver = b.readInt32();
@@ -40,6 +43,7 @@ namespace Ogre
 		texture->loadRawData(stream, width, height, PF_A8);
 	}
 
+	// Builds the vertex and texture coordinate array for a string.
 	G3D::Vector2 RbxFont::computePackedArray(
 	    const std::string& s, double x, double y, double w, double h, Spacing spacing, G3D::Vector2* array) const
 	{
@@ -109,6 +113,7 @@ namespace Ogre
 		return G3D::Vector2(x - x0, h);
 	}
 
+	// Returns the screen width and height of a string at the given size and spacing.
 	// INFERRED: method spelling from GFont port; unique target00684640.
 	G3D::Vector2 RbxFont::get2DStringBounds(const std::string& s, double size, Spacing spacing) const
 	{
@@ -234,6 +239,7 @@ namespace Ogre
 		return bounds;
 	}
 
+	// Loads a font from file, or returns null if it does not exist.
 	SharedPtr<RbxFont> RbxFont::fromFile(const std::string& filename)
 	{
 		if (!G3D::fileExists(filename))

@@ -1,3 +1,5 @@
+// CApp.cpp
+// COM App object exposed to web pages: ID, login, error logs, file cache and game creation.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CApp2008.h"
 #include "util/ContentProvider.h"
@@ -7,6 +9,7 @@
 #include "CRobloxDoc.h"
 #include "CRobloxView.h"
 
+// Returns a machine ID hashed from the network adapter names.
 STDMETHODIMP CApp::get_ID(BSTR* pVal)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -42,6 +45,7 @@ struct HttpNegotiation
 	std::string negotiate(const char* address, const char* suggestion);
 };
 
+// Logs the web view into the site using an authentication URL and ticket.
 STDMETHODIMP CApp::RobloxAuthenticate(BSTR url, BSTR ticket)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -73,6 +77,7 @@ STDMETHODIMP CApp::LaunchIDE()
 	return static_cast<CRobloxApp*>(AfxGetApp())->initializeFramework(false) ? S_OK : E_FAIL;
 }
 
+// Returns the error reporting setting.
 STDMETHODIMP CApp::get_ErrorReporting(ERROR_REPORTING* value)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -80,6 +85,7 @@ STDMETHODIMP CApp::get_ErrorReporting(ERROR_REPORTING* value)
 	return S_OK;
 }
 
+// Reports whether there are crash logs.
 STDMETHODIMP CApp::get_HasErrorFiles(VARIANT_BOOL* value)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -93,6 +99,7 @@ bool CApp::hasErrorFiles()
 	return theApp.logManager.hasCrashLogs();
 }
 
+// Archives the crash logs.
 STDMETHODIMP CApp::DeleteErrorFiles()
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -100,6 +107,7 @@ STDMETHODIMP CApp::DeleteErrorFiles()
 	return S_OK;
 }
 
+// Reports whether crash logs are being uploaded.
 STDMETHODIMP CApp::get_IsUploadingErrorFiles(VARIANT_BOOL* value)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -113,6 +121,7 @@ void CApp::uploadErrorFiles(const char* url)
 	theApp.errorUploader->Upload(url, false);
 }
 
+// Uploads the error files to the given URL.
 STDMETHODIMP CApp::SendErrorFiles(BSTR url)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -125,6 +134,7 @@ namespace RBX
 	void clearFileCache();
 }
 
+// Clears the content file cache.
 STDMETHODIMP CApp::ClearFileCache()
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -149,6 +159,7 @@ struct PlayApp : CRobloxApp
 	CRobloxDoc* getPlay();
 }; // 0044bbf0 INFERRED thiscall (declaration only)
 
+// Creates a new game document and returns its workspace, after checking the calling site.
 STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -209,6 +220,7 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 extern const IID IID_IApp = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x64, 0xb0, 0x82, 0x6a, 0x00, 0x2e}};
 extern const CLSID CLSID_App = {0xeec6b245, 0x01be, 0x4a51, {0x92, 0xba, 0x2a, 0xfd, 0xaf, 0x97, 0x58, 0x1b}};
 
+// Gets the URL and security zone of the page hosting the control.
 template<class T, DWORD Supported>
 HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DWORD& zone)
 {
@@ -237,6 +249,7 @@ HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DW
 HRESULT validateWorkspaceSiteZone(const wchar_t*, DWORD);         // 0041dd40
 HRESULT reportWorkspaceSiteError(REFCLSID, const char*, HRESULT); // 00429330
 
+// Checks that the hosting web page is from a trusted site before the control is allowed to run.
 // INFERRED: written as a member specialization following the CApp2008.h pattern for the other two slots, because
 template<>
 HRESULT IObjectSafetyRobloxImpl<CApp, 1>::checkSite()
@@ -264,6 +277,7 @@ HRESULT IObjectSafetyRobloxImpl<CApp, 1>::checkSite()
 	return S_OK;
 }
 
+// Reports scripting safety options, offered only to trusted sites.
 template<>
 HRESULT __stdcall IObjectSafetyRobloxImpl<CApp, 1>::GetInterfaceSafetyOptions(
     REFIID iid, DWORD* supported, DWORD* enabled)
@@ -295,6 +309,7 @@ HRESULT __stdcall IObjectSafetyRobloxImpl<CApp, 1>::GetInterfaceSafetyOptions(
 	return result;
 }
 
+// Accepts safety options only from trusted sites.
 template<>
 HRESULT __stdcall IObjectSafetyRobloxImpl<CApp, 1>::SetInterfaceSafetyOptions(REFIID iid, DWORD mask, DWORD enabled)
 {
@@ -312,6 +327,7 @@ HRESULT __stdcall IObjectSafetyRobloxImpl<CApp, 1>::SetInterfaceSafetyOptions(RE
 	return S_OK;
 }
 
+// Returns the application version string.
 STDMETHODIMP CApp::get_Version(BSTR* value)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());

@@ -1,3 +1,5 @@
+// SphereMesh.cpp
+// Builds sphere meshes for surfaces, decals and tiled textures.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/SphereMesh.h"
 #include "ViewNew/QuadVolumeFace.h"
@@ -6,6 +8,7 @@ namespace RBX
 {
 	namespace ViewNew
 	{
+		// Pushes each vertex out onto the sphere and sets its normal.
 		static void SphereTransform(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex,
 		    const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
 		{
@@ -50,6 +53,7 @@ namespace RBX
 			buildFace<NORM_Z_NEG>(&SphereTransform, G3D::Vector2int16(e, e), purpose);
 		}
 
+		// Builds the full sphere surface.
 		SphereMesh::SphereMesh(const G3D::Vector3& diameter, RenderSurfaceTypes surfaceTypes)
 		{
 			meshKind = 2;
@@ -59,6 +63,7 @@ namespace RBX
 			builder.build(LevelBuilder::Surface);
 		}
 
+		// Builds a sphere face patch for a decal.
 		SphereMesh::SphereMesh(const G3D::Vector3& size, NormalId decalFace)
 		{
 			if (false)
@@ -78,6 +83,7 @@ namespace RBX
 			builder.buildFace(decalFace, LevelBuilder::Decal);
 		}
 
+		// Builds a sphere face patch with a tiled texture.
 		SphereMesh::SphereMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
 		{
 			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =

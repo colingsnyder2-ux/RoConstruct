@@ -1,3 +1,5 @@
+// ChatOutput.cpp
+// Draws the on-screen chat log and expires or filters old messages.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/ChatOutput.h"
 #include "v8datamodel/SafeChat.h"
@@ -7,6 +9,7 @@
 
 namespace RBX
 {
+	// Draws each chat line, user name then message, stacked upward from the panel's bottom.
 	void ChatOutput::render2d(Adorn* adorn)
 	{
 		Rect rect = getMyRect();
@@ -40,6 +43,7 @@ namespace RBX
 		}
 	}
 
+	// Splits a chat message into words and handles slash commands such as safe chat.
 	bool ChatOutput::ParseCommand(Network::ChatMessage chat)
 	{
 		std::vector<std::string> parts;
@@ -65,6 +69,7 @@ namespace RBX
 
 	ChatOutput::ChatOutput() : runService(NULL), players(NULL), time(0.0f) {}
 
+	// Deletes the oldest chat line.
 	void ChatOutput::removeOldest()
 	{
 		ChatLine* line = fifo.front();
@@ -72,6 +77,7 @@ namespace RBX
 		delete line;
 	}
 
+	// Returns true if the oldest line has passed its expiry time.
 	bool ChatOutput::frontIsOld()
 	{
 		if (fifo.empty())
@@ -80,6 +86,7 @@ namespace RBX
 		return line->dieTime < time;
 	}
 
+	// Advances the chat clock each heartbeat and drops expired lines.
 	inline void ChatOutput::onEvent(const RunService*, Heartbeat event)
 	{
 		time += event.step;
@@ -93,6 +100,7 @@ namespace RBX
 			removeOldest();
 	}
 
+	// Moves the heartbeat and chat message connections to the new service provider.
 	void ChatOutput::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		Notifier<RunService, Heartbeat>::disconnect(runService, this);
@@ -107,6 +115,7 @@ namespace RBX
 
 	unsigned int stringHash(const std::string&);
 
+	// Stores the message and expiry and picks the name colour from the player's team.
 	ChatLine::ChatLine(Network::Player* player, const std::string& text, float expiry)
 	    : message(text),
 	      dieTime(expiry),
@@ -128,6 +137,7 @@ namespace RBX
 			userColor = Color::colorFromIndex8(stringHash(user) % 8);
 	}
 
+	// Trims the log, handles slash commands and adds the incoming message as a chat line.
 	void ChatOutput::onEvent(const Network::Players*, Network::ChatMessage event)
 	{
 		while (fifo.size() > (size_t)GameSettings::singleton().chatScrollLength)

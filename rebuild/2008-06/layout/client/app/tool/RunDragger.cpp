@@ -1,3 +1,5 @@
+// RunDragger.cpp
+// Drags a part along surfaces under the mouse, snapping it to the face it hits.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #include "tool/RunDragger.h"
@@ -9,6 +11,7 @@
 
 namespace RBX
 {
+	// Sets the snap surface to the face of the snap part closest to the hit point.
 	// 0066c330
 	void RunDragger::SnapInfo::updateSurfaceFromHit()
 	{
@@ -42,6 +45,7 @@ namespace RBX
 		static G3D::Plane debugPlane = plane;
 	}
 
+	// Returns how far the hit point lies outside the snap part's box.
 	// 0066c810
 	float RunDragger::SnapInfo::hitOutsideExtents()
 	{
@@ -58,6 +62,7 @@ namespace RBX
 	// 0066c400
 	RunDragger::~RunDragger() {}
 
+	// Returns true if the two primitives have a contact and their faces are adjacent.
 	// 0066c4c0
 	bool RunDragger::adjacent(Primitive* p0, Primitive* p1)
 	{
@@ -76,6 +81,7 @@ namespace RBX
 		return (drag->getCoordinateFrame().pointToWorldSpace(dragPointLocal) - mouseRay.origin).magnitude() < 6.0f;
 	}
 
+	// Turns the part 90 degrees about the vertical axis.
 	// 0066c5a0
 	void RunDragger::rotatePart(PartInstance* part)
 	{
@@ -87,6 +93,7 @@ namespace RBX
 		part->setCoordinateFrame(rotated);
 	}
 
+	// Builds snap info for the face of a primitive that the mouse ray meets.
 	// 0066c970
 	RunDragger::SnapInfo RunDragger::createSnapSurface(Primitive* snap, G3D::Array<NormalId>* ignore)
 	{
@@ -138,6 +145,7 @@ namespace RBX
 		return check && tried.find(check) == tried.end();
 	}
 
+	// Finds the closest untried contacting primitive passing the proximity test and returns its snap info.
 	// 0066ccc0
 	RunDragger::SnapInfo RunDragger::bestProximatePart(
 	    const G3D::Array<Primitive*>& triedSnap, bool (Contact::*proximityTest)(float))
@@ -161,6 +169,7 @@ namespace RBX
 		return answer;
 	}
 
+	// Resets a standard part's rotation if its top face is not pointing up.
 	// 0066ce20
 	void RunDragger::turnUpright(PartInstance* part)
 	{
@@ -177,6 +186,7 @@ namespace RBX
 		}
 	}
 
+	// Tilts the part 90 degrees about the axis closest to the camera's right vector.
 	// 0066ced0
 	void RunDragger::tiltPart(PartInstance* part, const G3D::CoordinateFrame& camera)
 	{
@@ -191,6 +201,7 @@ namespace RBX
 		part->setCoordinateFrame(dragCoord);
 	}
 
+	// Returns snap info for the untried part under the mouse, optionally requiring it to be adjacent.
 	// 0066d0d0
 	RunDragger::SnapInfo RunDragger::rayHitsPart(const G3D::Array<Primitive*>& triedSnap, bool forceAdjacent)
 	{
@@ -211,6 +222,7 @@ namespace RBX
 		return SnapInfo();
 	}
 
+	// Returns true if the mouse is over a different part nearer than the current snap point.
 	// 0066d9f0
 	bool RunDragger::rayHitsCloserPart()
 	{
@@ -226,6 +238,7 @@ namespace RBX
 		return false;
 	}
 
+	// Moves the dragged part vertically out of any parts it overlaps.
 	// 0066daf0
 	void RunDragger::findSafeY()
 	{
@@ -247,6 +260,7 @@ namespace RBX
 		}
 	}
 
+	// Restores the old placement and lifts the part clear of collisions when nothing can be snapped to.
 	// 0066e330
 	void RunDragger::findNoSnapPosition(const G3D::CoordinateFrame& original)
 	{
@@ -262,6 +276,7 @@ namespace RBX
 		return workspace->getWorld()->getContactManager().intersectingOthers(drag, 0.01f);
 	}
 
+	// Picks a snap target: the part under the mouse first, then adjacent, then colliding parts.
 	// 0066d260
 	RunDragger::SnapInfo RunDragger::findSnap(const G3D::Array<Primitive*>& triedSnap)
 	{
@@ -286,6 +301,7 @@ namespace RBX
 		return SnapInfo();
 	}
 
+	// Refreshes the raw snap primitive from the weak part pointer, clearing it if the part is gone.
 	// 0066d430
 	void RunDragger::smartPtrHackPre()
 	{
@@ -296,6 +312,7 @@ namespace RBX
 			snapInfo.snap = NULL;
 	}
 
+	// Saves the current snap primitive back into a weak part pointer.
 	// 0066dc80
 	void RunDragger::smartPtrHackPost()
 	{
@@ -305,6 +322,7 @@ namespace RBX
 			snapPart.reset();
 	}
 
+	// Starts dragging a part, recording the grab point, stopping its motion and turning it upright.
 	// 0066d4f0
 	void RunDragger::init(Workspace* workspace, boost::weak_ptr<PartInstance> part, const G3D::Vector3& hitPoint)
 	{
@@ -336,6 +354,7 @@ namespace RBX
 		return snapInfo.snap == NULL;
 	}
 
+	// Moves the dragged part along the mouse ray, trying snap targets until one fits.
 	// 0066e3d0
 	bool RunDragger::snap(const G3D::Ray& ray)
 	{
@@ -371,6 +390,7 @@ namespace RBX
 		return false;
 	}
 
+	// Aligns the dragged face to the snap face on the integer grid and reports whether it fits.
 	// 0066d710
 	bool RunDragger::snapDragPart()
 	{
@@ -393,6 +413,7 @@ namespace RBX
 		return false;
 	}
 
+	// Aligns the part to the snap surface and moves it to follow the mouse along that face.
 	// 0066dd90
 	bool RunDragger::moveDragPart()
 	{

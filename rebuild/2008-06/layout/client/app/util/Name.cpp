@@ -1,3 +1,5 @@
+// Name.cpp
+// Interned names: one shared Name object per string, with lookup and declaration.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "stats/Stats.h"
 #include "reflection/Metadata.h"
@@ -59,6 +61,7 @@ namespace RBX
 		return n;
 	}
 
+	// Returns the shared empty name, creating it once.
 	const Name& Name::getNullName()
 	{
 		static boost::once_flag nullNameFlag = BOOST_ONCE_INIT;
@@ -66,6 +69,7 @@ namespace RBX
 		return *nullName;
 	}
 
+	// Returns the Name for a string, creating it and recording its dictionary index if needed.
 	const Name& Name::declare(const char* sName, int dictionaryIndex)
 	{
 		if (!sName)
@@ -94,6 +98,7 @@ namespace RBX
 		}
 	}
 
+	// Returns the existing Name for a string, or the null name.
 	const Name& Name::lookup(const std::string& sName)
 	{
 		;
@@ -110,6 +115,7 @@ namespace RBX
 		}
 	}
 
+	// Looks up a C string, mapping a null pointer to the null name.
 	const Name& Name::lookup(const char* sName)
 	{
 		if (!sName)
@@ -122,6 +128,7 @@ namespace RBX
 
 // Name::callDoDeclare<sX>() tail-jump thunks for names registered by their owner class; native util/Name.h.
 
+	// Deletes every interned Name.
 	Name::NamMap::~NamMap()
 	{
 		for (std::map<std::string, Name*>::iterator iter = this->begin(); iter != this->end(); iter++)

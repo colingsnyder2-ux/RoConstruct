@@ -1,3 +1,5 @@
+// Server.cpp
+// Network server: listens for clients and replicates the game to each one.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/Server2008.h"
 #include "Network/ClientProxy2008.h"
@@ -18,6 +20,7 @@ namespace RBX
 	{
 		char sServer[] = "NetworkServer"; // 00939724 (classDescriptor 0049eba0, constructor setName)
 
+		// Allows 64 connections and requires the version as password.
 		Server::Server()
 			: outgoingPort(0)
 		{
@@ -26,6 +29,7 @@ namespace RBX
 			rakPeer->SetIncomingPassword(API::version.c_str(), (int)API::version.size());
 		}
 
+		// Starts listening for clients on the given port.
 		// 004a1d80
 		void Server::start(int port, int threadSleepTime)
 		{
@@ -44,6 +48,7 @@ namespace RBX
 		{
 		}
 
+		// Records a script's id or embedded source.
 		// 004a31d0
 		void Server::registerScript(boost::shared_ptr<Instance> instance)
 		{
@@ -56,6 +61,7 @@ namespace RBX
 			}
 		}
 
+		// Shuts down or sets up the server as it leaves or joins a provider.
 		// 004a4100
 		void Server::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
@@ -98,6 +104,7 @@ namespace RBX
 		{
 		}
 
+		// Creates a client proxy and replicator when a new connection arrives.
 		// 004a4dc0
 		PluginReceiveResult Server::OnReceive(RakPeerInterface* peer, Packet* packet)
 		{
@@ -126,6 +133,7 @@ namespace RBX
 			return RR_CONTINUE_PROCESSING;
 		}
 
+		// Sends the client the server scope and the top-level replicated containers.
 		void Server::ClientProxy::sendTop()
 		{
 			RakNet::BitStream bitStream;
@@ -142,6 +150,7 @@ namespace RBX
 			peer->Send(&bitStream, MEDIUM_PRIORITY, RELIABLE_ORDERED, 0, remotePlayerId, false);
 		}
 
+		// Handles the client's character request and passes other packets to the replicator.
 		PluginReceiveResult Server::ClientProxy::OnReceive(RakPeerInterface* peer, Packet* packet)
 		{
 			const SystemAddress& systemAddress = packet->systemAddress;
@@ -219,6 +228,7 @@ namespace RBX
 			return NULL;
 		}
 
+		// Shuts down networking and removes client proxies.
 		void Server::stop(int blockDuration)
 		{
 			if (rakPeer->IsActive())
@@ -226,6 +236,7 @@ namespace RBX
 			removeAllChildren();
 		}
 
+		// Counts the connected client replicators.
 		// 004a2250
 		int Server::getClientCount()
 		{
@@ -241,6 +252,7 @@ namespace RBX
 			return (sp ? sp->find<Server>() : 0) != 0;
 		}
 
+		// Limits script replication to approved scripts and never replicates messages.
 		bool Server::ClientProxy::replicates(const Instance* instance) const
 		{
 			if (const Script* script = dynamic_cast<const Script*>(instance))

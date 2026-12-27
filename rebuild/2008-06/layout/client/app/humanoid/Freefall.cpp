@@ -1,3 +1,5 @@
+// Freefall.cpp
+// Humanoid airborne states: freefall, jumping and getting up.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #define NATIVE_PRIMITIVE_NATIVE_BODY
@@ -18,6 +20,7 @@ namespace RBX
 		const char sJumping[] = "Jumping";
 		const char sGettingUp[] = "GettingUp";
 
+		// Fires FreeFalling and drops head and torso friction to zero.
 		Freefall::Freefall(Humanoid* humanoid) : Base(humanoid, 300.0f, 50.0f), torsoFriction(0.0f), headFriction(0.0f)
 		{
 			Humanoid::event_FreeFalling.fire(humanoid, true);
@@ -33,6 +36,7 @@ namespace RBX
 			}
 		}
 
+		// Fires FreeFalling off and restores head and torso friction.
 		Freefall::~Freefall()
 		{
 			Humanoid::event_FreeFalling.fire(getHumanoid(), false);
@@ -77,6 +81,7 @@ namespace RBX
 				simBody->accumulateForce(force, position);
 		}
 
+		// Pushes the body upward off the floor until it reaches jump speed, with a reaction on the floor.
 		void Jumping::onComputeForce(float dt)
 		{
 			Flying::onComputeForce(dt);
@@ -117,6 +122,7 @@ namespace RBX
 			}
 		}
 
+		// Turns and steers the falling body toward the desired velocity, with clamped torque and force.
 		void Freefall::onComputeForce(float dt)
 		{
 			Balancing::onComputeForce(dt);

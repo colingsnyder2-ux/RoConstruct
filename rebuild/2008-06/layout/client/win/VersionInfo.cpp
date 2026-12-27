@@ -1,7 +1,10 @@
+// VersionInfo.cpp
+// Reads version resource strings from executable files.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CFileVersionInfo.h"
 #include "VersionInfo.h"
 
+// Frees the loaded version data.
 void CFileVersionInfo::Reset()
 {
 	m_pFixedInfo = NULL;
@@ -16,6 +19,7 @@ void CFileVersionInfo::Reset()
 	m_nTranslations = 0;
 }
 
+// Loads the version resource of a file and picks its language.
 BOOL CFileVersionInfo::Create(const CString& strFileName)
 {
 	Reset();
@@ -49,6 +53,7 @@ BOOL CFileVersionInfo::Create(const CString& strFileName)
 	return bRet;
 }
 
+// Returns one named version string.
 CString CFileVersionInfo::GetVersionInfo(const CString& name)
 {
 	CString result;
@@ -72,6 +77,7 @@ CVersionInfo::CVersionInfo() : m_wLangID(0), m_pVerData(NULL)
 	Unload();
 }
 
+// Frees the loaded version data.
 void CVersionInfo::Unload()
 {
 	m_pffi = NULL;
@@ -91,6 +97,7 @@ CVersionInfo::~CVersionInfo()
 	Unload();
 }
 
+// Loads version info for a loaded module.
 int CVersionInfo::Load(HINSTANCE module)
 {
 	char name[500];
@@ -99,6 +106,7 @@ int CVersionInfo::Load(HINSTANCE module)
 	return Load(file);
 }
 
+// Loads version info for a file path.
 int CVersionInfo::Load(const CString& fileName)
 {
 	m_pffi = NULL;
@@ -142,6 +150,7 @@ int CVersionInfo::Load(const CString& fileName)
 	return result;
 }
 
+// Returns one version string by key.
 CString CVersionInfo::GetValue(const CString& key)
 {
 	CString result;

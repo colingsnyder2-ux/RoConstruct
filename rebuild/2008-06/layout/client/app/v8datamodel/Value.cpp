@@ -1,3 +1,5 @@
+// Value.cpp
+// Conversions of reflected values between strings and typed values such as mesh IDs.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #include "v8datamodel/Value.h"
@@ -116,6 +118,7 @@ namespace RBX
 void __cdecl valueToVariant(RBX::Reflection::Value*, VARIANT*);
 extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const std::exception&);   // 00429360
 
+// COM entry point that calls the wrapped Lua function with the variant args and returns its result.
 // 0042e0c0
 STDMETHODIMP CLuaFunction::Call(VARIANT arg1, VARIANT arg2, VARIANT arg3, VARIANT arg4, VARIANT* result)
 {
@@ -151,6 +154,7 @@ namespace RBX
 {
 	namespace Reflection
 	{
+		// Returns the value as a mesh ID, parsing it from a string if needed.
 		template<>
 		MeshId& Value::genericConvert<MeshId>()
 		{
@@ -213,6 +217,7 @@ namespace RBX
 {
 	namespace Reflection
 	{
+		// Converts a stored string value into a mesh ID.
 		template<>
 		MeshId& Value::convert<MeshId>()
 		{

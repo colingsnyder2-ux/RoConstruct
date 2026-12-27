@@ -1,3 +1,5 @@
+// Accoutrement.cpp
+// Accoutrement (hat) objects: touch pickup, welding to the head, dropping and saving.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/Workspace.h"
@@ -84,6 +86,7 @@ namespace RBX
 		return attachmentPoint.rightVector();
 	}
 
+	// Forwards camera-near distance to children that care.
 	void Accoutrement::onCameraNear(float distance)
 	{
 		for (size_t i = 0; i < numChildren(); i++)
@@ -93,6 +96,7 @@ namespace RBX
 		}
 	}
 
+	// Draws selection highlights for renderable children.
 	void Accoutrement::render3dSelect(Adorn* adorn, SelectState selectState)
 	{
 		for (size_t i = 0; i < numChildren(); i++)
@@ -102,6 +106,7 @@ namespace RBX
 		}
 	}
 
+	// Updates the backend wear state and notifies listeners.
 	void Accoutrement::setBackendAccoutrementState(int value)
 	{
 		if (value != backendAccoutrementState)
@@ -162,6 +167,7 @@ namespace RBX
 		} while (desiredState != backendAccoutrementState);
 	}
 
+	// Welds the handle to the wearer's head and stops it colliding.
 	void Accoutrement::upTo_Equipped()
 	{
 		handleTouched.disconnect();
@@ -179,6 +185,7 @@ namespace RBX
 		buildWeld(head, handle, humanoid->getTopOfHead(), attachmentPoint, "HeadWeld");
 	}
 
+	// Removes the head weld and places the dropped hat above the character.
 	void Accoutrement::downFrom_Equipped()
 	{
 		ModelInstance* character = NULL;
@@ -213,6 +220,7 @@ namespace RBX
 		connectTouchEvent();
 	}
 
+	// Listens for the handle being touched, if there is a handle.
 	void Accoutrement::connectTouchEvent()
 	{
 		if (PartInstance* handle = getHandle())
@@ -222,6 +230,7 @@ namespace RBX
 			handleTouched.disconnect();
 	}
 
+	// Lets a character with a torso and no accoutrement pick this one up when it touches the handle.
 	// 005b1620: handleTouched.
 	void Accoutrement::onEvent_HandleTouched(boost::shared_ptr<Instance> other)
 	{
@@ -244,6 +253,7 @@ namespace RBX
 			updateDesiredState();
 	}
 
+	// Updates state when a child such as the weld is removed on the server.
 	void Accoutrement::onEvent_RemovedBackend(boost::shared_ptr<Instance> child)
 	{
 		if (child.get() != this)
@@ -254,6 +264,7 @@ namespace RBX
 		}
 	}
 
+	// Drops every other accoutrement on the model into the workspace.
 	void Accoutrement::dropAllOthers(ModelInstance* model, Accoutrement* accoutrement)
 	{
 		Workspace* workspace = Workspace::findWorkspace(model);
@@ -278,6 +289,7 @@ namespace RBX
 		    sHat); // dm 12-13: ctor 005b2d10 pushes 00834a08, the sHat array (the only "Hat" string in the original)
 	}
 
+	// Loads XML properties but ignores the saved backend wear state.
 	void Accoutrement::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
 	{
 		const Name* name = NULL;
@@ -320,6 +332,7 @@ namespace RBX
 		}
 	}
 
+	// Rebuilds the attachment point's rotation so that it faces along the given direction.
 	// @005b2750
 	void Accoutrement::setAttachmentForward(const G3D::Vector3& v)
 	{
@@ -442,6 +455,7 @@ namespace RBX
 
 // 005b1e50
 
+	// Watches the wearing character for children being added or removed.
 	// INFERRED: noinline; setDesiredState calls 005b1e50 out of line.
 	__declspec(noinline) void Accoutrement::upTo_InCharacter()
 	{

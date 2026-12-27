@@ -1,3 +1,5 @@
+// StdOstreamInsert.cpp
+// Standard library stream insertion operator for C strings, instantiated here.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 namespace std
 {
@@ -57,6 +59,7 @@ namespace std
 		};
 	};
 
+	// Writes a C string to a stream, padding to the field width and setting stream state.
 	template<class T>
 	basic_ostream<char, T>& __cdecl operator<<(basic_ostream<char, T>& stream, const char* text)
 	{

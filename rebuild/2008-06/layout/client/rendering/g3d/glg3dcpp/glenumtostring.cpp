@@ -1,5 +1,6 @@
+// glenumtostring.cpp
+// G3D library: OpenGL enum names as strings.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\glg3dcpp\\glenumtostring.cpp"
 /**
   @file glenumtostring.cpp

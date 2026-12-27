@@ -1,3 +1,5 @@
+// CInsertObjectDialog.cpp
+// Insert Object dialog listing the classes that can be created.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CInsertObjectDialog.h"
 #include "v8datamodel/DataModel.h"
@@ -6,6 +8,7 @@
 
 namespace RBX
 {
+	// True if the name is missing or the null name.
 	static __forceinline int isNullName(const Name* name)
 	{
 		if (!name || name == &Name::getNullName())
@@ -45,6 +48,7 @@ CInsertObjectDialog::CInsertObjectDialog(boost::shared_ptr<RBX::Instance> parent
 
 CInsertObjectDialog::~CInsertObjectDialog() {}
 
+// Focuses the class list when the dialog opens.
 BOOL CInsertObjectDialog::OnInitDialog()
 {
 	CDialog::OnInitDialog();
@@ -64,6 +68,7 @@ int CALLBACK CInsertObjectDialog::compareItems(LPARAM first, LPARAM second, LPAR
 	    const_cast<RBX::Name&>(reinterpret_cast<RBX::Instance*>(second)->getClassName()));
 }
 
+// Reads the chosen class name and instance from the list.
 void CInsertObjectDialog::DoDataExchange(CDataExchange* exchange)
 {
 	DDX_Control(exchange, 1000, list);
@@ -87,6 +92,7 @@ void CInsertObjectDialog::DoDataExchange(CDataExchange* exchange)
 	}
 }
 
+// Adds a class and its subclasses to the list if their metadata allows showing them.
 void CInsertObjectDialog::addClasses(const RBX::Reflection::ClassDescriptor* descriptor)
 {
 	if (descriptor->name != RBX::Name::declare<RBX::sDataModel>())

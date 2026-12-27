@@ -1,6 +1,8 @@
+// Replicator.cpp
+// Replicates instances, property changes and deletions between peers over RakNet.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "variants/repl/util/scopedassign.h"
 #define RBX_PROFILING_MARK_NOINLINE
-// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf)
 #include "Network/Replicator2008.h"
@@ -27,6 +29,7 @@ namespace RBX
 		// ReplicatorMarker.h keeps it unit-local, so the signal is redeclared here (same descriptor, "Received").
 		static Reflection::SignalDesc<Marker, void(void)> event_Returned("Received");
 
+		// Reads a marker id and fires the oldest pending marker's returned event.
 		void Replicator::readMarker(RakNet::BitStream& inBitstream)
 		{
 			long markerId;
@@ -90,6 +93,7 @@ namespace RBX
 			return players ? players->getLocalPlayer() : 0;
 		}
 
+		// Drains incoming packets for a limited time and checks children for disconnection.
 		// 004add50
 		void Peer::onEvent(const RunService* source, Heartbeat event)
 		{
@@ -109,6 +113,7 @@ namespace RBX
 
 // 004b8970: readItems (INFERRED name).
 
+		// Reads typed replication items from a packet until the terminator.
 		void Replicator::readItems(RakNet::BitStream& stream)
 		{
 			Security::Impersonator impersonate(Security::Replicator);
@@ -146,6 +151,7 @@ namespace RBX
 	class Instance;
 }
 
+// Reassigns an object's guid and re-registers it.
 void RBX::GuidItem<RBX::Instance>::setGuid(const RBX::Guid::Data& data)
 {
 	this->~GuidItem();
@@ -173,6 +179,7 @@ namespace RBX
 
 // INFERRED: sWeld is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 
+		// Moves the heartbeat listener and Network stats item to the new provider.
 		// 004b5700
 		void Peer::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
@@ -221,6 +228,7 @@ namespace RBX
 		Reflection::SignalDesc<Replicator, void(std::string, bool)> Replicator::event_Disconnection(
 		    "Disconnection", "peer", "lostConnection");
 
+		// Sets up the replicator for a remote peer, including the physics sender and statistics.
 		Replicator::Replicator(SystemAddress remotePlayerId, RakPeerInterface* peer)
 		    : lastSendTime(G3D::System::time()),
 		      players(NULL),
@@ -286,6 +294,7 @@ namespace RBX
 				peer->DetachPlugin(this);
 		}
 
+		// Sends a marker the remote side echoes back and returns it for waiting on.
 		boost::shared_ptr<Reflection::DescribedBase> Replicator::sendMarker()
 		{
 			boost::shared_ptr<Marker> marker = Marker::newMarker();
@@ -352,6 +361,7 @@ FilePacketLogger::~FilePacketLogger()
 		fclose(packetLogFile);
 }
 
+// Opens a numbered CSV packet log next to the normal log file.
 FilePacketLogger::FilePacketLogger(RBX::Network::Peer* peer) : packetLogFile(NULL)
 {
 	char filename[256];
@@ -378,6 +388,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Attaches or detaches the packet logger on the peer.
 		void Peer::logPackets(bool value)
 		{
 			if (!value)
@@ -467,6 +478,7 @@ namespace RBX
 			}
 		}
 
+		// Writes a property value to the bit stream according to its type.
 		// 004a8b90
 		void Replicator::serializeValue(const Reflection::ConstProperty& property, bool, RakNet::BitStream& stream)
 		{
@@ -501,6 +513,7 @@ namespace RBX
 				serialize<std::string>(property, stream);
 		}
 
+		// Writes an instance's replicated properties, compared against the class defaults.
 		// 004b7f20 (INFERRED name). Not exact.
 		void Replicator::writeProperties(const Instance* instance, RakNet::BitStream& stream)
 		{
@@ -541,6 +554,7 @@ namespace RBX
 			}
 		}
 
+		// Refreshes ping, queue and bandwidth statistics.
 		void Replicator::ReplicatorStatsItem::update()
 		{
 			if (replicator->peer)
@@ -560,6 +574,7 @@ namespace RBX
 			}
 		}
 
+		// Builds the stats tree items for one network connection.
 		// 0045ebe0
 		Replicator::ReplicatorStatsItem::ReplicatorStatsItem(
 		    const boost::shared_ptr<Replicator>& replicator, const RakNetStatistics* statistics)
@@ -602,6 +617,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Recreates the replicator's statistics items under the Network entry.
 		void Replicator::createStatsItems(Stats::StatsService* stats)
 		{
 			if (statsItem)
@@ -671,6 +687,7 @@ namespace RBX
 			}
 		}
 
+		// Writes a replication marker into the stream and records it as sent.
 		// 004ae9a0
 		void Replicator::MarkerItem::write(RakNet::BitStream& bitStream)
 		{
@@ -686,6 +703,7 @@ namespace RBX
 			replicator.onSentMarker(id);
 		}
 
+		// True if the instance is anywhere below the given ancestor.
 		static inline bool isDescendentOfInline(const Instance* self, const Instance* ancestor)
 		{
 			Instance* thisParent = self->getParent();
@@ -698,6 +716,7 @@ namespace RBX
 				return false;
 		}
 
+		// True if the object should be removed when the peer disconnects.
 		bool Replicator::remoteDeleteOnDisconnect(const Instance* instance) const
 		{
 			// The target inlines the first level of Instance::isDescendentOf (004ab960 compares the +0x104 parent with
@@ -711,6 +730,7 @@ namespace RBX
 			return false;
 		}
 
+		// Sends a changed property value for a replicated object.
 		void Replicator::ChangePropertyItem::write(RakNet::BitStream& bitStream)
 		{
 			if (replicator.containerConnections.find(instance.get()) != replicator.containerConnections.end())
@@ -759,6 +779,7 @@ namespace RBX
 			return instance->getGuid();
 		}
 
+		// Sends a delete notice for an object that was pending removal.
 		void Replicator::DeleteInstanceItem::write(RakNet::BitStream& bitStream)
 		{
 			if (replicator.pendingDeleteInstances.erase(instance.get()))
@@ -799,6 +820,7 @@ namespace RBX
 			return removed;
 		}
 
+		// Stops listening to an instance and all its descendants.
 		bool Replicator::disconnectReplicationData(boost::shared_ptr<Instance> instance)
 		{
 			if (!instance)
@@ -815,6 +837,7 @@ namespace RBX
 			return true;
 		}
 
+		// Sends the new parent, or a delete if the object left the replicated tree.
 		void Replicator::onParentChanged(boost::shared_ptr<Instance> instance)
 		{
 			if (containerConnections.find(instance->getParent()) != containerConnections.end())
@@ -833,6 +856,7 @@ namespace RBX
 			}
 		}
 
+		// Reads every streamable property of a new instance from the stream.
 		void Replicator::readProperties(RakNet::BitStream& stream, Instance* instance)
 		{
 			Reflection::PropertyIterator iter = instance->properties_begin();
@@ -879,6 +903,7 @@ namespace RBX
 			}
 		}
 
+		// Reads one property value from the stream according to its type.
 		void Replicator::deserializeValue(RakNet::BitStream& stream, Reflection::Property& property)
 		{
 			ScopedAssign<const Reflection::Property*> assign(deserializeProperty, &property);
@@ -929,6 +954,7 @@ namespace RBX
 				deserialize<std::string>(property, stream);
 		}
 
+		// Reads a property change and applies it to the referenced object.
 		void Replicator::readChangedProperty(RakNet::BitStream& stream)
 		{
 			Instance* instance;
@@ -970,6 +996,7 @@ namespace RBX
 			return dynamic_cast<const Camera*>(source) == NULL ? true : false;
 		}
 
+		// Closes the peer connection and removes the replicator.
 		void Replicator::closeConnection()
 		{
 			if (peer)
@@ -977,6 +1004,7 @@ namespace RBX
 			setParent(NULL);
 		}
 
+		// Asks the server to spawn a character for the local player.
 		void Replicator::requestCharacter()
 		{
 			if (!peer)
@@ -1039,6 +1067,7 @@ void FilePacketLogger::OnAttach(RakPeerInterface* peer)
 	LogHeader();
 }
 
+// Appends a line to the packet log.
 void FilePacketLogger::WriteLog(const char* str)
 {
 	if (packetLogFile)
@@ -1048,6 +1077,7 @@ void FilePacketLogger::WriteLog(const char* str)
 	}
 }
 
+// Returns the name of a game packet id for logging.
 char* FilePacketLogger::UserIDTOString(unsigned char id)
 {
 	switch (id)
@@ -1079,6 +1109,7 @@ namespace RBX
 
 		static Reflection::SignalDesc<Marker, void(void)> event_Received("Received");
 
+		// Logs a reference to an unknown object and throws to drop the connection.
 		void reportNullBinding(Guid::Data id, int counter, const Name* lastName)
 		{
 			StandardOut::singleton()->print(
@@ -1116,6 +1147,7 @@ struct S
 	S(Argument value);
 };
 
+// Stores a callable value if it is not empty.
 S::S(Argument value)
 {
 	type = 0;
@@ -1148,6 +1180,7 @@ namespace RBX { class Workspace : public Instance {};
 			ID_REQUEST_MARKER = 0x4f
 		};
 
+		// Handles timestamped packets, passing on everything but physics updates.
 		// 004abc00
 		PluginReceiveResult Replicator::OnReceive_ID_TIMESTAMP(Packet* packet)
 		{
@@ -1164,6 +1197,7 @@ namespace RBX { class Workspace : public Instance {};
 			return RR_STOP_PROCESSING_AND_DEALLOCATE;
 		}
 
+		// Handles incoming packets from this peer by message type.
 		PluginReceiveResult Replicator::OnReceive(RakPeerInterface* peer, Packet* packet)
 		{
 			if (packet->systemAddress == remotePlayerId)
@@ -1248,6 +1282,7 @@ namespace RBX { class Workspace : public Instance {};
 			return RR_CONTINUE_PROCESSING;
 		}
 
+		// Drops all replication state and hooks up containers in the new game.
 		void Replicator::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
 			std::for_each(
@@ -1281,6 +1316,7 @@ namespace RBX { class Workspace : public Instance {};
 			}
 		}
 
+		// Queues a property change to send, unless it came from the network itself.
 		void Replicator::onPropertyChanged(
 		    boost::shared_ptr<Instance> instance, const Reflection::PropertyDescriptor* descriptor)
 		{
@@ -1325,6 +1361,7 @@ namespace RBX { class Workspace : public Instance {};
 			}
 		}
 
+		// Sends a newly added object with its class and properties.
 		void Replicator::NewInstanceItem::write(RakNet::BitStream& bitStream)
 		{
 			if (replicator.pendingNewInstances.erase(instance.get()) == 0)
@@ -1345,6 +1382,7 @@ namespace RBX { class Workspace : public Instance {};
 			replicator.serializeValue(parentProp, false, bitStream);
 		}
 
+		// Packs queued items into a packet up to a size limit and sends it.
 		bool Replicator::sendItems()
 		{
 			if (!canSendItems())
@@ -1380,6 +1418,7 @@ namespace RBX { class Workspace : public Instance {};
 		}
 
 		#pragma float_control(precise, on, push)
+		// Sends queued items and physics at the configured rate.
 		void Replicator::Update(RakPeerInterface* peer)
 		{
 			PluginInterface::Update(peer);
@@ -1420,6 +1459,7 @@ namespace RBX
 
 	namespace Network
 	{
+		// Returns the number of bits needed to hold a value.
 		static int calcBits(unsigned int n)
 		{
 			int b = -1;
@@ -1431,6 +1471,7 @@ namespace RBX
 			return b + 1;
 		}
 
+		// Sends the class name dictionary.
 		template<>
 		void DescriptorDictionary<Reflection::ClassDescriptor>::send(RakNet::BitStream& out)
 		{
@@ -1444,6 +1485,7 @@ namespace RBX
 			}
 		}
 
+		// Sends the property name dictionary.
 		template<>
 		void DescriptorDictionary<Reflection::PropertyDescriptor>::send(RakNet::BitStream& out)
 		{
@@ -1457,6 +1499,7 @@ namespace RBX
 			}
 		}
 
+		// Reads the class name dictionary and resolves each entry.
 		template<>
 		void DescriptorDictionary<Reflection::ClassDescriptor>::Receiver::receive(RakNet::BitStream& in)
 		{
@@ -1485,6 +1528,7 @@ namespace RBX
 			receiveBits = calcBits((unsigned int)descriptors.size());
 		}
 
+		// Reads the property name dictionary and resolves each entry.
 		template<>
 		void DescriptorDictionary<Reflection::PropertyDescriptor>::Receiver::receive(RakNet::BitStream& in)
 		{
@@ -1548,6 +1592,7 @@ namespace RBX
 		// INFERRED: 004abaf0 (cdecl, 4 words: the guid and the last item type / name at +0x2d5c / +0x2d60).
 		void reportNullBinding(Guid::Data id, int counter, const Name* lastName);
 
+		// Creates or finds an incoming instance, reads its properties and parents it.
 		void Replicator::readInstanceNew(RakNet::BitStream& stream)
 		{
 			unsigned int startBits = stream.GetReadOffset();
@@ -1634,6 +1679,7 @@ namespace RBX
 			lastReceivedName = &descriptor->name;
 		}
 
+		// Processes a data packet's replication items.
 		void Replicator::receiveData(Packet* packet) // 004b8b60
 		{
 			Profiling::Mark mark(*profileDataIn, false);
@@ -1642,6 +1688,7 @@ namespace RBX
 			readItems(stream);
 		}
 
+		// Starts replicating a container and everything under it.
 		void Replicator::addReplicationContainer(Instance* container, bool flag)
 		{
 			if (container)
@@ -1652,6 +1699,7 @@ namespace RBX
 			}
 		}
 
+		// Records an instance as replicated and connects its change events.
 		Replicator::ReplicationData& Replicator::addReplicationData(
 		    boost::shared_ptr<Instance> instance, bool listenChanges)
 		{
@@ -1679,6 +1727,7 @@ namespace RBX
 			return data;
 		}
 
+		// Queues a new descendant for sending and visits its children.
 		void Replicator::onDescendentAdded(boost::shared_ptr<Instance> instance)
 		{
 			if (!instance || !wantReplicate(instance.get()))
@@ -1693,6 +1742,7 @@ namespace RBX
 
 		inline
 
+		// Removes an object the remote peer deleted.
 		void Replicator::readInstanceDelete(RakNet::BitStream& stream)
 		{
 			Instance* instance;
@@ -1735,6 +1785,7 @@ namespace RBX
 			bitStream << property.getValue<T>();
 		}
 
+		// Reads a value of a given type and assigns it to the property.
 		template<typename T>
 		void deserialize(Reflection::Property& property, RakNet::BitStream& bitStream)
 		{

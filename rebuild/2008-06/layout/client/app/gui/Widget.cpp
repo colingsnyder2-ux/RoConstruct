@@ -1,3 +1,5 @@
+// Widget.cpp
+// Base GUI widget: mouse event routing and hover/pressed drawing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/widget-rect-2008
@@ -99,6 +101,7 @@ namespace RBX
 		return GuiResponse::notUsed();
 	}
 
+	// Ignores events while disabled and hands mouse events to the mouse handler.
 	GuiResponse Widget::process(const GuiEvent& event)
 	{
 		if (!isEnabled())
@@ -128,6 +131,7 @@ namespace RBX
 
 	VerbWidget::~VerbWidget() {}
 
+	// Draws the widget rectangle, colored by its hover or pressed state.
 	void Widget::render2d(Adorn* adorn)
 	{
 		if (isVisible())

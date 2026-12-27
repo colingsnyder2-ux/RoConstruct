@@ -1,3 +1,5 @@
+// Vector3.cpp
+// G3D Vector3 code; here it mainly instantiates a templated signal slot constructor.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // Explicit instantiations the client link takes from this unit.
 #include <deque>

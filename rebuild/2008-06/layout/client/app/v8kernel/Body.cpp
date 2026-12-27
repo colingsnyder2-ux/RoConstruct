@@ -1,3 +1,5 @@
+// Body.cpp
+// Rigid body in the physics kernel: hierarchy, mass, inertia, forces and coordinate frames.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8kernel/Body2008.h"
 #include "util/Controller.h"
@@ -36,6 +38,7 @@ namespace RBX
 		return parent ? parent->calcRoot() : this;
 	}
 
+	// Returns a new state index from a global counter that wraps back to 1.
 	// 00613f20
 	int Body::getNextStateIndex()
 	{
@@ -52,6 +55,7 @@ namespace RBX
 		stateIndex = getNextStateIndex();
 	}
 
+	// Marks the centre of mass dirty, propagating up to the root's simulation body.
 	// 00613f70
 	void Body::makeCofmDirty()
 	{
@@ -71,6 +75,7 @@ namespace RBX
 		}
 	}
 
+	// Sets position and velocity of a root body and invalidates cached state.
 	// 00613fb0
 	void Body::setPv(const PV& _pv)
 	{
@@ -83,6 +88,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the velocity of a root body and invalidates cached state.
 	// 00614040
 	void Body::setVelocity(const Velocity& worldVelocity)
 	{
@@ -95,6 +101,7 @@ namespace RBX
 		}
 	}
 
+	// Changes the mass and dirties the centre of mass.
 	// 006140b0
 	void Body::setMass(float _mass)
 	{
@@ -105,6 +112,7 @@ namespace RBX
 		}
 	}
 
+	// Changes the moment of inertia and dirties the centre of mass.
 	// 00614110
 	void Body::setMoment(const G3D::Matrix3& _momentInBody)
 	{
@@ -115,6 +123,7 @@ namespace RBX
 		}
 	}
 
+	// Integrates one physics step, or just clears forces if the body is being throttled.
 	// 00614200
 	void Body::step(bool throttling)
 	{
@@ -130,6 +139,7 @@ namespace RBX
 		}
 	}
 
+	// Attaches the body to its parent with a fixed offset, dropping any link.
 	// 006142d0
 	void Body::setMeInParent(const G3D::CoordinateFrame& _meInParent)
 	{
@@ -146,6 +156,7 @@ namespace RBX
 		}
 	}
 
+	// Attaches the body to its parent through a link.
 	// 00614380
 	void Body::setMeInParent(Link* _link)
 	{
@@ -178,6 +189,7 @@ namespace RBX
 		return G3D::CoordinateFrame(getPV().position.rotation, getBranchCofmPos());
 	}
 
+	// Sets the new root on this body and all its descendants.
 	// 00614530
 	void Body::resetRoot(Body* newRoot)
 	{
@@ -198,6 +210,7 @@ namespace RBX
 		return Math::getIWorldAtPoint(getBranchCofmPos(), point, getBranchIWorld(), getBranchMass());
 	}
 
+	// Returns the body's rotational plus linear kinetic energy.
 	// 00614670
 	float Body::kineticEnergy() const
 	{
@@ -208,6 +221,7 @@ namespace RBX
 		return calc;
 	}
 
+	// Removes a child, freeing the composite mass object if none are left.
 	// 00614760
 	void Body::onChildRemoved(Body* child)
 	{
@@ -220,6 +234,7 @@ namespace RBX
 		makeCofmDirty();
 	}
 
+	// Adds a child and creates the composite mass object if needed.
 	// 006147f0
 	void Body::onChildAdded(Body* child)
 	{
@@ -229,6 +244,7 @@ namespace RBX
 			cofm = new Cofm(this);
 	}
 
+	// Moves the body under a new parent, updating roots, mass and simulation bodies.
 	// 006148b0
 	void Body::setParent(Body* newParent)
 	{
@@ -259,6 +275,7 @@ namespace RBX
 		}
 	}
 
+	// Detaches from the parent and deletes the simulation body.
 	// 00614ac0
 	Body::~Body()
 	{
@@ -281,6 +298,7 @@ namespace RBX
 		return worldBody;
 	}
 
+	// Recomputes a child body's position and velocity from its parent when stale.
 	// 00599360
 	void Body::updatePV() const
 	{
@@ -302,6 +320,7 @@ namespace RBX
 
 	namespace Reflection
 	{
+		// Registers the names of the controller input type enum values.
 		// 00615070
 		template<>
 		EnumDesc<Controller::InputType>::EnumDesc() : EnumDescriptor("InputType", typeid(Controller::InputType))
@@ -321,6 +340,7 @@ namespace RBX
 			addPair(Controller::SIN_INPUT, "Sin");
 		}
 
+		// Registers the names of the controller type enum values.
 		// 00615280
 		template<>
 		EnumDesc<Controller::ControllerType>::EnumDesc()
@@ -340,6 +360,7 @@ namespace RBX
 
 // INFERRED: RBX::Body::getDepth (placeholder name for 005e7370)
 
+// Returns how many levels down the body is in its parent chain.
 int RBX::Body::getDepth() const
 {
 	if (const Body* p = getParent())

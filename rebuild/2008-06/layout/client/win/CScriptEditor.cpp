@@ -1,3 +1,5 @@
+// CScriptEditor.cpp
+// Lua script editor view built on Scintilla: highlighting, bookmarks, margins and saving.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CScriptEditor.h"
 #include "script/Script.h"
@@ -57,6 +59,7 @@ BOOL CScriptEditor::PreCreateWindow(CREATESTRUCT& cs)
 	return CScintillaView::PreCreateWindow(cs) != FALSE;
 }
 
+// Unloads the Scintilla DLL when the last editor closes.
 void CScriptEditor::PostNcDestroy()
 {
 	if (--instanceCount == 0)
@@ -64,6 +67,7 @@ void CScriptEditor::PostNcDestroy()
 	CScintillaView::PostNcDestroy();
 }
 
+// Loads the Scintilla DLL for the first editor, then creates the view.
 int CScriptEditor::OnCreate(LPCREATESTRUCT lpCreateStruct)
 {
 	if (instanceCount == 0)
@@ -78,6 +82,7 @@ int CScriptEditor::OnCreate(LPCREATESTRUCT lpCreateStruct)
 	return 0;
 }
 
+// Hides any call tip when the window loses focus.
 void CScriptEditor::OnActivate(UINT nState, CWnd* pWndOther, BOOL bMinimized)
 {
 	CScintillaView::OnActivate(nState, pWndOther, bMinimized);
@@ -86,6 +91,7 @@ void CScriptEditor::OnActivate(UINT nState, CWnd* pWndOther, BOOL bMinimized)
 		ctrl.CallTipCancel();
 }
 
+// Hides the call tip when the mouse moves on.
 void CScriptEditor::OnDwellEnd(Scintilla::SCNotification*)
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -104,6 +110,7 @@ void CScriptEditor::OnUpdate(CView*, LPARAM lHint, CObject*)
 		setScript(static_cast<CScriptDoc*>(GetDocument())->script);
 }
 
+// Closes the editor when its script is removed from the tree.
 void CScriptEditor::onEvent(const RBX::Instance*, RBX::AncestorChanged event)
 {
 	if (event.newParent == NULL)
@@ -119,6 +126,7 @@ void CScriptEditor::onMarshaledEvent(const RBX::RunService*, RBX::RunState state
 	GetCtrl().SetReadOnly(running || !embedded);
 }
 
+// Binds the editor to a script, moving the change listeners.
 void CScriptEditor::setScript(boost::shared_ptr<RBX::Script> value)
 {
 	if (script)
@@ -145,6 +153,7 @@ void CScriptEditor::setScript(boost::shared_ptr<RBX::Script> value)
 		::PostMessage(m_hWnd, WM_SCRIPT_RELOAD, 0, 0);
 }
 
+// Reloads on source changes and updates the title on rename.
 void CScriptEditor::onMarshaledEvent(const RBX::Instance*, RBX::PropertyChanged event)
 {
 	if (&event.getDescriptor() == &RBX::Script::prop_EmbeddedSourceCode)
@@ -153,6 +162,7 @@ void CScriptEditor::onMarshaledEvent(const RBX::Instance*, RBX::PropertyChanged 
 		updateTitle();
 }
 
+// Bookmarks the current line.
 void CScriptEditor::OnAddBookmark()
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -161,6 +171,7 @@ void CScriptEditor::OnAddBookmark()
 	ctrl.MarkerAdd(line, 0);
 }
 
+// Enables adding a bookmark when the line has none.
 void CScriptEditor::OnUpdateAddBookmark(CCmdUI* pCmdUI)
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -170,6 +181,7 @@ void CScriptEditor::OnUpdateAddBookmark(CCmdUI* pCmdUI)
 	pCmdUI->Enable((markers & 1) == 0);
 }
 
+// Removes the current line's bookmark.
 void CScriptEditor::OnRemoveBookmark()
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -178,6 +190,7 @@ void CScriptEditor::OnRemoveBookmark()
 	ctrl.MarkerDelete(line, 0);
 }
 
+// Enables removing a bookmark when the line has one.
 void CScriptEditor::OnUpdateRemoveBookmark(CCmdUI* pCmdUI)
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -187,6 +200,7 @@ void CScriptEditor::OnUpdateRemoveBookmark(CCmdUI* pCmdUI)
 	pCmdUI->Enable(markers & 1);
 }
 
+// Jumps to the next bookmark or beeps.
 void CScriptEditor::OnNextBookmark()
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -199,6 +213,7 @@ void CScriptEditor::OnNextBookmark()
 		MessageBeep(MB_ICONHAND);
 }
 
+// Jumps to the previous bookmark or beeps.
 void CScriptEditor::OnPreviousBookmark()
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -211,6 +226,7 @@ void CScriptEditor::OnPreviousBookmark()
 		MessageBeep(MB_ICONHAND);
 }
 
+// Shows or hides the fold margin.
 void CScriptEditor::OnToggleFoldMargin()
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -225,6 +241,7 @@ void CScriptEditor::OnUpdateToggleFoldMargin(CCmdUI* pCmdUI)
 	pCmdUI->SetCheck(GetCtrl().GetMarginWidthN(2) != 0);
 }
 
+// Shows or hides the selection margin.
 void CScriptEditor::OnToggleSelectionMargin()
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -239,6 +256,7 @@ void CScriptEditor::OnUpdateToggleSelectionMargin(CCmdUI* pCmdUI)
 	pCmdUI->SetCheck(GetCtrl().GetMarginWidthN(1) != 0);
 }
 
+// Shows or hides line numbers.
 void CScriptEditor::OnToggleLineNumbers()
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -253,6 +271,7 @@ void CScriptEditor::OnUpdateToggleLineNumbers(CCmdUI* pCmdUI)
 	pCmdUI->SetCheck(GetCtrl().GetMarginWidthN(0) != 0);
 }
 
+// Updates the overwrite mode indicator.
 void CScriptEditor::OnUpdateInsert(CCmdUI* pCmdUI)
 {
 	CString text;
@@ -261,6 +280,7 @@ void CScriptEditor::OnUpdateInsert(CCmdUI* pCmdUI)
 	pCmdUI->SetText(text);
 }
 
+// Shows line, column and position in the status bar.
 void CScriptEditor::OnUpdateLine(CCmdUI* pCmdUI)
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -272,6 +292,7 @@ void CScriptEditor::OnUpdateLine(CCmdUI* pCmdUI)
 	pCmdUI->SetText(text);
 }
 
+// Shows the current lexer style in the status bar.
 void CScriptEditor::OnUpdateStyle(CCmdUI* pCmdUI)
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -282,6 +303,7 @@ void CScriptEditor::OnUpdateStyle(CCmdUI* pCmdUI)
 	pCmdUI->SetText(text);
 }
 
+// Shows the current fold level in the status bar.
 void CScriptEditor::OnUpdateFold(CCmdUI* pCmdUI)
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -293,6 +315,7 @@ void CScriptEditor::OnUpdateFold(CCmdUI* pCmdUI)
 	pCmdUI->SetText(text);
 }
 
+// Sets the window title to the script's name.
 void CScriptEditor::updateTitle()
 {
 	if (GetParentFrame())
@@ -304,6 +327,7 @@ void CScriptEditor::updateTitle()
 	}
 }
 
+// Updates the title and reloads the source.
 LRESULT CScriptEditor::OnReload(WPARAM, LPARAM)
 {
 	updateTitle();
@@ -311,6 +335,7 @@ LRESULT CScriptEditor::OnReload(WPARAM, LPARAM)
 	return 0;
 }
 
+// Configures the colors, size and font of one text style.
 void CScriptEditor::SetAStyle(int style, COLORREF fore, COLORREF back, int size, const char* face)
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -322,6 +347,7 @@ void CScriptEditor::SetAStyle(int style, COLORREF fore, COLORREF back, int size,
 		ctrl.StyleSetFont(style, face);
 }
 
+// Defines a margin marker and its colors.
 void CScriptEditor::DefineMarker(int marker, int markerType, COLORREF fore, COLORREF back)
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -330,6 +356,7 @@ void CScriptEditor::DefineMarker(int marker, int markerType, COLORREF fore, COLO
 	ctrl.MarkerSetBack(marker, back);
 }
 
+// Sets up Lua highlighting, styles, margins and folding.
 void CScriptEditor::OnInitialUpdate()
 {
 	CScintillaView::OnInitialUpdate();
@@ -382,6 +409,7 @@ void CScriptEditor::OnInitialUpdate()
 	ctrl.SetMarginWidthN(0, 32);
 }
 
+// Shows a demo autocomplete list after "scintilla is" is typed.
 void CScriptEditor::OnCharAdded(Scintilla::SCNotification*)
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -400,6 +428,7 @@ void CScriptEditor::OnCharAdded(Scintilla::SCNotification*)
 	}
 }
 
+// Shows a "PJ Naughter" call tip when the mouse rests on AUTHOR.
 void CScriptEditor::OnDwellStart(Scintilla::SCNotification* pSCNotification)
 {
 	Scintilla::CScintillaCtrl& ctrl = GetCtrl();
@@ -418,6 +447,7 @@ void CScriptEditor::OnDwellStart(Scintilla::SCNotification* pSCNotification)
 	}
 }
 
+// Writes modified editor text back to the script.
 void CScriptEditor::saveScript()
 {
 	if (GetCtrl().GetModify() && !loading)
@@ -436,6 +466,7 @@ void CScriptEditor::saveScript()
 	}
 }
 
+// Loads the script's embedded or linked source into the editor.
 void CScriptEditor::reload()
 {
 	if (!m_hWnd)
@@ -477,6 +508,7 @@ void CScriptEditor::reload()
 	loading = false;
 }
 
+// Forwards only source and name changes to the UI thread.
 void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged event) throw()
 {
 	if (&event.getDescriptor() == &RBX::Script::prop_EmbeddedSourceCode)
@@ -514,6 +546,7 @@ struct Target : public Node
 {
 };
 
+// Stores the script, sets the title and refreshes the view.
 void CScriptDoc::setScript(boost::shared_ptr<RBX::Script> value) // 0044a9c0
 {
 	script = value;

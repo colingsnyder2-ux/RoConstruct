@@ -1,9 +1,12 @@
+// Region2.cpp
+// Set of rectangular ground regions that can be drawn for debugging.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RbxGraphics/Adorn.h"
 #include "util/Region2.h"
 
 namespace RBX
 {
+	// Draws each region as a translucent red box.
 	void Region2::render3dAdorn(Adorn* adorn)
 	{
 		adorn->setObjectToWorldMatrix(G3D::CoordinateFrame());

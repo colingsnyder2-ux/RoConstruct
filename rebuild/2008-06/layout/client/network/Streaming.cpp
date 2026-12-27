@@ -1,3 +1,5 @@
+// Streaming.cpp
+// BitStream reading and writing of values, strings, CFrames, enums and instance references.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "v8datamodel/BrickColor.h"
@@ -13,6 +15,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Writes an enum property using only as many bits as needed.
 		void serializeEnum(const Reflection::ConstProperty& property, RakNet::BitStream& bitStream) // 004a5a30
 		{
 			const Reflection::EnumPropertyDescriptor& prop =
@@ -21,6 +24,7 @@ namespace RBX
 			bitStream.WriteBits((unsigned char*)&value, (int)prop.enumDescriptor.getEnumCountMSB() + 1);
 		}
 
+		// Reads an enum property written that way.
 		void deserializeEnum(Reflection::Property& property, RakNet::BitStream& bitStream) // 004a5a70
 		{
 			const Reflection::EnumPropertyDescriptor& prop =
@@ -38,6 +42,7 @@ namespace RBX
 			return stream;
 		}
 
+		// Reads a bool, throwing on failure.
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, bool& value) // 004a5b30
 		{
 			if (!stream.Read(value))
@@ -50,6 +55,7 @@ namespace RBX
 			return a == b || fabs(a - b) <= 0.0005f;
 		}
 
+		// Checks a position lies on the brick grid in range and returns its packed coordinates.
 		static bool isBrickLocation(const G3D::Vector3& v, short& x, unsigned short& y, short& z) // 004a5c00
 		{
 			if (v.x >= 512.0f)
@@ -103,6 +109,7 @@ namespace RBX
 			return stream;
 		}
 
+		// Reads a long, throwing on failure.
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, long& value) // 004a61d0
 		{
 			if (!stream.Read(value))
@@ -110,6 +117,7 @@ namespace RBX
 			return stream;
 		}
 
+		// Reads an int, throwing on failure.
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, int& value) // 004a6250
 		{
 			if (!stream.Read(value))
@@ -117,6 +125,7 @@ namespace RBX
 			return stream;
 		}
 
+		// Reads an unsigned int, throwing on failure.
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, unsigned int& value) // 004a62d0
 		{
 			if (!stream.Read(value))
@@ -130,6 +139,7 @@ namespace RBX
 			return stream;
 		}
 
+		// Reads a byte, throwing on failure.
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, unsigned char& value) // 004a6380
 		{
 			if (!stream.Read(value))
@@ -143,6 +153,7 @@ namespace RBX
 			return stream;
 		}
 
+		// Reads a float, throwing on failure.
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, float& value) // 004a6430
 		{
 			if (!stream.Read(value))
@@ -156,6 +167,7 @@ namespace RBX
 			return stream;
 		}
 
+		// Reads a double, throwing on failure.
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, double& value) // 004a64e0
 		{
 			if (!stream.Read(value))
@@ -163,6 +175,7 @@ namespace RBX
 			return stream;
 		}
 
+		// Writes a length prefixed compressed string.
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const std::string& value) // 004a6560
 		{
 			if (value.size() > 200000)
@@ -172,6 +185,7 @@ namespace RBX
 			return stream;
 		}
 
+		// Reads a length prefixed compressed string.
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, std::string& value) // 004a6610
 		{
 			unsigned int strSize;
@@ -186,6 +200,7 @@ namespace RBX
 			return stream;
 		}
 
+		// Writes a position compactly if on the brick grid, else in full.
 		void writeBrickVector(RakNet::BitStream& stream, const G3D::Vector3& value) // 004a6700
 		{
 			short x;
@@ -208,6 +223,7 @@ namespace RBX
 			}
 		}
 
+		// Reads a compact or full position.
 		void readBrickVector(RakNet::BitStream& stream, G3D::Vector3& value) // 004a67c0
 		{
 			bool compressed;
@@ -237,6 +253,7 @@ namespace RBX
 			}
 		}
 
+		// Writes a vector as three floats.
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::Vector3& value) // 004a69a0
 		{
 			stream.Write(value.x);
@@ -245,6 +262,7 @@ namespace RBX
 			return stream;
 		}
 
+		// Writes a colour as three floats.
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::Color3& value) // 004a69a0, folded
 		{
 			stream.Write(value.r);
@@ -253,6 +271,7 @@ namespace RBX
 			return stream;
 		}
 
+		// Reads a colour.
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::Color3& value) // 004a6cd0, folded
 		{
 			stream >> value.r;
@@ -261,6 +280,7 @@ namespace RBX
 			return stream;
 		}
 
+		// Clamps a received position to finite world limits.
 		void rationalize(G3D::CoordinateFrame& value) // 004a6a00
 		{
 			if (!value.translation.isFinite())
@@ -274,6 +294,7 @@ namespace RBX
 			}
 		}
 
+		// Writes a CFrame, packing axis aligned rotations into a small ID.
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::CoordinateFrame& cf) // 004a6ab0
 		{
 			G3D::CoordinateFrame value = cf;
@@ -294,6 +315,7 @@ namespace RBX
 			return stream;
 		}
 
+		// Reads a CFrame.
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::CoordinateFrame& value) // 004a6b80
 		{
 			readBrickVector(stream, value.translation);
@@ -317,6 +339,7 @@ namespace RBX
 			return stream;
 		}
 
+		// Reads a vector.
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::Vector3& value) // 004a6cd0
 		{
 			stream >> value.x;
@@ -331,6 +354,7 @@ namespace RBX
 			bitStream << property.getStringValue();
 		}
 
+		// Reads a string and applies it to a property.
 		template<>
 		void deserialize<std::string>(Reflection::Property& property, RakNet::BitStream& bitStream) // 004a6d60
 		{
@@ -340,6 +364,7 @@ namespace RBX
 				property.getDescriptor().setStringValue(property.getInstance(), value);
 		}
 
+		// Reads a string that may be sent as a dictionary index.
 		void StringReceiver::receive(RakNet::BitStream& stream, std::string& value) // 004a6e20
 		{
 			unsigned char id;
@@ -360,6 +385,7 @@ namespace RBX
 			}
 		}
 
+		// Reads a name using the string dictionary.
 		void StringReceiver::receive(RakNet::BitStream& stream, const Name*& value) // 004a6f70
 		{
 			std::string s;
@@ -367,6 +393,8 @@ namespace RBX
 
 			value = &Name::declare(s.c_str(), -1); // 00553f90
 		}
+
+		// Reads a brick colour from its palette index.
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, BrickColor& value) // 004a7000
 		{
 			int index = 0;
@@ -379,6 +407,7 @@ namespace RBX
 
 	namespace Reflection
 	{
+		// Reads a typed property value, throwing on a type mismatch.
 		template<typename T>
 		T ConstProperty::getValue() const // 004a7460
 		{
@@ -388,6 +417,7 @@ namespace RBX
 			return typed->getValue(getInstance());
 		}
 
+		// Writes a typed property value, throwing on a type mismatch.
 		template<typename T>
 		void Property::setValue(const T& value) // 004a74c0
 		{
@@ -400,6 +430,7 @@ namespace RBX
 
 	namespace Network
 	{
+		// Writes a brick colour to the stream as a 5-bit palette index.
 		// INFERRED: an inline by-value BrickColor writer. 004a7570 copies the getValue<BrickColor> 004a7460 result into a
 		inline RakNet::BitStream& operator<<(RakNet::BitStream& stream, BrickColor value)
 		{
@@ -414,6 +445,7 @@ namespace RBX
 			bitStream << property.getValue<BrickColor>();
 		}
 
+		// Reads a brick colour property.
 		template<>
 		void deserialize<BrickColor>(Reflection::Property& property, RakNet::BitStream& bitStream) // 004a75b0
 		{
@@ -423,6 +455,7 @@ namespace RBX
 				property.setValue(value);
 		}
 
+		// Reads a dictionary string and applies it to a property.
 		void StringReceiver::deserializeString(Reflection::Property& property, RakNet::BitStream& bitStream)
 		{
 			std::string value;
@@ -441,6 +474,7 @@ namespace RBX
 	extern boost::once_flag guidRegistryInitialized;
 	extern void initializeGuidRegistry();
 
+	// Removes an object's ID from the global registry.
 	template<class T>
 	__forceinline void GuidItem<T>::unregisterGuid()
 	{
@@ -471,6 +505,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Writes an instance ID only if its scope name is already in the dictionary.
 		bool IdSerializer::trySerializeId(RakNet::BitStream& stream, const Instance* instance)
 		{
 			if (instance)
@@ -496,6 +531,7 @@ namespace RBX
 			wi.desc->setRefValue(wi.instance.get(), instance);
 		}
 
+		// Reads an instance ID.
 		void IdSerializer::deserializeId(RakNet::BitStream& stream, Guid::Data& id)
 		{
 			scopeNames.receive(stream, id.scope);
@@ -511,6 +547,7 @@ namespace RBX
 			}
 		}
 
+		// Writes a string only if the dictionary already allows it, returning success.
 		bool StringSender::trySend(RakNet::BitStream& stream, const std::string& value) // 004a7ba0
 		{
 			if (value == "")
@@ -532,6 +569,7 @@ namespace RBX
 			}
 		}
 
+		// Writes a string, adding it to the send dictionary when new.
 		void StringSender::send(RakNet::BitStream& stream, const std::string& value) // 004a7e20
 		{
 			if (value == "")
@@ -558,6 +596,7 @@ namespace RBX
 			}
 		}
 
+		// Sends a string property through the dictionary.
 		void StringSender::serializeString(
 		    const Reflection::ConstProperty& property, RakNet::BitStream& bitStream) // 004a83e0
 		{
@@ -568,6 +607,7 @@ namespace RBX
 			send(bitStream, value);
 		}
 
+		// Writes an instance ID, or a null marker.
 		void IdSerializer::serializeId(RakNet::BitStream& stream, const Instance* instance)
 		{
 			if (instance)
@@ -583,6 +623,7 @@ namespace RBX
 			}
 		}
 
+		// Sends a reference property as an instance ID.
 		void IdSerializer::serializeRef(
 		    const Reflection::ConstProperty& property, RakNet::BitStream& bitStream) // 004a8b90
 		{
@@ -597,6 +638,7 @@ namespace RBX
 			return GuidItem<Instance>::lookupByGuid(id, instance);
 		}
 
+		// Fills in references that were waiting for this instance to arrive.
 		void IdSerializer::resolvePendingBindings(Instance* instance, Guid::Data id)
 		{
 			std::map<Guid::Data, std::vector<WaitItem> >::iterator iter = waitItems.find(id);
@@ -608,6 +650,7 @@ namespace RBX
 			}
 		}
 
+		// Reads a reference and sets it now or queues it until the target arrives.
 		void IdSerializer::deserializeRef(Reflection::Property& property, RakNet::BitStream& stream)
 		{
 			Guid::Data id;
@@ -642,6 +685,7 @@ struct S
 	int value;
 };
 
+// Sets a global from the member on first use and returns it.
 int S::f()
 {
 	if (!g_value)

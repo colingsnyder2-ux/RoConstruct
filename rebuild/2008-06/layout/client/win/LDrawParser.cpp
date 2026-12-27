@@ -1,3 +1,5 @@
+// LDrawParser.cpp
+// Converts LDraw model files into a Lua script that builds the parts.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/LDrawParser.h"
 #include "util/LDrawEntities.h"
@@ -22,6 +24,7 @@ namespace RBX
 
 		typedef char LDrawPartSize[sizeof(LDrawCommand) == 0x90 ? 1 : -1];
 
+		// Reads the LDraw file and writes the whole Lua script.
 		void LDrawParser::parse(std::ostream& out)
 		{
 			out << "-- " << "Roblox LDraw2Lua Conversion" << "\n";
@@ -90,6 +93,7 @@ namespace RBX
 {
 	namespace LDraw2Lua
 	{
+		// Writes the Lua for one part line or sub model reference.
 		bool LDrawCommand::writeLua(std::ostream& out, std::string parent) const
 		{
 			if (type == 1)
@@ -112,6 +116,7 @@ namespace RBX
 			return false;
 		}
 
+		// Writes the part's brick colour.
 		bool LDrawCommand::writeColor(std::ostream& out) const
 		{
 			out << "part.BrickColor = BrickColor.new( " << output->mapColor(color) << " )";
@@ -119,6 +124,7 @@ namespace RBX
 			return true;
 		}
 
+		// Writes the parent assignment and joint creation.
 		bool LDrawCommand::writeParent(std::ostream& out, std::string parent) const
 		{
 			out << "part.Parent = " << parent.c_str();
@@ -128,6 +134,7 @@ namespace RBX
 			return false;
 		}
 
+		// Writes part creation with name, shape and size.
 		bool LDrawCommand::writeShape(std::ostream& out, const NativeRobloxPart* part) const
 		{
 			out << "-- " << "Part Description -------------------------------------" << "\n";
@@ -147,6 +154,7 @@ namespace RBX
 			return true;
 		}
 
+		// Converts LDraw coordinates and rotation into a CFrame statement.
 		bool LDrawCommand::writeTransform(std::ostream& out, std::string offset) const
 		{
 			double value = atof(offset.c_str());

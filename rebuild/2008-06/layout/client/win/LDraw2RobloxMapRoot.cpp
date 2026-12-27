@@ -1,3 +1,5 @@
+// LDraw2RobloxMapRoot.cpp
+// Loads the LDraw-to-Roblox color and part map from XML and writes converted models as Lua.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8xml/XmlSerializer.h"
 #include <fstream>
@@ -30,6 +32,7 @@ namespace RBX
 {
 	namespace LDraw2Lua
 	{
+		// Parses the XML map file into version, color and part mappings.
 		LDraw2RobloxMapRoot::LDraw2RobloxMapRoot(std::string filename) : path(filename)
 		{
 			const char* (std::string::*fileCString)() const = &std::string::c_str;
@@ -164,6 +167,7 @@ namespace RBX
 			}
 		}
 
+		// Frees all color and part mappings.
 		LDraw2RobloxMapRoot::~LDraw2RobloxMapRoot()
 		{
 			std::map<int, LDraw2RobloxColorMap*>::iterator color;
@@ -174,6 +178,7 @@ namespace RBX
 				delete part->second;
 		}
 
+		// Frees the queued object writers.
 		LuaWriter::~LuaWriter()
 		{
 			unsigned int count = items.size();
@@ -186,6 +191,7 @@ namespace RBX
 			items.erase(items.begin(), items.end());
 		}
 
+		// Writes Lua that creates a model in the workspace containing the converted parts.
 		void LuaWriter::writeLua(std::ostream& out) const
 		{
 			if (items.size() > 0)
@@ -206,6 +212,7 @@ namespace RBX
 	}
 }
 
+// Compares two strings ignoring case.
 int stringCompareNoCase(const std::string& left, const std::string& right)
 {
 	std::string::const_iterator a = left.begin();
@@ -227,6 +234,7 @@ namespace RBX
 {
 namespace LDraw2Lua
 {
+	// Converts a fidelity name to its code.
 	int LDraw2RobloxMapRoot::readFidelity(std::string value)
 	{
 		if (stringCompareNoCase(value, "exact") == 0)
@@ -236,6 +244,7 @@ namespace LDraw2Lua
 		return 2;
 	}
 
+	// Converts a shape name to its code.
 	int LDraw2RobloxMapRoot::readShape(std::string value)
 	{
 		if (stringCompareNoCase(value, "ball") == 0)
@@ -247,6 +256,7 @@ namespace LDraw2Lua
 		return 999;
 	}
 
+	// Converts a form factor name to its code.
 	int LDraw2RobloxMapRoot::readFormFactor(std::string value)
 	{
 		if (stringCompareNoCase(value, "symmetric") == 0)
@@ -274,6 +284,7 @@ namespace LDraw2Lua
 		return it != parts.end() ? it->second : NULL;
 	}
 
+	// Finds a part mapping by lowercased name.
 	LDraw2RobloxPartMap* LDraw2RobloxMapRoot::findPartCaseInsensitive(const std::string& name)
 	{
 		std::string lower(name);
@@ -281,6 +292,7 @@ namespace LDraw2Lua
 		return findPart(lower);
 	}
 
+	// Stores a part mapping by lowercased filename, replacing any earlier one.
 	void LDraw2RobloxMapRoot::addPartMap(LDraw2RobloxPartMap* part)
 	{
 		std::string filename = part->getFilename();

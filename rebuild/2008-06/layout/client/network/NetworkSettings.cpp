@@ -1,3 +1,5 @@
+// NetworkSettings.cpp
+// Network options, including how physics is sent and received.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/NetworkSettings.h"
 #include "v8datamodel/GlobalSettings.inl"
@@ -87,6 +89,7 @@ namespace RBX
 		setName("Network");
 	}
 
+	// Sets how physics is sent.
 	void NetworkSettings::setPhysicsSendMethod(const PhysicsSendMethod& value)
 	{
 		if (value != physicsSendMethod)
@@ -96,6 +99,7 @@ namespace RBX
 		}
 	}
 
+	// Sets how physics is received.
 	void NetworkSettings::setPhysicsReceiveMethod(const PhysicsReceiveMethod& value)
 	{
 		if (value != physicsReceiveMethod)

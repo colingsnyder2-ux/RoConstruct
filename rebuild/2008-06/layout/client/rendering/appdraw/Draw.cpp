@@ -1,3 +1,5 @@
+// Draw.cpp
+// Debug and editor drawing: G3D shapes, selection boxes, drag handles and joint markers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #include "G3D/Box.h"
@@ -25,6 +27,7 @@ namespace G3D
 
 	const int Draw::SPHERE_YAW_SECTIONS = 40;
 
+	// Draws the outline of a 2D polygon.
 	void Draw::poly2DOutline(const Array<Vector2>& polygon, RenderDevice* renderDevice, const Color4& color)
 	{
 		if (polygon.length() == 0)
@@ -42,6 +45,7 @@ namespace G3D
 		renderDevice->endPrimitive();
 	}
 
+	// Draws a filled 2D polygon.
 	void Draw::poly2D(const Array<Vector2>& polygon, RenderDevice* renderDevice, const Color4& color)
 	{
 		if (polygon.length() == 0)
@@ -70,6 +74,7 @@ namespace G3D
 		ray(Ray::fromOriginAndDirection(start, direction), renderDevice, color, scale);
 	}
 
+	// Draws labelled x, y and z axis arrows for a coordinate frame.
 	void Draw::axes(const CoordinateFrame& cframe, RenderDevice* renderDevice, const Color4& xColor,
 	    const Color4& yColor, const Color4& zColor, float scale)
 	{
@@ -134,6 +139,7 @@ namespace G3D
 		renderDevice->pop2D();
 	}
 
+	// Draws a ray as a line with an arrowhead.
 	void Draw::ray(const Ray& ray, RenderDevice* renderDevice, const Color4& color, float scale)
 	{
 		Vector3 tip = ray.origin + ray.direction;
@@ -198,6 +204,7 @@ namespace G3D
 		lineSegment(LineSegment::fromTwoPoints(ray.origin, back), renderDevice, color, scale);
 	}
 
+	// Draws a plane as a large disc with wireframe and normal.
 	void Draw::plane(const Plane& plane, RenderDevice* renderDevice, const Color4& solidColor, const Color4& wireColor)
 	{
 		renderDevice->pushState();
@@ -325,6 +332,7 @@ namespace G3D
 		renderDevice->popState();
 	}
 
+	// Draws a solid and wireframe capsule.
 	void Draw::capsule(
 	    const Capsule& capsule, RenderDevice* renderDevice, const Color4& solidColor, const Color4& wireColor)
 	{
@@ -431,6 +439,7 @@ namespace G3D
 		renderDevice->popState();
 	}
 
+	// Draws a solid and wireframe cylinder.
 	void Draw::cylinder(
 	    const Cylinder& cylinder, RenderDevice* renderDevice, const Color4& solidColor, const Color4& wireColor)
 	{
@@ -564,6 +573,7 @@ namespace G3D
 		renderDevice->popState();
 	}
 
+	// Draws the vertex normals of a mesh as short lines.
 	void Draw::vertexNormals(
 	    const MeshAlg::Geometry& geometry, RenderDevice* renderDevice, const Color4& color, float scale)
 	{
@@ -605,6 +615,7 @@ namespace G3D
 		renderDevice->popState();
 	}
 
+	// Draws a direction line at each of a set of vertices.
 	void Draw::vertexVectors(const Array<Vector3>& vertexArray, const Array<Vector3>& directionArray,
 	    RenderDevice* renderDevice, const Color4& color, float scale)
 	{
@@ -643,6 +654,7 @@ namespace G3D
 		renderDevice->popState();
 	}
 
+	// Draws a long line through a point.
 	void Draw::line(const Line& line, RenderDevice* renderDevice, const Color4& color)
 	{
 		renderDevice->pushState();
@@ -669,6 +681,7 @@ namespace G3D
 		renderDevice->popState();
 	}
 
+	// Draws a line segment with a width that follows perspective.
 	void Draw::lineSegment(const LineSegment& lineSegment, RenderDevice* renderDevice, const Color4& color, float scale)
 	{
 		renderDevice->pushState();
@@ -724,6 +737,7 @@ namespace G3D
 		box(_box.toBox(), renderDevice, solidColor, wireColor);
 	}
 
+	// Draws a box with solid faces and wireframe edges.
 	void Draw::box(const Box& box, RenderDevice* renderDevice, const Color4& solidColor, const Color4& wireColor)
 	{
 		renderDevice->pushState();
@@ -813,6 +827,7 @@ namespace G3D
 		renderDevice->popState();
 	}
 
+	// Draws the wireframe circles of all or half a sphere.
 	void Draw::wireSphereSection(
 	    const Sphere& sphere, RenderDevice* renderDevice, const Color4& color, bool top, bool bottom)
 	{
@@ -870,6 +885,7 @@ namespace G3D
 		renderDevice->popState();
 	}
 
+	// Draws a solid sphere or hemisphere from a cached vertex array.
 	void Draw::sphereSection(
 	    const Sphere& sphere, RenderDevice* renderDevice, const Color4& color, bool top, bool bottom)
 	{
@@ -978,6 +994,7 @@ namespace G3D
 		}
 	}
 
+	// Draws a solid and wireframe sphere.
 	void Draw::sphere(
 	    const Sphere& sphere, RenderDevice* renderDevice, const Color4& solidColor, const Color4& wireColor)
 	{
@@ -1018,6 +1035,7 @@ namespace G3D
 		}
 	}
 
+	// Draws an image stretched over the whole screen.
 	void Draw::fullScreenImage(const GImage& im, RenderDevice* renderDevice)
 	{
 		debugAssert(im.channels == 3 || im.channels == 4);
@@ -1036,6 +1054,7 @@ namespace G3D
 		renderDevice->pop2D();
 	}
 
+	// Draws a textured rectangle from per-unit texture coordinate scales.
 	void Draw::rect2D(const Rect2D& rect, RenderDevice* rd, const Color4& color, const Vector2& texCoord0,
 	    const Vector2& texCoord1, const Vector2& texCoord2, const Vector2& texCoord3)
 	{
@@ -1044,6 +1063,7 @@ namespace G3D
 		    Rect2D::xywh(0, 0, texCoord3.x, texCoord3.y));
 	}
 
+	// Draws a rectangle with up to four sets of texture coordinates.
 	void Draw::rect2D(const Rect2D& rect, RenderDevice* rd, const Color4& color, const Rect2D& texCoord0,
 	    const Rect2D& texCoord1, const Rect2D& texCoord2, const Rect2D& texCoord3)
 	{
@@ -1070,6 +1090,7 @@ namespace G3D
 		rd->popState();
 	}
 
+	// Draws a textured rectangle without saving render state.
 	void Draw::fastRect2D(const Rect2D& rect, RenderDevice* rd, const Color4& color)
 	{
 		rd->setColor(color);
@@ -1095,6 +1116,7 @@ namespace G3D
 		rd->minGLStateChange(8);
 	}
 
+	// Draws a beveled border around a rectangle.
 	void Draw::rect2DBorder(
 	    const class Rect2D& rect, RenderDevice* rd, const Color4& color, float outerBorder, float innerBorder)
 	{
@@ -1125,6 +1147,7 @@ namespace G3D
 		rd->popState();
 	}
 
+	// Draws a camera frustum with solid and wire colors.
 	void Draw::frustum(const class GCamera::Frustum& frustum, RenderDevice* rd, const Color4& color, const Color4& wire)
 	{
 		// Draw edges
@@ -1167,6 +1190,7 @@ namespace G3D
 
 namespace RBX
 {
+	// Draws the hinge or motor adornment on each constraint surface of a part.
 	// 006770b0
 	void Draw::adornSurfaces(const Part& part, Adorn* adorn, const G3D::Color3& controllerColor)
 	{
@@ -1181,6 +1205,7 @@ namespace RBX
 		}
 	}
 
+	// Draws a part's surface adornments, plus spokes on cylinders.
 	// 006770f0
 	void Draw::partAdorn(const Part& part, Adorn* adorn, const G3D::Color3& controllerColor)
 	{
@@ -1195,6 +1220,7 @@ namespace RBX
 		}
 	}
 
+	// Draws spokes on a rotating joint marker.
 	void Draw::spokes(float radius, float axis, Adorn* adorn)
 	{
 		float halfAxis = axis * 0.51f;
@@ -1216,6 +1242,7 @@ namespace RBX
 		}
 	}
 
+	// Draws the joint marker for a part face according to its surface type.
 	void Draw::constraint(const Part& part, Adorn* adorn, int face, const G3D::Color3& controllerColor)
 	{
 		SurfaceType surfaceType = part.surfaceType[face];
@@ -1249,6 +1276,7 @@ namespace RBX
 		return c;
 	}
 
+	// Draws a selection outline around a part.
 	void Draw::selectionBox(const Part& part, Adorn* adorn, const G3D::Color4& selectColor)
 	{
 		adorn->setObjectToWorldMatrix(part.coordinateFrame);
@@ -1288,6 +1316,7 @@ namespace RBX
 		Draw::selectionBox(part, adorn, (selectState == SELECT_NORMAL) ? Draw::selectColor() : G3D::Color3::orange());
 	}
 
+	// Draws a coloured border around one face of a part.
 	// 00677630
 	void DrawAdorn::partSurface(const Part& part, int surfaceId, Adorn* adorn, const G3D::Color4& color)
 	{
@@ -1303,6 +1332,7 @@ namespace RBX
 		return c;
 	}
 
+	// Draws 2D resize handles on each selected part.
 	void ResizeTool::render2d(Adorn* adorn)
 	{
 		ServiceClient<Selection> selection(static_cast<Instance*>(workspace));
@@ -1317,6 +1347,7 @@ namespace RBX
 		}
 	}
 
+	// Draws 3D drag handles on the six sides of a box.
 	void DrawAdorn::handles3d(const G3D::Vector3& size, const G3D::CoordinateFrame& frame, Adorn* adorn,
 	    HandleType type, const G3D::Vector3& camera)
 	{
@@ -1360,6 +1391,7 @@ namespace RBX
 		}
 	}
 
+	// Draws screen-space handle dots outside each side of a box.
 	void DrawAdorn::handles2d(const G3D::Vector3& size, const G3D::CoordinateFrame& frame, const G3D::GCamera& camera,
 	    Adorn* adorn, const G3D::Color3& color)
 	{
@@ -1377,6 +1409,7 @@ namespace RBX
 		}
 	}
 
+	// Draws a cylinder along the chosen axis of a frame.
 	void DrawAdorn::cylinder(Adorn* adorn, const G3D::CoordinateFrame& worldC, int axis, float length, float radius,
 	    const G3D::Color3& color)
 	{
@@ -1387,6 +1420,7 @@ namespace RBX
 		adorn->cylinderAlongX(radius, length, color, G3D::Color4::clear());
 	}
 
+	// Draws a highlighted border around one face of a box.
 	void DrawAdorn::surfaceBorder(
 	    Adorn* adorn, const G3D::Vector3& halfRealSize, float highlight, int surfaceId, const G3D::Color4& color)
 	{

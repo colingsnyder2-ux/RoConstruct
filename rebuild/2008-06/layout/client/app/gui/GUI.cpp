@@ -1,3 +1,5 @@
+// GUI.cpp
+// Core GUI widget classes: focus handling, menus, panels, text display and the root canvas.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/Gui.h"
 
@@ -8,6 +10,7 @@ namespace RBX
 		setName("Unnamed GuiItem");
 	}
 
+	// Drops focus if the focused item is being removed.
 	void GuiItem::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
 	{
 		if (instance.get() == focus.get())
@@ -20,6 +23,7 @@ namespace RBX
 		return focus.get();
 	}
 
+	// Changes the menu state and notifies only when it differs.
 	void UnifiedWidget::setMenuState(MenuState state)
 	{
 		if (menuState != state)
@@ -29,6 +33,7 @@ namespace RBX
 		}
 	}
 
+	// Handles mouse input over the title of an open menu, closing it back to hover on release.
 	GuiResponse UnifiedWidget::processShown_InTitle(const GuiEvent& event)
 	{
 		loseFocus();
@@ -47,6 +52,7 @@ namespace RBX
 		}
 	}
 
+	// Opens the menu on click while hovering and reacts to the mouse leaving.
 	GuiResponse UnifiedWidget::processHover(const GuiEvent& event)
 	{
 		loseFocus();
@@ -70,6 +76,7 @@ namespace RBX
 		return GuiResponse::notUsed();
 	}
 
+	// Opens or highlights an idle widget when the mouse reaches it.
 	GuiResponse UnifiedWidget::processNothing(const GuiEvent& event)
 	{
 		loseFocus();
@@ -94,6 +101,7 @@ namespace RBX
 		return GuiResponse::notUsed();
 	}
 
+	// Routes an event to the focused child first, otherwise to the other children.
 	GuiResponse GuiItem::process(const GuiEvent& event)
 	{
 		if ((int)event.eventType >= 1 && event.eventType == UIEvent::MOUSE_IDLE)
@@ -126,6 +134,7 @@ namespace RBX
 		return c;
 	}
 
+	// Offers the event to unfocused children and moves focus to the one that uses it.
 	GuiResponse GuiItem::processNonFocus(const GuiEvent& event)
 	{
 		for (size_t i = 0; i < numChildren(); ++i)
@@ -168,6 +177,7 @@ namespace RBX
 		return c;
 	}
 
+	// Handles mouse input outside the title of an open menu, forwarding it to the menu items.
 	GuiResponse UnifiedWidget::processShown_OutOfTitle(const GuiEvent& event)
 	{
 		UnifiedWidget* oldFocus = dynamic_cast<UnifiedWidget*>(getFocus());
@@ -203,6 +213,7 @@ namespace RBX
 		return GuiResponse::notUsed();
 	}
 
+	// Picks in-title or out-of-title handling for an open menu from the mouse position.
 	GuiResponse UnifiedWidget::processShown(const GuiEvent& event)
 	{
 		if (getMyRect().pointInRect(event.mousePosition))
@@ -211,6 +222,7 @@ namespace RBX
 		return processShown_OutOfTitle(event);
 	}
 
+	// Sets horizontal layout, clear backdrop and visible.
 	void TopMenuBar::init()
 	{
 		layoutStyle = Layout::HORIZONTAL;
@@ -218,6 +230,7 @@ namespace RBX
 		visible = true;
 	}
 
+	// Sums or maxes child sizes according to the layout direction.
 	G3D::Vector2 TopMenuBar::getSize() const
 	{
 		G3D::Vector2 result(0.0f, 0.0f);
@@ -243,6 +256,7 @@ namespace RBX
 		return result;
 	}
 
+	// Returns where a child sits by stacking the sizes of the children before it.
 	G3D::Vector2 TopMenuBar::getChildPosition(const GuiItem* child) const
 	{
 		G3D::Vector2 position = getPosition();
@@ -271,6 +285,7 @@ namespace RBX
 		return position;
 	}
 
+	// Gives children the event and swallows mouse events over an opaque backdrop.
 	GuiResponse TopMenuBar::process(const GuiEvent& event)
 	{
 		if (isVisible())
@@ -295,6 +310,7 @@ namespace RBX
 		item->render2d(adorn);
 	}
 
+	// Names the panel and copies layout, backdrop, alignment and offset settings.
 	void RelativePanel::init(const Layout& layout)
 	{
 		setName("RelativePanel");
@@ -305,6 +321,7 @@ namespace RBX
 		offset = layout.offset;
 	}
 
+	// Positions the panel on the canvas by its alignment and inset offset.
 	G3D::Vector2 RelativePanel::getPosition() const
 	{
 		Rect canvas(GuiRoot::getCanvasSize());
@@ -319,6 +336,7 @@ namespace RBX
 		init(layout);
 	}
 
+	// Positions the panel at a percentage point of the canvas.
 	G3D::Vector2 PercentPanel::getPosition() const
 	{
 		Rect canvas(GuiRoot::getCanvasSize());
@@ -349,6 +367,7 @@ namespace RBX
 		label2d(adorn, getLabel(), fontColor, borderColor, align);
 	}
 
+	// Sets default size, font, colours and left alignment.
 	void TextDisplay::init()
 	{
 		setGuiSize(G3D::Vector2(180.0f, 30.0f));
@@ -358,6 +377,7 @@ namespace RBX
 		align = Adorn::XALIGN_LEFT;
 	}
 
+	// Creates a named text label with default styling.
 	TextDisplay::TextDisplay(const std::string& name, const std::string& text)
 	{
 		init();
@@ -370,6 +390,7 @@ namespace RBX
 		setName("GuiRoot");
 	}
 
+	// Converts percentage coordinates to pixels, keeping a 4:3 region of the canvas.
 	G3D::Vector2 GuiRoot::toPixelSize(const G3D::Vector2& percent)
 	{
 		G3D::Vector2 pixelSize(0, 0);
@@ -380,6 +401,7 @@ namespace RBX
 		return pixelSize;
 	}
 
+	// Records the canvas size and draws every GUI child.
 	void GuiRoot::render2d(Adorn* adorn)
 	{
 		setCanvasSize(G3D::Vector2(G3D::Vector2int16(adorn->getWidth(), adorn->getHeight())));
@@ -419,6 +441,7 @@ namespace RBX
 		return Rect(position, position + getSize());
 	}
 
+	// Draws a text label with fill and border colours, placed inside the item's rect by horizontal align.
 	// 00573360
 	void GuiItem::label2d(Adorn* adorn, const std::string& label, const G3D::Color4& fill, const G3D::Color4& border,
 	    Adorn::XAlign align) const
@@ -461,6 +484,7 @@ namespace RBX
 		return G3D::Vector2(0.0f, 28.0f);
 	}
 
+	// Draws the bar's backdrop, if it has one, then its GUI children, only while visible.
 	// 00574050
 	void TopMenuBar::render2d(Adorn* adorn)
 	{
@@ -478,6 +502,7 @@ namespace RBX
 		}
 	}
 
+	// Sets up a named menu bar with the given layout, giving it a grey backdrop if translucent.
 	// 00573cb0
 	TopMenuBar::TopMenuBar(const std::string& name, Layout::Style style, bool translucent)
 	{
@@ -503,6 +528,7 @@ namespace RBX
 		label2d(adorn, getName(), G3D::Color3::black(), G3D::Color4::clear(), Adorn::XALIGN_CENTER);
 	}
 
+	// Draws child items when the widget's state shows them.
 	void UnifiedWidget::render2dChildren(Adorn* adorn)
 	{
 		if (showChildren())
@@ -584,6 +610,7 @@ namespace RBX
 		menuState = NOTHING;
 	}
 
+	// Dispatches mouse events to the handler for the current menu state.
 	GuiResponse UnifiedWidget::process(const GuiEvent& event)
 	{
 		if (isVisible() && event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN &&

@@ -1,7 +1,10 @@
+// SDLKeys.cpp
+// Translates DirectInput key codes to SDL key codes.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: a file of its own. 00469360-00469f50 follow every DxUserInput function, and DxUserInput calls them out of line.
 #include "util/DxUserInput.h"
 
+// Translates a DirectInput scan code to an SDL key.
 // INFERRED: name from the body (00469360)
 SDLKey dikToSDLKey(int key)
 {
@@ -125,6 +128,7 @@ SDLKey dikToSDLKey(int key)
 	return table[key];
 }
 
+// Translates an SDL key to a DirectInput scan code.
 // INFERRED: name from the body (004697e0)
 int sdlKeyToDIK(SDLKey key)
 {
@@ -247,6 +251,7 @@ int sdlKeyToDIK(SDLKey key)
 	return table[key];
 }
 
+// Translates an SDL key to a Windows virtual key code.
 // INFERRED: name from the body (00469c60)
 int sdlKeyToVirtualKey(SDLKey key)
 {
@@ -323,6 +328,7 @@ int sdlKeyToVirtualKey(SDLKey key)
 	return keyMap[key];
 }
 
+// Maps a Windows mouse message to a UI event type.
 // INFERRED: name from the body (00469f00)
 int mouseMessageToEventType(int code)
 {
@@ -345,6 +351,7 @@ int mouseMessageToEventType(int code)
 	}
 }
 
+// Builds SDL modifier flags from the keyboard state array.
 // INFERRED: name from the body (00469f50)
 int getSDLModState(const unsigned char* keys)
 {

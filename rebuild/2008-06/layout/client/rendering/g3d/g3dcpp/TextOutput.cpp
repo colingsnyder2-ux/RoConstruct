@@ -1,5 +1,6 @@
+// TextOutput.cpp
+// G3D formatted text file writer.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\G3Dcpp\\TextOutput.cpp"
 /**
   @file TextOutput.cpp

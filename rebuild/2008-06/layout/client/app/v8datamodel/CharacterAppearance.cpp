@@ -1,3 +1,5 @@
+// CharacterAppearance.cpp
+// Character appearance items such as body colours, skin and clothing applied to humanoids.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <map>
 #include "v8datamodel/BrickColor.h"
@@ -83,6 +85,7 @@ namespace RBX
 		return dynamic_cast<const ModelInstance*>(instance) != NULL;
 	}
 
+	// Reapplies the appearance on the server when a property changes.
 	void CharacterAppearance::dataChanged(const Reflection::PropertyDescriptor&)
 	{
 		if (Network::Players::backendProcessing(this, false))
@@ -92,6 +95,7 @@ namespace RBX
 		}
 	}
 
+	// Applies or resets the appearance when it moves to a new parent.
 	void CharacterAppearance::onAncestorChanged(const AncestorChanged& event)
 	{
 		Instance::onAncestorChanged(event);
@@ -129,6 +133,7 @@ namespace RBX
 			part->outfitChanged();
 	}
 
+	// Returns the sibling Torso part, if any.
 	PartInstance* Clothing::getTorso() // 005d4510
 	{
 		boost::shared_ptr<PartInstance> part;
@@ -137,6 +142,7 @@ namespace RBX
 		return part.get();
 	}
 
+	// Returns the sibling Left Leg part, if any.
 	PartInstance* Clothing::getLeftLeg() // 005d4640
 	{
 		boost::shared_ptr<PartInstance> part;
@@ -145,6 +151,7 @@ namespace RBX
 		return part.get();
 	}
 
+	// Returns the sibling Right Leg part, if any.
 	PartInstance* Clothing::getRightLeg() // 005d4770
 	{
 		boost::shared_ptr<PartInstance> part;
@@ -153,6 +160,7 @@ namespace RBX
 		return part.get();
 	}
 
+	// Returns the sibling Left Arm part, if any.
 	PartInstance* Clothing::getLeftArm() // 005d48a0
 	{
 		boost::shared_ptr<PartInstance> part;
@@ -161,6 +169,7 @@ namespace RBX
 		return part.get();
 	}
 
+	// Returns the sibling Right Arm part, if any.
 	PartInstance* Clothing::getRightArm() // 005d49d0
 	{
 		boost::shared_ptr<PartInstance> part;
@@ -227,6 +236,7 @@ namespace RBX
 		setName("Skin");
 	}
 
+	// Paints all body parts with the single skin colour.
 	void Skin::apply(Humanoid* humanoid)
 	{
 		if (PartInstance* part = humanoid->getHead())
@@ -288,6 +298,7 @@ namespace RBX
 		setName("Body Colors");
 	}
 
+	// Colours each limb separately unless a Skin overrides it.
 	void BodyColors::apply(Humanoid* humanoid)
 	{
 		if (Instance* parent = getParent())

@@ -1,3 +1,5 @@
+// Message.cpp
+// On-screen Message and Hint text overlays.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Message.h"
 #include "util/Rect.h"
@@ -14,6 +16,7 @@ namespace RBX
 
 	Message::Message() : Base("Message") {}
 
+	// Changes the message text.
 	void Message::setText(const std::string& value)
 	{
 		if (text != value)
@@ -23,6 +26,7 @@ namespace RBX
 		}
 	}
 
+	// Draws the message centred over a dimmed full screen.
 	void Message::renderFullScreen(Adorn* adorn)
 	{
 		G3D::Rect2D rect = adorn->getViewport();
@@ -34,6 +38,7 @@ namespace RBX
 		    Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
 	}
 
+	// Draws a player's personal message in a small top-left box.
 	void Message::renderPersonalMsg(Adorn* adorn)
 	{
 		G3D::Rect2D rect = adorn->getViewport();
@@ -49,6 +54,7 @@ namespace RBX
 		    Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
 	}
 
+	// Draws the hint as a black bar along the bottom of the screen.
 	void Hint::render2d(Adorn* adorn)
 	{
 		G3D::Rect2D rect = adorn->getViewport();
@@ -64,6 +70,7 @@ namespace RBX
 		    Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
 	}
 
+	// Draws the message full screen, or as a personal box when parented to a player.
 	void Message::render2d(Adorn* adorn)
 	{
 		if (text.size() > 0)

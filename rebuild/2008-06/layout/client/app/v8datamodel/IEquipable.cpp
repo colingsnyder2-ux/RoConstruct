@@ -1,3 +1,5 @@
+// IEquipable.cpp
+// Attaches equipped items to the character with a weld.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #include "v8datamodel/IEquipable.h"
@@ -9,6 +11,7 @@ namespace RBX
 
 	IEquipable::~IEquipable() {}
 
+	// Places the item at the attachment point and welds it to the body part.
 	void IEquipable::buildWeld(PartInstance* humanoidPart, PartInstance* gadgetPart,
 	    const G3D::CoordinateFrame& humanoidCoord, const G3D::CoordinateFrame& gadgetCoord, const std::string& name)
 	{

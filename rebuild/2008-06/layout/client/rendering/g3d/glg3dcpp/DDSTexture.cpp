@@ -1,5 +1,6 @@
+// DDSTexture.cpp
+// Loading of DDS compressed textures.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\glg3dcpp\\DDSTexture.cpp"
 /**
  @file DDSTexture.cpp

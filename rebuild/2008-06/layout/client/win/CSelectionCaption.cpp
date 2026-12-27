@@ -1,7 +1,10 @@
+// CSelectionCaption.cpp
+// Caption bar that describes the current selection.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CSelectionCaption.h"
 #include "v8datamodel/DataModel.h"
 
+// Builds the caption from the selection's common class, name and count.
 void CSelectionCaption::updateCaption()
 {
 	if (!m_hWnd)
@@ -80,6 +83,7 @@ BOOL CSelectionCaption::Create(LPCTSTR text, DWORD style, const RECT& bounds, CW
 	return CStatic::Create(text, style, bounds, parent, id);
 }
 
+// Fills in the caption on creation.
 int CSelectionCaption::OnCreate(LPCREATESTRUCT)
 {
 	if (Default() == -1)
@@ -101,6 +105,7 @@ CSelectionCaption::~CSelectionCaption()
 	SelectionNotifier::disconnect(selection, this);
 }
 
+// Moves the selection listener to a new data model.
 void CSelectionCaption::update(boost::shared_ptr<RBX::DataModel> model, boost::shared_ptr<RBX::DataModel>)
 {
 	{

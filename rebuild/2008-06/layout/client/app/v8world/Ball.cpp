@@ -1,3 +1,5 @@
+// Ball.cpp
+// Ball shape physics: inertia, volume, radius and ray hit test.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // Unit 00649130..006492bc (getMomentSolid, getGridVolume,
@@ -32,6 +34,7 @@ namespace RBX
 		realRadius = gridSize.x * 0.5f;
 	}
 
+	// Ray tests the sphere and reports whether the ray starts inside it.
 	// 006491a0
 	bool Ball::hitTest(const G3D::Ray& rayInMe, G3D::Vector3& localHitPoint, bool& inside)
 	{

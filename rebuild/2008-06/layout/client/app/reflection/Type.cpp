@@ -1,3 +1,5 @@
+// Type.cpp
+// Reflection type singletons, signature descriptors and global class and property registries.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/property.h"
 #include "luafunction-threadref/script/ThreadRef.h"

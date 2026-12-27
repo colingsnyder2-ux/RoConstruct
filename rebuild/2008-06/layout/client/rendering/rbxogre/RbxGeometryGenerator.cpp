@@ -1,3 +1,5 @@
+// RbxGeometryGenerator.cpp
+// Creates Ogre submeshes and hardware buffers from generated geometry.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef OGRE_NONCLIENT_BUILD
 #include "OgreRbx/GeometryCreate2008.h"
@@ -13,6 +15,7 @@
 
 namespace Ogre
 {
+	// Creates a submesh with a 16 or 32 bit static index buffer.
 	SubMesh* GeometryBuilder::createIndices(
 	    const MeshPtr& mesh, const unsigned short* indices16, const unsigned* indices32, unsigned triangles)
 	{
@@ -35,6 +38,7 @@ namespace Ogre
 
 namespace RBX
 {
+	// Builds Ogre vertex buffers from position, normal, colour and texture coordinate arrays.
 	// INFERRED: source analog 00679ae0; actual receiver/signature identity still requires proof.
 	Ogre::VertexData* OgreUtil::createVertexData(const Ogre::Vector3* positions, unsigned int count,
 	    const Ogre::Vector3* normals, const G3D::Color4* colors, const float* texCoords)
@@ -98,6 +102,7 @@ namespace RBX
 
 namespace Ogre
 {
+	// Replaces a mesh's shared vertex data and sets its bounds.
 	// INFERRED method name; 00679e70 replaces Mesh::sharedVertexData (+0x1e4),
 	void GeometryBuilder::update(MeshPtr& mesh, const float* vertices, unsigned vertexCount, const float* normals,
 	    const float* colours, const float* texCoords, const Vector3* minimum, const Vector3* maximum)
@@ -153,6 +158,7 @@ namespace Ogre
 
 namespace Ogre
 {
+	// Creates an indexed submesh with its own vertex and index buffers.
 	// INFERRED: method/signature from 0067c130 analog; fields from original allocation and stores.
 	RbxSubMesh* GeometryBuilder::createIndexed(const float* vertices, unsigned vertexCount, const float* normals,
 	    const float* colours, const float* texCoords, const unsigned short* indices16, const unsigned* indices32,
@@ -278,6 +284,7 @@ namespace Ogre
 
 namespace Ogre
 {
+	// Creates a named manual mesh from raw geometry and sets its bounds.
 	// INFERRED: create identity from 0067bcc0; real Ogre classes replace analog views.
 	MeshPtr GeometryBuilder::create(const char* name, const char* group, const float* vertices, unsigned vertexCount,
 	    const float* normals, const float* colours, const float* texCoords, const Vector3* minimum,

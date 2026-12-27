@@ -1,3 +1,5 @@
+// Players.cpp
+// Players service: player list, local player, chat and abuse reports.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/Players.h"
 #include "util/Region2.h"
@@ -18,6 +20,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Sends a chat message from the local player to everyone.
 		// 0049cb30
 		void Players::chat(std::string message)
 		{
@@ -125,6 +128,7 @@ namespace RBX
 			plugin.reset(new Plugin(this));
 		}
 
+		// Detaches the network plugin.
 		Players::~Players()
 		{
 			if (peer)
@@ -161,6 +165,7 @@ namespace RBX
 			const_cast<Player*>(source)->rebuildBackpack();
 		}
 
+		// Adds a new player, replacing one with the same user id, then assigns a team and fires PlayerAdded.
 		void Players::onChildAdded(Instance* child)
 		{
 			Player* player = dynamic_cast<Player*>(child);
@@ -189,6 +194,7 @@ namespace RBX
 			}
 		}
 
+		// Removes a leaving player and fires PlayerRemoving on the server.
 		void Players::onChildRemoving(Instance* child)
 		{
 			Player* player = dynamic_cast<Player*>(child);
@@ -214,6 +220,7 @@ namespace RBX
 			return abuseReporter || clientIsPresent(this, true);
 		}
 
+		// Moves the plugin to a new network peer.
 		void Players::setConnection(RakPeerInterface* peer)
 		{
 			if (this->peer)
@@ -237,6 +244,7 @@ namespace RBX
 			return player ? player->getCharacter() : NULL;
 		}
 
+		// Creates or removes the abuse reporter for the given URL.
 		void Players::setAbuseReportUrl(std::string value)
 		{
 			if (value.empty())
@@ -245,6 +253,7 @@ namespace RBX
 				abuseReporter.reset(new AbuseReporter(value));
 		}
 
+		// Sets the player limit and notifies.
 		void Players::setMaxPlayers(int value)
 		{
 			if (value != maxPlayers)
@@ -259,6 +268,7 @@ namespace RBX
 			reportAbuse(dynamic_cast<Player*>(player.get()), comment);
 		}
 
+		// Finds the player who controls a character model.
 		boost::shared_ptr<Instance> Players::playerFromCharacter(boost::shared_ptr<Instance> character)
 		{
 			boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > myPlayers = getPlayers();
@@ -275,6 +285,7 @@ namespace RBX
 			return boost::shared_ptr<Instance>();
 		}
 
+		// Finds a player by user id.
 		boost::shared_ptr<Instance> Players::getPlayerByID(int userID)
 		{
 			std::vector<boost::shared_ptr<Instance> >::const_iterator iter = players->begin();
@@ -289,6 +300,7 @@ namespace RBX
 			return boost::shared_ptr<Instance>();
 		}
 
+		// Raises an event when the local player's safe chat setting changes.
 		void Players::onChildChanged(Instance* instance, const PropertyChanged& event)
 		{
 			if (instance == localPlayer.get() && &event.getProperty().getDescriptor() == &Player::prop_SuperSafeChat)
@@ -298,6 +310,7 @@ namespace RBX
 			}
 		}
 
+		// Creates the local player, failing if one already exists.
 		boost::shared_ptr<Instance> Players::createLocalPlayer(int userId)
 		{
 			if (localPlayer)
@@ -322,6 +335,7 @@ namespace RBX
 
 	namespace Network
 	{
+		// Returns the player who owns the given character.
 		// 00496c20.
 		Player* Players::getPlayerFromCharacter(Instance* character)
 		{
@@ -353,6 +367,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Adds a message to chat history and fires the chat events.
 		void Players::addChatMessage(const ChatMessage& message)
 		{
 			chatHistory.push_front(message);
@@ -370,6 +385,7 @@ namespace RBX
 // 00496ff0: std::list<ChatMessage>::_Incsize (max_size 0x38e38e3 = ~0u / 0x48,
 // "list<T> too long"); its only caller is the chatHistory push 0049d630 (Players::addChatMessage, not built here).
 
+// Returns the local player's safe chat setting.
 bool RBX::Network::Players::superSafeOn() const
 {
 	if (localPlayer)
@@ -388,6 +404,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Handles incoming chat packets.
 		bool Players::OnReceive(RakPeerInterface* peer, Packet* packet)
 		{
 			switch (packet->data[0])
@@ -460,6 +477,7 @@ namespace RBX
 			}
 		}
 
+		// Attaches chat history to a report and queues it for sending.
 		void AbuseReporter::add(AbuseReport& r, const std::list<ChatMessage>& chatHistory)
 		{
 			std::for_each(
@@ -473,6 +491,7 @@ namespace RBX
 			requestProcessor->wake();
 		}
 
+		// Submits an abuse report about a player.
 		void Players::reportAbuse(Player* player, std::string comment)
 		{
 			if (abuseReporter)
@@ -508,6 +527,7 @@ namespace RBX
 
 	namespace Network
 	{
+		// Appends a player's simulation region to the region list.
 		// 004974f0
 		void Players::addClientRegion(boost::shared_ptr<Instance> child, Region2& region)
 		{

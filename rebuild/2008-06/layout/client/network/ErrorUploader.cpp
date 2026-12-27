@@ -1,3 +1,5 @@
+// ErrorUploader.cpp
+// Uploads crash logs in the background.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ErrorUploaderState.h"
 #include "util/Http.h"
@@ -6,6 +8,7 @@
 
 ErrorUploader::~ErrorUploader() {}
 
+// Queues the newest crash logs and uploads them now or on the worker thread.
 void ErrorUploader::Upload(std::string url, bool synchronous)
 {
 	std::vector<std::string> files = LogManager::getMainLogManger()->archiveCrashLogs();
@@ -23,6 +26,7 @@ void ErrorUploader::Upload(std::string url, bool synchronous)
 		}
 }
 
+// Posts the next queued log file.
 RBX::worker_thread::work_result ErrorUploader::upload(boost::shared_ptr<data> state)
 {
 	std::string filename;

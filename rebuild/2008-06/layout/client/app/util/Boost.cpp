@@ -1,3 +1,5 @@
+// Boost.cpp
+// Boost threads: thread start, join, sleep and yield, thread groups and thread naming.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <windows.h>
 #include <boost/thread/once.hpp>
@@ -57,6 +59,7 @@ namespace RBX
 		}
 	};
 
+	// Thread entry that names the thread, sets its priority and runs the function, catching exceptions.
 	// 00596ea0: INFERRED signature, the thread priority (ebp+0x28) follows the by-value name.
 	void run_in_background(const boost::function0<void>& threadfunc, std::string name, int priority)
 	{
@@ -111,6 +114,7 @@ struct fn_00596400_Node
 
 extern const char* defaultThreadName;
 
+// Returns the current thread's name, or the default name if none was set.
 // 00596e60
 const char* currentThreadName()
 {
@@ -152,6 +156,7 @@ namespace
 		ThreadProxyData(func start_address, void* arglist) : start_address_(start_address), arglist_(arglist) {}
 	};
 
+	// Win32 thread entry that runs the wrapped start function and frees its argument block.
 	DWORD WINAPI ThreadProxy(LPVOID args)
 	{
 		ThreadProxyData* data = reinterpret_cast<ThreadProxyData*>(args);
@@ -160,6 +165,7 @@ namespace
 		return ret;
 	}
 
+	// Creates a thread with CreateThread using the _beginthreadex signature.
 	inline unsigned _beginthreadex(void* security, unsigned stack_size, unsigned(__stdcall* start_address)(void*),
 	    void* arglist, unsigned initflag, unsigned* thrdaddr)
 	{
@@ -177,6 +183,7 @@ namespace
 	public:
 		thread_param(const boost::function0<void>& threadfunc) : m_threadfunc(threadfunc), m_started(false) {}
 
+		// Blocks until the new thread has signalled that it started.
 		void wait()
 		{
 			boost::mutex::scoped_lock scoped_lock(m_mutex);
@@ -184,6 +191,7 @@ namespace
 				m_condition.wait(scoped_lock);
 		}
 
+		// Signals the creator that the thread has started.
 		void started()
 		{
 			boost::mutex::scoped_lock scoped_lock(m_mutex);
@@ -205,6 +213,7 @@ unsigned __stdcall thread_proxy(void* param)
 #elif defined(BOOST_HAS_PTHREADS)
 static void* thread_proxy(void* param)
 #elif defined(BOOST_HAS_MPTASKS)
+// Runs the thread's function after telling the creator it may return.
 static OSStatus thread_proxy(void* param)
 #endif
 {
@@ -233,6 +242,7 @@ static OSStatus thread_proxy(void* param)
 
 namespace boost
 {
+	// Wraps the calling thread in a non-joinable thread object.
 	thread::thread() : m_joinable(false)
 	{
 #if defined(BOOST_HAS_WINTHREADS)
@@ -248,6 +258,7 @@ namespace boost
 #endif
 	}
 
+	// Starts a new thread running the function and waits until it has copied it.
 	thread::thread(const function0<void>& threadfunc) : m_joinable(true)
 	{
 		thread_param param(threadfunc);
@@ -283,6 +294,7 @@ namespace boost
 		param.wait();
 	}
 
+	// Detaches the thread if it was never joined.
 	thread::~thread()
 	{
 		if (m_joinable)
@@ -301,6 +313,7 @@ namespace boost
 		}
 	}
 
+	// Compares two thread objects by the underlying thread.
 	bool thread::operator==(const thread& other) const
 	{
 #if defined(BOOST_HAS_WINTHREADS)
@@ -317,6 +330,7 @@ namespace boost
 		return !operator==(other);
 	}
 
+	// Waits for the thread to finish and releases its handle.
 	void thread::join()
 	{
 		assert(m_joinable); //See race condition comment below
@@ -338,6 +352,7 @@ namespace boost
 		m_joinable = false;
 	}
 
+	// Sleeps the current thread until the given absolute time.
 	void thread::sleep(const xtime& xt)
 	{
 		for (int foo = 0; foo < 5; ++foo)
@@ -380,6 +395,7 @@ namespace boost
 		}
 	}
 
+	// Gives up the rest of the current time slice.
 	void thread::yield()
 	{
 #if defined(BOOST_HAS_WINTHREADS)
@@ -405,6 +421,7 @@ namespace boost
 
 	thread_group::thread_group() {}
 
+	// Deletes all threads owned by the group.
 	thread_group::~thread_group()
 	{
 		// We shouldn't have to scoped_lock here, since referencing this object
@@ -416,6 +433,7 @@ namespace boost
 		}
 	}
 
+	// Starts a new thread and adds it to the group.
 	thread* thread_group::create_thread(const function0<void>& threadfunc)
 	{
 		// No scoped_lock required here since the only "shared data" that's
@@ -425,6 +443,7 @@ namespace boost
 		return thrd.release();
 	}
 
+	// Adds a thread to the group if it is not already there.
 	void thread_group::add_thread(thread* thrd)
 	{
 		mutex::scoped_lock scoped_lock(m_mutex);
@@ -438,6 +457,7 @@ namespace boost
 			m_threads.push_back(thrd);
 	}
 
+	// Removes a thread from the group if present.
 	void thread_group::remove_thread(thread* thrd)
 	{
 		mutex::scoped_lock scoped_lock(m_mutex);
@@ -451,6 +471,7 @@ namespace boost
 			m_threads.erase(it);
 	}
 
+	// Joins every thread in the group.
 	void thread_group::join_all()
 	{
 		mutex::scoped_lock scoped_lock(m_mutex);
@@ -470,6 +491,7 @@ namespace RBX
 {
 	bool threadNamingEnabled; // 00949874
 
+	// Thread naming hook; its guarded body is empty here.
 	void SetThreadName(DWORD, const char*)
 	{
 		if (threadNamingEnabled)

@@ -1,5 +1,6 @@
+// GCamera.cpp
+// G3D library: camera projection, rays and frustum.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\G3Dcpp\\GCamera.cpp"
 /**
   @file GCamera.cpp

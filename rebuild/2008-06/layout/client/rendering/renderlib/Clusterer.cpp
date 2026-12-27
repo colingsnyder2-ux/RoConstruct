@@ -1,3 +1,5 @@
+// Clusterer.cpp
+// K-means style grouping of scene objects by position.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/Clusterer2008.h"
 
@@ -7,6 +9,7 @@ namespace RBX
 {
 	namespace RenderBase
 	{
+		// Returns the cluster whose centroid is nearest to a sample.
 		Clusterer::Cluster* Clusterer::findClosestCluster(Sample* sample)
 		{
 			Cluster* bestCluster = NULL;
@@ -28,6 +31,7 @@ namespace RBX
 			return bestCluster;
 		}
 
+		// Sets the centroid to the average sample position.
 		void Clusterer::Cluster::computeCentroid()
 		{
 			G3D::Vector3 c;
@@ -43,6 +47,7 @@ namespace RBX
 			centroid = c / (float)samples.size();
 		}
 
+		// Moves a sample into a cluster and reports whether it counted as a move.
 		unsigned int Clusterer::moveSample(Sample* sample, Cluster* cluster)
 		{
 			while (true)
@@ -72,6 +77,7 @@ namespace RBX
 			}
 		}
 
+		// Reassigns every sample to its nearest cluster and counts the moves.
 		unsigned int Clusterer::moveSamples()
 		{
 			unsigned int moveCount = 0;
@@ -106,6 +112,7 @@ namespace RBX
 			return moveCount;
 		}
 
+		// Seeds centroids and iterates until nothing moves or the step limit is reached.
 		Clusterer::Clusters* Clusterer::go(unsigned int maxSteps)
 		{
 			if (clusterCount > 1)

@@ -1,3 +1,5 @@
+// Rect.cpp
+// Screen rectangle helpers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Rect.h"
 
@@ -34,6 +36,7 @@ namespace RBX
 		return point;
 	}
 
+	// Converts a point offset into a position measured from the chosen edges or centre of the rect.
 	// 005cef00
 	G3D::Vector2 Rect::positionPoint(const G3D::Vector2& point, Location xLocation, Location yLocation) const
 	{
@@ -62,6 +65,7 @@ namespace RBX
 		return answer;
 	}
 
+	// Returns the child rect repositioned inside this rect at the chosen horizontal and vertical spots.
 	// 005cef60
 	Rect Rect::positionChild(const RBX::Rect& child, Location xLocation, Location yLocation) const
 	{

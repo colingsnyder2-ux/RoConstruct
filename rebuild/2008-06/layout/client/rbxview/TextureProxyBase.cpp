@@ -1,3 +1,5 @@
+// TextureProxyBase.cpp
+// Factory that picks new or legacy renderer materials and texture proxies.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/TextureProxy2008.h"
 #include "RenderLib/Material2008.h" // completes RenderBase::MaterialBase (needs the Ogre 1.4.5 client headers)
@@ -62,6 +64,7 @@ namespace RBX
 
 	namespace RenderBase
 	{
+		// Creates a material for the current render mode.
 		MaterialBase* createMaterial()
 		{
 			if (renderMode == 0)
@@ -76,6 +79,7 @@ namespace RBX
 
 // 1 -> Render, otherwise std::exception("Invalid factory type"), string 0082d0a0). INFERRED: descriptive names, the ones
 
+// Creates a part texture proxy for the current render mode.
 RBX::TextureProxyBase* createPartTexture(G3D::TextureManager* textureManager, const std::string& filename, bool tiled)
 {
 	if (RBX::renderMode == 0)
@@ -86,6 +90,7 @@ RBX::TextureProxyBase* createPartTexture(G3D::TextureManager* textureManager, co
 		throw std::exception("Invalid factory type");
 }
 
+// Creates a strip mega-texture proxy for the current render mode.
 RBX::TextureProxyBase* createStripTexture(G3D::TextureManager* textureManager, const std::string& filename)
 {
 	if (RBX::renderMode == 0)

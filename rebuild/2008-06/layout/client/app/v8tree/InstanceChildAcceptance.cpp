@@ -1,7 +1,10 @@
+// InstanceChildAcceptance.cpp
+// Rules for whether an instance may take another as its child.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/MergeBinder2008.h"
 #include "AppLeaves2008/DHTMLWindow2008.h"
 
+// True if every instance in the range can become a child without creating a cycle.
 bool RBX::Instance::canAcceptChildren(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
     std::vector<boost::shared_ptr<Instance> >::const_iterator last)
 {
@@ -17,6 +20,7 @@ bool RBX::Instance::canAcceptChildren(std::vector<boost::shared_ptr<Instance> >:
 
 namespace RBX
 {
+	// True if either side allows the parenting and it would not create a cycle.
 	bool Instance::canAddChild(const Instance* child) const
 	{
 		if (child->contains(this))
@@ -47,6 +51,7 @@ namespace RBX
 			readProperty(i, binder);
 	}
 
+	// Creates a child of the class named in the XML element and reads it.
 	// 0055b5a0
 	void Instance::readChild(const XmlElement* childElement, IReferenceBinder& binder)
 	{
@@ -73,6 +78,7 @@ namespace RBX
 		}
 	}
 
+	// Loads an instance from XML, registering its id and reading properties and children.
 	// 0055b6f0
 	void Instance::read(const XmlElement* element, IReferenceBinder& binder)
 	{
@@ -96,6 +102,7 @@ namespace RBX
 		instance->predelete();
 	}
 
+	// Returns true if this instance is an ancestor of the given one.
 	// 00557640
 	bool Instance::isAncestorOf2(boost::shared_ptr<Instance> descendent)
 	{
@@ -115,6 +122,7 @@ namespace RBX
 		return result;
 	}
 
+	// Returns true if this instance is a descendant of the given one.
 	// 00557890
 	bool Instance::isDescendentOf2(boost::shared_ptr<Instance> ancestor)
 	{
@@ -142,6 +150,7 @@ namespace RBX
 		                 : shared_from(findFirstChildByName(findName));
 	}
 
+	// Searches the whole subtree for a child with the given name, checking direct children first.
 	// 005581b0
 	Instance* Instance::findFirstChildByNameRecursive(const std::string& findName) const
 	{

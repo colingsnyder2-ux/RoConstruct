@@ -1,3 +1,5 @@
+// CRobloxDoc.cpp
+// MFC document for a place: loading, saving, menu commands, test play and script execution.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <XTToolkitPro.h>
 #include <boost/iostreams/copy.hpp>
@@ -70,6 +72,7 @@ END_MESSAGE_MAP()
 void reportDocumentException(const std::exception&);
 CString applicationBaseUrl();
 
+// Saves the place to a temporary test file and returns its path.
 static CString copyDocument(CRobloxDoc* doc, const char* suffix)
 {
 	CString result;
@@ -85,6 +88,7 @@ static CString copyDocument(CRobloxDoc* doc, const char* suffix)
 
 void AFXAPI AfxGetModuleShortFileName(HINSTANCE, CString&);
 
+// Starts another copy of the program on a file with extra arguments.
 static __declspec(noinline) void launch(const char* first, const char* second)
 {
 	CString folder;
@@ -110,6 +114,7 @@ void setCurrentDocument(bool, CRobloxDoc*);
 
 // Native predicates 00495e60/00495e70 resolve to NetworkClient/NetworkServer lookups.
 
+// False on a network client that is not also the server.
 inline bool canSaveDocument(RBX::DataModel* model)
 {
 	if (RBX::Network::Client::clientIsPresent(model, true) && !RBX::Network::Server::serverIsPresent(model, true))
@@ -125,6 +130,7 @@ CRobloxDoc::~CRobloxDoc()
 	delete standardVerbs;
 }
 
+// Returns the workspace's data model, or null.
 boost::shared_ptr<RBX::DataModel> CRobloxDoc::getDataModel()
 {
 	if (workspace)
@@ -183,6 +189,7 @@ void CRobloxDoc::OnUpdateEditUndo(CCmdUI* ui)
 	ui->SetText(caption);
 }
 
+// Enables Redo and puts the action's name in its caption.
 void CRobloxDoc::OnUpdateEditRedo(CCmdUI* ui)
 {
 	boost::shared_ptr<RBX::DataModel> model = workspace->getDataModel();
@@ -242,6 +249,7 @@ void CRobloxDoc::OnUpdateIndicatorGameTime(CCmdUI* ui)
 	}
 }
 
+// Shows the frame rate in the status bar.
 void CRobloxDoc::OnUpdateIndicatorFps(CCmdUI* ui)
 {
 	if (getDataModel())
@@ -378,6 +386,7 @@ void CRobloxDoc::OnToolsReportAbuse()
 	dialog.DoModal();
 }
 
+// Launches a copy of the place in Play Solo mode.
 void CRobloxDoc::OnToolsTestPlaySolo()
 {
 	try
@@ -391,6 +400,7 @@ void CRobloxDoc::OnToolsTestPlaySolo()
 	}
 }
 
+// Launches a test server for a copy of the place.
 void CRobloxDoc::OnToolsTestStartServer()
 {
 	try
@@ -404,6 +414,7 @@ void CRobloxDoc::OnToolsTestStartServer()
 	}
 }
 
+// Launches a test player that joins the local server.
 void CRobloxDoc::OnToolsTestStartPlayer()
 {
 	try
@@ -558,6 +569,7 @@ void CRobloxDoc::OnCloseDocument()
 	CDocument::OnCloseDocument();
 }
 
+// Deletes the verbs and tears down the data model on document close.
 void CRobloxDoc::DeleteContents()
 {
 	{
@@ -582,6 +594,7 @@ void CRobloxDoc::DeleteContents()
 	CDocument::DeleteContents();
 }
 
+// Creates a new place and its commands, reporting errors.
 BOOL CRobloxDoc::OnNewDocument()
 {
 	if (!CDocument::OnNewDocument())
@@ -676,6 +689,7 @@ BOOL VerbBinder<CRobloxDoc, CDocument>::OnCmdMsg(UINT id, int code, void* extra,
 	return CDocument::OnCmdMsg(id, code, extra, info);
 }
 
+// Imports an LDraw file by converting it to a Lua script and running it.
 void CRobloxDoc::OnInsertLDrawFile()
 {
 	CString filter;
@@ -707,6 +721,7 @@ static RBX::ContentProvider* contentProvider(RBX::DataModel* model)
 	return model ? model->create<RBX::ContentProvider>() : NULL;
 }
 
+// Reads a local or content URL file and runs its contents.
 int CRobloxDoc::loadFile(std::string path)
 {
 	if (RBX::ContentProvider::isUrl(path.c_str()))
@@ -726,6 +741,7 @@ int CRobloxDoc::loadFile(std::string path)
 	return loadFromString(std::string((const char*)contents));
 }
 
+// Runs a string as a Lua script in the data model.
 int CRobloxDoc::loadFromString(std::string text)
 {
 	RBX::DataModel::Lock lock(getDataModel());
@@ -742,6 +758,7 @@ int CRobloxDoc::loadFromString(std::string text)
 	}
 }
 
+// Runs the command bar text and keeps a ten-entry history.
 void CRobloxDoc::OnExecuteCommandLine(NMHDR* header, LRESULT* result)
 {
 	CXTPControlComboBox* combo = static_cast<CXTPControlComboBox*>(reinterpret_cast<NMXTPCONTROL*>(header)->pControl);
@@ -779,6 +796,7 @@ void CRobloxDoc::OnExecuteCommandLine(NMHDR* header, LRESULT* result)
 	*result = 1;
 }
 
+// Pauses the game and asks whether to save a modified place.
 BOOL CRobloxDoc::SaveModified()
 {
 	if (!workspace || !workspace->getDataModel())
@@ -838,6 +856,7 @@ CRobloxDoc* activeRobloxDoc = 0;
 std::set<ActiveDocView*> activeDocViews;
 boost::shared_ptr<RBX::DataModel> activeDocDataModel;
 
+// Records or clears the current document and its data model.
 void setCurrentDocument(bool makeCurrent, CRobloxDoc* document)
 {
 	boost::shared_ptr<RBX::DataModel> oldDataModel(activeDocDataModel);
@@ -858,6 +877,7 @@ void setCurrentDocument(bool makeCurrent, CRobloxDoc* document)
 			(*it)->update(activeDocDataModel, oldDataModel);
 }
 
+// Records or clears the active document and its data model.
 void setActiveDocument(bool active, CRobloxDoc* document)
 {
 	boost::shared_ptr<RBX::DataModel> previous(activeDocDataModel);
@@ -880,6 +900,7 @@ void setActiveDocument(bool active, CRobloxDoc* document)
 	}
 }
 
+// Picks a Lua file and runs it.
 void CRobloxDoc::OnToolsExecuteScript()
 {
 	CString filter;

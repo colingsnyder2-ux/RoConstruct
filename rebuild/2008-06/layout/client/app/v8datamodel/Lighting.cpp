@@ -1,3 +1,5 @@
+// Lighting.cpp
+// The Lighting service: ambient colours, time of day, shadows and the Sky child.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // Original unit 005df0c0..005e2760 (constructor 005e1a40,
 // destructor 005e1d60); classDescriptor 005e1100, doDeclare 004ab0f0.
@@ -46,6 +48,7 @@ namespace RBX
 	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_ShadowColor("ShadowColor", "Appearance",
 	    &Lighting::getShadowColor3, &Lighting::setClearColor3, Reflection::PropertyDescriptor::STANDARD);
 
+	// Sets default lighting colours and sky parameters.
 	Lighting::Lighting()
 	    : ambientTop(209 / 255.0f, 208 / 255.0f, 217 / 255.0f),
 	      ambientBottom(122 / 255.0f, 134 / 255.0f, 120 / 255.0f),
@@ -83,6 +86,7 @@ namespace RBX
 		return (skyParameters.physicallyCorrect) ? skyParameters.trueSunPosition : skyParameters.sunPosition;
 	}
 
+	// Sets the shadow colour, then notifies listeners and redraws the views.
 	// 005e2030
 	void Lighting::setShadowColor(G3D::Color4 value)
 	{
@@ -102,6 +106,7 @@ namespace RBX
 	Reflection::PropDescriptor<Lighting, float> desc_Brightness("Brightness", "Appearance", &Lighting::getBrightness,
 	    &Lighting::setBrightness, Reflection::PropertyDescriptor::STANDARD);
 
+	// Sets the brightness, then notifies listeners and redraws the views.
 	// 005e2420
 	void Lighting::setBrightness(float value)
 	{
@@ -181,6 +186,7 @@ namespace RBX
 		}
 	}
 
+	// Removes existing Sky children and adds the new one.
 	void Lighting::replaceSky(Sky* newSky)
 	{
 		while (Sky* currentSky = findFirstChildOfType<Sky>())
@@ -191,6 +197,7 @@ namespace RBX
 		newSky->setParent(this);
 	}
 
+	// Adopts an added Sky and refreshes the views.
 	void Lighting::onChildAdded(Instance* child)
 	{
 		Sky* newSky = dynamic_cast<Sky*>(child);
@@ -206,6 +213,7 @@ namespace RBX
 		}
 	}
 
+	// Forgets a removed Sky and refreshes the views.
 	void Lighting::onChildRemoving(Instance* child)
 	{
 		if (sky.get() == child)
@@ -219,6 +227,7 @@ namespace RBX
 		}
 	}
 
+	// Refreshes lighting when the current Sky changes.
 	void Lighting::onChildChanged(Instance* instance, const PropertyChanged& event)
 	{
 		Instance::onChildChanged(instance, event);
@@ -251,6 +260,7 @@ namespace RBX
 	Reflection::PropDescriptor<Lighting, G3D::Color3> desc_Ambient("Ambient", "Appearance", &Lighting::getAmbient,
 	    &Lighting::setAmbient, Reflection::PropertyDescriptor::STANDARD);
 
+	// Sets the top colour shift, then notifies listeners and redraws the views.
 	// 005e22c0
 	void Lighting::setColorShiftTop(G3D::Color3 value)
 	{
@@ -281,6 +291,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the ambient colour, then notifies listeners and redraws the views.
 	// 005e2490
 	void Lighting::setAmbient(G3D::Color3 value)
 	{

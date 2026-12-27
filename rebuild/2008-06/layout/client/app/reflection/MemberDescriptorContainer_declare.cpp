@@ -1,3 +1,5 @@
+// MemberDescriptorContainer_declare.cpp
+// Registry of reflected class descriptors and their derived-class links.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // RBX::Reflection::ClassDescriptor registry (005708f0), built against the 2008 class layouts in ReflectionObject2008.h / ReflectionMember2008.h / UtilName2008.h.
@@ -21,6 +23,7 @@ namespace RBX
 			staticData2();
 		}
 
+		// Returns the global list of class descriptors, created once.
 		ClassDescriptor::ClassDescriptors& ClassDescriptor::allClasses()
 		{
 			static boost::once_flag flag = BOOST_ONCE_INIT;
@@ -33,6 +36,7 @@ namespace RBX
 			return a->name < b->name;
 		}
 
+		// Registers a derived class under its base and in the sorted global class list.
 		ClassDescriptor::ClassDescriptor(ClassDescriptor& base, const char* name)
 		    : Descriptor(name),
 		      PropertyContainer(&base),

@@ -1,3 +1,5 @@
+// Stats.cpp
+// Stats tree items for values, memory sizes and profiler timings.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "stats/Stats.h"
 #include "util/Log.h"
@@ -9,6 +11,7 @@ namespace RBX
 {
 	namespace Stats
 	{
+		// Creates a named child item.
 		Item* Item::createChildItem(const char* name)
 		{
 			boost::shared_ptr<Item> item = Creatable<Instance>::create<Item>();
@@ -37,6 +40,7 @@ public:
 	{
 	}
 
+	// Returns total time, sample span and frame count over a profiler window.
 	RBX::Reflection::Tuple getTimes(double window)
 	{
 		RBX::Profiling::Bucket data = profiler.getData(window);
@@ -84,6 +88,7 @@ namespace RBX
 			setValue(bytes, Log::formatMem(bytes));
 		}
 
+		// Sets the value with printf-style display text.
 		void __cdecl Item::formatValue(double value, const char* format, ...)
 		{
 			va_list args;
@@ -128,6 +133,7 @@ namespace RBX
 			return dynamic_cast<const Item*>(instance) != NULL;
 		}
 
+		// Creates a child item bound to a memory size.
 		Item* Item::createBoundMemChildItem(const char* name, const size_t& value)
 		{
 			boost::shared_ptr<Item> item = Creatable<Instance>::create<TypedMemItem>(&value);
@@ -136,6 +142,7 @@ namespace RBX
 			return item.get();
 		}
 
+		// Creates a child item bound to a profiler.
 		Item* Item::createBoundChildItem(const Profiling::Profiler& profiler)
 		{
 			boost::shared_ptr<Item> item =
@@ -169,6 +176,7 @@ namespace RBX
 	extern double profilerWindow;
 }
 
+// Refreshes the item's value and text from the profiler.
 void ProfilingItem::update()
 {
 	RBX::Profiling::Bucket data = profiler.getData(RBX::profilerWindow);

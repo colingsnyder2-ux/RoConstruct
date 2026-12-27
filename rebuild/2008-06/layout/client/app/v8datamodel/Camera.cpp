@@ -1,3 +1,5 @@
+// Camera.cpp
+// Workspace camera: modes, zoom, pan, tilt, subject following and view framing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ICharacterSubject.h"
@@ -39,6 +41,7 @@ namespace RBX
 		return dynamic_cast<const Workspace*>(instance) != NULL;
 	}
 
+	// True if zooming that way stays within the distance limits.
 	bool Camera::canZoom(int in) const
 	{
 		if (in > 0)
@@ -53,6 +56,7 @@ namespace RBX
 		cameraGoal.lookAt(point);
 	}
 
+	// True if tilting that way stays within straight up and straight down.
 	bool Camera::canTilt(int up) const
 	{
 		float elevation = Math::elevationAngle(cameraGoal.lookVector());
@@ -62,6 +66,7 @@ namespace RBX
 			return elevation <= 1.5707964f;
 	}
 
+	// Returns the subject interface of the watched instance, or null.
 	ICameraSubject* Camera::getCameraSubject() const
 	{
 		Instance* instance = getCameraSubjectInstance();
@@ -73,6 +78,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Switches to automatic animation and reports the change.
 	void Camera::autoMode()
 	{
 		if (animationType != AUTO)
@@ -88,6 +94,7 @@ namespace RBX
 		panRadians(wrapMouseDelta.x * -0.0069813174f);
 	}
 
+	// Zooms via the subject or the orbit distance, depending on camera type.
 	bool Camera::zoom(float in)
 	{
 		if (cameraType == CUSTOM_CAMERA)
@@ -108,6 +115,7 @@ namespace RBX
 		return false;
 	}
 
+	// Sets the camera mode and notifies.
 	void Camera::setCameraType(CameraType type)
 	{
 		if (cameraType != type)
@@ -118,6 +126,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the watched instance if it can be a camera subject.
 	void Camera::setCameraSubject(Instance* newSubject)
 	{
 		if (newSubject != getCameraSubjectInstance())
@@ -131,6 +140,7 @@ namespace RBX
 		}
 	}
 
+	// Moves the focus point and notifies.
 	void Camera::setCameraFocus(const G3D::CoordinateFrame& value)
 	{
 		if (value != cameraFocus)
@@ -141,6 +151,7 @@ namespace RBX
 		}
 	}
 
+	// Moves the camera so the given box fits in the viewport.
 	void Camera::zoomExtents(Extents extents, const G3D::Rect2D& viewPort, Camera::ZoomType zoomType)
 	{
 		G3D::CoordinateFrame currentCoord = gCamera.getCoordinateFrame();
@@ -175,6 +186,7 @@ namespace RBX
 		}
 	}
 
+	// Frames the owner's extents, if the camera has an owner.
 	bool Camera::zoomExtents(const G3D::Rect2D& viewPort)
 	{
 		if (ICameraOwner* owner = getCameraOwner())
@@ -185,6 +197,7 @@ namespace RBX
 		return false;
 	}
 
+	// Copies the focus from the subject's location.
 	void __thiscall Camera::updateFocus(void)
 	{
 		if (cameraSubject)
@@ -193,6 +206,7 @@ namespace RBX
 		}
 	}
 
+	// True when the character subject locks the cursor to screen center.
 	bool Camera::isFirstPersonCamera() const
 	{
 		ICameraSubject* subject = cameraSubject.get() ? dynamic_cast<ICameraSubject*>(cameraSubject.get()) : 0;
@@ -202,6 +216,7 @@ namespace RBX
 		return false;
 	}
 
+	// Rotates horizontally in 45 degree steps, snapping to them.
 	void Camera::panUnits(int steps)
 	{
 		G3D::Vector3 look = cameraGoal.lookVector();
@@ -210,6 +225,7 @@ namespace RBX
 		panRadians(heading - current * 0.7853981852531433f);
 	}
 
+	// Tilts in 10 degree steps, snapping to them.
 	bool Camera::tiltUnits(int steps)
 	{
 		float elevation = Math::getElevation(cameraGoal.lookVector());
@@ -218,6 +234,7 @@ namespace RBX
 		return tiltRadians((current + steps) * 0.1745329350233078f - elevation);
 	}
 
+	// Flies the camera with movement keys, speeding up the longer they are held.
 	void Camera::moveWithKeys(const MovementKeys& keys, int count)
 	{
 		if (!keys.up && !keys.down && !keys.left && !keys.right && !keys.w && !keys.s && !keys.a && !keys.d &&
@@ -262,6 +279,7 @@ namespace RBX
 
 	char sCamera[] = "Camera";
 
+	// Registers the CameraType enum names.
 	Reflection::EnumDesc<Camera::CameraType>::EnumDesc() : EnumDescriptor("CameraType", typeid(Camera::CameraType))
 	{
 		addPair(Camera::FIXED_CAMERA, "Fixed");
@@ -272,6 +290,7 @@ namespace RBX
 		addPair(Camera::CUSTOM_CAMERA, "Custom");
 	}
 
+	// Sets up a camera with a 60 degree field of view looking at the origin.
 	Camera::Camera()
 	    : Base(),
 	      cameraFocus(G3D::Vector3(0, 0, -5)),
@@ -292,6 +311,7 @@ namespace RBX
 
 	Camera::~Camera() {}
 
+	// Finds the nearest ancestor that owns a camera.
 	ICameraOwner* Camera::getCameraOwner()
 	{
 		for (Instance* instance = getParent(); instance != NULL; instance = instance->getParent())
@@ -310,6 +330,7 @@ namespace RBX
 		distance = goalToFocusDistance();
 	}
 
+	// Sets distance to the focus, clamped to limits; false if already at the limit.
 	bool Camera::setDistanceFromTarget(float newDistance)
 	{
 		G3D::Vector3 lookVector = cameraFocus.translation - cameraGoal.translation;
@@ -339,6 +360,7 @@ namespace RBX
 		animationType = ALWAYS;
 	}
 
+	// Zooms toward or away from the focus for non-character cameras.
 	bool Camera::nonCharacterZoom(float in)
 	{
 		G3D::Vector3 lookVector = cameraFocus.translation - cameraGoal.translation;
@@ -356,6 +378,7 @@ namespace RBX
 		return true;
 	}
 
+	// Zooms a character camera, limited to the character maximum distance.
 	bool Camera::characterZoom(float in)
 	{
 		G3D::Vector3 focusToGoal = cameraGoal.translation - cameraFocus.translation;
@@ -378,6 +401,7 @@ namespace RBX
 		return true;
 	}
 
+	// Positions the camera from heading, elevation and distance around the focus.
 	void Camera::setHeadingElevationDistance(float heading, float elevation, float distance)
 	{
 		Math::setHeadingElevation(cameraGoal, heading, elevation);
@@ -387,6 +411,7 @@ namespace RBX
 		cameraExternallyAdjusted = true;
 	}
 
+	// Orbits horizontally by an angle.
 	void Camera::panRadians(float angle)
 	{
 		RBXASSERT(angle > -100);
@@ -404,6 +429,7 @@ namespace RBX
 		}
 	}
 
+	// Tilts by an angle, clamped to 81 degrees.
 	bool Camera::tiltRadians(float angle)
 	{
 		if (angle != 0)
@@ -425,6 +451,7 @@ namespace RBX
 		return false;
 	}
 
+	// Updates the goal position and focus according to the camera mode.
 	void Camera::updateGoal()
 	{
 		switch (cameraType)
@@ -475,6 +502,7 @@ namespace RBX
 		cameraGoal.lookAt(cameraFocus.translation);
 	}
 
+	// Updates the goal and eases the rendered camera toward it.
 	void Camera::onHeartbeat()
 	{
 		updateGoal();
@@ -496,6 +524,7 @@ namespace RBX
 		}
 	}
 
+	// Snaps the rendered camera to the goal.
 	void Camera::goalToCamera()
 	{
 		if (gCamera.getCoordinateFrame() != cameraGoal)
@@ -508,6 +537,7 @@ namespace RBX
 		}
 	}
 
+	// Binary-searches the closest distance at which the box stays in view.
 	void Camera::tryZoomExtents(
 	    float low, float current, float high, const Extents& extents, const G3D::Rect2D& viewPort)
 	{
@@ -537,6 +567,7 @@ namespace RBX
 		goalToCamera();
 	}
 
+	// Frames a model for a thumbnail image without easing.
 	void Camera::setImageServerViewNoLerp(const G3D::CoordinateFrame& modelCoord, const G3D::Rect2D& viewPort)
 	{
 		G3D::Vector3 look = modelCoord.lookVector();
@@ -569,6 +600,7 @@ namespace RBX
 		goalToCamera();
 	}
 
+	// Scales the distance by the zoom input, within limits.
 	float Camera::getNewZoomDistance(float currentDistance, float in)
 	{
 		float const ZOOM_FACTOR = 0.25f;
@@ -585,6 +617,7 @@ namespace RBX
 		return currentDistance;
 	}
 
+	// Collects primitives of parts the camera should look through.
 	void ICameraOwner::getCameraIgnorePrimitives(std::vector<const Primitive*>& primitives)
 	{
 		for (size_t i = 0; i < cameraIgnoreParts.size(); i++)
@@ -599,6 +632,7 @@ namespace RBX
 		}
 	}
 
+	// Ignores a single part.
 	void ICameraOwner::setCameraIgnoreParts(PartInstance* _set)
 	{
 		std::vector<PartInstance*> temp;
@@ -607,6 +641,7 @@ namespace RBX
 		setCameraIgnoreParts(temp);
 	}
 
+	// Replaces the list of ignored parts, held weakly.
 	void ICameraOwner::setCameraIgnoreParts(const std::vector<PartInstance*>& _set)
 	{
 		cameraIgnoreParts.clear();

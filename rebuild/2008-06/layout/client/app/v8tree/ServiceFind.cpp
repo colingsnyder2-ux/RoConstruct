@@ -1,3 +1,5 @@
+// ServiceFind.cpp
+// Template lookup of a service by class index, with caching.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/ChangeHistoryService.h"
 #include "util/Sound.h"
@@ -24,6 +26,7 @@
 // INFERRED: one home for the lookups; this unit calls shared_ptr's destructor out of line, as every shipped copy does.
 namespace RBX
 {
+	// Returns the service of a type from the index cache, searching and caching it if needed.
 	template<class Class>
 	Class* ServiceProvider::find() const
 	{

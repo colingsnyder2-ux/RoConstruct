@@ -1,5 +1,6 @@
+// Shape.cpp
+// G3D vendor library: generic wrapper over primitive shapes.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\glg3dcpp\\Shape.cpp"
 /**
  @file GLG3D/Shape.cpp

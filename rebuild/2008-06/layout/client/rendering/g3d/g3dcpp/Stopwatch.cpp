@@ -1,3 +1,5 @@
+// Stopwatch.cpp
+// G3D library: frame and interval timing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #line 1 ".\\g3dcpp\\Stopwatch.cpp"

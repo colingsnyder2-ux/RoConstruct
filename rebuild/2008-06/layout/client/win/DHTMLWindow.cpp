@@ -1,3 +1,5 @@
+// DHTMLWindow.cpp
+// Script-controlled HTML window; marshals calls from script threads to the UI thread.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppLeaves2008/DHTMLWindow2008.h"
 #include "CContent.h"
@@ -46,6 +48,7 @@ Marshaller::Marshaller(DWORD threadId) : useCount(0)
 
 Marshaller::~Marshaller() {}
 
+// Runs the next queued function on the UI thread.
 LRESULT Marshaller::onExecute(UINT, WPARAM, LPARAM, BOOL&)
 {
 	try
@@ -65,6 +68,7 @@ LRESULT Marshaller::onExecute(UINT, WPARAM, LPARAM, BOOL&)
 	return 0;
 }
 
+// Queues a function and posts a message to run it.
 void Marshaller::post(boost::function0<void> function)
 {
 	{
@@ -135,6 +139,7 @@ void DHTMLWindow::setBody(std::string html)
 	htmlMarshaller->post(boost::bind(&DHTMLWindow::doSetBody, RBX::shared_from(this), html));
 }
 
+// Binds an object's property to an HTML element.
 void DHTMLWindow::bind(boost::shared_ptr<RBX::Instance> object, std::string property, std::string htmlElementId)
 {
 	if (!object)
@@ -152,6 +157,7 @@ void DHTMLWindow::unbind()
 	htmlMarshaller->post(boost::bind(&DHTMLWindow::doWithView, RBX::shared_from(this), &CLuaHtmlView::unbindAll));
 }
 
+// Centres and shows the window.
 void DHTMLWindow::doShow()
 {
 	boost::recursive_mutex::scoped_lock lock(viewLock);
@@ -162,6 +168,7 @@ void DHTMLWindow::doShow()
 	}
 }
 
+// Resizes the window.
 void DHTMLWindow::doResize(int x, int y)
 {
 	boost::recursive_mutex::scoped_lock lock(viewLock);
@@ -169,6 +176,7 @@ void DHTMLWindow::doResize(int x, int y)
 		view->GetParentFrame()->SetWindowPos(NULL, 0, 0, x, y, SWP_NOMOVE | SWP_NOZORDER);
 }
 
+// Sets the script callback for page events.
 void DHTMLWindow::doSetCallback(RBX::Lua::FunctionRef function)
 {
 	boost::recursive_mutex::scoped_lock lock(viewLock);
@@ -176,6 +184,7 @@ void DHTMLWindow::doSetCallback(RBX::Lua::FunctionRef function)
 		view->callback->function = function;
 }
 
+// Navigates the view to a URL.
 void DHTMLWindow::doNavigate(std::string url)
 {
 	boost::recursive_mutex::scoped_lock lock(viewLock);
@@ -183,6 +192,7 @@ void DHTMLWindow::doNavigate(std::string url)
 		view->Navigate(url.c_str());
 }
 
+// Replaces the page body HTML.
 void DHTMLWindow::doSetBody(std::string html)
 {
 	boost::recursive_mutex::scoped_lock lock(viewLock);
@@ -190,6 +200,7 @@ void DHTMLWindow::doSetBody(std::string html)
 		view->setBody(html.c_str());
 }
 
+// Binds the property to the element in the view.
 void DHTMLWindow::doBind(boost::shared_ptr<RBX::Instance> object, const RBX::Reflection::PropertyDescriptor& property,
     std::string htmlElementId)
 {
@@ -198,6 +209,7 @@ void DHTMLWindow::doBind(boost::shared_ptr<RBX::Instance> object, const RBX::Ref
 		view->bindElement(object, property, htmlElementId.c_str());
 }
 
+// Runs a function on the view if it still exists.
 void DHTMLWindow::doWithView(boost::function1<void, CLuaHtmlView*> function)
 {
 	boost::recursive_mutex::scoped_lock lock(viewLock);

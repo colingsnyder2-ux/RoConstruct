@@ -1,3 +1,5 @@
+// DataModel.cpp
+// Root game object: creation, shutdown, HTTP, content load and save, stepping and string conversions.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/Player.h"
 #define RBX_PROFILING_MARK_NOINLINE // Mark 005c3f80 / ~Mark 005c42d0 are called out of line here
@@ -16,6 +18,7 @@ namespace RBX
 	Reflection::SignalDesc<DataModel, void()> event_Closing(
 	    "Close"); // INFERRED: defined here (no other DataModel source defines it): dword 00974fc8, dynamic initializer 007f36a0
 
+	// Stops the run service and tears down a data model, optionally joining its run thread.
 	void DataModel::closeDataModel(boost::shared_ptr<DataModel> dataModel, bool joinRunThread)
 	{
 		boost::shared_ptr<RunService> runService;
@@ -51,6 +54,7 @@ namespace RBX
 		return mutex;
 	}
 
+	// Returns the lock mutex of the data model that contains an instance, or null.
 	boost::shared_ptr<boost::recursive_mutex> __cdecl DataModel::getMutex(Instance* context)
 	{
 		if (!context)
@@ -69,6 +73,7 @@ namespace RBX
 
 	boost::function0<void> background_function(const boost::function0<void>& f, const char* name, int priority = -1);
 
+	// Performs an HTTP GET, either directly or on a background thread.
 	std::string DataModel::httpGet(std::string url, bool synchronous)
 	{
 		if (synchronous)
@@ -89,6 +94,7 @@ namespace RBX
 		}
 	}
 
+	// Performs an HTTP POST, either directly or on a background thread.
 	std::string DataModel::httpPost(std::string url, std::string data, bool synchronous)
 	{
 		if (synchronous)
@@ -170,6 +176,7 @@ namespace RBX
 		}
 	}
 
+	// Parses a double, including the infinity and NaN spellings.
 	template<>
 	bool StringConverter<double>::convertToValue(const std::string& text, double& value)
 	{
@@ -209,6 +216,7 @@ namespace RBX
 		return true;
 	}
 
+	// Parses two 16-bit integers separated by a comma or semicolon.
 	template<>
 	bool StringConverter<G3D::Vector2int16>::convertToValue(const std::string& text, G3D::Vector2int16& value)
 	{
@@ -263,6 +271,7 @@ namespace RBX
 		return true;
 	}
 
+	// Formats a vector as three comma-separated numbers.
 	template<>
 	std::string StringConverter<G3D::Vector3>::convertToString(const G3D::Vector3& value)
 	{
@@ -274,6 +283,7 @@ namespace RBX
 		return result;
 	}
 
+	// Parses a vector from three comma or semicolon separated numbers.
 	template<>
 	bool StringConverter<G3D::Vector3>::convertToValue(const std::string& text, G3D::Vector3& value)
 	{
@@ -299,6 +309,7 @@ namespace RBX
 		return value.name();
 	}
 
+	// Formats a colour as three comma-separated numbers.
 	template<>
 	std::string StringConverter<G3D::Color3>::convertToString(const G3D::Color3& value)
 	{
@@ -309,6 +320,7 @@ namespace RBX
 
 	namespace Render
 	{
+		// Returns the primary screen resolution as "WIDTHxHEIGHT".
 		static std::string getMaxRes()
 		{
 			int width = GetSystemMetrics(SM_CXSCREEN);
@@ -320,6 +332,7 @@ namespace RBX
 		}
 	}
 
+	// Creates a data model, sets up its services and enables rendering.
 	boost::shared_ptr<DataModel> DataModel::createDataModel(bool start)
 	{
 		boost::shared_ptr<DataModel> result = Creatable<Instance>::create<DataModel>();
@@ -347,6 +360,7 @@ namespace RBX
 		doLock(dataModel.get());
 	}
 
+	// Takes the data model's recursive mutex for the lifetime of the lock object.
 	inline void DataModel::Lock::doLock(const DataModel* dataModel)
 	{
 		if (dataModel)
@@ -374,6 +388,7 @@ double RBX::DataModel::getFrameRate() const
 
 namespace RBX
 {
+	// Locks play mode and disables mouse commands when a network client is added.
 	void DataModel::onChildAdded(Instance* child)
 	{
 		ServiceProvider::onChildAdded(child);
@@ -394,6 +409,7 @@ namespace RBX
 		return runService->getRunState() == RS_RUNNING;
 	}
 
+	// Reacts to run state changes, such as resetting the workspace when a run stops.
 	void DataModel::onEvent(const RunService* source, RunTransition event)
 	{
 		if (!renderEnabled)
@@ -419,6 +435,7 @@ namespace RBX
 
 namespace RBX
 {
+	// Marks the game dirty and fires the item changed event.
 	void DataModel::onChildChanged(Instance* instance, const PropertyChanged& event)
 	{
 		Instance::onChildChanged(instance, event);
@@ -476,6 +493,7 @@ namespace RBX
 
 namespace RBX
 {
+	// Empties the workspace, starter pack, teams, spawners and history.
 	void DataModel::clearContents()
 	{
 		workspace->setMouseCommand(NULL);
@@ -497,6 +515,7 @@ namespace RBX
 		}
 	}
 
+	// Draws the 2D layer: workspace overlays, the backpack or starter pack GUI and other screen items.
 	// INFERRED: renderPass2d body follows 0057a1b0 disassembly and the 2007 analog.
 	void DataModel::renderPass2d(Adorn* adorn, IMetric* metric)
 	{
@@ -570,6 +589,7 @@ namespace RBX
 		tempMetric = 0;
 	}
 
+	// Formats a timing as percent of frame budget, duration and frames per second.
 	static std::string report(double time)
 	{
 		if (time > 0.0)
@@ -586,6 +606,7 @@ namespace RBX
 		}
 	}
 
+	// Returns the diagnostic text for a named statistic such as SimCpu or GfxCpu.
 	std::string DataModel::evaluate(const std::string& valueName) const
 	{
 		World* world = workspace->getWorld();
@@ -677,6 +698,7 @@ namespace RBX
 		return "?";
 	}
 
+	// Loads a place from a content id and logs how long each stage took.
 	void DataModel::loadContent(ContentId contentId)
 	{
 		G3D::RealTime start = G3D::System::time();
@@ -693,6 +715,7 @@ namespace RBX
 		workspace->unknown0x420 = joined - parsed;
 	}
 
+	// Loads the instances in a content file without adding them to the game.
 	boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > DataModel::get(ContentId contentId)
 	{
 		std::auto_ptr<std::istream> stream = ServiceProvider::create<ContentProvider>(this)->getContent(contentId);
@@ -705,6 +728,7 @@ namespace RBX
 		return result;
 	}
 
+	// Serialises the game to XML and uploads it to the content id.
 	void DataModel::save(ContentId contentId)
 	{
 		std::stringstream stream;
@@ -796,6 +820,7 @@ namespace RBX
 
 	double getRealTime();
 
+	// Routes a UI event to the GUI, then to hooks and other handlers until one of them uses it.
 	// 00575ba0
 	void DataModel::processEvent(const UIEvent& event)
 	{
@@ -835,6 +860,7 @@ namespace RBX
 		service->pendingUiTime = service->pendingUiTime + (getRealTime() - started);
 	}
 
+	// Handles keyboard shortcuts, including number keys that pick backpack items.
 	// 00575890
 	GuiResponse DataModel::processAccelerators(const GuiEvent& event)
 	{
@@ -917,6 +943,7 @@ bool drawSimulationRegions = false; // 00974e62 (INFERRED name)
 
 namespace RBX
 {
+	// Chooses the replication region for this client based on the game mode.
 	void DataModel::buildClientRegion(Region2& region)
 	{
 		switch (Network::Players::getGameMode(this))
@@ -940,6 +967,7 @@ namespace RBX
 		}
 	}
 
+	// Steps the simulation, camera and backpack while rendering is enabled.
 	void DataModel::step(float dt)
 	{
 		if (renderEnabled)
@@ -951,6 +979,7 @@ namespace RBX
 		}
 	}
 
+	// Steps the run service and workspace when the game mode and run state allow.
 	void DataModel::doStep(float dt)
 	{
 		int mode = Network::Players::getGameMode(this);
@@ -992,6 +1021,7 @@ namespace RBX
 		}
 	}
 
+	// Draws 3D adornments for the workspace, joints and the current mouse command.
 	void DataModel::renderPass3dAdorn(Adorn* adorn)
 	{
 		if (renderEnabled)
@@ -1018,6 +1048,7 @@ namespace RBX
 	template<>
 	PhysicsService* ServiceProvider::create<PhysicsService>() const;
 
+	// Parents the core objects and creates the standard services.
 	void DataModel::initializeContents(bool start)
 	{
 		workspace->setParent(this);
@@ -1036,6 +1067,7 @@ namespace RBX
 		ServiceProvider::create<PhysicsService>();
 	}
 
+	// Processes an input event and requests a redraw when not running.
 	void DataModel::processInputEvent(const UIEvent& event)
 	{
 		if (renderEnabled)
@@ -1054,6 +1086,7 @@ namespace RBX
 
 	namespace Network
 	{
+		// Returns a game mode code from whether a server, client and local player are present.
 		// 00574fe0
 		int Players::getGameMode(const Instance* context)
 		{
@@ -1068,6 +1101,7 @@ namespace RBX
 		}
 	}
 
+	// Downloads a URL and returns the body.
 	std::string DataModel::doHttpGet(std::string url)
 	{
 		std::string result;
@@ -1076,6 +1110,7 @@ namespace RBX
 		return result;
 	}
 
+	// Posts data to a URL and returns the response.
 	std::string DataModel::doHttpPost(std::string url, std::string data)
 	{
 		std::string result;

@@ -1,5 +1,6 @@
+// MeshAlgWeld.cpp
+// G3D library: welding duplicate mesh vertices.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\G3Dcpp\\MeshAlgWeld.cpp"
 /**
   @file MeshAlgWeld.cpp

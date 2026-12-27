@@ -1,3 +1,5 @@
+// BrickColor.cpp
+// The fixed BrickColor palette: names, RGB values and nearest colour lookup.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
@@ -33,6 +35,7 @@ namespace RBX
 		return BrickMap::singleton().map1.find(number)->second;
 	}
 
+	// Returns the palette colour with the smallest summed RGB difference.
 	BrickColor BrickColor::closest(G3D::Color4uint8 color)
 	{
 		Number number = lego_194;
@@ -52,6 +55,7 @@ namespace RBX
 		return BrickColor(number);
 	}
 
+	// Registers a palette entry in the colour and name maps.
 	void BrickColor::BrickMap::insert(Number number, unsigned char r, unsigned char g, unsigned char b, std::string name)
 	{
 		G3D::Color4uint8 color;
@@ -76,6 +80,7 @@ namespace RBX
 		colorPalette.push_back(BrickColor(number));
 	}
 
+	// Maps a colour to its nearest entry in the reduced palette.
 	void BrickColor::BrickMap::generatePaletteMap(Number number)
 	{
 		float closestDistance = 10000.0f;
@@ -111,6 +116,7 @@ namespace RBX
 		paletteMap[number] = match;
 	}
 
+	// Computes the palette mapping for every colour.
 	void BrickColor::BrickMap::generatePaletteMap()
 	{
 		std::vector<BrickColor>::iterator iter = allColors.begin();
@@ -122,6 +128,7 @@ namespace RBX
 		}
 	}
 
+	// Fills the colour table with every brick colour.
 	BrickColor::BrickMap::BrickMap()
 	{
 		insert(lego_1, 242, 243, 242, "White");
@@ -289,6 +296,7 @@ namespace RBX
 		return BrickMap::singleton().paletteMap[number];
 	}
 
+	// Finds a colour by name, falling back to the default grey.
 	BrickColor BrickColor::parse(const char* name)
 	{
 		std::map<enum Number, std::string>::const_iterator iter = BrickMap::singleton().map3.begin();
@@ -309,6 +317,7 @@ namespace RBX
 		return BrickMap::singleton().colorPalette[index];
 	}
 
+	// Returns the nearest brick colour to an RGB colour.
 	BrickColor BrickColor::closest(G3D::Color3 color)
 	{
 		G3D::Color4 c4;
@@ -319,6 +328,7 @@ namespace RBX
 		return closest(c4);
 	}
 
+	// Returns the nearest brick colour to an RGBA colour.
 	BrickColor BrickColor::closest(G3D::Color4 color)
 	{
 		float closestDistance = 10000.0f;
@@ -345,6 +355,7 @@ namespace RBX
 		return BrickColor(number);
 	}
 
+	// Builds from a colour number, using the default if the number is unknown.
 	BrickColor::BrickColor(int number)
 	{
 		std::map<enum Number, G3D::Color4uint8>::iterator it = BrickMap::singleton().map1.find((Number)number);

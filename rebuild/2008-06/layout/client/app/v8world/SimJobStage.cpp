@@ -1,3 +1,5 @@
+// SimJobStage.cpp
+// Physics stage that gives each assembly a simulation job.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/SimJobStage2008.h"
 #include "v8world/Edge.h"
@@ -25,6 +27,7 @@ namespace RBX
 		e->removeFromStage(this);
 	}
 
+	// Adds a job to the list and links it to its assembly.
 	void SimJobStage::insertSimJob(SimJob* job)
 	{
 		if (job->getAssembly())
@@ -40,6 +43,7 @@ namespace RBX
 		insertSimJob(job);
 	}
 
+	// Removes a job, moving its mechanisms to another job.
 	void SimJobStage::eraseSimJob(SimJob* job)
 	{
 		SimJob* other = (simJobs.size() > 1) ? getNextSimJob(job) : NULL;
@@ -56,6 +60,7 @@ namespace RBX
 		eraseSimJob(job);
 	}
 
+	// Puts an assembly into the kernel and gives it a job.
 	void SimJobStage::addAssembly(Assembly* a)
 	{
 		a->putInStage(this);
@@ -64,6 +69,7 @@ namespace RBX
 		insertSimJob(new AssemblySimJob(a));
 	}
 
+	// Deletes the assembly's job and removes it from the kernel.
 	void SimJobStage::removeAssembly(Assembly* a)
 	{
 		SimJob* job = a->getSimJob();
@@ -74,6 +80,7 @@ namespace RBX
 		a->removeFromStage(this);
 	}
 
+	// Notifies the job's assembly that it moved.
 	static void notifyJobMovingPrimitives(SimJob* job)
 	{
 		if (job->getAssembly())

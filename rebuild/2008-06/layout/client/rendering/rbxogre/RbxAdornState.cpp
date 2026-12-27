@@ -1,3 +1,5 @@
+// RbxAdornState.cpp
+// Drawing state for adornments rendered through Ogre.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreRbx/RbxAdornState2008.h"
 #include <OgreManualObject.h>
@@ -9,6 +11,7 @@ namespace Ogre
 // INFERRED name: original writes the quadric offset at +0x20.
 void RbxAdornState::setOffset(const Vector3& value) { offset = value; }
 
+	// Sets smooth filled outward shapes with no colour override or offset.
 	RbxAdornState::RbxAdornState()
 	{
 		normals = Smooth;

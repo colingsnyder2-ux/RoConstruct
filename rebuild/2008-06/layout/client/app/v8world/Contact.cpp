@@ -1,3 +1,5 @@
+// Contact.cpp
+// Contacts between balls and blocks: collision tests and contact connector setup.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8world/Primitive2008.h"
@@ -29,6 +31,7 @@ namespace RBX
 		return static_cast<Block*>(getPrimitive(i)->getGeometry());
 	}
 
+	// Separating-axis search for the best touching face or edge pair between two blocks.
 	bool BlockBlockContact::getBestPlaneEdge(float overlapIgnored)
 	{
 		float bestPlaneLength = Math::inf();
@@ -155,6 +158,7 @@ namespace RBX
 		return Primitive::aaBoxCollide(*getPrimitive(0), *getPrimitive(1)) && getBestPlaneEdge(overlapIgnored);
 	}
 
+	// Reuses an existing unmatched connector for the same feature pair, or creates one.
 	ContactConnector* BlockBlockContact::matchContactConnector(
 	    Body* b0, Body* b1, GeoPairType _pairType, int param0, int param1)
 	{
@@ -180,6 +184,7 @@ namespace RBX
 		return connector;
 	}
 
+	// Sets up a connector for two crossing edges resolved along the contact face.
 	void BlockBlockContact::loadGeoPairEdgeEdgePlane(int edgeBody, int planeBody, int edge0, int edge1)
 	{
 		NormalId edgeNormal0 = block(edgeBody)->getEdgeNormal(edge0);
@@ -196,6 +201,7 @@ namespace RBX
 		    edgeNormal0, edgeNormal1, plane, edgeLength);
 	}
 
+	// Clips a projected quad against a face rectangle and lists the overlap points.
 	int BlockBlockContact::intersectRectQuad(G3D::Vector2& planeRect, G3D::Vector2 (&otherQuad)[4])
 	{
 		bool quadCrossRect[4][4];
@@ -324,6 +330,7 @@ namespace RBX
 		}
 	}
 
+	// Picks the reference face and builds contact points against the other block.
 	int BlockBlockContact::computePlaneContact()
 	{
 		if (feature[0] >= 0)
@@ -356,6 +363,7 @@ namespace RBX
 		return intersectRectQuad(planeRect, otherQuad);
 	}
 
+	// Updates block-block connectors and reports whether they are touching.
 	bool BlockBlockContact::stepContact()
 	{
 		if (Primitive::aaBoxCollide(*getPrimitive(0), *getPrimitive(1)) && getBestPlaneEdge(0.0f))
@@ -372,6 +380,7 @@ namespace RBX
 		return static_cast<Ball*>(getPrimitive(i)->getGeometry());
 	}
 
+	// True if two balls overlap by more than the allowed amount.
 	bool BallBallContact::computeIsColliding(float overlapIgnored)
 	{
 		float b0Radius = ball(0)->getRadius();
@@ -387,6 +396,7 @@ namespace RBX
 			return false;
 	}
 
+	// Creates or updates the single connector between two colliding balls.
 	bool BallBallContact::stepContact()
 	{
 		if (BallBallContact::computeIsColliding(0.0f))
@@ -418,6 +428,7 @@ namespace RBX
 	{
 	}
 
+	// Removes a connector from the kernel and frees it.
 	void Contact::deleteConnector(ContactConnector*& c)
 	{
 		getKernel()->removeConnector(c);
@@ -425,6 +436,7 @@ namespace RBX
 		c = NULL;
 	}
 
+	// Ball-block overlap test that discards the extra detail.
 	bool BallBlockContact::computeIsColliding(float overlapIgnored)
 	{
 		int onBorder;
@@ -433,6 +445,7 @@ namespace RBX
 		return computeIsColliding(onBorder, clip, projectionInBlock, overlapIgnored);
 	}
 
+	// Recomputes friction and stiffness from the two parts' material values.
 	void Contact::onPrimitiveContactParametersChanged()
 	{
 		Primitive* prim0 = getPrimitive(0);
@@ -450,6 +463,7 @@ namespace RBX
 	int Contact::contactFeatureMatches; // 0097b888 (++ by 00607588)
 	int Contact::contactFeatureMisses;  // 0097b88c (++ by 00607548)
 
+	// Fraction of connector matches that reused an old connector, or -1 with no data.
 	float BlockBlockContact::contactPairHitRatio()
 	{
 		int sum = contactPairMatches + contactPairMisses;
@@ -459,6 +473,7 @@ namespace RBX
 			return (float)contactPairMatches / sum;
 	}
 
+	// Fraction of feature checks that matched, or -1 with no data.
 	float BlockBlockContact::contactFeatureHitRatio()
 	{
 		int n = contactFeatureMatches + contactFeatureMisses;
@@ -467,6 +482,7 @@ namespace RBX
 		return (float)contactFeatureMatches / n;
 	}
 
+	// Creates a connector between two bodies and adds it to the kernel.
 	ContactConnector* Contact::createConnector(Body* b0, Body* b1)
 	{
 		ContactConnector* answer = new ContactConnector(jointK, elasticJointK, kFriction);
@@ -476,6 +492,7 @@ namespace RBX
 		return answer;
 	}
 
+	// Steps the contact and reports new touches.
 	bool Contact::step(int uiStepId)
 	{
 		bool result = stepContact();
@@ -492,6 +509,7 @@ namespace RBX
 		return result;
 	}
 
+	// True if the parts are within a margin of touching but do not overlap.
 	bool Contact::computeIsAdjacent(float spaceAllowed)
 	{
 		if (computeIsColliding(spaceAllowed))
@@ -502,6 +520,7 @@ namespace RBX
 
 	// their own).
 
+	// Tests a ball against a block and returns where on the block it touches.
 	bool BallBlockContact::computeIsColliding(
 	    int& onBorder, G3D::Vector3int16& clip, G3D::Vector3& projectionInBlock, float overlapIgnored)
 	{
@@ -530,6 +549,7 @@ namespace RBX
 		return false;
 	}
 
+	// Creates or updates the connector for a ball touching a block.
 	bool BallBlockContact::stepContact()
 	{
 		G3D::Vector3int16 clip(0, 0, 0);
@@ -564,6 +584,7 @@ namespace RBX
 		return false;
 	}
 
+	// Sets up a connector for a block corner against a face.
 	void BlockBlockContact::loadGeoPairPointPlane(
 	    int pointBody, int planeBody, int pointID, NormalId pointFaceID, NormalId planeFaceID)
 	{
@@ -578,6 +599,7 @@ namespace RBX
 // Direct geometry-pointer load: Edge::prim0[i] (+0xc) -> Primitive::geometry (+0x9c).
 #define GEO_BLOCK(i) ((Block*)(*(char**)(*(char**)((char*)this + 0xc + 4 * (i)) + 0x9c)))
 
+	// Sets up a connector between two block edges.
 	void BlockBlockContact::loadGeoPairEdgeEdge(int b0, int b1, int edge0, int edge1)
 	{
 		NormalId edgeNormal0 = block(b0)->getEdgeNormal(edge0);
@@ -597,6 +619,7 @@ namespace RBX
 
 namespace RBX
 {
+	// Initialises the cached separation and feature state.
 	BlockBlockContact::BlockBlockContact(Primitive* p0, Primitive* p1) : Contact(p0, p1)
 	{
 		separation = 1e9f;
@@ -653,6 +676,7 @@ namespace RBX
 // the IPipelined2008.h inKernel inline (no RBXASSERT) under the opt-in kernel-stages IStage (native-flags).
 // 006087a0: inKernel compares IPipelined::currentStage->getStageType() with 7, the 2008 KERNEL_STAGE, with no assertion:
 
+	// Rebuilds connectors for the current contact and deletes the unused ones.
 	void BlockBlockContact::updateConnectors()
 	{
 		if (separation <= 0.0f)

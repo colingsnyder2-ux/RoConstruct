@@ -1,3 +1,5 @@
+// Sound.cpp
+// FMOD sound playback: sound channels, the sound service, cached and stock sounds, stats.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <fmod.hpp>
 #include "util/NativeContentProvider.h"
@@ -33,6 +35,7 @@ namespace RBX
 		extern Reflection::PropDescriptor<SoundChannel, int> playCountProperty; // 00977010
 		extern Reflection::PropDescriptor<SoundChannel, bool> loopedProperty;   // 00977118
 
+		// Detaches the FMOD channel and drops the reference to its sound.
 		void SoundChannel::releaseChannel() // 005b97f0
 		{
 			if (fmod_channel)
@@ -49,6 +52,7 @@ namespace RBX
 
 		extern Reflection::PropDescriptor<SoundChannel, SoundId> soundIdProperty; // 00977064
 
+		// Asks the content provider to fetch the sound file if sound is enabled.
 		// 005bc610 (INFERRED name, see SoundChannel.h): sound enabled (SoundService::soundDisabled 00976fc9, the channel
 		void SoundChannel::preloadSound() // 005bc610
 		{
@@ -60,6 +64,7 @@ namespace RBX
 				provider->sub_00562730(soundId);
 		}
 
+		// Changes the sound asset, preloads it and drops the old channel.
 		void SoundChannel::setSoundId(SoundId value) // 005bd360
 		{
 			if (soundId != value)
@@ -76,6 +81,7 @@ namespace RBX
 			releaseChannel();
 		}
 
+		// Applies the looping setting to the live FMOD channel.
 		void SoundChannel::updateLooped() // 005b9890
 		{
 			if (fmod_channel)
@@ -88,6 +94,7 @@ namespace RBX
 			}
 		}
 
+		// Changes looping and announces the property change.
 		void SoundChannel::setLooped(bool value) // 005bd4b0
 		{
 			if (looped != value)
@@ -98,6 +105,7 @@ namespace RBX
 			}
 		}
 
+		// Plays the sound and bumps the play count.
 		void SoundChannel::play() // 005bd4f0
 		{
 			playSound(this);
@@ -105,6 +113,7 @@ namespace RBX
 			raisePropertyChanged(playCountProperty);
 		}
 
+		// Pauses the channel and resets the play count.
 		void SoundChannel::pause() // 005bd540
 		{
 			if (fmod_channel)
@@ -117,6 +126,7 @@ namespace RBX
 			}
 		}
 
+		// Stops the channel and marks the play count as stopped.
 		void SoundChannel::stop() // 005bd590
 		{
 			if (fmod_channel)
@@ -133,6 +143,7 @@ namespace RBX
 			}
 		}
 
+		// Stops, pauses or plays according to the new play count.
 		void SoundChannel::setPlayCount(int value) // 005bda10
 		{
 			if (value == -1)
@@ -153,6 +164,7 @@ namespace RBX
 				update3D(fmod_channel);
 		}
 
+		// Starts an FMOD channel for this sound, positioned in 3D when attached to a part.
 		void SoundChannel::playSound(Instance* context) // 005bceb0
 		{
 			if (soundDisabled)
@@ -203,6 +215,7 @@ namespace RBX
 			}
 		}
 
+		// Releases or restarts playback when the sound moves in or out of the game.
 		void SoundChannel::onAncestorChanged(const AncestorChanged& event) // 005bd890
 		{
 			const ServiceProvider* oldProvider = ServiceProvider::findServiceProvider(event.oldParent);
@@ -252,6 +265,7 @@ namespace RBX
 			}
 		}
 
+		// Listens for heartbeats only while a 3D channel needs its position updated.
 		void SoundChannel::updateListenState()
 		{
 			if (part != 0 && is3D && fmod_channel != 0)
@@ -273,6 +287,7 @@ namespace RBX
 		void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
 		void checkFmodResult(FMOD_RESULT result); // 005b6fe0 (throwing check)
 
+		// Creates and configures the FMOD system if sound is enabled.
 		void SoundService::openFmod()
 		{
 			if (soundDisabled || mySoundDisabled || !GameSettings::singleton().soundEnabled)
@@ -338,6 +353,8 @@ namespace RBX
 		{
 			setName("Sound");
 		}
+
+		// Releases the channel and sound when FMOD reports playback ended.
 		void SoundChannel::onChannelEnd()
 		{
 			if (fmod_channel) {
@@ -351,6 +368,7 @@ namespace RBX
 			updateListenState();
 		}
 
+		// Reloads the built-in game sounds as children of the service.
 		void SoundService::loadStockSounds()
 		{
 			stockSounds.clear();
@@ -400,6 +418,7 @@ namespace RBX
 		FMOD_RESULT F_CALLBACK soundChannelCallback(FMOD_CHANNEL* channel, FMOD_CHANNEL_CALLBACKTYPE type, int command,
 			unsigned int commanddata1, unsigned int commanddata2); // 005bc6c0
 
+		// Creates the FMOD sound from downloaded content on first use.
 		FMOD::Sound* Sound::get(const Instance* context)
 		{
 			if (!fmod_sound)
@@ -456,6 +475,7 @@ namespace RBX
 
 		void logFmodResult(FMOD_RESULT result);   // 005b87a0 (non-throwing check)
 
+		// Logs and throws if an FMOD call failed.
 		// 005b6fe0 (INFERRED name): FMOD_ErrorString
 		void checkFmodResult(FMOD_RESULT result)
 		{
@@ -467,6 +487,7 @@ namespace RBX
 			}
 		}
 
+		// Logs a warning for a failed FMOD call when sound warnings are enabled.
 		// 005b87a0 (placeholder func_005b87a0, 215 B; INFERRED name logFmodResult as declared by the sibling sound units; the
 		void logFmodResult(FMOD_RESULT result)
 		{
@@ -481,6 +502,7 @@ namespace RBX
 			}
 		}
 
+		// Converts a vector to FMOD form, zeroing denormals and rejecting invalid values.
 		// 005b70c0 (INFERRED name): Math::isDenormal 005dd7b0
 		bool toFmodVector(const G3D::Vector3& src, FMOD_VECTOR& dst)
 		{
@@ -515,6 +537,7 @@ namespace RBX
 			update3DSettings();
 		}
 
+		// Releases the FMOD sound if one is loaded.
 		// INFERRED: 005ba2e0 expands Sound::release inline: release the FMOD sound, log, null it.
 		inline void Sound::release()
 		{
@@ -535,6 +558,7 @@ namespace RBX
 			p.second->release();
 		}
 
+		// Releases all sounds and shuts FMOD down.
 		void SoundService::closeFmod()
 		{
 			stockSounds.clear();
@@ -550,6 +574,7 @@ namespace RBX
 			}
 		}
 
+		// Creates one named stock sound from a bundled asset file.
 		void SoundService::loadStockSounds(SoundType soundType, std::string file)
 		{
 			boost::shared_ptr<SoundChannel> sound = Creatable<Instance>::create<SoundChannel>();
@@ -559,6 +584,7 @@ namespace RBX
 			stockSounds[soundType] = sound;
 		}
 
+		// Randomly frees some cached sounds that nothing is using.
 		void SoundService::gcSounds(std::map<SoundId, boost::shared_ptr<Sound> >& sounds)
 		{
 			for (std::map<SoundId, boost::shared_ptr<Sound> >::iterator it = sounds.begin(); it != sounds.end();)
@@ -575,6 +601,7 @@ namespace RBX
 			}
 		}
 
+		// Returns the cached sound for an ID, creating it if needed.
 		boost::shared_ptr<Sound> SoundService::loadSound(SoundId id, bool is3D)
 		{
 			std::map<SoundId, boost::shared_ptr<Sound> >& sounds = is3D ? loaded3DSounds : loadedSounds;
@@ -586,6 +613,7 @@ namespace RBX
 			return sound;
 		}
 
+		// Changes the ambient reverb preset and applies it.
 		void __thiscall SoundService::setAmbientReverb(const ReverbType& value)
 		{
 			if (value != ambientReverb)
@@ -603,6 +631,8 @@ namespace RBX
 		    &SoundChannel::getVolume,
 		    &SoundChannel::setVolume,
 		    Reflection::PropertyDescriptor::STANDARD);
+
+		// Clamps and applies the volume.
 		void SoundChannel::setVolume(float value)
 		{
 		    value = G3D::clamp(value, 0.0f, 1.0f);
@@ -619,6 +649,7 @@ namespace RBX
 		void logFmodResult(FMOD_RESULT result);
 		bool toFmodVector(const G3D::Vector3& value, FMOD_VECTOR& out);
 
+		// Runs the sound cache cleanup at fixed intervals.
 		void SoundService::garbageCollectSounds()
 		{
 			if (G3D::System::getTick() < nextGarbageCollectTime)
@@ -628,6 +659,7 @@ namespace RBX
 			nextGarbageCollectTime = G3D::System::getTick() + gcIntervalSeconds;
 		}
 
+		// Each heartbeat moves the 3D listener to the camera and updates FMOD.
 		void SoundService::onEvent(const RunService*, Heartbeat)
 		{
 			if (system)
@@ -679,6 +711,7 @@ namespace RBX
 // 0040d390
 }
 
+// Counts cached sounds and how many are unused.
 void countSounds(const std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >& sounds,
                  size_t& numSounds, size_t& numUnusedSounds)
 {
@@ -697,6 +730,7 @@ namespace RBX
 
 	namespace Soundscape
 	{
+		// FMOD callback that tells the sound object its channel ended.
 		FMOD_RESULT F_CALLBACK soundChannelCallback(FMOD_CHANNEL* channel, FMOD_CHANNEL_CALLBACKTYPE type, int command,
 		    unsigned int commanddata1, unsigned int commanddata2)
 		{
@@ -710,6 +744,7 @@ namespace RBX
 
 	extern const char sSnap[];
 
+	// Registers the stock sound type names.
 	Reflection::EnumDesc<SoundType>::EnumDesc() : EnumDescriptor("SoundType", typeid(SoundType))
 	{
 		addPair(NO_SOUND, "NoSound");
@@ -733,6 +768,7 @@ namespace RBX
 	{
 		void logFmodResult(FMOD_RESULT result); // 005b87a0 (non-throwing check)
 
+		// Sends the chosen reverb preset to FMOD.
 		void SoundService::updateAmbientReverb()
 		{
 			if (system)
@@ -893,6 +929,7 @@ namespace RBX
 			return playCount;
 		}
 
+		// Reports whether the channel is currently playing.
 		bool SoundChannel::isPlaying() const // 005b6990
 		{
 			if (!fmod_channel)
@@ -914,6 +951,7 @@ namespace RBX
 		}
 	}
 
+	// Registers the reverb preset names.
 	Reflection::EnumDesc<Soundscape::ReverbType>::EnumDesc() // 005bb330
 	    : EnumDescriptor("ReverbType", typeid(Soundscape::ReverbType))
 	{
@@ -954,6 +992,7 @@ StockSound::StockSound()
 
 namespace RBX
 {
+	// Forces the sound classes to register with reflection.
 	void registerSound()
 	{
 		Soundscape::SoundChannel::classDescriptor();
@@ -963,6 +1002,7 @@ namespace RBX
 
 	namespace Soundscape
 	{
+		// Moves listeners, stats item and FMOD when the service changes place.
 		inline void SoundService::onServiceProvider(
 		    const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
@@ -1015,6 +1055,7 @@ namespace RBX
 	}
 }
 
+// Builds the sound statistics entry with memory and sound counts.
 SoundServiceStatsItem::SoundServiceStatsItem(const RBX::Soundscape::SoundService* service)
     : service(service),
       currentalloced(0),
@@ -1027,6 +1068,7 @@ SoundServiceStatsItem::SoundServiceStatsItem(const RBX::Soundscape::SoundService
 	createBoundChildItem("# Unused", numUnusedSounds);
 }
 
+// Refreshes FMOD version, memory use and sound counts.
 void SoundServiceStatsItem::update()
 {
 	if (service->system)

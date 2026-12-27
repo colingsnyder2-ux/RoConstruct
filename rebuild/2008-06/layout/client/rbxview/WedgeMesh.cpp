@@ -1,3 +1,5 @@
+// WedgeMesh.cpp
+// Builds wedge part meshes for surfaces, decals and tiled textures.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/WedgeMesh.h"
 #include "ViewNew/QuadVolumeFace.h"
@@ -6,6 +8,7 @@ namespace RBX
 {
 	namespace ViewNew
 	{
+		// Generates the vertex grid and quads for the wedge's Z face.
 		template<>
 		void LevelBuilder::buildFace<NORM_Z, WedgeBuilder>(WedgeBuilder function, G3D::Rect2D rect, const float depth,
 		    G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis, G3D::Vector2int16 divisions)
@@ -62,6 +65,7 @@ namespace RBX
 			delete[] vertices;
 		}
 
+		// Generates the vertex grid and quads for the wedge's bottom face.
 		template<>
 		void LevelBuilder::buildFace<NORM_Y_NEG, WedgeBuilder>(WedgeBuilder function, G3D::Rect2D rect,
 		    const float depth, G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis,
@@ -126,6 +130,7 @@ namespace RBX
 		public:
 			DeformFront(float inset) : inset(inset) {}
 
+			// Folds vertices onto the sloped face and sets its normal.
 			void operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2&, const G3D::Vector3& size,
 			    const G3D::Vector2int16&)
 			{
@@ -150,6 +155,7 @@ namespace RBX
 		public:
 			DeformSide3(float inset, bool flip) : inset(inset), flip(flip ? -1.0f : 1.0f) {}
 
+			// Shapes the vertices of a triangular side face.
 			void operator()(
 			    G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2&, const G3D::Vector3&, const G3D::Vector2int16&)
 			{
@@ -176,6 +182,7 @@ namespace RBX
 		public:
 			DeformTop3(float inset) : inset(inset) {}
 
+			// Shapes vertices of a wedge face, mirroring the height and insetting edges.
 			void operator()(
 			    G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2&, const G3D::Vector3&, const G3D::Vector2int16&)
 			{
@@ -219,6 +226,7 @@ namespace RBX
 
 		static const float bevel = 0.065f; // 00827080
 
+		// Builds all wedge faces.
 		WedgeMesh::WedgeMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes)
 		{
 			levels.push_back(new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS));
@@ -227,6 +235,7 @@ namespace RBX
 			builder.build(LevelBuilder::Surface);
 		}
 
+		// Builds one wedge face for a decal.
 		WedgeMesh::WedgeMesh(const G3D::Vector3& size, NormalId decalFace)
 		{
 			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
@@ -237,6 +246,7 @@ namespace RBX
 			builder.buildFace(decalFace, LevelBuilder::Decal);
 		}
 
+		// Builds one wedge face with a tiled texture.
 		WedgeMesh::WedgeMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
 		{
 			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =

@@ -1,5 +1,6 @@
+// getOpenGLState.cpp
+// Dumps the current OpenGL state as code text for debugging.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\glg3dcpp\\getOpenGLState.cpp"
 /**
   @file getOpenGLState.cpp

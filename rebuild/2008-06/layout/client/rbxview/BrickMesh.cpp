@@ -1,9 +1,12 @@
+// BrickMesh.cpp
+// Builds beveled brick meshes with surface textures and shadow boxes, and caches them.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
 
 // 0094065c (INFERRED name): a second bevel switch set together with useBevels.
 bool bevelsRequested = true;
 
+// Compares two vectors component by component.
 static int orderedCompare(const G3D::Vector3& a, const G3D::Vector3& b) // 004dc360
 {
 	if (a.x < b.x)
@@ -24,6 +27,7 @@ static int orderedCompare(const G3D::Vector3& a, const G3D::Vector3& b) // 004dc
 	return 0;
 }
 
+// Orders cache keys by size, surface types and colour.
 inline bool Lookup::operator<(const Lookup& other) const
 {
 	int c = orderedCompare(size, other.size);
@@ -40,6 +44,7 @@ inline bool Lookup::operator<(const Lookup& other) const
 	return false;
 }
 
+// Appends a quad to the index list as two triangles.
 static void appendQuad(std::vector<unsigned short>& indices, int a, int b, int c, int d) // 004de1d0
 {
 	indices.push_back(a);
@@ -73,6 +78,7 @@ namespace RBX
 		const float BrickMesh::normalPerturbation = 0.05f;
 		const float BrickMesh::bevel = 0.0f;
 
+		// Allocates four vertices and adds one bevel quad.
 		void BrickMesh::appendBevelQuad(RenderBase::Mesh::LevelRef& level, int a, int b, int c, int d, int* corners)
 		{
 			// The int corners bind to the unsigned append parameters through copies (the original copies all four).
@@ -212,6 +218,8 @@ namespace RBX
 			float palette=static_cast<float>(color.getClosestPaletteIndex());
 			int quads[16];
 			unsigned face[24];
+
+			// Builds the X face and maps its atlas rectangle, honouring flip flags.
 			buildBevelFace<NORM_X>(half,currentBevel,surfaces,palette,level,face);
 			{
 				Vector2 border(rectangles[atlasIndices[3]].z*6.0f,rectangles[atlasIndices[3]].w*6.0f); border*=margin; const float& by=border.y;
@@ -230,6 +238,8 @@ namespace RBX
 				texCoordArray[(face)[2]]=c;
 				texCoordArray[(face)[3]]=d;
 			}
+
+			// Builds the Y face and maps its atlas rectangle, honouring flip flags.
 			buildBevelFace<NORM_Y>(half,currentBevel,surfaces,palette,level,face+4);
 			{
 				Vector2 border(rectangles[atlasIndices[4]].z*6.0f,rectangles[atlasIndices[4]].w*6.0f); border*=margin; const float& bx=border.x; const float& by=border.y;
@@ -248,6 +258,8 @@ namespace RBX
 				texCoordArray[(face+4)[2]]=c;
 				texCoordArray[(face+4)[3]]=d;
 			}
+
+			// Builds the Z face and maps its atlas rectangle, honouring flip flags.
 			buildBevelFace<NORM_Z>(half,currentBevel,surfaces,palette,level,face+8);
 			{
 				Vector2 border(rectangles[atlasIndices[0]].z*6.0f,rectangles[atlasIndices[0]].w*6.0f); border*=margin; const float& by=border.y;
@@ -302,6 +314,8 @@ namespace RBX
 				texCoordArray[(face+16)[2]]=c;
 				texCoordArray[(face+16)[3]]=d;
 			}
+
+			// Builds the negative Z face and maps its atlas rectangle, honouring flip flags.
 			buildBevelFace<NORM_Z_NEG>(half,currentBevel,surfaces,palette,level,face+20);
 			{
 				Vector2 border(rectangles[atlasIndices[1]].z*6.0f,rectangles[atlasIndices[1]].w*6.0f); border*=margin; const float& by=border.y;
@@ -438,6 +452,7 @@ namespace RBX
 			}
 		}
 
+		// Builds the whole beveled brick: six faces, edge strips and corners.
 		void BrickMesh::buildBevel(const Vector3& size, RenderSurfaceTypes surfaces, BrickColor color)
 		{
 			LevelRef level = new RenderBase::Mesh::Level(RenderDevice::QUADS);
@@ -565,6 +580,7 @@ namespace RBX
 			}
 		}
 
+		// Builds an eight-corner box used to cast the brick's shadow.
 		void buildShadowBox(
 		    const G3D::Vector3& halfSize, std::vector<G3D::Vector3>& vertices, std::vector<unsigned short>& indices)
 		{
@@ -594,6 +610,7 @@ namespace RBX
 			cache = new Cache();
 		}
 
+		// Builds a brick mesh, textured from the atlas when given, plus its shadow geometry.
 		BrickMesh::BrickMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color, const int* atlasIndices,
 		    const G3D::Vector4* rectangles, const int* flags, float margin)
 		{
@@ -613,6 +630,7 @@ namespace RBX
 			}
 		}
 
+		// Creates a brick with special textures, adding a second detail level when bevels are on.
 		G3D::ReferenceCountedPointer<RenderBase::Mesh> createSpecialBrick(const G3D::Vector3& size,
 		    RenderSurfaceTypes surfaceTypes, BrickColor color, const int* atlasIndices,
 		    const float* rectangles, const int* flags, float margin)
@@ -636,6 +654,7 @@ namespace RBX
 			return result;
 		}
 
+		// Empties the brick mesh cache.
 		void BrickMesh::flushCache()
 		{
 			boost::call_once(&initCache, cacheFlag);
@@ -644,6 +663,7 @@ namespace RBX
 			c.meshes.clear();
 		}
 
+		// Drops cached meshes that only the cache still references.
 		void BrickMesh::releaseUnused()
 		{
 			boost::call_once(&initCache, cacheFlag);
@@ -658,6 +678,8 @@ namespace RBX
 				}
 			}
 		}
+
+		// Returns a cached brick mesh, keeping a few random variations per key.
 		G3D::ReferenceCountedPointer<RenderBase::Mesh> BrickMesh::create(
 		    const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes, BrickColor color)
 		{

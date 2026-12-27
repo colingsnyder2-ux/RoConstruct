@@ -1,3 +1,5 @@
+// CRobloxWnd.cpp
+// Game render window: renderer setup, drawing, input forwarding and quality throttling.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <atlsync.h>
 #include "CRenderSettings.h"
@@ -49,6 +51,7 @@ ON_WM_PAINT(){WM_SIZE, 0, 0, 0, AfxSig_vwii,
 	DWORD pad;
 };
 
+// Sends a synthetic Alt+PrintScreen with keyboard capture briefly released.
 void CRobloxWnd::windowCommand()
 {
 	ATL::CComCritSecLock<DxCriticalSection> lock(userInput->mutex);
@@ -99,6 +102,7 @@ namespace RBX
 	class ContentProvider;
 }
 
+// Builds the game GUI once the renderer and data model are both available.
 // 0045ead0
 void CRobloxWnd::finishAttach()
 {
@@ -127,6 +131,7 @@ void CRobloxWnd::OnSizeMessage(UINT type, int cx, int cy)
 	}
 }
 
+// Resizes the G3D render device, with special handling for the Radeon 7500.
 // 0045d650
 void CRobloxWnd::resizeG3D(UINT, int width, int height)
 {
@@ -231,6 +236,7 @@ namespace
 	};
 }
 
+// Draws one frame, guarding against reentry.
 void CRobloxWnd::draw(int arg)
 {
 	if (f89)
@@ -274,6 +280,7 @@ namespace RBX
 	}
 }
 
+// Paints the 3D view, creating the renderer first if needed.
 // 0045e910
 bool CRobloxWnd::tryPaint()
 {
@@ -315,6 +322,7 @@ bool CRobloxWnd::tryPaint()
 
 static bool parentInvalidated = false; // 0096df64 (INFERRED name)
 
+// Redraws, or invalidates the top window first after a partial paint request.
 bool CRobloxWnd::repaintIfResized()
 {
 	if (!parentInvalidated)
@@ -359,6 +367,7 @@ bool CRobloxWnd::repaintIfResized()
 	return true;
 }
 
+// Paints the window and marks the view valid if nothing was drawn.
 void CRobloxWnd::OnPaint()
 {
 	bool handled;
@@ -382,6 +391,7 @@ public:
 	~StopwatchScope() { watch->tock(); }
 };
 
+// Tells Ogre the window moved or resized and updates the camera.
 // 0045b010 (INFERRED name OnSize; arguments unused by the body)
 void CRobloxWnd::OnSize(UINT, int, int)
 {
@@ -399,6 +409,7 @@ void CRobloxWnd::OnSize(UINT, int, int)
 	}
 }
 
+// Registers the window class with its own device context and a minimum size.
 BOOL CRobloxWnd::PreCreateWindow(CREATESTRUCT& cs)
 {
 	LPCTSTR className =
@@ -410,6 +421,7 @@ BOOL CRobloxWnd::PreCreateWindow(CREATESTRUCT& cs)
 	return CWnd::PreCreateWindow(cs);
 }
 
+// Turns on keyboard capture when the view gains focus.
 // 0045b5d0 (INFERRED name OnSetFocus)
 void CRobloxWnd::OnSetFocus(CWnd* oldWnd)
 {
@@ -418,6 +430,7 @@ void CRobloxWnd::OnSetFocus(CWnd* oldWnd)
 		userInput->setKeyboardWanted(true);
 }
 
+// Handles timer codes for buffer swap with throttling, and mouse updates.
 void CRobloxWnd::handle(int code)
 {
 	switch (code)
@@ -438,6 +451,7 @@ void CRobloxWnd::handle(int code)
 	Default();
 }
 
+// Presents the back buffer if a frame is pending.
 void CRobloxWnd::swapBuffers()
 {
 	if (f8a)
@@ -449,6 +463,7 @@ void CRobloxWnd::swapBuffers()
 	}
 }
 
+// Releases the render device and adorn objects.
 // 0045bde0 (INFERRED name shutdownGraphics)
 void CRobloxWnd::shutdownGraphics()
 {
@@ -466,6 +481,7 @@ void CRobloxWnd::shutdownGraphics()
 	}
 }
 
+// Records the render thread and creates the renderer.
 int CRobloxWnd::OnCreate(LPCREATESTRUCT cs)
 {
 	if (CWnd::OnCreate(cs) == -1)
@@ -490,6 +506,7 @@ int CRobloxWnd::OnCreate(LPCREATESTRUCT cs)
 	return 0;
 }
 
+// Shuts down whichever renderer is in use.
 void CRobloxWnd::releaseRenderer()
 {
 	if (mode_5c == 2)
@@ -506,6 +523,7 @@ void CRobloxWnd::releaseRenderer()
 	}
 }
 
+// Forwards keyboard and mouse messages to the input handler.
 BOOL CRobloxWnd::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESULT* pResult)
 {
 	bool handled;
@@ -564,6 +582,7 @@ namespace RBX
 // INFERRED: writable float global at original VA 0x009326f8; pinned .data is 1.0f and createRenderer lowers it to 0.5f.
 extern "C" float g_009326f8 = 1.0f;
 
+// Creates the G3D or Ogre renderer and lowers a detail factor on low video memory.
 void CRobloxWnd::createRenderer(int width, int height)
 {
 	if (mode_5c == 2)
@@ -587,6 +606,7 @@ void CRobloxWnd::OnClose()
 	CWnd::OnClose();
 }
 
+// Releases the keyboard and presents when focus is lost.
 void CRobloxWnd::OnKillFocus(CWnd* newWnd)
 {
 	if (userInput.get())
@@ -595,6 +615,7 @@ void CRobloxWnd::OnKillFocus(CWnd* newWnd)
 	CWnd::OnKillFocus(newWnd);
 }
 
+// Suppresses background erase unless enabled.
 BOOL CRobloxWnd::OnEraseBkgnd(CDC* pDC)
 {
 	if (flag_a8)
@@ -613,6 +634,7 @@ CRobloxWnd::CRobloxWnd(int arg)
       f8a(0),
       f8b(1), // INFERRED: ctor 0045c730 stores byte,0,0,1 at +0x88..+0x8b
 
+      // Initializes renderer state and the latched graphics mode.
       pendingThrottle(666.0),
       source_98(new RBX::Profiling::CodeProfiler("Render")),
       flag_9c(false),
@@ -629,6 +651,7 @@ CRobloxWnd::CRobloxWnd(int arg)
 
 ATL::CCriticalSection throttleCriticalSection;
 
+// Sets the pending throttle value under a lock.
 void CRobloxWnd::AdjustThrottle(double value)
 {
 	throttleCriticalSection.Enter();
@@ -646,6 +669,7 @@ CRobloxWnd::~CRobloxWnd()
 	setDataModel(0);
 }
 
+// Posts a command to the main window after graphics initialisation fails.
 // Asks the main window to close down after a graphics failure.
 // INFERRED: name; the flag byte at +0xf8 belongs to the derived main window class.
 void closeAfterGraphicsFailure()
@@ -658,6 +682,7 @@ void closeAfterGraphicsFailure()
 // INFERRED: 0045ba90 is CRobloxWnd::createRenderDevice; defined in CreateRenderDevice.cpp, not declared in the header.
 extern "C" int __fastcall createG3DRenderDevice(void* self, int unusedEdx, int a1);
 
+// Creates the G3D window, render device and view for this window.
 // 0045d280 (INFERRED name)
 void CRobloxWnd::initG3DRenderer(int width, int height)
 {
@@ -719,6 +744,7 @@ namespace RBX
 	ContentProvider* guiContentProvider = NULL;
 }
 
+// Returns the path of a Windows special folder.
 std::string getFolderPath(int csidl)
 {
 	std::string result;
@@ -729,6 +755,7 @@ std::string getFolderPath(int csidl)
 	return result;
 }
 
+// Adds the render statistics entries to the stats tree.
 CRobloxWnd::RenderStatsItem::RenderStatsItem(RenderStats* renderStats) : renderStats(renderStats)
 {
 	createBoundChildItem("2D CPU Render", renderStats->render2D);
@@ -758,6 +785,7 @@ CRobloxWnd::RenderStatsItem::RenderStatsItem(RenderStats* renderStats) : renderS
 	minorChanges = changes->createChildItem("Minor");
 }
 
+// Updates the on-screen render stats about chunk aggregation.
 // 0045f570
 void CRobloxWnd::RenderStatsItem::update()
 {
@@ -801,6 +829,7 @@ namespace RBX
 	}
 }
 
+// Creates the RbxGfx renderer and view for this window.
 // 0045cbf0
 void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 {
@@ -930,6 +959,7 @@ LRESULT CRobloxWnd::OnMessage4bb(WPARAM, LPARAM)
 	return 0;
 }
 
+// Detaches the data model and releases the renderer as the window is destroyed.
 // 0045fd80
 void CRobloxWnd::OnDestroy()
 {
@@ -939,6 +969,7 @@ void CRobloxWnd::OnDestroy()
 	CWnd::OnDestroy();
 }
 
+// Renders one frame of the 3D scene and overlays under the data model lock.
 // 0045bc80
 void CRobloxWnd::render(bool render2d)
 {
@@ -971,6 +1002,7 @@ inline void RBX::ControllerService::setHardwareDevice(UserInputBase* device)
 	hardwareDevice = device;
 }
 
+// Detaches the old data model and hooks the renderer and input up to the new one.
 // 0045f7b0
 void CRobloxWnd::setDataModel(void* document)
 {
@@ -1030,6 +1062,7 @@ void CRobloxWnd::setDataModel(void* document)
 
 // INFERRED: name attachRbxGfxAdorn (CRobloxView.h); member form of AutoRecover_0045b3a0.cpp (was extern "C" fn_0045b3a0).
 
+// Creates the Ogre view and adornment renderer.
 void CRobloxWnd::attachRbxGfxAdorn()
 {
 	RBX::ViewBase* view = new RBX::ViewNew::ViewRbxGfx(dataModelPtr);
@@ -1042,6 +1075,7 @@ void CRobloxWnd::attachRbxGfxAdorn()
 
 // 0045d850
 
+// Creates the G3D view and adornment renderer.
 void CRobloxWnd::attachG3DAdorn()
 {
 	RBX::ViewBase* view = new RBX::ViewNew::ViewG3D(dataModelPtr);
@@ -1058,6 +1092,7 @@ namespace RBX
 
 std::string getFolderPath(int); // 0045af20 (INFERRED name; AutoRecover_0045af20.cpp)
 
+// Renders a frame with the Ogre path and saves a screenshot on Ctrl+G.
 void CRobloxWnd::doRender(int)
 {
 	if (CRenderSettings::singleton().getShadowMode() == CRenderSettings::ShadowModeOff)
@@ -1113,6 +1148,7 @@ void CRobloxWnd::doRender(int)
 	}
 }
 
+// Raises or lowers shading quality and mesh detail from the throttle value.
 void CRobloxWnd::applyPendingThrottle()
 {
 	throttleCriticalSection.Enter();

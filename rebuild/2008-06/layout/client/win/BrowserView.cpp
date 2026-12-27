@@ -1,3 +1,5 @@
+// BrowserView.cpp
+// Embedded web browser view with address toolbar and a script-visible external object.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define _ATL_APARTMENT_THREADED
 #include "CBrowserViewExternal.h"
@@ -56,6 +58,7 @@ CPlayBrowserView::CPlayBrowserView()
 	homeUrl = applicationBaseUrl() + "/Start.aspx";
 }
 
+// Links the view to its document and opens the home page.
 void CBrowserView::OnInitialUpdate()
 {
 	CSecureHtmlView::OnInitialUpdate();
@@ -66,6 +69,7 @@ void CBrowserView::OnInitialUpdate()
 		Navigate(homeUrl);
 }
 
+// Adds host flags that control the embedded browser's appearance and behaviour.
 HRESULT CBrowserView::OnGetHostInfo(DOCHOSTUIINFO* info)
 {
 	HRESULT hr = CSecureHtmlView::OnGetHostInfo(info);
@@ -74,6 +78,7 @@ HRESULT CBrowserView::OnGetHostInfo(DOCHOSTUIINFO* info)
 	return hr;
 }
 
+// Tracks whether back and forward navigation are available.
 void CBrowserView::OnCommandStateChange(long command, BOOL enable)
 {
 	CSecureHtmlView::OnCommandStateChange(command, enable);
@@ -96,6 +101,7 @@ void CBrowserView::OnDocumentComplete(LPCTSTR url)
 	CSecureHtmlView::OnDocumentComplete(url);
 }
 
+// Shows the page title on the document or frame.
 void CBrowserView::OnTitleChange(LPCTSTR text)
 {
 	CSecureHtmlView::OnTitleChange(text);
@@ -111,6 +117,7 @@ BOOL CBrowserView::OnEraseBkgnd(CDC*)
 	return TRUE;
 }
 
+// Lays out the toolbar at the top and the browser below it.
 void CBrowserView::OnSize(UINT, int cx, int cy)
 {
 	CSize size(0, 0);
@@ -124,6 +131,7 @@ void CBrowserView::OnSize(UINT, int cx, int cy)
 		m_wndBrowser.SetWindowPos(NULL, 0, size.cy, cx, cy - size.cy, SWP_NOZORDER | SWP_NOREDRAW | SWP_NOACTIVATE);
 }
 
+// Creates the address toolbar when the view is created.
 int CBrowserView::OnCreate(LPCREATESTRUCT cs)
 {
 	if (CSecureHtmlView::OnCreate(cs) == -1)
@@ -193,6 +201,7 @@ void CBrowserView::OnUpdateForward(CCmdUI* ui)
 	ui->Enable(canGoForward);
 }
 
+// Navigates to the typed address and keeps a short recent list.
 void CBrowserView::OnGo()
 {
 	CString url = addressCombo->GetEditText();
@@ -211,6 +220,7 @@ void CBrowserView::OnUpdateGo(CCmdUI* ui)
 	ui->Enable(addressCombo != NULL);
 }
 
+// Navigates when the address box is committed.
 void CBrowserView::OnAddressExecute(NMHDR* nm, LRESULT* result)
 {
 	if (((NMXTPCONTROL*)nm)->pControl->GetType() == xtpControlComboBox)
@@ -220,6 +230,7 @@ void CBrowserView::OnAddressExecute(NMHDR* nm, LRESULT* result)
 	}
 }
 
+// Creates the combo box control for the address toolbar button.
 int CBrowserView::OnCreateControl(LPCREATECONTROLSTRUCT create)
 {
 	if (create->bToolBar)
@@ -242,6 +253,7 @@ int CBrowserView::OnCreateControl(LPCREATECONTROLSTRUCT create)
 	return FALSE;
 }
 
+// Allocates the COM object exposed to page scripts.
 HRESULT __cdecl createBrowserViewExternal(ATL::CComObjectNoLock<CBrowserViewExternal>** result, int)
 {
 	HRESULT status = E_OUTOFMEMORY;
@@ -264,6 +276,7 @@ HRESULT __cdecl createBrowserViewExternal(ATL::CComObjectNoLock<CBrowserViewExte
 	return status;
 }
 
+// Returns the external object to pages, creating it on first use.
 HRESULT CBrowserView::OnGetExternal(LPDISPATCH* dispatch)
 {
 	if (!external)
@@ -278,6 +291,7 @@ HRESULT CBrowserView::OnGetExternal(LPDISPATCH* dispatch)
 	return external.CopyTo(dispatch);
 }
 
+// Shows the new address in the address box unless it is in the hidden history.
 void CBrowserView::OnNavigateComplete2(LPCTSTR url)
 {
 	CSecureHtmlView::OnNavigateComplete2(url);
@@ -292,6 +306,7 @@ void CBrowserView::OnNavigateComplete2(LPCTSTR url)
 	}
 }
 
+// Shows an offline page without a network and opens cancelled links in a new window.
 void CBrowserView::OnBeforeNavigate2(
     LPCTSTR url, DWORD flags, LPCTSTR targetFrameName, CByteArray& postedData, LPCTSTR headers, BOOL* cancel)
 {
@@ -329,6 +344,7 @@ void CBrowserView::OnBeforeNavigate2(
 	}
 }
 
+// Opens a tool window containing a browser view at a URL.
 CBrowserView* showBrowserPopup(RECT rect, CWnd* parent, CString url, IDispatch* external)
 {
 	CFrameWnd* frame = new CFrameWnd;
@@ -354,6 +370,7 @@ extern const CLSID browserExternalErrorContext = {
 
 OBJECT_ENTRY_AUTO(CLSID_BrowserViewExternal, CBrowserViewExternal)
 
+// Tells page script whether it is running in the studio browser.
 STDMETHODIMP CBrowserViewExternal::get_IsIDE(VARIANT_BOOL* result)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -361,6 +378,7 @@ STDMETHODIMP CBrowserViewExternal::get_IsIDE(VARIANT_BOOL* result)
 	return S_OK;
 }
 
+// Creates and returns the application automation object to page script.
 STDMETHODIMP CBrowserViewExternal::GetApp(IDispatch** result)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());

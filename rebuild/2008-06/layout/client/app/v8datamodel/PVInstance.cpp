@@ -1,3 +1,5 @@
+// PVInstance.cpp
+// PVInstance: shared base for placeable objects, their controllers and top-level parent.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #include "v8datamodel/Workspace.h"
@@ -64,6 +66,7 @@ namespace RBX
 		}
 	}
 
+	// Works out which controller applies, inheriting the parent's unless overridden.
 	G3D::ReferenceCountedPointer<Controller> PVInstance::computeTopPVController() const
 	{
 		if (!isTopLevelPVInstance())
@@ -82,6 +85,7 @@ namespace RBX
 		return service ? service->getController(getControllerType(), this) : G3D::ReferenceCountedPointer<Controller>();
 	}
 
+	// Toggles showing the controller flag and reports the property change.
 	// 00609a00
 	void PVInstance::setShowControllerFlag(bool _showControllerFlag)
 	{
@@ -137,6 +141,7 @@ namespace RBX
 		Instance::readProperty(propertyElement, binder);
 	}
 
+	// Marks this object and all its PV ancestors dirty after a descendant's controller changes.
 	// 00608b60
 	void PVInstance::onChildControllerChanged()
 	{
@@ -147,6 +152,7 @@ namespace RBX
 			pvParent->onChildControllerChanged();
 	}
 
+	// Marks this object and all its PV descendants dirty after an ancestor's controller changes.
 	// 00608d10
 	void PVInstance::onParentControllerChanged()
 	{
@@ -160,6 +166,7 @@ namespace RBX
 		}
 	}
 
+	// Marks cached controller and top-level flags stale.
 	void PVInstance::dirtyAll()
 	{
 		TopPVController.setDirty();
@@ -183,6 +190,7 @@ namespace RBX
 		Instance::onDescendentRemoving(instance);
 	}
 
+	// Returns true if any direct child is a controllable object.
 	// 00608da0
 	bool PVInstance::computeIsControllable() const
 	{
@@ -199,6 +207,7 @@ namespace RBX
 		return false;
 	}
 
+	// Refreshes controller state for a newly added PV child.
 	// 00608a60
 	void PVInstance::onChildAdded(Instance* instance)
 	{
@@ -210,6 +219,7 @@ namespace RBX
 		}
 	}
 
+	// Refreshes controller state on a child being removed.
 	void PVInstance::onChildRemoving(Instance* instance)
 	{
 		PVInstance* pvInstance = dynamic_cast<PVInstance*>(instance);
@@ -227,6 +237,7 @@ namespace RBX
 		adorn->axes(G3D::Color3::red(), G3D::Color3::green(), G3D::Color3::blue(), 10.0f);
 	}
 
+	// Passes an extents change up to the PV parent.
 	// 00608bf0
 	void PVInstance::onExtentsChanged() const
 	{
@@ -267,6 +278,7 @@ namespace
 		// INFERRED: float-wise copy (the original copies via the FPU, not integer moves).
 		Vector3(const Vector3& v) : x(v.x), y(v.y), z(v.z) {}
 
+		// Copies the three vector components.
 		Vector3& operator=(const Vector3& v)
 		{
 			x = v.x;
@@ -288,6 +300,7 @@ namespace
 
 namespace RBX
 {
+	// Walks up to the outermost placeable parent.
 	PVInstance* PVInstance::getTopLevelPVParent()
 	{
 		PVInstance* part = this;

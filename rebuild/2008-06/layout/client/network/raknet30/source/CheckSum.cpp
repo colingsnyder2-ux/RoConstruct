@@ -1,3 +1,5 @@
+// CheckSum.cpp
+// RakNet vendor library: 16-bit ones-complement checksum.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 /**
 * @file

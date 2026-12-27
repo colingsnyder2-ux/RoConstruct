@@ -1,3 +1,5 @@
+// NormalId.cpp
+// Conversions between face ids, normal vectors, rotation matrices and face-local coordinates.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppUnit5EC/NormalIdVector.h"
 
@@ -50,6 +52,7 @@ namespace RBX
 		return Vector3(-v.x, v.y, -v.z);
 	}
 
+	// Builds the unit vector pointing along a face normal.
 	// 005ec240
 	Vector3 normalIdToVector3Internal(NormalId normalId)
 	{
@@ -65,6 +68,7 @@ namespace RBX
 		return answer;
 	}
 
+	// Maps an axis unit vector back to its face normal id.
 	// 005ec290
 	NormalId Vector3ToNormalId(const Vector3& v)
 	{
@@ -87,6 +91,7 @@ namespace RBX
 		return Vector3ToNormalId(m.getColumn(2));
 	}
 
+	// Converts face-local UVW coordinates to object space for the given face.
 	// 005ec330
 	Vector3 uvwToObject(const Vector3& uvwPt, NormalId faceId)
 	{
@@ -108,6 +113,7 @@ namespace RBX
 		return Vector3::unitX();
 	}
 
+	// Converts object-space coordinates to face-local UVW for the given face.
 	// 005ec450
 	Vector3 objectToUvw(const Vector3& objectPt, NormalId faceId)
 	{
@@ -129,6 +135,7 @@ namespace RBX
 		return Vector3::unitX();
 	}
 
+	// Returns the cached unit vector for a face normal.
 	// 005ec570 (statics 0097ae3c.., guard 0097ae48)
 	const Vector3& normalIdToVector3(NormalId normalId)
 	{
@@ -172,6 +179,7 @@ namespace RBX
 		    vInObject.z, wInObject.z);
 	}
 
+	// Returns the cached rotation matrix for a face normal.
 	// 005ec800 (statics 0097af00.., guard 0097af24)
 	const Matrix3& normalIdToMatrix3(NormalId normalId)
 	{

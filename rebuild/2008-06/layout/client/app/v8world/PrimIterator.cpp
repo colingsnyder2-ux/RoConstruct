@@ -1,3 +1,5 @@
+// PrimIterator.cpp
+// Walks the parts of a clump or assembly tree and the edges leading outside it.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/Primitive2008.h"
 #include "v8kernel/Body2008.h"
@@ -7,6 +9,7 @@
 
 namespace RBX
 {
+	// Returns the next edge that connects to a different assembly.
 	Edge* EdgeIterator::getNextExternalUtil(Primitive* p, Edge* e)
 	{
 		while (e != NULL)
@@ -23,6 +26,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// True if the joint makes one primitive the tree parent of the other.
 	bool PrimIterator::isParent(Primitive* parentCandidate, Primitive* child, Joint* joint, SearchType searchType)
 	{
 		if (parentCandidate == NULL || child == NULL || !joint->getActive())
@@ -44,6 +48,7 @@ namespace RBX
 		return false;
 	}
 
+	// Finds the primitive's parent through its joints.
 	Primitive* PrimIterator::findParent(Primitive* p, SearchType searchType)
 	{
 		Joint* joint = p->getFirstJoint();
@@ -58,6 +63,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Finds the first child through the joints.
 	Primitive* PrimIterator::findFirstChild(Primitive* p, SearchType searchType)
 	{
 		Joint* joint = p->getFirstJoint();
@@ -72,6 +78,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Finds the next sibling of this node or of an ancestor.
 	Primitive* PrimIterator::findNextRelative(Primitive* parent, Primitive* p, SearchType searchType)
 	{
 		if (parent == NULL)
@@ -85,6 +92,7 @@ namespace RBX
 		return findNextRelative(grandparent, parent, searchType);
 	}
 
+	// Advances depth-first through the tree.
 	PrimIterator& PrimIterator::operator++()
 	{
 		SearchType type = searchType;
@@ -102,6 +110,7 @@ namespace RBX
 		return *this;
 	}
 
+	// Finds the child that follows the given one under the same parent.
 	RBX::Primitive* PrimIterator::findNextSibling(Primitive* parent, Primitive* child, SearchType searchType)
 	{
 		Joint* found = NULL;
@@ -121,6 +130,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Moves on to later primitives until one has an external edge.
 	void EdgeIterator::findEdgeOnNextPrimitive()
 	{
 		while (edge == NULL)
@@ -134,6 +144,7 @@ namespace RBX
 		}
 	}
 
+	// Advances to the next external edge.
 	EdgeIterator& EdgeIterator::operator++()
 	{
 		Primitive* current = primitive;
@@ -143,6 +154,7 @@ namespace RBX
 		return *this;
 	}
 
+	// Starts iteration at the first external edge of the assembly.
 	EdgeIterator EdgeIterator::begin(Primitive* p)
 	{
 		EdgeIterator answer(p, getNextExternalUtil(p, p->getFirstEdge()));

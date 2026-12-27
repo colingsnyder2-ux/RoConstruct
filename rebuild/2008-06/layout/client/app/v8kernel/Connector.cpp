@@ -1,9 +1,12 @@
+// Connector.cpp
+// Physics connectors: spring, rotation, contact and breakable joint forces.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8kernel/Connector2008.h"
 
 namespace RBX
 {
+	// Applies spring force between two points and breaks past the force limit.
 	void PointToPointBreakConnector::computeForce(const float dt, bool throttling)
 	{
 		if (!broken)
@@ -20,6 +23,7 @@ namespace RBX
 		return geoPair.isWithinPointPlaneTolerance();
 	}
 
+	// Computes the hinge axis, current angle and angular speed between the two bodies.
 	void RotateConnector::computeParams(G3D::Vector3& normal, float& rotation, float& rotVel)
 	{
 		G3D::Vector3 ray0base0_delta = ray0->getWorldPos() - base0->getWorldPos();
@@ -57,6 +61,7 @@ namespace RBX
 		lastRotation = result;
 	}
 
+	// Applies motor torque toward the goal angle.
 	void RotateConnector::computeForce(const float dt, bool throttling)
 	{
 		G3D::Vector3 normal;
@@ -76,6 +81,7 @@ namespace RBX
 	int ContactConnector::numActiveConnectors;   // 0097b878
 	int ContactConnector::numInactiveConnectors; // 0097b87c
 
+	// Returns the share of contact connectors in use and resets the counters.
 	float ContactConnector::percentConnectorsActive()
 	{
 		int sum = numActiveConnectors + numInactiveConnectors;
@@ -85,6 +91,7 @@ namespace RBX
 		return answer;
 	}
 
+	// Computes contact spring and friction forces when the two shapes overlap.
 	void ContactConnector::computeForce(const float dt, bool throttling)
 	{
 		PairParams params;
@@ -153,6 +160,7 @@ namespace RBX
 
 	// 00606250: Body::getCanThrottle (+0x30) of both bodies.
 
+	// Sets contact stiffness and friction values and clears history.
 	ContactConnector::ContactConnector(float _k, float _kNeg, float _kFriction) : geoPair()
 	{
 		k = _k;
@@ -164,6 +172,7 @@ namespace RBX
 		forceMagLast = 0;
 	}
 
+	// Applies spring force and breaks when pulled apart along the face normal too hard.
 	void NormalBreakConnector::computeForce(const float dt, bool throttling)
 	{
 		if (!broken)

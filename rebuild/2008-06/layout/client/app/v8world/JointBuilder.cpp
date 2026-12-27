@@ -1,3 +1,5 @@
+// JointBuilder.cpp
+// Decides which kind of joint two touching parts should form.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/Joints2008.h"
 #include "util/Math.h"
@@ -11,6 +13,7 @@ namespace RBX
 		static Joint* canJoin(Primitive* p0, Primitive* p1); // 0064d410
 	};
 
+	// Compares the parts' facing surfaces and returns a suitable new joint, or null.
 	Joint* JointBuilder::canJoin(Primitive* p0, Primitive* p1)
 	{
 		const Extents& fuzzyExtent1 = p0->getFastFuzzyExtents();

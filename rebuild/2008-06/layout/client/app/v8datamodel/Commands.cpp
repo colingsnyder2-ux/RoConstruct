@@ -1,3 +1,5 @@
+// Commands.cpp
+// Studio menu commands: camera, selection, editing, grouping, joints, run control and controllers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS
 #include "StandardVerbs.h"
@@ -42,6 +44,7 @@ namespace RBX
 		CameraVerb::doIt(state);
 	}
 
+	// Tilts the camera up one step.
 	void CameraTiltUpCommand::doIt(IDataState* state)
 	{
 		Camera* camera = workspace->getCamera();
@@ -55,6 +58,7 @@ namespace RBX
 		return camera->canTilt(-1);
 	}
 
+	// Tilts the camera down one step.
 	void CameraTiltDownCommand::doIt(IDataState* state)
 	{
 		Camera* camera = workspace->getCamera();
@@ -68,6 +72,7 @@ namespace RBX
 		return camera->canTilt(1);
 	}
 
+	// Zooms the camera in.
 	void CameraZoomInCommand::doIt(IDataState* state)
 	{
 		Camera* camera = workspace->getCamera();
@@ -81,6 +86,7 @@ namespace RBX
 		return camera->canZoom(1);
 	}
 
+	// Zooms the camera out.
 	void CameraZoomOutCommand::doIt(IDataState* state)
 	{
 		Camera* camera = workspace->getCamera();
@@ -100,6 +106,7 @@ namespace RBX
 		CameraVerb::doIt(state);
 	}
 
+	// Enabled when something is selected and the camera is in fixed mode.
 	bool CameraCenterCommand::isEnabled() const
 	{
 		bool hasSelection = ServiceClient<FilteredSelection<PVInstance> >(workspace)->size() >= 1;
@@ -131,6 +138,7 @@ namespace RBX
 
 // Native StatsCommand methods: 0057d9f0, 0057db00, 0057db90.
 
+	// Toggles both statistics overlays.
 	void StatsCommand::doIt(IDataState*)
 	{
 		GuiRoot* root = dataModel->getGuiRoot();
@@ -148,6 +156,7 @@ namespace RBX
 		return dynamic_cast<TopMenuBar*>(root->findFirstChildByName("StatsHud1")) != 0;
 	}
 
+	// Checked while the statistics overlay is visible.
 	bool StatsCommand::isChecked() const
 	{
 		GuiRoot* root = dataModel->getGuiRoot();
@@ -216,6 +225,7 @@ namespace RBX
 		return item->isControllable();
 	}
 
+	// Enabled when the selection holds something controllable.
 	bool ControllerCommand::isEnabled() const
 	{
 		if (!(selection->size() > 0))
@@ -252,6 +262,7 @@ namespace RBX
 		};
 	}
 
+	// Throws when a network client that is not the server tries an edit command.
 	static __declspec(noinline) void checkRunPermissions(Instance* instance)
 	{
 		if (Network::Client::clientIsPresent(instance, true) && !Network::Server::serverIsPresent(instance, true))
@@ -261,6 +272,7 @@ namespace RBX
 		}
 	}
 
+	// Copies the selection by serializing it and inserting the copy.
 	void DuplicateSelectionVerb::doIt(IDataState* state)
 	{
 		checkRunPermissions(dataModel);
@@ -289,6 +301,7 @@ namespace RBX
 	{
 	}
 
+	// Enabled when exactly two selected items can be joined by a motor.
 	bool JoinCommand::isEnabled() const
 	{
 		Selection* selection = ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
@@ -302,6 +315,7 @@ namespace RBX
 		return false;
 	}
 
+	// Joins the two selected items with a motor feature.
 	void JoinCommand::doIt(IDataState*)
 	{
 		checkRunPermissions(dataModel);
@@ -320,6 +334,7 @@ namespace RBX
 		dataModel->getWorkspace()->selectAll();
 	}
 
+	// Unlocks everything in the workspace.
 	void AllCanSelectCommand::doIt(IDataState* state)
 	{
 		checkRunPermissions(dataModel);
@@ -351,6 +366,7 @@ namespace RBX
 		return dataModel->getWorkspace()->getCamera()->isFirstPersonCamera();
 	}
 
+	// Starts the simulation.
 	void RunCommand::doIt(IDataState*)
 	{
 		checkRunPermissions(dataModel);
@@ -358,6 +374,7 @@ namespace RBX
 		service->setRunState(RS_RUNNING);
 	}
 
+	// Pauses the simulation.
 	void StopCommand::doIt(IDataState*)
 	{
 		checkRunPermissions(dataModel);
@@ -365,6 +382,7 @@ namespace RBX
 		service->setRunState(RS_PAUSED);
 	}
 
+	// Resets the simulation to its normal state.
 	void ResetCommand::doIt(IDataState*)
 	{
 		checkRunPermissions(dataModel);
@@ -411,6 +429,7 @@ namespace RBX
 
 	MoveDownSelectionVerb::MoveDownSelectionVerb(DataModel* model) : EditSelectionVerb("SelectionDown", model) {}
 
+	// Attaches the camera to the selected object.
 	void AttachCameraCommand::doIt(IDataState* state)
 	{
 		PVInstance* subject =
@@ -422,6 +441,7 @@ namespace RBX
 		state->setDirty(true);
 	}
 
+	// Makes the camera watch the selected object.
 	void WatchCameraCommand::doIt(IDataState* state)
 	{
 		PVInstance* subject =
@@ -433,6 +453,7 @@ namespace RBX
 		state->setDirty(true);
 	}
 
+	// Makes the camera track the selected object.
 	void TrackCameraCommand::doIt(IDataState* state)
 	{
 		PVInstance* subject = dynamic_cast<PVInstance*>(
@@ -446,6 +467,7 @@ namespace RBX
 		state->setDirty(true);
 	}
 
+	// Makes the camera follow the selected object.
 	void FollowCameraCommand::doIt(IDataState* state)
 	{
 		PVInstance* subject =
@@ -457,6 +479,7 @@ namespace RBX
 		state->setDirty(true);
 	}
 
+	// Enabled when anything is selected.
 	bool WeldSelectionVerb::isEnabled() const
 	{
 		if (!(selection->size() > 0))
@@ -465,6 +488,7 @@ namespace RBX
 		return selected->size() > 0;
 	}
 
+	// Enabled when anything is selected.
 	bool SnapSelectionVerb::isEnabled() const
 	{
 		if (!(selection->size() > 0))
@@ -479,6 +503,7 @@ namespace RBX
 		return selected->size() > 0;
 	}
 
+	// Enabled when two or more items are selected.
 	bool GroupSelectionVerb::isEnabled() const
 	{
 		if (!(selection->size() > 0))
@@ -496,6 +521,7 @@ namespace RBX
 		return model->numChildren() > 0;
 	}
 
+	// Enabled when the selection includes a model with children.
 	bool UngroupSelectionVerb::isEnabled() const
 	{
 		if (!(selection->size() > 0))
@@ -505,6 +531,7 @@ namespace RBX
 		return selected->findFirst(hasChildren) != 0;
 	}
 
+	// Enabled when exactly one object is selected.
 	bool AttachCameraCommand::isEnabled() const
 	{
 		if (!(selection->size() > 0))
@@ -519,6 +546,7 @@ namespace RBX
 		return false;
 	}
 
+	// Enabled when exactly one item is selected.
 	bool TrackCameraCommand::isEnabled() const
 	{
 		if (!(selection->size() > 0))
@@ -527,6 +555,7 @@ namespace RBX
 		return selected->size() == 1;
 	}
 
+	// Enabled when exactly one object is selected.
 	bool FollowCameraCommand::isEnabled() const
 	{
 		if (!(selection->size() > 0))
@@ -537,6 +566,7 @@ namespace RBX
 		return result;
 	}
 
+	// Enabled when exactly one object is selected.
 	bool WatchCameraCommand::isEnabled() const
 	{
 		if (!(selection->size() > 0))
@@ -571,6 +601,7 @@ namespace RBX
 		return camera->getCameraType() == Camera::WATCH_CAMERA;
 	}
 
+	// Removes the selected instances from the tree and records an undo point.
 	void DeleteBase::doIt(IDataState* state)
 	{
 		checkRunPermissions(dataModel);
@@ -599,6 +630,7 @@ namespace RBX
 		PartInstance::setLocked(instance.get(), true);
 	}
 
+	// Locks the selected objects and clears the selection.
 	void CanNotSelectCommand::doIt(IDataState* state)
 	{
 		checkRunPermissions(dataModel);
@@ -633,6 +665,7 @@ bool RBX::EditSelectionVerb::isEnabled() const
 
 namespace RBX
 {
+	// Reports whether an instance has the named boolean property set to true.
 	bool __cdecl testBooleanProperty(const Name* name, boost::shared_ptr<Instance> item)
 	{
 		Reflection::PropertyIterator iter = item->findProperty(*name);
@@ -653,6 +686,7 @@ namespace RBX
 		void operator()(boost::shared_ptr<Instance>) const;
 	};
 
+	// Sets the named boolean property on an instance if it differs.
 	void SetBooleanProperty::operator()(boost::shared_ptr<Instance> item) const
 	{
 		Reflection::PropertyIterator iter = item->findProperty(*name);
@@ -662,6 +696,7 @@ namespace RBX
 				(*iter).setValue<bool>(value);
 	}
 
+	// Toggles a boolean property across the whole selection.
 	void BoolPropertyVerb::doIt(IDataState* state)
 	{
 		checkRunPermissions(dataModel);
@@ -678,6 +713,7 @@ namespace RBX
 		           boost::bind(testBooleanProperty, &propertyName, _1)) != selection->selection->end();
 	}
 
+	// Points the camera at the centre of the selection.
 	void CameraCenterCommand::doIt(IDataState* state)
 	{
 		ServiceClient<FilteredSelection<PVInstance> > selection(workspace);
@@ -729,6 +765,7 @@ namespace RBX
 		return true;
 	}
 
+	// Frames the camera to fit the selection, or the whole world.
 	void CameraZoomExtentsCommand::doIt(IDataState* state)
 	{
 		ServiceClient<FilteredSelection<PVInstance> > selection(workspace);
@@ -753,6 +790,7 @@ namespace RBX
 		state->setDirty(true);
 	}
 
+	// Returns the first selected item matching a test.
 	template<class T>
 	T* FilteredSelection<T>::findFirst(bool (*predicate)(T*))
 	{
@@ -778,6 +816,7 @@ namespace RBX
 		void operator()(const boost::shared_ptr<Instance>&) const;
 	};
 
+	// Moves a model's children out to its parent and removes the empty model.
 	void UngroupOperation::operator()(const boost::shared_ptr<Instance>& item) const
 	{
 		if (item->numChildren() > 0)
@@ -793,6 +832,7 @@ namespace RBX
 		}
 	}
 
+	// Turns glue surfaces into welds on a part and its descendants.
 	void weldInstance(boost::shared_ptr<Instance> value)
 	{
 		PartInstance* part = dynamic_cast<PartInstance*>(value.get());
@@ -807,6 +847,7 @@ namespace RBX
 			std::for_each(value->children->begin(), value->children->end(), boost::bind(weldInstance, _1));
 	}
 
+	// Turns weld surfaces back into studs on a part and its descendants.
 	void snapInstance(boost::shared_ptr<Instance> value)
 	{
 		PartInstance* part = dynamic_cast<PartInstance*>(value.get());
@@ -825,6 +866,7 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
+	// Groups the selection into a model and selects it.
 	void GroupSelectionVerb::doIt(IDataState* state)
 	{
 		checkRunPermissions(dataModel);
@@ -842,6 +884,7 @@ namespace RBX
 	void weldInstance(boost::shared_ptr<Instance>);
 	void snapInstance(boost::shared_ptr<Instance>);
 
+	// Welds the glued faces of the selection.
 	void WeldSelectionVerb::doIt(IDataState* state)
 	{
 		checkRunPermissions(dataModel);
@@ -858,6 +901,7 @@ namespace RBX
 	void weldInstance(boost::shared_ptr<Instance>);
 	void snapInstance(boost::shared_ptr<Instance>);
 
+	// Removes welds from the selection, restoring studs.
 	void SnapSelectionVerb::doIt(IDataState* state)
 	{
 		checkRunPermissions(dataModel);
@@ -872,6 +916,7 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
+	// Raises the selection by one step.
 	void MoveUpSelectionVerb::doIt(IDataState* state)
 	{
 		checkRunPermissions(dataModel);
@@ -895,6 +940,7 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
+	// Lowers the selection by one step, stopping on obstacles.
 	void MoveDownSelectionVerb::doIt(IDataState* state)
 	{
 		checkRunPermissions(dataModel);
@@ -916,6 +962,7 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
+	// Rotates the items together about an axis.
 	void RotateAxisCommand::rotateAboutAxis(const G3D::Matrix3& axis, const std::vector<PVInstance*>& items)
 	{
 		if (!items.empty())
@@ -930,6 +977,7 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
+	// Rotates the selection about this command's axis with a click sound.
 	void RotateAxisCommand::doIt(IDataState* state)
 	{
 		checkRunPermissions(dataModel);
@@ -947,6 +995,7 @@ namespace RBX
 
 	// INFERRED: implementation shape consistent with ungroup semantics (move children up, clear model, mark changed); see experiments/overlays/studio-verbs-ungroup evidence copy.
 
+	// Ungroups the selected models and selects what was inside.
 	void UngroupSelectionVerb::doIt(IDataState* state)
 	{
 		checkRunPermissions(dataModel);
@@ -996,6 +1045,7 @@ namespace RBX
 		void operator()(PVInstance* item) const { fn(value, item); }
 	};
 
+	// Returns the first selected item whose controller differs from the given one.
 	template<class T>
 	T* FilteredSelection<T>::findDifferent(Controller::ControllerType value)
 	{
@@ -1004,6 +1054,7 @@ namespace RBX
 		return found != filteredSelection.end() ? *found : NULL;
 	}
 
+	// Assigns a controller type to the selection, or clears it if all already have it.
 	void ControllerCommand::applyController(int type)
 	{
 		FilteredSelection<PVInstance>* selected =
@@ -1017,6 +1068,7 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
+	// Toggles the primary controller on the selection.
 	void PrimaryControllerCommand::doIt(IDataState* state)
 	{
 		applyController(1);
@@ -1026,6 +1078,7 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
+	// Toggles the secondary controller on the selection.
 	void SecondaryControllerCommand::doIt(IDataState* state)
 	{
 		applyController(2);

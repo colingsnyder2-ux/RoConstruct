@@ -1,3 +1,5 @@
+// Humanoid.cpp
+// Humanoid character: health, movement, limbs, joints, state stepping, nameplates and camera fading.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "humanoid/Humanoid2008.h"
 #include "AppDraw/DrawAdorn.h"
@@ -55,6 +57,7 @@ namespace RBX
 		return dynamic_cast<const ModelInstance*>(instance) != NULL;
 	}
 
+	// Returns the model that is the humanoid's parent, or null.
 	ModelInstance* Humanoid::getCharacterFromHumanoid(Humanoid* humanoid)
 	{
 		if (humanoid)
@@ -71,6 +74,7 @@ namespace RBX
 		return dynamic_cast<PartInstance*>(getParent()->findFirstChildByName("Torso"));
 	}
 
+	// Returns the humanoid inside a model, or null if the object is not a character.
 	Humanoid* Humanoid::modelIsCharacter(const Instance* testModel)
 	{
 		if (testModel)
@@ -87,6 +91,7 @@ namespace RBX
 		return modelIsCharacter(Network::Players::findLocalCharacter(context));
 	}
 
+	// Adds or removes the humanoid from the world kernel when it enters or leaves the workspace.
 	void Humanoid::onAncestorChanged(const AncestorChanged& event)
 	{
 		Instance::onAncestorChanged(event);
@@ -105,6 +110,7 @@ namespace RBX
 		}
 	}
 
+	// Points a custom camera at the local player's humanoid when it enters the workspace.
 	void Humanoid::onLocalHumanoidEnteringWorkspace()
 	{
 		Workspace* workspace = ServiceProvider::find<Workspace>(this);
@@ -116,6 +122,7 @@ namespace RBX
 		}
 	}
 
+	// Draws the name and health overlay above every character except the local one.
 	void Humanoid::render2d(Adorn* adorn)
 	{
 		if (this != modelIsCharacter(Network::Players::findLocalCharacter(this)))
@@ -131,6 +138,7 @@ namespace RBX
 		return G3D::CoordinateFrame(G3D::Vector3(0.0f, 0.5f, 0.0f));
 	}
 
+	// Returns the fixed offset and orientation of a held tool relative to the right arm.
 	G3D::CoordinateFrame Humanoid::getRightArmGrip() const
 	{
 		G3D::CoordinateFrame cframe;
@@ -171,6 +179,7 @@ namespace RBX
 		return currentState.get() ? currentState->getIntendedRotationAboutYAxis() : 0.0f;
 	}
 
+	// Resets state and moves the step listener from the old run service to the new one.
 	void Humanoid::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		if (oldProvider)
@@ -189,6 +198,7 @@ namespace RBX
 		}
 	}
 
+	// Clamps and stores health, firing Died the first time it reaches zero.
 	void Humanoid::setHealth(float value)
 	{
 		float clamped = G3D::clamp(value, 0.0f, maxHealth);
@@ -204,6 +214,7 @@ namespace RBX
 		}
 	}
 
+	// Sets maximum health and notifies if it changed.
 	void Humanoid::setMaxHealth(float value)
 	{
 		if (maxHealth != value)
@@ -213,6 +224,7 @@ namespace RBX
 		}
 	}
 
+	// Stores the walk direction flattened to the ground plane and normalised.
 	void Humanoid::setWalkDirection(const G3D::Vector3& value)
 	{
 		if (walkDirection != value)
@@ -231,6 +243,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the walk target point and switches to point or click-to-move walking.
 	void Humanoid::setWalkToPoint(const G3D::Vector3& value)
 	{
 		if (walkToPoint != value)
@@ -243,6 +256,7 @@ namespace RBX
 		walkTimer = (walkMode == CLICK_TO_MOVE) ? 240 : 0;
 	}
 
+	// Sets whether the character strafes, notifying on change.
 	void Humanoid::setStrafe(bool value)
 	{
 		if (strafe != value)
@@ -252,6 +266,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the jump request flag, notifying on change.
 	void Humanoid::setJump(bool value)
 	{
 		if (jump != value)
@@ -261,6 +276,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the sit flag, notifying on change.
 	void Humanoid::setSit(bool value)
 	{
 		if (sit != value)
@@ -277,6 +293,8 @@ namespace RBX
 		PartInstance* part = getTorso();
 		return part ? part->getPrimitive() : 0;
 	}
+
+	// Returns the direction the character wants to move from its walk direction or walk target.
 	G3D::Vector3 Humanoid::getIntendedMovementVector(bool setWalkMode)
 	{
 		G3D::Vector3 result = G3D::Vector3::zero();
@@ -365,6 +383,7 @@ namespace RBX
 	Reflection::SignalDesc<Humanoid, void(bool)> Humanoid::event_FallingDown("FallingDown", "active");
 	Reflection::SignalDesc<Humanoid, void(bool)> Humanoid::event_Seated("Seated", "active");
 
+	// Projects the head position to screen and draws the name and health bar when near and visible.
 	void Humanoid::renderMultiplayer(Adorn* adorn, const G3D::GCamera& camera)
 	{
 		PartInstance* head = getHead();
@@ -439,6 +458,7 @@ namespace
 
 namespace RBX
 {
+	// Collects the physics primitives of every part in the character model.
 	void Humanoid::getPrimitives(std::vector<Primitive*>& primitives)
 	{
 		if (this)
@@ -459,6 +479,7 @@ namespace RBX
 	    &Humanoid::getWalkToPart, &Humanoid::setWalkToPart,
 	    Reflection::PropertyDescriptor::STREAMING); // 0097a328
 
+	// Returns the Head part, finding and caching it on first use.
 	PartInstance* Humanoid::getHead() const
 	{
 		if (!head && getParent())
@@ -467,6 +488,7 @@ namespace RBX
 		return head.get();
 	}
 
+	// Returns the Torso part, finding and caching it on first use.
 	PartInstance* Humanoid::getTorso() const
 	{
 		if (!torso && getParent())
@@ -475,6 +497,7 @@ namespace RBX
 		return torso.get();
 	}
 
+	// Returns the Left Leg part, finding and caching it on first use.
 	PartInstance* Humanoid::getLeftLeg() const
 	{
 		if (!leftLeg && getParent())
@@ -483,6 +506,7 @@ namespace RBX
 		return leftLeg.get();
 	}
 
+	// Returns the Right Leg part, finding and caching it on first use.
 	PartInstance* Humanoid::getRightLeg() const
 	{
 		if (!rightLeg && getParent())
@@ -491,6 +515,7 @@ namespace RBX
 		return rightLeg.get();
 	}
 
+	// Returns the Left Arm part, finding and caching it on first use.
 	PartInstance* Humanoid::getLeftArm() const
 	{
 		if (!leftArm && getParent())
@@ -499,6 +524,7 @@ namespace RBX
 		return leftArm.get();
 	}
 
+	// Returns the Right Arm part, finding and caching it on first use.
 	PartInstance* Humanoid::getRightArm() const
 	{
 		if (!rightArm && getParent())
@@ -513,6 +539,7 @@ namespace RBX
 			setHealth(health - amount);
 	}
 
+	// Sets the part to walk toward and switches to part-following walk mode.
 	void Humanoid::setWalkToPart(PartInstance* value)
 	{
 		if (walkToPart.get() != value)
@@ -525,6 +552,7 @@ namespace RBX
 		walkTimer = (walkMode == CLICK_TO_MOVE) ? 240 : 0;
 	}
 
+	// Sets the left leg part and notifies on change.
 	void Humanoid::setLeftLeg(PartInstance* value)
 	{
 		if (leftLeg.get() != value)
@@ -534,6 +562,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the right leg part and notifies on change.
 	void Humanoid::setRightLeg(PartInstance* value)
 	{
 		if (rightLeg.get() != value)
@@ -543,6 +572,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the torso part and notifies on change.
 	void Humanoid::setTorso(PartInstance* value)
 	{
 		if (torso.get() != value)
@@ -557,6 +587,7 @@ namespace RBX
 		return world ? &world->getContactManager() : NULL;
 	}
 
+	// Script entry for MoveTo that requires the given instance to be a Part.
 	void Humanoid::moveTo2(G3D::Vector3 worldPosition, boost::shared_ptr<Instance> part)
 	{
 		PartInstance* p = dynamic_cast<PartInstance*>(part.get());
@@ -571,6 +602,7 @@ namespace RBX
 		return getHead() ? getHead()->getCoordinateFrame() : G3D::CoordinateFrame();
 	}
 
+	// Walks to a world position, stored relative to a part so it follows that part.
 	void Humanoid::moveTo(const G3D::Vector3& worldPosition, PartInstance* part)
 	{
 		if (part)
@@ -584,6 +616,7 @@ namespace RBX
 		}
 	}
 
+	// Updates the aim point, ignoring changes too small for its distance from the torso.
 	void Humanoid::setTargetPoint(const G3D::Vector3& value)
 	{
 		float tolerance = 1.0f;
@@ -600,6 +633,7 @@ namespace RBX
 		}
 	}
 
+	// Gives the walk target in world space if the target part is still in the workspace.
 	bool Humanoid::hasWalkToPoint(G3D::Vector3& worldPosition) const
 	{
 		if (walkToPart && Workspace::findWorkspace(this) && Workspace::contextInWorkspace(walkToPart.get()))
@@ -624,6 +658,7 @@ namespace RBX
 		return torso ? rbx_static_cast<JointInstance*>(torso->findFirstChildByName("Right Shoulder")) : NULL;
 	}
 
+	// Creates a motor joint for animated limbs, otherwise a snap joint.
 	boost::shared_ptr<JointInstance> newJoint(bool animated)
 	{
 		if (animated)
@@ -756,6 +791,7 @@ namespace RBX
 
 	namespace HUMAN
 	{
+		// Updates running physics and fires Running with the speed when it settles.
 		void Running::onStep(float dt, Controller* controller)
 		{
 			RunningBase::onStep(dt, controller);
@@ -765,6 +801,7 @@ namespace RBX
 				Humanoid::event_Running.fire(getHumanoid(), desiredVelocity.length());
 		}
 
+		// Updates climbing physics and fires Climbing with the speed when it settles.
 		void Climbing::onStep(float dt, Controller* controller)
 		{
 			RunningBase::onStep(dt, controller);
@@ -776,6 +813,7 @@ namespace RBX
 	// 0045c600 (INFERRED name)
 	void setCharacterRenderImportance(Instance* instance);
 
+	// Draws the click-to-move destination marker for the local player's humanoid.
 	void Humanoid::render3dAdorn(Adorn* adorn)
 	{
 		if (walkMode == CLICK_TO_MOVE)
@@ -803,6 +841,7 @@ namespace RBX
 			currentState->render3dAdorn(adorn);
 	}
 
+	// Returns the root body of the torso for index zero, otherwise null.
 	Body* Humanoid::getBody(int i)
 	{
 		if (i == 0)
@@ -858,6 +897,7 @@ namespace RBX
 		return body ? (*reinterpret_cast<Body* const*>(reinterpret_cast<const char*>(body) + 0x10)) : NULL;
 	}
 
+	// Returns the compass heading the torso faces, or zero without a torso.
 	float Humanoid::getTorsoHeading() const
 	{
 		if (Primitive* primitive = getTorsoPrimitive())
@@ -870,6 +910,7 @@ namespace RBX
 		}
 	}
 
+	// Kills the humanoid if the head is no longer jointed to the torso.
 	void Humanoid::checkForJointDeath()
 	{
 		if (Primitive* headPrimitive = getHeadPrimitive())
@@ -894,6 +935,7 @@ namespace RBX
 		}
 	}
 
+	// Per step: advances the state machine, checks joint death and runs down the walk timer.
 	void Humanoid::onEvent(const RunService* source, Stepped event)
 	{
 		if (world)
@@ -920,6 +962,7 @@ namespace RBX
 			primitives.push_back(part->getPrimitive());
 	}
 
+	// Fades the character's parts, except tools, as the camera gets close.
 	void Humanoid::tellCameraNear(float distance)
 	{
 		std::vector<Primitive*> primitives;
@@ -949,6 +992,7 @@ namespace RBX
 		}
 	}
 
+	// Adds the character's parts and selected parts to a hit-test ignore list.
 	void Humanoid::getIgnorePrims(std::vector<const Primitive*>& ignore)
 	{
 		Humanoid* humanoid = this;
@@ -968,6 +1012,7 @@ namespace RBX
 		}
 	}
 
+	// Turns the character toward the camera heading by setting its rotational walk velocity.
 	void Humanoid::cameraSetWalkOrientation(float rad, bool noAdjust)
 	{
 		if (noAdjust)

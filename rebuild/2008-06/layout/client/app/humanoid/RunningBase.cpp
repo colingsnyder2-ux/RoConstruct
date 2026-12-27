@@ -1,3 +1,5 @@
+// RunningBase.cpp
+// Humanoid running: forces that keep the body upright, at hip height and moving.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "humanoid/HumanoidStates1.h"
@@ -41,6 +43,7 @@ namespace RBX
 			return desiredYRotation;
 		}
 
+		// Applies turn torque, height support and walk force, scaled down on low-friction floors.
 		void RunningBase::onComputeForce(float dt)
 		{
 			Balancing::onComputeForce(dt);
@@ -119,6 +122,7 @@ namespace RBX
 			}
 		}
 
+	// Reads floor motion and walk input, setting target velocity and heading for the next force pass.
 	void RunningBase::onStep(float dt, Controller* controller)
 	{
 		desiredAltitude = getDesiredAltitude();

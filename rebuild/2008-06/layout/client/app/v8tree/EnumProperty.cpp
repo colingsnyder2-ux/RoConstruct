@@ -1,3 +1,5 @@
+// EnumProperty.cpp
+// Converts property and script values between types, and reads them from text and XML.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/MeshId.h"
 #include "util/TextureId.h"
@@ -15,6 +17,7 @@ namespace RBX
 {
 	namespace Reflection
 	{
+		// Converts a stored value to a string.
 		template<>
 		std::string& Value::convert<std::string>()
 		{
@@ -56,6 +59,7 @@ namespace RBX
 			return StringConverter<bool>::convertToString(getValue(instance));
 		}
 
+		// Parses text into a boolean property.
 		template<>
 		bool TypedPropertyDescriptor<bool>::setStringValue(DescribedBase* instance, const std::string& text) const
 		{
@@ -80,6 +84,7 @@ namespace RBX
 			return StringConverter<int>::convertToString(getValue(instance));
 		}
 
+		// Parses text into an integer property.
 		template<>
 		bool TypedPropertyDescriptor<int>::setStringValue(DescribedBase* instance, const std::string& text) const
 		{
@@ -92,6 +97,7 @@ namespace RBX
 			return false;
 		}
 
+		// Parses text into a vector property.
 		template<>
 		bool TypedPropertyDescriptor<G3D::Vector3>::setStringValue(
 		    DescribedBase* instance, const std::string& text) const
@@ -111,6 +117,7 @@ namespace RBX
 			return StringConverter<G3D::Vector2int16>::convertToString(getValue(instance));
 		}
 
+		// Loads a float property from XML.
 		template<>
 		void TypedPropertyDescriptor<float>::readValue(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
@@ -141,6 +148,7 @@ namespace RBX
 			element->setValue(getValue(instance));
 		}
 
+		// Loads a brick colour property from XML as its number.
 		template<>
 		void TypedPropertyDescriptor<BrickColor>::readValue(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
@@ -166,6 +174,7 @@ namespace RBX
 			return getValue(b) == value;
 		}
 
+		// Loads a string property from XML.
 		template<>
 		void TypedPropertyDescriptor<std::string>::readValue(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
@@ -194,6 +203,7 @@ namespace RBX
 			return true;
 		}
 
+		// Loads a vector property from its X, Y and Z child elements.
 		template<>
 		void TypedPropertyDescriptor<G3D::Vector3>::readValue(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
@@ -229,6 +239,7 @@ namespace RBX
 			return StringConverter<G3D::Color3>::convertToString(getValue(instance));
 		}
 
+		// Parses text into a colour property.
 		template<>
 		bool TypedPropertyDescriptor<G3D::Color3>::setStringValue(
 		    DescribedBase* instance, const std::string& text) const
@@ -248,6 +259,7 @@ namespace RBX
 			return StringConverter<ContentId>::convertToString(getValue(instance));
 		}
 
+		// Parses text into a content ID property.
 		template<>
 		bool TypedPropertyDescriptor<ContentId>::setStringValue(DescribedBase* instance, const std::string& text) const
 		{
@@ -260,6 +272,7 @@ namespace RBX
 			return false;
 		}
 
+		// Parses text into a texture ID property.
 		template<>
 		bool TypedPropertyDescriptor<TextureId>::setStringValue(DescribedBase* instance, const std::string& text) const
 		{
@@ -278,6 +291,7 @@ namespace RBX
 			return StringConverter<MeshId>::convertToString(getValue(instance));
 		}
 
+		// Parses text into a mesh ID property.
 		template<>
 		bool TypedPropertyDescriptor<MeshId>::setStringValue(DescribedBase* instance, const std::string& text) const
 		{
@@ -296,6 +310,7 @@ namespace RBX
 			return StringConverter<Soundscape::SoundId>::convertToString(getValue(instance));
 		}
 
+		// Parses text into a sound ID property.
 		template<>
 		bool TypedPropertyDescriptor<Soundscape::SoundId>::setStringValue(
 		    DescribedBase* instance, const std::string& text) const
@@ -316,6 +331,7 @@ namespace RBX
 			element->setValue((unsigned)(0xff000000 + (color.r << 16) + (color.g << 8) + color.b));
 		}
 
+		// Loads a colour from a packed integer or from R, G and B child elements.
 		template<>
 		void TypedPropertyDescriptor<G3D::Color3>::readValue(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
@@ -346,6 +362,7 @@ namespace RBX
 			}
 		}
 
+		// Loads a content ID property from XML.
 		template<>
 		void TypedPropertyDescriptor<ContentId>::readValue(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
@@ -358,6 +375,7 @@ namespace RBX
 			}
 		}
 
+		// Loads a texture ID property from XML.
 		template<>
 		void TypedPropertyDescriptor<TextureId>::readValue(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
@@ -373,6 +391,7 @@ namespace RBX
 			}
 		}
 
+		// Loads a mesh ID property from XML.
 		template<>
 		void TypedPropertyDescriptor<MeshId>::readValue(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
@@ -388,6 +407,7 @@ namespace RBX
 			}
 		}
 
+		// Converts a stored value to an instance pointer.
 		template<>
 		boost::shared_ptr<Instance>& Value::convert<boost::shared_ptr<Instance> >()
 		{
@@ -422,6 +442,7 @@ namespace RBX
 			return *val;
 		}
 
+		// Converts a stored number to float.
 		template<>
 		float& Value::convert<float>()
 		{
@@ -463,6 +484,7 @@ namespace RBX
 	{
 		class DescribedBase;
 
+		// Converts a stored value to a reflected object pointer.
 		template<>
 		boost::shared_ptr<DescribedBase>& Value::convert<boost::shared_ptr<DescribedBase> >()
 		{
@@ -529,6 +551,7 @@ namespace RBX
 			return getValue(a) == getValue(b);
 		}
 
+		// Registers the face names for part surfaces.
 		template<>
 		EnumDesc<NormalId>::EnumDesc() : EnumDescriptor("NormalId", typeid(NormalId))
 		{
@@ -550,6 +573,7 @@ namespace RBX
 {
 	namespace Lua
 	{
+		// Formats an enum item as "Enum.Type.Name" for Lua tostring.
 		template<>
 		int Bridge<EnumDescriptorItemPtr, false>::on_tostring(const EnumDescriptorItemPtr& object, lua_State* L)
 		{

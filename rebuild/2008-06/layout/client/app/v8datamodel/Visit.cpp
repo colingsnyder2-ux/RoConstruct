@@ -1,3 +1,5 @@
+// Visit.cpp
+// Visit service: periodically pings a web URL on a background thread.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Visit.h"
 #include "util/Http.h"
@@ -36,6 +38,7 @@ namespace RBX
 		};
 	}
 
+	// Fetches the URL, ignoring failures, sleeps for the interval and asks to run again.
 	worker_thread::work_result Visit::ping(std::string url, int interval)
 	{
 		try
@@ -68,6 +71,7 @@ namespace RBX
 
 	Visit::~Visit() {}
 
+	// Starts the ping thread for the URL, or stops it when the URL is empty.
 	void Visit::setPing(std::string url, int interval)
 	{
 		if (url != "")

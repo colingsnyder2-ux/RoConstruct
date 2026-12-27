@@ -1,5 +1,6 @@
+// GFont.cpp
+// G3D library: bitmap font text drawing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\glg3dcpp\\GFont.cpp"
 /**
  @file GFont.cpp

@@ -1,3 +1,5 @@
+// ClumpStage.cpp
+// World pipeline stages that add free and anchor joints and filter out incomplete joints.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/ClumpStage2008.h"
 #include "v8world/Joints2008.h"
@@ -10,6 +12,7 @@ namespace RBX
 {
 	Joint* getJoint(Primitive* p, Joint::JointType jointType);
 
+	// Removes the primitive along with its free or anchor joint.
 	void ClumpStage::onPrimitiveRemoving(Primitive* p)
 	{
 		Joint* j = p->getFirstJoint();
@@ -20,6 +23,7 @@ namespace RBX
 		p->removeFromStage(this);
 	}
 
+	// Adds the primitive with an anchor joint if anchored, else a free joint.
 	void ClumpStage::onPrimitiveAdded(Primitive* p)
 	{
 		p->putInStage(this);
@@ -42,6 +46,7 @@ namespace RBX
 			static_cast<Joint*>(*it)->stepUi(uiStepId);
 	}
 
+	// Swaps the free joint for an anchor joint.
 	void ClumpStage::onPrimitiveAddedAnchor(Primitive* p)
 	{
 		Joint* freeJoint = getJoint(p, Joint::FREE_JOINT);
@@ -52,6 +57,7 @@ namespace RBX
 		onEdgeRemoving(freeJoint);
 	}
 
+	// Swaps the anchor joint for a free joint.
 	void ClumpStage::onPrimitiveRemovedAnchor(Primitive* p)
 	{
 		Joint* anchorJoint = getJoint(p, Joint::ANCHOR_JOINT);
@@ -70,6 +76,7 @@ namespace RBX
 		static_cast<TreeStage*>(getDownstream())->process();
 	}
 
+	// Wakes the assembly if the change altered whether it can sleep.
 	void ClumpStage::onPrimitiveCanSleepChanged(Primitive* p)
 	{
 		static_cast<TreeStage*>(getDownstream())->process();
@@ -82,6 +89,7 @@ namespace RBX
 			static_cast<SleepStage*>(findStage(IStage::SLEEP_STAGE))->onWakeUpRequest(assembly, false);
 	}
 
+	// Tracks a new joint that needs stepping on UI frames.
 	// 0064cec0
 	void ClumpStage::onEdgeAdded(Edge* e)
 	{
@@ -95,6 +103,7 @@ namespace RBX
 		}
 	}
 
+	// Stops tracking a removed joint that needed UI stepping.
 	// 0064cf10
 	void ClumpStage::onEdgeRemoving(Edge* e)
 	{
@@ -135,6 +144,7 @@ namespace RBX
 			getDownstreamWS()->onEdgeRemoving(j);
 	}
 
+	// Passes a joint downstream only while it connects two different primitives.
 	void CleanStage::onJointPrimitiveSet(Joint* j, Primitive* p)
 	{
 		if (j->getPrimitive(0) && j->getPrimitive(1) && j->getPrimitive(0) != j->getPrimitive(1))
@@ -149,6 +159,7 @@ namespace RBX
 		}
 	}
 
+	// Removes an edge from downstream and from the pipeline.
 	void CleanStage::onEdgeRemoving(Edge* e)
 	{
 		if (e->downstreamOfStage(this))
@@ -156,6 +167,7 @@ namespace RBX
 		e->removeFromPipeline(this);
 	}
 
+	// Accepts an edge and forwards it if it joins two different primitives.
 	void CleanStage::onEdgeAdded(Edge* edge)
 	{
 		edge->putInStage(this);

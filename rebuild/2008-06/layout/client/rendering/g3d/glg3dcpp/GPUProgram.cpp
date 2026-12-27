@@ -1,3 +1,5 @@
+// GPUProgram.cpp
+// G3D library: GPU assembly program loading.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #line 1 ".\\glg3dcpp\\GPUProgram.cpp"

@@ -1,3 +1,5 @@
+// XmlSerializer.cpp
+// Text XML reader and writer used for model and place files.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8xml/XmlSerializer.h"
 #include "AppUnit58C/base64.hpp"
@@ -18,6 +20,7 @@ void TextXmlParser::skipWhitespace()
 		buffer->sbumpc();
 }
 
+// Reads the next complete tag from the stream.
 // 0058cc80
 std::string TextXmlParser::readTag()
 {
@@ -39,6 +42,7 @@ std::string TextXmlParser::readTag()
 	return tag;
 }
 
+// Reads the first tag, skipping a byte order mark.
 // 0058caf0
 std::string TextXmlParser::readFirstTag()
 {
@@ -72,6 +76,7 @@ std::string TextXmlParser::readFirstTag()
 	return tag;
 }
 
+// Expands XML entities in a string.
 // 0058cd50
 std::string decodeString(std::string source)
 {
@@ -126,6 +131,7 @@ std::string decodeString(std::string source)
 	return result;
 }
 
+// Reads text up to the next tag, optionally decoding entities.
 // 0058d130
 std::string TextXmlParser::readText(bool decode)
 {
@@ -141,6 +147,7 @@ std::string TextXmlParser::readText(bool decode)
 	return text;
 }
 
+// Extracts the tag name from a tag's contents and advances the index past it.
 // 0058d200
 std::string TextXmlParser::removeTag(const std::string& contents, int& index)
 {
@@ -158,6 +165,7 @@ std::string TextXmlParser::removeTag(const std::string& contents, int& index)
 	return contentsNoTag;
 }
 
+// Returns the next attribute token, keeping quoted spaces together.
 // 0058d2a0
 std::string TextXmlParser::findNextToken(const std::string& contents, int& index)
 {
@@ -194,6 +202,7 @@ std::string TextXmlParser::findNextToken(const std::string& contents, int& index
 	return "";
 }
 
+// Creates an element from a tag and attaches its attributes.
 // 0058e590
 XmlElement* TextXmlParser::parseAttributes(const std::string& currentTag)
 {
@@ -223,6 +232,7 @@ XmlElement* TextXmlParser::parseAttributes(const std::string& currentTag)
 	return element;
 }
 
+// Returns true if the string is a closing tag.
 // 0058c990
 bool isCloseTag(const std::string& test)
 {
@@ -232,6 +242,7 @@ bool isCloseTag(const std::string& test)
 	return false;
 }
 
+// Returns true if the tag closes itself.
 // 0058ca20
 bool endsWithClose(const std::string& test)
 {
@@ -366,6 +377,7 @@ void TextXmlWriter::encodedWrite(std::ostream& stream, const std::string& text)
 	encodedWrite(stream, text.c_str());
 }
 
+// Writes an indented opening tag with its attributes.
 // 0058eb10
 void TextXmlWriter::writeOpenTag(const XmlElement* element, int depth, const XmlAttribute* extraAttribute)
 {
@@ -392,6 +404,7 @@ void TextXmlWriter::writeOpenTag(const XmlElement* element, int depth, const Xml
 	stream << '>';
 }
 
+// Writes an indented closing tag.
 // 0058d780
 void TextXmlWriter::writeCloseTag(const XmlElement* element, int depth)
 {
@@ -401,6 +414,7 @@ void TextXmlWriter::writeCloseTag(const XmlElement* element, int depth)
 	stream << "</" << element->getTag().name << '>';
 }
 
+// Writes one element's tags and value, with a special form for content ids.
 // 0058ecb0
 void TextXmlWriter::serializeNode(const XmlElement* xmlNode, int depth)
 {
@@ -434,6 +448,7 @@ void TextXmlWriter::serialize(const XmlElement* xmlNode)
 	serialize(xmlNode, 0);
 }
 
+// Writes an element and all its children recursively.
 // 0058d7e0
 void TextXmlWriter::serialize(const XmlElement* xmlNode, int depth)
 {
@@ -458,6 +473,7 @@ void TextXmlWriter::serialize(const XmlElement* xmlNode, int depth)
 	}
 }
 
+// Writes text with XML special and non-printable characters escaped.
 // 0058e4a0
 void TextXmlWriter::encodedWrite(std::ostream& stream, const char* text)
 {
@@ -498,6 +514,7 @@ void TextXmlWriter::encodedWrite(std::ostream& stream, const char* text)
 	}
 }
 
+// Writes a node, embedding the file data of content ids inline.
 // 0058f270
 void TextXmlWriterWithEmbeddedContent::serializeNode(const XmlElement* xmlNode, int depth)
 {

@@ -1,3 +1,5 @@
+// Cofm.cpp
+// Cached center of mass, total mass and inertia of a body and its children.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8kernel/Body2008.h"
 
@@ -11,6 +13,7 @@ namespace RBX
 		return mass;
 	}
 
+	// Recomputes mass and center of mass from the body and its children when dirty.
 	void Cofm::updateIfDirty() const
 	{
 		if (dirty)

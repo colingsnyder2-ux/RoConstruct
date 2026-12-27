@@ -1,3 +1,5 @@
+// Reflection_property.cpp
+// Reflection: registry of enum descriptors and the Type singletons for property value types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/Players.h"
 #include "v8datamodel/Hopper.h"
@@ -166,6 +168,7 @@ namespace RBX
 			return type;
 		}
 
+		// Serializes the property to an XML element, returning null if it may not be written.
 		// 0056bee0
 		XmlElement* PropertyDescriptor::write(const DescribedBase* instance, bool ignoreWriteProtection) const
 		{

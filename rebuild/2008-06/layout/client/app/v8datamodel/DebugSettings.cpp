@@ -1,3 +1,5 @@
+// DebugSettings.cpp
+// DebugSettings: debug display toggles, physics throttle, error reporting and system information.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/DebugSettings.h"
 #include "v8datamodel/Workspace.h"
@@ -58,6 +60,7 @@ namespace RBX
 		profilerBucketTimeSpan = std::max(value, 0.001);
 	}
 
+	// Toggles drawing of world coordinate frames and reports the property change.
 	// 00565cb0
 	void DebugSettings::setShowWorldCoordinateFrames(bool value)
 	{
@@ -68,6 +71,7 @@ namespace RBX
 		}
 	}
 
+	// Toggles distributed physics and reports the property change.
 	// 00565ce0
 	void DebugSettings::setDistributedPhysics(bool value)
 	{
@@ -78,6 +82,7 @@ namespace RBX
 		}
 	}
 
+	// Toggles the 30 fps throttle and reports the property change.
 	// 00565d10
 	void DebugSettings::set30FpsThrottle(bool value)
 	{
@@ -94,6 +99,7 @@ namespace RBX
 
 	// 005640a0 (deleting 00565bd0).
 
+	// Registers the error reporting mode names.
 	Reflection::EnumDesc<DebugSettings::ErrorReporting>::EnumDesc() // 00564a60
 	    : EnumDescriptor("ErrorReporting", typeid(DebugSettings::ErrorReporting))
 	{
@@ -102,6 +108,7 @@ namespace RBX
 		addPair(DebugSettings::Report, "Report");
 	}
 
+	// Registers the physics throttle mode names.
 	Reflection::EnumDesc<World::EThrottle>::EnumDesc() // 00564be0
 	    : EnumDescriptor("EnviromentalPhysicsThrottle", typeid(World::EThrottle))
 	{
@@ -226,6 +233,7 @@ namespace RBX
 		return ModelInstance::showModelCoord;
 	}
 
+	// Toggles highlighting of anchored parts.
 	void DebugSettings::setShowAnchoredParts(bool value)
 	{
 		if (value != PartInstance::showAnchoredParts)
@@ -235,6 +243,7 @@ namespace RBX
 		}
 	}
 
+	// Toggles highlighting of unaligned parts.
 	void DebugSettings::setShowUnalignedParts(bool value)
 	{
 		if (value != PartInstance::showUnalignedParts)
@@ -244,6 +253,7 @@ namespace RBX
 		}
 	}
 
+	// Toggles drawing of part coordinate frames.
 	void DebugSettings::setShowPartCoordinateFrames(bool value)
 	{
 		if (value != PartInstance::showPartCoord)
@@ -253,6 +263,7 @@ namespace RBX
 		}
 	}
 
+	// Toggles drawing of model coordinate frames.
 	void DebugSettings::setShowModelCoordinateFrames(bool value) // 00565c80
 	{
 		if (value != ModelInstance::showModelCoord)
@@ -262,6 +273,7 @@ namespace RBX
 		}
 	}
 
+	// Toggles extra validation checks.
 	void DebugSettings::setValidatingDebug(bool value)
 	{
 		if (value != Debugable::validatingDebug)
@@ -287,6 +299,7 @@ namespace RBX
 		return World::environmentalThrottle;
 	}
 
+	// Sets how physics is throttled.
 	void DebugSettings::setEnvironmentalThrottle(World::EThrottle value)
 	{
 		if (value != World::environmentalThrottle)
@@ -296,6 +309,7 @@ namespace RBX
 		}
 	}
 
+	// Sets how errors are reported.
 	void DebugSettings::setErrorReporting(ErrorReporting value)
 	{
 		if (value != errorReporting)
@@ -333,6 +347,7 @@ namespace RBX
 // 00565ac0: 2008 RBX::DebugSettings ctor. Base GlobalSettingsItem ctor (005655b0) runs first,
 // then vtables are set, then the members, then setName("Diagnostics") (0055af90).
 
+	// Returns the graphics card name.
 	std::string DebugSettings::gfxcard() const // 005634b0
 	{
 		DISPLAY_DEVICEA display;
@@ -389,6 +404,7 @@ namespace RBX
 		return std::string(display.DeviceString) + " drv=" + version;
 	}
 
+	// Returns the computer's product name from the BIOS registry key.
 	std::string DebugSettings::systemProductName() const // 00563370
 	{
 		std::string name;
@@ -399,6 +415,7 @@ namespace RBX
 			return "?";
 	}
 
+	// Returns the Windows platform ID.
 	int DebugSettings::osPlatformId() const // 00563330
 	{
 		OSVERSIONINFOA osvi;
@@ -410,6 +427,7 @@ namespace RBX
 		return osvi.dwPlatformId;
 	}
 
+	// Returns the Windows version as a dotted string.
 	std::string DebugSettings::osVer() const // 005632c0
 	{
 		OSVERSIONINFOA osvi;
@@ -439,6 +457,7 @@ namespace RBX
 
 // 0056e240
 
+		// Parses text into a double property.
 		template<>
 		bool TypedPropertyDescriptor<double>::setStringValue(DescribedBase* instance, const std::string& text) const
 		{

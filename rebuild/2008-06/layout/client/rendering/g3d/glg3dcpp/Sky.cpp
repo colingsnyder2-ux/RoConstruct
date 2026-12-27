@@ -1,3 +1,5 @@
+// Sky.cpp
+// G3D library: skybox, sun, moon and star rendering.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 /**
   @file Sky.cpp

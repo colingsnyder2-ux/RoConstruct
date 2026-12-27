@@ -1,3 +1,5 @@
+// Constants.cpp
+// Physics tuning constants: step rates, joint stiffness and elasticity multipliers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8kernel/Constants.h"
 #include "util/Math.h"
@@ -10,6 +12,7 @@ namespace RBX
 		return v.max(G3D::Vector3(1.0f, 1.0f, 1.0f));
 	}
 
+	// Returns the joint spring stiffness for a part of the given size and shape.
 	// 00649730
 	const float Constants::getJointK(const G3D::Vector3& gridSize, bool ball)
 	{
@@ -24,6 +27,7 @@ namespace RBX
 		return JointKMultiplier * 960000.0f;
 	}
 
+	// Maps elasticity to a stepped multiplier.
 	// 00649320
 	const float Constants::getElasticMultiplier(float elasticity)
 	{
@@ -39,6 +43,7 @@ namespace RBX
 			return 1.0f;
 	}
 
+	// Looks up the stiffness multiplier for a clipped part size, for balls or blocks.
 	// 00649390
 	const float Constants::getJointKMultiplier(const G3D::Vector3& clippedSortedSize, bool ball)
 	{

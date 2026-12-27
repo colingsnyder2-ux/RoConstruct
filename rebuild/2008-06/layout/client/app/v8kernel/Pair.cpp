@@ -1,8 +1,11 @@
+// Pair.cpp
+// Contact geometry between body features: normal, contact point and overlap distance.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/GeoPair2008.h"
 
 namespace RBX
 {
+	// Starts with no bodies or offsets.
 	GeoPair::GeoPair()
 	{
 		this->body0 = NULL;
@@ -11,6 +14,7 @@ namespace RBX
 		this->offset1 = NULL;
 	}
 
+	// Splits the relative velocity at the contact into normal and sideways parts.
 	void GeoPair::computeNormalPerpVel(float& normalVel, G3D::Vector3& perpVel, const PairParams& _params)
 	{
 		G3D::Vector3 body0Velocity = this->body0->getPVUnsafe().linearVelocityAtPoint(_params.position);
@@ -29,6 +33,7 @@ namespace RBX
 		this->body1->accumulateForce(_force, _position);
 	}
 
+	// Computes contact data for two balls.
 	void GeoPair::computeBallBall(PairParams& _params)
 	{
 		const PV& body0PV = this->body0->getPVUnsafe();
@@ -42,6 +47,7 @@ namespace RBX
 		_params.position = _params.normal * this->pairData.radius0 + body0Trans;
 	}
 
+	// Computes contact data for a ball against a corner point.
 	void GeoPair::computeBallPoint(PairParams& _params)
 	{
 		const G3D::Vector3& pos0 = this->body0->getPVUnsafe().position.translation;
@@ -52,6 +58,7 @@ namespace RBX
 		_params.length = _params.normal.unitize() - this->pairData.radius0;
 	}
 
+	// Computes contact data for a ball against an edge.
 	void GeoPair::computeBallEdge(PairParams& _params)
 	{
 		const G3D::Vector3& pos0 = this->body0->getPVUnsafe().position.translation;
@@ -66,6 +73,7 @@ namespace RBX
 		_params.length = _params.normal.unitize() - this->pairData.radius0;
 	}
 
+	// Computes contact data for a ball against a face plane.
 	void GeoPair::computeBallPlane(PairParams& _params)
 	{
 		const G3D::Vector3& pos0 = this->body0->getPVUnsafe().position.translation;
@@ -81,6 +89,7 @@ namespace RBX
 		_params.length = toPlane.magnitude() - this->pairData.radius0;
 	}
 
+	// Computes contact data for a corner point against a face plane.
 	void GeoPair::computePointPlane(RBX::PairParams& _params)
 	{
 		_params.position = this->body0->getPVUnsafe().position.pointToWorldSpace(*offset0);
@@ -90,6 +99,7 @@ namespace RBX
 		_params.length = _params.normal.dot(body1worldSpace - _params.position);
 	}
 
+	// Limits a value's magnitude while keeping its sign.
 	__forceinline float clampMagnitude(float d, float max)
 	{
 		if (fabs(d) > max)
@@ -98,6 +108,7 @@ namespace RBX
 		return d;
 	}
 
+	// Computes where an edge crosses another along a plane and how deep it is.
 	void GeoPair::computeEdgeEdgePlane(RBX::PairParams& _params)
 	{
 		const G3D::CoordinateFrame& body0PV = this->body0->getPVUnsafe().position;
@@ -130,6 +141,7 @@ namespace RBX
 		}
 	}
 
+	// Computes contact data from the closest points of two edges.
 	void GeoPair::computeEdgeEdge(RBX::PairParams& _params)
 	{
 		const G3D::CoordinateFrame& body0coord = this->body0->getPVUnsafe().position;
@@ -165,6 +177,7 @@ namespace RBX
 		}
 	}
 
+	// True if a point-plane pair is still within 0.02 of touching.
 	bool GeoPair::isWithinPointPlaneTolerance()
 	{
 		if (geoPairType == POINT_PLANE_PAIR)
@@ -176,6 +189,7 @@ namespace RBX
 		return true;
 	}
 
+	// True if this pair already covers the same bodies and features.
 	bool GeoPair::match(Body* _b0, Body* _b1, GeoPairType _pairType, int param0, int param1)
 	{
 		if (_pairType == POINT_PLANE_PAIR)

@@ -1,3 +1,5 @@
+// GlueJoint.cpp
+// Glue joint physics: holds two faces together at four points.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #undef _RELEASEASSERT
@@ -44,6 +46,7 @@ namespace RBX
 		return s0 == GLUE || s1 == GLUE;
 	}
 
+	// Creates a glue joint from the overlapping area of two faces if their surfaces allow it.
 	// 00646f60
 	GlueJoint* GlueJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
 	{
@@ -88,6 +91,7 @@ namespace RBX
 		return Units::kmsForceToRbx(Constants::getKmsMaxJointForce(size.x, size.y));
 	}
 
+	// Transforms a local point into world space.
 	// INFERRED: codegen analog: first point is pointToWorldSpace written out in a force-inlined helper (pointToWorldSpace for both reverses the x87 operand order).
 	__forceinline G3D::Vector3 gluePointWorld(const G3D::CoordinateFrame& f, const G3D::Vector3& v)
 	{
@@ -97,6 +101,7 @@ namespace RBX
 		    f.rotation[2][0] * v[0] + f.rotation[2][1] * v[1] + f.rotation[2][2] * v[2] + f.translation[2]);
 	}
 
+	// Creates the kernel points and connectors at the four corners of the glued overlap.
 	void GlueJoint::putInKernel(Kernel* _kernel)
 	{
 		MultiJoint::putInKernel(_kernel);

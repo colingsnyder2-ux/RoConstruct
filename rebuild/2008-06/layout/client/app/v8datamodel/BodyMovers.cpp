@@ -1,3 +1,5 @@
+// BodyMovers.cpp
+// Body movers: gyro, position, velocity, angular velocity, force, thrust and rocket.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
 #define NATIVE_PRIMITIVE_NATIVE_BODY
@@ -17,6 +19,7 @@ namespace RBX
 	char sBodyForce[] = "BodyForce";                     // 0095c728
 	char sBodyThrust[] = "BodyThrust";                   // 0095c734
 
+	// Registers the class names of all body movers.
 	void registerBodyMovers()
 	{
 		BodyGyro::className();
@@ -37,6 +40,7 @@ namespace RBX
 		return dynamic_cast<const PartInstance*>(instance) != NULL;
 	}
 
+	// Moves the step listener from the old run service to the new one.
 	void BodyMover::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		if (oldProvider)
@@ -45,6 +49,7 @@ namespace RBX
 			Notifier<RunService, Stepped>::connect(newProvider->create<RunService>(), this);
 	}
 
+	// Tracks the parent part and joins or leaves the kernel as it enters or leaves the world.
 	void BodyMover::onAncestorChanged(const AncestorChanged& event)
 	{
 		Instance::onAncestorChanged(event);
@@ -63,6 +68,7 @@ namespace RBX
 		}
 	}
 
+	// Returns the parent part's physics body.
 	Body* BodyMover::getBody(int i)
 	{
 		if (i == 0 && part.lock())
@@ -81,6 +87,7 @@ namespace RBX
 
 	BodyGyro::BodyGyro() : Base(sBodyGyro), kP(3000.0f), kD(500.0f), maxTorque(400000.0f, 0.0f, 400000.0f), cframe() {}
 
+	// Applies both the balance and the heading torques.
 	void BodyGyro::computeForce(const float dt, bool throttling)
 	{
 		Body* body = part.lock()->getPrimitive()->getBody();
@@ -195,6 +202,7 @@ namespace RBX
 			world->ticklePrimitive(part.lock()->getPrimitive(), true);
 	}
 
+	// Fires the reached-target event once the rocket is within its target radius.
 	void Rocket::onEvent(const RunService* source, Stepped event)
 	{
 		BodyMover::onEvent(source, event);
@@ -213,6 +221,7 @@ namespace RBX
 		}
 	}
 
+	// Applies a damped spring force toward the target position, clamped to the maximum.
 	void BodyPosition::computeForce(const float dt, bool throttling)
 	{
 		Body* body = part.lock()->getPrimitive()->getBody();
@@ -226,6 +235,7 @@ namespace RBX
 		body->getRoot()->accumulateForceAtBranchCofm(lastForce);
 	}
 
+	// Applies the rocket's thrust and turning forces toward its target while active.
 	void Rocket::computeForce(const float dt, bool throttling)
 	{
 		if (!active)
@@ -272,6 +282,7 @@ namespace RBX
 		turn(body, newDirection.direction());
 	}
 
+	// Applies torque about x and z to keep the body's up axis aligned with the goal.
 	void BodyGyro::computeBalance(Body* body)
 	{
 		if (G3D::fuzzyEq(maxTorque.x, 0.0f) && G3D::fuzzyEq(maxTorque.z, 0.0f))
@@ -306,6 +317,7 @@ namespace RBX
 		root->accumulateTorque(addedTorque);
 	}
 
+	// Applies a clamped force driving the body toward the target velocity.
 	void BodyVelocity::computeForce(const float dt, bool throttling)
 	{
 		Body* body = part.lock()->getPrimitive()->getBody();
@@ -318,6 +330,7 @@ namespace RBX
 		body->getRoot()->accumulateForceAtBranchCofm(lastForce);
 	}
 
+	// Applies a clamped torque driving the body toward the target spin.
 	void BodyAngularVelocity::computeForce(const float dt, bool throttling)
 	{
 		Body* body = part.lock()->getPrimitive()->getBody();
@@ -330,6 +343,7 @@ namespace RBX
 		body->getRoot()->accumulateTorque(lastTorque);
 	}
 
+	// Applies torque about y to turn the body toward the goal heading.
 	void BodyGyro::computeOrientation(Body* body)
 	{
 		if (G3D::fuzzyEq(maxTorque.y, 0.0f))
@@ -371,6 +385,7 @@ void RBX::Rocket::abort()
 
 namespace RBX
 {
+	// Adds a force at a world point, with the matching torque about the center.
 	inline void SimBody::accumulateForce(const G3D::Vector3& _force, const G3D::Vector3& worldPos)
 	{
 		updateIfDirty();
@@ -378,6 +393,7 @@ namespace RBX
 		torque += (worldPos - pv.position.translation).cross(_force);
 	}
 
+	// Applies the local thrust force at its local position on the body.
 	void BodyThrust::computeForce(const float dt, bool throttling)
 	{
 		Body* body = part.lock()->getPrimitive()->getBody();
@@ -387,6 +403,7 @@ namespace RBX
 		body->accumulateForce(worldForce, worldPos);
 	}
 
+	// Applies the body force to the assembly root at the part's branch centre of mass.
 	// INFERRED: the 2008 layout differs from the header, so members are accessed at the raw offsets seen in the disassembly.
 	void BodyForce::computeForce(const float dt, bool throttling)
 	{
@@ -445,6 +462,7 @@ namespace RBX
 	{
 	}
 
+	// Activates the rocket; only allowed in the Workspace and not from a client.
 	void Rocket::fire()
 	{
 		if (!Workspace::findWorkspace(this))
@@ -454,6 +472,7 @@ namespace RBX
 		active = true;
 	}
 
+	// Sets the target part and rearms the reached-target event.
 	void Rocket::setTarget(PartInstance* value)
 	{
 		if (target.get() != value)

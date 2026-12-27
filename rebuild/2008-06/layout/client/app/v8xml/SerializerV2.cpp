@@ -1,3 +1,5 @@
+// SerializerV2.cpp
+// Roblox XML model format: loading, saving and resolving object references.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "metadata-load/v8xml/SerializerV2.h"
 #include <G3D/Log.h>
@@ -7,6 +9,7 @@
 
 void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap); // 00591d30
 
+// Maps every referenced instance in the XML subtree to an empty handle.
 // 00592780.
 void buildIsolationMap(XmlElement* element, std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap)
 {
@@ -34,6 +37,7 @@ void SerializerV2::isolateHandles(XmlElement* root)
 	isolate(root, isolationMap);
 }
 
+// Reads the XML children into the data model and resolves references.
 // 00593500
 void SerializerV2::load(XmlElement* root, RBX::DataModel* dataModel)
 {
@@ -42,6 +46,7 @@ void SerializerV2::load(XmlElement* root, RBX::DataModel* dataModel)
 	binder.resolveRefs();
 }
 
+// Creates instances from a supported roblox XML document and resolves their references.
 // 00593250
 void SerializerV2::loadInstances(XmlElement* root, std::vector<boost::shared_ptr<RBX::Instance> >& instances)
 {
@@ -79,6 +84,7 @@ void SerializerV2::loadInstances(XmlElement* root, std::vector<boost::shared_ptr
 	G3D::Log::common()->println("Version 1.0 - 3.0 model files not supported - all future version will be supported");
 }
 
+// Loads a place from a stream, detecting binary or XML format from the header.
 // 00593730
 void SerializerV2::load(std::istream& stream, RBX::DataModel* dataModel)
 {
@@ -148,6 +154,7 @@ void SerializerV2::load(std::istream& stream, RBX::DataModel* dataModel)
 
 void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap);
 
+// Replaces instance handles throughout the XML subtree using the map.
 // 00591d30
 void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap)
 {
@@ -165,6 +172,7 @@ void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHa
 	}
 }
 
+// Assigns one saved reference if its target id has been seen.
 bool ArchiveBinder::resolveIDREF(IDREFBinding binding)
 {
 	std::string s;
@@ -186,6 +194,7 @@ bool ArchiveBinder::resolveIDREF(IDREFBinding binding)
 	return false;
 }
 
+// Resolves all deferred references and reports whether all succeeded.
 bool ArchiveBinder::resolveRefs()
 {
 	size_t resolvedCount = std::count_if(
@@ -194,6 +203,7 @@ bool ArchiveBinder::resolveRefs()
 	return MergeBinder::resolveRefs() && resolvedCount == idrefBindings.size();
 }
 
+// Records which instance owns a saved id.
 bool ArchiveBinder::processID(const XmlNameValuePair* valueID, RBX::Instance* source)
 {
 	if (!MergeBinder::processID(valueID, source))
@@ -207,6 +217,7 @@ bool ArchiveBinder::processID(const XmlNameValuePair* valueID, RBX::Instance* so
 	return true;
 }
 
+// Defers a reference that cannot be resolved yet.
 bool ArchiveBinder::processIDREF(
     const XmlNameValuePair* valueIDREF, RBX::Reflection::DescribedBase* propertyOwner, const RBX::IIDREF* idref)
 {
@@ -235,6 +246,7 @@ void nativeInitializeTypes()
 
 // std::map<std::string, RBX::InstanceHandle> members of ArchiveBinder::idMap.
 
+// Builds the empty roblox root element with schema attributes.
 XmlElement* SerializerV2::newRootElement()
 {
 	static const RBX::Name& tag_xmlnsxmime = RBX::Name::declare("xmlns:xmime", -1);
@@ -248,6 +260,7 @@ XmlElement* SerializerV2::newRootElement()
 	return root;
 }
 
+// Parses a roblox XML stream, checks the version and loads it into the data model.
 void SerializerV2::loadXML(std::istream& stream, RBX::DataModel* dataModel)
 {
 	TextXmlParser machine(stream.rdbuf());

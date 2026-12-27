@@ -1,3 +1,5 @@
+// HeadMesh.cpp
+// Builds the rounded head shape mesh.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: buildFace EndcapTransform spelling at004ff1e0; unique714B body and original references verified.
 #include "ViewNew/HeadMesh.h"
@@ -40,6 +42,7 @@ namespace RBX
 		{
 		}
 
+		// Bends side face vertices into a rounded cylinder with bevelled top and bottom.
 		void CylinderTransform::operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex,
 		    const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
 		{
@@ -62,6 +65,7 @@ namespace RBX
 				tex.y = 2.0f * radius.y - (1.0f - (tex.y - radius.y) / radius.y) * radius.y * factor;
 		}
 
+		// Shapes the top and bottom caps into a rounded end.
 		void EndcapTransform::operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex,
 		    const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
 		{
@@ -122,6 +126,7 @@ namespace RBX
 			buildFace<NORM_Z>(CylinderTransform(bevel, elements), elements, elements, purpose);
 		}
 
+		// Builds the full surfaced head mesh.
 		HeadMesh::HeadMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes)
 		{
 			float bevel = std::min(size.x, size.z) * 0.25f;
@@ -132,6 +137,7 @@ namespace RBX
 			builder.build(LevelBuilder::Surface);
 		}
 
+		// Builds the bevelled head mesh with the face decal on the given side.
 		// INFERRED: constructor identity from original HeadMesh factory call and unique exact body.
 		HeadMesh::HeadMesh(const G3D::Vector3& size, NormalId decalFace)
 		{
@@ -145,6 +151,7 @@ namespace RBX
 			builder.buildFace(decalFace, LevelBuilder::Decal);
 		}
 
+		// Builds just one face of the head for a decal.
 		HeadMesh::HeadMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
 		{
 			float bevel = std::min(size.x, size.z) * 0.25f;

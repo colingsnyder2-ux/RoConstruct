@@ -1,3 +1,5 @@
+// CInstanceExplorer.cpp
+// Tree view of instances that stays in sync with the game, plus insert decal and object verbs.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 
@@ -29,6 +31,7 @@ CInstanceExplorer::~CInstanceExplorer()
 	setRoot(NULL);
 }
 
+// Sets up the report control with a single tree column of names.
 int CInstanceExplorer::OnCreate(LPCREATESTRUCT cs)
 {
 	if (CXTPReportView::OnCreate(cs) == -1)
@@ -43,6 +46,7 @@ int CInstanceExplorer::OnCreate(LPCREATESTRUCT cs)
 	return 0;
 }
 
+// Switches the displayed root instance and reconnects the change listeners.
 void CInstanceExplorer::setRoot(RBX::Instance* instance)
 {
 	ScopedAssign<bool> assign(populating, true);
@@ -65,6 +69,7 @@ void CInstanceExplorer::onMarshaledEvent(const RBX::Instance*, RBX::DescendantAd
 	populate();
 }
 
+// Removes the row for an instance that left the tree.
 void CInstanceExplorer::onMarshaledEvent(const RBX::Instance*, RBX::DescendantRemoving event)
 {
 	CXTPReportRecords* records = GetReportCtrl().GetRecords();
@@ -80,6 +85,7 @@ void CInstanceExplorer::onMarshaledEvent(const RBX::Instance*, RBX::DescendantRe
 	populate();
 }
 
+// Mirrors the rows selected in the view into the game selection.
 void CInstanceExplorer::OnReportSelChanged(NMHDR*, LRESULT*)
 {
 	RBX::Selection* selection = RBX::ServiceProvider::create<RBX::Selection>(root.get());
@@ -139,6 +145,7 @@ static ContentId registerImageFile(const char* path)
 	return registerImageContent(file, getMimeType(path));
 }
 
+// Ensures the content provider exists and returns the image path unchanged.
 __forceinline const CString& InsertDecal::prepareImage(const CString& path)
 {
 	if (dataModel)
@@ -146,6 +153,7 @@ __forceinline const CString& InsertDecal::prepareImage(const CString& path)
 	return path;
 }
 
+// Asks for an image file and inserts it as a decal on the target.
 void InsertDecal::doIt(IDataState*)
 {
 	CString filter;
@@ -163,6 +171,7 @@ void InsertDecal::doIt(IDataState*)
 	}
 }
 
+// Asks for a class and inserts a new instance under the target.
 inline void InsertObject::doIt(IDataState*)
 {
 	if (!target())

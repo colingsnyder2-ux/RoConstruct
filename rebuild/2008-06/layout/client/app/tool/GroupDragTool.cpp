@@ -1,3 +1,5 @@
+// GroupDragTool.cpp
+// Mouse tools for dragging a group of parts or a single part, with rotate and tilt keys.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "tool/GroupDragTool.h"
 #include "v8datamodel/Workspace.h"
@@ -38,6 +40,7 @@ namespace RBX
 		return dragging ? "GrabRotateCursor" : "DragCursor";
 	}
 
+	// While dragging, rotates, tilts or nudges the group according to the key pressed.
 	MouseCommand* GroupDragTool::onKeyDown(const UIEvent& uiEvent)
 	{
 		if (dragging)
@@ -56,6 +59,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Remembers the press position and captures the mouse.
 	MouseCommand* GroupDragTool::onMouseDown(const UIEvent& uiEvent)
 	{
 		downPoint = uiEvent.mousePosition;
@@ -63,6 +67,7 @@ namespace RBX
 		return this;
 	}
 
+	// Moves the dragged group by the grid-snapped distance the cursor travelled on the ground plane.
 	void GroupDragTool::onMouseIdle(const UIEvent& uiEvent)
 	{
 		G3D::Vector3 hit;
@@ -82,6 +87,7 @@ namespace RBX
 		}
 	}
 
+	// Starts the group drag once the mouse moves more than four pixels, then updates it.
 	void GroupDragTool::onMouseMove(const UIEvent& uiEvent)
 	{
 		if (!dragging && (G3D::Vector2(uiEvent.mousePosition) - downPoint).length() > 4.0f)
@@ -96,6 +102,7 @@ namespace RBX
 		onMouseIdle(uiEvent);
 	}
 
+	// Finishes the drag, records an undo point and releases the mouse.
 	MouseCommand* GroupDragTool::onMouseUp(const UIEvent&)
 	{
 		if (dragging)
@@ -130,6 +137,7 @@ namespace RBX
 		return avg;
 	}
 
+	// Clears the running average to zero.
 	void Vector3ERA::reset() // 00666280: stores +0xc, +8, +4 in that order
 	{
 		z = 0.0f;
@@ -137,6 +145,7 @@ namespace RBX
 		x = 0.0f;
 	}
 
+	// Blends a new sample into the weighted running average and returns it.
 	G3D::Vector3 Vector3ERA::pushAndGetAverage(G3D::Vector3 value) // 00666290
 	{
 		x = (value.x - x) * weight + x;
@@ -160,6 +169,7 @@ namespace RBX
 		static const char* get() { return sPartDragTool; }
 	};
 
+	// Sets up a single-part drag with a surface-snapping dragger and an optional decal.
 	PartDragTool::PartDragTool(
 	    PartInstance* part, const G3D::Vector3& point, Workspace* workspace, boost::shared_ptr<Instance> decal)
 	    : Named<MouseCommand, sPartDragTool>(workspace),
@@ -175,6 +185,7 @@ namespace RBX
 
 	PartDragTool::~PartDragTool() {}
 
+	// Remembers the press position and captures the mouse.
 	MouseCommand* PartDragTool::onMouseDown(const UIEvent& uiEvent)
 	{
 		downPoint = uiEvent.mousePosition;
@@ -182,6 +193,7 @@ namespace RBX
 		return this;
 	}
 
+	// Keeps the dragged part snapped to whatever is under the cursor.
 	void PartDragTool::onMouseIdle(const UIEvent& uiEvent)
 	{
 		if (captured() && dragging && megaDragger->mousePartAlive())
@@ -191,6 +203,7 @@ namespace RBX
 		}
 	}
 
+	// Treats movement beyond four pixels as a drag, otherwise just updates.
 	void PartDragTool::onMouseMove(const UIEvent& uiEvent)
 	{
 		if ((G3D::Vector2(uiEvent.mousePosition) - downPoint).length() > 4.0f)
@@ -217,6 +230,7 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
+	// Starts dragging the part on first real movement, then updates it.
 	void PartDragTool::onMouseDelta(const UIEvent& uiEvent)
 	{
 		if (!dragging && megaDragger->mousePartAlive())
@@ -230,6 +244,7 @@ namespace RBX
 		onMouseIdle(uiEvent);
 	}
 
+	// Rotates or tilts the part on key press while the tool is in use.
 	MouseCommand* PartDragTool::onKeyDown(const UIEvent& uiEvent)
 	{
 		if (megaDragger->mousePartAlive())
@@ -272,6 +287,7 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
+	// Finishes a drag with a final snap, or places the decal if one is being dragged.
 	MouseCommand* PartDragTool::onMouseUp(const UIEvent& uiEvent)
 	{
 		if (dragging)

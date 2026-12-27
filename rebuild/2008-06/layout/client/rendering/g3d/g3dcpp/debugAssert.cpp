@@ -1,5 +1,6 @@
+// debugAssert.cpp
+// G3D library: assertion failure dialogs and messages.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\G3Dcpp\\debugAssert.cpp"
 /**
  @file debugAssert.cpp

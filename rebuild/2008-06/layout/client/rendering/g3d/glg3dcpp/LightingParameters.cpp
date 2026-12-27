@@ -1,5 +1,6 @@
+// LightingParameters.cpp
+// G3D library: sun, moon and sky lighting values for a time of day.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\glg3dcpp\\LightingParameters.cpp"
 /*
  @file LightingParameters.cpp

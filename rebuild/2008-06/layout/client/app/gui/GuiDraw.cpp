@@ -1,3 +1,5 @@
+// GuiDraw.cpp
+// Image widget drawing: loads normal, hover, down and disabled textures and draws by widget state.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/GuiDraw.h"
 #include "AppDraw/Textures.h"
@@ -6,6 +8,7 @@ namespace RBX
 {
 	extern ContentProvider* guiContentProvider;
 
+	// Returns a texture proxy for the content id, or null without error if the content is not available.
 	static G3D::ReferenceCountedPointer<TextureProxyBase> silentGetTextureProxyBase(Adorn* adorn, const ContentId& id)
 	{
 		if (guiContentProvider->hasContent(id))
@@ -14,6 +17,7 @@ namespace RBX
 			return NULL;
 	}
 
+	// Returns the image size, reading it from the normal texture the first time it is available.
 	G3D::Vector2 GuiDrawImage::getImageSize() const
 	{
 		if (size.isZero() && normal.notNull())
@@ -31,6 +35,7 @@ namespace RBX
 		setImage(adorn, id);
 	}
 
+	// Draws the given texture in the rect, falling back to the normal image with overlay colours.
 	void GuiDrawImage::draw(Adorn* adorn, G3D::ReferenceCountedPointer<TextureProxyBase> texture, const Rect& rect,
 	    const G3D::Color4& behind, const G3D::Color4& inFront)
 	{
@@ -50,6 +55,7 @@ namespace RBX
 		}
 	}
 
+	// Picks the texture and tint that match the enabled flag and widget state, then draws it.
 	void GuiDrawImage::render2d(Adorn* adorn, bool enabled, Rect& rect, Widget::WidgetState state)
 	{
 		if (!enabled)
@@ -72,6 +78,7 @@ namespace RBX
 
 // 00974d74
 
+	// Switches to a new texture id and reloads all state images and the cached size.
 	bool GuiDrawImage::setImage(Adorn* adorn, const TextureId& textureId)
 	{
 		if (textureId != currentTexture)

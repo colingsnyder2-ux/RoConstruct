@@ -1,3 +1,5 @@
+// ContentProvider.cpp
+// Fetches, caches and hashes game content from assets, files and HTTP.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Object.inl"
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
@@ -29,6 +31,7 @@ namespace boost
 
 namespace RBX
 {
+	// Returns the content's data as a string, reading it from the cached file if needed.
 	boost::shared_ptr<const std::string> ContentProvider::sub_00562730(const ContentId& id)
 	{
 		CachedContent* content = loadContent(id, 1, NULL);
@@ -51,6 +54,7 @@ namespace RBX
 
 	// 00562670 (INFERRED name, from iOS 2013 ContentProvider::requestContentFile)
 
+	// Reports whether content is pending, failed or ready, giving its file name when ready.
 	void ContentProvider::requestContentFile(const ContentId& id, ::RBX::RequestResult& result, std::string& filename)
 	{
 		CachedContent* content = loadContent(id, 1, NULL);
@@ -76,6 +80,8 @@ namespace RBX
 	}
 
 	void readContent(RequestCallback, RequestResult, boost::shared_ptr<const std::string>);
+
+	// Worker step that downloads the next queued request and runs its callbacks.
 	worker_thread::work_result ContentProvider::processRequests()
 	{
 		ContentRequest request;
@@ -130,6 +136,7 @@ namespace RBX
 	{
 	}
 
+	// True if the URL failed recently; also drops expired failure entries.
 	bool ContentProvider::isUrlBad(const char* url)
 	{
 		boost::mutex::scoped_lock lock(requestSync);
@@ -146,6 +153,7 @@ namespace RBX
 		return false;
 	}
 
+	// Loads content synchronously and returns a file path for it, throwing on failure.
 	std::string ContentProvider::getFile(ContentId ticket)
 	{
 		CachedContent* content = loadContent(ticket, /* SyncHttpRequest */ 2, 0);
@@ -154,6 +162,7 @@ namespace RBX
 		throw std::runtime_error(G3D::format("Unable to load %s", ticket.c_str()));
 	}
 
+	// Parses the content as an XML model and loads its instances.
 	void ContentProvider::load(ContentId id, std::vector<boost::shared_ptr<Instance> >& instances)
 	{
 		boost::scoped_ptr<std::istream> stream(getContent(id));
@@ -162,6 +171,7 @@ namespace RBX
 		SerializerV2().loadInstances(root.get(), instances);
 	}
 
+	// Makes sure a cached item has a file on disk, writing its data out by hash.
 	bool ContentProvider::registerFile(CachedContent* item)
 	{
 		CachedContent temp;
@@ -196,6 +206,7 @@ namespace RBX
 		return content->data;
 	}
 
+	// Calls a content callback with the data as a stream and logs any exception.
 	void readContent(RequestCallback callback, RequestResult result, boost::shared_ptr<const std::string> text)
 	{
 		try {
@@ -217,6 +228,7 @@ namespace RBX
 			return assetFolder;
 		}
 
+		// Returns the full path of a file under the asset folder.
 		std::string resolveMapPath(const char* path)
 		{
 			typedef std::string (__cdecl *Append)(const std::string&, const char*);
@@ -225,6 +237,7 @@ namespace RBX
 		}
 	} }
 
+// Requests content and calls back immediately if cached, otherwise once it arrives.
 void RBX::ContentProvider::requestContent(const ContentId& id, boost::function<void(::RBX::RequestResult, std::istream&)> callback)
 {
 	CachedContent* content = loadContent(id, 1, &callback);
@@ -243,6 +256,7 @@ void RBX::ContentProvider::requestContent(const ContentId& id, boost::function<v
 	}
 }
 
+// True for strings starting with http or https.
 bool RBX::ContentProvider::isUrl(const std::string& value)
 {
 	if (value.find("http://") == 0)
@@ -253,6 +267,7 @@ bool RBX::ContentProvider::isUrl(const std::string& value)
 
 namespace RBX
 {
+	// Converts an MD5 hex string to the old form that drops leading zeros in each byte.
 	std::string MD5Hasher::convertToLegacyHash(std::string hash)
 	{
 		std::string result;
@@ -265,6 +280,7 @@ namespace RBX
 		return result;
 	}
 
+	// Returns a stream over the content, from memory or from its cached file.
 	std::auto_ptr<std::istream> ContentProvider::getContent(ContentId id)
 	{
 		CachedContent* content = loadContent(id, 2, 0);
@@ -285,6 +301,7 @@ namespace RBX
 		boost::once_flag assetFolderOnce = BOOST_ONCE_INIT;
 		std::string assetFolder;
 
+		// Sets the asset folder to Roblox content under the common application data path.
 		void initializeAssetFolder()
 		{
 			char path[MAX_PATH];
@@ -295,6 +312,7 @@ namespace RBX
 		}
 	}
 
+	// Looks up content in the cache, or loads it from asset, file or web as the mode asks.
 	ContentProvider::CachedContent* ContentProvider::loadContent(
 	    ContentId id, int mode, const RequestCallback* callback)
 	{
@@ -377,6 +395,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Returns the cache directory, optionally creating it.
 	static ATL::CPath getLocalCachePath(bool createPath)
 	{
 		ATL::CPath path;
@@ -393,6 +412,7 @@ namespace RBX
 		return path;
 	}
 
+	// Reads embedded content from a stream into the cache file, skipping it if already present.
 	ContentId ContentProvider::readContent(const char* id, std::istream& stream, unsigned long dataLength)
 	{
 		ContentId result(id);
@@ -421,6 +441,7 @@ namespace RBX
 		return result;
 	}
 
+	// Opens a Windows crypto provider and creates an MD5 hash.
 	MD5HasherImpl::MD5HasherImpl() : hProv(NULL), hHash(NULL), result()
 	{
 		if (!CryptAcquireContextA(&hProv, NULL, NULL, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT))
@@ -436,6 +457,7 @@ namespace RBX
 		}
 	}
 
+	// Adds a byte buffer to the hash.
 	void MD5HasherImpl::addData(const char* data, size_t nBytes)
 	{
 		if (!CryptHashData(hHash, (const BYTE*)data, (DWORD)nBytes, 0))
@@ -445,6 +467,7 @@ namespace RBX
 		}
 	}
 
+	// Adds a string's bytes to the hash.
 	void MD5HasherImpl::addData(const std::string& data)
 	{
 		if (!CryptHashData(hHash, (const BYTE*)data.c_str(), (DWORD)data.length(), 0))
@@ -454,6 +477,7 @@ namespace RBX
 		}
 	}
 
+	// Hashes a whole stream from the start in 1 KB blocks.
 	void MD5HasherImpl::addData(std::istream& data)
 	{
 		data.clear();
@@ -473,6 +497,7 @@ namespace RBX
 		return result;
 	}
 
+	// Finishes the hash and returns it as a hex string, computed once.
 	const char* MD5HasherImpl::c_str()
 	{
 		if (result.size() == 0)
@@ -514,6 +539,7 @@ namespace RBX
 
 	ContentRequest::ContentRequest() {}
 
+	// Deletes the files in the local content cache folder.
 	// INFERRED: name after the 2007 client ContentProvider::clearFileCache
 	void clearFileCache()
 	{
@@ -533,6 +559,7 @@ namespace RBX
 		}
 	}
 
+	// Stores image data in the cache under its MD5 hash and returns that content id.
 	ContentId registerImageContent(std::istream& content, const Name& mimeType)
 	{
 		ContentId id;
@@ -558,6 +585,7 @@ namespace RBX
 		return id;
 	}
 
+	// Returns the cached file path for a content id, or empty if missing.
 	std::string findHashFile(ContentId contentId)
 	{
 		ATL::CPath cachePath = getLocalCachePath(true);
@@ -568,6 +596,7 @@ namespace RBX
 		return std::string(filePath);
 	}
 
+	// Returns the asset-folder path for an asset id, or empty if missing.
 	std::string findAsset(ContentId contentId)
 	{
 		const char* suffix = contentId.c_str();
@@ -581,6 +610,7 @@ namespace RBX
 	typedef std::vector<boost::shared_ptr<Instance> > LoadedInstances;
 	typedef boost::function<void(ContentProvider::RequestResult, boost::shared_ptr<LoadedInstances>)> LoadedCallback;
 
+	// Parses downloaded XML into instances and passes them with the result to the callback.
 	// 00561530
 	static void loadInstances(::RBX::RequestResult result, std::istream& stream, LoadedCallback callback)
 	{
@@ -602,6 +632,7 @@ namespace RBX
 
 	std::string nativeAssetFolderPath; // 009740f0
 
+	// Changes the asset folder, rejecting relative or missing paths.
 	void ContentProvider::setAssetFolder(const char* sPath)
 	{
 		LDraw2Lua::originalAssetFolder();

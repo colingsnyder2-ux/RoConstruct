@@ -1,3 +1,5 @@
+// NetworkIDManager.cpp
+// RakNet vendor library: maps network IDs to objects.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "NetworkIDManager.h"
 #include "NetworkIDObject.h"

@@ -1,3 +1,5 @@
+// ScoreHud.cpp
+// Leaderboard HUD: free-for-all and team scoreboards built from players' leaderstats.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/ScoreHud.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
@@ -28,6 +30,7 @@ namespace RBX
 		players = ServiceProvider::find<Network::Players>(newProvider);
 	}
 
+	// Picks player list, team list or team deathmatch from whether there are stats and teams.
 	ScoreHud::BoardType ScoreHud::DetermineBoardType()
 	{
 		BoardType type = PLAYER_LIST;
@@ -56,6 +59,7 @@ namespace RBX
 		return type;
 	}
 
+	// Draws the leaderboard variant that fits the current board type.
 	void ScoreHud::render2d(Adorn* adorn)
 	{
 		switch (DetermineBoardType())
@@ -75,6 +79,7 @@ namespace RBX
 		}
 	}
 
+	// Draws the free-for-all leaderboard with one column per stat.
 	void ScoreHud::renderFFALeaderboard(Adorn* adorn)
 	{
 		bool hasStats = true;
@@ -125,6 +130,7 @@ namespace RBX
 		}
 	}
 
+	// Records a player's stat value under their team, noting new stat names and players.
 	void LeaderboardData::AddTuple(std::string playerName, Team* team, std::string statName, int statValue)
 	{
 		if (std::find(statNamesList.begin(), statNamesList.end(), statName) == statNamesList.end())
@@ -137,6 +143,7 @@ namespace RBX
 		statMap[playerName][statName] = statValue;
 	}
 
+	// Collects every player's team and leaderstats values into the leaderboard data.
 	void LeaderboardData::CompileData()
 	{
 		Network::Players* players = ServiceProvider::find<Network::Players>(context);
@@ -178,6 +185,7 @@ namespace RBX
 		}
 	}
 
+	// Draws the leaderboard grouped by team.
 	void ScoreHud::renderTeamDeathmatchLeaderboard(Adorn* adorn, BoardType mode)
 	{
 		LeaderboardData data(this);
@@ -276,6 +284,7 @@ namespace RBX
 
 // INFERRED: name of 005ad6d0, which collects a script's return values
 
+	// Reads the given number of Lua values from the stack into a new vector.
 	void readReturnValues(std::auto_ptr<std::vector<Reflection::Value> >& values, lua_State* L, unsigned int count)
 	{
 		values.reset(new std::vector<Reflection::Value>(count));
@@ -288,6 +297,7 @@ namespace RBX
 		}
 	}
 
+	// Gathers field names and each player's leaderstats values into the board data.
 	void ScoreHud::BuildBoardData(BoardData& board)
 	{
 		if (!players)

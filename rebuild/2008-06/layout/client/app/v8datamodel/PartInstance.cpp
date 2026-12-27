@@ -1,3 +1,5 @@
+// PartInstance.cpp
+// The Part class: size, shape, surfaces, physics primitive, serialization and resizing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
 #define NATIVE_PRIMITIVE_NATIVE_BODY
@@ -120,6 +122,7 @@ namespace RBX
 		}
 	}
 
+	// Recursively collects every part at or below the instance.
 	// 0059c640
 	void PartInstance::findParts(Instance* instance, std::vector<boost::weak_ptr<RBX::PartInstance> >& parts)
 	{
@@ -230,6 +233,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the transparency and reports the property change.
 	// 0059deb0
 	void PartInstance::setTransparency(float value)
 	{
@@ -341,6 +345,7 @@ namespace RBX
 		}
 	}
 
+	// Draws part adornments and optional sleep state highlighting.
 	void PartInstance::render3dAdorn(Adorn* adorn)
 	{
 		if (partType == Part::CYLINDER_PART || SurfacesNeedAdorn)
@@ -460,6 +465,7 @@ namespace RBX
 		}
 	}
 
+	// Changes the part shape, updating the collision geometry and form factor to match.
 	// 0059eb50
 	void PartInstance::setPartTypeXml(Part::PartType _type)
 	{
@@ -505,6 +511,7 @@ namespace RBX
 		}
 	}
 
+	// Registers the names of the part form factor enum values.
 	// 0059c4a0
 	Reflection::EnumDesc<PartInstance::FormFactor>::EnumDesc()
 	    : EnumDescriptor("FormFactor", typeid(PartInstance::FormFactor))
@@ -527,6 +534,7 @@ namespace RBX
 	    &PartInstance::getRotationalVelocity, &PartInstance::setRotationalVelocity,
 	    Reflection::PropertyDescriptor::STANDARD);
 
+	// Moves the part, cleaning up the rotation and notifying on change.
 	void PartInstance::setCoordinateFrame(const G3D::CoordinateFrame& value)
 	{
 		Primitive* storage = &primitive;
@@ -547,6 +555,7 @@ namespace RBX
 		}
 	}
 
+	// Moves a part from the editor, breaking joints and then rejoining.
 	void PartInstance::setTranslationUi(const G3D::Vector3& value)
 	{
 		G3D::CoordinateFrame current = primitive.getCoordinateFrame();
@@ -599,6 +608,7 @@ namespace RBX
 		}
 	}
 
+	// Sets angular velocity and notifies on change.
 	void PartInstance::setRotationalVelocity(const G3D::Vector3& set)
 	{
 		Velocity vel = primitive.getBody()->getVelocity();
@@ -625,6 +635,7 @@ namespace RBX
 {
 	namespace Reflection
 	{
+		// Reads a CFrame from its position and rotation XML elements.
 		template<>
 		void TypedPropertyDescriptor<G3D::CoordinateFrame>::readValue(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
@@ -661,6 +672,7 @@ namespace RBX
 			}
 		}
 
+		// Writes a coordinate frame property as position and rotation matrix XML elements.
 		// 0059aeb0
 		template<>
 		void TypedPropertyDescriptor<G3D::CoordinateFrame>::writeValue(
@@ -683,6 +695,7 @@ namespace RBX
 
 // INFERRED: RBX::Reflection::EnumPropDescriptor::sub_00448c20 (placeholder name for 00448c20)
 
+		// Sets an enum property from an integer if it is a valid value.
 		template<class Class, typename Enum>
 		bool EnumPropDescriptor<Class, Enum>::sub_00448c20(DescribedBase* instance, int intValue) const
 		{
@@ -745,6 +758,7 @@ namespace RBX
 	Reflection::SignalDesc<PartInstance, void(boost::shared_ptr<Instance>)> PartInstance::event_Touched(
 	    "Touched", "part");
 
+	// Sets Locked on a part, or on every part below another object.
 	void PartInstance::setLocked(Instance* object, bool value)
 	{
 		if (PartInstance* part = dynamic_cast<PartInstance*>(object))
@@ -767,6 +781,7 @@ namespace RBX
 
 namespace RBX
 {
+	// Creates a default grey brick with studs on top and inlets below.
 	PartInstance::PartInstance()
 	    : Base("Part"),
 	      partType(Part::BLOCK_PART),
@@ -795,6 +810,7 @@ namespace RBX
 		primitive.setGuid(guid);
 	}
 
+	// Returns the part that owns a physics primitive.
 	PartInstance* PartInstance::fromPrimitive(Primitive* p)
 	{
 		if (p)
@@ -803,6 +819,7 @@ namespace RBX
 			return NULL;
 	}
 
+	// Converts an array of primitives into an array of their parts.
 	void PartInstance::primitivesToParts(
 	    const G3D::Array<Primitive*>& primitives, G3D::Array<boost::shared_ptr<PartInstance> >& parts)
 	{
@@ -874,6 +891,7 @@ namespace RBX
 
 namespace
 {
+	// Resets the network send state for a part.
 	void resetPhysicsItem(RBX::Network::PhysicsSender::PartItem& item)
 	{
 		item.lastFrame = item.part->getCoordinateFrame();
@@ -881,6 +899,7 @@ namespace
 		item.lastSendStep = 0;
 	}
 
+	// Returns true if the part is inside the given character model.
 	bool isCharacterPart(const boost::shared_ptr<RBX::PartInstance>& part, RBX::ModelInstance* character)
 	{
 		for (RBX::Instance* node = part->getParent(); node; node = node->getParent())
@@ -896,6 +915,7 @@ namespace RBX
 {
 	namespace Reflection
 	{
+		// Declares the Ball, Block and Cylinder enum names.
 		template<>
 		EnumDesc<Part::PartType>::EnumDesc() : EnumDescriptor("PartType", typeid(Part::PartType))
 		{
@@ -995,6 +1015,7 @@ namespace RBX
 		shouldRenderSetDirty();
 	}
 
+	// Sets the part's transform from the physics side and marks the change for saving.
 	// 005997f0
 	void PartInstance::setPhysics(const G3D::CoordinateFrame& value)
 	{
@@ -1048,6 +1069,7 @@ namespace RBX
 		return primitive.getElasticity();
 	}
 
+	// Returns the point on the part's bottom face used to align it to the grid.
 	// 005993e0
 	G3D::CoordinateFrame PartInstance::worldSnapLocation() const
 	{
@@ -1071,6 +1093,7 @@ namespace RBX
 		return Math::fuzzyEq(myCoord, myCoordSnapped, 0.00001, 0.00001);
 	}
 
+	// Returns the surface types of all six faces.
 	// 00599220
 	Vector6<SurfaceType> Surfaces::surf6() const
 	{
@@ -1160,6 +1183,7 @@ namespace RBX
 		shouldRenderSetDirty();
 	}
 
+	// Adds or removes the part's primitive as it moves into or out of a workspace world.
 	// 0059aae0
 	void PartInstance::onAncestorChanged(const AncestorChanged& event)
 	{
@@ -1242,6 +1266,7 @@ namespace RBX
 		return primitive.getCoordinateFrame();
 	}
 
+	// Resizes a part along one face, moving it so the opposite face stays put.
 	bool PartInstance::resize(NormalId normal, int amount)
 	{
 		if (amount == 0)
@@ -1307,6 +1332,7 @@ template boost::function0<RBX::worker_thread::work_result, std::allocator<boost:
 
 namespace RBX
 {
+	// Returns the face and surface hit by a ray.
 	Surface* PartInstance::getSurface(const G3D::Ray& source, int& faceIndex)
 	{
 		const G3D::CoordinateFrame& frame = primitive.getCoordinateFrame();
@@ -1337,6 +1363,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Returns true if the part is held by rigid joints from above and below.
 	bool PartInstance::lockedInPlace() const
 	{
 		bool above = false, below = false;
@@ -1363,6 +1390,7 @@ namespace RBX
 		return above && below;
 	}
 
+	// Renames the part and gives a torso a different primitive setting from other parts.
 	// 00598c20
 	void PartInstance::setName(const std::string& name)
 	{

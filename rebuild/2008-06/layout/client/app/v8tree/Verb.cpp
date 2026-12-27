@@ -1,8 +1,11 @@
+// Verb.cpp
+// Named command (verb) containers with lookup through parent containers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "StandardVerbs.h"
 
 namespace RBX
 {
+	// Deletes all registered verbs.
 	VerbContainer::~VerbContainer()
 	{
 		while (verbs.begin() != verbs.end())
@@ -16,6 +19,7 @@ namespace RBX
 		return getVerb(Name::lookup(name));
 	}
 
+	// Finds a verb by name here or in a parent container.
 	Verb* VerbContainer::getVerb(const Name& name)
 	{
 		if (Name::getNullName() == name)

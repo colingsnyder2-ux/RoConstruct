@@ -1,3 +1,5 @@
+// SafeChat.cpp
+// Safe chat menu tree loaded from XML, with lookup of a message by menu code.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "GuiHud2008/GuiBuilder2008.h"
 #include <boost/algorithm/string/trim.hpp>
@@ -51,6 +53,7 @@ namespace RBX
 		std::for_each(children.begin(), children.end(), &del);
 	}
 
+	// Recursively builds the safe chat option tree from the utterance elements in the XML.
 	// 00658360
 	void SafeChat::loadChildren(ChatOption* parent, const XmlElement* parentElement)
 	{
@@ -67,6 +70,7 @@ namespace RBX
 		}
 	}
 
+	// Walks the option tree by the menu indices in the code and returns that message text.
 	// 006584e0
 	std::string SafeChat::getMessage(std::vector<std::string> code)
 	{
@@ -85,6 +89,7 @@ namespace RBX
 		return option->text;
 	}
 
+	// Loads the safe chat option tree from its XML file.
 	// 00658660
 	void SafeChat::loadChatTree()
 	{

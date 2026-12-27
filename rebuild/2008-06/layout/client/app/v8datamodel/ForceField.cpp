@@ -1,3 +1,5 @@
+// ForceField.cpp
+// ForceField: protective sparkle effect drawn over its parent's parts.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/ForceField.h"
 #include "v8datamodel/PartInstance.h"
@@ -38,6 +40,7 @@ static void renderPart(boost::shared_ptr<Instance> instance, Adorn* adorn, int c
 
 namespace RBX
 {
+	// Returns true if the instance has a force field as a direct child.
 	// 0062d310
 	bool ForceField::hasForceField(Instance* instance)
 	{
@@ -78,6 +81,7 @@ namespace RBX
 		return dynamic_cast<const Workspace*>(instance) == NULL;
 	}
 
+	// Draws the animated force field over every part of the parent model.
 	void ForceField::render3dAdorn(Adorn* adorn)
 	{
 		Instance* parent = getParent();
@@ -92,6 +96,7 @@ namespace RBX
 		rendered = true;
 	}
 
+	// Sets full render importance on every part under the instance.
 	// 0045c600 (INFERRED name).
 	void setCharacterRenderImportance(Instance* instance)
 	{

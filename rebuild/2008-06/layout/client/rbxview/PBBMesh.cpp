@@ -1,3 +1,5 @@
+// PBBMesh.cpp
+// Builds box part meshes and their shadow geometry.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /GS- /EHsc /MD /fp:fast /I{headers}/variants/pbb-surface-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #include "ViewNew/PBBMesh.h"
@@ -9,6 +11,7 @@ namespace RBX
 {
 	namespace ViewNew
 	{
+		// Builds the full box mesh with surface types, plus a shadow box when shadows are on.
 		PBBMesh::PBBMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes)
 		{
 			{
@@ -24,6 +27,7 @@ namespace RBX
 				buildShadowBox(size * 0.5f, shadowVertices, shadowIndices);
 		}
 
+		// Builds only one box face for a decal.
 		PBBMesh::PBBMesh(const G3D::Vector3& size, NormalId decalFace)
 		{
 			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
@@ -34,6 +38,7 @@ namespace RBX
 			builder.buildFace(decalFace, LevelBuilder::Decal);
 		}
 
+		// Builds one box face with tiled texture coordinates.
 		PBBMesh::PBBMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
 		{
 			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
@@ -65,6 +70,7 @@ struct RefCount
 	RefNode* nodes;
 };
 
+// Releases a counted reference, notifying weak holders and destroying the object at zero.
 static void releaseRef(RefCount** slot)
 {
 	RefCount* rc = *slot;

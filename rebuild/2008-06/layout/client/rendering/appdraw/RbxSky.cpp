@@ -1,3 +1,5 @@
+// RbxSky.cpp
+// Ogre sky: stars, sun, moon and background colour driven by time-of-day lighting.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreRbx/RbxSky2008.h"
 #include "OgreRbx/VisualEngine2008.h"
@@ -17,6 +19,7 @@
 
 namespace Ogre
 {
+	// Loads the sky textures and creates the sun, moon and star materials and geometry.
 	RbxSky::RbxSky(SceneManager* sceneManager, const String& path, bool enabled)
 	    : mSunRaysVisible(false),
 	      mEnabled(enabled)
@@ -130,6 +133,7 @@ namespace Ogre
 
 	RbxSky::~RbxSky() {}
 
+	// Keeps the sky centred on the camera and queues it behind the scene.
 	void RbxSky::update(Camera* camera, RenderQueue* queue, RenderQueueGroupID)
 	{
 		Vector3 position = camera->getDerivedPosition();
@@ -163,6 +167,7 @@ namespace Ogre
 		}
 	}
 
+	// Sets the background colour and updates the sun, moon and stars.
 	void RbxSky::setLighting(VisualEngine* engine, const G3D::LightingParameters& lighting)
 	{
 		engine->viewport->setBackgroundColour(
@@ -174,6 +179,7 @@ namespace Ogre
 		}
 	}
 
+	// Shows and fades the stars and places the moon based on the lighting.
 	void RbxSky::updateMoonAndStars(VisualEngine*, const G3D::LightingParameters& lighting)
 	{
 		if (lighting.moonPosition.y > -.3f)
@@ -212,6 +218,7 @@ namespace Ogre
 		mMoonPosition = Vector3(world.x, world.y, world.z);
 	}
 
+	// Positions and tints the sun, fading it near the horizon.
 	void RbxSky::updateSun(VisualEngine*, const G3D::LightingParameters& lighting)
 	{
 		G3D::Vector3 sun = lighting.physicallyCorrect ? lighting.trueSunPosition : lighting.sunPosition;

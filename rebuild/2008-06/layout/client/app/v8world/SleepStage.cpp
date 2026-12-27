@@ -1,3 +1,5 @@
+// SleepStage.cpp
+// Physics stage that decides which assemblies sleep or wake and which contacts are stepped.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define RBX_PROFILING_MARK_NOINLINE
 #undef _RELEASEASSERT
@@ -11,6 +13,7 @@
 
 namespace RBX
 {
+	// Wakes or sleeps assemblies, then steps the next stage.
 	void SleepStage::stepWorld(int worldStepId, int newUiStepId, bool newThrottling, bool moveBodiesTest)
 	{
 		throttling = newThrottling;
@@ -22,6 +25,7 @@ namespace RBX
 		getDownstream()->stepWorld(worldStepId, uiStepId, throttling, moveBodiesTest);
 	}
 
+	// Wakes every pending or sleeping assembly.
 	void SleepStage::wakeAllAssemblies()
 	{
 		wakeAssemblies(wakePending, 0, Sim::WAKE_PENDING);
@@ -30,6 +34,7 @@ namespace RBX
 		wakeAssemblies(sleepingDeeply, 0, Sim::SLEEPING_DEEPLY);
 	}
 
+	// Reports contact counts for statistics.
 	int SleepStage::getMetric(MetricType metricType)
 	{
 		switch (metricType)
@@ -45,6 +50,7 @@ namespace RBX
 		}
 	}
 
+	// Returns true if the assembly is awake or about to wake.
 	static inline bool isMovingInline(Assembly* a)
 	{
 		SleepInfo* info = a->getSleepInfo();
@@ -59,6 +65,7 @@ namespace RBX
 		return isMovingInline(a0) || isMovingInline(a1);
 	}
 
+	// Steps contacts involving moving assemblies and updates their touch state.
 	void SleepStage::stepContacts(ContactList& contacts)
 	{
 		for (int i = 0; i < contacts.size(); i++)
@@ -118,6 +125,7 @@ namespace RBX
 		toTouchingSleeping.resize(0);
 	}
 
+	// Runs one step of waking, collision, joints and sleep checks.
 	void SleepStage::stepContactsAndSleep(int worldStepId)
 	{
 		{
@@ -149,6 +157,7 @@ namespace RBX
 		return a->inPipeline() && a->inOrDownstreamOfStage(this) ? a->getSleepInfo()->state : Sim::ANCHORED;
 	}
 
+	// Returns true if an awake assembly is moving too much for neighbours to sleep.
 	bool SleepStage::preventNeighborSleep(Assembly* a)
 	{
 		if (getState(a) == Sim::AWAKE)
@@ -162,6 +171,7 @@ namespace RBX
 		return false;
 	}
 
+	// Queues a wake, optionally spreading to neighbours.
 	void SleepStage::onWakeUpRequest(Assembly* a, bool recursive)
 	{
 		if (a->inPipeline() && a->inOrDownstreamOfStage(this))
@@ -178,6 +188,7 @@ namespace RBX
 		}
 	}
 
+	// Returns the assembly set that holds a given state.
 	SleepStage::AssemblySet* SleepStage::stateToSet(Sim::AssemblyState state)
 	{
 		switch (state)
@@ -197,6 +208,7 @@ namespace RBX
 		}
 	}
 
+	// Moves an assembly between state sets and applies the side effects.
 	void SleepStage::changeAssemblyState(Assembly* a, Sim::AssemblyState newState)
 	{
 		Sim::AssemblyState oldState = getState(a);
@@ -234,6 +246,7 @@ namespace RBX
 		a->getSleepInfo()->state = newState;
 	}
 
+	// Starts or stops stepping a joint and passes it downstream or back.
 	void SleepStage::changeJointState(Joint* j, Sim::EdgeState newState)
 	{
 		bool wasStepping = j->getEdgeState() == Sim::STEPPING, isStepping = newState == Sim::STEPPING;
@@ -255,6 +268,7 @@ namespace RBX
 		j->setEdgeState(newState);
 	}
 
+	// Applies a new state to each joint.
 	void SleepStage::changeJointState(const std::vector<Joint*>& joints, Sim::EdgeState newState)
 	{
 		for (unsigned int i = 0; i < joints.size(); i++)
@@ -263,6 +277,7 @@ namespace RBX
 		}
 	}
 
+	// Applies a new state to each contact.
 	void SleepStage::changeContactState(const std::vector<Contact*>& contacts, Sim::EdgeState newState)
 	{
 		for (unsigned int i = 0; i < contacts.size(); i++)
@@ -271,6 +286,7 @@ namespace RBX
 		}
 	}
 
+	// Applies a new state to each assembly.
 	void SleepStage::changeAssemblyState(const std::vector<Assembly*>& assemblies, Sim::AssemblyState newState)
 	{
 		for (unsigned int i = 0; i < assemblies.size(); i++)
@@ -279,6 +295,7 @@ namespace RBX
 		}
 	}
 
+	// Marks an assembly to wake next step.
 	void SleepStage::wakeEvent(Assembly* a)
 	{
 		Sim::AssemblyState state = getState(a);
@@ -289,6 +306,7 @@ namespace RBX
 		}
 	}
 
+	// Marks an assembly and its neighbours to wake.
 	void SleepStage::recursiveWakeEvent(Assembly* a)
 	{
 		Sim::AssemblyState state = getState(a);
@@ -299,6 +317,7 @@ namespace RBX
 		}
 	}
 
+	// Wakes assemblies when a contact is touched.
 	void SleepStage::touchEvent(Contact* c)
 	{
 		for (int i = 0; i < 2; i++)
@@ -308,6 +327,7 @@ namespace RBX
 		}
 	}
 
+	// Wakes both assemblies of an edge.
 	void SleepStage::wakeEvent(Edge* e)
 	{
 		for (int i = 0; i < 2; i++)
@@ -316,6 +336,7 @@ namespace RBX
 		}
 	}
 
+	// Moves a sleeping edge back to its active state.
 	void SleepStage::wakeEdge(Edge* e)
 	{
 		Sim::EdgeState state = e->getEdgeState();
@@ -337,6 +358,7 @@ namespace RBX
 		}
 	}
 
+	// Changes a contact's state, updating the stepping list and kernel.
 	void SleepStage::changeContactState(Contact* c, Sim::EdgeState newState)
 	{
 		Sim::EdgeState currentState = c->getEdgeState();
@@ -404,6 +426,7 @@ namespace RBX
 		c->setEdgeState(newState);
 	}
 
+	// Accepts a new contact or joint.
 	void SleepStage::onEdgeAdded(Edge* e)
 	{
 		Assembly* a0 = e->getPrimitive(0)->getAssemblyNoCheck();
@@ -424,6 +447,7 @@ namespace RBX
 		}
 	}
 
+	// Removes a contact or joint, waking what it touched.
 	void SleepStage::onEdgeRemoving(Edge* e)
 	{
 		if (e->getEdgeType() == Edge::CONTACT)
@@ -453,6 +477,7 @@ namespace RBX
 		e->removeFromStage(this);
 	}
 
+	// Sets up sleep info for a new assembly and queues it to wake.
 	void SleepStage::onAssemblyAdded(Assembly* a)
 	{
 		a->putInStage(this);
@@ -462,6 +487,7 @@ namespace RBX
 		getWorld()->notifyAssemblyPhysics(a, true);
 	}
 
+	// Removes an assembly and deletes its sleep info.
 	void SleepStage::onAssemblyRemoving(Assembly* a)
 	{
 		changeAssemblyState(a, Sim::REMOVED);
@@ -472,6 +498,7 @@ namespace RBX
 		a->removeFromStage(this);
 	}
 
+	// Wakes an assembly and its neighbours out to a limited depth.
 	void SleepStage::wakeAssemblyAndNeighbors(Assembly* a, std::deque<Assembly*>& toWake, int recurseDepth)
 	{
 		Sim::AssemblyState state = getState(a);
@@ -519,6 +546,7 @@ namespace RBX
 		}
 	}
 
+	// Wakes a set of assemblies and spreads to neighbours.
 	void SleepStage::wakeAssemblies(const AssemblySet& assemblies, int recurseDepth, Sim::AssemblyState state)
 	{
 		std::deque<Assembly*> toWake;
@@ -550,6 +578,7 @@ namespace RBX
 		return !Primitive::disableSleep && a->getCanSleep();
 	}
 
+	// Decides whether an assembly should be awake or sleeping from itself and neighbours.
 	Sim::AssemblyState SleepStage::computeAssemblyState(Assembly* a)
 	{
 		if (!computeCanSleep(a))
@@ -589,6 +618,7 @@ namespace RBX
 		return Sim::SLEEPING_CHECKING;
 	}
 
+	// Returns true if the assembly is still and no neighbour keeps it awake.
 	bool SleepStage::shouldSleep(Assembly* a)
 	{
 		if (!computeCanSleep(a))
@@ -622,6 +652,7 @@ namespace RBX
 		return true;
 	}
 
+	// Returns true if the assembly is awake or about to wake.
 	bool SleepStage::isMoving(Assembly* a)
 	{
 		SleepInfo* info = a->getSleepInfo();
@@ -642,6 +673,7 @@ namespace RBX
 		return a->getRootClump()->getRootPrimitive()->getBody()->getCanThrottle();
 	}
 
+	// Steps joints on moving assemblies.
 	void SleepStage::stepJoints()
 	{
 		JointSet::iterator it;
@@ -666,6 +698,7 @@ namespace RBX
 		toSleepingJoints.resize(0);
 	}
 
+	// Counts quiet steps on awake assemblies and puts them to sleep.
 	void SleepStage::stepAssembliesAwake()
 	{
 		for (AssemblySet::iterator it = awake.begin(); it != awake.end(); ++it)
@@ -694,6 +727,7 @@ namespace RBX
 		toSleepingChecking.resize(0);
 	}
 
+	// Rechecks assemblies that are checking sleep and changes their state.
 	void SleepStage::stepAssembliesSleepingChecking()
 	{
 		for (AssemblySet::iterator it = sleepingChecking.begin(); it != sleepingChecking.end(); ++it)
@@ -738,6 +772,7 @@ namespace
 
 namespace RBX
 {
+	// Returns true if the assembly moved enough to force neighbours awake.
 	bool SleepStage::forceNeighborAwake(Assembly* a)
 	{
 		G3D::CoordinateFrame cofm = a->getRootClump()->getRootPrimitive()->getBody()->getBranchCofmCoordinateFrame();
@@ -748,6 +783,7 @@ namespace RBX
 		return !withinTolerance;
 	}
 
+	// Returns true if the assembly is still enough to let neighbours sleep.
 	bool SleepStage::okNeighborSleep(Assembly* a)
 	{
 		G3D::CoordinateFrame cofm = a->getRootClump()->getRootPrimitive()->getBody()->getBranchCofmCoordinateFrame();
@@ -756,6 +792,7 @@ namespace RBX
 		return a->getSleepInfo()->runningAverageState.withinTolerance(cofm, radius, sleepTolerance());
 	}
 
+	// Updates the movement average and returns true if within sleep tolerance.
 	bool SleepStage::computeShouldSleep(Assembly* a)
 	{
 		G3D::CoordinateFrame cofm = a->getRootClump()->getRootPrimitive()->getBody()->getBranchCofmCoordinateFrame();

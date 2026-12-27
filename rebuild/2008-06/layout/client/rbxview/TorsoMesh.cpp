@@ -1,3 +1,5 @@
+// TorsoMesh.cpp
+// Builds the tapered character torso mesh for surfaces, decals and textures.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #include "ViewNew/TorsoMesh.h"
@@ -16,6 +18,7 @@ namespace RBX
 		public:
 			DeformFrontBack(float inset, float shoulderInset) : inset(inset), shoulderInset(shoulderInset) {}
 
+			// Shapes torso vertices with edge insets and tapered shoulders, adjusting texture coordinates.
 			void operator()(
 			    G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2& tex, const G3D::Vector3&, const G3D::Vector2int16&)
 			{
@@ -50,6 +53,7 @@ namespace RBX
 		public:
 			DeformSide(float inset, float shoulderInset) : inset(inset), shoulderInset(shoulderInset) {}
 
+			// Shapes top or side vertices, pulling the upper edge back for the shoulder.
 			void operator()(
 			    G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2&, const G3D::Vector3&, const G3D::Vector2int16&)
 			{
@@ -75,6 +79,7 @@ namespace RBX
 		public:
 			DeformTop(float inset, float shoulderInset) : inset(inset), shoulderInset(shoulderInset) {}
 
+			// Shapes vertices of another torso face, narrowing them and shifting texture coordinates.
 			void operator()(
 			    G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2& tex, const G3D::Vector3&, const G3D::Vector2int16&)
 			{
@@ -95,6 +100,7 @@ namespace RBX
 			}
 		};
 
+		// Generates the vertex grid and quads for the torso's bottom face.
 		template<>
 		void LevelBuilder::buildFace<NORM_Y_NEG, TorsoBuilder>(TorsoBuilder function, G3D::Rect2D rect,
 		    const float depth, G3D::Vector2 textureOrigin, G3D::Vector2 textureExtent, const int axis,
@@ -184,6 +190,7 @@ namespace RBX
 
 		static const float bevel = 0.065f; // 008270f8
 
+		// Builds all torso faces.
 		TorsoMesh::TorsoMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes)
 		{
 			float shoulderInset = size.z * 0.3f;
@@ -193,6 +200,7 @@ namespace RBX
 			builder.build(LevelBuilder::Surface);
 		}
 
+		// Builds one torso face for a decal.
 		TorsoMesh::TorsoMesh(const G3D::Vector3& size, NormalId decalFace)
 		{
 			float shoulderInset = size.z * 0.3f;
@@ -204,6 +212,7 @@ namespace RBX
 			builder.buildFace(decalFace, LevelBuilder::Decal);
 		}
 
+		// Builds one torso face with a tiled texture.
 		TorsoMesh::TorsoMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
 		{
 			float shoulderInset = size.z * 0.3f;

@@ -1,8 +1,11 @@
+// XmlElement.cpp
+// XML element tree and typed name-value pairs that convert from text on demand.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8xml/XmlSerializer.h"
 #include "util/TextureId.h"
 #include "util/MeshId.h"
 
+// Returns true if the element has an xsi:nil attribute set.
 // 0057c810
 bool XmlElement::isXsiNil() const
 {
@@ -21,6 +24,7 @@ bool XmlElement::isXsiNil() const
 	return xsiNilAttribute && xsiNilAttribute->getValue(isXsiNil) && isXsiNil;
 }
 
+// Returns the index for an instance handle, assigning the next one if it is new.
 // 0057cf50
 int XmlWriter::getHandleIndex(RBX::InstanceHandle h)
 {
@@ -67,6 +71,7 @@ const RBX::Name& tag_null = RBX::Name::declare("null", 1); // 007f3c00
 const RBX::Name& tag_mimeType = RBX::Name::declare("mimeType", 48); // 007f3c20
 const RBX::Name& tag_xsinoNamespaceSchemaLocation = RBX::Name::declare("xsi:noNamespaceSchemaLocation", 49); // 007f3c40
 
+// True if the stored name or string equals the given name.
 bool XmlNameValuePair::isValueEqual(const RBX::Name* value) const
 {
 	switch (valueType)
@@ -83,6 +88,7 @@ bool XmlNameValuePair::isValueEqual(const RBX::Name* value) const
 	}
 }
 
+// Gets the value if it is stored as a string.
 bool XmlNameValuePair::getValue(std::string& value) const
 {
 	if (valueType == STRING)
@@ -94,6 +100,7 @@ bool XmlNameValuePair::getValue(std::string& value) const
 	return false;
 }
 
+// Gets the value as a name, converting and caching a string.
 bool XmlNameValuePair::getValue(const RBX::Name*& value) const
 {
 	if (valueType == NAME)
@@ -119,6 +126,7 @@ bool XmlNameValuePair::getValue(const RBX::Name*& value) const
 	return false;
 }
 
+// Gets the value as an integer, converting and caching a string.
 bool XmlNameValuePair::getValue(int& value) const
 {
 	if (valueType == INT)
@@ -142,6 +150,7 @@ bool XmlNameValuePair::getValue(int& value) const
 	return false;
 }
 
+// Reads the value as a double, converting and caching from float or string.
 // 0057c670: reads a DOUBLE.
 bool XmlNameValuePair::getValue(double& value) const
 {
@@ -171,6 +180,7 @@ bool XmlNameValuePair::getValue(double& value) const
 	return false;
 }
 
+// Frees whatever the current value type owns.
 void XmlNameValuePair::clearValue() const
 {
 	switch (valueType)
@@ -189,6 +199,7 @@ void XmlNameValuePair::clearValue() const
 	valueType = NONE;
 }
 
+// Returns the first child with a tag, or null.
 const XmlElement* XmlElement::findFirstChildByTag(const RBX::Name& _tag) const
 {
 	for (const XmlElement* child = firstChild(); child != NULL; child = child->nextSibling())
@@ -202,6 +213,7 @@ const XmlElement* XmlElement::findFirstChildByTag(const RBX::Name& _tag) const
 	return NULL;
 }
 
+// Returns the next sibling with the same tag, or null.
 const XmlElement* XmlElement::findNextChildWithSameTag(const XmlElement* node) const
 {
 	for (const XmlElement* next = node->nextSibling(); next != NULL; next = next->nextSibling())
@@ -215,6 +227,7 @@ const XmlElement* XmlElement::findNextChildWithSameTag(const XmlElement* node) c
 	return NULL;
 }
 
+// Returns the attribute with a tag, or null.
 const XmlAttribute* XmlElement::findAttribute(const RBX::Name& name) const
 {
 	for (const XmlAttribute* attribute = attributes.firstChild(); attribute != NULL;
@@ -229,6 +242,7 @@ const XmlAttribute* XmlElement::findAttribute(const RBX::Name& name) const
 	return NULL;
 }
 
+// Returns the attribute with a tag as a modifiable pointer, or null.
 XmlAttribute* XmlElement::findAttribute(const RBX::Name& name)
 {
 	for (XmlAttribute* attribute = attributes.firstChild(); attribute != NULL; attribute = attribute->nextSibling())
@@ -283,6 +297,7 @@ namespace RBX
 	}
 }
 
+// Converts the stored value of any type to text.
 std::string XmlNameValuePair::toString(XmlWriter* writer) const
 {
 	switch (valueType)
@@ -325,6 +340,7 @@ std::string XmlNameValuePair::toString(XmlWriter* writer) const
 	}
 }
 
+// Reads the value as a content id, converting from a string if needed.
 // 0057c3d0
 bool XmlNameValuePair::getValue(RBX::ContentId& value) const
 {
@@ -346,6 +362,7 @@ bool XmlNameValuePair::getValue(RBX::ContentId& value) const
 	return false;
 }
 
+// Reads the value as an unsigned integer, converting from a string if needed.
 // 0057c550
 bool XmlNameValuePair::getValue(unsigned& value) const
 {
@@ -369,6 +386,7 @@ bool XmlNameValuePair::getValue(unsigned& value) const
 	return false;
 }
 
+// Reads the value as a bool, converting from a string if needed.
 // 0057c5b0
 bool XmlNameValuePair::getValue(bool& value) const
 {
@@ -392,6 +410,7 @@ bool XmlNameValuePair::getValue(bool& value) const
 	return false;
 }
 
+// Reads the value as a float, converting from a string if needed.
 // 0057c610
 bool XmlNameValuePair::getValue(float& value) const
 {
@@ -415,6 +434,7 @@ bool XmlNameValuePair::getValue(float& value) const
 	return false;
 }
 
+// Reads the value as an instance handle, treating the null reference text as empty.
 // 0057c6e0
 bool XmlNameValuePair::getValue(RBX::InstanceHandle& value) const
 {
@@ -446,6 +466,7 @@ bool XmlNameValuePair::getValue(RBX::InstanceHandle& value) const
 	return false;
 }
 
+// Swaps a handle value for its mapped replacement, if there is one.
 // 00591c60
 void XmlNameValuePair::replaceHandles(const std::map<RBX::Instance*, RBX::InstanceHandle>& handles)
 {

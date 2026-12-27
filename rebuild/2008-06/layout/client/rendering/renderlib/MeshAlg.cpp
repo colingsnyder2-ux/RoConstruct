@@ -1,3 +1,5 @@
+// MeshAlg.cpp
+// Builds welded shadow-volume geometry from a mesh level.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/RenderBaseMesh.h"
 
@@ -5,6 +7,7 @@ namespace RBX
 {
 	namespace RenderBase
 	{
+		// Merges duplicate vertices and records face and edge adjacency for shadow extrusion.
 		void Mesh::computeShadowSurface(const LevelRef& level)
 		{
 			shadowSurface.dropShadowGeometry = level;

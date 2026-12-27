@@ -1,3 +1,5 @@
+// GlobalSettings.cpp
+// Loads and saves the user's global settings XML file.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/FileSystem.h"
 #include "metadata-load/v8xml/SerializerV2.h"
@@ -9,6 +11,7 @@ namespace RBX
 {
 	const char sGlobalSettings[] = "GlobalSettings"; // 0082ef38
 
+	// Returns the path of the settings file in the user's application data folder.
 	static std::string getSettingsFileName()
 	{
 		std::string result = FileSystem::getUserAppDataDirectory(true, NULL);
@@ -30,6 +33,7 @@ namespace RBX
 		::DeleteFileA(getSettingsFileName().c_str());
 	}
 
+	// Reads the settings file, if present, into the settings tree.
 	void GlobalSettings::loadState()
 	{
 		std::string fileName = getSettingsFileName();
@@ -51,6 +55,7 @@ namespace RBX
 		}
 	}
 
+	// Writes the settings tree to the settings file.
 	void GlobalSettings::saveState()
 	{
 		std::string fileName = getSettingsFileName();
@@ -63,6 +68,7 @@ namespace RBX
 		writer.serialize(root.get());
 	}
 
+	// Returns the one shared settings object, creating it on first use.
 	boost::shared_ptr<GlobalSettings> GlobalSettings::singleton()
 	{
 		boost::recursive_mutex::scoped_lock lock(mutex);

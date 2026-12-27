@@ -1,3 +1,5 @@
+// Utilities.cpp
+// String conversions for bool, integer and double values.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <boost/lexical_cast.hpp>
 #include "util/Utilities.h"
@@ -10,6 +12,7 @@ namespace RBX
 		return value ? "true" : "false";
 	}
 
+	// Parses true or false in the common capitalisations.
 	template<>
 	bool StringConverter<bool>::convertToValue(const std::string& text, bool& value)
 	{
@@ -26,6 +29,7 @@ namespace RBX
 		return false;
 	}
 
+	// Formats an int as text.
 	template<>
 	std::string StringConverter<int>::convertToString(const int& value)
 	{
@@ -34,6 +38,7 @@ namespace RBX
 		return buffer;
 	}
 
+	// Formats an unsigned int as text.
 	template<>
 	std::string StringConverter<unsigned int>::convertToString(const unsigned int& value)
 	{
@@ -42,6 +47,7 @@ namespace RBX
 		return buffer;
 	}
 
+	// Parses an unsigned int, returning false on bad input.
 	template<>
 	bool StringConverter<unsigned int>::convertToValue(const std::string& text, unsigned int& value)
 	{
@@ -60,6 +66,7 @@ namespace RBX
 		return false;
 	}
 
+	// Formats a double, spelling out infinity and NaN.
 	template<>
 	std::string StringConverter<double>::convertToString(const double& value)
 	{

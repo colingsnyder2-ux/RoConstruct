@@ -1,3 +1,5 @@
+// OgreVisualEngine.cpp
+// Sets up the Ogre renderer and culls, orders and throttles the world entity's parts.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
@@ -28,6 +30,7 @@ namespace Ogre
 	static DWORD sVideoMemory;       // 0097db4c
 	static bool sVideoMemoryQueried; // 0097db50
 
+	// Queries video memory through DirectDraw once and returns the cached value.
 	// 00678510 (callers 0045cc97, 0045d4fa, 0045e29a, 00670d5f, 0067ac33)
 	DWORD getVideoMemory()
 	{
@@ -65,6 +68,7 @@ namespace Ogre
 		}
 	}
 
+	// Unloads resources that nothing else references, keeping names that match the patterns.
 	// 006792b0 (destructor 0067a1fd / 0067a240 / 0067a283, and 007aeb1b)
 	void releaseUnusedResources(ResourceManager& manager, const String& type, const StringVector& keepPatterns)
 	{
@@ -104,6 +108,7 @@ namespace Ogre
 		}
 	}
 
+	// Logs every resource in a manager with its reference count and group.
 	// 00678e20 (destructor 0067a2bb / 0067a2f3 / 0067a32b)
 	void dumpResources(ResourceManager& manager, const String& type)
 	{
@@ -142,6 +147,7 @@ namespace Ogre
 		return &frames[index % 100];
 	}
 
+	// Returns the median of the last n frame times, or -1 if there are too few.
 	// 00679990 (RbxEntity 0067de8c)
 	float FrameHistory::median(int n)
 	{
@@ -166,6 +172,7 @@ namespace Ogre
 	{
 	}
 
+	// Tears down the scene and render target and releases unused Ogre resources.
 	// 0067a130
 	VisualEngine::~VisualEngine()
 	{
@@ -213,6 +220,7 @@ namespace Ogre
 			    "RBX sm2sph c=" + StringConverter::toString(RbxSceneNode::spheres->size()));
 	}
 
+	// Creates the Ogre root, render system, window, scene manager and resources.
 	void VisualEngine::initialize(int api, HWND hwnd, int width, int height, int antialiasMode, std::string logFile)
 	{
 		try
@@ -520,6 +528,7 @@ namespace Ogre
 		bool operator<(const RankedSubIndex& rhs) const { return priority < rhs.priority; }
 	};
 
+	// Culls parts against the camera and limits shadow work when frame time changes.
 	void RbxEntity::updateForCamera(Camera* camera)
 	{
 		RbxSceneNode* node = dynamic_cast<RbxSceneNode*>(getParentNode());

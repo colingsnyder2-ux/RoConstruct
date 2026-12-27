@@ -1,3 +1,5 @@
+// NetworkIDObject.cpp
+// RakNet library: base class giving objects network-wide IDs.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 /// \file
 ///

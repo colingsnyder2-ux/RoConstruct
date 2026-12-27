@@ -1,3 +1,5 @@
+// MovingNoPhysicsBase.cpp
+// Humanoid movement without physics: the torso is joint-anchored and moved by hand.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_SIMJOB_PENDING
 #include "v8datamodel/PartInstance.h"
@@ -70,6 +72,7 @@ namespace RBX
 			return getTorsoAssembly();
 		}
 
+		// Unanchors the torso and removes this controller from the sim and physics services.
 		void MovingNoPhysicsBase::release()
 		{
 			if (torso->getPrimitive())
@@ -80,6 +83,7 @@ namespace RBX
 			torso.reset();
 		}
 
+		// Anchors the torso, watches its ancestry and registers it with the physics service.
 		MovingNoPhysicsBase::MovingNoPhysicsBase(Humanoid* humanoid) : Base(humanoid), physicsService(0)
 		{
 			torso = shared_from(humanoid->getTorsoSlow());
@@ -96,6 +100,7 @@ namespace RBX
 			Humanoid::event_Running.fire(humanoid, 0.0f);
 		}
 
+		// Moves and turns the anchored torso frame toward the walk velocity and floor height.
 		void MovingNoPhysicsBase::onStep(float dt, Controller* controller) // 0066f2c0
 		{
 			Primitive* body = getHumanoid()->getTorsoPrimitive();
@@ -133,6 +138,7 @@ namespace RBX
 			applyFloorImpulse(dt);
 		}
 
+		// Releases the torso if it is no longer the humanoid's torso.
 		void MovingNoPhysicsBase::onTorsoAncestryChanged()
 		{
 			PartInstance* current = getHumanoid()->getTorsoSlow();

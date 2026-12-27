@@ -1,5 +1,6 @@
+// Crypto.cpp
+// G3D checksum and hashing helpers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\G3Dcpp\\Crypto.cpp"
 /**
  @file Crypto.cpp

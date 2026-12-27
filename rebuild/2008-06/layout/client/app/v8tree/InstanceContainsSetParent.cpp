@@ -1,3 +1,5 @@
+// InstanceContainsSetParent.cpp
+// Ancestry test and reparenting for Instance.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define ROC_CHILDADDED_IMPLICIT_COPY
 #include <algorithm>
@@ -18,6 +20,7 @@ namespace RBX
 		ChildRemoved(Instance* value) : child(shared_from(value)) {}
 	};
 
+	// Returns true if the given instance is this one or inside it.
 	bool Instance::contains(const Instance* child) const
 	{
 		while (child)
@@ -29,6 +32,7 @@ namespace RBX
 		return false;
 	}
 
+	// Reparents the instance, rejecting cycles and raising the tree events.
 	void Instance::setParent(Instance* newParent)
 	{
 		Instance* previousParent = parent;

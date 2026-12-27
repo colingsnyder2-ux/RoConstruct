@@ -1,3 +1,5 @@
+// DragUtilities.cpp
+// Helpers for dragging parts: unjoining, grid cleanup, moving and searching for free space.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "tool/DragUtilities.h"
 #include "v8datamodel/PartInstance.h"
@@ -7,6 +9,7 @@
 
 namespace RBX
 {
+	// Offsets a part by a delta, snapping it to the 0.1 grid if it is aligned.
 	// 0060e840
 	void DragUtilities::moveAndClean(PartInstance* part, const G3D::Vector3& pos)
 	{
@@ -19,6 +22,7 @@ namespace RBX
 		part->setCoordinateFrame(frame);
 	}
 
+	// Collects the primitives of the parts still in the workspace and returns their world.
 	// 0060eb30
 	World* DragUtilities::partsToPrimitives(
 	    const std::vector<boost::weak_ptr<PartInstance> >& parts, G3D::Array<Primitive*>& primitives)
@@ -39,6 +43,7 @@ namespace RBX
 		return answer;
 	}
 
+	// Joins each live part to its neighbours.
 	// 0060ed40
 	void DragUtilities::join(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
@@ -50,6 +55,7 @@ namespace RBX
 		}
 	}
 
+	// Returns true if any of the parts is still in the workspace.
 	// 0060ead0
 	bool DragUtilities::anyPartAlive(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
@@ -61,6 +67,7 @@ namespace RBX
 		return false;
 	}
 
+	// Returns the combined bounding extents of the parts.
 	// 0060f2d0
 	Extents DragUtilities::computeExtents(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
@@ -70,6 +77,7 @@ namespace RBX
 		return Dragger::computeExtents(primitives);
 	}
 
+	// Breaks joints to parts outside the set and marks every live part as being dragged.
 	// 0060ee30
 	void DragUtilities::unJoinAndSetDragging(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
@@ -84,6 +92,7 @@ namespace RBX
 		}
 	}
 
+	// Creates joints between the dragged parts and the rest of the world.
 	// 0060ecd0
 	void DragUtilities::joinToOutsiders(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
@@ -94,6 +103,7 @@ namespace RBX
 			world->createJointsToWorld(primitives);
 	}
 
+	// Joins the parts to their surroundings and clears their dragging flag.
 	// 0060ef30
 	void DragUtilities::joinAndStopDragging(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
@@ -114,6 +124,7 @@ namespace RBX
 		}
 	}
 
+	// Breaks joints between the given parts and the rest of the world.
 	void DragUtilities::unJoinFromOutsiders(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
 		G3D::Array<Primitive*> primitives;
@@ -123,6 +134,7 @@ namespace RBX
 			world->destroyJointsToWorld(primitives);
 	}
 
+	// Snaps an aligned part's frame to a tenth-stud grid if it has drifted.
 	void DragUtilities::clean(PartInstance* part)
 	{
 		if (part->aligned())
@@ -137,6 +149,7 @@ namespace RBX
 		}
 	}
 
+	// Grid-snaps every part in the list that still exists.
 	void DragUtilities::clean(const std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
 		for (unsigned int i = 0; i < parts.size(); i++)
@@ -150,6 +163,7 @@ namespace RBX
 		}
 	}
 
+	// Moves parts so their placement relative to one frame is kept relative to another.
 	void DragUtilities::move(
 	    const std::vector<boost::weak_ptr<PartInstance> >& parts, G3D::CoordinateFrame from, G3D::CoordinateFrame to)
 	{
@@ -166,6 +180,7 @@ namespace RBX
 		}
 	}
 
+	// Gathers the primitives of all parts in an instance tree.
 	__declspec(noinline) void collectPrimitives(const Instance* object, std::vector<Primitive*>& output)
 	{
 		if (const PartInstance* part = dynamic_cast<const PartInstance*>(object))
@@ -179,6 +194,7 @@ namespace RBX
 		collectPrimitives(object, output);
 	}
 
+	// Computes the world bounding box around a set of primitives.
 	Extents Dragger::computeExtents(const std::vector<Primitive*>& primitives)
 	{
 		Extents result = Extents::negativeInfiniteExtents();
@@ -205,6 +221,7 @@ namespace RBX
 			PartInstance::findParts(instances[i], parts);
 	}
 
+	// Moves primitives along a line only as far as they stay clear, returning the move made.
 	G3D::Vector3 Dragger::safeMoveAlongLine(
 	    const G3D::Array<Primitive*>& primitives, const G3D::Vector3& delta, ContactManager& contactManager)
 	{
@@ -216,6 +233,7 @@ namespace RBX
 		return result;
 	}
 
+	// Moves primitives toward a goal in grid steps and records the position reached.
 	void Dragger::movePrimitivesGoal(
 	    const G3D::Array<Primitive*>& primitives, const G3D::Vector3& goal, G3D::Vector3& previous)
 	{
@@ -228,6 +246,7 @@ namespace RBX
 		}
 	}
 
+	// Searches between start and end for the farthest position that does not collide.
 	void Dragger::safePlaceAlongLine(const G3D::Array<Primitive*>& primitives, const G3D::Vector3& start,
 	    const G3D::Vector3& end, G3D::Vector3& result, ContactManager& manager)
 	{
@@ -254,6 +273,7 @@ namespace RBX
 		return Math::toGrid(v, dragSnap());
 	}
 
+	// Moves every primitive's part by the given offset.
 	// 0060fef0
 	void Dragger::movePrimitives(const G3D::Array<Primitive*>& primitives, const G3D::Vector3& delta)
 	{
@@ -268,6 +288,7 @@ namespace RBX
 		}
 	}
 
+	// Returns the world-space bounding box covering all the primitives.
 	// 00610070
 	Extents Dragger::computeExtents(const G3D::Array<Primitive*>& primitives)
 	{
@@ -296,6 +317,7 @@ namespace RBX
 		movedSoFar = toGrid(movedSoFar + delta);
 	}
 
+	// Raises primitives in small steps until they stop intersecting.
 	void Dragger::searchUpFine(
 	    const G3D::Array<Primitive*>& primitives, G3D::Vector3& movedSoFar, ContactManager& contactManager)
 	{
@@ -306,6 +328,7 @@ namespace RBX
 		}
 	}
 
+	// Lowers primitives in small steps until they touch something, then backs up.
 	void Dragger::searchDownFine(
 	    const G3D::Array<Primitive*>& primitives, G3D::Vector3& movedSoFar, ContactManager& contactManager)
 	{
@@ -321,6 +344,7 @@ namespace RBX
 		}
 	}
 
+	// Raises primitives in large steps until clear, then settles back down finely.
 	void Dragger::searchUpGross(
 	    const G3D::Array<Primitive*>& primitives, G3D::Vector3& movedSoFar, ContactManager& contactManager)
 	{
@@ -336,6 +360,7 @@ namespace RBX
 		}
 	}
 
+	// Lowers primitives in large steps until they hit something, then backs up finely.
 	void Dragger::searchDownGross(
 	    const G3D::Array<Primitive*>& primitives, G3D::Vector3& movedSoFar, ContactManager& contactManager)
 	{
@@ -351,6 +376,7 @@ namespace RBX
 		}
 	}
 
+	// Moves primitives and then drops or lifts them so they rest on whatever is below.
 	G3D::Vector3 Dragger::safeMoveYDrop(
 	    const G3D::Array<Primitive*>& primitives, const G3D::Vector3& tryMove, ContactManager& contactManager)
 	{
@@ -372,6 +398,7 @@ namespace RBX
 		return moved;
 	}
 
+	// Moves primitives by an offset and pushes them up if they end up intersecting.
 	G3D::Vector3 Dragger::safeMoveNoDrop(
 	    const G3D::Array<Primitive*>& primitives, const G3D::Vector3& tryMove, ContactManager& contactManager)
 	{

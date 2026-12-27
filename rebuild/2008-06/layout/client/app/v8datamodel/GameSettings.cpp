@@ -1,3 +1,5 @@
+// GameSettings.cpp
+// Game options: chat, sound and physics toggle properties with their defaults.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/GameSettings.h"
 #include "v8datamodel/GlobalSettings.inl"

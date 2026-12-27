@@ -1,3 +1,5 @@
+// Sparkles.cpp
+// Sparkles effect drawn at its parent part.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Sparkles.h"
 #include "v8datamodel/PartInstance.h"
@@ -22,6 +24,7 @@ namespace RBX
 		return dynamic_cast<const PartInstance*>(instance) != 0;
 	}
 
+	// Draws sparkles at the parent part's position when enabled.
 	void Sparkles::render3dAdorn(Adorn* adorn)
 	{
 		PartInstance* part = dynamic_cast<PartInstance*>(getParent());

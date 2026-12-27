@@ -1,3 +1,5 @@
+// Flag.cpp
+// Capture-the-flag flag tool: reacts to touches and keeps a clone for respawning.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Flag.h"
 #include "v8datamodel/FlagStand.h"
@@ -9,6 +11,7 @@
 
 namespace RBX
 {
+	// Stores a fresh clone and reschedules itself while the flag has no children.
 	void Flag::doUglyPeriodicCloneHack()
 	{
 		evilClone = clone();
@@ -19,6 +22,7 @@ namespace RBX
 		}
 	}
 
+	// Starts the cloning timer on entering the game and drops connections on leaving.
 	void Flag::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		if (!oldProvider)
@@ -52,6 +56,7 @@ namespace RBX
 		}
 	}
 
+	// Listens for touches once the flag's handle part is added.
 	void Flag::onChildAdded(Instance* instance)
 	{
 		if (dynamic_cast<PartInstance*>(instance))
@@ -92,6 +97,7 @@ namespace RBX
 		raisePropertyChanged(prop_Color);
 	}
 
+	// Puts a loose flag on the nearest empty stand when a same-team player touches it.
 	void Flag::onEvent_flagTouched(boost::shared_ptr<Instance> other)
 	{
 		Instance* parent = other->getParent();

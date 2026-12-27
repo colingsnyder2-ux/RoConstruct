@@ -1,3 +1,5 @@
+// TwoDManager.cpp
+// Batches and draws 2D quads, lines and text overlays through Ogre.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #include <OgreRoot.h>
@@ -15,6 +17,7 @@ struct Batch
 	unsigned count;
 };
 
+// List iterator post-increment.
 template<>
 template<>
 __declspec(noinline) std::list<Batch>::_Iterator<true> std::list<Batch>::_Iterator<true>::operator++(int)
@@ -34,6 +37,7 @@ struct BatchIt : std::list<Batch>::iterator
 	__declspec(noinline) Batch& get() const { return **this; }
 };
 
+// Batches the queued 2D quads and draws them.
 // 006832b0
 void TwoDManager::render()
 {
@@ -302,6 +306,7 @@ namespace Ogre
 	{
 	}
 
+	// Binds the scene, target and render queue it draws into and starts listening.
 	void TwoDManager::setup(SceneManager* sceneManager, RenderTarget* target, uint8 queueId, bool afterQueue, bool flag)
 	{
 		this->afterQueue = afterQueue;
@@ -313,6 +318,7 @@ namespace Ogre
 		sceneManager->addRenderQueueListener(this);
 	}
 
+	// Queues a textured, coloured quad.
 	void TwoDManager::addQuad(String textureName, const G3D::Color4& color, Real left, Real top, Real right,
 	                          Real bottom, Real u0, Real v0, Real u1, Real v1)
 	{
@@ -357,6 +363,7 @@ namespace Ogre
 		quads.push_back(quad);
 	}
 
+	// Queues an untextured shape of the given primitive type.
 	void TwoDManager::primitive(RenderOperation::OperationType operationType, Real left, Real top, Real right,
 	                            Real bottom, const G3D::Color4& color)
 	{
@@ -373,6 +380,7 @@ namespace Ogre
 		quads.push_back(quad);
 	}
 
+	// Queues a rectangle outline as lines.
 	void TwoDManager::outlineRectangle(Real left, Real top, Real right, Real bottom, const G3D::Color4& color)
 	{
 		Quad quad;

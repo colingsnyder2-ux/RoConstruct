@@ -1,3 +1,5 @@
+// DxUserInput.cpp
+// DirectInput keyboard and mouse handling, including cursor wrapping and capture.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <algorithm>
 using std::min;
@@ -12,6 +14,7 @@ int getSDLModState(const unsigned char* keys);
 SDLKey dikToSDLKey(int key);
 int sdlKeyToVirtualKey(SDLKey key);
 
+// Initialises the critical section, raising an out-of-memory error if that fails.
 // 004328c0
 DxCriticalSection::DxCriticalSection()
 {
@@ -85,6 +88,7 @@ namespace RBX
 		}
 	}
 
+	// Reacquires the DirectInput keyboard in non-exclusive foreground mode.
 	// 00467720
 	void DxUserInput::acquireKeyboard()
 	{
@@ -96,6 +100,7 @@ namespace RBX
 		}
 	}
 
+	// Acquires or releases the keyboard to match whether it is wanted.
 	// 004677f0
 	void DxUserInput::syncKeyboard()
 	{
@@ -122,6 +127,7 @@ namespace RBX
 		return G3D::ReferenceCountedPointer<TextureProxyBase>();
 	}
 
+	// Returns the virtual cursor position relative to the window centre.
 	// 00467ad0
 	G3D::Vector2 DxUserInput::getCenteredPosition()
 	{
@@ -134,6 +140,7 @@ namespace RBX
 		return result;
 	}
 
+	// Returns the centred cursor position with the offset adjusted away from the centre.
 	// 00467b50
 	G3D::Vector2 DxUserInput::getBiasedCenterPosition()
 	{
@@ -147,6 +154,7 @@ namespace RBX
 		return result;
 	}
 
+	// Returns the system cursor position in window coordinates.
 	// 00467bf0
 	G3D::Vector2 DxUserInput::getWindowCursorPosition()
 	{
@@ -157,6 +165,7 @@ namespace RBX
 		return G3D::Vector2((float)point.x, (float)point.y);
 	}
 
+	// Returns the cursor position, virtual or system depending on mouse capture.
 	// 00467c50 (slot 0)
 	G3D::Vector2 DxUserInput::getCursorPosition()
 	{
@@ -166,6 +175,7 @@ namespace RBX
 		return result;
 	}
 
+	// Returns true if the key is currently held.
 	// 00467cb0 (slot 5)
 	bool DxUserInput::keyDown(SDLKey key) const
 	{
@@ -177,6 +187,7 @@ namespace RBX
 		return false;
 	}
 
+	// Records whether keyboard capture is wanted and applies it.
 	// 00468050
 	void DxUserInput::setKeyboardWanted(bool wanted)
 	{
@@ -200,6 +211,7 @@ namespace RBX
 		dragging = false;
 	}
 
+	// Acquires or releases the mouse to match whether capture is wanted.
 	// 00468520
 	void DxUserInput::updateMouseAcquisition(const G3D::Vector2& position)
 	{
@@ -217,6 +229,7 @@ namespace RBX
 		}
 	}
 
+	// Wants the mouse only while the cursor is visible over an active window.
 	// 00468a60
 	void DxUserInput::updateMouseWanted(const G3D::Vector2& position)
 	{
@@ -230,6 +243,7 @@ namespace RBX
 		updateMouseAcquisition(position);
 	}
 
+	// Releases mouse capture when the pointer leaves the window.
 	// 00468b20
 	void DxUserInput::updateMouse()
 	{
@@ -306,6 +320,7 @@ namespace RBX
 		dataModel->processInputEvent(event);
 	}
 
+	// Tracks drag state and posts a mouse UI event.
 	// 004684a0
 	void DxUserInput::postMouseEvent(int eventType, const G3D::Vector2& position)
 	{
@@ -321,6 +336,7 @@ namespace RBX
 
 	// 004681b0
 
+	// Reads buffered mouse data and turns it into UI events.
 	// 004685b0
 	void DxUserInput::processMouse()
 	{
@@ -395,6 +411,7 @@ namespace RBX
 		return window->GetTopLevelFrame()->GetSafeHwnd();
 	}
 
+	// Sets up input state and copies the main frame's accelerator table.
 	// 004690f0
 	DxUserInput::DxUserInput(CWnd* wnd, DataModel* dataModel)
 	    : UserInputBase(),
@@ -448,6 +465,7 @@ namespace RBX
 		}
 	}
 
+	// Removes run service listeners and releases the input devices.
 	// 00468e90
 	DxUserInput::~DxUserInput()
 	{
@@ -540,6 +558,7 @@ namespace RBX
 		return G3D::Vector2int16((G3D::int16)rect.width(), (G3D::int16)rect.height());
 	}
 
+	// Turns window messages into input wanted flags and input events.
 	void DxUserInput::processMessage(unsigned int message, int wParam, long lParam)
 	{
 		switch (message)
@@ -588,6 +607,7 @@ namespace RBX
 		}
 	}
 
+	// Reads buffered keyboard data and raises key events with modifier state.
 	void DxUserInput::processKeyboard()
 	{
 		DWORD count = 0x800;
@@ -649,6 +669,7 @@ namespace RBX
 	}
 }
 
+// Converts one mouse axis reading into a 2D delta.
 G3D::Vector2 mouseDataToDelta(const DxDeviceObjectData& data)
 {
 	G3D::Vector2 result(0.0f, 0.0f);
@@ -660,6 +681,7 @@ G3D::Vector2 mouseDataToDelta(const DxDeviceObjectData& data)
 	return result;
 }
 
+// Free cursor mode: accumulates movement and reports no wrap delta.
 void wrapMouseFree(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last)
 {
 	const G3D::Vector2& zero = G3D::Vector2::zero();
@@ -680,6 +702,7 @@ static inline float signOf(float v)
 	return v > 0.0f ? 1.0f : (v < 0.0f ? -1.0f : 0.0f);
 }
 
+// Pushes each component of a vector further from zero by a fixed amount.
 G3D::Vector2 extendFromZero(const G3D::Vector2& in, int n)
 {
 	G3D::Vector2 out(in);
@@ -688,6 +711,7 @@ G3D::Vector2 extendFromZero(const G3D::Vector2& in, int n)
 	return out;
 }
 
+// Keeps the cursor inside a screen margin and passes the overflow on as camera delta.
 void wrapMouseBorder(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int margin, float f)
 {
 	const float kx = d.x * 0.5f;
@@ -721,6 +745,7 @@ void wrapMouseDragging(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vec
 	wrapMouseBorder(input, output, last, size, 6, 0.0f);
 }
 
+// Edge wrapping for full screen: only horizontal overflow moves the camera.
 void wrapMouseFullScreen(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
 {
 	float t = a.y + c.y;
@@ -731,6 +756,7 @@ void wrapMouseFullScreen(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c
 	c.y = std::max(v, c.y);
 }
 
+// Edge wrapping for windowed mode with a wider margin.
 void wrapMouseWindowed(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
 {
 	float y = a.y + c.y;
@@ -739,6 +765,7 @@ void wrapMouseWindowed(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, 
 	c.y = y;
 }
 
+// False only when in game layout and the ToggleToolbox verb is unchecked.
 bool isToolboxVisible()
 {
 	CMainFrame* frame = static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd);

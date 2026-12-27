@@ -1,3 +1,5 @@
+// ICharacterSubjectStepGoalAndFocus.cpp
+// Camera follow logic for a character subject: moves camera goal and focus each step.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <math.h>
 #include <vector>
@@ -33,6 +35,7 @@ namespace G3D
 
 		Vector3(const Vector3& v) : x(v.x), y(v.y), z(v.z) {}
 
+		// Copies all three components from another vector.
 		Vector3& operator=(const Vector3& v)
 		{
 			x = v.x;
@@ -47,6 +50,7 @@ namespace G3D
 
 		Vector3 operator*(float f) const { return Vector3(x * f, y * f, z * f); }
 
+		// Adds another vector in place.
 		Vector3& operator+=(const Vector3& v)
 		{
 			x += v.x;
@@ -169,6 +173,7 @@ namespace RBX
 		return focus - G3D::Vector3(direction.x * radius, dy, direction.y * radius);
 	}
 
+	// Moves the camera goal to track the focus while limiting zoom distance and pitch.
 	void ICharacterSubject::stepGoalAndFocus(G3D::CoordinateFrame& cameraGoal, G3D::CoordinateFrame& cameraFocus, bool)
 	{
 		float roc_dd0 = 0;

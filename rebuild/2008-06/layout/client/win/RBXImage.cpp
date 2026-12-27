@@ -1,6 +1,9 @@
+// RBXImage.cpp
+// Copy of the ATL image class wrapping a device independent bitmap.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppLeaves2008/RBXImage2008.h"
 
+// Initialises an empty image.
 RBXImage::RBXImage() throw()
 {
 	m_hBitmap = NULL;
@@ -42,6 +45,7 @@ BOOL RBXImage::Create(int nWidth, int nHeight, int nBPP, DWORD dwFlags) throw()
 	return CreateEx(nWidth, nHeight, nBPP, BI_RGB, NULL, dwFlags);
 }
 
+// Creates a DIB section of a given size, depth and compression.
 BOOL RBXImage::CreateEx(
     int nWidth, int nHeight, int nBPP, DWORD eCompression, const DWORD* pdwBitfields, DWORD dwFlags) throw()
 {
@@ -89,6 +93,7 @@ BOOL RBXImage::CreateEx(
 	return TRUE;
 }
 
+// Reads size, depth and pixel layout from the attached bitmap.
 void RBXImage::UpdateBitmapInfo(DIBOrientation eOrientation)
 {
 	DIBSECTION dibsection;

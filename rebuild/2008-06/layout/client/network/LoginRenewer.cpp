@@ -1,3 +1,5 @@
+// LoginRenewer.cpp
+// Keeps the web login alive by pinging the site periodically.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "LoginRenewer.h"
 #include <boost/bind.hpp>
@@ -8,6 +10,7 @@
 
 CString applicationBaseUrl();
 
+// Returns the keep-alive page URL.
 static std::string loginRenewalUrl()
 {
 	std::string url(applicationBaseUrl());
@@ -19,6 +22,7 @@ RBX::worker_thread::work_result renewLogin(std::string);
 
 LoginRenewer::LoginRenewer() : RBX::worker_thread(boost::bind(renewLogin, loginRenewalUrl()), "LoginRenewer") {}
 
+// Pings the page and waits the number of minutes it replies with before repeating.
 RBX::worker_thread::work_result renewLogin(std::string url)
 {
 	int minutes = 5;

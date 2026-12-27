@@ -1,3 +1,5 @@
+// LuaAtomicClasses.cpp
+// Lua bindings for Color3, Vector3, BrickColor, CFrame, Enums, instances, properties and signals.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "G3D/Quat.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
@@ -33,6 +35,7 @@ const char* RBX::Lua::tostringChecked(lua_State* L, int index)
 	return s;
 }
 
+// Reads a Lua number as a float, clamping large values to float range and keeping infinities and NaN.
 // 0061c830
 float RBX::Lua::tonumberClamped(lua_State* L, int index)
 {
@@ -52,6 +55,7 @@ float RBX::Lua::tonumberClamped(lua_State* L, int index)
 
 const luaL_Reg Color3Bridge::classLibrary[] = {{"new", Color3Bridge::newColor3}, {NULL, NULL}};
 
+// Builds a Color3 from up to three clamped number arguments, missing ones being zero.
 int Color3Bridge::newColor3(lua_State* L)
 {
 	float color[3];
@@ -67,6 +71,7 @@ int Color3Bridge::newColor3(lua_State* L)
 	return 1;
 }
 
+// Returns the r, g or b component of a Color3.
 template<>
 int Color3Bridge::on_index(const G3D::Color3& object, const char* name, lua_State* L)
 {
@@ -93,6 +98,7 @@ int Color3Bridge::on_index(const G3D::Color3& object, const char* name, lua_Stat
 
 const luaL_Reg Vector3Bridge::classLibrary[] = {{"new", Vector3Bridge::newVector3}, {NULL, NULL}};
 
+// Lua + for two Vector3s.
 int Vector3Bridge::on_add(lua_State* L)
 {
 	G3D::Vector3& a = getObject(L, 1);
@@ -101,6 +107,7 @@ int Vector3Bridge::on_add(lua_State* L)
 	return 1;
 }
 
+// Lua - for two Vector3s.
 int Vector3Bridge::on_sub(lua_State* L)
 {
 	G3D::Vector3& a = getObject(L, 1);
@@ -109,6 +116,7 @@ int Vector3Bridge::on_sub(lua_State* L)
 	return 1;
 }
 
+// Lua * for Vector3 by Vector3 or by a number.
 int Vector3Bridge::on_mul(lua_State* L)
 {
 	G3D::Vector3 a;
@@ -136,6 +144,7 @@ int Vector3Bridge::on_mul(lua_State* L)
 	}
 }
 
+// Lua / for Vector3 by Vector3 or by a number.
 int Vector3Bridge::on_div(lua_State* L)
 {
 	G3D::Vector3 a;
@@ -164,6 +173,7 @@ int Vector3Bridge::on_div(lua_State* L)
 	}
 }
 
+// Negates a Vector3.
 int Vector3Bridge::on_unm(lua_State* L)
 {
 	G3D::Vector3& vec = getObject(L, 1);
@@ -171,6 +181,7 @@ int Vector3Bridge::on_unm(lua_State* L)
 	return 1;
 }
 
+// Builds a Vector3 from up to three clamped number arguments, missing ones being zero.
 int Vector3Bridge::newVector3(lua_State* L)
 {
 	float vector[3];
@@ -186,6 +197,7 @@ int Vector3Bridge::newVector3(lua_State* L)
 	return 1;
 }
 
+// Linearly interpolates between two vectors.
 static int lerp(lua_State* L)
 {
 	G3D::Vector3& a = Vector3Bridge::getObject(L, 1);
@@ -198,6 +210,7 @@ static int lerp(lua_State* L)
 	return 1;
 }
 
+// Resolves Vector3 members such as components, magnitude and methods.
 template<>
 int Vector3Bridge::on_index(const G3D::Vector3& object, const char* name, lua_State* L)
 {
@@ -294,6 +307,7 @@ const luaL_Reg BrickColorBridge::classLibrary[] = {{"new", BrickColorBridge::new
     {"DarkGray", pushDarkGray}, {"Black", pushBlack}, {"Red", pushRed}, {"Yellow", pushYellow}, {"Green", pushGreen},
     {"Blue", pushBlue}, {NULL, NULL}};
 
+// Builds a BrickColor from no arguments, a number, a name or colour components.
 int BrickColorBridge::newBrickColor(lua_State* L)
 {
 	int nargs = std::min(4, lua_gettop(L));
@@ -341,6 +355,7 @@ int BrickColorBridge::randomBrickColor(lua_State* L)
 	return 1;
 }
 
+// Resolves BrickColor members such as number and colour channels.
 template<>
 int BrickColorBridge::on_index(const BrickColor& object, const char* name, lua_State* L)
 {
@@ -399,6 +414,7 @@ const luaL_Reg CoordinateFrameBridge::classLibrary[] = {{"new", CoordinateFrameB
     {"fromEulerAnglesXYZ", CoordinateFrameBridge::fromEulerAnglesXYZ},
     {"fromAxisAngle", CoordinateFrameBridge::fromAxisAngle}, {NULL, NULL}};
 
+// Builds a CFrame from a position, a look-at target, components or a quaternion.
 int CoordinateFrameBridge::newCoordinateFrame(lua_State* L)
 {
 	G3D::CoordinateFrame cf;
@@ -460,6 +476,7 @@ int CoordinateFrameBridge::newCoordinateFrame(lua_State* L)
 	return 1;
 }
 
+// Offsets a CFrame by a vector.
 int CoordinateFrameBridge::on_add(lua_State* L)
 {
 	G3D::CoordinateFrame& a = getObject(L, 1);
@@ -468,6 +485,7 @@ int CoordinateFrameBridge::on_add(lua_State* L)
 	return 1;
 }
 
+// Offsets a CFrame by the negative of a vector.
 int CoordinateFrameBridge::on_sub(lua_State* L)
 {
 	G3D::CoordinateFrame& a = getObject(L, 1);
@@ -476,6 +494,7 @@ int CoordinateFrameBridge::on_sub(lua_State* L)
 	return 1;
 }
 
+// Multiplies a CFrame by a CFrame or a Vector3.
 int CoordinateFrameBridge::on_mul(lua_State* L)
 {
 	G3D::CoordinateFrame& a = getObject(L, 1);
@@ -494,6 +513,7 @@ int CoordinateFrameBridge::on_mul(lua_State* L)
 	}
 }
 
+// Returns the inverse CFrame.
 int CoordinateFrameBridge::on_inverse(lua_State* L)
 {
 	G3D::CoordinateFrame& cf = getObject(L, 1);
@@ -501,6 +521,7 @@ int CoordinateFrameBridge::on_inverse(lua_State* L)
 	return 1;
 }
 
+// Converts each given CFrame from this frame's local space to world space.
 int CoordinateFrameBridge::on_toWorldSpace(lua_State* L)
 {
 	G3D::CoordinateFrame& a = getObject(L, 1);
@@ -521,6 +542,7 @@ int CoordinateFrameBridge::on_toWorldSpace(lua_State* L)
 	return count;
 }
 
+// Converts each given CFrame from world space into this frame's local space.
 int CoordinateFrameBridge::on_toObjectSpace(lua_State* L)
 {
 	G3D::CoordinateFrame& a = getObject(L, 1);
@@ -541,6 +563,7 @@ int CoordinateFrameBridge::on_toObjectSpace(lua_State* L)
 	return count;
 }
 
+// Converts each given point from local to world space.
 int CoordinateFrameBridge::on_pointToWorldSpace(lua_State* L)
 {
 	G3D::CoordinateFrame& a = getObject(L, 1);
@@ -561,6 +584,7 @@ int CoordinateFrameBridge::on_pointToWorldSpace(lua_State* L)
 	return count;
 }
 
+// Converts each given point from world to local space.
 int CoordinateFrameBridge::on_pointToObjectSpace(lua_State* L)
 {
 	G3D::CoordinateFrame& a = getObject(L, 1);
@@ -581,6 +605,7 @@ int CoordinateFrameBridge::on_pointToObjectSpace(lua_State* L)
 	return count;
 }
 
+// Rotates each given direction from local to world space.
 int CoordinateFrameBridge::on_vectorToWorldSpace(lua_State* L)
 {
 	G3D::CoordinateFrame& a = getObject(L, 1);
@@ -601,6 +626,7 @@ int CoordinateFrameBridge::on_vectorToWorldSpace(lua_State* L)
 	return count;
 }
 
+// Returns the position and rotation matrix as twelve numbers.
 int CoordinateFrameBridge::on_components(lua_State* L)
 {
 	G3D::CoordinateFrame& cf = getObject(L, 1);
@@ -618,6 +644,7 @@ int CoordinateFrameBridge::on_components(lua_State* L)
 	return 12;
 }
 
+// Returns the rotation as XYZ Euler angles.
 int CoordinateFrameBridge::on_toEulerAnglesXYZ(lua_State* L)
 {
 	G3D::CoordinateFrame& cf = getObject(L, 1);
@@ -629,6 +656,7 @@ int CoordinateFrameBridge::on_toEulerAnglesXYZ(lua_State* L)
 	return 3;
 }
 
+// Rotates each given direction from world to local space.
 int CoordinateFrameBridge::on_vectorToObjectSpace(lua_State* L)
 {
 	G3D::CoordinateFrame& a = getObject(L, 1);
@@ -649,6 +677,7 @@ int CoordinateFrameBridge::on_vectorToObjectSpace(lua_State* L)
 	return count;
 }
 
+// Builds a rotation CFrame from XYZ Euler angles.
 int CoordinateFrameBridge::fromEulerAnglesXYZ(lua_State* L)
 {
 	G3D::CoordinateFrame cf;
@@ -659,6 +688,7 @@ int CoordinateFrameBridge::fromEulerAnglesXYZ(lua_State* L)
 	return 1;
 }
 
+// Builds a rotation CFrame from an axis and angle.
 int CoordinateFrameBridge::fromAxisAngle(lua_State* L)
 {
 	G3D::CoordinateFrame cf;
@@ -670,6 +700,7 @@ int CoordinateFrameBridge::fromAxisAngle(lua_State* L)
 	return 1;
 }
 
+// Resolves CFrame members such as position, look vector and methods.
 template<>
 int CoordinateFrameBridge::on_index(const G3D::CoordinateFrame& object, const char* name, lua_State* L)
 {
@@ -853,6 +884,7 @@ template<> void Bridge<T, true>::on_newindex(T& object, const char* name, lua_St
 		template<> void Bridge<EnumDescriptorPtr, true>::on_newindex(EnumDescriptorPtr& object, const char* name, lua_State* L)
 		{ throw std::runtime_error(G3D::format("Enum cannot be modified")); }
 
+		// Looks up a named item of an Enum, erroring if it is not valid.
 		template<> int Bridge<EnumDescriptorPtr, true>::on_index(const EnumDescriptorPtr& object, const char* name, lua_State* L)
 		{
 			if (const EnumDescriptor::Item* item = object->lookup(name))
@@ -873,6 +905,7 @@ inline bool RBX::Reflection::TypedPropertyDescriptor<int>::equalValues(
 	return getValue(a) == getValue(b);
 }
 
+// Pushes a new weak table with the given weak mode.
 void RBX::Lua::newweaktable(lua_State* L, const char* mode)
 {
 	lua_newtable(L);
@@ -895,6 +928,7 @@ void LuaArguments2008::get(int index, Reflection::Value& value) const
 
 const luaL_Reg ObjectBridge::classLibrary[] = {{"new", ObjectBridge::newInstance}, {NULL, NULL}};
 
+// Sets an enum property from an enum item only if it belongs to the same enum.
 bool Reflection::EnumPropertyDescriptor::setEnumItem(
     Reflection::DescribedBase* instance, const Reflection::EnumDescriptor::Item& item) const
 {
@@ -903,6 +937,7 @@ bool Reflection::EnumPropertyDescriptor::setEnumItem(
 	return setEnumValue(instance, item.value);
 }
 
+// Implements Instance.new: creates the class by name and optionally parents it.
 int ObjectBridge::newInstance(lua_State* thread)
 {
 	const Name& name = Name::lookup(tostringChecked(thread, 1));
@@ -921,6 +956,7 @@ int ObjectBridge::newInstance(lua_State* thread)
 	return 1;
 }
 
+// Pushes a property's value onto the Lua stack according to its type.
 static void pushLuaValue(ConstProperty p, lua_State* L)
 {
 	if (p.getDescriptor().type == Type::singleton<int>())
@@ -1062,6 +1098,7 @@ static void pushLuaValue(ConstProperty p, lua_State* L)
 	    G3D::format("Unable to get property %s, type %s", descriptor.name.c_str(), descriptor.type.name.c_str()));
 }
 
+// Resolves an instance member: property, method, event or child of that name.
 template<>
 int ObjectBridge::on_index(const boost::shared_ptr<DescribedBase>& object, const char* name, lua_State* L)
 {
@@ -1137,6 +1174,7 @@ int ObjectBridge::on_index(const boost::shared_ptr<DescribedBase>& object, const
 	throw std::runtime_error(G3D::format("%s is not a valid member of %s", name, instance->getClassName().c_str()));
 }
 
+// Assigns a Lua value to a property according to its type.
 static void assignLuaValue(Property p, lua_State* L, int index)
 {
 	if (p.getDescriptor().type == Type::singleton<int>())
@@ -1263,6 +1301,7 @@ static void assignLuaValue(Property p, lua_State* L, int index)
 	    G3D::format("Unable to set property %s, type %s", descriptor.name.c_str(), descriptor.type.name.c_str()));
 }
 
+// Handles writes to instance properties, including reparenting, with errors for bad names.
 template<>
 void ObjectBridge::on_newindex(boost::shared_ptr<DescribedBase>& object, const char* name, lua_State* L)
 {
@@ -1316,6 +1355,7 @@ namespace RBX
 
 	namespace Reflection
 	{
+		// Reads a typed property value, throwing on a type mismatch.
 		template<typename T>
 		T ConstProperty::getValue() const
 		{
@@ -1325,6 +1365,7 @@ namespace RBX
 			return typed->getValue(getInstance());
 		}
 
+		// Writes a typed property value, throwing on a type mismatch.
 		template<typename T>
 		void Property::setValue(const T& value)
 		{
@@ -1337,6 +1378,7 @@ namespace RBX
 
 	namespace Lua
 	{
+		// Converts a Lua stack value into a reflected value.
 		bool LuaArguments2008::get(lua_State* L, int luaIndex, Reflection::Value& value, bool nested)
 		{
 			if (luaIndex > lua_gettop(L))
@@ -1399,6 +1441,7 @@ namespace RBX
 	}
 }
 
+// Blocks scripts without enough permission from modifying protected services.
 static void checkWriteAccess(Instance* instance)
 {
 	if (Security::Context::current().hasPermission(Security::Administrator))
@@ -1421,6 +1464,7 @@ static void checkWriteAccess(Instance* instance)
 	}
 }
 
+// Invokes a reflected C++ method from Lua after checking security and the self object.
 int ObjectBridge::callMemberFunction(lua_State* L)
 {
 	const Reflection::FunctionDescriptor* fd =
@@ -1476,6 +1520,7 @@ void Bridge<EnumDescriptorPtr, false>::on_newindex(EnumDescriptorPtr& object, co
 	throw std::runtime_error(G3D::format("Enum cannot be modified"));
 }
 
+// Returns the Name or Value of an enum item.
 template<>
 int Bridge<EnumDescriptorItemPtr, false>::on_index(const EnumDescriptorItemPtr& object, const char* name, lua_State* L)
 {
@@ -1500,6 +1545,7 @@ void Bridge<EnumDescriptorItemPtr, false>::on_newindex(EnumDescriptorItemPtr& ob
 	throw std::runtime_error(G3D::format("EnumItem cannot be modified"));
 }
 
+// Looks up a named item of an Enum, erroring if it is not valid.
 template<>
 int Bridge<EnumDescriptorPtr, false>::on_index(const EnumDescriptorPtr& object, const char* name, lua_State* L)
 {
@@ -1514,6 +1560,7 @@ int Bridge<EnumDescriptorPtr, false>::on_index(const EnumDescriptorPtr& object, 
 
 static AllEnumDescriptors allEnumDescriptors;
 
+// Registers the global Enum table in the Lua state.
 void Enums::declareAllEnums(lua_State* L)
 {
 	lua_pushstring(L, "Enum");
@@ -1521,6 +1568,7 @@ void Enums::declareAllEnums(lua_State* L)
 	lua_settable(L, LUA_GLOBALSINDEX);
 }
 
+// Looks up an enum type by name.
 template<>
 int Bridge<AllEnumDescriptorsPtr, false>::on_index(const AllEnumDescriptorsPtr& object, const char* name, lua_State* L)
 {
@@ -1577,6 +1625,7 @@ namespace RBX
 			}
 		};
 
+		// Pushes a reflected value onto the Lua stack as the matching Lua type and returns the value count.
 		// 005aba50
 		int LuaArguments::push(const Reflection::Value& value, lua_State* const L)
 		{
@@ -1696,6 +1745,7 @@ namespace RBX
 
 // INFERRED: the exe only has Bridge<shared_ptr<Node>, true> (593be0 on_index, 005aaa30/005ab6c0 registerClass); instantiating SharedPtrBridge<Node> would add the non-existent Bridge<..., false> base members, so it is omitted.
 
+// Resolves connect, wait and related methods on an event.
 template<>
 int SignalBridge::on_index(const boost::shared_ptr<Reflection::SignalInstance>& object, const char* name, lua_State* L)
 {
@@ -1721,6 +1771,7 @@ int SignalBridge::on_index(const boost::shared_ptr<Reflection::SignalInstance>& 
 	throw std::runtime_error(G3D::format("%s is not a valid member", name));
 }
 
+// Rejects any assignment to an event.
 template<>
 void SignalBridge::on_newindex(boost::shared_ptr<Reflection::SignalInstance>& object, const char* name, lua_State* L)
 {
@@ -1733,6 +1784,7 @@ void SignalBridge::on_newindex(boost::shared_ptr<Reflection::SignalInstance>& ob
 // lua/LuaBridge.h defines this member in the class body, so it is only emitted when referenced: the __newindex
 // wrapper that calls it is instantiated here.
 
+// Pushes signal arguments onto the Lua stack and returns how many.
 static size_t pushArgs(lua_State* L, const Arguments& arguments)
 {
 	Arguments::const_iterator iter = arguments.begin();
@@ -1798,6 +1850,7 @@ FunctionScriptSlot::FunctionScriptSlot(lua_State* thread, int functionIndex)
 {
 }
 
+// Runs a connected Lua function when the event fires, limiting re-entrancy depth.
 void FunctionScriptSlot::operator()(const Arguments& arguments)
 {
 	bool reentrant = callDepth > 0;
@@ -1868,6 +1921,7 @@ void FunctionScriptSlot::operator()(const Arguments& arguments)
 
 WaitScriptSlot::WaitScriptSlot(lua_State* thread) : waitThread(ThreadRef(thread)) {}
 
+// Disconnects and resumes the thread that was waiting on the event.
 void WaitScriptSlot::operator()(const Arguments& arguments)
 {
 	Slot::cnction->disconnect();
@@ -1880,6 +1934,7 @@ void WaitScriptSlot::operator()(const Arguments& arguments)
 	}
 }
 
+// Connects a Lua function to an event and returns the connection.
 int SignalBridge::connect(lua_State* L)
 {
 	boost::shared_ptr<Reflection::SignalInstance> si = getObject(L, 1);
@@ -1892,6 +1947,7 @@ int SignalBridge::connect(lua_State* L)
 	return 1;
 }
 
+// Yields the calling thread until the event fires.
 int SignalBridge::wait(lua_State* L)
 {
 	// what's with the scope? connect probably does the same thing
@@ -1907,6 +1963,7 @@ int SignalBridge::wait(lua_State* L)
 	return lua_yield(L, 0);
 }
 
+// Resolves disconnect and connected on a connection object.
 template<>
 int SignalConnectionBridge::on_index(const boost::signals::connection& object, const char* name, lua_State* L)
 {
@@ -1924,6 +1981,7 @@ int SignalConnectionBridge::on_index(const boost::signals::connection& object, c
 	throw std::runtime_error(G3D::format("%s is not a valid member", name));
 }
 
+// Disconnects a signal connection.
 int SignalConnectionBridge::disconnect(lua_State* L)
 {
 	boost::signals::connection& cnction = getObject(L, 1);

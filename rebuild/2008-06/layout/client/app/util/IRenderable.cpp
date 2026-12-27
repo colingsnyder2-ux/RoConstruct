@@ -1,3 +1,5 @@
+// IRenderable.cpp
+// Renderable objects and the bucket that tracks which need 2D or 3D drawing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/SpatialHash.h"
 #include "util/IRenderable.h"
@@ -6,6 +8,7 @@ void RBX::SpatialHash::doStats() const {}
 
 namespace RBX
 {
+	// Asserts the object was removed from its bucket before destruction.
 	IRenderable::~IRenderable()
 	{
 		RBXASSERT(index2d == -1);
@@ -25,6 +28,7 @@ namespace RBX
 		RBXASSERT(renderable3ds.size() == 0);
 	}
 
+	// Attaches the object to this bucket and files it in the draw lists.
 	void IRenderableBucket::onAdded(IRenderable* iR)
 	{
 		RBXASSERT(iR->index2d == -1);
@@ -35,6 +39,7 @@ namespace RBX
 		recomputeShouldRender(iR);
 	}
 
+	// Removes the object from the draw lists and detaches it from the bucket.
 	void IRenderableBucket::onRemoving(IRenderable* iR)
 	{
 		RBXASSERT(iR->bucket == this);
@@ -51,6 +56,7 @@ namespace RBX
 		RBXASSERT(iR->index3d == -1);
 	}
 
+	// Adds or removes the object from the 2D and 3D lists to match what it wants drawn.
 	void IRenderableBucket::recomputeShouldRender(IRenderable* iR)
 	{
 		RBXASSERT(iR->bucket == this);

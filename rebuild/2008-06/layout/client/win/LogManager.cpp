@@ -1,3 +1,5 @@
+// LogManager.cpp
+// Per-thread logs, crash reporter, assert handling and log file cleanup.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // mfc-noinline-pcxstr: 00427ab4 calls CSimpleStringT::operator PCXSTR out of line (mfc90 #910).
@@ -33,6 +35,7 @@ inline CrashReporter::CrashReporter()
 	singleton = this;
 }
 
+// Configures crash dump settings, including the dump path, app name and version.
 // 00427a20.
 RobloxCrashReporter::RobloxCrashReporter(const char* pathToMinidump, const char* appName, MINIDUMP_TYPE minidumpType)
 {
@@ -46,6 +49,7 @@ RobloxCrashReporter::RobloxCrashReporter(const char* pathToMinidump, const char*
 	strcpy(controls.appVersion, version);
 }
 
+// Writes the crash dump, then shows one apology message unless running silently.
 LONG RobloxCrashReporter::ProcessException(EXCEPTION_POINTERS* ExceptionInfo)
 {
 	LONG result = CrashReporter::ProcessException(ExceptionInfo);
@@ -61,6 +65,7 @@ LONG RobloxCrashReporter::ProcessException(EXCEPTION_POINTERS* ExceptionInfo)
 
 std::string MoveRelative(const char* path, std::string directory);
 
+// Closes the thread's log and moves it to the error or archive folder.
 LogManager::~LogManager()
 {
 	if (log)
@@ -78,6 +83,7 @@ LogManager::~LogManager()
 
 extern bool loggingEnabled;
 
+// Returns the log, creating it on first use if logging is enabled.
 RBX::Log* LogManager::getLog()
 {
 	if (!loggingEnabled)
@@ -94,6 +100,7 @@ namespace ATL
 	HRESULT __stdcall AtlReportError(REFCLSID, const char*, DWORD, const char*, REFIID, HRESULT);
 }
 
+// Logs an exception and reports it as a COM error.
 HRESULT __cdecl reportWorkspaceSiteError(REFCLSID context, const std::exception& e)
 {
 	const char* message = e.what();
@@ -112,6 +119,7 @@ ATL::CPath LogManager::GetLogPath() const
 	return result.c_str();
 }
 
+// True if any crash dump files are waiting in the log folder.
 bool MainLogManager::hasCrashLogs() const
 {
 	ATL::CPath path = GetLogPath();
@@ -133,6 +141,7 @@ bool MainLogManager::hasCrashLogs() const
 	return false;
 }
 
+// Moves a file into a subfolder next to it, creating the folder.
 std::string MoveRelative(const char* fileName, std::string path) // 00428310
 {
 	ATL::CPath dir(fileName);
@@ -148,6 +157,7 @@ std::string MoveRelative(const char* fileName, std::string path) // 00428310
 	return std::string(dir);
 }
 
+// Moves crash dumps into the archive and returns their new paths.
 std::vector<std::string> MainLogManager::archiveCrashLogs()
 {
 	std::vector<std::string> result;
@@ -187,6 +197,7 @@ std::vector<std::string> MainLogManager::archiveCrashLogs()
 	return result;
 }
 
+// Builds a log file path from the session id and a suffix.
 std::string MainLogManager::MakeLogFileName(const char* prefix)
 {
 	ATL::CPath path = GetLogPath();
@@ -204,6 +215,7 @@ std::string MainLogManager::MakeLogFileName(const char* prefix)
 	return (LPCSTR)path;
 }
 
+// Prints an event to standard out with a severity matching its type.
 void LogManager::ReportEvent(WORD type, const char* message)
 {
 	switch (type)
@@ -226,6 +238,7 @@ void LogManager::ReportEvent(WORD type, const char* message)
 	}
 }
 
+// Logs a failed assertion and optionally asks the user what to do.
 bool MainLogManager::handleDebugAssert(const char* expression, const std::string& message, const char* filename,
     int lineNumber, bool& ignoreAlways, bool useGuiPrompt)
 {
@@ -244,6 +257,7 @@ bool MainLogManager::handleDebugAssert(const char* expression, const std::string
 	return false;
 }
 
+// Formats a G3D assertion failure into a message and reports it.
 // FUNCTION: WEBSERVICE 0x100031f0
 // FUNCTION: ROBLOX 0x0042b2f0
 bool MainLogManager::handleG3DFailure(const char* expression, const std::string& message, const char* filename,
@@ -285,6 +299,7 @@ namespace
 	}
 }
 
+// Returns the calling thread's log manager, creating it on first use.
 ThreadLogManager* currentThreadLogManager()
 {
 	boost::call_once(initializeThreadLogs, threadLogsOnce);
@@ -297,6 +312,7 @@ ThreadLogManager* currentThreadLogManager()
 	return manager;
 }
 
+// Returns this session's main log file path.
 std::string MainLogManager::getLogPath()
 {
 	CString directory = logDirectory();
@@ -312,6 +328,7 @@ std::string MainLogManager::getLogPath()
 	return std::string(static_cast<const char*>(directory));
 }
 
+// Returns the main log or the current thread's own log.
 RBX::Log* MainLogManager::provideLog()
 {
 	if (GetCurrentThreadId() == threadId)
@@ -319,6 +336,7 @@ RBX::Log* MainLogManager::provideLog()
 	return currentThreadLogManager()->getLog();
 }
 
+// Reports a pure virtual call and then crashes deliberately.
 // 004282a0
 void __cdecl purecallHandler()
 {
@@ -330,6 +348,7 @@ void __cdecl purecallHandler()
 	*p = p[1];
 }
 
+// Adds the thread name and id to the main log file name.
 std::string ThreadLogManager::getLogPath()
 {
 	std::string result = mainLogManager->getLogPath();
@@ -358,6 +377,7 @@ HRESULT __cdecl reportWorkspaceSiteError(REFCLSID context, const char* message, 
 	return ATL::AtlReportError(context, message, 0, NULL, IID_NULL, result);
 }
 
+// Reports an HRESULT with its message, file and line.
 void LogManager::ReportEvent(WORD type, HRESULT hr, const char* file, int line)
 {
 	COleException exception;
@@ -388,6 +408,7 @@ void reportDocumentException(const std::exception& error)
 	RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, error.what());
 }
 
+// Moves the G3D log to the error or archive folder at shutdown.
 MainLogManager::~MainLogManager()
 {
 	if (G3D::Log::common())
@@ -402,6 +423,7 @@ MainLogManager::~MainLogManager()
 	::mainLogManager = 0;
 }
 
+// Assigns a session id, trims old logs and starts the G3D log.
 MainLogManager::MainLogManager(const char* productName) : LogManager(productName)
 {
 	RBX::Guid::generateGUID(logIdentity);
@@ -421,6 +443,7 @@ MainLogManager::MainLogManager(const char* productName) : LogManager(productName
 	_set_purecall_handler(purecallHandler);
 }
 
+// Starts the crash dump reporter.
 void MainLogManager::startCrashReporter()
 {
 	std::string appName("log_");
@@ -443,6 +466,7 @@ namespace
 	};
 }
 
+// Deletes the oldest files in a log folder beyond a maximum count.
 void MainLogManager::CullLogs(const char* folder, int maxLogs)
 {
 	ATL::CPath path = GetLogPath();

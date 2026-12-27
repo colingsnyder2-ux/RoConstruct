@@ -1,3 +1,5 @@
+// CustomMesh.cpp
+// SpecialShape mesh object: mesh type, scale, colour, mesh and texture assets.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/SpecialShape.h"
 #include "v8datamodel/PartInstance.h"
@@ -7,6 +9,7 @@ namespace RBX
 {
 	char sSpecialShape[] = "SpecialMesh"; // 0094afac (pushed by classDescriptor 0059f7e0)
 
+	// Registers the mesh type names.
 	Reflection::EnumDesc<SpecialShape::MeshType>::EnumDesc() // 0059f630
 	    : EnumDescriptor("MeshType", typeid(SpecialShape::MeshType))
 	{
@@ -44,6 +47,7 @@ namespace RBX
 		return dynamic_cast<const PartInstance*>(instance) != 0;
 	}
 
+	// Sets the mesh shape type.
 	void SpecialShape::setMeshType(MeshType value)
 	{
 		if (meshType != value)
@@ -53,6 +57,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the mesh scale.
 	void SpecialShape::setScale(const G3D::Vector3& value)
 	{
 		if (scale != value)
@@ -62,6 +67,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the mesh colour tint.
 	void SpecialShape::setVertColor(const G3D::Vector3& value)
 	{
 		if (vertColor != value)
@@ -71,6 +77,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the mesh asset and switches to file mesh.
 	void SpecialShape::setMeshId(const MeshId& value)
 	{
 		if (meshId != value)
@@ -81,6 +88,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the texture asset and switches to file mesh.
 	void SpecialShape::setTextureId(const TextureId& value)
 	{
 		if (textureId != value)
@@ -94,6 +102,7 @@ namespace RBX
 //   double unknown0x410, unknown0x418, unknown0x420;   (INFERRED names; read at +0x410/+0x418/+0x420)
 // Method names are INFERRED names; only the body/offset layout is proved here.
 
+	// Returns the parent part's transparency alpha, or zero without a part.
 	const float SpecialShape::getAlpha() const
 	{
 		Instance* parent = getParent();

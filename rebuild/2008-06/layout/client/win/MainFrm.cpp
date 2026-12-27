@@ -1,3 +1,5 @@
+// MainFrm.cpp
+// Main application window: toolbars, docking panes, fullscreen, game layout and status bar.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CMainFrame.h"
 #include "util/scopedassign.h"
@@ -27,6 +29,7 @@
 
 DEVMODEA* findDisplayMode(DEVMODEA* volatile result, const char* deviceName, int pixels);
 
+// Switches the display resolution and window to fullscreen on the current monitor.
 void CMainFrame::configureFullscreen()
 {
 	if (monitor == NULL)
@@ -64,6 +67,7 @@ void CMainFrame::configureFullscreen()
 
 extern bool nativeLockC;
 
+// Initializes window state and reads the layout lock setting from the registry.
 CMainFrame::CMainFrame()
     : fullscreenMode(false),
       closedFullscreen(false),
@@ -96,6 +100,7 @@ void CMainFrame::ActivateFrame(int nCmdShow)
 	CFrameWnd::ActivateFrame(nCmdShow);
 }
 
+// Shows vertex memory use in the status bar.
 void CMainFrame::OnUpdateIndicatorVarMemory(CCmdUI* ui)
 {
 	std::string value = RBX::Log::formatMem(G3D::VARArea::sizeOfAllVARAreasInMemory());
@@ -104,6 +109,7 @@ void CMainFrame::OnUpdateIndicatorVarMemory(CCmdUI* ui)
 	ui->SetText(text);
 }
 
+// Shows texture memory use in the status bar.
 void CMainFrame::OnUpdateIndicatorTextureMemory(CCmdUI* ui)
 {
 	std::string value = RBX::Log::formatMem(G3D::Texture::sizeOfAllTexturesInMemory());
@@ -112,6 +118,7 @@ void CMainFrame::OnUpdateIndicatorTextureMemory(CCmdUI* ui)
 	ui->SetText(text);
 }
 
+// Opens a color dialog and sets the fill color to the closest brick color.
 void CMainFrame::OnMoreColors(NMHDR*, LRESULT*)
 {
 	G3D::Color3uint8 rgb(RBX::FillTool::color.get().color3());
@@ -126,6 +133,7 @@ void CMainFrame::OnMoreColors(NMHDR*, LRESULT*)
 	}
 }
 
+// Registers a window class with the application icon for the main frame.
 // 0042e500
 BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& create)
 {
@@ -137,6 +145,7 @@ BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& create)
 	return TRUE;
 }
 
+// Hides or restores the tabs and docking panes around print preview.
 // 00430ae0
 void CMainFrame::OnSetPreviewMode(BOOL preview, CPrintPreviewState* state)
 {
@@ -148,6 +157,7 @@ void CMainFrame::OnSetPreviewMode(BOOL preview, CPrintPreviewState* state)
 	CMDIFrameWnd::OnSetPreviewMode(preview, state);
 }
 
+// Locks the window into game layout and hides the editor controls.
 // 00430bd0
 void CMainFrame::OnLockPlayMode()
 {
@@ -164,6 +174,7 @@ CWrapperView::CWrapperView() {}
 
 void CWrapperView::OnDraw(CDC*) {}
 
+// Removes the sunken border from the view.
 BOOL CWrapperView::PreCreateWindow(CREATESTRUCT& cs)
 {
 	if (!CView::PreCreateWindow(cs))
@@ -362,6 +373,7 @@ void CMainFrame::OnCustomize()
 
 // (OnClose 00431f10 needs CString::operator PCXSTR out of line; hideEditorChrome 004309f0, showEditorChrome 00430f50)
 
+// Creates the docking pane if needed, then shows and focuses it.
 void CMainFrame::showDockPane(int id, CRect bounds, XTPDockingPaneDirection direction)
 {
 	CXTPDockingPane* pane = dockingPanes.FindPane(id);
@@ -411,6 +423,7 @@ void CMainFrame::OnUpdateIndicatorBlank(CCmdUI* ui)
 	ui->SetText("");
 }
 
+// Toggles between the game layout and the editor layout.
 void CMainFrame::OnViewGameLayout()
 {
 	if (gameLayout)
@@ -424,6 +437,7 @@ void CMainFrame::OnViewFullScreen()
 	setFullscreen(!fullscreenMode);
 }
 
+// Shows the properties pane, placing it relative to the explorer when first created.
 void CMainFrame::OnViewProperties()
 {
 	bool missing = dockingPanes.FindPane(0xc1) == NULL;
@@ -440,6 +454,7 @@ void CMainFrame::OnViewProperties()
 	}
 }
 
+// Enters or leaves fullscreen, saving or restoring the window placement.
 void CMainFrame::setFullscreen(bool value)
 {
 	RECT rect;
@@ -476,6 +491,7 @@ namespace
 	};
 }
 
+// Restores the desktop resolution after fullscreen.
 void CMainFrame::restoreFullscreen()
 {
 	ResolutionGuard guard(changingResolution);
@@ -497,6 +513,7 @@ void CMainFrame::restoreFullscreen()
 	ModifyStyle(0, WS_CAPTION | WS_THICKFRAME, 0);
 }
 
+// Reapplies fullscreen when the window is activated.
 void CMainFrame::OnActivate(UINT state, CWnd* other, BOOL minimized)
 {
 	CFrameWnd::OnActivate(state, other, minimized);
@@ -507,6 +524,7 @@ void CMainFrame::OnActivate(UINT state, CWnd* other, BOOL minimized)
 	}
 }
 
+// Restores the resolution and minimizes when the application loses focus.
 void CMainFrame::OnActivateApp(BOOL active, DWORD)
 {
 	Default();
@@ -517,6 +535,7 @@ void CMainFrame::OnActivateApp(BOOL active, DWORD)
 	}
 }
 
+// Blocks moving and resizing while fullscreen.
 void CMainFrame::OnWindowPosChanging(WINDOWPOS* position)
 {
 	Default();
@@ -524,6 +543,7 @@ void CMainFrame::OnWindowPosChanging(WINDOWPOS* position)
 		position->flags |= SWP_NOSIZE | SWP_NOMOVE;
 }
 
+// Limits window position and size in fullscreen and game layout.
 void CMainFrame::OnGetMinMaxInfo(MINMAXINFO* info)
 {
 	Default();
@@ -542,6 +562,7 @@ void CMainFrame::OnGetMinMaxInfo(MINMAXINFO* info)
 	}
 }
 
+// Saves fullscreen and window placement before closing.
 void CMainFrame::OnDestroy()
 {
 	int fullscreen = fullscreenMode || closedFullscreen ? 1 : 0;
@@ -556,6 +577,7 @@ void CMainFrame::OnDestroy()
 	tabClient.Detach();
 }
 
+// Saves the editor layout and hides its chrome for the game layout.
 void CMainFrame::hideEditorChrome()
 {
 	if (!gameLayout)
@@ -575,6 +597,7 @@ void CMainFrame::hideEditorChrome()
 	}
 }
 
+// Saves or loads command bars, shortcuts and options.
 void CMainFrame::exchangeLayout(CXTPPropExchange* px, int mode)
 {
 	CXTPCommandBars* bars = GetCommandBars();
@@ -591,6 +614,7 @@ void CMainFrame::exchangeLayout(CXTPPropExchange* px, int mode)
 	dockingPanes.DoPropExchange(&docking);
 }
 
+// Restores the editor status bar, toolbars and saved layout.
 void CMainFrame::showEditorChrome(bool loadIcons)
 {
 	if (gameLayout && !gameLayoutLocked)
@@ -610,6 +634,7 @@ void CMainFrame::showEditorChrome(bool loadIcons)
 	}
 }
 
+// Leaves fullscreen and game layout before closing.
 void CMainFrame::OnClose()
 {
 	keepAlive.reset();
@@ -632,6 +657,7 @@ void CMainFrame::OnClose()
 	CFrameWnd::OnClose();
 }
 
+// Finds the monitor the window is on.
 void CMainFrame::updateMonitor()
 {
 	monitor = ::MonitorFromWindow(m_hWnd, MONITOR_DEFAULTTONEAREST);
@@ -642,6 +668,7 @@ void CMainFrame::updateMonitor()
 
 IMPLEMENT_DYNAMIC(CMainFrame, CXTPMDIFrameWnd)
 
+// Updates the color popup when the fill color changes.
 void CMainFrame::onEvent(const RBX::FillToolColor*, RBX::BrickColor color)
 {
 	G3D::Color3uint8 rgb(color.color3());
@@ -653,6 +680,7 @@ void CMainFrame::onEvent(const RBX::FillToolColor*, RBX::BrickColor color)
 		popup->SetColor(value);
 }
 
+// Keeps the toolbar color selector in step with the fill color.
 void CMainFrame::OnUpdateColorSelector(CCmdUI* ui)
 {
 	if (ui->m_pOther)
@@ -672,6 +700,7 @@ void CMainFrame::OnUpdateColorSelector(CCmdUI* ui)
 void InitializeAllIcons(CXTPImageManager*);
 UINT nativeStatusIndicators[] = {0, 0xbb, 0xbe, 0xd1, 0xbc, 0xbd};
 
+// Creates the status bar, command bars and docking panes.
 int CMainFrame::OnCreate(LPCREATESTRUCT create)
 {
 	if (CMDIFrameWnd::OnCreate(create) == -1)
@@ -711,6 +740,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT create)
 	return 0;
 }
 
+// Points the property grid at a new data model.
 void CDataModelPropGrid::update(boost::shared_ptr<RBX::DataModel> model, boost::shared_ptr<RBX::DataModel>)
 {
 	if (dataModel)
@@ -726,6 +756,7 @@ void CDataModelPropGrid::update(boost::shared_ptr<RBX::DataModel> model, boost::
 	}
 }
 
+// Releases the held resource and stops listening to the fill color.
 CMainFrame::~CMainFrame()
 {
 	if (resource)
@@ -740,6 +771,7 @@ UINT nativeHiddenCommands[26] = {ID_FILE_NEW, ID_FILE_CLOSE, 0x8025, 0x80b7, ID_
     0xe800, 0x88b9, 0xe801, 0x8042, 0x8018, 0x800f, 0x809f, 0x80bf, 0x803d, 0x8061, 0x80a5, 0x8013, 0x8014, 0x8047,
     ID_WINDOW_NEW};
 
+// Creates the menu bar and toolbars.
 bool CMainFrame::initializeToolbars(bool loadIcons)
 {
 	CXTPCommandBars* bars = GetCommandBars();
@@ -780,6 +812,7 @@ void CMainFrame::OnViewStartPage()
 	static_cast<CRobloxApp*>(AfxGetApp())->initializeEmptyDocument();
 }
 
+// Restores the saved window placement and shows the frame.
 BOOL CMainFrame::showFrame(int command)
 {
 	windowPosition.LoadWindowPos(this, "CMainFrameV2", NULL);
@@ -846,6 +879,7 @@ CDataModelPropGrid::CDataModelPropGrid() {}
 
 IMPLEMENT_DYNCREATE(MyXTPCommandBars, CXTPCommandBars)
 
+// Creates a custom toolbar, limiting docking for one of them.
 CXTPToolBar* MyXTPCommandBars::AddCustomBar(LPCTSTR caption, UINT id, BOOL tearOff)
 {
 	CXTPToolBar* bar = CXTPCommandBars::AddCustomBar(caption, id, tearOff);
@@ -856,6 +890,7 @@ CXTPToolBar* MyXTPCommandBars::AddCustomBar(LPCTSTR caption, UINT id, BOOL tearO
 
 IMPLEMENT_XTP_CONTROL(CPatchedControlComboBox, CXTPControlComboBox)
 
+// Treats combo boxes as equal only if their item counts match too.
 BOOL CPatchedControlComboBox::Compare(CXTPControl* pOther)
 {
 	if (!CXTPControlComboBox::Compare(pOther))
@@ -926,6 +961,7 @@ static __declspec(noinline) void SetIcon(CXTPImageManager* manager, UINT id, con
 	}
 }
 
+// Replaces the stop, home and refresh toolbar icons.
 __declspec(noinline) void __cdecl InitializeIcons(CXTPImageManager* manager)
 {
 	manager->RemoveIcon(0x80BB);
@@ -949,6 +985,7 @@ __declspec(noinline) void __cdecl InitializeIcons(CXTPImageManager* manager)
 	SetIcon(manager, 0x80B9, "arrowright_green", 32);
 }
 
+// Replaces all toolbar icons with the application's own.
 void __cdecl InitializeAllIcons(CXTPImageManager* manager)
 {
 	InitializeIcons(manager);
@@ -1064,6 +1101,7 @@ static __forceinline RBX::HistoryItem* findHistoryItem(RBX::HistoryRecord* recor
 
 boost::shared_ptr<RBX::DataModel> getActiveDataModel();
 
+// Sets the fill color from the toolbar color selector.
 void CMainFrame::OnColorSelector(NMHDR* notification, LRESULT* result)
 {
 	CRobloxControlColorSelector* control =

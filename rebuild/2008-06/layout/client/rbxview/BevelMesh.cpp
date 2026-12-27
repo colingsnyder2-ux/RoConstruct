@@ -1,3 +1,5 @@
+// BevelMesh.cpp
+// Builds bevelled box meshes.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/BevelMesh.h"
 
@@ -5,6 +7,7 @@ namespace RBX
 {
 	namespace ViewNew
 	{
+		// Builds the faces, then adds edge quads and corner triangles when the box is bevelled.
 		void BevelMesh::Builder::build(Purpose purpose)
 		{
 			LevelBuilder::build(purpose);

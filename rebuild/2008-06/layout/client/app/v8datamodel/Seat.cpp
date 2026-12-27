@@ -1,3 +1,5 @@
+// Seat.cpp
+// Seat part that welds a touching character into a sitting position.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Seat.h"
 #include "v8datamodel/JointInstance.h"
@@ -10,6 +12,7 @@ namespace RBX
 {
 	char sSeat[] = "Seat"; // 00961598 (doDeclare 005bfe90, classDescriptor 005c3a40, Seat::Seat 0063d515)
 
+	// Connects or disconnects the seat's touch handler as it joins or leaves the game.
 	// 0063d0d0
 	void Seat::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
@@ -27,6 +30,7 @@ namespace RBX
 		setName(sSeat);
 	}
 
+	// Removes the seat weld when the humanoid stands up and starts the re-seat cooldown.
 	void Seat::onEvent_humanoidSeated(bool active)
 	{
 		if (!active)
@@ -43,6 +47,7 @@ namespace RBX
 		}
 	}
 
+	// Positions the torso on the seat and welds it there.
 	void Seat::seatCharacter(Humanoid* humanoid)
 	{
 		G3D::CoordinateFrame seatCoord = getCoordinateFrame(); // INFERRED: copy kept by the target (never read)
@@ -86,6 +91,7 @@ namespace RBX
 		weld->setParent(this);
 	}
 
+	// Seats a living, standing humanoid that touches the seat after the cooldown.
 	void Seat::onEvent_seatTouched(boost::shared_ptr<Instance> other)
 	{
 		if (G3D::System::getLocalTime() - sleepTime > 3.0 && !weld)

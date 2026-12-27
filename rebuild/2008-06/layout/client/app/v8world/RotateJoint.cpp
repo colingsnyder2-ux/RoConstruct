@@ -1,3 +1,5 @@
+// RotateJoint.cpp
+// Rotating joints: free hinge, powered and velocity motors driven by surface inputs.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8world/Joints2008.h"
@@ -26,6 +28,7 @@ namespace RBX
 		MultiJoint::removeFromKernel();
 	}
 
+	// Passes the channel value to the connector as its goal.
 	void RotatePJoint::stepWorld()
 	{
 		RotateConnector* connector = rotateConnector;
@@ -33,6 +36,7 @@ namespace RBX
 			connector->getKernelInput()->setGoalCalc(channelValue);
 	}
 
+	// Converts the channel value to a per-kernel-step angle delta.
 	void RotateVJoint::stepWorld()
 	{
 		RotateConnector* connector = rotateConnector;
@@ -43,6 +47,7 @@ namespace RBX
 		}
 	}
 
+	// Reads the input value and wakes both parts when it is nonzero.
 	void DynamicRotateJoint::stepUi(int uiStepId)
 	{
 		channelValue = getChannelValue(uiStepId);
@@ -66,6 +71,7 @@ namespace RBX
 	{
 	}
 
+	// Creates the joint class that matches the surface type.
 	RotateJoint* RotateJoint::surfaceTypeToJoint(SurfaceType surfaceType, Primitive* axlePrim, Primitive* holePrim,
 	    const G3D::CoordinateFrame& c0, const G3D::CoordinateFrame& c1)
 	{
@@ -82,6 +88,7 @@ namespace RBX
 		}
 	}
 
+	// Computes the joint's drive value from the axle surface's controller input and parameters.
 	float RotateJoint::getChannelValue(int uiStepId)
 	{
 		NormalId axleId = getAxleId(); // Matrix3ToNormalId 005ec310 is called before the axle primitive +0xc is loaded
@@ -126,6 +133,7 @@ namespace RBX
 
 	static const SurfaceType kRotateSurface = static_cast<SurfaceType>(6); // INFERRED: 00645f84 cmp eax, 6
 
+	// Creates a rotate joint if two faces have rotate surfaces and line up.
 	RotateJoint* RotateJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
 	{
 		SurfaceType s0 = p0->getSurfaceType(nId0);
@@ -193,6 +201,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Estimates the torque arm from the smaller of the two parts' cross sections.
 	float RotateJoint::getTorqueArmLength()
 	{
 		G3D::Vector3 ownerSize = getAxlePrim()->getGeometry()->getGridSize();
@@ -210,6 +219,7 @@ namespace RBX
 		return std::min(ownerMax, otherMax) * 0.1f;
 	}
 
+	// Creates the connectors holding axle and hole together in the physics kernel.
 	void RotateJoint::putInKernel(Kernel* _kernel)
 	{
 		MultiJoint::putInKernel(_kernel);

@@ -1,3 +1,5 @@
+// Selection.cpp
+// Selection service: the list of selected instances and change notifications.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASEASSERT
 #include "v8datamodel/Selection.h"
@@ -33,6 +35,7 @@ namespace RBX
 		filteredSelections.push_back(fs);
 	}
 
+	// Adds the instance to the selection, or removes it if it is already selected.
 	// 00567210
 	void Selection::toggleSelection(Instance* instance)
 	{
@@ -188,6 +191,7 @@ namespace RBX
 		}
 	}
 
+	// Deselects an object that has been moved out of this game tree.
 	void Selection::onEvent(const Instance* source, AncestorChanged event)
 	{
 		const Instance* sourceRoot = source->getParent() != NULL ? source->getParent()->getRootAncestor() : source;
@@ -225,6 +229,7 @@ namespace RBX
 {
 	Selection::~Selection() {}
 
+	// Notifies filtered selections and listeners that an object was selected.
 	void Selection::raiseAdded(boost::shared_ptr<Instance> instance)
 	{
 		SelectionChanged event(instance, boost::shared_ptr<Instance>());
@@ -238,6 +243,7 @@ namespace RBX
 		Notifier<Selection, SelectionChanged>::raise(event);
 	}
 
+	// Appends an object to the selection if absent and watches its ancestry.
 	void Selection::addToSelection(Instance* instance)
 	{
 		boost::shared_ptr<Instance> shared = shared_from(instance);
@@ -255,6 +261,7 @@ namespace RBX
 		}
 	}
 
+	// Removes every selected object, notifying for each.
 	void Selection::clearSelection()
 	{
 		while (selection->size() > 0)
@@ -267,6 +274,7 @@ namespace RBX
 		}
 	}
 
+	// Replaces the selection with a single object.
 	void Selection::setSelection(Instance* instance)
 	{
 		boost::shared_ptr<Instance> inst = shared_from(instance);
@@ -300,6 +308,7 @@ namespace RBX
 		}
 	}
 
+	// Notifies filtered selections and listeners that an object was deselected.
 	void Selection::raiseRemoved(boost::shared_ptr<Instance> source)
 	{
 		SelectionChanged event(boost::shared_ptr<Instance>(), source);
@@ -313,6 +322,7 @@ namespace RBX
 		Notifier<Selection, SelectionChanged>::raise(event);
 	}
 
+	// Removes one object from the selection and stops watching it.
 	void Selection::removeFromSelection(const Instance* instance)
 	{
 		RBXASSERT(instance);

@@ -1,3 +1,5 @@
+// StringCompressor.cpp
+// RakNet library: Huffman compression of strings in bit streams.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "StringCompressor.h"
 #include "DS_HuffmanEncodingTree.h"

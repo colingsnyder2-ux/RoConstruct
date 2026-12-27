@@ -1,3 +1,5 @@
+// TreeStage.cpp
+// Physics stage that builds the joint trees grouping primitives into clumps and assemblies.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
 #include "AppUnit668/TreeStage.h"
@@ -54,6 +56,7 @@ namespace RBX
 
 // INFERRED: rsHash (name for 00669f10 chosen from the function's behavior)
 
+	// Folds bytes into a running RS string hash.
 	void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length)
 	{
 		unsigned int a = 63689;
@@ -82,6 +85,7 @@ namespace RBX
 		p->removeFromStage(this);
 	}
 
+	// Returns max tree depth, or asks the next stage for other metrics.
 	int TreeStage::getMetric(MetricType metricType)
 	{
 		if (metricType != MAX_TREE_DEPTH)
@@ -89,6 +93,7 @@ namespace RBX
 		return maxTreeDepth;
 	}
 
+	// Marks the assemblies on both sides of a joint as needing rebuild.
 	void TreeStage::dirtyAssemblies(Joint* j)
 	{
 		for (int i = 0; i < 2; ++i)
@@ -121,6 +126,7 @@ namespace RBX
 
 	void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length);
 
+	// Returns the RS hash of a string.
 	unsigned int stringHash(const std::string& s)
 	{
 		unsigned int length = s.size();
@@ -136,6 +142,7 @@ namespace RBX
 		return static_cast<Assembly*>(new Clump(p));
 	}
 
+	// Walks two primitives up to their common ancestor, tracking the lightest joint on the way.
 	// 00669090
 	void TreeStage::reconcile(
 	    Primitive* left, Primitive* right, int leftDepth, int rightDepth, Joint*& lightest, int& lightestSide)
@@ -168,6 +175,7 @@ namespace RBX
 		}
 	}
 
+	// Tells downstream stages the assembly is being removed and marks it dirty.
 	// 006691e0
 	void TreeStage::dirtyAssemblyAndRemove(Assembly* a)
 	{
@@ -180,6 +188,7 @@ namespace RBX
 		}
 	}
 
+	// Drops an assembly from the dirty set and from the pipeline.
 	// 00669290
 	void TreeStage::eraseDirtyAssembly(Assembly* a)
 	{
@@ -194,6 +203,7 @@ namespace RBX
 		}
 	}
 
+	// Removes an assembly from the stage and deletes it.
 	// 006692e0
 	void TreeStage::eraseDirtyAssemblyAndDelete(Assembly* a)
 	{
@@ -203,6 +213,7 @@ namespace RBX
 		delete a;
 	}
 
+	// Moves an assembly into or out of the downstream stage according to whether it is anchored.
 	// 00668f20
 	void TreeStage::cleanAssembly(Assembly* a)
 	{
@@ -221,6 +232,7 @@ namespace RBX
 			static_cast<AssemblyStage*>(getDownstream())->wakeAssembly(a);
 	}
 
+	// Adds or removes an edge downstream depending on whether it connects two movable assemblies.
 	// 00668fa0
 	void TreeStage::cleanEdge(Edge* e)
 	{
@@ -237,6 +249,7 @@ namespace RBX
 		}
 	}
 
+	// Recursively collects the primitives downstream of this one in the joint tree.
 	// 00669150
 	void TreeStage::collectTopJoints(Primitive* p, std::set<Primitive*>* out)
 	{
@@ -258,6 +271,7 @@ namespace RBX
 		}
 	}
 
+	// Returns an edge's joint type, or none for contacts.
 	static Joint::JointType jointTypeOf(Edge* e)
 	{
 		if (e->getEdgeType() == Edge::JOINT)
@@ -265,6 +279,7 @@ namespace RBX
 		return Joint::NO_JOINT;
 	}
 
+	// Inserts a joint into the spanning tree if it beats the lightest joint on the existing path.
 	// 00669b60
 	void TreeStage::addJointEdge(Joint* j)
 	{
@@ -290,6 +305,7 @@ namespace RBX
 		}
 	}
 
+	// Handles a new edge, routing tree joints and ordinary edges differently.
 	// 00669c00
 	void TreeStage::onEdgeAdded(Edge* e)
 	{
@@ -310,6 +326,7 @@ namespace RBX
 	{
 	}
 
+	// Queues an edge for cleaning while the tree is dirty, otherwise cleans it now.
 	// 00669340
 	void TreeStage::addPendingEdge(Edge* e)
 	{
@@ -330,6 +347,7 @@ namespace RBX
 		}
 	}
 
+	// Attaches the primitive across a tree joint to the right clump or assembly for the joint type.
 	// 00669560
 	void TreeStage::processEdge(Edge* e, Primitive* from)
 	{
@@ -391,6 +409,7 @@ namespace RBX
 			dirtyAssembly(a);
 	}
 
+	// Depth-first walk of the joint tree, rebuilding assemblies and queuing the other edges.
 	// 006697a0
 	void TreeStage::walkEdges(Edge* e, Primitive* from, int depth)
 	{
@@ -548,6 +567,7 @@ namespace RBX
 		}
 	}
 
+	// Creates a snap joint if studs meet inlets on touching faces.
 	// 00669d30
 	SnapJoint* SnapJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
 	{
@@ -564,6 +584,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Creates a weld joint if either touching face has a weld surface.
 	// 00669e20
 	WeldJoint* WeldJoint::canBuildJoint(Primitive* p0, Primitive* p1, NormalId nId0, NormalId nId1)
 	{

@@ -1,3 +1,5 @@
+// Explosion.cpp
+// Explosion object: applies blast impulses to nearby parts, signals hits and draws the blast.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Explosion.h"
 
@@ -17,6 +19,7 @@ namespace RBX
 		setName("Explosion");
 	}
 
+	// Moves the step listener to the new run service.
 	void Explosion::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		Notifier<RunService, Stepped>::disconnect(
@@ -40,6 +43,7 @@ namespace RBX
 		return true;
 	}
 
+	// Sets the blast radius, clamped to 0 through 100.
 	void Explosion::setBlastRadius(float _blastRadius)
 	{
 		float newRadius = G3D::clamp(_blastRadius, 0.0f, 100.0f);
@@ -50,6 +54,7 @@ namespace RBX
 		}
 	}
 
+	// Raises the Hit signal for each part inside the blast that is large enough to count.
 	void Explosion::signalBlast(const G3D::Array<Primitive*>& primitives)
 	{
 		if (!signal_Hit.empty(this))
@@ -70,6 +75,7 @@ namespace RBX
 		}
 	}
 
+	// After a short delay, finds the parts in the blast radius and blows them once.
 	void Explosion::onEvent(const RunService*, Stepped event)
 	{
 		age += event.step;
@@ -90,6 +96,7 @@ namespace RBX
 		}
 	}
 
+	// Draws the explosion sphere.
 	void Explosion::render3dAdorn(Adorn* adorn)
 	{
 		adorn->setObjectToWorldMatrix(G3D::CoordinateFrame(position));
@@ -102,6 +109,8 @@ namespace RBX
 	{
 		return *reinterpret_cast<Body* const*>(reinterpret_cast<const char*>(p) + 0xa0);
 	}
+
+	// Adds a linear impulse to the root body's simulation.
 	static __forceinline void body2008AccumulateImpulse(Body* body, const G3D::Vector3& impulse, const G3D::Vector3& worldPos)
 	{
 		Body* root = *reinterpret_cast<Body* const*>(reinterpret_cast<const char*>(body) + 0x10);
@@ -109,6 +118,8 @@ namespace RBX
 		if (sb)
 			sb->accumulateImpulse(impulse, worldPos);
 	}
+
+	// Adds a rotational impulse to the root body's simulation.
 	static __forceinline void body2008AccumulateRotImpulse(Body* body, const G3D::Vector3& v)
 	{
 		Body* root = *reinterpret_cast<Body* const*>(reinterpret_cast<const char*>(body) + 0x10);
@@ -117,6 +128,7 @@ namespace RBX
 			sb->accumulateRotImpulse2008(v);
 	}
 
+	// Breaks joints and pushes parts in the blast according to the blast pressure.
 	void Explosion::doBlast(const G3D::Array<Primitive*>& primitives)
 	{
 		if (blastPressure > 0.0f)

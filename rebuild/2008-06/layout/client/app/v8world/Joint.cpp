@@ -1,3 +1,5 @@
+// Joint.cpp
+// Base joint: the two connected primitives and their joint frames.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/Joints2008.h"
 #include "v8world/Primitive2008.h"
@@ -20,6 +22,7 @@ namespace RBX
 
 	Joint::~Joint() {}
 
+	// Changes a connected primitive, telling the world before and after.
 	void Joint::setPrimitive(int i, Primitive* p)
 	{
 		if (p != getPrimitive(i))
@@ -33,6 +36,7 @@ namespace RBX
 		}
 	}
 
+	// Changes one joint frame and tells the world.
 	void Joint::setJointCoord(int i, const G3D::CoordinateFrame& c)
 	{
 		if (c != getJointCoord(i))

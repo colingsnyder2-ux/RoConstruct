@@ -1,3 +1,5 @@
+// PhysicsService.cpp
+// Service that tracks which parts currently have physics active.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/PhysicsService.h"
 #include "v8datamodel/Workspace.h"
@@ -15,6 +17,7 @@ namespace RBX
 
 	PhysicsService::~PhysicsService() {}
 
+	// Announces and records a part whose physics turned on.
 	void PhysicsService::onAdded(PartInstance* part)
 	{
 		eventAdded.fire(this, shared_from(part));
@@ -38,6 +41,7 @@ namespace RBX
 		onRemoved(PartInstance::fromPrimitive(event.primitive));
 	}
 
+	// Moves the physics on and off listeners from the old world to the new one.
 	void PhysicsService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		if (Workspace* workspace = ServiceProvider::find<Workspace>(oldProvider))

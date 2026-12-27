@@ -1,3 +1,5 @@
+// RbxSceneManager.cpp
+// Roblox fork of the Ogre scene manager: scene objects, render queues, skies and shadows.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreSceneManager.h"
 #include "OgreRenderSystem.h"
@@ -33,6 +35,7 @@ inline bool SceneManager::lightsForShadowTextureLess::operator()(const Light* l1
 
 const String RbxSceneManagerFactory::FACTORY_TYPE_NAME = "RbxSceneManager";
 
+// Describes the factory as a generic scene manager.
 void RbxSceneManagerFactory::initMetaData(void) const
 {
 	mMetaData.typeName = FACTORY_TYPE_NAME;
@@ -58,6 +61,7 @@ RbxSceneManager::RbxSceneManager(const String& name)
 	mActiveQueuedRenderableVisitor = &mDefaultQueuedRenderableVisitor;
 }
 
+// Clears the scene and frees cameras and object collections.
 RbxSceneManager::~RbxSceneManager()
 {
 	clearScene();
@@ -78,6 +82,7 @@ const String& RbxSceneManager::getTypeName(void) const
 	return RbxSceneManagerFactory::FACTORY_TYPE_NAME;
 }
 
+// Returns the render queue, creating it on first use.
 RenderQueue* RbxSceneManager::getRenderQueue(void)
 {
 	if (!mRenderQueue)
@@ -87,6 +92,7 @@ RenderQueue* RbxSceneManager::getRenderQueue(void)
 	return mRenderQueue;
 }
 
+// Creates the render queue with shadows off for background, overlay and sky groups.
 void RbxSceneManager::initRenderQueue(void)
 {
 	mRenderQueue = new RenderQueue();
@@ -122,6 +128,7 @@ SceneManager::SpecialCaseRenderQueueMode RbxSceneManager::getSpecialCaseRenderQu
 	return mSpecialCaseQueueMode;
 }
 
+// True if the queue id passes the special case include or exclude list.
 bool RbxSceneManager::isRenderQueueToBeProcessed(uint8 qid)
 {
 	bool inList = mSpecialCaseQueueList.find(qid) != mSpecialCaseQueueList.end();
@@ -139,6 +146,7 @@ uint8 RbxSceneManager::getWorldGeometryRenderQueue(void)
 	return mWorldGeometryRenderQueue;
 }
 
+// Creates a camera with a unique name.
 Camera* RbxSceneManager::createCamera(const String& name)
 {
 	// Check name not used
@@ -160,6 +168,7 @@ Camera* RbxSceneManager::createCamera(const String& name)
 	return c;
 }
 
+// Returns a camera by name, throwing if missing.
 Camera* RbxSceneManager::getCamera(const String& name) const
 {
 	CameraList::const_iterator i = mCameras.find(name);
@@ -218,6 +227,7 @@ const LightList& RbxSceneManager::_getLightsAffectingFrustum(void) const
 	return mLightsAffectingFrustum;
 }
 
+// Creates a prefab plane, cube or sphere entity.
 Entity* RbxSceneManager::createEntity(const String& entityName, PrefabType ptype)
 {
 	switch (ptype)
@@ -238,6 +248,7 @@ Entity* RbxSceneManager::createEntity(const String& entityName, PrefabType ptype
 		"RbxSceneManager::createEntity");
 }
 
+// Creates an entity from a mesh name.
 Entity* RbxSceneManager::createEntity(
                                    const String& entityName,
                                    const String& meshName )
@@ -377,6 +388,7 @@ void RbxSceneManager::destroyAllRibbonTrails(void)
 	destroyAllMovableObjectsByType(RibbonTrailFactory::FACTORY_TYPE_NAME);
 }
 
+// Creates a particle system from a template.
 ParticleSystem* RbxSceneManager::createParticleSystem(const String& name,
 	const String& templateName)
 {
@@ -388,6 +400,7 @@ ParticleSystem* RbxSceneManager::createParticleSystem(const String& name,
 			&params));
 }
 
+// Creates a particle system with a particle quota.
 ParticleSystem* RbxSceneManager::createParticleSystem(const String& name,
 	size_t quota, const String& group)
 {
@@ -426,6 +439,7 @@ void RbxSceneManager::destroyAllParticleSystems(void)
 	destroyAllMovableObjectsByType(ParticleSystemFactory::FACTORY_TYPE_NAME);
 }
 
+// Destroys all objects and scene nodes except the root.
 void RbxSceneManager::clearScene(void)
 {
 	destroyAllStaticGeometry();
@@ -456,6 +470,7 @@ void RbxSceneManager::clearScene(void)
 		mRenderQueue->clear(true);
 }
 
+// Creates an automatically named scene node.
 SceneNode* RbxSceneManager::createSceneNode(void)
 {
 	SceneNode* sn = new SceneNode(this);
@@ -464,6 +479,7 @@ SceneNode* RbxSceneManager::createSceneNode(void)
 	return sn;
 }
 
+// Creates a scene node with a unique name.
 SceneNode* RbxSceneManager::createSceneNode(const String& name)
 {
 	// Check name not used
@@ -481,6 +497,7 @@ SceneNode* RbxSceneManager::createSceneNode(const String& name)
 	return sn;
 }
 
+// Destroys a scene node and removes references to it.
 void RbxSceneManager::destroySceneNode(const String& name)
 {
 	SceneNodeList::iterator i = mSceneNodes.find(name);
@@ -529,6 +546,7 @@ SceneNode* RbxSceneManager::getRootSceneNode(void) const
 	return mSceneRoot;
 }
 
+// Returns a scene node by name, throwing if missing.
 SceneNode* RbxSceneManager::getSceneNode(const String& name) const
 {
 	SceneNodeList::const_iterator i = mSceneNodes.find(name);
@@ -548,6 +566,7 @@ bool RbxSceneManager::hasSceneNode(const String& name) const
 	return (mSceneNodes.find(name) != mSceneNodes.end());
 }
 
+// Binds a material pass to the render system, deriving shadow passes when needed.
 const Pass* RbxSceneManager::_setPass(const Pass* pass, bool evenIfSuppressed,
 								   bool shadowDerivation)
 {
@@ -785,6 +804,7 @@ const Pass* RbxSceneManager::_setPass(const Pass* pass, bool evenIfSuppressed,
 	return pass;
 }
 
+// Clears the render queue and applies its ordering options.
 void RbxSceneManager::prepareRenderQueue(void)
 {
 	RenderQueue* q = getRenderQueue();
@@ -840,6 +860,7 @@ void RbxSceneManager::_setDestinationRenderSystem(RenderSystem* sys)
 	mDestRenderSystem = sys;
 }
 
+// Rejects world geometry, which this manager does not support.
 void RbxSceneManager::setWorldGeometry(const String& filename)
 {
 	// This default implementation cannot handle world geometry
@@ -849,6 +870,7 @@ void RbxSceneManager::setWorldGeometry(const String& filename)
 		"RbxSceneManager::setWorldGeometry");
 }
 
+// Rejects world geometry from a stream.
 void RbxSceneManager::setWorldGeometry(DataStreamPtr& stream,
 	const String& typeName)
 {
@@ -859,6 +881,7 @@ void RbxSceneManager::setWorldGeometry(DataStreamPtr& stream,
 		"RbxSceneManager::setWorldGeometry");
 }
 
+// Enables or disables the sky plane.
 void RbxSceneManager::setSkyPlane(
                                bool enable,
                                const Plane& plane,
@@ -948,6 +971,7 @@ void RbxSceneManager::setSkyPlane(
 	mSkyPlaneGenParameters.skyPlaneYSegments = ysegments;
 }
 
+// Enables or disables the sky dome.
 void RbxSceneManager::setSkyDome(
                               bool enable,
                               const String& materialName,
@@ -1018,6 +1042,7 @@ void RbxSceneManager::setSkyDome(
 	mSkyDomeGenParameters.skyDomeYSegments_keep = ySegmentsToKeep;
 }
 
+// Builds the mesh for one skybox face.
 MeshPtr RbxSceneManager::createSkyboxPlane(
                                       BoxPlane bp,
                                       Real distance,
@@ -1087,6 +1112,7 @@ MeshPtr RbxSceneManager::createSkyboxPlane(
 	return planeMesh;
 }
 
+// Builds the curved mesh for one sky dome face.
 MeshPtr RbxSceneManager::createSkydomePlane(
                                        BoxPlane bp,
                                        Real curvature,
@@ -1159,6 +1185,7 @@ MeshPtr RbxSceneManager::createSkydomePlane(
 	return planeMesh;
 }
 
+// Processes queued node updates and refreshes the whole graph.
 void RbxSceneManager::_updateSceneGraph(Camera* cam)
 {
 	// Process queued needUpdate calls
@@ -1171,6 +1198,7 @@ void RbxSceneManager::_updateSceneGraph(Camera* cam)
 	mSceneRoot->_update(true, false);
 }
 
+// Walks the scene graph queueing what the camera sees.
 void RbxSceneManager::_findVisibleObjects(
 	Camera* cam, VisibleObjectsBoundsInfo* visibleBounds, bool onlyShadowCasters)
 {
@@ -1179,6 +1207,7 @@ void RbxSceneManager::_findVisibleObjects(
 		mDisplayNodes, onlyShadowCasters);
 }
 
+// Renders the queues using a custom or default order.
 void RbxSceneManager::_renderVisibleObjects(void)
 {
 	RenderQueueInvocationSequence* invocationSequence =
@@ -1196,6 +1225,7 @@ void RbxSceneManager::_renderVisibleObjects(void)
 	}
 }
 
+// Renders queues in the viewport's custom invocation sequence.
 void RbxSceneManager::renderVisibleObjectsCustomSequence(RenderQueueInvocationSequence* seq)
 {
 	RenderQueueInvocationIterator invocationIt = seq->iterator();
@@ -1236,6 +1266,7 @@ void RbxSceneManager::renderVisibleObjectsCustomSequence(RenderQueueInvocationSe
 	}
 }
 
+// Renders every queue group in order, allowing listeners to skip or repeat.
 void RbxSceneManager::renderVisibleObjectsDefaultSequence(void)
 {
 	// Render each separate queue
@@ -1285,6 +1316,7 @@ void RbxSceneManager::renderVisibleObjectsDefaultSequence(void)
 	} // for each queue group
 }
 
+// Renders a queue group with additive stencil shadows.
 void RbxSceneManager::renderAdditiveStencilShadowedQueueGroupObjects(
 	RenderQueueGroup* pGroup,
 	QueuedRenderableCollection::OrganisationMode om)
@@ -1357,6 +1389,7 @@ void RbxSceneManager::renderAdditiveStencilShadowedQueueGroupObjects(
 	}// for each priority
 }
 
+// Renders a queue group with modulative stencil shadows.
 void RbxSceneManager::renderModulativeStencilShadowedQueueGroupObjects(
 	RenderQueueGroup* pGroup,
 	QueuedRenderableCollection::OrganisationMode om)
@@ -1431,6 +1464,7 @@ void RbxSceneManager::renderModulativeStencilShadowedQueueGroupObjects(
 	}// for each priority
 }
 
+// Renders shadow casters into a shadow texture.
 void RbxSceneManager::renderTextureShadowCasterQueueGroupObjects(
 	RenderQueueGroup* pGroup,
 	QueuedRenderableCollection::OrganisationMode om)
@@ -1480,6 +1514,7 @@ void RbxSceneManager::renderTextureShadowCasterQueueGroupObjects(
 	mDestRenderSystem->setAmbientLight(mAmbientLight.r, mAmbientLight.g, mAmbientLight.b);
 }
 
+// Renders a queue group with modulative texture shadows.
 void RbxSceneManager::renderModulativeTextureShadowedQueueGroupObjects(
 	RenderQueueGroup* pGroup,
 	QueuedRenderableCollection::OrganisationMode om)
@@ -1612,6 +1647,7 @@ void RbxSceneManager::renderModulativeTextureShadowedQueueGroupObjects(
 	}// for each priority
 }
 
+// Renders a queue group with additive texture shadows.
 void RbxSceneManager::renderAdditiveTextureShadowedQueueGroupObjects(
 	RenderQueueGroup* pGroup,
 	QueuedRenderableCollection::OrganisationMode om)
@@ -1719,6 +1755,7 @@ void RbxSceneManager::renderAdditiveTextureShadowedQueueGroupObjects(
 	}// for each priority
 }
 
+// Renders shadow receivers with full-bright ambient light.
 void RbxSceneManager::renderTextureShadowReceiverQueueGroupObjects(
 	RenderQueueGroup* pGroup,
 	QueuedRenderableCollection::OrganisationMode om)
@@ -1746,6 +1783,7 @@ void RbxSceneManager::renderTextureShadowReceiverQueueGroupObjects(
 	mDestRenderSystem->setAmbientLight(mAmbientLight.r, mAmbientLight.g, mAmbientLight.b);
 }
 
+// Renders one object if it passes validation.
 void RbxSceneManager::SceneMgrQueuedRenderableVisitor::visit(const Renderable* r)
 {
 	// Give SM a chance to eliminate
@@ -1756,6 +1794,7 @@ void RbxSceneManager::SceneMgrQueuedRenderableVisitor::visit(const Renderable* r
 	}
 }
 
+// Binds a pass, returning false to skip it.
 bool RbxSceneManager::SceneMgrQueuedRenderableVisitor::visit(const Pass* p)
 {
 	// Give SM a chance to eliminate this pass
@@ -1768,6 +1807,7 @@ bool RbxSceneManager::SceneMgrQueuedRenderableVisitor::visit(const Pass* p)
 	return true;
 }
 
+// Renders an object with its own pass, honoring transparent shadow casting.
 void RbxSceneManager::SceneMgrQueuedRenderableVisitor::visit(const RenderablePass* rp)
 {
 	// Skip this one if we're in transparency cast shadows mode & it doesn't
@@ -1786,6 +1826,7 @@ void RbxSceneManager::SceneMgrQueuedRenderableVisitor::visit(const RenderablePas
 	}
 }
 
+// Rejects extra passes during shadow texture or suppressed-state rendering.
 bool RbxSceneManager::validatePassForRendering(const Pass* pass)
 {
 	// Bypass if we're doing a texture shadow render and
@@ -1804,6 +1845,7 @@ bool RbxSceneManager::validatePassForRendering(const Pass* pass)
 	return true;
 }
 
+// Rejects objects that must not receive their own texture shadows.
 bool RbxSceneManager::validateRenderableForRendering(const Pass* pass, const Renderable* rend)
 {
 	// Skip this renderable if we're doing modulative texture shadows, it casts shadows
@@ -1829,6 +1871,7 @@ bool RbxSceneManager::validateRenderableForRendering(const Pass* pass, const Ren
 	return true;
 }
 
+// Renders a sorted collection through the queued renderable visitor.
 void RbxSceneManager::renderObjects(const QueuedRenderableCollection& objs,
 								 QueuedRenderableCollection::OrganisationMode om,
 								 bool doLightIteration,
@@ -1841,6 +1884,7 @@ void RbxSceneManager::renderObjects(const QueuedRenderableCollection& objs,
 	objs.acceptVisitor(mActiveQueuedRenderableVisitor, om);
 }
 
+// Picks the render method for a queue group based on the shadow technique.
 void RbxSceneManager::_renderQueueGroupObjects(RenderQueueGroup* pGroup,
 										   QueuedRenderableCollection::OrganisationMode om)
 {
@@ -1899,6 +1943,7 @@ void RbxSceneManager::_renderQueueGroupObjects(RenderQueueGroup* pGroup,
 	}
 }
 
+// Renders transparent objects as shadow casters, farthest first.
 void RbxSceneManager::renderTransparentShadowCasterObjects(
 	const QueuedRenderableCollection& objs,
 	QueuedRenderableCollection::OrganisationMode om, bool doLightIteration,
@@ -1915,6 +1960,7 @@ void RbxSceneManager::renderTransparentShadowCasterObjects(
 	mActiveQueuedRenderableVisitor->transparentShadowCastersMode = false;
 }
 
+// Suggests the origin as the starting view.
 ViewPoint RbxSceneManager::getSuggestedViewpoint(bool random)
 {
 	// By default return the origin
@@ -1949,6 +1995,7 @@ Real RbxSceneManager::getFogDensity(void) const
 	return mFogDensity;
 }
 
+// Creates a billboard set with a pool size.
 BillboardSet* RbxSceneManager::createBillboardSet(const String& name, unsigned int poolSize)
 {
 	NameValuePairList params;
@@ -1983,6 +2030,7 @@ void RbxSceneManager::setDisplaySceneNodes(bool display)
 	mDisplayNodes = display;
 }
 
+// Creates a named animation.
 Animation* RbxSceneManager::createAnimation(const String& name, Real length)
 {
 	OGRE_LOCK_MUTEX(mAnimationsListMutex)
@@ -2002,6 +2050,7 @@ Animation* RbxSceneManager::createAnimation(const String& name, Real length)
 	return pAnim;
 }
 
+// Returns an animation by name, throwing if missing.
 Animation* RbxSceneManager::getAnimation(const String& name) const
 {
 	OGRE_LOCK_MUTEX(mAnimationsListMutex)
@@ -2023,6 +2072,7 @@ bool RbxSceneManager::hasAnimation(const String& name) const
 	return (mAnimationsList.find(name) != mAnimationsList.end());
 }
 
+// Destroys an animation and its states.
 void RbxSceneManager::destroyAnimation(const String& name)
 {
 	OGRE_LOCK_MUTEX(mAnimationsListMutex)
@@ -2045,6 +2095,7 @@ void RbxSceneManager::destroyAnimation(const String& name)
 	mAnimationsList.erase(i);
 }
 
+// Destroys all animations and states.
 void RbxSceneManager::destroyAllAnimations(void)
 {
 	OGRE_LOCK_MUTEX(mAnimationsListMutex)
@@ -2060,6 +2111,7 @@ void RbxSceneManager::destroyAllAnimations(void)
 	mAnimationsList.clear();
 }
 
+// Creates a playback state for an animation.
 AnimationState* RbxSceneManager::createAnimationState(const String& animName)
 {
 	// Get animation, this will throw an exception if not found
@@ -2089,6 +2141,7 @@ void RbxSceneManager::destroyAllAnimationStates(void)
 	mAnimationStates.removeAllAnimationStates();
 }
 
+// Switches to identity view or projection for objects that ask for it.
 void RbxSceneManager::useRenderableViewProjMode(const Renderable* pRend)
 {
 	// Check view matrix
@@ -2112,6 +2165,7 @@ void RbxSceneManager::useRenderableViewProjMode(const Renderable* pRend)
 	}
 }
 
+// Restores the camera view and projection.
 void RbxSceneManager::resetViewProjMode(void)
 {
 	if (mResetIdentityView)
@@ -2134,6 +2188,7 @@ void RbxSceneManager::addRenderQueueListener(RenderQueueListener* newListener)
 	mRenderQueueListeners.push_back(newListener);
 }
 
+// Unregisters a render queue listener.
 void RbxSceneManager::removeRenderQueueListener(RenderQueueListener* delListener)
 {
 	RenderQueueListenerList::iterator i, iend;
@@ -2153,6 +2208,7 @@ void RbxSceneManager::addShadowListener(ShadowListener* newListener)
 	mShadowListeners.push_back(newListener);
 }
 
+// Unregisters a shadow listener.
 void RbxSceneManager::removeShadowListener(ShadowListener* delListener)
 {
 	ShadowListenerList::iterator i, iend;
@@ -2167,6 +2223,7 @@ void RbxSceneManager::removeShadowListener(ShadowListener* delListener)
 	}
 }
 
+// Tells listeners a queue is starting; returns whether to skip it.
 bool RbxSceneManager::fireRenderQueueStarted(uint8 id, const String& invocation)
 {
 	RenderQueueListenerList::iterator i, iend;
@@ -2180,6 +2237,7 @@ bool RbxSceneManager::fireRenderQueueStarted(uint8 id, const String& invocation)
 	return skip;
 }
 
+// Tells listeners a queue ended; returns whether to repeat it.
 bool RbxSceneManager::fireRenderQueueEnded(uint8 id, const String& invocation)
 {
 	RenderQueueListenerList::iterator i, iend;
@@ -2193,6 +2251,7 @@ bool RbxSceneManager::fireRenderQueueEnded(uint8 id, const String& invocation)
 	return repeat;
 }
 
+// Tells listeners shadow textures were updated.
 void RbxSceneManager::fireShadowTexturesUpdated(size_t numberOfShadowTextures)
 {
 	ShadowListenerList::iterator i, iend;
@@ -2204,6 +2263,7 @@ void RbxSceneManager::fireShadowTexturesUpdated(size_t numberOfShadowTextures)
 	}
 }
 
+// Tells listeners a shadow caster camera is about to be used.
 void RbxSceneManager::fireShadowTexturesPreCaster(Light* light, Camera* camera)
 {
 	ShadowListenerList::iterator i, iend;
@@ -2215,6 +2275,7 @@ void RbxSceneManager::fireShadowTexturesPreCaster(Light* light, Camera* camera)
 	}
 }
 
+// Tells listeners a shadow receiver projection is about to be used.
 void RbxSceneManager::fireShadowTexturesPreReceiver(Light* light, Frustum* f)
 {
 	ShadowListenerList::iterator i, iend;
@@ -2226,6 +2287,7 @@ void RbxSceneManager::fireShadowTexturesPreReceiver(Light* light, Frustum* f)
 	}
 }
 
+// Makes a viewport current and applies its material scheme.
 void RbxSceneManager::setViewport(Viewport* vp)
 {
 	mCurrentViewport = vp;
@@ -2245,6 +2307,7 @@ bool RbxSceneManager::getShowBoundingBoxes() const
 	return mShowBoundingBoxes;
 }
 
+// Adds or removes a node from the auto-tracking set.
 void RbxSceneManager::_notifyAutotrackingSceneNode(SceneNode* node, bool autoTrack)
 {
 	if (autoTrack)
@@ -2257,6 +2320,7 @@ void RbxSceneManager::_notifyAutotrackingSceneNode(SceneNode* node, bool autoTra
 	}
 }
 
+// Changes the shadow technique and prepares the resources it needs.
 void RbxSceneManager::setShadowTechnique(ShadowTechnique technique)
 {
 	mShadowTechnique = technique;
@@ -2313,6 +2377,7 @@ void RbxSceneManager::_suppressRenderStateChanges(bool suppress)
 	mSuppressRenderStateChanges = suppress;
 }
 
+// Configures which queue groups split out shadow casters and receivers.
 void RbxSceneManager::updateRenderQueueSplitOptions(void)
 {
 	if (isShadowTechniqueStencilBased())
@@ -2348,6 +2413,7 @@ void RbxSceneManager::updateRenderQueueSplitOptions(void)
 	}
 }
 
+// Applies shadow split settings to one queue group.
 void RbxSceneManager::updateRenderQueueGroupSplitOptions(RenderQueueGroup* group,
 	bool suppressShadows, bool suppressRenderState)
 {
@@ -2389,6 +2455,7 @@ void RbxSceneManager::_notifyLightsDirty(void)
 	++mLightsDirtyCounter;
 }
 
+// Collects the lights that can affect the camera view and sorts them.
 void RbxSceneManager::findLightsAffectingFrustum(const Camera* camera)
 {
 	// Basic iteration for this SM
@@ -2485,6 +2552,7 @@ void RbxSceneManager::findLightsAffectingFrustum(const Camera* camera)
 	}
 }
 
+// Accepts objects that can cast a shadow into the view from a light.
 bool RbxSceneManager::ShadowCasterSceneQueryListener::queryResult(
 	MovableObject* object)
 {
@@ -2547,6 +2615,7 @@ bool RbxSceneManager::ShadowCasterSceneQueryListener::queryResult(
 	return true;
 }
 
+// Creates the materials and passes used for stencil shadow volumes.
 void RbxSceneManager::initShadowVolumeMaterials(void)
 {
 	/* This should have been set in the SceneManager constructor, but if you
@@ -2748,6 +2817,7 @@ void RbxSceneManager::initShadowVolumeMaterials(void)
 	mShadowMaterialInitDone = true;
 }
 
+// Builds the pass used to draw an object as a shadow caster.
 const Pass* RbxSceneManager::deriveShadowCasterPass(const Pass* pass)
 {
 	if (isShadowTechniqueTextureBased())
@@ -2853,6 +2923,7 @@ const Pass* RbxSceneManager::deriveShadowCasterPass(const Pass* pass)
 	}
 }
 
+// Builds the pass used to draw an object receiving texture shadows.
 const Pass* RbxSceneManager::deriveShadowReceiverPass(const Pass* pass)
 {
 	if (isShadowTechniqueTextureBased())
@@ -3012,6 +3083,7 @@ const Pass* RbxSceneManager::deriveShadowReceiverPass(const Pass* pass)
 	}
 }
 
+// Draws a light's shadow volumes into the stencil buffer.
 void RbxSceneManager::renderShadowVolumesToStencil(const Light* light, const Camera* camera)
 {
 	// Get the shadow caster list
@@ -3241,6 +3313,7 @@ void RbxSceneManager::renderShadowVolumesToStencil(const Light* light, const Cam
 	}
 }
 
+// Renders each shadow volume with its optional light cap and debug pass.
 void RbxSceneManager::renderShadowVolumeObjects(ShadowCaster::ShadowRenderableListIterator iShadowRenderables,
                                              Pass* pass,
                                              const LightList *manualLightList,
@@ -3318,6 +3391,7 @@ void RbxSceneManager::renderShadowVolumeObjects(ShadowCaster::ShadowRenderableLi
 	}
 }
 
+// Sets stencil operations for one shadow volume pass.
 void RbxSceneManager::setShadowVolumeStencilState(bool secondpass, bool zfail, bool twosided)
 {
 	// Determinate the best stencil operation
@@ -3370,6 +3444,7 @@ void RbxSceneManager::setShadowVolumeStencilState(bool secondpass, bool zfail, b
 	}
 }
 
+// Sets the modulative shadow color.
 void RbxSceneManager::setShadowColour(const ColourValue& colour)
 {
 	mShadowColour = colour;
@@ -3404,6 +3479,7 @@ Real RbxSceneManager::getShadowDirectionalLightExtrusionDistance(void) const
 	return mShadowDirLightExtrudeDist;
 }
 
+// Resizes the shadow volume index buffer.
 void RbxSceneManager::setShadowIndexBufferSize(size_t size)
 {
 	if (!mShadowIndexBuffer.isNull() && size != mShadowIndexBufferSize)
@@ -3418,6 +3494,7 @@ void RbxSceneManager::setShadowIndexBufferSize(size_t size)
 	mShadowIndexBufferSize = size;
 }
 
+// Sets one shadow texture's size and format.
 void RbxSceneManager::setShadowTextureConfig(size_t shadowIndex, unsigned short width,
 	unsigned short height, PixelFormat format)
 {
@@ -3429,6 +3506,7 @@ void RbxSceneManager::setShadowTextureConfig(size_t shadowIndex, unsigned short 
 	setShadowTextureConfig(shadowIndex, conf);
 }
 
+// Stores one shadow texture configuration and marks textures for rebuild.
 void RbxSceneManager::setShadowTextureConfig(size_t shadowIndex,
 	const ShadowTextureConfig& config)
 {
@@ -3444,6 +3522,7 @@ void RbxSceneManager::setShadowTextureConfig(size_t shadowIndex,
 	mShadowTextureConfigDirty = true;
 }
 
+// Sets the size of all shadow textures.
 void RbxSceneManager::setShadowTextureSize(unsigned short size)
 {
 	// default all current
@@ -3458,6 +3537,7 @@ void RbxSceneManager::setShadowTextureSize(unsigned short size)
 	}
 }
 
+// Sets the number of shadow textures.
 void RbxSceneManager::setShadowTextureCount(size_t count)
 {
 	// Change size, any new items will take default
@@ -3468,6 +3548,7 @@ void RbxSceneManager::setShadowTextureCount(size_t count)
 	}
 }
 
+// Sets the pixel format of all shadow textures.
 void RbxSceneManager::setShadowTexturePixelFormat(PixelFormat fmt)
 {
 	for (ShadowTextureConfigList::iterator i = mShadowTextureConfigList.begin();
@@ -3481,6 +3562,7 @@ void RbxSceneManager::setShadowTexturePixelFormat(PixelFormat fmt)
 	}
 }
 
+// Sets shadow texture count, size and format together.
 void RbxSceneManager::setShadowTextureSettings(unsigned short size,
 	unsigned short count, PixelFormat fmt)
 {
@@ -3497,6 +3579,7 @@ void RbxSceneManager::setShadowTextureSettings(unsigned short size,
 	}
 }
 
+// Returns a shadow texture, creating textures if needed.
 const TexturePtr& RbxSceneManager::getShadowTexture(size_t shadowIndex)
 {
 	if (shadowIndex >= mShadowTextureConfigList.size())
@@ -3511,6 +3594,7 @@ const TexturePtr& RbxSceneManager::getShadowTexture(size_t shadowIndex)
 	return mShadowTextures[shadowIndex];
 }
 
+// Controls whether casters also receive texture shadows.
 void RbxSceneManager::setShadowTextureSelfShadow(bool selfShadow)
 {
 	mShadowTextureSelfShadow = selfShadow;
@@ -3518,6 +3602,7 @@ void RbxSceneManager::setShadowTextureSelfShadow(bool selfShadow)
 		getRenderQueue()->setShadowCastersCannotBeReceivers(!selfShadow);
 }
 
+// Sets a custom shadow caster material, or clears it.
 void RbxSceneManager::setShadowTextureCasterMaterial(const String& name)
 {
 	if (name.empty())
@@ -3547,6 +3632,7 @@ void RbxSceneManager::setShadowTextureCasterMaterial(const String& name)
 	}
 }
 
+// Sets a custom shadow receiver material, or clears it.
 void RbxSceneManager::setShadowTextureReceiverMaterial(const String& name)
 {
 	if (name.empty())
@@ -3602,6 +3688,7 @@ const ShadowCameraSetupPtr& RbxSceneManager::getShadowCameraSetup() const
 	return mDefaultShadowCameraSetup;
 }
 
+// Rebuilds shadow textures, cameras and materials after a config change.
 void RbxSceneManager::ensureShadowTexturesCreated()
 {
 	if (mShadowTextureConfigDirty)
@@ -3690,6 +3777,7 @@ void RbxSceneManager::ensureShadowTexturesCreated()
 	}
 }
 
+// Releases shadow textures and their materials and cameras.
 void RbxSceneManager::destroyShadowTextures(void)
 {
 	ShadowTextureList::iterator i, iend;
@@ -3722,6 +3810,7 @@ void RbxSceneManager::destroyShadowTextures(void)
 	mShadowTextureConfigDirty = true;
 }
 
+// Renders the shadow textures for the lights affecting the view.
 void RbxSceneManager::prepareShadowTextures(Camera* cam, Viewport* vp)
 {
 	// create shadow textures if needed
@@ -3814,6 +3903,7 @@ void RbxSceneManager::prepareShadowTextures(Camera* cam, Viewport* vp)
 	ShadowTextureManager::getSingleton().clearUnused();
 }
 
+// Creates a named static geometry batch.
 StaticGeometry* RbxSceneManager::createStaticGeometry(const String& name)
 {
 	// Check not existing
@@ -3829,6 +3919,7 @@ StaticGeometry* RbxSceneManager::createStaticGeometry(const String& name)
 	return ret;
 }
 
+// Returns static geometry by name.
 StaticGeometry* RbxSceneManager::getStaticGeometry(const String& name) const
 {
 	StaticGeometryList::const_iterator i = mStaticGeometryList.find(name);
@@ -3852,6 +3943,7 @@ void RbxSceneManager::destroyStaticGeometry(StaticGeometry* geom)
 	destroyStaticGeometry(geom->getName());
 }
 
+// Destroys a static geometry batch.
 void RbxSceneManager::destroyStaticGeometry(const String& name)
 {
 	StaticGeometryList::iterator i = mStaticGeometryList.find(name);
@@ -3862,6 +3954,7 @@ void RbxSceneManager::destroyStaticGeometry(const String& name)
 	}
 }
 
+// Destroys all static geometry.
 void RbxSceneManager::destroyAllStaticGeometry(void)
 {
 	StaticGeometryList::iterator i, iend;
@@ -3873,6 +3966,7 @@ void RbxSceneManager::destroyAllStaticGeometry(void)
 	mStaticGeometryList.clear();
 }
 
+// Creates a named instanced geometry batch.
 InstancedGeometry* RbxSceneManager::createInstancedGeometry(const String& name)
 {
 	// Check not existing
@@ -3888,6 +3982,7 @@ InstancedGeometry* RbxSceneManager::createInstancedGeometry(const String& name)
 	return ret;
 }
 
+// Returns instanced geometry by name.
 InstancedGeometry* RbxSceneManager::getInstancedGeometry(const String& name) const
 {
 	InstancedGeometryList::const_iterator i = mInstancedGeometryList.find(name);
@@ -3906,6 +4001,7 @@ void RbxSceneManager::destroyInstancedGeometry(InstancedGeometry* geom)
 	destroyInstancedGeometry(geom->getName());
 }
 
+// Destroys an instanced geometry batch.
 void RbxSceneManager::destroyInstancedGeometry(const String& name)
 {
 	InstancedGeometryList::iterator i = mInstancedGeometryList.find(name);
@@ -3916,6 +4012,7 @@ void RbxSceneManager::destroyInstancedGeometry(const String& name)
 	}
 }
 
+// Destroys all instanced geometry.
 void RbxSceneManager::destroyAllInstancedGeometry(void)
 {
 	InstancedGeometryList::iterator i, iend;
@@ -3927,6 +4024,7 @@ void RbxSceneManager::destroyAllInstancedGeometry(void)
 	mInstancedGeometryList.clear();
 }
 
+// Creates a box scene query.
 AxisAlignedBoxSceneQuery*
 RbxSceneManager::createAABBQuery(const AxisAlignedBox& box, unsigned long mask)
 {
@@ -3936,6 +4034,7 @@ RbxSceneManager::createAABBQuery(const AxisAlignedBox& box, unsigned long mask)
 	return q;
 }
 
+// Creates a sphere scene query.
 SphereSceneQuery*
 RbxSceneManager::createSphereQuery(const Sphere& sphere, unsigned long mask)
 {
@@ -3945,6 +4044,7 @@ RbxSceneManager::createSphereQuery(const Sphere& sphere, unsigned long mask)
 	return q;
 }
 
+// Creates a plane-bounded volume query.
 PlaneBoundedVolumeListSceneQuery*
 RbxSceneManager::createPlaneBoundedVolumeQuery(const PlaneBoundedVolumeList& volumes,
 											unsigned long mask)
@@ -3955,6 +4055,7 @@ RbxSceneManager::createPlaneBoundedVolumeQuery(const PlaneBoundedVolumeList& vol
 	return q;
 }
 
+// Creates a ray query.
 RaySceneQuery*
 RbxSceneManager::createRayQuery(const Ray& ray, unsigned long mask)
 {
@@ -3964,6 +4065,7 @@ RbxSceneManager::createRayQuery(const Ray& ray, unsigned long mask)
 	return q;
 }
 
+// Creates an intersection query.
 IntersectionSceneQuery*
 RbxSceneManager::createIntersectionQuery(unsigned long mask)
 {
@@ -3977,6 +4079,7 @@ void RbxSceneManager::destroyQuery(SceneQuery* query)
 	delete query;
 }
 
+// Returns the object collection for a type, creating it if needed.
 SceneManager::MovableObjectCollection*
 RbxSceneManager::getMovableObjectCollection(const String& typeName)
 {
@@ -3998,6 +4101,7 @@ RbxSceneManager::getMovableObjectCollection(const String& typeName)
 	}
 }
 
+// Returns an existing object collection, throwing if absent.
 const SceneManager::MovableObjectCollection*
 RbxSceneManager::getMovableObjectCollection(const String& typeName) const
 {
@@ -4019,6 +4123,7 @@ RbxSceneManager::getMovableObjectCollection(const String& typeName) const
 	}
 }
 
+// Creates a uniquely named movable object through its factory.
 MovableObject* RbxSceneManager::createMovableObject(const String& name,
 	const String& typeName, const NameValuePairList* params)
 {
@@ -4045,6 +4150,7 @@ MovableObject* RbxSceneManager::createMovableObject(const String& name,
 	}
 }
 
+// Destroys a named movable object.
 void RbxSceneManager::destroyMovableObject(const String& name, const String& typeName)
 {
 	MovableObjectCollection* objectMap = getMovableObjectCollection(typeName);
@@ -4063,6 +4169,7 @@ void RbxSceneManager::destroyMovableObject(const String& name, const String& typ
 	}
 }
 
+// Destroys all objects of a type that this manager owns.
 void RbxSceneManager::destroyAllMovableObjectsByType(const String& typeName)
 {
 	MovableObjectCollection* objectMap = getMovableObjectCollection(typeName);
@@ -4084,6 +4191,7 @@ void RbxSceneManager::destroyAllMovableObjectsByType(const String& typeName)
 	}
 }
 
+// Destroys every movable object.
 void RbxSceneManager::destroyAllMovableObjects(void)
 {
 	// Lock collection mutex
@@ -4116,6 +4224,7 @@ void RbxSceneManager::destroyAllMovableObjects(void)
 	}
 }
 
+// Returns a movable object by name and type.
 MovableObject* RbxSceneManager::getMovableObject(const String& name, const String& typeName) const
 {
 	const MovableObjectCollection* objectMap = getMovableObjectCollection(typeName);
@@ -4134,6 +4243,7 @@ MovableObject* RbxSceneManager::getMovableObject(const String& name, const Strin
 	}
 }
 
+// True if an object of that name and type exists.
 bool RbxSceneManager::hasMovableObject(const String& name, const String& typeName) const
 {
 	OGRE_LOCK_MUTEX(mMovableObjectCollectionMapMutex)
@@ -4149,6 +4259,7 @@ bool RbxSceneManager::hasMovableObject(const String& name, const String& typeNam
 	}
 }
 
+// Iterates the objects of one type.
 SceneManager::MovableObjectIterator
 RbxSceneManager::getMovableObjectIterator(const String& typeName)
 {
@@ -4162,6 +4273,7 @@ void RbxSceneManager::destroyMovableObject(MovableObject* m)
 	destroyMovableObject(m->getName(), m->getMovableType());
 }
 
+// Registers an externally created object.
 void RbxSceneManager::injectMovableObject(MovableObject* m)
 {
 	MovableObjectCollection* objectMap = getMovableObjectCollection(m->getMovableType());
@@ -4172,6 +4284,7 @@ void RbxSceneManager::injectMovableObject(MovableObject* m)
 	}
 }
 
+// Removes an object from tracking without destroying it.
 void RbxSceneManager::extractMovableObject(const String& name, const String& typeName)
 {
 	MovableObjectCollection* objectMap = getMovableObjectCollection(typeName);
@@ -4191,6 +4304,7 @@ void RbxSceneManager::extractMovableObject(MovableObject* m)
 	extractMovableObject(m->getName(), m->getMovableType());
 }
 
+// Forgets all objects of a type without destroying them.
 void RbxSceneManager::extractAllMovableObjectsByType(const String& typeName)
 {
 	MovableObjectCollection* objectMap = getMovableObjectCollection(typeName);
@@ -4201,6 +4315,7 @@ void RbxSceneManager::extractAllMovableObjectsByType(const String& typeName)
 	}
 }
 
+// Renders one object with a given pass outside the normal queue.
 void RbxSceneManager::_injectRenderWithPass(Pass *pass, Renderable *rend, bool shadowDerivation )
 {
 	// render something as if it came from the current queue
@@ -4210,6 +4325,7 @@ void RbxSceneManager::_injectRenderWithPass(Pass *pass, Renderable *rend, bool s
 
 bool findingShadowCasters = false;
 
+// Destroys a camera and its cached visibility and shadow data.
 void RbxSceneManager::destroyCamera(Camera* cam)
 {
 	CamVisibleObjectsMap::iterator camVisObjIt = mCamVisibleObjectsMap.find(cam);
@@ -4232,6 +4348,7 @@ void RbxSceneManager::destroyCamera(Camera* cam)
 	}
 }
 
+// Destroys a camera by name.
 void RbxSceneManager::destroyCamera(const String& name)
 {
 	CameraList::iterator i = mCameras.find(name);
@@ -4243,6 +4360,7 @@ void RbxSceneManager::destroyCamera(const String& name)
 	}
 }
 
+// Destroys all cameras.
 void RbxSceneManager::destroyAllCameras(void)
 {
 	CameraList::iterator i = mCameras.begin();
@@ -4254,6 +4372,7 @@ void RbxSceneManager::destroyAllCameras(void)
 	mCameras.clear();
 }
 
+// Lists the lights that reach a position, nearest first.
 void RbxSceneManager::_populateLightList(const Vector3& position, Real radius,
 	LightList& destList)
 {
@@ -4298,6 +4417,7 @@ void RbxSceneManager::_populateLightList(const Vector3& position, Real radius,
 	}
 }
 
+// Applies enabled animations to their nodes.
 void RbxSceneManager::_applySceneAnimations(void)
 {
 	OGRE_LOCK_MUTEX(mAnimationStates.OGRE_AUTO_MUTEX_NAME)
@@ -4327,6 +4447,7 @@ void RbxSceneManager::_applySceneAnimations(void)
 	}
 }
 
+// Draws a single operation immediately with explicit matrices.
 void RbxSceneManager::manualRender(RenderOperation* rend,
 	Pass* pass, Viewport* vp, const Matrix4& worldMatrix,
 	const Matrix4& viewMatrix, const Matrix4& projMatrix,
@@ -4347,6 +4468,7 @@ void RbxSceneManager::manualRender(RenderOperation* rend,
 		mDestRenderSystem->_endFrame();
 }
 
+// Renders a queue group with no shadow handling.
 void RbxSceneManager::renderBasicQueueGroupObjects(RenderQueueGroup* pGroup,
 	QueuedRenderableCollection::OrganisationMode om)
 {
@@ -4372,6 +4494,7 @@ void RbxSceneManager::renderBasicQueueGroupObjects(RenderQueueGroup* pGroup,
 	}
 }
 
+// Renders one frame for a camera: scene update, shadows, visibility and queues.
 void RbxSceneManager::_renderScene(Camera* camera, Viewport* vp, bool includeOverlays)
 {
 	findingShadowCasters = false;   // fork: reset the guard of findShadowCastersForLight (0097dc38)
@@ -4534,6 +4657,7 @@ void RbxSceneManager::_renderScene(Camera* camera, Viewport* vp, bool includeOve
 	camera->_notifyRenderedBatches(mDestRenderSystem->_getBatchCount());
 }
 
+// Keeps sky objects centered on the camera and queues them.
 void RbxSceneManager::_queueSkiesForRendering(Camera* cam)
 {
 	if (mSkyPlaneNode)
@@ -4585,6 +4709,7 @@ void RbxSceneManager::_queueSkiesForRendering(Camera* cam)
 	}
 }
 
+// Collects shadow casters from the single Roblox world entity.
 const SceneManager::ShadowCasterList& RbxSceneManager::findShadowCastersForLight(
 	const Light* light, const Camera* camera)
 {
@@ -4610,6 +4735,7 @@ const SceneManager::ShadowCasterList& RbxSceneManager::findShadowCastersForLight
 	return mShadowCasterList;
 }
 
+// Sets transforms and lighting for one object and draws it, per pass iteration.
 void RbxSceneManager::renderSingleObject(const Renderable* rend, const Pass* pass,
                                       bool doLightIteration, const LightList* manualLightList)
 {

@@ -1,3 +1,5 @@
+// Workspace.cpp
+// Workspace: world stepping, camera, mouse commands, input, 3D adornments, COM errors and stats.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #undef _RELEASEASSERT
@@ -41,6 +43,7 @@ namespace RBX
 	// ctor 005a3be0
 	Reflection::RefPropDescriptor<Workspace, Camera> currentCameraProxyProp("CurrentCamera", "Data", &Workspace::getCamera, &Workspace::setCamera, Reflection::PropertyDescriptor::STANDARD);
 
+	// Sets the current camera and notifies on change.
 	void Workspace::setCamera(Camera* value)
 	{
 		if (value != currentCamera.get())
@@ -78,6 +81,7 @@ template<> const Name& Named<SurfaceTool, s##T>::getName() const { return Native
 	    return result;
 	}
 
+	// Selects every visible, unlocked child of the workspace.
 	void Workspace::selectAll()
 	{
 	    ServiceClient<Selection> selection(this);
@@ -94,6 +98,7 @@ namespace Profiling {
 }
 }
 
+// Sets the hardware cursor to the one wanted by the current mouse command.
 // 005a38f0
 void RBX::Workspace::setCursor(Adorn* adorn)
 {
@@ -108,6 +113,7 @@ namespace RBX {
 	template<int N>
 	void __cdecl wrapper(Instance* instance);
 
+	// Breaks joints on a part, or recurses into the children of anything else.
 	template<int N>
 	void __cdecl wrapper(Instance* instance)
 	{
@@ -117,6 +123,7 @@ namespace RBX {
 			instance->for_eachChild(&wrapper<N>);
 	}
 
+	// Breaks all joints in a tree held by shared pointer.
 	void __cdecl destroyJointsInTreeShared(boost::shared_ptr<Instance> instance)
 	{
 		Instance* raw = instance.get();
@@ -131,6 +138,7 @@ namespace RBX {
 
 // INFERRED: destroyJointsInTree (name for 005a1950 chosen from the function's behavior)
 
+	// Breaks all joints on every part in a tree.
 	void destroyJointsInTree(Instance* instance)
 	{
 	    if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
@@ -139,6 +147,7 @@ namespace RBX {
 	        instance->for_eachChild(&destroyJointsInTree);
 	}
 
+	// Steps the physics world, then reports touches and handles parts that fell out of the world.
 	float Workspace::step(float timeInterval, int n)
 	{
 		timeInterval = world->step(timeInterval, n, GameSettings::singleton().funnyPhysics);
@@ -171,6 +180,7 @@ namespace RBX {
 		values->push_back(item);
 	}
 
+	// Makes sure the current camera lives in the workspace, finding or creating one if not.
 	void Workspace::verifyCamera()
 	{
 		if (currentCamera)
@@ -237,6 +247,7 @@ namespace ATL
 	HRESULT __stdcall AtlReportError(REFCLSID, const char*, DWORD, const char*, REFIID, HRESULT);
 }
 
+// Reports a COM error and throws it as an OLE exception.
 __declspec(noreturn) void __cdecl raiseWorkspaceError(HRESULT hr, REFCLSID context)
 {
 	char buffer[1024];
@@ -249,6 +260,7 @@ __declspec(noreturn) void __cdecl raiseWorkspaceError(HRESULT hr, REFCLSID conte
 
 extern void __cdecl reportWorkspaceStatus(unsigned short, const char*);
 
+// Formats an HRESULT with file and line and sends it to the status log.
 void __cdecl reportWorkspaceHResult(int severity, HRESULT code, const char* file, int line)
 {
 	COleException error;
@@ -260,6 +272,7 @@ void __cdecl reportWorkspaceHResult(int severity, HRESULT code, const char* file
 	reportWorkspaceStatus((unsigned short)severity, message);
 }
 
+// Writes a status message to standard out at the matching severity.
 void __cdecl reportWorkspaceStatus(unsigned short status, const char* message)
 {
 	switch (status)
@@ -287,6 +300,7 @@ HRESULT validateWorkspaceSiteUrl(const wchar_t* url)
 	return RBX::Http::trustCheck(CString(url)) ? S_OK : E_FAIL;
 }
 
+// Rejects URLs from the untrusted zone, then validates the site address.
 HRESULT validateWorkspaceSiteZone(const wchar_t* url, DWORD zone)
 {
 	if (zone == URLZONE_UNTRUSTED)
@@ -567,6 +581,7 @@ namespace RBX
 		world->joinAll();
 	}
 
+	// Joins or unjoins a part, or recurses into children.
 	template<bool isJoin>
 	static void wsJoinWrapper(Instance* instance)
 	{
@@ -602,6 +617,7 @@ namespace RBX
 		std::for_each(instances->begin(), instances->end(), &wrapper2<false>);
 	}
 
+	// Creates the camera and profiling items and names the workspace.
 	Workspace::Workspace(IDataState* dataState)
 	    : VerbContainer(NULL),
 	      dataState(dataState),
@@ -645,6 +661,7 @@ namespace RBX
 			insertInstances(instances, this, insertMode, promptMode);
 	}
 
+	// Downloads a model by content id, parses it and inserts its instances into the workspace.
 	// 005a3540
 	void Workspace::insertContent(ContentId contentId, std::vector<boost::shared_ptr<Instance> >& items,
 	    InsertMode insertMode, PromptMode promptMode)
@@ -659,6 +676,7 @@ namespace RBX
 			insertInstances(items, this, insertMode, promptMode);
 	}
 
+	// Starts simulation, switching the camera mode and running the scripts that were waiting.
 	// 005a36e0
 	void Workspace::start()
 	{
@@ -688,6 +706,7 @@ namespace RBX
 	// (external linkage there); declared here only, the 2008 insertContent below calls it out of line.
 	void append(const boost::shared_ptr<Instance>& item, std::vector<boost::shared_ptr<Instance> >* values);
 
+	// Inserts a model by content id and returns the list of inserted instances.
 	// 005a39d0
 	boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > Workspace::insertContent(ContentId contentId)
 	{
@@ -701,6 +720,7 @@ namespace RBX
 		return values;
 	}
 
+	// Draws the current mouse command's overlay and the workspace's 2D items.
 	// @005a0660 ?render2d@Workspace
 	void Workspace::render2d(Adorn* adorn)
 	{
@@ -722,6 +742,7 @@ namespace RBX
 		return currentCamera.get();
 	}
 
+	// Stops simulating, returns the camera to automatic mode and resets the world.
 	void Workspace::reset()
 	{
 		isSimulating = false; // stop() 005a0260, inlined
@@ -729,6 +750,7 @@ namespace RBX
 		world->reset();
 	}
 
+	// Routes keyboard and mouse events to mouselook and the current mouse command.
 	GuiResponse Workspace::process(const GuiEvent& event)
 	{
 		if (event.eventType >= UIEvent::MOUSE_RIGHT_BUTTON_DOWN && event.eventType <= UIEvent::MOUSE_IDLE)
@@ -791,6 +813,7 @@ namespace RBX
 		return GuiResponse::used(t);
 	}
 
+	// Centres and locks the cursor for mouselook, or releases it.
 	void Workspace::setInMouselookMode(bool value)
 	{
 		if (ControllerService* controllerService = ServiceProvider::find<ControllerService>(this))
@@ -810,6 +833,7 @@ namespace RBX
 		}
 	}
 
+	// Per heartbeat: updates moving objects, idle mouse and free camera input.
 	void Workspace::onEvent(const RunService*, Heartbeat)
 	{
 		onMovingHeartbeat();
@@ -841,6 +865,7 @@ namespace RBX
 		return createService(true);
 	}
 
+	// Frames the camera on the place contents for server-side thumbnail rendering.
 	void Workspace::setImageServerView(const G3D::Rect2D& viewPortRect)
 	{
 		verifyCamera();
@@ -869,6 +894,7 @@ namespace RBX
 		imageServerViewHack = (imageServerViewHack <= 0);
 	}
 
+	// Draws the selection outline for a selected object in this workspace.
 	static void DrawAdorn(boost::shared_ptr<Instance> wsi, Adorn* adorn, SelectState selectState, Workspace* workspace)
 	{
 		if (IRenderable* ir = dynamic_cast<IRenderable*>(wsi.get()))
@@ -878,6 +904,7 @@ namespace RBX
 		}
 	}
 
+	// Draws selection outlines, adornments and the optional world axes.
 	void Workspace::render3dAdorn(Adorn* adorn)
 	{
 		verifyCamera();
@@ -905,6 +932,7 @@ namespace RBX
 		}
 	}
 
+	// Selects the decal and switches to the decal placement tool.
 	// @005a3d40 (205 B; INFERRED name startDecalDrag, later Roblox
 	void Workspace::startDecalDrag(Decal* decal)
 	{
@@ -914,6 +942,7 @@ namespace RBX
 		setMouseCommand(new DecalTool(this, decal));
 	}
 
+	// Moves heartbeat listeners and the stats item when the service provider changes.
 	void Workspace::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		if (oldProvider)
@@ -944,6 +973,7 @@ namespace RBX
 
 	namespace Stats
 	{
+		// Creates a named float statistics item as a child.
 		template<>
 		Item* Item::createChildItem<float>(const char* name, boost::function0<float> f)
 		{
@@ -958,6 +988,7 @@ namespace RBX
 			return static_cast<Item*>(p);
 		}
 
+		// Creates a named double statistics item as a child.
 		template<>
 		Item* Item::createChildItem<double>(const char* name, boost::function0<double> f)
 		{
@@ -986,6 +1017,7 @@ namespace RBX
 
 	double statsFPS(Profiling::CodeProfiler*);
 
+	// Builds the statistics tree of frame rate, CPU, world and physics counters.
 	WorkspaceStatsItem::WorkspaceStatsItem(
 	    const Workspace* workspace, const World* world, const RunService* runService)
 	{

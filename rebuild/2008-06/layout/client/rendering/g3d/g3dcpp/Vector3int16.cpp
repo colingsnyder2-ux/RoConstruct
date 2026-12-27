@@ -1,5 +1,6 @@
+// Vector3int16.cpp
+// G3D library: 16-bit integer 3D vector.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\G3Dcpp\\Vector3int16.cpp"
 /**
  @file Vector3int16.cpp

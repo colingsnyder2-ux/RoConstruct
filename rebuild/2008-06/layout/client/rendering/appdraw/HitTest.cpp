@@ -1,3 +1,5 @@
+// HitTest.cpp
+// Ray hit tests for box, ball and cylinder parts and drag handles.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <AppDraw/HitTest.h>
 #include "G3D/CollisionDetection.h"
@@ -7,6 +9,7 @@
 
 namespace RBX
 {
+	// Returns a handle radius that grows with distance so it stays clickable.
 	float HitTest::distanceToHandleRadius(const G3D::Vector3& origin, const G3D::Vector3& point)
 	{
 		float distance = (origin - point).magnitude();
@@ -16,6 +19,7 @@ namespace RBX
 		return radius;
 	}
 
+	// Tests a ray against a box part.
 	bool HitTest::hitTestBox(
 	    const Part& part, G3D::Ray& rayInPartCoords, G3D::Vector3& hitPointInPartCoords, float gridToReal)
 	{
@@ -24,6 +28,7 @@ namespace RBX
 		    rayInPartCoords.direction, G3D::AABox(-halfRealSize, halfRealSize), hitPointInPartCoords);
 	}
 
+	// Tests a ray against a ball part.
 	bool HitTest::hitTestBall(
 	    const Part& part, G3D::Ray& rayInPartCoords, G3D::Vector3& hitPointInPartCoords, float gridToReal)
 	{
@@ -33,6 +38,7 @@ namespace RBX
 		           hitPointInPartCoords) != G3D::inf();
 	}
 
+	// Tests a ray against a cylinder part.
 	bool HitTest::hitTestCylinder(
 	    const Part& part, G3D::Ray& rayInPartCoords, G3D::Vector3& hitPointInPartCoords, float gridToReal)
 	{
@@ -43,6 +49,7 @@ namespace RBX
 		           hitPointInPartCoords) != G3D::inf();
 	}
 
+	// Runs the hit test matching the part's shape.
 	bool HitTest::hitTest(
 	    const Part& part, G3D::Ray& rayInPartCoords, G3D::Vector3& hitPointInPartCoords, float gridToReal)
 	{

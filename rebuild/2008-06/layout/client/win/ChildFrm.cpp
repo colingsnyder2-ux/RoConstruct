@@ -1,3 +1,5 @@
+// ChildFrm.cpp
+// MDI child window that stays maximised and without window controls.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CChildFrame.h"
 #include "CMainFrame.h"
@@ -11,6 +13,7 @@ END_MESSAGE_MAP()
 
 CChildFrame::~CChildFrame() {}
 
+// Asks for an oversized window that clips its children.
 BOOL CChildFrame::PreCreateWindow(CREATESTRUCT& cs)
 {
 	cs.x = cs.y = 0;
@@ -26,6 +29,7 @@ void CChildFrame::ActivateFrame(int nCmdShow)
 	CMDIChildWnd::ActivateFrame(GetParent()->GetWindow(GW_CHILD) == this ? SW_SHOWMAXIMIZED : nCmdShow);
 }
 
+// Removes the system menu items for moving, sizing and restoring.
 int CChildFrame::OnCreate(LPCREATESTRUCT lpCreateStruct)
 {
 	if (CMDIChildWnd::OnCreate(lpCreateStruct) == -1)
@@ -49,6 +53,7 @@ BEGIN_MESSAGE_MAP(CRbxChildFrame, CChildFrame)
 ON_WM_GETMINMAXINFO()
 END_MESSAGE_MAP()
 
+// Lets the frame extend past the screen edges in fullscreen mode.
 void CRbxChildFrame::OnGetMinMaxInfo(MINMAXINFO* lpMMI)
 {
 	Default();

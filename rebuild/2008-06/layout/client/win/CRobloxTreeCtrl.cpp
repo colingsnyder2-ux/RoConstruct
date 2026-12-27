@@ -1,3 +1,5 @@
+// CRobloxTreeCtrl.cpp
+// Explorer tree view: mirrors the instance tree with selection, renaming and drag and drop.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxTreeCtrl.h"
 #include "CRobloxReportView.h"
@@ -15,6 +17,7 @@
 using RBX::ScopedAssign;
 int explorerOrder(RBX::Instance* instance);
 
+// Returns the class's sort order in the explorer.
 int explorerOrder(RBX::Instance* instance)
 {
 	boost::shared_ptr<RBX::Metadata::Reflection> reflection = RBX::Metadata::Reflection::singleton();
@@ -22,6 +25,7 @@ int explorerOrder(RBX::Instance* instance)
 	return metadata ? metadata->explorerOrder() : 0;
 }
 
+// Returns the class's icon index.
 int classImage(const RBX::Reflection::ClassDescriptor* descriptor)
 {
 	boost::shared_ptr<RBX::Metadata::Reflection> reflection = RBX::Metadata::Reflection::singleton();
@@ -47,6 +51,7 @@ END_MESSAGE_MAP()
 
 CRobloxTreeCtrl::CRobloxTreeCtrl() : root(NULL), rebuilding(false) {}
 
+// Sets the tree window styles.
 BOOL CRobloxTreeCtrl::PreCreateWindow(CREATESTRUCT& cs)
 {
 	cs.style =
@@ -54,6 +59,7 @@ BOOL CRobloxTreeCtrl::PreCreateWindow(CREATESTRUCT& cs)
 	return CXTTreeCtrl::PreCreateWindow(cs);
 }
 
+// Deletes all items and nodes.
 void CRobloxTreeCtrl::rebuild()
 {
 	ScopedAssign<bool> guard(rebuilding, true);
@@ -67,6 +73,7 @@ void CRobloxTreeCtrl::rebuild()
 	}
 }
 
+// Deletes all items and nodes when the window is destroyed.
 void CRobloxTreeCtrl::OnDestroy()
 {
 	CXTTreeCtrl::OnDestroy();
@@ -79,6 +86,7 @@ void CRobloxTreeCtrl::OnDestroy()
 	}
 }
 
+// Forwards a display info request to the item's node.
 void CRobloxTreeCtrl::OnGetDispInfo(NMHDR* notify, LRESULT* result)
 {
 	NMTVDISPINFO* info = reinterpret_cast<NMTVDISPINFO*>(notify);
@@ -86,6 +94,7 @@ void CRobloxTreeCtrl::OnGetDispInfo(NMHDR* notify, LRESULT* result)
 	*result = 0;
 }
 
+// Forwards an expand notification to the item's node.
 void CRobloxTreeCtrl::OnItemExpanded(NMHDR* notify, LRESULT* result)
 {
 	NMTREEVIEW* view = reinterpret_cast<NMTREEVIEW*>(notify);
@@ -93,6 +102,7 @@ void CRobloxTreeCtrl::OnItemExpanded(NMHDR* notify, LRESULT* result)
 	*result = 0;
 }
 
+// Deletes the node object of a removed item.
 void CRobloxTreeCtrl::OnDeleteItem(NMHDR* notify, LRESULT* result)
 {
 	ScopedAssign<bool> guard(rebuilding, true);
@@ -107,6 +117,7 @@ void CRobloxTreeCtrl::OnBeginLabelEdit(NMHDR*, LRESULT* result)
 	*result = 0;
 }
 
+// Creates a node for an instance, registers it and listens for property changes.
 CRobloxTreeCtrlNode::CRobloxTreeCtrlNode(
     CRobloxTreeCtrlNode* parent, boost::shared_ptr<RBX::Instance> instance, CRobloxTreeCtrl* tree)
     : instance(instance),
@@ -129,6 +140,7 @@ CRobloxTreeCtrlNode::CRobloxTreeCtrlNode(
 	instance->RBX::Notifier<RBX::Instance, RBX::PropertyChanged>::addListener(this);
 }
 
+// Unregisters the node and stops listening.
 CRobloxTreeCtrlNode::~CRobloxTreeCtrlNode()
 {
 	{
@@ -144,6 +156,7 @@ CRobloxTreeCtrlNode::~CRobloxTreeCtrlNode()
 	instance->RBX::Notifier<RBX::Instance, RBX::ChildRemoved>::removeListener(this);
 }
 
+// Flags the node's text for redraw when the instance is renamed.
 void CRobloxTreeCtrlNode::onEvent(const RBX::Instance*, RBX::PropertyChanged event)
 {
 	bool nameChanged;
@@ -158,6 +171,7 @@ void CRobloxTreeCtrlNode::onEvent(const RBX::Instance*, RBX::PropertyChanged eve
 	}
 }
 
+// Queues a new child for insertion if the node is expanded.
 void CRobloxTreeCtrlNode::onEvent(const RBX::Instance*, RBX::ChildAdded event)
 {
 	if (expanded)
@@ -168,6 +182,7 @@ void CRobloxTreeCtrlNode::onEvent(const RBX::Instance*, RBX::ChildAdded event)
 	tree->onNodeChanged(this);
 }
 
+// Inserts the tree item and starts listening for child changes.
 void CRobloxTreeCtrlNode::initialize()
 {
 	item = insertItem();
@@ -177,6 +192,7 @@ void CRobloxTreeCtrlNode::initialize()
 	instance->RBX::Notifier<RBX::Instance, RBX::ChildRemoved>::addListener(this);
 }
 
+// Records whether the node is expanded.
 void CRobloxTreeCtrlNode::onItemExpanded(UINT)
 {
 	if (expanding)
@@ -192,6 +208,7 @@ void CRobloxTreeCtrlNode::onItemExpanded(UINT)
 	}
 }
 
+// Sets up icons and multiple selection, then fills the tree.
 int CRobloxTreeCtrl::OnCreate(LPCREATESTRUCT cs)
 {
 	if (CXTTreeCtrl::OnCreate(cs) == -1)
@@ -202,6 +219,7 @@ int CRobloxTreeCtrl::OnCreate(LPCREATESTRUCT cs)
 	return 0;
 }
 
+// Paints the tree with a softened selection color for the face color.
 void CRobloxTreeCtrl::OnPaint()
 {
 	COLORREF face = XTPColorManager()->GetColor(COLOR_3DFACE);
@@ -213,6 +231,7 @@ void CRobloxTreeCtrl::OnPaint()
 	XTPColorManager()->SetColor(COLOR_3DFACE, face);
 }
 
+// Starts renaming on F2.
 void CRobloxTreeCtrl::OnKeyDown(UINT key, UINT repeat, UINT flags)
 {
 	if (key == VK_F2)
@@ -220,6 +239,7 @@ void CRobloxTreeCtrl::OnKeyDown(UINT key, UINT repeat, UINT flags)
 	CXTTreeCtrl::OnKeyDown(key, repeat, flags);
 }
 
+// Populates a node's children the first time it expands.
 void CRobloxTreeCtrl::OnItemExpanding(NMHDR* notify, LRESULT* result)
 {
 	NMTREEVIEW* view = reinterpret_cast<NMTREEVIEW*>(notify);
@@ -235,6 +255,7 @@ void CRobloxTreeCtrl::OnItemExpanding(NMHDR* notify, LRESULT* result)
 	*result = 0;
 }
 
+// Renames the instance when a label edit is committed.
 void CRobloxTreeCtrl::OnEndLabelEdit(NMHDR* notify, LRESULT* result)
 {
 	NMTVDISPINFO* info = reinterpret_cast<NMTVDISPINFO*>(notify);
@@ -251,6 +272,7 @@ void CRobloxTreeCtrl::OnEndLabelEdit(NMHDR* notify, LRESULT* result)
 	}
 }
 
+// Queues a removed child's node for deletion.
 void CRobloxTreeCtrlNode::onEvent(const RBX::Instance*, RBX::ChildRemoved event)
 {
 	{
@@ -264,6 +286,7 @@ void CRobloxTreeCtrlNode::onEvent(const RBX::Instance*, RBX::ChildRemoved event)
 	tree->onNodeChanged(this);
 }
 
+// Supplies the item's name, icon and child flag on demand.
 void CRobloxTreeCtrlNode::onGetDispInfo(NMTVDISPINFO* info)
 {
 	try
@@ -282,6 +305,7 @@ void CRobloxTreeCtrlNode::onGetDispInfo(NMTVDISPINFO* info)
 	}
 }
 
+// Matches the item's highlight to the selection and expands parents of selected items.
 void CRobloxTreeCtrlNode::updateSelection()
 {
 	if (!item)
@@ -302,6 +326,7 @@ void CRobloxTreeCtrlNode::updateSelection()
 	}
 }
 
+// Queues a child to be inserted later.
 void CRobloxTreeCtrlNode::queueChild(const boost::shared_ptr<RBX::Instance>& child)
 {
 	{
@@ -311,6 +336,7 @@ void CRobloxTreeCtrlNode::queueChild(const boost::shared_ptr<RBX::Instance>& chi
 	tree->onNodeChanged(this);
 }
 
+// Queues all current children of the instance.
 void CRobloxTreeCtrlNode::populate()
 {
 	std::vector<boost::shared_ptr<RBX::Instance> > list;
@@ -322,6 +348,7 @@ void CRobloxTreeCtrlNode::populate()
 	std::for_each(list.begin(), list.end(), boost::bind(&CRobloxTreeCtrlNode::queueChild, this, _1));
 }
 
+// Inserts up to ten queued children per pass.
 void CRobloxTreeCtrlNode::addChildren()
 {
 	for (int i = 0; i < 10; ++i)
@@ -339,6 +366,7 @@ void CRobloxTreeCtrlNode::addChildren()
 	}
 }
 
+// Inserts the tree item among its siblings in explorer order.
 HTREEITEM CRobloxTreeCtrlNode::insertItem()
 {
 	TVINSERTSTRUCT insert;
@@ -368,6 +396,7 @@ HTREEITEM CRobloxTreeCtrlNode::insertItem()
 	return tree->InsertItem(&insert);
 }
 
+// Returns or creates the node for a child, skipping classes hidden from the explorer.
 CRobloxTreeCtrlNode* CRobloxTreeCtrlNode::addChild(const boost::shared_ptr<RBX::Instance>& child)
 {
 	boost::shared_ptr<RBX::Metadata::Reflection> reflection = RBX::Metadata::Reflection::singleton();
@@ -385,6 +414,7 @@ CRobloxTreeCtrlNode* CRobloxTreeCtrlNode::addChild(const boost::shared_ptr<RBX::
 	return node;
 }
 
+// True if any child is shown in the explorer.
 bool CRobloxTreeCtrlNode::hasChildren()
 {
 	RBX::DataModel::Lock lock(tree->getDataModel());
@@ -455,6 +485,7 @@ CSelectionTreeCtrl::~CSelectionTreeCtrl()
 	setDataModel(boost::shared_ptr<RBX::DataModel>());
 }
 
+// Routes commands to the active document when the tree does not handle them.
 BOOL CSelectionTreeCtrl::OnCmdMsg(UINT id, int code, void* extra, AFX_CMDHANDLERINFO* info)
 {
 	if (CRobloxTreeCtrl::OnCmdMsg(id, code, extra, info))
@@ -474,6 +505,7 @@ boost::shared_ptr<RBX::DataModel> CSelectionTreeCtrl::getDataModel()
 	return dataModel;
 }
 
+// Queues the changed instance's node for refresh.
 void CSelectionTreeCtrl::onInstanceChanged(const RBX::Instance* instance)
 {
 	boost::recursive_mutex::scoped_lock lock(mutex);
@@ -509,6 +541,7 @@ HTREEITEM RootNode::insertItem()
 	return TVI_ROOT;
 }
 
+// Rebuilds the tree from the data model root.
 void CSelectionTreeCtrl::rebuild()
 {
 	CRobloxTreeCtrl::rebuild();
@@ -527,6 +560,7 @@ void CSelectionTreeCtrl::update(boost::shared_ptr<RBX::DataModel> current, boost
 	rebuild();
 }
 
+// Switches data model, moving the selection listener.
 void CSelectionTreeCtrl::setDataModel(boost::shared_ptr<RBX::DataModel> value)
 {
 	if (dataModel)
@@ -542,6 +576,7 @@ void CSelectionTreeCtrl::setDataModel(boost::shared_ptr<RBX::DataModel> value)
 	}
 }
 
+// Updates tree highlighting when the selection changes elsewhere.
 void CSelectionTreeCtrl::onEvent(const RBX::Selection*, RBX::SelectionChanged event)
 {
 	if (changingSelection)
@@ -600,6 +635,7 @@ void CSelectionTreeCtrl::OnSelChanging(NMHDR*, LRESULT* result)
 	*result = selecting ? TRUE : FALSE;
 }
 
+// Shows the context menu on right click.
 void CSelectionTreeCtrl::OnRButtonDown(UINT flags, CPoint point)
 {
 	CXTTreeCtrl::OnRButtonDown(flags, point);
@@ -607,6 +643,7 @@ void CSelectionTreeCtrl::OnRButtonDown(UINT flags, CPoint point)
 	showContextMenu(point);
 }
 
+// Fills the tree and starts the refresh timer.
 int CSelectionTreeCtrl::OnCreate(LPCREATESTRUCT cs)
 {
 	if (CRobloxTreeCtrl::OnCreate(cs) == -1)
@@ -616,6 +653,7 @@ int CSelectionTreeCtrl::OnCreate(LPCREATESTRUCT cs)
 	return 0;
 }
 
+// Applies tree selection changes to the data model selection.
 void CSelectionTreeCtrl::OnSelChanged(NMHDR* notify, LRESULT* result)
 {
 	*result = 0;
@@ -629,6 +667,7 @@ void CSelectionTreeCtrl::OnSelChanged(NMHDR* notify, LRESULT* result)
 	}
 }
 
+// Adds or removes one item's instance from the selection.
 void CSelectionTreeCtrl::select(TVITEM* item, bool selected)
 {
 	if (item->hItem && item->lParam)
@@ -647,6 +686,7 @@ void CSelectionTreeCtrl::select(TVITEM* item, bool selected)
 	}
 }
 
+// Shows the right-click menu with each command's enabled state updated.
 void CSelectionTreeCtrl::showContextMenu(CPoint point)
 {
 	CMenu* popup = menu.GetSubMenu(0);
@@ -680,6 +720,7 @@ void CSelectionTreeCtrl::showContextMenu(CPoint point)
 	}
 }
 
+// Starts dragging with a drag image.
 void CSelectionTreeCtrl::OnBeginDrag(NMHDR* notify, LRESULT* result)
 {
 	NMTREEVIEW* view = reinterpret_cast<NMTREEVIEW*>(notify);
@@ -698,6 +739,7 @@ void CSelectionTreeCtrl::OnBeginDrag(NMHDR* notify, LRESULT* result)
 	*result = 0;
 }
 
+// Moves the drag image and highlights the drop target.
 void CSelectionTreeCtrl::OnMouseMove(UINT flags, CPoint point)
 {
 	if (dragImage.get())
@@ -716,6 +758,7 @@ void CSelectionTreeCtrl::OnMouseMove(UINT flags, CPoint point)
 	CXTTreeCtrl::OnMouseMove(flags, point);
 }
 
+// Finds an instance's node, creating ancestor nodes as needed.
 CRobloxTreeCtrlNode* CSelectionTreeCtrl::findNode(const boost::shared_ptr<RBX::Instance>& instance)
 {
 	if (!instance)
@@ -732,6 +775,7 @@ CRobloxTreeCtrlNode* CSelectionTreeCtrl::findNode(const boost::shared_ptr<RBX::I
 	return parent->addChild(instance);
 }
 
+// Processes up to ten queued selection updates.
 void CSelectionTreeCtrl::processSelectionQueue()
 {
 	for (int i = 0; i < 10; ++i)
@@ -749,6 +793,7 @@ void CSelectionTreeCtrl::processSelectionQueue()
 	}
 }
 
+// Refreshes one dirty node per timer tick and processes pending work.
 void CSelectionTreeCtrl::OnTimer(UINT_PTR id)
 {
 	CRobloxTreeCtrlNode* node = NULL;
@@ -775,6 +820,7 @@ void CSelectionTreeCtrl::OnTimer(UINT_PTR id)
 	CXTTreeCtrl::OnTimer(id);
 }
 
+// Deselects everything except the given item.
 void CSelectionTreeCtrl::SelectAllIgnore(BOOL select, HTREEITEM ignore)
 {
 	if (!select)
@@ -800,6 +846,7 @@ void CSelectionTreeCtrl::SelectAllIgnore(BOOL select, HTREEITEM ignore)
 	}
 }
 
+// Reparents a dropped instance, inserting properly when it enters the workspace.
 void dropInstance(RBX::Instance* parent, boost::shared_ptr<RBX::Instance> child)
 {
 	if (child->getParent() == parent)
@@ -814,6 +861,7 @@ void dropInstance(RBX::Instance* parent, boost::shared_ptr<RBX::Instance> child)
 	child->setParent(parent);
 }
 
+// Returns the item if it can accept the selected instances as children.
 HTREEITEM CSelectionTreeCtrl::dropTarget(HTREEITEM item)
 {
 	if (!item)
@@ -828,6 +876,7 @@ HTREEITEM CSelectionTreeCtrl::dropTarget(HTREEITEM item)
 	return NULL;
 }
 
+// Completes a drag by reparenting the selection onto the drop target.
 void CSelectionTreeCtrl::OnLButtonUp(UINT flags, CPoint point)
 {
 	CRobloxTreeCtrl::OnLButtonUp(flags, point);
@@ -856,6 +905,7 @@ void CSelectionTreeCtrl::OnLButtonUp(UINT flags, CPoint point)
 	}
 }
 
+// Repaints the item if its text changed.
 void CRobloxTreeCtrlNode::refreshText()
 {
 	if (textDirty)
@@ -870,6 +920,7 @@ void CRobloxTreeCtrlNode::refreshText()
 	}
 }
 
+// Handles double click on an item that was hit directly.
 void CRobloxTreeCtrl::OnLButtonDblClk(UINT flags, CPoint point)
 {
 	Default();
@@ -902,6 +953,7 @@ struct CollectRemovedNode
 	void operator()(CRobloxTreeCtrlNode* const& node) const { (values->*callback)(node); }
 };
 
+// Deletes the tree items of removed children.
 void CRobloxTreeCtrlNode::removeChildren()
 {
 	NodeVector values;

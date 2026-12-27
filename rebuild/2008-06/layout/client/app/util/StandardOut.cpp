@@ -1,3 +1,5 @@
+// StandardOut.cpp
+// Message output to the standard log and listeners, including exception reporting.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "leaves2008/StandardOut2008.h"
 #include "leaves2008/Log2008.h"
@@ -10,6 +12,7 @@ namespace RBX
 		print(type, exp.what());
 	}
 
+	// Runs a function and logs any standard exception, optionally rethrowing it.
 	void StandardOut::print_exception(const boost::function0<void>& f, MessageType type, bool rethrow)
 	{
 		try
@@ -33,6 +36,7 @@ namespace RBX
 
 	StandardOut::StandardOut() {}
 
+	// Formats a message and writes it to the log at the matching severity.
 	void StandardOut::print(MessageType type, const char* format, ...)
 	{
 		va_list argsList;

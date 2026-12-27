@@ -1,3 +1,5 @@
+// WebToolbox.cpp
+// The embedded web page toolbox panel in Studio.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CWebToolbox.h"
 
@@ -17,6 +19,7 @@ CWebToolbox::CWebToolbox() {}
 
 CWebToolbox::~CWebToolbox() {}
 
+// Loads the toolbox web page.
 void CWebToolbox::OnInitialUpdate()
 {
 	CSecureHtmlView::OnInitialUpdate();
@@ -24,6 +27,7 @@ void CWebToolbox::OnInitialUpdate()
 	Navigate(url);
 }
 
+// Returns focus to the owner window when activated.
 void CWebToolbox::OnActivateView(BOOL activate, CView* activateView, CView* deactiveView)
 {
 	CSecureHtmlView::OnActivateView(activate, activateView, deactiveView);
@@ -31,6 +35,7 @@ void CWebToolbox::OnActivateView(BOOL activate, CView* activateView, CView* deac
 		owner->SetFocus();
 }
 
+// Exposes the script external object to the page.
 HRESULT CWebToolbox::OnGetExternal(LPDISPATCH* dispatch)
 {
 	if (owner)
@@ -39,6 +44,7 @@ HRESULT CWebToolbox::OnGetExternal(LPDISPATCH* dispatch)
 	return result.CopyTo(dispatch);
 }
 
+// Sets browser host UI flags.
 HRESULT CWebToolbox::OnGetHostInfo(DOCHOSTUIINFO* info)
 {
 	HRESULT hr = CSecureHtmlView::OnGetHostInfo(info);
@@ -47,6 +53,7 @@ HRESULT CWebToolbox::OnGetHostInfo(DOCHOSTUIINFO* info)
 	return hr;
 }
 
+// Returns focus to the owner window.
 HRESULT CWebToolbox::OnDocWindowActivate(BOOL)
 {
 	if (owner)
@@ -54,6 +61,7 @@ HRESULT CWebToolbox::OnDocWindowActivate(BOOL)
 	return CSecureHtmlView::OnDocWindowActivate(FALSE);
 }
 
+// Returns focus to the owner window.
 HRESULT CWebToolbox::OnFrameWindowActivate(BOOL)
 {
 	if (owner)
@@ -67,6 +75,7 @@ void CWebToolbox::OnGetMinMaxInfo(MINMAXINFO* info)
 	info->ptMaxSize.y = 50;
 }
 
+// Passes focus on to the owner window.
 void CWebToolbox::OnSetFocus(CWnd* oldWnd)
 {
 	CSecureHtmlView::OnSetFocus(oldWnd);
@@ -74,6 +83,7 @@ void CWebToolbox::OnSetFocus(CWnd* oldWnd)
 		owner->SetFocus();
 }
 
+// Gives focus to the owner without activating the toolbox.
 int CWebToolbox::OnMouseActivate(CWnd*, UINT, UINT)
 {
 	if (owner)
@@ -81,6 +91,7 @@ int CWebToolbox::OnMouseActivate(CWnd*, UINT, UINT)
 	return MA_NOACTIVATE;
 }
 
+// Returns focus to the owner after a click.
 void CWebToolbox::OnLButtonUp(UINT flags, CPoint point)
 {
 	CSecureHtmlView::OnLButtonUp(flags, point);
@@ -88,6 +99,7 @@ void CWebToolbox::OnLButtonUp(UINT flags, CPoint point)
 		owner->SetFocus();
 }
 
+// Returns focus to the owner on activation.
 void CWebToolbox::OnActivate(UINT state, CWnd* other, BOOL minimized)
 {
 	CSecureHtmlView::OnActivate(state, other, minimized);
@@ -95,6 +107,7 @@ void CWebToolbox::OnActivate(UINT state, CWnd* other, BOOL minimized)
 		owner->SetFocus();
 }
 
+// Opens a toolbox category page.
 void CWebToolbox::showPage(int page)
 {
     CString url;

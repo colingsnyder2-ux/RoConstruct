@@ -1,3 +1,5 @@
+// LightingCharSeparator.cpp
+// Instantiates the boost character-separator token iterator used for splitting strings.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <boost/tokenizer.hpp>
 

@@ -1,5 +1,6 @@
+// Prompt.cpp
+// G3D vendor library: message box and console prompts.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\G3Dcpp\\prompt.cpp"
 /**
  @file prompt.cpp

@@ -1,3 +1,5 @@
+// ToolsSurface.cpp
+// Studio mouse tools: move, resize, surface, decal, lock, anchor, hammer and weapon tools.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
@@ -61,6 +63,7 @@ namespace RBX
 		void operator()(const boost::shared_ptr<Instance>& p) { function(p, parts); }
 	};
 
+	// Gets the bounding box of the selected parts, if any.
 	inline bool AxisMoveTool::bounds(Extents& out)
 	{
 		ServiceClient<Selection> selection(workspace);
@@ -75,6 +78,7 @@ namespace RBX
 		return false;
 	}
 
+	// Tests whether the mouse ray hits one of the move handles.
 	bool AxisMoveTool::hitHandle(const UIEvent& event, G3D::Vector3& point, NormalId& face)
 	{
 		Extents box;
@@ -88,6 +92,7 @@ namespace RBX
 
 	ModelTool::ModelTool(Workspace* workspace) : MouseCommand(workspace) {}
 
+	// Targets the top-level model under the mouse.
 	void ModelTool::onMouseHover(const UIEvent& input)
 	{
 		if (PartInstance* part = getPart(input, NULL))
@@ -96,6 +101,7 @@ namespace RBX
 			target.reset();
 	}
 
+	// Draws the selection outline around the hovered target.
 	void ModelTool::render3dAdorn(Adorn* adorn)
 	{
 		// Rejected: the dynamic_cast alone (no explicit target test) drops the original's leading null check (49 of 53 B).
@@ -104,6 +110,7 @@ namespace RBX
 				renderable->render3dSelect(adorn, SELECT_NORMAL);
 	}
 
+	// Finds the first part in an instance tree that is not anchored.
 	Instance* findUnanchoredPart(Instance* instance)
 	{
 		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
@@ -121,6 +128,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Sets the anchored flag on a part, or on all parts below a non-part instance.
 	void applyAnchored(Instance* instance, const bool& value)
 	{
 		bool local = value;
@@ -133,6 +141,7 @@ namespace RBX
 		}
 	}
 
+	// Tracks the hovered target and whether all of it is already anchored.
 	void AnchorTool::onMouseHover(const UIEvent& input)
 	{
 		boost::shared_ptr<Instance> previous = target;
@@ -144,6 +153,7 @@ namespace RBX
 		}
 	}
 
+	// Toggles anchoring of the target and plays a ping.
 	MouseCommand* AnchorTool::onMouseDown(const UIEvent&)
 	{
 		if (target && !PartInstance::getLocked(target.get()))
@@ -155,6 +165,7 @@ namespace RBX
 		return this;
 	}
 
+	// Picks the anchor or unanchor cursor for the target.
 	const std::string AnchorTool::getCursorName() const
 	{
 		if (target)
@@ -166,6 +177,7 @@ namespace RBX
 		return "AnchorCursor";
 	}
 
+	// Picks the lock or unlock cursor for the target.
 	const std::string LockTool::getCursorName() const
 	{
 		if (target)
@@ -178,6 +190,7 @@ namespace RBX
 		return "LockCursor";
 	}
 
+	// Toggles the target's lock and plays a ping.
 	MouseCommand* LockTool::onMouseDown(const UIEvent&)
 	{
 		if (target)
@@ -198,6 +211,7 @@ namespace RBX
 		    const Extents&, const G3D::CoordinateFrame&, const G3D::Ray&, G3D::Vector3&, NormalId&);
 	};
 
+	// Finds the selected part whose resize handle is under the mouse.
 	void ResizeTool::findTargetPV(const UIEvent& inputObject)
 	{
 		ServiceClient<Selection> selection(static_cast<Instance*>(workspace));
@@ -228,6 +242,7 @@ namespace RBX
 		return overHandle ? "ResizeCursor" : ArrowToolBase::getCursorName();
 	}
 
+	// Notes whether the mouse is over a resize handle.
 	void ResizeTool::onMouseHover(const UIEvent& inputObject)
 	{
 		findTargetPV(inputObject);
@@ -235,6 +250,7 @@ namespace RBX
 		ArrowToolBase::onMouseHover(inputObject);
 	}
 
+	// Starts a resize drag on a handle, otherwise behaves like the arrow tool.
 	MouseCommand* ResizeTool::onMouseDown(const UIEvent& inputObject)
 	{
 		findTargetPV(inputObject);
@@ -248,6 +264,7 @@ namespace RBX
 		return this;
 	}
 
+	// Returns the world direction of a face of a frame.
 	static inline G3D::Vector3 directNormal(NormalId id, const G3D::CoordinateFrame& f)
 	{
 		const G3D::Matrix3& m = f.rotation;
@@ -256,6 +273,7 @@ namespace RBX
 		return sign * G3D::Vector3(m[0][c], m[1][c], m[2][c]);
 	}
 
+	// Turns mouse motion along the handle axis into whole-stud resize steps.
 	void ResizeTool::onMouseMove(const UIEvent& event)
 	{
 		if (targetPV.expired())
@@ -280,6 +298,7 @@ namespace RBX
 		}
 	}
 
+	// Captures the mouse and fires if the weapon is ready.
 	MouseCommand* ShootTool::onMouseDown(const UIEvent& input)
 	{
 		capture();
@@ -288,6 +307,7 @@ namespace RBX
 		return this;
 	}
 
+	// Counts down the reload delay and keeps tracking while the button is held.
 	void ShootTool::onMouseIdle(const UIEvent& input)
 	{
 		if (remaining > 0)
@@ -308,6 +328,7 @@ namespace RBX
 		return this;
 	}
 
+	// Shows the wait cursor during a long reload, otherwise the gun cursor.
 	const std::string ShootTool::getCursorName() const
 	{
 		if (remaining && delay > 10)
@@ -322,6 +343,7 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
+	// Tracks the surface and part under the mouse.
 	void SurfaceTool::onMouseHover(const UIEvent& input)
 	{
 		PartInstance* part;
@@ -337,6 +359,7 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
+	// Ends decal placement and records an undo point.
 	MouseCommand* DecalTool::onMouseDown(const UIEvent&)
 	{
 		releaseCapture();
@@ -344,6 +367,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Keeps the decal attached to the hovered face, or detaches it when off an unlocked part.
 	void DecalTool::onMouseMove(const UIEvent& event)
 	{
 		PartInstance* part;
@@ -360,6 +384,7 @@ namespace RBX
 		}
 	}
 
+	// Delete or Escape cancels decal placement and removes the decal.
 	MouseCommand* DecalTool::onKeyDown(const UIEvent& event)
 	{
 		if (event.key == SDLK_DELETE || event.key == SDLK_ESCAPE)
@@ -374,6 +399,7 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
+	// Finishes the drag and records an undo point.
 	MouseCommand* AxisMoveTool::onMouseUp(const UIEvent&)
 	{
 		if (dragging)
@@ -389,6 +415,7 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
+	// Applies the tool's surface type to the clicked face, pings and marks the place changed.
 	MouseCommand* SurfaceTool::onMouseDown(const UIEvent& input)
 	{
 		onMouseHover(input);
@@ -438,6 +465,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 		return new FlatTool(workspace);
 	}
 
+	// Breaks the part's joints, makes the face smooth and rejoins it.
 	void FlatTool::applyToSurface(Surface* surface)
 	{
 		surface->getPartInstance()->destroyJoints();
@@ -459,6 +487,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 		partInstance = shared_from(getUnlockedPartByLocalCharacter(input));
 	}
 
+	// Picks the clone cursor depending on whether a part is under the mouse.
 	const std::string CloneTool::getCursorName() const
 	{
 		if (partInstance)
@@ -466,6 +495,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 		return "CloneCursor";
 	}
 
+	// Clones the clicked part into the workspace and starts dragging the copy.
 	MouseCommand* CloneTool::onMouseDown(const UIEvent& input)
 	{
 		if (partInstance)
@@ -494,6 +524,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 		onMouseHover(input);
 	}
 
+	// Picks the grab cursor based on whether the character can drag the hovered part.
 	void GrabTool::onMouseHover(const UIEvent& input)
 	{
 		PartInstance* part = getUnlockedPartByLocalCharacter(input);
@@ -505,6 +536,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 			cursor = "DragCursor";
 	}
 
+	// Starts dragging an unlocked part the local character clicked.
 	MouseCommand* GrabTool::onMouseDown(const UIEvent& input)
 	{
 		G3D::Vector3 point;
@@ -546,6 +578,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 		return new HammerTool(workspace);
 	}
 
+	// Destroys the clicked part with a harmless explosion and a bomb sound.
 	MouseCommand* HammerTool::onMouseDown(const UIEvent&)
 	{
 		if (partInstance)
@@ -572,6 +605,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 		return new LaserTool(workspace);
 	}
 
+	// Draws the red laser line for a few frames after a shot.
 	void LaserTool::render3dAdorn(Adorn* adorn)
 	{
 		if (frames > 0)
@@ -583,6 +617,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 		}
 	}
 
+	// Fires a laser from the head and explodes what it hits.
 	MouseCommand* LaserTool::onMouseDown(const UIEvent& input)
 	{
 		PartInstance* torso = Humanoid::getLocalHeadFromContext(workspace);
@@ -606,6 +641,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 		return this;
 	}
 
+	// Resizes the target part by the dragged amount and rejoins it.
 	void ResizeTool::capturedDrag(int axisDelta)
 	{
 		if (!targetPV.expired())
@@ -631,6 +667,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 
 	void recordCameraHistory(const char*, const Instance*);
 
+	// Releases the resize drag and records an undo point.
 	MouseCommand* ResizeTool::onMouseUp(const UIEvent&)
 	{
 		if (captured())
@@ -645,6 +682,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 		return NULL;
 	}
 
+	// Draws resize handles on each selected part.
 	void ResizeTool::render3dAdorn(Adorn* adorn)
 	{
 		ServiceClient<Selection> selection(static_cast<Instance*>(workspace));
@@ -659,6 +697,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 		}
 	}
 
+	// Launches a copy of the projectile from the local head toward the mouse.
 	void ShootTool::shoot(const UIEvent& input)
 	{
 		remaining = delay;
@@ -696,6 +735,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 
 	float __cdecl ballisticAngle(float, float, float, float);
 
+	// Computes the rocket's starting frame, just ahead of the shooter toward the target.
 	PV RocketTool::launch(const UIEvent& event, const G3D::CoordinateFrame& frame)
 	{
 		G3D::Vector3 hit;
@@ -710,6 +750,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 		return PV(result, Velocity::zero());
 	}
 
+	// Computes the pellet's starting position and velocity, arcing it to reach the target.
 	PV SlingshotTool::launch(const UIEvent& event, const G3D::CoordinateFrame& frame)
 	{
 		float unused1 = 0, unused2 = 0;
@@ -750,6 +791,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 		return 8;
 	}
 
+	// Loads the rocket model used as the projectile.
 	boost::shared_ptr<PartInstance> RocketTool::createProjectile()
 	{
 		std::vector<boost::shared_ptr<Instance> > result;
@@ -757,6 +799,7 @@ void Class::applyToSurface(Surface* surface) { surface->getPartInstance()->destr
 		return boost::shared_static_cast<PartInstance>(result.front());
 	}
 
+	// Loads the slingshot pellet model used as the projectile.
 	boost::shared_ptr<PartInstance> SlingshotTool::createProjectile()
 	{
 		std::vector<boost::shared_ptr<Instance> > result;

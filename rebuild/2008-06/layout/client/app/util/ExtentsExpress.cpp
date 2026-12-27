@@ -1,3 +1,5 @@
+// ExtentsExpress.cpp
+// Re-expresses a bounding box from one coordinate frame in another.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <G3D/Matrix3.h>
 
@@ -9,6 +11,7 @@ namespace G3D
 		Matrix3 rotation;
 		Vector3 translation;
 
+		// Transforms a point from local to world space.
 		Vector3 pointToWorldSpace(const Vector3& v) const
 		{
 			float m10 = rotation[1][0];
@@ -20,6 +23,7 @@ namespace G3D
 			    rotation[2][0] * v[0] + rotation[2][1] * v[1] + rotation[2][2] * v[2] + translation[2]);
 		}
 
+		// Transforms a point from world to local space.
 		Vector3 pointToObjectSpace(const Vector3& v) const
 		{
 			float p[3];
@@ -65,6 +69,7 @@ namespace RBX
 		return Vector3(corners[i / 4].x, corners[i / 2 % 2].y, corners[i % 2].z);
 	}
 
+	// Returns the box enclosing all eight corners as seen from the other frame.
 	Extents Extents::express(const CoordinateFrame& myFrame, const CoordinateFrame& expressInFrame)
 	{
 		Vector3 minC(Math::inf(), Math::inf(), Math::inf());

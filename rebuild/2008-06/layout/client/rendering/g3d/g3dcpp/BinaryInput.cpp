@@ -1,5 +1,6 @@
+// BinaryInput.cpp
+// G3D vendor library: binary file and buffer reader.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\G3Dcpp\\BinaryInput.cpp"
 /**
  @file BinaryInput.cpp

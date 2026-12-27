@@ -1,3 +1,5 @@
+// FileSystem.cpp
+// Cache and app data folder lookup, aware of Vista integrity levels and known folders.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <atlpath.h>
 #include "util/FileSystem.h"
@@ -10,6 +12,7 @@ namespace RBX
 			FreeLibrary(gShell32DLLInst);
 	}
 
+	// Reports the process integrity level on Vista and later, or zero on older Windows.
 	HRESULT VistaAPIs::GetIntegrity(PUCHAR pVal)
 	{
 		*pVal = 0;
@@ -60,6 +63,7 @@ namespace RBX
 		return S_OK;
 	}
 
+	// Loads SHGetKnownFolderPath from Shell32 if the system has it.
 	VistaAPIs::VistaAPIs() : getKnownFolderPath(NULL)
 	{
 		gShell32DLLInst = LoadLibraryA("Shell32.dll");
@@ -67,6 +71,7 @@ namespace RBX
 			getKnownFolderPath = (GetKnownFolderPathPtr)GetProcAddress(gShell32DLLInst, "SHGetKnownFolderPath");
 	}
 
+	// Calls SHGetKnownFolderPath, or returns not implemented where it is missing.
 	HRESULT VistaAPIs::SHGetKnownFolderPath(REFKNOWNFOLDERID folder, DWORD flags, HANDLE token, PWSTR* path)
 	{
 		if (getKnownFolderPath == NULL)
@@ -74,6 +79,7 @@ namespace RBX
 		return getKnownFolderPath(folder, flags, token, path);
 	}
 
+	// Returns the cache folder, using the low-integrity internet cache when sandboxed.
 	std::string FileSystem::getCacheDirectory(bool create)
 	{
 		VistaAPIs apis;
@@ -105,6 +111,7 @@ namespace RBX
 			return "";
 	}
 
+	// Returns a subfolder of the user's app data, choosing the location by integrity level.
 	std::string FileSystem::getUserAppDataDirectory(bool create, const char* subDirectory)
 	{
 		VistaAPIs apis;

@@ -1,3 +1,5 @@
+// RootInstance.cpp
+// Model root that decides where inserted objects go and drags them into place.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT
 #include "tool/Dragger.h"
@@ -38,6 +40,7 @@ namespace RBX
 		insertPoint = Dragger::toGrid(topCenter);
 	}
 
+	// Picks an insert point for studio inserts, clipped to the world extents and snapped to grid.
 	G3D::Vector3 RootInstance::computeIdeInsertPoint() const
 	{
 		insertPoint.y = G3D::max(0.0f, insertPoint.y);
@@ -49,6 +52,7 @@ namespace RBX
 		return insertPoint;
 	}
 
+	// Drags parts by an offset, either dropping them downward or without dropping.
 	void RootInstance::moveSafe(MegaDragger& megaDragger, G3D::Vector3 move, MoveType moveType)
 	{
 		megaDragger.startDragging();
@@ -67,6 +71,7 @@ namespace RBX
 		moveSafe(megaDragger, move, moveType);
 	}
 
+	// Moves parts to the studio insert point, dropping them onto whatever is below.
 	void RootInstance::moveToIdeInsertPoint(std::vector<boost::weak_ptr<PartInstance> >& partArray)
 	{
 		if (partArray.size() > 0)
@@ -78,6 +83,7 @@ namespace RBX
 		}
 	}
 
+	// Parents instances under a chosen object and nudges their parts clear of overlaps.
 	void RootInstance::insertToTree(
 	    const std::vector<boost::shared_ptr<Instance> >& instances, Instance* requestedParent)
 	{
@@ -87,6 +93,7 @@ namespace RBX
 			moveSafe(partArray, G3D::Vector3::zero(), MOVE_NO_DROP);
 	}
 
+	// Picks an insert point just in front of the local character, based on camera direction.
 	G3D::Vector3 RootInstance::computeCharacterInsertPoint(const Extents& extents) const
 	{
 		ModelInstance* character = Network::Players::findLocalCharacter(this);
@@ -120,6 +127,7 @@ namespace RBX
 		}
 	}
 
+	// Drags a model or part so its location lands on a grid-snapped point.
 	void RootInstance::moveToPoint(PVInstance* pv, G3D::Vector3 point)
 	{
 		if (this->contains(pv))
@@ -136,6 +144,7 @@ namespace RBX
 		}
 	}
 
+	// Moves parts to the insert point in front of the local character.
 	void RootInstance::moveToCharacterInsertPoint(std::vector<boost::weak_ptr<PartInstance> >& partArray)
 	{
 		if (partArray.size() > 0)
@@ -149,6 +158,7 @@ namespace RBX
 		}
 	}
 
+	// Parents instances, collects their parts and joins them.
 	void RootInstance::insertRaw(const std::vector<boost::shared_ptr<Instance> >& instances, Instance* requestedParent,
 	    std::vector<boost::weak_ptr<PartInstance> >& partArray)
 	{
@@ -162,6 +172,7 @@ namespace RBX
 		DragUtilities::join(partArray);
 	}
 
+	// Inserts during play, sending a single hopper tool to the backpack instead of the world.
 	void RootInstance::insertCharacterView(const std::vector<boost::shared_ptr<Instance> >& instances,
 	    std::vector<boost::weak_ptr<PartInstance> >& partArray)
 	{
@@ -185,6 +196,7 @@ namespace RBX
 		moveToCharacterInsertPoint(partArray);
 	}
 
+	// Inserts in studio, offering the starter pack for tools, then moves parts and the camera.
 	void RootInstance::insertIdeView(const std::vector<boost::shared_ptr<Instance> >& instances,
 	    std::vector<boost::weak_ptr<PartInstance> >& partArray, PromptMode promptMode)
 	{
@@ -219,6 +231,7 @@ namespace RBX
 		}
 	}
 
+	// Inserts into the 3D view using the character or studio placement rules, then joins parts.
 	void RootInstance::insert3dView(const std::vector<boost::shared_ptr<Instance> >& instances, PromptMode promptMode)
 	{
 		RBXASSERT(instances.size() > 0);
@@ -236,6 +249,7 @@ namespace RBX
 		}
 	}
 
+	// Creates the matching team for a non-neutral spawn location if it is missing.
 	void RootInstance::insertSpawnLocation(SpawnLocation* s)
 	{
 		if (!s->neutral)
@@ -255,6 +269,7 @@ namespace RBX
 
 	void recordCameraHistory(const char* name, const Instance* context); // 0058c5c0
 
+	// Sorts inserted objects by type and routes each to the right parent and placement.
 	void RootInstance::insertInstances(const std::vector<boost::shared_ptr<Instance> >& instances,
 	    Instance* requestedParent, InsertMode insertMode, PromptMode promptMode)
 	{
@@ -327,6 +342,7 @@ namespace RBX
 		}
 	}
 
+	// Collects which controller types the child models use.
 	ControllerTypeArray RootInstance::computeControllersUsed() const
 	{
 		ControllerTypeArray array;

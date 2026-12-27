@@ -1,3 +1,5 @@
+// LDrawMapOperations.cpp
+// Small constructors and accessors for LDraw color maps, part maps and commands.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include <algorithm>
@@ -49,6 +51,7 @@ namespace RBX
 
 		LuaObjectWriter::~LuaObjectWriter() {}
 
+	// Zeroes the command's type, color and numeric values.
 	LDrawCommand::LDrawCommand(LDraw2RobloxMapRoot* owner) : output(owner)
 	{
 		values[0] = 0.0;

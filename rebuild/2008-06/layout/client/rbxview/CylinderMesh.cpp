@@ -1,3 +1,5 @@
+// CylinderMesh.cpp
+// Builds meshes for cylinders lying along the X axis.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/CylinderMesh.h"
 #include "ViewNew/QuadVolumeFace.h"
@@ -6,6 +8,7 @@ namespace RBX
 {
 	namespace ViewNew
 	{
+		// Squeezes a square grid vertex into a disc for the cylinder end caps.
 		static void EndcapTransform(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex,
 		    const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
 		{
@@ -24,6 +27,7 @@ namespace RBX
 			return G3D::Vector2(v.x * invLength, v.y * invLength);
 		}
 
+		// Wraps a face vertex around the cylinder and sets its outward normal.
 		static void CylinderTransform(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex,
 		    const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
 		{
@@ -72,6 +76,7 @@ namespace RBX
 			buildFace<NORM_Z_NEG>(&CylinderTransform, G3D::Vector2int16(elements, 1), purpose);
 		}
 
+		// Builds the full cylinder mesh with surface types.
 		CylinderAlongXMesh::CylinderAlongXMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes)
 		{
 			meshKind = 3;
@@ -83,6 +88,7 @@ namespace RBX
 			builder.build(LevelBuilder::Surface);
 		}
 
+		// Builds only one face of the cylinder for a decal.
 		CylinderAlongXMesh::CylinderAlongXMesh(const G3D::Vector3& size, NormalId decalFace)
 		{
 			meshKind = 3;
@@ -94,6 +100,7 @@ namespace RBX
 			builder.buildFace(decalFace, LevelBuilder::Decal);
 		}
 
+		// Builds one cylinder face with tiled texture coordinates.
 		CylinderAlongXMesh::CylinderAlongXMesh(
 		    const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
 		{

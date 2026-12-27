@@ -1,9 +1,12 @@
+// IPipelined.cpp
+// Base for objects that move through the world's processing stages.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8kernel/IPipelined2008.h"
 #include "v8kernel/Kernel2008.h"
 
 namespace RBX
 {
+	// Walks up or down the stage chain to the requested stage type.
 	IStage* IPipelined::getStage(IStage::StageType stageType) const
 	{
 		IStage* stage = currentStage;

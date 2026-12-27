@@ -1,3 +1,5 @@
+// Instance.cpp
+// The Instance tree node: children, names, events, XML saving and loading, and cloning.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8tree/PropertyChanged.h"
 #include "v8datamodel/Workspace.h"
@@ -18,6 +20,7 @@ namespace RBX
 {
 	extern const char sInstance[] = "Instance";
 
+	// Returns the first child with the given name.
 	Instance* Instance::findFirstChildByName(const std::string& findName) const
 	{
 		if (!children)
@@ -56,6 +59,7 @@ namespace RBX
 		{
 		}
 
+		// Raises DescendantAdded for an instance and all its descendants.
 		void operator()(Instance* instance)
 		{
 			const Instance* receiver = notifier;
@@ -73,6 +77,7 @@ namespace RBX
 		return *this;
 	}
 
+	// Writes all properties as XML children.
 	void Instance::writeProperties(XmlElement* container) const
 	{
 		Reflection::ConstPropertyIterator iter = properties_begin();
@@ -86,6 +91,7 @@ namespace RBX
 		}
 	}
 
+	// Detaches the instance and removes its whole subtree.
 	void Instance::remove()
 	{
 		boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = children.read();
@@ -100,6 +106,7 @@ namespace RBX
 	}
 }
 
+// Returns true if the given node is an ancestor of this one.
 bool RBX::Instance::isDescendentOf(RBX::Instance const* node) const
 {
 	Instance* p = parent;
@@ -121,6 +128,7 @@ namespace RBX
 		ChildRemoved(Instance* value) : child(shared_from(value)) {}
 	};
 
+	// Detaches and releases all children before destruction.
 	void Instance::predelete()
 	{
 		while (children)
@@ -167,6 +175,7 @@ RBX::Reflection::SignalDesc<RBX::Instance,
 
 namespace RBX
 {
+	// Anchors or unanchors all parts below this instance.
 	void Instance::applyAnchoredToChildren(AnchorAction value)
 	{
 		if (children)
@@ -189,6 +198,7 @@ namespace RBX
 	    "archivable", "Behavior", &Instance::archivable, Reflection::PropertyDescriptor::STANDARD);
 }
 
+// Returns the first child with the given class name.
 RBX::Instance* RBX::Instance::findFirstChildByClassName(std::string className) const
 {
 	if (children)
@@ -203,6 +213,7 @@ RBX::Instance* RBX::Instance::findFirstChildByClassName(std::string className) c
 
 namespace RBX
 {
+	// Returns the dotted path of names from below the root.
 	std::string Instance::getFullName() const
 	{
 		if (parent)
@@ -258,6 +269,7 @@ namespace RBX
 		guidRegistry = new GuidRegistry;
 	}
 
+	// Propagates an ancestry change to children and listeners.
 	void Instance::onAncestorChanged(const AncestorChanged& event)
 	{
 		typedef std::vector<boost::shared_ptr<Instance> >::const_iterator Iterator;
@@ -272,6 +284,7 @@ namespace RBX
 	}
 }
 
+// Renames the instance and notifies on change.
 void RBX::Instance::setName(const std::string& value)
 {
 	if (name != value)
@@ -301,6 +314,7 @@ void RBX::Instance::onLastChildRemoved() {}
 
 void RBX::Instance::onServiceProvider(const ServiceProvider*, const ServiceProvider*) {}
 
+// Bubbles a child's property change up to the parent.
 void RBX::Instance::onChildChanged(Instance* instance, const PropertyChanged& event)
 {
 	Instance* p = parent;
@@ -315,6 +329,7 @@ namespace RBX
 		for_eachChild(RaiseDescendentAdded2(this, listener));
 	}
 
+	// Tells a new ChildAdded listener about existing children.
 	void Instance::onAddListener(Listener<Instance, ChildAdded>* listener) const
 	{
 		if (children)
@@ -328,6 +343,7 @@ namespace RBX
 	}
 
 #if !defined(NATIVE_DESCENDANT_HELPERS_ONLY) && !defined(NATIVE_DESCENDANT_REMOVE_ONLY)
+	// Fires the descendant added events.
 	void Instance::onDescendentAdded(Instance* instance)
 	{
 		if (Notifier<Instance, DescendantAdded>::hasListeners())
@@ -337,6 +353,7 @@ namespace RBX
 #endif
 
 #if !defined(NATIVE_DESCENDANT_HELPERS_ONLY) && !defined(NATIVE_DESCENDANT_ADD_ONLY)
+	// Fires the descendant removing events.
 	void Instance::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
 	{
 		event_descendentRemoving.fire(this, instance);
@@ -345,6 +362,7 @@ namespace RBX
 	}
 #endif
 
+	// Returns the index of a child in the child list.
 	int Instance::findChildIndex(const Instance* child) const
 	{
 		const std::vector<boost::shared_ptr<Instance> >& all = *children;
@@ -353,6 +371,7 @@ namespace RBX
 		return it - all.begin();
 	}
 
+	// Loads every Item element as a child.
 	void Instance::readChildren(const XmlElement* element, IReferenceBinder& binder)
 	{
 		if (element)
@@ -366,6 +385,7 @@ namespace RBX
 	}
 }
 
+// Loads one property from its XML element.
 void RBX::Instance::readProperty(const XmlElement* element, IReferenceBinder& binder)
 {
 	const Name* name = NULL;
@@ -388,6 +408,7 @@ namespace RBX
 		(*this)[key].push_back(shared_from(instance));
 	}
 
+	// Removes an instance from the selection grouped by class.
 	void SelectionGroup::remove(Instance* instance)
 	{
 		const Reflection::ClassDescriptor* key = &instance->getDescriptor();
@@ -427,6 +448,7 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<AuthoringSettings, R
 
 namespace RBX
 {
+	// Deserializes the first instance from an XML tree.
 	inline boost::shared_ptr<Instance> fromXmlRoot(XmlElement* root)
 	{
 		SerializerV2::isolateHandles(root);
@@ -438,6 +460,7 @@ namespace RBX
 		return instances.front();
 	}
 
+	// Copies the instance by writing it to XML and reading it back.
 	boost::shared_ptr<Instance> Instance::clone()
 	{
 		XmlElement* top = SerializerV2::newRootElement();
@@ -446,6 +469,7 @@ namespace RBX
 		return fromXmlRoot(root.get());
 	}
 
+	// Serializes an archivable instance and its children to XML.
 	XmlElement* Instance::write()
 	{
 		if (archivable && getClassName() != Name::getNullName())
@@ -460,6 +484,7 @@ namespace RBX
 		return new XmlElement(tag_External, InstanceHandle(this));
 	}
 
+	// Appends each child's XML to the container.
 	void Instance::writeChildren(XmlElement* container)
 	{
 		if (children)
@@ -474,6 +499,7 @@ namespace RBX
 		}
 	}
 
+	// Fires property changed notifications here and on the parent chain.
 	void Instance::raisePropertyChanged(const Reflection::PropertyDescriptor& descriptor)
 	{
 		PropertyChanged event(Reflection::Property(descriptor, this));
@@ -491,6 +517,7 @@ namespace RBX
 #pragma auto_inline(off)
 namespace RBX
 {
+	// Returns true if this is an ancestor of the given instance.
 	bool Instance::isAncestorOf(const Instance* descendent) const
 	{
 		if (descendent)
@@ -505,6 +532,7 @@ namespace RBX
 		return false;
 	}
 
+	// Notifies each new ancestor that a descendant was added.
 	void Instance::signalDescendentAdded(Instance* instance, Instance* beginParent, Instance* oldParent)
 	{
 		for (Instance* p = beginParent; p != NULL; p = p->parent)
@@ -528,6 +556,7 @@ namespace RBX
 		}
 	}
 
+	// Notifies each old ancestor that a descendant is being removed.
 	void Instance::signalDescendentRemoving(
 	    const boost::shared_ptr<Instance>& instance, Instance* beginParent, Instance* newParent)
 	{

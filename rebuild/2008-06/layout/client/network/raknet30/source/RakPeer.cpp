@@ -1,3 +1,5 @@
+// RakPeer.cpp
+// RakNet library: the main peer handling connections, packets and remote calls.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 /// \file
 ///

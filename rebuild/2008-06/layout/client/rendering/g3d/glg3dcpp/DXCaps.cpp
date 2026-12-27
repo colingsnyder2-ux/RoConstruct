@@ -1,5 +1,6 @@
+// DXCaps.cpp
+// G3D library: queries DirectX version and video memory.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\glg3dcpp\\DXCaps.cpp"
 /**
  @file DXCaps.cpp

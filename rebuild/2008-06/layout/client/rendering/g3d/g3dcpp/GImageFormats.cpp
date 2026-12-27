@@ -1,3 +1,5 @@
+// GImageFormats.cpp
+// G3D vendor library: image file format encoding and decoding.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 // encodeBMP 0050aef0 EXACT (683 B) with scratch BinaryOutput.h (setLength throws std::exception); same behaviour as upstream.

@@ -1,3 +1,5 @@
+// ValueDouble.cpp
+// Converts reflected values to COM VARIANTs.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <atlbase.h>
 #include "util/ContentProvider.h"
@@ -10,6 +12,7 @@ namespace RBX
 extern template const char* std::basic_string<char>::c_str() const;
 extern SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection*);
 
+// Fills a VARIANT according to the value's type.
 void __cdecl valueToVariant(RBX::Reflection::Value* value, VARIANT* result)
 {
 	if (value->isVoid())

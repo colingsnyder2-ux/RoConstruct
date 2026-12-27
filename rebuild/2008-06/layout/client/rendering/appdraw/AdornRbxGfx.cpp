@@ -1,3 +1,5 @@
+// AdornRbxGfx.cpp
+// Ogre drawing of adornments: text, boxes, cylinders, spheres, rays and explosions.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RbxGraphics/AdornRbxGfx2008.h"
 #include "OgreRbx/VisualEngine2008.h"
@@ -41,6 +43,7 @@ namespace RBX
 		return visualEngine->viewport->getActualHeight();
 	}
 
+	// Draws 2D text with a bitmap font and returns its size.
 	G3D::Vector2 AdornRbxGfx::drawFont2D(const std::string& s, const G3D::Vector2& pos2d, double size,
 	    const G3D::Color4& color, const G3D::Color4& outline, XAlign xalign, YAlign yalign, Spacing spacing) const
 	{
@@ -50,6 +53,7 @@ namespace RBX
 		return G3D::Vector2(bounds.x, bounds.y);
 	}
 
+	// Destroys scene nodes, meshes and pooled sub-entities.
 	AdornRbxGfx::~AdornRbxGfx()
 	{
 		Ogre::SceneManager* sm;
@@ -95,6 +99,7 @@ namespace RBX
 		sparkles.clear();
 	}
 
+	// Returns a texture's pixel size.
 	G3D::Rect2D AdornRbxGfx::getTextureSize(TextureProxyBaseRef _texture) const
 	{
 		_texture->resolve(reinterpret_cast<G3D::RenderDevice*>(visualEngine));
@@ -104,6 +109,7 @@ namespace RBX
 		return G3D::Rect2D(G3D::Vector2(width, height));
 	}
 
+	// Resets per-frame state, sets the particle budget from video memory and ages explosions.
 	void AdornRbxGfx::prepareRenderPass()
 	{
 		DWORD videoMemory = Ogre::getVideoMemory();
@@ -151,6 +157,7 @@ namespace RBX
 		}
 	}
 
+	// Queues each submesh with a transform and material.
 	void AdornRbxGfx::addMesh(
 	    const Ogre::MeshPtr& mesh, const Ogre::Matrix4& transform, const Ogre::MaterialPtr& material)
 	{
@@ -164,6 +171,7 @@ namespace RBX
 		}
 	}
 
+	// Selects the texture for later 2D drawing.
 	void AdornRbxGfx::setTexture(int id, TextureProxyBaseRef _texture)
 	{
 		if (_texture.isNull())
@@ -175,6 +183,7 @@ namespace RBX
 		_texture->resolve(reinterpret_cast<G3D::RenderDevice*>(visualEngine));
 	}
 
+	// Selects a cached solid-colour material, creating it if it does not exist.
 	// INFERRED: name and the int parameter's meaning (
 	void AdornRbxGfx::setColorMaterial(const G3D::Color4& color, int variant)
 	{
@@ -219,6 +228,7 @@ namespace RBX
 		twoD->outlineRectangle(p0.x, (getHeight() - 1) - p0.y, p1.x, (getHeight() - 1) - p1.y, color);
 	}
 
+	// Returns the viewport rectangle.
 	G3D::Rect2D AdornRbxGfx::getViewport() const
 	{
 		Ogre::Viewport* viewport = visualEngine->viewport;
@@ -226,6 +236,7 @@ namespace RBX
 		    viewport->getActualHeight());
 	}
 
+	// Clears this frame's temporary objects.
 	void AdornRbxGfx::finishRenderPass()
 	{
 		rootNode->removeAndDestroyAllChildren();
@@ -237,6 +248,7 @@ namespace RBX
 
 	namespace
 	{
+		// Gives each submesh the mesh bounding sphere on a scene node.
 		void registerBounds(Ogre::MeshPtr& mesh, Ogre::RbxSceneNode* node)
 		{
 			Ogre::Sphere bounds(mesh->getBounds().getCenter(), mesh->getBoundingSphereRadius());
@@ -253,6 +265,7 @@ namespace RBX
 
 	extern Ogre::SharedPtr<Ogre::RbxFont> font2d;
 
+	// Takes a sub-entity from the pool or creates one.
 	Ogre::RbxSubEntity* AdornRbxGfx::allocateSubEntity()
 	{
 		Ogre::RbxSubEntity* subEntity;
@@ -278,6 +291,7 @@ namespace Ogre
 
 namespace RBX
 {
+	// Draws a box from a unit mesh cached by color.
 	void AdornRbxGfx::box(const G3D::AABox& box, const G3D::Color4& solidColor, const G3D::Color4& wireColor)
 	{
 		IndexBox indexBox(G3D::Vector3(-1.0f, -1.0f, -1.0f), G3D::Vector3(1.0f, 1.0f, 1.0f));
@@ -365,6 +379,7 @@ namespace RBX
 		transform.makeTransform(offset + reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation), scale, q);
 	}
 
+	// Builds an Ogre transform from the current object frame.
 	void AdornRbxGfx::getObjectToWorld(Ogre::Matrix4& transform)
 	{
 		Ogre::Quaternion q;
@@ -379,6 +394,7 @@ namespace RBX
 		return StringConverter<int>::convertToString(id);
 	}
 
+	// Returns used sub-entities to the pool.
 	void AdornRbxGfx::releaseSubEntities()
 	{
 		for (int i = 0; i < (int)usedSubEntities.size(); ++i)
@@ -397,6 +413,7 @@ static std::string adornMeshSuffix("c01adorn"); // 0097dad4 (orig string; distin
 
 namespace RBX
 {
+	// Packs a radius and center into a shader vector.
 	static inline void setSphereParam(Ogre::Vector4& p, float r, const Ogre::Vector3& c)
 	{
 		p.x = r;
@@ -410,6 +427,7 @@ namespace RBX
 		return e->sceneManager;
 	}
 
+	// Draws a cylinder along the X axis if visible.
 	void AdornRbxGfx::cylinderAlongX(
 	    float radius, float length, const G3D::Color4& solidColor, const G3D::Color4& wireColor)
 	{
@@ -535,6 +553,7 @@ namespace RBX
 	                                 "}\n";
 	Ogre::MaterialPtr explosionMaterial;
 
+	// Scales explosion particle count, speed and duration.
 	static __forceinline void explosionParameters(Ogre::ParticleSystem* system, Ogre::ParticleEmitter* emitter, float scale)
 	{
 		system->setParticleQuota(static_cast<unsigned>(static_cast<float>(atoi("400")) * scale));
@@ -546,6 +565,7 @@ namespace RBX
 		emitter->setMaxDuration(atoi("1.2") + (scale - 1.0f) * 0.4f);
 	}
 
+	// Creates or updates an explosion particle effect.
 	void AdornRbxGfx::explosion(const G3D::Sphere& sphere, const G3D::Color4&, const G3D::Color4&)
 	{
 		Ogre::SceneNode* node;
@@ -653,6 +673,7 @@ namespace RBX
 		selected->setPosition(position.x, position.y, position.z);
 	}
 
+	// Draws a thin cylinder along a ray.
 	void AdornRbxGfx::ray(const G3D::Ray& value, const G3D::Color4& color, float)
 	{
 		setColorMaterial(color, 0);
@@ -700,6 +721,7 @@ namespace RBX
 		return quadric.sphere(scene, name, 0, 1, 17, 17);
 	}
 
+	// Draws a sphere using a shared unit sphere mesh.
 	void AdornRbxGfx::sphere(const G3D::Sphere& value, const G3D::Color4& color, const G3D::Color4&)
 	{
 		Ogre::RbxAdornState quadric;
@@ -731,6 +753,7 @@ namespace RBX
 		addMesh(mesh, world, textureMaterial);
 	}
 
+	// Returns the cached mesh with the given name, or a null pointer.
 	// INFERRED: the method name; the signature is from the call sites.
 	Ogre::MeshPtr AdornRbxGfx::getMesh(std::string name)
 	{
@@ -747,6 +770,7 @@ namespace RBX
 		return G3D::Vector2(bounds.x, bounds.y);
 	}
 
+	// Caches a mesh by name with its bounds.
 	void AdornRbxGfx::registerMesh(const std::string& name, const Ogre::MeshPtr& mesh)
 	{
 		meshes[name] = mesh;
@@ -763,6 +787,7 @@ namespace RBX
 	// INFERRED: name; 0097db28 counter behind the "a3dr%d" / "loff%d" names (post-increment, then loff uses counter - 1).
 	int adornNodeCounter;
 
+	// Loads the fonts and creates the scene nodes used for adornments.
 	AdornRbxGfx::AdornRbxGfx(Ogre::VisualEngine* context) : texture2d(""), explosionRoot(0), sparkleRoot(0)
 	{
 		visualEngine = context;

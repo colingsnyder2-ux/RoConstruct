@@ -1,3 +1,5 @@
+// MegaDragger.cpp
+// Drags a set of parts together, moving and rotating them without overlapping the world.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "tool/MegaDragger.h"
 #include "tool/DragUtilities.h"
@@ -31,6 +33,7 @@ namespace RBX
 	{
 	}
 
+	// Finishes the drag by rejoining the parts if that has not already happened.
 	// 0060e700
 	MegaDragger::~MegaDragger()
 	{
@@ -40,6 +43,7 @@ namespace RBX
 		}
 	}
 
+	// Unjoins the parts for dragging and makes the camera ignore the part under the mouse.
 	// 0060de00
 	void MegaDragger::startDragging()
 	{
@@ -58,6 +62,7 @@ namespace RBX
 		DragUtilities::unJoinAndSetDragging(dragParts);
 	}
 
+	// Rejoins the parts, restores the camera and sets the insert point above what was dragged.
 	// 0060e780
 	void MegaDragger::finishDragging()
 	{
@@ -70,6 +75,7 @@ namespace RBX
 		joined = true;
 	}
 
+	// Returns the point the mouse ray hits on another object or the ground, ignoring the dragged parts.
 	// 0060dec0
 	G3D::Vector3 MegaDragger::hitObjectOrPlane(const UIEvent& uiEvent)
 	{
@@ -81,6 +87,7 @@ namespace RBX
 		return result;
 	}
 
+	// Snaps the dragged parts to the grid if the part under the mouse is not aligned.
 	// 0060df80
 	void MegaDragger::alignAndCleanParts()
 	{
@@ -98,6 +105,7 @@ namespace RBX
 		DragUtilities::clean(dragParts);
 	}
 
+	// Returns the collision-safe version of a move that lets the dragged parts drop.
 	// 0060e100
 	G3D::Vector3 MegaDragger::safeMoveYDrop(const G3D::Vector3& tryDrag)
 	{
@@ -108,6 +116,7 @@ namespace RBX
 		return result;
 	}
 
+	// Returns the collision-safe version of a move without dropping the dragged parts.
 	// 0060e180
 	G3D::Vector3 MegaDragger::safeMoveNoDrop(const G3D::Vector3& tryDrag)
 	{
@@ -118,6 +127,7 @@ namespace RBX
 		return result;
 	}
 
+	// Rotates the dragged parts without letting them end up inside other geometry.
 	// 0060e310
 	void MegaDragger::safeRotate(const G3D::Matrix3& rotMatrix)
 	{
@@ -137,6 +147,7 @@ namespace RBX
 		return DragUtilities::anyPartAlive(dragParts);
 	}
 
+	// Moves the dragged parts along a line as far as is safe and returns the movement made.
 	G3D::Vector3 MegaDragger::safeMoveAlongLine(const G3D::Vector3& delta)
 	{
 		G3D::Array<Primitive*> primitives;

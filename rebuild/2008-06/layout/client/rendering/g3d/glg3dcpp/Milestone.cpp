@@ -1,5 +1,6 @@
+// Milestone.cpp
+// G3D library: OpenGL fence objects for CPU and GPU sync.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\glg3dcpp\\Milestone.cpp"
 /**
   @file Milestone.cpp

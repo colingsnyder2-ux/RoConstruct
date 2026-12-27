@@ -1,3 +1,5 @@
+// DebrisService.cpp
+// Debris service: removes queued items after a lifetime or when over the item limit.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/DebrisService.h"
 #include "v8datamodel/TimerService.h"
@@ -15,6 +17,7 @@ static Reflection::PropDescriptor<DebrisService, int> prop_MaxItems("MaxItems", 
 static Reflection::BoundFuncDesc<DebrisService, void(boost::shared_ptr<Instance>, double), 2> func_AddItem(
     &DebrisService::addItem, "AddItem", "item", "lifetime", 10.0, Reflection::FunctionDescriptor::NeedTrustedCaller);
 
+// Removes the item from the tree if it still exists, logging any error.
 static void cleanup(boost::weak_ptr<Instance> item)
 {
 	try
@@ -33,6 +36,7 @@ namespace RBX
 {
 	DebrisService::DebrisService() : Base(static_cast<const char*>(sDebrisService)), maxItems(300), timer(NULL) {}
 
+	// Sets the item limit and trims the queue to it.
 	void DebrisService::setMaxItems(int value)
 	{
 		if (value != maxItems)
@@ -46,6 +50,7 @@ namespace RBX
 		}
 	}
 
+	// Queues an item for timed removal and enforces the limit.
 	void DebrisService::addItem(boost::shared_ptr<Instance> item, double lifetime)
 	{
 		if (timer)
@@ -55,6 +60,7 @@ namespace RBX
 		DebrisService::cleanup();
 	}
 
+	// Removes the oldest items until the queue is within the limit.
 	void DebrisService::cleanup()
 	{
 		while ((int)queue.size() > maxItems)
@@ -64,6 +70,7 @@ namespace RBX
 		}
 	}
 
+	// Flushes the queue and takes the new provider's timer service.
 	void DebrisService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		while ((int)queue.size() > 0)

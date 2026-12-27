@@ -1,3 +1,5 @@
+// BitStream.cpp
+// RakNet 3.0 BitStream: bit level packing and unpacking of network data.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #if defined(_MSC_VER) && _MSC_VER < 1299 // VC6 doesn't support template specialization
 #include "BitStream_NoTemplate.cpp"

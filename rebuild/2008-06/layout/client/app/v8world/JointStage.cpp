@@ -1,3 +1,5 @@
+// JointStage.cpp
+// Physics pipeline stage that holds joints until both their parts are ready.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/JointStage2008.h"
 #include "util/RunningAverage.h"
@@ -19,6 +21,7 @@ namespace RBX
 
 	JointStage::~JointStage() {}
 
+	// Reports whether both ends of an edge have passed this stage.
 	bool JointStage::edgeHasPrimitivesDownstream(Edge* e)
 	{
 		Primitive* p0 = e->getPrimitive(0);
@@ -28,6 +31,7 @@ namespace RBX
 		return false;
 	}
 
+	// Records a joint as incomplete and indexes it by each primitive it connects.
 	// INFERRED: 00668850 calls insertToListAndMap 00668340 out of line
 	__declspec(noinline) void JointStage::insertToListAndMap(Edge* e)
 	{
@@ -39,6 +43,7 @@ namespace RBX
 			jointMap.insert(std::make_pair(p1, j));
 	}
 
+	// Removes one part-to-joint entry from the lookup map.
 	void JointStage::removeFromMap(Joint* j, Primitive* p)
 	{
 		do
@@ -57,6 +62,7 @@ namespace RBX
 		} while (0);
 	}
 
+	// Passes a ready edge downstream, otherwise stores it as incomplete.
 	void JointStage::onEdgeAdded(Edge* e)
 	{
 		e->putInStage(this);
@@ -66,6 +72,7 @@ namespace RBX
 			insertToListAndMap(e);
 	}
 
+	// Removes an edge from downstream or from the waiting lists.
 	void JointStage::onEdgeRemoving(Edge* e)
 	{
 		if (e->downstreamOfStage(this))
@@ -82,6 +89,7 @@ namespace RBX
 		e->removeFromStage(this);
 	}
 
+	// Returns the area of a part's largest face.
 	float getPrimitiveSize(const Primitive* p)
 	{
 		const G3D::Vector3& size = p->getGeometry()->getGridSize();
@@ -113,6 +121,7 @@ namespace RBX
 		return (float)(G3D::iRound(gridArea) * (unsigned __int64)p->getSizeMultiplier());
 	}
 
+	// Compares two joints by their parts' GUIDs.
 	int biggerJointGuid(const Joint* j0, const Joint* j1)
 	{
 		const Guid* guid0 = &j0->getPrimitive(0)->getGuid();
@@ -123,6 +132,7 @@ namespace RBX
 		return Guid::compare(guid0, guid1, other0, other1);
 	}
 
+	// Compares two joints by the size of their largest parts.
 	int biggerJointSize(const Joint* j0, const Joint* j1)
 	{
 		float size0 = getPrimitiveSize(j0->getPrimitive(0));
@@ -158,6 +168,7 @@ namespace RBX
 		static bool lighterJoint(const Joint* a, const Joint* b); // 00668e20
 	};
 
+	// Orders joints by type, then part size, then GUID.
 	bool JointSort::lighterJoint(const Joint* j0, const Joint* j1)
 	{
 		if (j0 == j1)
@@ -202,6 +213,7 @@ namespace RBX
 
 	// 006685b0
 
+	// Pulls a part's joints back into this stage before the part leaves.
 	void JointStage::onPrimitiveRemoving(Primitive* p)
 	{
 		std::vector<Joint*> moveJoints;
@@ -230,6 +242,7 @@ namespace RBX
 		this->angles = this->angles * 0.75f + Quaternion(cofm.rotation) * (radius * 0.25f);
 	}
 
+	// Reports whether a body has stayed within tolerance of its average pose.
 	bool RunningAverageState::withinTolerance(const G3D::CoordinateFrame& cofm, float radius, float tolerance)
 	{
 		G3D::Vector3 deltaPos = Math::vector3Abs(this->position - cofm.translation);

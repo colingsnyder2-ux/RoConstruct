@@ -1,3 +1,5 @@
+// SpawnLocation.cpp
+// Spawn pads and the SpawnerService that places players on a matching spawn and handles team touch.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/SpawnLocation.h"
 #include "v8datamodel/SpawnerService.h"
@@ -28,6 +30,7 @@ namespace RBX
 	{
 	}
 
+	// Places a player's model at a random spawn open to their team, adding a temporary force field.
 	// 005d2b80
 	void SpawnerService::SpawnPlayer(boost::shared_ptr<ModelInstance> model, Network::Player* p)
 	{
@@ -103,6 +106,7 @@ namespace RBX
 		raisePropertyChanged(prop_TeamColor);
 	}
 
+	// Moves a player to this pad's team when they touch it, if that is allowed.
 	// 005d1ec0 (INFERRED: getTeamColor inlined). Not exact.
 	void SpawnLocation::onEvent_spawnerTouched(boost::shared_ptr<Instance> other)
 	{
@@ -121,6 +125,7 @@ namespace RBX
 		}
 	}
 
+	// Registers the pad with the spawner service and touch events, undoing both on removal.
 	// 005d37d0
 	void SpawnLocation::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{

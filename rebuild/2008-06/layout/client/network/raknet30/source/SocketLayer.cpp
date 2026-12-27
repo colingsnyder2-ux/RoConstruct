@@ -1,3 +1,5 @@
+// SocketLayer.cpp
+// RakNet vendor library: UDP socket creation, sending and receiving.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "SocketLayer.h"
 #include "MTUSize.h"

@@ -1,3 +1,5 @@
+// RbxSubEntity.cpp
+// Ogre sub-entity with per-level-of-detail meshes and stencil shadow volumes.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppUnit67C_2008/RbxSubEntity2008.h"
 #include "OgreRbxNode/RbxSceneNode2008.h"
@@ -10,6 +12,7 @@
 
 namespace Ogre
 {
+	// Sets up the render data for one shadow volume, with an optional separate light cap.
 	RbxSubEntity::RbxSubEntityShadowRenderable::RbxSubEntityShadowRenderable(Entity* parent,
 	    HardwareIndexBufferSharedPtr* indexBuffer, const VertexData* vertexData, bool createSeparateLightCap,
 	    RbxSubEntity* subEntity, bool isLightCap)
@@ -48,6 +51,7 @@ namespace Ogre
 		}
 	}
 
+	// Frees the shadow renderable's index and vertex data.
 	RbxSubEntity::RbxSubEntityShadowRenderable::~RbxSubEntityShadowRenderable()
 	{
 		delete mRenderOp.indexData;
@@ -87,6 +91,7 @@ namespace Ogre
 		mLodSubMeshes[0] = 0;
 	}
 
+	// Stores the sub-mesh for the given level of detail.
 	RbxSubEntity::RbxSubEntity(Entity* parent, SubMesh* subMesh, int lod)
 	    : SubEntity(parent, 0),
 	      mLod(lod),
@@ -100,6 +105,7 @@ namespace Ogre
 		mShadowSubMesh = 0;
 	}
 
+	// Deletes the shadow renderables.
 	RbxSubEntity::~RbxSubEntity()
 	{
 		for (int i = 0; i < (int)mShadowRenderables.size(); ++i)
@@ -109,6 +115,7 @@ namespace Ogre
 		mShadowRenderables.clear();
 	}
 
+	// Returns the draw data for the current level of detail.
 	void RbxSubEntity::getRenderOperation(RenderOperation& op)
 	{
 		if (mLod == 0)
@@ -122,6 +129,7 @@ namespace Ogre
 		*xform = mTransform;
 	}
 
+	// Returns the orientation from the transform and logs a performance warning.
 	const Quaternion& RbxSubEntity::getWorldOrientation(void) const
 	{
 		LogManager::getSingleton().logMessage("RBX perf warning!");
@@ -129,6 +137,7 @@ namespace Ogre
 		return orientation;
 	}
 
+	// Returns the squared distance to the camera, using the cached value when possible.
 	Real RbxSubEntity::getSquaredViewDepth(const Camera* cam) const
 	{
 		if (mCachedCamera == cam)
@@ -168,6 +177,7 @@ namespace Ogre
 		return getWorldBoundingBox();
 	}
 
+	// Returns the light cap bounds extruded away from the light.
 	const AxisAlignedBox& RbxSubEntity::getDarkCapBounds(const Light& light, Real dirLightExtrusionDist) const
 	{
 		static AxisAlignedBox darkCapBounds;
@@ -186,6 +196,7 @@ namespace Ogre
 		mpMaterial = material;
 	}
 
+	// Assigns the sub-mesh for one level of detail.
 	void RbxSubEntity::setSubMesh(int lod, SubMesh* subMesh)
 	{
 		if (lod == 0)
@@ -194,6 +205,7 @@ namespace Ogre
 			mLodSubMeshes[lod - 1] = subMesh;
 	}
 
+	// Returns the sub-mesh for one level of detail.
 	SubMesh* RbxSubEntity::getSubMesh(int lod)
 	{
 		if (lod == 0)
@@ -206,6 +218,7 @@ namespace Ogre
 		mLod = lod;
 	}
 
+	// Returns the lowest-detail sub-mesh available.
 	SubMesh* RbxSubEntity::getCoarsestSubMesh(void)
 	{
 		SubMesh* subMesh = 0;
@@ -220,6 +233,7 @@ namespace Ogre
 		return subMesh ? subMesh : mSubMesh;
 	}
 
+	// Generates shadow volumes for a light from the mesh edge data.
 	ShadowCaster::ShadowRenderableListIterator RbxSubEntity::getShadowVolumeRenderableIterator(
 	    ShadowTechnique shadowTechnique, const Light* light, HardwareIndexBufferSharedPtr* indexBuffer, bool extrude,
 	    Real extrusionDistance, unsigned long flags)
@@ -265,6 +279,7 @@ namespace Ogre
 		return ShadowRenderableListIterator(mShadowRenderables.begin(), mShadowRenderables.end());
 	}
 
+	// Returns the sub-mesh used for shadows, falling back to the base mesh.
 	SubMesh* RbxSubEntity::getCurrentSubMesh(void) const
 	{
 		SubMesh* subMesh = 0;
@@ -281,6 +296,7 @@ namespace Ogre
 		return subMesh;
 	}
 
+	// Returns a bounding box around the entity position sized from the mesh radius.
 	const AxisAlignedBox& RbxSubEntity::getWorldBoundingBox(bool derive) const
 	{
 		static AxisAlignedBox box;
@@ -308,6 +324,7 @@ namespace Ogre
 		delete edgeData;
 	}
 
+	// Builds the edge list needed for stencil shadows, once.
 	void RbxSubMesh::prepareEdges()
 	{
 		if (!rbxFlag)

@@ -1,3 +1,5 @@
+// NullTool.cpp
+// Default mouse tool: clicks on click detectors and click-to-walk waypoints.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/ClickDetector.h"
 #include "tool/NullTool.h"
@@ -22,6 +24,7 @@ namespace RBX
 		return this;
 	}
 
+	// True when the local character's head is fully invisible, as in first person.
 	bool NewNullTool::isLocalHeadHidden() const
 	{
 		ModelInstance* character = Network::Players::findLocalCharacter(workspace);
@@ -38,6 +41,7 @@ namespace RBX
 		return false;
 	}
 
+	// Shows the drag cursor over clickable parts and picks another cursor otherwise.
 	void NewNullTool::onMouseIdle(const UIEvent& event)
 	{
 		PartInstance* part = getPartByLocalCharacter(event, waypoint);
@@ -58,6 +62,7 @@ namespace RBX
 		cursor = "ArrowFarCursor";
 	}
 
+	// Updates the cursor and the walk waypoint under the hovering mouse.
 	void NewNullTool::onMouseHover(const UIEvent& event)
 	{
 		PartInstance* part = getPartByLocalCharacter(event, waypoint);
@@ -81,6 +86,7 @@ namespace RBX
 		hasWaypoint = false;
 	}
 
+	// Handles a click on a click detector or walks the character toward a reachable point.
 	MouseCommand* NewNullTool::onMouseDown(const UIEvent& event)
 	{
 		G3D::Vector3 point;
@@ -99,6 +105,7 @@ namespace RBX
 		return this;
 	}
 
+	// Draws the walk waypoint while no movement keys are held.
 	void NewNullTool::render3dAdorn(Adorn* adorn)
 	{
 		if (hasWaypoint)

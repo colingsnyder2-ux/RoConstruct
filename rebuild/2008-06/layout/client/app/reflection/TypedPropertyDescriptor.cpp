@@ -1,3 +1,5 @@
+// TypedPropertyDescriptor.cpp
+// XML and string conversion for typed reflected properties, plus a small worker thread helper.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/PartInstance.h"
 #include "util/Sound.h"
@@ -56,6 +58,7 @@ namespace RBX
 		}
 		template class TypedPropertyDescriptor<G3D::CoordinateFrame>;
 
+		// Reads a bool property from XML.
 		template<>
 		void TypedPropertyDescriptor<bool>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
@@ -73,6 +76,7 @@ namespace RBX
 			return StringConverter<G3D::Vector3>::convertToString(getValue(instance));
 		}
 
+		// Reads a sound ID property from XML.
 		template<>
 		void TypedPropertyDescriptor<RBX::Soundscape::SoundId>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
@@ -87,6 +91,7 @@ namespace RBX
 			}
 		}
 
+		// Sets a float property from text, returning false if it does not parse.
 		template<>
 		bool TypedPropertyDescriptor<float>::setStringValue(DescribedBase* instance, const std::string& text) const
 		{
@@ -99,6 +104,7 @@ namespace RBX
 			return false;
 		}
 
+		// Sets a 2D int vector property from text, returning false if it does not parse.
 		bool TypedPropertyDescriptor<G3D::Vector2int16>::setStringValue(DescribedBase* instance, const std::string& text) const
 		{
 			G3D::Vector2int16 value(0, 0);
@@ -110,6 +116,7 @@ namespace RBX
 			return false;
 		}
 
+		// Reads a 2D int vector from its X and Y child elements.
 		template<>
 		void TypedPropertyDescriptor<G3D::Vector2int16>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
@@ -131,6 +138,7 @@ namespace RBX
 			return getValue(object);
 		}
 
+		// Writes a 2D int vector as X and Y child elements.
 		template<>
 		void TypedPropertyDescriptor<G3D::Vector2int16>::writeValue(const DescribedBase* instance, XmlElement* element) const
 		{
@@ -141,6 +149,7 @@ namespace RBX
 			y->setValue((int)value.y);
 		}
 
+		// Reads an int property from XML.
 		template<>
 		void TypedPropertyDescriptor<int>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{
@@ -152,6 +161,7 @@ namespace RBX
 			}
 		}
 
+		// Writes a 3D vector as X, Y and Z child elements.
 		template<>
 		void TypedPropertyDescriptor<G3D::Vector3>::writeValue(const DescribedBase* instance, XmlElement* element) const
 		{
@@ -168,6 +178,7 @@ namespace RBX
 		template<> inline const Type& Type::singleton<TextureId>() { return Type::singleton<ContentId>(); }
 			}
 
+			// String conversions and XML read/write for mesh IDs and other property types.
 			template<>
 			bool StringConverter<MeshId>::convertToValue(const std::string& text, MeshId& value)
 			{
@@ -328,6 +339,7 @@ namespace RBX
 	{
 	}
 
+	// Asks the worker thread to stop and wakes it.
 	worker_thread::~worker_thread()
 	{
 		boost::mutex::scoped_lock scoped_lock(_data->sync);
@@ -335,6 +347,7 @@ namespace RBX
 		_data->wakeCondition.notify_all();
 	}
 
+	// Asks the worker thread to stop and waits for it to finish.
 	void worker_thread::join()
 	{
 		{
@@ -352,6 +365,7 @@ namespace RBX
 		_data->wakeCondition.notify_all();
 	}
 
+	// Runs the work function until told to end, sleeping when there is nothing more to do.
 	void worker_thread::threadProc(
 	    boost::shared_ptr<data> data, const boost::function0<enum work_result>& work_function)
 	{
@@ -370,6 +384,7 @@ namespace RBX
 		return boost::bind(&run_in_background, threadfunc, std::string(name), priority);
 	}
 
+	// Stores the thread name in thread-local storage and tells the debugger.
 	void set_thread_name(const char* name)
 	{
 		std::string* value = new std::string(name);
@@ -401,6 +416,7 @@ namespace RBX
 			element->setValue(getValue(instance));
 		}
 
+		// Reads a double property from XML.
 		template<>
 		void TypedPropertyDescriptor<double>::readValue(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const

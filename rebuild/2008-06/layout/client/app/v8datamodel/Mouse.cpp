@@ -1,3 +1,5 @@
+// Mouse.cpp
+// The scripting Mouse object: target, ray, hit position and mouse events.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Mouse.h"
 #include "v8datamodel/MouseCommand.h"
@@ -34,6 +36,7 @@ namespace RBX
 	static Reflection::PropDescriptor<Mouse, TextureId> prop_Icon(
 	    "Icon", "Data", &Mouse::getIcon, &Mouse::setIcon, Reflection::PropertyDescriptor::STANDARD);
 
+	// Returns the part under the mouse.
 	PartInstance* Mouse::getTarget() const
 	{
 		checkActive();
@@ -44,6 +47,7 @@ namespace RBX
 			return NULL;
 	}
 
+	// Returns the mouse ray as a frame looking along it.
 	G3D::CoordinateFrame Mouse::getOrigin() const
 	{
 		checkActive();
@@ -59,6 +63,7 @@ namespace RBX
 		return origin;
 	}
 
+	// Returns a frame looking along the mouse ray, positioned at the point it hits.
 	G3D::CoordinateFrame Mouse::getHit() const
 	{
 		checkActive();
@@ -71,6 +76,7 @@ namespace RBX
 		return origin;
 	}
 
+	// Caches each input event and fires the matching script signal.
 	void Mouse::update(const UIEvent& uiEvent)
 	{
 		switch (uiEvent.eventType)

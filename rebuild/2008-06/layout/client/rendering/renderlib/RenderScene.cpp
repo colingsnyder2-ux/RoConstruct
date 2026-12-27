@@ -1,3 +1,5 @@
+// RenderScene.cpp
+// Scene renderer: proxies, lighting, throttling, shadow volumes and machine hardware queries.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreRbxEntityImports/OgreAxisAlignedBox.h"
 #include "util/Sound.h"
@@ -13,6 +15,7 @@ namespace RBX
 {
 	namespace Soundscape
 	{
+		// Moves the sound service's heartbeat and stats to the new provider and restarts audio.
 		inline void SoundService::onServiceProvider(
 		    const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 		{
@@ -47,6 +50,7 @@ namespace RBX
 
 	namespace RenderBase
 	{
+		// Returns a mesh vertex, throwing if the index is out of range.
 		const G3D::Vector3& Mesh::getVertex(int index) const
 		{
 			if (index < 0 || index >= visibleGeometry.vertexArray.size())
@@ -54,6 +58,7 @@ namespace RBX
 			return visibleGeometry.vertexArray[index];
 		}
 
+		// Returns a mesh normal, throwing if the index is out of range.
 		const G3D::Vector3& Mesh::getNormal(int index) const
 		{
 			if (index < 0 || index >= visibleGeometry.normalArray.size())
@@ -64,6 +69,7 @@ namespace RBX
 
 	namespace Render
 	{
+		// Empties all per-frame draw lists.
 		void RenderScene::clearProxyArrays()
 		{
 			// diffuseProxyArray: G3D::Array<RenderSurface*> at +0x274
@@ -80,6 +86,7 @@ namespace RBX
 			shadowCachingChunkArray.resize(0, false);
 		}
 
+		// Enables the scene's lights and ambient colour on the render device.
 		void RenderScene::turnOnLights(G3D::RenderDevice* rd, bool allLights) const
 		{
 			rd->enableLighting();
@@ -125,6 +132,7 @@ namespace RBX
 			}
 		}
 
+		// Gathers render proxies for the camera, sorts them into passes and records timing.
 		// 00504b60
 		void RenderScene::computeProxyArrays(G3D::RenderDevice* rd, const G3D::GCamera& camera)
 		{
@@ -146,6 +154,7 @@ namespace RBX
 			renderStats.diffuseProxyCount = diffuseProxyArray.size();
 		}
 
+		// Renders the whole frame, including shadow passes and effects, and records stats.
 		// 00504bf0
 		void RenderScene::render(G3D::RenderDevice* rd, const G3D::GCamera& camera)
 		{
@@ -301,6 +310,7 @@ namespace RBX
 
 		bool SpecData::glLoaded = false;
 
+		// Estimates the supported shader model from OpenGL extensions.
 		static float getShaderModel()
 		{
 			if ((G3D::GLCaps::supports_GL_ARB_fragment_shader() && G3D::GLCaps::supports_GL_ARB_vertex_shader()) ||
@@ -355,6 +365,7 @@ namespace RBX
 			return ((G3D::int64)t1Hi * 0x100000000 + t1Lo) - (((G3D::int64)t0Hi << 32) + t0Lo);
 		}
 
+		// Busy-waits for a number of milliseconds using the performance counter.
 		void Delay(unsigned time)
 		{
 			LARGE_INTEGER Frequency, StartCounter, EndCounter;
@@ -373,6 +384,7 @@ namespace RBX
 			} while (EndCounter.QuadPart - StartCounter.QuadPart < x);
 		}
 
+		// A copy of the busy-wait used to measure the timing loop's own cost.
 		void DelayOverhead(unsigned time)
 		{
 			LARGE_INTEGER Frequency, StartCounter, EndCounter;
@@ -391,6 +403,7 @@ namespace RBX
 			} while (EndCounter.QuadPart - StartCounter.QuadPart == x);
 		}
 
+		// Returns the processor name from the registry.
 		std::string getCPUMake()
 		{
 			std::string cpu_name;
@@ -402,6 +415,7 @@ namespace RBX
 				return "?";
 		}
 
+		// Counts processors by enumerating registry keys.
 		static int getCPUCount()
 		{
 			int count = 0;
@@ -416,6 +430,7 @@ namespace RBX
 			return count;
 		}
 
+		// Returns CPU speed in MHz from the registry, or measures it with the cycle counter.
 		int getCPUSpeed()
 		{
 			G3D::int32 speed;
@@ -449,6 +464,7 @@ namespace RBX
 			return (int)total;
 		}
 
+		// Returns the screen resolution as "WIDTHxHEIGHT".
 		std::string getMaxRes()
 		{
 			int width = GetSystemMetrics(SM_CXSCREEN);
@@ -460,6 +476,7 @@ namespace RBX
 			return w + "x" + h;
 		}
 
+		// Returns total physical memory in bytes.
 		static int getTotalRAM()
 		{
 			MEMORYSTATUS memoryStatus;
@@ -484,6 +501,7 @@ namespace RBX
 {
 	namespace RenderNew
 	{
+		// Converts a double to a string, throwing on failure.
 		std::string stringify(double x)
 		{
 			std::ostringstream o;
@@ -492,6 +510,7 @@ namespace RBX
 			return o.str();
 		}
 
+		// Rounds up to a power of two, at least 2.
 		int __fastcall nextPowerOfTwo(int n)
 		{
 			if (n < 2)
@@ -547,6 +566,7 @@ namespace RBX
 {
 	namespace RenderNew
 	{
+		// Creates an empty scene with default lighting and a sky-blue clear colour.
 		RenderScene::RenderScene() : entity(NULL), shadows(false), cameraDistance(G3D::inf()), debugShadowVolumes(false)
 		{
 			desiredLighting = lighting = G3D::Lighting::create();
@@ -556,6 +576,7 @@ namespace RBX
 			colorClearValue = clearColor;
 		}
 
+		// Updates quality settings and recomputes lighting if anything changed.
 		void RenderScene::setThrottle(float t, float m, bool s, float c)
 		{
 			t = G3D::clamp(t, 0.0f, 100.0f);
@@ -570,6 +591,7 @@ namespace RBX
 			}
 		}
 
+		// Sets the desired lighting and applies the current quality limits.
 		void RenderScene::setLighting(const G3D::ReferenceCountedPointer<G3D::Lighting>& L)
 		{
 			desiredLighting = L;
@@ -577,6 +599,7 @@ namespace RBX
 			    desiredSkyParameters, skyParameters);
 		}
 
+		// Builds lighting from sky parameters and ambient colours.
 		void RenderScene::presetLighting(G3D::ReferenceCountedPointer<G3D::Sky> sky,
 		    G3D::LightingParameters skyParameters, G3D::Color3 ambientTop, G3D::Color3 ambientBottom)
 		{
@@ -592,6 +615,7 @@ namespace RBX
 			setLighting(lighting);
 		}
 
+		// Trims lights and picks ground detail, shadows and skybox for the current quality level.
 		G3D::ReferenceCountedPointer<G3D::Lighting> EffectSettings::update(float shadingDetail, float meshDetail,
 		    bool shadows, float cameraDistanceFromCharacters,
 		    const G3D::ReferenceCountedPointer<G3D::Lighting>& desiredLighting,
@@ -668,6 +692,7 @@ namespace RBX
 	}
 }
 
+// Removes and destroys the scene's Ogre node and entity.
 // 007aaa30
 RBX::RenderNew::RenderScene::~RenderScene()
 {
@@ -683,6 +708,7 @@ namespace RBX
 {
 	namespace RenderNew
 	{
+		// Sets the ambient light and directional lights from the current lighting settings.
 		// 007a9d30 (INFERRED name).
 		void RenderScene::updateLights(Ogre::VisualEngine* engine, bool useAllLights)
 		{
@@ -847,6 +873,7 @@ namespace RBX
 		using namespace G3D;
 		using RenderBase::Chunk;
 
+		// Returns the level's existing hardware sub-mesh, or null if it needs rebuilding.
 		static __forceinline SubMesh* hardwareSubMesh(const MeshPtr& shared, RenderBase::Mesh::Level* level)
 		{
 			if (!level->dirty && level->vertexStart >= 0)
@@ -859,6 +886,7 @@ namespace RBX
 			return ColourValue(a.r, b.g, c.b);
 		}
 
+		// Adds a sphere-map reflection texture pass to a material.
 		static __forceinline void addReflectionPass(const MaterialPtr& ogreMaterial, Material::Level* level)
 		{
 			TexturePtr texture = Ogre::TextureManager::getSingleton().getByName("skysphmap");
@@ -880,6 +908,7 @@ namespace RBX
 			unit->setEnvironmentMap(true, TextureUnitState::ENV_CURVED);
 		}
 
+		// Transforms a world position into a frame's object space.
 		static inline G3D::Vector3 objectSpacePoint(const CoordinateFrame& c, const CoordinateFrame& o)
 		{
 			float p[3];
@@ -891,6 +920,7 @@ namespace RBX
 			    c.rotation[0][2] * p[0] + c.rotation[1][2] * p[1] + c.rotation[2][2] * p[2]);
 		}
 
+		// Renders the scene through Ogre, setting up shadows, sky, materials and chunk geometry.
 		void RenderScene::render(G3D::RenderDevice* rd, const G3D::GCamera& pose)
 		{
 			VisualEngine* engine = reinterpret_cast<VisualEngine*>(rd);
@@ -1208,6 +1238,7 @@ AxisAlignedBox box(lo, hi);
 			return G3D::clamp(1.0f - (x - lo) / (hi - lo), 0.0f, 1.0f);
 		}
 
+		// Culls chunks against the view distance and builds the frame's draw proxies.
 		void RenderScene::allocateProxies(G3D::RenderDevice* rd, const G3D::GCamera& camera)
 		{
 			G3D::CoordinateFrame cameraCFrame;
@@ -1345,6 +1376,7 @@ AxisAlignedBox box(lo, hi);
 		}
 
 #pragma auto_inline(on)
+		// Draws the opaque proxies.
 		void RenderScene::sendDiffuseProxyMeshGeometry(G3D::RenderDevice* rd) const
 		{
 			for (int i = diffuseProxyArray.size() - 1; i >= 0; i--)
@@ -1358,6 +1390,7 @@ AxisAlignedBox box(lo, hi);
 			}
 		}
 
+		// Draws transparent proxies with blending and no depth writes.
 		void RenderScene::transparentPass(G3D::RenderDevice* rd)
 		{
 			rd->setDepthTest(G3D::RenderDevice::DEPTH_LEQUAL);
@@ -1377,6 +1410,7 @@ AxisAlignedBox box(lo, hi);
 			}
 		}
 
+		// Draws an additive cube-map reflection pass over reflective surfaces.
 		void RenderScene::reflectionPass(G3D::RenderDevice* rd)
 		{
 			if (G3D::GLCaps::supports_GL_EXT_texture_cube_map() && !lighting->environmentMap.isNull() &&
@@ -1407,6 +1441,7 @@ AxisAlignedBox box(lo, hi);
 			}
 		}
 
+		// Sorts proxies into diffuse, shadow, reflective and transparent lists.
 		void RenderScene::classifyProxies()
 		{
 			for (int i = 0; i < proxyArray.size(); i++)
@@ -1434,6 +1469,7 @@ AxisAlignedBox box(lo, hi);
 
 #ifdef RENDERSCENE_HEADER_DECLARES_SHADOW_VOLUME
 
+		// Draws the precomputed and per-chunk shadow volume geometry.
 		void RenderScene::renderShadowVolumeGeometry(
 		    G3D::RenderDevice* rd, const G3D::GLight& light, bool caps, float shadowVertexDistance)
 		{
@@ -1448,6 +1484,7 @@ AxisAlignedBox box(lo, hi);
 			}
 		}
 
+		// Builds shadow volumes for shadow-casting proxies, extruded away from the light.
 		void RenderScene::computeShadowVolumeGeometry(G3D::Array<int>& indexArray,
 		    G3D::Array<G3D::Vector3>& shadowVertex, const G3D::GLight& light, bool generateLightCap,
 		    float shadowVertexDistance) const
@@ -1473,6 +1510,7 @@ AxisAlignedBox box(lo, hi);
 			renderStats.cpuShadow.tock();
 		}
 
+		// Uploads shadow vertices, growing the vertex buffer when needed.
 		void RenderScene::updateShadowVAR(const G3D::Array<G3D::Vector3>& shadowVertex)
 		{
 			size_t size = shadowVertex.size() * sizeof(G3D::Vector3) + 16;
@@ -1489,6 +1527,7 @@ AxisAlignedBox box(lo, hi);
 			shadowVAR = G3D::VAR(shadowVertex, shadowVARArea);
 		}
 
+		// Writes shadow volumes into the stencil buffer for one light.
 		void RenderScene::markStencilShadows(
 		    G3D::RenderDevice* rd, const G3D::GCamera& camera, const G3D::GLight& light)
 		{
@@ -1560,6 +1599,7 @@ AxisAlignedBox box(lo, hi);
 
 		RenderScene::~RenderScene() {}
 
+		// Updates quality settings and recomputes lighting if anything changed.
 		void RenderScene::setThrottle(float t, float m, bool s, float c)
 		{
 			t = G3D::clamp(t, 0.0f, 100.0f);
@@ -1574,6 +1614,7 @@ AxisAlignedBox box(lo, hi);
 			}
 		}
 
+		// Sets the desired lighting and applies the current quality limits.
 		void RenderScene::setLighting(const G3D::ReferenceCountedPointer<G3D::Lighting>& L)
 		{
 			desiredLighting = L;
@@ -1581,6 +1622,7 @@ AxisAlignedBox box(lo, hi);
 			    desiredSkyParameters, skyParameters);
 		}
 
+		// Stores the sky and builds lighting from sky parameters and ambient colours.
 		void RenderScene::presetLighting(G3D::ReferenceCountedPointer<G3D::Sky> sky,
 		    G3D::LightingParameters skyParameters, G3D::Color3 ambientTop, G3D::Color3 ambientBottom)
 		{

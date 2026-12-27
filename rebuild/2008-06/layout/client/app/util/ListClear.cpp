@@ -1,3 +1,5 @@
+// ListClear.cpp
+// Declares the content request record and instantiates clearing a list of them.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <list>
 #include <vector>

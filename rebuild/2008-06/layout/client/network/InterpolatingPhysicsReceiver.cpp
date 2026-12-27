@@ -1,3 +1,5 @@
+// InterpolatingPhysicsReceiver.cpp
+// Receives physics updates from the network and interpolates part positions and motor angles.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RakPeer.h"
 
@@ -27,6 +29,7 @@ namespace RBX
 // PartItem::receive 004c8150 uses the declarations in Network/PhysicsSenders2008.h (PartItem::receive) and
 // Network/PhysicsReplication.h (IPhysicsSender::readPosition 004ca5c0, error string 008268e8).
 
+		// Reads a timestamped transform and motor angles into the part's history ring buffer.
 		// 004c8150
 		void InterpolatingPhysicsReceiver::PartItem::receive(RakNet::BitStream& bitStream, unsigned int timestamp, ModelInstance* character)
 		{
@@ -80,6 +83,7 @@ namespace RBX
 // receivePacket 004c9120 additionally reaches the Replicator (findTargetPlayer slot 17, deserializeInstanceRef
 // 004a8b60), Player::getCharacter (+0x170) and the multi_index modify through boost::bind.
 
+		// Reads a physics packet and feeds each part's update into its interpolation history.
 		// 004c9120
 		void InterpolatingPhysicsReceiver::receivePacket(RakNet::BitStream& bitStream, unsigned int timeStamp)
 		{
@@ -142,6 +146,7 @@ namespace RBX
 			}
 		}
 
+		// Blends the part's transform and motor angles between two snapshots.
 		// 004c6dc0
 		void InterpolatingPhysicsReceiver::PartItem::interpolate(const History& from, const History& to, float alpha)
 		{
@@ -169,6 +174,7 @@ namespace RBX
 			}
 		}
 
+		// Positions a part for the given time from its history, returning false when it should be dropped.
 		// 004c6f70.
 		bool InterpolatingPhysicsReceiver::PartItem::step(unsigned int time)
 		{
@@ -213,6 +219,7 @@ namespace RBX
 		{
 		}
 
+		// Steps every tracked part and erases those that are finished.
 		// 004c8fa0
 		void InterpolatingPhysicsReceiver::step(unsigned int time)
 		{

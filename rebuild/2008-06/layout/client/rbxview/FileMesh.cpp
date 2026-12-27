@@ -1,3 +1,5 @@
+// FileMesh.cpp
+// Loads a mesh asset file into a renderable mesh.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NOMINMAX
 #include "ViewNew/FileMesh.h"
@@ -6,6 +8,7 @@ namespace RBX
 {
 	namespace ViewNew
 	{
+		// Fetches and parses a mesh file, scaling its vertices; returns false on failure.
 		bool FileMesh::loadFromMeshFile(ContentProvider* provider, const G3D::Vector3& scale, MeshId meshFile)
 		{
 			try
@@ -55,6 +58,7 @@ namespace RBX
 			return true;
 		}
 
+		// Creates a mesh from a file, or null if loading fails.
 		G3D::ReferenceCountedPointer<RenderBase::Mesh> FileMesh::create(
 		    ContentProvider* provider, const G3D::Vector3& scale, MeshId meshFile)
 		{

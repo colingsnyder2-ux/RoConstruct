@@ -1,3 +1,5 @@
+// ChatPrompt.cpp
+// The chat entry box below the game view.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CChatPrompt.h"
 #include <XTToolkitPro.h>
@@ -41,6 +43,7 @@ ChatEnter::ChatEnter() {}
 
 ChatEnter::~ChatEnter() {}
 
+// Opens the chat box when the slash key is pressed.
 // 00411300
 RBX::GuiResponse ChatEnter::process(const RBX::GuiEvent& event)
 {
@@ -64,6 +67,7 @@ ON_WM_CREATE()
 ON_WM_CTLCOLOR_REFLECT()
 END_MESSAGE_MAP()
 
+// Removes scrollbars and starts the box disabled.
 BOOL CChatPrompt::PreCreateWindow(CREATESTRUCT& cs)
 {
 	if (!CEditView::PreCreateWindow(cs))
@@ -75,6 +79,7 @@ BOOL CChatPrompt::PreCreateWindow(CREATESTRUCT& cs)
 
 void CChatPrompt::OnChange() {}
 
+// Clears the placeholder text on focus.
 void CChatPrompt::OnSetFocusReflect()
 {
 	CString text;
@@ -83,6 +88,7 @@ void CChatPrompt::OnSetFocusReflect()
 		SetWindowText("");
 }
 
+// Sets the dark brush, bold font and placeholder text.
 int CChatPrompt::OnCreate(LPCREATESTRUCT cs)
 {
 	brush.Attach(CreateSolidBrush(0x404040));
@@ -98,6 +104,7 @@ void CChatPrompt::OnSysChar(UINT, UINT, UINT)
 	Default();
 }
 
+// Sends the chat on Enter and cancels back to the view on Escape.
 void CChatPrompt::OnChar(UINT ch, UINT, UINT)
 {
 	if (ch != VK_RETURN)
@@ -136,6 +143,7 @@ LRESULT CChatPrompt::OnFocusMessage(WPARAM, LPARAM)
 	return 0;
 }
 
+// Picks light colours while focused and dark ones otherwise.
 HBRUSH CChatPrompt::CtlColor(CDC* dc, UINT)
 {
 	if (GetFocus() == this)

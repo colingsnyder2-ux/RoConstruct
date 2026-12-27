@@ -1,3 +1,5 @@
+// DepthBlur.cpp
+// Depth-based blur post effect using a shader over copies of the screen.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppUnit504/RenderEffects.h"
 #include <GLG3D/Draw.h>
@@ -6,6 +8,7 @@ namespace RBX
 {
 	namespace Render
 	{
+		// Creates screen-sized depth and color textures, reusing them if the size is unchanged.
 		void DepthBlur::allocateTextures(const G3D::Rect2D& screenRect)
 		{
 			if (!depth.isNull() && depth->vector2Bounds() == screenRect.wh())
@@ -23,6 +26,7 @@ namespace RBX
 			shader->args.set("color", color);
 		}
 
+		// Copies the screen and redraws it through the blur shader.
 		void DepthBlur::apply(G3D::RenderDevice* rd)
 		{
 			if (!shader.isNull())
@@ -44,6 +48,7 @@ namespace RBX
 			}
 		}
 
+		// Compiles the blur shader when the graphics card supports it.
 		DepthBlur::DepthBlur()
 		{
 			if (G3D::GLCaps::supports_GL_ARB_shader_objects() &&

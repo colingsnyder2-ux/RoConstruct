@@ -1,3 +1,5 @@
+// Rijndael.cpp
+// RakNet library: Rijndael (AES) block cipher.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 /*
  *  taken from the 'aescrypt' project: www.sf.net/projects/aescrypt

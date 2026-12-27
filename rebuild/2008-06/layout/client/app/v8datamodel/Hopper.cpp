@@ -1,3 +1,5 @@
+// Hopper.cpp
+// Backpack, starter pack and HopperBin tools, including the on-screen local backpack.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ScriptMouseCommand.h"
@@ -29,6 +31,7 @@ namespace RBX
 	extern Reflection::SignalDesc<HopperBin, void(boost::shared_ptr<Instance>)> desc_Selected;
 	extern Reflection::PropDescriptor<BackpackItem, TextureId> desc_TextureId;
 
+	// Draws the starter pack items with a caption explaining them.
 	void StarterPackService::render2d(Adorn* adorn)
 	{
 		TopMenuBar::render2d(adorn);
@@ -46,6 +49,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the item's icon texture and requests a redraw.
 	void BackpackItem::setTextureId(const TextureId& value)
 	{
 		if (value != textureId)
@@ -60,6 +64,7 @@ namespace RBX
 		}
 	}
 
+	// Installs a script mouse command and fires Selected with its mouse.
 	void HopperBin::onSelectScript()
 	{
 		Workspace* workspace = ServiceProvider::find<Workspace>(this);
@@ -71,6 +76,7 @@ namespace RBX
 		}
 	}
 
+	// Runs the built-in tool verb that matches the bin type.
 	void HopperBin::onSelectCommand()
 	{
 		DataModel* root = static_cast<DataModel*>(getRootAncestor());
@@ -87,6 +93,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the texture from a legacy texture name under Textures.
 	void HopperBin::setLegacyTextureName(const std::string& value)
 	{
 		// Rejected: setTextureId(ContentId::fromAssets(...)) as one expression keeps the temporaries alive across the
@@ -102,6 +109,7 @@ namespace RBX
 		return desc.convertToValue(Name::lookup(text), value);
 	}
 
+	// Sets the bin type from legacy command text, defaulting to Script.
 	void HopperBin::setLegacyCommand(const std::string& text)
 	{
 		BinType newBinType;
@@ -125,6 +133,7 @@ namespace RBX
 	static Reflection::PropDescriptor<HopperBin, std::string> desc_legacyTextureName(
 	    "TextureName", "Data", NULL, &HopperBin::setLegacyTextureName, Reflection::PropertyDescriptor::LEGACY);
 
+	// Registers the HopperBin type names.
 	Reflection::EnumDesc<HopperBin::BinType>::EnumDesc() : EnumDescriptor("BinType", typeid(HopperBin::BinType))
 	{
 		addPair(HopperBin::SCRIPT_BIN, "Script");
@@ -158,6 +167,7 @@ namespace RBX
 		return true;
 	}
 
+	// Draws the backpack slot with its number, icon and label.
 	void BackpackItem::render2d(Adorn* adorn) // 005d05d0
 	{
 		bool overlay = false;
@@ -214,6 +224,7 @@ namespace RBX
 
 	LegacyHopperService::~LegacyHopperService() {}
 
+	// Moves legacy hopper contents into the starter pack, then removes itself.
 	void LegacyHopperService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		if (newProvider)
@@ -235,6 +246,7 @@ namespace RBX
 		setName(sLegacyHopperService);
 	}
 
+	// Selects the bin, running its script or tool; clicking again deselects.
 	void HopperBin::onLocalClicked()
 	{
 		if (!active)
@@ -251,6 +263,7 @@ namespace RBX
 		}
 	}
 
+	// Deselects the bin when another one is clicked.
 	void HopperBin::onLocalOtherClicked()
 	{
 		if (active)
@@ -292,6 +305,7 @@ namespace RBX
 {
 	const char sBackpack[] = "Backpack"; // 0083b738 (doDeclare 00489e1b, classDescriptor 005c0189)
 
+	// Changes the tool type and, for built-in tools, sets the matching icon texture name.
 	// 005d16d0
 	void HopperBin::setBinType(const BinType value)
 	{
@@ -312,6 +326,7 @@ namespace RBX
 		setName("Backpack");
 	}
 
+	// Decides if this backpack should run a script, based on script type and local or server side.
 	// 005d18e0
 	IScriptOwner* Backpack::scriptShouldRun(Script* script)
 	{
@@ -335,6 +350,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Throws if called on a client that is not also the server.
 	static __declspec(noinline) void checkRunPermissions(Instance* instance)
 	{
 		if (Network::Client::clientIsPresent(instance, true) && !Network::Server::serverIsPresent(instance, true))
@@ -344,6 +360,7 @@ namespace RBX
 		}
 	}
 
+	// Enabled when the local player's backpack has items.
 	bool ClearBackpack::isEnabled() const
 	{
 		Network::Player* player = Network::Players::findLocalPlayer(dataModel);
@@ -356,6 +373,7 @@ namespace RBX
 		return false;
 	}
 
+	// Empties the local player's backpack.
 	void ClearBackpack::doIt(IDataState*)
 	{
 		checkRunPermissions(dataModel);
@@ -369,6 +387,7 @@ namespace RBX
 	{
 	}
 
+	// Enabled when the starter pack has items.
 	bool ClearStarterpack::isEnabled() const
 	{
 		if (dataModel)
@@ -381,6 +400,7 @@ namespace RBX
 		return false;
 	}
 
+	// Empties the starter pack.
 	void ClearStarterpack::doIt(IDataState*)
 	{
 		checkRunPermissions(dataModel);
@@ -408,6 +428,7 @@ namespace RBX
 		return G3D::Vector2(width, width);
 	}
 
+	// Draws a local backpack slot with its number and tool image.
 	void LocalBackpackItem::render2d(Adorn* adorn)
 	{
 		int fontSize = GuiRoot::normalizedFontSize(12);
@@ -468,6 +489,7 @@ namespace RBX
 		pendingClick = shared_from(clickedItem->getItem());
 	}
 
+	// Clicks the backpack item for a number key.
 	bool LocalBackpack::onKey(int key)
 	{
 		if (key <= numChildren())
@@ -478,6 +500,7 @@ namespace RBX
 		return false;
 	}
 
+	// Processes a pending click by updating the matching backpack items.
 	void LocalBackpack::onHeartbeat()
 	{
 		if (pendingClick.get())
@@ -498,6 +521,7 @@ namespace RBX
 		}
 	}
 
+	// Stops watching the local character.
 	void LocalBackpack::clearLocalCharacter()
 	{
 		if (localCharacter)
@@ -508,6 +532,7 @@ namespace RBX
 		}
 	}
 
+	// Clears the slots and stops watching the local player.
 	void LocalBackpack::clearLocalPlayer()
 	{
 		removeAllChildren();
@@ -521,6 +546,7 @@ namespace RBX
 		}
 	}
 
+	// Clears the slots and stops watching the backpack.
 	void LocalBackpack::clearLocalBackpack()
 	{
 		removeAllChildren();
@@ -533,6 +559,7 @@ namespace RBX
 		lastRemovedIndex = -1;
 	}
 
+	// Drops every listener on character, player, backpack and player list.
 	void LocalBackpack::clearAll()
 	{
 		clearLocalCharacter();
@@ -546,6 +573,7 @@ namespace RBX
 		}
 	}
 
+	// Watches the new character for tools added or removed.
 	void LocalBackpack::onLocalCharacterAdded(Instance* added)
 	{
 		localCharacter = shared_from(added);
@@ -553,6 +581,7 @@ namespace RBX
 		Notifier<Instance, DescendantRemoving>::connect(localCharacter, this);
 	}
 
+	// Watches the local player for children and character changes.
 	void LocalBackpack::onLocalPlayerAdded(Network::Player* added)
 	{
 		localPlayer = shared_from(added);
@@ -562,6 +591,7 @@ namespace RBX
 		Notifier<Network::Player, Network::CharacterRemoving>::connect(localPlayer, this);
 	}
 
+	// Watches the backpack for items.
 	void LocalBackpack::onLocalBackpackAdded(Backpack* added)
 	{
 		localBackpack = shared_from(added);
@@ -569,6 +599,7 @@ namespace RBX
 		Notifier<Instance, ChildRemoved>::connect(localBackpack, this);
 	}
 
+	// Rebuilds listeners when the object moves between service providers.
 	void LocalBackpack::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
 		if (oldProvider)
@@ -581,6 +612,7 @@ namespace RBX
 		}
 	}
 
+	// Adds a slot for an item, reusing the position of the last removed one.
 	void LocalBackpack::insertBackpackItem(BackpackItem* item)
 	{
 		boost::shared_ptr<LocalBackpackItem> localItem = Creatable<Instance>::create<LocalBackpackItem>();
@@ -597,6 +629,7 @@ namespace RBX
 		lastRemovedIndex = -1;
 	}
 
+	// Hooks up the local player, backpack or item when a child is added.
 	void LocalBackpack::onEvent(const Instance* source, ChildAdded event)
 	{
 		if (Network::Player* player = dynamic_cast<Network::Player*>(event.child.get()))
@@ -614,6 +647,7 @@ namespace RBX
 		}
 	}
 
+	// Unhooks the player or backpack, or removes the item's slot.
 	void LocalBackpack::onEvent(const Instance* source, ChildRemoved event)
 	{
 		if (Network::Player* player = dynamic_cast<Network::Player*>(event.child.get()))

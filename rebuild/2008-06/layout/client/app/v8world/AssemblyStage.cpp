@@ -1,3 +1,5 @@
+// AssemblyStage.cpp
+// Physics pipeline stage that tracks assemblies and the joints and contacts between them.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef _RELEASEASSERT
 #include "AppUnit66C/AssemblyStage.h"
@@ -19,6 +21,7 @@ namespace RBX
 
 	AssemblyStage::~AssemblyStage() {}
 
+	// Steps the joints that need it, then the later stages.
 	void AssemblyStage::stepWorld(int worldStepId, int uiStepId, bool throttling, bool moveBodiesTest)
 	{
 		for (std::set<Joint*>::iterator it = joints.begin(); it != joints.end(); ++it)
@@ -43,6 +46,7 @@ namespace RBX
 		assembly->removeFromStage(this);
 	}
 
+	// Adds a joint or contact, hiding any contact that a joint now replaces.
 	void AssemblyStage::onEdgeAdded(Edge* e)
 	{
 		// INFERRED: both assemblies' externalEdgesDirty (+0x14) is set before the edge enters the stage.
@@ -73,6 +77,7 @@ namespace RBX
 		}
 	}
 
+	// Removes a joint or contact and restores a contact hidden by the joint.
 	void AssemblyStage::onEdgeRemoving(Edge* e)
 	{
 		Assembly* a0 = e->getPrimitive(0)->getAssemblyNoCheck();

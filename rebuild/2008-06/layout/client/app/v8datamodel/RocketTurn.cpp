@@ -1,3 +1,5 @@
+// RocketTurn.cpp
+// Rocket turning torque, with local vector and matrix math helpers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <math.h>
 #include <intrin.h>
@@ -15,6 +17,7 @@ namespace G3D
 
 		Vector3(const Vector3& v) : x(v.x), y(v.y), z(v.z) {}
 
+		// Copies the vector components.
 		Vector3& operator=(const Vector3& v)
 		{
 			x = v.x;
@@ -29,6 +32,7 @@ namespace G3D
 
 		Vector3 operator-(const Vector3& v) const { return Vector3(x - v.x, y - v.y, z - v.z); }
 
+		// Adds another vector in place.
 		Vector3& operator+=(const Vector3& v)
 		{
 			float oldX = x;
@@ -56,6 +60,7 @@ namespace G3D
 		Matrix3(const Matrix3&);
 		Matrix3 transpose() const;
 
+		// Multiplies the matrix by a vector in double precision.
 		Vector3 operator*(const Vector3& v) const
 		{
 			Vector3 kProd;
@@ -120,6 +125,7 @@ namespace RBX
 		void update();
 	public:
 
+		// Adds torque to the body, updating it first if stale.
 		void accumulateTorque(const G3D::Vector3& v)
 		{
 			if (dirty)
@@ -186,6 +192,7 @@ namespace RBX
 		G3D::Vector3 turn(Body*, const G3D::Vector3&);
 	};
 
+	// Applies limited proportional torque to turn the rocket toward a direction.
 	G3D::Vector3 Rocket::turn(Body* body, const G3D::Vector3& targetDir)
 	{
 		G3D::Vector3 targetObjectSpace = body->getCoordinateFrame().vectorToObjectSpace(targetDir);

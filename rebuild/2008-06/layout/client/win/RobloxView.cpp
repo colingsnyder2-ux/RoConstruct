@@ -1,3 +1,5 @@
+// RobloxView.cpp
+// Main MFC game view: data model hookup, toolbar commands, clipboard and toolbox.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CMainFrame.h"
 #include "ViewVerbs.h"
@@ -29,6 +31,7 @@ inline void CRobloxView::bindName(UINT id, const RBX::Name& source)
 	commandNames[id] = name;
 }
 
+// Binds a menu command to a verb, or to none.
 inline void CRobloxView::bindExisting(UINT id, RBX::Verb* verb)
 {
 	if (verb)
@@ -46,6 +49,7 @@ inline RBX::VerbContainer* workspaceVerbs(RBX::Workspace* workspace)
 #define DOC() RobloxDocument()
 #define DM() const_cast<RBX::DataModel*>(owner_170.get())
 
+// Attaches the view to the document's data model and creates its verbs.
 void CRobloxView::OnInitialUpdate()
 {
 	try
@@ -138,6 +142,7 @@ CRobloxView::CRobloxView() : RBX::VerbContainer(0), window(0), toolboxPane(0)
 
 CRobloxView::~CRobloxView() {}
 
+// Tracks frame activation in the render window.
 void CRobloxView::OnActivateFrame(UINT state, CFrameWnd* frame)
 {
 	if (state)
@@ -157,6 +162,7 @@ boost::shared_ptr<const RBX::DataModel> CRobloxView::getDataModel() const
 	return owner_170;
 }
 
+// Sets the active document and render window on view activation.
 void CRobloxView::OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView)
 {
 	CView::OnActivateView(bActivate, pActivateView, pDeactiveView);
@@ -185,6 +191,7 @@ void CRobloxView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo) {}
 
 void CRobloxView::OnDraw(CDC* pDC) {}
 
+// Posts an update when network services appear and listens for chat filter changes on Players.
 // INFERRED: source shape mirrors 00459d60; the 0045a030 disassembly has the same compares, post and addListener (0x4218a0).
 void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceAdded event)
 {
@@ -199,6 +206,7 @@ void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceAdded event)
 	}
 }
 
+// Removes verbs and listeners and releases the data model.
 void CRobloxView::detachDataModel()
 {
 	RBX::DataModel::Lock lock(owner_170);
@@ -231,6 +239,7 @@ void CRobloxView::openToolboxPage()
 	toolboxPane->showPage(9);
 }
 
+// Destroys the toolbox pane and re-lays out.
 LRESULT CRobloxView::closeToolbox(WPARAM, LPARAM)
 {
 	if (toolboxPane)
@@ -242,6 +251,7 @@ LRESULT CRobloxView::closeToolbox(WPARAM, LPARAM)
 	return 0;
 }
 
+// Activates this view and gives the render window focus.
 void CRobloxView::OnSetFocus(CWnd* pOldWnd)
 {
 	CView::OnSetFocus(pOldWnd);
@@ -249,6 +259,7 @@ void CRobloxView::OnSetFocus(CWnd* pOldWnd)
 	window.SetFocus();
 }
 
+// Sizes the render window, toolbox and bottom bar.
 void CRobloxView::layout()
 {
 	RECT rect;
@@ -273,6 +284,7 @@ void CRobloxView::layout()
 		reflector.MoveWindow(0, h, w, 0x14, 1);
 }
 
+// Creates the child render window.
 int CRobloxView::OnCreate(LPCREATESTRUCT lpCreateStruct)
 {
 	RECT rect;
@@ -335,6 +347,7 @@ InsertModelFromRobloxVerb::InsertModelFromRobloxVerb(CRobloxView* view, RBX::Dat
 {
 }
 
+// Enabled ten seconds after creation when not connected as a client.
 bool InsertModelFromRobloxVerb::isEnabled() const
 {
 	double now = G3D::System::getTick();
@@ -363,6 +376,7 @@ void HelpCommand::doIt(RBX::IDataState* dataState)
 	view->PostMessageA(WM_COMMAND, 0x80fd, 0);
 }
 
+// Asks for a model file and inserts it into the workspace.
 void CRobloxView::insertFromFile(int mode)
 {
 	CString filter;
@@ -426,6 +440,7 @@ bool ToggleFullscreenVerb::isChecked() const
 	return static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd)->fullscreenMode;
 }
 
+// Runs the verb bound to a menu command under the data model lock.
 template<>
 BOOL VerbBinder<CRobloxView, CView>::OnCmdMsg(UINT id, int code, void* extra, AFX_CMDHANDLERINFO* info)
 {
@@ -479,6 +494,7 @@ namespace RBX
 	void recordCameraHistory(const char*, const Instance*);
 }
 
+// Serializes the selection to XML on the clipboard.
 void CopyVerb::doIt(IDataState*)
 {
 	XmlElement* root = SerializerV2::newRootElement();
@@ -501,6 +517,7 @@ void CopyVerb::doIt(IDataState*)
 	}
 }
 
+// Inserts instances from clipboard XML, unless connected as a client.
 void PasteVerb::doIt(IDataState* state)
 {
 	if (dataModel->findFirstChildByName("NetworkClient"))
@@ -550,6 +567,7 @@ ToggleIDEModeVerb::ToggleIDEModeVerb(RBX::VerbContainer* c)
 }
 
 #ifdef VIEWVERBS_MAINFRAME_HEADER_COMPILES
+// Enabled after a short delay unless the layout is locked.
 bool ToggleIDEModeVerb::isEnabled() const
 {
 	double now = G3D::System::getTick();
@@ -572,6 +590,7 @@ void ToggleIDEModeVerb::doIt(RBX::IDataState*)
 
 #undef _RELEASEASSERT
 
+// Shows or hides the web toolbox pane.
 void CRobloxView::showToolbox(bool show, bool notify)
 {
 	bool shown = toolboxPane != 0; // INFERRED: bool local keeps the compare in dl (004596b5), no movzx
@@ -599,6 +618,7 @@ void CRobloxView::showToolbox(bool show, bool notify)
 	layout();
 }
 
+// Posts UI updates when network or player services are removed.
 void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving event)
 {
 	if (event.service->getClassName() == "NetworkClient")

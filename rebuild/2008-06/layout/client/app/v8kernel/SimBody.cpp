@@ -1,3 +1,5 @@
+// SimBody.cpp
+// Rigid body simulation state: accumulates forces and impulses and integrates motion.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8kernel/Body2008.h"
 #include "v8kernel/Constants.h"
@@ -5,6 +7,7 @@
 
 namespace RBX
 {
+	// Multiplies a matrix by the transpose of another.
 	void mulMatrixMatrixTranspose(const G3D::Matrix3& _mat0, const G3D::Matrix3& _mat1, G3D::Matrix3& _answer)
 	{
 		const float* matrix0 = &_mat0[0][0];
@@ -22,6 +25,7 @@ namespace RBX
 		}
 	}
 
+	// Computes angular velocity from angular momentum using the rotated inverse inertia.
 	G3D::Vector3 computeRotVel(
 	    const G3D::Matrix3& rot, const G3D::Vector3& momentRecip, const G3D::Vector3& angMomentum)
 	{
@@ -60,6 +64,7 @@ namespace RBX
 		return pv.pvAtLocalOffset(G3D::Vector3(-cofmOffset.x, -cofmOffset.y, -cofmOffset.z));
 	}
 
+	// Adds a force at a world point, with the matching torque.
 	inline void SimBody::accumulateForce(const G3D::Vector3& _force, const G3D::Vector3& worldPos)
 	{
 		updateIfDirty();
@@ -67,6 +72,7 @@ namespace RBX
 		torque += (worldPos - pv.position.translation).cross(_force);
 	}
 
+	// Adds an impulse at a world point, with the matching rotational impulse.
 	void SimBody::accumulateImpulse(const G3D::Vector3& _impulse, const G3D::Vector3& worldPos)
 	{
 		updateIfDirty();
@@ -79,6 +85,7 @@ namespace RBX
 		*this *= 1.0f / magnitude();
 	}
 
+	// Reloads the simulation state from the body when it is dirty.
 	void SimBody::update()
 	{
 		const G3D::Vector3 cofmOffset = body->getCofmOffset();
@@ -92,6 +99,7 @@ namespace RBX
 		dirty = false;
 	}
 
+	// Integrates one time step of momentum, velocity, position and orientation.
 	void SimBody::step()
 	{
 		float dd1 = 0;

@@ -1,3 +1,5 @@
+// ChangeHistoryService.cpp
+// Undo and redo service: records property and parent changes and replays them.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/ChangeHistoryService.h"
 
@@ -25,6 +27,7 @@
 #include "util/Http.h"
 #include "util/Object.inl"
 
+// Returns whether undo is possible and the name of the step.
 RBX::Reflection::Tuple RBX::ChangeHistoryService::getCanUndo()
 {
 	std::string text;
@@ -45,6 +48,7 @@ RBX::Reflection::Tuple RBX::ChangeHistoryService::getCanUndo()
 	}
 }
 
+// Returns whether redo is possible and the name of the step.
 RBX::Reflection::Tuple RBX::ChangeHistoryService::getCanRedo()
 {
 	std::string text;
@@ -106,6 +110,7 @@ RBX::HistoryItem::HistoryItem(ChangeHistoryService* owner, boost::shared_ptr<Ins
 {
 }
 
+// Returns the record's entry for an instance, creating it if needed.
 RBX::HistoryItem* RBX::HistoryRecord::get(boost::shared_ptr<Instance> instance)
 {
 	iterator it = find(instance.get());
@@ -116,6 +121,7 @@ RBX::HistoryItem* RBX::HistoryRecord::get(boost::shared_ptr<Instance> instance)
 
 RBX::HistoryRecord::HistoryRecord(ChangeHistoryService* owner) : service(owner) {}
 
+// Saves a property's current value unless it is read or write only.
 void RBX::HistoryItem::captureProperty(const Reflection::PropertyDescriptor* property)
 {
 	if (property->isReadOnly())
@@ -128,6 +134,7 @@ void RBX::HistoryItem::captureProperty(const Reflection::PropertyDescriptor* pro
 	properties[key] = value;
 }
 
+// Clears saved state and marks the instance as removed.
 void RBX::HistoryItem::reset()
 {
 	parent.reset();
@@ -135,6 +142,7 @@ void RBX::HistoryItem::reset()
 	kind = kind == 1 ? 0 : 3;
 }
 
+// Records a changed property and updates the entry's change kind.
 void RBX::HistoryItem::update(const Reflection::PropertyDescriptor* property)
 {
 	captureProperty(property);
@@ -147,6 +155,7 @@ void RBX::HistoryItem::update(const Reflection::PropertyDescriptor* property)
 		parent = shared_from(object->getParent());
 }
 
+// Snapshots all properties and the parent of a newly added instance.
 void RBX::HistoryItem::captureAll()
 {
 	std::for_each(object->properties_begin(), object->properties_end(), boost::bind(&HistoryItem::capture, this, _1));
@@ -154,6 +163,7 @@ void RBX::HistoryItem::captureAll()
 	kind = 1;
 }
 
+// Saves one property, except the parent.
 void RBX::HistoryItem::capture(const Reflection::Property& property)
 {
 	const Reflection::PropertyDescriptor* descriptor = &property.getDescriptor();
@@ -161,6 +171,7 @@ void RBX::HistoryItem::capture(const Reflection::Property& property)
 		captureProperty(descriptor);
 }
 
+// Redoes this change by reapplying saved values or parent.
 void RBX::HistoryItem::play()
 {
 	switch (kind)
@@ -178,6 +189,7 @@ void RBX::HistoryItem::play()
 	}
 }
 
+// Finds an instance's entry in a record, or null.
 static __forceinline RBX::HistoryItem* lookup(RBX::HistoryRecord* record, RBX::Instance* object)
 {
 	RBX::HistoryRecord::iterator it = record->find(object);
@@ -186,6 +198,7 @@ static __forceinline RBX::HistoryItem* lookup(RBX::HistoryRecord* record, RBX::I
 	return &it->second;
 }
 
+// Undoes this change using values from earlier history records.
 void RBX::HistoryItem::unplay()
 {
 	std::deque<HistoryItem*> pending;
@@ -216,6 +229,7 @@ void RBX::HistoryItem::applyProperty(const HistoryPropertyArg& property)
 	property.first->setVariant(object.get(), property.second);
 }
 
+// Restores one property to its latest earlier recorded value.
 void RBX::HistoryItem::unplayProperty(const HistoryPropertyArg& property)
 {
 	bool isParent = property.first == &Instance::propParent;
@@ -249,6 +263,7 @@ void RBX::HistoryRecord::play()
 		it->second.play();
 }
 
+// Undoes every change in this record.
 void RBX::HistoryRecord::unplay()
 {
 	for (iterator it = begin(); it != end(); ++it)
@@ -277,6 +292,7 @@ void RBX::HistoryItem::mergeProperty(const HistoryPropertyArg& property)
 	properties[property.first] = property.second;
 }
 
+// Returns true if the record holds no effective changes.
 bool RBX::HistoryRecord::empty()
 {
 	iterator last = end();
@@ -288,6 +304,7 @@ bool RBX::HistoryRecord::empty()
 	return true;
 }
 
+// Folds a later record's changes into this one.
 void RBX::HistoryRecord::merge(HistoryRecord* source)
 {
 	iterator last = source->end();
@@ -318,6 +335,7 @@ void RBX::HistoryRecord::merge(HistoryRecord* source)
 	}
 }
 
+// Closes the current record as a named history step.
 void RBX::ChangeHistoryService::commit(const char* name)
 {
 	if (enabled)
@@ -334,6 +352,7 @@ void RBX::ChangeHistoryService::commit(const char* name)
 	}
 }
 
+// Drops redo steps and trims history to a small fixed number of records.
 void RBX::ChangeHistoryService::prepare()
 {
 	if (enabled)
@@ -349,6 +368,7 @@ void RBX::ChangeHistoryService::prepare()
 	}
 }
 
+// Merges the two oldest records into one.
 void RBX::ChangeHistoryService::mergeFirst()
 {
 	std::list<HistoryRecord*>::iterator it = history.begin();
@@ -376,6 +396,7 @@ namespace
 	};
 }
 
+// Redoes the next step, erroring if disabled, busy or at the end.
 void RBX::ChangeHistoryService::play()
 {
 	if (playing)
@@ -390,6 +411,7 @@ void RBX::ChangeHistoryService::play()
 	++forward;
 }
 
+// Undoes the previous step, erroring if disabled, busy or at the start.
 void RBX::ChangeHistoryService::unplay()
 {
 	if (playing)
@@ -404,6 +426,7 @@ void RBX::ChangeHistoryService::unplay()
 	--backward;
 }
 
+// Returns the name of a redo step a given number ahead, if it exists.
 bool RBX::ChangeHistoryService::queryPlay(std::string& result, int count)
 {
 	if (!enabled)
@@ -421,6 +444,7 @@ bool RBX::ChangeHistoryService::queryPlay(std::string& result, int count)
 	return true;
 }
 
+// Returns the name of an undo step a given number back, if it exists.
 bool RBX::ChangeHistoryService::queryUnplay(std::string& result, int count)
 {
 	if (!enabled)
@@ -450,6 +474,7 @@ namespace RBX
 		return descriptor;
 	}
 
+	// Walks up the parents to find the service provider and returns this service.
 	template<>
 	ChangeHistoryService* ServiceProvider::find<ChangeHistoryService>(const Instance* context)
 	{
@@ -462,6 +487,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Commits a named history step if the service exists.
 	void recordCameraHistory(const char* name, const Instance* context)
 	{
 		ChangeHistoryService* history = ServiceProvider::find<ChangeHistoryService>(context);
@@ -483,6 +509,7 @@ RBX::ChangeHistoryService::~ChangeHistoryService()
 	delete current;
 }
 
+// Captures a newly added instance into the current record.
 void RBX::ChangeHistoryService::onHistoryAdded(boost::shared_ptr<Instance> instance)
 {
 	if (playing)
@@ -495,6 +522,7 @@ void RBX::ChangeHistoryService::onHistoryAdded(boost::shared_ptr<Instance> insta
 		current->get(instance)->captureAll();
 }
 
+// Marks a removed instance in the current record.
 void RBX::ChangeHistoryService::onHistoryRemoving(boost::shared_ptr<Instance> instance)
 {
 	if (playing)
@@ -518,6 +546,7 @@ typedef std::list<RBX::HistoryRecord*>::iterator HistoryIterator;
 
 namespace std
 {
+	// Applies a deleter to each history record in a range.
 	template<>
 	__forceinline boost::checked_deleter<RBX::HistoryRecord> for_each(
 	    HistoryIterator first, HistoryIterator last, boost::checked_deleter<RBX::HistoryRecord> deleter)
@@ -530,6 +559,7 @@ namespace std
 	}
 }
 
+// Deletes all history and starts a fresh current record.
 void RBX::ChangeHistoryService::reset()
 {
 	if (current)
@@ -543,6 +573,7 @@ void RBX::ChangeHistoryService::reset()
 	backward = history.begin();
 }
 
+// Enables or disables history recording, requiring admin permission.
 void RBX::ChangeHistoryService::setEnabled(bool value)
 {
 	Security::Context::current().requirePermission(Security::Administrator, "ChangeHistoryService.enabled");
@@ -561,6 +592,7 @@ void RBX::ChangeHistoryService::setEnabled(bool value)
 	}
 }
 
+// Disconnects from the old data model and hooks into the new one.
 void RBX::ChangeHistoryService::onServiceProvider(
     const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 {
@@ -576,6 +608,7 @@ void RBX::ChangeHistoryService::onServiceProvider(
 		context = const_cast<ServiceProvider*>(newProvider);
 }
 
+// Snapshots the existing tree as the base history record.
 void RBX::ChangeHistoryService::start()
 {
 	current = new HistoryRecord(this);
@@ -598,6 +631,7 @@ void RBX::ChangeHistoryService::start()
 
 namespace RBX
 {
+	// Commits and merges everything into a single base record.
 	void ChangeHistoryService::initializeBase()
 	{
 		if (enabled)

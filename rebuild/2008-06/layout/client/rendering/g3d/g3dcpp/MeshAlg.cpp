@@ -1,5 +1,6 @@
+// MeshAlg.cpp
+// G3D vendor library: mesh connectivity, normals and generation.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\G3Dcpp\\MeshAlg.cpp"
 /**
   @file MeshAlg.cpp

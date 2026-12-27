@@ -1,3 +1,5 @@
+// Extents.cpp
+// Axis-aligned bounding box math: faces, corners, overlap, frustum test and transforms.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Math.h"
 #include "tool/DragUtilities.h"
@@ -7,6 +9,7 @@
 
 namespace RBX
 {
+	// Returns the box face nearest to a point.
 	NormalId Extents::closestFace(const G3D::Vector3& point)
 	{
 		NormalId faceId = NORM_X;
@@ -58,6 +61,7 @@ namespace RBX
 		return G3D::Vector3(this->low[0 + 3 * (i / 4)], this->low[1 + 3 * (i / 2 % 2)], this->low[2 + 3 * (i % 2)]);
 	}
 
+	// Returns the four corners of the given face.
 	void Extents::getFaceCorners(
 	    NormalId faceId, G3D::Vector3& v0, G3D::Vector3& v1, G3D::Vector3& v2, G3D::Vector3& v3) const
 	{
@@ -102,6 +106,7 @@ namespace RBX
 		}
 	}
 
+	// True if the other box is farther away than the given distance.
 	bool Extents::separatedByMoreThan(const Extents& other, float distance) const
 	{
 		G3D::Vector3 dv(distance, distance, distance);
@@ -113,6 +118,7 @@ namespace RBX
 		return !thisExpanded.overlapsOrTouches(other);
 	}
 
+	// Returns the center point of a face.
 	G3D::Vector3 Extents::faceCenter(NormalId faceId) const
 	{
 		G3D::Vector3 v = this->center();
@@ -130,6 +136,7 @@ namespace RBX
 		return v;
 	}
 
+	// True if all eight corners are inside the view frustum.
 	bool Extents::containedByFrustum(const G3D::GCamera::Frustum& frustum) const
 	{
 		for (int i = 0; i < frustum.faceArray.size(); i++)
@@ -148,6 +155,7 @@ namespace RBX
 		return true;
 	}
 
+	// Builds a box from two arbitrary corner points.
 	Extents Extents::vv(const G3D::Vector3& v0, const G3D::Vector3& v1)
 	{
 		Extents result;
@@ -158,6 +166,7 @@ namespace RBX
 		return result;
 	}
 
+	// Returns the box that encloses these extents after applying a coordinate frame.
 	Extents Extents::toWorldSpace(const G3D::CoordinateFrame& localCoord)
 	{
 		G3D::Vector3 minC(Math::inf(), Math::inf(), Math::inf());
@@ -175,6 +184,7 @@ namespace RBX
 		return vv(minC, maxC);
 	}
 
+	// Returns the plane of a face, with its outward normal.
 	G3D::Plane Extents::getPlane(NormalId normalId) const
 	{
 		G3D::Vector3 point = faceCenter(normalId);
@@ -183,6 +193,7 @@ namespace RBX
 		return G3D::Plane(normal, point);
 	}
 
+	// Casts a mouse ray at parts, falling back to the ground plane, to find a hit point.
 	bool DragUtilities::hitObjectOrPlane(const ContactManager& contactManager, const G3D::Ray& unitSearchRay,
 	    const G3D::Array<Primitive*>* ignorePrims, G3D::Vector3& hit)
 	{
@@ -208,6 +219,7 @@ namespace RBX
 		high = high.max(other.high);
 	}
 
+	// True if the two boxes intersect or touch.
 	bool Extents::overlapsOrTouches(const Extents& other) const
 	{
 		if ((low.x > other.high.x) || (low.y > other.high.y) || (low.z > other.high.z))

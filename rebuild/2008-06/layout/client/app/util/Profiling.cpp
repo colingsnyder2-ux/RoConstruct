@@ -1,3 +1,5 @@
+// Profiling.cpp
+// Frame and code profilers with time buckets, plus boost thread-local storage and a timer.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define RBX_PROFILING_MARK_NOINLINE // 2008 calls Mark::Mark 005c3f80 / ~Mark 005c42d0 out of line here
 #include "ProfiledRakPeer.h"
@@ -28,6 +30,7 @@ namespace RBX
 
 		Bucket::Bucket() : sampleTimeSpan(0), wallTimeSpan(0), frames(0) {}
 
+		// Adds another bucket's times and frame count into this one.
 		Bucket& Bucket::operator+=(const Bucket& other)
 		{
 			this->sampleTimeSpan += other.sampleTimeSpan;
@@ -50,6 +53,7 @@ namespace RBX
 
 		CountProfiler::CountProfiler(const char* name) : Profiler(name), lastCount(0) {}
 
+		// Records a counter sample, starting a new bucket when the current one is full.
 		void CountProfiler::sample(unsigned int count)
 		{
 			double time = G3D::System::getTick();
@@ -69,6 +73,7 @@ namespace RBX
 			lastSampleTime = time;
 		}
 
+		// Logs a timed code sample into the current or a new time bucket.
 		void CodeProfiler::log(bool frameTick, double wallTimeElapsed)
 		{
 			double time = G3D::System::getTick();
@@ -90,6 +95,7 @@ namespace RBX
 			lastSampleTime = time;
 		}
 
+		// Sums the buckets covering the most recent time window.
 		Bucket Profiler::getData(double window) const
 		{
 			Bucket bucket;
@@ -164,6 +170,7 @@ namespace
 		++tss_data_use;
 	}
 
+	// Drops a use of thread-local data and frees it when the last user is gone.
 	void tss_data_dec_use(boost::mutex::scoped_lock& lk)
 	{
 		if (0 == --tss_data_use)
@@ -190,6 +197,7 @@ namespace
 		}
 	}
 
+	// Runs each thread-local cleanup handler when a thread's slots are destroyed.
 	extern "C" void cleanup_slots(void* p)
 	{
 		tss_slots* slots = static_cast<tss_slots*>(p);
@@ -206,6 +214,7 @@ namespace
 		delete slots;
 	}
 
+	// Creates the thread-local handler list, mutex and Windows TLS slot.
 	void init_tss_data()
 	{
 		std::auto_ptr<tss_data_cleanup_handlers_type> temp(new tss_data_cleanup_handlers_type);
@@ -245,6 +254,7 @@ namespace
 #if defined(BOOST_HAS_WINTHREADS)
 	tss_slots* get_slots(bool alloc);
 
+	// Cleans up the current thread's slots as it exits.
 	void __cdecl tss_thread_exit()
 	{
 		tss_slots* slots = get_slots(false);
@@ -253,6 +263,7 @@ namespace
 	}
 #endif
 
+	// Returns this thread's slot array, optionally creating it.
 	tss_slots* get_slots(bool alloc)
 	{
 		tss_slots* slots = 0;
@@ -296,6 +307,7 @@ namespace boost
 {
 	namespace detail
 	{
+		// Reserves a new thread-local slot with its cleanup handler.
 		void tss::init(boost::function1<void, void*>* pcleanup)
 		{
 			boost::call_once(&init_tss_data, tss_data_once);
@@ -320,6 +332,7 @@ namespace boost
 			tss_data_dec_use(lock);
 		}
 
+		// Returns this thread's value in the slot, or null.
 		void* tss::get() const
 		{
 			tss_slots* slots = get_slots(false);
@@ -333,6 +346,7 @@ namespace boost
 			return (*slots)[m_slot];
 		}
 
+		// Stores this thread's value in the slot, growing the array if needed.
 		void tss::set(void* value)
 		{
 			tss_slots* slots = get_slots(true);
@@ -375,6 +389,7 @@ void nativeProfilerEnable(bool enabled)
 
 namespace RBX
 {
+	// Returns the high-resolution timer in seconds.
 	double getRealTime()
 	{
 		LARGE_INTEGER counter;

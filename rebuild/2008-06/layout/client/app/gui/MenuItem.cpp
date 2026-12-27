@@ -1,3 +1,5 @@
+// MenuItem.cpp
+// Menu item widget used in the in-game drop-down menu.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/WidgetMenuItem.h"
 
@@ -14,6 +16,7 @@ namespace RBX
 		return true;
 	}
 
+	// Draws the highlight, the title (marked x when checked) and the right-aligned accelerator.
 	void MenuItem::render2d(Adorn* adorn)
 	{
 		if (widgetState == HOVER || widgetState == DOWN_OVER)

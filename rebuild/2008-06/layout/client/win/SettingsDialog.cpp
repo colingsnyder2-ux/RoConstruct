@@ -1,3 +1,5 @@
+// SettingsDialog.cpp
+// Studio settings dialog showing global settings in an explorer and property pane.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CSettingsDialog.h"
 #include "v8datamodel/GlobalSettings.h"
@@ -14,6 +16,7 @@ CSettingsDialog::CSettingsDialog(CWnd* parent) : CDialog(122, parent), explorer(
 
 CSettingsDialog::~CSettingsDialog() {}
 
+// Deletes the stored settings and closes the dialog.
 void CSettingsDialog::OnResetSettings()
 {
 	AfxMessageBox(143, MB_ICONINFORMATION);
@@ -21,6 +24,7 @@ void CSettingsDialog::OnResetSettings()
 	EndDialog(IDCANCEL);
 }
 
+// Builds the split view of settings tree and properties.
 BOOL CSettingsDialog::OnInitDialog()
 {
 	if (!CDialog::OnInitDialog())
@@ -44,6 +48,7 @@ BOOL CSettingsDialog::OnInitDialog()
 	return TRUE;
 }
 
+// Warns, shows the settings dialog and saves the settings if accepted.
 void showSettingsDialog(CWnd* parent)
 {
 	if (AfxMessageBox(136, MB_OKCANCEL | MB_ICONEXCLAMATION) == IDOK)

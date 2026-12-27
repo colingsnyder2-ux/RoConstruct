@@ -1,3 +1,5 @@
+// PhysicsSender.cpp
+// Replicates part positions over the network, both sending and receiving.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #define NATIVE_CLUMP_DECL
@@ -20,6 +22,7 @@ namespace
 {
 	float physicsResetValue = 2.0f;
 
+	// Resets a tracked part's last sent frame and priority.
 	void resetPhysicsItem(RBX::Network::PhysicsSender::PartItem& item)
 	{
 		item.lastFrame = item.part->getCoordinateFrame();
@@ -27,6 +30,7 @@ namespace
 		item.lastSendStep = 0;
 	}
 
+	// Reports whether a part belongs to the character model.
 	bool isCharacterPart(const boost::shared_ptr<RBX::PartInstance>& part, RBX::ModelInstance* character)
 	{
 		for (RBX::Instance* node = part->getParent(); node; node = node->getParent())
@@ -40,6 +44,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Packs the highest-priority moved parts into packets and sends them.
 		int PhysicsSender::sendPackets(int maxPackets)
 		{
 			PartItems::nth_index<1>::type& index = items.get<1>();
@@ -123,6 +128,7 @@ namespace RBX
 			return packets;
 		}
 
+		// Starts tracking physics parts and updates each one's send priority.
 		void PhysicsSender::step()
 		{
 			if (!physicsService)
@@ -176,6 +182,7 @@ namespace RBX
 			nextItem = items.get<1>().begin();
 		}
 
+		// Writes one part's position, rotation and motion data to the packet if it can be referenced.
 		// 004ca980 (thiscall, ret 8; INFERRED name in PhysicsSenders2008.h). Evidence:
 		bool PhysicsSender::writePhysicsSnapshot(RakNet::BitStream& bitStream, const PartItem& item)
 		{
@@ -229,6 +236,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Reads a position, either 16-bit compressed or full floats.
 		void IPhysicsSender::readPosition(RakNet::BitStream& bitStream, G3D::Vector3& position)
 		{
 			bool compressed;
@@ -268,6 +276,7 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Raises a part's send priority by how far it moved and how close it is.
 		bool PhysicsSender::PartItem::update(
 		    const G3D::CoordinateFrame& reference, ModelInstance* character, int newSequence)
 		{
@@ -301,6 +310,7 @@ namespace RBX
 			return true;
 		}
 
+		// Reads received part positions and velocities and applies them.
 		void DirectPhysicsReceiver::receivePacket(RakNet::BitStream& bitStream, unsigned int timeStamp)
 		{
 			while (true)
@@ -405,6 +415,7 @@ namespace RBX
 		{
 		}
 
+		// Writes a position, compressed when it is within range.
 		void IPhysicsSender::writePosition(
 		    RakNet::BitStream& bitStream, const G3D::Vector3& position, bool fullPrecision)
 		{
@@ -477,6 +488,7 @@ namespace RBX
 				closePacket();
 		}
 
+		// Terminates and sends the open packet.
 		void RoundRobinPhysicsSender::JobSender::closePacket()
 		{
 			if (bitStream.GetNumberOfBytesUsed() > 0)
@@ -487,6 +499,7 @@ namespace RBX
 			hasOpenPacket = false;
 		}
 
+		// Starts a packet if needed and writes one mechanism into it.
 		bool RoundRobinPhysicsSender::JobSender::report(SimJob* job)
 		{
 			if (!hasOpenPacket)
@@ -502,6 +515,7 @@ namespace RBX
 			return bitStream.GetNumberOfBytesUsed() < maxStreamSize;
 		}
 
+		// Sends the player's character first, then other moving mechanisms in turn.
 		int RoundRobinPhysicsSender::sendPackets(int maxPackets)
 		{
 			JobSender jobSender(*this, replicator->peer);
@@ -529,6 +543,7 @@ namespace RBX
 
 		void DirectPhysicsReceiver::step(unsigned int) {}
 
+		// Returns the simulation job of the remote player's character.
 		SimJob* RoundRobinPhysicsSender::findTargetPlayerCharacterMechanism()
 		{
 			Player* player = replicator->findTargetPlayer();
@@ -541,6 +556,7 @@ namespace RBX
 			return NULL;
 		}
 
+		// Writes one assembly's part ID, frame and velocity.
 		void RoundRobinPhysicsSender::sendPhysicsData(RakNet::BitStream& bitStream, const Assembly* assembly)
 		{
 			if (!assembly)
@@ -588,6 +604,7 @@ namespace RBX
 
 		PhysicsSender::~PhysicsSender() {}
 
+		// Adds a part to the tracked set if it is new.
 		void PhysicsSender::addPhysicsInstance(boost::shared_ptr<Instance> instance)
 		{
 			boost::shared_ptr<PartInstance> part = boost::shared_dynamic_cast<PartInstance>(instance);

@@ -1,3 +1,5 @@
+// LinkerAliases.cpp
+// Linker aliases that redirect missing symbol names to real ones or to a debug trap.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // Target of the aliases below whose code is only named by functions the linker drops: reaching it is an error.
 void roc_dead_trap()

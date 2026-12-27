@@ -1,3 +1,5 @@
+// ToolsArrow.cpp
+// The pointer tool: hovering, box selection, part and group dragging, and resize handle hit tests.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <AppDraw/HitTest.h>
 #include "tool/BasicMouseTools.h"
@@ -37,6 +39,7 @@ namespace RBX
 		onMouseHover(event);
 	}
 
+	// Chooses the cursor by whether the part under the mouse can be dragged.
 	void GameTool::onMouseHover(const UIEvent& event)
 	{
 		if (event.windowSize.x && event.windowSize.y)
@@ -52,6 +55,7 @@ namespace RBX
 		}
 	}
 
+	// Starts a part drag if the clicked part is unlocked and within the character's reach.
 	MouseCommand* GameTool::onMouseDown(const UIEvent& event)
 	{
 		G3D::Vector3 point;
@@ -66,6 +70,7 @@ namespace RBX
 		return !part->getPartLocked() && !part->lockedInPlace() && characterCanReach(hitPoint);
 	}
 
+	// Collects the selectable workspace objects that fall inside the screen selection box.
 	void BoxSelectCommand::getMouseInstances(
 	    std::set<Instance*>& instances, const UIEvent& uiEvent, G3D::Rect2D& selectBox)
 	{
@@ -98,6 +103,7 @@ namespace RBX
 		adorn->outlineRect2d(temp, 0.5f, G3D::Color3::gray());
 	}
 
+	// Updates the box selection while the mouse moves.
 	void BoxSelectCommand::onMouseMove(const UIEvent& uiEvent)
 	{
 		mouseCurrentView = uiEvent.mousePosition;
@@ -112,6 +118,7 @@ namespace RBX
 			selectAnd(instances);
 	}
 
+	// Starts a box selection, clearing the selection unless shift is held.
 	MouseCommand* BoxSelectCommand::onMouseDown(const UIEvent& uiEvent)
 	{
 		previousItemsInBox.clear();
@@ -130,6 +137,7 @@ namespace RBX
 
 	BoxSelectCommand::BoxSelectCommand(Workspace* workspace) : Base(workspace), selection(workspace) {}
 
+	// Updates the selection by adding items newly inside the box and removing those that left it.
 	// INFERRED: selection.operator->() for the ServiceClient conversion: the target pushes `true` to createService before
 	void BoxSelectCommand::selectAnd(const std::set<Instance*>& newItemsInBox)
 	{
@@ -140,6 +148,7 @@ namespace RBX
 		previousItemsInBox = newItemsInBox;
 	}
 
+	// Toggles selection of items that entered or left the box since last update.
 	void BoxSelectCommand::selectReverse(const std::set<Instance*>& newItemsInBox)
 	{
 		std::set_difference(newItemsInBox.begin(), newItemsInBox.end(), previousItemsInBox.begin(),
@@ -155,6 +164,7 @@ namespace RBX
 		return Name::declare<sBoxSelectCommand>();
 	}
 
+	// Starts a single part drag or a group drag depending on how many parts are selected.
 	MouseCommand* DragTool::onMouseDown(PartInstance* hitPart, const G3D::Vector3& hitWorld,
 	    const std::vector<Instance*>& instances, const UIEvent& input, Workspace* workspace,
 	    boost::shared_ptr<Instance> decal)
@@ -176,6 +186,7 @@ namespace RBX
 		    const Extents&, const G3D::CoordinateFrame&, const G3D::Ray&, G3D::Vector3&, NormalId&);
 	};
 
+	// Ray tests the six face handle spheres of a box and reports the face hit.
 	bool HandleHitTest::hitTestHandleLocal(const Extents& box, const G3D::CoordinateFrame& frame, const G3D::Ray& ray,
 	    G3D::Vector3& result, NormalId& face)
 	{
@@ -198,6 +209,7 @@ namespace RBX
 		return false;
 	}
 
+	// Ray tests the move handles of a world space box.
 	bool hitMoveHandles(const Extents& box, const G3D::Ray& ray, G3D::Vector3& point, NormalId& face)
 	{
 		G3D::CoordinateFrame frame(box.center());
@@ -205,6 +217,7 @@ namespace RBX
 		return HandleHitTest::hitTestHandleLocal(local, frame, ray, point, face);
 	}
 
+	// Reads the current state of arrow keys, WASD and space.
 	void UserInputBase::getMovementKeys(MovementKeys& keys) const
 	{
 		keys.up = keyDown(SDLK_UP);
@@ -223,6 +236,7 @@ namespace RBX
 		setCursorId(adorn, TextureId(ContentId::fromAssets("Textures\\ArrowCursor.png")));
 	}
 
+	// Returns the cursor texture, loading it on first use with an arrow fallback.
 	G3D::ReferenceCountedPointer<TextureProxyBase> UserInputBase::getGameCursor(Adorn* adorn)
 	{
 		if (!currentCursor.notNull())
@@ -234,6 +248,7 @@ namespace RBX
 		return currentCursor;
 	}
 
+	// Changes the cursor texture ID and drops the cached texture.
 	void UserInputBase::setCursorId(Adorn*, const TextureId& id)
 	{
 		if (currentCursorId != id)
@@ -245,6 +260,7 @@ namespace RBX
 
 #pragma float_control(precise, off, push)
 
+	// Draws the game cursor at the mouse position.
 	void UserInputBase::renderGameCursor(Adorn* adorn)
 	{
 		G3D::ReferenceCountedPointer<TextureProxyBase> texture = getGameCursor(adorn);
@@ -301,6 +317,7 @@ namespace RBX
 		return face;
 	}
 
+	// Returns the decal on the part face under the mouse, if any.
 	Decal* MouseCommand::getDecal(PartInstance* part, const UIEvent& input)
 	{
 		int normal;

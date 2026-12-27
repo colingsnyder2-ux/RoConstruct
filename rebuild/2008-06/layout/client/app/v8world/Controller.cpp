@@ -1,8 +1,11 @@
+// Controller.cpp
+// Maps controller types to their highlight colours.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/Controller.h"
 
 namespace RBX
 {
+	// Returns the colour that marks a controller type.
 	G3D::Color3 Controller::controllerTypeToColor(ControllerType controllerType)
 	{
 		switch (controllerType)

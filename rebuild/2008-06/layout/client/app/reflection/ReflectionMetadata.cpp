@@ -1,3 +1,5 @@
+// ReflectionMetadata.cpp
+// Loads and looks up the XML metadata describing classes and members for the editor.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/Metadata.h"
 #include "reflection/reflection.inl"
@@ -26,6 +28,7 @@ namespace RBX
 
 			char sClasses[] = "ReflectionMetadataClasses";
 
+			// Adds a metadata entry for a class, or just marks the existing one if already present.
 			void Classes::addClass(const RBX::Reflection::ClassDescriptor& descriptor)
 			{
 				Instance* existing;
@@ -45,6 +48,7 @@ namespace RBX
 				c.get()->setParent(this);
 			}
 
+			// Finds a class's metadata by name, optionally falling back to its base classes.
 			RBX::Reflection::Metadata::Class* Classes::lookup(
 			    const RBX::Reflection::ClassDescriptor& descriptor, bool recursive) const
 			{
@@ -98,6 +102,7 @@ namespace RBX
 				return NULL;
 			}
 
+			// Finds the metadata entry for a property of a class.
 			RBX::Reflection::Metadata::Member* Reflection::lookup(
 			    const RBX::Reflection::PropertyDescriptor& descriptor) const
 			{
@@ -112,6 +117,7 @@ namespace RBX
 				return NULL;
 			}
 
+			// Finds the metadata entry for a function of a class.
 			RBX::Reflection::Metadata::Member* Reflection::lookup(
 			    const RBX::Reflection::FunctionDescriptor& descriptor) const
 			{
@@ -126,6 +132,7 @@ namespace RBX
 				return NULL;
 			}
 
+			// Finds the metadata entry for a signal of a class.
 			RBX::Reflection::Metadata::Member* Reflection::lookup(
 			    const RBX::Reflection::SignalDescriptor& descriptor) const
 			{
@@ -140,6 +147,7 @@ namespace RBX
 				return NULL;
 			}
 
+			// Creates the shared metadata object once and loads the XML file beside the executable.
 			boost::shared_ptr<Reflection> Reflection::singleton()
 			{
 				static boost::shared_ptr<Reflection> cached;
@@ -156,6 +164,7 @@ namespace RBX
 				return cached;
 			}
 
+			// Parses the metadata XML file and hooks up the class list.
 			void Reflection::load(std::string filename)
 			{
 				if (filename.size() == 0)
@@ -182,6 +191,7 @@ namespace RBX
 				}
 			}
 
+			// Finds class metadata through the class list, or returns null if none is loaded.
 			RBX::Reflection::Metadata::Class* Reflection::lookup(const RBX::Reflection::ClassDescriptor& descriptor, bool flag) const
 			{
 			    if (classes)
@@ -218,6 +228,7 @@ namespace RBX
 			typedef char FunctionsSize[sizeof(Functions) == 0x130 ? 1 : -1];
 			typedef char EventsSize[sizeof(Events) == 0x130 ? 1 : -1];
 
+			// Returns the class's icon index, never negative, consulting the parent when unset.
 			int Class::getImageIndex() const
 			{
 				if (unknown_154 == -1)
@@ -229,6 +240,7 @@ namespace RBX
 	} // namespace Reflection
 } // namespace RBX
 
+// Returns this class's sort order in the explorer, inheriting a flag from the parent class.
 int RBX::Reflection::Metadata::Class::explorerOrder() const
 {
 	if (unknown_150)
@@ -263,6 +275,7 @@ namespace RBX
 		}
 	}
 
+	// Shifts a chain of index ranges down after an element is removed.
 	void RaiseRange::removeIndex(size_t removed)
 	{
 		RaiseRange* range = this;

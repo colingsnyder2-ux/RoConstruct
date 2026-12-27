@@ -1,3 +1,5 @@
+// Script.cpp
+// Script instance: source code by text or content id, ownership, and yielding thread resumption.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/NativeContentProvider.h" // the 2008 service class (the 2007 util/ContentProvider.h singleton was 0x88 B)   // first: later headers include the 2007 file
 #include "script/ScriptContext.h"
@@ -57,6 +59,7 @@ LocalScript::~LocalScript() // 00586eb0
 {
 }
 
+// Replaces the inline source code and notifies.
 void Script::setEmbeddedCode(const std::string& value)
 {
 	if (getEmbeddedCode() != value)
@@ -66,6 +69,7 @@ void Script::setEmbeddedCode(const std::string& value)
 	}
 }
 
+// Sets the source content id, fetches it and notifies.
 void Script::setScriptId(const ContentId& value)
 {
 	if (getScriptId() != value)
@@ -76,6 +80,7 @@ void Script::setScriptId(const ContentId& value)
 	}
 }
 
+// Finds the nearest ancestor that will run the script and moves ownership to it.
 void Script::onAncestorChanged(const AncestorChanged& event)
 {
 	Instance::onAncestorChanged(event);
@@ -107,6 +112,7 @@ void Script::onAncestorChanged(const AncestorChanged& event)
 	}
 }
 
+// Removes the script from the old script context and prefetches source for the new one.
 void Script::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 {
 	if (ScriptContext* sc = ServiceProvider::find<ScriptContext>(oldProvider))
@@ -126,6 +132,7 @@ CString applicationBaseUrl()
 	return applicationBaseUrlText;
 }
 
+// COM stub that returns an empty array and reports not implemented.
 STDMETHODIMP CLuaFunction::Slot8(DWORD, void** result)
 {
 	AFX_MAINTAIN_STATE2 state(AfxGetAppModuleState());
@@ -151,6 +158,7 @@ namespace RBX
 
 	void IScriptOwner::releaseScript(Script*) {}
 
+	// Returns the source, either embedded or fetched by content id.
 	boost::shared_ptr<const std::string> Script::requestCode()
 	{
 		if (scriptId.isNull())
@@ -180,6 +188,7 @@ namespace RBX
 			waitingThreads.push_back(WaitingThread(L, delay));
 		}
 
+		// Advances waiting script threads by the heartbeat and resumes those whose wait has ended.
 		void YieldingThreads::resume(Heartbeat heartbeat)
 		{
 			if (waitingThreads.empty())

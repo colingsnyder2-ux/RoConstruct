@@ -1,3 +1,5 @@
+// ViewRbxGfx.cpp
+// The 3D view of a data model: scene, materials, skybox, lighting and part and decal chunks.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #undef OGRE_NONCLIENT_BUILD
 #include "OgreRbx/OgreException2008.h"
@@ -43,6 +45,7 @@ static const char* const imageExtensions[] = {"JPG", "BMP", "TGA", "PCX", "ICO",
 static const char materialTemplate[] =
     "material %s\n{\n\ttechnique\n\t{\n\t\tpass\n\t\t{\n\t\t\tlighting off\n\t\t\tdepth_write off\n\t\t\ttexture_unit\n\t\t\t{\n\t\t\t\tcubic_texture %s %s %s %s %s %s separateUV\n\t\t\t\ttex_address_mode clamp\n\t\t\t}\n\t\t}\n\t}\n}\n";
 
+// Sets the skybox textures from Lighting's Sky or the default sky.
 void RBX::ViewNew::ViewRbxGfx::updateSkybox(Ogre::VisualEngine* engine)
 {
 	std::string filenames[6];
@@ -152,6 +155,7 @@ namespace RBX
 
 	namespace ViewNew
 	{
+		// Creates render chunks for new parts, textures and decals.
 		void ViewG3D::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> descendent)
 		{
 			PartInstance* part = dynamic_cast<PartInstance*>(descendent.get());
@@ -188,6 +192,7 @@ namespace RBX
 {
 	namespace ViewNew
 	{
+		// Sets up the scene, textures, materials and lighting listeners.
 		ViewRbxGfx::ViewRbxGfx(boost::shared_ptr<DataModel> dm) : ViewBase(dm), skyValid(false)
 		{
 			renderLibScene.reset(new RenderNew::RenderScene);
@@ -214,6 +219,7 @@ namespace RBX
 {
 	namespace ViewNew
 	{
+		// Loads the shared part textures.
 		MaterialFactory::MaterialFactory(G3D::TextureManager* textureManager)
 		{
 			surfacesTexture = createPartTexture(textureManager, LDraw2Lua::resolveMapPath("textures\\surfaces.png"), true);
@@ -223,6 +229,7 @@ namespace RBX
 	}
 }
 
+// Applies skybox and lighting settings if they are stale.
 void RBX::ViewNew::ViewRbxGfx::updateLighting(Ogre::VisualEngine* engine)
 {
 	if (lightingValid)
@@ -275,6 +282,7 @@ void RBX::ViewNew::ViewRbxGfx::updateLighting(Ogre::VisualEngine* engine)
 // 004db4f0 (destructor)
 
 namespace RBX { namespace ViewNew {
+		// Releases the scene and materials and flushes cached meshes.
 		ViewRbxGfx::~ViewRbxGfx()
 		{
 		    sceneManager->clear();
@@ -337,6 +345,7 @@ namespace RBX
 			renderLibScene->setThrottle(shadingQuality, meshDetail, shadows, cameraDistance);
 		}
 
+		// Applies the current lighting to the scene without the skybox.
 		// 004d9c90
 		void ViewRbxGfx::suppressSkybox()
 		{
@@ -359,6 +368,7 @@ namespace RBX
 
 		void ViewRbxGfx::updateLighting() {}
 
+		// Marks lighting, and optionally the sky, for refresh.
 		void ViewRbxGfx::invalidateLighting(bool updateSkybox)
 		{
 			lightingValid = false;
@@ -368,6 +378,7 @@ namespace RBX
 	}
 }
 
+// Refreshes lighting and renders the scene from the current camera.
 void RBX::ViewNew::ViewRbxGfx::render(G3D::RenderDevice* rd)
 {
 	// INFERRED: Ogre context passes through the common render-device ABI.

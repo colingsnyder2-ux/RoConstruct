@@ -1,3 +1,5 @@
+// VisualEngine.cpp
+// Defines the submesh name registry and a few shared globals and COM IDs.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "OgreRbx/VisualEngine2008.h"
 #include <boost/thread/recursive_mutex.hpp>

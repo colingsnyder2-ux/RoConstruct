@@ -1,3 +1,5 @@
+// Signal.cpp
+// Per-object signal instances, looked up or created by signal descriptor.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/object.h"
 #include "G3D/Vector3.h"
@@ -15,6 +17,7 @@ namespace RBX
 			classDescriptor.SignalContainer::declare(this);
 		}
 
+		// Returns the source's instance of this signal, or null if none was created.
 		SignalInstance* SignalDescriptor::findSignalInstance(const SignalSource* source) const
 		{
 			if (!source)
@@ -28,6 +31,7 @@ namespace RBX
 			return iter->second.get();
 		}
 
+		// Returns the source's instance of this signal, creating the map and entry as needed.
 		boost::shared_ptr<SignalInstance> SignalDescriptor::getSignalInstance(SignalSource& source) const
 		{
 			if (!source.signals)

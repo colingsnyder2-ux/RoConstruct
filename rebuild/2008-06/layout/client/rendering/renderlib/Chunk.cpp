@@ -1,3 +1,5 @@
+// Chunk.cpp
+// Base renderable chunk: tracks its Ogre sub-entity and a global chunk count.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/SceneManager2008.h"
 #include "OgreRbx/RbxEntity2008.h"
@@ -7,6 +9,7 @@ namespace RBX
 {
 	namespace RenderBase
 	{
+		// Removes the chunk's sub-entity from its entity.
 		inline void Chunk::releaseEntity()
 		{
 			if (subEntity)
@@ -15,6 +18,7 @@ namespace RBX
 			entity = NULL;
 		}
 
+		// Initialises an empty chunk and counts it.
 		Chunk::Chunk(float polygonOffset) : sortValue(0.0f), polygonOffset(polygonOffset), radius(G3D::inf())
 		{
 			RenderStats::chunkCount++;
@@ -22,6 +26,7 @@ namespace RBX
 			entity = NULL;
 		}
 
+		// Removes the sub-entity and uncounts the chunk.
 		Chunk::~Chunk()
 		{
 			RenderStats::chunkCount--;

@@ -1,5 +1,7 @@
-#include <afxwin.h>
+// CRobloxApp.cpp
+// The MFC application: startup, settings, document templates, commands and dialogs.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include <afxwin.h>
 
 // C linkage names the exe's BrowserViewExternalApp code uses (_IID_IApp, _CLSID_App)
 extern "C" const IID IID_IApp = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x64, 0xb0, 0x82, 0x6a, 0x00, 0x2e}};
@@ -21,6 +23,7 @@ extern "C" const CLSID CLSID_BrowserViewExternal = {
 #include "CApp2008.h"
 #include <shlguid.h>
 
+// Reports which scripting safety options the control supports.
 template<class T, DWORD Supported>
 HRESULT __stdcall IObjectSafetyRobloxImpl<T, Supported>::GetInterfaceSafetyOptions(
     REFIID iid, DWORD* supported, DWORD* enabled)
@@ -52,6 +55,7 @@ HRESULT __stdcall IObjectSafetyRobloxImpl<T, Supported>::GetInterfaceSafetyOptio
 	return result;
 }
 
+// Enables safety options only for a trusted site.
 template<class T, DWORD Supported>
 HRESULT __stdcall IObjectSafetyRobloxImpl<T, Supported>::SetInterfaceSafetyOptions(
     REFIID iid, DWORD mask, DWORD enabled)
@@ -74,6 +78,7 @@ HRESULT validateWorkspaceSiteZone(const wchar_t*, DWORD);
 HRESULT reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 extern const CLSID workspaceSiteErrorContext;
 
+// Checks that the hosting page's URL is from a trusted site.
 template<class T, DWORD Supported>
 HRESULT IObjectSafetyRobloxImpl<T, Supported>::checkSite()
 {
@@ -100,6 +105,7 @@ HRESULT IObjectSafetyRobloxImpl<T, Supported>::checkSite()
 	return S_OK;
 }
 
+// Gets the hosting page's URL and security zone from the browser.
 template<class T, DWORD Supported>
 HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DWORD& zone)
 {
@@ -207,6 +213,7 @@ void CRobloxApp::OnAppAbout()
 	dlg.DoModal();
 }
 
+// Opens the wiki in the default browser.
 void CRobloxApp::OnHelp()
 {
 	CString parameters;
@@ -224,6 +231,7 @@ void CRobloxApp::OnObjectBrowser()
 	static_cast<CIDEDocManager*>(m_pDocManager)->templates[3]->OpenDocumentFile(NULL, TRUE);
 }
 
+// Flashes the window, shows a message and quits.
 void CRobloxApp::OnQuitMessage(WPARAM, LPARAM)
 {
 	if (AfxGetMainWnd())
@@ -240,6 +248,7 @@ void CRobloxApp::OnNewPlayDocument()
 	    ->OnToolsExecuteScript();
 }
 
+// Enables the report errors command according to the error reporting setting.
 void CRobloxApp::OnUpdateReportErrors(CCmdUI* ui)
 {
 	switch (RBX::DebugSettings::singleton().errorReporting)
@@ -254,6 +263,7 @@ void CRobloxApp::OnUpdateReportErrors(CCmdUI* ui)
 	}
 }
 
+// Prompts for or uploads crash reports, depending on the setting.
 void CRobloxApp::OnReportErrors()
 {
 	if (CApp::hasErrorFiles())
@@ -299,6 +309,7 @@ void nativeRegisterNames3();                    // 0041bc40
 void nativeInitializeCallbacks();               // 0044cbb0
 void __stdcall nativeSetRegistrationMode(bool); // 0044d150
 
+// Application startup: registration, settings, command line and main window.
 BOOL CRobloxApp::InitInstance()
 {
 	try
@@ -405,6 +416,7 @@ BOOL CRobloxApp::InitInstance()
 	}
 }
 
+// Revokes COM class objects on exit.
 int CRobloxApp::ExitInstance()
 {
 	RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "ROBLOX ExitInstance");
@@ -422,6 +434,7 @@ void CRobloxApp::initializeEmptyDocument()
 	static_cast<CIDEDocManager*>(m_pDocManager)->templates[0]->OpenDocumentFile(NULL, TRUE);
 }
 
+// Opens a new script editor document for a script.
 void CRobloxApp::openScript(boost::shared_ptr<RBX::Script> script) // 0044ae00
 {
 	CIDEDocManager* manager = static_cast<CIDEDocManager*>(m_pDocManager);
@@ -429,6 +442,7 @@ void CRobloxApp::openScript(boost::shared_ptr<RBX::Script> script) // 0044ae00
 	document->setScript(script);
 }
 
+// Loads a file's text into the open place documents.
 BOOL CRobloxApp::openFile(std::string file)
 {
 	CIDEDocManager* manager = static_cast<CIDEDocManager*>(m_pDocManager);
@@ -447,6 +461,7 @@ namespace RBX
 	const char* get_thread_name();
 }
 
+// Creates the main window, or shows the existing one.
 BOOL CRobloxApp::initializeFramework(bool fullscreen)
 {
 	if (m_pMainWnd)
@@ -474,6 +489,7 @@ BOOL CRobloxApp::initializeFramework(bool fullscreen)
 
 void nativeLogGlobalSettings();       // 0044c620
 
+// Loads registry and XML application settings.
 void CRobloxApp::initializeSettings()
 {
 	SetRegistryKey("ROBLOX Corporation");
@@ -551,6 +567,7 @@ void reportViewException(const std::exception& e)
 	pendingPlayError.reset(new std::runtime_error(e.what()));
 }
 
+// Rethrows and clears any error stored while opening a play document.
 void throwPendingPlayError()
 {
 	if (pendingPlayError)
@@ -561,6 +578,7 @@ void throwPendingPlayError()
 	}
 }
 
+// Returns the play document, creating it on first use.
 CDocument* CRbxPlayDocTemplate::getPlayDocument()
 {
 	if (playDocument == NULL)
@@ -632,6 +650,7 @@ inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescr
 
 namespace
 {
+	// Appends a property as name and value if it belongs to the category.
 	void writeCategory(const char* category, std::stringstream* stream, const RBX::Reflection::ConstProperty& property)
 	{
 		if (property.getDescriptor().category == category)
@@ -653,6 +672,7 @@ struct HttpInlineTwin
 	explicit HttpInlineTwin(const std::string& u) : url(u) {}
 };
 
+// Downloads machine configuration, sending debug and render settings.
 void nativeInitializeCallbacks()
 {
 	std::string urlText(applicationBaseUrl() + "/Game/MachineConfiguration.ashx");
@@ -680,6 +700,7 @@ struct RbxPlayDocTemplateLayout : CRbxPlayDocTemplate
 	static void check();
 };
 
+// Compile time checks on document template class layout.
 void RbxPlayDocTemplateLayout::check()
 {
 	typedef char DocSize[sizeof(CRbxDocTemplate) == 0x90 ? 1 : -1];
@@ -706,6 +727,7 @@ struct EventHandlerLayout : EventHandler
 	static void check();
 };
 
+// Compile time checks on EventHandler class layout.
 void EventHandlerLayout::check()
 {
 	typedef char Size[sizeof(EventHandler) == 0x30 ? 1 : -1];
@@ -718,6 +740,7 @@ struct RobloxCrashReporterLayout : RobloxCrashReporter
 	static void check();
 };
 
+// Compile time checks on the crash reporter class layout.
 void RobloxCrashReporterLayout::check()
 {
 	typedef char Size[sizeof(RobloxCrashReporter) == 0x7d0 ? 1 : -1];
@@ -740,6 +763,7 @@ long(__stdcall* nativeRegistrationCallback)();
 
 CString nativeCrashReportText;
 
+// Registers the browser document template.
 CBrowserDocManager::CBrowserDocManager()
 {
 	browserTemplate = new CSingleDocTemplate(
@@ -758,6 +782,7 @@ namespace RBX
 	void registerValueClasses(); // 00637ae0
 }
 
+// Touches every class descriptor so the classes are registered at startup.
 NativeClassRegistration::NativeClassRegistration()
 {
 	using namespace RBX;
@@ -850,6 +875,7 @@ CRobloxDHtmlDialog::CRobloxDHtmlDialog(UINT dialog, const char* location, CWnd* 
 	SetHostFlags(m_dwHostFlags | 0x01844013);
 }
 
+// Navigates the dialog to its URL if one was given.
 int CRobloxDHtmlDialog::OnInitDialog(void)
 {
 	CDHtmlDialog::OnInitDialog();
@@ -867,6 +893,7 @@ BOOL CRobloxDHtmlDialog::IsExternalDispatchSafe()
 	return TRUE;
 }
 
+// Cancels blocked navigations and forwards the rest.
 void CRobloxDHtmlDialog::BeforeNavigate2(
     LPDISPATCH browser, VARIANT* location, VARIANT*, VARIANT*, VARIANT*, VARIANT*, BOOL* cancel)
 {
@@ -879,6 +906,7 @@ void CRobloxDHtmlDialog::BeforeNavigate2(
 		OnBeforeNavigate(browser, (address.*text)());
 }
 
+// Closes the dialog with OK or Cancel based on the page's result.
 void CRobloxDHtmlDialog::WindowClosing(BOOL, BOOL* cancel)
 {
 	*cancel = -1;
@@ -893,6 +921,7 @@ void CRobloxDHtmlDialog::WindowClosing(BOOL, BOOL* cancel)
 
 void reportDocumentException(const std::exception& error); // 00428850 (DocumentException.cpp)
 
+// Registers the place, browser and script document templates.
 CIDEDocManager::CIDEDocManager(bool noStartPage)
 {
 	playTemplate = new CRbxPlayDocTemplate(0x81, RUNTIME_CLASS(CRobloxDoc), RUNTIME_CLASS(CRbxChildFrame),
@@ -909,6 +938,7 @@ CIDEDocManager::CIDEDocManager(bool noStartPage)
 	AddDocTemplate(objectBrowserTemplate);
 }
 
+// Shows the file dialog using the place template by default.
 BOOL CIDEDocManager::DoPromptFileName(
     CString& fileName, UINT nIDSTitle, DWORD lFlags, BOOL bOpenFileDialog, CDocTemplate* pTemplate)
 {
@@ -917,6 +947,7 @@ BOOL CIDEDocManager::DoPromptFileName(
 	return CDocManager::DoPromptFileName(fileName, nIDSTitle, lFlags, bOpenFileDialog, pTemplate);
 }
 
+// Creates a new place and reports any error from opening it.
 void CIDEDocManager::OnFileNew()
 {
 	pendingPlayError.reset();
@@ -939,6 +970,7 @@ namespace RBX
 	const char* get_thread_name();
 }
 
+// Forgets the play document when it is removed.
 void CRbxPlayDocTemplate::RemoveDocument(CDocument* pDoc)
 {
 	CMultiDocTemplate::RemoveDocument(pDoc);
@@ -946,6 +978,7 @@ void CRbxPlayDocTemplate::RemoveDocument(CDocument* pDoc)
 		playDocument = 0;
 }
 
+// Creates and opens a document and frame, recording why it failed.
 CDocument* CRbxPlayDocTemplate::openDocumentFile(LPCTSTR lpszPathName, BOOL bMakeVisible)
 {
 	lastError = "";
@@ -1005,6 +1038,7 @@ void nativeCommandLineBaseUrl(CString value)
 	applicationBaseUrlText = value;
 }
 
+// Handles each command line argument and its pending values.
 void CRobloxCommandLineInfo::ParseParam(const char* parameter, BOOL flag, BOOL last)
 {
 	if (flag28)
@@ -1054,6 +1088,7 @@ void CRobloxCommandLineInfo::ParseParam(const char* parameter, BOOL flag, BOOL l
 	CCommandLineInfo::ParseParam(parameter, flag, last);
 }
 
+// Joins the arguments into one command line string and initialises flags.
 CRobloxCommandLineInfo::CRobloxCommandLineInfo()
     : flag28(false),
       flag29(false),
@@ -1093,6 +1128,7 @@ static COLORREF toColorRef(RBX::BrickColor color)
 	return RGB(color.color3uint8().r, color.color3uint8().g, color.color3uint8().b);
 }
 
+// Adds a brick colour swatch to the selector.
 void CRobloxControlColorSelector::addColor(RBX::BrickColor color)
 {
 	CColorInfo info(toColorRef(color), nextColorId++);
@@ -1100,6 +1136,7 @@ void CRobloxControlColorSelector::addColor(RBX::BrickColor color)
 	colors.push_back(info);
 }
 
+// Fills the palette once and resets the selection.
 CRobloxControlColorSelector::CRobloxControlColorSelector() : m_bColorPicked(false)
 {
 	if (colors.empty())
@@ -1132,6 +1169,7 @@ CRect CRobloxControlColorSelector::GetRect(int nIndex) const
 	return CRect(CPoint(2 + m_rcControl.left + x * 32, 2 + m_rcControl.top + y * 32), CSize(32, 32));
 }
 
+// Returns the swatch index under a point.
 int CRobloxControlColorSelector::HitTest(CPoint point) const
 {
 	int nCount = (int)colors.size();
@@ -1145,6 +1183,7 @@ int CRobloxControlColorSelector::HitTest(CPoint point) const
 	return -1;
 }
 
+// Draws the colour swatches with selection highlights.
 void CRobloxControlColorSelector::Draw(CDC* pDC)
 {
 	int nCount = (int)colors.size();
@@ -1164,6 +1203,7 @@ void CRobloxControlColorSelector::Draw(CDC* pDC)
 	}
 }
 
+// Highlights the swatch under the mouse.
 void CRobloxControlColorSelector::OnMouseMove(CPoint point)
 {
 	int nHit = HitTest(point);
@@ -1174,6 +1214,7 @@ void CRobloxControlColorSelector::OnMouseMove(CPoint point)
 	}
 }
 
+// Clears the highlight when the control is deselected.
 BOOL CRobloxControlColorSelector::OnSetSelected(int bSelected)
 {
 	if (!bSelected)
@@ -1181,6 +1222,7 @@ BOOL CRobloxControlColorSelector::OnSetSelected(int bSelected)
 	return CXTPControl::OnSetSelected(bSelected);
 }
 
+// Records the picked colour and runs the command.
 void CRobloxControlColorSelector::OnExecute()
 {
 	if (m_nPressed != -1)
@@ -1191,6 +1233,7 @@ void CRobloxControlColorSelector::OnExecute()
 	CXTPControl::OnExecute();
 }
 
+// Presses the clicked swatch and executes it.
 void CRobloxControlColorSelector::OnClick(BOOL bKeyboard, CPoint pt)
 {
 	if (!GetEnabled())
@@ -1230,6 +1273,7 @@ ErrorUploader::ErrorUploader()
 {
 }
 
+// Uploads the next queued error file.
 RBX::worker_thread::work_result ErrorUploader::data::uploadNext(boost::shared_ptr<data> state)
 {
 	{

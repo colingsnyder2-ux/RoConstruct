@@ -1,3 +1,5 @@
+// HealthHud.cpp
+// On-screen health bar: green and red rects with a "Health" label for the local humanoid.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/HealthHud.h"
 #include "v8datamodel/Visit.h"
@@ -11,6 +13,7 @@ namespace RBX
 		setGuiSize(G3D::Vector2(10.0f, 100.0f));
 	}
 
+	// Sizes the health bar from the viewport and draws it for the local humanoid.
 	// 00656690
 	void HealthHud::render2d(Adorn* adorn)
 	{

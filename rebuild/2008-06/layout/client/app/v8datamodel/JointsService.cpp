@@ -1,3 +1,5 @@
+// JointsService.cpp
+// JointsService: tracks drawable joints placed beneath it.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/JointsService.h"
 #include "v8datamodel/Workspace.h"
@@ -45,6 +47,7 @@ namespace RBX
 		ji->setParent(this);
 	}
 
+	// Moves the auto-join and auto-destroy listeners to the new provider's world.
 	// 005e5b50
 	void JointsService::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
 	{
@@ -61,6 +64,7 @@ namespace RBX
 		Notifier<World, AutoDestroy>::connect(world, this);
 	}
 
+	// Starts drawing a newly added descendant if it is renderable.
 	void JointsService::onDescendentAdded(Instance* instance)
 	{
 		Instance::onDescendentAdded(instance);
@@ -70,6 +74,7 @@ namespace RBX
 			onAdded(renderable);
 	}
 
+	// Stops drawing a descendant before it is removed.
 	void JointsService::onDescendentRemoving(const boost::shared_ptr<Instance>& instance)
 	{
 		IRenderable* renderable = dynamic_cast<IRenderable*>(instance.get());

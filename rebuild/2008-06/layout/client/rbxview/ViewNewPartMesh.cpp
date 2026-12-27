@@ -1,3 +1,5 @@
+// ViewNewPartMesh.cpp
+// Builds the box faces of a part mesh.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // INFERRED: table names from the updateMesh call-site order (torso, left/right arm, left/right leg); data identical to exe.
 namespace RBX
@@ -77,6 +79,7 @@ namespace RBX
 		{
 		}
 
+		// Builds all six faces.
 		void LevelBuilder::build(Purpose purpose)
 		{
 			buildTop(purpose);
@@ -87,6 +90,7 @@ namespace RBX
 			buildBack(purpose);
 		}
 
+		// Appends a triangle, expressed as a degenerate quad if needed.
 		void LevelBuilder::appendQuadFromVertexIndices(unsigned int a, unsigned int b, unsigned int c)
 		{
 			switch (level->primitive)
@@ -102,6 +106,7 @@ namespace RBX
 			}
 		}
 
+		// Appends a quad as two triangles or one quad.
 		void LevelBuilder::appendQuadFromVertexIndices(unsigned int a, unsigned int b, unsigned int c, unsigned int d)
 		{
 			switch (level->primitive)
@@ -130,6 +135,7 @@ namespace RBX
 			    level->indexArray[a], level->indexArray[b], level->indexArray[c], level->indexArray[d]);
 		}
 
+		// Builds only the face for the given side.
 		void LevelBuilder::buildFace(NormalId normalId, Purpose purpose)
 		{
 			switch (normalId)

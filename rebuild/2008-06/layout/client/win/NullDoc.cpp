@@ -1,3 +1,5 @@
+// NullDoc.cpp
+// Empty document and frame for browser windows, with save commands disabled.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CBrowserFrameWnd.h"
 #include "CBrowserDoc.h"

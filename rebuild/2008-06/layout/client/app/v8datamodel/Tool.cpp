@@ -1,3 +1,5 @@
+// Tool.cpp
+// Tool behaviour: pickup, equip states, grip orientation, activation and tool mouse command.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/JointInstance.h"
@@ -40,6 +42,7 @@ namespace RBX
 		return EQUIPPED;
 	}
 
+	// False if the character holds a tool that cannot currently be unequipped.
 	bool Tool::characterCanUnequipTool(ModelInstance* character)
 	{
 		if (character && Humanoid::modelIsCharacter(character))
@@ -81,6 +84,7 @@ namespace RBX
 		}
 	}
 
+	// Puts the tool back in the local player's backpack when another tool is clicked.
 	// 005fe1d0
 	void Tool::onLocalOtherClicked()
 	{
@@ -109,6 +113,7 @@ namespace RBX
 		}
 	}
 
+	// Gives a tool lying in the world to the player whose character touches its handle.
 	void Tool::onEvent_HandleTouched(boost::shared_ptr<Instance> other)
 	{
 		if (backendToolState == IN_WORKSPACE)
@@ -130,6 +135,7 @@ namespace RBX
 		}
 	}
 
+	// Welds the handle to the character's right arm when the tool is equipped.
 	// 005b1830.
 	void Tool::upTo_Equipped()
 	{
@@ -149,6 +155,7 @@ namespace RBX
 		buildWeld(arm, handle, humanoid->getRightArmGrip(), grip, "RightGrip");
 	}
 
+	// Changes the local tool state, firing the equip and activation events for the transition.
 	// 005ff750
 	void Tool::setBackendToolStateNoReplicate(int value)
 	{
@@ -181,6 +188,7 @@ namespace RBX
 		backendToolState = state;
 	}
 
+	// Updates the tool state when it moves between the workspace, backpacks and characters.
 	// 005ffa10: onAncestorChanged.
 	void Tool::onAncestorChanged(const AncestorChanged& event)
 	{
@@ -215,6 +223,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the grip offset and applies it to the existing weld.
 	// 005ffb70: setGrip.
 	void Tool::setGrip(const G3D::CoordinateFrame& value)
 	{
@@ -257,6 +266,7 @@ namespace RBX
 	Reflection::SignalDesc<Tool, void(void)> event_Activated("Activated");
 	Reflection::SignalDesc<Tool, void(void)> event_Deactivated("Deactivated");
 
+	// Loads a property from XML but ignores the saved tool state properties.
 	// 005fd3e0: readProperty.
 	void Tool::readProperty(const XmlElement* propertyElement, IReferenceBinder& binder)
 	{
@@ -323,6 +333,7 @@ namespace RBX
 
 	Tool::~Tool() {}
 
+	// Sets and replicates the tool's backend state.
 	void Tool::setBackendToolState(int value)
 	{
 		if (value != backendToolState)
@@ -364,6 +375,7 @@ namespace RBX
 		}
 	}
 
+	// Listens for touches on the handle, or disconnects if there is no handle.
 	// 005fec80.
 	void Tool::connectTouchEvent()
 	{
@@ -378,6 +390,7 @@ namespace RBX
 		}
 	}
 
+	// Removes the grip weld on unequip and drops the handle in front of the character.
 	// 005ff050
 	void Tool::downFrom_Equipped()
 	{
@@ -411,6 +424,7 @@ namespace RBX
 		connectTouchEvent();
 	}
 
+	// For the local character, installs the tool's mouse command on the workspace.
 	// 005ff1a0.
 	void Tool::onEquipping()
 	{
@@ -508,6 +522,7 @@ namespace RBX
 
 // 005fed60
 
+	// Watches the character's children for changes while the tool is in the character.
 	void Tool::upTo_InCharacter()
 	{
 		characterChildAdded =
@@ -518,6 +533,7 @@ namespace RBX
 
 // 005feed0
 
+	// Watches the torso's children for changes once the character has a torso.
 	void Tool::upTo_HasTorso()
 	{
 		Humanoid* humanoid = Humanoid::modelIsCharacter(getParent());
@@ -529,6 +545,7 @@ namespace RBX
 		    Instance::event_childRemoved.connect(torso, boost::bind(&Tool::onEvent_RemovedBackend, this, _1), 10);
 	}
 
+	// Rebuilds the grip rotation from a new up vector.
 	void Tool::setGripUp(const G3D::Vector3& v)
 	{
 		G3D::CoordinateFrame c = grip;
@@ -554,6 +571,7 @@ namespace RBX
 		setGrip(c);
 	}
 
+	// Rebuilds the grip rotation from a new right vector.
 	void Tool::setGripRight(const G3D::Vector3& v)
 	{
 		G3D::CoordinateFrame c = grip;
@@ -579,6 +597,7 @@ namespace RBX
 		setGrip(c);
 	}
 
+	// Moves all of a character's tools back into the workspace.
 	void Tool::dropAll(ModelInstance* character)
 	{
 		Workspace* workspace = Workspace::findWorkspace(character);
@@ -732,6 +751,7 @@ namespace RBX
 		ScriptMouseCommand::onMouseIdle(uiEvent);
 	}
 
+	// Activates the tool toward the clicked point.
 	MouseCommand* ToolMouseCommand::onMouseDown(const UIEvent& uiEvent)
 	{
 		updateTargetPoint(uiEvent);
@@ -739,6 +759,7 @@ namespace RBX
 		return ScriptMouseCommand::onMouseDown(uiEvent);
 	}
 
+	// Deactivates the tool on mouse release.
 	MouseCommand* ToolMouseCommand::onMouseUp(const UIEvent& uiEvent)
 	{
 		updateTargetPoint(uiEvent);
@@ -746,6 +767,7 @@ namespace RBX
 		return ScriptMouseCommand::onMouseUp(uiEvent);
 	}
 
+	// Sets the humanoid's aim point from the mouse, or along the ray if nothing is hit.
 	void ToolMouseCommand::updateTargetPoint(const UIEvent& uiEvent)
 	{
 		G3D::Vector3 hitWorld;

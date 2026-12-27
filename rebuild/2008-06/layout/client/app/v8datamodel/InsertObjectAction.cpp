@@ -1,3 +1,5 @@
+// InsertObjectAction.cpp
+// Studio command that inserts a new object chosen from a dialog.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "InsertObject.h"
 #include "CInsertObjectDialog.h"
@@ -17,6 +19,7 @@ namespace RBX
 	void recordCameraHistory(const char*, const Instance*);
 }
 
+// Returns the single selected object, else Workspace if nothing is selected, else null.
 Instance* InsertObject::target() const
 {
 	Selection* selected = ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
@@ -28,6 +31,7 @@ Instance* InsertObject::target() const
 	return NULL;
 }
 
+// Shows the insert dialog, remembers the class chosen and creates it under the target.
 void InsertObject::doIt(IDataState*)
 {
 	if (!target())

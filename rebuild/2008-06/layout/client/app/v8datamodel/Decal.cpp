@@ -1,3 +1,5 @@
+// Decal.cpp
+// Decal and Texture instances and the renderer chunk that draws them on a part face.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/NativeContentProvider.h"
 #include "ViewNew/PartChunk.h"
@@ -42,6 +44,7 @@ namespace RBX
 		setName("Texture");
 	} // 00598870
 
+	// Sets the texture and notifies if it changed.
 	void Decal::setTexture(TextureId value)
 	{
 		if (texture != value)
@@ -51,6 +54,7 @@ namespace RBX
 		}
 	}
 
+	// Sets specularity if changed and not negative.
 	void Decal::setSpecular(
 	    float value) // 00598690 (`specular != value` first: fld value; fcom [this+0x164]); 0 <= value
 	{
@@ -61,6 +65,7 @@ namespace RBX
 		}
 	}
 
+	// Sets shininess if changed and positive.
 	void Decal::setShiny(float value) // 005986d0: 0 < value (test ah, 5)
 	{
 		if (shiny != value && value > 0.0f)
@@ -70,6 +75,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the horizontal tile size if changed and positive.
 	void Texture::setStudsPerTileU(float value) // 00598710
 	{
 		if (studsPerTile.x != value && value > 0.0f)
@@ -79,6 +85,7 @@ namespace RBX
 		}
 	}
 
+	// Sets the vertical tile size if changed and positive.
 	void Texture::setStudsPerTileV(float value) // 00598750
 	{
 		if (studsPerTile.y != value && value > 0.0f)
@@ -102,6 +109,7 @@ namespace RBX
 
 	namespace Reflection
 	{
+		// Converts a stored string value into a sound ID.
 		template<>
 		Soundscape::SoundId& Value::convert<Soundscape::SoundId>()
 		{
@@ -133,6 +141,7 @@ namespace RBX
 {
 	namespace ViewNew
 	{
+		// Loads the decal texture and builds its render material when needed.
 		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Decal::getMaterial()
 		{
 			RequestResult status;
@@ -167,6 +176,7 @@ namespace RBX
 			return material;
 		}
 
+		// Rebuilds the mesh or material depending on which decal property changed.
 		void Decal::onDecalPropertyChanged(const Reflection::PropertyDescriptor* descriptor)
 		{
 			if (*descriptor == FaceInstance::prop_Face)
@@ -176,6 +186,7 @@ namespace RBX
 				invalidateMaterial();
 		}
 
+		// Builds the render chunk and watches the decal for parent and property changes.
 		Decal::Decal(RBX::Decal* decal, PartInstance* partInstance, ViewBase* view)
 		    : PartChunk(-0.2f, shared_from(partInstance), view),
 		      decal(shared_from(decal))
@@ -191,6 +202,7 @@ namespace RBX
 
 	namespace Reflection
 	{
+		// Returns the value as a texture ID, parsing it from a string if needed.
 		template<>
 		TextureId& Value::genericConvert<TextureId>()
 		{
@@ -211,6 +223,7 @@ namespace RBX
 			    "Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<ContentId>().tag.name.c_str()));
 		}
 
+		// Converts a stored string value into a texture ID.
 		template<>
 		TextureId& Value::convert<TextureId>()
 		{
@@ -236,6 +249,7 @@ namespace RBX
 	    &FaceInstance::getFace, &FaceInstance::setFace,
 	    Reflection::PropertyDescriptor::STANDARD); // 0097b57c (init 007f7600)
 
+	// Highlights the decorated face of the parent part in orange when selected.
 	// 005ef400
 	void FaceInstance::render3dSelect(Adorn* adorn, SelectState selectState)
 	{
@@ -245,6 +259,7 @@ namespace RBX
 		}
 	}
 
+	// Sets which face of the part is targeted.
 	void FaceInstance::setFace(NormalId value)
 	{
 		if (face != value)

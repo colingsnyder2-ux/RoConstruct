@@ -1,3 +1,5 @@
+// CWorkspace.cpp
+// COM workspace wrapping a data model: create, load, insert, serialise, upload and exit.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CUploadPlaceDialog.h"
 #include "CRobloxDoc.h"
@@ -36,6 +38,7 @@ std::auto_ptr<XmlElement> CWorkspace::writeXmlModel()
 
 // 0046b0e0: detach typed notifier listeners before releasing owners.
 
+// Returns the data model's workspace, or null.
 RBX::Workspace* CWorkspace::getWorkspace()
 {
 	if (dataModel)
@@ -43,6 +46,7 @@ RBX::Workspace* CWorkspace::getWorkspace()
 	return 0;
 }
 
+// Disconnects listeners and closes the data model.
 void CWorkspace::cleanup()
 {
 	if (dataModel)
@@ -84,6 +88,7 @@ void CWorkspace::onEvent(const RBX::Selection*, RBX::SelectionChanged)
 	runService->invalidateRunViews();
 }
 
+// Creates a data model and subscribes to draw and selection changes.
 HRESULT CWorkspace::FinalConstruct()
 {
 	dataModel = RBX::DataModel::createDataModel(true);
@@ -99,6 +104,7 @@ CLuaFunction::CLuaFunction() : identity() {}
 
 // 0042b330
 
+// Calls a stored function pointer with its two saved arguments plus one.
 void __cdecl f(void* a, void* b)
 {
 	typedef void(__cdecl * Fn)(void*, void*, void*);
@@ -115,6 +121,7 @@ struct LaneDummy
 	void g();
 };
 
+// Runs a dummy scoped object when the flag is set; callers pass false.
 __forceinline void lane_swallow(bool b)
 {
 	if (b)
@@ -124,6 +131,7 @@ __forceinline void lane_swallow(bool b)
 	}
 }
 
+// Writes an XML tree to a stream with content embedded.
 HRESULT CWorkspace::write(XmlElement* element, std::ostream& stream)
 {
 	lane_swallow(false);
@@ -133,6 +141,7 @@ HRESULT CWorkspace::write(XmlElement* element, std::ostream& stream)
 	return S_OK;
 }
 
+// Inserts a model from a stream into the tree or the 3D view, unless connected as a client.
 void CWorkspace::insert(std::istream& stream, bool tree)
 {
 	if (dataModel->findFirstChildByClassName("NetworkClient"))
@@ -176,6 +185,7 @@ CUploadPlaceDialog::CUploadPlaceDialog(IDispatch* dispatch, CWnd* parent)
 {
 }
 
+// Closes the whole window in game layout, otherwise closes this document.
 void ExitCommand::doIt(RBX::IDataState*)
 {
 	CMainFrame* frame = static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd);
@@ -192,6 +202,7 @@ void ExitCommand::doIt(RBX::IDataState*)
 	}
 }
 
+// Loads a place from a stream and joins its parts.
 void CWorkspace::load(std::istream& stream)
 {
 	RBX::DataModel::Lock lock(dataModel);
@@ -209,6 +220,7 @@ HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnk
 
 extern HRESULT validateWorkspaceSiteUrl(const wchar_t*);
 
+// Uploads content to a trusted URL, reporting errors through COM.
 HRESULT __stdcall CContent::Upload(BSTR url)
 {
 	AFX_MANAGE_STATE(AfxGetAppModuleState());
@@ -407,6 +419,7 @@ HRESULT CWorkspace::execScript(const char* script, VARIANT a, VARIANT b, VARIANT
 
 void __cdecl collectSelection(XmlElement* root, boost::shared_ptr<RBX::Instance> instance);
 
+// Serialises the selected objects to a new XML tree.
 std::auto_ptr<XmlElement> CWorkspace::writeXmlSelection()
 {
 	std::auto_ptr<XmlElement> result(SerializerV2::newRootElement());

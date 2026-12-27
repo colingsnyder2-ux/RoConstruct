@@ -1,3 +1,5 @@
+// SpecData.cpp
+// Detects machine specs: shader level, CPU speed and name, screen size, RAM and core count.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/Profiler.h"
 #include <GLG3D/GLCaps.h>
@@ -9,6 +11,7 @@ namespace RBX
 {
 	namespace Render
 	{
+		// Estimates the supported shader model from OpenGL extensions.
 		static float getShaderModel()
 		{
 			if ((G3D::GLCaps::supports_GL_ARB_fragment_shader() && G3D::GLCaps::supports_GL_ARB_vertex_shader()) ||
@@ -30,6 +33,7 @@ namespace RBX
 
 		typedef void (*DELAY_FUNC)(unsigned uiMS);
 
+		// Counts CPU cycles spent in a delay function using the timestamp counter.
 		static G3D::int64 GetCyclesDifference(DELAY_FUNC DelayFunction, unsigned uiParameter)
 		{
 			unsigned t0Hi, t0Lo;
@@ -64,6 +68,7 @@ namespace RBX
 			return ((G3D::int64)t1Hi * 0x100000000 + t1Lo) - (((G3D::int64)t0Hi << 32) + t0Lo);
 		}
 
+		// Busy-waits the given milliseconds on the performance counter.
 		static void Delay(unsigned time)
 		{
 			LARGE_INTEGER Frequency, StartCounter, EndCounter;
@@ -85,6 +90,7 @@ namespace RBX
 			} while (EndCounter.QuadPart - StartCounter.QuadPart < x);
 		}
 
+		// Same wait loop without the delay body, used to measure its overhead.
 		static void DelayOverhead(unsigned time)
 		{
 			LARGE_INTEGER Frequency, StartCounter, EndCounter;
@@ -106,6 +112,7 @@ namespace RBX
 			} while (EndCounter.QuadPart - StartCounter.QuadPart == x);
 		}
 
+		// Returns CPU speed in MHz from the registry, or measures it.
 		static int getCPUSpeed()
 		{
 			G3D::int32 speed;
@@ -142,6 +149,7 @@ namespace RBX
 			return total;
 		}
 
+		// Returns the processor name from the registry.
 		static std::string getCPUMake()
 		{
 			std::string cpu_name;
@@ -153,6 +161,7 @@ namespace RBX
 				return "?";
 		}
 
+		// Returns the screen resolution as "width x height" text.
 		static std::string getMaxRes()
 		{
 			int width = GetSystemMetrics(SM_CXSCREEN);
@@ -164,6 +173,7 @@ namespace RBX
 			return w + "x" + h;
 		}
 
+		// Returns total physical memory in bytes.
 		static int inline_getTotalRAM()
 		{
 			MEMORYSTATUS memoryStatus;
@@ -172,6 +182,7 @@ namespace RBX
 			return memoryStatus.dwTotalPhys;
 		}
 
+		// Counts processors by their registry keys.
 		static int getCPUCount()
 		{
 			int count = 0;

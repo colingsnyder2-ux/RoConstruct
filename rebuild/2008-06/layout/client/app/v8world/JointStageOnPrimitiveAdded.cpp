@@ -1,3 +1,5 @@
+// JointStageOnPrimitiveAdded.cpp
+// Joint stage handling of newly added primitives.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <vector>
 #include <set>
@@ -116,6 +118,7 @@ namespace RBX
 		return p->currentStage;
 	}
 
+	// Returns true if both ends of an edge are ready further down the pipeline.
 	bool JointStage::edgeHasPrimitivesDownstream(Edge* e)
 	{
 		Primitive* prim0 = e->getPrimitive(0);
@@ -124,6 +127,7 @@ namespace RBX
 		       prim1->downstreamOfStage(this);
 	}
 
+	// Adds a primitive and passes on any joints whose other end is ready.
 	void JointStage::onPrimitiveAdded(Primitive* p)
 	{
 		p->putInPipeline(this);

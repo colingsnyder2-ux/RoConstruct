@@ -1,3 +1,5 @@
+// TextureProxy.cpp
+// Lazily loaded textures: tinting, colour atlases, scaled disk cache and cleanup.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #undef OGRE_NONCLIENT_BUILD
@@ -15,6 +17,7 @@
 #include "v8datamodel/BrickColor.h"
 #include <leaves2008/StandardOut2008.h>
 
+// Halves a one-pixel-wide or tall image for mipmapping.
 static void halve1Dimage_ubyte(GLint components, GLuint width, GLuint height, const GLubyte* dataIn, GLubyte* dataOut,
     GLint element_size, GLint ysize, GLint group_size)
 {
@@ -79,6 +82,8 @@ static void halve1Dimage_ubyte(GLint components, GLuint width, GLuint height, co
 /* Stand-in for GLU halveImage_ubyte (exe 007ada80, separate TU built with /arch:SSE2; its
    custom register convention is eax=width, edx=height). The 1D branch is omitted here so this
    x87 TU derives the same convention at the call site; 007ada80 itself is matched separately. */
+
+// Halves an image by averaging 2x2 pixel blocks.
 static void halveImage_ubyte(GLint components, GLuint width, GLuint height, const GLubyte* datain, GLubyte* dataout,
     GLint element_size, GLint ysize, GLint group_size)
 {
@@ -133,6 +138,7 @@ namespace RBX
 
 // [replaced by TextureProxyRender] 		inline G3D::TextureRef TextureProxy::resolve(G3D::RenderDevice* rd)
 
+		// Applies a shading value to a base colour, lightening or darkening it.
 		void TextureProxy::shadePixel(const G3D::Color3uint8& base, G3D::Color3uint8& lighting)
 		{
 			for (int i = 0; i < 3; i++)
@@ -154,6 +160,7 @@ namespace RBX
 			}
 		}
 
+		// Builds the atlas with the strip tinted in each palette colour on first use.
 		G3D::ReferenceCountedPointer<G3D::Texture> MegaTextureProxy::resolve(G3D::RenderDevice* rd)
 		{
 			if (!loaded)
@@ -232,6 +239,7 @@ namespace RBX
 	}
 }
 
+// Loads an image, trying each known file extension until one works.
 // INFERRED: loadTexture spelling; original caller TextureProxy::resolve binds007adfb0.
 bool RBX::RenderNew::loadTexture(const Ogre::String& filename, Ogre::Image& image)
 {
@@ -325,6 +333,7 @@ namespace RBX
 {
 namespace RenderNew
 {
+	// Every few calls, unloads unused textures outside the content folder and logs usage.
 	void collectUnusedTextures()
 	{
 		static int count = 0;
@@ -344,6 +353,7 @@ namespace RenderNew
 
 // INFERRED: names of the three unit-local helpers below are descriptive (no symbols); bodies from 007b80f0 /
 
+// Checks a cached file is newer than its source, deleting it if stale.
 static bool isCacheValid(const std::string& cached, const std::string& source)
 {
 	struct _stat cachedStat;
@@ -360,6 +370,7 @@ static bool isCacheValid(const std::string& cached, const std::string& source)
 	return upToDate;
 }
 
+// Writes a half-resolution copy of an image by averaging pixel blocks.
 // INFERRED: external linkage (resolve calls it cdecl with both arguments on the stack, unlike the static 007b80f0).
 void saveHalfSize(const G3D::GImage& source, const std::string& filename)
 {
@@ -387,6 +398,7 @@ void saveHalfSize(const G3D::GImage& source, const std::string& filename)
 	half.save(filename, G3D::GImage::PNG);
 }
 
+// Writes a copy of an image halved until it fits the size limit.
 static void saveScaled(const std::string& source, std::string target, int maxSize)
 {
 	G3D::GImage::Format format = G3D::GImage::resolveFormat(source);
@@ -418,6 +430,7 @@ namespace RBX
 			this->filename = "";
 		}
 
+		// Creates a tinted variant of a base texture.
 		TextureProxyBaseRef TextureProxy::shade(const G3D::Color3& color, const TextureProxyBaseRef& base)
 		{
 			TextureProxy* baseTex = dynamic_cast<TextureProxy*>(base.getPointer());
@@ -434,6 +447,7 @@ namespace RBX
 			return texture;
 		}
 
+		// Loads the texture on first use, generating the tinted version if needed.
 		G3D::ReferenceCountedPointer<G3D::Texture> TextureProxy::resolve(G3D::RenderDevice* rd)
 		{
 			if (!loaded)
@@ -555,6 +569,7 @@ namespace RBX
 			return new TextureProxy(this);
 		}
 
+		// Returns the texture's size in texels, or zero if not loaded.
 		G3D::Vector2 TextureProxy::getSize()
 		{
 			G3D::ReferenceCountedPointer<G3D::Texture> t = getIfResolved();
@@ -578,6 +593,7 @@ namespace RBX
 		{
 		}
 
+		// Builds the palette-tinted atlas texture on first use.
 		G3D::ReferenceCountedPointer<G3D::Texture> MegaTextureProxy::resolve(G3D::RenderDevice* rd)
 		{
 			if (!loaded)
@@ -625,6 +641,7 @@ namespace RBX
 
 	namespace RenderNew
 	{
+		// Returns the Ogre texture's size, or zero if absent.
 		G3D::Vector2 TextureProxy::getSize()
 		{
 			G3D::Vector2 out;
@@ -654,6 +671,7 @@ namespace RBX
 			this->filename = "";
 		}
 
+		// Creates a tinted variant of a base texture.
 		TextureProxyBaseRef TextureProxy::shade(const G3D::Color3& color, const TextureProxyBaseRef& base)
 		{
 			TextureProxy* baseTex = dynamic_cast<TextureProxy*>(base.getPointer());
@@ -679,6 +697,7 @@ namespace RBX
 		int __fastcall nextPowerOfTwo(int);
 		void collectUnusedTextures();
 
+		// Loads or generates the texture through Ogre on first use.
 		G3D::TextureRef TextureProxy::resolve(G3D::RenderDevice* rd)
 		{
 			// INFERRED: Ogre caller passes VisualEngine through backend-neutral renderer pointer.

@@ -1,3 +1,5 @@
+// CRobloxReportView.cpp
+// Report grid showing the live stats item tree, with optional benchmark logging.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "CRobloxReportView.h"
@@ -24,6 +26,7 @@ CRobloxReportView::~CRobloxReportView()
 	setDataModel(boost::shared_ptr<RBX::DataModel>());
 }
 
+// Switches the stats view to a new data model, moving listeners and rebuilding records.
 // Original 00458700.
 void CRobloxReportView::setDataModel(boost::shared_ptr<RBX::DataModel> dataModel)
 {
@@ -89,6 +92,7 @@ void CRobloxReportView::OnTimer(UINT_PTR id)
 	CXTPReportView::OnTimer(id);
 }
 
+// Attaches the view to the document's data model on first update.
 // Original 004589c0.
 void CRobloxReportView::OnInitialUpdate()
 {
@@ -100,6 +104,7 @@ void CRobloxReportView::OnInitialUpdate()
 		setDataModel(boost::shared_ptr<RBX::DataModel>());
 }
 
+// Adds a grid row when a stats item is added.
 void CRobloxReportView::onMarshaledEvent(const RBX::Instance* source, RBX::ChildAdded event)
 {
 	CXTPReportControl& control = GetReportCtrl();
@@ -121,6 +126,7 @@ static double benchmarkStart = -1.0;    // 00932028
 static float benchmarkInterval = 60.0f; // 00931800
 static FILE* benchmarkFile = NULL;      // 0096dd84
 
+// Refreshes the grid and records benchmark output at intervals.
 void CRobloxReportView::updateStats()
 {
 	RBX::DataModel::Lock lock(dataModel);
@@ -147,6 +153,7 @@ void CRobloxReportView::updateStats()
 	}
 }
 
+// Recursively logs each stats record's name and value with indentation.
 // 00456820 (INFERRED name logRecords).
 void CRobloxReportView::logRecords(CXTPReportRecords* records, CString indent)
 {
@@ -176,6 +183,7 @@ void CRobloxReportView::logRecords(CXTPReportRecords* records, CString indent)
 	}
 }
 
+// Removes the row for a deleted stats item.
 void CRobloxReportView::onMarshaledEvent(const RBX::Instance*, RBX::ChildRemoved event)
 {
 	CXTPReportRecords* records = GetReportCtrl().GetRecords();
@@ -191,6 +199,7 @@ void CRobloxReportView::onMarshaledEvent(const RBX::Instance*, RBX::ChildRemoved
 
 #define _CRT_SECURE_NO_DEPRECATE
 
+// Builds a timestamp string, optionally including the date.
 CString f(bool includeDate)
 {
 	SYSTEMTIME time;
@@ -210,6 +219,7 @@ CString f(bool includeDate)
 // 00554810, folded
 MutexRef::MutexRef(boost::shared_ptr<RBX::DataModel> dataModel) : dataModel(dataModel) {}
 
+// Creates a row for a stats item and listens for its children.
 CRobloxReportView::CStatsItemRecord::CStatsItemRecord(
     boost::shared_ptr<RBX::Stats::Item> item, boost::shared_ptr<RBX::DataModel> dataModel)
     : MutexRef(dataModel),
@@ -238,6 +248,7 @@ CRobloxReportView::CStatsItemRecord::CValueItem::CValueItem(
 {
 }
 
+// Adds a child row for a new child item.
 void CRobloxReportView::CStatsItemRecord::onMarshaledEvent(const RBX::Instance*, RBX::ChildAdded event)
 {
 	boost::shared_ptr<RBX::Stats::Item> child = boost::shared_dynamic_cast<RBX::Stats::Item>(event.child);
@@ -245,6 +256,7 @@ void CRobloxReportView::CStatsItemRecord::onMarshaledEvent(const RBX::Instance*,
 		GetChilds()->Add(new CStatsItemRecord(child, dataModel));
 }
 
+// Removes the child row for a removed item.
 void CRobloxReportView::CStatsItemRecord::onMarshaledEvent(const RBX::Instance*, RBX::ChildRemoved event)
 {
 	for (int i = GetChilds()->GetCount() - 1; i >= 0; --i)
@@ -257,6 +269,7 @@ void CRobloxReportView::CStatsItemRecord::onMarshaledEvent(const RBX::Instance*,
 	}
 }
 
+// Stops listening to the item.
 CRobloxReportView::CStatsItemRecord::~CStatsItemRecord()
 {
 	RBX::DataModel::Lock lock(dataModel);
@@ -302,6 +315,7 @@ void setActiveDocument(bool active, CRobloxDoc* document);
 
 IMPLEMENT_DYNCREATE(CRobloxReportDocView, CRobloxReportView)
 
+// Marks this document active or inactive.
 void CRobloxReportDocView::OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView)
 {
 	CXTPReportView::OnActivateView(bActivate, pActivateView, pDeactiveView);
@@ -318,6 +332,7 @@ END_MESSAGE_MAP()
 
 CRobloxReportPaneView::CRobloxReportPaneView() {}
 
+// Binds the view to the document's data model.
 void CRobloxReportPaneView::OnInitialUpdate()
 {
 	CXTPReportView::OnInitialUpdate();

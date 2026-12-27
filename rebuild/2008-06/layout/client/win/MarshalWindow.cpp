@@ -1,3 +1,5 @@
+// MarshalWindow.cpp
+// Hidden window that runs events posted from other threads on the UI thread.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/MarshalWindow.h"
 #include "util/EventDataBase.h"
@@ -23,6 +25,7 @@ namespace RBX
 		delete this;
 	}
 
+	// Executes and frees a posted event.
 	LRESULT CMarshalWindow::OnMarshalEvent(UINT, WPARAM, LPARAM value, BOOL&)
 	{
 		EventDataBase* event = reinterpret_cast<EventDataBase*>(value);
@@ -31,6 +34,7 @@ namespace RBX
 		return 0;
 	}
 
+	// Frees any events still queued when the window is destroyed.
 	LRESULT CMarshalWindow::OnDestroy(UINT, WPARAM, LPARAM, BOOL& handled)
 	{
 		ATL::CCritSecLock lock(criticalSection);
@@ -54,6 +58,7 @@ namespace RBX
 	extern std::map<DWORD, CMarshalWindow*> marshalWindows;
 	extern ATL::CCriticalSection marshalRegistryLock;
 
+	// Returns this thread's shared marshalling window, creating it on first use.
 	// 00432ce0
 	CMarshalWindow* __cdecl acquireMarshalWindow()
 	{
@@ -74,6 +79,7 @@ namespace RBX
 		return result;
 	}
 
+	// Drops a reference and destroys the marshalling window when none remain.
 	// 00432bd0
 	void __cdecl releaseMarshalWindow(CMarshalWindow* window)
 	{

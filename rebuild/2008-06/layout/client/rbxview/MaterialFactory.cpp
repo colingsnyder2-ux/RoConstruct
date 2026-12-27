@@ -1,3 +1,5 @@
+// MaterialFactory.cpp
+// Creates and caches render materials by color, transparency and reflectance.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <boost/thread/once.hpp>
 #include <boost/thread/recursive_mutex.hpp>
@@ -14,6 +16,7 @@ namespace RBX
 	{
 		MaterialFactory::~MaterialFactory() {}
 
+		// Orders attributes by color, transparency, then reflectance for use as a map key.
 		bool MaterialFactory::Attributes::operator<(const Attributes& other) const
 		{
 			if (color < other.color)
@@ -57,6 +60,7 @@ namespace RBX
 			return surfacesTexture->shade(tint, base);
 		}
 
+		// Returns the cached mega-texture material for these attributes, ignoring color.
 		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> MaterialFactory::getMegaMaterial(Attributes attributes)
 		{
 			boost::call_once(initDatabases, databasesFlag);
@@ -89,6 +93,7 @@ namespace RBX
 			return result;
 		}
 
+		// Returns the cached material for these attributes, creating it if needed.
 		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> MaterialFactory::getMaterial(Attributes attributes)
 		{
 			boost::call_once(initDatabases, databasesFlag);

@@ -1,3 +1,5 @@
+// SaveToRobloxDialog.cpp
+// The Save to Roblox web dialog.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "CSaveToRobloxDialog.h"
@@ -19,6 +21,7 @@ CSaveToRobloxDialog::CSaveToRobloxDialog(IDispatch* dispatch, const char* locati
 
 CSaveToRobloxDialog::~CSaveToRobloxDialog() {}
 
+// Treats closing the page as OK or Cancel according to the page's result field.
 void CSaveToRobloxDialog::WindowClosing(BOOL, VARIANT_BOOL* cancel)
 {
 	*cancel = -1;

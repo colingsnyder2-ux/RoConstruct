@@ -1,3 +1,5 @@
+// MouseCommand.cpp
+// Base class for mouse tools: ray picking of parts and surfaces.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/Workspace.h"
@@ -7,6 +9,7 @@
 
 namespace RBX
 {
+	// Returns the surface and part under the mouse.
 	RBX::Surface* MouseCommand::getSurface(const RBX::UIEvent& uiEvent, RBX::PartInstance*& part, int& surfaceId)
 	{
 		part = getPart(uiEvent, 0);
@@ -34,6 +37,7 @@ namespace RBX
 		return TextureId::fromAssets("Textures\\" + getCursorName() + ".png");
 	}
 
+	// Casts a long ray and returns the first part hit, skipping ignored primitives.
 	PartInstance* MouseCommand::getMousePart(const G3D::Ray& unitRay, const ContactManager& contactManager,
 	    const std::vector<const Primitive*>& ignore, const HitTestFilter* filter, G3D::Vector3& hitPoint,
 	    float maxSearchGrid)
@@ -47,6 +51,7 @@ namespace RBX
 		return primitive ? PartInstance::fromPrimitive(primitive) : NULL;
 	}
 
+	// Same pick with a single ignored primitive.
 	PartInstance* MouseCommand::getMousePart(const G3D::Ray& unitRay, const ContactManager& contactManager,
 	    const Primitive* ignore, const HitTestFilter* filter, G3D::Vector3& hitPoint, float maxSearchGrid)
 	{
@@ -83,6 +88,7 @@ namespace RBX
 		return getUnitMouseRay(uiEvent, workspace);
 	}
 
+	// Picks the part under the mouse, ignoring camera and character parts.
 	PartInstance* MouseCommand::getPart(const UIEvent& uiEvent, const HitTestFilter* filter, G3D::Vector3& hitWorld)
 	{
 		G3D::Ray unitRay = getUnitMouseRay(uiEvent);
@@ -119,6 +125,7 @@ namespace RBX
 		return getPart(uiEvent, &filter, hitWorld);
 	}
 
+	// Climbs to the highest selectable ancestor below Workspace.
 	Instance* MouseCommand::getTopSelectable3d(PartInstance* part)
 	{
 		Instance* current = part;
@@ -152,6 +159,7 @@ namespace RBX
 		return getPart(event, &filter, hitWorld);
 	}
 
+	// Returns the distance from the local character's head to a point.
 	float MouseCommand::distanceFromCharacter(const G3D::Vector3& point) const
 	{
 		PartInstance* head = Humanoid::getLocalHeadFromContext(workspace);

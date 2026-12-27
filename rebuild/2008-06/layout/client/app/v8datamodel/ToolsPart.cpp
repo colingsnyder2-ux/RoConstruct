@@ -1,3 +1,5 @@
+// ToolsPart.cpp
+// Studio part tools: paint fill, colour dropper and set primary part.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/ToolsPart.h"
 #include "v8datamodel/Workspace.h"
@@ -26,6 +28,7 @@ namespace RBX
 		return "DropperCursor";
 	}
 
+	// Paints the clicked part, plays a sound and records an undo step.
 	MouseCommand* FillTool::onMouseDown(const UIEvent& input)
 	{
 		if (PartInstance* part = getPart(input, NULL))
@@ -38,6 +41,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Changes the shared fill colour and notifies listeners.
 	void FillToolColor::set(const BrickColor& value)
 	{
 		if (color != value)
@@ -47,6 +51,7 @@ namespace RBX
 		}
 	}
 
+	// Picks the clicked part's colour as the fill colour.
 	MouseCommand* DropperTool::onMouseDown(const UIEvent& input)
 	{
 		if (PartInstance* part = getPart(input, NULL))
@@ -57,6 +62,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Makes the clicked part its model's primary part.
 	MouseCommand* ModelSetPrimaryPartTool::onMouseDown(const UIEvent& input)
 	{
 		if (PartInstance* part = getPart(input, NULL))

@@ -1,3 +1,5 @@
+// CRenderSettings.cpp
+// Render settings object: graphics options, their limits and display mode selection.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRenderSettings.h"
 #include <GLG3D/DXCaps.h>
@@ -73,6 +75,7 @@ CRenderSettings::CRenderSettings()
 	aggregateSize = 1;
 }
 
+// Sets the graphics mode and notifies.
 void CRenderSettings::setGraphicsMode(GraphicsMode value)
 {
 	if (value != graphicsMode)
@@ -82,6 +85,7 @@ void CRenderSettings::setGraphicsMode(GraphicsMode value)
 	}
 }
 
+// Sets the bevel mode and notifies.
 void CRenderSettings::setBevelMode(BevelMode value)
 {
 	if (value != bevelMode)
@@ -91,6 +95,7 @@ void CRenderSettings::setBevelMode(BevelMode value)
 	}
 }
 
+// Sets the antialiasing mode and notifies.
 void CRenderSettings::setAntialiasingMode(AntialiasingMode value)
 {
 	if (value != antialiasingMode)
@@ -100,6 +105,7 @@ void CRenderSettings::setAntialiasingMode(AntialiasingMode value)
 	}
 }
 
+// Sets the shadow mode and notifies.
 void CRenderSettings::setShadowMode(ShadowMode value)
 {
 	if (value != shadowMode)
@@ -129,6 +135,7 @@ void CRenderSettings::checkProfile(bool force)
 
 // INFERRED: the name. GUARDED: CRenderSettings.h (not owned here) needs the declaration
 
+// Sets the frame rate manager mode and notifies.
 void CRenderSettings::setFrameRateManagerMode(FrameRateManagerMode value)
 {
 	if (value != frameRateManagerMode)
@@ -138,6 +145,7 @@ void CRenderSettings::setFrameRateManagerMode(FrameRateManagerMode value)
 	}
 }
 
+// Sets the antialiasing sample count and notifies.
 void CRenderSettings::setAASamples(AASamples value)
 {
 	if (value != aaSamples)
@@ -147,6 +155,7 @@ void CRenderSettings::setAASamples(AASamples value)
 	}
 }
 
+// Sets the fullscreen resolution and notifies.
 void CRenderSettings::setFullscreenSize(G3D::Vector2int16 value)
 {
 	if (value != fullscreenSize)
@@ -156,6 +165,7 @@ void CRenderSettings::setFullscreenSize(G3D::Vector2int16 value)
 	}
 }
 
+// Sets the window size and notifies.
 void CRenderSettings::setWindowSize(G3D::Vector2int16 value)
 {
 	if (value != windowSize)
@@ -165,6 +175,7 @@ void CRenderSettings::setWindowSize(G3D::Vector2int16 value)
 	}
 }
 
+// Sets chunk aggregate size, clamped to 1..1000.
 void CRenderSettings::setAggregateSize(int value)
 {
 	value = std::min(1000, std::max(1, value));
@@ -175,6 +186,7 @@ void CRenderSettings::setAggregateSize(int value)
 	}
 }
 
+// Sets minimum shading quality, raising the maximum if needed.
 void CRenderSettings::setMinShadingQuality(float value)
 {
 	if (value > maxShadingQuality)
@@ -188,6 +200,7 @@ void CRenderSettings::setMinShadingQuality(float value)
 	}
 }
 
+// Sets maximum shading quality, lowering the minimum if needed.
 void CRenderSettings::setMaxShadingQuality(float value)
 {
 	if (value < minShadingQuality)
@@ -201,6 +214,7 @@ void CRenderSettings::setMaxShadingQuality(float value)
 	}
 }
 
+// Sets minimum mesh detail, not above the maximum.
 void CRenderSettings::setMinMeshDetail(float value)
 {
 	value = std::min(maxMeshDetail, std::max(0.0f, value));
@@ -211,6 +225,7 @@ void CRenderSettings::setMinMeshDetail(float value)
 	}
 }
 
+// Sets maximum mesh detail, between the minimum and 100.
 void CRenderSettings::setMaxMeshDetail(float value)
 {
 	value = std::min(100.0f, std::max(minMeshDetail, value));
@@ -238,6 +253,7 @@ CRenderSettings::AASamples CRenderSettings::aaSamples = CRenderSettings::NONE;
 G3D::Vector2int16 CRenderSettings::defaultWindowSize(800, 600);
 CRenderSettings::GraphicsMode CRenderSettings::latchedGraphicsMode;
 
+// Picks the display mode closest to a pixel count with the current aspect, depth and refresh rate.
 DEVMODEA* findDisplayMode(DEVMODEA* volatile result, const char* deviceName, int pixels)
 {
 	DEVMODEA* const pbest = result;
@@ -267,6 +283,7 @@ namespace RBX
 {
 	namespace Reflection
 	{
+		// Registers the names of the antialiasing sample count enum.
 		// 00447060
 		template<>
 		EnumDesc<CRenderSettings::AASamples>::EnumDesc()
@@ -277,6 +294,7 @@ namespace RBX
 			addPair(CRenderSettings::AA8, "8");
 		}
 
+		// Registers the names of the graphics mode enum.
 		// 004471e0
 		template<>
 		EnumDesc<CRenderSettings::GraphicsMode>::EnumDesc()
@@ -289,6 +307,7 @@ namespace RBX
 			addPair(CRenderSettings::NoGraphics, "No Graphics");
 		}
 
+		// Registers the names of the frame rate manager mode enum.
 		// 00447380
 		template<>
 		EnumDesc<CRenderSettings::FrameRateManagerMode>::EnumDesc()
@@ -299,6 +318,7 @@ namespace RBX
 			addPair(CRenderSettings::FrameRateManagerOff, "Off");
 		}
 
+		// Registers the names of the antialiasing mode enum.
 		// 00447500: Off is added before On.
 		template<>
 		EnumDesc<CRenderSettings::AntialiasingMode>::EnumDesc()
@@ -309,6 +329,7 @@ namespace RBX
 			addPair(CRenderSettings::AntialiasingOn, "On");
 		}
 
+		// Registers the names of the bevel mode enum.
 		// 00447680
 		template<>
 		EnumDesc<CRenderSettings::BevelMode>::EnumDesc() : EnumDescriptor("Bevels", typeid(CRenderSettings::BevelMode))
@@ -318,6 +339,7 @@ namespace RBX
 			addPair(CRenderSettings::BevelModeOff, "Off");
 		}
 
+		// Registers the names of the shadow mode enum.
 		// 00447800
 		template<>
 		EnumDesc<CRenderSettings::ShadowMode>::EnumDesc()
@@ -328,6 +350,7 @@ namespace RBX
 			addPair(CRenderSettings::ShadowModeOff, "Off");
 		}
 
+		// Registers the names of the surface type enum.
 		// 0064d750
 		template<>
 		EnumDesc<SurfaceType>::EnumDesc() : EnumDescriptor("SurfaceType", typeid(SurfaceType))
@@ -355,6 +378,7 @@ namespace RBX
 	{
 // INFERRED: the 2008 client's body looks the enum up through enumDescPtr (+0x20) with Name::lookup(const char*) 00554290
 
+		// Loads an antialiasing sample enum from XML as a name or number.
 		template<>
 		void EnumPropDescriptor<CRenderSettings, CRenderSettings::AASamples>::readValue(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const

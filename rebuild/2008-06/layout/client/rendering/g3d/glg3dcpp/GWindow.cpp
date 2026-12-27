@@ -1,5 +1,6 @@
+// GWindow.cpp
+// G3D window base class: extension loading and the main loop body stack.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #line 1 ".\\glg3dcpp\\GWindow.cpp"
 /**
  @file GWindow.cpp

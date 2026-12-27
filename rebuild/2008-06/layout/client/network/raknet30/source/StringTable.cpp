@@ -1,3 +1,5 @@
+// StringTable.cpp
+// RakNet library: compresses strings by sending table indexes for known ones.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "StringTable.h"
 #include <string.h>

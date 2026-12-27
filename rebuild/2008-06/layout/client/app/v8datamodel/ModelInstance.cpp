@@ -1,3 +1,5 @@
+// ModelInstance.cpp
+// The Model class: primary part, extents, location, hit testing and join or break operations.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "humanoid/Humanoid2008.h"
 #include "v8datamodel/ModelInstance.h"
@@ -16,6 +18,7 @@ namespace RBX
 		return dynamic_cast<const ModelInstance*>(instance) != NULL;
 	}
 
+	// Collects the model's primitives, plus the character's, for the camera to ignore.
 	void ModelInstance::getCameraIgnorePrimitives(std::vector<const Primitive*>& primitives)
 	{
 		collectPrimitives(this, reinterpret_cast<std::vector<Primitive*>&>(primitives));
@@ -30,6 +33,7 @@ namespace RBX
 		(void)mass;
 	}
 
+	// Returns how high above the primary part a flag should float.
 	float ModelInstance::computeFlagHeight() const
 	{
 		float answer = 6.0f;
@@ -43,6 +47,7 @@ namespace RBX
 		return answer;
 	}
 
+	// Reorients the model so its front faces the given direction.
 	void ModelInstance::setFrontAndTop(const G3D::Vector3& lookVector)
 	{
 		if (primaryPart)
@@ -61,6 +66,7 @@ namespace RBX
 
 	namespace Stats
 	{
+		// Creates a named integer stats item under this one.
 		template<>
 		Item* Item::createChildItem<int>(const char* name, boost::function0<int> f)
 		{
@@ -117,6 +123,7 @@ namespace RBX
 #pragma warning(push)
 #pragma warning(disable : 4355) // 'this' : used in base member initializer list
 
+	// Constructs a Model and registers PhysicalCharacter as an alias class name.
 	ModelInstance::ModelInstance() // 00585630
 	    : Base("Model"),
 	      modelInPrimary(),
@@ -139,6 +146,7 @@ namespace RBX
 	{
 	}
 
+	// Marks cached extents and flag height stale.
 	void ModelInstance::dirtyAll() const
 	{
 		LocalGridExtents.setDirty();
@@ -152,6 +160,7 @@ namespace RBX
 		PVInstance::onExtentsChanged();
 	}
 
+	// Updates extents and adopts a pending primary part when it arrives.
 	void ModelInstance::onDescendentAdded(Instance* instance) // 00584620
 	{
 		PVInstance::onDescendentAdded(instance);
@@ -166,6 +175,7 @@ namespace RBX
 		shouldRenderSetDirty();
 	}
 
+	// Forgets a removed primary part and marks caches stale.
 	void ModelInstance::onDescendentRemoving(const boost::shared_ptr<Instance>& instance) // 00584670
 	{
 		if (primaryPart == instance.get())
@@ -193,6 +203,7 @@ namespace RBX
 			modifiers.erase(std::find(modifiers.begin(), modifiers.end(), modifier));
 	}
 
+	// Returns the primary part's primitive, or null.
 	const Primitive* ModelInstance::getBiggestPrimitive() const
 	{
 		const PartInstance* primaryPart = getPrimaryPartConst();
@@ -202,6 +213,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Changes the primary part while keeping the model's orientation.
 	void ModelInstance::updatePrimaryPart(PartInstance* set) const // 00583a40
 	{
 		if (primaryPart == set)
@@ -240,6 +252,7 @@ namespace RBX
 		return thisParent->isDescendentOf(ancestor);
 	}
 
+	// Sets the primary part now, or remembers it until it becomes a descendant.
 	void ModelInstance::setPrimaryPart(PartInstance* set)
 	{
 		if (!set || isDescendentOfInline(set, this))
@@ -261,6 +274,7 @@ namespace RBX
 		raisePropertyChanged(primaryPartProp);
 	}
 
+	// Joins a part to its neighbours, or does so for each child of a model.
 	static void makeJ(Instance* instance) // 00584b30
 	{
 		PartInstance* partInstance = dynamic_cast<PartInstance*>(instance);
@@ -281,6 +295,7 @@ namespace RBX
 		for_eachChild(makeJ);
 	}
 
+	// Destroys the joints of a part, or of every child of a model.
 	static void breakJ(Instance* instance) // 00584ba0
 	{
 		PartInstance* partInstance = dynamic_cast<PartInstance*>(instance);
@@ -301,6 +316,7 @@ namespace RBX
 		for_eachChild(breakJ);
 	}
 
+	// Returns the footprint area of the extents on the XZ plane.
 	// INFERRED: Extents::areaXZ is inline (00584192..0058419d), x extent then z extent.
 	inline float Extents::areaXZ() const
 	{
@@ -309,6 +325,7 @@ namespace RBX
 		return size.x * size.z;
 	}
 
+	// Returns the chosen primary part, or else the child part with the largest footprint.
 	// 00584100
 	PartInstance* ModelInstance::getPrimaryPartInternal() const
 	{
@@ -344,6 +361,7 @@ namespace RBX
 	// tool/DragUtilities.h has no 2008 declaration of it.
 	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output); // 0060f340
 
+	// Unions all part extents in the model's own frame.
 	Extents ModelInstance::computeLocalGridExtents() const
 	{
 		std::vector<Primitive*> primitives;
@@ -367,6 +385,7 @@ namespace RBX
 		return LocalGridExtents.getValue().express(getLocation(), G3D::CoordinateFrame());
 	}
 
+	// Applies an old style stored offset down the child hierarchy.
 	void ModelInstance::legacyTraverseState(const G3D::CoordinateFrame& parentState) // 005841e0
 	{
 		if (children)
@@ -386,6 +405,7 @@ namespace RBX
 		}
 	}
 
+	// Returns the model's frame from its primary part, or identity.
 	const G3D::CoordinateFrame ModelInstance::getLocation() const // 00583cf0
 	{
 		if (getPrimaryPartConst())
@@ -397,6 +417,7 @@ namespace RBX
 		return G3D::CoordinateFrame();
 	}
 
+	// Returns true if the ray hits any child.
 	bool ModelInstance::hitTest(const G3D::Ray& worldRay, G3D::Vector3& worldHitPoint) // 00584280
 	{
 		for (size_t i = 0; i < numChildren(); ++i)
@@ -419,6 +440,7 @@ namespace RBX
 		return isTopLevelPVInstance() && showModelCoord;
 	}
 
+	// Draws the model's axes if enabled on a top level model.
 	void ModelInstance::render3dAdorn(Adorn* adorn)
 	{
 		if (isTopLevelPVInstance())
@@ -428,6 +450,7 @@ namespace RBX
 		}
 	}
 
+	// Draws a selection box around the model.
 	void ModelInstance::render3dSelect(Adorn* adorn, SelectState selectState) // 00583da0 (Part ctor 00583980)
 	{
 		Extents localExtents = getExtentsLocal();
@@ -438,6 +461,7 @@ namespace RBX
 		Draw::selectionBox(part, adorn, selectState);
 	}
 
+	// Passes camera closeness on to child camera subjects.
 	void ModelInstance::onCameraNear(float distance) // 005843c0
 	{
 		for (size_t i = 0; i < numChildren(); ++i)
@@ -461,6 +485,7 @@ namespace RBX
 		return NULL;
 	}
 
+	// Turns the clicked surface's normal into the model's front direction.
 	void ModelSetFrontTool::applyToSurface(Surface* surface)
 	{
 		PartInstance* part = surface->getPartInstance();

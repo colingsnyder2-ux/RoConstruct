@@ -1,3 +1,5 @@
+// MutilJoint.cpp
+// MultiJoint: a joint built from up to four point-pair connectors.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/Joints2008.h"
 #include "v8world/Primitive2008.h"
@@ -6,6 +8,7 @@
 
 namespace RBX
 {
+	// Clears the point and connector slots.
 	void MultiJoint::init(int numBreaking)
 	{
 		numBreakingConnectors = numBreaking;
@@ -38,6 +41,7 @@ namespace RBX
 		IPipelined::putInKernel(_kernel);
 	}
 
+	// Stores a connector and its points and adds it to the physics kernel.
 	void MultiJoint::addToMultiJoint(Point* point0, Point* point1, Connector* _connector)
 	{
 		point[(numConnector * 2)] = point0;
@@ -53,6 +57,7 @@ namespace RBX
 		return point[id];
 	}
 
+	// Removes and frees all connectors and points.
 	void MultiJoint::removeFromKernel()
 	{
 		for (int i = 0; i < numConnector; i++)
@@ -72,6 +77,7 @@ namespace RBX
 		IPipelined::removeFromKernel();
 	}
 
+	// Reports whether any breakable connector has broken.
 	bool MultiJoint::isBroken() const
 	{
 		for (int i = 0; i < numBreakingConnectors; i++)

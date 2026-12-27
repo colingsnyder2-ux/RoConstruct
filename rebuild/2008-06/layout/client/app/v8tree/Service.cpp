@@ -1,3 +1,5 @@
+// Service.cpp
+// Service provider: finds, creates and tracks singleton services under the game root.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Clothing.h"
 #include "v8datamodel/Accoutrement.h"
@@ -16,6 +18,7 @@
 #include "v8datamodel/FlagStandService.h"
 #include "v8datamodel/PhysicsService.h"
 
+// Returns the registered service with a class name, or null.
 boost::shared_ptr<RBX::Instance> RBX::ServiceProvider::findServiceByClassName(const Name& name) const
 {
 	std::map<const Name*, boost::shared_ptr<Instance> >::const_iterator it = serviceMap.find(&name);
@@ -30,6 +33,7 @@ namespace RBX
 
 	ServiceAdded::ServiceAdded(const ServiceAdded& other) : service(other.service) {}
 
+	// Registers a newly added service by class name and notifies listeners.
 	void ServiceProvider::onChildAdded(Instance* child) // 00572ca0 (272 B)
 	{
 		if (dynamic_cast<Service*>(child))
@@ -41,6 +45,7 @@ namespace RBX
 		}
 	}
 
+	// Notifies listeners when a registered service is being removed.
 	void ServiceProvider::onChildRemoving(Instance* child) // 00572b40 (120 B)
 	{
 		std::map<const Name*, boost::shared_ptr<Instance> >::iterator iter = serviceMap.find(&child->getClassName());
@@ -48,6 +53,7 @@ namespace RBX
 			Notifier<ServiceProvider, ServiceRemoving>::raise(ServiceRemoving(child));
 	}
 
+	// Finds the service provider above a context and returns or creates the named service.
 	Instance* ServiceProvider::create(Instance* context, const Name& name)
 	{
 		ServiceProvider* provider = NULL;
@@ -67,6 +73,7 @@ namespace RBX
 		return child.get();
 	}
 
+	// Script entry for GetService that throws on an unknown class name.
 	boost::shared_ptr<Instance> ServiceProvider::findServiceByClassNameString(std::string className)
 	{
 		const Name& name = Name::lookup(className);
@@ -75,6 +82,7 @@ namespace RBX
 		return shared_from(create(this, name));
 	}
 
+	// Tells a new listener about every service that already exists.
 	void ServiceProvider::onAddListener(Listener<ServiceProvider, ServiceAdded>* listener) const
 	{
 		// The 2008 Instance exposes the CopyOnWrite children member (+0x108) in place of the 2007 getChildren().
@@ -98,6 +106,7 @@ namespace RBX
 		serviceMap.clear();
 	}
 
+	// Walks up the parents to find the service provider.
 	const ServiceProvider* ServiceProvider::findServiceProvider(const Instance* context)
 	{
 		while (context)
@@ -115,6 +124,7 @@ void addChild(const boost::shared_ptr<RBX::ModelInstance>& parent, const boost::
 	child->setParent(parent.get());
 }
 
+// Parents character appearance items and accoutrements onto a character.
 void setAppearanceParent(boost::shared_ptr<RBX::Instance> parent, boost::shared_ptr<RBX::Instance> instance)
 {
 	if (dynamic_cast<RBX::CharacterAppearance*>(instance.get()))
@@ -189,6 +199,7 @@ namespace RBX
 		Instance::onDescendentRemoving(instance);
 	}
 
+	// Returns the existing service of that class, or constructs a new instance.
 	boost::shared_ptr<Instance> ServiceProvider::createChild(const Name& className) // 00572e40
 	{
 		boost::shared_ptr<Instance> instance = findServiceByClassName(className);

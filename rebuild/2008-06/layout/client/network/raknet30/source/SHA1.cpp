@@ -1,3 +1,5 @@
+// SHA1.cpp
+// RakNet library: SHA-1 hashing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 /**
 * @brief SHA-1 Hash key computation

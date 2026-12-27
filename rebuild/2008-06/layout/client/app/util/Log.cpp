@@ -1,8 +1,11 @@
+// Log.cpp
+// Log file writing and formatting of times and memory sizes.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/property.h"
 #include "leaves2008/Log2008.h"
 #include <G3D/format.h>
 
+// Returns the local time of day in seconds.
 double getLocalTimeOfDay()
 {
 	SYSTEMTIME time;
@@ -54,6 +57,7 @@ namespace RBX
 		Log::provider = provider;
 	}
 
+	// Formats a byte count as B, KB, MB or GB.
 	std::string Log::formatMem(unsigned bytes)
 	{
 		char buffer[64];
@@ -69,6 +73,7 @@ namespace RBX
 		return buffer;
 	}
 
+	// Formats a duration in seconds or milliseconds.
 	std::string Log::formatTime(double time)
 	{
 		char buffer[64];
@@ -112,6 +117,7 @@ namespace RBX
 		stream.flush();
 	}
 
+	// Opens the log file and writes a timestamped header with the log's name.
 	Log::Log(const char* logFile, const char* name)
 	    : name(name),
 	      worstSeverity(Information),

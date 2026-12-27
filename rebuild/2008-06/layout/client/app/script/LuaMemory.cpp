@@ -1,3 +1,5 @@
+// LuaMemory.cpp
+// Lua memory allocator with pooled small blocks, plus heap usage counters.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "script/LuaMemory.h"
 #include "Replicator.h"
@@ -14,6 +16,7 @@ void LuaAllocator::getHeapStats(size_t& bytes, size_t& blocks) const
 
 namespace RBX
 {
+	// Shows a stopwatch stat as its smoothed time, with frames per second when above zero.
 	template<>
 	void Stats::Item::formatValue<G3D::Stopwatch>(const G3D::Stopwatch& sw)
 	{
@@ -47,6 +50,7 @@ void LuaAllocator::getHeapStats(size_t& heapSize, size_t& heapCount, size_t& max
 	maxHeapCount = this->maxHeapCount;
 }
 
+// Reallocates a Lua block, moving it between the two size pools and the malloc heap.
 template<int a, int b>
 void* bucketRealloc(void* ptr, size_t osize, size_t nsize)
 {
@@ -145,6 +149,7 @@ void* bucketRealloc(void* ptr, size_t osize, size_t nsize)
 	return result;
 }
 
+// Lua allocation hook: reallocates through the pools and tracks current and peak heap use.
 void* LuaAllocator::alloc(void* ptr, size_t osize, size_t nsize)
 {
 	void* result = bucketRealloc<16, 32>(ptr, osize, nsize);

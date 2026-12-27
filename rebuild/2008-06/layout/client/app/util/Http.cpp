@@ -1,3 +1,5 @@
+// Http.cpp
+// HTTP GET and POST over WinInet or WinHTTP, with a Roblox-only trust check.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define _SCL_SECURE_NO_DEPRECATE // required to disable a warning
 #include "util/Http.h"
@@ -35,6 +37,7 @@ public:
 	WiniInetRequest_source(HINTERNET request) : request(request) {}
 
 public:
+	// Stream read from a WinInet request, returning end of stream when no data is left.
 	int read(char* s, int n)
 	{
 		DWORD numBytes;
@@ -79,6 +82,7 @@ public:
 	WinHttpRequest_source(void* request) : request(request) {}
 
 public:
+	// Stream read from a WinHTTP request, returning end of stream when no data is left.
 	int read(char* s, int n)
 	{
 		DWORD numBytes;
@@ -112,6 +116,7 @@ namespace RBX
 		operator HINTERNET() const { return handle; }
 	};
 
+	// Performs a WinINet GET or POST to a trusted URL and returns the response body.
 	// 005f9c30
 	void Http::httpGetPostWinInet(
 	    bool isPost, std::istream& data, bool compressData, const char* additionalHeaders, std::string& response)
@@ -276,6 +281,7 @@ namespace RBX
 	bool skipTrustCheck;
 	boost::once_flag trustCheckOnce = BOOST_ONCE_INIT;
 
+	// Reads the registry setting that disables the URL trust check.
 	void initializeTrustCheck()
 	{
 		DWORD value = 0;
@@ -288,6 +294,7 @@ namespace RBX
 	}
 }
 
+// Reports whether Windows is Vista or newer.
 static __forceinline bool isVistaOrLater()
 {
 	OSVERSIONINFOA v;
@@ -303,6 +310,7 @@ struct HttpNegotiation
 	std::string negotiate(const char* address, const char* suggestion);
 };
 
+// On Vista, negotiates an authentication ticket for a URL and returns it.
 std::string HttpNegotiation::negotiate(const char* address, const char* suggestion)
 {
 	try
@@ -347,6 +355,7 @@ namespace RBX
 		operator HINTERNET() const { return value; }
 	};
 
+	// Performs a WinInet request, optionally compressing the upload, and reads the reply.
 	void Http::httpRequest(
 	    bool isPost, std::istream& data, bool compressData, const char* additionalHeaders, std::string& response)
 	{
@@ -498,6 +507,7 @@ namespace RBX
 	char nativeAcceptEncodingHeader[] = "Accept-Encoding: gzip\r\n";
 }
 
+// Reports whether a URL points at a roblox.com host.
 bool RBX::Http::isRobloxSite(const char* url)
 {
 	ATL::CUrl parsed;
@@ -513,6 +523,7 @@ bool RBX::Http::isRobloxSite(const char* url)
 	return false;
 }
 
+// Throws an error with the URL and Windows error text if a call failed.
 void RBX::Http::checkHttpResult(bool success, const char* message)
 {
 	if (!success)
@@ -526,6 +537,7 @@ void RBX::Http::checkHttpResult(bool success, const char* message)
 	}
 }
 
+// Reports whether a non-web URL is a javascript or similar script link.
 bool RBX::Http::isScript(const char* url)
 {
 	ATL::CUrl parsed;
@@ -544,6 +556,7 @@ bool RBX::Http::isScript(const char* url)
 
 namespace RBX
 {
+	// Posts data through the selected transport, adding any extra headers.
 	void Http::post(std::istream& input, bool compress, std::string& response)
 	{
 		if (additionalHeaders.empty())
@@ -563,6 +576,7 @@ namespace RBX
 		}
 	}
 
+	// Fetches the URL through the selected transport.
 	void Http::get(std::string& response)
 	{
 		const char* headers = NULL;
@@ -587,6 +601,7 @@ namespace RBX
 
 	void initializeTrustCheck();
 
+	// Allows only blank, Roblox and script URLs unless the trust check is disabled.
 	bool Http::trustCheck(const char* url)
 	{
 		boost::call_once(&initializeTrustCheck, trustCheckOnce);
@@ -646,6 +661,7 @@ namespace RBX
 		operator HINTERNET() const { return value; }
 	};
 
+	// Performs the same request through WinHTTP.
 	void Http::httpRequestAlternate(
 	    bool isPost, std::istream& data, bool compressData, const char* additionalHeaders, std::string& response)
 	{

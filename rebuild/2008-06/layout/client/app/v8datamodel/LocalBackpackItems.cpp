@@ -1,3 +1,5 @@
+// LocalBackpackItems.cpp
+// Removes an item from the local player's backpack display.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 extern "C" __declspec(dllimport) void __cdecl _invalid_parameter_noinfo();
 
@@ -52,6 +54,7 @@ namespace RBX
 		void removeBackpackItem(BackpackItem* item);
 	};
 
+	// Detaches the child entry for an item and clears the selection if it was selected.
 	void LocalBackpack::removeBackpackItem(BackpackItem* key)
 	{
 		do

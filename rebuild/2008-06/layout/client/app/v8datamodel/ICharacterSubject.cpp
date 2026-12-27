@@ -1,3 +1,5 @@
+// ICharacterSubject.cpp
+// Camera behaviour for following a character: zoom distance, occlusion and mouse lock.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #include "v8datamodel/ICharacterSubject.h"
@@ -16,6 +18,7 @@ namespace RBX
 	{
 	}
 
+	// Returns the focus frame turned to look at the camera goal.
 	G3D::CoordinateFrame ICharacterSubject::getFocusLookingAtGoal(
 	    const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal)
 	{
@@ -25,6 +28,7 @@ namespace RBX
 		return temp;
 	}
 
+	// Returns a camera position the given distance from the focus toward the goal.
 	G3D::CoordinateFrame ICharacterSubject::goalFromDistance(
 	    const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, const float distance)
 	{
@@ -34,6 +38,7 @@ namespace RBX
 		return G3D::CoordinateFrame(G3D::Matrix3::identity(), newCameraPt);
 	}
 
+	// Zooms the follow camera in or out within the distance limit, returning false if nothing changes.
 	// 00641390
 	bool ICharacterSubject::zoom(const float in, G3D::CoordinateFrame& cameraGoal, G3D::CoordinateFrame& cameraFocus)
 	{
@@ -64,6 +69,7 @@ namespace RBX
 		return true;
 	}
 
+	// Casts rays from around the character to find how close the camera must move to stay clear.
 	bool ICharacterSubject::testOcclusion(
 	    const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, float& distance)
 	{
@@ -111,6 +117,7 @@ namespace RBX
 		}
 	}
 
+	// Locks the mouse when zoomed into first person and turns the character to match.
 	void ICharacterSubject::onHeartBeat(G3D::CoordinateFrame& cameraGoal, G3D::CoordinateFrame& cameraFocus)
 	{
 		float dx = cameraGoal.translation.x - cameraFocus.translation.x;

@@ -1,3 +1,5 @@
+// CLuaHtmlView.cpp
+// HTML view that binds page input elements to instance properties in both directions.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
@@ -34,6 +36,7 @@ void CLuaHtmlView::Binder::PropBinding::setValue(const std::string* value)
 	descriptor->setStringValue(instance.get(), *value);
 }
 
+// Hooks the input element's change event.
 CLuaHtmlView::Binder::Binder(IHTMLInputElement* element) : updatePending(false), element(element)
 {
 	handler = new EventHandler(boost::bind(&Binder::onChange, this));
@@ -46,6 +49,7 @@ CLuaHtmlView::Binder::Binder(IHTMLInputElement* element) : updatePending(false),
 		throw std::runtime_error("attachEvent failed");
 }
 
+// Disconnects the change handler.
 CLuaHtmlView::Binder::~Binder()
 {
 	handler->handler = &ignoreChange;
@@ -60,6 +64,7 @@ void CLuaHtmlView::Binder::bind(
 	updateElement();
 }
 
+// Writes the element's new value into every bound property.
 bool CLuaHtmlView::Binder::onChange()
 {
 	CComBSTR value;
@@ -69,6 +74,7 @@ bool CLuaHtmlView::Binder::onChange()
 	return true;
 }
 
+// Posts one element refresh to the UI thread if none is pending.
 void CLuaHtmlView::Binder::requestUpdate()
 {
 	if (!updatePending)
@@ -78,6 +84,7 @@ void CLuaHtmlView::Binder::requestUpdate()
 	}
 }
 
+// Shows the bound properties' common value in the element, or blank if they differ.
 void CLuaHtmlView::Binder::updateElement()
 {
 	updatePending = false;
@@ -106,6 +113,7 @@ void CLuaHtmlView::Binder::onPropertyChanged(const RBX::Reflection::PropertyDesc
 		binder->requestUpdate();
 }
 
+// Replaces the inner HTML of the loaded page's body.
 // 0042ae50
 void CLuaHtmlView::setBody(const char* html)
 {
@@ -155,6 +163,7 @@ bool CLuaHtmlView::isSameObject(IUnknown* first, IUnknown* second)
 	return false;
 }
 
+// Binds an instance property to a named element on the page.
 void CLuaHtmlView::bindElement(boost::shared_ptr<RBX::Instance> object,
     const RBX::Reflection::PropertyDescriptor& property, const char* htmlElementId)
 {
@@ -220,6 +229,7 @@ STDMETHODIMP_(ULONG) EventHandler::AddRef()
 	return ++refCount;
 }
 
+// Releases a COM reference and deletes the handler at zero.
 STDMETHODIMP_(ULONG) EventHandler::Release()
 {
 	if (--refCount == 0)
