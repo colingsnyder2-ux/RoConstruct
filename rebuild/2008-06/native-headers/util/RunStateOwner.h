@@ -1,5 +1,6 @@
 // Inactive candidate: fields follow recovered 00556b00 constructor.
 #pragma once
+#include "RenamedMembers.h"
 #include "reflection/reflection.h"
 #include "reflection/signal.h"
 #include "util/Events.h"
@@ -85,9 +86,9 @@ namespace RBX
 		friend class DataModel;
 	private:
 		RunState runState;
-		double unknown0x1b8;
+		double elapsedGameTime;
 		float framePeriod;
-		double unknown0x1c8, unknown0x1d0, unknown0x1d8, unknown0x1e0;
+		double physicsTime, renderTime, uiTime, pendingUiTime;
 		G3D::Stopwatch stopwatch;
 		boost::mutex runMutex;
 		bool stopRequested;                                      // +0x248
@@ -98,9 +99,9 @@ namespace RBX
 		boost::mutex viewMutex;                                  // +0x280
 		std::map<IRunView*, bool> views;                         // +0x288
 		int invalidRunViewCount;                                 // +0x2a8
-		boost::mutex unknownMutex0x2ac;                          // +0x2ac
+		boost::mutex taskMutex;                          // +0x2ac
 		// Original enqueue and drain paths store zero-argument callables; return type remains inferred.
-		std::deque<boost::function<void()> > unknownQueue0x2b4;
+		std::deque<boost::function<void()> > tasks;
 	public:
 		bool runDisabled;
 		static Reflection::SignalDesc<RunService, void(float, float)> event_Stepped;
@@ -138,11 +139,11 @@ namespace RBX
 		void raiseHeartbeat(float time, float step);
 		void raiseStepped(float time, float step);
 		RunState getRunState() const { return runState; }
-		double gameTime() const { return unknown0x1b8; }
+		double gameTime() const { return elapsedGameTime; }
 		double frameRate() const { return stopwatch.smoothFPS(); }
 		double getIdleCpuPercent() const;   // INFERRED: 00575690
-		double dutyCycle() const { return (unknown0x1d8 + unknown0x1d0 + unknown0x1c8) * (1.0 / framePeriod); }
-		double physicsDutyCycle() const { return (double)(1.0f / framePeriod) * unknown0x1c8; }
+		double dutyCycle() const { return (uiTime + renderTime + physicsTime) * (1.0 / framePeriod); }
+		double physicsDutyCycle() const { return (double)(1.0f / framePeriod) * physicsTime; }
 		// INFERRED: 005a0090/005a00b0/005a00d0 are the RunService CPU-percent callbacks bound by the
 		// WorkspaceStatsItem constructor 005a5c90 ("Physics CPU %" / "Render CPU %" / "Ui CPU %"; see
 		// work/big-mining-2008-20261020/workspace-stats-native-constructor-contract.json). Each is a

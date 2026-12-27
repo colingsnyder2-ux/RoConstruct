@@ -1,4 +1,5 @@
 #pragma once
+#include "RenamedMembers.h"
 // Ogre::RbxEntity, June 2008 executable-local Entity extension.
 // Target proof: 0067d1f0 constructs Entity then writes derived state through
 // +0x274..+0x2b8; allocation is 0x2bc. 0067d420 destroys AxisAlignedBox at
@@ -42,10 +43,10 @@ namespace Ogre
 		std::vector<unsigned char> mVisibility; // +0x2a4, byte element accesses proven
 
 	public:
-		void func_0067c510(FrameHistory* history); // INFERRED name; original stores argument at +0x274.
+		void setFrameHistory(FrameHistory* history); // INFERRED name; original stores argument at +0x274.
 		void removeSubEntity(RbxSubEntity* subEntity); // 0067d2d0; existing Chunk destructor call proves declaration.
-		void func_0067da50(RbxSubEntity* subEntity); // INFERRED: appends to the inherited subentity list.
-		void func_0067d3d0(); // INFERRED: clears inherited subentities; called at 00671fc0.
+		void addSubEntity(RbxSubEntity* subEntity); // INFERRED: appends to the inherited subentity list.
+		void clearSubEntities(); // INFERRED: clears inherited subentities; called at 00671fc0.
 		void setMesh(MeshPtr mesh); // INFERRED: 0067c520 assigns inherited Entity::mMesh.
 		RbxEntity();                            // 0067d1f0
 		// INFERRED: names. RenderScene::render 007ab0a0 is exact only when these fields go through inline accessors.
@@ -56,8 +57,8 @@ namespace Ogre
 		virtual ~RbxEntity();                   // 0067d420
 		virtual void _notifyCurrentCamera(Camera* camera); // slot 24, 0067c570
 		virtual void _updateRenderQueue(RenderQueue* queue); // slot 28, 0067d010
-		virtual void func_0067daf0(Camera* camera); // slot 53; name not recovered
-		virtual void func_0067c6a0(bool visible);  // slot 54; name not recovered
+		virtual void updateForCamera(Camera* camera); // slot 53; name not recovered
+		virtual void setSubEntitiesVisible(bool visible);  // slot 54; name not recovered
 		SubEntity* createSubEntity(SubMesh* subMesh, unsigned int lod); // 0067d9b0
 		// Direct call 00696269 -> 0067e2f0 proves this exact non-virtual ABI.
 		// Its body remains unrecovered; declaration enables its proven SceneManager caller.

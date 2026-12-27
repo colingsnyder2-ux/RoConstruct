@@ -1,4 +1,5 @@
 #pragma once
+#include "RenamedMembers.h"
 #include "VerbBinder.h"
 #include "CWebToolbox.h"
 #include "v8tree/VerbContainer.h"
@@ -52,12 +53,12 @@ public:
     // INFERRED (dtor 0045fbe0 EH states 0..9, ctor 0045c730): every member from 0x64 to 0xb4 has a destructor. 0x64/0x68 and
     // 0x78/0x7c are boost::shared_ptr pairs (lock xadd release), 0x6c is released through the IUnknown slot 2 with this on the
     // stack (stdcall = CComPtr), 0x84/0x98/0xac scoped owners, 0xb0/0xb4 auto_ptr owners (setDataModel's reset shape).
-    boost::shared_ptr<RBX::Instance> slot_64;   // 0x64, setParent(0) in setDataModel 0045f7b0
+    boost::shared_ptr<RBX::Instance> renderStatsItem;   // 0x64, setParent(0) in setDataModel 0045f7b0
     ATL::CComPtr<IUnknown> dataModel;           // 0x6c, set by setDataModel(void*)
     // INFERRED: 0x70/0x74 is a boost::shared_ptr pair: run (0045bc80) copies both words and bumps the control
     // block count at +4 with lock xadd; finishAttach/handle only test the pointer word.
     boost::shared_ptr<RBX::DataModel> dataModelPtr;   // 0x70
-    boost::shared_ptr<RBX::RunService> slot_78;   // 0x78 (+0x7c count), run/doRender call runViewValid 005555e0(this+0x54)
+    boost::shared_ptr<RBX::RunService> runService;   // 0x78 (+0x7c count), run/doRender call runViewValid 005555e0(this+0x54)
     bool flag_80;         // set to 1
     boost::scoped_ptr<RBX::DxUserInput> userInput;   // 0x84, 0045b5d0 calls setKeyboardWanted(true) (00468050), 0045cba0 updateMouse (00468b20)
     // INFERRED: ctor 0045c730 stores byte,0,0,1 at +0x88..+0x8b
@@ -66,12 +67,12 @@ public:
     double pendingThrottle;    // 0x90, ctor loads it from 008199d0, written by AdjustThrottle 0045ba60
     boost::scoped_ptr<RBX::Profiling::CodeProfiler> source_98;      // 005c43a0 CodeProfiler result
     bool flag_9c;
-    void* slot_a0;        // 0xa0
+    void* renderThreadId;        // 0xa0
     G3D::GWindow* adorn;  // 0xa4, makeCurrent (vtable +0x98) and deleting dtor (vtable +0x9c) in 0045bde0
     bool flag_a8;
     std::auto_ptr<G3D::RenderDevice> renderDevice;   // INFERRED auto_ptr: reset() deletes then stores (shutdownGraphics 0045bde0, createRenderDevice 0045ba90) // 0xac, cleanup 0047c3e0 / ~RenderDevice 0047bec0 in 0045bde0
-    std::auto_ptr<RBX::ViewBase> slot_b0;   // 0xb0, RenderSettings reads it as RBX::ViewBase
-    std::auto_ptr<RBX::Adorn> slot_b4;      // 0xb4, delete'd in releaseRenderer 0045be60
+    std::auto_ptr<RBX::ViewBase> viewBase;   // 0xb0, RenderSettings reads it as RBX::ViewBase
+    std::auto_ptr<RBX::Adorn> adornRbx;      // 0xb4, delete'd in releaseRenderer 0045be60
     Ogre::VisualEngine* visualEngine;  // 0xb8, new(0x808) in CRobloxView 0045cc9c (VisualEngine2008.h)
     unsigned unaccessed_bc;    // same evidence as unaccessed_8c
     explicit CRobloxWnd(int);
@@ -140,12 +141,12 @@ public:
     boost::shared_ptr<const RBX::DataModel> owner_170;  // pointer and control block, zeroed by its constructor
     CMenu popupMenu;          // +0x178, menu resource 0x67 loaded at construction
     CReflectorWnd reflector;  // +0x180
-    CWebToolbox* slot_1d8;    // toolbox pane (RTTI CWebToolbox); not destroyed by 00459ba0, so not owned
-    boost::scoped_ptr<RBX::Verb> slot_1dc;       // states 5-9 in 00459ba0, destroyed in reverse order
-    boost::scoped_ptr<RBX::Verb> slot_1e0;
-    boost::scoped_ptr<RBX::Verb> slot_1e4;
-    boost::scoped_ptr<RBX::Verb> slot_1e8;
-    boost::scoped_ptr<RBX::Verb> slot_1ec;
+    CWebToolbox* toolboxPane;    // toolbox pane (RTTI CWebToolbox); not destroyed by 00459ba0, so not owned
+    boost::scoped_ptr<RBX::Verb> helpCommand;       // states 5-9 in 00459ba0, destroyed in reverse order
+    boost::scoped_ptr<RBX::Verb> insertModelVerb;
+    boost::scoped_ptr<RBX::Verb> fullscreenVerb;
+    boost::scoped_ptr<RBX::Verb> ideModeVerb;
+    boost::scoped_ptr<RBX::Verb> lockPlayModeVerb;
 
     CRobloxView();
     virtual ~CRobloxView(); // 00459ba0, scalar deleting wrapper 00459fb0

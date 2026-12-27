@@ -1,4 +1,5 @@
 #pragma once
+#include "RenamedMembers.h"
 // 2008-06 RBX::DxUserInput (inactive native header). DirectInput 8 backed UserInputBase used by the Studio/player view.
 // Layout evidence (all offsets from the 2008-06 binary):
 //   ctor/dtor body 00468e90 stores vftable 0081c404 at +0 and the two Listener vftables 0081c3f8 (+0x28) and
@@ -147,7 +148,7 @@ namespace RBX
 		// is owner-only, so this declaration lives under this family's lease solely to emit the target
 		// __thiscall shape (ECX = DataModel*, event on the stack); root_ref_bind binds it to 00577460 from the
 		// original relocation of 00467a00. It is not an assertion about DxUserInput's original vtable/layout.
-		void func_00577460(const UIEvent& event);
+		void processInputEvent(const UIEvent& event);
 		void processKeyboard();                                                // 004681b0 (not recovered)
 		void processMouse();                                                   // 004685b0 (not recovered)
 

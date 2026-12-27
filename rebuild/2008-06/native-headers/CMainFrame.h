@@ -1,4 +1,5 @@
 #pragma once
+#include "RenamedMembers.h"
 #include "CMainFrameBases.h"
 #include "util/boost.hpp"
 #include <boost/scoped_ptr.hpp>
@@ -35,38 +36,38 @@ public:
     afx_msg void OnPaint();
     afx_msg void OnDestroy();
     afx_msg void OnWindowPosChanging(WINDOWPOS*);
-    afx_msg LRESULT handle_4314e0(WPARAM, LPARAM);
-    afx_msg int handle_42fcf0(void*);
-    afx_msg int handle_42fe00(void*);
-    afx_msg void handle_431260(NMHDR*, LRESULT*);
-    afx_msg void handle_431160(NMHDR*, LRESULT*);
-    afx_msg void handle_42e550(CCmdUI*);
-    afx_msg void handle_4300d0(CCmdUI*);
-    afx_msg void handle_42ed00(CCmdUI*);
-    afx_msg void handle_42ed20(CCmdUI*);
-    afx_msg void handle_42edd0(CCmdUI*);
-    afx_msg void handle_42eec0(CCmdUI*);
-    afx_msg void handle_42eef0(CCmdUI*);
-    afx_msg void handle_42fbf0();
-    afx_msg void handle_42fbb0();
-    afx_msg void handle_42fb80();
-    afx_msg void handle_42e5e0();
-    afx_msg void handle_42e610();
-    afx_msg void handle_42ecf0();
-    afx_msg void handle_430bd0();
-    afx_msg void handle_42ee80();
-    afx_msg void handle_42ee90();
-    afx_msg void handle_4314c0();
-    afx_msg void handle_431ce0();
+    afx_msg LRESULT OnDockingPaneNotify(WPARAM, LPARAM);
+    afx_msg int OnCreateCommandBar(void*);
+    afx_msg int OnCreateControl(void*);
+    afx_msg void OnColorSelector(NMHDR*, LRESULT*);
+    afx_msg void OnMoreColors(NMHDR*, LRESULT*);
+    afx_msg void OnUpdateAlwaysEnable(CCmdUI*);
+    afx_msg void OnUpdateColorSelector(CCmdUI*);
+    afx_msg void OnUpdateIndicatorBlank(CCmdUI*);
+    afx_msg void OnUpdateIndicatorVarMemory(CCmdUI*);
+    afx_msg void OnUpdateIndicatorTextureMemory(CCmdUI*);
+    afx_msg void OnUpdateViewGameLayout(CCmdUI*);
+    afx_msg void OnUpdateViewFullScreen(CCmdUI*);
+    afx_msg void OnCustomize();
+    afx_msg void OnViewOutput();
+    afx_msg void OnViewToolbox();
+    afx_msg void OnViewExplorer();
+    afx_msg void OnViewProperties();
+    afx_msg void OnViewStartPage();
+    afx_msg void OnLockPlayMode();
+    afx_msg void OnToolsSettings();
+    afx_msg void OnViewReport();
+    afx_msg void OnViewGameLayout();
+    afx_msg void OnViewFullScreen();
     virtual void onEvent(const RBX::FillToolColor*, RBX::BrickColor);
     boost::scoped_ptr<RBX::worker_thread> keepAlive;
-    bool stateF8;
-    bool stateF9;
-    bool stateFA;
+    bool fullscreenMode;
+    bool closedFullscreen;
+    bool changingResolution;
     HMONITOR monitor;
     CFrameResource* resource;
-    bool state104;
-    bool state105;
+    bool gameLayout;
+    bool gameLayoutLocked;
     CString text;
     CXTWindowPos windowPosition;
     CXTPDockingPaneManager dockingPanes;

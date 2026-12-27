@@ -1,4 +1,5 @@
 #pragma once
+#include "RenamedMembers.h"
 #include "v8tree/Service.h"
 #include "v8tree/VerbContainer.h"
 #include "v8tree/IDataState.h"
@@ -89,7 +90,7 @@ public:
     void renderPass3dAdorn(Adorn* adorn);   // INFERRED name: 0057a6c0, called after renderPass2d by CRobloxWnd::doRender 0045e3f0 / run 0045bc80
     // INFERRED: 00575ba0 authentic processEvent(const UIEvent&) from the openrbx donor DataModel.cpp (ret 4, this = DataModel*).
     void processEvent(const UIEvent& event);
-    void func_00577460(const UIEvent& event);
+    void processInputEvent(const UIEvent& event);
     // INFERRED: 00579c10 passes this ? getContentProvider() : 0 as the first argument of the
     // 2008-06 TextXmlWriterWithEmbeddedContent(RBX::ContentProvider*, std::ostream&) constructor;
     // the selected image resolves the direct call to 0x41eea0.

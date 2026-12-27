@@ -1,4 +1,5 @@
 #pragma once
+#include "RenamedMembers.h"
 #include "VerbBinder.h"
 #include <memory>
 #include <string>
@@ -30,37 +31,37 @@ public:
     int loadFile(std::string);
     int loadFromString(std::string);
     void OnUpdateAlwaysEnable(CCmdUI*);
-    // Original message handlers, named by address until their identities are recovered.
-    void handle_44f7c0();
-    void handle_453af0(CCmdUI*);
-    void handle_453670();
-    void handle_453750(CCmdUI*);
-    void handle_4538b0();
-    void handle_453990(CCmdUI*);
-    void handle_44fc50();
-    void handle_44fcc0();
-    void handle_453c30(NMHDR*, LRESULT*);
-    void handle_455460();
-    void handle_454040(CCmdUI*);
-    void handle_455580();
-    void handle_454170(CCmdUI*);
-    void handle_455820();
-    void handle_454300(CCmdUI*);
-    void handle_450a70(CCmdUI*);
-    void handle_450c00(CCmdUI*);
-    void handle_450d90(CCmdUI*);
-    void handle_454490(CCmdUI*);
-    void handle_4545d0();
-    void handle_4547b0(CCmdUI*);
-    void handle_454920(CCmdUI*);
-    void handle_455c30();
-    void handle_454c90();
-    void handle_450f30();
-    void handle_44fd30();
-    void handle_454f30(CCmdUI*);
-    void handle_4500d0();
-    void handle_4501c0();
-    void handle_4502b0();
+    // INFERRED: message handler names follow the command's menu or toolbar text.
+    void OnFileSaveSelectionAsModel();
+    void OnUpdateHasSelection(CCmdUI*);
+    void OnEditUndo();
+    void OnUpdateEditUndo(CCmdUI*);
+    void OnEditRedo();
+    void OnUpdateEditRedo(CCmdUI*);
+    void OnFilePublishAsPlace();
+    void OnFilePublishSelectionToRoblox();
+    void OnExecuteCommandLine(NMHDR*, LRESULT*);
+    void OnRunPause();
+    void OnUpdateRunPause(CCmdUI*);
+    void OnRunReset();
+    void OnUpdateRunReset(CCmdUI*);
+    void OnRunRun();
+    void OnUpdateRunRun(CCmdUI*);
+    void OnUpdateIndicatorGameTime(CCmdUI*);
+    void OnUpdateIndicatorFps(CCmdUI*);
+    void OnUpdateIndicatorDutyCycle(CCmdUI*);
+    void OnUpdateToolsGc(CCmdUI*);
+    void OnToolsGc();
+    void OnUpdateScriptThreads(CCmdUI*);
+    void OnUpdateScriptMemory(CCmdUI*);
+    void OnToolsExecuteScript();
+    void OnInsertLDrawFile();
+    void OnInsertIntoFromFile();
+    void OnToolsReportAbuse();
+    void OnUpdateToolsReportAbuse(CCmdUI*);
+    void OnToolsTestPlaySolo();
+    void OnToolsTestStartServer();
+    void OnToolsTestStartPlayer();
     boost::shared_ptr<RBX::DataModel> getDataModel();
     RBX::VerbContainer* getVerbContainer();
     virtual void SetTitle(LPCTSTR);

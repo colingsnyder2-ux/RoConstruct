@@ -1,4 +1,5 @@
 #pragma once
+#include "RenamedMembers.h"
 #include "v8tree/Service.h"
 #include "v8tree/VerbContainer.h"
 #include "v8tree/IDataState.h"
@@ -100,7 +101,7 @@ public:
     void buildClientRegion(Region2& region); // 00578c20
     // INFERRED: 00575ba0 authentic processEvent(const UIEvent&) from the openrbx donor DataModel.cpp (ret 4, this = DataModel*).
     void processEvent(const UIEvent& event);
-    void func_00577460(const UIEvent& event);   // INFERRED: placeholder name; forwards to processEvent, then asks for a redraw while not running
+    void processInputEvent(const UIEvent& event);     // INFERRED: name; forwards to processEvent, then asks for a redraw while not running
     // INFERRED: 00579c10 passes this ? getContentProvider() : 0 as the first argument of the
     // 2008-06 TextXmlWriterWithEmbeddedContent(RBX::ContentProvider*, std::ostream&) constructor;
     // the selected image resolves the direct call to 0x41eea0.

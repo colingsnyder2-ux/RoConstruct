@@ -1,4 +1,5 @@
 #pragma once
+#include "RenamedMembers.h"
 
 // 2008-06 override of tools/rbxgs/Client/App/include/v8datamodel/ToolsPart.h: class names are .data
 // char arrays passed directly as template arguments (see native-headers/util/Name.h).
@@ -28,7 +29,7 @@ namespace RBX
 	public:
 		FillToolColor();
 		BrickColor get() const { return color; }
-		__forceinline void set(BrickColor value)   // INFERRED: inline in CMainFrame::handle_431160 (00431160: cmp, store, raise 00430e10)
+		__forceinline void set(BrickColor value)   // INFERRED: inline in CMainFrame::OnMoreColors (00431160: cmp, store, raise 00430e10)
 		{
 			if (color != value)
 			{

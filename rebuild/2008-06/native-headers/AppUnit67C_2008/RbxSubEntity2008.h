@@ -1,4 +1,5 @@
 #pragma once
+#include "RenamedMembers.h"
 // Ogre::RbxSubEntity as compiled into the June 2008 client (inactive native recovery; Roblox's exe-local Ogre 1.4.5
 // SubEntity subclass, the image block 00684fa0..00685a40 after the RbxFont unit). Non-colliding path: there is no donor
 // or other native header of this name; other native headers only forward-declare Ogre::RbxSubEntity
@@ -66,7 +67,7 @@ namespace Ogre
 	class RbxSubEntity : public SubEntity, public ShadowCaster
 	{
 		friend struct ::NativeAppUnit67CLayout;
-		friend class RbxEntity;   // func_0067daf0 reads mTransform (+0xf0)
+		friend class RbxEntity;   // updateForCamera reads mTransform (+0xf0)
 		friend class RbxSceneManager;   // renderSingleObject 0069bc50 copies mTransform (+0xf0)
 		// RenderScene::render 007ab0a0 writes mCastShadows (+0x13c, 007ac5b1 / 007ac61c / 007ac630), mShadowSubMesh
 		// (+0x140 = Mesh +0x80, 007ac600) and mTransform (+0xf0, rep movsd of a Matrix4 at 007aca5f).
