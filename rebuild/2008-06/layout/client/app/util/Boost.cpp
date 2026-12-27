@@ -1,4 +1,5 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include <windows.h>
 #include <boost/thread/once.hpp>
 #include <boost/thread/tss.hpp>
 #include "util/standardout.h"
@@ -144,10 +145,6 @@ boost::mutex& __cdecl moo2()
 	static boost::mutex m;
 	return m;
 }
-
-#pragma float_control(precise, on, push)
-
-#pragma float_control(pop)
 
 namespace boost
 {
@@ -515,3 +512,21 @@ namespace boost
 		return m_threads.size();
 	}
 } // namespace boost
+
+namespace RBX
+{
+	bool threadNamingEnabled; // 00949874
+
+	void SetThreadName(DWORD, const char*)
+	{
+		if (threadNamingEnabled)
+		{
+			__try
+			{
+			}
+			__except (EXCEPTION_CONTINUE_EXECUTION)
+			{
+			}
+		}
+	}
+}

@@ -297,25 +297,11 @@ void RBX::ViewNew::ViewRbxGfx::updateLighting(Ogre::VisualEngine* engine)
 	lightingValid = true;
 }
 
-#line 1 ".\\G3Dcpp\\GImage.cpp"
-/**
-  @file GImage.cpp
-  @author Morgan McGuire, morgan@graphics3d.com
-  @created 2002-05-27
-  @edited  2006-02-10
- */
-
-//////////////////////////////////////////////////////////////////////////////////////////////
-
-// GImage::flipRGBAVertical and GImage::convertToRGB: duplicates; the linked definitions come from
-// the gimage.cpp unit (Unit_0050eef0.obj). Cut 12-13 (owner option a).
-
-// 2008-06 native rows of the reflection-signal instances of Network/Replicator.cpp inside 004b0000..004bc000
-//.  here.
+// Reflection-signal instances of Network/Replicator.cpp inside 004b0000..004bc000.
 //
 // The Replicator unit instantiates two signal signatures (original RTTI): void() (TSignalInstance vtable 00824b8c,
 // boost::any::holder<function<void()> > vtable 00824b7c) and void(std::string, bool) (TSignalInstance 00824ba4,
-// holder 00824b94; SignalDesc<Replicator, void(std::string, bool)> vtable 00824c98). Rows built here:
+// holder 00824b94; SignalDesc<Replicator, void(std::string, bool)> vtable 00824c98). Built here:
 //   * boost::any::holder<function<Sig> >: constructor 004b1940 / 004b1dc0, type() 004b19a0 / 004b1e20,
 //     clone() 004b19b0 / 004b1e30; boost::any::any(const function<Sig>&) 004b1aa0 / 004b1f20;
 //   * boost::signal0 / signal2 ::connect(slot) 004b1b00 / 004b1f80;
@@ -368,73 +354,7 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx
     boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > >
     F;
 
-// INFERRED: layout/types from disassembly only; ViewBase dtor is a real virtual dtor so SEH frame appears.
-struct IObj
-{
-	virtual ~IObj();
-};
-
-struct IRes
-{
-	virtual void v0();
-	virtual void v1();
-	virtual void v2();
-	virtual void release();
-};
-
-struct MatFactory
-{
-	~MatFactory();
-};
-
-struct TexTable
-{
-	virtual ~TexTable();
-};
-
-extern "C" int __fastcall fn_004b3380(void* self, int unusedEdx);
-extern "C" int fn_004db130(void);
-extern "C" int fn_004db040(void);
-extern "C" int fn_004daf50(void);
-extern "C" int fn_004db310(void);
-extern "C" int fn_004db220(void);
-extern "C" int fn_004db400(void);
 extern "C" void flushCache_004e5670(void);
-
-struct ViewNewLike : RBX::ViewBase
-{
-	IRes* res;
-	IObj* obj;
-	TexTable* table;
-	MatFactory* mat;
-	void* extra;
-
-	virtual ~ViewNewLike()
-	{
-		res->release();
-		if (obj)
-			delete obj;
-		obj = 0;
-		if (mat)
-		{
-			mat->~MatFactory();
-			operator delete(mat);
-		}
-		mat = 0;
-		if (table)
-			delete table;
-		table = 0;
-		if (extra)
-			fn_004b3380(extra, 0);
-		fn_004db130();
-		fn_004db040();
-		fn_004daf50();
-		flushCache_004e5670();
-		fn_004db310();
-		fn_004db220();
-		fn_004db400();
-	}
-};
 
 #pragma float_control(pop)
 

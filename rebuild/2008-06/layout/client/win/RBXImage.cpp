@@ -1,17 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppLeaves2008/RBXImage2008.h"
-#include <atlbase.h>
-#include <G3D/System.h>
-#include <windows.h>
-#include <typeinfo>
 #include "v8datamodel/Accoutrement.h"
-#include "v8tree/Instance.h"
 #include "v8datamodel/Backpack.h"
-#include "v8datamodel/Hopper.h"
-#include "v8datamodel/BodyMovers.h"
 #include "v8datamodel/BodyColors.h"
-#include "v8datamodel/Clothing.h"
-#include "v8datamodel/Camera.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "reflection/Metadata.h"
 #include "v8datamodel/ClickDetector.h"

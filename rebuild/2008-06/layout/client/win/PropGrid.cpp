@@ -6,33 +6,19 @@
 #include "AppLeaves2008/DHTMLWindow2008.h"
 #include "v8tree/PropertyChanged.h"
 #include "CRobloxApp.h"
+#include "DataModelLockInline.h"
+#include "CPropertyGridItemBrickColor.h"
+#include "CRobloxControlColorSelector.h"
+#include "v8datamodel/BrickColor.h"
+#include <afxdlgs.h>
+#include <fstream>
+#include <G3D/GImage.h>
+#include "util/ContentProvider.h"
+#include "util/ImageContent.h"
+#include <boost/any.hpp>
 
 namespace RBX
 {
-	inline DataModel::Lock::Lock(const DataModel* dataModel) : lock(0)
-	{
-		doLock(dataModel);
-	}
-
-	inline DataModel::Lock::Lock(boost::shared_ptr<const DataModel> dataModel) : lock(0)
-	{
-		doLock(dataModel.get());
-	}
-
-	inline void DataModel::Lock::doLock(const DataModel* dataModel)
-	{
-		if (dataModel)
-		{
-			mutex = dataModel->mutex;
-			lock = new boost::recursive_mutex::scoped_lock(*mutex);
-		}
-	}
-
-	inline DataModel::Lock::~Lock()
-	{
-		delete lock;
-	}
-
 	namespace Reflection
 	{
 		// INFERRED: preserve original right-to-left BrickColor getter evaluation in equality.
@@ -789,5 +775,198 @@ void ScriptItem::OnInplaceButtonDown(CXTPPropertyGridInplaceButton*)
 				if (RBX::Script* script = dynamic_cast<RBX::Script*>(i->get()))
 					static_cast<CRobloxApp*>(AfxGetApp())->openScript(RBX::shared_from(script));
 		}
+	}
+}
+
+template<>
+bool XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::readValue()
+{
+	return GetBool() ? true : false;
+}
+
+template<>
+void XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> >::displayValue(
+    const bool& value)
+{
+	SetBool(value);
+}
+
+typedef XItem<G3D::Color3, CXTPPropertyGridItemColor, RBX::Reflection::TypedPropertyDescriptor<G3D::Color3> >
+    Color3ItemBase;
+
+template<>
+G3D::Color3 Color3ItemBase::readValue()
+{
+	COLORREF c = GetColor();
+	const float scale = 1.0f / 255.0f;
+	return G3D::Color3(GetRValue(c) * scale, GetGValue(c) * scale, GetBValue(c) * scale);
+}
+
+template<>
+void Color3ItemBase::displayValue(const G3D::Color3& value)
+{
+	SetColor(RGB((BYTE)(value.r * 255.0), (BYTE)(value.g * 255.0), (BYTE)(value.b * 255.0)));
+}
+
+typedef XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> > BoolItemT;
+
+template<>
+void BoolItemT::writeValue(RBX::Instance* instance, const bool& value)
+{
+	RBX::DataModel::Lock lock(grid->dataModel);
+	descriptor->setValue(instance, value);
+}
+
+template<>
+void XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::displayValue(
+    const float& value)
+{
+	char text[32];
+	sprintf(text, "%.3g", value);
+	SetValue(CString(text));
+}
+
+template<>
+void XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::displayValue(const int& value)
+{
+	char text[32];
+	sprintf(text, "%d", value);
+	SetValue(CString(text));
+}
+
+template<>
+float XItem<float, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<float> >::readValue()
+{
+	float value;
+	if (RBX::StringConverter<float>::convertToValue((LPCTSTR)GetValue(), value))
+		return value;
+	return 0.0f;
+}
+
+template<>
+int XItem<int, CXTPPropertyGridItem, RBX::Reflection::TypedPropertyDescriptor<int> >::readValue()
+{
+	int value;
+	if (RBX::StringConverter<int>::convertToValue((LPCTSTR)GetValue(), value))
+		return value;
+	return 0;
+}
+
+void CPropertyGridItemBrickColor::SetColor(COLORREF clr)
+{
+	m_clrValue = clr;
+	CXTPPropertyGridItem::SetValue(brickColorName(clr));
+}
+
+CPropertyGridItemBrickColor::CPropertyGridItemBrickColor(CString strCaption, COLORREF clr)
+    : CXTPPropertyGridItemColor(strCaption, clr)
+{
+	m_nFlags = xtpGridItemHasComboButton;
+	SetColor(clr);
+	m_strDefaultValue = m_strValue;
+}
+
+COLORREF CPropertyGridItemBrickColor::brickColorRef(CString strName)
+{
+	G3D::Color3uint8 color = RBX::BrickColor::parse(strName).color3uint8();
+	return RGB(color.r, color.g, color.b);
+}
+
+void CPropertyGridItemBrickColor::SetValue(CString strValue)
+{
+	if (strValue != _T(""))
+	{
+		SetColor(brickColorRef(strValue));
+	}
+	else
+	{
+		m_clrValue = (COLORREF)-1;
+		CXTPPropertyGridItem::SetValue(_T(""));
+	}
+}
+
+void CPropertyGridItemBrickColor::OnInplaceButtonDown(CXTPPropertyGridInplaceButton* pButton)
+{
+	if (m_pGrid->SendNotifyMessage(XTP_PGN_INPLACEBUTTONDOWN, (LPARAM)pButton) == TRUE)
+		return;
+	if (!OnRequestEdit())
+		return;
+
+	CRect rcItem = GetItemRect();
+	m_pGrid->ClientToScreen(&rcItem);
+	rcItem.left = rcItem.right - 158;
+
+	CXTPPopupBar* pPopup =
+	    CXTPPopupToolBar::CreatePopupToolBar(0); // 006ee720 (CreateObject of CXTPPopupToolBar 0097e038)
+	CRobloxControlColorSelector* pSelector = new CRobloxControlColorSelector;
+	pPopup->GetControls()->Add(pSelector, 0);
+	if (GetValue() != _T(""))
+		pSelector->SetColor(GetColor());
+
+	if (CXTPCommandBars::TrackPopupMenu(
+	        pPopup, TPM_RIGHTALIGN | TPM_NONOTIFY, rcItem.right, rcItem.bottom, AfxGetMainWnd()) &&
+	    pSelector->m_bColorPicked)
+		OnValueChanged(brickColorName(pSelector->GetColor()));
+	pPopup->InternalRelease();
+}
+
+CString CPropertyGridItemBrickColor::brickColorName(COLORREF clr)
+{
+	const float scale = 1.0f / 255.0f;
+	RBX::BrickColor color =
+	    RBX::BrickColor::closest(G3D::Color3(GetRValue(clr) * scale, GetGValue(clr) * scale, GetBValue(clr) * scale));
+	return color.name().c_str();
+}
+
+namespace RBX
+{
+	const Name& getMimeType(const char* filename)
+	{
+		switch (G3D::GImage::resolveFormat(filename))
+		{
+		case G3D::GImage::JPEG:
+			return Name::declare("image/jpeg", -1);
+		case G3D::GImage::BMP:
+			return Name::declare("image/bmp", -1);
+		case G3D::GImage::ICO:
+			return Name::declare("image/vnd.microsoft.icon", -1);
+		case G3D::GImage::PNG:
+			return Name::declare("image/png", -1);
+		default:
+			return Name::getNullName();
+		}
+	}
+}
+
+void SoundItem::browse()
+{
+	CString filter;
+	filter.LoadString(0x86);
+	CFileDialog dialog(TRUE, NULL, NULL, 0, filter, NULL, 0, TRUE);
+	if (dialog.DoModal() == IDOK)
+	{
+		if (grid->dataModel)
+			RBX::ServiceProvider::create<RBX::ContentProvider>(
+			    static_cast<const RBX::ServiceProvider*>(grid->dataModel));
+		RBX::Soundscape::SoundId id =
+		    RBX::registerImageContent(std::ifstream(dialog.GetPathName(), std::ios::in | std::ios::binary),
+		        RBX::Name::declare("audio/x-wav", -1));
+		applyValue(id);
+	}
+}
+
+void TextureItem::browse()
+{
+	CString filter;
+	filter.LoadString(0x84);
+	CFileDialog dialog(TRUE, NULL, NULL, 0, filter, NULL, 0, TRUE);
+	if (dialog.DoModal() == IDOK)
+	{
+		std::ifstream stream(dialog.GetPathName(), std::ios::in | std::ios::binary);
+		if (grid->dataModel)
+			RBX::ServiceProvider::create<RBX::ContentProvider>(
+			    static_cast<const RBX::ServiceProvider*>(grid->dataModel));
+		RBX::TextureId id = RBX::registerImageContent(stream, RBX::getMimeType(dialog.GetPathName()));
+		applyValue(id);
 	}
 }

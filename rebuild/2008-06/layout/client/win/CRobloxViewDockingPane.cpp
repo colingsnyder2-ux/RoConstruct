@@ -75,13 +75,7 @@ namespace RBX
 	}
 
 	// Defining the constructor emits the vtable and the adjustor{16} deleting-destructor thunk. JointsService() and ~JointsService() are defined in DataModelInitialize.obj.
-} // namespace RBX
 
-typedef boost::shared_ptr<void> Pair;
-extern Pair global_pair;
-
-namespace RBX
-{
 	namespace Reflection
 	{
 		template void MemberDescriptorContainer<PropertyDescriptor>::mergeMembers(

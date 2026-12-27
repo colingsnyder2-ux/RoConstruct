@@ -92,11 +92,6 @@ namespace RBX
 		}
 	}
 
-// Bodies that need World::EThrottle
-// stay guarded by NATIVE_DEBUGSETTINGS_PENDING and are checked only against a generated header copy (pending-build-only,
-// not counted). Remaining blocker: native v8world/World2008.h now declares EThrottle / environmentalThrottle, but this
-// (class RBX::World redefinition, C2011, when World2008.h is also included); PartInstance.h only needs `class World;`.
-
 	const char sDebugSettings[] = "DebugSettings"; // 0082dfb8
 
 	template<class C, class D, const char* N>

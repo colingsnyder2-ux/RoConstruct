@@ -1,37 +1,23 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CMainFrame.h"
-#include "util/standardout.h"
 #include "util/scopedassign.h"
-#include <G3D/Vector2int16.h>
 
 #include "CRenderSettings.h"
-#include "v8datamodel/BrickColor.h"
 #include "v8datamodel/ToolsPart.h"
 #include "util/FileSystem.h"
-#include <atlbase.h>
-#include "util/Log.h"
 #include <GLG3D/Texture.h>
 #include <GLG3D/VARArea.h>
-#include <Controls/XTColorDialog.h>
-#include <G3D/Color3uint8.h>
 #include "CPatchedControlComboBox.h"
 #include "CRobloxControlColorSelector.h"
 #include "CWrapperView.h"
 #include "COutputView.h"
-#include "CRobloxReportView.h"
 #include "CWebToolbox.h"
-#include "CDataModelPropGrid.h"
-#include "util/boost.hpp"
 #include "LoginRenewer.h"
 #include "MyXTPCommandBars.h"
 #include "v8datamodel/DataModel.h"
-#include "v8datamodel/Selection.h"
 #include "v8datamodel/Accoutrement.h"
 #include "AppLeaves2008/DHTMLWindow2008.h"
-#include "util/Object.h"
 #include "CRobloxApp.h"
-#include "util/Name.h"
-#include "util/Object.inl"
 #include "CRobloxReportSubViews.h"
 
 DEVMODEA* findDisplayMode(DEVMODEA* volatile result, const char* deviceName, int pixels);
@@ -853,3 +839,24 @@ bool nativeLockC;
 IMPLEMENT_DYNAMIC(CDataModelPropGrid, CSelectionPropGrid)
 
 CDataModelPropGrid::CDataModelPropGrid() {}
+
+IMPLEMENT_DYNCREATE(MyXTPCommandBars, CXTPCommandBars)
+
+CXTPToolBar* MyXTPCommandBars::AddCustomBar(LPCTSTR caption, UINT id, BOOL tearOff)
+{
+	CXTPToolBar* bar = CXTPCommandBars::AddCustomBar(caption, id, tearOff);
+	if (id == 0x3ed)
+		bar->EnableDocking(0x10);
+	return bar;
+}
+
+IMPLEMENT_XTP_CONTROL(CPatchedControlComboBox, CXTPControlComboBox)
+
+BOOL CPatchedControlComboBox::Compare(CXTPControl* pOther)
+{
+	if (!CXTPControlComboBox::Compare(pOther))
+		return FALSE;
+	return GetCount() == ((CPatchedControlComboBox*)pOther)->GetCount();
+}
+
+CPatchedControlComboBox::CPatchedControlComboBox(void) : CXTPControlComboBox(NULL) {}

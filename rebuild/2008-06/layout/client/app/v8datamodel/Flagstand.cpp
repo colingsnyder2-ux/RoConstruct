@@ -34,18 +34,7 @@ namespace RBX
 
 		return possibleLocations[index];
 	}
-}
 
-struct NativeFlagFamilyLayout
-{
-	static size_t teamColorAfterConnection()
-	{
-		return offsetof(RBX::FlagStand, teamColor) - offsetof(RBX::FlagStand, standTouched);
-	}
-	static size_t connectionSize() { return sizeof(boost::signals::scoped_connection); }
-};
-
-namespace RBX {
 FlagStandService::~FlagStandService() {}
 
 FlagStand* FlagStandService::FindStandWithFlag(Flag* f) {

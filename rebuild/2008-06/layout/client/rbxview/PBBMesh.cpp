@@ -68,18 +68,3 @@ static void releaseRef(RefCount** slot)
 	}
 	*slot = 0;
 }
-
-struct TreeNode
-{
-	TreeNode* left;
-	TreeNode* parent;
-	TreeNode* right;
-};
-
-struct Registry
-{
-	char pad0[8];
-	void** buckets;   // +8
-	int bucketCount;  // +0xc
-	char mutex[0x10]; // +0x10 (lock object)
-};

@@ -393,7 +393,7 @@ namespace RBX
 		return false;
 	}
 
-	// 0066dd90 (not exact: same size, x87 scheduling of the snap normal differs; see the recorder)
+	// 0066dd90 (not exact: same size, x87 scheduling of the snap normal differs)
 	bool RunDragger::moveDragPart()
 	{
 		const G3D::CoordinateFrame& snapCoord = snapInfo.snap->getCoordinateFrame();

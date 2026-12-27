@@ -8,9 +8,6 @@ void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHa
 // 00592780. Callees: XmlElement::findAttribute(name_referent) 0057c2b0, XmlNameValuePair::getValue(InstanceHandle&)
 // 0057c6e0, InstanceHandle::getTarget 004915b0, map<Instance*,InstanceHandle>::operator[] 00592610 (COMDAT twin),
 // shared_ptr count assignment 004025b0. The RBXASSERTs compile out in release.
-// BLOCKER (core util/Handle.h, header owner): it declares `~InstanceHandle(void);` out of line (INFERRED header-gap
-// row), while the client inlines the shared_ptr release of h and drops the dtor of the null temporary. With that one
-// line removed in a scratch copy of util/Handle.h this body is EXACT.
 void buildIsolationMap(XmlElement* element, std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap)
 {
 	XmlAttribute* referent = element->findAttribute(name_referent);

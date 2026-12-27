@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppLeaves2008/DHTMLWindow2008.h"
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h" // CLuaHtmlView (CHtmlView base, CLuaFunction pointer +0xfc)
-#include "script/ThreadRef.h"
 #include "v8datamodel/Workspace.h"
 
 char sDHTMLWindow[] = "HtmlWindow"; // 0092c204
@@ -233,11 +232,6 @@ void nativeRegisterNames3()
 namespace RBX
 {
 	char sGameSettings[] = "GameSettings";
-
-	namespace Stats
-	{
-		extern char sStatsItem[];
-	}
 
 	namespace Soundscape
 	{

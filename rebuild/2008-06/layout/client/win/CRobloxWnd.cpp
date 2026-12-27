@@ -1,31 +1,21 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "CRobloxView.h"
 #include <atlsync.h>
 #include "CRenderSettings.h"
-#define RBX_PROFILING_MARK_NOINLINE // Mark 005c3f80 / ~Mark 005c42d0 are called out of line here
 #include "util/Profiling.h"
-#include "ViewNew/RenderBaseMesh.h"
 #include "util/DxUserInput.h"
-#include "RenderLib/ViewBase2008.h"
-#include "RbxGraphics/Adorn2008.h"
 #include "OgreRbx/VisualEngine2008.h"
-#include <OgreCamera.h>
 #include <OgreRenderWindow.h>
 #include "v8datamodel/DataModel.h"
 #include "RenderLib/ViewNew2008.h"
 #include "RbxGraphics/AdornRbxGfx2008.h"
 #include "LogManager.h"
 #include "CWorkspace.h"
-#include "util/standardout.h"
 #include "v8datamodel/DebugSettings.h"
-#include "v8datamodel/GameSettings.h"
 #include "v8datamodel/UserController.h"
 #include "RenderStatsItem2008/RenderStatsItem2008.h"
 #include <OgreAnimation.h>
 #include <OgreSceneManager.h>
-#include <shlobj.h>
 #include <GLG3D/Win32Window.h>
-#include <string>
 
 BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
 ON_WM_CREATE()
@@ -100,7 +90,6 @@ void CRobloxWnd::windowCommand()
 namespace RBX
 {
 	extern ContentProvider* guiContentProvider; // 00974d74
-	class Adorn;
 	class ContentProvider;
 }
 
@@ -737,8 +726,6 @@ std::string getFolderPath(int csidl)
 	return result;
 }
 
-#include <GLG3D/Texture.h>
-#include <GLG3D/VARArea.h>
 #include <GLG3D/DXCaps.h>
 
 CRobloxWnd::RenderStatsItem::RenderStatsItem(RenderStats* renderStats) : renderStats(renderStats)

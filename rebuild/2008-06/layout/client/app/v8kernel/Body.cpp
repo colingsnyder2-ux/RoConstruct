@@ -201,7 +201,7 @@ namespace RBX
 	// 00614670
 	float Body::kineticEnergy() const
 	{
-		// named result (the direct return schedules the matrix-row products differently; see the recorder)
+		// named result (the direct return schedules the matrix-row products differently)
 		float calc = (pv.velocity.rotational.dot(getIWorld() * pv.velocity.rotational) +
 		                 pv.velocity.linear.dot(pv.velocity.linear) * mass) /
 		             2;
@@ -356,25 +356,3 @@ namespace RBX
 		CYLINDER = 2
 	};
 }
-
-struct VecLike
-{
-	void** proxy;
-	int pad[2];
-	void* first;
-	void* last;
-	void* end;
-};
-
-struct EnumDescPartType
-{
-	void* vfptr;
-	char base[0x2c];
-	char mapA[0x20];
-	char mapB[0x20];
-	VecLike v0;
-	VecLike v1;
-	VecLike v2;
-	VecLike v3;
-	VecLike v4;
-};

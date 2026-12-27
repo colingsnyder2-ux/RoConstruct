@@ -5,22 +5,13 @@
 #include "CInstanceExplorer.h"
 #include "CSettingsExplorer.h"
 #include "v8datamodel/Selection.h"
-#include <boost/get_pointer.hpp>
 #include "v8datamodel/GlobalSettings.h"
 #include "InsertDecal.h"
-#include "StandardVerbs.h"
 #include "InsertObject.h"
-#include <string>
-#include <afxwin.h>
-#include <afxdlgs.h>
-#include <fstream>
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Decal.h"
-#include "util/ContentProvider.h"
 #include "util/ImageContent.h"
 #include "v8datamodel/Workspace.h"
-#include <stdexcept>
-#include <G3D/format.h>
 #include "CInsertObjectDialog.h"
 #include "util/scopedassign.h"
 

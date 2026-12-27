@@ -1,20 +1,14 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxTreeCtrl.h"
 #include "v8tree/InstanceEvents.h"
-#include "v8tree/Instance.h"
 #include "v8tree/PropertyChanged.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Selection.h"
 #include "reflection/Metadata.h"
-#include <boost/bind.hpp>
-#include <algorithm>
-#include <vector>
 #include "CSelectionTreeCtrl.h"
 #include "CRobloxDoc.h"
-#include "util/Object.h"
 #include "v8datamodel/Workspace.h"
 #include "CRobloxApp.h"
-#include "script/Script.h"
 #include "util/scopedassign.h"
 
 namespace RBX

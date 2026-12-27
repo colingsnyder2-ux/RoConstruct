@@ -24,6 +24,7 @@ using WinHttp::WinHttpSendRequest;
 #include <boost/iostreams/copy.hpp>
 #include <boost/iostreams/filter/gzip.hpp>
 #include "util/ContentProvider.h"
+#include <boost/iostreams/stream_buffer.hpp>
 
 // Device class names from the RTTI of their boost.iostreams buffers: .?AV?$indirect_streambuf@VWiniInetRequest_source@@ / .?AV?$stream_buffer@VWiniInetRequest_source@@ (sic) and
 // .?AV?$stream_buffer@UString_sink@@. read() shares one failure block for both early exits (hence the goto) and
@@ -783,3 +784,8 @@ namespace RBX
 		}
 	}
 }
+
+template class boost::iostreams::stream_buffer<boost::iostreams::basic_null_device<char, boost::iostreams::output>,
+    std::char_traits<char>, std::allocator<char>, boost::iostreams::output>;
+template class boost::iostreams::stream_buffer<boost::iostreams::basic_null_device<char, boost::iostreams::input>,
+    std::char_traits<char>, std::allocator<char>, boost::iostreams::input>;

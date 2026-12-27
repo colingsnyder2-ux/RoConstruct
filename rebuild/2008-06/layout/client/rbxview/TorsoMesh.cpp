@@ -463,7 +463,3 @@ namespace RBX
 		}
 	}
 }
-
-#pragma float_control(precise, on, push)
-
-#pragma float_control(pop)

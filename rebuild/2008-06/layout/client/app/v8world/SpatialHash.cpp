@@ -841,13 +841,3 @@ bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b)
 }
 
 // INFERRED: free helper next to Inferred_00659460.cpp (cell index of a point at a hash level): 006594b0 (94 B, cdecl,
-
-namespace RBX
-{
-	struct CellBounds
-	{
-		G3D::Vector3 lo, hi;
-
-		CellBounds(const G3D::Vector3& l, const G3D::Vector3& h) : lo(l), hi(h) {}
-	}; // INFERRED: six floats at +0..0x14
-}

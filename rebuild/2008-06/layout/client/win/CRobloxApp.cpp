@@ -135,7 +135,6 @@ template class IObjectSafetyRobloxImpl<CWorkspace, 1>;
 #include "CAboutRobloxDialog.h"
 #include "CIDEDocManager.h"
 #include "CScriptDoc.h"
-#include "script/Script.h"
 #include "CRobloxDoc.h"
 #include "v8datamodel/DebugSettings.h"
 #include "CMainFrame.h"
@@ -143,20 +142,11 @@ template class IObjectSafetyRobloxImpl<CWorkspace, 1>;
 #include "VersionInfo.h" // PJ Naughter CVersionInfo
 #include "AuthoringSettings.h"
 #include "AppLeaves2008/RobloxCrashReporter2008.h"
-#include "util/ContentProvider.h"
 #include "v8datamodel/GameSettings.h"
 #include "CRobloxCommandLineInfo.h"
 #include "CBrowserDocManager.h"
-#include "AppLeaves2008/RbxDocTemplates2008.h"
-#include <afxpriv.h>
-#include <algorithm>
-#include <sstream>
-#include <boost/bind.hpp>
 #include "util/Http.h"
-#include "reflection/reflection.h"
 #include "AppLeaves2008/EventHandler2008.h"
-#include <shlwapi.h>
-#include <atlpath.h>
 #include <direct.h>
 #include <string>
 #include "CBrowserDoc.h"
@@ -164,7 +154,6 @@ template class IObjectSafetyRobloxImpl<CWorkspace, 1>;
 #include "CBrowserView.h"
 #include <boost/thread/once.hpp>
 #include <boost/thread/tss.hpp>
-#include <afxtempl.h>
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/Backpack.h"
 #include "v8datamodel/BodyColors.h"
@@ -773,56 +762,11 @@ CString nativeCrashReportText;
 #pragma comment(linker, "/alternatename:?nativeRegisterNames1@@YAXXZ=?classDescriptor@?$Described@VDHTMLWindow@@$1?sDHTMLWindow@@3PADAV?$NonFactoryProduct@VInstance@RBX@@$1?sDHTMLWindow@@3PADA@RBX@@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ")
 #pragma comment(linker, "/alternatename:?nativeRegisterNames2@@YAXXZ=?classDescriptor@?$Described@VDHTMLWindowService@@$1?sDHTMLWindowService@@3PADAV?$FactoryProduct@VDHTMLWindowService@@VInstance@RBX@@$1?sDHTMLWindowService@@3PADA@RBX@@@Reflection@RBX@@SAAAVClassDescriptor@23@XZ")
 
-std::string archiveFile(const char* file, std::string folder)
-{
-	ATL::CPath destination(file);
-	destination.RemoveFileSpec();
-	destination.Append(folder.c_str());
-	if (!destination.FileExists())
-		_mkdir(destination);
-	ATL::CPath filename(file);
-	filename.StripPath();
-	destination.Append(filename);
-	if (!MoveFileA(file, destination))
-		DeleteFileA(file);
-	return std::string(destination);
-}
-
 CBrowserDocManager::CBrowserDocManager()
 {
 	browserTemplate = new CSingleDocTemplate(
 	    0xb9, RUNTIME_CLASS(CBrowserDoc), RUNTIME_CLASS(CBrowserFrameWnd), RUNTIME_CLASS(CPlayBrowserView));
 	AddDocTemplate(browserTemplate);
-}
-
-const char* currentThreadName();
-
-LogManager::LogManager(const char* label) : log(0), threadId(GetCurrentThreadId()), name(label) {}
-
-ThreadLogManager::ThreadLogManager() : LogManager(currentThreadName()) {}
-
-namespace
-{
-	boost::thread_specific_ptr<ThreadLogManager>* threadLogs;
-	boost::once_flag threadLogsOnce = BOOST_ONCE_INIT;
-
-	void initializeThreadLogs()
-	{
-		static boost::thread_specific_ptr<ThreadLogManager> storage;
-		threadLogs = &storage;
-	}
-}
-
-ThreadLogManager* currentThreadLogManager()
-{
-	boost::call_once(initializeThreadLogs, threadLogsOnce);
-	ThreadLogManager* manager = threadLogs->get();
-	if (!manager)
-	{
-		manager = new ThreadLogManager;
-		threadLogs->reset(manager);
-	}
-	return manager;
 }
 
 void w5_carray_insert(CArray<int, int>& a)

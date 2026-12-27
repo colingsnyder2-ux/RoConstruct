@@ -793,13 +793,7 @@ namespace RBX
 			}
 		} while ((int)desiredState != (int)backendToolState);
 	}
-}
 
-#pragma float_control(precise, on, push)
-#pragma float_control(pop)
-
-namespace RBX
-{
 	char sToolMouseCommand[] = "ToolMouseCommand";
 
 	ToolMouseCommand::ToolMouseCommand(Workspace* workspace, Tool* tool) : Base(workspace), tool(shared_from(tool)) {}

@@ -2,14 +2,7 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
 #include "AppLeaves2008/DHTMLWindowService2008.h"
-#include "security/SecurityContext.h"
-#include <algorithm>
-#include <stdexcept>
-#include <boost/bind.hpp>
-#include <G3D/format.h>
 #include "v8datamodel/DataModel.h"
-#include "AppLeaves2008/EventHandler2008.h"
-#include "util/standardout.h"
 
 namespace
 {
@@ -18,7 +11,6 @@ namespace
 	{
 		return true;
 	}
-
 }
 
 CLuaHtmlView::Binder::PropBinding::PropBinding(

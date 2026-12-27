@@ -3,14 +3,8 @@
 //    jmp to a dummy" hook: LoadLibrary("kernel32.dll"), GetProcAddress("SetUnhandledExceptionFilter"), then write
 //    E9 <rel32 to the dummy> over its entry with WriteProcessMemory(GetCurrentProcess()). The exe's dummy target 005f2310 is a
 //    folded `xor eax,eax; ret 4`.
-//  - RBX::SetThreadName 00595a80: a flag byte (00949874) guards an empty __try/__except(CONTINUE_EXECUTION) body; the usual
-//    RaiseException(0x406D1388) thread-name notification is compiled out in this build.
-// INFERRED: the dummy filter and the empty-body SetThreadName shape follow the disassembly; no original source.
+// INFERRED: the dummy filter follows the disassembly; no original source.
 #include "Network/CrashReporter.h"
-#include <G3D/GImage.h>
-#include "util/ImageContent.h"
-#include <afxdlgs.h>
-#include "CRobloxDoc.h"
 
 bool WriteFileWithDirectories(const char* path, char* data, unsigned dataLength);
 void AddSlash(char* input);
@@ -105,48 +99,19 @@ BOOL PreventSetUnhandledExceptionFilter()
 	return WriteProcessMemory(GetCurrentProcess(), entry, jump, sizeof(relative) + 1, &written);
 }
 
-namespace RBX
+LONG WINAPI CrashExceptionFilter(_EXCEPTION_POINTERS* ExceptionInfo)
 {
-	bool threadNamingEnabled; // 00949874
-
-	void SetThreadName(DWORD, const char*)
-	{
-		if (threadNamingEnabled)
-		{
-			__try
-			{
-			}
-			__except (EXCEPTION_CONTINUE_EXECUTION)
-			{
-			}
-		}
-	}
-
-	const Name& getMimeType(const char* filename)
-	{
-		switch (G3D::GImage::resolveFormat(filename))
-		{
-		case G3D::GImage::JPEG:
-			return Name::declare("image/jpeg", -1);
-		case G3D::GImage::BMP:
-			return Name::declare("image/bmp", -1);
-		case G3D::GImage::ICO:
-			return Name::declare("image/vnd.microsoft.icon", -1);
-		case G3D::GImage::PNG:
-			return Name::declare("image/png", -1);
-		default:
-			return Name::getNullName();
-		}
-	}
+	return CrashReporter::singleton->ProcessException(ExceptionInfo);
 }
 
-void CRobloxDoc::handle_455c30()
+#pragma auto_inline(off)
+
+void CrashReporter::Start()
 {
-	CString filter;
-	filter.LoadString(0xd0);
-	CFileDialog dialog(TRUE, "lua", NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, filter);
-	if (dialog.DoModal() == IDOK)
-		loadFile((const char*)dialog.GetPathName());
+	SetUnhandledExceptionFilter(CrashExceptionFilter);
+	PreventSetUnhandledExceptionFilter();
 }
+
+#pragma auto_inline(on)
 
 CrashReporter* CrashReporter::singleton = 0;

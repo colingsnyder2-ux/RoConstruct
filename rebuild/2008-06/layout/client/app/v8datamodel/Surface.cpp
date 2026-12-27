@@ -167,22 +167,9 @@ namespace RBX
 			_unlink(cachedFile.c_str());
 		return current;
 	}
-}
-
-// INFERRED: image-like surface; only the fields touched by the code are named.
-struct PixelBuffer
-{
-	int unk0;   // +0x00
-	int* data;  // +0x04
-	int stride; // +0x08
-	int unkC;   // +0x0c
-	int bpp;    // +0x10 (must be 4)
-};
 
 // INFERRED: despite the __thiscall hint, the code reads 8 stack args and returns with plain ret (cdecl).
 
-namespace RBX
-{
 	Controller::InputType Surface::getInput() const
 	{
 		const Primitive& prim = partInstance->primitive;

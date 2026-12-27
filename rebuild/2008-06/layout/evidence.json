@@ -5464,7 +5464,9 @@
  },
  "rebuild/2008-06/layout/client/app/gui/Button.cpp": {
   "source": "rebuild/2008-06/native-classes/WidgetButtons.cpp",
-  "build": {},
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
   "notes": [
    {
     "line": 1,
@@ -7288,16 +7290,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/gui/ArrowPanel.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/GuiWidgets2008Arrow.cpp",
-   "rebuild/2008-06/native-classes/ArrowPanel.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00656c30.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/gui/ChatOutput.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n259_client_app_gui_ChatOutput.cpp",
@@ -11664,7 +11656,7 @@
  },
  "rebuild/2008-06/layout/client/win/LogManager.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-import-length /I{headers}/variants/std-noinline-string"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/logfix /I{headers}/variants/boost-function-pod-vtable /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/std-noinline-string"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_comdat_client_win_LogManager.cpp",
@@ -13061,15 +13053,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/win/MainLogManager.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/std-noinline-string /I{headers}"
-  },
-  "sources": [
-   "rebuild/2008-06/native-classes/MainLogManagerRecovery.cpp",
-   "rebuild/2008-06/native-classes/MainLogManagerState.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/reflection/Signal.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/signal"
@@ -14315,23 +14298,6 @@
    "rebuild/2008-06/native-classes/CRobloxReportSubViews.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/win/MyXTPCommandBars.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/MyXTPCommandBars.cpp",
-   "rebuild/2008-06/native-classes/CPatchedControlComboBox.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/Boost.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/ThreadNameStorage.cpp",
@@ -15252,21 +15218,6 @@
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_BlockBlockContact.cpp",
    "rebuild/2008-06/native-classes/Leaves2008BlockBlockContact.cpp",
    "rebuild/2008-06/native-classes/ContactManagerStats.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/BoostNullStreams.cpp": {
-  "source": "rebuild/2008-06/native-classes/BoostNullStreams2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD",
-     "// Boost 1.34.1 null-stream implementations; inactive pending identity and runtime proof."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/CreateRenderDevice.cpp": {
@@ -18330,7 +18281,7 @@
  },
  "rebuild/2008-06/layout/client/win/MainFrm.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/fillcolor-inline"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string /I{headers}/variants/mfc-noinline-pcxstr-isempty /I{headers}/variants/fillcolor-inline"
   },
   "notes": [
    {
@@ -18538,63 +18489,6 @@
   "sources": [
    "rebuild/2008-06/native-classes/FilteredSelectionFactory.cpp",
    "rebuild/2008-06/native-classes/FilteredSelectionService.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/win/XItem.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 7,
-    "text": [
-     "// 00437850: slot 58 is the SDK's virtual CXTPPropertyGridItemBool::GetBool."
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// 00437860: slot 57 is the SDK's virtual SetBool."
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// 00437920"
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// 00437970"
-    ]
-   },
-   {
-    "line": 41,
-    "text": [
-     "// 0043b4e0",
-     "// near-miss: original calls the imported CString::IsEmpty (mfc90 #4311) and keeps the result in ebx; header inline IsEmpty() compiles to GetLength()==0 (35 vs 37 B)"
-    ]
-   },
-   {
-    "line": 45,
-    "text": [
-     "// 0043a280"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/XItemBoolColor3.cpp",
-   "rebuild/2008-06/native-classes/CPropGrid_enum_recovery.cpp",
-   "rebuild/2008-06/native-classes/PropertyGridNumericValues.cpp",
-   "rebuild/2008-06/native-classes/CPropertyGridItemBrickColor.cpp",
-   "rebuild/2008-06/native-classes/Fn_00437a20.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/gui/ChatOutputOnEvent.cpp": {

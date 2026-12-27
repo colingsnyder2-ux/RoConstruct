@@ -1167,8 +1167,7 @@ namespace RBX
 		for (int i = 0; i < 6; i++)
 		{
 			SurfaceType type = part.surfaceType[i];
-			// The native util/SurfaceType.h (core header) does not yet declare ROTATE / ROTATE_P.
-			// util/SurfaceType.h order (ROTATE, ROTATE_V, ROTATE_P); header proposal filed.
+			// util/SurfaceType.h order (ROTATE, ROTATE_V, ROTATE_P).
 			if (type >= 6 && type <= 8)
 			{
 				Draw::constraint(part, adorn, i, controllerColor);

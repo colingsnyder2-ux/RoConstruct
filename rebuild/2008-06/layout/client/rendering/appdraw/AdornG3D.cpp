@@ -263,8 +263,3 @@ namespace RBX
 		rd->setBlendFunc(G3D::RenderDevice::BLEND_ONE, G3D::RenderDevice::BLEND_ZERO, G3D::RenderDevice::BLENDEQ_ADD);
 	}
 }
-
-#pragma float_control(precise, on, push)
-
-// INFERRED: atexit destructor stub for g_0097dad4 at 0x801470
-#pragma float_control(pop)

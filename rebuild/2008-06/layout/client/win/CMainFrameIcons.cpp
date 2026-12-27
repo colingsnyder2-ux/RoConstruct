@@ -15,10 +15,7 @@
 #include "v8datamodel/DataModel.h"
 #include "v8tree/Verb.h"
 #include "v8datamodel/Accoutrement.h"
-#include "v8datamodel/ModelInstance.h"
-#include "v8datamodel/FlagStand.h"
 #include "v8datamodel/HistoryRecord.h"
-#include "util/Object.inl"
 extern "C" __declspec(dllimport) BOOL WINAPI FreeResource(HGLOBAL);
 static __declspec(noinline) bool loadIcon(
     CXTPImageManager* imageManager, UINT id, const char* name, XTPImageState state);

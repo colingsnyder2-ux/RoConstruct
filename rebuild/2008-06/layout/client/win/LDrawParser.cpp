@@ -2,7 +2,6 @@
 #include "util/LDrawParser.h"
 #include "util/LDrawEntities.h"
 #include <fstream>
-#include "reflection/Metadata.h"
 
 namespace RBX
 {

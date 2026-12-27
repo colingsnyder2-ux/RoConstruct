@@ -85,8 +85,6 @@ bool isReplicator(boost::shared_ptr<RBX::Instance> instance)
 	return dynamic_cast<RBX::Network::Replicator*>(instance.get()) != NULL;
 }
 
-typedef bool (*InstancePredicate)(boost::shared_ptr<RBX::Instance>);
-
 typedef int (RBX::Network::Server::*ServerIntGetter)() const;
 
 // 007f1cf0: the dynamic initializer of the "Port" descriptor (object 00970f78): PropDescriptor<Server, int>

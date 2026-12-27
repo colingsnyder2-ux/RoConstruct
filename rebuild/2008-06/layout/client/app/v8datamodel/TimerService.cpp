@@ -65,16 +65,3 @@ namespace RBX
 		Notifier<RunService, Heartbeat>::connect(runService, this);
 	}
 }
-
-#pragma float_control(precise, on, push)
-
-// 0048e810
-
-// 005d8740
-
-// 005d88d0
-
-// 0045b820: ServiceProvider::callDoGetClassIndex<RBX::ControllerService>, a 5-byte jump to 0045b2b0. The functions that pass this thunk to call_once then declare the class name "ControllerService", the name of RBX::ControllerService
-
-// 004969f0: ServiceProvider::callDoGetClassIndex<RBX::Teams>, a 5-byte jump to 004962f0. The functions that pass this thunk to call_once then declare the class name "Teams", the name of RBX::Teams
-#pragma float_control(pop)

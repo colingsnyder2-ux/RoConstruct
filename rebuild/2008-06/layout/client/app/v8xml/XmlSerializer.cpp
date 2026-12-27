@@ -588,10 +588,6 @@ void TextXmlWriterWithEmbeddedContent::serializeNode(const XmlElement* xmlNode, 
 // std::map<RBX::InstanceHandle, int> members emitted by the CopyVerb unit (00413d70..00414370; the map is the
 // clipboard/copy handle-index map, see ClipboardActions.cpp). Identity: registry decorated names.
 //   00413d70 _Tree::erase(const_iterator) (765 B, ehhandler 007de842)   00414370 _Tree::_Erase (104 B)
-// BLOCKED by core util/Handle.h: it declares `~InstanceHandle(void);` out of line (INFERRED header-gap row), while both
-// bodies inline the shared_ptr release (lock xadd -1, vtable +4/+8). Measured with a scratch Handle.h without that
-// line: 00413d70, 00414370, 007de842 and ~InstanceHandle / ~pair COMDAT 00600660 EXACT. Drop the guard once the
-// util/Handle.h owner removes the declaration.
 // Not instantiated here: the other copies (_Lbound 0057c270, insert 0057cc20 / 0057cb30) are COMDAT twins of
 // 00496560 / 00498b20 / 00498300, already exact in GuidRegistryConstructor.cpp (registry twin naming).
 

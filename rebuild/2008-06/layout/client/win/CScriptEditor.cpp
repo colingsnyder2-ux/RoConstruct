@@ -485,27 +485,10 @@ void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged ev
 		RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged>::marshal(source, event);
 }
 
-// Inactive 2008-06 recovery: the MarshaledListener<..>::EventData rows CScriptEditor.cpp instantiates
-// (application range 00460000..0046c000, between ~CScriptEditor's MarshaledListener members 00464970..00464a40
-// and its ctor 00465010).
-//
-// CScriptEditor (native CScriptEditor.h, read-only) derives MarshaledListener<Instance, PropertyChanged> at +0xf0
-// and MarshaledListener<RunService, RunState> at +0x114; their marshal bodies allocate the EventData objects
-// (00464ea0 new(0x18) for Instance / PropertyChanged, 00464f80 new(0x14) for RunService / RunState; checked by the
-// recorder's layout probe). Vtables 0081b390 / 0081b39c (RTTI), base EventDataBase (vtable 0080f860).
-// The template bodies come from the native util/MarshaledListener.h; this unit only names the two
-// specialisations the binary emits here.
-// BLOCKED (whole unit, compiler error since the auto-save commit 742ee5c22a): util/MarshaledListener.h has a stray
-// `}` (plus a duplicated INFERRED comment) after releaseMarshalWindow that closes namespace RBX before the
-// MarshaledListener template (C2143 at its line 26). Proposal to the util/ header owner: delete those added lines.
-// Trial with that one fix in a scratch copy: EventData ctor 00464af0 IDENTICAL (with the inline copy
-// constructors below); onEvent 004649f0 parked (see the instantiation comment).
-// line 1 now carries the CScriptEditor.cpp flags (the unit had prose there, which builds without /O2).
-// Scratch build with the MarshaledListener.h fix and these flags: RunService EventData execute 00464d70 and ctor
-// 00464b60 IDENTICAL; Instance/PropertyChanged marshal 00464ea0 (92 B, same size) differs only in the PropertyChanged
-// copy order (target loads both event dwords before `sub esp, 8` and stores +4 before +0), the same copy question
-// as the parked onEvent 004649f0. TmplInst_00464d70.cpp, which repeated the RunService EventData instantiation, now
-// only points here.
+// The MarshaledListener<..>::EventData types CScriptEditor instantiates (between ~CScriptEditor's members
+// 00464970..00464a40 and its ctor 00465010). CScriptEditor derives MarshaledListener<Instance, PropertyChanged> at
+// +0xf0 and MarshaledListener<RunService, RunState> at +0x114; their marshal bodies allocate the EventData objects
+// (00464ea0 new(0x18), 00464f80 new(0x14)). Vtables 0081b390 / 0081b39c (RTTI), base EventDataBase (vtable 0080f860).
 #include "util/MarshaledListener.h"
 #include "v8tree/PropertyChanged.h"
 #include "util/RunStateOwner.h"

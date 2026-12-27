@@ -1,17 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
-#include "CDeclarationView.h"
-#include "reflection/function.h"
-#include "reflection/property.h"
-#include "reflection/signal.h"
-#include "reflection/enumconverter.h"
 #include "reflection/Metadata.h"
-#include <G3D/format.h>
-#include <boost/bind.hpp>
-#include <boost/ref.hpp>
-#include <algorithm>
-#include <string>
-#include "reflection/type.h"
 #include "reflection/type.inl"
 #include "CObjectBrowser.h"
 

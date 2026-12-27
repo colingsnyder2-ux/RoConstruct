@@ -1,42 +1,26 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afxwin.h>
-#include <afxole.h>
-#include <afxcmn.h>
-#include <afxext.h>
-#include <afxmt.h>
 #include <XTToolkitPro.h>
-#include <sstream>
 #include <boost/iostreams/copy.hpp>
-#include "util/NativeContentProvider.h"
 #include "CRobloxDoc.h"
 #include "CWorkspace.h"
 #include "v8datamodel/DataModel.h"
 #include "script/ScriptContext.h"
-#include "util/StandardOut.h"
-#include <afxdlgs.h>
-#include <afxpriv.h>
-#include "v8xml/XmlElement.h"
 #include "v8xml/SerializerV2.h"
-#include "v8tree/Verb.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "v8datamodel/Visit.h"
-#include "CSaveToRobloxDialog.h"
 #include "StandardVerbs.h"
-#include "util/RunStateOwner.h"
 #include "util/FileSystem.h"
 #include "util/Log.h"
 #include "Network/Players.h"
 #include "CUploadPlaceDialog.h"
-#include <exception>
-#include <fstream>
-#include <shlobj.h>
-#include <shlwapi.h>
 #include "util/LDrawParser.h"
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
 #include "ActiveDocView.h"
+
+extern template void boost::iostreams::detail::basic_buffer<char>::resize(int);
 
 IMPLEMENT_DYNCREATE(CRobloxDoc, CDocument)
 
@@ -895,4 +879,13 @@ void setActiveDocument(bool active, CRobloxDoc* document)
 		for (std::set<ActiveDocView*>::iterator it = activeDocViews.begin(); it != activeDocViews.end(); ++it)
 			(*it)->update(activeDocDataModel, previous);
 	}
+}
+
+void CRobloxDoc::handle_455c30()
+{
+	CString filter;
+	filter.LoadString(0xd0);
+	CFileDialog dialog(TRUE, "lua", NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, filter);
+	if (dialog.DoModal() == IDOK)
+		loadFile((const char*)dialog.GetPathName());
 }

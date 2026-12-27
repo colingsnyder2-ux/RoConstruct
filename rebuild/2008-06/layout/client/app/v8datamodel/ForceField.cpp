@@ -9,9 +9,9 @@ namespace RBX
 {
 	char sForceField[] = "ForceField"; // 0095c3a8 (.data; doDeclare 005bf9c0, classDescriptor 005c0400)
 
-	// 005c0400: the Described<ForceField, sForceField, FactoryProduct<...> >::classDescriptor row called by the
+	// 005c0400: the Described<ForceField, sForceField, FactoryProduct<...> >::classDescriptor, called by the
 	// 005c3ca0 class-registration constructor (same static-local ClassDescriptor(parent, name) shape as the other
-	// rows in the class-registration block).  sForceField is the 2008 char[] (.data at 0095c3a8), not a QBDB array.
+	// entries in the class-registration block).  sForceField is the 2008 char[] (.data at 0095c3a8), not a QBDB array.
 	template<>
 	Reflection::ClassDescriptor& Reflection::Described<ForceField, sForceField,
 	    FactoryProduct<ForceField, Instance, sForceField> >::classDescriptor()
@@ -40,7 +40,7 @@ static void renderPart(boost::shared_ptr<Instance> instance, Adorn* adorn, int c
 
 namespace RBX
 {
-	// 0062d310: first half of its function-list row (0x70 bytes).
+	// 0062d310
 	bool ForceField::hasForceField(Instance* instance)
 	{
 		for (size_t i = 0; i < instance->numChildren(); ++i)
@@ -52,7 +52,7 @@ namespace RBX
 		return false;
 	}
 
-	// 0062d380: second half of the 0062d310 row; the tail recursion is a loop in the original.
+	// 0062d380: the tail recursion is a loop in the original.
 	bool ForceField::isProtectedRecursive(Instance* instance)
 	{
 		if (hasForceField(instance))

@@ -1,17 +1,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "Network/NetworkSettings.h"
 #include "AppLeaves2008/DHTMLWindow2008.h"
 #include "CContent.h"
-#include "Network/IdSerializer.h"
 #include "stats/Stats.h"
 #include "Network/Client2008.h"
-#include "reflection/BoundFuncDesc.h"
-#include "v8datamodel/HistoryRecord.h"
 #include "reflection/reflection.inl"
-#include "util/Name.h"
-#include <afxwin.h>
-#include <boost/thread/condition.hpp>
-#include <boost/thread/xtime.hpp>
 
 char sDHTMLWindowService[] = "HtmlService"; // 0092c1f8
 

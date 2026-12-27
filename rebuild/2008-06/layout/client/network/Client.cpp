@@ -272,10 +272,6 @@ namespace RBX
 	}
 }
 
-#pragma float_control(precise, on, push)
-
-#pragma float_control(pop)
-
 #include "Network/Replicator2008.h"
 #include <MessageIdentifiers.h>
 #include "reflection/reflection.inl"

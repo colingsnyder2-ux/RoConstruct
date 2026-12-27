@@ -2,10 +2,7 @@
 #include "PropertyGridItems2008.h"
 #include "script/Script.h"
 #include "CSettingsPropGrid.h"
-#include "v8tree/Instance.h"
 #include "CPropGrid.h"
-#include "v8datamodel/DataModel.h"
-#include "CSelectionPropGrid.h"
 #include "v8datamodel/Selection.h"
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
 
@@ -179,7 +176,6 @@ namespace
 	typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, PropBinding, const std::string*>,
 	    boost::_bi::list2<boost::arg<1>, boost::_bi::value<std::string*> > >
 	    SetValueCall;
-	typedef std::list<boost::shared_ptr<PropBinding> > Bindings;
 }
 
 void AppUnit428_instantiateFunction0Ctors(const void* onChange, const void* update)

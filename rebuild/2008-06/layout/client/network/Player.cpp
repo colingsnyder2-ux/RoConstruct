@@ -248,11 +248,6 @@ namespace RBX
 	}
 }
 
-struct Chatted_Event
-{
-	int run(int a1, int a2, int a3);
-};
-
 #pragma comment(linker, "/alternatename:?run@Chatted_Event@@QAEHHHH@Z=_fn_00492890")
 
 // INFERRED: static initializer registering the "Chatted" event (message, recipient), then atexit destructor
@@ -296,27 +291,7 @@ __forceinline Payload::Payload(unsigned long value, const Argument& arg)
 		_InterlockedIncrement(&ref2->count);
 }
 
-// INFERRED: object layout (tag at +0, payload at +8)
-struct S
-{
-	void* tag;
-	unsigned long unused;
-	Payload payload;
-};
-
 // INFERRED: G3D-style Array<Vector4> append(const T&) with aliasing guard; layout {data,size,capacity}.
-
-struct Vec4
-{
-	float x, y, z, w;
-};
-
-struct Vec4Array
-{
-	Vec4* data;
-	int size;
-	int capacity;
-};
 
 namespace
 {

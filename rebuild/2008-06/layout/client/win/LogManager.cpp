@@ -9,6 +9,26 @@
 #include <direct.h>
 #include <afxdisp.h>
 #include <atlcom.h>
+#include <G3D/Log.h>
+#include "util/Guid.h"
+#include <G3D/debugAssert.h>
+#include <boost/any.hpp>
+#include <atltime.h>
+#include <algorithm>
+#include <list>
+#include <boost/thread/tss.hpp>
+#include <boost/thread/once.hpp>
+
+void __cdecl purecallHandler();
+
+// Set by MainLogManager construction and cleared during its destruction.
+MainLogManager* mainLogManager = 0;
+
+CString __stdcall logDirectory() // 00427ba0
+{
+	std::string directory = RBX::FileSystem::getUserAppDataDirectory(true, "logs");
+	return directory.c_str();
+}
 
 // 00427a20
 inline CrashReporter::CrashReporter()
@@ -44,7 +64,7 @@ LONG RobloxCrashReporter::ProcessException(EXCEPTION_POINTERS* ExceptionInfo)
 	return result;
 }
 
-std::string archiveFile(const char* path, std::string directory);
+std::string MoveRelative(const char* path, std::string directory);
 
 LogManager::~LogManager()
 {
@@ -55,9 +75,9 @@ LogManager::~LogManager()
 		delete log;
 		log = 0;
 		if (severity == RBX::Log::Error)
-			archiveFile(path.c_str(), "error\\");
+			MoveRelative(path.c_str(), "error\\");
 		else
-			archiveFile(path.c_str(), "archive\\");
+			MoveRelative(path.c_str(), "archive\\");
 	}
 }
 
@@ -85,8 +105,6 @@ HRESULT __cdecl reportWorkspaceSiteError(REFCLSID context, const std::exception&
 	reportWorkspaceStatus(1, message);
 	return ATL::AtlReportError(context, message, 0, NULL, IID_NULL, 0);
 }
-
-extern MainLogManager* mainLogManager;
 
 MainLogManager* LogManager::getMainLogManger()
 {
@@ -120,20 +138,19 @@ bool MainLogManager::hasCrashLogs() const
 	return false;
 }
 
-inline std::string MoveRelative(const char* fileName, std::string path)
+std::string MoveRelative(const char* fileName, std::string path) // 00428310
 {
 	ATL::CPath dir(fileName);
 	dir.RemoveFileSpec();
 	dir.Append(path.c_str());
-	if (!PathFileExists(dir))
-	{
+	if (!dir.FileExists())
 		_mkdir(dir);
-	}
 	ATL::CPath file(fileName);
 	file.StripPath();
 	dir.Append(file);
-	MoveFile(fileName, dir);
-	return (LPCSTR)dir;
+	if (!MoveFile(fileName, dir))
+		DeleteFile(fileName);
+	return std::string(dir);
 }
 
 std::vector<std::string> MainLogManager::archiveCrashLogs()
@@ -255,10 +272,34 @@ bool MainLogManager::handleG3DFailure(const char* expression, const std::string&
 	return false;
 }
 
-static CString __stdcall logDirectory()
+const char* currentThreadName();
+
+LogManager::LogManager(const char* label) : log(0), threadId(GetCurrentThreadId()), name(label) {}
+
+ThreadLogManager::ThreadLogManager() : LogManager(currentThreadName()) {}
+
+namespace
 {
-	std::string directory = RBX::FileSystem::getUserAppDataDirectory(true, "logs");
-	return directory.c_str();
+	boost::thread_specific_ptr<ThreadLogManager>* threadLogs;
+	boost::once_flag threadLogsOnce = BOOST_ONCE_INIT;
+
+	void initializeThreadLogs()
+	{
+		static boost::thread_specific_ptr<ThreadLogManager> storage;
+		threadLogs = &storage;
+	}
+}
+
+ThreadLogManager* currentThreadLogManager()
+{
+	boost::call_once(initializeThreadLogs, threadLogsOnce);
+	ThreadLogManager* manager = threadLogs->get();
+	if (!manager)
+	{
+		manager = new ThreadLogManager;
+		threadLogs->reset(manager);
+	}
+	return manager;
 }
 
 std::string MainLogManager::getLogPath()
@@ -275,8 +316,6 @@ std::string MainLogManager::getLogPath()
 	directory.ReleaseBuffer();
 	return std::string(static_cast<const char*>(directory));
 }
-
-ThreadLogManager* currentThreadLogManager();
 
 RBX::Log* MainLogManager::provideLog()
 {
@@ -352,4 +391,88 @@ bool loggingEnabled = true;
 void reportDocumentException(const std::exception& error)
 {
 	RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, error.what());
+}
+
+MainLogManager::~MainLogManager()
+{
+	if (G3D::Log::common())
+	{
+		std::string path = G3D::Log::getCommonLogFilename();
+		delete G3D::Log::common();
+		if (RBX::Log::aggregateWorstSeverity == RBX::Log::Error)
+			MoveRelative(path.c_str(), "error\\");
+		else
+			MoveRelative(path.c_str(), "archive\\");
+	}
+	::mainLogManager = 0;
+}
+
+MainLogManager::MainLogManager(const char* productName) : LogManager(productName)
+{
+	RBX::Guid::generateGUID(logIdentity);
+	CullLogs("\\", 32);
+	CullLogs("error\\", 32);
+	CullLogs("archive\\", 32);
+
+	std::string path = getLogPath();
+	path.erase(path.size() - 4);
+	path += "_G3D.txt";
+	new G3D::Log(path);
+
+	::mainLogManager = this;
+	RBX::Log::setLogProvider(this);
+	G3D::setAssertionHook(handleDebugAssert);
+	G3D::setFailureHook(handleG3DFailure);
+	_set_purecall_handler(purecallHandler);
+}
+
+void MainLogManager::startCrashReporter()
+{
+	std::string appName("log_");
+	appName += logIdentity;
+	appName.erase(12, std::string::npos);
+	appName.erase(4, 3);
+	crashReporter.reset(new RobloxCrashReporter(GetLogPath(), appName.c_str(), MiniDumpWithDataSegs));
+	crashReporter->Start();
+}
+
+namespace
+{
+	struct DateCompare
+	{
+		ATL::CFileTime fileTime;
+
+		DateCompare(const WIN32_FIND_DATA& data) : fileTime(data.ftCreationTime) {}
+
+		bool operator()(WIN32_FIND_DATA data) const { return fileTime < ATL::CFileTime(data.ftCreationTime); }
+	};
+}
+
+void MainLogManager::CullLogs(const char* folder, int maxLogs)
+{
+	ATL::CPath path = GetLogPath();
+	path.Append(folder);
+	path.AddBackslash();
+
+	std::list<WIN32_FIND_DATA> files;
+
+	WIN32_FIND_DATA FindFileData;
+	HANDLE hFind = FindFirstFile(path + "*.*", &FindFileData);
+	if (hFind != INVALID_HANDLE_VALUE)
+	{
+		do
+		{
+			if (!(FindFileData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY))
+			{
+				files.insert(std::find_if(files.begin(), files.end(), DateCompare(FindFileData)), FindFileData);
+			}
+		} while (FindNextFile(hFind, &FindFileData));
+	}
+
+	std::list<WIN32_FIND_DATA>::iterator iter = files.begin();
+	for (size_t i = maxLogs; i < files.size(); ++i)
+	{
+		DeleteFile(path + iter->cFileName);
+		++iter;
+	}
 }

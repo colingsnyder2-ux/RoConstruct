@@ -345,24 +345,13 @@ namespace RBX
 			setRefValue(instance, ref.get());
 		}
 	}
-}
 
 // INFERRED: 0x0069fd0e is a linker import thunk (jmp [IAT]) into rgmain.dll, not compiled code.
 // INFERRED: no class header was provided, so this declares a minimal Ogre::Renderable.
-namespace Ogre
-{
-	class Renderable
-	{
-	public:
-		virtual unsigned short getNumWorldTransforms(void) const;
-	};
-}
 
 // INFERRED: The supplied verified analog is empty. This destructor body follows
 // the native class layout, but its byte-exact code generation is unverified.
 
-namespace RBX
-{
 	inline RBX::Primitive* Humanoid::getTorsoPrimitive() const
 	{
 		PartInstance* part = getTorso();

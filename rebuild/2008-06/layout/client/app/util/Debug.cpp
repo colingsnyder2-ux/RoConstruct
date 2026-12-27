@@ -21,10 +21,3 @@ void emitCNoTrackObject()
 {
 	CComCtlWrapper w;
 }
-
-// INFERRED: this is a checked-iterator operator== (iterator base at +0, pointer at +4).
-struct CheckedIter
-{
-	void* _Container; // +0 (iterator base / proxy)
-	void* _Ptr;       // +4
-};
