@@ -59,17 +59,7 @@ namespace RBX
 		template class MeshFactory<WedgeMesh, 1>;
 		template class MeshFactory<TorsoMesh, 1>;
 		template class MeshFactory<PBBMesh, 4>;
-	}
-}
 
-template class std::_Container_base_aux_alloc_real<
-    std::allocator<std::pair<RBX::ViewNew::MeshFactory<RBX::ViewNew::WedgeMesh, 1>::TextureKey const,
-        G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh> > > >;
-
-namespace RBX
-{
-	namespace ViewNew
-	{
 		LevelBuilder::LevelBuilder(G3D::ReferenceCountedPointer<RenderBase::Mesh::Level>& level, G3D::Vector3 size,
 		    RenderSurfaceTypes surfaceTypes)
 		    : halfSize(size * 0.5f),

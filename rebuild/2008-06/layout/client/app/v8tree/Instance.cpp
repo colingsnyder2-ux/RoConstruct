@@ -431,7 +431,6 @@ namespace RBX
 	    "className", "Data", &Instance::getClassNameStr, NULL, Reflection::PropertyDescriptor::UI);
 }
 
-template class boost::shared_ptr<boost::signals::detail::signal_base_impl>;
 template class std::_Tree<std::_Tmap_traits<boost::signals::detail::stored_group,
     std::list<boost::signals::detail::connection_slot_pair,
         std::allocator<boost::signals::detail::connection_slot_pair> >,
@@ -443,8 +442,6 @@ template class std::_Tree<std::_Tmap_traits<boost::signals::detail::stored_group
     0> >;
 template class std::list<boost::signals::detail::connection_slot_pair,
     std::allocator<boost::signals::detail::connection_slot_pair> >;
-template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<AuthoringSettings, RBX::GlobalSettings::Item,
-    sAuthoringSettings>::Creator::create() const;
 
 namespace RBX
 {

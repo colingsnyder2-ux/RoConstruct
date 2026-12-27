@@ -384,17 +384,6 @@ namespace RBX
 {
 	void recoveredFrameMultiply(
 	    const G3D::CoordinateFrame& A, const G3D::CoordinateFrame& B, G3D::CoordinateFrame& out);
-#if defined(LINK_MATRIX3_GRANTS_MUL_ACCESS)
-#pragma float_control(precise, off, push)
-
-	void recoveredFrameMultiply(const G3D::CoordinateFrame& A, const G3D::CoordinateFrame& B, G3D::CoordinateFrame& out)
-	{
-		G3D::Matrix3::_mul(A.rotation, B.rotation, out.rotation);
-		out.translation = A.pointToWorldSpace(B.translation);
-	}
-
-#pragma float_control(pop)
-#endif
 }
 
 using namespace RBX;

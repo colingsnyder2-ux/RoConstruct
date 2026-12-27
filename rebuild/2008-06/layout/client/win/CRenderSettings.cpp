@@ -2,6 +2,7 @@
 // Render settings object: graphics options, their limits and display mode selection.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRenderSettings.h"
+#include "RenderLib/SceneManager2008.h"
 #include <GLG3D/DXCaps.h>
 #include "Network/NetworkSettings.h"
 #include "util/SurfaceType.h"
@@ -14,6 +15,12 @@ using RBX::Reflection::EnumPropDescriptor;
 using RBX::Reflection::PropDescriptor;
 using RBX::Reflection::BoundProp;
 using RBX::Reflection::PropertyDescriptor;
+using RBX::RenderBase::AggregatingSceneManager;
+
+inline int CRenderSettings::getAggregateSize() const
+{
+	return AggregatingSceneManager::aggregationSize;
+}
 
 static EnumPropDescriptor<CRenderSettings, CRenderSettings::GraphicsMode> prop_graphicsMode("graphicsMode", "General",
     &CRenderSettings::getGraphicsMode, &CRenderSettings::setGraphicsMode, PropertyDescriptor::STANDARD);
@@ -72,7 +79,7 @@ CRenderSettings::CRenderSettings()
       windowSize(defaultWindowSize)
 {
 	setName("Rendering");
-	aggregateSize = 1;
+	AggregatingSceneManager::aggregationSize = 1;
 }
 
 // Sets the graphics mode and notifies.
@@ -179,9 +186,9 @@ void CRenderSettings::setWindowSize(G3D::Vector2int16 value)
 void CRenderSettings::setAggregateSize(int value)
 {
 	value = std::min(1000, std::max(1, value));
-	if (value != aggregateSize)
+	if (value != AggregatingSceneManager::aggregationSize)
 	{
-		aggregateSize = value;
+		AggregatingSceneManager::aggregationSize = value;
 		raisePropertyChanged(prop_aggregateSize);
 	}
 }
@@ -362,7 +369,6 @@ namespace RBX
 
 	namespace Stats
 	{
-		template class TypedStatsItem<G3D::Stopwatch>; // vtable 0081a08c, ctor 0045ecc0, update 0045ee30
 		template class TypedStatsItem<int>;            // vtable 0081a154, ctor 0045eef0, update 0045eff0
 	}
 

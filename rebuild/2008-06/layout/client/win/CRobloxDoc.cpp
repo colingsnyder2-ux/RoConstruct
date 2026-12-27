@@ -22,8 +22,6 @@
 #include "Network/Server2008.h"
 #include "ActiveDocView.h"
 
-extern template void boost::iostreams::detail::basic_buffer<char>::resize(int);
-
 IMPLEMENT_DYNCREATE(CRobloxDoc, CDocument)
 
 // INFERRED: handler names follow the command's menu or toolbar text.

@@ -69,8 +69,6 @@ template<> const Name& Named<SurfaceTool, s##T>::getName() const { return Native
 	RBX_SURFACE_NAME(OscillateMotorTool)
 #undef RBX_SURFACE_NAME
 
-	extern template boost::shared_ptr<ModelInstance> Creatable<Instance>::create<ModelInstance>();
-
 	boost::shared_ptr<ModelInstance> Workspace::group(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
 	                                                   std::vector<boost::shared_ptr<Instance> >::const_iterator last) {
 	    boost::shared_ptr<ModelInstance> result = Creatable<Instance>::create<ModelInstance>();
@@ -216,17 +214,7 @@ namespace RBX {
 	}
 	template<> const Name& Named<ShootTool,sRocketTool>::getName() const { return NativeToolName<RocketTool>::get(); }
 	template<> const Name& Named<ShootTool,sSlingshotTool>::getName() const { return NativeToolName<SlingshotTool>::get(); }
-	// isChecked: one template body, instantiated per tool.
-	template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const {
-	    MouseCommand* command = this->dataModel->getWorkspace()->getCurrentMouseCommand();
-	    if (command) return typeid(Tool) == typeid(*command);
-	    return false;
-	}
-
 	template boost::shared_ptr<Workspace> shared_from<Workspace>(Workspace*);
-
-	template boost::shared_ptr<WorkspaceStatsItem>
-		Creatable<Instance>::create<WorkspaceStatsItem, Workspace*, World*, RunService*>(Workspace*, World*, RunService*);
 
 	char sWorkspace[] = "Workspace";
 
@@ -967,8 +955,6 @@ void RBX::Workspace::update()
 
 namespace RBX
 {
-	extern template boost::shared_ptr<PhysicsService> Creatable<Instance>::create<PhysicsService>();
-
 	double statsFPS(Profiling::CodeProfiler*);
 
 	// Builds the statistics tree of frame rate, CPU, world and physics counters.

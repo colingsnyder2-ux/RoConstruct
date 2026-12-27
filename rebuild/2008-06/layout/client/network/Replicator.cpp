@@ -598,10 +598,6 @@ namespace RBX
 			waitingRefs = rep->createChildItem("Waiting Refs");
 		}
 	}
-
-	template boost::shared_ptr<Network::Replicator::ReplicatorStatsItem> Creatable<Instance>::create<
-	    Network::Replicator::ReplicatorStatsItem, boost::shared_ptr<Network::Replicator>, RakNetStatistics*>(
-	    boost::shared_ptr<Network::Replicator>, RakNetStatistics*);
 }
 
 #ifdef REPLICATOR_HEADER_DECLARES_STATS_AND_MARKER
@@ -1784,8 +1780,5 @@ namespace RBX
 			if (property.getInstance())
 				property.setValue<T>(value);
 		}
-
-		template void serialize<G3D::Color3>(const Reflection::ConstProperty&, RakNet::BitStream&);
-		template void deserialize<G3D::Color3>(Reflection::Property&, RakNet::BitStream&);
 }
 }

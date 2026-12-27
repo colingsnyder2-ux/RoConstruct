@@ -18,7 +18,7 @@ namespace RBX
 
 	// the null name sorts before every other one. The address is among this file's functions, so the original was
 	// inline in util/Name.h and came out with its first user.
-	int Name::compare(Name& first, Name& second)
+	int Name::compare(const Name& first, const Name& second)
 	{
 		if (isNullName(&first))
 			return int(bool((unsigned char)isNullName(&second))) - 1;
@@ -64,8 +64,8 @@ void CInsertObjectDialog::OnNMDblclk(NMHDR*, LRESULT* result)
 
 int CALLBACK CInsertObjectDialog::compareItems(LPARAM first, LPARAM second, LPARAM)
 {
-	return RBX::Name::compare(const_cast<RBX::Name&>(reinterpret_cast<RBX::Instance*>(first)->getClassName()),
-	    const_cast<RBX::Name&>(reinterpret_cast<RBX::Instance*>(second)->getClassName()));
+	return RBX::Name::compare(reinterpret_cast<RBX::Instance*>(first)->getClassName(),
+	    reinterpret_cast<RBX::Instance*>(second)->getClassName());
 }
 
 // Reads the chosen class name and instance from the list.

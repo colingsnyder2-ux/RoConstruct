@@ -212,10 +212,6 @@ namespace RBX
 #include <MessageIdentifiers.h>
 #include "reflection/reflection.inl"
 
-// Both live in ServiceFind.cpp.
-
-extern template boost::shared_ptr<RBX::Instance>::~shared_ptr();
-
 namespace RBX
 {
 	template<>

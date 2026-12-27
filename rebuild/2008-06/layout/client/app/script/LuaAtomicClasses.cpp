@@ -1984,5 +1984,3 @@ int SignalConnectionBridge::disconnect(lua_State* L)
 	cnction.disconnect();
 	return 0;
 }
-
-template class RBX::Lua::Bridge<boost::signals::connection, true>;

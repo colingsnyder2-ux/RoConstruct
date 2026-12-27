@@ -220,8 +220,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-
-template RBX::Stats::TypedStatsItem<size_t>::TypedStatsItem(boost::function0<size_t>);
 template boost::shared_ptr<RBX::Stats::TypedStatsItem<float> > RBX::Creatable<RBX::Instance>::create<
     RBX::Stats::TypedStatsItem<float>, boost::function0<float, std::allocator<boost::function_base> > >(
     boost::function0<float, std::allocator<boost::function_base> >);

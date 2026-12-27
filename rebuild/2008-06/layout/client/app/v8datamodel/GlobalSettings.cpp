@@ -20,8 +20,6 @@ namespace RBX
 		return result;
 	}
 
-	template const Name& NonFactoryProduct<ServiceProvider, sGlobalSettings>::getClassName() const;
-
 	ServiceProvider::ServiceProvider() {}
 
 // INFERRED: shared_ptr control block (0x14 bytes: vtable, both counts 1, ptr = arg1). INFERRED: arg2 is the unused Creatable<Instance>::Deleter.

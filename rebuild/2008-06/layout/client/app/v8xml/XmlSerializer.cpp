@@ -581,8 +581,3 @@ void TextXmlWriterWithEmbeddedContent::serializeNode(const XmlElement* xmlNode, 
 		TextXmlWriter::serializeNode(xmlNode, depth);
 	}
 }
-
-// std::map<RBX::InstanceHandle, int>: the CopyVerb clipboard handle-index map (00413d70..00414370).
-//   00413d70 _Tree::erase(const_iterator) (ehhandler 007de842)   00414370 _Tree::_Erase
-
-template class std::map<std::string, std::string>;

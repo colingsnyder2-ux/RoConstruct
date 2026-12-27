@@ -78,8 +78,8 @@ namespace RBX
 	// Orders two ids by scope name, then by index.
 	int Guid::compare(const Guid* a, const Guid* b)
 	{
-		Name* x = a ? const_cast<Name*>(a->data.scope) : 0;
-		Name* y = b ? const_cast<Name*>(b->data.scope) : 0;
+		const Name* x = a ? a->data.scope : 0;
+		const Name* y = b ? b->data.scope : 0;
 		int r = Name::compare(*x, *y);
 		switch (r)
 		{

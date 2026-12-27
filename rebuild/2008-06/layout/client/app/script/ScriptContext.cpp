@@ -535,32 +535,6 @@ static void assignLuaValue(Property p, lua_State* L, int index)
 
 // a lot of stack space gets wasted for some reason
 
-namespace RBX
-{
-	namespace Reflection
-	{
-		// Reads a property as type T, throwing bad_cast if the type differs.
-		template<typename T>
-		T ConstProperty::getValue() const
-		{
-			const TypedPropertyDescriptor<T>* typed = dynamic_cast<const TypedPropertyDescriptor<T>*>(&getDescriptor());
-			if (typed == NULL)
-				throw std::bad_cast();
-			return typed->getValue(getInstance());
-		}
-
-		// Writes a property as type T, throwing bad_cast if the type differs.
-		template<typename T>
-		void Property::setValue(const T& value)
-		{
-			const TypedPropertyDescriptor<T>* typed = dynamic_cast<const TypedPropertyDescriptor<T>*>(&getDescriptor());
-			if (typed == NULL)
-				throw std::bad_cast();
-			typed->setValue(getInstance(), value);
-		}
-	}
-}
-
 // INFERRED: the body at 0x49eef0 only runs the Network::Peer base constructor and stores vtable
 
 namespace R = RBX::Reflection;
