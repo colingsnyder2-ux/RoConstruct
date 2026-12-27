@@ -69,33 +69,6 @@ namespace RBX
 	}
 }
 
-// INFERRED: layout of the BoundProp object as seen by the atexit destructor: vtable at +0x00, a heap-owned pointer at +0x18.
-struct BoundPropLayout
-{
-	void* vtable;
-	int pad[5];
-	void* owned;
-};
-
-extern "C" BoundPropLayout g_00977734;
-// INFERRED: base-class vtable symbol written back during destruction
-extern "C" void* g_0080b730[];
-
-extern "C" void __cdecl fn_007fe600(void)
-{
-	// INFERRED: the dynamic atexit destructor deletes the owned member, then resets the vtable
-	void* p = g_00977734.owned;
-	if (p)
-	{
-		::operator delete(p);
-	}
-	g_00977734.vtable = (void*)g_0080b730;
-}
-
-// INFERRED: ICF twins of the Team constructors in the disassembly; the body is Creatable<Instance>::create<T>() (assumed in Team.h). Not compiled or byte-checked.
-
-// INFERRED: object is a multi-vtable class (vtables at 0x00,0x10,0x14,0x20,0x24,0x44,0x64,0x84,0xa4,0xc4); this is a destructor-style vtable reset followed by a tail call to the base-class routine.
-
 template RBX::GameSettings& RBX::GlobalSettingsItem<RBX::GameSettings, RBX::sGameSettings>::singleton();
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::GameSettings, RBX::GlobalSettings::Item,
     RBX::sGameSettings>::Creator::create() const;
