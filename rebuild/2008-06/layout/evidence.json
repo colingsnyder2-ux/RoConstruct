@@ -7294,7 +7294,7 @@
  "rebuild/2008-06/layout/client/app/gui/ChatOutput.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_n259_client_app_gui_ChatOutput.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/std-noinline-string-iterators"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -15001,19 +15001,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/SparklesEffect.cpp": {
-  "source": "rebuild/2008-06/native-classes/SparklesEffect.cpp",
-  "build": {},
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// 2008-06 native RBX::Effect (inactive): its own unit 00665670..006656ac; evidence in",
-     "// native-headers/v8datamodel/Sparkles.h. Verified by tests/record_native_effects.py."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CMainFrameIcons.cpp": {
   "build": {
    "flags": "/Gy /O2 /GS- /EHsc /MD /arch:SSE2 /D_AFXDLL /D_XTP_STATICLINK /D_DLL /D_LIB /I{headers}/../native-classes/vendor/_patched/xtp-11.2.2-lib-imports /I{libs}/xtp-11.2.2 /I{libs}/xtp-11.2.2/Source /I{libs}/mfc-9.0/atlmfc/include"
@@ -15230,22 +15217,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CRobloxViewDockingPane.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CRobloxViewRecovery.cpp",
-   "rebuild/2008-06/native-classes/CRobloxWndAttachG3DAdorn.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0075da80.cpp",
-   "rebuild/2008-06/native-classes/Inferred_0064a3e0.cpp",
-   "rebuild/2008-06/native-classes/Inferred_0064a400.cpp",
-   "rebuild/2008-06/native-classes/Inferred_0064a4d0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004afbf0.cpp",
-   "rebuild/2008-06/native-classes/MemberDescriptorContainer_recovery.cpp",
-   "rebuild/2008-06/native-classes/Minedopenrbxclientdllrocespeonglobalpair31391fc200652c51.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  }
- },
  "rebuild/2008-06/layout/libraries/crt/StdAllocate_int.cpp": {
   "source": "rebuild/2008-06/native-classes/AllocateFix2008.cpp",
   "build": {
@@ -15310,32 +15281,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /DNOMINMAX /fp:fast /U_RELEASEASSERT /I{headers}/engine-world"
   }
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/TypedPropertyDescriptorValueOrderMember.cpp": {
-  "source": "rebuild/2008-06/native-classes/TypedPropertyDescriptorValueOrderMember2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world"
-    ]
-   },
-   {
-    "line": 28,
-    "text": [
-     "// dsfix2: original vtable slot 6 for this type is `xor al,al; ret` (0060a2f0): no string form."
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// dsfix2: original vtable slot 6 for this type is `xor al,al; ret` (0060a2f0): no string form."
-    ]
-   }
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8world/IPipelined.cpp": {
   "source": "rebuild/2008-06/native-classes/IPipelined2008.cpp",
@@ -18339,37 +18284,6 @@
    "rebuild/2008-06/native-classes/FilteredSelectionService.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/gui/ChatOutputOnEvent.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n259_client_app_gui_Fn_00650cc0.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// =============================================================================",
-     "// Fn_00650cc0.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/gui/Fn_00650cc0.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/humanoid/MovingBaseStep.cpp": {
   "source": "rebuild/2008-06/native-classes/V4_0066eb90.cpp",
   "build": {
@@ -20518,6 +20432,11 @@
  "rebuild/2008-06/layout/client/win/SDLKeys.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/uievent-native"
+  }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/Effect.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  }
 }

@@ -13,6 +13,7 @@
 #include "InsertModelFromRobloxVerb.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "Network/Players.h"
+#include "ViewG3D2008/ViewG3D2008.h"
 
 inline const RBX::Name& RBX::Verb::getName() const
 {
@@ -665,4 +666,65 @@ template<class Tool, class Base> bool TToolVerb<Tool, Base>::isChecked() const
 TOOL_VERBS(INSTANTIATE)
 #undef INSTANTIATE
 #undef TOOL_VERBS
+}
+
+void CRobloxView::showToolbox(bool show, bool notify)
+{
+	bool shown = slot_1d8 != 0; // INFERRED: bool local keeps the compare in dl (004596b5), no movzx
+	if (show == shown)
+		return;
+	if (show)
+	{
+		slot_1d8 = static_cast<CWebToolbox*>(CWebToolbox::GetThisClass()->CreateObject());
+		slot_1d8->external = RobloxDocument()->workspace;
+		slot_1d8->owner = &window;
+		CRect rect(0, 0, 0, 0);
+		if (!slot_1d8->Create(0, 0, WS_CHILD | WS_VISIBLE, rect, this, 0x413, 0))
+		{
+			slot_1d8 = 0;
+			return;
+		}
+		if (notify)
+			::SendMessageA(slot_1d8->m_hWnd, 0x364, 0, 0);
+	}
+	else
+	{
+		slot_1d8->DestroyWindow();
+		slot_1d8 = 0;
+	}
+	layout();
+}
+
+void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving event)
+{
+	if (event.service->getClassName() == "NetworkClient")
+		::PostMessageA(m_hWnd, 0x46c, 0, 0);
+	if (event.service->getClassName() == "NetworkClient" || event.service->getClassName() == "Players")
+		::PostMessageA(m_hWnd, 0x46b, 0, 0);
+	if (event.service->getClassName() == "Players")
+	{
+		RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>* listener = this;
+		RBX::Network::Players* players = static_cast<RBX::Network::Players*>(event.service.get());
+		if (players)
+			players->RBX::Notifier<RBX::Network::Players, RBX::SuperSafeChanged>::removeListener(listener);
+	}
+}
+
+// n80/n81: CXTPDockingPaneTabbedContainer::IsTitleVisible cut; provider is libraries/xtp/Source/DockingPane/XTPDockingPaneTabbedContainer.cpp (XTP lib member)
+
+// 0064a4d0
+
+namespace RBX
+{
+	// Defining the constructor emits the vtable and the adjustor{16} deleting-destructor thunk. JointsService() and ~JointsService() are defined in DataModelInitialize.obj.
+
+	namespace Reflection
+	{
+		template void MemberDescriptorContainer<PropertyDescriptor>::mergeMembers(
+		    const MemberDescriptorContainer<PropertyDescriptor>*);
+		template void MemberDescriptorContainer<SignalDescriptor>::mergeMembers(
+		    const MemberDescriptorContainer<SignalDescriptor>*);
+		template void MemberDescriptorContainer<FunctionDescriptor>::mergeMembers(
+		    const MemberDescriptorContainer<FunctionDescriptor>*);
+	}
 }

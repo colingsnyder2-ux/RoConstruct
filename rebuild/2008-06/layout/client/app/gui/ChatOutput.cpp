@@ -3,6 +3,7 @@
 #include "v8datamodel/SafeChat.h"
 #include "v8datamodel/Teams.h"
 #include "util/Color.h"
+#include "v8datamodel/GameSettings.h"
 
 namespace RBX
 {
@@ -125,5 +126,29 @@ namespace RBX
 		}
 		else
 			userColor = Color::colorFromIndex8(stringHash(user) % 8);
+	}
+
+	void ChatOutput::onEvent(const Network::Players*, Network::ChatMessage event)
+	{
+		while (fifo.size() > (size_t)GameSettings::singleton().chatScrollLength)
+			removeOldest();
+
+		if (event.message.size() > 0 && event.message[0] == '/')
+		{
+			if (ParseCommand(event) == true) // cmp al, 1 at 00650d50 (not test al, al)
+				return;
+		}
+
+		Network::Player* localPlayer = players->getLocalPlayer();
+		if (localPlayer && localPlayer->getSuperSafeChat())
+			return;
+
+		bool profane = filter.ContainsProfanity(event.message);
+		if (localPlayer && event.source.get() != localPlayer && profane)
+			return;
+
+		ChatLine* line = new ChatLine(event.source.get(), event.message, time + 60.0f);
+		line->profane = false;
+		fifo.push_back(line);
 	}
 }
