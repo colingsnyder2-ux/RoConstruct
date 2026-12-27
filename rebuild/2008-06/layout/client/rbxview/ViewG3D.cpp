@@ -17,6 +17,8 @@
 #include "RenderLib/ViewNew2008.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Sky.h"
+#include "v8datamodel/Decal.h"
+#include "ViewNew/PartChunk.h"
 
 namespace RBX
 {
@@ -151,14 +153,6 @@ template class std::vector<G3D::Vector3, std::allocator<G3D::Vector3> >;
 
 namespace RBX
 {
-	class Texture : public Instance
-	{
-	};
-
-	class Decal : public Instance
-	{
-	};
-
 	template<class T>
 	inline T* w0(T* p)
 	{
@@ -408,30 +402,6 @@ namespace RBX
 	namespace ViewNew
 	{
 		class ViewRbxGfx;
-
-		class Part
-		{
-			char storage[0xf0];
-
-		public:
-			Part(const boost::shared_ptr<PartInstance>&, ViewBase*);
-		};
-
-		class Texture
-		{
-			char storage[0x108];
-
-		public:
-			Texture(RBX::Texture*, PartInstance*, ViewBase*);
-		};
-
-		class Decal
-		{
-			char storage[0x108];
-
-		public:
-			Decal(RBX::Decal*, PartInstance*, ViewBase*);
-		};
 
 		// Creates render objects for new parts and their textures.
 		void ViewRbxGfx::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> instance)

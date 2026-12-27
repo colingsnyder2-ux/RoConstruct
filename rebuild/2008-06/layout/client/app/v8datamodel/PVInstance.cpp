@@ -251,46 +251,7 @@ namespace RBX
 
 	// empty body; member teardown gives it: legacyOffset (scoped_ptr +0x19c), TopPVController (+0x170), then Instance::~Instance 0055a540. INFERRED: no explicit statements needed.
 	PVInstance::~PVInstance() {}
-}
 
-// INFERRED: the vendor g3d-6.09 code was built with /fp:fast; the pragma below approximates it.
-#pragma float_control(precise, off, push)
-
-namespace
-{
-	struct Vector3
-	{
-		float x, y, z;
-
-		Vector3() : x(0.0f), y(0.0f), z(0.0f) {}
-
-		Vector3(float ax, float ay, float az) : x(ax), y(ay), z(az) {}
-
-		// INFERRED: float-wise copy (the original copies via the FPU, not integer moves).
-		Vector3(const Vector3& v) : x(v.x), y(v.y), z(v.z) {}
-
-		// Copies the three vector components.
-		Vector3& operator=(const Vector3& v)
-		{
-			x = v.x;
-			y = v.y;
-			z = v.z;
-			return *this;
-		}
-
-		// INFERRED: Vector3::zero() is inlined with its own static guard bit.
-		static const Vector3& zero()
-		{
-			static const Vector3 v(0.0f, 0.0f, 0.0f);
-			return v;
-		}
-	};
-}
-
-#pragma float_control(pop)
-
-namespace RBX
-{
 	// Walks up to the outermost placeable parent.
 	PVInstance* PVInstance::getTopLevelPVParent()
 	{

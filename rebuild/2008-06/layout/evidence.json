@@ -17976,7 +17976,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/RocketTurn.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_0062e530.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+   "flags": "/I{headers}/gyro86-shadow /I{headers}/variants/part-embedded /I{headers}/engine-world /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
   },
   "notes": [
    {
@@ -18431,7 +18431,7 @@
  "rebuild/2008-06/layout/client/app/humanoid/Balancing.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_fp_0066e6a0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/engine-world"
   },
   "notes": [
    {

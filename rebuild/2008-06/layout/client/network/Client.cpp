@@ -7,33 +7,6 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		template<typename CallbackSignature>
-		class SignalDescImpl<3, CallbackSignature> : public TSignalDesc<CallbackSignature>
-		{
-		public:
-			class GenericSlotAdapter
-			{
-				boost::shared_ptr<GenericSlotWrapper> wrapper;
-
-			public:
-				GenericSlotAdapter(GenericSlotWrapper*);
-				void operator()(typename boost::function_traits<CallbackSignature>::arg1_type,
-				    typename boost::function_traits<CallbackSignature>::arg2_type,
-				    typename boost::function_traits<CallbackSignature>::arg3_type);
-			};
-
-		protected:
-			SignalDescImpl(ClassDescriptor& classDescriptor, const char* name) : TSignalDesc(classDescriptor, name) {}
-
-			virtual boost::signals::connection connectGeneric(
-			    SignalInstance*, GenericSlotWrapper*, boost::signals::connect_position) const;
-
-		public:
-			void fire(SignalSource* source, typename boost::function_traits<CallbackSignature>::arg1_type arg1,
-			    typename boost::function_traits<CallbackSignature>::arg2_type arg2,
-			    typename boost::function_traits<CallbackSignature>::arg3_type arg3);
-		};
-
 		template<typename Class>
 		class SignalDesc<Class, void(std::string, int, std::string)>
 		    : public SignalDescImpl<3, void(std::string, int, std::string)>
@@ -57,14 +30,14 @@ namespace RBX
 			}
 		};
 
-		template<typename CallbackSignature>
-		SignalDescImpl<3, CallbackSignature>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* w) : wrapper(w)
+		template<int N, typename CallbackSignature>
+		SignalDescImpl<N, CallbackSignature>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* w) : wrapper(w)
 		{
 		}
 
 		// Packs the three signal arguments into a list for a script slot.
-		template<typename CallbackSignature>
-		void SignalDescImpl<3, CallbackSignature>::GenericSlotAdapter::operator()(
+		template<int N, typename CallbackSignature>
+		void SignalDescImpl<N, CallbackSignature>::GenericSlotAdapter::operator()(
 		    typename boost::function_traits<CallbackSignature>::arg1_type a1,
 		    typename boost::function_traits<CallbackSignature>::arg2_type a2,
 		    typename boost::function_traits<CallbackSignature>::arg3_type a3)
@@ -76,8 +49,8 @@ namespace RBX
 			wrapper->execute(args);
 		}
 
-		template<typename CallbackSignature>
-		boost::signals::connection SignalDescImpl<3, CallbackSignature>::connectGeneric(
+		template<int N, typename CallbackSignature>
+		boost::signals::connection SignalDescImpl<N, CallbackSignature>::connectGeneric(
 		    SignalInstance* instance, GenericSlotWrapper* wrapper, boost::signals::connect_position pos) const
 		{
 			return static_cast<typename TSignalDesc<CallbackSignature>::TSignalInstance*>(instance)->connect(
@@ -347,8 +320,8 @@ namespace RBX
 
 	namespace Reflection
 	{
-		template<typename CallbackSignature>
-		void SignalDescImpl<3, CallbackSignature>::fire(SignalSource* source,
+		template<int N, typename CallbackSignature>
+		void SignalDescImpl<N, CallbackSignature>::fire(SignalSource* source,
 		    typename boost::function_traits<CallbackSignature>::arg1_type arg1,
 		    typename boost::function_traits<CallbackSignature>::arg2_type arg2,
 		    typename boost::function_traits<CallbackSignature>::arg3_type arg3)

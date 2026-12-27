@@ -659,27 +659,3 @@ namespace RBX
 	static Reflection::BoundFuncDesc<ChangeHistoryService, void(), 0> desc_Undo(
 	    &ChangeHistoryService::unplay, "Undo", Reflection::FunctionDescriptor::AnyCaller);
 }
-
-#pragma float_control(precise, on, push)
-
-// INFERRED: no class headers were provided, so the layout is reconstructed from the disassembly offsets.
-// Unwind state numbers and exact byte output have not been checked against the original.
-
-namespace PlayerNativeMaterial
-{
-	class MaterialFactory
-	{
-		// INFERRED: pointee type only affects the shared refcount-release code, so one stand-in covers all four.
-		G3D::ReferenceCountedPointer<G3D::ReferenceCountedObject> megaTexture;
-		G3D::ReferenceCountedPointer<G3D::ReferenceCountedObject> surfacesTexture;
-		G3D::ReferenceCountedPointer<G3D::ReferenceCountedObject> fileMeshTexture;
-		G3D::ReferenceCountedPointer<G3D::ReferenceCountedObject> fileMeshMaterial;
-
-	public:
-		~MaterialFactory();
-	};
-
-	MaterialFactory::~MaterialFactory() {}
-}
-
-#pragma float_control(pop)

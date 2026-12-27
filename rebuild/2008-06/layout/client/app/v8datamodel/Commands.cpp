@@ -14,6 +14,8 @@
 #include "v8world/ContactManager.h"
 #include "tool/MegaDragger.h"
 #include "v8datamodel/Feature.h"
+#include "Network/Client2008.h"
+#include "Network/Server2008.h"
 
 RBX::StandardVerbs::~StandardVerbs() {}
 
@@ -246,21 +248,6 @@ namespace RBX
 	}
 
 	void recordCameraHistory(const char*, const Instance*);
-
-	namespace Network
-	{
-		class Client
-		{
-		public:
-			static bool clientIsPresent(const Instance*, bool);
-		};
-
-		class Server
-		{
-		public:
-			static bool serverIsPresent(const Instance*, bool);
-		};
-	}
 
 	// Throws when a network client that is not the server tries an edit command.
 	static __declspec(noinline) void checkRunPermissions(Instance* instance)
