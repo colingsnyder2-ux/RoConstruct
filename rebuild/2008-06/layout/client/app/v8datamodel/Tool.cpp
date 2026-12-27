@@ -269,13 +269,13 @@ namespace RBX
 		Instance::readProperty(propertyElement, binder);
 	}
 
-	void Tool::downFrom_InCharacter()
+	__declspec(noinline) void Tool::downFrom_InCharacter()
 	{
 		characterChildAdded.disconnect();
 		characterChildRemoved.disconnect();
 	}
 
-	void Tool::downFrom_HasTorso()
+	__declspec(noinline) void Tool::downFrom_HasTorso()
 	{
 		torsoChildAdded.disconnect();
 		torsoChildRemoved.disconnect();

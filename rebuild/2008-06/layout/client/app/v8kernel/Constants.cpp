@@ -177,7 +177,7 @@ namespace RBX
 		}
 		else
 		{
-			force = width * (1.0f / 7.0f) * MAX_LEGO_JOINT_FORCES_MEASURED[6];
+			force = MAX_LEGO_JOINT_FORCES_MEASURED[6] * (width / 7.0f);
 		}
 
 		force *= 0.5f;

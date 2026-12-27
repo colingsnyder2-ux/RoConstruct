@@ -184,7 +184,8 @@ namespace RBX
 			if (RigidJoint::isRigidJoint(start))
 				return static_cast<RigidJoint*>(start);
 
-			start = getNextJoint(static_cast<Joint*>(start));
+			Joint* next = getNextJoint(static_cast<Joint*>(start));
+			start = next;
 		}
 
 		return NULL;
@@ -364,8 +365,8 @@ namespace RBX
 	// 005e7470 (INFERRED name, Primitive2008.h; callers 00669b83 / 00669b9a): depth of the body (+0xa0) in its body tree, parent +0x14 inline, rest via Body getDepth 005e7370.
 	int Primitive::getBodyDepth() const
 	{
-		const Body* parent = body->getParent();
-		return parent ? parent->getDepth() + 1 : 1;
+		Body* b = body;
+		return b->getParent() ? b->getParent()->getDepth() + 1 : 1;
 	}
 
 	// surfaceType[id] at +0xb8 + 4 * id.

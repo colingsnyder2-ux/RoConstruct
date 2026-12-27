@@ -194,8 +194,8 @@ namespace RBX
 		{
 			const G3D::Vector3& v = (*this)[i];
 			float temp = (v - point).dot(normal);
-			min = G3D::min(min, temp);
-			max = G3D::max(max, temp);
+			min = std::min(min, temp);
+			max = std::max(max, temp);
 		}
 	}
 

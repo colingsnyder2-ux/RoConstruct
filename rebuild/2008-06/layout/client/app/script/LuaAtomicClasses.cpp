@@ -1511,7 +1511,7 @@ int ObjectBridge::callMemberFunction(lua_State* L)
 
 	if (!fd->isMemberOf(instance.get()))
 		throw std::runtime_error(G3D::format(
-		    "The function %s is not a member of \"%s\"", fd->name.c_str(), instance->classDescriptor().name.c_str()));
+		    "The function %s is not a member of \"%s\"", fd->name.c_str(), instance->getDescriptor().name.c_str()));
 
 	LuaArguments2008 args(L, 1);
 	fd->execute(instance.get(), args);

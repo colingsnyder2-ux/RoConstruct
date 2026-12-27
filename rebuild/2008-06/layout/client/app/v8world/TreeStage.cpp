@@ -163,8 +163,6 @@ namespace RBX
 	// Tells downstream stages the assembly is being removed and marks it dirty.
 	void TreeStage::dirtyAssemblyAndRemove(Assembly* a)
 	{
-		if (!a)
-			return;
 		if (a->inPipeline() && a->downstreamOfStage(this))
 		{
 			static_cast<AssemblyStage*>(getDownstream())->onAssemblyRemoving(a);
@@ -175,8 +173,6 @@ namespace RBX
 	// Drops an assembly from the dirty set and from the pipeline.
 	void TreeStage::eraseDirtyAssembly(Assembly* a)
 	{
-		if (!a)
-			return;
 		assemblies.erase(a);
 		if (a->inPipeline())
 		{
@@ -187,7 +183,7 @@ namespace RBX
 	}
 
 	// Removes an assembly from the stage and deletes it.
-	void TreeStage::eraseDirtyAssemblyAndDelete(Assembly* a)
+	__declspec(noinline) void TreeStage::eraseDirtyAssemblyAndDelete(Assembly* a)
 	{
 		if (!a)
 			return;

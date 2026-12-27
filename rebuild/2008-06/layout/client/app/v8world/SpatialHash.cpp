@@ -531,8 +531,7 @@ namespace RBX
 
 	Extents SpatialHash::hashGridToRealExtents(int level, const G3D::Vector3& hashGrid)
 	{
-		float size = (float)(gridSize << level);
-		return Extents(hashGrid * size, G3D::Vector3(hashGrid.x + 1.0f, hashGrid.y + 1.0f, hashGrid.z + 1.0f) * size);
+		return Extents(hashGrid * (float)(gridSize << level), (hashGrid + G3D::Vector3(1, 1, 1)) * (float)(gridSize << level));
 	}
 
 	Vector3int32 SpatialHash::realToHashGrid(const G3D::Vector3& realPoint)
@@ -701,28 +700,11 @@ namespace RBX
 		if (node)
 		{
 			freeTreeNodes = node->next;
-			node->refCount = 0;
-			node->level = 0xffff;
-			node->hashId = -1;
-			node->next = NULL;
-			node->childMask = 0;
-			for (int i = 0; i < 8; ++i)
-				node->children[i] = 0xffff;
+			node->reset();
 		}
 		else
 		{
-			node = new SpatialTreeNode;
-			if (node)
-			{
-				node->gridId = Vector3int32(0, 0, 0);
-				node->level = 0xffff;
-				node->refCount = 0;
-				node->hashId = -1;
-				node->next = NULL;
-				node->childMask = 0;
-				for (int i = 0; i < 8; ++i)
-					node->children[i] = 0xffff;
-			}
+			node = new SpatialTreeNode();
 			++field0;
 		}
 		node->refCount = 0;
