@@ -113,27 +113,6 @@ namespace RBX
 			Side deform;
 			buildFace<NORM_Z>(deform, G3D::Vector2int16(1, 1), purpose);
 		}
-
-		PBBMesh::PBBMesh(const G3D::Vector3& size, NormalId decalFace)
-		{
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
-			    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
-			levels.push_back(level);
-
-			PBBBuilder builder(level, size, RenderSurfaceTypes());
-			builder.buildFace(decalFace, LevelBuilder::Decal);
-		}
-
-		PBBMesh::PBBMesh(const G3D::Vector3& size, NormalId textureFace, const G3D::Vector2& studsPerTile)
-		{
-			G3D::ReferenceCountedPointer<RenderBase::Mesh::Level> level =
-			    new RenderBase::Mesh::Level(G3D::RenderDevice::QUADS);
-			levels.push_back(level);
-
-			PBBBuilder builder(level, size, RenderSurfaceTypes());
-			builder.textureScale = mapToUvw_Legacy(size, textureFace).xy() * 2.0f / studsPerTile;
-			builder.buildFace(textureFace, LevelBuilder::Decal);
-		}
 	}
 
 	const G3D::Vector3& Face::operator[](int i) const

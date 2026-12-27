@@ -21,7 +21,7 @@
 #define NATIVE_IPIPELINED2008_DONOR
 #include "v8world/Joints2008.h"
 #include "v8datamodel/JointInstance.h"
-// 004b2b80 ?create@Creator@?$FactoryProduct@VRotate@RBX@@VJointInstance@2@$1?sRotate@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@: explicit template instantiation
+// 004b2b80
 #include "util/RunStateOwner.h"
 #include "util/Object.inl"
 

@@ -516,3 +516,10 @@ struct Node
 struct Target : public Node
 {
 };
+
+void CScriptDoc::setScript(boost::shared_ptr<RBX::Script> value) // 0044a9c0
+{
+	script = value;
+	SetTitle(value->getName().c_str());
+	UpdateAllViews(NULL, 1, NULL);
+}

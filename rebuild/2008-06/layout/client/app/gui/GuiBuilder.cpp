@@ -23,26 +23,6 @@ namespace RBX
 		init();
 	}
 
-	void GuiItem::addGuiItem(boost::shared_ptr<GuiItem> item)
-	{
-		item->setParent(this);
-	}
-
-	PercentPanel::PercentPanel(Rect::Location xLoc, Rect::Location yLoc, const G3D::Vector2 pos)
-	    : TopMenuBar(),
-	      xLocation(xLoc),
-	      yLocation(yLoc),
-	      position(pos)
-	{
-	}
-
-	TextDisplay::TextDisplay(const std::string& name, const std::string& text)
-	{
-		init();
-		setName(name);
-		label = text;
-	}
-
 	EquationDisplay::EquationDisplay(const std::string& name, const std::string& equation)
 	    : TextDisplay(name, name),
 	      equation(equation)
@@ -129,12 +109,6 @@ namespace RBX
 	}
 
 	ChatButton::ChatButton(Adorn* adorn, const std::string& name) : UnifiedImageWidget(adorn, name) {}
-
-	// 00600f90
-	RelativePanel::RelativePanel(const Layout& layout)
-	{
-		init(layout);
-	}
 
 	inline Verb* GuiBuilder::getVerb(const std::string& name)
 	{
@@ -407,22 +381,6 @@ namespace RBX
 		dataModel->getGuiRoot()->addGuiItem(buildMenu());
 		dataModel->getGuiRoot()->addGuiItem(buildRightPalette(adorn));
 		dataModel->getGuiRoot()->addGuiItem(buildControlHud(adorn, 20));
-	}
-
-	// 00573cb0
-	TopMenuBar::TopMenuBar(const std::string& name, Layout::Style style, bool translucent)
-	{
-		layoutStyle = Layout::HORIZONTAL;
-		backdropColor = G3D::Color4::clear();
-		visible = true;
-		setName(name);
-		layoutStyle = style;
-		if (translucent)
-		{
-			// INFERRED: guarded local static (guard 00974e50 bit 0, storage 00974e40); the same 0.6f grey as GuiItem::translucentBackdrop() may be what the original inlined here.
-			static G3D::Color4 c(0.6f, 0.6f, 0.6f, 0.6f);
-			backdropColor = c;
-		}
 	}
 
 	MenuSpacer::MenuSpacer(float a, float b)

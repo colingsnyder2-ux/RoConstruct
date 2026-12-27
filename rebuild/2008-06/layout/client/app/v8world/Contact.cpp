@@ -6,6 +6,8 @@
 #include "leaves2008/BlockBlockContact2008.h"
 #include "v8kernel/Kernel2008.h"
 #include "v8kernel/Constants.h"
+#include "v8world/ContactManager.h"
+#include "v8world/SpatialHash.h"
 
 namespace RBX
 {
@@ -423,17 +425,6 @@ namespace RBX
 		c = NULL;
 	}
 
-	ContactConnector::ContactConnector(float _k, float _kNeg, float _kFriction) : geoPair()
-	{
-		k = _k;
-		kNeg = _kNeg;
-		kFriction = _kFriction;
-		frictionOffset = G3D::Vector3::zero();
-		firstApproach = 0;
-		threshold = 0;
-		forceMagLast = 0;
-	}
-
 	bool BallBlockContact::computeIsColliding(float overlapIgnored)
 	{
 		int onBorder;
@@ -603,8 +594,6 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-#include "v8world/ContactManager.h"
-#include "v8world/SpatialHash.h"
 
 namespace RBX
 {

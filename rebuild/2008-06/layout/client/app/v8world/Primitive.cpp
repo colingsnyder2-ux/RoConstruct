@@ -7,6 +7,9 @@
 #include "v8world/IMoving.h"
 #include "v8world/World2008.h"
 #include "v8world/Primitive2008.h"
+#include "v8kernel/Constants.h"
+#include "v8world/Ball2008.h"
+#include "v8world/Block2008.h"
 
 namespace RBX
 {
@@ -256,14 +259,7 @@ namespace RBX
 		lastEdge->setIndex(owner, index);
 		e->setIndex(owner, -1);
 	}
-}
 
-#include "v8kernel/Constants.h"
-#include "v8world/Ball2008.h"
-#include "v8world/Block2008.h"
-
-namespace RBX
-{
 	void Primitive::setSurfaceType(NormalId index, SurfaceType value)
 	{
 		if (surfaceType[index] != value)
@@ -353,7 +349,7 @@ namespace RBX
 	}
 
 	// 005e7470 (INFERRED name, Primitive2008.h; callers 00669b83 / 00669b9a): depth of the body (+0xa0) in its body tree, parent +0x14 inline, rest via Body getDepth 005e7370.
-	// NEAR MISS (26 B, register choice only). Byte-identical if Body2008.h defines getDepth inline.
+	// Not exact (register choice only): needs Body::getDepth inline.
 	int Primitive::getBodyDepth() const
 	{
 		const Body* parent = body->getParent();
@@ -631,5 +627,18 @@ namespace RBX
 	void Primitive::setVelocity(const Velocity& vel)
 	{
 		body->setVelocity(vel);
+	}
+
+	// 005e7ce0
+	Joint* Primitive::getJoint(Primitive* p0, Primitive* p1)
+	{
+		Primitive* smaller = p0->joints.edges.size() < p1->joints.edges.size() ? p0 : p1;
+		Primitive* other = smaller == p0 ? p1 : p0;
+		for (int i = 0; i < smaller->joints.edges.size(); ++i)
+		{
+			if (smaller->joints.otherPrimitives[i] == other)
+				return static_cast<Joint*>(smaller->joints.edges[i]);
+		}
+		return NULL;
 	}
 }

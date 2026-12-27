@@ -30,13 +30,6 @@ namespace RBX
 	bool hitMoveHandles(const Extents&, const G3D::Ray&, G3D::Vector3&, NormalId&);
 	void recordCameraHistory(const char*, const Instance*);
 
-	AxisMoveTool::AxisMoveTool(Workspace* w)
-	    : Named<ArrowToolBase, sAxisMoveTool>(w),
-	      cursor("ArrowCursor"),
-	      dragging(false)
-	{
-	}
-
 	template<>
 	MouseCommand* TToolVerb<AxisMoveTool, RunStateVerb>::newMouseCommand()
 	{
@@ -92,79 +85,6 @@ namespace RBX
 				return true;
 		}
 		return false;
-	}
-
-	MouseCommand* AxisMoveTool::onMouseDown(const UIEvent& event)
-	{
-		G3D::Vector3 point;
-		NormalId face;
-		if (hitHandle(event, point, face))
-		{
-			mouseDownView = event.mousePosition;
-			axis = face % 3;
-			dragPoint = Math::toGrid(point, axisMoveGrid());
-			dragRay = G3D::Ray::fromOriginAndDirection(dragPoint, normalIdToVector3(face));
-			capture();
-			return this;
-		}
-		return ArrowToolBase::onMouseDown(event);
-	}
-
-	void AxisMoveTool::onMouseMove(const UIEvent& event)
-	{
-		if (!dragging && (G3D::Vector2(event.mousePosition) - G3D::Vector2(mouseDownView)).length() > 4.0f)
-		{
-			ServiceClient<FilteredSelection<PVInstance> > selection(workspace);
-			megaDragger.reset(new MegaDragger(0, selection->items(), workspace));
-			megaDragger->startDragging();
-			megaDragger->alignAndCleanParts();
-			dragging = true;
-		}
-		if (dragging && megaDragger->anyDragPartAlive())
-		{
-			G3D::Vector3 hit = Math::closestPointOnRay(dragRay, getUnitMouseRay(event));
-			hit = Math::toGrid(hit, axisMoveGrid());
-			G3D::Vector3 delta = Math::toGrid(hit - dragPoint, axisMoveGrid());
-			if (delta != G3D::Vector3::zero())
-			{
-				megaDragger->continueDragging();
-				G3D::Vector3 moved = megaDragger->safeMoveAlongLine(delta);
-				if (moved != G3D::Vector3::zero())
-					dragPoint = Math::toGrid(dragPoint + moved, axisMoveGrid());
-			}
-		}
-	}
-
-	void AxisMoveTool::render2d(Adorn* adorn)
-	{
-		Extents box;
-		if (bounds(box))
-		{
-			G3D::CoordinateFrame frame(box.center());
-			G3D::Vector3 size = box.size();
-			DrawAdorn::handles2d(size, frame, workspace->getGCamera(), adorn, G3D::Color3::orange());
-		}
-	}
-
-	MouseCommand* AxisMoveTool::isSticky() const
-	{
-		return new AxisMoveTool(workspace);
-	}
-
-	void AxisMoveTool::onMouseIdle(const UIEvent& event)
-	{
-		ArrowToolBase::onMouseIdle(event);
-		if (captured())
-			cursor = "DragCursor";
-		else
-		{
-			G3D::Vector3 point;
-			NormalId face;
-			if (hitHandle(event, point, face))
-				cursor = "ResizeCursor";
-			else
-				cursor = ArrowToolBase::getCursorName();
-		}
 	}
 
 	ModelTool::ModelTool(Workspace* workspace) : MouseCommand(workspace) {}
@@ -804,5 +724,19 @@ RBX_MOTOR_TOOL(OscillateMotorTool, Controller::SIN_INPUT)
 		ServiceProvider::create<ContentProvider>(workspace)->load(
 		    ContentId::fromAssets("Fonts\\SlingshotPellet.rbxm"), result);
 		return boost::shared_static_cast<PartInstance>(result.front());
+	}
+
+	void ResizeTool::render3dAdorn(Adorn* adorn)
+	{
+		ServiceClient<Selection> selection(static_cast<Instance*>(workspace));
+		std::vector<boost::shared_ptr<Instance> >::const_iterator it;
+		for (it = selection->selection->begin(); it != selection->selection->end(); ++it)
+		{
+			if (PartInstance* part = dynamic_cast<PartInstance*>(it->get()))
+			{
+				DrawAdorn::handles3d(part->getPartSizeXml(), part->getCoordinateFrame(), adorn, HANDLE_RESIZE,
+				    workspace->getGCamera().getCoordinateFrame().translation);
+			}
+		}
 	}
 }

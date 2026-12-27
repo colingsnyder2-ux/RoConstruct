@@ -1,6 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/object.h"
 #include "G3D/Vector3.h"
+#include "reflection/signal.inl"
 
 namespace RBX
 {
@@ -80,16 +81,9 @@ namespace RBX
 	namespace Reflection
 	{
 		GenericSlotWrapper::~GenericSlotWrapper() {}
-	}
-}
 
 // same shape (INFERRED: execute() with an empty vector<any>; no exe address for these instances, no byte proof).
-#include "reflection/signal.inl"
 
-namespace RBX
-{
-	namespace Reflection
-	{
 		template<class S>
 		SignalDescImpl<0, S>::GenericSlotAdapter::GenericSlotAdapter(GenericSlotWrapper* wrapper) : wrapper(wrapper)
 		{

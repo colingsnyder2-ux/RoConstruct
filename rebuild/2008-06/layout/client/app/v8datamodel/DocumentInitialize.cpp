@@ -59,8 +59,6 @@ namespace RBX
 
 	void recordCameraHistory(const char*, const Instance*);
 
-	CameraVerb::CameraVerb(std::string name, Workspace* ws) : Verb(ws, name), workspace(ws), selection(ws) {}
-
 	bool FixedCameraCommand::isChecked() const
 	{
 		Camera* camera = workspace->getCamera();
@@ -87,30 +85,6 @@ namespace RBX
 	bool CameraZoomExtentsCommand::isEnabled() const
 	{
 		return true;
-	}
-
-	bool CameraTiltUpCommand::isEnabled() const
-	{
-		Camera* camera = workspace->getCamera();
-		return camera->canTilt(-1);
-	}
-
-	bool CameraTiltDownCommand::isEnabled() const
-	{
-		Camera* camera = workspace->getCamera();
-		return camera->canTilt(1);
-	}
-
-	bool CameraZoomInCommand::isEnabled() const
-	{
-		Camera* camera = workspace->getCamera();
-		return camera->canZoom(1);
-	}
-
-	bool CameraZoomOutCommand::isEnabled() const
-	{
-		Camera* camera = workspace->getCamera();
-		return camera->canZoom(-1);
 	}
 
 // ClipboardObject is an empty nonvirtual native base: RTTI offset is exactly
@@ -157,8 +131,6 @@ public:
 protected:
 	virtual boost::shared_ptr<Decal> createInstance();
 };
-
-InsertObject::InsertObject(DataModel* dm) : RunStateVerb("Insert Object", dm) {}
 
 class InsertService : public RunStateVerb
 {

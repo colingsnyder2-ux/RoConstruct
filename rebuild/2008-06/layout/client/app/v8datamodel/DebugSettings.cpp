@@ -300,8 +300,8 @@ namespace RBX
 		}
 	}
 
-	// 00565da0. Not counted exact: identity-registry also names 00565d40 and 00448ed0 setAssertAction (library-replay
-	// evidence); by source order and its int global 0x97ac54 / prop 0x9744f4, 00565d40 is setEnvironmentalThrottle (proposal).
+	// 00565da0. identity-registry also names 00565d40 and 00448ed0 setAssertAction; by source order and its int
+	// global 0x97ac54 / prop 0x9744f4, 00565d40 is setEnvironmentalThrottle.
 	void DebugSettings::setAssertAction(Debugable::AssertAction value)
 	{
 		if (value != Debugable::assertAction)

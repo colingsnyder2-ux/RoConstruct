@@ -636,19 +636,6 @@ namespace RBX
 		max = realToHashGrid(level, extents.max());
 	}
 
-	// 005e7ce0
-	Joint* Primitive::getJoint(Primitive* p0, Primitive* p1)
-	{
-		Primitive* smaller = p0->joints.edges.size() < p1->joints.edges.size() ? p0 : p1;
-		Primitive* other = smaller == p0 ? p1 : p0;
-		for (int i = 0; i < smaller->joints.edges.size(); ++i)
-		{
-			if (smaller->joints.otherPrimitives[i] == other)
-				return static_cast<Joint*>(smaller->joints.edges[i]);
-		}
-		return NULL;
-	}
-
 //: the constructor 0064d300 and the scalar deleting destructor
 // 0064d380 (the destructor is inline; vtable 0084b174 is emitted here).
 

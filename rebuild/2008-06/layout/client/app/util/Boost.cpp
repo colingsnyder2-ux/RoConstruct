@@ -18,6 +18,8 @@
 #include "v8datamodel/ModelInstance.h"
 #include <mbctype.h>
 #include <ddraw.h>
+#include <boost/thread/detail/config.hpp>
+#include "timeconv.inl"
 
 namespace RBX
 {
@@ -48,7 +50,7 @@ namespace RBX
 		{
 		}
 
-		// 00595ae0 ??1ThreadPrioritySetter@RBX@@QAE@XZ (registry)
+		// 00595ae0
 		~ThreadPrioritySetter()
 		{
 			if (success)
@@ -170,16 +172,12 @@ MK(RBX::ScriptContext, 1)
 MK(RBX::Stats::TypedStatsItem<bool>, 2)
 MK(RBX::FilteredSelection<RBX::Instance>, 3)
 
-#include <boost/thread/detail/config.hpp>
-
 #if defined(BOOST_HAS_WINTHREADS)
 #if !defined(BOOST_NO_THREADEX)
 #endif
 #elif defined(BOOST_HAS_MPTASKS)
 
 #endif
-
-#include "timeconv.inl"
 
 #if defined(BOOST_HAS_WINTHREADS)
 #include "boost/thread/detail/tss_hooks.hpp"

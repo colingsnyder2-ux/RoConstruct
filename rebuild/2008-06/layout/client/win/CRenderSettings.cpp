@@ -247,7 +247,7 @@ template CRenderSettings& RBX::GlobalSettingsItem<CRenderSettings, sRenderSettin
 // INFERRED: field names are guesses. The 0x144/0x148 offsets come from the disassembly.
 // The descriptor at 0x0096d448 is an unknown global, so it is declared as an extern.
 
-// 00448220: explicit instantiation of the class the body at 00448220 stores the vftable of (RTTI identity)
+// 00448220
 
 G3D::Vector2int16 CRenderSettings::getFullscreenSize() const
 {

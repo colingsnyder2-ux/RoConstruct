@@ -10,6 +10,7 @@
 #include "Network/Players.h"
 #include "v8xml/SerializerV2.h"
 #include "v8world/ContactManager.h"
+#include "tool/MegaDragger.h"
 
 RBX::StandardVerbs::~StandardVerbs() {}
 
@@ -823,12 +824,7 @@ namespace RBX
 		recordCameraHistory(getName().c_str(), workspace.get());
 		state->setDirty(true);
 	}
-}
 
-#include "tool/MegaDragger.h"
-
-namespace RBX
-{
 	void recordCameraHistory(const char*, const Instance*);
 
 	void MoveUpSelectionVerb::doIt(IDataState* state)
@@ -993,4 +989,30 @@ namespace RBX
 		recordCameraHistory(getName().c_str(), workspace.get());
 		state->setDirty(true);
 	}
+
+	bool CameraTiltUpCommand::isEnabled() const
+	{
+		Camera* camera = workspace->getCamera();
+		return camera->canTilt(-1);
+	}
+
+	bool CameraTiltDownCommand::isEnabled() const
+	{
+		Camera* camera = workspace->getCamera();
+		return camera->canTilt(1);
+	}
+
+	bool CameraZoomInCommand::isEnabled() const
+	{
+		Camera* camera = workspace->getCamera();
+		return camera->canZoom(1);
+	}
+
+	bool CameraZoomOutCommand::isEnabled() const
+	{
+		Camera* camera = workspace->getCamera();
+		return camera->canZoom(-1);
+	}
+
+	CameraVerb::CameraVerb(std::string name, Workspace* ws) : Verb(ws, name), workspace(ws), selection(ws) {}
 }

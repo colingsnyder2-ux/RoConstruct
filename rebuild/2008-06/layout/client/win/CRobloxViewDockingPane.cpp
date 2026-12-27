@@ -50,30 +50,12 @@ void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving even
 	}
 }
 
-// 0045d850
-
-void CRobloxWnd::attachG3DAdorn()
-{
-	RBX::ViewBase* view = new RBX::ViewNew::ViewG3D(dataModelPtr);
-	slot_b0.reset(view);
-
-	RBX::Adorn* adorn = new RBX::AdornG3D(renderDevice.get());
-	slot_b4.reset(adorn);
-}
-
 // n80/n81: CXTPDockingPaneTabbedContainer::IsTitleVisible cut; provider is libraries/xtp/Source/DockingPane/XTPDockingPaneTabbedContainer.cpp (XTP lib member)
 
 // 0064a4d0
 
 namespace RBX
 {
-	void CleanStage::onEdgeAdded(Edge* edge)
-	{
-		edge->putInStage(this);
-		if (edge->getPrimitive(0) && edge->getPrimitive(1) && edge->getPrimitive(0) != edge->getPrimitive(1))
-			static_cast<CleanStage*>(getDownstream())->onEdgeAdded(edge);
-	}
-
 	// Defining the constructor emits the vtable and the adjustor{16} deleting-destructor thunk. JointsService() and ~JointsService() are defined in DataModelInitialize.obj.
 
 	namespace Reflection

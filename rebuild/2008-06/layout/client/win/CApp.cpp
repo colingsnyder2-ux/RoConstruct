@@ -171,7 +171,8 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 			break;
 		}
 		case PlayWindowType: {
-			doc = static_cast<PlayApp*>(app)->getPlay(); // 0044bbf0: needs a CRobloxApp.h declaration (proposal)
+						doc = static_cast<PlayApp*>(app)->getPlay(); // 0044bbf0
+
 			workspace = doc->workspace;
 			POSITION pos = doc->GetFirstViewPosition();
 			if (pos)

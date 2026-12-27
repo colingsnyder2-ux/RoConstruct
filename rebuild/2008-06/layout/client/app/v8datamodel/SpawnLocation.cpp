@@ -138,4 +138,10 @@ namespace RBX
 			spawnerService->UnregisterSpawner(this);
 		}
 	}
+
+	// 005d2320
+	void SpawnerService::ClearSpawners()
+	{
+		spawners.clear();
+	}
 }

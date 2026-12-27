@@ -270,3 +270,11 @@ template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::LocalBackpack, 
     RBX::sLocalBackpack>::Creator::create() const;
 template boost::shared_ptr<RBX::Object> RBX::FactoryProduct<RBX::Tool, RBX::BackpackItem, RBX::sTool>::Creator::create()
     const;
+
+namespace RBX
+{
+	bool ServiceProvider::askAddChild(const Instance* instance) const
+	{
+		return dynamic_cast<const Service*>(instance) != NULL;
+	}
+}

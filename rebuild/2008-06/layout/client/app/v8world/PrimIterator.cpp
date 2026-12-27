@@ -131,4 +131,23 @@ namespace RBX
 			answer.findEdgeOnNextPrimitive();
 		return answer;
 	}
+
+	RBX::Primitive* PrimIterator::findNextSibling(Primitive* parent, Primitive* child, SearchType searchType)
+	{
+		Joint* found = NULL;
+		Joint* joint = parent->getFirstJoint();
+		while (joint)
+		{
+			Primitive* other = joint->otherPrimitive(parent);
+			if (isParent(parent, other, joint, searchType))
+			{
+				if (other == child)
+					found = joint;
+				else if (found)
+					return other;
+			}
+			joint = parent->getNextJoint(joint);
+		}
+		return NULL;
+	}
 }

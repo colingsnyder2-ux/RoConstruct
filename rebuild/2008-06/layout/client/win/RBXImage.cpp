@@ -167,7 +167,8 @@ namespace RBX
 	    FactoryProduct<Class, DerivedClass, ClassName>::creator;
 }
 
-// One explicit instantiation per class (getCreator() is public; creator is private): it instantiates that class's creator object, initializer and atexit destructor.
+// getCreator() is public, creator private: calling it for each class emits the creator object, its initializer
+// and its atexit destructor.
 
 template const RBX::ICreator& RBX::FactoryProduct<RBX::Accoutrement, RBX::Instance, RBX::sAccoutrement>::getCreator();
 template const RBX::ICreator& RBX::FactoryProduct<RBX::Backpack, RBX::Hopper, RBX::sBackpack>::getCreator();

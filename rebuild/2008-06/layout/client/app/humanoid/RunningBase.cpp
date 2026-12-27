@@ -118,5 +118,28 @@ namespace RBX
 				}
 			}
 		}
+
+	void RunningBase::onStep(float dt, Controller* controller)
+	{
+		desiredAltitude = getDesiredAltitude();
+		Velocity floor = getFloorVelocity(dt);
+		floorVelocity = floor.linear;
+		floorRotationalVelocity = floor.rotational.y;
+		desiredVelocity = computeWalkVelocity();
+		desiredYRotation = 0.0f;
+		if (!desiredVelocity.isZero())
+		{
+			Humanoid* humanoid = getHumanoid();
+			desiredYRotation =
+			    Math::radWrap(Math::getHeading(desiredVelocity) - humanoid->getTorsoHeading()) * 8.0f;
+			if (floorFound)
+			{
+				float speed = desiredVelocity.length();
+				desiredVelocity.x *= 0.7f;
+				desiredVelocity.y = speed * 0.7f;
+				desiredVelocity.z *= 0.7f;
+			}
+		}
 	}
+}
 }

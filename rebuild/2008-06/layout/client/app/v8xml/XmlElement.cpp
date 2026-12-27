@@ -442,3 +442,6 @@ void XmlNameValuePair::replaceHandles(const std::map<RBX::Instance*, RBX::Instan
 			*handleValue = iter->second;
 	}
 }
+
+// 0058fff0
+XmlWriter::XmlWriter(std::ostream& stream) : stream(stream) {}

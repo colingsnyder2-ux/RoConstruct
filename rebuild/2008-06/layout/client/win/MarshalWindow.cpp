@@ -48,7 +48,7 @@ namespace RBX
 	}
 
 // Narrow include: util/MarshalWindow.h (CMarshalWindow) instead of util/MarshaledListener.h, whose stray '}'
-// (core header, proposal filed) breaks every includer. The two declarations below match MarshaledListener.h exactly.
+// breaks every includer. The two declarations below match MarshaledListener.h exactly.
 
 	CMarshalWindow* __cdecl acquireMarshalWindow();
 	void __cdecl releaseMarshalWindow(CMarshalWindow*);

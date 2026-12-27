@@ -649,7 +649,7 @@ namespace RBX
 }
 
 #pragma float_control(precise, on, push)
-// 0058a310 ?_Buynode@?$_Tree@V?$_Tmap_traits@PAVInstance@RBX@@UHistoryItem@2@U?$less@PAVInstance@RBX@@@std@@V?$allocator@: explicit template instantiation
+// 0058a310
 
 // INFERRED: no class headers were provided, so the layout is reconstructed from the disassembly offsets.
 // Unwind state numbers and exact byte output have not been checked against the original.

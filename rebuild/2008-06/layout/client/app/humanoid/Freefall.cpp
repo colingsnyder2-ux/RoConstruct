@@ -4,12 +4,6 @@
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8kernel/Connector2008.h"
-
-namespace RBX
-{
-	class Body;
-}
-
 #include "humanoid/Humanoid2008.h"
 #include "humanoid/HumanoidStates2.h"
 #include "AppUnit664/HumanoidForceLimits.h"
@@ -18,6 +12,8 @@ namespace RBX
 
 namespace RBX
 {
+	class Body;
+
 	namespace HUMAN
 	{
 		const char sFreefall[] = "Freefall";
@@ -189,10 +185,5 @@ namespace RBX
 	IStage::StageType ClumpStage::getStageType()
 	{
 		return CLUMP_STAGE;
-	}
-
-	IStage::StageType SleepStage::getStageType()
-	{
-		return SLEEP_STAGE;
 	}
 }

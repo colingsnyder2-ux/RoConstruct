@@ -186,8 +186,8 @@ namespace RBX
 		}
 
 		// 0056d020: "Tuple" 0082f6e8, 00946340 (.?AUTuple@Reflection@RBX@@), untagged, atexit 007fd2e0.
-		// TypeSingletonsBoot2008.cpp holds an INFERRED stand-in Type("Tuple", typeid(Tuple), "Complex") that says the exe has
-		// none; this is the exe body. Guarded so the two never both define the specialization (proposal: drop the stand-in).
+		// TypeSingletonsBoot2008.cpp holds an INFERRED stand-in Type("Tuple", typeid(Tuple), "Complex"); this is the exe body.
+		// Guarded so the two never both define the specialization.
 
 		// 0056d120: "BrickColor" 0082f710, 00935398, tag "int" 00820df4: the tagged Type(name, type, tag) 004897a0
 		template<>
@@ -222,7 +222,7 @@ namespace RBX
 			return element;
 		}
 
-		// 0056c650 ??0PropertyDescriptor@Reflection@RBX@@IAE@AAVClassDescriptor@12@ABVType@12@PBD2W4Functionality@012@@Z
+		// 0056c650
 		PropertyDescriptor::PropertyDescriptor(ClassDescriptor& classDescriptor, const Type& type, const char* name,
 		    const char* category, Functionality flags)
 		    : MemberDescriptor(classDescriptor, name, category),
@@ -415,8 +415,7 @@ template<> void TypedPropertyDescriptor<E>::readValue(DescribedBase* instance, c
 
 		template<class T> bool TypedPropertyDescriptor<T>::isWriteOnly() const { return getset->isWriteOnly(); }
 
-		// Explicit instantiations: they give this file the same symbols as the original object,
-		// where other files used them. Likely removable once the whole client links and those users exist.
+		// Instantiated here for users in other files.
 }
 
 	SimBody::~SimBody() {}
@@ -432,11 +431,10 @@ template<> void TypedPropertyDescriptor<E>::readValue(DescribedBase* instance, c
 
 // INFERRED: This definition generates the dynamic atexit destructor.
 // Relocation targets remain unverified.
-// removed: prop_SkyRt is initialized by its gated unit.
 
-// 005c3da0 ??$create@VObjectValue@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VObjectValue@RBX@@@boost@@XZ: explicit template instantiation
+// 005c3da0
 
-// 00490580 ?create@Creator@?$FactoryProduct@VTimerService@RBX@@VInstance@2@$1?sTimerService@2@3PADA@RBX@@UBE?AV?$shared_ptr@VObject: explicit template instantiation
+// 00490580
 
 // 005fe440
 
@@ -454,4 +452,15 @@ INSTANTIATE(G3D::Vector2int16)
 INSTANTIATE(G3D::Vector3)
 INSTANTIATE(G3D::Color3)
 INSTANTIATE(G3D::CoordinateFrame)
-}}
+
+	// 0041cda0
+
+	// 0041ceb0
+
+	void PropertyDescriptor::read(
+	    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
+	{
+		readValue(instance, element, binder);
+	}
+}
+}

@@ -201,12 +201,6 @@ namespace RBX
 		}
 	}
 
-	// 00568180
-	Selection::Selection() : selection(std::vector<boost::shared_ptr<Instance> >())
-	{
-		setName("Selection");
-	}
-
 	// 00566f00
 	// create<Selection> 00409620 is instantiated by its owner unit, AppUnit400_2008Creators.cpp.
 
@@ -543,14 +537,8 @@ namespace RBX
 
 		// 004b7f20 (name INFERRED, see Replicator2008.h; getDefault 004b4bb0, serializeValue 004b6890,
 		// operator<<(bool) 004a5b10, NetworkSettings::singleton 0049e890 +0x131 / +0x132, StandardOut::print 005693a0).
-		// PARKED, not exact (848 of 938 bytes): same control flow and calls, but the target inlines the StandardOut
-		// shared_ptr release after the "1 bit" and "%d bits" prints (lock xadd, ebx = -1) and calls ~shared_ptr
-		// 00600660 only after the "(default)" print; this compile calls 00600660 after all three prints.
-		// Building the ConstProperty first and reading the descriptor through it gives the target's stack slots
-		// (described instance at esp+0x14, end at the argument slot); first divergence is now insn 28 (004b7f75).
-		// Rejected: ConstProperty from *iter (does not compile: Describing is Property), RBXASSERT(isMemberOf)
-		// active (target has no 00570c40 call), "%d bits" branch written before the "(default)" branch (same object,
-		// also with this form), a descriptor reference taken from property.getDescriptor() (first divergence insn 20).
+		// Not exact (848 of 938 bytes): same control flow and calls, but the target releases the StandardOut shared_ptr
+		// inline after the "1 bit" and "%d bits" prints and calls ~shared_ptr only after the "(default)" print.
 		void Replicator::writeProperties(const Instance* instance, RakNet::BitStream& stream)
 		{
 			const Instance* defaultInstance = getDefault(instance->getClassName());
@@ -779,7 +767,7 @@ namespace RBX
 				if (NetworkSettings::singleton().printProperties)
 				{
 					// INFERRED: the target registers the guid (0049bba0) inside the argument list, right before
-					// Guid::readableString reads it inline (the 2008 getGuid() registers first; util/GuidItem.h proposal).
+					// Guid::readableString reads it inline (the 2008 getGuid() registers first).
 					StandardOut::singleton()->print(MESSAGE_INFO, "Replication: %s:%s.%s >> %s",
 					    instance->getClassName().c_str(), instance->getGuid().readableString(4).c_str(),
 					    desc.name.c_str(), replicator.remotePlayerId.ToString(true));
@@ -809,7 +797,7 @@ namespace RBX
 		}
 
 		// INFERRED: models the 2008 getGuid() that registers the guid before returning it (0049bba0 then the inline
-		// `lea ecx,[instance+8]`, the instance pointer loaded once): util/GuidItem.h proposal. Unit-local, no body.
+		// `lea ecx,[instance+8]`, the instance pointer loaded once).
 		static inline const Guid& registeredGuidOf(const Instance* instance)
 		{
 			return instance->getGuid();
@@ -1607,9 +1595,8 @@ namespace RBX
 		return ptr != other.ptr;
 	}
 
-// NOT BYTE-EXACT: 2005 of 2006 bytes (target frame 0xa0 / this 0xa4; the target keeps the zero constant in ebx and the class
-// descriptor in ebp, the index local shares the std::string temp slot at +0x50). ~12 variants measured, none closer.
-// 2008-06 native RBX::Network::Replicator::readInstanceNew 004b7250 (inactive; INFERRED name). Shape after the mined
+// Not exact (2005 of 2006 bytes): register and stack slot allocation differs.
+// RBX::Network::Replicator::readInstanceNew 004b7250 (INFERRED name). Shape after the mined
 // class index (classNames bits +0x2bec), look the instance up by guid (0049ba80) or create it, register the guid,
 // addReplicationData 004b52b0, read the "removeOnClose" bit, readProperties 004b6f00, replicates (slot 16), then for a
 // non-service the parent property or, for a service / illegal instance, just the parent id; resolvePendingBindings
@@ -1825,5 +1812,10 @@ namespace RBX
 		template void deserialize<float>(Reflection::Property&, RakNet::BitStream&);
 		template void serialize<double>(const Reflection::ConstProperty&, RakNet::BitStream&);
 		template void deserialize<double>(Reflection::Property&, RakNet::BitStream&);
+
+	bool Peer::askAddChild(const Instance* instance) const // 0049ee20
+	{
+		return dynamic_cast<const Replicator*>(instance) != NULL;
 	}
+}
 }

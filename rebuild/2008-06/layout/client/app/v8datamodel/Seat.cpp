@@ -87,12 +87,6 @@ namespace RBX
 		weld->setParent(this);
 	}
 
-	// 005d2320
-	void SpawnerService::ClearSpawners()
-	{
-		spawners.clear();
-	}
-
 	void Seat::onEvent_seatTouched(boost::shared_ptr<Instance> other)
 	{
 		if (G3D::System::getLocalTime() - sleepTime > 3.0 && !weld)

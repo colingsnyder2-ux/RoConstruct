@@ -21,35 +21,6 @@ namespace RBX
 void countSounds(const std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >& sounds,
     size_t& numSounds, size_t& numUnusedSounds);
 
-void SoundServiceStatsItem::update()
-{
-	if (service->system)
-	{
-		formatValue(service->fmod_version, "fmod %08x", service->fmod_version);
-
-		int current, max;
-		if (FMOD::Memory_GetStats(&current, &max) == FMOD_OK)
-		{
-			currentalloced = current;
-			maxalloced = max;
-		}
-
-		size_t* unused = &numUnusedSounds;
-		size_t* sounds = &numSounds;
-		const RBX::Soundscape::SoundService* soundService = service;
-		*unused = 0;
-		*sounds = 0;
-		countSounds(soundService->loadedSounds, *sounds, *unused);
-		countSounds(soundService->loaded3DSounds, *sounds, *unused);
-	}
-	else
-	{
-		std::string disabled("-disabled-");
-		val = 0;
-		sValue = disabled;
-	}
-}
-
 namespace RBX
 {
 	namespace Soundscape

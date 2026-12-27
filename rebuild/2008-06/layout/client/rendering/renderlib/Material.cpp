@@ -1,6 +1,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/Material2008.h"
 #include "RenderLib/TextureProxy2008.h"
+#include <OgreMaterialManager.h>
+#include <OgreLogManager.h>
 
 namespace RBX
 {
@@ -190,9 +192,6 @@ int __fastcall roundUpToPowerOfTwo(int value)
 	}
 	return result;
 }
-
-#include <OgreMaterialManager.h>
-#include <OgreLogManager.h>
 
 namespace RBX
 {

@@ -6,6 +6,7 @@
 #include "v8datamodel/Workspace.h"
 #include "reflection/reflection.inl"
 #include "reflection/signal.inl"
+#include "v8datamodel/ForceField.h"
 
 namespace RBX
 {
@@ -99,8 +100,6 @@ namespace RBX
 }
 
 typedef RBX::Reflection::SignalDescImpl<2, void(boost::shared_ptr<RBX::Instance>, float)>::GenericSlotAdapter F;
-
-#include "v8datamodel/ForceField.h"
 
 namespace RBX
 {

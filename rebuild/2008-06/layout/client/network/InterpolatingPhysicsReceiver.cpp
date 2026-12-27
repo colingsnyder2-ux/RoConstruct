@@ -239,3 +239,17 @@ namespace RBX
 	}
 }
 #pragma float_control(pop)
+
+namespace RBX
+{
+namespace Network
+{
+	InterpolatingPhysicsReceiver::PartItem::PartItem(const boost::shared_ptr<PartInstance>& part)
+	    : part(part),
+	      interval(0.0),
+	      head(0),
+	      count(0)
+	{
+	}
+}
+}

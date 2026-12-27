@@ -62,3 +62,5 @@ bool InsertObject::isEnabled() const
 {
 	return target() != NULL;
 }
+
+InsertObject::InsertObject(DataModel* dm) : RunStateVerb("Insert Object", dm) {}

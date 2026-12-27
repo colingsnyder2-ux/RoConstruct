@@ -254,4 +254,17 @@ namespace RBX
 			range = range->previous;
 		} while (range);
 	}
+
+namespace Reflection
+{
+namespace Metadata
+{
+	RBX::Reflection::Metadata::Class* Reflection::lookup(const RBX::Reflection::ClassDescriptor& descriptor, bool flag) const
+	{
+	    if (classes)
+	        return classes->lookup(descriptor, flag);
+	    return 0;
+	}
+}
+}
 }

@@ -8,6 +8,13 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 #include "AppDraw/Draw.h"
 #include "util/Math.h"
+#include "tool/SurfaceTool.h"
+#include "AppDraw/DrawAdorn.h"
+#include "v8datamodel/Workspace.h"
+#include "tool/ResizeTool.h"
+#include "v8datamodel/Selection.h"
+#include <AppDraw/HitTest.h>
+#include "util/Rect.h"
 
 namespace G3D
 {
@@ -1281,18 +1288,7 @@ namespace RBX
 	{
 		Draw::selectionBox(part, adorn, (selectState == SELECT_NORMAL) ? Draw::selectColor() : G3D::Color3::orange());
 	}
-}
 
-#include "tool/SurfaceTool.h"
-#include "AppDraw/DrawAdorn.h"
-#include "v8datamodel/Workspace.h"
-#include "tool/ResizeTool.h"
-#include "v8datamodel/Selection.h"
-#include <AppDraw/HitTest.h>
-#include "util/Rect.h"
-
-namespace RBX
-{
 	// 00677630
 	void DrawAdorn::partSurface(const Part& part, int surfaceId, Adorn* adorn, const G3D::Color4& color)
 	{
@@ -1306,20 +1302,6 @@ namespace RBX
 	{
 		static G3D::Color3 c(0.1f, 0.6f, 1.0f);
 		return c;
-	}
-
-	void ResizeTool::render3dAdorn(Adorn* adorn)
-	{
-		ServiceClient<Selection> selection(static_cast<Instance*>(workspace));
-		std::vector<boost::shared_ptr<Instance> >::const_iterator it;
-		for (it = selection->selection->begin(); it != selection->selection->end(); ++it)
-		{
-			if (PartInstance* part = dynamic_cast<PartInstance*>(it->get()))
-			{
-				DrawAdorn::handles3d(part->getPartSizeXml(), part->getCoordinateFrame(), adorn, HANDLE_RESIZE,
-				    workspace->getGCamera().getCoordinateFrame().translation);
-			}
-		}
 	}
 
 	void ResizeTool::render2d(Adorn* adorn)

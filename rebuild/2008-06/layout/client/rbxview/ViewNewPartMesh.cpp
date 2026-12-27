@@ -349,8 +349,6 @@ template class std::allocator<std::pair<RBX::ViewNew::MeshFactory<RBX::ViewNew::
 template class std::allocator<std::pair<RBX::ViewNew::MeshFactory<RBX::ViewNew::WedgeMesh, 1>::TextureKey const,
     G3D::ReferenceCountedPointer<RBX::RenderBase::Mesh> > >;
 
-// Pending guard: define to compile the parked draft once blockers 1-5 above are resolved in their owning headers.
-
 namespace RBX
 {
 	namespace ViewNew
@@ -449,9 +447,5 @@ namespace RBX
 				break;
 			}
 		}
-
-		Decal::~Decal() {}
-
-		Texture::~Texture() {}
 	}
 }

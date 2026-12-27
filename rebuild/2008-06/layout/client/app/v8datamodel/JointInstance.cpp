@@ -7,6 +7,7 @@
 #include "reflection/Metadata.h"
 #include "v8world/SnapJoint.h"
 #include "v8world/WeldJoint.h"
+#include "v8world/MotorJoint.h"
 
 namespace RBX
 {
@@ -266,7 +267,6 @@ namespace RBX
 	template const Name& FactoryProduct<Weld, JointInstance, sWeld>::getClassName() const;
 }
 
-#include "v8world/MotorJoint.h"
 extern "C" void _ReadWriteBarrier();
 const float toleranceBase = 1.0f;
 extern const float toleranceScale;

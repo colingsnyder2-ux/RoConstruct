@@ -18,6 +18,8 @@
 #include "v8datamodel/Sky.h"
 #include "util/standardout.h"
 #include "util/Object.h"
+#include <boost/bind.hpp>
+#include <boost/shared_ptr.hpp>
 
 namespace RBX
 {
@@ -454,9 +456,6 @@ namespace RBX
 		}
 	}
 }
-
-#include <boost/bind.hpp>
-#include <boost/shared_ptr.hpp>
 
 // 004db9e0: boost machinery instantiated for the functor whose typeid the binary names here
 

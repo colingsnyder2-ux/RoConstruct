@@ -8,11 +8,6 @@ char sDHTMLWindow[] = "HtmlWindow"; // 0092c204
 bool DHTMLWindow::showAllowed; // 0096cc49
 Marshaller* htmlMarshaller;    // 0096cc4c (stored by initializeHtmlMarshaller 0041bc40)
 
-bool DHTMLWindowService::askAddChild(const RBX::Instance* instance) const
-{
-	return dynamic_cast<const DHTMLWindow*>(instance) != 0;
-}
-
 void DHTMLWindow::close()
 {
 	setParent(NULL);

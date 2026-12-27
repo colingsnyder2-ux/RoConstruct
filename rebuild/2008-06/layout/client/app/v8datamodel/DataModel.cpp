@@ -124,14 +124,6 @@ namespace RBX
 
 #include "v8tree/Service.h"
 
-namespace RBX
-{
-	bool ServiceProvider::askAddChild(const Instance* instance) const
-	{
-		return dynamic_cast<const Service*>(instance) != NULL;
-	}
-}
-
 #include "GuiHud2008/GuiBuilder2008.h"
 #include "RbxGraphics/Adorn.h"
 #include "v8datamodel/Workspace.h"
@@ -710,7 +702,7 @@ namespace RBX
 			return StringConverter<int>::convertToString(world->getNumHashNodes());
 		if (valueName == "maxBucketSize")
 			return StringConverter<int>::convertToString(world->getMaxBucketSize());
-		// World +0x80 float (getter name provisional, see Blockers).
+		// World +0x80 float (getter name provisional).
 		if (valueName == "eThrottle")
 			return StringConverter<float>::convertToString(world->getThrottlePercentage());
 		if (valueName == "solverIterations")

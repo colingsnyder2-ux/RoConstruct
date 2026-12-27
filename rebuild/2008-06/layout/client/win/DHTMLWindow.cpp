@@ -133,3 +133,8 @@ typedef boost::_bi::bind_t<void,
 // Content COM object map entry, pending provider and ABI proof.
 
 OBJECT_ENTRY_AUTO(CLSID_Content, CContent)
+
+bool DHTMLWindowService::askAddChild(const RBX::Instance* instance) const
+{
+	return dynamic_cast<const DHTMLWindow*>(instance) != 0;
+}

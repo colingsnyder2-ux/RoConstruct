@@ -32,7 +32,8 @@ namespace RBX
 	    FactoryProduct<Class, DerivedClass, ClassName>::creator;
 }
 
-// One explicit instantiation per class (getCreator() is public; creator is private): it instantiates that class's creator object, initializer and atexit destructor.
+// getCreator() is public, creator private: calling it for each class emits the creator object, its initializer
+// and its atexit destructor.
 
 // INFERRED: scalar deleting destructor of a class derived from HUMAN::HumanoidState (two vtable pointers).
 
@@ -184,19 +185,6 @@ namespace RBX
 		LocalGridExtents.setDirty();
 		WorldGridExtents.setDirty();
 		FlagHeight.setDirty();
-	}
-
-	// 00583860
-	const Extents& Extents::zero()
-	{
-		static Extents e(G3D::Vector3::zero(), G3D::Vector3::zero());
-		return e;
-	}
-
-	const Extents& Extents::negativeInfiniteExtents()
-	{
-		static Extents e;
-		return e;
 	}
 
 	void ModelInstance::onExtentsChanged() const // 00583a20
@@ -358,8 +346,7 @@ namespace RBX
 
 	// INFERRED: Extents::areaXZ is inline in the 2008 header (no out-of-line copy; 00584192..0058419d computes
 	// the x extent then the z extent in place). The read-only util/Extents.h only declares it, so this unit gives the
-	// declared member that inline body (same pattern as the unit-local Property copy constructor of
-	// AppUnit460_2008MarshaledEventData.cpp); proposal: make it inline in util/Extents.h.
+	// declared member that inline body.
 	inline float Extents::areaXZ() const
 	{
 		// Rejected: (high.x - low.x) * (high.z - low.z) and the swapped product (both load the z extent first).

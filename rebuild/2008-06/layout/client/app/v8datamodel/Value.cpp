@@ -188,15 +188,6 @@ namespace RBX
 			}
 			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<MeshId>().tag.name.c_str()));
 		}
-
-namespace Metadata {
-RBX::Reflection::Metadata::Class* Reflection::lookup(const RBX::Reflection::ClassDescriptor& descriptor, bool flag) const
-{
-    if (classes)
-        return classes->lookup(descriptor, flag);
-    return 0;
-}
-}
 }
 }
 
@@ -223,20 +214,17 @@ ADAPTER1(BrickColor)                // 00636740
 
 // 004a0c90
 
-// 00563f60 ??$any_cast@AAN@boost@@YAAANAAVany@0@@Z: explicit template instantiation
+// 00563f60
 
-// 0042d3f0 ??$create@VScriptContext@RBX@@@?$Creatable@VInstance@RBX@@@RBX@@SA?AV?$shared_ptr@VScriptContext@RBX@@@boost@@XZ: explicit template instantiation
+// 0042d3f0
 
-// 0059b650: Value::get<G3D::Color3>() const. The file name is historical: the
-// body was first attributed to get<Vector3>, but 0059b650 compares the held type against typeid 009463a4
-// '??_R0?AVColor3@G3D@@@8' and calls any_cast<const Color3&> 0059a880 (typeid 009463a4) and convert<Color3> 0056efd0
-// (jmp genericConvert<Color3> 0056dc00). The exact Value::get<Vector3> 0059b730 (typeid 00946364) lives in
-// Inferred_0056f0b0.cpp, which holds the generic Value::get<T> template (type.h declares it only).
+// 0059b650: Value::get<G3D::Color3>() const: compares the held type against typeid 009463a4, calls
+// any_cast<const Color3&> 0059a880 and convert<Color3> 0056efd0 (jmp genericConvert<Color3> 0056dc00).
 // Caller: TypedPropertyDescriptor<Color3>::setVariant (call at 0059b8e6; Vector3 twin calls 0059b730 at 0059b916).
 
 namespace RBX {
 namespace Reflection {
-// 0059b650 ??$get@VColor3@G3D@@@Value@Reflection@RBX@@QBE?AVColor3@G3D@@XZ
+// 0059b650
 // Same shape as the generic get<T> in Inferred_0056f0b0.cpp (which no longer instantiates Color3, so the body is
 // defined once): the stored value when the type matches, else convert<Color3>() on a copy.
 template<>

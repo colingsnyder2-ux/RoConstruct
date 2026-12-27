@@ -222,3 +222,81 @@ int stringCompareNoCase(const std::string& left, const std::string& right)
 		return 0;
 	return leftSize < rightSize ? -1 : 1;
 }
+
+namespace RBX
+{
+namespace LDraw2Lua
+{
+	int LDraw2RobloxMapRoot::readFidelity(std::string value)
+	{
+		if (stringCompareNoCase(value, "exact") == 0)
+			return 0;
+		if (stringCompareNoCase(value, "close") == 0)
+			return 1;
+		return 2;
+	}
+
+	int LDraw2RobloxMapRoot::readShape(std::string value)
+	{
+		if (stringCompareNoCase(value, "ball") == 0)
+			return 0;
+		if (stringCompareNoCase(value, "block") == 0)
+			return 1;
+		if (stringCompareNoCase(value, "cylinder") == 0)
+			return 2;
+		return 999;
+	}
+
+	int LDraw2RobloxMapRoot::readFormFactor(std::string value)
+	{
+		if (stringCompareNoCase(value, "symmetric") == 0)
+			return 0;
+		if (stringCompareNoCase(value, "brick") == 0)
+			return 1;
+		return 2;
+	}
+
+	LDraw2RobloxColorMap* LDraw2RobloxMapRoot::findColor(int color)
+	{
+		std::map<int, LDraw2RobloxColorMap*>::iterator it = colors.find(color);
+		return it != colors.end() ? it->second : NULL;
+	}
+
+	int LDraw2RobloxMapRoot::mapColor(int color)
+	{
+		LDraw2RobloxColorMap* map = findColor(color);
+		return map ? map->robloxCode : 1;
+	}
+
+	LDraw2RobloxPartMap* LDraw2RobloxMapRoot::findPart(const std::string& name)
+	{
+		std::map<std::string, LDraw2RobloxPartMap*>::iterator it = parts.find(name);
+		return it != parts.end() ? it->second : NULL;
+	}
+
+	LDraw2RobloxPartMap* LDraw2RobloxMapRoot::findPartCaseInsensitive(const std::string& name)
+	{
+		std::string lower(name);
+		std::transform(lower.begin(), lower.end(), lower.begin(), tolower);
+		return findPart(lower);
+	}
+
+	void LDraw2RobloxMapRoot::addPartMap(LDraw2RobloxPartMap* part)
+	{
+		std::string filename = part->getFilename();
+		std::transform(filename.begin(), filename.end(), filename.begin(), tolower);
+		LDraw2RobloxPartMap* previous = findPart(filename);
+		if (previous)
+			delete previous;
+		parts[filename] = part;
+	}
+
+	LuaWriter::LuaWriter(const char* value) : name(value) {}
+
+	void LuaWriter::add(LuaObjectWriter* item)
+	{
+		LuaObjectWriter* copy = item;
+		items.push_back(copy);
+	}
+}
+}

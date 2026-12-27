@@ -14,6 +14,8 @@
 #include "v8datamodel/ForceField.h"
 #include "v8datamodel/JointInstance.h"
 #include "humanoid/HumanoidStates1.h"
+#include "v8datamodel/Tool.h"
+#include "v8datamodel/Selection.h" // FilteredSelection<PartInstance> (getIgnorePrims 005db9e0)
 
 namespace RBX
 {
@@ -289,52 +291,6 @@ namespace RBX
 		}
 	}
 
-	namespace HUMAN
-	{
-		bool HumanoidState::canTransition(int event)
-		{
-			switch (event)
-			{
-			case 0:
-				return humanoid->imDead;
-			case 1:
-				return humanoid->getJump();
-			case 4:
-				return humanoid->getSit();
-			case 5:
-				return !humanoid->getSit();
-			case 6:
-				return tipped();
-			case 7:
-				return upright();
-			case 8:
-				return floorFound;
-			case 9:
-				return !floorFound;
-			case 2:
-				return humanoid->getStrafe();
-			case 3:
-				return !humanoid->getStrafe();
-			case 11:
-				return floorPart.get() != NULL;
-			case 10:
-				return floorPart.get() == NULL;
-			case 12:
-				return onFloorStep();
-			case 13:
-				return !onFloorStep();
-			case 15:
-				return value0c <= 0.0f;
-			case 14:
-				return flag11;
-			case 16:
-				return hasCharacterPart();
-			default:
-				return false;
-			}
-		}
-	}
-
 	namespace Reflection
 	{
 		void RefPropertyDescriptor::setVariant(
@@ -350,7 +306,7 @@ namespace RBX
 // INFERRED: no class header was provided, so this declares a minimal Ogre::Renderable.
 
 // INFERRED: The supplied verified analog is empty. This destructor body follows
-// the native class layout, but its byte-exact code generation is unverified.
+// the native class layout.
 
 	inline RBX::Primitive* Humanoid::getTorsoPrimitive() const
 	{
@@ -860,29 +816,6 @@ namespace RBX
 
 	namespace HUMAN
 	{
-		void RunningBase::onStep(float dt, Controller* controller)
-		{
-			desiredAltitude = getDesiredAltitude();
-			Velocity floor = getFloorVelocity(dt);
-			floorVelocity = floor.linear;
-			floorRotationalVelocity = floor.rotational.y;
-			desiredVelocity = computeWalkVelocity();
-			desiredYRotation = 0.0f;
-			if (!desiredVelocity.isZero())
-			{
-				Humanoid* humanoid = getHumanoid();
-				desiredYRotation =
-				    Math::radWrap(Math::getHeading(desiredVelocity) - humanoid->getTorsoHeading()) * 8.0f;
-				if (floorFound)
-				{
-					float speed = desiredVelocity.length();
-					desiredVelocity.x *= 0.7f;
-					desiredVelocity.y = speed * 0.7f;
-					desiredVelocity.z *= 0.7f;
-				}
-			}
-		}
-
 		void Running::onStep(float dt, Controller* controller)
 		{
 			RunningBase::onStep(dt, controller);
@@ -899,13 +832,7 @@ namespace RBX
 				Humanoid::event_Climbing.fire(getHumanoid(), desiredVelocity.length());
 		}
 	}
-}
 
-#include "v8datamodel/Tool.h"
-#include "v8datamodel/Selection.h" // FilteredSelection<PartInstance> (getIgnorePrims 005db9e0)
-
-namespace RBX
-{
 	// 0045c600: defined in AppUnit454_2008WndServices.cpp (INFERRED name).
 	void setCharacterRenderImportance(Instance* instance);
 

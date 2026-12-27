@@ -24,6 +24,16 @@
 #include "util/UserInputBase.h"
 #include "v8datamodel/UserController.h"
 #include "v8datamodel/MouseCommand.h"
+#include "util/MovementKeys.h"
+#include "tool/ToolsArrow.h"
+#include "Network/Players.h"
+#include "script/ScriptContext.h"
+#include "v8datamodel/Flag.h"
+#include "humanoid/Humanoid2008.h"
+#include "v8xml/SerializerV2.h"
+#include "tool/DecalTool.h"
+#include "v8datamodel/PhysicsService.h"
+#include "v8datamodel/JointsService.h"
 
 namespace RBX
 {
@@ -368,17 +378,6 @@ HRESULT validateWorkspaceSiteZone(const wchar_t* url, DWORD zone)
 		return E_FAIL;
 	return validateWorkspaceSiteUrl(url);
 }
-
-#include "util/MovementKeys.h"
-#include "tool/ToolsArrow.h"
-#include "Network/Players.h"
-#include "script/ScriptContext.h"
-#include "v8datamodel/Flag.h"
-#include "humanoid/Humanoid2008.h"
-#include "v8xml/SerializerV2.h"
-#include "tool/DecalTool.h"
-#include "v8datamodel/PhysicsService.h"
-#include "v8datamodel/JointsService.h"
 
 namespace RBX
 {

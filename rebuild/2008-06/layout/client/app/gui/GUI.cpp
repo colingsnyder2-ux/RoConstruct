@@ -559,4 +559,52 @@ namespace RBX
 			return GuiResponse::notUsed();
 		}
 	}
+
+	// 00573cb0
+	TopMenuBar::TopMenuBar(const std::string& name, Layout::Style style, bool translucent)
+	{
+		layoutStyle = Layout::HORIZONTAL;
+		backdropColor = G3D::Color4::clear();
+		visible = true;
+		setName(name);
+		layoutStyle = style;
+		if (translucent)
+		{
+			// INFERRED: guarded local static (guard 00974e50 bit 0, storage 00974e40); the same 0.6f grey as GuiItem::translucentBackdrop() may be what the original inlined here.
+			static G3D::Color4 c(0.6f, 0.6f, 0.6f, 0.6f);
+			backdropColor = c;
+		}
+	}
+
+	TextDisplay::TextDisplay(const std::string& name, const std::string& text)
+	{
+		init();
+		setName(name);
+		label = text;
+	}
+
+	void GuiItem::addGuiItem(boost::shared_ptr<GuiItem> item)
+	{
+		item->setParent(this);
+	}
+
+	// 00600f90
+	RelativePanel::RelativePanel(const Layout& layout)
+	{
+		init(layout);
+	}
+
+	PercentPanel::PercentPanel(Rect::Location xLoc, Rect::Location yLoc, const G3D::Vector2 pos)
+	    : TopMenuBar(),
+	      xLocation(xLoc),
+	      yLocation(yLoc),
+	      position(pos)
+	{
+	}
+
+	int GuiRoot::normalizedFontSize(int fontSize)
+	{
+		static G3D::Vector2 percentSize(100.0f, 75.0f);
+		return G3D::iRound(floorf(fontSize * toPixelSize(percentSize).x * 0.001f));
+	}
 }

@@ -11,6 +11,11 @@
 #include "reflection/Metadata.h"
 #include "v8datamodel/DebugSettings.h"
 #include "reflection/reflection.inl"
+#include "lobject.h"
+#include "LuaBridge2008/LuaArguments2008.h"
+#include "AppUnit4BC_2008/AssociationTimeStamp.h"
+#include "v8datamodel/Workspace.h"
+#include "Network/API.h"
 
 namespace RBX
 {
@@ -126,9 +131,6 @@ namespace RBX
 	}
 }
 
-#include "lobject.h"
-#include "LuaBridge2008/LuaArguments2008.h"
-#include "AppUnit4BC_2008/AssociationTimeStamp.h"
 using namespace RBX;
 
 void ScriptContext::addScript(Script* script)
@@ -984,9 +986,6 @@ namespace RBX
 		}
 	}
 }
-
-#include "v8datamodel/Workspace.h"
-#include "Network/API.h"
 
 static int contextCount = 0;
 bool vvvvv;

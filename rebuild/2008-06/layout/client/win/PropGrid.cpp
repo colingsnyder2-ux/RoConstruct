@@ -435,16 +435,6 @@ ON_WM_CREATE()
 ON_MESSAGE(WM_USER + 101, OnUpdate)
 END_MESSAGE_MAP()
 
-int CPropGrid::OnCreate(LPCREATESTRUCT)
-{
-	if (Default() == -1)
-		return -1;
-	SetTheme((XTPPropertyGridPaintTheme)6);
-	XTPImageManager()->InternalAddRef();
-	SetImageManager(XTPImageManager());
-	return 0;
-}
-
 CXTPPropertyGridItem* CPropGrid::getCategory(const RBX::Name& name)
 {
 	CXTPPropertyGridItem* category = FindItem(name.c_str());
@@ -454,35 +444,6 @@ CXTPPropertyGridItem* CPropGrid::getCategory(const RBX::Name& name)
 		category->Expand();
 	}
 	return category;
-}
-
-void CPropGrid::rebuild(const RBX::Reflection::ClassDescriptor* descriptor)
-{
-	boost::recursive_mutex::scoped_lock lock(RBX::Reflection::sync());
-	std::for_each(descriptor->derivedClasses_begin(), descriptor->derivedClasses_end(),
-	    boost::bind(&CPropGrid::rebuild, this, _1));
-	std::for_each(descriptor->RBX::Reflection::PropertyContainer::descriptors_begin(),
-	    descriptor->RBX::Reflection::PropertyContainer::descriptors_end(),
-	    boost::bind(&CPropGrid::addProperty, this, descriptor, _1));
-}
-
-void CPropGrid::onEvent(const RBX::Instance*, RBX::PropertyChanged event)
-{
-	boost::recursive_mutex::scoped_lock lock(mutex);
-	if (!dirty)
-	{
-		std::map<const RBX::Reflection::PropertyDescriptor*, Item*>::const_iterator found =
-		    propertyItems.find(&event.getDescriptor());
-		if (found != propertyItems.end())
-			pendingItems.insert(found->second);
-		requestUpdate();
-	}
-}
-
-void CPropGrid::removeInstance(boost::shared_ptr<RBX::Instance> instance)
-{
-	RBX::Notifier<RBX::Instance, RBX::PropertyChanged>::disconnect(instance, this);
-	groups.remove(instance.get());
 }
 
 LRESULT CPropGrid::OnUpdate(WPARAM, LPARAM)

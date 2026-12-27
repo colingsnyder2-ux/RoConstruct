@@ -256,7 +256,7 @@ namespace RBX
 		RBXASSERT(!workspace->getWorld()->getContactManager().intersectingOthers(drag, 0.01f));
 	}
 
-	// no row: inlined into snap 0066e550 (World +0x84 ContactManager, intersectingOthers 0060dcd0)
+	// inlined into snap 0066e550 (World +0x84 ContactManager, intersectingOthers 0060dcd0)
 	inline bool RunDragger::colliding()
 	{
 		return workspace->getWorld()->getContactManager().intersectingOthers(drag, 0.01f);

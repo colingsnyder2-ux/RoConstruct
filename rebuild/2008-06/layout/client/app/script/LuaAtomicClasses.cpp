@@ -1266,14 +1266,10 @@ static void assignLuaValue(Property p, lua_State* L, int index)
 	    G3D::format("Unable to set property %s, type %s", descriptor.name.c_str(), descriptor.type.name.c_str()));
 }
 
-// TODO: 91.56%
-// a lot of stack space gets wasted for some reason
+// TODO: not yet exact (stack frame is larger)
 template<>
 void ObjectBridge::on_newindex(boost::shared_ptr<DescribedBase>& object, const char* name, lua_State* L)
 {
-	// (0033F8)  S_BPREL32: [FFFFFF68], Type:             0x3058, iter
-	// (00340C)  S_BPREL32: [FFFFFF58], Type:             0x238B, parent (boost::shared_ptr<RBX::Instance>)
-
 	if (!object)
 		throw std::runtime_error("The object has been deleted");
 
@@ -1766,9 +1762,8 @@ void SignalBridge::on_newindex(boost::shared_ptr<Reflection::SignalInstance>& ob
 	throw std::runtime_error(G3D::format("%s cannot be assigned to", name));
 }
 
-// The specialization above is of a member lua/LuaBridge.h defines inside the class body, which MSVC emits only when
-// referenced (it is treated as inline): the __newindex wrapper that calls it (ScriptContext unit) is instantiated here
-// so that 0061f220 is emitted. The wrapper instance itself is not a row.
+// lua/LuaBridge.h defines this member in the class body, so it is only emitted when referenced: the __newindex
+// wrapper that calls it is instantiated here.
 
 static size_t pushArgs(lua_State* L, const Arguments& arguments)
 {

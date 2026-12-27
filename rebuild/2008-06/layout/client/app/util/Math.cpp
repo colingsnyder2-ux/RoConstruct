@@ -192,74 +192,74 @@ namespace RBX
 
 	G3D::Matrix3 Math::snapToAxes(const G3D::Matrix3& align) // 005dde50
 	{
-		G3D::Matrix3 unkMat;
-		float aBest = 0.0f;
-		int bestV = -1;
-		int second = -1;
+		G3D::Matrix3 dots;
+		float best = 0.0f;
+		int bestRow = -1;
+		int bestColumn = -1;
 
 		for (int i = 0; i < 3; i++)
 		{
-			G3D::Vector3 loopColumn = align.getColumn(i);
+			G3D::Vector3 column = align.getColumn(i);
 			for (int j = 0; j < 3; j++)
 			{
-				float dotProd = G3D::Matrix3::identity().getColumn(j).dot(loopColumn);
-				unkMat[i][j] = dotProd;
-				if (fabs(dotProd) > fabs(aBest))
+				float product = G3D::Matrix3::identity().getColumn(j).dot(column);
+				dots[i][j] = product;
+				if (fabs(product) > fabs(best))
 				{
-					bestV = i;
-					second = j;
-					aBest = dotProd;
+					bestRow = i;
+					bestColumn = j;
+					best = product;
 				}
 			}
 		}
 
-		G3D::Vector3 myColumn = G3D::Matrix3::identity().getColumn(second);
-		if (aBest < 0.0f)
+		G3D::Vector3 bestAxis = G3D::Matrix3::identity().getColumn(bestColumn);
+		if (best < 0.0f)
 		{
-			myColumn *= -1.0f;
+			bestAxis *= -1.0f;
 		}
 
-		int v10 = -1;
-		int v11 = -1;
-		float v9 = 0.0f;
+		int secondRow = -1;
+		int secondColumn = -1;
+		float secondBest = 0.0f;
 
 		for (int i = 0; i < 3; i++)
 		{
-			if (i != bestV)
+			if (i != bestRow)
 			{
 				for (int j = 0; j < 3; j++)
 				{
-					if (j != second)
+					if (j != bestColumn)
 					{
-						if (fabs(unkMat[i][j]) > fabs(v9))
+						if (fabs(dots[i][j]) > fabs(secondBest))
 						{
-							v9 = unkMat[i][j];
-							v10 = i;
-							v11 = j;
+							secondBest = dots[i][j];
+							secondRow = i;
+							secondColumn = j;
 						}
 					}
 				}
 			}
 		}
 
-		G3D::Vector3 myColumn2 = G3D::Matrix3::identity().getColumn(v11);
-		if (v9 < 0.0f)
+		G3D::Vector3 secondAxis = G3D::Matrix3::identity().getColumn(secondColumn);
+		if (secondBest < 0.0f)
 		{
-			myColumn2 *= -1.0f;
+			secondAxis *= -1.0f;
 		}
 
-		int v15 = 3 - v10 - bestV;
-		int calcColmTemp = 3 - v11 - second;
-		G3D::Vector3 myColumn3 = G3D::Matrix3::identity().getColumn(calcColmTemp);
-		if (unkMat[v15][calcColmTemp] < 0.0f)
+		int thirdRow = 3 - secondRow - bestRow;
+		int thirdColumn = 3 - secondColumn - bestColumn;
+		G3D::Vector3 thirdAxis = G3D::Matrix3::identity().getColumn(thirdColumn);
+		if (dots[thirdRow][thirdColumn] < 0.0f)
 		{
-			myColumn3 *= -1.0f;
+			thirdAxis *= -1.0f;
 		}
 
 		G3D::Matrix3 result;
-		result.setColumn(bestV, myColumn);
-		result.setColumn(v10, myColumn2);
-		result.setColumn(v15, myColumn3);
+		result.setColumn(bestRow, bestAxis);
+		result.setColumn(secondRow, secondAxis);
+		result.setColumn(thirdRow, thirdAxis);
 		return result;
 	}
 
@@ -912,3 +912,17 @@ namespace RBX
 	}
 }
 #pragma float_control(pop)
+
+namespace RBX
+{
+	// 005cbec0: -pi [0083a318] / pi [0081e378] range test, then floor((rad + pi) * (1 / twoPi) [0083a314]) rounded by
+	float Math::radWrap(float rad)
+	{
+		if (rad >= -pi() && rad < pi())
+			return rad;
+
+		float rot = 1 / twoPi();
+		float f = floor((rad + pi()) * rot);
+		return rad - Math::iRound(f) * twoPi();
+	}
+}

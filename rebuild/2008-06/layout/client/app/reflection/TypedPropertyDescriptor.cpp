@@ -309,22 +309,6 @@ INSTANTIATE(RBX::BrickColor)
 			throw std::runtime_error(G3D::format(
 			    "Unable to cast %s to %s", _type->tag.name.c_str(), Type::singleton<ContentId>().tag.name.c_str()));
 		}
-
-// 0041cda0
-
-// 0041ceb0
-
-		void PropertyDescriptor::read(
-		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
-		{
-			readValue(instance, element, binder);
-		}
-
-		void SignatureDescriptor::addArgument(const Name& name, const Type& type, const Value& defaultValue)
-		{
-			Item item = {&name, &type, defaultValue};
-			arguments.push_back(item);
-		}
 	}
 
 	namespace boost_detail

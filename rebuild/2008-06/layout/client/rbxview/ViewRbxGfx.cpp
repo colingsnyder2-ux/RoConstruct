@@ -310,7 +310,7 @@ void RBX::ViewNew::ViewRbxGfx::updateLighting(Ogre::VisualEngine* engine)
 //   * SignalDescImpl<0, void()>::fire 004b5f40, SignalDescImpl<2, void(std::string, bool)>::fire 004b6040 and the
 //     signal2 slot_call_iterator caller 004b4fb0.
 
-// Template members emitted by this unit (bodies byte-identical to the 2008-06 client).
+// Template members emitted by this unit.
 
 // Original 004db4f0 (destructor). suppressSkybox 004d9c90 is defined (exact) in RenderSceneViewRbxGfx2008.cpp.
 

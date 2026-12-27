@@ -359,4 +359,10 @@ namespace RBX
 	template const Name& FactoryProduct<Selection, Instance, sSelection>::getClassName() const;
 	template FactoryProduct<Selection, Instance, sSelection>::FactoryProduct();
 	template DescribedCreatable<Selection, Instance, sSelection>::DescribedCreatable();
+
+	// 00568180
+	Selection::Selection() : selection(std::vector<boost::shared_ptr<Instance> >())
+	{
+		setName("Selection");
+	}
 }

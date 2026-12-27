@@ -1,6 +1,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/property.h"
 #include "luafunction-threadref/script/ThreadRef.h"
+#include "CPropGrid.h"
 
 namespace RBX
 {
@@ -33,15 +34,7 @@ namespace RBX
 			static Type type("CoordinateFrame", typeid(G3D::CoordinateFrame));
 			return type;
 		}
-	}
-}
 
-#include "CPropGrid.h"
-
-namespace RBX
-{
-	namespace Reflection
-	{
 		Value::Value() : _type(&Type::singleton<void>()) {}
 
 		SignatureDescriptor::SignatureDescriptor() : resultType(&Type::singleton<void>()) {}
@@ -92,5 +85,11 @@ namespace RBX
 		{
 			allPropertyDescriptors();
 		}
+
+	void SignatureDescriptor::addArgument(const Name& name, const Type& type, const Value& defaultValue)
+	{
+		Item item = {&name, &type, defaultValue};
+		arguments.push_back(item);
 	}
+}
 }

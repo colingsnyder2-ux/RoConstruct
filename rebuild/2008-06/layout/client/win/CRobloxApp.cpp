@@ -430,13 +430,6 @@ void CRobloxApp::initializeEmptyDocument()
 	static_cast<CIDEDocManager*>(m_pDocManager)->templates[0]->OpenDocumentFile(NULL, TRUE);
 }
 
-void CScriptDoc::setScript(boost::shared_ptr<RBX::Script> value) // 0044a9c0
-{
-	script = value;
-	SetTitle(value->getName().c_str());
-	UpdateAllViews(NULL, 1, NULL);
-}
-
 void CRobloxApp::openScript(boost::shared_ptr<RBX::Script> script) // 0044ae00
 {
 	CIDEDocManager* manager = static_cast<CIDEDocManager*>(m_pDocManager);
@@ -1261,4 +1254,14 @@ RBX::worker_thread::work_result ErrorUploader::data::uploadNext(boost::shared_pt
 		}
 		return RBX::worker_thread::more;
 	}
+}
+
+int CRobloxApp::openFileFailed(std::string file)
+{
+	return !openFile(file);
+}
+
+BOOL CRobloxApp::openFiles(std::vector<std::string>::iterator first, std::vector<std::string>::iterator last)
+{
+	return std::find_if(first, last, boost::bind(&CRobloxApp::openFileFailed, this, _1)) == last;
 }

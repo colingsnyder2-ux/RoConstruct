@@ -16,6 +16,7 @@
 #include <G3D/CollisionDetection.h>
 #include "AppDraw/Textures.h"
 #include "v8datamodel/ToolsPart.h"
+#include "v8datamodel/Decal.h"
 
 namespace RBX
 {
@@ -318,12 +319,7 @@ namespace RBX
 		if (partInstance)
 			partInstance->render3dSelect(adorn, SELECT_NORMAL);
 	}
-}
 
-#include "v8datamodel/Decal.h"
-
-namespace RBX
-{
 	const std::string ArrowToolBase::getCursorName() const
 	{
 		return overInstance ? "DragCursor" : "ArrowCursor";

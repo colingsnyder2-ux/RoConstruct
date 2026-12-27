@@ -236,12 +236,11 @@ namespace RBX
 
 // Name::callDoDeclare<sX>() tail-jump thunks (5 B) for names registered by their owner class; native util/Name.h.
 
-// 004b2430 ?create@Creator@?$FactoryProduct@VSnap@RBX@@VJointInstance@2@$1?sSnap@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boos: explicit template instantiation
+// 004b2430
 
 // INFERRED: Instructions match with relocations masked; relocation targets remain unverified.
-// removed: prop_SkyRt is initialized by its gated unit.
 
-// 005e1560: explicit instantiation of the class the body at 005e1560 stores the vftable of (RTTI identity)
+// 005e1560
 
 template void RBX::Name::callDoDeclare<RBX::sJointInstance>();
 

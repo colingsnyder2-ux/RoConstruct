@@ -299,3 +299,12 @@ typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::RunService, boost::
 
 // INFERRED: second parameter spelled as boost's own enable_if_c<...>::type (as the FunctorInst_* units do); a plain `int` never matched the ctor template (C2770)
 // INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
+
+namespace RBX
+{
+	void RunService::stop()
+	{
+		if (runThread)
+			runThread->join();
+	}
+}

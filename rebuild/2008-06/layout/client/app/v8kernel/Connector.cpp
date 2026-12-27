@@ -15,17 +15,6 @@ namespace RBX
 		}
 	}
 
-	bool GeoPair::isWithinPointPlaneTolerance()
-	{
-		if (geoPairType == POINT_PLANE_PAIR)
-		{
-			PairParams params;
-			computePointPlane(params);
-			return params.length < 0.02f;
-		}
-		return true;
-	}
-
 	bool ContactConnector::isGeoPairWithinTolerance()
 	{
 		return geoPair.isWithinPointPlaneTolerance();
@@ -77,11 +66,11 @@ namespace RBX
 
 		float currentGoal = kernelInput.setGoal(rotation);
 
-		float v1 = (currentGoal - rotation) * k;
-		G3D::Vector3 v2 = normal * v1;
+		float torqueMagnitude = (currentGoal - rotation) * k;
+		G3D::Vector3 torque = normal * torqueMagnitude;
 
-		ref0->getBody()->accumulateTorque(-v2);
-		ref1->getBody()->accumulateTorque(v2);
+		ref0->getBody()->accumulateTorque(-torque);
+		ref1->getBody()->accumulateTorque(torque);
 	}
 
 	int ContactConnector::numActiveConnectors;   // 0097b878
@@ -109,12 +98,12 @@ namespace RBX
 			geoPair.computeNormalPerpVel(normalVel, perpVel, params);
 			frictionOffset += dt * perpVel;
 
-			float v8 = k * 0.2f;
-			float mag = frictionOffset.magnitude() * v8;
-			float v10 = kFriction * forceMagLast;
+			float frictionSpring = k * 0.2f;
+			float mag = frictionOffset.magnitude() * frictionSpring;
+			float maxFriction = kFriction * forceMagLast;
 
-			if (v10 < mag && mag > 0.00000001)
-				frictionOffset *= (v10 / mag);
+			if (maxFriction < mag && mag > 0.00000001)
+				frictionOffset *= (maxFriction / mag);
 
 			frictionOffset -= params.normal * frictionOffset.dot(params.normal);
 
@@ -140,12 +129,12 @@ namespace RBX
 			firstApproach = newFirstApproach;
 
 			float kApplied = normalVel < 0 ? k : kNeg;
-			float v27 = (firstApproach - params.length) * kApplied;
-			forceMagLast = v27;
+			float springForce = (firstApproach - params.length) * kApplied;
+			forceMagLast = springForce;
 			forceMagLast = params.length <= threshold ? forceMagLast : 0.0f;
 
-			G3D::Vector3 v31 = frictionOffset * v8;
-			G3D::Vector3 force = (forceMagLast * params.normal) - v31;
+			G3D::Vector3 frictionForce = frictionOffset * frictionSpring;
+			G3D::Vector3 force = (forceMagLast * params.normal) - frictionForce;
 			geoPair.forceToBodies(force, params.position);
 		}
 		else
@@ -171,23 +160,6 @@ namespace RBX
 			float forceDot = force.dot(worldNormal);
 			broken = -forceDot > breakForce;
 			forceToPoints(force);
-		}
-	}
-
-	bool GeoPair::match(Body* _b0, Body* _b1, GeoPairType _pairType, int param0, int param1)
-	{
-		if (_pairType == POINT_PLANE_PAIR)
-		{
-			return _b0 == body0 && _b1 == body1 && param0 == pairData.point0ID && param1 == pairData.normalID1;
-		}
-		else if (_pairType == EDGE_EDGE_PLANE_PAIR)
-		{
-			return _b0 == body0 && _b1 == body1 && param0 == pairData.normalID0 && param1 == pairData.normalID1;
-		}
-		else
-		{
-			return (_b0 == body0 && _b1 == body1 && param0 == pairData.normalID0 && param1 == pairData.normalID1) ||
-			       (_b0 == body1 && _b1 == body0 && param0 == pairData.normalID1 && param1 == pairData.normalID0);
 		}
 	}
 
@@ -223,4 +195,15 @@ namespace RBX
 	}
 
 	// 00606250: Body::getCanThrottle (+0x30) of both bodies.
+
+	ContactConnector::ContactConnector(float _k, float _kNeg, float _kFriction) : geoPair()
+	{
+		k = _k;
+		kNeg = _kNeg;
+		kFriction = _kFriction;
+		frictionOffset = G3D::Vector3::zero();
+		firstApproach = 0;
+		threshold = 0;
+		forceMagLast = 0;
+	}
 }

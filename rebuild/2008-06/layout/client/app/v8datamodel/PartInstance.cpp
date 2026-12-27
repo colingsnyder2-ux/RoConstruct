@@ -49,6 +49,9 @@
 #include <algorithm>
 #include "util/Object.inl"
 #include "AppDraw/Part.h"
+#include "v8world/Joints2008.h"
+#include "AppDraw/HitTest.h"
+#include <G3D/CollisionDetection.h>
 
 namespace RBX
 {
@@ -916,17 +919,6 @@ namespace RBX
 	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_Locked("Locked", "Behavior",
 	    &PartInstance::getPartLocked, &PartInstance::setPartLocked,
 	    Reflection::PropertyDescriptor::STANDARD); // 009760cc (init 007f47b0)
-
-	namespace Network
-	{
-		InterpolatingPhysicsReceiver::PartItem::PartItem(const boost::shared_ptr<PartInstance>& part)
-		    : part(part),
-		      interval(0.0),
-		      head(0),
-		      count(0)
-		{
-		}
-	}
 }
 
 namespace
@@ -1011,13 +1003,9 @@ namespace RBX
 namespace RBX
 {
 	template const Name& FactoryProduct<PartInstance, PVInstance, sPart>::getClassName() const;
-}
 
-#include "v8world/Joints2008.h"
-namespace RBX { extern const char sSnap[]; }
+ extern const char sSnap[]; }
 #undef _RELEASEASSERT
-#include "AppDraw/HitTest.h"
-#include <G3D/CollisionDetection.h>
 
 // INFERRED: util/SurfaceType.h stops at GLUE = 4 (ROTATE.. proposed to its owner; computeSurfacesNeedAdorn 00599640 compares 6/8/7, also WorldJointRotate 00645e40). Unit-local stand-ins at global scope, so RBX:: ones win once added.
 namespace

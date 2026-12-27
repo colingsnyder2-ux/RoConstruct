@@ -769,23 +769,6 @@ template<class Class> Class* ServiceProvider::create(const Instance* context) { 
 		addPair(VICTORY_SOUND, "Victory");
 	}
 
-	// 005cbec0: -pi [0083a318] / pi [0081e378] range test, then floor((rad + pi) * (1 / twoPi) [0083a314]) rounded by
-	float Math::radWrap(float rad)
-	{
-		if (rad >= -pi() && rad < pi())
-			return rad;
-
-		float rot = 1 / twoPi();
-		float f = floor((rad + pi()) * rot);
-		return rad - Math::iRound(f) * twoPi();
-	}
-
-	void RunService::stop()
-	{
-		if (runThread)
-			runThread->join();
-	}
-
 	namespace Soundscape
 	{
 		void logFmodResult(FMOD_RESULT result); // 005b87a0 (non-throwing check)
@@ -1095,4 +1078,33 @@ SoundServiceStatsItem::SoundServiceStatsItem(const RBX::Soundscape::SoundService
 	createBoundMemChildItem("Max", maxalloced);
 	createBoundChildItem("# Sounds", numSounds);
 	createBoundChildItem("# Unused", numUnusedSounds);
+}
+
+void SoundServiceStatsItem::update()
+{
+	if (service->system)
+	{
+		formatValue(service->fmod_version, "fmod %08x", service->fmod_version);
+
+		int current, max;
+		if (FMOD::Memory_GetStats(&current, &max) == FMOD_OK)
+		{
+			currentalloced = current;
+			maxalloced = max;
+		}
+
+		size_t* unused = &numUnusedSounds;
+		size_t* sounds = &numSounds;
+		const RBX::Soundscape::SoundService* soundService = service;
+		*unused = 0;
+		*sounds = 0;
+		countSounds(soundService->loadedSounds, *sounds, *unused);
+		countSounds(soundService->loaded3DSounds, *sounds, *unused);
+	}
+	else
+	{
+		std::string disabled("-disabled-");
+		val = 0;
+		sValue = disabled;
+	}
 }

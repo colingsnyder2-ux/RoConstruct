@@ -11,6 +11,13 @@
 #include "v8datamodel/Selection.h"
 #include "LogManager.h"
 #include "LuaFunctionCom2008.h"
+#include <afxwin.h>
+#include "CContent.h"
+#include "util/Http.h"
+#include <boost/iostreams/copy.hpp>
+#include "CWebToolbox.h"
+#include "script/ScriptContext.h"
+#include "LuaArgs.h"
 
 // 0046ab60: ATL/base constructors and both shared owners initialize themselves.
 CWorkspace::CWorkspace() {}
@@ -205,10 +212,6 @@ HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnk
 	return ATL::CComObject<CWorkspace>::CreateInstance(result);
 }
 
-#include <afxwin.h>
-#include "CContent.h"
-#include "util/Http.h"
-
 typedef char HttpSizeCheck[sizeof(RBX::Http) == 0x38 ? 1 : -1];
 
 extern HRESULT validateWorkspaceSiteUrl(const wchar_t*);
@@ -236,11 +239,6 @@ HRESULT __stdcall CContent::Upload(BSTR url)
 
 extern const IID IID_IContent = {0xd63f927a, 0x1170, 0x4239, {0x9c, 0x1d, 0x06, 0xe8, 0xa6, 0x58, 0xf3, 0x00}};
 extern const CLSID CLSID_Content = {0x19821fdd, 0x546e, 0x4284, {0xa9, 0x25, 0xb2, 0xc5, 0xd7, 0xcc, 0x30, 0x84}};
-
-#include <boost/iostreams/copy.hpp>
-#include "CWebToolbox.h"
-#include "script/ScriptContext.h"
-#include "LuaArgs.h"
 
 extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 extern const CLSID workspaceSiteErrorContext;
@@ -384,13 +382,6 @@ HRESULT __stdcall CWorkspace::ExecUrlScript(BSTR url, VARIANT a, VARIANT b, VARI
 }
 
 CString applicationBaseUrl();
-
-void CWebToolbox::showPage(int page)
-{
-    CString url;
-    url.Format("%s/IDE/ClientToolbox.aspx?Category=%d", static_cast<LPCSTR>(applicationBaseUrl()), page);
-    Navigate(static_cast<LPCSTR>(url));
-}
 
 typedef char LuaArgsSizeCheck[sizeof(LuaArgs) == 24 ? 1 : -1];
 typedef char LuaValueSizeCheck[sizeof(RBX::Reflection::Value) == 8 ? 1 : -1];

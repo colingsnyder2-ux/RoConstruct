@@ -347,8 +347,6 @@ std::string HttpNegotiation::negotiate(const char* address, const char* suggesti
 	}
 }
 
-// Request and read bodies match; other stream helpers and runtime ABI remain unverified.
-
 namespace RBX
 {
 	extern char nativeAcceptEncodingHeader[];

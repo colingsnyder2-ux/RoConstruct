@@ -775,4 +775,23 @@ namespace RBX
 
 		return runningAverageState.withinTolerance(cofm, maxRadius, sleepTolerance());
 	}
+
+	IStage::StageType SleepStage::getStageType()
+	{
+		return SLEEP_STAGE;
+	}
+
+	SleepStage::SleepStage(IStage* upstream, World* world)
+	    : IWorldStage(upstream, new SimJobStage(this, world), world),
+	      numContactsInStage(0),
+	      numContactsInKernel(0),
+	      throttling(false),
+	      uiStepId(-1),
+	      field1d8(0),
+	      externalBodyForceAdded(false),
+	      profilingCollision(new Profiling::CodeProfiler("Collision")),
+	      profilingWake(new Profiling::CodeProfiler("Wake")),
+	      profilingSleep(new Profiling::CodeProfiler("Sleep"))
+	{
+	}
 }

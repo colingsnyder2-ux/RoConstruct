@@ -16,6 +16,9 @@
 #include <OgreAnimation.h>
 #include <OgreSceneManager.h>
 #include <GLG3D/Win32Window.h>
+#include <GLG3D/DXCaps.h>
+#include "ViewG3D2008/ViewG3D2008.h"
+#include "AppDraw/AdornG3D2008.h"
 
 BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
 ON_WM_CREATE()
@@ -726,8 +729,6 @@ std::string getFolderPath(int csidl)
 	return result;
 }
 
-#include <GLG3D/DXCaps.h>
-
 CRobloxWnd::RenderStatsItem::RenderStatsItem(RenderStats* renderStats) : renderStats(renderStats)
 {
 	createBoundChildItem("2D CPU Render", renderStats->render2D);
@@ -1025,4 +1026,27 @@ void CRobloxWnd::setDataModel(void* document)
 	}
 	if (m_hWnd)
 		Invalidate();
+}
+
+// INFERRED: name attachRbxGfxAdorn (CRobloxView.h); member form of AutoRecover_0045b3a0.cpp (was extern "C" fn_0045b3a0).
+
+void CRobloxWnd::attachRbxGfxAdorn()
+{
+	RBX::ViewBase* view = new RBX::ViewNew::ViewRbxGfx(dataModelPtr);
+	slot_b0.reset(
+	    view); // INFERRED: slot_b0/slot_b4 are std::auto_ptr in CRobloxView.h; reset() is the compare/delete/store sequence
+
+	RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(visualEngine);
+	slot_b4.reset(adorn);
+}
+
+// 0045d850
+
+void CRobloxWnd::attachG3DAdorn()
+{
+	RBX::ViewBase* view = new RBX::ViewNew::ViewG3D(dataModelPtr);
+	slot_b0.reset(view);
+
+	RBX::Adorn* adorn = new RBX::AdornG3D(renderDevice.get());
+	slot_b4.reset(adorn);
 }

@@ -401,12 +401,6 @@ namespace RBX
 		return NULL;
 	}
 
-	int GuiRoot::normalizedFontSize(int fontSize)
-	{
-		static G3D::Vector2 percentSize(100.0f, 75.0f);
-		return G3D::iRound(floorf(fontSize * toPixelSize(percentSize).x * 0.001f));
-	}
-
 	LocalBackpackItem::LocalBackpackItem() {}
 
 	G3D::Vector2 LocalBackpackItem::getSize() const

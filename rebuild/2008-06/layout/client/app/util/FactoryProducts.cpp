@@ -1,5 +1,4 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// 005802b0 ?create@Creator@?$FactoryProduct@VHole@RBX@@VFeature@2@$1?sHole@2@3QBDB@RBX@@UBE?AV?$shared_ptr@VObject@RBX@@@boost@@XZ: explicit template instantiation
 #include "v8datamodel/Feature.h"
 #include "util/Object.h"
 #include "reflection/Metadata.h"
@@ -83,7 +82,8 @@ namespace RBX
 	    FactoryProduct<Class, DerivedClass, ClassName>::creator;
 }
 
-// One explicit instantiation per class (getCreator() is public; creator is private): it instantiates that class's creator object, initializer and atexit destructor.
+// getCreator() is public, creator private: calling it for each class emits the creator object, its initializer
+// and its atexit destructor.
 template const RBX::ICreator& RBX::FactoryProduct<RBX::Soundscape::SoundChannel, RBX::Instance,
     RBX::Soundscape::sSoundChannel>::getCreator();
 template const RBX::ICreator& RBX::FactoryProduct<RBX::Soundscape::SoundService, RBX::Instance,

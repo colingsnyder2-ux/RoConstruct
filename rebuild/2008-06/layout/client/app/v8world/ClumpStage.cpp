@@ -82,12 +82,6 @@ namespace RBX
 			static_cast<SleepStage*>(findStage(IStage::SLEEP_STAGE))->onWakeUpRequest(assembly, false);
 	}
 
-	// 0064a3d0
-	int IWorldStage::getMetric(MetricType metricType)
-	{
-		return getDownstreamWS()->getMetric(metricType);
-	}
-
 	// 0064cec0
 	void ClumpStage::onEdgeAdded(Edge* e)
 	{
@@ -160,5 +154,12 @@ namespace RBX
 		if (e->downstreamOfStage(this))
 			getDownstreamWS()->onEdgeRemoving(e);
 		e->removeFromPipeline(this);
+	}
+
+	void CleanStage::onEdgeAdded(Edge* edge)
+	{
+		edge->putInStage(this);
+		if (edge->getPrimitive(0) && edge->getPrimitive(1) && edge->getPrimitive(0) != edge->getPrimitive(1))
+			static_cast<CleanStage*>(getDownstream())->onEdgeAdded(edge);
 	}
 }

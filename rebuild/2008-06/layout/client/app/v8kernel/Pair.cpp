@@ -164,4 +164,32 @@ namespace RBX
 			_params.length = 0.0f;
 		}
 	}
+
+	bool GeoPair::isWithinPointPlaneTolerance()
+	{
+		if (geoPairType == POINT_PLANE_PAIR)
+		{
+			PairParams params;
+			computePointPlane(params);
+			return params.length < 0.02f;
+		}
+		return true;
+	}
+
+	bool GeoPair::match(Body* _b0, Body* _b1, GeoPairType _pairType, int param0, int param1)
+	{
+		if (_pairType == POINT_PLANE_PAIR)
+		{
+			return _b0 == body0 && _b1 == body1 && param0 == pairData.point0ID && param1 == pairData.normalID1;
+		}
+		else if (_pairType == EDGE_EDGE_PLANE_PAIR)
+		{
+			return _b0 == body0 && _b1 == body1 && param0 == pairData.normalID0 && param1 == pairData.normalID1;
+		}
+		else
+		{
+			return (_b0 == body0 && _b1 == body1 && param0 == pairData.normalID0 && param1 == pairData.normalID1) ||
+			       (_b0 == body1 && _b1 == body0 && param0 == pairData.normalID1 && param1 == pairData.normalID0);
+		}
+	}
 }

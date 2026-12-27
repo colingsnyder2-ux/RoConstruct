@@ -216,4 +216,17 @@ namespace RBX
 			return false;
 		return true;
 	}
+
+	// 00583860
+	const Extents& Extents::zero()
+	{
+		static Extents e(G3D::Vector3::zero(), G3D::Vector3::zero());
+		return e;
+	}
+
+	const Extents& Extents::negativeInfiniteExtents()
+	{
+		static Extents e;
+		return e;
+	}
 }

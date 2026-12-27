@@ -3,6 +3,10 @@
 #include "v8datamodel/Workspace.h"
 #include "tool/AxisMoveTool.h"
 #include "AppDraw/DrawAdorn.h"
+#include "tool/MegaDragger.h"
+#include "tool/AxisMoveGrid.h"
+#include "v8datamodel/Selection.h"
+#include "humanoid/Humanoid2008.h"
 
 namespace RBX
 {
@@ -15,6 +19,86 @@ namespace RBX
 			G3D::Vector3 size = box.size();
 			DrawAdorn::handles3d(
 			    size, frame, adorn, HANDLE_MOVE, workspace->getGCamera().getCoordinateFrame().translation);
+		}
+	}
+
+	AxisMoveTool::AxisMoveTool(Workspace* w)
+	    : Named<ArrowToolBase, sAxisMoveTool>(w),
+	      cursor("ArrowCursor"),
+	      dragging(false)
+	{
+	}
+
+	MouseCommand* AxisMoveTool::isSticky() const
+	{
+		return new AxisMoveTool(workspace);
+	}
+
+	void AxisMoveTool::onMouseMove(const UIEvent& event)
+	{
+		if (!dragging && (G3D::Vector2(event.mousePosition) - G3D::Vector2(mouseDownView)).length() > 4.0f)
+		{
+			ServiceClient<FilteredSelection<PVInstance> > selection(workspace);
+			megaDragger.reset(new MegaDragger(0, selection->items(), workspace));
+			megaDragger->startDragging();
+			megaDragger->alignAndCleanParts();
+			dragging = true;
+		}
+		if (dragging && megaDragger->anyDragPartAlive())
+		{
+			G3D::Vector3 hit = Math::closestPointOnRay(dragRay, getUnitMouseRay(event));
+			hit = Math::toGrid(hit, axisMoveGrid());
+			G3D::Vector3 delta = Math::toGrid(hit - dragPoint, axisMoveGrid());
+			if (delta != G3D::Vector3::zero())
+			{
+				megaDragger->continueDragging();
+				G3D::Vector3 moved = megaDragger->safeMoveAlongLine(delta);
+				if (moved != G3D::Vector3::zero())
+					dragPoint = Math::toGrid(dragPoint + moved, axisMoveGrid());
+			}
+		}
+	}
+
+	MouseCommand* AxisMoveTool::onMouseDown(const UIEvent& event)
+	{
+		G3D::Vector3 point;
+		NormalId face;
+		if (hitHandle(event, point, face))
+		{
+			mouseDownView = event.mousePosition;
+			axis = face % 3;
+			dragPoint = Math::toGrid(point, axisMoveGrid());
+			dragRay = G3D::Ray::fromOriginAndDirection(dragPoint, normalIdToVector3(face));
+			capture();
+			return this;
+		}
+		return ArrowToolBase::onMouseDown(event);
+	}
+
+	void AxisMoveTool::render2d(Adorn* adorn)
+	{
+		Extents box;
+		if (bounds(box))
+		{
+			G3D::CoordinateFrame frame(box.center());
+			G3D::Vector3 size = box.size();
+			DrawAdorn::handles2d(size, frame, workspace->getGCamera(), adorn, G3D::Color3::orange());
+		}
+	}
+
+	void AxisMoveTool::onMouseIdle(const UIEvent& event)
+	{
+		ArrowToolBase::onMouseIdle(event);
+		if (captured())
+			cursor = "DragCursor";
+		else
+		{
+			G3D::Vector3 point;
+			NormalId face;
+			if (hitHandle(event, point, face))
+				cursor = "ResizeCursor";
+			else
+				cursor = ArrowToolBase::getCursorName();
 		}
 	}
 }

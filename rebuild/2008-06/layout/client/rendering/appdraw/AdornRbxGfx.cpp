@@ -220,22 +220,7 @@ namespace RBX
 			textureMaterial->setLightingEnabled(true);
 		}
 	}
-}
 
-// INFERRED: name attachRbxGfxAdorn (CRobloxView.h); member form of AutoRecover_0045b3a0.cpp (was extern "C" fn_0045b3a0).
-
-void CRobloxWnd::attachRbxGfxAdorn()
-{
-	RBX::ViewBase* view = new RBX::ViewNew::ViewRbxGfx(dataModelPtr);
-	slot_b0.reset(
-	    view); // INFERRED: slot_b0/slot_b4 are std::auto_ptr in CRobloxView.h; reset() is the compare/delete/store sequence
-
-	RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(visualEngine);
-	slot_b4.reset(adorn);
-}
-
-namespace RBX
-{
 	extern int nameCounter;
 
 	void AdornRbxGfx::rect2d(const G3D::Rect2D& rect, const G3D::Color4& color) const

@@ -52,6 +52,7 @@
 #include "v8datamodel/Clothing.h"
 #include "v8datamodel/Teams.h"
 #include "reflection/signal.inl"
+#include "util/Region2.h"
 
 namespace RBX
 {
@@ -565,11 +566,8 @@ namespace RBX
 			setValue(object, typed);
 		}
 	}
-}
 
-#include "util/Region2.h"
-
-namespace RBX { namespace Network { char sPlayer[] = "Player"; } }
+ namespace Network { char sPlayer[] = "Player"; } }
 Reflection::BoundProp<bool, 1> Player::prop_Under13(
     "Under13", "Data", &Player::under13, Reflection::PropertyDescriptor::STREAMING);
 Reflection::BoundProp<bool, 1> Player::prop_SuperSafeChat("SuperSafeChat", "Data", &Player::superSafeChat,

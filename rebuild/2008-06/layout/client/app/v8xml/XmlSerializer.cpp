@@ -360,9 +360,6 @@ std::auto_ptr<XmlElement> TextXmlParser::parse()
 	}
 }
 
-// 0058fff0
-XmlWriter::XmlWriter(std::ostream& stream) : stream(stream) {}
-
 // inlined at every call (writeOpenTag 0058ebd4, serializeNode 0058edc8)
 void TextXmlWriter::encodedWrite(std::ostream& stream, const std::string& text)
 {
@@ -586,9 +583,7 @@ void TextXmlWriterWithEmbeddedContent::serializeNode(const XmlElement* xmlNode, 
 }
 
 // std::map<RBX::InstanceHandle, int> members emitted by the CopyVerb unit (00413d70..00414370; the map is the
-// clipboard/copy handle-index map, see ClipboardActions.cpp). Identity: registry decorated names.
+// clipboard/copy handle-index map, see ClipboardActions.cpp).
 //   00413d70 _Tree::erase(const_iterator) (765 B, ehhandler 007de842)   00414370 _Tree::_Erase (104 B)
-// Not instantiated here: the other copies (_Lbound 0057c270, insert 0057cc20 / 0057cb30) are COMDAT twins of
-// 00496560 / 00498b20 / 00498300, already exact in GuidRegistryConstructor.cpp (registry twin naming).
 
 template class std::map<std::string, std::string>;

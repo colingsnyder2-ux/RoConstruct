@@ -2,11 +2,13 @@
 #include "metadata-load/v8xml/SerializerV2.h"
 #include <G3D/Log.h>
 #include "reflection/Metadata.h"
+#include "util/NativeContentProvider.h"
+#include "v8datamodel/DataModel.h"
 
 void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap); // 00591d30
 
 // 00592780. Callees: XmlElement::findAttribute(name_referent) 0057c2b0, XmlNameValuePair::getValue(InstanceHandle&)
-// 0057c6e0, InstanceHandle::getTarget 004915b0, map<Instance*,InstanceHandle>::operator[] 00592610 (COMDAT twin),
+// 0057c6e0, InstanceHandle::getTarget 004915b0, map<Instance*,InstanceHandle>::operator[] 00592610,
 // shared_ptr count assignment 004025b0. The RBXASSERTs compile out in release.
 void buildIsolationMap(XmlElement* element, std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap)
 {
@@ -33,9 +35,6 @@ void SerializerV2::isolateHandles(XmlElement* root)
 	buildIsolationMap(root, isolationMap);
 	isolate(root, isolationMap);
 }
-
-#include "util/NativeContentProvider.h"
-#include "v8datamodel/DataModel.h"
 
 // 00593500
 void SerializerV2::load(XmlElement* root, RBX::DataModel* dataModel)
@@ -237,17 +236,11 @@ void nativeInitializeTypes()
 }
 
 // std::map<std::string, RBX::InstanceHandle> members of the ArchiveBinder::idMap instantiation (v8xml ArchiveBinder,
-// 00591e60..00592fd0; caller ArchiveBinder::processID 005930c0 uses operator[]). Identity: registry decorated names.
+// 00591e60..00592fd0; caller ArchiveBinder::processID 005930c0 uses operator[]).
 //   00591e60 _Tree::erase(const_iterator) (724 B)   00592140 _Tree::_Erase (61 B, calls ~pair 00496740 out of line)
 //   00592fd0 map::operator[] (233 B)
-// BLOCKED by core util/Handle.h: it declares `~InstanceHandle(void);` out of line (INFERRED header-gap row), while the
-// client inlines the shared_ptr release (lock xadd -1, vtable +4/+8) inside ~pair 00496740 and ~InstanceHandle
-// COMDAT 00600660. Measured with a scratch Handle.h without that line: 00591e60, 00592140, 00592fd0 EXACT, plus
-// ~pair 00496740, ~InstanceHandle 00600660 and EH funclets 007c6b40 / 007c6b49 / 007d1d30 / 007d1d38 / 007d1d40.
-// With the current header all three are non-exact (control run). Drop the guard once the util/Handle.h owner
-// removes the out-of-line ~InstanceHandle declaration.
-// Not instantiated here: ~_Tree 005928c0 is byte-identical in 112 B, but the registry size 117 swallows the 5-byte
-// ~map tail-jump thunk at 00592930 and the 112-B body is a COMDAT twin of 004146d0 / 004247c0 / ... (registry).
+// Not exact: util/Handle.h declares `~InstanceHandle(void);` out of line, while the client inlines the shared_ptr
+// release inside ~pair 00496740 and ~InstanceHandle 00600660.
 
 template class std::_Tree<std::_Tmap_traits<std::basic_string<char, std::char_traits<char>, std::allocator<char> >,
     RBX::InstanceHandle, std::less<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
