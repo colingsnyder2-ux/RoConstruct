@@ -2,7 +2,6 @@
 #include "v8kernel/Body2008.h"
 #include "util/Controller.h"
 #include "reflection/enumconverter.h"
-#include "AppDraw/Part.h"
 
 namespace RBX
 {

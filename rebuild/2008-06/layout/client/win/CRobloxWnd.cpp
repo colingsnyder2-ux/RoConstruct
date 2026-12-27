@@ -14,14 +14,11 @@
 #include "v8datamodel/UserController.h"
 #include "RenderStatsItem2008/RenderStatsItem2008.h"
 #include <OgreAnimation.h>
-#include <OgreSceneManager.h>
 #include <GLG3D/Win32Window.h>
 #include <GLG3D/DXCaps.h>
 #include "ViewG3D2008/ViewG3D2008.h"
 #include "AppDraw/AdornG3D2008.h"
-#include "CRobloxView.h"
 #include "network/Players.h"
-#include "RenderLib/ViewBase2008.h"
 #include "v8datamodel/Workspace.h"
 #include <OgreRoot.h>
 #include <OgreRenderSystem.h>
@@ -130,7 +127,7 @@ void CRobloxWnd::OnSizeMessage(UINT type, int cx, int cy)
 	}
 }
 
-// 0045d650: not exact (instruction scheduling only).
+// 0045d650
 void CRobloxWnd::resizeG3D(UINT, int width, int height)
 {
 	if (adorn == 0 || renderDevice.get() == 0)

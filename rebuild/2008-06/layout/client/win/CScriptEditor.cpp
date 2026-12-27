@@ -489,8 +489,6 @@ void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged ev
 // 00464970..00464a40 and its ctor 00465010). CScriptEditor derives MarshaledListener<Instance, PropertyChanged> at
 // +0xf0 and MarshaledListener<RunService, RunState> at +0x114; their marshal bodies allocate the EventData objects
 // (00464ea0 new(0x18), 00464f80 new(0x14)). Vtables 0081b390 / 0081b39c (RTTI), base EventDataBase (vtable 0080f860).
-#include "util/MarshaledListener.h"
-#include "v8tree/PropertyChanged.h"
 
 // RunService / RunState: ctor 00464b60, dtor 00464ce0, ??_G 00464e00, execute 00464d70 (+ catch 00464dbe).
 

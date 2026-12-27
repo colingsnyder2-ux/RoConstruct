@@ -162,8 +162,6 @@ namespace RBX
 #endif
 	}
 
-#ifdef NATIVE_SIMJOB_PENDING
-#endif
 	template<>
 	const Name& Named<HUMAN::HumanoidState, HUMAN::sSeated>::getName() const
 	{

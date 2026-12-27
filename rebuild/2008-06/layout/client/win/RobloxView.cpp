@@ -6,7 +6,6 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "v8xml/SerializerV2.h"
-#include "tool/ToolsArrow.h"
 #include "CRobloxView.h"
 #include "CRobloxDoc.h"
 #include "CWorkspace.h"
@@ -620,7 +619,7 @@ void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving even
 
 namespace RBX
 {
-	// Defining the constructor emits the vtable and the adjustor{16} deleting-destructor thunk. JointsService() and ~JointsService() are defined in DataModelInitialize.obj.
+	// Emits the vtable and deleting destructor; JointsService() and ~JointsService() live in DataModelInitialize.
 
 	namespace Reflection
 	{

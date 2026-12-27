@@ -12,12 +12,9 @@
 #include "ViewNew/TorsoMesh.h"
 #include "RenderLib/RenderSceneRender2008.h"
 #include "ViewNew/BrickMesh.h"
-#include "v8tree/Instance.h"
 #include "RenderLib/ViewNew2008.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Sky.h"
-#include "util/standardout.h"
-#include "util/Object.h"
 
 namespace RBX
 {

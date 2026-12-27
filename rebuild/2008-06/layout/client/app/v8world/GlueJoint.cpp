@@ -6,7 +6,6 @@
 #include "v8world/Joints2008.h"
 #include "v8kernel/Kernel2008.h"
 #include "v8kernel/Connector2008.h"
-#include "v8kernel/Constants.h"
 #include "util/Units.h"
 #include "v8datamodel/Hopper.h"
 

@@ -3,7 +3,6 @@
 #include "v8world/Primitive2008.h"
 #include "v8world/World2008.h"
 #include "util/Math.h"
-#include "util/Face.h"
 
 namespace RBX
 {

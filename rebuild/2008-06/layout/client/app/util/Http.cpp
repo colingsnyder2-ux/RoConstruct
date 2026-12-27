@@ -24,7 +24,6 @@ using WinHttp::WinHttpSendRequest;
 #include <boost/iostreams/copy.hpp>
 #include <boost/iostreams/filter/gzip.hpp>
 #include "util/ContentProvider.h"
-#include <boost/iostreams/stream_buffer.hpp>
 
 // Device class names come from the RTTI of their boost.iostreams buffers.
 class WiniInetRequest_source : public boost::iostreams::device<boost::iostreams::input>

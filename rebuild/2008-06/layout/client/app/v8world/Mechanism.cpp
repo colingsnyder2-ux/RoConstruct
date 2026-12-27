@@ -2,7 +2,6 @@
 #undef _RELEASEASSERT
 #include "v8world/MechanismTracker.h"
 #include "v8world/SimJob2008.h"
-#include <algorithm>
 #include "util/StlExtra.h"
 #include "v8world/Primitive2008.h"
 #define NATIVE_CLUMP_DECL

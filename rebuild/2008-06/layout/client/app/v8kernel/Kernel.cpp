@@ -355,7 +355,7 @@ namespace RBX
 
 	int Kernel::numKernels;
 
-	// 005fb650 (not exact: KernelData / CodeProfiler sizes)
+	// 005fb650
 
 	Kernel::~Kernel()
 	{

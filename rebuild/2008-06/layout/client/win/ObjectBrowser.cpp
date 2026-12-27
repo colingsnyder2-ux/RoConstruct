@@ -1,7 +1,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "reflection/Metadata.h"
-#include "reflection/type.inl"
 #include "CObjectBrowser.h"
 #include "AuthoringSettings.h"
 #include "CClassImages.h"
@@ -175,7 +174,6 @@ void CDeclarationView::showDescriptor(const RBX::Reflection::Descriptor* descrip
 	}
 	else if (const EnumDescriptor::Item* enumItem = dynamic_cast<const EnumDescriptor::Item*>(descriptor))
 	{
-		// 00435b86 reads +0xc: EnumDescriptor::Item::value in the native enumconverter.h layout (index is +0x10).
 		text = G3D::format("%d: %s", enumItem->value, enumItem->name.c_str());
 	}
 	else if (const ClassDescriptor* classDescriptor = dynamic_cast<const ClassDescriptor*>(descriptor))

@@ -12,12 +12,7 @@
 #include <G3D/Log.h>
 #include "util/Guid.h"
 #include <G3D/debugAssert.h>
-#include <boost/any.hpp>
-#include <atltime.h>
-#include <algorithm>
-#include <list>
 #include <boost/thread/tss.hpp>
-#include <boost/thread/once.hpp>
 
 bool silentCrashReport;
 

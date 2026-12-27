@@ -355,8 +355,7 @@ namespace RBX
 	{
 	}
 
-	// G3D::Matrix3 / Vector3 and Ogre::Matrix3 / Vector3 share their float layout; the original passes the addresses of
-	// objectToWorld.rotation (+0x114) and .translation (+0x138) straight to the Ogre calls.
+	// G3D and Ogre Matrix3 / Vector3 share their float layout, so the rotation and translation are passed straight through.
 	void AdornRbxGfx::getObjectToWorld(Ogre::Matrix4& transform, const Ogre::Vector3& offset,
 	    const Ogre::Vector3& scale, const Ogre::Quaternion& rotation)
 	{

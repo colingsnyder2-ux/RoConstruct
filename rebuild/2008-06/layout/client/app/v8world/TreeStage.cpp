@@ -28,8 +28,6 @@ namespace RBX
 		{
 			if (j->getActive())
 			{
-				// 00668eba: the other primitive is a conditional expression (prim0 kept in eax, moved to ebx on
-				// the non-matching path), and p is the left operand of the top compare (00668ed1: cmp edi, eax).
 				Primitive* other = (p == j->getPrimitive(0)) ? j->getPrimitive(1) : j->getPrimitive(0);
 				if (p == Primitive::downstreamPrimitive(j))
 				{

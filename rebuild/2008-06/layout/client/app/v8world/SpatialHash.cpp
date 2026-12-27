@@ -4,8 +4,6 @@
 #ifdef SPATIALHASH_HEADER_DECLARES_RELEASE_UNSHARED
 #include "v8world/Contact2008.h"
 #include "v8world/ContactManager2008.h"
-#include "v8world/SimJobStage2008.h"
-#include "v8kernel/Kernel2008.h"
 #include <G3D/AABox.h>
 #include <G3D/CollisionDetection.h>
 #endif

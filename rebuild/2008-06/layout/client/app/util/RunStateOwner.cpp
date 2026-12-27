@@ -4,7 +4,6 @@
 #include "AppUnit5F0_2008/RealTime2008.h"
 #include <boost/thread/xtime.hpp>
 #include "reflection/signal.inl"
-#include "reflection/reflection.inl"
 
 namespace RBX
 {

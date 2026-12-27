@@ -535,8 +535,7 @@ namespace Ogre
 	ColourValue toColourValue(const G3D::Color4& color);
 }
 
-// Exact target 005058f0 takes two GLight references (pointer ABI) and is
-// passed directly to G3D::Array<GLight>::sort by 007afce0.
+// 005058f0: pointer ABI, passed to G3D::Array<GLight>::sort.
 bool __cdecl compareLights(const G3D::GLight& a, const G3D::GLight& b);
 
 bool __cdecl compareLights(const G3D::GLight& a, const G3D::GLight& b)

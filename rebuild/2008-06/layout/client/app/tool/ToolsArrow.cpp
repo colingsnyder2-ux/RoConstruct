@@ -2,8 +2,6 @@
 #include <AppDraw/HitTest.h>
 #include "tool/BasicMouseTools.h"
 #include "tool/PartDragTool.h"
-#include "v8datamodel/DataModel.h"
-#include "StandardVerbs.h"
 #include "tool/ToolsArrow.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/Workspace.h"

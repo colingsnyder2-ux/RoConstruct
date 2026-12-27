@@ -5,7 +5,6 @@
 #include "v8datamodel/Stats.h"
 #include "util/RunStateOwner.h"
 #include "CRobloxDoc.h"
-#include "v8tree/Service.h"
 #include "CRobloxReportSubViews.h"
 
 IMPLEMENT_DYNAMIC(CRobloxReportView, CXTPReportView)

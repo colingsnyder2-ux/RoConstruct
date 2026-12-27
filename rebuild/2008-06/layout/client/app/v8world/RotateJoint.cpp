@@ -4,7 +4,6 @@
 #include "v8world/Primitive2008.h"
 #include "v8world/World2008.h"
 #include "v8world/Tolerance.h"
-#include "v8kernel/Constants.h"
 #include "v8kernel/Kernel2008.h"
 #include "v8kernel/Connector2008.h"
 
