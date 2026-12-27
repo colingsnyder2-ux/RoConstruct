@@ -180,7 +180,7 @@ namespace RBX
 			force = width * (1.0f / 7.0f) * MAX_LEGO_JOINT_FORCES_MEASURED[6];
 		}
 
-		force = force * 0.5f;
+		force *= 0.5f;
 
 		return force * overlap * 7500.0f;
 	}

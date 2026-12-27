@@ -96,8 +96,7 @@ HRESULT IObjectSafetyRobloxImpl<T, Supported>::checkSite()
 		{
 			CString message;
 			message.Format("Untrusted Site: %s", CString(url));
-			const char* (CString::*convert)() const = &CString::operator const char*;
-			return reportWorkspaceSiteError(workspaceSiteErrorContext, (message.*convert)(), result);
+			return reportWorkspaceSiteError(workspaceSiteErrorContext, message, result);
 		}
 	}
 	return S_OK;
@@ -790,8 +789,7 @@ int CRobloxDHtmlDialog::OnInitDialog(void)
 	CDHtmlDialog::OnInitDialog();
 	if (url.length() != 0)
 	{
-		const char* (std::string::*pc)() const = &std::string::c_str;
-		Navigate((url.*pc)(), 0, 0, 0, 0, 0);
+		Navigate(url.c_str(), 0, 0, 0, 0, 0);
 		return 0;
 	}
 	return 1;
@@ -807,11 +805,10 @@ void CRobloxDHtmlDialog::BeforeNavigate2(
     LPDISPATCH browser, VARIANT* location, VARIANT*, VARIANT*, VARIANT*, VARIANT*, BOOL* cancel)
 {
 	CString address(location->bstrVal);
-	const char* (ATL::CSimpleStringT<char, 1>::*text)() const = &ATL::CSimpleStringT<char, 1>::operator const char*;
-	if (checkDialogUrl((address.*text)()))
+	if (checkDialogUrl(address))
 		*cancel = 1;
 	else
-		OnBeforeNavigate(browser, (address.*text)());
+		OnBeforeNavigate(browser, address);
 }
 
 // Closes the dialog with OK or Cancel based on the page's result.
@@ -820,8 +817,7 @@ void CRobloxDHtmlDialog::WindowClosing(BOOL, BOOL* cancel)
 	*cancel = -1;
 	CString result;
 	DDX_DHtml_ElementText("DialogResult", DISPID_A_VALUE, result, TRUE);
-	const char* (ATL::CSimpleStringT<char, 1>::*text)() const = &ATL::CSimpleStringT<char, 1>::operator const char*;
-	if (result.Compare("") != 0 && atoi((result.*text)()) == 1)
+	if (result.Compare("") != 0 && atoi(result) == 1)
 		OnOK();
 	else
 		OnCancel();

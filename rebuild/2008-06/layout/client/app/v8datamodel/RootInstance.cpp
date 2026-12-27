@@ -173,7 +173,7 @@ namespace RBX
 	void RootInstance::insertCharacterView(const std::vector<boost::shared_ptr<Instance> >& instances,
 	    std::vector<boost::weak_ptr<PartInstance> >& partArray)
 	{
-		RBXASSERT(instances.size() > 0);
+		RBXASSERT(!instances.empty());
 
 		if (instances.size() == 1)
 		{
@@ -197,7 +197,7 @@ namespace RBX
 	void RootInstance::insertIdeView(const std::vector<boost::shared_ptr<Instance> >& instances,
 	    std::vector<boost::weak_ptr<PartInstance> >& partArray, PromptMode promptMode)
 	{
-		RBXASSERT(instances.size() > 0);
+		RBXASSERT(!instances.empty());
 
 		if (instances.size() == 1)
 		{
@@ -231,7 +231,7 @@ namespace RBX
 	// Inserts into the 3D view using the character or studio placement rules, then joins parts.
 	void RootInstance::insert3dView(const std::vector<boost::shared_ptr<Instance> >& instances, PromptMode promptMode)
 	{
-		RBXASSERT(instances.size() > 0);
+		RBXASSERT(!instances.empty());
 
 		std::vector<boost::weak_ptr<PartInstance> > partArray;
 		if (Network::Players::findLocalCharacter(this))

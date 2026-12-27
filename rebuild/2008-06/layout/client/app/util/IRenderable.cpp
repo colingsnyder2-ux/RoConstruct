@@ -24,8 +24,8 @@ namespace RBX
 
 	IRenderableBucket::~IRenderableBucket()
 	{
-		RBXASSERT(renderable2ds.size() == 0);
-		RBXASSERT(renderable3ds.size() == 0);
+		RBXASSERT(renderable2ds.empty());
+		RBXASSERT(renderable3ds.empty());
 	}
 
 	// Attaches the object to this bucket and files it in the draw lists.

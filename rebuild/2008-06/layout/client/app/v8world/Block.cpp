@@ -275,13 +275,13 @@ namespace RBX
 
 		for (int i = 0; i < 2; i++)
 		{
-			x = x * -1.0f;
+			x *= -1.0f;
 			for (int j = 0; j < 2; j++)
 			{
-				y = y * -1.0f;
+				y *= -1.0f;
 				for (int k = 0; k < 2; k++)
 				{
-					z = z * -1.0f;
+					z *= -1.0f;
 					vertices[4 * i + 2 * j + k] = G3D::Vector3(x, y, z);
 				}
 			}

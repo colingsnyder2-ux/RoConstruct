@@ -24,7 +24,7 @@ namespace RBX
 			for (int i = 0; i < body->numChildren(); i++)
 			{
 				Body* child = body->getChild(i);
-				mass = mass + child->getBranchMass();
+				mass += child->getBranchMass();
 				point += child->getBranchCofmPos() * child->getBranchMass();
 			}
 			point = point / mass;

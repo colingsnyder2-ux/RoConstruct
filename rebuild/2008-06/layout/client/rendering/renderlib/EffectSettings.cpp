@@ -99,7 +99,7 @@ namespace RBX
 				lighting->lightArray.resize(lighting->lightArray.size() - excessLights, true);
 			}
 
-			_useAllLightsInUnshadowedPass = _stencilShadows == false;
+			_useAllLightsInUnshadowedPass = !_stencilShadows;
 
 			for (int i = 0; i < lighting->lightArray.size(); i++)
 			{

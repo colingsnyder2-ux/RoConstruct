@@ -71,8 +71,7 @@ namespace RBX
 		Instance* instance = getCameraSubjectInstance();
 		if (instance)
 		{
-			ICameraSubject* subject = dynamic_cast<ICameraSubject*>(instance);
-			return subject;
+			return dynamic_cast<ICameraSubject*>(instance);
 		}
 		return NULL;
 	}

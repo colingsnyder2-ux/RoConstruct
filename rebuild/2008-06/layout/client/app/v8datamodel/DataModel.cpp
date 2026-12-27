@@ -852,7 +852,7 @@ namespace RBX
 		guiTarget = response.getTarget();
 
 		RunService* service = runService.get();
-		service->pendingUiTime = service->pendingUiTime + (getRealTime() - started);
+		service->pendingUiTime += (getRealTime() - started);
 	}
 
 	// Handles keyboard shortcuts, including number keys that pick backpack items.

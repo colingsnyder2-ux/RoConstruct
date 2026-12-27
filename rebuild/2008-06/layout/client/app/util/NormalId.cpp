@@ -30,7 +30,7 @@ namespace RBX
 	template <>
 	Vector3 uvwToObject<NORM_Z>(const Vector3& v)
 	{
-		return Vector3(v.x, v.y, v.z);
+		return v;
 	}
 
 	template <>
@@ -118,7 +118,7 @@ namespace RBX
 			case NORM_Y:
 				return Vector3(-objectPt.x, objectPt.z, objectPt.y);
 			case NORM_Z:
-				return Vector3(objectPt.x, objectPt.y, objectPt.z);
+				return objectPt;
 			case NORM_X_NEG:
 				return Vector3(objectPt.z, objectPt.y, -objectPt.x);
 			case NORM_Y_NEG:

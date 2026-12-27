@@ -109,7 +109,7 @@ namespace RBX
 		if (!player)
 			return;
 
-		if (player->getNeutral() != false)
+		if (player->getNeutral())
 			return;
 
 		BrickColor current = teamColor;

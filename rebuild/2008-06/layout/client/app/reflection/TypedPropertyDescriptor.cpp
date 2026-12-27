@@ -149,8 +149,8 @@ namespace RBX
 			XmlElement* x = element->addChild(tag_X);
 			XmlElement* y = element->addChild(tag_Y);
 			G3D::Vector2int16 value = getValue(instance);
-			x->setValue((int)value.x);
-			y->setValue((int)value.y);
+			x->setValue(value.x);
+			y->setValue(value.y);
 		}
 
 		// Reads an int property from XML.

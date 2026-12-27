@@ -260,7 +260,7 @@ namespace RBX
 
 		for (size_t i = 0; i < pvRoot->numChildren(); i++)
 		{
-			const PVInstance* current = dynamic_cast<const PVInstance*>((*pvRoot->children)[(int)i].get());
+			const PVInstance* current = dynamic_cast<const PVInstance*>((*pvRoot->children)[i].get());
 
 			if (current && current != pvLock.get() && current->isChaseable() &&
 			    current->getTopPVController()->getControllerType() != excludeType)

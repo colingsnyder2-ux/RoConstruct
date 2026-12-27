@@ -663,7 +663,7 @@ namespace RBX
 			int excessLights = lighting->lightArray.size() - numNonShadowLights;
 			if (excessLights > 0)
 				lighting->lightArray.resize(lighting->lightArray.size() - excessLights, true);
-			_useAllLightsInUnshadowedPass = _stencilShadows == false;
+			_useAllLightsInUnshadowedPass = !_stencilShadows;
 			for (int i = 0; i < lighting->lightArray.size(); ++i)
 				lighting->lightArray[i].color *= 1.0f;
 			for (int i = 0; i < lighting->shadowedLightArray.size(); ++i)

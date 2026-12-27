@@ -219,7 +219,7 @@ namespace RBX
 		Assembly* a0 = e->getPrimitive(0)->getAssemblyNoCheck();
 		Assembly* a1 = e->getPrimitive(1)->getAssemblyNoCheck();
 		bool deeper = e->downstreamOfStage(this);
-		bool wantDownstream = a0 != a1 && (!a0->getAnchored() || a1->getAnchored() == false);
+		bool wantDownstream = a0 != a1 && (!a0->getAnchored() || !a1->getAnchored());
 		if (deeper != wantDownstream)
 		{
 			if (deeper)

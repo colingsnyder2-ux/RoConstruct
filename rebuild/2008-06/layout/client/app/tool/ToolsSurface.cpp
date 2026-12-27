@@ -286,13 +286,13 @@ namespace RBX
 		float delta = dot - moveAxis;
 		if (delta > 1.0f)
 		{
-			int steps = G3D::iRound((float)std::floor(delta));
+			int steps = G3D::iRound(std::floor(delta));
 			moveAxis += steps;
 			capturedDrag(steps);
 		}
 		if (delta < -1.0f)
 		{
-			int steps = -G3D::iRound((float)std::floor(-delta));
+			int steps = -G3D::iRound(std::floor(-delta));
 			moveAxis += steps;
 			capturedDrag(steps);
 		}

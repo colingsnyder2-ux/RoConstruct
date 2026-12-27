@@ -180,14 +180,13 @@ inline void InsertObject::doIt(IDataState*)
 	dialog.className = AfxGetApp()->GetProfileString("InsertObject", "ClassName", NULL).GetBuffer();
 	if (dialog.DoModal() == IDOK)
 	{
-		const char* (CString::*convert)() const = &CString::operator const char*;
-		AfxGetApp()->WriteProfileString("InsertObject", "ClassName", (dialog.className.*convert)());
+		AfxGetApp()->WriteProfileString("InsertObject", "ClassName", dialog.className);
 		boost::shared_ptr<Instance> instance = dialog.selected;
 		if (!instance)
 		{
 			CString error;
 			error.Format(133, dialog.className);
-			std::string message((error.*convert)());
+			std::string message(error);
 			throw std::runtime_error(message);
 		}
 		if (parent && !parent->canAddChild(instance.get()))

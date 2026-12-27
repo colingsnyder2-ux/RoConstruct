@@ -7,8 +7,7 @@
 
 static const char* stringChars(const std::string& value)
 {
-	const char* (std::string::*method)() const = &std::string::c_str;
-	return (value.*method)();
+	return value.c_str();
 }
 
 extern const RBX::Name& tag_schema_version;

@@ -161,7 +161,7 @@ namespace RBX
 	{
 		for (int i = 0; i < matched.size(); i++)
 		{
-			if (matched[i] == false)
+			if (!matched[i])
 			{
 				if (connectors[i]->match(b0, b1, _pairType, id0, id1))
 				{

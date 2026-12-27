@@ -437,7 +437,7 @@ namespace RBX
 	void GuiItem::label2d(Adorn* adorn, const std::string& label, const G3D::Color4& fill, const G3D::Color4& border,
 	    Adorn::XAlign align) const
 	{
-		if (label.size() == 0)
+		if (label.empty())
 			return;
 
 		Rect myRect = getMyRect();

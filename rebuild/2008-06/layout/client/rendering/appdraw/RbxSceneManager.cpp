@@ -4388,7 +4388,7 @@ namespace Ogre
 			camVisObjIt->second.reset();
 
 			_findVisibleObjects(
-			    camera, &(camVisObjIt->second), mIlluminationStage == IRS_RENDER_TO_TEXTURE ? true : false);
+			    camera, &(camVisObjIt->second), mIlluminationStage == IRS_RENDER_TO_TEXTURE);
 
 			mAutoParamDataSource.setMainCamBoundsInfo(&(camVisObjIt->second));
 		}

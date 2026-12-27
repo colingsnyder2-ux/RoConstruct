@@ -263,7 +263,7 @@ namespace G3D
 			for (int j = 0; j < M; ++j)
 			{
 				r2 = r1;
-				r1 = r1 / 3;
+				r1 /= 3;
 				if (j == M - 1)
 				{
 					// last pass

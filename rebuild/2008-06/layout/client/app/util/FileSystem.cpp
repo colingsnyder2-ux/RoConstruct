@@ -36,8 +36,7 @@ namespace RBX
 		{
 			if (GetLastError() == ERROR_INSUFFICIENT_BUFFER)
 			{
-				PTOKEN_MANDATORY_LABEL pTIL;
-				pTIL = (PTOKEN_MANDATORY_LABEL)LocalAlloc(LMEM_FIXED, dwLengthNeeded);
+				PTOKEN_MANDATORY_LABEL pTIL = (PTOKEN_MANDATORY_LABEL)LocalAlloc(LMEM_FIXED, dwLengthNeeded);
 
 				if (pTIL)
 				{

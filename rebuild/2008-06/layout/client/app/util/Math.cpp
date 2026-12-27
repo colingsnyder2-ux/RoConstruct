@@ -292,7 +292,7 @@ namespace RBX
 	// Returns the angle between two unit vectors, clamped against rounding.
 	float Math::angle(const G3D::Vector3& v0, const G3D::Vector3& v1)
 	{
-		float f = v0.z * v1.z + v0.y * v1.y + v0.x * v1.x;
+		float f = v0.dot(v1);
 		if (f >= 1)
 			return 0;
 		if (f <= -1)
@@ -675,7 +675,7 @@ namespace RBX
 
 	float Math::maxAxisLength(const G3D::Vector3& v)
 	{
-		G3D::Vector3 vAbs = G3D::Vector3(fabs(v.x), fabs(v.y), fabs(v.z));
+		G3D::Vector3 vAbs = Math::vector3Abs(v);
 		return std::max(vAbs.x, std::max(vAbs.y, vAbs.z));
 	}
 

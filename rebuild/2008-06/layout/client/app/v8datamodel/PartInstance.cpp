@@ -681,15 +681,15 @@ namespace RBX
 // INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical
 
 typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
-    RBX::worker_thread::work_result (*)(std::basic_string<char, std::char_traits<char>, std::allocator<char> >),
-    boost::_bi::list1<boost::_bi::value<std::basic_string<char, std::char_traits<char>, std::allocator<char> > > > >
+    RBX::worker_thread::work_result (*)(std::string),
+    boost::_bi::list1<boost::_bi::value<std::string> > >
     F;
 
 // INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
 
 typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
-    RBX::worker_thread::work_result (*)(std::basic_string<char, std::char_traits<char>, std::allocator<char> >, int),
-    boost::_bi::list2<boost::_bi::value<std::basic_string<char, std::char_traits<char>, std::allocator<char> > >,
+    RBX::worker_thread::work_result (*)(std::string, int),
+    boost::_bi::list2<boost::_bi::value<std::string>,
         boost::_bi::value<int> > >
     PingF;
 

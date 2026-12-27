@@ -262,7 +262,7 @@ namespace RBX
 					std::string label = data.playersByTeamList[team][player];
 					if (col)
 					{
-						position.x = position.x + (width * 0.5f + width * 0.5f / data.statNamesList.size() * (col - 1));
+						position.x += (width * 0.5f + width * 0.5f / data.statNamesList.size() * (col - 1));
 						int statValue = data.statMap[data.playersByTeamList[team][player]][data.statNamesList[col - 1]];
 						label = boost::lexical_cast<std::string>(statValue);
 					}

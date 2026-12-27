@@ -371,7 +371,7 @@ namespace RBX
 		// Updates the reserved shadow vertex.
 		void Mesh::setShadowVertex(const G3D::Vector3& v)
 		{
-			debugAssert(visibleGeometry.vertexArray.size() > 0); // inferred disabled invariant
+			debugAssert(!visibleGeometry.vertexArray.empty()); // inferred disabled invariant
 			visibleGeometry.vertexArray[0] = v;
 			if (g3dVarDirty)
 				makeVAR();

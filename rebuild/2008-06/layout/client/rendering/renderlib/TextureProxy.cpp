@@ -148,7 +148,7 @@ namespace RBX
 				{
 					float a = shade / 128.0f;
 					a = 0.5 + a * 0.5;
-					color = color * a;
+					color *= a;
 				}
 				lighting[i] = std::min(255, std::max(0, G3D::iRound(255.0 * pow(color / 255.0, 1.0))));
 			}

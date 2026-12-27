@@ -226,7 +226,7 @@ namespace RBX
 	std::string StringConverter<G3D::Vector2int16>::convertToString(const G3D::Vector2int16& value)
 	{
 		char buf[64];
-		std::sprintf(buf, "%d, %d", (int)value.x, (int)value.y);
+		std::sprintf(buf, "%d, %d", value.x, value.y);
 		return buf;
 	}
 
