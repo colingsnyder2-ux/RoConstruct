@@ -14,6 +14,7 @@
 #include "v8tree/PropertyChanged.h"
 #include "CameraHistory.h"
 #include "v8tree/ServiceFind.h"
+#include "CDataModelPropGrid.h"
 
 namespace RBX
 {
@@ -1101,5 +1102,25 @@ namespace RBX
 			if (current != found->second.end())
 				found->second.erase(current);
 		}
+	}
+}
+
+IMPLEMENT_DYNAMIC(CDataModelPropGrid, CSelectionPropGrid)
+
+CDataModelPropGrid::CDataModelPropGrid() {}
+
+// Points the property grid at a new data model.
+void CDataModelPropGrid::update(boost::shared_ptr<RBX::DataModel> model, boost::shared_ptr<RBX::DataModel>)
+{
+	if (dataModel)
+	{
+		RBX::DataModel::Lock lock(dataModel);
+		setSelection(NULL);
+	}
+	dataModel = model.get();
+	if (dataModel)
+	{
+		RBX::DataModel::Lock lock(dataModel);
+		setSelection(RBX::ServiceProvider::create<RBX::Selection>(dataModel));
 	}
 }

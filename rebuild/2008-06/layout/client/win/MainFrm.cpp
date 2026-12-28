@@ -772,22 +772,6 @@ int CMainFrame::OnCreate(LPCREATESTRUCT create)
 	return 0;
 }
 
-// Points the property grid at a new data model.
-void CDataModelPropGrid::update(boost::shared_ptr<RBX::DataModel> model, boost::shared_ptr<RBX::DataModel>)
-{
-	if (dataModel)
-	{
-		RBX::DataModel::Lock lock(dataModel);
-		setSelection(NULL);
-	}
-	dataModel = model.get();
-	if (dataModel)
-	{
-		RBX::DataModel::Lock lock(dataModel);
-		setSelection(RBX::ServiceProvider::create<RBX::Selection>(dataModel));
-	}
-}
-
 // Releases the held resource and stops listening to the fill color.
 CMainFrame::~CMainFrame()
 {
@@ -900,10 +884,6 @@ void CMainFrame::OnToolsSettings()
 }
 
 bool nativeLockC;
-
-IMPLEMENT_DYNAMIC(CDataModelPropGrid, CSelectionPropGrid)
-
-CDataModelPropGrid::CDataModelPropGrid() {}
 
 IMPLEMENT_DYNCREATE(MyXTPCommandBars, CXTPCommandBars)
 

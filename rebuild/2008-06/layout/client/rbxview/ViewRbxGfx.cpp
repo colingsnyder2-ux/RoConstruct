@@ -109,7 +109,7 @@ void RBX::ViewNew::ViewRbxGfx::updateSkybox(Ogre::VisualEngine* engine)
 		GetShortPathNameA(filenames[i].c_str(), shortPath, sizeof(shortPath));
 		shortNames[i] = shortPath;
 	}
-	std::string materialName = "rbxskybox" + engine->sceneManager->getName();
+	std::string materialName = "rbxskybox" + engine->getSceneManager()->getName();
 	char materialText[2048];
 	_snprintf(materialText, sizeof(materialText), materialTemplate, materialName.c_str(), shortNames[1].c_str(),
 	    shortNames[0].c_str(), shortNames[2].c_str(), shortNames[3].c_str(), shortNames[4].c_str(),
@@ -122,9 +122,9 @@ void RBX::ViewNew::ViewRbxGfx::updateSkybox(Ogre::VisualEngine* engine)
 		Ogre::MaterialManager::getSingleton().parseScript(stream, "General");
 		Ogre::MaterialPtr material(Ogre::MaterialManager::getSingleton().getByName(materialName));
 		// Writes a string at scene-manager extension +8bbc.
-		static_cast<Ogre::RbxSceneManager*>(engine->sceneManager)->mRbxSkyName =
+		static_cast<Ogre::RbxSceneManager*>(engine->getSceneManager())->mRbxSkyName =
 		    LDraw2Lua::originalAssetFolder() + "Sky\\";
-		engine->sceneManager->setSkyBox(true, materialName, 2700.0f);
+		engine->getSceneManager()->setSkyBox(true, materialName, 2700.0f);
 	}
 	catch (std::exception& e)
 	{
@@ -207,7 +207,7 @@ void RBX::ViewNew::ViewRbxGfx::updateLighting(Ogre::VisualEngine* engine)
 		return;
 	Lighting* lighting = ServiceProvider::create<Lighting>(static_cast<ServiceProvider*>(dataModel.get()));
 	if (!lighting->hasSky)
-		engine->sceneManager->setSkyBox(false, "", 5000.0f);
+		engine->getSceneManager()->setSkyBox(false, "", 5000.0f);
 	else if (!skyValid)
 	{
 		try
@@ -240,8 +240,8 @@ void RBX::ViewNew::ViewRbxGfx::updateLighting(Ogre::VisualEngine* engine)
 	scene->lightingTerm2 = G3D::Vector3(lighting->fillDiffuse.r, lighting->fillDiffuse.g, lighting->fillDiffuse.b);
 	scene->lightingTerm3 = G3D::Vector3(lighting->fillSpecular.r, lighting->fillSpecular.g, lighting->fillSpecular.b);
 	scene->lightingTerm4 = G3D::Vector3(lighting->fillScale.r, lighting->fillScale.g, lighting->fillScale.b);
-	if (!static_cast<Ogre::RbxSceneManager*>(engine->sceneManager)->mRbxSky.isNull())
-		static_cast<Ogre::RbxSceneManager*>(engine->sceneManager)
+	if (!static_cast<Ogre::RbxSceneManager*>(engine->getSceneManager())->mRbxSky.isNull())
+		static_cast<Ogre::RbxSceneManager*>(engine->getSceneManager())
 		    ->mRbxSky->setLighting(engine, lighting->skyParameters);
 	lightingValid = true;
 }

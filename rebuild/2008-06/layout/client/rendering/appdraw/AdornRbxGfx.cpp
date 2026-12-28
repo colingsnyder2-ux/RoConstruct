@@ -56,11 +56,9 @@ namespace RBX
 	// Destroys scene nodes, meshes and pooled sub-entities.
 	AdornRbxGfx::~AdornRbxGfx()
 	{
-		Ogre::SceneManager* sm;
 		meshes.clear();
-		Ogre::SceneNode* root = visualEngine->sceneManager->getRootSceneNode();
-		root->removeAndDestroyChild(rootNode->getName());
-		visualEngine->sceneManager->getRootSceneNode()->removeChild(renderNode);
+		visualEngine->getSceneManager()->getRootSceneNode()->removeAndDestroyChild(rootNode->getName());
+		visualEngine->getSceneManager()->getRootSceneNode()->removeChild(renderNode);
 		delete renderNode;
 		delete entity;
 		for (int i = 0; i < (int)freeSubEntities.size(); ++i)
@@ -70,28 +68,22 @@ namespace RBX
 		for (int i = 0; i < (int)explosionNodes.size(); ++i)
 		{
 			Ogre::ParticleSystem* e = static_cast<Ogre::ParticleSystem*>(explosionNodes[i]->getAttachedObject(0));
-			sm = visualEngine->sceneManager;
-			sm->destroyParticleSystem(e->getName());
-			sm = visualEngine->sceneManager;
-			sm->destroySceneNode(explosionNodes[i]->getName());
+			visualEngine->getSceneManager()->destroyParticleSystem(e->getName());
+			visualEngine->getSceneManager()->destroySceneNode(explosionNodes[i]->getName());
 		}
 		if (explosionRoot)
 		{
-			sm = visualEngine->sceneManager;
-			sm->destroySceneNode(explosionRoot->getName());
+			visualEngine->getSceneManager()->destroySceneNode(explosionRoot->getName());
 		}
 		for (int i = 0; i < (int)sparkleNodes.size(); ++i)
 		{
 			Ogre::ParticleSystem* e = static_cast<Ogre::ParticleSystem*>(sparkleNodes[i]->getAttachedObject(0));
-			sm = visualEngine->sceneManager;
-			sm->destroyParticleSystem(e->getName());
-			sm = visualEngine->sceneManager;
-			sm->destroySceneNode(sparkleNodes[i]->getName());
+			visualEngine->getSceneManager()->destroyParticleSystem(e->getName());
+			visualEngine->getSceneManager()->destroySceneNode(sparkleNodes[i]->getName());
 		}
 		if (sparkleRoot)
 		{
-			sm = visualEngine->sceneManager;
-			sm->destroySceneNode(sparkleRoot->getName());
+			visualEngine->getSceneManager()->destroySceneNode(sparkleRoot->getName());
 		}
 		explosionNodes.clear();
 		explosions.clear();
@@ -112,7 +104,7 @@ namespace RBX
 	// Resets per-frame state, sets the particle budget from video memory and ages explosions.
 	void AdornRbxGfx::prepareRenderPass()
 	{
-		DWORD videoMemory = Ogre::getVideoMemory();
+		unsigned int videoMemory = Ogre::getVideoMemory();
 		int maxParticles = 10000;
 		if (videoMemory < 60000000)
 			maxParticles = 5000;
@@ -120,17 +112,23 @@ namespace RBX
 			maxParticles = 12000;
 
 		particleCount = 0;
-		for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = explosions.begin(); it != explosions.end();
-		    ++it)
-			particleCount += static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0))->getParticleQuota();
-		for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = sparkles.begin(); it != sparkles.end(); ++it)
-			particleCount += static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0))->getParticleQuota();
-
-		if (particleCount > maxParticles)
+		std::map<std::string, Ogre::SceneNode*>::iterator it;
+		for (it = explosions.begin(); it != explosions.end(); ++it)
 		{
-			float scale = (float)maxParticles / particleCount;
-			for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = explosions.begin();
-			    it != explosions.end(); ++it)
+			Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0));
+			particleCount += system->getParticleQuota();
+		}
+		for (it = sparkles.begin(); it != sparkles.end(); ++it)
+		{
+			Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0));
+			particleCount += system->getParticleQuota();
+		}
+
+		int count = particleCount;
+		if (count > maxParticles)
+		{
+			float scale = (float)maxParticles / count;
+			for (it = explosions.begin(); it != explosions.end(); ++it)
 			{
 				Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0));
 				Ogre::ParticleEmitter* emitter = system->getEmitter(0);
@@ -138,16 +136,15 @@ namespace RBX
 				float minVelocity = emitter->getMinParticleVelocity();
 				float maxVelocity = emitter->getMaxParticleVelocity();
 				float duration = emitter->getDuration();
-				system->setParticleQuota((size_t)(quota * scale));
+				system->setParticleQuota((unsigned int)(quota * scale));
 				float velocityScale = pow(scale, 1.0f / 3.0f);
 				emitter->setMinParticleVelocity(velocityScale * minVelocity);
 				emitter->setMaxParticleVelocity(velocityScale * maxVelocity);
-				duration = (scale - 1.0f) * 0.4f + duration;
-				emitter->setMinDuration(duration);
-				emitter->setMaxDuration(duration);
+				float newDuration = duration + (scale - 1.0f) * 0.4f;
+				emitter->setMinDuration(newDuration);
+				emitter->setMaxDuration(newDuration);
 			}
-			for (std::map<std::string, Ogre::SceneNode*>::const_iterator it = sparkles.begin(); it != sparkles.end();
-			    ++it)
+			for (it = sparkles.begin(); it != sparkles.end(); ++it)
 			{
 				Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0));
 				system->getEmitter(0);
@@ -240,7 +237,7 @@ namespace RBX
 	void AdornRbxGfx::finishRenderPass()
 	{
 		rootNode->removeAndDestroyAllChildren();
-		visualEngine->sceneManager->destroyAllManualObjects();
+		visualEngine->getSceneManager()->destroyAllManualObjects();
 		nameCounter = 0;
 		entity->clearSubEntities();
 		releaseSubEntities();
@@ -298,7 +295,7 @@ namespace RBX
 		Ogre::MeshPtr mesh = getMesh(std::string(key));
 		if (mesh.isNull())
 		{
-			Ogre::SceneManager* manager = visualEngine->sceneManager;
+			Ogre::SceneManager* manager = visualEngine->getSceneManager();
 			Ogre::ManualObject* object = manager->createManualObject("box" + uniqueName());
 			object->begin("", Ogre::RenderOperation::OT_TRIANGLE_LIST);
 			object->colour(Ogre::toColourValue(solidColor));
@@ -330,7 +327,7 @@ namespace RBX
 			object->end();
 			object->setMaterialName(0, solidMaterial->getName());
 			mesh = object->convertToMesh(
-			    visualEngine->sceneManager->getName() + "bmsh" + Ogre::StringConverter::toString(meshes.size()),
+			    visualEngine->getSceneManager()->getName() + "bmsh" + Ogre::StringConverter::toString(meshes.size()),
 			    Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
 			registerMesh(std::string(key), mesh);
 			Ogre::Sphere bounds(mesh->getBounds().getCenter(), mesh->getBoundingSphereRadius());
@@ -417,7 +414,7 @@ namespace RBX
 
 	static inline Ogre::SceneManager* cylSceneManager(Ogre::VisualEngine* e)
 	{
-		return e->sceneManager;
+		return e->getSceneManager();
 	}
 
 	// Draws a cylinder along the X axis if visible.
@@ -641,13 +638,13 @@ namespace RBX
 			}
 			if (!explosionRoot)
 			{
-				explosionRoot = visualEngine->sceneManager->getRootSceneNode()->createChildSceneNode(
+				explosionRoot = visualEngine->getSceneManager()->getRootSceneNode()->createChildSceneNode(
 				    visualEngine->getSceneManager()->getName() + "rbxexpl");
 			}
 			Ogre::ParticleSystem* system;
 			{
 				Ogre::String templateName("explosion/explosion1");
-				Ogre::SceneManager* receiver = visualEngine->sceneManager;
+				Ogre::SceneManager* receiver = visualEngine->getSceneManager();
 				system = receiver->createParticleSystem(
 				    visualEngine->getSceneManager()->getName() + "expl" + Ogre::StringConverter::toString(index),
 				    templateName);
@@ -727,11 +724,11 @@ namespace RBX
 		Ogre::MeshPtr mesh = getMesh(key);
 		if (mesh.isNull())
 		{
-			Ogre::ManualObject* object = emitUnitSphere(visualEngine->sceneManager, "sph" + uniqueName(), quadric);
+			Ogre::ManualObject* object = emitUnitSphere(visualEngine->getSceneManager(), "sph" + uniqueName(), quadric);
 			for (; section < (int)object->getNumSections(); ++section)
 				object->setMaterialName(section, textureMaterial->getName());
 			mesh = object->convertToMesh(
-			    visualEngine->sceneManager->getName() + "smsh" + Ogre::StringConverter::toString(meshes.size()),
+			    visualEngine->getSceneManager()->getName() + "smsh" + Ogre::StringConverter::toString(meshes.size()),
 			    Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
 			meshes[key] = mesh;
 			Ogre::Mesh* sphereMesh = mesh.getPointer();
@@ -794,11 +791,11 @@ namespace RBX
 
 		char name[8];
 		_snprintf(name, 8, "a3dr%d", adornNodeCounter++);
-		rootNode = visualEngine->sceneManager->createSceneNode(name);
-		visualEngine->sceneManager->getRootSceneNode()->addChild(rootNode);
+		rootNode = visualEngine->getSceneManager()->createSceneNode(name);
+		visualEngine->getSceneManager()->getRootSceneNode()->addChild(rootNode);
 
-		renderNode = new Ogre::RbxSceneNode(context->sceneManager, std::string(name) + "opt");
-		visualEngine->sceneManager->getRootSceneNode()->addChild(renderNode);
+		renderNode = new Ogre::RbxSceneNode(context->getSceneManager(), std::string(name) + "opt");
+		visualEngine->getSceneManager()->getRootSceneNode()->addChild(renderNode);
 
 		entity = new Ogre::RbxEntity();
 		entity->mVisibilityCulling = false;
