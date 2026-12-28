@@ -705,9 +705,9 @@ typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
 
 namespace RBX
 {
-	const Reflection::EnumPropDescriptor<PartInstance, Part::PartType> PartInstance::prop_shapeXml("shape", "Part",
+	const Reflection::EnumPropDescriptor<PartInstance, Part::PartType> PartInstance::prop_shapeXml("shape", category_Part,
 	    &PartInstance::getPartType, &PartInstance::setPartTypeXml, Reflection::PropertyDescriptor::STREAMING);
-	const Reflection::PropDescriptor<PartInstance, G3D::Vector3> PartInstance::prop_Size("size", "Part",
+	const Reflection::PropDescriptor<PartInstance, G3D::Vector3> PartInstance::prop_Size("size", category_Part,
 	    &PartInstance::getPartSizeXml, &PartInstance::setPartSizeXml, Reflection::PropertyDescriptor::STREAMING);
 	const Reflection::PropDescriptor<PartInstance, bool> PartInstance::prop_Anchored("Anchored", "Behavior",
 	    &PartInstance::getAnchored, &PartInstance::setAnchored, Reflection::PropertyDescriptor::STANDARD);

@@ -98,9 +98,9 @@ namespace RBX
 	static Reflection::BoundFuncDesc<ModelInstance, void(), 0> desc_makeJoints(
 	    &ModelInstance::makeJoints, "MakeJoints", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	static Reflection::BoundFuncDesc<ModelInstance, void(G3D::Vector3), 1> model_moveFunctionOld(
-	    &PVInstance::moveToPoint, "move", "location", Reflection::FunctionDescriptor::AnyCaller);
+	    &PVInstance::moveToPoint, "move", "location", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	static Reflection::BoundFuncDesc<ModelInstance, void(G3D::Vector3), 1> model_moveFunction(
-	    &PVInstance::moveToPoint, "MoveTo", "location", Reflection::FunctionDescriptor::AnyCaller);
+	    &PVInstance::moveToPoint, "MoveTo", "location", Reflection::FunctionDescriptor::NeedTrustedCaller);
 
 	bool ModelInstance::showModelCoord = false;
 

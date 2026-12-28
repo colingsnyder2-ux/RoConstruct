@@ -212,6 +212,8 @@ namespace RBX
 {
 	Reflection::BoundProp<bool, true> ScriptContext::propScriptsDisabled("ScriptsDisabled", "State",
 	    &ScriptContext::scriptsDisabled, &ScriptContext::onChangedScriptEnabled, Reflection::PropertyDescriptor::UI);
+	static Reflection::BoundFuncDesc<ScriptContext, void(double), 1> func_SetTimeout(
+	    &ScriptContext::setTimeout, "SetTimeout", "seconds", Reflection::FunctionDescriptor::AnyCaller);
 }
 
 RBX::ScriptContext::ScriptContext()

@@ -65,7 +65,7 @@ const RBX::Name& tag_class = RBX::Name::declare("class", 38);
 const RBX::Name& tag_Item = RBX::Name::declare("Item", 39);
 const RBX::Name& tag_Properties = RBX::Name::declare("Properties", 40);
 const RBX::Name& tag_hash = RBX::Name::declare("hash", 45);
-const RBX::Name& tag_null = RBX::Name::declare("null", 1);
+const RBX::Name& tag_null = RBX::Name::lookup("null");
 const RBX::Name& tag_mimeType = RBX::Name::declare("mimeType", 48);
 const RBX::Name& tag_xsinoNamespaceSchemaLocation = RBX::Name::declare("xsi:noNamespaceSchemaLocation", 49);
 

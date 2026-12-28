@@ -48,7 +48,7 @@ namespace RBX
 	    &Workspace::zoomToExtents, "ZoomToExtents", Reflection::FunctionDescriptor::AnyCaller);
 
 	Reflection::RefPropDescriptor<Workspace, Camera> currentCameraProxyProp("CurrentCamera", "Data",
-	    &Workspace::getCamera, &Workspace::setCamera, Reflection::PropertyDescriptor::STANDARD);
+	    &Workspace::getCurrentCamera, &Workspace::setCamera, Reflection::PropertyDescriptor::STANDARD);
 
 	// Sets the current camera and notifies on change.
 	void Workspace::setCamera(Camera* value)

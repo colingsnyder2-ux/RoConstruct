@@ -454,6 +454,16 @@ namespace RBX
 
 namespace RBX
 {
+	// Runs the Exit command, which closes the application window.
+	// INFERRED name (00575270), registered as the Lua function "Close".
+	void DataModel::close()
+	{
+		Verb* verb = getVerb("Exit");
+		if (!verb)
+			throw std::runtime_error("Couldn't find Exit Verb");
+		verb->doIt(NULL);
+	}
+
 	// Empties the workspace, starter pack, teams, spawners and history.
 	void DataModel::clearContents()
 	{
@@ -716,6 +726,8 @@ namespace RBX
 	    "HttpGet", "url", "synchronous", false, static_cast<Reflection::FunctionDescriptor::Security>(4));
 	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_ClearContent(
 	    &DataModel::clearContents, "ClearContent", Reflection::FunctionDescriptor::AnyCaller);
+	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_Close(
+	    &DataModel::close, "Close", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<DataModel, void(std::string), 1> func_SetMessage(
 	    &DataModel::setUiMessage, "SetMessage", "message", Reflection::FunctionDescriptor::AnyCaller);
 	static Reflection::BoundFuncDesc<DataModel, void(), 0> func_ClearMessage(
