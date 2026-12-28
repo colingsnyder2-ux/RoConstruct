@@ -216,7 +216,7 @@ client_app_v8kernel_Pair.cpp.obj
 client_app_v8kernel_Point.cpp.obj
 client_app_v8kernel_SimBody.cpp.obj
 libraries_boost_libs_signals_src_signal_base.cpp.obj
-client_win_CRenderSettings.cpp.obj
+client_win_RenderSettings.cpp.obj
 client_app_v8tree_EnumProperty.cpp.obj
 client_app_v8datamodel_ModelInstance.cpp.obj
 client_app_v8tree_Service.cpp.obj
@@ -346,7 +346,7 @@ client_rendering_g3d_g3dcpp_MeshAlgWeld.cpp.obj
 client_rendering_g3d_glg3dcpp_MD2Model.cpp.obj
 client_rendering_renderlib_TextureProxy.cpp.obj
 client_win_BrowserView.cpp.obj
-client_win_CInsertObjectDialog.cpp.obj
+client_win_InsertObjectDialog.cpp.obj
 client_win_CInstanceExplorer.cpp.obj
 client_win_COutputView.cpp.obj
 client_win_CRobloxApp.cpp.obj
