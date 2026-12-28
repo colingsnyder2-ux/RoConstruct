@@ -21,9 +21,10 @@ namespace RBX
 	{
 		if (!descendent)
 			return false;
-		if (descendent->parent == this)
+		const Instance* p = descendent->parent;
+		if (p == this)
 			return true;
-		return isAncestorOf(descendent->parent);
+		return isAncestorOf(p);
 	}
 
 	// Returns true if the child may be parented here: no cycle, and either side accepts.
