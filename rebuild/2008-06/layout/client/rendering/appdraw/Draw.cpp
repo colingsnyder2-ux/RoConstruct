@@ -875,7 +875,7 @@ namespace G3D
 			renderDevice->beginPrimitive(RenderDevice::LINE_STRIP);
 			for (int y = 0; y <= sections; ++y)
 			{
-				const float yaw0 = y * static_cast<float>(G3D_PI) / 13;
+				const float yaw0 = y * static_cast<float>(G3D_PI) / (WIRE_SPHERE_SECTIONS / 2);
 				Vector3 v0 = Vector3(cos(yaw0) * cos(pitch), sin(pitch), sin(yaw0) * cos(pitch)) * radius;
 				renderDevice->setNormal(v0.direction());
 				renderDevice->sendVertex(v0 + center);
@@ -1197,8 +1197,7 @@ namespace RBX
 		for (int i = 0; i < 6; i++)
 		{
 			SurfaceType type = part.surfaceType[i];
-			// util/SurfaceType.h order (ROTATE, ROTATE_V, ROTATE_P).
-			if (type >= 6 && type <= 8)
+			if (type >= ROTATE && type <= ROTATE_P)
 			{
 				Draw::constraint(part, adorn, i, controllerColor);
 			}
@@ -1214,8 +1213,8 @@ namespace RBX
 		{
 			adorn->setObjectToWorldMatrix(part.coordinateFrame);
 
-			G3D::Vector3 bleh = part.gridSize;
-			spokes(bleh.z * 0.5, bleh.x, adorn);
+			G3D::Vector3 size = part.gridSize;
+			spokes(size.z * 0.5, size.x, adorn);
 		}
 	}
 
@@ -1263,7 +1262,7 @@ namespace RBX
 		adorn->setObjectToWorldMatrix(newObject);
 		adorn->cylinderAlongX(0.2f, 1.0f, G3D::Color3::yellow(), G3D::Color4::clear());
 
-		if (surfaceType == 7 || surfaceType == 8)
+		if (surfaceType == ROTATE_V || surfaceType == ROTATE_P)
 		{
 			adorn->cylinderAlongX(0.4f, 0.25f, controllerColor, G3D::Color4::clear());
 		}

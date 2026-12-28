@@ -17,6 +17,13 @@ struct Batch
 	unsigned count;
 };
 
+// TwoDManager::Quad::mode for line lists; triangle lists use 0.
+enum
+{
+	LineRectangle = 0,
+	SingleLine = 1
+};
+
 // List iterator post-increment.
 template <>
 template <>
@@ -53,17 +60,17 @@ void TwoDManager::render()
 		return;
 	end = quads.end();
 	i = quads.begin();
-	unsigned need = 0;
+	unsigned vertexCount = 0;
 	for (; i != end; i++)
 	{
-		if (i->operationType == 4)
-			need += 6;
-		else if (i->mode == 0)
-			need += 8;
+		if (i->operationType == RenderOperation::OT_TRIANGLE_LIST)
+			vertexCount += 6;
+		else if (i->mode == LineRectangle)
+			vertexCount += 8;
 		else
-			need += 2;
+			vertexCount += 2;
 	}
-	unsigned capacity = need;
+	unsigned capacity = vertexCount;
 	if (capacity < 120)
 		capacity = 120;
 	if (vertexBuffer.isNull() || vertexBuffer->getNumVertices() < capacity)
@@ -82,7 +89,7 @@ void TwoDManager::render()
 		}
 	}
 	float* buffer = static_cast<float*>(vertexBuffer->lock(HardwareBuffer::HBL_DISCARD));
-	RGBA* col;
+	RGBA* colourOut;
 	i = quads.begin();
 	Batch batch;
 	batch.texture = i->texture;
@@ -91,130 +98,130 @@ void TwoDManager::render()
 	batch.count = 0;
 	while (i != end)
 	{
-		unsigned n;
+		unsigned written;
 		float* out = buffer;
-		if (batch.points == 4)
+		if (batch.points == RenderOperation::OT_TRIANGLE_LIST)
 		{
 			*out++ = i->left;
 			*out++ = i->bottom;
 			*out++ = -1.0f;
-			col = static_cast<RGBA*>(static_cast<void*>(out));
-			*col++ = i->colour;
-			out = static_cast<float*>(static_cast<void*>(col));
+			colourOut = static_cast<RGBA*>(static_cast<void*>(out));
+			*colourOut++ = i->colour;
+			out = static_cast<float*>(static_cast<void*>(colourOut));
 			*out++ = i->u0;
 			*out++ = i->v1;
 			*out++ = i->right;
 			*out++ = i->top;
 			*out++ = -1.0f;
-			col = static_cast<RGBA*>(static_cast<void*>(out));
-			*col++ = i->colour;
-			out = static_cast<float*>(static_cast<void*>(col));
+			colourOut = static_cast<RGBA*>(static_cast<void*>(out));
+			*colourOut++ = i->colour;
+			out = static_cast<float*>(static_cast<void*>(colourOut));
 			*out++ = i->u1;
 			*out++ = i->v0;
 			*out++ = i->left;
 			*out++ = i->top;
 			*out++ = -1.0f;
-			col = static_cast<RGBA*>(static_cast<void*>(out));
-			*col++ = i->colour;
-			out = static_cast<float*>(static_cast<void*>(col));
+			colourOut = static_cast<RGBA*>(static_cast<void*>(out));
+			*colourOut++ = i->colour;
+			out = static_cast<float*>(static_cast<void*>(colourOut));
 			*out++ = i->u0;
 			*out++ = i->v0;
 			*out++ = i->left;
 			*out++ = i->bottom;
 			*out++ = -1.0f;
-			col = static_cast<RGBA*>(static_cast<void*>(out));
-			*col++ = i->colour;
-			out = static_cast<float*>(static_cast<void*>(col));
+			colourOut = static_cast<RGBA*>(static_cast<void*>(out));
+			*colourOut++ = i->colour;
+			out = static_cast<float*>(static_cast<void*>(colourOut));
 			*out++ = i->u0;
 			*out++ = i->v1;
 			*out++ = i->right;
 			*out++ = i->top;
 			*out++ = -1.0f;
-			col = static_cast<RGBA*>(static_cast<void*>(out));
-			*col++ = i->colour;
-			out = static_cast<float*>(static_cast<void*>(col));
+			colourOut = static_cast<RGBA*>(static_cast<void*>(out));
+			*colourOut++ = i->colour;
+			out = static_cast<float*>(static_cast<void*>(colourOut));
 			*out++ = i->u1;
 			*out++ = i->v0;
 			*out++ = i->right;
 			*out++ = i->bottom;
 			*out++ = -1.0f;
-			col = static_cast<RGBA*>(static_cast<void*>(out));
-			*col++ = i->colour;
-			out = static_cast<float*>(static_cast<void*>(col));
+			colourOut = static_cast<RGBA*>(static_cast<void*>(out));
+			*colourOut++ = i->colour;
+			out = static_cast<float*>(static_cast<void*>(colourOut));
 			*out++ = i->u1;
 			*out++ = i->v1;
-			n = 6;
+			written = 6;
 		}
 		else
 		{
 			*out++ = i->left;
 			*out++ = i->top;
 			*out++ = -1.0f;
-			col = static_cast<RGBA*>(static_cast<void*>(out));
-			*col++ = i->colour;
-			out = static_cast<float*>(static_cast<void*>(col));
+			colourOut = static_cast<RGBA*>(static_cast<void*>(out));
+			*colourOut++ = i->colour;
+			out = static_cast<float*>(static_cast<void*>(colourOut));
 			*out++ = i->u0;
 			*out = i->v0;
-			if (batch.mode == 0)
+			if (batch.mode == LineRectangle)
 			{
 				out[1] = i->right;
 				out += 2;
 				*out++ = i->top;
 				*out++ = -1.0f;
-				col = static_cast<RGBA*>(static_cast<void*>(out));
-				*col++ = i->colour;
-				out = static_cast<float*>(static_cast<void*>(col));
+				colourOut = static_cast<RGBA*>(static_cast<void*>(out));
+				*colourOut++ = i->colour;
+				out = static_cast<float*>(static_cast<void*>(colourOut));
 				*out++ = i->u0;
 				*out++ = i->v0;
 				*out++ = i->right;
 				*out++ = i->top;
 				*out++ = -1.0f;
-				col = static_cast<RGBA*>(static_cast<void*>(out));
-				*col++ = i->colour;
-				out = static_cast<float*>(static_cast<void*>(col));
+				colourOut = static_cast<RGBA*>(static_cast<void*>(out));
+				*colourOut++ = i->colour;
+				out = static_cast<float*>(static_cast<void*>(colourOut));
 				*out++ = i->u0;
 				*out++ = i->v0;
 				*out++ = i->right;
 				*out++ = i->bottom;
 				*out++ = -1.0f;
-				col = static_cast<RGBA*>(static_cast<void*>(out));
-				*col++ = i->colour;
-				out = static_cast<float*>(static_cast<void*>(col));
+				colourOut = static_cast<RGBA*>(static_cast<void*>(out));
+				*colourOut++ = i->colour;
+				out = static_cast<float*>(static_cast<void*>(colourOut));
 				*out++ = i->u0;
 				*out++ = i->v0;
 				*out++ = i->right;
 				*out++ = i->bottom;
 				*out++ = -1.0f;
-				col = static_cast<RGBA*>(static_cast<void*>(out));
-				*col++ = i->colour;
-				out = static_cast<float*>(static_cast<void*>(col));
+				colourOut = static_cast<RGBA*>(static_cast<void*>(out));
+				*colourOut++ = i->colour;
+				out = static_cast<float*>(static_cast<void*>(colourOut));
 				*out++ = i->u0;
 				*out++ = i->v0;
 				*out++ = i->left;
 				*out++ = i->bottom;
 				*out++ = -1.0f;
-				col = static_cast<RGBA*>(static_cast<void*>(out));
-				*col++ = i->colour;
-				out = static_cast<float*>(static_cast<void*>(col));
+				colourOut = static_cast<RGBA*>(static_cast<void*>(out));
+				*colourOut++ = i->colour;
+				out = static_cast<float*>(static_cast<void*>(colourOut));
 				*out++ = i->u0;
 				*out++ = i->v0;
 				*out++ = i->left;
 				*out++ = i->bottom;
 				*out++ = -1.0f;
-				col = static_cast<RGBA*>(static_cast<void*>(out));
-				*col++ = i->colour;
-				out = static_cast<float*>(static_cast<void*>(col));
+				colourOut = static_cast<RGBA*>(static_cast<void*>(out));
+				*colourOut++ = i->colour;
+				out = static_cast<float*>(static_cast<void*>(colourOut));
 				*out++ = i->u0;
 				*out++ = i->v0;
 				*out++ = static_cast<const CmdIt&>(i).get().left;
 				*out++ = static_cast<const CmdIt&>(i).get().top;
 				*out++ = -1.0f;
-				col = static_cast<RGBA*>(static_cast<void*>(out));
-				*col++ = static_cast<const CmdIt&>(i).get().colour;
-				out = static_cast<float*>(static_cast<void*>(col));
+				colourOut = static_cast<RGBA*>(static_cast<void*>(out));
+				*colourOut++ = static_cast<const CmdIt&>(i).get().colour;
+				out = static_cast<float*>(static_cast<void*>(colourOut));
 				*out++ = static_cast<const CmdIt&>(i).get().u0;
 				*out++ = static_cast<const CmdIt&>(i).get().v0;
-				n = 8;
+				written = 8;
 			}
 			else
 			{
@@ -222,15 +229,15 @@ void TwoDManager::render()
 				out += 2;
 				*out++ = static_cast<const CmdIt&>(i).get().bottom;
 				*out++ = -1.0f;
-				col = static_cast<RGBA*>(static_cast<void*>(out));
-				*col++ = static_cast<const CmdIt&>(i).get().colour;
-				out = static_cast<float*>(static_cast<void*>(col));
+				colourOut = static_cast<RGBA*>(static_cast<void*>(out));
+				*colourOut++ = static_cast<const CmdIt&>(i).get().colour;
+				out = static_cast<float*>(static_cast<void*>(colourOut));
 				*out++ = static_cast<const CmdIt&>(i).get().u0;
 				*out++ = static_cast<const CmdIt&>(i).get().v0;
-				n = 2;
+				written = 2;
 			}
 		}
-		batch.count += n;
+		batch.count += written;
 		buffer = out;
 		i++;
 		if (i == end || batch.texture != i->texture || batch.points != static_cast<const CmdIt&>(i).get().operationType)
@@ -248,11 +255,11 @@ void TwoDManager::render()
 	vertexBuffer->unlock();
 	prepareRenderState();
 	TexturePtr current;
-	std::list<Batch>::iterator last = batches.end();
+	std::list<Batch>::iterator batchesEnd = batches.end();
 	renderOp.vertexData->vertexStart = 0;
 	TexturePtr previous;
 	std::list<Batch>::iterator b;
-	for (b = batches.begin(); b != last; b++)
+	for (b = batches.begin(); b != batchesEnd; b++)
 	{
 		if (b->texture)
 		{
@@ -377,7 +384,7 @@ namespace Ogre
 		quads.push_back(quad);
 	}
 
-	// Queues a rectangle outline as lines.
+	// Queues a single line from (left, top) to (right, bottom), despite the name.
 	void TwoDManager::outlineRectangle(Real left, Real top, Real right, Real bottom, const G3D::Color4& color)
 	{
 		Quad quad;
@@ -389,7 +396,7 @@ namespace Ogre
 		renderSystem->convertColourValue(ColourValue(color.r, color.g, color.b, color.a), &quad.colour);
 		quad.texture = 0;
 		quad.operationType = RenderOperation::OT_LINE_LIST;
-		quad.mode = 1;
+		quad.mode = SingleLine;
 		quads.push_back(quad);
 	}
 
@@ -404,15 +411,8 @@ namespace Ogre
 		if (afterQueue && queueGroupId == queueId)
 			render();
 	}
-	// INFERRED: Batch, createVertexBuffer and prepareRenderState names;
-	struct Batch
-	{
-		ResourceHandle texture;
-		RenderOperation::OperationType points;
-		int mode;
-		unsigned count;
-	};
 
+	// INFERRED: createVertexBuffer and prepareRenderState names.
 	void TwoDManager::prepareRenderState()
 	{
 		LayerBlendModeEx colour, alpha;

@@ -553,7 +553,6 @@ namespace Ogre
 }
 
 // Orders lights brightest first, favouring directional ones over point lights.
-
 bool __cdecl compareLights(const G3D::GLight& a, const G3D::GLight& b)
 {
 	return a.color.average() * (1.2 - a.position.w) > b.color.average() * (1.2 - b.position.w);
@@ -906,6 +905,15 @@ namespace RBX
 			return ColourValue(a.r, b.g, c.b);
 		}
 
+		// RenderBase::Mesh::getMeshKind() values, as stored by the mesh builders.
+		enum
+		{
+			BrickMeshKind = 1,
+			SphereMeshKind = 2,
+			CylinderMeshKind = 3,
+			FaceMeshKind = 4 // set in rbxview/Part.cpp
+		};
+
 		// Adds a sphere-map reflection texture pass to a material.
 		static __forceinline void addReflectionPass(const MaterialPtr& ogreMaterial, Material::Level* level)
 		{
@@ -1019,7 +1027,7 @@ namespace RBX
 				}
 				RenderBase::Mesh::LevelRef geometry = chunkMesh->detailLevel(static_cast<float>(lod));
 				bool boundsChanged = false;
-				if (chunkMesh->getMeshKind() == 4 && !engine->getSupportDepthBias() && geometry->dirty)
+				if (chunkMesh->getMeshKind() == FaceMeshKind && !engine->getSupportDepthBias() && geometry->dirty)
 				{
 					RenderBase::Mesh::LevelRef base = chunkMesh->detailLevel(0.0f);
 					if (base->primitive == G3D::RenderDevice::QUADS && base->indexArray.size() == 4)
@@ -1072,11 +1080,11 @@ namespace RBX
 							const Color3& color = level->color();
 							pass->setDiffuse(color.r, color.g, color.b, 1.0f - level->transparent());
 							pass->setAmbient(color.r, color.g, color.b);
-							if (chunkMesh->getMeshKind() == 1 || chunkMesh->getMeshKind() == 2 ||
-							    chunkMesh->getMeshKind() == 3)
+							if (chunkMesh->getMeshKind() == BrickMeshKind || chunkMesh->getMeshKind() == SphereMeshKind ||
+							    chunkMesh->getMeshKind() == CylinderMeshKind)
 							{
 								pass->setSpecular(level->specular(), level->specular(), level->specular(), 1.0f);
-								pass->setShininess(chunkMesh->getMeshKind() == 2 ? 40.0f : 18.0f);
+								pass->setShininess(chunkMesh->getMeshKind() == SphereMeshKind ? 40.0f : 18.0f);
 							}
 							else
 							{
@@ -1084,7 +1092,7 @@ namespace RBX
 								pass->setShininess(10.0f);
 							}
 							pass->setDepthBias(chunk->polygonOffset * -16.0f, 0.0f);
-							if (level->transparent() > 0.0f || chunkMesh->getMeshKind() == 4)
+							if (level->transparent() > 0.0f || chunkMesh->getMeshKind() == FaceMeshKind)
 							{
 								pass->setSceneBlending(SBF_SOURCE_ALPHA, SBF_ONE_MINUS_SOURCE_ALPHA);
 								pass->setDepthWriteEnabled(false);
@@ -1145,9 +1153,9 @@ namespace RBX
 					}
 					sub->setCustomValue(chunk->getSortValue());
 					sub->setShadowSubMesh(ref(chunkMesh->subMesh));
-					if (ref(chunkMesh->subMesh) == 0 && chunkMesh->getMeshKind() == 1)
+					if (ref(chunkMesh->subMesh) == 0 && chunkMesh->getMeshKind() == BrickMeshKind)
 						sub->setCastShadows(false);
-					if (chunkMesh->getMeshKind() == 4)
+					if (chunkMesh->getMeshKind() == FaceMeshKind)
 						sub->setCastShadows(false);
 					chunk->subEntity = sub;
 					chunk->entity = entity;

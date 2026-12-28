@@ -8,6 +8,9 @@
 
 namespace Ogre
 {
+	// Size of the sine and cosine tables (CACHE_SIZE in GLU's quad.c).
+	const int CACHE_SIZE = 240;
+
 	// INFERRED name: sets the offset added to every vertex.
 	void RbxAdornState::setOffset(const Vector3& value)
 	{
@@ -76,12 +79,12 @@ namespace Ogre
 		const Ogre::Vector3& off = offset;
 
 		int i, j;
-		float sinCache[240];
-		float cosCache[240];
-		float sinCache2[240];
-		float cosCache2[240];
-		float sinCache3[240];
-		float cosCache3[240];
+		float sinCache[CACHE_SIZE];
+		float cosCache[CACHE_SIZE];
+		float sinCache2[CACHE_SIZE];
+		float cosCache2[CACHE_SIZE];
+		float sinCache3[CACHE_SIZE];
+		float cosCache3[CACHE_SIZE];
 		float angle;
 		float zLow, zHigh;
 		float sintemp, costemp;
@@ -92,8 +95,8 @@ namespace Ogre
 		float radiusLow, radiusHigh;
 		int needCache2, needCache3;
 
-		if (slices >= 240)
-			slices = 240 - 1;
+		if (slices >= CACHE_SIZE)
+			slices = CACHE_SIZE - 1;
 
 		if (slices < 2 || stacks < 1 || baseRadius < 0.0 || topRadius < 0.0 || height < 0.0)
 		{
@@ -306,7 +309,7 @@ namespace Ogre
 					}
 					object->end();
 				}
-
+				// Falls through: the line style also draws the silhouette.
 			case Silhouette:
 				for (j = 0; j <= stacks; j += stacks)
 				{
@@ -386,8 +389,8 @@ namespace Ogre
 		int index = 0;
 
 		int i, j;
-		float sinCache[240];
-		float cosCache[240];
+		float sinCache[CACHE_SIZE];
+		float cosCache[CACHE_SIZE];
 		double angle;
 		float sintemp, costemp;
 		float deltaRadius;
@@ -397,8 +400,8 @@ namespace Ogre
 		int slices2;
 		int finish;
 
-		if (slices >= 240)
-			slices = 240 - 1;
+		if (slices >= CACHE_SIZE)
+			slices = CACHE_SIZE - 1;
 		if (slices < 2 || loops < 1 || outerRadius <= 0.0f || innerRadius < 0.0f || innerRadius > outerRadius)
 		{
 			return 0;
@@ -942,18 +945,18 @@ namespace Ogre
 		unsigned int index = 0;
 
 		int i, j;
-		float sinCache1a[240];
-		float cosCache1a[240];
-		float sinCache2a[240];
-		float cosCache2a[240];
-		float sinCache3a[240];
-		float cosCache3a[240];
-		float sinCache1b[240];
-		float cosCache1b[240];
-		float sinCache2b[240];
-		float cosCache2b[240];
-		float sinCache3b[240];
-		float cosCache3b[240];
+		float sinCache1a[CACHE_SIZE];
+		float cosCache1a[CACHE_SIZE];
+		float sinCache2a[CACHE_SIZE];
+		float cosCache2a[CACHE_SIZE];
+		float sinCache3a[CACHE_SIZE];
+		float cosCache3a[CACHE_SIZE];
+		float sinCache1b[CACHE_SIZE];
+		float cosCache1b[CACHE_SIZE];
+		float sinCache2b[CACHE_SIZE];
+		float cosCache2b[CACHE_SIZE];
+		float sinCache3b[CACHE_SIZE];
+		float cosCache3b[CACHE_SIZE];
 		float angle;
 		float zLow, zHigh;
 		float sintemp1, sintemp2, sintemp3 = 0.0, sintemp4 = 0.0;
@@ -961,10 +964,10 @@ namespace Ogre
 		bool needCache2, needCache3;
 		int start, finish;
 
-		if (slices >= 240)
-			slices = 240 - 1;
-		if (stacks >= 240)
-			stacks = 240 - 1;
+		if (slices >= CACHE_SIZE)
+			slices = CACHE_SIZE - 1;
+		if (stacks >= CACHE_SIZE)
+			stacks = CACHE_SIZE - 1;
 		if (slices < 2 || stacks < 1 || radius < 0.0)
 		{
 			return 0;

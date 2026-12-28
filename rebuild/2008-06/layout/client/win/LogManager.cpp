@@ -60,7 +60,7 @@ LONG RobloxCrashReporter::ProcessException(EXCEPTION_POINTERS* ExceptionInfo)
 	return result;
 }
 
-std::string MoveRelative(const char* path, std::string directory);
+std::string MoveRelative(const char* fileName, std::string folder);
 
 // Closes the thread's log and moves it to the error or archive folder.
 LogManager::~LogManager()
@@ -124,11 +124,11 @@ bool MainLogManager::hasCrashLogs() const
 }
 
 // Moves a file into a subfolder next to it, creating the folder.
-std::string MoveRelative(const char* fileName, std::string path)
+std::string MoveRelative(const char* fileName, std::string folder)
 {
 	ATL::CPath dir(fileName);
 	dir.RemoveFileSpec();
-	dir.Append(path.c_str());
+	dir.Append(folder.c_str());
 	if (!dir.FileExists())
 		_mkdir(dir);
 	ATL::CPath file(fileName);
@@ -180,7 +180,7 @@ std::vector<std::string> MainLogManager::archiveCrashLogs()
 }
 
 // Builds a log file path from the session id and a suffix.
-std::string MainLogManager::MakeLogFileName(const char* prefix)
+std::string MainLogManager::MakeLogFileName(const char* suffix)
 {
 	ATL::CPath path = GetLogPath();
 
@@ -189,7 +189,7 @@ std::string MainLogManager::MakeLogFileName(const char* prefix)
 
 	fileName.erase(12);
 	fileName.erase(4, 3);
-	fileName += prefix;
+	fileName += suffix;
 	fileName += ".txt";
 
 	path.Append(fileName.c_str());
@@ -255,6 +255,7 @@ bool MainLogManager::handleG3DFailure(const char* expression, const std::string&
 	}
 	ReportEvent(EVENTLOG_ERROR_TYPE, eventMessage);
 
+	// Crash on purpose so the crash reporter writes a dump.
 	int* p = NULL;
 	*p = p[1];
 
@@ -428,6 +429,7 @@ void MainLogManager::startCrashReporter()
 
 namespace
 {
+	// Finds the first file created after the given one.
 	struct DateCompare
 	{
 		ATL::CFileTime fileTime;

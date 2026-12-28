@@ -268,7 +268,7 @@ namespace RBX
 		return className();
 	}
 
-	bool MovementKeys::sub_005a0160() const
+	bool MovementKeys::anyASDW() const
 	{
 		return w || s || a || d;
 	}

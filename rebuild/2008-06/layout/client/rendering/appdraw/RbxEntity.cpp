@@ -19,7 +19,7 @@ namespace Ogre
 	}
 }
 
-// INFERRED names. Shadow settings; nothing here writes them.
+// INFERRED names. Shadow settings; written by CRobloxWnd, only read here.
 bool nativeShadowThrottle = true;
 int nativeShadowMode = 2;
 float nativeLodLowMs = 50.0f;
@@ -92,7 +92,15 @@ namespace Ogre
 		}
 	};
 
-	// Culls parts against the camera and limits shadow work when frame time changes.
+	// Values of mVisibility.
+	enum
+	{
+		VisibleSubEntity = 1,
+		CulledByCamera = 2,
+		DroppedForFrameTime = 3
+	};
+
+	// Culls parts against the camera and drops the farthest ones when frame time rises.
 	void RbxEntity::updateForCamera(Camera* camera)
 	{
 		RbxSceneNode* node = dynamic_cast<RbxSceneNode*>(getParentNode());
@@ -122,10 +130,10 @@ namespace Ogre
 				visible = camera->isVisible(bounds);
 			sub->setVisible(visible);
 			if (!visible)
-				mVisibility[i] = 2;
+				mVisibility[i] = CulledByCamera;
 			else
 			{
-				mVisibility[i] = 1;
+				mVisibility[i] = VisibleSubEntity;
 				if (adaptive)
 				{
 					RankedSubIndex item;
@@ -162,19 +170,19 @@ namespace Ogre
 					if (median > nativeLodLowMs)
 					{
 						// Native truncates this fraction before applying its budget math.
-						int minimum = static_cast<int>(mLodBudget * 0.01f);
+						int minimumFraction = static_cast<int>(mLodBudget * 0.01f);
 						float low = nativeLodLowMs;
 						float high = nativeLodHighMs;
 						if (median > nativeLodHighMs)
-							selected = static_cast<int>(minimum * last.values[1]);
+							selected = static_cast<int>(minimumFraction * last.values[1]);
 						else
 						{
 							float factor = 1.0f -
-							    Math::Sin((median - low) * Math::HALF_PI / (high - low), false) * (1.0f - minimum);
+							    Math::Sin((median - low) * Math::HALF_PI / (high - low), false) * (1.0f - minimumFraction);
 							selected = static_cast<int>(factor * last.values[1]);
 						}
-						if (selected < static_cast<float>(mSubEntityList.size()) * minimum)
-							selected = static_cast<int>(static_cast<float>(mSubEntityList.size()) * minimum);
+						if (selected < static_cast<float>(mSubEntityList.size()) * minimumFraction)
+							selected = static_cast<int>(static_cast<float>(mSubEntityList.size()) * minimumFraction);
 						if (Math::Abs(last.values[1] - selected) < 40.0f)
 							selected = static_cast<int>(last.values[1]);
 						if (selected < mMinimumLod)
@@ -206,7 +214,7 @@ namespace Ogre
 				{
 					RbxSubEntity* sub = dynamic_cast<RbxSubEntity*>(mSubEntityList[order[i].index]);
 					sub->setVisible(false);
-					mVisibility[order[i].index] = 3;
+					mVisibility[order[i].index] = DroppedForFrameTime;
 				}
 			}
 			if (mRecordHistory)
@@ -231,6 +239,7 @@ namespace Ogre
 			mCameraNotified = true;
 		}
 		const Vector3& minimum = mBounds.getMinimum();
+		// Leftover: none of these distances is used.
 		const Vector3* corners = mBounds.getAllCorners();
 		for (int i = 0; i < 8; ++i)
 			if (camera->isVisible(corners[i]))
@@ -279,12 +288,13 @@ namespace Ogre
 			oldFar = camera->getFarClipDistance();
 			camera->setFarClipDistance(farDistance);
 		}
-		// a sphere outside the camera leaves both untouched.
+		// Point light volumes are only needed when the light is off screen; a light whose range is off screen
+		// leaves lightVisible and volumes unset.
 		bool lightVisible;
 		const PlaneBoundedVolumeList* volumes;
 		if (light->getType() == Light::LT_DIRECTIONAL)
 		{
-			AxisAlignedBox aabb;
+			AxisAlignedBox aabb; // computed but never read
 			const Vector3* corners = camera->getWorldSpaceCorners();
 			Vector3 min, max;
 
@@ -327,6 +337,7 @@ namespace Ogre
 				continue;
 			if (sub->getMaterial()->getTechnique(0)->getPass(0)->isTransparent())
 				continue;
+			// Mode 0 casts only custom value 1 and up, mode 1 from 0.5, mode 2 everything.
 			switch (nativeShadowMode)
 			{
 			case 0:
@@ -342,7 +353,7 @@ namespace Ogre
 				output.push_back(sub);
 			else
 			{
-				if (mVisibility[i] == 3)
+				if (mVisibility[i] == DroppedForFrameTime)
 					continue;
 				if (lightVisible && light->getType() != Light::LT_DIRECTIONAL)
 					continue;
@@ -362,12 +373,13 @@ namespace Ogre
 			camera->setFarClipDistance(oldFar);
 		if (nativeShadowThrottle && mHistory && nativeShadowMode >= 1)
 		{
-			const FrameHistory::Frame& record = *mHistory->get(0);
-			float previous4 = record.values[0];
-			float previous8 = record.values[1];
-			float ratio = previous8 / previous4;
+			// values[0] / [1]: parts that passed culling / parts kept visible (see updateForCamera).
+			const FrameHistory::Frame& lastFrame = *mHistory->get(0);
+			float lastCandidates = lastFrame.values[0];
+			float lastSelected = lastFrame.values[1];
+			float ratio = lastSelected / lastCandidates;
 			int desired = static_cast<int>(output.size() * ratio);
-			if ((ratio < 1.0f || desired > 2 * previous8) && output.size() + previous8 > 1000.0f)
+			if ((ratio < 1.0f || desired > 2 * lastSelected) && output.size() + lastSelected > 1000.0f)
 			{
 				std::vector<RankedShadow> order;
 				for (int i = 0; i < static_cast<int>(output.size()); ++i)
@@ -391,9 +403,9 @@ namespace Ogre
 					++guaranteed;
 				}
 				desired = std::max(desired, guaranteed);
-				desired = std::min(desired, 2 * static_cast<int>(previous8));
-				if (desired + previous8 < 1000.0f)
-					desired = static_cast<int>(1000.0f - previous8);
+				desired = std::min(desired, 2 * static_cast<int>(lastSelected));
+				if (desired + lastSelected < 1000.0f)
+					desired = static_cast<int>(1000.0f - lastSelected);
 				int keep = desired;
 				output.resize(keep, 0);
 				for (int i = 0; i < keep; ++i)

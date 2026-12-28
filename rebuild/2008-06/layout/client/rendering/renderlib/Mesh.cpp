@@ -342,7 +342,7 @@ namespace RBX
 			while (e != GL_NO_ERROR)
 				e = glGetError();
 			G3D::VARAreaRef area =
-			    G3D::VARArea::create(visibleGeometry.vertexArray.size() * 44 + 1024, G3D::VARArea::WRITE_ONCE);
+			    G3D::VARArea::create(visibleGeometry.vertexArray.size() * (3 * sizeof(G3D::Vector3) + sizeof(G3D::Vector2)) + 1024, G3D::VARArea::WRITE_ONCE);
 			vertexVAR = G3D::VAR(visibleGeometry.vertexArray, area);
 			normalVAR = G3D::VAR(visibleGeometry.normalArray, area);
 			texCoordVAR = G3D::VAR(texCoordArray, area);
@@ -450,7 +450,7 @@ namespace RBX
 					if (!backface[f])
 					{
 						unsigned int n =
-						    shadowVertex.size(); // copies n into a conversion temporary before append
+						    shadowVertex.size(); // unsigned: append copies it into int temporaries
 						indexArray.append(n, n + 1, n + 2);
 
 						const G3D::MeshAlg::Face& face = shadowSurface.faceArray[f];
@@ -496,7 +496,7 @@ namespace RBX
 						B = base;
 					}
 
-					indexArray.append(A, B, 0);
+					indexArray.append(A, B, 0); // vertex 0 is the extruded point
 				}
 			}
 		}
@@ -518,6 +518,7 @@ namespace Ogre
 	}
 }
 
+// Unrelated to Mesh: a Wild Magic vertex accessor.
 namespace Wml
 {
 	class MTVertex
@@ -596,8 +597,9 @@ namespace RBX
 				Ogre::LogManager::getSingleton().logMessage("RBX makeHWSubMesh: should not be here");
 		}
 
-		// INFERRED: the method name. INFERRED: the bounds are float[3] like
-		// at /Ob0); the casts only adapt them to the INFERRED Vector3* parameters of createIndexed.
+		// Creates the submesh for the shadow geometry.
+		// INFERRED: the method name. The bounds are unused float[3]; the casts adapt them to the INFERRED
+		// Vector3* parameters of createIndexed.
 		void Mesh::makeShadowSubMesh(Ogre::GeometryBuilder* engine)
 		{
 			if (shadowVertices.size() && shadowIndices.size())
@@ -613,6 +615,7 @@ namespace RBX
 		// INFERRED name: the sub-mesh name counter read by makeSWSubMesh.
 		static int subMeshNameCounter = 0;
 
+		// Creates the level's submesh with its own compacted copy of the vertices.
 		// INFERRED: the method name; the bounds are float[3] (no Vector3 ctor call,
 		// as in makeShadowSubMesh). INFERRED local names: VC9 /Od orders function-scope locals by a hash of their names
 		void Mesh::Level::makeSWSubMesh(Ogre::VisualEngine* engine, Ogre::AxisAlignedBox& bounds)

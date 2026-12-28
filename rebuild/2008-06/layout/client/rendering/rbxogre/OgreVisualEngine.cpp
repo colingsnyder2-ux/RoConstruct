@@ -202,6 +202,13 @@ namespace Ogre
 			    "RBX sm2sph c=" + StringConverter::toString(RbxSceneNode::spheres->size()));
 	}
 
+	// Values of initialize's api argument.
+	enum
+	{
+		ApiDirect3D9 = 0,
+		ApiOpenGL = 1
+	};
+
 	// Creates the Ogre root, render system, window, scene manager and resources.
 	void VisualEngine::initialize(int api, HWND hwnd, int width, int height, int antialiasMode, std::string logFile)
 	{
@@ -214,7 +221,7 @@ namespace Ogre
 				sRoot->addSceneManagerFactory(&factory);
 				ResourceGroupManager::getSingleton().initialiseResourceGroup("General");
 				ResourceGroupManager::getSingleton().addResourceLocation(".", "FileSystem", "General");
-				if (api == 0)
+				if (api == ApiDirect3D9)
 				{
 					try
 					{
@@ -228,7 +235,7 @@ namespace Ogre
 						    std::string("Cannot initialize graphics; installation error likely. Error: ") + e.what());
 					}
 				}
-				else if (api == 1)
+				else if (api == ApiOpenGL)
 				{
 					try
 					{
@@ -254,10 +261,10 @@ namespace Ogre
 				RenderSystemList* renderers = sRoot->getAvailableRenderers();
 				sRoot->setRenderSystem(*renderers->begin());
 				ConfigOptionMap& config = Root::getSingleton().getRenderSystem()->getConfigOptions();
-				ConfigOptionMap::iterator fp = config.find("Floating-point mode");
-				if (fp != config.end() && fp->second.currentValue != "Consistent")
+				ConfigOptionMap::iterator precision = config.find("Floating-point mode");
+				if (precision != config.end() && precision->second.currentValue != "Consistent")
 				{
-					fp->second.currentValue = "Consistent";
+					precision->second.currentValue = "Consistent";
 					LogManager::getSingleton().logMessage("NOTE forcing Floating-point mode to be Consistent");
 				}
 				sRoot->initialise(false);
@@ -274,10 +281,10 @@ namespace Ogre
 			params["externalWindowHandle"] = StringConverter::toString((unsigned long)hwnd);
 
 			bool found = false;
-			ConfigOptionMap::iterator vm = options.find("Video Mode");
-			if (vm != options.end())
+			ConfigOptionMap::iterator videoMode = options.find("Video Mode");
+			if (videoMode != options.end())
 			{
-				ConfigOption& option = vm->second;
+				ConfigOption& option = videoMode->second;
 				for (int i = 0; i < static_cast<int>(option.possibleValues.size()); ++i)
 					if (StringUtil::match(option.possibleValues[i], "*32-bit*", false))
 					{
@@ -291,6 +298,7 @@ namespace Ogre
 				LogManager::getSingleton().logMessage("RBX warning 16-bit color");
 			}
 
+			// antialiasMode and antialiasing use CRenderSettings::AntialiasingMode: 0 auto, 1 on, 2 off.
 			if (antialiasMode == 0 || antialiasMode == 1)
 			{
 				ConfigOptionMap::iterator aa = options.find("Anti aliasing");
@@ -350,7 +358,7 @@ namespace Ogre
 				throw std::runtime_error("Cannot open window.");
 			}
 
-			if (api == 0)
+			if (api == ApiDirect3D9)
 			{
 				try
 				{
@@ -404,7 +412,7 @@ namespace Ogre
 			softwareVertexProcessing = false;
 			textureSquareOnly = false;
 			supportDepthBias = true;
-			if (api == 0)
+			if (api == ApiDirect3D9)
 			{
 				try
 				{
@@ -432,10 +440,10 @@ namespace Ogre
 				}
 			}
 
-			ConfigOptionMap::const_iterator rd = options.find("Rendering Device");
+			ConfigOptionMap::const_iterator renderingDevice = options.find("Rendering Device");
 			String deviceName;
-			if (rd != options.end())
-				deviceName = rd->second.currentValue;
+			if (renderingDevice != options.end())
+				deviceName = renderingDevice->second.currentValue;
 			else
 				deviceName = "Unknown";
 			LogManager::getSingleton().logMessage("RBX device=" + deviceName);
@@ -485,7 +493,7 @@ namespace Ogre
 			if (videoMemorySize > 0)
 				TextureManager::getSingleton().setMemoryBudget(videoMemorySize);
 			twoD = new TwoDManager();
-			twoD->setup(sceneManager, renderTarget, 100, true, false);
+			twoD->setup(sceneManager, renderTarget, RENDER_QUEUE_OVERLAY, true, false);
 		}
 		catch (Ogre::Exception& e)
 		{

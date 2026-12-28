@@ -67,8 +67,8 @@ namespace RBX
 			delete usedSubEntities[i];
 		for (int i = 0; i < static_cast<int>(explosionNodes.size()); ++i)
 		{
-			Ogre::ParticleSystem* e = static_cast<Ogre::ParticleSystem*>(explosionNodes[i]->getAttachedObject(0));
-			visualEngine->getSceneManager()->destroyParticleSystem(e->getName());
+			Ogre::ParticleSystem* effect = static_cast<Ogre::ParticleSystem*>(explosionNodes[i]->getAttachedObject(0));
+			visualEngine->getSceneManager()->destroyParticleSystem(effect->getName());
 			visualEngine->getSceneManager()->destroySceneNode(explosionNodes[i]->getName());
 		}
 		if (explosionRoot)
@@ -77,8 +77,8 @@ namespace RBX
 		}
 		for (int i = 0; i < static_cast<int>(sparkleNodes.size()); ++i)
 		{
-			Ogre::ParticleSystem* e = static_cast<Ogre::ParticleSystem*>(sparkleNodes[i]->getAttachedObject(0));
-			visualEngine->getSceneManager()->destroyParticleSystem(e->getName());
+			Ogre::ParticleSystem* effect = static_cast<Ogre::ParticleSystem*>(sparkleNodes[i]->getAttachedObject(0));
+			visualEngine->getSceneManager()->destroyParticleSystem(effect->getName());
 			visualEngine->getSceneManager()->destroySceneNode(sparkleNodes[i]->getName());
 		}
 		if (sparkleRoot)
@@ -343,7 +343,7 @@ namespace RBX
 		addMesh(mesh, combined, solidMaterial);
 	}
 
-	int nameCounter; // External linkage: the code in AdornRbxGfx2d.cpp that finishes a render pass depends on it.
+	int nameCounter; // numbers uniqueName(); reset by finishRenderPass
 
 	void AdornRbxGfx::setObjectToWorldMatrix(const G3D::CoordinateFrame& c)
 	{
@@ -538,6 +538,7 @@ namespace RBX
 	Ogre::MaterialPtr explosionMaterial;
 
 	// Scales explosion particle count, speed and duration.
+	// atoi("1.2") is 1, so the duration starts from 1 second, not the script's 1.2.
 	static __forceinline void explosionParameters(
 	    Ogre::ParticleSystem* system, Ogre::ParticleEmitter* emitter, float scale)
 	{
@@ -754,7 +755,7 @@ namespace RBX
 		}
 		float length = std::sqrt(value.direction.x * value.direction.x + value.direction.y * value.direction.y +
 		                   value.direction.z * value.direction.z) *
-		    0.7692307829856873f;
+		    (1.0f / 1.3f); // the arrow built above is 1.3 units long
 		Ogre::Quaternion rotation = Ogre::Vector3(0, 0, 1).getRotationTo(
 		    Ogre::Vector3(value.direction.x, value.direction.y, value.direction.z), Ogre::Vector3::ZERO);
 		Ogre::Matrix4 world;

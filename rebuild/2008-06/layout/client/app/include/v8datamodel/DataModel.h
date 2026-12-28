@@ -88,6 +88,7 @@ public:
     double getDutyCycle() const;
     void step(float dt);        // 00578e50 (INFERRED name: per-heartbeat step; profile mark, doStep, camera and backpack heartbeats)
     void doStep(float dt);      // 00578ca0 (INFERRED name: profiled workspace and run-service sub-steps)
+    void close();               // 00575270 (INFERRED name: bound as "Close" by 007f35e0; runs the Exit verb)
     void clearContents();
     // INFERRED: 00579db0 (bound as "Load"(url) by the initializer 007f34d0); name from the rbxgs donor unit.
     void loadContent(ContentId contentId);

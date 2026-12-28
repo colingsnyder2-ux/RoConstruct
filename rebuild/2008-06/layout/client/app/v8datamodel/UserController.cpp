@@ -357,7 +357,7 @@ namespace RBX
 				G3D::Vector3 walk = G3D::Vector3(forward.x, 0.f, forward.z) * amount;
 				humanoid->setWalkDirection(walk);
 			}
-			else if (keys.sub_005a0160())
+			else if (keys.anyASDW())
 			{
 				float forwardAmount = keys.forwardBackwardASDW();
 				float leftAmount = keys.leftRightASDW();

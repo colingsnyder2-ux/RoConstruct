@@ -130,8 +130,6 @@ namespace RBX
 		bool loadTexture(const std::string&, Ogre::Image&);
 		int __fastcall nextPowerOfTwo(int);
 
-		// [replaced by TextureProxyRender] 		inline G3D::TextureRef TextureProxy::resolve(G3D::RenderDevice* rd)
-
 		// Applies a shading value to a base colour, lightening or darkening it.
 		void TextureProxy::shadePixel(const G3D::Color3uint8& base, G3D::Color3uint8& lighting)
 		{
@@ -264,10 +262,10 @@ namespace RBX
 		else
 		{
 			int type = G3D::GImage::resolveFormat(filename);
-			if (type == 9)
+			if (type == G3D::GImage::UNKNOWN)
 			{
 				StandardOut::singleton()->print(
-				    static_cast<MessageType>(3), "Failed to load texture '%s': unknown format", filename.c_str());
+				    MESSAGE_ERROR, "Failed to load texture '%s': unknown format", filename.c_str());
 				success = false;
 			}
 			else
@@ -275,26 +273,26 @@ namespace RBX
 				const char* ext;
 				switch (type)
 				{
-					case 0:
+					case G3D::GImage::JPEG:
 						ext = "jpg";
 						break;
-					case 1:
+					case G3D::GImage::BMP:
 						ext = "bmp";
 						break;
-					case 5:
+					case G3D::GImage::PNG:
 						ext = "png";
 						break;
-					case 2:
+					case G3D::GImage::TGA:
 						ext = "tga";
 						break;
-					case 4:
+					case G3D::GImage::ICO:
 						ext = "ico";
 						break;
-					case 3:
+					case G3D::GImage::PCX:
 						ext = "pcx";
 						break;
-					case 6:
-					case 7:
+					case G3D::GImage::PPM_ASCII:
+					case G3D::GImage::PPM:
 						ext = "ppm";
 						break;
 				}
@@ -309,7 +307,7 @@ namespace RBX
 				catch (...)
 				{
 					StandardOut::singleton()->print(
-					    static_cast<MessageType>(3), "Failed to load texture '%s'", filename.c_str());
+					    MESSAGE_ERROR, "Failed to load texture '%s'", filename.c_str());
 					success = false;
 				}
 			}
@@ -780,7 +778,7 @@ namespace RBX
 							else if (image.getFormat() && image.getWidth() > 0 && image.getHeight() > 0)
 							{
 								int aaMode = engine->antialiasing;
-								if (aaMode == 1)
+								if (aaMode == 1) // antialiasing on
 								{
 									int width = nextPowerOfTwo(image.getWidth());
 									int height = nextPowerOfTwo(image.getHeight());
@@ -794,7 +792,7 @@ namespace RBX
 										image.resize(width, height, Ogre::Image::FILTER_BILINEAR);
 									}
 								}
-								// getWidth is deliberately called twice, as in the original.
+								// Both limits divide by the width (the height is never used), as in the original.
 								float widthLimit = 512.0f / image.getWidth();
 								float heightLimit = 512.0f / image.getWidth();
 								float scale = std::min(heightLimit, widthLimit);

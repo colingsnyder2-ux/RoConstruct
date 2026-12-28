@@ -28,7 +28,7 @@ G3D::Vector2 mouseDataToDelta(const DxDeviceObjectData& data)
 {
 	G3D::Vector2 result(0.0f, 0.0f);
 	float value = (float)static_cast<int>(data.dwData);
-	if (data.dwOfs == 0)
+	if (data.dwOfs == 0) // DIMOFS_X
 		result.x = value;
 	else
 		result.y = value;
@@ -163,11 +163,11 @@ SDLKey dikToSDLKey(int key)
 // INFERRED: name from the body
 int sdlKeyToDIK(SDLKey key)
 {
-	static int table[323];
+	static int table[SDLK_LAST];
 	static bool initialized;
 	if (!initialized)
 	{
-		for (int i = 0; i < 323; ++i)
+		for (int i = 0; i < SDLK_LAST; ++i)
 			table[i] = 0;
 		table[SDLK_ESCAPE] = 0x01;
 		table[SDLK_1] = 0x02;
@@ -244,7 +244,6 @@ int sdlKeyToDIK(SDLKey key)
 		table[SDLK_KP9] = 0x49;
 		table[SDLK_KP_MINUS] = 0x4a;
 		table[SDLK_KP4] = 0x4b;
-		initialized = true;
 		table[SDLK_KP5] = 0x4c;
 		table[SDLK_KP6] = 0x4d;
 		table[SDLK_KP_PLUS] = 0x4e;
@@ -278,6 +277,7 @@ int sdlKeyToDIK(SDLKey key)
 		table[SDLK_LMETA] = 0xdb;
 		table[SDLK_RMETA] = 0xdc;
 		table[SDLK_MENU] = 0xdd;
+		initialized = true;
 	}
 	return table[key];
 }
@@ -286,12 +286,12 @@ int sdlKeyToDIK(SDLKey key)
 // INFERRED: name from the body
 int sdlKeyToVirtualKey(SDLKey key)
 {
-	static int keyMap[0x143];
+	static int keyMap[SDLK_LAST];
 	static bool initialized = false;
 
 	if (!initialized)
 	{
-		for (int i = 0; i < 0x143; ++i)
+		for (int i = 0; i < SDLK_LAST; ++i)
 			keyMap[i] = 0;
 		keyMap[SDLK_RETURN] = VK_RETURN;
 		keyMap[SDLK_KP_ENTER] = VK_RETURN;
@@ -365,63 +365,69 @@ int mouseMessageToEventType(int code)
 {
 	switch (code)
 	{
-	case WM_MOUSEMOVE:
-		return 5;
-	case WM_LBUTTONDOWN:
-		return 3;
-	case WM_LBUTTONUP:
-		return 1;
-	case WM_LBUTTONDBLCLK:
-		return 4;
-	case WM_RBUTTONDOWN:
-		return 2;
-	case WM_RBUTTONUP:
-		return 0;
-	default:
-		return 0;
+		case WM_MOUSEMOVE:
+			return RBX::UIEvent::MOUSE_MOVE;
+		case WM_LBUTTONDOWN:
+			return RBX::UIEvent::MOUSE_LEFT_BUTTON_DOWN;
+		case WM_RBUTTONDOWN:
+			return RBX::UIEvent::MOUSE_RIGHT_BUTTON_DOWN;
+		case WM_LBUTTONUP:
+			return RBX::UIEvent::MOUSE_LEFT_BUTTON_UP;
+		case WM_RBUTTONUP:
+			return RBX::UIEvent::MOUSE_RIGHT_BUTTON_UP;
+		default:
+			return RBX::UIEvent::NO_EVENT;
 	}
 }
 
-// Builds SDL modifier flags from the keyboard state array (DIK_ indices: shifts 2a/36, controls 1d/9d, alt 38).
+// DirectInput scan codes (the toolchain has no dinput.h).
+enum
+{
+	DikLeftControl = 0x1d,
+	DikLeftShift = 0x2a,
+	DikRightShift = 0x36,
+	DikLeftAlt = 0x38,
+	DikRightControl = 0x9d
+};
+
+// Builds SDL modifier flags from the keyboard state array. Both alt flags follow the left alt key.
 // INFERRED: name from the body
 int getSDLModState(const unsigned char* keys)
 {
 	int result = 0;
-	if (keys[0x2a] & 0x80)
+	if (keys[DikLeftShift] & 0x80)
 		result = KMOD_LSHIFT;
-	if (keys[0x36] & 0x80)
+	if (keys[DikRightShift] & 0x80)
 		result |= KMOD_RSHIFT;
-	if (keys[0x1d] & 0x80)
+	if (keys[DikLeftControl] & 0x80)
 		result |= KMOD_LCTRL;
-	if (keys[0x9d] & 0x80)
+	if (keys[DikRightControl] & 0x80)
 		result |= KMOD_RCTRL;
-	if (keys[0x38] & 0x80)
+	if (keys[DikLeftAlt] & 0x80)
 		result |= KMOD_LALT;
-	if (keys[0x38] & 0x80)
+	if (keys[DikLeftAlt] & 0x80)
 		result |= KMOD_RALT;
 	return result;
 }
 
 // Keeps the cursor inside a screen margin and passes the overflow on as camera delta.
-void wrapMouseBorder(
-    const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int margin, float f)
+void wrapMouseBorder(const G3D::Vector2& mouseDelta, G3D::Vector2& cameraDelta, G3D::Vector2& position,
+    const G3D::Vector2& size, int margin, float overflowKept)
 {
-	const G3D::Vector2 half = d * 0.5f;
+	const G3D::Vector2 half = size * 0.5f;
 	const G3D::Vector2 negative = -half;
 	RBX::Rect r(negative, half);
-	// INFERRED: the Rect is laid out as { Vector2 min; Vector2 max; }
-	G3D::Vector2* corners = reinterpret_cast<G3D::Vector2*>(&r);
-	corners[0].x += margin;
-	corners[0].y += margin;
-	corners[1].x -= margin;
-	corners[1].y -= margin;
-	const G3D::Vector2 original = c;
+	r.low.x += margin;
+	r.low.y += margin;
+	r.high.x -= margin;
+	r.high.y -= margin;
+	const G3D::Vector2 original = position;
 	r.unionWith(RBX::Rect(original, original));
-	const G3D::Vector2 desired = a + original;
-	const G3D::Vector2 clamped = desired.clamp(corners[0], corners[1]);
+	const G3D::Vector2 desired = mouseDelta + original;
+	const G3D::Vector2 clamped = desired.clamp(r.low, r.high);
 	const G3D::Vector2 difference = desired - clamped;
-	c = clamped + difference * f;
-	b += difference;
+	position = clamped + difference * overflowKept;
+	cameraDelta += difference;
 }
 
 void wrapMouseDragging(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size)
@@ -430,21 +436,23 @@ void wrapMouseDragging(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vec
 }
 
 // Edge wrapping for full screen: only horizontal overflow moves the camera.
-void wrapMouseFullScreen(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
+void wrapMouseFullScreen(const G3D::Vector2& mouseDelta, G3D::Vector2& cameraDelta, G3D::Vector2& position,
+    const G3D::Vector2& size)
 {
-	float t = a.y + c.y;
-	wrapMouseBorder(a, b, c, d, 6, 0.0f);
-	b.y = 0.0f;
-	c.y = t;
-	float v = -(d.y * 0.5f - 2.0f);
-	c.y = std::max(v, c.y);
+	float y = mouseDelta.y + position.y;
+	wrapMouseBorder(mouseDelta, cameraDelta, position, size, 6, 0.0f);
+	cameraDelta.y = 0.0f;
+	position.y = y;
+	float top = -(size.y * 0.5f - 2.0f);
+	position.y = std::max(top, position.y);
 }
 
 // Edge wrapping for windowed mode with a wider margin.
-void wrapMouseWindowed(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
+void wrapMouseWindowed(const G3D::Vector2& mouseDelta, G3D::Vector2& cameraDelta, G3D::Vector2& position,
+    const G3D::Vector2& size)
 {
-	float y = a.y + c.y;
-	wrapMouseBorder(a, b, c, d, 20, 0.05f);
-	b.y = 0.0f;
-	c.y = y;
+	float y = mouseDelta.y + position.y;
+	wrapMouseBorder(mouseDelta, cameraDelta, position, size, 20, 0.05f);
+	cameraDelta.y = 0.0f;
+	position.y = y;
 }

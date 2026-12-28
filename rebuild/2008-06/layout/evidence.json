@@ -1476,7 +1476,7 @@
    "rebuild/2008-06/native-classes/AutoRecover_004a18c0.cpp"
   ],
   "build": {
-   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/BitStream.cpp": {
