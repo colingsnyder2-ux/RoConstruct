@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/NativeContentProvider.h" // the 2008 service class (the 2007 util/ContentProvider.h singleton was 0x88 B)   // first: later headers include the 2007 file
 #include "script/ScriptContext.h"
-#include "LuaFunctionCom2008.h"
 #include "v8datamodel/Feature.h"
 #include "v8tree/ServiceFind.h"
 
@@ -121,15 +120,6 @@ void Script::onServiceProvider(const ServiceProvider* oldProvider, const Service
 // INFERRED: ContentProvider::requestContentString (00562730, exact) is not declared
 
 CString applicationBaseUrlText;
-
-// COM stub that returns an empty array and reports not implemented.
-STDMETHODIMP CLuaFunction::Slot8(DWORD, void** result)
-{
-	AFX_MAINTAIN_STATE2 state(AfxGetAppModuleState());
-	if (result)
-		*result = makeSafeArray(0);
-	return E_NOTIMPL;
-}
 
 namespace RBX
 {

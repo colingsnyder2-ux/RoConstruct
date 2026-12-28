@@ -103,8 +103,6 @@ HRESULT CWorkspace::FinalConstruct()
 	return S_OK;
 }
 
-CLuaFunction::CLuaFunction() : identity() {}
-
 // Writes an XML tree to a stream with content embedded.
 HRESULT CWorkspace::write(XmlElement* element, std::ostream& stream)
 {

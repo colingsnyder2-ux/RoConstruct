@@ -19355,5 +19355,10 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/logfix /I{headers}/variants/boost-function-pod-vtable /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/std-noinline-string"
   }
+ },
+ "rebuild/2008-06/layout/client/win/LuaFunction.cpp": {
+  "build": {
+   "flags": "/I{headers}/luafunction-threadref /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
  }
 }
