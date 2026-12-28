@@ -66,7 +66,7 @@ namespace RBX
 			else if (count >= 2)
 			{
 				const History& previous = history[(head + 7) % 8];
-				double delta = (unsigned int)(item.timestamp - previous.timestamp);
+				double delta = static_cast<unsigned int>(item.timestamp - previous.timestamp);
 				if (delta > interval)
 					interval = interval * 0.2 + delta * 0.8;
 				else
@@ -186,7 +186,7 @@ namespace RBX
 				{
 					if (newer)
 					{
-						interpolate(item, *newer, (float)(t - item.timestamp) / (unsigned int)(newer->timestamp - item.timestamp));
+						interpolate(item, *newer, static_cast<float>(t - item.timestamp) / static_cast<unsigned int>(newer->timestamp - item.timestamp));
 						return true;
 					}
 					newer = &item;

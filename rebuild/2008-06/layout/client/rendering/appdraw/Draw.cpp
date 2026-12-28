@@ -171,8 +171,8 @@ namespace G3D
 		renderDevice->setNormal(u);
 		for (int a = 0; a < SPHERE_SECTIONS; ++a)
 		{
-			float angle0 = a * (float)G3D_PI * 2.0f / SPHERE_SECTIONS;
-			float angle1 = (a + 1) * (float)G3D_PI * 2.0f / SPHERE_SECTIONS;
+			float angle0 = a * static_cast<float>(G3D_PI) * 2.0f / SPHERE_SECTIONS;
+			float angle1 = (a + 1) * static_cast<float>(G3D_PI) * 2.0f / SPHERE_SECTIONS;
 			Vector3 dir0(cos(angle0) * v + sin(angle0) * w);
 			Vector3 dir1(cos(angle1) * v + sin(angle1) * w);
 			glNormal3fv(dir0);
@@ -192,7 +192,7 @@ namespace G3D
 		glNormal3fv(-u);
 		for (int a = 0; a <= SPHERE_SECTIONS; ++a)
 		{
-			float angle = a * (float)G3D_PI * 2.0f / SPHERE_SECTIONS;
+			float angle = a * static_cast<float>(G3D_PI) * 2.0f / SPHERE_SECTIONS;
 			Vector3 dir = sin(angle) * v + cos(angle) * w;
 			glVertex3fv(back + dir * r);
 		}
@@ -216,7 +216,7 @@ namespace G3D
 		{
 			double d;
 			plane.getEquation(N, d);
-			P = N * (float)d;
+			P = N * static_cast<float>(d);
 		}
 
 		CoordinateFrame cframe1(P);
@@ -249,7 +249,7 @@ namespace G3D
 			renderDevice->beginPrimitive(RenderDevice::QUAD_STRIP);
 			for (int i = 0; i <= N; ++i)
 			{
-				float a = i * (float)G3D_TWO_PI / N;
+				float a = i * static_cast<float>(G3D_TWO_PI) / N;
 				float c = cosf(a);
 				float s = sinf(a);
 
@@ -274,7 +274,7 @@ namespace G3D
 				renderDevice->beginPrimitive(RenderDevice::QUAD_STRIP);
 				for (int i = 0; i <= N; ++i)
 				{
-					float a = i * (float)G3D_TWO_PI / N;
+					float a = i * static_cast<float>(G3D_TWO_PI) / N;
 					float c = cosf(a);
 					float s = sinf(a);
 
@@ -384,7 +384,7 @@ namespace G3D
 				renderDevice->beginPrimitive(RenderDevice::QUAD_STRIP);
 				for (int y = 0; y <= SPHERE_SECTIONS; ++y)
 				{
-					const float yaw0 = y * (float)G3D_PI * 2.0f / SPHERE_SECTIONS;
+					const float yaw0 = y * static_cast<float>(G3D_PI) * 2.0f / SPHERE_SECTIONS;
 					Vector3 v0 = Vector3(cosf(yaw0), 0, sinf(yaw0));
 
 					renderDevice->setNormal(v0);
@@ -412,8 +412,8 @@ namespace G3D
 			renderDevice->beginPrimitive(RenderDevice::LINES);
 			for (int y = 0; y < WIRE_SPHERE_SECTIONS; ++y)
 			{
-				const float yaw0 = y * (float)G3D_PI * 2.0f / WIRE_SPHERE_SECTIONS;
-				const float yaw1 = (y + 1) * (float)G3D_PI * 2.0f / WIRE_SPHERE_SECTIONS;
+				const float yaw0 = y * static_cast<float>(G3D_PI) * 2.0f / WIRE_SPHERE_SECTIONS;
+				const float yaw1 = (y + 1) * static_cast<float>(G3D_PI) * 2.0f / WIRE_SPHERE_SECTIONS;
 
 				Vector3 v0(cosf(yaw0), 0, sinf(yaw0));
 				Vector3 v1(cosf(yaw1), 0, sinf(yaw1));
@@ -427,7 +427,7 @@ namespace G3D
 			// Edge lines
 			for (int y = 0; y < 8; ++y)
 			{
-				const float yaw = y * (float)G3D_PI / 4;
+				const float yaw = y * static_cast<float>(G3D_PI) / 4;
 				const Vector3 x(cosf(yaw), 0, sinf(yaw));
 
 				renderDevice->setNormal(x);
@@ -482,7 +482,7 @@ namespace G3D
 				renderDevice->sendVertex(top);
 				for (int y = 0; y <= SPHERE_SECTIONS; ++y)
 				{
-					const float yaw0 = -y * (float)G3D_PI * 2.0f / SPHERE_SECTIONS;
+					const float yaw0 = -y * static_cast<float>(G3D_PI) * 2.0f / SPHERE_SECTIONS;
 					Vector3 v0 = Vector3(cosf(yaw0), 0, sinf(yaw0));
 
 					renderDevice->sendVertex(v0 * radius + top);
@@ -495,7 +495,7 @@ namespace G3D
 				renderDevice->sendVertex(bot);
 				for (int y = 0; y <= SPHERE_SECTIONS; ++y)
 				{
-					const float yaw0 = y * (float)G3D_PI * 2.0f / SPHERE_SECTIONS;
+					const float yaw0 = y * static_cast<float>(G3D_PI) * 2.0f / SPHERE_SECTIONS;
 					Vector3 v0 = Vector3(cosf(yaw0), 0, sinf(yaw0));
 
 					renderDevice->sendVertex(v0 * radius + bot);
@@ -506,7 +506,7 @@ namespace G3D
 				renderDevice->beginPrimitive(RenderDevice::QUAD_STRIP);
 				for (int y = 0; y <= SPHERE_SECTIONS; ++y)
 				{
-					const float yaw0 = y * (float)G3D_PI * 2.0f / SPHERE_SECTIONS;
+					const float yaw0 = y * static_cast<float>(G3D_PI) * 2.0f / SPHERE_SECTIONS;
 					Vector3 v0 = Vector3(cosf(yaw0), 0, sinf(yaw0));
 
 					renderDevice->setNormal(v0);
@@ -533,8 +533,8 @@ namespace G3D
 				Vector3 center(0, 0.0, 0);
 				for (int y = 0; y < WIRE_SPHERE_SECTIONS; ++y)
 				{
-					const float yaw0 = y * (float)G3D_PI * 2.0f / WIRE_SPHERE_SECTIONS;
-					const float yaw1 = (y + 1) * (float)G3D_PI * 2.0f / WIRE_SPHERE_SECTIONS;
+					const float yaw0 = y * static_cast<float>(G3D_PI) * 2.0f / WIRE_SPHERE_SECTIONS;
+					const float yaw1 = (y + 1) * static_cast<float>(G3D_PI) * 2.0f / WIRE_SPHERE_SECTIONS;
 
 					Vector3 v0(cos(yaw0), 0, sin(yaw0));
 					Vector3 v1(cos(yaw1), 0, sin(yaw1));
@@ -549,7 +549,7 @@ namespace G3D
 			// Edge lines
 			for (int y = 0; y < 8; ++y)
 			{
-				const float yaw = y * (float)G3D_PI / 4;
+				const float yaw = y * static_cast<float>(G3D_PI) / 4;
 				const Vector3 x(cos(yaw), 0, sin(yaw));
 				const Vector3 xr = x * radius;
 
@@ -585,7 +585,7 @@ namespace G3D
 		const Array<Vector3>& vertexArray = geometry.vertexArray;
 		const Array<Vector3>& normalArray = geometry.normalArray;
 
-		const float D = clamp(5.0f / ::powf((float)vertexArray.size(), 0.25f), 0.1f, .8f) * scale;
+		const float D = clamp(5.0f / ::powf(static_cast<float>(vertexArray.size()), 0.25f), 0.1f, .8f) * scale;
 
 		renderDevice->setLineWidth(1);
 		renderDevice->beginPrimitive(RenderDevice::LINES);
@@ -624,7 +624,7 @@ namespace G3D
 		renderDevice->setColor(color);
 		renderDevice->setBlendFunc(RenderDevice::BLEND_SRC_ALPHA, RenderDevice::BLEND_ONE_MINUS_SRC_ALPHA);
 
-		const float D = clamp(5.0f / ::powf((float)vertexArray.size(), 0.25f), 0.1f, 0.8f) * scale;
+		const float D = clamp(5.0f / ::powf(static_cast<float>(vertexArray.size()), 0.25f), 0.1f, 0.8f) * scale;
 
 		renderDevice->setLineWidth(1);
 		renderDevice->beginPrimitive(RenderDevice::LINES);
@@ -673,7 +673,7 @@ namespace G3D
 
 		for (int i = -10; i <= 10; i += 2)
 		{
-			renderDevice->sendVertex(v0 + d * (float)i * 100.0f);
+			renderDevice->sendVertex(v0 + d * static_cast<float>(i) * 100.0f);
 		}
 
 		// Off to infinity
@@ -850,14 +850,14 @@ namespace G3D
 		// Wire frame
 		for (int y = 0; y < 8; ++y)
 		{
-			const float yaw = y * (float)G3D_PI / 4;
+			const float yaw = y * static_cast<float>(G3D_PI) / 4;
 			const Vector3 x(cos(yaw) * radius, 0, sin(yaw) * radius);
 			//const Vector3 z(-sin(yaw) * radius, 0, cos(yaw) * radius);
 
 			renderDevice->beginPrimitive(RenderDevice::LINE_STRIP);
 			for (int p = start; p <= stop; ++p)
 			{
-				const float pitch0 = p * (float)G3D_PI / (sections * 0.5f);
+				const float pitch0 = p * static_cast<float>(G3D_PI) / (sections * 0.5f);
 
 				Vector3 v0 = cosf(pitch0) * x + Vector3::unitY() * radius * sinf(pitch0);
 				renderDevice->setNormal(v0.direction());
@@ -870,12 +870,12 @@ namespace G3D
 		int b = top ? 1 : 0;
 		for (int p = a; p <= b; ++p)
 		{
-			const float pitch = p * (float)G3D_PI / 6;
+			const float pitch = p * static_cast<float>(G3D_PI) / 6;
 
 			renderDevice->beginPrimitive(RenderDevice::LINE_STRIP);
 			for (int y = 0; y <= sections; ++y)
 			{
-				const float yaw0 = y * (float)G3D_PI / 13;
+				const float yaw0 = y * static_cast<float>(G3D_PI) / 13;
 				Vector3 v0 = Vector3(cos(yaw0) * cos(pitch), sin(pitch), sin(yaw0) * cos(pitch)) * radius;
 				renderDevice->setNormal(v0.direction());
 				renderDevice->sendVertex(v0 + center);
@@ -927,14 +927,14 @@ namespace G3D
 			Array<Vector3> vertex;
 
 			stripIndexArray.resize(
-			    iFloor((G3D_PI / (float)SPHERE_PITCH_SECTIONS) + 2 * (G3D_PI * 2.0 / SPHERE_YAW_SECTIONS)));
+			    iFloor((G3D_PI / static_cast<float>(SPHERE_PITCH_SECTIONS)) + 2 * (G3D_PI * 2.0 / SPHERE_YAW_SECTIONS)));
 
 			int i = 0;
 
 			for (int p = 0; p < SPHERE_PITCH_SECTIONS; ++p)
 			{
-				const float pitch0 = p * (float)G3D_PI / SPHERE_PITCH_SECTIONS;
-				const float pitch1 = (p + 1) * (float)G3D_PI / SPHERE_PITCH_SECTIONS;
+				const float pitch0 = p * static_cast<float>(G3D_PI) / SPHERE_PITCH_SECTIONS;
+				const float pitch1 = (p + 1) * static_cast<float>(G3D_PI) / SPHERE_PITCH_SECTIONS;
 
 				const float sp0 = sin(pitch0);
 				const float sp1 = sin(pitch1);
@@ -943,7 +943,7 @@ namespace G3D
 
 				for (int y = 0; y <= SPHERE_YAW_SECTIONS; ++y)
 				{
-					const float yaw = -y * (float)G3D_PI * 2.0f / SPHERE_YAW_SECTIONS;
+					const float yaw = -y * static_cast<float>(G3D_PI) * 2.0f / SPHERE_YAW_SECTIONS;
 
 					const float cy = cos(yaw);
 					const float sy = sin(yaw);
@@ -1042,7 +1042,7 @@ namespace G3D
 		debugAssert(im.channels == 3 || im.channels == 4);
 		renderDevice->push2D();
 		glPixelZoom(
-		    (float)renderDevice->getWidth() / (float)im.width, -(float)renderDevice->getHeight() / (float)im.height);
+		    static_cast<float>(renderDevice->getWidth()) / static_cast<float>(im.width), -static_cast<float>(renderDevice->getHeight()) / static_cast<float>(im.height));
 		glRasterPos4d(0.0, 0.0, 0.0, 1.0);
 
 		glPushClientAttrib(GL_CLIENT_PIXEL_STORE_BIT);

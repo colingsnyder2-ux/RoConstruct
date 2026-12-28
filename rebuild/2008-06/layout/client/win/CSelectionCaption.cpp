@@ -42,7 +42,7 @@ void CSelectionCaption::updateCaption()
 					if (selection->selection->size() > 1)
 					{
 						const char* className = commonClass->name.c_str();
-						caption.Format(0xb5, className, name.c_str(), (int)selection->selection->size());
+						caption.Format(0xb5, className, name.c_str(), static_cast<int>(selection->selection->size()));
 					}
 					else
 					{
@@ -51,10 +51,10 @@ void CSelectionCaption::updateCaption()
 					}
 				}
 				else
-					caption.Format(0xb6, commonClass->name.c_str(), (int)selection->selection->size());
+					caption.Format(0xb6, commonClass->name.c_str(), static_cast<int>(selection->selection->size()));
 			}
 			else
-				caption.Format(0xb7, (int)selection->selection->size());
+				caption.Format(0xb7, static_cast<int>(selection->selection->size()));
 		}
 	}
 	UpdateCaption(caption, NULL);

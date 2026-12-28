@@ -61,11 +61,11 @@ namespace RBX
 		visualEngine->getSceneManager()->getRootSceneNode()->removeChild(renderNode);
 		delete renderNode;
 		delete entity;
-		for (int i = 0; i < (int)freeSubEntities.size(); ++i)
+		for (int i = 0; i < static_cast<int>(freeSubEntities.size()); ++i)
 			delete freeSubEntities[i];
-		for (int i = 0; i < (int)usedSubEntities.size(); ++i)
+		for (int i = 0; i < static_cast<int>(usedSubEntities.size()); ++i)
 			delete usedSubEntities[i];
-		for (int i = 0; i < (int)explosionNodes.size(); ++i)
+		for (int i = 0; i < static_cast<int>(explosionNodes.size()); ++i)
 		{
 			Ogre::ParticleSystem* e = static_cast<Ogre::ParticleSystem*>(explosionNodes[i]->getAttachedObject(0));
 			visualEngine->getSceneManager()->destroyParticleSystem(e->getName());
@@ -75,7 +75,7 @@ namespace RBX
 		{
 			visualEngine->getSceneManager()->destroySceneNode(explosionRoot->getName());
 		}
-		for (int i = 0; i < (int)sparkleNodes.size(); ++i)
+		for (int i = 0; i < static_cast<int>(sparkleNodes.size()); ++i)
 		{
 			Ogre::ParticleSystem* e = static_cast<Ogre::ParticleSystem*>(sparkleNodes[i]->getAttachedObject(0));
 			visualEngine->getSceneManager()->destroyParticleSystem(e->getName());
@@ -127,7 +127,7 @@ namespace RBX
 		int count = particleCount;
 		if (count > maxParticles)
 		{
-			float scale = (float)maxParticles / count;
+			float scale = static_cast<float>(maxParticles) / count;
 			for (it = explosions.begin(); it != explosions.end(); ++it)
 			{
 				Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(it->second->getAttachedObject(0));
@@ -136,7 +136,7 @@ namespace RBX
 				float minVelocity = emitter->getMinParticleVelocity();
 				float maxVelocity = emitter->getMaxParticleVelocity();
 				float duration = emitter->getDuration();
-				system->setParticleQuota((unsigned int)(quota * scale));
+				system->setParticleQuota(static_cast<unsigned int>(quota * scale));
 				float velocityScale = pow(scale, 1.0f / 3.0f);
 				emitter->setMinParticleVelocity(velocityScale * minVelocity);
 				emitter->setMaxParticleVelocity(velocityScale * maxVelocity);
@@ -249,7 +249,7 @@ namespace RBX
 		void registerBounds(Ogre::MeshPtr& mesh, Ogre::RbxSceneNode* node)
 		{
 			Ogre::Sphere bounds(mesh->getBounds().getCenter(), mesh->getBoundingSphereRadius());
-			for (int i = 0; i < (int)mesh->getNumSubMeshes(); ++i)
+			for (int i = 0; i < static_cast<int>(mesh->getNumSubMeshes()); ++i)
 				node->setSphere(mesh->getSubMesh(i), bounds);
 		}
 	}
@@ -286,8 +286,8 @@ namespace RBX
 		IndexBox indexBox(G3D::Vector3(-1.0f, -1.0f, -1.0f), G3D::Vector3(1.0f, 1.0f, 1.0f));
 
 		char key[64];
-		_snprintf(key, sizeof(key), "c%d%d%d", (int)(solidColor.r * 255.0f), (int)(solidColor.g * 255.0f),
-		    (int)(solidColor.b * 255.0f));
+		_snprintf(key, sizeof(key), "c%d%d%d", static_cast<int>(solidColor.r * 255.0f), static_cast<int>(solidColor.g * 255.0f),
+		    static_cast<int>(solidColor.b * 255.0f));
 		Ogre::MeshPtr mesh = getMesh(std::string(key));
 		if (mesh.isNull())
 		{
@@ -386,7 +386,7 @@ namespace RBX
 	// Returns used sub-entities to the pool.
 	void AdornRbxGfx::releaseSubEntities()
 	{
-		for (int i = 0; i < (int)usedSubEntities.size(); ++i)
+		for (int i = 0; i < static_cast<int>(usedSubEntities.size()); ++i)
 			freeSubEntities.push_back(usedSubEntities[i]);
 		usedSubEntities.clear();
 	}
@@ -443,7 +443,7 @@ namespace RBX
 			Ogre::Vector4 parameter;
 			setSphereParam(parameter, meshRadius, mesh->getBounds().getCenter());
 			for (int i = 0; i < adornCylinderMesh->getNumSubMeshes(); ++i)
-				renderNode->setSphere(adornCylinderMesh->getSubMesh((unsigned short)i),
+				renderNode->setSphere(adornCylinderMesh->getSubMesh(static_cast<unsigned short>(i)),
 				    reinterpret_cast<const Ogre::Sphere&>(parameter));
 		}
 		Ogre::Matrix4 world;
@@ -749,7 +749,7 @@ namespace RBX
 			Ogre::Sphere parameter(rawMesh->getBounds().getCenter(), radius);
 			for (int i = 0; i < mesh->getNumSubMeshes(); ++i)
 			{
-				renderNode->setSphere(mesh->getSubMesh((unsigned short)i), parameter);
+				renderNode->setSphere(mesh->getSubMesh(static_cast<unsigned short>(i)), parameter);
 			}
 		}
 		float length = std::sqrt(value.direction.x * value.direction.x + value.direction.y * value.direction.y +
@@ -780,7 +780,7 @@ namespace RBX
 		if (mesh.isNull())
 		{
 			Ogre::ManualObject* object = emitUnitSphere(visualEngine->getSceneManager(), "sph" + uniqueName(), quadric);
-			for (; section < (int)object->getNumSections(); ++section)
+			for (; section < static_cast<int>(object->getNumSections()); ++section)
 				object->setMaterialName(section, textureMaterial->getName());
 			mesh = object->convertToMesh(
 			    visualEngine->getSceneManager()->getName() + "smsh" + Ogre::StringConverter::toString(meshes.size()),
@@ -791,7 +791,7 @@ namespace RBX
 			Ogre::Sphere parameter(sphereMesh->getBounds().getCenter(), radius);
 			for (int i = 0; i < mesh->getNumSubMeshes(); ++i)
 			{
-				renderNode->setSphere(mesh->getSubMesh((unsigned short)i), parameter);
+				renderNode->setSphere(mesh->getSubMesh(static_cast<unsigned short>(i)), parameter);
 			}
 		}
 		Ogre::Matrix4 world;
@@ -822,7 +822,7 @@ namespace RBX
 	{
 		meshes[name] = mesh;
 		Ogre::Sphere bounds(mesh->getBounds().getCenter(), mesh->getBoundingSphereRadius());
-		for (int i = 0; i < (int)mesh->getNumSubMeshes(); ++i)
+		for (int i = 0; i < static_cast<int>(mesh->getNumSubMeshes()); ++i)
 			renderNode->setSphere(mesh->getSubMesh(i), bounds);
 	}
 

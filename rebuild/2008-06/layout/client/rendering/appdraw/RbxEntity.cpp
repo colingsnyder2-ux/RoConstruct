@@ -1,8 +1,14 @@
 // RbxEntity.cpp
 // Ogre entity subclass: sub-entities, shadow casting and level of detail.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#define NOMINMAX // VisualEngine2008.h pulls <windows.h>; std::max below
 #include "OgreRbx/RbxEntity2008.h"
 #include "AppUnit67C_2008/RbxSubEntity2008.h"
+#include "OgreRbx/RbxSubMesh2008.h"
+#include "OgreRbxNode/RbxSceneNode2008.h"
+#include "OgreRbx/VisualEngine2008.h"
+#include <OgreCamera.h>
+#include <OgreTechnique.h>
 
 namespace Ogre
 {
@@ -12,13 +18,6 @@ namespace Ogre
 		mSubEntityList.push_back(subEntity);
 	}
 }
-
-#define NOMINMAX // VisualEngine2008.h pulls <windows.h>; std::max below
-#include "OgreRbx/RbxSubMesh2008.h"
-#include "OgreRbxNode/RbxSceneNode2008.h"
-#include "OgreRbx/VisualEngine2008.h"
-#include <OgreCamera.h>
-#include <OgreTechnique.h>
 
 // INFERRED names. Shadow settings; nothing here writes them.
 bool nativeShadowThrottle = true;
@@ -48,7 +47,7 @@ namespace Ogre
 	// Deletes its sub-entities.
 	RbxEntity::~RbxEntity()
 	{
-		for (int i = 0; i < (int)getNumSubEntities(); ++i)
+		for (int i = 0; i < static_cast<int>(getNumSubEntities()); ++i)
 		{
 			RbxSubEntity* subEntity = dynamic_cast<RbxSubEntity*>(mSubEntityList[i]);
 			if (subEntity)
@@ -59,7 +58,7 @@ namespace Ogre
 
 	void RbxEntity::setSubEntitiesVisible(bool visible)
 	{
-		for (int i = 0; i < (int)mSubEntityList.size(); ++i)
+		for (int i = 0; i < static_cast<int>(mSubEntityList.size()); ++i)
 			mSubEntityList[i]->setVisible(visible);
 	}
 
@@ -109,7 +108,7 @@ namespace Ogre
 			mVisibility.resize(mSubEntityList.size(), 0);
 			memset(&mVisibility[0], 0, mVisibility.size());
 		}
-		for (int i = 0; i < (int)mSubEntityList.size(); ++i)
+		for (int i = 0; i < static_cast<int>(mSubEntityList.size()); ++i)
 		{
 			RbxSubEntity* sub = dynamic_cast<RbxSubEntity*>(mSubEntityList[i]);
 			Vector3 translation = sub->mTransform.getTrans();
@@ -163,36 +162,36 @@ namespace Ogre
 					if (median > nativeLodLowMs)
 					{
 						// Native truncates this fraction before applying its budget math.
-						int minimum = (int)(mLodBudget * 0.01f);
+						int minimum = static_cast<int>(mLodBudget * 0.01f);
 						float low = nativeLodLowMs;
 						float high = nativeLodHighMs;
 						if (median > nativeLodHighMs)
-							selected = (int)(minimum * last.values[1]);
+							selected = static_cast<int>(minimum * last.values[1]);
 						else
 						{
 							float factor = 1.0f -
 							    Math::Sin((median - low) * Math::HALF_PI / (high - low), false) * (1.0f - minimum);
-							selected = (int)(factor * last.values[1]);
+							selected = static_cast<int>(factor * last.values[1]);
 						}
 						if (selected < static_cast<float>(mSubEntityList.size()) * minimum)
-							selected = (int)(static_cast<float>(mSubEntityList.size()) * minimum);
+							selected = static_cast<int>(static_cast<float>(mSubEntityList.size()) * minimum);
 						if (Math::Abs(last.values[1] - selected) < 40.0f)
-							selected = (int)last.values[1];
+							selected = static_cast<int>(last.values[1]);
 						if (selected < mMinimumLod)
 							selected = mMinimumLod;
-						if (selected > (int)order.size())
+						if (selected > static_cast<int>(order.size()))
 							selected = order.size();
 					}
 					else
 					{
 						if (last.values[1] < last.values[0])
 						{
-							selected = (int)last.values[1];
+							selected = static_cast<int>(last.values[1]);
 							float growth = (nativeLodLowMs - median) * inverse;
-							int grown = (int)((growth > 1.2f ? 1.2f : growth) * selected);
+							int grown = static_cast<int>((growth > 1.2f ? 1.2f : growth) * selected);
 							if (grown >= selected + 40)
 								selected = grown;
-							if (selected > (int)order.size())
+							if (selected > static_cast<int>(order.size()))
 								selected = order.size();
 						}
 						else
@@ -200,10 +199,10 @@ namespace Ogre
 					}
 				}
 			}
-			if (selected < (int)order.size())
+			if (selected < static_cast<int>(order.size()))
 			{
 				std::sort(order.begin(), order.end());
-				for (int i = selected; i < (int)order.size(); ++i)
+				for (int i = selected; i < static_cast<int>(order.size()); ++i)
 				{
 					RbxSubEntity* sub = dynamic_cast<RbxSubEntity*>(mSubEntityList[order[i].index]);
 					sub->setVisible(false);
@@ -321,7 +320,7 @@ namespace Ogre
 					volumes = 0;
 			}
 		}
-		for (int i = 0; i < (int)getNumSubEntities(); ++i)
+		for (int i = 0; i < static_cast<int>(getNumSubEntities()); ++i)
 		{
 			RbxSubEntity* sub = dynamic_cast<RbxSubEntity*>(mSubEntityList[i]);
 			if (!sub->getCastShadows())
@@ -367,11 +366,11 @@ namespace Ogre
 			float previous4 = record.values[0];
 			float previous8 = record.values[1];
 			float ratio = previous8 / previous4;
-			int desired = (int)(output.size() * ratio);
+			int desired = static_cast<int>(output.size() * ratio);
 			if ((ratio < 1.0f || desired > 2 * previous8) && output.size() + previous8 > 1000.0f)
 			{
 				std::vector<RankedShadow> order;
-				for (int i = 0; i < (int)output.size(); ++i)
+				for (int i = 0; i < static_cast<int>(output.size()); ++i)
 				{
 					RbxSubEntity* sub = static_cast<RbxSubEntity*>(output[i]);
 					SubMesh* mesh = sub->getCoarsestSubMesh();
@@ -385,16 +384,16 @@ namespace Ogre
 				}
 				std::sort(order.begin(), order.end());
 				int guaranteed = 0;
-				for (int i = 0; i < (int)order.size(); ++i)
+				for (int i = 0; i < static_cast<int>(order.size()); ++i)
 				{
 					if (!(order[i].priority >= 1.0f))
 						break;
 					++guaranteed;
 				}
 				desired = std::max(desired, guaranteed);
-				desired = std::min(desired, 2 * (int)previous8);
+				desired = std::min(desired, 2 * static_cast<int>(previous8));
 				if (desired + previous8 < 1000.0f)
-					desired = (int)(1000.0f - previous8);
+					desired = static_cast<int>(1000.0f - previous8);
 				int keep = desired;
 				output.resize(keep, 0);
 				for (int i = 0; i < keep; ++i)

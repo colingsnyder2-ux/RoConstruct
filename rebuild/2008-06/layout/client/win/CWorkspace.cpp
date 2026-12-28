@@ -106,12 +106,12 @@ HRESULT CWorkspace::FinalConstruct()
 CLuaFunction::CLuaFunction() : identity() {}
 
 // Calls a stored function pointer with its two saved arguments plus one.
-void __cdecl f(void* a, void* b)
+void __cdecl f(void* binding, void* argument)
 {
 	typedef void(__cdecl * Fn)(void*, void*, void*);
-	void** p = (void**)a;
-	Fn fn = (Fn)p[0];
-	fn(b, p[1], p[2]);
+	void** stored = (void**)binding;
+	Fn callback = (Fn)stored[0];
+	callback(argument, stored[1], stored[2]);
 }
 
 // Writes an XML tree to a stream with content embedded.
@@ -311,16 +311,16 @@ HRESULT __stdcall CWorkspace::Write(IContent** result)
 	{
 		ATL::CComObject<CContent>* object;
 		{
-			ATL::CComObject<CContent>* p;
-			CHECK_RESULT(ATL::CComObject<CContent>::CreateInstance(&p), 300);
-			__assume(p != 0);
-			IContent* q = p;
-			__assume(q != 0);
-			object = static_cast<ATL::CComObject<CContent>*>(q);
+			ATL::CComObject<CContent>* created;
+			CHECK_RESULT(ATL::CComObject<CContent>::CreateInstance(&created), 300);
+			__assume(created != 0);
+			IContent* content = created;
+			__assume(content != 0);
+			object = static_cast<ATL::CComObject<CContent>*>(content);
 		}
 		CHECK_RESULT(write(writeXmlModel().get(), object->stream), 304);
-		ATL::CComPtr<IContent> p(object);
-		CHECK_RESULT(p.CopyTo(result), 308);
+		ATL::CComPtr<IContent> holder(object);
+		CHECK_RESULT(holder.CopyTo(result), 308);
 	}
 	catch (const std::exception& e)
 	{
@@ -342,16 +342,16 @@ HRESULT __stdcall CWorkspace::WriteSelection(IContent** result)
 	{
 		ATL::CComObject<CContent>* object;
 		{
-			ATL::CComObject<CContent>* p;
-			CHECK_RESULT(ATL::CComObject<CContent>::CreateInstance(&p), 331);
-			__assume(p != 0);
-			IContent* q = p;
-			__assume(q != 0);
-			object = static_cast<ATL::CComObject<CContent>*>(q);
+			ATL::CComObject<CContent>* created;
+			CHECK_RESULT(ATL::CComObject<CContent>::CreateInstance(&created), 331);
+			__assume(created != 0);
+			IContent* content = created;
+			__assume(content != 0);
+			object = static_cast<ATL::CComObject<CContent>*>(content);
 		}
 		CHECK_RESULT(write(writeXmlSelection().get(), object->stream), 334);
-		ATL::CComPtr<IContent> p(object);
-		CHECK_RESULT(p.CopyTo(result), 338);
+		ATL::CComPtr<IContent> holder(object);
+		CHECK_RESULT(holder.CopyTo(result), 338);
 	}
 	catch (const std::exception& e)
 	{

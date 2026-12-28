@@ -463,7 +463,7 @@ BOOL VerbBinder<CRobloxView, CView>::OnCmdMsg(UINT id, int code, void* extra, AF
 					}
 					catch (std::exception& error)
 					{
-						AfxMessageBox(error.what(), 0, 0);
+						AfxMessageBox(error.what(), MB_OK, 0);
 					}
 				}
 				else

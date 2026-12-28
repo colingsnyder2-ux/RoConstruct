@@ -68,7 +68,7 @@ namespace Ogre
 				int col = c & 15; // fast version of c % 16
 
 				// Fixed width
-				float sx = (spacing == PROPORTIONAL_SPACING) ? (charWidth - subWidth[(int)c]) * propW * 0.5f : 0.0f;
+				float sx = (spacing == PROPORTIONAL_SPACING) ? (charWidth - subWidth[static_cast<int>(c)]) * propW * 0.5f : 0.0f;
 
 				float xx = x - sx;
 				// Tex, Vert
@@ -106,7 +106,7 @@ namespace Ogre
 				array[count].y = y + sy;
 			}
 
-			x += (spacing == PROPORTIONAL_SPACING) ? propW * subWidth[(int)c] : mwidth;
+			x += (spacing == PROPORTIONAL_SPACING) ? propW * subWidth[static_cast<int>(c)] : mwidth;
 		}
 
 		return G3D::Vector2(x - x0, h);
@@ -129,7 +129,7 @@ namespace Ogre
 			for (int i = 0; i < n; ++i)
 			{
 				char c = s[i] & 127;
-				x += propW * subWidth[(int)c];
+				x += propW * subWidth[static_cast<int>(c)];
 			}
 		}
 		else
@@ -174,7 +174,7 @@ namespace Ogre
 			break;
 
 		case YALIGN_BASELINE:
-			y -= baseline * h / (double)charHeight;
+			y -= baseline * h / static_cast<double>(charHeight);
 			break;
 
 		case YALIGN_CENTER:

@@ -66,6 +66,9 @@ namespace RBX
 #include "Network/API.h"
 #include "security/SecurityContext.h"
 #include "Network/NetworkSettings.h"
+#include "Network/Replicator2008.h"
+#include <MessageIdentifiers.h>
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {
@@ -102,7 +105,7 @@ namespace RBX
 const char* Exposer::IDTOString(int id)
 {
 	Exposer exposer;
-	return exposer.PacketLogger::IDTOString((unsigned char)id);
+	return exposer.PacketLogger::IDTOString(static_cast<unsigned char>(id));
 }
 
 typedef RBX::Network::Client NetworkClient;
@@ -129,7 +132,7 @@ namespace RBX
 			if (!rakPeer->Startup(1, threadSleepTime, &socketDescriptor, 1))
 				throw std::runtime_error("Failed to start network client");
 
-			if (!rakPeer->Connect(server.c_str(), serverPort, API::version.c_str(), (int)API::version.size(), 0))
+			if (!rakPeer->Connect(server.c_str(), serverPort, API::version.c_str(), static_cast<int>(API::version.size()), 0))
 				throw std::runtime_error("Failed to connect to server");
 
 			StandardOut::singleton()->print(MESSAGE_INFO, "Connecting to %s:%d", server.c_str(), serverPort);
@@ -173,14 +176,7 @@ namespace RBX
 			NetworkSettings::singleton();
 		}
 	}
-}
 
-#include "Network/Replicator2008.h"
-#include <MessageIdentifiers.h>
-#include "v8tree/ServiceFind.h"
-
-namespace RBX
-{
 	template <>
 	inline boost::shared_ptr<Object>
 	FactoryProduct<Network::Client, Network::Peer, Network::sClient>::Creator::create() const

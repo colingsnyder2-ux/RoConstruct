@@ -2959,10 +2959,10 @@ namespace Ogre
 				mCurrentViewport->getActualDimensions(iLeft, iTop, iWidth, iHeight);
 				size_t szLeft, szRight, szTop, szBottom;
 
-				szLeft = (size_t)(iLeft + ((left + 1) * 0.5 * iWidth));
-				szRight = (size_t)(iLeft + ((right + 1) * 0.5 * iWidth));
-				szTop = (size_t)(iTop + ((-top + 1) * 0.5 * iHeight));
-				szBottom = (size_t)(iTop + ((-bottom + 1) * 0.5 * iHeight));
+				szLeft = static_cast<size_t>(iLeft + ((left + 1) * 0.5 * iWidth));
+				szRight = static_cast<size_t>(iLeft + ((right + 1) * 0.5 * iWidth));
+				szTop = static_cast<size_t>(iTop + ((-top + 1) * 0.5 * iHeight));
+				szBottom = static_cast<size_t>(iTop + ((-bottom + 1) * 0.5 * iHeight));
 
 				mDestRenderSystem->setScissorTest(true, szLeft, szTop, szRight, szBottom);
 			}

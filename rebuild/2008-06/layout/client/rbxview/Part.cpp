@@ -17,6 +17,15 @@
 #include "v8datamodel/Workspace.h"
 #include "rbxview/TextureProxyFactory.h"
 #include "rbxview/ViewNewPartMeshTables.h"
+#include "ViewNew/SphereMesh.h"
+#include "ViewNew/PBBMesh.h"
+#include "ViewNew/CylinderMesh.h"
+#include "ViewNew/HeadMesh.h"
+#include "ViewNew/TorsoMesh.h"
+#include "ViewNew/WedgeMesh.h"
+#include "ViewNew/BrickMesh.h"
+#include "ViewNew/FileMesh.h"
+#include "v8tree/ServiceFind.h"
 
 // INFERRED: helper and global names (00551920, 005ef840, global 00972878). 00551730 is
 // RenderBase::createMaterial.
@@ -509,24 +518,9 @@ namespace RBX
 		}
 
 		PartChunk::~PartChunk() {}
-	}
-}
 
 // INFERRED: inline accessors from 004f0390 and 004f0605; Mesh member access from 004f0511.
-#include "ViewNew/SphereMesh.h"
-#include "ViewNew/PBBMesh.h"
-#include "ViewNew/CylinderMesh.h"
-#include "ViewNew/HeadMesh.h"
-#include "ViewNew/TorsoMesh.h"
-#include "ViewNew/WedgeMesh.h"
-#include "ViewNew/BrickMesh.h"
-#include "ViewNew/FileMesh.h"
-#include "v8tree/ServiceFind.h"
 
-namespace RBX
-{
-	namespace ViewNew
-	{
 		static inline float maxf(float a, float b)
 		{
 			return a > b ? a : b;
@@ -584,7 +578,7 @@ namespace RBX
 						break;
 				}
 			}
-			float s2 = (float)sqrt(2.0);
+			float s2 = static_cast<float>(sqrt(2.0));
 			float ax = fabs(size.x), ay = fabs(size.y), az = fabs(size.z);
 			float d = s2 * maxf(maxf(ax, ay), az);
 			radius = d * 0.5f;
@@ -644,7 +638,7 @@ namespace RBX
 						break;
 				}
 			}
-			float s2 = (float)sqrt(2.0);
+			float s2 = static_cast<float>(sqrt(2.0));
 			float ax = fabs(size.x), ay = fabs(size.y), az = fabs(size.z);
 			float d = s2 * maxf(maxf(ax, ay), az);
 			radius = d * 0.5f;
@@ -834,10 +828,10 @@ namespace RBX
 				}
 			}
 
-			float sqrt2 = (float)sqrt(2.0);
-			float x = (float)fabs(size.x);
-			float y = (float)fabs(size.y);
-			float z = (float)fabs(size.z);
+			float sqrt2 = static_cast<float>(sqrt(2.0));
+			float x = static_cast<float>(fabs(size.x));
+			float y = static_cast<float>(fabs(size.y));
+			float z = static_cast<float>(fabs(size.z));
 			radius = maxf(maxf(x, y), z) * sqrt2 * 0.5f;
 		}
 	}

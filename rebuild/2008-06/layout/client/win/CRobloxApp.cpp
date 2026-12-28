@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <afxwin.h>
 #include "RobloxResource.h"
-
 #include "CApp2008.h"
 #include <shlguid.h>
 #include "LogReports.h"
@@ -11,6 +10,61 @@
 #include "ActiveDocument.h"
 #include "ApplicationBaseUrl.h"
 #include <LogManager.h>
+#include "CRobloxApp.h"
+#include "security/SecurityContext.h"
+#include "Network/API.h"
+#include "CAboutRobloxDialog.h"
+#include "CIDEDocManager.h"
+#include "CScriptDoc.h"
+#include "CRobloxDoc.h"
+#include "v8datamodel/DebugSettings.h"
+#include "CMainFrame.h"
+#include "CRenderSettings.h"
+#include "VersionInfo.h" // PJ Naughter CVersionInfo
+#include "AuthoringSettings.h"
+#include "AppLeaves2008/RobloxCrashReporter2008.h"
+#include "AppLeaves2008/RobloxModule2008.h"
+#include "v8datamodel/GameSettings.h"
+#include "CRobloxCommandLineInfo.h"
+#include "CBrowserDocManager.h"
+#include "util/Http.h"
+#include "AppLeaves2008/EventHandler2008.h"
+#include "AppLeaves2008/DHTMLWindow2008.h"
+#include "CBrowserFrameWnd.h"
+#include "CBrowserView.h"
+#include "v8datamodel/Accoutrement.h"
+#include "v8datamodel/Backpack.h"
+#include "v8datamodel/BodyColors.h"
+#include "v8datamodel/ClickDetector.h"
+#include "v8datamodel/UserController.h"
+#include "v8datamodel/Explosion.h"
+#include "v8datamodel/Flag.h"
+#include "v8datamodel/FlagStand.h"
+#include "v8datamodel/FlagStandService.h"
+#include "v8datamodel/ForceField.h"
+#include "v8datamodel/GeometryService.h"
+#include "v8datamodel/Message.h"
+#include "humanoid/Humanoid2008.h"
+#include "LocalBackpack2008/LocalBackpack2008.h"
+#include "v8datamodel/Seat.h"
+#include "v8datamodel/Sparkles.h"
+#include "v8datamodel/Visit.h"
+#include "v8datamodel/DebrisService.h"
+#include "v8datamodel/TimerService.h"
+#include "v8datamodel/SpawnerService.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "v8datamodel/Feature.h"
+#include "util/Sound.h"
+#include <exdispid.h>
+#include "CRobloxControlColorSelector.h"
+#include "ErrorUploaderState.h"
+#include <sstream>
+#include "util/standardout.h"
+#include "CScriptEditor.h"
+#include "CChildFrame.h"
+#include "CRobloxView.h"
+#include "CRobloxReportSubViews.h"
+#include "CObjectBrowser.h"
 
 // Reports which scripting safety options the control supports.
 template <class T, DWORD Supported>
@@ -115,52 +169,6 @@ HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DW
 
 // The workspace only declares itself safe for scripting from untrusted callers.
 template class IObjectSafetyRobloxImpl<CWorkspace, INTERFACESAFE_FOR_UNTRUSTED_CALLER>;
-
-#include "CRobloxApp.h"
-#include "security/SecurityContext.h"
-#include "Network/API.h"
-#include "CAboutRobloxDialog.h"
-#include "CIDEDocManager.h"
-#include "CScriptDoc.h"
-#include "CRobloxDoc.h"
-#include "v8datamodel/DebugSettings.h"
-#include "CMainFrame.h"
-#include "CRenderSettings.h"
-#include "VersionInfo.h" // PJ Naughter CVersionInfo
-#include "AuthoringSettings.h"
-#include "AppLeaves2008/RobloxCrashReporter2008.h"
-#include "AppLeaves2008/RobloxModule2008.h"
-#include "v8datamodel/GameSettings.h"
-#include "CRobloxCommandLineInfo.h"
-#include "CBrowserDocManager.h"
-#include "util/Http.h"
-#include "AppLeaves2008/EventHandler2008.h"
-#include "AppLeaves2008/DHTMLWindow2008.h"
-#include "CBrowserFrameWnd.h"
-#include "CBrowserView.h"
-#include "v8datamodel/Accoutrement.h"
-#include "v8datamodel/Backpack.h"
-#include "v8datamodel/BodyColors.h"
-#include "v8datamodel/ClickDetector.h"
-#include "v8datamodel/UserController.h"
-#include "v8datamodel/Explosion.h"
-#include "v8datamodel/Flag.h"
-#include "v8datamodel/FlagStand.h"
-#include "v8datamodel/FlagStandService.h"
-#include "v8datamodel/ForceField.h"
-#include "v8datamodel/GeometryService.h"
-#include "v8datamodel/Message.h"
-#include "humanoid/Humanoid2008.h"
-#include "LocalBackpack2008/LocalBackpack2008.h"
-#include "v8datamodel/Seat.h"
-#include "v8datamodel/Sparkles.h"
-#include "v8datamodel/Visit.h"
-#include "v8datamodel/DebrisService.h"
-#include "v8datamodel/TimerService.h"
-#include "v8datamodel/SpawnerService.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/Feature.h"
-#include "util/Sound.h"
 
 BEGIN_MESSAGE_MAP(CRobloxApp, CWinApp)
 ON_COMMAND(ID_APP_ABOUT, OnAppAbout)
@@ -781,17 +789,6 @@ ClassRegistration::ClassRegistration()
 	registerValueClasses();
 }
 
-#include <exdispid.h>
-#include "CRobloxControlColorSelector.h"
-#include "ErrorUploaderState.h"
-#include <sstream>
-#include "util/standardout.h"
-#include "CScriptEditor.h"
-#include "CChildFrame.h"
-#include "CRobloxView.h"
-#include "CRobloxReportSubViews.h"
-#include "CObjectBrowser.h"
-
 IMPLEMENT_DYNAMIC(CRobloxDHtmlDialog, CDHtmlDialog)
 
 BEGIN_EVENTSINK_MAP(CRobloxDHtmlDialog, CDHtmlDialog)
@@ -1097,7 +1094,7 @@ CRect CRobloxControlColorSelector::GetRect(int nIndex) const
 // Returns the swatch index under a point.
 int CRobloxControlColorSelector::HitTest(CPoint point) const
 {
-	int nCount = (int)colors.size();
+	int nCount = static_cast<int>(colors.size());
 	if (!m_rcControl.PtInRect(point))
 		return -1;
 	for (int i = 0; i < nCount; i++)
@@ -1111,7 +1108,7 @@ int CRobloxControlColorSelector::HitTest(CPoint point) const
 // Draws the colour swatches with selection highlights.
 void CRobloxControlColorSelector::Draw(CDC* pDC)
 {
-	int nCount = (int)colors.size();
+	int nCount = static_cast<int>(colors.size());
 	for (int i = 0; i < nCount; i++)
 	{
 		CRect rcButton = GetRect(i);

@@ -135,7 +135,7 @@ namespace RBX
 		CRect rect;
 		window->GetClientRect(&rect);
 		G3D::Vector2 result =
-		    0.5f * G3D::Vector2((float)(rect.right - rect.left), (float)(rect.bottom - rect.top)) + lastPosition;
+		    0.5f * G3D::Vector2(static_cast<float>(rect.right - rect.left), static_cast<float>(rect.bottom - rect.top)) + lastPosition;
 		mutex.Unlock();
 		return result;
 	}
@@ -146,7 +146,7 @@ namespace RBX
 		mutex.Lock();
 		CRect rect;
 		window->GetClientRect(&rect);
-		G3D::Vector2 result = extendFromZero(lastPosition, 10) + G3D::Rect2D(G3D::Vector2((float)rect.Width(), (float)rect.Height())).center();
+		G3D::Vector2 result = extendFromZero(lastPosition, 10) + G3D::Rect2D(G3D::Vector2(static_cast<float>(rect.Width()), static_cast<float>(rect.Height()))).center();
 		mutex.Unlock();
 		return result;
 	}
@@ -158,7 +158,7 @@ namespace RBX
 		POINT point;
 		::GetCursorPos(&point);
 		window->ScreenToClient(&point);
-		return G3D::Vector2((float)point.x, (float)point.y);
+		return G3D::Vector2(static_cast<float>(point.x), static_cast<float>(point.y));
 	}
 
 	// Returns the cursor position, virtual or system depending on mouse capture.
@@ -194,7 +194,7 @@ namespace RBX
 	{
 		mouse->Unacquire();
 		G3D::Vector2 position = getBiasedCenterPosition();
-		CPoint point((int)position.x, (int)position.y);
+		CPoint point(static_cast<int>(position.x), static_cast<int>(position.y));
 		window->ClientToScreen(&point);
 		::SetCursorPos(point.x, point.y);
 		static HCURSOR arrow = AfxGetApp()->LoadStandardCursor(IDC_ARROW);
@@ -224,8 +224,8 @@ namespace RBX
 	// Wants the mouse only while the cursor is visible over an active window.
 	void DxUserInput::updateMouseWanted(const G3D::Vector2& position)
 	{
-		int y = (int)position.y;
-		int x = (int)position.x;
+		int y = static_cast<int>(position.y);
+		int x = static_cast<int>(position.x);
 		CClientDC dc(window);
 		CDC* context = &dc;
 		bool inside = context->PtVisible(x, y) != 0;
@@ -374,7 +374,7 @@ namespace RBX
 					applyMouseDelta(mouseDataToDelta(data[i]), delta);
 					break;
 				case 8: // DIMOFS_Z
-					postMouseEvent((int)data[i].dwData * (1.0f / 120.0f) > 0.0f ? UIEvent::MOUSE_WHEEL_FORWARD
+					postMouseEvent(static_cast<int>(data[i].dwData) * (1.0f / 120.0f) > 0.0f ? UIEvent::MOUSE_WHEEL_FORWARD
 					                                                            : UIEvent::MOUSE_WHEEL_BACKWARD,
 					    getCursorPosition());
 					break;
@@ -586,15 +586,15 @@ namespace RBX
 					break;
 				}
 				{
-					G3D::Vector2 position((float)(short)(lParam & 0xffff), (float)(short)((unsigned long)lParam >> 16));
-					postMouseEvent(mouseMessageToEventType((int)message), position);
+					G3D::Vector2 position((float)static_cast<short>(lParam & 0xffff), (float)static_cast<short>((unsigned long)lParam >> 16));
+					postMouseEvent(mouseMessageToEventType(static_cast<int>(message)), position);
 					updateMouseWanted(position);
 				}
 				break;
 			case WM_MOUSEWHEEL:
 			{
-				G3D::Vector2 position((float)(short)(lParam & 0xffff), (float)(short)((unsigned long)lParam >> 16));
-				postMouseEvent(wParam > 0.0 ? 8 : 9, position);
+				G3D::Vector2 position((float)static_cast<short>(lParam & 0xffff), (float)static_cast<short>((unsigned long)lParam >> 16));
+				postMouseEvent(wParam > 0.0 ? UIEvent::MOUSE_WHEEL_FORWARD : UIEvent::MOUSE_WHEEL_BACKWARD, position);
 			}
 			break;
 			case WM_ENTERMENULOOP:
@@ -647,7 +647,7 @@ namespace RBX
 						}
 						else
 						{
-							if (accelerators[j].key != (char)character)
+							if (accelerators[j].key != static_cast<char>(character))
 								continue;
 						}
 						if (flags != (accelerators[j].fVirt & (FSHIFT | FCONTROL | FALT)))

@@ -15,6 +15,9 @@
 #include "v8datamodel/BodyMovers.h"
 #include "script/ScriptContext.h"
 #include "v8datamodel/ClickDetector.h"
+#include "v8datamodel/GameSettings.h"
+#include "util/GuidItemRegistry.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {
@@ -27,7 +30,7 @@ namespace RBX
 				throw std::runtime_error("No local Player to chat from");
 
 			RakNet::BitStream bitStream;
-			bitStream << (unsigned char)ID_CHAT_ALL;
+			bitStream << static_cast<unsigned char>(ID_CHAT_ALL);
 
 			Guid::Data data;
 			localPlayer->getGuid().extract(data);
@@ -349,23 +352,13 @@ namespace RBX
 		{
 			makeGuidString(time);
 		}
-	}
-}
 
-#include "v8datamodel/GameSettings.h"
-#include "util/GuidItemRegistry.h"
-#include "v8tree/ServiceFind.h"
-
-namespace RBX
-{
-	namespace Network
-	{
 		// Adds a message to chat history and fires the chat events.
 		void Players::addChatMessage(const ChatMessage& message)
 		{
 			chatHistory.push_front(message);
 
-			while (chatHistory.size() > (size_t)GameSettings::singleton().chatHistory)
+			while (chatHistory.size() > static_cast<size_t>(GameSettings::singleton().chatHistory))
 				chatHistory.pop_back();
 
 			Notifier<Players, ChatMessage>::raise(message);
@@ -501,7 +494,7 @@ namespace RBX
 					throw std::runtime_error("Can't report abuse: Not in a networked game");
 
 				RakNet::BitStream bitStream;
-				bitStream << (unsigned char)ID_REPORT_ABUSE;
+				bitStream << static_cast<unsigned char>(ID_REPORT_ABUSE);
 				bitStream << (localPlayer ? localPlayer->getUserID() : 0);
 				bitStream << (player ? player->getUserID() : 0);
 				bitStream << comment;
@@ -515,8 +508,8 @@ namespace RBX
 		{
 			if (Player* player = dynamic_cast<Player*>(child.get()))
 			{
-				G3D::Vector4 r((float)player->clientSimulateLow.x, (float)player->clientSimulateLow.y,
-				    (float)player->clientSimulateHigh.x, (float)player->clientSimulateHigh.y);
+				G3D::Vector4 r(static_cast<float>(player->clientSimulateLow.x), static_cast<float>(player->clientSimulateLow.y),
+				    static_cast<float>(player->clientSimulateHigh.x), static_cast<float>(player->clientSimulateHigh.y));
 				region.regions.append(r);
 			}
 		}

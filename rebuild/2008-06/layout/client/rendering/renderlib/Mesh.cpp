@@ -34,15 +34,15 @@ namespace RBX
 			{
 				index = visibleGeometry.vertexArray.size();
 				// INFERRED disabled assertions: original release code retains the no-op loops.
-				debugAssert(index == (unsigned)visibleGeometry.normalArray.size());
+				debugAssert(index == static_cast<unsigned>(visibleGeometry.normalArray.size()));
 				visibleGeometry.vertexArray.append(vertex);
-				debugAssert(index == (unsigned)visibleGeometry.normalArray.size());
+				debugAssert(index == static_cast<unsigned>(visibleGeometry.normalArray.size()));
 				visibleGeometry.normalArray.append(normal);
-				debugAssert(index == (unsigned)texCoordArray.size());
+				debugAssert(index == static_cast<unsigned>(texCoordArray.size()));
 				texCoordArray.append(tex);
-				debugAssert(index == (unsigned)tangentArray.size());
+				debugAssert(index == static_cast<unsigned>(tangentArray.size()));
 				tangentArray.append(G3D::Vector3::zero());
-				debugAssert(index == (unsigned)vertexRefCounts.size());
+				debugAssert(index == static_cast<unsigned>(vertexRefCounts.size()));
 				vertexRefCounts.append(1);
 			}
 			else
@@ -52,7 +52,7 @@ namespace RBX
 				visibleGeometry.normalArray[index] = normal;
 				texCoordArray[index] = tex;
 				tangentArray[index] = G3D::Vector3::zero();
-				debugAssert(index < (unsigned)vertexRefCounts.size());
+				debugAssert(index < static_cast<unsigned>(vertexRefCounts.size()));
 				vertexRefCounts[index] = 1;
 			}
 			vertexRefCount++;
@@ -75,7 +75,7 @@ namespace RBX
 		unsigned int Mesh::allocVertex(unsigned int index, unsigned int count)
 		{
 			// INFERRED disabled debug check; original release code retains a no-op loop.
-			debugAssert(index < (unsigned)vertexRefCounts.size());
+			debugAssert(index < static_cast<unsigned>(vertexRefCounts.size()));
 			vertexRefCounts[index] += count;
 			vertexRefCount += count;
 			return index;
@@ -89,7 +89,7 @@ namespace RBX
 			if (!vertexRefCounts.size())
 				return;
 			// INFERRED disabled debug checks; original release code retains both no-op loops.
-			debugAssert(index < (unsigned)vertexRefCounts.size());
+			debugAssert(index < static_cast<unsigned>(vertexRefCounts.size()));
 			vertexRefCount--;
 			int refCount = vertexRefCounts[index];
 			debugAssert(refCount > 0);
@@ -158,7 +158,7 @@ namespace RBX
 			{
 				debugAssert(!sharedMesh.isNull());
 				unsigned int count = sharedMesh->getNumSubMeshes();
-				debugAssert(vertexStart < (int)count);
+				debugAssert(vertexStart < static_cast<int>(count));
 				Ogre::IndexData*& data = sharedMesh->getSubMesh(vertexStart)->indexData;
 				delete data;
 				data = NULL;
@@ -660,7 +660,7 @@ namespace RBX
 					verts.resize(unique.size() * 3);
 					normals.resize(unique.size() * 3);
 					texCoords.resize(unique.size() * 2);
-					for (k = 0; k < (int)unique.size(); ++k)
+					for (k = 0; k < static_cast<int>(unique.size()); ++k)
 					{
 						int j;
 						for (j = 0; j < 3; ++j)
@@ -680,7 +680,7 @@ namespace RBX
 					verts.resize(unique.size() * 3);
 					normals.resize(unique.size() * 3);
 					texCoords.resize(unique.size() * 2);
-					for (k = 0; k < (int)unique.size(); ++k)
+					for (k = 0; k < static_cast<int>(unique.size()); ++k)
 					{
 						int j;
 						for (j = 0; j < 3; ++j)
@@ -711,7 +711,7 @@ namespace RBX
 					verts.resize(unique.size() * 3);
 					normals.resize(unique.size() * 3);
 					texCoords.resize(unique.size() * 2);
-					for (k = 0; k < (int)unique.size(); ++k)
+					for (k = 0; k < static_cast<int>(unique.size()); ++k)
 					{
 						int j;
 						for (j = 0; j < 3; ++j)
@@ -731,7 +731,7 @@ namespace RBX
 					verts.resize(unique.size() * 3);
 					normals.resize(unique.size() * 3);
 					texCoords.resize(unique.size() * 2);
-					for (k = 0; k < (int)unique.size(); ++k)
+					for (k = 0; k < static_cast<int>(unique.size()); ++k)
 					{
 						int j;
 						for (j = 0; j < 3; ++j)

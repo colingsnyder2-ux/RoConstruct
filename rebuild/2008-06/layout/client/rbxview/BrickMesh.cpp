@@ -31,16 +31,16 @@ static int orderedCompare(const G3D::Vector3& a, const G3D::Vector3& b)
 // Orders cache keys by size, surface types and colour.
 inline bool Lookup::operator<(const Lookup& other) const
 {
-	int c = orderedCompare(size, other.size);
-	if (c < 0)
+	int bySize = orderedCompare(size, other.size);
+	if (bySize < 0)
 		return true;
-	if (c > 0)
+	if (bySize > 0)
 		return false;
 	if (surfaceTypes.data < other.surfaceTypes.data)
 		return true;
 	if (surfaceTypes.data > other.surfaceTypes.data)
 		return false;
-	if (color < other.color) // an if statement: `return color < other.color` materializes the bool (setl)
+	if (color < other.color) // kept as an if: returning the comparison changes the generated code
 		return true;
 	return false;
 }
@@ -177,8 +177,8 @@ namespace RBX
 				corners[3] = d;
 				return;
 			}
-			Vector2 p;
-			p.x = -half.x;
+			Vector2 cell;
+			cell.x = -half.x;
 			Vector2 delta = (faceLast - faceFirst) * 0.5f / half.xy();
 			unsigned rows = 0;
 			Vector2 normal;
@@ -186,45 +186,45 @@ namespace RBX
 			static std::vector<int> indices;
 			indices.erase(indices.begin(), indices.end());
 			unsigned columns;
-			for (; p.x < half.x; ++rows)
+			for (; cell.x < half.x; ++rows)
 			{
-				Vector2 q;
-				q.x = std::min(p.x + step.x, half.x);
+				Vector2 next;
+				next.x = std::min(cell.x + step.x, half.x);
 				columns = 0;
 				Vector2 nextNormal;
 				nextNormal.x = normal.x + delta.x;
-				p.y = -half.y;
+				cell.y = -half.y;
 				normal.y = faceFirst.y;
-				for (; p.y < half.y; ++columns)
+				for (; cell.y < half.y; ++columns)
 				{
-					q.y = std::min(p.y + step.y, half.y);
+					next.y = std::min(cell.y + step.y, half.y);
 					nextNormal.y = normal.y + delta.y;
-					Vector2 t0(origin.x + 1.0f / 1024.0f, origin.y + (q.y - p.y) * (1.0f / 12.0f));
-					Vector2 t1(origin.x - 1.0f / 1024.0f + (q.x - p.x) * (1.0f / 64.0f),
-					    origin.y + (q.y - p.y) * (1.0f / 12.0f));
-					Vector2 t2(origin.x - 1.0f / 1024.0f + (q.x - p.x) * (1.0f / 64.0f), origin.y);
+					Vector2 t0(origin.x + 1.0f / 1024.0f, origin.y + (next.y - cell.y) * (1.0f / 12.0f));
+					Vector2 t1(origin.x - 1.0f / 1024.0f + (next.x - cell.x) * (1.0f / 64.0f),
+					    origin.y + (next.y - cell.y) * (1.0f / 12.0f));
+					Vector2 t2(origin.x - 1.0f / 1024.0f + (next.x - cell.x) * (1.0f / 64.0f), origin.y);
 					Vector2 t3(origin.x + 1.0f / 1024.0f, origin.y);
 					Vector3 tn0 = uvwToObject<id>(Vector3(normal.x, normal.y, 1));
-					Vector3 tp0 = uvwToObject<id>(Vector3(p.x, p.y, half.z));
+					Vector3 tp0 = uvwToObject<id>(Vector3(cell.x, cell.y, half.z));
 					unsigned a = RenderBase::Mesh::allocVertex(tp0, tn0, t0, true);
 					Vector3 tn1 = uvwToObject<id>(Vector3(nextNormal.x, normal.y, 1));
-					Vector3 tp1 = uvwToObject<id>(Vector3(q.x, p.y, half.z));
+					Vector3 tp1 = uvwToObject<id>(Vector3(next.x, cell.y, half.z));
 					unsigned b = RenderBase::Mesh::allocVertex(tp1, tn1, t1, true);
 					Vector3 tn2 = uvwToObject<id>(Vector3(nextNormal.x, nextNormal.y, 1));
-					Vector3 tp2 = uvwToObject<id>(Vector3(q.x, q.y, half.z));
+					Vector3 tp2 = uvwToObject<id>(Vector3(next.x, next.y, half.z));
 					unsigned c = RenderBase::Mesh::allocVertex(tp2, tn2, t2, true);
 					Vector3 tn3 = uvwToObject<id>(Vector3(normal.x, nextNormal.y, 1));
-					Vector3 tp3 = uvwToObject<id>(Vector3(p.x, q.y, half.z));
+					Vector3 tp3 = uvwToObject<id>(Vector3(cell.x, next.y, half.z));
 					unsigned d = RenderBase::Mesh::allocVertex(tp3, tn3, t3, true);
 					indices.push_back(a);
 					indices.push_back(b);
 					indices.push_back(c);
 					indices.push_back(d);
 					level->indexArray.append(a, b, c, d);
-					p.y = q.y;
+					cell.y = next.y;
 					normal.y = nextNormal.y;
 				}
-				p.x = q.x;
+				cell.x = next.x;
 				normal.x = nextNormal.x;
 			}
 			corners[0] = indices[0];

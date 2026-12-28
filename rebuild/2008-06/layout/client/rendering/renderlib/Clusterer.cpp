@@ -44,7 +44,7 @@ namespace RBX
 				c += (*it)->cframe().translation;
 			}
 
-			centroid = c / (float)samples.size();
+			centroid = c / static_cast<float>(samples.size());
 		}
 
 		// Moves a sample into a cluster and reports whether it counted as a move.

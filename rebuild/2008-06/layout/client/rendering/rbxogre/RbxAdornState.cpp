@@ -187,8 +187,8 @@ namespace Ogre
 				{
 					zLow = j * height / stacks;
 					zHigh = (j + 1) * height / stacks;
-					radiusLow = baseRadius - deltaRadius * ((float)j / stacks);
-					radiusHigh = baseRadius - deltaRadius * ((float)(j + 1) / stacks);
+					radiusLow = baseRadius - deltaRadius * (static_cast<float>(j) / stacks);
+					radiusHigh = baseRadius - deltaRadius * (static_cast<float>(j + 1) / stacks);
 
 					std::vector<Ogre::Vector3> positions;
 					int index = 0;
@@ -215,12 +215,12 @@ namespace Ogre
 						{
 							if (textureCoords)
 							{
-								object->textureCoord(1 - (float)i / slices, (float)j / stacks);
+								object->textureCoord(1 - static_cast<float>(i) / slices, static_cast<float>(j) / stacks);
 							}
 							VTX(radiusLow, zLow);
 							if (textureCoords)
 							{
-								object->textureCoord(1 - (float)i / slices, (float)(j + 1) / stacks);
+								object->textureCoord(1 - static_cast<float>(i) / slices, static_cast<float>(j + 1) / stacks);
 							}
 							VTX(radiusHigh, zHigh);
 						}
@@ -228,12 +228,12 @@ namespace Ogre
 						{
 							if (textureCoords)
 							{
-								object->textureCoord(1 - (float)i / slices, (float)(j + 1) / stacks);
+								object->textureCoord(1 - static_cast<float>(i) / slices, static_cast<float>(j + 1) / stacks);
 							}
 							VTX(radiusHigh, zHigh);
 							if (textureCoords)
 							{
-								object->textureCoord(1 - (float)i / slices, (float)j / stacks);
+								object->textureCoord(1 - static_cast<float>(i) / slices, static_cast<float>(j) / stacks);
 							}
 							VTX(radiusLow, zLow);
 						}
@@ -252,7 +252,7 @@ namespace Ogre
 					for (j = 0; j <= stacks; j++)
 					{
 						zLow = j * height / stacks;
-						radiusLow = baseRadius - deltaRadius * ((float)j / stacks);
+						radiusLow = baseRadius - deltaRadius * (static_cast<float>(j) / stacks);
 
 						object->position(
 						    radiusLow * sintemp + offset.x, radiusLow * costemp + offset.y, zLow + offset.z);
@@ -268,7 +268,7 @@ namespace Ogre
 						}
 						if (textureCoords)
 						{
-							object->textureCoord(1 - (float)i / slices, (float)j / stacks);
+							object->textureCoord(1 - static_cast<float>(i) / slices, static_cast<float>(j) / stacks);
 						};
 					}
 				}
@@ -278,7 +278,7 @@ namespace Ogre
 				for (j = 1; j < stacks; j++)
 				{
 					zLow = j * height / stacks;
-					radiusLow = baseRadius - deltaRadius * ((float)j / stacks);
+					radiusLow = baseRadius - deltaRadius * (static_cast<float>(j) / stacks);
 
 					object->begin("", Ogre::RenderOperation::OT_LINE_STRIP);
 					if (colour.r >= 0.0f)
@@ -301,7 +301,7 @@ namespace Ogre
 						}
 						if (textureCoords)
 						{
-							object->textureCoord(1 - (float)i / slices, (float)j / stacks);
+							object->textureCoord(1 - static_cast<float>(i) / slices, static_cast<float>(j) / stacks);
 						}
 					}
 					object->end();
@@ -311,7 +311,7 @@ namespace Ogre
 				for (j = 0; j <= stacks; j += stacks)
 				{
 					zLow = j * height / stacks;
-					radiusLow = baseRadius - deltaRadius * ((float)j / stacks);
+					radiusLow = baseRadius - deltaRadius * (static_cast<float>(j) / stacks);
 
 					object->begin("", Ogre::RenderOperation::OT_LINE_STRIP);
 					if (colour.r >= 0.0f)
@@ -334,7 +334,7 @@ namespace Ogre
 						}
 						if (textureCoords)
 						{
-							object->textureCoord(1 - (float)i / slices, (float)j / stacks);
+							object->textureCoord(1 - static_cast<float>(i) / slices, static_cast<float>(j) / stacks);
 						}
 					}
 					object->end();
@@ -361,11 +361,11 @@ namespace Ogre
 						object->position(
 						    radiusLow * sintemp + offset.x, radiusLow * costemp + offset.y, zLow + offset.z);
 						zLow = j * height / stacks;
-						radiusLow = baseRadius - deltaRadius * ((float)j / stacks);
+						radiusLow = baseRadius - deltaRadius * (static_cast<float>(j) / stacks);
 
 						if (textureCoords)
 						{
-							object->textureCoord(1 - (float)i / slices, (float)j / stacks);
+							object->textureCoord(1 - static_cast<float>(i) / slices, static_cast<float>(j) / stacks);
 						}
 					}
 					object->end();
@@ -474,7 +474,7 @@ namespace Ogre
 					{
 						object->textureCoord(0.5f, 0.5f);
 					}
-					radiusLow = outerRadius - deltaRadius * ((float)(loops - 1) / loops);
+					radiusLow = outerRadius - deltaRadius * (static_cast<float>(loops - 1) / loops);
 					if (textureCoords)
 					{
 						texLow = radiusLow / outerRadius / 2;
@@ -514,8 +514,8 @@ namespace Ogre
 				}
 				for (j = 0; j < finish; j++)
 				{
-					radiusLow = outerRadius - deltaRadius * ((float)j / loops);
-					radiusHigh = outerRadius - deltaRadius * ((float)(j + 1) / loops);
+					radiusLow = outerRadius - deltaRadius * (static_cast<float>(j) / loops);
+					radiusHigh = outerRadius - deltaRadius * (static_cast<float>(j + 1) / loops);
 					if (textureCoords)
 					{
 						texLow = radiusLow / outerRadius / 2;
@@ -744,7 +744,7 @@ namespace Ogre
 					costemp = cosCache[i];
 					for (j = 0; j <= loops; j++)
 					{
-						radiusLow = outerRadius - deltaRadius * ((float)j / loops);
+						radiusLow = outerRadius - deltaRadius * (static_cast<float>(j) / loops);
 
 						object->position(
 						    radiusLow * sintemp + offset.x, radiusLow * costemp + offset.y, 0.0f + offset.z);
@@ -799,7 +799,7 @@ namespace Ogre
 				}
 				for (j = 0; j <= loops; j++)
 				{
-					radiusLow = outerRadius - deltaRadius * ((float)j / loops);
+					radiusLow = outerRadius - deltaRadius * (static_cast<float>(j) / loops);
 					if (textureCoords)
 					{
 						texLow = radiusLow / outerRadius / 2;
@@ -833,7 +833,7 @@ namespace Ogre
 
 					for (j = 0; j <= loops; j++)
 					{
-						radiusLow = outerRadius - deltaRadius * ((float)j / loops);
+						radiusLow = outerRadius - deltaRadius * (static_cast<float>(j) / loops);
 
 						object->position(
 						    radiusLow * sintemp + offset.x, radiusLow * costemp + offset.y, 0.0f + offset.z);
@@ -878,7 +878,7 @@ namespace Ogre
 
 						for (j = 0; j <= loops; j++)
 						{
-							radiusLow = outerRadius - deltaRadius * ((float)j / loops);
+							radiusLow = outerRadius - deltaRadius * (static_cast<float>(j) / loops);
 
 							object->position(
 							    radiusLow * sintemp + offset.x, radiusLow * costemp + offset.y, 0.0f + offset.z);
@@ -894,7 +894,7 @@ namespace Ogre
 				}
 				for (j = 0; j <= loops; j += loops)
 				{
-					radiusLow = outerRadius - deltaRadius * ((float)j / loops);
+					radiusLow = outerRadius - deltaRadius * (static_cast<float>(j) / loops);
 					if (textureCoords)
 					{
 						texLow = radiusLow / outerRadius / 2;
@@ -1275,7 +1275,7 @@ namespace Ogre
 						{
 							if (textureCoords)
 							{
-								object->textureCoord(1 - (float)i / slices, 1 - (float)(j + 1) / stacks);
+								object->textureCoord(1 - static_cast<float>(i) / slices, 1 - static_cast<float>(j + 1) / stacks);
 							}
 							{
 								int count = positions.size();
@@ -1326,7 +1326,7 @@ namespace Ogre
 						{
 							if (textureCoords)
 							{
-								object->textureCoord(1 - (float)i / slices, 1 - (float)j / stacks);
+								object->textureCoord(1 - static_cast<float>(i) / slices, 1 - static_cast<float>(j) / stacks);
 							}
 							{
 								int count = positions.size();
@@ -1391,7 +1391,7 @@ namespace Ogre
 						{
 							if (textureCoords)
 							{
-								object->textureCoord(1 - (float)i / slices, 1 - (float)j / stacks);
+								object->textureCoord(1 - static_cast<float>(i) / slices, 1 - static_cast<float>(j) / stacks);
 							}
 							{
 								int count = positions.size();
@@ -1442,7 +1442,7 @@ namespace Ogre
 						{
 							if (textureCoords)
 							{
-								object->textureCoord(1 - (float)i / slices, 1 - (float)(j + 1) / stacks);
+								object->textureCoord(1 - static_cast<float>(i) / slices, 1 - static_cast<float>(j + 1) / stacks);
 							}
 							{
 								int count = positions.size();
@@ -1533,7 +1533,7 @@ namespace Ogre
 
 						if (textureCoords)
 						{
-							object->textureCoord(1 - (float)i / slices, 1 - (float)j / stacks);
+							object->textureCoord(1 - static_cast<float>(i) / slices, 1 - static_cast<float>(j) / stacks);
 						}
 					}
 				}
@@ -1579,7 +1579,7 @@ namespace Ogre
 						}
 						if (textureCoords)
 						{
-							object->textureCoord(1 - (float)i / slices, 1 - (float)j / stacks);
+							object->textureCoord(1 - static_cast<float>(i) / slices, 1 - static_cast<float>(j) / stacks);
 						}
 					}
 					object->end();
@@ -1623,7 +1623,7 @@ namespace Ogre
 
 						if (textureCoords)
 						{
-							object->textureCoord(1 - (float)i / slices, 1 - (float)j / stacks);
+							object->textureCoord(1 - static_cast<float>(i) / slices, 1 - static_cast<float>(j) / stacks);
 						}
 					}
 					object->end();

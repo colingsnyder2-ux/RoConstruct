@@ -103,7 +103,7 @@ namespace Ogre
 				{
 					G3D::Vector3 point = G3D::Vector3::random();
 					mStarPositions[i] = Vector3(point.x * 1000.0f, point.y * 1000.0f, point.z * 1000.0f);
-					double intensity = std::rand() / (float)RAND_MAX;
+					double intensity = std::rand() / static_cast<float>(RAND_MAX);
 					mStarIntensities[i] = intensity * intensity + 0.3f;
 				}
 			}
@@ -118,7 +118,7 @@ namespace Ogre
 				String objectName = prefix + "st" + StringConverter::toString(size);
 				ManualObject* stars = new ManualObject(objectName);
 				stars->begin(mStarsMaterial->getName(), RenderOperation::OT_POINT_LIST);
-				for (int i = 0; i < (int)mStarPositions.size(); ++i)
+				for (int i = 0; i < static_cast<int>(mStarPositions.size()); ++i)
 				{
 					if (mStarIntensities[i] * 3.0f > size - 1 && mStarIntensities[i] * 3.0f <= size)
 						stars->position(mStarPositions[i][0], mStarPositions[i][1], mStarPositions[i][2]);
@@ -193,7 +193,7 @@ namespace Ogre
 					for (int i = 0; i < 3; ++i)
 					{
 						MaterialManager& manager = MaterialManager::getSingleton();
-						MaterialPtr material(manager.getByName(mesh->getSubMesh((unsigned short)i)->getMaterialName()));
+						MaterialPtr material(manager.getByName(mesh->getSubMesh(static_cast<unsigned short>(i))->getMaterialName()));
 						material->setSceneBlending(SBF_ONE_MINUS_DEST_COLOUR, SBF_ZERO);
 					}
 				}
@@ -202,7 +202,7 @@ namespace Ogre
 					for (int i = 0; i < 3; ++i)
 					{
 						MaterialManager& manager = MaterialManager::getSingleton();
-						MaterialPtr material(manager.getByName(mesh->getSubMesh((unsigned short)i)->getMaterialName()));
+						MaterialPtr material(manager.getByName(mesh->getSubMesh(static_cast<unsigned short>(i))->getMaterialName()));
 						material->setSceneBlending(SBT_REPLACE);
 					}
 				}

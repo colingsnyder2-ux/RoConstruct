@@ -629,16 +629,16 @@ DEVMODEA* findDisplayMode(DEVMODEA* volatile result, const char* deviceName, int
 	if (!EnumDisplaySettingsExA(deviceName, ((DWORD)-1), &mode, 0))
 		RBX::StandardOut::singleton()->print(
 		    RBX::MESSAGE_ERROR, "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
-	double aspect = (double)mode.dmPelsWidth / (double)mode.dmPelsHeight;
+	double aspect = static_cast<double>(mode.dmPelsWidth) / static_cast<double>(mode.dmPelsHeight);
 	*pbest = mode;
 	DWORD i = 0;
 	while (EnumDisplaySettingsExA(deviceName, i, &mode, 0))
 	{
 		++i;
-		if (fabs(aspect - (double)mode.dmPelsWidth / (double)mode.dmPelsHeight) * (1.0 / aspect) <= 0.1 &&
+		if (fabs(aspect - static_cast<double>(mode.dmPelsWidth) / static_cast<double>(mode.dmPelsHeight)) * (1.0 / aspect) <= 0.1 &&
 		    pbest->dmBitsPerPel == mode.dmBitsPerPel && pbest->dmDisplayFrequency == mode.dmDisplayFrequency &&
-		    abs(pixels - (int)(mode.dmPelsWidth * mode.dmPelsHeight)) <
-		        abs(pixels - (int)(pbest->dmPelsWidth * pbest->dmPelsHeight)))
+		    abs(pixels - static_cast<int>(mode.dmPelsWidth * mode.dmPelsHeight)) <
+		        abs(pixels - static_cast<int>(pbest->dmPelsWidth * pbest->dmPelsHeight)))
 			*pbest = mode;
 	}
 	pbest->dmFields = 0x00080000L | 0x00100000L;
@@ -717,7 +717,7 @@ void CMainFrame::OnUpdateColorSelector(CCmdUI* ui)
 	if (ui->m_pOther)
 	{
 		CXTPControls* controls = ((CXTPToolBar*)ui->m_pOther)->GetControls();
-		int index = (int)ui->m_nIndex;
+		int index = static_cast<int>(ui->m_nIndex);
 		CRobloxControlColorSelector* control =
 		    index >= 0 && index < controls->GetCount() ? (CRobloxControlColorSelector*)controls->GetAt(index) : NULL;
 		G3D::Color3uint8 color(RBX::FillTool::color.get().color3());

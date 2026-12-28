@@ -500,7 +500,7 @@ namespace RBX
 								if (image.width > 128 && image.height > 128)
 								{
 									size = std::min(
-									    (int)(image.width * floatProperty), (int)(image.height * floatProperty));
+									    static_cast<int>(image.width * floatProperty), static_cast<int>(image.height * floatProperty));
 									saveHalfSize(image, scaledName);
 								}
 								else

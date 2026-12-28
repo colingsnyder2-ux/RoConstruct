@@ -387,7 +387,7 @@ void CRobloxDoc::OnToolsTestPlaySolo()
 	}
 	catch (std::exception& e)
 	{
-		AfxMessageBox(e.what(), 0, 0);
+		AfxMessageBox(e.what(), MB_OK, 0);
 	}
 }
 
@@ -401,7 +401,7 @@ void CRobloxDoc::OnToolsTestStartServer()
 	}
 	catch (std::exception& e)
 	{
-		AfxMessageBox(e.what(), 0, 0);
+		AfxMessageBox(e.what(), MB_OK, 0);
 	}
 }
 
@@ -415,7 +415,7 @@ void CRobloxDoc::OnToolsTestStartPlayer()
 	}
 	catch (std::exception& e)
 	{
-		AfxMessageBox(e.what(), 0, 0);
+		AfxMessageBox(e.what(), MB_OK, 0);
 	}
 }
 
@@ -664,7 +664,7 @@ BOOL VerbBinder<CRobloxDoc, CDocument>::OnCmdMsg(UINT id, int code, void* extra,
 					}
 					catch (std::exception& error)
 					{
-						AfxMessageBox(error.what(), 0, 0);
+						AfxMessageBox(error.what(), MB_OK, 0);
 					}
 				}
 				else

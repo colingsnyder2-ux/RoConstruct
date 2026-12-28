@@ -278,7 +278,7 @@ namespace Ogre
 			if (vm != options.end())
 			{
 				ConfigOption& option = vm->second;
-				for (int i = 0; i < (int)option.possibleValues.size(); ++i)
+				for (int i = 0; i < static_cast<int>(option.possibleValues.size()); ++i)
 					if (StringUtil::match(option.possibleValues[i], "*32-bit*", false))
 					{
 						found = true;
@@ -298,7 +298,7 @@ namespace Ogre
 				if (aa != options.end())
 				{
 					StringVector& values = aa->second.possibleValues;
-					for (int i = 0; i < (int)values.size(); ++i)
+					for (int i = 0; i < static_cast<int>(values.size()); ++i)
 					{
 						if (values[i] == "NonMaskable 1")
 						{
@@ -419,7 +419,7 @@ namespace Ogre
 					LogManager::getSingleton().logMessage(
 					    "RBX softwareVertexProcessing=" + StringConverter::toString(softwareVertexProcessing));
 					bool& squareOnly = textureSquareOnly;
-					squareOnly = ((BYTE)caps.TextureCaps & D3DPTEXTURECAPS_SQUAREONLY) != 0;
+					squareOnly = (static_cast<BYTE>(caps.TextureCaps) & D3DPTEXTURECAPS_SQUAREONLY) != 0;
 					LogManager::getSingleton().logMessage(
 					    "RBX textureSquareOnly=" + StringConverter::toString(textureSquareOnly));
 					bool& depthBias = supportDepthBias;

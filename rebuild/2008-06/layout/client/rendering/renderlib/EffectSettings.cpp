@@ -30,7 +30,7 @@ namespace RBX
 			int lightCount = desiredLighting->lightArray.size();
 			int shadowLightCount = desiredLighting->shadowedLightArray.size();
 			int numShadowLights = shadowLightCount >= 8 ? 8 : shadowLightCount;
-			int maxLights = G3D::glGetInteger(0xd31) - 3;
+			int maxLights = G3D::glGetInteger(GL_MAX_LIGHTS) - 3;
 			int numNonShadowLights = lightCount >= maxLights ? maxLights : lightCount;
 			numNonShadowLights = numNonShadowLights > 0 ? numNonShadowLights : 0;
 
@@ -48,7 +48,7 @@ namespace RBX
 			G3D::ReferenceCountedPointer<G3D::Lighting> lighting = G3D::Lighting::create();
 			*lighting = *desiredLighting;
 
-			G3D::glGetInteger(0xd57);
+			G3D::glGetInteger(GL_STENCIL_BITS);
 
 			if (shadingDetail >= 10)
 			{

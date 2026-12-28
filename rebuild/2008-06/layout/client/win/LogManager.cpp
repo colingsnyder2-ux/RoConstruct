@@ -301,7 +301,7 @@ void __cdecl reportWorkspaceHResult(int severity, HRESULT code, const char* file
 	error.COleException::GetErrorMessage(buffer, 1024, 0);
 	CStringA message;
 	message.Format("HRESULT = %d: %s\n%s(%d)", code, buffer, file, line);
-	LogManager::ReportEvent((WORD)severity, message);
+	LogManager::ReportEvent(static_cast<WORD>(severity), message);
 }
 
 // Returns this session's main log file path.

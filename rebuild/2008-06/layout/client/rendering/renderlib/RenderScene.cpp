@@ -9,6 +9,17 @@
 #include <GLG3D/DXCaps.h>
 #include "RenderLib/TextureProxy2008.h"
 #include "ContentPaths.h"
+#include "RenderLib/RenderSceneNew2008.h"
+#include "OgreRbxNode/RbxSceneNode2008.h"
+#include "OgreRbx/RbxEntity2008.h"
+#include "OgreRbx/VisualEngine2008.h"
+#include <OgreLogManager.h>
+#include <OgreMaterialManager.h>
+#include <OgreMeshManager.h>
+#include <OgreRoot.h>
+#include <OgreRenderTarget.h>
+#include "AppUnit67C_2008/RbxSubEntity2008.h"
+#include "OgreRbx/RbxSubMesh2008.h"
 
 void countSounds(const std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >& sounds,
     size_t& numSounds, size_t& numUnusedSounds);
@@ -461,7 +472,7 @@ namespace RBX
 			if (total < 100 || total > 50000)
 				total = 1400;
 
-			return (int)total;
+			return static_cast<int>(total);
 		}
 
 		// Returns the screen resolution as "WIDTHxHEIGHT".
@@ -545,17 +556,6 @@ int RenderStats::aggregateChunkCount = 0;
 #pragma float_control(pop)
 
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
-#include "RenderLib/RenderSceneNew2008.h"
-#include "OgreRbxNode/RbxSceneNode2008.h"
-#include "OgreRbx/RbxEntity2008.h"
-#include "OgreRbx/VisualEngine2008.h"
-#include <OgreLogManager.h>
-#include <OgreMaterialManager.h>
-#include <OgreMeshManager.h>
-#include <OgreRoot.h>
-#include <OgreRenderTarget.h>
-#include "AppUnit67C_2008/RbxSubEntity2008.h"
-#include "OgreRbx/RbxSubMesh2008.h"
 
 namespace Ogre
 {
@@ -632,7 +632,7 @@ namespace RBX
 			int lightCount = desiredLighting->lightArray.size();
 			int shadowLightCount = desiredLighting->shadowedLightArray.size();
 			int numShadowLights = shadowLightCount >= 8 ? 8 : shadowLightCount;
-			int maxLights = G3D::glGetInteger(0xd31) - 3;
+			int maxLights = G3D::glGetInteger(GL_MAX_LIGHTS) - 3;
 			int numNonShadowLights = lightCount >= maxLights ? maxLights : lightCount;
 			numNonShadowLights = numNonShadowLights > 0 ? numNonShadowLights : 0;
 
@@ -649,7 +649,7 @@ namespace RBX
 
 			G3D::ReferenceCountedPointer<G3D::Lighting> lighting = G3D::Lighting::create();
 			*lighting = *desiredLighting;
-			G3D::glGetInteger(0xd57);
+			G3D::glGetInteger(GL_STENCIL_BITS);
 			if (shadingDetail >= 10)
 				_skyBox = true;
 			_groundLOD = meshDetail * 0.01f;
@@ -911,7 +911,7 @@ namespace RBX
 		static __forceinline SubMesh* hardwareSubMesh(const MeshPtr& shared, RenderBase::Mesh::Level* level)
 		{
 			if (!level->dirty && level->vertexStart >= 0)
-				return shared->getSubMesh((unsigned short)level->vertexStart);
+				return shared->getSubMesh(static_cast<unsigned short>(level->vertexStart));
 			return 0;
 		}
 
@@ -975,7 +975,7 @@ namespace RBX
 			camera->setPosition(frame.translation.x, frame.translation.y, frame.translation.z);
 			engine->getCamera()->setNearClipDistance(-pose.getNearPlaneZ());
 			engine->getCamera()->setFarClipDistance(-pose.getFarPlaneZ());
-			engine->getCamera()->setFOVy(Radian((float)pose.getFieldOfView()));
+			engine->getCamera()->setFOVy(Radian(static_cast<float>(pose.getFieldOfView())));
 			Timer timer;
 			timer.reset();
 			if (!rootNode)
@@ -1031,7 +1031,7 @@ namespace RBX
 					float depth = -objectSpacePoint(cameraFrame, chunk->cframe()).z;
 					lod = depth < 80.0f ? 0 : 1;
 				}
-				RenderBase::Mesh::LevelRef geometry = chunkMesh->detailLevel((float)lod);
+				RenderBase::Mesh::LevelRef geometry = chunkMesh->detailLevel(static_cast<float>(lod));
 				bool boundsChanged = false;
 				if (chunkMesh->getMeshKind() == 4 && !engine->getSupportDepthBias() && geometry->dirty)
 				{
@@ -1075,7 +1075,7 @@ namespace RBX
 					char name[8];
 					_snprintf(name, 8, "m%d", materialCounter++);
 					level0->getOgreMaterial() = MaterialManager::getSingleton().create(name, "General");
-					for (int i = 0; i < (int)chunk->getMaterial()->levelCount(); ++i)
+					for (int i = 0; i < static_cast<int>(chunk->getMaterial()->levelCount()); ++i)
 					{
 						Material::Level* level = dynamic_cast<Material::Level*>(&chunk->getMaterial()->getLevel(i));
 						if (level)
@@ -1331,7 +1331,7 @@ namespace RBX
 
 				if (!farCulled && !nearCulled)
 				{
-					for (int level = 0; level < (int)chunk->getMaterial()->levelCount(); ++level)
+					for (int level = 0; level < static_cast<int>(chunk->getMaterial()->levelCount()); ++level)
 					{
 						if (chunk->getMaterial()->getLevel(level).isEmptyLevel())
 						{

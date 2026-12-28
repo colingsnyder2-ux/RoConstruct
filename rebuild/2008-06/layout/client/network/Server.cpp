@@ -23,7 +23,7 @@ namespace RBX
 		{
 			setName(sServer);
 			rakPeer->SetMaximumIncomingConnections(64);
-			rakPeer->SetIncomingPassword(API::version.c_str(), (int)API::version.size());
+			rakPeer->SetIncomingPassword(API::version.c_str(), static_cast<int>(API::version.size()));
 		}
 
 		// Starts listening for clients on the given port.
@@ -128,7 +128,7 @@ namespace RBX
 		{
 			RakNet::BitStream bitStream;
 
-			bitStream << (unsigned char)ID_SET_GLOBALS;
+			bitStream << static_cast<unsigned char>(ID_SET_GLOBALS);
 			bitStream << Guid::getLocalScope().toString();
 
 			std::vector<Instance*>::iterator end = replicationContainers.end();

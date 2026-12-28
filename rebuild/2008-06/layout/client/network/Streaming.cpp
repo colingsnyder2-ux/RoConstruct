@@ -21,7 +21,7 @@ namespace RBX
 			const Reflection::EnumPropertyDescriptor& prop =
 			    static_cast<const Reflection::EnumPropertyDescriptor&>(property.getDescriptor());
 			int value = prop.getIndexValue(property.getInstance());
-			bitStream.WriteBits((unsigned char*)&value, (int)prop.enumDescriptor.getEnumCountMSB() + 1);
+			bitStream.WriteBits((unsigned char*)&value, static_cast<int>(prop.enumDescriptor.getEnumCountMSB()) + 1);
 		}
 
 		// Reads an enum property written that way.
@@ -30,7 +30,7 @@ namespace RBX
 			const Reflection::EnumPropertyDescriptor& prop =
 			    static_cast<const Reflection::EnumPropertyDescriptor&>(property.getDescriptor());
 			int value = 0;
-			if (!bitStream.ReadBits((unsigned char*)&value, (int)prop.enumDescriptor.getEnumCountMSB() + 1))
+			if (!bitStream.ReadBits((unsigned char*)&value, static_cast<int>(prop.enumDescriptor.getEnumCountMSB()) + 1))
 				throw std::runtime_error("deserializeEnum failed");
 			if (property.getInstance())
 				prop.setIndexValue(property.getInstance(), value);
@@ -77,21 +77,21 @@ namespace RBX
 				return false;
 
 			float dx = v.x * 2.0f;
-			x = (short)dx;
+			x = static_cast<short>(dx);
 
-			if ((float)x != dx)
+			if (static_cast<float>(x) != dx)
 				return false;
 
 			float dz = v.z * 2.0f;
-			z = (short)dz;
+			z = static_cast<short>(dz);
 
-			if ((float)z != dz)
+			if (static_cast<float>(z) != dz)
 				return false;
 
 			float dy = v.y * 10.0f;
-			y = (unsigned short)dy;
+			y = static_cast<unsigned short>(dy);
 
-			if (!brickEq((float)y, dy))
+			if (!brickEq(static_cast<float>(y), dy))
 				return false;
 
 			return true;
@@ -180,8 +180,8 @@ namespace RBX
 		{
 			if (value.size() > 200000)
 				throw std::runtime_error("BitStream string write: String too long");
-			stream.Write((unsigned)value.size());
-			stringCompressor->EncodeString(value.c_str(), (int)value.size() + 1, &stream);
+			stream.Write(static_cast<unsigned>(value.size()));
+			stringCompressor->EncodeString(value.c_str(), static_cast<int>(value.size()) + 1, &stream);
 			return stream;
 		}
 
@@ -241,9 +241,9 @@ namespace RBX
 					x |= 0xfffffc00;
 				if (z & 0x400)
 					z |= 0xfffffc00;
-				value.x = (short)x * 0.5f;
-				value.y = (unsigned short)y * 0.1f;
-				value.z = (short)z * 0.5f;
+				value.x = static_cast<short>(x) * 0.5f;
+				value.y = static_cast<unsigned short>(y) * 0.1f;
+				value.z = static_cast<short>(z) * 0.5f;
 			}
 			else
 			{
@@ -572,7 +572,7 @@ namespace RBX
 			}
 
 			std::pair<std::map<std::string, unsigned char>::iterator, bool> pair = dictionary.insert(
-			    std::pair<const std::string, unsigned char>(value, (unsigned char)lastIndex));
+			    std::pair<const std::string, unsigned char>(value, static_cast<unsigned char>(lastIndex)));
 
 			if (!pair.second)
 			{
@@ -583,7 +583,7 @@ namespace RBX
 				dictionary.erase(strings[lastIndex]);
 				strings[lastIndex] = value;
 
-				stream.Write((unsigned char)(lastIndex | 0x80));
+				stream.Write(static_cast<unsigned char>(lastIndex | 0x80));
 				stream << value;
 				lastIndex = lastIndex % 127 + 1;
 			}

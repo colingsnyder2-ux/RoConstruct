@@ -59,9 +59,9 @@ namespace RBX
 					packet.Reset();
 					++packets;
 					open = true;
-					packet << (unsigned char)ID_TIMESTAMP;
-					packet << (int)RakNet::GetTime();
-					packet << (unsigned char)ID_PHYSICS;
+					packet << static_cast<unsigned char>(ID_TIMESTAMP);
+					packet << static_cast<int>(RakNet::GetTime());
+					packet << static_cast<unsigned char>(ID_PHYSICS);
 				}
 
 				PartItem snapshot(*cursor);
@@ -83,7 +83,7 @@ namespace RBX
 					cursor = index.erase(cursor);
 				}
 
-				if ((unsigned int)packet.GetNumberOfBytesUsed() > maxBytes)
+				if (static_cast<unsigned int>(packet.GetNumberOfBytesUsed()) > maxBytes)
 				{
 					replicator->serializeId(packet, 0);
 					replicator->peer->Send(
@@ -164,13 +164,13 @@ namespace RBX
 
 			// INFERRED: the normalization is written out inline (fsqrt, fld1/fdivrp, products stored back into q),
 			Quaternion q(cf.rotation);
-			q *= 1.0f / (float)sqrt(q.z * q.z + q.y * q.y + q.x * q.x + q.w * q.w);
+			q *= 1.0f / static_cast<float>(sqrt(q.z * q.z + q.y * q.y + q.x * q.x + q.w * q.w));
 
 			bitStream.WriteNormQuat(q.w, q.x, q.y, q.z);
 
 			Assembly* assembly = part->getPrimitive()->getAssembly();
 			int motors = assembly ? assembly->numMotors() : 0;
-			bitStream << (unsigned char)motors;
+			bitStream << static_cast<unsigned char>(motors);
 			for (int i = 0; i < motors; i++)
 			{
 				float angle = 0.0f;
@@ -220,7 +220,7 @@ namespace RBX
 					throw std::runtime_error("IPhysicsSender::readPosition failed reading z");
 				position.x = x * 0.0625f - positionBiasXZ;
 				position.y = y * 0.0625f - positionBiasY;
-				position.z = (unsigned short)z * 0.0625f - positionBiasXZ;
+				position.z = static_cast<unsigned short>(z) * 0.0625f - positionBiasXZ;
 			}
 			else
 			{
@@ -399,9 +399,9 @@ namespace RBX
 			    !(position.y < -512.0f) && !(position.z > 1024.0f) && !(position.z < -1024.0f))
 			{
 				bitStream << true;
-				unsigned short x = (unsigned short)((position.x - -1024.0f) * 16.0f);
-				unsigned short y = (unsigned short)((position.y - -512.0f) * 16.0f);
-				unsigned short z = (unsigned short)((position.z - -1024.0f) * 16.0f);
+				unsigned short x = static_cast<unsigned short>((position.x - -1024.0f) * 16.0f);
+				unsigned short y = static_cast<unsigned short>((position.y - -512.0f) * 16.0f);
+				unsigned short z = static_cast<unsigned short>((position.z - -1024.0f) * 16.0f);
 				if (x >= 0x8000)
 					x = 0xffff;
 				if (y >= 0x4000)
@@ -480,9 +480,9 @@ namespace RBX
 			if (!hasOpenPacket)
 			{
 				bitStream.Reset();
-				bitStream << (unsigned char)ID_TIMESTAMP;
-				bitStream << (int)RakNet::GetTime();
-				bitStream << (unsigned char)ID_PHYSICS;
+				bitStream << static_cast<unsigned char>(ID_TIMESTAMP);
+				bitStream << static_cast<int>(RakNet::GetTime());
+				bitStream << static_cast<unsigned char>(ID_PHYSICS);
 				++packetCount;
 				hasOpenPacket = true;
 			}
@@ -556,7 +556,7 @@ namespace RBX
 
 			Assembly* a = const_cast<Assembly*>(assembly);
 			int motors = a->numMotors();
-			bitStream << (unsigned char)motors;
+			bitStream << static_cast<unsigned char>(motors);
 			for (int i = 0; i < motors; i++)
 			{
 				float angle = 0.0f;

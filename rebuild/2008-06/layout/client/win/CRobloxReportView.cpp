@@ -202,10 +202,10 @@ CString f(bool includeDate)
 	CString result;
 	if (includeDate)
 	{
-		sprintf(buffer, "%02u.%02u.%u", (unsigned)time.wDay, (unsigned)time.wMonth, (unsigned)time.wYear);
+		sprintf(buffer, "%02u.%02u.%u", static_cast<unsigned>(time.wDay), static_cast<unsigned>(time.wMonth), static_cast<unsigned>(time.wYear));
 		result = result + buffer;
 	}
-	sprintf(buffer, "%02u_%02u_%03u", (unsigned)time.wHour, (unsigned)time.wMinute, (unsigned)time.wMilliseconds);
+	sprintf(buffer, "%02u_%02u_%03u", static_cast<unsigned>(time.wHour), static_cast<unsigned>(time.wMinute), static_cast<unsigned>(time.wMilliseconds));
 	result = result + buffer;
 	return result;
 }

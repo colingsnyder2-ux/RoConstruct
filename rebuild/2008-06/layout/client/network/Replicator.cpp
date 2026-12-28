@@ -45,7 +45,7 @@ namespace RBX
 			if (NetworkSettings::singleton().printInstances)
 			{
 				StandardOut::singleton()->print(
-				    MESSAGE_INFO, "Received marker %d from %s", (int)markerId, remotePlayerId.ToString());
+				    MESSAGE_INFO, "Received marker %d from %s", static_cast<int>(markerId), remotePlayerId.ToString());
 			}
 
 			event_Returned.fire(incomingMarkers.front().get());
@@ -307,13 +307,13 @@ namespace RBX
 			long id = reinterpret_cast<long>(marker.get());
 
 			RakNet::BitStream bitStream;
-			bitStream << (unsigned char)ID_REQUEST_MARKER;
-			bitStream << (int)id;
+			bitStream << static_cast<unsigned char>(ID_REQUEST_MARKER);
+			bitStream << static_cast<int>(id);
 
 			if (NetworkSettings::singleton().printInstances)
 			{
 				StandardOut::singleton()->print(
-				    MESSAGE_INFO, "Replicator: Requesting Marker %d of %s", (int)id, remotePlayerId.ToString());
+				    MESSAGE_INFO, "Replicator: Requesting Marker %d of %s", static_cast<int>(id), remotePlayerId.ToString());
 			}
 
 			incomingMarkers.push(marker);
@@ -581,7 +581,7 @@ namespace RBX
 				waitingRefs->formatValue(replicator->waitItems.size());
 
 				// 2^32) but never rounds the quotient to a float before both uses.
-				double ratio = (float)statistics->messagesTotalBitsResent / statistics->totalBitsSent;
+				double ratio = static_cast<float>(statistics->messagesTotalBitsResent) / statistics->totalBitsSent;
 				packetLoss->formatValue(ratio, "%.1g%%", ratio * 100.0);
 
 				instanceSize->formatMem(instanceCount != 0 ? instanceBits / (instanceCount * 8) : 0);
@@ -688,7 +688,7 @@ namespace RBX
 		void Replicator::MarkerItem::write(RakNet::BitStream& bitStream)
 		{
 			writeItemType(bitStream, ItemTypeMarker);
-			bitStream << (int)id;
+			bitStream << static_cast<int>(id);
 
 			if (NetworkSettings::singleton().printInstances)
 			{
@@ -994,7 +994,7 @@ namespace RBX
 				throw std::runtime_error("Attempting to send a Character request without a local Player");
 
 			RakNet::BitStream bitStream;
-			bitStream << (unsigned char)ID_REQUEST_CHARACTER;
+			bitStream << static_cast<unsigned char>(ID_REQUEST_CHARACTER);
 
 			serializeId(bitStream, player);
 
@@ -1193,7 +1193,7 @@ namespace RBX
 						case ID_NEW_INCOMING_CONNECTION:
 						{
 							RakNet::BitStream bitStream;
-							bitStream << (unsigned char)ID_DICTIONARIES;
+							bitStream << static_cast<unsigned char>(ID_DICTIONARIES);
 							classNames.send(bitStream);
 							propNames.send(bitStream);
 							peer->Send(&bitStream, MEDIUM_PRIORITY, RELIABLE_ORDERED, 0, remotePlayerId, false);
@@ -1412,7 +1412,7 @@ namespace RBX
 					if (sender.bitStream.GetNumberOfBytesUsed() >= sender.maxBytes)
 						break;
 					if (sender.bitStream.GetNumberOfBitsUsed() == 0)
-						sender.bitStream << (unsigned char)ID_DATA;
+						sender.bitStream << static_cast<unsigned char>(ID_DATA);
 					item->write(sender.bitStream);
 					sender.sent = true;
 				}
@@ -1540,7 +1540,7 @@ namespace RBX
 		template <>
 		void DescriptorDictionary<Reflection::ClassDescriptor>::send(RakNet::BitStream& out)
 		{
-			out << (unsigned int)dictionary.size();
+			out << static_cast<unsigned int>(dictionary.size());
 			for (std::map<const Reflection::ClassDescriptor*, int>::iterator it = dictionary.begin();
 			    it != dictionary.end(); ++it)
 			{
@@ -1554,7 +1554,7 @@ namespace RBX
 		template <>
 		void DescriptorDictionary<Reflection::PropertyDescriptor>::send(RakNet::BitStream& out)
 		{
-			out << (unsigned int)dictionary.size();
+			out << static_cast<unsigned int>(dictionary.size());
 			for (std::map<const Reflection::PropertyDescriptor*, int>::iterator it = dictionary.begin();
 			    it != dictionary.end(); ++it)
 			{
@@ -1630,7 +1630,7 @@ namespace RBX
 				in >> text;
 				static_cast<ClassReceiver*>(this)->learn(text, key);
 			}
-			receiveBits = calcBits((unsigned int)descriptors.size());
+			receiveBits = calcBits(static_cast<unsigned int>(descriptors.size()));
 		}
 
 		// Reads the property name dictionary and resolves each entry.
@@ -1648,7 +1648,7 @@ namespace RBX
 				in >> text;
 				static_cast<PropertyReceiver*>(this)->learn(text, key);
 			}
-			receiveBits = calcBits((unsigned int)descriptors.size());
+			receiveBits = calcBits(static_cast<unsigned int>(descriptors.size()));
 		}
 
 		class Item

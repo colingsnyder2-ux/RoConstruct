@@ -57,7 +57,7 @@ static BoundProp<std::string, 1> prop_profileName(
 // Default full-screen size by video memory, constructed in place in the constructor below.
 static G3D::Vector2int16 defaultFullscreenSize()
 {
-	if ((unsigned int)G3D::DXCaps::videoMemorySize() >= 16000000)
+	if (static_cast<unsigned int>(G3D::DXCaps::videoMemorySize()) >= 16000000)
 		return G3D::Vector2int16(1024, 768);
 	else
 		return G3D::Vector2int16(800, 600);

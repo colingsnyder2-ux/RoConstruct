@@ -108,7 +108,7 @@ namespace Ogre
 	// Deletes the shadow renderables.
 	RbxSubEntity::~RbxSubEntity()
 	{
-		for (int i = 0; i < (int)mShadowRenderables.size(); ++i)
+		for (int i = 0; i < static_cast<int>(mShadowRenderables.size()); ++i)
 		{
 			delete mShadowRenderables[i];
 		}

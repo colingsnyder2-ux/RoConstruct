@@ -4,6 +4,14 @@
 // INFERRED: table names from the updateMesh call-site order (torso, left/right arm, left/right leg); data identical to
 // exe.
 #include "rbxview/ViewNewPartMeshTables.h"
+#include "ViewNew/SphereMesh.h"
+#include "ViewNew/CylinderMesh.h"
+#include "ViewNew/HeadMesh.h"
+#include "ViewNew/WedgeMesh.h"
+#include "ViewNew/TorsoMesh.h"
+#include "ViewNew/PBBMesh.h"
+#include "ViewNewPartMesh2008/MeshFactoryCache2008.h"
+#include "util/NativeContentProvider.h"
 
 namespace RBX
 {
@@ -29,22 +37,7 @@ namespace RBX
 		const int leftArmFlags[6] = {2, 2, 2, 2, 2, 1}; // 941610
 		const int rightLegFlags[6] = {2, 2, 2, 2, 2, 1}; // 941628
 		const int leftLegFlags[6] = {2, 2, 2, 2, 2, 1}; // 941640
-	}
-}
 
-#include "ViewNew/SphereMesh.h"
-#include "ViewNew/CylinderMesh.h"
-#include "ViewNew/HeadMesh.h"
-#include "ViewNew/WedgeMesh.h"
-#include "ViewNew/TorsoMesh.h"
-#include "ViewNew/PBBMesh.h"
-#include "ViewNewPartMesh2008/MeshFactoryCache2008.h"
-#include "util/NativeContentProvider.h"
-
-namespace RBX
-{
-	namespace ViewNew
-	{
 		template class MeshFactory<SphereMesh, 1>;
 		template class MeshFactory<CylinderAlongXMesh, 1>;
 		template class MeshFactory<HeadMesh, 1>;

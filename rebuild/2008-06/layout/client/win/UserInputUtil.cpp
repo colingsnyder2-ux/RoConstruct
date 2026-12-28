@@ -27,7 +27,7 @@ void wrapMouseCenter(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vecto
 G3D::Vector2 mouseDataToDelta(const DxDeviceObjectData& data)
 {
 	G3D::Vector2 result(0.0f, 0.0f);
-	float value = (float)(int)data.dwData;
+	float value = (float)static_cast<int>(data.dwData);
 	if (data.dwOfs == 0)
 		result.x = value;
 	else

@@ -289,7 +289,7 @@ void onAppearanceLoaded(boost::shared_ptr<RBX::Instance> character, boost::share
     RBX::ContentProvider::RequestResult result,
     boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance> > > instances)
 {
-	if ((int)result == 1) // INFERRED: ContentProvider::Succeeded == 1 (binary compares against 1)
+	if (static_cast<int>(result) == 1) // INFERRED: ContentProvider::Succeeded == 1 (binary compares against 1)
 		runService->enqueueTask(boost::bind(&setAppearanceParents, character, instances));
 }
 

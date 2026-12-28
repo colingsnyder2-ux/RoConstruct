@@ -164,7 +164,7 @@ void CRobloxWnd::resizeG3D(UINT, int width, int height)
 	{
 		renderDevice->notifyResize(width, height);
 		G3D::RenderDevice* dev = renderDevice.get();
-		G3D::Rect2D r = G3D::Rect2D::xywh(0.0f, 0.0f, (float)dev->width(), (float)dev->height());
+		G3D::Rect2D r = G3D::Rect2D::xywh(0.0f, 0.0f, static_cast<float>(dev->width()), static_cast<float>(dev->height()));
 		renderDevice->setViewport(r);
 	}
 	f8b = true;
@@ -212,7 +212,7 @@ std::string CRobloxWnd::getMetric(const std::string& name) const
 		}
 		else
 		{
-			ms = (float)viewBase->getRenderStats().cpuRenderTotal.elapsedTime() * 1000.0f;
+			ms = static_cast<float>(viewBase->getRenderStats().cpuRenderTotal.elapsedTime()) * 1000.0f;
 		}
 		float fps = 1000.0f;
 		if (ms >= 1.0f)
@@ -254,7 +254,7 @@ void CRobloxWnd::draw(bool arg)
 	if (!dataModelPtr.get())
 	{
 		glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
-		glClear(0x4100);
+		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 	}
 	else if (!viewBase.get())
 	{
@@ -340,8 +340,8 @@ bool CRobloxWnd::repaintIfResized()
 			RECT rc = dc.m_ps.rcPaint;
 			if (rc.right != 0 || rc.left != 0 || rc.top != 0 || rc.bottom != 0)
 			{
-				if ((rc.right - rc.left + 1) < (int)visualEngine->renderTarget->getWidth() ||
-				    (rc.bottom - rc.top + 1) < (int)visualEngine->renderTarget->getHeight())
+				if ((rc.right - rc.left + 1) < static_cast<int>(visualEngine->renderTarget->getWidth()) ||
+				    (rc.bottom - rc.top + 1) < static_cast<int>(visualEngine->renderTarget->getHeight()))
 				{
 					visualEngine->renderTarget->getWidth();
 					visualEngine->renderTarget->getHeight();
@@ -410,7 +410,7 @@ void CRobloxWnd::OnSize(UINT, int, int)
 		// INFERRED: slot 0xc4 of the target's vtable is a RenderWindow virtual (not RenderTarget::update at 0x18).
 		static_cast<Ogre::RenderWindow*>(target)->windowMovedOrResized();
 		if (rect.bottom - rect.top && camera)
-			camera->setAspectRatio((float)target->getWidth() / (float)target->getHeight());
+			camera->setAspectRatio(static_cast<float>(target->getWidth()) / static_cast<float>(target->getHeight()));
 		camera->yaw(Ogre::Radian(0.0f));
 	}
 }
@@ -598,7 +598,7 @@ void CRobloxWnd::createRenderer(int width, int height)
 	else
 		initRbxGfxRenderer(width, height);
 	RBX::renderMode = (mode_5c == 2);
-	if ((int)Ogre::getVideoMemory() < 0x1ab3f00)
+	if (static_cast<int>(Ogre::getVideoMemory()) < 0x1ab3f00)
 		g_009326f8 = 0.5f;
 }
 
@@ -1151,7 +1151,7 @@ void CRobloxWnd::doRender(bool)
 		adornRbx->prepareRenderPass();
 		viewBase->render(reinterpret_cast<G3D::RenderDevice*>(visualEngine));
 		adornRbx->finishRenderPass();
-		ms = (float)timer.getMilliseconds();
+		ms = static_cast<float>(timer.getMilliseconds());
 	}
 
 	if (nativeShadowThrottle && visualEngine->getFrameHistory().getCount())

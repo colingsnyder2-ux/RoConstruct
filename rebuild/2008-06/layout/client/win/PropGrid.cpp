@@ -696,7 +696,7 @@ G3D::Color3 Color3ItemBase::readValue()
 template <>
 void Color3ItemBase::displayValue(const G3D::Color3& value)
 {
-	SetColor(RGB((BYTE)(value.r * 255.0), (BYTE)(value.g * 255.0), (BYTE)(value.b * 255.0)));
+	SetColor(RGB(static_cast<BYTE>(value.r * 255.0), static_cast<BYTE>(value.g * 255.0), static_cast<BYTE>(value.b * 255.0)));
 }
 
 typedef XItem<bool, CXTPPropertyGridItemBool, RBX::Reflection::TypedPropertyDescriptor<bool> > BoolItemT;

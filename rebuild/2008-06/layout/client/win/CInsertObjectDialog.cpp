@@ -22,10 +22,10 @@ namespace RBX
 	int Name::compare(const Name& first, const Name& second)
 	{
 		if (isNullName(&first))
-			return int(bool((unsigned char)isNullName(&second))) - 1;
+			return int(bool(static_cast<unsigned char>(isNullName(&second)))) - 1;
 
 		if (isNullName(&second))
-			return int(!bool((unsigned char)isNullName(&first)));
+			return int(!bool(static_cast<unsigned char>(isNullName(&first))));
 
 		if (&first == &second)
 			return 0;
