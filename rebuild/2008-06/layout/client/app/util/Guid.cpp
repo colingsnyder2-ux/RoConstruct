@@ -8,6 +8,7 @@
 const RBX::Name* localScope = NULL;
 LONG nextIndex = 0;
 void initLocalScope();
+boost::once_flag localScopeOnce = BOOST_ONCE_INIT;
 
 namespace RBX
 {
@@ -39,16 +40,14 @@ namespace RBX
 	// Returns this process's id scope name, created once.
 	const Name& Guid::getLocalScope()
 	{
-		static boost::once_flag flag = BOOST_ONCE_INIT;
-		boost::call_once(initLocalScope, flag);
+		boost::call_once(initLocalScope, localScopeOnce);
 		return *localScope;
 	}
 
 	// Assigns the local scope and the next sequence number.
 	Guid::Guid()
 	{
-		static boost::once_flag flag = BOOST_ONCE_INIT;
-		boost::call_once(initLocalScope, flag);
+		boost::call_once(initLocalScope, localScopeOnce);
 		data.scope = localScope;
 		data.index = InterlockedIncrement(&nextIndex);
 	}

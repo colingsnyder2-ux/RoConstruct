@@ -7553,7 +7553,7 @@
  },
  "rebuild/2008-06/layout/client/app/script/ScriptContext.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/I{headers}/variants/association-shared-index /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": [
    {
@@ -12948,7 +12948,7 @@
  },
  "rebuild/2008-06/layout/client/app/reflection/Type.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/registry-friend /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -14732,7 +14732,7 @@
  },
  "rebuild/2008-06/layout/client/app/reflection/MemberDescriptorContainer_declare.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/registry-friend /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "sources": [
    "rebuild/2008-06/native-classes/Q1Stop_ClassDescriptor.cpp",

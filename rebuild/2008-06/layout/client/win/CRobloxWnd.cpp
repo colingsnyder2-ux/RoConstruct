@@ -693,7 +693,7 @@ void CRobloxWnd::createRenderDevice(G3D::GWindow* window)
 	if (G3D::GLCaps::renderer() == "GDI Generic")
 	{
 		throw std::runtime_error(
-		    "This computer does not have correctly installed graphics drivers and is using the default Microsoft OpenGL implementation");
+		    "This computer does not have correctly installed graphics drivers and is using the default Microsoft OpenGL implementation. Most graphics capabilities are disabled. To correct this problem, download and install the latest drivers for the graphics card.");
 	}
 	renderDevice.reset(new G3D::RenderDevice());
 	if (!renderDevice->init(adorn, G3D::Log::common()))
@@ -739,7 +739,7 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
 			CRenderSettings::singleton().setGraphicsMode((CRenderSettings::GraphicsMode)3);
 			RBX::GlobalSettings::singleton()->saveState();
 			AfxMessageBox(
-			    "There has been an error in graphics initialization. ROBLOX has made changes to your settings.",
+			    "There has been an error in graphics initialization. ROBLOX has made changes to your setting which will take effect after you restart. Please restart ROBLOX and try again.",
 			    MB_ICONEXCLAMATION, 0);
 			AfxPostQuitMessage(0);
 			closeAfterGraphicsFailure();

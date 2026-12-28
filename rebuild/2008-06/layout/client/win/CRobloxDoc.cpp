@@ -105,8 +105,8 @@ static __declspec(noinline) void launch(const char* first, const char* second)
 		throw std::runtime_error("ShellExecute failed");
 }
 
-extern CRobloxDoc* currentDocument;
-void setCurrentDocument(bool, CRobloxDoc*);
+extern CRobloxDoc* activeRobloxDoc;
+void setActiveDocument(bool, CRobloxDoc*);
 
 // False on a network client that is not also the server.
 inline bool canSaveDocument(RBX::DataModel* model)
@@ -580,8 +580,8 @@ void CRobloxDoc::DeleteContents()
 		static_cast<IWorkspace*>(workspace)->Release();
 		workspace = 0;
 	}
-	if (currentDocument == this)
-		setCurrentDocument(1, this);
+	if (activeRobloxDoc == this)
+		setActiveDocument(1, this);
 	CDocument::DeleteContents();
 }
 
@@ -807,7 +807,7 @@ BOOL CRobloxDoc::SaveModified()
 	if (visit->getUploadUrl().size() == 0)
 		return TRUE;
 	FlashWindow(AfxGetMainWnd()->m_hWnd, FALSE);
-	CPublishAsPlaceDialog dlg(workspace, 0);
+	CUploadPlaceDialog dlg(workspace, 0);
 	int result = dlg.DoModal() == IDOK;
 	if (!result && wasRunning)
 		RBX::ServiceProvider::create<RBX::RunService>(workspace->getDataModel().get())->setRunState(RBX::RS_RUNNING);
@@ -839,31 +839,9 @@ void ActiveDocView::refresh()
 	update(activeDocDataModel, boost::shared_ptr<RBX::DataModel>());
 }
 
-CRobloxDoc* currentDocument = 0;
 CRobloxDoc* activeRobloxDoc = 0;
 std::set<ActiveDocView*> activeDocViews;
 boost::shared_ptr<RBX::DataModel> activeDocDataModel;
-
-// Records or clears the current document and its data model.
-void setCurrentDocument(bool makeCurrent, CRobloxDoc* document)
-{
-	boost::shared_ptr<RBX::DataModel> oldDataModel(activeDocDataModel);
-	if (makeCurrent)
-	{
-		currentDocument = document;
-		activeDocDataModel = document->getDataModel();
-	}
-	else
-	{
-		if (document == currentDocument)
-			currentDocument = 0;
-		if (document->getDataModel() == activeDocDataModel)
-			activeDocDataModel.reset();
-	}
-	if (activeDocDataModel != oldDataModel)
-		for (std::set<ActiveDocView*>::iterator it = activeDocViews.begin(); it != activeDocViews.end(); ++it)
-			(*it)->update(activeDocDataModel, oldDataModel);
-}
 
 // Records or clears the active document and its data model.
 void setActiveDocument(bool active, CRobloxDoc* document)

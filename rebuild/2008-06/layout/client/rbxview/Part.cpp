@@ -664,7 +664,7 @@ namespace RBX
 				if (materialInvalid)
 				{
 					std::string filename;
-					if ((ServiceProvider::find<ContentProvider>(partInstance.get())
+					if ((ServiceProvider::create<ContentProvider>(partInstance.get())
 					            ->requestContentFile(decal->getTexture(), status, filename),
 					        status == Succeeded))
 					{

@@ -144,7 +144,7 @@ void CScriptEditor::setScript(boost::shared_ptr<RBX::Script> value)
 		mutex = RBX::DataModel::getMutex(value.get());
 		script = value;
 		boost::recursive_mutex::scoped_lock lock(*mutex);
-		runService = RBX::shared_from(RBX::ServiceProvider::create<RBX::RunService>(value.get()));
+		runService = RBX::shared_from(RBX::ServiceProvider::find<RBX::RunService>(value.get()));
 		RBX::Notifier<RBX::RunService, RBX::RunState>::connect(runService, this);
 		RBX::Notifier<RBX::Instance, RBX::PropertyChanged>::connect(script, this);
 		RBX::Notifier<RBX::Instance, RBX::AncestorChanged>::connect(script, this);

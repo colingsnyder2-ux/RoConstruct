@@ -1809,7 +1809,7 @@ namespace RBX
 			{
 				replicationContainers.push_back(container);
 				addReplicationData(shared_from(container), flag);
-				container->visitDescendents(boost::bind(&Replicator::onDescendentAdded, this, _1));
+				container->visitChildren(boost::bind(&Replicator::onDescendentAdded, this, _1));
 			}
 		}
 

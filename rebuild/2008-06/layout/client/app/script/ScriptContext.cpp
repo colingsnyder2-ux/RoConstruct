@@ -1015,17 +1015,6 @@ void RBX::ScriptContext::onChangedScriptEnabled(const Reflection::PropertyDescri
 
 namespace RBX
 {
-	// INFERRED: the per-type item index of Association<Associated>. util/Association.h has a private member
-	template <typename Associated, typename U>
-	struct AssociationItemIndex
-	{
-		static const size_t& get(size_t& counter)
-		{
-			static const size_t index = counter++;
-			return index;
-		}
-	};
-
 	template <typename Associated>
 	template <typename U>
 	bool Association<Associated>::contains() const

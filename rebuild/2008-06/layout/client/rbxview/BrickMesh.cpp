@@ -108,18 +108,18 @@ namespace RBX
 					origin = flatTextureOrigin;
 					step = half.xy() * 2.0f;
 					break;
-				case 3:
+				case 1:
 					step = Vector2(2, 4);
 					break;
-				case 4:
+				case 2:
 					step = Vector2(2, 4);
 					origin.y = 1.0f / 3.0f;
 					break;
-				case 2:
+				case 3:
 					step = Vector2(2, 2);
 					origin.y = 2.0f / 3.0f;
 					break;
-				case 1:
+				case 4:
 					step = Vector2(2, 2);
 					origin.y = 5.0f / 6.0f;
 					break;

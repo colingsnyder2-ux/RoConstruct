@@ -660,8 +660,6 @@ namespace RBX
 		requestContent(id, boost::bind(&loadInstances, _1, _2, callback));
 	}
 
-	std::string nativeAssetFolderPath;
-
 	// Changes the asset folder, rejecting relative or missing paths.
 	void ContentProvider::setAssetFolder(const char* sPath)
 	{
@@ -673,12 +671,12 @@ namespace RBX
 		if (!PathIsDirectory(path))
 			throw std::runtime_error(G3D::format("The path '%s' does not exist", (const char*)path));
 		path.AddBackslash();
-		nativeAssetFolderPath = path;
+		LDraw2Lua::assetFolder = path;
 	}
 
 	std::string ContentProvider::assetFolder() const
 	{
-		return nativeAssetFolderPath;
+		return LDraw2Lua::assetFolder;
 	}
 
 	bool operator!=(const ContentId& a, const ContentId& b)

@@ -285,7 +285,7 @@ public:
 	ClassRegistration();
 }; // 005c3ca0
 
-extern CString nativeCrashReportText; // 0096dcf0
+extern CString applicationBaseUrlText; // 0096dcf0
 extern HRESULT(__stdcall* perfUnregisterCallback)(); // 0096dd00
 
 namespace RBX
@@ -326,7 +326,7 @@ BOOL CRobloxApp::InitInstance()
 				DWORD crashReport = 1;
 				key.QueryDWORDValue("CrashReport", crashReport);
 				const DWORD enabled = crashReport;
-				nativeCrashReportText.ReleaseBuffer();
+				applicationBaseUrlText.ReleaseBuffer();
 				if (enabled)
 					logManager.startCrashReporter();
 			}
@@ -496,21 +496,21 @@ void CRobloxApp::initializeSettings()
 				DWORD value = 0;
 				key.QueryDWORDValue("SilentCrashReport", value);
 				silent = value;
-				nativeCrashReportText.ReleaseBuffer();
+				applicationBaseUrlText.ReleaseBuffer();
 			}
 		}
 		silentCrashReport = silent != FALSE;
 	}
 
-	PX_String(&px, "BaseUrl", nativeCrashReportText);
-	if (nativeCrashReportText.IsEmpty())
+	PX_String(&px, "BaseUrl", applicationBaseUrlText);
+	if (applicationBaseUrlText.IsEmpty())
 	{
 		ATL::CRegKey key;
 		if (key.Open(HKEY_LOCAL_MACHINE, "Software\\Roblox", KEY_READ) == ERROR_SUCCESS)
 		{
 			ULONG length = 1024;
-			key.QueryStringValue("BaseUrl", nativeCrashReportText.GetBuffer(1024), &length);
-			nativeCrashReportText.ReleaseBuffer();
+			key.QueryStringValue("BaseUrl", applicationBaseUrlText.GetBuffer(1024), &length);
+			applicationBaseUrlText.ReleaseBuffer();
 		}
 	}
 
@@ -673,8 +673,6 @@ CFrameWnd* CRbxDocTemplate::CreateNewFrame(CDocument* document, CFrameWnd* other
 }
 
 long(__stdcall* perfUnregisterCallback)();
-
-CString nativeCrashReportText;
 
 // Registers the browser document template.
 CBrowserDocManager::CBrowserDocManager()
@@ -924,8 +922,6 @@ CDocument* CRbxPlayDocTemplate::openDocumentFile(LPCTSTR lpszPathName, BOOL bMak
 	InitialUpdateFrame(pFrame, pDocument, bMakeVisible);
 	return pDocument;
 }
-
-extern CString applicationBaseUrlText;
 
 void setCommandLineBaseUrl(CString value)
 {

@@ -697,15 +697,15 @@ namespace RBX
 	// Loads a place from a content id and logs how long each stage took.
 	void DataModel::loadContent(ContentId contentId)
 	{
-		G3D::RealTime start = G3D::System::time();
+		G3D::RealTime start = G3D::System::getTick();
 		std::auto_ptr<std::istream> stream = ServiceProvider::create<ContentProvider>(this)->getContent(contentId);
-		G3D::RealTime loaded = G3D::System::time();
+		G3D::RealTime loaded = G3D::System::getTick();
 		StandardOut::singleton()->print(MESSAGE_INFO, "DataModel Loading %s", contentId.c_str());
 		SerializerV2 serializer;
 		serializer.load(*stream, this);
-		G3D::RealTime parsed = G3D::System::time();
+		G3D::RealTime parsed = G3D::System::getTick();
 		workspace->joinAllHack();
-		G3D::RealTime joined = G3D::System::time();
+		G3D::RealTime joined = G3D::System::getTick();
 		workspace->unknown0x410 = loaded - start;
 		workspace->unknown0x418 = parsed - loaded;
 		workspace->unknown0x420 = joined - parsed;

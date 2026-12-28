@@ -13,6 +13,12 @@
 
 char sStockSound[] = "StockSound";
 
+class StockSound : public RBX::DescribedCreatable<StockSound, RBX::Soundscape::SoundChannel, sStockSound>
+{
+public:
+	StockSound();
+};
+
 namespace RBX
 {
 	namespace Soundscape
@@ -271,14 +277,14 @@ namespace RBX
 			if (part != 0 && is3D && fmod_channel != 0)
 			{
 				Listener<RunService, Heartbeat>* self = this;
-				RunService* runService = ServiceProvider::create<RunService>(this);
+				RunService* runService = ServiceProvider::find<RunService>(this);
 				if (runService)
 					runService->Notifier<RunService, Heartbeat>::addListener(self);
 			}
 			else
 			{
 				Listener<RunService, Heartbeat>* self = this;
-				RunService* runService = ServiceProvider::create<RunService>(this);
+				RunService* runService = ServiceProvider::find<RunService>(this);
 				if (runService)
 					runService->Notifier<RunService, Heartbeat>::removeListener(self);
 			}
@@ -570,7 +576,7 @@ namespace RBX
 		// Creates one named stock sound from a bundled asset file.
 		void SoundService::loadStockSounds(SoundType soundType, std::string file)
 		{
-			boost::shared_ptr<SoundChannel> sound = Creatable<Instance>::create<SoundChannel>();
+			boost::shared_ptr<StockSound> sound = Creatable<Instance>::create<StockSound>();
 			sound->setName(Reflection::EnumDesc<SoundType>::singleton().convertToString(soundType));
 			sound->setSoundId(SoundId::fromAssets(file));
 			sound->setParent(this);
@@ -904,12 +910,6 @@ namespace RBX
 		}
 	}
 }
-
-class StockSound : public RBX::DescribedCreatable<StockSound, RBX::Soundscape::SoundChannel, sStockSound>
-{
-public:
-	StockSound();
-};
 
 class SoundServiceStatsItem : public RBX::Stats::Item
 {

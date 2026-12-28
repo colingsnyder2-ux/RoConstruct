@@ -531,7 +531,7 @@ void CMemberTreeView::addFunction(const RBX::Reflection::FunctionDescriptor* des
 	text += "(";
 	int count = 0;
 	std::for_each(descriptor->getSignature().arguments.begin(), descriptor->getSignature().arguments.end(),
-	    boost::bind(&appendArgument, boost::ref(count), boost::ref(text), _1));
+	    boost::bind(&appendArgumentName, boost::ref(count), boost::ref(text), _1));
 	text += ")";
 	int image = (descriptor->security != RBX::Reflection::FunctionDescriptor::NeedTrustedCaller) + 4;
 	LPCTSTR label = text.c_str();

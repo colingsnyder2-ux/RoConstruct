@@ -4,7 +4,7 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 // RBX::Reflection::ClassDescriptor registry (005708f0), built against the 2008 class layouts in ReflectionObject2008.h
 // / ReflectionMember2008.h / UtilName2008.h.
-#pragma include_alias("reflection/object.h", "ReflectionObject2008.h")
+#pragma include_alias("reflection/object.h", "registry-friend-object2008.h")
 #pragma include_alias("util/Name.h", "UtilName2008.h")
 #pragma include_alias("reflection/member.h", "ReflectionMember2008.h")
 #include "reflection/object.h"
@@ -30,6 +30,11 @@ namespace RBX
 			static boost::once_flag flag = BOOST_ONCE_INIT;
 			boost::call_once(&initStaticData2, flag);
 			return staticData2();
+		}
+
+		std::vector<ClassDescriptor*>& allClassDescriptors()
+		{
+			return ClassDescriptor::allClasses();
 		}
 
 		static bool compare2(const ClassDescriptor* a, const ClassDescriptor* b)
