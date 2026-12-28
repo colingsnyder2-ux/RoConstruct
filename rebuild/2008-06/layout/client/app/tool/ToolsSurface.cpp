@@ -844,4 +844,12 @@ namespace RBX
 		    ContentId::fromAssets("Fonts\\SlingshotPellet.rbxm"), result);
 		return boost::shared_polymorphic_downcast<PartInstance>(result.front());
 	}
+
+	// Turns the clicked surface's normal into the model's front direction.
+	void ModelSetFrontTool::applyToSurface(Surface* surface)
+	{
+		PartInstance* part = surface->getPartInstance();
+		if (ModelInstance* model = dynamic_cast<ModelInstance*>(part->getTopLevelPVParent()))
+			model->setFrontAndTop(Math::getWorldNormal(surface->getNormalId(), part->getCoordinateFrame()));
+	}
 }

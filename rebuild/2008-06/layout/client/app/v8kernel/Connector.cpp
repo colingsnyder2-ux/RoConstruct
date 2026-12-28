@@ -212,4 +212,16 @@ namespace RBX
 		float distance = (point1->getWorldPos() - point0->getWorldPos()).length();
 		return k * distance * distance * 0.5f;
 	}
+
+	// True if a point-plane pair is still within 0.02 of touching.
+	bool GeoPair::isWithinPointPlaneTolerance()
+	{
+		if (geoPairType == POINT_PLANE_PAIR)
+		{
+			PairParams params;
+			computePointPlane(params);
+			return params.length < 0.02f;
+		}
+		return true;
+	}
 }

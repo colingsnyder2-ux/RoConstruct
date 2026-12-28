@@ -177,16 +177,4 @@ namespace RBX
 			_params.length = 0.0f;
 		}
 	}
-
-	// True if a point-plane pair is still within 0.02 of touching.
-	bool GeoPair::isWithinPointPlaneTolerance()
-	{
-		if (geoPairType == POINT_PLANE_PAIR)
-		{
-			PairParams params;
-			computePointPlane(params);
-			return params.length < 0.02f;
-		}
-		return true;
-	}
 }

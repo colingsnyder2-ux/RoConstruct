@@ -69,3 +69,15 @@ void CSettingsPropGrid::addProperty(
 	if (property->owner != RBX::Instance::classDescriptor())
 		CPropGrid::addProperty(descriptor, property);
 }
+
+void CSettingsExplorer::onEvent(const RBX::Instance* source, RBX::DescendantAdded event)
+{
+	if (dynamic_cast<RBX::GlobalSettings::Item*>(event.instance.get()))
+		RBX::MarshaledListener<RBX::Instance, RBX::DescendantAdded>::onEvent(source, event);
+}
+
+void CSettingsExplorer::onEvent(const RBX::Instance* source, RBX::DescendantRemoving event)
+{
+	if (dynamic_cast<RBX::GlobalSettings::Item*>(event.instance.get()))
+		RBX::MarshaledListener<RBX::Instance, RBX::DescendantRemoving>::onEvent(source, event);
+}

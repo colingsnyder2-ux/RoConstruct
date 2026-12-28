@@ -1,9 +1,9 @@
 // CInstanceExplorer.cpp
 // Tree view of instances that stays in sync with the game, plus insert decal and object verbs.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#include "CInstanceExplorer.h"
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 
-#include "CSettingsExplorer.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/GlobalSettings.h"
 #include "InsertDecal.h"
@@ -16,6 +16,7 @@
 #include "util/scopedassign.h"
 #include "CameraHistory.h"
 #include "v8tree/ServiceFind.h"
+#include "ActiveDocView.h"
 
 IMPLEMENT_DYNCREATE(CInstanceExplorer, CXTPReportView)
 
@@ -114,20 +115,6 @@ CString CInstanceRecord::CNameItem::GetCaption(CXTPReportColumn*)
 	return instance->getName().c_str();
 }
 
-// IMPLEMENT_DYNCREATE(CSettingsExplorer, CInstanceExplorer) is in SettingsDialog.cpp.
-
-void CSettingsExplorer::onEvent(const RBX::Instance* source, RBX::DescendantAdded event)
-{
-	if (dynamic_cast<RBX::GlobalSettings::Item*>(event.instance.get()))
-		RBX::MarshaledListener<RBX::Instance, RBX::DescendantAdded>::onEvent(source, event);
-}
-
-void CSettingsExplorer::onEvent(const RBX::Instance* source, RBX::DescendantRemoving event)
-{
-	if (dynamic_cast<RBX::GlobalSettings::Item*>(event.instance.get()))
-		RBX::MarshaledListener<RBX::Instance, RBX::DescendantRemoving>::onEvent(source, event);
-}
-
 using namespace RBX;
 
 namespace RBX
@@ -197,4 +184,9 @@ inline void InsertObject::doIt(IDataState*)
 		    ->setSelection(instance.get());
 		recordCameraHistory(getName().c_str(), dataModel);
 	}
+}
+
+void ActiveDocView::refresh()
+{
+	update(activeDocDataModel, boost::shared_ptr<RBX::DataModel>());
 }

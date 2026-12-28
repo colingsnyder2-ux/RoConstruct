@@ -89,14 +89,4 @@ namespace RBX
 
 		rendered = true;
 	}
-
-	// Sets full render importance on every part under the instance.
-	// 0045c600 (INFERRED name).
-	void setCharacterRenderImportance(Instance* instance)
-	{
-		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
-			part->setRenderImportance(1.0f);
-		else if (ModelInstance* model = dynamic_cast<ModelInstance*>(instance))
-			model->for_eachChild(&setCharacterRenderImportance);
-	}
 }

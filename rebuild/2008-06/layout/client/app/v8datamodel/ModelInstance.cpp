@@ -458,14 +458,6 @@ namespace RBX
 	{
 		return NULL;
 	}
-
-	// Turns the clicked surface's normal into the model's front direction.
-	void ModelSetFrontTool::applyToSurface(Surface* surface)
-	{
-		PartInstance* part = surface->getPartInstance();
-		if (ModelInstance* model = dynamic_cast<ModelInstance*>(part->getTopLevelPVParent()))
-			model->setFrontAndTop(Math::getWorldNormal(surface->getNormalId(), part->getCoordinateFrame()));
-	}
 }
 
 // INFERRED: 007f25e0 builds G3D Vector3::inf (three inlined G3D::inf() calls share one function-local static, guard

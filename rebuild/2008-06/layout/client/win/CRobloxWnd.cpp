@@ -27,6 +27,7 @@
 #include <OgreRoot.h>
 #include <OgreRenderSystem.h>
 #include "v8tree/ServiceFind.h"
+#include "v8datamodel/PartInstance.h"
 
 BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
 ON_WM_CREATE()
@@ -1220,5 +1221,18 @@ void CRobloxWnd::applyPendingThrottle()
 		    !Ogre::sRoot->getRenderSystem()->getCapabilities()->hasCapability(Ogre::RSC_VERTEX_PROGRAM))
 			RBX::shadowsEnabled = false;
 		viewBase->updateSettings(shadingQuality, meshDetail, RBX::shadowsEnabled, distance);
+	}
+}
+
+namespace RBX
+{
+	// Sets full render importance on every part under the instance.
+	// 0045c600 (INFERRED name).
+	void setCharacterRenderImportance(Instance* instance)
+	{
+		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
+			part->setRenderImportance(1.0f);
+		else if (ModelInstance* model = dynamic_cast<ModelInstance*>(instance))
+			model->for_eachChild(&setCharacterRenderImportance);
 	}
 }

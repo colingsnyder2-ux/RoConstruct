@@ -836,11 +836,6 @@ ActiveDocView::~ActiveDocView()
 	activeDocViews.erase(this);
 }
 
-void ActiveDocView::refresh()
-{
-	update(activeDocDataModel, boost::shared_ptr<RBX::DataModel>());
-}
-
 CRobloxDoc* activeRobloxDoc = 0;
 std::set<ActiveDocView*> activeDocViews;
 boost::shared_ptr<RBX::DataModel> activeDocDataModel;
