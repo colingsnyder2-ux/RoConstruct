@@ -1100,12 +1100,6 @@ namespace RBX
 	}
 }
 
-static __forceinline RBX::HistoryItem* findHistoryItem(RBX::HistoryRecord* record, RBX::Instance* instance)
-{
-	RBX::HistoryRecord::iterator it = record->find(instance);
-	return it != record->end() ? &it->second : NULL;
-}
-
 boost::shared_ptr<RBX::DataModel> getActiveDataModel() throw();
 
 // Sets the fill color from the toolbar color selector.

@@ -6,7 +6,6 @@
 #include "humanoid/HumanoidStates1.h"
 #include "humanoid/Humanoid2008.h"
 #include "v8datamodel/PartInstance.h"
-#include "v8kernel/Body2008.h"
 
 namespace RBX
 {

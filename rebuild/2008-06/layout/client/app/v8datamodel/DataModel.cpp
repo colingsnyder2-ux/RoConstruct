@@ -296,20 +296,6 @@ namespace RBX
 		return szText;
 	}
 
-	namespace Render
-	{
-		// Returns the primary screen resolution as "WIDTHxHEIGHT".
-		static std::string getMaxRes()
-		{
-			int width = GetSystemMetrics(SM_CXSCREEN);
-			int height = GetSystemMetrics(SM_CYSCREEN);
-			std::string w = boost::lexical_cast<std::string>(width);
-			std::string h = boost::lexical_cast<std::string>(height);
-			// INFERRED: the separator literal at 0x80f0cc is "x"
-			return w + "x" + h;
-		}
-	}
-
 	// Creates a data model, sets up its services and enables rendering.
 	boost::shared_ptr<DataModel> DataModel::createDataModel(bool start)
 	{
@@ -491,7 +477,7 @@ namespace RBX
 	}
 
 	// Draws the 2D layer: workspace overlays, the backpack or starter pack GUI and other screen items.
-	// INFERRED: renderPass2d body follows 0057a1b0 disassembly and the 2007 analog.
+	// INFERRED: renderPass2d body (0057a1b0; 2007 source).
 	void DataModel::renderPass2d(Adorn* adorn, IMetric* metric)
 	{
 		if (!renderEnabled)

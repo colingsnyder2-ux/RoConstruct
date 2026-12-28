@@ -4,7 +4,7 @@
 #include "gui/ProfanityFilter.h"
 #include <boost/algorithm/string.hpp>
 #include <fstream>
-#include "Network/Server2008.h"
+#include <vector>
 #include "ContentPaths.h"
 
 namespace RBX
@@ -53,16 +53,3 @@ namespace RBX
 		return false;
 	}
 }
-static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int, int), 2> f_start(&RBX::Network::Server::start,
-    "Start", "port", 0, "threadSleepTime", 20, RBX::Reflection::FunctionDescriptor::AnyCaller);
-static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int), 1> f_stop(&RBX::Network::Server::stop, "Stop",
-    "blockDuration", 1000, RBX::Reflection::FunctionDescriptor::AnyCaller);
-
-// INFERRED: object name; the binary records none.
-static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, int(), 0> f_getClientCount(
-    &RBX::Network::Server::getClientCount, "GetClientCount", RBX::Reflection::FunctionDescriptor::AnyCaller);
-
-RBX::Reflection::SignalDesc<RBX::Network::Server, void(std::string, boost::shared_ptr<RBX::Instance>)> RBX::Network::
-    Server::event_IncommingConnection("IncommingConnection", "peer", "replicator");
-
-// INFERRED: Replicator base destructor (RBX::Network::Replicator::~Replicator at 0x4b96b0)

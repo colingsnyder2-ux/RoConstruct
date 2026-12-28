@@ -3,6 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CInsertObjectDialog.h"
 #include "v8datamodel/DataModel.h"
+#include "v8tree/InstanceAncestry.h"
 #include "reflection/Metadata.h"
 #include "AuthoringSettings.h"
 

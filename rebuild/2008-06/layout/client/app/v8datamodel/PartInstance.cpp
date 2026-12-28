@@ -483,6 +483,10 @@ namespace RBX
 		addLegacyName("Block", PartInstance::BRICK);
 	}
 
+	static const Name& name_Part = Name::declare("Part", 1000);
+	static const Name& name_CFrame = Name::declare("CFrame", 1001);
+	static const Name& name_Position = Name::declare("Position", 1002);
+
 	const Reflection::PropDescriptor<PartInstance, G3D::CoordinateFrame> PartInstance::prop_CFrame("CFrame", "Data",
 	    &PartInstance::getCoordinateFrame, &PartInstance::setCoordinateFrame, Reflection::PropertyDescriptor::STANDARD);
 	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_PositionUi("Position", "Data",
@@ -492,6 +496,12 @@ namespace RBX
 	Reflection::PropDescriptor<PartInstance, G3D::Vector3> prop_RotVelocity("RotVelocity", "Data",
 	    &PartInstance::getRotationalVelocity, &PartInstance::setRotationalVelocity,
 	    Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundFuncDesc<PartInstance, void(), 0> desc_breakJoints(
+	    &PartInstance::destroyJoints, "BreakJoints", Reflection::FunctionDescriptor::NeedTrustedCaller);
+	static Reflection::BoundFuncDesc<PartInstance, void(), 0> desc_makeJoints(
+	    &PartInstance::join, "MakeJoints", Reflection::FunctionDescriptor::NeedTrustedCaller);
+	static Reflection::BoundFuncDesc<PartInstance, float(), 0> desc_GetMass(
+	    &PartInstance::getMass, "GetMass", Reflection::FunctionDescriptor::NeedTrustedCaller);
 
 	// Moves the part, cleaning up the rotation and notifying on change.
 	void PartInstance::setCoordinateFrame(const G3D::CoordinateFrame& value)

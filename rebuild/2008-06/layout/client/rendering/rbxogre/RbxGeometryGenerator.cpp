@@ -10,7 +10,6 @@
 #include <OgreLogManager.h>
 #include <OgreStringConverter.h>
 #include <OgreMeshManager.h>
-#include "reflection/Metadata.h"
 
 namespace Ogre
 {
@@ -38,7 +37,7 @@ namespace Ogre
 namespace RBX
 {
 	// Builds Ogre vertex buffers from position, normal, colour and texture coordinate arrays.
-	// INFERRED: source analog 00679ae0; actual receiver/signature identity still requires proof.
+	// INFERRED: receiver and signature (00679ae0).
 	Ogre::VertexData* OgreUtil::createVertexData(const Ogre::Vector3* positions, unsigned int count,
 	    const Ogre::Vector3* normals, const G3D::Color4* colors, const float* texCoords)
 	{
@@ -153,7 +152,7 @@ namespace Ogre
 // INFERRED: 0067c130 inlines box construction but imports Vector3::length (unlike 0067bcc0).
 
 	// Creates an indexed submesh with its own vertex and index buffers.
-	// INFERRED: method/signature from 0067c130 analog; fields from original allocation and stores.
+	// INFERRED: method and signature (0067c130); fields from its allocation and stores.
 	RbxSubMesh* GeometryBuilder::createIndexed(const float* vertices, unsigned vertexCount, const float* normals,
 	    const float* colours, const float* texCoords, const unsigned short* indices16, const unsigned* indices32,
 	    unsigned triangleCount, Vector3* minimum, Vector3* maximum)
@@ -263,10 +262,8 @@ namespace Ogre
 		return vd;
 	}
 
-// INFERRED: target inlines explicit math methods but imports AxisAlignedBox destructor; test historical inline policy.
-
 	// Creates a named manual mesh from raw geometry and sets its bounds.
-	// INFERRED: create identity from 0067bcc0; real Ogre classes replace analog views.
+	// INFERRED: name create (0067bcc0).
 	MeshPtr GeometryBuilder::create(const char* name, const char* group, const float* vertices, unsigned vertexCount,
 	    const float* normals, const float* colours, const float* texCoords, const Vector3* minimum,
 	    const Vector3* maximum)
@@ -280,7 +277,7 @@ namespace Ogre
 		{
 			mesh->_setBounds(
 			    AxisAlignedBox(minimum->x, minimum->y, minimum->z, maximum->x, maximum->y, maximum->z), true);
-			// INFERRED: target evaluates subtraction z/y/x (0067be44); analog operator- stores in this order.
+			// INFERRED: written per component: the subtraction runs z, y, x (0067be44).
 			Vector3 difference;
 			difference.z = maximum->z - minimum->z;
 			difference.y = maximum->y - minimum->y;
@@ -316,27 +313,5 @@ namespace Ogre
 		mesh->_setBoundingSphereRadius(radius * 0.5f);
 		mesh->load(false);
 		return mesh;
-	}
-}
-
-namespace RBX
-{
-	namespace Reflection
-	{
-		namespace Metadata
-		{
-			static BoundProp<bool, 1> prop_Browsable(
-			    "Browsable", "Reflection", &Item::unknown_130, PropertyDescriptor::STANDARD);
-			static BoundProp<bool, 1> prop_Deprecated(
-			    "Deprecated", "Reflection", &Item::unknown_131, PropertyDescriptor::STANDARD);
-			static BoundProp<bool, 1> prop_Preliminary(
-			    "Preliminary", "Reflection", &Item::unknown_132, PropertyDescriptor::STANDARD);
-			static BoundProp<std::string, 1> prop_summary(
-			    "summary", "Reflection", &Item::unknown_134, PropertyDescriptor::STANDARD);
-			static BoundProp<int, 1> prop_ExplorerOrder(
-			    "ExplorerOrder", "Reflection", &Class::unknown_150, PropertyDescriptor::STANDARD);
-			static BoundProp<int, 1> prop_ExplorerImageIndex(
-			    "ExplorerImageIndex", "Reflection", &Class::unknown_154, PropertyDescriptor::STANDARD);
-		}
 	}
 }

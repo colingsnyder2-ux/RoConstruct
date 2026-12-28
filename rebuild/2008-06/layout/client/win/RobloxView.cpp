@@ -484,15 +484,11 @@ void use()
 }
 
 using namespace RBX;
-void __cdecl collectSelection(XmlElement*, boost::shared_ptr<Instance>);
 
-#define VIEWVERBS_MAINFRAME_HEADER_COMPILES
-#ifdef VIEWVERBS_MAINFRAME_HEADER_COMPILES
 static CMainFrame* mainFrame()
 {
 	return static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd);
 }
-#endif
 
 void LockPlayModeVerb::doIt(RBX::IDataState*)
 {
@@ -505,7 +501,6 @@ ToggleIDEModeVerb::ToggleIDEModeVerb(RBX::VerbContainer* c)
 {
 }
 
-#ifdef VIEWVERBS_MAINFRAME_HEADER_COMPILES
 // Enabled after a short delay unless the layout is locked.
 bool ToggleIDEModeVerb::isEnabled() const
 {
@@ -519,7 +514,6 @@ bool ToggleIDEModeVerb::isChecked() const
 {
 	return !mainFrame()->gameLayout;
 }
-#endif
 
 void ToggleIDEModeVerb::doIt(RBX::IDataState*)
 {

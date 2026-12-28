@@ -288,6 +288,19 @@ namespace RBX
 		namespace Metadata
 		{
 			Item::Item() : unknown_130(true), unknown_131(false), unknown_132(false) {}
+
+			static BoundProp<bool, 1> prop_Browsable(
+			    "Browsable", "Reflection", &Item::unknown_130, PropertyDescriptor::STANDARD);
+			static BoundProp<bool, 1> prop_Deprecated(
+			    "Deprecated", "Reflection", &Item::unknown_131, PropertyDescriptor::STANDARD);
+			static BoundProp<bool, 1> prop_Preliminary(
+			    "Preliminary", "Reflection", &Item::unknown_132, PropertyDescriptor::STANDARD);
+			static BoundProp<std::string, 1> prop_summary(
+			    "summary", "Reflection", &Item::unknown_134, PropertyDescriptor::STANDARD);
+			static BoundProp<int, 1> prop_ExplorerOrder(
+			    "ExplorerOrder", "Reflection", &Class::unknown_150, PropertyDescriptor::STANDARD);
+			static BoundProp<int, 1> prop_ExplorerImageIndex(
+			    "ExplorerImageIndex", "Reflection", &Class::unknown_154, PropertyDescriptor::STANDARD);
 		}
 	}
 }

@@ -6,6 +6,7 @@
 #include <RenderLib/RenderSceneRender2008.h>
 #include "AppUnit500/RenderSpecData.h"
 #include <G3D/RegistryUtil.h>
+#include <GLG3D/DXCaps.h>
 #include "RenderLib/TextureProxy2008.h"
 #include "ContentPaths.h"
 
@@ -328,8 +329,8 @@ namespace RBX
 			return 1.0f;
 		}
 
-		// KWSys-derived CPU cycle counter. The original body is inline asm (rdtsc around the delay call,
-		// visible verbatim at 0050142d..00501445) inside SEH __try/__except (_except_handler3 frame).
+		// KWSys-derived CPU cycle counter.
+		// INFERRED: inline asm (rdtsc around the delay call, 0050142d..00501445) inside __try/__except.
 		G3D::int64 GetCyclesDifference(DELAY_FUNC DelayFunction, unsigned uiParameter)
 		{
 			unsigned t0Hi, t0Lo;
@@ -360,7 +361,7 @@ namespace RBX
 				return 0;
 			}
 
-			// The target multiplies t1Hi through _allmul (006a16d0) by 0x100000000 and shift-subtracts t0Hi.
+			// INFERRED: t1Hi is multiplied (_allmul 006a16d0) but t0Hi is shifted.
 			return ((G3D::int64)t1Hi * 0x100000000 + t1Lo) - (((G3D::int64)t0Hi << 32) + t0Lo);
 		}
 
@@ -403,7 +404,7 @@ namespace RBX
 		}
 
 		// Returns the processor name from the registry.
-		std::string getCPUMake()
+		static std::string getCPUMake()
 		{
 			std::string cpu_name;
 			if (G3D::RegistryUtil::readString(
@@ -430,7 +431,7 @@ namespace RBX
 		}
 
 		// Returns CPU speed in MHz from the registry, or measures it with the cycle counter.
-		int getCPUSpeed()
+		static int getCPUSpeed()
 		{
 			G3D::int32 speed;
 
@@ -464,7 +465,7 @@ namespace RBX
 		}
 
 		// Returns the screen resolution as "WIDTHxHEIGHT".
-		std::string getMaxRes()
+		static std::string getMaxRes()
 		{
 			int width = GetSystemMetrics(SM_CXSCREEN);
 			int height = GetSystemMetrics(SM_CYSCREEN);
@@ -482,6 +483,20 @@ namespace RBX
 			GlobalMemoryStatus(&memoryStatus);
 
 			return memoryStatus.dwTotalPhys;
+		}
+
+		// Reads the graphics card, processor, memory and screen details.
+		SpecData::SpecData()
+		    : shaderModel(glLoaded ? getShaderModel() : 0.0f),
+		      videoMemory(G3D::DXCaps::videoMemorySize() / (1 << 20)),
+		      glVendor(glLoaded ? G3D::GLCaps::vendor() : "?"),
+		      gfxcard(glLoaded ? G3D::GLCaps::renderer() : "?"),
+		      CPUSpeed(getCPUSpeed()),
+		      cpuCount(getCPUCount()),
+		      cpu(getCPUMake()),
+		      ram(getTotalRAM() / (1 << 20)),
+		      resolution(getMaxRes())
+		{
 		}
 	}
 
@@ -1484,8 +1499,6 @@ namespace RBX
 			}
 		}
 
-#ifdef RENDERSCENE_HEADER_DECLARES_SHADOW_VOLUME
-
 		// Draws the precomputed and per-chunk shadow volume geometry.
 		void RenderScene::renderShadowVolumeGeometry(
 		    G3D::RenderDevice* rd, const G3D::GLight& light, bool caps, float shadowVertexDistance)
@@ -1605,7 +1618,6 @@ namespace RBX
 
 			rd->popState();
 		}
-#endif
 
 		RenderScene::RenderScene() : shadows(false), cameraDistance(G3D::inf()), debugShadowVolumes(false)
 		{

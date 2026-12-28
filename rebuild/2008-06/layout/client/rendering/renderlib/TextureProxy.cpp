@@ -10,7 +10,7 @@
 #include <OgreStringConverter.h>
 #include <OgreException.h>
 
-// INFERRED: helper names/signatures from resolve analog; require original reference proof.
+// INFERRED: helper names and signatures.
 #include "v8datamodel/BrickColor.h"
 #include <leaves2008/StandardOut2008.h>
 #include "GlobalSettingsValues.h"

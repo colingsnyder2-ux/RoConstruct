@@ -444,12 +444,6 @@ namespace RBX
 		}
 	}
 
-	namespace Soundscape
-	{
-		Reflection::PropDescriptor<SoundChannel, int> playCountProperty("PlayCount", "Data",
-		    &SoundChannel::getPlayCount, &SoundChannel::setPlayCount, Reflection::PropertyDescriptor::STREAMING);
-	}
-
 // INFERRED: layout and callee signatures reconstructed from the disassembly.
 
 	std::string DebugSettings::glVendor() const

@@ -571,6 +571,8 @@ namespace RBX
 
 	ContentRequest::ContentRequest() {}
 
+	ContentRequest::~ContentRequest() {}
+
 	// Deletes the files in the local content cache folder.
 	// INFERRED: name after the 2007 client ContentProvider::clearFileCache
 	void clearFileCache()

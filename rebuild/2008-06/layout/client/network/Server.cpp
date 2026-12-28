@@ -199,8 +199,18 @@ bool isReplicator(boost::shared_ptr<RBX::Instance> instance)
 	return dynamic_cast<RBX::Network::Replicator*>(instance.get()) != NULL;
 }
 
+static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int, int), 2> f_start(&RBX::Network::Server::start,
+    "Start", "port", 0, "threadSleepTime", 20, RBX::Reflection::FunctionDescriptor::AnyCaller);
+static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int), 1> f_stop(&RBX::Network::Server::stop, "Stop",
+    "blockDuration", 1000, RBX::Reflection::FunctionDescriptor::AnyCaller);
+
+// INFERRED: object name; the binary records none.
+static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, int(), 0> f_getClientCount(
+    &RBX::Network::Server::getClientCount, "GetClientCount", RBX::Reflection::FunctionDescriptor::AnyCaller);
 static RBX::Reflection::PropDescriptor<RBX::Network::Server, int> prop_Port(
     "Port", "Data", &RBX::Network::Server::getPort, NULL, RBX::Reflection::PropertyDescriptor::STANDARD);
+RBX::Reflection::SignalDesc<RBX::Network::Server, void(std::string, boost::shared_ptr<RBX::Instance>)> RBX::Network::
+    Server::event_IncommingConnection("IncommingConnection", "peer", "replicator");
 
 namespace RBX
 {

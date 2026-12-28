@@ -665,6 +665,65 @@ namespace RBX
 		selected->setPosition(position.x, position.y, position.z);
 	}
 
+	// Adds one vertex of the unit quad, which lies in the YZ plane and faces X.
+	// INFERRED: a helper, because the compiler stops inlining in quad() as early as shipped only with these extra calls.
+	static __forceinline void quadVertex(Ogre::ManualObject* object, float y, float z, int index)
+	{
+		object->position(0, y, z);
+		object->normal(Ogre::Vector3(1, 0, 0));
+		object->index(index);
+	}
+
+	static Ogre::MeshPtr adornQuadMesh;
+	static std::string adornQuadSuffix("q0adorn"); // 0097da68
+
+	// Draws a quad facing X, skipping it when off screen or too far away.
+	void AdornRbxGfx::quad(const G3D::Vector3& v0, const G3D::Vector3& v1, const G3D::Vector3& v2,
+	    const G3D::Vector3& v3, const G3D::Color4& color)
+	{
+		float y = v0.y - v2.y;
+		float z = v0.z - v2.z;
+		if (y < 0)
+			y = -y;
+		if (z < 0)
+			z = -z;
+		float extent = y > z ? y : z;
+		Ogre::Vector3 center(v0.x, (v1.y + v3.y + v2.y + v0.y) * 0.25f, (v1.z + v3.z + v0.z + v2.z) * 0.25f);
+		const Ogre::Vector3& position = reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation);
+		Ogre::Sphere bounds(position + center, extent * 1.4f);
+		Ogre::Vector3 delta = position - visualEngine->getCamera()->getDerivedPosition();
+		if (!visualEngine->getCamera()->isVisible(bounds, 0))
+			return;
+		if (delta.squaredLength() > extent * extent * 3600.0f)
+			return;
+		setColorMaterial(color, 0);
+		if (!(v0.x == v1.x && v1.x == v2.x && v2.x == v3.x))
+			throw std::runtime_error("Bad: quad not handled");
+		if (adornQuadMesh.isNull())
+		{
+			Ogre::ManualObject* object = cylSceneManager(visualEngine)->createManualObject("ln" + uniqueName());
+			object->begin("", Ogre::RenderOperation::OT_TRIANGLE_LIST);
+			quadVertex(object, 0.5f, 0.5f, 0);
+			quadVertex(object, -0.5f, 0.5f, 1);
+			quadVertex(object, -0.5f, -0.5f, 2);
+			quadVertex(object, 0.5f, 0.5f, 3);
+			quadVertex(object, -0.5f, -0.5f, 4);
+			quadVertex(object, 0.5f, -0.5f, 5);
+			object->end();
+			adornQuadMesh = object->convertToMesh(cylSceneManager(visualEngine)->getName() + adornQuadSuffix,
+			    Ogre::ResourceGroupManager::DEFAULT_RESOURCE_GROUP_NAME);
+			Ogre::Mesh* mesh = adornQuadMesh.getPointer();
+			Ogre::Sphere meshBounds(mesh->getBounds().getCenter(), mesh->getBoundingSphereRadius());
+			renderNode->setSphere(adornQuadMesh->getSubMesh(0), meshBounds);
+		}
+		Ogre::Matrix4 world;
+		getObjectToWorld(world);
+		Ogre::Matrix4 local;
+		local.makeTransform(center, Ogre::Vector3(1, v2.y - v0.y, v2.z - v0.z), Ogre::Quaternion(1, 0, 0, 0));
+		world = world * local;
+		addMesh(adornQuadMesh, world, textureMaterial);
+	}
+
 	// Draws a thin cylinder along a ray.
 	void AdornRbxGfx::ray(const G3D::Ray& value, const G3D::Color4& color, float)
 	{

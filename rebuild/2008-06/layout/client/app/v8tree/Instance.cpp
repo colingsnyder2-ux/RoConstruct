@@ -1,6 +1,7 @@
 // Instance.cpp
 // The Instance tree node: children, names, events, XML saving and loading, and cloning.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+#define ROC_CHILDADDED_IMPLICIT_COPY // raise() 005584c0 inlines the implicit copy of ChildAdded
 #include "v8tree/PropertyChanged.h"
 #include "v8datamodel/Workspace.h"
 #include "AppUnit558_2008/InstanceDescendantRemoving2008.h"
@@ -23,6 +24,18 @@
 namespace RBX
 {
 	extern const char sInstance[] = "Instance";
+
+	// Returns true if the given instance is this one or inside it.
+	bool Instance::contains(const Instance* child) const
+	{
+		while (child)
+		{
+			if (child == this)
+				return true;
+			child = child->parent;
+		}
+		return false;
+	}
 
 	// Returns the first child with the given name.
 	Instance* Instance::findFirstChildByName(const std::string& findName) const
@@ -175,6 +188,23 @@ namespace RBX
 
 	Reflection::BoundProp<bool, 1> Instance::propArchivable(
 	    "archivable", "Behavior", &Instance::archivable, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::BoundFuncDesc<Instance, boost::shared_ptr<Instance>(std::string, bool), 2> func_findFirstChild(
+	    &Instance::findFirstChildByName2, "FindFirstChild", "name", "recursive", false,
+	    Reflection::FunctionDescriptor::NeedTrustedCaller);
+	static Reflection::BoundFuncDesc<Instance, boost::shared_ptr<Instance>(), 0> func_clone(
+	    &Instance::clone, "Clone", Reflection::FunctionDescriptor::NeedTrustedCaller);
+	static Reflection::BoundFuncDesc<Instance, void(), 0> func_remove(
+	    &Instance::remove, "Remove", Reflection::FunctionDescriptor::NeedTrustedCaller);
+	static Reflection::BoundFuncDesc<Instance, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(), 0>
+	    func_childrenOld(&Instance::getChildren2, "children", Reflection::FunctionDescriptor::NeedTrustedCaller);
+	static Reflection::BoundFuncDesc<Instance, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(), 0>
+	    func_children(&Instance::getChildren2, "GetChildren", Reflection::FunctionDescriptor::NeedTrustedCaller);
+	static Reflection::BoundFuncDesc<Instance, bool(boost::shared_ptr<Instance>), 1> func_isDescendantOf(
+	    &Instance::isDescendentOf2, "IsDescendantOf", "ancestor",
+	    Reflection::FunctionDescriptor::NeedTrustedCaller);
+	static Reflection::BoundFuncDesc<Instance, bool(boost::shared_ptr<Instance>), 1> func_isAncestorOf(
+	    &Instance::isAncestorOf2, "IsAncestorOf", "descendant",
+	    Reflection::FunctionDescriptor::NeedTrustedCaller);
 }
 
 // Returns the first child with the given class name.
@@ -239,6 +269,56 @@ namespace RBX
 	void initializeGuidRegistry()
 	{
 		guidRegistry = new GuidRegistry;
+	}
+
+	// Reparents the instance, rejecting cycles and raising the tree events.
+	void Instance::setParent(Instance* newParent)
+	{
+		Instance* previousParent = parent;
+		if (newParent == previousParent)
+			return;
+		if (this == newParent)
+		{
+			std::string message = G3D::format("Attempt to set %s as its own parent", getFullName().c_str());
+			throw std::runtime_error(message);
+		}
+		if (isAncestorOf(newParent))
+		{
+			std::string message = G3D::format("Attempt to set parent of %s to %s results in circular reference",
+			    getFullName().c_str(), newParent->getFullName().c_str());
+			throw std::runtime_error(message);
+		}
+		boost::shared_ptr<Instance> oldParent = shared_from(previousParent);
+		boost::shared_ptr<Instance> self = shared_from_this();
+		if (oldParent)
+		{
+			if (!oldParent->contains(newParent))
+				signalDescendentRemoving(self, oldParent.get(), newParent);
+			oldParent->onChildRemoving(this);
+			boost::shared_ptr<std::vector<boost::shared_ptr<Instance> > >& c = oldParent->children.write();
+			c->erase(std::find(c->begin(), c->end(), self));
+			if (c->size() == 0)
+				oldParent->children.reset();
+			parent = 0;
+			event_childRemoved.fire(oldParent.get(), self);
+			oldParent->Notifier<Instance, ChildRemoved>::raise(ChildRemoved(this));
+			oldParent->onChildRemoved(this);
+			if (oldParent->numChildren() == 0)
+				oldParent->onLastChildRemoved();
+		}
+		if (newParent)
+			newParent->children.write()->push_back(self);
+		parent = newParent;
+		if (newParent)
+		{
+			newParent->onChildAdded(this);
+			if (!newParent->contains(oldParent.get()))
+				signalDescendentAdded(this, newParent, oldParent.get());
+			newParent->Notifier<Instance, ChildAdded>::raise(ChildAdded(this));
+			event_childAdded.fire(newParent, self);
+		}
+		onAncestorChanged(AncestorChanged(this, oldParent.get(), newParent));
+		raisePropertyChanged(propParent);
 	}
 
 	// Propagates an ancestry change to children and listeners.
@@ -518,25 +598,6 @@ namespace RBX
 
 namespace RBX
 {
-	// True if either side allows the parenting and it would not create a cycle.
-	bool Instance::canAddChild(const Instance* child) const
-	{
-		if (child->contains(this))
-			return false;
-		if (child->parent == this)
-			return false;
-		if (askAddChild(child))
-			return true;
-		if (child->askSetParent(this))
-			return true;
-		return false;
-	}
-
-	bool Instance::canSetParent(const Instance* newParent) const
-	{
-		return !newParent || newParent->canAddChild(this);
-	}
-
 	void Instance::readProperties(const XmlElement* container, IReferenceBinder& binder)
 	{
 		for (const XmlElement* i = container->firstChild(); i != NULL; i = i->nextSibling())

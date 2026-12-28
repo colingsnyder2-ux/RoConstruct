@@ -19,8 +19,6 @@ namespace RBX
 		return descriptor;
 	}
 
-	using namespace RBX;
-
 	// bound with the adorn and cycle by render3dAdorn and applied to the parent and each descendant.
 	static void renderPart(boost::shared_ptr<Instance> instance, Adorn* adorn, int cycle)
 	{

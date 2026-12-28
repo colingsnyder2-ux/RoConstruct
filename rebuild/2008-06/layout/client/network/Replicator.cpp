@@ -613,15 +613,7 @@ namespace RBX
 			instanceSize = rep->createChildItem("Instance size (In)");
 			waitingRefs = rep->createChildItem("Waiting Refs");
 		}
-	}
-}
 
-#ifdef REPLICATOR_HEADER_DECLARES_STATS_AND_MARKER
-
-namespace RBX
-{
-	namespace Network
-	{
 		// Recreates the replicator's statistics items under the Network entry.
 		void Replicator::createStatsItems(Stats::StatsService* stats)
 		{
@@ -647,7 +639,6 @@ namespace RBX
 		}
 	}
 }
-#endif
 
 #undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf)
 
@@ -1529,9 +1520,6 @@ namespace RBX
 	namespace Reflection
 	{
 		std::vector<ClassDescriptor*>& allClassDescriptors();
-		void initPropertyRegistry();
-		std::vector<PropertyDescriptor*>& allPropertyDescriptors();
-		extern boost::once_flag propertyRegistryOnce;
 	}
 
 	namespace Network

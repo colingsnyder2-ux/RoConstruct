@@ -6,7 +6,6 @@
 #undef _RELEASEASSERT
 #include "v8datamodel/Rocket.h"
 #include "v8datamodel/PartInstance.h"
-#include "v8kernel/Body2008.h"
 
 namespace RBX
 {

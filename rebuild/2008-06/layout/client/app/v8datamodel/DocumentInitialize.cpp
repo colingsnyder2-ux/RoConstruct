@@ -18,6 +18,7 @@
 #include "InsertObject.h"
 #include "CameraHistory.h"
 #include "v8tree/ServiceFind.h"
+#include "v8tree/InstanceAncestry.h"
 #include "v8xml/SerializerV2.h"
 #include <intrin.h>
 #include <sstream>

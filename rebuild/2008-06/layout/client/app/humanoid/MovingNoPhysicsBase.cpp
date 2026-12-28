@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_SIMJOB_PENDING
 #include "util/Units.h"
-#include <algorithm>
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/ModelInstance.h"
 #include "humanoid/HumanoidStates3.h"

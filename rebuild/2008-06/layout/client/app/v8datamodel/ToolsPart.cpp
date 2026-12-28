@@ -93,31 +93,4 @@ namespace RBX
 	FillToolColor::FillToolColor() {}
 
 	FillToolColor FillTool::color;
-
-	namespace Soundscape
-	{
-		Reflection::BoundProp<float, 1> SoundService::prop_dopplerscale("DopplerScale", "Data",
-		    &SoundService::dopplerscale, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
-		Reflection::BoundProp<float, 1> SoundService::prop_distancefactor("DistanceFactor", "Data",
-		    &SoundService::distancefactor, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
-		Reflection::BoundProp<float, 1> SoundService::prop_rolloffscale("RolloffScale", "Data",
-		    &SoundService::rolloffscale, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
-		Reflection::EnumPropDescriptor<SoundService, ReverbType> SoundService::prop_AmbientReverb("AmbientReverb",
-		    "Data", &SoundService::getAmbientReverb, &SoundService::setAmbientReverb,
-		    Reflection::PropertyDescriptor::STANDARD);
-
-		Reflection::BoundProp<bool, 1> SoundChannel::sound_desc_playOnRemove(
-		    "PlayOnRemove", "Behavior", &SoundChannel::playOnRemove, Reflection::PropertyDescriptor::STANDARD);
-		static Reflection::BoundFuncDesc<SoundChannel, void(void), 0> sound_playFunction(
-		    &SoundChannel::play, "Play", Reflection::FunctionDescriptor::NeedTrustedCaller);
-	}
-
-	static Reflection::BoundFuncDesc<Soundscape::SoundChannel, void(void), 0> pauseFunction(
-	    &Soundscape::SoundChannel::pause, "Pause", Reflection::FunctionDescriptor::NeedTrustedCaller);
-
-	namespace Soundscape
-	{
-		static Reflection::BoundFuncDesc<SoundChannel, void(void), 0> sound_stopFunction(
-		    &SoundChannel::stop, "Stop", Reflection::FunctionDescriptor::NeedTrustedCaller);
-	}
 }

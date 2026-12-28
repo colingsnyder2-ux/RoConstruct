@@ -465,13 +465,36 @@ namespace RBX
 			return soundId;
 		}
 
+		Reflection::BoundProp<float, 1> SoundService::prop_dopplerscale("DopplerScale", "Data",
+		    &SoundService::dopplerscale, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
+		Reflection::BoundProp<float, 1> SoundService::prop_distancefactor("DistanceFactor", "Data",
+		    &SoundService::distancefactor, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
+		Reflection::BoundProp<float, 1> SoundService::prop_rolloffscale("RolloffScale", "Data",
+		    &SoundService::rolloffscale, &SoundService::on3DSettingChanged, Reflection::PropertyDescriptor::STANDARD);
+		Reflection::EnumPropDescriptor<SoundService, ReverbType> SoundService::prop_AmbientReverb("AmbientReverb",
+		    "Data", &SoundService::getAmbientReverb, &SoundService::setAmbientReverb,
+		    Reflection::PropertyDescriptor::STANDARD);
 		Reflection::PropDescriptor<SoundChannel, SoundId> soundIdProperty("SoundId", "Data", &SoundChannel::getSoundId,
 		    &SoundChannel::setSoundId, Reflection::PropertyDescriptor::STANDARD);
+		static Reflection::PropDescriptor<SoundChannel, float> sound_desc_Volume("Volume", "Data",
+		    &SoundChannel::getVolume, &SoundChannel::setVolume, Reflection::PropertyDescriptor::STANDARD);
+		Reflection::PropDescriptor<SoundChannel, int> playCountProperty("PlayCount", "Data",
+		    &SoundChannel::getPlayCount, &SoundChannel::setPlayCount, Reflection::PropertyDescriptor::STREAMING);
+		Reflection::PropDescriptor<SoundChannel, bool> loopedProperty("Looped", "Behavior", &SoundChannel::getLooped,
+		    &SoundChannel::setLooped, Reflection::PropertyDescriptor::STANDARD);
 		static Reflection::PropDescriptor<SoundChannel, bool> isPlayingProperty(
 		    "IsPlaying", "Data", &SoundChannel::isPlaying, NULL, Reflection::PropertyDescriptor::UI);
 		// INFERRED: object name.
 		static Reflection::PropDescriptor<SoundChannel, bool> isPausedProperty(
 		    "IsPaused", "Data", &SoundChannel::isPaused, NULL, Reflection::PropertyDescriptor::UI);
+		Reflection::BoundProp<bool, 1> SoundChannel::sound_desc_playOnRemove(
+		    "PlayOnRemove", "Behavior", &SoundChannel::playOnRemove, Reflection::PropertyDescriptor::STANDARD);
+		static Reflection::BoundFuncDesc<SoundChannel, void(void), 0> sound_playFunction(
+		    &SoundChannel::play, "Play", Reflection::FunctionDescriptor::NeedTrustedCaller);
+		static Reflection::BoundFuncDesc<SoundChannel, void(void), 0> pauseFunction(
+		    &SoundChannel::pause, "Pause", Reflection::FunctionDescriptor::NeedTrustedCaller);
+		static Reflection::BoundFuncDesc<SoundChannel, void(void), 0> sound_stopFunction(
+		    &SoundChannel::stop, "Stop", Reflection::FunctionDescriptor::NeedTrustedCaller);
 
 		// 005bc610 (INFERRED name, see SoundChannel.h): sound enabled (SoundService::soundDisabled 00976fc9, the
 		// channel
@@ -624,9 +647,6 @@ namespace RBX
 				updateAmbientReverb();
 			}
 		}
-
-		static Reflection::PropDescriptor<SoundChannel, float> sound_desc_Volume("Volume", "Data",
-		    &SoundChannel::getVolume, &SoundChannel::setVolume, Reflection::PropertyDescriptor::STANDARD);
 
 		// Clamps and applies the volume.
 		void SoundChannel::setVolume(float value)

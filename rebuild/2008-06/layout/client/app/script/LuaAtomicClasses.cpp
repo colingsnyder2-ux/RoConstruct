@@ -800,54 +800,6 @@ int CoordinateFrameBridge::on_index(const G3D::CoordinateFrame& object, const ch
 	throw std::runtime_error(G3D::format("%s is not a valid member", name));
 }
 
-namespace RBX
-{
-	static Reflection::BoundFuncDesc<Instance, boost::shared_ptr<Instance>(std::string, bool), 2> func_findFirstChild(
-	    &Instance::findFirstChildByName2, "FindFirstChild", "name", "recursive", false,
-	    static_cast<Reflection::FunctionDescriptor::Security>(0));
-	static Reflection::BoundFuncDesc<Instance, boost::shared_ptr<Instance>(), 0> func_clone(
-	    &Instance::clone, "Clone", static_cast<Reflection::FunctionDescriptor::Security>(0));
-	static Reflection::BoundFuncDesc<Instance, void(), 0> func_remove(
-	    &Instance::remove, "Remove", static_cast<Reflection::FunctionDescriptor::Security>(0));
-	static Reflection::BoundFuncDesc<Instance, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(), 0>
-	    func_childrenOld(&Instance::getChildren2, "children", static_cast<Reflection::FunctionDescriptor::Security>(0));
-	static Reflection::BoundFuncDesc<Instance, boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > >(), 0>
-	    func_children(&Instance::getChildren2, "GetChildren", static_cast<Reflection::FunctionDescriptor::Security>(0));
-	static Reflection::BoundFuncDesc<Instance, bool(boost::shared_ptr<Instance>), 1> func_isDescendantOf(
-	    &Instance::isDescendentOf2, "IsDescendantOf", "ancestor",
-	    static_cast<Reflection::FunctionDescriptor::Security>(0));
-	static Reflection::BoundFuncDesc<Instance, bool(boost::shared_ptr<Instance>), 1> func_isAncestorOf(
-	    &Instance::isAncestorOf2, "IsAncestorOf", "descendant",
-	    static_cast<Reflection::FunctionDescriptor::Security>(0));
-}
-
-const RBX::Name& tag_schema_version = RBX::Name::declare("schema_version", -1);
-const RBX::Name& tag_color_map = RBX::Name::declare("color_map", -1);
-const RBX::Name& tag_color = RBX::Name::declare("color", -1);
-const RBX::Name& tag_ldraw_code = RBX::Name::declare("ldraw_code", -1);
-const RBX::Name& tag_roblox_code = RBX::Name::declare("roblox_code", -1);
-const RBX::Name& tag_part_map = RBX::Name::declare("part_map", -1);
-const RBX::Name& tag_part = RBX::Name::declare("part", -1);
-const RBX::Name& tag_name = RBX::Name::declare("name", -1);
-const RBX::Name& tag_description = RBX::Name::declare("description", -1);
-const RBX::Name& tag_ldraw_filename = RBX::Name::declare("ldraw_filename", -1);
-const RBX::Name& tag_mapping_fidelity = RBX::Name::declare("mapping_fidelity", -1);
-const RBX::Name& tag_roblox_part = RBX::Name::declare("roblox_part", -1);
-const RBX::Name& tag_shape = RBX::Name::declare("shape", -1);
-const RBX::Name& tag_form_factor = RBX::Name::declare("form_factor", -1);
-const RBX::Name& tag_size_vect3 = RBX::Name::declare("size_vect3", -1);
-const RBX::Name& tag_y_offset = RBX::Name::declare("y_offset", -1);
-
-namespace RBX
-{
-	Reflection::BoundFuncDesc<ServiceProvider, boost::shared_ptr<Instance>(std::string), 1>
-	    ServiceProvider::func_service(&ServiceProvider::findServiceByClassNameString, "service", "name",
-	        static_cast<Reflection::FunctionDescriptor::Security>(0));
-	Reflection::BoundFuncDesc<ServiceProvider, boost::shared_ptr<Instance>(std::string), 1>
-	    ServiceProvider::func_GetService(&ServiceProvider::findServiceByClassNameString, "GetService", "name",
-	        static_cast<Reflection::FunctionDescriptor::Security>(0));
-}
-
 using namespace RBX::Reflection;
 
 namespace RBX

@@ -166,4 +166,11 @@ namespace RBX
 		static size_t index = 0xffffffff;
 		return InterlockedIncrement(reinterpret_cast<LONG*>(&index));
 	}
+
+	Reflection::BoundFuncDesc<ServiceProvider, boost::shared_ptr<Instance>(std::string), 1>
+	    ServiceProvider::func_service(&ServiceProvider::findServiceByClassNameString, "service", "name",
+	        Reflection::FunctionDescriptor::NeedTrustedCaller);
+	Reflection::BoundFuncDesc<ServiceProvider, boost::shared_ptr<Instance>(std::string), 1>
+	    ServiceProvider::func_GetService(&ServiceProvider::findServiceByClassNameString, "GetService", "name",
+	        Reflection::FunctionDescriptor::NeedTrustedCaller);
 }

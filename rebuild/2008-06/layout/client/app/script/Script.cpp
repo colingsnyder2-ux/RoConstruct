@@ -5,9 +5,6 @@
 #include "script/ScriptContext.h"
 #include "LuaFunctionCom2008.h"
 #include "v8datamodel/Feature.h"
-#include "LuaBridge2008/LuaArguments2008.h"
-#include "LuaBridge2008/LuaEnumBridge2008.h"
-#include "ApplicationBaseUrl.h"
 #include "v8tree/ServiceFind.h"
 
 namespace RBX

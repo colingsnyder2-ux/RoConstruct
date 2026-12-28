@@ -169,9 +169,9 @@ void CRobloxWnd::resizeG3D(UINT, int width, int height)
 	f8b = true;
 }
 
-extern bool nativeShadowThrottle; // 00962f64 (defined in OgreRbxEntity.cpp)
+extern bool nativeShadowThrottle; // 00962f64 (defined in RbxEntity.cpp)
 
-// (the target returns "" for unknown names too). INFERRED: reduced behaviour, not byte-matched.
+// Returns a named render metric, or "" for unknown names. INFERRED: reduced behaviour.
 std::string CRobloxWnd::getMetric(const std::string& name) const
 {
 	if (name == "graphicsMode")
@@ -676,8 +676,7 @@ CRobloxWnd::~CRobloxWnd()
 	setDataModel(0);
 }
 
-// Posts a command to the main window after graphics initialisation fails.
-// Asks the main window to close down after a graphics failure.
+// Posts a command asking the main window to close down after a graphics failure.
 // INFERRED: name; the flag byte at +0xf8 belongs to the derived main window class.
 void closeAfterGraphicsFailure()
 {

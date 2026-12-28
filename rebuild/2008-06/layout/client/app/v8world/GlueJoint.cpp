@@ -82,7 +82,7 @@ namespace RBX
 	}
 
 	// Transforms a local point into world space.
-	// INFERRED: codegen analog: first point is pointToWorldSpace written out in a force-inlined helper (pointToWorldSpace for both reverses the x87 operand order).
+	// INFERRED: the first point is pointToWorldSpace written out (calling it for both reverses the x87 operand order).
 	__forceinline G3D::Vector3 gluePointWorld(const G3D::CoordinateFrame& f, const G3D::Vector3& v)
 	{
 		return G3D::Vector3(

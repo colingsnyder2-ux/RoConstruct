@@ -401,8 +401,6 @@ namespace RBX
 
 	namespace ViewNew
 	{
-		class ViewRbxGfx;
-
 		// Creates render objects for new parts and their textures.
 		void ViewRbxGfx::onWorkspaceDescendentAdded(boost::shared_ptr<Instance> instance)
 		{

@@ -19,6 +19,7 @@ namespace RBX
 {
 	char sIntValue[] = "IntValue";
 	char sBoolValue[] = "BoolValue";
+	char sDoubleValue[] = "NumberValue";
 	char sStringValue[] = "StringValue";
 	char sVector3Value[] = "Vector3Value";
 	char sCFrameValue[] = "CFrameValue";
@@ -171,6 +172,64 @@ namespace RBX
 	}
 }
 
+SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection* values);
+extern template const char* std::basic_string<char>::c_str() const;
+
+// Fills a VARIANT according to the value's type.
+void __cdecl valueToVariant(RBX::Reflection::Value* value, VARIANT* result)
+{
+	if (value->isVoid())
+	{
+		result->vt = VT_NULL;
+		return;
+	}
+	if (value->isType<int>())
+	{
+		ATL::CComVariant v(value->cast<int>());
+		v.Detach(result);
+		return;
+	}
+	if (value->isType<bool>())
+	{
+		ATL::CComVariant v(value->cast<bool>());
+		v.Detach(result);
+		return;
+	}
+	if (value->isType<float>())
+	{
+		ATL::CComVariant v(value->cast<float>());
+		v.Detach(result);
+		return;
+	}
+	if (value->isType<double>())
+	{
+		ATL::CComVariant v(value->cast<double>());
+		v.Detach(result);
+		return;
+	}
+	if (value->isType<std::string>())
+	{
+		ATL::CComVariant v(value->cast<std::string>().c_str());
+		v.Detach(result);
+		return;
+	}
+	if (value->isType<RBX::ContentId>())
+	{
+		ATL::CComVariant v(value->cast<RBX::ContentId>().c_str());
+		v.Detach(result);
+		return;
+	}
+	if (value->isType<RBX::Reflection::ValueCollection>())
+	{
+		ATL::CComVariant v(makeSafeArray(
+		    const_cast<RBX::Reflection::ValueCollection*>(&value->asRef<RBX::Reflection::ValueCollection>())));
+		v.Detach(result);
+		return;
+	}
+	result->vt = VT_EMPTY;
+}
+
+// Copies a value list into a new array of VARIANTs.
 SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection* values)
 {
 	ATL::CComSafeArray<VARIANT> array;

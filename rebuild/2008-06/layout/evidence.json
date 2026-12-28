@@ -12866,40 +12866,6 @@
    "rebuild/2008-06/gated-sources/layout_n274_client_win_Stopgap6_004622e0.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ValueDouble.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// =============================================================================",
-     "// Value__ValueDouble2008.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/value_16.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_trim3_client_app_v8datamodel_ValueDouble.cpp",
-   "rebuild/2008-06/native-classes/ValueConverter.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/reflection/Signal.cpp": {
   "build": {
    "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/signal"
@@ -14729,32 +14695,6 @@
    "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_unclassified_NativeLinkClassNames.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/SpecData.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// 00501400 (reconciled with AppUnit500Profiler.cpp, which builds it with external linkage): the target",
-     "// multiplies t1Hi through _allmul (006a16d0) by 0x100000000 and shift-subtracts t0Hi."
-    ]
-   }
-  ],
-  "sources": [
-   "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n279_client_app_unclassified_SpecData.cpp",
-   "rebuild/2008-06/native-classes/DataInit_Typed.cpp",
-   "rebuild/2008-06/native-classes/GeneratedUnfold.cpp",
-   "rebuild/2008-06/native-classes/LaneDummy.cpp"
-  ]
- },
  "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/CommandBars/CXTPControl_GetDescription.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_0042e770.cpp",
   "build": {
@@ -16051,22 +15991,6 @@
     "text": [
      "// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD",
      "// Canonicalized exact 0044a450 (std::operator<< <std::char_traits<char>>)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/LightingCharSeparator.cpp": {
-  "source": "rebuild/2008-06/native-classes/LightingCharSeparator.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS /fp:fast",
-     "// boost::char_separator<char>::operator()<string::const_iterator, string> 005dfa20 as its own unit, no afx prelude (the instance the",
-     "// original emits in the Lighting unit via token_iterator; same instantiation as Lighting2008.cpp, exact at 005dfa20)."
     ]
    }
   ]
@@ -17846,21 +17770,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/util/ListClear.cpp": {
-  "source": "rebuild/2008-06/native-classes/Fn_00561850.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /DNDEBUG /D_MBCS",
-     "// hand-written 00561850 std::list<RBX::ContentRequest>::clear(): the original expands an implicit ~ContentRequest inline (vector dtor, then ContentId), so this unit declares ContentRequest without the header's out-of-line destructor"
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/RocketTurn.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_0062e530.cpp",
   "build": {
@@ -17875,29 +17784,6 @@
      "// roc-cl: 21022",
      "// roc-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast",
      "// Native Gyro.cpp Rocket::turn, with target-observed Body/SimBody/Rocket offsets."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8tree/InstanceContainsSetParent.cpp": {
-  "source": "rebuild/2008-06/native-classes/SetParentFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// SetParentFix2008: server-exact Instance::setParent (src/2008-06/0055a8f0.cpp, 100% masked).",
-     "// Instance converted struct->class (+public:) so setParent mangles canonically (PAV) as a real",
-     "// definition - no alternatename chain for setParent itself. Remaining bridges (in the round",
-     "// aliases): propParent, event_childAdded/Removed, raisePropertyChanged, ChildSignal::fire.",
-     "// Notifier::raise definitions appended (canonical raise is inline-only).",
-     "// from server: 100% by king_originala",
-     "// roc-cl: 21022",
-     "// roc-flags: /O2 /GS- /EHsc /MD",
-     "// Native Events, CopyOnWrite, Boost and STL operations preserve notification/ownership lifetimes.",
-     "// Unused native APIs are omitted; all accessed member offsets are compile-asserted."
     ]
    }
   ]
@@ -17932,12 +17818,6 @@
    "rebuild/2008-06/native-classes/FunctorInst_004d8760.cpp",
    "rebuild/2008-06/native-classes/AutoRecover_004db4f0.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfxQuad.cpp": {
-  "source": "rebuild/2008-06/native-classes/QuadFix2008.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/win/CObjectBrowserOnSize.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_004339d0.cpp",
