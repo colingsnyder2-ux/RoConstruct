@@ -1,7 +1,6 @@
 // RootInstance.cpp
 // Model root that decides where inserted objects go and drags them into place.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT
 #include "tool/Dragger.h"
 #include "tool/MegaDragger.h"
 #include "tool/DragUtilities.h"

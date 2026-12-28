@@ -1,7 +1,6 @@
 // Value.cpp
 // Conversions of reflected values between strings and typed values such as mesh IDs.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #include "v8datamodel/Value.h"
 #include "util/Sound.h"
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h" // first: MFC/ATL before windows.h; CLuaFunction

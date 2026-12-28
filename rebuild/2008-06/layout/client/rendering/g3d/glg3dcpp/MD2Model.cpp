@@ -1,7 +1,6 @@
 // MD2Model.cpp
 // G3D loader and renderer for Quake 2 MD2 models.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #line 1 ".\\glg3dcpp\\MD2Model.cpp"
 /**
  @file MD2Model.cpp

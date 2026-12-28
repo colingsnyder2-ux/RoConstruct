@@ -1,8 +1,6 @@
 // OgreVisualEngine.cpp
 // Sets up the Ogre renderer and culls, orders and throttles the world entity's parts.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 // Ogre::VisualEngine: Roblox's owner of the Ogre Root, scene manager, camera and render window.
 // INFERRED: +0x1c (4 bytes of the frame history) is never read or written; size 0x808 requires it.
 #include <G3D/Vector3.h>

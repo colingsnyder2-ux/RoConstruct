@@ -1,8 +1,6 @@
 // Widget.cpp
 // Base GUI widget: mouse event routing and hover/pressed drawing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/widget-rect-2008
 #include "gui/Widget.h"
 
 namespace RBX

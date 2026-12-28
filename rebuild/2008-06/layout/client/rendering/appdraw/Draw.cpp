@@ -1,13 +1,11 @@
 // Draw.cpp
 // Debug and editor drawing: G3D shapes, selection boxes, drag handles and joint markers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #include "G3D/Box.h"
 #include "G3D/Capsule.h"
 #include "G3D/Cylinder.h"
 #include "GLG3D/Draw.h"
 #include "GLG3D/RenderDevice.h"
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string
 #include "AppDraw/Draw.h"
 #include "tool/SurfaceTool.h"
 #include "AppDraw/DrawAdorn.h"

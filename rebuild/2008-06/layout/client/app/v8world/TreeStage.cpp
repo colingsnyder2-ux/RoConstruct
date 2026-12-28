@@ -9,7 +9,6 @@
 #define NATIVE_CLUMP_DECL
 #include "v8world/AssemblyLayout.h"
 #include "v8world/JointSort.h"
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}
 
 namespace RBX
 {

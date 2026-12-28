@@ -1,7 +1,6 @@
 // Selection.cpp
 // Selection service: the list of selected instances and change notifications.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /U_RELEASEASSERT
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/BrickColor.h"
 #include "v8datamodel/ModelInstance.h"

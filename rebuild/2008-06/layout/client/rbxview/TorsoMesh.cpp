@@ -1,7 +1,6 @@
 // TorsoMesh.cpp
 // Builds the tapered character torso mesh for surfaces, decals and textures.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #include "ViewNew/TorsoMesh.h"
 #include "ViewNew/QuadVolumeFace.h"
 #include "util/GuidRegistry.h"

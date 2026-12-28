@@ -1,7 +1,6 @@
 // Tonemap.cpp
 // G3D tone mapping and bloom post processing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #include <GLG3D/ToneMap.h>
 #include <GLG3D/Draw.h>
 #include <G3D/Rect2D.h>

@@ -544,8 +544,6 @@ int RenderStats::aggregatedChunkCount = 0;
 int RenderStats::aggregateChunkCount = 0;
 #pragma float_control(pop)
 
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
-
 namespace Ogre
 {
 	// INFERRED name: converts a G3D::Color4 to a ColourValue.

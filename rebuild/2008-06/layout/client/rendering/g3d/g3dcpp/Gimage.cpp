@@ -1,7 +1,6 @@
 // Gimage.cpp
 // G3D image loading, saving and format conversion.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/g3d-6.09/source/png
 #line 1 ".\\G3Dcpp\\GImage.cpp"
 /**
   @file GImage.cpp

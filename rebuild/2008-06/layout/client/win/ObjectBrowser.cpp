@@ -1,7 +1,6 @@
 // ObjectBrowser.cpp
 // The Object Browser: class tree, member list and declaration view built from reflection.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "reflection/Metadata.h"
 #include "RobloxResource.h"
 #include "CObjectBrowser.h"

@@ -1,7 +1,6 @@
 // PVInstance.cpp
 // PVInstance: shared base for placeable objects, their controllers and top-level parent.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/UserController.h"
 #include "v8tree/ServiceFind.h"

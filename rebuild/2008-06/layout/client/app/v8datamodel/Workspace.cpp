@@ -1,7 +1,6 @@
 // Workspace.cpp
 // Workspace: world stepping, camera, mouse commands, input, 3D adornments, COM errors and stats.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "v8datamodel/Workspace.h"
 #include "StandardVerbs.h"
 #include "tool/ModelTools.h"

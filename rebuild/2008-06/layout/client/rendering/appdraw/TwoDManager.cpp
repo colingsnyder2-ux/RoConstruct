@@ -1,7 +1,6 @@
 // TwoDManager.cpp
 // Batches and draws 2D quads, lines and text overlays through Ogre.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #include <OgreRoot.h>
 #include <OgreRenderSystem.h>
 #include <OgreHardwareBufferManager.h>

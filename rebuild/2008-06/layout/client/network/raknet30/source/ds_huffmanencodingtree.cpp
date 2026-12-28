@@ -1,7 +1,6 @@
 // ds_huffmanencodingtree.cpp
 // RakNet library: Huffman encoding and decoding tree.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /EHsc /MD /GS-
 #include "DS_HuffmanEncodingTree.h"
 #include "DS_Queue.h"
 #include "BitStream.h"

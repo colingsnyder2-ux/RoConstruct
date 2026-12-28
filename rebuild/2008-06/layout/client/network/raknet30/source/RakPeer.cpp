@@ -1684,7 +1684,6 @@ bool RakPeer::ValidSendTarget(SystemAddress systemAddress, bool broadcast)
 }
 #pragma float_control(precise, off, push)
 #include <BitStream.h>
-// native-flags: /I{headers}/../layout/client/network/raknet30/source /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../layout/libraries/raknet30-2008/Source /fp:fast /U_RELEASE /I{headers}/../layout/client/network/raknet30/source /I{headers}/../layout/libraries/raknet30-2008/Source
 #include "RSACrypt.h"
 
 void RakPeer::SetPerConnectionOutgoingBandwidthLimit(unsigned maxBitsPerSecond)

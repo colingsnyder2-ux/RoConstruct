@@ -1,7 +1,6 @@
 // Commands.cpp
 // Studio menu commands: camera, selection, editing, grouping, joints, run control and controllers.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS
 #include "StandardVerbs.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"

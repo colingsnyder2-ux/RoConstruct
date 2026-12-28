@@ -1,7 +1,6 @@
 // TextureProxy.cpp
 // Lazily loaded textures: tinting, colour atlases, scaled disk cache and cleanup.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include
 #include "RenderLib/TextureProxy2008.h"
 #include "OgreRbx/VisualEngine2008.h"
 #include <OgreTextureManager.h>

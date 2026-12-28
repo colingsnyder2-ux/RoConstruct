@@ -1,7 +1,6 @@
 // VAR.cpp
 // G3D vertex arrays stored in video memory.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast
 #line 1 ".\\glg3dcpp\\VAR.cpp"
 /**
  @file VAR.cpp
