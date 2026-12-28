@@ -1,10 +1,1 @@
-BrowserView.cpp
-CRobloxDoc.cpp
-PropertyGridItems2008.cpp
-RobloxView.cpp
-CRobloxTreeCtrl.cpp
-COutputView.cpp
-CInstanceExplorer.cpp
-ObjectBrowser.cpp
-InsertDecal.cpp
-InsertObject.cpp
+client/win/
