@@ -132,7 +132,7 @@ void CRobloxWnd::OnSizeMessage(UINT type, int cx, int cy)
 	if (cx > 0 && cy > 0 && cx <= 0x2000 && cy <= 0x2000)
 	{
 		Default();
-		if (mode_5c == 2)
+		if (graphicsMode == CRenderSettings::OpenGLStable)
 			resizeG3D(type, cx, cy);
 		else
 			OnSize(type, cx, cy);
@@ -173,7 +173,7 @@ void CRobloxWnd::resizeG3D(UINT, int width, int height)
 		G3D::Rect2D r = G3D::Rect2D::xywh(0.0f, 0.0f, static_cast<float>(dev->width()), static_cast<float>(dev->height()));
 		renderDevice->setViewport(r);
 	}
-	f8b = true;
+	forceSwap = true;
 }
 
 extern bool nativeShadowThrottle;
@@ -193,7 +193,7 @@ std::string CRobloxWnd::getMetric(const std::string& name) const
 	if (name == "graphicsMode")
 	{
 		return RBX::Reflection::EnumDesc<CRenderSettings::GraphicsMode>::singleton().convertToString(
-		    reinterpret_cast<const CRenderSettings::GraphicsMode&>(mode_5c));
+		    reinterpret_cast<const CRenderSettings::GraphicsMode&>(graphicsMode));
 	}
 	else if (name == "FRM")
 	{
@@ -317,9 +317,9 @@ namespace
 // Draws one frame, guarding against reentry.
 void CRobloxWnd::draw(bool arg)
 {
-	if (f89)
+	if (drawing)
 		return;
-	FlagGuard guard(&f89);
+	FlagGuard guard(&drawing);
 
 	if (!dataModelPtr.get())
 	{
@@ -334,7 +334,7 @@ void CRobloxWnd::draw(bool arg)
 	else
 	{
 		RBX::guiContentProvider = dataModelPtr->create<RBX::ContentProvider>();
-		if (mode_5c == 2)
+		if (graphicsMode == CRenderSettings::OpenGLStable)
 			render(arg);
 		else
 			doRender(arg);
@@ -375,21 +375,21 @@ bool CRobloxWnd::tryPaint()
 		}
 		else
 		{
-			RBX::Profiling::Mark mark(*source_98, true);
+			RBX::Profiling::Mark mark(*renderProfiler, true);
 			swapBuffers();
 			renderDevice->beginFrame();
 			draw(true);
 			drawn = true;
 			renderDevice->endFrame();
-			f8a = true;
-			if (f8b || !prop_delaySwapBuffer.getValue(&CRenderSettings::singleton()) || !dataModelPtr->isRunState())
+			swapPending = true;
+			if (forceSwap || !prop_delaySwapBuffer.getValue(&CRenderSettings::singleton()) || !dataModelPtr->isRunState())
 			{
 				swapBuffers();
-				f8b = false;
+				forceSwap = false;
 			}
-			if (flag_80)
+			if (meshFlushPending)
 			{
-				flag_80 = false;
+				meshFlushPending = false;
 				RBX::RenderBase::Mesh::flushVAR();
 			}
 		}
@@ -441,7 +441,7 @@ bool CRobloxWnd::repaintIfResized()
 void CRobloxWnd::OnPaint()
 {
 	bool handled;
-	if (mode_5c == 2)
+	if (graphicsMode == CRenderSettings::OpenGLStable)
 		handled = tryPaint();
 	else
 		handled = repaintIfResized();
@@ -527,11 +527,11 @@ void CRobloxWnd::handle(int code)
 // Presents the back buffer if a frame is pending.
 void CRobloxWnd::swapBuffers()
 {
-	if (f8a)
+	if (swapPending)
 	{
 		StopwatchScope scope(viewBase->getRenderStats().swapBuffer);
 		adorn->swapGLBuffers();
-		f8a = false;
+		swapPending = false;
 	}
 }
 
@@ -579,7 +579,7 @@ int CRobloxWnd::OnCreate(LPCREATESTRUCT cs)
 // Shuts down whichever renderer is in use.
 void CRobloxWnd::releaseRenderer()
 {
-	if (mode_5c == 2)
+	if (graphicsMode == CRenderSettings::OpenGLStable)
 	{
 		shutdownGraphics();
 		return;
@@ -655,11 +655,11 @@ extern "C" float g_009326f8 = 1.0f;
 // Creates the G3D or Ogre renderer and lowers a detail factor on low video memory.
 void CRobloxWnd::createRenderer(int width, int height)
 {
-	if (mode_5c == 2)
+	if (graphicsMode == CRenderSettings::OpenGLStable)
 		initG3DRenderer(width, height);
 	else
 		initRbxGfxRenderer(width, height);
-	RBX::renderMode = (mode_5c == 2);
+	RBX::renderMode = (graphicsMode == CRenderSettings::OpenGLStable);
 	if (static_cast<int>(Ogre::getVideoMemory()) < 0x1ab3f00)
 		g_009326f8 = 0.5f;
 }
@@ -688,7 +688,7 @@ void CRobloxWnd::OnKillFocus(CWnd* newWnd)
 // Suppresses background erase unless enabled.
 BOOL CRobloxWnd::OnEraseBkgnd(CDC* pDC)
 {
-	if (flag_a8)
+	if (eraseBackground)
 		return CWnd::OnEraseBkgnd(pDC);
 	return TRUE;
 }
@@ -699,23 +699,23 @@ IMPLEMENT_DYNAMIC(CRobloxWnd, CWnd)
 
 // Initializes renderer state and the latched graphics mode.
 CRobloxWnd::CRobloxWnd(int arg)
-    : flag_80(true),
-      f88(static_cast<unsigned char>(arg)),
-      f89(0),
-      f8a(0),
-      f8b(1),
+    : meshFlushPending(true),
+      wantAlpha(static_cast<unsigned char>(arg)),
+      drawing(0),
+      swapPending(0),
+      forceSwap(1),
       pendingThrottle(666.0),
-      source_98(new RBX::Profiling::CodeProfiler("Render")),
-      flag_9c(false),
+      renderProfiler(new RBX::Profiling::CodeProfiler("Render")),
+      noUserInput(false),
       renderThreadId(0),
       adorn(0),
-      flag_a8(false),
+      eraseBackground(false),
       visualEngine(0)
 {
-	retries_60 = 0;
-	mode_5c = CRenderSettings::singleton().getLatchedGraphicsMode();
-	if (mode_5c == 1)
-		mode_5c = 3;
+	rendererRetries = 0;
+	graphicsMode = CRenderSettings::singleton().getLatchedGraphicsMode();
+	if (graphicsMode == CRenderSettings::AutoGraphicsMode)
+		graphicsMode = CRenderSettings::Direct3DExperimental;
 }
 
 ATL::CCriticalSection throttleCriticalSection;
@@ -765,7 +765,7 @@ void CRobloxWnd::createRenderDevice(G3D::GWindow* window)
 	}
 	RBX::Render::SpecData::glLoaded = true;
 	renderDevice->setSwapBuffersAutomatically(false);
-	if (f88)
+	if (wantAlpha)
 		renderDevice->enableAlphaWrite();
 	if (glGetError() != 0)
 	{
@@ -780,7 +780,7 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
 	settings.width = width;
 	settings.height = height;
 	settings.depthBits = 24;
-	settings.alphaBits = f88 ? 8 : 0;
+	settings.alphaBits = wantAlpha ? 8 : 0;
 	settings.stencilBits = 8;
 	settings.rgbBits = 8;
 	settings.fsaaSamples = CRenderSettings::aaSamples;
@@ -816,13 +816,13 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
 	}
 	catch (std::exception& e)
 	{
-		if (retries_60 == 0 &&
+		if (rendererRetries == 0 &&
 		    CRenderSettings::singleton().getLatchedGraphicsMode() == CRenderSettings::AutoGraphicsMode)
 		{
-			++retries_60;
+			++rendererRetries;
 			RBX::StandardOut::singleton()->print(
 			    RBX::MESSAGE_WARNING, "OpenGL-G3D failed: \"%s\". Trying RbxGfx.", e.what());
-			mode_5c = 3;
+			graphicsMode = CRenderSettings::Direct3DExperimental;
 			initRbxGfxRenderer(width, height);
 		}
 		else
@@ -921,7 +921,7 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 	settings.stencilBits = 8;
 	settings.rgbBits = 8;
 	settings.depthBits = 24;
-	settings.alphaBits = f88 ? 8 : 0;
+	settings.alphaBits = wantAlpha ? 8 : 0;
 	settings.fsaaSamples = CRenderSettings::aaSamples;
 
 	CClientDC dc(this);
@@ -994,18 +994,18 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 				antialiasing = 2;
 				break;
 		}
-		visualEngine->initialize(mode_5c != CRenderSettings::Direct3D9, m_hWnd, rect.Width(), rect.Height(),
+		visualEngine->initialize(graphicsMode != CRenderSettings::Direct3DExperimental, m_hWnd, rect.Width(), rect.Height(),
 		    antialiasing, MainLogManager::getMainLogManger()->MakeLogFileName("gfx"));
 	}
 	catch (std::exception& e)
 	{
-		if (retries_60 == 0 &&
+		if (rendererRetries == 0 &&
 		    CRenderSettings::singleton().getLatchedGraphicsMode() == CRenderSettings::AutoGraphicsMode)
 		{
-			++retries_60;
+			++rendererRetries;
 			RBX::StandardOut::singleton()->print(
 			    RBX::MESSAGE_WARNING, "Direct3D error: \"%s\". Trying OpenGL stable.", e.what());
-			mode_5c = CRenderSettings::Direct3D11;
+			graphicsMode = CRenderSettings::OpenGLStable;
 			createRenderer(width, height);
 			return;
 		}
@@ -1115,11 +1115,11 @@ void CRobloxWnd::setDataModel(void* document)
 		if (dataModelPtr)
 		{
 			RBX::DataModel::Lock lock(dataModelPtr);
-			if (!flag_9c)
+			if (!noUserInput)
 				userInput.reset(new RBX::DxUserInput(this, dataModelPtr.get()));
 			runService = RBX::shared_from(RBX::ServiceProvider::create<RBX::RunService>(dataModelPtr.get()));
 			CRenderSettings::singleton().checkProfile(false);
-			if (mode_5c == 2)
+			if (graphicsMode == CRenderSettings::OpenGLStable)
 				attachG3DAdorn();
 			else
 				attachRbxGfxAdorn();
@@ -1134,7 +1134,7 @@ void CRobloxWnd::setDataModel(void* document)
 			renderStatsItem = RBX::Creatable<RBX::Instance>::create<RenderStatsItem>(&viewBase->getRenderStats());
 			renderStatsItem->setName("Render");
 			renderStatsItem->setParent(statsService);
-			static_cast<RBX::Stats::Item*>(renderStatsItem.get())->createBoundChildItem(*source_98);
+			static_cast<RBX::Stats::Item*>(renderStatsItem.get())->createBoundChildItem(*renderProfiler);
 			runService->addRunView(this);
 		}
 	}
@@ -1261,7 +1261,7 @@ void CRobloxWnd::applyPendingThrottle()
 		float distance =
 		    (cameraFrame.translation - dataModelPtr->getWorkspace()->getCamera()->getCameraFocus().translation)
 		        .length();
-		if ((mode_5c == 4 || mode_5c == 3) && Ogre::sRoot && Ogre::sRoot->getRenderSystem() &&
+		if ((graphicsMode == CRenderSettings::OpenGLExperimental || graphicsMode == CRenderSettings::Direct3DExperimental) && Ogre::sRoot && Ogre::sRoot->getRenderSystem() &&
 		    !Ogre::sRoot->getRenderSystem()->getCapabilities()->hasCapability(Ogre::RSC_VERTEX_PROGRAM))
 			RBX::shadowsEnabled = false;
 		viewBase->updateSettings(shadingQuality, meshDetail, RBX::shadowsEnabled, distance);

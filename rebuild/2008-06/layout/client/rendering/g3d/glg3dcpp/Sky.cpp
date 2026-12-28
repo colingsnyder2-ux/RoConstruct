@@ -669,7 +669,7 @@ namespace G3D
 		if (n != star.size())
 		{
 			star.resize(n);
-			starIntensity.resize(n);
+			starIntensity.resize(star.size());
 			for (int i = star.size() - 1; i >= 0; --i)
 			{
 				star[i] = Vector4(Vector3::random(), 0.0f);

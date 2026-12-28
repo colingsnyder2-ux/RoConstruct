@@ -50,7 +50,7 @@ inline RBX::VerbContainer* workspaceVerbs(RBX::Workspace* workspace)
 
 // The original re-reads both on every use; caching them in locals changes the code.
 #define DOC() RobloxDocument()
-#define DM() const_cast<RBX::DataModel*>(owner_170.get())
+#define DM() const_cast<RBX::DataModel*>(dataModel.get())
 
 // Attaches the view to the document's data model and creates its verbs.
 void CRobloxView::OnInitialUpdate()
@@ -59,11 +59,11 @@ void CRobloxView::OnInitialUpdate()
 	{
 		detachDataModel();
 		window.setDataModel(0);
-		owner_170.reset();
+		dataModel.reset();
 		CView::OnInitialUpdate();
 		window.setDataModel(DOC()->workspace);
-		owner_170 = DOC()->workspace->getDataModel();
-		RBX::DataModel::Lock lock(owner_170);
+		dataModel = DOC()->workspace->getDataModel();
+		RBX::DataModel::Lock lock(dataModel);
 		if (toolboxPane)
 		{
 			IDispatch** site = &toolboxPane->external.p;
@@ -77,8 +77,8 @@ void CRobloxView::OnInitialUpdate()
 				*site = workspace;
 			}
 		}
-		RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>::connect(owner_170.get(), this);
-		RBX::Notifier<RBX::ServiceProvider, RBX::ServiceRemoving>::connect(owner_170.get(), this);
+		RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>::connect(dataModel.get(), this);
+		RBX::Notifier<RBX::ServiceProvider, RBX::ServiceRemoving>::connect(dataModel.get(), this);
 		setVerbParent(workspaceVerbs(DM()->getWorkspace()));
 		insertModelVerb.reset(new InsertModelFromRobloxVerb(this, DM()));
 		helpCommand.reset(new HelpCommand(this, DM()));
@@ -159,7 +159,7 @@ void CRobloxView::OnUpdateToolboxCheck(CCmdUI* ui)
 
 boost::shared_ptr<const RBX::DataModel> CRobloxView::getDataModel() const
 {
-	return owner_170;
+	return dataModel;
 }
 
 // Sets the active document and render window on view activation.
@@ -206,19 +206,19 @@ void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceAdded event)
 // Removes verbs and listeners and releases the data model.
 void CRobloxView::detachDataModel()
 {
-	RBX::DataModel::Lock lock(owner_170);
+	RBX::DataModel::Lock lock(dataModel);
 	helpCommand.reset();
 	insertModelVerb.reset();
 	fullscreenVerb.reset();
 	ideModeVerb.reset();
 	lockPlayModeVerb.reset();
 	RBX::Listener<RBX::ServiceProvider, RBX::ServiceAdded>* added = this;
-	if (owner_170.get())
-		owner_170->RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>::removeListener(added);
+	if (dataModel.get())
+		dataModel->RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>::removeListener(added);
 	RBX::Listener<RBX::ServiceProvider, RBX::ServiceRemoving>* removing =
 	    &static_cast<RBX::Listener<RBX::ServiceProvider, RBX::ServiceRemoving>&>(*this);
-	if (owner_170.get())
-		owner_170->RBX::Notifier<RBX::ServiceProvider, RBX::ServiceRemoving>::removeListener(removing);
+	if (dataModel.get())
+		dataModel->RBX::Notifier<RBX::ServiceProvider, RBX::ServiceRemoving>::removeListener(removing);
 	RBX::Network::Players* players = RBX::ServiceProvider::find<RBX::Network::Players>(getDataModel().get());
 	if (players)
 		players->RBX::Notifier<RBX::Network::Players, RBX::SuperSafeChanged>::removeListener(
@@ -407,7 +407,7 @@ LRESULT CRobloxView::updateReflector(WPARAM, LPARAM)
 {
 	if (m_hWnd)
 	{
-		RBX::DataModel::Lock lock(owner_170);
+		RBX::DataModel::Lock lock(dataModel);
 		bool show = false;
 		RBX::Network::Players* players = RBX::ServiceProvider::find<RBX::Network::Players>(getDataModel().get());
 		if (players)

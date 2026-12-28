@@ -285,56 +285,7 @@ namespace RBX
 			key.QueryDWORDValue("SkipTrustCheck", value);
 		skipTrustCheck = value != 0;
 	}
-}
 
-// Reports whether Windows is Vista or newer.
-static __forceinline bool isVistaOrLater()
-{
-	OSVERSIONINFOA v;
-	memset(&v.dwMajorVersion, 0, 0x90);
-	v.dwOSVersionInfoSize = sizeof(v);
-	GetVersionExA(&v);
-	return v.dwMajorVersion >= 6;
-}
-
-struct HttpNegotiation
-{
-	std::string token;
-	std::string negotiate(const char* address, const char* suggestion);
-};
-
-// On Vista, negotiates an authentication ticket for a URL and returns it.
-std::string HttpNegotiation::negotiate(const char* address, const char* suggestion)
-{
-	try
-	{
-		static bool vista = isVistaOrLater();
-		if (!vista)
-			return std::string("");
-		std::string result;
-		std::string url(address);
-		{
-			if (suggestion)
-			{
-				url += "?suggest=";
-				url += suggestion;
-			}
-			RBX::Http http(url.c_str());
-			http.additionalHeaders = "RBXAuthenticationNegotiation:";
-			http.additionalHeaders += token;
-			http.additionalHeaders += "\r\n";
-			http.get(result);
-		}
-		return result;
-	}
-	catch (...)
-	{
-		return std::string("");
-	}
-}
-
-namespace RBX
-{
 	extern char acceptGzipHeader[];
 
 	struct InternetHandle

@@ -968,20 +968,20 @@ void setCommandLineBaseUrl(CString value)
 // Handles each command line argument and its pending values.
 void CRobloxCommandLineInfo::ParseParam(const char* parameter, BOOL flag, BOOL last)
 {
-	if (flag28)
+	if (expectBaseUrl)
 	{
 		setCommandLineBaseUrl(parameter);
-		flag28 = false;
+		expectBaseUrl = false;
 		ParseLast(last);
 		return;
 	}
-	if (flag29)
+	if (expectScript)
 	{
 		{
 			std::string value(parameter);
 			files.push_back(value);
 		}
-		flag29 = false;
+		expectScript = false;
 		ParseLast(last);
 		return;
 	}
@@ -1001,13 +1001,13 @@ void CRobloxCommandLineInfo::ParseParam(const char* parameter, BOOL flag, BOOL l
 		}
 		if (CString("BaseUrl").CompareNoCase(parameter) == 0)
 		{
-			flag28 = true;
+			expectBaseUrl = true;
 			ParseLast(last);
 			return;
 		}
 		if (CString("Script").CompareNoCase(parameter) == 0)
 		{
-			flag29 = true;
+			expectScript = true;
 			ParseLast(last);
 			return;
 		}
@@ -1017,8 +1017,8 @@ void CRobloxCommandLineInfo::ParseParam(const char* parameter, BOOL flag, BOOL l
 
 // Joins the arguments into one command line string and initialises flags.
 CRobloxCommandLineInfo::CRobloxCommandLineInfo()
-    : flag28(false),
-      flag29(false),
+    : expectBaseUrl(false),
+      expectScript(false),
       flag2a(false),
       flag2b(false),
       flag2c(false),

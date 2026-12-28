@@ -15,7 +15,7 @@ IMPLEMENT_DYNAMIC(CSecureHtmlView, CHtmlView)
 
 CSecureHtmlView::CSecureHtmlView()
 {
-	flag_f4 = false;
+	restrictDownloads = false;
 }
 
 CSecureHtmlView::~CSecureHtmlView() {}
@@ -25,7 +25,7 @@ BOOL CSecureHtmlView::OnAmbientProperty(COleControlSite* site, DISPID dispid, VA
 {
 	if (dispid != DISPID_AMBIENT_DLCONTROL)
 		return CHtmlView::OnAmbientProperty(site, dispid, var);
-	if (flag_f4)
+	if (restrictDownloads)
 	{
 		var->vt = VT_I4;
 		var->lVal = DLCTL_DLIMAGES | DLCTL_VIDEOS | DLCTL_NO_JAVA | DLCTL_NO_RUNACTIVEXCTLS | DLCTL_NO_DLACTIVEXCTLS |

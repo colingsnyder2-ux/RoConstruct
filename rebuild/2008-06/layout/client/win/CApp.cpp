@@ -3,6 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CApp2008.h"
 #include "util/ContentProvider.h"
+#include "util/Http.h"
 #include <atlutil.h>
 #include "v8datamodel/DebugSettings.h"
 #include "ErrorUploaderState.h"
@@ -35,6 +36,16 @@ STDMETHODIMP CApp::get_ID(BSTR* pVal)
 // INFERRED: free function at 0x004060d0, cdecl, returns CString by hidden pointer (global namespace).
 CString applicationBaseUrl();
 
+// Reports whether Windows is Vista or newer.
+static bool isVistaOrLater()
+{
+	OSVERSIONINFOA v;
+	memset(&v.dwMajorVersion, 0, 0x90);
+	v.dwOSVersionInfoSize = sizeof(v);
+	GetVersionExA(&v);
+	return v.dwMajorVersion >= 6;
+}
+
 struct HttpNegotiation
 {
 	std::string token;
@@ -42,6 +53,36 @@ struct HttpNegotiation
 	__declspec(noinline) ~HttpNegotiation() {}
 	std::string negotiate(const char* address, const char* suggestion);
 };
+
+// On Vista, negotiates an authentication ticket for a URL and returns it.
+std::string HttpNegotiation::negotiate(const char* address, const char* suggestion)
+{
+	try
+	{
+		static bool vista = isVistaOrLater();
+		if (!vista)
+			return "";
+		std::string result;
+		{
+			std::string url(address);
+			if (suggestion)
+			{
+				url += "?suggest=";
+				url += suggestion;
+			}
+			RBX::Http http(url.c_str());
+			http.additionalHeaders = "RBXAuthenticationNegotiation:";
+			http.additionalHeaders += token;
+			http.additionalHeaders += "\r\n";
+			http.get(result);
+		}
+		return result;
+	}
+	catch (...)
+	{
+		return "";
+	}
+}
 
 // Logs the web view into the site using an authentication URL and ticket.
 STDMETHODIMP CApp::RobloxAuthenticate(BSTR url, BSTR ticket)
