@@ -41,7 +41,8 @@ CString applicationBaseUrl();
 struct HttpNegotiation
 {
 	std::string token;
-	HttpNegotiation(const char* host) : token(host) {}
+	__declspec(noinline) HttpNegotiation(const char* host) : token(host) {}
+	__declspec(noinline) ~HttpNegotiation() {}
 	std::string negotiate(const char* address, const char* suggestion);
 };
 
@@ -173,7 +174,7 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 		{
 			case NoWindowType:
 			{
-				ATL::CComObject<CWorkspace>* object = NULL;
+				ATL::CComObject<CWorkspace>* object;
 				hr = createWorkspaceObject(&object, 0);
 				if (hr)
 					return reportWorkspaceSiteError(browserAppClass, "Couldn't create workspace", hr);
@@ -267,8 +268,7 @@ HRESULT IObjectSafetyRobloxImpl<CApp, 1>::checkSite()
 		{
 			CString message;
 			message.Format("Untrusted Site: %s", CString(url));
-			const char* (CString::*convert)() const = &CString::operator const char*;
-			return reportWorkspaceSiteError(browserAppClass, (message.*convert)(), result);
+			return reportWorkspaceSiteError(browserAppClass, message, result);
 		}
 	}
 	return S_OK;

@@ -386,7 +386,6 @@ bool RBX::Network::Players::superSafeOn() const
 
 using namespace RBX::Reflection;
 
-template class BoundFuncDesc<Network::Server, int(void), 0>;
 template class BoundFuncDesc<Instance, bool(boost::shared_ptr<Instance>), 1>;
 template class BoundFuncDesc<Lighting, float(void), 0>;
 template class BoundFuncDesc<PartInstance, float(void), 0>;

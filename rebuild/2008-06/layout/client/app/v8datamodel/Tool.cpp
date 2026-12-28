@@ -479,12 +479,12 @@ namespace RBX
 		return mouse;
 	}
 
-	void Tool::activate()
+	__declspec(noinline) void Tool::activate()
 	{
 		setFrontendActivationState(frontendActivationState + (frontendActivationState % 2) + 1);
 	}
 
-	void Tool::deactivate()
+	__declspec(noinline) void Tool::deactivate()
 	{
 		setFrontendActivationState(frontendActivationState + ((frontendActivationState + 1) % 2) + 1);
 	}

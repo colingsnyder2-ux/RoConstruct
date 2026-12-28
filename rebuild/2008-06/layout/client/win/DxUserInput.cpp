@@ -749,6 +749,8 @@ void wrapMouseWindowed(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, 
 	c.y = y;
 }
 
+boost::shared_ptr<RBX::DataModel> getActiveDocDataModel() throw();
+
 // False only when in game layout and the ToggleToolbox verb is unchecked.
 bool isToolboxVisible()
 {

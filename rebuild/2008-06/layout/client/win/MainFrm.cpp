@@ -1093,7 +1093,7 @@ static __forceinline RBX::HistoryItem* findHistoryItem(RBX::HistoryRecord* recor
 	return it != record->end() ? &it->second : NULL;
 }
 
-boost::shared_ptr<RBX::DataModel> getActiveDataModel();
+boost::shared_ptr<RBX::DataModel> getActiveDataModel() throw();
 
 // Sets the fill color from the toolbar color selector.
 void CMainFrame::OnColorSelector(NMHDR* notification, LRESULT* result)

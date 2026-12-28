@@ -332,14 +332,11 @@ bool CRobloxWnd::repaintIfResized()
 		bool needInvalidate = false;
 		{
 			CPaintDC dc(this);
-			int left = dc.m_ps.rcPaint.left;
-			int top = dc.m_ps.rcPaint.top;
-			int right = dc.m_ps.rcPaint.right;
-			int bottom = dc.m_ps.rcPaint.bottom;
-			if (right != 0 || left != 0 || top != 0 || bottom != 0)
+			RECT rc = dc.m_ps.rcPaint;
+			if (rc.right != 0 || rc.left != 0 || rc.top != 0 || rc.bottom != 0)
 			{
-				if ((right - left + 1) < (int)visualEngine->renderTarget->getWidth() ||
-				    (bottom - top + 1) < (int)visualEngine->renderTarget->getHeight())
+				if ((rc.right - rc.left + 1) < (int)visualEngine->renderTarget->getWidth() ||
+				    (rc.bottom - rc.top + 1) < (int)visualEngine->renderTarget->getHeight())
 				{
 					visualEngine->renderTarget->getWidth();
 					visualEngine->renderTarget->getHeight();
@@ -350,12 +347,8 @@ bool CRobloxWnd::repaintIfResized()
 		if (needInvalidate)
 		{
 			CWnd* top = this;
-			CWnd* p = CWnd::FromHandle(::GetParent(top->m_hWnd));
-			while (p)
-			{
-				top = p;
-				p = CWnd::FromHandle(::GetParent(top->m_hWnd));
-			}
+			while (top->GetParent())
+				top = top->GetParent();
 			::InvalidateRgn(top->m_hWnd, NULL, FALSE);
 			parentInvalidated = true;
 			return false;

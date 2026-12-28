@@ -556,18 +556,19 @@ namespace RBX
 		if (text.size() > 0)
 		{
 			G3D::Rect2D viewport = adorn->getViewport();
-			G3D::Vector2 center = viewport.center();
 			int w = (int)viewport.width();
+			G3D::Vector2 center = viewport.center();
 			int fontSize = (int)(w * 0.02f);
 			float halfW = viewport.width() * 0.3f;
 			G3D::Vector2 halfSize(halfW, halfW * 0.3f);
-
 			G3D::Vector2 lo = center - halfSize;
 			G3D::Vector2 hi = center + halfSize;
-			adorn->rect2d(G3D::Rect2D::xyxy(lo, hi), GuiItem::translucentBackdrop());
+			G3D::Rect2D box = G3D::Rect2D::xyxy(lo, hi);
+			adorn->rect2d(box, GuiItem::translucentBackdrop());
 
 			const G3D::Vector3& m = G3D::Vector3::minFinite();
-			adorn->outlineRect2d(G3D::Rect2D::xyxy(lo, hi), 2.0f, G3D::Color4(G3D::Color3(m.x, m.y, m.z), 1.0f));
+			G3D::Rect2D outline = G3D::Rect2D::xyxy(lo, hi);
+			adorn->outlineRect2d(outline, 2.0f, G3D::Color4(G3D::Color3(m.x, m.y, m.z), 1.0f));
 
 			adorn->drawFont2D(text, center, (double)fontSize, G3D::Color4(G3D::Color3::white(), 1.0f),
 			    G3D::Color4::zero(), Adorn::XALIGN_CENTER, Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);

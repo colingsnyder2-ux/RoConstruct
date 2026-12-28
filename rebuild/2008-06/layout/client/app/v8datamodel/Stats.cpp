@@ -45,7 +45,8 @@ public:
 		RBX::Profiling::Bucket data = profiler.getData(window);
 		RBX::Reflection::Tuple result(3);
 		result.values[0] = data.getTotalTime();
-		result.values[1] = data.sampleTimeSpan;
+		double span = data.sampleTimeSpan;
+		result.values[1] = span;
 		result.values[2] = data.frames;
 		return result;
 	}
