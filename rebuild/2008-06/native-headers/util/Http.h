@@ -15,8 +15,7 @@ namespace RBX
 		{
 		}
 
-		__declspec(noinline) Http(const char* value) : url(value) {}
-		__declspec(noinline) ~Http() {}
+		Http(const char* value) : url(value) {}
 	public:
 		void post(std::istream&, bool, std::string&);
 		void get(std::string&);
