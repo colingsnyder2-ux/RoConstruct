@@ -39,8 +39,8 @@ void wrapMouseWindowed(
 void wrapMouseFree(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);
 void wrapMouseCenter(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);
 
-__declspec(noinline) G3D::Vector2 extendFromZero(const G3D::Vector2& in, int n);
-__declspec(noinline) bool isToolboxVisible();
+G3D::Vector2 extendFromZero(const G3D::Vector2& in, int n);
+bool isToolboxVisible();
 boost::shared_ptr<RBX::DataModel> getActiveDocDataModel() throw();
 
 namespace RBX
@@ -319,7 +319,7 @@ namespace RBX
 		G3D::Vector2int16 mousePosition;
 		G3D::Vector2int16 mouseDelta;
 		G3D::Vector2int16 windowSize;
-		__forceinline MouseEvent(UserInputBase* userInput, UIEvent::EventType eventType, const G3D::Vector2int16 windowSize,
+		MouseEvent(UserInputBase* userInput, UIEvent::EventType eventType, const G3D::Vector2int16 windowSize,
 		    const G3D::Vector2int16 mousePosition)
 		: eventType(eventType), userInput(userInput), mousePosition(mousePosition), mouseDelta(), windowSize(windowSize)
 		{

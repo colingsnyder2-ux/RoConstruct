@@ -116,7 +116,7 @@ namespace Ogre
 
 	FrameHistory::FrameHistory() : count(0) {}
 
-	__declspec(noinline) void FrameHistory::push(const Frame& frame)
+	void FrameHistory::push(const Frame& frame)
 	{
 		frames[count % 100] = frame;
 		++count;

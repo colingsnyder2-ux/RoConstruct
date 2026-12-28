@@ -14,13 +14,13 @@ namespace RBX
 		G3D::Vector3 minMoveForce();
 		float kRunBaseTurnTorqueScale = 7500.0f;
 
-		static __forceinline G3D::Vector3 clampMove(
+		static G3D::Vector3 clampMove(
 		    const G3D::Vector3& low, const G3D::Vector3& high, const G3D::Vector3& value)
 		{
 			return value.clamp(low, high);
 		}
 
-		static __forceinline void accumulateReaction(
+		static void accumulateReaction(
 		    SimBody* simBody, const G3D::Vector3& force, const G3D::Vector3& position)
 		{
 			if (simBody)

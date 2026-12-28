@@ -594,12 +594,12 @@ namespace RBX
 		return result;
 	}
 
-	static __forceinline Vector3int32 vmin(const Vector3int32& a, const Vector3int32& b)
+	static Vector3int32 vmin(const Vector3int32& a, const Vector3int32& b)
 	{
 		return Vector3int32(std::min(b.x, a.x), std::min(b.y, a.y), std::min(b.z, a.z));
 	}
 
-	static __forceinline Vector3int32 vmax(const Vector3int32& a, const Vector3int32& b)
+	static Vector3int32 vmax(const Vector3int32& a, const Vector3int32& b)
 	{
 		return Vector3int32(std::max(b.x, a.x), std::max(b.y, a.y), std::max(b.z, a.z));
 	}
@@ -611,7 +611,7 @@ namespace RBX
 
 	// The cell index of a scaled point: the floor of each component, z evaluated first.
 	// INFERRED name.
-	__declspec(noinline) Vector3int32 floorCells(const G3D::Vector3& v)
+	Vector3int32 floorCells(const G3D::Vector3& v)
 	{
 		return Vector3int32(G3D::iRound(std::floor(v.x)), G3D::iRound(std::floor(v.y)), G3D::iRound(std::floor(v.z)));
 	}
@@ -627,12 +627,6 @@ namespace RBX
 	{
 		double scale = 1.0 / (double)(SpatialHash::gridSize << level);
 		return (int)floor((float)(value * scale));
-	}
-
-	// floorCells, expanded in place.
-	static __forceinline Vector3int32 floorCellsInline(const G3D::Vector3& v)
-	{
-		return Vector3int32(G3D::iRound(std::floor(v.x)), G3D::iRound(std::floor(v.y)), G3D::iRound(std::floor(v.z)));
 	}
 
 	// Advances to the next grid cell along a ray.
@@ -664,7 +658,7 @@ namespace RBX
 							        unitRay.origin, unitRay.direction, box, location))
 								if ((location - unitRay.origin).squaredLength() < maxDistanceSquared)
 								{
-									grid = floorCellsInline(gridF + offset);
+									grid = floorCells(gridF + offset);
 									return true;
 								}
 						}

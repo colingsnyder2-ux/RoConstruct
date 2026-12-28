@@ -1302,14 +1302,14 @@ namespace RBX
 			unsigned int maxBytes;
 			bool sent;
 
-			__declspec(noinline) PacketSender(Replicator& replicator, RakPeerInterface* peer)
+			PacketSender(Replicator& replicator, RakPeerInterface* peer)
 			    : replicator(replicator), peer(peer),
 			      maxBytes(peer->GetMTUSize(replicator.remotePlayerId) - NetworkSettings::singleton().replicationMtuAdjust),
 			      sent(false)
 			{
 			}
 
-			__declspec(noinline) ~PacketSender()
+			~PacketSender()
 			{
 				int bytesUsed = bitStream.GetNumberOfBytesUsed();
 				if (bytesUsed > 0)
@@ -1358,7 +1358,7 @@ namespace RBX
 			// INFERRED: a member of Replicator that the header does not declare.
 			struct PhysicsPacket
 			{
-				__declspec(noinline) int send(int maxPackets)
+				int send(int maxPackets)
 				{
 					Replicator* replicator = reinterpret_cast<Replicator*>(this);
 					Profiling::Mark mark(*replicator->profilePhysicsOut, false);
@@ -1483,8 +1483,8 @@ namespace RBX
 		// INFERRED: non-virtual members of DescriptorDictionary.
 		struct DictionaryName
 		{
-			__declspec(noinline) std::string name(const Reflection::ClassDescriptor* d) const { return d->name.toString(); }
-			__declspec(noinline) std::string name(const Reflection::PropertyDescriptor* d) const { return d->owner.name.toString() + "." + d->name.toString(); }
+			std::string name(const Reflection::ClassDescriptor* d) const { return d->name.toString(); }
+			std::string name(const Reflection::PropertyDescriptor* d) const { return d->owner.name.toString() + "." + d->name.toString(); }
 		};
 
 		// Sends the class name dictionary.
@@ -1528,7 +1528,7 @@ namespace RBX
 		};
 
 		// Resolves one received class name.
-		__declspec(noinline) void ClassReceiver::learn(std::string name, int id)
+		void ClassReceiver::learn(std::string name, int id)
 		{
 			const Name& n = Name::lookup(name);
 			for (std::vector<Reflection::ClassDescriptor*>::const_iterator it = Reflection::allClassDescriptors().begin();
@@ -1544,7 +1544,7 @@ namespace RBX
 		}
 
 		// Resolves one received "Class.property" name.
-		__declspec(noinline) void PropertyReceiver::learn(std::string name, int id)
+		void PropertyReceiver::learn(std::string name, int id)
 		{
 			std::vector<std::string> parts;
 			boost::split(parts, name, boost::is_any_of("."));

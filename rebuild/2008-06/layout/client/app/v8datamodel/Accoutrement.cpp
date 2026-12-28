@@ -441,7 +441,7 @@ namespace RBX
 
 	// Watches the wearing character for children being added or removed.
 	// INFERRED: noinline; setDesiredState calls 005b1e50 out of line.
-	__declspec(noinline) void Accoutrement::upTo_InCharacter()
+	void Accoutrement::upTo_InCharacter()
 	{
 		characterChildAdded = Instance::event_childAdded.connect(
 		    getParent(), boost::bind(&Accoutrement::onEvent_AddedBackend, this, _1), 10);

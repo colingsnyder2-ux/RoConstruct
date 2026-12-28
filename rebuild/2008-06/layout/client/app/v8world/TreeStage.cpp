@@ -276,7 +276,7 @@ namespace RBX
 	}
 
 	// Removes an assembly from the stage and deletes it.
-	__declspec(noinline) void TreeStage::eraseDirtyAssemblyAndDelete(Assembly* a)
+	void TreeStage::eraseDirtyAssemblyAndDelete(Assembly* a)
 	{
 		eraseDirtyAssembly(a);
 		delete a;

@@ -82,7 +82,7 @@ namespace RBX
 
 	// Transforms a local point into world space.
 	// INFERRED: the first point is pointToWorldSpace written out (calling it for both reverses the x87 operand order).
-	__forceinline G3D::Vector3 gluePointWorld(const G3D::CoordinateFrame& f, const G3D::Vector3& v)
+	G3D::Vector3 gluePointWorld(const G3D::CoordinateFrame& f, const G3D::Vector3& v)
 	{
 		return G3D::Vector3(
 		    f.rotation[0][0] * v[0] + f.rotation[0][1] * v[1] + f.rotation[0][2] * v[2] + f.translation[0],

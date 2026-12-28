@@ -65,7 +65,7 @@ namespace RBX
 			Humanoid::event_Jumping.fire(getHumanoid(), false);
 		}
 
-		__forceinline G3D::Vector3 clampAcceleration(
+		G3D::Vector3 clampAcceleration(
 		    const G3D::Vector3& low, const G3D::Vector3& high, const G3D::Vector3& value)
 		{
 			return value.clamp(low, high);

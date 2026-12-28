@@ -91,7 +91,7 @@ namespace RBX
 				return dynamic_cast<const Class*>(child) != NULL;
 			}
 
-			static __forceinline Instance* childOf(Instance* parent, const std::string& name)
+			static Instance* childOf(Instance* parent, const std::string& name)
 			{
 				if (parent)
 					return parent->findFirstChildByName(name);

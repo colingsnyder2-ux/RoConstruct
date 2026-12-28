@@ -344,7 +344,7 @@ namespace RBX
 	}
 
 	// Throws if called on a client that is not also the server.
-	static __declspec(noinline) void checkRunPermissions(Instance* instance)
+	static void checkRunPermissions(Instance* instance)
 	{
 		if (Network::Players::clientIsPresent(instance, true) && !Network::Players::serverIsPresent(instance, true))
 		{

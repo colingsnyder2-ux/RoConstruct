@@ -66,19 +66,19 @@ namespace RBX
 	// The part's current stage, read from memory again.
 	// INFERRED: the cast and the barrier stand for edgeHasPrimitivesDownstream inlined into onPrimitiveAdded 006685b0, which reads
 	// this stage's type before the first part's; the plain call compiles to the other order.
-	static __forceinline IStage* rereadStage(IPipelined* p)
+	static IStage* rereadStage(IPipelined* p)
 	{
 		_ReadWriteBarrier();
 		return *reinterpret_cast<IStage**>(reinterpret_cast<char*>(p) + 4);
 	}
 
-	static __forceinline bool isDownstream(IStage* current, JointStage* stage)
+	static bool isDownstream(IStage* current, JointStage* stage)
 	{
 		return (int)current->getStageType() > (int)stage->getStageType();
 	}
 
 	// Returns true if both ends of an edge are ready further down the pipeline.
-	static __forceinline bool bothEndsDownstream(JointStage* stage, Edge* e)
+	static bool bothEndsDownstream(JointStage* stage, Edge* e)
 	{
 		Primitive* prim0 = e->getPrimitive(0);
 		Primitive* prim1 = e->getPrimitive(1);

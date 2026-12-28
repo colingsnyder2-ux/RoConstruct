@@ -173,7 +173,7 @@ namespace RBX
 	}
 
 	// Gathers the primitives of all parts in an instance tree.
-	__declspec(noinline) void collectPrimitives(const Instance* object, std::vector<Primitive*>& output)
+	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output)
 	{
 		if (const PartInstance* part = dynamic_cast<const PartInstance*>(object))
 			output.push_back(const_cast<Primitive*>(part->getPrimitive()));

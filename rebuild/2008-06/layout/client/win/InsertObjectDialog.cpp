@@ -11,7 +11,7 @@
 namespace RBX
 {
 	// True if the name is missing or the null name.
-	static __forceinline int isNullName(const Name* name)
+	static int isNullName(const Name* name)
 	{
 		if (!name || name == &Name::getNullName())
 			return 1;

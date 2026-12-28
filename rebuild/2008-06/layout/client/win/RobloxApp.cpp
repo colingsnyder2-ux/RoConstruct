@@ -660,15 +660,6 @@ namespace
 	}
 }
 
-// INFERRED: in this unit the Http temporary's destructor is inline (additionalHeaders then url are destroyed in place).
-struct HttpInlineTwin
-{
-	const std::string url;
-	std::string additionalHeaders;
-
-	explicit HttpInlineTwin(const std::string& u) : url(u) {}
-};
-
 // Posts the debug and render settings to the machine configuration page.
 void reportMachineConfiguration()
 {
@@ -684,8 +675,8 @@ void reportMachineConfiguration()
 		std::for_each(renderSettings.properties_begin(), renderSettings.properties_end(),
 		    boost::bind(writeCategory, "General", &stream, _1));
 		stream.flush();
-		HttpInlineTwin http(urlText);
-		reinterpret_cast<RBX::Http*>(&http)->post(stream, false, response);
+		RBX::Http http(urlText);
+		http.post(stream, false, response);
 	}
 	catch (std::exception&)
 	{

@@ -220,7 +220,7 @@ namespace RBX
 
 	MoveUpBrickVerb::MoveUpBrickVerb(DataModel* dm) : MoveUpSelectionVerb(dm, "SelectionUpBrick", 1.2f) {}
 
-	static __declspec(noinline) bool controllable(PVInstance* item)
+	static bool controllable(PVInstance* item)
 	{
 		return item->isControllable();
 	}
@@ -266,7 +266,7 @@ namespace RBX
 		return selection->size() > 0 ? selection->back() : boost::shared_ptr<Instance>();
 	}
 
-	static __declspec(noinline) void checkRunPermissions(Instance* instance)
+	static void checkRunPermissions(Instance* instance)
 	{
 		if (Network::Players::clientIsPresent(instance, true) && !Network::Players::serverIsPresent(instance, true))
 		{
@@ -511,7 +511,7 @@ namespace RBX
 		return ok;
 	}
 
-	static __declspec(noinline) bool hasChildren(ModelInstance* model)
+	static bool hasChildren(ModelInstance* model)
 	{
 		return model->numChildren() > 0;
 	}
@@ -1006,7 +1006,7 @@ namespace RBX
 		}
 	};
 
-	static __declspec(noinline) void setController(Controller::ControllerType value, PVInstance* item)
+	static void setController(Controller::ControllerType value, PVInstance* item)
 	{
 		item->setControllerType(value);
 	}

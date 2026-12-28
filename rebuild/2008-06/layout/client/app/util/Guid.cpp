@@ -134,7 +134,7 @@ namespace RBX
 	}
 
 	// Sorts ids by scope string, then index.
-	__declspec(noinline) bool Guid::Data::operator<(const Data& other) const
+	bool Guid::Data::operator<(const Data& other) const
 	{
 		const Name* o = other.scope;
 		const Name* s = scope;

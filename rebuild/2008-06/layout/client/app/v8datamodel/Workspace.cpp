@@ -159,7 +159,7 @@ namespace RBX
 		return timeInterval;
 	}
 
-	void __declspec(noinline) Workspace::setThrottleEnabled(bool) {}
+	void Workspace::setThrottleEnabled(bool) {}
 
 	void append(const boost::shared_ptr<Instance>& item, std::vector<boost::shared_ptr<Instance> >* values)
 	{

@@ -91,7 +91,7 @@ static CString copyDocument(CRobloxDoc* doc, const char* suffix)
 }
 
 // Starts another copy of the program on a file with extra arguments.
-static __declspec(noinline) void launch(const char* first, const char* second)
+static void launch(const char* first, const char* second)
 {
 	CString folder;
 	if (SHGetFolderPathA(NULL, CSIDL_COMMON_DOCUMENTS, NULL, 0, folder.GetBuffer(MAX_PATH)) != S_OK)
@@ -880,7 +880,7 @@ class ReportAbuseVerb : public Verb
 	CRobloxDoc* doc;
 
 public:
-	__forceinline ReportAbuseVerb(CRobloxDoc* doc, VerbContainer* container) : Verb(container, "ReportAbuse"), doc(doc)
+	ReportAbuseVerb(CRobloxDoc* doc, VerbContainer* container) : Verb(container, "ReportAbuse"), doc(doc)
 	{
 	}
 

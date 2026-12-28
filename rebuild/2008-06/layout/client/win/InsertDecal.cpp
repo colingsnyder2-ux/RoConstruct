@@ -30,7 +30,7 @@ static ContentId registerImageFile(const char* path)
 }
 
 // Ensures the content provider exists and returns the image path unchanged.
-__forceinline const CString& InsertDecal::prepareImage(const CString& path)
+const CString& InsertDecal::prepareImage(const CString& path)
 {
 	if (dataModel)
 		ServiceProvider::create<ContentProvider>(static_cast<const ServiceProvider*>(dataModel));
