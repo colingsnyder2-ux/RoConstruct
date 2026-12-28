@@ -13,9 +13,9 @@
 #include "PVFrameOps.h"
 #include "v8tree/PropertyChanged.h"
 #include "Network/PhysicsSenders2008.h"
-#include <GetTime.h>
 #include "v8world/Joints2008.h"
 #include "AppDraw/HitTest.h"
+#include <GetTime.h>
 #include <G3D/CollisionDetection.h>
 
 namespace RBX
@@ -107,7 +107,7 @@ namespace RBX
 	}
 
 	// Recursively collects every part at or below the instance.
-	void PartInstance::findParts(Instance* instance, std::vector<boost::weak_ptr<RBX::PartInstance> >& parts)
+	void PartInstance::findParts(Instance* instance, std::vector<boost::weak_ptr<PartInstance> >& parts)
 	{
 		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))
 			parts.push_back(shared_from(part));
@@ -907,7 +907,7 @@ namespace RBX
 		return false;
 	}
 
-	void PartInstance::onSurfaceChanged(RBX::NormalId surfId)
+	void PartInstance::onSurfaceChanged(NormalId surfId)
 	{
 		PersistentPart.setDirty();
 		IsControllable.setDirty();
@@ -1031,7 +1031,7 @@ namespace RBX
 	}
 
 	// Primitive myOwner +0xa4 is the IMoving base at PartInstance +0x1c0
-	const RBX::PartInstance* PartInstance::fromPrimitiveConst(const Primitive* p)
+	const PartInstance* PartInstance::fromPrimitiveConst(const Primitive* p)
 	{
 		if (p)
 			return static_cast<const PartInstance*>(p->getOwner());

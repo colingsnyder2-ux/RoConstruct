@@ -1,8 +1,8 @@
 // Utilities.cpp
 // String conversions for bool, integer and double values.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <boost/lexical_cast.hpp>
 #include "util/Utilities.h"
+#include <boost/lexical_cast.hpp>
 
 namespace RBX
 {

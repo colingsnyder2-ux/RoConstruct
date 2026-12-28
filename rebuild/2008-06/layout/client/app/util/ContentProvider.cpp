@@ -129,7 +129,7 @@ namespace RBX
 	Reflection::ClassDescriptor& Reflection::Described<ContentProvider, sContentProvider,
 	    NonFactoryProduct<Instance, sContentProvider> >::classDescriptor()
 	{
-		static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), RBX::sContentProvider);
+		static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), sContentProvider);
 		return descriptor;
 	}
 	ContentProvider::ContentProvider()

@@ -10,13 +10,13 @@
 namespace RBX
 {
 	// Returns the surface and part under the mouse.
-	RBX::Surface* MouseCommand::getSurface(const RBX::UIEvent& uiEvent, RBX::PartInstance*& part, int& surfaceId)
+	Surface* MouseCommand::getSurface(const UIEvent& uiEvent, PartInstance*& part, int& surfaceId)
 	{
 		part = getPart(uiEvent, 0);
 		if (part)
 		{
 			G3D::Ray ray = getUnitMouseRay(uiEvent);
-			RBX::Surface* surface = part->getSurface(ray, surfaceId);
+			Surface* surface = part->getSurface(ray, surfaceId);
 			if (surface)
 				return surface;
 		}

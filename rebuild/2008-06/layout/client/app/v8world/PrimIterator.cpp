@@ -111,7 +111,7 @@ namespace RBX
 	}
 
 	// Finds the child that follows the given one under the same parent.
-	RBX::Primitive* PrimIterator::findNextSibling(Primitive* parent, Primitive* child, SearchType searchType)
+	Primitive* PrimIterator::findNextSibling(Primitive* parent, Primitive* child, SearchType searchType)
 	{
 		Joint* found = NULL;
 		Joint* joint = parent->getFirstJoint();

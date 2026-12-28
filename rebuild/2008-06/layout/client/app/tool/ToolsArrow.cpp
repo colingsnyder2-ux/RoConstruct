@@ -273,9 +273,9 @@ namespace RBX
 
 	PartTool::PartTool(Workspace* workspace) : MouseCommand(workspace) {}
 
-	void PartTool::onMouseHover(const RBX::UIEvent& input)
+	void PartTool::onMouseHover(const UIEvent& input)
 	{
-		partInstance = RBX::shared_from<RBX::PartInstance>(getPart(input, NULL));
+		partInstance = shared_from<PartInstance>(getPart(input, NULL));
 	}
 
 	void PartTool::render3dAdorn(Adorn* adorn)

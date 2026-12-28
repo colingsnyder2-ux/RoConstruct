@@ -4,11 +4,11 @@
 #include "v8datamodel/DebugSettings.h"
 #include "v8datamodel/Workspace.h"
 #include "AppUnit500/RenderSpecData.h"
-#include <G3D/RegistryUtil.h>
-#include <setupapi.h>
 #include "util/Sound.h"
 #include "CRenderSettings.h"
 #include "GlobalSettingsValues.h"
+#include <setupapi.h>
+#include <G3D/RegistryUtil.h>
 
 namespace RBX
 {
@@ -306,7 +306,7 @@ namespace RBX
 
 	int DebugSettings::ram(void) const
 	{
-		return RBX::Render::SpecData().ram;
+		return Render::SpecData().ram;
 	}
 
 	int DebugSettings::cpuSpeed() const

@@ -465,7 +465,7 @@ namespace RBX
 	Reflection::ClassDescriptor& Reflection::Described<ChangeHistoryService, sChangeHistoryService,
 	    FactoryProduct<ChangeHistoryService, Instance, sChangeHistoryService> >::classDescriptor()
 	{
-		static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), RBX::sChangeHistoryService);
+		static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), sChangeHistoryService);
 		return descriptor;
 	}
 

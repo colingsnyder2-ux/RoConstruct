@@ -6,6 +6,10 @@
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "util/RunStateOwner.h"
+#include "util/IMetric.h"
+#include "util/Log.h"
+#include "ActiveDocView.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {
@@ -445,12 +449,9 @@ namespace RBX
 }
 
 #include "network/Players.h"
-#include "util/IMetric.h"
-#include "util/Log.h"
 #include "v8world/World.h"
 #include "metadata-load/v8xml/SerializerV2.h"
 #include "util/Http.h"
-#include "ActiveDocView.h"
 
 namespace RBX
 {
@@ -783,7 +784,6 @@ namespace RBX
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/Accoutrement.h"
 #include "RbxGraphics/Adorn.h"
-#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

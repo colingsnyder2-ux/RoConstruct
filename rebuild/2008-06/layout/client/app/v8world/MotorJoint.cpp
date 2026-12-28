@@ -23,7 +23,7 @@ namespace RBX
 	}
 
 	// Rebuilds the revolute link in the right parent-child order at the current angle.
-	RBX::RevoluteLink* MotorJoint::resetLink()
+	RevoluteLink* MotorJoint::resetLink()
 	{
 		int reversed = getPrimitive(1)->getBody()->getParent() != getPrimitive(0)->getBody();
 		link->reset(reversed == 0 ? jointCoord0 : jointCoord1, reversed == 1 ? jointCoord0 : jointCoord1);

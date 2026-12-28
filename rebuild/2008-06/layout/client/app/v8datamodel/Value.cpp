@@ -9,11 +9,11 @@
 #include "v8datamodel/DataModel.h"
 #include "script/ScriptContext.h"
 #include "util/MeshIdType.h"
-#include <atlsafe.h>
 #include "LogReports.h"
 #include "reflection/signal.inl"
 #include "v8tree/ServiceFind.h"
 #include "LogManager.h"
+#include <atlsafe.h>
 
 namespace RBX
 {

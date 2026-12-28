@@ -356,12 +356,12 @@ namespace RBX
 		std::sort(children.begin(), children.end(), lessAssembly);
 	}
 
-	RBX::PrimIterator Assembly::assemblyPrimBegin(void) const
+	PrimIterator Assembly::assemblyPrimBegin(void) const
 	{
 		return PrimIterator::begin(getRootPrimitive(), PrimIterator::IN_ASSEMBLY);
 	}
 
-	RBX::PrimIterator Assembly::assemblyPrimEnd(void) const
+	PrimIterator Assembly::assemblyPrimEnd(void) const
 	{
 		return PrimIterator::end(PrimIterator::IN_ASSEMBLY);
 	}

@@ -3,9 +3,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/FileSystem.h"
 #include "metadata-load/v8xml/SerializerV2.h"
-#include <fstream>
 #include "CRenderSettings.h"
 #include "GlobalSettingsValues.h"
+#include <fstream>
 
 namespace RBX
 {

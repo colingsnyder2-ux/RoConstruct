@@ -5,6 +5,10 @@
 #include <windows.h>
 #include <atlutil.h>
 #include <wininet.h>
+#include <boost/iostreams/filtering_stream.hpp>
+#include <boost/iostreams/copy.hpp>
+#include <boost/iostreams/filter/gzip.hpp>
+#include "util/ContentProvider.h"
 // winhttp.h redefines wininet.h types, so its declarations get their own namespace.
 namespace WinHttp
 {
@@ -20,10 +24,6 @@ using WinHttp::WinHttpQueryHeaders;
 using WinHttp::WinHttpReadData;
 using WinHttp::WinHttpReceiveResponse;
 using WinHttp::WinHttpSendRequest;
-#include <boost/iostreams/filtering_stream.hpp>
-#include <boost/iostreams/copy.hpp>
-#include <boost/iostreams/filter/gzip.hpp>
-#include "util/ContentProvider.h"
 
 // Device class names come from the RTTI of their boost.iostreams buffers.
 class WiniInetRequest_source : public boost::iostreams::device<boost::iostreams::input>

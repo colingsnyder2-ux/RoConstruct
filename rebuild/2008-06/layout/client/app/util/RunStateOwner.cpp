@@ -4,9 +4,9 @@
 #include "util/RunStateOwner.h"
 #include "v8datamodel/DataModel.h"
 #include "AppUnit5F0_2008/RealTime2008.h"
-#include <boost/thread/xtime.hpp>
 #include "GlobalSettingsValues.h"
 #include "reflection/signal.inl"
+#include <boost/thread/xtime.hpp>
 
 namespace RBX
 {

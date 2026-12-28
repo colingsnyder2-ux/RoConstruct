@@ -325,7 +325,7 @@ namespace RBX
 		Extents extents = part->getPrimitive()->getExtentsLocal();
 
 		G3D::Vector3 corner = extents.max();
-		G3D::Vector3 uv = Math::vector3Abs(RBX::objectToUvw(corner, faceId));
+		G3D::Vector3 uv = Math::vector3Abs(objectToUvw(corner, faceId));
 
 		uv.z = 0.0f;
 
@@ -366,13 +366,13 @@ namespace RBX
 				break;
 		}
 
-		G3D::Vector3 uvInObject = RBX::uvwToObject(uv, faceId);
+		G3D::Vector3 uvInObject = uvwToObject(uv, faceId);
 		G3D::Vector3 ptInObject = extents.faceCenter(faceId) + uvInObject;
 
-		RBX::NormalId face =
-		    getCoordOrientation() == Z_OUT ? faceId : RBX::intToNormalId((faceId + NORM_X_NEG) % NORM_UNDEFINED);
+		NormalId face =
+		    getCoordOrientation() == Z_OUT ? faceId : intToNormalId((faceId + NORM_X_NEG) % NORM_UNDEFINED);
 
-		return G3D::CoordinateFrame(RBX::normalIdToMatrix3(face), ptInObject);
+		return G3D::CoordinateFrame(normalIdToMatrix3(face), ptInObject);
 	}
 
 	namespace M = Reflection::Metadata;

@@ -63,7 +63,7 @@ namespace RBX
 	}
 
 	// Returns the child rect repositioned inside this rect at the chosen horizontal and vertical spots.
-	Rect Rect::positionChild(const RBX::Rect& child, Location xLocation, Location yLocation) const
+	Rect Rect::positionChild(const Rect& child, Location xLocation, Location yLocation) const
 	{
 		G3D::Vector2 newLow;
 		G3D::Vector2 childSize = child.size();

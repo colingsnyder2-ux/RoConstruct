@@ -408,7 +408,7 @@ namespace RBX
 			loadStockSounds(VICTORY_SOUND, "Sounds\\victory.wav");
 		}
 
-		Sound::Sound(FMOD::System* system, RBX::Soundscape::SoundId id, bool is3D)
+		Sound::Sound(FMOD::System* system, Soundscape::SoundId id, bool is3D)
 		    : fmod_sound(0), system(system), refCount(0), id(id), is3D(is3D)
 		{
 		}
@@ -766,7 +766,7 @@ namespace RBX
 		addPair(RUBBERBAND_SOUND, "Slingshot");
 		addPair(PAGE_SOUND, "Page");
 		addPair(PING_SOUND, "Ping");
-		addPair(SNAP_SOUND, RBX::sSnap);
+		addPair(SNAP_SOUND, sSnap);
 		addPair(SPLAT_SOUND, "Splat");
 		addPair(STEP_SOUND, "Step");
 		addPair(STEP_ON_SOUND, "StepOn");

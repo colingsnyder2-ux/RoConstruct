@@ -199,7 +199,7 @@ namespace RBX
 
 	JoinCommand::JoinCommand(DataModel* model) : Verb(model, "JoinCommand"), dataModel(model) {}
 
-	ClearStarterpack::ClearStarterpack(RBX::DataModel* dm) : Verb(dm, std::string("ClearStarterpack")), dataModel(dm) {}
+	ClearStarterpack::ClearStarterpack(DataModel* dm) : Verb(dm, std::string("ClearStarterpack")), dataModel(dm) {}
 
 	ClearBackpack::ClearBackpack(DataModel* dm)
 	    : Verb(dm ? static_cast<VerbContainer*>(dm) : 0, std::string("ClearBackpack")),

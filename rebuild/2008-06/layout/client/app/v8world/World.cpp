@@ -16,6 +16,7 @@
 #include "v8kernel/Connector2008.h"
 #include "v8kernel/Kernel2008.h"
 #include "v8world/SpatialHash2008.h"
+#include "v8world/SimJobStage2008.h"
 
 namespace RBX
 {
@@ -257,7 +258,6 @@ namespace RBX
 	bool ContactManager::ignoreBool = false;                            // INFERRED: address unknown, zero
 }
 
-#include "v8world/SimJobStage2008.h"
 #include "v8world/ClumpStage.h"
 
 namespace RBX

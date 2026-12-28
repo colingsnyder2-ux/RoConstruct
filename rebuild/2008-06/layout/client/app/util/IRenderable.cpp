@@ -1,8 +1,8 @@
 // IRenderable.cpp
 // Renderable objects and the bucket that tracks which need 2D or 3D drawing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8world/SpatialHash.h"
 #include "util/IRenderable.h"
+#include "v8world/SpatialHash.h"
 
 void RBX::SpatialHash::doStats() const {}
 
