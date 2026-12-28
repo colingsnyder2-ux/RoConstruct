@@ -78,8 +78,8 @@ def layout_objects(out, compile_now, report=None):
         tls, _co = threading.local(), cl._compile_one
 
         def compile_one_tls(runner, tc, src, flags, objdir, cache):
-            tls.on = Path(src).name in want
-            return _co(runner, tc, src, flags, objdir, cache)
+            tls.on = Path(src).name in want or any(w[-1] == '/' and w in Path(src).as_posix() for w in want)     # 'client/win/' = the whole folder
+            return _co(runner, tc, src, flags + ' /D__PCH_UNIT__' * tls.on, objdir, cache)     # the define keeps cached objects of the two kinds apart
 
         def ensure_pch_shared(runner, tc, pargs, objdir, cache):
             return _ep(runner, tc, pargs, objdir, cache) if getattr(tls, 'on', False) else None

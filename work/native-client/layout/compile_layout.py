@@ -303,7 +303,7 @@ def token_key_text(t):
 
 
 PCH_ON = True
-PCH_LINES = ['#include <afx.h>', '#include <string>', '#include <vector>', '#include <map>', '#include <algorithm>',
+PCH_LINES = ['#include <afx.h>', '#include <XTToolkitPro.h>', '#include <string>', '#include <vector>', '#include <map>', '#include <algorithm>',
              '#include <boost/shared_ptr.hpp>', '#include <boost/bind.hpp>', '#include <boost/function.hpp>', '#include <boost/any.hpp>',
              '#include <boost/thread/tss.hpp>', '#include <boost/thread/once.hpp>', '#include <boost/signals/slot.hpp>']
 PCH_NAME = 'pch_layout.h'

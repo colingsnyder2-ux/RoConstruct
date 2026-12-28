@@ -444,6 +444,10 @@ class Compiler:
         finally: c.unlink()
         (ok if code == 0 else bad).write_text(''); lock.unlink(missing_ok=True); return f if code == 0 else None
 
+    def wants(s, rel):
+        """built with the precompiled header? srcgate-pch.txt lists file names and folders ('client/win/')"""
+        return Path(rel).name in s.want or any(w[-1] == '/' and w in rel for w in s.want)
+
     def flags(s, rel):
         return ((s.ev.get(EV + rel) or {}).get('build') or {}).get('flags') or s.cl.DEFAULT
 
@@ -462,7 +466,7 @@ class Compiler:
                         if n >= 120 or q.stat().st_mtime < max(s.hdr, time.time() - 86400): q.unlink(); [x.unlink() for x in (q.with_suffix('.pch'), q.with_suffix('.obj'))]
                     except OSError: pass
         # a header snapshot (pre) turns some inlined c_str() calls into real calls: exactness checks must compile without it
-        q = s.oc / (hashlib.sha1('\0'.join((rel, flags + ' want' * (Path(rel).name in s.want), 'pch%s' % s.hdr if pre else '', s.tree, text.replace('\r\n', '\n'))).encode('utf-8', 'replace')).hexdigest() + '.obj')
+        q = s.oc / (hashlib.sha1('\0'.join((rel, flags + ' want' * (s.wants(rel)), 'pch%s' % s.hdr if pre else '', s.tree, text.replace('\r\n', '\n'))).encode('utf-8', 'replace')).hexdigest() + '.obj')
         if q.exists() and s.fresh(q): return Coff(str(q)), ''
         t0 = time.time(); m, e = s.compile(rel, text, flags, pre)
         if m is not None:
@@ -490,7 +494,7 @@ class Compiler:
         if pre and text.replace('\r\n', '\n').startswith(pre):
             s.tls.pre = pre; text = pre + '#pragma hdrstop\n' + text.replace('\r\n', '\n')[len(pre):]
         with s.lock: s.n += 1; n = s.n
-        p = (L / rel).parent / ('ABSORB_%d_%d_%s' % (os.getpid(), n, Path(rel).name)); s.tls.on = Path(rel).name in s.want
+        p = (L / rel).parent / ('ABSORB_%d_%d_%s' % (os.getpid(), n, Path(rel).name)); s.tls.on = s.wants(rel)
         p.write_bytes(text.encode('latin-1'))
         try:
             for k in range(20):      # workers share the precompiled-header folder
