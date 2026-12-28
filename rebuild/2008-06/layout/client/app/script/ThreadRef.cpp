@@ -321,8 +321,7 @@ namespace RBX
 				lua_settop(L, oldTop);
 			}
 		}
-
-  FunctionRef::FunctionRef() : functionId(0) {} }
+	}
 
 	namespace Reflection
 	{
