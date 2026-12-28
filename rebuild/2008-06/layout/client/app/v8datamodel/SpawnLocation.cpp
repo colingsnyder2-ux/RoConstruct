@@ -120,7 +120,7 @@ namespace RBX
 			Network::Player* player = Network::Players::getPlayerFromCharacter(character);
 			if (player)
 			{
-				player->setTeamColor(teamColor);
+				player->setTeamColor(getTeamColor());
 				player->setNeutral(neutral);
 			}
 		}

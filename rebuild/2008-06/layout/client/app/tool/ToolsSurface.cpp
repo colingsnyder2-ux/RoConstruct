@@ -611,7 +611,7 @@ namespace RBX
 	void HammerTool::render3dAdorn(Adorn* adorn)
 	{
 		if (partInstance)
-			partInstance->render3dSelect(adorn, static_cast<SelectState>(1));
+			partInstance->render3dSelect(adorn, SELECT_LIMIT);
 	}
 
 	const std::string HammerTool::getCursorName() const
@@ -666,10 +666,10 @@ namespace RBX
 	// Fires a laser from the head and explodes what it hits.
 	MouseCommand* LaserTool::onMouseDown(const UIEvent& input)
 	{
-		PartInstance* torso = Humanoid::getLocalHeadFromContext(workspace);
-		if (torso)
+		PartInstance* head = Humanoid::getLocalHeadFromContext(workspace);
+		if (head)
 		{
-			origin = torso->getCoordinateFrame().translation;
+			origin = head->getCoordinateFrame().translation;
 			G3D::Vector3 hit(0, 0, 0);
 			PartInstance* part = getPart(input, NULL, hit);
 			if (part)
@@ -776,7 +776,7 @@ namespace RBX
 	PV RocketTool::launch(const UIEvent& event, const G3D::CoordinateFrame& frame)
 	{
 		G3D::Vector3 hit;
-		G3D::Vector3 forward = getPart(event, 0, hit) ? (hit - frame.translation).direction() : frame.lookVector();
+		G3D::Vector3 forward = getPart(event, NULL, hit) ? (hit - frame.translation).direction() : frame.lookVector();
 		G3D::CoordinateFrame result;
 		result.lookAt(forward);
 		G3D::Vector3 position;
@@ -792,7 +792,7 @@ namespace RBX
 	{
 		float unused1 = 0, unused2 = 0;
 		G3D::Vector3 hit;
-		PartInstance* part = getPart(event, 0, hit);
+		PartInstance* part = getPart(event, NULL, hit);
 		G3D::Vector3 direction = part ? (hit - frame.translation).direction() : frame.lookVector();
 		G3D::Vector3 position = frame.translation + direction * 3.0f;
 		if (!part)
@@ -820,12 +820,12 @@ namespace RBX
 
 	int SlingshotTool::getShootSound()
 	{
-		return 6;
+		return RUBBERBAND_SOUND;
 	}
 
 	int RocketTool::getShootSound()
 	{
-		return 8;
+		return PING_SOUND;
 	}
 
 	// Loads the rocket model used as the projectile.

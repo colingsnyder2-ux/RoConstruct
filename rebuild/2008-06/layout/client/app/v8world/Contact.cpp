@@ -135,8 +135,8 @@ namespace RBX
 				G3D::Vector3 crossAxisMulPV0rot = crossAxis * primPV0.rotation;
 				G3D::Vector3 crossAxisMulPV1rot = crossAxis * primPV1.rotation;
 
-				float what = Math::taxiCabMagnitude(crossAxisMulPV0rot * e0) +
-				             Math::taxiCabMagnitude(crossAxisMulPV1rot * e1) - fabs(p0p1inCrossAxis);
+				float what = Math::taxiCabMagnitude(crossAxisMulPV1rot * e1) +
+				             Math::taxiCabMagnitude(crossAxisMulPV0rot * e0) - fabs(p0p1inCrossAxis);
 				if (what > overlapIgnored)
 				{
 					if (what < bestEdgeLength)

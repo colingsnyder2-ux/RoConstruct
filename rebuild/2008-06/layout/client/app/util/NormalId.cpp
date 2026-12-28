@@ -8,7 +8,7 @@ using G3D::Vector3;
 
 namespace RBX
 {
-	// (id + 3) % 6
+	// Returns the face on the other side of the same axis.
 	NormalId normalIdOpposite(NormalId normalId)
 	{
 		return (NormalId)((normalId + NORM_X_NEG) % NORM_UNDEFINED);
@@ -59,7 +59,7 @@ namespace RBX
 		answer.y = 0.0f;
 		answer.z = 0.0f;
 		int axis = normalId % 3;
-		if (normalId < 3)
+		if (normalId < NORM_X_NEG)
 			answer[axis] = 1.0f;
 		else
 			answer[axis] = -1.0f;

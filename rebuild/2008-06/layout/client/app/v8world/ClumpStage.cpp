@@ -12,12 +12,12 @@ namespace RBX
 {
 	Joint* getJoint(Primitive* p, Joint::JointType jointType);
 
-	// Removes the primitive along with its free or anchor joint.
 	IStage::StageType ClumpStage::getStageType()
 	{
 		return CLUMP_STAGE;
 	}
 
+	// Removes the primitive along with its free or anchor joint.
 	void ClumpStage::onPrimitiveRemoving(Primitive* p)
 	{
 		Joint* j = p->getFirstJoint();
@@ -57,8 +57,7 @@ namespace RBX
 		Joint* freeJoint = getJoint(p, Joint::FREE_JOINT);
 		Joint* anchorJoint = new AnchorJoint(p);
 		anchorJoint->putInStage(this);
-		static_cast<IWorldStage*>(getDownstream())
-		    ->onEdgeAdded(anchorJoint); // plain cast: no rbx_static_cast check in 2008
+		static_cast<IWorldStage*>(getDownstream())->onEdgeAdded(anchorJoint);
 		onEdgeRemoving(freeJoint);
 	}
 
@@ -175,6 +174,6 @@ namespace RBX
 	{
 		edge->putInStage(this);
 		if (edge->getPrimitive(0) && edge->getPrimitive(1) && edge->getPrimitive(0) != edge->getPrimitive(1))
-			static_cast<CleanStage*>(getDownstream())->onEdgeAdded(edge);
+			static_cast<IWorldStage*>(getDownstream())->onEdgeAdded(edge);
 	}
 }

@@ -15,7 +15,7 @@ namespace RBX
 			const int halfVertexCount;
 
 		public:
-			// The face slots pass `elements`; the ctor halves it (2007 RenderLibNew/HeadMesh.cpp shape).
+			// Takes the face vertex count and keeps half of it, one half for each bevelled rim.
 			CylinderTransform(float bevel, int vertexCount) : bevel(bevel), halfVertexCount((vertexCount + 1) / 2) {}
 
 			void operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex, const G3D::Vector3& radius,
@@ -46,6 +46,7 @@ namespace RBX
 		void CylinderTransform::operator()(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex,
 		    const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
 		{
+			// The side faces wrap a quarter turn (pi/4 each way), the bevel rims a quarter circle (pi/2).
 			float angleX = vertex.x / radius.x * 0.7853982f;
 			float angleY = float(ivertex.y - halfVertexCount + 1) * 1.5707964f / float(halfVertexCount - 1);
 			vertex.x = (radius.x - (1.0f - cosf(angleY)) * bevel) * sinf(angleX);

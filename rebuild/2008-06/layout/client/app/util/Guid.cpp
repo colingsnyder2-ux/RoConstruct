@@ -18,7 +18,7 @@ namespace RBX
 		wchar_t wide[64] = {0};
 		StringFromGUID2(guid, wide, 64);
 		char ansi[64];
-		WideCharToMultiByte(0, 0, wide, 64, ansi, 64, 0, 0);
+		WideCharToMultiByte(CP_ACP, 0, wide, 64, ansi, 64, 0, 0);
 		result = ansi;
 	}
 
@@ -53,10 +53,10 @@ namespace RBX
 	// Orders two unordered pairs of ids, comparing one end of each and then the other.
 	int Guid::compare(const Guid* a0, const Guid* a1, const Guid* b0, const Guid* b1)
 	{
-		int a = compare(a0, a1);
-		int b = compare(b0, b1);
-		const Guid* worseA = a == 1 ? a0 : a1;
-		int order = compare(worseA, b == 1 ? b0 : b1);
+		int orderA = compare(a0, a1);
+		int orderB = compare(b0, b1);
+		const Guid* worseA = orderA == 1 ? a0 : a1;
+		int order = compare(worseA, orderB == 1 ? b0 : b1);
 
 		if (order != -1)
 		{
@@ -65,9 +65,9 @@ namespace RBX
 				return order == 1;
 			}
 
-			const Guid* betterA = a == 1 ? a1 : a0;
+			const Guid* betterA = orderA == 1 ? a1 : a0;
 
-			return compare(betterA, b == 1 ? b1 : b0);
+			return compare(betterA, orderB == 1 ? b1 : b0);
 		}
 
 		return -1;
@@ -76,22 +76,22 @@ namespace RBX
 	// Orders two ids by scope name, then by index.
 	int Guid::compare(const Guid* a, const Guid* b)
 	{
-		const Name* x = a ? a->data.scope : 0;
-		const Name* y = b ? b->data.scope : 0;
-		int r = Name::compare(*x, *y);
-		switch (r)
+		const Name* scopeA = a ? a->data.scope : 0;
+		const Name* scopeB = b ? b->data.scope : 0;
+		int byScope = Name::compare(*scopeA, *scopeB);
+		switch (byScope)
 		{
 		case -1:
 			return -1;
 		case 0: {
-			int i = a ? a->data.index : 0;
-			int j = b ? b->data.index : 0;
-			if (i > j)
+			int indexA = a ? a->data.index : 0;
+			int indexB = b ? b->data.index : 0;
+			if (indexA > indexB)
 				return 1;
-			return i < j ? -1 : 0;
+			return indexA < indexB ? -1 : 0;
 		}
 		default:
-			return r == 1;
+			return byScope == 1;
 		}
 	}
 

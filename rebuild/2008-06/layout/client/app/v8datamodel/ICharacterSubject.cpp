@@ -49,7 +49,7 @@ namespace RBX
 
 		float currentDistance = focusToGoal.magnitude();
 		float zoomDistance = Camera::getNewZoomDistance(currentDistance, in);
-		// The clamped distance lives in the 400.0f temporary's slot (a separate variable from the unclamped one).
+		// Limit how far out the camera can zoom.
 		float newDistance = G3D::min(400.0f, zoomDistance);
 
 		if (newDistance == currentDistance)

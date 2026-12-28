@@ -158,8 +158,6 @@ namespace RBX
 		return geoPair.getBody(0)->getCanThrottle() && geoPair.getBody(1)->getCanThrottle();
 	}
 
-	// Body::getCanThrottle (+0x30) of both bodies.
-
 	// Sets contact stiffness and friction values and clears history.
 	ContactConnector::ContactConnector(float _k, float _kNeg, float _kFriction) : geoPair()
 	{

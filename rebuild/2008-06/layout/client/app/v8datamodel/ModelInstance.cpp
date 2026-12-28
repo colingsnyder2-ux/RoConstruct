@@ -54,11 +54,6 @@ namespace RBX
 			FlagHeight.setDirty();
 		}
 	}
-
-	// Defining the virtual destructor emits the adjustor thunk to the deleting destructor.
-
-// ConvexHull2<float>::SortedVertex::operator!=
-// stdext::unchecked_copy<Vertex*,Vertex*>
 }
 
 static bool physicalCharacterHacked = false;
@@ -66,8 +61,6 @@ static bool physicalCharacterHacked = false;
 namespace RBX
 {
 	char sModel[] = "Model";
-
-	// Template members the shared headers only declare.
 
 	Reflection::PropDescriptor<ModelInstance, G3D::CoordinateFrame> desc_ModelInPrimary("ModelInPrimary", "Data",
 	    &ModelInstance::getModelInPrimary, &ModelInstance::setModelInPrimary,
@@ -165,9 +158,9 @@ namespace RBX
 	// Returns the primary part's primitive, or null.
 	const Primitive* ModelInstance::getBiggestPrimitive() const
 	{
-		const PartInstance* primaryPart = getPrimaryPartConst();
-		if (primaryPart)
-			return primaryPart->getPrimitive();
+		const PartInstance* part = getPrimaryPartConst();
+		if (part)
+			return part->getPrimitive();
 
 		return NULL;
 	}
@@ -304,8 +297,6 @@ namespace RBX
 		return biggestPart;
 	}
 
-	// tool/DragUtilities.h has no 2008 declaration of it.
-
 	// Unions all part extents in the model's own frame.
 	Extents ModelInstance::computeLocalGridExtents() const
 	{
@@ -395,7 +386,7 @@ namespace RBX
 	}
 
 	// Draws a selection box around the model.
-	void ModelInstance::render3dSelect(Adorn* adorn, SelectState selectState) // 00583da0 (Part ctor 00583980)
+	void ModelInstance::render3dSelect(Adorn* adorn, SelectState selectState)
 	{
 		Extents localExtents = getExtentsLocal();
 		G3D::CoordinateFrame location = getLocation();

@@ -123,12 +123,12 @@ namespace RBX
 
 	const G3D::Vector3& Face::operator[](int i) const
 	{
-		return ((G3D::Vector3*)this)[i];
+		return (&c0)[i];
 	}
 
 	G3D::Vector3& Face::operator[](int i)
 	{
-		return ((G3D::Vector3*)this)[i];
+		return (&c0)[i];
 	}
 
 	// Snaps all four corners to the grid.
@@ -149,17 +149,17 @@ namespace RBX
 			const Face& face = i == 0 ? f0 : f1;
 			const Face& otherFace = i == 0 ? f1 : f0;
 
-			G3D::Plane p0(face.c0, face.c1, face.c3);
+			G3D::Plane plane(face.c0, face.c1, face.c3);
 
 			G3D::Vector3 normal;
 			float distance;
-			p0.getEquation(normal, distance);
+			plane.getEquation(normal, distance);
 
-			Face overlapOn1 = otherFace.projectOverlapOnMe(face);
+			Face overlap = otherFace.projectOverlapOnMe(face);
 
 			for (int j = 0; j < 4; ++j)
 			{
-				if (fabs(overlapOn1[j].dot(normal) + distance) > tolerance)
+				if (fabs(overlap[j].dot(normal) + distance) > tolerance)
 					return false;
 			}
 		}
@@ -174,10 +174,10 @@ namespace RBX
 
 		for (int i = 0; i < 4; ++i)
 		{
-			const G3D::Vector3& v1 = (*this)[i];
-			const G3D::Vector3& v2 = (*this)[(i + 1) % 4];
+			const G3D::Vector3& start = (*this)[i];
+			const G3D::Vector3& end = (*this)[(i + 1) % 4];
 
-			if ((v2 - v1).dot(point - v1) < -tolerance)
+			if ((end - start).dot(point - start) < -tolerance)
 				return false;
 		}
 
@@ -193,9 +193,9 @@ namespace RBX
 		for (int i = 0; i < 4; ++i)
 		{
 			const G3D::Vector3& v = (*this)[i];
-			float temp = (v - point).dot(normal);
-			min = std::min(min, temp);
-			max = std::max(max, temp);
+			float offset = (v - point).dot(normal);
+			min = std::min(min, offset);
+			max = std::max(max, offset);
 		}
 	}
 

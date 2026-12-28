@@ -9,6 +9,8 @@ namespace RBX
 {
 	namespace Reflection
 	{
+		// The same specialization as util/ControllerInputTypeType.h, which cannot be included here: its util/Controller.h
+		// redefines the RBX::Controller that v8world/Controller.h already declares through PartInstance.h.
 		template <>
 		inline const Type& Type::singleton<Controller::InputType>()
 		{
@@ -44,10 +46,6 @@ namespace RBX
 			throw std::runtime_error(G3D::format("Unable to cast %s to %s", _type->tag.name.c_str(),
 			    Type::singleton<Controller::InputType>().tag.name.c_str()));
 		}
-
-		// The same specialization as util/ControllerInputTypeType.h, which cannot be included here: its
-		// util/Controller.h
-		// redefines the RBX::Controller that v8world/Controller.h already declares through PartInstance.h.
 
 		template <>
 		SurfaceType& Value::convert<SurfaceType>()
@@ -205,7 +203,7 @@ namespace RBX
 		{
 		}
 
-		// forwarded to the getset (+0x1c).
+		// Read and write permissions come from the getset.
 		virtual bool isReadOnly() const
 		{
 			return getset->isReadOnly();
@@ -349,7 +347,7 @@ namespace RBX
 		getset->setValue(instance, value.get<Enum>());
 	}
 
-	// (desc_Legacy<face>); the name strings are "Top", "Bottom", "Back", "Front", "Right" and "Left".
+	// Write-only legacy properties that load old per-face elements. The side names do not match the NormalId face names.
 	static SurfaceDescriptor<NORM_Y> desc_LegacyTop("Top");
 	static SurfaceDescriptor<NORM_Y_NEG> desc_LegacyBottom("Bottom");
 	static SurfaceDescriptor<NORM_X_NEG> desc_LegacyLeft("Back");
@@ -405,7 +403,7 @@ namespace RBX
 	static SurfacePropDescriptor<NORM_Z, float> desc_BackParamB("BackParamB", "Surface Inputs", &Surface::getParamB,
 	    &Surface::setParamB, Reflection::PropertyDescriptor::STANDARD);
 
-	// the if chain is required.
+	// Returns true if the property is one of the six surface type properties.
 	bool Surfaces::isSurfaceDescriptor(const Reflection::PropertyDescriptor& descriptor)
 	{
 		if (&descriptor == &desc_TopType)

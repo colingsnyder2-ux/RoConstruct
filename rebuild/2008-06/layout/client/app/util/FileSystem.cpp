@@ -87,9 +87,10 @@ namespace RBX
 		if (integrity == 1)
 		{
 			GUID internetCache;
+			// FOLDERID_InternetCache. The closing brace is missing in the shipped string too.
 			CLSIDFromString(L"{352481E8-33BE-4251-BA85-6007CAEDCF9D", &internetCache);
 			PWSTR knownPath = NULL;
-			if (apis.SHGetKnownFolderPath(internetCache, 0x8000, NULL, &knownPath) != E_NOTIMPL)
+			if (apis.SHGetKnownFolderPath(internetCache, KF_FLAG_CREATE, NULL, &knownPath) != E_NOTIMPL)
 			{
 				ATL::CStringA path(knownPath);
 				CoTaskMemFree(knownPath);
@@ -119,12 +120,13 @@ namespace RBX
 		if (integrity > 0)
 		{
 			GUID folder;
+			// FOLDERID_LocalAppDataLow when sandboxed, else FOLDERID_LocalAppData.
 			if (integrity == 1)
 				CLSIDFromString(L"{A520A1A4-1780-4FF6-BD18-167343C5AF16}", &folder);
 			else
 				CLSIDFromString(L"{F1B32785-6FBA-4FCF-9D55-7B8E7F157091}", &folder);
 			PWSTR knownPath = NULL;
-			if (apis.SHGetKnownFolderPath(folder, create ? 0x8000 : 0, NULL, &knownPath) != E_NOTIMPL)
+			if (apis.SHGetKnownFolderPath(folder, create ? KF_FLAG_CREATE : 0, NULL, &knownPath) != E_NOTIMPL)
 			{
 				ATL::CStringA path(knownPath);
 				CoTaskMemFree(knownPath);

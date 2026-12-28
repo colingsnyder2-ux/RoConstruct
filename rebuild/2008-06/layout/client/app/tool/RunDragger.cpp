@@ -100,7 +100,7 @@ namespace RBX
 		float bestDistance = 0.0f;
 		bool found = false;
 
-		for (int i = 0; i < 6; i++)
+		for (int i = 0; i < NORM_UNDEFINED; i++)
 		{
 			NormalId id = (NormalId)i;
 
@@ -192,7 +192,7 @@ namespace RBX
 	RunDragger::SnapInfo RunDragger::rayHitsPart(const G3D::Array<Primitive*>& triedSnap, bool forceAdjacent)
 	{
 		SnapInfo answer;
-		PartByLocalCharacter filter((Instance*)workspace);
+		PartByLocalCharacter filter(workspace);
 
 		if (PartInstance* mousePart = MouseCommand::getMousePart(
 		        mouseRay, workspace->getWorld()->getContactManager(), drag, &filter, answer.hitWorld, 2048.0f))
@@ -229,18 +229,18 @@ namespace RBX
 		if (workspace->getWorld()->getContactManager().intersectingOthers(drag, 0.01f))
 		{
 			PartInstance* part = PartInstance::fromPrimitive(drag);
-			G3D::Array<Primitive*> temp;
-			temp.push_back(part->getPrimitive());
+			G3D::Array<Primitive*> dragged;
+			dragged.push_back(part->getPrimitive());
 
 			G3D::Vector3 moved =
-			    Dragger::safeMoveNoDrop(temp, G3D::Vector3::zero(), workspace->getWorld()->getContactManager());
+			    Dragger::safeMoveNoDrop(dragged, G3D::Vector3::zero(), workspace->getWorld()->getContactManager());
 			RBXASSERT(moved.x == 0.0f);
 			RBXASSERT(moved.y != 0.0f);
 
-			G3D::CoordinateFrame newC = drag->getCoordinateFrame();
-			newC.translation += moved;
+			G3D::CoordinateFrame movedFrame = drag->getCoordinateFrame();
+			movedFrame.translation += moved;
 
-			dragPart.lock()->setCoordinateFrame(newC);
+			dragPart.lock()->setCoordinateFrame(movedFrame);
 		}
 	}
 

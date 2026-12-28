@@ -6,11 +6,6 @@
 #include "util/LDrawEntities.h"
 #include "LuaAtomicClassTags.h"
 
-static const char* stringChars(const std::string& value)
-{
-	return value.c_str();
-}
-
 const RBX::Name& tag_LDraw2RobloxMap = RBX::Name::declare("LDraw2RobloxMap", -1);
 const RBX::Name& tag_schema_version = RBX::Name::declare("schema_version", -1);
 const RBX::Name& tag_color_map = RBX::Name::declare("color_map", -1);
@@ -36,8 +31,7 @@ namespace RBX
 		// Parses the XML map file into version, color and part mappings.
 		LDraw2RobloxMapRoot::LDraw2RobloxMapRoot(std::string filename) : path(filename)
 		{
-			const char* (std::string::*fileCString)() const = &std::string::c_str;
-			std::ifstream input((path.*fileCString)());
+			std::ifstream input(path.c_str());
 			TextXmlParser parser(input.rdbuf());
 			std::auto_ptr<XmlElement> root = parser.parse();
 			const XmlElement* item = root->findFirstChildByTag(tag_schema_version);
@@ -58,7 +52,7 @@ namespace RBX
 					{
 						++found;
 						item->getValue(text);
-						ldraw = atoi(stringChars(text));
+						ldraw = atoi(text.c_str());
 					}
 					item = color->findFirstChildByTag(tag_roblox_code);
 					int roblox = -1;
@@ -66,7 +60,7 @@ namespace RBX
 					{
 						++found;
 						item->getValue(text);
-						roblox = atoi(stringChars(text));
+						roblox = atoi(text.c_str());
 					}
 					if (found == 2)
 					{

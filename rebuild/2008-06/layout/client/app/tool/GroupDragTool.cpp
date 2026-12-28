@@ -140,7 +140,7 @@ namespace RBX
 	}
 
 	// Clears the running average to zero.
-	void Vector3ERA::reset() // stores +0xc, +8, +4 in that order
+	void Vector3ERA::reset()
 	{
 		z = 0.0f;
 		y = 0.0f;

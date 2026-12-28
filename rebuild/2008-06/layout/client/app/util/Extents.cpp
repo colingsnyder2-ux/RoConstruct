@@ -14,41 +14,41 @@ namespace RBX
 	{
 		NormalId faceId = NORM_X;
 
-		float hy = fabs(point.y - high.y);
-		float hz = fabs(point.z - high.z);
-		float lx = fabs(point.x - low.x);
-		float ly = fabs(point.y - low.y);
-		float lz = fabs(point.z - low.z);
+		float best = fabs(point.y - high.y);
+		float toHighZ = fabs(point.z - high.z);
+		float toLowX = fabs(point.x - low.x);
+		float toLowY = fabs(point.y - low.y);
+		float toLowZ = fabs(point.z - low.z);
 
-		float hx = fabs(point.x - high.x);
-		if (hx > hy)
+		float toHighX = fabs(point.x - high.x);
+		if (toHighX > best)
 		{
 			faceId = NORM_Y;
 		}
 		else
 		{
-			hy = hx;
+			best = toHighX;
 		}
 
-		if (hz < hy)
+		if (toHighZ < best)
 		{
-			hy = hz;
+			best = toHighZ;
 			faceId = NORM_Z;
 		}
 
-		if (lx < hy)
+		if (toLowX < best)
 		{
-			hy = lx;
+			best = toLowX;
 			faceId = NORM_X_NEG;
 		}
 
-		if (ly < hy)
+		if (toLowY < best)
 		{
-			hy = ly;
+			best = toLowY;
 			faceId = NORM_Y_NEG;
 		}
 
-		if (lz < hy)
+		if (toLowZ < best)
 		{
 			faceId = NORM_Z_NEG;
 		}

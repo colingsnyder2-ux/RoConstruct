@@ -49,7 +49,7 @@ namespace RBX
 		}
 	}
 
-	// Returns true if the assembly is awake or about to wake.
+	// Inline copy of isMoving below, expanded into stepContacts.
 	static inline bool isMovingInline(Assembly* a)
 	{
 		SleepInfo* info = a->getSleepInfo();
@@ -318,7 +318,7 @@ namespace RBX
 		}
 	}
 
-	// Wakes assemblies when a contact is touched.
+	// Wakes assemblies when a contact is touched. The shipped code wakes primitive 0 twice, not each primitive.
 	void SleepStage::touchEvent(Contact* c)
 	{
 		for (int i = 0; i < 2; i++)

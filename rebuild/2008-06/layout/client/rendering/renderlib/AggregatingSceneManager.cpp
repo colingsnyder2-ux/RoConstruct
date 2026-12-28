@@ -27,10 +27,10 @@ namespace RBX
 						chunk->getMesh();
 						chunk->getMaterial();
 
-						G3D::ReferenceCountedPointer<AggregateChunk> aggr = chunk->aggregate.createStrongPtr();
-						if (aggr.notNull())
+						G3D::ReferenceCountedPointer<AggregateChunk> aggregate = chunk->aggregate.createStrongPtr();
+						if (aggregate.notNull())
 						{
-							deconstructAggregate(aggr);
+							deconstructAggregate(aggregate);
 						}
 						else
 						{
@@ -84,7 +84,7 @@ namespace RBX
 		// Adds a sleeping chunk to the bucket matching its material.
 		void AggregatingSceneManager::queueSleepingChunk(const G3D::ReferenceCountedPointer<Chunk>& chunk)
 		{
-			G3D::ReferenceCountedPointer<Bucket> queue;
+			G3D::ReferenceCountedPointer<Bucket> bucket;
 
 			{
 				BucketKey key(chunk);
@@ -93,16 +93,16 @@ namespace RBX
 
 				if (iter == buckets.end())
 				{
-					queue = new Bucket;
-					buckets[key] = queue;
+					bucket = new Bucket;
+					buckets[key] = bucket;
 				}
 				else
 				{
-					queue = iter->second;
+					bucket = iter->second;
 				}
 			}
 
-			queue->addToQueue(chunk);
+			bucket->addToQueue(chunk);
 		}
 
 		// Removes a chunk from whichever bucket holds it.

@@ -165,21 +165,21 @@ namespace RBX
 	}
 
 	// Draws a capped cylinder along the X axis with GLU.
-	void DrawPrimitives::rawCylinderAlongX(float radius, float axis, G3D::RenderDevice* rd)
+	void DrawPrimitives::rawCylinderAlongX(float radius, float length, G3D::RenderDevice* rd)
 	{
 		GLUquadric* quadric;
 
 		glPushMatrix();
 
 		glRotatef(90.0, 0.0, 1.0, 0.0);
-		glTranslatef(0.0, 0.0, -axis * 0.5);
+		glTranslatef(0.0, 0.0, -length * 0.5);
 
 		quadric = gluNewQuadric();
 		gluQuadricDrawStyle(quadric, GLU_FILL);
-		gluCylinder(quadric, radius, radius, axis, 12, 1);
+		gluCylinder(quadric, radius, radius, length, 12, 1);
 		gluDeleteQuadric(quadric);
 
-		glTranslatef(0.0, 0.0, axis);
+		glTranslatef(0.0, 0.0, length);
 
 		quadric = gluNewQuadric();
 		gluQuadricDrawStyle(quadric, GLU_FILL);
@@ -187,7 +187,7 @@ namespace RBX
 		gluDeleteQuadric(quadric);
 		glRotatef(180.0, 0.0, 1.0, 0.0);
 
-		glTranslatef(0.0, 0.0, axis);
+		glTranslatef(0.0, 0.0, length);
 
 		quadric = gluNewQuadric();
 		gluQuadricDrawStyle(quadric, GLU_FILL);
@@ -224,29 +224,29 @@ namespace RBX
 	// Draws the outline of a 2D rectangle with a given thickness.
 	void DrawPrimitives::outlineRect2d(const Rect& rect, float thick, G3D::RenderDevice* rd, const G3D::Color4& color)
 	{
-		float t = rect.low.x;
-		float b = rect.low.y;
+		float left = rect.low.x;
+		float top = rect.low.y;
 
-		float r = rect.high.x;
-		float l = rect.high.y;
+		float right = rect.high.x;
+		float bottom = rect.high.y;
 
 		rd->setColor(color);
 		rd->setLineWidth(thick);
 		rd->setNormal(G3D::Vector3(0.0f, 0.0f, 1.0f));
 
 		rd->beginPrimitive(G3D::RenderDevice::LINES);
-		rd->sendVertex(G3D::Vector2(t, b));
+		rd->sendVertex(G3D::Vector2(left, top));
 
-		rd->sendVertex(G3D::Vector2(r, b));
-		rd->sendVertex(G3D::Vector2(r, b));
+		rd->sendVertex(G3D::Vector2(right, top));
+		rd->sendVertex(G3D::Vector2(right, top));
 
-		rd->sendVertex(G3D::Vector2(r, l));
-		rd->sendVertex(G3D::Vector2(r, l));
+		rd->sendVertex(G3D::Vector2(right, bottom));
+		rd->sendVertex(G3D::Vector2(right, bottom));
 
-		rd->sendVertex(G3D::Vector2(t, l));
-		rd->sendVertex(G3D::Vector2(t, l));
+		rd->sendVertex(G3D::Vector2(left, bottom));
+		rd->sendVertex(G3D::Vector2(left, bottom));
 
-		rd->sendVertex(G3D::Vector2(t, b));
+		rd->sendVertex(G3D::Vector2(left, top));
 		rd->endPrimitive();
 	}
 

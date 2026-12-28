@@ -23,6 +23,9 @@ namespace std
 
 		int width(int);
 		int flags() const;
+
+		// The stream state and format flag values used below.
+		enum { badbit = 0x4, left = 0x40, adjustfield = 0x1c0 };
 	};
 
 	template<class C, class T>
@@ -73,13 +76,13 @@ namespace std
 		typename basic_ostream<char, T>::sentry guard(stream);
 		if (!guard.ready)
 		{
-			state = 4;
+			state = ios_base::badbit;
 		}
 		else
 		{
 			try
 			{
-				if ((stream.flags() & 0x1c0) != 0x40)
+				if ((stream.flags() & ios_base::adjustfield) != ios_base::left)
 				{
 					for (; padding > 0; --padding)
 					{
@@ -88,7 +91,7 @@ namespace std
 						int end = T::eof();
 						if (T::eq_int_type(end, result))
 						{
-							state |= 4;
+							state |= ios_base::badbit;
 							break;
 						}
 					}
@@ -98,7 +101,7 @@ namespace std
 				{
 					if (stream.rdbuf()->sputn(text, length) != length)
 					{
-						state = 4;
+						state = ios_base::badbit;
 					}
 					else
 					{
@@ -109,7 +112,7 @@ namespace std
 							int end = T::eof();
 							if (T::eq_int_type(end, result))
 							{
-								state |= 4;
+								state |= ios_base::badbit;
 								break;
 							}
 						}
@@ -120,7 +123,7 @@ namespace std
 			}
 			catch (...)
 			{
-				stream.setstate(4, true);
+				stream.setstate(ios_base::badbit, true);
 			}
 		}
 

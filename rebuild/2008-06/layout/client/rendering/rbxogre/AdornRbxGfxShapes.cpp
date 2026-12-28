@@ -91,17 +91,17 @@ namespace RBX
 			              reinterpret_cast<const Ogre::Vector3&>(objectToWorld.translation), orientation)
 			          ->getPosition();
 		}
-		char buf[64];
-		_snprintf(buf, 64, "%.1f %.1f %.1f", pos.x, pos.y, pos.z);
+		char key[64];
+		_snprintf(key, sizeof(key), "%.1f %.1f %.1f", pos.x, pos.y, pos.z);
 
-		if (sparkles.find(buf) != sparkles.end())
+		if (sparkles.find(key) != sparkles.end())
 		{
-			Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(sparkles[buf]->getAttachedObject(0));
+			Ogre::ParticleSystem* system = static_cast<Ogre::ParticleSystem*>(sparkles[key]->getAttachedObject(0));
 			if (system->getNumParticles())
 				return;
 			system->getEmitter(0)->setEnabled(false);
 			system->setParticleQuota(1);
-			sparkles.erase(sparkles.find(buf));
+			sparkles.erase(sparkles.find(key));
 			return;
 		}
 
@@ -130,7 +130,7 @@ namespace RBX
 			if (!system->getEmitter(0)->getEnabled())
 			{
 				node = sparkleNodes[i];
-				sparkles[buf] = node;
+				sparkles[key] = node;
 				node->setPosition(pos.x, pos.y, pos.z);
 				Ogre::ParticleSystem* reused = static_cast<Ogre::ParticleSystem*>(node->getAttachedObject(0));
 				reused->getEmitter(0)->setEnabled(true);
@@ -174,7 +174,7 @@ namespace RBX
 			node = sparkleRoot->createChildSceneNode(Ogre::Vector3::ZERO, Ogre::Quaternion::IDENTITY);
 			node->attachObject(system);
 			sparkleNodes.push_back(node);
-			sparkles[buf] = node;
+			sparkles[key] = node;
 			Ogre::LogManager::getSingleton().logMessage("RBX created " + system->getName());
 		}
 		node->setPosition(pos.x, pos.y, pos.z);
