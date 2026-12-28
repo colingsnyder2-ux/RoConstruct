@@ -18,15 +18,15 @@ namespace RBX
 			SignalDesc(const char* name, const char* arg1name, const char* arg2name, const char* arg3name)
 			    : SignalDescImpl<3, CallbackSignature>(Class::classDescriptor(), name)
 			{
-				SignatureDescriptor::Item a1 = {&Name::declare(arg1name, -1),
+				SignatureDescriptor::Item item1 = {&Name::declare(arg1name, -1),
 				    &Type::singleton<boost::function_traits<CallbackSignature>::arg1_type>()};
-				signature.arguments.push_back(a1);
-				SignatureDescriptor::Item a2 = {&Name::declare(arg2name, -1),
+				signature.arguments.push_back(item1);
+				SignatureDescriptor::Item item2 = {&Name::declare(arg2name, -1),
 				    &Type::singleton<boost::function_traits<CallbackSignature>::arg2_type>()};
-				signature.arguments.push_back(a2);
-				SignatureDescriptor::Item a3 = {&Name::declare(arg3name, -1),
+				signature.arguments.push_back(item2);
+				SignatureDescriptor::Item item3 = {&Name::declare(arg3name, -1),
 				    &Type::singleton<boost::function_traits<CallbackSignature>::arg3_type>()};
-				signature.arguments.push_back(a3);
+				signature.arguments.push_back(item3);
 			}
 		};
 

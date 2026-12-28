@@ -104,7 +104,7 @@ namespace RBX
 
 	extern GuidRegistry* guidRegistry;
 	extern boost::once_flag guidRegistryInitialized;
-	extern void initializeGuidRegistry();
+	void initializeGuidRegistry();
 
 	// Records this instance in the registry under its id, once.
 	template<class T>

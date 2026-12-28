@@ -166,12 +166,12 @@ void CRobloxView::OnActivateView(BOOL bActivate, CView* pActivateView, CView* pD
 	CView::OnActivateView(bActivate, pActivateView, pDeactiveView);
 	if (bActivate)
 	{
-		setActiveDocument(true, reinterpret_cast<CRobloxDoc*>(m_pDocument));
+		setActiveDocument(true, static_cast<CRobloxDoc*>(m_pDocument));
 		window.setActive(true);
 	}
 	else if (pActivateView != pDeactiveView)
 	{
-		setActiveDocument(false, reinterpret_cast<CRobloxDoc*>(m_pDocument));
+		setActiveDocument(false, static_cast<CRobloxDoc*>(m_pDocument));
 		window.setActive(false);
 	}
 }
@@ -383,7 +383,7 @@ void CRobloxView::insertFromFile(int mode)
 	if (dialog.DoModal() == IDOK)
 	{
 		std::ifstream file(dialog.GetPathName(), std::ios::in | std::ios::binary, _SH_DENYNO);
-		CRobloxDoc* document = reinterpret_cast<CRobloxDoc*>(m_pDocument);
+		CRobloxDoc* document = static_cast<CRobloxDoc*>(m_pDocument);
 		document->workspace->insert(file, false);
 	}
 }

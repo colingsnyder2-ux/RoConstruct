@@ -293,7 +293,7 @@ __declspec(noreturn) void __cdecl raiseWorkspaceError(HRESULT hr, REFCLSID conte
 	throw e;
 }
 
-extern void __cdecl reportWorkspaceStatus(unsigned short, const char*);
+void __cdecl reportWorkspaceStatus(unsigned short, const char*);
 
 // Formats an HRESULT with file and line and sends it to the status log.
 void __cdecl reportWorkspaceHResult(int severity, HRESULT code, const char* file, int line)

@@ -147,7 +147,7 @@ void CRobloxDoc::initializeCommands()
 	}
 	else
 		throw std::runtime_error("Unable to create CWorkspace");
-	reinterpret_cast<IUnknown*>(workspace)->AddRef();
+	workspace->AddRef();
 	boost::shared_ptr<DataModel> dm = workspace->getDataModel();
 	DataModel::Lock lock(dm);
 	{

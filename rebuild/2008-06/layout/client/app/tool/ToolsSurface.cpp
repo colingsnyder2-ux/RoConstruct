@@ -414,9 +414,9 @@ namespace RBX
 		if (surface)
 		{
 			applyToSurface(surface);
-			ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))
+			ServiceProvider::create<Soundscape::SoundService>(workspace)
 			    ->playSound(PING_SOUND);
-			recordCameraHistory(cursor.c_str(), reinterpret_cast<Instance*>(workspace));
+			recordCameraHistory(cursor.c_str(), workspace);
 			workspace->getDataState().setDirty(true);
 		}
 		return NULL;
@@ -439,7 +439,7 @@ namespace RBX
 		surface->flat();
 		surface->setSurfaceType(GLUE);
 		surface->getPartInstance()->join();
-		ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))
+		ServiceProvider::create<Soundscape::SoundService>(workspace)
 		    ->playSound(PING_SOUND);
 	}
 	RBX_SURFACE_CURSOR(WeldTool, "WeldCursor")
@@ -449,7 +449,7 @@ namespace RBX
 		surface->flat();
 		surface->setSurfaceType(WELD);
 		surface->getPartInstance()->join();
-		ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))
+		ServiceProvider::create<Soundscape::SoundService>(workspace)
 		    ->playSound(PING_SOUND);
 	}
 	RBX_SURFACE_CURSOR(StudsTool, "StudsCursor")
@@ -459,7 +459,7 @@ namespace RBX
 		surface->flat();
 		surface->setSurfaceType(STUDS);
 		surface->getPartInstance()->join();
-		ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))
+		ServiceProvider::create<Soundscape::SoundService>(workspace)
 		    ->playSound(PING_SOUND);
 	}
 	RBX_SURFACE_CURSOR(InletTool, "InletCursor")
@@ -469,7 +469,7 @@ namespace RBX
 		surface->flat();
 		surface->setSurfaceType(INLET);
 		surface->getPartInstance()->join();
-		ServiceProvider::create<Soundscape::SoundService>(reinterpret_cast<Instance*>(workspace))
+		ServiceProvider::create<Soundscape::SoundService>(workspace)
 		    ->playSound(PING_SOUND);
 	}
 	RBX_SURFACE_CURSOR(HingeTool, "HingeCursor")

@@ -196,8 +196,8 @@ namespace RBX
 
 // INFERRED: original relocations 0055d0b0 / 00551920 / 00551a30; descriptive names only.
 
-extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
-extern RBX::TextureProxyBase* createStripTexture(G3D::TextureManager*, const std::string&);
+RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
+RBX::TextureProxyBase* createStripTexture(G3D::TextureManager*, const std::string&);
 
 namespace RBX
 {

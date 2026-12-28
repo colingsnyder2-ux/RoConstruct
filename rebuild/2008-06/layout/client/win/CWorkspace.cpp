@@ -202,7 +202,7 @@ HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnk
 	return ATL::CComObject<CWorkspace>::CreateInstance(result);
 }
 
-extern HRESULT validateWorkspaceSiteUrl(const wchar_t*);
+HRESULT validateWorkspaceSiteUrl(const wchar_t*);
 
 // Uploads content to a trusted URL, reporting errors through COM.
 HRESULT __stdcall CContent::Upload(BSTR url)
@@ -229,7 +229,7 @@ HRESULT __stdcall CContent::Upload(BSTR url)
 extern const IID IID_IContent = {0xd63f927a, 0x1170, 0x4239, {0x9c, 0x1d, 0x06, 0xe8, 0xa6, 0x58, 0xf3, 0x00}};
 extern const CLSID CLSID_Content = {0x19821fdd, 0x546e, 0x4284, {0xa9, 0x25, 0xb2, 0xc5, 0xd7, 0xcc, 0x30, 0x84}};
 
-extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
+HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
 extern const CLSID workspaceSiteErrorContext;
 
 HRESULT __stdcall CWorkspace::SaveToFile(BSTR path)
@@ -293,8 +293,8 @@ HRESULT __stdcall CWorkspace::Insert(BSTR url)
 	}
 }
 
-extern void __cdecl reportWorkspaceHResult(int, HRESULT, const char*, int);
-extern __declspec(noreturn) void __cdecl raiseWorkspaceError(HRESULT, REFCLSID);
+void __cdecl reportWorkspaceHResult(int, HRESULT, const char*, int);
+__declspec(noreturn) void __cdecl raiseWorkspaceError(HRESULT, REFCLSID);
 
 #define CHECK_RESULT(expr, line) \
 	((void)(!(expr) || \

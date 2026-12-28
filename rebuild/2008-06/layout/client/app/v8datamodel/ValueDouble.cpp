@@ -10,7 +10,7 @@ namespace RBX
 }
 
 extern template const char* std::basic_string<char>::c_str() const;
-extern SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection*);
+SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection*);
 
 // Fills a VARIANT according to the value's type.
 void __cdecl valueToVariant(RBX::Reflection::Value* value, VARIANT* result)

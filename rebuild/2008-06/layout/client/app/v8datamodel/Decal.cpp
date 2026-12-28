@@ -117,7 +117,7 @@ namespace RBX
 	}
 }
 
-extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
+RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
 extern "C" float g_009326f8;
 
 namespace RBX

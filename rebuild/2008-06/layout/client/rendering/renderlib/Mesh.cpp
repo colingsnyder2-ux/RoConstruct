@@ -479,7 +479,7 @@ namespace RBX
 
 					G3D::Vector3 wvertex0 = cframe.pointToWorldSpace(first), wvertex1 = cframe.pointToWorldSpace(v0);
 
-					int v1 = shadowVertex.size(); // first new vertex index
+					int base = shadowVertex.size(); // first new vertex index
 					shadowVertex.append(wvertex0, wvertex1);
 
 					int A; // int with the Array<int> index type: no conversion temporaries at 00549050
@@ -487,13 +487,13 @@ namespace RBX
 
 					if (b0)
 					{
-						A = v1;
-						B = v1 + 1;
+						A = base;
+						B = base + 1;
 					}
 					else
 					{
-						A = v1 + 1;
-						B = v1;
+						A = base + 1;
+						B = base;
 					}
 
 					indexArray.append(A, B, 0);

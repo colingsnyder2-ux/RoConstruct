@@ -7,6 +7,7 @@
 #include "humanoid/Humanoid2008.h"
 #include "tool/DragUtilities.h"
 #include "Network/Players.h"
+#include "ActiveDocView.h"
 
 namespace RBX
 {
@@ -455,8 +456,6 @@ namespace RBX
 
 	// INFERRED: getActiveDocDataModel (name for 004306c0 chosen from the function's behavior)
 }
-
-extern boost::shared_ptr<RBX::DataModel> activeDocDataModel;
 
 boost::shared_ptr<RBX::DataModel> getActiveDocDataModel()
 {

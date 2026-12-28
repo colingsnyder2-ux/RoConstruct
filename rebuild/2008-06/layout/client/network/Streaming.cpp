@@ -472,7 +472,7 @@ namespace RBX
 
 	extern GuidRegistry* guidRegistry;
 	extern boost::once_flag guidRegistryInitialized;
-	extern void initializeGuidRegistry();
+	void initializeGuidRegistry();
 
 	// Removes an object's ID from the global registry.
 	template<class T>
