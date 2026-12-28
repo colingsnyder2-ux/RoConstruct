@@ -39,7 +39,7 @@ for l in layers:
 fl = dict(x.split('\t') for l in layers if (l / 'flags.txt').exists() for x in (l / 'flags.txt').read_text().splitlines() if x.strip())      # "home.cpp<TAB>flags"
 ops, k = [dict(op='move', to=b, **{'from': a}) for b, a in mv.items()], 0
 od = dict(x.split('\t') for l in layers if (l / 'order.txt').exists() for x in (l / 'order.txt').read_text().splitlines() if x.strip())      # "home.cpp<TAB>other.cpp": link home just before other
-for f in {**fl, **od}: cur.setdefault(long(f), rd(fold.L / org(long(f))))      # flags or link position change alone
+for f in {**fl, **od}: long(f) in cur or cur.setdefault(long(f), rd(fold.L / org(long(f))))      # flags or link position change alone
 for f, t in sorted(cur.items()):
     t = tidy.tidy(t); p = txt / short(f).replace('/', '__'); p.write_bytes(t.encode('latin-1')); k += (0 if f in like else rd(fold.L / org(f)).count('\n')) - t.count('\n'); ops.append(dict(op='text', into=f, text=str(p.resolve()), flags=fl.get(short(f)) or C.flags(like.get(f, org(f)))))
 for f in dict.fromkeys(dead): k += rd(fold.L / f).count('\n'); ops.append(dict(op='delete', path=f))

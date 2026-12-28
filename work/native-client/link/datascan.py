@@ -180,6 +180,16 @@ def samepointee(da, db):  # 12-17: pointer statics (chatPromptText, sep strings)
         if len(a_) >= 4 and a_ == b_: return True
         return ob[da - obase:da - obase + 16] == gb[db - gbase:db - gbase + 16] and any(ob[da - obase:da - obase + 16])
     except Exception: return False
+def samecatch(da, db):  # 12-28: __CTA arrays: same count, and each entry catches the same type at the same place (the copy constructors are compared by the __CT rows)
+    try:
+        n = struct.unpack_from('<I', ob, da - obase)[0]
+        if not 0 < n < 16 or struct.unpack_from('<I', gb, db - gbase)[0] != n: return False
+        for i in range(1, n + 1):
+            x, y = (struct.unpack_from('<7I', b, struct.unpack_from('<I', b, d - s + 4 * i)[0] - s) for b, s, d in ((ob, obase, da), (gb, gbase, db)))
+            tx, ty = (b[v - s + 8:b.index(b'\0', v - s + 8)] for b, s, v in ((ob, obase, x[1]), (gb, gbase, y[1])))
+            if tx != ty or not tx.startswith((b'.?A', b'.P')) or (x[0], x[2:6]) != (y[0], y[2:6]): return False
+        return True
+    except Exception: return False
 def samebody(da, db):  # 12-07: ICF/fold choice: our target's body equals the original body at db (bodydiff normalization, as exactof.py)
     if da not in starts: return False
     if not BD:
@@ -426,8 +436,7 @@ for p in range(lo, hi - 0x10, 4):
 usedt = set()
 for s in sorted(names):
     if names[s][0].startswith('__TI'):
-        c = dw(ob, obase, s + 0xc)
-        q = next((q for q, l in gcta.items() if c in l), None)
+        q = ctaseq(ob, obase, oct_, dw(ob, obase, s + 0xc))  # 12-28: our record's types (was: our address looked up among the original's addresses)
         l = [x for x in gti.get(q, []) if x not in usedt] if q else []
         if l: assign(s, l[0]); usedt.add(l[0])
 qc = collections.Counter(vmap[s] for s in vmap if s not in conflict and content_ok(s, vmap[s]))
@@ -503,7 +512,7 @@ for s in sorted(names):
                     if (a_ in orel) != (b_ in grel): status = 'reloc-differ at +%x' % o
                     else:
                         ex = expect(da)
-                        if ex is not None and db not in ex and not samebody(da, db) and not sameguid(da, db) and not samepointee(da, db) and not samecreate(da, db) and not (bss_zero(da, ob, obase) and bss_zero(db)): status = 'reloc-differ at +%x' % o
+                        if ex is not None and db not in ex and not samebody(da, db) and not sameguid(da, db) and not samepointee(da, db) and not samecreate(da, db) and not samecatch(da, db) and not (bss_zero(da, ob, obase) and bss_zero(db)): status = 'reloc-differ at +%x' % o
                         elif ex is None and status == 'exact': unv += 1
                     continue
                 if o % 4 and (a_ - o % 4 in orel): continue
