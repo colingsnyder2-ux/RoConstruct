@@ -99,6 +99,8 @@ def build_stage():
                     STALE.append(f.relative_to(EXPORT).as_posix())     # layout copy is generated from native-headers: a difference means the export is older than the native header
                 continue                       # the native header at that path wins (current truth), never a second physical copy
             pairs.append((f, stage / f.relative_to(root)))
+    have = {d for _, d in pairs}      # a header at the shared root finds its neighbours there first: give it a place beside the layout's own headers
+    pairs += [(f, stage / f.name) for f in sorted(src.glob('*.h')) if stage / f.name not in have]
     keep = {d for _, d in pairs}
     for f in [p for p in stage.rglob('*') if p.is_file() and p not in keep]:
         f.unlink()           # stage mirrors native-headers + layout: drop files no longer wanted (a stale copy would shadow)

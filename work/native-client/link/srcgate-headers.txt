@@ -2,11 +2,16 @@ client/app/include/script/ThreadRef.h
 client/app/include/stats/Stats.h
 client/app/include/util/Extents.h
 client/app/include/util/GuidRegistry.h
+client/app/include/util/Log.h
+client/app/include/util/standardout.h
 client/app/include/v8datamodel/PartInstance.h
+client/app/include/v8datamodel/Selection.h
 client/app/include/v8datamodel/Stats.h
+client/app/include/v8datamodel/ToolsPart.h
 client/app/include/v8datamodel/Workspace.h
 client/app/include/v8kernel/IPipelined2008.h
 client/app/include/v8kernel/IStage.h
+client/app/include/v8tree/Service.h
 client/app/include/v8world/ContactManager.h
 client/app/include/v8world/Primitive.h
 client/app/include/v8world/World.h
