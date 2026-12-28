@@ -1,3 +1,4 @@
+import os
 """precheck.py OPS.json [REGEX]: (REGEX = also recompile units whose text matches, for a changed shared header) seconds instead of a gate. Compiles the batch's texts and reports what the link would trip over:
 missing = a name only a removed or rewritten unit defined, which a remaining unit still uses;
 winner  = an inline whose linked copy lived in a removed or rewritten unit and whose next copy has another body that is not exact;
@@ -104,7 +105,7 @@ def main(p):
     # a descriptor that moved into a namespace only changes the qualifier, so a name is lost when fewer units define the bare name
     bare = lambda ms: Counter(n.split('@')[0] for m in ms for n in inits(m)); had, has = bare(olds), bare(new.values())
     for n in sorted(set().union(*map(inits, olds)) - left):
-        if 'OutOfLine' not in n and has[n.split('@')[0]] < had[n.split('@')[0]]: print('init', n[:150]); bad += 1
+        if not re.search(os.environ.get('GONE') or 'OutOfLine', n) and has[n.split('@')[0]] < had[n.split('@')[0]]: print('init', n[:150]); bad += 1
     old = {fold.on(f): fold.Coff(fold.OBJ / fold.on(f)) for f in ids.values() if (fold.OBJ / fold.on(f)).exists()}
     for f, m in new.items():
         for n in m.funcs():
