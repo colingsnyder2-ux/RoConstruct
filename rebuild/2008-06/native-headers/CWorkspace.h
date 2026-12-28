@@ -8,9 +8,9 @@
 #include "util/Events.h"
 #include "RobloxLib.h"
 
-extern const IID IID_IWorkspace;
-extern const IID LIBID_RobloxLib;
-extern const CLSID CLSID_Workspace;
+extern "C" const IID IID_IWorkspace;
+extern "C" const IID LIBID_RobloxLib;
+extern "C" const CLSID CLSID_Workspace;
 
 // Native RTTI and constructor 0046ab60 establish this eight-byte base.
 // Safety method bodies remain separate recovery work.

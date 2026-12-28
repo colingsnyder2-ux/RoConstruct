@@ -38,12 +38,12 @@ struct __declspec(uuid("D5AB3A9C-C462-48BA-A430-34B227340E42")) __declspec(novta
     virtual HRESULT STDMETHODCALLTYPE Slot8(DWORD unused, void** result) = 0;
 };
 
-extern const CLSID CLSID_LuaFunction;
+extern "C" const CLSID CLSID_LuaFunction;
 
 // INFERRED: 004165e0 (SafeArray.cpp); its signature is the registry's makeSafeArray(vector<Value>*) / ValueCollection*.
 SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection* values);
 
-extern const IID IID_ILuaFunction; extern const IID LIBID_RobloxLib;
+extern "C" const IID IID_ILuaFunction; extern "C" const IID LIBID_RobloxLib;
 class ATL_NO_VTABLE CLuaFunction : public ATL::ISupportErrorInfoImpl<&IID_ILuaFunction>, public ATL::IDispatchImpl<ILuaFunction, &IID_ILuaFunction, &LIBID_RobloxLib, 1, 0>, public ATL::CComObjectRootEx<ATL::CComSingleThreadModel>
 {
 public:

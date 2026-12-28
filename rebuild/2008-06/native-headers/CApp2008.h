@@ -21,8 +21,8 @@ struct __declspec(novtable) __declspec(uuid("54F58168-734E-4379-B198-64B0826A002
     STDMETHOD(RobloxAuthenticate)(BSTR, BSTR) = 0;
 };
 
-extern const IID IID_IApp;
-extern const CLSID CLSID_App;
+extern "C" const IID IID_IApp;
+extern "C" const CLSID CLSID_App;
 
 class ATL_NO_VTABLE CApp :
     public ATL::CComObjectRootEx<ATL::CComSingleThreadModel>,

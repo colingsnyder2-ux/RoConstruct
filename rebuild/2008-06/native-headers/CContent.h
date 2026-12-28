@@ -4,9 +4,9 @@
 #include <sstream>
 #include "RobloxLib.h"
 
-extern const IID IID_IContent;
-extern const IID LIBID_RobloxLib;
-extern const CLSID CLSID_Content;
+extern "C" const IID IID_IContent;
+extern "C" const IID LIBID_RobloxLib;
+extern "C" const CLSID CLSID_Content;
 
 class ATL_NO_VTABLE CContent :
     public ATL::CComObjectRootEx<ATL::CComSingleThreadModel>,   // base order from original RTTI R2 (owner item 12-07)

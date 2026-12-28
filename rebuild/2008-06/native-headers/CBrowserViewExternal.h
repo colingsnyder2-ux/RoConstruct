@@ -9,7 +9,7 @@
 // CComCoClass +0x1c (empty). The creator 0040fbf0 allocates 0x20 bytes and clears the VARIANT_BOOL at +0x1c.
 extern "C" const IID IID_IBrowserViewExternal;
 extern "C" const CLSID CLSID_BrowserViewExternal;
-extern const IID LIBID_RobloxLib;
+extern "C" const IID LIBID_RobloxLib;
 struct __declspec(uuid("dd754d30-321a-45a2-a40c-75783afabfab")) _IBrowserViewExternalEvents;
 
 // IDispatchImpl vtable 0080d714 slots 7 and 8.

@@ -49,7 +49,7 @@ struct __declspec(uuid("D5AB3A9C-C462-48BA-A430-34B227340E42")) __declspec(novta
 // The coclass CLSID: {7FD4F714-8BA6-47D0-ABBF-0D6F1163521A} at 00816528, the entry after CLSID_Content (00816518) in
 // the type library's GUID table; CLuaFunction::Call 0042e38c passes it to reportWorkspaceSiteError. INFERRED: name,
 // from the CComCoClass<CLuaFunction, &CLSID_LuaFunction> RTTI.
-extern const CLSID CLSID_LuaFunction;
+extern "C" const CLSID CLSID_LuaFunction;
 
 // CLuaFunction: the COM object a Lua function is handed to the page through (RTTI CComObject<CLuaFunction> 0087cfe0
 // / 0087cdd0, CComContainedObject / CComAggObject / CComCoClass<CLuaFunction, &CLSID_LuaFunction> type descriptors).
