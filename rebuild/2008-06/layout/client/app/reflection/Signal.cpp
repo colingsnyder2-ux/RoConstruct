@@ -76,8 +76,9 @@ namespace RBX
 		template<class S>
 		void SignalDescImpl<0, S>::GenericSlotAdapter::operator()()
 		{
-			std::vector<boost::any> args(0);
-			wrapper->execute(args);
+			GenericSlotWrapper* slot = wrapper.get();
+			std::vector<boost::any> args;
+			slot->execute(args);
 		}
 
 		template<class S>

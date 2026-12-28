@@ -577,7 +577,7 @@ namespace RBX
 			release();
 		}
 
-		static void releaseSound(const std::pair<const SoundId, boost::shared_ptr<Sound> >& p)
+		static void releaseSound(const std::pair<SoundId, boost::shared_ptr<Sound> >& p)
 		{
 			p.second->release();
 		}

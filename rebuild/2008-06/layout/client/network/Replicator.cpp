@@ -1082,49 +1082,7 @@ namespace RBX
 
 		const char sReplicator[] = "NetworkReplicator";
 	}
-}
 
-struct Data
-{
-	unsigned long a, b, c, d;
-};
-
-struct Argument
-{
-	Data data;
-	unsigned long extra;
-};
-
-unsigned char tag = 0;
-
-struct S
-{
-	const void* type;
-	unsigned long unused;
-	Data data;
-
-	S(Argument value);
-};
-
-// Stores a callable value if it is not empty.
-S::S(Argument value)
-{
-	type = 0;
-	if (!boost::detail::function::has_empty_target(&value))
-	{
-		Data* destination = &data;
-		if (destination)
-			*destination = value.data;
-		type = &tag;
-	}
-	else
-	{
-		type = 0;
-	}
-}
-
-namespace RBX
-{
 	class Workspace : public Instance
 	{
 	};
@@ -1281,8 +1239,6 @@ namespace RBX
 			if (instance.get() == removingInstance)
 				return;
 
-			bool isDeserializeProperty = false;
-
 			// INFERRED: Property::operator== is inline in the 2008 build (descriptor, then instance compare); the native
 			// property.h declares it out of line, so the two compares are spelled here.
 			if (deserializeProperty)
@@ -1290,28 +1246,28 @@ namespace RBX
 				Reflection::DescribedBase* object = instance.get();
 				if (descriptor == &deserializeProperty->getDescriptor() &&
 				    object == deserializeProperty->getInstance())
-					isDeserializeProperty = true;
+					return;
 			}
 
-			if (!isDeserializeProperty && !isSerializePending(instance.get()))
+			if (isSerializePending(instance.get()))
+				return;
+
+			if (descriptor == &Instance::propParent)
 			{
-				if (descriptor == &Instance::propParent)
-				{
-					onParentChanged(instance);
-				}
-				else if (descriptor->canStreamWrite())
-				{
-					Player* targetPlayer = findTargetPlayer();
-
-					if (targetPlayer && targetPlayer->getCharacter() &&
-					    instance->isDescendentOf(targetPlayer->getCharacter()))
-						pendingItems.push_front(
-						    boost::shared_ptr<Item>(new ChangePropertyItem(*this, instance, *descriptor)));
-					else
-						pendingItems.push_back(
-						    boost::shared_ptr<Item>(new ChangePropertyItem(*this, instance, *descriptor)));
-				}
+				onParentChanged(instance);
+				return;
 			}
+
+			if (!descriptor->canStreamWrite())
+				return;
+
+			Player* targetPlayer = findTargetPlayer();
+
+			if (targetPlayer && targetPlayer->getCharacter() &&
+			    instance->isDescendentOf(targetPlayer->getCharacter()))
+				pendingItems.push_front(boost::shared_ptr<Item>(new ChangePropertyItem(*this, instance, *descriptor)));
+			else
+				pendingItems.push_back(boost::shared_ptr<Item>(new ChangePropertyItem(*this, instance, *descriptor)));
 		}
 
 		// Sends a newly added object with its class and properties.
@@ -1517,7 +1473,8 @@ namespace RBX
 			{
 				int index = it->second;
 				out << index;
-				out << reinterpret_cast<DictionaryName*>(this)->name(it->first);
+				std::string text = reinterpret_cast<DictionaryName*>(this)->name(it->first);
+				out << text;
 			}
 		}
 
@@ -1531,7 +1488,8 @@ namespace RBX
 			{
 				int index = it->second;
 				out << index;
-				out << reinterpret_cast<DictionaryName*>(this)->name(it->first);
+				std::string text = reinterpret_cast<DictionaryName*>(this)->name(it->first);
+				out << text;
 			}
 		}
 
@@ -1567,8 +1525,8 @@ namespace RBX
 			std::vector<std::string> parts;
 			boost::split(parts, name, boost::is_any_of("."));
 			const Name& className = Name::lookup(parts[0]);
-			for (std::vector<Reflection::ClassDescriptor*>::const_iterator it = Reflection::allClassDescriptors().begin();
-			    it != Reflection::allClassDescriptors().end(); ++it)
+			std::vector<Reflection::ClassDescriptor*>::const_iterator it = Reflection::allClassDescriptors().begin();
+			while (it != Reflection::allClassDescriptors().end())
 			{
 				Reflection::ClassDescriptor* c = *it;
 				if (c->name == className)
@@ -1582,6 +1540,7 @@ namespace RBX
 					}
 					break;
 				}
+				++it;
 			}
 			descriptors[id] = NULL;
 		}

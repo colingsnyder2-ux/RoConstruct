@@ -471,18 +471,18 @@ namespace RBX
 
 		void Decal::onDecalAncestorChanged(boost::shared_ptr<Instance> ancestor)
 		{
-			if (decal)
+			if (!decal)
+				return;
+
+			Workspace* workspace = Workspace::findWorkspace(decal.get());
+			partInstance = shared_from(dynamic_cast<PartInstance*>(decal->getParent()));
+			if (workspace && decal->isDescendentOf(workspace))
 			{
-				Workspace* workspace = Workspace::findWorkspace(decal.get());
-				partInstance = shared_from(dynamic_cast<PartInstance*>(decal->getParent()));
-				if (workspace && decal->isDescendentOf(workspace))
-				{
-					invalidateMaterial();
-					invalidateMesh();
-				}
-				if (!workspace || !decal->isDescendentOf(workspace))
-					view->sceneManager->removeModel(this);
+				invalidateMaterial();
+				invalidateMesh();
 			}
+			if (!workspace || !decal->isDescendentOf(workspace))
+				view->sceneManager->removeModel(this);
 		}
 
 		void PartChunk::onChildAdded(boost::shared_ptr<Instance> child)

@@ -474,11 +474,6 @@ BOOL VerbBinder<CRobloxView, CView>::OnCmdMsg(UINT id, int code, void* extra, AF
 	return CView::OnCmdMsg(id, code, extra, info);
 }
 
-void use()
-{
-	CutVerb x(0);
-}
-
 using namespace RBX;
 
 static CMainFrame* mainFrame()

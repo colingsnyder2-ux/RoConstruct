@@ -207,20 +207,8 @@ namespace RBX
 {
 	template boost::shared_ptr<Stats::Item> Creatable<Instance>::create<Stats::Item, const char*>(const char*);
 
-	// INFERRED: process-wide window at 0094f640.
-
 	namespace Stats
 	{
 		template Item* Item::createBoundChildItem<unsigned int>(const char*, const unsigned int&);
 	}
 }
-
-#pragma float_control(precise, on, push)
-template boost::shared_ptr<RBX::Stats::TypedStatsItem<float> > RBX::Creatable<RBX::Instance>::create<
-    RBX::Stats::TypedStatsItem<float>, boost::function0<float, std::allocator<boost::function_base> > >(
-    boost::function0<float, std::allocator<boost::function_base> >);
-
-template boost::shared_ptr<RBX::Stats::TypedStatsItem<double> > RBX::Creatable<RBX::Instance>::create<
-    RBX::Stats::TypedStatsItem<double>, boost::function0<double, std::allocator<boost::function_base> > >(
-    boost::function0<double, std::allocator<boost::function_base> >);
-#pragma float_control(pop)

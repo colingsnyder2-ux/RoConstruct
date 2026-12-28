@@ -286,8 +286,9 @@ void onAppearanceLoaded(boost::shared_ptr<RBX::Instance> character, boost::share
     RBX::ContentProvider::RequestResult result,
     boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance> > > instances)
 {
-	if (static_cast<int>(result) == 1) // INFERRED: 1 is Succeeded
-		runService->enqueueTask(boost::bind(&setAppearanceParents, character, instances));
+	if (static_cast<int>(result) != 1) // INFERRED: 1 is Succeeded
+		return;
+	runService->enqueueTask(boost::bind(&setAppearanceParents, character, instances));
 }
 
 // Downloads the appearance assets and puts them on the character; server only.
@@ -569,8 +570,15 @@ namespace RBX
 		void Player::setRegion(const G3D::Vector4& r, Reflection::BoundProp<G3D::Vector2int16, 1>& low,
 		    Reflection::BoundProp<G3D::Vector2int16, 1>& high)
 		{
-			low.setValue(this, G3D::Vector2int16(r.xy()));
-			high.setValue(this, G3D::Vector2int16(r.zw()));
+			// INFERRED: the binary hands &r.x and &r.z straight to Vector2int16(const Vector2&), no xy()/zw() copy
+			{
+				G3D::Vector2int16 value(reinterpret_cast<const G3D::Vector2&>(r.x));
+				low.setValue(this, value);
+			}
+			{
+				G3D::Vector2int16 value(reinterpret_cast<const G3D::Vector2&>(r.z));
+				high.setValue(this, value);
+			}
 		}
 
 		// Builds the region around the head that this client simulates, resized by physics load.

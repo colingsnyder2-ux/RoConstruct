@@ -147,10 +147,11 @@ namespace G3D
 			else
 			{
 				// Specified six textures
+				static const int faceOrder[6] = {2, 5, 4, 1, 0, 3}; // INFERRED: shipped indexes _filename through a table
 				for (int t = 0; t < 6; ++t)
 				{
 					faceTextures[t] =
-					    Texture::fromFile(_filename[t], format, Texture::CLAMP, Texture::BILINEAR_NO_MIPMAP,
+					    Texture::fromFile(_filename[faceOrder[t]], format, Texture::CLAMP, Texture::BILINEAR_NO_MIPMAP,
 					        Texture::DIM_2D, 1.0, Texture::DEPTH_NORMAL, 1.0, 1.0f / scaleDownFactor);
 				}
 			}

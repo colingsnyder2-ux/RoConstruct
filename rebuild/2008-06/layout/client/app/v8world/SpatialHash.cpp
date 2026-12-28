@@ -708,25 +708,25 @@ namespace RBX
 			if (levels[level].size() == 0)
 				continue;
 			computeMinMax(level, extents, min, max);
-			Vector3int32 grid;
-			for (grid.x = min.x; grid.x <= max.x; ++grid.x)
+			for (int x = min.x; x <= max.x; ++x)
 			{
-				for (grid.y = min.y; grid.y <= max.y; ++grid.y)
+				for (int y = min.y; y <= max.y; ++y)
 				{
-					for (grid.z = min.z; grid.z <= max.z; ++grid.z)
+					for (int z = min.z; z <= max.z; ++z)
 					{
 						inCell.resize(0, false);
-						getPrimitivesAtGrid(level, grid, inCell);
+						getPrimitivesAtGrid(level, Vector3int32(x, y, z), inCell);
 						for (int i = 0; i < inCell.size(); ++i)
 						{
 							Primitive* p = inCell[i];
 							if (p == ignore || found.contains(p))
 								continue;
 							const Extents& bounds = p->getFastFuzzyExtents();
-							if (!(bounds.max().x < extents.min().x) && !(bounds.max().y < extents.min().y) &&
-							    !(bounds.max().z < extents.min().z) && !(bounds.min().y > extents.max().y) &&
-							    !(bounds.min().x > extents.max().x) && !(bounds.min().z > extents.max().z))
-								found.append(p);
+							if (extents.min().x > bounds.max().x || extents.min().y > bounds.max().y ||
+							    extents.min().z > bounds.max().z || extents.max().y < bounds.min().y ||
+							    extents.max().x < bounds.min().x || extents.max().z < bounds.min().z)
+								continue;
+							found.append(p);
 						}
 					}
 				}

@@ -1,7 +1,8 @@
 // RPCMap.cpp
 // RakNet 3.0 table mapping remote procedure names to indices and functions.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "RPCMap.h"
+// the vendor headers directly: the forwarding RakNetTypes.h pulls in <set>, whose nothrow delete drops the destructor's EH frame
+#include "../../../../libraries/raknet30/Source/RPCMap.h"
 #include <string.h>
 
 RPCMap::RPCMap()

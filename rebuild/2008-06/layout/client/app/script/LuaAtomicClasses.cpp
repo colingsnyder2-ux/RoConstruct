@@ -11,6 +11,7 @@
 #include "AppLeaves2008/DHTMLWindow2008.h"
 #include "LuaAtomicClassTags.h"
 #include "v8tree/InstanceAncestry.h"
+#include "v8datamodel/Stats.h"
 
 using namespace RBX;
 using namespace RBX::Lua;
@@ -1278,6 +1279,29 @@ static void assignLuaValue(Property p, lua_State* L, int index)
 	    G3D::format("Unable to set property %s, type %s", descriptor.name.c_str(), descriptor.type.name.c_str()));
 }
 
+// Blocks scripts without enough permission from modifying protected services.
+static void checkWriteAccess(Instance* instance)
+{
+	if (Security::Context::current().hasPermission(Security::Administrator))
+		return;
+
+	if (dynamic_cast<Stats::StatsService*>(instance))
+		Security::Context::current().requirePermission(Security::Administrator, "modify a StatsService");
+
+	Instance* root = instance->getParent() ? instance->getParent()->getRootAncestor() : instance;
+	DataModel* dataModel = dynamic_cast<DataModel*>(root);
+	if (dataModel)
+	{
+		Instance* guiRoot = dataModel->guiRoot.get();
+		if (guiRoot == instance || guiRoot->isAncestorOf(instance))
+			Security::Context::current().requirePermission(Security::Administrator, "GuiRoot");
+
+		Instance* guiHooks = dataModel->guiHooks.get();
+		if (guiHooks == instance || guiHooks->isAncestorOf(instance))
+			Security::Context::current().requirePermission(Security::Administrator, "GuiHooks");
+	}
+}
+
 // Handles writes to instance properties, including reparenting, with errors for bad names.
 template <>
 void ObjectBridge::on_newindex(boost::shared_ptr<DescribedBase>& object, const char* name, lua_State* L)
@@ -1285,17 +1309,19 @@ void ObjectBridge::on_newindex(boost::shared_ptr<DescribedBase>& object, const c
 	if (!object)
 		throw std::runtime_error("The object has been deleted");
 
-	DescribedBase* objectPtr = object.get();
-	PropertyIterator iter = object->findProperty(Name::lookup(name));
+	checkWriteAccess(dynamic_cast<Instance*>(object.get()));
+
+	const Name& propertyName = Name::lookup(name);
+	PropertyIterator iter = object->findProperty(propertyName);
 	if (iter != object->properties_end())
 	{
 		if ((*iter).getDescriptor() == Instance::propParent)
 		{
-			Instance* instance = dynamic_cast<Instance*>(objectPtr);
+			Instance* instance = dynamic_cast<Instance*>(object.get());
 
 			if (!instance)
 				throw std::runtime_error(
-				    G3D::format("%s is not a valid member of %s", name, object->classDescriptor().name.c_str()));
+				    G3D::format("%s is not a valid member of %s", name, object->getDescriptor().name.c_str()));
 
 			boost::shared_ptr<Instance> parent = ObjectBridge::getInstance(L, 3);
 
@@ -1317,7 +1343,7 @@ void ObjectBridge::on_newindex(boost::shared_ptr<DescribedBase>& object, const c
 	}
 
 	throw std::runtime_error(
-	    G3D::format("%s is not a valid member of %s", name, object->classDescriptor().name.c_str()));
+	    G3D::format("%s is not a valid member of %s", name, object->getDescriptor().name.c_str()));
 }
 
 namespace RBX
@@ -1418,29 +1444,6 @@ namespace RBX
 			}
 			return true;
 		}
-	}
-}
-
-// Blocks scripts without enough permission from modifying protected services.
-static void checkWriteAccess(Instance* instance)
-{
-	if (Security::Context::current().hasPermission(Security::Administrator))
-		return;
-
-	if (dynamic_cast<Stats::StatsService*>(instance))
-		Security::Context::current().requirePermission(Security::Administrator, "modify a StatsService");
-
-	Instance* root = instance->getParent() ? instance->getParent()->getRootAncestor() : instance;
-	DataModel* dataModel = dynamic_cast<DataModel*>(root);
-	if (dataModel)
-	{
-		Instance* guiRoot = dataModel->guiRoot.get();
-		if (guiRoot == instance || guiRoot->isAncestorOf(instance))
-			Security::Context::current().requirePermission(Security::Administrator, "GuiRoot");
-
-		Instance* guiHooks = dataModel->guiHooks.get();
-		if (guiHooks == instance || guiHooks->isAncestorOf(instance))
-			Security::Context::current().requirePermission(Security::Administrator, "GuiHooks");
 	}
 }
 

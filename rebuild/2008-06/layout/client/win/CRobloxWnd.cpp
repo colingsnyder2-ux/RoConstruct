@@ -7,6 +7,9 @@
 #include "util/Profiling.h"
 #include "util/DxUserInput.h"
 #include "OgreRbx/VisualEngine2008.h"
+#include "OgreRbx/RbxSceneManager2008.h"
+#include "OgreRbx/RbxEntity2008.h"
+#include "OgreRbxNode/RbxSceneNode2008.h"
 #include <OgreRenderWindow.h>
 #include "v8datamodel/DataModel.h"
 #include "RenderLib/ViewNew2008.h"
@@ -17,6 +20,7 @@
 #include "v8datamodel/UserController.h"
 #include "RenderStatsItem2008/RenderStatsItem2008.h"
 #include <OgreAnimation.h>
+#include <OgreStringConverter.h>
 #include <G3D/Log.h>
 #include "AppUnit500/RenderSpecData.h"
 #include <GLG3D/Win32Window.h>
@@ -174,13 +178,64 @@ void CRobloxWnd::resizeG3D(UINT, int width, int height)
 
 extern bool nativeShadowThrottle;
 
-// Returns a named render metric, or "" for unknown names. INFERRED: reduced behaviour.
+namespace RBX
+{
+	namespace ViewNew
+	{
+		void setUseBevels(bool value);
+		bool getUseBevels();
+	}
+}
+
+// Returns a named render metric, or "" for unknown names.
 std::string CRobloxWnd::getMetric(const std::string& name) const
 {
 	if (name == "graphicsMode")
+	{
 		return RBX::Reflection::EnumDesc<CRenderSettings::GraphicsMode>::singleton().convertToString(
 		    reinterpret_cast<const CRenderSettings::GraphicsMode&>(mode_5c));
-	if (name == "antiAliasing")
+	}
+	else if (name == "FRM")
+	{
+		if (!visualEngine)
+			return "N/A";
+		if (!nativeShadowThrottle)
+			return "Off";
+		if (visualEngine->getFrameHistory().getCount() < 30)
+			return "Pending";
+
+		std::string unused1, unused2, unused3; // INFERRED: three strings are built and destroyed here
+		const Ogre::FrameHistory::Frame& frame = *visualEngine->getFrameHistory().get(0);
+		int potential = static_cast<int>(frame.values[0]);
+		int visible = static_cast<int>(frame.values[1]);
+		int percent =
+		    potential > 0 ? static_cast<int>((1.0f - static_cast<float>(visible) / static_cast<float>(potential)) * 100.0f) : 0;
+
+		int subEntities = 0;
+		Ogre::SceneNode* root = visualEngine->getSceneManager()->getRootSceneNode();
+		for (int i = 0; i < root->numChildren(); ++i)
+		{
+			if (Ogre::RbxSceneNode* node = dynamic_cast<Ogre::RbxSceneNode*>(root->getChild(i)))
+			{
+				Ogre::RbxEntity* entity = dynamic_cast<Ogre::RbxEntity*>(node->getAttachedObject(0));
+				subEntities += entity->getNumSubEntities();
+			}
+		}
+
+		char buffer[128];
+		sprintf(buffer, "On  %2d%% r=%d v=%d w=%d", percent, visible, potential, subEntities);
+		return buffer;
+	}
+	else if (name == "Shadows")
+	{
+		if (!visualEngine)
+			return "?";
+		if (!RBX::shadowsEnabled)
+			return "Off";
+		return "On  #casters=" + Ogre::StringConverter::toString(
+		                             static_cast<Ogre::RbxSceneManager*>(visualEngine->getSceneManager())->getNumShadowCasters());
+	}
+	else if (name == "antiAliasing")
 	{
 		if (!visualEngine)
 			return "N/A";
@@ -196,32 +251,45 @@ std::string CRobloxWnd::getMetric(const std::string& name) const
 		}
 		return result;
 	}
-	if (name == "videoMemory")
+	else if (name == "bevels")
+	{
+		if (!visualEngine)
+			return "N/A";
+		return RBX::ViewNew::getUseBevels() ? "On" : "Off";
+	}
+	else if (name == "videoMemory")
 	{
 		int memory = Ogre::getVideoMemory();
 		return RBX::StringConverter<int>::convertToString(memory);
 	}
-	if (name == "GfxTime")
+	else if (name == "GfxTime")
 	{
 		if (!visualEngine)
 			return "?";
 		float ms;
 		if (nativeShadowThrottle)
 		{
-			if (visualEngine->frameHistory.getCount() == 0)
+			if (!visualEngine->getFrameHistory().getCount())
 				return "??";
-			ms = visualEngine->frameHistory.get(0)->time;
+			ms = visualEngine->getFrameHistory().get(0)->time;
 		}
 		else
 		{
 			ms = static_cast<float>(viewBase->getRenderStats().cpuRenderTotal.elapsedTime()) * 1000.0f;
 		}
-		float fps = 1000.0f;
-		if (ms >= 1.0f)
-			fps /= ms;
+		float fps = ms >= 1.0f ? 1000.0f / ms : 1000.0f;
 		char buffer[256];
 		sprintf(buffer, "%.1fms (%.1ffps)", ms, fps);
 		return buffer;
+	}
+	else if (name == "Particles")
+	{
+		if (!visualEngine)
+			return "N/A";
+		RBX::AdornRbxGfx* ogreAdorn = dynamic_cast<RBX::AdornRbxGfx*>(adornRbx.get());
+		if (!ogreAdorn)
+			return "N/A";
+		return Ogre::StringConverter::toString(ogreAdorn->getParticleCount());
 	}
 	return "";
 }
@@ -843,14 +911,6 @@ void CRobloxWnd::RenderStatsItem::update()
 }
 
 extern int nativeShadowMode;
-
-namespace RBX
-{
-	namespace ViewNew
-	{
-		void setUseBevels(bool value);
-	}
-}
 
 // Creates the RbxGfx renderer and view for this window.
 void CRobloxWnd::initRbxGfxRenderer(int width, int height)

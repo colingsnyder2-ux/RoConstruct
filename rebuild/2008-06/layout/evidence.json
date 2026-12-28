@@ -1366,7 +1366,7 @@
    "rebuild/2008-06/native-classes/AutoRecover_00543640.cpp"
   ],
   "build": {
-   "flags": "/I{headers}/variants/ms1 /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /I{headers}/variants/ms1 /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Mouse.cpp": {
@@ -1375,7 +1375,7 @@
    "rebuild/2008-06/native-classes/CreatableRecovery.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/network/NetworkSettings.cpp": {
@@ -5058,7 +5058,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ChangeHistoryService.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -5396,7 +5396,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/PhysicsService.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world"
   },
   "notes": [
    {
@@ -5463,7 +5463,7 @@
    "rebuild/2008-06/native-classes/ViewNewSurfaceMaterial2008.cpp"
   ],
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/file-mesh-provider /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/partchunk-profile /I{headers}/variants/partsurface-profile"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/file-mesh-provider /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/partchunk-profile /I{headers}/variants/partsurface-profile"
   }
  },
  "rebuild/2008-06/layout/client/app/gui/Button.cpp": {
@@ -7553,7 +7553,7 @@
  },
  "rebuild/2008-06/layout/client/app/script/ScriptContext.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/association-shared-index /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/I{headers}/variants/stats-native /I{headers}/variants/association-shared-index /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": [
    {
@@ -8123,7 +8123,7 @@
    "rebuild/2008-06/native-classes/Native_HatDropAll_005b17c0.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/BrickColor.cpp": {
@@ -8235,7 +8235,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModel.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/adorn /I{headers}/variants/datamodel-2008 /I{headers}/variants/boundfunc-call3"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/adorn /I{headers}/variants/datamodel-2008"
   },
   "notes": [
    {
@@ -8578,7 +8578,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Explosion.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/g3d-array-shadow /I{headers}/variants/boost-function-pod-vtable /I{headers}/engine-world"
+   "flags": "/I{headers}/variants/part-embedded /I{headers}/variants/body-2008 /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/g3d-array-shadow /I{headers}/variants/boost-function-pod-vtable /I{headers}/engine-world"
   },
   "notes": [
    {
@@ -8921,7 +8921,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Hopper.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -8995,7 +8995,7 @@
    "rebuild/2008-06/native-classes/FunctorInst_005dbc70.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Message.cpp": {
@@ -9074,7 +9074,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Stats.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/I{headers}/variants/stats-native /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable"
   },
   "notes": [
    {
@@ -9202,7 +9202,7 @@
    "rebuild/2008-06/native-classes/Inferred_0064dee0.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ToolsPart.cpp": {
@@ -9227,7 +9227,7 @@
    "rebuild/2008-06/native-classes/VisitCreator.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   }
  },
  "rebuild/2008-06/layout/client/app/v8kernel/Body.cpp": {
@@ -12003,7 +12003,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ClickDetector.cpp": {
   "source": "rebuild/2008-06/native-classes/ClickDetector.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -12039,7 +12039,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/BodyMovers.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/engine-world"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/engine-world"
   },
   "notes": [
    {
@@ -12157,7 +12157,7 @@
  "rebuild/2008-06/layout/client/network/LoginRenewer.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_fix_LoginRenewer.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/datamodel-2008 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/datamodel-2008 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -13008,12 +13008,12 @@
    "rebuild/2008-06/native-classes/FlagStand.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/wsstep /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/boost-function-pod-vtable"
+   "flags": "/I{headers}/variants/stats-native /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/wsstep /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/boost-function-pod-vtable"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_n254_client_app_v8datamodel_Workspace.cpp",
@@ -13644,12 +13644,12 @@
    "rebuild/2008-06/native-classes/AppUnit5E8_2008FaceInstance.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/file-mesh-provider /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/file-mesh-provider /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   }
  },
  "rebuild/2008-06/layout/client/network/Server.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../native-classes"
   },
   "notes": [
    {
@@ -13693,7 +13693,7 @@
    "rebuild/2008-06/native-classes/RenderBaseMeshLevelSubMesh.cpp"
   ],
   "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/Od /Ob0 /GS /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": [
    {
@@ -13876,7 +13876,7 @@
    "rebuild/2008-06/native-classes/AutoRecover_00464c60.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boundfunc-call3 /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable-memptr"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string /I{headers}/variants/boost-function-pod-vtable-memptr"
   }
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/ds_huffmanencodingtree.cpp": {
@@ -13950,7 +13950,7 @@
  },
  "rebuild/2008-06/layout/client/win/CRobloxReportView.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+   "flags": "/I{headers}/variants/mfc-noinline-pcxstr-len /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -14365,7 +14365,7 @@
  },
  "rebuild/2008-06/layout/client/app/reflection/TypedPropertyDescriptor.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/boundfunc-call3 /I{headers} /I{headers}/variants/boost-function-pod-vtable-memptr"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers} /I{headers}/variants/boost-function-pod-vtable-memptr"
   },
   "notes": [
    {
@@ -14883,7 +14883,7 @@
    "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n280_client_app_unclassified_AutoRecover_004db760.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/viewrbx-ctor-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/viewrbx-ctor-profile /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   }
  },
  "rebuild/2008-06/layout/client/rbxview/ViewNewPartMesh.cpp": {
@@ -16485,7 +16485,7 @@
    "rebuild/2008-06/native-classes/GeneratedInit_Reflection.cpp"
   ],
   "build": {
-   "flags": "/I{headers}/variants/model-getmass /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/I{headers}/variants/stats-native /I{headers}/variants/model-getmass /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
   }
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/FileUtils.cpp": {
@@ -16733,7 +16733,7 @@
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/AggregatingSceneManager.cpp": {
   "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/Od /Ob0 /GS /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": [
    {
@@ -17548,7 +17548,7 @@
  },
  "rebuild/2008-06/layout/client/win/CRenderSettings.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/std-noinline-string"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/std-noinline-string"
   },
   "notes": [
    {
@@ -17790,7 +17790,7 @@
  },
  "rebuild/2008-06/layout/client/rbxview/ViewRbxGfx.cpp": {
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/viewrbx-ctor-profile"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /GS- /EHsc /MD /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/viewrbx-ctor-profile"
   },
   "notes": [
    {
@@ -17856,7 +17856,7 @@
  },
  "rebuild/2008-06/layout/client/network/PhysicsSender.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/simjob-tracker /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /I{headers}/variants/simjob-tracker /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
   },
   "notes": [
    {
@@ -18289,7 +18289,7 @@
  "rebuild/2008-06/layout/client/app/humanoid/MovingNoPhysicsBase.cpp": {
   "source": "rebuild/2008-06/native-classes/HumanoidStates3.cpp",
   "build": {
-   "flags": "/I{headers}/variants/g3dC /I{headers}/variants/body-2008 /I{headers}/variants/part-embedded /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /I{headers}/variants/g3dC /I{headers}/variants/body-2008 /I{headers}/variants/part-embedded /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -19358,7 +19358,7 @@
  },
  "rebuild/2008-06/layout/client/win/LuaFunction.cpp": {
   "build": {
-   "flags": "/I{headers}/luafunction-threadref /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /I{headers}/luafunction-threadref /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  }
 }

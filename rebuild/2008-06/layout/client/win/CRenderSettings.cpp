@@ -329,7 +329,7 @@ namespace RBX
 			addPair(WELD, "Weld");
 			addPair(STUDS, "Studs");
 			addPair(INLET, "Inlet");
-			addPair(SPAWN_deprecated, "Spawn");
+			addLegacyName("Spawn", NO_SURFACE);
 			addPair(ROTATE, "Hinge");
 			addPair(ROTATE_V, "Motor");
 			addPair(ROTATE_P, "SteppingMotor");

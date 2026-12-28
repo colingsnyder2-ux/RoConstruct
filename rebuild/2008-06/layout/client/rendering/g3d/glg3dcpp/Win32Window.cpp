@@ -262,6 +262,10 @@ Win32Window* Win32Window::create(const GWindow::Settings& settings, HDC hdc) {
 }
 
 
+// INFERRED: init throws on a failed check (its shipped body has the messages but no expression text).
+#pragma push_macro("alwaysAssertM")
+#undef alwaysAssertM
+#define alwaysAssertM(expression, message) { if (!(expression)) throw std::runtime_error(message); }
 void Win32Window::init(HWND hwnd, bool creatingShareWindow) {
 
 	if (! creatingShareWindow) {
@@ -383,7 +387,8 @@ void Win32Window::init(HWND hwnd, bool creatingShareWindow) {
 
 	if (! creatingShareWindow) {
 		// Now share resources with the global window
-		wglShareLists(_shareWindow->_glContext, _glContext);
+		BOOL sharedLists = wglShareLists(_shareWindow->_glContext, _glContext);
+		alwaysAssertM(sharedLists, "wglShareLists failed.");
 	}
 
 	this->makeCurrent();
@@ -392,6 +397,8 @@ void Win32Window::init(HWND hwnd, bool creatingShareWindow) {
         GLCaps::init();
     }
 }
+
+#pragma pop_macro("alwaysAssertM")
 
 /* TODO
 const Array<GWindow::Settings>& Win32Window::SupportedWindowSettings() {

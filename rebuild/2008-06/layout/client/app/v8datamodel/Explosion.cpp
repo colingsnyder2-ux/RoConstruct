@@ -105,25 +105,6 @@ namespace RBX
 		    G3D::Sphere(G3D::Vector3::zero(), radius), G3D::Color4(G3D::Color3::red()), G3D::Color4::clear());
 	}
 
-	// Adds a linear impulse to the root body's simulation.
-	static __forceinline void accumulateRootImpulse(Body* body, const G3D::Vector3& impulse,
-	    const G3D::Vector3& worldPos)
-	{
-		Body* root = body->getRoot();
-		SimBody* sb = *reinterpret_cast<SimBody* const*>(reinterpret_cast<const char*>(root) + 0x2c);
-		if (sb)
-			sb->accumulateImpulse(impulse, worldPos);
-	}
-
-	// Adds a rotational impulse to the root body's simulation.
-	static __forceinline void accumulateRootRotImpulse(Body* body, const G3D::Vector3& v)
-	{
-		Body* root = body->getRoot();
-		SimBody* sb = *reinterpret_cast<SimBody* const*>(reinterpret_cast<const char*>(root) + 0x2c);
-		if (sb)
-			sb->accumulateRotImpulse2008(v);
-	}
-
 	// Breaks joints and pushes parts in the blast according to the blast pressure.
 	void Explosion::doBlast(const G3D::Array<Primitive*>& primitives)
 	{
@@ -159,8 +140,8 @@ namespace RBX
 					float radiusSquared = radius * radius;
 					G3D::Vector3 impulse = direction * blastPressure * radiusSquared * (1.0f / 4560.0f);
 
-					accumulateRootImpulse(body, impulse, primitive->getCoordinateFrame().translation);
-					accumulateRootRotImpulse(primitive->getBody(), impulse * 0.5f * radius);
+					body->accumulateImpulse(impulse, primitive->getCoordinateFrame().translation);
+					primitive->getBody()->accumulateRotImpulse(impulse * 0.5f * radius);
 				}
 			}
 		}

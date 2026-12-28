@@ -433,16 +433,11 @@ namespace RBX
 
 namespace
 {
-	struct AddPrimitive
+	void addPrimitive(boost::shared_ptr<RBX::Instance> child, std::vector<RBX::Primitive*>* primitives)
 	{
-		std::vector<RBX::Primitive*>* out;
-
-		void operator()(boost::shared_ptr<RBX::Instance> child) const
-		{
-			if (RBX::PartInstance* part = dynamic_cast<RBX::PartInstance*>(child.get()))
-				out->push_back(part->getPrimitive());
-		}
-	};
+		if (RBX::PartInstance* part = dynamic_cast<RBX::PartInstance*>(child.get()))
+			primitives->push_back(part->getPrimitive());
+	}
 }
 
 namespace RBX
@@ -452,10 +447,7 @@ namespace RBX
 	{
 		if (this)
 			if (ModelInstance* model = dynamic_cast<ModelInstance*>(getParent()))
-			{
-				AddPrimitive visitor = {&primitives};
-				model->visitChildren(visitor);
-			}
+				model->visitChildren(boost::bind(&addPrimitive, _1, &primitives));
 	}
 
 	Reflection::RefPropDescriptor<Humanoid, PartInstance> propTorso(

@@ -69,6 +69,12 @@ namespace RBX
 			useBevels = value;
 		}
 
+		// 004d71b0 (INFERRED name)
+		bool getUseBevels()
+		{
+			return bevelsRequested;
+		}
+
 		const float BrickMesh::normalPerturbation = 0.05f;
 		const float BrickMesh::bevel = 0.0f;
 

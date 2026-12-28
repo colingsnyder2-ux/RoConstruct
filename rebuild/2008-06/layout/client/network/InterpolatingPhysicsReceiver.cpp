@@ -3,9 +3,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define NATIVE_PRIMITIVE_NATIVE_BODY
 #define NATIVE_CLUMP_DECL
-#include "RakPeer.h"
-
 #pragma float_control(precise, off, push)
+// the 2008 ReadNormQuat (signs picked by ?:) comes from the 2008 RakNet header
+#include "../../libraries/raknet30-2008/Source/BitStream.h"
+#include "RakPeer.h"
 #include "Network/PhysicsSenders2008.h"
 #include "Network/NetworkSettings.h"
 #include "AppUnit49C_2008/Streaming2008.h"

@@ -20,11 +20,11 @@ namespace RBX
 		G3D::GImage image;
 		image.load(fileName);
 		if (image.width != first.width)
-			throw std::runtime_error("Sky image width mismatch");
+			throw std::runtime_error("skybox images have different widths");
 		if (image.height != first.height)
-			throw std::runtime_error("Sky image height mismatch");
+			throw std::runtime_error("skybox images have different heights");
 		if (image.channels != first.channels)
-			throw std::runtime_error("Sky image channels mismatch");
+			throw std::runtime_error("skybox images have different numbers of channels");
 		return fileName;
 	}
 

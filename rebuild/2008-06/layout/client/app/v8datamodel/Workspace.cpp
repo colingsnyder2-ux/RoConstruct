@@ -175,7 +175,7 @@ namespace RBX
 			if (isAncestorOf(currentCamera.get()))
 				return;
 		}
-		boost::shared_ptr<Camera> camera = shared_from(findFirstChildOfType<Camera>());
+		boost::shared_ptr<Camera> camera = shared_from(findFirstDescendantOfType<Camera>());
 		if (!camera)
 		{
 			camera = boost::shared_polymorphic_downcast<Camera>(
@@ -887,39 +887,6 @@ namespace RBX
 				statsItem = Creatable<Instance>::create<WorkspaceStatsItem>(this, world.get(), runService);
 				statsItem->setParent(stats);
 			}
-		}
-	}
-
-	namespace Stats
-	{
-		// Creates a named float statistics item as a child.
-		template <>
-		Item* Item::createChildItem<float>(const char* name, boost::function0<float> f)
-		{
-			boost::shared_ptr<Instance> item =
-			    Creatable<Instance>::create<TypedStatsItem<float>, boost::function0<float> >(f);
-			Instance* p = item.get();
-			{
-				std::string s(name);
-				p->setName(s);
-			}
-			p->setParent(this);
-			return static_cast<Item*>(p);
-		}
-
-		// Creates a named double statistics item as a child.
-		template <>
-		Item* Item::createChildItem<double>(const char* name, boost::function0<double> f)
-		{
-			boost::shared_ptr<Instance> item =
-			    Creatable<Instance>::create<TypedStatsItem<double>, boost::function0<double> >(f);
-			Instance* p = item.get();
-			{
-				std::string s(name);
-				p->setName(s);
-			}
-			p->setParent(this);
-			return static_cast<Item*>(p);
 		}
 	}
 }

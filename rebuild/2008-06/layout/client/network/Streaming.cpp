@@ -664,23 +664,3 @@ namespace RBX
 		}
 	}
 }
-
-#pragma float_control(precise, on, push)
-int g_value;
-
-struct S
-{
-	int f();
-	char padding[0x130];
-	int value;
-};
-
-// Sets a global from the member on first use and returns it.
-int S::f()
-{
-	if (!g_value)
-		g_value = value;
-	return g_value;
-}
-
-#pragma float_control(pop)

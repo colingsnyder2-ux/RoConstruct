@@ -57,24 +57,6 @@ namespace RBX
 
 	// Defining the virtual destructor emits the adjustor thunk to the deleting destructor.
 
-	namespace Stats
-	{
-		// Creates a named integer stats item under this one.
-		template<>
-		Item* Item::createChildItem<int>(const char* name, boost::function0<int> f)
-		{
-			boost::shared_ptr<Instance> item =
-			    Creatable<Instance>::create<TypedStatsItem<int>, boost::function0<int> >(f);
-			Instance* p = item.get();
-			{
-				std::string s(name);
-				p->setName(s);
-			}
-			p->setParent(this);
-			return static_cast<Item*>(p);
-		}
-	}
-
 // ConvexHull2<float>::SortedVertex::operator!=
 // stdext::unchecked_copy<Vertex*,Vertex*>
 }
