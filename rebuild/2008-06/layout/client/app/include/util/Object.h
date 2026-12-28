@@ -1,20 +1,6 @@
-// =============================================================================
 // Object.h
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/include/util/Object.h
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
+// Declares Object, ICreator, Creatable and related types.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 #pragma once
 #include <boost/shared_ptr.hpp>
@@ -62,7 +48,13 @@ namespace RBX
 		class Deleter
 		{
 		public:
-			void operator()(T*);
+			// Inline: every one of the 140 sp_counted_impl_pd<X*, Creatable<Instance>::Deleter> vtables in the exe points at
+			// dispose 0048ee50, which has this body inlined.
+			void operator()(T* object)
+			{
+				T::predelete(object);
+				delete object;
+			}
 		};
 
 	protected:
@@ -89,6 +81,18 @@ namespace RBX
 		{
 			return boost::shared_ptr<Class>(new Class(p1, p2), Deleter());
 		}
+		// 3 and 5 parameter forms: create<ArrowPanel> 00602650, create<PercentPanel> 006021e0, create<ImageButton> 00601f00
+		// (three by-value arguments) and create<ArrowButton> 00657190 (five), declared by the pending GUI units.
+		template<typename Class, typename Parameter1, typename Parameter2, typename Parameter3>
+		static boost::shared_ptr<Class> create(Parameter1 p1, Parameter2 p2, Parameter3 p3)
+		{
+			return boost::shared_ptr<Class>(new Class(p1, p2, p3), Deleter());
+		}
+		template<typename Class, typename Parameter1, typename Parameter2, typename Parameter3, typename Parameter4, typename Parameter5>
+		static boost::shared_ptr<Class> create(Parameter1 p1, Parameter2 p2, Parameter3 p3, Parameter4 p4, Parameter5 p5)
+		{
+			return boost::shared_ptr<Class>(new Class(p1, p2, p3, p4, p5), Deleter());
+		}
 	private:
 		static void* operator new(size_t size)
 		{
@@ -109,7 +113,7 @@ namespace RBX
 		}
 	public:
 		virtual const Name& getClassName() const = 0;
-
+	  
 	protected:
 		static std::map<const Name*, const ICreator*>& getCreators()
 		{
@@ -145,13 +149,15 @@ namespace RBX
 			Creator();
 			~Creator();
 			// INFERRED: Object.h Creator::wasConstructed() asserts isConstructed == 0x29a (iOS 2013 reference: getClassName /
+			// static getCreator); each 2008 creator initializer stores 0x29a to its own instantiation's copy (0096c864 for
+			// Properties, 0096c5f8, 00978a68, ...), right after the creators-map insert of Creator().
 			static int isConstructed;
 			static bool wasConstructed() { return isConstructed == 666; }
 		};
 
 	private:
 		static const Creator creator;
-
+	  
 	protected:
 		FactoryProduct();
 		template<typename T> FactoryProduct(T value) : DerivedClass(value) {}
@@ -165,7 +171,7 @@ namespace RBX
 			return creator;
 		}
 		virtual const Name& getClassName() const;
-
+	  
 	public:
 		static const Name& className();
 		// INFERRED: ServiceProvider::find skips the search by name for a class without one, decided at compile time (004b34c0).

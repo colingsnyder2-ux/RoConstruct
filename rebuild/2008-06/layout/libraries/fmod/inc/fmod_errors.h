@@ -20,7 +20,6 @@ static char *FMOD_ErrorString(FMOD_RESULT errcode)
 {
     switch (errcode)
     {
-        case FMOD_OK:                           return "No errors.";
         case FMOD_ERR_ALREADYLOCKED:            return "Tried to call lock a second time before unlock was called. ";
         case FMOD_ERR_BADCOMMAND:               return "Tried to call a function on a data type that does not allow this type of functionality (ie calling Sound::lock on a streaming sound). ";
         case FMOD_ERR_CDDA_DRIVERS:             return "Neither NTSCSI nor ASPI could be initialised. ";
@@ -39,6 +38,13 @@ static char *FMOD_ErrorString(FMOD_RESULT errcode)
         case FMOD_ERR_DSP_NOTFOUND:             return "DSP connection error.  Couldn't find the DSP unit specified. ";
         case FMOD_ERR_DSP_RUNNING:              return "DSP error.  Cannot perform this operation while the network is in the middle of running.  This will most likely happen if a connection or disconnection is attempted in a DSP callback. ";
         case FMOD_ERR_DSP_TOOMANYCONNECTIONS:   return "DSP connection error.  The unit being connected to or disconnected should only have 1 input or output. ";
+        case FMOD_ERR_EVENT_FAILED:             return "An Event failed to be retrieved, most likely due to 'just fail' being specified as the max playbacks behavior. ";
+        case FMOD_ERR_EVENT_INFOONLY:           return "Can't execute this command on an EVENT_INFOONLY event. ";
+        case FMOD_ERR_EVENT_INTERNAL:           return "An error occured that wasn't supposed to.  See debug log for reason. ";
+        case FMOD_ERR_EVENT_MAXSTREAMS:         return "Event failed because 'Max streams' was hit when FMOD_INIT_FAIL_ON_MAXSTREAMS was specified. ";
+        case FMOD_ERR_EVENT_MISMATCH:           return "FSB mismatches the FEV it was compiled with or FEV was built for a different platform. ";
+        case FMOD_ERR_EVENT_NAMECONFLICT:       return "A category with the same name already exists. ";
+        case FMOD_ERR_EVENT_NOTFOUND:           return "The requested event, event group, event category or event property could not be found. ";
         case FMOD_ERR_FILE_BAD:                 return "Error loading file. ";
         case FMOD_ERR_FILE_COULDNOTSEEK:        return "Couldn't perform seek operation.  This is a limitation of the medium (ie netstreams) or the file format. ";
         case FMOD_ERR_FILE_DISKEJECTED:         return "Media was ejected while reading. ";
@@ -90,10 +96,10 @@ static char *FMOD_ErrorString(FMOD_RESULT errcode)
         case FMOD_ERR_PLUGIN_RESOURCE:          return "A resource that the plugin requires cannot be found. (ie the DLS file for MIDI playback) ";
         case FMOD_ERR_RECORD:                   return "An error occured trying to initialize the recording device. ";
         case FMOD_ERR_REVERB_INSTANCE:          return "Specified Instance in FMOD_REVERB_PROPERTIES couldn't be set. Most likely because it is an invalid instance number, or another application has locked the EAX4 FX slot. ";
+        case FMOD_ERR_SUBSOUNDS:                return "The error occured because the sound referenced contains subsounds.  The operation cannot be performed on a parent sound, or a parent sound was played without setting up a sentence first. ";
         case FMOD_ERR_SUBSOUND_ALLOCATED:       return "This subsound is already being used by another sound, you cannot have more than one parent to a sound.  Null out the other parent's entry first. ";
         case FMOD_ERR_SUBSOUND_CANTMOVE:        return "Shared subsounds cannot be replaced or moved from their parent stream, such as when the parent stream is an FSB file. ";
         case FMOD_ERR_SUBSOUND_MODE:            return "The subsound's mode bits do not match with the parent sound's mode bits.  See documentation for function that it was called with. ";
-        case FMOD_ERR_SUBSOUNDS:                return "The error occured because the sound referenced contains subsounds.  The operation cannot be performed on a parent sound, or a parent sound was played without setting up a sentence first. ";
         case FMOD_ERR_TAGNOTFOUND:              return "The specified tag could not be found or there are no tags. ";
         case FMOD_ERR_TOOMANYCHANNELS:          return "The sound created exceeds the allowable input channel count.  This can be increased using the maxinputchannels parameter in System::setSoftwareFormat. ";
         case FMOD_ERR_UNIMPLEMENTED:            return "Something in FMOD hasn't been implemented when it should be! contact support! ";
@@ -101,13 +107,7 @@ static char *FMOD_ErrorString(FMOD_RESULT errcode)
         case FMOD_ERR_UNSUPPORTED:              return "A command issued was not supported by this object.  Possibly a plugin without certain callbacks specified. ";
         case FMOD_ERR_UPDATE:                   return "An error caused by System::update occured. ";
         case FMOD_ERR_VERSION:                  return "The version number of this file format is not supported. ";
-        case FMOD_ERR_EVENT_FAILED:             return "An Event failed to be retrieved, most likely due to 'just fail' being specified as the max playbacks behavior. ";
-        case FMOD_ERR_EVENT_INFOONLY:           return "Can't execute this command on an EVENT_INFOONLY event. ";
-        case FMOD_ERR_EVENT_INTERNAL:           return "An error occured that wasn't supposed to.  See debug log for reason. ";
-        case FMOD_ERR_EVENT_MAXSTREAMS:         return "Event failed because 'Max streams' was hit when FMOD_INIT_FAIL_ON_MAXSTREAMS was specified. ";
-        case FMOD_ERR_EVENT_MISMATCH:           return "FSB mismatches the FEV it was compiled with or FEV was built for a different platform. ";
-        case FMOD_ERR_EVENT_NAMECONFLICT:       return "A category with the same name already exists. ";
-        case FMOD_ERR_EVENT_NOTFOUND:           return "The requested event, event group, event category or event property could not be found. ";
+        case FMOD_OK:                           return "No errors.";
         default :                             return "Unknown error.";
     };
 }

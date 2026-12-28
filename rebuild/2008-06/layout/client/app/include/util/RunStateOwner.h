@@ -1,23 +1,10 @@
-// =============================================================================
 // RunStateOwner.h
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/include/util/RunStateOwner.h
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
+// Declares RunState, RunTransition, Heartbeat and related types.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 // Inactive candidate: fields follow recovered 00556b00 constructor.
 #pragma once
+#include "RenamedMembers.h"
 #include "reflection/reflection.h"
 #include "reflection/signal.h"
 #include "util/Events.h"
@@ -151,12 +138,16 @@ namespace RBX
 		}
 
 		void endRunThread(bool join);
+		void raiseHeartbeat(float step); // 00557150
+		void raiseStepped(float step);   // 005571b0
 		void raiseHeartbeat(float time, float step);
 		void raiseStepped(float time, float step);
 		RunState getRunState() const { return runState; }
 		double gameTime() const { return elapsedGameTime; }
 		double frameRate() const { return stopwatch.smoothFPS(); }
+		double getIdleCpuPercent() const;   // INFERRED: 00575690
 		double dutyCycle() const { return (uiTime + renderTime + physicsTime) * (1.0 / framePeriod); }
+		double physicsDutyCycle() const { return (double)(1.0f / framePeriod) * physicsTime; }
 		// INFERRED: 005a0090/005a00b0/005a00d0 are the RunService CPU-percent callbacks bound by the
 		// WorkspaceStatsItem constructor 005a5c90 ("Physics CPU %" / "Render CPU %" / "Ui CPU %"; see
 		// work/big-mining-2008-20261020/workspace-stats-native-constructor-contract.json). Each is a
@@ -175,19 +166,19 @@ namespace RBX
 		void invalidateRunViews();
 		void runViewValid(IRunView*);
 		virtual void onAncestorChanged(const AncestorChanged& event);
-		// INFERRED: name chosen from the function's behavior. Body byte-proved: unconditionally set stopRequested
+		// INFERRED: name is a placeholder (identity tier). Body byte-proved: unconditionally set stopRequested
 		// (+0x248) and stateChangedCondition.notify_all() (+0x264). Same stop word and condition notify as the
 		// guarded 00554440 sibling; caller 0057b800 (DataModel swaps this->runService shared_ptr +0x20c/+0x210)
 		// stops the old RunService with it.
 		void requestStop();                       // 00554330
 	private:
 		void runProc(boost::shared_ptr<DataModel> dataModel);
-		void stepDataModel(boost::shared_ptr<DataModel> dataModel);   // INFERRED: name from the function's behavior (00554880)
-		bool waitForRunViews();   // INFERRED: name from the function's behavior (00554ed0)
-		void sleepFor(double throttle);   // INFERRED: name from the function's behavior (00554e10)
+		void stepDataModel(boost::shared_ptr<DataModel> dataModel); // INFERRED: 00554880 placeholder; runProc body measured byte-exact (437 B) with these three callee decls
+		bool waitForRunViews();                                       // INFERRED: 00554ed0 placeholder (same note); returns bool in the exe (native RunServiceSubs.cpp: ?..AAE_NXZ), runProc ignores it
+		void sleepFor(double throttle);                        // INFERRED: 00554e10 placeholder (same note)
 	public:
-		void adjustThrottle(double throttle);   // INFERRED: name from the function's behavior (005550a0)
+		void adjustThrottle(double throttle);   // INFERRED: 005550a0, placeholder name (identity tier), body byte-proved (Inferred_005550a0.cpp)
 	public:
-		void sub_00554460();   // INFERRED: 00554460, placeholder name
+		void sub_00554460();   // INFERRED: 00554460, placeholder name (identity tier), body byte-proved (Inferred_00554460.cpp)
 	};
 }

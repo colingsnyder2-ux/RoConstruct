@@ -809,42 +809,6 @@ namespace RBX
 	    Reflection::PropertyDescriptor::STANDARD); // 009760cc (init 007f47b0)
 }
 
-namespace
-{
-	float physicsResetValue = 2.0f; // 0093cc40 (INFERRED copy; the exe shares one mutable float with resetPhysicsItem)
-}
-
-namespace RBX
-{
-	namespace Network
-	{
-		PhysicsSender::PartItem::PartItem(boost::shared_ptr<PartInstance> part)
-		    : part(part), lastFrame(), accumulated(physicsResetValue), lastSendStep(-1)
-		{
-		}
-	}
-}
-
-namespace
-{
-	// Resets the network send state for a part.
-	void resetPhysicsItem(RBX::Network::PhysicsSender::PartItem& item)
-	{
-		item.lastFrame = item.part->getCoordinateFrame();
-		item.accumulated = physicsResetValue;
-		item.lastSendStep = 0;
-	}
-
-	// Returns true if the part is inside the given character model.
-	bool isCharacterPart(const boost::shared_ptr<RBX::PartInstance>& part, RBX::ModelInstance* character)
-	{
-		for (RBX::Instance* node = part->getParent(); node; node = node->getParent())
-			if (node == character)
-				return true;
-		return false;
-	}
-}
-
 #pragma float_control(precise, on, push)
 
 namespace RBX

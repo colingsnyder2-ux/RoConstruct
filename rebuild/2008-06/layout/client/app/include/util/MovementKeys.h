@@ -1,29 +1,22 @@
-// =============================================================================
 // MovementKeys.h
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/include/util/MovementKeys.h
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
+// Declares MovementKeys.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 #pragma once
-namespace RBX
-{
+namespace RBX {
+// Original byte field order established by 005ce960 SDL key queries.
+// Byte fields + bool predicate jointly reproduce reader, predicate and render caller.
+// Descriptive type/member names; original symbols unproven.
 struct MovementKeys {
     unsigned char up, down, left, right, w, s, a, d, space;
     MovementKeys() : up(false), down(false), left(false), right(false),
         w(false), s(false), a(false), d(false), space(false) {}
+    bool arrowKeyDown() const { return up || down || left || right; }   // INFERRED: inlined in 005cb530
     bool any() const;
-    bool sub_005a0160() const;   // INFERRED: 005a0160, placeholder name
+    // INFERRED names; bodies byte-proved, inline (the caller reloads ecx after each call), called by PlayerController::onEvent 005cb530.
+    float leftRightASDW() const { if (a) return 1.0f; if (d) return -1.0f; return 0.0f; }   // 005ca3c0
+    float leftRightArrow() const { if (left) return 1.0f; if (right) return -1.0f; return 0.0f; }   // 005ca3e0
+    float forwardBackwardASDW() const { if (w) return 1.0f; if (s) return -1.0f; return 0.0f; }   // 005ca400
+    bool sub_005a0160() const;   // INFERRED: 005a0160, placeholder name (identity tier), body byte-proved (Inferred_005a0160.cpp)
 };
 }

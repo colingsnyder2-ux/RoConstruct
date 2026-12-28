@@ -283,9 +283,8 @@ LRESULT CMainFrame::OnDockingPaneNotify(WPARAM wParam, LPARAM lParam)
 }
 
 // WM_XTP_CREATECOMMANDBAR: the "Camera Positioning" popup becomes a tear-off bar.
-int CMainFrame::OnCreateCommandBar(void* p)
+int CMainFrame::OnCreateCommandBar(LPCREATEBARSTRUCT lpCreatePopup)
 {
-	LPCREATEBARSTRUCT lpCreatePopup = (LPCREATEBARSTRUCT)p;
 	if (lpCreatePopup->bPopup && _tcscmp(lpCreatePopup->lpcstrCaption, _T("Camera Positioning")) == 0)
 	{
 		CXTPPopupBar* popup = CXTPPopupBar::CreatePopupBar(GetCommandBars());
@@ -297,9 +296,8 @@ int CMainFrame::OnCreateCommandBar(void* p)
 }
 
 // WM_XTP_CREATECONTROL: Roblox's custom toolbar controls.
-int CMainFrame::OnCreateControl(void* p)
+int CMainFrame::OnCreateControl(LPCREATECONTROLSTRUCT lpCreateControl)
 {
-	LPCREATECONTROLSTRUCT lpCreateControl = (LPCREATECONTROLSTRUCT)p;
 	if (lpCreateControl->bToolBar)
 	{
 		CXTPToolBar* toolBar = DYNAMIC_DOWNCAST(CXTPToolBar, lpCreateControl->pCommandBar);
@@ -317,14 +315,14 @@ int CMainFrame::OnCreateControl(void* p)
 		}
 		if (lpCreateControl->nID == 0x80db)
 		{
-			lpCreateControl->pControl = (CXTPControl*)CXTPControlButton::CreateObject();
+			lpCreateControl->pControl = (CXTPControl*)CXTPControlLabel::CreateObject();
 			lpCreateControl->pControl->SetFlags(lpCreateControl->pControl->GetFlags() & ~xtpFlagManualUpdate);
 			lpCreateControl->pControl->SetStyle(xtpButtonCaption);
 			return TRUE;
 		}
 		if (lpCreateControl->nID == 0x80f6)
 		{
-			lpCreateControl->pControl = (CXTPControl*)CXTPControlButton::CreateObject();
+			lpCreateControl->pControl = (CXTPControl*)CXTPControlLabel::CreateObject();
 			lpCreateControl->pControl->SetFlags(lpCreateControl->pControl->GetFlags() & ~xtpFlagManualUpdate);
 			lpCreateControl->pControl->SetStyle(xtpButtonCaption);
 			return TRUE;
@@ -837,41 +835,49 @@ BOOL CMainFrame::showFrame(int command)
 
 // INFERRED: handler names follow the command's menu or toolbar text.
 BEGIN_MESSAGE_MAP(CMainFrame, CXTPMDIFrameWnd)
-ON_WM_ACTIVATE()
-ON_WM_GETMINMAXINFO()
-ON_WM_ACTIVATEAPP()
-ON_WM_CREATE()
-ON_COMMAND(XTP_ID_CUSTOMIZE, OnCustomize)
-ON_MESSAGE(0x2aad, OnDockingPaneNotify)
-ON_WM_CLOSE()
-ON_WM_PAINT()
-ON_COMMAND(0x809f, OnViewOutput)
-ON_UPDATE_COMMAND_UI(0x809f, OnUpdateAlwaysEnable)
-ON_COMMAND(0x8042, OnViewToolbox)
-ON_UPDATE_COMMAND_UI(0x8042, OnUpdateAlwaysEnable)
-ON_COMMAND(0x8018, OnViewExplorer)
-ON_UPDATE_COMMAND_UI(0x8018, OnUpdateAlwaysEnable)
-ON_COMMAND(0x800f, OnViewProperties)
+    ON_WM_ACTIVATE()
+    ON_WM_GETMINMAXINFO()
+    ON_WM_ACTIVATEAPP()
+    ON_WM_CREATE()
+    ON_COMMAND(XTP_ID_CUSTOMIZE, OnCustomize)
+    ON_MESSAGE(0x2aad, OnDockingPaneNotify)
+    ON_WM_CLOSE()
+    ON_WM_PAINT()
+    ON_COMMAND(0x809f, OnViewOutput)
+    ON_UPDATE_COMMAND_UI(0x809f, OnUpdateAlwaysEnable)
+    ON_COMMAND(0x8042, OnViewToolbox)
+    ON_UPDATE_COMMAND_UI(0x8042, OnUpdateAlwaysEnable)
+    ON_COMMAND(0x8018, OnViewExplorer)
+    ON_UPDATE_COMMAND_UI(0x8018, OnUpdateAlwaysEnable)
+    ON_COMMAND(0x800f, OnViewProperties)
+    ON_UPDATE_COMMAND_UI(0x800f, OnUpdateAlwaysEnable)
+    ON_XTP_CREATECOMMANDBAR()
+    ON_XTP_CREATECONTROL()
+    ON_NOTIFY(0x64, 0x8d, OnColorSelector)
+    ON_UPDATE_COMMAND_UI(0x8d, OnUpdateColorSelector)
+    ON_NOTIFY(0x64, 0x26dd, OnMoreColors)
+    ON_UPDATE_COMMAND_UI(0x26dd, OnUpdateAlwaysEnable)
+    ON_WM_DESTROY()
+    ON_COMMAND(0x80bf, OnViewStartPage)
+    ON_UPDATE_COMMAND_UI(0x80bf, OnUpdateAlwaysEnable)
+    ON_UPDATE_COMMAND_UI(0xbb, OnUpdateIndicatorBlank)
+    ON_UPDATE_COMMAND_UI(0xbe, OnUpdateIndicatorBlank)
+    ON_UPDATE_COMMAND_UI(0xd1, OnUpdateIndicatorBlank)
+    ON_UPDATE_COMMAND_UI(0xbd, OnUpdateIndicatorVarMemory)
+    ON_UPDATE_COMMAND_UI(0xbc, OnUpdateIndicatorTextureMemory)
+    ON_COMMAND(0x80ff, OnLockPlayMode)
+    ON_COMMAND(0x80dd, OnToolsSettings)
+    ON_UPDATE_COMMAND_UI(0x80dd, OnUpdateAlwaysEnable)
+    ON_COMMAND(0x80f3, OnViewReport)
+    ON_UPDATE_COMMAND_UI(0x80f3, OnUpdateAlwaysEnable)
+    ON_UPDATE_COMMAND_UI(0x80f5, OnUpdateViewGameLayout)
+    ON_COMMAND(0x80f5, OnViewGameLayout)
+    ON_COMMAND(0x80f4, OnViewFullScreen)
+    ON_UPDATE_COMMAND_UI(0x80f4, OnUpdateViewFullScreen)
+    ON_WM_WINDOWPOSCHANGING()
+END_MESSAGE_MAP()
 
-ON_UPDATE_COMMAND_UI(0x800f, OnUpdateAlwaysEnable){0x2861, 0, 0, 0, AfxSig_i_v_s,
-    (AFX_PMSG)(AFX_PMSGW)(static_cast<int (AFX_MSG_CALL CWnd::*)(void*)>(&CMainFrame::OnCreateCommandBar))},
-    {0x285e, 0, 0, 0, AfxSig_i_v_s,
-        (AFX_PMSG)(AFX_PMSGW)(static_cast<int (AFX_MSG_CALL CWnd::*)(void*)>(&CMainFrame::OnCreateControl))},
-    ON_NOTIFY(0x64, 0x8d, OnColorSelector) ON_UPDATE_COMMAND_UI(0x8d, OnUpdateColorSelector)
-        ON_NOTIFY(0x64, 0x26dd, OnMoreColors) ON_UPDATE_COMMAND_UI(0x26dd, OnUpdateAlwaysEnable) ON_WM_DESTROY()
-            ON_COMMAND(0x80bf, OnViewStartPage) ON_UPDATE_COMMAND_UI(0x80bf, OnUpdateAlwaysEnable)
-                ON_UPDATE_COMMAND_UI(0xbb, OnUpdateIndicatorBlank) ON_UPDATE_COMMAND_UI(0xbe, OnUpdateIndicatorBlank)
-                    ON_UPDATE_COMMAND_UI(0xd1, OnUpdateIndicatorBlank) ON_UPDATE_COMMAND_UI(
-                        0xbd, OnUpdateIndicatorVarMemory) ON_UPDATE_COMMAND_UI(0xbc, OnUpdateIndicatorTextureMemory)
-                        ON_COMMAND(0x80ff, OnLockPlayMode) ON_COMMAND(0x80dd, OnToolsSettings)
-                            ON_UPDATE_COMMAND_UI(0x80dd, OnUpdateAlwaysEnable) ON_COMMAND(0x80f3, OnViewReport)
-                                ON_UPDATE_COMMAND_UI(0x80f3, OnUpdateAlwaysEnable)
-                                    ON_UPDATE_COMMAND_UI(0x80f5, OnUpdateViewGameLayout)
-                                        ON_COMMAND(0x80f5, OnViewGameLayout) ON_COMMAND(0x80f4, OnViewFullScreen)
-                                            ON_UPDATE_COMMAND_UI(0x80f4, OnUpdateViewFullScreen)
-                                                ON_WM_WINDOWPOSCHANGING() END_MESSAGE_MAP()
-
-    void CMainFrame::OnPaint()
+void CMainFrame::OnPaint()
 {
 	Default();
 }

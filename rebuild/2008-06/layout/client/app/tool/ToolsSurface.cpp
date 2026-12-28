@@ -547,7 +547,7 @@ namespace RBX
 		if (partInstance)
 		{
 			partInstance->getCoordinateFrame();
-			boost::shared_ptr<PartInstance> part = boost::static_pointer_cast<PartInstance>(partInstance->clone());
+			boost::shared_ptr<PartInstance> part = boost::shared_polymorphic_downcast<PartInstance>(partInstance->clone());
 			std::vector<boost::shared_ptr<Instance> > instances;
 			instances.push_back(part);
 			workspace->insertInstances(instances, workspace, INSERT_TO_TREE, SUPPRESS_PROMPTS);
@@ -833,7 +833,7 @@ namespace RBX
 	{
 		std::vector<boost::shared_ptr<Instance> > result;
 		ServiceProvider::create<ContentProvider>(workspace)->load(ContentId::fromAssets("Fonts\\Rocket.rbxm"), result);
-		return boost::shared_static_cast<PartInstance>(result.front());
+		return boost::shared_polymorphic_downcast<PartInstance>(result.front());
 	}
 
 	// Loads the slingshot pellet model used as the projectile.
@@ -842,6 +842,6 @@ namespace RBX
 		std::vector<boost::shared_ptr<Instance> > result;
 		ServiceProvider::create<ContentProvider>(workspace)->load(
 		    ContentId::fromAssets("Fonts\\SlingshotPellet.rbxm"), result);
-		return boost::shared_static_cast<PartInstance>(result.front());
+		return boost::shared_polymorphic_downcast<PartInstance>(result.front());
 	}
 }

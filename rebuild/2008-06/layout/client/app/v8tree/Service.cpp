@@ -117,21 +117,7 @@ namespace RBX
 		}
 		return NULL;
 	}
-}
 
-size_t (RBX::Instance::* const numChildrenOutOfLine)() const = &RBX::Instance::numChildren;
-void (RBX::Network::Player::* const setUnder13OutOfLine)(bool) = &RBX::Network::Player::setUnder13;
-void (RBX::Network::Player::* const setSuperSafeChatOutOfLine)(bool) = &RBX::Network::Player::setSuperSafeChat;
-
-template<>
-inline bool RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::equalValues(
-    const RBX::Reflection::DescribedBase* a, const RBX::Reflection::DescribedBase* b) const
-{
-	return getValue(a) == getValue(b);
-}
-
-namespace RBX
-{
 	// INFERRED: Workspace has no default constructor (Workspace(IDataState*)); create<Workspace>() can only find the
 	// existing one.
 	template<>
@@ -151,8 +137,6 @@ namespace RBX
 		static const Name& name = declare(RBX::sChangeHistoryService, -1);
 		return name;
 	}
-
-// ServiceProvider::find grows its table through this; ServiceFind.cpp compiles shared_ptr differently.
 
 	const char sServiceProvider[] = "ServiceProvider";
 

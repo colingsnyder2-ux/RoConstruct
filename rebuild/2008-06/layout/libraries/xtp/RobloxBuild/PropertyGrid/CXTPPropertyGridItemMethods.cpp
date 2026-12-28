@@ -31,7 +31,6 @@
 #include "XTPPropertyGrid.h"
 #include "XTPPropertyGridDefines.h"
 
-
 #ifdef _DEBUG
 #define new DEBUG_NEW
 #undef THIS_FILE
@@ -45,14 +44,12 @@ IMPLEMENT_DYNAMIC(CXTPPropertyGridItem, CCmdTarget)
 
 CXTPPropertyGridItem::CXTPPropertyGridItem(LPCTSTR lpszCaption, LPCTSTR strValue, CString* pBindString)
 {
-
 	Init();
 	SetPrompt(lpszCaption);
 	m_strDefaultValue = m_strValue = strValue;
 
 	BindToString(pBindString);
 }
-
 
 CXTPPropertyGridItem::CXTPPropertyGridItem(UINT nID, LPCTSTR strValue, CString* pBindString)
 {
@@ -144,7 +141,6 @@ void CXTPPropertyGridItem::SetPrompt(LPCTSTR lpszPrompt)
 	}
 }
 
-
 void CXTPPropertyGridItem::Init()
 {
 	m_bHidden = FALSE;
@@ -186,7 +182,6 @@ void CXTPPropertyGridItem::Init()
 
 	m_pValueMetrics = 0;
 	m_pCaptionMetrics = 0;
-
 
 	m_pChilds = new CXTPPropertyGridItems();
 }
@@ -330,7 +325,6 @@ void CXTPPropertyGridItem::Expand()
 	m_bExpanded = TRUE;
 
 	m_pGrid->SendNotifyMessage(XTP_PGN_ITEMEXPANDCHANGED, (LPARAM)this);
-
 }
 
 BOOL CXTPPropertyGridItem::HasParent(CXTPPropertyGridItem* pParent)
@@ -474,7 +468,6 @@ void CXTPPropertyGridItem::OnCancelEdit()
 	}
 }
 
-
 void CXTPPropertyGridItem::OnSelect()
 {
 	ASSERT(m_bVisible);
@@ -608,7 +601,6 @@ void CXTPPropertyGridItem::SetDefaultValue(LPCTSTR lpszDefaultValue)
 
 void CXTPPropertyGridItem::OnLButtonUp(UINT /*nFlags*/, CPoint /*point*/)
 {
-
 }
 
 BOOL CXTPPropertyGridItem::PtInValueRect(CPoint point)
@@ -647,7 +639,6 @@ void CXTPPropertyGridItem::OnLButtonDblClk(UINT /*nFlags*/, CPoint point)
 				if (wndEdit.GetItem() == this && !GetReadOnly() && wndEdit.SelectConstraint(+1, TRUE))
 				{
 					OnValidateEdit();
-
 				}
 				else
 				{
@@ -893,7 +884,6 @@ void CXTPPropertyGridItem::Refresh(BOOL bInvalidate /*= TRUE*/)
 		{
 			OnDeselect();
 			OnSelect();
-
 		}
 		if (bInvalidate)
 		{
@@ -962,10 +952,8 @@ void CXTPPropertyGridItem::MeasureItem(LPMEASUREITEMSTRUCT lpMeasureItemStruct)
 	else if (m_nLinesCount > 1)
 	{
 		lpMeasureItemStruct->itemHeight = (lpMeasureItemStruct->itemHeight - 4) * m_nLinesCount + 4;
-
 	}
 }
-
 
 void CXTPPropertyGridItem::SetMaskedText(LPCTSTR lpszMaskedText)
 {
@@ -1009,7 +997,6 @@ int CXTPPropertyGridItem::GetIndex() const
 {
 	return m_nIndex;
 }
-
 
 void CXTPPropertyGridItem::OnDrawItemConstraint(CDC* pDC, CXTPPropertyGridItemConstraint* pConstraint, CRect rc, BOOL bSelected)
 {
@@ -1061,7 +1048,6 @@ CXTPPropertyGridInplaceSpinButton* CXTPPropertyGridItem::AddSpinButton()
 
 	return pSpinButton;
 }
-
 
 //////////////////////////////////////////////////////////////////////////
 // Accessible
@@ -1138,7 +1124,6 @@ HRESULT CXTPPropertyGridItem::GetAccessibleState(VARIANT varChild, VARIANT* pvar
 	return S_OK;
 }
 
-
 HRESULT CXTPPropertyGridItem::AccessibleLocation(long* pxLeft, long* pyTop, long* pcxWidth, long* pcyHeight, VARIANT varChild)
 {
 	*pxLeft = *pyTop = *pcxWidth = *pcyHeight = 0;
@@ -1206,13 +1191,11 @@ HRESULT CXTPPropertyGridItem::GetAccessibleValue(VARIANT varChild, BSTR* pszValu
 	return S_OK;
 }
 
-
 /////////////////////////////////////////////////////////////////////////////
 // CXTPPropertyGridItems
 
 CXTPPropertyGridItems::CXTPPropertyGridItems()
 {
-
 }
 
 void CXTPPropertyGridItems::Clear()
@@ -1238,9 +1221,7 @@ void CXTPPropertyGridItems::Clear()
 		pGrid->m_nLockUpdate--;
 		if (pGrid->m_nLockUpdate == 0)
 			pGrid->Refresh();
-
 	}
-
 }
 
 CXTPPropertyGridItem* CXTPPropertyGridItems::GetAt(int nIndex) const
@@ -1278,7 +1259,6 @@ int CXTPPropertyGridItems::Find(CXTPPropertyGridItem* pItem) const
 	}
 	return -1;
 }
-
 
 void CXTPPropertyGridItems::AddTail(CXTPPropertyGridItems* pItems)
 {
@@ -1330,8 +1310,6 @@ CXTPPropertyGridItem* CXTPPropertyGridItems::FindItem(UINT nID) const
 	return NULL;
 }
 
-
-
 //////////////////////////////////////////////////////////////////////////
 // CXTPPropertyGridItemConstraint
 CXTPPropertyGridItemConstraint::CXTPPropertyGridItemConstraint()
@@ -1363,7 +1341,6 @@ CXTPPropertyGridItemConstraints::CXTPPropertyGridItemConstraints(CXTPPropertyGri
 {
 	m_pItem = pItem;
 	m_nCurrent = -1;
-
 }
 
 CXTPPropertyGridItemConstraints::~CXTPPropertyGridItemConstraints()
@@ -1439,7 +1416,6 @@ CXTPPropertyGridItemConstraint* CXTPPropertyGridItemConstraints::GetConstraintAt
 int CXTPPropertyGridItemConstraints::CompareFunc(const CXTPPropertyGridItemConstraint** ppConstraint1, const CXTPPropertyGridItemConstraint** ppConstraint2)
 {
 	return (*ppConstraint1)->m_strConstraint.Compare((*ppConstraint2)->m_strConstraint);
-
 }
 
 void CXTPPropertyGridItemConstraints::Sort()
@@ -1448,7 +1424,6 @@ void CXTPPropertyGridItemConstraints::Sort()
 
 	qsort(m_arrConstraints.GetData(), (size_t)m_arrConstraints.GetSize(), sizeof(CXTPPropertyGridItemConstraint*), (GENERICCOMPAREFUNC)CompareFunc);
 }
-
 
 //////////////////////////////////////////////////////////////////////////
 // CXTPPropertyGridItemCategory
@@ -1467,14 +1442,9 @@ CXTPPropertyGridItemCategory::CXTPPropertyGridItemCategory(UINT nID)
 	m_nFlags = 0;
 }
 
-
-
-
-
 ///////////////////////////////////////////////////////////////////////////////////
 //  Acteve X Methods
 //
-
 
 BEGIN_INTERFACE_MAP(CXTPPropertyGridItem, CCmdTarget)
 	INTERFACE_PART(CXTPPropertyGridItem, IID_IAccessible, ExternalAccessible)

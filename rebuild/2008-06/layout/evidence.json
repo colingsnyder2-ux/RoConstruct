@@ -14786,13 +14786,13 @@
  "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/PropertyGrid/CXTPPropertyGridItemMethods.cpp": {
   "source": "rebuild/2008-06/native-classes/XTPPropertyGridItem.cpp",
   "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/PropertyGrid"
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/PropertyGrid /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/PropertyGrid/XTPPropertyGridInplaceEdit.cpp": {
   "source": "rebuild/2008-06/native-classes/XTPPropertyGridInplaceEdit.cpp",
   "build": {
-   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/PropertyGrid"
+   "flags": "/O2 /Ob1 /GS /EHsc /MD /D_AFXDLL /D_DLL /D_LIB /D_XTP_STATICLINK /I{headers}/../../../work/native-client/xtp-shadow /I{headers}/../../../tools/libs/xtp-11.2.2/Source /FICommon/XTPDLLExports.h /FIXTToolkitPro.h /I{headers}/../../../tools/libs/xtp-11.2.2/Source/PropertyGrid /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/ReportControl/CXTPReportInplaceEditMethods.cpp": {

@@ -1,3 +1,7 @@
+// reflection.h
+// Declares __declspec, DescribedCreatable, DescribedNonCreatable and related types.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
 // 2008-06 override of Source/App/include/reflection/reflection.h: class-name template parameters take the
 // char array itself (const char*), as the 2008 binary pushes .data name arrays directly.
 #pragma once
@@ -44,7 +48,7 @@ namespace RBX
 			{
 				this->descriptor = &classDescriptor();
 			}
-
+		  
 		public:
 			static const type_info& classType();
 			static const type_info& baseClassType();
@@ -105,7 +109,7 @@ namespace RBX
 				BoundProp& desc;
 				PropType (Class::*member);
 				void (Class::*changed)(const PropertyDescriptor&);
-
+			  
 			public:
 				BoundPropGetSet(BoundProp& desc, PropType (Class::*member), void (Class::*changed)(const PropertyDescriptor&))
 					: desc(desc),
@@ -164,7 +168,7 @@ namespace RBX
 			{
 			private:
 				GetFunction get;
-
+			  
 			public:
 				GetImpl(GetFunction get)
 					: GetSet(),
@@ -194,7 +198,7 @@ namespace RBX
 			{
 			private:
 				SetFunction set;
-
+			  
 			public:
 				SetImpl(SetFunction set)
 					: GetSet(),
@@ -225,7 +229,7 @@ namespace RBX
 			private:
 				GetFunction get;
 				SetFunction set;
-
+			  
 			public:
 				GetSetImpl(GetFunction get, SetFunction set)
 					: GetSet(),
@@ -285,7 +289,7 @@ namespace RBX
 		{
 		private:
 			std::auto_ptr<typename TypedPropertyDescriptor<ReturnType*>::GetSet> getset;
-
+		  
 		public:
 			virtual bool isReadOnly() const;
 			ReturnType* getValue(const DescribedBase*) const;
@@ -296,6 +300,11 @@ namespace RBX
 			virtual void readValue(DescribedBase*, const XmlElement*, IReferenceBinder&) const;
 			virtual void writeValue(const DescribedBase*, XmlElement*) const;
 			virtual void assignIDREF(DescribedBase*, const InstanceHandle&) const;
+#ifdef __LAYOUT_OVERLAY__ // bodies in reflection/reflection.inl; other builds use RefPropertyDescriptor's
+			virtual bool isWriteOnly() const;
+			virtual void getVariant(const DescribedBase*, Value&) const;
+			virtual void setVariant(DescribedBase*, const Value&) const;
+#endif
 
 		public:
 			template<typename GetFunction, typename SetFunction>
@@ -313,7 +322,7 @@ namespace RBX
 		{
 		private:
 			std::auto_ptr<typename TypedPropertyDescriptor<Enum>::GetSet> getset;
-
+		  
 		public:
 			template<typename GetFunction, typename SetFunction>
 			EnumPropDescriptor(char const* name, char const* category, typename GetFunction get, typename SetFunction set, Functionality flags)
@@ -372,7 +381,7 @@ namespace RBX
 					setValue(instance, val);
 					return true;
 				}
-
+				
 				return false;
 			}
 			virtual bool hasStringValue() const { return true; }   // 00565950 (folded `mov al,1; ret`, vtable slot 6)
@@ -453,15 +462,15 @@ namespace RBX
 		public:
 			const EnumDescriptor* enumDescPtr;   // INFERRED (header-add): evidence: asm +0x20 loaded into ecx before call to EnumDescriptor::isValue(int) 0x448450 - byte-proved by 00448c20
 		public:
-			bool sub_00448c20(DescribedBase* instance, int intValue) const;   // INFERRED: 00448c20, placeholder name
+			bool sub_00448c20(DescribedBase* instance, int intValue) const;   // INFERRED: 00448c20, placeholder name (identity tier), body byte-proved (Inferred_00448c20.cpp)
 		public:
-			std::string sub_005eebd0(const DescribedBase* instance) const;   // INFERRED: 005eebd0, placeholder name
+			std::string sub_005eebd0(const DescribedBase* instance) const;   // INFERRED: 005eebd0, placeholder name (identity tier), body byte-proved (Inferred_005eebd0.cpp)
 		public:
-			bool sub_005ed830(DescribedBase* instance, int intValue) const;   // INFERRED: 005ed830, placeholder name
+			bool sub_005ed830(DescribedBase* instance, int intValue) const;   // INFERRED: 005ed830, placeholder name (identity tier), body byte-proved (Inferred_005ed830.cpp)
 		public:
-			std::string sub_005ee210(const DescribedBase* instance) const;   // INFERRED: 005ee210, placeholder name
+			std::string sub_005ee210(const DescribedBase* instance) const;   // INFERRED: 005ee210, placeholder name (identity tier), body byte-proved (Inferred_005ee210.cpp)
 		public:
-			bool sub_005ee860(RBX::Reflection::DescribedBase* instance, const RBX::Name& name) const;   // INFERRED: 005ee860, placeholder name
+			bool sub_005ee860(RBX::Reflection::DescribedBase* instance, const RBX::Name& name) const;   // INFERRED: 005ee860, placeholder name (identity tier), body byte-proved (Inferred_005ee860.cpp)
 		public:
 			std::string sub_004483e0(const DescribedBase* instance) const;   // INFERRED: 004483e0, placeholder name (ODR variant of the virtual that reads enumDescPtr +0x20; vt-batch1)
 		public:
@@ -485,7 +494,7 @@ namespace RBX
 		struct Tuple
 		{
 			ValueCollection values;
-			explicit Tuple(size_t count);   // INFERRED: 00589d60 calls an out-of-line ctor (0x589c40) with this = the Tuple itself
+			__forceinline explicit Tuple(size_t count) : values(count) {}   // INFERRED forceinline: 00589d60 calls the vector constructor 00589c40 directly with this = the Tuple
 			Tuple(const Tuple&);            // INFERRED: 00589d60 returns the local via an out-of-line copy ctor call (0x55fed0)
 			~Tuple();                       // INFERRED: 00589d60 destroys the local through a call with this = the Tuple (0x42d630)
 		};
@@ -505,7 +514,7 @@ namespace RBX
 
 		private:
 			typename FunctionSig function;
-
+  
 		private:
 			void declareSignature()
 			{
@@ -522,7 +531,7 @@ namespace RBX
 			{
 				declareSignature();
 			}
-
+		
 		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const
 			{
@@ -561,7 +570,7 @@ namespace RBX
 		private:
 			typename FunctionSig function;
 			Value default1;
-
+  
 		private:
 			void declareSignature(const char* arg1Name)
 			{
@@ -581,14 +590,14 @@ namespace RBX
 			{
 				declareSignature(arg1Name);
 			}
-
+			
 			BoundFuncDesc(
 				typename FunctionSig function,
 				const char* name,
 				const char* arg1Name,
 				typename Arg1 default1,
 				Security security);
-
+		
 		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const
 			{
@@ -632,7 +641,7 @@ namespace RBX
 			typename FunctionSig function;
 			Value default1;
 			Value default2;
-
+  
 		private:
 			void declareSignature(const char* arg1Name, const char* arg2Name)
 			{
@@ -648,7 +657,7 @@ namespace RBX
 				const char* arg1Name,
 				const char* arg2Name,
 				Security security);
-
+			
 			BoundFuncDesc(
 				typename FunctionSig function,
 				const char* name,
@@ -672,7 +681,7 @@ namespace RBX
 				const char* arg2Name,
 				typename Arg2 default2,
 				Security security);
-
+		
 		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const
 			{
@@ -687,7 +696,7 @@ namespace RBX
 
 				call<typename result_type>(o, arguments.returnValue, arg1, arg2);
 			}
-
+		
 		private:
 			template<typename ReturnType>
 			void call(Class* o, Value& returnValue, Value& arg1, Value& arg2) const
@@ -720,7 +729,7 @@ namespace RBX
 			Value default1;
 			Value default2;
 			Value default3;
-
+  
 		private:
 			void declareSignature(const char* arg1Name, const char* arg2Name, const char* arg3Name);
 
@@ -732,7 +741,7 @@ namespace RBX
 				const char* arg2Name,
 				const char* arg3Name,
 				Security security);
-
+			
 			BoundFuncDesc(
 				typename FunctionSig function,
 				const char* name,
@@ -762,7 +771,7 @@ namespace RBX
 				const char* arg3Name,
 				typename Arg3 default3,
 				Security security);
-
+		
 		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const;
 		};
@@ -787,7 +796,7 @@ namespace RBX
 			Value default2;
 			Value default3;
 			Value default4;
-
+  
 		private:
 			void declareSignature(const char* arg1Name, const char* arg2Name, const char* arg3Name, const char* arg4Name);
 
@@ -801,7 +810,7 @@ namespace RBX
 				const char* arg3Name,
 				const char* arg4Name,
 				Security security);
-
+			
 			BoundFuncDesc(
 				typename FunctionSig function,
 				const char* name,
@@ -847,7 +856,7 @@ namespace RBX
 				const char* arg4Name,
 				typename Arg4 default4,
 				Security security);
-
+		
 		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const;
 		};

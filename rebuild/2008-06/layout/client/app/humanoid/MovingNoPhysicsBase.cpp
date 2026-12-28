@@ -154,7 +154,7 @@ namespace RBX
 			float rootMass = root->getBranchMass();
 			float floorMass = floor->getBody()->getBranchMass();
 			float mass = std::min(rootMass, floorMass);
-			static G3D::Vector3 gravity(0.0f, -9.81f, 0.0f);
+			const G3D::Vector3& gravity = Constants::getKmsGravity();
 
 			G3D::Vector3 force;
 			force.x = 0;

@@ -1,22 +1,25 @@
-// =============================================================================
 // Players.h
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/network/include/network/Players.h
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
+// Declares ChatMessage, AbuseReport, Message and related types.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 #pragma once
+// 2008-06 native RBX::Network::Players (inactive). Shape after the donor tools/rbxgs Network/Players.h;
+// every base, field, virtual and descriptor below is read from the 2008-06 binary:
+//   RTTI       vtable 008227bc .?AVPlayers@Network@RBX@@ (25 bases) -> DescribedNonCreatable<Players,
+//              Instance, sPlayers> (name mangled $1?sPlayers@23@3PADA, a non-const char array), Service
+//              (empty, mdisp 0x174), Notifier<Players, ChatMessage> 0x130 (ChatMessage mangled V: a class),
+//              Notifier<Players, SuperSafeChanged> 0x150, Listener<Player, CharacterAdded> 0x170.
+//   size       0x1b0: ServiceProvider::create<Players> 00411fd0 allocates 0x1b0, constructor 0049bdc0.
+//   fields     constructor 0049bdc0 / destructor 00499630:
+//              +0x174 scoped_ptr<AbuseReporter> abuseReporter (destroyed through ~AbuseReporter 004971c0),
+//              +0x178 std::list<ChatMessage> chatHistory (list ctor 004987f0, dtor 004993c0),
+//              +0x194 scoped_ptr<Plugin> plugin (new(8), vtable 00822688; deleted through slot 0),
+//              +0x198 CopyOnWrite<vector<shared_ptr<Instance> > > players (ctor 0049ad50),
+//              +0x1a0 shared_ptr<Player> localPlayer, +0x1a8 RakPeerInterface* peer, +0x1ac int maxPlayers (12).
+//   vtable     slot 2 askAddChild 00495f30, slot 7 onChildAdded 0049dc70, slot 8 onChildRemoving 0049daa0,
+//              slot 15 onChildChanged 00497ec0; Listener slot 0 onEvent 00496cf0; destructor 00499630
+//              (deleting 00499fb0, thunks 00499830..004998d0).
+//   descriptors dynamic initializers 007f17c0..007f1a30 (atexit 007fb7c0..007fb9e0).
 #include "Network/Player.h"
 #include "Network/SuperSafeChanged.h"
 #include "v8tree/Service.h"
@@ -32,11 +35,16 @@ struct NativeNetworkPlayersLayout;
 namespace RBX
 {
 	class ModelInstance;
+	class Region2;
 
 	namespace Network
 	{
 		class Player;
 
+		// ChatMessage (RTTI Notifier<Players, ChatMessage> mangles V: a class), size 0x48: constructor 00496c20
+		// default-constructs the string at +0x00 and passes it to 005a80d0 (fills it with the local time text;
+		// field name provisional), builds message +0x1c from the const char*, copies source +0x38 and clears
+		// destination +0x40. Copy constructor 00496480 and destructor 004963c0 are the implicit ones.
 		class ChatMessage
 		{
 		public:
@@ -121,13 +129,13 @@ namespace RBX
 			Players();                                                                // 0049bdc0
 			virtual ~Players();                                                       // 00499630
 		public:
-			bool superSafeOn() const;                                                 // 00497600
+			bool superSafeOn() const;                                                 // 00497600 (body: native-classes/PlayersSuperSafe.cpp)
 			boost::shared_ptr<Instance> createLocalPlayer(int userId);                // 0049d480
 			Player* getLocalPlayer() const                                            // 0048a660 (ICF)
 			{
 				return localPlayer.get();
 			}
-			int getNumPlayers() const;
+			int getNumPlayers() const;                                                // donor declaration; 2008 body not located
 			int numPlayers() const                                                    // 00496c10
 			{
 				return (int)players->size();
@@ -144,8 +152,8 @@ namespace RBX
 			void chat(std::string message);                                           // 0049cb30
 			void reportAbuse(boost::shared_ptr<Instance> player, std::string comment); // 0049ca70
 			void reportAbuse(Player* player, std::string comment);                    // 0049c7b0
-			std::list<ChatMessage>::const_iterator chatHistory_begin();
-			std::list<ChatMessage>::const_iterator chatHistory_end();
+			std::list<ChatMessage>::const_iterator chatHistory_begin();               // donor declaration; 2008 body not located
+			std::list<ChatMessage>::const_iterator chatHistory_end();                 // donor declaration; 2008 body not located
 			bool canReportAbuse() const;                                              // 00496390
 			void setAbuseReportUrl(std::string value);                                // 0049e1d0
 			bool OnReceive(RakPeerInterface*, Packet*);                               // 0049d770
@@ -157,10 +165,13 @@ namespace RBX
 			virtual void onChildAdded(Instance* child);                               // 0049dc70
 			virtual void onChildRemoving(Instance* child);                            // 0049daa0
 		private:
-			void addChatMessage(const ChatMessage& message);
+			void addChatMessage(const ChatMessage& message);                          // donor declaration; 2008 body not located
 
 		public:
-			static Player* getPlayerFromCharacter(Instance* character);
+			void buildClientRegion(Region2& region);                                  // 004995d0
+			void addClientRegion(boost::shared_ptr<Instance> child, Region2& region); // 004974f0
+			static int getGameMode(const Instance* context);                          // 00574fe0
+			static Player* getPlayerFromCharacter(Instance* character);               // donor declaration; 2008 body not located
 			static ModelInstance* findLocalCharacter(const Instance* context);        // 0049aca0
 			static Player* findLocalPlayer(const Instance* context);                  // inlined into 0049aca0
 			static bool clientIsPresent(const Instance* context, bool testInDatamodel);   // 00495e60

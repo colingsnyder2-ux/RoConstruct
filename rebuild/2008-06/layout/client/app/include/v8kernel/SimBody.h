@@ -1,20 +1,6 @@
-// =============================================================================
 // SimBody.h
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/include/v8kernel/SimBody.h
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
+// Declares SimBody.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 #pragma once
 #include <G3D/Vector3.h>
@@ -22,8 +8,7 @@
 #include "util/PV.h"
 //#include "v8kernel/Body.h"
 
-namespace RBX
-{
+namespace RBX {
 	class Body;
 
 	class SimBody
@@ -60,7 +45,7 @@ namespace RBX
 			void accumulateForceCofm(const G3D::Vector3& _force)
 			{
 				updateIfDirty();
-				force += _force;
+				force += _force;	
 			};
 			inline static G3D::Vector3 accumulateInline(const G3D::Vector3& _force, const G3D::Vector3& pvWorld, const G3D::Vector3& worldPos)
 			{
@@ -73,10 +58,17 @@ namespace RBX
 				force += _force;
 				torque += accumulateInline(_force, pv.position.translation, worldPos);
 			}
+			void accumulateImpulse(const G3D::Vector3& _impulse, const G3D::Vector3& worldPos);
+			void accumulateRotImpulse2008(const G3D::Vector3& v)
+			{
+				if (*reinterpret_cast<bool*>(reinterpret_cast<char*>(this) + 0x8))
+					update();
+				*reinterpret_cast<G3D::Vector3*>(reinterpret_cast<char*>(this) + 0xa8) += v;
+			}
 			void accumulateTorque(const G3D::Vector3& _torque)
 			{
 				updateIfDirty();
-				torque += _torque;
+				torque += _torque;	
 			}
 			void SimBody::resetAccumulators()
 			{
@@ -89,3 +81,5 @@ namespace RBX
 			void matchDummy();
 	};
 }
+// 2008-06 native header port of rbxgs App/include/v8kernel/SimBody.h (2007 text). Kept only because every dependent exact native unit
+// compiles to an identical object with it in native-headers (proof: work/donorfree-route/header_port_proof.json).

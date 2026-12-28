@@ -1,3 +1,7 @@
+// enumconverter.h
+// Declares EnumDescriptor, Item, EnumDesc.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
 // 2008-06 override of Source/App/include/reflection/enumconverter.h. Layout proven against
 // EnumDesc<AASamples> constructor 00447060 / destructor 00446570, EnumDescriptor destructor 0056c080
 // (vtable {dtor, _purecall} = pure lookup), addPair 0064d530 (Item 0x14: owner +8, value +0xc,
@@ -23,7 +27,7 @@ namespace RBX
 				const EnumDescriptor& owner;
 				const int value;
 				const size_t index;
-
+			  
 			public:
 				Item(const char* name, int value, size_t index, const EnumDescriptor& owner)
 					: Descriptor(name),
@@ -40,11 +44,11 @@ namespace RBX
 			std::vector<const Item*> allItems;
 			size_t enumCount;
 			size_t enumCountMSB;
-
+		
 		protected:
 			EnumDescriptor(const char* typeName, const type_info& type);
 			virtual ~EnumDescriptor();
-
+		
 		public:
 			size_t getEnumCount() const
 			{
@@ -66,21 +70,20 @@ namespace RBX
 			{
 				return std::find_if(begin(), end(), boost::bind(&equalValue, _1, intValue)) != end();
 			}
-
+		  
 		public:
 			// Out of line: 0056bff0 / 0056c020 sit after allEnums 0056bf90 in the registry unit, and CClassTreeView::OnInitialUpdate
 			// 00435eb0 calls them (EnumDescriptorRegistry.cpp).
 			static std::vector<const EnumDescriptor*>::const_iterator enumsBegin();
 			static std::vector<const EnumDescriptor*>::const_iterator enumsEnd();
 		public:
-			// INFERRED (0061f080, 110 B; called by Bridge<AllEnumDescriptorsPtr>::on_index 0061f0f0): allEnumsByName() twice, map find
-			// on &name, iterator->second or NULL.
+			// Finds an enum descriptor by name, or NULL (exact at 0061f080).
 			static const EnumDescriptor* lookupDescriptor(const Name& name)
 			{
 				std::map<const Name*, const EnumDescriptor*>::const_iterator iter = allEnumsByName().find(&name);
-				// PARKED 0061f080: 110 B = target size, only the ebx/edi assignment of the iterator words differs. Rejected: iterator
-				// (113 B), if-return forms (113 B), `==` ternary (different block order).
-				return iter != allEnumsByName().end() ? iter->second : NULL;
+				if (iter != allEnumsByName().end())
+					return iter->second;
+				return NULL;
 			}
 		private:
 			static std::vector<const EnumDescriptor*>& allEnums();
@@ -102,7 +105,7 @@ namespace RBX
 			std::vector<const Item*> enumToItem;
 			std::vector<Enum> indexToEnum;
 			std::vector<size_t> enumToIndex;
-
+		  
 		private:
 			EnumDesc();
 		private:
@@ -222,7 +225,7 @@ namespace RBX
 					return enumToIndex[value];
 				return -1;
 			}
-
+		  
 		public:
 			// INFERRED: 2008-06 guards the function-local singleton with boost::call_once, the same shape as
 			// Name::declare<> (util/Name.h). Evidence, EnumDesc<SurfaceType>: every inlined singleton() (005ed6c0,

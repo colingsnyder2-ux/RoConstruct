@@ -1,22 +1,9 @@
-// =============================================================================
 // DataModel.h
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/include/v8datamodel/DataModel.h
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
+// Declares DataModel, Lock.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 #pragma once
+#include "RenamedMembers.h"
 #include "v8tree/Service.h"
 #include "v8tree/VerbContainer.h"
 #include "v8tree/IDataState.h"
@@ -26,8 +13,7 @@
 #include <string>
 #include <vector>
 
-namespace RBX
-{
+namespace RBX {
 class DataModel;
 class LocalBackpack;
 class Workspace;
@@ -40,11 +26,14 @@ class IMetric;
 class Selection;
 class ContentId;
 class Adorn;
+class Region2;
 class GuiEvent;
 class GuiResponse;
 class UIEvent;
-extern char sDataModel[];
+extern const char sDataModel[];
 
+// Inactive candidate: RTTI, constructor and recovered 0057a1b0 source define
+// these bases and members. Complete virtual methods and lifetimes remain open.
 class DataModel : public DescribedNonCreatable<DataModel, ServiceProvider, sDataModel>,
                   public VerbContainer, public IDataState, public Evaluator,
                   public Listener<RunService, RunTransition> {
@@ -60,6 +49,7 @@ public:
     };
 
     // INFERRED: 0057be10 (bound as "HttpPost"(url, data, synchronous) by the initializer 007f3570); signature from the descriptor type
+    // BoundFuncDesc<DataModel, std::string(std::string, std::string, bool), 3>.
     std::string httpPost(std::string url, std::string data, bool synchronous);
     // INFERRED: 0057bc00 (bound as "HttpGet"(url, synchronous) by the initializer 007f3530).
     std::string httpGet(std::string url, bool synchronous);
@@ -82,8 +72,10 @@ public:
     boost::shared_ptr<boost::recursive_mutex> mutex;
 
     DataModel();   // 0057b9f0 (DataModelCtor2008.cpp)
+    bool isRunState() const;   // 00575820, INFERRED name: forwards to RunService (donor RunService::isRunState has this test)
     virtual void onChildAdded(Instance*);   // 00575750 (DataModelEvents2008.cpp)
     virtual void onEvent(const RunService*, RunTransition);   // 00575840 (Listener<RunService, RunTransition> override)
+    // INFERRED: 0057ad70 donor destructor and DataModel RTTI/vtable evidence.
     virtual ~DataModel();
     virtual void setDirty(bool value) { dirty = value; }
     virtual bool isDirty() const { return dirty; }
@@ -94,7 +86,10 @@ public:
     double getGameTime() const;
     double getFrameRate() const;
     double getDutyCycle() const;
+    void step(float dt);        // 00578e50 (INFERRED name: per-heartbeat step; profile mark, doStep, camera and backpack heartbeats)
+    void doStep(float dt);      // 00578ca0 (INFERRED name: profiled workspace and run-service sub-steps)
     void clearContents();
+    // INFERRED: 00579db0 (bound as "Load"(url) by the initializer 007f34d0); name from the rbxgs donor unit.
     void loadContent(ContentId contentId);
     // INFERRED: names of the inline setters bound as "SetMessage" 00574f10 / "ClearMessage" 00574f60 / "SetMessageBrickCount" 00574f80.
     void setUiMessage(std::string message) { uiMessage = message; }
@@ -107,8 +102,13 @@ public:
     void buildGui(Adorn* adorn);   // INFERRED: 005756e0 (DataModelGui)
     void renderPass2d(Adorn* adorn, IMetric* metric);   // 0057a1b0 (AutoRecover_0057a1b0.cpp; called by CRobloxWnd::doRender 0045e3f0)
     void renderPass3dAdorn(Adorn* adorn);   // INFERRED name: 0057a6c0, called after renderPass2d by CRobloxWnd::doRender 0045e3f0 / run 0045bc80
+    void buildClientRegion(Region2& region); // 00578c20
+    // INFERRED: 00575ba0 authentic processEvent(const UIEvent&) from the openrbx donor DataModel.cpp (ret 4, this = DataModel*).
     void processEvent(const UIEvent& event);
+    void processInputEvent(const UIEvent& event);     // INFERRED: name; forwards to processEvent, then asks for a redraw while not running
     // INFERRED: 00579c10 passes this ? getContentProvider() : 0 as the first argument of the
+    // 2008-06 TextXmlWriterWithEmbeddedContent(RBX::ContentProvider*, std::ostream&) constructor;
+    // the selected image resolves the direct call to 0x41eea0.
     ContentProvider* getContentProvider();
     void initializeContents(bool);
     boost::shared_ptr<boost::recursive_mutex> getMutex() const;

@@ -242,6 +242,11 @@ namespace RBX
 {
 	namespace Network
 	{
+		PhysicsSender::PartItem::PartItem(boost::shared_ptr<PartInstance> part)
+		    : part(part), lastFrame(), accumulated(physicsResetValue), lastSendStep(-1)
+		{
+		}
+
 		// Raises a part's send priority by how far it moved and how close it is.
 		bool PhysicsSender::PartItem::update(
 		    const G3D::CoordinateFrame& reference, ModelInstance* character, int newSequence)

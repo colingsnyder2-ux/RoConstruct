@@ -765,7 +765,7 @@ ClassRegistration::ClassRegistration()
 	Humanoid::classDescriptor();
 	Instance::classDescriptor();
 	RunService::classDescriptor();
-	Hopper::classDescriptor();
+	LegacyHopperService::classDescriptor();
 	LocalBackpack::classDescriptor();
 	LocalBackpackItem::classDescriptor();
 	LocalScript::classDescriptor();
@@ -774,11 +774,11 @@ ClassRegistration::ClassRegistration()
 	ShirtGraphic::classDescriptor();
 	Shirt::classDescriptor();
 	Pants::classDescriptor();
-	Seat::classDescriptor();
 	Sparkles::classDescriptor();
 	StarterPackService::classDescriptor();
 	Stats::StatsService::classDescriptor();
 	Visit::classDescriptor();
+	Seat::classDescriptor();
 	DebrisService::classDescriptor();
 	TimerService::classDescriptor();
 	SpawnerService::classDescriptor();

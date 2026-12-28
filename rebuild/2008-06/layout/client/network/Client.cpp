@@ -60,6 +60,7 @@ namespace RBX
 }
 
 #include "Network/Client2008.h"
+#include "Network/Server2008.h"
 #include "Network/Players.h"
 #include "AppLeaves2008/Exposer2008.h"
 #include "Network/API.h"
@@ -163,11 +164,11 @@ namespace RBX
 		void API::init(const char* v)
 		{
 			version = v;
-			Instance::classDescriptor();
-			Instance::classDescriptor();
+			Client::classDescriptor();
+			Server::classDescriptor();
 			Player::classDescriptor();
 			Players::classDescriptor();
-			Instance::classDescriptor();
+			GlobalSettings::classDescriptor();
 			NetworkSettings::classDescriptor();
 			NetworkSettings::singleton();
 		}

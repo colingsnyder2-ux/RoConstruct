@@ -372,7 +372,7 @@ int BrickColorBridge::on_index(const BrickColor& object, const char* name, lua_S
 
 	if (strcmp(name, "Color") == 0)
 	{
-		Color3Bridge::pushColor3(L, object.color3());
+		Color3Bridge::pushNewObject(L, object.color3());
 		return 1;
 	}
 

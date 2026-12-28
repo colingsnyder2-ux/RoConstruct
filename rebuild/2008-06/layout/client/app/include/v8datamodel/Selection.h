@@ -1,20 +1,6 @@
-// =============================================================================
 // Selection.h
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/include/v8datamodel/Selection.h
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
+// Declares __declspec, Selection, AddIterator and related types.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 #pragma once
 #include "v8tree/Service.h"
@@ -23,14 +9,18 @@
 #include <algorithm>
 #include <boost/get_pointer.hpp>
 
-namespace RBX
-{
+namespace RBX {
 class __declspec(novtable) ISelectionBase {
-    friend class Selection;
+    friend class Selection; // raiseAdded 00566ba0 / raiseRemoved 00566d50 call slot 0 (donor Selection.h)
     virtual void onSelectionChanged(const SelectionChanged&) = 0;
 };
+// The original RTTI (.?AV?$FactoryProduct@VSelection@RBX@@VInstance@2@$1?sSelection@2@3QBDB@RBX@@, string 0082ec58)
+// says const char array, but the identity registry binds every Selection template row to the 3PADA (char array)
+// names, so the declaration stays non-const until those rows are rebound (proposal; const loses 19 proven rows).
 extern const char sSelection[]; // 2008 RTTI names mangle the template arg as 3QBDB (const char[], .rdata), see ??_R0 Described<...>
 
+// Original RTTI: notifier at 0x130, ancestor listener at 0x150;
+// factory 00409620 allocates 0x174 and calls the constructor 00568180.
 class Selection : public DescribedCreatable<Selection, Instance, sSelection>,
                   public Notifier<Selection, SelectionChanged>,
                   public Service,
@@ -55,12 +45,42 @@ public:
     void toggleSelection(Instance*);                            // 00567210
     void raiseAdded(boost::shared_ptr<Instance>);               // 00566ba0
     void raiseRemoved(boost::shared_ptr<Instance>);             // 00566d50
+    class AddIterator : public std::_Outit {
+        Selection* selection;
+    public:
+        AddIterator(Selection* selection) : selection(selection) {}
+        AddIterator& operator*() { return *this; }
+        AddIterator& operator++() { return *this; }
+        AddIterator operator++(int) { return *this; }
+        template <class T> AddIterator& operator=(T* instance) { selection->addToSelection(instance); return *this; }
+    };
+    class RemoveIterator : public std::_Outit {
+        Selection* selection;
+    public:
+        RemoveIterator(Selection* selection) : selection(selection) {}
+        RemoveIterator& operator*() { return *this; }
+        RemoveIterator& operator++() { return *this; }
+        RemoveIterator operator++(int) { return *this; }
+        template <class T> RemoveIterator& operator=(T* instance) { selection->removeFromSelection(instance); return *this; }
+    };
+    class ToggleIterator : public std::_Outit {
+        Selection* selection;
+    public:
+        ToggleIterator(Selection* selection) : selection(selection) {}
+        ToggleIterator& operator*() { return *this; }
+        ToggleIterator& operator++() { return *this; }
+        ToggleIterator operator++(int) { return *this; }
+        template <class T> ToggleIterator& operator=(T* instance) { selection->toggleSelection(instance); return *this; }
+    };
     virtual void onEvent(const Instance*, AncestorChanged);     // 005682e0 (Listener<Instance, AncestorChanged>)
+    // 00566a80: out-of-line copy emitted for the "Get" BoundFuncDesc (007f3330); calls CopyOnWrite::read 004915b0
     boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > getSelection2() { return selection.read(); }
+    // get_pointer: raw-pointer iterators (CInstanceExplorer 00420d20) and shared_ptr ones alike
     template<class Iterator> void setSelection(Iterator first, Iterator last) {
         clearSelection();
         for (; first != last; first++) addToSelection(boost::get_pointer(*first));
     }
+    // 00568330: out-of-line copy emitted for the "Set" BoundFuncDesc (007f3360); calls setSelection<const_iterator> 00413b00
     void setSelection(boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > value) {
         setSelection(value->begin(), value->end());
     }
@@ -85,6 +105,7 @@ public:
     virtual ~FilteredSelection() {
         if (rootSelection) rootSelection->removeFilteredSelection(this);
     }
+    // 00581fe0 (ModelInstance; vftable slot of Instance::onAncestorChanged in every FilteredSelection<T> vftable)
     virtual void onAncestorChanged(const AncestorChanged& event) {
         Instance::onAncestorChanged(event);
         if (!rootSelection) {

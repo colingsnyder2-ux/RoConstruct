@@ -27,7 +27,6 @@
 #include "XTPPropertyGridInplaceButton.h"
 #include "XTPPropertyGridInplaceList.h"
 #include "XTPPropertyGridItem.h"
-#include "XTPPropertyGridInplaceEdit.h"
 #include "XTPPropertyGrid.h"
 #include "XTPPropertyGridDefines.h"
 
@@ -182,11 +181,9 @@ HBRUSH CXTPPropertyGridInplaceEdit::CtlColor(CDC* pDC, UINT /*nCtlColor*/)
 		m_brBack.DeleteObject();
 		m_brBack.CreateSolidBrush(clr);
 		m_clrBack = clr;
-
 	}
 
 	pDC->SetBkColor(m_clrBack);
-
 
 	return m_brBack;
 }
@@ -197,7 +194,6 @@ void CXTPPropertyGridInplaceEdit::OnEnSetfocus()
 		return;
 
 	m_pGrid->Invalidate(FALSE);
-
 
 	if (m_pItem && !m_pItem->OnRequestEdit())
 		m_pGrid->SetFocus();
@@ -215,7 +211,6 @@ void CXTPPropertyGridInplaceEdit::OnEnKillfocus()
 		m_pItem->OnValidateEdit();
 		if (m_pGrid) m_pGrid->Invalidate(FALSE);
 	}
-
 }
 
 void CXTPPropertyGridInplaceEdit::OnEnChange()
@@ -234,7 +229,6 @@ void CXTPPropertyGridInplaceEdit::OnEnChange()
 			CString strWindowText;
 			GetWindowText(strWindowText);
 			int nLength = strWindowText.GetLength();
-
 
 			// Currently selected range
 			int nStart = 0, nEnd = 0;
@@ -292,7 +286,6 @@ void CXTPPropertyGridInplaceEdit::OnChar(UINT nChar, UINT nRepCnt, UINT nFlags)
 		CXTPPropertyGridItemConstraints* pList = m_pItem->GetConstraints();
 		if (!pList->IsEmpty())
 		{
-
 			CString strWindowText;
 			GetWindowText(strWindowText);
 			int nIndex = pList->FindConstraint(strWindowText);
@@ -302,7 +295,6 @@ void CXTPPropertyGridInplaceEdit::OnChar(UINT nChar, UINT nRepCnt, UINT nFlags)
 
 			do
 			{
-
 				nIndex = nIndex < pList->GetCount() - 1 ? nIndex + 1 : 0;
 				CString str = pList->GetAt(nIndex);
 
@@ -313,7 +305,6 @@ void CXTPPropertyGridInplaceEdit::OnChar(UINT nChar, UINT nRepCnt, UINT nFlags)
 					SetSel(0, -1);
 					return;
 				}
-
 			}
 			while (nIndex != nIndexStart);
 
@@ -429,7 +420,6 @@ void CXTPPropertyGridInplaceEdit::DestroyItem()
 	if (::IsWindow(m_hWnd)) ShowWindow(SW_HIDE);
 }
 
-
 BOOL CXTPPropertyGridInplaceEdit::PreTranslateMessage(MSG* pMsg)
 {
 	if (pMsg->message == WM_KEYDOWN && IsDialogMessage(pMsg))
@@ -437,7 +427,6 @@ BOOL CXTPPropertyGridInplaceEdit::PreTranslateMessage(MSG* pMsg)
 
 	return CXTMaskEditT<CEdit>::PreTranslateMessage(pMsg);
 }
-
 
 //////////////////////////////////////////////////////////////////////////
 // CXTPPropertyGridInplaceControl
@@ -463,7 +452,6 @@ void CXTPPropertyGridInplaceControl::OnDestroyWindow()
 
 void CXTPPropertyGridInplaceControl::OnValueChanged()
 {
-
 }
 
 BEGIN_MESSAGE_MAP(CXTPPropertyGridInplaceControl, CWnd)
@@ -471,7 +459,6 @@ BEGIN_MESSAGE_MAP(CXTPPropertyGridInplaceControl, CWnd)
 	ON_WM_KEYDOWN()
 	ON_WM_GETDLGCODE()
 END_MESSAGE_MAP()
-
 
 UINT CXTPPropertyGridInplaceControl::OnGetDlgCode()
 {
@@ -509,8 +496,6 @@ CXTPPropertyGridInplaceSlider::CXTPPropertyGridInplaceSlider(CXTPPropertyGridIte
 	m_nValue = 0;
 
 	m_clrBack = COLORREF_NULL;
-
-
 }
 
 BEGIN_MESSAGE_MAP(CXTPPropertyGridInplaceSlider, CXTPPropertyGridInplaceControl)
@@ -621,7 +606,6 @@ HBRUSH CXTPPropertyGridInplaceSlider::CtlColor(CDC* pDC, UINT /*nCtlColor*/)
 
 	pDC->SetBkColor(m_clrBack);
 
-
 	return m_brBack;
 }
 
@@ -670,8 +654,6 @@ CXTPPropertyGridInplaceSpinButton::CXTPPropertyGridInplaceSpinButton(CXTPPropert
 	m_nMin = 0;
 	m_nMax = 100;
 	m_nWidth = GetSystemMetrics(SM_CXVSCROLL);
-
-
 }
 
 BEGIN_MESSAGE_MAP(CXTPPropertyGridInplaceSpinButton, CXTPPropertyGridInplaceControl)
@@ -719,7 +701,6 @@ void CXTPPropertyGridInplaceSpinButton::OnDeltapos(NMHDR *pNMHDR, LRESULT *pResu
 	*pResult = 1;
 }
 
-
 void CXTPPropertyGridInplaceSpinButton::OnAdjustValueRect(CRect& rcValue)
 {
 	if (m_hWnd)
@@ -744,10 +725,8 @@ void CXTPPropertyGridInplaceSpinButton::OnValueChanged()
 //////////////////////////////////////////////////////////////////////////
 // CXTPPropertyGridInplaceControls
 
-
 CXTPPropertyGridInplaceControls::CXTPPropertyGridInplaceControls()
 {
-
 }
 
 CXTPPropertyGridInplaceControls::~CXTPPropertyGridInplaceControls()
@@ -778,5 +757,3 @@ CXTPPropertyGridInplaceControl* CXTPPropertyGridInplaceControls::GetAt(int nInde
 {
 	return m_arrControls[nIndex];
 }
-
-

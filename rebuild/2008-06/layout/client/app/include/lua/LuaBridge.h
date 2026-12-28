@@ -1,29 +1,19 @@
-// =============================================================================
 // LuaBridge.h
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/include/lua/LuaBridge.h
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
+// Declares Lua, Bridge, SharedPtrBridge.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 #pragma once
 // INFERRED: Bridge<T>::getValue casts lua_touserdata to const T* (not const Object*), as in the authentic
+// 2008-06 App/include/lua/LuaBridge.h.  The donor tools/rbxgs copy uses const Object*, which makes
+// value = *object call boost::any::operator=(const any&) instead of inlining
+// RBX::Reflection::Value::operator=<T>; the binary at 005ac150/005ac1e0/005ac560 proves const T*.
 #include "lua.h"
 #include "lauxlib.h"
 #include "boost/shared_ptr.hpp"
 #include "util/Utilities.h"
 #include "G3D/format.h"
 #include <stdexcept>
+#include "boost/type_traits/is_pointer.hpp"
 
 namespace RBX
 {
@@ -32,9 +22,9 @@ namespace RBX
         template <typename T, bool isComparable>
         class Bridge
         {
-        protected:
+        protected: 
             static const char* className;
-
+  
         public:
             static T* pushNewObject(lua_State* L)
             {
@@ -64,7 +54,8 @@ namespace RBX
                 lua_pushcfunction(L, on_gc);
                 lua_settable(L, -3);
 
-                if (isComparable)
+                // INFERRED: 005a9c70/005aabf0/005aacc0 register __eq for the pointer-valued enum bridges too
+                if (isComparable || boost::is_pointer<T>::value)
                 {
                     lua_pushstring(L, "__eq");
                     lua_pushcfunction(L, on_eq);
@@ -155,7 +146,7 @@ namespace RBX
                 return 1;
             }
         public:
-        	static int sub_005aad90(lua_State* L);   // INFERRED: 005aad90, placeholder name
+        	static int sub_005aad90(lua_State* L);   // INFERRED: 005aad90, placeholder name (identity tier), body byte-proved (Inferred_005aad90.cpp)
         };
 
         template <typename T>
@@ -202,7 +193,7 @@ namespace RBX
             {
                 // TODO: check match for T=boost::shared_ptr<Reflection::DescribedBase>
                 // when security is implemented
-
+                
                 if (lua_type(L, static_cast<int>(index)) == LUA_TNIL)
                 {
                     return boost::shared_ptr<T>();
@@ -228,3 +219,4 @@ namespace RBX
         };
     }
 }
+

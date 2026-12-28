@@ -1,3 +1,7 @@
+// property.h
+// Declares __declspec, Functionality, ConstProperty and related types.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
+
 #pragma once
 #include "reflection/member.h"
 #include "reflection/enumconverter.h"
@@ -33,7 +37,7 @@ namespace RBX
 
 		public:
 			const Type& type;
-
+		  
 		protected:
 			PropertyDescriptor(ClassDescriptor& classDescriptor, const Type& type, const char* name, const char* category, Functionality flags);
 
@@ -68,7 +72,7 @@ namespace RBX
 		protected:
 			const PropertyDescriptor* descriptor;
 			const DescribedBase* instance;
-
+		  
 		public:
 			ConstProperty(const ConstProperty& other)
 				: descriptor(other.descriptor),
@@ -147,7 +151,7 @@ namespace RBX
 
 		protected:
 			std::auto_ptr<GetSet> getset;
-
+		  
 		protected:
 			TypedPropertyDescriptor(ClassDescriptor& classDescriptor, const char* name, const char* category, std::auto_ptr<GetSet> getset, Functionality flags)
 				: PropertyDescriptor(classDescriptor, Type::singleton<PropType>(), name, category, flags),
@@ -189,15 +193,17 @@ namespace RBX
 			virtual void readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const;
 			virtual void writeValue(const DescribedBase* instance, XmlElement* element) const;
 	public:
-		void sub_00564290(DescribedBase* instance, const Value& value) const;   // INFERRED: 00564290, placeholder name
+		void sub_00564290(DescribedBase* instance, const Value& value) const;   // INFERRED: 00564290, placeholder name (identity tier), body byte-proved (Inferred_00564290.cpp)
 		};
 
 		class RefPropertyDescriptor : public PropertyDescriptor
 		{
 		public:
+#ifndef __LAYOUT_OVERLAY__ // RefPropDescriptor overrides them there
 			virtual bool isWriteOnly() const;
             virtual void getVariant(const DescribedBase*, Value&) const;
             virtual void setVariant(DescribedBase*, const Value&) const;
+#endif
             virtual DescribedBase* getRefValue(const DescribedBase*) const = 0;
 			virtual void setRefValue(DescribedBase*, DescribedBase*) const = 0;
 
@@ -222,7 +228,7 @@ namespace RBX
             virtual void setVariant(DescribedBase*, const Value&) const;
             const EnumDescriptor& enumDescriptor;
             bool setEnumItem(DescribedBase* instance, const EnumDescriptor::Item& item) const;
-
+		  
 		public:
 			virtual unsigned getIndexValue(const DescribedBase*) const = 0;
 			virtual bool setIndexValue(DescribedBase*, unsigned) const = 0;
@@ -236,9 +242,9 @@ namespace RBX
 			{
 			}
 	public:
-		void sub_00448b10(RBX::Reflection::DescribedBase* instance, const RBX::Reflection::Value& value) const;   // INFERRED: 00448b10, placeholder name
+		void sub_00448b10(RBX::Reflection::DescribedBase* instance, const RBX::Reflection::Value& value) const;   // INFERRED: 00448b10, placeholder name (identity tier), body byte-proved (Inferred_00448b10.cpp)
 		public:
-			void sub_004485b0(const DescribedBase* instance, Value& value) const;   // INFERRED: 004485b0, placeholder name
+			void sub_004485b0(const DescribedBase* instance, Value& value) const;   // INFERRED: 004485b0, placeholder name (identity tier), body byte-proved (Inferred_004485b0.cpp)
 		};
 	}
 }

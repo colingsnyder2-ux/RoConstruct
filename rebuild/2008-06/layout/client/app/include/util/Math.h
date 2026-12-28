@@ -1,20 +1,6 @@
-// =============================================================================
 // Math.h
-// =============================================================================
-// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.
-//   Project : https://github.com/colingsnyder2-ux/RoConstruct
-//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)
-//   Path    : rebuild/2008-06/layout/client/app/include/util/Math.h
-//
-// Recovered from the shipped binary and tidied for this layout. The path and the file
-// boundaries are inferred (the 2007 client PDB names sources, not this build), and this file may hold only part of an
-// original source file. Each function in it compiles to bytes identical to the 2008-06
-// binary (same compiler and flags, relocations compared). Not a source-only client, a
-// server match or a runtime gate.
-// Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
-// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in
-// rebuild/2008-06/layout/evidence.json.
-// =============================================================================
+// Declares Math.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
 #pragma once
 #include <G3D/Vector3.h>
@@ -27,7 +13,7 @@
 #include "util/NormalId.h"
 #include "util/Velocity.h"
 
-namespace RBX
+namespace RBX 
 {
 	class Math { /* Size=0x1 */
 		public:
@@ -39,8 +25,8 @@ namespace RBX
 			static const float twoPi() {return 6.283185f;}
 			static const float& inf()
 			{
-				static float i = std::numeric_limits<float>::infinity();
-				return i;
+				static float inf = std::numeric_limits<float>::infinity();
+				return inf;
 			}
 			static inline int iRound(float fvalue) {return G3D::iRound(fvalue);}
 			static int iFloor(float);
@@ -61,6 +47,7 @@ namespace RBX
 			static bool isDenormal(float f);
 			static bool isNanInfDenorm(float f);
 			static bool isNanInfDenormVector3(const G3D::Vector3& v);
+			static bool isInvalidVector3(const G3D::Vector3& v); // 005dd8b0
 			static bool isNanInfDenormMatrix3(const G3D::Matrix3&);
 			static bool fixDenorm(G3D::Vector3& v);
 			static bool fixDenorm(float&);
@@ -142,11 +129,7 @@ namespace RBX
 			static G3D::Matrix3 rotateAboutZ(const G3D::Matrix3& matrix, float radians);
 			static G3D::Matrix3 momentToObjectSpace(const G3D::Matrix3& iWorld, const G3D::Matrix3& bodyRotation);
 			static G3D::Matrix3 momentToWorldSpace(const G3D::Matrix3& iBody, const G3D::Matrix3& bodyRotation);
-			static G3D::Matrix3 getIWorldAtPoint(
-				const G3D::Vector3& cofmPos,
-				const G3D::Vector3& worldPos,
-				const G3D::Matrix3& iWorldAtCofm,
-				float mass);
+			static G3D::Matrix3 getIWorldAtPoint(const G3D::Vector3& cofmPos, const G3D::Vector3& worldPos, const G3D::Matrix3& iWorldAtCofm, float mass);
 			static void rotateAboutYLocal(G3D::CoordinateFrame&, float);
 			static void rotateAboutYGlobal(G3D::CoordinateFrame&, float);
 			static G3D::CoordinateFrame snapToGrid(const G3D::CoordinateFrame& snap, const G3D::Vector3& grid);
@@ -167,11 +150,16 @@ namespace RBX
 			static RBX::NormalId getClosestObjectNormalId(const G3D::Vector3& worldV, const G3D::Matrix3& objectR);
 			static G3D::Vector3 getWorldNormal(RBX::NormalId id, const G3D::CoordinateFrame& coord)
 			{
-				return (1 - (id / 3) * 2) * Math::getColumn(coord.rotation, id % 3);
+				const G3D::Matrix3& m = coord.rotation;
+				int axis = id % 3;
+				int sign = 1 - (id / 3) * 2;
+				return sign * Math::getColumn(m, axis);
 			}
 			static G3D::Vector3 getWorldNormal(RBX::NormalId id, const G3D::Matrix3& mat)
 			{
-				return(1 - (id / 3) * 2) * Math::getColumn(mat, id % 3);
+				int axis = id % 3;
+				int sign = 1 - (id / 3) * 2;
+				return sign * Math::getColumn(mat, axis);
 			}
 			static float radWrap(float rad);
 			static const G3D::Matrix3& getAxisRotationMatrix(int face);
