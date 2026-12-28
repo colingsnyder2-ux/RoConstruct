@@ -18,6 +18,7 @@ namespace Ogre
 #include "OgreRbx/VisualEngine2008.h"
 #include <OgreCamera.h>
 #include <OgreTechnique.h>
+#include "OgreRbx/FrameHistoryInline.h"
 
 // INFERRED names. Shadow settings; nothing here writes them.
 bool nativeShadowThrottle = true; // 00962f64

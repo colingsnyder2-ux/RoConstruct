@@ -22,6 +22,7 @@
 #include <d3d9.h>
 #include "OgreRbx/RbxEntity2008.h"
 #include "AppUnit67C_2008/RbxSubEntity2008.h"
+#include "OgreRbx/FrameHistoryInline.h"
 
 namespace Ogre
 {
@@ -120,22 +121,10 @@ namespace Ogre
 
 	FrameHistory::FrameHistory() : count(0) {}
 
-	// 0071f210 (ICF-folded getter, INFERRED name): returns the frame count at +0x0; RbxEntity 0067daf0 calls it.
-	__declspec(noinline) int FrameHistory::getCount() const
-	{
-		return count;
-	}
-
 	__declspec(noinline) void FrameHistory::push(const Frame& frame)
 	{
 		frames[count % 100] = frame;
 		++count;
-	}
-
-	__declspec(noinline) FrameHistory::Frame* FrameHistory::get(int ago)
-	{
-		int index = count - ago - 1;
-		return &frames[index % 100];
 	}
 
 	// Returns the median of the last n frame times, or -1 if there are too few.

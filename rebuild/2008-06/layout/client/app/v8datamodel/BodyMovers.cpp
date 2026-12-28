@@ -8,6 +8,7 @@
 #include "v8kernel/Kernel2008.h"
 #include "Network/Players.h"
 #include "v8tree/ServiceFind.h"
+#include "v8kernel/SimBodyForce.h"
 
 namespace RBX
 {
@@ -385,14 +386,6 @@ void RBX::Rocket::abort()
 
 namespace RBX
 {
-	// Adds a force at a world point, with the matching torque about the center.
-	inline void SimBody::accumulateForce(const G3D::Vector3& _force, const G3D::Vector3& worldPos)
-	{
-		updateIfDirty();
-		force += _force;
-		torque += (worldPos - pv.position.translation).cross(_force);
-	}
-
 	// Applies the local thrust force at its local position on the body.
 	void BodyThrust::computeForce(const float dt, bool throttling)
 	{

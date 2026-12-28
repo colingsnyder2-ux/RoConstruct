@@ -2,6 +2,7 @@
 // Contact geometry between body features: normal, contact point and overlap distance.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/GeoPair2008.h"
+#include "v8kernel/SimBodyForce.h"
 
 namespace RBX
 {
