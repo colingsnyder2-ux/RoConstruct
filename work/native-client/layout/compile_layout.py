@@ -352,7 +352,7 @@ def run_cl(runner, tc, args, objdir):
             code, log = 1, 'OSError %r' % (e,)
             __import__('time').sleep(10)
             continue
-        if code == 0 or not ('Permission denied' in log or 'C2770' in log):   # C2770 on boost::functionN explicit instantiations is nondeterministic in cl 15.00.21022 (same source, same flags, passes ~half the runs)
+        if code == 0 or not ('Permission denied' in log or 'C2770' in log or not re.search(r'error C[2-4]\d\d\d', log)):   # C2770 on boost::functionN explicit instantiations is nondeterministic in cl 15.00.21022 (same source, same flags, passes ~half the runs); a failure without a source error is cl.exe starved of memory or handles
             break
     return code, log
 

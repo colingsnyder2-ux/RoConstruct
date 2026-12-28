@@ -4,13 +4,14 @@
 #include <memory>
 #include <string>
 #include <vector>
+#include <boost/scoped_ptr.hpp>
 #include <boost/shared_ptr.hpp>
 
 class XmlElement;
 class CWorkspace;
 namespace RBX { class Verb; class VerbContainer; class DataModel; struct StandardVerbs; }
 
-// Candidate shared declaration, not yet used by the shell. Native constructor
+// The document of one open place. Native constructor
 // 00451ac0, destructor 00451940, run/stop 00455820/00455580 and command setup
 // 00451b60 establish these storage and ownership boundaries without padding.
 class CRobloxDoc : public VerbBinder<CRobloxDoc, CDocument> {
@@ -20,7 +21,7 @@ public:
     // The owning pointer ABI is proven; auto_ptr spelling is a codegen choice.
     std::auto_ptr<XmlElement> savedState;
     std::vector<RBX::Verb*> ownedVerbs;
-    RBX::StandardVerbs* standardVerbs;
+    boost::scoped_ptr<RBX::StandardVerbs> standardVerbs;
     CWorkspace* workspace;
 
     CRobloxDoc();

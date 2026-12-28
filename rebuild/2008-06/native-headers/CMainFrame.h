@@ -5,6 +5,7 @@
 #include <boost/scoped_ptr.hpp>
 #include "CSelectionCaption.h"
 #include "CDataModelPropGrid.h"
+#include "LoginRenewer.h"
 
 class CFrameResource;
 // Inactive candidate: names, pointer ownership and virtual methods remain unverified.
@@ -60,7 +61,7 @@ public:
     afx_msg void OnViewGameLayout();
     afx_msg void OnViewFullScreen();
     virtual void onEvent(const RBX::FillToolColor*, RBX::BrickColor);
-    boost::scoped_ptr<RBX::worker_thread> keepAlive;
+    boost::scoped_ptr<LoginRenewer> loginRenewer;
     bool fullscreenMode;
     bool closedFullscreen;
     bool changingResolution;

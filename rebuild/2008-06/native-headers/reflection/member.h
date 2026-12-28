@@ -121,6 +121,8 @@ namespace RBX
 			{
 				staticData();
 			}
+		public:
+			// Every registered descriptor. INFERRED: public, because the network descriptor dictionaries read it (004a8580).
 			static Collection& allDescriptors()
 			{
 				static boost::once_flag flag = BOOST_ONCE_INIT;
@@ -194,52 +196,29 @@ SKIP:				;
 			{
 				return descriptors.end();
 			}
+			// Binary search by name (0061ba10); returns the end when the name is unknown.
 			typename CollectionType::const_iterator findDescriptor(const Name& name) const
 			{
-				size_t posStart = 0;
-				size_t posEnd = descriptors.size();
-
-				if (posEnd)
+				size_t low = 0;
+				size_t high = descriptors.size();
+				size_t middle;
+				while (low < high)
 				{
-					size_t i;
-					bool found = false;
-
-					do
-					{
-						i = (posStart+posEnd)/2;
-
-						const Name& descName = descriptors[i]->name;
-
-						if (name == descName)
-						{
-							found = true;
-							break;
-						}
-						
-						int compare = name.compare(descName);
-
-						if (compare < 0)
-						{
-							posEnd = i;	
-						}
-						else
-						{
-							if (compare <= 0)
-							{
-								found = true;
-								break;
-							}
-
-							posStart = i+1;
-						}
-					}
-					while (posStart < posEnd);
-
-					if (found)
-						return descriptors.begin()+i;
+					middle = (high + low) >> 1;
+					const Name& middleName = descriptors[middle]->name;
+					if (name == middleName)
+						goto found;
+					int compare = name.compare(middleName);
+					if (compare < 0)
+						high = middle;
+					else if (compare > 0)
+						low = middle + 1;
+					else
+						goto found;
 				}
-
 				return descriptors.end();
+found:
+				return descriptors.begin() + middle;
 			}
 
 			Iterator findMember(const Name& name, DescribedBase* instance) const
