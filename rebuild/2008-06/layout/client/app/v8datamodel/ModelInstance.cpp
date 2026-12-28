@@ -25,10 +25,10 @@ namespace RBX
 			static_cast<ICharacterSubject*>(humanoid)->getIgnorePrims(primitives);
 	}
 
-	void ModelInstance::getMass()
+	// Lua GetMass.
+	float ModelInstance::getMass()
 	{
-		volatile float mass = *(const float*)(*(const char* const*)((const char*)this + 0x2c8) + 0x8c);
-		(void)mass;
+		return *(const float*)(*(const char* const*)((const char*)this + 0x2c8) + 0x8c);
 	}
 
 	// Returns how high above the primary part a flag should float.
@@ -513,7 +513,7 @@ namespace RBX
 	static Reflection::BoundFuncDesc<ChangeHistoryService, Reflection::Tuple(), 0> desc_getCanRedo(
 	    &ChangeHistoryService::getCanRedo, "GetCanRedo", Reflection::FunctionDescriptor::AnyCaller);
 
-	static Reflection::BoundFuncDesc<ModelInstance, void(), 0> desc_GetMass(
+	static Reflection::BoundFuncDesc<ModelInstance, float(), 0> desc_GetMass(
 	    &ModelInstance::getMass, "GetMass", Reflection::FunctionDescriptor::AnyCaller);
 
 	static const Name& name_Part = Name::declare("Part", 1000);

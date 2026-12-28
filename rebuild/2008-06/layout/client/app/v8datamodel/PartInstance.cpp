@@ -200,7 +200,7 @@ namespace RBX
 
 	void PartInstance::setAnchored(bool value)
 	{
-		if (value != primitive.getAnchor())
+		if (value != primitive.getAnchorFlag())
 		{
 			primitive.setAnchor(value);
 			raisePropertyChanged(prop_Anchored);
@@ -379,7 +379,7 @@ namespace RBX
 		if (showPartCoord)
 			renderCoordinateFrame(adorn);
 
-		if (showAnchoredParts && primitive.getAnchor())
+		if (showAnchoredParts && primitive.getAnchorFlag())
 		{
 			float transparency = 1.0f - alpha();
 			G3D::Color4 color(G3D::Color3::gray(), transparency);
@@ -401,7 +401,7 @@ namespace RBX
 			{
 				adorn->setObjectToWorldMatrix(G3D::CoordinateFrame(primitive.getCoordinateFrame().translation));
 
-				if (primitive.getAnchor())
+				if (primitive.getAnchorFlag())
 				{
 					adorn->sphere(G3D::Sphere(G3D::Vector3::zero(), 0.5f), G3D::Color3::green(), G3D::Color4::clear());
 				}
@@ -977,7 +977,7 @@ namespace RBX
 	// Primitive anchored +0xa9 (+0x2d1)
 	bool PartInstance::getAnchored() const
 	{
-		return primitive.getAnchor();
+		return primitive.getAnchorFlag();
 	}
 
 	// Primitive friction +0xb0 (+0x2d8)

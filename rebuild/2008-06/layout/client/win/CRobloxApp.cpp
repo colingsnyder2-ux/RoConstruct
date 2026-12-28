@@ -606,7 +606,8 @@ struct PlayApp : CWinApp
 
 CRobloxDoc* PlayApp::getPlay()
 {
-	return static_cast<CRobloxDoc*>(static_cast<CIDEDocManager*>(m_pDocManager)->playTemplate->getPlayDocument());
+	CIDEDocManager* manager = static_cast<CIDEDocManager*>(m_pDocManager);
+	return static_cast<CRobloxDoc*>(manager->playTemplate->getPlayDocument());
 }
 
 template <>

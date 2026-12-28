@@ -6,6 +6,10 @@
 
 namespace RBX
 {
+	namespace LDraw2Lua
+	{
+		std::string originalAssetFolder(); // 0055c4c0
+	}
 	// testImage body here is INFERRED from the three size-compare throws in 005eaef0 (width, height, channels vs the first image).
 
 	// Loads an image and checks it matches the first face's size and channels.
@@ -29,21 +33,21 @@ namespace RBX
 		{
 			try
 			{
-				std::vector<std::string> filenames(6);
+				std::vector<std::string> storage(6);
+				std::string* filenames = &storage[0];
 				{
-					ContentProvider& cp = ContentProvider::singleton();
-					filenames[0] = cp.getFile(sky->skyFt);
+					filenames[0] = ServiceProvider::create<ContentProvider>(sky)->getFile(sky->skyFt);
 					G3D::GImage image;
 					image.load(filenames[0]);
-					filenames[1] = testImage(cp.getFile(sky->skyBk), image);
-					filenames[2] = testImage(cp.getFile(sky->skyUp), image);
-					filenames[3] = testImage(cp.getFile(sky->skyDn), image);
-					filenames[4] = testImage(cp.getFile(sky->skyRt), image);
-					filenames[5] = testImage(cp.getFile(sky->skyLf), image);
+					filenames[1] = testImage(ServiceProvider::create<ContentProvider>(sky)->getFile(sky->skyBk), image);
+					filenames[2] = testImage(ServiceProvider::create<ContentProvider>(sky)->getFile(sky->skyUp), image);
+					filenames[3] = testImage(ServiceProvider::create<ContentProvider>(sky)->getFile(sky->skyDn), image);
+					filenames[4] = testImage(ServiceProvider::create<ContentProvider>(sky)->getFile(sky->skyRt), image);
+					filenames[5] = testImage(ServiceProvider::create<ContentProvider>(sky)->getFile(sky->skyLf), image);
 				}
-				std::string directory = ContentProvider::singleton().assetFolder() + "Sky\\";
+				std::string directory = LDraw2Lua::originalAssetFolder() + "Sky\\";
 				G3D::ReferenceCountedPointer<G3D::Sky> g3d =
-				    G3D::Sky::fromFile(NULL, directory, &filenames[0], sky->drawCelestialBodies, 1.0, 1);
+				    G3D::Sky::fromFile(NULL, directory, filenames, sky->drawCelestialBodies, 1.0, 1);
 				if (g3d.notNull())
 					g3d->setNumStars(sky->numStars);
 				return g3d;
@@ -52,9 +56,13 @@ namespace RBX
 			{
 				StandardOut::singleton()->print(MESSAGE_WARNING, e.reason.c_str());
 			}
+			catch (std::exception& e)
+			{
+				StandardOut::singleton()->print(MESSAGE_WARNING, e);
+			}
 		}
 		return G3D::Sky::fromFile(
-		    NULL, ContentProvider::singleton().assetFolder() + "Sky\\", "null_plainsky512_*.jpg", true, 1.0, 1);
+		    NULL, LDraw2Lua::originalAssetFolder() + "Sky\\", "null_plainsky512_*.jpg", true, 1.0, 1);
 	}
 
 	char sSky[] = "Sky";

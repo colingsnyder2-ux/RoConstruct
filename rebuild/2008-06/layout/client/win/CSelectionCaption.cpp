@@ -59,7 +59,7 @@ void CSelectionCaption::updateCaption()
 	UpdateCaption(caption, NULL);
 }
 
-IMPLEMENT_DYNAMIC(CSelectionCaption, CXTCaption)
+IMPLEMENT_DYNAMIC(CSelectionCaption, CStatic)
 
 BEGIN_MESSAGE_MAP(CSelectionCaption, CWnd)
 ON_WM_CREATE()

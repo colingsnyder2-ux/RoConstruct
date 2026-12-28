@@ -14190,7 +14190,7 @@
    "rebuild/2008-06/gated-sources/layout_trim_MouseCommand.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world /I{headers}/variants/boost-function-pod-vtable /I{headers}/variants/part-resize"
+   "flags": "/I{headers}/variants/part-anchorflag /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world /I{headers}/variants/boost-function-pod-vtable /I{headers}/variants/part-resize"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/MouseCommand.cpp": {
@@ -16605,7 +16605,7 @@
    "rebuild/2008-06/native-classes/GeneratedInit_Reflection.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/I{headers}/variants/model-getmass /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
   }
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/FileUtils.cpp": {
@@ -18127,7 +18127,7 @@
  },
  "rebuild/2008-06/layout/client/app/util/RunStateOwner.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/q3"
+   "flags": "/I{headers}/variants/run-setstate /I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/q3"
   },
   "notes": [
    {

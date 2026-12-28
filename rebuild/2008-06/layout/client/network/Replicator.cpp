@@ -6,6 +6,9 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf)
 #include "Network/Replicator2008.h"
+#include "RakPeerInterface.h"
+#include "RakNetStatistics.h"
+#include <boost/algorithm/string.hpp>
 #include "Network/NetworkSettings.h"
 #include "Network/Players.h"
 #include "MessageIdentifiers.h"
@@ -509,6 +512,11 @@ namespace RBX
 
 		// Writes an instance's replicated properties, compared against the class defaults.
 		// 004b7f20 (INFERRED name). Not exact.
+		static __forceinline void printWriteBool(const Reflection::PropertyDescriptor& descriptor)
+		{
+			StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, 1 bit", descriptor.type.name.c_str(), descriptor.name.c_str());
+		}
+
 		void Replicator::writeProperties(const Instance* instance, RakNet::BitStream& stream)
 		{
 			const Instance* defaultInstance = getDefault(instance->getClassName());
@@ -517,17 +525,18 @@ namespace RBX
 			Reflection::ConstPropertyIterator end = instance->properties_end();
 			for (; iter != end; ++iter)
 			{
-				Reflection::ConstProperty property(iter.getDescriptor(), instance);
-				if (property.getDescriptor().canStreamWrite() && &property.getDescriptor() != &Instance::propParent)
+				const Reflection::PropertyDescriptor& descriptor = iter.getDescriptor();
+				Reflection::ConstProperty property(descriptor, instance);
+				if (descriptor.canStreamWrite() && &descriptor != &Instance::propParent)
 				{
-					if (typeid(bool) == property.getDescriptor().type.type)
+					const type_info& ti = descriptor.type.type;
+					if (typeid(bool) == ti)
 					{
 						serializeValue(property, false, stream);
 						if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
-							StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, 1 bit",
-							    property.getDescriptor().type.name.c_str(), property.getDescriptor().name.c_str());
+							printWriteBool(descriptor);
 					}
-					else if (defaultInstance && property.getDescriptor().equalValues(instance, defaultInstance))
+					else if (defaultInstance && descriptor.equalValues(instance, defaultInstance))
 					{
 						stream << true;
 						if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
@@ -541,7 +550,7 @@ namespace RBX
 						serializeValue(property, false, stream);
 						if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
 							StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, %d bits",
-							    property.getDescriptor().type.name.c_str(), property.getDescriptor().name.c_str(),
+							    descriptor.type.name.c_str(), descriptor.name.c_str(),
 							    stream.GetNumberOfBitsUsed() - bits);
 					}
 				}
@@ -835,6 +844,11 @@ namespace RBX
 		}
 
 		// Reads every streamable property of a new instance from the stream.
+		static __forceinline void printReadBool(const Reflection::PropertyDescriptor& descriptor)
+		{
+			StandardOut::singleton()->print(MESSAGE_INFO, "   read %s %s, 1 bit", descriptor.type.name.c_str(), descriptor.name.c_str());
+		}
+
 		void Replicator::readProperties(RakNet::BitStream& stream, Instance* instance)
 		{
 			Reflection::PropertyIterator iter = instance->properties_begin();
@@ -845,15 +859,15 @@ namespace RBX
 				const Reflection::PropertyDescriptor& descriptor = property.getDescriptor();
 				if (descriptor.canStreamWrite() && &descriptor != &Instance::propParent)
 				{
-					if (typeid(bool) == descriptor.type.type)
+					const type_info& ti = descriptor.type.type;
+					if (typeid(bool) == ti)
 					{
 						bool value;
 						stream >> value;
 						if (property.getInstance())
 							property.setValue<bool>(value);
 						if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
-							StandardOut::singleton()->print(MESSAGE_INFO, "   read %s %s, 1 bit",
-							    descriptor.type.name.c_str(), descriptor.name.c_str());
+							printReadBool(descriptor);
 					}
 					else
 					{
@@ -1370,57 +1384,134 @@ namespace RBX
 		}
 
 		// Packs queued items into a packet up to a size limit and sends it.
+		// INFERRED: the client's ItemSender (constructor 004aeb10, destructor 004aba60): +0x11c the byte budget, +0x120 the result.
+		template <class Item>
+		struct PacketSender
+		{
+			Replicator& replicator;
+			RakPeerInterface* peer;
+			RakNet::BitStream bitStream;
+			unsigned int maxBytes;
+			bool sent;
+
+			__declspec(noinline) PacketSender(Replicator& replicator, RakPeerInterface* peer)
+			    : replicator(replicator), peer(peer),
+			      maxBytes(peer->GetMTUSize(replicator.remotePlayerId) - NetworkSettings::singleton().replicationMtuAdjust),
+			      sent(false)
+			{
+			}
+
+			__declspec(noinline) ~PacketSender()
+			{
+				int bytesUsed = bitStream.GetNumberOfBytesUsed();
+				if (bytesUsed > 0)
+				{
+					Item::writeItemType(bitStream, Item::ItemTypeEnd);
+					peer->Send(&bitStream, MEDIUM_PRIORITY, RELIABLE_ORDERED, 0, replicator.remotePlayerId, false);
+				}
+				bitStream.Reset();
+			}
+		};
+
+		// Sends queued items until the packet is full.
 		bool Replicator::sendItems()
 		{
 			if (!canSendItems())
 				return false;
 
-			const int maxBytes = 1000;
-			RakNet::BitStream bitStream;
-			bool sentAny = false;
+			Profiling::Mark mark(*profileDataOut, false);
 
-			while (!pendingItems.empty())
+			PacketSender<Item> sender(*this, peer);
+
+			while (pendingItems.size() > 0)
 			{
-				if (bitStream.GetNumberOfBytesUsed() >= maxBytes)
-					break;
-
 				boost::shared_ptr<Item> item = pendingItems.front();
 				if (item)
 				{
-					if (bitStream.GetNumberOfBitsUsed() == 0)
-						bitStream << (unsigned char)0x4d; // ID_DATA (2008)
-					item->write(bitStream);
-					sentAny = true;
+					if (sender.bitStream.GetNumberOfBytesUsed() >= sender.maxBytes)
+						break;
+					if (sender.bitStream.GetNumberOfBitsUsed() == 0)
+						sender.bitStream << (unsigned char)0x4e; // ID_DATA
+					item->write(sender.bitStream);
+					sender.sent = true;
 				}
 				pendingItems.pop_front();
 			}
 
-			if (bitStream.GetNumberOfBitsUsed() > 0)
-			{
-				Item::writeItemType(bitStream, Item::ItemTypeEnd);
-				peer->Send(&bitStream, MEDIUM_PRIORITY, RELIABLE_ORDERED, 0, remotePlayerId, false);
-			}
-
-			return sentAny;
+			return sender.sent;
 		}
 
-#pragma float_control(precise, on, push)
+#pragma float_control(precise, off, push)
 		// Sends queued items and physics at the configured rate.
 		void Replicator::Update(RakPeerInterface* peer)
 		{
 			PluginInterface::Update(peer);
-			if (!getParent())
-				return;
 
-			G3D::RealTime t = G3D::System::getLocalTime();
-			float sendRate = NetworkSettings::singleton().sendRate;
-			if (sendRate <= 0.0f)
-				sendRate = 30.0f;
-			if (1.0f / sendRate + lastSendTime >= t)
-				return;
+			// INFERRED: a thiscall member of Replicator 004ab9c0 (ret 4) that the header does not declare.
+			struct PhysicsPacket
+			{
+				__declspec(noinline) int send(int maxPackets)
+				{
+					Replicator* replicator = reinterpret_cast<Replicator*>(this);
+					Profiling::Mark mark(*replicator->profilePhysicsOut, false);
+					Profiling::Mark mark2(*replicator->profileWrite, false);
+					return replicator->physicsSender->sendPackets(maxPackets);
+				}
+			};
 
-			sendItems();
-			lastSendTime = t;
+			if (getParent())
+			{
+				Profiling::Mark mark(*profileReplication, false);
+				G3D::RealTime t = G3D::System::getLocalTime();
+
+				if (lastSendTime + 1.0f / NetworkSettings::singleton().sendRate < t)
+				{
+					bool sendPhysics = sendPhysicsEnabled;
+					if (sendPhysics)
+					{
+						Profiling::Mark mark2(*profilePhysicsOut, false);
+						Profiling::Mark mark3(*profileStep, false);
+						physicsSender->step();
+					}
+
+					RakNetStatistics* statistics = peer->GetStatistics(remotePlayerId);
+					if (statistics)
+					{
+						profileBitsReceived->sample(statistics->bitsReceived);
+						profileBitsSent->sample(statistics->totalBitsSent);
+						profileUnsplitMessagesSent->sample(statistics->numberOfUnsplitMessages);
+						profileSplitMessagesSent->sample(statistics->numberOfSplitMessages);
+
+						int budget = NetworkSettings::singleton().maxSendBuffer;
+						budget -= statistics->messageSendBuffer[MEDIUM_PRIORITY] + statistics->messageSendBuffer[HIGH_PRIORITY];
+						if (budget >= 1 && !statistics->bandwidthExceeded)
+						{
+							if (sendPhysics)
+								budget -= reinterpret_cast<PhysicsPacket*>(this)->send(1);
+							if (sendItems())
+								--budget;
+							if (sendPhysics)
+								reinterpret_cast<PhysicsPacket*>(this)->send(budget);
+							lastSendTime = t;
+						}
+
+						if (NetworkSettings::singleton().printPacketBuffer)
+						{
+							size_t sendBuffer = statistics->messageSendBuffer[MEDIUM_PRIORITY] + statistics->messageSendBuffer[HIGH_PRIORITY] * 2;
+							if (sendBuffer > NetworkSettings::singleton().maxSendBuffer)
+								StandardOut::singleton()->print(MESSAGE_WARNING, "SendBuffer = %d", sendBuffer);
+							else if (sendBuffer > 0)
+								StandardOut::singleton()->print(MESSAGE_INFO, "SendBuffer = %d", sendBuffer);
+						}
+					}
+
+					if (!sendPhysics)
+					{
+						Profiling::Mark mark4(*profilePhysicsIn, false);
+						physicsReceiver->step(RakNet::GetTime());
+					}
+				}
+			}
 		}
 	}
 }
@@ -1458,17 +1549,24 @@ namespace RBX
 			return b + 1;
 		}
 
+		// INFERRED: non-virtual members of DescriptorDictionary (004a5d10 class, 004a5d40 property: thiscall, this unused, ret 8).
+		struct DictionaryName
+		{
+			__declspec(noinline) std::string name(const Reflection::ClassDescriptor* d) const { return d->name.toString(); }
+			__declspec(noinline) std::string name(const Reflection::PropertyDescriptor* d) const { return d->owner.name.toString() + "." + d->name.toString(); }
+		};
+
 		// Sends the class name dictionary.
 		template <>
 		void DescriptorDictionary<Reflection::ClassDescriptor>::send(RakNet::BitStream& out)
 		{
 			out << (unsigned int)dictionary.size();
-			for (std::map<const Reflection::ClassDescriptor*, int>::const_iterator it = dictionary.begin();
+			for (std::map<const Reflection::ClassDescriptor*, int>::iterator it = dictionary.begin();
 			    it != dictionary.end(); ++it)
 			{
-				out << (unsigned int)it->second;
-				std::string text = it->first->name.toString();
-				out << text;
+				int index = it->second;
+				out << index;
+				out << reinterpret_cast<DictionaryName*>(this)->name(it->first);
 			}
 		}
 
@@ -1477,40 +1575,80 @@ namespace RBX
 		void DescriptorDictionary<Reflection::PropertyDescriptor>::send(RakNet::BitStream& out)
 		{
 			out << (unsigned int)dictionary.size();
-			for (std::map<const Reflection::PropertyDescriptor*, int>::const_iterator it = dictionary.begin();
+			for (std::map<const Reflection::PropertyDescriptor*, int>::iterator it = dictionary.begin();
 			    it != dictionary.end(); ++it)
 			{
-				out << (unsigned int)it->second;
-				std::string text = it->first->owner.name.toString() + "." + it->first->name.toString();
-				out << text;
+				int index = it->second;
+				out << index;
+				out << reinterpret_cast<DictionaryName*>(this)->name(it->first);
 			}
+		}
+
+		// INFERRED: Receiver members 004a75e0 (class) / 004a9580 (property): thiscall (std::string, int), ret 0x20.
+		struct ClassReceiver : DescriptorDictionary<Reflection::ClassDescriptor>::Receiver
+		{
+			void learn(std::string name, int id);
+		};
+		struct PropertyReceiver : DescriptorDictionary<Reflection::PropertyDescriptor>::Receiver
+		{
+			void learn(std::string name, int id);
+		};
+
+		// Resolves one received class name.
+		__declspec(noinline) void ClassReceiver::learn(std::string name, int id)
+		{
+			const Name& n = Name::lookup(name);
+			for (std::vector<Reflection::ClassDescriptor*>::const_iterator it = Reflection::allClassDescriptors().begin();
+			    it != Reflection::allClassDescriptors().end(); ++it)
+			{
+				if ((*it)->name == n)
+				{
+					descriptors[id] = *it;
+					return;
+				}
+			}
+			descriptors[id] = NULL;
+		}
+
+		// Resolves one received "Class.property" name.
+		__declspec(noinline) void PropertyReceiver::learn(std::string name, int id)
+		{
+			std::vector<std::string> parts;
+			boost::split(parts, name, boost::is_any_of("."));
+			const Name& className = Name::lookup(parts[0]);
+			for (std::vector<Reflection::ClassDescriptor*>::const_iterator it = Reflection::allClassDescriptors().begin();
+			    it != Reflection::allClassDescriptors().end(); ++it)
+			{
+				Reflection::ClassDescriptor* c = *it;
+				if (c->name == className)
+				{
+					const Name& propName = Name::lookup(parts[1]);
+					std::vector<Reflection::PropertyDescriptor*>::const_iterator found = c->Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::findDescriptor(propName);
+					if (found != c->Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::descriptors_end())
+					{
+						descriptors[id] = *found;
+						return;
+					}
+					break;
+				}
+			}
+			descriptors[id] = NULL;
 		}
 
 		// Reads the class name dictionary and resolves each entry.
 		template <>
 		void DescriptorDictionary<Reflection::ClassDescriptor>::Receiver::receive(RakNet::BitStream& in)
 		{
-			unsigned int count = 0;
+			unsigned int count;
 			in >> count;
-			descriptors.assign(count, NULL);
-			std::vector<Reflection::ClassDescriptor*>& all = Reflection::allClassDescriptors();
+			descriptors.resize(count, NULL);
 			for (unsigned int i = 0; i < count; ++i)
 			{
-				unsigned int key = 0;
-				std::string text;
+				unsigned int key;
 				in >> key;
+				std::string text;
 				in >> text;
-				if (key < descriptors.size())
-				{
-					for (size_t j = 0; j < all.size(); ++j)
-					{
-						if (all[j]->name.toString() == text)
-						{
-							descriptors[key] = all[j];
-							break;
-						}
-					}
-				}
+				static_cast<ClassReceiver*>(this)->learn(text, key);
 			}
 			receiveBits = calcBits((unsigned int)descriptors.size());
 		}
@@ -1519,28 +1657,16 @@ namespace RBX
 		template <>
 		void DescriptorDictionary<Reflection::PropertyDescriptor>::Receiver::receive(RakNet::BitStream& in)
 		{
-			unsigned int count = 0;
+			unsigned int count;
 			in >> count;
-			descriptors.assign(count, NULL);
-			boost::call_once(&Reflection::initPropertyRegistry, Reflection::propertyRegistryOnce);
-			std::vector<Reflection::PropertyDescriptor*>& all = Reflection::allPropertyDescriptors();
+			descriptors.resize(count, NULL);
 			for (unsigned int i = 0; i < count; ++i)
 			{
-				unsigned int key = 0;
-				std::string text;
+				unsigned int key;
 				in >> key;
+				std::string text;
 				in >> text;
-				if (key < descriptors.size())
-				{
-					for (size_t j = 0; j < all.size(); ++j)
-					{
-						if ((all[j]->owner.name.toString() + "." + all[j]->name.toString()) == text)
-						{
-							descriptors[key] = all[j];
-							break;
-						}
-					}
-				}
+				static_cast<PropertyReceiver*>(this)->learn(text, key);
 			}
 			receiveBits = calcBits((unsigned int)descriptors.size());
 		}
@@ -1599,9 +1725,10 @@ namespace RBX
 			Instance* existing;
 			if (GuidItem<Instance>::lookupByGuid(id, existing))
 			{
-				if (!existing)
+				Instance* found = existing;
+				if (!found)
 					reportNullBinding(id, counter0, lastReceivedName);
-				instance = shared_from(existing);
+				instance = shared_from(found);
 				if (instance->getDescriptor() != *descriptor)
 				{
 					StandardOut::singleton()->print(MESSAGE_ERROR, "Replication: Bad re-binding %s-%s << %s, %s-%s",
@@ -1648,9 +1775,8 @@ namespace RBX
 			}
 			else
 			{
-				boost::signals::connection c = Instance::event_propertyChanged.connect(
-				    instance.get(), boost::bind(&Replicator::onPropertyChanged, this, instance, _1));
-				data.connection1 = c;
+				data.connection1 = Instance::event_propertyChanged.connect(
+				    instance.get(), boost::bind(&Replicator::onPropertyChanged, this, instance, _1), 0);
 				Reflection::Property property(Instance::propParent, instance.get());
 				deserializeValue(stream, property);
 			}
@@ -1658,10 +1784,11 @@ namespace RBX
 			if (!blocked)
 				resolvePendingBindings(instance.get(), id);
 
+			unsigned int endBits = stream.GetReadOffset();
 			if (statsItem)
 			{
 				++statsItem->instanceCount;
-				statsItem->instanceBits += stream.GetReadOffset() - startBits;
+				statsItem->instanceBits += endBits - startBits;
 			}
 			lastReceivedName = &descriptor->name;
 		}
@@ -1691,33 +1818,37 @@ namespace RBX
 		    boost::shared_ptr<Instance> instance, bool listenChanges)
 		{
 			std::pair<std::map<const Instance*, ReplicationData>::iterator, bool> result =
-			    containerConnections.insert(std::make_pair(instance.get(), ReplicationData()));
-			ReplicationData& data = result.first->second;
+			    containerConnections.insert(std::map<const Instance*, ReplicationData>::value_type(instance.get(), ReplicationData()));
 			if (result.second)
 			{
+				ReplicationData& data = result.first->second;
 				data.instance = instance;
 				data.removeOnClose = false;
 				data.connection0 = Instance::event_childAdded.connect(
-				    instance.get(), boost::bind(&Replicator::onDescendentAdded, this, _1));
+				    instance.get(), boost::bind(&Replicator::onDescendentAdded, this, _1), 0);
 				if (listenChanges)
 					data.connection1 = Instance::event_propertyChanged.connect(
-					    instance.get(), boost::bind(&Replicator::onPropertyChanged, this, instance, _1));
+					    instance.get(), boost::bind(&Replicator::onPropertyChanged, this, instance, _1), 0);
+				return data;
 			}
 			else
 			{
+				ReplicationData& data = result.first->second;
 				if (!listenChanges)
 					data.connection1.disconnect();
 				else if (!data.connection1.connected())
 					data.connection1 = Instance::event_propertyChanged.connect(
-					    instance.get(), boost::bind(&Replicator::onPropertyChanged, this, instance, _1));
+					    instance.get(), boost::bind(&Replicator::onPropertyChanged, this, instance, _1), 0);
+				return data;
 			}
-			return data;
 		}
 
 		// Queues a new descendant for sending and visits its children.
 		void Replicator::onDescendentAdded(boost::shared_ptr<Instance> instance)
 		{
-			if (!instance || !wantReplicate(instance.get()))
+			Profiling::Mark mark(*profileReplication, false);
+			Profiling::Mark listening(*profileDataListening, false);
+			if (!wantReplicate(instance.get()))
 				return;
 			if (containerConnections.find(instance.get()) == containerConnections.end())
 			{

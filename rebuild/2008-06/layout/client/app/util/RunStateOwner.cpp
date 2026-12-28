@@ -84,7 +84,7 @@ namespace RBX
 	}
 
 	// Changes run state, allowing only valid transitions.
-	void RunService::setRunState(RunState next)
+	__declspec(noinline) void RunService::setRunState(RunState next)
 	{
 		if (next == RS_RUNNING)
 		{
