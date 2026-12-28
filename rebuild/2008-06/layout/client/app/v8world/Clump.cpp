@@ -187,7 +187,10 @@ namespace RBX
 		while ((child = PrimIterator::findFirstChild(p, PrimIterator::IN_CLUMP)) != NULL)
 		{
 			removePrimitiveImp(child);
+			// INFERRED: 005e6011 calls onPrimitivesChanged 005e62a0 here, inlined everywhere else.
+#pragma inline_depth(0)
 			onPrimitivesChanged();
+#pragma inline_depth()
 		}
 		p->getBody()->setParent(NULL);
 		p->setClump(NULL);

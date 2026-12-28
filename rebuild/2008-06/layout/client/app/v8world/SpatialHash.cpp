@@ -251,14 +251,13 @@ namespace RBX
 
 				int shift = i - level - 1;
 				int child = ((grid.x >> shift) & 1) + 2 * (((grid.y >> shift) & 1) + 2 * ((grid.z >> shift) & 1));
-				unsigned char bit = (unsigned char)(1 << child);
-				if (tree->childMask & bit)
+				if (tree->childMask & (unsigned char)(1 << child))
 				{
 					linkTree = false;
 				}
 				else
 				{
-					tree->childMask |= bit;
+					tree->childMask |= (unsigned char)(1 << child);
 					tree->children[child] = (unsigned short)childHash;
 				}
 			}
@@ -364,7 +363,9 @@ namespace RBX
 			return intersects(&me->oldSpatialMin, &other->oldSpatialMin);
 
 		Primitive* high = meLevel > otherLevel ? me : other;
-		Primitive* low = high == me ? other : me;
+		if (high != me)
+			other = me;
+		Primitive* low = other;
 
 		std::pair<Vector3int32, Vector3int32> lowBox = cellRangeAtLevel(low->spatialNodes->level, high->spatialNodes->level,
 		    *reinterpret_cast<const std::pair<Vector3int32, Vector3int32>*>(&low->oldSpatialMin));
@@ -433,17 +434,15 @@ namespace RBX
 	// Picks the hash level so a primitive covers few enough cells.
 	void sub_00659b60(int& level, Primitive* prim, const Extents& extents, Vector3int32& lo, Vector3int32& hi)
 	{
-		level = 0;
-		SpatialHash::computeMinMax(0, extents, lo, hi);
-		while ((hi.z - lo.z + 1) * (hi.y - lo.y + 1) * (hi.x - lo.x + 1) > 100)
+		for (level = 0; SpatialHash::computeMinMax(level, extents, lo, hi),
+		    (hi.x - lo.x + 1) * (hi.y - lo.y + 1) * (hi.z - lo.z + 1) > 100;)
 		{
-			int l = level;
-			if (l >= spatialHashLevels - 1)
+			int current = level;
+			if (current >= spatialHashLevels - 1)
 				break;
-			if (prim->getAnchor() && (float)(SpatialHash::gridSize << l) == (float)spatialHashAnchoredSize)
+			if (prim->getAnchor() && (float)(SpatialHash::gridSize << current) == (float)spatialHashAnchoredSize)
 				break;
-			level = ++l;
-			SpatialHash::computeMinMax(l, extents, lo, hi);
+			level = current + 1;
 		}
 	}
 
@@ -529,9 +528,12 @@ namespace RBX
 		return floorCells(realPoint * (1.0f / (gridSize << level)));
 	}
 
+	static inline float hashGridSize(int level) { return float(SpatialHash::gridSize << level); }
+	static inline G3D::Vector3 hashGridToReal(int level, const G3D::Vector3& p) { return p * hashGridSize(level); }
+
 	Extents SpatialHash::hashGridToRealExtents(int level, const G3D::Vector3& hashGrid)
 	{
-		return Extents(hashGrid * (float)(gridSize << level), (hashGrid + G3D::Vector3(1, 1, 1)) * (float)(gridSize << level));
+		return Extents(hashGridToReal(level, hashGrid), hashGridToReal(level, hashGrid + G3D::Vector3(1, 1, 1)));
 	}
 
 	Vector3int32 SpatialHash::realToHashGrid(const G3D::Vector3& realPoint)
@@ -653,6 +655,12 @@ namespace RBX
 		return (int)floor((float)(value * scale));
 	}
 
+	// floorCells, expanded in place.
+	static __forceinline Vector3int32 floorCellsInline(const G3D::Vector3& v)
+	{
+		return Vector3int32(G3D::iRound(std::floor(v.x)), G3D::iRound(std::floor(v.y)), G3D::iRound(std::floor(v.z)));
+	}
+
 	// Advances to the next grid cell along a ray.
 	bool SpatialHash::getNextGrid(Vector3int32& grid, const G3D::Ray& unitRay, float maxDistance)
 	{
@@ -682,9 +690,7 @@ namespace RBX
 							        unitRay.origin, unitRay.direction, box, location))
 								if ((location - unitRay.origin).squaredLength() < maxDistanceSquared)
 								{
-									G3D::Vector3 cell = gridF + offset;
-									grid = Vector3int32(
-									    (int)std::floor(cell.x), (int)std::floor(cell.y), (int)std::floor(cell.z));
+									grid = floorCellsInline(gridF + offset);
 									return true;
 								}
 						}

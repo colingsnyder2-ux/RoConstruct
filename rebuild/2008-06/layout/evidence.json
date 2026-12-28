@@ -13328,7 +13328,7 @@
    "rebuild/2008-06/native-classes/SleepStage2008.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/kernel-stages /I{headers}/variants/repl /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/stage-compare /I{headers}/variants/kernel-stages /I{headers}/variants/repl /fp:fast"
   },
   "notes": [
    {

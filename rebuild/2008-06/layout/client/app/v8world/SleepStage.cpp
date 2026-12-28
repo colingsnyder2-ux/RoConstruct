@@ -153,13 +153,13 @@ namespace RBX
 
 	Sim::AssemblyState SleepStage::getState(Assembly* a)
 	{
-		return a->inPipeline() && a->inOrDownstreamOfStage(this) ? a->getSleepInfo()->state : Sim::ANCHORED;
+		return a->inPipeline() && a->reachedStage(this) ? a->getSleepInfo()->state : Sim::ANCHORED;
 	}
 
 	// Returns true if an awake assembly is moving too much for neighbours to sleep.
 	bool SleepStage::preventNeighborSleep(Assembly* a)
 	{
-		if (getState(a) == Sim::AWAKE)
+		if (a->inPipeline() && a->inOrDownstreamOfStage(this) && a->getSleepInfo()->state == Sim::AWAKE)
 		{
 			if (!okNeighborSleep(a))
 			{
@@ -212,8 +212,10 @@ namespace RBX
 	{
 		Sim::AssemblyState oldState = getState(a);
 
-		stateToSet(oldState)->erase(a);
-		stateToSet(newState)->insert(a);
+		AssemblySet* oldSet = stateToSet(oldState);
+		AssemblySet* newSet = stateToSet(newState);
+		oldSet->erase(a);
+		newSet->insert(a);
 
 		if ((oldState == Sim::SLEEPING_CHECKING || oldState == Sim::SLEEPING_DEEPLY) &&
 		    newState != Sim::SLEEPING_CHECKING && newState != Sim::SLEEPING_DEEPLY)
@@ -399,9 +401,11 @@ namespace RBX
 			}
 		}
 
-		if (wasTouching != isTouching)
+		bool wasInKernel = currentState == Sim::TOUCHING;
+		bool desiredInKernel = newState == Sim::TOUCHING;
+		if (wasInKernel != desiredInKernel)
 		{
-			if (wasTouching)
+			if (wasInKernel)
 			{
 				static_cast<IWorldStage*>(getDownstream())->onEdgeRemoving(c);
 				numContactsInKernel--;

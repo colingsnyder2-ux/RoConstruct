@@ -341,9 +341,9 @@ namespace RBX
 			if (humanoid->getTorsoPrimitive())
 				altitude += humanoid->getTorsoPrimitive()->getGeometry()->getGridSize().y * 0.5f;
 			if (humanoid->getLeftLegPrimitive())
-				return humanoid->getLeftLegPrimitive()->getGeometry()->getGridSize().y + altitude;
+				return humanoid->getLeftLegPrimitive()->getGridSize().y + altitude;
 			if (humanoid->getRightLegPrimitive())
-				return humanoid->getRightLegPrimitive()->getGeometry()->getGridSize().y + altitude;
+				return humanoid->getRightLegPrimitive()->getGridSize().y + altitude;
 			return altitude;
 		}
 
@@ -396,13 +396,13 @@ namespace RBX
 			if (!humanoid->getTorsoBody())
 				return;
 			const G3D::CoordinateFrame& torsoFrame = humanoid->getTorsoPrimitive()->getCoordinateFrame();
-			G3D::Vector3 halfSize = humanoid->getTorsoPrimitive()->getGeometry()->getGridSize() * 0.5f;
+			G3D::Vector3 halfSize = humanoid->getTorsoPrimitive()->getGridSize() * 0.5f;
 			float maxDistance = 1.0f;
 			float legFactor = floorPart ? 1.5f : 1.1f;
 			if (humanoid->getLeftLegPrimitive())
-				maxDistance = humanoid->getLeftLegPrimitive()->getGeometry()->getGridSize().y * legFactor + 1.0f;
+				maxDistance = humanoid->getLeftLegPrimitive()->getGridSize().y * legFactor + 1.0f;
 			else if (humanoid->getRightLegPrimitive())
-				maxDistance = humanoid->getRightLegPrimitive()->getGeometry()->getGridSize().y * legFactor + 1.0f;
+				maxDistance = humanoid->getRightLegPrimitive()->getGridSize().y * legFactor + 1.0f;
 
 			G3D::Vector3 bottom = torsoFrame.pointToWorldSpace(G3D::Vector3(0.0f, -halfSize.y, 0.0f));
 			G3D::Ray ray = G3D::Ray::fromOriginAndDirection(bottom, -G3D::Vector3::unitY());
