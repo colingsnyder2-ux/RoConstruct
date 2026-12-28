@@ -5,9 +5,7 @@ client_app_humanoid_Freefall.cpp.obj
 client_win_LDraw2RobloxMapRoot.cpp.obj
 client_network_Replicator.cpp.obj
 client_app_humanoid_Balancing.cpp.obj
-client_rendering_appdraw_AdornRbxGfxQuad.cpp.obj
 client_app_humanoid_Flying.cpp.obj
-client_app_v8tree_InstanceContainsSetParent.cpp.obj
 client_rendering_appdraw_TwoDManager.cpp.obj
 client_network_InterpolatingPhysicsReceiver.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DRenderDevice.cpp.obj
@@ -16,7 +14,6 @@ libraries_boost_libs_thread_src_once.cpp.obj
 client_network_raknet30_source_BitStream.cpp.obj
 client_win_ObjectBrowser.cpp.obj
 client_rendering_g3d_g3dcpp_CoordinateFrame.cpp.obj
-client_app_v8datamodel_LightingCharSeparator.cpp.obj
 client_app_gui_ChatOutput.cpp.obj
 client_win_RobloxView.cpp.obj
 client_app_reflection_MemberDescriptorContainer_declare.cpp.obj
@@ -26,7 +23,6 @@ client_rendering_g3d_g3dcpp_ConvexPolyhedron.cpp.obj
 client_app_reflection_TypedPropertyDescriptor.cpp.obj
 client_app_util_Extents.cpp.obj
 client_app_util_FileSystem.cpp.obj
-client_app_util_ListClear.cpp.obj
 client_app_util_IRenderable.cpp.obj
 client_app_util_Profiling.cpp.obj
 client_app_v8datamodel_Accoutrement.cpp.obj
@@ -67,7 +63,6 @@ client_rendering_g3d_glg3dcpp_Win32Window.cpp.obj
 client_app_v8world_ContactManager.cpp.obj
 client_win_MainFrm.cpp.obj
 client_win_CRobloxReportView.cpp.obj
-client_app_v8datamodel_SpecData.cpp.obj
 client_win_SaveToRobloxDialog.cpp.obj
 client_win_WebToolbox.cpp.obj
 libraries_jpeg_jmemmgr.cpp.obj
@@ -211,7 +206,6 @@ client_app_v8datamodel_TimerService.cpp.obj
 client_app_v8datamodel_Tool.cpp.obj
 client_app_v8datamodel_ToolsPart.cpp.obj
 client_app_v8datamodel_UserController.cpp.obj
-client_app_v8datamodel_ValueDouble.cpp.obj
 client_app_v8datamodel_Visit.cpp.obj
 client_app_v8datamodel_Workspace.cpp.obj
 client_app_v8kernel_Body.cpp.obj
