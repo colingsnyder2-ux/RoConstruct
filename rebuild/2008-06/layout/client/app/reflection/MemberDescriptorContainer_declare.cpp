@@ -5,7 +5,6 @@
 // RBX::Reflection::ClassDescriptor registry (005708f0), built against the 2008 class layouts in ReflectionObject2008.h
 // / ReflectionMember2008.h / UtilName2008.h.
 #pragma include_alias("reflection/object.h", "registry-friend-object2008.h")
-#pragma include_alias("util/Name.h", "UtilName2008.h")
 #pragma include_alias("reflection/member.h", "ReflectionMember2008.h")
 #include "reflection/object.h"
 

@@ -755,12 +755,7 @@ namespace RBX
 		float f = floor((rad + pi()) * rot);
 		return rad - Math::iRound(f) * twoPi();
 	}
-}
 
-#pragma float_control(precise, off)
-
-namespace RBX
-{
 	// Returns the launch angle needed to hit a target at a distance and height, or 45 degrees.
 	float __cdecl ballisticAngle(float speed, float distance, float height, float gravity)
 	{
@@ -952,4 +947,3 @@ namespace RBX
 		}
 	}
 }
-#pragma float_control(pop)

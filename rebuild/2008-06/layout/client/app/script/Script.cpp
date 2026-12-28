@@ -164,12 +164,7 @@ namespace RBX
 			return provider->sub_00562730(scriptId);
 		return boost::shared_ptr<const std::string>();
 	}
-}
 
-#pragma float_control(precise, on, push)
-
-namespace RBX
-{
 	namespace Lua
 	{
 		YieldingThreads::YieldingThreads(ScriptContext* context) : context(context) {}
@@ -210,14 +205,7 @@ namespace RBX
 				lua_settop(L, oldTop);
 			}
 		}
-	}
-}
-#pragma float_control(pop)
 
-namespace RBX
-{
-	namespace Lua
-	{
 		int LuaArguments2008::push(const Reflection::Value& value, lua_State* const L)
 		{
 			if (value.isVoid())

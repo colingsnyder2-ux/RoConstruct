@@ -105,14 +105,12 @@ namespace RBX
 		template DescriptorDictionary<Reflection::ClassDescriptor>::DescriptorDictionary();
 		template DescriptorDictionary<Reflection::PropertyDescriptor>::DescriptorDictionary();
 	}
-}
 
-#pragma float_control(precise, on, push)
 // TypedPropertyDescriptor<T> virtual members for the enum and object-pointer property types whose `template class`
 // instantiation emits only the vtable. Enum members go through EnumDesc<E>; pointer members forward to the getset
 // and are inert for text/XML. No exe address is known.
 
-namespace RBX { namespace Reflection {
+ namespace Reflection {
 #define RBX_ENUM_TPD(E)                                                                                                \
 		template <> bool TypedPropertyDescriptor<E>::isWriteOnly() const { return getset->isWriteOnly(); }                 \
 	template <> void TypedPropertyDescriptor<E>::getVariant(const DescribedBase* instance, Value& value) const         \
@@ -188,4 +186,3 @@ namespace RBX { namespace Reflection {
 		RBX_PTR_TYPE(Instance*)
 		RBX_PTR_TYPE(PartInstance*)
 		}}
-#pragma float_control(pop)

@@ -189,15 +189,7 @@ namespace RBX
 			hasStringValue();
 			return std::string("");
 		}
-	}
-}
 
-#pragma float_control(precise, on, push)
-
-namespace RBX
-{
-	namespace Reflection
-	{
 		// INFERRED: ModelInstance* is a reference-typed value; the Type is the generic "Object" type of the reference
 		// family
 		template <>
@@ -214,13 +206,7 @@ namespace RBX
 			return EnumDesc<HopperBin::BinType>::singleton();
 		}
 	}
-}
-#pragma float_control(pop)
 
-#pragma float_control(precise, on, push)
-
-namespace RBX
-{
 	template <>
 	std::string StringConverter<G3D::Vector2int16>::convertToString(const G3D::Vector2int16& value)
 	{
@@ -265,21 +251,9 @@ namespace RBX
 			hasStringValue();
 			return false;
 		}
-	}
-}
 
 // INFERRED: generates the dynamic atexit destructor.
 
-typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::Tool, boost::shared_ptr<RBX::Instance> >,
-    boost::_bi::list2<boost::_bi::value<RBX::Tool*>, boost::arg<1> > >
-    F;
-
-#pragma float_control(pop)
-
-namespace RBX
-{
-	namespace Reflection
-	{
 		void PropertyDescriptor::read(
 		    DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const
 		{

@@ -292,9 +292,4 @@ namespace RBX
 	Reflection::SignalDesc<RunService, void(float, float)> RunService::event_Stepped("Stepped", "time", "step");
 }
 
-typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::RunService, boost::shared_ptr<RBX::DataModel> >,
-    boost::_bi::list2<boost::_bi::value<boost::shared_ptr<RBX::RunService> >,
-        boost::_bi::value<boost::shared_ptr<RBX::DataModel> > > >
-    RunProcBind;
-
 // INFERRED: VS2008 rejects an explicit ctor instantiation (C2770); this unreferenced helper instantiates it implicitly.

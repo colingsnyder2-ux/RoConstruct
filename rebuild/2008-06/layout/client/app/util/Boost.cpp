@@ -112,15 +112,6 @@ namespace
 #if defined(BOOST_HAS_WINTHREADS) && defined(BOOST_NO_THREADEX)
 	// Windows CE doesn't define _beginthreadex
 
-	struct ThreadProxyData
-	{
-		typedef unsigned(__stdcall* func)(void*);
-		func start_address_;
-		void* arglist_;
-
-		ThreadProxyData(func start_address, void* arglist) : start_address_(start_address), arglist_(arglist) {}
-	};
-
 	// Win32 thread entry that runs the wrapped start function and frees its argument block.
 	DWORD WINAPI ThreadProxy(LPVOID args)
 	{

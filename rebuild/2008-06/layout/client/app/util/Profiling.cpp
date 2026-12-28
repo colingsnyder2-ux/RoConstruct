@@ -158,9 +158,7 @@ namespace
 #if defined(BOOST_HAS_WINTHREADS)
 	DWORD tss_data_native_key = TLS_OUT_OF_INDEXES;
 #elif defined(BOOST_HAS_PTHREADS)
-	pthread_key_t tss_data_native_key;
 #elif defined(BOOST_HAS_MPTASKS)
-	TaskStorageIndex tss_data_native_key;
 #endif
 	int tss_data_use = 0;
 
@@ -384,8 +382,6 @@ void initProfiling(bool enabled)
 		RBX::Profiling::Mark::markTlsIndex = TlsAlloc();
 }
 
-#pragma float_control(precise, on, push)
-
 namespace RBX
 {
 	// Returns the high-resolution timer in seconds.
@@ -398,4 +394,3 @@ namespace RBX
 		return (double)counter.QuadPart / (double)frequency.QuadPart;
 	}
 }
-#pragma float_control(pop)

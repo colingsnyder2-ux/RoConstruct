@@ -251,8 +251,6 @@ namespace RBX
 		}
 	}
 
-#pragma float_control(precise, off, push)
-
 	// Draws the game cursor at the mouse position.
 	void UserInputBase::renderGameCursor(Adorn* adorn)
 	{
@@ -266,8 +264,6 @@ namespace RBX
 			adorn->setTexture(0, G3D::ReferenceCountedPointer<TextureProxyBase>());
 		}
 	}
-
-#pragma float_control(pop)
 }
 
 bool RBX::UserInputBase::isMovementKeyDown()

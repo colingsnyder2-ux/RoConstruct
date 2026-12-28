@@ -8,7 +8,6 @@
 #include "v8datamodel/GeometryService.h" // getPartsTouchingExtents 0062db60 (00644a30)
 #include "AppDraw/Draw.h" // Draw::selectionBox(const Part&, Adorn*, const Color4&) 00676e00
 #include "AppDraw/DrawAdorn.h" // DrawAdorn::cylinder 006773f0 (findClimbable 00644c80)
-#define NATIVE_HUMANOID2008_DONOR_CONNECTOR
 // The state factories construct every leaf state (constructors are out of line in their own units).
 #include "humanoid/HumanoidStates2.h"
 #define NATIVE_SIMJOB_PENDING // RunningNoPhysics / StrafingNoPhysics (humanoid/HumanoidStates3.h, v8world/SimJob.h)
