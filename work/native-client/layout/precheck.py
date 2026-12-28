@@ -43,7 +43,7 @@ def main(p):
     for f, m in rest.items():
         for n in {n for n, v, sec, sc in m.syms.values() if sc == 2 and sec == 0 and not v}:
             if lost(n): print('missing', n[:150], '<-', f[7:]); bad += 1
-    libs = {p: p.read_text(encoding='latin-1') for p in (fold.L / 'libraries').rglob('*.c*') if p.is_file()}      # their objects live elsewhere: look for the names
+    libs = {p: p.read_text(encoding='latin-1') for p in (fold.L / 'libraries').rglob('*.c*') if p.is_file() and p.relative_to(fold.L).as_posix() not in dead}      # their objects live elsewhere: look for the names
     for n in was - set(al):
         if (b := re.search(r'(?:fn|func|sub|g)_[0-9a-f]{8}', n)):
             for p, x in libs.items():

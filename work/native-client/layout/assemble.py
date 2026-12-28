@@ -8,7 +8,7 @@ out, txt, layers = Path(sys.argv[1]), Path(sys.argv[2]), [Path(x) for x in sys.a
 rd = lambda p: p.read_bytes().decode('latin-1').replace('\r\n', '\n'); cur, dead, had, mv, like = {}, [], {}, {}, {}; tmp = Path(tempfile.mkdtemp())
 for l in layers:
     for x in (l / 'delete.txt').read_text().splitlines() if (l / 'delete.txt').exists() else []:
-        x = ['client/' + re.sub(r'^(.*layout/)?client/', '', y.strip()) for y in x.split('->') if y.strip()]
+        x = [y.strip() if y.strip().startswith('libraries/') else 'client/' + re.sub(r'^(.*layout/)?client/', '', y.strip()) for y in x.split('->') if y.strip()]
         if len(x) == 2: mv[x[1]] = x[0]
         elif x and x[0] not in dead: dead.append(x[0])
 org = lambda f: mv.get(f, f); long = lambda f: f if f.startswith('libraries/') else 'client/' + f; short = lambda f: f if f.startswith('libraries/') else f[7:]

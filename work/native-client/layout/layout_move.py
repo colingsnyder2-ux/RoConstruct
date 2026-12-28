@@ -32,6 +32,8 @@ def main(args):
             for i in range(2, min(15, len(lines))):
                 if lines[i].startswith('//   Path    :'):
                     lines[i] = '//   Path    : ' + K + b + ('\r' if lines[i].endswith('\r') else '')
+        if lines and lines[0].strip() == '// ' + pa.name:
+            lines[0] = lines[0].replace(pa.name, pb.name)
         if K + a in ev:
             ev[K + b] = ev.pop(K + a)
         oa, ob = on(a), on(b)
