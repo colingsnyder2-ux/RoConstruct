@@ -320,9 +320,9 @@ namespace RBX
 	Workspace::Workspace(IDataState* dataState)
 		: VerbContainer(NULL),
 		  dataState(dataState),
-		  unknown0x3cc(NULL),
+		  movementKeyRepeatCount(NULL),
 		  cameraTemplate(Creatable::create<Camera>()),
-		  unknown0x410(0.0), unknown0x418(0.0), unknown0x420(0.0),
+		  exeLoadTime(0.0), exeParseTime(0.0), exeJoinTime(0.0),
 		  profileWorkspaceStep(new Profiling::CodeProfiler("DataModel Step")),
 		  profileWorkspaceStepInner(new Profiling::CodeProfiler("Workspace Step")),
 		  profileWorkspaceAssemble(new Profiling::CodeProfiler("Workspace Assemble")),

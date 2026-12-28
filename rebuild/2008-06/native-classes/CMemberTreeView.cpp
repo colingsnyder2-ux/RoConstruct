@@ -90,11 +90,11 @@ void CMemberTreeView::addProperty(const RBX::Reflection::PropertyDescriptor* des
     RBX::Reflection::Metadata::Member* metadata = RBX::Metadata::Reflection::singleton()->lookup(*descriptor);
     if (metadata) {
         AuthoringSettings& settings = AuthoringSettings::singleton();
-        if (metadata->unknown_131 && !settings.showDepricatedObjects)
+        if (metadata->deprecated && !settings.showDepricatedObjects)
             return;
-        if (metadata->unknown_132 && !settings.showPreliminaryObjects)
+        if (metadata->preliminary && !settings.showPreliminaryObjects)
             return;
-        if (!metadata->unknown_130)
+        if (!metadata->browsable)
             return;
     }
     // INFERRED: inline bIsPublic test (bit 0 of the byte at descriptor + 0x10, 0043536d); see the comment above.
@@ -112,11 +112,11 @@ void CMemberTreeView::addSignal(const RBX::Reflection::SignalDescriptor* descrip
     RBX::Reflection::Metadata::Member* metadata = RBX::Metadata::Reflection::singleton()->lookup(*descriptor);
     if (metadata) {
         AuthoringSettings& settings = AuthoringSettings::singleton();
-        if (metadata->unknown_131 && !settings.showDepricatedObjects)
+        if (metadata->deprecated && !settings.showDepricatedObjects)
             return;
-        if (metadata->unknown_132 && !settings.showPreliminaryObjects)
+        if (metadata->preliminary && !settings.showPreliminaryObjects)
             return;
-        if (!metadata->unknown_130)
+        if (!metadata->browsable)
             return;
     }
     HTREEITEM item = GetTreeCtrl().InsertItem(TVIF_TEXT | TVIF_IMAGE | TVIF_SELECTEDIMAGE, descriptor->name.c_str(), 8, 8, 0, 0, 0, TVI_ROOT, TVI_LAST);
@@ -141,11 +141,11 @@ void CMemberTreeView::addFunction(const RBX::Reflection::FunctionDescriptor* des
     RBX::Reflection::Metadata::Member* metadata = RBX::Metadata::Reflection::singleton()->lookup(*descriptor);
     if (metadata) {
         AuthoringSettings& settings = AuthoringSettings::singleton();
-        if (metadata->unknown_131 && !settings.showDepricatedObjects)
+        if (metadata->deprecated && !settings.showDepricatedObjects)
             return;
-        if (metadata->unknown_132 && !settings.showPreliminaryObjects)
+        if (metadata->preliminary && !settings.showPreliminaryObjects)
             return;
-        if (!metadata->unknown_130)
+        if (!metadata->browsable)
             return;
     }
     std::string text(descriptor->name.toString());

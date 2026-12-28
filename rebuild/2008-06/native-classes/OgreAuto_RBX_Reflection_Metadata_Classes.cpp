@@ -12,13 +12,13 @@ void Classes::addClass(const RBX::Reflection::ClassDescriptor& descriptor)
         existing = findFirstChildByName(key);
     }
     if (existing) {
-        static_cast<Item*>(existing)->unknown_130 = false;
+        static_cast<Item*>(existing)->browsable = false;
         return;
     }
 
     boost::shared_ptr<Class> c = Creatable<Instance>::create<Class>();
     c.get()->setName(descriptor.name.name);
-    c.get()->unknown_130 = false;
+    c.get()->browsable = false;
     c.get()->setParent(this);
 }
 }

@@ -10,14 +10,14 @@ void CReflectionTreeView::setItemStyle(HTREEITEM item, const RBX::Reflection::Me
 {
     if (!metadata)
         return;
-    if (metadata->unknown_131) {
+    if (metadata->deprecated) {
         CXTLogFont font;
         if (GetFont()->GetObject(sizeof(LOGFONT), &font)) {
             font.lfStrikeOut = TRUE;
             SetItemFont(item, font);
         }
     }
-    if (metadata->unknown_132) {
+    if (metadata->preliminary) {
         CXTLogFont font;
         if (GetFont()->GetObject(sizeof(LOGFONT), &font)) {
             font.lfItalic = TRUE;
@@ -136,8 +136,8 @@ void CClassTreeView::addClass(const RBX::Reflection::ClassDescriptor* descriptor
     bool show = true;
     if (metadata) {
         AuthoringSettings& settings = AuthoringSettings::singleton();
-        show = (!metadata->unknown_131 || settings.showDepricatedObjects)
-            && (!metadata->unknown_132 || settings.showPreliminaryObjects) && metadata->unknown_130;
+        show = (!metadata->deprecated || settings.showDepricatedObjects)
+            && (!metadata->preliminary || settings.showPreliminaryObjects) && metadata->browsable;
     }
     if (show) {
         HTREEITEM item = GetTreeCtrl().InsertItem(TVIF_TEXT | TVIF_IMAGE | TVIF_SELECTEDIMAGE, descriptor->name.c_str(), 3, 3, 0, 0, 0, TVI_ROOT, TVI_LAST);

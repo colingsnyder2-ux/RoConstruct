@@ -15,8 +15,8 @@ void CInsertObjectDialog::addClasses(const RBX::Reflection::ClassDescriptor* des
     if (descriptor->name != RBX::Name::declare<RBX::sDataModel>()) {
         RBX::Reflection::Metadata::Class* metadata = RBX::Metadata::Reflection::singleton()->lookup(*descriptor, false);
         AuthoringSettings& settings = AuthoringSettings::singleton();
-        bool show = metadata && (!metadata->unknown_131 || settings.showDepricatedObjects)
-            && (!metadata->unknown_132 || settings.showPreliminaryObjects) && metadata->unknown_130;
+        bool show = metadata && (!metadata->deprecated || settings.showDepricatedObjects)
+            && (!metadata->preliminary || settings.showPreliminaryObjects) && metadata->browsable;
         if (show) {
             boost::shared_ptr<RBX::Instance> instance;
             try {

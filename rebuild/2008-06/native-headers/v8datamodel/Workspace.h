@@ -44,14 +44,14 @@ namespace RBX
 		std::auto_ptr<MouseCommand> currentCommand;
 		std::auto_ptr<MouseCommand> stickyCommand;
 		UIEvent idleMouseEvent;
-		int unknown0x3cc;   // INFERRED type: Heartbeat onEvent 005a3470 post-increments it as the movement-key repeat count and stores 0
+		int movementKeyRepeatCount;   // INFERRED type: Heartbeat onEvent 005a3470 post-increments it as the movement-key repeat count and stores 0
 		bool isSimulating;
 		std::set<Script*> pendingScripts;
 		ScriptContext* scriptContext;
 		bool inMouselookMode;
 		mutable boost::shared_ptr<Camera> currentCamera;
 		boost::shared_ptr<Camera> cameraTemplate;
-		double unknown0x410, unknown0x418, unknown0x420;
+		double exeLoadTime, exeParseTime, exeJoinTime;
 		friend class DataModel;   // INFERRED: DataModel::loadContent 00579db0 stores the load/parse/join times into these three fields (donor: public exeLoadTime/exeParseTime/exeJoinTime)
 		// INFERRED: 005a00f0/005a0100/005a0110 read these three fields at +0x410/+0x418/+0x420;
 		// 005a0120 adds all three in the same order. Placeholder names (identity tier), bodies byte-proved.

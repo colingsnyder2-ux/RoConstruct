@@ -61,7 +61,7 @@ namespace RBX
 		bool inJointNotification;
 		int worldStepId;
 		IndexArray<Primitive, &Primitive::worldIndexFunc> primitives;
-		G3D::Array<Primitive*> unknownB8; // INFERRED: World() 005ea920 zeroes an Array at +0xb8 (element type and name)
+		G3D::Array<Primitive*> movingPrimitives; // INFERRED: World() 005ea920 zeroes an Array at +0xb8 (element type and name)
 		std::set<Joint*> breakableJoints; // +0xc4
 		int numJoints;
 		int numContacts;

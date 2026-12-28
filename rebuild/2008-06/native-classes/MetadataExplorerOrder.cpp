@@ -3,8 +3,8 @@
 
 int RBX::Reflection::Metadata::Class::explorerOrder() const
 {
-    if (unknown_150)
-        return unknown_150;
+    if (explorerOrderIndex)
+        return explorerOrderIndex;
     if (dynamic_cast<Class*>(getParent())) {
         if (dynamic_cast<Class*>(getParent())->explorerOrder())
             return 1;
@@ -16,8 +16,8 @@ namespace RBX {
 namespace Reflection {
 namespace Metadata {
 Class::Class()
-    : unknown_150(-1)
-    , unknown_154(0)
+    : explorerOrderIndex(-1)
+    , explorerImageIndex(0)
 {
 }
 }

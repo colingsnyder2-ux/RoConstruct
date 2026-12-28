@@ -7,7 +7,7 @@
 //   render3dSelect 00458e90 (`ret 8`, ICF-shared empty body), computeCameraOwnerExtents 005a2c30,
 //   cameraMoved 005a2d90, onExtentsChanged 005a2db0 -- all defined inline in v8datamodel/Workspace.h.
 //
-// Workspace.h now declares verifyCamera() (005a5710, analog name), `int unknown0x3cc` and the three-argument
+// Workspace.h now declares verifyCamera() (005a5710, analog name), `int movementKeyRepeatCount` and the three-argument
 // WorkspaceStatsItem ctor (batch 26), so setImageServerView 005a5890, render3dAdorn 005a59e0 and the helpers DrawAdorn
 // 005a0690 / for_each 005a1890 compile here. process 005a20e0 / onEvent 005a3470 (batch 28): v8datamodel/MouseCommand.h
 // declares `friend class Workspace;` (the protected MouseCommand slots are called directly) and v8datamodel/Camera.h
@@ -229,9 +229,9 @@ namespace RBX
 					MovementKeys keys;
 					userInput->getMovementKeys(keys);
 					if (keys.any())
-						getCamera()->moveWithKeys(keys, unknown0x3cc++);
+						getCamera()->moveWithKeys(keys, movementKeyRepeatCount++);
 					else
-						unknown0x3cc = 0;
+						movementKeyRepeatCount = 0;
 				}
 			}
 		}

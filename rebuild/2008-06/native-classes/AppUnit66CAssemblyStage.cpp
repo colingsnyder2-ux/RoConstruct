@@ -36,7 +36,7 @@ namespace RBX
 		  numContactsInKernel(0),
 		  throttling(false),
 		  uiStepId(-1),
-		  field1d8(0),
+		  wakePassId(0),
 		  externalBodyForceAdded(false),
 		  profilingCollision(new Profiling::CodeProfiler("Collision")),
 		  profilingWake(new Profiling::CodeProfiler("Wake")),

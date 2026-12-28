@@ -352,21 +352,21 @@ namespace RBX
 	// 005a00f0
 	double Workspace::getUnknown0x410() const
 	{
-		return unknown0x410;
+		return exeLoadTime;
 	}
 	// 005a0100
 	double Workspace::getUnknown0x418() const
 	{
-		return unknown0x418;
+		return exeParseTime;
 	}
 	// 005a0110
 	double Workspace::getUnknown0x420() const
 	{
-		return unknown0x420;
+		return exeJoinTime;
 	}
 	// 005a0120
 	double Workspace::getUnknownSum() const
 	{
-		return unknown0x420 + unknown0x418 + unknown0x410;
+		return exeJoinTime + exeParseTime + exeLoadTime;
 	}
 }

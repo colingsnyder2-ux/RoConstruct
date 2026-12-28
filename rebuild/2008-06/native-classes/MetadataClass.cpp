@@ -8,9 +8,9 @@ namespace Metadata {
 // 0041fb30: an unset (-1) index defers to the parent Class; the target keeps the bool-valued
 // recursion result (setne/movzx), so the expression is preserved as compiled.
 int Class::getImageIndex() const {
-    if (unknown_154 == -1)
+    if (explorerImageIndex == -1)
         return dynamic_cast<const Class*>(getParent()) && dynamic_cast<const Class*>(getParent())->getImageIndex();
-    return (std::max)(unknown_154, 0);
+    return (std::max)(explorerImageIndex, 0);
 }
 
 } // namespace Metadata

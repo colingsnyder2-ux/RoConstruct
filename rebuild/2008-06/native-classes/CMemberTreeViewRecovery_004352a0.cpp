@@ -21,11 +21,11 @@ void CMemberTreeView::addProperty(const RBX::Reflection::PropertyDescriptor* des
     RBX::Reflection::Metadata::Member* metadata = RBX::Metadata::Reflection::singleton()->lookup(*descriptor);
     if (metadata) {
         AuthoringSettings& settings = AuthoringSettings::singleton();
-        if (metadata->unknown_131 && !settings.showDepricatedObjects)
+        if (metadata->deprecated && !settings.showDepricatedObjects)
             return;
-        if (metadata->unknown_132 && !settings.showPreliminaryObjects)
+        if (metadata->preliminary && !settings.showPreliminaryObjects)
             return;
-        if (!metadata->unknown_130)
+        if (!metadata->browsable)
             return;
     }
     // INFERRED: original tests bIsPublic bit inline at descriptor+0x10 (bit 0)

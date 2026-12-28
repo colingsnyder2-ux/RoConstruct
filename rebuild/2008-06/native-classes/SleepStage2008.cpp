@@ -442,9 +442,9 @@ namespace RBX
 						{
 							if (externalBodyForceAdded || getState(other) != Sim::AWAKE)
 							{
-								if (other->sleepStepId != field1d8)
+								if (other->sleepStepId != wakePassId)
 								{
-									other->sleepStepId = field1d8;
+									other->sleepStepId = wakePassId;
 									other->sleepStepCount = depth + 1;
 									toWake.push_back(other);
 								}
@@ -460,19 +460,19 @@ namespace RBX
 		}
 	}
 
-	// 0064c6b0 (registry func_0064c6b0): ++field1d8, every assembly of the set marked (+0x44 pass id, +0x48 depth 0) and
+	// 0064c6b0 (registry func_0064c6b0): ++wakePassId, every assembly of the set marked (+0x44 pass id, +0x48 depth 0) and
 	// queued (std::deque<Assembly*>, push_back 00589330), then popped front first through 0064c470 with its depth reset
 	// to -1; externalBodyForceAdded (+0x1dc) cleared last; ~deque 0064fa10.
 	void SleepStage::wakeAssemblies(const AssemblySet& assemblies, int recurseDepth, Sim::AssemblyState state)
 	{
 		std::deque<Assembly*> toWake;
 
-		field1d8++;
+		wakePassId++;
 
 		for (AssemblySet::const_iterator it = assemblies.begin(); it != assemblies.end(); ++it)
 		{
 			Assembly* a = *it;
-			a->sleepStepId = field1d8;
+			a->sleepStepId = wakePassId;
 			a->sleepStepCount = 0;
 			toWake.push_back(a);
 		}

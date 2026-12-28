@@ -27,9 +27,9 @@ namespace RBX
 		G3D::RealTime parsed = G3D::System::time();
 		workspace->joinAllHack();
 		G3D::RealTime joined = G3D::System::time();
-		workspace->unknown0x410 = loaded - start;   // INFERRED: donor exeLoadTime (+0x410)
-		workspace->unknown0x418 = parsed - loaded;   // INFERRED: donor exeParseTime (+0x418)
-		workspace->unknown0x420 = joined - parsed;   // INFERRED: donor exeJoinTime (+0x420)
+		workspace->exeLoadTime = loaded - start;   // INFERRED: donor exeLoadTime (+0x410)
+		workspace->exeParseTime = parsed - loaded;   // INFERRED: donor exeParseTime (+0x418)
+		workspace->exeJoinTime = joined - parsed;   // INFERRED: donor exeJoinTime (+0x420)
 	}
 
 	// 00579f70

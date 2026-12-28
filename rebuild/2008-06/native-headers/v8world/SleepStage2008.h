@@ -121,7 +121,7 @@ namespace RBX
 		ContactList steppingContacts;                     // +0x1a0
 		ContactList touchingContacts;                     // +0x1ac
 		JointSet steppingJoints;                          // +0x1b8
-		int field1d8;                                     // +0x1d8 INFERRED: ctor zero; the wake pass id (0064c6b0 increments it,
+		int wakePassId;                                     // +0x1d8 INFERRED: ctor zero; the wake pass id (0064c6b0 increments it,
 		                                                  // 0064c470 compares / stores it at Clump +0x44)
 		bool externalBodyForceAdded;                      // +0x1dc INFERRED: ctor false, donor field
 	public:                                               // World 005ea920 sets the parent of all three

@@ -42,7 +42,7 @@ void CDeclarationView::setContent(const RBX::Reflection::Metadata::Item* item, c
         owner->put_innerHTML(CComBSTR(ownerName));
     }
     if (summaryDiv) {
-        CString summaryText(item ? item->unknown_134.c_str() : "");
+        CString summaryText(item ? item->summary.c_str() : "");
         CComPtr<IHTMLStyle> style;
         summaryDiv->get_style(&style);
         style->put_display(!summaryText.IsEmpty() ? CComBSTR("block") : CComBSTR("none"));
@@ -52,12 +52,12 @@ void CDeclarationView::setContent(const RBX::Reflection::Metadata::Item* item, c
     if (deprecatedElement) {
         CComPtr<IHTMLStyle> style;
         deprecatedElement->get_style(&style);
-        style->put_display(item && item->unknown_131 ? CComBSTR("block") : CComBSTR("none"));
+        style->put_display(item && item->deprecated ? CComBSTR("block") : CComBSTR("none"));
     }
     if (preliminaryElement) {
         CComPtr<IHTMLStyle> style;
         preliminaryElement->get_style(&style);
-        style->put_display(item && item->unknown_132 ? CComBSTR("block") : CComBSTR("none"));
+        style->put_display(item && item->preliminary ? CComBSTR("block") : CComBSTR("none"));
     }
 }
 

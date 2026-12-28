@@ -9,7 +9,7 @@ template<> const Name& FactoryProduct<Reflection::Metadata::Class, Reflection::M
     return Name::declare<Reflection::Metadata::sClass>();
 }
 namespace Reflection { namespace Metadata {
-Class::Class() : unknown_150(-1), unknown_154(0) {}
+Class::Class() : explorerOrderIndex(-1), explorerImageIndex(0) {}
 bool Class::askAddChild(const Instance* child) const
 {
     return dynamic_cast<const Members*>(child) != NULL;
@@ -18,12 +18,12 @@ void Classes::addClass(const ClassDescriptor& descriptor)
 {
     Class* found = static_cast<Class*>(findFirstChildByName(descriptor.name.toString()));
     if (found) {
-        found->unknown_130 = false;
+        found->browsable = false;
         return;
     }
     boost::shared_ptr<Class> item = Creatable<Instance>::create<Class>();
     item->setName(descriptor.name.toString());
-    item->unknown_130 = false;
+    item->browsable = false;
     item->setParent(this);
 }
 }}}

@@ -86,7 +86,7 @@ namespace RBX
 		// +0xac: insertPrimitive 005e98f0 stores the array size to Primitive +0x50 before Array::append 0059a190 (fastAppend);
 		// removePrimitive 005ea8b0 moves the last element into the slot and resizes (fastRemove).
 		IndexArray<Primitive, &Primitive::worldIndexFunc> primitives;   // +0xac
-		G3D::Array<Primitive*> unknownB8;                 // +0xb8 INFERRED: element type and name; the ctor zeroes an Array here
+		G3D::Array<Primitive*> movingPrimitives;                 // +0xb8 INFERRED: element type and name; the ctor zeroes an Array here
 		std::set<Joint*> breakableJoints;                 // +0xc4
 		int numJoints;                                    // +0xe4
 		int numContacts;                                  // +0xe8

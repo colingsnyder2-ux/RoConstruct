@@ -22,10 +22,10 @@ extern char sClasses[];
 class Item : public DescribedNonCreatable<Item, Instance, sItem> {
 public:
     Item();
-    bool unknown_130;
-    bool unknown_131;
-    bool unknown_132;
-    std::string unknown_134;
+    bool browsable;
+    bool deprecated;
+    bool preliminary;
+    std::string summary;
 };
 
 // Constructor 0040dba0 stores +0x150=-1, +0x154=0; the factory 0040dc70 allocates 0x158.
@@ -34,8 +34,8 @@ protected:
     virtual bool askAddChild(const Instance*) const;
 public:
     Class();
-    int unknown_150;
-    int unknown_154;
+    int explorerOrderIndex;
+    int explorerImageIndex;
     int getImageIndex() const; // 0041fb30; name provisional (result is the list/tree image index).
     int explorerOrder() const; // 004225b0
 };
