@@ -703,6 +703,17 @@ namespace RBX
 {
 	namespace RenderNew
 	{
+		static inline float maxOf(float a, float b)
+		{
+			return a > b ? a : b;
+		}
+
+		// Average of the three channels, summed blue first.
+		static inline float channelAverage(const G3D::Color3& colour)
+		{
+			return (colour.b + colour.g + colour.r) * 0.3333f;
+		}
+
 		// Sets the ambient light and directional lights from the current lighting settings.
 		// INFERRED name.
 		void RenderScene::updateLights(Ogre::VisualEngine* engine, bool useAllLights)
@@ -713,10 +724,10 @@ namespace RBX
 
 			sceneManager->setAmbientLight(Ogre::ColourValue(ambient.r, ambient.g, ambient.b));
 
-			float bottomAverage = (colorShiftBottom.b + colorShiftBottom.g + colorShiftBottom.r) * 0.3333f;
+			float bottomAverage = channelAverage(colorShiftBottom);
 			G3D::Color3 bottomShift(colorShiftBottom.r - bottomAverage, colorShiftBottom.g - bottomAverage,
 			    colorShiftBottom.b - bottomAverage);
-			float topAverage = (colorShiftTop.b + colorShiftTop.g + colorShiftTop.r) * 0.3333f;
+			float topAverage = channelAverage(colorShiftTop);
 			G3D::Color3 topShift(
 			    colorShiftTop.r - topAverage, colorShiftTop.g - topAverage, colorShiftTop.b - topAverage);
 
@@ -746,7 +757,7 @@ namespace RBX
 				{
 					light = sceneManager->getLight(name);
 				}
-				light->setCastShadows(effectSettings.stencilShadows());
+				light->setCastShadows(effectSettings.stencilShadows() != 0);
 
 				if (entity)
 				{
@@ -756,20 +767,20 @@ namespace RBX
 					if (!box.isNull())
 					{
 						Ogre::Vector3 size = box.getSize();
-						float extent = size.x > size.y ? size.x : size.y;
-						extent = size.z > extent ? size.z : extent;
-						radius = extent * 0.8585f * 1.3f;
-						Ogre::Vector3 boxCenter = box.getCenter();
-						center.x = boxCenter.x;
-						center.z = boxCenter.z;
+						radius = maxOf(size.z, maxOf(size.x, size.y)) * 0.8585f;
+						radius *= 1.3f;
+						center = box.getCenter();
 						center.y = box.getMinimum().y;
 					}
 				}
 
 				light->setType(Ogre::Light::LT_POINT);
 
-				G3D::Color3 diffuse = source.color * lightBrightness * G3D::Color3(lightingTerm0);
-				diffuse = diffuse + topShift * diffuse.length();
+				G3D::Color3 mainFactor(lightingTerm0);
+				G3D::Color3 diffuse = source.color;
+				diffuse = diffuse * lightBrightness * mainFactor;
+				float length = diffuse.length();
+				diffuse += topShift * length;
 				light->setDiffuseColour(diffuse.r, diffuse.g, diffuse.b);
 				light->setPosition(source.position.x * radius + center.x, source.position.y * radius + center.y,
 				    source.position.z * radius + center.z);
@@ -781,7 +792,10 @@ namespace RBX
 				{
 					float peak = std::max(specular.r, std::max(specular.g, specular.b));
 					if (peak < 0.5f)
-						specular *= 0.5f / peak;
+					{
+						float scale = 0.5f / peak;
+						specular *= scale;
+					}
 				}
 				else
 				{
@@ -826,12 +840,22 @@ namespace RBX
 				}
 				fill->setPosition(center * 2.0f - position);
 
-				G3D::Color3 fillColor =
-				    source.color * lightBrightness * 0.4f * G3D::Color3(lightingTerm2) * G3D::Color3(lightingTerm4);
-				fillColor = fillColor + bottomShift * fillColor.length();
-				fill->setDiffuseColour(Ogre::toColourValue(G3D::Color4(fillColor, 1.0f)));
-				G3D::Color3 fillSpecular = fillColor * G3D::Color3(lightingTerm3);
-				fill->setSpecularColour(fillSpecular.r, fillSpecular.g, fillSpecular.b);
+				G3D::Color3 fillColor;
+				{
+					G3D::Color3 baseColor = source.color;
+					baseColor = baseColor * lightBrightness;
+					G3D::Color3 scaleFactor(lightingTerm4);
+					G3D::Color3 diffuseFactor(lightingTerm2);
+					fillColor = baseColor * 0.4f * diffuseFactor * scaleFactor;
+				}
+				float length = fillColor.length();
+				fillColor += bottomShift * length;
+				fill->setDiffuseColour(Ogre::toColourValue(fillColor));
+				{
+					G3D::Color3 specularFactor(lightingTerm3);
+					G3D::Color3 fillSpecular = fillColor * specularFactor;
+					fill->setSpecularColour(fillSpecular.r, fillSpecular.g, fillSpecular.b);
+				}
 			}
 
 			G3D::Color3 ambientAverage = (lighting->ambientTop + lighting->ambientBottom) / 2.0f;

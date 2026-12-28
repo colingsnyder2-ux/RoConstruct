@@ -16,6 +16,8 @@
 #include "v8datamodel/UserController.h"
 #include "RenderStatsItem2008/RenderStatsItem2008.h"
 #include <OgreAnimation.h>
+#include <G3D/Log.h>
+#include "AppUnit500/RenderSpecData.h"
 #include <GLG3D/Win32Window.h>
 #include <GLG3D/DXCaps.h>
 #include "ViewG3D2008/ViewG3D2008.h"
@@ -240,7 +242,7 @@ namespace
 }
 
 // Draws one frame, guarding against reentry.
-void CRobloxWnd::draw(int arg)
+void CRobloxWnd::draw(bool arg)
 {
 	if (f89)
 		return;
@@ -682,8 +684,32 @@ void closeAfterGraphicsFailure()
 		::PostMessageA(wnd->m_hWnd, WM_COMMAND, 0x80f4, 0);
 }
 
-// INFERRED: 0045ba90 is CRobloxWnd::createRenderDevice; defined in OgreVisualEngine.cpp.
-extern "C" int __fastcall createG3DRenderDevice(void* self, int unusedEdx, int a1);
+// Creates and initializes the G3D render device for the given window.
+// INFERRED name.
+void CRobloxWnd::createRenderDevice(G3D::GWindow* window)
+{
+	adorn = window;
+	window->makeCurrent();
+	if (G3D::GLCaps::renderer() == "GDI Generic")
+	{
+		throw std::runtime_error(
+		    "This computer does not have correctly installed graphics drivers and is using the default Microsoft OpenGL implementation");
+	}
+	renderDevice.reset(new G3D::RenderDevice());
+	if (!renderDevice->init(adorn, G3D::Log::common()))
+	{
+		renderDevice.reset();
+		throw std::runtime_error("renderDevice->init failed");
+	}
+	RBX::Render::SpecData::glLoaded = true;
+	renderDevice->setSwapBuffersAutomatically(false);
+	if (f88)
+		renderDevice->enableAlphaWrite();
+	if (glGetError() != 0)
+	{
+		throw std::runtime_error("GL error creating RenderDevice");
+	}
+}
 
 // Creates the G3D window, render device and view for this window.
 // INFERRED name.
@@ -725,7 +751,7 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
 	}
 	try
 	{
-		createG3DRenderDevice(this, 0, (int)window);
+		createRenderDevice(window);
 	}
 	catch (std::exception& e)
 	{
@@ -1091,7 +1117,7 @@ namespace RBX
 } // 0045c600
 
 // Renders a frame with the Ogre path and saves a screenshot on Ctrl+G.
-void CRobloxWnd::doRender(int)
+void CRobloxWnd::doRender(bool)
 {
 	if (CRenderSettings::singleton().getShadowMode() == CRenderSettings::ShadowModeOff)
 		RBX::shadowsEnabled = false;

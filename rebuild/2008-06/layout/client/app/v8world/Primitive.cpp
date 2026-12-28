@@ -337,10 +337,28 @@ namespace RBX
 		}
 	}
 
+	// INFERRED: file-local views of the sleep state; newTouch is exact only when the status is read through members.
+	struct SleepInfoView
+	{
+		int state;
+	};
+	struct AssemblyView
+	{
+		char unknown0[0x18];
+		SleepInfoView* sleepInfo;
+		int getSleepStatus() const { return sleepInfo ? sleepInfo->state : 0; }
+	};
+	struct ClumpView
+	{
+		char unknown0[0x24];
+		AssemblyView* assembly;
+		int getSleepStatus() const { return assembly->getSleepStatus(); }
+	};
+
 	// INFERRED: file-local helper. Awake test of the assembly via the clump (+0x24) and SleepInfo (+0x18): AWAKE 3, RECURSIVE_WAKE_PENDING 1, WAKE_PENDING 2 in that order (005e74e3, same as 0064bc60).
 	static inline bool clumpIsMoving(Clump* clump)
 	{
-		int state = AssemblyLayout::getSleepStatus(reinterpret_cast<AssemblyLayout::ClumpFields*>(clump)->assembly);
+		int state = reinterpret_cast<ClumpView*>(clump)->getSleepStatus();
 		return state == 3 || state == 1 || state == 2;
 	}
 
@@ -475,10 +493,7 @@ namespace RBX
 	// 0.01f 0082748c. Not exact: only the x87 operand order of the three c + r adds differs (target x: r + c, y/z: c + r).
 	Extents Primitive::computeFuzzyExtents() const
 	{
-		const G3D::Matrix3& rotation = body->getCoordinateFrame().rotation;
-		const G3D::Vector3& translation = body->getCoordinateFrame().translation;
-
-		Extents extents = Extents::fromCenterCorner(translation, geometry->getCenterToCorner(rotation));
+		Extents extents = Extents::fromCenterCorner(body->getCoordinateFrame().translation, geometry->getCenterToCorner(body->getCoordinateFrame().rotation));
 		extents.expand(0.01f);
 
 		return extents;

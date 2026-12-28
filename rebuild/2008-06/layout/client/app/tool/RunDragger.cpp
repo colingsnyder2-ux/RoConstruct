@@ -408,7 +408,7 @@ namespace RBX
 		G3D::Plane plane = dragExtents.getPlane(dragSurface);
 		Math::intersectRayPlane(rayInDrag, plane, dragHitLocal);
 		G3D::Vector3 clipped = dragHitLocal.clamp(dragExtents.min() * 100.0f, dragExtents.max() * 100.0f);
-		dragCoord.translation += snapInfo.hitWorld - dragCoord.pointToWorldSpace(clipped);
+		dragCoord.translation = (dragCoord.translation - dragCoord.pointToWorldSpace(clipped)) + snapInfo.hitWorld;
 		dragPart.lock()->setCoordinateFrame(dragCoord);
 		return snapDragPart();
 	}

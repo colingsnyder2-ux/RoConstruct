@@ -305,18 +305,9 @@ namespace RBX
 			{
 				boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > v =
 				    value.cast<boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > >();
-				if (!v)
-				{
-					lua_createtable(L, 0, 0);
-					return 1;
-				}
-				lua_createtable(L, (int)v->size(), 0);
-				int i = 0;
-				for (std::vector<boost::shared_ptr<Instance> >::const_iterator it = v->begin(); it != v->end(); ++it)
-				{
-					ObjectBridge::push(L, *it);
-					lua_rawseti(L, -2, ++i);
-				}
+				if (v)
+					return pushTable(v->begin(), v->end(), L);
+				lua_createtable(L, 0, 0);
 				return 1;
 			}
 			return 0;

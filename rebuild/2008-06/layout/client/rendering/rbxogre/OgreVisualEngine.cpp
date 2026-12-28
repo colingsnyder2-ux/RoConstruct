@@ -21,8 +21,6 @@
 #include <d3d9.h>
 #include "OgreRbx/RbxEntity2008.h"
 #include "AppUnit67C_2008/RbxSubEntity2008.h"
-#include <G3D/Log.h>
-#include "GLG3D/RenderDevice.h"
 
 namespace Ogre
 {
@@ -122,18 +120,18 @@ namespace Ogre
 	FrameHistory::FrameHistory() : count(0) {}
 
 	// 0071f210 (ICF-folded getter, INFERRED name): returns the frame count at +0x0; RbxEntity 0067daf0 calls it.
-	int FrameHistory::getCount() const
+	__declspec(noinline) int FrameHistory::getCount() const
 	{
 		return count;
 	}
 
-	void FrameHistory::push(const Frame& frame)
+	__declspec(noinline) void FrameHistory::push(const Frame& frame)
 	{
 		frames[count % 100] = frame;
 		++count;
 	}
 
-	FrameHistory::Frame* FrameHistory::get(int ago)
+	__declspec(noinline) FrameHistory::Frame* FrameHistory::get(int ago)
 	{
 		int index = count - ago - 1;
 		return &frames[index % 100];
@@ -650,55 +648,5 @@ namespace Ogre
 	ColourValue toColourValue(const G3D::Color4& colour)
 	{
 		return ColourValue(colour.r, colour.g, colour.b, colour.a);
-	}
-}
-
-static G3D::GWindow* currentWindow = 0;
-static bool renderDeviceCreated = false;
-
-struct RenderDeviceOwner
-{
-	char pad0[0x88];
-	bool alphaWrite;
-	char pad1[0xa4 - 0x89];
-	G3D::GWindow* window;
-	char pad2[4];
-	G3D::RenderDevice* renderDevice;
-};
-
-extern "C" void __fastcall createG3DRenderDevice(RenderDeviceOwner* self, int unusedEdx, G3D::GWindow* window)
-{
-	self->window = window;
-	if (currentWindow != window)
-	{
-		(*(void(__thiscall**)(void*))(*(char**)window + 0x98))(window);
-		currentWindow = window;
-	}
-	if (G3D::GLCaps::renderer() == "GDI Generic")
-	{
-		std::string msg(
-		    "This computer does not have correctly installed graphics drivers and is using the default Microsoft OpenGL implementation");
-		throw std::runtime_error(msg);
-	}
-	G3D::RenderDevice* dev = new G3D::RenderDevice();
-	G3D::RenderDevice* old = self->renderDevice;
-	if (dev != old && old)
-		delete old;
-	self->renderDevice = dev;
-	if (!self->renderDevice->init(self->window, G3D::Log::common()))
-	{
-		delete self->renderDevice;
-		self->renderDevice = 0;
-		std::string msg("renderDevice->init failed");
-		throw std::runtime_error(msg);
-	}
-	renderDeviceCreated = true;
-	self->renderDevice->setSwapBuffersAutomatically(false);
-	if (self->alphaWrite)
-		self->renderDevice->enableAlphaWrite();
-	if (glGetError() != 0)
-	{
-		std::string msg("GL error creating RenderDevice");
-		throw std::runtime_error(msg);
 	}
 }

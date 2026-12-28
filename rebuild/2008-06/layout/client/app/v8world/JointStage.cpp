@@ -287,8 +287,9 @@ namespace RBX
 
 	void RunningAverageState::update(const G3D::CoordinateFrame& cofm, float radius)
 	{
-		position = position * 0.75f + cofm.translation * 0.25f;
-		angles = angles * 0.75f + Quaternion(cofm.rotation) * (radius * 0.25f);
+		float weightNew = 1.0f - 0.75f;
+		position = 0.75f * position + weightNew * cofm.translation;
+		angles = (angles * 0.75f) + (Quaternion(cofm.rotation) * (weightNew * radius));
 	}
 
 	// Reports whether a body has stayed within tolerance of its average pose.
