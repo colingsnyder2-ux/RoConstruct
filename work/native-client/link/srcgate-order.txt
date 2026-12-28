@@ -406,5 +406,4 @@ libraries_jpeg_jquant2.cpp.obj
 libraries_scintilla_ScintillaCtrl.cpp.obj
 libraries_scintilla_ScintillaDocView.cpp.obj
 libraries_zlib_crc32.cpp.obj
-client_app_v8tree_ServiceFind.cpp.obj
 client_rendering_renderlib_EffectSettings.cpp.obj
