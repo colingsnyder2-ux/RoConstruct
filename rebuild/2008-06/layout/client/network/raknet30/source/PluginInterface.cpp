@@ -2,7 +2,7 @@
 // RakNet library: default no-op hooks for network plugins.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "PluginInterface.h"
-#include "LocalBackpack2008/LocalBackpack2008.h"
+#include "v8datamodel/LocalBackpack.h"
 #include "util/Name.h"
 
 PluginInterface::~PluginInterface()

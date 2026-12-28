@@ -1,7 +1,7 @@
 // RbxSceneNode.cpp
 // Ogre scene node that holds many transforms and bounding spheres for batched objects.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "OgreRbxNode/RbxSceneNode2008.h"
+#include "OgreRbx/RbxSceneNode.h"
 #include <OgreSceneManager.h>
 
 namespace Ogre

@@ -1,3 +1,5 @@
+// Object.inl
+// Shared declarations of Object.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "util/Object.h"

@@ -1,8 +1,8 @@
 // StandardOut.cpp
 // Message output to the standard log and listeners, including exception reporting.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "leaves2008/StandardOut2008.h"
-#include "leaves2008/Log2008.h"
+#include "util/standardout.h"
+#include "util/Log.h"
 #include <G3D/format.h>
 
 namespace RBX

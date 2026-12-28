@@ -1,9 +1,9 @@
 // RbxFont.cpp
 // Bitmap font loading and text quad layout.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "OgreRbx/VRbxFont2008.h"
-#include "OgreRbx/VisualEngine2008.h"
-#include "OgreRbxNode/TwoDManager2008.h"
+#include "OgreRbx/VRbxFont.h"
+#include "OgreRbx/VisualEngine.h"
+#include "OgreRbx/TwoDManager.h"
 #include <OgreTextureManager.h>
 #include "G3D/BinaryInput.h"
 #include "G3D/fileutils.h"

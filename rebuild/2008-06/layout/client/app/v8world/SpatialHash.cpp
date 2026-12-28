@@ -4,7 +4,7 @@
 #include "v8world/SpatialHash.h"
 #include "v8world/Primitive.h"
 #include "v8world/Contact.h"
-#include "v8world/ContactManager2008.h"
+#include "v8world/ContactManager.h"
 #include <G3D/AABox.h>
 #include <G3D/CollisionDetection.h>
 

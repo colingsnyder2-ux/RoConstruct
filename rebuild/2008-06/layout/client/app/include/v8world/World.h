@@ -6,6 +6,7 @@
 #include <boost/scoped_ptr.hpp>
 #include <G3D/Array.h>
 #include "v8world/IWorldStage.h"
+#include "v8world/CleanStage.h"
 #include "v8world/Primitive.h"
 #include "util/IndexArray.h"
 #include "util/Events.h"
@@ -199,6 +200,7 @@ namespace RBX
 		int get_78();
 		int get_7c();
 		void stepPhysics(class Assembly* assembly);
+		void notifyAssemblyPhysics(Assembly* a, bool on);
 		void processGeometry(class Geometry* geometry, class Filter* filter);
 	};
 }

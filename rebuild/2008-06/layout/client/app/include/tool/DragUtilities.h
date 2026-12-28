@@ -1,7 +1,6 @@
 // DragUtilities.h
 // Declares DragUtilities.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <G3D/Array.h>
 #include <G3D/Vector3.h>
@@ -45,11 +44,7 @@ namespace RBX
 		static void instancesToParts(const std::vector<Instance*>& instances, std::vector<boost::weak_ptr<PartInstance>>& parts);
 		static World* partsToPrimitives(const std::vector<boost::weak_ptr<PartInstance>>& parts, G3D::Array<Primitive*>& primitives);
 		static Extents computeExtents(const std::vector<boost::weak_ptr<PartInstance>>& parts);
-		static bool hitObjectOrPlane(
-			const ContactManager& contactManager,
-			const G3D::Ray& unitSearchRay,
-			const G3D::Array<Primitive*>* ignorePrims,
-			G3D::Vector3& hit);
+		static bool hitObjectOrPlane(const ContactManager& contactManager, const G3D::Ray& unitSearchRay, const G3D::Array<Primitive*>* ignorePrims, G3D::Vector3& hit);
 		static bool anyPartAlive(const std::vector<boost::weak_ptr<PartInstance>>& parts);
 		static void getPrimitives2(boost::shared_ptr<Instance>, std::vector<Primitive*>&);
 		static void getPrimitives(const Instance*, std::vector<Primitive*>&);

@@ -1,7 +1,6 @@
 // ReplicatorMarker.h
 // Declares Marker.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "reflection/reflection.h"
 #include "util/Object.h"

@@ -1,7 +1,6 @@
 // XmlElement.h
 // Declares XmlNameValuePair, ValueType, XmlAttribute and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <map>
 #include "util/Name.h"

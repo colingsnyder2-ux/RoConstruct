@@ -1,7 +1,6 @@
 // GroupDragTool.h
 // Declares GroupDragTool.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8datamodel/MouseCommand.h"
 #include "tool/MegaDragger.h"
@@ -27,11 +26,7 @@ namespace RBX
 		virtual MouseCommand* onMouseUp(const UIEvent& uiEvent);
 		virtual const std::string getCursorName() const;
 
-		GroupDragTool(
-			PartInstance* mousePart,
-			const G3D::Vector3& hitPointWorld,
-			const std::vector<boost::weak_ptr<PartInstance>>& partArray,
-			Workspace* workspace);
+		GroupDragTool(PartInstance* mousePart, const G3D::Vector3& hitPointWorld, const std::vector<boost::weak_ptr<PartInstance>>& partArray, Workspace* workspace);
 		virtual ~GroupDragTool();
 	};
 }

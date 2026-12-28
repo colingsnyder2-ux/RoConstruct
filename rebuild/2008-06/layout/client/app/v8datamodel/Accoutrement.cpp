@@ -4,7 +4,7 @@
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/JointInstance.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "tool/DragUtilities.h"
 #include "Network/Players.h"
 #include "ActiveDocView.h"

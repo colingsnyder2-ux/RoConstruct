@@ -1,11 +1,11 @@
 // Filters.cpp
 // Ray hit-test filters that decide which parts block picking and camera rays.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8datamodel/Filters2008.h"
+#include "v8datamodel/Filters.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/ModelInstance.h"
 #include "Network/Players.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "v8tree/InstanceAncestry.h"
 
 namespace RBX

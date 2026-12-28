@@ -1,7 +1,6 @@
 // NormalId.h
 // Declares NormalId.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <G3D/Vector3.h>
 #include <G3D/Matrix3.h>

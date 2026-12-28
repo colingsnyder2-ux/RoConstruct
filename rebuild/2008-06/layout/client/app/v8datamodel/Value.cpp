@@ -3,7 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Value.h"
 #include "util/Sound.h"
-#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h" // first: MFC/ATL before windows.h; CLuaFunction
+#include "LuaHtmlBinder.h" // first: MFC/ATL before windows.h; CLuaFunction
 #include "LuaArgs.h"
 #include "v8datamodel/DataModel.h"
 #include "script/ScriptContext.h"

@@ -1,7 +1,6 @@
 // Association.h
 // Declares Association, Item, TItem.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <vector>
 
@@ -23,14 +22,14 @@ namespace RBX
 		{
 		public:
 			T t;
-
+  
 		public:
 			TItem();
 		};
 
 	private:
 		std::vector<Item*> items;
-
+  
 	public:
 		~Association()
 		{
@@ -43,7 +42,7 @@ namespace RBX
 				it++;
 			}
 		}
-
+  
 	private:
 		static size_t& count();
 
@@ -58,3 +57,5 @@ namespace RBX
 		void remove();
 	};
 }
+// 2008-06 native header port of rbxgs App/include/util/Association.h (2007 text). Kept only because every dependent exact native unit
+// compiles to an identical object with it in native-headers (proof: work/donorfree-route/header_port_proof.json).

@@ -1,7 +1,6 @@
 // LuaAtomicClasses.h
 // Declares Lua, CoordinateFrameBridge, Vector3Bridge and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8datamodel/BrickColor.h"
 #include "lua/LuaBridge.h"
@@ -20,7 +19,7 @@ namespace RBX
 
         private:
             static const luaL_Reg classLibrary[4];
-
+  
         public:
             static void registerClassLibrary(lua_State* L)
             {
@@ -31,7 +30,7 @@ namespace RBX
             {
                 pushNewObject(L, CF);
             }
-
+        
         private:
             static int newCoordinateFrame(lua_State* L);
             static int fromEulerAnglesXYZ(lua_State* L);
@@ -67,7 +66,7 @@ namespace RBX
             {
                 pushNewObject(L, color);
             }
-
+  
         private:
             static int newVector3(lua_State* L);
             static int on_add(lua_State* L);
@@ -81,7 +80,7 @@ namespace RBX
         {
         private:
             static const luaL_Reg classLibrary[2];
-
+        
         public:
             static void registerClassLibrary(lua_State* L)
             {
@@ -101,14 +100,14 @@ namespace RBX
         {
         private:
             static const luaL_Reg classLibrary[13];
-
+        
         public:
             static void registerClassLibrary(lua_State* L)
             {
                 luaL_register(L, className, classLibrary);
                 lua_pop(L, 1);
             }
-
+            
         private:
             static int newBrickColor(lua_State* L);
             static int randomBrickColor(lua_State* L);

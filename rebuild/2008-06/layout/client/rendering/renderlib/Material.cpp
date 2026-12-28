@@ -1,8 +1,8 @@
 // Material.cpp
 // Render materials made of detail levels with textures, color and shine.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "RenderLib/Material2008.h"
-#include "RenderLib/TextureProxy2008.h"
+#include "RenderLib/Material.h"
+#include "RenderLib/TextureProxy.h"
 #include <OgreMaterialManager.h>
 #include <OgreLogManager.h>
 

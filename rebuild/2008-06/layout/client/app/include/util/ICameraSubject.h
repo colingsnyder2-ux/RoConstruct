@@ -1,7 +1,6 @@
 // ICameraSubject.h
 // Declares __declspec.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <g3d/coordinateframe.h>
 #include "util/ILocation.h"

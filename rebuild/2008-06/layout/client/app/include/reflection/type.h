@@ -1,7 +1,6 @@
 // type.h
 // Declares Type, RefType, Value and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <boost/any.hpp>
 #include <typeinfo>
@@ -17,7 +16,7 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		typedef std::vector<class Value> ValueCollection;
+        typedef std::vector<class Value> ValueCollection;
 
 		class Type : public Descriptor
 		{
@@ -80,6 +79,7 @@ namespace RBX
 		public:
 			Value();
 
+			// Value constructors 0042d200/0042d240/0042d280 take const references.
 			template<typename ValueType>
 			Value(const ValueType& value)
 				: _type(&Type::singleton<typename ValueType>()),
@@ -149,13 +149,13 @@ namespace RBX
 				this->value = value;
 			}
 		public:
-			Value& sub_005ad270(const std::vector<RBX::Reflection::Value>& v);   // INFERRED: 005ad270, placeholder name
+			Value& sub_005ad270(const std::vector<RBX::Reflection::Value>& v);   // INFERRED: 005ad270, placeholder name (identity tier), body byte-proved (Inferred_005ad270.cpp)
 		public:
-			Value& sub_00443590(const std::string& v);   // INFERRED: 00443590, placeholder name
+			Value& sub_00443590(const std::string& v);   // INFERRED: 00443590, placeholder name (identity tier), body byte-proved (Inferred_00443590.cpp)
 		public:
-			Value& sub_00584750(const G3D::CoordinateFrame& cf);   // INFERRED: 00584750, placeholder name
+			Value& sub_00584750(const G3D::CoordinateFrame& cf);   // INFERRED: 00584750, placeholder name (identity tier), body byte-proved (Inferred_00584750.cpp)
 		public:
-			double sub_005641e0() const;   // INFERRED: 005641e0, placeholder name
+			double sub_005641e0() const;   // INFERRED: 005641e0, placeholder name (identity tier), body byte-proved (Inferred_005641e0.cpp)
 		};
 
 		class SignatureDescriptor

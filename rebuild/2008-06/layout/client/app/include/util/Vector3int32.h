@@ -1,7 +1,6 @@
 // Vector3int32.h
 // Declares Vector3int32.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <G3D/Vector3.h>
 
@@ -13,7 +12,7 @@ namespace RBX
 		int x;
 		int y;
 		int z;
-
+ 
 	public:
 		Vector3int32() : x(0), y(0), z(0) {}
 		Vector3int32(int x, int y, int z) : x(x), y(y), z(z) {}
@@ -33,7 +32,7 @@ namespace RBX
 
 		bool operator==(const Vector3int32& other) const
 		{
-			return
+			return 
 				this->x == other.x &&
 				this->y == other.y &&
 				this->z == other.z;
@@ -41,7 +40,7 @@ namespace RBX
 
 		bool operator!=(const Vector3int32& other) const
 		{
-			return
+			return 
 				this->x != other.x ||
 				this->y != other.y ||
 				this->z != other.z;

@@ -1,7 +1,7 @@
 // EffectSettings.cpp
 // Chooses which visual effects and lights to use for the current detail level.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "AppUnit504/RenderEffects.h"
+#include "RenderLib/RenderEffects.h"
 
 bool compareLights(const G3D::GLight& A, const G3D::GLight& B);
 

@@ -1,8 +1,8 @@
 // RbxSky.cpp
 // Ogre sky: stars, sun, moon and background colour driven by time-of-day lighting.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "OgreRbx/RbxSky2008.h"
-#include "OgreRbx/VisualEngine2008.h"
+#include "OgreRbx/RbxSky.h"
+#include "OgreRbx/VisualEngine.h"
 #include <OgreSceneManager.h>
 #include <OgreBillboardSet.h>
 #include <OgreBillboard.h>

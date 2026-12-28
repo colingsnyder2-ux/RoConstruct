@@ -8,7 +8,7 @@
 #include "tool/MegaDragger.h"
 #include "tool/AxisMoveGrid.h"
 #include "v8datamodel/Selection.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "v8tree/ServiceFind.h"
 
 namespace RBX

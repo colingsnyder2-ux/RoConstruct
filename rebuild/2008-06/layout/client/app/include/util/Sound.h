@@ -1,7 +1,6 @@
 // Sound.h
 // Declares FMOD, SoundType, Soundscape and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "util/ContentProvider.h"
 #include "util/RunStateOwner.h"

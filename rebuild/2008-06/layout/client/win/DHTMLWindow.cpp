@@ -1,10 +1,10 @@
 // DHTMLWindow.cpp
 // Script-controlled HTML window; marshals calls from script threads to the UI thread.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "AppLeaves2008/DHTMLWindow2008.h"
+#include "DHTMLWindow.h"
 #include "CContent.h"
-#include "Network/Client2008.h"
-#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h" // CLuaHtmlView (CHtmlView base, CLuaFunction pointer +0xfc)
+#include "Network/Client.h"
+#include "LuaHtmlBinder.h" // CLuaHtmlView (CHtmlView base, CLuaFunction pointer +0xfc)
 #include "v8datamodel/Workspace.h"
 
 char sDHTMLWindowService[] = "HtmlService";

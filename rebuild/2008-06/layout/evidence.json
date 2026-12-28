@@ -1038,7 +1038,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ICharacterSubject.cpp": {
   "source": "rebuild/2008-06/native-classes/ICharacterSubject.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/vector2-noinline"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
   },
   "notes": [
    {

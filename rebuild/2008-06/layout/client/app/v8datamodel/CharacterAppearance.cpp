@@ -3,7 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/BrickColor.h"
 #include "v8datamodel/PartInstance.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "Network/Players.h"
 
 #include "v8datamodel/ModelInstance.h" // complete type for the askSetParent dynamic_cast

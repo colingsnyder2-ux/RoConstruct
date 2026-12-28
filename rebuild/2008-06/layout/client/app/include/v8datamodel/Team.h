@@ -1,7 +1,6 @@
 // Team.h
 // Declares Team.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Instance.h"
 #include "v8datamodel/BrickColor.h"

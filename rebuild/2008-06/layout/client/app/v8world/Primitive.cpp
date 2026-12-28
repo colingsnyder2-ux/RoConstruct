@@ -5,7 +5,7 @@
 #include "v8world/Contact.h"
 #include "v8world/AssemblyLayout.h"
 #include "v8world/IMoving.h"
-#include "v8world/World2008.h"
+#include "v8world/World.h"
 #include "v8world/Primitive.h"
 #include "v8kernel/Constants.h"
 #include "v8world/Ball.h"

@@ -14,7 +14,7 @@
 #include "InsertModelFromRobloxVerb.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "Network/Players.h"
-#include "ViewG3D2008/ViewG3D2008.h"
+#include "rbxview/ViewG3D.h"
 #include "CameraHistory.h"
 #include "ActiveDocument.h"
 #include "ApplicationBaseUrl.h"

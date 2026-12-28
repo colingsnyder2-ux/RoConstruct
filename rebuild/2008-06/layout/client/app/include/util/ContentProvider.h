@@ -1,7 +1,6 @@
 // ContentProvider.h
 // Declares ContentRequest, ContentProvider, HttpRequestType and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #define MD5HASHER_HEADER_DECLARES_CONVERTTOLEGACYHASH
 #include "util/ContentId.h"
@@ -57,7 +56,7 @@ namespace RBX
 		public:
 			std::string url;
 			boost::posix_time::ptime expiration;
-
+		  
 		public:
 			FailedUrl(const char* url);
 			bool expired() const;
@@ -70,7 +69,7 @@ namespace RBX
 		boost::mutex contentCacheMutex;                    // +0x170
 		std::map<ContentId, CachedContent> contentCache;   // +0x178
 		boost::scoped_ptr<worker_thread> requestProcessor; // +0x198 (INFERRED: no assetFolderPath member in 2008)
-
+	  
 	public:   // INFERRED: registry names ??0ContentProvider@RBX@@QAE@XZ 00562c30 / ??1ContentProvider@RBX@@UAE@XZ 00562e60 are public (was private: E/A spellings never bound to the exe symbols)
 		ContentProvider();
 		virtual ~ContentProvider();
@@ -100,7 +99,7 @@ namespace RBX
 		std::string findAsset(ContentId contentId);
 		std::string findHashFile(ContentId contentId);
 		bool registerFile(CachedContent* item);
-
+	  
 	public:
 		static ContentProvider& singleton()
 		{
@@ -118,12 +117,13 @@ namespace RBX
 		virtual void addData(std::istream& data) = 0;
 		virtual void addData(const std::string& data) = 0;
 		virtual void addData(const char* data, size_t nBytes) = 0;
-
+		
 		virtual std::string toString() = 0;
 		virtual const char* c_str() = 0;
 
 	public:
 		static MD5Hasher* create();
+		// INFERRED: 0055bf20 (called only by TextXmlParser::parse 0058f6c0); donor/2007 MD5Hasher::convertToLegacyHash.
 		static std::string convertToLegacyHash(std::string hash);
 	};
 }

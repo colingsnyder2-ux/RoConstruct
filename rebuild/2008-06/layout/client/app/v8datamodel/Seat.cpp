@@ -3,7 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Seat.h"
 #include "v8datamodel/JointInstance.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "v8world/AssemblyLayout.h"
 #include "v8datamodel/Workspace.h"
 

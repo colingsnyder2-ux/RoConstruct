@@ -5,7 +5,7 @@
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/PartInstance.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "Network/Players.h"
 #include "v8tree/ServiceFind.h"
 

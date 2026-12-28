@@ -1,7 +1,6 @@
 // GuiDraw.h
 // Declares GuiDrawImage.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "gui/Gui.h"
 #include "gui/Widget.h"
@@ -20,12 +19,7 @@ namespace RBX
 		mutable G3D::Vector2 size;
 
 	private:
-		void draw(
-			Adorn* adorn,
-			G3D::ReferenceCountedPointer<TextureProxyBase> texture,
-			const Rect& rect,
-			const G3D::Color4& behind,
-			const G3D::Color4& inFront);
+		void draw(Adorn* adorn, G3D::ReferenceCountedPointer<TextureProxyBase> texture, const Rect& rect, const G3D::Color4& behind, const G3D::Color4& inFront);
 		void setImageFromName(Adorn* adorn, const std::string& name);
 	public:
 		GuiDrawImage(Adorn* adorn, const std::string& name)

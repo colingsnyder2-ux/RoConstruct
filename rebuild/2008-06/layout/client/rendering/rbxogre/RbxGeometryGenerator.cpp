@@ -1,12 +1,12 @@
 // RbxGeometryGenerator.cpp
 // Creates Ogre submeshes and hardware buffers from generated geometry.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "OgreRbx/GeometryCreate2008.h"
+#include "OgreRbx/GeometryCreate.h"
 #include <OgreHardwareBufferManager.h>
-#include "OgreRbx/GeometryBuilder2008.h"
+#include "OgreRbx/GeometryBuilder.h"
 #include <OgreRoot.h>
 #include <OgreRenderSystem.h>
-#include "OgreRbx/RbxSubMesh2008.h"
+#include "OgreRbx/RbxSubMesh.h"
 #include <OgreLogManager.h>
 #include <OgreStringConverter.h>
 #include <OgreMeshManager.h>

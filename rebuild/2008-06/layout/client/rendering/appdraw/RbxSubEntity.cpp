@@ -1,9 +1,9 @@
 // RbxSubEntity.cpp
 // Ogre sub-entity with per-level-of-detail meshes and stencil shadow volumes.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "AppUnit67C_2008/RbxSubEntity2008.h"
-#include "OgreRbxNode/RbxSceneNode2008.h"
-#include "OgreRbx/RbxSubMesh2008.h"
+#include "OgreRbx/RbxSubEntity.h"
+#include "OgreRbx/RbxSceneNode.h"
+#include "OgreRbx/RbxSubMesh.h"
 #include <OgreEntity.h>
 #include <OgreCamera.h>
 #include <OgreLight.h>

@@ -1,7 +1,6 @@
 // Utilities.h
 // Declares CopyOnWrite, StringConverter, Parent and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <string>
 #include <boost/noncopyable.hpp>
@@ -14,7 +13,7 @@ namespace RBX
 	{
 	private:
 		boost::shared_ptr<T> object;
-
+	  
 	public:
 		CopyOnWrite(const T& object)
 			: object(new T(object))
@@ -80,7 +79,7 @@ namespace RBX
 	private:
 		Class* first;
 		Class* last;
-
+	  
 	public:
 		Parent()
 			: first(NULL),
@@ -128,7 +127,7 @@ namespace RBX
 
 	private:
 		Class* next;
-
+	  
 	protected:
 		Sibling(Class*);
 		Sibling()

@@ -3,7 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define _ATL_APARTMENT_THREADED
 #include "CBrowserViewExternal.h"
-#include "AppUnit410/BrowserViewExternalApp.h"
+#include "BrowserViewExternalApp.h"
 #include "CBrowserView.h"
 #include "CBrowserDoc.h"
 #include <SensAPI.h>

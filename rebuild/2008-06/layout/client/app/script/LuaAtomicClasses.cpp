@@ -2,13 +2,13 @@
 // Lua bindings for Color3, Vector3, BrickColor, CFrame, Enums, instances, properties and signals.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "G3D/Quat.h"
-#include "LuaBridge2008/LuaEnumBridge2008.h"
-#include "LuaBridge2008/LuaSignalBridge2008.h"
-#include "LuaBridge2008/LuaArguments2008.h"
+#include "script/LuaEnumBridge.h"
+#include "script/LuaSignalBridge.h"
+#include "script/LuaArguments.h"
 #include "util/Sound.h"
 #include "v8datamodel/DataModel.h"
 #include "gui/Gui.h"
-#include "AppLeaves2008/DHTMLWindow2008.h"
+#include "DHTMLWindow.h"
 #include "LuaAtomicClassTags.h"
 #include "v8tree/InstanceAncestry.h"
 #include "v8datamodel/Stats.h"

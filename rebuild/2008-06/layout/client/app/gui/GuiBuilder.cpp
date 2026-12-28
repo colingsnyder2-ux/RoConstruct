@@ -2,10 +2,10 @@
 // In-game GUI: builds the menus, HUD panels, chat menu and stats overlays.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/EquationDisplay.h"
-#include "Network/Client2008.h"
+#include "Network/Client.h"
 #include "gui/WidgetChat.h"
 #include "util/Sound.h"
-#include "GuiHud2008/GuiBuilder2008.h"
+#include "gui/GuiBuilder.h"
 #include "gui/HealthHud.h"
 #include "gui/ScoreHud.h"
 #include "gui/ChatOutput.h"

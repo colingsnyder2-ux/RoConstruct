@@ -1,7 +1,7 @@
 // PropGrid.cpp
 // Property grid item types for vectors, enums, colors, bools, references and content files.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "PropertyGridItems2008.h"
+#include "PropertyGridItems.h"
 #include "RobloxResource.h"
 #include "script/Script.h"
 #include "CRobloxApp.h"
@@ -11,7 +11,7 @@
 #include "util/ImageContent.h"
 #include "CSettingsPropGrid.h"
 #include "v8datamodel/Selection.h"
-#include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
+#include "LuaHtmlBinder.h"
 #include "v8tree/PropertyChanged.h"
 #include "CameraHistory.h"
 #include "v8tree/ServiceFind.h"

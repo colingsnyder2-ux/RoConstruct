@@ -1,7 +1,7 @@
 // Lighting.cpp
 // The Lighting service: ambient colours, time of day, shadows and the Sky child.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8datamodel/Lighting2008.h"
+#include "v8datamodel/Lighting.h"
 #include "v8datamodel/Sky.h"
 #include "util/RunStateOwner.h"
 #include "v8tree/ServiceFind.h"

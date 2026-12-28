@@ -1,7 +1,6 @@
 // Explosion.h
 // Declares Explosion.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "util/RunStateOwner.h"
 #include "util/IRenderable.h"

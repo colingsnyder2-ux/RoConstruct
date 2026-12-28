@@ -1,19 +1,19 @@
 // ViewRbxGfx.cpp
 // The 3D view of a data model: scene, materials, skybox, lighting and part and decal chunks.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "OgreRbx/OgreException2008.h"
+#include "OgreRbx/OgreException.h"
 #include <winsock2.h>
-#include "RenderLib/ViewNew2008.h"
-#include "RenderLib/RenderSceneNew2008.h"
+#include "RenderLib/ViewNew.h"
+#include "RenderLib/RenderSceneNew.h"
 #include "v8datamodel/DataModel.h"
-#include "v8datamodel/Lighting2008.h"
-#include "OgreRbx/VisualEngine2008.h"
-#include "OgreRbx/RbxSceneManager2008.h"
+#include "v8datamodel/Lighting.h"
+#include "OgreRbx/VisualEngine.h"
+#include "OgreRbx/RbxSceneManager.h"
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/Sky.h"
 #include <OgreMaterialManager.h>
 #include <OgreLogManager.h>
-#include "ViewG3D2008/ViewG3D2008.h"
+#include "rbxview/ViewG3D.h"
 #include "ViewNew/PartChunk.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Decal.h"

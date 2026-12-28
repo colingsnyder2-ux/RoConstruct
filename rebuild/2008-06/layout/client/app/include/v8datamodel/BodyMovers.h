@@ -1,10 +1,12 @@
 // BodyMovers.h
 // Declares BodyMover, BodyGyro, BodyPosition and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Instance.h"
 #include "util/RunStateOwner.h"
+// v8kernel/Connector.h is the 2008 Connector2008.h: a unit that defines NATIVE_PRIMITIVE_NATIVE_BODY (with the
+// part-embedded PartInstance.h) gets the native Body2008.h through it instead of the donor Body.h
+// (native-classes/RocketControl.cpp).
 #include "v8kernel/Connector.h"
 #include <G3D/Vector3.h>
 #include <G3D/CoordinateFrame.h>
@@ -36,7 +38,10 @@ namespace RBX
 			return true;                               // 00565950 (ICF-shared)
 		}
 		virtual void onEvent(const RunService* source, Stepped event); // 0062fae0 (not recovered: needs Primitive at PartInstance+0x228)
-		virtual Body* getBody(int i);                  // 0062fa10
+		// Connector slot 4 (analog name of native v8kernel/Connector2008.h): 0062fa10 (`ret 4`) returns the part's Body for
+		// index 0 and NULL otherwise. Without this override every BodyMover subclass is abstract (Connector2008.h declares
+		// the slot pure), so Creatable<Instance>::create<C> (native-classes/AppUnit5BC_2008Creators.cpp) cannot build.
+		virtual Body* getBody(int i);                  // 0062fa10 (native-classes/BodyMovers.cpp)
 	};
 
 	extern char sBodyGyro[];
@@ -56,8 +61,8 @@ namespace RBX
 		static Reflection::BoundProp<G3D::CoordinateFrame, 1> prop_cframe;
 
 	private:
-		void computeBalance(Body* body);               // 0062ec40
-		void computeOrientation(Body* body);           // 0062e910
+		void computeBalance(Body* body);               // 0062ec40 (native-classes/BodyGyro.cpp; parked, 2008 Body)
+		void computeOrientation(Body* body);           // 0062e910 (native-classes/BodyGyro.cpp; needs 2008 Body)
 	public:
 		BodyGyro();                                    // 00632070
 		virtual void computeForce(const float dt, bool throttling); // 006300d0 (BodyMovers.cpp, part-embedded)
@@ -83,7 +88,7 @@ namespace RBX
 	public:
 		BodyPosition();                                // 00632190
 		G3D::Vector3 getLastForce();                   // 0062e090
-		virtual void computeForce(const float dt, bool throttling); // 00630140
+		virtual void computeForce(const float dt, bool throttling); // 00630140 (native-classes/RocketControl.cpp, 2008 Body; parked)
 	};
 
 	extern char sBodyVelocity[];
@@ -106,9 +111,13 @@ namespace RBX
 	public:
 		BodyVelocity();                                // 00632290
 		G3D::Vector3 getLastForce();                   // 0062e0c0
-		virtual void computeForce(const float dt, bool throttling); // 006302d0
+		virtual void computeForce(const float dt, bool throttling); // 006302d0 (native-classes/RocketControl.cpp, 2008 Body)
 	};
 
+	// Not in the donor. Same shape as BodyVelocity (constructor 00632400, size 0x170); the descriptors 007f8490..
+	// 007f84f0 name +0x148 "P", +0x14c "maxTorque", +0x158 "angularvelocity". +0x164 has no descriptor: the constructor
+	// zeroes it and computeForce 00630420 stores the torque clamped by maxTorque there (Connector this +0x34) before
+	// adding it to the body's torque (name after BodyVelocity::lastForce).
 	extern char sBodyAngularVelocity[];
 
 	class BodyAngularVelocity : public DescribedCreatable<BodyAngularVelocity, BodyMover, sBodyAngularVelocity>
@@ -128,7 +137,7 @@ namespace RBX
 		virtual bool preventBodySleep() const;         // 00632370 (ICF-shared with BodyVelocity)
 	public:
 		BodyAngularVelocity();                         // 00632400
-		virtual void computeForce(const float dt, bool throttling); // 00630420
+		virtual void computeForce(const float dt, bool throttling); // 00630420 (native-classes/RocketControl.cpp, 2008 Body)
 	};
 
 	extern char sBodyForce[];
@@ -145,7 +154,7 @@ namespace RBX
 		virtual bool preventBodySleep() const;         // 00632720 (ICF-shared with BodyThrust)
 	public:
 		BodyForce();                                   // 006324f0
-		virtual void computeForce(const float dt, bool throttling); // 00630570
+		virtual void computeForce(const float dt, bool throttling); // 00630570 (native-classes/RocketControl.cpp, 2008 Body; parked)
 	};
 
 	extern char sBodyThrust[];
@@ -164,7 +173,7 @@ namespace RBX
 		virtual bool preventBodySleep() const;         // 00632720 (ICF-shared with BodyForce)
 	public:
 		BodyThrust();                                  // 006325e0
-		virtual void computeForce(const float dt, bool throttling); // 00630610
+		virtual void computeForce(const float dt, bool throttling); // 00630610 (native-classes/RocketControl.cpp, 2008 Body; parked)
 	};
 
 	void registerBodyMovers();                         // 00630860

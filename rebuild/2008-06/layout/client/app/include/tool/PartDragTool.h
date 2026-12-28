@@ -1,7 +1,6 @@
 // PartDragTool.h
 // Declares PartDragTool.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8datamodel/MouseCommand.h"
 #include "util/Name.h"
@@ -18,7 +17,7 @@ namespace RBX
 	private:
 		std::auto_ptr<RunDragger> runDragger;
 		std::auto_ptr<MegaDragger> megaDragger;
-		boost::shared_ptr<Instance> dragDecal;
+        boost::shared_ptr<Instance> dragDecal;
 		G3D::Vector2 downPoint;
 		bool dragging;
 		G3D::Vector3 hitWorld;

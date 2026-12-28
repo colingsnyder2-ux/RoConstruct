@@ -1,7 +1,6 @@
 // ClickDetector.h
 // Declares ClickDetector.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Instance.h"
 #include "util/IRenderable.h"
@@ -38,8 +37,11 @@ namespace RBX
 		}
 		void setFrontendMouseClick(bool value);  // 00629a70 (the value is not used)
 
+		// 00629ac0: toggles frontendMouseClick when distance < maxActivationDistance. The first argument is the part
+		// isClickable was called with; the body does not use it.
 		void click(PartInstance* part, float distance);
 
+		// 00629b20
 		static bool isClickable(PartInstance* part, float distance, bool raiseClickedEvent);
 
 	protected:

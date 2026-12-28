@@ -2,7 +2,7 @@
 // Humanoid state machine: transitions, floor and ladder detection, altitude and debug drawing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/PartInstance.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "Network/Players.h"
 #include "v8datamodel/GeometryService.h"
 #include "AppDraw/Draw.h"
@@ -11,7 +11,7 @@
 #include "humanoid/HumanoidStates2.h"
 #define NATIVE_SIMJOB_PENDING // RunningNoPhysics / StrafingNoPhysics (humanoid/HumanoidStates3.h, v8world/SimJob.h)
 #include "humanoid/HumanoidStates3.h"
-#include "v8world/ContactManager2008.h"
+#include "v8world/ContactManager.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/BodyMovers.h"
 #include "v8datamodel/GameSettings.h"

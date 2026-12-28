@@ -1,7 +1,6 @@
 // Name.h
 // Declares NamMap, INamed, Named.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <boost/noncopyable.hpp>
 #include <boost/thread/mutex.hpp>

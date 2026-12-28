@@ -1,8 +1,8 @@
 // TextureProxy.cpp
 // Lazily loaded textures: tinting, colour atlases, scaled disk cache and cleanup.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "RenderLib/TextureProxy2008.h"
-#include "OgreRbx/VisualEngine2008.h"
+#include "RenderLib/TextureProxy.h"
+#include "OgreRbx/VisualEngine.h"
 #include <OgreTextureManager.h>
 #include <OgreBitwise.h>
 #include <OgreLogManager.h>
@@ -11,7 +11,7 @@
 
 // INFERRED: helper names and signatures.
 #include "v8datamodel/BrickColor.h"
-#include <leaves2008/StandardOut2008.h>
+#include "util/StandardOut.h"
 #include "GlobalSettingsValues.h"
 
 // Halves a one-pixel-wide or tall image for mipmapping.

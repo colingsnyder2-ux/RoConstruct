@@ -1,7 +1,6 @@
 // descriptor.h
 // Declares Descriptor.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <boost/noncopyable.hpp>
 #include <boost/thread/recursive_mutex.hpp>
@@ -24,7 +23,7 @@ namespace RBX
 		{
 		public:
 			const Name& name;
-
+	  
 		public:
 			Descriptor(const Name&);
 
@@ -33,7 +32,7 @@ namespace RBX
 			{
 			}
 
-			virtual ~Descriptor()
+			virtual ~Descriptor() 
 			{
 			}
 		};

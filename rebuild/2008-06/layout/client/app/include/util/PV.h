@@ -1,14 +1,12 @@
 // PV.h
 // Declares PV.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <G3D/Vector3.h>
 #include <G3D/CoordinateFrame.h>
 #include "util/Velocity.h"
 
-namespace RBX
-{
+namespace RBX {
 	class PV;
 	void recoveredPVLocalFrame(const PV&, const G3D::CoordinateFrame&, PV&);
 

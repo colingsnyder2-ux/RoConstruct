@@ -1,7 +1,6 @@
 // DrawAdorn.h
 // Declares DrawAdorn.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "AppDraw/HandleType.h"
 #include "AppDraw/Part.h"
@@ -17,13 +16,7 @@ namespace RBX
 
 	public:
 		static const G3D::Color3& resizeColor();
-		static void cylinder(
-			Adorn* adorn,
-			const G3D::CoordinateFrame& worldC,
-			int axis,
-			float length,
-			float radius,
-			const G3D::Color3& color);
+		static void cylinder(Adorn* adorn, const G3D::CoordinateFrame& worldC, int axis, float length, float radius, const G3D::Color3& color);
 		static void partSurface(const Part& part, int surfaceId, Adorn* adorn, const G3D::Color4& color);
 		static void handles3d(const G3D::Vector3&, const G3D::CoordinateFrame&, Adorn*, HandleType, const G3D::Vector3&);
 		static void handles2d(const G3D::Vector3&, const G3D::CoordinateFrame&, const G3D::GCamera&, Adorn*, const G3D::Color3&);

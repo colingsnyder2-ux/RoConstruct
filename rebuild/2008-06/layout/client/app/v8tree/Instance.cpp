@@ -4,7 +4,7 @@
 #define ROC_CHILDADDED_IMPLICIT_COPY // raise() 005584c0 inlines the implicit copy of ChildAdded
 #include "v8tree/PropertyChanged.h"
 #include "v8datamodel/Workspace.h"
-#include "AppUnit558_2008/InstanceDescendantRemoving2008.h"
+#include "v8tree/InstanceDescendantRemoving.h"
 #include "v8xml/SerializerV2.h"
 #include "util/GuidRegistry.h"
 #include "SelectionGroup.h"
@@ -14,8 +14,8 @@
 
 #include "util/Object.inl"
 #include "reflection/signal.inl"
-#include "AppLeaves2008/DHTMLWindowService2008.h"
-#include "AppLeaves2008/DHTMLWindow2008.h"
+#include "DHTMLWindowService.h"
+#include "DHTMLWindow.h"
 #include "InstanceGuidRegistry.h"
 #include "GlobalSettingsValues.h"
 #include "v8tree/ChildRemovedEvent.h"

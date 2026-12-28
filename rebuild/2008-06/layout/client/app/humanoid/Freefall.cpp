@@ -3,9 +3,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/PartInstance.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "humanoid/HumanoidStates2.h"
-#include "AppUnit664/HumanoidForceLimits.h"
+#include "humanoid/HumanoidForceLimits.h"
 
 namespace RBX
 {

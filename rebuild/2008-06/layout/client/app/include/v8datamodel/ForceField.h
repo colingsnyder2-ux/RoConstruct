@@ -1,7 +1,6 @@
 // ForceField.h
 // Declares ForceField.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Instance.h"
 #include "util/IRenderable.h"

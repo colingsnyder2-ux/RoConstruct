@@ -1,14 +1,12 @@
 // Handle.h
 // Declares InstanceHandle.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #ifndef UTIL_HANDLE_H
 #define UTIL_HANDLE_H
 
 #include <boost/shared_ptr.hpp>
 
-namespace RBX
-{
+namespace RBX {
 
 class Instance;
 

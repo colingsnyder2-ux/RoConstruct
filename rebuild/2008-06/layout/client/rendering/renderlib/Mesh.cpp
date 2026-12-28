@@ -1,12 +1,12 @@
 // Mesh.cpp
 // Render mesh: shared vertex pool, detail levels, aggregation, drawing and shadow volumes.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "RenderLib/AggregateChunk2008.h"
+#include "RenderLib/AggregateChunk.h"
 #include <OgreLogManager.h>
 #include <OgreStringConverter.h>
-#include "OgreRbx/GeometryCreate2008.h"
-#include "OgreRbx/RbxSubMesh2008.h"
-#include "OgreRbx/VisualEngine2008.h"
+#include "OgreRbx/GeometryCreate.h"
+#include "OgreRbx/RbxSubMesh.h"
+#include "OgreRbx/VisualEngine.h"
 
 namespace RBX
 {

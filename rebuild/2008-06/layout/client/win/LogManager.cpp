@@ -2,7 +2,7 @@
 // Per-thread logs, crash reporter, assert handling and log file cleanup.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // mfc-noinline-pcxstr: CSimpleStringT::operator PCXSTR is called out of line (mfc90).
-#include "AppLeaves2008/RobloxCrashReporter2008.h"
+#include "RobloxCrashReporter.h"
 #include "VersionInfo.h"
 #include "CRobloxApp.h"
 #include "util/FileSystem.h"

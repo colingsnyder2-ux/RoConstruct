@@ -1,15 +1,13 @@
 // ResizeTool.h
 // Declares ResizeTool.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 
 #include "v8datamodel/PVInstance.h"
 #include "tool/ToolsArrow.h"
 #include "util/NormalId.h"
 
-namespace RBX
-{
+namespace RBX {
 extern char sResizeTool[];
 class ResizeTool : public Named<ArrowToolBase, sResizeTool> {
     boost::weak_ptr<PVInstance> targetPV;

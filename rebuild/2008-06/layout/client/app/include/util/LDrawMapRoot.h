@@ -1,7 +1,6 @@
 // LDrawMapRoot.h
 // Declares LDraw2RobloxColorMap, NativeRobloxPart, LDraw2RobloxPartMap and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <map>
 #include <string>

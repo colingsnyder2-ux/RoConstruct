@@ -1,7 +1,6 @@
 // object.h
 // Declares ClassDescriptor, __declspec.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <boost/shared_ptr.hpp>
 #include <vector>
@@ -39,7 +38,7 @@ namespace RBX
 
 		public:
 			static bool lockedDown;
-
+		  
 		public:
 			ClassDescriptor(ClassDescriptor& base, const char* name);
 
@@ -65,7 +64,7 @@ namespace RBX
 			}
 			bool operator==(const ClassDescriptor& other) const;
 			bool operator!=(const ClassDescriptor& other) const;
-
+		  
 		public:
 			static ClassDescriptor& rootDescriptor()
 			{
@@ -78,7 +77,7 @@ namespace RBX
 		{
 		protected:
 			const ClassDescriptor* descriptor;
-
+		  
 		public:
 			DescribedBase()
 			{
@@ -155,7 +154,7 @@ namespace RBX
 			{
 				return getDescriptor().SignalContainer::members_end(this);
 			}
-
+		  
 		public:
 			static ClassDescriptor& classDescriptor()
 			{

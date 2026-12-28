@@ -1,9 +1,7 @@
 // ScriptContext.h
 // Declares Lua, ScriptContext, Result and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
-// onHook is declared below: enables the guarded onHook/scriptHook bodies of the ScriptContext units.
 #define SCRIPTCONTEXT_HEADER_DECLARES_ONHOOK
 #include "script/Script.h"
 #include "script/ScriptEvent.h"
@@ -37,6 +35,7 @@ namespace RBX
     {
         class YieldingThreads;
         // INFERRED: 0061c790 RBX::Lua::LuaArguments — lua_tolstring(thread, index, 0); on NULL falls back to
+        // the char* global at 0x95b1cc (called once by resume 005aeb80 in the error path)
         const char* LuaArguments(lua_State* thread, int index);
     }
 
@@ -75,18 +74,21 @@ namespace RBX
         boost::scoped_ptr<Lua::YieldingThreads> yieldEvent;
         bool scriptsDisabled;
         boost::shared_ptr<Stats::Item> statsItem;
+        // Provisional member types; 005ae490/005ae730 establish offsets, not full ABI.
         double exeTime0;
         double exeTime1;
         // INFERRED: volatile — the watchdog thread (005ab4b0) updates it through InterlockedExchange (005ab66b) and
+        // resume 005ae0d0 reads it with a plain mov/test; volatile reproduces the ctor 005ae490 store order
+        // (fstp [0x1c0] before mov [0x1c8]) byte-exactly.
         volatile int exeState;
         boost::scoped_ptr<boost::thread> exeThread;
         boost::mutex exeMutex;
         boost::condition exeCondition;
-
+    
     public:
         boost::scoped_ptr<LuaAllocator> allocator;
         static Reflection::BoundProp<bool, true> propScriptsDisabled;
-
+    
     public:
         ScriptContext();
         virtual ~ScriptContext();
@@ -94,18 +96,9 @@ namespace RBX
         std::auto_ptr<Reflection::ValueCollection> call(const Lua::FunctionRef&, const Reflection::ValueCollection&);
         void call(const Lua::FunctionRef&);
         void call(const Lua::FunctionRef&, PushArgumentsClosure, ReadResultsClosure);
-        std::auto_ptr<Reflection::ValueCollection> executeInNewThread(
-            Security::Identities,
-            const char*,
-            const char*,
-            const Reflection::ValueCollection&);
+        std::auto_ptr<Reflection::ValueCollection> executeInNewThread(Security::Identities, const char*, const char*, const Reflection::ValueCollection&);
         void executeInNewThread(Security::Identities, const char*, const char*);
-        void executeInNewThread(
-            Security::Identities,
-            const char*,
-            const char*,
-            PushArgumentsClosure pushArguments,
-            ReadResultsClosure readResults);
+        void executeInNewThread(Security::Identities, const char*, const char*, PushArgumentsClosure pushArguments, ReadResultsClosure readResults);
         Result resume(lua_State* thread, int narg);
         void resume(lua_State* thread, PushArgumentsClosure pushArguments, ReadResultsClosure readResults);
         __declspec(noinline) void gc()
@@ -117,35 +110,38 @@ namespace RBX
         bool hasState() const;
         lua_State* state();
         virtual XmlElement* write();
-
+    
     protected:
         virtual void onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider);
         virtual void onEvent(const RunService* source, Heartbeat event);
         virtual void onEvent(const RunService* source, RunTransition event);
-
+      
     private:
         void onChangedScriptEnabled(const Reflection::PropertyDescriptor&);
         // INFERRED name: 005adbf0 (112 B, ret 8), called by the static lua_Hook scriptHook 005ae230 on getContext(L)
+        // while the timed-out counter 00976b78 is > 0; throws "Game script timout" for GameScript identity.
         void onHook(lua_State* L, lua_Debug* ar);
         // INFERRED name: 005ab4b0 (528 B), the "ScriptContext Timeout" watchdog thread body bound by setTimeout
+        // 005ae8f0 (mov edi,0x5ab4b0; boost::bind(&ScriptContext::<mf0>, shared_ptr<ScriptContext>)).
         void watchdog();
 
     public:
         // INFERRED name: 005ae8f0 (506 B), the reflected function "SetTimeout"("seconds") (BoundFuncDesc<ScriptContext,
+        // void(double), 1> 00976b98 built by the static initializer 007f4f80).
         void setTimeout(double seconds);
-
+      
     public:
         void closeState();
         void addScript(Script* script);
         void removeScript(Script* script);
-
+      
     private:
         void disassociateState(Script* script);
         void openState();
         void startScript(boost::shared_ptr<Script> script);
         void startPendingScripts();
-
-    public:
+    
+    public: 
         static ScriptContext& getContext(lua_State* thread);
 
     private:
@@ -155,7 +151,7 @@ namespace RBX
         {
             lua_pushlightuserdata(thread, RBX_LUA_GLOBAL_IDENTITY);
             lua_gettable(thread, LUA_GLOBALSINDEX);
-
+        
             if (!lua_isnumber(thread, -1))
             {
                 return Security::Anonymous;

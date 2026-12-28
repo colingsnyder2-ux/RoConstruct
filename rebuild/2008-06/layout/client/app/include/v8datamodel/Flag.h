@@ -1,7 +1,6 @@
 // Flag.h
 // Declares Flag, FlagState.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/BrickColor.h"
@@ -34,7 +33,7 @@ namespace RBX
 
 	private:
 		boost::shared_ptr<Instance> evilClone;              // +0x268
-		FlagState state;
+		FlagState state;                                    // +0x270 (donor; not accessed in 2008-06)
 		boost::signals::scoped_connection flagTouched;      // +0x274
 		TimerService* timer;                                // +0x288
 

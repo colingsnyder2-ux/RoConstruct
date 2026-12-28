@@ -4,13 +4,13 @@
 #define RBX_PROFILING_MARK_NOINLINE
 #undef _RELEASEASSERT
 #define NATIVE_WORLD_LAYOUT
-#include "v8world/JointBuilder2008.h"
+#include "v8world/JointBuilder.h"
 #include "v8world/Joint.h"
 #include "v8world/Primitive.h"
-#include "v8world/World2008.h"
-#include "v8world/ContactManager2008.h"
+#include "v8world/World.h"
+#include "v8world/ContactManager.h"
 #include "v8world/SleepStage.h"
-#include "LocalBackpack2008/LocalBackpack2008.h"
+#include "v8datamodel/LocalBackpack.h"
 #include "v8datamodel/DebugSettings.h"
 #include "v8kernel/Connector.h"
 #include "v8kernel/Kernel.h"
@@ -227,8 +227,7 @@ namespace RBX
 		}
 	}
 
-	// INFERRED: file-local copy of inline World::removeFromBreakable (World2008.h does not declare it).
-	static inline void removeFromBreakable(std::set<Joint*>& breakableJoints, Joint* j)
+	void World::removeFromBreakable(Joint* j)
 	{
 		if (j->isBreakable())
 			breakableJoints.erase(j);
@@ -237,7 +236,7 @@ namespace RBX
 	// Removes a joint from the breakable list and joint stage.
 	void World::removeJoint(Joint* j)
 	{
-		removeFromBreakable(breakableJoints, j);
+		removeFromBreakable(j);
 
 		// INFERRED: World2008.h types jointStage as IStage* (2008: a CleanStage); the call is IWorldStage slot 5.
 		static_cast<IWorldStage*>(jointStage)->onEdgeRemoving(j);

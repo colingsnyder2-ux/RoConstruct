@@ -1,7 +1,6 @@
 // Link.h
 // Declares __declspec, RevoluteLink.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <G3D/CoordinateFrame.h>
 //#include "v8kernel/Body.h"
@@ -34,7 +33,7 @@ namespace RBX
 	{
 	private:
 		float jointAngle;
-
+  
 	private:
 		virtual void computeChildInParent(G3D::CoordinateFrame& answer) const;
 	public:

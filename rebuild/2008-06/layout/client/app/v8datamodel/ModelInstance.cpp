@@ -1,7 +1,7 @@
 // ModelInstance.cpp
 // The Model class: primary part, extents, location, hit testing and join or break operations.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "v8datamodel/ModelInstance.h"
 #include "util/Sound.h"
 #include "AppDraw/Draw.h"

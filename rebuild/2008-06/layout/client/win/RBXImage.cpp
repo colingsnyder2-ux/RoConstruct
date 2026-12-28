@@ -1,7 +1,7 @@
 // RBXImage.cpp
 // Copy of the ATL image class wrapping a device independent bitmap.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "AppLeaves2008/RBXImage2008.h"
+#include "RBXImage.h"
 
 // Initialises an empty image.
 RBXImage::RBXImage() throw()

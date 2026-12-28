@@ -2,8 +2,8 @@
 // Builds box part meshes and their shadow geometry.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNew/PBBMesh.h"
-#include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
-#include "RenderLib/ViewBase2008.h"
+#include "ViewNew/BrickMeshCache.h"
+#include "RenderLib/ViewBase.h"
 #include "util/GuidRegistry.h"
 
 namespace RBX

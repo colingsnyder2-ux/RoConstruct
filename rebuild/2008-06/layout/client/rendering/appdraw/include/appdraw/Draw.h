@@ -1,7 +1,6 @@
 // Draw.h
 // Declares Draw.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "RbxGraphics/Adorn.h"
 #include "AppDraw/Part.h"

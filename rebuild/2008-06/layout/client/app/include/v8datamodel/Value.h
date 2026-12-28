@@ -1,7 +1,6 @@
 // Value.h
 // Declares Value, ObjectValue.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Instance.h"
 #include "v8datamodel/BrickColor.h"
@@ -51,7 +50,7 @@ namespace RBX
 	typedef Value<double,		sDoubleValue>		DoubleValue;	// 2008-06: the only Value<double>; no Value<float> RTTI exists
 
 	extern char sObjectValue[];
-
+	
 	class ObjectValue : public DescribedCreatable<ObjectValue, Instance, sObjectValue>
 	{
 	private:

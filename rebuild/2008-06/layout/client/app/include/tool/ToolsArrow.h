@@ -1,7 +1,6 @@
 // ToolsArrow.h
 // Declares ArrowToolBase, ArrowTool, BoxSelectCommand.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <G3D/Vector2int16.h>
 #include <set>

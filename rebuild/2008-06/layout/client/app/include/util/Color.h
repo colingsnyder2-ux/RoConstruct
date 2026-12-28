@@ -1,7 +1,7 @@
 // Color.h
 // Declares Color.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
+#pragma once
 #include <G3D/Color3.h>
 
 namespace RBX

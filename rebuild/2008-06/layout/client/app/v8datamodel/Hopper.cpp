@@ -10,7 +10,7 @@
 #include "Network/Players.h"
 #include "StandardVerbs.h"
 #include "util/Debug.h"
-#include "LocalBackpack2008/LocalBackpack2008.h"
+#include "v8datamodel/LocalBackpack.h"
 #include "v8tree/ServiceFind.h"
 
 namespace RBX

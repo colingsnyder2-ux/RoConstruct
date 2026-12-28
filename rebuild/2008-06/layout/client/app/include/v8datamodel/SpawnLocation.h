@@ -1,7 +1,6 @@
 // SpawnLocation.h
 // Declares SpawnLocation.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8datamodel/PartInstance.h"
 #include <boost/signals/connection.hpp>
@@ -37,9 +36,13 @@ namespace RBX
 		void setTeamColor(BrickColor color);                // 005d37b0
 
 	protected:
+		// 005d37d0: connects PartInstance::event_Touched (SignalDesc connect 004a3340 with a third argument 10)
+		// and registers with SpawnerService. Not defined here: see the receipt.
 		virtual void onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider);
 
 	private:
+		// 005d1ec0 (registry placeholder func_005d1ec0): the PartInstance::event_Touched slot bound by onServiceProvider
+		// 005d37d0 (openrbx SpawnLocation.h name). Body: native-classes/SpawnLocationTouched.cpp.
 		void onEvent_spawnerTouched(boost::shared_ptr<Instance> other);
 	};
 }

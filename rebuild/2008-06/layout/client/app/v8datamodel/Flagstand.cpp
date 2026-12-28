@@ -5,7 +5,7 @@
 #include "v8datamodel/FlagStand.h"
 #include "v8datamodel/Flag.h"
 #include "v8datamodel/DebrisService.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "Network/Players.h"
 #include "v8tree/ServiceFind.h"
 #include "v8world/Joint.h"

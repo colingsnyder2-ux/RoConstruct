@@ -1,7 +1,6 @@
 // Sky.h
 // Declares Sky.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Instance.h"
 #include "util/TextureId.h"
@@ -41,6 +40,9 @@ namespace RBX
 	public:
 		Sky();                         // 005eb640 (destructor 005ebae0, deleting 005ebb90)
 
+		// 005ebbb0 (cdecl, hidden RCP result, one Sky* argument; caller ViewG3D::updateLighting 004dc040:
+		// push [lighting+0x2d4]; push &tmp; call; add esp, 8). Name and signature from the donor tools/rbxgs
+		// App/include/v8datamodel/Sky.h (?getG3DSky@Sky@RBX@@SA?AV?$ReferenceCountedPointer@VSky@G3D@@@G3D@@PAV12@@Z).
 		static G3D::ReferenceCountedPointer<G3D::Sky> getG3DSky(Sky* sky);
 	};
 }

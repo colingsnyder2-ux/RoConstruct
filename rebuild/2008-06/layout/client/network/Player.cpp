@@ -9,7 +9,7 @@
 #include "v8datamodel/Backpack.h"
 #include "Network/Player.h"
 #include "Network/Players.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "security/SecurityContext.h"
 #include "v8xml/XmlSerializer.h"
 #include "util/Http.h"

@@ -3,7 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/HealthHud.h"
 #include "v8datamodel/Visit.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "util/Color.h"
 #include "v8tree/ServiceFind.h"
 

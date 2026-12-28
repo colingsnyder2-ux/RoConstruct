@@ -1,8 +1,8 @@
 // AdornRbxGfxShapes.cpp
 // Sparkle particle effect for adornments.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "RbxGraphics/AdornRbxGfx2008.h"
-#include "OgreRbx/VisualEngine2008.h"
+#include "RbxGraphics/AdornRbxGfx.h"
+#include "OgreRbx/VisualEngine.h"
 #include <OgreSceneManager.h>
 #include <OgreParticleEmitter.h>
 #include <OgreParticleSystemManager.h>

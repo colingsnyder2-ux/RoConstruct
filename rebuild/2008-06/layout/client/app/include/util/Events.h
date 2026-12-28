@@ -1,7 +1,6 @@
 // Events.h
 // Declares RaiseRange, __declspec.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #include <vector>
 #include "util/standardout.h"
 

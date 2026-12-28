@@ -1,7 +1,7 @@
 // Clusterer.cpp
 // K-means style grouping of scene objects by position.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "RenderLib/Clusterer2008.h"
+#include "RenderLib/Clusterer.h"
 
 #include <boost/bind.hpp>
 

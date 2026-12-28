@@ -1,7 +1,6 @@
 // ICharacterSubject.h
 // Declares __declspec.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <G3D/Vector3.h>
 #include <G3D/CoordinateFrame.h>
@@ -30,10 +29,7 @@ namespace RBX
 	private:
 		G3D::CoordinateFrame getFocusLookingAtGoal(const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal);
 		bool testOcclusion(const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, float& distance);
-		G3D::CoordinateFrame goalFromDistance(
-			const G3D::CoordinateFrame& cameraFocus,
-			const G3D::CoordinateFrame& cameraGoal,
-			const float distance);
+		G3D::CoordinateFrame goalFromDistance(const G3D::CoordinateFrame& cameraFocus, const G3D::CoordinateFrame& cameraGoal, const float distance);
 		virtual bool zoom(const float in, G3D::CoordinateFrame& cameraGoal, G3D::CoordinateFrame& cameraFocus);
 		virtual void stepGoalAndFocus(G3D::CoordinateFrame&, G3D::CoordinateFrame&, bool);
 	public:

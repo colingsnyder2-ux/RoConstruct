@@ -1,7 +1,6 @@
 // Mouse.h
 // Declares Mouse.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Instance.h"
 #include "util/UIEvent.h"

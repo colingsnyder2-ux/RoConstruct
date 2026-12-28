@@ -69,7 +69,7 @@
 #include <boost/function.hpp>
 #include <boost/signals/slot.hpp>
 #include <boost/thread/tss.hpp>
-#include "ViewG3D2008/ViewG3D2008.h"
+#include "rbxview/ViewG3D.h"
 #include <windows.h>
 #include <string.h>
 #include <math.h>

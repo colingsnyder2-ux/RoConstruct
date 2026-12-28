@@ -1,7 +1,6 @@
 // SafeChat.h
 // Declares ChatOption, SafeChat.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8xml/XmlElement.h"
 #include <boost/scoped_ptr.hpp>

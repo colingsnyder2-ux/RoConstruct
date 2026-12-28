@@ -1,7 +1,6 @@
 // Constants.h
 // Declares Constants.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <G3D/Vector3.h>
 
@@ -9,9 +8,9 @@
   private: static const int32_t JOINT_FORCE_DATA;
   private: static const float MAX_LEGO_JOINT_FORCES_THEORY[7];
   private: static const float MAX_LEGO_JOINT_FORCES_MEASURED[7];
-
+  
   private: void Constants();
-
+  
   private: static const float LEGO_GRID_MASS();
   private: static const float LEGO_JOINT_K();
   private: static const float LEGO_DEFAULT_ELASTIC_K();
@@ -33,8 +32,7 @@
 };
 */
 
-namespace RBX
-{
+namespace RBX {
 	class Constants {
 		private:
 		  static const int JOINT_FORCE_DATA;
@@ -45,7 +43,7 @@ namespace RBX
 		  static const float LEGO_JOINT_K(); //optimized out
 		  static const float LEGO_DEFAULT_ELASTIC_K(); //optimized out
 		  static const float unitJointK(); //optimized out
-		  static const float getJointKMultiplier(const G3D::Vector3& clippedSortedSize, bool ball);
+		  static const float getJointKMultiplier(const G3D::Vector3& clippedSortedSize, bool ball); 
 		public:
 		  static const int uiStepsPerSec(); //optimized out
 		  static const int worldStepsPerUiStep(); //optimized out

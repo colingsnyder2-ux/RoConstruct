@@ -4,7 +4,7 @@
 #include "util/MeshId.h"
 #include "util/TextureId.h"
 #include "util/Sound.h"
-#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "script/LuaEnumBridge.h"
 
 namespace boost
 {

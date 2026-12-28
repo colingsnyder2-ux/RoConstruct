@@ -1,7 +1,6 @@
 // AxisMoveTool.h
 // Declares AxisMoveTool.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 
 #include <memory>
@@ -9,8 +8,7 @@
 #include "tool/ToolsArrow.h"
 #include "util/NormalId.h"
 
-namespace RBX
-{
+namespace RBX {
 class MegaDragger;
 class Extents;
 extern char sAxisMoveTool[];

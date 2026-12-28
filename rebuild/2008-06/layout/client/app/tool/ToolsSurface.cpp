@@ -22,7 +22,7 @@
 #include "tool/PartDragTool.h"
 #include "tool/DragTool.h"
 #include "v8datamodel/Explosion.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "CameraHistory.h"
 #include "tool/HandleHitTest.h"
 #include "v8tree/ServiceFind.h"

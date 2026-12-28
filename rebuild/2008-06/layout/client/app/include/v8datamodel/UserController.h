@@ -1,7 +1,6 @@
 // UserController.h
 // Declares ControllerService, HardwareController, KeyboardPrimaryController and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Service.h"
 #include "v8world/Controller.h"

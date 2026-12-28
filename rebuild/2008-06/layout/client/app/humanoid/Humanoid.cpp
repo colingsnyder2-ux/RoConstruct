@@ -1,7 +1,7 @@
 // Humanoid.cpp
 // Humanoid character: health, movement, limbs, joints, state stepping, nameplates and camera fading.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "AppDraw/DrawAdorn.h"
 #include "Network/Players.h" // findLocalCharacter 0049aca0 (getLocalHumanoidFromContext 005d9bb0)
 #include "v8datamodel/Workspace.h"

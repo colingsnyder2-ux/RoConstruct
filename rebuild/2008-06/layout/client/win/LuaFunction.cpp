@@ -1,7 +1,7 @@
 // LuaFunction.cpp
 // COM object that hands a Lua function to the scripts of a web page.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "LuaFunctionCom2008.h" // first: MFC/ATL before windows.h
+#include "LuaFunctionCom.h" // first: MFC/ATL before windows.h
 #include "LuaArgs.h"
 #include "LogManager.h"
 #include "v8datamodel/DataModel.h"

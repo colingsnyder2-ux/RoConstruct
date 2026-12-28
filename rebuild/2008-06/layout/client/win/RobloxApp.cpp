@@ -3,7 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <afxwin.h>
 #include "RobloxResource.h"
-#include "CApp2008.h"
+#include "CApp.h"
 #include <shlguid.h>
 #include "LogReports.h"
 #include "WorkspaceSiteChecks.h"
@@ -22,14 +22,14 @@
 #include "CRenderSettings.h"
 #include "VersionInfo.h" // PJ Naughter CVersionInfo
 #include "AuthoringSettings.h"
-#include "AppLeaves2008/RobloxCrashReporter2008.h"
-#include "AppLeaves2008/RobloxModule2008.h"
+#include "RobloxCrashReporter.h"
+#include "RobloxModule.h"
 #include "v8datamodel/GameSettings.h"
 #include "CRobloxCommandLineInfo.h"
 #include "CBrowserDocManager.h"
 #include "util/Http.h"
-#include "AppLeaves2008/EventHandler2008.h"
-#include "AppLeaves2008/DHTMLWindow2008.h"
+#include "EventHandler.h"
+#include "DHTMLWindow.h"
 #include "CBrowserFrameWnd.h"
 #include "CBrowserView.h"
 #include "v8datamodel/Accoutrement.h"
@@ -44,8 +44,8 @@
 #include "v8datamodel/ForceField.h"
 #include "v8datamodel/GeometryService.h"
 #include "v8datamodel/Message.h"
-#include "humanoid/Humanoid2008.h"
-#include "LocalBackpack2008/LocalBackpack2008.h"
+#include "humanoid/Humanoid.h"
+#include "v8datamodel/LocalBackpack.h"
 #include "v8datamodel/Seat.h"
 #include "v8datamodel/Sparkles.h"
 #include "v8datamodel/Visit.h"

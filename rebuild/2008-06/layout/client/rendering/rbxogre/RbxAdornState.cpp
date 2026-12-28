@@ -1,7 +1,7 @@
 // RbxAdornState.cpp
 // Drawing state for adornments rendered through Ogre.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "OgreRbx/RbxAdornState2008.h"
+#include "OgreRbx/RbxAdornState.h"
 #include <OgreManualObject.h>
 #include <OgreSceneManager.h>
 #include "ViewNew/RenderBaseMesh.h"

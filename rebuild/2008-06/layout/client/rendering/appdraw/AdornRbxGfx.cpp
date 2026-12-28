@@ -1,13 +1,13 @@
 // AdornRbxGfx.cpp
 // Ogre drawing of adornments: text, boxes, cylinders, spheres, rays and explosions.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "RbxGraphics/AdornRbxGfx2008.h"
-#include "OgreRbx/VisualEngine2008.h"
-#include "OgreRbx/VRbxFont2008.h"
+#include "RbxGraphics/AdornRbxGfx.h"
+#include "OgreRbx/VisualEngine.h"
+#include "OgreRbx/VRbxFont.h"
 #include <OgreViewport.h>
-#include "OgreRbxNode/RbxSceneNode2008.h"
-#include "OgreRbx/RbxEntity2008.h"
-#include "AppUnit67C_2008/RbxSubEntity2008.h"
+#include "OgreRbx/RbxSceneNode.h"
+#include "OgreRbx/RbxEntity.h"
+#include "OgreRbx/RbxSubEntity.h"
 #include <OgreSceneManager.h>
 #include <OgreParticleEmitter.h>
 #include <OgreTextureManager.h>
@@ -15,13 +15,13 @@
 #include <OgreManualObject.h>
 #include <OgreMeshManager.h>
 #include <OgreStringConverter.h>
-#include "OgreRbx/RbxAdornState2008.h"
+#include "OgreRbx/RbxAdornState.h"
 #include "CRobloxView.h"
-#include "OgreRbxNode/TwoDManager2008.h"
+#include "OgreRbx/TwoDManager.h"
 #include <OgreParticleSystemManager.h>
 #include <OgreLogManager.h>
-#include "leaves2008/IndexBox2008.h"
-#include "RenderLib/TextureProxy2008.h"
+#include "util/IndexBox.h"
+#include "RenderLib/TextureProxy.h"
 
 namespace RBX
 {

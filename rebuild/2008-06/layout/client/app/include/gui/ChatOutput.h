@@ -1,7 +1,6 @@
 // ChatOutput.h
 // Declares ChatLine, ChatOutput.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "gui/Gui.h"
 #include "gui/ProfanityFilter.h"
@@ -39,7 +38,7 @@ namespace RBX
 
 	private:
 		void removeOldest();                                         // 0064fd70
-		bool frontIsOld();
+		bool frontIsOld();                                           // inlined into onEvent 0064fe10 (the loop condition; donor: void)
 		bool ParseCommand(Network::ChatMessage);                     // 00650660 (ChatOutputCommands.cpp)
 		virtual void onServiceProvider(const ServiceProvider*, const ServiceProvider*);  // slot 12, 00650c00
 		virtual void onEvent(const Network::Players*, Network::ChatMessage);            // 00650cc0 (not attempted)

@@ -1,12 +1,10 @@
 // SelectionChanged.h
 // Declares SelectionChanged.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <boost/shared_ptr.hpp>
 
-namespace RBX
-{
+namespace RBX {
 class Instance;
 class Selection;
 

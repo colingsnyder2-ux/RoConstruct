@@ -1,7 +1,6 @@
 // Feature.h
 // Declares Feature, TopBottom, LeftRight and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Instance.h"
 #include "util/IRenderable.h"
@@ -132,6 +131,24 @@ namespace RBX
 		static void join(Instance* a, Instance* b);    // 0060ca00
 	};
 
+	// VelocityMotor
+	//   RTTI       vtable 00842d54 .?AVVelocityMotor@RBX@@ -> DescribedCreatable<VelocityMotor, JointInstance,
+	//              sVelocityMotor> (27 bases: IRenderable +0x130, IJointOwner +0x140). sVelocityMotor 008429b8 is a
+	//              const char array ($1?sVelocityMotor@2@3QBDB, pushed by doDeclare 0057d750).
+	//   size       0x170: Creatable<Instance>::create<VelocityMotor> 005804a0 allocates 0x170, then calls 0060bbb0.
+	//   fields     constructor 0060bbb0 (after DescribedCreatable(Joint*) 0060bab0 with new MotorJoint, 0x98 bytes,
+	//              005e5bf0): hole shared_ptr +0x154/+0x158 = 0; holeAncestorChanged scoped_connection +0x15c
+	//              (connection shared_ptr +0x160/+0x164, controlling +0x168, released +0x16c); setName("VelocityMotor").
+	//              Destructor 0060a650: ~scoped_connection 005954b0 on +0x15c, then the shared_ptr at +0x154, then
+	//              ~FactoryProduct 00609af0 (declaration order below). Both fields follow JointInstance, whose 2008
+	//              layout ends at +0x154 (joint +0x150, JointInstance constructor 005e3870).
+	//   vtable     slot 3 askSetParent -> 00565ff0 (return true, ICF-shared), slot 4 onAncestorChanged 0060a0f0
+	//              (JointInstance's are 005e3790 / 005e3a80).
+	//   descriptors (dynamic initializers 007f7ac0..007f7b80, "Data", Functionality 5): prop_Hole 0097bdfc
+	//              (RefPropDescriptor<VelocityMotor, Hole>, getter 005b0820 ICF-shared, setter 0060c400),
+	//              prop_MaxVelocity 0097be1c (0060a240 / 0060c580), prop_DesiredAngle 0097be9c (0060a250 / 0060c5c0),
+	//              prop_CurrentAngle 0097be80 (005e2900 ICF-shared / 0060c600).
+	//   joint      MotorJoint (constructor 005e5bf0): currentAngle +0x8c, maxVelocity +0x90, desiredAngle +0x94.
 	class MotorJoint;
 	extern const char sVelocityMotor[];
 

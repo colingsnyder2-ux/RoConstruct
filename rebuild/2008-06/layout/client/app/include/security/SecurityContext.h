@@ -1,7 +1,6 @@
 // SecurityContext.h
 // Declares Security, Identities, Permissions and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <boost/thread/tss.hpp>
 #include <G3D/format.h>
@@ -33,6 +32,7 @@ namespace RBX
 
 		public:
 			// INFERRED access: public. The 2008 ScriptContext reads it directly after current() 00493760
+			// (printidentity 005add30, resume 005ae0d0 and onHook 005adbf0: mov ecx,[eax]; cmp ecx,2).
 			const Identities identity;
 
 			void requirePermission(Permissions permission, const char* operation) const
@@ -68,7 +68,7 @@ namespace RBX
 
 				return *context;
 			}
-			static __declspec(noinline) bool isInRole(Identities identity, Permissions permission);
+			static bool isInRole(Identities identity, Permissions permission);
 		private:
 			static boost::thread_specific_ptr<Context>& ptr()
 			{

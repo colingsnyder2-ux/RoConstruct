@@ -2,7 +2,7 @@
 // Log file writing and formatting of times and memory sizes.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/property.h"
-#include "leaves2008/Log2008.h"
+#include "util/Log.h"
 #include <G3D/format.h>
 
 // Returns the local time of day in seconds.

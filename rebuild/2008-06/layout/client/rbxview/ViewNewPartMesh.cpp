@@ -10,7 +10,7 @@
 #include "ViewNew/WedgeMesh.h"
 #include "ViewNew/TorsoMesh.h"
 #include "ViewNew/PBBMesh.h"
-#include "ViewNewPartMesh2008/MeshFactoryCache2008.h"
+#include "ViewNew/MeshFactoryCache.h"
 #include "util/NativeContentProvider.h"
 
 namespace RBX

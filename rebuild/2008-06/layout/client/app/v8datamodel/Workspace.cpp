@@ -20,7 +20,7 @@
 #include "Network/Players.h"
 #include "script/ScriptContext.h"
 #include "v8datamodel/Flag.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "v8xml/SerializerV2.h"
 #include "tool/DecalTool.h"
 #include "v8datamodel/JointsService.h"

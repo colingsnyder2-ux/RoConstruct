@@ -1,7 +1,6 @@
 // Hopper.h
 // Declares Hopper, StarterPackService, LegacyHopperService and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Service.h"
 #include "gui/Widget.h"

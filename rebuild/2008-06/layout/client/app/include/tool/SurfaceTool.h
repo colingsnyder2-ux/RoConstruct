@@ -1,15 +1,13 @@
 // SurfaceTool.h
 // Declares SurfaceTool.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 
 #include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Surface.h"
 
-namespace RBX
-{
+namespace RBX {
 class SurfaceTool : public MouseCommand {
     boost::shared_ptr<PartInstance> partInstance;
     Surface* surface;

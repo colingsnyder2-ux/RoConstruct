@@ -5,7 +5,7 @@
 #include "Network/Players.h"
 
 #include "v8datamodel/ModelInstance.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "v8tree/ServiceFind.h"
 
 namespace RBX

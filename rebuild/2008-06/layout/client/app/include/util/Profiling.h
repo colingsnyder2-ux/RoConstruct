@@ -1,7 +1,6 @@
 // Profiling.h
 // Declares Profiling, Bucket, Profiler and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <G3D/Vector3.h>
 #include <G3D/System.h>
@@ -82,6 +81,7 @@ namespace RBX
 			static DWORD markTlsIndex;
 
 			// INFERRED: the 2008 client calls Mark::Mark 005c3f80 / ~Mark 005c42d0 out of line in some units (ProfiledRakPeer
+			// RunUpdateCycle 004aaee0, Kernel::stepWorld 005fb3f0); a unit defines RBX_PROFILING_MARK_NOINLINE before this header to match.
 #ifdef RBX_PROFILING_MARK_NOINLINE
 			__declspec(noinline)
 #endif

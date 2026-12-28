@@ -8,7 +8,7 @@
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/DebugSettings.h"
 #include <fmod_errors.h>
-#include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "DHTMLWindowService.h"
 #include "util/SoundIdType.h"
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"

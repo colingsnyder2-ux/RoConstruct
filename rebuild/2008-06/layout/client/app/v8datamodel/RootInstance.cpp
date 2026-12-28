@@ -8,7 +8,7 @@
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/Backpack.h"
 #include "v8datamodel/Tool.h"
-#include "v8datamodel/Lighting2008.h"
+#include "v8datamodel/Lighting.h"
 #include "v8datamodel/Sky.h"
 #include "Network/Players.h"
 #include "v8datamodel/Decal.h"

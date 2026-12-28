@@ -1,14 +1,13 @@
 // ExponentialRunningAverage.h
 // Declares floatERA, Vector3ERA.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <g3d/Vector3.h>
 
 namespace RBX
 {
 	// These classes are only used in ICharacterSubject (found in v8datamodel).
-	// Since the constructors of these classes are completely inlined in all builds of the client, their implementation is guessed.
+	// Since the constructors of these classes are completely inlined in all builds of RBXGS, their implementation is guessed.
 
 	class floatERA
 	{

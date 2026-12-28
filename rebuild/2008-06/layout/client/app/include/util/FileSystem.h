@@ -1,7 +1,6 @@
 // FileSystem.h
 // Declares VistaAPIs, FileSystem.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <shlobj.h>
 #include <string>

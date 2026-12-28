@@ -11,7 +11,7 @@
 #include "v8datamodel/PartInstance.h"
 #include "util/Units.h"
 #include "v8datamodel/Selection.h"
-#include "AppUnit664/HumanoidForceLimits.h"
+#include "humanoid/HumanoidForceLimits.h"
 #include "CameraHistory.h"
 #include "v8tree/ServiceFind.h"
 

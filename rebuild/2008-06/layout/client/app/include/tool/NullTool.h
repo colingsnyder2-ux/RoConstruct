@@ -1,7 +1,6 @@
 // NullTool.h
 // Declares NewNullTool, NullTool.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8datamodel/MouseCommand.h"
 #include "util/Name.h"
@@ -49,7 +48,7 @@ namespace RBX
 
 	extern char sNullTool[];
 
-	// this class is completely unused in the client
+	// this class is completely unused in RBXGS
 	class NullTool : public Named<MouseCommand, sNullTool>
 	{
 	private:

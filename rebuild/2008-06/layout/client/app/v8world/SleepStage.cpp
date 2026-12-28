@@ -8,7 +8,7 @@
 #include "v8world/Joint.h"
 #include "v8world/Primitive.h"
 #include "util/Profiling.h"
-#include "v8world/World2008.h"
+#include "v8world/World.h"
 
 namespace RBX
 {

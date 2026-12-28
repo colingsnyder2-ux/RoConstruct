@@ -1,7 +1,6 @@
 // DebrisService.h
 // Declares DebrisService.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Instance.h"
 #include "v8tree/Service.h"
@@ -28,6 +27,7 @@ namespace RBX
 
 	public:
 		DebrisService();                                // 0063be90
+		// ~DebrisService 0063bfe0 is implicit (deleting 0063c050).
 		void addItem(boost::shared_ptr<Instance> item, double lifetime); // 0063bbc0
 		void setMaxItems(int value);                    // 0063c3a0
 		int getMaxItems() const                         // 0063b330 (out of line: the property getter)

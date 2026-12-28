@@ -3,7 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/DebugSettings.h"
 #include "v8datamodel/Workspace.h"
-#include "AppUnit500/RenderSpecData.h"
+#include "RenderLib/RenderSpecData.h"
 #include "util/Sound.h"
 #include "CRenderSettings.h"
 #include "GlobalSettingsValues.h"

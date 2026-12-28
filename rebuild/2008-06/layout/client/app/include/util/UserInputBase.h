@@ -1,7 +1,6 @@
 // UserInputBase.h
 // Declares __declspec, WrapMode.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "RbxGraphics/TextureProxyBase.h"
 #include "util/TextureId.h"
@@ -13,6 +12,7 @@ namespace RBX
 {
 	class Adorn;
 	// INFERRED: __declspec(novtable) - the ctor 005ceaa0 never stores a vftable pointer (only the string member at +4,
+	// ContentId +0x20 and currentCursor +0x24 are written); MSVC omits that store only for novtable classes.
 	class __declspec(novtable) UserInputBase
 	{
 	public:
@@ -25,7 +25,7 @@ namespace RBX
 	private:
 		ContentId currentCursorId;
 		G3D::ReferenceCountedPointer<TextureProxyBase> currentCursor;
-
+	  
 	protected:
 		virtual G3D::Vector2 getCursorPosition() = 0;
 		virtual G3D::ReferenceCountedPointer<TextureProxyBase> getGameCursor(Adorn*);
@@ -48,6 +48,6 @@ namespace RBX
 		virtual void setCursorId(Adorn*, const TextureId&);
 		void renderGameCursor(Adorn*);
 	public:
-		bool isMovementKeyDown();   // INFERRED: 004674a0, name chosen from the function's behavior
+		bool isMovementKeyDown();   // INFERRED: 004674a0, placeholder name (identity tier), body byte-proved (Inferred_004674a0.cpp)
 	};
 }

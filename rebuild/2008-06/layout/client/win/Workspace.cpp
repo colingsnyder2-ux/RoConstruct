@@ -11,7 +11,7 @@
 #include "v8datamodel/Workspace.h"
 #include "v8xml/SerializerV2.h"
 #include "LogManager.h"
-#include "LuaFunctionCom2008.h"
+#include "LuaFunctionCom.h"
 #include "CContent.h"
 #include "util/Http.h"
 #include <boost/iostreams/copy.hpp>

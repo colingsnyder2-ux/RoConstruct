@@ -1,13 +1,12 @@
 // PropertyChanged.h
 // Declares PropertyChanged.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "reflection/property.h"
 
-namespace RBX
-{
+namespace RBX {
 class Instance;
+// Existing donor event declaration; original grid callback observes its descriptor.
 class PropertyChanged {
     friend class Instance;
     Reflection::Property property;

@@ -5,7 +5,7 @@
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Filters.h"
 #include "v8world/ContactManager.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 
 namespace RBX
 {

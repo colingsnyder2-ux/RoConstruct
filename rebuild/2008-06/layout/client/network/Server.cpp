@@ -1,13 +1,13 @@
 // Server.cpp
 // Network server: listens for clients and replicates the game to each one.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "Network/ClientProxy2008.h"
+#include "Network/ClientProxy.h"
 #include "Network/Players.h"
 #include "Network/API.h"
 #include "script/Script.h"
 #include "MessageIdentifiers.h"
-#include "Network/PacketIds2008.h"
-#include "AppUnit49C_2008/Streaming2008.h"
+#include "Network/PacketIds.h"
+#include "util/Streaming.h"
 #include "Network/NetworkSettings.h"
 #include "v8datamodel/Message.h"
 #include "v8tree/ServiceFind.h"

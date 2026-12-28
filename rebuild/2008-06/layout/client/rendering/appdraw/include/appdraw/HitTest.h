@@ -1,7 +1,6 @@
 // HitTest.h
 // Declares HitTest.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "AppDraw/Part.h"
 #include "G3D/Ray.h"

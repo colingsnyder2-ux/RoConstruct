@@ -1,14 +1,12 @@
 // BasicMouseTools.h
 // Declares CloneTool, GameTool, GrabTool and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 
 #include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/PartInstance.h"
 
-namespace RBX
-{
+namespace RBX {
 extern char sCloneTool[];
 extern char sGameTool[];
 extern char sGrabTool[];
@@ -47,7 +45,7 @@ class GrabTool : public Named<MouseCommand, sGrabTool> {
     virtual void onMouseHover(const UIEvent&);
     virtual const std::string getCursorName() const { return cursor; }
 public:
-    __declspec(noinline) GrabTool(Workspace*);
+    GrabTool(Workspace*);
     virtual ~GrabTool();
     virtual MouseCommand* isSticky() const;
 };

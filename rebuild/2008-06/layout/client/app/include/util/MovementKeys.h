@@ -1,7 +1,6 @@
 // MovementKeys.h
 // Declares MovementKeys.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 namespace RBX {
 // Original byte field order established by 005ce960 SDL key queries.

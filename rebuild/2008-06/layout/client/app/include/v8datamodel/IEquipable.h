@@ -1,7 +1,6 @@
 // IEquipable.h
 // Declares __declspec.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <boost/shared_ptr.hpp>
 #include <G3D/CoordinateFrame.h>
@@ -20,12 +19,7 @@ namespace RBX
 		Workspace* workspace;
 
 	protected:
-		void buildWeld(
-			PartInstance* humanoidPart,
-			PartInstance* gadgetPart,
-			const G3D::CoordinateFrame& humanoidCoord,
-			const G3D::CoordinateFrame& gadgetCoord,
-			const std::string& name);
+		void buildWeld(PartInstance* humanoidPart, PartInstance* gadgetPart, const G3D::CoordinateFrame& humanoidCoord, const G3D::CoordinateFrame& gadgetCoord, const std::string& name);
 	protected:
 		IEquipable();
 		virtual ~IEquipable();

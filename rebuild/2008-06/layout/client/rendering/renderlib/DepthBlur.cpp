@@ -1,7 +1,7 @@
 // DepthBlur.cpp
 // Depth-based blur post effect using a shader over copies of the screen.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "AppUnit504/RenderEffects.h"
+#include "RenderLib/RenderEffects.h"
 #include <GLG3D/Draw.h>
 
 namespace RBX

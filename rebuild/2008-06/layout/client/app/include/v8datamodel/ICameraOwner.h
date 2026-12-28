@@ -1,7 +1,6 @@
 // ICameraOwner.h
 // Declares __declspec.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <vector>
 #include <g3d/gcamera.h>
@@ -16,7 +15,7 @@ namespace RBX
 	{
 	private:
 		std::vector<boost::weak_ptr<PartInstance>> cameraIgnoreParts;
-
+	  
 	public:
 		ICameraOwner()
 		{

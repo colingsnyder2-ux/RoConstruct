@@ -12,7 +12,7 @@
 #include "util/LDrawMapRoot.h"
 #include <atlpath.h>
 #include "util/FileSystem.h"
-#include "util/MD5Hasher2008.h"
+#include "util/MD5Hasher.h"
 #include "ContentPaths.h"
 
 namespace boost

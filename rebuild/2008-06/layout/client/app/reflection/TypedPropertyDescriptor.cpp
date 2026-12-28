@@ -5,8 +5,8 @@
 #include "util/Sound.h"
 #include "util/TextureId.h"
 #include "util/MeshId.h"
-#include "LuaBridge2008/LuaEnumBridge2008.h"
-#include "AppLeaves2008/DHTMLWindow2008.h"
+#include "script/LuaEnumBridge.h"
+#include "DHTMLWindow.h"
 
 namespace RBX
 {

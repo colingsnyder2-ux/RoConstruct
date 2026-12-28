@@ -1,7 +1,7 @@
 // Streaming.cpp
 // BitStream reading and writing of values, strings, CFrames, enums and instance references.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "AppUnit49C_2008/Streaming2008.h"
+#include "util/Streaming.h"
 #include "v8datamodel/BrickColor.h"
 #include <BitStream.h>
 #include <StringCompressor.h>

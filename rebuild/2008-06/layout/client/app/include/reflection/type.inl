@@ -1,6 +1,8 @@
+// type.inl
+// Shared declarations of type.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include "reflection/type.h"
+#include <reflection/type.h>
 #include <G3D/format.h>
 #include <stdexcept>
 

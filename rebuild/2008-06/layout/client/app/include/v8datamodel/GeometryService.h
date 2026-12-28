@@ -1,7 +1,6 @@
 // GeometryService.h
 // Declares GeometryService.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Instance.h"
 #include "v8tree/Service.h"
@@ -31,8 +30,11 @@ namespace RBX
 
 	public:
 		GeometryService();                              // 0062dee0
+		// ~GeometryService 0062e000 is implicit (deleting 0062e070).
 
+		// 0062db60 (needs the Workspace world at +0x2e4: NATIVE_GEOMETRYSERVICE_PENDING in the unit)
 		void getPartsTouchingExtents(const Extents& extents, const Primitive* ignore, G3D::Array<PartInstance*>& result);
+		// 0062dc10 (needs the Workspace world at +0x2e4 and RBX::FilterStairs: NATIVE_GEOMETRYSERVICE_PENDING)
 		G3D::Vector3 getHitLocationFilterStairs(Instance* filterModel, G3D::Ray ray);
 
 	protected:

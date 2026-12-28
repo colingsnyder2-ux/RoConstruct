@@ -1,7 +1,6 @@
 // IRenderable.h
 // Declares __declspec, IRenderableBucket.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "RbxGraphics/Adorn.h"
 #include "AppDraw/SelectState.h"
@@ -66,6 +65,7 @@ namespace RBX
 			return;
 		}
 	};
+
 
 	class IRenderableBucket
 	{

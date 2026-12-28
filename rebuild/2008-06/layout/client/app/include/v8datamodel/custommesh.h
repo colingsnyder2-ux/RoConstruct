@@ -1,7 +1,6 @@
 // custommesh.h
 // Declares SpecialShape, MeshType.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 
 #include "v8tree/Instance.h"

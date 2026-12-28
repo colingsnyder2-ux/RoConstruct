@@ -1,10 +1,7 @@
 // ContentId.h
 // Declares ContentId.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
-// Split from util/ContentProvider.h so v8xml/XmlElement.h does not cycle with v8tree/Instance.h
-// when ContentProvider inherits DescribedNonCreatable<ContentProvider, Instance, sContentProvider>.
 #include "util/Name.h"
 #include <string>
 

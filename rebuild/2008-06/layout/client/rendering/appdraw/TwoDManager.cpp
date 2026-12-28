@@ -5,7 +5,7 @@
 #include <OgreRenderSystem.h>
 #include <OgreHardwareBufferManager.h>
 #include <OgreLogManager.h>
-#include "OgreRbxNode/TwoDManager2008.h"
+#include "OgreRbx/TwoDManager.h"
 using namespace Ogre;
 
 struct Batch

@@ -1,7 +1,6 @@
 // Math.h
 // Declares Math.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <G3D/Vector3.h>
 #include <G3D/Matrix3.h>
@@ -75,7 +74,7 @@ namespace RBX
 			static G3D::Vector3 toGrid(const G3D::Vector3& v, float grid);
 			static G3D::Vector3 toGrid(const G3D::Vector3& v, const G3D::Vector3& grid);
 			static bool lessThan(const G3D::Vector3& min, const G3D::Vector3& max);
-			static __forceinline float longestVector3Component(const G3D::Vector3& v)
+			static float longestVector3Component(const G3D::Vector3& v)
 			{
 				return std::max(fabs(v.x), std::max(fabs(v.y), fabs(v.z)));
 			}

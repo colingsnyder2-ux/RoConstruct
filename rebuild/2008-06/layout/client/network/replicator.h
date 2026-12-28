@@ -15,7 +15,7 @@
 namespace RBX { class Assembly; }
 #include "v8world/Mechanism.h"
 #include "util/Profiling.h"
-#include "stats/Stats.h"
+#include "v8datamodel/Stats.h"
 #include "util/RunStateOwner.h"
 #include "util/Events.h"
 #include <boost/scoped_ptr.hpp>

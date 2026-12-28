@@ -1,12 +1,11 @@
 // scopedassign.h
 // Declares ScopedAssign.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #ifndef UTIL_SCOPEDASSIGN_H
 #define UTIL_SCOPEDASSIGN_H
 
-namespace RBX
-{
+
+namespace RBX {
 
 // SIZE 0x8
 template <class T>

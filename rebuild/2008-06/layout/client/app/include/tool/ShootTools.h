@@ -1,13 +1,11 @@
 // ShootTools.h
 // Declares RocketTool, SlingshotTool.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 
 #include "tool/ShootTool.h"
 
-namespace RBX
-{
+namespace RBX {
 extern char sRocketTool[];
 extern char sSlingshotTool[];
 

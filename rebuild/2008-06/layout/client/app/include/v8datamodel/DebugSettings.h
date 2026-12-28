@@ -1,21 +1,7 @@
+// DebugSettings.h
+// Declares DebugSettings, ErrorReporting.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-// base, field, accessor and descriptor below is read from the 2008-06 binary:
-//   RTTI       vtable 0082e6e4 .?AVDebugSettings@RBX@@ -> GlobalSettingsItem<DebugSettings, sDebugSettings> (vtable
-//              0082e2ac) -> DescribedCreatable<DebugSettings, GlobalSettings::Item, sDebugSettings> (0082e534) ->
-//              FactoryProduct (0082e1a4), and the empty Service (mdisp 0x130). sDebugSettings is mangled
-//              $1?sDebugSettings@2@3QBDB: a const char array in .rdata at 0082dfb8 holding "DebugSettings" (pushed by
-//              the GlobalSettingsItem constructor 005655b0 and the class descriptor 00564ee0).
-//   size       0x138: Creatable<Instance>::create<DebugSettings> 00407820 allocates 0x138 and calls the constructor
-//              00565ac0, which stores +0x130 = true, +0x131 = false, +0x133 = false, +0x134 = 1 (Prompt) and calls
-//              setName("Diagnostics") (string 008243a0). +0x132 is not written by the constructor; the bound properties
-//   fields     property initializers 007f2e70..007f2ed0 push the member offsets: +0x130 stackTracingEnabled ("Scripts",
-//              STANDARD), +0x131 ioEnabled ("Scripts", Functionality 4 = STREAMING), +0x133 SoundWarnings ("Errors").
-//   accessors  types from the GetImpl / GetSetImpl RTTI names (.?AV?$GetSetImpl@P8DebugSettings@RBX@@BE_NXZP812@AEX_N@Z
-//              etc.): getters `T () const`, setters `void (T)` by value; addresses are the ones the property
-//              property, otherwise the 2008 property name (osVer / osPlatformId are evidence names).
-//   enums      EnumDesc<ErrorReporting> 00564a60 ("ErrorReporting": DontReport 0, Prompt 1, Report 2);
-//              EnumDesc<Debugable::AssertAction> 00564d70 ("AssertAction"); EnumDesc<World::EThrottle> 00564be0
-//              ("EnviromentalPhysicsThrottle"; NATIVE_DEBUGSETTINGS_PENDING only: World2008.h declares EThrottle, but
 #include "v8datamodel/GlobalSettings.h"
 #include "util/Debug.h"
 #include <string>

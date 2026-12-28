@@ -1,3 +1,6 @@
+// StlExtra.h
+// Shared declarations of StlExtra.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include <vector>
 #include <util/debug.h>

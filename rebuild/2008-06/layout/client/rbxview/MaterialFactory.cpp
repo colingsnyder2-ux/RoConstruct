@@ -3,7 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <boost/thread/once.hpp>
 #include <boost/thread/recursive_mutex.hpp>
-#include "ViewNew/MaterialFactory2008.h"
+#include "ViewNew/MaterialFactory.h"
 
 namespace RBX
 {

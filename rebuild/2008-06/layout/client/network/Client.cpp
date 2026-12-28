@@ -59,14 +59,14 @@ namespace RBX
 	}
 }
 
-#include "Network/Client2008.h"
-#include "Network/Server2008.h"
+#include "Network/Client.h"
+#include "Network/Server.h"
 #include "Network/Players.h"
-#include "AppLeaves2008/Exposer2008.h"
+#include "Exposer.h"
 #include "Network/API.h"
 #include "security/SecurityContext.h"
 #include "Network/NetworkSettings.h"
-#include "Network/Replicator2008.h"
+#include "Network/Replicator.h"
 #include <MessageIdentifiers.h>
 #include "v8tree/ServiceFind.h"
 

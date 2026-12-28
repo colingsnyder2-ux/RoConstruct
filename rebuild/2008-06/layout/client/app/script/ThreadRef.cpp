@@ -1,7 +1,7 @@
 // ThreadRef.cpp
 // Reference-counted handles to Lua threads and functions, and resuming of yielded threads.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "LuaBridge2008/LuaYieldingThreads2008.h"
+#include "script/LuaYieldingThreads.h"
 
 namespace RBX
 {

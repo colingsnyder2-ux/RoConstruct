@@ -1,7 +1,8 @@
+// MeshId.h
+// Declares MeshId.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-// 2008-06 native RBX::MeshId class. Inherits from ContentId.
-
-#include "ContentProvider.h"
+#include "util/ContentProvider.h"
 
 namespace RBX
 {

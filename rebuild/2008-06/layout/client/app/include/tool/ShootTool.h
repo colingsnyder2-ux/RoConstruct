@@ -1,15 +1,13 @@
 // ShootTool.h
 // Declares ShootTool.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 
 #include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/PartInstance.h"
 #include "util/PV.h"
 
-namespace RBX
-{
+namespace RBX {
 class ShootTool : public MouseCommand {
     boost::shared_ptr<PartInstance> projectile;
     bool enabled;

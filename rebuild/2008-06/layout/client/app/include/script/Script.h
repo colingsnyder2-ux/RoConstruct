@@ -1,7 +1,6 @@
 // Script.h
 // Declares Script, Slot, LocalScript and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Instance.h"
 #include "boost/shared_ptr.hpp"
@@ -37,7 +36,7 @@ namespace RBX
 	  	static Reflection::BoundProp<bool, true> prop_Disabled;
 	  	static const Reflection::PropDescriptor<Script, std::string> prop_EmbeddedSourceCode;
 	  	static const Reflection::PropDescriptor<Script, ContentId> prop_SourceCodeId;
-
+	
 	public:
 	  	Script(const Script&);
 	  	Script();
@@ -63,7 +62,7 @@ namespace RBX
 			return scriptId;
 		}
 		void setScriptId(const ContentId& value);
-
+	
 	protected:
 		virtual void onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider);
 		virtual void onAncestorChanged(const AncestorChanged& event);

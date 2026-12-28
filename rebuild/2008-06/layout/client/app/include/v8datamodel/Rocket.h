@@ -1,12 +1,14 @@
 // Rocket.h
 // Declares Rocket.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8datamodel/BodyMovers.h"
 
 namespace RBX
 {
+	// RTTI vtable 0084816c .?AVRocket@RBX@@: DescribedCreatable<Rocket, BodyMover, sRocket>; class name
+	// "RocketPropulsion". No user-declared destructor: 00632d10 releases target and calls ~FactoryProduct without
+	// re-storing the vtables.
 	extern char sRocket[];
 
 	class Rocket : public DescribedCreatable<Rocket, BodyMover, sRocket>

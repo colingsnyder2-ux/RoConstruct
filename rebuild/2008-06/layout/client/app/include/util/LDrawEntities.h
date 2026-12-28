@@ -1,5 +1,8 @@
+// LDrawEntities.h
+// Declares LuaObjectWriter, LDrawCommand, LuaWriter.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
-#include "LDrawMapRoot.h"
+#include "util/LDrawMapRoot.h"
 #include <ostream>
 #include <string>
 #include <vector>

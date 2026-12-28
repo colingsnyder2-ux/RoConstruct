@@ -95,7 +95,7 @@ namespace RBX
 	}
 }
 
-#include "GuiHud2008/GuiBuilder2008.h"
+#include "gui/GuiBuilder.h"
 #include "v8datamodel/Workspace.h"
 
 namespace RBX
@@ -417,7 +417,7 @@ namespace RBX
 	}
 }
 
-#include "LocalBackpack2008/LocalBackpack2008.h"
+#include "v8datamodel/LocalBackpack.h"
 
 typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string),
     boost::_bi::list1<boost::_bi::value<std::string> > >
@@ -428,7 +428,7 @@ typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string, std::
 
 #include "v8datamodel/UserController.h"
 
-#include "v8datamodel/Lighting2008.h"
+#include "v8datamodel/Lighting.h"
 #include "script/ScriptContext.h"
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/SpawnerService.h"
@@ -448,7 +448,7 @@ namespace RBX
 	}
 }
 
-#include "network/Players.h"
+#include "Network/Players.h"
 #include "v8world/World.h"
 #include "v8kernel/Kernel.h"
 #include "v8world/Contact.h"

@@ -2,7 +2,7 @@
 // Runs callbacks after a delay, checked on each heartbeat.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/TimerService.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "v8datamodel/SpawnLocation.h"
 #include "v8tree/ServiceFind.h"
 

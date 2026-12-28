@@ -14,7 +14,7 @@
 #include "v8datamodel/GameSettings.h"
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/Value.h"
-#include "v8datamodel/Lighting2008.h"
+#include "v8datamodel/Lighting.h"
 #include "util/Name.h"
 
 // The mutex guarding the name dictionary, made on first use.

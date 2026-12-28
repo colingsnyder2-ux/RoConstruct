@@ -1,9 +1,7 @@
 // Player.h
 // Declares CharacterAdded, CharacterRemoving, Player.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
-// Player::event_Chatted is declared below: enables Players::addChatMessage 0049d630 in NetworkPlayers.cpp.
 #define PLAYER_HEADER_DECLARES_EVENT_CHATTED
 // 2008-06 native RBX::Network::Player (inactive). Shape after the donor tools/rbxgs Network/Player.h;
 // every base, field, virtual and descriptor below is read from the 2008-06 binary:

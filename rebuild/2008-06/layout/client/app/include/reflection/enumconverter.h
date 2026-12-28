@@ -1,18 +1,12 @@
 // enumconverter.h
 // Declares EnumDescriptor, Item, EnumDesc.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
-// 2008-06 override of Source/App/include/reflection/enumconverter.h. Layout proven against
-// EnumDesc<AASamples> constructor 00447060 / destructor 00446570, EnumDescriptor destructor 0056c080
-// (vtable {dtor, _purecall} = pure lookup), addPair 0064d530 (Item 0x14: owner +8, value +0xc,
-// index +0x10) and lookup 004aa0d0: two Name*-keyed maps at +0x30/+0x50, then five vectors
-// (enumToString is the std::string one at +0x88); no string-keyed maps.
 #pragma once
 #include <boost/bind.hpp>
 #include <boost/thread/once.hpp>
 #include <vector>
 #include <algorithm>
-#include "reflection/type.h"
+#include <reflection/type.h>
 
 namespace RBX
 {

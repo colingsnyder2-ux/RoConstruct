@@ -3,9 +3,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/NativeContentProvider.h"
 #include "ViewNew/PartChunk.h"
-#include "RenderLib/ViewBase2008.h"
-#include "RenderLib/Material2008.h"
-#include "AppUnit594_2008/TextureIdType2008.h" // Type::singleton<TextureId> = singleton<ContentId>
+#include "RenderLib/ViewBase.h"
+#include "RenderLib/Material.h"
+#include "v8datamodel/TextureIdType.h" // Type::singleton<TextureId> = singleton<ContentId>
 #include "util/SoundIdType.h"
 #include "v8datamodel/Decal.h"
 #include "script/ScriptContext.h"

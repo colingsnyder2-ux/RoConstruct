@@ -1,7 +1,6 @@
 // HealthHud.h
 // Declares HealthHud.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "gui/Gui.h"
 

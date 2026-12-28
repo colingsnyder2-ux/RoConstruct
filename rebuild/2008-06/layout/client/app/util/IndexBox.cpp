@@ -1,7 +1,7 @@
 // IndexBox.cpp
 // Box stored as eight indexed corners.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "leaves2008/IndexBox2008.h"
+#include "util/IndexBox.h"
 
 namespace RBX
 {

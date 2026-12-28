@@ -11,7 +11,7 @@
 #include "v8kernel/Connector.h"
 #include "PVFrameOps.h"
 #include "v8tree/PropertyChanged.h"
-#include "Network/PhysicsSenders2008.h"
+#include "Network/PhysicsSenders.h"
 #include "v8world/Joint.h"
 #include "AppDraw/HitTest.h"
 #include <GetTime.h>

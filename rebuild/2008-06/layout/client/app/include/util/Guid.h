@@ -1,7 +1,6 @@
 // Guid.h
 // Declares Guid, Data.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <string>
 #include "util/Name.h"

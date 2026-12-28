@@ -5,7 +5,7 @@
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8world/ContactManager.h"
-#include "v8datamodel/Filters2008.h"
+#include "v8datamodel/Filters.h"
 
 namespace RBX
 {

@@ -1,7 +1,7 @@
 // SafeChat.cpp
 // Safe chat menu tree loaded from XML, with lookup of a message by menu code.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "GuiHud2008/GuiBuilder2008.h"
+#include "gui/GuiBuilder.h"
 #include "v8xml/XmlSerializer.h"
 #include "ContentPaths.h"
 #include <boost/algorithm/string/trim.hpp>

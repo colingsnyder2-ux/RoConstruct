@@ -2,7 +2,7 @@
 // Debug dump of an object's type name, plus global assert and log severity settings.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/Log.h"
-#include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "script/LuaEnumBridge.h"
 
 namespace RBX
 {

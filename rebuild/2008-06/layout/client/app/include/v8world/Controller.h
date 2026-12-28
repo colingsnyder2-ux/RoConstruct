@@ -1,7 +1,6 @@
 // Controller.h
 // Declares Controller, ControllerType, InputType and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <G3D/ReferenceCount.h>
 #include <G3D/Color3.h>

@@ -19,10 +19,10 @@
 #include "MyXTPCommandBars.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Accoutrement.h"
-#include "AppLeaves2008/DHTMLWindow2008.h"
+#include "DHTMLWindow.h"
 #include "CRobloxApp.h"
 #include "CRobloxReportSubViews.h"
-#include "AppLeaves2008/RBXImage2008.h"
+#include "RBXImage.h"
 #include <G3D/GImage.h>
 #include "v8tree/Verb.h"
 #include "v8datamodel/HistoryRecord.h"

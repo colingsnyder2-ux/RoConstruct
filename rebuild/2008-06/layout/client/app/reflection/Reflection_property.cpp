@@ -3,7 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/Players.h"
 #include "v8datamodel/Hopper.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "v8datamodel/Value.h"
 #include "v8datamodel/Feature.h"
 #include "v8datamodel/Rocket.h"

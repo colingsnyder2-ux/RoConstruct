@@ -1,7 +1,6 @@
 // TimerService.h
 // Declares TimerService, Item.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Instance.h"
 #include "v8tree/Service.h"
@@ -34,6 +33,7 @@ namespace RBX
 
 	public:
 		TimerService();                            // 005d71b0
+		// ~TimerService 005d72f0 is implicit (deleting 005d7380).
 		void delay(boost::function0<void> func, double seconds); // 005d6e10
 
 	protected:

@@ -5,14 +5,14 @@
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Mouse.h"
-#include "humanoid/Humanoid2008.h"
+#include "humanoid/Humanoid.h"
 #include "Network/Players.h"
 #include "v8datamodel/Backpack.h"
 #include "tool/DragUtilities.h"
 #include "v8datamodel/ToolMouseCommand.h"
 #include "StandardVerbs.h"
 #include "tool/DecalTool.h"
-#include "LocalBackpack2008/LocalBackpack2008.h"
+#include "v8datamodel/LocalBackpack.h"
 #include "v8tree/ServiceFind.h"
 
 namespace RBX

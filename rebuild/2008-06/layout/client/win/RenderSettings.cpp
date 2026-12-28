@@ -2,11 +2,11 @@
 // Render settings object: graphics options, their limits and display mode selection.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRenderSettings.h"
-#include "RenderLib/SceneManager2008.h"
+#include "RenderLib/SceneManager.h"
 #include <GLG3D/DXCaps.h>
 #include "Network/NetworkSettings.h"
 #include "util/SurfaceType.h"
-#include "RenderStatsItem2008/RenderStatsItem2008.h"
+#include "RenderLib/RenderStatsItem.h"
 
 extern const char sRenderSettings[] = "RenderSettings";
 

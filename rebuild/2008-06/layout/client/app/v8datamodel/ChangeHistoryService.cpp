@@ -13,8 +13,8 @@
 #include <algorithm>
 #include <deque>
 #include <stdexcept>
-#include "v8datamodel/Lighting2008.h"
-#include "AppLeaves2008/DHTMLWindowService2008.h"
+#include "v8datamodel/Lighting.h"
+#include "DHTMLWindowService.h"
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/SpecialShape.h"

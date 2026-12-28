@@ -7,8 +7,8 @@
 #include "OgreMaterialManager.h"
 #include "OgreAnimation.h"
 #include "OgreOverlayManager.h"
-#include "AppUnit67C_2008/RbxSubEntity2008.h"
-#include "OgreRbxNode/RbxSceneNode2008.h"
+#include "OgreRbx/RbxSubEntity.h"
+#include "OgreRbx/RbxSceneNode.h"
 #include "OgreStringConverter.h"
 #include "OgreRenderQueueListener.h"
 #include "OgreBillboardSet.h"
@@ -22,8 +22,8 @@
 #include "OgreRenderQueueInvocation.h"
 #include "OgreRibbonTrail.h"
 #include "OgreParticleSystemManager.h"
-#include "OgreRbx/RbxSceneManager2008.h"
-#include "OgreRbx/RbxEntity2008.h"
+#include "OgreRbx/RbxSceneManager.h"
+#include "OgreRbx/RbxEntity.h"
 
 namespace Ogre
 {

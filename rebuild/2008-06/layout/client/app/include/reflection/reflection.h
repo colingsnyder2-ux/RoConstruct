@@ -1,14 +1,11 @@
 // reflection.h
 // Declares __declspec, DescribedCreatable, DescribedNonCreatable and related types.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
-// 2008-06 override of Source/App/include/reflection/reflection.h: class-name template parameters take the
-// char array itself (const char*), as the 2008 binary pushes .data name arrays directly.
 #pragma once
 #include <boost/type_traits.hpp>
 #include "reflection/object.h"
 #include <boost/cast.hpp>
-#include "reflection/type.h"
+#include <reflection/type.h>
 
 class ArchiveBinder;
 

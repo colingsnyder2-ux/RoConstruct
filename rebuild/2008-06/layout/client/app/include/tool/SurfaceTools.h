@@ -1,13 +1,11 @@
 // SurfaceTools.h
 // Declares Type.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 
 #include "tool/SurfaceTool.h"
 
-namespace RBX
-{
+namespace RBX {
 #define RBX_SURFACE_TOOL(Type) \
 extern char s##Type[]; \
 class Type : public Named<SurfaceTool, s##Type> { \

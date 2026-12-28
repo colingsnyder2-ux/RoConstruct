@@ -8,7 +8,7 @@
 #include "util/UserInputBase.h"
 #include "util/Events.h"
 #include "util/RunStateOwner.h"
-#include "util/UIEvent2008.h"
+#include "util/UIEvent.h"
 #include <boost/shared_ptr.hpp>
 #include <G3D/Vector2.h>
 #include <G3D/Vector2int16.h>

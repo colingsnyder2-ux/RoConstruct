@@ -1,25 +1,25 @@
 // RenderScene.cpp
 // Scene renderer: proxies, lighting, throttling, shadow volumes and machine hardware queries.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "OgreRbxEntityImports/OgreAxisAlignedBox.h"
+#include "OgreRbx/OgreAxisAlignedBox.h"
 #include "util/Sound.h"
-#include <RenderLib/RenderSceneRender2008.h>
-#include "AppUnit500/RenderSpecData.h"
+#include "RenderLib/RenderSceneRender.h"
+#include "RenderLib/RenderSpecData.h"
 #include <G3D/RegistryUtil.h>
 #include <GLG3D/DXCaps.h>
-#include "RenderLib/TextureProxy2008.h"
+#include "RenderLib/TextureProxy.h"
 #include "ContentPaths.h"
-#include "RenderLib/RenderSceneNew2008.h"
-#include "OgreRbxNode/RbxSceneNode2008.h"
-#include "OgreRbx/RbxEntity2008.h"
-#include "OgreRbx/VisualEngine2008.h"
+#include "RenderLib/RenderSceneNew.h"
+#include "OgreRbx/RbxSceneNode.h"
+#include "OgreRbx/RbxEntity.h"
+#include "OgreRbx/VisualEngine.h"
 #include <OgreLogManager.h>
 #include <OgreMaterialManager.h>
 #include <OgreMeshManager.h>
 #include <OgreRoot.h>
 #include <OgreRenderTarget.h>
-#include "AppUnit67C_2008/RbxSubEntity2008.h"
-#include "OgreRbx/RbxSubMesh2008.h"
+#include "OgreRbx/RbxSubEntity.h"
+#include "OgreRbx/RbxSubMesh.h"
 
 namespace RBX
 {
