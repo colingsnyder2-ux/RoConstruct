@@ -679,9 +679,9 @@ namespace RBX
 		G3D::RealTime parsed = G3D::System::getTick();
 		workspace->joinAllHack();
 		G3D::RealTime joined = G3D::System::getTick();
-		workspace->unknown0x410 = loaded - start;
-		workspace->unknown0x418 = parsed - loaded;
-		workspace->unknown0x420 = joined - parsed;
+		workspace->exeLoadTime = loaded - start;
+		workspace->exeParseTime = parsed - loaded;
+		workspace->exeJoinTime = joined - parsed;
 	}
 
 	// Loads the instances in a content file without adding them to the game.

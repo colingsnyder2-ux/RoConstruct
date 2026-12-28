@@ -35,13 +35,13 @@ namespace RBX
 				existing = findFirstChildByName(key);
 				if (existing)
 				{
-					static_cast<Item*>(existing)->unknown_130 = false;
+					static_cast<Item*>(existing)->browsable = false;
 					return;
 				}
 
 				boost::shared_ptr<Class> c = Creatable<Instance>::create<Class>();
 				c.get()->setName(descriptor.name.name);
-				c.get()->unknown_130 = false;
+				c.get()->browsable = false;
 				c.get()->setParent(this);
 			}
 
@@ -222,10 +222,10 @@ namespace RBX
 			// Returns the class's icon index, never negative, consulting the parent when unset.
 			int Class::getImageIndex() const
 			{
-				if (unknown_154 == -1)
+				if (explorerImageIndex == -1)
 					return dynamic_cast<const Class*>(getParent()) &&
 					       dynamic_cast<const Class*>(getParent())->getImageIndex();
-				return (std::max)(unknown_154, 0);
+				return (std::max)(explorerImageIndex, 0);
 			}
 		} // namespace Metadata
 	} // namespace Reflection
@@ -233,8 +233,8 @@ namespace RBX
 	// Returns this class's sort order in the explorer, inheriting a flag from the parent class.
 	int Reflection::Metadata::Class::explorerOrder() const
 	{
-		if (unknown_150)
-			return unknown_150;
+		if (explorerOrderIndex)
+			return explorerOrderIndex;
 		if (dynamic_cast<Class*>(getParent()))
 		{
 			if (dynamic_cast<Class*>(getParent())->explorerOrder())
@@ -254,7 +254,7 @@ namespace RBX
 	{
 		namespace Metadata
 		{
-			Class::Class() : unknown_150(-1), unknown_154(0) {}
+			Class::Class() : explorerOrderIndex(-1), explorerImageIndex(0) {}
 
 			bool Class::askAddChild(const Instance* child) const
 			{
@@ -287,20 +287,20 @@ namespace RBX
 	{
 		namespace Metadata
 		{
-			Item::Item() : unknown_130(true), unknown_131(false), unknown_132(false) {}
+			Item::Item() : browsable(true), deprecated(false), preliminary(false) {}
 
 			static BoundProp<bool, 1> prop_Browsable(
-			    "Browsable", "Reflection", &Item::unknown_130, PropertyDescriptor::STANDARD);
+			    "Browsable", "Reflection", &Item::browsable, PropertyDescriptor::STANDARD);
 			static BoundProp<bool, 1> prop_Deprecated(
-			    "Deprecated", "Reflection", &Item::unknown_131, PropertyDescriptor::STANDARD);
+			    "Deprecated", "Reflection", &Item::deprecated, PropertyDescriptor::STANDARD);
 			static BoundProp<bool, 1> prop_Preliminary(
-			    "Preliminary", "Reflection", &Item::unknown_132, PropertyDescriptor::STANDARD);
+			    "Preliminary", "Reflection", &Item::preliminary, PropertyDescriptor::STANDARD);
 			static BoundProp<std::string, 1> prop_summary(
-			    "summary", "Reflection", &Item::unknown_134, PropertyDescriptor::STANDARD);
+			    "summary", "Reflection", &Item::summary, PropertyDescriptor::STANDARD);
 			static BoundProp<int, 1> prop_ExplorerOrder(
-			    "ExplorerOrder", "Reflection", &Class::unknown_150, PropertyDescriptor::STANDARD);
+			    "ExplorerOrder", "Reflection", &Class::explorerOrderIndex, PropertyDescriptor::STANDARD);
 			static BoundProp<int, 1> prop_ExplorerImageIndex(
-			    "ExplorerImageIndex", "Reflection", &Class::unknown_154, PropertyDescriptor::STANDARD);
+			    "ExplorerImageIndex", "Reflection", &Class::explorerImageIndex, PropertyDescriptor::STANDARD);
 		}
 	}
 }

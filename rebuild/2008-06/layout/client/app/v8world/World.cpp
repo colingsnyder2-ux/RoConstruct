@@ -128,7 +128,7 @@ namespace RBX
 
 	void World::sub_005e9bb0()
 	{
-		unknownB8.resize(0);
+		movingPrimitives.resize(0);
 
 		for (int i = 0; i < primitives.size(); i++)
 		{
@@ -136,7 +136,7 @@ namespace RBX
 			Assembly* a = p->getAssembly();
 			if (assemblyIsMoving(a))
 			{
-				unknownB8.append(p);
+				movingPrimitives.append(p);
 
 				if (p != a->getRootClump()->getRootPrimitive())
 					p->getCoordinateFrame();
@@ -451,7 +451,7 @@ namespace RBX
 			{
 				Profiling::Mark markBroadphase(*profilingBroadphase, false);
 				if (!moveBodiesTest)
-					contactManager->stepWorld(unknownB8);
+					contactManager->stepWorld(movingPrimitives);
 			}
 			jointStage->stepWorld(worldStepId, uiStep, throttling, moveBodiesTest);
 			unthrottled += !throttling;

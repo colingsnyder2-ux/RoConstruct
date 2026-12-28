@@ -531,9 +531,9 @@ namespace RBX
 						{
 							if (externalBodyForceAdded || getState(other) != Sim::AWAKE)
 							{
-								if (other->sleepStepId != field1d8)
+								if (other->sleepStepId != wakePassId)
 								{
-									other->sleepStepId = field1d8;
+									other->sleepStepId = wakePassId;
 									other->sleepStepCount = depth + 1;
 									toWake.push_back(other);
 								}
@@ -554,12 +554,12 @@ namespace RBX
 	{
 		std::deque<Assembly*> toWake;
 
-		field1d8++;
+		wakePassId++;
 
 		for (AssemblySet::const_iterator it = assemblies.begin(); it != assemblies.end(); ++it)
 		{
 			Assembly* a = *it;
-			a->sleepStepId = field1d8;
+			a->sleepStepId = wakePassId;
 			a->sleepStepCount = 0;
 			toWake.push_back(a);
 		}
@@ -813,7 +813,7 @@ namespace RBX
 	      numContactsInKernel(0),
 	      throttling(false),
 	      uiStepId(-1),
-	      field1d8(0),
+	      wakePassId(0),
 	      externalBodyForceAdded(false),
 	      profilingCollision(new Profiling::CodeProfiler("Collision")),
 	      profilingWake(new Profiling::CodeProfiler("Wake")),

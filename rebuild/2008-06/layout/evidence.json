@@ -16724,7 +16724,7 @@
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/AggregatingSceneManager.cpp": {
   "build": {
-   "flags": "/Od /Ob0 /GS /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/Od /Ob0 /Oi /GS /EHsc /MD /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
   },
   "notes": [
    {

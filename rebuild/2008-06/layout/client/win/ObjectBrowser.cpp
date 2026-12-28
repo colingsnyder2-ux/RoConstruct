@@ -38,7 +38,7 @@ void CDeclarationView::setContent(
 	}
 	if (summaryDiv)
 	{
-		CString summaryText(item ? item->unknown_134.c_str() : "");
+		CString summaryText(item ? item->summary.c_str() : "");
 		CComPtr<IHTMLStyle> style;
 		summaryDiv->get_style(&style);
 		style->put_display(!summaryText.IsEmpty() ? CComBSTR("block") : CComBSTR("none"));
@@ -49,13 +49,13 @@ void CDeclarationView::setContent(
 	{
 		CComPtr<IHTMLStyle> style;
 		deprecatedElement->get_style(&style);
-		style->put_display(item && item->unknown_131 ? CComBSTR("block") : CComBSTR("none"));
+		style->put_display(item && item->deprecated ? CComBSTR("block") : CComBSTR("none"));
 	}
 	if (preliminaryElement)
 	{
 		CComPtr<IHTMLStyle> style;
 		preliminaryElement->get_style(&style);
-		style->put_display(item && item->unknown_132 ? CComBSTR("block") : CComBSTR("none"));
+		style->put_display(item && item->preliminary ? CComBSTR("block") : CComBSTR("none"));
 	}
 }
 
@@ -249,7 +249,7 @@ void CReflectionTreeView::setItemStyle(HTREEITEM item, const RBX::Reflection::Me
 {
 	if (!metadata)
 		return;
-	if (metadata->unknown_131)
+	if (metadata->deprecated)
 	{
 		CXTLogFont font;
 		if (GetFont()->GetObject(sizeof(LOGFONT), &font))
@@ -258,7 +258,7 @@ void CReflectionTreeView::setItemStyle(HTREEITEM item, const RBX::Reflection::Me
 			SetItemFont(item, font);
 		}
 	}
-	if (metadata->unknown_132)
+	if (metadata->preliminary)
 	{
 		CXTLogFont font;
 		if (GetFont()->GetObject(sizeof(LOGFONT), &font))
@@ -384,8 +384,8 @@ void CClassTreeView::addClass(const RBX::Reflection::ClassDescriptor* descriptor
 	if (metadata)
 	{
 		AuthoringSettings& settings = AuthoringSettings::singleton();
-		show = (!metadata->unknown_131 || settings.showDepricatedObjects) &&
-		       (!metadata->unknown_132 || settings.showPreliminaryObjects) && metadata->unknown_130;
+		show = (!metadata->deprecated || settings.showDepricatedObjects) &&
+		       (!metadata->preliminary || settings.showPreliminaryObjects) && metadata->browsable;
 	}
 	if (show)
 	{
@@ -464,11 +464,11 @@ void CMemberTreeView::addProperty(const RBX::Reflection::PropertyDescriptor* des
 	if (metadata)
 	{
 		AuthoringSettings& settings = AuthoringSettings::singleton();
-		if (metadata->unknown_131 && !settings.showDepricatedObjects)
+		if (metadata->deprecated && !settings.showDepricatedObjects)
 			return;
-		if (metadata->unknown_132 && !settings.showPreliminaryObjects)
+		if (metadata->preliminary && !settings.showPreliminaryObjects)
 			return;
-		if (!metadata->unknown_130)
+		if (!metadata->browsable)
 			return;
 	}
 	// INFERRED: inline bIsPublic test (bit 0 of the byte at descriptor + 0x10).
@@ -489,11 +489,11 @@ void CMemberTreeView::addSignal(const RBX::Reflection::SignalDescriptor* descrip
 	if (metadata)
 	{
 		AuthoringSettings& settings = AuthoringSettings::singleton();
-		if (metadata->unknown_131 && !settings.showDepricatedObjects)
+		if (metadata->deprecated && !settings.showDepricatedObjects)
 			return;
-		if (metadata->unknown_132 && !settings.showPreliminaryObjects)
+		if (metadata->preliminary && !settings.showPreliminaryObjects)
 			return;
-		if (!metadata->unknown_130)
+		if (!metadata->browsable)
 			return;
 	}
 	HTREEITEM item = GetTreeCtrl().InsertItem(
@@ -521,11 +521,11 @@ void CMemberTreeView::addFunction(const RBX::Reflection::FunctionDescriptor* des
 	if (metadata)
 	{
 		AuthoringSettings& settings = AuthoringSettings::singleton();
-		if (metadata->unknown_131 && !settings.showDepricatedObjects)
+		if (metadata->deprecated && !settings.showDepricatedObjects)
 			return;
-		if (metadata->unknown_132 && !settings.showPreliminaryObjects)
+		if (metadata->preliminary && !settings.showPreliminaryObjects)
 			return;
-		if (!metadata->unknown_130)
+		if (!metadata->browsable)
 			return;
 	}
 	std::string text(descriptor->name.toString());

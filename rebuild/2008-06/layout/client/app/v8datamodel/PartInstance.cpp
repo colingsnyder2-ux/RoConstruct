@@ -654,11 +654,9 @@ namespace RBX
 			element->addChild(new XmlElement(tag_R22, frame.rotation[2][2]));
 		}
 
-		// INFERRED: RBX::Reflection::EnumPropDescriptor::sub_00448c20 (placeholder name for 00448c20)
-
 		// Sets an enum property from an integer if it is a valid value.
 		template <class Class, typename Enum>
-		bool EnumPropDescriptor<Class, Enum>::sub_00448c20(DescribedBase* instance, int intValue) const
+		bool EnumPropDescriptor<Class, Enum>::setIntValue(DescribedBase* instance, int intValue) const
 		{
 			if (enumDescPtr->isValue(intValue))
 			{

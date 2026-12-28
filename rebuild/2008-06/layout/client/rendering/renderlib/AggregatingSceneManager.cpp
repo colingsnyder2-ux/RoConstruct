@@ -266,6 +266,37 @@ namespace RBX
 
 		AggregatingSceneManager::Bucket::Bucket() {}
 
+		// Queues a quad chunk for aggregation if it is valid and not already queued or aggregated.
+		void AggregatingSceneManager::Bucket::addToQueue(const G3D::ReferenceCountedPointer<Chunk>& chunk)
+		{
+			if (chunk->aggregate.createStrongPtr().notNull())
+			{
+				return;
+			}
+
+			if (chunk->getMesh().isNull())
+			{
+				return;
+			}
+
+			if (chunk->getMesh()->detailLevel(1.0f)->primitive != G3D::RenderDevice::QUADS)
+			{
+				return;
+			}
+
+			if (!isReasonable(chunk->cframe()))
+			{
+				return;
+			}
+
+			if (std::find(queue.begin(), queue.end(), chunk) != queue.end())
+			{
+				return;
+			}
+
+			queue.push_back(chunk);
+		}
+
 		void AggregatingSceneManager::addModel(const G3D::ReferenceCountedPointer<Chunk>& chunk)
 		{
 			addToScene(chunk);
