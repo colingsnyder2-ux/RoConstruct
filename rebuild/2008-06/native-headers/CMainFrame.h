@@ -37,8 +37,8 @@ public:
     afx_msg void OnDestroy();
     afx_msg void OnWindowPosChanging(WINDOWPOS*);
     afx_msg LRESULT OnDockingPaneNotify(WPARAM, LPARAM);
-    afx_msg int OnCreateCommandBar(void*);
-    afx_msg int OnCreateControl(void*);
+    afx_msg int OnCreateCommandBar(LPCREATEBARSTRUCT lpCreatePopup);
+    afx_msg int OnCreateControl(LPCREATECONTROLSTRUCT lpCreateControl);
     afx_msg void OnColorSelector(NMHDR*, LRESULT*);
     afx_msg void OnMoreColors(NMHDR*, LRESULT*);
     afx_msg void OnUpdateAlwaysEnable(CCmdUI*);
