@@ -1,7 +1,6 @@
 // Service.h
-// Declares ServiceAdded, ServiceRemoving, ServiceProvider and related types.
+// Base of the DataModel services.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Instance.h"
 #include <map>
@@ -12,12 +11,14 @@ class Service {};
 class Closing;
 // Event payloads, copied from the SDK declarations (the copy constructors are defined elsewhere).
 struct ServiceAdded {
+    ServiceAdded(Instance* service) : service(shared_from(service)) {}
     const boost::shared_ptr<Instance> service;
     ServiceAdded(const ServiceAdded&);
 private:
     ServiceAdded& operator=(const ServiceAdded&);
 };
 struct ServiceRemoving {
+    ServiceRemoving(Instance* service) : service(shared_from(service)) {}
     const boost::shared_ptr<Instance> service;
     ServiceRemoving(const ServiceRemoving&);
 private:

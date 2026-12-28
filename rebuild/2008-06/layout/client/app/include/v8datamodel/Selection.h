@@ -1,7 +1,6 @@
 // Selection.h
-// Declares __declspec, Selection, AddIterator and related types.
+// The selected instances, and views filtered by type.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "v8tree/Service.h"
 #include "v8world/Controller.h"
@@ -124,7 +123,7 @@ public:
     T* findDifferent(Controller::ControllerType);
     size_t size() const { return filteredSelection.size(); }
     const std::vector<T*>& items() const { return filteredSelection; }
-    T* front() { return filteredSelection.empty() ? NULL : filteredSelection.front(); }
+    T* front() { return filteredSelection.size() > 0 ? filteredSelection.front() : NULL; }
     virtual void onSelectionChanged(const SelectionChanged& event) {
         T* added = dynamic_cast<T*>(event.addedItem.get());
         if (added) filteredSelection.push_back(added);

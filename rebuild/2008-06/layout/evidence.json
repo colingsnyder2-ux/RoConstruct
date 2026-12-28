@@ -8211,7 +8211,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Commands.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/selection-front-size"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8datamodel_Commands.cpp",
@@ -9652,7 +9652,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8tree/Service.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/service"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -11660,7 +11660,7 @@
  },
  "rebuild/2008-06/layout/client/win/LogManager.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/logfix"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_comdat_client_win_LogManager.cpp",
@@ -16416,7 +16416,7 @@
  },
  "rebuild/2008-06/layout/client/win/MainFrm.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/fillcolor-inline"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -16912,7 +16912,7 @@
  },
  "rebuild/2008-06/layout/client/app/util/StandardOut.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/sout /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {

@@ -42,16 +42,6 @@ namespace RBX
 		return NULL;
 	}
 
-	// Changes the shared fill colour and notifies listeners.
-	void FillToolColor::set(const BrickColor& value)
-	{
-		if (color != value)
-		{
-			color = value;
-			raise(value);
-		}
-	}
-
 	// Picks the clicked part's colour as the fill colour.
 	MouseCommand* DropperTool::onMouseDown(const UIEvent& input)
 	{

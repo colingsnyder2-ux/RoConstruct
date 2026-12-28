@@ -1,7 +1,6 @@
 // standardout.h
-// Declares MessageType, StandardOutMessage, StandardOut.
+// Collects messages for the Output window.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "util/Utilities.h"
 #include "util/Events.h"
@@ -26,7 +25,7 @@ namespace RBX
 		const MessageType type;
 		const std::string message;
 		__time64_t time;
-
+	  
 	public:
 		//StandardOutMessage(const StandardOutMessage&);
 		StandardOutMessage(MessageType type, const char* message)
@@ -44,17 +43,16 @@ namespace RBX
 	{
 	public:
 		boost::mutex sync;
-
+	  
 	public:
 		void print(MessageType, const std::exception&);
 		void print(MessageType type, const char* format, ...);
 	public:
 		//StandardOut(const StandardOut&);
 		StandardOut();
-		virtual ~StandardOut();
 	public:
 		//StandardOut& operator=(const StandardOut&);
-
+	  
 	public:
 		static boost::shared_ptr<StandardOut> singleton();
 		static void print_exception(const boost::function0<void>&, MessageType, bool);

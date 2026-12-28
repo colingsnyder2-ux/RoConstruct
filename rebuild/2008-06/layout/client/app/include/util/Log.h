@@ -1,3 +1,6 @@
+// Log.h
+// A log file and the interface that provides it.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "util/Debug.h"
 #include <string>
@@ -7,7 +10,7 @@ namespace RBX
 {
 	class Log;
 
-	class ILogProvider
+	class __declspec(novtable) ILogProvider
 	{
 	public:
 		virtual Log* provideLog() = 0;

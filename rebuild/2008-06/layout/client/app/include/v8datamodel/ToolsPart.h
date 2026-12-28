@@ -1,9 +1,7 @@
 // ToolsPart.h
-// Declares PartTool, FillToolColor, FillTool and related types.
+// Tools that fill, lock and copy parts.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
-
 #include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/BrickColor.h"
 #include "v8datamodel/PartInstance.h"
@@ -30,7 +28,14 @@ namespace RBX
 	public:
 		FillToolColor();
 		BrickColor get() const { return color; }
-		void set(const BrickColor&);
+		void set(BrickColor value)
+		{
+			if (color != value)
+			{
+				color = value;
+				raise(value);
+			}
+		}
 	};
 
 	extern char sFillTool[];
