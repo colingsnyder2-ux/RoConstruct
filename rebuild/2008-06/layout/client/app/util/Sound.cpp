@@ -68,7 +68,7 @@ namespace RBX
 			if (!GameSettings::singleton().soundEnabled)
 				return;
 			if (ContentProvider* provider = ServiceProvider::create<ContentProvider>(this))
-				provider->sub_00562730(soundId);
+				provider->getContentString(soundId);
 		}
 
 		// Changes the sound asset, preloads it and drops the old channel.
@@ -432,7 +432,7 @@ namespace RBX
 			if (!fmod_sound)
 			{
 				boost::shared_ptr<const std::string> data =
-				    ServiceProvider::create<ContentProvider>(context)->sub_00562730(id);
+				    ServiceProvider::create<ContentProvider>(context)->getContentString(id);
 				if (!data)
 					return NULL;
 

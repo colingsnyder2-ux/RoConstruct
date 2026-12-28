@@ -452,7 +452,7 @@ namespace RBX
 #include "v8world/World.h"
 #include "v8kernel/Kernel.h"
 #include "v8world/Contact.h"
-#include "metadata-load/v8xml/SerializerV2.h"
+#include "v8xml/SerializerV2.h"
 #include "util/Http.h"
 
 namespace RBX

@@ -1,7 +1,7 @@
 // SerializerV2.cpp
 // Roblox XML model format: loading, saving and resolving object references.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "metadata-load/v8xml/SerializerV2.h"
+#include "v8xml/SerializerV2.h"
 #include <G3D/Log.h>
 #include "reflection/Metadata.h"
 #include "util/NativeContentProvider.h"

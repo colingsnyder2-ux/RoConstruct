@@ -289,11 +289,6 @@ namespace RBX
 		return overInstance ? "DragCursor" : "ArrowCursor";
 	}
 
-	inline NormalId FaceInstance::getFace() const
-	{
-		return face;
-	}
-
 	// Returns the decal on the part face under the mouse, if any.
 	Decal* MouseCommand::getDecal(PartInstance* part, const UIEvent& input)
 	{

@@ -1,3 +1,6 @@
+// SerializerV2.h
+// Reads and writes instances as Roblox XML files.
+// RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma once
 #include "v8xml/XmlSerializer.h"
 #include "v8tree/Instance.h"
@@ -9,6 +12,8 @@ namespace RBX
 
 	class MergeBinder : public IReferenceBinder
 	{
+	public:
+		MergeBinder();
 	private:
 		struct IDREFItem
 		{
@@ -35,9 +40,8 @@ namespace RBX
 			for (std::vector<IDREFItem>::iterator iter = deferredIDREFItems.begin(); iter != deferredIDREFItems.end(); iter++)
 			{
 				const IIDREF*& idref = iter->idref;
-				Reflection::DescribedBase*& propertyOwner = iter->propertyOwner;
 				InstanceHandle& value = iter->value;
-
+				Reflection::DescribedBase*& propertyOwner = iter->propertyOwner;
 				idref->assignIDREF(propertyOwner, value);
 			}
 
@@ -118,13 +122,13 @@ protected:
 	int schemaVersionLoading;
 public:
 	static const int CURRENT_SCHEMA_VERSION;
-
+  
 public:
-	void loadInstances(XmlElement* root, std::vector<boost::shared_ptr<RBX::Instance>>& result);
-	void load(std::istream& stream, RBX::DataModel* dataModel);
+	void loadInstances(XmlElement*, std::vector<boost::shared_ptr<RBX::Instance>>&);
+	void load(std::istream&, RBX::DataModel*);
 	void loadXML(std::istream& stream, RBX::DataModel* dataModel);
 	void merge(const XmlElement*, RBX::DataModel*);
-
+  
 public:
 	static XmlElement* newRootElement();
 	static void isolateHandles(XmlElement* root);

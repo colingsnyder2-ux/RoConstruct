@@ -109,7 +109,8 @@ public:
 	{
 	}
 
-	__declspec(noinline) ~TextXmlWriterWithEmbeddedContent() {}
+
+	~TextXmlWriterWithEmbeddedContent() {}
 
 protected:
 	virtual void serializeNode(const XmlElement*, int);

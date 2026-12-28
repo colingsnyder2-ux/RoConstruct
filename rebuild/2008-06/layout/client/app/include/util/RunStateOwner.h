@@ -1,8 +1,6 @@
 // RunStateOwner.h
-// Declares RunState, RunTransition, Heartbeat and related types.
+// The service that runs, pauses and resets the simulation.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
-// Inactive candidate: fields follow recovered 00556b00 constructor.
 #pragma once
 #include "RenamedMembers.h"
 #include "reflection/reflection.h"
@@ -119,22 +117,20 @@ namespace RBX
 		void drainTasks(); // 005559a0; name provisional.
 		void stop(); // 00554460
 
+		static Reflection::SignalDesc<RunService, void(float)> event_Heartbeat;
 		void run()
 		{
-			if ((runState == RS_NORMAL || runState == RS_PAUSED) && runState != RS_RUNNING)
-				setRunState(RS_RUNNING);
+			setRunState(RS_RUNNING);
 		}
 
 		void pause()
 		{
-			if (runState == RS_RUNNING)
-				setRunState(RS_PAUSED);
+			setRunState(RS_PAUSED);
 		}
 
 		void reset()
 		{
-			if (runState != RS_NORMAL)
-				setRunState(RS_NORMAL);
+			setRunState(RS_NORMAL);
 		}
 
 		void endRunThread(bool join);

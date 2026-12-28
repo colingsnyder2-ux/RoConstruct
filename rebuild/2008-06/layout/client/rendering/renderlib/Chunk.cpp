@@ -44,8 +44,6 @@ namespace RBX
 			return sortValue;
 		}
 
-		inline SceneManager::SceneManager(RenderSceneBase* renderScene) : renderScene(renderScene) {}
-
 		SceneManager::~SceneManager() {}
 
 		void SceneManager::clearScene()
@@ -62,8 +60,6 @@ namespace RBX
 		{
 			renderScene->chunkArray.fastRemove(renderScene->chunkArray.findIndex(chunk));
 		}
-
-		inline SimpleSceneManager::SimpleSceneManager(RenderSceneBase* renderScene) : SceneManager(renderScene) {}
 
 		void SimpleSceneManager::invalidateModel(const G3D::ReferenceCountedPointer<Chunk>& chunk, bool isSleeping)
 		{

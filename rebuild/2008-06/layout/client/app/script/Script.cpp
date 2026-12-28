@@ -144,7 +144,7 @@ namespace RBX
 		if (scriptId.isNull())
 			return embeddedSource;
 		if (ContentProvider* provider = ServiceProvider::create<ContentProvider>(this))
-			return provider->sub_00562730(scriptId);
+			return provider->getContentString(scriptId);
 		return boost::shared_ptr<const std::string>();
 	}
 

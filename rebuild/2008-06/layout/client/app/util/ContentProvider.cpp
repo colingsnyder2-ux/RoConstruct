@@ -4,7 +4,7 @@
 #include "util/Object.inl"
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
-#include "content-cache-inline/util/NativeContentProvider.h"
+#include "util/NativeContentProvider.h"
 #include "util/Http.h"
 #include "v8xml/SerializerV2.h"
 #include "util/ImageContent.h"
@@ -29,8 +29,14 @@ namespace boost
 
 namespace RBX
 {
+	// Orders content ids by their text.
+	inline bool operator<(const ContentId& a, const ContentId& b)
+	{
+		return a.toString() < b.toString();
+	}
+
 	// Returns the content's data as a string, reading it from the cached file if needed.
-	boost::shared_ptr<const std::string> ContentProvider::sub_00562730(const ContentId& id)
+	boost::shared_ptr<const std::string> ContentProvider::getContentString(const ContentId& id)
 	{
 		CachedContent* content = loadContent(id, 1, NULL);
 		if (!content)

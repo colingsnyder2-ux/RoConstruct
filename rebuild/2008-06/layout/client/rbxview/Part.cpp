@@ -314,26 +314,7 @@ namespace RBX
 			invalidateMesh();
 			invalidateMaterial();
 		}
-	}
 
-	// Calls the function on a snapshot of the instance's children.
-	// INFERRED: body of the template the profile v8tree/Instance.h only declares; the shape follows that header's
-	// visitDescendents (read the copy-on-write children, end before begin) without the recursion.
-	template <class Function>
-	void Instance::visitChildren(Function function) const
-	{
-		if (children)
-		{
-			boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > c = children.read();
-			std::vector<boost::shared_ptr<Instance> >::const_iterator end = c->end();
-			std::vector<boost::shared_ptr<Instance> >::const_iterator iter = c->begin();
-			for (; iter != end; iter++)
-				function(*iter);
-		}
-	}
-
-	namespace ViewNew
-	{
 		// Removes the chunk once its part leaves the workspace.
 		void PartChunk::onAncestorChanged(boost::shared_ptr<Instance> ancestor)
 		{

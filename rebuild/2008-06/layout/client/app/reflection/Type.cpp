@@ -2,7 +2,7 @@
 // Reflection type singletons and signature descriptors.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/property.h"
-#include "luafunction-threadref/script/ThreadRef.h"
+#include "script/ThreadRef.h"
 #include "CPropGrid.h"
 
 namespace RBX

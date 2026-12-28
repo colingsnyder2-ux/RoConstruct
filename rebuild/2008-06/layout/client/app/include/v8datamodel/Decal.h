@@ -1,17 +1,16 @@
 // Decal.h
 // Declares Decal, Texture.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "reflection/reflection.h"
 #include "v8datamodel/FaceInstance.h"
 #include "util/TextureId.h"
 
-namespace RBX
+namespace RBX 
 {
 	extern char sDecal[];
 
-	class Decal : public DescribedCreatable<Decal, FaceInstance, sDecal>
+	class Decal : public DescribedCreatable<Decal, FaceInstance, sDecal> 
 	{
 	private:
 		TextureId texture;
@@ -58,7 +57,8 @@ namespace RBX
 
 	public:
 		Texture();
-		const G3D::Vector2& getStudsPerTile();
+		// INFERRED: 004f0605 passes the +0x16c Vector2 by address.
+		const G3D::Vector2& getStudsPerTile() { return studsPerTile; }
 
 		float getStudsPerTileU() const
 		{
