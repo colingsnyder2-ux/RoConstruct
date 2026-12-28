@@ -9,7 +9,7 @@
 
 namespace RBX
 {
-	char sSeat[] = "Seat"; // 00961598 (doDeclare 005bfe90, classDescriptor 005c3a40, Seat::Seat 0063d515)
+	char sSeat[] = "Seat";
 
 	// Connects or disconnects the seat's touch handler as it joins or leaves the game.
 	void Seat::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)

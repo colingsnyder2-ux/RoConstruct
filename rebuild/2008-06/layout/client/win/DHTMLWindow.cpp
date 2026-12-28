@@ -9,8 +9,8 @@
 
 char sDHTMLWindowService[] = "HtmlService";
 
-static std::map<DWORD, Marshaller*> marshallers; // 0096cec4 (initializer 007eef40, atexit 007fa640)
-static boost::recursive_mutex marshallersLock;   // 0096cee4 (initializer 007eef70, atexit 007fa610)
+static std::map<DWORD, Marshaller*> marshallers;
+static boost::recursive_mutex marshallersLock;
 
 Marshaller* acquireMarshaller()
 {
@@ -84,7 +84,7 @@ void Marshaller::OnFinalMessage(HWND)
 char sDHTMLWindow[] = "HtmlWindow";
 
 bool DHTMLWindow::showAllowed;
-Marshaller* htmlMarshaller;    // 0096cc4c (stored by initializeHtmlMarshaller 0041bc40)
+Marshaller* htmlMarshaller;
 
 void DHTMLWindow::close()
 {

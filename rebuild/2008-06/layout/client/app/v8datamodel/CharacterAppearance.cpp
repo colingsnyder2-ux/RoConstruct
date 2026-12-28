@@ -7,7 +7,7 @@
 #include "Network/Players.h"
 
 #include "v8datamodel/ModelInstance.h" // complete type for the askSetParent dynamic_cast
-#include "v8datamodel/Decal.h" // native Decal (ShirtGraphic::apply 005d4240, findFirstChildOfType<Decal> 005d41a0)
+#include "v8datamodel/Decal.h"
 #include "v8datamodel/BodyColors.h"
 
 namespace RBX
@@ -204,12 +204,12 @@ namespace RBX
 	void Pants::setTemplate(TextureId value)
 	{
 		prop_Outfit1.setValue(this, value);
-	} // 005d4120, as above
+	}
 
 	// ShirtGraphic
 	ShirtGraphic::ShirtGraphic()
 	{
-		setName("Shirt Graphic"); // literal 0083c8f8 has a space
+		setName("Shirt Graphic");
 	}
 
 	void ShirtGraphic::apply(Humanoid* humanoid)

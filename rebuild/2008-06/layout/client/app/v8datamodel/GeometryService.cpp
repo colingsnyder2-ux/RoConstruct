@@ -10,7 +10,7 @@
 namespace RBX
 {
 	char sGeometryService[] =
-	    "Geometry"; // 0095c530 (.data; doDeclare 005bfa30, classDescriptor 005c0470, ctor 0062def7)
+	    "Geometry";
 
 	GeometryService::GeometryService() : Base(static_cast<const char*>(sGeometryService)), workspace(NULL) {}
 

@@ -5,7 +5,7 @@
 
 namespace RBX
 {
-	const char sTeam[] = "Team"; // 0082e8e8 (pushed by doDeclare<sTeam> 004067e0 and classDescriptor 005661b0)
+	const char sTeam[] = "Team";
 
 	static Reflection::PropDescriptor<Team, int> prop_Score(
 	    "Score", "Data", &Team::getScore, &Team::setScore, Reflection::PropertyDescriptor::STANDARD);

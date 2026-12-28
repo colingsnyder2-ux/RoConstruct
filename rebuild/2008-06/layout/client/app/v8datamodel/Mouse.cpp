@@ -7,7 +7,7 @@
 
 namespace RBX
 {
-	const char sMouse[] = "Mouse"; // 0084b260 (classDescriptor 005fe7f0)
+	const char sMouse[] = "Mouse";
 
 	static Reflection::SignalDesc<Mouse, void(void)> event_Move("Move");
 	static Reflection::SignalDesc<Mouse, void(void)> event_Idle("Idle");

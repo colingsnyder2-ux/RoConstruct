@@ -8,7 +8,7 @@
 
 namespace RBX
 {
-	char sLighting[] = "Lighting"; // 0095442c (doDeclare 004ab0f0, classDescriptor 005e1100)
+	char sLighting[] = "Lighting";
 
 	Reflection::SignalDesc<Lighting, void(bool)> Lighting::event_LightingChanged("LightingChanged", "skyboxChanged");
 

@@ -300,7 +300,7 @@ struct Container
 
 namespace RBX
 {
-	const char sBackpack[] = "Backpack"; // 0083b738 (doDeclare 00489e1b, classDescriptor 005c0189)
+	const char sBackpack[] = "Backpack";
 
 	// Changes the tool type and, for built-in tools, sets the matching icon texture name.
 	void HopperBin::setBinType(const BinType value)

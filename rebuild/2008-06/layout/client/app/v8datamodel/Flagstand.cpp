@@ -54,7 +54,7 @@ namespace RBX
 		propArchivable.setValue(this, false);
 	}
 
-	char sFlagStand[] = "FlagStand"; // 0095be6c (doDeclare 005bf8e0, classDescriptor 005c38f0, constructor setName)
+	char sFlagStand[] = "FlagStand";
 
 	static Reflection::PropDescriptor<FlagStand, BrickColor> prop_Color("TeamColor", "Data", &FlagStand::getTeamColor,
 	    &FlagStand::setTeamColor, Reflection::PropertyDescriptor::STANDARD);

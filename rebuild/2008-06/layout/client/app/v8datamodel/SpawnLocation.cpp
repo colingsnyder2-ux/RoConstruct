@@ -12,8 +12,8 @@
 
 namespace RBX
 {
-	char sSpawnLocation[] = "SpawnLocation";         // 009525cc (doDeclare 00489e60)
-	const char sSpawnerService[] = "SpawnerService"; // 0083ba38 (doDeclare 00489ed0)
+	char sSpawnLocation[] = "SpawnLocation";
+	const char sSpawnerService[] = "SpawnerService";
 
 	Reflection::BoundProp<int, 1> SpawnLocation::prop_Duration("Duration", "Forcefield", &SpawnLocation::duration,
 	    Reflection::PropertyDescriptor::STANDARD);

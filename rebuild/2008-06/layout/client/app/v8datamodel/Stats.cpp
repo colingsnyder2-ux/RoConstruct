@@ -57,14 +57,14 @@ protected:
 	virtual void update();
 };
 
-const char sProfilingItem[] = "ProfilingItem"; // 00839bc8 (doDeclare 005c9b20, classDescriptor 005c95e0)
+const char sProfilingItem[] = "ProfilingItem";
 
 namespace RBX
 {
 	namespace Stats
 	{
-		char sStatsItem[] = "StatsItem"; // 00950c6c (classDescriptor 0045dc70)
-		char sStats[] = "Stats";         // 00950c64 (classDescriptor 00457af0)
+		char sStatsItem[] = "StatsItem";
+		char sStats[] = "Stats";
 
 		static Reflection::BoundFuncDesc<Item, std::string(), 0> func_GetValueString(
 		    &Item::getStringValue2, "GetValueString", Reflection::FunctionDescriptor::AnyCaller);
@@ -127,7 +127,7 @@ namespace RBX
 		void Item::formatValue<bool>(const bool& value)
 		{
 			sValue = value ? "true" : "false";
-			val = value ? 1 : 0; // 005c9170 reloads the bool and uses setne, not movzx
+			val = value ? 1 : 0;
 		}
 
 		bool Item::askAddChild(const Instance* instance) const

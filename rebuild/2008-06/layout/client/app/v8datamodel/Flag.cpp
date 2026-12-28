@@ -69,7 +69,7 @@ namespace RBX
 		}
 	}
 
-	const char sFlag[] = "Flag"; // 00843c90 (doDeclare 005a0320, classDescriptor 005c3880, constructor setName)
+	const char sFlag[] = "Flag";
 
 	static Reflection::PropDescriptor<Flag, BrickColor> prop_Color(
 	    "TeamColor", "Data", &Flag::getTeamColor, &Flag::setTeamColor, Reflection::PropertyDescriptor::STANDARD);

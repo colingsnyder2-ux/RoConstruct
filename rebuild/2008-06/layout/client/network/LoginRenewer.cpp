@@ -5,7 +5,7 @@
 #include <boost/bind.hpp>
 #include <boost/thread/xtime.hpp>
 #include <G3D/format.h>
-#include "util/Http.h" // datamodel-2008 copy: implicit ~Http (url / additionalHeaders destroyed inline, see 00427480)
+#include "util/Http.h"
 #include "util/standardout.h"
 
 CString applicationBaseUrl();

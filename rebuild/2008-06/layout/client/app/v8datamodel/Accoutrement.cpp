@@ -50,7 +50,6 @@ namespace RBX
 	Accoutrement::Accoutrement() : backendAccoutrementState(NOTHING)
 	{
 		setName(
-		    // dm 12-13: ctor 005b2230 pushes 008349f8, the sAccoutrement array (no separate literal in the original)
 		    sAccoutrement);
 	}
 
@@ -286,7 +285,7 @@ namespace RBX
 	Hat::Hat()
 	{
 		setName(
-		    sHat); // dm 12-13: ctor 005b2d10 pushes 00834a08, the sHat array (the only "Hat" string in the original)
+		    sHat);
 	}
 
 	// Loads XML properties but ignores the saved backend wear state.

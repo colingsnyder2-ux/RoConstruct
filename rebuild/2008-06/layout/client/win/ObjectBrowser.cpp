@@ -101,7 +101,7 @@ void CDeclarationView::OnDocumentComplete(LPCTSTR url)
 	setContent(NULL, NULL, NULL);
 }
 
-// Original 00435550: appends "type name" (and " = default" when the default value has the argument's type)
+// Appends "type name" (and " = default" when the default value has the argument's type)
 // for one argument, comma-separated.
 static void appendArgument(int& count, std::string& text, const RBX::Reflection::SignatureDescriptor::Item& argument)
 {

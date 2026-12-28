@@ -1,7 +1,7 @@
 // Profiling.cpp
 // Frame and code profilers with time buckets, plus boost thread-local storage and a timer.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define RBX_PROFILING_MARK_NOINLINE // 2008 calls Mark::Mark 005c3f80 / ~Mark 005c42d0 out of line here
+#define RBX_PROFILING_MARK_NOINLINE // Mark::Mark and ~Mark are called out of line here
 #include "ProfiledRakPeer.h"
 #include "util/Profiling.h"
 #include <boost/thread/tss.hpp>

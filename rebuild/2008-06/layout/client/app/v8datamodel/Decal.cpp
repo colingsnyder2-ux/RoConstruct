@@ -16,8 +16,8 @@
 
 namespace RBX
 {
-	char sDecal[] = "Decal";     // 00949c68 (pushed by classDescriptor 00598020)
-	char sTexture[] = "Texture"; // 00949c70 (pushed by classDescriptor 00598090)
+	char sDecal[] = "Decal";
+	char sTexture[] = "Texture";
 
 	const Reflection::PropDescriptor<Decal, TextureId> Decal::prop_Texture(
 	    "Texture", "Appearance", &Decal::getTexture, &Decal::setTexture, Reflection::PropertyDescriptor::STANDARD);
@@ -231,7 +231,7 @@ namespace RBX
 
 	const Reflection::EnumPropDescriptor<FaceInstance, NormalId> FaceInstance::prop_Face("Face", "Data",
 	    &FaceInstance::getFace, &FaceInstance::setFace,
-	    Reflection::PropertyDescriptor::STANDARD); // 0097b57c (init 007f7600)
+	    Reflection::PropertyDescriptor::STANDARD);
 
 	// Highlights the decorated face of the parent part in orange when selected.
 	void FaceInstance::render3dSelect(Adorn* adorn, SelectState selectState)

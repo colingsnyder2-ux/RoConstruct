@@ -4499,7 +4499,7 @@ namespace Ogre
 			{
 				RbxEntity* entity = dynamic_cast<RbxEntity*>(root->getAttachedObject(0));
 				entity->collect(const_cast<Camera*>(camera), const_cast<Light*>(light),
-				    mShadowCasterList); // collect 0067e2f0 takes non-const (registry mangling)
+				    mShadowCasterList); // collect takes non-const
 			}
 		}
 		return mShadowCasterList;

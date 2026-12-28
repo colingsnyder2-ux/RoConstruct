@@ -311,7 +311,7 @@ namespace RBX
 	// Returns the largest extent of the rotated corners, used as a world-space half size.
 	G3D::Vector3 Block::getCenterToCorner(const G3D::Matrix3& rotation) const
 	{
-		if (cornerRadius < 3.0f) // constant 3.0f at 0081e380
+		if (cornerRadius < 3.0f)
 			return G3D::Vector3(cornerRadius, cornerRadius, cornerRadius);
 
 		G3D::Vector3 maxValue = vector3Abs(rotation * vertices[0]);

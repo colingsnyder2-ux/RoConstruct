@@ -21,10 +21,10 @@ namespace Ogre
 #include <OgreTechnique.h>
 
 // INFERRED names. Shadow settings; nothing here writes them.
-bool nativeShadowThrottle = true; // 00962f64
-int nativeShadowMode = 2;         // 00962f68
-float nativeLodLowMs = 50.0f;     // 00962f6c
-float nativeLodHighMs = 100.0f;   // 00962f70
+bool nativeShadowThrottle = true;
+int nativeShadowMode = 2;
+float nativeLodLowMs = 50.0f;
+float nativeLodHighMs = 100.0f;
 
 namespace Ogre
 {

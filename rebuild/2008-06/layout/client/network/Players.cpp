@@ -28,11 +28,8 @@ namespace RBX
 			RakNet::BitStream bitStream;
 			bitStream << (unsigned char)0x51; // ID_CHAT_ALL (2008 numbering: ID_DATA is 0x4e, ID_PHYSICS 0x50)
 
-			// INFERRED: the guid is registered (0049bba0) before it is read inline (+8 scope, +0xc index).
-			Player* player = localPlayer.get();
-			player->registerGuid();
 			Guid::Data data;
-			player->getGuid().extract(data);
+			localPlayer->getGuid().extract(data);
 
 			bitStream << data.scope->toString();
 			bitStream << data.index;

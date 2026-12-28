@@ -1870,7 +1870,6 @@ void GImage::decodeTGA(
 // truncated through _ftol (006a17f0), the sum through an inline fistp with the truncating control word.
 // INFERRED: name, free-function form and the (a * t) + (b * (1 - t)) arithmetic come from the disassembly only; no upstream g3d-6.09 counterpart (Roblox edit).
 
-// encodeBMP 0050aef0 EXACT (683 B) with scratch BinaryOutput.h (setLength throws std::exception); same behaviour as upstream.
 #line 1 ".\\G3Dcpp\\GImage_bmp.cpp"
 /**
   @file GImage_bmp.cpp

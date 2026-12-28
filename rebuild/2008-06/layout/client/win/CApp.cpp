@@ -144,7 +144,7 @@ OBJECT_ENTRY_AUTO(CLSID_App, CApp)
 
 OBJECT_ENTRY_AUTO(CLSID_Workspace, CWorkspace)
 
-extern const CLSID browserAppClass; // 00816508
+extern const CLSID browserAppClass;
 
 HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnknown* outer);
 
@@ -250,7 +250,7 @@ HRESULT IObjectSafetyRobloxImpl<T, Supported>::getSiteUrl(ATL::CComBSTR& url, DW
 	return S_OK;
 }
 
-HRESULT validateWorkspaceSiteZone(const wchar_t*, DWORD); // 0041dd40
+HRESULT validateWorkspaceSiteZone(const wchar_t*, DWORD);
 
 // Checks that the hosting web page is from a trusted site before the control is allowed to run.
 // INFERRED: written as a member specialization following the CApp2008.h pattern for the other two slots, because

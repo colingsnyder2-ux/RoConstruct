@@ -794,7 +794,7 @@ void CPropertyGridItemBrickColor::OnInplaceButtonDown(CXTPPropertyGridInplaceBut
 	rcItem.left = rcItem.right - 158;
 
 	CXTPPopupBar* pPopup =
-	    CXTPPopupToolBar::CreatePopupToolBar(0); // 006ee720 (CreateObject of CXTPPopupToolBar 0097e038)
+	    CXTPPopupToolBar::CreatePopupToolBar(0);
 	CRobloxControlColorSelector* pSelector = new CRobloxControlColorSelector;
 	pPopup->GetControls()->Add(pSelector, 0);
 	if (GetValue() != _T(""))

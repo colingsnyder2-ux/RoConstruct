@@ -15,7 +15,7 @@ namespace RBX
 {
 	namespace Network
 	{
-		char sServer[] = "NetworkServer"; // 00939724 (classDescriptor 0049eba0, constructor setName)
+		char sServer[] = "NetworkServer";
 
 		// Allows 64 connections and requires the version as password.
 		Server::Server() : outgoingPort(0)

@@ -819,12 +819,12 @@ namespace RBX
 		// INFERRED: the layout objects reference these three under the ,true decoration (exe:
 		// Bridge<EnumDescriptorPtr,false> 0095b1d4/d8,
 		template <>
-		const char* Bridge<AllEnumDescriptorsPtr, true>::className = "Enums"; // exe 0095b1d4 (as ,false)
+		const char* Bridge<AllEnumDescriptorsPtr, true>::className = "Enums";
 		template <>
-		const char* Bridge<EnumDescriptorPtr, true>::className = "Enum"; // exe 0095b1d8 (as ,false)
+		const char* Bridge<EnumDescriptorPtr, true>::className = "Enum";
 		template <>
 		const char* Bridge<boost::shared_ptr<RBX::Instance>, true>::className =
-		    "Object"; // exe 0095af74 (DescribedBase)
+		    "Object";
 		template <>
 		const char* Bridge<boost::shared_ptr<Reflection::DescribedBase>, false>::className = "Object";
 		template <>

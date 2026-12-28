@@ -5,14 +5,14 @@
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
-#include "v8datamodel/GeometryService.h" // getPartsTouchingExtents 0062db60 (00644a30)
-#include "AppDraw/Draw.h" // Draw::selectionBox(const Part&, Adorn*, const Color4&) 00676e00
-#include "AppDraw/DrawAdorn.h" // DrawAdorn::cylinder 006773f0 (findClimbable 00644c80)
+#include "v8datamodel/GeometryService.h"
+#include "AppDraw/Draw.h"
+#include "AppDraw/DrawAdorn.h"
 // The state factories construct every leaf state (constructors are out of line in their own units).
 #include "humanoid/HumanoidStates2.h"
 #define NATIVE_SIMJOB_PENDING // RunningNoPhysics / StrafingNoPhysics (humanoid/HumanoidStates3.h, v8world/SimJob.h)
 #include "humanoid/HumanoidStates3.h"
-#include "v8world/ContactManager2008.h" // onFloorStep 006444f0: intersectingOthers 0060d630 (engine-world header)
+#include "v8world/ContactManager2008.h"
 #include "v8datamodel/ModelInstance.h"
 #include "v8datamodel/BodyMovers.h"
 #include "v8datamodel/GameSettings.h"
@@ -186,31 +186,31 @@ namespace RBX
 			switch (stateType)
 			{
 				case 0:
-					return new FallingDown(humanoid); // 0xa0, 00666e30
+					return new FallingDown(humanoid);
 				case 1:
-					return new GettingUp(humanoid); // 0xa8, 00667e20
+					return new GettingUp(humanoid);
 				case 2:
-					return new Jumping(humanoid); // 0xa8, 00667c40
+					return new Jumping(humanoid);
 				case 3:
-					return new Freefall(humanoid); // 0xc0, 00667810
+					return new Freefall(humanoid);
 				case 4:
-					return new Flying(humanoid); // 0xa8, 006674b0
+					return new Flying(humanoid);
 				case 5:
-					return new Landed(humanoid); // 0xcc, 00643550
+					return new Landed(humanoid);
 				case 6:
-					return new Running(humanoid); // 0xcc, 00666ac0
+					return new Running(humanoid);
 				case 7:
-					return new RunningNoPhysics(humanoid); // 0x114, 00667370
+					return new RunningNoPhysics(humanoid);
 				case 8:
-					return new StrafingNoPhysics(humanoid); // 0x114, 00667210
+					return new StrafingNoPhysics(humanoid);
 				case 9:
-					return new Climbing(humanoid); // 0xcc, 006435a0
+					return new Climbing(humanoid);
 				case 10:
-					return new Seated(humanoid); // 0xa0, 00667010
+					return new Seated(humanoid);
 				case 11:
-					return new Dead(humanoid); // 0xa0, 00666d30
+					return new Dead(humanoid);
 				default:
-					return new Running(humanoid); // 0xcc, 00666ac0
+					return new Running(humanoid);
 			}
 		}
 

@@ -1619,7 +1619,7 @@ int System::cpuSpeedMHz() {
 }
 }  // namespace
 
-// 005772b0 / 005772e0: boost::bind nullary call operators instantiated by DataModel.cpp
+// boost::bind nullary call operators instantiated by DataModel.cpp
 // (bound std::string(*)(std::string) and std::string(*)(std::string, std::string)).
 
 template std::string boost::_bi::bind_t<

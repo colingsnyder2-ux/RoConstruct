@@ -146,7 +146,7 @@ namespace RBX
 
 		if (event.message.size() > 0 && event.message[0] == '/')
 		{
-			if (ParseCommand(event) == true) // cmp al, 1 at 00650d50 (not test al, al)
+			if (ParseCommand(event) == true)
 				return;
 		}
 

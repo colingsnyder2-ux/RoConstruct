@@ -2,7 +2,7 @@
 // Teams service: team list, lookup by color, player counts and auto-assignment.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Teams.h"
-#include "Network/Players.h" // native Network::Players (ServiceProvider::find<Players>, 00491d50)
+#include "Network/Players.h"
 
 #include "v8datamodel/ModelInstance.h"
 #include "humanoid/Humanoid2008.h"
@@ -10,7 +10,7 @@
 
 namespace RBX
 {
-	const char sTeams[] = "Teams"; // 0083cd08 (constructor 005d6850, classDescriptor 005d6000)
+	const char sTeams[] = "Teams";
 
 	static Reflection::BoundFuncDesc<Teams, void(void), 0> teams_rebalanceTeamsFunction(&Teams::rebalanceTeams,
 	    "RebalanceTeams", Reflection::FunctionDescriptor::NeedTrustedCaller); // 2008 pushes security 0

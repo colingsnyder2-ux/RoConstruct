@@ -90,7 +90,7 @@ namespace RBX
 	// Computes the joint's drive value from the axle surface's controller input and parameters.
 	float RotateJoint::getChannelValue(int uiStepId)
 	{
-		NormalId axleId = getAxleId(); // Matrix3ToNormalId 005ec310 is called before the axle primitive +0xc is loaded
+		NormalId axleId = getAxleId(); // Matrix3ToNormalId is called before the axle primitive is loaded
 		const SurfaceData& axleSurface = getAxlePrim()->getSurfaceData(axleId);
 
 		Controller* controller = getAxlePrim()->getController();

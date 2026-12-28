@@ -2,8 +2,6 @@
 // Ball shape physics: inertia, volume, radius and ray hit test.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
-// Unit 00649130..006492bc (getMomentSolid, getGridVolume,
-// onSetSize, hitTest).
 #include "v8world/Ball2008.h"
 #include "util/Math.h"
 #include <G3D/Sphere.h>

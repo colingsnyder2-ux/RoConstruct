@@ -6,7 +6,7 @@
 
 namespace RBX
 {
-	char sSparkles[] = "Sparkles"; // 0096181c (classDescriptor 005c0780)
+	char sSparkles[] = "Sparkles";
 
 	Reflection::BoundProp<bool, 1> Sparkles::prop_Enabled(
 	    "Enabled", "Data", &Sparkles::enabled, Reflection::PropertyDescriptor::STANDARD);

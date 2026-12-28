@@ -470,10 +470,10 @@ namespace RBX
 		elasticJointK = Constants::getElasticMultiplier(elasticity) * jointK;
 	}
 
-	int Contact::contactPairMatches;    // 0097b880 (++ by BlockBlockContact 00607d3b)
-	int Contact::contactPairMisses;     // 0097b884 (++ by 00607d07)
-	int Contact::contactFeatureMatches; // 0097b888 (++ by 00607588)
-	int Contact::contactFeatureMisses;  // 0097b88c (++ by 00607548)
+	int Contact::contactPairMatches;
+	int Contact::contactPairMisses;
+	int Contact::contactFeatureMatches;
+	int Contact::contactFeatureMisses;
 
 	// Fraction of connector matches that reused an old connector, or -1 with no data.
 	float BlockBlockContact::contactPairHitRatio()
