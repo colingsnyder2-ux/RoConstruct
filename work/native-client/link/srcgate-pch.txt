@@ -1,5 +1,4 @@
 BrowserView.cpp
-MemberDescriptorContainer_declare.cpp
 CRobloxDoc.cpp
 PropertyGridItems2008.cpp
 RobloxView.cpp

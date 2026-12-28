@@ -16,7 +16,6 @@ client_network_raknet30_source_BitStream.cpp.obj
 client_rendering_g3d_g3dcpp_CoordinateFrame.cpp.obj
 client_app_gui_ChatOutput.cpp.obj
 client_win_RobloxView.cpp.obj
-client_app_reflection_MemberDescriptorContainer_declare.cpp.obj
 client_app_reflection_Reflection_object.cpp.obj
 client_app_tool_RunDragger.cpp.obj
 client_rendering_g3d_g3dcpp_ConvexPolyhedron.cpp.obj
