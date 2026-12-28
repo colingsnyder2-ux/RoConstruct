@@ -891,14 +891,14 @@ namespace RBX
 		using RenderBase::Chunk;
 
 		// Returns the level's existing hardware sub-mesh, or null if it needs rebuilding.
-		static __forceinline SubMesh* hardwareSubMesh(const MeshPtr& shared, RenderBase::Mesh::Level* level)
+		static SubMesh* hardwareSubMesh(const MeshPtr& shared, RenderBase::Mesh::Level* level)
 		{
 			if (!level->dirty && level->vertexStart >= 0)
 				return shared->getSubMesh(static_cast<unsigned short>(level->vertexStart));
 			return 0;
 		}
 
-		static __forceinline ColourValue blendColour(const Color3& a, const Color3& b, const Color3& c)
+		static ColourValue blendColour(const Color3& a, const Color3& b, const Color3& c)
 		{
 			return ColourValue(a.r, b.g, c.b);
 		}

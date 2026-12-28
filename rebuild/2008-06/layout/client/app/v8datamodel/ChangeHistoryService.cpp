@@ -88,7 +88,7 @@ RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>:
 	return *this;
 }
 
-static __forceinline RBX::HistoryItem* findHistoryItem(RBX::HistoryRecord* record, RBX::Instance* instance)
+static RBX::HistoryItem* findHistoryItem(RBX::HistoryRecord* record, RBX::Instance* instance)
 {
 	RBX::HistoryRecord::iterator it = record->find(instance);
 	return it != record->end() ? &it->second : NULL;
@@ -179,7 +179,7 @@ void RBX::HistoryItem::play()
 }
 
 // Finds an instance's entry in a record, or null.
-static __forceinline RBX::HistoryItem* lookup(RBX::HistoryRecord* record, RBX::Instance* object)
+static RBX::HistoryItem* lookup(RBX::HistoryRecord* record, RBX::Instance* object)
 {
 	RBX::HistoryRecord::iterator it = record->find(object);
 	if (it == record->end())

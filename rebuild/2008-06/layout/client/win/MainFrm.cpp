@@ -911,7 +911,7 @@ BOOL CPatchedControlComboBox::Compare(CXTPControl* pOther)
 
 CPatchedControlComboBox::CPatchedControlComboBox(void) : CXTPControlComboBox(NULL) {}
 
-static __declspec(noinline) bool loadIcon(CXTPImageManager* manager, UINT id, const char* name, XTPImageState state)
+static bool loadIcon(CXTPImageManager* manager, UINT id, const char* name, XTPImageState state)
 {
 	HINSTANCE module = AfxFindResourceHandle(name, "PNG");
 	if (!module)
@@ -945,7 +945,7 @@ static __declspec(noinline) bool loadIcon(CXTPImageManager* manager, UINT id, co
 	return ok;
 }
 
-static __declspec(noinline) void SetIcon(CXTPImageManager* manager, UINT id, const char* name, int size)
+static void SetIcon(CXTPImageManager* manager, UINT id, const char* name, int size)
 {
 	CString text;
 	text.Format("\"%s_%d\"", name, size);
@@ -959,7 +959,7 @@ static __declspec(noinline) void SetIcon(CXTPImageManager* manager, UINT id, con
 }
 
 // Replaces the stop, home and refresh toolbar icons.
-__declspec(noinline) void __cdecl InitializeIcons(CXTPImageManager* manager)
+void __cdecl InitializeIcons(CXTPImageManager* manager)
 {
 	manager->RemoveIcon(ID_BROWSER_STOP);
 	SetIcon(manager, ID_BROWSER_STOP, "stop", 16);

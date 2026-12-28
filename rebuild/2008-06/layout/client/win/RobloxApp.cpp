@@ -1285,7 +1285,7 @@ BOOL CRobloxApp::openFiles(std::vector<std::string>::iterator first, std::vector
 }
 
 // INFERRED: noinline, checkSite calls these out of line in the shipped code.
-__declspec(noinline) HRESULT validateWorkspaceSiteUrl(const wchar_t* url)
+HRESULT validateWorkspaceSiteUrl(const wchar_t* url)
 {
 	return RBX::Http::trustCheck(CString(url)) ? S_OK : E_FAIL;
 }
