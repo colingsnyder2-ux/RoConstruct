@@ -192,11 +192,11 @@ namespace RBX
 		void setEdgeEdgePlane(const G3D::Vector3* offset0, const G3D::Vector3* offset1, NormalId norm0, NormalId norm1, NormalId planeID, float edgeLength)   // INFERRED: 2008 signature from the stores above
 		{
 			this->offset0 = offset0;
-			edgeLength0 = edgeLength;
 			this->offset1 = offset1;
+			pairData.planeID = planeID;
 			pairData.normalID0 = norm0;
 			pairData.normalID1 = norm1;
-			pairData.planeID = planeID;
+			edgeLength0 = edgeLength;
 			geoPairType = EDGE_EDGE_PLANE_PAIR;
 		}
 

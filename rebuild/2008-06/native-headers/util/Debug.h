@@ -35,7 +35,8 @@ namespace RBX
 #if defined(_DEBUG) || defined(_RELEASEASSERT)
 #define RBXASSERT(expr) SCOPED( if ( RBX::Debugable::assertAction == RBX::Debugable::CrashOnAssert ) if ( !(expr) ) RBX::Debugable::doCrash(); )
 #else
-#define RBXASSERT(expr)
+// INFERRED: the empty loop, not nothing: LocalBackpack::removeBackpackItem 005fbc80 saves its registers as if one follows the search loop.
+#define RBXASSERT(expr) SCOPED()
 #endif
 
 #define RBXCRASH() { int* badPtr1 = (int*)0; int* badPtr2 = (int*)4; *badPtr1 = *badPtr2; }

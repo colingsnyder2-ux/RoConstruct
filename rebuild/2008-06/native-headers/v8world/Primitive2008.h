@@ -103,6 +103,7 @@ namespace RBX
 		// openrbx World.cpp insertPrimitive 005e98f0 / removePrimitive 005ea8b0 store world (+0x58) directly
 		// (`mov [esi+0x58], edi` after the array append), as the donor World is a friend of Primitive.
 		friend class World;
+		friend class BlockBlockContact;   // INFERRED: 00607ea0 / 00608030 read geometry without the inline accessor
 
 	private:
 		Guid guid;                                       // +0x8

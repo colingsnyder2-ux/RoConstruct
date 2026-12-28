@@ -146,11 +146,16 @@ namespace RBX
 			static RBX::NormalId getClosestObjectNormalId(const G3D::Vector3& worldV, const G3D::Matrix3& objectR);
 			static G3D::Vector3 getWorldNormal(RBX::NormalId id, const G3D::CoordinateFrame& coord)
 			{
-				return (1 - (id / 3) * 2) * Math::getColumn(coord.rotation, id % 3);
+				const G3D::Matrix3& m = coord.rotation;
+				int axis = id % 3;
+				int sign = 1 - (id / 3) * 2;
+				return sign * Math::getColumn(m, axis);
 			}
 			static G3D::Vector3 getWorldNormal(RBX::NormalId id, const G3D::Matrix3& mat)
 			{
-				return(1 - (id / 3) * 2) * Math::getColumn(mat, id % 3);
+				int axis = id % 3;
+				int sign = 1 - (id / 3) * 2;
+				return sign * Math::getColumn(mat, axis);
 			}
 			static float radWrap(float rad);
 			static const G3D::Matrix3& getAxisRotationMatrix(int face);
