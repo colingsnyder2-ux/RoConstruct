@@ -1,4 +1,4 @@
-// CRobloxDoc.cpp
+// RobloxDoc.cpp
 // MFC document for a place: loading, saving, menu commands, test play and script execution.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <XTToolkitPro.h>

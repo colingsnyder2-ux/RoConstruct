@@ -1,4 +1,4 @@
-// CApp.cpp
+// App.cpp
 // COM App object exposed to web pages: ID, login, error logs, file cache and game creation.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CApp2008.h"

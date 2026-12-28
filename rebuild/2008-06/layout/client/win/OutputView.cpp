@@ -1,4 +1,4 @@
-// COutputView.cpp
+// OutputView.cpp
 // HTML views for script output and standard output messages.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "COutputView.h"

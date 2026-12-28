@@ -1,4 +1,4 @@
-// CScriptEditor.cpp
+// ScriptEditor.cpp
 // Lua script editor view built on Scintilla: highlighting, bookmarks, margins and saving.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CScriptEditor.h"

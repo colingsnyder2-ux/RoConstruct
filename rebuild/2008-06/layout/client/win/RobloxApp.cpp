@@ -1,4 +1,4 @@
-// CRobloxApp.cpp
+// RobloxApp.cpp
 // The MFC application: startup, settings, document templates, commands and dialogs.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <afxwin.h>

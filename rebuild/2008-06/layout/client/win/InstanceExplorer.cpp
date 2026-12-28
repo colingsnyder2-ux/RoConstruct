@@ -1,4 +1,4 @@
-// CInstanceExplorer.cpp
+// InstanceExplorer.cpp
 // Tree view of instances that stays in sync with the game.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CInstanceExplorer.h"

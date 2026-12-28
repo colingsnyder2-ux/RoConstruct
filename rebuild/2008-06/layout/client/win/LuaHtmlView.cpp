@@ -1,4 +1,4 @@
-// CLuaHtmlView.cpp
+// LuaHtmlView.cpp
 // HTML view that binds page input elements to instance properties in both directions.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"

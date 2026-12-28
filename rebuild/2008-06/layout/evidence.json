@@ -12128,80 +12128,6 @@
    "rebuild/2008-06/gated-sources/layout_n255_client_win_LDrawEntityLifetime.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/win/COutputView.cpp": {
-  "source": "rebuild/2008-06/native-classes/COutputView.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 5,
-    "text": [
-     "// Window message posted by onEvent 00437070 and handled by 00437520."
-    ]
-   },
-   {
-    "line": 10,
-    "text": [
-     "// Original 00436a30."
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// Original 00436090: the page is the HTML resource 134."
-    ]
-   },
-   {
-    "line": 22,
-    "text": [
-     "// Original 004364b0."
-    ]
-   },
-   {
-    "line": 37,
-    "text": [
-     "// Original 00436b60."
-    ]
-   },
-   {
-    "line": 59,
-    "text": [
-     "// Original 004373a0."
-    ]
-   },
-   {
-    "line": 67,
-    "text": [
-     "// Original 00436ce0."
-    ]
-   },
-   {
-    "line": 74,
-    "text": [
-     "// Original 00437070."
-    ]
-   },
-   {
-    "line": 85,
-    "text": [
-     "// Original 00437150."
-    ]
-   },
-   {
-    "line": 130,
-    "text": [
-     "// Original 00437520."
-    ]
-   },
-   {
-    "line": 155,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/win/CRobloxTreeCtrl.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/CRobloxTreeCtrl.cpp",
@@ -12300,228 +12226,6 @@
     ],
     "source": "rebuild/2008-06/native-classes/CSelectionTreeCtrl.cpp"
    }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CRobloxApp.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/boost-function-pod-vtable /I{headers}/../../../tools/libs/scintilla-mfc-1.20"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
-     "// =============================================================================",
-     "// CRobloxApp.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/win/CRobloxApp.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 20,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   },
-   {
-    "line": 33,
-    "text": [
-     "// dedup anchors: InitInstance (cut; defined in 0044d810.s.obj) was this TU's user of these;",
-     "// retained asm references them extern. Explicit instantiation / call forces COMDAT emission here."
-    ]
-   },
-   {
-    "line": 43,
-    "text": [
-     "// Original map at 00816c58 (12 entries)."
-    ]
-   },
-   {
-    "line": 67,
-    "text": [
-     "// Original 00449d20."
-    ]
-   },
-   {
-    "line": 74,
-    "text": [
-     "// Original 00449d90."
-    ]
-   },
-   {
-    "line": 82,
-    "text": [
-     "// Original 0042e550 (ICF-folded with CBrowserView::OnUpdateRefresh)."
-    ]
-   },
-   {
-    "line": 88,
-    "text": [
-     "// Original 0044a2e0."
-    ]
-   },
-   {
-    "line": 94,
-    "text": [
-     "// Original 00449550."
-    ]
-   },
-   {
-    "line": 104,
-    "text": [
-     "// Original 0044a300."
-    ]
-   },
-   {
-    "line": 110,
-    "text": [
-     "// Original 0044ce20."
-    ]
-   },
-   {
-    "line": 123,
-    "text": [
-     "// Original 0044ce70."
-    ]
-   },
-   {
-    "line": 146,
-    "text": [
-     "// Callees of InitInstance outside this class. Addresses are the original call targets; names",
-     "// are provisional where the owning class is not recovered yet."
-    ]
-   },
-   {
-    "line": 169,
-    "text": [
-     "// CIDEDocManager (00449910, sizeof 48) comes from CIDEDocManager.h."
-    ]
-   },
-   {
-    "line": 171,
-    "text": [
-     "// LogManager::ReportException (00428850) comes from LogManager.h via CRobloxApp.h"
-    ]
-   },
-   {
-    "line": 185,
-    "text": [
-     "// 0049ecf0 is RBX::Network::API::init (NetworkApiInit2008.cpp)"
-    ]
-   },
-   {
-    "line": 187,
-    "text": [
-     "// 00412d50 is GlobalSettingsItem<CRenderSettings>::singleton(); its +0x130 field is graphicsMode."
-    ]
-   },
-   {
-    "line": 190,
-    "text": [
-     "// dedup: CRobloxApp::InitInstance defined in 0044d810.s.obj"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_win_CRobloxApp.cpp",
-   "rebuild/2008-06/native-classes/AppDocumentStartup.cpp",
-   "rebuild/2008-06/native-classes/AppOpenFile.cpp",
-   "rebuild/2008-06/native-classes/AppFramework.cpp",
-   "rebuild/2008-06/native-classes/InitializeSettings2008.cpp",
-   "rebuild/2008-06/native-classes/CRobloxAppInstance.cpp",
-   "rebuild/2008-06/native-classes/NativeAtlModuleAliases.cpp",
-   "src/2008-06/0044aa70.cpp",
-   "rebuild/2008-06/gated-sources/layout_AppLeavesPlayDocument.cpp",
-   "rebuild/2008-06/gated-sources/MachineConfiguration.cpp",
-   "rebuild/2008-06/native-classes/Exact_NativeAppLeaves2008Layout.cpp",
-   "rebuild/2008-06/native-classes/CRbxDocTemplate.cpp",
-   "rebuild/2008-06/native-classes/CBrowserDocManager.cpp",
-   "rebuild/2008-06/native-classes/ThreadLogFactory.cpp",
-   "rebuild/2008-06/native-classes/W5_CArrayInt.cpp",
-   "rebuild/2008-06/native-classes/NativeClassRegistration2008.cpp",
-   "work/native-client/one-build-extras/OneBuildGuids.cpp",
-   "rebuild/2008-06/native-classes/LuaFunctionGuids2008.cpp",
-   "rebuild/2008-06/native-classes/BrowserViewExternalGuids.cpp",
-   "rebuild/2008-06/gated-sources/layout_n254_client_win_IObjectSafetyRobloxImpl.cpp",
-   "rebuild/2008-06/gated-sources/layout_trim3_client_win_Roblox.cpp",
-   "rebuild/2008-06/native-classes/Exact_RegistrationMode.cpp",
-   "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8tree_ErrorUploader.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/win/CWorkspace.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/writer-2008 /I{headers}/variants/ios-import-rdbuf"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
-    ]
-   },
-   {
-    "line": 11,
-    "text": [
-     "// 0046ab60: ATL/base constructors and both shared owners initialize themselves."
-    ]
-   },
-   {
-    "line": 14,
-    "text": [
-     "// 0046a940: return the retained DataModel owner by value."
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// 0046ab90: serialize DataModel children under its native lock."
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// 0046b0e0: detach typed notifier listeners before releasing owners."
-    ]
-   },
-   {
-    "line": 45,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/CWorkspace.cpp",
-   "rebuild/2008-06/native-classes/WorkspaceXmlWriter.cpp",
-   "rebuild/2008-06/native-classes/CWorkspaceInsert.cpp",
-   "rebuild/2008-06/native-classes/WorkspaceGuids.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_win_RobloxDoc.cpp",
-   "rebuild/2008-06/gated-sources/layout_WorkspaceFactory.cpp",
-   "rebuild/2008-06/native-classes/CContentUpload.cpp",
-   "rebuild/2008-06/native-classes/AppUnit418_2008Content.cpp",
-   "rebuild/2008-06/native-classes/CContentGuids.cpp",
-   "rebuild/2008-06/native-classes/CWorkspaceSave.cpp",
-   "rebuild/2008-06/native-classes/WorkspaceClose.cpp",
-   "rebuild/2008-06/native-classes/WorkspaceInsertUrl.cpp",
-   "rebuild/2008-06/native-classes/WorkspaceWrite.cpp",
-   "rebuild/2008-06/native-classes/CWorkspaceExecScript.cpp",
-   "rebuild/2008-06/native-classes/WorkspaceExecUrl.cpp",
-   "rebuild/2008-06/native-classes/CWebToolboxPage.cpp",
-   "rebuild/2008-06/native-classes/CWorkspaceExecScriptHelper.cpp",
-   "rebuild/2008-06/native-classes/CWorkspaceSelection.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/rendering/g3d/png/png.c": {
@@ -12624,104 +12328,6 @@
      "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/win/CInstanceExplorer.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
-    ]
-   },
-   {
-    "line": 11,
-    "text": [
-     "// Entry order from the AFX_MSGMAP_ENTRY table at 0080fa88 (base 006c6890 CXTPReportView::GetThisMessageMap)."
-    ]
-   },
-   {
-    "line": 18,
-    "text": [
-     "// Local guard: 00421a50 keeps {&populating, old value} on the stack (EH state 0) and writes the old value back",
-     "// on exit. Shared-header note: a util ScopedAssign<T> would own this."
-    ]
-   },
-   {
-    "line": 30,
-    "text": [
-     "// Original 00421940."
-    ]
-   },
-   {
-    "line": 36,
-    "text": [
-     "// Original 00421bc0."
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// Original 00420990: one tree column \"Name\" (300 wide)."
-    ]
-   },
-   {
-    "line": 57,
-    "text": [
-     "// Original 00421a50."
-    ]
-   },
-   {
-    "line": 70,
-    "text": [
-     "// Original 00420fb0."
-    ]
-   },
-   {
-    "line": 77,
-    "text": [
-     "// Original 00420c20."
-    ]
-   },
-   {
-    "line": 91,
-    "text": [
-     "// Original 00421d00 (exact, with Selection::setSelection<vector<Instance*>::iterator> 00420d20, once the shared",
-     "// v8datamodel/Selection.h template reads addToSelection(boost::get_pointer(*first)); its current first->get()",
-     "// cannot be instantiated for raw Instance* iterators). The vector holds raw pointers: push_back stores 4 bytes."
-    ]
-   },
-   {
-    "line": 107,
-    "text": [
-     "// Original 00420db0."
-    ]
-   },
-   {
-    "line": 115,
-    "text": [
-     "// Original 00420ee0."
-    ]
-   },
-   {
-    "line": 120,
-    "text": [
-     "// Original 00420790."
-    ]
-   },
-   {
-    "line": 128,
-    "text": [
-     "// Original 00466d40 (both listener slots): only GlobalSettings items are explored."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/CInstanceExplorer.cpp",
-   "rebuild/2008-06/gated-sources/layout_comdat_client_win_InstanceExplorer.cpp"
   ]
  },
  "rebuild/2008-06/layout/libraries/scintilla/ScintillaCtrl.cpp": {
@@ -13406,24 +13012,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/atl/Atl.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_00402220.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// INFERRED: ATL CRegParser::SkipAssignment (thiscall member, ecx = this, ret 4).",
-     "// INFERRED: fn_00402060 is CRegParser::NextToken; it is called with ecx = this",
-     "// after the first call, so it is declared __fastcall with the object first.",
-     "// INFERRED: fn_00402000 is CRegParser::SkipWhiteSpace."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidState.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/floorvel /I{headers}/variants/part-embedded /I{headers}/../native-classes"
@@ -13822,138 +13410,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/win/CRobloxReportView.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   },
-   {
-    "line": 11,
-    "text": [
-     "// Entry order from the AFX_MSGMAP_ENTRY table at 008187b8 (base 006c6890 CXTPReportView::GetThisMessageMap)."
-    ]
-   },
-   {
-    "line": 17,
-    "text": [
-     "// Original 00457a40."
-    ]
-   },
-   {
-    "line": 23,
-    "text": [
-     "// Original 00458b70."
-    ]
-   },
-   {
-    "line": 29,
-    "text": [
-     "// Original 00455fd0: two read-only columns (\"Name\" tree column, \"Value\"), no group-by box."
-    ]
-   },
-   {
-    "line": 47,
-    "text": [
-     "// Original 00456e60."
-    ]
-   },
-   {
-    "line": 54,
-    "text": [
-     "// Original 004589c0."
-    ]
-   },
-   {
-    "line": 65,
-    "text": [
-     "// Original 00458700 (open, 669 vs 700 bytes): every statement aligns; the original emits a separate release of",
-     "// the argument for the early return and tail-merges it into the final release, this build jumps to the common one.",
-     "// PARKED (batch 29, measured with the MarshaledListener.h fix in a scratch copy): rejected the whole body inside",
-     "// `if (dataModel != this->dataModel)` and the /Oi /Ot flag set (both still 669 B, same first divergence 0045872f).",
-     "// The duplicate definition formerly in CRobloxReportViewDataModel.cpp was removed (same body, same result)."
-    ]
-   },
-   {
-    "line": 76,
-    "text": [
-     "// ServiceProvider::find<RunService>(provider) inline form (null test, member find 00452c80; result unused)."
-    ]
-   },
-   {
-    "line": 100,
-    "text": [
-     "// Original 00456250 (183 B, registry placeholder; vtable of the ChildRemoved listener base, slot 2). Byte-identical",
-     "// (relocs masked) once util/MarshaledListener.h compiles (measured against a scratch copy without its stray '}').",
-     "// The record's item (+0xa8) is read through the inline const accessor CStatsItemRecord::getItem().",
-     "// (The ChildAdded handler 004582f0 is in CRobloxReportViewChildAdded.cpp.)"
-    ]
-   },
-   {
-    "line": 115,
-    "text": [
-     "// updateStats 00456c30 and logRecords 00456820 (declared in CRobloxReportView.h since batch 30). Measured in",
-     "// batch 29 against a scratch header with that declaration and the util/MarshaledListener.h stray-brace fix:",
-     "// updateStats byte-identical (relocs masked); logRecords 1038 = 1038 B. The mfc-noinline-pcxstr include (CString",
-     "// conversions through mfc90 #910, as in the target) keeps every other body of this unit identical."
-    ]
-   },
-   {
-    "line": 120,
-    "text": [
-     "// File-local helpers of the original unit, defined in other native units for now: the timestamp formatter 00456120",
-     "// (CRobloxReportViewTime.cpp) and the wall-clock seconds 00455d70 (WF_range_00455d70_00455d70_00455d70.cpp)."
-    ]
-   },
-   {
-    "line": 125,
-    "text": [
-     "// INFERRED: the benchmark log statics of this unit. Only 00456c30 / 00456820 reference them: 0096dbb1 is a bss bool",
-     "// that no code writes (the log is compiled in but off), 00932028 a .data double initialised to -1.0 (first sample",
-     "// time), 00931800 a .data float 60.0 (seconds between samples, compared as `* 1.01`), 0096dd84 the FILE*."
-    ]
-   },
-   {
-    "line": 133,
-    "text": [
-     "// Original 00456c30 (559 B, registry name updateStats): under the DataModel lock repopulates and redraws the report;",
-     "// when the (disabled) benchmark log is on, the first call records the start time and every later call past",
-     "// 1.01 * interval opens \"c:\\roblox_bench_<time>.txt\" once (std::exception on failure) and appends the wall time and",
-     "// the record tree. The exception message stays a CString temporary converted in the throw expression (EH state 6",
-     "// covers it; a named const char* local was rejected: extra frame slot and early destruction)."
-    ]
-   },
-   {
-    "line": 161,
-    "text": [
-     "// Original 00456820 (1038 B, registry placeholder; INFERRED name logRecords): writes \"<indent><name> = <value>\\n\" for",
-     "// every record whose value caption is not empty, skipping the \"Render\" and \"Sound\" subtrees, and recurses into child",
-     "// records with the indent extended by \"<name>::\". The name / value items are found by dynamic_cast over the",
-     "// record's items (TypeDescriptors 00932114 CNameItem, 00932168 CValueItem; the last match wins)."
-    ]
-   },
-   {
-    "line": 189,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/CRobloxReportView.cpp",
-   "rebuild/2008-06/native-classes/CRobloxReportViewChildRemovedV3.cpp",
-   "rebuild/2008-06/native-classes/CRobloxReportViewTime.cpp",
-   "rebuild/2008-06/native-classes/CRobloxReportViewStatsItemRecord.cpp",
-   "rebuild/2008-06/native-classes/CValueItemRecovery_004566f0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00455ea0.cpp",
-   "rebuild/2008-06/native-classes/CRobloxReportSubViews.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/Boost.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/ThreadNameStorage.cpp",
@@ -14278,288 +13734,6 @@
    "rebuild/2008-06/gated-sources/layout_n255_client_app_v8tree_ReflectionTypedProperties.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/win/CScriptEditor.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/scintilla-mfc-1.20"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/copyimpl-shadow /I{headers}/../../../tools/libs/scintilla-mfc-1.20 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
-     "// Include path for <Platform.h>/<Scintilla.h> (CScriptEditor.h): same Scintilla MFC 1.20 tree as CIDEDocManager.cpp."
-    ]
-   },
-   {
-    "line": 13,
-    "text": [
-     "// INFERRED: marshal 00465110 copies the 8-byte PropertyChanged argument inline, loading both dwords before",
-     "// `sub esp, 8` (00465121..00465128). v8tree/PropertyChanged.h and reflection/property.h only declare these copy",
-     "// constructors, so they are defined unit-locally (pattern of AppUnit460_2008MarshaledEventData.cpp). The copy goes",
-     "// through a temporary Property(descriptor, instance), as PropertyChanged's own private ctor does. Batch 50 scratch",
-     "// measurement (stand-in Scintilla headers): IDENTICAL 77 B only when ConstProperty(const PropertyDescriptor&,",
-     "// const DescribedBase*) carries no RBXASSERT; with the header's assert it is 136 B. Guarded until the",
-     "// reflection/property.h owner publishes that constructor without the assert and defines this macro."
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// Posted by setScript 00465260 and dispatched by the message map entry at 0081b648+0x1b0."
-    ]
-   },
-   {
-    "line": 30,
-    "text": [
-     "// Entry order and command ids from the AFX_MSGMAP_ENTRY table at 0081b648."
-    ]
-   },
-   {
-    "line": 56,
-    "text": [
-     "// Original 00465010."
-    ]
-   },
-   {
-    "line": 65,
-    "text": [
-     "// Original 00465830."
-    ]
-   },
-   {
-    "line": 71,
-    "text": [
-     "// Original 00463910."
-    ]
-   },
-   {
-    "line": 77,
-    "text": [
-     "// Original 00463980."
-    ]
-   },
-   {
-    "line": 85,
-    "text": [
-     "// Original 00463930."
-    ]
-   },
-   {
-    "line": 99,
-    "text": [
-     "// Original 00463ed0."
-    ]
-   },
-   {
-    "line": 108,
-    "text": [
-     "// Original 004644e0."
-    ]
-   },
-   {
-    "line": 116,
-    "text": [
-     "// Original 00464960 (tail jump to 00464830)."
-    ]
-   },
-   {
-    "line": 122,
-    "text": [
-     "// Original 004657f0."
-    ]
-   },
-   {
-    "line": 129,
-    "text": [
-     "// Original 00465500."
-    ]
-   },
-   {
-    "line": 138,
-    "text": [
-     "// Original 004638d0."
-    ]
-   },
-   {
-    "line": 145,
-    "text": [
-     "// Original 00465260."
-    ]
-   },
-   {
-    "line": 170,
-    "text": [
-     "// Draft for 00465110 (83 vs 77 bytes): target keeps two separate base-marshal call paths;",
-     "// only EmbeddedSourceCode and Name changes are marshaled to the UI thread.",
-     "// Parked (header): the original copies the 8-byte PropertyChanged argument inline (two dword stores,",
-     "// 00465126 and 00465128); v8tree/PropertyChanged.h declares an out-of-line copy constructor, so this unit",
-     "// calls it. No original address exists for ??0PropertyChanged@RBX@@QAE@ABV01@@Z.",
-     "// Batch 50 (scratch compiles, stand-in Scintilla headers): inline member-wise copy -> 47 B (both branches merge);",
-     "// copy through a temporary Property(desc, inst) -> 136 B (RBXASSERT isMemberOf); temporary Property(copy) -> 47 B",
-     "// (elided). The temporary Property(desc, inst) form without the ConstProperty RBXASSERT is IDENTICAL (77 B): see the",
-     "// REFLECTION_CONSTPROPERTY_CTOR_UNASSERTED block at the top of this file.",
-     "// dedup: CScriptEditor::marshal defined in Fn_00465110.obj"
-    ]
-   },
-   {
-    "line": 187,
-    "text": [
-     "// Original 004659f0."
-    ]
-   },
-   {
-    "line": 196,
-    "text": [
-     "// Original 00463f10."
-    ]
-   },
-   {
-    "line": 205,
-    "text": [
-     "// Original 00463f40."
-    ]
-   },
-   {
-    "line": 215,
-    "text": [
-     "// Original 00463f80."
-    ]
-   },
-   {
-    "line": 224,
-    "text": [
-     "// Original 00463fb0."
-    ]
-   },
-   {
-    "line": 234,
-    "text": [
-     "// Original 00463ff0."
-    ]
-   },
-   {
-    "line": 247,
-    "text": [
-     "// Original 00464040."
-    ]
-   },
-   {
-    "line": 260,
-    "text": [
-     "// Original 00464090."
-    ]
-   },
-   {
-    "line": 270,
-    "text": [
-     "// Original 004640d0."
-    ]
-   },
-   {
-    "line": 276,
-    "text": [
-     "// Original 00464100."
-    ]
-   },
-   {
-    "line": 286,
-    "text": [
-     "// Original 00464140."
-    ]
-   },
-   {
-    "line": 292,
-    "text": [
-     "// Original 00464170."
-    ]
-   },
-   {
-    "line": 302,
-    "text": [
-     "// Original 004641b0."
-    ]
-   },
-   {
-    "line": 308,
-    "text": [
-     "// Original 004641e0."
-    ]
-   },
-   {
-    "line": 317,
-    "text": [
-     "// Original 004643b0."
-    ]
-   },
-   {
-    "line": 329,
-    "text": [
-     "// Original 00464270."
-    ]
-   },
-   {
-    "line": 340,
-    "text": [
-     "// Original 00464300."
-    ]
-   },
-   {
-    "line": 352,
-    "text": [
-     "// Original 00464540."
-    ]
-   },
-   {
-    "line": 363,
-    "text": [
-     "// Original 004659a0."
-    ]
-   },
-   {
-    "line": 390,
-    "text": [
-     "// Original 004639a0."
-    ]
-   },
-   {
-    "line": 442,
-    "text": [
-     "// Original 00464460 (the wrapper's demo auto-completion)."
-    ]
-   },
-   {
-    "line": 460,
-    "text": [
-     "// Original 00464590 (the wrapper's demo call tip)."
-    ]
-   },
-   {
-    "line": 478,
-    "text": [
-     "// Original 00464830."
-    ]
-   },
-   {
-    "line": 495,
-    "text": [
-     "// Original 00465550 (inventory extent 0x1ed is truncated: the catch funclet sits at 0046573d",
-     "// and the function returns at 004657eb). With the mfc-noinline-pcxstr / std-noinline-string flags this",
-     "// body is byte-equal (relocations masked) over the whole 0x29c bytes 00465550..004657ec; it stays",
-     "// unproved only because of that boundary (proposal: extend the 00465550 extent to 0x29c)."
-    ]
-   },
-   {
-    "line": 530,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/CScriptEditor.cpp",
-   "rebuild/2008-06/gated-sources/layout_n258_client_win_Scriptdoc.cpp"
-  ]
- },
  "rebuild/2008-06/layout/libraries/xtp/RobloxBuild/CommandBars/CXTPControl_GetDescription.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_0042e770.cpp",
   "build": {
@@ -14621,35 +13795,6 @@
   "sources": [
    "rebuild/2008-06/native-classes/XTPImageManager_fr.cpp",
    "rebuild/2008-06/native-classes/EnumFontFix2008.cpp"
-  ]
- },
- "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/atl/CSimpleStringT_SetString.cpp": {
-  "source": "rebuild/2008-06/native-classes/AutoRecover_0055d950.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHs /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/libraries/mfc/atl/atlmfc/src/atl/CString_operatorPlus.cpp": {
-  "source": "rebuild/2008-06/native-classes/CRobloxDocRecovery_0044f220.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr-strlen /I{headers}/variants/mfc-noinline-pcxstr-len /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
-     "// INFERRED: 0044f220 is the ATL inline operator+(PCXSTR, const CStringT&) instantiated for MFC DLL CString (mfc90 imports)."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/libraries/crt/onexit.cpp": {
@@ -15841,21 +14986,6 @@
     "line": 290,
     "text": [
      "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
- "rebuild/2008-06/layout/client/app/util/StdOstreamInsert.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_exact_0044a450.cpp",
-  "build": {
-   "flags": "/O2 /Ob0 /Oy /GF /GS- /EHsc /MD"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob0 /Oy /GF /GS- /EHsc /MD",
-     "// Canonicalized exact 0044a450 (std::operator<< <std::char_traits<char>>)."
     ]
    }
   ]
@@ -17284,103 +16414,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /I{headers}/variants/draw-handles /I{headers}/variants/g3d-image-2008"
   }
  },
- "rebuild/2008-06/layout/client/win/CApp.cpp": {
-  "build": {
-   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include",
-     "// 2008-06 native CApp::get_ID 00406f60 (inactive). Identity: slot 16 of the CComObject<CApp> vtable 0080b50c (and of",
-     "// CComContainedObject<CApp> 0080b5a4), i.e. IApp's get_ID after IUnknown (3), IDispatch (4), CreateGame .. ClearFileCache",
-     "// IP_ADAPTER_INFO[100] (0xfd20 bytes, _alloca_probe frame 0xfd58), MD5Hasher::create 0055c8b0 with addData(std::string)",
-     "// (slot 1) per adapter name, c_str (slot 4) through CString (#310 / #910 / #601) into the CComBSTR (operator=(LPCSTR)",
-     "// 00406930), CopyTo (SysAllocStringByteLen). Flags and includes copied from CApp2008.cpp."
-    ]
-   },
-   {
-    "line": 15,
-    "text": [
-     "// 00406f60"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/CAppGetID.cpp",
-   "rebuild/2008-06/native-classes/CAppObjectSafety.cpp",
-   "rebuild/2008-06/native-classes/CApp2008.cpp",
-   "rebuild/2008-06/native-classes/CWorkspaceRegistration.cpp",
-   "rebuild/2008-06/native-classes/CAppCreateGame004078a0.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/win/CRobloxWnd.cpp": {
-  "build": {
-   "flags": "/I{headers}/variants/wnd-draw-bool /I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /DNATIVE_RENDERSTATSITEM_PENDING /I{headers}/variants/stats-native /I{headers}/variants/uievent-native /I{headers}/variants/adorn-native"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
-     "// CRobloxWnd window-message handlers (2008-06 native, inactive). Layout: native-headers/CRobloxView.h."
-    ]
-   },
-   {
-    "line": 16,
-    "text": [
-     "// Message map 0081a398: entries 0081a3a8 in this order in the target (11 entries). Handlers without native bodies are",
-     "// declared in CRobloxView.h with their addresses; the link binds them to the converted exact functions."
-    ]
-   },
-   {
-    "line": 32,
-    "text": [
-     "// 2008-06 subchat_2 recoveries (inactive). 0045bf90: CRobloxWnd::windowCommand. With the input lock held and keyboard",
-     "// acquisition suspended, it sends Alt down, PrintScreen down/up, Alt up through SendInput (the scan codes come from",
-     "// MapVirtualKeyA; the 2008 source looked up 0x2a for the PrintScreen scan code, which the bytes show)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_trim_CRobloxWnd.cpp",
-   "rebuild/2008-06/native-classes/CRobloxWndDraw.cpp",
-   "rebuild/2008-06/native-classes/CRobloxWndPaint.cpp",
-   "rebuild/2008-06/native-classes/CRobloxWndWindow.cpp",
-   "rebuild/2008-06/native-classes/CRobloxWndActive.cpp",
-   "rebuild/2008-06/native-classes/CRobloxWndCtor2008.cpp",
-   "rebuild/2008-06/gated-sources/layout_n258_client_win_RobloxWnd.cpp",
-   "rebuild/2008-06/native-classes/CRobloxWndInitG3DRenderer.cpp",
-   "rebuild/2008-06/native-classes/GuiContentProviderState.cpp",
-   "rebuild/2008-06/native-classes/GetFolderPath.cpp",
-   "rebuild/2008-06/native-classes/RenderStatsItemPending2008.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/win/CSelectionCaption.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   },
-   {
-    "line": 6,
-    "text": [
-     "// Original 00465e40. Name access identified through AbstractFactoryProduct RTTI."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/CSelectionCaptionText.cpp",
-   "rebuild/2008-06/native-classes/CSelectionCaption.cpp",
-   "rebuild/2008-06/native-classes/CSelectionCaptionUpdate.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/win/MainFrm.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/fillcolor-inline /I{headers}/variants/g3d-image-2008"
@@ -18489,11 +17522,6 @@
    "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/win/CLuaHtmlView.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable /I{headers}/variants/luaargs-shadow"
-  }
- },
  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeer.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -19056,22 +18084,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/win/CRobloxDoc.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CRobloxDoc.cpp",
-   "rebuild/2008-06/native-classes/DocumentLDraw.cpp",
-   "rebuild/2008-06/native-classes/DocumentLoadFile.cpp",
-   "rebuild/2008-06/native-classes/DocumentLoadFromString.cpp",
-   "rebuild/2008-06/native-classes/DocumentExecute.cpp",
-   "rebuild/2008-06/native-classes/SaveToRobloxSubDialogs.cpp",
-   "rebuild/2008-06/native-classes/ActiveDocView.cpp",
-   "rebuild/2008-06/native-classes/ActiveDocViewRefresh.cpp",
-   "rebuild/2008-06/native-classes/ActiveDocumentData.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/StandardVerbs.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -19319,6 +18331,932 @@
    "rebuild/2008-06/native-classes/SettingsItemInstances2008.cpp",
    "rebuild/2008-06/native-classes/CRenderSettingsDescribed.cpp",
    "rebuild/2008-06/native-classes/CRenderSettingsSingleton.cpp"
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/App.cpp": {
+  "build": {
+   "flags": "/O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include",
+     "// 2008-06 native CApp::get_ID 00406f60 (inactive). Identity: slot 16 of the CComObject<CApp> vtable 0080b50c (and of",
+     "// CComContainedObject<CApp> 0080b5a4), i.e. IApp's get_ID after IUnknown (3), IDispatch (4), CreateGame .. ClearFileCache",
+     "// IP_ADAPTER_INFO[100] (0xfd20 bytes, _alloca_probe frame 0xfd58), MD5Hasher::create 0055c8b0 with addData(std::string)",
+     "// (slot 1) per adapter name, c_str (slot 4) through CString (#310 / #910 / #601) into the CComBSTR (operator=(LPCSTR)",
+     "// 00406930), CopyTo (SysAllocStringByteLen). Flags and includes copied from CApp2008.cpp."
+    ]
+   },
+   {
+    "line": 15,
+    "text": [
+     "// 00406f60"
+    ]
+   }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/CAppGetID.cpp",
+   "rebuild/2008-06/native-classes/CAppObjectSafety.cpp",
+   "rebuild/2008-06/native-classes/CApp2008.cpp",
+   "rebuild/2008-06/native-classes/CWorkspaceRegistration.cpp",
+   "rebuild/2008-06/native-classes/CAppCreateGame004078a0.cpp"
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/InstanceExplorer.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
+    ]
+   },
+   {
+    "line": 11,
+    "text": [
+     "// Entry order from the AFX_MSGMAP_ENTRY table at 0080fa88 (base 006c6890 CXTPReportView::GetThisMessageMap)."
+    ]
+   },
+   {
+    "line": 18,
+    "text": [
+     "// Local guard: 00421a50 keeps {&populating, old value} on the stack (EH state 0) and writes the old value back",
+     "// on exit. Shared-header note: a util ScopedAssign<T> would own this."
+    ]
+   },
+   {
+    "line": 30,
+    "text": [
+     "// Original 00421940."
+    ]
+   },
+   {
+    "line": 36,
+    "text": [
+     "// Original 00421bc0."
+    ]
+   },
+   {
+    "line": 42,
+    "text": [
+     "// Original 00420990: one tree column \"Name\" (300 wide)."
+    ]
+   },
+   {
+    "line": 57,
+    "text": [
+     "// Original 00421a50."
+    ]
+   },
+   {
+    "line": 70,
+    "text": [
+     "// Original 00420fb0."
+    ]
+   },
+   {
+    "line": 77,
+    "text": [
+     "// Original 00420c20."
+    ]
+   },
+   {
+    "line": 91,
+    "text": [
+     "// Original 00421d00 (exact, with Selection::setSelection<vector<Instance*>::iterator> 00420d20, once the shared",
+     "// v8datamodel/Selection.h template reads addToSelection(boost::get_pointer(*first)); its current first->get()",
+     "// cannot be instantiated for raw Instance* iterators). The vector holds raw pointers: push_back stores 4 bytes."
+    ]
+   },
+   {
+    "line": 107,
+    "text": [
+     "// Original 00420db0."
+    ]
+   },
+   {
+    "line": 115,
+    "text": [
+     "// Original 00420ee0."
+    ]
+   },
+   {
+    "line": 120,
+    "text": [
+     "// Original 00420790."
+    ]
+   },
+   {
+    "line": 128,
+    "text": [
+     "// Original 00466d40 (both listener slots): only GlobalSettings items are explored."
+    ]
+   }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/CInstanceExplorer.cpp",
+   "rebuild/2008-06/gated-sources/layout_comdat_client_win_InstanceExplorer.cpp"
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/LuaHtmlView.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-function-pod-vtable /I{headers}/variants/luaargs-shadow"
+  }
+ },
+ "rebuild/2008-06/layout/client/win/OutputView.cpp": {
+  "source": "rebuild/2008-06/native-classes/COutputView.cpp",
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 5,
+    "text": [
+     "// Window message posted by onEvent 00437070 and handled by 00437520."
+    ]
+   },
+   {
+    "line": 10,
+    "text": [
+     "// Original 00436a30."
+    ]
+   },
+   {
+    "line": 15,
+    "text": [
+     "// Original 00436090: the page is the HTML resource 134."
+    ]
+   },
+   {
+    "line": 22,
+    "text": [
+     "// Original 004364b0."
+    ]
+   },
+   {
+    "line": 37,
+    "text": [
+     "// Original 00436b60."
+    ]
+   },
+   {
+    "line": 59,
+    "text": [
+     "// Original 004373a0."
+    ]
+   },
+   {
+    "line": 67,
+    "text": [
+     "// Original 00436ce0."
+    ]
+   },
+   {
+    "line": 74,
+    "text": [
+     "// Original 00437070."
+    ]
+   },
+   {
+    "line": 85,
+    "text": [
+     "// Original 00437150."
+    ]
+   },
+   {
+    "line": 130,
+    "text": [
+     "// Original 00437520."
+    ]
+   },
+   {
+    "line": 155,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/RobloxApp.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/boost-function-pod-vtable /I{headers}/../../../tools/libs/scintilla-mfc-1.20"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
+     "// =============================================================================",
+     "// CRobloxApp.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/win/CRobloxApp.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   },
+   {
+    "line": 20,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /D_DLL /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+    ]
+   },
+   {
+    "line": 33,
+    "text": [
+     "// dedup anchors: InitInstance (cut; defined in 0044d810.s.obj) was this TU's user of these;",
+     "// retained asm references them extern. Explicit instantiation / call forces COMDAT emission here."
+    ]
+   },
+   {
+    "line": 43,
+    "text": [
+     "// Original map at 00816c58 (12 entries)."
+    ]
+   },
+   {
+    "line": 67,
+    "text": [
+     "// Original 00449d20."
+    ]
+   },
+   {
+    "line": 74,
+    "text": [
+     "// Original 00449d90."
+    ]
+   },
+   {
+    "line": 82,
+    "text": [
+     "// Original 0042e550 (ICF-folded with CBrowserView::OnUpdateRefresh)."
+    ]
+   },
+   {
+    "line": 88,
+    "text": [
+     "// Original 0044a2e0."
+    ]
+   },
+   {
+    "line": 94,
+    "text": [
+     "// Original 00449550."
+    ]
+   },
+   {
+    "line": 104,
+    "text": [
+     "// Original 0044a300."
+    ]
+   },
+   {
+    "line": 110,
+    "text": [
+     "// Original 0044ce20."
+    ]
+   },
+   {
+    "line": 123,
+    "text": [
+     "// Original 0044ce70."
+    ]
+   },
+   {
+    "line": 146,
+    "text": [
+     "// Callees of InitInstance outside this class. Addresses are the original call targets; names",
+     "// are provisional where the owning class is not recovered yet."
+    ]
+   },
+   {
+    "line": 169,
+    "text": [
+     "// CIDEDocManager (00449910, sizeof 48) comes from CIDEDocManager.h."
+    ]
+   },
+   {
+    "line": 171,
+    "text": [
+     "// LogManager::ReportException (00428850) comes from LogManager.h via CRobloxApp.h"
+    ]
+   },
+   {
+    "line": 185,
+    "text": [
+     "// 0049ecf0 is RBX::Network::API::init (NetworkApiInit2008.cpp)"
+    ]
+   },
+   {
+    "line": 187,
+    "text": [
+     "// 00412d50 is GlobalSettingsItem<CRenderSettings>::singleton(); its +0x130 field is graphicsMode."
+    ]
+   },
+   {
+    "line": 190,
+    "text": [
+     "// dedup: CRobloxApp::InitInstance defined in 0044d810.s.obj"
+    ]
+   }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_win_CRobloxApp.cpp",
+   "rebuild/2008-06/native-classes/AppDocumentStartup.cpp",
+   "rebuild/2008-06/native-classes/AppOpenFile.cpp",
+   "rebuild/2008-06/native-classes/AppFramework.cpp",
+   "rebuild/2008-06/native-classes/InitializeSettings2008.cpp",
+   "rebuild/2008-06/native-classes/CRobloxAppInstance.cpp",
+   "rebuild/2008-06/native-classes/NativeAtlModuleAliases.cpp",
+   "src/2008-06/0044aa70.cpp",
+   "rebuild/2008-06/gated-sources/layout_AppLeavesPlayDocument.cpp",
+   "rebuild/2008-06/gated-sources/MachineConfiguration.cpp",
+   "rebuild/2008-06/native-classes/Exact_NativeAppLeaves2008Layout.cpp",
+   "rebuild/2008-06/native-classes/CRbxDocTemplate.cpp",
+   "rebuild/2008-06/native-classes/CBrowserDocManager.cpp",
+   "rebuild/2008-06/native-classes/ThreadLogFactory.cpp",
+   "rebuild/2008-06/native-classes/W5_CArrayInt.cpp",
+   "rebuild/2008-06/native-classes/NativeClassRegistration2008.cpp",
+   "work/native-client/one-build-extras/OneBuildGuids.cpp",
+   "rebuild/2008-06/native-classes/LuaFunctionGuids2008.cpp",
+   "rebuild/2008-06/native-classes/BrowserViewExternalGuids.cpp",
+   "rebuild/2008-06/gated-sources/layout_n254_client_win_IObjectSafetyRobloxImpl.cpp",
+   "rebuild/2008-06/gated-sources/layout_trim3_client_win_Roblox.cpp",
+   "rebuild/2008-06/native-classes/Exact_RegistrationMode.cpp",
+   "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8tree_ErrorUploader.cpp"
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/RobloxDoc.cpp": {
+  "sources": [
+   "rebuild/2008-06/native-classes/CRobloxDoc.cpp",
+   "rebuild/2008-06/native-classes/DocumentLDraw.cpp",
+   "rebuild/2008-06/native-classes/DocumentLoadFile.cpp",
+   "rebuild/2008-06/native-classes/DocumentLoadFromString.cpp",
+   "rebuild/2008-06/native-classes/DocumentExecute.cpp",
+   "rebuild/2008-06/native-classes/SaveToRobloxSubDialogs.cpp",
+   "rebuild/2008-06/native-classes/ActiveDocView.cpp",
+   "rebuild/2008-06/native-classes/ActiveDocViewRefresh.cpp",
+   "rebuild/2008-06/native-classes/ActiveDocumentData.cpp"
+  ],
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
+ },
+ "rebuild/2008-06/layout/client/win/RobloxReportView.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+    ]
+   },
+   {
+    "line": 11,
+    "text": [
+     "// Entry order from the AFX_MSGMAP_ENTRY table at 008187b8 (base 006c6890 CXTPReportView::GetThisMessageMap)."
+    ]
+   },
+   {
+    "line": 17,
+    "text": [
+     "// Original 00457a40."
+    ]
+   },
+   {
+    "line": 23,
+    "text": [
+     "// Original 00458b70."
+    ]
+   },
+   {
+    "line": 29,
+    "text": [
+     "// Original 00455fd0: two read-only columns (\"Name\" tree column, \"Value\"), no group-by box."
+    ]
+   },
+   {
+    "line": 47,
+    "text": [
+     "// Original 00456e60."
+    ]
+   },
+   {
+    "line": 54,
+    "text": [
+     "// Original 004589c0."
+    ]
+   },
+   {
+    "line": 65,
+    "text": [
+     "// Original 00458700 (open, 669 vs 700 bytes): every statement aligns; the original emits a separate release of",
+     "// the argument for the early return and tail-merges it into the final release, this build jumps to the common one.",
+     "// PARKED (batch 29, measured with the MarshaledListener.h fix in a scratch copy): rejected the whole body inside",
+     "// `if (dataModel != this->dataModel)` and the /Oi /Ot flag set (both still 669 B, same first divergence 0045872f).",
+     "// The duplicate definition formerly in CRobloxReportViewDataModel.cpp was removed (same body, same result)."
+    ]
+   },
+   {
+    "line": 76,
+    "text": [
+     "// ServiceProvider::find<RunService>(provider) inline form (null test, member find 00452c80; result unused)."
+    ]
+   },
+   {
+    "line": 100,
+    "text": [
+     "// Original 00456250 (183 B, registry placeholder; vtable of the ChildRemoved listener base, slot 2). Byte-identical",
+     "// (relocs masked) once util/MarshaledListener.h compiles (measured against a scratch copy without its stray '}').",
+     "// The record's item (+0xa8) is read through the inline const accessor CStatsItemRecord::getItem().",
+     "// (The ChildAdded handler 004582f0 is in CRobloxReportViewChildAdded.cpp.)"
+    ]
+   },
+   {
+    "line": 115,
+    "text": [
+     "// updateStats 00456c30 and logRecords 00456820 (declared in CRobloxReportView.h since batch 30). Measured in",
+     "// batch 29 against a scratch header with that declaration and the util/MarshaledListener.h stray-brace fix:",
+     "// updateStats byte-identical (relocs masked); logRecords 1038 = 1038 B. The mfc-noinline-pcxstr include (CString",
+     "// conversions through mfc90 #910, as in the target) keeps every other body of this unit identical."
+    ]
+   },
+   {
+    "line": 120,
+    "text": [
+     "// File-local helpers of the original unit, defined in other native units for now: the timestamp formatter 00456120",
+     "// (CRobloxReportViewTime.cpp) and the wall-clock seconds 00455d70 (WF_range_00455d70_00455d70_00455d70.cpp)."
+    ]
+   },
+   {
+    "line": 125,
+    "text": [
+     "// INFERRED: the benchmark log statics of this unit. Only 00456c30 / 00456820 reference them: 0096dbb1 is a bss bool",
+     "// that no code writes (the log is compiled in but off), 00932028 a .data double initialised to -1.0 (first sample",
+     "// time), 00931800 a .data float 60.0 (seconds between samples, compared as `* 1.01`), 0096dd84 the FILE*."
+    ]
+   },
+   {
+    "line": 133,
+    "text": [
+     "// Original 00456c30 (559 B, registry name updateStats): under the DataModel lock repopulates and redraws the report;",
+     "// when the (disabled) benchmark log is on, the first call records the start time and every later call past",
+     "// 1.01 * interval opens \"c:\\roblox_bench_<time>.txt\" once (std::exception on failure) and appends the wall time and",
+     "// the record tree. The exception message stays a CString temporary converted in the throw expression (EH state 6",
+     "// covers it; a named const char* local was rejected: extra frame slot and early destruction)."
+    ]
+   },
+   {
+    "line": 161,
+    "text": [
+     "// Original 00456820 (1038 B, registry placeholder; INFERRED name logRecords): writes \"<indent><name> = <value>\\n\" for",
+     "// every record whose value caption is not empty, skipping the \"Render\" and \"Sound\" subtrees, and recurses into child",
+     "// records with the indent extended by \"<name>::\". The name / value items are found by dynamic_cast over the",
+     "// record's items (TypeDescriptors 00932114 CNameItem, 00932168 CValueItem; the last match wins)."
+    ]
+   },
+   {
+    "line": 189,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/CRobloxReportView.cpp",
+   "rebuild/2008-06/native-classes/CRobloxReportViewChildRemovedV3.cpp",
+   "rebuild/2008-06/native-classes/CRobloxReportViewTime.cpp",
+   "rebuild/2008-06/native-classes/CRobloxReportViewStatsItemRecord.cpp",
+   "rebuild/2008-06/native-classes/CValueItemRecovery_004566f0.cpp",
+   "rebuild/2008-06/native-classes/AutoRecover_00455ea0.cpp",
+   "rebuild/2008-06/native-classes/CRobloxReportSubViews.cpp"
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/RobloxWnd.cpp": {
+  "build": {
+   "flags": "/I{headers}/variants/wnd-draw-bool /I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /DNATIVE_RENDERSTATSITEM_PENDING /I{headers}/variants/stats-native /I{headers}/variants/uievent-native /I{headers}/variants/adorn-native"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include",
+     "// CRobloxWnd window-message handlers (2008-06 native, inactive). Layout: native-headers/CRobloxView.h."
+    ]
+   },
+   {
+    "line": 16,
+    "text": [
+     "// Message map 0081a398: entries 0081a3a8 in this order in the target (11 entries). Handlers without native bodies are",
+     "// declared in CRobloxView.h with their addresses; the link binds them to the converted exact functions."
+    ]
+   },
+   {
+    "line": 32,
+    "text": [
+     "// 2008-06 subchat_2 recoveries (inactive). 0045bf90: CRobloxWnd::windowCommand. With the input lock held and keyboard",
+     "// acquisition suspended, it sends Alt down, PrintScreen down/up, Alt up through SendInput (the scan codes come from",
+     "// MapVirtualKeyA; the 2008 source looked up 0x2a for the PrintScreen scan code, which the bytes show)."
+    ]
+   }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_trim_CRobloxWnd.cpp",
+   "rebuild/2008-06/native-classes/CRobloxWndDraw.cpp",
+   "rebuild/2008-06/native-classes/CRobloxWndPaint.cpp",
+   "rebuild/2008-06/native-classes/CRobloxWndWindow.cpp",
+   "rebuild/2008-06/native-classes/CRobloxWndActive.cpp",
+   "rebuild/2008-06/native-classes/CRobloxWndCtor2008.cpp",
+   "rebuild/2008-06/gated-sources/layout_n258_client_win_RobloxWnd.cpp",
+   "rebuild/2008-06/native-classes/CRobloxWndInitG3DRenderer.cpp",
+   "rebuild/2008-06/native-classes/GuiContentProviderState.cpp",
+   "rebuild/2008-06/native-classes/GetFolderPath.cpp",
+   "rebuild/2008-06/native-classes/RenderStatsItemPending2008.cpp"
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/ScriptEditor.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../../../tools/libs/scintilla-mfc-1.20"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/copyimpl-shadow /I{headers}/../../../tools/libs/scintilla-mfc-1.20 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
+     "// Include path for <Platform.h>/<Scintilla.h> (CScriptEditor.h): same Scintilla MFC 1.20 tree as CIDEDocManager.cpp."
+    ]
+   },
+   {
+    "line": 13,
+    "text": [
+     "// INFERRED: marshal 00465110 copies the 8-byte PropertyChanged argument inline, loading both dwords before",
+     "// `sub esp, 8` (00465121..00465128). v8tree/PropertyChanged.h and reflection/property.h only declare these copy",
+     "// constructors, so they are defined unit-locally (pattern of AppUnit460_2008MarshaledEventData.cpp). The copy goes",
+     "// through a temporary Property(descriptor, instance), as PropertyChanged's own private ctor does. Batch 50 scratch",
+     "// measurement (stand-in Scintilla headers): IDENTICAL 77 B only when ConstProperty(const PropertyDescriptor&,",
+     "// const DescribedBase*) carries no RBXASSERT; with the header's assert it is 136 B. Guarded until the",
+     "// reflection/property.h owner publishes that constructor without the assert and defines this macro."
+    ]
+   },
+   {
+    "line": 25,
+    "text": [
+     "// Posted by setScript 00465260 and dispatched by the message map entry at 0081b648+0x1b0."
+    ]
+   },
+   {
+    "line": 30,
+    "text": [
+     "// Entry order and command ids from the AFX_MSGMAP_ENTRY table at 0081b648."
+    ]
+   },
+   {
+    "line": 56,
+    "text": [
+     "// Original 00465010."
+    ]
+   },
+   {
+    "line": 65,
+    "text": [
+     "// Original 00465830."
+    ]
+   },
+   {
+    "line": 71,
+    "text": [
+     "// Original 00463910."
+    ]
+   },
+   {
+    "line": 77,
+    "text": [
+     "// Original 00463980."
+    ]
+   },
+   {
+    "line": 85,
+    "text": [
+     "// Original 00463930."
+    ]
+   },
+   {
+    "line": 99,
+    "text": [
+     "// Original 00463ed0."
+    ]
+   },
+   {
+    "line": 108,
+    "text": [
+     "// Original 004644e0."
+    ]
+   },
+   {
+    "line": 116,
+    "text": [
+     "// Original 00464960 (tail jump to 00464830)."
+    ]
+   },
+   {
+    "line": 122,
+    "text": [
+     "// Original 004657f0."
+    ]
+   },
+   {
+    "line": 129,
+    "text": [
+     "// Original 00465500."
+    ]
+   },
+   {
+    "line": 138,
+    "text": [
+     "// Original 004638d0."
+    ]
+   },
+   {
+    "line": 145,
+    "text": [
+     "// Original 00465260."
+    ]
+   },
+   {
+    "line": 170,
+    "text": [
+     "// Draft for 00465110 (83 vs 77 bytes): target keeps two separate base-marshal call paths;",
+     "// only EmbeddedSourceCode and Name changes are marshaled to the UI thread.",
+     "// Parked (header): the original copies the 8-byte PropertyChanged argument inline (two dword stores,",
+     "// 00465126 and 00465128); v8tree/PropertyChanged.h declares an out-of-line copy constructor, so this unit",
+     "// calls it. No original address exists for ??0PropertyChanged@RBX@@QAE@ABV01@@Z.",
+     "// Batch 50 (scratch compiles, stand-in Scintilla headers): inline member-wise copy -> 47 B (both branches merge);",
+     "// copy through a temporary Property(desc, inst) -> 136 B (RBXASSERT isMemberOf); temporary Property(copy) -> 47 B",
+     "// (elided). The temporary Property(desc, inst) form without the ConstProperty RBXASSERT is IDENTICAL (77 B): see the",
+     "// REFLECTION_CONSTPROPERTY_CTOR_UNASSERTED block at the top of this file.",
+     "// dedup: CScriptEditor::marshal defined in Fn_00465110.obj"
+    ]
+   },
+   {
+    "line": 187,
+    "text": [
+     "// Original 004659f0."
+    ]
+   },
+   {
+    "line": 196,
+    "text": [
+     "// Original 00463f10."
+    ]
+   },
+   {
+    "line": 205,
+    "text": [
+     "// Original 00463f40."
+    ]
+   },
+   {
+    "line": 215,
+    "text": [
+     "// Original 00463f80."
+    ]
+   },
+   {
+    "line": 224,
+    "text": [
+     "// Original 00463fb0."
+    ]
+   },
+   {
+    "line": 234,
+    "text": [
+     "// Original 00463ff0."
+    ]
+   },
+   {
+    "line": 247,
+    "text": [
+     "// Original 00464040."
+    ]
+   },
+   {
+    "line": 260,
+    "text": [
+     "// Original 00464090."
+    ]
+   },
+   {
+    "line": 270,
+    "text": [
+     "// Original 004640d0."
+    ]
+   },
+   {
+    "line": 276,
+    "text": [
+     "// Original 00464100."
+    ]
+   },
+   {
+    "line": 286,
+    "text": [
+     "// Original 00464140."
+    ]
+   },
+   {
+    "line": 292,
+    "text": [
+     "// Original 00464170."
+    ]
+   },
+   {
+    "line": 302,
+    "text": [
+     "// Original 004641b0."
+    ]
+   },
+   {
+    "line": 308,
+    "text": [
+     "// Original 004641e0."
+    ]
+   },
+   {
+    "line": 317,
+    "text": [
+     "// Original 004643b0."
+    ]
+   },
+   {
+    "line": 329,
+    "text": [
+     "// Original 00464270."
+    ]
+   },
+   {
+    "line": 340,
+    "text": [
+     "// Original 00464300."
+    ]
+   },
+   {
+    "line": 352,
+    "text": [
+     "// Original 00464540."
+    ]
+   },
+   {
+    "line": 363,
+    "text": [
+     "// Original 004659a0."
+    ]
+   },
+   {
+    "line": 390,
+    "text": [
+     "// Original 004639a0."
+    ]
+   },
+   {
+    "line": 442,
+    "text": [
+     "// Original 00464460 (the wrapper's demo auto-completion)."
+    ]
+   },
+   {
+    "line": 460,
+    "text": [
+     "// Original 00464590 (the wrapper's demo call tip)."
+    ]
+   },
+   {
+    "line": 478,
+    "text": [
+     "// Original 00464830."
+    ]
+   },
+   {
+    "line": 495,
+    "text": [
+     "// Original 00465550 (inventory extent 0x1ed is truncated: the catch funclet sits at 0046573d",
+     "// and the function returns at 004657eb). With the mfc-noinline-pcxstr / std-noinline-string flags this",
+     "// body is byte-equal (relocations masked) over the whole 0x29c bytes 00465550..004657ec; it stays",
+     "// unproved only because of that boundary (proposal: extend the 00465550 extent to 0x29c)."
+    ]
+   },
+   {
+    "line": 530,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/CScriptEditor.cpp",
+   "rebuild/2008-06/gated-sources/layout_n258_client_win_Scriptdoc.cpp"
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/SelectionCaption.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+    ]
+   },
+   {
+    "line": 6,
+    "text": [
+     "// Original 00465e40. Name access identified through AbstractFactoryProduct RTTI."
+    ]
+   }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/CSelectionCaptionText.cpp",
+   "rebuild/2008-06/native-classes/CSelectionCaption.cpp",
+   "rebuild/2008-06/native-classes/CSelectionCaptionUpdate.cpp"
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/Workspace.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/writer-2008 /I{headers}/variants/ios-import-rdbuf"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+    ]
+   },
+   {
+    "line": 11,
+    "text": [
+     "// 0046ab60: ATL/base constructors and both shared owners initialize themselves."
+    ]
+   },
+   {
+    "line": 14,
+    "text": [
+     "// 0046a940: return the retained DataModel owner by value."
+    ]
+   },
+   {
+    "line": 17,
+    "text": [
+     "// 0046ab90: serialize DataModel children under its native lock."
+    ]
+   },
+   {
+    "line": 25,
+    "text": [
+     "// 0046b0e0: detach typed notifier listeners before releasing owners."
+    ]
+   },
+   {
+    "line": 45,
+    "text": [
+     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
+    ]
+   }
+  ],
+  "sources": [
+   "rebuild/2008-06/native-classes/CWorkspace.cpp",
+   "rebuild/2008-06/native-classes/WorkspaceXmlWriter.cpp",
+   "rebuild/2008-06/native-classes/CWorkspaceInsert.cpp",
+   "rebuild/2008-06/native-classes/WorkspaceGuids.cpp",
+   "rebuild/2008-06/gated-sources/layout_autotrim_client_win_RobloxDoc.cpp",
+   "rebuild/2008-06/gated-sources/layout_WorkspaceFactory.cpp",
+   "rebuild/2008-06/native-classes/CContentUpload.cpp",
+   "rebuild/2008-06/native-classes/AppUnit418_2008Content.cpp",
+   "rebuild/2008-06/native-classes/CContentGuids.cpp",
+   "rebuild/2008-06/native-classes/CWorkspaceSave.cpp",
+   "rebuild/2008-06/native-classes/WorkspaceClose.cpp",
+   "rebuild/2008-06/native-classes/WorkspaceInsertUrl.cpp",
+   "rebuild/2008-06/native-classes/WorkspaceWrite.cpp",
+   "rebuild/2008-06/native-classes/CWorkspaceExecScript.cpp",
+   "rebuild/2008-06/native-classes/WorkspaceExecUrl.cpp",
+   "rebuild/2008-06/native-classes/CWebToolboxPage.cpp",
+   "rebuild/2008-06/native-classes/CWorkspaceExecScriptHelper.cpp",
+   "rebuild/2008-06/native-classes/CWorkspaceSelection.cpp"
   ]
  }
 }

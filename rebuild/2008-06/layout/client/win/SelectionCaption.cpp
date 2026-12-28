@@ -1,4 +1,4 @@
-// CSelectionCaption.cpp
+// SelectionCaption.cpp
 // Caption bar that describes the current selection.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CSelectionCaption.h"

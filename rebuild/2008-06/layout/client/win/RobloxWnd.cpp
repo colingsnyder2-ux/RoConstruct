@@ -1,4 +1,4 @@
-// CRobloxWnd.cpp
+// RobloxWnd.cpp
 // Game render window: renderer setup, drawing, input forwarding and quality throttling.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <atlsync.h>
