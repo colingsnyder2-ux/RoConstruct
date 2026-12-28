@@ -7,6 +7,6 @@ public:
     RBX::Reflection::ValueCollection values;
     void push(ATL::CComVariant);
 
-    template<class T> __forceinline void add(const T& value) { values.push_back(value); }
-    template<class T> __forceinline void addv(T value) { values.push_back(value); }
+    template<class T> void add(const T& value) { values.push_back(value); }
+    template<class T> void addv(T value) { values.push_back(value); }
 };

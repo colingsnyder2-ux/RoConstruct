@@ -65,7 +65,7 @@ namespace RBX
 
 				return *context;
 			}
-			static __declspec(noinline) bool isInRole(Identities identity, Permissions permission);
+			static bool isInRole(Identities identity, Permissions permission);
 		private:
 			static boost::thread_specific_ptr<Context>& ptr()
 			{

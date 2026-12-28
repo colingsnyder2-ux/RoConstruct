@@ -26,7 +26,7 @@ public:
             ::DeleteObject(hBitmap);
         }
     }
-    __forceinline HBITMAP Detach() throw()   // forced: inlined into 00442db0, no standalone copy in the original
+    HBITMAP Detach() throw()   // forced: inlined into 00442db0, no standalone copy in the original
     {
         HBITMAP hBitmap;
         hBitmap = m_hBitmap;
@@ -56,7 +56,7 @@ public:
         UpdateBitmapInfo(eOrientation);
     }
     void UpdateBitmapInfo(DIBOrientation eOrientation);   // 00442ce0 (GetObjectA with sizeof(DIBSECTION) 0x54)
-    static __forceinline int ComputePitch(int nWidth, int nBPP)
+    static int ComputePitch(int nWidth, int nBPP)
     {
         return ((((nWidth * nBPP) + 31) / 32) * 4);
     }

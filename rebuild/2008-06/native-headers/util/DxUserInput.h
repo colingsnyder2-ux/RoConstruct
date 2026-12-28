@@ -74,7 +74,7 @@ extern "C" HRESULT __stdcall DirectInput8Create(HINSTANCE, DWORD, const GUID&, v
 class DxCriticalSection
 {
 public:
-	__declspec(noinline) DxCriticalSection();
+	DxCriticalSection();
 	~DxCriticalSection() { DeleteCriticalSection(&m_sec); }   // 00469042 inline in ~DxUserInput
 	HRESULT Lock() { EnterCriticalSection(&m_sec); return S_OK; }
 	HRESULT Unlock() { LeaveCriticalSection(&m_sec); return S_OK; }

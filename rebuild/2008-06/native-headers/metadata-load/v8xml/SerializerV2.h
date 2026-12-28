@@ -10,7 +10,7 @@ namespace RBX
 	class MergeBinder : public IReferenceBinder
 	{
 	public:
-		__declspec(noinline) MergeBinder();
+		MergeBinder();
 	private:
 		struct IDREFItem
 		{
@@ -32,7 +32,7 @@ namespace RBX
 			bool success = processIDREF(valueIDREF, propertyOwner, idref);
 			RBXASSERT(success);
 		}
-		__declspec(noinline) virtual bool resolveRefs()
+		virtual bool resolveRefs()
 		{
 			for (std::vector<IDREFItem>::iterator iter = deferredIDREFItems.begin(); iter != deferredIDREFItems.end(); iter++)
 			{
@@ -110,7 +110,7 @@ public:
 	virtual bool processID(const XmlNameValuePair* valueID, RBX::Instance* source);
 	virtual bool processIDREF(const XmlNameValuePair* valueIDREF, RBX::Reflection::DescribedBase* propertyOwner, const RBX::IIDREF* idref);
 	bool resolveIDREF(IDREFBinding binding);
-	__declspec(noinline) virtual bool resolveRefs();
+	virtual bool resolveRefs();
 };
 
 class SerializerV2

@@ -42,7 +42,7 @@ namespace RBX
 		// 005fb260 call 005fa610 (`lea eax, [ecx + 4]`: kernelIndex after the vptr), ICF-folded with
 		// Connector::getKernelIndex; hence noinline, as Connector2008.h declares Connector's. The donor v8kernel/Point.h
 		// declares it inline.
-		__declspec(noinline) int& getKernelIndex()        // 005fa610 (folded)
+		int& getKernelIndex()        // 005fa610 (folded)
 		{
 			return kernelIndex;
 		}

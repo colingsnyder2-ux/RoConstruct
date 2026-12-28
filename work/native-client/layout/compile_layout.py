@@ -78,15 +78,16 @@ def build_stage():
             if not f.is_file():
                 continue
             twin = src / f.relative_to(root)
+            lib = 'libraries' in f.relative_to(EXPORT).parts     # a library's own header is always the root one
             if twin.is_file() and strict_superset(twin, f):
                 SHADOWED.append(f.relative_to(EXPORT).as_posix())   # export variant is a subset of the native header: keep native
                 continue
             rel = f.relative_to(root).as_posix().casefold()
             twins = native_tokens.get(token_key(f), set()) if f.suffix in ('.h', '.hpp', '.inl') else set()
-            if not twin.is_file() and f.suffix in ('.h', '.hpp', '.inl') and by_name.get(f.name.casefold()):   # native has it only under another path (a profile folder)
+            if not lib and not twin.is_file() and f.suffix in ('.h', '.hpp', '.inl') and by_name.get(f.name.casefold()):   # native has it only under another path (a profile folder)
                 MISPLACED.append(f.relative_to(EXPORT).as_posix() + ' = profile-overlay header ' + sorted(by_name[f.name.casefold()])[0])
                 continue          # only reached by units through their own /I{headers}/<profile> flag: not a root header
-            if twins and rel not in twins and not twin.is_file():   # same text lives in native-headers under another path: placing it here would shadow a different header (GLG3D/VAR.h vs G3D/VAR.h)
+            if not lib and twins and rel not in twins and not twin.is_file():   # same text lives in native-headers under another path: placing it here would shadow a different header (GLG3D/VAR.h vs G3D/VAR.h)
                 MISPLACED.append(f.relative_to(EXPORT).as_posix() + ' = native ' + sorted(twins)[0])
                 continue
             if twin.is_file() and f.suffix in ('.h', '.hpp', '.inl'):

@@ -208,7 +208,7 @@ namespace RBX
 		bool visible;
 
 	private:
-		__declspec(noinline) void init();
+		void init();
 	protected:
 		virtual G3D::Vector2 getChildPosition(const GuiItem* child) const;
 	public:

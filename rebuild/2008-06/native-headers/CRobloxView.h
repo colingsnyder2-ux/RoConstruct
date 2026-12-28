@@ -116,7 +116,7 @@ public:   // DECLARE_MESSAGE_MAP leaves the access at protected
     void attachG3DAdorn();                 // 0045d850, INFERRED name (mode 2: new AdornG3D, inline)
     void attachRbxGfxAdorn();              // 0045b3a0, INFERRED name (RbxGfx adorn)
     void shutdownGraphics();               // 0045bde0, INFERRED name (registry: f(void)): releases renderDevice (0xac) and adorn (0xa4)
-    __declspec(noinline) void setActive(bool); // 0070bdf0, shared empty stub (ret 4); called from 004591e0/004593b0
+    void setActive(bool); // 0070bdf0, shared empty stub (ret 4); called from 004591e0/004593b0
     virtual ~CRobloxWnd(); // 0045fbe0, called out of line from 00459ba0
     // Interface overrides; bodies not recovered here. IRunView vtable 008199e8, IMetric 008199dc.
     virtual void InvalidateRunView();
@@ -165,7 +165,7 @@ public:
     void detachDataModel();         // 0045a2f0
     virtual void OnActivateFrame(UINT, CFrameWnd*); // 004591e0
     void OnUpdateToolboxCheck(CCmdUI*);            // 00459250, checked while the toolbox pane exists
-    __declspec(noinline) boost::shared_ptr<const RBX::DataModel> getDataModel() const; // 00459270, called out of line
+    boost::shared_ptr<const RBX::DataModel> getDataModel() const; // 00459270, called out of line
     // Standard view overrides (vtable slots 95-99 of 0081933c): the shared empty bodies at 0070bdf0 and 00458e90.
     virtual void OnDraw(CDC*);                                            // slot 95
     virtual BOOL OnPreparePrinting(CPrintInfo*);                          // 00458e80

@@ -42,7 +42,7 @@ namespace RBX {
 			void onChildAdded(RBX::Body* child);
 			void onChildRemoved(RBX::Body* child);
 			const RBX::Body* calcRootConst() const;
-			__declspec(noinline) Body* Body::calcRoot()
+			Body* Body::calcRoot()
 			{
 				return (getParent() ? getParent()->calcRoot() : this);
 			}
@@ -179,7 +179,7 @@ namespace RBX {
 			void setMeInParent(RBX::Link*);
 			void setMeInParent(const G3D::CoordinateFrame& _meInParent);
 			void setMass(float _mass);
-			__declspec(noinline) void setMoment(const G3D::Matrix3& _momentInBody) // noinline for Primitive::setGridSize
+			void setMoment(const G3D::Matrix3& _momentInBody) // noinline for Primitive::setGridSize
 			{
 				if (moment != _momentInBody)
 				{

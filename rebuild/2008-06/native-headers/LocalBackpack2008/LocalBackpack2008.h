@@ -75,7 +75,7 @@ namespace RBX
 	public:
 		LocalBackpackItem();                                         // 005fccd0
 
-		__declspec(noinline) void setItem(BackpackItem* item);       // 005fbf50 (called out of line by 005fd0b0)
+		void setItem(BackpackItem* item);       // 005fbf50 (called out of line by 005fd0b0)
 		BackpackItem* getItem()
 		{
 			return myItem.get();

@@ -11,13 +11,13 @@ namespace RBX
 		float paramB;
 
 	public:
-		__forceinline SurfaceData() // forceinlined for Primitive::setSurfaceData
+		SurfaceData() // forceinlined for Primitive::setSurfaceData
 			: paramA(-0.5f),
 			  paramB(0.5f),
 			  inputType(Controller::NO_INPUT)
 		{
 		}
-		__forceinline bool operator==(const SurfaceData& other) const // forceinlined for Primitive::setSurfaceData
+		bool operator==(const SurfaceData& other) const // forceinlined for Primitive::setSurfaceData
 		{
 			return
 				inputType == other.inputType &&

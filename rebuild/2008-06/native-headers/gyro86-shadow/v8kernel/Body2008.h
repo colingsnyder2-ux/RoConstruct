@@ -199,7 +199,7 @@ namespace RBX
 		void makeCofmDirty();                             // 00613f70
 		void onChildAdded(Body* child);                   // 006147f0
 		void onChildRemoved(Body* child);                 // 00614760
-		__declspec(noinline) Body* calcRoot();            // 00613ef0 (called, not inlined, by setParent 00614958)
+		Body* calcRoot();            // 00613ef0 (called, not inlined, by setParent 00614958)
 		void resetRoot(Body* newRoot);                    // 00614530
 		static void initWorldBody();                      // 00614b40 (boost::call_once target)
 
