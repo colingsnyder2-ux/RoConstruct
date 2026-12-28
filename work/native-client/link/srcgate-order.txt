@@ -2,6 +2,7 @@ libraries_crt___ftol2_sse.cpp.obj
 client_app_util_StdOstreamInsert.cpp.obj
 client_win_CLuaHtmlView.cpp.obj
 client_app_humanoid_Freefall.cpp.obj
+client_win_LDraw2RobloxMapRoot.cpp.obj
 client_network_Replicator.cpp.obj
 client_app_humanoid_Balancing.cpp.obj
 client_rendering_appdraw_AdornRbxGfxQuad.cpp.obj
@@ -16,7 +17,6 @@ client_network_raknet30_source_BitStream.cpp.obj
 client_win_ObjectBrowser.cpp.obj
 client_rendering_g3d_g3dcpp_CoordinateFrame.cpp.obj
 client_app_v8datamodel_LightingCharSeparator.cpp.obj
-client_win_LDraw2RobloxMapRoot.cpp.obj
 client_app_gui_ChatOutput.cpp.obj
 client_win_RobloxView.cpp.obj
 client_app_reflection_MemberDescriptorContainer_declare.cpp.obj
