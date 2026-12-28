@@ -1,16 +1,6 @@
 #pragma once
-// Inactive native 2008-06 recovery: CLuaHtmlView::Binder and CLuaHtmlView::Binder::PropBinding, the two-way binding
-// between an HTML <input> element and the string value of one or more Instance properties (CLuaHtmlView unit,
-// 0042ac20..0042ced0, together with EventHandler).
-//
-// Names of the methods are provisional (the binary has no symbol names for them); the classes, their nesting and the
-// bases come from RTTI: .?AVBinder@CLuaHtmlView@@ (vtable 00810654: Binder, enable_shared_from_this<Binder> at +4,
-// noncopyable at +0xc), sp_counted_impl_p<CLuaHtmlView::Binder::PropBinding> (vtable 00810524) and
-// sp_counted_impl_p<CLuaHtmlView::Binder> (vtable 00810538); the bind_t RTTI names in .rdata give the bound
-// callables: bind_t<bool, mf0<bool, Binder>, list1<value<Binder*>>> (onchange handler),
-// bind_t<void, mf0<void, Binder>, list1<value<shared_ptr<Binder>>>> (the posted update) and
-// bind_t<void, void(*)(const PropertyDescriptor*, const PropertyDescriptor&, Binder*),
-//        list3<arg<1>, reference_wrapper<const PropertyDescriptor>, value<Binder*>>> (the property-changed slot).
+// ILuaFunction / CLuaFunction: the COM object that hands a Lua function to the scripts of a web page (win/LuaFunction.cpp).
+// Names, bases and base order come from the shipped RTTI; the interface id from the COM map at 0080ec14.
 #include "AppLeaves2008/Marshaller2008.h"     // first: MFC/ATL before anything that includes windows.h
 #include "AppLeaves2008/EventHandler2008.h"
 #include <afxext.h>
@@ -25,7 +15,7 @@
 #include <boost/noncopyable.hpp>
 #include <boost/signals/connection.hpp>
 #include "v8tree/Instance.h"
-#include "script/ThreadRef.h"
+#include <script/ThreadRef.h> // <> so that a header flavour given with /I wins
 #include "security/SecurityContext.h"
 #include "reflection/type.h"
 
@@ -44,9 +34,14 @@ extern "C" const CLSID CLSID_LuaFunction;
 SAFEARRAY* __cdecl makeSafeArray(RBX::Reflection::ValueCollection* values);
 
 extern "C" const IID IID_ILuaFunction; extern "C" const IID LIBID_RobloxLib;
-class ATL_NO_VTABLE CLuaFunction : public ATL::ISupportErrorInfoImpl<&IID_ILuaFunction>, public ATL::IDispatchImpl<ILuaFunction, &IID_ILuaFunction, &LIBID_RobloxLib, 1, 0>, public ATL::CComObjectRootEx<ATL::CComSingleThreadModel>
+class ATL_NO_VTABLE CLuaFunction :
+    public ATL::CComObjectRootEx<ATL::CComSingleThreadModel>,   // base order from the shipped RTTI
+    public ATL::CComCoClass<CLuaFunction, &CLSID_LuaFunction>,
+    public ATL::ISupportErrorInfoImpl<&IID_ILuaFunction>,
+    public ATL::IDispatchImpl<ILuaFunction, &IID_ILuaFunction, &LIBID_RobloxLib, 1, 0>
 {
 public:
+    DECLARE_REGISTRY_RESOURCEID(116) // same id as CContent: both share one UpdateRegistry in the shipped client
     BEGIN_COM_MAP(CLuaFunction)
  COM_INTERFACE_ENTRY(ILuaFunction)
  COM_INTERFACE_ENTRY(IDispatch)
@@ -60,5 +55,3 @@ END_COM_MAP()
     RBX::Lua::FunctionRef function;
     RBX::Security::Identities identity;
 };
-
-
