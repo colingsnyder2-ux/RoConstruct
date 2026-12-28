@@ -10,7 +10,6 @@
 
 #include <limits.h>
 #include <stddef.h>
-#include "boost/shared_ptr.hpp"
 
 
 /*
@@ -334,14 +333,14 @@
 ** CHANGE it to undefined as soon as your programs use only '...' to
 ** access vararg parameters (instead of the old 'arg' table).
 */
-#define LUA_COMPAT_VARARG
+#undef LUA_COMPAT_VARARG
 
 /*
 @@ LUA_COMPAT_MOD controls compatibility with old math.mod function.
 ** CHANGE it to undefined as soon as your programs use 'math.fmod' or
 ** the new '%' operator instead of 'math.mod'.
 */
-#define LUA_COMPAT_MOD
+#undef LUA_COMPAT_MOD
 
 /*
 @@ LUA_COMPAT_LSTR controls compatibility with old long string nesting
@@ -349,14 +348,14 @@
 ** CHANGE it to 2 if you want the old behaviour, or undefine it to turn
 ** off the advisory error when nesting [[...]].
 */
-#define LUA_COMPAT_LSTR		1
+#undef LUA_COMPAT_LSTR
 
 /*
 @@ LUA_COMPAT_GFIND controls compatibility with old 'string.gfind' name.
 ** CHANGE it to undefined as soon as you rename 'string.gfind' to
 ** 'string.gmatch'.
 */
-#define LUA_COMPAT_GFIND
+#undef LUA_COMPAT_GFIND
 
 /*
 @@ LUA_COMPAT_OPENLIB controls compatibility with old 'luaL_openlib'
@@ -712,74 +711,63 @@ union luai_Cast { double l_d; long l_l; };
 ** CHANGE (define) this if you really need that. This value must be
 ** a multiple of the maximum alignment required for your machine.
 */
-#define LUAI_EXTRASPACE		12
-
-
+#include <boost/shared_ptr.hpp>
+#include <new>
 
 struct lua_State;
 
+// Roblox data kept in front of every lua_State: a thread count shared by all threads of one state.
 class RobloxExtraSpace
 {
 private:
 	boost::shared_ptr<int> threadCount;
 
+	// INFERRED: forced inline; the shipped lua_newstate and construct(L) both contain this constructor's body
+	__forceinline RobloxExtraSpace() : yieldCaptured(false) { threadCount.reset(new int(1)); }
+	RobloxExtraSpace(RobloxExtraSpace* parent);
+
+	~RobloxExtraSpace() { --*threadCount; }
+
 public:
 	bool yieldCaptured;
 
-private:
-	RobloxExtraSpace(RobloxExtraSpace* parent)
-		: yieldCaptured(false)
-	{
-		if (parent)
-		{
-			threadCount = parent->threadCount;
-			(*threadCount)++;
-		}
-		else
-		{
-			threadCount.reset(new int(1));
-		}
-	}
-	~RobloxExtraSpace()
-	{
-		(*threadCount)--;
-	}
+	unsigned int getThreadCount() const { return *threadCount; }
 
-public:
-	size_t getThreadCount() const
-	{
-		return *threadCount;
-	}
-
-public:
 	static RobloxExtraSpace* get(lua_State* L)
 	{
-		// insert of fromstate(L) from lstate.c
-		if (L)
-        	return reinterpret_cast<RobloxExtraSpace*>(reinterpret_cast<unsigned char*>(L) - LUAI_EXTRASPACE);
-		else
-		 	return NULL;
+		return L != NULL ? reinterpret_cast<RobloxExtraSpace*>((char*) L - sizeof(RobloxExtraSpace)) : NULL;
 	}
-	static void construct(lua_State* L, RobloxExtraSpace* parent)
-	{
-		new(get(L)) RobloxExtraSpace(parent);
-	}
-	static void destroy(lua_State* L)
-	{
-		get(L)->~RobloxExtraSpace();
-	}
+
+	static void construct(lua_State* L) { new (get(L)) RobloxExtraSpace(); }
+	static void construct(lua_State* L, RobloxExtraSpace* parent) { new (get(L)) RobloxExtraSpace(parent); }
+
+	static void destroy(lua_State* L) { get(L)->~RobloxExtraSpace(); }
 };
+
+inline RobloxExtraSpace::RobloxExtraSpace(RobloxExtraSpace* parent) : yieldCaptured(false)
+{
+	if (parent != NULL) {
+		threadCount = parent->threadCount;
+		++*threadCount;
+	}
+	else {
+		threadCount.reset(new int(1));
+	}
+}
+
+#define LUAI_EXTRASPACE		sizeof(RobloxExtraSpace)
+
 
 /*
 @@ luai_userstate* allow user-specific actions on threads.
 ** CHANGE them if you defined LUAI_EXTRASPACE and need to do something
 ** extra when a thread is created/deleted/resumed/yielded.
 */
-#define luai_userstateopen(L)		RobloxExtraSpace::construct(L, NULL)
+#define luai_userstateopen(L)		RobloxExtraSpace::construct(L)
 #define luai_userstateclose(L)		RobloxExtraSpace::destroy(L)
-#define luai_userstatethread(L,L1)	RobloxExtraSpace::construct(L1, RobloxExtraSpace::get(L)) // TODO: codegen slightly wrong
+#define luai_userstatethread(L,L1)	RobloxExtraSpace::construct(L1, RobloxExtraSpace::get(L))
 #define luai_userstatefree(L)		RobloxExtraSpace::destroy(L)
-#define luai_userstateresume(L,n)	{ RobloxExtraSpace::get(L)->yieldCaptured = false; }
+#define luai_userstateresume(L,n)	(RobloxExtraSpace::get(L)->yieldCaptured = false)
 #define luai_userstateyield(L,n)	((void)L)
 
 

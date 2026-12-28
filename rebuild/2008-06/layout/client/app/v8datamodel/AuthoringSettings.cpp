@@ -3,6 +3,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AuthoringSettings.h"
 
+extern const char sAuthoringSettings[] = "Authoring";
+
 namespace RBX
 {
 	namespace Reflection

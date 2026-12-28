@@ -11,6 +11,7 @@ static const char* stringChars(const std::string& value)
 	return value.c_str();
 }
 
+const RBX::Name& tag_LDraw2RobloxMap = RBX::Name::declare("LDraw2RobloxMap", -1);
 const RBX::Name& tag_schema_version = RBX::Name::declare("schema_version", -1);
 const RBX::Name& tag_color_map = RBX::Name::declare("color_map", -1);
 const RBX::Name& tag_color = RBX::Name::declare("color", -1);

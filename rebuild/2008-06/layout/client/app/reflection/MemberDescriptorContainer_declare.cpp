@@ -68,5 +68,3 @@ namespace RBX
 		}
 	}
 }
-
-extern const char* const sAuthoringSettings = "AuthoringSettings";
