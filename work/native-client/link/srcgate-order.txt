@@ -3,6 +3,7 @@ client_app_util_StdOstreamInsert.cpp.obj
 client_win_CLuaHtmlView.cpp.obj
 client_app_humanoid_Freefall.cpp.obj
 client_win_LDraw2RobloxMapRoot.cpp.obj
+client_win_ObjectBrowser.cpp.obj
 client_network_Replicator.cpp.obj
 client_app_humanoid_Balancing.cpp.obj
 client_app_humanoid_Flying.cpp.obj
@@ -12,7 +13,6 @@ client_rendering_g3d_glg3dcpp_G3DRenderDevice.cpp.obj
 client_win_CRobloxTreeCtrl.cpp.obj
 libraries_boost_libs_thread_src_once.cpp.obj
 client_network_raknet30_source_BitStream.cpp.obj
-client_win_ObjectBrowser.cpp.obj
 client_rendering_g3d_g3dcpp_CoordinateFrame.cpp.obj
 client_app_gui_ChatOutput.cpp.obj
 client_win_RobloxView.cpp.obj
@@ -47,11 +47,13 @@ client_rendering_g3d_glg3dcpp_TextureManager.cpp.obj
 client_rendering_appdraw_RbxSceneManager.cpp.obj
 client_rendering_renderlib_RenderScene.cpp.obj
 client_rendering_renderlib_Chunk.cpp.obj
+client_rbxview_BrickMesh.cpp.obj
 client_rendering_renderlib_MeshAlg.cpp.obj
 client_app_v8tree_Instance.cpp.obj
 client_network_PhysicsSender.cpp.obj
 client_win_CRobloxDoc.cpp.obj
 client_win_PropGrid.cpp.obj
+client_rendering_g3d_g3dcpp_Gimage.cpp.obj
 client_rendering_g3d_glg3dcpp_GFont.cpp.obj
 client_rbxview_ViewNewPartMesh.cpp.obj
 client_app_util_RunStateOwner.cpp.obj
@@ -273,7 +275,6 @@ client_network_raknet30_source_StringCompressor.cpp.obj
 client_network_raknet30_source_StringTable.cpp.obj
 client_network_raknet30_source_ds_huffmanencodingtree.cpp.obj
 libraries_boost_libs_regex_src_instances.cpp.obj
-client_rbxview_BrickMesh.cpp.obj
 client_rbxview_FileMesh.cpp.obj
 client_rbxview_PBBMesh.cpp.obj
 client_rbxview_Part.cpp.obj
@@ -299,7 +300,6 @@ client_rendering_g3d_g3dcpp_Format.cpp.obj
 client_rendering_g3d_g3dcpp_G3dmath.cpp.obj
 client_rendering_g3d_g3dcpp_GCamera.cpp.obj
 client_rendering_g3d_g3dcpp_GLight.cpp.obj
-client_rendering_g3d_g3dcpp_Gimage.cpp.obj
 client_rendering_g3d_g3dcpp_Line.cpp.obj
 client_rendering_g3d_g3dcpp_LineSegment.cpp.obj
 client_rendering_g3d_g3dcpp_Log.cpp.obj
