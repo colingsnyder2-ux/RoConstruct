@@ -1,4 +1,4 @@
-// CRenderSettings.cpp
+// RenderSettings.cpp
 // Render settings object: graphics options, their limits and display mode selection.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRenderSettings.h"

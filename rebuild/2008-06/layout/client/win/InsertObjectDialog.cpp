@@ -1,4 +1,4 @@
-// CInsertObjectDialog.cpp
+// InsertObjectDialog.cpp
 // Insert Object dialog listing the classes that can be created.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CInsertObjectDialog.h"
