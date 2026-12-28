@@ -289,7 +289,7 @@ namespace RBX
 					{
 						const MeshAlg::Face& face = s.faceArray[i];
 						MeshAlg::Face& added = shadow.faceArray.next();
-						// Native loop copies exactly two edge slots, including its original behavior.
+						// Copies exactly two edge slots.
 						for (int j = 0; j < 2; j++)
 							added.edgeIndex[j] = face.edgeIndex[j] + edgeOffset;
 						for (int j = 0; j < 3; j++)
@@ -504,6 +504,17 @@ namespace RBX
 		Mesh::ShadowSurface::ShadowSurface() {}
 
 		Mesh::ShadowSurface::~ShadowSurface() {}
+	}
+}
+
+namespace Ogre
+{
+	GeometryContext* geometryContext;
+	boost::once_flag geometryOnce = BOOST_ONCE_INIT;
+
+	void initializeGeometryContext()
+	{
+		geometryContext = new GeometryContext;
 	}
 }
 

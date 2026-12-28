@@ -11,6 +11,7 @@
 #include <OgreStringConverter.h>
 #include <OgreLogManager.h>
 #include "OgreRbx/VisualEngine2008.h"
+#include "OgreRbx/GeometryCreate2008.h"
 #include <OgreMaterialManager.h>
 #include <OgreMeshManager.h>
 #include "OgreRbxNode/RbxSceneNode2008.h"
@@ -176,13 +177,13 @@ namespace Ogre
 		dumpResources(TextureManager::getSingleton(), "tex");
 		dumpResources(MeshManager::getSingleton(), "mesh");
 
-		boost::call_once(&initializeSubMeshNames, subMeshNamesOnce);
-		SubMeshNames& names = *subMeshNames;
+		boost::call_once(&initializeGeometryContext, geometryOnce);
+		std::map<RbxSubMesh*, String>& names = geometryContext->names;
 		LogManager::getSingleton().logMessage("RBX sms c=" + StringConverter::toString(names.size()));
 		if (!names.empty())
 		{
 			String remaining;
-			for (SubMeshNames::const_iterator it = names.begin(); it != names.end(); ++it)
+			for (std::map<RbxSubMesh*, String>::const_iterator it = names.begin(); it != names.end(); ++it)
 				remaining += " " + it->second;
 			LogManager::getSingleton().logMessage("RBX sms remaining: " + remaining);
 		}

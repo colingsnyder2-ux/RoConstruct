@@ -1,9 +1,39 @@
-// SDLKeys.cpp
-// Translates DirectInput key codes to SDL key codes.
+// UserInputUtil.cpp
+// Mouse wrapping at the window edges, and translation of DirectInput key codes to SDL key codes.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// INFERRED: a file of its own. 00469360-00469f50 follow every DxUserInput function, and DxUserInput calls them out of
-// line.
+// INFERRED: a file of its own, name included. 004692f0-0046a1b0 follow every DxUserInput function, and applyMouseDelta
+// only matches when the wrap helpers are defined elsewhere.
+#include <algorithm>
+#include "util/Rect.h"
 #include "util/DxUserInput.h"
+
+// Free cursor mode: accumulates movement and reports no wrap delta.
+void wrapMouseFree(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last)
+{
+	const G3D::Vector2& zero = G3D::Vector2::zero();
+	output.x = zero.x;
+	output.y = zero.y;
+	last.x = input.x + last.x;
+	last.y = input.y + last.y;
+}
+
+void wrapMouseCenter(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last)
+{
+	output.x += input.x;
+	output.y += input.y;
+}
+
+// Converts one mouse axis reading into a 2D delta.
+G3D::Vector2 mouseDataToDelta(const DxDeviceObjectData& data)
+{
+	G3D::Vector2 result(0.0f, 0.0f);
+	float value = (float)(int)data.dwData;
+	if (data.dwOfs == 0)
+		result.x = value;
+	else
+		result.y = value;
+	return result;
+}
 
 // Translates a DirectInput scan code to an SDL key.
 // INFERRED: name from the body
@@ -370,4 +400,51 @@ int getSDLModState(const unsigned char* keys)
 	if (keys[0x38] & 0x80)
 		result |= 0x200;
 	return result;
+}
+
+// Keeps the cursor inside a screen margin and passes the overflow on as camera delta.
+void wrapMouseBorder(
+    const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int margin, float f)
+{
+	const G3D::Vector2 half = d * 0.5f;
+	const G3D::Vector2 negative = -half;
+	RBX::Rect r(negative, half);
+	// INFERRED: the Rect is laid out as { Vector2 min; Vector2 max; }
+	G3D::Vector2* corners = reinterpret_cast<G3D::Vector2*>(&r);
+	corners[0].x += margin;
+	corners[0].y += margin;
+	corners[1].x -= margin;
+	corners[1].y -= margin;
+	const G3D::Vector2 original = c;
+	r.unionWith(RBX::Rect(original, original));
+	const G3D::Vector2 desired = a + original;
+	const G3D::Vector2 clamped = desired.clamp(corners[0], corners[1]);
+	const G3D::Vector2 difference = desired - clamped;
+	c = clamped + difference * f;
+	b += difference;
+}
+
+void wrapMouseDragging(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size)
+{
+	wrapMouseBorder(input, output, last, size, 6, 0.0f);
+}
+
+// Edge wrapping for full screen: only horizontal overflow moves the camera.
+void wrapMouseFullScreen(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
+{
+	float t = a.y + c.y;
+	wrapMouseBorder(a, b, c, d, 6, 0.0f);
+	b.y = 0.0f;
+	c.y = t;
+	float v = -(d.y * 0.5f - 2.0f);
+	c.y = std::max(v, c.y);
+}
+
+// Edge wrapping for windowed mode with a wider margin.
+void wrapMouseWindowed(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
+{
+	float y = a.y + c.y;
+	wrapMouseBorder(a, b, c, d, 20, 0.05f);
+	b.y = 0.0f;
+	c.y = y;
 }

@@ -149,14 +149,9 @@ namespace Ogre
 			    static_cast<float>(sqrt(static_cast<double>(difference.squaredLength()))) * 0.5f);
 		}
 	}
-}
 
 // INFERRED: 0067c130 inlines box construction but imports Vector3::length (unlike 0067bcc0).
-#pragma push_macro("inline")
-#pragma pop_macro("inline")
 
-namespace Ogre
-{
 	// Creates an indexed submesh with its own vertex and index buffers.
 	// INFERRED: method/signature from 0067c130 analog; fields from original allocation and stores.
 	RbxSubMesh* GeometryBuilder::createIndexed(const float* vertices, unsigned vertexCount, const float* normals,
@@ -268,25 +263,8 @@ namespace Ogre
 		return vd;
 	}
 
-	GeometryContext* geometryContext;
-	boost::once_flag geometryOnce = BOOST_ONCE_INIT;
-
-#pragma inline_depth(0)
-#pragma optimize("", off)
-	void initializeGeometryContext()
-	{
-		geometryContext = new GeometryContext;
-	}
-#pragma optimize("", on)
-#pragma inline_depth()
-}
-
 // INFERRED: target inlines explicit math methods but imports AxisAlignedBox destructor; test historical inline policy.
-#pragma push_macro("inline")
-#pragma pop_macro("inline")
 
-namespace Ogre
-{
 	// Creates a named manual mesh from raw geometry and sets its bounds.
 	// INFERRED: create identity from 0067bcc0; real Ogre classes replace analog views.
 	MeshPtr GeometryBuilder::create(const char* name, const char* group, const float* vertices, unsigned vertexCount,
@@ -340,13 +318,6 @@ namespace Ogre
 		return mesh;
 	}
 }
-
-#pragma float_control(precise, on, push)
-
-#pragma float_control(pop)
-
-#pragma float_control(except, off)
-#pragma float_control(precise, off)
 
 namespace RBX
 {

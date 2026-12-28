@@ -1,7 +1,6 @@
 // DxUserInput.cpp
 // DirectInput keyboard and mouse handling, including cursor wrapping and capture.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <algorithm>
 #include "CMainFrame.h"
 #include "util/Rect.h"
 #include "util/DxUserInput.h"
@@ -25,19 +24,20 @@ DxCriticalSection::DxCriticalSection()
 	}
 }
 
-// Mouse wrapping helpers; INFERRED names, from applyMouseDelta's wrap-mode dispatch.
-__declspec(noinline) G3D::Vector2 mouseDataToDelta(const DxDeviceObjectData& data);
-__declspec(noinline) G3D::Vector2 extendFromZero(const G3D::Vector2& in, int n);
-__declspec(noinline) void wrapMouseBorder(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last,
+// Mouse wrapping helpers from UserInputUtil.cpp; INFERRED names, from applyMouseDelta's wrap-mode dispatch.
+G3D::Vector2 mouseDataToDelta(const DxDeviceObjectData& data);
+void wrapMouseBorder(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last,
     const G3D::Vector2& size, int margin, float recentre);
-__declspec(noinline) void wrapMouseDragging(
+void wrapMouseDragging(
     const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size);
-__declspec(noinline) void wrapMouseFullScreen(
+void wrapMouseFullScreen(
     const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size);
-__declspec(noinline) void wrapMouseWindowed(
+void wrapMouseWindowed(
     const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size);
-__declspec(noinline) void wrapMouseFree(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);
-__declspec(noinline) void wrapMouseCenter(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);
+void wrapMouseFree(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);
+void wrapMouseCenter(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);
+
+__declspec(noinline) G3D::Vector2 extendFromZero(const G3D::Vector2& in, int n);
 __declspec(noinline) bool isToolboxVisible();
 boost::shared_ptr<RBX::DataModel> getActiveDocDataModel() throw();
 
@@ -664,34 +664,6 @@ namespace RBX
 	}
 }
 
-// Converts one mouse axis reading into a 2D delta.
-G3D::Vector2 mouseDataToDelta(const DxDeviceObjectData& data)
-{
-	G3D::Vector2 result(0.0f, 0.0f);
-	float value = (float)(int)data.dwData;
-	if (data.dwOfs == 0)
-		result.x = value;
-	else
-		result.y = value;
-	return result;
-}
-
-// Free cursor mode: accumulates movement and reports no wrap delta.
-void wrapMouseFree(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last)
-{
-	const G3D::Vector2& zero = G3D::Vector2::zero();
-	output.x = zero.x;
-	output.y = zero.y;
-	last.x = input.x + last.x;
-	last.y = input.y + last.y;
-}
-
-void wrapMouseCenter(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last)
-{
-	output.x += input.x;
-	output.y += input.y;
-}
-
 static inline float signOf(float v)
 {
 	return v > 0.0f ? 1.0f : (v < 0.0f ? -1.0f : 0.0f);
@@ -704,53 +676,6 @@ G3D::Vector2 extendFromZero(const G3D::Vector2& in, int n)
 	out.x += signOf(in.x) * (float)n;
 	out.y += signOf(in.y) * (float)n;
 	return out;
-}
-
-// Keeps the cursor inside a screen margin and passes the overflow on as camera delta.
-void wrapMouseBorder(
-    const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int margin, float f)
-{
-	const G3D::Vector2 half = d * 0.5f;
-	const G3D::Vector2 negative = -half;
-	RBX::Rect r(negative, half);
-	// INFERRED: the Rect is laid out as { Vector2 min; Vector2 max; }
-	G3D::Vector2* corners = reinterpret_cast<G3D::Vector2*>(&r);
-	corners[0].x += margin;
-	corners[0].y += margin;
-	corners[1].x -= margin;
-	corners[1].y -= margin;
-	const G3D::Vector2 original = c;
-	r.unionWith(RBX::Rect(original, original));
-	const G3D::Vector2 desired = a + original;
-	const G3D::Vector2 clamped = desired.clamp(corners[0], corners[1]);
-	const G3D::Vector2 difference = desired - clamped;
-	c = clamped + difference * f;
-	b += difference;
-}
-
-void wrapMouseDragging(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size)
-{
-	wrapMouseBorder(input, output, last, size, 6, 0.0f);
-}
-
-// Edge wrapping for full screen: only horizontal overflow moves the camera.
-void wrapMouseFullScreen(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
-{
-	float t = a.y + c.y;
-	wrapMouseBorder(a, b, c, d, 6, 0.0f);
-	b.y = 0.0f;
-	c.y = t;
-	float v = -(d.y * 0.5f - 2.0f);
-	c.y = std::max(v, c.y);
-}
-
-// Edge wrapping for windowed mode with a wider margin.
-void wrapMouseWindowed(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d)
-{
-	float y = a.y + c.y;
-	wrapMouseBorder(a, b, c, d, 20, 0.05f);
-	b.y = 0.0f;
-	c.y = y;
 }
 
 // False only when in game layout and the ToggleToolbox verb is unchecked.
