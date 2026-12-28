@@ -161,7 +161,8 @@ namespace RBX
 				findFloor();
 				if (floorPart)
 				{
-					humanoid->getWorld()->ticklePrimitive(floorPart->getPrimitive(), 0);
+					Primitive* floor = getFloorPrimitive();
+					humanoid->getWorld()->ticklePrimitive(floor, 0);
 					if (oldFloor == floorPart.get())
 					{
 						previous = current;

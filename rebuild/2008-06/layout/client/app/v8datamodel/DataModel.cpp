@@ -525,7 +525,7 @@ namespace RBX
 		{
 			std::string joints("numJoints");
 			std::string primitives("numPrimitives");
-			text = "Bricks: " + evaluate(primitives) + " Connectors: " + evaluate(joints);
+			text = "Bricks: " + evaluate(primitives) + "   Connectors: " + evaluate(joints);
 		}
 		else
 		{
@@ -543,10 +543,9 @@ namespace RBX
 			Rect rectangle(center - halfSize, center + halfSize);
 			adorn->rect2d(rectangle.toRect2D(), GuiItem::translucentBackdrop());
 
-			const G3D::Vector3& m = G3D::Vector3::minFinite();
-			adorn->outlineRect2d(rectangle.toRect2D(), 2.0f, G3D::Color4(G3D::Color3(m.x, m.y, m.z), 1.0f));
+			adorn->outlineRect2d(rectangle.toRect2D(), 2.0f, G3D::Color3::gray());
 
-			adorn->drawFont2D(text, center, (double)fontSize, G3D::Color4(G3D::Color3::white(), 1.0f),
+			adorn->drawFont2D(text, center, (double)fontSize, G3D::Color3::white(),
 			    G3D::Color4::zero(), Adorn::XALIGN_CENTER, Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
 		}
 
