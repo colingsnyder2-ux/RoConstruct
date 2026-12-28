@@ -39,11 +39,12 @@ CString applicationBaseUrl();
 // Reports whether Windows is Vista or newer.
 static bool isVistaOrLater()
 {
-	OSVERSIONINFOA v;
-	memset(&v.dwMajorVersion, 0, 0x90);
+	OSVERSIONINFOA v = {0};
 	v.dwOSVersionInfoSize = sizeof(v);
 	GetVersionExA(&v);
-	return v.dwMajorVersion >= 6;
+	if (v.dwMajorVersion >= 6)
+		return true;
+	return false;
 }
 
 struct HttpNegotiation
@@ -185,7 +186,27 @@ OBJECT_ENTRY_AUTO(CLSID_App, CApp)
 
 OBJECT_ENTRY_AUTO(CLSID_Workspace, CWorkspace)
 
-HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnknown* outer);
+// Creates a workspace COM object; sets the result to NULL when that fails.
+HRESULT createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnknown*)
+{
+	HRESULT hr = E_OUTOFMEMORY;
+	ATL::CComObject<CWorkspace>* object = NULL;
+	ATLTRY(object = new ATL::CComObject<CWorkspace>())
+	if (object != NULL)
+	{
+		object->SetVoid(NULL);
+		object->InternalFinalConstructAddRef();
+		hr = object->FinalConstruct();
+		object->InternalFinalConstructRelease();
+		if (hr != S_OK)
+		{
+			delete object;
+			object = NULL;
+		}
+	}
+	*result = object;
+	return hr;
+}
 
 struct PlayApp : CRobloxApp
 {

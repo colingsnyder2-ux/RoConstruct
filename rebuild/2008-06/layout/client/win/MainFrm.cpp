@@ -667,7 +667,7 @@ void CMainFrame::showEditorChrome(bool loadIcons)
 // Leaves fullscreen and game layout before closing.
 void CMainFrame::OnClose()
 {
-	keepAlive.reset();
+	loginRenewer.reset();
 	if (fullscreenMode)
 	{
 		setFullscreen(false);
@@ -763,7 +763,7 @@ int CMainFrame::OnCreate(LPCREATESTRUCT create)
 	if (AfxGetApp()->GetProfileInt("Settings", "fullscreen", 0) == 1)
 		setFullscreen(true);
 	::PostMessageA(m_hWnd, WM_COMMAND, ID_TOOLS_REPORTCRASHES, 0);
-	keepAlive.reset(new LoginRenewer());
+	loginRenewer.reset(new LoginRenewer());
 	return 0;
 }
 

@@ -9,8 +9,6 @@
 #include "v8datamodel/PartInstance.h"
 #include "Network/Players.h"
 #include "StandardVerbs.h"
-#include "Network/Client2008.h"
-#include "Network/Server2008.h"
 #include "util/Debug.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
 #include "v8tree/ServiceFind.h"
@@ -348,7 +346,7 @@ namespace RBX
 	// Throws if called on a client that is not also the server.
 	static __declspec(noinline) void checkRunPermissions(Instance* instance)
 	{
-		if (Network::Client::clientIsPresent(instance, true) && !Network::Server::serverIsPresent(instance, true))
+		if (Network::Players::clientIsPresent(instance, true) && !Network::Players::serverIsPresent(instance, true))
 		{
 			std::string message("Insufficinet permissions");
 			throw std::runtime_error(message);

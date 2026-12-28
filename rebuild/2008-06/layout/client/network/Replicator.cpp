@@ -1456,8 +1456,7 @@ namespace RBX
 
 		static std::vector<Reflection::PropertyDescriptor*>& registry(const Reflection::PropertyDescriptor*)
 		{
-			boost::call_once(&Reflection::initPropertyRegistry, Reflection::propertyRegistryOnce);
-			return Reflection::allPropertyDescriptors();
+			return Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::allDescriptors();
 		}
 
 		// Numbers every registered descriptor and works out how many bits an index needs.

@@ -1,11 +1,9 @@
 // Type.cpp
-// Reflection type singletons, signature descriptors and global class and property registries.
+// Reflection type singletons and signature descriptors.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#pragma include_alias("reflection/member.h", "registry-friend-member.h")
 #include "reflection/property.h"
 #include "luafunction-threadref/script/ThreadRef.h"
 #include "CPropGrid.h"
-#include "reflection/PropertyRegistry.h"
 
 namespace RBX
 {
@@ -54,26 +52,4 @@ namespace RBX
 inline CPropGrid::Item::Item(const RBX::Reflection::PropertyDescriptor* descriptor, CPropGrid* owner) : grid(owner)
 {
 	addClass(&descriptor->owner);
-}
-
-namespace RBX
-{
-	namespace Reflection
-	{
-		long propertyRegistryOnce;
-		struct PropertyRegistryAccess
-		{
-			static std::vector<PropertyDescriptor*>& all() { return MemberDescriptorContainer<PropertyDescriptor>::staticData(); }
-		};
-
-		std::vector<PropertyDescriptor*>& allPropertyDescriptors()
-		{
-			return PropertyRegistryAccess::all();
-		}
-
-		void initPropertyRegistry()
-		{
-			allPropertyDescriptors();
-		}
-}
 }

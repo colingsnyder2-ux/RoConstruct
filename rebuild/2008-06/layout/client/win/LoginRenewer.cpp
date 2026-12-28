@@ -20,6 +20,8 @@ static std::string loginRenewalUrl()
 
 RBX::worker_thread::work_result renewLogin(std::string);
 
+LoginRenewer::~LoginRenewer() {}
+
 LoginRenewer::LoginRenewer() : RBX::worker_thread(boost::bind(renewLogin, loginRenewalUrl()), "LoginRenewer") {}
 
 // Pings the page and waits the number of minutes it replies with before repeating.

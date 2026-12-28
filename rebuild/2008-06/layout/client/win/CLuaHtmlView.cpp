@@ -5,6 +5,8 @@
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
 #include "AppLeaves2008/DHTMLWindowService2008.h"
 #include "v8datamodel/DataModel.h"
+#include <G3D/format.h>
+#include "LuaArgs.h"
 
 namespace
 {
@@ -264,5 +266,40 @@ STDMETHODIMP EventHandler::Invoke(DISPID, REFIID, LCID, WORD, DISPPARAMS*, VARIA
 	{
 		RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, e);
 		return E_FAIL;
+	}
+}
+
+// Appends a variant as a number, string, boolean, object or array argument.
+void LuaArgs::push(ATL::CComVariant value)
+{
+	switch (value.vt)
+	{
+		case VT_R4:
+			add(value.fltVal);
+			break;
+		case VT_R8:
+			addv((float)value.dblVal);
+			break;
+		case VT_BSTR:
+			add(std::string(CStringA(value.bstrVal)));
+			break;
+		case VT_BOOL:
+			add(value.boolVal == VARIANT_TRUE);
+			break;
+		case VT_I2:
+			addv((int)value.iVal);
+			break;
+		case VT_I4:
+			addv((int)value.lVal);
+			break;
+		case VT_NULL:
+			values.push_back(RBX::Reflection::Value());
+			break;
+		case VT_EMPTY:
+		case VT_ERROR:
+			break;
+		default:
+			std::string msg = G3D::format("Invalid argument %d VT_TYPE=%d", values.size() + 1, value.vt);
+			throw std::runtime_error(msg);
 	}
 }

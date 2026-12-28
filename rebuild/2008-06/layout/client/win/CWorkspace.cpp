@@ -184,11 +184,6 @@ void CWorkspace::load(std::istream& stream)
 	(dataModel ? dataModel->getWorkspace() : NULL)->joinAllHack();
 }
 
-HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnknown*)
-{
-	return ATL::CComObject<CWorkspace>::CreateInstance(result);
-}
-
 // Uploads content to a trusted URL, reporting errors through COM.
 HRESULT __stdcall CContent::Upload(BSTR url)
 {

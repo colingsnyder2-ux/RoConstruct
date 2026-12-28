@@ -15,7 +15,6 @@
 #include "v8datamodel/ChangeHistoryService.h"
 #include "Network/Players.h"
 #include "ViewG3D2008/ViewG3D2008.h"
-#include "Network/Client2008.h"
 #include "CameraHistory.h"
 #include "ActiveDocument.h"
 #include "ApplicationBaseUrl.h"
@@ -350,7 +349,7 @@ bool InsertModelFromRobloxVerb::isEnabled() const
 	double now = G3D::System::getTick();
 	if (createdAt + 10.0 > now)
 		return false;
-	return !RBX::Network::Client::clientIsPresent(model, true);
+	return !RBX::Network::Players::clientIsPresent(model, true);
 }
 
 bool InsertModelFromRobloxVerb::isChecked() const

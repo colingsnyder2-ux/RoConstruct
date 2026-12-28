@@ -14,8 +14,6 @@
 #include "v8world/ContactManager.h"
 #include "tool/MegaDragger.h"
 #include "v8datamodel/Feature.h"
-#include "Network/Client2008.h"
-#include "Network/Server2008.h"
 #include "CameraHistory.h"
 #include "v8tree/ServiceFind.h"
 #include "v8datamodel/Backpack.h"
@@ -271,7 +269,7 @@ namespace RBX
 
 	static __declspec(noinline) void checkRunPermissions(Instance* instance)
 	{
-		if (Network::Client::clientIsPresent(instance, true) && !Network::Server::serverIsPresent(instance, true))
+		if (Network::Players::clientIsPresent(instance, true) && !Network::Players::serverIsPresent(instance, true))
 		{
 			std::string message("Insufficinet permissions");
 			throw std::runtime_error(message);
@@ -350,7 +348,7 @@ namespace RBX
 	bool RunCommand::isEnabled() const
 	{
 		RunState state = runService->getRunState();
-		return !Network::Client::clientIsPresent(dataModel, true) && state != RS_RUNNING;
+		return !Network::Players::clientIsPresent(dataModel, true) && state != RS_RUNNING;
 	}
 
 	bool ResetCommand::isEnabled() const

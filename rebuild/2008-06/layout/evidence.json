@@ -11053,7 +11053,7 @@
  },
  "rebuild/2008-06/layout/client/network/Replicator.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/recursive-mutex /I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /fp:fast /DREPLICATOR_HEADER_DECLARES_SEND_BY_POINTER /I{headers}/variants/find-descriptor-loop"
+   "flags": "/I{headers}/variants/recursive-mutex /I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DREPLICATOR_HEADER_DECLARES_SEND_BY_POINTER"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_trim_Replicator.cpp",
@@ -11945,61 +11945,6 @@
    "rebuild/2008-06/native-classes/ContentProviderWorkerBinding.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/AuthoringSettings.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
-     "// =============================================================================",
-     "// Value__AuthoringSettings.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AuthoringSettings.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_trim3_client_app_v8datamodel_AuthoringSettings.cpp",
-   "rebuild/2008-06/native-classes/InitStatics_AuthoringSettings.cpp",
-   "rebuild/2008-06/native-classes/GlobalSettingsLog2008.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/LuaArgs.cpp": {
-  "source": "rebuild/2008-06/native-classes/LuaArgs.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/luaargs-shadow /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/luaargs-shadow /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/ClickDetector.cpp": {
   "source": "rebuild/2008-06/native-classes/ClickDetector.cpp",
   "build": {
@@ -12152,37 +12097,6 @@
    "rebuild/2008-06/native-classes/TmplInst_005c21d0.cpp",
    "rebuild/2008-06/native-classes/BodyPosFix2008.cpp",
    "rebuild/2008-06/native-classes/RocketFix2008.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/network/LoginRenewer.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_fix_LoginRenewer.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/datamodel-2008 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/datamodel-2008 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
-     "// =============================================================================",
-     "// Players__LoginRenewer.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/network/LoginRenewer.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeerLifetime.cpp": {
@@ -12718,12 +12632,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/DocumentInitialize.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_trim_DocumentInitialize.cpp",
-  "build": {
-   "flags": "/I{headers}/variants/crobloxdoc-verbs /I{headers}/variants/std-noinline-string /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/XTPControlButtonDtor.cpp": {
   "source": "rebuild/2008-06/native-classes/AutoRecover_007457e0.cpp",
   "build": {
@@ -12914,7 +12822,7 @@
  },
  "rebuild/2008-06/layout/client/app/reflection/Type.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/registry-friend /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -18696,7 +18604,7 @@
  },
  "rebuild/2008-06/layout/client/win/CLuaHtmlView.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/luaargs-shadow /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
   }
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeer.cpp": {
@@ -19355,6 +19263,87 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/ClothingAtlas.cpp": {
   "build": {
    "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/file-mesh-provider /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  }
+ },
+ "rebuild/2008-06/layout/client/win/LoginRenewer.cpp": {
+  "source": "rebuild/2008-06/gated-sources/layout_fix_LoginRenewer.cpp",
+  "build": {
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/datamodel-2008 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/datamodel-2008 /I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string",
+     "// =============================================================================",
+     "// Players__LoginRenewer.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/network/LoginRenewer.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/AuthoringSettings.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
+  },
+  "notes": [
+   {
+    "line": 1,
+    "text": [
+     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS",
+     "// =============================================================================",
+     "// Value__AuthoringSettings.cpp",
+     "// =============================================================================",
+     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
+     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
+     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
+     "//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/AuthoringSettings.cpp",
+     "//",
+     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
+     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
+     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
+     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
+     "// server match or a runtime gate.",
+     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
+     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
+     "// rebuild/2008-06/layout/evidence.json.",
+     "// ============================================================================="
+    ]
+   }
+  ],
+  "sources": [
+   "rebuild/2008-06/gated-sources/layout_trim3_client_app_v8datamodel_AuthoringSettings.cpp",
+   "rebuild/2008-06/native-classes/InitStatics_AuthoringSettings.cpp",
+   "rebuild/2008-06/native-classes/GlobalSettingsLog2008.cpp"
+  ]
+ },
+ "rebuild/2008-06/layout/client/win/ClipboardVerbs.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string"
+  }
+ },
+ "rebuild/2008-06/layout/client/win/InsertDecal.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+  }
+ },
+ "rebuild/2008-06/layout/client/win/InsertObject.cpp": {
+  "build": {
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  }
 }

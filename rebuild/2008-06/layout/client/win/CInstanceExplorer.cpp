@@ -1,5 +1,5 @@
 // CInstanceExplorer.cpp
-// Tree view of instances that stays in sync with the game, plus insert decal and object verbs.
+// Tree view of instances that stays in sync with the game.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CInstanceExplorer.h"
 #include "RobloxResource.h"
@@ -7,15 +7,8 @@
 
 #include "v8datamodel/Selection.h"
 #include "v8datamodel/GlobalSettings.h"
-#include "InsertDecal.h"
-#include "InsertObject.h"
 #include "v8datamodel/DataModel.h"
-#include "v8datamodel/Decal.h"
-#include "util/ImageContent.h"
-#include "v8datamodel/Workspace.h"
-#include "CInsertObjectDialog.h"
 #include "util/scopedassign.h"
-#include "CameraHistory.h"
 #include "v8tree/ServiceFind.h"
 #include "ActiveDocView.h"
 
@@ -114,77 +107,6 @@ CInstanceRecord::~CInstanceRecord() {}
 CString CInstanceRecord::CNameItem::GetCaption(CXTPReportColumn*)
 {
 	return instance->getName().c_str();
-}
-
-using namespace RBX;
-
-namespace RBX
-{
-	inline const Name& Verb::getName() const
-	{
-		return name;
-	}
-}
-
-static ContentId registerImageFile(const char* path)
-{
-	std::ifstream file(path, std::ios::in | std::ios::binary);
-	return registerImageContent(file, getMimeType(path));
-}
-
-// Ensures the content provider exists and returns the image path unchanged.
-__forceinline const CString& InsertDecal::prepareImage(const CString& path)
-{
-	if (dataModel)
-		ServiceProvider::create<ContentProvider>(static_cast<const ServiceProvider*>(dataModel));
-	return path;
-}
-
-// Asks for an image file and inserts it as a decal on the target.
-void InsertDecal::doIt(IDataState*)
-{
-	CString filter;
-	filter.LoadString(IDS_IMAGEFILTER);
-	CFileDialog dialog(TRUE, NULL, NULL, 0, filter, NULL, 0, TRUE);
-	if (dialog.DoModal() == IDOK)
-	{
-		ContentId content = registerImageFile(prepareImage(dialog.GetPathName()));
-		boost::shared_ptr<Decal> instance = createInstance();
-		instance->setTexture(content);
-		instance->setName(std::string(dialog.GetFileTitle()));
-		instance->setParent(getTarget());
-		(dataModel ? dataModel->create<Selection>() : 0)->setSelection(instance.get());
-		recordCameraHistory(getName().c_str(), workspace.get());
-	}
-}
-
-// Asks for a class and inserts a new instance under the target.
-inline void InsertObject::doIt(IDataState*)
-{
-	if (!target())
-		throw std::runtime_error("InsertObject: Target Instance is NULL");
-	boost::shared_ptr<Instance> parent = shared_from(target());
-	CInsertObjectDialog dialog(parent, NULL);
-	dialog.className = AfxGetApp()->GetProfileString("InsertObject", "ClassName", NULL).GetBuffer();
-	if (dialog.DoModal() == IDOK)
-	{
-		AfxGetApp()->WriteProfileString("InsertObject", "ClassName", dialog.className);
-		boost::shared_ptr<Instance> instance = dialog.selected;
-		if (!instance)
-		{
-			CString error;
-			error.Format(IDS_INSERTOBJECTFAILED, dialog.className);
-			std::string message(error);
-			throw std::runtime_error(message);
-		}
-		if (parent && !parent->canAddChild(instance.get()))
-			throw std::runtime_error(G3D::format(
-			    "%s cannot be a child of %s", instance->getClassNameStr().c_str(), parent->getName().c_str()));
-		instance->setParent(parent.get());
-		ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel))
-		    ->setSelection(instance.get());
-		recordCameraHistory(getName().c_str(), dataModel);
-	}
 }
 
 void ActiveDocView::refresh()

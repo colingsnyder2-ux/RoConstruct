@@ -19,14 +19,17 @@
 #include "Network/Players.h"
 #include "CUploadPlaceDialog.h"
 #include "util/LDrawParser.h"
-#include "Network/Client2008.h"
-#include "Network/Server2008.h"
 #include "ActiveDocView.h"
 #include "LogReports.h"
 #include "ActiveDocument.h"
 #include "ApplicationBaseUrl.h"
 #include "v8tree/ServiceFind.h"
 #include "LogManager.h"
+#include "NativeExitCommand.h"
+#include "NativeCameraCommands.h"
+#include "ClipboardVerbs.h"
+#include "InsertDecal.h"
+#include "InsertObject.h"
 
 IMPLEMENT_DYNCREATE(CRobloxDoc, CDocument)
 
@@ -111,17 +114,16 @@ static __declspec(noinline) void launch(const char* first, const char* second)
 // False on a network client that is not also the server.
 inline bool canSaveDocument(RBX::DataModel* model)
 {
-	if (RBX::Network::Client::clientIsPresent(model, true) && !RBX::Network::Server::serverIsPresent(model, true))
+	if (RBX::Network::Players::clientIsPresent(model, true) && !RBX::Network::Players::serverIsPresent(model, true))
 		return false;
 	return true;
 }
 
-CRobloxDoc::CRobloxDoc() : standardVerbs(0), workspace(0) {}
+CRobloxDoc::CRobloxDoc() : workspace(0) {}
 
 // DeleteContents owns the workspace/verb cleanup before destruction.
 CRobloxDoc::~CRobloxDoc()
 {
-	delete standardVerbs;
 }
 
 // Returns the workspace's data model, or null.
@@ -224,7 +226,7 @@ void CRobloxDoc::OnUpdateRunRun(CCmdUI* ui)
 {
 	RBX::DataModel::Lock lock(workspace->getDataModel());
 	RBX::RunService* state = getDataModel()->create<RBX::RunService>();
-	bool client = RBX::Network::Client::clientIsPresent(getDataModel().get(), true);
+	bool client = RBX::Network::Players::clientIsPresent(getDataModel().get(), true);
 	ui->Enable(!client && state->getRunState() != RBX::RS_RUNNING);
 }
 
@@ -570,9 +572,7 @@ void CRobloxDoc::DeleteContents()
 		for (; it != last; ++it)
 			delete *it;
 		ownedVerbs.erase(ownedVerbs.begin(), ownedVerbs.end());
-		RBX::StandardVerbs* old = standardVerbs;
-		standardVerbs = 0;
-		delete old;
+		standardVerbs.reset();
 	}
 	if (workspace)
 	{
@@ -872,3 +872,135 @@ void CRobloxDoc::OnToolsExecuteScript()
 }
 
 RBX::StandardVerbs::~StandardVerbs() {}
+
+using namespace RBX;
+
+class ReportAbuseVerb : public Verb
+{
+	CRobloxDoc* doc;
+
+public:
+	__forceinline ReportAbuseVerb(CRobloxDoc* doc, VerbContainer* container) : Verb(container, "ReportAbuse"), doc(doc)
+	{
+	}
+
+	virtual bool isEnabled() const;
+	virtual void doIt(IDataState*);
+};
+
+void ReportAbuseVerb::doIt(IDataState*)
+{
+	::PostMessage(AfxGetApp()->m_pMainWnd->m_hWnd, WM_COMMAND, ID_TOOLS_REPORTABUSE, 0);
+}
+
+bool ReportAbuseVerb::isEnabled() const
+{
+	DataModel::Lock lock(doc->getDataModel());
+	return doc->getDataModel()->create<Network::Players>()->canReportAbuse();
+}
+
+// Creates the COM workspace and registers all of the document's commands.
+void CRobloxDoc::initializeCommands()
+{
+	HRESULT hr =
+	    ATL::CComObject<CWorkspace>::CreateInstance(reinterpret_cast<ATL::CComObject<CWorkspace>**>(&workspace));
+	if (hr == S_OK)
+	{
+	}
+	else
+		throw std::runtime_error("Unable to create CWorkspace");
+	workspace->AddRef();
+	boost::shared_ptr<DataModel> dm = workspace->getDataModel();
+	DataModel::Lock lock(dm);
+	{
+		std::string documentName(m_strTitle);
+		dm->setName(documentName);
+	}
+	standardVerbs.reset(new StandardVerbs(dm.get()));
+	ownedVerbs.push_back(new ReportAbuseVerb(this, static_cast<VerbContainer*>(dm.get())));
+	ownedVerbs.push_back(new ExitCommand(this, static_cast<VerbContainer*>(dm.get())));
+	ownedVerbs.push_back(new FixedCameraCommand(workspace->getWorkspace()));
+	ownedVerbs.push_back(new CameraPanLeftCommand(workspace->getWorkspace()));
+	ownedVerbs.push_back(new CameraPanRightCommand(workspace->getWorkspace()));
+	ownedVerbs.push_back(new CameraTiltUpCommand(workspace->getWorkspace()));
+	ownedVerbs.push_back(new CameraTiltDownCommand(workspace->getWorkspace()));
+	ownedVerbs.push_back(new CameraZoomInCommand(workspace->getWorkspace()));
+	ownedVerbs.push_back(new CameraZoomOutCommand(workspace->getWorkspace()));
+	ownedVerbs.push_back(new CameraCenterCommand(workspace->getWorkspace()));
+	ownedVerbs.push_back(new CameraZoomExtentsCommand(workspace->getWorkspace()));
+	ownedVerbs.push_back(new CameraModelViewCommand(workspace->getWorkspace()));
+	bindExisting(ID_EDIT_CLEAR, &standardVerbs->deleteSelection);
+	bindExisting(ID_EDIT_SELECT_ALL, &standardVerbs->selectAll);
+	bindExisting(ID_EDIT_DUPLICATE, &standardVerbs->duplicate);
+	bindExisting(ID_EDIT_UNLOCKALL, &standardVerbs->allCanSelect);
+	bindExisting(ID_EDIT_LOCK, &standardVerbs->canNotSelect);
+	bindExisting(ID_TOOLS_JOINSELECTEDBRICKS, &standardVerbs->join);
+	bindExisting(ID_TOOLS_FORCEASSERTION, &standardVerbs->forceAssertion);
+	bindExisting(ID_TOOLS_ENGINESTATS, &standardVerbs->engineStats);
+	{
+		const Name& name = Name::lookup("Group");
+		commandNames[ID_FORMAT_GROUP] = &name;
+	}
+	{
+		const Name& name = Name::lookup("UnGroup");
+		commandNames[ID_FORMAT_UNGROUP] = &name;
+	}
+	{
+		const Name& name = Name::lookup("WeldSelection");
+		commandNames[ID_FORMAT_GLUETOWELDS] = &name;
+	}
+	{
+		const Name& name = Name::lookup("SnapSelection");
+		commandNames[ID_FORMAT_WELDTOSNAPS] = &name;
+	}
+	{
+		const Name& name = Name::lookup("SelectionRotate");
+		commandNames[ID_FORMAT_ROTATE] = &name;
+	}
+	{
+		const Name& name = Name::lookup("SelectionTilt");
+		commandNames[ID_FORMAT_TILT] = &name;
+	}
+	{
+		const Name& name = Name::lookup("SelectionUpBrick");
+		commandNames[ID_SELECTION_UPBRICK] = &name;
+	}
+	{
+		const Name& name = Name::lookup("SelectionUpPlate");
+		commandNames[ID_SELECTION_UPPLATE] = &name;
+	}
+	{
+		const Name& name = Name::lookup("SelectionDown");
+		commandNames[ID_SELECTION_DOWN] = &name;
+	}
+	bindExisting(ID_FORMAT_SETMODELFRONT, &standardVerbs->toolModelSetFront);
+	bindExisting(ID_FORMAT_SETMODELPRIMARYPART, &standardVerbs->toolModelSetPrimaryPart);
+	bindOwned(ID_EDIT_CUT, new CutVerb(dm.get()));
+	bindOwned(ID_EDIT_COPY, new CopyVerb(dm.get()));
+	bindOwned(ID_EDIT_PASTE, new PasteVerb(dm.get(), false));
+	bindOwned(ID_EDIT_PASTEINTO, new PasteVerb(dm.get(), true));
+	bindOwned(ID_INSERT_DECAL, new InsertDecal(dm.get(), "InsertDecal"));
+	bindOwned(ID_INSERT_TEXTURE, new InsertTexture(dm.get()));
+	bindOwned(ID_INSERT_OBJECT, new InsertObject(dm.get()));
+	bindOwned(ID_INSERT_SERVICE, new InsertService(dm.get()));
+	bindExisting(ID_INSERT_CLEARSTARTERPACK, &standardVerbs->clearStarterpack);
+	bindExisting(ID_INSERT_CLEARBACKPACK, &standardVerbs->clearBackpack);
+	{
+		const Name& name = Name::lookup("FillTool");
+		commandNames[ID_TOOL_FILLCOLOR] = &name;
+	}
+	const Name& name = Name::lookup("DropperTool");
+	commandNames[ID_TOOL_PICKCOLOR] = &name;
+	bindExisting(ID_TOOL_DRAG, &standardVerbs->toolArrow);
+	bindExisting(ID_TOOL_RESIZE, &standardVerbs->toolResize);
+	bindExisting(ID_TOOL_MOVE, &standardVerbs->toolAxisMove);
+	bindExisting(ID_TOOL_LOCK, &standardVerbs->toolLock);
+	bindExisting(ID_TOOL_ANCHOR, &standardVerbs->toolAnchor);
+	bindExisting(ID_TOOL_GLUESURFACE, &standardVerbs->toolGlue);
+	bindExisting(ID_TOOL_SMOOTHSURFACE, &standardVerbs->toolFlat);
+	bindExisting(ID_TOOL_WELDSURFACE, &standardVerbs->toolWeld);
+	bindExisting(ID_TOOL_STUDS, &standardVerbs->toolStuds);
+	bindExisting(ID_TOOL_INLET, &standardVerbs->toolInlet);
+	bindExisting(ID_TOOL_MOTORSURFACE, &standardVerbs->toolRightMotor);
+	bindExisting(ID_TOOL_HINGESURFACE, &standardVerbs->toolHinge);
+}
