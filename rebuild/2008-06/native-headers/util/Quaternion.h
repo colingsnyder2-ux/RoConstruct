@@ -16,7 +16,7 @@ namespace RBX {
 			Quaternion(float _x, float _y, float _z, float _w):x(_x),y(_y),z(_z),w(_w) {}
 			Quaternion& operator=(const Quaternion& other);
 			G3D::Vector3& imag();
-			const G3D::Vector3& imag() const;
+			const G3D::Vector3& imag() const { return *reinterpret_cast<const G3D::Vector3*>(this); }
 			void toRotationMatrix(G3D::Matrix3& rot) const;
 			float dot(const Quaternion& other) const
 			{
@@ -31,15 +31,17 @@ namespace RBX {
 			{
 				return Quaternion(x * fNum, y * fNum, z * fNum, w * fNum);
 			}
-			// INFERRED: the exe has no out-of-line Quaternion::operator*(const Quaternion&); SimBody::step folds the product (00658a30,
-			// same shape as G3D::Quat::operator*), so the original header defined it inline. Hamilton product.
+			// Hamilton product, written like G3D::Quat::operator* (Watt & Watt, page 360); exact at 00658a30.
 			Quaternion operator*(const Quaternion& other) const
 			{
-				return Quaternion(w * other.x + x * other.w + y * other.z - z * other.y,
-				                  w * other.y + y * other.w + z * other.x - x * other.z,
-				                  w * other.z + z * other.w + x * other.y - y * other.x,
-				                  w * other.w - x * other.x - y * other.y - z * other.z);
+				const G3D::Vector3& v1 = imag();
+				const G3D::Vector3& v2 = other.imag();
+				float s1 = w;
+				float s2 = other.w;
+
+				return Quaternion(s1 * v2 + s2 * v1 + v1.cross(v2), s1 * s2 - v1.dot(v2));
 			}
+
 			Quaternion operator+(const Quaternion& other) const
 			{
 				return Quaternion(x + other.x, y + other.y, z + other.z, w + other.w);

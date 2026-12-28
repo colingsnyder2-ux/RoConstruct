@@ -73,14 +73,13 @@ namespace RBX
 			static std::vector<const EnumDescriptor*>::const_iterator enumsBegin();
 			static std::vector<const EnumDescriptor*>::const_iterator enumsEnd();
 		public:
-			// INFERRED (0061f080, 110 B; called by Bridge<AllEnumDescriptorsPtr>::on_index 0061f0f0): allEnumsByName() twice, map find
-			// on &name, iterator->second or NULL.
+			// Finds an enum descriptor by name, or NULL (exact at 0061f080).
 			static const EnumDescriptor* lookupDescriptor(const Name& name)
 			{
 				std::map<const Name*, const EnumDescriptor*>::const_iterator iter = allEnumsByName().find(&name);
-				// PARKED 0061f080: 110 B = target size, only the ebx/edi assignment of the iterator words differs. Rejected: iterator
-				// (113 B), if-return forms (113 B), `==` ternary (different block order).
-				return iter != allEnumsByName().end() ? iter->second : NULL;
+				if (iter != allEnumsByName().end())
+					return iter->second;
+				return NULL;
 			}
 		private:
 			static std::vector<const EnumDescriptor*>& allEnums();
