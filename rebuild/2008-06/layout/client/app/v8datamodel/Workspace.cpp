@@ -551,7 +551,7 @@ namespace RBX
 	Workspace::Workspace(IDataState* dataState)
 	    : VerbContainer(NULL),
 	      dataState(dataState),
-	      unknown0x3cc(NULL),
+	      unknown0x3cc(0),
 	      cameraTemplate(Creatable::create<Camera>()),
 	      unknown0x410(0.0),
 	      unknown0x418(0.0),
@@ -629,8 +629,6 @@ namespace RBX
 			        &ScriptContext::addScript, scriptContext, boost::bind(&boost::shared_ptr<Script>::get, _1)));
 		}
 	}
-
-	// (external linkage there); declared here only, the 2008 insertContent below calls it out of line.
 
 	// Inserts a model by content id and returns the list of inserted instances.
 	boost::shared_ptr<const std::vector<boost::shared_ptr<Instance> > > Workspace::insertContent(ContentId contentId)
@@ -727,9 +725,9 @@ namespace RBX
 				return GuiResponse::notUsed();
 		}
 
-		Workspace* t = currentCommand->captured() ? this : NULL;
+		Workspace* captor = currentCommand->captured() ? this : NULL;
 
-		return GuiResponse::used(t);
+		return GuiResponse::used(captor);
 	}
 
 	// Centres and locks the cursor for mouselook, or releases it.
@@ -789,7 +787,7 @@ namespace RBX
 	{
 		verifyCamera();
 
-		HopperBin* superHack = NULL;
+		HopperBin* starterHopperBin = NULL;
 
 		for (size_t i = 0; i < numChildren(); i++)
 		{
@@ -804,11 +802,11 @@ namespace RBX
 			}
 
 			if (hopperBin)
-				superHack = hopperBin;
+				starterHopperBin = hopperBin;
 		}
 
-		if (superHack)
-			superHack->setParent(ServiceProvider::create<StarterPackService>(this));
+		if (starterHopperBin)
+			starterHopperBin->setParent(ServiceProvider::create<StarterPackService>(this));
 
 		imageServerViewHack = (imageServerViewHack <= 0);
 	}

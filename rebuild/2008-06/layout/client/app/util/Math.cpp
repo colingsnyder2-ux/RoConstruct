@@ -300,8 +300,8 @@ namespace RBX
 		return acos(f);
 	}
 
-	// 005de190 has no evidence name; elevationAngle is the util/Math.h float(const Vector3&) member whose body fits
-	// (asin of y, clamped to +-pi/2 with float constants 0081e374 / 0081e370; callers 005cc083 / 005cc8d9)
+	// Returns the elevation of a unit vector, clamped to straight up and down.
+	// INFERRED: name of 005de190, chosen from the util/Math.h member whose body fits.
 	float Math::elevationAngle(const G3D::Vector3& v)
 	{
 		if (v.y >= 1)
@@ -731,15 +731,15 @@ namespace RBX
 
 		switch (face)
 		{
-			case 0:
+			case NORM_X:
 				return G3D::Matrix3::identity();
-			case 1:
+			case NORM_Y:
 				return y;
-			case 2:
+			case NORM_Z:
 				return z;
-			case 4:
+			case NORM_Y_NEG:
 				return y_neg;
-			case 5:
+			case NORM_Z_NEG:
 				return z_neg;
 			default:
 				return G3D::Matrix3::identity();
@@ -762,7 +762,7 @@ namespace RBX
 		double g = fabs(gravity);
 		double disc = speed * speed * speed * speed - (distance * distance * g + 2.0 * (speed * speed) * height) * g;
 		if (disc <= 0.0)
-			return 0.7853981852531433f;
+			return (float)(G3D_PI / 4);
 		double root = sqrt(disc);
 		double speedSquared = speed * speed;
 		double upper = atan((root + speedSquared) / (distance * g));

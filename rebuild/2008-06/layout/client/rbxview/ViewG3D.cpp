@@ -29,7 +29,7 @@ namespace RBX
 		ViewG3D::ViewG3D(boost::shared_ptr<DataModel> dataModel) : ViewBase(dataModel)
 		{
 			renderLibScene.reset(new Render::RenderScene);
-			textureManager.reset(new G3D::TextureManager(0xa00000));
+			textureManager.reset(new G3D::TextureManager(10 * 1024 * 1024));
 			sceneManager.reset(new RenderBase::AggregatingSceneManager(renderLibScene.get()));
 			materialFactory.reset(new MaterialFactory(textureManager.get()));
 			renderLibScene->setThrottle(0.f, 0.f, false, 0.f);
@@ -422,14 +422,3 @@ namespace RBX
 		}
 	}
 }
-
-// boost machinery instantiated for the functor whose typeid the binary names here
-
-typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewG3D, bool>,
-    boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D*>, boost::arg<1> > >
-    F;
-
-// boost machinery instantiated for the functor whose typeid the binary names here
-typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewG3D, bool>,
-    boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewG3D*>, boost::arg<1> > >
-    F;

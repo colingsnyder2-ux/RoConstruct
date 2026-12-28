@@ -63,14 +63,14 @@ namespace RBX
 
 		allColors.push_back(BrickColor(number));
 
-		std::pair<Number, G3D::Color4uint8> item1(number, color);
-		map1.insert(item1);
+		std::pair<Number, G3D::Color4uint8> uint8Entry(number, color);
+		map1.insert(uint8Entry);
 
-		std::pair<Number, G3D::Color4> item2(number, color);
-		map2.insert(item2);
+		std::pair<Number, G3D::Color4> colorEntry(number, color);
+		map2.insert(colorEntry);
 
-		std::pair<Number, std::string> item3(number, name);
-		map3.insert(item3);
+		std::pair<Number, std::string> nameEntry(number, name);
+		map3.insert(nameEntry);
 	}
 
 	void BrickColor::BrickMap::insertPaletteItem(Number number)
@@ -388,9 +388,6 @@ INST(Accoutrement)
 INST(Tool)
 INST(Flag)
 INST(Seat)
-
-typedef boost::_bi::bind_t<std::string, std::string (__cdecl *)(std::string),
-	boost::_bi::list1<boost::_bi::value<std::string> > > StringBind;
 
 namespace RBX
 {

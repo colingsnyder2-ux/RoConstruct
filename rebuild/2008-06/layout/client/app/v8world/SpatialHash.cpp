@@ -15,7 +15,8 @@ namespace RBX
 		onPrimitiveExtentsChanged(p, p->getFastFuzzyExtents());
 	}
 
-	// collected, then contactManager (+8)->onReleasePair(p, other) 0060cc00 for each. INFERRED: the name.
+	// Releases contacts with primitives that no longer share a cell.
+	// INFERRED name.
 	void SpatialHash::releaseUnsharedContacts(Primitive* p)
 	{
 		extraNodes.clear();
@@ -31,7 +32,8 @@ namespace RBX
 			contactManager->onReleasePair(p, extraNodes[i]);
 	}
 
-	// (removeNodeFromHash 00659830, releaseTreeNode 006597d0, removeTreeChild 00659920). INFERRED: helper names.
+	// Unlinks a node, updates the tree and returns it to a free list.
+	// INFERRED: helper names removeNodeFromHash, releaseTreeNode, removeTreeChild.
 	void SpatialHash::destroyNode(SpatialNode* destroy)
 	{
 		SpatialNode* nextPrimitiveLink = destroy->nextPrimitiveLink;
@@ -336,8 +338,6 @@ namespace RBX
 
 	std::pair<Vector3int32, Vector3int32> __cdecl cellRangeAtLevel(
 	    int fromLevel, int toLevel, const std::pair<Vector3int32, Vector3int32>& source);
-
-	// (009625a8) the level grows (with an early stop through 005e5f00 / gridSize 009625ac). INFERRED: placeholder name
 }
 
 bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b);
@@ -423,7 +423,7 @@ namespace RBX
 	}
 
 	int spatialHashAnchoredSize =
-	    0x20; // 009625b4 INFERRED name; original initial value 0x20 (path_verify DATA_CONTENT)
+	    32; // 009625b4 INFERRED name
 
 	// Picks the hash level so a primitive covers few enough cells.
 	void sub_00659b60(int& level, Primitive* prim, const Extents& extents, Vector3int32& lo, Vector3int32& hi)
@@ -473,7 +473,7 @@ namespace RBX
 		while (p->spatialNodes != NULL)
 			destroyNode(p->spatialNodes);
 
-		// the box becomes empty and every pair the primitive still has is released
+		// The box becomes empty and every pair the primitive still has is released.
 		p->oldSpatialMin = Vector3int32(0x7fffffff, 0x7fffffff, 0x7fffffff);
 		p->oldSpatialMax = Vector3int32(-0x7fffffff, -0x7fffffff, -0x7fffffff);
 
@@ -562,10 +562,10 @@ namespace RBX
 	// Unlinks a tree node and returns it to the free list.
 	void SpatialHash::releaseTreeNode(SpatialTreeNode* node)
 	{
-		SpatialTreeNode** temp = &levels[node->level][node->hashId].treeNodes;
-		while (*temp != node)
-			temp = &(*temp)->next;
-		*temp = node->next;
+		SpatialTreeNode** link = &levels[node->level][node->hashId].treeNodes;
+		while (*link != node)
+			link = &(*link)->next;
+		*link = node->next;
 		node->next = freeTreeNodes;
 		freeTreeNodes = node;
 	}
@@ -573,10 +573,10 @@ namespace RBX
 	// Unlinks a node from its bucket chain.
 	void SpatialHash::removeNodeFromHash(SpatialNode* remove)
 	{
-		SpatialNode** temp = &levels[remove->level][remove->hashId].nodes;
-		while (*temp != remove)
-			temp = &(*temp)->nextHashLink;
-		*temp = remove->nextHashLink;
+		SpatialNode** link = &levels[remove->level][remove->hashId].nodes;
+		while (*link != remove)
+			link = &(*link)->nextHashLink;
+		*link = remove->nextHashLink;
 	}
 
 	// Finds a primitive's node for a given cell.

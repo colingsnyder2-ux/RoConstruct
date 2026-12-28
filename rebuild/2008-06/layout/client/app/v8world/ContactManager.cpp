@@ -4,9 +4,7 @@
 #include "v8world/ContactManager2008.h"
 #include "leaves2008/BlockBlockContact2008.h"
 #include "v8world/Primitive2008.h"
-
 #include "v8world/World2008.h"
-
 #include "v8world/SpatialHash2008.h"
 
 namespace RBX
@@ -317,15 +315,12 @@ namespace RBX
 
 		return bestPrimitive;
 	}
-}
 
-void RBX::ContactManager::doStats()
-{
-	spatialHash->doStats();
-}
+	void ContactManager::doStats()
+	{
+		spatialHash->doStats();
+	}
 
-namespace RBX
-{
 	void ContactManager::onPrimitivesExtentsChanged(const G3D::Array<Primitive*>& primitives)
 	{
 		spatialHash->onPrimitivesExtentsChanged(primitives);

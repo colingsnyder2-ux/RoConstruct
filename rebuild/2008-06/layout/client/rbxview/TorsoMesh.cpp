@@ -79,7 +79,7 @@ namespace RBX
 		public:
 			DeformTop(float inset, float shoulderInset) : inset(inset), shoulderInset(shoulderInset) {}
 
-			// Shapes vertices of another torso face, narrowing them and shifting texture coordinates.
+			// Shapes the top face's vertices, narrowing them and shifting texture coordinates.
 			void operator()(
 			    G3D::Vector3& vertex, G3D::Vector3&, G3D::Vector2& tex, const G3D::Vector3&, const G3D::Vector2int16&)
 			{

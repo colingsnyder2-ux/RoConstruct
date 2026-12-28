@@ -95,7 +95,7 @@ namespace RBX
 		canSleep.setDirty();
 	}
 
-	// 005e6790 (INFERRED name): removePrimitiveImp 005e5ff0, then onPrimitivesChanged (inlined one level, 005e62a0 for
+	// 005e6790 (INFERRED name): removes a part and its clump children, then invalidates cached data.
 	void Clump::removePrimitive(Primitive* p)
 	{
 		removePrimitiveImp(p);

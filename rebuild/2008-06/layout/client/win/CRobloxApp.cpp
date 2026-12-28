@@ -805,14 +805,18 @@ __declspec(noinline) HRESULT __cdecl checkDialogUrl(const char* url)
 CRobloxDHtmlDialog::CRobloxDHtmlDialog(UINT dialog, UINT html, CWnd* parent) : CDHtmlDialog(dialog, html, parent)
 {
 	m_bUseHtmlTitle = TRUE;
-	SetHostFlags(m_dwHostFlags | 0x01844013);
+	SetHostFlags(m_dwHostFlags | DOCHOSTUIFLAG_DIALOG | DOCHOSTUIFLAG_DISABLE_HELP_MENU |
+	    DOCHOSTUIFLAG_DISABLE_SCRIPT_INACTIVE | DOCHOSTUIFLAG_ENABLE_FORMS_AUTOCOMPLETE | DOCHOSTUIFLAG_THEME |
+	    DOCHOSTUIFLAG_LOCAL_MACHINE_ACCESS_CHECK | DOCHOSTUIFLAG_DISABLE_UNTRUSTEDPROTOCOL);
 }
 
 CRobloxDHtmlDialog::CRobloxDHtmlDialog(UINT dialog, const char* location, CWnd* parent)
     : CDHtmlDialog(dialog, IDR_HTML_CONTACTING, parent), url(location)
 {
 	m_bUseHtmlTitle = TRUE;
-	SetHostFlags(m_dwHostFlags | 0x01844013);
+	SetHostFlags(m_dwHostFlags | DOCHOSTUIFLAG_DIALOG | DOCHOSTUIFLAG_DISABLE_HELP_MENU |
+	    DOCHOSTUIFLAG_DISABLE_SCRIPT_INACTIVE | DOCHOSTUIFLAG_ENABLE_FORMS_AUTOCOMPLETE | DOCHOSTUIFLAG_THEME |
+	    DOCHOSTUIFLAG_LOCAL_MACHINE_ACCESS_CHECK | DOCHOSTUIFLAG_DISABLE_UNTRUSTEDPROTOCOL);
 }
 
 // Navigates the dialog to its URL if one was given.

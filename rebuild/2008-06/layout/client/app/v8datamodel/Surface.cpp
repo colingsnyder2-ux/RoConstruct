@@ -2,7 +2,6 @@
 // Part surface properties: surface type, controller input and parameters.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/PartInstance.h"
-#include <sys/stat.h>
 
 namespace RBX
 {
@@ -151,26 +150,6 @@ namespace RBX
 			partInstance->raisePropertyChanged(partInstance->getSurfaces().getParamB(surfId));
 		}
 	}
-
-// true when the first file is at least as new as the second.
-
-	// Returns true if the cached file is at least as new as the source, deleting it if stale.
-	bool isCachedFileCurrent(const std::string& cachedFile, const std::string& sourceFile)
-	{
-		struct _stat cachedStat;
-		if (_stat(cachedFile.c_str(), &cachedStat) != 0)
-			return false;
-
-		struct _stat sourceStat;
-		_stat(sourceFile.c_str(), &sourceStat);
-
-		bool current = cachedStat.st_mtime >= sourceStat.st_mtime;
-		if (!current)
-			_unlink(cachedFile.c_str());
-		return current;
-	}
-
-// INFERRED: cdecl (eight stack arguments, plain ret).
 
 	// Returns the face's input type.
 	Controller::InputType Surface::getInput() const

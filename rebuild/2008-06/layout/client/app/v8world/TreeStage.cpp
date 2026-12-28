@@ -151,11 +151,7 @@ namespace RBX
 		return 0;
 	}
 
-// Colour index of a player name.
-
-	// 00669f10 (INFERRED name): seed 0xf8c9, multiplier 0x5c6b7.
-
-// INFERRED: rsHash (name for 00669f10 chosen from the function's behavior)
+	// INFERRED: rsHash (name for 00669f10 chosen from the function's behavior): seed 0xf8c9, multiplier 0x5c6b7.
 
 	// Folds bytes into a running RS string hash.
 	void rsHash(unsigned int* hash, const unsigned char* data, unsigned int length)

@@ -11,6 +11,7 @@
 #include "v8kernel/Constants.h"
 #include "v8world/Ball2008.h"
 #include "v8world/Block2008.h"
+#include "v8world/SleepStage2008.h"
 
 namespace RBX
 {
@@ -170,7 +171,7 @@ namespace RBX
 					assembly->notifyMoved();
 					world->onAssemblyExtentsChanged(assembly);
 					if (!(dragging || anchored || jointAnchored))
-						world->ticklePrimitive(this, 0);
+						world->ticklePrimitive(this, false);
 				}
 			}
 		}
@@ -355,11 +356,11 @@ namespace RBX
 		int getSleepStatus() const { return assembly->getSleepStatus(); }
 	};
 
-	// INFERRED: file-local helper. Awake test of the assembly via the clump (+0x24) and SleepInfo (+0x18): AWAKE 3, RECURSIVE_WAKE_PENDING 1, WAKE_PENDING 2 in that order (005e74e3, same as 0064bc60).
+	// INFERRED: file-local helper. Awake test of the assembly via the clump (+0x24) and SleepInfo (+0x18): AWAKE, RECURSIVE_WAKE_PENDING, WAKE_PENDING in that order (005e74e3, same as 0064bc60).
 	static inline bool clumpIsMoving(Clump* clump)
 	{
 		int state = reinterpret_cast<ClumpView*>(clump)->getSleepStatus();
-		return state == 3 || state == 1 || state == 2;
+		return state == Sim::AWAKE || state == Sim::RECURSIVE_WAKE_PENDING || state == Sim::WAKE_PENDING;
 	}
 
 	void newTouch(Primitive* touch, Primitive* touchOther)
@@ -373,7 +374,7 @@ namespace RBX
 		}
 	}
 
-	// writes +0x14 only while world (+0x58) is NULL.
+	// Changes the +0x14 value only while the primitive is outside a world.
 	void Primitive::setUnknown0x14(int value)
 	{
 		if (value != unknown0x14 && world == NULL)
@@ -387,10 +388,7 @@ namespace RBX
 		return b->getParent() ? b->getParent()->getDepth() + 1 : 1;
 	}
 
-	// surfaceType[id] at +0xb8 + 4 * id.
-
-	// The first rigid joint (weld / snap) from `start` on.
-
+	// Returns the first weld or snap joint.
 	RigidJoint* Primitive::getFirstRigid()
 	{
 		return getFirstRigidAt(joints.edges.size() > 0 ? joints.edges[0] : NULL);
@@ -421,8 +419,6 @@ namespace RBX
 
 	EdgeList::~EdgeList() {}
 	float Primitive::getRadius() const { return geometry->getRadius(); }
-
-// v8world/Contact2008.h / Joints2008.h (Edge on IPipelined2008.h) for the rbx_static_casts below, and Constants from
 
 	bool Primitive::disableSleep = false;
 
@@ -498,15 +494,15 @@ namespace RBX
 
 	// Returns cached loose bounds, recomputed when the body has moved.
 	const Extents& Primitive::getFastFuzzyExtents() const
+	{
+		if (fuzzyExtentsStateId != body->getStateIndex())
 		{
-			if (fuzzyExtentsStateId != body->getStateIndex())
-			{
-				fuzzyExtents = computeFuzzyExtents();
-				fuzzyExtentsStateId = body->getStateIndex();
-			}
-
-			return fuzzyExtents;
+			fuzzyExtents = computeFuzzyExtents();
+			fuzzyExtentsStateId = body->getStateIndex();
 		}
+
+		return fuzzyExtents;
+	}
 
 	bool Primitive::hitTest(const G3D::Ray& worldRay, G3D::Vector3& worldHitPoint, bool& inside)
 	{
@@ -530,13 +526,13 @@ namespace RBX
 
 	// Sets the surface controller, using a null controller for none.
 	void Primitive::setController(Controller* _controller)
-		{
-			if (!_controller)
-				_controller = NullController::getStaticNullController();
+	{
+		if (!_controller)
+			_controller = NullController::getStaticNullController();
 
-			if (controller != _controller)
-				controller = _controller;
-		}
+		if (controller != _controller)
+			controller = _controller;
+	}
 
 	// INFERRED: 2008-layout Primitive setters.
 
@@ -596,7 +592,6 @@ namespace RBX
 		*surfaceData[id] = newSurfaceData;
 	}
 
-	// clump +0x5c.
 	void Primitive::setClump(Clump* set)
 	{
 		if (set != clump)
@@ -613,7 +608,6 @@ namespace RBX
 		}
 	}
 
-	// +0xab, no notification.
 	void Primitive::setCanSleep(bool _canSleep)
 	{
 		if (_canSleep != canSleep)

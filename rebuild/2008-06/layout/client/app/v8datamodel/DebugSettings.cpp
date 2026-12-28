@@ -80,8 +80,6 @@ namespace RBX
 
 	const char sDebugSettings[] = "DebugSettings";
 
-	// the 2008 item names itself after its class and refuses a second instance.
-
 	// Registers the error reporting mode names.
 	Reflection::EnumDesc<DebugSettings::ErrorReporting>::EnumDesc()
 	    : EnumDescriptor("ErrorReporting", typeid(DebugSettings::ErrorReporting))
@@ -225,7 +223,7 @@ namespace RBX
 		}
 	}
 
-	// Toggles highlighting of unaligned parts.
+	// Toggles highlighting of unaligned parts (the shipped code reports ShowPartCoords, not ShowUnalignedParts).
 	void DebugSettings::setShowUnalignedParts(bool value)
 	{
 		if (value != PartInstance::showUnalignedParts)
@@ -350,18 +348,18 @@ namespace RBX
 			int imageIndex = 0;
 			DWORD required;
 			if (SetupDiGetDeviceRegistryPropertyA(
-			        devices, &device, SPDRP_CLASS, NULL, reinterpret_cast<PBYTE>(className), MAX_PATH - 1, NULL) &&
+			        devices, &device, SPDRP_CLASS, NULL, reinterpret_cast<PBYTE>(className), sizeof(className) - 1, NULL) &&
 			    SetupDiGetClassImageIndex(&images, &device.ClassGuid, &imageIndex) &&
 			    SetupDiGetClassDescriptionA(&device.ClassGuid, className, MAX_PATH, &required))
 			{
 				if (SetupDiGetDeviceRegistryPropertyA(
-				        devices, &device, SPDRP_FRIENDLYNAME, NULL, reinterpret_cast<PBYTE>(name), 63, NULL))
+				        devices, &device, SPDRP_FRIENDLYNAME, NULL, reinterpret_cast<PBYTE>(name), sizeof(name) - 1, NULL))
 				{
 					if (strcmp(name, display.DeviceString) == 0)
 						break;
 				}
 				else if (SetupDiGetDeviceRegistryPropertyA(
-				             devices, &device, SPDRP_DEVICEDESC, NULL, reinterpret_cast<PBYTE>(name), 63, NULL))
+				             devices, &device, SPDRP_DEVICEDESC, NULL, reinterpret_cast<PBYTE>(name), sizeof(name) - 1, NULL))
 				{
 					if (strcmp(name, display.DeviceString) == 0)
 						break;
@@ -373,7 +371,7 @@ namespace RBX
 		char driver[64] = {0};
 		device.cbSize = sizeof(device);
 		if (SetupDiGetDeviceRegistryPropertyA(
-		        devices, &device, SPDRP_DRIVER, NULL, reinterpret_cast<PBYTE>(driver), 63, NULL))
+		        devices, &device, SPDRP_DRIVER, NULL, reinterpret_cast<PBYTE>(driver), sizeof(driver) - 1, NULL))
 			driverKey = driver;
 		std::string version("?");
 		G3D::RegistryUtil::readString(

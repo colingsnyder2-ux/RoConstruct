@@ -19360,5 +19360,10 @@
   "build": {
    "flags": "/I{headers}/variants/boost-function-pod-vtable /I{headers}/luafunction-threadref /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
+ },
+ "rebuild/2008-06/layout/client/app/v8datamodel/ClothingAtlas.cpp": {
+  "build": {
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/file-mesh-provider /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+  }
  }
 }

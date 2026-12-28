@@ -101,11 +101,11 @@ namespace RBX
 		}
 	}
 
-	// INFERRED: file-local helper (no code of its own): the 2008 moving test of an assembly (SleepInfo +0x18 behind a NULL test, states AWAKE 3 / RECURSIVE_WAKE_PENDING 1 / WAKE_PENDING 2 in that order, as the SleepStage isMoving inline).
+	// INFERRED: file-local helper (no code of its own): the 2008 moving test of an assembly (SleepInfo +0x18 behind a NULL test, states AWAKE / RECURSIVE_WAKE_PENDING / WAKE_PENDING in that order, as the SleepStage isMoving inline).
 	static inline bool assemblyIsMoving(Assembly* a)
 	{
 		int state = AssemblyLayout::getSleepStatus(a);
-		return state == 3 || state == 1 || state == 2;
+		return state == Sim::AWAKE || state == Sim::RECURSIVE_WAKE_PENDING || state == Sim::WAKE_PENDING;
 	}
 
 	void World::sub_005e9550(int unused)
@@ -302,12 +302,13 @@ namespace RBX
 		touchOther.append(touchOtherP);
 	}
 
+	// Number of spatial hash nodes in use.
 	int World::getNumHashNodes() const
 	{
 		return contactManager->getSpatialHash().getNodesOut();
 	}
 
-	// same shape, [spatialHash+0x7c].
+	// Longest spatial hash bucket seen.
 	int World::getMaxBucketSize() const
 	{
 		return contactManager->getSpatialHash().getMaxBucket();
@@ -345,9 +346,8 @@ namespace RBX
 			destroyJoints(primitives[i], &ignore);
 	}
 
-// World +0x88 is a CleanStage under the kernel-stages opt-in (first native-flags include; 2008 StageType numbering).
-
-void World::onJointPrimitiveNulling(Joint* j, Primitive* p)
+	// Forwards joint endpoint changes to the first stage.
+	void World::onJointPrimitiveNulling(Joint* j, Primitive* p)
 	{
 		jointStage->onJointPrimitiveNulling(j, p);
 	}
@@ -357,7 +357,7 @@ void World::onJointPrimitiveNulling(Joint* j, Primitive* p)
 		jointStage->onJointPrimitiveSet(j, p);
 	}
 
-void World::insertContact(Contact* c)
+	void World::insertContact(Contact* c)
 	{
 		jointStage->onEdgeAdded(c);
 		numContacts++;
@@ -370,13 +370,13 @@ void World::insertContact(Contact* c)
 		numContacts--;
 	}
 
-	// IStage::findStage walk (getStageType slot 1) for SIMJOB_STAGE 6
+	// Finds the sim job stage.
 	SimJobStage& World::getSimJobStage()
 	{
 		return *rbx_static_cast<SimJobStage*>(jointStage->findStage(IStage::SIMJOB_STAGE));
 	}
 
-	// IStage::findStage walk for SLEEP_STAGE 5
+	// Finds the sleep stage.
 	SleepStage* World::getSleepStage()
 	{
 		return rbx_static_cast<SleepStage*>(jointStage->findStage(IStage::SLEEP_STAGE));
@@ -482,8 +482,8 @@ void World::insertContact(Contact* c)
 	void World::joinAll()
 	{
 		for (int i = 0; i < primitives.size(); i++)
-			createJoints(primitives[i],
-			    NULL); // = createJoints(Primitive*) inlined (it is a tail call into the two-argument overload)
+			// Same as createJoints(Primitive*).
+			createJoints(primitives[i], NULL);
 	}
 
 	// Builds the stage pipeline and contact manager and parents the profilers.
