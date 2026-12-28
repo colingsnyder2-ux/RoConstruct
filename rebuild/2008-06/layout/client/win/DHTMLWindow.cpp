@@ -81,26 +81,6 @@ void Marshaller::OnFinalMessage(HWND)
 	delete this;
 }
 
-// Registers the ROBLOX window class and creates its MFC frame.
-void registerRobloxWindowClass()
-{
-	WNDCLASS windowClass;
-	windowClass.style = CS_HREDRAW | CS_VREDRAW;
-	windowClass.lpfnWndProc = DefWindowProc;
-	windowClass.cbClsExtra = 0;
-	windowClass.cbWndExtra = 0;
-	windowClass.hInstance = AfxGetModuleState()->m_hCurrentInstanceHandle;
-	windowClass.hIcon = LoadIcon(NULL, IDI_APPLICATION);
-	windowClass.hCursor = LoadCursor(NULL, IDC_ARROW);
-	windowClass.hbrBackground = NULL;
-	windowClass.lpszMenuName = "Menu";
-	windowClass.lpszClassName = "ROBLOX-ATOM";
-	RegisterClass(&windowClass);
-	CFrameWnd* frame = static_cast<CFrameWnd*>(RUNTIME_CLASS(CFrameWnd)->CreateObject());
-	frame->Create(
-	    windowClass.lpszClassName, "ROBLOX", WS_OVERLAPPEDWINDOW, CFrameWnd::rectDefault, NULL, NULL, 0, NULL);
-}
-
 char sDHTMLWindow[] = "HtmlWindow";
 
 bool DHTMLWindow::showAllowed;

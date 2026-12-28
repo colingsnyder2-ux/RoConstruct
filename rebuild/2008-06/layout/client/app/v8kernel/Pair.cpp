@@ -188,22 +188,4 @@ namespace RBX
 		}
 		return true;
 	}
-
-	// True if this pair already covers the same bodies and features.
-	bool GeoPair::match(Body* _b0, Body* _b1, GeoPairType _pairType, int id0, int id1)
-	{
-		if (_pairType == POINT_PLANE_PAIR)
-		{
-			return _b0 == body0 && _b1 == body1 && id0 == pairData.point0ID && id1 == pairData.normalID1;
-		}
-		else if (_pairType == EDGE_EDGE_PLANE_PAIR)
-		{
-			return _b0 == body0 && _b1 == body1 && id0 == pairData.normalID0 && id1 == pairData.normalID1;
-		}
-		else
-		{
-			return (_b0 == body0 && _b1 == body1 && id0 == pairData.normalID0 && id1 == pairData.normalID1) ||
-			       (_b0 == body1 && _b1 == body0 && id0 == pairData.normalID1 && id1 == pairData.normalID0);
-		}
-	}
 }

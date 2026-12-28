@@ -18,6 +18,8 @@
 #include "Network/Server2008.h"
 #include "CameraHistory.h"
 #include "v8tree/ServiceFind.h"
+#include "v8datamodel/Backpack.h"
+#include "v8datamodel/Hopper.h"
 
 RBX::StandardVerbs::~StandardVerbs() {}
 
@@ -199,9 +201,13 @@ namespace RBX
 
 	JoinCommand::JoinCommand(DataModel* model) : Verb(model, "JoinCommand"), dataModel(model) {}
 
-	inline ClearStarterpack::ClearStarterpack(DataModel* model) : Verb(model, "ClearStarterpack"), dataModel(model) {}
+	ClearStarterpack::ClearStarterpack(RBX::DataModel* dm) : Verb(dm, std::string("ClearStarterpack")), dataModel(dm) {}
 
-	inline ClearBackpack::ClearBackpack(DataModel* model) : Verb(model, "ClearBackpack"), dataModel(model) {}
+	ClearBackpack::ClearBackpack(DataModel* dm)
+	    : Verb(dm ? static_cast<VerbContainer*>(dm) : 0, std::string("ClearBackpack")),
+	      dataModel(dm)
+	{
+	}
 
 	ForceAssertionCommand::ForceAssertionCommand(DataModel* model) : Verb(model, "ForceAssertion") {}
 
@@ -1039,5 +1045,49 @@ namespace RBX
 		applyController(2);
 		recordCameraHistory(getName().c_str(), workspace.get());
 		state->setDirty(true);
+	}
+
+	// Enabled when the local player's backpack has items.
+	bool ClearBackpack::isEnabled() const
+	{
+		Network::Player* player = Network::Players::findLocalPlayer(dataModel);
+		if (player)
+		{
+			Backpack* backpack = player->getPlayerBackpack();
+			if (backpack)
+				return backpack->numChildren() > 0;
+		}
+		return false;
+	}
+
+	// Empties the local player's backpack.
+	void ClearBackpack::doIt(IDataState*)
+	{
+		checkRunPermissions(dataModel);
+		if (Network::Player* player = Network::Players::findLocalPlayer(dataModel))
+			player->getPlayerBackpack()->removeAllChildren();
+	}
+
+	// Enabled when the starter pack has items.
+	bool ClearStarterpack::isEnabled() const
+	{
+		if (dataModel)
+		{
+			StarterPackService* starter =
+			    ServiceProvider::find<StarterPackService>(static_cast<const ServiceProvider*>(dataModel));
+			if (starter)
+				return starter->numChildren() > 0;
+		}
+		return false;
+	}
+
+	// Empties the starter pack.
+	void ClearStarterpack::doIt(IDataState*)
+	{
+		checkRunPermissions(dataModel);
+		StarterPackService* starter =
+		    ServiceProvider::find<StarterPackService>(static_cast<const ServiceProvider*>(dataModel));
+		if (starter)
+			starter->removeAllChildren();
 	}
 }

@@ -20,6 +20,8 @@
 #include "reflection/signal.inl"
 #include "util/Region2.h"
 #include "v8tree/ServiceFind.h"
+#include "v8datamodel/Clothing.h"
+#include "v8datamodel/Accoutrement.h"
 
 namespace RBX
 {
@@ -614,5 +616,33 @@ namespace RBX
 			setRegion(r, prop_ClientSimulateLow, prop_ClientSimulateHigh);
 			region.regions.append(r);
 		}
+	}
+}
+
+void setAppearanceParentNull(RBX::Instance* instance)
+{
+	if (dynamic_cast<RBX::CharacterAppearance*>(instance))
+		instance->setParent(NULL);
+}
+
+void addChild(const boost::shared_ptr<RBX::ModelInstance>& parent, const boost::shared_ptr<RBX::Instance>& child)
+{
+	child->setParent(parent.get());
+}
+
+// Parents character appearance items and accoutrements onto a character.
+void setAppearanceParent(boost::shared_ptr<RBX::Instance> parent, boost::shared_ptr<RBX::Instance> instance)
+{
+	if (dynamic_cast<RBX::CharacterAppearance*>(instance.get()))
+	{
+		instance->setParent(parent.get());
+	}
+	else if (dynamic_cast<RBX::Accoutrement*>(instance.get()))
+	{
+		instance->setParent(parent.get());
+	}
+	else
+	{
+		throw std::runtime_error("Attempt to add a non-CharacterAppearance/Accoutrement object to a character");
 	}
 }

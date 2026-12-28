@@ -349,27 +349,17 @@ namespace RBX
 		}
 	}
 
-	// INFERRED: name; the binary keeps no symbol for this table.
-	static const int faceVertex[6][4] = {
-	    {0, 2, 3, 1},
-	    {0, 1, 5, 4},
-	    {0, 4, 6, 2},
-	    {4, 5, 7, 6},
-	    {2, 6, 7, 3},
-	    {1, 3, 7, 5},
-	};
-
 	// Returns the vertex that starts the given edge or diagonal.
 	const G3D::Vector3* Block::getEdgeVertex(int edgeId) const
 	{
 		if (edgeId < 12)
 		{
-			return &vertices[faceVertex[edgeId / 4][edgeId % 4]];
+			return &vertices[BLOCK_FACE_TO_VERTEX[edgeId / 4][edgeId % 4]];
 		}
 		else
 		{
 			int i = edgeId - 12;
-			return &vertices[faceVertex[i / 4][i + 1]];
+			return &vertices[BLOCK_FACE_TO_VERTEX[i / 4][i + 1]];
 		}
 	}
 

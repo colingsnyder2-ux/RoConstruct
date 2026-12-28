@@ -103,6 +103,21 @@ namespace RBX
 		this->code = code;
 	}
 
+	void GuiItem::addGuiItem(boost::shared_ptr<GuiItem> item)
+	{
+		item->setParent(this);
+	}
+
+	RelativePanel::RelativePanel(const Layout& layout)
+	{
+		init(layout);
+	}
+
+	PercentPanel::PercentPanel(Rect::Location xLoc, Rect::Location yLoc, const G3D::Vector2 pos)
+	    : TopMenuBar(), xLocation(xLoc), yLocation(yLoc), position(pos)
+	{
+	}
+
 	UnifiedImageWidget::UnifiedImageWidget(Adorn* adorn, const std::string& name) : guiImageDraw(adorn, name) {}
 
 	G3D::Vector2 UnifiedImageWidget::getSize() const

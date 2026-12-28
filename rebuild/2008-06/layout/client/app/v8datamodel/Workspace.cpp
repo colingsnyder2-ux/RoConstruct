@@ -297,18 +297,6 @@ __declspec(noreturn) void __cdecl raiseWorkspaceError(HRESULT hr, REFCLSID conte
 
 void __cdecl reportWorkspaceStatus(unsigned short, const char*);
 
-// Formats an HRESULT with file and line and sends it to the status log.
-void __cdecl reportWorkspaceHResult(int severity, HRESULT code, const char* file, int line)
-{
-	COleException error;
-	char buffer[1024];
-	error.m_sc = code;
-	error.COleException::GetErrorMessage(buffer, 1024, 0);
-	CStringA message;
-	message.Format("HRESULT = %d: %s\n%s(%d)", code, buffer, file, line);
-	reportWorkspaceStatus((unsigned short)severity, message);
-}
-
 // Writes a status message to standard out at the matching severity.
 void __cdecl reportWorkspaceStatus(unsigned short status, const char* message)
 {
@@ -1010,7 +998,12 @@ void RBX::Workspace::update()
 
 namespace RBX
 {
-	double statsFPS(Profiling::CodeProfiler*);
+	extern double profilerWindow;
+
+	double statsFPS(Profiling::CodeProfiler* p)
+	{
+		return p->getData(profilerWindow).getActualFPS();
+	}
 
 	// Builds the statistics tree of frame rate, CPU, world and physics counters.
 	WorkspaceStatsItem::WorkspaceStatsItem(const Workspace* workspace, const World* world, const RunService* runService)

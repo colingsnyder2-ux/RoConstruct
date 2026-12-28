@@ -328,22 +328,12 @@ namespace RBX
 		return canvas.positionChild(me, xLocation, yLocation).low;
 	}
 
-	RelativePanel::RelativePanel(const Layout& layout)
-	{
-		init(layout);
-	}
-
 	// Positions the panel at a percentage point of the canvas.
 	G3D::Vector2 PercentPanel::getPosition() const
 	{
 		Rect canvas(GuiRoot::getCanvasSize());
 		G3D::Vector2 pixelPosition = GuiRoot::toPixelSize(position);
 		return canvas.positionPoint(pixelPosition, xLocation, yLocation);
-	}
-
-	PercentPanel::PercentPanel(Rect::Location xLoc, Rect::Location yLoc, const G3D::Vector2 pos)
-	    : TopMenuBar(), xLocation(xLoc), yLocation(yLoc), position(pos)
-	{
 	}
 
 	int TextDisplay::getFontSize() const
@@ -462,11 +452,6 @@ namespace RBX
 
 		adorn->drawFont2D(
 		    label, pos, getFontSize(), fill, border, align, Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);
-	}
-
-	void GuiItem::addGuiItem(boost::shared_ptr<GuiItem> item)
-	{
-		item->setParent(this);
 	}
 
 	G3D::Vector2 UnifiedWidget::childOffset() const

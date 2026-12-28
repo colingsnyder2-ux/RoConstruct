@@ -620,6 +620,32 @@ void CMainFrame::exchangeLayout(CXTPPropExchange* px, int mode)
 	dockingPanes.DoPropExchange(&docking);
 }
 
+// Picks the display mode closest to a pixel count with the current aspect, depth and refresh rate.
+DEVMODEA* findDisplayMode(DEVMODEA* volatile result, const char* deviceName, int pixels)
+{
+	DEVMODEA* const pbest = result;
+	DEVMODEA mode;
+	memset(&mode, 0, sizeof(mode));
+	mode.dmSize = sizeof(DEVMODEA);
+	if (!EnumDisplaySettingsExA(deviceName, ((DWORD)-1), &mode, 0))
+		RBX::StandardOut::singleton()->print(
+		    RBX::MESSAGE_ERROR, "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
+	double aspect = (double)mode.dmPelsWidth / (double)mode.dmPelsHeight;
+	*pbest = mode;
+	DWORD i = 0;
+	while (EnumDisplaySettingsExA(deviceName, i, &mode, 0))
+	{
+		++i;
+		if (fabs(aspect - (double)mode.dmPelsWidth / (double)mode.dmPelsHeight) * (1.0 / aspect) <= 0.1 &&
+		    pbest->dmBitsPerPel == mode.dmBitsPerPel && pbest->dmDisplayFrequency == mode.dmDisplayFrequency &&
+		    abs(pixels - (int)(mode.dmPelsWidth * mode.dmPelsHeight)) <
+		        abs(pixels - (int)(pbest->dmPelsWidth * pbest->dmPelsHeight)))
+			*pbest = mode;
+	}
+	pbest->dmFields = 0x00080000L | 0x00100000L;
+	return pbest;
+}
+
 // Restores the editor status bar, toolbars and saved layout.
 void CMainFrame::showEditorChrome(bool loadIcons)
 {

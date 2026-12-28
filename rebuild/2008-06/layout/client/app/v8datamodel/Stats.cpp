@@ -209,11 +209,6 @@ namespace RBX
 
 	// INFERRED: process-wide window at 0094f640.
 
-	double statsFPS(Profiling::CodeProfiler* p)
-	{
-		return p->getData(profilerWindow).getActualFPS();
-	}
-
 	namespace Stats
 	{
 		template Item* Item::createBoundChildItem<unsigned int>(const char*, const unsigned int&);

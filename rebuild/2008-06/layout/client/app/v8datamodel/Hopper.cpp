@@ -354,58 +354,6 @@ namespace RBX
 		}
 	}
 
-	// Enabled when the local player's backpack has items.
-	bool ClearBackpack::isEnabled() const
-	{
-		Network::Player* player = Network::Players::findLocalPlayer(dataModel);
-		if (player)
-		{
-			Backpack* backpack = player->getPlayerBackpack();
-			if (backpack)
-				return backpack->numChildren() > 0;
-		}
-		return false;
-	}
-
-	// Empties the local player's backpack.
-	void ClearBackpack::doIt(IDataState*)
-	{
-		checkRunPermissions(dataModel);
-		if (Network::Player* player = Network::Players::findLocalPlayer(dataModel))
-			player->getPlayerBackpack()->removeAllChildren();
-	}
-
-	ClearBackpack::ClearBackpack(DataModel* dm)
-	    : Verb(dm ? static_cast<VerbContainer*>(dm) : 0, std::string("ClearBackpack")),
-	      dataModel(dm)
-	{
-	}
-
-	// Enabled when the starter pack has items.
-	bool ClearStarterpack::isEnabled() const
-	{
-		if (dataModel)
-		{
-			StarterPackService* starter =
-			    ServiceProvider::find<StarterPackService>(static_cast<const ServiceProvider*>(dataModel));
-			if (starter)
-				return starter->numChildren() > 0;
-		}
-		return false;
-	}
-
-	// Empties the starter pack.
-	void ClearStarterpack::doIt(IDataState*)
-	{
-		checkRunPermissions(dataModel);
-		StarterPackService* starter =
-		    ServiceProvider::find<StarterPackService>(static_cast<const ServiceProvider*>(dataModel));
-		if (starter)
-			starter->removeAllChildren();
-	}
-
-	ClearStarterpack::ClearStarterpack(RBX::DataModel* dm) : Verb(dm, std::string("ClearStarterpack")), dataModel(dm) {}
-
 	LocalBackpack::LocalBackpack() : lastRemovedIndex(-1)
 	{
 		yLocation = Rect::BOTTOM;
