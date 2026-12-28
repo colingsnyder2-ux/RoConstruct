@@ -27,11 +27,7 @@
 //            0064d0f0 / 0064d180 are built in SimJobStage2008.cpp through v8world/AssemblyLayout.h (+0x40 SimJob
 //            back-link). 004cb480 (146 B, thiscall on the stage, ret 4; folded COMDAT, placeholder) is the neighbour-job
 //            helper 0064d180 calls: it = job->stageIterator; ++it; it == simJobs.end() ? *simJobs.begin() : *it.
-//            Declared inline in-class below (analog name getNextSimJob). Not byte-exact (parked after 3 trials): this
-//            form is 147 B with the same blocks and checks, but keeps the stepped node in ebp for the whole body where
-//            the target pushes ebp only around the end() compare (`mov ebx,[ebx]; push ebp; mov ebp,[edi+0x24]`).
-//            Rejected: `if (it == end()) it = begin(); return *it;` (112 B, one shared deref) and
-//            `return (++it == end()) ? front() : *it;` (156 B, end() hoisted into a stack slot).
+//            Declared inline in-class below (analog name getNextSimJob); the single conditional return is exact.
 #include <list>
 #include "v8world/IWorldStage.h"
 #include "v8world/SimJob2008.h" // getNextSimJob reads SimJob::stageIterator (+0x1c)
@@ -110,11 +106,7 @@ namespace RBX
 		{
 			std::list<SimJob*>::iterator it = job->stageIterator;
 			++it;
-			if (it == simJobs.end())
-			{
-				return *simJobs.begin();
-			}
-			return *it;
+			return (it == simJobs.end()) ? *simJobs.begin() : *it;
 		}
 	};
 }
