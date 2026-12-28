@@ -160,11 +160,8 @@ namespace RBX
 
 			// INFERRED: the target expands the normalization inline (fsqrt, fld1/fdivrp, products stored back into q),
 			Quaternion q(cf.rotation);
-			float inverse = 1.0f / (float)sqrt(q.z * q.z + q.y * q.y + q.x * q.x + q.w * q.w);
-			q.w *= inverse;
-			q.x *= inverse;
-			q.y *= inverse;
-			q.z *= inverse;
+			q *= 1.0f / (float)sqrt(q.z * q.z + q.y * q.y + q.x * q.x + q.w * q.w);
+
 			bitStream.WriteNormQuat(q.w, q.x, q.y, q.z);
 
 			Assembly* assembly = part->getPrimitive()->getAssembly();
@@ -180,6 +177,9 @@ namespace RBX
 			}
 			return true;
 		}
+
+		extern const float positionBiasXZ = 1024.0f;
+		extern const float positionBiasY = 512.0f;
 	}
 }
 
@@ -199,6 +199,8 @@ namespace RBX
 	namespace Network
 	{
 		// Reads a position, either 16-bit compressed or full floats.
+		extern const float positionBiasXZ;
+		extern const float positionBiasY;
 		void IPhysicsSender::readPosition(RakNet::BitStream& bitStream, G3D::Vector3& position)
 		{
 			bool compressed;
@@ -207,16 +209,16 @@ namespace RBX
 			{
 				unsigned short x;
 				unsigned short y;
-				unsigned short z = 0;
+				unsigned int z = 0;
 				if (!bitStream.ReadBits((unsigned char*)&x, 15))
 					throw std::runtime_error("IPhysicsSender::readPosition failed reading x");
 				if (!bitStream.ReadBits((unsigned char*)&y, 14))
 					throw std::runtime_error("IPhysicsSender::readPosition failed reading y");
 				if (!bitStream.ReadBits((unsigned char*)&z, 15))
 					throw std::runtime_error("IPhysicsSender::readPosition failed reading z");
-				position.x = x / 16.0f - 1024.0f;
-				position.y = y / 16.0f - 512.0f;
-				position.z = z / 16.0f - 1024.0f;
+				position.x = x * 0.0625f - positionBiasXZ;
+				position.y = y * 0.0625f - positionBiasY;
+				position.z = (unsigned short)z * 0.0625f - positionBiasXZ;
 			}
 			else
 			{

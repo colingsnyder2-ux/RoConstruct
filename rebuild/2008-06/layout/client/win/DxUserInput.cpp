@@ -39,6 +39,7 @@ __declspec(noinline) void wrapMouseWindowed(
 __declspec(noinline) void wrapMouseFree(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);
 __declspec(noinline) void wrapMouseCenter(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last);
 __declspec(noinline) bool isToolboxVisible();
+boost::shared_ptr<RBX::DataModel> getActiveDocDataModel() throw();
 
 namespace RBX
 {
@@ -143,8 +144,7 @@ namespace RBX
 		mutex.Lock();
 		CRect rect;
 		window->GetClientRect(&rect);
-		const G3D::Vector2& half = G3D::Vector2((float)rect.Width(), (float)rect.Height()) * 0.5f;
-		G3D::Vector2 result = extendFromZero(lastPosition, 10) + half;
+		G3D::Vector2 result = extendFromZero(lastPosition, 10) + G3D::Rect2D(G3D::Vector2((float)rect.Width(), (float)rect.Height())).center();
 		mutex.Unlock();
 		return result;
 	}
@@ -310,16 +310,29 @@ namespace RBX
 	}
 
 	// Tracks drag state and posts a mouse UI event.
+	// INFERRED: 004681b0/004685b0 build mouse events with a (window size, mouse position) constructor that zeroes the delta.
+	struct MouseEvent
+	{
+		UIEvent::EventType eventType;
+		UserInputBase* userInput;
+		G3D::Vector2int16 mousePosition;
+		G3D::Vector2int16 mouseDelta;
+		G3D::Vector2int16 windowSize;
+		__forceinline MouseEvent(UserInputBase* userInput, UIEvent::EventType eventType, const G3D::Vector2int16 windowSize,
+		    const G3D::Vector2int16 mousePosition)
+		: eventType(eventType), userInput(userInput), mousePosition(mousePosition), mouseDelta(), windowSize(windowSize)
+		{
+		}
+	};
+
 	void DxUserInput::postMouseEvent(int eventType, const G3D::Vector2& position)
 	{
 		if (eventType == 3)
 			dragging = true;
 		else if (eventType == 4)
 			dragging = false;
-		G3D::Vector2int16 mousePosition(position);
-		UIEvent event(
-		    this, (UIEvent::EventType)eventType, mousePosition, G3D::Vector2int16(0, 0), getClientSizeInt16());
-		postEvent(event);
+		MouseEvent event(this, (UIEvent::EventType)eventType, getClientSizeInt16(), position);
+		postEvent(reinterpret_cast<const UIEvent&>(event));
 	}
 
 	// Reads buffered mouse data and turns it into UI events.
@@ -614,36 +627,35 @@ namespace RBX
 				UINT virtualKey = MapVirtualKeyEx(scanCode, 1, layout);
 				if (!virtualKey)
 					virtualKey = sdlKeyToVirtualKey(key);
-				switch (virtualKey)
+				if (virtualKey == VK_SNAPSHOT)
+					::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(0x80fc, 1), 0);
+				else if (virtualKey == VK_F1 || virtualKey == VK_F4 ||
+				    !static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd)->gameLayout)
 				{
-					case VK_SNAPSHOT:
-						::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(0x80fc, 1), 0);
-						break;
-					default:
-						if (static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd)->gameLayout)
-							break;
-					case VK_F1:
-					case VK_F4:
+					UINT character = MapVirtualKeyEx(virtualKey, 2, layout);
+					int flags = ((mod & KMOD_ALT) ? FALT : 0) | ((mod & KMOD_CTRL) ? FCONTROL : 0) |
+					    ((mod & KMOD_SHIFT) ? FSHIFT : 0);
+					bool handled = false;
+					for (unsigned int j = 0; j < numAccelerators; ++j)
 					{
-						UINT character = MapVirtualKeyEx(virtualKey, 2, layout);
-						int flags = ((mod & KMOD_ALT) ? FALT : 0) | ((mod & KMOD_CTRL) ? FCONTROL : 0) |
-						    ((mod & KMOD_SHIFT) ? FSHIFT : 0);
-						bool handled = false;
-						for (unsigned int j = 0; j < numAccelerators; ++j)
+						if (accelerators[j].fVirt & FVIRTKEY)
 						{
-							const ACCEL& accel = accelerators[j];
-							bool matches =
-							    (accel.fVirt & FVIRTKEY) ? accel.key == virtualKey : accel.key == (char)character;
-							if (matches && flags == (accel.fVirt & (FSHIFT | FCONTROL | FALT)))
-							{
-								::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(accelerators[j].cmd, 1), 0);
-								handled = true;
-								break;
-							}
+							if (accelerators[j].key != virtualKey)
+								continue;
 						}
-						if (handled)
+						else
+						{
+							if (accelerators[j].key != (char)character)
+								continue;
+						}
+						if (flags != (accelerators[j].fVirt & (FSHIFT | FCONTROL | FALT)))
 							continue;
+						::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(accelerators[j].cmd, 1), 0);
+						handled = true;
+						break;
 					}
+					if (handled)
+						continue;
 				}
 			}
 			UIEvent event(this, down ? UIEvent::KEY_DOWN : UIEvent::KEY_UP, key, mod);
@@ -698,30 +710,22 @@ G3D::Vector2 extendFromZero(const G3D::Vector2& in, int n)
 void wrapMouseBorder(
     const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, const G3D::Vector2& d, int margin, float f)
 {
-	const float kx = d.x * 0.5f;
-	const float ky = 0.5f * d.y;
-	const float m = (float)margin;
-
-	RBX::Rect r(G3D::Vector2(m - kx, m - ky), G3D::Vector2(kx - m, ky - m));
-
-	G3D::Vector2 pos(c.x, c.y);
-	RBX::Rect other(pos, pos);
-	r.unionWith(other);
-
+	const G3D::Vector2 half = d * 0.5f;
+	const G3D::Vector2 negative = -half;
+	RBX::Rect r(negative, half);
 	// INFERRED: the Rect is laid out as { Vector2 min; Vector2 max; }
-	const G3D::Vector2* corners = reinterpret_cast<const G3D::Vector2*>(&r);
-
-	G3D::Vector2 v(a.x + pos.x, a.y + pos.y);
-	pos = v.clamp(corners[0], corners[1]);
-
-	float dx = v.x - pos.x;
-	float dy = v.y - pos.y;
-
-	c.x = pos.x + dx * f;
-	c.y = pos.y + dy * f;
-
-	b.x += dx;
-	b.y += dy;
+	G3D::Vector2* corners = reinterpret_cast<G3D::Vector2*>(&r);
+	corners[0].x += margin;
+	corners[0].y += margin;
+	corners[1].x -= margin;
+	corners[1].y -= margin;
+	const G3D::Vector2 original = c;
+	r.unionWith(RBX::Rect(original, original));
+	const G3D::Vector2 desired = a + original;
+	const G3D::Vector2 clamped = desired.clamp(corners[0], corners[1]);
+	const G3D::Vector2 difference = desired - clamped;
+	c = clamped + difference * f;
+	b += difference;
 }
 
 void wrapMouseDragging(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last, const G3D::Vector2& size)
@@ -748,8 +752,6 @@ void wrapMouseWindowed(const G3D::Vector2& a, G3D::Vector2& b, G3D::Vector2& c, 
 	b.y = 0.0f;
 	c.y = y;
 }
-
-boost::shared_ptr<RBX::DataModel> getActiveDocDataModel() throw();
 
 // False only when in game layout and the ToggleToolbox verb is unchecked.
 bool isToolboxVisible()

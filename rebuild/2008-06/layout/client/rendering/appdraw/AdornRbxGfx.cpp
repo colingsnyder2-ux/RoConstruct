@@ -797,25 +797,26 @@ namespace RBX
 
 		char name[8];
 		_snprintf(name, 8, "a3dr%d", adornNodeCounter++);
-		rootNode = visualEngine->sceneManager->createSceneNode(std::string(name));
+		rootNode = visualEngine->sceneManager->createSceneNode(name);
 		visualEngine->sceneManager->getRootSceneNode()->addChild(rootNode);
 
-		renderNode = new Ogre::RbxSceneNode(visualEngine->sceneManager, std::string(name) + "opt");
+		renderNode = new Ogre::RbxSceneNode(context->sceneManager, std::string(name) + "opt");
 		visualEngine->sceneManager->getRootSceneNode()->addChild(renderNode);
 
 		entity = new Ogre::RbxEntity();
 		entity->mVisibilityCulling = false;
 		entity->mRecordHistory = false;
-		entity->setFrameHistory(&visualEngine->frameHistory);
+		Ogre::VisualEngine* engine = visualEngine;
+		entity->setFrameHistory(&engine->frameHistory);
 		renderNode->attachObject(entity);
 
 		Ogre::MeshPtr mesh = Ogre::MeshManager::getSingleton().getByName("rbxdummymesh");
 		if (mesh.isNull())
-			mesh = Ogre::MeshManager::getSingleton().create("rbxdummymesh", "General");
+			mesh = Ogre::MeshManager::getSingleton().createOrRetrieve("rbxdummymesh", "General").first;
 		entity->setMesh(mesh);
 
 		_snprintf(name, 8, "loff%d", adornNodeCounter - 1);
-		solidMaterial = Ogre::MaterialManager::getSingleton().create(std::string(name), std::string("General"));
+		solidMaterial = Ogre::MaterialManager::getSingleton().create(name, "General");
 		solidMaterial->setLightingEnabled(false);
 	}
 }

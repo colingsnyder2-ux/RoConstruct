@@ -271,10 +271,14 @@ namespace Ogre
 	GeometryContext* geometryContext;
 	boost::once_flag geometryOnce = BOOST_ONCE_INIT;
 
+#pragma inline_depth(0)
+#pragma optimize("", off)
 	void initializeGeometryContext()
 	{
 		geometryContext = new GeometryContext;
 	}
+#pragma optimize("", on)
+#pragma inline_depth()
 }
 
 // INFERRED: target inlines explicit math methods but imports AxisAlignedBox destructor; test historical inline policy.
