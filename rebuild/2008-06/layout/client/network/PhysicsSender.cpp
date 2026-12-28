@@ -5,6 +5,8 @@
 #define NATIVE_CLUMP_DECL
 #define NATIVE_REPLICATOR_NO_STATS_ITEM
 #include "Network/PhysicsSenders2008.h"
+#include "Network/PacketIds2008.h"
+#include <MessageIdentifiers.h>
 #include "v8datamodel/PartInstance.h"
 #include "v8world/AssemblyLayout.h"
 #include "v8world/Joints2008.h"
@@ -57,9 +59,9 @@ namespace RBX
 					packet.Reset();
 					++packets;
 					open = true;
-					packet << (unsigned char)24;
+					packet << (unsigned char)ID_TIMESTAMP;
 					packet << (int)RakNet::GetTime();
-					packet << (unsigned char)80;
+					packet << (unsigned char)ID_PHYSICS;
 				}
 
 				PartItem snapshot(*cursor);
@@ -478,9 +480,9 @@ namespace RBX
 			if (!hasOpenPacket)
 			{
 				bitStream.Reset();
-				bitStream << (unsigned char)24;
+				bitStream << (unsigned char)ID_TIMESTAMP;
 				bitStream << (int)RakNet::GetTime();
-				bitStream << (unsigned char)80;
+				bitStream << (unsigned char)ID_PHYSICS;
 				++packetCount;
 				hasOpenPacket = true;
 			}

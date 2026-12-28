@@ -6,6 +6,7 @@
 #include "Network/API.h"
 #include "script/Script.h"
 #include "MessageIdentifiers.h"
+#include "Network/PacketIds2008.h"
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "Network/NetworkSettings.h"
 #include "v8datamodel/Message.h"
@@ -127,7 +128,7 @@ namespace RBX
 		{
 			RakNet::BitStream bitStream;
 
-			bitStream << (unsigned char)0x4b;
+			bitStream << (unsigned char)ID_SET_GLOBALS;
 			bitStream << Guid::getLocalScope().toString();
 
 			std::vector<Instance*>::iterator end = replicationContainers.end();
@@ -149,7 +150,7 @@ namespace RBX
 
 			switch (packet->data[0])
 			{
-				case 0x4c: // ID_REQUEST_CHARACTER (2008 numbering)
+				case ID_REQUEST_CHARACTER:
 				{
 					try
 					{

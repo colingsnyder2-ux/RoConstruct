@@ -20,7 +20,6 @@ namespace RBX
 
 	extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkToPoint;     // 0097a4cc
 	extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propWalkDirection;   // 0097a4e8
-	extern Reflection::PropDescriptor<Humanoid, float> propWalkRotationalVelocity; // 0097a2d8
 	extern Reflection::PropDescriptor<Humanoid, bool> propJump;                    // 0097a26c
 	extern Reflection::PropDescriptor<Humanoid, G3D::Vector3> propTargetPoint;     // 0097a4b0
 	extern Reflection::PropDescriptor<Humanoid, bool> propSit;                     // 0097a3ec
@@ -31,8 +30,6 @@ namespace RBX
 	static Reflection::BoundFuncDesc<Humanoid, void(float), 1> func_TakeDamage(&Humanoid::takeDamage, "TakeDamage",
 	    "amount",
 	    Reflection::FunctionDescriptor::NeedTrustedCaller); // 0097a288
-	extern Reflection::BoundFuncDesc<Humanoid, void(G3D::Vector3, boost::shared_ptr<Instance>), 2>
-	    func_MoveTo; // 0097a408
 
 	Humanoid::Humanoid()
 	    : health(100.0f),

@@ -39,11 +39,9 @@ namespace RBX
 	{
 		ATL::CCritSecLock lock(criticalSection);
 		MSG message;
-		for (;;)
+		for (HWND window = m_hWnd; ::PeekMessage(&message, window, WM_USER + 101, WM_USER + 101, PM_REMOVE);
+		    window = m_hWnd)
 		{
-			HWND window = m_hWnd;
-			if (!::PeekMessage(&message, window, WM_USER + 101, WM_USER + 101, PM_REMOVE))
-				break;
 			delete reinterpret_cast<EventDataBase*>(message.lParam);
 		}
 		handled = FALSE;

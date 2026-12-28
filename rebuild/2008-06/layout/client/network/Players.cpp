@@ -6,6 +6,7 @@
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
+#include "Network/PacketIds2008.h"
 #include "v8tree/PropertyChanged.h"
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/Lighting2008.h"
@@ -26,7 +27,7 @@ namespace RBX
 				throw std::runtime_error("No local Player to chat from");
 
 			RakNet::BitStream bitStream;
-			bitStream << (unsigned char)0x51; // ID_CHAT_ALL (2008 numbering: ID_DATA is 0x4e, ID_PHYSICS 0x50)
+			bitStream << (unsigned char)ID_CHAT_ALL;
 
 			Guid::Data data;
 			localPlayer->getGuid().extract(data);
@@ -396,7 +397,7 @@ namespace RBX
 		{
 			switch (packet->data[0])
 			{
-				case 0x51: // ID_CHAT_ALL (2008 numbering)
+				case ID_CHAT_ALL:
 					try
 					{
 						RakNet::BitStream inBitstream(packet->data, packet->length, false);
@@ -436,7 +437,7 @@ namespace RBX
 					}
 					return false;
 
-				case 0x52: // abuse report (2008 numbering)
+				case ID_REPORT_ABUSE:
 					try
 					{
 						if (abuseReporter)
@@ -500,7 +501,7 @@ namespace RBX
 					throw std::runtime_error("Can't report abuse: Not in a networked game");
 
 				RakNet::BitStream bitStream;
-				bitStream << (unsigned char)0x52; // ID_REPORT_ABUSE (2008 numbering, FilePacketLogger 004aae00)
+				bitStream << (unsigned char)ID_REPORT_ABUSE;
 				bitStream << (localPlayer ? localPlayer->getUserID() : 0);
 				bitStream << (player ? player->getUserID() : 0);
 				bitStream << comment;

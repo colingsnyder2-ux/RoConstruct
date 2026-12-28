@@ -12,6 +12,7 @@
 #include "Network/NetworkSettings.h"
 #include "Network/Players.h"
 #include "MessageIdentifiers.h"
+#include "Network/PacketIds2008.h"
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/Hopper.h"
 #include "v8datamodel/JointsService.h"
@@ -32,19 +33,6 @@ namespace RBX
 {
 	namespace Network
 	{
-		// Packet ids, 2008 numbering.
-		enum
-		{
-			ID_SET_GLOBALS = 0x4b,
-			ID_REQUEST_CHARACTER = 0x4c,
-			ID_DICTIONARIES = 0x4d,
-			ID_DATA = 0x4e,
-			ID_REQUEST_MARKER = 0x4f,
-			ID_PHYSICS = 0x50,
-			ID_CHAT_ALL = 0x51,
-			ID_REPORT_ABUSE = 0x52
-		};
-
 		// ReplicatorMarker.h keeps it unit-local, so the signal is redeclared here (same descriptor, "Received").
 		static Reflection::SignalDesc<Marker, void(void)> event_Returned("Received");
 
