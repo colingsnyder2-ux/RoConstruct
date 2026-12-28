@@ -4,13 +4,13 @@
 #include "util/LDrawParser.h"
 #include "util/LDrawEntities.h"
 #include <fstream>
+#include "ContentPaths.h"
 
 namespace RBX
 {
 	namespace LDraw2Lua
 	{
 		extern std::auto_ptr<LDraw2RobloxMapRoot> currentMap;
-		std::string resolveMapPath(const char*);
 
 		LDrawParser::LDrawParser(const char* path) : fileName(path)
 		{

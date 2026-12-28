@@ -25,6 +25,7 @@
 #include "v8xml/SerializerV2.h"
 #include "tool/DecalTool.h"
 #include "v8datamodel/JointsService.h"
+#include "WorkspaceSiteChecks.h"
 
 namespace RBX
 {

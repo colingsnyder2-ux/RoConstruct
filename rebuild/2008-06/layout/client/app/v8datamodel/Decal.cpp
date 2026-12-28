@@ -11,6 +11,7 @@
 #include "script/ScriptContext.h"
 #include "util/Sound.h"
 #include "AppDraw/DrawAdorn.h"
+#include "rbxview/TextureProxyFactory.h"
 
 namespace RBX
 {
@@ -117,7 +118,6 @@ namespace RBX
 	}
 }
 
-RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
 extern "C" float g_009326f8;
 
 namespace RBX

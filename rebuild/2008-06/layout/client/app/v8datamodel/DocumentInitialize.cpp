@@ -16,6 +16,7 @@
 #include "ClipboardVerbs.h"
 #include "InsertDecal.h"
 #include "InsertObject.h"
+#include "CameraHistory.h"
 using namespace RBX;
 
 class ReportAbuseVerb : public Verb
@@ -155,7 +156,7 @@ void CRobloxDoc::initializeCommands()
 		std::string documentName((m_strTitle.*convert)());
 		dm->setName(documentName);
 	}
-	reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs).reset(new StandardVerbs(dm.get()));
+	standardVerbs.reset(new StandardVerbs(dm.get()));
 	ownedVerbs.push_back(new ReportAbuseVerb(this, static_cast<VerbContainer*>(dm.get())));
 	ownedVerbs.push_back(new ExitCommand(this, static_cast<VerbContainer*>(dm.get())));
 	ownedVerbs.push_back(new FixedCameraCommand(workspace->getWorkspace()));
@@ -168,14 +169,14 @@ void CRobloxDoc::initializeCommands()
 	ownedVerbs.push_back(new CameraCenterCommand(workspace->getWorkspace()));
 	ownedVerbs.push_back(new CameraZoomExtentsCommand(workspace->getWorkspace()));
 	ownedVerbs.push_back(new CameraModelViewCommand(workspace->getWorkspace()));
-	bindExisting(ID_EDIT_CLEAR, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->deleteSelection);
-	bindExisting(ID_EDIT_SELECT_ALL, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->selectAll);
-	bindExisting(0x8005, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->duplicate);
-	bindExisting(0x8011, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->allCanSelect);
-	bindExisting(0x8010, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->canNotSelect);
-	bindExisting(0x80d8, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->join);
-	bindExisting(0x80d4, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->forceAssertion);
-	bindExisting(0x80d5, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->engineStats);
+	bindExisting(ID_EDIT_CLEAR, &standardVerbs->deleteSelection);
+	bindExisting(ID_EDIT_SELECT_ALL, &standardVerbs->selectAll);
+	bindExisting(0x8005, &standardVerbs->duplicate);
+	bindExisting(0x8011, &standardVerbs->allCanSelect);
+	bindExisting(0x8010, &standardVerbs->canNotSelect);
+	bindExisting(0x80d8, &standardVerbs->join);
+	bindExisting(0x80d4, &standardVerbs->forceAssertion);
+	bindExisting(0x80d5, &standardVerbs->engineStats);
 	{
 		const Name& name = Name::lookup("Group");
 		commandNames[0x8039] = &name;
@@ -212,8 +213,8 @@ void CRobloxDoc::initializeCommands()
 		const Name& name = Name::lookup("SelectionDown");
 		commandNames[0x8058] = &name;
 	}
-	bindExisting(0x80aa, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolModelSetFront);
-	bindExisting(0x80ab, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolModelSetPrimaryPart);
+	bindExisting(0x80aa, &standardVerbs->toolModelSetFront);
+	bindExisting(0x80ab, &standardVerbs->toolModelSetPrimaryPart);
 	bindOwned(ID_EDIT_CUT, new CutVerb(dm.get()));
 	bindOwned(ID_EDIT_COPY, new CopyVerb(dm.get()));
 	bindOwned(ID_EDIT_PASTE, new PasteVerb(dm.get(), false));
@@ -222,26 +223,26 @@ void CRobloxDoc::initializeCommands()
 	bindOwned(0x80ee, new InsertTexture(dm.get()));
 	bindOwned(0x807f, new InsertObject(dm.get()));
 	bindOwned(0x8107, new InsertService(dm.get()));
-	bindExisting(0x800d, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->clearStarterpack);
-	bindExisting(0x800e, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->clearBackpack);
+	bindExisting(0x800d, &standardVerbs->clearStarterpack);
+	bindExisting(0x800e, &standardVerbs->clearBackpack);
 	{
 		const Name& name = Name::lookup("FillTool");
 		commandNames[0x8040] = &name;
 	}
 	const Name& name = Name::lookup("DropperTool");
 	commandNames[0x8041] = &name;
-	bindExisting(0x8063, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolArrow);
-	bindExisting(0x8065, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolResize);
-	bindExisting(0x8067, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolAxisMove);
-	bindExisting(0x8073, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolLock);
-	bindExisting(0x8074, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolAnchor);
-	bindExisting(0x8077, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolGlue);
-	bindExisting(0x8078, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolFlat);
-	bindExisting(0x8079, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolWeld);
-	bindExisting(0x80a7, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolStuds);
-	bindExisting(0x80a8, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolInlet);
-	bindExisting(0x807b, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolRightMotor);
-	bindExisting(0x807c, &reinterpret_cast<boost::scoped_ptr<StandardVerbs>&>(standardVerbs)->toolHinge);
+	bindExisting(0x8063, &standardVerbs->toolArrow);
+	bindExisting(0x8065, &standardVerbs->toolResize);
+	bindExisting(0x8067, &standardVerbs->toolAxisMove);
+	bindExisting(0x8073, &standardVerbs->toolLock);
+	bindExisting(0x8074, &standardVerbs->toolAnchor);
+	bindExisting(0x8077, &standardVerbs->toolGlue);
+	bindExisting(0x8078, &standardVerbs->toolFlat);
+	bindExisting(0x8079, &standardVerbs->toolWeld);
+	bindExisting(0x80a7, &standardVerbs->toolStuds);
+	bindExisting(0x80a8, &standardVerbs->toolInlet);
+	bindExisting(0x807b, &standardVerbs->toolRightMotor);
+	bindExisting(0x807c, &standardVerbs->toolHinge);
 }
 
 InsertDecal::InsertDecal(DataModel* dm, const char* name) : EditSelectionVerb(std::string(name), dm) {}
@@ -282,8 +283,6 @@ namespace RBX
 	{
 		return name;
 	}
-
-	void recordCameraHistory(const char*, const Instance*);
 }
 
 // Returns the single selected object, else Workspace if nothing is selected, else null.

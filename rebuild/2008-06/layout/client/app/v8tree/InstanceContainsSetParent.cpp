@@ -3,16 +3,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define ROC_CHILDADDED_IMPLICIT_COPY
 #include "v8tree/InstanceEvents.h"
+#include "v8tree/ChildRemovedEvent.h"
 
 namespace RBX
 {
-	struct ChildRemoved
-	{
-		boost::shared_ptr<Instance> child;
-
-		ChildRemoved(Instance* value) : child(shared_from(value)) {}
-	};
-
 	// Returns true if the given instance is this one or inside it.
 	bool Instance::contains(const Instance* child) const
 	{

@@ -21,6 +21,9 @@
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
 #include "ActiveDocView.h"
+#include "LogReports.h"
+#include "ActiveDocument.h"
+#include "ApplicationBaseUrl.h"
 
 IMPLEMENT_DYNCREATE(CRobloxDoc, CDocument)
 
@@ -66,9 +69,6 @@ ON_COMMAND(0x8108, OnToolsTestStartServer)
 ON_COMMAND(0x8109, OnToolsTestStartPlayer)
 ON_UPDATE_COMMAND_UI(0x8109, OnUpdateAlwaysEnable)
 END_MESSAGE_MAP()
-
-void reportDocumentException(const std::exception&);
-CString applicationBaseUrl();
 
 // Saves the place to a temporary test file and returns its path.
 static CString copyDocument(CRobloxDoc* doc, const char* suffix)

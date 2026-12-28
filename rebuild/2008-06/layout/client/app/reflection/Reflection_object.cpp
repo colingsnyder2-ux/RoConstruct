@@ -7,6 +7,7 @@
 #include "v8datamodel/DebugSettings.h"
 #include "v8datamodel/Feature.h"
 #include "v8datamodel/SpecialShape.h"
+#include "reflection/PropertyRegistry.h"
 
 namespace RBX
 {
@@ -56,11 +57,7 @@ namespace RBX
 		bool ClassDescriptor::lockedDown = false;
 
 		// INFERRED: 0056ff60, the registry of all ClassDescriptors (accessor called for begin and again for end).
-		std::vector<ClassDescriptor*>& allClassDescriptors();
 		// INFERRED: 004a7d00 once-init + 004a7ca0 accessor of the Descriptor registry.
-		void initPropertyRegistry();
-		std::vector<PropertyDescriptor*>& allPropertyDescriptors();
-		extern boost::once_flag propertyRegistryOnce;
 	}
 
 	namespace Network

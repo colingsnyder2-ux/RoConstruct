@@ -9,6 +9,7 @@
 #include "v8datamodel/DataModel.h"
 #include "gui/Gui.h"
 #include "AppLeaves2008/DHTMLWindow2008.h"
+#include "LuaAtomicClassTags.h"
 
 using namespace RBX;
 using namespace RBX::Lua;

@@ -5,13 +5,13 @@
 #include "v8datamodel/Workspace.h"
 #include "StandardVerbs.h"
 #include "util/Sound.h"
+#include "CameraHistory.h"
 
 namespace RBX
 {
 	char sFillTool[] = "Fill";
 	char sDropperTool[] = "Dropper";
 	char sModelSetPrimaryPartTool[] = "ModelSetPrimaryPart";
-	void recordCameraHistory(const char*, const Instance*);
 
 	const std::string FillTool::getCursorName() const
 	{

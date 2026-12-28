@@ -25,16 +25,8 @@
 #include "ViewNew/WedgeMesh.h"
 #include "ViewNew/HeadMesh.h"
 #include "ViewNew/TorsoMesh.h"
-
-// INFERRED: path-helper spellings; original direct callees 0055d0b0/0055c4c0.
-namespace RBX
-{
-	namespace LDraw2Lua
-	{
-		std::string resolveMapPath(const char*);
-		std::string originalAssetFolder();
-	}
-} // 0055d0b0 / 0055c4c0 (LDrawPath.cpp)
+#include "ContentPaths.h"
+#include "rbxview/TextureProxyFactory.h"
 
 static const char* const imageExtensions[] = {"JPG", "BMP", "TGA", "PCX", "ICO", "PNG", "PPM", "PPM"};
 static const char materialTemplate[] =
@@ -191,18 +183,9 @@ namespace RBX
 			workspaceDescendentAddedConnection = Instance::event_descendentAdded.connect(
 			    dm->getWorkspace(), boost::bind(&ViewRbxGfx::onWorkspaceDescendentAdded, this, _1), 10);
 		}
-	}
-}
 
 // INFERRED: original relocations 0055d0b0 / 00551920 / 00551a30; descriptive names only.
 
-RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
-RBX::TextureProxyBase* createStripTexture(G3D::TextureManager*, const std::string&);
-
-namespace RBX
-{
-	namespace ViewNew
-	{
 		// Loads the shared part textures.
 		MaterialFactory::MaterialFactory(G3D::TextureManager* textureManager)
 		{

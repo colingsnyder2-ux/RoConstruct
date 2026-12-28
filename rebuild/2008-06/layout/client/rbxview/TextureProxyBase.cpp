@@ -3,6 +3,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "RenderLib/TextureProxy2008.h"
 #include "RenderLib/Material2008.h" // completes RenderBase::MaterialBase (needs the Ogre 1.4.5 client headers)
+#include "rbxview/TextureProxyFactory.h"
+#include "GlobalSettingsValues.h"
 
 namespace RBX
 {
@@ -55,8 +57,6 @@ void RBX::TextureProxyBase::setFloatProperty(float value)
 
 namespace RBX
 {
-	extern int renderMode;
-
 	namespace RenderBase
 	{
 		// Creates a material for the current render mode.

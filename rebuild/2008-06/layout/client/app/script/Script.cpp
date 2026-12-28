@@ -7,6 +7,7 @@
 #include "v8datamodel/Feature.h"
 #include "LuaBridge2008/LuaArguments2008.h"
 #include "LuaBridge2008/LuaEnumBridge2008.h"
+#include "ApplicationBaseUrl.h"
 
 namespace RBX
 {

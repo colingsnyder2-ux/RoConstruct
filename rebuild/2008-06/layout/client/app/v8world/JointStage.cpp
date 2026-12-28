@@ -9,6 +9,7 @@
 #include "v8world/ClumpStage2008.h"
 #include <vector>
 #include <intrin.h>
+#include "v8world/JointSort.h"
 
 namespace RBX
 {
@@ -217,12 +218,6 @@ namespace RBX
 
 		return 0;
 	}
-
-	class JointSort
-	{
-	public:
-		static bool lighterJoint(const Joint* a, const Joint* b);
-	};
 
 	// Orders joints by type, then part size, then GUID.
 	bool JointSort::lighterJoint(const Joint* j0, const Joint* j1)

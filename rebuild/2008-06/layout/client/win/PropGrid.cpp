@@ -12,6 +12,7 @@
 #include "v8datamodel/Selection.h"
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
 #include "v8tree/PropertyChanged.h"
+#include "CameraHistory.h"
 
 namespace RBX
 {
@@ -24,8 +25,6 @@ namespace RBX
 			return getValue(a) == getValue(b);
 		}
 	}
-
-	void recordCameraHistory(const char* name, const Instance* context);
 }
 
 template <>

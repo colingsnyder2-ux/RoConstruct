@@ -5,6 +5,7 @@
 #include "ProfiledRakPeer.h"
 #include "util/Profiling.h"
 #include <boost/thread/tss.hpp>
+#include "GlobalSettingsValues.h"
 
 bool ProfiledRakPeer::RunUpdateCycle()
 {
@@ -15,7 +16,6 @@ bool ProfiledRakPeer::RunUpdateCycle()
 namespace RBX
 {
 	// INFERRED name; double at 0094f638, initial 0.01.
-	extern double profilerBucketTimeSpan;
 
 	namespace Profiling
 	{

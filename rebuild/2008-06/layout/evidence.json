@@ -1366,7 +1366,7 @@
    "rebuild/2008-06/native-classes/AutoRecover_00543640.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/I{headers}/variants/ms1 /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Mouse.cpp": {
@@ -12721,7 +12721,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/DocumentInitialize.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_trim_DocumentInitialize.cpp",
   "build": {
-   "flags": "/I{headers}/variants/std-noinline-string /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/crobloxdoc-verbs /I{headers}/variants/std-noinline-string /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/libraries/xtp/Source/CommandBars/XTPControlButtonDtor.cpp": {

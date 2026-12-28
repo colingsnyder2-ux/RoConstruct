@@ -14,6 +14,7 @@
 #include "Network/Players.h"
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/Workspace.h"
+#include "CameraHistory.h"
 
 namespace RBX
 {
@@ -263,8 +264,6 @@ namespace RBX
 	}
 
 	// RootInstance::insertInstances.
-
-	void recordCameraHistory(const char* name, const Instance* context);
 
 	// Sorts inserted objects by type and routes each to the right parent and placement.
 	void RootInstance::insertInstances(const std::vector<boost::shared_ptr<Instance> >& instances,

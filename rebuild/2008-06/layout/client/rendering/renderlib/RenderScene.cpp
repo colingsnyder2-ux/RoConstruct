@@ -7,6 +7,7 @@
 #include "AppUnit500/RenderSpecData.h"
 #include <G3D/RegistryUtil.h>
 #include "RenderLib/TextureProxy2008.h"
+#include "ContentPaths.h"
 
 void countSounds(const std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >& sounds,
     size_t& numSounds, size_t& numUnusedSounds);
@@ -839,11 +840,6 @@ namespace RBX
 				G3D::Vector3 direction = lighting->shadowedLightArray[0].position.xyz();
 			}
 		}
-	}
-
-	namespace LDraw2Lua
-	{
-		std::string originalAssetFolder();
 	}
 }
 

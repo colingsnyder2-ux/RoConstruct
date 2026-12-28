@@ -8,16 +8,11 @@
 #include "v8world/Primitive2008.h"
 #define NATIVE_CLUMP_DECL
 #include "v8world/AssemblyLayout.h"
+#include "v8world/JointSort.h"
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}
 
 namespace RBX
 {
-	class JointSort
-	{
-	public:
-		static bool lighterJoint(const Joint* a, const Joint* b);
-	};
-
 	// Returns the other primitive of p's lightest upstream joint, or NULL.
 	Primitive* TreeStage::ascend(int side, Primitive* p, Joint*& lightest, int& lightestSide)
 	{

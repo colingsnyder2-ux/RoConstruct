@@ -22,6 +22,10 @@ extern "C" const CLSID CLSID_BrowserViewExternal = {
 
 #include "CApp2008.h"
 #include <shlguid.h>
+#include "LogReports.h"
+#include "WorkspaceSiteChecks.h"
+#include "ActiveDocument.h"
+#include "ApplicationBaseUrl.h"
 
 // Reports which scripting safety options the control supports.
 template <class T, DWORD Supported>
@@ -73,10 +77,6 @@ HRESULT __stdcall IObjectSafetyRobloxImpl<T, Supported>::SetInterfaceSafetyOptio
 	currentSafety = (currentSafety & ~mask) | (mask & enabled);
 	return S_OK;
 }
-
-HRESULT validateWorkspaceSiteZone(const wchar_t*, DWORD);
-HRESULT reportWorkspaceSiteError(REFCLSID, const char*, HRESULT);
-extern const CLSID workspaceSiteErrorContext;
 
 // Checks that the hosting page's URL is from a trusted site.
 template <class T, DWORD Supported>
@@ -176,8 +176,6 @@ template class IObjectSafetyRobloxImpl<CWorkspace, INTERFACESAFE_FOR_UNTRUSTED_C
 #include "v8datamodel/ChangeHistoryService.h"
 #include "v8datamodel/Feature.h"
 #include "util/Sound.h"
-
-CString applicationBaseUrl();
 
 BEGIN_MESSAGE_MAP(CRobloxApp, CWinApp)
 ON_COMMAND(ID_APP_ABOUT, OnAppAbout)
@@ -535,9 +533,6 @@ void CRobloxApp::initializeSettings()
 CRobloxModule _AtlModule; // 0096dbb4
 CRobloxApp theApp;
 
-extern CRobloxDoc* activeRobloxDoc; // 0096c238 (ActiveDocumentData.cpp)
-void setActiveDocument(bool active, CRobloxDoc* document); // 00405aa0 (ActiveDocument.cpp)
-
 boost::scoped_ptr<std::exception> pendingPlayError; // 0096dcf4
 
 void reportViewException(const std::exception& e)
@@ -822,8 +817,6 @@ void CRobloxDHtmlDialog::WindowClosing(BOOL, BOOL* cancel)
 	else
 		OnCancel();
 }
-
-void reportDocumentException(const std::exception& error); // 00428850 (DocumentException.cpp)
 
 // Registers the place, browser and script document templates.
 CIDEDocManager::CIDEDocManager(bool noStartPage)

@@ -14,10 +14,11 @@
 #include "humanoid/Humanoid2008.h"
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/Workspace.h"
+#include "rbxview/TextureProxyFactory.h"
+#include "rbxview/ViewNewPartMeshTables.h"
 
 // INFERRED: helper/global names; target calls 00551920 / 005ef840 and global 00972878. 00551730 is RenderBase::createMaterial.
 
-extern RBX::TextureProxyBase* createPartTexture(G3D::TextureManager*, const std::string&, bool);
 extern std::string migrateAtlas(std::string, const RBX::Name&, bool, float);
 // INFERRED name: float 009326f8 scaling clothing textures, halved by createRenderer on low video memory.
 extern "C" float g_009326f8;
@@ -685,9 +686,6 @@ namespace RBX
 		Texture::~Texture() {}
 
 		// Cube-net tables for the clothing textures
-		extern const float atlasRects[72];
-		extern const int torsoIndices[6], leftArmIndices[6], rightArmIndices[6], leftLegIndices[6], rightLegIndices[6];
-		extern const int torsoFlags[6], leftArmFlags[6], rightArmFlags[6], leftLegFlags[6], rightLegFlags[6];
 		G3D::ReferenceCountedPointer<RenderBase::Mesh> createSpecialBrick(const G3D::Vector3& size,
 		    RenderSurfaceTypes surfaceTypes, BrickColor color, const int* indices, const float* rectangles,
 		    const int* flags, float margin);

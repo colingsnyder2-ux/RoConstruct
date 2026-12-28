@@ -13,6 +13,7 @@
 // INFERRED: helper names/signatures from resolve analog; require original reference proof.
 #include "v8datamodel/BrickColor.h"
 #include <leaves2008/StandardOut2008.h>
+#include "GlobalSettingsValues.h"
 
 // Halves a one-pixel-wide or tall image for mipmapping.
 static void halve1Dimage_ubyte(GLint components, GLuint width, GLuint height, const GLubyte* dataIn, GLubyte* dataOut,
@@ -126,7 +127,6 @@ namespace RBX
 {
 	namespace RenderNew
 	{
-		extern bool shadeGroupCreated;
 		bool loadTexture(const std::string&, Ogre::Image&);
 		int __fastcall nextPowerOfTwo(int);
 

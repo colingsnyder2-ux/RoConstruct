@@ -16,6 +16,9 @@
 #include "Network/Players.h"
 #include "ViewG3D2008/ViewG3D2008.h"
 #include "Network/Client2008.h"
+#include "CameraHistory.h"
+#include "ActiveDocument.h"
+#include "ApplicationBaseUrl.h"
 
 inline const RBX::Name& RBX::Verb::getName() const
 {
@@ -106,8 +109,6 @@ void CRobloxView::OnInitialUpdate()
 		reportViewException(error);
 	}
 }
-
-void setActiveDocument(bool active, CRobloxDoc* document);
 
 IMPLEMENT_DYNCREATE(CRobloxView, CView)
 
@@ -389,7 +390,6 @@ void CRobloxView::insertFromFile(int mode)
 }
 
 // Builds the site address, appends a path and opens the popup window for it.
-CString applicationBaseUrl();
 class CBrowserView;
 CBrowserView* showBrowserPopup(RECT, CWnd*, CString, IDispatch*);
 
@@ -483,11 +483,6 @@ void use()
 
 using namespace RBX;
 void __cdecl collectSelection(XmlElement*, boost::shared_ptr<Instance>);
-
-namespace RBX
-{
-	void recordCameraHistory(const char*, const Instance*);
-}
 
 // Serializes the selection to XML on the clipboard.
 void CopyVerb::doIt(IDataState*)

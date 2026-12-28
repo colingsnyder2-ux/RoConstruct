@@ -10,6 +10,7 @@
 #include "script/ScriptContext.h"
 #include "util/MeshIdType.h"
 #include <atlsafe.h>
+#include "LogReports.h"
 #include "reflection/signal.inl"
 
 namespace RBX
@@ -109,7 +110,6 @@ namespace RBX
 }
 
 void __cdecl valueToVariant(RBX::Reflection::Value*, VARIANT*);
-HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const std::exception&);
 
 // COM entry point that calls the wrapped Lua function with the variant args and returns its result.
 STDMETHODIMP CLuaFunction::Call(VARIANT arg1, VARIANT arg2, VARIANT arg3, VARIANT arg4, VARIANT* result)

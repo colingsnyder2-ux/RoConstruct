@@ -5,6 +5,7 @@
 #include "v8datamodel/DataModel.h"
 #include "AppUnit5F0_2008/RealTime2008.h"
 #include <boost/thread/xtime.hpp>
+#include "GlobalSettingsValues.h"
 #include "reflection/signal.inl"
 
 namespace RBX
@@ -158,8 +159,6 @@ namespace RBX
 		runViewValid(view);
 		views.erase(view);
 	}
-
-	extern bool throttleAt30Fps; // 00946790 (defined with the DebugSettings rows)
 
 	// Run thread loop: steps the data model, raises events and paces to the frame rate.
 	void RunService::runProc(boost::shared_ptr<DataModel> dataModel)

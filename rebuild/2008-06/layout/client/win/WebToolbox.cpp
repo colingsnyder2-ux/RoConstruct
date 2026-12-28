@@ -2,8 +2,7 @@
 // The embedded web page toolbox panel in Studio.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CWebToolbox.h"
-
-CString applicationBaseUrl();
+#include "ApplicationBaseUrl.h"
 
 IMPLEMENT_DYNCREATE(CWebToolbox, CSecureHtmlView)
 

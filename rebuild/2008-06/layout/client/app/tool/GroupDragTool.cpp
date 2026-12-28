@@ -12,11 +12,10 @@
 #include "util/Units.h"
 #include "v8datamodel/Selection.h"
 #include "AppUnit664/HumanoidForceLimits.h"
+#include "CameraHistory.h"
 
 namespace RBX
 {
-	void recordCameraHistory(const char*, const Instance*);
-
 	char sGroupDragTool[] = "GroupDragTool";
 
 	template <>

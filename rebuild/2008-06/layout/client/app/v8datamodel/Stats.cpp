@@ -5,6 +5,7 @@
 #include "util/Log.h"
 #include "util/Profiling.h"
 #include "script/Script.h"
+#include "GlobalSettingsValues.h"
 
 namespace RBX
 {
@@ -173,7 +174,6 @@ namespace RBX
 	}
 
 	// INFERRED: process-wide profiling window, double at 0094f640 (.data, initial 3.0); no header declares it (the same
-	extern double profilerWindow;
 }
 
 // Refreshes the item's value and text from the profiler.

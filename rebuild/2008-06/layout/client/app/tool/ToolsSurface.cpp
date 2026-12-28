@@ -23,6 +23,8 @@
 #include "tool/DragTool.h"
 #include "v8datamodel/Explosion.h"
 #include "humanoid/Humanoid2008.h"
+#include "CameraHistory.h"
+#include "tool/HandleHitTest.h"
 
 namespace RBX
 {
@@ -35,7 +37,6 @@ namespace RBX
 	SurfaceTool::SurfaceTool(Workspace* workspace) : MouseCommand(workspace), surface(NULL) {}
 
 	bool hitMoveHandles(const Extents&, const G3D::Ray&, G3D::Vector3&, NormalId&);
-	void recordCameraHistory(const char*, const Instance*);
 
 	template <>
 	const Name& Named<ArrowToolBase, sAxisMoveTool>::getName() const
@@ -203,13 +204,6 @@ namespace RBX
 		}
 		return this;
 	}
-
-	class HandleHitTest
-	{
-	public:
-		static bool hitTestHandleLocal(
-		    const Extents&, const G3D::CoordinateFrame&, const G3D::Ray&, G3D::Vector3&, NormalId&);
-	};
 
 	// Finds the selected part whose resize handle is under the mouse.
 	void ResizeTool::findTargetPV(const UIEvent& inputObject)

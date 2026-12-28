@@ -25,6 +25,7 @@
 #include "util/Object.h"
 #include "v8datamodel/DataModel.h"
 #include "util/Http.h"
+#include "CameraHistory.h"
 #include "util/Object.inl"
 
 // Returns whether undo is possible and the name of the step.

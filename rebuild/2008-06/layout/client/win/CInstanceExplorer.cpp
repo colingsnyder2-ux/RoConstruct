@@ -14,6 +14,7 @@
 #include "v8datamodel/Workspace.h"
 #include "CInsertObjectDialog.h"
 #include "util/scopedassign.h"
+#include "CameraHistory.h"
 
 IMPLEMENT_DYNCREATE(CInstanceExplorer, CXTPReportView)
 
@@ -134,8 +135,6 @@ namespace RBX
 	{
 		return name;
 	}
-
-	void recordCameraHistory(const char*, const Instance*);
 }
 
 static ContentId registerImageFile(const char* path)

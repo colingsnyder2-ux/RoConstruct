@@ -2,6 +2,7 @@
 // Builds beveled brick meshes with surface textures and shadow boxes, and caches them.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "ViewNewBrickBuild2008/BrickMeshCache2008.h"
+#include "GlobalSettingsValues.h"
 
 // 0094065c (INFERRED name): a second bevel switch set together with useBevels.
 bool bevelsRequested = true;
@@ -57,16 +58,9 @@ static void appendQuad(std::vector<unsigned short>& indices, int a, int b, int c
 
 namespace RBX
 {
-	extern bool shadowsEnabled; // 0096de64 (INFERRED name)
-	extern int renderMode; // 00942ec4 (INFERRED name): createMaterial 00551730 builds RenderNew materials when it is 0
-
 	namespace ViewNew
 	{
 		using namespace G3D;
-
-		extern bool buildingBevel; // 0097275c (INFERRED name)
-		extern float currentBevel; // 00972758 (INFERRED name)
-		extern bool useBevels;
 
 		// 004d71a0 (INFERRED name)
 		void setUseBevels(bool value)

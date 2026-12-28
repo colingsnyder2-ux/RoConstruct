@@ -4,14 +4,7 @@
 #include "GuiHud2008/GuiBuilder2008.h"
 #include <boost/algorithm/string/trim.hpp>
 #include "v8xml/XmlSerializer.h"
-
-namespace RBX
-{
-	namespace LDraw2Lua
-	{
-		std::string resolveMapPath(const char*);
-	}
-}
+#include "ContentPaths.h"
 
 static const RBX::Name& utterance = RBX::Name::declare("utterance", -1);
 

@@ -16,6 +16,9 @@
 #include "reflection/signal.inl"
 #include "AppLeaves2008/DHTMLWindowService2008.h"
 #include "AppLeaves2008/DHTMLWindow2008.h"
+#include "InstanceGuidRegistry.h"
+#include "GlobalSettingsValues.h"
+#include "v8tree/ChildRemovedEvent.h"
 
 namespace RBX
 {
@@ -120,13 +123,6 @@ bool RBX::Instance::isDescendentOf(RBX::Instance const* node) const
 
 namespace RBX
 {
-	struct ChildRemoved
-	{
-		boost::shared_ptr<Instance> child;
-
-		ChildRemoved(Instance* value) : child(shared_from(value)) {}
-	};
-
 	// Detaches and releases all children before destruction.
 	void Instance::predelete()
 	{
@@ -223,8 +219,6 @@ namespace RBX
 		}
 		return "";
 	}
-
-	extern long instanceCount;
 
 	Instance::Instance() : parent(0), name("Instance"), archivable(true)
 	{

@@ -3,6 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8tree/Instance.h"
 #include "util/GuidRegistry.h"
+#include "InstanceGuidRegistry.h"
 
 const RBX::Name* localScope = NULL;
 LONG nextIndex = 0;
@@ -101,10 +102,6 @@ namespace RBX
 	{
 		return this->data.readableString(4);
 	}
-
-	extern GuidRegistry* guidRegistry;
-	extern boost::once_flag guidRegistryInitialized;
-	void initializeGuidRegistry();
 
 	// Records this instance in the registry under its id, once.
 	template<class T>

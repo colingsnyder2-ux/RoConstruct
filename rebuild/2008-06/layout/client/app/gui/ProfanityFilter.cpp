@@ -5,14 +5,10 @@
 #include <boost/algorithm/string.hpp>
 #include <fstream>
 #include "Network/Server2008.h"
+#include "ContentPaths.h"
 
 namespace RBX
 {
-	namespace LDraw2Lua
-	{
-		std::string resolveMapPath(const char*);
-	}
-
 	bool WordList::ContainsProfanity(std::string word)
 	{
 		boost::algorithm::to_lower(word);

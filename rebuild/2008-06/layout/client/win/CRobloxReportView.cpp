@@ -8,6 +8,7 @@
 #include "util/RunStateOwner.h"
 #include "CRobloxDoc.h"
 #include "CRobloxReportSubViews.h"
+#include "ActiveDocument.h"
 
 IMPLEMENT_DYNAMIC(CRobloxReportView, CXTPReportView)
 
@@ -301,8 +302,6 @@ CString CRobloxReportView::CStatsItemRecord::CValueItem::GetCaption(CXTPReportCo
 // INFERRED: RBX::ServiceProvider::newIndex() is a static member (SAIXZ, no this), so a plain cdecl extern stands in for it.
 
 #pragma float_control(pop)
-
-void setActiveDocument(bool active, CRobloxDoc* document);
 
 IMPLEMENT_DYNCREATE(CRobloxReportDocView, CRobloxReportView)
 

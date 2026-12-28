@@ -8,6 +8,7 @@
 #include <setupapi.h>
 #include "util/Sound.h"
 #include "CRenderSettings.h"
+#include "GlobalSettingsValues.h"
 
 namespace RBX
 {
@@ -16,10 +17,6 @@ namespace RBX
 	extern Reflection::PropDescriptor<DebugSettings, bool> prop_DistributedPhysics;
 
 	// INFERRED: process-wide settings read by these accessors.
-	extern bool distributedPhysics;
-	extern bool throttleAt30Fps;
-	extern double profilerWindow;
-	extern double profilerBucketTimeSpan;
 
 	double DebugSettings::getProfilerWindow() const
 	{

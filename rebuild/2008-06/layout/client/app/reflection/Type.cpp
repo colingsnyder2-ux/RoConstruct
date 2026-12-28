@@ -4,6 +4,7 @@
 #include "reflection/property.h"
 #include "luafunction-threadref/script/ThreadRef.h"
 #include "CPropGrid.h"
+#include "reflection/PropertyRegistry.h"
 
 namespace RBX
 {

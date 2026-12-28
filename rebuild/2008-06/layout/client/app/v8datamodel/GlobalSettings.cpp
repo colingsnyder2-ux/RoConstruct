@@ -5,6 +5,7 @@
 #include "metadata-load/v8xml/SerializerV2.h"
 #include <fstream>
 #include "CRenderSettings.h"
+#include "GlobalSettingsValues.h"
 
 namespace RBX
 {

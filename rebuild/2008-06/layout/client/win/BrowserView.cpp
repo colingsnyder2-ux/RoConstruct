@@ -8,8 +8,8 @@
 #include "CBrowserDoc.h"
 #include <SensAPI.h>
 #include "util/Http.h"
+#include "ApplicationBaseUrl.h"
 
-CString applicationBaseUrl();
 void __cdecl InitializeIcons(CXTPImageManager* imageManager);
 
 IMPLEMENT_DYNCREATE(CBrowserView, CSecureHtmlView)

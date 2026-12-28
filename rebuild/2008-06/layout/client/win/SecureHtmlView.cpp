@@ -6,6 +6,7 @@
 #include <atlutil.h>
 #include "util/Http.h"
 #include <G3D/format.h>
+#include "ApplicationBaseUrl.h"
 
 HRESULT __cdecl checkDialogUrl(const char* url);
 bool __cdecl isAdSyndicator(const char* url);
@@ -50,8 +51,6 @@ void CSecureHtmlView::OnBeforeNavigate2(
 	if (strlen(targetFrameName) == 0 && checkDialogUrl(url) != S_OK && !isAdSyndicator(url))
 		*cancel = TRUE;
 }
-
-CString applicationBaseUrl();
 
 // True if the site reports the host as an ad syndicator.
 bool isAdSyndicator(const char* address)

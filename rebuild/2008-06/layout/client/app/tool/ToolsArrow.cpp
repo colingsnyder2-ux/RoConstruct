@@ -15,6 +15,7 @@
 #include "AppDraw/Textures.h"
 #include "v8datamodel/ToolsPart.h"
 #include "v8datamodel/Decal.h"
+#include "tool/HandleHitTest.h"
 
 namespace RBX
 {
@@ -178,13 +179,6 @@ namespace RBX
 			return static_cast<MouseCommand*>(new GroupDragTool(hitPart, hitWorld, parts, workspace))
 			    ->onMouseDown(input);
 	}
-
-	class HandleHitTest
-	{
-	public:
-		static bool hitTestHandleLocal(
-		    const Extents&, const G3D::CoordinateFrame&, const G3D::Ray&, G3D::Vector3&, NormalId&);
-	};
 
 	// Ray tests the six face handle spheres of a box and reports the face hit.
 	bool HandleHitTest::hitTestHandleLocal(const Extents& box, const G3D::CoordinateFrame& frame, const G3D::Ray& ray,

@@ -12,6 +12,8 @@
 #include "v8datamodel/Workspace.h"
 #include "CRobloxApp.h"
 #include "util/scopedassign.h"
+#include "CameraHistory.h"
+#include "ActiveDocument.h"
 
 using RBX::ScopedAssign;
 
@@ -430,14 +432,7 @@ bool CRobloxTreeCtrlNode::hasChildren()
 	return false;
 }
 
-extern CRobloxDoc* activeRobloxDoc; // 0096c238 (ActiveDocumentData.cpp)
-
 typedef RBX::Notifier<RBX::Selection, RBX::SelectionChanged> SelectionNotifier;
-
-namespace RBX
-{
-	void recordCameraHistory(const char* name, const Instance* context);
-}
 
 class CEnabledCmdUI : public CCmdUI
 {

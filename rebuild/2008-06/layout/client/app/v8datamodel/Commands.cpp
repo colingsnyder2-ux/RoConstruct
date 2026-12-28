@@ -16,6 +16,7 @@
 #include "v8datamodel/Feature.h"
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
+#include "CameraHistory.h"
 
 RBX::StandardVerbs::~StandardVerbs() {}
 
@@ -241,8 +242,6 @@ namespace RBX
 	{
 		return name;
 	}
-
-	void recordCameraHistory(const char*, const Instance*);
 
 	// Throws when a network client that is not the server tries an edit command.
 	static __declspec(noinline) void checkRunPermissions(Instance* instance)
@@ -709,8 +708,6 @@ namespace RBX
 		state->setDirty(true);
 	}
 
-	void recordCameraHistory(const char*, const Instance*);
-
 	bool FixedCameraCommand::isChecked() const
 	{
 		Camera* camera = workspace->getCamera();
@@ -836,10 +833,6 @@ namespace RBX
 			std::for_each(value->children->begin(), value->children->end(), boost::bind(snapInstance, _1));
 	}
 
-	void recordCameraHistory(const char*, const Instance*);
-
-	void recordCameraHistory(const char*, const Instance*);
-
 	// Groups the selection into a model and selects it.
 	void GroupSelectionVerb::doIt(IDataState* state)
 	{
@@ -854,7 +847,6 @@ namespace RBX
 		state->setDirty(true);
 	}
 
-	void recordCameraHistory(const char*, const Instance*);
 	void weldInstance(boost::shared_ptr<Instance>);
 	void snapInstance(boost::shared_ptr<Instance>);
 
@@ -871,7 +863,6 @@ namespace RBX
 		state->setDirty(true);
 	}
 
-	void recordCameraHistory(const char*, const Instance*);
 	void weldInstance(boost::shared_ptr<Instance>);
 	void snapInstance(boost::shared_ptr<Instance>);
 
@@ -887,8 +878,6 @@ namespace RBX
 		recordCameraHistory(getName().c_str(), workspace.get());
 		state->setDirty(true);
 	}
-
-	void recordCameraHistory(const char*, const Instance*);
 
 	// Raises the selection by one step.
 	void MoveUpSelectionVerb::doIt(IDataState* state)
@@ -910,10 +899,6 @@ namespace RBX
 		}
 	}
 
-	void recordCameraHistory(const char*, const Instance*);
-
-	void recordCameraHistory(const char*, const Instance*);
-
 	// Lowers the selection by one step, stopping on obstacles.
 	void MoveDownSelectionVerb::doIt(IDataState* state)
 	{
@@ -934,8 +919,6 @@ namespace RBX
 		}
 	}
 
-	void recordCameraHistory(const char*, const Instance*);
-
 	// Rotates the items together about an axis.
 	void RotateAxisCommand::rotateAboutAxis(const G3D::Matrix3& axis, const std::vector<PVInstance*>& items)
 	{
@@ -948,8 +931,6 @@ namespace RBX
 			workspace->raiseDrawChanged();
 		}
 	}
-
-	void recordCameraHistory(const char*, const Instance*);
 
 	// Rotates the selection about this command's axis with a click sound.
 	void RotateAxisCommand::doIt(IDataState* state)
@@ -964,8 +945,6 @@ namespace RBX
 		recordCameraHistory(getName().c_str(), dataModel);
 		state->setDirty(true);
 	}
-
-	void recordCameraHistory(const char*, const Instance*);
 
 	// INFERRED: implementation shape consistent with ungroup semantics (move children up, clear model, mark changed); see experiments/overlays/studio-verbs-ungroup evidence copy.
 
@@ -1044,10 +1023,6 @@ namespace RBX
 		std::for_each(selected->items().begin(), selected->items().end(), ApplyController(value));
 	}
 
-	void recordCameraHistory(const char*, const Instance*);
-
-	void recordCameraHistory(const char*, const Instance*);
-
 	// Toggles the primary controller on the selection.
 	void PrimaryControllerCommand::doIt(IDataState* state)
 	{
@@ -1055,8 +1030,6 @@ namespace RBX
 		recordCameraHistory(getName().c_str(), workspace.get());
 		state->setDirty(true);
 	}
-
-	void recordCameraHistory(const char*, const Instance*);
 
 	// Toggles the secondary controller on the selection.
 	void SecondaryControllerCommand::doIt(IDataState* state)

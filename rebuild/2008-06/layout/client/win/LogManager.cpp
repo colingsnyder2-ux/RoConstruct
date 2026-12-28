@@ -15,6 +15,7 @@
 #include "util/Guid.h"
 #include <G3D/debugAssert.h>
 #include <boost/thread/tss.hpp>
+#include "LogReports.h"
 
 bool silentCrashReport;
 
