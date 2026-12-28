@@ -41,7 +41,6 @@ client_rendering_g3d_g3dcpp_NetworkDevice.cpp.obj
 client_rendering_g3d_g3dcpp_System.cpp.obj
 client_app_script_LuaAtomicClasses.cpp.obj
 client_rendering_g3d_g3dcpp_Vector3.cpp.obj
-client_rendering_appdraw_Draw.cpp.obj
 client_rendering_g3d_glg3dcpp_Texture.cpp.obj
 client_rendering_g3d_glg3dcpp_TextureManager.cpp.obj
 client_rendering_appdraw_RbxSceneManager.cpp.obj
@@ -85,7 +84,6 @@ libraries_mfc_atl_atlmfc_src_atl_CWin32HeapMethods.cpp.obj
 client_win_AboutRobloxDialog.cpp.obj
 libraries_g3d_source_g3dcpp_textinput.cpp.obj
 client_rendering_g3d_glg3dcpp_Tonemap.cpp.obj
-client_rendering_g3d_glg3dcpp_MD2Model.cpp.obj
 client_rendering_g3d_g3dcpp_debugAssert.cpp.obj
 client_app_gui_Button.cpp.obj
 client_app_gui_GUI.cpp.obj
@@ -285,7 +283,6 @@ client_rendering_appdraw_AdornG3D.cpp.obj
 client_rendering_appdraw_AdornRbxGfx.cpp.obj
 client_rendering_appdraw_Fonts.cpp.obj
 client_rendering_appdraw_HitTest.cpp.obj
-client_rendering_appdraw_RbxSubEntity.cpp.obj
 client_rendering_appdraw_Textures.cpp.obj
 client_rendering_g3d_g3dcpp_Aabox.cpp.obj
 client_rendering_g3d_g3dcpp_BinaryOutput.cpp.obj
@@ -306,8 +303,6 @@ client_rendering_g3d_g3dcpp_Log.cpp.obj
 client_rendering_g3d_g3dcpp_Matrix3.cpp.obj
 client_rendering_g3d_g3dcpp_Matrix4.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlg.cpp.obj
-client_rendering_g3d_g3dcpp_MeshAlgAdjacency.cpp.obj
-client_rendering_g3d_g3dcpp_MeshAlgWeld.cpp.obj
 client_rendering_g3d_g3dcpp_Plane.cpp.obj
 client_rendering_g3d_g3dcpp_Prompt.cpp.obj
 client_rendering_g3d_g3dcpp_Quat.cpp.obj
@@ -350,6 +345,11 @@ client_rendering_renderlib_AggregatingSceneManager.cpp.obj
 client_rendering_renderlib_Clusterer.cpp.obj
 client_rendering_renderlib_Material.cpp.obj
 client_rendering_renderlib_Mesh.cpp.obj
+client_rendering_appdraw_Draw.cpp.obj
+client_rendering_appdraw_RbxSubEntity.cpp.obj
+client_rendering_g3d_g3dcpp_MeshAlgAdjacency.cpp.obj
+client_rendering_g3d_g3dcpp_MeshAlgWeld.cpp.obj
+client_rendering_g3d_glg3dcpp_MD2Model.cpp.obj
 client_rendering_renderlib_TextureProxy.cpp.obj
 client_win_BrowserView.cpp.obj
 client_win_CInsertObjectDialog.cpp.obj
