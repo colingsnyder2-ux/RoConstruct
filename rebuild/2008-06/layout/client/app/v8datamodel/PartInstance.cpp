@@ -1129,8 +1129,6 @@ namespace RBX
 		return !event_Touched.empty(this);
 	}
 
-	// forwarding thunk generated from its proven jump target
-
 	// INFERRED: the value of sSnap, declared in v8datamodel/JointInstance.h.
 
 	const char sSnap[] = "Snap";

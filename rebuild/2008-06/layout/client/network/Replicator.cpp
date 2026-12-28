@@ -28,6 +28,7 @@
 #include "util/GuidItemRegistry.h"
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
+#include "reflection/PropertyRegistry.h"
 
 namespace RBX
 {
@@ -1435,15 +1436,7 @@ namespace RBX
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, int& value);
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, unsigned int& value);
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, long& value);
-	}
 
-	namespace Reflection
-	{
-		std::vector<ClassDescriptor*>& allClassDescriptors();
-	}
-
-	namespace Network
-	{
 		// Returns the number of bits needed to hold a value.
 		static int calcBits(unsigned int n)
 		{
@@ -1455,6 +1448,39 @@ namespace RBX
 			}
 			return b + 1;
 		}
+
+		static std::vector<Reflection::ClassDescriptor*>& registry(const Reflection::ClassDescriptor*)
+		{
+			return Reflection::allClassDescriptors();
+		}
+
+		static std::vector<Reflection::PropertyDescriptor*>& registry(const Reflection::PropertyDescriptor*)
+		{
+			boost::call_once(&Reflection::initPropertyRegistry, Reflection::propertyRegistryOnce);
+			return Reflection::allPropertyDescriptors();
+		}
+
+		// Numbers every registered descriptor and works out how many bits an index needs.
+		template<class Descriptor>
+		DescriptorDictionaryBase<Descriptor>::DescriptorDictionaryBase()
+		{
+			typename std::vector<Descriptor*>::const_iterator iter = registry((const Descriptor*)0).begin();
+			typename std::vector<Descriptor*>::const_iterator end = registry((const Descriptor*)0).end();
+			for (; iter != end; iter++)
+			{
+				const Descriptor* key = *iter;
+				dictionary[key] = (int)dictionary.size();
+				bits = calcBits(dictionary.size());
+			}
+		}
+
+		template<class Descriptor>
+		DescriptorDictionary<Descriptor>::DescriptorDictionary()
+		{
+		}
+
+		template DescriptorDictionary<Reflection::ClassDescriptor>::DescriptorDictionary();
+		template DescriptorDictionary<Reflection::PropertyDescriptor>::DescriptorDictionary();
 
 		// INFERRED: non-virtual members of DescriptorDictionary.
 		struct DictionaryName

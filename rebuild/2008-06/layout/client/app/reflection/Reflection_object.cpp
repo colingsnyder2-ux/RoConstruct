@@ -2,12 +2,10 @@
 // Core reflection descriptors: class root, member ownership and descriptor dictionaries.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "reflection/Metadata.h"
-#include "Network/Replicator2008.h"
 #include "Network/NetworkSettings.h"
 #include "v8datamodel/DebugSettings.h"
 #include "v8datamodel/Feature.h"
 #include "v8datamodel/SpecialShape.h"
-#include "reflection/PropertyRegistry.h"
 
 namespace RBX
 {
@@ -56,61 +54,60 @@ namespace RBX
 
 		bool ClassDescriptor::lockedDown = false;
 
-		// INFERRED: 0056ff60, the registry of all ClassDescriptors (accessor called for begin and again for end).
-		// INFERRED: 004a7d00 once-init + 004a7ca0 accessor of the Descriptor registry.
-	}
-
-	namespace Network
-	{
-		static std::vector<Reflection::ClassDescriptor*>& registry(const Reflection::ClassDescriptor*)
+		static std::vector<ClassDescriptor*>& allClassesData()
 		{
-			return Reflection::allClassDescriptors();
+			static std::vector<ClassDescriptor*> result;
+			return result;
 		}
 
-		static std::vector<Reflection::PropertyDescriptor*>& registry(const Reflection::PropertyDescriptor*)
+		static void initAllClasses()
 		{
-			boost::call_once(&Reflection::initPropertyRegistry, Reflection::propertyRegistryOnce);
-			return Reflection::allPropertyDescriptors();
+			allClassesData();
 		}
 
-		// Numbers every registered descriptor and works out how many bits an index needs.
-		template<class Descriptor>
-		DescriptorDictionaryBase<Descriptor>::DescriptorDictionaryBase()
+		// Returns the global list of class descriptors, created once.
+		std::vector<ClassDescriptor*>& allClassDescriptors()
 		{
-			typename std::vector<Descriptor*>::const_iterator iter = registry((const Descriptor*)0).begin();
-			typename std::vector<Descriptor*>::const_iterator end = registry((const Descriptor*)0).end();
-			for (; iter != end; iter++)
+			static boost::once_flag flag = BOOST_ONCE_INIT;
+			boost::call_once(&initAllClasses, flag);
+			return allClassesData();
+		}
+
+		static bool compareNames(const ClassDescriptor* a, const ClassDescriptor* b)
+		{
+			return a->name < b->name;
+		}
+
+		// Registers a derived class under its base and in the sorted global class list.
+		ClassDescriptor::ClassDescriptor(ClassDescriptor& base, const char* name)
+		    : Descriptor(name),
+		      PropertyContainer(&base),
+		      SignalContainer(&base),
+		      FunctionContainer(&base),
+		      derivedClasses(),
+		      base(&base)
+		{
+			RBXASSERT(!lockedDown);
+
+			boost::recursive_mutex::scoped_lock lock(sync());
+			std::vector<ClassDescriptor*>::iterator bound =
+			    std::lower_bound(base.derivedClasses.begin(), base.derivedClasses.end(), this, compareNames);
+			base.derivedClasses.insert(bound, this);
+			std::vector<ClassDescriptor*>::iterator iter = allClassDescriptors().begin();
+			while (iter != allClassDescriptors().end())
 			{
-				const Descriptor* key = *iter;
-				dictionary[key] = (int)dictionary.size();
-				unsigned int n = dictionary.size();
-				int b = -1;
-				if (n > 0)
-				{
-					do
-					{
-						n >>= 1;
-						b++;
-					} while (n > 0);
-				}
-				bits = b + 1;
+				ClassDescriptor* desc = *iter;
+				if (Name::compare(this->name, desc->name) < 0)
+					break;
+				++iter;
 			}
+			allClassDescriptors().insert(iter, this);
 		}
-
-		template<class Descriptor>
-		DescriptorDictionary<Descriptor>::DescriptorDictionary()
-		{
-		}
-
-		template DescriptorDictionary<Reflection::ClassDescriptor>::DescriptorDictionary();
-		template DescriptorDictionary<Reflection::PropertyDescriptor>::DescriptorDictionary();
-	}
 
 // TypedPropertyDescriptor<T> virtual members for the enum and object-pointer property types whose `template class`
 // instantiation emits only the vtable. Enum members go through EnumDesc<E>; pointer members forward to the getset
 // and are inert for text/XML. No exe address is known.
 
- namespace Reflection {
 #define RBX_ENUM_TPD(E)                                                                                                \
 		template <> bool TypedPropertyDescriptor<E>::isWriteOnly() const { return getset->isWriteOnly(); }                 \
 	template <> void TypedPropertyDescriptor<E>::getVariant(const DescribedBase* instance, Value& value) const         \

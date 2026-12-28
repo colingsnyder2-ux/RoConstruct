@@ -52,7 +52,7 @@ namespace RBX
 
 	// Sets specularity if changed and not negative.
 	void Decal::setSpecular(
-	    float value) // 00598690 (`specular != value` first: fld value; fcom [this+0x164]); 0 <= value
+	    float value)
 	{
 		if (specular != value && value >= 0.0f)
 		{
