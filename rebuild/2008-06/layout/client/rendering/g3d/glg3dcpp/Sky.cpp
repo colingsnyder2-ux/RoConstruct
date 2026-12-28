@@ -674,7 +674,7 @@ namespace G3D
 			{
 				star[i] = Vector4(Vector3::random(), 0.0f);
 				float u = uniformRandom();
-				starIntensity[i] = square(u) + .1f;
+				starIntensity[i] = square(u) + .3f;
 			}
 		}
 	}
