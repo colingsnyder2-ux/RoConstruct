@@ -4,6 +4,8 @@
 #include "RenderLib/TextureProxy2008.h"
 #include "RenderLib/Material2008.h" // completes RenderBase::MaterialBase (needs the Ogre 1.4.5 client headers)
 #include "rbxview/TextureProxyFactory.h"
+#include "RenderLib/RenderSceneNew2008.h"
+#include "RenderLib/RenderSceneRender2008.h"
 #include "GlobalSettingsValues.h"
 
 namespace RBX
@@ -63,6 +65,18 @@ namespace RBX
 				return new RenderNew::Material();
 			else if (renderMode == 1)
 				return new Render::Material();
+			else
+				throw std::exception("Invalid factory type");
+		}
+
+		// Creates a render scene for the current render mode.
+		// INFERRED: name; no caller is left in the shipped client (00551820).
+		RenderSceneBase* createRenderScene()
+		{
+			if (renderMode == 0)
+				return new RenderNew::RenderScene();
+			else if (renderMode == 1)
+				return new Render::RenderScene();
 			else
 				throw std::exception("Invalid factory type");
 		}

@@ -13,12 +13,12 @@
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "Network/NetworkSettings.h"
 #include "Network/Players.h"
-#include "Network/ClientProxy2008.h" // Server::ClientProxy: the server-side Replicator (ownership filter below is client-only)
+#include "Network/ClientProxy2008.h"
 #include "v8datamodel/PhysicsService.h"
 #include <GetTime.h>
 #include "AppUnit4BC_2008/AssociationTimeStamp.h"
-#include "v8world/SimJobStage2008.h" // SimJobStage::reportMechanisms 004cbad0 (sendPackets)
-#include "v8datamodel/Workspace.h"   // Workspace::getWorld (+0x2e4)
+#include "v8world/SimJobStage2008.h"
+#include "v8datamodel/Workspace.h"
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
 
@@ -149,7 +149,6 @@ namespace RBX
 		}
 
 		// Writes one part's position, rotation and motion data to the packet if it can be referenced.
-		// 004ca980 (thiscall, ret 8; INFERRED name in PhysicsSenders2008.h). Evidence:
 		bool PhysicsSender::writePhysicsSnapshot(RakNet::BitStream& bitStream, const PartItem& item)
 		{
 			PartInstance* part = item.part.get();
@@ -162,7 +161,7 @@ namespace RBX
 			const G3D::CoordinateFrame& cf = part->getCoordinateFrame();
 			IPhysicsSender::writePosition(bitStream, cf.translation, item.error < 20.0f);
 
-			// INFERRED: the normalization is written out inline (fsqrt, fld1/fdivrp, products stored back into q),
+			// INFERRED: the quaternion is normalized inline here rather than through normalize().
 			Quaternion q(cf.rotation);
 			q *= 1.0f / static_cast<float>(sqrt(q.z * q.z + q.y * q.y + q.x * q.x + q.w * q.w));
 
@@ -184,24 +183,7 @@ namespace RBX
 
 		extern const float positionBiasXZ = 1024.0f;
 		extern const float positionBiasY = 512.0f;
-	}
-}
 
-namespace
-{
-	typedef boost::_bi::bind_t<boost::shared_ptr<RBX::PartInstance>,
-	    boost::shared_ptr<RBX::PartInstance> (*)(RBX::PartInstance*), boost::_bi::list1<boost::arg<1> > >
-	    SenderSharedFromPart;
-	typedef boost::_bi::bind_t<void,
-	    boost::_mfi::mf1<void, RBX::Network::PhysicsSender, boost::shared_ptr<RBX::Instance> >,
-	    boost::_bi::list2<boost::_bi::value<RBX::Network::PhysicsSender*>, SenderSharedFromPart> >
-	    SenderAddPart;
-}
-
-namespace RBX
-{
-	namespace Network
-	{
 		// Reads a position, either 16-bit compressed or full floats.
 		void IPhysicsSender::readPosition(RakNet::BitStream& bitStream, G3D::Vector3& position)
 		{
@@ -233,9 +215,10 @@ namespace RBX
 
 namespace
 {
-	float physicsMinError = 3.0f;        // 0093cc38 INFERRED name: low bound of the error clamp in 004c9e30
-	float physicsMaxError = 1000.0f;     // 0093cc3c INFERRED name: high bound of the error clamp in 004c9e30
-	float physicsMaxAccumulated = 50.0f; // 0093cc44 INFERRED name: high bound of the accumulated clamp in 004c9e30
+	// INFERRED: names of the clamp bounds used by PartItem::update.
+	float physicsMinError = 3.0f;
+	float physicsMaxError = 1000.0f;
+	float physicsMaxAccumulated = 50.0f;
 }
 
 namespace RBX
@@ -269,14 +252,13 @@ namespace RBX
 			}
 			else
 			{
-				PartInstance* p = part.get();
-				if (p->isDescendentOf(character))
+				if (part->isDescendentOf(character))
 				{
 					priority = DBL_MAX;
 				}
 				else
 				{
-					float delta = Math::taxiCabMagnitude(p->getCoordinateFrame().translation - lastFrame.translation);
+					float delta = Math::taxiCabMagnitude(part->getCoordinateFrame().translation - lastFrame.translation);
 					float rotation = (part->getCoordinateFrame().rotation != lastFrame.rotation) ? 1.0f : 0.0f;
 					priority = (rotation + delta) / error * accumulated * accumulated;
 				}
@@ -394,7 +376,7 @@ namespace RBX
 		void IPhysicsSender::writePosition(
 		    RakNet::BitStream& bitStream, const G3D::Vector3& position, bool fullPrecision)
 		{
-			// INFERRED: negated `>` / `<` compares (fcom; test ah,5; jnp / test ah,0x41; je).
+			// INFERRED: written as negated comparisons, which differ from <= and >= for NaN.
 			if (!fullPrecision && !(position.x > 1024.0f) && !(position.x < -1024.0f) && !(position.y > 512.0f) &&
 			    !(position.y < -512.0f) && !(position.z > 1024.0f) && !(position.z < -1024.0f))
 			{
@@ -426,14 +408,14 @@ namespace RBX
 		private:
 			const Assembly* firstA;
 			const SimJob* firstM;
-			RoundRobinPhysicsSender& sender; // +0x8
-			RakPeerInterface* peer;          // +0xc
-			bool hasOpenPacket;              // +0x10
-			int maxStreamSize;               // +0x14  (report: `cmp eax, [esi+0x14]; setl`)
-			RakNet::BitStream bitStream;     // +0x18  (BitStream(int) 004a50c0)
-			PacketPriority packetPriority;   // +0x12c (MEDIUM_PRIORITY)
+			RoundRobinPhysicsSender& sender;
+			RakPeerInterface* peer;
+			bool hasOpenPacket;
+			int maxStreamSize;
+			RakNet::BitStream bitStream;
+			PacketPriority packetPriority;
 		public:
-			int packetCount; // +0x130
+			int packetCount;
 
 		private:
 			void closePacket();
@@ -501,7 +483,7 @@ namespace RBX
 				if (characterJob)
 				{
 					G3D::RealTime now = G3D::System::time();
-					if (now > lastSendTime + 0.1f) // 00826938 holds (double)0.1f
+					if (now > lastSendTime + 0.1f)
 					{
 						jobSender.report(characterJob);
 						lastSendTime = now;

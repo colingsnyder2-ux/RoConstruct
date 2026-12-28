@@ -8,7 +8,7 @@
 
 namespace Ogre
 {
-	// INFERRED name: original writes the quadric offset at +0x20.
+	// INFERRED name: sets the offset added to every vertex.
 	void RbxAdornState::setOffset(const Vector3& value)
 	{
 		offset = value;
@@ -269,7 +269,7 @@ namespace Ogre
 						if (textureCoords)
 						{
 							object->textureCoord(1 - static_cast<float>(i) / slices, static_cast<float>(j) / stacks);
-						};
+						}
 					}
 				}
 				object->end();
@@ -587,7 +587,7 @@ namespace Ogre
 									positions.push_back(
 									    Ogre::Vector3(radiusLow * sinCache[i], radiusLow * cosCache[i], 0.0f));
 								}
-							};
+							}
 
 							if (textureCoords)
 							{
@@ -627,7 +627,7 @@ namespace Ogre
 									positions.push_back(
 									    Ogre::Vector3(radiusHigh * sinCache[i], radiusHigh * cosCache[i], 0.0f));
 								}
-							};
+							}
 						}
 						else
 						{
@@ -669,7 +669,7 @@ namespace Ogre
 									positions.push_back(
 									    Ogre::Vector3(radiusHigh * sinCache[i], radiusHigh * cosCache[i], 0.0f));
 								}
-							};
+							}
 
 							if (textureCoords)
 							{
@@ -709,7 +709,7 @@ namespace Ogre
 									positions.push_back(
 									    Ogre::Vector3(radiusLow * sinCache[i], radiusLow * cosCache[i], 0.0f));
 								}
-							};
+							}
 						}
 					}
 					object->end();
@@ -1320,7 +1320,7 @@ namespace Ogre
 									    sintemp2 * cosCache1a[i] + off.y, zHigh + off.z));
 									normalsCache.push_back(currentNormal);
 								}
-							};
+							}
 						}
 						else
 						{
@@ -1371,7 +1371,7 @@ namespace Ogre
 									    sintemp1 * cosCache1a[i] + off.y, zLow + off.z));
 									normalsCache.push_back(currentNormal);
 								}
-							};
+							}
 						}
 						switch (normals)
 						{
@@ -1436,7 +1436,7 @@ namespace Ogre
 									    sintemp1 * cosCache1a[i] + off.y, zLow + off.z));
 									normalsCache.push_back(currentNormal);
 								}
-							};
+							}
 						}
 						else
 						{
@@ -1487,7 +1487,7 @@ namespace Ogre
 									    sintemp2 * cosCache1a[i] + off.y, zHigh + off.z));
 									normalsCache.push_back(currentNormal);
 								}
-							};
+							}
 						}
 					}
 					if (j == finish - 1)

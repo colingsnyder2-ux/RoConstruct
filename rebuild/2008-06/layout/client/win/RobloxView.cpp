@@ -5,7 +5,6 @@
 #include "RobloxResource.h"
 #include "ViewVerbs.h"
 #include "ClipboardVerbs.h"
-#include <intrin.h>
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "v8xml/SerializerV2.h"
@@ -184,17 +183,13 @@ BOOL CRobloxView::OnPreparePrinting(CPrintInfo* pInfo)
 	return DoPreparePrinting(pInfo);
 }
 
-// slot 97
 void CRobloxView::OnBeginPrinting(CDC* pDC, CPrintInfo* pInfo) {}
 
-// slot 99
 void CRobloxView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo) {}
 
 void CRobloxView::OnDraw(CDC* pDC) {}
 
 // Posts an update when network services appear and listens for chat filter changes on Players.
-// INFERRED: source shape mirrors 00459d60; the 0045a030 disassembly has the same compares, post and addListener
-// (0x4218a0).
 void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceAdded event)
 {
 	if (event.service->getClassName() == "NetworkClient" || event.service->getClassName() == "Players")
@@ -294,7 +289,7 @@ int CRobloxView::OnCreate(LPCREATESTRUCT lpCreateStruct)
 		return -1;
 
 	::GetClientRect(m_hWnd, &rect);
-	return (window.Create(0, "Roblox", WS_CHILD | WS_VISIBLE, rect, this, 1, 0) != 0) - 1;
+	return window.Create(0, "Roblox", WS_CHILD | WS_VISIBLE, rect, this, 1, 0) ? 0 : -1;
 }
 
 void CRobloxView::OnSize(UINT nType, int cx, int cy)
@@ -328,7 +323,7 @@ void CRobloxView::OnInsertFromFile()
 
 void CRobloxView::OnInsertFromFileAt()
 {
-	insertFromFile(2); // push 2
+	insertFromFile(2);
 }
 
 void CRobloxView::OnUpdateAlwaysEnable(CCmdUI* pCmdUI)
@@ -383,7 +378,7 @@ void CRobloxView::insertFromFile(int mode)
 {
 	CString filter;
 	filter.LoadString(IDS_MODELFILTER);
-	CFileDialog dialog(TRUE, "rbxm", NULL, 6, filter, this);
+	CFileDialog dialog(TRUE, "rbxm", NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, filter, this);
 	if (dialog.DoModal() == IDOK)
 	{
 		std::ifstream file(dialog.GetPathName(), std::ios::in | std::ios::binary, _SH_DENYNO);
@@ -392,10 +387,10 @@ void CRobloxView::insertFromFile(int mode)
 	}
 }
 
-// Builds the site address, appends a path and opens the popup window for it.
 class CBrowserView;
 CBrowserView* showBrowserPopup(RECT, CWnd*, CString, IDispatch*);
 
+// Opens the help page in a popup over the top left of the render window.
 void CRobloxView::showHelp()
 {
 	RECT client;
@@ -407,7 +402,7 @@ void CRobloxView::showHelp()
 	showBrowserPopup(client, &window, applicationBaseUrl() + "/Game/Help.aspx", NULL);
 }
 
-// shows the reflector pane while a client is present and super-safe mode is off.
+// Shows the reflector pane while a client is present and super-safe mode is off.
 LRESULT CRobloxView::updateReflector(WPARAM, LPARAM)
 {
 	if (m_hWnd)
@@ -566,13 +561,8 @@ void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving even
 	}
 }
 
-// n80/n81: CXTPDockingPaneTabbedContainer::IsTitleVisible cut; provider is
-// libraries/xtp/Source/DockingPane/XTPDockingPaneTabbedContainer.cpp (XTP lib member)
-
 namespace RBX
 {
-	// Emits the vtable and deleting destructor; JointsService() and ~JointsService() live in DataModelInitialize.
-
 	namespace Reflection
 	{
 		template void MemberDescriptorContainer<PropertyDescriptor>::mergeMembers(

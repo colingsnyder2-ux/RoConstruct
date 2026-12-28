@@ -17,8 +17,8 @@ namespace RBX
 		G3D::MeshAlg::Geometry Mesh::visibleGeometry;
 		G3D::Array<G3D::Vector2> Mesh::texCoordArray;
 		G3D::Array<G3D::Vector3> Mesh::tangentArray;
-		bool Mesh::varDirty = true; // Original 00942ebc: geometry-upload dirty flag.
-		// INFERRED name: original 009738a1 marks the G3D vertex arrays dirty.
+		bool Mesh::varDirty = true; // Geometry-upload dirty flag.
+		// INFERRED name: marks the G3D vertex arrays dirty.
 		bool g3dVarDirty;
 		static int vertexRefCount;
 
@@ -124,13 +124,13 @@ namespace RBX
 namespace Ogre
 {
 	bool eraseSphere(const void*);
-} // original 00682150
+}
 
 namespace RBX
 {
 	namespace RenderBase
 	{
-		int levelsDestroyed; // inferred name; original 009738a8
+		int levelsDestroyed; // INFERRED: name.
 		Ogre::MeshPtr Mesh::sharedMesh;
 
 		static Ogre::GeometryContext* geometryContextForLevel()
@@ -401,7 +401,7 @@ namespace RBX
 			debugAssert(rd); // INFERRED disabled invariant in original release code.
 		}
 
-		// INFERRED name: original 0054ab40 accesses the shared registry/once state.
+		// INFERRED name: accesses the shared registry/once state.
 		static Ogre::GeometryContext* geometryContextForMesh()
 		{
 			boost::call_once(Ogre::initializeGeometryContext, Ogre::geometryOnce);
@@ -450,7 +450,7 @@ namespace RBX
 					if (!backface[f])
 					{
 						unsigned int n =
-						    shadowVertex.size(); // 00549050 copies n into a conversion temporary before append
+						    shadowVertex.size(); // copies n into a conversion temporary before append
 						indexArray.append(n, n + 1, n + 2);
 
 						const G3D::MeshAlg::Face& face = shadowSurface.faceArray[f];
@@ -482,7 +482,7 @@ namespace RBX
 					int base = shadowVertex.size(); // first new vertex index
 					shadowVertex.append(wvertex0, wvertex1);
 
-					int A; // int with the Array<int> index type: no conversion temporaries at 00549050
+					int A; // int with the Array<int> index type: no conversion temporaries
 					int B;
 
 					if (b0)
@@ -610,7 +610,7 @@ namespace RBX
 			}
 		}
 
-		// INFERRED name (2007: g_unk0x00958798): the sub-mesh name counter 00973998 read by makeSWSubMesh.
+		// INFERRED name: the sub-mesh name counter read by makeSWSubMesh.
 		static int subMeshNameCounter = 0;
 
 		// INFERRED: the method name; the bounds are float[3] (no Vector3 ctor call,

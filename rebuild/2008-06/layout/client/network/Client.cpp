@@ -85,16 +85,16 @@ namespace RBX
 				rakPeer->CloseConnection(serverId, true, 0);
 				rakPeer->Shutdown(3000, 0);
 
-				Players* p = oldProvider->find<Players>();
-				p->setConnection(NULL);
+				Players* players = oldProvider->find<Players>();
+				players->setConnection(NULL);
 			}
 
 			Peer::onServiceProvider(oldProvider, newProvider);
 
 			if (newProvider)
 			{
-				Players* p = newProvider->create<Players>();
-				p->setConnection(rakPeer.get());
+				Players* players = newProvider->create<Players>();
+				players->setConnection(rakPeer.get());
 			}
 
 			Notifier<ServiceProvider, Closing>::connect(newProvider, this);
@@ -123,7 +123,7 @@ namespace RBX
 		{
 			if (server != "localhost" && server.find_first_of("192.168", 0, 7) != 0)
 			{
-				// INFERRED: the 2008 Security::Permissions value 4 (pushed as the permission argument of requirePermission 00489810); the available SecurityContext.h only names None and Administrator.
+				// INFERRED: 2008 Security::Permissions value 4; SecurityContext.h only names None and Administrator.
 				Security::Context::current().requirePermission(
 				    (Security::Permissions)4, " connect to an extranet game");
 			}
@@ -186,7 +186,7 @@ namespace RBX
 
 	namespace Network
 	{
-		char sClient[] = "NetworkClient"; // 00938c88 (classDescriptor 0049eb30, constructor setName)
+		char sClient[] = "NetworkClient";
 
 		Client::Client()
 		{

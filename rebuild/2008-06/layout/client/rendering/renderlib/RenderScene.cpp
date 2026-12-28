@@ -21,9 +21,6 @@
 #include "AppUnit67C_2008/RbxSubEntity2008.h"
 #include "OgreRbx/RbxSubMesh2008.h"
 
-void countSounds(const std::map<RBX::Soundscape::SoundId, boost::shared_ptr<RBX::Soundscape::Sound> >& sounds,
-    size_t& numSounds, size_t& numUnusedSounds);
-
 namespace RBX
 {
 	namespace Soundscape
@@ -59,8 +56,6 @@ namespace RBX
 		}
 	}
 
-	// INFERRED: the original most likely had these as header-inline members, emitted out of line where render calls
-
 	namespace RenderBase
 	{
 		// Returns a mesh vertex, throwing if the index is out of range.
@@ -85,17 +80,11 @@ namespace RBX
 		// Empties all per-frame draw lists.
 		void RenderScene::clearProxyArrays()
 		{
-			// diffuseProxyArray: G3D::Array<RenderSurface*> at +0x274
 			diffuseProxyArray.resize(0, false);
-			// shadowProxyArray: G3D::Array<RenderSurface> at +0x298
 			shadowProxyArray.resize(0, false);
-			// reflectProxyArray: G3D::Array<RenderSurface*> at +0x280
 			reflectProxyArray.resize(0, false);
-			// transparentProxyArray: G3D::Array<RenderSurface*> at +0x28c
 			transparentProxyArray.resize(0, false);
-			// proxyArray: G3D::Array<RenderSurface> at +0x268
 			proxyArray.resize(0, false);
-			// shadowCachingChunkArray: G3D::Array<G3D::ReferenceCountedPointer<RenderBase::Chunk>> at +0x2a4
 			shadowCachingChunkArray.resize(0, false);
 		}
 
@@ -341,7 +330,7 @@ namespace RBX
 		}
 
 		// KWSys-derived CPU cycle counter.
-		// INFERRED: inline asm (rdtsc around the delay call, 0050142d..00501445) inside __try/__except.
+		// INFERRED: inline asm (rdtsc around the delay call) inside __try/__except.
 		G3D::int64 GetCyclesDifference(DELAY_FUNC DelayFunction, unsigned uiParameter)
 		{
 			unsigned t0Hi, t0Lo;
@@ -372,7 +361,7 @@ namespace RBX
 				return 0;
 			}
 
-			// INFERRED: t1Hi is multiplied (_allmul 006a16d0) but t0Hi is shifted.
+			// INFERRED: t1Hi is multiplied but t0Hi is shifted.
 			return ((G3D::int64)t1Hi * 0x100000000 + t1Lo) - (((G3D::int64)t0Hi << 32) + t0Lo);
 		}
 
@@ -563,7 +552,7 @@ namespace Ogre
 	ColourValue toColourValue(const G3D::Color4& color);
 }
 
-// pointer ABI, passed to G3D::Array<GLight>::sort.
+// Orders lights brightest first, favouring directional ones over point lights.
 
 bool __cdecl compareLights(const G3D::GLight& a, const G3D::GLight& b)
 {
@@ -724,7 +713,6 @@ namespace RBX
 		}
 
 		// Sets the ambient light and directional lights from the current lighting settings.
-		// INFERRED name.
 		void RenderScene::updateLights(Ogre::VisualEngine* engine, bool useAllLights)
 		{
 			Ogre::SceneManager* sceneManager = engine->sceneManager;
@@ -770,8 +758,6 @@ namespace RBX
 
 				if (entity)
 				{
-					// RbxEntity::mBounds (+0x27c), read directly (lea ecx, [entity+0x27c]); RenderScene is a friend of
-					// Ogre::RbxEntity (OgreRbx/RbxEntity2008.h).
 					const Ogre::AxisAlignedBox& box = entity->mBounds;
 					if (!box.isNull())
 					{
@@ -882,7 +868,7 @@ namespace RBX
 
 namespace
 {
-	// the "m%d" (00874a68) Ogre material name counter (zero-initialised .bss). INFERRED name; the 2007
+	// Numbers the "m%d" Ogre material names.
 	int materialCounter;
 }
 
@@ -890,8 +876,8 @@ namespace RBX
 {
 	namespace RenderNew
 	{
-		// INFERRED: stands for accessors whose original form is unknown. render() below is exact only with one more inline
-		// call at these seven reads; plain fields and by-value getters change what the compiler inlines.
+		// INFERRED: stands for accessors whose original form is unknown. render() below needs one more inline call at
+		// these reads; plain fields and by-value getters change what the compiler inlines.
 		template <class T>
 		inline T& ref(T& field)
 		{
@@ -1298,13 +1284,13 @@ namespace RBX
 				}
 
 				const G3D::CoordinateFrame& cframe = chunk->cframe();
-				// the original inlines pointToObjectSpace down to z (accumulated z-term first)
-				float p0 = cframe.translation.x - cameraCFrame.translation.x;
-				float p1 = cframe.translation.y - cameraCFrame.translation.y;
-				float p2 = cframe.translation.z - cameraCFrame.translation.z;
+				// Camera-space depth of the chunk.
+				float dx = cframe.translation.x - cameraCFrame.translation.x;
+				float dy = cframe.translation.y - cameraCFrame.translation.y;
+				float dz = cframe.translation.z - cameraCFrame.translation.z;
 				G3D::Vector3 cspace;
-				cspace.z = cameraCFrame.rotation[2][2] * p2 + cameraCFrame.rotation[1][2] * p1 +
-				    cameraCFrame.rotation[0][2] * p0;
+				cspace.z = cameraCFrame.rotation[2][2] * dz + cameraCFrame.rotation[1][2] * dy +
+				    cameraCFrame.rotation[0][2] * dx;
 
 				bool farCulled = cspace.z + chunk->radius < farZ && chunk->cullable();
 				bool nearCulled = cspace.z - chunk->radius > nearZ;

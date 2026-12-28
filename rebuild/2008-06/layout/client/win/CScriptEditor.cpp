@@ -519,8 +519,6 @@ void CScriptEditor::marshal(const RBX::Instance* source, RBX::PropertyChanged ev
 		RBX::MarshaledListener<RBX::Instance, RBX::PropertyChanged>::marshal(source, event);
 }
 
-// The MarshaledListener EventData types CScriptEditor instantiates.
-
 // CNullDoc::CNullDoc is inline in the original; CBrowserDoc.h declares it without a body, so it is supplied here.
 inline CNullDoc::CNullDoc() {}
 

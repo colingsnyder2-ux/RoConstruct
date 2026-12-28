@@ -123,8 +123,7 @@ void CMainFrame::OnUpdateIndicatorTextureMemory(CCmdUI* ui)
 void CMainFrame::OnMoreColors(NMHDR*, LRESULT*)
 {
 	G3D::Color3uint8 rgb(RBX::FillTool::color.get().color3());
-	unsigned long color = (((unsigned long)rgb.b << 8) | rgb.g) << 8;
-	color |= rgb.r;
+	COLORREF color = RGB(rgb.r, rgb.g, rgb.b);
 	CXTColorDialog dialog(color, color, CPS_XT_SHOW3DSELECTION, this);
 	if (dialog.DoModal() == 1)
 	{
@@ -399,22 +398,22 @@ void CMainFrame::OnUpdateViewFullScreen(CCmdUI* ui)
 
 void CMainFrame::OnViewExplorer()
 {
-	showDockPane(IDS_PANE_EXPLORER, CRect(0, 0, 250, 300), (XTPDockingPaneDirection)1);
+	showDockPane(IDS_PANE_EXPLORER, CRect(0, 0, 250, 300), xtpPaneDockRight);
 }
 
 void CMainFrame::OnViewToolbox()
 {
-	showDockPane(IDS_PANE_TOOLBOX, CRect(0, 0, 280, 400), (XTPDockingPaneDirection)0);
+	showDockPane(IDS_PANE_TOOLBOX, CRect(0, 0, 280, 400), xtpPaneDockLeft);
 }
 
 void CMainFrame::OnViewOutput()
 {
-	showDockPane(IDS_PANE_OUTPUT, CRect(0, 0, 640, 200), (XTPDockingPaneDirection)3);
+	showDockPane(IDS_PANE_OUTPUT, CRect(0, 0, 640, 200), xtpPaneDockBottom);
 }
 
 void CMainFrame::OnViewReport()
 {
-	showDockPane(IDS_PANE_REPORT, CRect(0, 0, 150, 400), (XTPDockingPaneDirection)0);
+	showDockPane(IDS_PANE_REPORT, CRect(0, 0, 150, 400), xtpPaneDockLeft);
 }
 
 void CMainFrame::OnUpdateIndicatorBlank(CCmdUI* ui)
@@ -426,7 +425,7 @@ void CMainFrame::OnUpdateIndicatorBlank(CCmdUI* ui)
 void CMainFrame::OnViewGameLayout()
 {
 	if (gameLayout)
-		showEditorChrome(0);
+		showEditorChrome(false);
 	else
 		hideEditorChrome();
 }
@@ -440,7 +439,7 @@ void CMainFrame::OnViewFullScreen()
 void CMainFrame::OnViewProperties()
 {
 	bool missing = dockingPanes.FindPane(IDS_PANE_PROPERTIES) == NULL;
-	showDockPane(IDS_PANE_PROPERTIES, CRect(0, 0, 250, 300), (XTPDockingPaneDirection)1);
+	showDockPane(IDS_PANE_PROPERTIES, CRect(0, 0, 250, 300), xtpPaneDockRight);
 	if (missing)
 	{
 		CXTPDockingPane* relative = dockingPanes.FindPane(IDS_PANE_EXPLORER);
@@ -448,7 +447,7 @@ void CMainFrame::OnViewProperties()
 		{
 			CXTPDockingPaneBase* base = relative;
 			CXTPDockingPane* pane = dockingPanes.FindPane(IDS_PANE_PROPERTIES);
-			dockingPanes.DockPane(pane, (XTPDockingPaneDirection)3, base);
+			dockingPanes.DockPane(pane, xtpPaneDockBottom, base);
 		}
 	}
 }
@@ -622,27 +621,27 @@ void CMainFrame::exchangeLayout(CXTPPropExchange* px, int mode)
 // Picks the display mode closest to a pixel count with the current aspect, depth and refresh rate.
 DEVMODEA* findDisplayMode(DEVMODEA* volatile result, const char* deviceName, int pixels)
 {
-	DEVMODEA* const pbest = result;
+	DEVMODEA* const best = result;
 	DEVMODEA mode;
 	memset(&mode, 0, sizeof(mode));
 	mode.dmSize = sizeof(DEVMODEA);
-	if (!EnumDisplaySettingsExA(deviceName, ((DWORD)-1), &mode, 0))
+	if (!EnumDisplaySettingsExA(deviceName, ENUM_CURRENT_SETTINGS, &mode, 0))
 		RBX::StandardOut::singleton()->print(
 		    RBX::MESSAGE_ERROR, "EnumDisplaySettings failed. GetLastError() == %d", GetLastError());
 	double aspect = static_cast<double>(mode.dmPelsWidth) / static_cast<double>(mode.dmPelsHeight);
-	*pbest = mode;
+	*best = mode;
 	DWORD i = 0;
 	while (EnumDisplaySettingsExA(deviceName, i, &mode, 0))
 	{
 		++i;
 		if (fabs(aspect - static_cast<double>(mode.dmPelsWidth) / static_cast<double>(mode.dmPelsHeight)) * (1.0 / aspect) <= 0.1 &&
-		    pbest->dmBitsPerPel == mode.dmBitsPerPel && pbest->dmDisplayFrequency == mode.dmDisplayFrequency &&
+		    best->dmBitsPerPel == mode.dmBitsPerPel && best->dmDisplayFrequency == mode.dmDisplayFrequency &&
 		    abs(pixels - static_cast<int>(mode.dmPelsWidth * mode.dmPelsHeight)) <
-		        abs(pixels - static_cast<int>(pbest->dmPelsWidth * pbest->dmPelsHeight)))
-			*pbest = mode;
+		        abs(pixels - static_cast<int>(best->dmPelsWidth * best->dmPelsHeight)))
+			*best = mode;
 	}
-	pbest->dmFields = 0x00080000L | 0x00100000L;
-	return pbest;
+	best->dmFields = DM_PELSWIDTH | DM_PELSHEIGHT;
+	return best;
 }
 
 // Restores the editor status bar, toolbars and saved layout.
@@ -703,8 +702,7 @@ IMPLEMENT_DYNAMIC(CMainFrame, CXTPMDIFrameWnd)
 void CMainFrame::onEvent(const RBX::FillToolColor*, RBX::BrickColor color)
 {
 	G3D::Color3uint8 rgb(color.color3());
-	unsigned long value = (((unsigned long)rgb.b << 8) | rgb.g) << 8;
-	value |= rgb.r;
+	COLORREF value = RGB(rgb.r, rgb.g, rgb.b);
 	CXTPControlPopupColor* popup =
 	    static_cast<CXTPControlPopupColor*>(GetCommandBars()->FindControl(xtpControlPopup, ID_TOOL_FILLCOLOR, TRUE, TRUE));
 	if (popup)
@@ -721,9 +719,7 @@ void CMainFrame::OnUpdateColorSelector(CCmdUI* ui)
 		CRobloxControlColorSelector* control =
 		    index >= 0 && index < controls->GetCount() ? (CRobloxControlColorSelector*)controls->GetAt(index) : NULL;
 		G3D::Color3uint8 color(RBX::FillTool::color.get().color3());
-		unsigned long value = (((unsigned long)color.b << 8) | color.g) << 8;
-		value |= color.r;
-		control->SetColor(value);
+		control->SetColor(RGB(color.r, color.g, color.b));
 	}
 	ui->Enable(TRUE);
 }
@@ -742,20 +738,20 @@ int CMainFrame::OnCreate(LPCREATESTRUCT create)
 		return 0;
 	if (!InitCommandBars(const_cast<CRuntimeClass*>(&MyXTPCommandBars::classMyXTPCommandBars)))
 		return -1;
-	theme.SetTheme((XTThemeStyle)2);
-	CXTPPaintManager::SetTheme((XTPPaintTheme)4);
+	theme.SetTheme(xtThemeOffice2003);
+	CXTPPaintManager::SetTheme(xtpThemeWhidbey);
 	dockingPanes.InstallDockingPanes(this, true);
-	dockingPanes.SetTheme((XTPDockingPanePaintTheme)9);
+	dockingPanes.SetTheme(xtpPaneThemeVisualStudio2005);
 	tabClient.Attach(this, FALSE);
 	tabClient.GetPaintManager()->m_bShowIcons = FALSE;
-	tabClient.EnableToolTips((XTPTabToolTipBehaviour)1);
+	tabClient.EnableToolTips(xtpTabToolTipAlways);
 	CXTPCommandBars* bars = GetCommandBars();
 	if (!bars)
 		return 0;
 	bars->GetImageManager()->SetIcons(IDR_CAMERA, xtpImageNormal);
 	dockingPanes.SetAlphaDockingContext(TRUE);
 	dockingPanes.SetShowDockingContextStickers(TRUE);
-	bars->GetCommandBarsOptions()->ShowKeyboardCues((XTPKeyboardCuesShow)2);
+	bars->GetCommandBarsOptions()->ShowKeyboardCues(xtpKeyboardCuesShowWindowsDefault);
 	bars->GetToolTipContext()->SetStyle((XTPToolTipStyle)2);
 	XTPImageManager()->InternalAddRef();
 	bars->SetImageManager(XTPImageManager());
@@ -794,19 +790,19 @@ bool CMainFrame::initializeToolbars(bool loadIcons)
 	if (!menu)
 		return false;
 	menu->SetFlags(0x1700, 0);
-	CXTPToolBar* standard = bars->Add("Standard", (XTPBarPosition)0, NULL);
+	CXTPToolBar* standard = bars->Add("Standard", xtpBarTop, NULL);
 	if (!standard || !standard->LoadToolBar(IDR_MAINFRAME, loadIcons))
 		return false;
-	CXTPToolBar* mouse = bars->Add("Mouse", (XTPBarPosition)0, NULL);
+	CXTPToolBar* mouse = bars->Add("Mouse", xtpBarTop, NULL);
 	if (!mouse || !mouse->LoadToolBar(IDR_MOUSETOOLS, loadIcons))
 		return false;
-	CXTPToolBar* test = bars->Add("Test", (XTPBarPosition)0, NULL);
+	CXTPToolBar* test = bars->Add("Test", xtpBarTop, NULL);
 	if (!test || !test->LoadToolBar(IDR_RUN, loadIcons))
 		return false;
-	CXTPToolBar* camera = bars->Add("Camera", (XTPBarPosition)0, NULL);
+	CXTPToolBar* camera = bars->Add("Camera", xtpBarTop, NULL);
 	if (!camera || !camera->LoadToolBar(IDR_CAMERA, loadIcons))
 		return false;
-	CXTPToolBar* command = bars->Add("Command", (XTPBarPosition)1, NULL);
+	CXTPToolBar* command = bars->Add("Command", xtpBarBottom, NULL);
 	if (!command || !command->LoadToolBar(IDR_COMMANDBAR, loadIcons))
 		return false;
 	command->EnableDocking(0x73);
@@ -815,7 +811,7 @@ bool CMainFrame::initializeToolbars(bool loadIcons)
 	DockRightOf(mouse, test);
 	bars->HideCommands(nativeHiddenCommands, 26);
 	bars->GetCommandBarsOptions()->bAlwaysShowFullMenus = TRUE;
-	CXTPCommandBar::s_nExpandDelay = 0x1194;
+	CXTPCommandBar::s_nExpandDelay = 4500;
 	bars->GetCommandBarsOptions()->bToolBarAccelTips = TRUE;
 	return true;
 }
@@ -915,13 +911,6 @@ BOOL CPatchedControlComboBox::Compare(CXTPControl* pOther)
 
 CPatchedControlComboBox::CPatchedControlComboBox(void) : CXTPControlComboBox(NULL) {}
 
-// FUN_004334d0); the id/name tables are generated from the 2008-06 disassembly. INFERRED names as in the address table.
-
-// Interface subset of native G3D/GImage.h and Color4uint8.h.
-
-static __declspec(noinline) bool loadIcon(
-    CXTPImageManager* imageManager, UINT id, const char* name, XTPImageState state);
-
 static __declspec(noinline) bool loadIcon(CXTPImageManager* manager, UINT id, const char* name, XTPImageState state)
 {
 	HINSTANCE module = AfxFindResourceHandle(name, "PNG");
@@ -998,41 +987,41 @@ void __cdecl InitializeAllIcons(CXTPImageManager* manager)
 {
 	InitializeIcons(manager);
 
-	manager->RemoveIcon(0xE100);
-	SetIcon(manager, 0xE100, "new_document", 16);
-	SetIcon(manager, 0xE100, "new_document", 32);
+	manager->RemoveIcon(ID_FILE_NEW);
+	SetIcon(manager, ID_FILE_NEW, "new_document", 16);
+	SetIcon(manager, ID_FILE_NEW, "new_document", 32);
 
-	manager->RemoveIcon(0xE101);
-	SetIcon(manager, 0xE101, "open_document", 16);
-	SetIcon(manager, 0xE101, "open_document", 32);
+	manager->RemoveIcon(ID_FILE_OPEN);
+	SetIcon(manager, ID_FILE_OPEN, "open_document", 16);
+	SetIcon(manager, ID_FILE_OPEN, "open_document", 32);
 
-	manager->RemoveIcon(0xE103);
-	SetIcon(manager, 0xE103, "save", 16);
-	SetIcon(manager, 0xE103, "save", 32);
+	manager->RemoveIcon(ID_FILE_SAVE);
+	SetIcon(manager, ID_FILE_SAVE, "save", 16);
+	SetIcon(manager, ID_FILE_SAVE, "save", 32);
 
-	manager->RemoveIcon(0xE12B);
-	SetIcon(manager, 0xE12B, "undo", 16);
-	SetIcon(manager, 0xE12B, "undo", 32);
+	manager->RemoveIcon(ID_EDIT_UNDO);
+	SetIcon(manager, ID_EDIT_UNDO, "undo", 16);
+	SetIcon(manager, ID_EDIT_UNDO, "undo", 32);
 
-	manager->RemoveIcon(0xE12C);
-	SetIcon(manager, 0xE12C, "redo", 16);
-	SetIcon(manager, 0xE12C, "redo", 32);
+	manager->RemoveIcon(ID_EDIT_REDO);
+	SetIcon(manager, ID_EDIT_REDO, "redo", 16);
+	SetIcon(manager, ID_EDIT_REDO, "redo", 32);
 
-	manager->RemoveIcon(0xE120);
-	SetIcon(manager, 0xE120, "delete_x", 16);
-	SetIcon(manager, 0xE120, "delete_x", 32);
+	manager->RemoveIcon(ID_EDIT_CLEAR);
+	SetIcon(manager, ID_EDIT_CLEAR, "delete_x", 16);
+	SetIcon(manager, ID_EDIT_CLEAR, "delete_x", 32);
 
-	manager->RemoveIcon(0xE122);
-	SetIcon(manager, 0xE122, "copy_clipboard", 16);
-	SetIcon(manager, 0xE122, "copy_clipboard", 32);
+	manager->RemoveIcon(ID_EDIT_COPY);
+	SetIcon(manager, ID_EDIT_COPY, "copy_clipboard", 16);
+	SetIcon(manager, ID_EDIT_COPY, "copy_clipboard", 32);
 
-	manager->RemoveIcon(0xE123);
-	SetIcon(manager, 0xE123, "cut_clipboard", 16);
-	SetIcon(manager, 0xE123, "cut_clipboard", 32);
+	manager->RemoveIcon(ID_EDIT_CUT);
+	SetIcon(manager, ID_EDIT_CUT, "cut_clipboard", 16);
+	SetIcon(manager, ID_EDIT_CUT, "cut_clipboard", 32);
 
-	manager->RemoveIcon(0xE125);
-	SetIcon(manager, 0xE125, "paste_clipboard", 16);
-	SetIcon(manager, 0xE125, "paste_clipboard", 32);
+	manager->RemoveIcon(ID_EDIT_PASTE);
+	SetIcon(manager, ID_EDIT_PASTE, "paste_clipboard", 16);
+	SetIcon(manager, ID_EDIT_PASTE, "paste_clipboard", 32);
 
 	manager->RemoveIcon(ID_TOOL_FILLCOLOR);
 	SetIcon(manager, ID_TOOL_FILLCOLOR, "paintcan", 16);

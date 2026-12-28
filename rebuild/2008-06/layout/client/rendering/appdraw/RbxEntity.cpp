@@ -12,7 +12,7 @@
 
 namespace Ogre
 {
-	// INFERRED spelling and derived argument from original caller 00671f69.
+	// INFERRED spelling and derived argument.
 	void RbxEntity::addSubEntity(RbxSubEntity* subEntity)
 	{
 		mSubEntityList.push_back(subEntity);
@@ -27,7 +27,7 @@ float nativeLodHighMs = 100.0f;
 
 namespace Ogre
 {
-	// INFERRED name: 0067c510 writes the non-owning FrameHistory pointer at +0x274.
+	// INFERRED name: writes the non-owning FrameHistory pointer.
 	void RbxEntity::setFrameHistory(FrameHistory* history)
 	{
 		mHistory = history;
@@ -72,7 +72,7 @@ namespace Ogre
 		return subEntity;
 	}
 
-	// 0067e2f0; RankedShadow name INFERRED.
+	// INFERRED: RankedShadow name.
 	struct RankedShadow
 	{
 		RbxSubEntity* sub;
@@ -436,13 +436,13 @@ namespace Ogre
 		}
 	}
 
-	// INFERRED: member name from original assignment at 0067c520 and callers.
+	// INFERRED: member name.
 	void RbxEntity::setMesh(MeshPtr mesh)
 	{
 		mMesh = mesh;
 	}
 
-	// INFERRED name: original 0067d3d0 clears Entity::mSubEntityList.
+	// INFERRED name: clears Entity::mSubEntityList.
 	void RbxEntity::clearSubEntities()
 	{
 		mSubEntityList.clear();

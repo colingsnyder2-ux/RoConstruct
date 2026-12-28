@@ -233,7 +233,7 @@ namespace RBX
 	}
 
 	// Loads an image, trying each known file extension until one works.
-	// INFERRED: loadTexture spelling; original caller TextureProxy::resolve binds007adfb0.
+	// INFERRED: loadTexture spelling.
 	bool RenderNew::loadTexture(const Ogre::String& filename, Ogre::Image& image)
 	{
 		const char* extensions[] = {
@@ -337,7 +337,7 @@ namespace RBX
 	}
 }
 
-// INFERRED: names of the three unit-local helpers below are descriptive (no symbols); bodies from 007b80f0 /
+// INFERRED: names of the three unit-local helpers below are descriptive (no symbols);
 
 // Checks a cached file is newer than its source, deleting it if stale.
 static bool isCacheValid(const std::string& cached, const std::string& source)
@@ -357,7 +357,7 @@ static bool isCacheValid(const std::string& cached, const std::string& source)
 }
 
 // Writes a half-resolution copy of an image by averaging pixel blocks.
-// INFERRED: external linkage (resolve calls it cdecl with both arguments on the stack, unlike the static 007b80f0).
+// INFERRED: external linkage (resolve calls it cdecl with both arguments on the stack).
 void saveHalfSize(const G3D::GImage& source, const std::string& filename)
 {
 	G3D::GImage half(source.width / 2, source.height / 2, source.channels);

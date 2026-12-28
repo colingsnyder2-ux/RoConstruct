@@ -121,11 +121,10 @@ void CRenderSettings::setShadowMode(ShadowMode value)
 	}
 }
 
-// INFERRED name; 009317fc, a data-initialized pointer to "profiled5" (2007:
+// INFERRED name.
 static const char* currentProfileName = "profiled5";
 
-// 2007: FUN_0044d1b0; prop_profileName.getset +0x18 is 0096d52c. INFERRED: the name (declared in
-// CRenderSettings.h).
+// INFERRED: the name (declared in CRenderSettings.h).
 void CRenderSettings::checkProfile(bool force)
 {
 	if (force || profileName != currentProfileName)
@@ -244,8 +243,8 @@ void CRenderSettings::setMaxMeshDetail(float value)
 const float CRenderSettings::defaultShadingQuality = 20.0f;
 const float CRenderSettings::defaultMeshDetail = 50.0f;
 
-// INFERRED: field names are guesses (offsets 0x144 and 0x148).
-// The descriptor at 0x0096d448 is an unknown global, so it is declared as an extern.
+// INFERRED: field names are guesses.
+// The descriptor is an unknown global, so it is declared as an extern.
 
 G3D::Vector2int16 CRenderSettings::getFullscreenSize() const
 {
@@ -340,13 +339,12 @@ namespace RBX
 
 	namespace Stats
 	{
-		template class TypedStatsItem<int>;            // vtable 0081a154, ctor 0045eef0, update 0045eff0
+		template class TypedStatsItem<int>;
 	}
 
 	namespace Reflection
 	{
-		// INFERRED: the 2008 client's body looks the enum up through enumDescPtr (+0x20) with Name::lookup(const char*)
-		// 00554290
+		// INFERRED: the enum is looked up through enumDescPtr with Name::lookup(const char*).
 
 		// Loads an antialiasing sample enum from XML as a name or number.
 		template<>

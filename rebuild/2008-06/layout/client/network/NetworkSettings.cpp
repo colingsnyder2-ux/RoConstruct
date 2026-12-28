@@ -7,8 +7,6 @@ namespace RBX
 {
 	const char sNetworkSettings[] = "NetworkSettings";
 
-	// the 2008 item names itself after its class and refuses a second instance.
-
 	Reflection::EnumDesc<NetworkSettings::PhysicsSendMethod>::EnumDesc()
 	    : EnumDescriptor("PhysicsSendMethod", typeid(NetworkSettings::PhysicsSendMethod))
 	{

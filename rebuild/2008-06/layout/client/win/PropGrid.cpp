@@ -1023,11 +1023,10 @@ CSelectionPropGrid::~CSelectionPropGrid()
 // Adds and removes instances as the selection changes and requests a refresh.
 void CSelectionPropGrid::onEvent(const RBX::Selection*, RBX::SelectionChanged change)
 {
-	boost::shared_ptr<RBX::Instance>* p = reinterpret_cast<boost::shared_ptr<RBX::Instance>*>(&change);
-	if (p[0])
-		addInstance(p[0]);
-	if (p[1])
-		removeInstance(p[1]);
+	if (change.addedItem)
+		addInstance(change.addedItem);
+	if (change.removedItem)
+		removeInstance(change.removedItem);
 	boost::recursive_mutex::scoped_lock lock(mutex);
 	dirty = true;
 	pendingItems.clear();
@@ -1064,21 +1063,11 @@ void CSelectionPropGrid::setSelection(RBX::Selection* value)
 namespace
 {
 	typedef CLuaHtmlView::Binder Binder;
-	typedef CLuaHtmlView::Binder::PropBinding PropBinding;
-	typedef RBX::Reflection::PropertyDescriptor PropertyDescriptor;
-
 	typedef boost::_bi::bind_t<bool, boost::_mfi::mf0<bool, Binder>, boost::_bi::list1<boost::_bi::value<Binder*> > >
 	    OnChangeCall;
 	typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, Binder>,
 	    boost::_bi::list1<boost::_bi::value<boost::shared_ptr<Binder> > > >
 	    UpdateCall;
-	typedef boost::_bi::bind_t<void, void (*)(const PropertyDescriptor*, const PropertyDescriptor&, Binder*),
-	    boost::_bi::list3<boost::arg<1>, boost::reference_wrapper<const PropertyDescriptor>,
-	        boost::_bi::value<Binder*> > >
-	    PropertyChangedCall;
-	typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, PropBinding, const std::string*>,
-	    boost::_bi::list2<boost::arg<1>, boost::_bi::value<std::string*> > >
-	    SetValueCall;
 }
 
 void AppUnit428_instantiateFunction0Ctors(const void* onChange, const void* update)

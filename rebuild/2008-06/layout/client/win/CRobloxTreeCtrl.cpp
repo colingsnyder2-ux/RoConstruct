@@ -454,7 +454,7 @@ public:
 
 	virtual void SetText(LPCTSTR) {}
 
-	BOOL enabled; // +0x28
+	BOOL enabled;
 };
 
 IMPLEMENT_DYNAMIC(CSelectionTreeCtrl, CRobloxTreeCtrl)

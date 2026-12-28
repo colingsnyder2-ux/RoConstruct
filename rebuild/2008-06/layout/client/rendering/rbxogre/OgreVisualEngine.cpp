@@ -23,9 +23,9 @@
 
 namespace Ogre
 {
-	Root* sRoot; // 0097db48 (the Root the initialiser 0067a7e0 creates with new(0x1f8))
-	static DWORD sVideoMemory; // 0097db4c
-	static bool sVideoMemoryQueried; // 0097db50
+	Root* sRoot;
+	static DWORD sVideoMemory;
+	static bool sVideoMemoryQueried;
 
 	// Queries video memory through DirectDraw once and returns the cached value.
 	DWORD getVideoMemory()
@@ -493,7 +493,7 @@ namespace Ogre
 		}
 	}
 
-	Vector3 toVector3(const G3D::Vector3& vector) // 006784d0
+	Vector3 toVector3(const G3D::Vector3& vector)
 	{
 		return Vector3(vector.x, vector.y, vector.z);
 	}

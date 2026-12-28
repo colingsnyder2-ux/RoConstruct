@@ -273,7 +273,7 @@ namespace RBX
 
 namespace Ogre
 {
-	// INFERRED: 006784d0 (Vector3) / 006784f0 (ColourValue) converters, cdecl by-value returns (see RenderSceneNew2008.cpp).
+	// INFERRED: converters returning by value (see RenderSceneNew2008.cpp).
 	Vector3 toVector3(const G3D::Vector3& vector);
 	ColourValue toColourValue(const G3D::Color4& color);
 }
@@ -343,7 +343,7 @@ namespace RBX
 		addMesh(mesh, combined, solidMaterial);
 	}
 
-	int nameCounter; // global 0097da58: external linkage (AdornRbxGfx2d.cpp finishRenderPass is exact only so)
+	int nameCounter; // External linkage: the code in AdornRbxGfx2d.cpp that finishes a render pass depends on it.
 
 	void AdornRbxGfx::setObjectToWorldMatrix(const G3D::CoordinateFrame& c)
 	{
@@ -397,7 +397,7 @@ namespace RBX
 	}
 
 	static Ogre::MeshPtr adornCylinderMesh;
-	static std::string adornMeshSuffix("c01adorn"); // 0097dad4 (orig string; distinct from quad suffix q0adorn at 0097da68)
+	static std::string adornMeshSuffix("c01adorn");
 
 	// Packs a radius and center into a shader vector.
 	static inline void setSphereParam(Ogre::Vector4& p, float r, const Ogre::Vector3& c)
@@ -671,7 +671,7 @@ namespace RBX
 	}
 
 	static Ogre::MeshPtr adornQuadMesh;
-	static std::string adornQuadSuffix("q0adorn"); // 0097da68
+	static std::string adornQuadSuffix("q0adorn");
 
 	// Draws a quad facing X, skipping it when off screen or too far away.
 	void AdornRbxGfx::quad(const G3D::Vector3& v0, const G3D::Vector3& v1, const G3D::Vector3& v2,
@@ -826,7 +826,7 @@ namespace RBX
 			renderNode->setSphere(mesh->getSubMesh(i), bounds);
 	}
 
-	// INFERRED: name; 0097db28 counter behind the "a3dr%d" / "loff%d" names (post-increment, then loff uses counter - 1).
+	// INFERRED: name; counter behind the "a3dr%d" / "loff%d" names (post-increment, then loff uses counter - 1).
 	int adornNodeCounter;
 
 	// Loads the fonts and creates the scene nodes used for adornments.

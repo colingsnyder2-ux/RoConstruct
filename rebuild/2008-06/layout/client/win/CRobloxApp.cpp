@@ -275,22 +275,22 @@ class ClassRegistration
 {
 public:
 	ClassRegistration();
-}; // 005c3ca0
+};
 
-extern CString applicationBaseUrlText; // 0096dcf0
-extern HRESULT(__stdcall* perfUnregisterCallback)(); // 0096dd00
+extern CString applicationBaseUrlText;
+extern HRESULT(__stdcall* perfUnregisterCallback)();
 
 namespace RBX
 {
 	void setHttpTransportMode(int);
-} // 00569910 (util/HttpTransportState.cpp)
+}
 
-void initProfiling(bool); // 005c3f00
-void registerMetadataClasses(); // 004448f0
-void registerRobloxWindowClass(); // 004495a0
-void acquireHtmlMarshaller(); // 0041bc40
-void reportMachineConfiguration(); // 0044cbb0
-void __stdcall updateRegistry(bool); // 0044d150
+void initProfiling(bool);
+void registerMetadataClasses();
+void registerRobloxWindowClass();
+void acquireHtmlMarshaller();
+void reportMachineConfiguration();
+void __stdcall updateRegistry(bool);
 
 // Application startup: registration, settings, command line and main window.
 BOOL CRobloxApp::InitInstance()
@@ -557,10 +557,10 @@ void CRobloxApp::initializeSettings()
 	logGlobalSettings();
 }
 
-CRobloxModule _AtlModule; // 0096dbb4
+CRobloxModule _AtlModule;
 CRobloxApp theApp;
 
-boost::scoped_ptr<std::exception> pendingPlayError; // 0096dcf4
+boost::scoped_ptr<std::exception> pendingPlayError;
 
 void reportViewException(const std::exception& e)
 {
@@ -625,7 +625,7 @@ CDocument* CRbxPlayDocTemplate::getPlayDocument()
 	}
 }
 
-// The app forwards to its play template (CIDEDocManager +0x24, INFERRED).
+// INFERRED: the app forwards to the document manager's play template.
 struct PlayApp : CWinApp
 {
 	CRobloxDoc* getPlay();
@@ -730,8 +730,8 @@ CBrowserDocManager::CBrowserDocManager()
 
 namespace RBX
 {
-	void registerBodyMovers(); // 00630860
-	void registerValueClasses(); // 00637ae0
+	void registerBodyMovers();
+	void registerValueClasses();
 }
 
 // Touches every class descriptor so the classes are registered at startup.
@@ -1044,7 +1044,7 @@ IMPLEMENT_XTP_CONTROL(CRobloxControlColorSelector, CXTPControl)
 int CRobloxControlColorSelector::nextColorId;
 std::vector<CRobloxControlColorSelector::CColorInfo> CRobloxControlColorSelector::colors;
 
-// Inlined into addColor and SetColor: both copy the BrickColor argument into a local first.
+// Converts a brick colour to a GDI colour.
 static COLORREF toColorRef(RBX::BrickColor color)
 {
 	return RGB(color.color3uint8().r, color.color3uint8().g, color.color3uint8().b);

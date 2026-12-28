@@ -348,7 +348,7 @@ void CRobloxDoc::OnFileSaveSelectionAsModel()
 {
 	CString filter;
 	filter.LoadString(IDS_MODELFILTER);
-	CFileDialog dialog(FALSE, "rbxm", NULL, 6, filter, NULL, 0, TRUE);
+	CFileDialog dialog(FALSE, "rbxm", NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, filter, NULL, 0, TRUE);
 	if (dialog.DoModal() == IDOK)
 	{
 		ATL::CComBSTR filename((LPCSTR)dialog.GetPathName());
@@ -438,7 +438,7 @@ void CRobloxDoc::OnInsertIntoFromFile()
 {
 	CString filter;
 	filter.LoadString(IDS_MODELFILTER);
-	CFileDialog dialog(TRUE, "rbxm", NULL, 6, filter, NULL, 0, TRUE);
+	CFileDialog dialog(TRUE, "rbxm", NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, filter, NULL, 0, TRUE);
 	if (dialog.DoModal() == IDOK)
 	{
 		std::ifstream input(dialog.GetPathName(), std::ios::in | std::ios::binary);
@@ -685,7 +685,7 @@ void CRobloxDoc::OnInsertLDrawFile()
 {
 	CString filter;
 	filter.LoadString(IDS_LDRAWFILTER);
-	CFileDialog dlg(TRUE, "ldr", 0, 6, filter, 0, 0, TRUE);
+	CFileDialog dlg(TRUE, "ldr", 0, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, filter, 0, 0, TRUE);
 	if (dlg.DoModal() == IDOK)
 	{
 		RBX::LDraw2Lua::LDrawParser parser(dlg.GetPathName());

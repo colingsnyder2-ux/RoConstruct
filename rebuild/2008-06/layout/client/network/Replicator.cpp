@@ -113,19 +113,16 @@ namespace RBX
 
 			do
 			{
-				Packet* receivedPacket = rakPeer->Receive();
-				if (receivedPacket)
-					rakPeer->DeallocatePacket(receivedPacket);
-				else
+				Packet* packet = rakPeer->Receive();
+				if (!packet)
 					break;
+				rakPeer->DeallocatePacket(packet);
 			} while (G3D::System::getTick() < tick);
 
 			for_eachChild(&checkDisconnect);
 		}
 
-		// readItems (INFERRED name).
-
-		// Reads typed replication items from a packet until the terminator.
+				// Reads typed replication items from a packet until the terminator.
 		void Replicator::readItems(RakNet::BitStream& stream)
 		{
 			Security::Impersonator impersonate(Security::Replicator);
@@ -160,7 +157,6 @@ namespace RBX
 			} while (!done);
 		}
 	}
-	class Instance;
 }
 
 // Reassigns an object's guid and re-registers it.
@@ -180,10 +176,6 @@ namespace RBX
 		{
 			return pendingNewInstances.find(instance) != pendingNewInstances.end();
 		}
-
-		// forwarding thunk generated from its proven jump target
-
-		// INFERRED: sWeld is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
 
 		// Moves the heartbeat listener and Network stats item to the new provider.
 		void Peer::onServiceProvider(const ServiceProvider* oldProvider, const ServiceProvider* newProvider)
@@ -222,14 +214,13 @@ namespace RBX
 			}
 		}
 
-		// slot 0x100 ApplyNetworkSimulator(double, unsigned short, unsigned short))
+		// Applies the configured send rate limit and simulated ping to the peer.
 		void Peer::updateNetworkSimulator()
 		{
 			rakPeer->ApplyNetworkSimulator(NetworkSettings::singleton().maxSendBPS,
 			    NetworkSettings::singleton().minExtraPing, NetworkSettings::singleton().extraPingVariance);
 		}
 
-		// event_Disconnection). INFERRED: file-local here because Network/Replicator2008.h (not this lease) does not
 		Reflection::SignalDesc<Replicator, void(std::string, bool)> Replicator::event_Disconnection(
 		    "Disconnection", "peer", "lostConnection");
 
@@ -325,7 +316,7 @@ namespace RBX
 		static Reflection::BoundFuncDesc<Replicator, boost::shared_ptr<Reflection::DescribedBase>(), 0> f_sendMarker(
 		    &Replicator::sendMarker, "SendMarker", Reflection::FunctionDescriptor::AnyCaller);
 
-		const char sPeer[] = "NetworkPeer"; // 008244d8 (classDescriptor 0049ea10)
+		const char sPeer[] = "NetworkPeer";
 
 		Peer::Peer() : profilePacketsThread(new Profiling::CodeProfiler("Packets Thread"))
 		{
@@ -345,7 +336,7 @@ namespace RBX
 	}
 }
 
-// 004ac9e0 Peer::logPackets (INFERRED name): the setter of the reflected function
+// Writes RakNet's packet log to a CSV file.
 class FilePacketLogger : public PacketLogger
 {
 private:
@@ -356,7 +347,6 @@ public:
 	virtual ~FilePacketLogger();
 	virtual void OnAttach(RakPeerInterface* peer);
 	virtual void WriteLog(const char*);
-	// INFERRED: 004aae00 is the UserIDTOString vftable override identified by class RTTI and link order.
 	virtual char* UserIDTOString(unsigned char id);
 };
 
@@ -416,17 +406,16 @@ namespace RBX
 			return dynamic_cast<const Replicator*>(instance) != NULL;
 		}
 
-		// 009716c8 (static initializer 007f2260: "LogPackets", "value", ctor 004b4240, AnyCaller). INFERRED: object name.
 		static Reflection::BoundFuncDesc<Peer, void(bool), 1> f_logPackets(
 		    &Peer::logPackets, "LogPackets", "value", Reflection::FunctionDescriptor::AnyCaller);
 	}
 }
 
-#undef _RELEASEASSERT // 004b7f20 builds its ConstProperty without RBXASSERT(isMemberOf): 00570c40 has one caller in the exe
+#undef _RELEASEASSERT // ConstProperty is built here without RBXASSERT(isMemberOf)
 
 namespace RBX
 {
-	// reflection/member.h only declares this; the target inlines it.
+	// reflection/member.h only declares this; defined here so that it is inlined.
 	template <>
 	inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator&
 	Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator::operator++()
@@ -529,7 +518,6 @@ namespace RBX
 		}
 
 		// Writes an instance's replicated properties, compared against the class defaults.
-		// 004b7f20 (INFERRED name).
 		void Replicator::writeProperties(const Instance* instance, RakNet::BitStream& stream)
 		{
 			const Instance* defaultInstance = getDefault(instance->getClassName());
@@ -580,7 +568,7 @@ namespace RBX
 
 				waitingRefs->formatValue(replicator->waitItems.size());
 
-				// 2^32) but never rounds the quotient to a float before both uses.
+				// The quotient is kept in double precision for both uses.
 				double ratio = static_cast<float>(statistics->messagesTotalBitsResent) / statistics->totalBitsSent;
 				packetLoss->formatValue(ratio, "%.1g%%", ratio * 100.0);
 
@@ -641,7 +629,7 @@ namespace RBX
 	}
 }
 
-#undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf)
+#undef _RELEASEASSERT // ConstProperty is built here without RBXASSERT(isMemberOf)
 
 namespace RBX
 {
@@ -656,8 +644,7 @@ namespace RBX
 
 	namespace Network
 	{
-		// a partly filled packet is terminated with ItemTypeEnd and sent (peer slot 0x34 Send, MEDIUM_PRIORITY,
-		// RELIABLE_ORDERED, channel 0, remotePlayerId, no broadcast), then the stream is reset.
+		// Terminates and sends a partly filled packet, then resets the stream.
 		Replicator::ItemSender::~ItemSender()
 		{
 			int bytesUsed = bitStream.GetNumberOfBytesUsed();
@@ -666,10 +653,10 @@ namespace RBX
 				Item::writeItemType(bitStream, Item::ItemTypeEnd);
 				peer->Send(&bitStream, MEDIUM_PRIORITY, RELIABLE_ORDERED, 0, replicator.remotePlayerId, false);
 			}
-			bitStream.Reset(); // outside the if in the target (jle lands on the Reset call)
+			bitStream.Reset();
 		}
 
-		// the 2-bit escape 0 followed by the full 32-bit value.
+		// Writes an item type in 2 bits, or as the 2-bit escape 0 followed by the full 32-bit value.
 		void Replicator::Item::writeItemType(RakNet::BitStream& stream, ItemType value)
 		{
 			if (value >= ItemTypeDelete && value <= ItemTypeChangeProperty)
@@ -723,8 +710,7 @@ namespace RBX
 
 				if (NetworkSettings::singleton().printProperties)
 				{
-					// INFERRED: the target registers the guid (0049bba0) inside the argument list, right before
-					// Guid::readableString reads it inline (the 2008 getGuid() registers first).
+					// INFERRED: the 2008 getGuid() registers the guid before returning it.
 					StandardOut::singleton()->print(MESSAGE_INFO, "Replication: %s:%s.%s >> %s",
 					    instance->getClassName().c_str(), instance->getGuid().readableString(4).c_str(),
 					    desc.name.c_str(), replicator.remotePlayerId.ToString(true));
@@ -741,19 +727,11 @@ namespace RBX
 			replicator.pendingNewInstances.insert(instance.get());
 		}
 
-		// constructor records the instance in pendingDeleteInstances.
 		Replicator::DeleteInstanceItem::DeleteInstanceItem(
 		    Replicator& replicator, const boost::shared_ptr<const Instance>& instance)
 		    : Item(replicator), instance(instance)
 		{
 			replicator.pendingDeleteInstances.insert(instance.get());
-		}
-
-		// INFERRED: models the 2008 getGuid() that registers the guid before returning it (0049bba0 then the inline
-		// `lea ecx,[instance+8]`, the instance pointer loaded once).
-		static inline const Guid& registeredGuidOf(const Instance* instance)
-		{
-			return instance->getGuid();
 		}
 
 		// Sends a delete notice for an object that was pending removal.
@@ -775,10 +753,9 @@ namespace RBX
 
 					if (NetworkSettings::singleton().printInstances)
 					{
-						// INFERRED: registerGuid (0049bba0) runs right before readableString, as in ChangePropertyItem::write.
 						StandardOut::singleton()->print(MESSAGE_INFO, "Replication: ~%s:%s >> %s",
 						    instance->getClassName().c_str(),
-						    registeredGuidOf(instance.get()).readableString(4).c_str(),
+						    instance->getGuid().readableString(4).c_str(),
 						    replicator.remotePlayerId.ToString(true));
 					}
 				}
@@ -792,8 +769,7 @@ namespace RBX
 
 		inline bool Replicator::removeFromPendingNewInstances(const Instance* instance)
 		{
-			bool removed = pendingNewInstances.erase(instance) != 0;
-			return removed;
+			return pendingNewInstances.erase(instance) != 0;
 		}
 
 		// Stops listening to an instance and all its descendants.
@@ -808,7 +784,7 @@ namespace RBX
 
 			instance->visitChildren(boost::bind(&Replicator::disconnectReplicationData, this, _1));
 
-			closeReplicationItem(*iter); // inlined 004ab850 (one checked dereference after the visit)
+			closeReplicationItem(*iter);
 			containerConnections.erase(iter);
 			return true;
 		}
@@ -832,12 +808,13 @@ namespace RBX
 			}
 		}
 
-		// Reads every streamable property of a new instance from the stream.
+		// Logs a bool property that was read.
 		static __forceinline void printReadBool(const Reflection::PropertyDescriptor& descriptor)
 		{
 			StandardOut::singleton()->print(MESSAGE_INFO, "   read %s %s, 1 bit", descriptor.type.name.c_str(), descriptor.name.c_str());
 		}
 
+		// Reads every streamable property of a new instance from the stream.
 		void Replicator::readProperties(RakNet::BitStream& stream, Instance* instance)
 		{
 			Reflection::PropertyIterator iter = instance->properties_begin();
@@ -1000,7 +977,7 @@ namespace RBX
 
 			if (NetworkSettings::singleton().printInstances)
 			{
-				// INFERRED: getGuid registers the guid (0049bba0) before it is copied inline (+8 / +0xc).
+				// INFERRED: getGuid registers the guid before it is copied.
 				Guid::Data id;
 				player->getGuid().extract(id);
 
@@ -1026,7 +1003,6 @@ namespace RBX
 				item.second.instance->setParent(NULL);
 		}
 
-		// 007f2230 (00971790, 004b4170): all AnyCaller. INFERRED: object names; the binary records none.
 		static Reflection::BoundFuncDesc<Replicator, void(), 0> f_requestCharacter(
 		    &Replicator::requestCharacter, "RequestCharacter", Reflection::FunctionDescriptor::AnyCaller);
 		static Reflection::BoundFuncDesc<Replicator, void(), 0> f_closeConnection(
@@ -1080,12 +1056,12 @@ namespace RBX
 {
 	namespace Network
 	{
-		const char sMarker[] = "NetworkMarker"; // 008244f8 (classDescriptor 004b18d0)
+		const char sMarker[] = "NetworkMarker";
 
 		static Reflection::SignalDesc<Marker, void(void)> event_Received("Received");
 
 		// Logs a reference to an unknown object, then crashes on purpose; built without optimisation so that the crash dump keeps
-		// the id's parts (004abaf0).
+		// the id's parts.
 #pragma optimize("", off)
 		void reportNullBinding(Guid::Data id, int counter, const Name* lastName)
 		{
@@ -1104,8 +1080,7 @@ namespace RBX
 		}
 #pragma optimize("", on)
 
-		const char sReplicator[] =
-		    "NetworkReplicator"; // 008244e4 (RTTI $1?sReplicator@23@3QBDB; classDescriptor 004b3800)
+		const char sReplicator[] = "NetworkReplicator";
 	}
 }
 
@@ -1147,10 +1122,6 @@ S::S(Argument value)
 		type = 0;
 	}
 }
-
-template std::_Vector_const_iterator<RBX::Reflection::PropertyDescriptor*,
-    std::allocator<RBX::Reflection::PropertyDescriptor*> >
-RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescriptor>::findDescriptor(RBX::Name const&) const;
 
 namespace RBX
 {
@@ -1352,7 +1323,7 @@ namespace RBX
 			Item::writeItemType(bitStream, Item::ItemTypeNew);
 			replicator.serializeId(bitStream, instance.get());
 			if (NetworkSettings::singleton().printInstances)
-				// INFERRED: guid registered inside the argument list as in ChangePropertyItem::write 004b6d10
+				// INFERRED: guid registered inside the argument list as in ChangePropertyItem::write
 				StandardOut::singleton()->print(MESSAGE_INFO, "Replication: %s:%s >> %s",
 				    instance->getClassName().c_str(), instance->getGuid().readableString(4).c_str(),
 				    replicator.remotePlayerId.ToString(true));
@@ -1365,7 +1336,7 @@ namespace RBX
 		}
 
 		// Packs queued items into a packet up to a size limit and sends it.
-		// INFERRED: the client's ItemSender (constructor 004aeb10, destructor 004aba60): +0x11c the byte budget, +0x120 the result.
+		// INFERRED: the client's ItemSender, with its byte budget and result.
 		template <class Item>
 		struct PacketSender
 		{
@@ -1428,7 +1399,7 @@ namespace RBX
 		{
 			PluginInterface::Update(peer);
 
-			// INFERRED: a thiscall member of Replicator 004ab9c0 (ret 4) that the header does not declare.
+			// INFERRED: a member of Replicator that the header does not declare.
 			struct PhysicsPacket
 			{
 				__declspec(noinline) int send(int maxPackets)
@@ -1529,7 +1500,7 @@ namespace RBX
 			return b + 1;
 		}
 
-		// INFERRED: non-virtual members of DescriptorDictionary (004a5d10 class, 004a5d40 property: thiscall, this unused, ret 8).
+		// INFERRED: non-virtual members of DescriptorDictionary.
 		struct DictionaryName
 		{
 			__declspec(noinline) std::string name(const Reflection::ClassDescriptor* d) const { return d->name.toString(); }
@@ -1564,7 +1535,7 @@ namespace RBX
 			}
 		}
 
-		// INFERRED: Receiver members 004a75e0 (class) / 004a9580 (property): thiscall (std::string, int), ret 0x20.
+		// INFERRED: members of the dictionary receivers.
 		struct ClassReceiver : DescriptorDictionary<Reflection::ClassDescriptor>::Receiver
 		{
 			void learn(std::string name, int id);
@@ -1678,13 +1649,8 @@ namespace RBX
 		return ptr != other.ptr;
 	}
 
-	// readInstanceNew (INFERRED name). Not exact.
-
 	namespace Network
 	{
-		// INFERRED: 004abaf0 (cdecl, 4 words: the guid and the last item type / name at +0x2d5c / +0x2d60).
-		void reportNullBinding(Guid::Data id, int counter, const Name* lastName);
-
 		// Creates or finds an incoming instance, reads its properties and parents it.
 		void Replicator::readInstanceNew(RakNet::BitStream& stream)
 		{
@@ -1705,10 +1671,9 @@ namespace RBX
 			Instance* existing;
 			if (GuidItem<Instance>::lookupByGuid(id, existing))
 			{
-				Instance* found = existing;
-				if (!found)
+				if (!existing)
 					reportNullBinding(id, counter0, lastReceivedName);
-				instance = shared_from(found);
+				instance = shared_from(existing);
 				if (instance->getDescriptor() != *descriptor)
 				{
 					StandardOut::singleton()->print(MESSAGE_ERROR, "Replication: Bad re-binding %s-%s << %s, %s-%s",
@@ -1750,8 +1715,8 @@ namespace RBX
 			}
 			else if (blocked)
 			{
-				Guid::Data parentId2;
-				deserializeId(stream, parentId2);
+				Guid::Data parentId;
+				deserializeId(stream, parentId);
 			}
 			else
 			{
@@ -1838,10 +1803,8 @@ namespace RBX
 			}
 		}
 
-		inline
-
-		    // Removes an object the remote peer deleted.
-		    void Replicator::readInstanceDelete(RakNet::BitStream& stream)
+		// Removes an object the remote peer deleted.
+		inline void Replicator::readInstanceDelete(RakNet::BitStream& stream)
 		{
 			Instance* instance;
 			Guid::Data id;
@@ -1871,13 +1834,6 @@ namespace RBX
 
 			resolvePendingBindings(NULL, id);
 		}
-
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::Color3& value);
-
-		template <typename T>
-		void serialize(const Reflection::ConstProperty&, RakNet::BitStream&);
-		template <typename T>
-		void deserialize(Reflection::Property&, RakNet::BitStream&);
 
 		template <typename T>
 		void serialize(const Reflection::ConstProperty& property, RakNet::BitStream& bitStream)

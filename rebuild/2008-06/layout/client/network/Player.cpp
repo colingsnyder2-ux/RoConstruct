@@ -36,7 +36,8 @@ namespace RBX
 using namespace RBX;
 using namespace RBX::Network;
 
-static const Security::Permissions kAdministrator2008 = static_cast<Security::Permissions>(3);
+// The permission held by the replicator; SecurityContext.h does not name it.
+static const Security::Permissions kReplicatorPermission = static_cast<Security::Permissions>(3);
 
 static Reflection::BoundFuncDesc<Player, void(bool), 1> loadCharacterFunction(
     &Player::loadCharacter, "LoadCharacter", "inGame", true, Reflection::FunctionDescriptor::AnyCaller);
@@ -165,10 +166,8 @@ namespace RBX
 			if (!Players::backendProcessing(this, true))
 				throw std::runtime_error("rebuildBackpack can only be called by the backend server");
 
-			while (Backpack* r = findFirstChildOfType<Backpack>())
-			{
-				r->setParent(NULL);
-			}
+			while (Backpack* oldBackpack = findFirstChildOfType<Backpack>())
+				oldBackpack->setParent(NULL);
 
 			boost::shared_ptr<Instance> backpack = Creatable<Instance>::create<Backpack>();
 			backpack->setParent(this);
@@ -254,8 +253,6 @@ namespace RBX
 
 	namespace Security
 	{
-		static const Permissions kPermission3 = static_cast<Permissions>(3);
-
 		// Checks whether a script identity has a given permission.
 		bool Context::isInRole(Identities identity, Permissions permission)
 		{
@@ -268,7 +265,7 @@ namespace RBX
 				case CmdLine:
 					return permission == None || permission == Administrator;
 				case Replicator:
-					return permission == None || permission == kPermission3;
+					return permission == None || permission == kReplicatorPermission;
 				case TrustedCOM:
 				case TrustedWebService:
 					return true;
@@ -289,7 +286,7 @@ void onAppearanceLoaded(boost::shared_ptr<RBX::Instance> character, boost::share
     RBX::ContentProvider::RequestResult result,
     boost::shared_ptr<std::vector<boost::shared_ptr<RBX::Instance> > > instances)
 {
-	if (static_cast<int>(result) == 1) // INFERRED: ContentProvider::Succeeded == 1 (binary compares against 1)
+	if (static_cast<int>(result) == 1) // INFERRED: 1 is Succeeded
 		runService->enqueueTask(boost::bind(&setAppearanceParents, character, instances));
 }
 
@@ -372,7 +369,7 @@ namespace RBX
 		      userId(0),
 		      lastActivityTime(0.0)
 		{
-			Security::Context::current().requirePermission(kAdministrator2008, "create a Player");
+			Security::Context::current().requirePermission(kReplicatorPermission, "create a Player");
 			setName(sPlayer);
 
 			const G3D::Vector2& center = G3D::Vector2::zero();
@@ -413,7 +410,7 @@ namespace RBX
 
 		void Player::setName(const std::string& value)
 		{
-			Security::Context::current().requirePermission(kAdministrator2008, "set a Player's name");
+			Security::Context::current().requirePermission(kReplicatorPermission, "set a Player's name");
 			Instance::setName(value);
 		}
 
@@ -491,7 +488,7 @@ namespace RBX
 			if (this == Players::findLocalPlayer(this))
 			{
 				Workspace* workspace = ServiceProvider::find<Workspace>(this);
-				if (character.get() == NULL)
+				if (!character)
 				{
 					workspace->getCamera()->setCameraType(Camera::FIXED_CAMERA);
 					workspace->getCamera()->setDistanceFromTarget(0.0f);

@@ -52,13 +52,13 @@ namespace RBX
 			AtlThrow(hr);
 	}
 
-	// remember the key while it is down, clear it on release (neg/sbb/and = down ? key : 0)
+	// remember the key while it is down, clear it on release
 	void DxUserInput::setKeyState(SDLKey key, bool down)
 	{
 		heldKey = down ? key : (SDLKey)0;
 	}
 
-	// the mouse device (GUID_SysMouse, c_dfDIMouse2) with a 0x800-entry buffer (DIPROP_BUFFERSIZE = guid 1)
+	// The mouse device, with a 0x800-entry buffer (DIPROP_BUFFERSIZE).
 	void DxUserInput::createMouse()
 	{
 		check(directInput->CreateDevice(GUID_SysMouse, &mouse, NULL));
@@ -67,7 +67,7 @@ namespace RBX
 		check(mouse->SetProperty((const GUID*)1, &prop));
 	}
 
-	// the keyboard device (GUID_SysKeyboard, c_dfDIKeyboard) with the same buffer size
+	// The keyboard device, with the same buffer size.
 	void DxUserInput::createKeyboard()
 	{
 		check(directInput->CreateDevice(GUID_SysKeyboard, &keyboard, NULL));
@@ -76,7 +76,7 @@ namespace RBX
 		check(keyboard->SetProperty((const GUID*)1, &prop));
 	}
 
-	// take the mouse exclusively and remember where the cursor is relative to the window centre
+	// Takes the mouse exclusively and remembers where the cursor is relative to the window centre.
 	void DxUserInput::acquireMouse(const G3D::Vector2& position)
 	{
 		mouse->Unacquire();
@@ -91,7 +91,7 @@ namespace RBX
 		}
 	}
 
-	// Reacquires the DirectInput keyboard in non-exclusive foreground mode.
+	// Reacquires the DirectInput keyboard in exclusive foreground mode.
 	void DxUserInput::acquireKeyboard()
 	{
 		keyboard->Unacquire();
@@ -189,7 +189,7 @@ namespace RBX
 		syncKeyboard();
 	}
 
-	// hand the mouse back and put the cursor where the game thought it was
+	// Hands the mouse back and puts the cursor where the game thought it was.
 	void DxUserInput::releaseMouse()
 	{
 		mouse->Unacquire();
@@ -251,7 +251,7 @@ namespace RBX
 		updateMouse();
 	}
 
-	// read buffered device data; DI_BUFFEROVERFLOW is logged but not fatal
+	// Reads buffered device data; DI_BUFFEROVERFLOW is logged but not fatal.
 	bool DxUserInput::readDeviceData(DxDeviceObjectData* data, DWORD* count, IDxInputDevice* device)
 	{
 		CComCritSecLock<DxCriticalSection> lock(mutex);
@@ -275,7 +275,7 @@ namespace RBX
 		return true;
 	}
 
-	// turn a raw mouse delta into the delta/position pair for the current wrap mode
+	// Turns a raw mouse delta into the delta/position pair for the current wrap mode.
 	void DxUserInput::applyMouseDelta(const G3D::Vector2& input, G3D::Vector2& output)
 	{
 		switch (wrapMode)
@@ -311,8 +311,7 @@ namespace RBX
 		dataModel->processInputEvent(event);
 	}
 
-	// Tracks drag state and posts a mouse UI event.
-	// INFERRED: 004681b0/004685b0 build mouse events with a (window size, mouse position) constructor that zeroes the delta.
+	// INFERRED: mouse events are built with a (window size, mouse position) constructor that zeroes the delta.
 	struct MouseEvent
 	{
 		UIEvent::EventType eventType;
@@ -327,11 +326,12 @@ namespace RBX
 		}
 	};
 
+	// Tracks drag state and posts a mouse UI event.
 	void DxUserInput::postMouseEvent(int eventType, const G3D::Vector2& position)
 	{
-		if (eventType == 3)
+		if (eventType == UIEvent::MOUSE_LEFT_BUTTON_DOWN)
 			dragging = true;
-		else if (eventType == 4)
+		else if (eventType == UIEvent::MOUSE_LEFT_BUTTON_UP)
 			dragging = false;
 		MouseEvent event(this, (UIEvent::EventType)eventType, getClientSizeInt16(), position);
 		postEvent(reinterpret_cast<const UIEvent&>(event));
@@ -455,7 +455,7 @@ namespace RBX
 			    static_cast<Listener<RunService, RunTransition>*>(this));
 	}
 
-	// release through a reference so the inlined test reloads the member
+	// Releases through a reference, so the inlined test reloads the member.
 	template <class T>
 	inline void releaseDxInterface(CComPtr<T>& ptr)
 	{
@@ -513,8 +513,7 @@ namespace RBX
 		lastPosition = G3D::Vector2::zero();
 	}
 
-	// eventType +0, userInput +4, mouse position and delta zero
-	// util/UIEvent.h position/size constructor writes them.
+	// A focus event: no mouse position or delta.
 	UIEvent::UIEvent(UserInputBase* userInput, EventType eventType, G3D::Vector2int16 windowSize)
 	    : eventType(eventType), userInput(userInput), mousePosition(0, 0), mouseDelta(0, 0), windowSize(windowSize)
 	{
@@ -535,8 +534,7 @@ namespace RBX
 		return false;
 	}
 
-	// FUN_0046bb10 expression G3D::Rect2D(Vector2(rect.Width(), rect.Height())) (fild width, fild height, fldz),
-	// returned instead of cached.
+	// The client area as a rectangle at the origin.
 	G3D::Rect2D DxUserInput::clientRect() const
 	{
 		CRect rect;
@@ -544,7 +542,7 @@ namespace RBX
 		return G3D::Rect2D(G3D::Vector2(rect.Width(), rect.Height()));
 	}
 
-	// the client size as Vector2int16 (two __ftol2 0x6a17f0
+	// The client size in 16 bit integers.
 	G3D::Vector2int16 DxUserInput::getClientSizeInt16() const
 	{
 		G3D::Rect2D rect = clientRect();
@@ -626,7 +624,7 @@ namespace RBX
 			if (down && mainFrame)
 			{
 				static HKL layout = GetKeyboardLayout(0);
-				UINT virtualKey = MapVirtualKeyEx(scanCode, 1, layout);
+				UINT virtualKey = MapVirtualKeyEx(scanCode, MAPVK_VSC_TO_VK, layout);
 				if (!virtualKey)
 					virtualKey = sdlKeyToVirtualKey(key);
 				if (virtualKey == VK_SNAPSHOT)
@@ -634,7 +632,7 @@ namespace RBX
 				else if (virtualKey == VK_F1 || virtualKey == VK_F4 ||
 				    !static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd)->gameLayout)
 				{
-					UINT character = MapVirtualKeyEx(virtualKey, 2, layout);
+					UINT character = MapVirtualKeyEx(virtualKey, MAPVK_VK_TO_CHAR, layout);
 					int flags = ((mod & KMOD_ALT) ? FALT : 0) | ((mod & KMOD_CTRL) ? FCONTROL : 0) |
 					    ((mod & KMOD_SHIFT) ? FSHIFT : 0);
 					bool handled = false;

@@ -35,17 +35,21 @@ ON_WM_CREATE()
 ON_WM_DESTROY()
 ON_WM_ERASEBKGND()
 
-ON_WM_PAINT(){WM_SIZE, 0, 0, 0, AfxSig_vwii,
-    (AFX_PMSG)(AFX_PMSGW) static_cast<void (AFX_MSG_CALL CWnd::*)(UINT, int, int)>(
-        &CRobloxWnd::OnSizeMessage)}, // 0045d7c0
-    {WM_TIMER, 0, 0, 0, AfxSig_vw,
-        (AFX_PMSG)(AFX_PMSGW) static_cast<void (AFX_MSG_CALL CWnd::*)(UINT_PTR)>(
-            reinterpret_cast<void (AFX_MSG_CALL CRobloxWnd::*)(UINT_PTR)>(&CRobloxWnd::handle))}, // 0045cba0
-    ON_WM_SETFOCUS() ON_WM_KILLFOCUS() ON_MESSAGE(0x4bb, &CRobloxWnd::OnMessage4bb) ON_WM_WINDOWPOSCHANGING()
-        ON_WM_CLOSE() END_MESSAGE_MAP()
+ON_WM_PAINT()
+{WM_SIZE, 0, 0, 0, AfxSig_vwii,
+    (AFX_PMSG)(AFX_PMSGW) static_cast<void (AFX_MSG_CALL CWnd::*)(UINT, int, int)>(&CRobloxWnd::OnSizeMessage)},
+{WM_TIMER, 0, 0, 0, AfxSig_vw,
+    (AFX_PMSG)(AFX_PMSGW) static_cast<void (AFX_MSG_CALL CWnd::*)(UINT_PTR)>(
+        reinterpret_cast<void (AFX_MSG_CALL CRobloxWnd::*)(UINT_PTR)>(&CRobloxWnd::handle))},
+ON_WM_SETFOCUS()
+ON_WM_KILLFOCUS()
+ON_MESSAGE(0x4bb, &CRobloxWnd::OnMessage4bb)
+ON_WM_WINDOWPOSCHANGING()
+ON_WM_CLOSE()
+END_MESSAGE_MAP()
 
-    // INFERRED: the 2008 source used a flat 7-dword keyboard input record (the bytes write wVk and wScan as whole dwords).
-    struct RbxKeyInput
+// INFERRED: the 2008 source used a flat 7-dword keyboard input record (the bytes write wVk and wScan as whole dwords).
+struct RbxKeyInput
 {
 	DWORD type;
 	DWORD vk;
@@ -65,31 +69,31 @@ void CRobloxWnd::windowCommand()
 		userInput->setKeyboardWanted(false);
 
 	RbxKeyInput in[4];
-	in[0].type = 1;
-	in[0].vk = 0x12;
-	in[0].scan = MapVirtualKeyA(0x12, 0);
+	in[0].type = INPUT_KEYBOARD;
+	in[0].vk = VK_MENU;
+	in[0].scan = MapVirtualKeyA(VK_MENU, 0);
 	in[0].flags = 0;
 	in[0].time = 0;
 	in[0].extra = 0;
 	in[0].pad = 0;
-	in[1].type = 1;
-	in[1].vk = 0x2c;
-	in[1].scan = MapVirtualKeyA(0x2a, 0);
+	in[1].type = INPUT_KEYBOARD;
+	in[1].vk = VK_SNAPSHOT;
+	in[1].scan = MapVirtualKeyA(VK_PRINT, 0);
 	in[1].flags = 0;
 	in[1].time = 0;
 	in[1].extra = 0;
 	in[1].pad = 0;
-	in[2].type = 1;
-	in[2].vk = 0x2c;
-	in[2].scan = MapVirtualKeyA(0x2a, 0);
-	in[2].flags = 2;
+	in[2].type = INPUT_KEYBOARD;
+	in[2].vk = VK_SNAPSHOT;
+	in[2].scan = MapVirtualKeyA(VK_PRINT, 0);
+	in[2].flags = KEYEVENTF_KEYUP;
 	in[2].time = 0;
 	in[2].extra = 0;
 	in[2].pad = 0;
-	in[3].type = 1;
-	in[3].vk = 0x12;
-	in[3].scan = MapVirtualKeyA(0x12, 0);
-	in[3].flags = 2;
+	in[3].type = INPUT_KEYBOARD;
+	in[3].vk = VK_MENU;
+	in[3].scan = MapVirtualKeyA(VK_MENU, 0);
+	in[3].flags = KEYEVENTF_KEYUP;
 	in[3].time = 0;
 	in[3].extra = 0;
 	in[3].pad = 0;
@@ -99,11 +103,9 @@ void CRobloxWnd::windowCommand()
 		userInput->setKeyboardWanted(true);
 }
 
-// RBX::ContentProvider: only the name is needed (CRobloxView.h already sees util/ContentProvider.h).
-
 namespace RBX
 {
-	extern ContentProvider* guiContentProvider; // 00974d74
+	extern ContentProvider* guiContentProvider;
 }
 
 // Builds the game GUI once the renderer and data model are both available.
@@ -116,7 +118,6 @@ void CRobloxWnd::finishAttach()
 	else
 		provider = NULL;
 	RBX::guiContentProvider = provider;
-	// INFERRED: +0xb4 (CRobloxView.h adornRbx) is the Adorn* that 005756e0 DataModel::buildGui takes.
 	dataModelPtr->buildGui(adornRbx.get());
 	RBX::guiContentProvider = NULL;
 }
@@ -152,8 +153,9 @@ void CRobloxWnd::resizeG3D(UINT, int width, int height)
 		releaseRenderer();
 		try
 		{
+			// INFERRED: a failure to recreate is swallowed.
 			createRenderer(width,
-			    height); // INFERRED: catch(...) swallows a failure to recreate (target has an empty catch funclet)
+			    height);
 			adorn->makeCurrent();
 		}
 		catch (...)
@@ -170,7 +172,7 @@ void CRobloxWnd::resizeG3D(UINT, int width, int height)
 	f8b = true;
 }
 
-extern bool nativeShadowThrottle; // 00962f64 (defined in RbxEntity.cpp)
+extern bool nativeShadowThrottle;
 
 // Returns a named render metric, or "" for unknown names. INFERRED: reduced behaviour.
 std::string CRobloxWnd::getMetric(const std::string& name) const
@@ -278,7 +280,7 @@ namespace RBX
 {
 	namespace RenderBase
 	{
-		extern bool g3dVarDirty; // 009738a1
+		extern bool g3dVarDirty;
 
 		inline void Mesh::flushVAR()
 		{
@@ -308,7 +310,7 @@ bool CRobloxWnd::tryPaint()
 			RBX::Profiling::Mark mark(*source_98, true);
 			swapBuffers();
 			renderDevice->beginFrame();
-			draw(1);
+			draw(true);
 			drawn = true;
 			renderDevice->endFrame();
 			f8a = true;
@@ -327,7 +329,7 @@ bool CRobloxWnd::tryPaint()
 	return drawn;
 }
 
-static bool parentInvalidated = false; // 0096df64 (INFERRED name)
+static bool parentInvalidated = false;
 
 // Redraws, or invalidates the top window first after a partial paint request.
 bool CRobloxWnd::repaintIfResized()
@@ -363,7 +365,7 @@ bool CRobloxWnd::repaintIfResized()
 	{
 		parentInvalidated = false;
 	}
-	draw(1);
+	draw(true);
 	return true;
 }
 
@@ -380,7 +382,7 @@ void CRobloxWnd::OnPaint()
 		runService->runViewValid(static_cast<RBX::IRunView*>(this));
 }
 
-// INFERRED: a scope object of one Stopwatch pointer. 0045beb0 stores the stopwatch address in its frame, ticks it
+// Times its enclosing block with a stopwatch.
 class StopwatchScope
 {
 	G3D::Stopwatch* watch;
@@ -398,7 +400,6 @@ public:
 };
 
 // Tells Ogre the window moved or resized and updates the camera.
-// INFERRED name: OnSize; the arguments are unused.
 void CRobloxWnd::OnSize(UINT, int, int)
 {
 	if (visualEngine)
@@ -407,7 +408,6 @@ void CRobloxWnd::OnSize(UINT, int, int)
 		::GetClientRect(m_hWnd, &rect);
 		Ogre::Camera* camera = visualEngine->camera;
 		Ogre::RenderTarget* target = visualEngine->renderTarget;
-		// INFERRED: slot 0xc4 of the target's vtable is a RenderWindow virtual (not RenderTarget::update at 0x18).
 		static_cast<Ogre::RenderWindow*>(target)->windowMovedOrResized();
 		if (rect.bottom - rect.top && camera)
 			camera->setAspectRatio(static_cast<float>(target->getWidth()) / static_cast<float>(target->getHeight()));
@@ -428,7 +428,6 @@ BOOL CRobloxWnd::PreCreateWindow(CREATESTRUCT& cs)
 }
 
 // Turns on keyboard capture when the view gains focus.
-// INFERRED name: OnSetFocus.
 void CRobloxWnd::OnSetFocus(CWnd* oldWnd)
 {
 	CWnd::OnSetFocus(oldWnd);
@@ -462,7 +461,6 @@ void CRobloxWnd::swapBuffers()
 {
 	if (f8a)
 	{
-		// INFERRED: 0xb0 holds the RBX::ViewBase (CRobloxView.h types it void*; proposal for its owner).
 		StopwatchScope scope(viewBase->getRenderStats().swapBuffer);
 		adorn->swapGLBuffers();
 		f8a = false;
@@ -470,7 +468,6 @@ void CRobloxWnd::swapBuffers()
 }
 
 // Releases the render device and adorn objects.
-// INFERRED name: shutdownGraphics.
 void CRobloxWnd::shutdownGraphics()
 {
 	if (adorn)
@@ -492,7 +489,6 @@ int CRobloxWnd::OnCreate(LPCREATESTRUCT cs)
 {
 	if (CWnd::OnCreate(cs) == -1)
 		return -1;
-	// INFERRED: +0xa0 holds the window thread id (CRobloxView.h: void* renderThreadId).
 	renderThreadId = reinterpret_cast<void*>(::GetCurrentThreadId());
 	CRect rect;
 	GetClientRect(&rect);
@@ -522,8 +518,6 @@ void CRobloxWnd::releaseRenderer()
 	}
 	if (visualEngine)
 	{
-		// INFERRED: +0xb4 holds the RBX::Adorn (CRobloxView.h types it void*; getMetric casts it the same way).
-		// INFERRED: +0xb4 is a std::auto_ptr<RBX::Adorn> (setDataModel 0045f7b0 uses the reset shape, dtor 0045fbe0 destroys it as a member)
 		adornRbx.reset();
 		delete visualEngine;
 	}
@@ -561,11 +555,11 @@ BOOL CRobloxWnd::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESULT* p
 		case WM_RBUTTONDBLCLK:
 			*pResult = 0;
 			handled = false;
-		break;
+			break;
 		case WM_MOUSEMOVE:
 		case WM_MOUSEWHEEL:
-		*pResult = 0;
-		handled = true;
+			*pResult = 0;
+			handled = true;
 			break;
 		default:
 			return CWnd::OnWndMsg(message, wParam, lParam, pResult);
@@ -585,9 +579,9 @@ BOOL CRobloxWnd::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESULT* p
 namespace RBX
 {
 	extern int renderMode;
-} // 00942ec4
+}
 
-// INFERRED: writable float global at original VA 0x009326f8; pinned .data is 1.0f and createRenderer lowers it to 0.5f.
+// INFERRED: a detail factor, lowered on cards with little video memory.
 extern "C" float g_009326f8 = 1.0f;
 
 // Creates the G3D or Ogre renderer and lowers a detail factor on low video memory.
@@ -633,16 +627,15 @@ BOOL CRobloxWnd::OnEraseBkgnd(CDC* pDC)
 
 void CRobloxWnd::setActive(bool) {}
 
-IMPLEMENT_DYNAMIC(CRobloxWnd, CWnd) // orig GetRuntimeClass 0045afd0, CRuntimeClass 0x819730
+IMPLEMENT_DYNAMIC(CRobloxWnd, CWnd)
 
+// Initializes renderer state and the latched graphics mode.
 CRobloxWnd::CRobloxWnd(int arg)
-    : flag_80(true), // INFERRED: member-initializer list in declaration order (ctor 0045c730 store order and EH states)
+    : flag_80(true),
       f88(static_cast<unsigned char>(arg)),
       f89(0),
       f8a(0),
-      f8b(1), // INFERRED: ctor 0045c730 stores byte,0,0,1 at +0x88..+0x8b
-
-      // Initializes renderer state and the latched graphics mode.
+      f8b(1),
       pendingThrottle(666.0),
       source_98(new RBX::Profiling::CodeProfiler("Render")),
       flag_9c(false),
@@ -677,8 +670,8 @@ CRobloxWnd::~CRobloxWnd()
 	setDataModel(0);
 }
 
-// Posts a command asking the main window to close down after a graphics failure.
-// INFERRED: name; the flag byte at +0xf8 belongs to the derived main window class.
+// Takes the main window out of fullscreen after a graphics failure.
+// INFERRED: the byte at +0xf8 of the main window is its fullscreen flag.
 void closeAfterGraphicsFailure()
 {
 	CWnd* wnd = AfxGetApp()->m_pMainWnd;
@@ -687,7 +680,6 @@ void closeAfterGraphicsFailure()
 }
 
 // Creates and initializes the G3D render device for the given window.
-// INFERRED name.
 void CRobloxWnd::createRenderDevice(G3D::GWindow* window)
 {
 	adorn = window;
@@ -714,7 +706,6 @@ void CRobloxWnd::createRenderDevice(G3D::GWindow* window)
 }
 
 // Creates the G3D window, render device and view for this window.
-// INFERRED name.
 void CRobloxWnd::initG3DRenderer(int width, int height)
 {
 	G3D::GWindow::Settings settings;
@@ -851,15 +842,13 @@ void CRobloxWnd::RenderStatsItem::update()
 	videoMemory->formatMem(G3D::DXCaps::videoMemorySize());
 }
 
-// Requested explicitly here; in the original it is an implicit instance of the call in CRobloxWnd.
-
-extern int nativeShadowMode; // 00962f68
+extern int nativeShadowMode;
 
 namespace RBX
 {
 	namespace ViewNew
 	{
-		void setUseBevels(bool value); // 004d71a0, BrickMesh.cpp
+		void setUseBevels(bool value);
 	}
 }
 
@@ -883,7 +872,7 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 	visualEngine = new Ogre::VisualEngine();
 	std::string gfxcard = RBX::DebugSettings::singleton().gfxcard();
 
-	// INFERRED: local names; video memory limits of the three shadow levels per card vendor
+	// Video memory limits of the three shadow levels, per card vendor.
 	CRenderSettings::ShadowMode shadowMode = CRenderSettings::singleton().shadowMode;
 	bool shadows = false;
 	int limits[3] = {100000000, 200000000, 400000000};
@@ -1030,7 +1019,6 @@ void CRobloxWnd::render(bool render2d)
 	renderDevice->popState();
 }
 
-// 0045f7b0. INFERRED: the parameter is the CWorkspace document; the header keeps void*.
 inline void RBX::ControllerService::setHardwareDevice(UserInputBase* device)
 {
 	hardwareDevice = device;
@@ -1094,14 +1082,11 @@ void CRobloxWnd::setDataModel(void* document)
 		Invalidate();
 }
 
-// INFERRED: name attachRbxGfxAdorn (CRobloxView.h); member form of AutoRecover_0045b3a0.cpp (was extern "C" fn_0045b3a0).
-
 // Creates the Ogre view and adornment renderer.
 void CRobloxWnd::attachRbxGfxAdorn()
 {
 	RBX::ViewBase* view = new RBX::ViewNew::ViewRbxGfx(dataModelPtr);
-	viewBase.reset(
-	    view); // INFERRED: viewBase/adornRbx are std::auto_ptr in CRobloxView.h; reset() is the compare/delete/store sequence
+	viewBase.reset(view);
 
 	RBX::AdornRbxGfx* adorn = new RBX::AdornRbxGfx(visualEngine);
 	adornRbx.reset(adorn);
@@ -1120,7 +1105,7 @@ void CRobloxWnd::attachG3DAdorn()
 namespace RBX
 {
 	void setCharacterRenderImportance(Instance*);
-} // 0045c600
+}
 
 // Renders a frame with the Ogre path and saves a screenshot on Ctrl+G.
 void CRobloxWnd::doRender(bool)
@@ -1163,11 +1148,11 @@ void CRobloxWnd::doRender(bool)
 
 	if (dataModelPtr.get())
 	{
-		RBX::ControllerService* cs = dataModelPtr->find<RBX::ControllerService>();
-		if (cs)
+		RBX::ControllerService* controller = dataModelPtr->find<RBX::ControllerService>();
+		if (controller)
 		{
-			RBX::UserInputBase* input = cs->getHardwareDevice();
-			if (input && input->keyDown((SDLKey)0x67) && input->ctrlKeyDown() && visualEngine)
+			RBX::UserInputBase* input = controller->getHardwareDevice();
+			if (input && input->keyDown(SDLK_g) && input->ctrlKeyDown() && visualEngine)
 			{
 				std::string path = getFolderPath(0) + "\\Roblox.jpg";
 				visualEngine->renderTarget->writeContentsToFile(path);
@@ -1189,7 +1174,6 @@ void CRobloxWnd::applyPendingThrottle()
 	pendingThrottle = 666.0;
 	throttleCriticalSection.Leave();
 
-	// INFERRED: 0xb0 holds the RBX::ViewBase in a std::auto_ptr (CRobloxView.h types it void*; proposal for its owner:
 	if (viewBase.get() == NULL || dataModelPtr == NULL)
 		return;
 
@@ -1227,7 +1211,6 @@ void CRobloxWnd::applyPendingThrottle()
 namespace RBX
 {
 	// Sets full render importance on every part under the instance.
-	// 0045c600 (INFERRED name).
 	void setCharacterRenderImportance(Instance* instance)
 	{
 		if (PartInstance* part = dynamic_cast<PartInstance*>(instance))

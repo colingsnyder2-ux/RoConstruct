@@ -404,7 +404,7 @@ namespace Ogre
 		if (afterQueue && queueGroupId == queueId)
 			render();
 	}
-	// INFERRED (owner rule 2026-11-11): Batch, createVertexBuffer 006829a0 and prepareRenderState 006825b0 names;
+	// INFERRED: Batch, createVertexBuffer and prepareRenderState names;
 	struct Batch
 	{
 		ResourceHandle texture;
@@ -472,7 +472,7 @@ namespace Ogre
 		rs->_setAlphaRejectSettings(CMPF_ALWAYS_PASS, 0);
 	}
 
-	// INFERRED: method name from original target 006829a0 and TwoDManager::render caller.
+	// INFERRED: method name, from TwoDManager::render.
 	void TwoDManager::createVertexBuffer(unsigned int count)
 	{
 		renderOp.vertexData = new VertexData;

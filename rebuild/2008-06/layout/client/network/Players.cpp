@@ -71,14 +71,14 @@ namespace RBX
 {
 	namespace Network
 	{
-		char sPlayers[] = "Players"; // 0093784c (.data; classDescriptor 0049a8a0)
+		char sPlayers[] = "Players";
 	}
 }
 
 using namespace RBX;
 using namespace RBX::Network;
 
-// ReportAbuse and SetAbuseReportUrl push security level 4, which FunctionDescriptor::Security does not name.
+// ReportAbuse and SetAbuseReportUrl require security level 4, which FunctionDescriptor::Security does not name.
 static Reflection::PropDescriptor<Players, int> propPlayerCount(
     "NumPlayers", "Data", &Players::numPlayers, NULL, Reflection::PropertyDescriptor::UI);
 static Reflection::PropDescriptor<Players, int> propPlayerMaxCount(
@@ -302,8 +302,8 @@ namespace RBX
 		{
 			if (instance == localPlayer.get() && &event.getProperty().getDescriptor() == &Player::prop_SuperSafeChat)
 			{
-				bool s = localPlayer ? Player::prop_SuperSafeChat.getValue(localPlayer.get()) : false;
-				Notifier<Players, SuperSafeChanged>::raise(SuperSafeChanged(s));
+				bool superSafe = localPlayer ? Player::prop_SuperSafeChat.getValue(localPlayer.get()) : false;
+				Notifier<Players, SuperSafeChanged>::raise(SuperSafeChanged(superSafe));
 			}
 		}
 
@@ -321,8 +321,8 @@ namespace RBX
 			localPlayer->setParent(this);
 			raisePropertyChanged(propLocalPlayer);
 
-			bool s = localPlayer ? Player::prop_SuperSafeChat.getValue(localPlayer.get()) : false;
-			Notifier<Players, SuperSafeChanged>::raise(SuperSafeChanged(s));
+			bool superSafe = localPlayer ? Player::prop_SuperSafeChat.getValue(localPlayer.get()) : false;
+			Notifier<Players, SuperSafeChanged>::raise(SuperSafeChanged(superSafe));
 
 			return localPlayer;
 		}
@@ -396,11 +396,11 @@ namespace RBX
 						RakNet::BitStream inBitstream(packet->data, packet->length, false);
 						inBitstream.IgnoreBits(8);
 
-						std::string foo;
-						inBitstream >> foo;
+						std::string scope;
+						inBitstream >> scope;
 
 						Guid::Data id;
-						id.scope = &Name::lookup(foo);
+						id.scope = &Name::lookup(scope);
 						inBitstream >> id.index;
 
 						Instance* player = NULL;
@@ -438,12 +438,12 @@ namespace RBX
 							RakNet::BitStream inBitstream(packet->data, packet->length, false);
 							inBitstream.IgnoreBits(8);
 
-							AbuseReport r;
-							inBitstream >> r.submitterID;
-							inBitstream >> r.allegedAbuserID;
-							inBitstream >> r.comment;
+							AbuseReport report;
+							inBitstream >> report.submitterID;
+							inBitstream >> report.allegedAbuserID;
+							inBitstream >> report.comment;
 
-							abuseReporter->add(r, chatHistory);
+							abuseReporter->add(report, chatHistory);
 						}
 					}
 					catch (std::exception& e)
@@ -480,11 +480,11 @@ namespace RBX
 				StandardOut::singleton()->print(MESSAGE_INFO, "Submitting abuse report from %s",
 				    player ? player->getName().c_str() : "[[[anonymous]]]");
 
-				AbuseReport r;
-				r.submitterID = localPlayer ? localPlayer->getUserID() : 0;
-				r.allegedAbuserID = player ? player->getUserID() : 0;
-				r.comment = comment;
-				abuseReporter->add(r, chatHistory);
+				AbuseReport report;
+				report.submitterID = localPlayer ? localPlayer->getUserID() : 0;
+				report.allegedAbuserID = player ? player->getUserID() : 0;
+				report.comment = comment;
+				abuseReporter->add(report, chatHistory);
 			}
 			else
 			{
@@ -508,8 +508,8 @@ namespace RBX
 		{
 			if (Player* player = dynamic_cast<Player*>(child.get()))
 			{
-				G3D::Vector4 r(static_cast<float>(player->clientSimulateLow.x), static_cast<float>(player->clientSimulateLow.y),
-				    static_cast<float>(player->clientSimulateHigh.x), static_cast<float>(player->clientSimulateHigh.y));
+				G3D::Vector4 r(player->clientSimulateLow.x, player->clientSimulateLow.y, player->clientSimulateHigh.x,
+				    player->clientSimulateHigh.y);
 				region.regions.append(r);
 			}
 		}

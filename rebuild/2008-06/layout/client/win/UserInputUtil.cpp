@@ -1,8 +1,8 @@
 // UserInputUtil.cpp
 // Mouse wrapping at the window edges, and translation of DirectInput key codes to SDL key codes.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// INFERRED: a file of its own, name included. 004692f0-0046a1b0 follow every DxUserInput function, and applyMouseDelta
-// only matches when the wrap helpers are defined elsewhere.
+// INFERRED: a file of its own, name included: applyMouseDelta compiles correctly only when
+// the wrap helpers are defined elsewhere.
 #include <algorithm>
 #include "util/Rect.h"
 #include "util/DxUserInput.h"

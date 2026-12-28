@@ -91,10 +91,7 @@ namespace RBX
 			float dy = v.y * 10.0f;
 			y = static_cast<unsigned short>(dy);
 
-			if (!brickEq(static_cast<float>(y), dy))
-				return false;
-
-			return true;
+			return brickEq(static_cast<float>(y), dy);
 		}
 
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, int value)
@@ -103,7 +100,7 @@ namespace RBX
 			return stream;
 		}
 
-		RakNet::BitStream& operator<<(RakNet::BitStream& stream, unsigned int value) // 004a61a0, folded
+		RakNet::BitStream& operator<<(RakNet::BitStream& stream, unsigned int value)
 		{
 			stream.Write(value);
 			return stream;
@@ -263,7 +260,7 @@ namespace RBX
 		}
 
 		// Writes a colour as three floats.
-		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::Color3& value) // 004a69a0, folded
+		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const G3D::Color3& value)
 		{
 			stream.Write(value.r);
 			stream.Write(value.g);
@@ -272,7 +269,7 @@ namespace RBX
 		}
 
 		// Reads a colour.
-		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::Color3& value) // 004a6cd0, folded
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, G3D::Color3& value)
 		{
 			stream >> value.r;
 			stream >> value.g;
@@ -431,7 +428,7 @@ namespace RBX
 	namespace Network
 	{
 		// Writes a brick colour to the stream as a 5-bit palette index.
-		// INFERRED: an inline by-value BrickColor writer. 004a7570 copies the getValue<BrickColor> 004a7460 result into a
+		// INFERRED: an inline by-value BrickColor writer.
 		inline RakNet::BitStream& operator<<(RakNet::BitStream& stream, BrickColor value)
 		{
 			int index = value.getClosestPaletteIndex();
