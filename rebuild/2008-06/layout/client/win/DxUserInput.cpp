@@ -133,8 +133,8 @@ namespace RBX
 		mutex.Lock();
 		CRect rect;
 		window->GetClientRect(&rect);
-		G3D::Vector2 result = G3D::Vector2((float)rect.Width(), (float)rect.Height()) * 0.5f;
-		result += lastPosition;
+		G3D::Vector2 result =
+		    0.5f * G3D::Vector2((float)(rect.right - rect.left), (float)(rect.bottom - rect.top)) + lastPosition;
 		mutex.Unlock();
 		return result;
 	}
@@ -674,8 +674,8 @@ static inline float signOf(float v)
 G3D::Vector2 extendFromZero(const G3D::Vector2& in, int n)
 {
 	G3D::Vector2 out(in);
-	out.x += signOf(in.x) * (float)n;
-	out.y += signOf(in.y) * (float)n;
+	for (int i = 0; i < 2; ++i)
+		out[i] += signOf(in[i]) * n;
 	return out;
 }
 

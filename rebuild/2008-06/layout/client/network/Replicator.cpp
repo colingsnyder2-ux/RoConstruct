@@ -513,13 +513,22 @@ namespace RBX
 				serialize<std::string>(property, stream);
 		}
 
-		// Writes an instance's replicated properties, compared against the class defaults.
-		// 004b7f20 (INFERRED name). Not exact.
+		// Logs a bool property that was written.
 		static __forceinline void printWriteBool(const Reflection::PropertyDescriptor& descriptor)
 		{
 			StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, 1 bit", descriptor.type.name.c_str(), descriptor.name.c_str());
 		}
 
+		// Logs a changed property and the number of bits it took.
+		static __forceinline void printWriteBits(
+		    const Reflection::PropertyDescriptor& descriptor, const RakNet::BitStream& stream, int startBits)
+		{
+			StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, %d bits", descriptor.type.name.c_str(),
+			    descriptor.name.c_str(), stream.GetNumberOfBitsUsed() - startBits);
+		}
+
+		// Writes an instance's replicated properties, compared against the class defaults.
+		// 004b7f20 (INFERRED name).
 		void Replicator::writeProperties(const Instance* instance, RakNet::BitStream& stream)
 		{
 			const Instance* defaultInstance = getDefault(instance->getClassName());
@@ -544,7 +553,7 @@ namespace RBX
 						stream << true;
 						if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
 							StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, 1 bit (default)",
-							    property.getDescriptor().type.name.c_str(), property.getDescriptor().name.c_str());
+							    descriptor.type.name.c_str(), descriptor.name.c_str());
 					}
 					else
 					{
@@ -552,9 +561,7 @@ namespace RBX
 						stream << false;
 						serializeValue(property, false, stream);
 						if (NetworkSettings::singleton().printInstances && NetworkSettings::singleton().printProperties)
-							StandardOut::singleton()->print(MESSAGE_INFO, "   write %s %s, %d bits",
-							    descriptor.type.name.c_str(), descriptor.name.c_str(),
-							    stream.GetNumberOfBitsUsed() - bits);
+							printWriteBits(descriptor, stream, bits);
 					}
 				}
 			}

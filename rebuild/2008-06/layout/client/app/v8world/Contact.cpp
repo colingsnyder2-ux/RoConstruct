@@ -60,20 +60,21 @@ namespace RBX
 			int baseId = i % 2;
 			int testId = (i + 1) % 2;
 
-			const G3D::CoordinateFrame& primPV0 = getPrimitive(baseId)->getBody()->getPVUnsafe().position;
-			const G3D::CoordinateFrame& primPV1 = getPrimitive(testId)->getBody()->getPVUnsafe().position;
-			const G3D::Vector3* eBase = &block(baseId)->getExtent();
-			const G3D::Vector3* eTest = &block(testId)->getExtent();
+			Body* bBase = getPrimitive(baseId)->getBody();
+			Body* bTest = getPrimitive(testId)->getBody();
+			const G3D::CoordinateFrame& primPV0 = bBase->getPVUnsafe().position;
+			const G3D::CoordinateFrame& primPV1 = bTest->getPVUnsafe().position;
+			const G3D::Vector3& eBase = block(baseId)->getExtent();
+			const G3D::Vector3& eTest = block(testId)->getExtent();
 
-			G3D::Vector3 delta = primPV1.translation - primPV0.translation;
-			G3D::Vector3 rotTransMul = delta * primPV0.rotation;
+			G3D::Vector3 rotTransMul = primPV0.pointToObjectSpace(primPV1.translation);
 
 			for (int j = cachedAxis; j < cachedAxis + 3; j++)
 			{
 				int axisId = j % 3;
 
-				float what = Math::taxiCabMagnitude(primPV0.rotation.getColumn(axisId) * primPV1.rotation * *eTest) +
-				             (*eBase)[axisId] - fabs(rotTransMul[axisId]);
+				float what = Math::taxiCabMagnitude(primPV0.rotation.getColumn(axisId) * primPV1.rotation * eTest) +
+				             eBase[axisId] - fabs(rotTransMul[axisId]);
 
 				if (what > overlapIgnored)
 				{
@@ -116,8 +117,8 @@ namespace RBX
 
 		const G3D::CoordinateFrame& primPV0 = getPrimitive(0)->getBody()->getPVUnsafe().position;
 		const G3D::CoordinateFrame& primPV1 = getPrimitive(1)->getBody()->getPVUnsafe().position;
-		const G3D::Vector3* e0 = &block(0)->getExtent();
-		const G3D::Vector3* e1 = &block(1)->getExtent();
+		const G3D::Vector3& e0 = block(0)->getExtent();
+		const G3D::Vector3& e1 = block(1)->getExtent();
 
 		G3D::Vector3 p0p1 = primPV1.translation - primPV0.translation;
 
@@ -134,8 +135,8 @@ namespace RBX
 				G3D::Vector3 crossAxisMulPV0rot = crossAxis * primPV0.rotation;
 				G3D::Vector3 crossAxisMulPV1rot = crossAxis * primPV1.rotation;
 
-				float what = Math::taxiCabMagnitude(crossAxisMulPV0rot * *e0) +
-				             Math::taxiCabMagnitude(crossAxisMulPV1rot * *e1) - fabs(p0p1inCrossAxis);
+				float what = Math::taxiCabMagnitude(crossAxisMulPV0rot * e0) +
+				             Math::taxiCabMagnitude(crossAxisMulPV1rot * e1) - fabs(p0p1inCrossAxis);
 				if (what > overlapIgnored)
 				{
 					if (what < bestEdgeLength)
@@ -207,12 +208,9 @@ namespace RBX
 		ContactConnector* matched = matchContactConnector(getPrimitive(edgeBody)->getBody(),
 		    getPrimitive(planeBody)->getBody(), EDGE_EDGE_PLANE_PAIR, edgeNormal0, edgeNormal1);
 
-		const G3D::Vector3& gridSize = getPrimitive(edgeBody)->getGeometry()->getGridSize();
-		float edgeLength = gridSize[edgeNormal0 % 3];
-		NormalId plane = planeID;
-
-		matched->setEdgeEdgePlane(block(edgeBody)->getEdgeVertex(edge0), block(planeBody)->getEdgeVertex(edge1),
-		    edgeNormal0, edgeNormal1, plane, edgeLength);
+		matched->setEdgeEdgePlane(block(edgeBody)->getEdgeVertex(edge0),
+		    static_cast<Block*>((&prim0)[planeBody]->geometry)->getEdgeVertex(edge1), edgeNormal0, edgeNormal1, planeID,
+		    block(edgeBody)->getGridSize()[edgeNormal0 % 3]);
 	}
 
 	// Clips a projected quad against a face rectangle and lists the overlap points.
@@ -610,9 +608,6 @@ namespace RBX
 		    static_cast<Block*>(getPrimitive(planeBody)->getGeometry())->getFaceVertex(planeFaceID, 0));
 	}
 
-// Direct geometry-pointer load: Edge::prim0[i] (+0xc) -> Primitive::geometry (+0x9c).
-#define GEO_BLOCK(i) ((Block*)(*(char**)(*(char**)((char*)this + 0xc + 4 * (i)) + 0x9c)))
-
 	// Sets up a connector between two block edges.
 	void BlockBlockContact::loadGeoPairEdgeEdge(int b0, int b1, int edge0, int edge1)
 	{
@@ -623,8 +618,8 @@ namespace RBX
 		Body* body0 = getPrimitive(b0)->getBody();
 		ContactConnector* matched = matchContactConnector(body0, body1, EDGE_EDGE_PAIR, edgeNormal0, edgeNormal1);
 
-		const G3D::Vector3* offset1 = GEO_BLOCK(b1)->getEdgeVertex(edge1);
-		const G3D::Vector3* offset0 = GEO_BLOCK(b0)->getEdgeVertex(edge0);
+		const G3D::Vector3* offset1 = static_cast<Block*>((&prim0)[b1]->geometry)->getEdgeVertex(edge1);
+		const G3D::Vector3* offset0 = static_cast<Block*>((&prim0)[b0]->geometry)->getEdgeVertex(edge0);
 		matched->setEdgeEdge(offset0, offset1, edgeNormal0, edgeNormal1);
 	}
 }

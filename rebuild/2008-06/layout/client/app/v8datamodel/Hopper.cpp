@@ -11,6 +11,7 @@
 #include "StandardVerbs.h"
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
+#include "util/Debug.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
 #include "v8tree/ServiceFind.h"
 
@@ -552,6 +553,24 @@ namespace RBX
 			Notifier<Instance, ChildAdded>::connect(players, this);
 			Notifier<Instance, ChildRemoved>::connect(players, this);
 		}
+	}
+
+	// Removes the slot that shows an item and forgets a pending click on it.
+	void LocalBackpack::removeBackpackItem(BackpackItem* item)
+	{
+		for (size_t i = 0; i < numChildren(); ++i)
+			{
+				LocalBackpackItem* localItem = static_cast<LocalBackpackItem*>(getChild(i));
+				if (localItem->getItem() == item)
+				{
+					lastRemovedIndex = i;
+					localItem->setParent(NULL);
+					if (item == pendingClick.get())
+						pendingClick.reset();
+					return;
+				}
+			}
+		RBXASSERT(false); // every item has a slot
 	}
 
 	// Adds a slot for an item, reusing the position of the last removed one.

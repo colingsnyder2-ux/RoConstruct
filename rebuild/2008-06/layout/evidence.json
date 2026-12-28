@@ -17861,24 +17861,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/LocalBackpackItems.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD",
-     "// Canonicalized exact 005fbc80 (RBX::LocalBackpack::removeBackpackItem)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_exact_005fbc80.cpp",
-   "work/native-client/layout/roclib-units/0047d410.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/RocketTurn.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_0062e530.cpp",
   "build": {
