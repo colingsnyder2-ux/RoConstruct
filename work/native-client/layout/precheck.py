@@ -5,6 +5,7 @@ dup     = a plain (non-COMDAT) definition that another unit also defines;
 vtable  = a vtable whose next copy points at other functions;
 init    = a start-up initialiser (factory registration, descriptor) no unit has any more: bytes match, the class is never registered;
 inexact = a function that was exact against the shipped client and no longer is."""
+from collections import Counter
 import json, re, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -27,7 +28,7 @@ def main(p):
             new[o['into']] = m
     gone = {fold.on(f) for f in dead | set(new)}; ids = {fold.on(f): f for f in dead | set(new)}
     rest = {f: fold.Coff(q) for f in fold.units() if f not in dead and f not in new and (q := fold.OBJ / fold.on(f)).exists()} | new
-    t = (fold.L / la).read_text(encoding='latin-1').replace('\r\n', '\n')
+    t = (fold.L / la).read_text(encoding='latin-1').replace('\r\n', '\n') if (fold.L / la).exists() and not any(o['op']=='delete' and o['path'].endswith('LinkerAliases.cpp') for o in ops) else ''
     for o in ops:
         if o['op'] == 'subst' and la in o['files']:
             for a, b in o['pairs']: t = t.replace(a, b)
@@ -100,7 +101,10 @@ def main(p):
     for n, f in sorted(dup): print('dup', n[:150], 'also in', f[7:]); bad += 1
     inits = lambda m: {norm(n) for n, v, sec, sc in m.syms.values() if sec > 0 and n.startswith('??__E')}
     left = set().union(*map(inits, rest.values()))
-    for n in sorted(set().union(*map(inits, olds)) - left): print('init', n[:150]); bad += 1
+    # a descriptor that moved into a namespace only changes the qualifier, so a name is lost when fewer units define the bare name
+    bare = lambda ms: Counter(n.split('@')[0] for m in ms for n in inits(m)); had, has = bare(olds), bare(new.values())
+    for n in sorted(set().union(*map(inits, olds)) - left):
+        if has[n.split('@')[0]] < had[n.split('@')[0]]: print('init', n[:150]); bad += 1
     old = {fold.on(f): fold.Coff(fold.OBJ / fold.on(f)) for f in ids.values() if (fold.OBJ / fold.on(f)).exists()}
     for f, m in new.items():
         for n in m.funcs():

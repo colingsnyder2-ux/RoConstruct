@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LOGDIR = Path.home() / 'AppData' / 'Local' / 'Roblox' / 'logs'
-SECONDS = float(__import__("os").environ.get("ROC_PROBE_SECS", "14"))  # gate under CPU load: exe needs ~17s (12-13), override via env
+SECONDS = float(__import__("os").environ.get("ROC_PROBE_SECS", "60"))  # upper limit; run() stops when the marker is in a new log (12-28: 14 s cut off loaded machines)
 
 # Default baseplate: no place file needed; Play Solo creates the character.
 PROBE = r"""
@@ -111,9 +111,16 @@ def run(exe, place, probe, marker):
     sys.path.insert(0, str(Path(__file__).parent))
     from walk_test import launch_hidden  # no focus, window parked off-screen
     proc = launch_hidden(cmd, str(exe.parent))
-    try:
-        proc.wait(timeout=SECONDS)
-    except subprocess.TimeoutExpired:
+    def new_logs():
+        for pth in set(LOGDIR.glob('log_*.txt')) - log_before:  # only this launch's logs (old logs held stale lines)
+            try:
+                yield pth.read_text(errors='replace')
+            except OSError:
+                pass
+    end = time.time() + SECONDS
+    while proc.poll() is None and time.time() < end and not any(marker in t for t in new_logs()):
+        time.sleep(0.5)
+    if proc.poll() is None:
         proc.terminate()
         try:
             proc.wait(timeout=5)
@@ -121,11 +128,7 @@ def run(exe, place, probe, marker):
             proc.kill()
     time.sleep(0.3)
     hits = []
-    for pth in set(LOGDIR.glob('log_*.txt')) - log_before:  # only this launch's logs (old logs held stale lines)
-        try:
-            text = pth.read_text(errors='replace')
-        except OSError:
-            continue
+    for text in new_logs():
         for line in text.splitlines():
             if marker in line:
                 hits.append(line.strip())

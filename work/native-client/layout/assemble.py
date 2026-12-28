@@ -45,6 +45,8 @@ for f, t in sorted(cur.items()):
 for f in dict.fromkeys(dead): k += rd(fold.L / f).count('\n'); ops.append(dict(op='delete', path=f))
 for o in ops:
     if o['op'] == 'text' and o['into'][7:] in od: o['before'] = fold.on('client/' + od[o['into'][7:]])
-ops.append(dict(op='subst', files=['client/app/util/LinkerAliases.cpp'], pairs=[['', '']])); out.write_text(json.dumps(ops, indent=1))
-subprocess.run([sys.executable, str(Path(__file__).with_name('deadalias.py')), str(out)], check=True)
-print(len(cur), 'files,', len(set(dead)), 'deleted,', k, 'lines fewer,', len([x for x in json.loads(out.read_text()) if x['op'] == 'subst'][0]['pairs']), 'aliases')
+la = 'client/app/util/LinkerAliases.cpp'; has = (fold.L / la).exists() and la not in dead
+if has: ops.append(dict(op='subst', files=[la], pairs=[['', '']]))
+out.write_text(json.dumps(ops, indent=1))
+if has: subprocess.run([sys.executable, str(Path(__file__).with_name('deadalias.py')), str(out)], check=True)
+print(len(cur), 'files,', len(set(dead)), 'deleted,', k, 'lines fewer')

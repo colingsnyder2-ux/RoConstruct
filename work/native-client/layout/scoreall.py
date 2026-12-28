@@ -1,6 +1,6 @@
 """scoreall.py HOME EDIT.py [SHOW-REGEX]: one compile, then every function of the edited file against the shipped client.
 Prints functions that are not exact (diff lines, address) and those that changed from the last gate; with SHOW-REGEX also the diff.
-When the edit has <<<a|||b>>> choices and SHOW-REGEX is given, every combination (first 400) is compiled on 6 threads and ranked by the
+When the edit has <<<a|||b>>> choices and SHOW-REGEX is given, every combination (first 400) is compiled (no shared header snapshot: it changes the code) on ROC_J threads and ranked by the
 diff lines of the matching functions; the best text goes to EDIT.py.txt."""
 import sys, re, itertools; sys.path[:0] = [__import__('os').path.dirname(__import__('os').path.abspath(__file__))]
 import fold, exact; from concurrent.futures import ThreadPoolExecutor
@@ -23,12 +23,12 @@ def fill(pick):
 axes = [m[1].split('|||') for m in HOLE.finditer(src)]; combos = list(itertools.islice(itertools.product(*axes), 400))
 if len(combos) > 1 and show:
     T = [text(fill(c)) for c in combos]
-    with ThreadPoolExecutor(6) as ex: M = list(ex.map(lambda x: C(h, *x), T))
+    with ThreadPoolExecutor(int(__import__('os').environ.get('ROC_J',6))) as ex: M = list(ex.map(lambda x: C(h, *x), T))
     res = []
     for i, (m, e) in enumerate(M):
         n = 10 ** 6 if m is None else sum(len(exact.diff(m, f, int(exact.ADDR[f], 16))) for f in m.funcs() if f in exact.ADDR and re.search(show, f)); res.append((n, i))
     res.sort(); print(len(combos), 'variants, best:')
-    for n, i in res[:6]: print('%6d' % n, [axes[k].index(v) for k, v in enumerate(combos[i])], errs(M[i][1])[:200] if M[i][0] is None else '')
+    for n, i in res[:24]: print('%6d' % n, [axes[k].index(v) for k, v in enumerate(combos[i])], errs(M[i][1])[:200] if M[i][0] is None else '')
     pick = combos[res[0][1]]
 else: pick = combos[0]
 t, fl = text(fill(pick)); save(t); m, e = C(h, t, fl)

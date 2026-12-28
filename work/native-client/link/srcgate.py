@@ -388,8 +388,13 @@ def probe(exe):
            'python work/donorfree-route/test_play_solo_character.py "%s" "%s" 2>&1 | grep -E "EXEC_PROBE|FAIL|Traceback|rror|crash" | tail -3') % (
         str(exe).replace('\\', '/'), P.replace('\\', '/'))
     env = dict(os.environ, PATH=r'C:\Program Files\Git\usr\bin;' + os.environ.get('PATH', ''))
-    r = sh([GITBASH, '-c', cmd], cwd=str(R), env=env, timeout=240)
-    o = r.stdout.strip() or r.stderr.strip()[-300:]
+    def run():
+        r = sh([GITBASH, '-c', cmd], cwd=str(R), env=env, timeout=240)
+        return r.stdout.strip() or r.stderr.strip()[-300:]
+    o = run()
+    if 'Animate_moves=true;Health_regen=true;Sound_creates_sounds=true' not in o:   # 12-28: n13300 failed once under load, passed 2/2 on rerun
+        print('SRCGATE probe RETRY after: ' + o[:300], flush=True)
+        o = run()
     if 'Animate_moves=true;Health_regen=true;Sound_creates_sounds=true' in o:   # probe ok -> walk (as gate.sh: Room Environment map)
         W = str(R / 'out/one-build/extracted-zip-maps/map-2006e-room-environment__map.rbxl').replace('\\', '/')
         w = sh([GITBASH, '-c', 'find /tmp/roc_walk.lock -maxdepth 0 -mmin +3 -exec rmdir {} + 2>/dev/null; '

@@ -294,7 +294,9 @@ def prune(keep=3):
 
 def restore_aliases(live):
     """A reverted file may need the linker aliases the batch dropped with it: put them back (an alias nothing uses is harmless)."""
-    la = 'client/app/util/LinkerAliases.cpp'; p = ROOT / 'rebuild/2008-06/layout' / la; t = p.read_bytes().decode('latin-1')
+    la = 'client/app/util/LinkerAliases.cpp'; p = ROOT / 'rebuild/2008-06/layout' / la
+    if not p.exists(): return
+    t = p.read_bytes().decode('latin-1')
     back = [a for op in live if op['op'] == 'subst' and la in op['files'] for a, b in op['pairs'] if not b and a.startswith('#pragma comment(linker') and a.strip() not in t]
     if back: p.write_bytes((t.rstrip() + '\n' + ''.join(back)).replace('\r\n', '\n').replace('\n', '\r\n' if '\r\n' in t else '\n').encode('latin-1'))
 
@@ -325,7 +327,7 @@ def main():
     if '--no-precompile' not in sys.argv:
         live = precompile(live, snap)
     u1, d1 = undefs({on(op['path']) for op in live if op['op'] == 'delete'})
-    d1 |= {m.encode() for m in re.findall(r'/alternatename:([^=\s"]+)=', (L / 'client/app/util/LinkerAliases.cpp').read_text(encoding='latin-1'))}
+    d1 |= {m.encode() for m in re.findall(r'/alternatename:([^=\s"]+)=', (L / 'client/app/util/LinkerAliases.cpp').read_text(encoding='latin-1') if (L / 'client/app/util/LinkerAliases.cpp').exists() else '')}
     new = {n: s - d1 - miss0 for n, s in u1.items()}
     bad = {n for n, s in new.items() if s}
     if bad:
