@@ -31,18 +31,18 @@ inline RBX::VerbContainer* workspaceVerbs(RBX::Workspace* workspace) {
 
 // The original re-reads both on every use; caching them in locals changes the code.
 #define DOC() RobloxDocument()
-#define DM() const_cast<RBX::DataModel*>(owner_170.get())
+#define DM() const_cast<RBX::DataModel*>(dataModel.get())
 
 // 0045a4a0
 void CRobloxView::OnInitialUpdate() {
     try {
     detachDataModel();                       // 0045a2f0
     window.setDataModel(0);                  // 0045f7b0
-    owner_170.reset();                       // 00456e80
+    dataModel.reset();                       // 00456e80
     CView::OnInitialUpdate();                // 006a0cc2
     window.setDataModel(DOC()->workspace);
-    owner_170 = DOC()->workspace->getDataModel();                  // 0046a940, 004025b0
-    RBX::DataModel::Lock lock(owner_170); // 00411b40
+    dataModel = DOC()->workspace->getDataModel();                  // 0046a940, 004025b0
+    RBX::DataModel::Lock lock(dataModel); // 00411b40
     if (slot_1d8) {
         IDispatch** site = &slot_1d8->external.p;
         IWorkspace* workspace = DOC()->workspace;
@@ -52,8 +52,8 @@ void CRobloxView::OnInitialUpdate() {
             *site = workspace;
         }
     }
-    RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>::connect(owner_170.get(), this);
-    RBX::Notifier<RBX::ServiceProvider, RBX::ServiceRemoving>::connect(owner_170.get(), this);
+    RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>::connect(dataModel.get(), this);
+    RBX::Notifier<RBX::ServiceProvider, RBX::ServiceRemoving>::connect(dataModel.get(), this);
     setVerbParent(workspaceVerbs(DM()->getWorkspace()));                    // 00583210
     slot_1e0.reset(new InsertModelFromRobloxVerb(this, DM()));              // 00458ec0
     slot_1dc.reset(new HelpCommand(this, DM()));

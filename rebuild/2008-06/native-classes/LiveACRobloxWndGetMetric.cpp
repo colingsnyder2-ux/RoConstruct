@@ -26,7 +26,7 @@ std::string CRobloxWnd::getMetric(const std::string& name) const
 {
     if (name == "graphicsMode")
         return RBX::Reflection::EnumDesc<CRenderSettings::GraphicsMode>::singleton().convertToString(
-            reinterpret_cast<const CRenderSettings::GraphicsMode&>(mode_5c));
+            reinterpret_cast<const CRenderSettings::GraphicsMode&>(graphicsMode));
     if (name == "antiAliasing") {
         if (!visualEngine)
             return "N/A";

@@ -11,15 +11,15 @@ void nativeCommandLineBaseUrl(CString value)
 
 void CRobloxCommandLineInfo::ParseParam(const char* parameter, BOOL flag, BOOL last)
 {
-    if (flag28) {
+    if (expectBaseUrl) {
         nativeCommandLineBaseUrl(parameter);
-        flag28 = false;
+        expectBaseUrl = false;
         ParseLast(last);
         return;
     }
-    if (flag29) {
+    if (expectScript) {
         { std::string value(parameter); files.push_back(value); }
-        flag29 = false;
+        expectScript = false;
         ParseLast(last);
         return;
     }
@@ -31,17 +31,17 @@ void CRobloxCommandLineInfo::ParseParam(const char* parameter, BOOL flag, BOOL l
             embeddedIde = true; ParseLast(last); return;
         }
         if (CString("BaseUrl").CompareNoCase(parameter) == 0) {
-            flag28 = true; ParseLast(last); return;
+            expectBaseUrl = true; ParseLast(last); return;
         }
         if (CString("Script").CompareNoCase(parameter) == 0) {
-            flag29 = true; ParseLast(last); return;
+            expectScript = true; ParseLast(last); return;
         }
     }
     CCommandLineInfo::ParseParam(parameter, flag, last);
 }
 
 CRobloxCommandLineInfo::CRobloxCommandLineInfo()
-    : flag28(false), flag29(false), flag2a(false), flag2b(false),
+    : expectBaseUrl(false), expectScript(false), flag2a(false), flag2b(false),
       flag2c(false), flag2d(false), embeddedIde(false), noStartPage(false)
 {
     if (__argc > 0) {

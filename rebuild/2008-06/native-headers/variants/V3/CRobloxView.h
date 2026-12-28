@@ -48,8 +48,8 @@ namespace Ogre { class VisualEngine; }
 // (virtual method called in finishAttach).
 __declspec(align(8)) class CRobloxWnd : public CWnd, public RBX::IRunView, public RBX::IMetric {
 public:
-    int mode_5c;          // 0045cbf0 selects renderer mode here (3 = RbxGfx)
-    int retries_60;       // incremented once after a renderer failure
+    int graphicsMode;          // 0045cbf0 selects renderer mode here (3 = RbxGfx); INFERRED name
+    int rendererRetries;       // incremented once after a renderer failure; INFERRED name
     // INFERRED (dtor 0045fbe0 EH states 0..9, ctor 0045c730): every member from 0x64 to 0xb4 has a destructor. 0x64/0x68 and
     // 0x78/0x7c are boost::shared_ptr pairs (lock xadd release), 0x6c is released through the IUnknown slot 2 with this on the
     // stack (stdcall = CComPtr), 0x84/0x98/0xac scoped owners, 0xb0/0xb4 auto_ptr owners (setDataModel's reset shape).
@@ -59,17 +59,17 @@ public:
     // block count at +4 with lock xadd; finishAttach/handle only test the pointer word.
     boost::shared_ptr<RBX::DataModel> dataModelPtr;   // 0x70
     boost::shared_ptr<RBX::RunService> runService;   // 0x78 (+0x7c count), run/doRender call runViewValid 005555e0(this+0x54)
-    bool flag_80;         // set to 1
+    bool meshFlushPending;         // set to 1; INFERRED name
     boost::scoped_ptr<RBX::DxUserInput> userInput;   // 0x84, 0045b5d0 calls setKeyboardWanted(true) (00468050), 0045cba0 updateMouse (00468b20)
     // INFERRED: ctor 0045c730 stores byte,0,0,1 at +0x88..+0x8b
-    unsigned char f88, f89, f8a, f8b;
+    unsigned char wantAlpha, drawing, swapPending, forceSwap;    // INFERRED name
     unsigned unaccessed_8c;    // no constructor write and no read in 53 mined CRobloxWnd methods; size from CRuntimeClass 0xc0
     double pendingThrottle;    // 0x90, ctor loads it from 008199d0, written by AdjustThrottle 0045ba60
-    boost::scoped_ptr<RBX::Profiling::CodeProfiler> source_98;      // 005c43a0 CodeProfiler result
-    bool flag_9c;
+    boost::scoped_ptr<RBX::Profiling::CodeProfiler> renderProfiler;      // 005c43a0 CodeProfiler result; INFERRED name
+    bool noUserInput;    // INFERRED name
     void* renderThreadId;        // 0xa0
     G3D::GWindow* adorn;  // 0xa4, makeCurrent (vtable +0x98) and deleting dtor (vtable +0x9c) in 0045bde0
-    bool flag_a8;
+    bool eraseBackground;    // INFERRED name
     std::auto_ptr<G3D::RenderDevice> renderDevice;   // INFERRED auto_ptr: reset() deletes then stores (shutdownGraphics 0045bde0, createRenderDevice 0045ba90) // 0xac, cleanup 0047c3e0 / ~RenderDevice 0047bec0 in 0045bde0
     std::auto_ptr<RBX::ViewBase> viewBase;   // 0xb0, RenderSettings reads it as RBX::ViewBase
     std::auto_ptr<RBX::Adorn> adornRbx;      // 0xb4, delete'd in releaseRenderer 0045be60
@@ -104,7 +104,7 @@ public:
     DECLARE_MESSAGE_MAP()                  // messageMap 0081a398 (base CWnd 006a1082), entries 0081a3a8
 public:   // DECLARE_MESSAGE_MAP leaves the access at protected
     void handle(int);                      // 0045cba0, 0 = run 0045beb0 then 0045c890, 1 = update the mouse; always ends in CWnd::Default
-    void swapBuffers();                   // INFERRED placeholder name: restores the window state when f8a is set; body not recovered
+    void swapBuffers();                   // INFERRED placeholder name: restores the window state when swapPending is set; body not recovered
     void applyPendingThrottle();                   // INFERRED placeholder name: applies pendingThrottle under the shared lock; body not recovered
     void draw(int);                        // 0045e6c0, INFERRED name (OnPaint 0045eaa0 -> draw; mode 2 -> render 0045bc80, else doRender 0045e3f0)
     void render(int);                      // 0045bc80, INFERRED name (AutoRecover_0045bc80 calls it run)
@@ -138,7 +138,7 @@ class CRobloxView : public VerbBinder<CRobloxView, CView>,
     DECLARE_DYNCREATE(CRobloxView)
 public:
     CRobloxWnd window;        // +0xb0
-    boost::shared_ptr<const RBX::DataModel> owner_170;  // pointer and control block, zeroed by its constructor
+    boost::shared_ptr<const RBX::DataModel> dataModel;  // pointer and control block, zeroed by its constructor; INFERRED name
     CMenu popupMenu;          // +0x178, menu resource 0x67 loaded at construction
     CReflectorWnd reflector;  // +0x180
     CWebToolbox* toolboxPane;    // toolbox pane (RTTI CWebToolbox); not destroyed by 00459ba0, so not owned

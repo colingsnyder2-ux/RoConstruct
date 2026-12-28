@@ -29,7 +29,7 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
     settings.f[0] = width;
     settings.f[1] = height;
     settings.f[5] = 8;
-    settings.f[6] = f88 ? 8 : 0;
+    settings.f[6] = wantAlpha ? 8 : 0;
     settings.f[7] = 0x18;
     settings.f[8] = 8;
     settings.f[9] = (int)CRenderSettings::aaSamples;
@@ -42,13 +42,13 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
         fn_0045ba90(this, 0, (int)win);
     }
     catch (std::exception& e) {
-        if (retries_60 == 0 && fn_00449440(fn_00412d50(), 0) == 1) {
-            ++retries_60;
+        if (rendererRetries == 0 && fn_00449440(fn_00412d50(), 0) == 1) {
+            ++rendererRetries;
             char sp[8];
             void* so = *(void**)fn_00569620(sp);
             fn_005693a0(so, 2, "OpenGL-G3D failed: \"%s\". Trying RbxGfx.", e.what());
             fn_00600660(sp, 0);
-            mode_5c = 3;
+            graphicsMode = 3;
             try {
                 initRbxGfxRenderer(width, height);
             }

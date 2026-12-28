@@ -52,7 +52,7 @@ void CRobloxView::OnActivateFrame(UINT state, CFrameWnd* frame) {
 void CRobloxView::OnUpdateToolboxCheck(CCmdUI* ui) { ui->SetCheck(slot_1d8 != 0); }
 
 // 00459270
-boost::shared_ptr<const RBX::DataModel> CRobloxView::getDataModel() const { return owner_170; }
+boost::shared_ptr<const RBX::DataModel> CRobloxView::getDataModel() const { return dataModel; }
 
 // 004593b0
 void CRobloxView::OnActivateView(BOOL bActivate, CView* pActivateView, CView* pDeactiveView) {
@@ -91,19 +91,19 @@ void CRobloxView::onEvent(const RBX::ServiceProvider* source, RBX::ServiceAdded 
 
 // 0045a2f0
 void CRobloxView::detachDataModel() {
-    RBX::DataModel::Lock lock(owner_170);
+    RBX::DataModel::Lock lock(dataModel);
     slot_1dc.reset();
     slot_1e0.reset();
     slot_1e4.reset();
     slot_1e8.reset();
     slot_1ec.reset();
     RBX::Listener<RBX::ServiceProvider, RBX::ServiceAdded>* added = this;
-    if (owner_170.get())
-        owner_170->RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>::removeListener(added);
+    if (dataModel.get())
+        dataModel->RBX::Notifier<RBX::ServiceProvider, RBX::ServiceAdded>::removeListener(added);
     RBX::Listener<RBX::ServiceProvider, RBX::ServiceRemoving>* removing =
         &static_cast<RBX::Listener<RBX::ServiceProvider, RBX::ServiceRemoving>&>(*this);
-    if (owner_170.get())
-        owner_170->RBX::Notifier<RBX::ServiceProvider, RBX::ServiceRemoving>::removeListener(removing);
+    if (dataModel.get())
+        dataModel->RBX::Notifier<RBX::ServiceProvider, RBX::ServiceRemoving>::removeListener(removing);
     RBX::Network::Players* players = RBX::ServiceProvider::find<RBX::Network::Players>(getDataModel().get());
     if (players)
         players->RBX::Notifier<RBX::Network::Players, RBX::SuperSafeChanged>::removeListener(

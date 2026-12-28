@@ -17,5 +17,5 @@ public:
     virtual void OnBeforeNavigate2(LPCTSTR url, DWORD flags, LPCTSTR targetFrameName,
                                    CByteArray& postedData, LPCTSTR headers, BOOL* cancel); // 00465d70
 
-    bool flag_f4;                                                 // +0xf4, cleared by 00465a60, tested by 00465a90
+    bool restrictDownloads;                                                 // +0xf4, cleared by 00465a60, tested by 00465a90; INFERRED name
 };

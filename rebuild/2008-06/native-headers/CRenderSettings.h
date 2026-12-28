@@ -29,7 +29,7 @@ extern const char sRenderSettings[];
 class CRenderSettings : public RBX::GlobalSettingsItem<CRenderSettings, sRenderSettings> {
 public:
     enum AASamples { NONE = 1, AA4 = 4, AA8 = 8 };
-    enum GraphicsMode { AutoGraphicsMode = 1, Direct3D11 = 2, Direct3D9 = 3, OpenGL = 4, NoGraphics = 5 };
+    enum GraphicsMode { AutoGraphicsMode = 1, OpenGLStable = 2, Direct3DExperimental = 3, OpenGLExperimental = 4, NoGraphics = 5 };
     enum FrameRateManagerMode { FrameRateManagerAuto = 0, FrameRateManagerOn = 1, FrameRateManagerOff = 2 };
     enum AntialiasingMode { AntialiasingAuto = 0, AntialiasingOn = 1, AntialiasingOff = 2 };
     enum BevelMode { BevelModeAuto = 0, BevelModeOn = 1, BevelModeOff = 2 };

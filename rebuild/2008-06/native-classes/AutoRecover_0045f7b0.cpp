@@ -102,7 +102,7 @@ void CRobloxWnd::setDataModel(void* dm)
         boost::shared_ptr<const RBX::DataModel> hold(gptr);
         RBX::DataModel::Lock lock(hold);
 
-        if (!flag_9c)
+        if (!noUserInput)
         {
             // operator new(0x194) 006a0920 + DxUserInput(CWnd*, DataModel*) 004690f0
             userInput.reset(new RBX::DxUserInput(this, gptr.get()));
@@ -115,7 +115,7 @@ void CRobloxWnd::setDataModel(void* dm)
 
         CRenderSettings::singleton().checkProfile(false);   // 00412d50 + 004492d0
 
-        if (mode_5c == 2)
+        if (graphicsMode == 2)
             fn_0045d850(this, 0);
         else
             fn_0045b3a0(this, 0);

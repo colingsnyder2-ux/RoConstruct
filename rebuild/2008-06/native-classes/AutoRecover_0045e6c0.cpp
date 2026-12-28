@@ -24,9 +24,9 @@ struct FlagGuard {
 // under the fn_ convention (public members only) until the header gains `void draw(void*);`.
 extern "C" void __fastcall fn_0045e6c0(CRobloxWnd* self, int unusedEdx, void* arg)
 {
-    if (self->f89)
+    if (self->drawing)
         return;
-    FlagGuard guard(&self->f89);
+    FlagGuard guard(&self->drawing);
 
     if (!self->dataModelPtr.get()) {
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
@@ -36,7 +36,7 @@ extern "C" void __fastcall fn_0045e6c0(CRobloxWnd* self, int unusedEdx, void* ar
             fn_005555e0(self->slot_78.get(), 0, static_cast<RBX::IRunView*>(self));
     } else {
         g_contentProvider_00974d74 = fn_0041eea0(self->dataModelPtr.get(), 0);
-        if (self->mode_5c == 2)
+        if (self->graphicsMode == 2)
             fn_0045bc80(self, 0, (int)arg);
         else
             fn_0045e3f0(self, 0, (int)arg);

@@ -101,11 +101,11 @@ void CRobloxWnd::handle(int code)
 // [vtbl+0x1c] of the object at 0xb0; GWindow::swapGLBuffers is slot 16 [vtbl+0x40] of the adorn at 0xa4).
 void CRobloxWnd::sub_0045beb0()
 {
-    if (f8a) {
+    if (swapPending) {
         // INFERRED: 0xb0 holds the RBX::ViewBase (CRobloxView.h types it void*; proposal for its owner).
         StopwatchScope scope(slot_b0->getRenderStats().swapBuffer);
         adorn->swapGLBuffers();
-        f8a = false;
+        swapPending = false;
     }
 }
 
@@ -135,14 +135,14 @@ void CRobloxWnd::shutdownGraphics()
 //     Ogre owner would need `friend class ::CRobloxWnd;` (as it already befriends ViewRbxGfx) or an accessor.
 //   * RBX::AdornRbxGfx::particleCount (+0x44) is private: AdornRbxGfx2008.h owner (friend or accessor).
 //   * AdornRbxGfx2008.h's TextureProxyBase2008.h redefines the donor TextureProxyBase this unit sees via DxUserInput.h.
-//   * 004d71b0 has no proven name (placeholder above); CRobloxView.h types mode_5c as int (CRenderSettings::GraphicsMode).
+//   * 004d71b0 has no proven name (placeholder above); CRobloxView.h types graphicsMode as int (CRenderSettings::GraphicsMode).
 // Verified pieces: the FRM entity count does not null-check the RbxEntity dynamic_cast; constants are float
 // (100.0f, 1000.0f); GfxTime keeps 1000.0f when ms < 1.
 std::string CRobloxWnd::getMetric(const std::string& name) const
 {
     if (name == "graphicsMode")
         return RBX::Reflection::EnumDesc<CRenderSettings::GraphicsMode>::singleton().convertToString(
-            reinterpret_cast<const CRenderSettings::GraphicsMode&>(mode_5c));
+            reinterpret_cast<const CRenderSettings::GraphicsMode&>(graphicsMode));
     if (name == "FRM") {
         if (!visualEngine)
             return "N/A";
@@ -270,7 +270,7 @@ int CRobloxWnd::OnCreate(LPCREATESTRUCT cs)
 // destroys them as members (EH states 8 / 7) while +0xb8 is never destroyed there.
 void CRobloxWnd::releaseRenderer()
 {
-    if (mode_5c == 2) {
+    if (graphicsMode == 2) {
         shutdownGraphics();
         return;
     }
@@ -347,11 +347,11 @@ namespace RBX { extern int renderMode; }   // 00942ec4
 extern "C" float g_009326f8 = 1.0f;
 void CRobloxWnd::createRenderer(int width, int height)
 {
-    if (mode_5c == 2)
+    if (graphicsMode == 2)
         initG3DRenderer(width, height);
     else
         initRbxGfxRenderer(width, height);
-    RBX::renderMode = (mode_5c == 2);
+    RBX::renderMode = (graphicsMode == 2);
     if (fn_00678510() < 0x1ab3f00)
         g_009326f8 = 0.5f;
 }
@@ -382,7 +382,7 @@ void CRobloxWnd::OnKillFocus(CWnd* newWnd)
 // 0045aff0 (WM_ERASEBKGND)
 BOOL CRobloxWnd::OnEraseBkgnd(CDC* pDC)
 {
-    if (flag_a8)
+    if (eraseBackground)
         return CWnd::OnEraseBkgnd(pDC);
     return TRUE;
 }

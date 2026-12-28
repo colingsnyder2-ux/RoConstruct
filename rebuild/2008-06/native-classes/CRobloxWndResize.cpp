@@ -10,7 +10,7 @@ void CRobloxWnd::OnSizeMessage(UINT type, int cx, int cy)
 {
     if (cx > 0 && cy > 0 && cx <= 0x2000 && cy <= 0x2000) {
         Default();
-        if (mode_5c == 2)
+        if (graphicsMode == 2)
             resizeG3D(type, cx, cy);
         else
             OnSize(type, cx, cy);
@@ -52,5 +52,5 @@ void CRobloxWnd::resizeG3D(UINT, int width, int height)
         G3D::Rect2D r = G3D::Rect2D::xywh(0.0f, 0.0f, (float)dev->width(), (float)dev->height());
         renderDevice->setViewport(r);
     }
-    f8b = true;
+    forceSwap = true;
 }

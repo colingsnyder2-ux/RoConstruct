@@ -70,7 +70,7 @@ void CRobloxWnd::sub_0045c890()
         const G3D::CoordinateFrame& cameraFrame = dataModelPtr->getWorkspace()->getCamera()->getCameraCoordinateFrame();
         float distance =
             (cameraFrame.translation - dataModelPtr->getWorkspace()->getCamera()->getCameraFocus().translation).length();
-        if ((mode_5c == 4 || mode_5c == 3) && Ogre::sRoot && Ogre::sRoot->getRenderSystem()
+        if ((graphicsMode == 4 || graphicsMode == 3) && Ogre::sRoot && Ogre::sRoot->getRenderSystem()
             && !Ogre::sRoot->getRenderSystem()->getCapabilities()->hasCapability(Ogre::RSC_VERTEX_PROGRAM))
             RBX::shadowsEnabled = false;
         static_cast<RBX::ViewBase*>(slot_b0)->updateSettings(shadingQuality, meshDetail, RBX::shadowsEnabled, distance);

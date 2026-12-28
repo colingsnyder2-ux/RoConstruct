@@ -59,7 +59,7 @@ END_MESSAGE_MAP()
 // Original 004373a0.
 CStandardOutputView::CStandardOutputView()
 {
-    flag_f4 = true;
+    restrictDownloads = true;
     boost::mutex::scoped_lock lock(RBX::StandardOut::singleton()->sync);
     RBX::Notifier<RBX::StandardOut, RBX::StandardOutMessage>::connect(RBX::StandardOut::singleton(), this);
 }

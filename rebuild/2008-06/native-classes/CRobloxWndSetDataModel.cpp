@@ -20,7 +20,7 @@ extern G3D::GWindow* g_currentWindow_0096eff4;   // 0x96eff4 (last made-current 
 
 // INFERRED: callees whose real declarations are not recovered, as plain thiscall shims at the addresses given.
 struct SharedPtrResetShim { void reset(); };                 // 00456e80 (out-of-line shared_ptr<T>::reset, ICF-folded)
-struct StatsItemShim { void setProfiler(void* profiler); };  // 005ca240 (Stats::Item, argument source_98)
+struct StatsItemShim { void setProfiler(void* profiler); };  // 005ca240 (Stats::Item, argument renderProfiler)
 struct ViewStatsShim { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4();
                        virtual void v5(); virtual void v6(); virtual RBX::Instance* getStatsItem(); };   // slot 7 (+0x1c)
 boost::shared_ptr<RBX::RunService> sub_00618a40(RBX::RunService* raw);   // shared_from (cdecl, hidden return)

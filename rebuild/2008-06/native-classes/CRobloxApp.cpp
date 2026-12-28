@@ -137,7 +137,7 @@ int CRobloxApp::Run()
 
 class CRobloxCommandLineInfo : public CCommandLineInfo {
 public:
-    bool flag28, flag29, flag2a, flag2b, flag2c, flag2d, embeddedIde, noStartPage; // +28..+2f
+    bool expectBaseUrl, expectScript, flag2a, flag2b, flag2c, flag2d, embeddedIde, noStartPage; // +28..+2f
     std::vector<std::string> files;                                                  // +30
     CRobloxCommandLineInfo();          // 0044c1b0 (sizeof 72)
     virtual ~CRobloxCommandLineInfo(); // 0044c360

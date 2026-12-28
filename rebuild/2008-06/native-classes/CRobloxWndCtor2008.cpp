@@ -21,22 +21,22 @@ extern int nativeStartupMode;   // 0096d358
 // the pendingThrottle fstp / state-5 store differs (target: fstp 0x90, push 0xc048, state 5, flags, new; here flags come first).
 // Rejected: /Oi /Ot /fp:fast flags (no change), flags assigned in the body (extra zero store of 0x98 etc.), per-member flags.
 CRobloxWnd::CRobloxWnd(int arg)
-	: flag_80(true), // INFERRED: member-initializer list in declaration order (ctor 0045c730 store order and EH states)
-	  f88(static_cast<unsigned char>(arg)), f89(0), f8a(0), f8b(1), // INFERRED: ctor 0045c730 stores byte,0,0,1 at +0x88..+0x8b
+	: meshFlushPending(true), // INFERRED: member-initializer list in declaration order (ctor 0045c730 store order and EH states)
+	  wantAlpha(static_cast<unsigned char>(arg)), drawing(0), swapPending(0), forceSwap(1), // INFERRED: ctor 0045c730 stores byte,0,0,1 at +0x88..+0x8b
 	 
 	  pendingThrottle(666.0),
-	  source_98(new RBX::Profiling::CodeProfiler("Render")),
-	  flag_9c(false),
+	  renderProfiler(new RBX::Profiling::CodeProfiler("Render")),
+	  noUserInput(false),
 	  slot_a0(0),
 	  adorn(0),
-	  flag_a8(false),
+	  eraseBackground(false),
 	  visualEngine(0)
 {
-	retries_60 = 0;
+	rendererRetries = 0;
 	CRenderSettings& settings = CRenderSettings::singleton();
 	if (!nativeStartupMode)
 		nativeStartupMode = settings.graphicsMode;
-	mode_5c = nativeStartupMode;
-	if (mode_5c == 1)
-		mode_5c = 3;
+	graphicsMode = nativeStartupMode;
+	if (graphicsMode == 1)
+		graphicsMode = 3;
 }

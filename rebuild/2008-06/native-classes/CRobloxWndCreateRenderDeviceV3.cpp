@@ -28,7 +28,7 @@ void CRobloxWnd::createRenderDevice(G3D::GWindow* window)
     }
     g_renderDeviceCreated = true;
     renderDevice->setSwapBuffersAutomatically(false);
-    if (f88)
+    if (wantAlpha)
         renderDevice->enableAlphaWrite();
     if (glGetError() != 0)
         throw std::runtime_error("GL error creating RenderDevice");

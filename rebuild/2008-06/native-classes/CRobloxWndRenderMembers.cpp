@@ -34,7 +34,7 @@ void CRobloxWnd::OnDestroy()
 {
     sub_0045beb0();
     setDataModel(0);
-    if (mode_5c == 2) {
+    if (graphicsMode == 2) {
         shutdownGraphics();
         CWnd::OnDestroy();
         return;

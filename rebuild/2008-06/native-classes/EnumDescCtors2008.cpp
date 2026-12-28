@@ -26,9 +26,9 @@ template <>
 EnumDesc<CRenderSettings::GraphicsMode>::EnumDesc() : EnumDescriptor("GraphicsMode", typeid(CRenderSettings::GraphicsMode))
 {
 	addPair(CRenderSettings::AutoGraphicsMode, "Automatic");
-	addPair(CRenderSettings::Direct3D11, "OpenGL stable");
-	addPair(CRenderSettings::Direct3D9, "Direct3D experimental");
-	addPair(CRenderSettings::OpenGL, "OpenGL experimental");
+	addPair(CRenderSettings::OpenGLStable, "OpenGL stable");
+	addPair(CRenderSettings::Direct3DExperimental, "Direct3D experimental");
+	addPair(CRenderSettings::OpenGLExperimental, "OpenGL experimental");
 	addPair(CRenderSettings::NoGraphics, "No Graphics");
 }
 

@@ -19,9 +19,9 @@ struct FlagGuard {
 // 0045e6c0
 void CRobloxWnd::draw(int arg)
 {
-    if (f89)
+    if (drawing)
         return;
-    FlagGuard guard(&f89);
+    FlagGuard guard(&drawing);
 
     if (!dataModelPtr.get()) {
         glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
@@ -31,7 +31,7 @@ void CRobloxWnd::draw(int arg)
             slot_78->runViewValid(static_cast<RBX::IRunView*>(this));
     } else {
         RBX::guiContentProvider = dataModelPtr->getContentProvider();
-        if (mode_5c == 2)
+        if (graphicsMode == 2)
             render(arg);
         else
             doRender(arg);
