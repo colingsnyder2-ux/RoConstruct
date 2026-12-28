@@ -11,15 +11,15 @@ for l in layers:
         x = ['client/' + re.sub(r'^(.*layout/)?client/', '', y.strip()) for y in x.split('->') if y.strip()]
         if len(x) == 2: mv[x[1]] = x[0]
         elif x and x[0] not in dead: dead.append(x[0])
-org = lambda f: mv.get(f, f)
+org = lambda f: mv.get(f, f); long = lambda f: f if f.startswith('libraries/') else 'client/' + f; short = lambda f: f if f.startswith('libraries/') else f[7:]
 for l in layers:
     for p in sorted(l.glob('*__*.cpp')):
-        f = 'client/' + p.name.replace('__', '/')
+        f = long(p.name.replace('__', '/'))
         f = {v: k for k, v in mv.items()}.get(f, f)
         if f in dead: continue
         new = l / 'new.txt'      # "new.cpp like old.cpp": a file the layer adds, with the flags of another
         nw = dict(x.split(' like ') for x in new.read_text().splitlines()) if new.exists() else {}
-        if f[7:] in nw: like[f] = 'client/' + nw[f[7:]].strip()
+        if short(f) in nw: like[f] = long(nw[short(f)].strip())
         if not (fold.L / org(f)).exists() and f not in like: print('no such file', f, l); continue
         tree = rd(fold.L / org(f)) if f not in like else ''; b = l / 'base' / p.name; b = rd(b) if b.exists() else tree; a = cur.get(f, tree); n = rd(p)
         if n == b: continue
@@ -39,9 +39,9 @@ for l in layers:
 fl = dict(x.split('\t') for l in layers if (l / 'flags.txt').exists() for x in (l / 'flags.txt').read_text().splitlines() if x.strip())      # "home.cpp<TAB>flags"
 ops, k = [dict(op='move', to=b, **{'from': a}) for b, a in mv.items()], 0
 od = dict(x.split('\t') for l in layers if (l / 'order.txt').exists() for x in (l / 'order.txt').read_text().splitlines() if x.strip())      # "home.cpp<TAB>other.cpp": link home just before other
-for f in {**fl, **od}: cur.setdefault('client/' + f, rd(fold.L / org('client/' + f)))      # flags or link position change alone
+for f in {**fl, **od}: cur.setdefault(long(f), rd(fold.L / org(long(f))))      # flags or link position change alone
 for f, t in sorted(cur.items()):
-    t = tidy.tidy(t); p = txt / f[7:].replace('/', '__'); p.write_bytes(t.encode('latin-1')); k += (0 if f in like else rd(fold.L / org(f)).count('\n')) - t.count('\n'); ops.append(dict(op='text', into=f, text=str(p.resolve()), flags=fl.get(f[7:]) or C.flags(like.get(f, org(f)))))
+    t = tidy.tidy(t); p = txt / short(f).replace('/', '__'); p.write_bytes(t.encode('latin-1')); k += (0 if f in like else rd(fold.L / org(f)).count('\n')) - t.count('\n'); ops.append(dict(op='text', into=f, text=str(p.resolve()), flags=fl.get(short(f)) or C.flags(like.get(f, org(f)))))
 for f in dict.fromkeys(dead): k += rd(fold.L / f).count('\n'); ops.append(dict(op='delete', path=f))
 for o in ops:
     if o['op'] == 'text' and o['into'][7:] in od: o['before'] = fold.on('client/' + od[o['into'][7:]])

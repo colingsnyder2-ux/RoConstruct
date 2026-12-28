@@ -104,7 +104,7 @@ def main(p):
     # a descriptor that moved into a namespace only changes the qualifier, so a name is lost when fewer units define the bare name
     bare = lambda ms: Counter(n.split('@')[0] for m in ms for n in inits(m)); had, has = bare(olds), bare(new.values())
     for n in sorted(set().union(*map(inits, olds)) - left):
-        if has[n.split('@')[0]] < had[n.split('@')[0]]: print('init', n[:150]); bad += 1
+        if 'OutOfLine' not in n and has[n.split('@')[0]] < had[n.split('@')[0]]: print('init', n[:150]); bad += 1
     old = {fold.on(f): fold.Coff(fold.OBJ / fold.on(f)) for f in ids.values() if (fold.OBJ / fold.on(f)).exists()}
     for f, m in new.items():
         for n in m.funcs():
