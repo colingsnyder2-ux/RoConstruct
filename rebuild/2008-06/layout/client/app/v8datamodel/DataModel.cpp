@@ -524,9 +524,10 @@ namespace RBX
 		tempMetric = metric;
 
 		workspace->render2d(adorn);
-		GuiRoot::render2dItem(adorn,
-		    Network::Players::findLocalPlayer(this) ? static_cast<GuiItem*>(localBackpack.get())
-		                                            : static_cast<GuiItem*>(starterPackService.get()));
+		if (Network::Players::findLocalPlayer(this))
+			GuiRoot::render2dItem(adorn, static_cast<GuiItem*>(localBackpack.get()));
+		else
+			GuiRoot::render2dItem(adorn, static_cast<GuiItem*>(starterPackService.get()));
 		guiRoot->render2d(adorn);
 
 		Network::Players* players = create<Network::Players>();
@@ -561,14 +562,11 @@ namespace RBX
 			int fontSize = (int)(w * 0.02f);
 			float halfW = viewport.width() * 0.3f;
 			G3D::Vector2 halfSize(halfW, halfW * 0.3f);
-			G3D::Vector2 lo = center - halfSize;
-			G3D::Vector2 hi = center + halfSize;
-			G3D::Rect2D box = G3D::Rect2D::xyxy(lo, hi);
-			adorn->rect2d(box, GuiItem::translucentBackdrop());
+			Rect rectangle(center - halfSize, center + halfSize);
+			adorn->rect2d(rectangle.toRect2D(), GuiItem::translucentBackdrop());
 
 			const G3D::Vector3& m = G3D::Vector3::minFinite();
-			G3D::Rect2D outline = G3D::Rect2D::xyxy(lo, hi);
-			adorn->outlineRect2d(outline, 2.0f, G3D::Color4(G3D::Color3(m.x, m.y, m.z), 1.0f));
+			adorn->outlineRect2d(rectangle.toRect2D(), 2.0f, G3D::Color4(G3D::Color3(m.x, m.y, m.z), 1.0f));
 
 			adorn->drawFont2D(text, center, (double)fontSize, G3D::Color4(G3D::Color3::white(), 1.0f),
 			    G3D::Color4::zero(), Adorn::XALIGN_CENTER, Adorn::YALIGN_CENTER, Adorn::PROPORTIONAL_SPACING);

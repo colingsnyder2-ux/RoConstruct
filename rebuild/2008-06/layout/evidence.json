@@ -1476,7 +1476,7 @@
    "rebuild/2008-06/native-classes/AutoRecover_004a18c0.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/BitStream.cpp": {
@@ -8235,7 +8235,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModel.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/adorn /I{headers}/variants/datamodel-2008 /I{headers}/variants/boundfunc-call3"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/adorn /I{headers}/variants/datamodel-2008 /I{headers}/variants/boundfunc-call3"
   },
   "notes": [
    {
@@ -8850,7 +8850,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Flag.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -9570,7 +9570,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8tree/Instance.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /DNMC=1 /DNMP=2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/nm2 /I{headers}"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /DNMC=1 /DNMP=2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/nm2 /I{headers}"
   },
   "notes": [
    {
@@ -10806,7 +10806,7 @@
    "work/native-client/layout/roclib-units/0049f030.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/network/CrashReporter.cpp": {
@@ -11039,7 +11039,7 @@
    "rebuild/2008-06/native-classes/PlayersServiceCreate.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/value-set-inline"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/value-set-inline"
   }
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/SocketLayer.cpp": {
@@ -11053,7 +11053,7 @@
  },
  "rebuild/2008-06/layout/client/network/Replicator.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /fp:fast /DREPLICATOR_HEADER_DECLARES_SEND_BY_POINTER /I{headers}/variants/find-descriptor-loop"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /fp:fast /DREPLICATOR_HEADER_DECLARES_SEND_BY_POINTER /I{headers}/variants/find-descriptor-loop"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_trim_Replicator.cpp",
@@ -11800,7 +11800,7 @@
  },
  "rebuild/2008-06/layout/client/app/humanoid/Humanoid.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/part-embedded /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world /I{headers}-parent"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /I{headers}/variants/part-embedded /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world /I{headers}-parent"
   },
   "notes": [
    {
@@ -12902,7 +12902,7 @@
  },
  "rebuild/2008-06/layout/client/app/reflection/Signal.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/signal"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/signal"
   },
   "notes": [
    {
@@ -17571,7 +17571,7 @@
  },
  "rebuild/2008-06/layout/client/win/CApp.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
+   "flags": "/I{headers}/variants/mfc-noinline-pcxstr /I{headers}/variants/std-noinline-string /O2 /GS- /EHsc /MD /D_AFXDLL /D_ATL_APARTMENT_THREADED /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include /D_MBCS"
   },
   "notes": [
    {
@@ -17602,7 +17602,7 @@
  },
  "rebuild/2008-06/layout/client/win/CRobloxWnd.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/mfc-noinline-pcxstr /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /DNATIVE_RENDERSTATSITEM_PENDING /I{headers}/variants/stats-native /I{headers}/variants/uievent-native /I{headers}/variants/adorn-native"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /I{headers}/variants/mfc-noinline-pcxstr /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /DNATIVE_RENDERSTATSITEM_PENDING /I{headers}/variants/stats-native /I{headers}/variants/uievent-native /I{headers}/variants/adorn-native"
   },
   "notes": [
    {
@@ -18127,7 +18127,7 @@
  },
  "rebuild/2008-06/layout/client/app/util/RunStateOwner.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/q3"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/q3"
   },
   "notes": [
    {
@@ -18882,7 +18882,7 @@
    "rebuild/2008-06/native-classes/MeshIdValueConvert.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/win/CLuaHtmlView.cpp": {

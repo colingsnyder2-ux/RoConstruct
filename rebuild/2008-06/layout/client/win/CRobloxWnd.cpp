@@ -544,9 +544,6 @@ BOOL CRobloxWnd::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESULT* p
 		case WM_LBUTTONDOWN:
 		case WM_RBUTTONDOWN:
 			SetFocus();
-		// fall through
-		case WM_MOUSEMOVE:
-		case WM_MOUSEWHEEL:
 			*pResult = 0;
 			handled = true;
 			break;
@@ -559,6 +556,11 @@ BOOL CRobloxWnd::OnWndMsg(UINT message, WPARAM wParam, LPARAM lParam, LRESULT* p
 		case WM_RBUTTONDBLCLK:
 			*pResult = 0;
 			handled = false;
+		break;
+		case WM_MOUSEMOVE:
+		case WM_MOUSEWHEEL:
+		*pResult = 0;
+		handled = true;
 			break;
 		default:
 			return CWnd::OnWndMsg(message, wParam, lParam, pResult);
@@ -680,7 +682,7 @@ void closeAfterGraphicsFailure()
 		::PostMessageA(wnd->m_hWnd, WM_COMMAND, 0x80f4, 0);
 }
 
-// INFERRED: 0045ba90 is CRobloxWnd::createRenderDevice; defined in CreateRenderDevice.cpp, not declared in the header.
+// INFERRED: 0045ba90 is CRobloxWnd::createRenderDevice; defined in OgreVisualEngine.cpp.
 extern "C" int __fastcall createG3DRenderDevice(void* self, int unusedEdx, int a1);
 
 // Creates the G3D window, render device and view for this window.
@@ -690,18 +692,39 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
 	G3D::GWindow::Settings settings;
 	settings.width = width;
 	settings.height = height;
-	settings.rgbBits = 8;
-	settings.alphaBits = f88 ? 8 : 0;
 	settings.depthBits = 24;
+	settings.alphaBits = f88 ? 8 : 0;
 	settings.stencilBits = 8;
+	settings.rgbBits = 8;
 	settings.fsaaSamples = CRenderSettings::aaSamples;
 
 	CClientDC dc(this);
 	RECT rc;
 	::GetClientRect(m_hWnd, &rc);
+	G3D::Win32Window* window;
 	try
 	{
-		G3D::Win32Window* window = G3D::Win32Window::create(settings, dc.m_hDC);
+		window = G3D::Win32Window::create(settings, dc.m_hDC);
+	}
+	catch (std::exception&)
+	{
+		if (CRenderSettings::singleton().getLatchedGraphicsMode() == CRenderSettings::AutoGraphicsMode)
+		{
+			CRenderSettings::singleton().setGraphicsMode((CRenderSettings::GraphicsMode)3);
+			RBX::GlobalSettings::singleton()->saveState();
+			AfxMessageBox(
+			    "There has been an error in graphics initialization. ROBLOX has made changes to your settings.",
+			    MB_ICONEXCLAMATION, 0);
+			AfxPostQuitMessage(0);
+			closeAfterGraphicsFailure();
+			throw;
+		}
+		closeAfterGraphicsFailure();
+		std::string message("Graphics failed to initialize");
+		throw std::runtime_error(message);
+	}
+	try
+	{
 		createG3DRenderDevice(this, 0, (int)window);
 	}
 	catch (std::exception& e)
@@ -713,31 +736,13 @@ void CRobloxWnd::initG3DRenderer(int width, int height)
 			RBX::StandardOut::singleton()->print(
 			    RBX::MESSAGE_WARNING, "OpenGL-G3D failed: \"%s\". Trying RbxGfx.", e.what());
 			mode_5c = 3;
-			try
-			{
-				initRbxGfxRenderer(width, height);
-			}
-			catch (...)
-			{
-				if (CRenderSettings::singleton().getLatchedGraphicsMode() == CRenderSettings::AutoGraphicsMode)
-				{
-					CRenderSettings::singleton().setGraphicsMode((CRenderSettings::GraphicsMode)3);
-					RBX::GlobalSettings::singleton()->saveState();
-					AfxMessageBox(
-					    "There has been an error in graphics initialization. ROBLOX has made changes to your settings.",
-					    MB_ICONEXCLAMATION, 0);
-					AfxPostQuitMessage(0);
-					closeAfterGraphicsFailure();
-					throw;
-				}
-				closeAfterGraphicsFailure();
-				throw std::runtime_error(std::string("Graphics failed to initialize"));
-			}
+			initRbxGfxRenderer(width, height);
 		}
 		else
 		{
 			closeAfterGraphicsFailure();
-			throw std::runtime_error(std::string("Graphics failed to initialize"));
+			std::string message("Graphics failed to initialize");
+			throw std::runtime_error(message);
 		}
 	}
 }

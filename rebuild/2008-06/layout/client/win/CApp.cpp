@@ -170,6 +170,7 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 			return hr;
 		CWorkspace* workspace;
 		CRobloxApp* app = static_cast<CRobloxApp*>(AfxGetApp());
+		CView* view = NULL;
 		switch (type)
 		{
 			case NoWindowType:
@@ -189,13 +190,11 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 				POSITION pos = doc->GetFirstViewPosition();
 				if (pos)
 				{
-					CView* view = doc->GetNextView(pos);
+					view = doc->GetNextView(pos);
 					if (view)
 					{
 						if (CRobloxView* robloxView = dynamic_cast<CRobloxView*>(view))
 							robloxView->showToolbox(false, true);
-						view->GetParentFrame()->ShowWindow(SW_SHOW);
-						::SetForegroundWindow(view->m_hWnd);
 					}
 				}
 				break;
@@ -203,6 +202,11 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 			default:
 				return reportWorkspaceSiteError(
 				    browserAppClass, "requested WindowType is invalid", ERROR_INVALID_PARAMETER);
+		}
+		if (view)
+		{
+			view->GetParentFrame()->ShowWindow(SW_SHOW);
+			::SetForegroundWindow(view->m_hWnd);
 		}
 		ATL::CComPtr<IWorkspace> iworkspace(workspace);
 		hr = iworkspace.CopyTo(result);
