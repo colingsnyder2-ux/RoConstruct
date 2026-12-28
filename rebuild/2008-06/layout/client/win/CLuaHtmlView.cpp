@@ -14,11 +14,14 @@ namespace
 	}
 }
 
+// Refreshes the element whenever the bound property changes.
 CLuaHtmlView::Binder::PropBinding::PropBinding(
     boost::shared_ptr<RBX::Instance> instance, const RBX::Reflection::PropertyDescriptor& descriptor, Binder* binder)
     : instance(instance),
       descriptor(&descriptor)
 {
+	connection = RBX::Instance::event_propertyChanged.connect(
+	    instance.get(), boost::bind(&Binder::onPropertyChanged, _1, boost::cref(descriptor), binder), 10);
 }
 
 std::string CLuaHtmlView::Binder::PropBinding::getValue() const

@@ -105,15 +105,6 @@ HRESULT CWorkspace::FinalConstruct()
 
 CLuaFunction::CLuaFunction() : identity() {}
 
-// Calls a stored function pointer with its two saved arguments plus one.
-void __cdecl f(void* binding, void* argument)
-{
-	typedef void(__cdecl * Fn)(void*, void*, void*);
-	void** stored = (void**)binding;
-	Fn callback = (Fn)stored[0];
-	callback(argument, stored[1], stored[2]);
-}
-
 // Writes an XML tree to a stream with content embedded.
 HRESULT CWorkspace::write(XmlElement* element, std::ostream& stream)
 {
