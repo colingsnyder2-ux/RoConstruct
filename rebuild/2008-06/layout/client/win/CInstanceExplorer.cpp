@@ -2,6 +2,7 @@
 // Tree view of instances that stays in sync with the game, plus insert decal and object verbs.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CInstanceExplorer.h"
+#include "RobloxResource.h"
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 
 #include "v8datamodel/Selection.h"
@@ -143,7 +144,7 @@ __forceinline const CString& InsertDecal::prepareImage(const CString& path)
 void InsertDecal::doIt(IDataState*)
 {
 	CString filter;
-	filter.LoadString(132);
+	filter.LoadString(IDS_IMAGEFILTER);
 	CFileDialog dialog(TRUE, NULL, NULL, 0, filter, NULL, 0, TRUE);
 	if (dialog.DoModal() == IDOK)
 	{
@@ -172,7 +173,7 @@ inline void InsertObject::doIt(IDataState*)
 		if (!instance)
 		{
 			CString error;
-			error.Format(133, dialog.className);
+			error.Format(IDS_INSERTOBJECTFAILED, dialog.className);
 			std::string message(error);
 			throw std::runtime_error(message);
 		}

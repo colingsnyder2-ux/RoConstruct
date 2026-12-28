@@ -2,6 +2,7 @@
 // Main MFC game view: data model hookup, toolbar commands, clipboard and toolbox.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CMainFrame.h"
+#include "RobloxResource.h"
 #include "ViewVerbs.h"
 #include "ClipboardVerbs.h"
 #include <intrin.h>
@@ -85,22 +86,22 @@ void CRobloxView::OnInitialUpdate()
 		fullscreenVerb.reset(new ToggleFullscreenVerb(DM()));
 		ideModeVerb.reset(new ToggleIDEModeVerb(DM()));
 		lockPlayModeVerb.reset(new LockPlayModeVerb(DM()));
-		bindExisting(0x8027, DM()->getWorkspace()->getVerb(std::string("CameraPanLeft")));
-		bindExisting(0x8028, DM()->getWorkspace()->getVerb(std::string("CameraPanRight")));
-		bindExisting(0x8029, DM()->getWorkspace()->getVerb(std::string("CameraTiltUp")));
-		bindExisting(0x802a, DM()->getWorkspace()->getVerb(std::string("CameraTiltDown")));
-		bindExisting(0x802b, DM()->getWorkspace()->getVerb(std::string("CameraZoomIn")));
-		bindExisting(0x802c, DM()->getWorkspace()->getVerb(std::string("CameraZoomOut")));
-		bindExisting(0x80a6, DM()->getWorkspace()->getVerb(std::string("CameraCenter")));
-		bindExisting(0x802d, DM()->getWorkspace()->getVerb(std::string("CameraZoomExtents")));
-		bindExisting(0x80d7, DM()->getWorkspace()->getVerb(std::string("CameraModelView")));
-		bindName(0x802f, RBX::Name::lookup("FixedCamera"));
-		bindName(0x8030, RBX::Name::lookup("AttachCamera"));
-		bindName(0x80a3, RBX::Name::lookup("TrackCamera"));
-		bindName(0x8032, RBX::Name::lookup("FollowCamera"));
-		bindName(0x80a2, RBX::Name::lookup("WatchCamera"));
-		bindName(0x8043, RBX::Name::lookup("SelectionRotate"));
-		bindName(0x8044, RBX::Name::lookup("SelectionTilt"));
+		bindExisting(ID_CAMERA_PANLEFT, DM()->getWorkspace()->getVerb(std::string("CameraPanLeft")));
+		bindExisting(ID_CAMERA_PANRIGHT, DM()->getWorkspace()->getVerb(std::string("CameraPanRight")));
+		bindExisting(ID_CAMERA_TILTUP, DM()->getWorkspace()->getVerb(std::string("CameraTiltUp")));
+		bindExisting(ID_CAMERA_TILTDOWN, DM()->getWorkspace()->getVerb(std::string("CameraTiltDown")));
+		bindExisting(ID_CAMERA_ZOOMIN, DM()->getWorkspace()->getVerb(std::string("CameraZoomIn")));
+		bindExisting(ID_CAMERA_ZOOMOUT, DM()->getWorkspace()->getVerb(std::string("CameraZoomOut")));
+		bindExisting(ID_CAMERA_CENTER, DM()->getWorkspace()->getVerb(std::string("CameraCenter")));
+		bindExisting(ID_CAMERA_ZOOMEXTENTS, DM()->getWorkspace()->getVerb(std::string("CameraZoomExtents")));
+		bindExisting(ID_TOOLS_IMAGESERVERMODELVIEW, DM()->getWorkspace()->getVerb(std::string("CameraModelView")));
+		bindName(ID_CAMERA_FIXED, RBX::Name::lookup("FixedCamera"));
+		bindName(ID_CAMERA_ATTACHED, RBX::Name::lookup("AttachCamera"));
+		bindName(ID_CAMERA_TRACKING, RBX::Name::lookup("TrackCamera"));
+		bindName(ID_CAMERA_FOLLOWING, RBX::Name::lookup("FollowCamera"));
+		bindName(ID_CAMERA_WATCHING, RBX::Name::lookup("WatchCamera"));
+		bindName(ID_FORMAT_ROTATE, RBX::Name::lookup("SelectionRotate"));
+		bindName(ID_FORMAT_TILT, RBX::Name::lookup("SelectionTilt"));
 		window.finishAttach();
 		if (RBX::ChangeHistoryService* history = DM()->find<RBX::ChangeHistoryService>())
 			history->initializeBase();
@@ -123,21 +124,21 @@ ON_WM_ERASEBKGND()
 ON_WM_DESTROY()
 ON_MESSAGE(WM_USER + 107, &CRobloxView::updateReflector)
 ON_MESSAGE(WM_USER + 108, &CRobloxView::closeToolbox)
-ON_COMMAND(0x8020, &CRobloxView::OnInsertFromFileAt)
-ON_COMMAND(0x80d6, &CRobloxView::OnInsertFromFile)
+ON_COMMAND(ID_INSERT_MODEL, &CRobloxView::OnInsertFromFileAt)
+ON_COMMAND(ID_TOOLS_INSERTMODELRAW, &CRobloxView::OnInsertFromFile)
 ON_WM_CONTEXTMENU()
 ON_WM_SETFOCUS()
-ON_COMMAND(0x80fc, &CRobloxView::OnWindowCommand)
-ON_UPDATE_COMMAND_UI(0x80fe, &CRobloxView::OnUpdateToolboxCheck)
-ON_COMMAND(0x80fe, &CRobloxView::toggleToolbox)
-ON_COMMAND(0x80fd, &CRobloxView::showHelp)
-ON_COMMAND(0x800c, &CRobloxView::openToolboxPage)
-ON_UPDATE_COMMAND_UI(0x800c, &CRobloxView::OnUpdateAlwaysEnable)
+ON_COMMAND(ID_WINDOWCOMMAND, &CRobloxView::OnWindowCommand)
+ON_UPDATE_COMMAND_UI(ID_VIEW_TOOLBOX, &CRobloxView::OnUpdateToolboxCheck)
+ON_COMMAND(ID_VIEW_TOOLBOX, &CRobloxView::toggleToolbox)
+ON_COMMAND(ID_HELP_SHOWHELP, &CRobloxView::showHelp)
+ON_COMMAND(ID_INSERT_TOOL, &CRobloxView::openToolboxPage)
+ON_UPDATE_COMMAND_UI(ID_INSERT_TOOL, &CRobloxView::OnUpdateAlwaysEnable)
 END_MESSAGE_MAP()
 
 CRobloxView::CRobloxView() : RBX::VerbContainer(0), window(0), toolboxPane(0)
 {
-	popupMenu.Attach(::LoadMenu(AfxFindResourceHandle(MAKEINTRESOURCE(0x67), RT_MENU), MAKEINTRESOURCE(0x67)));
+	popupMenu.Attach(::LoadMenu(AfxFindResourceHandle(MAKEINTRESOURCE(IDR_SELECTIONMENU), RT_MENU), MAKEINTRESOURCE(IDR_SELECTIONMENU)));
 }
 
 CRobloxView::~CRobloxView() {}
@@ -364,24 +365,24 @@ bool InsertModelFromRobloxVerb::isChecked() const
 
 void InsertModelFromRobloxVerb::doIt(RBX::IDataState*)
 {
-	view->PostMessage(WM_COMMAND, 0x80fe);
+	view->PostMessage(WM_COMMAND, ID_VIEW_TOOLBOX);
 }
 
 void ToggleFullscreenVerb::doIt(RBX::IDataState* dataState)
 {
-	AfxGetApp()->m_pMainWnd->PostMessageA(WM_COMMAND, 0x80f4, 0);
+	AfxGetApp()->m_pMainWnd->PostMessageA(WM_COMMAND, ID_VIEW_FULLSCREEN, 0);
 }
 
 void HelpCommand::doIt(RBX::IDataState* dataState)
 {
-	view->PostMessageA(WM_COMMAND, 0x80fd, 0);
+	view->PostMessageA(WM_COMMAND, ID_HELP_SHOWHELP, 0);
 }
 
 // Asks for a model file and inserts it into the workspace.
 void CRobloxView::insertFromFile(int mode)
 {
 	CString filter;
-	filter.LoadString(0xb8);
+	filter.LoadString(IDS_MODELFILTER);
 	CFileDialog dialog(TRUE, "rbxm", NULL, 6, filter, this);
 	if (dialog.DoModal() == IDOK)
 	{
@@ -492,7 +493,7 @@ static CMainFrame* mainFrame()
 
 void LockPlayModeVerb::doIt(RBX::IDataState*)
 {
-	AfxGetApp()->m_pMainWnd->PostMessage(WM_COMMAND, 0x80ff);
+	AfxGetApp()->m_pMainWnd->PostMessage(WM_COMMAND, ID_VIEW_LOCKPLAYMODE);
 }
 
 ToggleIDEModeVerb::ToggleIDEModeVerb(RBX::VerbContainer* c)
@@ -518,7 +519,7 @@ bool ToggleIDEModeVerb::isChecked() const
 void ToggleIDEModeVerb::doIt(RBX::IDataState*)
 {
 	if (isEnabled())
-		AfxGetApp()->m_pMainWnd->PostMessage(WM_COMMAND, 0x80f5);
+		AfxGetApp()->m_pMainWnd->PostMessage(WM_COMMAND, ID_VIEW_GAMELAYOUT);
 }
 
 // Shows or hides the web toolbox pane.

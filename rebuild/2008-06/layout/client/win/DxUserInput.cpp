@@ -2,6 +2,7 @@
 // DirectInput keyboard and mouse handling, including cursor wrapping and capture.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CMainFrame.h"
+#include "RobloxResource.h"
 #include "util/Rect.h"
 #include "util/DxUserInput.h"
 #include "v8datamodel/DataModel.h"
@@ -629,7 +630,7 @@ namespace RBX
 				if (!virtualKey)
 					virtualKey = sdlKeyToVirtualKey(key);
 				if (virtualKey == VK_SNAPSHOT)
-					::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(0x80fc, 1), 0);
+					::PostMessage(mainFrame->m_hWnd, WM_COMMAND, MAKEWPARAM(ID_WINDOWCOMMAND, 1), 0);
 				else if (virtualKey == VK_F1 || virtualKey == VK_F4 ||
 				    !static_cast<CMainFrame*>(AfxGetApp()->m_pMainWnd)->gameLayout)
 				{

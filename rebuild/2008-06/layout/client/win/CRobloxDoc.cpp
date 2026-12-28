@@ -2,6 +2,7 @@
 // MFC document for a place: loading, saving, menu commands, test play and script execution.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <XTToolkitPro.h>
+#include "RobloxResource.h"
 #include <boost/iostreams/copy.hpp>
 #include "CRobloxDoc.h"
 #include "CWorkspace.h"
@@ -31,45 +32,45 @@ IMPLEMENT_DYNCREATE(CRobloxDoc, CDocument)
 
 // INFERRED: handler names follow the command's menu or toolbar text.
 BEGIN_MESSAGE_MAP(CRobloxDoc, CDocument)
-ON_COMMAND(0x8025, OnFileSaveSelectionAsModel)
-ON_UPDATE_COMMAND_UI(0x8025, OnUpdateHasSelection)
+ON_COMMAND(ID_FILE_SAVESELECTIONASMODEL, OnFileSaveSelectionAsModel)
+ON_UPDATE_COMMAND_UI(ID_FILE_SAVESELECTIONASMODEL, OnUpdateHasSelection)
 ON_COMMAND(ID_EDIT_UNDO, OnEditUndo)
 ON_UPDATE_COMMAND_UI(ID_EDIT_UNDO, OnUpdateEditUndo)
 ON_COMMAND(ID_EDIT_REDO, OnEditRedo)
 ON_UPDATE_COMMAND_UI(ID_EDIT_REDO, OnUpdateEditRedo)
-ON_COMMAND(0x80b6, OnFilePublishAsPlace)
-ON_UPDATE_COMMAND_UI(0x80b6, OnUpdateAlwaysEnable)
-ON_UPDATE_COMMAND_UI(0x80b7, OnUpdateHasSelection)
-ON_COMMAND(0x80b7, OnFilePublishSelectionToRoblox)
-ON_NOTIFY(0x64, 0x80c3, OnExecuteCommandLine)
-ON_UPDATE_COMMAND_UI(0x80c3, OnUpdateAlwaysEnable)
-ON_COMMAND(0x80c7, OnRunPause)
-ON_UPDATE_COMMAND_UI(0x80c7, OnUpdateRunPause)
-ON_COMMAND(0x80c8, OnRunReset)
-ON_UPDATE_COMMAND_UI(0x80c8, OnUpdateRunReset)
-ON_COMMAND(0x80c6, OnRunRun)
-ON_UPDATE_COMMAND_UI(0x80c6, OnUpdateRunRun)
-ON_UPDATE_COMMAND_UI(0xbb, OnUpdateIndicatorGameTime)
-ON_UPDATE_COMMAND_UI(0xbe, OnUpdateIndicatorFps)
-ON_UPDATE_COMMAND_UI(0xd1, OnUpdateIndicatorDutyCycle)
-ON_UPDATE_COMMAND_UI(0x80da, OnUpdateToolsGc)
-ON_COMMAND(0x80da, OnToolsGc)
-ON_UPDATE_COMMAND_UI(0x80f6, OnUpdateScriptThreads)
-ON_UPDATE_COMMAND_UI(0x80db, OnUpdateScriptMemory)
-ON_COMMAND(0x80f1, OnToolsExecuteScript)
-ON_UPDATE_COMMAND_UI(0x80f1, OnUpdateAlwaysEnable)
-ON_COMMAND(0x80f8, OnInsertLDrawFile)
-ON_UPDATE_COMMAND_UI(0x80f8, OnUpdateAlwaysEnable)
-ON_UPDATE_COMMAND_UI(0x8021, OnUpdateAlwaysEnable)
-ON_COMMAND(0x8021, OnInsertIntoFromFile)
-ON_COMMAND(0x8100, OnToolsReportAbuse)
-ON_UPDATE_COMMAND_UI(0x8100, OnUpdateToolsReportAbuse)
-ON_COMMAND(0x8104, OnToolsTestPlaySolo)
-ON_UPDATE_COMMAND_UI(0x8104, OnUpdateAlwaysEnable)
-ON_UPDATE_COMMAND_UI(0x8108, OnUpdateAlwaysEnable)
-ON_COMMAND(0x8108, OnToolsTestStartServer)
-ON_COMMAND(0x8109, OnToolsTestStartPlayer)
-ON_UPDATE_COMMAND_UI(0x8109, OnUpdateAlwaysEnable)
+ON_COMMAND(ID_FILE_PUBLISHASPLACE, OnFilePublishAsPlace)
+ON_UPDATE_COMMAND_UI(ID_FILE_PUBLISHASPLACE, OnUpdateAlwaysEnable)
+ON_UPDATE_COMMAND_UI(ID_FILE_PUBLISHSELECTION, OnUpdateHasSelection)
+ON_COMMAND(ID_FILE_PUBLISHSELECTION, OnFilePublishSelectionToRoblox)
+ON_NOTIFY(0x64, ID_COMMANDLINE, OnExecuteCommandLine)
+ON_UPDATE_COMMAND_UI(ID_COMMANDLINE, OnUpdateAlwaysEnable)
+ON_COMMAND(ID_RUN_PAUSE, OnRunPause)
+ON_UPDATE_COMMAND_UI(ID_RUN_PAUSE, OnUpdateRunPause)
+ON_COMMAND(ID_RUN_RESET, OnRunReset)
+ON_UPDATE_COMMAND_UI(ID_RUN_RESET, OnUpdateRunReset)
+ON_COMMAND(ID_RUN_RUN, OnRunRun)
+ON_UPDATE_COMMAND_UI(ID_RUN_RUN, OnUpdateRunRun)
+ON_UPDATE_COMMAND_UI(ID_INDICATOR_GAMETIME, OnUpdateIndicatorGameTime)
+ON_UPDATE_COMMAND_UI(ID_INDICATOR_FPS, OnUpdateIndicatorFps)
+ON_UPDATE_COMMAND_UI(ID_INDICATOR_DUTYCYCLE, OnUpdateIndicatorDutyCycle)
+ON_UPDATE_COMMAND_UI(ID_TOOLS_GC, OnUpdateToolsGc)
+ON_COMMAND(ID_TOOLS_GC, OnToolsGc)
+ON_UPDATE_COMMAND_UI(ID_SCRIPTTHREADS, OnUpdateScriptThreads)
+ON_UPDATE_COMMAND_UI(ID_SCRIPTMEMORY, OnUpdateScriptMemory)
+ON_COMMAND(ID_TOOLS_EXECUTESCRIPT, OnToolsExecuteScript)
+ON_UPDATE_COMMAND_UI(ID_TOOLS_EXECUTESCRIPT, OnUpdateAlwaysEnable)
+ON_COMMAND(ID_INSERT_LDRAWFILE, OnInsertLDrawFile)
+ON_UPDATE_COMMAND_UI(ID_INSERT_LDRAWFILE, OnUpdateAlwaysEnable)
+ON_UPDATE_COMMAND_UI(ID_INSERT_INTOFROMFILE, OnUpdateAlwaysEnable)
+ON_COMMAND(ID_INSERT_INTOFROMFILE, OnInsertIntoFromFile)
+ON_COMMAND(ID_TOOLS_REPORTABUSE, OnToolsReportAbuse)
+ON_UPDATE_COMMAND_UI(ID_TOOLS_REPORTABUSE, OnUpdateToolsReportAbuse)
+ON_COMMAND(ID_TEST_PLAYSOLO, OnToolsTestPlaySolo)
+ON_UPDATE_COMMAND_UI(ID_TEST_PLAYSOLO, OnUpdateAlwaysEnable)
+ON_UPDATE_COMMAND_UI(ID_TEST_STARTSERVER, OnUpdateAlwaysEnable)
+ON_COMMAND(ID_TEST_STARTSERVER, OnToolsTestStartServer)
+ON_COMMAND(ID_TEST_STARTPLAYER, OnToolsTestStartPlayer)
+ON_UPDATE_COMMAND_UI(ID_TEST_STARTPLAYER, OnUpdateAlwaysEnable)
 END_MESSAGE_MAP()
 
 // Saves the place to a temporary test file and returns its path.
@@ -177,7 +178,7 @@ void CRobloxDoc::OnUpdateEditUndo(CCmdUI* ui)
 	std::string name;
 	ui->Enable(history->queryUnplay(name, 0));
 	CString caption;
-	caption.Format(0x82, name.c_str());
+	caption.Format(IDS_UNDO_FORMAT, name.c_str());
 	ui->SetText(caption);
 }
 
@@ -190,7 +191,7 @@ void CRobloxDoc::OnUpdateEditRedo(CCmdUI* ui)
 	std::string name;
 	ui->Enable(history->queryPlay(name, 0));
 	CString caption;
-	caption.Format(0x83, name.c_str());
+	caption.Format(IDS_REDO_FORMAT, name.c_str());
 	ui->SetText(caption);
 }
 
@@ -346,7 +347,7 @@ void CRobloxDoc::OnUpdateToolsReportAbuse(CCmdUI* ui)
 void CRobloxDoc::OnFileSaveSelectionAsModel()
 {
 	CString filter;
-	filter.LoadString(184);
+	filter.LoadString(IDS_MODELFILTER);
 	CFileDialog dialog(FALSE, "rbxm", NULL, 6, filter, NULL, 0, TRUE);
 	if (dialog.DoModal() == IDOK)
 	{
@@ -436,7 +437,7 @@ void CRobloxDoc::OnRunReset()
 void CRobloxDoc::OnInsertIntoFromFile()
 {
 	CString filter;
-	filter.LoadString(184);
+	filter.LoadString(IDS_MODELFILTER);
 	CFileDialog dialog(TRUE, "rbxm", NULL, 6, filter, NULL, 0, TRUE);
 	if (dialog.DoModal() == IDOK)
 	{
@@ -683,7 +684,7 @@ BOOL VerbBinder<CRobloxDoc, CDocument>::OnCmdMsg(UINT id, int code, void* extra,
 void CRobloxDoc::OnInsertLDrawFile()
 {
 	CString filter;
-	filter.LoadString(0x8d);
+	filter.LoadString(IDS_LDRAWFILTER);
 	CFileDialog dlg(TRUE, "ldr", 0, 6, filter, 0, 0, TRUE);
 	if (dlg.DoModal() == IDOK)
 	{
@@ -864,7 +865,7 @@ void setActiveDocument(bool active, CRobloxDoc* document)
 void CRobloxDoc::OnToolsExecuteScript()
 {
 	CString filter;
-	filter.LoadString(0xd0);
+	filter.LoadString(IDS_SCRIPTFILTER);
 	CFileDialog dialog(TRUE, "lua", NULL, OFN_HIDEREADONLY | OFN_OVERWRITEPROMPT, filter);
 	if (dialog.DoModal() == IDOK)
 		loadFile((const char*)dialog.GetPathName());

@@ -2,6 +2,7 @@
 // The MFC application: startup, settings, document templates, commands and dialogs.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <afxwin.h>
+#include "RobloxResource.h"
 
 #include "CApp2008.h"
 #include <shlguid.h>
@@ -168,12 +169,12 @@ ON_COMMAND(ID_FILE_OPEN, CWinApp::OnFileOpen)
 ON_COMMAND(ID_FILE_PRINT_SETUP, CWinApp::OnFilePrintSetup)
 ON_COMMAND(ID_HELP, OnHelp)
 ON_UPDATE_COMMAND_UI(ID_HELP, OnUpdateAlwaysEnable)
-ON_COMMAND(0x80de, OnObjectBrowser)
-ON_UPDATE_COMMAND_UI(0x80de, OnUpdateAlwaysEnable)
+ON_COMMAND(ID_HELP_OBJECTBROWSER, OnObjectBrowser)
+ON_UPDATE_COMMAND_UI(ID_HELP_OBJECTBROWSER, OnUpdateAlwaysEnable)
 ON_THREAD_MESSAGE(WM_USER + 2, OnQuitMessage)
-ON_COMMAND(0x80f1, OnNewPlayDocument)
-ON_UPDATE_COMMAND_UI(0x80f1, OnUpdateReportErrors)
-ON_COMMAND(0x8101, OnReportErrors)
+ON_COMMAND(ID_TOOLS_EXECUTESCRIPT, OnNewPlayDocument)
+ON_UPDATE_COMMAND_UI(ID_TOOLS_EXECUTESCRIPT, OnUpdateReportErrors)
+ON_COMMAND(ID_TOOLS_REPORTCRASHES, OnReportErrors)
 END_MESSAGE_MAP()
 
 CRobloxApp::CRobloxApp() : CWinApp(NULL), logManager("Roblox") {}
@@ -210,7 +211,7 @@ void CRobloxApp::OnQuitMessage(WPARAM, LPARAM)
 	if (AfxGetMainWnd())
 	{
 		FlashWindow(AfxGetMainWnd()->m_hWnd, FALSE);
-		AfxMessageBox(0xc4, 0, (UINT)-1);
+		AfxMessageBox(IDS_QUITFORINSTALL, 0, (UINT)-1);
 	}
 	AfxPostQuitMessage(0);
 }
@@ -318,7 +319,7 @@ BOOL CRobloxApp::InitInstance()
 		}
 		if (!AfxOleInit())
 		{
-			AfxMessageBox(100, 0, (UINT)-1);
+			AfxMessageBox(IDP_OLE_INIT_FAILED, 0, (UINT)-1);
 			return FALSE;
 		}
 		registerRobloxWindowClass();
@@ -452,7 +453,7 @@ BOOL CRobloxApp::initializeFramework(bool fullscreen)
 	CMainFrame* frame = new CMainFrame;
 	if (!frame)
 		return FALSE;
-	if (!frame->LoadFrame(0x80, WS_OVERLAPPEDWINDOW | FWS_ADDTOTITLE, NULL, NULL))
+	if (!frame->LoadFrame(IDR_MAINFRAME, WS_OVERLAPPEDWINDOW | FWS_ADDTOTITLE, NULL, NULL))
 		return FALSE;
 	if (fullscreen)
 		frame->hideEditorChrome();
@@ -715,7 +716,7 @@ void registerRobloxWindowClass()
 CBrowserDocManager::CBrowserDocManager()
 {
 	browserTemplate = new CSingleDocTemplate(
-	    0xb9, RUNTIME_CLASS(CBrowserDoc), RUNTIME_CLASS(CBrowserFrameWnd), RUNTIME_CLASS(CPlayBrowserView));
+	    IDR_BROWSERTYPE, RUNTIME_CLASS(CBrowserDoc), RUNTIME_CLASS(CBrowserFrameWnd), RUNTIME_CLASS(CPlayBrowserView));
 	AddDocTemplate(browserTemplate);
 }
 
@@ -811,7 +812,7 @@ CRobloxDHtmlDialog::CRobloxDHtmlDialog(UINT dialog, UINT html, CWnd* parent) : C
 }
 
 CRobloxDHtmlDialog::CRobloxDHtmlDialog(UINT dialog, const char* location, CWnd* parent)
-    : CDHtmlDialog(dialog, 0x72, parent), url(location)
+    : CDHtmlDialog(dialog, IDR_HTML_CONTACTING, parent), url(location)
 {
 	m_bUseHtmlTitle = TRUE;
 	SetHostFlags(m_dwHostFlags | 0x01844013);
@@ -860,17 +861,17 @@ void CRobloxDHtmlDialog::WindowClosing(BOOL, BOOL* cancel)
 // Registers the place, browser and script document templates.
 CIDEDocManager::CIDEDocManager(bool noStartPage)
 {
-	playTemplate = new CRbxPlayDocTemplate(0x81, RUNTIME_CLASS(CRobloxDoc), RUNTIME_CLASS(CRbxChildFrame),
+	playTemplate = new CRbxPlayDocTemplate(IDR_ROBLOXTYPE, RUNTIME_CLASS(CRobloxDoc), RUNTIME_CLASS(CRbxChildFrame),
 	    noStartPage ? RUNTIME_CLASS(CRobloxReportDocView) : RUNTIME_CLASS(CRobloxView));
 	AddDocTemplate(playTemplate);
 	browserTemplate = new CRbxDocTemplate(
-	    0xb9, RUNTIME_CLASS(CBrowserDoc), RUNTIME_CLASS(CChildFrame), RUNTIME_CLASS(CIDEBrowserView));
+	    IDR_BROWSERTYPE, RUNTIME_CLASS(CBrowserDoc), RUNTIME_CLASS(CChildFrame), RUNTIME_CLASS(CIDEBrowserView));
 	AddDocTemplate(browserTemplate);
 	scriptTemplate =
-	    new CRbxDocTemplate(0xcf, RUNTIME_CLASS(CScriptDoc), RUNTIME_CLASS(CMDIChildWnd), RUNTIME_CLASS(CScriptEditor));
+	    new CRbxDocTemplate(IDR_SCRIPTTYPE, RUNTIME_CLASS(CScriptDoc), RUNTIME_CLASS(CMDIChildWnd), RUNTIME_CLASS(CScriptEditor));
 	AddDocTemplate(scriptTemplate);
 	objectBrowserTemplate =
-	    new CRbxDocTemplate(0x8a, RUNTIME_CLASS(CNullDoc), RUNTIME_CLASS(CMDIChildWnd), RUNTIME_CLASS(CObjectBrowser));
+	    new CRbxDocTemplate(IDR_OBJECTBROWSERTYPE, RUNTIME_CLASS(CNullDoc), RUNTIME_CLASS(CMDIChildWnd), RUNTIME_CLASS(CObjectBrowser));
 	AddDocTemplate(objectBrowserTemplate);
 }
 
@@ -1184,7 +1185,7 @@ void __stdcall updateRegistry(bool bRegister)
 {
 	ATL::_ATL_REGMAP_ENTRY regMapEntries[] = {{L"APPID", L"{A40F941A-3670-40DA-85B9-39A7F53511B9}"}, {NULL, NULL}};
 	// INFERRED: the bool is forwarded as a full 32-bit BOOL.
-	ATL::_pAtlModule->UpdateRegistryFromResourceS(103, *(BOOL*)&bRegister, regMapEntries);
+	ATL::_pAtlModule->UpdateRegistryFromResourceS(IDR_ROBLOX, *(BOOL*)&bRegister, regMapEntries);
 }
 
 ErrorUploader::ErrorUploader()

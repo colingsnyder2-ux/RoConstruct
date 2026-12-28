@@ -2,6 +2,7 @@
 // Lua script editor view built on Scintilla: highlighting, bookmarks, margins and saving.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CScriptEditor.h"
+#include "RobloxResource.h"
 #include "script/Script.h"
 #include "v8datamodel/DataModel.h"
 #include "util/ContentProvider.h"
@@ -25,22 +26,22 @@ IMPLEMENT_DYNCREATE(CScriptEditor, Scintilla::CScintillaView)
 
 BEGIN_MESSAGE_MAP(CScriptEditor, Scintilla::CScintillaView)
 ON_WM_CREATE()
-ON_COMMAND(0x80e5, &CScriptEditor::OnAddBookmark)
-ON_COMMAND(0x80e6, &CScriptEditor::OnRemoveBookmark)
-ON_UPDATE_COMMAND_UI(0x80e6, &CScriptEditor::OnUpdateRemoveBookmark)
-ON_COMMAND(0x80e7, &CScriptEditor::OnNextBookmark)
-ON_COMMAND(0x80e8, &CScriptEditor::OnPreviousBookmark)
-ON_COMMAND(0x80e4, &CScriptEditor::OnToggleFoldMargin)
-ON_COMMAND(0x80e3, &CScriptEditor::OnToggleSelectionMargin)
-ON_UPDATE_COMMAND_UI(0x80e3, &CScriptEditor::OnUpdateToggleSelectionMargin)
-ON_COMMAND(0x80e2, &CScriptEditor::OnToggleLineNumbers)
-ON_UPDATE_COMMAND_UI(0x80e2, &CScriptEditor::OnUpdateToggleLineNumbers)
-ON_UPDATE_COMMAND_UI(0x80e5, &CScriptEditor::OnUpdateAddBookmark)
-ON_UPDATE_COMMAND_UI(0x80e4, &CScriptEditor::OnUpdateToggleFoldMargin)
-ON_UPDATE_COMMAND_UI(0xcb, &CScriptEditor::OnUpdateLine)
-ON_UPDATE_COMMAND_UI(0xcc, &CScriptEditor::OnUpdateStyle)
-ON_UPDATE_COMMAND_UI(0xcd, &CScriptEditor::OnUpdateFold)
-ON_UPDATE_COMMAND_UI(0xe704, &CScriptEditor::OnUpdateInsert)
+ON_COMMAND(ID_SCRIPT_ADDMARKER, &CScriptEditor::OnAddBookmark)
+ON_COMMAND(ID_SCRIPT_DELETEMARKER, &CScriptEditor::OnRemoveBookmark)
+ON_UPDATE_COMMAND_UI(ID_SCRIPT_DELETEMARKER, &CScriptEditor::OnUpdateRemoveBookmark)
+ON_COMMAND(ID_SCRIPT_NEXTMARKER, &CScriptEditor::OnNextBookmark)
+ON_COMMAND(ID_SCRIPT_PREVIOUSMARKER, &CScriptEditor::OnPreviousBookmark)
+ON_COMMAND(ID_SCRIPT_FOLDINGMARGIN, &CScriptEditor::OnToggleFoldMargin)
+ON_COMMAND(ID_SCRIPT_SELECTIONMARGIN, &CScriptEditor::OnToggleSelectionMargin)
+ON_UPDATE_COMMAND_UI(ID_SCRIPT_SELECTIONMARGIN, &CScriptEditor::OnUpdateToggleSelectionMargin)
+ON_COMMAND(ID_SCRIPT_LINENUMBERS, &CScriptEditor::OnToggleLineNumbers)
+ON_UPDATE_COMMAND_UI(ID_SCRIPT_LINENUMBERS, &CScriptEditor::OnUpdateToggleLineNumbers)
+ON_UPDATE_COMMAND_UI(ID_SCRIPT_ADDMARKER, &CScriptEditor::OnUpdateAddBookmark)
+ON_UPDATE_COMMAND_UI(ID_SCRIPT_FOLDINGMARGIN, &CScriptEditor::OnUpdateToggleFoldMargin)
+ON_UPDATE_COMMAND_UI(ID_INDICATOR_LINE, &CScriptEditor::OnUpdateLine)
+ON_UPDATE_COMMAND_UI(ID_INDICATOR_STYLE, &CScriptEditor::OnUpdateStyle)
+ON_UPDATE_COMMAND_UI(ID_INDICATOR_FOLD, &CScriptEditor::OnUpdateFold)
+ON_UPDATE_COMMAND_UI(ID_INDICATOR_OVR, &CScriptEditor::OnUpdateInsert)
 ON_WM_ACTIVATE()
 ON_MESSAGE(WM_SCRIPT_RELOAD, &CScriptEditor::OnReload)
 END_MESSAGE_MAP()
@@ -277,7 +278,7 @@ void CScriptEditor::OnUpdateInsert(CCmdUI* pCmdUI)
 {
 	CString text;
 	if (GetCtrl().GetOvertype())
-		text.LoadString(0xe704);
+		text.LoadString(ID_INDICATOR_OVR);
 	pCmdUI->SetText(text);
 }
 
@@ -289,7 +290,7 @@ void CScriptEditor::OnUpdateLine(CCmdUI* pCmdUI)
 	int line = ctrl.LineFromPosition(position);
 	int column = ctrl.GetColumn(position);
 	CString text;
-	text.Format(0xc7, line, column, position);
+	text.Format(IDS_SCRIPT_LINEFORMAT, line, column, position);
 	pCmdUI->SetText(text);
 }
 
@@ -300,7 +301,7 @@ void CScriptEditor::OnUpdateStyle(CCmdUI* pCmdUI)
 	long position = ctrl.GetCurrentPos();
 	int style = ctrl.GetStyleAt(position);
 	CString text;
-	text.Format(0xc8, style);
+	text.Format(IDS_SCRIPT_STYLEFORMAT, style);
 	pCmdUI->SetText(text);
 }
 
@@ -312,7 +313,7 @@ void CScriptEditor::OnUpdateFold(CCmdUI* pCmdUI)
 	int line = ctrl.LineFromPosition(position);
 	int level = (ctrl.GetFoldLevel(line) & SC_FOLDLEVELNUMBERMASK) - SC_FOLDLEVELBASE;
 	CString text;
-	text.Format(0xc9, level);
+	text.Format(IDS_SCRIPT_FOLDFORMAT, level);
 	pCmdUI->SetText(text);
 }
 

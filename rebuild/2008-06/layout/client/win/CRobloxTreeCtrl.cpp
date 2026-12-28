@@ -2,6 +2,7 @@
 // Explorer tree view: mirrors the instance tree with selection, renaming and drag and drop.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxTreeCtrl.h"
+#include "RobloxResource.h"
 #include "CRobloxReportView.h"
 #include "v8tree/PropertyChanged.h"
 #include "v8datamodel/DataModel.h"
@@ -472,7 +473,7 @@ END_MESSAGE_MAP()
 
 CSelectionTreeCtrl::CSelectionTreeCtrl() : selecting(false), updating(false), changingSelection(false)
 {
-	menu.LoadMenu(103);
+	menu.LoadMenu(IDR_SELECTIONMENU);
 }
 
 CSelectionTreeCtrl::~CSelectionTreeCtrl()

@@ -2,6 +2,7 @@
 // Studio settings dialog showing global settings in an explorer and property pane.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CSettingsDialog.h"
+#include "RobloxResource.h"
 #include "v8datamodel/GlobalSettings.h"
 #include "v8datamodel/Selection.h"
 #include "v8tree/ServiceFind.h"
@@ -10,17 +11,17 @@ IMPLEMENT_DYNCREATE(CSettingsDialog, CDialog)
 IMPLEMENT_DYNCREATE(CSettingsExplorer, CInstanceExplorer)
 
 BEGIN_MESSAGE_MAP(CSettingsDialog, CDialog)
-ON_BN_CLICKED(1002, &CSettingsDialog::OnResetSettings)
+ON_BN_CLICKED(IDC_RESETSETTINGS, &CSettingsDialog::OnResetSettings)
 END_MESSAGE_MAP()
 
-CSettingsDialog::CSettingsDialog(CWnd* parent) : CDialog(122, parent), explorer(NULL) {}
+CSettingsDialog::CSettingsDialog(CWnd* parent) : CDialog(IDD_SETTINGS, parent), explorer(NULL) {}
 
 CSettingsDialog::~CSettingsDialog() {}
 
 // Deletes the stored settings and closes the dialog.
 void CSettingsDialog::OnResetSettings()
 {
-	AfxMessageBox(143, MB_ICONINFORMATION);
+	AfxMessageBox(IDS_RESETRESTARTREQUIRED, MB_ICONINFORMATION);
 	RBX::GlobalSettings::singleton()->eraseSettingsStore();
 	EndDialog(IDCANCEL);
 }
@@ -42,7 +43,7 @@ BOOL CSettingsDialog::OnInitDialog()
 	propGrid.setSelection(selection);
 	{
 		CRect rect;
-		GetDlgItem(1001)->GetWindowRect(&rect);
+		GetDlgItem(IDC_SETTINGSFRAME)->GetWindowRect(&rect);
 		ScreenToClient(&rect);
 		splitter.MoveWindow(&rect);
 	}
@@ -52,12 +53,12 @@ BOOL CSettingsDialog::OnInitDialog()
 // Warns, shows the settings dialog and saves the settings if accepted.
 void showSettingsDialog(CWnd* parent)
 {
-	if (AfxMessageBox(136, MB_OKCANCEL | MB_ICONEXCLAMATION) == IDOK)
+	if (AfxMessageBox(IDS_SETTINGSWARNING, MB_OKCANCEL | MB_ICONEXCLAMATION) == IDOK)
 	{
 		CSettingsDialog dialog(parent);
 		if (dialog.DoModal() == IDOK)
 		{
-			AfxMessageBox(142, MB_ICONINFORMATION);
+			AfxMessageBox(IDS_RESTARTREQUIRED, MB_ICONINFORMATION);
 			RBX::GlobalSettings::singleton()->saveState();
 		}
 	}

@@ -2,6 +2,7 @@
 // Game render window: renderer setup, drawing, input forwarding and quality throttling.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <atlsync.h>
+#include "RobloxResource.h"
 #include "CRenderSettings.h"
 #include "util/Profiling.h"
 #include "util/DxUserInput.h"
@@ -682,7 +683,7 @@ void closeAfterGraphicsFailure()
 {
 	CWnd* wnd = AfxGetApp()->m_pMainWnd;
 	if (reinterpret_cast<unsigned char*>(wnd)[0xf8] != 0)
-		::PostMessageA(wnd->m_hWnd, WM_COMMAND, 0x80f4, 0);
+		::PostMessageA(wnd->m_hWnd, WM_COMMAND, ID_VIEW_FULLSCREEN, 0);
 }
 
 // Creates and initializes the G3D render device for the given window.

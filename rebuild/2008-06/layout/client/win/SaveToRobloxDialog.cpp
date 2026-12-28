@@ -3,6 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "CSaveToRobloxDialog.h"
+#include "RobloxResource.h"
 #include <exdispid.h>
 
 BEGIN_MESSAGE_MAP(CSaveToRobloxDialog, CRobloxDHtmlDialog)
@@ -14,7 +15,7 @@ BEGIN_DHTML_EVENT_MAP(CSaveToRobloxDialog)
 END_DHTML_EVENT_MAP()
 
 CSaveToRobloxDialog::CSaveToRobloxDialog(IDispatch* dispatch, const char* location, CWnd* parent)
-    : CRobloxDHtmlDialog(0x71, location, parent)
+    : CRobloxDHtmlDialog(IDD_SAVETOROBLOX, location, parent)
 {
 	SetExternalDispatch(dispatch);
 }

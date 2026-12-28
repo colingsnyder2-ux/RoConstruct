@@ -2,6 +2,7 @@
 // Insert Object dialog listing the classes that can be created.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CInsertObjectDialog.h"
+#include "RobloxResource.h"
 #include "v8datamodel/DataModel.h"
 #include "v8tree/InstanceAncestry.h"
 #include "reflection/Metadata.h"
@@ -36,11 +37,11 @@ namespace RBX
 IMPLEMENT_DYNAMIC(CInsertObjectDialog, CDialog)
 
 BEGIN_MESSAGE_MAP(CInsertObjectDialog, CDialog)
-ON_NOTIFY(NM_DBLCLK, 1000, &CInsertObjectDialog::OnNMDblclk)
+ON_NOTIFY(NM_DBLCLK, IDC_OBJECTLIST, &CInsertObjectDialog::OnNMDblclk)
 END_MESSAGE_MAP()
 
 CInsertObjectDialog::CInsertObjectDialog(boost::shared_ptr<RBX::Instance> parent, CWnd* parentWindow)
-    : CDialog(parent ? 107 : 214, parentWindow),
+    : CDialog(parent ? IDD_INSERTOBJECT : IDD_INSERTSERVICE, parentWindow),
       parent(parent),
       className("")
 {
@@ -71,7 +72,7 @@ int CALLBACK CInsertObjectDialog::compareItems(LPARAM first, LPARAM second, LPAR
 // Reads the chosen class name and instance from the list.
 void CInsertObjectDialog::DoDataExchange(CDataExchange* exchange)
 {
-	DDX_Control(exchange, 1000, list);
+	DDX_Control(exchange, IDC_OBJECTLIST, list);
 	if (exchange->m_bSaveAndValidate)
 	{
 		POSITION position = list.GetFirstSelectedItemPosition();

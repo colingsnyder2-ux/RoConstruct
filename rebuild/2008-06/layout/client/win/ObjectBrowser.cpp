@@ -3,6 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
 #include "reflection/Metadata.h"
+#include "RobloxResource.h"
 #include "CObjectBrowser.h"
 #include "AuthoringSettings.h"
 #include "CClassImages.h"
@@ -19,7 +20,7 @@ CDeclarationView::~CDeclarationView() {}
 void CDeclarationView::OnInitialUpdate()
 {
 	CHtmlView::OnInitialUpdate();
-	LoadFromResource(0xd2);
+	LoadFromResource(IDR_HTML_DECLARATION);
 }
 
 // Fills the declaration pane with the signature, owner and description.
@@ -295,7 +296,7 @@ int CClassTreeView::OnCreate(LPCREATESTRUCT cs)
 {
 	if (CXTTreeView::OnCreate(cs) == -1)
 		return -1;
-	if (!createImageList(images, 0xc4))
+	if (!createImageList(images, IDB_BROWSERIMAGES))
 		return -1;
 	GetTreeCtrl().SetImageList(&images, TVSIL_NORMAL);
 	return 0;
@@ -418,7 +419,7 @@ int CMemberTreeView::OnCreate(LPCREATESTRUCT cs)
 {
 	if (CXTTreeView::OnCreate(cs) == -1)
 		return -1;
-	if (!createImageList(images, 0xc4))
+	if (!createImageList(images, IDB_BROWSERIMAGES))
 		return -1;
 	GetTreeCtrl().SetImageList(&images, TVSIL_NORMAL);
 	return 0;
@@ -567,7 +568,7 @@ void CMemberTreeView::showClass(const RBX::Reflection::ClassDescriptor* descript
 CClassImages::CClassImages()
 {
 	BOOL alpha = FALSE;
-	HBITMAP handle = CXTPImageManagerIcon::LoadBitmapFromResource(MAKEINTRESOURCE(133), &alpha);
+	HBITMAP handle = CXTPImageManagerIcon::LoadBitmapFromResource(MAKEINTRESOURCE(IDB_CLASSIMAGES), &alpha);
 	CBitmap bitmap;
 	bitmap.Attach(handle);
 	if (alpha)

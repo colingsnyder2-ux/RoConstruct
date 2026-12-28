@@ -2,6 +2,7 @@
 // The About Roblox dialog.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CAboutRobloxDialog.h"
+#include "RobloxResource.h"
 #include "VersionInfo.h"
 #include <GLG3D/GLCaps.h>
 
@@ -52,7 +53,7 @@ BEGIN_DHTML_EVENT_MAP(CAboutRobloxDialog)
 DHTML_EVENT_ONCLICK("ButtonOK", OnClickedButtonOK)
 END_DHTML_EVENT_MAP()
 
-CAboutRobloxDialog::CAboutRobloxDialog(CWnd* parent) : CRobloxDHtmlDialog(117, 118, parent)
+CAboutRobloxDialog::CAboutRobloxDialog(CWnd* parent) : CRobloxDHtmlDialog(IDD_ABOUTBOX, IDR_HTML_ABOUT, parent)
 {
 	SetHostFlags(m_dwHostFlags | 0x01844007);
 }

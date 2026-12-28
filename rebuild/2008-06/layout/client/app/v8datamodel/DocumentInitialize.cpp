@@ -2,6 +2,7 @@
 // Studio document setup: registers menu and toolbar verbs such as camera, paste and insert.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CRobloxDoc.h"
+#include "RobloxResource.h"
 #include "CInsertObjectDialog.h"
 #include "CWorkspace.h"
 #include "v8datamodel/DataModel.h"
@@ -39,7 +40,7 @@ public:
 
 void ReportAbuseVerb::doIt(IDataState*)
 {
-	::PostMessage(AfxGetApp()->m_pMainWnd->m_hWnd, WM_COMMAND, 0x8100, 0);
+	::PostMessage(AfxGetApp()->m_pMainWnd->m_hWnd, WM_COMMAND, ID_TOOLS_REPORTABUSE, 0);
 }
 
 bool ReportAbuseVerb::isEnabled() const
@@ -126,14 +127,14 @@ void InsertService::doIt(IDataState*)
 		if (!instance)
 		{
 			CString error;
-			error.Format(133, dialog.className);
+			error.Format(IDS_INSERTOBJECTFAILED, dialog.className);
 			std::string message((error.*convert)());
 			throw std::runtime_error(message);
 		}
 		if (!ServiceProvider::create(dataModel, instance->getClassName()))
 		{
 			CString error;
-			error.Format(137, dialog.className);
+			error.Format(IDS_CREATESERVICEFAILED, dialog.className);
 			std::string message((error.*convert)());
 			throw std::runtime_error(message);
 		}
@@ -208,7 +209,7 @@ void InsertObject::doIt(IDataState*)
 		if (!instance)
 		{
 			CString error;
-			error.Format(133, dialog.className);
+			error.Format(IDS_INSERTOBJECTFAILED, dialog.className);
 			std::string message((error.*convert)());
 			throw std::runtime_error(message);
 		}
@@ -318,76 +319,76 @@ void CRobloxDoc::initializeCommands()
 	ownedVerbs.push_back(new CameraModelViewCommand(workspace->getWorkspace()));
 	bindExisting(ID_EDIT_CLEAR, &standardVerbs->deleteSelection);
 	bindExisting(ID_EDIT_SELECT_ALL, &standardVerbs->selectAll);
-	bindExisting(0x8005, &standardVerbs->duplicate);
-	bindExisting(0x8011, &standardVerbs->allCanSelect);
-	bindExisting(0x8010, &standardVerbs->canNotSelect);
-	bindExisting(0x80d8, &standardVerbs->join);
-	bindExisting(0x80d4, &standardVerbs->forceAssertion);
-	bindExisting(0x80d5, &standardVerbs->engineStats);
+	bindExisting(ID_EDIT_DUPLICATE, &standardVerbs->duplicate);
+	bindExisting(ID_EDIT_UNLOCKALL, &standardVerbs->allCanSelect);
+	bindExisting(ID_EDIT_LOCK, &standardVerbs->canNotSelect);
+	bindExisting(ID_TOOLS_JOINSELECTEDBRICKS, &standardVerbs->join);
+	bindExisting(ID_TOOLS_FORCEASSERTION, &standardVerbs->forceAssertion);
+	bindExisting(ID_TOOLS_ENGINESTATS, &standardVerbs->engineStats);
 	{
 		const Name& name = Name::lookup("Group");
-		commandNames[0x8039] = &name;
+		commandNames[ID_FORMAT_GROUP] = &name;
 	}
 	{
 		const Name& name = Name::lookup("UnGroup");
-		commandNames[0x803a] = &name;
+		commandNames[ID_FORMAT_UNGROUP] = &name;
 	}
 	{
 		const Name& name = Name::lookup("WeldSelection");
-		commandNames[0x8061] = &name;
+		commandNames[ID_FORMAT_GLUETOWELDS] = &name;
 	}
 	{
 		const Name& name = Name::lookup("SnapSelection");
-		commandNames[0x80a5] = &name;
+		commandNames[ID_FORMAT_WELDTOSNAPS] = &name;
 	}
 	{
 		const Name& name = Name::lookup("SelectionRotate");
-		commandNames[0x8043] = &name;
+		commandNames[ID_FORMAT_ROTATE] = &name;
 	}
 	{
 		const Name& name = Name::lookup("SelectionTilt");
-		commandNames[0x8044] = &name;
+		commandNames[ID_FORMAT_TILT] = &name;
 	}
 	{
 		const Name& name = Name::lookup("SelectionUpBrick");
-		commandNames[0x8057] = &name;
+		commandNames[ID_SELECTION_UPBRICK] = &name;
 	}
 	{
 		const Name& name = Name::lookup("SelectionUpPlate");
-		commandNames[0x8059] = &name;
+		commandNames[ID_SELECTION_UPPLATE] = &name;
 	}
 	{
 		const Name& name = Name::lookup("SelectionDown");
-		commandNames[0x8058] = &name;
+		commandNames[ID_SELECTION_DOWN] = &name;
 	}
-	bindExisting(0x80aa, &standardVerbs->toolModelSetFront);
-	bindExisting(0x80ab, &standardVerbs->toolModelSetPrimaryPart);
+	bindExisting(ID_FORMAT_SETMODELFRONT, &standardVerbs->toolModelSetFront);
+	bindExisting(ID_FORMAT_SETMODELPRIMARYPART, &standardVerbs->toolModelSetPrimaryPart);
 	bindOwned(ID_EDIT_CUT, new CutVerb(dm.get()));
 	bindOwned(ID_EDIT_COPY, new CopyVerb(dm.get()));
 	bindOwned(ID_EDIT_PASTE, new PasteVerb(dm.get(), false));
-	bindOwned(0x80f7, new PasteVerb(dm.get(), true));
-	bindOwned(0x8062, new InsertDecal(dm.get(), "InsertDecal"));
-	bindOwned(0x80ee, new InsertTexture(dm.get()));
-	bindOwned(0x807f, new InsertObject(dm.get()));
-	bindOwned(0x8107, new InsertService(dm.get()));
-	bindExisting(0x800d, &standardVerbs->clearStarterpack);
-	bindExisting(0x800e, &standardVerbs->clearBackpack);
+	bindOwned(ID_EDIT_PASTEINTO, new PasteVerb(dm.get(), true));
+	bindOwned(ID_INSERT_DECAL, new InsertDecal(dm.get(), "InsertDecal"));
+	bindOwned(ID_INSERT_TEXTURE, new InsertTexture(dm.get()));
+	bindOwned(ID_INSERT_OBJECT, new InsertObject(dm.get()));
+	bindOwned(ID_INSERT_SERVICE, new InsertService(dm.get()));
+	bindExisting(ID_INSERT_CLEARSTARTERPACK, &standardVerbs->clearStarterpack);
+	bindExisting(ID_INSERT_CLEARBACKPACK, &standardVerbs->clearBackpack);
 	{
 		const Name& name = Name::lookup("FillTool");
-		commandNames[0x8040] = &name;
+		commandNames[ID_TOOL_FILLCOLOR] = &name;
 	}
 	const Name& name = Name::lookup("DropperTool");
-	commandNames[0x8041] = &name;
-	bindExisting(0x8063, &standardVerbs->toolArrow);
-	bindExisting(0x8065, &standardVerbs->toolResize);
-	bindExisting(0x8067, &standardVerbs->toolAxisMove);
-	bindExisting(0x8073, &standardVerbs->toolLock);
-	bindExisting(0x8074, &standardVerbs->toolAnchor);
-	bindExisting(0x8077, &standardVerbs->toolGlue);
-	bindExisting(0x8078, &standardVerbs->toolFlat);
-	bindExisting(0x8079, &standardVerbs->toolWeld);
-	bindExisting(0x80a7, &standardVerbs->toolStuds);
-	bindExisting(0x80a8, &standardVerbs->toolInlet);
-	bindExisting(0x807b, &standardVerbs->toolRightMotor);
-	bindExisting(0x807c, &standardVerbs->toolHinge);
+	commandNames[ID_TOOL_PICKCOLOR] = &name;
+	bindExisting(ID_TOOL_DRAG, &standardVerbs->toolArrow);
+	bindExisting(ID_TOOL_RESIZE, &standardVerbs->toolResize);
+	bindExisting(ID_TOOL_MOVE, &standardVerbs->toolAxisMove);
+	bindExisting(ID_TOOL_LOCK, &standardVerbs->toolLock);
+	bindExisting(ID_TOOL_ANCHOR, &standardVerbs->toolAnchor);
+	bindExisting(ID_TOOL_GLUESURFACE, &standardVerbs->toolGlue);
+	bindExisting(ID_TOOL_SMOOTHSURFACE, &standardVerbs->toolFlat);
+	bindExisting(ID_TOOL_WELDSURFACE, &standardVerbs->toolWeld);
+	bindExisting(ID_TOOL_STUDS, &standardVerbs->toolStuds);
+	bindExisting(ID_TOOL_INLET, &standardVerbs->toolInlet);
+	bindExisting(ID_TOOL_MOTORSURFACE, &standardVerbs->toolRightMotor);
+	bindExisting(ID_TOOL_HINGESURFACE, &standardVerbs->toolHinge);
 }

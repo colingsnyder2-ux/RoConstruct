@@ -2,6 +2,7 @@
 // Main application window: toolbars, docking panes, fullscreen, game layout and status bar.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CMainFrame.h"
+#include "RobloxResource.h"
 #include "util/scopedassign.h"
 
 #include "CRenderSettings.h"
@@ -140,7 +141,7 @@ BOOL CMainFrame::PreCreateWindow(CREATESTRUCT& create)
 		return FALSE;
 	AfxGetModuleState();
 	create.lpszClass = AfxRegisterWndClass(
-	    0, 0, 0, ::LoadIcon(AfxFindResourceHandle(MAKEINTRESOURCE(0x80), RT_GROUP_ICON), MAKEINTRESOURCE(0x80)));
+	    0, 0, 0, ::LoadIcon(AfxFindResourceHandle(MAKEINTRESOURCE(IDR_MAINFRAME), RT_GROUP_ICON), MAKEINTRESOURCE(IDR_MAINFRAME)));
 	return TRUE;
 }
 
@@ -225,7 +226,7 @@ LRESULT CMainFrame::OnDockingPaneNotify(WPARAM wParam, LPARAM lParam)
 		{
 			switch (pane->GetID())
 			{
-				case 0xc1:
+				case IDS_PANE_PROPERTIES:
 					if (!splitter || !splitter->m_hWnd)
 					{
 						splitter.reset(new CXTSplitterWnd);
@@ -246,28 +247,28 @@ LRESULT CMainFrame::OnDockingPaneNotify(WPARAM wParam, LPARAM lParam)
 					}
 					pane->Attach(splitter.get());
 					return TRUE;
-				case 0xc2:
+				case IDS_PANE_EXPLORER:
 				{
 					CWnd* view = pane->AttachView(this, RUNTIME_CLASS(CWrapperView));
 					if (view && ::IsWindow(view->m_hWnd))
 						view->SendMessage(WM_INITIALUPDATE);
 					return TRUE;
 				}
-				case 0xc0:
+				case IDS_PANE_OUTPUT:
 				{
 					CWnd* view = pane->AttachView(this, RUNTIME_CLASS(CStandardOutputView));
 					if (view && ::IsWindow(view->m_hWnd))
 						view->SendMessage(WM_INITIALUPDATE);
 					return TRUE;
 				}
-				case 0x8c:
+				case IDS_PANE_REPORT:
 				{
 					CWnd* view = pane->AttachView(this, RUNTIME_CLASS(CRobloxReportPaneView));
 					if (view && ::IsWindow(view->m_hWnd))
 						view->SendMessage(WM_INITIALUPDATE);
 					return TRUE;
 				}
-				case 0xbf:
+				case IDS_PANE_TOOLBOX:
 				{
 					CWnd* view = pane->AttachView(this, RUNTIME_CLASS(CWebToolbox));
 					if (view && ::IsWindow(view->m_hWnd))
@@ -313,21 +314,21 @@ int CMainFrame::OnCreateControl(LPCREATECONTROLSTRUCT lpCreateControl)
 			lpCreateControl->controlType = xtpControlSplitButtonPopup;
 			return TRUE;
 		}
-		if (lpCreateControl->nID == 0x80db)
+		if (lpCreateControl->nID == ID_SCRIPTMEMORY)
 		{
 			lpCreateControl->pControl = (CXTPControl*)CXTPControlLabel::CreateObject();
 			lpCreateControl->pControl->SetFlags(lpCreateControl->pControl->GetFlags() & ~xtpFlagManualUpdate);
 			lpCreateControl->pControl->SetStyle(xtpButtonCaption);
 			return TRUE;
 		}
-		if (lpCreateControl->nID == 0x80f6)
+		if (lpCreateControl->nID == ID_SCRIPTTHREADS)
 		{
 			lpCreateControl->pControl = (CXTPControl*)CXTPControlLabel::CreateObject();
 			lpCreateControl->pControl->SetFlags(lpCreateControl->pControl->GetFlags() & ~xtpFlagManualUpdate);
 			lpCreateControl->pControl->SetStyle(xtpButtonCaption);
 			return TRUE;
 		}
-		if (lpCreateControl->nID == 0x80c3)
+		if (lpCreateControl->nID == ID_COMMANDLINE)
 		{
 			CXTPControlComboBox* combo = new CPatchedControlComboBox();
 			combo->SetDropDownListStyle(TRUE);
@@ -337,12 +338,12 @@ int CMainFrame::OnCreateControl(LPCREATECONTROLSTRUCT lpCreateControl)
 			lpCreateControl->pControl = combo;
 			return TRUE;
 		}
-		if (lpCreateControl->nID == 0x8040)
+		if (lpCreateControl->nID == ID_TOOL_FILLCOLOR)
 		{
 			CXTPControlPopupColor* popupColor = (CXTPControlPopupColor*)CXTPControlPopupColor::CreateObject();
 			CXTPPopupBar* colorBar = CXTPPopupToolBar::CreatePopupToolBar(GetCommandBars());
 			popupColor->SetCommandBar(colorBar);
-			colorBar->GetControls()->Add(new CRobloxControlColorSelector(), 0x8d);
+			colorBar->GetControls()->Add(new CRobloxControlColorSelector(), ID_COLORSELECTOR);
 			colorBar->SetTearOffPopup(_T("Color"), 0x3ed, FALSE);
 			colorBar->EnableCustomization(TRUE);
 			colorBar->InternalRelease();
@@ -363,9 +364,9 @@ void CMainFrame::OnCustomize()
 		CXTPCustomizeOptionsPage options(&sheet);
 		sheet.AddPage(&options);
 		CXTPCustomizeCommandsPage* commands = sheet.GetCommandsPage();
-		commands->AddCategories(0x81); // IDR_MAINFRAME
+		commands->AddCategories(IDR_ROBLOXTYPE);
 		commands->InsertAllCommandsCategory();
-		commands->InsertBuiltInMenus(0x81);
+		commands->InsertBuiltInMenus(IDR_ROBLOXTYPE);
 		commands->InsertNewMenuCategory();
 		sheet.DoModal();
 	}
@@ -398,22 +399,22 @@ void CMainFrame::OnUpdateViewFullScreen(CCmdUI* ui)
 
 void CMainFrame::OnViewExplorer()
 {
-	showDockPane(0xc2, CRect(0, 0, 250, 300), (XTPDockingPaneDirection)1);
+	showDockPane(IDS_PANE_EXPLORER, CRect(0, 0, 250, 300), (XTPDockingPaneDirection)1);
 }
 
 void CMainFrame::OnViewToolbox()
 {
-	showDockPane(0xbf, CRect(0, 0, 280, 400), (XTPDockingPaneDirection)0);
+	showDockPane(IDS_PANE_TOOLBOX, CRect(0, 0, 280, 400), (XTPDockingPaneDirection)0);
 }
 
 void CMainFrame::OnViewOutput()
 {
-	showDockPane(0xc0, CRect(0, 0, 640, 200), (XTPDockingPaneDirection)3);
+	showDockPane(IDS_PANE_OUTPUT, CRect(0, 0, 640, 200), (XTPDockingPaneDirection)3);
 }
 
 void CMainFrame::OnViewReport()
 {
-	showDockPane(0x8c, CRect(0, 0, 150, 400), (XTPDockingPaneDirection)0);
+	showDockPane(IDS_PANE_REPORT, CRect(0, 0, 150, 400), (XTPDockingPaneDirection)0);
 }
 
 void CMainFrame::OnUpdateIndicatorBlank(CCmdUI* ui)
@@ -438,15 +439,15 @@ void CMainFrame::OnViewFullScreen()
 // Shows the properties pane, placing it relative to the explorer when first created.
 void CMainFrame::OnViewProperties()
 {
-	bool missing = dockingPanes.FindPane(0xc1) == NULL;
-	showDockPane(0xc1, CRect(0, 0, 250, 300), (XTPDockingPaneDirection)1);
+	bool missing = dockingPanes.FindPane(IDS_PANE_PROPERTIES) == NULL;
+	showDockPane(IDS_PANE_PROPERTIES, CRect(0, 0, 250, 300), (XTPDockingPaneDirection)1);
 	if (missing)
 	{
-		CXTPDockingPane* relative = dockingPanes.FindPane(0xc2);
+		CXTPDockingPane* relative = dockingPanes.FindPane(IDS_PANE_EXPLORER);
 		if (relative)
 		{
 			CXTPDockingPaneBase* base = relative;
-			CXTPDockingPane* pane = dockingPanes.FindPane(0xc1);
+			CXTPDockingPane* pane = dockingPanes.FindPane(IDS_PANE_PROPERTIES);
 			dockingPanes.DockPane(pane, (XTPDockingPaneDirection)3, base);
 		}
 	}
@@ -705,7 +706,7 @@ void CMainFrame::onEvent(const RBX::FillToolColor*, RBX::BrickColor color)
 	unsigned long value = (((unsigned long)rgb.b << 8) | rgb.g) << 8;
 	value |= rgb.r;
 	CXTPControlPopupColor* popup =
-	    static_cast<CXTPControlPopupColor*>(GetCommandBars()->FindControl(xtpControlPopup, 0x8040, TRUE, TRUE));
+	    static_cast<CXTPControlPopupColor*>(GetCommandBars()->FindControl(xtpControlPopup, ID_TOOL_FILLCOLOR, TRUE, TRUE));
 	if (popup)
 		popup->SetColor(value);
 }
@@ -728,7 +729,7 @@ void CMainFrame::OnUpdateColorSelector(CCmdUI* ui)
 }
 
 void InitializeAllIcons(CXTPImageManager*);
-UINT nativeStatusIndicators[] = {0, 0xbb, 0xbe, 0xd1, 0xbc, 0xbd};
+UINT nativeStatusIndicators[] = {0, ID_INDICATOR_GAMETIME, ID_INDICATOR_FPS, ID_INDICATOR_DUTYCYCLE, ID_INDICATOR_TEXTUREMEMORY, ID_INDICATOR_VARMEMORY};
 
 // Creates the status bar, command bars and docking panes.
 int CMainFrame::OnCreate(LPCREATESTRUCT create)
@@ -751,21 +752,21 @@ int CMainFrame::OnCreate(LPCREATESTRUCT create)
 	CXTPCommandBars* bars = GetCommandBars();
 	if (!bars)
 		return 0;
-	bars->GetImageManager()->SetIcons(0x91, xtpImageNormal);
+	bars->GetImageManager()->SetIcons(IDR_CAMERA, xtpImageNormal);
 	dockingPanes.SetAlphaDockingContext(TRUE);
 	dockingPanes.SetShowDockingContextStickers(TRUE);
 	bars->GetCommandBarsOptions()->ShowKeyboardCues((XTPKeyboardCuesShow)2);
 	bars->GetToolTipContext()->SetStyle((XTPToolTipStyle)2);
 	XTPImageManager()->InternalAddRef();
 	bars->SetImageManager(XTPImageManager());
-	XTPImageManager()->SetIcons(0x91, xtpImageNormal);
+	XTPImageManager()->SetIcons(IDR_CAMERA, xtpImageNormal);
 	gameLayout = true;
 	showEditorChrome(true);
 	InitializeAllIcons(XTPImageManager());
 	updateMonitor();
 	if (AfxGetApp()->GetProfileInt("Settings", "fullscreen", 0) == 1)
 		setFullscreen(true);
-	::PostMessageA(m_hWnd, WM_COMMAND, 0x8101, 0);
+	::PostMessageA(m_hWnd, WM_COMMAND, ID_TOOLS_REPORTCRASHES, 0);
 	keepAlive.reset(new LoginRenewer());
 	return 0;
 }
@@ -781,32 +782,32 @@ CMainFrame::~CMainFrame()
 	RBX::FillTool::color.removeListener(this);
 }
 
-UINT nativeHiddenCommands[26] = {ID_FILE_NEW, ID_FILE_CLOSE, 0x8025, 0x80b7, ID_EDIT_CUT, ID_EDIT_CLEAR, 0x8005, 0x8010,
-    0x8011, 0x805d, 0x805e, 0xe800, 0x88b9, 0xe801, 0x8042, 0x8018, 0x800f, 0x809f, 0x80bf, 0x803d, 0x8061, 0x80a5,
+UINT nativeHiddenCommands[26] = {ID_FILE_NEW, ID_FILE_CLOSE, ID_FILE_SAVESELECTIONASMODEL, ID_FILE_PUBLISHSELECTION, ID_EDIT_CUT, ID_EDIT_CLEAR, ID_EDIT_DUPLICATE, ID_EDIT_LOCK,
+    ID_EDIT_UNLOCKALL, 0x805d, 0x805e, AFX_IDW_TOOLBAR, XTP_ID_CUSTOMIZE, AFX_IDW_STATUS_BAR, ID_VIEW_TOOLBOXPANE, ID_VIEW_EXPLORER, ID_VIEW_PROPERTIES, ID_VIEW_OUTPUT, ID_VIEW_STARTPAGE, 0x803d, ID_FORMAT_GLUETOWELDS, ID_FORMAT_WELDTOSNAPS,
     0x8013, 0x8014, 0x8047, ID_WINDOW_NEW};
 
 // Creates the menu bar and toolbars.
 bool CMainFrame::initializeToolbars(bool loadIcons)
 {
 	CXTPCommandBars* bars = GetCommandBars();
-	CXTPMenuBar* menu = bars->SetMenu("Menu Bar", 0x80);
+	CXTPMenuBar* menu = bars->SetMenu("Menu Bar", IDR_MAINFRAME);
 	if (!menu)
 		return false;
 	menu->SetFlags(0x1700, 0);
 	CXTPToolBar* standard = bars->Add("Standard", (XTPBarPosition)0, NULL);
-	if (!standard || !standard->LoadToolBar(0x80, loadIcons))
+	if (!standard || !standard->LoadToolBar(IDR_MAINFRAME, loadIcons))
 		return false;
 	CXTPToolBar* mouse = bars->Add("Mouse", (XTPBarPosition)0, NULL);
-	if (!mouse || !mouse->LoadToolBar(0x87, loadIcons))
+	if (!mouse || !mouse->LoadToolBar(IDR_MOUSETOOLS, loadIcons))
 		return false;
 	CXTPToolBar* test = bars->Add("Test", (XTPBarPosition)0, NULL);
-	if (!test || !test->LoadToolBar(0x89, loadIcons))
+	if (!test || !test->LoadToolBar(IDR_RUN, loadIcons))
 		return false;
 	CXTPToolBar* camera = bars->Add("Camera", (XTPBarPosition)0, NULL);
-	if (!camera || !camera->LoadToolBar(0x91, loadIcons))
+	if (!camera || !camera->LoadToolBar(IDR_CAMERA, loadIcons))
 		return false;
 	CXTPToolBar* command = bars->Add("Command", (XTPBarPosition)1, NULL);
-	if (!command || !command->LoadToolBar(0x96, loadIcons))
+	if (!command || !command->LoadToolBar(IDR_COMMANDBAR, loadIcons))
 		return false;
 	command->EnableDocking(0x73);
 	command->SetVisible(FALSE);
@@ -843,37 +844,37 @@ BEGIN_MESSAGE_MAP(CMainFrame, CXTPMDIFrameWnd)
     ON_MESSAGE(0x2aad, OnDockingPaneNotify)
     ON_WM_CLOSE()
     ON_WM_PAINT()
-    ON_COMMAND(0x809f, OnViewOutput)
-    ON_UPDATE_COMMAND_UI(0x809f, OnUpdateAlwaysEnable)
-    ON_COMMAND(0x8042, OnViewToolbox)
-    ON_UPDATE_COMMAND_UI(0x8042, OnUpdateAlwaysEnable)
-    ON_COMMAND(0x8018, OnViewExplorer)
-    ON_UPDATE_COMMAND_UI(0x8018, OnUpdateAlwaysEnable)
-    ON_COMMAND(0x800f, OnViewProperties)
-    ON_UPDATE_COMMAND_UI(0x800f, OnUpdateAlwaysEnable)
+    ON_COMMAND(ID_VIEW_OUTPUT, OnViewOutput)
+    ON_UPDATE_COMMAND_UI(ID_VIEW_OUTPUT, OnUpdateAlwaysEnable)
+    ON_COMMAND(ID_VIEW_TOOLBOXPANE, OnViewToolbox)
+    ON_UPDATE_COMMAND_UI(ID_VIEW_TOOLBOXPANE, OnUpdateAlwaysEnable)
+    ON_COMMAND(ID_VIEW_EXPLORER, OnViewExplorer)
+    ON_UPDATE_COMMAND_UI(ID_VIEW_EXPLORER, OnUpdateAlwaysEnable)
+    ON_COMMAND(ID_VIEW_PROPERTIES, OnViewProperties)
+    ON_UPDATE_COMMAND_UI(ID_VIEW_PROPERTIES, OnUpdateAlwaysEnable)
     ON_XTP_CREATECOMMANDBAR()
     ON_XTP_CREATECONTROL()
-    ON_NOTIFY(0x64, 0x8d, OnColorSelector)
-    ON_UPDATE_COMMAND_UI(0x8d, OnUpdateColorSelector)
-    ON_NOTIFY(0x64, 0x26dd, OnMoreColors)
-    ON_UPDATE_COMMAND_UI(0x26dd, OnUpdateAlwaysEnable)
+    ON_NOTIFY(0x64, ID_COLORSELECTOR, OnColorSelector)
+    ON_UPDATE_COMMAND_UI(ID_COLORSELECTOR, OnUpdateColorSelector)
+    ON_NOTIFY(0x64, XTP_IDS_CLR_MORE, OnMoreColors)
+    ON_UPDATE_COMMAND_UI(XTP_IDS_CLR_MORE, OnUpdateAlwaysEnable)
     ON_WM_DESTROY()
-    ON_COMMAND(0x80bf, OnViewStartPage)
-    ON_UPDATE_COMMAND_UI(0x80bf, OnUpdateAlwaysEnable)
-    ON_UPDATE_COMMAND_UI(0xbb, OnUpdateIndicatorBlank)
-    ON_UPDATE_COMMAND_UI(0xbe, OnUpdateIndicatorBlank)
-    ON_UPDATE_COMMAND_UI(0xd1, OnUpdateIndicatorBlank)
-    ON_UPDATE_COMMAND_UI(0xbd, OnUpdateIndicatorVarMemory)
-    ON_UPDATE_COMMAND_UI(0xbc, OnUpdateIndicatorTextureMemory)
-    ON_COMMAND(0x80ff, OnLockPlayMode)
-    ON_COMMAND(0x80dd, OnToolsSettings)
-    ON_UPDATE_COMMAND_UI(0x80dd, OnUpdateAlwaysEnable)
-    ON_COMMAND(0x80f3, OnViewReport)
-    ON_UPDATE_COMMAND_UI(0x80f3, OnUpdateAlwaysEnable)
-    ON_UPDATE_COMMAND_UI(0x80f5, OnUpdateViewGameLayout)
-    ON_COMMAND(0x80f5, OnViewGameLayout)
-    ON_COMMAND(0x80f4, OnViewFullScreen)
-    ON_UPDATE_COMMAND_UI(0x80f4, OnUpdateViewFullScreen)
+    ON_COMMAND(ID_VIEW_STARTPAGE, OnViewStartPage)
+    ON_UPDATE_COMMAND_UI(ID_VIEW_STARTPAGE, OnUpdateAlwaysEnable)
+    ON_UPDATE_COMMAND_UI(ID_INDICATOR_GAMETIME, OnUpdateIndicatorBlank)
+    ON_UPDATE_COMMAND_UI(ID_INDICATOR_FPS, OnUpdateIndicatorBlank)
+    ON_UPDATE_COMMAND_UI(ID_INDICATOR_DUTYCYCLE, OnUpdateIndicatorBlank)
+    ON_UPDATE_COMMAND_UI(ID_INDICATOR_VARMEMORY, OnUpdateIndicatorVarMemory)
+    ON_UPDATE_COMMAND_UI(ID_INDICATOR_TEXTUREMEMORY, OnUpdateIndicatorTextureMemory)
+    ON_COMMAND(ID_VIEW_LOCKPLAYMODE, OnLockPlayMode)
+    ON_COMMAND(ID_TOOLS_SETTINGS, OnToolsSettings)
+    ON_UPDATE_COMMAND_UI(ID_TOOLS_SETTINGS, OnUpdateAlwaysEnable)
+    ON_COMMAND(ID_VIEW_REPORT, OnViewReport)
+    ON_UPDATE_COMMAND_UI(ID_VIEW_REPORT, OnUpdateAlwaysEnable)
+    ON_UPDATE_COMMAND_UI(ID_VIEW_GAMELAYOUT, OnUpdateViewGameLayout)
+    ON_COMMAND(ID_VIEW_GAMELAYOUT, OnViewGameLayout)
+    ON_COMMAND(ID_VIEW_FULLSCREEN, OnViewFullScreen)
+    ON_UPDATE_COMMAND_UI(ID_VIEW_FULLSCREEN, OnUpdateViewFullScreen)
     ON_WM_WINDOWPOSCHANGING()
 END_MESSAGE_MAP()
 
@@ -971,25 +972,25 @@ static __declspec(noinline) void SetIcon(CXTPImageManager* manager, UINT id, con
 // Replaces the stop, home and refresh toolbar icons.
 __declspec(noinline) void __cdecl InitializeIcons(CXTPImageManager* manager)
 {
-	manager->RemoveIcon(0x80BB);
-	SetIcon(manager, 0x80BB, "stop", 16);
-	SetIcon(manager, 0x80BB, "stop", 32);
+	manager->RemoveIcon(ID_BROWSER_STOP);
+	SetIcon(manager, ID_BROWSER_STOP, "stop", 16);
+	SetIcon(manager, ID_BROWSER_STOP, "stop", 32);
 
-	manager->RemoveIcon(0x80BD);
-	SetIcon(manager, 0x80BD, "home_brown", 16);
-	SetIcon(manager, 0x80BD, "home_brown", 32);
+	manager->RemoveIcon(ID_BROWSER_HOME);
+	SetIcon(manager, ID_BROWSER_HOME, "home_brown", 16);
+	SetIcon(manager, ID_BROWSER_HOME, "home_brown", 32);
 
-	manager->RemoveIcon(0x80BC);
-	SetIcon(manager, 0x80BC, "refresh_doc", 16);
-	SetIcon(manager, 0x80BC, "refresh_doc", 32);
+	manager->RemoveIcon(ID_BROWSER_REFRESH);
+	SetIcon(manager, ID_BROWSER_REFRESH, "refresh_doc", 16);
+	SetIcon(manager, ID_BROWSER_REFRESH, "refresh_doc", 32);
 
-	manager->RemoveIcon(0x80BA);
-	SetIcon(manager, 0x80BA, "arrowleft_green", 16);
-	SetIcon(manager, 0x80BA, "arrowleft_green", 32);
+	manager->RemoveIcon(ID_BROWSER_BACK);
+	SetIcon(manager, ID_BROWSER_BACK, "arrowleft_green", 16);
+	SetIcon(manager, ID_BROWSER_BACK, "arrowleft_green", 32);
 
-	manager->RemoveIcon(0x80B9);
-	SetIcon(manager, 0x80B9, "arrowright_green", 16);
-	SetIcon(manager, 0x80B9, "arrowright_green", 32);
+	manager->RemoveIcon(ID_BROWSER_FORWARD);
+	SetIcon(manager, ID_BROWSER_FORWARD, "arrowright_green", 16);
+	SetIcon(manager, ID_BROWSER_FORWARD, "arrowright_green", 32);
 }
 
 // Replaces all toolbar icons with the application's own.
@@ -1033,61 +1034,61 @@ void __cdecl InitializeAllIcons(CXTPImageManager* manager)
 	SetIcon(manager, 0xE125, "paste_clipboard", 16);
 	SetIcon(manager, 0xE125, "paste_clipboard", 32);
 
-	manager->RemoveIcon(0x8040);
-	SetIcon(manager, 0x8040, "paintcan", 16);
-	SetIcon(manager, 0x8040, "paintcan", 32);
+	manager->RemoveIcon(ID_TOOL_FILLCOLOR);
+	SetIcon(manager, ID_TOOL_FILLCOLOR, "paintcan", 16);
+	SetIcon(manager, ID_TOOL_FILLCOLOR, "paintcan", 32);
 
-	manager->RemoveIcon(0x8073);
-	SetIcon(manager, 0x8073, "lock", 16);
-	SetIcon(manager, 0x8073, "lock", 32);
+	manager->RemoveIcon(ID_TOOL_LOCK);
+	SetIcon(manager, ID_TOOL_LOCK, "lock", 16);
+	SetIcon(manager, ID_TOOL_LOCK, "lock", 32);
 
-	manager->RemoveIcon(0x8010);
-	SetIcon(manager, 0x8010, "lock", 16);
-	SetIcon(manager, 0x8010, "lock", 32);
+	manager->RemoveIcon(ID_EDIT_LOCK);
+	SetIcon(manager, ID_EDIT_LOCK, "lock", 16);
+	SetIcon(manager, ID_EDIT_LOCK, "lock", 32);
 
-	manager->RemoveIcon(0x8011);
-	SetIcon(manager, 0x8011, "lock_open", 16);
-	SetIcon(manager, 0x8011, "lock_open", 32);
+	manager->RemoveIcon(ID_EDIT_UNLOCKALL);
+	SetIcon(manager, ID_EDIT_UNLOCKALL, "lock_open", 16);
+	SetIcon(manager, ID_EDIT_UNLOCKALL, "lock_open", 32);
 
-	manager->RemoveIcon(0x80DA);
-	SetIcon(manager, 0x80DA, "recycle", 16);
-	SetIcon(manager, 0x80DA, "recycle", 32);
+	manager->RemoveIcon(ID_TOOLS_GC);
+	SetIcon(manager, ID_TOOLS_GC, "recycle", 16);
+	SetIcon(manager, ID_TOOLS_GC, "recycle", 32);
 
-	manager->RemoveIcon(0x80F1);
-	SetIcon(manager, 0x80F1, "script_go", 16);
-	SetIcon(manager, 0x80F1, "script_go", 32);
+	manager->RemoveIcon(ID_TOOLS_EXECUTESCRIPT);
+	SetIcon(manager, ID_TOOLS_EXECUTESCRIPT, "script_go", 16);
+	SetIcon(manager, ID_TOOLS_EXECUTESCRIPT, "script_go", 32);
 
-	manager->RemoveIcon(0x80F3);
-	SetIcon(manager, 0x80F3, "report", 16);
-	SetIcon(manager, 0x80F3, "report", 32);
+	manager->RemoveIcon(ID_VIEW_REPORT);
+	SetIcon(manager, ID_VIEW_REPORT, "report", 16);
+	SetIcon(manager, ID_VIEW_REPORT, "report", 32);
 
-	manager->RemoveIcon(0x800F);
-	SetIcon(manager, 0x800F, "table", 16);
-	SetIcon(manager, 0x800F, "table", 32);
+	manager->RemoveIcon(ID_VIEW_PROPERTIES);
+	SetIcon(manager, ID_VIEW_PROPERTIES, "table", 16);
+	SetIcon(manager, ID_VIEW_PROPERTIES, "table", 32);
 
-	manager->RemoveIcon(0x80E2);
-	SetIcon(manager, 0x80E2, "text_list_numbers", 16);
-	SetIcon(manager, 0x80E2, "text_list_numbers", 32);
+	manager->RemoveIcon(ID_SCRIPT_LINENUMBERS);
+	SetIcon(manager, ID_SCRIPT_LINENUMBERS, "text_list_numbers", 16);
+	SetIcon(manager, ID_SCRIPT_LINENUMBERS, "text_list_numbers", 32);
 
-	manager->RemoveIcon(0x80BF);
-	SetIcon(manager, 0x80BF, "world", 16);
-	SetIcon(manager, 0x80BF, "world", 32);
+	manager->RemoveIcon(ID_VIEW_STARTPAGE);
+	SetIcon(manager, ID_VIEW_STARTPAGE, "world", 16);
+	SetIcon(manager, ID_VIEW_STARTPAGE, "world", 32);
 
-	manager->RemoveIcon(0x8101);
-	SetIcon(manager, 0x8101, "bug_error", 16);
-	SetIcon(manager, 0x8101, "bug_error", 32);
+	manager->RemoveIcon(ID_TOOLS_REPORTCRASHES);
+	SetIcon(manager, ID_TOOLS_REPORTCRASHES, "bug_error", 16);
+	SetIcon(manager, ID_TOOLS_REPORTCRASHES, "bug_error", 32);
 
-	manager->RemoveIcon(0x8100);
-	SetIcon(manager, 0x8100, "shield", 16);
-	SetIcon(manager, 0x8100, "shield", 32);
+	manager->RemoveIcon(ID_TOOLS_REPORTABUSE);
+	SetIcon(manager, ID_TOOLS_REPORTABUSE, "shield", 16);
+	SetIcon(manager, ID_TOOLS_REPORTABUSE, "shield", 32);
 
-	manager->RemoveIcon(0x803A);
-	SetIcon(manager, 0x803A, "ungroup", 16);
-	SetIcon(manager, 0x803A, "ungroup", 32);
+	manager->RemoveIcon(ID_FORMAT_UNGROUP);
+	SetIcon(manager, ID_FORMAT_UNGROUP, "ungroup", 16);
+	SetIcon(manager, ID_FORMAT_UNGROUP, "ungroup", 32);
 
-	manager->RemoveIcon(0x8039);
-	SetIcon(manager, 0x8039, "group", 16);
-	SetIcon(manager, 0x8039, "group", 32);
+	manager->RemoveIcon(ID_FORMAT_GROUP);
+	SetIcon(manager, ID_FORMAT_GROUP, "group", 16);
+	SetIcon(manager, ID_FORMAT_GROUP, "group", 32);
 }
 
 namespace RBX

@@ -2,6 +2,7 @@
 // Property grid item types for vectors, enums, colors, bools, references and content files.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "PropertyGridItems2008.h"
+#include "RobloxResource.h"
 #include "script/Script.h"
 #include "CRobloxApp.h"
 #include "DataModelLockInline.h"
@@ -841,7 +842,7 @@ namespace RBX
 void SoundItem::browse()
 {
 	CString filter;
-	filter.LoadString(0x86);
+	filter.LoadString(IDS_SOUNDFILTER);
 	CFileDialog dialog(TRUE, NULL, NULL, 0, filter, NULL, 0, TRUE);
 	if (dialog.DoModal() == IDOK)
 	{
@@ -859,7 +860,7 @@ void SoundItem::browse()
 void TextureItem::browse()
 {
 	CString filter;
-	filter.LoadString(0x84);
+	filter.LoadString(IDS_IMAGEFILTER);
 	CFileDialog dialog(TRUE, NULL, NULL, 0, filter, NULL, 0, TRUE);
 	if (dialog.DoModal() == IDOK)
 	{

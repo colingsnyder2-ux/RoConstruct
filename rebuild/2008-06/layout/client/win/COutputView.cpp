@@ -2,6 +2,7 @@
 // HTML views for script output and standard output messages.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "COutputView.h"
+#include "RobloxResource.h"
 #include <atlenc.h>
 
 #define WM_STANDARD_OUT_MESSAGE (WM_USER + 0x65)
@@ -13,7 +14,7 @@ COutputView::COutputView() {}
 void COutputView::OnInitialUpdate()
 {
 	CSecureHtmlView::OnInitialUpdate();
-	LoadFromResource(134);
+	LoadFromResource(IDR_HTML_OUTPUT);
 }
 
 // Finds the output element once the page has loaded.

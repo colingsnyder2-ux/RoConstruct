@@ -146,7 +146,7 @@ int CBrowserView::OnCreate(LPCREATESTRUCT cs)
 	}
 	XTPImageManager()->InternalAddRef();
 	toolBar.SetImageManager(XTPImageManager());
-	toolBar.LoadToolBar(0x93, FALSE);
+	toolBar.LoadToolBar(IDR_BROWSER, FALSE);
 	return 0;
 }
 
@@ -318,7 +318,7 @@ void CBrowserView::OnBeforeNavigate2(
 		if (GetModuleFileName(AfxGetResourceHandle(), path, MAX_PATH))
 		{
 			CString offline;
-			offline.Format("res://%s/%d", path, 0xd7);
+			offline.Format("res://%s/%d", path, IDR_HTML_OFFLINE);
 			if (offline.Compare(url) != 0)
 			{
 				Navigate(offline);
