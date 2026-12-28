@@ -354,9 +354,6 @@ void LogManager::ReportException(const std::exception& error)
 	RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, error.what());
 }
 
-extern const CLSID workspaceSiteErrorContext = {
-    0xabb1fabf, 0xe42e, 0x45b8, {0x81, 0xb4, 0x39, 0xb1, 0xcf, 0x16, 0x01, 0x42}};
-
 // Reports an HRESULT with its message, file and line.
 void LogManager::ReportEvent(WORD type, HRESULT hr, const char* file, int line)
 {

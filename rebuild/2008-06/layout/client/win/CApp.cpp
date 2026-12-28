@@ -144,8 +144,6 @@ OBJECT_ENTRY_AUTO(CLSID_App, CApp)
 
 OBJECT_ENTRY_AUTO(CLSID_Workspace, CWorkspace)
 
-extern const CLSID browserAppClass;
-
 HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnknown* outer);
 
 struct PlayApp : CRobloxApp
@@ -181,7 +179,7 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 				ATL::CComObject<CWorkspace>* object;
 				HRESULT hr = createWorkspaceObject(&object, 0);
 				if (hr)
-					return LogManager::ReportCOMError(browserAppClass, "Couldn't create workspace", hr);
+					return LogManager::ReportCOMError(CLSID_App, "Couldn't create workspace", hr);
 				workspace = object;
 				break;
 			}
@@ -200,7 +198,7 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 			}
 			default:
 				return LogManager::ReportCOMError(
-				    browserAppClass, "requested WindowType is invalid", ERROR_INVALID_PARAMETER);
+				    CLSID_App, "requested WindowType is invalid", ERROR_INVALID_PARAMETER);
 		}
 		if (view)
 		{
@@ -210,19 +208,16 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 		ATL::CComPtr<IWorkspace> iworkspace(workspace);
 		HRESULT hr = iworkspace.CopyTo(result);
 		if (FAILED(hr))
-			return LogManager::ReportCOMError(browserAppClass, "iworkspace.CopyTo failed", hr);
+			return LogManager::ReportCOMError(CLSID_App, "iworkspace.CopyTo failed", hr);
 		return S_OK;
 	}
 	catch (std::exception& e)
 	{
 		if (doc)
 			doc->OnCloseDocument();
-		return LogManager::ReportExceptionAsCOMError(browserAppClass, e);
+		return LogManager::ReportExceptionAsCOMError(CLSID_App, e);
 	}
 }
-
-extern const IID IID_IApp = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x64, 0xb0, 0x82, 0x6a, 0x00, 0x2e}};
-extern const CLSID CLSID_App = {0xeec6b245, 0x01be, 0x4a51, {0x92, 0xba, 0x2a, 0xfd, 0xaf, 0x97, 0x58, 0x1b}};
 
 // Gets the URL and security zone of the page hosting the control.
 template <class T, DWORD Supported>
@@ -265,13 +260,13 @@ HRESULT IObjectSafetyRobloxImpl<CApp, 1>::checkSite()
 		DWORD zone;
 		HRESULT result = owner->getSiteUrl(url, zone);
 		if (result)
-			return LogManager::ReportCOMError(browserAppClass, "Failed to get SiteUrl", result);
+			return LogManager::ReportCOMError(CLSID_App, "Failed to get SiteUrl", result);
 		result = validateWorkspaceSiteZone(url, zone);
 		if (result)
 		{
 			CString message;
 			message.Format("Untrusted Site: %s", CString(url));
-			return LogManager::ReportCOMError(browserAppClass, message, result);
+			return LogManager::ReportCOMError(CLSID_App, message, result);
 		}
 	}
 	return S_OK;
