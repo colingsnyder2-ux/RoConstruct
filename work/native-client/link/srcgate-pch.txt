@@ -6,3 +6,5 @@ CRobloxTreeCtrl.cpp
 COutputView.cpp
 CInstanceExplorer.cpp
 ObjectBrowser.cpp
+InsertDecal.cpp
+InsertObject.cpp

@@ -18,7 +18,6 @@ client_app_gui_ChatOutput.cpp.obj
 client_win_RobloxView.cpp.obj
 client_app_reflection_Reflection_object.cpp.obj
 client_app_tool_RunDragger.cpp.obj
-client_rendering_g3d_g3dcpp_ConvexPolyhedron.cpp.obj
 client_app_reflection_TypedPropertyDescriptor.cpp.obj
 client_app_util_Extents.cpp.obj
 client_app_util_FileSystem.cpp.obj
@@ -37,6 +36,7 @@ client_rbxview_ViewG3D.cpp.obj
 libraries_crt_StdAllocate_int.cpp.obj
 client_rendering_g3d_g3dcpp_BinaryInput.cpp.obj
 client_rendering_g3d_g3dcpp_NetworkDevice.cpp.obj
+client_rendering_g3d_g3dcpp_Gimage.cpp.obj
 client_rendering_g3d_g3dcpp_System.cpp.obj
 client_app_script_LuaAtomicClasses.cpp.obj
 client_rendering_g3d_g3dcpp_Vector3.cpp.obj
@@ -51,15 +51,17 @@ client_app_v8tree_Instance.cpp.obj
 client_network_PhysicsSender.cpp.obj
 client_win_CRobloxDoc.cpp.obj
 client_win_PropGrid.cpp.obj
-client_rendering_g3d_g3dcpp_Gimage.cpp.obj
 client_rendering_g3d_glg3dcpp_GFont.cpp.obj
 client_rbxview_ViewNewPartMesh.cpp.obj
 client_app_util_RunStateOwner.cpp.obj
 client_rendering_g3d_glg3dcpp_Sky.cpp.obj
 client_win_DxUserInput.cpp.obj
+client_rbxview_FileMesh.cpp.obj
+client_rendering_g3d_g3dcpp_BinaryOutput.cpp.obj
+client_rendering_g3d_glg3dcpp_Win32Window.cpp.obj
+client_rendering_renderlib_Mesh.cpp.obj
 client_rendering_rbxogre_OgreVisualEngine.cpp.obj
 client_app_v8world_Contact.cpp.obj
-client_rendering_g3d_glg3dcpp_Win32Window.cpp.obj
 client_app_v8world_ContactManager.cpp.obj
 client_win_MainFrm.cpp.obj
 client_win_CRobloxReportView.cpp.obj
@@ -127,7 +129,6 @@ libraries_xtp_RobloxBuild_Common_CXTShellTreeView.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTSplitPath.cpp.obj
 client_app_v8world_ClumpStage.cpp.obj
 client_rendering_renderlib_DepthBlur.cpp.obj
-client_app_v8datamodel_LuaArgs.cpp.obj
 libraries_xtp_RobloxBuild_PropertyGrid_CXTPPropertyGridItemMethods.cpp.obj
 libraries_xtp_RobloxBuild_ReportControl_CXTPReportInplaceEditMethods.cpp.obj
 client_app_util_ExtentsExpress.cpp.obj
@@ -159,7 +160,7 @@ client_app_util_Sound_2.cpp.obj
 client_app_v8datamodel_Sparkles.cpp.obj
 client_app_util_Utilities.cpp.obj
 libraries_zlib_zutil.cpp.obj
-client_app_v8datamodel_AuthoringSettings.cpp.obj
+client_win_AuthoringSettings.cpp.obj
 client_app_v8datamodel_BodyMovers.cpp.obj
 libraries_boost_libs_regex_src_cregex.cpp.obj
 libraries_boost_libs_thread_src_recursive_mutex.cpp.obj
@@ -174,7 +175,6 @@ client_app_v8datamodel_Commands.cpp.obj
 client_app_v8datamodel_CustomMesh.cpp.obj
 client_app_v8datamodel_DebrisService.cpp.obj
 client_app_v8datamodel_DebugSettings.cpp.obj
-client_app_v8datamodel_DocumentInitialize.cpp.obj
 client_app_v8datamodel_Explosion.cpp.obj
 client_app_v8datamodel_Feature.cpp.obj
 client_app_v8datamodel_Filters.cpp.obj
@@ -249,7 +249,7 @@ client_app_v8xml_XmlElement.cpp.obj
 client_app_v8xml_XmlSerializer.cpp.obj
 client_network_Client.cpp.obj
 client_network_CrashReporter.cpp.obj
-client_network_LoginRenewer.cpp.obj
+client_win_LoginRenewer.cpp.obj
 client_network_NetworkSettings.cpp.obj
 client_network_Player.cpp.obj
 client_network_Streaming.cpp.obj
@@ -272,7 +272,6 @@ client_network_raknet30_source_StringCompressor.cpp.obj
 client_network_raknet30_source_StringTable.cpp.obj
 client_network_raknet30_source_ds_huffmanencodingtree.cpp.obj
 libraries_boost_libs_regex_src_instances.cpp.obj
-client_rbxview_FileMesh.cpp.obj
 client_rbxview_PBBMesh.cpp.obj
 client_rbxview_Part.cpp.obj
 client_rbxview_TorsoMesh.cpp.obj
@@ -284,7 +283,6 @@ client_rendering_appdraw_Fonts.cpp.obj
 client_rendering_appdraw_HitTest.cpp.obj
 client_rendering_appdraw_Textures.cpp.obj
 client_rendering_g3d_g3dcpp_Aabox.cpp.obj
-client_rendering_g3d_g3dcpp_BinaryOutput.cpp.obj
 client_rendering_g3d_g3dcpp_Capsule.cpp.obj
 client_rendering_g3d_g3dcpp_CollisionDetection.cpp.obj
 client_rendering_g3d_g3dcpp_Color3.cpp.obj
@@ -330,7 +328,6 @@ client_rendering_g3d_glg3dcpp_LightingParameters.cpp.obj
 client_rendering_g3d_glg3dcpp_Milestone.cpp.obj
 client_app_v8datamodel_Sky.cpp.obj
 client_rendering_g3d_glg3dcpp_TextureFormat.cpp.obj
-client_rendering_g3d_glg3dcpp_UserInput.cpp.obj
 client_rendering_g3d_glg3dcpp_VAR.cpp.obj
 client_rendering_g3d_glg3dcpp_VARArea.cpp.obj
 client_rendering_g3d_glg3dcpp_getOpenGLState.cpp.obj
@@ -343,7 +340,6 @@ client_rendering_appdraw_RbxSky.cpp.obj
 client_rendering_renderlib_AggregatingSceneManager.cpp.obj
 client_rendering_renderlib_Clusterer.cpp.obj
 client_rendering_renderlib_Material.cpp.obj
-client_rendering_renderlib_Mesh.cpp.obj
 client_rendering_appdraw_Draw.cpp.obj
 client_rendering_appdraw_RbxSubEntity.cpp.obj
 client_rendering_g3d_g3dcpp_MeshAlgAdjacency.cpp.obj
@@ -397,4 +393,6 @@ libraries_jpeg_jquant2.cpp.obj
 libraries_scintilla_ScintillaCtrl.cpp.obj
 libraries_scintilla_ScintillaDocView.cpp.obj
 libraries_zlib_crc32.cpp.obj
+client_rendering_g3d_g3dcpp_ConvexPolyhedron.cpp.obj
+client_rendering_g3d_glg3dcpp_UserInput.cpp.obj
 client_rendering_renderlib_EffectSettings.cpp.obj
