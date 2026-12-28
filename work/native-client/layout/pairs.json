@@ -536,5 +536,18 @@
  "?setPing@Visit@RBX@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z": "005c4bb0",
  "?isAncestorOf2@Instance@RBX@@QAE_NV?$shared_ptr@VInstance@RBX@@@boost@@@Z": "00557640",
  "?getCurrentCamera@Workspace@RBX@@QBEPAVCamera@2@XZ": "005a05c0",
- "?chat@Players@Network@RBX@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0049cb30"
+ "?chat@Players@Network@RBX@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z": "0049cb30",
+ "??1ContentId@RBX@@QAE@XZ": "0068b7e0",
+ "??1TextureId@RBX@@QAE@XZ": "0068b7e0",
+ "??1MeshId@RBX@@QAE@XZ": "0068b7e0",
+ "??1SoundId@Soundscape@RBX@@QAE@XZ": "0068b7e0",
+ "?setTimeout@ScriptContext@RBX@@QAEXN@Z": "005ae8f0",
+ "?watchdog@ScriptContext@RBX@@AAEXXZ": "005ab4b0",
+ "??1FailedUrl@ContentProvider@RBX@@QAE@XZ": "0068b7e0",
+ "??0HttpNegotiation@@QAE@PBD@Z": "004097a0",
+ "??1HttpNegotiation@@QAE@XZ": "0068b7e0",
+ "??0CPublishAsPlaceDialog@@QAE@PAUIDispatch@@PAVCWnd@@@Z": "0044f500",
+ "??1CUploadPlaceDialog@@UAE@XZ": "0044f1e0",
+ "?OnCreateCommandBar@CMainFrame@@QAEHPAUXTP_COMMANDBARS_CREATEBAR@@@Z": "0042fcf0",
+ "?OnCreateControl@CMainFrame@@QAEHPAUXTP_COMMANDBARS_CREATECONTROL@@@Z": "0042fe00"
 }
