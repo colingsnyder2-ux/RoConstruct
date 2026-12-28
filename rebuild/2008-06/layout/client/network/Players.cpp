@@ -536,5 +536,13 @@ namespace RBX
 			requestProcessor.reset(
 			    new worker_thread(boost::bind(&AbuseReporter::processRequests, _data, abuseUrl), "rbx_abusereporter"));
 		}
+
+		// Adds a chat line with its sender id to the report.
+		void AbuseReport::addMessage(const ChatMessage& cm)
+		{
+			int userID = cm.source ? cm.source->getUserID() : 0;
+			Message m = {userID, cm.message, cm.time};
+			messages.push_back(m);
+		}
 	}
 }

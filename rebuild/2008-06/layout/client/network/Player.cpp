@@ -90,14 +90,6 @@ namespace RBX
 {
 	namespace Network
 	{
-		// Adds a chat line with its sender id to the report.
-		void AbuseReport::addMessage(const ChatMessage& cm)
-		{
-			int userID = cm.source ? cm.source->getUserID() : 0;
-			Message m = {userID, cm.message, cm.time};
-			messages.push_back(m);
-		}
-
 		// Worker job that posts the next queued abuse report to the server.
 		worker_thread::work_result AbuseReporter::processRequests(boost::shared_ptr<data> _data, std::string abuseUrl)
 		{
