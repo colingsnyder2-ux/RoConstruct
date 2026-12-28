@@ -108,7 +108,7 @@ namespace RBX
 		return state == Sim::AWAKE || state == Sim::RECURSIVE_WAKE_PENDING || state == Sim::WAKE_PENDING;
 	}
 
-	void World::sub_005e9550(int unused)
+	void World::preStep(int unused)
 	{
 		for (int i = 0; i < primitives.size(); i++)
 		{
@@ -126,7 +126,7 @@ namespace RBX
 		}
 	}
 
-	void World::sub_005e9bb0()
+	void World::preStepInner()
 	{
 		movingPrimitives.resize(0);
 
@@ -438,7 +438,7 @@ namespace RBX
 		}
 		{
 			Profiling::Mark markPreStep(*profilingPreStep, false);
-			sub_005e9550(unused);
+			preStep(unused);
 		}
 		bool throttling = false;
 		int unthrottled = 0;
@@ -446,7 +446,7 @@ namespace RBX
 		{
 			{
 				Profiling::Mark markInner(*profilingPreStepInner, false);
-				sub_005e9bb0();
+				preStepInner();
 			}
 			{
 				Profiling::Mark markBroadphase(*profilingBroadphase, false);

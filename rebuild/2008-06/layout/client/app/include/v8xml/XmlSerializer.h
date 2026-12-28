@@ -1,7 +1,6 @@
 // XmlSerializer.h
-// Declares XmlParser, TextXmlParser, BinaryXmlParser and related types.
+// Text XML parser and writer.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <boost/noncopyable.hpp>
 #include <iostream>
@@ -28,6 +27,7 @@ public:
 class TextXmlParser : public XmlParser
 {
 private:
+	// 00415350/004147c0 construct and destroy this map at +0x28.
 	std::map<std::string, std::string> entities;
 public:
 	__declspec(noinline) TextXmlParser(std::streambuf* buffer)
@@ -95,16 +95,21 @@ public:
 	static void encodedWrite(std::ostream&, const char*);
 };
 
+namespace RBX { class ContentProvider; }
+
 class TextXmlWriterWithEmbeddedContent : public TextXmlWriter
 {
 private:
 	std::set<RBX::ContentId> embeddedContent;
+	RBX::ContentProvider* contentProvider;
 
 public:
-	TextXmlWriterWithEmbeddedContent(std::ostream& stream)
-			: TextXmlWriter(stream)
+	__declspec(noinline) TextXmlWriterWithEmbeddedContent(RBX::ContentProvider* provider, std::ostream& stream)
+			: TextXmlWriter(stream), contentProvider(provider)
 	{
 	}
+
+	__declspec(noinline) ~TextXmlWriterWithEmbeddedContent() {}
 
 protected:
 	virtual void serializeNode(const XmlElement*, int);

@@ -277,18 +277,6 @@ CString CRobloxReportView::CStatsItemRecord::CNameItem::GetCaption(CXTPReportCol
 	return CString(item->getName().c_str());
 }
 
-namespace RBX
-{
-	namespace Stats
-	{
-		const std::string& Item::getStringValue()
-		{
-			update();
-			return sValue;
-		}
-	}
-}
-
 CString CRobloxReportView::CStatsItemRecord::CValueItem::GetCaption(CXTPReportColumn*)
 {
 	RBX::DataModel::Lock lock(dataModel);

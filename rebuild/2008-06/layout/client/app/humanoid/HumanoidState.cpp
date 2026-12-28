@@ -290,7 +290,7 @@ namespace RBX
 			{
 				World* world = humanoid->getWorld();
 				Velocity v = prim->getBody()->getPV().velocityAtPoint(floorTouchInWorld);
-				float t = world->throttlePercentage;
+				float t = world->getThrottlePercentage();
 				v.linear *= t;
 				v.rotational *= t;
 				return v;

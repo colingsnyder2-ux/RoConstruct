@@ -283,7 +283,7 @@
  "rebuild/2008-06/layout/client/app/tool/RunDragger.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit66CRunDragger.cpp",
   "build": {
-   "flags": "/I{headers}/variants/part-embedded /I{headers}/engine-world /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/app/v8world/Ball.cpp": {
@@ -965,7 +965,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/GeometryService.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -5286,7 +5286,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8world/TreeStage.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNATIVE_KERNEL_STAGE_NUMBERING /fp:fast /I{headers}/variants/kernel-stages /I{headers}"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNATIVE_KERNEL_STAGE_NUMBERING /fp:fast /I{headers}"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_TreeStage.cpp",
@@ -5396,7 +5396,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/PhysicsService.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -7553,7 +7553,7 @@
  },
  "rebuild/2008-06/layout/client/app/script/ScriptContext.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/stats-native /I{headers}/variants/association-shared-index /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/I{headers}/variants/association-shared-index /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -7638,7 +7638,7 @@
    "rebuild/2008-06/native-classes/Inferred_005947f0.cpp"
   ],
   "build": {
-   "flags": "/I{headers}/luafunction-threadref /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/tool/MegaDragger.cpp": {
@@ -7648,7 +7648,7 @@
    "rebuild/2008-06/native-classes/MegaDraggerMovement.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/engine-world"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/tool/NullTool.cpp": {
@@ -7969,7 +7969,7 @@
  },
  "rebuild/2008-06/layout/client/app/util/Sound.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/../layout/libraries/fmod/inc"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -8211,7 +8211,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Commands.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/selection-front-size /I{headers}/variants/camera-zoom /I{headers}/engine-world"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/selection-front-size"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8datamodel_Commands.cpp",
@@ -8235,7 +8235,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModel.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/adorn /I{headers}/variants/datamodel-2008"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/datamodel-2008"
   },
   "notes": [
    {
@@ -8578,7 +8578,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Explosion.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/part-embedded /I{headers}/variants/body-2008 /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/g3d-array-shadow /I{headers}/engine-world"
+   "flags": "/I{headers}/variants/body-2008 /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/g3d-array-shadow"
   },
   "notes": [
    {
@@ -8624,7 +8624,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Feature.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/part-embedded /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT"
   },
   "notes": [
    {
@@ -8967,7 +8967,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/JointInstance.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/joints-native /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/I{headers}/variants/joints-native /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_n259_client_app_v8datamodel_JointInstance.cpp",
@@ -9122,7 +9122,7 @@
    "rebuild/2008-06/native-classes/Exact_SurfaceEnumPropDescriptor_setIndexValue.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Surfaces.cpp": {
@@ -9903,7 +9903,7 @@
    "rebuild/2008-06/native-classes/Boostcmdline.cpp"
   ],
   "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/app/v8world/Primitive.cpp": {
@@ -10306,7 +10306,7 @@
    "rebuild/2008-06/native-classes/RotateJointChannel.cpp"
   ],
   "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -10387,7 +10387,7 @@
    "rebuild/2008-06/native-classes/SimJobStage2008.cpp"
   ],
   "build": {
-   "flags": " /I{headers}/variants/joints-native /I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/joints-native /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -10752,7 +10752,7 @@
    "rebuild/2008-06/native-classes/L2_WorldStep_005e9fd0.cpp"
   ],
   "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/app/v8xml/SerializerV2.cpp": {
@@ -10789,7 +10789,7 @@
    "rebuild/2008-06/native-classes/TmplInst_00413d70.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/variants/writer-2008"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD"
   }
  },
  "rebuild/2008-06/layout/client/network/Client.cpp": {
@@ -11039,7 +11039,7 @@
    "rebuild/2008-06/native-classes/PlayersServiceCreate.cpp"
   ],
   "build": {
-   "flags": "/I{headers}/variants/recursive-mutex /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/SocketLayer.cpp": {
@@ -11053,7 +11053,7 @@
  },
  "rebuild/2008-06/layout/client/network/Replicator.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/recursive-mutex /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DREPLICATOR_HEADER_DECLARES_SEND_BY_POINTER"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DREPLICATOR_HEADER_DECLARES_SEND_BY_POINTER"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_trim_Replicator.cpp",
@@ -11085,7 +11085,7 @@
  },
  "rebuild/2008-06/layout/client/network/Streaming.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/recursive-mutex /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -11206,7 +11206,7 @@
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfx.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -11425,7 +11425,7 @@
  },
  "rebuild/2008-06/layout/client/rendering/renderlib/RenderScene.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /I{headers}/variants/mesh"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -11800,7 +11800,7 @@
  },
  "rebuild/2008-06/layout/client/app/humanoid/Humanoid.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/part-embedded /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/engine-world /I{headers}-parent"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}-parent"
   },
   "notes": [
    {
@@ -11984,7 +11984,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/BodyMovers.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded /I{headers}/engine-world"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -12440,7 +12440,7 @@
    "rebuild/2008-06/native-classes/AppUnit609_2008Dragger.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/util/Utilities.cpp": {
@@ -12493,7 +12493,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/stats-native /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/wsstep"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/wsstep"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_n254_client_app_v8datamodel_Workspace.cpp",
@@ -12523,7 +12523,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8kernel/Kernel.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /I{headers}/variants/kernel-stages"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT"
   },
   "notes": [
    {
@@ -12774,7 +12774,7 @@
    "rebuild/2008-06/native-classes/SleepStage2008.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/stage-compare /I{headers}/variants/kernel-stages /I{headers}/variants/repl /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/repl /fp:fast"
   },
   "notes": [
    {
@@ -13014,7 +13014,7 @@
  },
  "rebuild/2008-06/layout/client/app/humanoid/HumanoidState.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/floorvel /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -13486,12 +13486,12 @@
    "rebuild/2008-06/gated-sources/layout_trim_MouseCommand.cpp"
   ],
   "build": {
-   "flags": "/I{headers}/variants/part-anchorflag /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded /I{headers}/engine-world /I{headers}/variants/part-resize"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/matrix3-noinline-mul"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/MouseCommand.cpp": {
   "build": {
-   "flags": "/O2 /GS- /EHsc /MD /fp:fast /D_AFXDLL /I{headers}/engine-world"
+   "flags": "/O2 /GS- /EHsc /MD /fp:fast /D_AFXDLL"
   },
   "notes": [
    {
@@ -13930,7 +13930,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/RootInstance.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit588_2008RootInstance.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /DNOMINMAX /I{headers}/engine-world"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT /DNOMINMAX"
   }
  },
  "rebuild/2008-06/layout/client/app/v8world/IPipelined.cpp": {
@@ -14668,7 +14668,7 @@
    "rebuild/2008-06/native-classes/WorldJointMotor.cpp"
   ],
   "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -15060,7 +15060,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8world/ClumpStage.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -15480,7 +15480,7 @@
    "rebuild/2008-06/native-classes/GeneratedInit_Reflection.cpp"
   ],
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/FileUtils.cpp": {
@@ -15516,7 +15516,7 @@
    "rebuild/2008-06/native-classes/JointStage2008.cpp"
   ],
   "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /U_RELEASEASSERT /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /U_RELEASEASSERT /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -16173,7 +16173,7 @@
  },
  "rebuild/2008-06/layout/client/rbxview/MaterialFactory.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -16192,7 +16192,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8world/AssemblyStage.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/kernel-stages /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -16416,7 +16416,7 @@
  },
  "rebuild/2008-06/layout/client/win/MainFrm.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/fillcolor-inline /I{headers}/variants/g3d-image-2008"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/fillcolor-inline"
   },
   "notes": [
    {
@@ -16592,7 +16592,7 @@
  "rebuild/2008-06/layout/client/app/v8datamodel/RocketTurn.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_exact_0062e530.cpp",
   "build": {
-   "flags": "/I{headers}/gyro86-shadow /I{headers}/variants/part-embedded /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
+   "flags": "/I{headers}/gyro86-shadow /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
   },
   "notes": [
    {
@@ -16675,7 +16675,7 @@
  },
  "rebuild/2008-06/layout/client/network/PhysicsSender.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/simjob-tracker /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/I{headers}/variants/simjob-tracker /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -16999,7 +16999,7 @@
  "rebuild/2008-06/layout/client/app/humanoid/Balancing.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_fp_0066e6a0.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -17029,7 +17029,7 @@
  },
  "rebuild/2008-06/layout/client/app/humanoid/Freefall.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
@@ -17108,7 +17108,7 @@
  "rebuild/2008-06/layout/client/app/humanoid/MovingNoPhysicsBase.cpp": {
   "source": "rebuild/2008-06/native-classes/HumanoidStates3.cpp",
   "build": {
-   "flags": "/I{headers}/variants/g3dC /I{headers}/variants/body-2008 /I{headers}/variants/part-embedded /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/I{headers}/variants/g3dC /I{headers}/variants/body-2008 /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -18055,7 +18055,7 @@
  "rebuild/2008-06/layout/client/network/InterpolatingPhysicsReceiver.cpp": {
   "source": "rebuild/2008-06/native-classes/UpdateLightFix2008.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/part-embedded"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/humanoid/Flying.cpp": {
@@ -18156,7 +18156,7 @@
  },
  "rebuild/2008-06/layout/client/win/LuaFunction.cpp": {
   "build": {
-   "flags": "/I{headers}/luafunction-threadref /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/ClothingAtlas.cpp": {
@@ -18167,7 +18167,7 @@
  "rebuild/2008-06/layout/client/win/LoginRenewer.cpp": {
   "source": "rebuild/2008-06/gated-sources/layout_fix_LoginRenewer.cpp",
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/datamodel-2008"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   },
   "notes": [
    {
@@ -18850,7 +18850,7 @@
  },
  "rebuild/2008-06/layout/client/win/RobloxWnd.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/wnd-draw-bool /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/../../../tools/libs/ogre-1.4.5/ogrenew/OgreMain/include /DNATIVE_RENDERSTATSITEM_PENDING /I{headers}/variants/stats-native /I{headers}/variants/uievent-native /I{headers}/variants/adorn-native"
+   "flags": "/I{headers}/variants/wnd-draw-bool /O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /DNATIVE_RENDERSTATSITEM_PENDING /I{headers}/variants/uievent-native /I{headers}/variants/adorn-native"
   },
   "notes": [
    {
@@ -19198,7 +19198,7 @@
  },
  "rebuild/2008-06/layout/client/win/Workspace.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /I{headers}/variants/writer-2008"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   },
   "notes": [
    {

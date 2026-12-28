@@ -1,7 +1,6 @@
 // EffectSettings.h
-// Declares Render, EffectSettings.
+// Render quality settings shared by the effects.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include "RenderLib/DepthBlur.h"
 #include <GLG3D/ToneMap.h>
@@ -25,14 +24,7 @@ namespace RBX
 			float _groundLOD;
 			float _LODShift;
 		public:
-			G3D::ReferenceCountedPointer<G3D::Lighting> update(
-				float,
-				float,
-				bool,
-				float,
-				const G3D::ReferenceCountedPointer<G3D::Lighting>&,
-				const G3D::LightingParameters&,
-				G3D::LightingParameters&);
+			G3D::ReferenceCountedPointer<G3D::Lighting> update(float, float, bool, float, const G3D::ReferenceCountedPointer<G3D::Lighting>&, const G3D::LightingParameters&, G3D::LightingParameters&);
 
 			bool stencilShadows() const
 			{
@@ -46,7 +38,7 @@ namespace RBX
 			{
 				return _skyBox;
 			}
-			float farCullZ() const;
+			float farCullZ() const { return _farCullZ; }
 			bool alphaBlendShadowLights() const
 			{
 				return _alphaBlendShadowLights;
@@ -56,7 +48,7 @@ namespace RBX
 				return _useAllLightsInUnshadowedPass;
 			}
 			float groundLOD() const;
-			float LODShift() const;
+			float LODShift() const { return _LODShift; }
 			bool applyToneMap() const
 			{
 				return _toneMap;
@@ -71,3 +63,5 @@ namespace RBX
 		};
 	}
 }
+// 2008-06 native header port of rbxgs Rendering/RenderLib/include/RenderLib/EffectSettings.h (2007 text). Kept only because every dependent exact native unit
+// compiles to an identical object with it in native-headers (proof: work/donorfree-route/header_port_proof.json).

@@ -1,7 +1,6 @@
 // Extents.h
-// Declares Extents.
+// Axis-aligned bounding box.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-
 #pragma once
 #include <G3D/Vector3.h>
 #include <G3D/CoordinateFrame.h>
@@ -9,8 +8,7 @@
 #include <G3D/GCamera.h>
 #include "util/NormalId.h"
 #include "util/Vector3int32.h"
-namespace RBX
-{
+namespace RBX {
 class Extents {
     G3D::Vector3 low, high;
 public:
@@ -29,7 +27,7 @@ public:
     G3D::Vector3 faceCenter(NormalId) const; void getFaceCorners(NormalId,G3D::Vector3&,G3D::Vector3&,G3D::Vector3&,G3D::Vector3&) const;
     G3D::Plane getPlane(NormalId) const; G3D::Vector3 clip(const G3D::Vector3& v) const { return v.clamp(low,high); }
     G3D::Vector3 clamp(const Extents&) const; NormalId closestFace(const G3D::Vector3&);
-    void unionWith(const Extents&); void shift(const G3D::Vector3&);
+    __declspec(noalias) void unionWith(const Extents&); void shift(const G3D::Vector3&);
     void scale(float s) { low*=s; high*=s; } void expand(float f) { low-=G3D::Vector3(f,f,f); high+=G3D::Vector3(f,f,f); }
     G3D::Vector3& operator[](int); const G3D::Vector3& operator[](int) const; operator G3D::Vector3*(); operator const G3D::Vector3*() const;
     bool contains(const G3D::Vector3&) const; bool overlapsOrTouches(const Extents&) const; bool fuzzyContains(const G3D::Vector3&,float) const;
