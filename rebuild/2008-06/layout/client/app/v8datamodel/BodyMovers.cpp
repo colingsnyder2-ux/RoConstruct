@@ -379,11 +379,6 @@ void RBX::Rocket::abort()
 	active = (char)0;
 }
 
-// INFERRED: G3D Vector3::isZero() -> fuzzyEq(squaredMagnitude(), 0.0f)
-
-// INFERRED: the vendor version is `RBXASSERT(world==NULL); RBXASSERT(part==NULL);`. Under /DNDEBUG both asserts
-// INFERRED: the 2008 Body is selected the same way as in the sibling BodyMovers.cpp. That file also adds
-
 namespace RBX
 {
 	// Applies the local thrust force at its local position on the body.
@@ -397,8 +392,6 @@ namespace RBX
 	}
 
 	// Applies the body force to the assembly root at the part's branch centre of mass.
-	// INFERRED: the 2008 layout differs from the header, so members are accessed at the raw offsets seen in the
-	// disassembly.
 	void BodyForce::computeForce(const float dt, bool throttling)
 	{
 		Body* root = part.lock()->getPrimitive()->getBody()->getRoot();

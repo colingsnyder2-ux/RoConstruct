@@ -280,12 +280,12 @@ namespace RBX
 			runThread->join();
 	}
 
-	static Reflection::BoundFuncDesc<RunService, void(), 0> runFunction(
-	    &RunService::run, "Run", Reflection::FunctionDescriptor::NeedTrustedCaller);
-	static Reflection::BoundFuncDesc<RunService, void(), 0> pauseFunction(
-	    &RunService::pause, "Pause", Reflection::FunctionDescriptor::NeedTrustedCaller);
-	static Reflection::BoundFuncDesc<RunService, void(), 0> resetFunction(
-	    &RunService::reset, "Reset", Reflection::FunctionDescriptor::NeedTrustedCaller);
+	static Reflection::BoundFuncDesc<RunService, void(), 0> func_Run(
+	    &RunService::run, "Run", Reflection::FunctionDescriptor::AnyCaller);
+	static Reflection::BoundFuncDesc<RunService, void(), 0> func_Pause(
+	    &RunService::pause, "Pause", Reflection::FunctionDescriptor::AnyCaller);
+	static Reflection::BoundFuncDesc<RunService, void(), 0> func_Reset(
+	    &RunService::reset, "Reset", Reflection::FunctionDescriptor::AnyCaller);
 	// INFERRED: 0x7f2830 is the RunStateOwner.cpp initializer of the single exported RunService::event_Heartbeat
 	// (object 00973b40, ctor 00556960,
 	Reflection::SignalDesc<RunService, void(float)> RunService::event_Heartbeat("Heartbeat", "interval");

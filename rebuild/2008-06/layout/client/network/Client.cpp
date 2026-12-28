@@ -177,7 +177,6 @@ namespace RBX
 
 #include "Network/Replicator2008.h"
 #include <MessageIdentifiers.h>
-#include "reflection/reflection.inl"
 #include "v8tree/ServiceFind.h"
 
 namespace RBX

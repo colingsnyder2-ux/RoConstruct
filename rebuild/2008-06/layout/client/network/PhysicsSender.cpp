@@ -160,7 +160,7 @@ namespace RBX
 			const G3D::CoordinateFrame& cf = part->getCoordinateFrame();
 			IPhysicsSender::writePosition(bitStream, cf.translation, item.error < 20.0f);
 
-			// INFERRED: the target expands the normalization inline (fsqrt, fld1/fdivrp, products stored back into q),
+			// INFERRED: the normalization is written out inline (fsqrt, fld1/fdivrp, products stored back into q),
 			Quaternion q(cf.rotation);
 			q *= 1.0f / (float)sqrt(q.z * q.z + q.y * q.y + q.x * q.x + q.w * q.w);
 
@@ -201,8 +201,6 @@ namespace RBX
 	namespace Network
 	{
 		// Reads a position, either 16-bit compressed or full floats.
-		extern const float positionBiasXZ;
-		extern const float positionBiasY;
 		void IPhysicsSender::readPosition(RakNet::BitStream& bitStream, G3D::Vector3& position)
 		{
 			bool compressed;
@@ -394,7 +392,7 @@ namespace RBX
 		void IPhysicsSender::writePosition(
 		    RakNet::BitStream& bitStream, const G3D::Vector3& position, bool fullPrecision)
 		{
-			// The target's compares are the negated `>` / `<` forms (fcom; test ah,5; jnp / test ah,0x41; je).
+			// INFERRED: negated `>` / `<` compares (fcom; test ah,5; jnp / test ah,0x41; je).
 			if (!fullPrecision && !(position.x > 1024.0f) && !(position.x < -1024.0f) && !(position.y > 512.0f) &&
 			    !(position.y < -512.0f) && !(position.z > 1024.0f) && !(position.z < -1024.0f))
 			{

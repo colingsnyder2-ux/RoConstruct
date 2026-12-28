@@ -148,11 +148,6 @@ namespace RBX
 		}
 	}
 
-// INFERRED: allocator (called with 0x120) reached through a fixed-name extern.
-
-	// vendor JointInstance.cpp default constructor.
-	// INFERRED: base ctor (005e4010) is DescribedCreatable<Glue, JointInstance, sGlue>(Joint*).
-
 	static Reflection::RefPropDescriptor<JointInstance, PartInstance> prop_Part0("Part0", "Data",
 	    &JointInstance::getPart0, &JointInstance::setPart0, Reflection::PropertyDescriptor::STANDARD);
 	static Reflection::RefPropDescriptor<JointInstance, PartInstance> prop_Part1("Part1", "Data",

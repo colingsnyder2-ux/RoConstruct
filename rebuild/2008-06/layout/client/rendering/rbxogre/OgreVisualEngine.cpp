@@ -20,8 +20,6 @@
 #include <OgreRenderWindow.h>
 #include <OgreRenderSystem.h>
 #include <d3d9.h>
-#include "OgreRbx/RbxEntity2008.h"
-#include "AppUnit67C_2008/RbxSubEntity2008.h"
 
 namespace Ogre
 {

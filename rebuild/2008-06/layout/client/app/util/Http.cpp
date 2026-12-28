@@ -264,10 +264,6 @@ namespace RBX
 		}
 	}
 
-	// Boost 1.34.1 stream buffers used by the HTTP transport.
-
-	// Boost 1.34.1 filtering streams; pending source identity and ABI proof.
-
 	int httpTransportMode = -1;
 
 	void setHttpTransportMode(int mode)

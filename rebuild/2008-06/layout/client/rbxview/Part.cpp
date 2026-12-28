@@ -18,7 +18,7 @@
 #include "rbxview/TextureProxyFactory.h"
 #include "rbxview/ViewNewPartMeshTables.h"
 
-// INFERRED: helper/global names; target calls 00551920 / 005ef840 and global 00972878. 00551730 is
+// INFERRED: helper and global names (00551920, 005ef840, global 00972878). 00551730 is
 // RenderBase::createMaterial.
 
 extern std::string migrateAtlas(std::string, const RBX::Name&, bool, float);
@@ -497,9 +497,6 @@ namespace RBX
 			}
 		}
 
-		// unit). This conversion copy is kept out of the build and reported for retirement; the Ogre include path above
-		// (as ViewNewPartChunk.cpp uses) fixes the C1083 OgreMaterial.h failure of RenderLib/Material2008.h.
-
 		// Drops the special shape mesh when that child is removed.
 		void PartChunk::onChildRemoved(boost::shared_ptr<Instance> child)
 		{
@@ -652,9 +649,6 @@ namespace RBX
 			float d = s2 * maxf(maxf(ax, ay), az);
 			radius = d * 0.5f;
 		}
-
-		// INFERRED: original Decal::getMaterial reads writable global 0x009326f8 (confirmed by original data-reference
-		// scan).
 
 		// Loads the texture content and builds its material when invalid.
 		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Texture::getMaterial()

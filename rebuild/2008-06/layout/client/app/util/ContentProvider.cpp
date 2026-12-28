@@ -27,8 +27,6 @@ namespace boost
 	}
 }
 
-// INFERRED placeholder name; body from assembly
-
 namespace RBX
 {
 	// Returns the content's data as a string, reading it from the cached file if needed.

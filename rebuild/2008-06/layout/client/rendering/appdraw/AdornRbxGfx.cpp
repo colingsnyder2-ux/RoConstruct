@@ -254,10 +254,6 @@ namespace RBX
 		}
 	}
 
-	// INFERRED: no header for AdornRbxGfx was provided, so the destructor body at 0x00673a90
-
-	// INFERRED: this is the compiler-generated scalar deleting destructor of RBX::AdornRbxGfx, so it is written as a plain function with the flags dword (bit 0 = also delete).
-
 	// Takes a sub-entity from the pool or creates one.
 	Ogre::RbxSubEntity* AdornRbxGfx::allocateSubEntity()
 	{

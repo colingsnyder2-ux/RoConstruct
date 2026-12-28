@@ -634,7 +634,7 @@ CDocument* CRbxPlayDocTemplate::getPlayDocument()
 	}
 }
 
-// The app forwards to its play template (CIDEDocManager +0x24, INFERRED from the recovered body).
+// The app forwards to its play template (CIDEDocManager +0x24, INFERRED).
 struct PlayApp : CWinApp
 {
 	CRobloxDoc* getPlay();

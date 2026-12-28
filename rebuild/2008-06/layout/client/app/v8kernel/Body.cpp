@@ -277,7 +277,7 @@ namespace RBX
 	{
 		if (parent)
 		{
-			const Body* rootNow = root; // root read once per state-index read (edi in the target)
+			const Body* rootNow = root; // root read once per state-index read
 			rootNow->updatePV();
 			if (stateIndex != rootNow->stateIndex)
 			{

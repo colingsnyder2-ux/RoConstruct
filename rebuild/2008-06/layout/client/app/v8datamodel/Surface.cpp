@@ -170,7 +170,7 @@ namespace RBX
 		return current;
 	}
 
-// INFERRED: despite the __thiscall hint, the code reads 8 stack args and returns with plain ret (cdecl).
+// INFERRED: cdecl (eight stack arguments, plain ret).
 
 	// Returns the face's input type.
 	Controller::InputType Surface::getInput() const

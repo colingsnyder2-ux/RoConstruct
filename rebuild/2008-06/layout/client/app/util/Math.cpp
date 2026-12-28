@@ -860,8 +860,7 @@ namespace RBX
 		rot[2][2] = 1.0 - (fTxx + fTyy);
 	}
 
-	// INFERRED: returns the largest of |x|, |y|, |z|, |w|; body derived from the 2008-06 binary.
-
+	// Returns the largest of |x|, |y|, |z|, |w|.
 	float Quaternion::maxComponent() const
 	{
 		return std::max(std::max(fabs(x), fabs(y)), std::max(fabs(z), fabs(w)));

@@ -95,9 +95,6 @@ namespace RBX
 		}
 	}
 
-//   double unknown0x410, unknown0x418, unknown0x420;   (INFERRED names; read at +0x410/+0x418/+0x420)
-// Method names are INFERRED names; only the body/offset layout is proved here.
-
 	// Returns the parent part's transparency alpha, or zero without a part.
 	const float SpecialShape::getAlpha() const
 	{

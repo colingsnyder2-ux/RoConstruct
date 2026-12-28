@@ -389,8 +389,6 @@ INST(Tool)
 INST(Flag)
 INST(Seat)
 
-// retry
-
 typedef boost::_bi::bind_t<std::string, std::string (__cdecl *)(std::string),
 	boost::_bi::list1<boost::_bi::value<std::string> > > StringBind;
 

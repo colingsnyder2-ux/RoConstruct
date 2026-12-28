@@ -610,7 +610,7 @@ namespace RBX
 			}
 		}
 
-		// INFERRED name (the 2007 analog g_unk0x00958798): the sub-mesh name counter 00973998 read by makeSWSubMesh.
+		// INFERRED name (2007: g_unk0x00958798): the sub-mesh name counter 00973998 read by makeSWSubMesh.
 		static int subMeshNameCounter = 0;
 
 		// INFERRED: the method name; the bounds are float[3] (no Vector3 ctor call,

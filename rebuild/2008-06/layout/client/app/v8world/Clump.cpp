@@ -173,7 +173,7 @@ namespace RBX
 	      canSleep(this, &Clump::computeCanSleep)
 	{
 		assembly = static_cast<Assembly*>(this);
-		Primitive* p = rootPrimitive; // the target keeps the reloaded +0x1c in edi across setClump
+		Primitive* p = rootPrimitive;
 		p->setClump(this);
 		p->getBody()->setParent(NULL);
 		onPrimitivesChanged();
@@ -328,7 +328,7 @@ namespace RBX
 	void Clump::computeExternalEdges(G3D::Array<Edge*>& edges)
 	{
 		EdgeIterator it = EdgeIterator::begin(rootPrimitive);
-		EdgeIterator stop = EdgeIterator::end(); // the target keeps end() in ebx / ebp across the loop
+		EdgeIterator stop = EdgeIterator::end();
 
 		for (; it != stop; ++it)
 		{

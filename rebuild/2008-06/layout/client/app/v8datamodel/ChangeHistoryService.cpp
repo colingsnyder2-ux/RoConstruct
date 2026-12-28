@@ -4,29 +4,20 @@
 #include "v8datamodel/ChangeHistoryService.h"
 
 // INFERRED: names from BoundFuncDesc N=0 registrations at 007f40b0 ("GetCanUndo",
-#include "reflection/reflection.h"
-#include "reflection/type.h"
 #include <string>
 #include "v8datamodel/Accoutrement.h"
 #include "v8datamodel/HistoryRecord.h"
 #include "v8tree/Instance.h"
 #include "security/SecurityContext.h"
 #include <boost/bind.hpp>
-#include <boost/checked_delete.hpp>
 #include <algorithm>
 #include <deque>
 #include <stdexcept>
 #include "v8datamodel/Lighting2008.h"
-#include "util/Name.h"
 #include "AppLeaves2008/DHTMLWindowService2008.h"
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/SpecialShape.h"
-#include "util/Object.h"
-#include "v8datamodel/DataModel.h"
-#include "util/Http.h"
-#include "CameraHistory.h"
-#include "util/Object.inl"
 #include "v8tree/ServiceFind.h"
 
 // Returns whether undo is possible and the name of the step.

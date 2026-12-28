@@ -107,9 +107,6 @@ static __declspec(noinline) void launch(const char* first, const char* second)
 		throw std::runtime_error("ShellExecute failed");
 }
 
-extern CRobloxDoc* activeRobloxDoc;
-void setActiveDocument(bool, CRobloxDoc*);
-
 // False on a network client that is not also the server.
 inline bool canSaveDocument(RBX::DataModel* model)
 {

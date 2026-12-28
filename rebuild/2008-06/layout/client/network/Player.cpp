@@ -20,7 +20,6 @@
 #include "reflection/signal.inl"
 #include "util/Region2.h"
 #include "v8tree/ServiceFind.h"
-#include "v8datamodel/Clothing.h"
 #include "v8datamodel/Accoutrement.h"
 
 namespace RBX

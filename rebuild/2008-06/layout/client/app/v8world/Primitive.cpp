@@ -396,9 +396,6 @@ namespace RBX
 		return getFirstRigidAt(joints.edges.size() > 0 ? joints.edges[0] : NULL);
 	}
 
-	// The joint twin of getContact below.
-	// INFERRED: declared in Primitive2008.h.
-
 	// Finds the contact between two primitives, searching the shorter list.
 	Contact* Primitive::getContact(Primitive* p0, Primitive* p1)
 	{

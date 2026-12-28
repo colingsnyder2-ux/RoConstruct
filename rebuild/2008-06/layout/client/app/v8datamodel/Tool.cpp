@@ -611,12 +611,6 @@ namespace RBX
 
 	void LocalBackpack::cycleDown() {}
 
-	// INFERRED: minimal local boost::shared_ptr layout; real headers not shown.
-
-	extern "C"
-	{
-	}
-
 	// inline empty stand-ins reproduce the inlined-to-nothing switch cases and the original 7/6-entry
 	// jump tables without redefining Tool members from the separate Tool.cpp unit.
 	namespace

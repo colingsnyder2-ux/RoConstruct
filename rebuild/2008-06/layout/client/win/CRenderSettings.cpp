@@ -121,10 +121,10 @@ void CRenderSettings::setShadowMode(ShadowMode value)
 	}
 }
 
-// INFERRED name; original 009317fc, a data-initialized pointer to "profiled5" (2007 analog:
+// INFERRED name; 009317fc, a data-initialized pointer to "profiled5" (2007:
 static const char* currentProfileName = "profiled5";
 
-// 2007 analog FUN_0044d1b0; prop_profileName.getset +0x18 is 0096d52c. INFERRED: the name (declared in
+// 2007: FUN_0044d1b0; prop_profileName.getset +0x18 is 0096d52c. INFERRED: the name (declared in
 // CRenderSettings.h).
 void CRenderSettings::checkProfile(bool force)
 {
@@ -139,8 +139,6 @@ void CRenderSettings::checkProfile(bool force)
 		prop_profileName.setValue(this, currentProfileName);
 	}
 }
-
-// INFERRED: the name. GUARDED: CRenderSettings.h (not owned here) needs the declaration
 
 // Sets the frame rate manager mode and notifies.
 void CRenderSettings::setFrameRateManagerMode(FrameRateManagerMode value)
@@ -246,7 +244,7 @@ void CRenderSettings::setMaxMeshDetail(float value)
 const float CRenderSettings::defaultShadingQuality = 20.0f;
 const float CRenderSettings::defaultMeshDetail = 50.0f;
 
-// INFERRED: field names are guesses. The 0x144/0x148 offsets come from the disassembly.
+// INFERRED: field names are guesses (offsets 0x144 and 0x148).
 // The descriptor at 0x0096d448 is an unknown global, so it is declared as an extern.
 
 G3D::Vector2int16 CRenderSettings::getFullscreenSize() const
