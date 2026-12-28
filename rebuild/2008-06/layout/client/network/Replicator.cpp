@@ -24,6 +24,7 @@
 #include "Network/PhysicsSenders2008.h"
 #include "util/Log.h"
 #include "GetTime.h"
+#include "util/GuidItemRegistry.h"
 
 namespace RBX
 {

@@ -7838,7 +7838,7 @@
  },
  "rebuild/2008-06/layout/client/app/util/Guid.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/recursive-mutex /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-"
   },
   "notes": [
    {
@@ -11039,7 +11039,7 @@
    "rebuild/2008-06/native-classes/PlayersServiceCreate.cpp"
   ],
   "build": {
-   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/value-set-inline"
+   "flags": "/I{headers}/variants/recursive-mutex /I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/value-set-inline"
   }
  },
  "rebuild/2008-06/layout/client/network/raknet30/source/SocketLayer.cpp": {
@@ -11053,7 +11053,7 @@
  },
  "rebuild/2008-06/layout/client/network/Replicator.cpp": {
   "build": {
-   "flags": "/I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /fp:fast /DREPLICATOR_HEADER_DECLARES_SEND_BY_POINTER /I{headers}/variants/find-descriptor-loop"
+   "flags": "/I{headers}/variants/recursive-mutex /I{headers}/variants/boost-function-pod-vtable /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /fp:fast /DREPLICATOR_HEADER_DECLARES_SEND_BY_POINTER /I{headers}/variants/find-descriptor-loop"
   },
   "sources": [
    "rebuild/2008-06/gated-sources/layout_trim_Replicator.cpp",

@@ -2,8 +2,6 @@
 // GUID strings, scoped instance ids and the registry that maps ids to instances.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8tree/Instance.h"
-#include "util/GuidRegistry.h"
-#include "InstanceGuidRegistry.h"
 
 const RBX::Name* localScope = NULL;
 LONG nextIndex = 0;
@@ -101,48 +99,6 @@ namespace RBX
 	{
 		return this->data.readableString(4);
 	}
-
-	// Records this instance in the registry under its id, once.
-	template<class T>
-	void GuidItem<T>::registerGuid()
-	{
-		if (!registeredGuid)
-		{
-			Guid::Data key;
-			guid.extract(key);
-			boost::call_once(initializeGuidRegistry, guidRegistryInitialized);
-			GuidRegistry* value = guidRegistry;
-			boost::recursive_mutex::scoped_lock lock(value->mutex);
-			value->tree[key] = static_cast<Instance*>(this);
-		}
-		registeredGuid = true;
-	}
-
-	template void GuidItem<Instance>::registerGuid();
-
-	// Finds the instance for an id; an empty scope means null.
-	template<class T>
-	bool GuidItem<T>::lookupByGuid(const Guid::Data& id, T*& item)
-	{
-		if (id.scope->empty())
-		{
-			item = NULL;
-			return true;
-		}
-		boost::call_once(initializeGuidRegistry, guidRegistryInitialized);
-		GuidRegistry* value = guidRegistry;
-		boost::recursive_mutex::scoped_lock lock(value->mutex);
-		std::map<Guid::Data, Instance*>::const_iterator it = value->tree.find(id);
-		if (it != value->tree.end())
-		{
-			item = static_cast<T*>(it->second);
-			return true;
-		}
-		item = NULL;
-		return false;
-	}
-
-	template bool GuidItem<Instance>::lookupByGuid(const Guid::Data& id, Instance*& item);
 
 	// Formats the id as its index, prefixed with part of the scope name when a scope length is given.
 	// INFERRED: the scope prefix is name.substr(min(3, size), min(scopeLength, 32)); buffer size from the frame (char

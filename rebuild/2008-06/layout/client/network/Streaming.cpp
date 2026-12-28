@@ -9,7 +9,7 @@
 #include "util/Math.h"
 #include "util/Quaternion.h"
 #include "Network/IdSerializer.h"
-#include "util/GuidRegistry.h"
+#include "util/GuidItemRegistry.h"
 
 namespace RBX
 {
