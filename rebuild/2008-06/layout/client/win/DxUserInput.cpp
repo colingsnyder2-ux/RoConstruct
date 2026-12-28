@@ -356,13 +356,13 @@ namespace RBX
 			switch (data[i].dwOfs)
 			{
 				case 0xc: // DIMOFS_BUTTON0
-					window->PostMessage(0x4bb);
+					window->PostMessage(WM_USER + 0xbb);
 					postMouseEvent(
 					    data[i].dwData == 0x80 ? UIEvent::MOUSE_LEFT_BUTTON_DOWN : UIEvent::MOUSE_LEFT_BUTTON_UP,
 					    getCursorPosition());
 					break;
 				case 0xd: // DIMOFS_BUTTON1
-					window->PostMessage(0x4bb);
+					window->PostMessage(WM_USER + 0xbb);
 					postMouseEvent(
 					    data[i].dwData == 0x80 ? UIEvent::MOUSE_RIGHT_BUTTON_DOWN : UIEvent::MOUSE_RIGHT_BUTTON_UP,
 					    getCursorPosition());

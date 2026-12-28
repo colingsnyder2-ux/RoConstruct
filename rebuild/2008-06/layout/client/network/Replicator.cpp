@@ -32,6 +32,19 @@ namespace RBX
 {
 	namespace Network
 	{
+		// Packet ids, 2008 numbering.
+		enum
+		{
+			ID_SET_GLOBALS = 0x4b,
+			ID_REQUEST_CHARACTER = 0x4c,
+			ID_DICTIONARIES = 0x4d,
+			ID_DATA = 0x4e,
+			ID_REQUEST_MARKER = 0x4f,
+			ID_PHYSICS = 0x50,
+			ID_CHAT_ALL = 0x51,
+			ID_REPORT_ABUSE = 0x52
+		};
+
 		// ReplicatorMarker.h keeps it unit-local, so the signal is redeclared here (same descriptor, "Received").
 		static Reflection::SignalDesc<Marker, void(void)> event_Returned("Received");
 
@@ -306,7 +319,7 @@ namespace RBX
 			long id = reinterpret_cast<long>(marker.get());
 
 			RakNet::BitStream bitStream;
-			bitStream << (unsigned char)0x4f;
+			bitStream << (unsigned char)ID_REQUEST_MARKER;
 			bitStream << (int)id;
 
 			if (NetworkSettings::singleton().printInstances)
@@ -993,7 +1006,7 @@ namespace RBX
 				throw std::runtime_error("Attempting to send a Character request without a local Player");
 
 			RakNet::BitStream bitStream;
-			bitStream << (unsigned char)0x4c; // ID_REQUEST_CHARACTER
+			bitStream << (unsigned char)ID_REQUEST_CHARACTER;
 
 			serializeId(bitStream, player);
 
@@ -1056,19 +1069,19 @@ char* FilePacketLogger::UserIDTOString(unsigned char id)
 {
 	switch (id)
 	{
-		case 0x4b:
+		case RBX::Network::ID_SET_GLOBALS:
 			return "ID_SET_GLOBALS";
-		case 0x4c:
+		case RBX::Network::ID_REQUEST_CHARACTER:
 			return "ID_REQUEST_CHARACTER";
-		case 0x4e:
+		case RBX::Network::ID_DATA:
 			return "ID_DATA";
-		case 0x4f:
+		case RBX::Network::ID_REQUEST_MARKER:
 			return "ID_REQUEST_MARKER";
-		case 0x50:
+		case RBX::Network::ID_PHYSICS:
 			return "ID_PHYSICS";
-		case 0x51:
+		case RBX::Network::ID_CHAT_ALL:
 			return "ID_CHAT_ALL";
-		case 0x52:
+		case RBX::Network::ID_REPORT_ABUSE:
 			return "ID_REPORT_ABUSE";
 		default:
 			return "Unknown";
@@ -1159,14 +1172,6 @@ namespace RBX
 
 	namespace Network
 	{
-		enum
-		{
-			ID_SET_GLOBALS = 0x4b,
-			ID_DATA = 0x4e,
-			ID_DICTIONARIES = 0x4d,
-			ID_REQUEST_MARKER = 0x4f
-		};
-
 		// Handles timestamped packets, passing on everything but physics updates.
 		PluginReceiveResult Replicator::OnReceive_ID_TIMESTAMP(Packet* packet)
 		{
@@ -1176,7 +1181,7 @@ namespace RBX
 			bitStream >> timeStamp;
 			unsigned char id;
 			bitStream >> id;
-			if (id != 0x50) // physics packet
+			if (id != ID_PHYSICS)
 				return RR_CONTINUE_PROCESSING;
 			Profiling::Mark mark(*profilePhysicsIn, false);
 			physicsReceiver->receivePacket(bitStream, timeStamp);
@@ -1419,7 +1424,7 @@ namespace RBX
 					if (sender.bitStream.GetNumberOfBytesUsed() >= sender.maxBytes)
 						break;
 					if (sender.bitStream.GetNumberOfBitsUsed() == 0)
-						sender.bitStream << (unsigned char)0x4e; // ID_DATA
+						sender.bitStream << (unsigned char)ID_DATA;
 					item->write(sender.bitStream);
 					sender.sent = true;
 				}

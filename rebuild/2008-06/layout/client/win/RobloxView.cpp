@@ -197,7 +197,7 @@ void CRobloxView::OnDraw(CDC* pDC) {}
 void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceAdded event)
 {
 	if (event.service->getClassName() == "NetworkClient" || event.service->getClassName() == "Players")
-		::PostMessageA(m_hWnd, 0x46b, 0, 0);
+		::PostMessageA(m_hWnd, WM_USER + 0x6b, 0, 0);
 	if (event.service->getClassName() == "Players")
 	{
 		RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>* listener = this;
@@ -278,11 +278,11 @@ void CRobloxView::layout()
 	int w = std::max(width, 0);
 
 	if (window.m_hWnd)
-		window.MoveWindow(0, 0, w, h, 1);
+		window.MoveWindow(0, 0, w, h, TRUE);
 	if (toolboxPane && toolboxPane->m_hWnd)
-		toolboxPane->MoveWindow(w, 0, 0xe1, height, 1);
+		toolboxPane->MoveWindow(w, 0, 0xe1, height, TRUE);
 	if (reflector.m_hWnd)
-		reflector.MoveWindow(0, h, w, 0x14, 1);
+		reflector.MoveWindow(0, h, w, 0x14, TRUE);
 }
 
 // Creates the child render window.
@@ -337,7 +337,7 @@ void CRobloxView::OnUpdateAlwaysEnable(CCmdUI* pCmdUI)
 
 void CRobloxView::onEvent(const RBX::Network::Players*, RBX::SuperSafeChanged)
 {
-	::PostMessageA(m_hWnd, 0x46b, 0, 0);
+	::PostMessageA(m_hWnd, WM_USER + 0x6b, 0, 0);
 }
 
 InsertModelFromRobloxVerb::InsertModelFromRobloxVerb(CRobloxView* view, RBX::DataModel* model)
@@ -553,9 +553,9 @@ void CRobloxView::showToolbox(bool show, bool notify)
 void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving event)
 {
 	if (event.service->getClassName() == "NetworkClient")
-		::PostMessageA(m_hWnd, 0x46c, 0, 0);
+		::PostMessageA(m_hWnd, WM_USER + 0x6c, 0, 0);
 	if (event.service->getClassName() == "NetworkClient" || event.service->getClassName() == "Players")
-		::PostMessageA(m_hWnd, 0x46b, 0, 0);
+		::PostMessageA(m_hWnd, WM_USER + 0x6b, 0, 0);
 	if (event.service->getClassName() == "Players")
 	{
 		RBX::Listener<RBX::Network::Players, RBX::SuperSafeChanged>* listener = this;

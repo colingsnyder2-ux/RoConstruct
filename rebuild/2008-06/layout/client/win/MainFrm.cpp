@@ -470,7 +470,7 @@ void CMainFrame::setFullscreen(bool value)
 			restoreFullscreen();
 			::CopyRect(&rect, &windowPosition.rcNormalPosition);
 			if (!::IsRectEmpty(&rect))
-				SetWindowPos(NULL, rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top, 0x260);
+				SetWindowPos(NULL, rect.left, rect.top, rect.right - rect.left, rect.bottom - rect.top, SWP_NOOWNERZORDER | SWP_SHOWWINDOW | SWP_FRAMECHANGED);
 		}
 		RecalcLayout(TRUE);
 	}

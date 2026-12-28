@@ -73,7 +73,7 @@ void Marshaller::post(boost::function0<void> function)
 		boost::mutex::scoped_lock lock(mutex);
 		queue.push_back(function);
 	}
-	::PostMessage(m_hWnd, 0x465, 0, 0);
+	::PostMessage(m_hWnd, WM_USER + 0x65, 0, 0);
 }
 
 void Marshaller::OnFinalMessage(HWND)
