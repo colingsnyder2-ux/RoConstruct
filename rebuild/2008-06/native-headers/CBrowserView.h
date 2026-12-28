@@ -4,6 +4,7 @@
 #define _XTP_EXCLUDE_CALENDAR
 #endif
 #include <XTToolkitPro.h>
+#include "RobloxResource.h"
 #include <atlbase.h>
 #include <algorithm>
 #include <list>
@@ -23,15 +24,6 @@ class CBrowserView : public CXTPCommandBarsSiteBase<CSecureHtmlView> {
     DECLARE_DYNCREATE(CBrowserView)
     DECLARE_MESSAGE_MAP()
 public:
-    enum {
-        ID_BROWSER_FORWARD = 0x80b9,
-        ID_BROWSER_BACK = 0x80ba,
-        ID_BROWSER_STOP = 0x80bb,
-        ID_BROWSER_REFRESH = 0x80bc,
-        ID_BROWSER_HOME = 0x80bd,
-        ID_BROWSER_ADDRESS = 0x80c9,
-        ID_BROWSER_GO = 0x80ca,
-    };
     CBrowserView();                                                             // 004108b0
     virtual ~CBrowserView();                                                    // 00410950
     virtual void OnInitialUpdate();                                             // 0040ed50
