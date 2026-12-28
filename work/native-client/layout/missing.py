@@ -42,6 +42,10 @@ for i in range(len(text) - 5):
     if text[i] in (0xe8, 0xe9):
         t = S[2] + i + 5 + struct.unpack_from('<i', text, i + 1)[0]
         if t in rows: calls[t].add(starts[bisect.bisect(starts, S[2] + i) - 1])
-gone = [(a, b) for a, b in functions(S, starts) if a not in have and key(S, a, b) not in keys]; ga = {a for a, _ in gone}
+def ours(k):      # the recorded range may run on into an unlisted function: a prefix of it that is a whole body of ours counts
+    k = k.split('\n'); return any('\n'.join(k[:i + 1]) in keys for i, l in enumerate(k) if l.startswith(('ret', 'jmp')) and i > 5 or i == len(k) - 1)
+
+
+gone = [(a, b) for a, b in functions(S, starts) if a not in have and not ours(key(S, a, b))]; ga = {a for a, _ in gone}
 for a, b in gone: print('%06x' % a, len(b), 'from ' + ' '.join('%06x%s' % (c, '*' if c in ga else '') for c in sorted(calls[a])[:4]) if calls[a] else 'no caller', rows[a], nearest(key(S, a, b)), sep='\t')
 print(len(starts), 'shipped functions,', len(gone), 'without counterpart,', sum(len(b) for _, b in gone), 'bytes', file=sys.stderr)

@@ -1,6 +1,6 @@
 """opcheck.py TAG: compare what the operands of matched functions point at (strings, float and integer constants, imports), ours vs
 the shipped client. bodydiff only checks that both operands are addresses; a wrong string or constant behind one passes it."""
-import bisect, re, struct, sys
+import bisect, json, re, struct, sys
 import capstone, pefile
 import exact
 from addrmap import load, R
@@ -29,9 +29,22 @@ for l in open(G.with_suffix('.map'), errors='ignore'):
     m = re.match(r'\s*0001:[0-9a-f]{8}\s+(\S+)\s+([0-9a-f]{8})\s+(.*)', l)
     if m: names.setdefault(int(m[2], 16), []).append((m[1], m[3].split()[-1]))
 st = sorted(names); so = sorted({int(v, 16) for v in exact.ADDR.values() if v}); seen = set(); n = 0
+def key(im, a, e): return ' '.join(i.mnemonic + re.sub(r'0x[0-9a-f]{6,8}', 'A', '' if i.mnemonic[0] in 'jc' and i.op_str.startswith('0x') else i.op_str) for i in body(im, a, e))
+free = [a for a in st if not any(exact.ADDR.get(n) for n, _ in names[a])]   # functions without a recorded address: pair by a body unique in both
+ends = dict(zip(st, st[1:])); done = {int(exact.ADDR[n], 16) for v in names.values() for n, _ in v if exact.ADDR.get(n)}
+fm = json.loads((R / 'docs/function-map.json').read_text(encoding='utf-8')); ship = sorted({f[0] for f in fm['functions']}); left = [(a, b) for a, b in zip(ship, ship[1:]) if a not in done]
+def uniq(im, l):
+    d = {}
+    for a, e in l:
+        k = key(im, a, min(e, a + 20000)); d.setdefault(k, []).append(a)
+    return {k: v[0] for k, v in d.items() if len(v) == 1 and k.count(' ') > 12}
+x, y = uniq(O, [(a, ends.get(a, a + 4096)) for a in free]), uniq(S, left); same = {x[k]: '%08x' % y[k] for k in x.keys() & y.keys()}
+so = sorted(set(so) | set(ship)); print(len(free), 'functions without an address,', len(same), 'paired by body')
+if '-v' in sys.argv:
+    for a, b in sorted(same.items(), key=lambda q: q[1]): print('pair', b, names[a][0][0])
 for k, a in enumerate(st):
     for nm, obj in names[a]:
-        t = exact.ADDR.get(nm)
+        t = exact.ADDR.get(nm) or same.get(a)
         if not t or (a, t) in seen: continue
         t = int(t, 16); seen.add((a, t)); e = st[k + 1] if k + 1 < len(st) else a + 4096; j = bisect.bisect_right(so, t)
         x, y = body(O, a, min(e, a + 20000)), body(S, t, min(so[j] if j < len(so) else t + 4096, t + 20000))
