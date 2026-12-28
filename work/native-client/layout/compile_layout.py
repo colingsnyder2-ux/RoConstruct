@@ -63,6 +63,7 @@ def build_stage():
     stage = ROOT / 'work/layout-stage/overlay'   # holds ONLY layout headers that differ from native-headers; native-headers itself stays the include root, so shared headers are one physical file
     src = ROOT / 'rebuild/2008-06/native-headers'
     pairs = []
+    own = set((ROOT / 'work/native-client/link/srcgate-headers.txt').read_text().casefold().split())
     overlay = {m.casefold() for v in json.loads((EXPORT / 'evidence.json').read_text(encoding='utf-8')).values()
                for m in re.findall(r'/I\{headers\}/([^\s/]+)', ((v.get('build') or {}).get('flags') or ''))}
     by_name = {}
@@ -76,6 +77,9 @@ def build_stage():
     for root in sorted({Path(*p.parts[:p.parts.index('include') + 1]) for p in EXPORT.rglob('*') if p.is_file() and 'include' in p.parts[:-1]}):
         for f in root.rglob('*'):
             if not f.is_file():
+                continue
+            if f.relative_to(EXPORT).as_posix().casefold() in own:          # the layout's 2008 header replaces the older shared one
+                pairs.append((f, stage / f.relative_to(root)))
                 continue
             twin = src / f.relative_to(root)
             lib = 'libraries' in f.relative_to(EXPORT).parts     # a library's own header is always the root one
@@ -413,6 +417,7 @@ def ensure_md(flags):
 def _compile_one(runner, tc, src, flags, objdir, cache):
     flags = ensure_md(flags) + ' /D__REGISTRY_TAG_' + REGISTRY_TAG + '__'     # cache key follows the registry override files
     inc = '|'.join(f for f in runner.compiler_flags(src, flags) if f.startswith('/I'))     # cache key follows the resolved include dirs
+    inc += '|'.join(sorted(f.relative_to(STAGE).as_posix() for f in Path(STAGE).rglob('*') if f.is_file()))     # and which headers the layout supplies itself
     flags += ' /D__ROC_NO_DONOR__ /D__INC_' + __import__('hashlib').md5(inc.encode()).hexdigest()[:10] + '__'
     """Direct cl.exe; cache entry stays valid while the source, flags and every included file are unchanged.
     With a PCH the files that fail are compiled again without it, so the result never depends on the PCH."""
@@ -434,7 +439,9 @@ def _compile_one(runner, tc, src, flags, objdir, cache):
     obj = objdir / (re.sub(r'[^\w.]', '_', key) + '.obj')
     hdr = str(runner.BASE / 'native-headers')
     tmp = obj.with_name(obj.name + '.' + str(os.getpid()) + '.' + str(__import__('threading').get_ident()) + '.tmp')   # the link session may hold obj open: build beside it, then swap
-    base = ['/I' + str(STAGE)] + list(runner.compiler_flags(src, flags)) + ['/I' + d for d in FALLBACK_INCLUDES]
+    base = list(runner.compiler_flags(src, flags)) + ['/I' + d for d in FALLBACK_INCLUDES]
+    at = next((i for i, f in enumerate(base) if f.startswith('/I') and Path(f[2:]) == Path(hdr)), 0)     # after the unit's own variants, before the shared headers
+    base.insert(at, '/I' + str(STAGE))
     base = [f for f in base if not (f.startswith('/I') and re.search(r'(?i)tools[\\/](rbxgs|openrbx)', f))]
     switched = False
     if '/D__RBXGS_LAST__' in flags:
