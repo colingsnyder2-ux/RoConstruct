@@ -131,17 +131,25 @@ namespace RBX
 		_data->wakeCondition.notify_all();
 	}
 
+	static bool keepRunning(bool endRequest)
+	{
+		if (endRequest)
+			return false;
+		return true;
+	}
+
 	// Runs the work function until told to end, sleeping when there is nothing more to do.
 	void worker_thread::threadProc(
 	    boost::shared_ptr<data> data, const boost::function0<enum work_result>& work_function)
 	{
-		while (!data->endRequest)
+		while (true)
 		{
-			if (work_function() != more)
-			{
-				boost::mutex::scoped_lock scoped_lock(data->sync);
-				data->wakeCondition.wait(scoped_lock);
-			}
+			if (!keepRunning(data->endRequest))
+				break;
+			if (work_function() == more)
+				continue;
+			boost::mutex::scoped_lock scoped_lock(data->sync);
+			data->wakeCondition.wait(scoped_lock);
 		}
 	}
 

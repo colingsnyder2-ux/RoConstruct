@@ -509,6 +509,7 @@ void GImage::flipRGBVertical(
     System::free(temp);
 }
 
+#line 383
 void GImage::flipRGBAVertical(
     const uint8*            in,
     uint8*                  out,
@@ -1077,6 +1078,8 @@ void GImage::convertToL8() {
     }
 }
 
+// The original file had more code before this point: its assert messages carry these line numbers.
+#line 2988
 void GImage::convertToRGBA() {
     switch(channels) {
     case 1:
@@ -1122,6 +1125,7 @@ void GImage::convertToRGBA() {
     }
 }
 
+#line 3034
 void GImage::convertToRGB() {
     switch(channels) {
     case 1:

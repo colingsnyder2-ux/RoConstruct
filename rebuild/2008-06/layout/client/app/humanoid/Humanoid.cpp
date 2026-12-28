@@ -429,25 +429,19 @@ namespace RBX
 
 	// INFERRED: the gate expects a dynamic initialiser for this pointer.
 	float (Humanoid::* const forceGetMaxHealth)() const = &Humanoid::getMaxHealth;
-}
 
-namespace
-{
-	void addPrimitive(boost::shared_ptr<RBX::Instance> child, std::vector<RBX::Primitive*>* primitives)
+	void collectAllDescendantCharacterPrims(boost::shared_ptr<Instance> descendent, std::vector<Primitive*>& primitives)
 	{
-		if (RBX::PartInstance* part = dynamic_cast<RBX::PartInstance*>(child.get()))
-			primitives->push_back(part->getPrimitive());
+		if (PartInstance* part = dynamic_cast<PartInstance*>(descendent.get()))
+			primitives.push_back(part->getPrimitive());
 	}
-}
 
-namespace RBX
-{
 	// Collects the physics primitives of every part in the character model.
 	void Humanoid::getPrimitives(std::vector<Primitive*>& primitives)
 	{
 		if (this)
 			if (ModelInstance* model = dynamic_cast<ModelInstance*>(getParent()))
-				model->visitChildren(boost::bind(&addPrimitive, _1, &primitives));
+				model->visitDescendents(boost::bind(&collectAllDescendantCharacterPrims, _1, boost::ref(primitives)));
 	}
 
 	Reflection::RefPropDescriptor<Humanoid, PartInstance> propTorso(
@@ -937,22 +931,11 @@ namespace RBX
 		}
 	}
 
-	void collectAllDescendantCharacterPrims(boost::shared_ptr<Instance> descendent, std::vector<Primitive*>& primitives)
-	{
-		if (PartInstance* part = dynamic_cast<PartInstance*>(descendent.get()))
-			primitives.push_back(part->getPrimitive());
-	}
-
 	// Fades the character's parts, except tools, as the camera gets close.
 	void Humanoid::tellCameraNear(float distance)
 	{
 		std::vector<Primitive*> primitives;
-		Humanoid* humanoid = this;
-		ModelInstance* character = NULL;
-		if (humanoid)
-			character = dynamic_cast<ModelInstance*>(humanoid->getParent());
-		if (character)
-			character->visitDescendents(boost::bind(&collectAllDescendantCharacterPrims, _1, boost::ref(primitives)));
+		getPrimitives(primitives);
 
 		float alphaModifier = 1.0f;
 		if (distance < 3.0f)
@@ -976,13 +959,7 @@ namespace RBX
 	// Adds the character's parts and selected parts to a hit-test ignore list.
 	void Humanoid::getIgnorePrims(std::vector<const Primitive*>& ignore)
 	{
-		Humanoid* humanoid = this;
-		ModelInstance* character = NULL;
-		if (humanoid)
-			character = dynamic_cast<ModelInstance*>(humanoid->getParent());
-		if (character)
-			character->visitDescendents(
-			    boost::bind(&collectAllDescendantCharacterPrims, _1, boost::ref((std::vector<Primitive*>&)ignore)));
+		getPrimitives((std::vector<Primitive*>&)ignore);
 
 		if (FilteredSelection<PartInstance>* selection =
 		        ServiceProvider::create<FilteredSelection<PartInstance> >(this))

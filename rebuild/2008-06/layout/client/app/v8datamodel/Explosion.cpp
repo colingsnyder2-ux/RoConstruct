@@ -141,7 +141,7 @@ namespace RBX
 					G3D::Vector3 impulse = direction * blastPressure * radiusSquared * (1.0f / 4560.0f);
 
 					body->accumulateImpulse(impulse, primitive->getCoordinateFrame().translation);
-					primitive->getBody()->accumulateRotImpulse(impulse * 0.5f * radius);
+					primitive->getBody()->accumulateRotImpulse(0.5f * impulse * radius);
 				}
 			}
 		}

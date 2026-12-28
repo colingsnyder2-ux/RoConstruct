@@ -459,8 +459,6 @@ std::string Win32Window::getAPIName() const {
 bool Win32Window::requiresMainLoop() const {
     return false;
 }
-
-
 void Win32Window::setIcon(const GImage& image) {
     alwaysAssertM((image.channels == 3) ||
                   (image.channels == 4),
@@ -880,6 +878,10 @@ void Win32Window::setInputCapture(bool c) {
 		}
 	}
 }
+
+
+
+
 
 
 void Win32Window::initWGL() {

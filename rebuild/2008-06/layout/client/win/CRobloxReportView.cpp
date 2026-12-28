@@ -278,8 +278,6 @@ CString CRobloxReportView::CStatsItemRecord::CNameItem::GetCaption(CXTPReportCol
 	return CString(item->getName().c_str());
 }
 
-CRobloxReportView::CStatsItemRecord::CValueItem::~CValueItem() {}
-
 namespace RBX
 {
 	namespace Stats

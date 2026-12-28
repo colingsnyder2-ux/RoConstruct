@@ -108,7 +108,7 @@ namespace RBX
 			{
 				physicsService = shared_from(ServiceProvider::create<PhysicsService>(replicator));
 				std::for_each(physicsService->parts.begin(), physicsService->parts.end(),
-				    boost::bind(&PhysicsSender::addPhysicsInstance, this, boost::bind(&shared_from<Instance>, _1)));
+				    boost::bind(&PhysicsSender::addPhysicsInstance, this, boost::bind(&shared_from<PartInstance>, _1)));
 				partAddedConnection = PhysicsService::eventAdded.connect(
 				    physicsService.get(), boost::bind(&PhysicsSender::addPhysicsInstance, this, _1), 10);
 			}
