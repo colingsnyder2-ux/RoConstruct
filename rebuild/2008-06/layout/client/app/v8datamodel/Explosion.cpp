@@ -8,6 +8,7 @@
 #include "v8datamodel/Workspace.h"
 #include "reflection/signal.inl"
 #include "v8datamodel/ForceField.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

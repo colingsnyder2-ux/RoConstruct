@@ -5,6 +5,7 @@
 #include "v8datamodel/Visit.h"
 #include "humanoid/Humanoid2008.h"
 #include "util/Color.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

@@ -9,6 +9,7 @@
 #include "CRobloxDoc.h"
 #include "CRobloxReportSubViews.h"
 #include "ActiveDocument.h"
+#include "v8tree/ServiceFind.h"
 
 IMPLEMENT_DYNAMIC(CRobloxReportView, CXTPReportView)
 

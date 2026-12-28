@@ -4,6 +4,7 @@
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/UserController.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

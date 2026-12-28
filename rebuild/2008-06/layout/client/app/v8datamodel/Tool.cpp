@@ -13,6 +13,7 @@
 #include "StandardVerbs.h"
 #include "tool/DecalTool.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

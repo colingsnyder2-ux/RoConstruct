@@ -16081,17 +16081,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8tree/ServiceFind.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AppUnit450ServiceFind.cpp",
-   "rebuild/2008-06/native-classes/AppUnit4A0ServiceFind.cpp",
-   "rebuild/2008-06/native-classes/ContentProviderServiceFind.cpp",
-   "rebuild/2008-06/native-classes/PlayerServiceFinds.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/boost-noinline-shared-destructor"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/Sky.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/sky /I{headers}/../../../tools/libs/g3d-6.09/source/include"

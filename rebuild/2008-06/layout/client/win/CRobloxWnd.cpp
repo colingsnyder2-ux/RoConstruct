@@ -26,6 +26,7 @@
 #include "v8datamodel/Workspace.h"
 #include <OgreRoot.h>
 #include <OgreRenderSystem.h>
+#include "v8tree/ServiceFind.h"
 
 BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
 ON_WM_CREATE()

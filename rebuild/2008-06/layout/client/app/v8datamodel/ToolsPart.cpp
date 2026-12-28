@@ -6,6 +6,7 @@
 #include "StandardVerbs.h"
 #include "util/Sound.h"
 #include "CameraHistory.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

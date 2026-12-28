@@ -6,6 +6,7 @@
 #include "v8datamodel/Teams.h"
 #include "util/Color.h"
 #include "v8datamodel/GameSettings.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

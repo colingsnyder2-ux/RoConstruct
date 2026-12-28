@@ -27,6 +27,7 @@
 #include "util/Http.h"
 #include "CameraHistory.h"
 #include "util/Object.inl"
+#include "v8tree/ServiceFind.h"
 
 // Returns whether undo is possible and the name of the step.
 RBX::Reflection::Tuple RBX::ChangeHistoryService::getCanUndo()

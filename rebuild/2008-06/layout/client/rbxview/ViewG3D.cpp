@@ -19,6 +19,7 @@
 #include "v8datamodel/Sky.h"
 #include "v8datamodel/Decal.h"
 #include "ViewNew/PartChunk.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

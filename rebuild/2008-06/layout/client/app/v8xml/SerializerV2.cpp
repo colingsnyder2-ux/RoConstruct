@@ -6,6 +6,7 @@
 #include "reflection/Metadata.h"
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/DataModel.h"
+#include "v8tree/ServiceFind.h"
 
 void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap);
 

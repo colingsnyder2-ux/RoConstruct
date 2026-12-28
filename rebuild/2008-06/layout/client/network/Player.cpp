@@ -19,6 +19,7 @@
 #include "v8datamodel/Teams.h"
 #include "reflection/signal.inl"
 #include "util/Region2.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

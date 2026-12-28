@@ -19,6 +19,7 @@
 #include "CameraHistory.h"
 #include "ActiveDocument.h"
 #include "ApplicationBaseUrl.h"
+#include "v8tree/ServiceFind.h"
 
 inline const RBX::Name& RBX::Verb::getName() const
 {

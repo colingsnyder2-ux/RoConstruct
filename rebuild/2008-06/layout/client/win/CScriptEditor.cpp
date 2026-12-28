@@ -6,6 +6,7 @@
 #include "v8datamodel/DataModel.h"
 #include "util/ContentProvider.h"
 #include <boost/iostreams/copy.hpp>
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

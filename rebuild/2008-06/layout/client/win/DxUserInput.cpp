@@ -6,6 +6,7 @@
 #include "util/DxUserInput.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h" // processMouse 004685b0 calls Workspace::onWrapMouse 005a0220 (through /I{headers}/variants/uievent-native)
+#include "v8tree/ServiceFind.h"
 
 int getSDLModState(const unsigned char* keys);
 SDLKey dikToSDLKey(int key);

@@ -24,6 +24,7 @@
 #include "LogReports.h"
 #include "ActiveDocument.h"
 #include "ApplicationBaseUrl.h"
+#include "v8tree/ServiceFind.h"
 
 IMPLEMENT_DYNCREATE(CRobloxDoc, CDocument)
 

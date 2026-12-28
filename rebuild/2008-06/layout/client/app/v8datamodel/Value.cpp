@@ -12,6 +12,7 @@
 #include <atlsafe.h>
 #include "LogReports.h"
 #include "reflection/signal.inl"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

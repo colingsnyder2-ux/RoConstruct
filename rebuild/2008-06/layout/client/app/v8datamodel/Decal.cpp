@@ -12,6 +12,7 @@
 #include "util/Sound.h"
 #include "AppDraw/DrawAdorn.h"
 #include "rbxview/TextureProxyFactory.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

@@ -13,6 +13,7 @@
 #include "AppUnit4BC_2008/AssociationTimeStamp.h"
 #include "v8datamodel/Workspace.h"
 #include "Network/API.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

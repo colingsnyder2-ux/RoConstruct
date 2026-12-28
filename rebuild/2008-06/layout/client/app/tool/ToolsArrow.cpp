@@ -16,6 +16,7 @@
 #include "v8datamodel/ToolsPart.h"
 #include "v8datamodel/Decal.h"
 #include "tool/HandleHitTest.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

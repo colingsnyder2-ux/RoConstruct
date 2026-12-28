@@ -15,6 +15,7 @@
 #include "v8datamodel/Decal.h"
 #include "v8datamodel/Workspace.h"
 #include "CameraHistory.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

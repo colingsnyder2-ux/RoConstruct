@@ -25,6 +25,7 @@
 #include "humanoid/Humanoid2008.h"
 #include "CameraHistory.h"
 #include "tool/HandleHitTest.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

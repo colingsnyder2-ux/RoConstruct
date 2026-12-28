@@ -808,6 +808,7 @@ namespace RBX
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/Accoutrement.h"
 #include "RbxGraphics/Adorn.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

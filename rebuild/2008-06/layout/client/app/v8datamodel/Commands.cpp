@@ -17,6 +17,7 @@
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
 #include "CameraHistory.h"
+#include "v8tree/ServiceFind.h"
 
 RBX::StandardVerbs::~StandardVerbs() {}
 

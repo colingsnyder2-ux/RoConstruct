@@ -8,6 +8,7 @@
 #include "tool/DragUtilities.h"
 #include "Network/Players.h"
 #include "ActiveDocView.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

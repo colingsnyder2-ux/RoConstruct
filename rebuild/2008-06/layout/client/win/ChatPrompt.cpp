@@ -6,6 +6,7 @@
 #include "Network/Players.h"
 #include "v8datamodel/DataModel.h"
 #include "ChatEnter.h"
+#include "v8tree/ServiceFind.h"
 
 IMPLEMENT_DYNCREATE(CChatPrompt, CEditView)
 

@@ -8,6 +8,8 @@
 #include "v8datamodel/Teams.h"
 #include "util/Color.h"
 #include "LuaBridge2008/LuaArguments2008.h"
+#include "util/RunStateOwner.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

@@ -13,6 +13,7 @@
 #include "humanoid/HumanoidStates1.h"
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/Selection.h" // FilteredSelection<PartInstance> (getIgnorePrims 005db9e0)
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

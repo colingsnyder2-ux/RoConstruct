@@ -7,6 +7,7 @@
 #include "v8world/ContactManager.h"
 #include "v8world/Primitive.h"
 #include "v8datamodel/Filters2008.h" // FilterCharacterOcclusion 00660210 (testOcclusion)
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

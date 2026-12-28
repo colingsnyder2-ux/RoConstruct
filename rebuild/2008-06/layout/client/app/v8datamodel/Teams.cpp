@@ -6,6 +6,7 @@
 
 #include "v8datamodel/ModelInstance.h"
 #include "humanoid/Humanoid2008.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

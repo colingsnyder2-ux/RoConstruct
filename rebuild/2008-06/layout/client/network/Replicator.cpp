@@ -25,6 +25,7 @@
 #include "util/Log.h"
 #include "GetTime.h"
 #include "util/GuidItemRegistry.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

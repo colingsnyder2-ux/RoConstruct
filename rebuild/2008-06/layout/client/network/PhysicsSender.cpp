@@ -17,6 +17,7 @@
 #include "AppUnit4BC_2008/AssociationTimeStamp.h"
 #include "v8world/SimJobStage2008.h" // SimJobStage::reportMechanisms 004cbad0 (sendPackets)
 #include "v8datamodel/Workspace.h"   // Workspace::getWorld (+0x2e4)
+#include "v8tree/ServiceFind.h"
 
 namespace
 {

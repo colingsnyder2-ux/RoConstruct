@@ -27,6 +27,7 @@
 #include "ViewNew/TorsoMesh.h"
 #include "ContentPaths.h"
 #include "rbxview/TextureProxyFactory.h"
+#include "v8tree/ServiceFind.h"
 
 static const char* const imageExtensions[] = {"JPG", "BMP", "TGA", "PCX", "ICO", "PNG", "PPM", "PPM"};
 static const char materialTemplate[] =

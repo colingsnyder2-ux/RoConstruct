@@ -7,6 +7,7 @@
 #include "v8datamodel/Workspace.h"
 #include "v8kernel/Kernel2008.h"
 #include "Network/Players.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

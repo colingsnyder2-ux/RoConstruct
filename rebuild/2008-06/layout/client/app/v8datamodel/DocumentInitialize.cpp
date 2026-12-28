@@ -17,6 +17,7 @@
 #include "InsertDecal.h"
 #include "InsertObject.h"
 #include "CameraHistory.h"
+#include "v8tree/ServiceFind.h"
 using namespace RBX;
 
 class ReportAbuseVerb : public Verb

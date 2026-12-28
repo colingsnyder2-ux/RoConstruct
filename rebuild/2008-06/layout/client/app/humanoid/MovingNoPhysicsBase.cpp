@@ -10,6 +10,7 @@
 #include "humanoid/Humanoid2008.h"
 #include "v8datamodel/PhysicsService.h"
 #include "v8world/SimJobStage2008.h" // SimJobStage::removeSimJob 0064d1f0 (MovingNoPhysicsBase::release 0066ed50)
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

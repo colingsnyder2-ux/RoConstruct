@@ -9,6 +9,7 @@
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "Network/NetworkSettings.h"
 #include "v8datamodel/Message.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

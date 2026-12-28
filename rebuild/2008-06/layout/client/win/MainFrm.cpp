@@ -25,6 +25,7 @@
 #include <G3D/GImage.h>
 #include "v8tree/Verb.h"
 #include "v8datamodel/HistoryRecord.h"
+#include "v8tree/ServiceFind.h"
 
 DEVMODEA* findDisplayMode(DEVMODEA* volatile result, const char* deviceName, int pixels);
 

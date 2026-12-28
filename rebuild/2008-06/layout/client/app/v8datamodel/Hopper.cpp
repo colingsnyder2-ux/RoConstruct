@@ -12,6 +12,7 @@
 #include "Network/Client2008.h"
 #include "Network/Server2008.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

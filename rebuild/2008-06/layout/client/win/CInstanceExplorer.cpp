@@ -15,6 +15,7 @@
 #include "CInsertObjectDialog.h"
 #include "util/scopedassign.h"
 #include "CameraHistory.h"
+#include "v8tree/ServiceFind.h"
 
 IMPLEMENT_DYNCREATE(CInstanceExplorer, CXTPReportView)
 

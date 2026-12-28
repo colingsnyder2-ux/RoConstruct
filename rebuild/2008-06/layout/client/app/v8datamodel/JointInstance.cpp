@@ -3,6 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Workspace.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

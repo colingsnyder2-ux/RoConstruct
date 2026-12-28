@@ -4,6 +4,7 @@
 #include "CSettingsDialog.h"
 #include "v8datamodel/GlobalSettings.h"
 #include "v8datamodel/Selection.h"
+#include "v8tree/ServiceFind.h"
 
 IMPLEMENT_DYNCREATE(CSettingsDialog, CDialog)
 IMPLEMENT_DYNCREATE(CSettingsExplorer, CInstanceExplorer)

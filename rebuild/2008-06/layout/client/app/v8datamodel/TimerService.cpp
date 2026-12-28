@@ -4,6 +4,7 @@
 #include "v8datamodel/TimerService.h"
 #include "humanoid/Humanoid2008.h"
 #include "v8datamodel/SpawnLocation.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

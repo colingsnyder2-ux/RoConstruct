@@ -4,6 +4,7 @@
 #include "gui/ArrowPanel.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

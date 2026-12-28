@@ -9,6 +9,7 @@
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "StandardVerbs.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

@@ -17,6 +17,7 @@
 #include "v8datamodel/BodyMovers.h"
 #include "v8datamodel/GameSettings.h"
 #include "Replicator.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

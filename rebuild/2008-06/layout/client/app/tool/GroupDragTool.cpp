@@ -13,6 +13,7 @@
 #include "v8datamodel/Selection.h"
 #include "AppUnit664/HumanoidForceLimits.h"
 #include "CameraHistory.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

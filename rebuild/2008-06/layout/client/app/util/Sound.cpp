@@ -10,6 +10,7 @@
 #include <fmod_errors.h>
 #include "AppLeaves2008/DHTMLWindowService2008.h"
 #include "util/SoundIdType.h"
+#include "v8tree/ServiceFind.h"
 
 char sStockSound[] = "StockSound";
 

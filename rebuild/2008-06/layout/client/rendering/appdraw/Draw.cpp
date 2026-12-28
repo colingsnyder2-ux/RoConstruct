@@ -16,6 +16,7 @@
 #include "v8datamodel/Selection.h"
 #include <AppDraw/HitTest.h>
 #include "util/Rect.h"
+#include "v8tree/ServiceFind.h"
 
 namespace G3D
 {

@@ -13,6 +13,7 @@
 #include "LuaHtmlBinder2008/LuaHtmlBinder2008.h"
 #include "v8tree/PropertyChanged.h"
 #include "CameraHistory.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

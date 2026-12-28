@@ -16,6 +16,7 @@
 #include "v8datamodel/Visit.h"
 #include "v8datamodel/FlagStandService.h"
 #include "v8datamodel/PhysicsService.h"
+#include "v8tree/ServiceFind.h"
 
 // Returns the registered service with a class name, or null.
 boost::shared_ptr<RBX::Instance> RBX::ServiceProvider::findServiceByClassName(const Name& name) const

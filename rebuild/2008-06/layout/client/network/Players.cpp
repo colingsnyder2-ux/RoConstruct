@@ -357,6 +357,7 @@ namespace RBX
 #ifdef PLAYER_HEADER_DECLARES_EVENT_CHATTED
 #include "v8datamodel/GameSettings.h"
 #include "util/GuidItemRegistry.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

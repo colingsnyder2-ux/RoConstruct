@@ -4,6 +4,7 @@
 #include "v8datamodel/Lighting2008.h"
 #include "v8datamodel/Sky.h"
 #include "util/RunStateOwner.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

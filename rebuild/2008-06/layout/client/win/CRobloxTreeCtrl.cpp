@@ -14,6 +14,7 @@
 #include "util/scopedassign.h"
 #include "CameraHistory.h"
 #include "ActiveDocument.h"
+#include "v8tree/ServiceFind.h"
 
 using RBX::ScopedAssign;
 

@@ -3,6 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CSelectionCaption.h"
 #include "v8datamodel/DataModel.h"
+#include "v8tree/ServiceFind.h"
 
 // Builds the caption from the selection's common class, name and count.
 void CSelectionCaption::updateCaption()

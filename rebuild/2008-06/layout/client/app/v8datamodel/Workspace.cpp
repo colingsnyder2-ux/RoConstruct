@@ -26,6 +26,7 @@
 #include "tool/DecalTool.h"
 #include "v8datamodel/JointsService.h"
 #include "WorkspaceSiteChecks.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {

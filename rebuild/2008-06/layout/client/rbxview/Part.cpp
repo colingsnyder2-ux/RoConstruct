@@ -524,6 +524,7 @@ namespace RBX
 #include "ViewNew/WedgeMesh.h"
 #include "ViewNew/BrickMesh.h"
 #include "ViewNew/FileMesh.h"
+#include "v8tree/ServiceFind.h"
 
 namespace RBX
 {
