@@ -3,6 +3,7 @@
 #pragma once
 #include <boost/type_traits.hpp>
 #include "reflection/object.h"
+#include <boost/cast.hpp>
 #include "reflection/type.h"
 
 class ArchiveBinder;
@@ -531,18 +532,15 @@ namespace RBX
 		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const
 			{
-				Class* o = dynamic_cast<Class*>(instance);
-				if (!o)
-					throw std::bad_cast();
 
-				call<typename result_type>(o, arguments.returnValue);
+				call<typename result_type>(boost::polymorphic_cast<Class*>(instance), arguments.returnValue);
 			}
 
 		private:
 			template<typename ReturnType>
 			void call(Class* o, Value& returnValue) const
 			{
-				returnValue.set<ReturnType>((o->*function)());
+				returnValue = (o->*function)();
 			}
 
 			template<>
@@ -600,18 +598,15 @@ namespace RBX
 				Value arg1 = default1;
 				arguments.get(1, arg1);
 
-				Class* o = dynamic_cast<Class*>(instance);
-				if (!o)
-					throw std::bad_cast();
 
-				call<typename result_type>(o, arguments.returnValue, arg1);
+				call<typename result_type>(boost::polymorphic_cast<Class*>(instance), arguments.returnValue, arg1);
 			}
 
 		private:
 			template<typename ReturnType>
 			void call(Class* o, Value& returnValue, Value& arg1) const
 			{
-				returnValue.set<ReturnType>((o->*function)(arg1.convert<typename Arg1>()));
+				returnValue = (o->*function)(arg1.convert<typename Arg1>());
 			}
 
 			template<>
@@ -686,18 +681,15 @@ namespace RBX
 				Value arg2 = default2;
 				arguments.get(2, arg2);
 
-				Class* o = dynamic_cast<Class*>(instance);
-				if (!o)
-					throw std::bad_cast();
 
-				call<typename result_type>(o, arguments.returnValue, arg1, arg2);
+				call<typename result_type>(boost::polymorphic_cast<Class*>(instance), arguments.returnValue, arg1, arg2);
 			}
 		
 		private:
 			template<typename ReturnType>
 			void call(Class* o, Value& returnValue, Value& arg1, Value& arg2) const
 			{
-				returnValue.set<ReturnType>((o->*function)(arg1.convert<typename Arg1>(), arg2.convert<typename Arg2>()));
+				returnValue = (o->*function)(arg1.convert<typename Arg1>(), arg2.convert<typename Arg2>());
 			}
 
 			template<>
@@ -770,6 +762,21 @@ namespace RBX
 		
 		public:
 			virtual void execute(DescribedBase* instance, Arguments& arguments) const;
+
+		private:
+			// Calls the function and stores its result. INFERRED: 0041c610 (DHTMLWindow Bind) goes through a separate call<void> (0041c560).
+			template<typename ReturnType>
+			void call(Class* o, Value& returnValue, Value& arg1, Value& arg2, Value& arg3) const
+			{
+				returnValue = (o->*function)(
+				    arg1.convert<typename Arg1>(), arg2.convert<typename Arg2>(), arg3.convert<typename Arg3>());
+			}
+
+			template<>
+			void call<void>(Class* o, Value& returnValue, Value& arg1, Value& arg2, Value& arg3) const
+			{
+				(o->*function)(arg1.convert<typename Arg1>(), arg2.convert<typename Arg2>(), arg3.convert<typename Arg3>());
+			}
 		};
 
 		// Four arguments

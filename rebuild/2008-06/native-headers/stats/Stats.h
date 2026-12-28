@@ -83,6 +83,8 @@ namespace RBX
 			Item* createBoundMemChildItem(const char* name, const size_t& value);    // 005c9dc0
 			template<typename T>
 			Item* createBoundChildItem(const char* name, const T& value); // 0045f120 (G3D::Stopwatch), 0045f230 (int)
+			template<typename T>
+			Item* createChildItem(const char* name, boost::function0<T> func); // 005a52c0 (double), 005a5430 (float), 005a55a0 (int)
 
 		protected:
 			virtual bool askAddChild(const Instance* instance) const; // 0045ec80
@@ -133,6 +135,15 @@ namespace RBX
 		Item* Item::createBoundChildItem(const char* name, const T& value)
 		{
 			boost::shared_ptr<Item> item = Creatable<Instance>::create<TypedStatsItem<T> >(&value);
+			item->setName(name);
+			item->setParent(this);
+			return item.get();
+		}
+
+		template<typename T>
+		Item* Item::createChildItem(const char* name, boost::function0<T> func)
+		{
+			boost::shared_ptr<Item> item = Creatable<Instance>::create<TypedStatsItem<T> >(func);
 			item->setName(name);
 			item->setParent(this);
 			return item.get();

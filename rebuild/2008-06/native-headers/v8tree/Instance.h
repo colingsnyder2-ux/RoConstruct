@@ -142,8 +142,9 @@ public:
             std::vector<boost::shared_ptr<Instance> >::const_iterator end = children->end();
             std::vector<boost::shared_ptr<Instance> >::const_iterator it = children->begin();
             for (; it != end; ++it) {
-                if (Type* result = dynamic_cast<Type*>(it->get())) return result;
-                if (Type* result = (*it)->findFirstDescendantOfType<Type>()) return result;
+                Instance* child = it->get();
+                if (Type* result = dynamic_cast<Type*>(child)) return result;
+                if (Type* result = child->findFirstDescendantOfType<Type>()) return result;
             }
         }
         return NULL;

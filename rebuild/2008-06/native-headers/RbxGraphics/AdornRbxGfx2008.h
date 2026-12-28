@@ -99,6 +99,7 @@ namespace RBX
 		Ogre::MeshPtr getMesh(std::string name);                                                  // 006712e0
 
 	public:
+		int getParticleCount() const { return particleCount; } // INFERRED name: read by CRobloxWnd::getMetric (0045df10)
 		AdornRbxGfx(Ogre::VisualEngine* visualEngine);                      // 00674210
 		virtual ~AdornRbxGfx();                                             // slot 0  00673a90 / ??_G 006741f0
 

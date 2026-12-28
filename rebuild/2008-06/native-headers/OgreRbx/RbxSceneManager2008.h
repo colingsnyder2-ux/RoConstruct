@@ -125,7 +125,9 @@ namespace Ogre
 		bool validateRenderableForRendering(const Pass* pass, const Renderable* rend);
 
 	public:
-		MeshPtr createSkyboxPlane(
+		// INFERRED name: CRobloxWnd::getMetric (0045e18d) reads the size of this list.
+		size_t getNumShadowCasters() const { return mShadowCasterList.size(); }
+	MeshPtr createSkyboxPlane(
 			BoxPlane bp,
 			Real distance,
 			const Quaternion& orientation,

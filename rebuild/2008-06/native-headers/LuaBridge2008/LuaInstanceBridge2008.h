@@ -25,7 +25,7 @@ namespace RBX
             if (instance)
                 lua_pushstring(L, instance->getName().c_str());
             else
-                lua_pushstring(L, object->classDescriptor().name.c_str());
+                lua_pushstring(L, object->getDescriptor().name.c_str());
 
             return 1;
         }
