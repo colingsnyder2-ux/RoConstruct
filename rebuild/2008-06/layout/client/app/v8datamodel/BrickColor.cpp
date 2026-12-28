@@ -56,7 +56,8 @@ namespace RBX
 	}
 
 	// Registers a palette entry in the colour and name maps.
-	void BrickColor::BrickMap::insert(Number number, unsigned char r, unsigned char g, unsigned char b, std::string name)
+	void BrickColor::BrickMap::insert(Number number, unsigned char r, unsigned char g, unsigned char b,
+	    std::string name)
 	{
 		G3D::Color4uint8 color;
 		color.r = r;
@@ -380,7 +381,12 @@ typedef boost::shared_ptr<RBX::Instance> InstancePtr;
 typedef boost::function1<void, InstancePtr, std::allocator<void> > InstanceFn1;
 typedef boost::slot<boost::function<void(InstancePtr)> > InstanceSlot;
 
-#define INST(C) 	typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::C, InstancePtr>, 		boost::_bi::list2<boost::_bi::value<RBX::C*>, boost::arg<1> > > C##Bind; 	template void InstanceFn1::assign_to<C##Bind>(const C##Bind&); 	template InstanceSlot::slot(const C##Bind&);
+#define INST(C)                                                                                                        \
+typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::C, InstancePtr>,                                      \
+							   boost::_bi::list2<boost::_bi::value<RBX::C*>, boost::arg<1>>>                           \
+		C##Bind;                                                                                                       \
+	template void InstanceFn1::assign_to<C##Bind>(const C##Bind&);                                                     \
+	template InstanceSlot::slot(const C##Bind&);
 INST(Accoutrement)
 INST(Tool)
 INST(Flag)

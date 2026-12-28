@@ -438,7 +438,7 @@ int CoordinateFrameBridge::newCoordinateFrame(lua_State* L)
 				cf.translation[i] = tonumberClamped(L, i + 1);
 			break;
 
-		case 7: // the switch byte table at 0061dbe0 maps 7 (not 4) to the quaternion case
+		case 7: // type 7, not 4, is the quaternion case
 		{
 			for (int i = 0; i < 3; i++)
 				cf.translation[i] = tonumberClamped(L, i + 1);
@@ -863,7 +863,8 @@ namespace RBX
 		template <>
 		const char* Bridge<G3D::CoordinateFrame, true>::className = "CFrame";
 
-		// INFERRED: the layout objects reference these three under the ,true decoration (exe: Bridge<EnumDescriptorPtr,false> 0095b1d4/d8,
+		// INFERRED: the layout objects reference these three under the ,true decoration (exe:
+		// Bridge<EnumDescriptorPtr,false> 0095b1d4/d8,
 		template <>
 		const char* Bridge<AllEnumDescriptorsPtr, true>::className = "Enums"; // exe 0095b1d4 (as ,false)
 		template <>
@@ -1767,7 +1768,8 @@ namespace RBX
 	}
 }
 
-// INFERRED: the exe only has Bridge<shared_ptr<Node>, true> (593be0 on_index, 005aaa30/005ab6c0 registerClass); instantiating SharedPtrBridge<Node> would add the non-existent Bridge<..., false> base members, so it is omitted.
+// INFERRED: the exe only has Bridge<shared_ptr<Node>, true> (593be0 on_index, 005aaa30/005ab6c0 registerClass);
+// instantiating SharedPtrBridge<Node> would add the non-existent Bridge<..., false> base members, so it is omitted.
 
 // Resolves connect, wait and related methods on an event.
 template <>

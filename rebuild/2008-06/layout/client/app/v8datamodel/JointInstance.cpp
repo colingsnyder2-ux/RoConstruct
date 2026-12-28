@@ -178,7 +178,8 @@ namespace RBX
 		raisePropertyChanged(prop_Part1);
 	}
 
-	// Template base follows the JointInstance.h declaration (binary RTTI binds DescribedCreatable<Snap, JointInstance, sSnap>).
+	// Template base follows the JointInstance.h declaration (binary RTTI binds DescribedCreatable<Snap, JointInstance,
+	// sSnap>).
 	Weld::Weld(Joint* joint) : DescribedCreatable<Weld, JointInstance, sWeld>(joint)
 	{
 		setName(sWeld);
@@ -280,10 +281,12 @@ namespace RBX
 	}
 }
 
-static RBX::Reflection::PropDescriptor<RBX::JointInstance, G3D::CoordinateFrame> prop_C1(
-    "C1", "Data", &RBX::JointInstance::getC1, &RBX::JointInstance::setC1, RBX::Reflection::PropertyDescriptor::STANDARD);
-static RBX::Reflection::PropDescriptor<RBX::JointInstance, G3D::CoordinateFrame> prop_C0(
-    "C0", "Data", &RBX::JointInstance::getC0, &RBX::JointInstance::setC0, RBX::Reflection::PropertyDescriptor::STANDARD);
+static RBX::Reflection::PropDescriptor<RBX::JointInstance, G3D::CoordinateFrame>
+	prop_C1("C1", "Data", &RBX::JointInstance::getC1, &RBX::JointInstance::setC1,
+    RBX::Reflection::PropertyDescriptor::STANDARD);
+static RBX::Reflection::PropDescriptor<RBX::JointInstance, G3D::CoordinateFrame>
+	prop_C0("C0", "Data", &RBX::JointInstance::getC0, &RBX::JointInstance::setC0,
+    RBX::Reflection::PropertyDescriptor::STANDARD);
 
 namespace RBX
 {

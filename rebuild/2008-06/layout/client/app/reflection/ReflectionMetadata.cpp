@@ -91,7 +91,6 @@ namespace RBX
 				return dynamic_cast<const Class*>(child) != NULL;
 			}
 
-			// The null check inside the helper is what keeps the caller's own test from being threaded.
 			static __forceinline Instance* childOf(Instance* parent, const std::string& name)
 			{
 				if (parent)
@@ -189,7 +188,8 @@ namespace RBX
 			}
 
 			// Finds class metadata through the class list, or returns null if none is loaded.
-			RBX::Reflection::Metadata::Class* Reflection::lookup(const RBX::Reflection::ClassDescriptor& descriptor, bool flag) const
+			RBX::Reflection::Metadata::Class* Reflection::lookup(const RBX::Reflection::ClassDescriptor& descriptor,
+			    bool flag) const
 			{
 			    if (classes)
 			        return classes->lookup(descriptor, flag);

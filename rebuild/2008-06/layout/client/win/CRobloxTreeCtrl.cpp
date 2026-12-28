@@ -919,7 +919,7 @@ void CRobloxTreeCtrl::OnLButtonDblClk(UINT flags, CPoint point)
 	Default();
 	if (flags & (MK_SHIFT | MK_CONTROL))
 		return;
-	HTREEITEM hitItem = HitTest(point, &flags); // the target reuses the flags argument slot for the hit-test result
+	HTREEITEM hitItem = HitTest(point, &flags);
 	if (!hitItem || !(flags & TVHT_ONITEM))
 		return;
 	CRobloxTreeCtrlNode* node = reinterpret_cast<CRobloxTreeCtrlNode*>(GetItemData(hitItem));

@@ -378,7 +378,7 @@ namespace boost
 
 #endif //BOOST_THREAD_NO_TSS_CLEANUP
 
-void nativeProfilerEnable(bool enabled)
+void initProfiling(bool enabled)
 {
 	if (enabled)
 		RBX::Profiling::Mark::markTlsIndex = TlsAlloc();

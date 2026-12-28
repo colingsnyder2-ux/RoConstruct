@@ -9,7 +9,8 @@ namespace RBX
 
 	// the 2008 item names itself after its class and refuses a second instance.
 
-	// Creates the item on first use and parents it to the GlobalSettings service; the constructor publishes it through sing.
+	// Creates the item on first use and parents it to the GlobalSettings service; the constructor publishes it through
+	// sing.
 
 	static Reflection::BoundProp<bool, 1> prop_FunnyPhysics(
 	    "FunnyPhysics", "Debug", &GameSettings::funnyPhysics, Reflection::PropertyDescriptor::STANDARD);

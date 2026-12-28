@@ -97,7 +97,7 @@ namespace RBX
 		return fromLowSize(newLow, childSize);
 	}
 
-	// std::min/std::max select by reference (the target picks a pointer, then loads it).
+	// std::min/std::max select by reference.
 	void Rect::unionWith(const Rect& other)
 	{
 		low.x = std::min(low.x, other.low.x);

@@ -7,7 +7,8 @@
 extern "C" const IID IID_IApp = {0x54f58168, 0x734e, 0x4379, {0xb1, 0x98, 0x64, 0xb0, 0x82, 0x6a, 0x00, 0x2e}};
 extern "C" const CLSID CLSID_App = {0xeec6b245, 0x01be, 0x4a51, {0x92, 0xba, 0x2a, 0xfd, 0xaf, 0x97, 0x58, 0x1b}};
 
-// ILuaFunction: __declspec(uuid("D5AB3A9C-C462-48BA-A430-34B227340E42")) in LuaFunctionCom2008.h; same record at exe VA 0x8164a8
+// ILuaFunction: __declspec(uuid("D5AB3A9C-C462-48BA-A430-34B227340E42")) in LuaFunctionCom2008.h; same record at exe VA
+// 0x8164a8
 extern const IID IID_ILuaFunction = {0xd5ab3a9c, 0xc462, 0x48ba, {0xa4, 0x30, 0x34, 0xb2, 0x27, 0x34, 0x0e, 0x42}};
 
 // INFERRED: some layout objects reference the C++ name IID_App; it is the IApp interface id (same record as IID_IApp).
@@ -278,26 +279,26 @@ int CRobloxApp::Run()
 	return CWinApp::Run();
 }
 
-class NativeClassRegistration
+class ClassRegistration
 {
 public:
-	NativeClassRegistration();
+	ClassRegistration();
 }; // 005c3ca0
 
 extern CString nativeCrashReportText; // 0096dcf0
-extern HRESULT(__stdcall* nativeRegistrationCallback)(); // 0096dd00
+extern HRESULT(__stdcall* perfUnregisterCallback)(); // 0096dd00
 
 namespace RBX
 {
 	void setHttpTransportMode(int);
 } // 00569910 (util/HttpTransportState.cpp)
 
-void nativeProfilerEnable(bool); // 005c3f00
-void nativeInitializeTypes(); // 004448f0
-void nativeInitializeCom(); // 004495a0
-void nativeRegisterNames3(); // 0041bc40
-void nativeInitializeCallbacks(); // 0044cbb0
-void __stdcall nativeSetRegistrationMode(bool); // 0044d150
+void initProfiling(bool); // 005c3f00
+void registerMetadataClasses(); // 004448f0
+void registerRobloxWindowClass(); // 004495a0
+void acquireHtmlMarshaller(); // 0041bc40
+void reportMachineConfiguration(); // 0044cbb0
+void __stdcall updateRegistry(bool); // 0044d150
 
 // Application startup: registration, settings, command line and main window.
 BOOL CRobloxApp::InitInstance()
@@ -337,35 +338,35 @@ BOOL CRobloxApp::InitInstance()
 			AfxMessageBox(100, 0, (UINT)-1);
 			return FALSE;
 		}
-		nativeInitializeCom();
+		registerRobloxWindowClass();
 		CRobloxCommandLineInfo cmdInfo;
 		ParseCommandLine(cmdInfo);
 		if (cmdInfo.m_nShellCommand == CCommandLineInfo::AppUnregister)
 		{
-			nativeSetRegistrationMode(false);
-			if (!nativeRegistrationCallback || SUCCEEDED(nativeRegistrationCallback()))
+			updateRegistry(false);
+			if (!perfUnregisterCallback || SUCCEEDED(perfUnregisterCallback()))
 				ATL::AtlComModuleUnregisterServer(&ATL::_AtlComModule, TRUE, NULL);
 			return FALSE;
 		}
 		if (cmdInfo.m_nShellCommand == CCommandLineInfo::AppRegister)
 		{
-			nativeSetRegistrationMode(true);
+			updateRegistry(true);
 			_AtlModule.RegisterServer(TRUE, NULL);
 			return FALSE;
 		}
-		nativeProfilerEnable(true);
-		nativeInitializeTypes();
-		static NativeClassRegistration classes;
+		initProfiling(true);
+		registerMetadataClasses();
+		static ClassRegistration classes;
 		DHTMLWindow::classDescriptor();
 		DHTMLWindowService::classDescriptor();
 		RBX::Network::API::init(version.c_str());
 		AfxEnableControlContainer(NULL);
 		initializeSettings();
-		nativeInitializeCallbacks();
+		reportMachineConfiguration();
 		CRenderSettings& renderSettings = CRenderSettings::singleton();
 		if (renderSettings.getLatchedGraphicsMode() == CRenderSettings::NoGraphics)
 			cmdInfo.noStartPage = true;
-		nativeRegisterNames3();
+		acquireHtmlMarshaller();
 		if (cmdInfo.m_bRunEmbedded || cmdInfo.m_bRunAutomated)
 		{
 			m_pDocManager = new CIDEDocManager(cmdInfo.noStartPage);
@@ -467,7 +468,7 @@ BOOL CRobloxApp::initializeFramework(bool fullscreen)
 	return TRUE;
 }
 
-void nativeLogGlobalSettings();
+void logGlobalSettings();
 
 // Loads registry and XML application settings.
 void CRobloxApp::initializeSettings()
@@ -527,7 +528,7 @@ void CRobloxApp::initializeSettings()
 	RBX::DebugSettings::singleton();
 	RBX::GameSettings::singleton();
 	RBX::GlobalSettings::singleton()->loadState();
-	nativeLogGlobalSettings();
+	logGlobalSettings();
 }
 
 CRobloxModule _AtlModule; // 0096dbb4
@@ -642,8 +643,8 @@ struct HttpInlineTwin
 	explicit HttpInlineTwin(const std::string& u) : url(u) {}
 };
 
-// Downloads machine configuration, sending debug and render settings.
-void nativeInitializeCallbacks()
+// Posts the debug and render settings to the machine configuration page.
+void reportMachineConfiguration()
 {
 	std::string urlText(applicationBaseUrl() + "/Game/MachineConfiguration.ashx");
 	std::string response;
@@ -671,7 +672,7 @@ CFrameWnd* CRbxDocTemplate::CreateNewFrame(CDocument* document, CFrameWnd* other
 	return CMultiDocTemplate::CreateNewFrame(document, other);
 }
 
-long(__stdcall* nativeRegistrationCallback)();
+long(__stdcall* perfUnregisterCallback)();
 
 CString nativeCrashReportText;
 
@@ -690,7 +691,7 @@ namespace RBX
 }
 
 // Touches every class descriptor so the classes are registered at startup.
-NativeClassRegistration::NativeClassRegistration()
+ClassRegistration::ClassRegistration()
 {
 	using namespace RBX;
 	Accoutrement::classDescriptor();
@@ -926,7 +927,7 @@ CDocument* CRbxPlayDocTemplate::openDocumentFile(LPCTSTR lpszPathName, BOOL bMak
 
 extern CString applicationBaseUrlText;
 
-void nativeCommandLineBaseUrl(CString value)
+void setCommandLineBaseUrl(CString value)
 {
 	applicationBaseUrlText = value;
 }
@@ -936,7 +937,7 @@ void CRobloxCommandLineInfo::ParseParam(const char* parameter, BOOL flag, BOOL l
 {
 	if (flag28)
 	{
-		nativeCommandLineBaseUrl(parameter);
+		setCommandLineBaseUrl(parameter);
 		flag28 = false;
 		ParseLast(last);
 		return;
@@ -1144,10 +1145,10 @@ void CRobloxControlColorSelector::OnLButtonUp(CPoint point)
 }
 
 // Registers or unregisters the application (AppRegister / AppUnregister).
-void __stdcall nativeSetRegistrationMode(bool bRegister)
+void __stdcall updateRegistry(bool bRegister)
 {
 	ATL::_ATL_REGMAP_ENTRY regMapEntries[] = {{L"APPID", L"{A40F941A-3670-40DA-85B9-39A7F53511B9}"}, {NULL, NULL}};
-	// INFERRED: the target forwards the full 32-bit bool argument slot without movzx.
+	// INFERRED: the bool is forwarded as a full 32-bit BOOL.
 	ATL::_pAtlModule->UpdateRegistryFromResourceS(103, *(BOOL*)&bRegister, regMapEntries);
 }
 

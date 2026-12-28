@@ -113,16 +113,46 @@ namespace RBX
 // and are inert for text/XML. No exe address is known.
 
 namespace RBX { namespace Reflection {
-#define RBX_ENUM_TPD(E) \
-template<> bool TypedPropertyDescriptor<E>::isWriteOnly() const { return getset->isWriteOnly(); } \
-template<> void TypedPropertyDescriptor<E>::getVariant(const DescribedBase* instance, Value& value) const { value = (int)getset->getValue(instance); } \
-template<> void TypedPropertyDescriptor<E>::setVariant(DescribedBase* instance, const Value& value) const { getset->setValue(instance, (E)value.get<int>()); } \
-template<> std::string TypedPropertyDescriptor<E>::getStringValue(const DescribedBase* instance) const { return EnumDesc<E>::singleton().convertToString(getValue(instance)); } \
-template<> bool TypedPropertyDescriptor<E>::setStringValue(DescribedBase* instance, const std::string& text) const \
-{ E v; if (EnumDesc<E>::singleton().convertToValue(text, v)) { getset->setValue(instance, v); return true; } return false; } \
-template<> void TypedPropertyDescriptor<E>::writeValue(const DescribedBase* instance, XmlElement* element) const { element->setValue((int)getValue(instance)); } \
-template<> void TypedPropertyDescriptor<E>::readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const \
-{ if (!element->isXsiNil()) { int v; if (element->getValue(v)) getset->setValue(instance, (E)v); } }
+#define RBX_ENUM_TPD(E)                                                                                                \
+		template <> bool TypedPropertyDescriptor<E>::isWriteOnly() const { return getset->isWriteOnly(); }                 \
+	template <> void TypedPropertyDescriptor<E>::getVariant(const DescribedBase* instance, Value& value) const         \
+		{                                                                                                                  \
+		value = (int)getset->getValue(instance);                                                                       \
+		}                                                                                                                  \
+	template <> void TypedPropertyDescriptor<E>::setVariant(DescribedBase* instance, const Value& value) const         \
+		{                                                                                                                  \
+		getset->setValue(instance, (E)value.get<int>());                                                               \
+		}                                                                                                                  \
+	template <> std::string TypedPropertyDescriptor<E>::getStringValue(const DescribedBase* instance) const            \
+		{                                                                                                                  \
+		return EnumDesc<E>::singleton().convertToString(getValue(instance));                                           \
+		}                                                                                                                  \
+	template <>                                                                                                        \
+	bool TypedPropertyDescriptor<E>::setStringValue(DescribedBase* instance, const std::string& text) const            \
+		{                                                                                                                  \
+		E v;                                                                                                           \
+		if (EnumDesc<E>::singleton().convertToValue(text, v))                                                          \
+			{                                                                                                              \
+			getset->setValue(instance, v);                                                                             \
+			return true;                                                                                               \
+			}                                                                                                              \
+		return false;                                                                                                  \
+		}                                                                                                                  \
+	template <> void TypedPropertyDescriptor<E>::writeValue(const DescribedBase* instance, XmlElement* element) const  \
+		{                                                                                                                  \
+		element->setValue((int)getValue(instance));                                                                    \
+		}                                                                                                                  \
+	template <>                                                                                                        \
+	void TypedPropertyDescriptor<E>::readValue(DescribedBase* instance, const XmlElement* element,                     \
+											   IReferenceBinder& binder) const                                         \
+		{                                                                                                                  \
+		if (!element->isXsiNil())                                                                                      \
+			{                                                                                                              \
+			int v;                                                                                                     \
+			if (element->getValue(v))                                                                                  \
+				getset->setValue(instance, (E)v);                                                                      \
+			}                                                                                                              \
+		}
 
 		RBX_ENUM_TPD(Controller::ControllerType)
 		RBX_ENUM_TPD(DebugSettings::ErrorReporting)
@@ -135,9 +165,15 @@ template<> void TypedPropertyDescriptor<E>::readValue(DescribedBase* instance, c
 		RBX_ENUM_TPD(NormalId)
 		RBX_ENUM_TPD(SpecialShape::MeshType)
 
-		// Type::singleton<T>: an enum property's Type is its EnumDesc; object pointers share the generic "Object" reference type (INFERRED).
+		// Type::singleton<T>: an enum property's Type is its EnumDesc; object pointers share the generic "Object"
+		// reference type (INFERRED).
 #define RBX_ENUM_TYPE(E) template<> const Type& Type::singleton<E>() { return EnumDesc<E>::singleton(); }
-#define RBX_PTR_TYPE(P) template<> const Type& Type::singleton<P>() { static Type type("Object", typeid(P)); return type; }
+#define RBX_PTR_TYPE(P)                                                                                                \
+		template <> const Type& Type::singleton<P>()                                                                       \
+		{                                                                                                                  \
+		static Type type("Object", typeid(P));                                                                         \
+		return type;                                                                                                   \
+		}
 		RBX_ENUM_TYPE(Controller::ControllerType)
 		RBX_ENUM_TYPE(DebugSettings::ErrorReporting)
 		RBX_ENUM_TYPE(Debugable::AssertAction)

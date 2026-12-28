@@ -946,7 +946,8 @@ namespace RBX
 		state->setDirty(true);
 	}
 
-	// INFERRED: implementation shape consistent with ungroup semantics (move children up, clear model, mark changed); see experiments/overlays/studio-verbs-ungroup evidence copy.
+	// INFERRED: implementation shape consistent with ungroup semantics (move children up, clear model, mark changed);
+	// see experiments/overlays/studio-verbs-ungroup evidence copy.
 
 	// Ungroups the selected models and selects what was inside.
 	void UngroupSelectionVerb::doIt(IDataState* state)

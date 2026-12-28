@@ -49,7 +49,8 @@ namespace RBX
 	Accoutrement::Accoutrement() : backendAccoutrementState(NOTHING)
 	{
 		setName(
-		    sAccoutrement); // dm 12-13: ctor 005b2230 pushes 008349f8, the sAccoutrement array (no separate literal in the original)
+		    // dm 12-13: ctor 005b2230 pushes 008349f8, the sAccoutrement array (no separate literal in the original)
+		    sAccoutrement);
 	}
 
 	Accoutrement::~Accoutrement() {}
@@ -434,7 +435,7 @@ namespace RBX
 			updateDesiredState();
 	}
 
-	// INFERRED: askSetParent is defined inline in Accoutrement.h (ICF-folded with askAddChild at 00565ff0). Taking its address forces the out-of-line copy: mov al,1 / ret 4.
+	// INFERRED: askSetParent is inline in Accoutrement.h; its address is taken to emit the out-of-line copy.
 	bool (Accoutrement::* const accoutrementAskSetParentAnchor)(
 	    const Instance*) const = (bool (Accoutrement::*)(const Instance*) const)0;
 
@@ -448,9 +449,10 @@ namespace RBX
 		    getParent(), boost::bind(&Accoutrement::onEvent_RemovedBackend, this, _1), 10);
 	}
 
-	// INFERRED: compiler-generated adjustor{68} thunk for a secondary base; emitted by defining ~Accoutrement out of line (assumes the header declares it virtual).
+	// INFERRED: defining ~Accoutrement here emits the secondary-base adjustor thunk.
 
-	// INFERRED: adjustor{196} thunk for a secondary base; emitted by defining the virtual ~Accoutrement out of line (assumes the header declares it).
+	// INFERRED: adjustor{196} thunk for a secondary base; emitted by defining the virtual ~Accoutrement out of line
+	// (assumes the header declares it).
 
 	// INFERRED: adjustor{16} thunk for a secondary base, emitted by the out-of-line ~Accoutrement.
 

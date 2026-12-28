@@ -576,7 +576,8 @@ namespace RBX
 	}
 }
 
-// INFERRED: 0059aeb0 builds each child in place (tag at +0x10, FLOAT 7 at +0x14, float at +0x18) with no call and no EH frame, so the (tag, float) constructor that v8xml/XmlElement.h only declares was inline in the original header.
+// INFERRED: 0059aeb0 builds each child in place (tag at +0x10, FLOAT 7 at +0x14, float at +0x18) with no call and no EH
+// frame, so the (tag, float) constructor that v8xml/XmlElement.h only declares was inline in the original header.
 inline XmlNameValuePair::XmlNameValuePair(const RBX::Name& tag, float value)
     : tag(tag), valueType(FLOAT), floatValue(value)
 {
@@ -676,14 +677,15 @@ namespace RBX
 }
 
 // boost machinery instantiated for the functor whose typeid the binary names here
-// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical
+// INFERRED: std::allocator<boost::function_base> (boost default).
 
 typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
     RBX::worker_thread::work_result (*)(std::string),
     boost::_bi::list1<boost::_bi::value<std::string> > >
     F;
 
-// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
+// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by
+// /OPT:REF)
 
 typedef boost::_bi::bind_t<RBX::worker_thread::work_result,
     RBX::worker_thread::work_result (*)(std::string, int),
@@ -1157,7 +1159,7 @@ namespace RBX
 
 	// forwarding thunk generated from its proven jump target
 
-	// INFERRED: sSnap is declared in v8datamodel/JointInstance.h and defined nowhere in the native tree; its value is read from the image.
+	// INFERRED: the value of sSnap, declared in v8datamodel/JointInstance.h.
 
 	const char sSnap[] = "Snap";
 
@@ -1219,7 +1221,7 @@ namespace RBX
 	}
 }
 
-// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical
+// INFERRED: std::allocator<boost::function_base> (boost default).
 
 typedef boost::_bi::bind_t<RBX::worker_thread::work_result, RBX::worker_thread::work_result (*)(std::string),
     boost::_bi::list1<boost::_bi::value<std::string> > >

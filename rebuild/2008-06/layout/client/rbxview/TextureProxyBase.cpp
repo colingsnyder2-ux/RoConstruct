@@ -72,7 +72,8 @@ namespace RBX
 	}
 }
 
-// 1 -> Render, otherwise std::exception("Invalid factory type"), string 0082d0a0). INFERRED: descriptive names, the ones
+// 1 -> Render, otherwise std::exception("Invalid factory type"), string 0082d0a0). INFERRED: descriptive names, the
+// ones
 
 // Creates a part texture proxy for the current render mode.
 RBX::TextureProxyBase* createPartTexture(G3D::TextureManager* textureManager, const std::string& filename, bool tiled)

@@ -222,7 +222,7 @@ bool ArchiveBinder::processIDREF(
 	return true;
 }
 
-void nativeInitializeTypes()
+void registerMetadataClasses()
 {
 	RBX::Metadata::Reflection::classDescriptor();
 	RBX::Reflection::Metadata::Classes::classDescriptor();

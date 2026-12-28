@@ -385,4 +385,4 @@ namespace RBX
 	}
 }
 
-// INFERRED: std::allocator<void> (signal path: caller 00639b00) over the byte-identical [('ctor', 'functionN', 'fb')]
+// INFERRED: std::allocator<void> (boost default).

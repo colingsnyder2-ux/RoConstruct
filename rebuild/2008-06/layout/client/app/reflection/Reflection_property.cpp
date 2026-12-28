@@ -179,8 +179,6 @@ namespace RBX
 			classDescriptor.PropertyContainer::declare(this);
 		}
 
-		// body; the allItems vector and Type base destruction are inline in the target).
-
 		EnumDescriptor::~EnumDescriptor()
 		{
 			allEnums().erase(std::find(allEnums().begin(), allEnums().end(), this));
@@ -200,7 +198,8 @@ namespace RBX
 {
 	namespace Reflection
 	{
-		// INFERRED: ModelInstance* is a reference-typed value; the Type is the generic "Object" type of the reference family
+		// INFERRED: ModelInstance* is a reference-typed value; the Type is the generic "Object" type of the reference
+		// family
 		template <>
 		const Type& Type::singleton<ModelInstance*>()
 		{

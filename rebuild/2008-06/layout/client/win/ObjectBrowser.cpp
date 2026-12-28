@@ -120,7 +120,8 @@ static void appendArgument(int& count, std::string& text, const RBX::Reflection:
 
 namespace
 {
-	// SignalDescriptor::signature read inline through a derived-class accessor (core reflection/signal.h has no inline getter).
+	// SignalDescriptor::signature read inline through a derived-class accessor (core reflection/signal.h has no inline
+	// getter).
 	struct SignalSignature : RBX::Reflection::SignalDescriptor
 	{
 		static const RBX::Reflection::SignatureDescriptor& of(const RBX::Reflection::SignalDescriptor* signal)
@@ -469,7 +470,7 @@ void CMemberTreeView::addProperty(const RBX::Reflection::PropertyDescriptor* des
 		if (!metadata->unknown_130)
 			return;
 	}
-	// INFERRED: inline bIsPublic test (bit 0 of the byte at descriptor + 0x10, 0043536d); see the comment above.
+	// INFERRED: inline bIsPublic test (bit 0 of the byte at descriptor + 0x10).
 	if (!(reinterpret_cast<const unsigned char*>(descriptor)[0x10] & 1))
 		return;
 	HTREEITEM item = GetTreeCtrl().InsertItem(
@@ -501,7 +502,8 @@ void CMemberTreeView::addSignal(const RBX::Reflection::SignalDescriptor* descrip
 }
 
 // Appends an argument name to a comma-separated list.
-static void appendArgumentName(int& count, std::string& text, const RBX::Reflection::SignatureDescriptor::Item& argument)
+static void appendArgumentName(int& count, std::string& text,
+    const RBX::Reflection::SignatureDescriptor::Item& argument)
 {
 	if (count > 0)
 		text += ", ";

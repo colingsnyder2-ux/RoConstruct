@@ -598,7 +598,8 @@ namespace RBX
 		return NativeToolName<DecalTool>::get();
 	}
 
-	// INFERRED: ToolMouseCommand's name is declared through Name::declare<sToolMouseCommand> (Thunk_005fd800 instantiates callDoDeclare for it)
+	// INFERRED: ToolMouseCommand's name is declared through Name::declare<sToolMouseCommand> (Thunk_005fd800
+	// instantiates callDoDeclare for it)
 	template <>
 	const Name& Named<ScriptMouseCommand, sToolMouseCommand>::getName() const
 	{

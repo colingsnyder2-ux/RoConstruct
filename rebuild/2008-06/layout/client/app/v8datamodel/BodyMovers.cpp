@@ -241,7 +241,8 @@ namespace RBX
 
 		Body* body = part.lock()->getPrimitive()->getBody();
 
-		G3D::Vector3 targetPos = target.get() ? target->getCoordinateFrame().pointToWorldSpace(targetOffset) : targetOffset;
+		G3D::Vector3 targetPos =
+			target.get() ? target->getCoordinateFrame().pointToWorldSpace(targetOffset) : targetOffset;
 		G3D::Vector3 targetDelta = targetPos - body->getCoordinateFrame().translation;
 		G3D::Vector3 pAccel, targetDir;
 		targetDir = targetDelta.direction();
@@ -402,7 +403,8 @@ namespace RBX
 	}
 
 	// Applies the body force to the assembly root at the part's branch centre of mass.
-	// INFERRED: the 2008 layout differs from the header, so members are accessed at the raw offsets seen in the disassembly.
+	// INFERRED: the 2008 layout differs from the header, so members are accessed at the raw offsets seen in the
+	// disassembly.
 	void BodyForce::computeForce(const float dt, bool throttling)
 	{
 		Body* root = part.lock()->getPrimitive()->getBody()->getRoot();

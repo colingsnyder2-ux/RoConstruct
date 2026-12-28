@@ -118,7 +118,8 @@ namespace RBX
 			G3D::int32 speed;
 
 			// TODO: wrong version of RegistryUtil
-			// this is actually RegistryUtil::read32bitNumber, the function was renamed to readInt32 in a later G3D commit
+			// this is actually RegistryUtil::read32bitNumber, the function was renamed to readInt32 in a later G3D
+			// commit
 			if (G3D::RegistryUtil::readInt32(
 			        "HKEY_LOCAL_MACHINE\\HARDWARE\\DESCRIPTION\\System\\CentralProcessor\\0\\~MHz", speed))
 			{

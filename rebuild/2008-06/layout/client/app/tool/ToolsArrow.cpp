@@ -139,7 +139,6 @@ namespace RBX
 	BoxSelectCommand::BoxSelectCommand(Workspace* workspace) : Base(workspace), selection(workspace) {}
 
 	// Updates the selection by adding items newly inside the box and removing those that left it.
-	// INFERRED: selection.operator->() for the ServiceClient conversion: the target pushes `true` to createService before
 	void BoxSelectCommand::selectAnd(const std::set<Instance*>& newItemsInBox)
 	{
 		std::set_difference(newItemsInBox.begin(), newItemsInBox.end(), previousItemsInBox.begin(),

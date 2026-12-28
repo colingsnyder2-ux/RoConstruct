@@ -727,7 +727,7 @@ namespace RBX
 	}
 }
 
-// INFERRED: std::allocator<boost::function_base> (boost default) over the byte-identical [('ctor', 'functionN', 'void')]
+// INFERRED: std::allocator<boost::function_base> (boost default).
 
 typedef boost::_bi::bind_t<void,
     boost::_mfi::mf3<void, DHTMLWindow, boost::shared_ptr<RBX::Instance>, RBX::Reflection::PropertyDescriptor const&,

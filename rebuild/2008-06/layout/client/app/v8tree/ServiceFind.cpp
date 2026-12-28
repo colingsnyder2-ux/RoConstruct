@@ -23,7 +23,7 @@
 #include "v8datamodel/Teams.h"
 #include "v8datamodel/Workspace.h"
 
-// INFERRED: one home for the lookups; this unit calls shared_ptr's destructor out of line, as every shipped copy does.
+// INFERRED: one home for the service lookups.
 namespace RBX
 {
 	// Returns the service of a type from the index cache, searching and caching it if needed.

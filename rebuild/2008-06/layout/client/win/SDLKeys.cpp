@@ -1,7 +1,8 @@
 // SDLKeys.cpp
 // Translates DirectInput key codes to SDL key codes.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// INFERRED: a file of its own. 00469360-00469f50 follow every DxUserInput function, and DxUserInput calls them out of line.
+// INFERRED: a file of its own. 00469360-00469f50 follow every DxUserInput function, and DxUserInput calls them out of
+// line.
 #include "util/DxUserInput.h"
 
 // Translates a DirectInput scan code to an SDL key.

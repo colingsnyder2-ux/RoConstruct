@@ -146,7 +146,8 @@ namespace RBX
 	template bool GuidItem<Instance>::lookupByGuid(const Guid::Data& id, Instance*& item);
 
 	// Formats the id as its index, prefixed with part of the scope name when a scope length is given.
-	// INFERRED: the scope prefix is name.substr(min(3, size), min(scopeLength, 32)); buffer size from the frame (char buf[64]).
+	// INFERRED: the scope prefix is name.substr(min(3, size), min(scopeLength, 32)); buffer size from the frame (char
+	// buf[64]).
 	std::string Guid::Data::readableString(int scopeLength) const
 	{
 		char buf[64];

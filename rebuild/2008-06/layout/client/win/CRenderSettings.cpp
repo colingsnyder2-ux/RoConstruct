@@ -124,7 +124,8 @@ void CRenderSettings::setShadowMode(ShadowMode value)
 // INFERRED name; original 009317fc, a data-initialized pointer to "profiled5" (2007 analog:
 static const char* currentProfileName = "profiled5";
 
-// 2007 analog FUN_0044d1b0; prop_profileName.getset +0x18 is 0096d52c. INFERRED: the name (declared in CRenderSettings.h).
+// 2007 analog FUN_0044d1b0; prop_profileName.getset +0x18 is 0096d52c. INFERRED: the name (declared in
+// CRenderSettings.h).
 void CRenderSettings::checkProfile(bool force)
 {
 	if (force || profileName != currentProfileName)
@@ -372,7 +373,8 @@ namespace RBX
 
 	namespace Reflection
 	{
-// INFERRED: the 2008 client's body looks the enum up through enumDescPtr (+0x20) with Name::lookup(const char*) 00554290
+		// INFERRED: the 2008 client's body looks the enum up through enumDescPtr (+0x20) with Name::lookup(const char*)
+		// 00554290
 
 		// Loads an antialiasing sample enum from XML as a name or number.
 		template<>

@@ -179,7 +179,8 @@ namespace RBX
 			z->setValue(value.z);
 		}
 
-		// INFERRED: TextureId properties are typed as ContentId (original ctor 005978a0 evaluates singleton<ContentId>()).
+		// INFERRED: TextureId properties are typed as ContentId (original ctor 005978a0 evaluates
+		// singleton<ContentId>()).
 		template <>
 		inline const Type& Type::singleton<TextureId>()
 		{

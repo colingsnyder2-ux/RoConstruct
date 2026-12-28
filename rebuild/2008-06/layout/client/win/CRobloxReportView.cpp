@@ -299,7 +299,8 @@ CString CRobloxReportView::CStatsItemRecord::CValueItem::GetCaption(CXTPReportCo
 
 #pragma float_control(precise, on, push)
 
-// INFERRED: RBX::ServiceProvider::newIndex() is a static member (SAIXZ, no this), so a plain cdecl extern stands in for it.
+// INFERRED: RBX::ServiceProvider::newIndex() is a static member (SAIXZ, no this), so a plain cdecl extern stands in for
+// it.
 
 #pragma float_control(pop)
 

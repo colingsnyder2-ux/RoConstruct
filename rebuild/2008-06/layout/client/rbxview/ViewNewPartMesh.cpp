@@ -1,7 +1,8 @@
 // ViewNewPartMesh.cpp
 // Builds the box faces of a part mesh.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// INFERRED: table names from the updateMesh call-site order (torso, left/right arm, left/right leg); data identical to exe.
+// INFERRED: table names from the updateMesh call-site order (torso, left/right arm, left/right leg); data identical to
+// exe.
 #include "rbxview/ViewNewPartMeshTables.h"
 
 namespace RBX

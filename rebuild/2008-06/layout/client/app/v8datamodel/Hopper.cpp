@@ -91,13 +91,12 @@ namespace RBX
 	// Sets the texture from a legacy texture name under Textures.
 	void HopperBin::setLegacyTextureName(const std::string& value)
 	{
-		// Rejected: setTextureId(ContentId::fromAssets(...)) as one expression keeps the temporaries alive across the
-		// call (250 B); the target destroys them first, so the TextureId is a named local.
+		// The TextureId is a named local so the temporaries die before the call.
 		TextureId textureId = ContentId::fromAssets("Textures\\" + value + ".png");
 		setTextureId(textureId);
 	}
 
-	// INFERRED: the target takes text.c_str() before EnumDesc::singleton() and calls Name::lookup(const char*) after it,
+	// INFERRED: the text is turned into a string before the enum's Name lookup.
 	template<class Enum>
 	static inline bool convertEnumText(const Reflection::EnumDesc<Enum>& desc, const char* text, Enum& value)
 	{
@@ -294,7 +293,8 @@ struct Container
 	unsigned char* last;
 };
 
-// INFERRED: class type unknown; target is a destructor-like body that resets vtables then tail-jumps to a shared cleanup.
+// INFERRED: class type unknown; target is a destructor-like body that resets vtables then tail-jumps to a shared
+// cleanup.
 
 namespace RBX
 {

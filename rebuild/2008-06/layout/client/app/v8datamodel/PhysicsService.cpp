@@ -20,7 +20,6 @@ namespace RBX
 	void PhysicsService::onAdded(PartInstance* part)
 	{
 		eventAdded.fire(this, shared_from(part));
-		// The named result keeps the original 0x18-byte frame (a discarded insert result uses 0x10).
 		std::pair<std::set<PartInstance*>::iterator, bool> result = parts.insert(part);
 	}
 

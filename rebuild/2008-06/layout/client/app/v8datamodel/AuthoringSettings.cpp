@@ -57,7 +57,7 @@ namespace
 }
 
 // Logs every global settings object between header and footer lines.
-void nativeLogGlobalSettings()
+void logGlobalSettings()
 {
 	RBX::Log::current()->writeEntry(
 	    RBX::Log::Information, G3D::format("GlobalSettings ---------------------------------------").c_str());

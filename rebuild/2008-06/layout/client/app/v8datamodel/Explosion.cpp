@@ -27,7 +27,7 @@ namespace RBX
 		    ServiceProvider::find<RunService>(newProvider), dynamic_cast<Listener<RunService, Stepped>*>(this));
 	}
 
-// INFERRED: 0062a290 is a 5-byte jump to RBX::FactoryProduct<class RBX::Explosion,class RBX::Instance,RBX::sExplosion>::~FactoryProduct<class RBX::Explosion,class RBX::Instance,RBX::sExplosion>: the destructor of a derived class with nothing of its own to destroy; the class name is a placeholder.
+	// INFERRED: placeholder class name for a derived class with nothing of its own to destroy.
 
 	static Reflection::PropDescriptor<Explosion, float> propBlastRadius("BlastRadius", "Data",
 	    &Explosion::getBlastRadius, &Explosion::setBlastRadius, Reflection::PropertyDescriptor::STANDARD);
@@ -105,7 +105,8 @@ namespace RBX
 	}
 
 	// Adds a linear impulse to the root body's simulation.
-	static __forceinline void body2008AccumulateImpulse(Body* body, const G3D::Vector3& impulse, const G3D::Vector3& worldPos)
+	static __forceinline void body2008AccumulateImpulse(Body* body, const G3D::Vector3& impulse,
+	    const G3D::Vector3& worldPos)
 	{
 		Body* root = body->getRoot();
 		SimBody* sb = *reinterpret_cast<SimBody* const*>(reinterpret_cast<const char*>(root) + 0x2c);

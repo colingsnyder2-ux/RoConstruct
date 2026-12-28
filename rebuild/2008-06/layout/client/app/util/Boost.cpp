@@ -78,18 +78,6 @@ typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string, std::
     boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > >
     StringPairBind;
 
-// INFERRED: layout from the disassembly. +0 callback, +8 payload, +0x28 std::string, +0x48 int.
-typedef void(__cdecl* fn_00596400_Callback)(void* payload, std::string name, int value);
-
-struct fn_00596400_Node
-{
-	fn_00596400_Callback callback;
-	char pad04[4];
-	char payload[0x20];
-	std::string name;
-	int value;
-};
-
 extern const char* defaultThreadName;
 
 // Returns the current thread's name, or the default name if none was set.

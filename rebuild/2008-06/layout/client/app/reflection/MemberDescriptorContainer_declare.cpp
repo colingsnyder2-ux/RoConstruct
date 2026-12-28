@@ -2,7 +2,8 @@
 // Registry of reflected class descriptors and their derived-class links.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS
-// RBX::Reflection::ClassDescriptor registry (005708f0), built against the 2008 class layouts in ReflectionObject2008.h / ReflectionMember2008.h / UtilName2008.h.
+// RBX::Reflection::ClassDescriptor registry (005708f0), built against the 2008 class layouts in ReflectionObject2008.h
+// / ReflectionMember2008.h / UtilName2008.h.
 #pragma include_alias("reflection/object.h", "ReflectionObject2008.h")
 #pragma include_alias("util/Name.h", "UtilName2008.h")
 #pragma include_alias("reflection/member.h", "ReflectionMember2008.h")

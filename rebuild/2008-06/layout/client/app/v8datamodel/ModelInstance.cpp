@@ -60,7 +60,7 @@ namespace RBX
 		}
 	}
 
-	// 16-byte adjustor thunk to the deleting destructor, emitted by defining the virtual destructor.
+	// Defining the virtual destructor emits the adjustor thunk to the deleting destructor.
 
 	namespace Stats
 	{
@@ -308,7 +308,6 @@ namespace RBX
 	// INFERRED: Extents::areaXZ is inline (00584192..0058419d), x extent then z extent.
 	inline float Extents::areaXZ() const
 	{
-		// Rejected: (high.x - low.x) * (high.z - low.z) and the swapped product (both load the z extent first).
 		G3D::Vector3 size = high - low;
 		return size.x * size.z;
 	}
@@ -479,7 +478,8 @@ namespace RBX
 	}
 }
 
-// INFERRED: 007f25e0 builds G3D Vector3::inf (three inlined G3D::inf() calls share one function-local static, guard 0096f020).
+// INFERRED: 007f25e0 builds G3D Vector3::inf (three inlined G3D::inf() calls share one function-local static, guard
+// 0096f020).
 static inline const double& g3dInf()
 {
 	static double i = std::numeric_limits<double>::infinity();

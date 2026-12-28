@@ -824,8 +824,7 @@ namespace RBX
 								catch (Ogre::Exception& error)
 								{
 									ogreTexture.setNull();
-									// Preserve the observed name access after setNull; no
-									// invented fallback replaces the target's failure path.
+									// INFERRED: the name is read after setNull, as in the client.
 									Ogre::LogManager::getSingleton().logMessage(std::string("RBX failed to load ") +
 									    ogreTexture->getName() + " what(): " + error.what());
 								}

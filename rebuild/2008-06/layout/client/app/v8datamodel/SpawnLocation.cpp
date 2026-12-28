@@ -14,10 +14,16 @@ namespace RBX
 	char sSpawnLocation[] = "SpawnLocation";         // 009525cc (doDeclare 00489e60)
 	const char sSpawnerService[] = "SpawnerService"; // 0083ba38 (doDeclare 00489ed0)
 
-	Reflection::BoundProp<int, 1> SpawnLocation::prop_Duration("Duration", "Forcefield", &SpawnLocation::duration, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<bool, 1> SpawnLocation::prop_Neutral("Neutral", "Teams", &SpawnLocation::neutral, Reflection::PropertyDescriptor::STANDARD);
-	Reflection::BoundProp<bool, 1> SpawnLocation::prop_AllowTeamChangeOnTouch("AllowTeamChangeOnTouch", "Teams", &SpawnLocation::allowTeamChangeOnTouch, Reflection::PropertyDescriptor::STANDARD);
-	static Reflection::PropDescriptor<SpawnLocation, BrickColor> prop_TeamColor("TeamColor", "Teams", &SpawnLocation::getTeamColor, &SpawnLocation::setTeamColor, Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<int, 1> SpawnLocation::prop_Duration("Duration", "Forcefield", &SpawnLocation::duration,
+	    Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<bool, 1> SpawnLocation::prop_Neutral("Neutral", "Teams", &SpawnLocation::neutral,
+	    Reflection::PropertyDescriptor::STANDARD);
+	Reflection::BoundProp<bool, 1> SpawnLocation::prop_AllowTeamChangeOnTouch("AllowTeamChangeOnTouch", "Teams",
+	    &SpawnLocation::allowTeamChangeOnTouch,
+	    Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<SpawnLocation, BrickColor>
+		prop_TeamColor("TeamColor", "Teams", &SpawnLocation::getTeamColor, &SpawnLocation::setTeamColor,
+	    Reflection::PropertyDescriptor::STANDARD);
 
 	BrickColor SpawnLocation::getTeamColor() const
 	{
@@ -101,7 +107,7 @@ namespace RBX
 	}
 
 	// Moves a player to this pad's team when they touch it, if that is allowed.
-	// 005d1ec0 (INFERRED: getTeamColor inlined). Not exact.
+	// INFERRED: getTeamColor inlined.
 	void SpawnLocation::onEvent_spawnerTouched(boost::shared_ptr<Instance> other)
 	{
 		if (!allowTeamChangeOnTouch)
@@ -124,7 +130,8 @@ namespace RBX
 	{
 		if (oldProvider == NULL)
 		{
-			spawnerTouched = PartInstance::event_Touched.connect(this, boost::bind(&SpawnLocation::onEvent_spawnerTouched, this, _1), 10);
+			spawnerTouched = PartInstance::event_Touched.connect(
+				this, boost::bind(&SpawnLocation::onEvent_spawnerTouched, this, _1), 10);
 
 			SpawnerService* spawnerService = newProvider ? newProvider->create<SpawnerService>() : NULL;
 			spawnerService->RegisterSpawner(this);

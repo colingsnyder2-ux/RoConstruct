@@ -147,9 +147,9 @@ namespace RBX
 			checkHttpResult(HttpAddRequestHeadersA(request, additionalHeaders,
 			                    (int)strlen(additionalHeaders), HTTP_ADDREQ_FLAG_ADD) == TRUE,
 			    "HttpAddRequestHeaders failed");
-		const char* acceptEncodingHeader = "Accept-Encoding: gzip\r\n";
-		checkHttpResult(HttpAddRequestHeadersA(request, acceptEncodingHeader,
-		                    (int)strlen(acceptEncodingHeader), HTTP_ADDREQ_FLAG_ADD) == TRUE,
+		const char* acceptGzipHeader = "Accept-Encoding: gzip\r\n";
+		checkHttpResult(HttpAddRequestHeadersA(request, acceptGzipHeader,
+		                    (int)strlen(acceptGzipHeader), HTTP_ADDREQ_FLAG_ADD) == TRUE,
 		    "HttpAddRequestHeaders failed");
 		boost::iostreams::gzip_params gzipParams(boost::iostreams::zlib::default_compression);
 		if (!isPost)
@@ -339,15 +339,15 @@ std::string HttpNegotiation::negotiate(const char* address, const char* suggesti
 
 namespace RBX
 {
-	extern char nativeAcceptEncodingHeader[];
+	extern char acceptGzipHeader[];
 
-	struct NativeInternetHandle
+	struct InternetHandle
 	{
 		HINTERNET value;
 
-		NativeInternetHandle(HINTERNET v) : value(v) {}
+		InternetHandle(HINTERNET v) : value(v) {}
 
-		~NativeInternetHandle()
+		~InternetHandle()
 		{
 			InternetCloseHandle(value);
 		}
@@ -371,12 +371,12 @@ namespace RBX
 		crack.CrackUrl(url.c_str());
 		if (crack.GetHostNameLength() == 0)
 			throw std::runtime_error(G3D::format("'%s' is missing a hostName", url.c_str()));
-		NativeInternetHandle session = InternetOpenA("Roblox/WinInet", INTERNET_OPEN_TYPE_PRECONFIG, NULL, NULL, 0);
-		NativeInternetHandle connection = InternetConnectA(session, crack.GetHostName(), crack.GetPortNumber(),
+		InternetHandle session = InternetOpenA("Roblox/WinInet", INTERNET_OPEN_TYPE_PRECONFIG, NULL, NULL, 0);
+		InternetHandle connection = InternetConnectA(session, crack.GetHostName(), crack.GetPortNumber(),
 		    crack.GetUserNameA(), crack.GetPassword(), INTERNET_SERVICE_HTTP, 0, TRUE);
 		ATL::CStringA path = crack.GetUrlPath();
 		path += crack.GetExtraInfo();
-		NativeInternetHandle request =
+		InternetHandle request =
 		    HttpOpenRequestA(connection, isPost ? "POST" : "GET", path.GetString(), NULL, NULL, NULL,
 		        INTERNET_FLAG_EXISTING_CONNECT | INTERNET_FLAG_KEEP_CONNECTION | INTERNET_FLAG_NEED_FILE, TRUE);
 		if (!request)
@@ -385,8 +385,8 @@ namespace RBX
 			checkHttpResult(HttpAddRequestHeadersA(request, additionalHeaders,
 			                    (int)strlen(additionalHeaders), HTTP_ADDREQ_FLAG_ADD) == TRUE,
 			    "HttpAddRequestHeaders failed");
-		checkHttpResult(HttpAddRequestHeadersA(request, nativeAcceptEncodingHeader,
-		                    (int)strlen(nativeAcceptEncodingHeader), HTTP_ADDREQ_FLAG_ADD) == TRUE,
+		checkHttpResult(HttpAddRequestHeadersA(request, acceptGzipHeader,
+		                    (int)strlen(acceptGzipHeader), HTTP_ADDREQ_FLAG_ADD) == TRUE,
 		    "HttpAddRequestHeaders failed");
 		boost::iostreams::gzip_params gzipParams(boost::iostreams::zlib::default_compression);
 		if (!isPost)
@@ -501,7 +501,7 @@ namespace RBX
 		}
 	}
 
-	char nativeAcceptEncodingHeader[] = "Accept-Encoding: gzip\r\n";
+	char acceptGzipHeader[] = "Accept-Encoding: gzip\r\n";
 }
 
 // Reports whether a URL points at a roblox.com host.

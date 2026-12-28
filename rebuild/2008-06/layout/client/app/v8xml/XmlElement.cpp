@@ -274,7 +274,7 @@ namespace RBX
 		template <>
 		void TypedPropertyDescriptor<ContentId>::writeValue(const DescribedBase* instance, XmlElement* element) const
 		{
-			// The explicit ContentId(...) keeps the by-value copy the exe makes (passing getValue()'s prvalue directly elides it).
+			// The explicit ContentId(...) keeps a by-value copy.
 			element->setValue(ContentId(getValue(instance)));
 		}
 

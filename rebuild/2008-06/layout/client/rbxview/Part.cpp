@@ -3,7 +3,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define CHUNK_HEADER_INLINES_SORT_VALUE
 
-// The file-mesh-provider NativeContentProvider.h copy wraps ContentRequest in the RBX_CONTENT_REQUEST_DEFINED guard that
+// The file-mesh-provider NativeContentProvider.h copy wraps ContentRequest in the RBX_CONTENT_REQUEST_DEFINED guard
+// that
 // util/ContentProvider.h also uses, so whichever header comes first defines it once (no per-source workaround).
 #include "util/NativeContentProvider.h"
 #include "ViewNew/PartChunk.h"
@@ -17,7 +18,8 @@
 #include "rbxview/TextureProxyFactory.h"
 #include "rbxview/ViewNewPartMeshTables.h"
 
-// INFERRED: helper/global names; target calls 00551920 / 005ef840 and global 00972878. 00551730 is RenderBase::createMaterial.
+// INFERRED: helper/global names; target calls 00551920 / 005ef840 and global 00972878. 00551730 is
+// RenderBase::createMaterial.
 
 extern std::string migrateAtlas(std::string, const RBX::Name&, bool, float);
 // INFERRED name: float 009326f8 scaling clothing textures, halved by createRenderer on low video memory.
@@ -199,8 +201,6 @@ namespace RBX
 			return material;
 		}
 
-		// boost machinery instantiated for the functor whose typeid the binary names here
-
 		const G3D::CoordinateFrame& PartChunk::cframe()
 		{
 			coordinateFrame = partInstance->getCoordinateFrame();
@@ -309,7 +309,8 @@ namespace RBX
 	}
 
 	// Calls the function on a snapshot of the instance's children.
-	// INFERRED: body of the template the profile v8tree/Instance.h only declares; the shape follows that header's visitDescendents (read the copy-on-write children, end before begin) without the recursion.
+	// INFERRED: body of the template the profile v8tree/Instance.h only declares; the shape follows that header's
+	// visitDescendents (read the copy-on-write children, end before begin) without the recursion.
 	template <class Function>
 	void Instance::visitChildren(Function function) const
 	{
@@ -651,7 +652,8 @@ namespace RBX
 			radius = d * 0.5f;
 		}
 
-		// INFERRED: original Decal::getMaterial reads writable global 0x009326f8 (confirmed by original data-reference scan).
+		// INFERRED: original Decal::getMaterial reads writable global 0x009326f8 (confirmed by original data-reference
+		// scan).
 
 		// Loads the texture content and builds its material when invalid.
 		G3D::ReferenceCountedPointer<RenderBase::MaterialBase> Texture::getMaterial()

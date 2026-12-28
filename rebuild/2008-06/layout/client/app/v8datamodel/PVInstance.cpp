@@ -235,7 +235,8 @@ namespace RBX
 		}
 	}
 
-	// empty body; member teardown gives it: legacyOffset (scoped_ptr +0x19c), TopPVController (+0x170), then Instance::~Instance 0055a540. INFERRED: no explicit statements needed.
+	// empty body; member teardown gives it: legacyOffset (scoped_ptr +0x19c), TopPVController (+0x170), then
+	// Instance::~Instance 0055a540. INFERRED: no explicit statements needed.
 	PVInstance::~PVInstance() {}
 
 	// Walks up to the outermost placeable parent.

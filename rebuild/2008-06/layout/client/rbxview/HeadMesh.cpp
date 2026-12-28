@@ -138,7 +138,7 @@ namespace RBX
 		}
 
 		// Builds the bevelled head mesh with the face decal on the given side.
-		// INFERRED: constructor identity from original HeadMesh factory call and unique exact body.
+		// INFERRED: constructor identified from the HeadMesh factory call.
 		HeadMesh::HeadMesh(const G3D::Vector3& size, NormalId decalFace)
 		{
 			float bevel = std::min(size.x, size.z) * 0.25f;

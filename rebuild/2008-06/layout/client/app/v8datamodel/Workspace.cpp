@@ -930,7 +930,7 @@ namespace RBX
 	}
 
 	// Selects the decal and switches to the decal placement tool.
-	// @005a3d40 (205 B; INFERRED name startDecalDrag, later Roblox
+	// INFERRED: name startDecalDrag.
 	void Workspace::startDecalDrag(Decal* decal)
 	{
 		ServiceClient<Selection> selection(this);

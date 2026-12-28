@@ -77,7 +77,8 @@ namespace RBX
 			if (result.isNull())
 			{
 				result = RenderBase::createMaterial();
-				// INFERRED: the 2008 body reads the filtered copy (004f1b98 / 004f1bc5 load +0x30 / +0x34, not the arguments).
+				// INFERRED: the 2008 body reads the filtered copy (004f1b98 / 004f1bc5 load +0x30 / +0x34, not the
+				// arguments).
 				if (filteredAttributes.transparency == 1.0f)
 				{
 					result->appendEmptyLevel();

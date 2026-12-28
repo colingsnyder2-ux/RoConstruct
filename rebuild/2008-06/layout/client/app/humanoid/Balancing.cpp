@@ -16,7 +16,7 @@ namespace RBX
 		// Computes a damped corrective torque from torso tilt and spin and applies it to the root body.
 		void Balancing::onComputeForce(float)
 		{
-			// INFERRED: three unused locals the original frame needs to match.
+			// INFERRED: three unused locals.
 			float unused0 = 0;
 			float unused1 = 0;
 			float unused2 = 0;

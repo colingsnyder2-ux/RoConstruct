@@ -4,8 +4,8 @@
 #include "humanoid/Humanoid2008.h"
 #include "AppDraw/DrawAdorn.h"
 #include "Network/Players.h" // findLocalCharacter 0049aca0 (getLocalHumanoidFromContext 005d9bb0)
-#include "v8datamodel/Workspace.h"    // native (read only): getWorldIfInWorkspace 005a3390, findWorkspace 005a3380
-#include "v8datamodel/Teams.h" // native (read only): getTeamColorForHumanoid 005d6180
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/Teams.h"
 #include "util/Color.h"        // Color::lightGreen 005d7560
 #include "reflection/reflection.inl"
 #include "v8datamodel/ForceField.h"
@@ -666,7 +666,8 @@ namespace RBX
 		}
 	}
 
-	// Joins the limbs and head to the torso. The character test copies getCharacterFromHumanoid's body (INFERRED: inlined).
+	// Joins the limbs and head to the torso. The character test copies getCharacterFromHumanoid's body (INFERRED:
+	// inlined).
 	void Humanoid::buildJoints()
 	{
 		ModelInstance* character = this ? dynamic_cast<ModelInstance*>(getParent()) : NULL;
@@ -1020,7 +1021,9 @@ namespace RBX
 			{
 				if (Body* root = (*reinterpret_cast<Body* const*>(reinterpret_cast<const char*>(body) + 0x10)))
 				{
-					G3D::Vector3 look = (root->getPV(), *reinterpret_cast<const PV*>(reinterpret_cast<const char*>(root) + 0x94)).position.lookVector();
+					G3D::Vector3 look =
+						(root->getPV(), *reinterpret_cast<const PV*>(reinterpret_cast<const char*>(root) + 0x94))
+							.position.lookVector();
 					look.y = 0.0f;
 
 					look.unitize();

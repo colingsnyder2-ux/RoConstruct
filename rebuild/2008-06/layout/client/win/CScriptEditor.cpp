@@ -9,7 +9,7 @@
 
 namespace RBX
 {
-	// INFERRED: marshal 00465110 copies the 8-byte PropertyChanged argument inline, loading both dwords before
+	// INFERRED: inline copies of the PropertyChanged argument.
 	inline Reflection::Property::Property(const Property& other) : ConstProperty(other) {}
 
 	inline PropertyChanged::PropertyChanged(const PropertyChanged& other)

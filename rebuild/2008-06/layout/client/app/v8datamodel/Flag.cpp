@@ -127,6 +127,7 @@ namespace RBX
 	}
 }
 
-// INFERRED: BoundProp<TextureId,1> at 0x97bf20 (vptr +0, owned pointer +0x18), reset to vtable 0x80b730; raw extern slots, no header declares it.
+// INFERRED: BoundProp<TextureId,1> at 0x97bf20 (vptr +0, owned pointer +0x18), reset to vtable 0x80b730; raw extern
+// slots, no header declares it.
 
 // INFERRED: walks parent chain to first ancestor castable to FoundNode, returns fn_0045de20(it)

@@ -10,7 +10,8 @@ namespace RBX
 	{
 		std::string originalAssetFolder(); // 0055c4c0
 	}
-	// testImage body here is INFERRED from the three size-compare throws in 005eaef0 (width, height, channels vs the first image).
+	// testImage body here is INFERRED from the three size-compare throws in 005eaef0 (width, height, channels vs the
+	// first image).
 
 	// Loads an image and checks it matches the first face's size and channels.
 	static std::string testImage(const std::string& fileName, const G3D::GImage& first)

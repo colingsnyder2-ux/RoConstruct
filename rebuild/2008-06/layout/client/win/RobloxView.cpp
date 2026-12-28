@@ -191,7 +191,8 @@ void CRobloxView::OnEndPrinting(CDC* pDC, CPrintInfo* pInfo) {}
 void CRobloxView::OnDraw(CDC* pDC) {}
 
 // Posts an update when network services appear and listens for chat filter changes on Players.
-// INFERRED: source shape mirrors 00459d60; the 0045a030 disassembly has the same compares, post and addListener (0x4218a0).
+// INFERRED: source shape mirrors 00459d60; the 0045a030 disassembly has the same compares, post and addListener
+// (0x4218a0).
 void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceAdded event)
 {
 	if (event.service->getClassName() == "NetworkClient" || event.service->getClassName() == "Players")
@@ -581,7 +582,7 @@ void ToggleIDEModeVerb::doIt(RBX::IDataState*)
 // Shows or hides the web toolbox pane.
 void CRobloxView::showToolbox(bool show, bool notify)
 {
-	bool shown = toolboxPane != 0; // INFERRED: bool local keeps the compare in dl (004596b5), no movzx
+	bool shown = toolboxPane != 0;
 	if (show == shown)
 		return;
 	if (show)
@@ -622,7 +623,8 @@ void CRobloxView::onEvent(const RBX::ServiceProvider*, RBX::ServiceRemoving even
 	}
 }
 
-// n80/n81: CXTPDockingPaneTabbedContainer::IsTitleVisible cut; provider is libraries/xtp/Source/DockingPane/XTPDockingPaneTabbedContainer.cpp (XTP lib member)
+// n80/n81: CXTPDockingPaneTabbedContainer::IsTitleVisible cut; provider is
+// libraries/xtp/Source/DockingPane/XTPDockingPaneTabbedContainer.cpp (XTP lib member)
 
 namespace RBX
 {

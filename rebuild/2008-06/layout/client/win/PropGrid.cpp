@@ -876,7 +876,7 @@ void CPropGrid::addProperty(
 {
 	if (property->owner != *descriptor)
 		return;
-	// INFERRED: inline bIsPublic test (bit 0 of the byte at +0x10, 00440e64), the same codegen analog as
+	// INFERRED: inline bIsPublic test (bit 0 of the byte at +0x10).
 	if (!(reinterpret_cast<const unsigned char*>(property)[0x10] & 1))
 		return;
 

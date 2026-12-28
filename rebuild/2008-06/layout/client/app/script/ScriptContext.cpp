@@ -176,7 +176,7 @@ void ScriptContext::startScript(boost::shared_ptr<Script> script)
 
 	Lua::ScopedPopper popper(globalState, 1);
 
-	// INFERRED: the target inlines ScriptContext::sandboxThread here
+	// INFERRED: inline copy of ScriptContext::sandboxThread
 	lua_newtable(thread);
 	lua_newtable(thread);
 	lua_pushliteral(thread, "__index");
@@ -894,7 +894,8 @@ void ScriptContext::openState()
 {
 	if (!globalState)
 	{
-		// INFERRED: dead debug-API references kept by the original (target tests a global flag, then calls each with NULLs)
+		// INFERRED: dead debug-API references kept by the original (target tests a global flag, then calls each with
+		// NULLs)
 		if (vvvvv)
 		{
 			lua_getstack(NULL, NULL, NULL);
@@ -987,7 +988,8 @@ void ScriptContext::openState()
 		Lua::Enums::declareAllEnums(globalState);
 		yieldEvent.reset(new Lua::YieldingThreads(this));
 
-		// INFERRED: target tests the member at +0x1cc (exeThread in script/ScriptContext.h) and calls lua_sethook(L, hook 005ae230, LUA_MASKCOUNT, 1000)
+		// INFERRED: target tests the member at +0x1cc (exeThread in script/ScriptContext.h) and calls lua_sethook(L,
+		// hook 005ae230, LUA_MASKCOUNT, 1000)
 		if (exeThread)
 			lua_sethook(globalState, ScriptContext::scriptHook, LUA_MASKCOUNT, 1000);
 	}
@@ -1008,7 +1010,8 @@ void RBX::ScriptContext::onChangedScriptEnabled(const Reflection::PropertyDescri
 		startPendingScripts();
 }
 
-// INFERRED: caller (CRobloxTreeCtrl::OnLButtonDblClk) declares the result as shared_ptr<Instance>; Script* converts implicitly.
+// INFERRED: caller (CRobloxTreeCtrl::OnLButtonDblClk) declares the result as shared_ptr<Instance>; Script* converts
+// implicitly.
 
 namespace RBX
 {

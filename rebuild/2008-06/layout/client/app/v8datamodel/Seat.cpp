@@ -18,7 +18,8 @@ namespace RBX
 			seatTouched.disconnect();
 
 		if (newProvider)
-			seatTouched = PartInstance::event_Touched.connect(this, boost::bind(&Seat::onEvent_seatTouched, this, _1), 10);
+			seatTouched =
+				PartInstance::event_Touched.connect(this, boost::bind(&Seat::onEvent_seatTouched, this, _1), 10);
 	}
 
 	Seat::Seat()
@@ -47,7 +48,7 @@ namespace RBX
 	// Positions the torso on the seat and welds it there.
 	void Seat::seatCharacter(Humanoid* humanoid)
 	{
-		G3D::CoordinateFrame seatCoord = getCoordinateFrame(); // INFERRED: copy kept by the target (never read)
+		G3D::CoordinateFrame seatCoord = getCoordinateFrame(); // INFERRED: never read
 
 		G3D::CoordinateFrame C0;
 		C0.lookAt(G3D::Vector3(0.0f, -1.0f, 0.0f), G3D::Vector3(0.0f, 0.0f, -1.0f));
@@ -61,7 +62,8 @@ namespace RBX
 		G3D::CoordinateFrame torsoCoord = seatWeld * C1.inverse();
 
 		Primitive* torsoPrim = humanoid->getTorsoPrimitive();
-		Primitive* root = AssemblyLayout::getRootPrimitive(torsoPrim->getAssembly()); // getRootClump()->getRootPrimitive()
+		// getRootClump()->getRootPrimitive()
+		Primitive* root = AssemblyLayout::getRootPrimitive(torsoPrim->getAssembly());
 		if (root == torsoPrim)
 		{
 			torsoPrim->setCoordinateFrame(torsoCoord);
@@ -75,7 +77,7 @@ namespace RBX
 			root->setVelocity(Velocity::zero());
 		}
 
-		// INFERRED: both products are computed and discarded by the target (a compiled-out consistency check).
+		// INFERRED: both products are discarded (a compiled-out consistency check).
 		G3D::CoordinateFrame seatWeldCoord = getCoordinateFrame() * C0;
 		G3D::CoordinateFrame torsoWeldCoord = torsoPrim->getCoordinateFrame() * C1;
 
@@ -102,7 +104,8 @@ namespace RBX
 					humanoidSeated.disconnect();
 					seatCharacter(humanoid);
 					humanoid->setSit(true);
-					humanoidSeated = Humanoid::event_Seated.connect(humanoid, boost::bind(&Seat::onEvent_humanoidSeated, this, _1), 10);
+					humanoidSeated = Humanoid::event_Seated.connect(
+						humanoid, boost::bind(&Seat::onEvent_humanoidSeated, this, _1), 10);
 				}
 			}
 		}

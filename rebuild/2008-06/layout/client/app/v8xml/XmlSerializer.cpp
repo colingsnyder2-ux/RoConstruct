@@ -3,7 +3,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8xml/XmlSerializer.h"
 #include "AppUnit58C/base64.hpp"
-#include "util/ContentProvider.h" // parse (0058f6c0) calls registerImageContent/MD5Hasher::convertToLegacyHash, serializeNode calls getContent
+// parse (0058f6c0) calls registerImageContent/MD5Hasher::convertToLegacyHash, serializeNode calls getContent
+#include "util/ContentProvider.h"
 #include "util/ImageContent.h"
 
 static bool whitespaces[256] = {

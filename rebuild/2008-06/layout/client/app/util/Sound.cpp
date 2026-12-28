@@ -25,7 +25,8 @@ namespace RBX
 		void logFmodResult(FMOD_RESULT result);
 		void checkFmodResult(FMOD_RESULT result);
 
-		// INFERRED: name. 005bc6c0 is the stdcall FMOD channel callback (ret 0x14) registered by playSound; it reads the
+		// INFERRED: name. 005bc6c0 is the stdcall FMOD channel callback (ret 0x14) registered by playSound; it reads
+		// the
 		FMOD_RESULT F_CALLBACK soundChannelCallback(FMOD_CHANNEL* channel, FMOD_CHANNEL_CALLBACKTYPE type, int command,
 		    unsigned int commanddata1, unsigned int commanddata2);
 
@@ -292,8 +293,9 @@ namespace RBX
 			{
 				checkFmodResult(FMOD::System_Create(&system));
 				checkFmodResult(system->getVersion(&fmod_version));
-				if (fmod_version <
-				    0x41406) // INFERRED: FMOD_VERSION of the 4.14.06 SDK the client linked (cmp [edi], 0x41406 at 005ba0e6); the tree header says 4.08.08
+				// INFERRED: FMOD_VERSION of the 4.14.06 SDK the client linked (cmp [edi], 0x41406 at 005ba0e6);
+				// the tree header says 4.08.08.
+				if (fmod_version < 0x41406)
 					throw std::runtime_error("Incorrect FMODEX DLL version");
 				int driver = -1;
 				logFmodResult(system->getDriver(&driver));
@@ -417,7 +419,8 @@ namespace RBX
 
 		// INFERRED: names. 005b87a0 logs a failed FMOD result through StandardOut (no throw); 005b6fe0 formats the same
 
-		// INFERRED: name. 005bc6c0 is the stdcall FMOD channel callback (ret 0x14) registered by playSound; it reads the
+		// INFERRED: name. 005bc6c0 is the stdcall FMOD channel callback (ret 0x14) registered by playSound; it reads
+		// the
 		FMOD_RESULT F_CALLBACK soundChannelCallback(FMOD_CHANNEL* channel, FMOD_CHANNEL_CALLBACKTYPE type, int command,
 		    unsigned int commanddata1, unsigned int commanddata2);
 
@@ -462,7 +465,8 @@ namespace RBX
 		static Reflection::PropDescriptor<SoundChannel, bool> isPausedProperty(
 		    "IsPaused", "Data", &SoundChannel::isPaused, NULL, Reflection::PropertyDescriptor::UI);
 
-		// 005bc610 (INFERRED name, see SoundChannel.h): sound enabled (SoundService::soundDisabled 00976fc9, the channel
+		// 005bc610 (INFERRED name, see SoundChannel.h): sound enabled (SoundService::soundDisabled 00976fc9, the
+		// channel
 
 		// Logs and throws if an FMOD call failed.
 		// INFERRED name: FMOD_ErrorString.

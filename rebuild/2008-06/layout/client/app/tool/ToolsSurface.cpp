@@ -107,7 +107,6 @@ namespace RBX
 	// Draws the selection outline around the hovered target.
 	void ModelTool::render3dAdorn(Adorn* adorn)
 	{
-		// Rejected: the dynamic_cast alone (no explicit target test) drops the original's leading null check (49 of 53 B).
 		if (target)
 			if (IRenderable* renderable = dynamic_cast<IRenderable*>(target.get()))
 				renderable->render3dSelect(adorn, SELECT_NORMAL);

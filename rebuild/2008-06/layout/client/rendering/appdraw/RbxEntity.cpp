@@ -19,7 +19,7 @@ namespace Ogre
 #include <OgreCamera.h>
 #include <OgreTechnique.h>
 
-// INFERRED names; initial values and references match original shadow settings. Original runtime writers still require integration.
+// INFERRED names. Shadow settings; nothing here writes them.
 bool nativeShadowThrottle = true; // 00962f64
 int nativeShadowMode = 2;         // 00962f68
 float nativeLodLowMs = 50.0f;     // 00962f6c
@@ -140,8 +140,7 @@ namespace Ogre
 			oldFar = camera->getFarClipDistance();
 			camera->setFarClipDistance(farDistance);
 		}
-		// Native point-light branch only assigns these on its visible-volume paths.
-		// The native sphere-outside-camera path leaves both variables untouched.
+		// a sphere outside the camera leaves both untouched.
 		bool lightVisible;
 		const PlaneBoundedVolumeList* volumes;
 		if (light->getType() == Light::LT_DIRECTIONAL)

@@ -159,7 +159,8 @@ inline bool RBX::Reflection::TypedPropertyDescriptor<RBX::BrickColor>::equalValu
 
 namespace RBX
 {
-	// INFERRED: Workspace has no default constructor (Workspace(IDataState*)); create<Workspace>() can only find the existing one.
+	// INFERRED: Workspace has no default constructor (Workspace(IDataState*)); create<Workspace>() can only find the
+	// existing one.
 	template<>
 	Workspace* ServiceProvider::create<Workspace>() const
 	{

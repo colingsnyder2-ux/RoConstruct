@@ -286,7 +286,8 @@ namespace RBX
 	    &RunService::pause, "Pause", Reflection::FunctionDescriptor::NeedTrustedCaller);
 	static Reflection::BoundFuncDesc<RunService, void(), 0> resetFunction(
 	    &RunService::reset, "Reset", Reflection::FunctionDescriptor::NeedTrustedCaller);
-	// INFERRED: 0x7f2830 is the RunStateOwner.cpp initializer of the single exported RunService::event_Heartbeat (object 00973b40, ctor 00556960,
+	// INFERRED: 0x7f2830 is the RunStateOwner.cpp initializer of the single exported RunService::event_Heartbeat
+	// (object 00973b40, ctor 00556960,
 	Reflection::SignalDesc<RunService, void(float)> RunService::event_Heartbeat("Heartbeat", "interval");
 	Reflection::SignalDesc<RunService, void(float, float)> RunService::event_Stepped("Stepped", "time", "step");
 }

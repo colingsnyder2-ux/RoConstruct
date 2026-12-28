@@ -129,8 +129,7 @@ void CLuaHtmlView::unbindAll()
 	binders.clear();
 }
 
-// shared `return false` tail, HRESULT hr locals). Rejected earlier: early-return chain (540 B), `!= S_OK`
-// return false / return true (547 B), one combined && condition (467 B).
+// Reports whether two interface pointers refer to the same COM object.
 bool CLuaHtmlView::isSameObject(IUnknown* first, IUnknown* second)
 {
 	CComPtr<IUnknown> firstUnknown;

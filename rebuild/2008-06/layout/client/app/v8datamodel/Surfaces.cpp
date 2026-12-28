@@ -45,7 +45,8 @@ namespace RBX
 			    Type::singleton<Controller::InputType>().tag.name.c_str()));
 		}
 
-		// The same specialization as util/ControllerInputTypeType.h, which cannot be included here: its util/Controller.h
+		// The same specialization as util/ControllerInputTypeType.h, which cannot be included here: its
+		// util/Controller.h
 		// redefines the RBX::Controller that v8world/Controller.h already declares through PartInstance.h.
 
 		template <>
@@ -305,7 +306,8 @@ namespace RBX
 			return false;
 		}
 
-		// INFERRED: slots 16/17 (original 18-slot vtable; same pair as EnumPropDescriptor): 005edb80/005ee550 getEnumItem, 005ee970/005ee860 setStringValue(Name)
+		// INFERRED: slots 16/17 (original 18-slot vtable; same pair as EnumPropDescriptor): 005edb80/005ee550
+		// getEnumItem, 005ee970/005ee860 setStringValue(Name)
 		virtual const Reflection::EnumDescriptor::Item* getEnumItem(const Reflection::DescribedBase* instance) const
 		{
 			return Reflection::EnumDesc<Enum>::singleton().convertToItem(getValue(instance));
@@ -347,7 +349,7 @@ namespace RBX
 		getset->setValue(instance, value.get<Enum>());
 	}
 
-	// (desc_Legacy<face>); the name strings ("Top", "Bottom", "Back", "Front", "Right", "Left") are the target's.
+	// (desc_Legacy<face>); the name strings are "Top", "Bottom", "Back", "Front", "Right" and "Left".
 	static SurfaceDescriptor<NORM_Y> desc_LegacyTop("Top");
 	static SurfaceDescriptor<NORM_Y_NEG> desc_LegacyBottom("Bottom");
 	static SurfaceDescriptor<NORM_X_NEG> desc_LegacyLeft("Back");

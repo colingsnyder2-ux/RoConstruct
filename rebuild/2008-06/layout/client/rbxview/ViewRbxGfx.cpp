@@ -30,7 +30,9 @@
 
 static const char* const imageExtensions[] = {"JPG", "BMP", "TGA", "PCX", "ICO", "PNG", "PPM", "PPM"};
 static const char materialTemplate[] =
-    "material %s\n{\n\ttechnique\n\t{\n\t\tpass\n\t\t{\n\t\t\tlighting off\n\t\t\tdepth_write off\n\t\t\ttexture_unit\n\t\t\t{\n\t\t\t\tcubic_texture %s %s %s %s %s %s separateUV\n\t\t\t\ttex_address_mode clamp\n\t\t\t}\n\t\t}\n\t}\n}\n";
+	"material %s\n{\n\ttechnique\n\t{\n\t\tpass\n\t\t{\n\t\t\tlighting off\n\t\t\tdepth_write "
+	"off\n\t\t\ttexture_unit\n\t\t\t{\n\t\t\t\tcubic_texture %s %s %s %s %s %s separateUV\n\t\t\t\ttex_address_mode "
+	"clamp\n\t\t\t}\n\t\t}\n\t}\n}\n";
 
 // Sets the skybox textures from Lighting's Sky or the default sky.
 void RBX::ViewNew::ViewRbxGfx::updateSkybox(Ogre::VisualEngine* engine)
@@ -59,7 +61,6 @@ void RBX::ViewNew::ViewRbxGfx::updateSkybox(Ogre::VisualEngine* engine)
 	}
 	try
 	{
-		// Nullable create-service receiver is inlined at each call in the target.
 		filenames[0] =
 		    ServiceProvider::create<ContentProvider>(static_cast<ServiceProvider*>(dataModel.get()))->getFile(front);
 		filenames[1] =
@@ -119,7 +120,7 @@ void RBX::ViewNew::ViewRbxGfx::updateSkybox(Ogre::VisualEngine* engine)
 	{
 		Ogre::MaterialManager::getSingleton().parseScript(stream, "General");
 		Ogre::MaterialPtr material(Ogre::MaterialManager::getSingleton().getByName(materialName));
-		// Target assigns a native string at scene-manager extension +8bbc.
+		// Writes a string at scene-manager extension +8bbc.
 		static_cast<Ogre::RbxSceneManager*>(engine->sceneManager)->mRbxSkyName =
 		    LDraw2Lua::originalAssetFolder() + "Sky\\";
 		engine->sceneManager->setSkyBox(true, materialName, 2700.0f);
@@ -189,8 +190,10 @@ namespace RBX
 		// Loads the shared part textures.
 		MaterialFactory::MaterialFactory(G3D::TextureManager* textureManager)
 		{
-			surfacesTexture = createPartTexture(textureManager, LDraw2Lua::resolveMapPath("textures\\surfaces.png"), true);
-			fileMeshTexture = createPartTexture(textureManager, LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), false);
+			surfacesTexture =
+				createPartTexture(textureManager, LDraw2Lua::resolveMapPath("textures\\surfaces.png"), true);
+			fileMeshTexture =
+				createPartTexture(textureManager, LDraw2Lua::resolveMapPath("textures\\JohnTex.png"), false);
 			megaTexture = createStripTexture(textureManager, LDraw2Lua::resolveMapPath("textures\\SurfacesStrip.png"));
 		}
 	}
@@ -252,7 +255,8 @@ namespace RBX { namespace ViewNew {
 		    renderLibScene.reset();
 		    materialFactory.reset();
 		    textureManager.reset();
-		    ServiceProvider::find<Lighting>(dataModel.get()); // call 004b3380 (find; it calls findServiceByClassName 00572a90, and create 004b3870 calls it)
+			// call 004b3380 (find; it calls findServiceByClassName 00572a90, and create 004b3870 calls it)
+			ServiceProvider::find<Lighting>(dataModel.get());
 		    CylinderAlongXMesh::flushCache();
 		    SphereMesh::flushCache();
 		    PBBMesh::flushCache();

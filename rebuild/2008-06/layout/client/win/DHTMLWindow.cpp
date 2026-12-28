@@ -81,8 +81,8 @@ void Marshaller::OnFinalMessage(HWND)
 	delete this;
 }
 
-// register the application window class and create its MFC frame.
-void nativeInitializeCom()
+// Registers the ROBLOX window class and creates its MFC frame.
+void registerRobloxWindowClass()
 {
 	WNDCLASS windowClass;
 	windowClass.style = CS_HREDRAW | CS_VREDRAW;
@@ -237,7 +237,7 @@ static Reflection::BoundFuncDesc<DHTMLWindow, void(), 0> func_Unbind(
 static Reflection::SignalDesc<DHTMLWindow, void(std::string)> event_DocumentComplete(
     "DocumentComplete", "url");
 
-void nativeRegisterNames3()
+void acquireHtmlMarshaller()
 {
 	htmlMarshaller = acquireMarshaller();
 }

@@ -13,8 +13,7 @@ double getLocalTimeOfDay()
 	return (time.wHour * 60 + time.wMinute) * 60 + time.wMilliseconds * 0.001f;
 }
 
-// PARKED: 225 B vs 233 B. Target loads getStringValue(), name c_str(), category and value into registers before pushing the format arguments.
-// Rejected: inline args (225), named locals in that order (231), value in a named std::string (227). INFERRED: name is cdecl, ConstProperty by value.
+// INFERRED: name is cdecl and takes ConstProperty by value.
 void logProperty(RBX::Reflection::ConstProperty property)
 {
 	if (property.getDescriptor().hasStringValue())

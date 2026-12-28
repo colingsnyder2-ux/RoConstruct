@@ -77,7 +77,8 @@ void CWorkspace::FinalRelease()
 	cleanup();
 }
 
-// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by /OPT:REF)
+// INFERRED: VS2008 C2770 on explicit ctor instantiation; implicit instantiation via unreferenced helper (dropped by
+// /OPT:REF)
 
 void CWorkspace::onEvent(const RBX::Workspace*, RBX::DrawChanged)
 {
@@ -112,12 +113,11 @@ void __cdecl f(void* a, void* b)
 	fn(b, p[1], p[2]);
 }
 
-// boost machinery instantiated for the functor whose typeid the binary names here
-
 // Writes an XML tree to a stream with content embedded.
 HRESULT CWorkspace::write(XmlElement* element, std::ostream& stream)
 {
-	// INFERRED: 0046b860 numbers the writer's cleanup 1, not 0, so an object with a destructor came first in code the compiler
+	// INFERRED: 0046b860 numbers the writer's cleanup 1, not 0, so an object with a destructor came first in code the
+	// compiler
 	// dropped, such as a compiled-out check or log line.
 	if (false)
 	{
