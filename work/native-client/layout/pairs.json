@@ -552,5 +552,6 @@
  "?wrapMouseFullScreen@@YAXABVVector2@G3D@@AAV12@10@Z": "0046a130",
  "?wrapMouseWindowed@@YAXABVVector2@G3D@@AAV12@10@Z": "0046a1b0",
  "?write@DeleteInstanceItem@Replicator@Network@RBX@@UAEXAAVBitStream@RakNet@@@Z": "004b47b0",
- "?writePhysicsSnapshot@PhysicsSender@Network@RBX@@AAE_NAAVBitStream@RakNet@@ABUPartItem@123@@Z": "004ca980"
+ "?writePhysicsSnapshot@PhysicsSender@Network@RBX@@AAE_NAAVBitStream@RakNet@@ABUPartItem@123@@Z": "004ca980",
+ "?setPixel@G3D@@YAXAAVGImage@1@HHVColor4uint8@1@@Z": "0050d3a0"
 }
