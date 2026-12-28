@@ -1,6 +1,5 @@
 libraries_crt___ftol2_sse.cpp.obj
-client_app_util_StdOstreamInsert.cpp.obj
-client_win_CLuaHtmlView.cpp.obj
+client_win_LuaHtmlView.cpp.obj
 client_app_humanoid_Freefall.cpp.obj
 client_win_LDraw2RobloxMapRoot.cpp.obj
 client_win_ObjectBrowser.cpp.obj
@@ -49,7 +48,7 @@ client_rbxview_BrickMesh.cpp.obj
 client_rendering_renderlib_MeshAlg.cpp.obj
 client_app_v8tree_Instance.cpp.obj
 client_network_PhysicsSender.cpp.obj
-client_win_CRobloxDoc.cpp.obj
+client_win_RobloxDoc.cpp.obj
 client_win_PropGrid.cpp.obj
 client_rendering_g3d_glg3dcpp_GFont.cpp.obj
 client_rbxview_ViewNewPartMesh.cpp.obj
@@ -64,7 +63,7 @@ client_rendering_rbxogre_OgreVisualEngine.cpp.obj
 client_app_v8world_Contact.cpp.obj
 client_app_v8world_ContactManager.cpp.obj
 client_win_MainFrm.cpp.obj
-client_win_CRobloxReportView.cpp.obj
+client_win_RobloxReportView.cpp.obj
 client_win_SaveToRobloxDialog.cpp.obj
 client_win_WebToolbox.cpp.obj
 libraries_jpeg_jmemmgr.cpp.obj
@@ -117,7 +116,7 @@ libraries_boost_libs_regex_src_cpp_regex_traits.cpp.obj
 libraries_boost_libs_date_time_src_gregorian_greg_month.cpp.obj
 libraries_boost_libs_filesystem_src_operations.cpp.obj
 client_win_CObjectBrowserOnSize.cpp.obj
-client_win_CScriptEditor.cpp.obj
+client_win_ScriptEditor.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTButtonTheme_DrawButtonThemeBackground_2.cpp.obj
 libraries_xtp_Source_CommandBars_CXTDisabledButtonTheme.cpp.obj
 libraries_xtp_RobloxBuild_Common_CXTIconHandle.cpp.obj
@@ -143,7 +142,7 @@ libraries_xtp_RobloxBuild_CommandBars_XTPDockBar.cpp.obj
 libraries_xtp_RobloxBuild_PropertyGrid_XTPPropertyGridInplaceEdit.cpp.obj
 client_app_util_Boost.cpp.obj
 libraries_boost_libs_thread_src_mutex.cpp.obj
-client_win_CApp.cpp.obj
+client_win_App.cpp.obj
 client_app_util_Debug.cpp.obj
 client_app_util_Face.cpp.obj
 client_app_util_Guid.cpp.obj
@@ -164,8 +163,8 @@ client_app_v8datamodel_BodyMovers.cpp.obj
 libraries_boost_libs_regex_src_cregex.cpp.obj
 libraries_boost_libs_thread_src_recursive_mutex.cpp.obj
 libraries_boost_libs_thread_src_tss_hooks.cpp.obj
-client_win_CRobloxWnd.cpp.obj
-client_win_CSelectionCaption.cpp.obj
+client_win_RobloxWnd.cpp.obj
+client_win_SelectionCaption.cpp.obj
 client_app_v8datamodel_Camera.cpp.obj
 client_app_v8datamodel_ChangeHistoryService.cpp.obj
 client_app_v8datamodel_CharacterAppearance.cpp.obj
@@ -347,14 +346,14 @@ client_rendering_g3d_glg3dcpp_MD2Model.cpp.obj
 client_rendering_renderlib_TextureProxy.cpp.obj
 client_win_BrowserView.cpp.obj
 client_win_InsertObjectDialog.cpp.obj
-client_win_CInstanceExplorer.cpp.obj
-client_win_COutputView.cpp.obj
-client_win_CRobloxApp.cpp.obj
+client_win_InstanceExplorer.cpp.obj
+client_win_OutputView.cpp.obj
+client_win_RobloxApp.cpp.obj
 libraries_xtp_Source_CommandBars_CXTPCommandBar_ProcessSpecialKey.cpp.obj
 client_win_ChatPrompt.cpp.obj
 client_win_ChildFrm.cpp.obj
 client_win_DHTMLWindow.cpp.obj
-client_win_CWorkspace.cpp.obj
+client_win_Workspace.cpp.obj
 client_win_LDrawMapOperations.cpp.obj
 client_win_LDrawParser.cpp.obj
 client_win_LogManager.cpp.obj

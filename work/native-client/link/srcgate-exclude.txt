@@ -6,7 +6,6 @@ libraries_g3d_source_glg3dcpp_AutoRecover_004690c0.
 libraries_g3d_source_glg3dcpp_GLenumtostring.cpp.obj
 libraries_g3d_source_glg3dcpp_texture.cpp.obj
 libraries_jpeg_jdatasrc.cpp.obj
-libraries_mfc_atl_atlmfc_src_atl_Atl.cpp.obj
 # n246: 146 COFF-graph-verified safe dup-loser objs (-798 LNK4006)
 # n247: 7 all-trivial-win dup-loser objs (-48 LNK4006)
 # n248: 2 EH-only dup-loser objs (-14 LNK4006)
@@ -28,7 +27,6 @@ client_app_unclassified_YieldingThreads.cpp.
 client_app_unclassified_func_0048e620.cpp.
 client_app_unclassified_func_00492e00.cpp.
 client_app_util_ServiceProvider.cpp.
-libraries_mfc_atl_atlmfc_src_atl_CSimpleStringT_SetString.cpp.
 client_app_v8datamodel_AutoRecover_005e4c60.cpp.
 client_app_v8datamodel_HumanoidState__HumanoidState.cpp.
 client_app_v8datamodel_StringConverter_convertToValue.cpp.
@@ -46,7 +44,6 @@ client_rendering_rbxogre_func_006825b0.cpp.
 client_rendering_rbxogre_func_006892d0.cpp.
 libraries_crt_onexit.cpp.
 client_win_AutoRecover_00401000.cpp.
-libraries_mfc_atl_atlmfc_src_atl_CString_operatorPlus.cpp.
 libraries_boost_libs_iostreams_src_zlib.cpp.
 libraries_boost_libs_program_options_src_convert.cpp.
 libraries_boost_libs_program_options_src_options_description.cpp.
@@ -103,7 +100,6 @@ libraries_lua_LuaRobloxLtm.cpp.
 libraries_lua_LuaRobloxLundump.cpp.
 libraries_lua_LuaRobloxLzio.cpp.
 libraries_lua_Lvm.cpp.
-libraries_mfc_atl_atlmfc_src_atl_Atl.cpp.
 libraries_xtp_Source_CommandBars_XTPCommandBarAnimation.cpp.
 libraries_xtp_Source_CommandBars_XTPCommandBars.cpp.
 libraries_xtp_Source_CommandBars_XTPControlButton.cpp.
