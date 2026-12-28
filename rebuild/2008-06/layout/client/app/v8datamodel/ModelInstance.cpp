@@ -7,6 +7,7 @@
 #include "AppDraw/Draw.h"
 #include "tool/SurfaceTools.h"
 #include "v8datamodel/ChangeHistoryService.h"
+#include "v8tree/InstanceAncestry.h"
 
 namespace RBX
 {
@@ -229,21 +230,10 @@ namespace RBX
 		}
 	}
 
-	// Inlined, tail-recursive Instance::isDescendentOf.
-	static inline bool isDescendentOfInline(const Instance* instance, const Instance* ancestor)
-	{
-		const Instance* thisParent = instance->getParent();
-		if (ancestor == thisParent)
-			return true;
-		if (thisParent == NULL)
-			return false;
-		return thisParent->isDescendentOf(ancestor);
-	}
-
 	// Sets the primary part now, or remembers it until it becomes a descendant.
 	void ModelInstance::setPrimaryPart(PartInstance* set)
 	{
-		if (!set || isDescendentOfInline(set, this))
+		if (!set || set->isDescendentOf(this))
 		{
 			candidatePrimaryPart.reset();
 			updatePrimaryPart(set);

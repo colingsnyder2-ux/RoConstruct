@@ -141,23 +141,20 @@ namespace RBX
 			return 0;
 		}
 	}
-}
 
-static RBX::Reflection::BoundFuncDesc<RBX::Network::Client, void(int), 1> f_disconnect(
-    &RBX::Network::Client::disconnect, "Disconnect", "blockDuration", 3000,
-    RBX::Reflection::FunctionDescriptor::AnyCaller);
+	static Reflection::BoundFuncDesc<Network::Client, void(int), 1> f_disconnect(
+	    &Network::Client::disconnect, "Disconnect", "blockDuration", 3000,
+	    Reflection::FunctionDescriptor::AnyCaller);
 
-RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string, boost::shared_ptr<RBX::Instance>)>
-    RBX::Network::Client::event_ConnectionAccepted("ConnectionAccepted", "peer", "replicator");
+	Reflection::SignalDesc<Network::Client, void(std::string, boost::shared_ptr<Instance>)>
+	    Network::Client::event_ConnectionAccepted("ConnectionAccepted", "peer", "replicator");
 
-RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string)> RBX::Network::Client::event_ConnectionRejected(
-    "ConnectionRejected", "peer");
+	Reflection::SignalDesc<Network::Client, void(std::string)> Network::Client::event_ConnectionRejected(
+	    "ConnectionRejected", "peer");
 
-RBX::Reflection::SignalDesc<RBX::Network::Client, void(std::string, int, std::string)>
-    RBX::Network::Client::event_ConnectionFailed("ConnectionFailed", "peer", "code", "reason");
+	Reflection::SignalDesc<Network::Client, void(std::string, int, std::string)>
+	    Network::Client::event_ConnectionFailed("ConnectionFailed", "peer", "code", "reason");
 
-namespace RBX
-{
 	namespace Network
 	{
 		std::string API::version;

@@ -5,7 +5,6 @@
 #include "v8datamodel/Workspace.h"
 #include "AppUnit558_2008/InstanceDescendantRemoving2008.h"
 #include "v8xml/SerializerV2.h"
-#include "ErrorUploaderState.h"
 #include "util/GuidRegistry.h"
 #include "SelectionGroup.h"
 #include "v8datamodel/Teams.h"
@@ -19,6 +18,7 @@
 #include "InstanceGuidRegistry.h"
 #include "GlobalSettingsValues.h"
 #include "v8tree/ChildRemovedEvent.h"
+#include "v8tree/InstanceAncestry.h"
 
 namespace RBX
 {
@@ -106,23 +106,7 @@ namespace RBX
 	{
 		return children.read();
 	}
-}
 
-// Returns true if the given node is an ancestor of this one.
-bool RBX::Instance::isDescendentOf(RBX::Instance const* node) const
-{
-	Instance* p = parent;
-	while (node != p)
-	{
-		if (!p)
-			return false;
-		p = p->parent;
-	}
-	return true;
-}
-
-namespace RBX
-{
 	// Detaches and releases all children before destruction.
 	void Instance::predelete()
 	{
@@ -248,12 +232,7 @@ namespace RBX
 
 	const Reflection::RefPropDescriptor<Instance, Instance> Instance::propParent(
 	    "Parent", "Data", &Instance::getParent, &Instance::setParent, Reflection::PropertyDescriptor::UI);
-}
 
-ErrorUploader::data::data() {}
-
-namespace RBX
-{
 	GuidRegistry* guidRegistry = 0;
 	boost::once_flag guidRegistryInitialized = BOOST_ONCE_INIT;
 
@@ -401,20 +380,6 @@ namespace RBX
 		(*this)[key].push_back(shared_from(instance));
 	}
 
-	// Removes an instance from the selection grouped by class.
-	void SelectionGroup::remove(Instance* instance)
-	{
-		const Reflection::ClassDescriptor* key = &instance->getDescriptor();
-		iterator found = find(key);
-		if (found != end())
-		{
-			std::vector<boost::shared_ptr<Instance> >::iterator current =
-			    std::find(found->second.begin(), found->second.end(), shared_from(instance));
-			if (current != found->second.end())
-				found->second.erase(current);
-		}
-	}
-
 	std::string Instance::getClassNameStr() const
 	{
 		return getClassName().toString();
@@ -507,21 +472,6 @@ namespace RBX
 #pragma auto_inline(off)
 namespace RBX
 {
-	// Returns true if this is an ancestor of the given instance.
-	bool Instance::isAncestorOf(const Instance* descendent) const
-	{
-		if (descendent)
-		{
-			do
-			{
-				descendent = descendent->parent;
-				if (descendent == this)
-					return true;
-			} while (descendent);
-		}
-		return false;
-	}
-
 	// Notifies each new ancestor that a descendant was added.
 	void Instance::signalDescendentAdded(Instance* instance, Instance* beginParent, Instance* oldParent)
 	{
@@ -529,12 +479,8 @@ namespace RBX
 		{
 			if (p == oldParent)
 				break;
-			if (oldParent)
-			{
-				Instance* pp = oldParent->parent;
-				if (pp == p || p->isAncestorOf(pp))
-					break;
-			}
+			if (p->isAncestorOf(oldParent))
+				break;
 			p->onDescendentAdded(instance);
 		}
 
@@ -554,12 +500,8 @@ namespace RBX
 		{
 			if (p == newParent)
 				break;
-			if (newParent)
-			{
-				Instance* pp = newParent->parent;
-				if (pp == p || p->isAncestorOf(pp))
-					break;
-			}
+			if (p->isAncestorOf(newParent))
+				break;
 			p->onDescendentRemoving(instance);
 		}
 
@@ -573,20 +515,6 @@ namespace RBX
 }
 
 #pragma auto_inline(on)
-
-// True if every instance in the range can become a child without creating a cycle.
-bool RBX::Instance::canAcceptChildren(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
-    std::vector<boost::shared_ptr<Instance> >::const_iterator last)
-{
-	for (; first != last; ++first)
-	{
-		Instance* child = first->get();
-		if (!child || child->contains(this) || child->getParent() == this ||
-		    (!askAddChild(child) && !child->askSetParent(this)))
-			return false;
-	}
-	return true;
-}
 
 namespace RBX
 {
@@ -666,40 +594,13 @@ namespace RBX
 	// Returns true if this instance is an ancestor of the given one.
 	bool Instance::isAncestorOf2(boost::shared_ptr<Instance> descendent)
 	{
-		bool result;
-		if (!descendent)
-		{
-			result = false;
-		}
-		else
-		{
-			Instance* p = descendent->parent;
-			if (p == this)
-				result = true;
-			else
-				result = isAncestorOf(p);
-		}
-		return result;
+		return isAncestorOf(descendent.get());
 	}
 
 	// Returns true if this instance is a descendant of the given one.
 	bool Instance::isDescendentOf2(boost::shared_ptr<Instance> ancestor)
 	{
-		bool result;
-		Instance* p = parent;
-		if (ancestor.get() == p)
-		{
-			result = true;
-		}
-		else if (p)
-		{
-			result = p->isDescendentOf(ancestor.get());
-		}
-		else
-		{
-			result = false;
-		}
-		return result;
+		return isDescendentOf(ancestor.get());
 	}
 
 	boost::shared_ptr<Instance> Instance::findFirstChildByName2(std::string findName, bool recursive)

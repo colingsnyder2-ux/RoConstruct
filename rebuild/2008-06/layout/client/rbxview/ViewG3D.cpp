@@ -150,12 +150,9 @@ namespace RBX
 				sky = NULL;
 		}
 	}
-}
 
-template class std::vector<G3D::Vector3, std::allocator<G3D::Vector3> >;
+	template class std::vector<G3D::Vector3, std::allocator<G3D::Vector3> >;
 
-namespace RBX
-{
 	template <class T>
 	inline T* w0(T* p)
 	{

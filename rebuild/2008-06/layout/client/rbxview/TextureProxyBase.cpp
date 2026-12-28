@@ -41,22 +41,19 @@ namespace RBX
 			this->filename = filename;
 		}
 	}
-}
 
-template class G3D::ReferenceCountedPointer<RBX::RenderNew::TextureProxy>;
+	template class G3D::ReferenceCountedPointer<RenderNew::TextureProxy>;
 
-void RBX::TextureProxyBase::setIntProperty(int v)
-{
-	intProperty = v;
-}
+	void TextureProxyBase::setIntProperty(int v)
+	{
+		intProperty = v;
+	}
 
-void RBX::TextureProxyBase::setFloatProperty(float value)
-{
-	floatProperty = value;
-}
+	void TextureProxyBase::setFloatProperty(float value)
+	{
+		floatProperty = value;
+	}
 
-namespace RBX
-{
 	namespace RenderBase
 	{
 		// Creates a material for the current render mode.

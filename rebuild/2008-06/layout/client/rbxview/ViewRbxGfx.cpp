@@ -282,18 +282,15 @@ namespace RBX
 	ViewBase::ViewBase(boost::shared_ptr<DataModel> dataModel) : dataModel(dataModel), lightingValid(false) {}
 
 	ViewBase::~ViewBase() {}
-}
 
-// boost machinery instantiated for the functor whose typeid the binary names here
+	// boost machinery instantiated for the functor whose typeid the binary names here
 
-typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx, boost::shared_ptr<RBX::Instance> >,
-    boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > >
-    F;
+	typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, ViewNew::ViewRbxGfx, boost::shared_ptr<Instance> >,
+	    boost::_bi::list2<boost::_bi::value<ViewNew::ViewRbxGfx*>, boost::arg<1> > >
+	    F;
 
 #pragma float_control(pop)
 
-namespace RBX
-{
 	namespace ViewNew
 	{
 		float ViewRbxGfx::getShadingQuality() const

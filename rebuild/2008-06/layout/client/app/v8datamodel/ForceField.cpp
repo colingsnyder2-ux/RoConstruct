@@ -18,26 +18,23 @@ namespace RBX
 		static Reflection::ClassDescriptor descriptor(Instance::classDescriptor(), sForceField);
 		return descriptor;
 	}
-}
 
-using namespace RBX;
+	using namespace RBX;
 
-// bound with the adorn and cycle by render3dAdorn and applied to the parent and each descendant.
-static void renderPart(boost::shared_ptr<Instance> instance, Adorn* adorn, int cycle)
-{
-	if (PartInstance* part = dynamic_cast<PartInstance*>(instance.get()))
+	// bound with the adorn and cycle by render3dAdorn and applied to the parent and each descendant.
+	static void renderPart(boost::shared_ptr<Instance> instance, Adorn* adorn, int cycle)
 	{
-		if (part->getAlphaModifier() != 0.0f)
+		if (PartInstance* part = dynamic_cast<PartInstance*>(instance.get()))
 		{
-			float a = (cycle < 15 ? cycle : 30 - cycle) * (1.0f / 15.0f);
-			Draw::selectionBox(
-			    part->getPart(), adorn, G3D::Color4(a, 0.0f, 1.0f - a, 0.5f)); // 00676e00 (Draw.cpp, Color4 overload)
+			if (part->getAlphaModifier() != 0.0f)
+			{
+				float a = (cycle < 15 ? cycle : 30 - cycle) * (1.0f / 15.0f);
+				Draw::selectionBox(
+				    part->getPart(), adorn, G3D::Color4(a, 0.0f, 1.0f - a, 0.5f)); // 00676e00 (Draw.cpp, Color4 overload)
+			}
 		}
 	}
-}
 
-namespace RBX
-{
 	// Returns true if the instance has a force field as a direct child.
 	bool ForceField::hasForceField(Instance* instance)
 	{

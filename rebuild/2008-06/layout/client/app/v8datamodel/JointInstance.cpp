@@ -152,15 +152,12 @@ namespace RBX
 
 	// vendor JointInstance.cpp default constructor.
 	// INFERRED: base ctor (005e4010) is DescribedCreatable<Glue, JointInstance, sGlue>(Joint*).
-}
 
-static RBX::Reflection::RefPropDescriptor<RBX::JointInstance, RBX::PartInstance> prop_Part0("Part0", "Data",
-    &RBX::JointInstance::getPart0, &RBX::JointInstance::setPart0, RBX::Reflection::PropertyDescriptor::STANDARD);
-static RBX::Reflection::RefPropDescriptor<RBX::JointInstance, RBX::PartInstance> prop_Part1("Part1", "Data",
-    &RBX::JointInstance::getPart1, &RBX::JointInstance::setPart1, RBX::Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::RefPropDescriptor<JointInstance, PartInstance> prop_Part0("Part0", "Data",
+	    &JointInstance::getPart0, &JointInstance::setPart0, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::RefPropDescriptor<JointInstance, PartInstance> prop_Part1("Part1", "Data",
+	    &JointInstance::getPart1, &JointInstance::setPart1, Reflection::PropertyDescriptor::STANDARD);
 
-namespace RBX
-{
 	template<>
 	const Name& NonFactoryProduct<Instance, sJointInstance>::getClassName() const
 	{
@@ -200,12 +197,9 @@ namespace RBX
 	{
 		setName(sSnap);
 	}
-}
 
-const float toleranceBase = 1.0f;
+	const float toleranceBase = 1.0f;
 
-namespace RBX
-{
 	float Motor::getCurrentAngle() const { return static_cast<const MotorJoint*>(joint)->getCurrentAngle(); }
 	float Motor::getDesiredAngle() const { return static_cast<MotorJoint*>(joint)->desiredAngle; }
 
@@ -236,13 +230,10 @@ namespace RBX
 			raisePropertyChanged(prop_DesiredAngle);
 		}
 	}
-}
 
-static RBX::Reflection::PropDescriptor<RBX::Motor, float> prop_MaxVelocity("MaxVelocity", "Data",
-    &RBX::Motor::getMaxVelocity, &RBX::Motor::setMaxVelocity, RBX::Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<Motor, float> prop_MaxVelocity("MaxVelocity", "Data",
+	    &Motor::getMaxVelocity, &Motor::setMaxVelocity, Reflection::PropertyDescriptor::STANDARD);
 
-namespace RBX
-{
 	Motor::Motor(Joint* joint) : DescribedCreatable<Motor, JointInstance, sMotor>(joint) {}
 	float Motor::getMaxVelocity() const { return static_cast<MotorJoint*>(joint)->maxVelocity; }
 
@@ -280,17 +271,14 @@ namespace RBX
 	RotateP::RotateP() : DescribedCreatable<RotateP, JointInstance, sRotateP>(static_cast<Joint*>(new RotatePJoint()))
 	{
 	}
-}
 
-static RBX::Reflection::PropDescriptor<RBX::JointInstance, G3D::CoordinateFrame>
-	prop_C1("C1", "Data", &RBX::JointInstance::getC1, &RBX::JointInstance::setC1,
-    RBX::Reflection::PropertyDescriptor::STANDARD);
-static RBX::Reflection::PropDescriptor<RBX::JointInstance, G3D::CoordinateFrame>
-	prop_C0("C0", "Data", &RBX::JointInstance::getC0, &RBX::JointInstance::setC0,
-    RBX::Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<JointInstance, G3D::CoordinateFrame>
+		prop_C1("C1", "Data", &JointInstance::getC1, &JointInstance::setC1,
+	    Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<JointInstance, G3D::CoordinateFrame>
+		prop_C0("C0", "Data", &JointInstance::getC0, &JointInstance::setC0,
+	    Reflection::PropertyDescriptor::STANDARD);
 
-namespace RBX
-{
 	void JointInstance::setC0(const G3D::CoordinateFrame& value)
 	{
 		joint->setJointCoord(0, value);

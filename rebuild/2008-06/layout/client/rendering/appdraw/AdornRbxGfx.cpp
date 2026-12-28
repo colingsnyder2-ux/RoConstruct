@@ -402,13 +402,10 @@ namespace RBX
 	{
 		return new RenderNew::TextureProxy(filename);
 	}
-}
 
-static Ogre::MeshPtr adornCylinderMesh;
-static std::string adornMeshSuffix("c01adorn"); // 0097dad4 (orig string; distinct from quad suffix q0adorn at 0097da68)
+	static Ogre::MeshPtr adornCylinderMesh;
+	static std::string adornMeshSuffix("c01adorn"); // 0097dad4 (orig string; distinct from quad suffix q0adorn at 0097da68)
 
-namespace RBX
-{
 	// Packs a radius and center into a shader vector.
 	static inline void setSphereParam(Ogre::Vector4& p, float r, const Ogre::Vector3& c)
 	{

@@ -696,3 +696,16 @@ bool isToolboxVisible()
 	}
 	return true;
 }
+
+bool RBX::UserInputBase::isMovementKeyDown()
+{
+	return keyDown(SDLK_w) || keyDown(SDLK_s) || keyDown(SDLK_a) || keyDown(SDLK_d) || keyDown(SDLK_UP) ||
+	       keyDown(SDLK_DOWN) || keyDown(SDLK_LEFT) || keyDown(SDLK_RIGHT);
+}
+
+namespace RBX
+{
+	UserInputBase::UserInputBase() : currentCursor(NULL) {}
+
+	UserInputBase::~UserInputBase() {}
+}

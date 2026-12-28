@@ -12,19 +12,16 @@
 namespace RBX
 {
 	char sVisit[] = "Visit";
-}
 
-// INFERRED: security value 4 is pushed by the initializers 007f5ba0 / 007f5bd0 / 007f5c00; function.h names only 0 and
-// 1.
-static RBX::Reflection::BoundFuncDesc<RBX::Visit, void(std::string), 1> UploadUrlFunction(
-    &RBX::Visit::setUploadUrl, "SetUploadUrl", "url", (RBX::Reflection::FunctionDescriptor::Security)4);
-static RBX::Reflection::BoundFuncDesc<RBX::Visit, std::string(void), 0> getUploadUrl(
-    &RBX::Visit::getUploadUrl, "GetUploadUrl", (RBX::Reflection::FunctionDescriptor::Security)4);
-static RBX::Reflection::BoundFuncDesc<RBX::Visit, void(std::string, int), 2> desc_setPing(
-    &RBX::Visit::setPing, "SetPing", "pingUrl", "interval", (RBX::Reflection::FunctionDescriptor::Security)4);
+	// INFERRED: security value 4 is pushed by the initializers 007f5ba0 / 007f5bd0 / 007f5c00; function.h names only 0 and
+	// 1.
+	static Reflection::BoundFuncDesc<Visit, void(std::string), 1> UploadUrlFunction(
+	    &Visit::setUploadUrl, "SetUploadUrl", "url", (Reflection::FunctionDescriptor::Security)4);
+	static Reflection::BoundFuncDesc<Visit, std::string(void), 0> getUploadUrl(
+	    &Visit::getUploadUrl, "GetUploadUrl", (Reflection::FunctionDescriptor::Security)4);
+	static Reflection::BoundFuncDesc<Visit, void(std::string, int), 2> desc_setPing(
+	    &Visit::setPing, "SetPing", "pingUrl", "interval", (Reflection::FunctionDescriptor::Security)4);
 
-namespace RBX
-{
 	namespace
 	{
 		// INFERRED: file-local mirror of the Http layout; the original inlines its constructor and destructor.

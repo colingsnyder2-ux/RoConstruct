@@ -497,12 +497,9 @@ namespace RBX
 	}
 
 	template GuidItem<Instance>::~GuidItem();
-}
 
-RBX::GuidRegistry::GuidRegistry() : tree(), mutex() {}
+	GuidRegistry::GuidRegistry() : tree(), mutex() {}
 
-namespace RBX
-{
 	namespace Network
 	{
 		// Writes an instance ID only if its scope name is already in the dictionary.

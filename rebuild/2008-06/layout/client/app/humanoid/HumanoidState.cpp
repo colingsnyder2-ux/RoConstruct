@@ -18,6 +18,7 @@
 #include "v8datamodel/GameSettings.h"
 #include "Replicator.h"
 #include "v8tree/ServiceFind.h"
+#include "v8tree/InstanceAncestry.h"
 
 namespace RBX
 {
@@ -347,18 +348,6 @@ namespace RBX
 			return altitude;
 		}
 
-		// True if the instance is anywhere below the given ancestor.
-		static inline bool isInside(const Instance* instance, const Instance* ancestor)
-		{
-			Instance* thisParent = instance->getParent();
-			if (ancestor == thisParent)
-				return true;
-			if (thisParent)
-				return thisParent->isDescendentOf(ancestor);
-			else
-				return false;
-		}
-
 		// Checks for touching parts in a box just in front of the torso that could be climbed.
 		bool HumanoidState::climbableInFront(Adorn* adorn)
 		{
@@ -374,7 +363,7 @@ namespace RBX
 			for (int i = 0; i < count; ++i)
 			{
 				PartInstance* part = array14[i];
-				if (!isInside(part, character))
+				if (!part->isDescendentOf(character))
 				{
 					if (adorn)
 						Draw::selectionBox(part->getPart(), adorn, G3D::Color4(G3D::Color3::red()));

@@ -21,8 +21,6 @@
 #include "v8datamodel/Backpack.h"
 #include "v8datamodel/Hopper.h"
 
-RBX::StandardVerbs::~StandardVerbs() {}
-
 namespace RBX
 {
 	inline const G3D::Rect2D& RootInstance::getViewPort()
@@ -241,7 +239,12 @@ namespace RBX
 	}
 }
 
-void __cdecl collectSelection(XmlElement*, boost::shared_ptr<RBX::Instance>);
+// Appends the object's XML node to the tree.
+void __cdecl collectSelection(XmlElement* root, boost::shared_ptr<RBX::Instance> instance)
+{
+	if (XmlElement* node = instance->write())
+		root->addChild(node);
+}
 
 namespace RBX
 {
@@ -251,6 +254,21 @@ namespace RBX
 	}
 
 	// Throws when a network client that is not the server tries an edit command.
+	boost::shared_ptr<ModelInstance> Workspace::group(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
+	    std::vector<boost::shared_ptr<Instance> >::const_iterator last)
+	{
+		boost::shared_ptr<ModelInstance> result = Creatable<Instance>::create<ModelInstance>();
+		result->setParent(this);
+		for (; first != last; ++first)
+			(*first)->setParent(result.get());
+		return result;
+	}
+
+	boost::shared_ptr<Instance> Selection::back() const
+	{
+		return selection->size() > 0 ? selection->back() : boost::shared_ptr<Instance>();
+	}
+
 	static __declspec(noinline) void checkRunPermissions(Instance* instance)
 	{
 		if (Network::Client::clientIsPresent(instance, true) && !Network::Server::serverIsPresent(instance, true))

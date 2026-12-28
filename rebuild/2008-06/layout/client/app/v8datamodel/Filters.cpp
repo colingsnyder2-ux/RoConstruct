@@ -6,6 +6,7 @@
 #include "v8datamodel/ModelInstance.h"
 #include "Network/Players.h"
 #include "humanoid/Humanoid2008.h" // native Humanoid::getHeadFromCharacter 005d75a0 (PartByLocalCharacter 00660380)
+#include "v8tree/InstanceAncestry.h"
 
 namespace RBX
 {
@@ -31,8 +32,7 @@ namespace RBX
 		if (character && head)
 		{
 			const PartInstance* part = PartInstance::fromPrimitiveConst(testMe);
-			// character.get() here gives the same code with ecx and edx swapped in the return below
-			if (part->isDescendentOf(reinterpret_cast<ModelInstance* const&>(character)))
+			if (part->isDescendentOf(character.get()))
 				return head->getIsTransparent() ? HitTestFilter::IGNORE_PRIM : HitTestFilter::STOP_TEST;
 		}
 		return HitTestFilter::INCLUDE_PRIM;
@@ -53,11 +53,7 @@ namespace RBX
 		if (model)
 		{
 			const PartInstance* part = PartInstance::fromPrimitiveConst(testMe);
-			const Instance* ancestor = model.get();
-			const Instance* parent = part->getParent();
-			if (ancestor == parent || (parent && parent->isDescendentOf(ancestor)))
-				return HitTestFilter::IGNORE_PRIM;
-			if (!part->getCanCollide())
+			if (part->isDescendentOf(model.get()) || !part->getCanCollide())
 				return HitTestFilter::IGNORE_PRIM;
 		}
 		return HitTestFilter::INCLUDE_PRIM;

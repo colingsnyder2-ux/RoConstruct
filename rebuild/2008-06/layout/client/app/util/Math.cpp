@@ -866,12 +866,9 @@ namespace RBX
 	{
 		return std::max(std::max(fabs(x), fabs(y)), std::max(fabs(z), fabs(w)));
 	}
-}
 
 #pragma float_control(precise, on, push)
 
-namespace RBX
-{
 	namespace RenderBase
 	{
 		// True if every matrix entry is finite.

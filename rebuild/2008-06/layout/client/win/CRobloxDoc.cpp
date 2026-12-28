@@ -876,3 +876,5 @@ void CRobloxDoc::OnToolsExecuteScript()
 	if (dialog.DoModal() == IDOK)
 		loadFile((const char*)dialog.GetPathName());
 }
+
+RBX::StandardVerbs::~StandardVerbs() {}

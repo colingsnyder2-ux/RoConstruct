@@ -16,6 +16,7 @@
 #include "v8world/AssemblyLayout.h"
 #include "v8world/Joints2008.h"
 #include "v8datamodel/Backpack.h"
+#include "v8tree/InstanceAncestry.h"
 
 namespace RBX
 {
@@ -58,9 +59,7 @@ namespace RBX
 				item.motorAngles[i] = angle;
 			}
 
-			// The first level is spelled out here: the native Instance.h only declares it out of line.
-			Instance* parent;
-			if (character && part && (character == (parent = part->getParent()) || (parent && parent->isDescendentOf(character))))
+			if (character && part && part->isDescendentOf(character))
 			{
 				interval = 0.0;
 			}

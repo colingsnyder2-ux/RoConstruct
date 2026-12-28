@@ -492,12 +492,9 @@ namespace RBX
 			return shadowSurface.dropShadowGeometry;
 		}
 	}
-}
 
 #pragma float_control(precise, on, push)
 
-namespace RBX
-{
 	namespace RenderNew
 	{
 		// Converts a double to a string, throwing on failure.
@@ -686,21 +683,18 @@ namespace RBX
 			return toneMap.get();
 		}
 	}
-}
 
-// Removes and destroys the scene's Ogre node and entity.
-RBX::RenderNew::RenderScene::~RenderScene()
-{
-	if (rootNode)
+	// Removes and destroys the scene's Ogre node and entity.
+	RenderNew::RenderScene::~RenderScene()
 	{
-		rootNode->getCreator()->getRootSceneNode()->removeChild(rootNode->getName());
-		delete rootNode;
+		if (rootNode)
+		{
+			rootNode->getCreator()->getRootSceneNode()->removeChild(rootNode->getName());
+			delete rootNode;
+		}
+		delete entity;
 	}
-	delete entity;
-}
 
-namespace RBX
-{
 	namespace RenderNew
 	{
 		static inline float maxOf(float a, float b)

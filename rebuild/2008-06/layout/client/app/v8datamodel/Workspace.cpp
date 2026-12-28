@@ -27,6 +27,7 @@
 #include "v8datamodel/JointsService.h"
 #include "WorkspaceSiteChecks.h"
 #include "v8tree/ServiceFind.h"
+#include "v8tree/InstanceAncestry.h"
 
 namespace RBX
 {
@@ -73,16 +74,6 @@ namespace RBX
 	RBX_SURFACE_NAME(RightMotorTool)
 	RBX_SURFACE_NAME(LeftMotorTool)
 	RBX_SURFACE_NAME(OscillateMotorTool)
-
-	boost::shared_ptr<ModelInstance> Workspace::group(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
-	    std::vector<boost::shared_ptr<Instance> >::const_iterator last)
-	{
-		boost::shared_ptr<ModelInstance> result = Creatable<Instance>::create<ModelInstance>();
-		result->setParent(this);
-		for (; first != last; ++first)
-			(*first)->setParent(result.get());
-		return result;
-	}
 
 	// Selects every visible, unlocked child of the workspace.
 	void Workspace::selectAll()
@@ -181,8 +172,7 @@ namespace RBX
 	{
 		if (currentCamera)
 		{
-			Instance* parent = currentCamera->getParent();
-			if (parent == this || isAncestorOf(parent))
+			if (isAncestorOf(currentCamera.get()))
 				return;
 		}
 		boost::shared_ptr<Camera> camera = shared_from(findFirstChildOfType<Camera>());
@@ -277,64 +267,7 @@ namespace RBX
 	{
 		return className();
 	}
-}
 
-namespace ATL
-{
-	HRESULT __stdcall AtlReportError(REFCLSID, const char*, DWORD, const char*, REFIID, HRESULT);
-}
-
-// Reports a COM error and throws it as an OLE exception.
-__declspec(noreturn) void __cdecl raiseWorkspaceError(HRESULT hr, REFCLSID context)
-{
-	char buffer[1024];
-	COleException* e = new COleException;
-	e->m_sc = E_NOTIMPL;
-	e->GetErrorMessage(buffer, 1024, 0);
-	ATL::AtlReportError(context, buffer, 0, NULL, IID_NULL, hr);
-	throw e;
-}
-
-void __cdecl reportWorkspaceStatus(unsigned short, const char*);
-
-// Writes a status message to standard out at the matching severity.
-void __cdecl reportWorkspaceStatus(unsigned short status, const char* message)
-{
-	switch (status)
-	{
-		case 0:
-			RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
-			break;
-		case 1:
-			RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
-			break;
-		case 4:
-			RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
-			break;
-		case 8:
-			RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
-			break;
-		case 16:
-			RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
-			break;
-	}
-}
-
-HRESULT validateWorkspaceSiteUrl(const wchar_t* url)
-{
-	return RBX::Http::trustCheck(CString(url)) ? S_OK : E_FAIL;
-}
-
-// Rejects URLs from the untrusted zone, then validates the site address.
-HRESULT validateWorkspaceSiteZone(const wchar_t* url, DWORD zone)
-{
-	if (zone == URLZONE_UNTRUSTED)
-		return E_FAIL;
-	return validateWorkspaceSiteUrl(url);
-}
-
-namespace RBX
-{
 	bool MovementKeys::sub_005a0160() const
 	{
 		return w || s || a || d;

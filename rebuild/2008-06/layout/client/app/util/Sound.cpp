@@ -11,6 +11,7 @@
 #include "AppLeaves2008/DHTMLWindowService2008.h"
 #include "util/SoundIdType.h"
 #include "v8tree/ServiceFind.h"
+#include "v8tree/InstanceAncestry.h"
 
 char sStockSound[] = "StockSound";
 

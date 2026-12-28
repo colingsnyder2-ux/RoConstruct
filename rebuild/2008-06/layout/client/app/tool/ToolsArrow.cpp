@@ -265,24 +265,11 @@ namespace RBX
 			adorn->setTexture(0, G3D::ReferenceCountedPointer<TextureProxyBase>());
 		}
 	}
-}
 
-bool RBX::UserInputBase::isMovementKeyDown()
-{
-	return keyDown(SDLK_w) || keyDown(SDLK_s) || keyDown(SDLK_a) || keyDown(SDLK_d) || keyDown(SDLK_UP) ||
-	       keyDown(SDLK_DOWN) || keyDown(SDLK_LEFT) || keyDown(SDLK_RIGHT);
-}
-
-namespace RBX
-{
 	bool UserInputBase::ctrlKeyDown() const
 	{
 		return keyDown(SDLK_RCTRL) || keyDown(SDLK_LCTRL);
 	}
-
-	UserInputBase::UserInputBase() : currentCursor(NULL) {}
-
-	UserInputBase::~UserInputBase() {}
 
 	PartTool::PartTool(Workspace* workspace) : MouseCommand(workspace) {}
 

@@ -4,6 +4,7 @@
 #define ROC_CHILDADDED_IMPLICIT_COPY
 #include "v8tree/InstanceEvents.h"
 #include "v8tree/ChildRemovedEvent.h"
+#include "v8tree/InstanceAncestry.h"
 
 namespace RBX
 {

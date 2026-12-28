@@ -335,3 +335,11 @@ STDMETHODIMP CApp::get_Version(BSTR* value)
 	CComBSTR version(static_cast<CRobloxApp*>(AfxGetApp())->version.c_str());
 	return version.CopyTo(value);
 }
+
+extern CString applicationBaseUrlText;
+
+// The base URL the application was started with.
+CString applicationBaseUrl()
+{
+	return applicationBaseUrlText;
+}

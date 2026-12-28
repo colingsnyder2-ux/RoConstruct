@@ -15,6 +15,7 @@
 #include "CameraHistory.h"
 #include "ActiveDocument.h"
 #include "v8tree/ServiceFind.h"
+#include "v8tree/InstanceAncestry.h"
 
 using RBX::ScopedAssign;
 
@@ -959,4 +960,26 @@ void CRobloxTreeCtrlNode::removeChildren()
 	}
 	for (NodeVector::iterator it = values.begin(); it != values.end(); ++it)
 		tree->DeleteItem((*it)->item);
+}
+
+// True if every instance in the range can become a child without creating a cycle.
+bool RBX::Instance::canAcceptChildren(std::vector<boost::shared_ptr<Instance> >::const_iterator first,
+    std::vector<boost::shared_ptr<Instance> >::const_iterator last)
+{
+	for (; first != last; ++first)
+	{
+		Instance* child = first->get();
+		if (!child || child->contains(this) || child->getParent() == this ||
+		    (!askAddChild(child) && !child->askSetParent(this)))
+			return false;
+	}
+	return true;
+}
+
+namespace RBX
+{
+	bool Selection::isSelected(const Instance* instance) const
+	{
+		return std::find(selection->begin(), selection->end(), shared_from(instance)) != selection->end();
+	}
 }

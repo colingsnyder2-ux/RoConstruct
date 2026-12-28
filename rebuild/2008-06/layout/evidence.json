@@ -14720,16 +14720,6 @@
    "rebuild/2008-06/gated-sources/layout_n258_client_win_Scriptdoc.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/network/ErrorUploader.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /I{headers}/variants/std-noinline-string /I{headers}/../../../tools/libs/mfc-9.0-rtm/atlmfc/include"
-  },
-  "sources": [
-   "rebuild/2008-06/native-classes/ErrorUploaderLifetime.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_network_ErrorUploaderUpload.cpp",
-   "rebuild/2008-06/native-classes/ErrorUploaderCallback.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/reflection/MemberDescriptorContainer_declare.cpp": {
   "build": {
    "flags": "/I{headers}/variants/registry-friend /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"

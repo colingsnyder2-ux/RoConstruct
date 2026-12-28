@@ -860,11 +860,9 @@ namespace RBX
 			addPair(Part::CYLINDER_PART, "Cylinder");
 		}
 	} // namespace Reflection
-} // namespace RBX
+
 #pragma float_control(pop)
 
-namespace RBX
-{
 	extern const char sSnap[];
 }
 

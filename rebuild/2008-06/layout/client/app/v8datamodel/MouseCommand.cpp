@@ -22,12 +22,9 @@ namespace RBX
 		}
 		return 0;
 	}
-}
 
 #pragma float_control(precise, off)
 
-namespace RBX
-{
 	MouseCommand::MouseCommand(Workspace* workspace) : workspace(workspace), capturedMouse(false) {}
 
 	MouseCommand::~MouseCommand() {}
@@ -142,15 +139,12 @@ namespace RBX
 	}
 
 	G3D::Vector3 MouseCommand::ignoreVector3;
-}
 
-void RBX::MouseCommand::capture()
-{
-	capturedMouse = true;
-}
+	void MouseCommand::capture()
+	{
+		capturedMouse = true;
+	}
 
-namespace RBX
-{
 	UnlockedPartByLocalCharacter::UnlockedPartByLocalCharacter(Instance* root) : PartByLocalCharacter(root) {}
 
 	PartInstance* MouseCommand::getUnlockedPartByLocalCharacter(const UIEvent& event, G3D::Vector3& hitWorld)

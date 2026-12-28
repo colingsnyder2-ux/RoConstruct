@@ -2,7 +2,6 @@
 // Writes all global settings and their values to the log.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AuthoringSettings.h"
-#include "util/Log.h"
 
 namespace RBX
 {
@@ -31,37 +30,4 @@ inline RBX::Reflection::MemberDescriptorContainer<RBX::Reflection::PropertyDescr
 {
 	++iter;
 	return *this;
-}
-
-namespace
-{
-	// Logs one property's category, name and value.
-	void logProperty(RBX::Reflection::ConstProperty property)
-	{
-		if (property.getDescriptor().hasStringValue())
-		{
-			RBX::Log::current()->writeEntry(
-			    RBX::Log::Information, G3D::format("\t\t%s.%s: %s", property.getDescriptor().category.c_str(),
-			                               property.getDescriptor().name.c_str(), property.getStringValue().c_str())
-			                               .c_str());
-		}
-	}
-
-	// Logs a settings object and all its properties.
-	void logChild(boost::shared_ptr<RBX::Instance> instance)
-	{
-		RBX::Log::current()->writeEntry(
-		    RBX::Log::Information, G3D::format("\t%s", instance->getName().c_str()).c_str());
-		std::for_each(instance->properties_begin(), instance->properties_end(), logProperty);
-	}
-}
-
-// Logs every global settings object between header and footer lines.
-void logGlobalSettings()
-{
-	RBX::Log::current()->writeEntry(
-	    RBX::Log::Information, G3D::format("GlobalSettings ---------------------------------------").c_str());
-	RBX::GlobalSettings::singleton()->visitChildren(logChild);
-	RBX::Log::current()->writeEntry(
-	    RBX::Log::Information, G3D::format("End GlobalSettings -----------------------------------").c_str());
 }

@@ -49,28 +49,6 @@ namespace RBX
 		}
 	}
 
-	boost::shared_ptr<boost::recursive_mutex> DataModel::getMutex() const
-	{
-		return mutex;
-	}
-
-	// Returns the lock mutex of the data model that contains an instance, or null.
-	boost::shared_ptr<boost::recursive_mutex> __cdecl DataModel::getMutex(Instance* context)
-	{
-		if (!context)
-			return boost::shared_ptr<boost::recursive_mutex>();
-
-		Instance* root = context;
-		if (context->getParent())
-			root = context->getRootAncestor();
-
-		DataModel* dataModel = dynamic_cast<DataModel*>(root);
-		if (!dataModel)
-			return boost::shared_ptr<boost::recursive_mutex>();
-
-		return dataModel->getMutex();
-	}
-
 	boost::function0<void> background_function(const boost::function0<void>& f, const char* name, int priority = -1);
 
 	// Performs an HTTP GET, either directly or on a background thread.

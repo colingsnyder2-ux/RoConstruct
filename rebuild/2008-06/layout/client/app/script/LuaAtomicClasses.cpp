@@ -10,6 +10,7 @@
 #include "gui/Gui.h"
 #include "AppLeaves2008/DHTMLWindow2008.h"
 #include "LuaAtomicClassTags.h"
+#include "v8tree/InstanceAncestry.h"
 
 using namespace RBX;
 using namespace RBX::Lua;

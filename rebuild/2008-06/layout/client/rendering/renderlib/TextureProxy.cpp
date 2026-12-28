@@ -231,95 +231,92 @@ namespace RBX
 			return texture;
 		}
 	}
-}
 
-// Loads an image, trying each known file extension until one works.
-// INFERRED: loadTexture spelling; original caller TextureProxy::resolve binds007adfb0.
-bool RBX::RenderNew::loadTexture(const Ogre::String& filename, Ogre::Image& image)
-{
-	const char* extensions[] = {
-	    "png", "jpg", "gif", "bmp", "tif", "tiff", "pbm", "pgm", "tga", "dds", "xpm", "jig", "ico"};
-	bool success;
-	int i = 0;
-	do
+	// Loads an image, trying each known file extension until one works.
+	// INFERRED: loadTexture spelling; original caller TextureProxy::resolve binds007adfb0.
+	bool RenderNew::loadTexture(const Ogre::String& filename, Ogre::Image& image)
 	{
-		const char* extension = extensions[i];
-		unsigned length = strlen(extension);
-		success =
-		    filename.substr(filename.length() - length - 1).find(Ogre::String(".") + extension) != Ogre::String::npos;
+		const char* extensions[] = {
+		    "png", "jpg", "gif", "bmp", "tif", "tiff", "pbm", "pgm", "tga", "dds", "xpm", "jig", "ico"};
+		bool success;
+		int i = 0;
+		do
+		{
+			const char* extension = extensions[i];
+			unsigned length = strlen(extension);
+			success =
+			    filename.substr(filename.length() - length - 1).find(Ogre::String(".") + extension) != Ogre::String::npos;
+			if (success)
+				break;
+		} while (++i < 13);
 		if (success)
-			break;
-	} while (++i < 13);
-	if (success)
-	{
-		success = true;
-		try
 		{
-			image.load(filename, "General");
-		}
-		catch (...)
-		{
-			success = false;
-		}
-	}
-	else
-	{
-		int type = G3D::GImage::resolveFormat(filename);
-		if (type == 9)
-		{
-			RBX::StandardOut::singleton()->print(
-			    static_cast<RBX::MessageType>(3), "Failed to load texture '%s': unknown format", filename.c_str());
-			success = false;
-		}
-		else
-		{
-			const char* ext;
-			switch (type)
-			{
-				case 0:
-					ext = "jpg";
-					break;
-				case 1:
-					ext = "bmp";
-					break;
-				case 5:
-					ext = "png";
-					break;
-				case 2:
-					ext = "tga";
-					break;
-				case 4:
-					ext = "ico";
-					break;
-				case 3:
-					ext = "pcx";
-					break;
-				case 6:
-				case 7:
-					ext = "ppm";
-					break;
-			}
+			success = true;
 			try
 			{
-				std::ifstream stream;
-				stream.open(filename.c_str(), std::ios::in | std::ios::binary);
-				Ogre::DataStreamPtr data(new Ogre::FileStreamDataStream(&stream, false));
-				image.load(data, ext);
-				success = true;
+				image.load(filename, "General");
 			}
 			catch (...)
 			{
-				RBX::StandardOut::singleton()->print(
-				    static_cast<RBX::MessageType>(3), "Failed to load texture '%s'", filename.c_str());
 				success = false;
 			}
 		}
+		else
+		{
+			int type = G3D::GImage::resolveFormat(filename);
+			if (type == 9)
+			{
+				StandardOut::singleton()->print(
+				    static_cast<MessageType>(3), "Failed to load texture '%s': unknown format", filename.c_str());
+				success = false;
+			}
+			else
+			{
+				const char* ext;
+				switch (type)
+				{
+					case 0:
+						ext = "jpg";
+						break;
+					case 1:
+						ext = "bmp";
+						break;
+					case 5:
+						ext = "png";
+						break;
+					case 2:
+						ext = "tga";
+						break;
+					case 4:
+						ext = "ico";
+						break;
+					case 3:
+						ext = "pcx";
+						break;
+					case 6:
+					case 7:
+						ext = "ppm";
+						break;
+				}
+				try
+				{
+					std::ifstream stream;
+					stream.open(filename.c_str(), std::ios::in | std::ios::binary);
+					Ogre::DataStreamPtr data(new Ogre::FileStreamDataStream(&stream, false));
+					image.load(data, ext);
+					success = true;
+				}
+				catch (...)
+				{
+					StandardOut::singleton()->print(
+					    static_cast<MessageType>(3), "Failed to load texture '%s'", filename.c_str());
+					success = false;
+				}
+			}
+		}
+		return success;
 	}
-	return success;
-}
 
-namespace RBX
-{
 	namespace RenderNew
 	{
 		// Every few calls, unloads unused textures outside the content folder and logs usage.

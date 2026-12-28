@@ -125,11 +125,6 @@ void Script::onServiceProvider(const ServiceProvider* oldProvider, const Service
 
 CString applicationBaseUrlText;
 
-CString applicationBaseUrl()
-{
-	return applicationBaseUrlText;
-}
-
 // COM stub that returns an empty array and reports not implemented.
 STDMETHODIMP CLuaFunction::Slot8(DWORD, void** result)
 {

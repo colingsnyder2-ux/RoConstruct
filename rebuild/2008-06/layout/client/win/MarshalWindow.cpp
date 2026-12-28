@@ -86,12 +86,9 @@ namespace RBX
 			window->DestroyWindow();
 		}
 	}
-}
 
 #pragma float_control(precise, on, push)
 
-namespace RBX
-{
 	std::map<DWORD, CMarshalWindow*> marshalWindows;
 	ATL::CCriticalSection marshalRegistryLock;
 }

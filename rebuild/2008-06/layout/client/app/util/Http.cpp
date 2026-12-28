@@ -502,57 +502,54 @@ namespace RBX
 	}
 
 	char acceptGzipHeader[] = "Accept-Encoding: gzip\r\n";
-}
 
-// Reports whether a URL points at a roblox.com host.
-bool RBX::Http::isRobloxSite(const char* url)
-{
-	ATL::CUrl parsed;
-	parsed.CrackUrl(url);
-	ATL::ATL_URL_SCHEME scheme = parsed.GetScheme();
-	if (scheme != ATL::ATL_URL_SCHEME_FTP &&
-	    (scheme <= ATL::ATL_URL_SCHEME_GOPHER || scheme > ATL::ATL_URL_SCHEME_HTTPS))
-		return false;
-	ATL::CString host(parsed.GetHostName());
-	host.MakeLower();
-	if (host.Right(10) == "roblox.com")
-		return true;
-	return false;
-}
-
-// Throws an error with the URL and Windows error text if a call failed.
-void RBX::Http::checkHttpResult(bool success, const char* message)
-{
-	if (!success)
+	// Reports whether a URL points at a roblox.com host.
+	bool Http::isRobloxSite(const char* url)
 	{
-		DWORD error = GetLastError();
-		char text[256];
-		if (!FormatMessageA(FORMAT_MESSAGE_FROM_SYSTEM, NULL, error, MAKELANGID(LANG_NEUTRAL, SUBLANG_SYS_DEFAULT),
-		        text, sizeof(text), NULL))
-			throw std::runtime_error(G3D::format("%s: %s, err=0x%X", url.c_str(), message, error));
-		throw std::runtime_error(G3D::format("%s: %s, %s", url.c_str(), message, text));
-	}
-}
-
-// Reports whether a non-web URL is a javascript or similar script link.
-bool RBX::Http::isScript(const char* url)
-{
-	ATL::CUrl parsed;
-	parsed.CrackUrl(url);
-	ATL::ATL_URL_SCHEME scheme = parsed.GetScheme();
-	if (scheme == ATL::ATL_URL_SCHEME_FTP ||
-	    (scheme > ATL::ATL_URL_SCHEME_GOPHER && scheme <= ATL::ATL_URL_SCHEME_HTTPS))
+		ATL::CUrl parsed;
+		parsed.CrackUrl(url);
+		ATL::ATL_URL_SCHEME scheme = parsed.GetScheme();
+		if (scheme != ATL::ATL_URL_SCHEME_FTP &&
+		    (scheme <= ATL::ATL_URL_SCHEME_GOPHER || scheme > ATL::ATL_URL_SCHEME_HTTPS))
+			return false;
+		ATL::CString host(parsed.GetHostName());
+		host.MakeLower();
+		if (host.Right(10) == "roblox.com")
+			return true;
 		return false;
-	ATL::CString text(url);
-	if (text.Find("javascript:") == 0)
-		return true;
-	if (text.Find("jscript:") == 0)
-		return true;
-	return false;
-}
+	}
 
-namespace RBX
-{
+	// Throws an error with the URL and Windows error text if a call failed.
+	void Http::checkHttpResult(bool success, const char* message)
+	{
+		if (!success)
+		{
+			DWORD error = GetLastError();
+			char text[256];
+			if (!FormatMessageA(FORMAT_MESSAGE_FROM_SYSTEM, NULL, error, MAKELANGID(LANG_NEUTRAL, SUBLANG_SYS_DEFAULT),
+			        text, sizeof(text), NULL))
+				throw std::runtime_error(G3D::format("%s: %s, err=0x%X", url.c_str(), message, error));
+			throw std::runtime_error(G3D::format("%s: %s, %s", url.c_str(), message, text));
+		}
+	}
+
+	// Reports whether a non-web URL is a javascript or similar script link.
+	bool Http::isScript(const char* url)
+	{
+		ATL::CUrl parsed;
+		parsed.CrackUrl(url);
+		ATL::ATL_URL_SCHEME scheme = parsed.GetScheme();
+		if (scheme == ATL::ATL_URL_SCHEME_FTP ||
+		    (scheme > ATL::ATL_URL_SCHEME_GOPHER && scheme <= ATL::ATL_URL_SCHEME_HTTPS))
+			return false;
+		ATL::CString text(url);
+		if (text.Find("javascript:") == 0)
+			return true;
+		if (text.Find("jscript:") == 0)
+			return true;
+		return false;
+	}
+
 	// Posts data through the selected transport, adding any extra headers.
 	void Http::post(std::istream& input, bool compress, std::string& response)
 	{

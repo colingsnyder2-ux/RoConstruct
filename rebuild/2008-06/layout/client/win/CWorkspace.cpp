@@ -290,7 +290,21 @@ HRESULT __stdcall CWorkspace::Insert(BSTR url)
 	}
 }
 
-__declspec(noreturn) void __cdecl raiseWorkspaceError(HRESULT, REFCLSID);
+namespace ATL
+{
+	HRESULT __stdcall AtlReportError(REFCLSID, const char*, DWORD, const char*, REFIID, HRESULT);
+}
+
+// Reports a COM error and throws it as an OLE exception.
+__declspec(noreturn) void __cdecl raiseWorkspaceError(HRESULT hr, REFCLSID context)
+{
+	char buffer[1024];
+	COleException* e = new COleException;
+	e->m_sc = E_NOTIMPL;
+	e->GetErrorMessage(buffer, 1024, 0);
+	ATL::AtlReportError(context, buffer, 0, NULL, IID_NULL, hr);
+	throw e;
+}
 
 #define CHECK_RESULT(expr, line) \
 	((void)(!(expr) || \
@@ -447,10 +461,4 @@ std::auto_ptr<XmlElement> CWorkspace::writeXmlSelection()
 	std::for_each(
 	    selection->selection->begin(), selection->selection->end(), boost::bind(&collectSelection, result.get(), _1));
 	return result;
-}
-
-void __cdecl collectSelection(XmlElement* root, boost::shared_ptr<RBX::Instance> instance)
-{
-	if (XmlElement* node = instance->write())
-		root->addChild(node);
 }

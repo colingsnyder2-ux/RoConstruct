@@ -51,11 +51,6 @@ namespace RBX
 		}
 	}
 
-	bool Selection::isSelected(const Instance* instance) const
-	{
-		return std::find(selection->begin(), selection->end(), shared_from(instance)) != selection->end();
-	}
-
 	namespace Reflection
 	{
 		template <>
@@ -186,11 +181,6 @@ namespace RBX
 		{
 			removeFromSelection(source);
 		}
-	}
-
-	boost::shared_ptr<Instance> Selection::back() const
-	{
-		return selection->size() > 0 ? selection->back() : boost::shared_ptr<Instance>();
 	}
 }
 

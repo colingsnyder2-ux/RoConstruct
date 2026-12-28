@@ -374,12 +374,9 @@ namespace RBX
 
 		return G3D::CoordinateFrame(RBX::normalIdToMatrix3(face), ptInObject);
 	}
-}
 
-namespace M = RBX::Reflection::Metadata;
+	namespace M = Reflection::Metadata;
 
-namespace RBX
-{
 	// Gets the feature's world frame if it is inside a part.
 	bool Feature::getRenderCoord(G3D::CoordinateFrame& out) const
 	{

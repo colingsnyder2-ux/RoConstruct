@@ -525,10 +525,27 @@ inline CNullDoc::CNullDoc() {}
 
 IMPLEMENT_DYNCREATE(CScriptDoc, CNullDoc)
 
-// Stores the script, sets the title and refreshes the view.
-void CScriptDoc::setScript(boost::shared_ptr<RBX::Script> value)
+namespace RBX
 {
-	script = value;
-	SetTitle(value->getName().c_str());
-	UpdateAllViews(NULL, 1, NULL);
+	boost::shared_ptr<boost::recursive_mutex> DataModel::getMutex() const
+	{
+		return mutex;
+	}
+
+	// Returns the lock mutex of the data model that contains an instance, or null.
+	boost::shared_ptr<boost::recursive_mutex> __cdecl DataModel::getMutex(Instance* context)
+	{
+		if (!context)
+			return boost::shared_ptr<boost::recursive_mutex>();
+
+		Instance* root = context;
+		if (context->getParent())
+			root = context->getRootAncestor();
+
+		DataModel* dataModel = dynamic_cast<DataModel*>(root);
+		if (!dataModel)
+			return boost::shared_ptr<boost::recursive_mutex>();
+
+		return dataModel->getMutex();
+	}
 }

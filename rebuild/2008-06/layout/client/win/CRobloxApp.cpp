@@ -442,6 +442,21 @@ BOOL CRobloxApp::openFile(std::string file)
 	return TRUE;
 }
 
+namespace
+{
+	// Logs one property's category, name and value.
+	void logProperty(RBX::Reflection::ConstProperty property)
+	{
+		if (property.getDescriptor().hasStringValue())
+		{
+			RBX::Log::current()->writeEntry(
+			    RBX::Log::Information, G3D::format("\t\t%s.%s: %s", property.getDescriptor().category.c_str(),
+			                               property.getDescriptor().name.c_str(), property.getStringValue().c_str())
+			                               .c_str());
+		}
+	}
+}
+
 // Creates the main window, or shows the existing one.
 BOOL CRobloxApp::initializeFramework(bool fullscreen)
 {
@@ -468,7 +483,26 @@ BOOL CRobloxApp::initializeFramework(bool fullscreen)
 	return TRUE;
 }
 
-void logGlobalSettings();
+namespace
+{
+	// Logs a settings object and all its properties.
+	void logChild(boost::shared_ptr<RBX::Instance> instance)
+	{
+		RBX::Log::current()->writeEntry(
+		    RBX::Log::Information, G3D::format("\t%s", instance->getName().c_str()).c_str());
+		std::for_each(instance->properties_begin(), instance->properties_end(), logProperty);
+	}
+}
+
+// Logs every global settings object between header and footer lines.
+void logGlobalSettings()
+{
+	RBX::Log::current()->writeEntry(
+	    RBX::Log::Information, G3D::format("GlobalSettings ---------------------------------------").c_str());
+	RBX::GlobalSettings::singleton()->visitChildren(logChild);
+	RBX::Log::current()->writeEntry(
+	    RBX::Log::Information, G3D::format("End GlobalSettings -----------------------------------").c_str());
+}
 
 // Loads registry and XML application settings.
 void CRobloxApp::initializeSettings()
@@ -766,6 +800,8 @@ ClassRegistration::ClassRegistration()
 #include <exdispid.h>
 #include "CRobloxControlColorSelector.h"
 #include "ErrorUploaderState.h"
+#include <sstream>
+#include "util/standardout.h"
 #include "CScriptEditor.h"
 #include "CChildFrame.h"
 #include "CRobloxView.h"
@@ -1173,6 +1209,69 @@ ErrorUploader::ErrorUploader()
 {
 }
 
+ErrorUploader::~ErrorUploader() {}
+
+// Queues the newest crash logs and uploads them now or on the worker thread.
+void ErrorUploader::Upload(std::string url, bool synchronous)
+{
+	std::vector<std::string> files = LogManager::getMainLogManger()->archiveCrashLogs();
+	{
+		boost::recursive_mutex::scoped_lock lock(state->sync);
+		state->url = url;
+		for (unsigned int i = std::max<int>(0, files.size() - 12); i < files.size(); ++i)
+			state->files.push(files[i]);
+	}
+	if (!synchronous)
+		thread.wake();
+	else
+		while (upload(state) != RBX::worker_thread::done)
+		{
+		}
+}
+
+// Posts the next queued log file.
+RBX::worker_thread::work_result ErrorUploader::upload(boost::shared_ptr<data> state)
+{
+	std::string filename;
+	{
+		boost::recursive_mutex::scoped_lock lock(state->sync);
+		if (state->files.empty())
+			return RBX::worker_thread::done;
+		filename = state->files.front();
+	}
+	try
+	{
+		std::string url = state->url;
+		url += "?filename=";
+		url += filename;
+		std::fstream file(filename.c_str(), std::ios::in | std::ios::binary);
+		unsigned int start = file.tellg();
+		file.seekg(0, std::ios::end);
+		unsigned int end = static_cast<unsigned int>(file.tellg());
+		if (end > start)
+		{
+			file.seekg(0, std::ios::beg);
+			std::string response;
+			RBX::Http(url).post(file, true, response);
+		}
+		else
+		{
+			std::stringstream empty("Empty!!!");
+			std::string response;
+			RBX::Http(url).post(empty, true, response);
+		}
+	}
+	catch (const std::exception& error)
+	{
+		RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, error);
+	}
+	boost::recursive_mutex::scoped_lock lock(state->sync);
+	state->files.pop();
+	return RBX::worker_thread::more;
+}
+
+ErrorUploader::data::data() {}
+
 // Uploads the next queued error file.
 RBX::worker_thread::work_result ErrorUploader::data::uploadNext(boost::shared_ptr<data> state)
 {
@@ -1207,4 +1306,26 @@ int CRobloxApp::openFileFailed(std::string file)
 BOOL CRobloxApp::openFiles(std::vector<std::string>::iterator first, std::vector<std::string>::iterator last)
 {
 	return std::find_if(first, last, boost::bind(&CRobloxApp::openFileFailed, this, _1)) == last;
+}
+
+// INFERRED: noinline, checkSite calls these out of line in the shipped code.
+__declspec(noinline) HRESULT validateWorkspaceSiteUrl(const wchar_t* url)
+{
+	return RBX::Http::trustCheck(CString(url)) ? S_OK : E_FAIL;
+}
+
+// Rejects URLs from the untrusted zone, then validates the site address.
+__declspec(noinline) HRESULT validateWorkspaceSiteZone(const wchar_t* url, DWORD zone)
+{
+	if (zone == URLZONE_UNTRUSTED)
+		return E_FAIL;
+	return validateWorkspaceSiteUrl(url);
+}
+
+// Stores the script, sets the title and refreshes the view.
+void CScriptDoc::setScript(boost::shared_ptr<RBX::Script> value)
+{
+	script = value;
+	SetTitle(value->getName().c_str());
+	UpdateAllViews(NULL, 1, NULL);
 }

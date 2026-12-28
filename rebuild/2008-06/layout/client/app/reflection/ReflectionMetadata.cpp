@@ -229,23 +229,20 @@ namespace RBX
 			}
 		} // namespace Metadata
 	} // namespace Reflection
-} // namespace RBX
 
-// Returns this class's sort order in the explorer, inheriting a flag from the parent class.
-int RBX::Reflection::Metadata::Class::explorerOrder() const
-{
-	if (unknown_150)
-		return unknown_150;
-	if (dynamic_cast<Class*>(getParent()))
+	// Returns this class's sort order in the explorer, inheriting a flag from the parent class.
+	int Reflection::Metadata::Class::explorerOrder() const
 	{
-		if (dynamic_cast<Class*>(getParent())->explorerOrder())
-			return 1;
+		if (unknown_150)
+			return unknown_150;
+		if (dynamic_cast<Class*>(getParent()))
+		{
+			if (dynamic_cast<Class*>(getParent())->explorerOrder())
+				return 1;
+		}
+		return 0;
 	}
-	return 0;
-}
 
-namespace RBX
-{
 	template<>
 	inline const Name& FactoryProduct<Reflection::Metadata::Class, Reflection::Metadata::Item,
 	    Reflection::Metadata::sClass>::getClassName() const

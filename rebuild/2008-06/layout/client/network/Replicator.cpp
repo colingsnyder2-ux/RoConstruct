@@ -26,6 +26,7 @@
 #include "GetTime.h"
 #include "util/GuidItemRegistry.h"
 #include "v8tree/ServiceFind.h"
+#include "v8tree/InstanceAncestry.h"
 
 namespace RBX
 {
@@ -699,23 +700,10 @@ namespace RBX
 			replicator.onSentMarker(id);
 		}
 
-		// True if the instance is anywhere below the given ancestor.
-		static inline bool isDescendentOfInline(const Instance* self, const Instance* ancestor)
-		{
-			Instance* thisParent = self->getParent();
-			if (ancestor == thisParent)
-				return true;
-
-			if (thisParent)
-				return thisParent->isDescendentOf(ancestor);
-			else
-				return false;
-		}
-
 		// True if the object should be removed when the peer disconnects.
 		bool Replicator::remoteDeleteOnDisconnect(const Instance* instance) const
 		{
-			if (isDescendentOfInline(instance, players))
+			if (instance->isDescendentOf(players))
 				return true;
 
 			if (instance == Players::findLocalCharacter(instance))

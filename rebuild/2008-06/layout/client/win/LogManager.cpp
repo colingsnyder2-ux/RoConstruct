@@ -90,7 +90,28 @@ RBX::Log* LogManager::getLog()
 	return log;
 }
 
-extern void __cdecl reportWorkspaceStatus(unsigned short, const char*);
+// Writes a status message to standard out at the matching severity.
+void __cdecl reportWorkspaceStatus(unsigned short status, const char* message)
+{
+	switch (status)
+	{
+		case 0:
+			RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
+			break;
+		case 1:
+			RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
+			break;
+		case 4:
+			RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
+			break;
+		case 8:
+			RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
+			break;
+		case 16:
+			RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
+			break;
+	}
+}
 
 // Logs an exception and reports it as a COM error.
 HRESULT __cdecl reportWorkspaceSiteError(REFCLSID context, const std::exception& e)

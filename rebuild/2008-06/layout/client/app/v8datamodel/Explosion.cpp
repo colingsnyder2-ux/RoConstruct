@@ -106,7 +106,7 @@ namespace RBX
 	}
 
 	// Adds a linear impulse to the root body's simulation.
-	static __forceinline void body2008AccumulateImpulse(Body* body, const G3D::Vector3& impulse,
+	static __forceinline void accumulateRootImpulse(Body* body, const G3D::Vector3& impulse,
 	    const G3D::Vector3& worldPos)
 	{
 		Body* root = body->getRoot();
@@ -116,7 +116,7 @@ namespace RBX
 	}
 
 	// Adds a rotational impulse to the root body's simulation.
-	static __forceinline void body2008AccumulateRotImpulse(Body* body, const G3D::Vector3& v)
+	static __forceinline void accumulateRootRotImpulse(Body* body, const G3D::Vector3& v)
 	{
 		Body* root = body->getRoot();
 		SimBody* sb = *reinterpret_cast<SimBody* const*>(reinterpret_cast<const char*>(root) + 0x2c);
@@ -159,8 +159,8 @@ namespace RBX
 					float radiusSquared = radius * radius;
 					G3D::Vector3 impulse = direction * blastPressure * radiusSquared * (1.0f / 4560.0f);
 
-					body2008AccumulateImpulse(body, impulse, primitive->getCoordinateFrame().translation);
-					body2008AccumulateRotImpulse(primitive->getBody(), impulse * 0.5f * radius);
+					accumulateRootImpulse(body, impulse, primitive->getCoordinateFrame().translation);
+					accumulateRootRotImpulse(primitive->getBody(), impulse * 0.5f * radius);
 				}
 			}
 		}

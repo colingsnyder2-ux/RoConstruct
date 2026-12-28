@@ -81,12 +81,9 @@ namespace RBX
 			model.writeLua(out);
 		}
 	}
-}
 
 #pragma float_control(precise, on, push)
 
-namespace RBX
-{
 	namespace LDraw2Lua
 	{
 		// Writes the Lua for one part line or sub model reference.

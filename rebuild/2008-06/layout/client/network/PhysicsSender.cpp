@@ -18,6 +18,7 @@
 #include "v8world/SimJobStage2008.h" // SimJobStage::reportMechanisms 004cbad0 (sendPackets)
 #include "v8datamodel/Workspace.h"   // Workspace::getWorld (+0x2e4)
 #include "v8tree/ServiceFind.h"
+#include "v8tree/InstanceAncestry.h"
 
 namespace
 {

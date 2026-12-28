@@ -1009,13 +1009,6 @@ void CPropGrid::removeInstance(boost::shared_ptr<RBX::Instance> instance)
 	groups.remove(instance.get());
 }
 
-void CSettingsPropGrid::addProperty(
-    const RBX::Reflection::ClassDescriptor* descriptor, const RBX::Reflection::PropertyDescriptor* property)
-{
-	if (property->owner != RBX::Instance::classDescriptor())
-		CPropGrid::addProperty(descriptor, property);
-}
-
 #pragma float_control(precise, on, push)
 
 IMPLEMENT_DYNAMIC(CSelectionPropGrid, CPropGrid)
@@ -1093,3 +1086,20 @@ void AppUnit428_instantiateFunction0Ctors(const void* onChange, const void* upda
 }
 
 #pragma float_control(pop)
+
+namespace RBX
+{
+	// Removes an instance from the selection grouped by class.
+	void SelectionGroup::remove(Instance* instance)
+	{
+		const Reflection::ClassDescriptor* key = &instance->getDescriptor();
+		iterator found = find(key);
+		if (found != end())
+		{
+			std::vector<boost::shared_ptr<Instance> >::iterator current =
+			    std::find(found->second.begin(), found->second.end(), shared_from(instance));
+			if (current != found->second.end())
+				found->second.erase(current);
+		}
+	}
+}

@@ -62,3 +62,10 @@ void showSettingsDialog(CWnd* parent)
 		}
 	}
 }
+
+void CSettingsPropGrid::addProperty(
+    const RBX::Reflection::ClassDescriptor* descriptor, const RBX::Reflection::PropertyDescriptor* property)
+{
+	if (property->owner != RBX::Instance::classDescriptor())
+		CPropGrid::addProperty(descriptor, property);
+}

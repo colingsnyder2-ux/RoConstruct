@@ -15,21 +15,18 @@ namespace RBX
 		G3D::Color4 color = color4();
 		return G3D::Color3(color.r, color.g, color.b);
 	}
-}
 
-G3D::Color3uint8 RBX::BrickColor::color3uint8() const
-{
-	G3D::Color4uint8 color = color4uint8();
-	return G3D::Color3uint8(color.r, color.g, color.b);
-}
+	G3D::Color3uint8 BrickColor::color3uint8() const
+	{
+		G3D::Color4uint8 color = color4uint8();
+		return G3D::Color3uint8(color.r, color.g, color.b);
+	}
 
-RBX::BrickColor RBX::BrickColor::closest(G3D::Color3uint8 color)
-{
-	return closest(G3D::Color4uint8(color, 0));
-}
+	BrickColor BrickColor::closest(G3D::Color3uint8 color)
+	{
+		return closest(G3D::Color4uint8(color, 0));
+	}
 
-namespace RBX
-{
 	G3D::Color4uint8 BrickColor::color4uint8() const
 	{
 		return BrickMap::singleton().map1.find(number)->second;

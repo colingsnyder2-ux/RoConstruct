@@ -18,6 +18,9 @@
 #include "InsertObject.h"
 #include "CameraHistory.h"
 #include "v8tree/ServiceFind.h"
+#include "v8xml/SerializerV2.h"
+#include <intrin.h>
+#include <sstream>
 using namespace RBX;
 
 class ReportAbuseVerb : public Verb
@@ -136,6 +139,151 @@ void InsertService::doIt(IDataState*)
 	}
 }
 
+InsertDecal::InsertDecal(DataModel* dm, const char* name) : EditSelectionVerb(std::string(name), dm) {}
+
+boost::shared_ptr<Decal> InsertDecal::createInstance()
+{
+	return Creatable<Instance>::create<Decal>();
+}
+
+boost::shared_ptr<Decal> InsertTexture::createInstance()
+{
+	return Creatable<Instance>::create<Texture>();
+}
+
+// Returns the single selected part or special shape that a decal can go on.
+Instance* InsertDecal::getTarget() const
+{
+	Selection* selected = ServiceProvider::create<Selection>(dataModel);
+	if (selected->size() == 1)
+	{
+		Instance* item = selected->front().get();
+		if (dynamic_cast<PartInstance*>(item))
+			return item;
+		if (dynamic_cast<SpecialShape*>(item))
+			return item;
+	}
+	return NULL;
+}
+
+bool InsertDecal::isEnabled() const
+{
+	return EditSelectionVerb::isEnabled() && getTarget() != NULL;
+}
+
+namespace RBX
+{
+	inline const Name& Verb::getName() const
+	{
+		return name;
+	}
+}
+
+// Returns the single selected object, else Workspace if nothing is selected, else null.
+Instance* InsertObject::target() const
+{
+	Selection* selected = ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
+	size_t count = selected->size();
+	if (count == 1)
+		return selected->front().get();
+	if (count == 0)
+		return dataModel->getWorkspace();
+	return NULL;
+}
+
+// Shows the insert dialog, remembers the class chosen and creates it under the target.
+void InsertObject::doIt(IDataState*)
+{
+	if (!target())
+		throw std::runtime_error("InsertObject: Target Instance is NULL");
+	boost::shared_ptr<Instance> parent = shared_from(target());
+	CInsertObjectDialog dialog(parent, NULL);
+	dialog.className = AfxGetApp()->GetProfileString("InsertObject", "ClassName", NULL).GetBuffer();
+	if (dialog.DoModal() == IDOK)
+	{
+		const char* (CString::*convert)() const = &CString::operator const char*;
+		AfxGetApp()->WriteProfileString("InsertObject", "ClassName", (dialog.className.*convert)());
+		boost::shared_ptr<Instance> instance = dialog.selected;
+		if (!instance)
+		{
+			CString error;
+			error.Format(133, dialog.className);
+			std::string message((error.*convert)());
+			throw std::runtime_error(message);
+		}
+		if (parent && !parent->canAddChild(instance.get()))
+			throw std::runtime_error(G3D::format(
+			    "%s cannot be a child of %s", instance->getClassNameStr().c_str(), parent->getName().c_str()));
+		instance->setParent(parent.get());
+		ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel))
+		    ->setSelection(instance.get());
+		recordCameraHistory(getName().c_str(), dataModel);
+	}
+}
+
+// INFERRED: vtable slot 2 0041f9a0 = call target(); neg; sbb; neg (bool(target()))
+bool InsertObject::isEnabled() const
+{
+	return target() != NULL;
+}
+
+InsertObject::InsertObject(DataModel* dm) : RunStateVerb("Insert Object", dm) {}
+
+// Inserts instances from clipboard XML, unless connected as a client.
+void PasteVerb::doIt(IDataState* state)
+{
+	if (dataModel->findFirstChildByName("NetworkClient"))
+		return;
+	if (!OpenClipboard(AfxGetMainWnd()->m_hWnd))
+		return;
+	HGLOBAL data = GetClipboardData(getClipboardFormat());
+	const char* text = static_cast<const char*>(GlobalLock(data));
+	std::vector<boost::shared_ptr<Instance> > instances;
+	{
+		std::istringstream input(text, std::ios::in);
+		TextXmlParser parser(input.rdbuf());
+		std::auto_ptr<XmlElement> root(parser.parse());
+		Selection* selected = dataModel ? dataModel->create<Selection>() : NULL;
+		Instance* parent = pasteInto && selected->size() == 1 ? selected->front().get() : dataModel->getWorkspace();
+		InsertMode mode = pasteInto ? INSERT_TO_TREE : INSERT_TO_3D_VIEW;
+		SerializerV2 serializer;
+		serializer.loadInstances(root.get(), instances);
+		dataModel->getWorkspace()->insertInstances(instances, parent, mode, SUPPRESS_PROMPTS);
+		selected->setSelection(instances.begin(), instances.end());
+	}
+	GlobalUnlock(data);
+	CloseClipboard();
+	const Name& verbName = getName();
+	_ReadWriteBarrier();
+	recordCameraHistory(verbName.c_str(), dataModel);
+	state->setDirty(true);
+}
+
+void __cdecl collectSelection(XmlElement*, boost::shared_ptr<Instance>);
+
+// Serializes the selection to XML on the clipboard.
+void CopyVerb::doIt(IDataState*)
+{
+	XmlElement* root = SerializerV2::newRootElement();
+	Selection* selected = dataModel ? dataModel->create<Selection>() : NULL;
+	std::for_each(selected->selection->begin(), selected->selection->end(), boost::bind(&collectSelection, root, _1));
+	std::ostringstream stream(std::ios::out);
+	TextXmlWriter writer(stream);
+	writer.serialize(root);
+	delete root;
+	if (OpenClipboard(AfxGetMainWnd()->m_hWnd))
+	{
+		EmptyClipboard();
+		std::string text = stream.str();
+		HGLOBAL memory = GlobalAlloc(GMEM_MOVEABLE, text.length() + 1);
+		char* destination = static_cast<char*>(GlobalLock(memory));
+		strcpy(destination, text.c_str());
+		GlobalUnlock(memory);
+		SetClipboardData(getClipboardFormat(), memory);
+		CloseClipboard();
+	}
+}
+
 // Creates the COM workspace and registers all of the document's commands.
 void CRobloxDoc::initializeCommands()
 {
@@ -242,93 +390,3 @@ void CRobloxDoc::initializeCommands()
 	bindExisting(0x807b, &standardVerbs->toolRightMotor);
 	bindExisting(0x807c, &standardVerbs->toolHinge);
 }
-
-InsertDecal::InsertDecal(DataModel* dm, const char* name) : EditSelectionVerb(std::string(name), dm) {}
-
-boost::shared_ptr<Decal> InsertDecal::createInstance()
-{
-	return Creatable<Instance>::create<Decal>();
-}
-
-boost::shared_ptr<Decal> InsertTexture::createInstance()
-{
-	return Creatable<Instance>::create<Texture>();
-}
-
-// Returns the single selected part or special shape that a decal can go on.
-Instance* InsertDecal::getTarget() const
-{
-	Selection* selected = ServiceProvider::create<Selection>(dataModel);
-	if (selected->size() == 1)
-	{
-		Instance* item = selected->front().get();
-		if (dynamic_cast<PartInstance*>(item))
-			return item;
-		if (dynamic_cast<SpecialShape*>(item))
-			return item;
-	}
-	return NULL;
-}
-
-bool InsertDecal::isEnabled() const
-{
-	return EditSelectionVerb::isEnabled() && getTarget() != NULL;
-}
-
-namespace RBX
-{
-	inline const Name& Verb::getName() const
-	{
-		return name;
-	}
-}
-
-// Returns the single selected object, else Workspace if nothing is selected, else null.
-Instance* InsertObject::target() const
-{
-	Selection* selected = ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel));
-	size_t count = selected->size();
-	if (count == 1)
-		return selected->front().get();
-	if (count == 0)
-		return dataModel->getWorkspace();
-	return NULL;
-}
-
-// Shows the insert dialog, remembers the class chosen and creates it under the target.
-void InsertObject::doIt(IDataState*)
-{
-	if (!target())
-		throw std::runtime_error("InsertObject: Target Instance is NULL");
-	boost::shared_ptr<Instance> parent = shared_from(target());
-	CInsertObjectDialog dialog(parent, NULL);
-	dialog.className = AfxGetApp()->GetProfileString("InsertObject", "ClassName", NULL).GetBuffer();
-	if (dialog.DoModal() == IDOK)
-	{
-		const char* (CString::*convert)() const = &CString::operator const char*;
-		AfxGetApp()->WriteProfileString("InsertObject", "ClassName", (dialog.className.*convert)());
-		boost::shared_ptr<Instance> instance = dialog.selected;
-		if (!instance)
-		{
-			CString error;
-			error.Format(133, dialog.className);
-			std::string message((error.*convert)());
-			throw std::runtime_error(message);
-		}
-		if (parent && !parent->canAddChild(instance.get()))
-			throw std::runtime_error(G3D::format(
-			    "%s cannot be a child of %s", instance->getClassNameStr().c_str(), parent->getName().c_str()));
-		instance->setParent(parent.get());
-		ServiceProvider::create<Selection>(static_cast<const ServiceProvider*>(dataModel))
-		    ->setSelection(instance.get());
-		recordCameraHistory(getName().c_str(), dataModel);
-	}
-}
-
-// INFERRED: vtable slot 2 0041f9a0 = call target(); neg; sbb; neg (bool(target()))
-bool InsertObject::isEnabled() const
-{
-	return target() != NULL;
-}
-
-InsertObject::InsertObject(DataModel* dm) : RunStateVerb("Insert Object", dm) {}
