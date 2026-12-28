@@ -9,6 +9,7 @@
 #include <SensAPI.h>
 #include "util/Http.h"
 #include "ApplicationBaseUrl.h"
+#include "LogManager.h"
 
 void __cdecl InitializeIcons(CXTPImageManager* imageManager);
 
@@ -388,7 +389,7 @@ STDMETHODIMP CBrowserViewExternal::GetApp(IDispatch** result)
 	{
 		CString message;
 		message.Format("IBrowserViewExternal::GetApp-0x%X", hr);
-		return reportWorkspaceSiteError(CLSID_BrowserViewExternal, message, hr);
+		return LogManager::ReportCOMError(CLSID_BrowserViewExternal, message, hr);
 	}
 	ATL::CComPtr<IDispatch> dispatch(app);
 	return dispatch.CopyTo(result);

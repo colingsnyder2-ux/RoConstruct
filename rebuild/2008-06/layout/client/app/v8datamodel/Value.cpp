@@ -13,6 +13,7 @@
 #include "LogReports.h"
 #include "reflection/signal.inl"
 #include "v8tree/ServiceFind.h"
+#include "LogManager.h"
 
 namespace RBX
 {
@@ -137,7 +138,7 @@ STDMETHODIMP CLuaFunction::Call(VARIANT arg1, VARIANT arg2, VARIANT arg3, VARIAN
 	catch (std::exception& e)
 	{
 		RBX::StandardOut::singleton()->print(RBX::MESSAGE_WARNING, "CLuaFunction::Call failed, %s", e.what());
-		return reportWorkspaceSiteError(CLSID_LuaFunction, e);
+		return LogManager::ReportExceptionAsCOMError(CLSID_LuaFunction, e);
 	}
 }
 

@@ -241,7 +241,7 @@ HRESULT __stdcall CWorkspace::SaveToFile(BSTR path)
 	}
 	catch (const std::exception& e)
 	{
-		return reportWorkspaceSiteError(workspaceSiteErrorContext, e.what(), 0);
+		return LogManager::ReportCOMError(workspaceSiteErrorContext, e.what(), 0);
 	}
 }
 
@@ -279,14 +279,14 @@ HRESULT __stdcall CWorkspace::Insert(BSTR url)
 		{
 			CStringA message;
 			message.Format("Untrusted Url: %s", CStringA(url));
-			return reportWorkspaceSiteError(workspaceSiteErrorContext, message, result);
+			return LogManager::ReportCOMError(workspaceSiteErrorContext, message, result);
 		}
 		insert(RBX::ContentId(CStringA(url)), false);
 		return S_OK;
 	}
 	catch (const std::exception& e)
 	{
-		return reportWorkspaceSiteError(workspaceSiteErrorContext, e.what(), 0);
+		return LogManager::ReportCOMError(workspaceSiteErrorContext, e.what(), 0);
 	}
 }
 
@@ -331,7 +331,7 @@ HRESULT __stdcall CWorkspace::Write(IContent** result)
 	}
 	catch (const std::exception& e)
 	{
-		return reportWorkspaceSiteError(workspaceSiteErrorContext, e.what(), 0);
+		return LogManager::ReportCOMError(workspaceSiteErrorContext, e.what(), 0);
 	}
 	catch (CException* e)
 	{
@@ -362,7 +362,7 @@ HRESULT __stdcall CWorkspace::WriteSelection(IContent** result)
 	}
 	catch (const std::exception& e)
 	{
-		return reportWorkspaceSiteError(workspaceSiteErrorContext, e.what(), 0);
+		return LogManager::ReportCOMError(workspaceSiteErrorContext, e.what(), 0);
 	}
 	catch (CException* e)
 	{
@@ -399,7 +399,7 @@ HRESULT __stdcall CWorkspace::ExecUrlScript(BSTR url, VARIANT a, VARIANT b, VARI
 		catch (std::exception& e)
 		{
 			std::string message = G3D::format("Failed to get URL, %s", e.what());
-			return reportWorkspaceSiteError(workspaceSiteErrorContext, message.c_str(), 0);
+			return LogManager::ReportCOMError(workspaceSiteErrorContext, message.c_str(), 0);
 		}
 		return execScript(stream.str().c_str(), a, b, c, d, result);
 	}
@@ -408,16 +408,16 @@ HRESULT __stdcall CWorkspace::ExecUrlScript(BSTR url, VARIANT a, VARIANT b, VARI
 		char buffer[255];
 		e->GetErrorMessage(buffer, 255);
 		std::string message = G3D::format("CException %s", buffer);
-		return reportWorkspaceSiteError(workspaceSiteErrorContext, message.c_str(), 0);
+		return LogManager::ReportCOMError(workspaceSiteErrorContext, message.c_str(), 0);
 	}
 	catch (ATL::CAtlException e)
 	{
 		std::string message = G3D::format("CAtlException %d", e.m_hr);
-		return reportWorkspaceSiteError(workspaceSiteErrorContext, message.c_str(), 0);
+		return LogManager::ReportCOMError(workspaceSiteErrorContext, message.c_str(), 0);
 	}
 	catch (...)
 	{
-		return reportWorkspaceSiteError(workspaceSiteErrorContext, "Unexpected exception", 0);
+		return LogManager::ReportCOMError(workspaceSiteErrorContext, "Unexpected exception", 0);
 	}
 }
 
@@ -445,7 +445,7 @@ HRESULT CWorkspace::execScript(const char* script, VARIANT a, VARIANT b, VARIANT
 	{
 		std::string s(script);
 		std::string msg = G3D::format("DoExecScript failed because %s.  %s", e.what(), s.substr(0, 64).c_str());
-		hr = reportWorkspaceSiteError(workspaceSiteErrorContext, msg.c_str(), 0);
+		hr = LogManager::ReportCOMError(workspaceSiteErrorContext, msg.c_str(), 0);
 	}
 	return hr;
 }

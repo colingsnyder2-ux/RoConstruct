@@ -1181,7 +1181,7 @@ namespace RBX
 		{
 			RakNet::BitStream bitStream(packet->data, packet->length, false);
 			bitStream.IgnoreBits(8);
-			int timeStamp;
+			unsigned int timeStamp;
 			bitStream >> timeStamp;
 			unsigned char id;
 			bitStream >> id;
@@ -1242,7 +1242,7 @@ namespace RBX
 						{
 							RakNet::BitStream inBitstream(packet->data, packet->length, false);
 							inBitstream.IgnoreBits(8);
-							int id;
+							long id;
 							inBitstream >> id;
 							pendingItems.push_back(boost::shared_ptr<Item>(new MarkerItem(*this, id)));
 						}
@@ -1521,7 +1521,9 @@ namespace RBX
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, unsigned int value);
 		RakNet::BitStream& operator<<(RakNet::BitStream& stream, const std::string& value);
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, std::string& value);
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, int& value);
 		RakNet::BitStream& operator>>(RakNet::BitStream& stream, unsigned int& value);
+		RakNet::BitStream& operator>>(RakNet::BitStream& stream, long& value);
 	}
 
 	namespace Reflection
@@ -1641,7 +1643,7 @@ namespace RBX
 			descriptors.resize(count, NULL);
 			for (unsigned int i = 0; i < count; ++i)
 			{
-				unsigned int key;
+				int key;
 				in >> key;
 				std::string text;
 				in >> text;
@@ -1659,7 +1661,7 @@ namespace RBX
 			descriptors.resize(count, NULL);
 			for (unsigned int i = 0; i < count; ++i)
 			{
-				unsigned int key;
+				int key;
 				in >> key;
 				std::string text;
 				in >> text;

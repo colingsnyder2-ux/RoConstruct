@@ -25,6 +25,7 @@
 #include "ActiveDocument.h"
 #include "ApplicationBaseUrl.h"
 #include "v8tree/ServiceFind.h"
+#include "LogManager.h"
 
 IMPLEMENT_DYNCREATE(CRobloxDoc, CDocument)
 
@@ -520,7 +521,7 @@ BOOL CRobloxDoc::OnOpenDocument(LPCTSTR path)
 	}
 	catch (const std::exception& error)
 	{
-		reportDocumentException(error);
+		LogManager::ReportException(error);
 		ReportSaveLoadException(path, 0, FALSE, 0xf101);
 		return FALSE;
 	}
@@ -597,7 +598,7 @@ BOOL CRobloxDoc::OnNewDocument()
 	}
 	catch (std::exception& error)
 	{
-		reportDocumentException(error);
+		LogManager::ReportException(error);
 		AfxMessageBox("An error occured while creating the document", MB_ICONEXCLAMATION, 0);
 		return FALSE;
 	}

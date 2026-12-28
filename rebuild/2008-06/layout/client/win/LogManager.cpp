@@ -90,37 +90,6 @@ RBX::Log* LogManager::getLog()
 	return log;
 }
 
-// Writes a status message to standard out at the matching severity.
-void __cdecl reportWorkspaceStatus(unsigned short status, const char* message)
-{
-	switch (status)
-	{
-		case 0:
-			RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
-			break;
-		case 1:
-			RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
-			break;
-		case 4:
-			RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
-			break;
-		case 8:
-			RBX::StandardOut::singleton()->print(RBX::MESSAGE_INFO, "%s", message);
-			break;
-		case 16:
-			RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, "%s", message);
-			break;
-	}
-}
-
-// Logs an exception and reports it as a COM error.
-HRESULT __cdecl reportWorkspaceSiteError(REFCLSID context, const std::exception& e)
-{
-	const char* message = e.what();
-	reportWorkspaceStatus(1, message);
-	return ATL::AtlReportError(context, message, 0, NULL, IID_NULL, 0);
-}
-
 MainLogManager* LogManager::getMainLogManger()
 {
 	return mainLogManager;
@@ -332,7 +301,7 @@ void __cdecl reportWorkspaceHResult(int severity, HRESULT code, const char* file
 	error.COleException::GetErrorMessage(buffer, 1024, 0);
 	CStringA message;
 	message.Format("HRESULT = %d: %s\n%s(%d)", code, buffer, file, line);
-	reportWorkspaceStatus((unsigned short)severity, message);
+	LogManager::ReportEvent((WORD)severity, message);
 }
 
 // Returns this session's main log file path.
@@ -364,7 +333,7 @@ void __cdecl purecallHandler()
 {
 	CString eventMessage;
 	eventMessage.Format("Pure Call Error");
-	reportWorkspaceStatus(1, eventMessage);
+	LogManager::ReportEvent(EVENTLOG_ERROR_TYPE, eventMessage);
 
 	int* p = NULL;
 	*p = p[1];
@@ -387,12 +356,6 @@ void LogManager::ReportException(const std::exception& error)
 
 extern const CLSID workspaceSiteErrorContext = {
     0xabb1fabf, 0xe42e, 0x45b8, {0x81, 0xb4, 0x39, 0xb1, 0xcf, 0x16, 0x01, 0x42}};
-
-HRESULT __cdecl reportWorkspaceSiteError(REFCLSID context, const char* message, HRESULT result)
-{
-	reportWorkspaceStatus(1, message);
-	return ATL::AtlReportError(context, message, 0, NULL, IID_NULL, result);
-}
 
 // Reports an HRESULT with its message, file and line.
 void LogManager::ReportEvent(WORD type, HRESULT hr, const char* file, int line)
@@ -419,11 +382,6 @@ HRESULT LogManager::ReportExceptionAsCOMError(const GUID& guid, const std::excep
 }
 
 bool loggingEnabled = true;
-
-void reportDocumentException(const std::exception& error)
-{
-	RBX::StandardOut::singleton()->print(RBX::MESSAGE_ERROR, error.what());
-}
 
 // Moves the G3D log to the error or archive folder at shutdown.
 MainLogManager::~MainLogManager()

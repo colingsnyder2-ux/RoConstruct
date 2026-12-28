@@ -27,6 +27,7 @@ extern "C" const CLSID CLSID_BrowserViewExternal = {
 #include "WorkspaceSiteChecks.h"
 #include "ActiveDocument.h"
 #include "ApplicationBaseUrl.h"
+#include <LogManager.h>
 
 // Reports which scripting safety options the control supports.
 template <class T, DWORD Supported>
@@ -91,13 +92,13 @@ HRESULT IObjectSafetyRobloxImpl<T, Supported>::checkSite()
 		DWORD zone;
 		HRESULT result = owner->getSiteUrl(url, zone);
 		if (result)
-			return reportWorkspaceSiteError(workspaceSiteErrorContext, "Failed to get SiteUrl", result);
+			return LogManager::ReportCOMError(workspaceSiteErrorContext, "Failed to get SiteUrl", result);
 		result = validateWorkspaceSiteZone(url, zone);
 		if (result)
 		{
 			CString message;
 			message.Format("Untrusted Site: %s", CString(url));
-			return reportWorkspaceSiteError(workspaceSiteErrorContext, message, result);
+			return LogManager::ReportCOMError(workspaceSiteErrorContext, message, result);
 		}
 	}
 	return S_OK;
@@ -911,7 +912,7 @@ void CIDEDocManager::OnFileNew()
 	}
 	catch (std::exception& e)
 	{
-		reportDocumentException(e);
+		LogManager::ReportException(e);
 		AfxMessageBox(AFX_IDP_FAILED_TO_CREATE_DOC);
 		if (document)
 			document->OnCloseDocument();

@@ -32,9 +32,6 @@ STDMETHODIMP CApp::get_ID(BSTR* pVal)
 	return id.CopyTo(pVal);
 }
 
-// INFERRED: free function at 0x00429360, cdecl, defined elsewhere.
-long reportWorkspaceSiteError(const _GUID& guid, const std::exception& e);
-
 // INFERRED: free function at 0x004060d0, cdecl, returns CString by hidden pointer (global namespace).
 CString applicationBaseUrl();
 
@@ -64,7 +61,7 @@ STDMETHODIMP CApp::RobloxAuthenticate(BSTR url, BSTR ticket)
 	}
 	catch (std::exception& e)
 	{
-		return reportWorkspaceSiteError(CLSID_App, e);
+		return LogManager::ReportExceptionAsCOMError(CLSID_App, e);
 	}
 
 	return S_OK;
@@ -149,8 +146,6 @@ OBJECT_ENTRY_AUTO(CLSID_Workspace, CWorkspace)
 
 extern const CLSID browserAppClass; // 00816508
 
-extern HRESULT __cdecl reportWorkspaceSiteError(REFCLSID, const char*, HRESULT); // 00429330
-
 HRESULT __cdecl createWorkspaceObject(ATL::CComObject<CWorkspace>** result, IUnknown* outer);
 
 struct PlayApp : CRobloxApp
@@ -186,7 +181,7 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 				ATL::CComObject<CWorkspace>* object;
 				HRESULT hr = createWorkspaceObject(&object, 0);
 				if (hr)
-					return reportWorkspaceSiteError(browserAppClass, "Couldn't create workspace", hr);
+					return LogManager::ReportCOMError(browserAppClass, "Couldn't create workspace", hr);
 				workspace = object;
 				break;
 			}
@@ -204,7 +199,7 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 				break;
 			}
 			default:
-				return reportWorkspaceSiteError(
+				return LogManager::ReportCOMError(
 				    browserAppClass, "requested WindowType is invalid", ERROR_INVALID_PARAMETER);
 		}
 		if (view)
@@ -215,14 +210,14 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 		ATL::CComPtr<IWorkspace> iworkspace(workspace);
 		HRESULT hr = iworkspace.CopyTo(result);
 		if (FAILED(hr))
-			return reportWorkspaceSiteError(browserAppClass, "iworkspace.CopyTo failed", hr);
+			return LogManager::ReportCOMError(browserAppClass, "iworkspace.CopyTo failed", hr);
 		return S_OK;
 	}
 	catch (std::exception& e)
 	{
 		if (doc)
 			doc->OnCloseDocument();
-		return reportWorkspaceSiteError(browserAppClass, e);
+		return LogManager::ReportExceptionAsCOMError(browserAppClass, e);
 	}
 }
 
@@ -270,13 +265,13 @@ HRESULT IObjectSafetyRobloxImpl<CApp, 1>::checkSite()
 		DWORD zone;
 		HRESULT result = owner->getSiteUrl(url, zone);
 		if (result)
-			return reportWorkspaceSiteError(browserAppClass, "Failed to get SiteUrl", result);
+			return LogManager::ReportCOMError(browserAppClass, "Failed to get SiteUrl", result);
 		result = validateWorkspaceSiteZone(url, zone);
 		if (result)
 		{
 			CString message;
 			message.Format("Untrusted Site: %s", CString(url));
-			return reportWorkspaceSiteError(browserAppClass, message, result);
+			return LogManager::ReportCOMError(browserAppClass, message, result);
 		}
 	}
 	return S_OK;
