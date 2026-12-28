@@ -1870,7 +1870,7 @@ public:
 		return (npos);	// no match
 		}
 
-	size_type __CLR_OR_THIS_CALL find_first_of(const _Elem *_Ptr, size_type _Off = 0) const
+	__declspec(noinline) size_type __CLR_OR_THIS_CALL find_first_of(const _Elem *_Ptr, size_type _Off = 0) const
 		{	// look for one of [_Ptr, <null>) at or after _Off
 		_DEBUG_POINTER(_Ptr);
 		return (find_first_of(_Ptr, _Off, _Traits::length(_Ptr)));
