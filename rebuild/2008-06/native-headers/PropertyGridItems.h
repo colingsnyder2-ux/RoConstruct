@@ -54,6 +54,6 @@ void CPropGrid::addItem(Editor* item)
         if (item->GetCaption().Compare(other->GetCaption()) < 0) break;
     }
     category->InsertChildItem(index, item);
-    propertyItems[item->descriptor] = &static_cast<Item&>(*item);
-    items.push_back(&static_cast<Item&>(*item));
+    propertyItems[&*item->descriptor] = item;
+    items.push_back(item);
 }

@@ -111,7 +111,6 @@ private:
 class CRobloxReportView::CStatsItemRecord::CValueItem : private MutexRef, public CXTPReportRecordItem {
 public:
     CValueItem(RBX::Stats::Item* item, boost::shared_ptr<RBX::DataModel> dataModel);     // 00456620
-    virtual ~CValueItem();                                     // 004566f0 (folded with CNameItem)
     virtual CString GetCaption(CXTPReportColumn* column);     // 00456770, vtable 008185f4 slot 27; vftable-slot (exact tier)
 private:
     RBX::Stats::Item* item;                                    // +0x84

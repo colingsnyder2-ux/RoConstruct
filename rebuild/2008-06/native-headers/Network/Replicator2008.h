@@ -130,11 +130,19 @@ namespace RBX
 		// and store the index bit count at +0x20, then constructs a vector at +0x24 (aux, _Myfirst +0x30). The
 		// Replicator destructor frees the vector, then the map (00553d80); +0x3c is a bit count (004b728c) and +0x40
 		// is never read in the cited bodies. Class name not derived.
+		// INFERRED: 004a8470 / 004a8580 are separate constructors for the map and bit count, so those sit in a base class.
 		template<class Descriptor>
-		class DescriptorDictionary
+		class DescriptorDictionaryBase
 		{
+		protected:
 			std::map<const Descriptor*, int> dictionary;                            // +0x00
 			int bits;                                                               // +0x20
+			DescriptorDictionaryBase();
+		};
+
+		template<class Descriptor>
+		class DescriptorDictionary : public DescriptorDictionaryBase<Descriptor>
+		{
 		public:
 			// Receive half at +0x24: OnReceive 004b8c20 calls 004b1710 (class) / 004b17f0 (prop) with this = dictionary+0x24
 			// (thiscall (BitStream&), ret 4). Struct name INFERRED.

@@ -3,7 +3,7 @@ import re, json, difflib, capstone, trysrc; from addrmap import load, R
 EXE = load(R / 'clients/2008-06/Roblox.exe'); CS = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
 LINKED = json.loads((R / 'out/one-build/addr.json').read_text())
 # pairs.json: addresses found by pairfind.py (weakest evidence, so the other two win)
-ADDR = {**json.loads((R / 'work/native-client/layout/pairs.json').read_text()), **json.loads((R / 'out/one-build/addr2.json').read_text()), **{k: v[0] for k, v in LINKED.items()}}
+ADDR = {**json.loads((R / 'work/native-client/layout/pairs.json').read_text()), **json.loads((R / 'out/one-build/addr2.json').read_text()), **{k: v[0] for k, v in LINKED.items()}, **json.loads((R / 'work/native-client/layout/pairs_fixed.json').read_text())}      # pairs_fixed.json: read by hand from the client, beats the linked map
 
 
 def _mask(i):

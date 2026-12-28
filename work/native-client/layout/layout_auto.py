@@ -327,8 +327,8 @@ def main():
     if '--no-precompile' not in sys.argv:
         live = precompile(live, snap)
     u1, d1 = undefs({on(op['path']) for op in live if op['op'] == 'delete'})
-    last = max((ROOT / 'out/one-build/run').glob('srcgate-n*.map'), key=lambda q: q.stat().st_mtime)      # library modules and imports define symbols too
-    d1 |= {l.split()[1].encode('latin-1') for l in open(last, errors='ignore') if re.search(r'\s\w[\w-]*:[^\\/\s]+\.(obj|dll)$', l.rstrip()) and len(l.split()) > 3}
+    lmap = max((ROOT / 'out/one-build/run').glob('srcgate-n*.map'), key=lambda q: q.stat().st_mtime)      # library modules and imports define symbols too
+    d1 |= {l.split()[1].encode('latin-1') for l in open(lmap, errors='ignore') if re.search(r'\s\w[\w-]*:[^\\/\s]+\.(obj|dll)$', l.rstrip()) and len(l.split()) > 3}
     d1 |= {m.encode() for m in re.findall(r'/alternatename:([^=\s"]+)=', (L / 'client/app/util/LinkerAliases.cpp').read_text(encoding='latin-1') if (L / 'client/app/util/LinkerAliases.cpp').exists() else '')}
     new = {n: s - d1 - miss0 for n, s in u1.items()}
     bad = {n for n, s in new.items() if any(not x.startswith(b'__imp__') for x in s)}      # a missing C import still fails at the link
