@@ -26,9 +26,9 @@ namespace RBX
 			MOUSE_WHEEL_BACKWARD,
 			KEY_DOWN,
 			KEY_UP,
-			// INFERRED: 0xc and 0xd are built by DxUserInput 00468b90 for WM_MOUSELEAVE-style/non-client messages
-			EVENT_12,
-			EVENT_13
+			// INFERRED names: DxUserInput 00468b90 posts 0xc for WM_KILLFOCUS and 0xd for WM_SETFOCUS
+			FOCUS_LOST,
+			FOCUS_GAINED
 		};
 
 		EventType eventType;
