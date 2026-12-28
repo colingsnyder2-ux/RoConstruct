@@ -16,8 +16,7 @@ namespace RBX
 		return 0;
 	}
 
-	// the null name sorts before every other one. The address is among this file's functions, so the original was
-	// inline in util/Name.h and came out with its first user.
+	// Orders names by their text; the null name sorts before every other one.
 	int Name::compare(const Name& first, const Name& second)
 	{
 		if (isNullName(&first))

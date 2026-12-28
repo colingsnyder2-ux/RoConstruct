@@ -347,7 +347,6 @@ namespace RBX
 
 // World +0x88 is a CleanStage under the kernel-stages opt-in (first native-flags include; 2008 StageType numbering).
 
-	#pragma auto_inline(off)
 void World::onJointPrimitiveNulling(Joint* j, Primitive* p)
 	{
 		jointStage->onJointPrimitiveNulling(j, p);
@@ -358,7 +357,6 @@ void World::onJointPrimitiveNulling(Joint* j, Primitive* p)
 		jointStage->onJointPrimitiveSet(j, p);
 	}
 
-	#pragma auto_inline(on)
 void World::insertContact(Contact* c)
 	{
 		jointStage->onEdgeAdded(c);

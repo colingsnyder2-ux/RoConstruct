@@ -67,17 +67,6 @@ namespace RBX
 	}
 }
 
-typedef boost::_bi::bind_t<void, void(__cdecl*)(const boost::function0<void>&, RBX::MessageType, bool),
-    boost::_bi::list3<boost::_bi::value<boost::function0<void> >, boost::_bi::value<RBX::MessageType>,
-        boost::_bi::value<bool> > >
-    PrintExceptionBind;
-
-// function0<void>::function0<PrintExceptionBind> (INFERRED explicit instantiation).
-
-typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string, std::string),
-    boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > >
-    StringPairBind;
-
 extern const char* defaultThreadName;
 
 // Returns the current thread's name, or the default name if none was set.

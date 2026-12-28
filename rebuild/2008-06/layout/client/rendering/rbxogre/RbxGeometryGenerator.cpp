@@ -311,7 +311,7 @@ namespace Ogre
 			difference.z = high.z - low.z;
 			difference.y = high.y - low.y;
 			difference.x = high.x - low.x;
-			radius = difference.length();
+			radius = sqrt(difference.squaredLength());
 		}
 		mesh->_setBoundingSphereRadius(radius * 0.5f);
 		mesh->load(false);

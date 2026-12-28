@@ -3,12 +3,10 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/SpatialHash2008.h"
 #include "v8world/Primitive2008.h"
-#ifdef SPATIALHASH_HEADER_DECLARES_RELEASE_UNSHARED
 #include "v8world/Contact2008.h"
 #include "v8world/ContactManager2008.h"
 #include <G3D/AABox.h>
 #include <G3D/CollisionDetection.h>
-#endif
 
 namespace RBX
 {
@@ -17,7 +15,6 @@ namespace RBX
 		onPrimitiveExtentsChanged(p, p->getFastFuzzyExtents());
 	}
 
-#ifdef SPATIALHASH_HEADER_DECLARES_RELEASE_UNSHARED
 	// collected, then contactManager (+8)->onReleasePair(p, other) 0060cc00 for each. INFERRED: the name.
 	void SpatialHash::releaseUnsharedContacts(Primitive* p)
 	{
@@ -33,9 +30,7 @@ namespace RBX
 		for (int i = 0; i < extraNodes.size(); ++i)
 			contactManager->onReleasePair(p, extraNodes[i]);
 	}
-#endif
 
-#ifdef SPATIALHASH_HEADER_DECLARES_DESTROY_NODE
 	// (removeNodeFromHash 00659830, releaseTreeNode 006597d0, removeTreeChild 00659920). INFERRED: helper names.
 	void SpatialHash::destroyNode(SpatialNode* destroy)
 	{
@@ -105,7 +100,6 @@ namespace RBX
 			freeNodes2 = destroy;
 		}
 	}
-#endif
 
 	// Allocates the bucket tables for each level.
 	SpatialHash::SpatialHash(World* world, ContactManager* contactManager)
@@ -564,12 +558,7 @@ namespace RBX
 		else
 			prim1 = p;
 	}
-}
 
-#ifdef SPATIALHASH_HEADER_DECLARES_NODE_HELPERS
-
-namespace RBX
-{
 	// Unlinks a tree node and returns it to the free list.
 	void SpatialHash::releaseTreeNode(SpatialTreeNode* node)
 	{
@@ -604,11 +593,7 @@ namespace RBX
 		}
 		return result;
 	}
-}
-#endif
 
-namespace RBX
-{
 	static __forceinline Vector3int32 vmin(const Vector3int32& a, const Vector3int32& b)
 	{
 		return Vector3int32(std::min(b.x, a.x), std::min(b.y, a.y), std::min(b.z, a.z));
@@ -636,18 +621,7 @@ namespace RBX
 		min = realToHashGrid(level, extents.min());
 		max = realToHashGrid(level, extents.max());
 	}
-}
 
-struct SystemAddress
-{
-	unsigned int binaryAddress;
-	unsigned short port;
-};
-
-const SystemAddress UNASSIGNED_SYSTEM_ADDRESS = {0xFFFFFFFF, 0xFFFF};
-
-namespace RBX
-{
 	// INFERRED: scalar analog of sub_00659460's per-axis math; the caller (ExSpatialHash::computeMinMax) has no recovered source.
 	int exToGrid(float value, int level)
 	{

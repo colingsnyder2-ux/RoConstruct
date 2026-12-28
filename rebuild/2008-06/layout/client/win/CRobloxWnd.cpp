@@ -27,7 +27,6 @@
 #include <OgreRoot.h>
 #include <OgreRenderSystem.h>
 #include "v8tree/ServiceFind.h"
-#include "OgreRbx/FrameHistoryInline.h"
 
 BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
 ON_WM_CREATE()
@@ -876,8 +875,8 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 	settings.fsaaSamples = CRenderSettings::aaSamples;
 
 	CClientDC dc(this);
-	RECT rect;
-	::GetClientRect(m_hWnd, &rect);
+	CRect rect;
+	GetClientRect(&rect);
 
 	int videoMemory = Ogre::getVideoMemory();
 	visualEngine = new Ogre::VisualEngine();
@@ -919,7 +918,10 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 	if (shadows != RBX::shadowsEnabled)
 		RBX::shadowsEnabled = shadows;
 	if (RBX::shadowsEnabled)
-		visualEngine->largeVertexBufferSetting = 0;
+	{
+		Ogre::VisualEngine* engine = visualEngine;
+		engine->largeVertexBufferSetting = 0;
+	}
 
 	try
 	{
@@ -942,8 +944,8 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 				antialiasing = 2;
 				break;
 		}
-		visualEngine->initialize(mode_5c != CRenderSettings::Direct3D9, m_hWnd, rect.right - rect.left,
-		    rect.bottom - rect.top, antialiasing, MainLogManager::getMainLogManger()->MakeLogFileName("gfx"));
+		visualEngine->initialize(mode_5c != CRenderSettings::Direct3D9, m_hWnd, rect.Width(), rect.Height(),
+		    antialiasing, MainLogManager::getMainLogManger()->MakeLogFileName("gfx"));
 	}
 	catch (std::exception& e)
 	{
@@ -980,7 +982,8 @@ void CRobloxWnd::initRbxGfxRenderer(int width, int height)
 
 	Ogre::Animation::setDefaultInterpolationMode(Ogre::Animation::IM_LINEAR);
 	Ogre::Animation::setDefaultRotationInterpolationMode(Ogre::Animation::RIM_LINEAR);
-	visualEngine->sceneManager->setAmbientLight(Ogre::ColourValue(0.5f, 0.5f, 0.5f, 1.0f));
+	Ogre::SceneManager* sceneManager = visualEngine->getSceneManager();
+	sceneManager->setAmbientLight(Ogre::ColourValue(0.5f, 0.5f, 0.5f, 1.0f));
 	visualEngine->camera->setPosition(0, 50, 200);
 	visualEngine->camera->lookAt(0, 50, 0);
 }
@@ -1150,8 +1153,8 @@ void CRobloxWnd::doRender(bool)
 		ms = (float)timer.getMilliseconds();
 	}
 
-	if (nativeShadowThrottle && visualEngine->frameHistory.getCount())
-		visualEngine->frameHistory.get(0)->time = ms;
+	if (nativeShadowThrottle && visualEngine->getFrameHistory().getCount())
+		visualEngine->getFrameHistory().get(0)->time = ms;
 
 	StopwatchScope scope2(viewBase->getRenderStats().render2D);
 	if (runService.get())

@@ -7,7 +7,6 @@
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/Teams.h"
 #include "util/Color.h"        // Color::lightGreen 005d7560
-#include "reflection/reflection.inl"
 #include "v8datamodel/ForceField.h"
 #include "v8datamodel/JointInstance.h"
 #include "humanoid/HumanoidStates1.h"
@@ -667,11 +666,10 @@ namespace RBX
 		}
 	}
 
-	// Joins the limbs and head to the torso. The character test copies getCharacterFromHumanoid's body (INFERRED:
-	// inlined).
+	// Joins the limbs and head to the torso.
 	void Humanoid::buildJoints()
 	{
-		ModelInstance* character = this ? dynamic_cast<ModelInstance*>(getParent()) : NULL;
+		ModelInstance* character = getCharacterFromHumanoid(this);
 		if (!character)
 			return;
 

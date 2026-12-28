@@ -132,7 +132,6 @@ namespace RBX
 		}
 	}
 
-#ifdef BODY_HEADER_GRANTS_KERNEL_ACCESS
 	// (Array<Body*>::append 005fabc0); then the child's own children. INFERRED name.
 	void KernelData::addLeafBodies(Body* b)
 	{
@@ -226,7 +225,6 @@ namespace RBX
 			}
 		}
 	}
-#endif
 
 	int Kernel::matrixSize() const
 	{
@@ -326,12 +324,10 @@ namespace RBX
 		++numKernels;
 	}
 
-#ifdef KERNEL_HEADER_DECLARES_SOLVERITERATIONS
 	int Kernel::solverIterations() const
 	{
 		return (int)sqrt(sqrt((double)(6 * kernelData->bodies.size() + kernelData->connectors.size() + 4))) + 1;
 	}
-#endif
 
 	int Kernel::numBodies() const
 	{

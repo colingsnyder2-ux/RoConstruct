@@ -151,13 +151,9 @@ namespace RBX
 		static const Name& name = declare(RBX::sChangeHistoryService, -1);
 		return name;
 	}
-}
 
 // ServiceProvider::find grows its table through this; ServiceFind.cpp compiles shared_ptr differently.
-template void std::vector<boost::shared_ptr<RBX::Instance> >::resize(size_type, boost::shared_ptr<RBX::Instance>);
 
-namespace RBX
-{
 	const char sServiceProvider[] = "ServiceProvider";
 
 	void ServiceProvider::onDescendentAdded(Instance* instance)

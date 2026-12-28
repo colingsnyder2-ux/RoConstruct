@@ -95,13 +95,11 @@ namespace RBX
 		return fastHit;
 	}
 
-#ifdef CONTACTMANAGER_HEADER_DECLARES_ONRELEASEPAIR
 	void ContactManager::onReleasePair(Primitive* p0, Primitive* p1)
 	{
 		if (Contact* contact = Primitive::getContact(p0, p1))
 			world->destroyContact(contact);
 	}
-#endif
 
 	void ContactManager::onNewPair(Primitive* p0, Primitive* p1)
 	{

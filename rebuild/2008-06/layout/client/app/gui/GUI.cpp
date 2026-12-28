@@ -486,10 +486,7 @@ namespace RBX
 		layoutStyle = style;
 		if (translucent)
 		{
-			// INFERRED: guarded local static (guard 00974e50 bit 0, storage 00974e40); the same 0.6f grey as
-			// GuiItem::translucentBackdrop() may be what the original inlined here.
-			static G3D::Color4 c(0.6f, 0.6f, 0.6f, 0.6f);
-			backdropColor = c;
+			backdropColor = translucentBackdrop();
 		}
 	}
 

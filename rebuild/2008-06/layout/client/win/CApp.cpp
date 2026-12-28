@@ -158,6 +158,15 @@ struct PlayApp : CRobloxApp
 	CRobloxDoc* getPlay();
 }; // INFERRED: thiscall, declaration only (defined in CRobloxApp.cpp)
 
+// Returns the first view of a document, or NULL.
+static inline CView* getFirstView(CDocument* doc)
+{
+	POSITION pos = doc->GetFirstViewPosition();
+	if (!pos)
+		return NULL;
+	return doc->GetNextView(pos);
+}
+
 // Creates a new game document and returns its workspace, after checking the calling site.
 STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 {
@@ -165,8 +174,7 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 	CRobloxDoc* doc = NULL;
 	try
 	{
-		HRESULT hr = checkSite();
-		if (hr)
+		if (HRESULT hr = checkSite())
 			return hr;
 		CWorkspace* workspace;
 		CRobloxApp* app = static_cast<CRobloxApp*>(AfxGetApp());
@@ -176,7 +184,7 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 			case NoWindowType:
 			{
 				ATL::CComObject<CWorkspace>* object;
-				hr = createWorkspaceObject(&object, 0);
+				HRESULT hr = createWorkspaceObject(&object, 0);
 				if (hr)
 					return reportWorkspaceSiteError(browserAppClass, "Couldn't create workspace", hr);
 				workspace = object;
@@ -187,15 +195,11 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 				doc = static_cast<PlayApp*>(app)->getPlay();
 
 				workspace = doc->workspace;
-				POSITION pos = doc->GetFirstViewPosition();
-				if (pos)
+				view = getFirstView(doc);
+				if (view)
 				{
-					view = doc->GetNextView(pos);
-					if (view)
-					{
-						if (CRobloxView* robloxView = dynamic_cast<CRobloxView*>(view))
-							robloxView->showToolbox(false, true);
-					}
+					if (CRobloxView* robloxView = dynamic_cast<CRobloxView*>(view))
+						robloxView->showToolbox(false, true);
 				}
 				break;
 			}
@@ -209,7 +213,7 @@ STDMETHODIMP CApp::CreateGame(WINDOW_TYPE type, IWorkspace** result)
 			::SetForegroundWindow(view->m_hWnd);
 		}
 		ATL::CComPtr<IWorkspace> iworkspace(workspace);
-		hr = iworkspace.CopyTo(result);
+		HRESULT hr = iworkspace.CopyTo(result);
 		if (FAILED(hr))
 			return reportWorkspaceSiteError(browserAppClass, "iworkspace.CopyTo failed", hr);
 		return S_OK;

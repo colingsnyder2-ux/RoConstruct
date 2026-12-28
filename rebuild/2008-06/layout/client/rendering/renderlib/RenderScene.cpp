@@ -780,9 +780,8 @@ namespace RBX
 				    source.position.z * radius + center.z);
 				// Normalise the colour so its largest component is 1.
 				G3D::Color3 specular = source.color;
-				// INFERRED: never written; only its address is compared.
-				G3D::Color3 specularTag;
-				if (static_cast<const void*>(&lightingTerm1) == static_cast<const void*>(&specularTag))
+				// Both sides convert to const float*, so this compares two addresses and is never true.
+				if (lightingTerm1 == G3D::Color3())
 				{
 					float peak = std::max(specular.r, std::max(specular.g, specular.b));
 					if (peak < 0.5f)
@@ -832,7 +831,8 @@ namespace RBX
 					fill->setCastShadows(false);
 					fill->setType(Ogre::Light::LT_POINT);
 				}
-				fill->setPosition(center * 2.0f - position);
+				Ogre::Vector3 fillPosition = center * 2.0f - position;
+				fill->setPosition(fillPosition);
 
 				G3D::Color3 fillColor;
 				{
@@ -852,10 +852,14 @@ namespace RBX
 				}
 			}
 
-			G3D::Color3 ambientAverage = (lighting->ambientTop + lighting->ambientBottom) / 2.0f;
-			if (lighting->shadowedLightArray.size() > 0)
+			// Leftover of the original: none of these values is used.
 			{
-				G3D::Vector3 direction = lighting->shadowedLightArray[0].position.xyz();
+				G3D::Color3 ambientAverage = (lighting->ambientTop + lighting->ambientBottom) / 2.0f;
+				int lightTotal = lighting->shadowedLightArray.size() * 2;
+				if (lighting->shadowedLightArray.size() > 0)
+				{
+					G3D::Vector3 direction = lighting->shadowedLightArray[0].position.xyz();
+				}
 			}
 		}
 	}

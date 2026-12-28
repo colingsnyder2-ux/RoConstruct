@@ -52,17 +52,9 @@ namespace RBX
 
 		return false;
 	}
-
-	namespace Reflection
-	{
-#ifdef SERVER_HEADER_DECLARES_START
-#endif
-	}
 }
-#ifdef SERVER_HEADER_DECLARES_START
 static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int, int), 2> f_start(&RBX::Network::Server::start,
     "Start", "port", 0, "threadSleepTime", 20, RBX::Reflection::FunctionDescriptor::AnyCaller);
-#endif
 static RBX::Reflection::BoundFuncDesc<RBX::Network::Server, void(int), 1> f_stop(&RBX::Network::Server::stop, "Stop",
     "blockDuration", 1000, RBX::Reflection::FunctionDescriptor::AnyCaller);
 
