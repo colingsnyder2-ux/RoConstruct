@@ -210,9 +210,10 @@ namespace RBX
 	template <>
 	std::string StringConverter<G3D::Vector2int16>::convertToString(const G3D::Vector2int16& value)
 	{
-		char buf[64];
-		std::sprintf(buf, "%d, %d", value.x, value.y);
-		return buf;
+		std::string result = StringConverter<int>::convertToString(value.x);
+		result += ", ";
+		result += StringConverter<int>::convertToString(value.y);
+		return result;
 	}
 
 	namespace Reflection

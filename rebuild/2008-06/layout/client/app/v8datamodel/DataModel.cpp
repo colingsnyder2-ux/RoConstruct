@@ -633,7 +633,6 @@ namespace RBX
 			return StringConverter<int>::convertToString(world->getNumHashNodes());
 		if (valueName == "maxBucketSize")
 			return StringConverter<int>::convertToString(world->getMaxBucketSize());
-		// World +0x80 float (getter name provisional).
 		if (valueName == "eThrottle")
 			return StringConverter<float>::convertToString(world->getThrottlePercentage());
 		if (valueName == "solverIterations")

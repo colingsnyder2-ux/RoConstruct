@@ -224,7 +224,8 @@ namespace RBX
 			disconnect(3000);
 		}
 
-		// INFERRED: the ID_INVALID_PASSWORD case keeps &packet->systemAddress in the dead `peer` slot ([ebp+8]) and reloads it once after the print; this helper reproduces that store.
+		// INFERRED: the ID_INVALID_PASSWORD case keeps &packet->systemAddress in the dead `peer` slot ([ebp+8]) and reloads it once after the print; this
+		// helper reproduces that store.
 		static __forceinline const SystemAddress* stash(const SystemAddress* volatile& slot, const SystemAddress* v)
 		{
 			slot = v;

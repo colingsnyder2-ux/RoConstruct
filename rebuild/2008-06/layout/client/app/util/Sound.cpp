@@ -30,11 +30,12 @@ namespace RBX
 		char sSoundChannel[] = "Sound";
 
 		// INFERRED: names. 005b87a0 logs a failed FMOD result through StandardOut (no throw); 005b6fe0 formats the same
+		// message and throws.
 		void logFmodResult(FMOD_RESULT result);
 		void checkFmodResult(FMOD_RESULT result);
 
 		// INFERRED: name. 005bc6c0 is the stdcall FMOD channel callback (ret 0x14) registered by playSound; it reads
-		// the
+		// the channel's user data.
 		FMOD_RESULT F_CALLBACK soundChannelCallback(FMOD_CHANNEL* channel, FMOD_CHANNEL_CALLBACKTYPE type, int command,
 		    unsigned int commanddata1, unsigned int commanddata2);
 
@@ -425,13 +426,6 @@ namespace RBX
 				it->second->play();
 		}
 
-		// INFERRED: names. 005b87a0 logs a failed FMOD result through StandardOut (no throw); 005b6fe0 formats the same
-
-		// INFERRED: name. 005bc6c0 is the stdcall FMOD channel callback (ret 0x14) registered by playSound; it reads
-		// the
-		FMOD_RESULT F_CALLBACK soundChannelCallback(FMOD_CHANNEL* channel, FMOD_CHANNEL_CALLBACKTYPE type, int command,
-		    unsigned int commanddata1, unsigned int commanddata2);
-
 		// Creates the FMOD sound from downloaded content on first use.
 		FMOD::Sound* Sound::get(const Instance* context)
 		{
@@ -495,9 +489,6 @@ namespace RBX
 		    &SoundChannel::pause, "Pause", Reflection::FunctionDescriptor::NeedTrustedCaller);
 		static Reflection::BoundFuncDesc<SoundChannel, void(void), 0> sound_stopFunction(
 		    &SoundChannel::stop, "Stop", Reflection::FunctionDescriptor::NeedTrustedCaller);
-
-		// 005bc610 (INFERRED name, see SoundChannel.h): sound enabled (SoundService::soundDisabled 00976fc9, the
-		// channel
 
 		// Logs and throws if an FMOD call failed.
 		// INFERRED name: FMOD_ErrorString.

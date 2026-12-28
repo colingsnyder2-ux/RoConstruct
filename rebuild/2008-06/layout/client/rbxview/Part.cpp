@@ -4,8 +4,7 @@
 #define CHUNK_HEADER_INLINES_SORT_VALUE
 
 // The file-mesh-provider NativeContentProvider.h copy wraps ContentRequest in the RBX_CONTENT_REQUEST_DEFINED guard
-// that
-// util/ContentProvider.h also uses, so whichever header comes first defines it once (no per-source workaround).
+// that util/ContentProvider.h also uses, so whichever header comes first defines it once (no per-source workaround).
 #include "util/NativeContentProvider.h"
 #include "ViewNew/PartChunk.h"
 #include "RenderLib/ViewBase2008.h"
@@ -349,7 +348,7 @@ namespace RBX
 			}
 		}
 
-		// the same shape on the Texture's own instance (+0xd8).
+		// Same shape as above, on the Texture's own instance (+0xd8).
 		void Texture::onTextureAncestorChanged(boost::shared_ptr<Instance> ancestor)
 		{
 			Workspace* workspace = Workspace::findWorkspace(decal.get());

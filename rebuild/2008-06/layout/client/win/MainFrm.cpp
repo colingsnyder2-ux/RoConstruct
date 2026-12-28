@@ -837,7 +837,7 @@ BEGIN_MESSAGE_MAP(CMainFrame, CXTPMDIFrameWnd)
     ON_WM_ACTIVATEAPP()
     ON_WM_CREATE()
     ON_COMMAND(XTP_ID_CUSTOMIZE, OnCustomize)
-    ON_MESSAGE(0x2aad, OnDockingPaneNotify)
+    ON_MESSAGE(XTPWM_DOCKINGPANE_NOTIFY, OnDockingPaneNotify)
     ON_WM_CLOSE()
     ON_WM_PAINT()
     ON_COMMAND(ID_VIEW_OUTPUT, OnViewOutput)
@@ -850,9 +850,9 @@ BEGIN_MESSAGE_MAP(CMainFrame, CXTPMDIFrameWnd)
     ON_UPDATE_COMMAND_UI(ID_VIEW_PROPERTIES, OnUpdateAlwaysEnable)
     ON_XTP_CREATECOMMANDBAR()
     ON_XTP_CREATECONTROL()
-    ON_NOTIFY(0x64, ID_COLORSELECTOR, OnColorSelector)
+    ON_NOTIFY(CBN_XTP_EXECUTE, ID_COLORSELECTOR, OnColorSelector)
     ON_UPDATE_COMMAND_UI(ID_COLORSELECTOR, OnUpdateColorSelector)
-    ON_NOTIFY(0x64, XTP_IDS_CLR_MORE, OnMoreColors)
+    ON_NOTIFY(CBN_XTP_EXECUTE, XTP_IDS_CLR_MORE, OnMoreColors)
     ON_UPDATE_COMMAND_UI(XTP_IDS_CLR_MORE, OnUpdateAlwaysEnable)
     ON_WM_DESTROY()
     ON_COMMAND(ID_VIEW_STARTPAGE, OnViewStartPage)
@@ -895,7 +895,7 @@ CXTPToolBar* MyXTPCommandBars::AddCustomBar(LPCTSTR caption, UINT id, BOOL tearO
 {
 	CXTPToolBar* bar = CXTPCommandBars::AddCustomBar(caption, id, tearOff);
 	if (id == 0x3ed)
-		bar->EnableDocking(0x10);
+		bar->EnableDocking(xtpFlagFloating);
 	return bar;
 }
 
