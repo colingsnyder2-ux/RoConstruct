@@ -4,6 +4,7 @@
 #include "v8datamodel/JointInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "v8tree/ServiceFind.h"
+#include "v8world/Joint.h"
 
 namespace RBX
 {

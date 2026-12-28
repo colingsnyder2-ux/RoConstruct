@@ -3,8 +3,7 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/Feature.h"
 
-#define NATIVE_MOTOR_JOINT_DONOR_BASE
-#include "v8world/Joints2008.h"
+#include "v8world/Joint.h"
 #include "AppDraw/Draw.h"
 #include "AppDraw/DrawAdorn.h"
 #include "v8datamodel/Workspace.h" // Workspace::getWorldIfInWorkspace 005a3390 (onAncestorChanged 0060a0f0)

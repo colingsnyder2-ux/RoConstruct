@@ -1,7 +1,6 @@
 // HumanoidState.cpp
 // Humanoid state machine: transitions, floor and ladder detection, altitude and debug drawing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"

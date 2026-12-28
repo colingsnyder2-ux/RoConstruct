@@ -1,7 +1,7 @@
 // Name.cpp
 // Interned names: one shared Name object per string, with lookup and declaration.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "stats/Stats.h"
+#include "v8datamodel/Stats.h"
 #include "reflection/Metadata.h"
 #include "CRenderSettings.h"
 #include "v8datamodel/Backpack.h"

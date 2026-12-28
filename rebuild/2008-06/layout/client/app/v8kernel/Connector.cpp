@@ -1,8 +1,7 @@
 // Connector.cpp
 // Physics connectors: spring, rotation, contact and breakable joint forces.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#include "v8kernel/Connector2008.h"
+#include "v8kernel/Connector.h"
 
 namespace RBX
 {

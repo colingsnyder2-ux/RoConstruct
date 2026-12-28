@@ -5,18 +5,17 @@
 #undef _RELEASEASSERT
 #define NATIVE_WORLD_LAYOUT
 #include "v8world/JointBuilder2008.h"
-#include "v8world/Joints2008.h"
-#include "v8world/Primitive2008.h"
+#include "v8world/Joint.h"
+#include "v8world/Primitive.h"
 #include "v8world/World2008.h"
 #include "v8world/ContactManager2008.h"
-#define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly (assemblyPrimBegin 005e5fa0 / End 005e5fc0)
-#include "v8world/SleepStage2008.h" // SleepStage::getAwakeAssemblies for computeFallen 005e9c40
+#include "v8world/SleepStage.h"
 #include "LocalBackpack2008/LocalBackpack2008.h"
 #include "v8datamodel/DebugSettings.h"
-#include "v8kernel/Connector2008.h"
-#include "v8kernel/Kernel2008.h"
-#include "v8world/SpatialHash2008.h"
-#include "v8world/SimJobStage2008.h"
+#include "v8kernel/Connector.h"
+#include "v8kernel/Kernel.h"
+#include "v8world/SpatialHash.h"
+#include "v8world/SimJobStage.h"
 
 namespace RBX
 {

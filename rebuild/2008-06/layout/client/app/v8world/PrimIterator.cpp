@@ -1,10 +1,9 @@
 // PrimIterator.cpp
 // Walks the parts of a clump or assembly tree and the edges leading outside it.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8world/Primitive2008.h"
-#include "v8kernel/Body2008.h"
-#include "v8world/Joints2008.h"
-#define NATIVE_CLUMP_DECL
+#include "v8world/Primitive.h"
+#include "v8kernel/Body.h"
+#include "v8world/Joint.h"
 #include "v8world/AssemblyLayout.h"
 
 namespace RBX

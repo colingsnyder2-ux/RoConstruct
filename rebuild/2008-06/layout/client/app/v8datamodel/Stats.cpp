@@ -1,7 +1,7 @@
 // Stats.cpp
 // Stats tree items for values, memory sizes and profiler timings.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "stats/Stats.h"
+#include "v8datamodel/Stats.h"
 #include "util/Log.h"
 #include "util/Profiling.h"
 #include "script/Script.h"

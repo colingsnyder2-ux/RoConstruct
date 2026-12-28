@@ -3,10 +3,9 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppUnit668/TreeStage.h"
 #include "AppUnit66C/AssemblyStage.h"
-#include "v8kernel/Body2008.h"
-#include "v8world/Joints2008.h"
-#include "v8world/Primitive2008.h"
-#define NATIVE_CLUMP_DECL
+#include "v8kernel/Body.h"
+#include "v8world/Joint.h"
+#include "v8world/Primitive.h"
 #include "v8world/AssemblyLayout.h"
 #include "v8world/JointSort.h"
 

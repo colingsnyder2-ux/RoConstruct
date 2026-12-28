@@ -1,11 +1,10 @@
 // GlueJoint.cpp
 // Glue joint physics: holds two faces together at four points.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#include "v8world/Primitive2008.h"
-#include "v8world/Joints2008.h"
-#include "v8kernel/Kernel2008.h"
-#include "v8kernel/Connector2008.h"
+#include "v8world/Primitive.h"
+#include "v8world/Joint.h"
+#include "v8kernel/Kernel.h"
+#include "v8kernel/Connector.h"
 #include "util/Units.h"
 #include "v8datamodel/Hopper.h"
 

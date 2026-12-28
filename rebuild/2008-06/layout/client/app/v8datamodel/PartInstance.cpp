@@ -1,19 +1,18 @@
 // PartInstance.cpp
 // The Part class: size, shape, surfaces, physics primitive, serialization and resizing.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Workspace.h"
 #include "tool/Dragger.h"
 #include "v8world/AssemblyLayout.h" // 2008 sleepInfo +0x18 / root primitive views (render3dAdorn)
 #include "AppDraw/Draw.h"
 #include "AppDraw/DrawAdorn.h"
-#include "v8world/Contact2008.h" // 2008 Contact slot 8 numConnectors (+0x20) / slot 9 getConnector (+0x24)
-#include "v8kernel/Connector2008.h" // ContactConnector::getGeoPair (+0x8), GeoPair2008.h computePosition 00599250
+#include "v8world/Contact.h"
+#include "v8kernel/Connector.h"
 #include "PVFrameOps.h"
 #include "v8tree/PropertyChanged.h"
 #include "Network/PhysicsSenders2008.h"
-#include "v8world/Joints2008.h"
+#include "v8world/Joint.h"
 #include "AppDraw/HitTest.h"
 #include <GetTime.h>
 #include <G3D/CollisionDetection.h>
@@ -1270,8 +1269,8 @@ namespace RBX
 	{
 		Instance::setName(name);
 		if (name == "Torso")
-			primitive.setUnknown0x14(5);
+			primitive.setSizeMultiplier(5);
 		else
-			primitive.setUnknown0x14(1);
+			primitive.setSizeMultiplier(1);
 	}
 }

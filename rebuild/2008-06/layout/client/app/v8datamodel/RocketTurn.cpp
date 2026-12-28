@@ -1,7 +1,6 @@
 // RocketTurn.cpp
 // Rocket turning torque toward a target direction.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NATIVE_PRIMITIVE_NATIVE_BODY
 #include <math.h>
 #undef _RELEASEASSERT
 #include "v8datamodel/Rocket.h"

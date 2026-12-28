@@ -1,12 +1,12 @@
 // JointStage.cpp
 // Physics pipeline stage that holds joints until both their parts are ready.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8world/JointStage2008.h"
+#include "v8world/JointStage.h"
 #include "util/RunningAverage.h"
 #include "util/Math.h"
-#include "v8world/Joints2008.h"
-#include "v8world/Primitive2008.h"
-#include "v8world/ClumpStage2008.h"
+#include "v8world/Joint.h"
+#include "v8world/Primitive.h"
+#include "v8world/ClumpStage.h"
 #include <intrin.h>
 
 namespace RBX

@@ -2,10 +2,10 @@
 // Creates contacts between primitives and answers ray and overlap queries.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/ContactManager2008.h"
-#include "leaves2008/BlockBlockContact2008.h"
-#include "v8world/Primitive2008.h"
+#include "v8world/Contact.h"
+#include "v8world/Primitive.h"
 #include "v8world/World2008.h"
-#include "v8world/SpatialHash2008.h"
+#include "v8world/SpatialHash.h"
 
 namespace RBX
 {

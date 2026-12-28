@@ -1,10 +1,10 @@
 // Clump.cpp
 // Clumps and assemblies: groups of rigidly joined parts and their motor-linked children.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8world/Primitive2008.h"
-#include "v8kernel/Body2008.h"
-#include "v8world/Joints2008.h"
-#include "v8world/SleepStage2008.h"
+#include "v8world/Primitive.h"
+#include "v8kernel/Body.h"
+#include "v8world/Joint.h"
+#include "v8world/SleepStage.h"
 #include "v8world/IMoving.h"
 #include "util/StlExtra.h"
 

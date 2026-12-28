@@ -1,7 +1,6 @@
 // Balancing.cpp
 // Humanoid balancing force: applies torque that keeps the torso upright.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NATIVE_PRIMITIVE_NATIVE_BODY
 #include <math.h>
 #include "humanoid/HumanoidStates1.h"
 #include "humanoid/Humanoid2008.h"

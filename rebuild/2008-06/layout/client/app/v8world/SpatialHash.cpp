@@ -1,9 +1,9 @@
 // SpatialHash.cpp
 // Multi level spatial hash used for broad phase collision pairs and spatial queries.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8world/SpatialHash2008.h"
-#include "v8world/Primitive2008.h"
-#include "v8world/Contact2008.h"
+#include "v8world/SpatialHash.h"
+#include "v8world/Primitive.h"
+#include "v8world/Contact.h"
 #include "v8world/ContactManager2008.h"
 #include <G3D/AABox.h>
 #include <G3D/CollisionDetection.h>

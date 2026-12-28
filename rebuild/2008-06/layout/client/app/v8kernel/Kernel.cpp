@@ -1,12 +1,11 @@
 // Kernel.cpp
 // The physics kernel: owns bodies, points and connectors and integrates each world step.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NATIVE_PRIMITIVE_NATIVE_BODY
 #define RBX_PROFILING_MARK_NOINLINE // stepWorld 005fb3f0 calls the profiler mark out of line
-#include "v8kernel/Connector2008.h"
+#include "v8kernel/Connector.h"
 #include "util/Profiling.h"
-#include "v8kernel/Kernel2008.h"
-#include "v8kernel/KernelData2008.h"
+#include "v8kernel/Kernel.h"
+#include "v8kernel/KernelData.h"
 #include "v8datamodel/BrickColor.h"
 #include <boost/thread/recursive_mutex.hpp>
 

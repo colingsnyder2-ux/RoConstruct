@@ -1,7 +1,7 @@
 // Body.cpp
 // Rigid body in the physics kernel: hierarchy, mass, inertia, forces and coordinate frames.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8kernel/Body2008.h"
+#include "v8kernel/Body.h"
 #include "util/Controller.h"
 #include "reflection/enumconverter.h"
 

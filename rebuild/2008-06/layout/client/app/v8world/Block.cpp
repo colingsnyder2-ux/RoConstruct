@@ -2,7 +2,7 @@
 // Block geometry: vertices, faces and edges used for collision.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 // Block methods, RBX::BlockTemplate and the std::map of templates.
-#include "v8world/Block2008.h"
+#include "v8world/Block.h"
 #include <G3D/AABox.h>
 #include <G3D/CollisionDetection.h>
 

@@ -27,6 +27,7 @@
 #include "WorkspaceSiteChecks.h"
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
+#include "v8kernel/Kernel.h"
 
 namespace RBX
 {

@@ -1,17 +1,16 @@
 // Primitive.cpp
 // Physics primitive: size, shape, anchoring, surfaces, material values and edge lists.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8world/Joints2008.h"
-#include "v8world/Contact2008.h"
-#define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly of v8world/AssemblyLayout.h
+#include "v8world/Joint.h"
+#include "v8world/Contact.h"
 #include "v8world/AssemblyLayout.h"
 #include "v8world/IMoving.h"
 #include "v8world/World2008.h"
-#include "v8world/Primitive2008.h"
+#include "v8world/Primitive.h"
 #include "v8kernel/Constants.h"
-#include "v8world/Ball2008.h"
-#include "v8world/Block2008.h"
-#include "v8world/SleepStage2008.h"
+#include "v8world/Ball.h"
+#include "v8world/Block.h"
+#include "v8world/SleepStage.h"
 
 namespace RBX
 {
@@ -375,10 +374,10 @@ namespace RBX
 	}
 
 	// Changes the +0x14 value only while the primitive is outside a world.
-	void Primitive::setUnknown0x14(int value)
+	void Primitive::setSizeMultiplier(int value)
 	{
-		if (value != unknown0x14 && world == NULL)
-			unknown0x14 = value;
+		if (value != sizeMultiplier && world == NULL)
+			sizeMultiplier = value;
 	}
 
 	// 005e7470 (INFERRED name, Primitive2008.h; callers 00669b83 / 00669b9a): depth of the body (+0xa0) in its body tree, parent +0x14 inline, rest via Body getDepth 005e7370.
@@ -425,7 +424,7 @@ namespace RBX
 	// Creates a primitive of the given geometry type with smooth surfaces and no world.
 	Primitive::Primitive(Geometry::GeometryType geometryType)
 	    : guidSetExternally(false),
-	      unknown0x14(1),
+	      sizeMultiplier(1),
 	      contacts(this),
 	      joints(this),
 	      worldIndex(-1),

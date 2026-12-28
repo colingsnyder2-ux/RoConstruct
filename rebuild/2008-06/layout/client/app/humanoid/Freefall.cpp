@@ -1,7 +1,6 @@
 // Freefall.cpp
 // Humanoid airborne states: freefall, jumping and getting up.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "util/NativeContentProvider.h"
 #include "v8datamodel/PartInstance.h"
 #include "humanoid/Humanoid2008.h"

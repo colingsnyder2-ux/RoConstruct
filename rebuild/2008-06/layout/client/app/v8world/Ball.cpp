@@ -1,7 +1,7 @@
 // Ball.cpp
 // Ball shape physics: inertia, volume, radius and ray hit test.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8world/Ball2008.h"
+#include "v8world/Ball.h"
 #include "util/Math.h"
 #include <G3D/Sphere.h>
 #include <G3D/CollisionDetection.h>

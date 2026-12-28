@@ -1,7 +1,7 @@
 // Link.cpp
 // Kinematic links that place a child body relative to its parent.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8kernel/Body2008.h"
+#include "v8kernel/Body.h"
 
 namespace RBX
 {

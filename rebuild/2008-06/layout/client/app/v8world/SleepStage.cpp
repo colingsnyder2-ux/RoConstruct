@@ -2,11 +2,11 @@
 // Physics stage that decides which assemblies sleep or wake and which contacts are stepped.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define RBX_PROFILING_MARK_NOINLINE
-#include "v8world/SleepStage2008.h"
-#include "v8world/SimJobStage2008.h"
-#include "v8kernel/Body2008.h"
-#include "v8world/Joints2008.h"
-#include "v8world/Primitive2008.h"
+#include "v8world/SleepStage.h"
+#include "v8world/SimJobStage.h"
+#include "v8kernel/Body.h"
+#include "v8world/Joint.h"
+#include "v8world/Primitive.h"
 #include "util/Profiling.h"
 #include "v8world/World2008.h"
 
@@ -80,7 +80,7 @@ namespace RBX
 
 				bool touching = c->step(uiStepId);
 
-				bool canCollide = !p0->getDragging() && !p0->getFlag0xab() && !p1->getDragging() && !p1->getFlag0xab();
+				bool canCollide = !p0->getDragging() && !p0->getCanSleep() && !p1->getDragging() && !p1->getCanSleep();
 
 				Sim::EdgeState edgeState = c->getEdgeState();
 				bool wasTouching = edgeState == Sim::TOUCHING;

@@ -2,9 +2,9 @@
 // Physics pipeline stage that tracks assemblies and the joints and contacts between them.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "AppUnit66C/AssemblyStage.h"
-#include "v8world/Joints2008.h"
-#include "v8world/SleepStage2008.h"
-#include "v8world/Primitive2008.h"
+#include "v8world/Joint.h"
+#include "v8world/SleepStage.h"
+#include "v8world/Primitive.h"
 
 namespace RBX
 {

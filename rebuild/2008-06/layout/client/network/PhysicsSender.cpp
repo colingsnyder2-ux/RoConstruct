@@ -1,15 +1,13 @@
 // PhysicsSender.cpp
 // Replicates part positions over the network, both sending and receiving.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#define NATIVE_CLUMP_DECL
 #define NATIVE_REPLICATOR_NO_STATS_ITEM
 #include "Network/PhysicsSenders2008.h"
 #include "Network/PacketIds2008.h"
 #include <MessageIdentifiers.h>
 #include "v8datamodel/PartInstance.h"
 #include "v8world/AssemblyLayout.h"
-#include "v8world/Joints2008.h"
+#include "v8world/Joint.h"
 #include "AppUnit49C_2008/Streaming2008.h"
 #include "Network/NetworkSettings.h"
 #include "Network/Players.h"
@@ -17,7 +15,7 @@
 #include "v8datamodel/PhysicsService.h"
 #include <GetTime.h>
 #include "AppUnit4BC_2008/AssociationTimeStamp.h"
-#include "v8world/SimJobStage2008.h"
+#include "v8world/SimJobStage.h"
 #include "v8datamodel/Workspace.h"
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"

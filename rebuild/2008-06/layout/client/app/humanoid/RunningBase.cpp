@@ -1,9 +1,8 @@
 // RunningBase.cpp
 // Humanoid running: forces that keep the body upright, at hip height and moving.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "humanoid/HumanoidStates1.h"
-#include "v8world/Primitive2008.h"
+#include "v8world/Primitive.h"
 #include "humanoid/Humanoid2008.h"
 
 namespace RBX

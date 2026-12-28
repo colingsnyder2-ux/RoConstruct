@@ -1,11 +1,10 @@
 // SimJobStage.cpp
 // Physics stage that gives each assembly a simulation job.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8world/SimJobStage2008.h"
+#include "v8world/SimJobStage.h"
 #include "v8world/Edge.h"
-#define NATIVE_CLUMP_DECL // the native 2008 RBX::Clump / RBX::Assembly (+0x40 SimJob back-link)
 #include "v8world/AssemblyLayout.h"
-#include "v8kernel/Kernel2008.h"
+#include "v8kernel/Kernel.h"
 
 namespace RBX
 {

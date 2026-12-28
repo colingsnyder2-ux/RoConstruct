@@ -1,7 +1,7 @@
 // Cofm.cpp
 // Cached center of mass, total mass and inertia of a body and its children.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8kernel/Body2008.h"
+#include "v8kernel/Body.h"
 
 namespace RBX
 {

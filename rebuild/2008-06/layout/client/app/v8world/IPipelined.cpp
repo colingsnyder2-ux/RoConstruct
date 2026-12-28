@@ -1,8 +1,8 @@
 // IPipelined.cpp
 // Base for objects that move through the world's processing stages.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8kernel/IPipelined2008.h"
-#include "v8kernel/Kernel2008.h"
+#include "v8world/IPipelined.h"
+#include "v8kernel/Kernel.h"
 
 namespace RBX
 {

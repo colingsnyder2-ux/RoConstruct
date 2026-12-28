@@ -1,7 +1,7 @@
 // Point.cpp
 // A point fixed on a body that carries force from connectors.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8kernel/Point2008.h"
+#include "v8kernel/Point.h"
 
 namespace RBX
 {

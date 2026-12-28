@@ -1,12 +1,12 @@
 // ClumpStage.cpp
 // World pipeline stages that add free and anchor joints and filter out incomplete joints.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8world/ClumpStage2008.h"
-#include "v8world/Joints2008.h"
-#include "v8world/Primitive2008.h"
-#include "v8world/SleepStage2008.h"
-#include "v8world/CleanStage2008.h"
-#include "v8world/JointStage2008.h"
+#include "v8world/ClumpStage.h"
+#include "v8world/Joint.h"
+#include "v8world/Primitive.h"
+#include "v8world/SleepStage.h"
+#include "v8world/CleanStage.h"
+#include "v8world/JointStage.h"
 
 namespace RBX
 {

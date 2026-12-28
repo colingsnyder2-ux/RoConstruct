@@ -8,6 +8,7 @@
 #include "humanoid/Humanoid2008.h"
 #include "Network/Players.h"
 #include "v8tree/ServiceFind.h"
+#include "v8world/Joint.h"
 
 namespace RBX
 {

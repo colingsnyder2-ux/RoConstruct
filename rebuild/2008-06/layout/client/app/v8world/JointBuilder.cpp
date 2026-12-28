@@ -2,9 +2,9 @@
 // Decides which kind of joint two touching parts should form.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/JointBuilder2008.h"
-#include "v8world/Joints2008.h"
+#include "v8world/Joint.h"
 #include "util/Math.h"
-#include "v8world/Primitive2008.h"
+#include "v8world/Primitive.h"
 
 namespace RBX
 {

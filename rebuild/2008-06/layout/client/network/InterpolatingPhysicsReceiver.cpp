@@ -1,8 +1,6 @@
 // InterpolatingPhysicsReceiver.cpp
 // Receives physics updates from the network and interpolates part positions and motor angles.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#define NATIVE_CLUMP_DECL
 #pragma float_control(precise, off, push)
 // the 2008 ReadNormQuat (signs picked by ?:) comes from the 2008 RakNet header
 #include "../../libraries/raknet30-2008/Source/BitStream.h"
@@ -15,7 +13,7 @@
 #include "Network/Replicator2008.h"
 #include "Network/Player.h"
 #include "v8world/AssemblyLayout.h"
-#include "v8world/Joints2008.h"
+#include "v8world/Joint.h"
 #include "v8datamodel/Backpack.h"
 #include "v8tree/InstanceAncestry.h"
 

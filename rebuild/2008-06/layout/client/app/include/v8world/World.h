@@ -61,12 +61,13 @@ namespace RBX
 		int numContacts;
 		int numLinkCalls;
 		G3D::Array<Primitive*> tempPrimitives;
-        boost::scoped_ptr<Profiling::CodeProfiler> profilingWorldStep;
-        boost::scoped_ptr<Profiling::CodeProfiler> profilingPreStep;
-        boost::scoped_ptr<Profiling::CodeProfiler> profilingAssemblyStep;
-        boost::scoped_ptr<Profiling::CodeProfiler> profilingUiStep;
-        boost::scoped_ptr<Profiling::CodeProfiler> profilingPreStepInner;
-        boost::scoped_ptr<Profiling::CodeProfiler> profilingBroadphase;
+		friend class WorkspaceStatsItem; // INFERRED: 005a6620 lists these profilers
+		boost::scoped_ptr<Profiling::CodeProfiler> profilingWorldStep;
+		boost::scoped_ptr<Profiling::CodeProfiler> profilingPreStep;
+		boost::scoped_ptr<Profiling::CodeProfiler> profilingAssemblyStep;
+		boost::scoped_ptr<Profiling::CodeProfiler> profilingUiStep;
+		boost::scoped_ptr<Profiling::CodeProfiler> profilingPreStepInner;
+		boost::scoped_ptr<Profiling::CodeProfiler> profilingBroadphase;
 	public:
 		static bool disableEnvironmentalThrottle;
   

@@ -1,12 +1,11 @@
 // Contact.cpp
 // Contacts between balls and blocks: collision tests and contact connector setup.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NATIVE_PRIMITIVE_NATIVE_BODY
-#include "v8world/Primitive2008.h"
-#include "v8world/Ball2008.h"
-#include "v8world/Block2008.h"
-#include "leaves2008/BlockBlockContact2008.h"
-#include "v8kernel/Kernel2008.h"
+#include "v8world/Primitive.h"
+#include "v8world/Ball.h"
+#include "v8world/Block.h"
+#include "v8world/Contact.h"
+#include "v8kernel/Kernel.h"
 
 namespace RBX
 {

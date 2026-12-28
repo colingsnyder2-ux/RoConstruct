@@ -1,8 +1,8 @@
 // Joint.cpp
 // Base joint: the two connected primitives and their joint frames.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8world/Joints2008.h"
-#include "v8world/Primitive2008.h"
+#include "v8world/Joint.h"
+#include "v8world/Primitive.h"
 #include "v8world/World2008.h"
 #include "util/Math.h"
 

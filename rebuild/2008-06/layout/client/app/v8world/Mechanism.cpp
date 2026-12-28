@@ -2,10 +2,9 @@
 // Keeps mechanism trackers attached to physics simulation jobs.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/MechanismTracker.h"
-#include "v8world/SimJob2008.h"
+#include "v8world/SimJob.h"
 #include "util/StlExtra.h"
-#include "v8world/Primitive2008.h"
-#define NATIVE_CLUMP_DECL
+#include "v8world/Primitive.h"
 #include "v8world/AssemblyLayout.h"
 
 namespace RBX

@@ -1,11 +1,10 @@
 // BodyMovers.cpp
 // Body movers: gyro, position, velocity, angular velocity, force, thrust and rocket.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define NATIVE_PRIMITIVE_NATIVE_BODY
 #include "v8datamodel/Rocket.h"
 #include "v8datamodel/PartInstance.h"
 #include "v8datamodel/Workspace.h"
-#include "v8kernel/Kernel2008.h"
+#include "v8kernel/Kernel.h"
 #include "Network/Players.h"
 #include "v8tree/ServiceFind.h"
 #include "v8kernel/SimBodyForce.h"
