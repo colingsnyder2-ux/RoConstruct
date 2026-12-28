@@ -17,7 +17,12 @@
 #include "v8datamodel/Lighting2008.h"
 #include "util/Name.h"
 
-boost::mutex& moo2();
+// The mutex guarding the name dictionary, made on first use.
+boost::mutex& moo2()
+{
+	static boost::mutex m;
+	return m;
+}
 
 // intentionally outside of the RBX namespace
 boost::once_flag flag = BOOST_ONCE_INIT;

@@ -1,5 +1,5 @@
 // Boost.cpp
-// Boost threads: thread start, join, sleep and yield, thread groups and thread naming.
+// Worker threads, background functions and thread naming on top of Boost.Thread.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include <boost/thread/tss.hpp>
 #include <boost/iostreams/copy.hpp>
@@ -79,359 +79,6 @@ const char* currentThreadName()
 
 const char* defaultThreadName = "rbx_thread";
 
-boost::mutex& __cdecl moo2()
-{
-	static boost::mutex m;
-	return m;
-}
-
-#if defined(BOOST_HAS_WINTHREADS)
-#if !defined(BOOST_NO_THREADEX)
-#endif
-#elif defined(BOOST_HAS_MPTASKS)
-
-#endif
-
-#if defined(BOOST_HAS_WINTHREADS)
-#include "boost/thread/detail/tss_hooks.hpp"
-#endif
-
-namespace
-{
-#if defined(BOOST_HAS_WINTHREADS) && defined(BOOST_NO_THREADEX)
-	// Windows CE doesn't define _beginthreadex
-
-	// Win32 thread entry that runs the wrapped start function and frees its argument block.
-	DWORD WINAPI ThreadProxy(LPVOID args)
-	{
-		ThreadProxyData* data = reinterpret_cast<ThreadProxyData*>(args);
-		DWORD ret = data->start_address_(data->arglist_);
-		delete data;
-		return ret;
-	}
-
-	// Creates a thread with CreateThread using the _beginthreadex signature.
-	inline unsigned _beginthreadex(void* security, unsigned stack_size, unsigned(__stdcall* start_address)(void*),
-	    void* arglist, unsigned initflag, unsigned* thrdaddr)
-	{
-		DWORD threadID;
-		HANDLE hthread = CreateThread(static_cast<LPSECURITY_ATTRIBUTES>(security), stack_size, ThreadProxy,
-		    new ThreadProxyData(start_address, arglist), initflag, &threadID);
-		if (hthread != 0)
-			*thrdaddr = threadID;
-		return reinterpret_cast<unsigned>(hthread);
-	}
-#endif
-
-	class thread_param
-	{
-	public:
-		thread_param(const boost::function0<void>& threadfunc) : m_threadfunc(threadfunc), m_started(false) {}
-
-		// Blocks until the new thread has signalled that it started.
-		void wait()
-		{
-			boost::mutex::scoped_lock scoped_lock(m_mutex);
-			while (!m_started)
-				m_condition.wait(scoped_lock);
-		}
-
-		// Signals the creator that the thread has started.
-		void started()
-		{
-			boost::mutex::scoped_lock scoped_lock(m_mutex);
-			m_started = true;
-			m_condition.notify_one();
-		}
-
-		boost::mutex m_mutex;
-		boost::condition m_condition;
-		const boost::function0<void>& m_threadfunc;
-		bool m_started;
-	};
-} // unnamed namespace
-
-extern "C"
-{
-#if defined(BOOST_HAS_WINTHREADS)
-unsigned __stdcall thread_proxy(void* param)
-#elif defined(BOOST_HAS_PTHREADS)
-static void* thread_proxy(void* param)
-#elif defined(BOOST_HAS_MPTASKS)
-// Runs the thread's function after telling the creator it may return.
-static OSStatus thread_proxy(void* param)
-#endif
-{
-	//try
-	//{
-	thread_param* p = static_cast<thread_param*>(param);
-	boost::function0<void> threadfunc = p->m_threadfunc;
-	p->started();
-	threadfunc();
-#if defined(BOOST_HAS_WINTHREADS)
-	on_thread_exit();
-#endif
-	//}
-	//catch (...)
-	//{
-#if defined(BOOST_HAS_WINTHREADS)
-	//    on_thread_exit();
-#endif
-	//}
-#if defined(BOOST_HAS_MPTASKS)
-	::boost::detail::thread_cleanup();
-#endif
-	return 0;
-}
-}
-
-namespace boost
-{
-	// Wraps the calling thread in a non-joinable thread object.
-	thread::thread() : m_joinable(false)
-	{
-#if defined(BOOST_HAS_WINTHREADS)
-		m_thread = reinterpret_cast<void*>(GetCurrentThread());
-		m_id = GetCurrentThreadId();
-#elif defined(BOOST_HAS_PTHREADS)
-		m_thread = pthread_self();
-#elif defined(BOOST_HAS_MPTASKS)
-		threads::mac::detail::thread_init();
-		threads::mac::detail::create_singletons();
-		m_pTaskID = MPCurrentTaskID();
-		m_pJoinQueueID = kInvalidID;
-#endif
-	}
-
-	// Starts a new thread running the function and waits until it has copied it.
-	thread::thread(const function0<void>& threadfunc) : m_joinable(true)
-	{
-		thread_param param(threadfunc);
-#if defined(BOOST_HAS_WINTHREADS)
-		m_thread = reinterpret_cast<void*>(_beginthreadex(0, 0, &thread_proxy, &param, 0, &m_id));
-		if (!m_thread)
-			throw thread_resource_error();
-#elif defined(BOOST_HAS_PTHREADS)
-		int res = 0;
-		res = pthread_create(&m_thread, 0, &thread_proxy, &param);
-		if (res != 0)
-			throw thread_resource_error();
-#elif defined(BOOST_HAS_MPTASKS)
-		threads::mac::detail::thread_init();
-		threads::mac::detail::create_singletons();
-		OSStatus lStatus = noErr;
-
-		m_pJoinQueueID = kInvalidID;
-		m_pTaskID = kInvalidID;
-
-		lStatus = MPCreateQueue(&m_pJoinQueueID);
-		if (lStatus != noErr)
-			throw thread_resource_error();
-
-		lStatus = MPCreateTask(&thread_proxy, &param, 0UL, m_pJoinQueueID, NULL, NULL, 0UL, &m_pTaskID);
-		if (lStatus != noErr)
-		{
-			lStatus = MPDeleteQueue(m_pJoinQueueID);
-			assert(lStatus == noErr);
-			throw thread_resource_error();
-		}
-#endif
-		param.wait();
-	}
-
-	// Detaches the thread if it was never joined.
-	thread::~thread()
-	{
-		if (m_joinable)
-		{
-#if defined(BOOST_HAS_WINTHREADS)
-			int res = 0;
-			res = CloseHandle(reinterpret_cast<HANDLE>(m_thread));
-			assert(res);
-#elif defined(BOOST_HAS_PTHREADS)
-			pthread_detach(m_thread);
-#elif defined(BOOST_HAS_MPTASKS)
-			assert(m_pJoinQueueID != kInvalidID);
-			OSStatus lStatus = MPDeleteQueue(m_pJoinQueueID);
-			assert(lStatus == noErr);
-#endif
-		}
-	}
-
-	// Compares two thread objects by the underlying thread.
-	bool thread::operator==(const thread& other) const
-	{
-#if defined(BOOST_HAS_WINTHREADS)
-		return other.m_id == m_id;
-#elif defined(BOOST_HAS_PTHREADS)
-		return pthread_equal(m_thread, other.m_thread) != 0;
-#elif defined(BOOST_HAS_MPTASKS)
-		return other.m_pTaskID == m_pTaskID;
-#endif
-	}
-
-	bool thread::operator!=(const thread& other) const
-	{
-		return !operator==(other);
-	}
-
-	// Waits for the thread to finish and releases its handle.
-	void thread::join()
-	{
-		assert(m_joinable); //See race condition comment below
-		int res = 0;
-#if defined(BOOST_HAS_WINTHREADS)
-		res = WaitForSingleObject(reinterpret_cast<HANDLE>(m_thread), INFINITE);
-		assert(res == WAIT_OBJECT_0);
-		res = CloseHandle(reinterpret_cast<HANDLE>(m_thread));
-		assert(res);
-#elif defined(BOOST_HAS_PTHREADS)
-		res = pthread_join(m_thread, 0);
-		assert(res == 0);
-#elif defined(BOOST_HAS_MPTASKS)
-		OSStatus lStatus = threads::mac::detail::safe_wait_on_queue(m_pJoinQueueID, NULL, NULL, NULL, kDurationForever);
-		assert(lStatus == noErr);
-#endif
-		// This isn't a race condition since any race that could occur would
-		// have us in undefined behavior territory any way.
-		m_joinable = false;
-	}
-
-	// Sleeps the current thread until the given absolute time.
-	void thread::sleep(const xtime& xt)
-	{
-		for (int foo = 0; foo < 5; ++foo)
-		{
-#if defined(BOOST_HAS_WINTHREADS)
-			int milliseconds;
-			to_duration(xt, milliseconds);
-			Sleep(milliseconds);
-#elif defined(BOOST_HAS_PTHREADS)
-#if defined(BOOST_HAS_PTHREAD_DELAY_NP)
-			timespec ts;
-			to_timespec_duration(xt, ts);
-			int res = 0;
-			res = pthread_delay_np(&ts);
-			assert(res == 0);
-#elif defined(BOOST_HAS_NANOSLEEP)
-			timespec ts;
-			to_timespec_duration(xt, ts);
-
-			//  nanosleep takes a timespec that is an offset, not
-			//  an absolute time.
-			nanosleep(&ts, 0);
-#else
-			mutex mx;
-			mutex::scoped_lock lock(mx);
-			condition cond;
-			cond.timed_wait(lock, xt);
-#endif
-#elif defined(BOOST_HAS_MPTASKS)
-			int microseconds;
-			to_microduration(xt, microseconds);
-			Duration lMicroseconds(kDurationMicrosecond * microseconds);
-			AbsoluteTime sWakeTime(DurationToAbsolute(lMicroseconds));
-			threads::mac::detail::safe_delay_until(&sWakeTime);
-#endif
-			xtime cur;
-			xtime_get(&cur, TIME_UTC);
-			if (xtime_cmp(xt, cur) <= 0)
-				return;
-		}
-	}
-
-	// Gives up the rest of the current time slice.
-	void thread::yield()
-	{
-#if defined(BOOST_HAS_WINTHREADS)
-		Sleep(0);
-#elif defined(BOOST_HAS_PTHREADS)
-#if defined(BOOST_HAS_SCHED_YIELD)
-		int res = 0;
-		res = sched_yield();
-		assert(res == 0);
-#elif defined(BOOST_HAS_PTHREAD_YIELD)
-		int res = 0;
-		res = pthread_yield();
-		assert(res == 0);
-#else
-		xtime xt;
-		xtime_get(&xt, TIME_UTC);
-		sleep(xt);
-#endif
-#elif defined(BOOST_HAS_MPTASKS)
-		MPYield();
-#endif
-	}
-
-	thread_group::thread_group() {}
-
-	// Deletes all threads owned by the group.
-	thread_group::~thread_group()
-	{
-		// We shouldn't have to scoped_lock here, since referencing this object
-		// from another thread while we're deleting it in the current thread is
-		// going to lead to undefined behavior any way.
-		for (std::list<thread*>::iterator it = m_threads.begin(); it != m_threads.end(); ++it)
-		{
-			delete (*it);
-		}
-	}
-
-	// Starts a new thread and adds it to the group.
-	thread* thread_group::create_thread(const function0<void>& threadfunc)
-	{
-		// No scoped_lock required here since the only "shared data" that's
-		// modified here occurs inside add_thread which does scoped_lock.
-		std::auto_ptr<thread> thrd(new thread(threadfunc));
-		add_thread(thrd.get());
-		return thrd.release();
-	}
-
-	// Adds a thread to the group if it is not already there.
-	void thread_group::add_thread(thread* thrd)
-	{
-		mutex::scoped_lock scoped_lock(m_mutex);
-
-		// For now we'll simply ignore requests to add a thread object multiple
-		// times. Should we consider this an error and either throw or return an
-		// error value?
-		std::list<thread*>::iterator it = std::find(m_threads.begin(), m_threads.end(), thrd);
-		assert(it == m_threads.end());
-		if (it == m_threads.end())
-			m_threads.push_back(thrd);
-	}
-
-	// Removes a thread from the group if present.
-	void thread_group::remove_thread(thread* thrd)
-	{
-		mutex::scoped_lock scoped_lock(m_mutex);
-
-		// For now we'll simply ignore requests to remove a thread object that's
-		// not in the group. Should we consider this an error and either throw or
-		// return an error value?
-		std::list<thread*>::iterator it = std::find(m_threads.begin(), m_threads.end(), thrd);
-		assert(it != m_threads.end());
-		if (it != m_threads.end())
-			m_threads.erase(it);
-	}
-
-	// Joins every thread in the group.
-	void thread_group::join_all()
-	{
-		mutex::scoped_lock scoped_lock(m_mutex);
-		for (std::list<thread*>::iterator it = m_threads.begin(); it != m_threads.end(); ++it)
-		{
-			(*it)->join();
-		}
-	}
-
-	int thread_group::size()
-	{
-		return m_threads.size();
-	}
-} // namespace boost
-
 namespace RBX
 {
 	bool threadNamingEnabled;
@@ -448,5 +95,67 @@ namespace RBX
 			{
 			}
 		}
+	}
+
+	boost::function0<void> background_function(
+	    const boost::function0<void>& threadfunc, const char* name, int priority); // INFERRED: 2008 takes a thread priority
+
+	worker_thread::worker_thread(const boost::function0<enum work_result>& work_function, const char* name)
+	    : _data(new data()), thread(background_function(boost::bind(&threadProc, _data, work_function), name, -1))
+	{
+	}
+
+	// Asks the worker thread to stop and wakes it.
+	worker_thread::~worker_thread()
+	{
+		boost::mutex::scoped_lock scoped_lock(_data->sync);
+		_data->endRequest = true;
+		_data->wakeCondition.notify_all();
+	}
+
+	// Asks the worker thread to stop and waits for it to finish.
+	void worker_thread::join()
+	{
+		{
+			boost::mutex::scoped_lock scoped_lock(_data->sync);
+			_data->endRequest = true;
+			_data->wakeCondition.notify_all();
+		}
+
+		thread.join();
+	}
+
+	void worker_thread::wake()
+	{
+		boost::mutex::scoped_lock scoped_lock(_data->sync);
+		_data->wakeCondition.notify_all();
+	}
+
+	// Runs the work function until told to end, sleeping when there is nothing more to do.
+	void worker_thread::threadProc(
+	    boost::shared_ptr<data> data, const boost::function0<enum work_result>& work_function)
+	{
+		while (!data->endRequest)
+		{
+			if (work_function() != more)
+			{
+				boost::mutex::scoped_lock scoped_lock(data->sync);
+				data->wakeCondition.wait(scoped_lock);
+			}
+		}
+	}
+
+	boost::function0<void> background_function(const boost::function0<void>& threadfunc, const char* name, int priority)
+	{
+		return boost::bind(&run_in_background, threadfunc, std::string(name), priority);
+	}
+
+	// Stores the thread name in thread-local storage and tells the debugger.
+	void set_thread_name(const char* name)
+	{
+		std::string* value = new std::string(name);
+		boost::call_once(&boost_detail::init_foo, boost_detail::once_init_foo);
+		boost_detail::foo->reset(value);
+		SetThreadName(GetCurrentThreadId(), name);
 	}
 }

@@ -1,5 +1,5 @@
 // TypedPropertyDescriptor.cpp
-// XML and string conversion for typed reflected properties, plus a small worker thread helper.
+// XML and string conversion for typed reflected properties.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8datamodel/PartInstance.h"
 #include "util/Sound.h"
@@ -322,85 +322,7 @@ namespace RBX
 			hasStringValue();
 			return false;
 		}
-	}
 
-	namespace boost_detail
-	{
-		extern boost::thread_specific_ptr<std::string>* foo; // 00975c90 (ThreadNameStorage.cpp)
-		extern boost::once_flag once_init_foo;
-		void init_foo();
-	}
-
-	void SetThreadName(DWORD dwThreadID, LPCSTR szThreadName); // 00595a80 (same unit, out of line)
-
-	// INFERRED: the 2008 background_function 00597110 takes a thread priority (it binds run_in_background 00596ea0 with
-	boost::function0<void> background_function(
-	    const boost::function0<void>& threadfunc, const char* name, int priority);
-
-	// 00596ea0 (ThreadPrioritySetter.cpp): INFERRED 2008 signature with the thread priority after the by-value name.
-	void run_in_background(const boost::function0<void>& threadfunc, std::string name, int priority);
-
-	worker_thread::worker_thread(const boost::function0<enum work_result>& work_function, const char* name)
-	    : _data(new data()), thread(background_function(boost::bind(&threadProc, _data, work_function), name, -1))
-	{
-	}
-
-	// Asks the worker thread to stop and wakes it.
-	worker_thread::~worker_thread()
-	{
-		boost::mutex::scoped_lock scoped_lock(_data->sync);
-		_data->endRequest = true;
-		_data->wakeCondition.notify_all();
-	}
-
-	// Asks the worker thread to stop and waits for it to finish.
-	void worker_thread::join()
-	{
-		{
-			boost::mutex::scoped_lock scoped_lock(_data->sync);
-			_data->endRequest = true;
-			_data->wakeCondition.notify_all();
-		}
-
-		thread.join();
-	}
-
-	void worker_thread::wake()
-	{
-		boost::mutex::scoped_lock scoped_lock(_data->sync);
-		_data->wakeCondition.notify_all();
-	}
-
-	// Runs the work function until told to end, sleeping when there is nothing more to do.
-	void worker_thread::threadProc(
-	    boost::shared_ptr<data> data, const boost::function0<enum work_result>& work_function)
-	{
-		while (!data->endRequest)
-		{
-			if (work_function() != more)
-			{
-				boost::mutex::scoped_lock scoped_lock(data->sync);
-				data->wakeCondition.wait(scoped_lock);
-			}
-		}
-	}
-
-	boost::function0<void> background_function(const boost::function0<void>& threadfunc, const char* name, int priority)
-	{
-		return boost::bind(&run_in_background, threadfunc, std::string(name), priority);
-	}
-
-	// Stores the thread name in thread-local storage and tells the debugger.
-	void set_thread_name(const char* name)
-	{
-		std::string* value = new std::string(name);
-		boost::call_once(&boost_detail::init_foo, boost_detail::once_init_foo);
-		boost_detail::foo->reset(value);
-		SetThreadName(GetCurrentThreadId(), name);
-	}
-
-	namespace Reflection
-	{
 		template <>
 		bool TypedPropertyDescriptor<G3D::CoordinateFrame>::setStringValue(
 		    DescribedBase* instance, const std::string& text) const
