@@ -147,7 +147,6 @@ namespace RBX
 			void generatePaletteMap();
 			void generatePaletteMap(Number number);
 
-		public:
 			//BrickMap(const BrickMap&);
 		private:
 			BrickMap();
@@ -156,7 +155,6 @@ namespace RBX
 			{
 			}
 
-		public:
 			//BrickMap& operator=(const BrickMap&);
 
 		public:
@@ -184,7 +182,6 @@ namespace RBX
 		{
 		}
 
-	public:
 		//BrickColor& operator=(const BrickColor&);
 	public:
 		G3D::Color4uint8 color4uint8() const;

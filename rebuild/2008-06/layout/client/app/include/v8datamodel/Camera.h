@@ -55,7 +55,6 @@ namespace RBX
 
 	private:
 		ICameraOwner* getCameraOwner();
-	public:
 	private:
 		void updateFocus();
 		void updateGoal();

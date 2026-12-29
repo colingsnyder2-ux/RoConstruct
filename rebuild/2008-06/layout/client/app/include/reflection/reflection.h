@@ -461,18 +461,6 @@ namespace RBX
 			const EnumDescriptor* enumDescPtr;   // INFERRED (header-add): evidence: asm +0x20 loaded into ecx before call to EnumDescriptor::isValue(int) 0x448450 - byte-proved by 00448c20
 		public:
 			bool setIntValue(DescribedBase* instance, int intValue) const;   // INFERRED: 00448c20
-		public:
-		public:
-		public:
-		public:
-		public:
-		public:
-		public:
-		public:
-		public:
-		public:
-		public:
-		public:
 		};
 
 		// BoundFuncDesc

@@ -34,8 +34,5 @@ namespace RBX
 		void onPrimitiveRemoving(Primitive* p);                      // 0064a400
 		void onJointPrimitiveNulling(Joint* j, Primitive* nulling);  // 0064a420
 		void onJointPrimitiveSet(Joint* j, Primitive* p);            // 0064a460
-	public:
-	public:
-	public:
 	};
 }

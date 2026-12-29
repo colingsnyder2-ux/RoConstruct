@@ -45,7 +45,6 @@ namespace RBX
 		virtual int getMetric(MetricType metricType);
 	public:
 		virtual ~IWorldStage() {}
-	public:
 		//IWorldStage& operator=(const IWorldStage&);
 	};
 }

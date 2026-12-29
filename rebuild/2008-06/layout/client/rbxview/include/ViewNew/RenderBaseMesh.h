@@ -116,7 +116,6 @@ namespace RBX
 			Ogre::RbxSubMesh* subMesh;                                // +0x80
 		public:
 			int meshKind; // set by the part mesh code after construction
-		protected:
 
 		protected:
 			void computeShadowSurface(const LevelRef& level); // donor signature; 00548150
@@ -165,7 +164,6 @@ namespace RBX
 			bool hasShadowSubMesh() const { return subMesh != 0; }
 			Ogre::RbxSubMesh* getShadowSubMesh() const { return subMesh; }
 			int getMeshKind() const { return meshKind; }
-		public:
 		};
 	}
 }

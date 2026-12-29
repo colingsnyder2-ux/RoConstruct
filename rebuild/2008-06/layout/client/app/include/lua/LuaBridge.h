@@ -144,7 +144,6 @@ namespace RBX
                 lua_pushboolean(L, getObject(L, 1) == getObject(L, 2));
                 return 1;
             }
-        public:
         };
 
         template <typename T>

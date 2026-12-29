@@ -183,8 +183,5 @@ namespace RBX
 		// +0x100 / 2, +0xe0 / 1 (depth 8 for recursiveWakePending, as the donor stepAssembliesRecursiveWakePending), +0x140 / 4
 		// and +0x160 / 5; the state argument is never read. INFERRED: name.
 		void wakeAssemblies(const AssemblySet& assemblies, int recurseDepth, Sim::AssemblyState state);
-	public:
-	public:
-	public:
 	};
 }

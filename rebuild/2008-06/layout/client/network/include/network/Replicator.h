@@ -328,7 +328,6 @@ namespace RBX
 			PluginReceiveResult OnReceive_ID_TIMESTAMP(Packet* packet);
 			// 004b8b60 (thiscall (Packet*), ret 4) INFERRED name after the donor ID_DATA branch: Mark + BitStream + readItems.
 			void receiveData(Packet* packet);
-		public:
 
 		protected:
 			// Virtual slots 16..21 (see the vtable notes above). Slot 16 has no donor counterpart: INFERRED name from its

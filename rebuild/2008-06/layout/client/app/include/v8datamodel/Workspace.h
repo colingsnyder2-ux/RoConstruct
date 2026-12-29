@@ -182,7 +182,6 @@ namespace RBX
 		static Workspace* getWorkspaceIfInWorkspace(const Instance* context);
 		static bool contextInWorkspace(const Instance* context);
 		static World* getMyWorldFast(const Instance* context);
-	public:
 	};
 
 	class WorkspaceStatsItem : public Stats::Item

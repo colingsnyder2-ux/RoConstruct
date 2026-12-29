@@ -190,7 +190,6 @@ namespace RBX
 		private:
 			virtual void readValue(DescribedBase* instance, const XmlElement* element, IReferenceBinder& binder) const;
 			virtual void writeValue(const DescribedBase* instance, XmlElement* element) const;
-	public:
 		};
 
 		class RefPropertyDescriptor : public PropertyDescriptor
@@ -238,8 +237,6 @@ namespace RBX
 				  enumDescriptor(enumDesc)
 			{
 			}
-	public:
-		public:
 		};
 	}
 }

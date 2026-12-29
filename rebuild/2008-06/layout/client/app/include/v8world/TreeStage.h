@@ -31,7 +31,7 @@ namespace RBX
 		void dirtyAssemblies(Joint* j);         // 00669240
 
 	public:
-		TreeStage(IStage* upstream, World* world);          // 00669870 (needs a 2008 AssemblyStage: not built)
+		TreeStage(IStage* upstream, World* world);          // 00669870
 		~TreeStage();                                       // 00669390
 
 		virtual StageType getStageType();                   // slot 1 (005e2790; not built, see the recorder)

@@ -173,6 +173,5 @@ namespace RBX
 		void sleepFor(double throttle);                        // INFERRED: 00554e10 placeholder (same note)
 	public:
 		void adjustThrottle(double throttle);   // INFERRED: 005550a0
-	public:
 	};
 }

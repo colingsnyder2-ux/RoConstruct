@@ -218,7 +218,6 @@ namespace RBX
 				return -1;
 			}
 
-		public:
 			// INFERRED: 2008-06 guards the function-local singleton with boost::call_once, the same shape as
 			// Name::declare<> (util/Name.h). Evidence, EnumDesc<SurfaceType>: every inlined singleton() (005ed6c0,
 			// 005ee210 ...) is call_once 00557330(&005ed620, &flag 0097b11c) then a call to 005ed5c0; 005ed5c0 holds the

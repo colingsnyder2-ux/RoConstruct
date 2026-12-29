@@ -147,10 +147,6 @@ namespace RBX
 				this->_type = &Type::singleton<T>();
 				this->value = value;
 			}
-		public:
-		public:
-		public:
-		public:
 		};
 
 		class SignatureDescriptor

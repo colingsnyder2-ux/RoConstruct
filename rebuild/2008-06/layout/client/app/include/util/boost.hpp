@@ -38,7 +38,6 @@ namespace RBX
 			{
 			}
 
-		public:
 			//data& operator=(const data&);
 		};
 
@@ -55,7 +54,6 @@ namespace RBX
 	public:
 		void wake();
 		void join();
-	public:
 		//worker_thread& operator=(const worker_thread&);
 
 	private:

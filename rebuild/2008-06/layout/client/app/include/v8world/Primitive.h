@@ -329,7 +329,6 @@ namespace RBX
 		void setPrimitiveType(Geometry::GeometryType geometryType);   // 005e86f0
 	protected:   // donor Primitive.h: protected static (?newGeometry@Primitive@RBX@@K, as PrimitiveLifetime.cpp references)
 		static Geometry* newGeometry(Geometry::GeometryType geometryType);   // 005e7d80
-	public:
 // Declarations proven by closure symbols of byte-exact recovered methods.
 public:
     void setCanSleep(bool);

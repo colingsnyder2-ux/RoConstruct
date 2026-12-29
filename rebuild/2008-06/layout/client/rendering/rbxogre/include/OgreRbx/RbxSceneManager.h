@@ -93,7 +93,6 @@ namespace Ogre
 			Real distance,
 			const Quaternion& orientation,
 			const String& groupName);
-	protected:
 
 	public:
 		MeshPtr createSkydomePlane(
@@ -136,7 +135,6 @@ namespace Ogre
 
 	public:
 		virtual void prepareShadowTextures(Camera* cam, Viewport* vp);
-	protected:
 
 	public:
 		virtual void renderShadowVolumesToStencil(const Light* light, const Camera* cam);

@@ -71,7 +71,6 @@ namespace RBX
 		{
 			ControllersUsed.setDirty();
 		}
-	public:
 		//RootInstance(RootInstance&);
 	protected:
 		RootInstance();
@@ -91,7 +90,6 @@ namespace RBX
 			return world.get();
 		}
 		const G3D::Rect2D& getViewPort();
-	public:
 		//RootInstance& operator=(RootInstance&);
 	};
 }

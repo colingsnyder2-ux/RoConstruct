@@ -20,7 +20,7 @@ namespace RBX
 		std::set<Joint*> joints;                // +0x30
 
 	public:
-		AssemblyStage(IStage* upstream, World* world);      // 0066f800 (needs a 2008 SleepStage: not built)
+		AssemblyStage(IStage* upstream, World* world);      // 0066f800
 		~AssemblyStage();                                   // 0066f790
 
 		virtual StageType getStageType();                   // slot 1 (006fa3f0; not built, see the recorder)

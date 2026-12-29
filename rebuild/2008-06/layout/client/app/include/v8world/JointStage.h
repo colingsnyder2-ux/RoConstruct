@@ -44,7 +44,5 @@ namespace RBX
 		virtual void onEdgeRemoving(Edge* e);             // slot 5 (006683f0)
 		void onPrimitiveAdded(Primitive* p);              // 006685b0
 		void onPrimitiveRemoving(Primitive* p);           // 00668850
-	public:
-	public:
 	};
 }

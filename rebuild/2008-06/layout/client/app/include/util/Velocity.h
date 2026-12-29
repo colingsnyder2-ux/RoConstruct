@@ -30,6 +30,5 @@ namespace RBX {
 				static Velocity v;
 				return v;
 			}
-	public:
 	};
 }

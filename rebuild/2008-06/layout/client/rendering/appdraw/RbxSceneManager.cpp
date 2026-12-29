@@ -3176,7 +3176,6 @@ namespace Ogre
 				//   2. The back facing light caps must use normal depth function to
 				//      avoid break the standard depth check
 				//
-				// TODO:
 				//   1. Separate light caps rendering doesn't need for the 'closed'
 				//      mesh that never touch the near plane, because in this instance,
 				//      we couldn't 'see' any back facing triangles directly. The

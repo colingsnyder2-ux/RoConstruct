@@ -84,7 +84,6 @@ namespace RBX
 		void setDesiredState(AccoutrementState desiredState, const ServiceProvider* serviceProvider);   // 005b2510
 	public:
 		static bool writeUnlocked;                                        // 00976cad (read by write 005b1480)
-	protected:
 	public:
 		Accoutrement();
 		virtual ~Accoutrement();                                         // 005b0da0

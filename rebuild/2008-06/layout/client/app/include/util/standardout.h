@@ -50,7 +50,6 @@ namespace RBX
 	public:
 		//StandardOut(const StandardOut&);
 		StandardOut();
-	public:
 		//StandardOut& operator=(const StandardOut&);
 
 	public:

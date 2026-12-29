@@ -44,7 +44,6 @@ protected:
 	bool operatorEqual(const InstanceHandle&) const;
 	bool operatorLess(const InstanceHandle& other) const;
 	bool operatorGreater(const InstanceHandle&) const;
-public:
 	// ~InstanceHandle is compiler-generated; the binary has it out of line only as an emitted COMDAT (core header fix 2026-11-22).
 };
 
