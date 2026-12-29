@@ -9,12 +9,12 @@
 class ClipboardObject {};
 class CutVerb : public RBX::DeleteSelectionVerb, public ClipboardObject {
 public:
-    __declspec(noinline) CutVerb(RBX::DataModel*);
+    CutVerb(RBX::DataModel*);
     virtual void doIt(RBX::IDataState*);
 };
 class CopyVerb : public RBX::EditSelectionVerb, public ClipboardObject {
 public:
-    __declspec(noinline) CopyVerb(RBX::DataModel*);
+    CopyVerb(RBX::DataModel*);
     virtual ~CopyVerb() {}
     virtual void doIt(RBX::IDataState*);
 };
@@ -22,7 +22,7 @@ class PasteVerb : public RBX::Verb, public ClipboardObject {
     RBX::DataModel* dataModel;
     const bool pasteInto;
 public:
-    __declspec(noinline) PasteVerb(RBX::DataModel*, bool);
+    PasteVerb(RBX::DataModel*, bool);
     virtual bool isEnabled() const;
     virtual void doIt(RBX::IDataState*);
 };

@@ -104,7 +104,7 @@ namespace RBX
 			this->guiSize = guiSize;
 		}
 		const G3D::Vector2& getGuiSize() const;
-		__declspec(noinline) const GuiItem* getGuiParent() const;
+		const GuiItem* getGuiParent() const;
 		GuiItem* getGuiParent();
 		const GuiItem* getGuiItem(int index) const;
 		GuiItem* getGuiItem(int index);
