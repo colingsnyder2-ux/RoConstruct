@@ -1,13 +1,8 @@
 // RobloxApp.cpp
 // The MFC application: startup, settings, document templates, commands and dialogs.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include <afxwin.h>
-#include "RobloxResource.h"
 #include "CApp.h"
-#include <shlguid.h>
 #include "LogReports.h"
-#include "CRobloxDoc.h"
-#include <LogManager.h>
 #include "CRobloxApp.h"
 #include "security/SecurityContext.h"
 #include "Network/API.h"
@@ -49,7 +44,6 @@
 #include "util/Sound.h"
 #include <exdispid.h>
 #include "CRobloxControlColorSelector.h"
-#include <sstream>
 #include "CChildFrame.h"
 #include "CRobloxView.h"
 #include "CRobloxReportView.h"

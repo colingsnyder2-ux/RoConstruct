@@ -4,10 +4,8 @@
 #include "util/ContentProvider.h"
 #include "v8datamodel/Workspace.h"
 #include "v8datamodel/SpawnerService.h"
-#include "v8datamodel/Hopper.h"
 #include "v8datamodel/TimerService.h"
 #include "v8datamodel/Backpack.h"
-#include "Network/Player.h"
 #include "Network/Players.h"
 #include "humanoid/Humanoid.h"
 #include "security/SecurityContext.h"
@@ -999,7 +997,6 @@ namespace RBX
 		};
 	}
 }
-#include "MessageIdentifiers.h"
 #include "Network/PacketIds.h"
 #include "util/Streaming.h"
 #include "v8datamodel/Message.h"

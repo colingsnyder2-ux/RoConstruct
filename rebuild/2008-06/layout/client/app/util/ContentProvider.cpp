@@ -1,7 +1,6 @@
 // ContentProvider.cpp
 // ContentProvider asset/HTTP loading, MD5 hashing, Log output, and NormalId conversions.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "util/Object.inl"
 // Names or fields marked "// INFERRED:" are not in the binary and rest on stated evidence.
 
 #include "util/ContentProvider.h"
@@ -701,7 +700,6 @@ namespace RBX
 	char sContentProvider[] = "ContentProvider";
 }
 
-#include "util/Profiling.h"
 #include "ProfiledRakPeer.h"
 #include "GlobalSettingsValues.h"
 #include <boost/thread/tss.hpp>
@@ -1812,7 +1810,6 @@ namespace RBX
 }
 
 #include "util/Log.h"
-#include <G3D/format.h>
 
 // Returns the local time of day in seconds.
 double getLocalTimeOfDay()

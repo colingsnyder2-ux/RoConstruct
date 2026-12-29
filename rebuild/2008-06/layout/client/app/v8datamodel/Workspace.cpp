@@ -24,7 +24,6 @@
 #include "v8xml/SerializerV2.h"
 #include "tool/DecalTool.h"
 #include "v8datamodel/JointsService.h"
-#include "LogReports.h"
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
 #include "v8kernel/Kernel.h"
@@ -44,7 +43,6 @@
 #include <setupapi.h>
 #include <G3D/RegistryUtil.h>
 #include "util/FileSystem.h"
-#include <fstream>
 #include "v8datamodel/Visit.h"
 #include "v8datamodel/ClickDetector.h"
 #include "v8datamodel/Explosion.h"
