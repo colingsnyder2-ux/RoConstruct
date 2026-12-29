@@ -17,9 +17,7 @@
 #include "script/ScriptContext.h"
 #include "v8datamodel/Selection.h"
 #include "CRobloxView.h"
-#include "v8datamodel/Clothing.h"
 #include "reflection/Metadata.h"
-#include "v8datamodel/ModelInstance.h"
 
 namespace RBX
 {

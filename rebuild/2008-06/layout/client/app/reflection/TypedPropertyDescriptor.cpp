@@ -6,7 +6,6 @@
 #include "util/MeshId.h"
 #include "script/LuaEnumBridge.h"
 #include "DHTMLWindow.h"
-#include "reflection/object.h"
 #include "reflection/signal.inl"
 
 namespace RBX

@@ -43,7 +43,6 @@
 #include "v8kernel/Kernel.h"
 #include "v8datamodel/JointsService.h"
 #include "v8tree/InstanceAncestry.h"
-#include "v8datamodel/PartInstance.h"
 #include "humanoid/HumanoidStates.h"
 
 namespace RBX
