@@ -2125,10 +2125,6 @@ namespace RBX
 	}
 }
 
-typedef boost::_bi::bind_t<void, boost::_mfi::mf0<void, RBX::VelocityMotor>,
-    boost::_bi::list1<boost::_bi::value<RBX::VelocityMotor*> > >
-    VelocityMotorHoleBinder;
-
 namespace
 {
 	inline float sign2016(float value)

@@ -418,13 +418,6 @@ namespace RBX
 
 #include "v8datamodel/LocalBackpack.h"
 
-typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string),
-    boost::_bi::list1<boost::_bi::value<std::string> > >
-    RbxBindStr1;
-typedef boost::_bi::bind_t<std::string, std::string(__cdecl*)(std::string, std::string),
-    boost::_bi::list2<boost::_bi::value<std::string>, boost::_bi::value<std::string> > >
-    RbxBindStr2;
-
 #include "v8datamodel/UserController.h"
 
 #include "v8datamodel/Lighting.h"

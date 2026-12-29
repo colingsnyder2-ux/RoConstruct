@@ -1173,17 +1173,8 @@ namespace RBX { namespace ViewNew {
 		    HeadMesh::flushCache();
 		    TorsoMesh::flushCache();
 		}
-} }
+}
 
-typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx, bool>,
-    boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > >
-    InvalidateLightingBind;
-typedef boost::_bi::bind_t<void, boost::_mfi::mf1<void, RBX::ViewNew::ViewRbxGfx, boost::shared_ptr<RBX::Instance> >,
-    boost::_bi::list2<boost::_bi::value<RBX::ViewNew::ViewRbxGfx*>, boost::arg<1> > >
-    DescendantAddedBind;
-
-namespace RBX
-{
 	ViewBase::ViewBase(boost::shared_ptr<DataModel> dataModel) : dataModel(dataModel), lightingValid(false) {}
 
 	ViewBase::~ViewBase() {}
