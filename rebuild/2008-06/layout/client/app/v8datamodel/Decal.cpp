@@ -252,3 +252,109 @@ namespace RBX
 		}
 	}
 }
+
+#include "v8datamodel/SpecialShape.h"
+#include "v8datamodel/PartInstance.h"
+
+namespace RBX
+{
+	char sSpecialShape[] = "SpecialMesh"; // 0094afac (pushed by classDescriptor 0059f7e0)
+
+	// Registers the mesh type names.
+	Reflection::EnumDesc<SpecialShape::MeshType>::EnumDesc()
+	    : EnumDescriptor("MeshType", typeid(SpecialShape::MeshType))
+	{
+		addPair(SpecialShape::HEAD_MESH, "Head");
+		addPair(SpecialShape::TORSO_MESH, "Torso");
+		addPair(SpecialShape::WEDGE_MESH, "Wedge");
+		addPair(SpecialShape::BRICK_MESH, "Brick");
+		addPair(SpecialShape::SPHERE_MESH, "Sphere");
+		addPair(SpecialShape::CYLINDER_MESH, "Cylinder");
+		addPair(SpecialShape::FILE_MESH, "FileMesh");
+	}
+
+	static Reflection::EnumPropDescriptor<SpecialShape, SpecialShape::MeshType> desc_meshType("MeshType",
+	    "Data", &SpecialShape::getMeshType, &SpecialShape::setMeshType,
+	    Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<SpecialShape, G3D::Vector3> desc_scale("Scale", "Data",
+	    &SpecialShape::getScale, &SpecialShape::setScale, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<SpecialShape, MeshId> desc_meshId("MeshId", "Data",
+	    &SpecialShape::getMeshId, &SpecialShape::setMeshId, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<SpecialShape, TextureId> desc_textureId("TextureId", "Data",
+	    &SpecialShape::getTextureId, &SpecialShape::setTextureId, Reflection::PropertyDescriptor::STANDARD);
+	static Reflection::PropDescriptor<SpecialShape, G3D::Vector3> desc_vertColor("VertexColor", "Data",
+	    &SpecialShape::getVertColor, &SpecialShape::setVertColor, Reflection::PropertyDescriptor::STANDARD);
+
+	SpecialShape::SpecialShape() : meshType(HEAD_MESH), scale(1.0f, 1.0f, 1.0f), vertColor(1.0f, 1.0f, 1.0f)
+	{
+		setName("Mesh");
+	}
+
+	bool SpecialShape::askSetParent(const Instance* instance) const
+	{
+		return dynamic_cast<const PartInstance*>(instance) != 0;
+	}
+
+	// Sets the mesh shape type.
+	void SpecialShape::setMeshType(MeshType value)
+	{
+		if (meshType != value)
+		{
+			meshType = value;
+			raisePropertyChanged(desc_meshType);
+		}
+	}
+
+	// Sets the mesh scale.
+	void SpecialShape::setScale(const G3D::Vector3& value)
+	{
+		if (scale != value)
+		{
+			scale = value;
+			raisePropertyChanged(desc_scale);
+		}
+	}
+
+	// Sets the mesh colour tint.
+	void SpecialShape::setVertColor(const G3D::Vector3& value)
+	{
+		if (vertColor != value)
+		{
+			vertColor = value;
+			raisePropertyChanged(desc_vertColor);
+		}
+	}
+
+	// Sets the mesh asset and switches to file mesh.
+	void SpecialShape::setMeshId(const MeshId& value)
+	{
+		if (meshId != value)
+		{
+			meshId = value;
+			raisePropertyChanged(desc_meshId);
+			setMeshType(FILE_MESH);
+		}
+	}
+
+	// Sets the texture asset and switches to file mesh.
+	void SpecialShape::setTextureId(const TextureId& value)
+	{
+		if (textureId != value)
+		{
+			textureId = value;
+			raisePropertyChanged(desc_textureId);
+			setMeshType(FILE_MESH);
+		}
+	}
+
+	// Returns the parent part's transparency alpha, or zero without a part.
+	const float SpecialShape::getAlpha() const
+	{
+		Instance* parent = getParent();
+		if (!parent)
+			return 0.0f;
+		if (PartInstance* part = dynamic_cast<PartInstance*>(parent))
+			return part->alpha();
+		return 0.0f;
+	}
+}

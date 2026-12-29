@@ -1103,3 +1103,82 @@ namespace RBX
 			starter->removeAllChildren();
 	}
 }
+
+#include "v8datamodel/ToolsPart.h"
+
+namespace RBX
+{
+	char sFillTool[] = "Fill";
+	char sDropperTool[] = "Dropper";
+	char sModelSetPrimaryPartTool[] = "ModelSetPrimaryPart";
+
+	const std::string FillTool::getCursorName() const
+	{
+		return "FillCursor";
+	}
+
+	MouseCommand* FillTool::isSticky() const
+	{
+		return new FillTool(workspace);
+	}
+
+	const std::string DropperTool::getCursorName() const
+	{
+		return "DropperCursor";
+	}
+
+	// Paints the clicked part, plays a sound and records an undo step.
+	MouseCommand* FillTool::onMouseDown(const UIEvent& input)
+	{
+		if (PartInstance* part = getPart(input, NULL))
+		{
+			part->setColor(color.get());
+			ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(SPLAT_SOUND);
+			recordCameraHistory(getName().c_str(), workspace);
+			workspace->getDataState().setDirty(true);
+		}
+		return NULL;
+	}
+
+	// Picks the clicked part's colour as the fill colour.
+	MouseCommand* DropperTool::onMouseDown(const UIEvent& input)
+	{
+		if (PartInstance* part = getPart(input, NULL))
+		{
+			FillTool::color.set(part->getColor());
+			ServiceProvider::create<Soundscape::SoundService>(workspace)->playSound(CLICK_SOUND);
+		}
+		return NULL;
+	}
+
+	// Makes the clicked part its model's primary part.
+	MouseCommand* ModelSetPrimaryPartTool::onMouseDown(const UIEvent& input)
+	{
+		if (PartInstance* part = getPart(input, NULL))
+			if (ModelInstance* model = dynamic_cast<ModelInstance*>(part->getTopLevelPVParent()))
+				model->setPrimaryPart(part);
+		return NULL;
+	}
+
+	template<>
+	const Name& Named<PartTool, sFillTool>::getName() const
+	{
+		return NativeToolName<FillTool>::get();
+	}
+
+	template<>
+	const Name& Named<PartTool, sDropperTool>::getName() const
+	{
+		return NativeToolName<DropperTool>::get();
+	}
+
+	template<>
+	const Name& Named<PartTool, sModelSetPrimaryPartTool>::getName() const
+	{
+		return NativeToolName<ModelSetPrimaryPartTool>::get();
+	}
+
+	FillToolColor::FillToolColor() {}
+
+	FillToolColor FillTool::color;
+}
