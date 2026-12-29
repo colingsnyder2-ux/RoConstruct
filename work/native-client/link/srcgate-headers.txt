@@ -36,7 +36,6 @@ client/app/include/script/LuaAtomicClasses.h
 client/app/include/script/LuaBridge.h
 client/app/include/script/LuaEnumBridge.h
 client/app/include/script/LuaInstanceBridge.h
-client/app/include/script/LuaMemory.h
 client/app/include/script/LuaSignalBridge.h
 client/app/include/script/Script.h
 client/app/include/script/ScriptContext.h
@@ -51,7 +50,6 @@ client/app/include/tool/DragUtilities.h
 client/app/include/tool/Dragger.h
 client/app/include/tool/FlatTool.h
 client/app/include/tool/GroupDragTool.h
-client/app/include/tool/HandleHitTest.h
 client/app/include/tool/MegaDragger.h
 client/app/include/tool/ModelTool.h
 client/app/include/tool/ModelTools.h
@@ -230,7 +228,6 @@ client/app/include/v8world/IPipelined.h
 client/app/include/v8world/IWorldStage.h
 client/app/include/v8world/Joint.h
 client/app/include/v8world/JointStage.h
-client/app/include/v8world/MechanismTracker.h
 client/app/include/v8world/Primitive.h
 client/app/include/v8world/SimJob.h
 client/app/include/v8world/SimJobStage.h
@@ -313,8 +310,6 @@ client/rendering/renderlib/include/RenderLib/ViewBase.h
 client/rendering/renderlib/include/RenderLib/ViewNew.h
 client/rendering/renderlib/include/renderlib/EffectSettings.h
 client/win/include/ActiveDocView.h
-client/win/include/ActiveDocument.h
-client/win/include/ApplicationBaseUrl.h
 client/win/include/AuthoringSettings.h
 client/win/include/CApp.h
 client/win/include/CBrowserDoc.h
@@ -327,7 +322,6 @@ client/win/include/CContent.h
 client/win/include/CInsertObjectDialog.h
 client/win/include/CInstanceExplorer.h
 client/win/include/CMainFrame.h
-client/win/include/CMultiPlayerPane.h
 client/win/include/CObjectBrowser.h
 client/win/include/COutputView.h
 client/win/include/CPropGrid.h
@@ -340,7 +334,6 @@ client/win/include/CRobloxReportSubViews.h
 client/win/include/CRobloxReportView.h
 client/win/include/CRobloxTreeCtrl.h
 client/win/include/CRobloxView.h
-client/win/include/CScriptDoc.h
 client/win/include/CScriptEditor.h
 client/win/include/CSecureHtmlView.h
 client/win/include/CSelectionCaption.h
@@ -368,6 +361,5 @@ client/win/include/RobloxLib.h
 client/win/include/RobloxResource.h
 client/win/include/SelectionGroup.h
 client/win/include/StandardVerbs.h
-client/win/include/VerbBinder.h
 client/win/include/WorkspaceSiteChecks.h
 client/win/include/decomp.h
