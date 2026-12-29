@@ -7077,16 +7077,6 @@
    "rebuild/2008-06/gated-sources/layout_fix_ContactManagerHit2008.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8world/Joint.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/JointFaces.cpp",
-   "rebuild/2008-06/native-classes/JointSetJointOwner.cpp",
-   "rebuild/2008-06/native-classes/Boostcmdline.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8world/Primitive.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
@@ -7770,81 +7760,6 @@
    "rebuild/2008-06/gated-sources/layout_trim_Streaming.cpp",
    "rebuild/2008-06/native-classes/IdSerializerTrySerializeId.cpp",
    "work/native-client/layout/roclib-units/00449440.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/rendering/appdraw/AdornG3D.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/AdornG3D.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_006765b0.cpp",
-   "rebuild/2008-06/gated-sources/layout_n255_client_app_unclassified_AutoRecover_007f8fb0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// RBX::AdornG3D method bodies as compiled into the June 2008 client (inactive native recovery).",
-     "// Declarations: native-headers/AppDraw/AdornG3D2008.h, native-headers/RbxGraphics/Adorn2008.h.",
-     "// Verified by tests/record_native_adorn.py (VS2008 RTM 21022, document-swap flags + /fp:fast).",
-     "//",
-     "// createTextureProxy / setTexture / getTextureSize use the committed 2008 TextureProxyBase / Render::TextureProxy",
-     "// declarations (RbxGraphics/TextureProxyBase2008.h: resolve(RenderDevice*) is virtual slot 6, +0x18;",
-     "// RenderLib/TextureProxy2008.h: the TextureProxy(TextureManager&, const std::string&, bool) constructor 00551b30 is out",
-     "// of line, object size 0x54). TextureProxy2008.h needs the Ogre 1.4.5 client headers on the include path."
-    ]
-   },
-   {
-    "line": 158,
-    "text": [
-     "// RBX::DrawPrimitives (AppDraw/DrawPrimitives.cpp): the boundary map places 00677de0..00678301 in this unit.",
-     "// Static members declared in the donor AppDraw/DrawPrimitives.h; IndexBox is the native 2008 class",
-     "// (leaves2008/IndexBox2008.h: virtual destructor, hence the EH frame in rawBox)."
-    ]
-   },
-   {
-    "line": 163,
-    "text": [
-     "// 00677de0"
-    ]
-   },
-   {
-    "line": 176,
-    "text": [
-     "// 00677e20"
-    ]
-   },
-   {
-    "line": 209,
-    "text": [
-     "// 00677f60"
-    ]
-   },
-   {
-    "line": 233,
-    "text": [
-     "// 00678080"
-    ]
-   },
-   {
-    "line": 262,
-    "text": [
-     "// 006781f0"
-    ]
-   },
-   {
-    "line": 275,
-    "text": [
-     "// 00678280"
-    ]
-   },
-   {
-    "line": 288,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   }
   ]
  },
  "rebuild/2008-06/layout/client/rendering/appdraw/AdornRbxGfx.cpp": {
@@ -8628,68 +8543,6 @@
    "rebuild/2008-06/native-classes/CScintillaViewPrint.cpp",
    "rebuild/2008-06/gated-sources/layout_n274_client_win_Stopgap6_004622e0.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/app/reflection/Signal.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast",
-     "// 2008-06 native rows of the reflection/signal.cpp translation unit 0056a590..0056bd8f of the application range",
-     "// 00568000..0056c000 (inactive). Verified by tests/record_native_app_unit568.py; the unit map is in its receipt.",
-     "//",
-     "// The unit defines the SignalDescriptor / Signal / SignalSource members (evidence names):",
-     "//   SignalDescriptor(ClassDescriptor&, const char*) 0056bab0 (MemberDescriptor 0056b480 with category \"Signals\"",
-     "//   0082f624, SignatureDescriptor() 00594bf0, MemberDescriptorContainer<SignalDescriptor>::declare 0056b700 on the",
-     "//   container at ClassDescriptor+0x3c), findSignalInstance 0056b620, getSignalInstance 0056bb20,",
-     "//   Signal::getSignalInstance 0056bd10, ~SignalSource 0056bd40 and disconnect_all_slots 0056bd60.",
-     "// It is also the first unit to emit the header-inline MemberDescriptor(ClassDescriptor&, const char*, const char*)",
-     "// 0056b480 and MemberDescriptorContainer<SignalDescriptor>::compare 0056b500 (identical-code folded: the same body",
-     "// is pushed by the property / class containers 0056c1cc, 0057004c, 005709fa). The boost::signals named_slot_map /",
-     "// signal_base instances 0056a590..0056b480 are library code and are not recovered.",
-     "// Headers are read-only here (reflection/signal.h, reflection/object.h).",
-     "// BLOCKER (core reflection/member.h, owner proposal): MemberDescriptorContainer<SignalDescriptor>::declare 0056b700 (and",
-     "// the Property 0056c170 / Function 0056fff0 twins) also keeps a global registry sorted by name then owner name: after",
-     "// the derived-container loop it walks allDescriptors() (call_once 00557330 on initAllDescriptors 0056b6f0, function-local",
-     "// static vector 00974ad4 in allDescriptorsUnsafe 0056b690), returns when the descriptor is already present, breaks on",
-     "// Name::compare 0041faa0 < 0 (then on the owners' names when equal) and inserts there. With that body in a scratch copy",
-     "// of member.h all three declare instances are 931 bytes, IDENTICAL apart from the recursive self call, and",
-     "// 0056b690 / 0056b6f0 are IDENTICAL."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/AppUnit568Signal.cpp",
-   "rebuild/2008-06/native-classes/AppUnit4ACSignalMap.cpp",
-   "rebuild/2008-06/native-classes/FunctorInst_00638e60.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0040a530.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0040a6c0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0048e170.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004d77b0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004d7a80.cpp",
-   "rebuild/2008-06/native-classes/GenericSlotWrapperDtor.cpp",
-   "rebuild/2008-06/native-classes/Unit_00595370.cpp",
-   "work/native-client/one-build-extras/OneBuildSignalConnect.cpp"
-  ]
- },
- "rebuild/2008-06/layout/client/app/tool/DragUtilities.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/DragUtilitiesMoveAndClean.cpp",
-   "rebuild/2008-06/native-classes/DragUtilitiesJoin.cpp",
-   "rebuild/2008-06/native-classes/DragUtilitiesAlive.cpp",
-   "rebuild/2008-06/native-classes/DragUtilitiesExtents.cpp",
-   "rebuild/2008-06/native-classes/DragUtilitiesSetDragging.cpp",
-   "rebuild/2008-06/native-classes/DragPrimitiveBounds.cpp",
-   "rebuild/2008-06/native-classes/DraggerLineMove.cpp",
-   "rebuild/2008-06/native-classes/DraggerPlacement.cpp",
-   "rebuild/2008-06/native-classes/AppUnit609_2008Dragger.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Workspace.cpp": {
   "build": {
@@ -11627,84 +11480,6 @@
      "// Ogre::ManualObject. Bodies follow the server-exact analog of each address; upstream: mesa glu src/libutil/quad.c."
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/app/humanoid/Freefall.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded",
-     "// Inactive native Freefall/Flying/Jumping/GettingUp methods (2008-06). Not in any build list.",
-     "// Bodies that read the stored humanoid call the out-of-line getter 00793d50 (HumanoidState::getHumanoid).",
-     "// Batch 15: the part-embedded PartInstance.h with NATIVE_PRIMITIVE_NATIVE_BODY (the HumanoidCamera.cpp context) reaches",
-     "// native-headers/v8kernel/Body2008.h instead of the donor v8kernel/Body.h, so the constructors (getFriction 00598d50 /",
-     "// setFriction 0059e090) and the Body2008 force body Freefall::onComputeForce 006675d0 share this unit again. The",
-     "// Humanoid base takes the unit-local Connector (Connector2008.h reaches the donor Body.h), exactly as",
-     "// native-headers/v8kernel/Connector2008.h declares it; no Humanoid vtable is emitted here."
-    ]
-   },
-   {
-    "line": 88,
-    "text": [
-     "// Jumping's constructor 00667c40 calls 006674b0 and its onComputeForce 00667a40 calls 0070bdf0:",
-     "// Flying was a separate translation unit in the original. noinline keeps that boundary here."
-    ]
-   },
-   {
-    "line": 111,
-    "text": [
-     "// Freefall::onComputeForce 006675d0 (moved back from RunningBaseForce.cpp in batch 15; this unit now reaches Body2008.h).",
-     "// It inlines the Body branch getters (moment copy 00513220 + Math::toDiagonal 005ddbb0, branch torque +0x90 / static",
-     "// zero 0096f044 under guard 0096f050, branch velocity +0x3c / static 0097d568, branch mass), and calls accumulateTorque",
-     "// 006060b0 and accumulateForceAtBranchCofm 0062e140 out of line.",
-     "// 00962aa8: writable .data float 120000.0f without a symbol; the yaw-torque limit gain.",
-     "// PARKED near miss (515 bytes against 514). Batch 15 kept form: each toDiagonal result is a named local in its own block,",
-     "// so both share one stack Vector3 (the target reads .y from [esp + 0x1c] / [esp + 0x24] for both) and the frame is",
-     "// sub esp 0x54 as in the target (the batch-13 form, one function-scope iBody plus a temporary, had 0x60 and read the",
-     "// second .y through [eax + 4]). Remaining differences: the limit product loads the gain first (`fld [00962aa8]; fmul",
-     "// [esp + 0x24]`, target `fld [esp + 0x24]; fmul [gain]`), G3D::clamp pops st(2) instead of st(0), Vector3::clamp's",
-     "// arguments are pushed as each of maxMoveForce 00666350 / minMoveForce 006663a0 returns (target: max result kept in edi,",
-     "// both pushed after the second call), and the final (x * mass, 0, z * mass) stores 0 before z. The last two were already",
-     "// present in the batch-13 form.",
-     "// Rejected: batch 13 (1) both toDiagonal calls inline in the expressions -> 513 bytes, updatePV 00599360 before the",
-     "// first moment copy; (2) one named iBody assigned twice -> three-float copy of the second result. Batch 14 (a)",
-     "// getBranchIBodyV3() for both -> 515 bytes, frame 0x60; (b) a float local `iBodyY = Math::toDiagonal(...).y` -> 521",
-     "// bytes, .y copied to a float spill; (c) `Math::toDiagonal(...).y * (desired - rotational.y) * 7500` -> 513 bytes,",
-     "// updatePV between the moment copy and toDiagonal. Batch 15 (d) `freefallYawLimitGain * iBody.y` -> identical output.",
-     "// Batch 16 (e) the gain as a function-local `static float yawLimitGain = 120000.0f` -> still 515 bytes, no new exact.",
-     "// Jumping::onComputeForce 00667a40 stays in RunningBaseForce.cpp: it calls Flying::onComputeForce 0070bdf0 directly,",
-     "// and with Flying's empty body visible in this unit the compiler drops that call (batch 15 trial: 322 bytes, no call)."
-    ]
-   },
-   {
-    "line": 134,
-    "text": [
-     "// Batch 36: `const G3D::Vector3& high = maxMoveForce(); const G3D::Vector3& low = minMoveForce(); accel.clamp(low, high)`",
-     "// reproduces the target's deferred `add esp, 8` before both pushes but pushes `lea` slot addresses instead of the kept",
-     "// return register (520 B, rejected); `force = accel.clamp(...) * mass; force.y = 0` (522 B, rejected).",
-     "// 006675d0"
-    ]
-   },
-   {
-    "line": 180,
-    "text": [
-     "// Template members emitted by this unit (bodies byte-identical to the 2008-06 client)."
-    ]
-   },
-   {
-    "line": 183,
-    "text": [
-     "// Name registrations emitted by this unit (bytes and sX relocation identity proven against the 2008-06 client)."
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/native-classes/HumanoidStates2.cpp",
-   "rebuild/2008-06/native-classes/StageTypes2008.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/humanoid/MovingNoPhysicsBase.cpp": {
