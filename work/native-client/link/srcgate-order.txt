@@ -95,7 +95,6 @@ libraries_boost_libs_thread_src_mutex.cpp.obj
 client_win_RobloxWnd.cpp.obj
 client_win_App.cpp.obj
 client_app_humanoid_MovingNoPhysicsBase.cpp.obj
-client_app_util_NormalId.cpp.obj
 client_app_util_Sound_2.cpp.obj
 libraries_zlib_zutil.cpp.obj
 libraries_boost_libs_regex_src_cregex.cpp.obj
