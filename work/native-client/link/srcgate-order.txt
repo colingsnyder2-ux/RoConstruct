@@ -2,7 +2,6 @@ libraries_crt___ftol2_sse.cpp.obj
 client_win_LuaHtmlView.cpp.obj
 client_win_ObjectBrowser.cpp.obj
 client_network_Replicator.cpp.obj
-client_network_InterpolatingPhysicsReceiver.cpp.obj
 client_rendering_g3d_glg3dcpp_G3DRenderDevice.cpp.obj
 libraries_boost_libs_thread_src_once.cpp.obj
 client_network_raknet30_source_BitStream.cpp.obj
