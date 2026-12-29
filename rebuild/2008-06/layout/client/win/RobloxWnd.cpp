@@ -16,6 +16,7 @@
 #include "RenderLib/ViewNew.h"
 #include "RbxGraphics/AdornRbxGfx.h"
 #include "LogManager.h"
+#include "Network/CrashReporter.h"
 #include "CWorkspace.h"
 #include "v8datamodel/DebugSettings.h"
 #include "v8datamodel/UserController.h"
@@ -118,7 +119,6 @@ protected:
 #include <G3D/GImage.h>
 #include "v8tree/Verb.h"
 #include "v8datamodel/HistoryRecord.h"
-#include "RobloxCrashReporter.h"
 #include "VersionInfo.h"
 #include "util/standardout.h"
 #include <direct.h>
