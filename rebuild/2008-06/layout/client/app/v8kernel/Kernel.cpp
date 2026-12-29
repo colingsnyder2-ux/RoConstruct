@@ -1,7 +1,6 @@
 // Kernel.cpp
 // The physics kernel: owns bodies, points and connectors and integrates each world step.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define RBX_PROFILING_MARK_NOINLINE // stepWorld 005fb3f0 calls the profiler mark out of line
 #include "v8kernel/Connector.h"
 #include "util/Profiling.h"
 #include "v8kernel/Kernel.h"

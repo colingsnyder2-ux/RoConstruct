@@ -2,7 +2,6 @@
 // Root game object: creation, shutdown, HTTP, content load and save, stepping and string conversions.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "Network/Player.h"
-#define RBX_PROFILING_MARK_NOINLINE // Mark 005c3f80 / ~Mark 005c42d0 are called out of line here
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/ChangeHistoryService.h"
 #include "util/RunStateOwner.h"

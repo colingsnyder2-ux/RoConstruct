@@ -704,7 +704,6 @@ namespace RBX
 	char sContentProvider[] = "ContentProvider";
 }
 
-#define RBX_PROFILING_MARK_NOINLINE // Mark::Mark and ~Mark are called out of line here
 #include "util/Profiling.h"
 #include "ProfiledRakPeer.h"
 #include "GlobalSettingsValues.h"

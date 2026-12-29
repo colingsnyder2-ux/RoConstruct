@@ -1,7 +1,6 @@
 // SleepStage.cpp
 // Physics stage that decides which assemblies sleep or wake and which contacts are stepped.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#define RBX_PROFILING_MARK_NOINLINE
 #include "v8world/SleepStage.h"
 #include "v8world/SimJobStage.h"
 #include "v8kernel/Body.h"

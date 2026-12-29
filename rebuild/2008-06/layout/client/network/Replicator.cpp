@@ -2,8 +2,6 @@
 // Replicates instances, property changes and deletions between peers over RakNet.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/scopedassign.h"
-#define RBX_PROFILING_MARK_NOINLINE
-#undef _RELEASEASSERT // 004b6d10 builds its ConstProperty without RBXASSERT(isMemberOf)
 #include "Network/Replicator.h"
 #include "RakPeerInterface.h"
 #include "RakNetStatistics.h"
@@ -409,12 +407,7 @@ namespace RBX
 		static Reflection::BoundFuncDesc<Peer, void(bool), 1> f_logPackets(
 		    &Peer::logPackets, "LogPackets", "value", Reflection::FunctionDescriptor::AnyCaller);
 	}
-}
 
-#undef _RELEASEASSERT // ConstProperty is built here without RBXASSERT(isMemberOf)
-
-namespace RBX
-{
 	// reflection/member.h only declares this; defined here so that it is inlined.
 	template <>
 	inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::ConstIterator&
@@ -627,12 +620,7 @@ namespace RBX
 			}
 		}
 	}
-}
 
-#undef _RELEASEASSERT // ConstProperty is built here without RBXASSERT(isMemberOf)
-
-namespace RBX
-{
 	// reflection/member.h only declares this; readProperties inlines it.
 	template <>
 	inline Reflection::MemberDescriptorContainer<Reflection::PropertyDescriptor>::Iterator&

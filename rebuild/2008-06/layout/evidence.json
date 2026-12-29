@@ -6849,35 +6849,6 @@
    "rebuild/2008-06/native-classes/SurfacePropDescriptor.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Tool.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/ToolEvents.cpp",
-   "rebuild/2008-06/native-classes/Tool.cpp",
-   "rebuild/2008-06/native-classes/Inferred_005fdbc0.cpp",
-   "rebuild/2008-06/native-classes/Inferred_005fed60.cpp",
-   "rebuild/2008-06/native-classes/Inferred_005feed0.cpp",
-   "rebuild/2008-06/native-classes/OgreAuto_RBX_Tool.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005fdf00.cpp",
-   "rebuild/2008-06/native-classes/Inferred_00618cd0.cpp",
-   "rebuild/2008-06/native-classes/LiveANamedGetName.cpp",
-   "rebuild/2008-06/native-classes/ToolVerbCore.cpp",
-   "rebuild/2008-06/native-classes/ToolVerbCheckedResize.cpp",
-   "rebuild/2008-06/native-classes/ToolVerbCheckedAxis.cpp",
-   "rebuild/2008-06/native-classes/ToolVerbCheckedModel.cpp",
-   "rebuild/2008-06/native-classes/ToolVerbCheckedShoot.cpp",
-   "rebuild/2008-06/native-classes/ToolVerbCheckedExisting.cpp",
-   "rebuild/2008-06/native-classes/ToolVerbCheckedSurface.cpp",
-   "rebuild/2008-06/native-classes/ToolVerbCheckedBasic.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005fbff0.cpp",
-   "rebuild/2008-06/native-classes/ToolRecovery_005fd3d0.cpp",
-   "work/native-client/layout/roclib-units/005fdfa0.cpp",
-   "rebuild/2008-06/native-classes/ToolMouseCommand.cpp",
-   "rebuild/2008-06/native-classes/Inferred_0064dee0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8kernel/Body.cpp": {
   "sources": [
    "rebuild/2008-06/native-classes/BodyPrimitive2008Body.cpp",
@@ -9020,7 +8991,7 @@
  },
  "rebuild/2008-06/layout/client/app/v8kernel/Kernel.cpp": {
   "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /U_RELEASEASSERT"
+   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   },
   "notes": [
    {
