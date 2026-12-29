@@ -6386,26 +6386,6 @@
    "rebuild/2008-06/native-classes/SoundConstructors.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Accoutrement.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/Accoutrement.cpp",
-   "rebuild/2008-06/native-classes/AppUnit5B0_2008Accoutrement.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00565ff0.cpp",
-   "rebuild/2008-06/native-classes/Inferred_005b1e50.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005b0f10.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005b0f50.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005b0f60.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005b2cf0.cpp",
-   "rebuild/2008-06/native-classes/Inferred_004306c0.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_00432790.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005b13d0.cpp",
-   "rebuild/2008-06/native-classes/Inferred_004325a0.cpp",
-   "rebuild/2008-06/native-classes/Native_HatDropAll_005b17c0.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/DataModel.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /fp:fast /I{headers}/variants/writer-implicit-dtor"
