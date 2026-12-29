@@ -255,37 +255,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Filters.cpp": {
-  "source": "rebuild/2008-06/gated-sources/layout_n252_client_app_v8datamodel_Filters.cpp",
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/part-embedded",
-     "// =============================================================================",
-     "// Filters.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/Filters.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/BinaryInput.cpp": {
   "source": "rebuild/2008-06/native-classes/G3DBinaryInput.cpp",
   "build": {
@@ -3995,57 +3964,6 @@
    "rebuild/2008-06/native-classes/AppUnit410BrowserExternal.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/ChangeHistoryService.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-    ]
-   },
-   {
-    "line": 5,
-    "text": [
-     "// RBX::ChangeHistoryService::getCanUndo / getCanRedo (00589d60 / 00589ed0)",
-     "// INFERRED: names from BoundFuncDesc N=0 registrations at 007f40b0 (\"GetCanUndo\",",
-     "// 007f40ba) and 007f40e0 (\"GetCanRedo\", 007f40ea) into BoundFuncDesc<ChangeHistoryService,",
-     "// RBX::Reflection::Tuple(void), 0>; result Tuple (RTTI .?AUTuple@Reflection@RBX@@).",
-     "// Body mirrors src/2008-06/00589d60.cpp / 00589ed0.cpp (mined analog, statement order)",
-     "// with the real RBX types. Value::set(text) reproduces the inlined",
-     "// Value::operator=(std::string) body of the original (any::swap + holder destroy)."
-    ]
-   },
-   {
-    "line": 50,
-    "text": [
-     "// Reflection registrations of the two bodies above (dynamic initializers 007f40b0 / 007f40e0: security 1, name",
-     "// strings 008319a0 \"GetCanUndo\" / 008319ac \"GetCanRedo\", BoundFuncDesc<ChangeHistoryService, Tuple(), 0> ctor 0058b0f0,",
-     "// objects 00975a88 / 00975b08). They follow the four ChangeHistoryService registrations of",
-     "// InitStatics_ChangeHistoryService.cpp (007f3ff0..007f4080) in the original initializer order.",
-     "// INFERRED: object names (not in the binary)."
-    ]
-   },
-   {
-    "line": 60,
-    "text": [
-     "// INFERRED: RBX::ChangeHistoryService::sub_0058c540 (placeholder name for 0058c540 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_trim_ChangeHistoryService.cpp",
-   "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n278_client_app_v8datamodel_ChangeHistoryFactory.cpp",
-   "rebuild/2008-06/native-classes/InitStatics_ChangeHistoryService.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_0058a310.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004471e0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00540630.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00540f20.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004d7460.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Color3uint8.cpp": {
   "source": "rebuild/2008-06/native-classes/G3DColor3uint8.cpp",
   "build": {
@@ -6460,45 +6378,6 @@
    "rebuild/2008-06/native-classes/SlingshotToolProjectile.cpp"
   ]
  },
- "rebuild/2008-06/layout/client/app/util/Guid.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /GS-",
-     "// =============================================================================",
-     "// Guid.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/util/Guid.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_n259_client_app_util_Guid.cpp",
-   "rebuild/2008-06/native-classes/GuidReadableString.cpp",
-   "rebuild/2008-06/gated-sources/layout_OneBuildGuidRegister.cpp",
-   "rebuild/2008-06/gated-sources/layout_n273_client_app_util_Fn_005a8440.cpp",
-   "rebuild/2008-06/native-classes/Fn_005a8260.cpp",
-   "rebuild/2008-06/native-classes/AliasAbiBoostStubs20261206.cpp",
-   "rebuild/2008-06/gated-sources/layout_GuidLess.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/app/util/Sound.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -6657,76 +6536,6 @@
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/BrickColor.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/boost-function-pod-vtable",
-     "// =============================================================================",
-     "// BrickColor.cpp",
-     "// =============================================================================",
-     "// RoConstruct: matching-decompilation / source recovery of the 2008-06 Roblox client.",
-     "//   Project : https://github.com/colingsnyder2-ux/RoConstruct",
-     "//   Branch  : layout/2008-06 (recovered source placed at a best-guess original path)",
-     "//   Path    : rebuild/2008-06/layout/client/app/v8datamodel/BrickColor.cpp",
-     "//",
-     "// Recovered from the shipped binary and tidied for this layout. The path and the file",
-     "// boundaries are inferred: no 2008 PDB exists, and this file may hold only part of an",
-     "// original source file. Each function in it compiles to bytes identical to the 2008-06",
-     "// binary (same compiler and flags, relocations compared). Not a source-only client, a",
-     "// server match or a runtime gate.",
-     "// Names or fields marked \"// INFERRED:\" are not in the binary and rest on stated evidence.",
-     "// Hex numbers in comments are addresses in the 2008-06 binary; more notes are in",
-     "// rebuild/2008-06/layout/evidence.json.",
-     "// ============================================================================="
-    ]
-   },
-   {
-    "line": 426,
-    "text": [
-     "// INFERRED: sub_00432810 (placeholder name for 00432810 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
-    ]
-   },
-   {
-    "line": 438,
-    "text": [
-     "// INFERRED: sub_005b1720 (placeholder name for 005b1720 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
-    ]
-   },
-   {
-    "line": 458,
-    "text": [
-     "// INFERRED: sub_0048fff0 (placeholder name for 0048fff0 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
-    ]
-   },
-   {
-    "line": 471,
-    "text": [
-     "// INFERRED: sub_00490260 (placeholder name for 00490260 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
-    ]
-   },
-   {
-    "line": 484,
-    "text": [
-     "// INFERRED: sub_0049fa40 (placeholder name for 0049fa40 from the identity tier; body byte-proved against the native headers by the placeholder lane)"
-    ]
-   },
-   {
-    "line": 511,
-    "text": [
-     "// INFERRED: sub_00578160 (placeholder name for 00578160 from the identity tier; body byte-proved by the placeholder lane, includes as the lane resolved them)"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_n256_client_app_v8datamodel_BrickColor.cpp",
-   "rebuild/2008-06/native-classes/ColorNamed.cpp"
-  ]
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Commands.cpp": {
   "build": {
@@ -7366,31 +7175,6 @@
    "rebuild/2008-06/gated-sources/layout_n260_client_app_v8datamodel_AddrRange_0060a000_0060bfff.cpp",
    "rebuild/2008-06/native-classes/RenderCoordFix2008.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/PVInstance.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "source": "rebuild/2008-06/gated-sources/PVInstance.cpp"
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/Surface.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/SurfaceReadValue.cpp",
-   "rebuild/2008-06/native-classes/AppUnit5F0_2008Surface.cpp",
-   "rebuild/2008-06/native-classes/SurfaceFlat.cpp",
-   "rebuild/2008-06/native-classes/SurfaceProperties.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005f1dd0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_005f1df0.cpp",
-   "rebuild/2008-06/native-classes/CachedFileCheck.cpp",
-   "rebuild/2008-06/native-classes/Inferred_0050e280.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_0050e280.cpp",
-   "rebuild/2008-06/native-classes/SurfaceGetInput.cpp",
-   "rebuild/2008-06/native-classes/SurfaceEnumPropDescriptor_setIndexValue.cpp",
-   "rebuild/2008-06/native-classes/Exact_SurfaceEnumPropDescriptor_setIndexValue.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
  },
  "rebuild/2008-06/layout/client/app/v8datamodel/Surfaces.cpp": {
   "build": {
@@ -8178,253 +7962,6 @@
      "// RotateConnector (0x34, constructor 00606170) on getPoint(0) / getPoint(2) 006469d0."
     ]
    }
-  ]
- },
- "rebuild/2008-06/layout/client/app/v8world/SpatialHash.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  },
-  "notes": [
-   {
-    "line": 1,
-    "text": [
-     "// native-flags: /O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast /I{headers}/variants/spatial",
-     "// 2008-06 native RBX::SpatialHash 0065abd0 (inactive); forwards the primitive's fast fuzzy extents to 0065a950."
-    ]
-   },
-   {
-    "line": 12,
-    "text": [
-     "// 0065abd0"
-    ]
-   },
-   {
-    "line": 19,
-    "text": [
-     "// GUARDED: v8world/SpatialHash2008.h (not owned here) does not declare these three members. Header proposal, after",
-     "// shareCommonGrid:",
-     "//   void getPrimitivesInGrid(int level, const Vector3int32& grid, G3D::Array<Primitive*>& found);   // 0065a6f0",
-     "//   void getPrimitivesInGrid(const Vector3int32& grid, G3D::Array<Primitive*>& found);              // 0065a7d0",
-     "//   void onPrimitivesExtentsChanged(const G3D::Array<Primitive*>& primitives);                     // 0065abf0"
-    ]
-   },
-   {
-    "line": 25,
-    "text": [
-     "// 0065a6f0 (registry placeholder func_0065a6f0; thiscall `ret 0xc`; callers 0065a809 and the extents query 0065ad64).",
-     "// Donor SpatialHash::getPrimitivesInGrid with the 2008 grid level: getHash(level, grid) (0xffff >> level mask), the",
-     "// level's bucket vector at +0xc + level * 0x18 (checked operator[], _invalid_parameter_noinfo), then the hash chain",
-     "// (+4) collecting node->primitive for nodes whose gridId (+0x14) equals grid (inline G3D::Array::append, out-of-line",
-     "// resize 00599a70 / aliasing append 0059a190)."
-    ]
-   },
-   {
-    "line": 42,
-    "text": [
-     "// 0065a7d0 (registry placeholder func_0065a7d0; `ret 8`; caller ContactManager 0060d397): the grid copied to a",
-     "// local, one 0065a6f0 call per grid level (levelCount 009625a8), each grid component shifted right by one per level.",
-     "// INFERRED: overload name from the donor getPrimitivesInGrid(grid, found) signature."
-    ]
-   },
-   {
-    "line": 57,
-    "text": [
-     "// 0065abf0 (registry placeholder func_0065abf0; `ret 4`; only caller ContactManager 0060cc62, `mov ecx, [ecx]` then a",
-     "// tail jump, beside the 0060cc50 -> 0065abd0 forwarder): for each primitive of the array, 0065a950 with the",
-     "// primitive's cached fuzzyExtents (+0x80, read directly; SpatialHash is a friend of Primitive).",
-     "// INFERRED: the name (no symbol evidence)."
-    ]
-   },
-   {
-    "line": 72,
-    "text": [
-     "// 0065a870 (registry placeholder func_0065a870; thiscall `ret 4`; callers 0065a950 at 0065aa79 / 0065aaa1). GUARDED:",
-     "// needs `void releaseUnsharedContacts(Primitive* p);` in v8world/SpatialHash2008.h, its +0x80 G3D::Array typed",
-     "// G3D::Array<Primitive*> (this body appends contact partners to it and passes them to the pair release), and",
-     "// `void onReleasePair(Primitive* p0, Primitive* p1);` (0060cc00) in v8world/ContactManager2008.h.",
-     "// Body: the +0x80 array cleared (resize(0) 00599a70), each contact of p (getFirstContact 005e7bd0 / getNextContact",
-     "// 005e7be0) whose other primitive (+0xc / +0x10) no longer shares a grid cell with p (shareCommonGrid 006593d0) is",
-     "// collected, then contactManager (+8)->onReleasePair(p, other) 0060cc00 for each. INFERRED: the name."
-    ]
-   },
-   {
-    "line": 96,
-    "text": [
-     "// 0065a080 (registry placeholder func_0065a080; thiscall `ret 4`; callers 0065a6ad and onPrimitiveRemoved 0065aad6).",
-     "// Donor SpatialHash::destroyNode in its 2008 grid-level form: unlink from the primitive's node list (+8 / +0xc,",
-     "// head Primitive +0x64), removeNodeFromHash 00659830, then look for another node in the same cell at this level and",
-     "// above (grid shifted right per level, getHash(level, grid)); a level-0 hit only counts, a hit above level 0 stops",
-     "// the search. A level > 0 node drops its tree node's reference (+0x14) and, when the tree node is unreferenced and",
-     "// childless (+0x12), destroys it (006597d0) and clears it from its parents (00659920); an unshared level-0 cell is",
-     "// cleared from its parents too. The node goes back on the level-0 (+0x6c) or level > 0 (+0x70) free list and",
-     "// nodesOut (+0x78) drops. GUARDED: needs the header declarations of destroyNode and the three helpers",
-     "// (removeNodeFromHash 00659830, releaseTreeNode 006597d0, removeTreeChild 00659920). INFERRED: helper names."
-    ]
-   },
-   {
-    "line": 176,
-    "text": [
-     "// 2008-06 native RBX::SpatialHash (inactive); evidence in native-headers/v8world/SpatialHash2008.h."
-    ]
-   },
-   {
-    "line": 184,
-    "text": [
-     "// 0065b4e0"
-    ]
-   },
-   {
-    "line": 196,
-    "text": [
-     "// 0065b1b0"
-    ]
-   },
-   {
-    "line": 241,
-    "text": [
-     "// 00659670 (registry func_00659670, `ret 0xc`; callers newNode 00659f90 and addNode 0065a220): walks the tree-node",
-     "// chain of levels[level][hash] (.treeNodes +4, next +0x28) for the node whose grid (+0x1c..+0x24) equals grid."
-    ]
-   },
-   {
-    "line": 255,
-    "text": [
-     "// 0065a220 (registry func_0065a220, `ret 0xc`): donor SpatialHash::addNode for one grid level, then the same pair search",
-     "// in each coarser level (grid >> 1 per level up to spatialHashLevels 009625a8), linking the cell into the tree nodes",
-     "// (00659670 find / 006596d0 new; child bit x + 2y + 4z of the original grid at that depth) until a child is already",
-     "// present; a level > 0 node then pairs against its tree (00659a10). onNewPair 0060d8b0 through contactManager +0x8,",
-     "// Primitive::getContact 005e7d30, nodesOut +0x78, maxBucket +0x7c (std::max form).",
-     "// PARKED (batch 29, 698 B vs 695 B): same stack frame, call order and control flow; the residue is register",
-     "// allocation only (target keeps grid in edi / the node in ebp and the bucket pointer in ebx, so the child bit uses bl;",
-     "// here grid is ebp and the bit goes through dl/cl). Rejected: `childMask & (1 << child)` inline (731 B), the",
-     "// coarser grid as `Vector3int32(x >> 1, y >> 1, z >> 1)` (699 B, worse shift order), reading childMask into a local",
-     "// first (no change). Kept: getHash written x, y, z (donor order) halves the diff against the z, y, x spelling.",
-     "// helper inlined for the node stores (unchanged 698 B). The hash itself already matches (z, y, x products, same",
-     "// xor association); the residue is the this / grid / node register permutation (target ebx / edi / ebp)."
-    ]
-   },
-   {
-    "line": 347,
-    "text": [
-     "// 00659f90 (INFERRED name, `ret 0xc`; callers addNode 0065a220): a level-0 node comes from the free list +0x6c or a",
-     "// fresh 0x24-byte node and is returned as is (a fresh one is not filled in, addNode stores primitive / grid / hash",
-     "// itself); a higher level takes the second free list +0x70 or a fresh 0x28-byte SpatialLevelNode, stores the hash and",
-     "// grid, finds (00659670) or builds (006596d0) the tree node of its cell and counts a reference on it."
-    ]
-   },
-   {
-    "line": 387,
-    "text": [
-     "// 00659a10 (INFERRED name, `ret 8`; callers addNode 0065a220 and itself): for every child cell present in the tree node",
-     "// (childMask +0x12) the nodes of its hash chain one level down (children[] holds the hash) that sit in the doubled",
-     "// grid cell and are not yet paired with p start a contact pair (onNewPair 0060d8b0); a child above level 1 is a tree",
-     "// node of its own (00659670) and is walked the same way."
-    ]
-   },
-   {
-    "line": 420,
-    "text": [
-     "// 00659370 (placeholder sub_00659370, body in native-classes/Inferred_00659370.cpp): the int box shifted from one",
-     "// grid level to another. Declared here exactly as that unit defines it."
-    ]
-   },
-   {
-    "line": 424,
-    "text": [
-     "// 00659b60 (registry placeholder func_00659b60; cdecl, `ret`; caller onPrimitiveAdded 0065a4e0): level = 0, the",
-     "// extents' integer box at that level (00659510); while the box holds more than 100 cells and level < levels - 1",
-     "// (009625a8) the level grows (with an early stop through 005e5f00 / gridSize 009625ac). INFERRED: placeholder name",
-     "// and parameter types (the pushes at 0065a50b..0065a51e: &level, p, extents, &min, &max). Body not recovered here."
-    ]
-   },
-   {
-    "line": 431,
-    "text": [
-     "// 00659330 (cdecl int-box overlap, body in native-classes/DonorCtx_00659330.cpp, declared as it defines it)."
-    ]
-   },
-   {
-    "line": 436,
-    "text": [
-     "// 006593d0 (registry placeholder func_006593d0; caller onPrimitiveExtentsChanged / the pair release path): both",
-     "// primitives need a spatial node (+0x64); equal levels (+0x20) test the two old spatial boxes (+0x68: min, +0x74:",
-     "// max) directly, otherwise the box of the lower-level primitive is shifted up to the higher level first. INFERRED:",
-     "// the box view of oldSpatialMin / oldSpatialMax as one pair (the two members are contiguous).",
-     "// PARKED (batch 46): 142 B, same instructions and control flow, register permutation only (target: me edi, other",
-     "// eax, high esi; here me esi, other edx, high edi). Rejected: level reads inline in both compares (144 B), named",
-     "// SpatialNode locals tested one by one (144 B)."
-    ]
-   },
-   {
-    "line": 463,
-    "text": [
-     "// 0065a4e0 (registry func_0065a4e0; `ret 4`; donor SpatialHash::onPrimitiveAdded, reached through the",
-     "// ContactManager::onPrimitiveAdded forwarder 0060cc30): the primitive's grid level and integer box from its fast fuzzy",
-     "// extents (getFastFuzzyExtents 005e7a50, then the cdecl level/box helper 00659b60), cached in oldSpatialMin (+0x68)",
-     "// / oldSpatialMax (+0x74), then one addNode 0065a220 per cell, x outermost and z innermost.",
-     "// PARKED (batch 56): 205 B vs 233 B, same calls and loop nest. The target keeps `this` in ebp and max.z in ebx (push",
-     "// ebx, frame 0x2c with its own level slot at +0x14, y counter in the p argument slot, grid x / y stored once per y",
-     "// iteration); this build spills `this`, puts level in the p slot and stores all three grid words per call. Rejected:",
-     "// the donor `const Extents& extents` local before the call (getFastFuzzyExtents moves ahead of the pushes, worse);",
-     "// level declared after newMin / newMax (identical codegen)."
-    ]
-   },
-   {
-    "line": 493,
-    "text": [
-     "// 2008-06 native ContactManager forwarder 0060cc60 and SpatialHash 0065abf0 (inactive): batch variant of",
-     "// onPrimitiveExtentsChanged over a G3D::Array<Primitive*>."
-    ]
-   },
-   {
-    "line": 498,
-    "text": [
-     "// 0060cc60"
-    ]
-   },
-   {
-    "line": 504,
-    "text": [
-     "// 0065abf0"
-    ]
-   },
-   {
-    "line": 512,
-    "text": [
-     "// 2008-06 native RBX::SpatialHash::onPrimitiveExtentsChanged 0065a950 with its helpers changeMinMax 0065a5d0 and",
-     "// SpatialBox::unionOf 006595d0 (skeletons: mined analogs src/2008-06/0065a950.cpp / 0065a5d0.cpp / 006595d0.cpp).",
-     "// SpatialHash2008.h is read-only and lacks SpatialBox / changeMinMax / computeMinMax, so this unit includes the copy in",
-     "// native-headers/variants/spatial (original plus those declarations); drop the /I flag when the owner adds them."
-    ]
-   },
-   {
-    "line": 522,
-    "text": [
-     "// 0065a950"
-    ]
-   },
-   {
-    "line": 546,
-    "text": [
-     "// 006595d0"
-    ]
-   }
-  ],
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_comdat_client_app_v8world_SpatialHash.cpp",
-   "rebuild/2008-06/native-classes/SpatialHashRemoved2008.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8world_SpatialHashGridQueries.cpp",
-   "rebuild/2008-06/native-classes/SpatialHashGridHelpers.cpp",
-   "rebuild/2008-06/native-classes/AppUnit658Edge.cpp",
-   "rebuild/2008-06/native-classes/SpatialHashChangeMinMax_WIP.cpp",
-   "rebuild/2008-06/native-classes/SpatialHashHelpers_00659510.cpp",
-   "rebuild/2008-06/native-classes/Exact_PrimitiveGetJoint_005e7ce0.cpp",
-   "rebuild/2008-06/native-classes/SimJobStage2008Ctor.cpp",
-   "rebuild/2008-06/native-classes/SpatialHashGetNextGrid.cpp",
-   "rebuild/2008-06/native-classes/SpatialHashNewTreeNode.cpp",
-   "rebuild/2008-06/native-classes/SpatialHashTouchingExtents.cpp",
-   "rebuild/2008-06/native-classes/Inferred_00659370.cpp",
-   "rebuild/2008-06/gated-sources/layout_trim3_client_app_v8world_AddrRange_00606000_00607fff.cpp"
   ]
  },
  "rebuild/2008-06/layout/client/app/v8world/World.cpp": {
@@ -9241,17 +8778,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /I{headers}/variants/std-noinline-ldraw-parse"
   }
  },
- "rebuild/2008-06/layout/client/win/LogManager.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  },
-  "sources": [
-   "rebuild/2008-06/gated-sources/layout_comdat_client_win_LogManager.cpp",
-   "rebuild/2008-06/native-classes/LogManagerCOM.cpp",
-   "rebuild/2008-06/native-classes/LogManagerState.cpp",
-   "rebuild/2008-06/native-classes/DocumentException.cpp"
-  ]
- },
  "rebuild/2008-06/layout/client/win/ObjectBrowser.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -9370,16 +8896,6 @@
    "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_StandardVerbs.cpp",
    "rebuild/2008-06/native-classes/ToolVerbChecked.cpp"
   ]
- },
- "rebuild/2008-06/layout/client/win/VersionInfo.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/CFileVersionInfo.cpp",
-   "rebuild/2008-06/native-classes/CVersionInfo.cpp",
-   "rebuild/2008-06/native-classes/AppUnit468_2008FileVersionInfo.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
  },
  "rebuild/2008-06/layout/client/app/humanoid/Humanoid.cpp": {
   "build": {
@@ -11259,17 +10775,6 @@
    }
   ]
  },
- "rebuild/2008-06/layout/client/rbxview/ViewG3D.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/ViewG3D2008.cpp",
-   "rebuild/2008-06/native-classes/ViewNewBrickMeshBuild2008.cpp",
-   "rebuild/2008-06/native-classes/DescendantFix2008.cpp",
-   "C:/Users/colin/RoConstruct/rebuild/2008-06/gated-sources/layout_n280_client_app_unclassified_AutoRecover_004db760.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/app/v8datamodel/RootInstance.cpp": {
   "source": "rebuild/2008-06/native-classes/AppUnit588_2008RootInstance.cpp",
   "build": {
@@ -12329,29 +11834,6 @@
     ]
    }
   ]
- },
- "rebuild/2008-06/layout/client/app/v8datamodel/ModelInstance.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/WF_range_005a4af0_005a4cb0_005a4af0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00542710.cpp",
-   "rebuild/2008-06/native-classes/FactoryProductCreators2008Backpack.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00442fc0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00443020.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004cb170.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_004aa2c0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007fbdd0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_007fbed0.cpp",
-   "rebuild/2008-06/native-classes/AutoRecover_00666520.cpp",
-   "rebuild/2008-06/native-classes/Stopgap11_ModelInstanceMove.cpp",
-   "rebuild/2008-06/gated-sources/layout_autotrim_client_app_v8datamodel_ModelInstance__modelinstance__ModelInstance.cpp",
-   "rebuild/2008-06/native-classes/AppUnit57C_2008ModelInstance.cpp",
-   "rebuild/2008-06/native-classes/TmplInst_004149e0.cpp",
-   "rebuild/2008-06/native-classes/ModelSetFrontTool.cpp",
-   "rebuild/2008-06/native-classes/GeneratedInit_Reflection.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
-  }
  },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/FileUtils.cpp": {
   "source": "rebuild/2008-06/native-classes/G3Dfileutils.cpp",
@@ -13932,14 +13414,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
   }
  },
- "rebuild/2008-06/layout/client/rendering/rbxogre/OgreVisualEngine.cpp": {
-  "sources": [
-   "rebuild/2008-06/native-classes/OgreRbxEntityCamera2008.cpp"
-  ],
-  "build": {
-   "flags": "/O2 /Ob2 /Oi /Ot /Oy /GF /GS- /EHsc /MD /fp:fast"
-  }
- },
  "rebuild/2008-06/layout/client/network/raknet30/source/RakPeer.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
@@ -14470,11 +13944,6 @@
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS /fp:fast"
   }
  },
- "rebuild/2008-06/layout/client/app/v8datamodel/Effect.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
  "rebuild/2008-06/layout/client/rendering/g3d/g3dcpp/Stopwatch.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /fp:fast"
@@ -14538,11 +14007,6 @@
  "rebuild/2008-06/layout/client/win/InsertObject.cpp": {
   "build": {
    "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL /DNDEBUG /D_MBCS"
-  }
- },
- "rebuild/2008-06/layout/client/win/ReflectionMetadata.cpp": {
-  "build": {
-   "flags": "/O2 /Ob2 /Oy /GF /GS- /EHsc /MD /D_AFXDLL"
   }
  },
  "rebuild/2008-06/layout/client/win/InsertObjectDialog.cpp": {

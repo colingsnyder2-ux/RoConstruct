@@ -860,3 +860,12 @@ namespace RBX
 // slots, no header declares it.
 
 // INFERRED: walks parent chain to first ancestor castable to FoundNode, returns fn_0045de20(it)
+
+#include "v8datamodel/Sparkles.h"
+
+namespace RBX
+{
+	Effect::Effect() {}
+
+	Effect::~Effect() {}
+}
