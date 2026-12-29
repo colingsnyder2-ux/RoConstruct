@@ -1,6 +1,5 @@
 libraries_crt___ftol2_sse.cpp.obj
 client_win_LuaHtmlView.cpp.obj
-client_app_humanoid_Freefall.cpp.obj
 client_win_ObjectBrowser.cpp.obj
 client_network_Replicator.cpp.obj
 client_network_InterpolatingPhysicsReceiver.cpp.obj
@@ -58,11 +57,9 @@ client_app_gui_ScoreHud.cpp.obj
 client_app_humanoid_HumanoidState.cpp.obj
 client_app_humanoid_RunningBase.cpp.obj
 client_app_reflection_Reflection_property.cpp.obj
-client_app_reflection_Signal.cpp.obj
 client_app_script_ScriptContext_loadfile.cpp.obj
 client_app_script_ThreadRef.cpp.obj
 client_app_tool_AxisMoveTool.cpp.obj
-client_app_tool_DragUtilities.cpp.obj
 client_app_tool_ToolsArrow.cpp.obj
 client_app_tool_ToolsSurface.cpp.obj
 client_rendering_rbxogre_AdornRbxGfxShapes.cpp.obj
@@ -109,7 +106,6 @@ client_app_v8kernel_Pair.cpp.obj
 libraries_boost_libs_signals_src_signal_base.cpp.obj
 client_app_v8tree_EnumProperty.cpp.obj
 client_app_v8world_Ball.cpp.obj
-client_app_v8world_Joint.cpp.obj
 client_app_v8world_Primitive.cpp.obj
 client_app_v8world_SleepStage.cpp.obj
 client_app_v8world_World.cpp.obj
@@ -137,7 +133,6 @@ client_network_raknet30_source_StringTable.cpp.obj
 client_network_raknet30_source_ds_huffmanencodingtree.cpp.obj
 libraries_boost_libs_regex_src_instances.cpp.obj
 client_rbxview_Part.cpp.obj
-client_rendering_appdraw_AdornG3D.cpp.obj
 client_rendering_appdraw_AdornRbxGfx.cpp.obj
 client_rendering_g3d_g3dcpp_Aabox.cpp.obj
 client_rendering_g3d_g3dcpp_Capsule.cpp.obj
