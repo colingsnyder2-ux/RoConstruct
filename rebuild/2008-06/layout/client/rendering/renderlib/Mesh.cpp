@@ -7,7 +7,6 @@
 #include "OgreRbx/GeometryCreate.h"
 #include "OgreRbx/RbxSubMesh.h"
 #include "OgreRbx/VisualEngine.h"
-#include "ViewNew/RenderBaseMesh.h"
 
 namespace RBX
 {

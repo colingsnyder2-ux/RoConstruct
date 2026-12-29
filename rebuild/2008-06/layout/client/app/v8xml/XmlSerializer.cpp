@@ -1,7 +1,6 @@
 // XmlSerializer.cpp
 // Text XML reader and writer used for model and place files.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "v8xml/XmlSerializer.h"
 #include "util/base64.hpp"
 #include "util/ContentProvider.h"
 #include "v8xml/SerializerV2.h"

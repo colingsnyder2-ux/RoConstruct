@@ -783,7 +783,6 @@ namespace RBX
 #include "util/Sound.h"
 #include "v8datamodel/Tool.h"
 #include "v8datamodel/Accoutrement.h"
-#include "RbxGraphics/Adorn.h"
 
 namespace RBX
 {

@@ -3,22 +3,14 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CMainFrame.h"
 #include "RobloxResource.h"
-#include "v8tree/Verb.h"
-#include "ClipboardVerbs.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
 #include "v8xml/SerializerV2.h"
 #include "CRobloxView.h"
-#include "CRobloxDoc.h"
 #include "CWorkspace.h"
 #include "v8datamodel/ChangeHistoryService.h"
-#include "Network/Players.h"
 #include "rbxview/ViewG3D.h"
-#include "v8datamodel/Camera.h"
 #include "v8tree/ServiceFind.h"
-#include "util/MarshaledListener.h"
-#include <map>
-#include <afxwin.h>
 #include "VersionInfo.h"
 #include "RBXImage.h"
 

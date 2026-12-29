@@ -4,7 +4,6 @@
 #include "CRobloxDHtmlDialog.h"
 #include "CRobloxDoc.h"
 #include "CMainFrame.h"
-#include "StandardVerbs.h"
 #include "CWorkspace.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
@@ -12,21 +11,8 @@
 #include "LogManager.h"
 #include "Marshaller.h"     // first: MFC/ATL before anything that includes windows.h
 #include "EventHandler.h"
-#include <afxext.h>
-#include <afxhtml.h>
-#include <atlbase.h>
-#include <atlcom.h>
-#include <mshtml.h>
-#include <list>
-#include <string>
-#include <boost/shared_ptr.hpp>
-#include <boost/enable_shared_from_this.hpp>
-#include <boost/noncopyable.hpp>
-#include <boost/signals/connection.hpp>
-#include "v8tree/Instance.h"
 #include <script/ThreadRef.h> // <> so that a header flavour given with /I wins
 #include "security/SecurityContext.h"
-#include <reflection/type.h>
 
 namespace RBX { class DataModel; }
 

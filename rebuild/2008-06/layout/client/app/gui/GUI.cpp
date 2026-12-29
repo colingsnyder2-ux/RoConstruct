@@ -1,7 +1,6 @@
 // GUI.cpp
 // Core GUI widget classes: focus handling, menus, panels, text display and the root canvas.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "gui/Gui.h"
 
 #include "gui/GuiDraw.h"
 #include "AppDraw/Textures.h"

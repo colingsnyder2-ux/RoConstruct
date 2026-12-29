@@ -2,17 +2,11 @@
 // Physics primitive: size, shape, anchoring, surfaces, material values and edge lists.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/Joint.h"
-#include "v8world/Contact.h"
-#include "v8world/AssemblyLayout.h"
-#include "v8world/IMoving.h"
 #include "v8world/World.h"
-#include "v8world/Primitive.h"
-#include "v8kernel/Constants.h"
 #include "v8world/Ball.h"
 #include "v8world/Block.h"
 #include "v8world/SleepStage.h"
 
-#include "v8world/Controller.h"
 #include <G3D/AABox.h>
 #include <G3D/CollisionDetection.h>
 namespace RBX

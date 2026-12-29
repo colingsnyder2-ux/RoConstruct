@@ -2,12 +2,9 @@
 // Reference-counted handles to Lua threads and functions, and resuming of yielded threads.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 
-#include "util/ContentProvider.h" // the 2008 service class (the 2007 util/ContentProvider.h singleton was 0x88 B)   // first: later headers include the 2007 file
 #include "script/ScriptContext.h"
 #include "v8datamodel/Feature.h"
 #include "v8tree/ServiceFind.h"
-#include "v8datamodel/Stats.h"
-#include <G3D/Stopwatch.h>
 #include "util/Log.h"
 #include <boost/pool/singleton_pool.hpp>
 namespace RBX

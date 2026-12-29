@@ -2,7 +2,6 @@
 // Converts property and script values between types, and reads them from text and XML.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "util/MeshId.h"
-#include "util/TextureId.h"
 #include "util/Sound.h"
 #include "script/LuaEnumBridge.h"
 
@@ -20,9 +19,7 @@
 #include "v8datamodel/GeometryService.h"
 #include "v8datamodel/Visit.h"
 #include "v8datamodel/FlagStandService.h"
-#include "v8datamodel/PhysicsService.h"
 #include "v8tree/ServiceFind.h"
-#include "StandardVerbs.h"
 namespace boost
 {
 	template <>

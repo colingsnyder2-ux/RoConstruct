@@ -4,14 +4,6 @@
 #include "ViewNew/BrickMesh.h"
 #include "GlobalSettingsValues.h"
 #include "ViewNew/PBBMesh.h"
-#include "ViewNew/MeshFactory.h"
-#include "ViewNew/QuadVolume.h"
-#include <G3D/Table.h>
-#include <G3D/g3dmath.h>
-#include <boost/thread/recursive_mutex.hpp>
-#include <boost/thread/once.hpp>
-#include <map>
-#include "util/ContentProvider.h"
 
 // G3D::Table hashes with ::hashCode(key) and compares keys with ==. The key is the 32-bit surface word itself
 // (the inline lookups in 004edb20 compare node->hashCode and node->key with the same register).

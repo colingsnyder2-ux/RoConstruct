@@ -1,25 +1,19 @@
 // CRobloxTreeCtrl.cpp
 // Explorer tree view: mirrors the instance tree with selection, renaming and drag and drop.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#include "CRobloxTreeCtrl.h"
 #include "RobloxResource.h"
-#include "CRobloxReportView.h"
 #include "v8tree/PropertyChanged.h"
 #include "v8datamodel/DataModel.h"
-#include "v8datamodel/Selection.h"
 #include "reflection/Metadata.h"
 #include "CSelectionTreeCtrl.h"
 #include "CRobloxDoc.h"
 #include "v8datamodel/Workspace.h"
 #include "CRobloxApp.h"
 #include "util/scopedassign.h"
-#include "v8datamodel/Camera.h"
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
 
 #include "CInstanceExplorer.h"
-#include "v8datamodel/GlobalSettings.h"
-#include "ActiveDocView.h"
 using RBX::ScopedAssign;
 
 // Returns the class's sort order in the explorer.

@@ -3,7 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "CMainFrame.h"
 #include "RobloxResource.h"
-#include "util/Rect.h"
 #include "util/DxUserInput.h"
 #include "v8datamodel/DataModel.h"
 #include "v8datamodel/Workspace.h"
@@ -13,8 +12,6 @@
 #include <GLG3D/DXCaps.h>
 #include "Network/NetworkSettings.h"
 #include "util/SurfaceType.h"
-#include "v8datamodel/Stats.h"
-#include "RenderLib/RenderStats.h"
 #include "AuthoringSettings.h"
 
 int getSDLModState(const unsigned char* keys);

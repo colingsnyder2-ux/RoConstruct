@@ -8,27 +8,19 @@
 #include <atlutil.h>
 #include "v8datamodel/DebugSettings.h"
 #include "CRobloxApp.h"
-#include "CRobloxDoc.h"
 #include "CRobloxView.h"
 
 #include "CMainFrame.h"
-#include <boost/bind.hpp>
 #include <boost/thread/xtime.hpp>
-#include <G3D/format.h>
-#include "util/standardout.h"
-#include <guiddef.h>
 #include "CRobloxDHtmlDialog.h"
 #include "RobloxResource.h"
 #include "VersionInfo.h"
 #include <GLG3D/GLCaps.h>
 #include <exdispid.h>
-#include "v8datamodel/GlobalSettings.h"
-#include "v8datamodel/Selection.h"
 #include "v8tree/ServiceFind.h"
 #include "CChildFrame.h"
 #include "CRenderSettings.h"
 #include "CChatPrompt.h"
-#include <afxpriv.h>
 // Returns a machine ID hashed from the network adapter names.
 STDMETHODIMP CApp::get_ID(BSTR* pVal)
 {

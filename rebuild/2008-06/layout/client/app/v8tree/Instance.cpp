@@ -12,9 +12,7 @@
 #include "v8datamodel/JointsService.h"
 #include "AuthoringSettings.h"
 
-#include "util/Object.inl"
 #include "reflection/signal.inl"
-#include "DHTMLWindowService.h"
 #include "DHTMLWindow.h"
 #include "GlobalSettingsValues.h"
 #include "v8tree/InstanceAncestry.h"

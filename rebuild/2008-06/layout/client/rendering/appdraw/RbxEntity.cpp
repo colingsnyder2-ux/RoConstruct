@@ -7,8 +7,6 @@
 #include "OgreRbx/RbxSubMesh.h"
 #include "OgreRbx/RbxSceneNode.h"
 #include "OgreRbx/VisualEngine.h"
-#include <OgreCamera.h>
-#include <OgreTechnique.h>
 
 #include "OgreRbx/RbxSky.h"
 #include <OgreSceneManager.h>
@@ -18,7 +16,6 @@
 #include <OgreMaterialManager.h>
 #include <OgreTextureManager.h>
 #include <OgreMeshManager.h>
-#include <OgreSubMesh.h>
 #include <OgreStringConverter.h>
 #include <OgreViewport.h>
 #include <G3D/BinaryInput.h>

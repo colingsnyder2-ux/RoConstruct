@@ -2,18 +2,13 @@
 // Contact manager (contacts, ray/overlap queries) and rotating/motorized joints.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8world/ContactManager.h"
-#include "v8world/Contact.h"
-#include "v8world/Primitive.h"
 #include "v8world/World.h"
 #include "v8world/SpatialHash.h"
-#include "v8kernel/Body.h"
 #include "v8world/Joint.h"
 #include "v8world/SleepStage.h"
-#include "v8world/IMoving.h"
 #include "util/StlExtra.h"
 #include "v8world/Tolerance.h"
 #include "v8kernel/Kernel.h"
-#include "v8kernel/Connector.h"
 #include "util/Units.h"
 #include "v8datamodel/Hopper.h"
 
