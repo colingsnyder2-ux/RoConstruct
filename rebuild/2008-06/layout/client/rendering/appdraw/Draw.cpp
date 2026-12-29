@@ -16,6 +16,23 @@
 #include "util/Rect.h"
 #include "v8tree/ServiceFind.h"
 
+#include <OgreRoot.h>
+#include <OgreRenderSystem.h>
+#include <OgreHardwareBufferManager.h>
+#include <OgreLogManager.h>
+#include "OgreRbx/TwoDManager.h"
+#include "OgreRbx/VRbxFont.h"
+#include "OgreRbx/VisualEngine.h"
+#include <OgreTextureManager.h>
+#include "G3D/BinaryInput.h"
+#include "G3D/fileutils.h"
+#include "OgreRbx/RbxSubEntity.h"
+#include "OgreRbx/RbxSceneNode.h"
+#include "OgreRbx/RbxSubMesh.h"
+#include <OgreEntity.h>
+#include <OgreCamera.h>
+#include <OgreLight.h>
+#include <OgreEdgeListBuilder.h>
 namespace G3D
 {
 	const int Draw::WIRE_SPHERE_SECTIONS = 26;
@@ -1455,11 +1472,6 @@ namespace RBX
 	}
 }
 
-#include <OgreRoot.h>
-#include <OgreRenderSystem.h>
-#include <OgreHardwareBufferManager.h>
-#include <OgreLogManager.h>
-#include "OgreRbx/TwoDManager.h"
 using namespace Ogre;
 
 struct Batch
@@ -1943,16 +1955,7 @@ namespace Ogre
 		renderOp.useIndexes = false;
 		renderOp.operationType = RenderOperation::OT_TRIANGLE_LIST;
 	}
-}
 
-#include "OgreRbx/VRbxFont.h"
-#include "OgreRbx/VisualEngine.h"
-#include <OgreTextureManager.h>
-#include "G3D/BinaryInput.h"
-#include "G3D/fileutils.h"
-
-namespace Ogre
-{
 	// INFERRED: counter spelling; original read/write address0097dbc8.
 	int fontTextureCount = 0;
 
@@ -2192,18 +2195,7 @@ namespace Ogre
 		G3D::BinaryInput b(filename, G3D::G3D_LITTLE_ENDIAN, true);
 		return SharedPtr<RbxFont>(new RbxFont(filename, b));
 	}
-}
 
-#include "OgreRbx/RbxSubEntity.h"
-#include "OgreRbx/RbxSceneNode.h"
-#include "OgreRbx/RbxSubMesh.h"
-#include <OgreEntity.h>
-#include <OgreCamera.h>
-#include <OgreLight.h>
-#include <OgreEdgeListBuilder.h>
-
-namespace Ogre
-{
 	// Sets up the render data for one shadow volume, with an optional separate light cap.
 	RbxSubEntity::RbxSubEntityShadowRenderable::RbxSubEntityShadowRenderable(Entity* parent,
 	    HardwareIndexBufferSharedPtr* indexBuffer, const VertexData* vertexData, bool createSeparateLightCap,

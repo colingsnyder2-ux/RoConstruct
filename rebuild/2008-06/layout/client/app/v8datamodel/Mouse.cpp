@@ -5,6 +5,25 @@
 #include "v8datamodel/MouseCommand.h"
 #include "v8datamodel/Feature.h"
 
+#include "v8datamodel/ClickDetector.h"
+#include "v8datamodel/PartInstance.h"
+#include "Network/Players.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/BrickColor.h"
+#include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/UserController.h"
+#include "humanoid/Humanoid.h"
+#include "v8tree/ServiceFind.h"
+#include "v8datamodel/Filters.h"
+#include "v8world/ContactManager.h"
+#include "v8datamodel/IEquipable.h"
+#include "v8datamodel/JointInstance.h"
+#include "util/Sound.h"
+#include "AppDraw/Draw.h"
+#include "tool/SurfaceTools.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "v8tree/InstanceAncestry.h"
 namespace RBX
 {
 	const char sMouse[] = "Mouse";
@@ -117,15 +136,7 @@ namespace RBX
 	}
 
 	// Native template instantiations.
-}
 
-#include "v8datamodel/ClickDetector.h"
-#include "v8datamodel/PartInstance.h"
-#include "Network/Players.h"
-#include "v8datamodel/Workspace.h"
-
-namespace RBX
-{
 	char sClickDetector[] = "ClickDetector";
 
 	Reflection::SignalDesc<ClickDetector, void(void)> ClickDetector::event_MouseClick("MouseClick");
@@ -185,14 +196,7 @@ namespace RBX
 		}
 		return false;
 	}
-}
 
-#include "v8datamodel/Selection.h"
-#include "v8datamodel/BrickColor.h"
-#include "v8datamodel/ModelInstance.h"
-
-namespace RBX
-{
 	extern const char sSelection[] = "Selection";
 
 	void Selection::removeFilteredSelection(ISelectionBase* fs)
@@ -507,14 +511,7 @@ namespace RBX
 	{
 		setName("Selection");
 	}
-}
 
-#include "v8datamodel/UserController.h"
-#include "humanoid/Humanoid.h"
-#include "v8tree/ServiceFind.h"
-
-namespace RBX
-{
 	char sControllerService[] = "ControllerService";
 
 	ControllerService::ControllerService()
@@ -888,15 +885,9 @@ namespace RBX
 			hardware->altKeyDown();
 		}
 	}
-}
 
 // INFERRED: std::allocator<void> (boost default).
 
-#include "v8datamodel/Filters.h"
-#include "v8world/ContactManager.h"
-
-namespace RBX
-{
 	// Returns the surface and part under the mouse.
 	Surface* MouseCommand::getSurface(const UIEvent& uiEvent, PartInstance*& part, int& surfaceId)
 	{
@@ -1054,13 +1045,7 @@ namespace RBX
 	{
 		return Humanoid::getLocalHeadFromContext(workspace) && distanceFromCharacter(point) < 60.0;
 	}
-}
 
-#include "v8datamodel/IEquipable.h"
-#include "v8datamodel/JointInstance.h"
-
-namespace RBX
-{
 	IEquipable::IEquipable() : workspace(NULL) {}
 
 	IEquipable::~IEquipable() {}
@@ -1083,16 +1068,7 @@ namespace RBX
 		weld->setC1(gadgetCoord);
 		weld->setParent(humanoidPart);
 	}
-}
 
-#include "util/Sound.h"
-#include "AppDraw/Draw.h"
-#include "tool/SurfaceTools.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "v8tree/InstanceAncestry.h"
-
-namespace RBX
-{
 	void collectPrimitives(const Instance* object, std::vector<Primitive*>& output);
 
 	bool ModelInstance::askSetParent(const Instance* instance) const

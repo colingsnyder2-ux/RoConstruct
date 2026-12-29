@@ -10,6 +10,17 @@
 #include <setupapi.h>
 #include <G3D/RegistryUtil.h>
 
+#include "util/FileSystem.h"
+#include "v8xml/SerializerV2.h"
+#include <fstream>
+#include "v8datamodel/GameSettings.h"
+#include "v8datamodel/Visit.h"
+#include "util/Http.h"
+#include <boost/thread.hpp>
+#include "v8datamodel/ClickDetector.h"
+#include "v8datamodel/Explosion.h"
+#include "v8datamodel/FlagStand.h"
+#include "v8datamodel/FlagStandService.h"
 namespace RBX
 {
 	extern Reflection::PropDescriptor<DebugSettings, bool> prop_ShowWorldCoords;
@@ -458,14 +469,7 @@ namespace RBX
 	{
 		return Render::SpecData().resolution;
 	}
-}
 
-#include "util/FileSystem.h"
-#include "v8xml/SerializerV2.h"
-#include <fstream>
-
-namespace RBX
-{
 	const char sGlobalSettings[] = "GlobalSettings";
 
 	// Returns the path of the settings file in the user's application data folder.
@@ -556,12 +560,7 @@ namespace RBX
 	{
 		bool shadeGroupCreated = false; // INFERRED: address unknown, zero-initialised
 	}
-}
 
-#include "v8datamodel/GameSettings.h"
-
-namespace RBX
-{
 	const char sGameSettings[] = "GameSettings";
 
 	// the 2008 item names itself after its class and refuses a second instance.
@@ -589,18 +588,7 @@ namespace RBX
 	{
 		setName("Game Options");
 	}
-}
 
-#include "v8datamodel/Visit.h"
-#include "util/Http.h"
-#include <boost/thread.hpp>
-#include "v8datamodel/ClickDetector.h"
-#include "v8datamodel/Explosion.h"
-#include "v8datamodel/FlagStand.h"
-#include "v8datamodel/FlagStandService.h"
-
-namespace RBX
-{
 	char sVisit[] = "Visit";
 
 	// INFERRED: security value 4 is pushed by the initializers 007f5ba0 / 007f5bd0 / 007f5c00; function.h names only 0 and

@@ -6,6 +6,24 @@
 #include <OgreSceneManager.h>
 #include "ViewNew/RenderBaseMesh.h"
 
+#include <G3D/Vector3.h>
+#include <ddraw.h>
+#include <OgreRoot.h>
+#include <OgreStringConverter.h>
+#include <OgreLogManager.h>
+#include "OgreRbx/VisualEngine.h"
+#include "OgreRbx/GeometryCreate.h"
+#include <OgreMaterialManager.h>
+#include <OgreMeshManager.h>
+#include "OgreRbx/RbxSceneNode.h"
+#include "OgreRbx/TwoDManager.h"
+#include "OgreRbx/RbxSceneManager.h"
+#include <OgreRenderWindow.h>
+#include <OgreRenderSystem.h>
+#include <d3d9.h>
+#include <OgreHardwareBufferManager.h>
+#include "OgreRbx/GeometryBuilder.h"
+#include "OgreRbx/RbxSubMesh.h"
 namespace Ogre
 {
 	// Size of the sine and cosine tables (CACHE_SIZE in GLU's quad.c).
@@ -1638,28 +1656,10 @@ namespace Ogre
 
 		return object;
 	}
-}
 
 // Ogre::VisualEngine: Roblox's owner of the Ogre Root, scene manager, camera and render window.
 // INFERRED: +0x1c (4 bytes of the frame history) is never read or written; size 0x808 requires it.
-#include <G3D/Vector3.h>
-#include <ddraw.h>
-#include <OgreRoot.h>
-#include <OgreStringConverter.h>
-#include <OgreLogManager.h>
-#include "OgreRbx/VisualEngine.h"
-#include "OgreRbx/GeometryCreate.h"
-#include <OgreMaterialManager.h>
-#include <OgreMeshManager.h>
-#include "OgreRbx/RbxSceneNode.h"
-#include "OgreRbx/TwoDManager.h"
-#include "OgreRbx/RbxSceneManager.h"
-#include <OgreRenderWindow.h>
-#include <OgreRenderSystem.h>
-#include <d3d9.h>
 
-namespace Ogre
-{
 	Root* sRoot;
 	static DWORD sVideoMemory;
 	static bool sVideoMemoryQueried;
@@ -2147,14 +2147,7 @@ namespace Ogre
 	{
 		return ColourValue(colour.r, colour.g, colour.b, colour.a);
 	}
-}
 
-#include <OgreHardwareBufferManager.h>
-#include "OgreRbx/GeometryBuilder.h"
-#include "OgreRbx/RbxSubMesh.h"
-
-namespace Ogre
-{
 	// Creates a submesh with a 16 or 32 bit static index buffer.
 	SubMesh* GeometryBuilder::createIndices(
 	    const MeshPtr& mesh, const unsigned short* indices16, const unsigned* indices32, unsigned triangles)

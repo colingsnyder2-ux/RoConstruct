@@ -8,6 +8,9 @@
 #include "v8kernel/Kernel.h"
 #include "v8kernel/Connector.h"
 
+#include "v8kernel/Body.h"
+#include "util/Units.h"
+#include "v8datamodel/Hopper.h"
 namespace RBX
 {
 	RotateJoint::RotateJoint(
@@ -259,12 +262,7 @@ namespace RBX
 			addToMultiJoint(pMarker0, pMarker1, connector);
 		}
 	}
-}
 
-#include "v8kernel/Body.h"
-
-namespace RBX
-{
 	// True if both joint frames coincide in position and axis.
 	bool MotorJoint::isAligned()
 	{
@@ -318,13 +316,7 @@ namespace RBX
 		else
 			setCurrentAngle(currentAngle - velocity);
 	}
-}
 
-#include "util/Units.h"
-#include "v8datamodel/Hopper.h"
-
-namespace RBX
-{
 	GlueJoint::GlueJoint(
 	    Primitive* p0, Primitive* p1, const G3D::CoordinateFrame& jointCoord0, const G3D::CoordinateFrame& jointCoord1)
 	    : MultiJoint(p0, p1, jointCoord0, jointCoord1, 4),

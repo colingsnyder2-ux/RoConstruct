@@ -6,6 +6,12 @@
 #include "v8world/World.h"
 #include "util/Math.h"
 
+#include "v8world/MechanismTracker.h"
+#include "v8world/SimJob.h"
+#include "util/StlExtra.h"
+#include "v8world/AssemblyLayout.h"
+#include "v8world/IPipelined.h"
+#include "v8kernel/Kernel.h"
 namespace RBX
 {
 	Joint::Joint(Primitive* prim0, Primitive* prim1, const G3D::CoordinateFrame& _jointCoord0,
@@ -126,15 +132,7 @@ namespace RBX
 
 		return c0 * c1.inverse();
 	}
-}
 
-#include "v8world/MechanismTracker.h"
-#include "v8world/SimJob.h"
-#include "util/StlExtra.h"
-#include "v8world/AssemblyLayout.h"
-
-namespace RBX
-{
 	// True if attached to a simulation job.
 	bool MechanismTracker::tracking()
 	{
@@ -190,13 +188,7 @@ namespace RBX
 			from->mechanisms.back()->setSimJob(to);
 		}
 	}
-}
 
-#include "v8world/IPipelined.h"
-#include "v8kernel/Kernel.h"
-
-namespace RBX
-{
 	// Walks up or down the stage chain to the requested stage type.
 	IStage* IPipelined::getStage(IStage::StageType stageType) const
 	{

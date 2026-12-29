@@ -3,8 +3,6 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #define CHUNK_HEADER_INLINES_SORT_VALUE
 
-// The file-mesh-provider NativeContentProvider.h copy wraps ContentRequest in the RBX_CONTENT_REQUEST_DEFINED guard
-// that util/ContentProvider.h also uses, so whichever header comes first defines it once (no per-source workaround).
 #include "util/ContentProvider.h"
 #include "ViewNew/PartChunk.h"
 #include "RenderLib/ViewBase.h"
@@ -25,6 +23,26 @@
 #include "ViewNew/BrickMesh.h"
 #include "ViewNew/FileMesh.h"
 #include "v8tree/ServiceFind.h"
+#include <boost/thread/once.hpp>
+#include <boost/thread/recursive_mutex.hpp>
+#include "ViewNew/MaterialFactory.h"
+#include "OgreRbx/OgreException.h"
+#include <winsock2.h>
+#include "RenderLib/ViewNew.h"
+#include "RenderLib/RenderSceneNew.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Lighting.h"
+#include "OgreRbx/VisualEngine.h"
+#include "OgreRbx/RbxSceneManager.h"
+#include "v8datamodel/Sky.h"
+#include <OgreMaterialManager.h>
+#include <OgreLogManager.h>
+#include "rbxview/ViewG3D.h"
+#include "ContentPaths.h"
+#include "RenderLib/RenderSceneRender.h"
+#include "ViewNew/QuadVolumeFace.h"
+// The file-mesh-provider NativeContentProvider.h copy wraps ContentRequest in the RBX_CONTENT_REQUEST_DEFINED guard
+// that util/ContentProvider.h also uses, so whichever header comes first defines it once (no per-source workaround).
 
 // INFERRED: helper and global names (00551920, 005ef840, global 00972878). 00551730 is
 // RenderBase::createMaterial.
@@ -815,14 +833,7 @@ namespace RBX
 			radius = maxf(maxf(x, y), z) * sqrt2 * 0.5f;
 		}
 	}
-}
 
-#include <boost/thread/once.hpp>
-#include <boost/thread/recursive_mutex.hpp>
-#include "ViewNew/MaterialFactory.h"
-
-namespace RBX
-{
 	namespace RenderBase
 	{
 		MaterialBase* createMaterial();
@@ -944,20 +955,6 @@ namespace RBX
 		}
 	}
 }
-
-#include "OgreRbx/OgreException.h"
-#include <winsock2.h>
-#include "RenderLib/ViewNew.h"
-#include "RenderLib/RenderSceneNew.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Lighting.h"
-#include "OgreRbx/VisualEngine.h"
-#include "OgreRbx/RbxSceneManager.h"
-#include "v8datamodel/Sky.h"
-#include <OgreMaterialManager.h>
-#include <OgreLogManager.h>
-#include "rbxview/ViewG3D.h"
-#include "ContentPaths.h"
 
 static const char* const imageExtensions[] = {"JPG", "BMP", "TGA", "PCX", "ICO", "PNG", "PPM", "PPM"};
 static const char materialTemplate[] =
@@ -1277,8 +1274,6 @@ void RBX::ViewNew::ViewRbxGfx::render(G3D::RenderDevice* rd)
 	updateLighting(reinterpret_cast<Ogre::VisualEngine*>(rd));
 	renderLibScene->render(rd, dataModel->getWorkspace()->getGCamera());
 }
-
-#include "RenderLib/RenderSceneRender.h"
 
 namespace RBX
 {
@@ -1679,15 +1674,7 @@ namespace RBX
 				new Decal(decal, dynamic_cast<PartInstance*>(decal->getParent()), this);
 			}
 		}
-	}
-}
 
-#include "ViewNew/QuadVolumeFace.h"
-
-namespace RBX
-{
-	namespace ViewNew
-	{
 		// Generates the vertex grid and quads for the wedge's Z face.
 		template<>
 		void LevelBuilder::buildFace<NORM_Z, WedgeBuilder>(WedgeBuilder function, G3D::Rect2D rect, const float depth,

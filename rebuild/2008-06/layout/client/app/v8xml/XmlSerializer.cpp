@@ -3,9 +3,14 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "v8xml/XmlSerializer.h"
 #include "util/base64.hpp"
-// parse calls registerImageContent/MD5Hasher::convertToLegacyHash, serializeNode calls getContent
 #include "util/ContentProvider.h"
 #include "util/ImageContent.h"
+#include "v8xml/SerializerV2.h"
+#include <G3D/Log.h>
+#include "reflection/Metadata.h"
+#include "v8datamodel/DataModel.h"
+#include "v8tree/ServiceFind.h"
+// parse calls registerImageContent/MD5Hasher::convertToLegacyHash, serializeNode calls getContent
 
 static bool whitespaces[256] = {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1};
@@ -578,12 +583,6 @@ void TextXmlWriterWithEmbeddedContent::serializeNode(const XmlElement* xmlNode, 
 		TextXmlWriter::serializeNode(xmlNode, depth);
 	}
 }
-
-#include "v8xml/SerializerV2.h"
-#include <G3D/Log.h>
-#include "reflection/Metadata.h"
-#include "v8datamodel/DataModel.h"
-#include "v8tree/ServiceFind.h"
 
 void isolate(XmlElement* element, const std::map<RBX::Instance*, RBX::InstanceHandle>& isolationMap);
 

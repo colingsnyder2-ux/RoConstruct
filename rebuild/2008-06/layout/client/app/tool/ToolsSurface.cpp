@@ -27,6 +27,17 @@
 #include "tool/HandleHitTest.h"
 #include "v8tree/ServiceFind.h"
 
+#include "v8datamodel/ClickDetector.h"
+#include "tool/NullTool.h"
+#include "v8datamodel/UserController.h"
+#include "Network/Players.h"
+#include "v8datamodel/PartInstance.h"
+#include "tool/RunDragger.h"
+#include "v8datamodel/Filters.h"
+#include "v8datamodel/MouseCommand.h"
+#include "v8world/ContactManager.h"
+#include "v8world/Contact.h"
+#include "v8datamodel/RootInstance.h"
 namespace RBX
 {
 	char sDecalTool[] = "DecalTool"; // INFERRED: literal from the RTTI name .?AVDecalTool@RBX@@
@@ -852,16 +863,7 @@ namespace RBX
 		if (ModelInstance* model = dynamic_cast<ModelInstance*>(part->getTopLevelPVParent()))
 			model->setFrontAndTop(Math::getWorldNormal(surface->getNormalId(), part->getCoordinateFrame()));
 	}
-}
 
-#include "v8datamodel/ClickDetector.h"
-#include "tool/NullTool.h"
-#include "v8datamodel/UserController.h"
-#include "Network/Players.h"
-#include "v8datamodel/PartInstance.h"
-
-namespace RBX
-{
 	char sNewNullTool[] = "NewNullTool";
 
 	NewNullTool::NewNullTool(Workspace* workspace) : Base(workspace), cursor("ArrowCursor"), hasWaypoint(false) {}
@@ -1011,16 +1013,7 @@ namespace RBX
 	{
 		return NativeToolName<NullTool>::get();
 	}
-}
 
-#include "tool/RunDragger.h"
-#include "v8datamodel/Filters.h"
-#include "v8datamodel/MouseCommand.h"
-#include "v8world/ContactManager.h"
-#include "v8world/Contact.h"
-
-namespace RBX
-{
 	// Sets the snap surface to the face of the snap part closest to the hit point.
 	void RunDragger::SnapInfo::updateSurfaceFromHit()
 	{
@@ -1422,12 +1415,7 @@ namespace RBX
 		dragPart.lock()->setCoordinateFrame(dragCoord);
 		return snapDragPart();
 	}
-}
 
-#include "v8datamodel/RootInstance.h"
-
-namespace RBX
-{
 	MegaDragger::MegaDragger(
 	    PartInstance* mousePartPtr, const std::vector<PVInstance*>& pvInstances, RootInstance* rootInstance)
 	    : mousePart(shared_from(mousePartPtr)),

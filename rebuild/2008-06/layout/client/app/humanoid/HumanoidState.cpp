@@ -7,7 +7,6 @@
 #include "v8datamodel/GeometryService.h"
 #include "AppDraw/Draw.h"
 #include "AppDraw/DrawAdorn.h"
-// The state factories construct every leaf state (constructors are out of line in their own units).
 #include "humanoid/HumanoidStates2.h"
 #include "humanoid/HumanoidStates3.h"
 #include "v8world/ContactManager.h"
@@ -17,6 +16,7 @@
 #include "network/Replicator.h"
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
+// The state factories construct every leaf state (constructors are out of line in their own units).
 
 namespace RBX
 {

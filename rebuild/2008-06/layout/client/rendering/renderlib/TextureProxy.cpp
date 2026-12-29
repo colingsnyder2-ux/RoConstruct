@@ -9,10 +9,14 @@
 #include <OgreStringConverter.h>
 #include <OgreException.h>
 
-// INFERRED: helper names and signatures.
 #include "v8datamodel/BrickColor.h"
 #include "util/StandardOut.h"
 #include "GlobalSettingsValues.h"
+#include "RenderLib/Material.h"
+#include <OgreMaterialManager.h>
+#include "RenderLib/EffectSettings.h"
+#include <GLG3D/Draw.h>
+// INFERRED: helper names and signatures.
 
 // Halves a one-pixel-wide or tall image for mipmapping.
 static void halve1Dimage_ubyte(GLint components, GLuint width, GLuint height, const GLubyte* dataIn, GLubyte* dataOut,
@@ -842,13 +846,7 @@ namespace RBX
 			return texture;
 		}
 	}
-}
 
-#include "RenderLib/Material.h"
-#include <OgreMaterialManager.h>
-
-namespace RBX
-{
 	namespace Render
 	{
 		size_t Material::levelCount() const
@@ -1201,8 +1199,6 @@ namespace RBX
 	}
 }
 
-#include "RenderLib/EffectSettings.h"
-
 bool compareLights(const G3D::GLight& A, const G3D::GLight& B);
 
 namespace RBX
@@ -1325,15 +1321,7 @@ namespace RBX
 
 			return lighting;
 		}
-	}
-}
 
-#include <GLG3D/Draw.h>
-
-namespace RBX
-{
-	namespace Render
-	{
 		// Creates screen-sized depth and color textures, reusing them if the size is unchanged.
 		void DepthBlur::allocateTextures(const G3D::Rect2D& screenRect)
 		{

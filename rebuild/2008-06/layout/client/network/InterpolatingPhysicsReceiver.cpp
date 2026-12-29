@@ -2,7 +2,6 @@
 // Receives physics updates from the network and interpolates part positions and motor angles.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #pragma float_control(precise, off, push)
-// the 2008 ReadNormQuat (signs picked by ?:) comes from the 2008 RakNet header
 #include "../../libraries/raknet30-2008/Source/BitStream.h"
 #include "RakPeer.h"
 #include "Network/PhysicsSenders.h"
@@ -16,6 +15,7 @@
 #include "v8world/Joint.h"
 #include "v8datamodel/Backpack.h"
 #include "v8tree/InstanceAncestry.h"
+// the 2008 ReadNormQuat (signs picked by ?:) comes from the 2008 RakNet header
 
 namespace RBX
 {

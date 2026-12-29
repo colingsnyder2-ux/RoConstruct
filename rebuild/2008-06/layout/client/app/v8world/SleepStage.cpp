@@ -9,6 +9,15 @@
 #include "util/Profiling.h"
 #include "v8world/World.h"
 
+#include "v8world/SpatialHash.h"
+#include "v8world/Contact.h"
+#include "v8world/ContactManager.h"
+#include <G3D/AABox.h>
+#include <G3D/CollisionDetection.h>
+#include "v8world/TreeStage.h"
+#include "v8world/AssemblyStage.h"
+#include "v8world/AssemblyLayout.h"
+#include "v8world/JointSort.h"
 namespace RBX
 {
 	// Wakes or sleeps assemblies, then steps the next stage.
@@ -819,16 +828,7 @@ namespace RBX
 	      profilingSleep(new Profiling::CodeProfiler("Sleep"))
 	{
 	}
-}
 
-#include "v8world/SpatialHash.h"
-#include "v8world/Contact.h"
-#include "v8world/ContactManager.h"
-#include <G3D/AABox.h>
-#include <G3D/CollisionDetection.h>
-
-namespace RBX
-{
 	void SpatialHash::onPrimitiveExtentsChanged(Primitive* p)
 	{
 		onPrimitiveExtentsChanged(p, p->getFastFuzzyExtents());
@@ -1598,11 +1598,6 @@ bool __cdecl intersects(const RBX::Vector3int32* a, const RBX::Vector3int32* b)
 }
 
 // INFERRED: free helper, cell index of a point at a hash level: 006594b0 (94 B, cdecl,
-
-#include "v8world/TreeStage.h"
-#include "v8world/AssemblyStage.h"
-#include "v8world/AssemblyLayout.h"
-#include "v8world/JointSort.h"
 
 namespace RBX
 {

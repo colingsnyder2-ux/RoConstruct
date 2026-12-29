@@ -8,6 +8,9 @@
 #include "v8datamodel/BrickColor.h"
 #include <boost/thread/recursive_mutex.hpp>
 
+#include "v8kernel/Body.h"
+#include "v8kernel/Constants.h"
+#include "util/Units.h"
 namespace RBX
 {
 	// Sums the kinetic energy of all bodies.
@@ -404,10 +407,6 @@ inline void __cdecl initialize(void)
 {
 	PlayerNativeMaterial::cache = new PlayerNativeMaterial::Cache;
 }
-
-#include "v8kernel/Body.h"
-#include "v8kernel/Constants.h"
-#include "util/Units.h"
 
 namespace RBX
 {

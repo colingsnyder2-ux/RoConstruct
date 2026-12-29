@@ -11,6 +11,16 @@
 #include "humanoid/Humanoid.h"
 #include "v8tree/ServiceFind.h"
 
+#include "tool/GroupDragTool.h"
+#include "tool/Dragger.h"
+#include "StandardVerbs.h"
+#include "util/ExponentialRunningAverage.h"
+#include "tool/PartDragTool.h"
+#include "tool/RunDragger.h"
+#include "v8datamodel/PartInstance.h"
+#include "util/Units.h"
+#include "humanoid/HumanoidForceLimits.h"
+#include "CameraHistory.h"
 namespace RBX
 {
 	char sAxisMoveTool[] = "AxisMove";
@@ -111,21 +121,7 @@ namespace RBX
 				cursor = ArrowToolBase::getCursorName();
 		}
 	}
-}
 
-#include "tool/GroupDragTool.h"
-#include "tool/Dragger.h"
-#include "StandardVerbs.h"
-#include "util/ExponentialRunningAverage.h"
-#include "tool/PartDragTool.h"
-#include "tool/RunDragger.h"
-#include "v8datamodel/PartInstance.h"
-#include "util/Units.h"
-#include "humanoid/HumanoidForceLimits.h"
-#include "CameraHistory.h"
-
-namespace RBX
-{
 	char sGroupDragTool[] = "GroupDragTool";
 
 	template <>

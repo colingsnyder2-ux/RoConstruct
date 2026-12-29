@@ -12,6 +12,9 @@
 #include "v8world/Block.h"
 #include "v8world/SleepStage.h"
 
+#include "v8world/Controller.h"
+#include <G3D/AABox.h>
+#include <G3D/CollisionDetection.h>
 namespace RBX
 {
 	Joint* Primitive::getNextJoint(Joint* prev) const
@@ -642,12 +645,7 @@ namespace RBX
 		}
 		return NULL;
 	}
-}
 
-#include "v8world/Controller.h"
-
-namespace RBX
-{
 	// Returns the colour that marks a controller type.
 	G3D::Color3 Controller::controllerTypeToColor(ControllerType controllerType)
 	{
@@ -667,14 +665,9 @@ namespace RBX
 			return G3D::Color3::gray();
 		}
 	}
-}
 
 // Block methods, RBX::BlockTemplate and the std::map of templates.
-#include <G3D/AABox.h>
-#include <G3D/CollisionDetection.h>
 
-namespace RBX
-{
 	static G3D::Vector3 vector3Abs(const G3D::Vector3& value)
 	{
 		return G3D::Vector3(fabsf(value.x), fabsf(value.y), fabsf(value.z));

@@ -8,6 +8,7 @@
 #include "util/SurfaceType.h"
 #include "RenderLib/RenderStatsItem.h"
 
+#include "AuthoringSettings.h"
 extern const char sRenderSettings[] = "RenderSettings";
 
 using RBX::Reflection::EnumPropDescriptor;
@@ -381,8 +382,6 @@ namespace RBX
 		}
 	}
 }
-
-#include "AuthoringSettings.h"
 
 extern const char sAuthoringSettings[] = "Authoring";
 

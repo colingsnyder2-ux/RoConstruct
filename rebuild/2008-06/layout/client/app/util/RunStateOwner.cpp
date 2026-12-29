@@ -8,6 +8,35 @@
 #include "reflection/signal.inl"
 #include <boost/thread/xtime.hpp>
 
+#include "util/IRenderable.h"
+#include "v8world/SpatialHash.h"
+#include "util/standardout.h"
+#include "util/Log.h"
+#include <G3D/format.h>
+#include "script/LuaEnumBridge.h"
+#include "util/Utilities.h"
+#include <boost/lexical_cast.hpp>
+#include <atlpath.h>
+#include "util/FileSystem.h"
+#include "v8tree/Instance.h"
+#include "v8datamodel/Stats.h"
+#include "reflection/Metadata.h"
+#include "CRenderSettings.h"
+#include "v8datamodel/Backpack.h"
+#include "v8datamodel/Camera.h"
+#include "v8datamodel/DebugSettings.h"
+#include "v8datamodel/Feature.h"
+#include "v8datamodel/Flag.h"
+#include "v8datamodel/FlagStand.h"
+#include "v8datamodel/FlagStandService.h"
+#include "v8datamodel/GameSettings.h"
+#include "v8datamodel/Accoutrement.h"
+#include "v8datamodel/Value.h"
+#include "v8datamodel/Lighting.h"
+#include "util/Name.h"
+#include "util/Math.h"
+#include "util/Debug.h"
+#include "util/Quaternion.h"
 namespace RBX
 {
 	extern const char sRunService[] = "RunService";
@@ -294,9 +323,6 @@ namespace RBX
 
 // INFERRED: VS2008 rejects an explicit ctor instantiation (C2770); this unreferenced helper instantiates it implicitly.
 
-#include "util/IRenderable.h"
-#include "v8world/SpatialHash.h"
-
 void RBX::SpatialHash::doStats() const {}
 
 namespace RBX
@@ -386,14 +412,7 @@ namespace RBX
 		for (int i = 0; i < renderable3ds.size(); ++i)
 			renderable3ds[i]->render3dAdorn(adorn);
 	}
-}
 
-#include "util/standardout.h"
-#include "util/Log.h"
-#include <G3D/format.h>
-
-namespace RBX
-{
 	void StandardOut::print(MessageType type, const std::exception& exp)
 	{
 		print(type, exp.what());
@@ -448,12 +467,7 @@ namespace RBX
 				Notifier<StandardOut, StandardOutMessage>::raise(StandardOutMessage(type, message.c_str()));
 		}
 	}
-}
 
-#include "script/LuaEnumBridge.h"
-
-namespace RBX
-{
 	void Debugable::dump(std::ostream& stream)
 	{
 		const std::type_info& type = typeid(*this);
@@ -463,13 +477,7 @@ namespace RBX
 	Debugable::AssertAction Debugable::assertAction = Debugable::IgnoreAssert; // 0094627c (.data, initial 1)
 	bool Debugable::validatingDebug = false;                                   // 00974ac0 (.bss)
 	Log::Severity Log::aggregateWorstSeverity = Log::Information; // INFERRED: address unknown, zero-initialised
-}
 
-#include "util/Utilities.h"
-#include <boost/lexical_cast.hpp>
-
-namespace RBX
-{
 	template<>
 	std::string StringConverter<bool>::convertToString(const bool& value)
 	{
@@ -544,13 +552,7 @@ namespace RBX
 		_snprintf(buffer, 64, "%.20g", value);
 		return buffer;
 	}
-}
 
-#include <atlpath.h>
-#include "util/FileSystem.h"
-
-namespace RBX
-{
 	VistaAPIs::~VistaAPIs()
 	{
 		if (gShell32DLLInst)
@@ -722,8 +724,6 @@ namespace RBX
 	}
 }
 
-#include "v8tree/Instance.h"
-
 const RBX::Name* localScope = NULL;
 LONG nextIndex = 0;
 void initLocalScope();
@@ -888,22 +888,6 @@ namespace RBX
 	}
 }
 
-#include "v8datamodel/Stats.h"
-#include "reflection/Metadata.h"
-#include "CRenderSettings.h"
-#include "v8datamodel/Backpack.h"
-#include "v8datamodel/Camera.h"
-#include "v8datamodel/DebugSettings.h"
-#include "v8datamodel/Feature.h"
-#include "v8datamodel/Flag.h"
-#include "v8datamodel/FlagStand.h"
-#include "v8datamodel/FlagStandService.h"
-#include "v8datamodel/GameSettings.h"
-#include "v8datamodel/Accoutrement.h"
-#include "v8datamodel/Value.h"
-#include "v8datamodel/Lighting.h"
-#include "util/Name.h"
-
 // The mutex guarding the name dictionary, made on first use.
 boost::mutex& moo2()
 {
@@ -1025,9 +1009,6 @@ namespace RBX
 	}
 }
 
-#include "util/Math.h"
-#include "util/Debug.h"
-#include "util/Quaternion.h"
 #define LODWORD(x) (*(DWORD*)(&x))
 
 namespace RBX

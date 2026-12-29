@@ -14,6 +14,52 @@
 #include "rbxview/TextureProxyFactory.h"
 #include "v8tree/ServiceFind.h"
 
+#include "v8datamodel/SpecialShape.h"
+#include "v8datamodel/PartInstance.h"
+#include "G3D/GImage.h"
+#include "G3D/Color4uint8.h"
+#include "util/Name.h"
+#include <string>
+#include <io.h>
+#include <sys/stat.h>
+#include "v8datamodel/Lighting.h"
+#include "v8datamodel/Sky.h"
+#include "util/RunStateOwner.h"
+#include <GLG3D/Sky.h>
+#include "v8datamodel/Sparkles.h"
+#include "v8datamodel/FlagStandService.h"
+#include "v8datamodel/FlagStand.h"
+#include "v8datamodel/Flag.h"
+#include "v8datamodel/DebrisService.h"
+#include "humanoid/Humanoid.h"
+#include "Network/Players.h"
+#include "v8world/Joint.h"
+#include "v8datamodel/SpawnLocation.h"
+#include "v8datamodel/SpawnerService.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/ForceField.h"
+#include "v8datamodel/Seat.h"
+#include "v8datamodel/JointInstance.h"
+#include "v8world/AssemblyLayout.h"
+#include "v8datamodel/Teams.h"
+#include "v8datamodel/ModelInstance.h"
+#include "v8datamodel/Feature.h"
+#include "AppDraw/Draw.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "v8datamodel/Visit.h"
+#include "v8datamodel/GameSettings.h"
+#include "reflection/Metadata.h"
+#include "v8datamodel/Tool.h"
+#include "v8datamodel/Mouse.h"
+#include "v8datamodel/Backpack.h"
+#include "tool/DragUtilities.h"
+#include "v8datamodel/ToolMouseCommand.h"
+#include "StandardVerbs.h"
+#include "tool/DecalTool.h"
+#include "v8datamodel/LocalBackpack.h"
+#include "v8datamodel/ScriptMouseCommand.h"
+#include "v8datamodel/DataModel.h"
+#include "util/Debug.h"
 namespace RBX
 {
 	char sDecal[] = "Decal";
@@ -251,13 +297,7 @@ namespace RBX
 			raisePropertyChanged(prop_Face);
 		}
 	}
-}
 
-#include "v8datamodel/SpecialShape.h"
-#include "v8datamodel/PartInstance.h"
-
-namespace RBX
-{
 	char sSpecialShape[] = "SpecialMesh"; // 0094afac (pushed by classDescriptor 0059f7e0)
 
 	// Registers the mesh type names.
@@ -358,13 +398,6 @@ namespace RBX
 		return 0.0f;
 	}
 }
-
-#include "G3D/GImage.h"
-#include "G3D/Color4uint8.h"
-#include "util/Name.h"
-#include <string>
-#include <io.h>
-#include <sys/stat.h>
 
 namespace G3D
 {
@@ -624,10 +657,6 @@ std::string migrateAtlas(std::string filename, const RBX::Name& mime, bool, floa
 		atlas.save(cache, GImage::PNG);
 	return cache;
 }
-
-#include "v8datamodel/Lighting.h"
-#include "v8datamodel/Sky.h"
-#include "util/RunStateOwner.h"
 
 namespace RBX
 {
@@ -908,12 +937,7 @@ namespace RBX
 	{
 		return boost::posix_time::to_simple_string(timeOfDay);
 	}
-}
 
-#include <GLG3D/Sky.h>
-
-namespace RBX
-{
 	namespace LDraw2Lua
 	{
 		std::string originalAssetFolder(); // 0055c4c0
@@ -1005,12 +1029,7 @@ namespace RBX
 		skyFt = ContentId::fromAssets("Sky\\null_plainsky512_ft.jpg");
 		skyDn = ContentId::fromAssets("Sky\\null_plainsky512_dn.jpg");
 	}
-}
 
-#include "v8datamodel/Sparkles.h"
-
-namespace RBX
-{
 	char sSparkles[] = "Sparkles";
 
 	Reflection::BoundProp<bool, 1> Sparkles::prop_Enabled(
@@ -1249,18 +1268,7 @@ namespace RBX
 			return false;
 		}
 	};
-}
 
-#include "v8datamodel/FlagStandService.h"
-#include "v8datamodel/FlagStand.h"
-#include "v8datamodel/Flag.h"
-#include "v8datamodel/DebrisService.h"
-#include "humanoid/Humanoid.h"
-#include "Network/Players.h"
-#include "v8world/Joint.h"
-
-namespace RBX
-{
 	// Picks an empty stand of the flag's team colour to return the flag to.
 	FlagStand* FlagStandService::FindClosestEmptyStandForFlag(Flag* f)
 	{
@@ -1424,15 +1432,7 @@ namespace RBX
 			standTouched.disconnect();
 		}
 	}
-}
 
-#include "v8datamodel/SpawnLocation.h"
-#include "v8datamodel/SpawnerService.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/ForceField.h"
-
-namespace RBX
-{
 	char sSpawnLocation[] = "SpawnLocation";
 	const char sSpawnerService[] = "SpawnerService";
 
@@ -1567,14 +1567,7 @@ namespace RBX
 			spawnerService->UnregisterSpawner(this);
 		}
 	}
-}
 
-#include "v8datamodel/Seat.h"
-#include "v8datamodel/JointInstance.h"
-#include "v8world/AssemblyLayout.h"
-
-namespace RBX
-{
 	char sSeat[] = "Seat";
 
 	// Connects or disconnects the seat's touch handler as it joins or leaves the game.
@@ -1676,14 +1669,7 @@ namespace RBX
 			}
 		}
 	}
-}
 
-#include "v8datamodel/Teams.h"
-
-#include "v8datamodel/ModelInstance.h"
-
-namespace RBX
-{
 	const char sTeams[] = "Teams";
 
 	static Reflection::BoundFuncDesc<Teams, void(void), 0> teams_rebalanceTeamsFunction(&Teams::rebalanceTeams,
@@ -1845,18 +1831,7 @@ namespace RBX
 			player->setNeutral(false);
 		}
 	}
-}
 
-#include "v8datamodel/Feature.h"
-
-#include "AppDraw/Draw.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/Visit.h"
-#include "v8datamodel/GameSettings.h"
-#include "reflection/Metadata.h"
-
-namespace RBX
-{
 	const char sFeature[] = "Feature"; // 00842998 (doDeclare<sFeature> 00609c60)
 	const char sHole[] = "Hole"; // 008429a0 (doDeclare<sHole> 0057d6e0)
 	const char sMotorFeature[] = "MotorFeature"; // 008429a8 (doDeclare<sMotorFeature> 0057d670)
@@ -2230,19 +2205,7 @@ namespace RBX
 		}
 		return false;
 	}
-}
 
-#include "v8datamodel/Tool.h"
-#include "v8datamodel/Mouse.h"
-#include "v8datamodel/Backpack.h"
-#include "tool/DragUtilities.h"
-#include "v8datamodel/ToolMouseCommand.h"
-#include "StandardVerbs.h"
-#include "tool/DecalTool.h"
-#include "v8datamodel/LocalBackpack.h"
-
-namespace RBX
-{
 	extern Reflection::PropDescriptor<Tool, G3D::CoordinateFrame> prop_Grip;
 	extern Reflection::SignalDesc<Tool, void(boost::shared_ptr<Instance>)> event_Equipped;
 	extern Reflection::SignalDesc<Tool, void(void)> event_Unequipped;
@@ -2974,14 +2937,7 @@ namespace RBX
 
 		humanoid->setTargetPoint(hitWorld);
 	}
-}
 
-#include "v8datamodel/ScriptMouseCommand.h"
-#include "v8datamodel/DataModel.h"
-#include "util/Debug.h"
-
-namespace RBX
-{
 	const char sLegacyHopperService[] = "Hopper";
 
 	const char sStarterPackService[] = "StarterPack";

@@ -3,6 +3,8 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "gui/Gui.h"
 
+#include "gui/GuiDraw.h"
+#include "AppDraw/Textures.h"
 namespace RBX
 {
 	GuiItem::GuiItem() : guiSize(0, 0)
@@ -600,13 +602,7 @@ namespace RBX
 			return GuiResponse::notUsed();
 		}
 	}
-}
 
-#include "gui/GuiDraw.h"
-#include "AppDraw/Textures.h"
-
-namespace RBX
-{
 	extern ContentProvider* guiContentProvider;
 
 	// Returns a texture proxy for the content id, or null without error if the content is not available.

@@ -23,6 +23,14 @@
 #include "util/IndexBox.h"
 #include "RenderLib/TextureProxy.h"
 
+#include <AppDraw/HitTest.h>
+#include "G3D/CollisionDetection.h"
+#include "G3D/AABox.h"
+#include "G3D/Capsule.h"
+#include "G3D/Sphere.h"
+#include "AppDraw/Textures.h"
+#include "AppDraw/Fonts.h"
+#include "ContentPaths.h"
 namespace RBX
 {
 	namespace LDraw2Lua
@@ -869,16 +877,7 @@ namespace RBX
 		solidMaterial = Ogre::MaterialManager::getSingleton().create(name, "General");
 		solidMaterial->setLightingEnabled(false);
 	}
-}
 
-#include <AppDraw/HitTest.h>
-#include "G3D/CollisionDetection.h"
-#include "G3D/AABox.h"
-#include "G3D/Capsule.h"
-#include "G3D/Sphere.h"
-
-namespace RBX
-{
 	// Returns a handle radius that grows with distance so it stays clickable.
 	float HitTest::distanceToHandleRadius(const G3D::Vector3& origin, const G3D::Vector3& point)
 	{
@@ -937,12 +936,7 @@ namespace RBX
 
 		return false;
 	}
-}
 
-#include "AppDraw/Textures.h"
-
-namespace RBX
-{
 	extern ContentProvider* guiContentProvider;
 
 	// Returns a texture proxy for a content id, or null if loading fails.
@@ -958,13 +952,7 @@ namespace RBX
 			return NULL;
 		}
 	}
-}
 
-#include "AppDraw/Fonts.h"
-#include "ContentPaths.h"
-
-namespace RBX
-{
 	G3D::GFontRef Fonts::fontRef;
 
 	// Loads the Comics font on first use and returns it, ignoring load errors.

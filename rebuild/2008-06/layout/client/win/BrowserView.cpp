@@ -11,6 +11,37 @@
 #include "ApplicationBaseUrl.h"
 #include "LogManager.h"
 
+#include "CChatPrompt.h"
+#include <XTToolkitPro.h>
+#include "Network/Players.h"
+#include "v8datamodel/DataModel.h"
+#include "ChatEnter.h"
+#include "v8tree/ServiceFind.h"
+#include "CSelectionCaption.h"
+#include "COutputView.h"
+#include "RobloxResource.h"
+#include <atlenc.h>
+#include "CWebToolbox.h"
+#include "DHTMLWindow.h"
+#include "CContent.h"
+#include "Network/Client.h"
+#include "LuaHtmlBinder.h" // CLuaHtmlView (CHtmlView base, CLuaFunction pointer +0xfc)
+#include "v8datamodel/Workspace.h"
+#include "reflection/Metadata.h"
+#include <afxpriv.h>
+#include <shlwapi.h>
+#include "v8xml/SerializerV2.h"
+#include <fstream>
+#include "CInsertObjectDialog.h"
+#include "v8datamodel/Selection.h"
+#include "InsertObject.h"
+#include "CameraHistory.h"
+#include "v8datamodel/Decal.h"
+#include "v8datamodel/SpecialShape.h"
+#include "util/Sound.h"
+#include "InsertDecal.h"
+#include "util/ImageContent.h"
+#include <afxdlgs.h>
 void __cdecl InitializeIcons(CXTPImageManager* imageManager);
 
 IMPLEMENT_DYNCREATE(CBrowserView, CSecureHtmlView)
@@ -390,13 +421,6 @@ STDMETHODIMP CBrowserViewExternal::GetApp(IDispatch** result)
 	return dispatch.CopyTo(result);
 }
 
-#include "CChatPrompt.h"
-#include <XTToolkitPro.h>
-#include "Network/Players.h"
-#include "v8datamodel/DataModel.h"
-#include "ChatEnter.h"
-#include "v8tree/ServiceFind.h"
-
 IMPLEMENT_DYNCREATE(CChatPrompt, CEditView)
 
 CChatPrompt::CChatPrompt() : hostWindow(0), players(0) {}
@@ -548,8 +572,6 @@ HBRUSH CChatPrompt::CtlColor(CDC* dc, UINT)
 	return brush;
 }
 
-#include "CSelectionCaption.h"
-
 // Builds the caption from the selection's common class, name and count.
 void CSelectionCaption::updateCaption()
 {
@@ -670,10 +692,6 @@ void CSelectionCaption::update(boost::shared_ptr<RBX::DataModel> model, boost::s
 	if (!selection)
 		updateCaption();
 }
-
-#include "COutputView.h"
-#include "RobloxResource.h"
-#include <atlenc.h>
 
 #define WM_STANDARD_OUT_MESSAGE (WM_USER + 0x65)
 
@@ -829,8 +847,6 @@ LRESULT CStandardOutputView::OnStandardOutMessage(WPARAM, LPARAM)
 	return 0;
 }
 
-#include "CWebToolbox.h"
-
 IMPLEMENT_DYNCREATE(CWebToolbox, CSecureHtmlView)
 
 BEGIN_MESSAGE_MAP(CWebToolbox, CHtmlView)
@@ -940,12 +956,6 @@ void CWebToolbox::showPage(int page)
     url.Format("%s/IDE/ClientToolbox.aspx?Category=%d", static_cast<LPCSTR>(applicationBaseUrl()), page);
     Navigate(static_cast<LPCSTR>(url));
 }
-
-#include "DHTMLWindow.h"
-#include "CContent.h"
-#include "Network/Client.h"
-#include "LuaHtmlBinder.h" // CLuaHtmlView (CHtmlView base, CLuaFunction pointer +0xfc)
-#include "v8datamodel/Workspace.h"
 
 char sDHTMLWindowService[] = "HtmlService";
 
@@ -1168,12 +1178,6 @@ bool DHTMLWindowService::askAddChild(const RBX::Instance* instance) const
 {
 	return dynamic_cast<const DHTMLWindow*>(instance) != 0;
 }
-
-#include "reflection/Metadata.h"
-#include <afxpriv.h>
-#include <shlwapi.h>
-#include "v8xml/SerializerV2.h"
-#include <fstream>
 
 namespace RBX
 {
@@ -1473,11 +1477,6 @@ namespace RBX
 	}
 }
 
-#include "CInsertObjectDialog.h"
-#include "v8datamodel/Selection.h"
-#include "InsertObject.h"
-#include "CameraHistory.h"
-
 InsertService::InsertService(DataModel* dm) : RunStateVerb("Insert Service", dm) {}
 
 // Asks for a class name and checks that it can be created as a service.
@@ -1563,13 +1562,6 @@ bool InsertObject::isEnabled() const
 }
 
 InsertObject::InsertObject(DataModel* dm) : RunStateVerb("Insert Object", dm) {}
-
-#include "v8datamodel/Decal.h"
-#include "v8datamodel/SpecialShape.h"
-#include "util/Sound.h"
-#include "InsertDecal.h"
-#include "util/ImageContent.h"
-#include <afxdlgs.h>
 
 static ContentId registerImageFile(const char* path)
 {

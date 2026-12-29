@@ -11,6 +11,27 @@
 #include "CRobloxDoc.h"
 #include "CRobloxView.h"
 
+#include "LoginRenewer.h"
+#include <boost/bind.hpp>
+#include <boost/thread/xtime.hpp>
+#include <G3D/format.h>
+#include "util/standardout.h"
+#include <guiddef.h>
+#include "CAboutRobloxDialog.h"
+#include "RobloxResource.h"
+#include "VersionInfo.h"
+#include <GLG3D/GLCaps.h>
+#include "CSaveToRobloxDialog.h"
+#include <exdispid.h>
+#include "v8datamodel/GlobalSettings.h"
+#include "v8datamodel/Selection.h"
+#include "v8tree/ServiceFind.h"
+#include "CChildFrame.h"
+#include "CMainFrame.h"
+#include "CRenderSettings.h"
+#include "CMultiPlayerPane.h"
+#include "CChatPrompt.h"
+#include <afxpriv.h>
 // Returns a machine ID hashed from the network adapter names.
 STDMETHODIMP CApp::get_ID(BSTR* pVal)
 {
@@ -401,12 +422,6 @@ CString applicationBaseUrl()
 	return applicationBaseUrlText;
 }
 
-#include "LoginRenewer.h"
-#include <boost/bind.hpp>
-#include <boost/thread/xtime.hpp>
-#include <G3D/format.h>
-#include "util/standardout.h"
-
 CString applicationBaseUrl();
 
 // Returns the keep-alive page URL.
@@ -453,7 +468,6 @@ RBX::worker_thread::work_result renewLogin(std::string url)
 }
 
 // INFERRED name: 00816498-00816558 hold these twelve records in MIDL's order; MIDL names its file <idl>_i.c.
-#include <guiddef.h>
 
 extern "C" const IID IID_IContent = {
     0xd63f927a, 0x1170, 0x4239, {0x9c, 0x1d, 0x06, 0xe8, 0xa6, 0x58, 0xf3, 0x00}};
@@ -479,11 +493,6 @@ extern "C" const IID DIID__IBrowserViewExternalEvents = {
     0xdd754d30, 0x321a, 0x45a2, {0xa4, 0x0c, 0x75, 0x78, 0x3a, 0xfa, 0xbf, 0xab}};
 extern "C" const CLSID CLSID_BrowserViewExternal = {
     0x70ebd57e, 0xfd0d, 0x4032, {0xb0, 0x90, 0x92, 0x44, 0xaa, 0x7d, 0xed, 0x6e}};
-
-#include "CAboutRobloxDialog.h"
-#include "RobloxResource.h"
-#include "VersionInfo.h"
-#include <GLG3D/GLCaps.h>
 
 // Fills the dialog with the version and system information.
 void CAboutRobloxDialog::DoDataExchange(CDataExchange* pDX)
@@ -557,9 +566,6 @@ HRESULT CAboutRobloxDialog::OnClickedButtonOK(IHTMLElement*)
 	return S_OK;
 }
 
-#include "CSaveToRobloxDialog.h"
-#include <exdispid.h>
-
 BEGIN_MESSAGE_MAP(CSaveToRobloxDialog, CRobloxDHtmlDialog)
 END_MESSAGE_MAP()
 BEGIN_EVENTSINK_MAP(CSaveToRobloxDialog, CRobloxDHtmlDialog)
@@ -587,10 +593,6 @@ void CSaveToRobloxDialog::WindowClosing(BOOL, VARIANT_BOOL* cancel)
 	else
 		OnCancel();
 }
-
-#include "v8datamodel/GlobalSettings.h"
-#include "v8datamodel/Selection.h"
-#include "v8tree/ServiceFind.h"
 
 IMPLEMENT_DYNCREATE(CSettingsDialog, CDialog)
 IMPLEMENT_DYNCREATE(CSettingsExplorer, CInstanceExplorer)
@@ -668,10 +670,6 @@ void CSettingsExplorer::onEvent(const RBX::Instance* source, RBX::DescendantRemo
 		RBX::MarshaledListener<RBX::Instance, RBX::DescendantRemoving>::onEvent(source, event);
 }
 
-#include "CChildFrame.h"
-#include "CMainFrame.h"
-#include "CRenderSettings.h"
-
 IMPLEMENT_DYNCREATE(CChildFrame, CMDIChildWnd)
 
 BEGIN_MESSAGE_MAP(CChildFrame, CMDIChildWnd)
@@ -741,10 +739,6 @@ void CRbxChildFrame::OnGetMinMaxInfo(MINMAXINFO* lpMMI)
 		lpMMI->ptMaxTrackSize.y = rect.bottom - rect.top;
 	}
 }
-
-#include "CMultiPlayerPane.h"
-#include "CChatPrompt.h"
-#include <afxpriv.h>
 
 CMultiPlayerPane::CMultiPlayerPane() : chatPrompt(0) {}
 

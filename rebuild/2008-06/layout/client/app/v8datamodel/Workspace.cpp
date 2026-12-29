@@ -29,6 +29,23 @@
 #include "v8tree/InstanceAncestry.h"
 #include "v8kernel/Kernel.h"
 
+#include "v8datamodel/DataModel.h"
+#include "tool/AxisMoveTool.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include <string>
+#include "v8datamodel/Accoutrement.h"
+#include "v8datamodel/HistoryRecord.h"
+#include "v8tree/Instance.h"
+#include "security/SecurityContext.h"
+#include <boost/bind.hpp>
+#include <algorithm>
+#include <deque>
+#include <stdexcept>
+#include "v8datamodel/Lighting.h"
+#include "DHTMLWindowService.h"
+#include "v8datamodel/Decal.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8datamodel/SpecialShape.h"
 namespace RBX
 {
 	static Reflection::BoundFuncDesc<Workspace,
@@ -955,13 +972,7 @@ namespace RBX
 		file->createChildItem<double>("XML Load Time", boost::bind(&Workspace::getXmlLoadTime, workspace));
 		file->createChildItem<double>("Join All Time", boost::bind(&Workspace::getJoinAllTime, workspace));
 	}
-}
 
-#include "v8datamodel/DataModel.h"
-#include "tool/AxisMoveTool.h"
-
-namespace RBX
-{
 	// Toggles the tool: clears it if active, otherwise installs a new one.
 	template <class Tool, class Base>
 	void TToolVerb<Tool, Base>::doIt(IDataState*)
@@ -1053,23 +1064,7 @@ namespace RBX
 	}
 }
 
-#include "v8datamodel/ChangeHistoryService.h"
-
 // INFERRED: names from BoundFuncDesc N=0 registrations at 007f40b0 ("GetCanUndo",
-#include <string>
-#include "v8datamodel/Accoutrement.h"
-#include "v8datamodel/HistoryRecord.h"
-#include "v8tree/Instance.h"
-#include "security/SecurityContext.h"
-#include <boost/bind.hpp>
-#include <algorithm>
-#include <deque>
-#include <stdexcept>
-#include "v8datamodel/Lighting.h"
-#include "DHTMLWindowService.h"
-#include "v8datamodel/Decal.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8datamodel/SpecialShape.h"
 
 // Returns whether undo is possible and the name of the step.
 RBX::Reflection::Tuple RBX::ChangeHistoryService::getCanUndo()

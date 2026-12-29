@@ -14,6 +14,15 @@
 #include "v8world/SpatialHash.h"
 #include "v8world/SimJobStage.h"
 
+#include "v8world/ClumpStage.h"
+#include "v8world/Edge.h"
+#include "v8world/JointStage.h"
+#include "util/RunningAverage.h"
+#include "util/Math.h"
+#include <intrin.h>
+#include "v8world/Ball.h"
+#include "v8world/Block.h"
+#include "v8world/Contact.h"
 namespace RBX
 {
 	static bool inIgnoreGroup(std::set<Primitive*>* ignoreGroup, Primitive* p)
@@ -251,12 +260,7 @@ namespace RBX
 	World::EThrottle World::environmentalThrottle = World::DefaultAuto; // 0097ac54 (.bss, 0)
 	int SpatialHash::gridSize = 8;                                      // 009625ac (.data, initial 8)
 	bool ContactManager::ignoreBool = false;                            // INFERRED: address unknown, zero
-}
 
-#include "v8world/ClumpStage.h"
-
-namespace RBX
-{
 	Kernel& World::getKernel()
 	{
 		return *jointStage->getKernel();
@@ -522,12 +526,7 @@ namespace RBX
 		delete jointStage;
 		delete contactManager;
 	}
-}
 
-#include "v8world/Edge.h"
-
-namespace RBX
-{
 	void IWorldStage::onEdgeAdded(Edge* e)
 	{
 		e->putInPipeline(this);
@@ -544,15 +543,7 @@ namespace RBX
 	{
 		return getDownstreamWS()->getMetric(metricType);
 	}
-}
 
-#include "v8world/JointStage.h"
-#include "util/RunningAverage.h"
-#include "util/Math.h"
-#include <intrin.h>
-
-namespace RBX
-{
 	JointStage::JointStage(IStage* upstream, World* world) : IWorldStage(upstream, new ClumpStage(this, world), world)
 	{
 	}
@@ -774,14 +765,7 @@ namespace RBX
 		}
 		return NULL;
 	}
-}
 
-#include "v8world/Ball.h"
-#include "v8world/Block.h"
-#include "v8world/Contact.h"
-
-namespace RBX
-{
 	// True if this pair already covers the same bodies and features.
 	inline bool GeoPair::match(Body* _b0, Body* _b1, GeoPairType _pairType, int id0, int id1)
 	{

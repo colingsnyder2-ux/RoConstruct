@@ -11,6 +11,22 @@
 #include "util/RunStateOwner.h"
 #include "v8tree/ServiceFind.h"
 
+#include "gui/HealthHud.h"
+#include "v8datamodel/Visit.h"
+#include "humanoid/Humanoid.h"
+#include "gui/Widget.h"
+#include "gui/WidgetMenuItem.h"
+#include "gui/ArrowPanel.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Workspace.h"
+#include "gui/EquationDisplay.h"
+#include "Network/Client.h"
+#include "gui/WidgetChat.h"
+#include "util/Sound.h"
+#include "gui/GuiBuilder.h"
+#include "gui/ChatOutput.h"
+#include "v8datamodel/SafeChat.h"
+#include "v8datamodel/GameSettings.h"
 namespace RBX
 {
 	ScoreHud::~ScoreHud() {}
@@ -335,14 +351,7 @@ namespace RBX
 				board.data[i][0].resize(16);
 		}
 	}
-}
 
-#include "gui/HealthHud.h"
-#include "v8datamodel/Visit.h"
-#include "humanoid/Humanoid.h"
-
-namespace RBX
-{
 	HealthHud::HealthHud()
 	{
 		setGuiSize(G3D::Vector2(10.0f, 100.0f));
@@ -381,15 +390,10 @@ namespace RBX
 			}
 		}
 	}
-}
 
 // thiscall helper at 0x452b40, declared per the fixed convention.
 // INFERRED: the return type is a pointer-sized value.
 
-#include "gui/Widget.h"
-
-namespace RBX
-{
 	GuiResponse Widget::processMouse(const GuiEvent& event)
 	{
 		bool inWidget = getMyRect().pointInRect(event.mousePosition);
@@ -531,12 +535,7 @@ namespace RBX
 			    G3D::Color4(0.5f, 0.5f, 0.5f, 0.25f), Adorn::XALIGN_LEFT);
 		}
 	}
-}
 
-#include "gui/WidgetMenuItem.h"
-
-namespace RBX
-{
 	MenuItem::MenuItem(Verb* verb, const std::string& title) : VerbWidget(verb)
 	{
 		setName(title);
@@ -563,14 +562,7 @@ namespace RBX
 			label2d(adorn, accelerator, isEnabled() ? GuiItem::menuEnabledFill() : GuiItem::menuDisabledFill(),
 			    G3D::Color4::clear(), Adorn::XALIGN_RIGHT);
 	}
-}
 
-#include "gui/ArrowPanel.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Workspace.h"
-
-namespace RBX
-{
 	inline const Name& Verb::getName() const
 	{
 		return name;
@@ -726,17 +718,7 @@ namespace RBX
 			break;
 		}
 	}
-}
 
-#include "gui/EquationDisplay.h"
-#include "Network/Client.h"
-#include "gui/WidgetChat.h"
-#include "util/Sound.h"
-#include "gui/GuiBuilder.h"
-#include "gui/ChatOutput.h"
-
-namespace RBX
-{
 	UnifiedWidget::UnifiedWidget()
 	{
 		init();
@@ -1136,13 +1118,7 @@ namespace RBX
 	{
 		setGuiSize(G3D::Vector2(a, b));
 	}
-}
 
-#include "v8datamodel/SafeChat.h"
-#include "v8datamodel/GameSettings.h"
-
-namespace RBX
-{
 	// Draws each chat line, user name then message, stacked upward from the panel's bottom.
 	void ChatOutput::render2d(Adorn* adorn)
 	{

@@ -4,6 +4,9 @@
 #include "v8datamodel/PartInstance.h"
 #include "util/SurfaceTypeType.h"
 
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/UserController.h"
+#include "v8tree/ServiceFind.h"
 namespace RBX
 {
 	namespace Reflection
@@ -570,14 +573,7 @@ namespace RBX
 	{
 		return Reflection::EnumDesc<Controller::InputType>::singleton().convertToString(value);
 	}
-}
 
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/UserController.h"
-#include "v8tree/ServiceFind.h"
-
-namespace RBX
-{
 	extern const char sPVInstance[] = "PVInstance";
 
 	Reflection::PropDescriptor<PVInstance, G3D::CoordinateFrame> desc_CoordFrame(

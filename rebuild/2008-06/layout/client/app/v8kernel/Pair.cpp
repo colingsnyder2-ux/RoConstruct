@@ -4,6 +4,8 @@
 #include "v8kernel/Pair.h"
 #include "v8kernel/SimBodyForce.h"
 
+#include "v8kernel/Point.h"
+#include "v8kernel/Body.h"
 namespace RBX
 {
 	// Starts with no bodies or offsets.
@@ -177,12 +179,7 @@ namespace RBX
 			_params.length = 0.0f;
 		}
 	}
-}
 
-#include "v8kernel/Point.h"
-
-namespace RBX
-{
 	void Point::forceToBody()
 	{
 		body->accumulateForce(force, worldPos);
@@ -208,12 +205,7 @@ namespace RBX
 	      force(0, 0, 0)
 	{
 	}
-}
 
-#include "v8kernel/Body.h"
-
-namespace RBX
-{
 	Cofm::Cofm(Body* body) : body(body), dirty(true), cofmInBody(G3D::Vector3(0.0f, 0.0f, 0.0f)) {}
 
 	const float Cofm::getMass() const

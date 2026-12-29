@@ -4,6 +4,15 @@
 #include "ViewNew/BrickMeshCache.h"
 #include "GlobalSettingsValues.h"
 
+#include "rbxview/ViewNewPartMeshTables.h"
+#include "ViewNew/SphereMesh.h"
+#include "ViewNew/CylinderMesh.h"
+#include "ViewNew/HeadMesh.h"
+#include "ViewNew/WedgeMesh.h"
+#include "ViewNew/TorsoMesh.h"
+#include "ViewNew/PBBMesh.h"
+#include "ViewNew/MeshFactoryCache.h"
+#include "util/ContentProvider.h"
 // 0094065c (INFERRED name): a second bevel switch set together with useBevels.
 bool bevelsRequested = true;
 
@@ -872,25 +881,10 @@ namespace RBX
 			}
 			return thisMesh;
 		}
-	}
-}
 
 // INFERRED: table names from the updateMesh call-site order (torso, left/right arm, left/right leg); data identical to
 // exe.
-#include "rbxview/ViewNewPartMeshTables.h"
-#include "ViewNew/SphereMesh.h"
-#include "ViewNew/CylinderMesh.h"
-#include "ViewNew/HeadMesh.h"
-#include "ViewNew/WedgeMesh.h"
-#include "ViewNew/TorsoMesh.h"
-#include "ViewNew/PBBMesh.h"
-#include "ViewNew/MeshFactoryCache.h"
-#include "util/ContentProvider.h"
 
-namespace RBX
-{
-	namespace ViewNew
-	{
 		const float atlasRects[72] = {0.333333343f, 0.0f, 0.166666672f, 0.333333343f, 0.0f, 0.333333343f, 0.333333343f,
 		    0.333333343f, 0.5f, 0.0f, 0.166666672f, 0.333333343f, 0.666666687f, 0.0f, 0.333333343f, 0.333333343f, 0.0f,
 		    0.166666672f, 0.333333343f, 0.166666672f, 0.0f, 0.0f, 0.333333343f, 0.166666672f, 0.333333343f,

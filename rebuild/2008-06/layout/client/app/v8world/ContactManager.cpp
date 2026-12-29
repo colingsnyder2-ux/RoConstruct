@@ -7,6 +7,11 @@
 #include "v8world/World.h"
 #include "v8world/SpatialHash.h"
 
+#include "v8kernel/Body.h"
+#include "v8world/Joint.h"
+#include "v8world/SleepStage.h"
+#include "v8world/IMoving.h"
+#include "util/StlExtra.h"
 namespace RBX
 {
 	// Creates the contact type matching the two geometry shapes.
@@ -325,16 +330,7 @@ namespace RBX
 	{
 		spatialHash->onPrimitivesExtentsChanged(primitives);
 	}
-}
 
-#include "v8kernel/Body.h"
-#include "v8world/Joint.h"
-#include "v8world/SleepStage.h"
-#include "v8world/IMoving.h"
-#include "util/StlExtra.h"
-
-namespace RBX
-{
 	SleepInfo::SleepInfo() : state(Sim::WAKE_PENDING), sleepCount(0) {}
 
 	SleepInfo::~SleepInfo() {}

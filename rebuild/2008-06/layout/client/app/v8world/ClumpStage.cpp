@@ -8,6 +8,12 @@
 #include "v8world/CleanStage.h"
 #include "v8world/JointStage.h"
 
+#include "v8world/AssemblyStage.h"
+#include "v8world/SimJobStage.h"
+#include "v8world/Edge.h"
+#include "v8world/AssemblyLayout.h"
+#include "v8kernel/Kernel.h"
+#include "v8world/IMoving.h"
 namespace RBX
 {
 	Joint* getJoint(Primitive* p, Joint::JointType jointType);
@@ -176,12 +182,7 @@ namespace RBX
 		if (edge->getPrimitive(0) && edge->getPrimitive(1) && edge->getPrimitive(0) != edge->getPrimitive(1))
 			static_cast<IWorldStage*>(getDownstream())->onEdgeAdded(edge);
 	}
-}
 
-#include "v8world/AssemblyStage.h"
-
-namespace RBX
-{
 	IStage::StageType AssemblyStage::getStageType()
 	{
 		return ASSEMBLY_STAGE;
@@ -274,15 +275,7 @@ namespace RBX
 
 		e->removeFromStage(this);
 	}
-}
 
-#include "v8world/SimJobStage.h"
-#include "v8world/Edge.h"
-#include "v8world/AssemblyLayout.h"
-#include "v8kernel/Kernel.h"
-
-namespace RBX
-{
 	IStage::StageType SimJobStage::getStageType()
 	{
 		return SIMJOB_STAGE;
@@ -368,12 +361,7 @@ namespace RBX
 	}
 
 		SimJobStage::SimJobStage(IStage* upstream, World* world) : IWorldStage(upstream, new Kernel(this), world) {}
-}
 
-#include "v8world/IMoving.h"
-
-namespace RBX
-{
 	IMovingManager::~IMovingManager() {}
 
 	IMoving::IMoving() : iMovingManager(NULL), stepsToSleep(0) {}

@@ -13,6 +13,17 @@
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
 
+#include "ViewNew/PBBMesh.h"
+#include "ViewNew/QuadVolumeFace.h"
+#include "ViewNew/BrickMesh.h"
+#include "util/Face.h"
+#include "util/Math.h"
+#include "util/Rect.h"
+#include "tool/DragUtilities.h"
+#include "tool/Dragger.h"
+#include "v8datamodel/MouseCommand.h"
+#include "v8world/ContactManager.h"
+#include "util/IndexBox.h"
 char sStockSound[] = "StockSound";
 
 class StockSound : public RBX::DescribedCreatable<StockSound, RBX::Soundscape::SoundChannel, sStockSound>
@@ -1114,12 +1125,6 @@ void SoundServiceStatsItem::update()
 	}
 }
 
-#include "ViewNew/PBBMesh.h"
-#include "ViewNew/QuadVolumeFace.h"
-#include "ViewNew/BrickMesh.h"
-#include "util/Face.h"
-#include "util/Math.h"
-
 namespace RBX
 {
 	namespace ViewNew
@@ -1410,12 +1415,7 @@ namespace RBX
 		}
 		return face;
 	}
-}
 
-#include "util/Rect.h"
-
-namespace RBX
-{
 	G3D::Vector2 Rect::positionPoint(Location xLocation, Location yLocation) const
 	{
 		G3D::Vector2 point = center();
@@ -1516,15 +1516,7 @@ namespace RBX
 		high.x = std::max(high.x, other.high.x);
 		high.y = std::max(high.y, other.high.y);
 	}
-}
 
-#include "tool/DragUtilities.h"
-#include "tool/Dragger.h"
-#include "v8datamodel/MouseCommand.h"
-#include "v8world/ContactManager.h"
-
-namespace RBX
-{
 	// Returns the box face nearest to a point.
 	NormalId Extents::closestFace(const G3D::Vector3& point)
 	{
@@ -1793,12 +1785,7 @@ namespace RBX
 
 		return vv(minC, maxC);
 	}
-}
 
-#include "util/IndexBox.h"
-
-namespace RBX
-{
 	const float IndexBox::INDEXBOX_FACE_TO_NORMAL[6][3] = {{1.0f, 0.0f, 0.0f}, {0.0f, 1.0f, 0.0f}, {0.0f, 0.0f, 1.0f},
 	    {-1.0f, 0.0f, 0.0f}, {0.0f, -1.0f, 0.0f}, {0.0f, 0.0f, -1.0f}};
 

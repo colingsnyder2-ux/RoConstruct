@@ -6,6 +6,23 @@
 #include "util/Sound.h"
 #include "script/LuaEnumBridge.h"
 
+#include "v8datamodel/Clothing.h"
+#include "v8datamodel/Accoutrement.h"
+#include "v8datamodel/Lighting.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/DebrisService.h"
+#include "v8datamodel/SpawnerService.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "v8datamodel/LocalBackpack.h"
+#include "v8datamodel/Teams.h"
+#include "script/ScriptContext.h"
+#include "v8datamodel/UserController.h"
+#include "v8datamodel/GeometryService.h"
+#include "v8datamodel/Visit.h"
+#include "v8datamodel/FlagStandService.h"
+#include "v8datamodel/PhysicsService.h"
+#include "v8tree/ServiceFind.h"
+#include "StandardVerbs.h"
 namespace boost
 {
 	template <>
@@ -572,23 +589,6 @@ namespace RBX
 	}
 }
 
-#include "v8datamodel/Clothing.h"
-#include "v8datamodel/Accoutrement.h"
-#include "v8datamodel/Lighting.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/DebrisService.h"
-#include "v8datamodel/SpawnerService.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/LocalBackpack.h"
-#include "v8datamodel/Teams.h"
-#include "script/ScriptContext.h"
-#include "v8datamodel/UserController.h"
-#include "v8datamodel/GeometryService.h"
-#include "v8datamodel/Visit.h"
-#include "v8datamodel/FlagStandService.h"
-#include "v8datamodel/PhysicsService.h"
-#include "v8tree/ServiceFind.h"
-
 // Returns the registered service with a class name, or null.
 boost::shared_ptr<RBX::Instance> RBX::ServiceProvider::findServiceByClassName(const Name& name) const
 {
@@ -744,12 +744,7 @@ namespace RBX
 	Reflection::BoundFuncDesc<ServiceProvider, boost::shared_ptr<Instance>(std::string), 1>
 	    ServiceProvider::func_GetService(&ServiceProvider::findServiceByClassNameString, "GetService", "name",
 	        Reflection::FunctionDescriptor::NeedTrustedCaller);
-}
 
-#include "StandardVerbs.h"
-
-namespace RBX
-{
 	// Deletes all registered verbs.
 	VerbContainer::~VerbContainer()
 	{

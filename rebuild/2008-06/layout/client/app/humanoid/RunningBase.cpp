@@ -5,6 +5,9 @@
 #include "v8world/Primitive.h"
 #include "humanoid/Humanoid.h"
 
+#include <math.h>
+#include "v8datamodel/PartInstance.h"
+#include "humanoid/HumanoidStates2.h"
 namespace RBX
 {
 	namespace HUMAN
@@ -142,16 +145,7 @@ namespace RBX
 				}
 			}
 		}
-	}
-}
 
-#include <math.h>
-#include "v8datamodel/PartInstance.h"
-
-namespace RBX
-{
-	namespace HUMAN
-	{
 		// Computes a damped corrective torque from torso tilt and spin and applies it to the root body.
 		void Balancing::onComputeForce(float)
 		{
@@ -187,17 +181,10 @@ namespace RBX
 			addedTorque -= torque;
 			root->accumulateTorque(addedTorque);
 		}
-	}
-}
 
 // INFERRED: a separate file in the original; Jumping (00667c40, 00667a40) calls both of these small bodies instead of
 // inlining them.
-#include "humanoid/HumanoidStates2.h"
 
-namespace RBX
-{
-	namespace HUMAN
-	{
 		const char sFlying[] = "Flying";
 
 		Flying::Flying(Humanoid* humanoid) : Base(humanoid, 300.0f, 50.0f) {}

@@ -1,9 +1,18 @@
 // HeadMesh.cpp
 // Builds the rounded head shape mesh.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-// INFERRED: buildFace EndcapTransform spelling at004ff1e0; unique714B body and original references verified.
 #include "ViewNew/HeadMesh.h"
 #include "ViewNew/QuadVolumeFace.h"
+#include "ViewNew/CylinderMesh.h"
+#include "ViewNew/TorsoMesh.h"
+#include "util/GuidRegistry.h"
+#include "ViewNew/SphereMesh.h"
+#include "ViewNew/FileMesh.h"
+#include "ViewNew/PBBMesh.h"
+#include "ViewNew/BrickMeshCache.h"
+#include "RenderLib/ViewBase.h"
+#include "ViewNew/BevelMesh.h"
+// INFERRED: buildFace EndcapTransform spelling at004ff1e0; unique714B body and original references verified.
 
 namespace RBX
 {
@@ -165,15 +174,7 @@ namespace RBX
 			builder.textureScale = mapToUvw_Legacy(size, textureFace).xy() * 2.0f / studsPerTile;
 			builder.buildFace(textureFace, LevelBuilder::Decal);
 		}
-	}
-}
 
-#include "ViewNew/CylinderMesh.h"
-
-namespace RBX
-{
-	namespace ViewNew
-	{
 		// Squeezes a square grid vertex into a disc for the cylinder end caps.
 		static void EndcapTransform(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex,
 		    const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
@@ -280,16 +281,7 @@ namespace RBX
 
 			builder.buildFace(textureFace, LevelBuilder::Decal);
 		}
-	}
-}
 
-#include "ViewNew/TorsoMesh.h"
-#include "util/GuidRegistry.h"
-
-namespace RBX
-{
-	namespace ViewNew
-	{
 		class DeformFrontBack
 		{
 			const float inset;
@@ -505,15 +497,7 @@ namespace RBX
 
 			builder.buildFace(textureFace, LevelBuilder::Decal);
 		}
-	}
-}
 
-#include "ViewNew/SphereMesh.h"
-
-namespace RBX
-{
-	namespace ViewNew
-	{
 		// Pushes each vertex out onto the sphere and sets its normal.
 		static void SphereTransform(G3D::Vector3& vertex, G3D::Vector3& normal, G3D::Vector2& tex,
 		    const G3D::Vector3& radius, const G3D::Vector2int16& ivertex)
@@ -601,15 +585,7 @@ namespace RBX
 
 			builder.buildFace(textureFace, LevelBuilder::Decal);
 		}
-	}
-}
 
-#include "ViewNew/FileMesh.h"
-
-namespace RBX
-{
-	namespace ViewNew
-	{
 		// Fetches and parses a mesh file, scaling its vertices; returns false on failure.
 		bool FileMesh::loadFromMeshFile(ContentProvider* provider, const G3D::Vector3& scale, MeshId meshFile)
 		{
@@ -672,17 +648,7 @@ namespace RBX
 			else
 				return mesh;
 		}
-	}
-}
 
-#include "ViewNew/PBBMesh.h"
-#include "ViewNew/BrickMeshCache.h"
-#include "RenderLib/ViewBase.h"
-
-namespace RBX
-{
-	namespace ViewNew
-	{
 		// Builds the full box mesh with surface types, plus a shadow box when shadows are on.
 		PBBMesh::PBBMesh(const G3D::Vector3& size, RenderSurfaceTypes surfaceTypes)
 		{
@@ -721,15 +687,7 @@ namespace RBX
 			builder.textureScale = mapToUvw_Legacy(size, textureFace).xy() * 2.0f / studsPerTile;
 			builder.buildFace(textureFace, LevelBuilder::Decal);
 		}
-	}
-}
 
-#include "ViewNew/BevelMesh.h"
-
-namespace RBX
-{
-	namespace ViewNew
-	{
 		// Builds the faces, then adds edge quads and corner triangles when the box is bevelled.
 		void BevelMesh::Builder::build(Purpose purpose)
 		{

@@ -20,6 +20,12 @@
 #include "ApplicationBaseUrl.h"
 #include "v8tree/ServiceFind.h"
 
+#include "util/MarshalWindow.h"
+#include "util/EventDataBase.h"
+#include <map>
+#include "CFileVersionInfo.h"
+#include "VersionInfo.h"
+#include "RBXImage.h"
 inline const RBX::Name& RBX::Verb::getName() const
 {
 	return name;
@@ -566,14 +572,7 @@ namespace RBX
 		template void MemberDescriptorContainer<FunctionDescriptor>::mergeMembers(
 		    const MemberDescriptorContainer<FunctionDescriptor>*);
 	}
-}
 
-#include "util/MarshalWindow.h"
-#include "util/EventDataBase.h"
-#include <map>
-
-namespace RBX
-{
 	CMarshalWindow::CMarshalWindow(DWORD thread) : references(0)
 	{
 		threadId = thread;
@@ -659,9 +658,6 @@ namespace RBX
 }
 
 #pragma float_control(pop)
-
-#include "CFileVersionInfo.h"
-#include "VersionInfo.h"
 
 // Frees the loaded version data.
 void CFileVersionInfo::Reset()
@@ -827,8 +823,6 @@ CString CVersionInfo::GetFileVersionAsString()
 	CString key("FileVersion");
 	return GetValue(key);
 }
-
-#include "RBXImage.h"
 
 // Initialises an empty image.
 RBXImage::RBXImage() throw()

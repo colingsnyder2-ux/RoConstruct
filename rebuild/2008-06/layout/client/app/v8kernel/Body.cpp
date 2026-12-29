@@ -5,6 +5,10 @@
 #include "util/Controller.h"
 #include "reflection/enumconverter.h"
 
+#include "v8kernel/Constants.h"
+#include "util/Math.h"
+#include <G3D/Vector3int16.h>
+#include "v8kernel/Connector.h"
 namespace RBX
 {
 	Body* Body::worldBody;
@@ -339,10 +343,6 @@ int RBX::Body::getDepth() const
 	return 1;
 }
 
-#include "v8kernel/Constants.h"
-#include "util/Math.h"
-#include <G3D/Vector3int16.h>
-
 namespace RBX
 {
 	__forceinline G3D::Vector3 getClippedSortedSize(const G3D::Vector3& v)
@@ -562,12 +562,7 @@ namespace RBX
 	{
 		return 240;
 	}
-}
 
-#include "v8kernel/Connector.h"
-
-namespace RBX
-{
 	// Applies spring force between two points and breaks past the force limit.
 	void PointToPointBreakConnector::computeForce(const float dt, bool throttling)
 	{

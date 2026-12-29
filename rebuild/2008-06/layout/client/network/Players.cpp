@@ -19,6 +19,8 @@
 #include "util/GuidItemRegistry.h"
 #include "v8tree/ServiceFind.h"
 
+#include "Network/CrashReporter.h"
+#include "Network/NetworkSettings.h"
 namespace RBX
 {
 	namespace Network
@@ -537,7 +539,6 @@ namespace RBX
 }
 
 // INFERRED: the dummy filter follows the disassembly; no original source.
-#include "Network/CrashReporter.h"
 
 bool WriteFileWithDirectories(const char* path, char* data, unsigned dataLength);
 void AddSlash(char* input);
@@ -644,8 +645,6 @@ void CrashReporter::Start()
 }
 
 CrashReporter* CrashReporter::singleton = 0;
-
-#include "Network/NetworkSettings.h"
 
 namespace RBX
 {

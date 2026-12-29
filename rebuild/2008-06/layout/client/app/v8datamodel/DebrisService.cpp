@@ -5,6 +5,60 @@
 #include "v8datamodel/TimerService.h"
 #include "v8tree/ServiceFind.h"
 
+#include "humanoid/Humanoid.h"
+#include "v8datamodel/SpawnLocation.h"
+#include "v8datamodel/GeometryService.h"
+#include "v8datamodel/Workspace.h"
+#include "v8datamodel/PartInstance.h"
+#include "v8world/ContactManager.h"
+#include "v8datamodel/Filters.h"
+#include "v8datamodel/PhysicsService.h"
+#include "v8datamodel/Stats.h"
+#include "util/Log.h"
+#include "util/Profiling.h"
+#include "script/Script.h"
+#include "GlobalSettingsValues.h"
+#include "v8datamodel/ForceField.h"
+#include "AppDraw/Draw.h"
+#include "v8datamodel/Message.h"
+#include "util/Rect.h"
+#include "Network/Players.h"
+#include "gui/GuiBuilder.h"
+#include "v8xml/XmlSerializer.h"
+#include "ContentPaths.h"
+#include <boost/algorithm/string/trim.hpp>
+#include "v8datamodel/Flag.h"
+#include "v8datamodel/FlagStand.h"
+#include "v8datamodel/FlagStandService.h"
+#include "v8datamodel/Sparkles.h"
+#include "tool/Dragger.h"
+#include "tool/MegaDragger.h"
+#include "tool/DragUtilities.h"
+#include "v8datamodel/Teams.h"
+#include "v8datamodel/Backpack.h"
+#include "v8datamodel/Tool.h"
+#include "v8datamodel/Lighting.h"
+#include "v8datamodel/Sky.h"
+#include "v8datamodel/Decal.h"
+#include "CameraHistory.h"
+#include "StandardVerbs.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Selection.h"
+#include "util/Sound.h"
+#include "NativeCameraCommands.h"
+#include "gui/Gui.h"
+#include "v8xml/SerializerV2.h"
+#include "v8datamodel/Feature.h"
+#include "v8datamodel/Hopper.h"
+#include "v8datamodel/ToolsPart.h"
+#include "v8datamodel/Rocket.h"
+#include "v8kernel/Kernel.h"
+#include "v8kernel/SimBodyForce.h"
+#include "v8datamodel/JointInstance.h"
+#include "v8world/Joint.h"
+#include "v8datamodel/JointsService.h"
+#include "v8datamodel/ModelInstance.h"
+#include "v8tree/InstanceAncestry.h"
 namespace RBX
 {
 	char sDebrisService[] = "Debris";
@@ -81,13 +135,7 @@ namespace RBX
 
 		timer = ServiceProvider::create<TimerService>(newProvider);
 	}
-}
 
-#include "humanoid/Humanoid.h"
-#include "v8datamodel/SpawnLocation.h"
-
-namespace RBX
-{
 	char sTimerService[] = "Timer"; // the 2008 class name is "Timer"
 
 	TimerService::TimerService() {}
@@ -149,16 +197,7 @@ namespace RBX
 		runService = shared_from(ServiceProvider::create<RunService>(newProvider));
 		Notifier<RunService, Heartbeat>::connect(runService, this);
 	}
-}
 
-#include "v8datamodel/GeometryService.h"
-#include "v8datamodel/Workspace.h"
-#include "v8datamodel/PartInstance.h"
-#include "v8world/ContactManager.h"
-#include "v8datamodel/Filters.h"
-
-namespace RBX
-{
 	char sGeometryService[] =
 	    "Geometry";
 
@@ -200,12 +239,7 @@ namespace RBX
 
 		return hitPoint;
 	}
-}
 
-#include "v8datamodel/PhysicsService.h"
-
-namespace RBX
-{
 	const char sPhysicsService[] = "PhysicsService";
 
 	Reflection::SignalDesc<PhysicsService, void(boost::shared_ptr<Instance>)> PhysicsService::eventAdded(
@@ -254,16 +288,7 @@ namespace RBX
 			Notifier<World, AssemblyPhysicsOff>::connect(world, this);
 		}
 	}
-}
 
-#include "v8datamodel/Stats.h"
-#include "util/Log.h"
-#include "util/Profiling.h"
-#include "script/Script.h"
-#include "GlobalSettingsValues.h"
-
-namespace RBX
-{
 	namespace Stats
 	{
 		// Creates a named child item.
@@ -466,13 +491,7 @@ namespace RBX
 	{
 		template Item* Item::createBoundChildItem<unsigned int>(const char*, const unsigned int&);
 	}
-}
 
-#include "v8datamodel/ForceField.h"
-#include "AppDraw/Draw.h"
-
-namespace RBX
-{
 	char sForceField[] = "ForceField"; // 0095c3a8 (.data; doDeclare 005bf9c0, classDescriptor 005c0400)
 
 	// ForceField class descriptor.
@@ -552,14 +571,7 @@ namespace RBX
 
 		rendered = true;
 	}
-}
 
-#include "v8datamodel/Message.h"
-#include "util/Rect.h"
-#include "Network/Players.h"
-
-namespace RBX
-{
 	char sMessage[] = "Message";
 	char sHint[] = "Hint";
 
@@ -638,11 +650,6 @@ namespace RBX
 		}
 	}
 }
-
-#include "gui/GuiBuilder.h"
-#include "v8xml/XmlSerializer.h"
-#include "ContentPaths.h"
-#include <boost/algorithm/string/trim.hpp>
 
 static const RBX::Name& utterance = RBX::Name::declare("utterance", -1);
 
@@ -731,14 +738,7 @@ namespace RBX
 		boost::call_once(SafeChat_singleton, once_SafeChat_singleton);
 		return *sing;
 	}
-}
 
-#include "v8datamodel/Flag.h"
-#include "v8datamodel/FlagStand.h"
-#include "v8datamodel/FlagStandService.h"
-
-namespace RBX
-{
 	// Stores a fresh clone and reschedules itself while the flag has no children.
 	void Flag::doUglyPeriodicCloneHack()
 	{
@@ -854,35 +854,16 @@ namespace RBX
 			}
 		}
 	}
-}
 
 // INFERRED: BoundProp<TextureId,1> at 0x97bf20 (vptr +0, owned pointer +0x18), reset to vtable 0x80b730; raw extern
 // slots, no header declares it.
 
 // INFERRED: walks parent chain to first ancestor castable to FoundNode, returns fn_0045de20(it)
 
-#include "v8datamodel/Sparkles.h"
-
-namespace RBX
-{
 	Effect::Effect() {}
 
 	Effect::~Effect() {}
-}
 
-#include "tool/Dragger.h"
-#include "tool/MegaDragger.h"
-#include "tool/DragUtilities.h"
-#include "v8datamodel/Teams.h"
-#include "v8datamodel/Backpack.h"
-#include "v8datamodel/Tool.h"
-#include "v8datamodel/Lighting.h"
-#include "v8datamodel/Sky.h"
-#include "v8datamodel/Decal.h"
-#include "CameraHistory.h"
-
-namespace RBX
-{
 	char sRootInstance[] = "RootInstance";
 
 	RootInstance::~RootInstance() {}
@@ -1227,20 +1208,7 @@ namespace RBX
 	      world(new World())
 	{
 	}
-}
 
-#include "StandardVerbs.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Selection.h"
-#include "util/Sound.h"
-#include "NativeCameraCommands.h"
-#include "gui/Gui.h"
-#include "v8xml/SerializerV2.h"
-#include "v8datamodel/Feature.h"
-#include "v8datamodel/Hopper.h"
-
-namespace RBX
-{
 	inline const G3D::Rect2D& RootInstance::getViewPort()
 	{
 		return viewPort;
@@ -2323,12 +2291,7 @@ namespace RBX
 		if (starter)
 			starter->removeAllChildren();
 	}
-}
 
-#include "v8datamodel/ToolsPart.h"
-
-namespace RBX
-{
 	char sFillTool[] = "Fill";
 	char sDropperTool[] = "Dropper";
 	char sModelSetPrimaryPartTool[] = "ModelSetPrimaryPart";
@@ -2402,14 +2365,7 @@ namespace RBX
 	FillToolColor::FillToolColor() {}
 
 	FillToolColor FillTool::color;
-}
 
-#include "v8datamodel/Rocket.h"
-#include "v8kernel/Kernel.h"
-#include "v8kernel/SimBodyForce.h"
-
-namespace RBX
-{
 	char sBodyPosition[] = "BodyPosition";
 	char sBodyVelocity[] = "BodyVelocity";
 	char sBodyGyro[] = "BodyGyro";
@@ -2867,13 +2823,7 @@ namespace RBX
 			raisePropertyChanged(Rocket::prop_Target);
 		}
 	}
-}
 
-#include "v8datamodel/JointInstance.h"
-#include "v8world/Joint.h"
-
-namespace RBX
-{
 	const char sWeld[] = "Weld";
 
 	const char sRotateP[] = "RotateP";
@@ -3162,12 +3112,7 @@ namespace RBX
 	{
 		return joint->getJointCoord(1);
 	}
-}
 
-#include "v8datamodel/JointsService.h"
-
-namespace RBX
-{
 	// no assertion code in 2008; the owner is cast back to its JointInstance and unparented.
 	void JointsService::onEvent(const World* source, AutoDestroy event)
 	{
@@ -3246,13 +3191,7 @@ namespace RBX
 	}
 
 	// ServiceProvider find (unsplit; uses explicit name since JointsService is NonFactoryProduct<Instance,NULL>)
-}
 
-#include "v8datamodel/ModelInstance.h"
-#include "v8tree/InstanceAncestry.h"
-
-namespace RBX
-{
 	bool Unlocked::unlocked(const Primitive* testMe)
 	{
 		return !PartInstance::fromPrimitiveConst(testMe)->getPartLocked();

@@ -10,6 +10,20 @@
 #include <OgreCamera.h>
 #include <OgreTechnique.h>
 
+#include "OgreRbx/RbxSky.h"
+#include <OgreSceneManager.h>
+#include <OgreBillboardSet.h>
+#include <OgreBillboard.h>
+#include <OgreManualObject.h>
+#include <OgreMaterialManager.h>
+#include <OgreTextureManager.h>
+#include <OgreMeshManager.h>
+#include <OgreSubMesh.h>
+#include <OgreStringConverter.h>
+#include <OgreViewport.h>
+#include <G3D/BinaryInput.h>
+#include <G3D/fileutils.h>
+#include <GLG3D/LightingParameters.h>
 namespace Ogre
 {
 	// INFERRED spelling and derived argument.
@@ -479,21 +493,6 @@ void Ogre::RbxEntity::mergeBounds(Ogre::AxisAlignedBox box)
 {
 	mBounds = box;
 }
-
-#include "OgreRbx/RbxSky.h"
-#include <OgreSceneManager.h>
-#include <OgreBillboardSet.h>
-#include <OgreBillboard.h>
-#include <OgreManualObject.h>
-#include <OgreMaterialManager.h>
-#include <OgreTextureManager.h>
-#include <OgreMeshManager.h>
-#include <OgreSubMesh.h>
-#include <OgreStringConverter.h>
-#include <OgreViewport.h>
-#include <G3D/BinaryInput.h>
-#include <G3D/fileutils.h>
-#include <GLG3D/LightingParameters.h>
 
 namespace Ogre
 {

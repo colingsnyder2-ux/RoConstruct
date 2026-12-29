@@ -18,6 +18,9 @@
 #include "v8tree/ServiceFind.h"
 #include "v8tree/InstanceAncestry.h"
 
+#include "CInstanceExplorer.h"
+#include "v8datamodel/GlobalSettings.h"
+#include "ActiveDocView.h"
 using RBX::ScopedAssign;
 
 // Returns the class's sort order in the explorer.
@@ -984,11 +987,6 @@ namespace RBX
 		return std::find(selection->begin(), selection->end(), shared_from(instance)) != selection->end();
 	}
 }
-
-#include "CInstanceExplorer.h"
-
-#include "v8datamodel/GlobalSettings.h"
-#include "ActiveDocView.h"
 
 IMPLEMENT_DYNCREATE(CInstanceExplorer, CXTPReportView)
 

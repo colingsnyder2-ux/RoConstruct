@@ -7,6 +7,20 @@
 #include "AuthoringSettings.h"
 #include "CClassImages.h"
 
+#include "CRobloxReportView.h"
+#include "v8datamodel/DataModel.h"
+#include "v8datamodel/Stats.h"
+#include "util/RunStateOwner.h"
+#include "CRobloxDoc.h"
+#include "CRobloxReportSubViews.h"
+#include "ActiveDocument.h"
+#include "v8tree/ServiceFind.h"
+#include "CSecureHtmlView.h"
+#include <mshtmdid.h>
+#include <atlutil.h>
+#include "util/Http.h"
+#include <G3D/format.h>
+#include "ApplicationBaseUrl.h"
 IMPLEMENT_DYNCREATE(CDeclarationView, CHtmlView)
 
 BEGIN_MESSAGE_MAP(CDeclarationView, CHtmlView)
@@ -588,15 +602,6 @@ CClassImages::CClassImages()
 
 CClassImages::~CClassImages() {}
 
-#include "CRobloxReportView.h"
-#include "v8datamodel/DataModel.h"
-#include "v8datamodel/Stats.h"
-#include "util/RunStateOwner.h"
-#include "CRobloxDoc.h"
-#include "CRobloxReportSubViews.h"
-#include "ActiveDocument.h"
-#include "v8tree/ServiceFind.h"
-
 IMPLEMENT_DYNAMIC(CRobloxReportView, CXTPReportView)
 
 BEGIN_MESSAGE_MAP(CRobloxReportView, CXTPReportView)
@@ -913,13 +918,6 @@ void CRobloxReportPaneView::update(boost::shared_ptr<RBX::DataModel> current, bo
 {
 	setDataModel(current);
 }
-
-#include "CSecureHtmlView.h"
-#include <mshtmdid.h>
-#include <atlutil.h>
-#include "util/Http.h"
-#include <G3D/format.h>
-#include "ApplicationBaseUrl.h"
 
 HRESULT __cdecl checkDialogUrl(const char* url);
 bool __cdecl isAdSyndicator(const char* url);

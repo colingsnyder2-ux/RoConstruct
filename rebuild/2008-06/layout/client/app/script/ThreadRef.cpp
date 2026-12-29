@@ -3,6 +3,15 @@
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
 #include "script/LuaYieldingThreads.h"
 
+#include "util/ContentProvider.h" // the 2008 service class (the 2007 util/ContentProvider.h singleton was 0x88 B)   // first: later headers include the 2007 file
+#include "script/ScriptContext.h"
+#include "v8datamodel/Feature.h"
+#include "v8tree/ServiceFind.h"
+#include "script/LuaMemory.h"
+#include "v8datamodel/Stats.h"
+#include <G3D/Stopwatch.h>
+#include "util/Log.h"
+#include <boost/pool/singleton_pool.hpp>
 namespace RBX
 {
 	namespace Lua
@@ -340,15 +349,7 @@ namespace RBX
 			return *result;
 		}
 	}
-}
 
-#include "util/ContentProvider.h" // the 2008 service class (the 2007 util/ContentProvider.h singleton was 0x88 B)   // first: later headers include the 2007 file
-#include "script/ScriptContext.h"
-#include "v8datamodel/Feature.h"
-#include "v8tree/ServiceFind.h"
-
-namespace RBX
-{
 	char sScript[] = "Script";           // doDeclare / getClassName 00586310
 	char sLocalScript[] = "LocalScript"; // getClassName 005863c0
 
@@ -531,12 +532,6 @@ namespace RBX
 		}
 	} // namespace Lua
 }
-
-#include "script/LuaMemory.h"
-#include "v8datamodel/Stats.h"
-#include <G3D/Stopwatch.h>
-#include "util/Log.h"
-#include <boost/pool/singleton_pool.hpp>
 
 void LuaAllocator::getHeapStats(size_t& bytes, size_t& blocks) const
 {

@@ -34,6 +34,61 @@
 #include "v8tree/ServiceFind.h"
 #include "v8datamodel/PartInstance.h"
 
+#include <algorithm>
+#include "util/Rect.h"
+#include "CMainFrame.h"
+#include "util/scopedassign.h"
+#include "v8datamodel/ToolsPart.h"
+#include "util/FileSystem.h"
+#include <GLG3D/Texture.h>
+#include <GLG3D/VARArea.h>
+#include "CPatchedControlComboBox.h"
+#include "CRobloxControlColorSelector.h"
+#include "CWrapperView.h"
+#include "COutputView.h"
+#include "CWebToolbox.h"
+#include "LoginRenewer.h"
+#include "MyXTPCommandBars.h"
+#include "v8datamodel/Accoutrement.h"
+#include "DHTMLWindow.h"
+#include "CRobloxApp.h"
+#include "CRobloxReportSubViews.h"
+#include "RBXImage.h"
+#include <G3D/GImage.h>
+#include "v8tree/Verb.h"
+#include "v8datamodel/HistoryRecord.h"
+#include "RobloxCrashReporter.h"
+#include "VersionInfo.h"
+#include "util/standardout.h"
+#include <direct.h>
+#include <afxdisp.h>
+#include <atlcom.h>
+#include "util/Guid.h"
+#include <G3D/debugAssert.h>
+#include <boost/thread/tss.hpp>
+#include "LogReports.h"
+#include <XTToolkitPro.h>
+#include <boost/iostreams/copy.hpp>
+#include "CRobloxDoc.h"
+#include "script/ScriptContext.h"
+#include "v8xml/SerializerV2.h"
+#include "v8datamodel/Selection.h"
+#include "v8datamodel/ChangeHistoryService.h"
+#include "v8datamodel/Visit.h"
+#include "StandardVerbs.h"
+#include "util/Log.h"
+#include "CUploadPlaceDialog.h"
+#include "util/LDrawParser.h"
+#include "ActiveDocView.h"
+#include "ActiveDocument.h"
+#include "ApplicationBaseUrl.h"
+#include "NativeExitCommand.h"
+#include "NativeCameraCommands.h"
+#include "ClipboardVerbs.h"
+#include "InsertDecal.h"
+#include "InsertObject.h"
+#include "CBrowserFrameWnd.h"
+#include "CBrowserDoc.h"
 BEGIN_MESSAGE_MAP(CRobloxWnd, CWnd)
 ON_WM_CREATE()
 ON_WM_DESTROY()
@@ -1282,8 +1337,6 @@ namespace RBX
 
 // INFERRED: a file of its own, name included: applyMouseDelta compiles correctly only when
 // the wrap helpers are defined elsewhere.
-#include <algorithm>
-#include "util/Rect.h"
 
 // Free cursor mode: accumulates movement and reports no wrap delta.
 void wrapMouseFree(const G3D::Vector2& input, G3D::Vector2& output, G3D::Vector2& last)
@@ -1734,29 +1787,6 @@ void wrapMouseWindowed(const G3D::Vector2& mouseDelta, G3D::Vector2& cameraDelta
 	cameraDelta.y = 0.0f;
 	position.y = y;
 }
-
-#include "CMainFrame.h"
-#include "util/scopedassign.h"
-
-#include "v8datamodel/ToolsPart.h"
-#include "util/FileSystem.h"
-#include <GLG3D/Texture.h>
-#include <GLG3D/VARArea.h>
-#include "CPatchedControlComboBox.h"
-#include "CRobloxControlColorSelector.h"
-#include "CWrapperView.h"
-#include "COutputView.h"
-#include "CWebToolbox.h"
-#include "LoginRenewer.h"
-#include "MyXTPCommandBars.h"
-#include "v8datamodel/Accoutrement.h"
-#include "DHTMLWindow.h"
-#include "CRobloxApp.h"
-#include "CRobloxReportSubViews.h"
-#include "RBXImage.h"
-#include <G3D/GImage.h>
-#include "v8tree/Verb.h"
-#include "v8datamodel/HistoryRecord.h"
 
 DEVMODEA* findDisplayMode(DEVMODEA* volatile result, const char* deviceName, int pixels);
 
@@ -2842,16 +2872,6 @@ void CMainFrame::OnColorSelector(NMHDR* notification, LRESULT* result)
 }
 
 // mfc-noinline-pcxstr: CSimpleStringT::operator PCXSTR is called out of line (mfc90).
-#include "RobloxCrashReporter.h"
-#include "VersionInfo.h"
-#include "util/standardout.h"
-#include <direct.h>
-#include <afxdisp.h>
-#include <atlcom.h>
-#include "util/Guid.h"
-#include <G3D/debugAssert.h>
-#include <boost/thread/tss.hpp>
-#include "LogReports.h"
 
 bool silentCrashReport;
 
@@ -3305,27 +3325,6 @@ void MainLogManager::CullLogs(const char* folder, int maxLogs)
 		++iter;
 	}
 }
-
-#include <XTToolkitPro.h>
-#include <boost/iostreams/copy.hpp>
-#include "CRobloxDoc.h"
-#include "script/ScriptContext.h"
-#include "v8xml/SerializerV2.h"
-#include "v8datamodel/Selection.h"
-#include "v8datamodel/ChangeHistoryService.h"
-#include "v8datamodel/Visit.h"
-#include "StandardVerbs.h"
-#include "util/Log.h"
-#include "CUploadPlaceDialog.h"
-#include "util/LDrawParser.h"
-#include "ActiveDocView.h"
-#include "ActiveDocument.h"
-#include "ApplicationBaseUrl.h"
-#include "NativeExitCommand.h"
-#include "NativeCameraCommands.h"
-#include "ClipboardVerbs.h"
-#include "InsertDecal.h"
-#include "InsertObject.h"
 
 IMPLEMENT_DYNCREATE(CRobloxDoc, CDocument)
 
@@ -4300,9 +4299,6 @@ void CRobloxDoc::initializeCommands()
 	bindExisting(ID_TOOL_MOTORSURFACE, &standardVerbs->toolRightMotor);
 	bindExisting(ID_TOOL_HINGESURFACE, &standardVerbs->toolHinge);
 }
-
-#include "CBrowserFrameWnd.h"
-#include "CBrowserDoc.h"
 
 IMPLEMENT_DYNCREATE(CBrowserFrameWnd, CXTPFrameWnd)
 
