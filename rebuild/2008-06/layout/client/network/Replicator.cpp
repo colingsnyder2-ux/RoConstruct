@@ -1,7 +1,6 @@
 // Replicator.cpp
 // Network Replicator, InterpolatingPhysicsReceiver, markers, and RakNet packet dispatch.
 // RoConstruct: recovered Roblox 2008-06 client source (see layout/README.md)
-#pragma float_control(precise, off, push)
 #include "../../libraries/raknet30-2008/Source/BitStream.h"
 #include "Network/PhysicsSenders.h"
 #include "Network/NetworkSettings.h"
@@ -2049,4 +2048,3 @@ namespace RBX
 		}
 	}
 }
-#pragma float_control(pop)
